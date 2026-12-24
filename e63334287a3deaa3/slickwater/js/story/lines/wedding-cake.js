@@ -438,7 +438,105 @@ mara: That's the last one. Listen.
 jonah: That's a nice quiet car.
   > Qué auto tan silencioso.
 
+== cole1 story
+cole phone: This is the groom. You have my car, my best man's speech, and my wife's something blue.
+  > Habla el novio. Tienen mi auto, el discurso de mi padrino y el algo azul de mi esposa.
+{?gotbook} cole phone: And you've had your arm in my briefcase. Great Jones Street. Bring it all back.
+  > Y metieron el brazo en mi maletín. Great Jones Street. Devuélvanme todo.
+{?!gotbook} cole phone: And a page of my catalog. Great Jones Street. Bring it all back.
+  > Y una hoja de mi catálogo. Great Jones Street. Devuélvanme todo.
+jonah: Or you'll call the police?
+  > ¿O llamas a la policía?
+cole phone: ... I'd rather not have them read it.
+  > ... Prefiero que ellos no lo lean.
+mara: He's sending somebody. He can find this car anywhere. It's got a bow on it.
+  > Va a mandar a alguien. Este auto lo encuentra donde sea. Trae un moño.
+jonah: So we go and say no in person.
+  > Entonces vamos y le decimos que no en persona.
+
+== cole2 chat
+mara: Look in the glovebox. I want to know who we're dealing with.
+  > Mira en la guantera. Quiero saber con quién tratamos.
+jonah: Mints. Confetti. A list of nice things to say to Philippa. There's two.
+  > Mentas. Confeti. Una lista de cosas lindas para decirle a Philippa. Son dos.
+mara: Under that.
+  > Debajo.
+[wait 0.8]
+jonah: ... Who brings THAT to a wedding?
+  > ... ¿Quién lleva ESO a una boda?
+mara: A man with a two-line list.
+  > Un hombre con una lista de dos cosas.
+
+== men story
+usher: Mr. Cole says hand it over, please. We've got cars parked at the church. I mean, at the arch.
+  > El señor Cole dice que lo entreguen, por favor. Dejamos los autos en la iglesia. Digo, en el arco.
+jonah: Are you the ushers?
+  > ¿Ustedes son los que acomodan a los invitados?
+usher: We're the ushers AND the lawyers' security. It's a small wedding.
+  > Acomodamos Y cuidamos a los abogados. Es una boda chica.
+? 10
+- Give them the box on the back seat -> box
+  > Darles la caja del asiento de atrás
+- "It's under the top table" -> table
+  > "Está debajo de la mesa principal"
+* "Bride's side or groom's?" -> side
+  > "¿De parte de la novia o del novio?"
+== box
+jonah: Here. That's everything. Don't shake it.
+  > Tomen. Es todo. No la sacudan.
+[wait 1.2]
+[do look]
+usher: This is cake.
+  > Esto es pastel.
+[do look2]
+usher2: Is it the lemon?
+  > ¿Es el de limón?
+usher: Sit down, Gerald.
+  > Siéntate, Gerald.
+usher2: I AM sitting down.
+  > YA me senté.
+[do eats]
+== table
+mara: It's where he left it. Under the top table. By the feet.
+  > Está donde lo dejó. Debajo de la mesa principal. Junto a los pies.
+usher: Gerald, go and look.
+  > Gerald, ve a ver.
+[do look2]
+usher2: It's six blocks!
+  > ¡Son seis cuadras!
+[do goes]
+== side
+[do look]
+usher: ... Groom's.
+  > ... Del novio.
+jonah: Shame. The bride's side was lovely.
+  > Lástima. Los de la novia eran un encanto.
+[do all]
+
+== fight bark once
+usher: Right. Ushers! ... Ush!
+  > Bueno. ¡Acomodadores! ... ¡A acomodar!
+== back bark once
+usher2: It is NOT under the table!
+  > ¡NO está debajo de la mesa!
+== sit bark any cool=7
+usher: I'm down! I'm sitting down! This is a rental suit!
+  > ¡Ya, ya! ¡Me siento! ¡El traje es rentado!
+== sit~2
+usher: Ow! I've still got to do the parking!
+  > ¡Ay! ¡Y todavía me toca estacionar autos!
+== sit~3
+usher: Fine! Keep it! He never even learned our names!
+  > ¡Está bien! ¡Quédenselo! ¡Ni se aprendió nuestros nombres!
+
 == end story
+{?geraldate} usher2: It IS the lemon. Good luck with everything.
+  > SÍ es el de limón. Que les vaya muy bien.
+jonah: Put it back in the glovebox?
+  > ¿La dejo otra vez en la guantera?
+mara: Keep the mints.
+  > Quédate con las mentas.
+[wait 1]
 mara: Forty buildings. All with one L.
   > Cuarenta edificios. Todos con una sola ele.
 jonah: And what's this? It's a catalogue.
@@ -459,6 +557,11 @@ odell phone: Fairly.
 [do end]
 
 == endlost story
+jonah: Put it back in the glovebox?
+  > ¿La dejo otra vez en la guantera?
+mara: Keep the mints.
+  > Quédate con las mentas.
+[wait 1]
 mara: I had it. I had my hand on it.
   > Lo tenía. Lo tenía en la mano.
 jonah: What did you get?

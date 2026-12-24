@@ -93,8 +93,8 @@ Still missing, worst first:
 
 ## 4. Wanted from other parts
 
-- **The FDR is open** from the Battery to E 97 St and back (`LEG=fdrall EVERY=500` in `tests/cars-drive.js`; `tests/cars-lanes.js` looks for walls in the lanes at 38 places). Done by GATE, RELAY and STRIP in
-  `js/city/worker.js`, `HANG` in `js/city/landmarks/fdr.js`, and the lanes joined in `tools/city/middle.js`. The city's road map ends at E 111 St; north of E 97 the drive leads nowhere, so traffic stays out.
+- **The FDR is open** from the Battery to E 111 St and back (`LEG=fdrall EVERY=500` in `tests/cars-drive.js`; `tests/cars-lanes.js` looks for walls in the lanes at 43 places, `tests/cars-posts.js` for lamps, stones, rails and parked cars in them, `tests/cars-ground.js` for lanes that lie on no road; run all three after any change to houses, yards, lamps or lanes there). Done by GATE, RELAY and STRIP in
+  `js/city/worker.js`, `HANG` in `js/city/landmarks/fdr.js`, and the lanes joined in `tools/city/middle.js`. The city's road map ends at E 111 St; there cars turn round or leave the map, and beyond 45 m one can see them vanish.
   Shut to traffic because their lanes can't be put on a road: W 29 St by the river, Washington St's last piece, Joseph P Ward St, Exchange Alley. The 97 St Transverse still runs over lawn for half a kilometre,
   many lanes brush a median by a hand's breadth, and the small map doesn't show the new roadway by Carl Schurz Park.
 - HUD: height above the ground in the helicopter; no street turn card on the river or in the air.

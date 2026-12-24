@@ -183,28 +183,50 @@
   }
 
   // ------------------------------------------------------------------ One World Trade Center (2014), 417 m to the parapet, 541 m to the tip
-  S('wtc', { bay: 1.52, fh: 4.02, w: 1.48, h: 3.4, sill: 0.42, n: 1, mw: 0.04, dep: 0.03, px: 1, py: 1, fr: 0.03, span: 1, tex: 'stucco', wall: '#a9b7c0', sp: '#7d929f', mu: '#8fa3b0', gl: '#d6e8f4', f0: 0.36, bl: 0.1, e: 0, rough: 0.2, metal: 0.8, grit: 0.25, lit: 0.9 });
+  // Heights of the crown, the slots and the mast measured in two photographs of Commons (tools/photos/solve.py): from the Brooklyn Bridge (15 June 2024) and
+  // "1WTC at Sunset"; the ring's three rims, its lattice and the cables after "CBP Returns to the Freedom Tower WTC"
+  S('wtc', { bay: 1.52, fh: 4.02, w: 1.48, h: 3.86, sill: 0.08, n: 1, mw: 0.05, dep: 0.03, px: 1, py: 1, fr: 0.02, span: 1, tex: 'stucco', wall: '#5b708c', sp: '#34465f', mu: '#3f526c', gl: '#dcedf6', f0: 0.45, bl: 0.02, e: 0, rough: 0.2, metal: 0.8, grit: 0.25, lit: 0.6 });
   S('wtcEdge', { kind: 0, tex: 'stucco', wall: '#d3dade', rough: 0.18, metal: 1, grit: 0.15 });
+  S('wtcRim', { kind: 0, tex: 'stucco', wall: '#a7aeb0', rough: 0.34, metal: 0.8, jw: 1.52, grit: 0.2 });
   S('wtcFin', { kind: 2, bay: 1.52, fh: 4.0, h: 0.22, w: 1, mw: 0.5, tex: 'stucco', wall: '#a9bac4', sp: '#5f7380', mu: '#dfe8ed', rough: 0.25, metal: 0.7, grit: 0.25, e: 0 });
   S('wtcDark', { kind: 0, tex: 'stucco', wall: '#31383d', rough: 0.4, metal: 0.5, grit: 0.3 });
-  var WX = 379.8, WZ = 5491.3, H1 = 57, H2 = 417, q = 32.6;
+  S('wtcSlot', { kind: 0, tex: 'stucco', wall: '#10151d', rough: 0.7, metal: 0, grit: 0 });
+  S('wtcBand', { kind: 0, tex: 'stucco', wall: '#7d90ab', rough: 0.4, metal: 0.2, jw: 1.52, grit: 0.1 });
+  S('wtcRing', { kind: 0, tex: 'stucco', wall: '#4d5355', rough: 0.55, metal: 0.4, grit: 0.4 });
+  S('wtcLat', { kind: 1, bay: 2.08, fh: 3.1, w: 1.5, h: 2.6, sill: 0.25, dep: 0.35, n: 1, py: 1, fr: 0, tex: 'stucco', wall: '#555c60', sp: '#23292d', mu: '#555c60', gl: '#8b949c', f0: 0.02, bl: 0, lit: 0, e: 0, rough: 0.5, metal: 0.4, grit: 0.3 });
+  S('wtcWhite', { kind: 0, tex: 'stucco', wall: '#e4e7e8', rough: 0.35, metal: 0.1, grit: 0.15 }); S('wtcSteel', { kind: 0, tex: 'stucco', wall: '#8d9492', rough: 0.4, metal: 0.6, grit: 0.25 });
+  S('wtcBeacon', { kind: 4, tex: 'stucco', wall: '#f4f8ff', sp: '#59626b', rough: 0.3, metal: 0.6, grit: 0.1 });
+  var WX = 379.8, WZ = 5491.3, H1 = 57, H2 = 417.5, q = 32.6;
   L.add('worldTrade', {
     x: WX, z: WZ, near: 260, high: 60, cut: [[379.7, 5491.2, 3]],
     shell: function (k) {
-      var b = [[-q, -q], [q, -q], [q, q], [-q, q]], t = [[0, -q], [q, 0], [0, q], [-q, 0]], i;
+      var b = [[-q, -q], [q, -q], [q, q], [-q, q]], t = [[0, -q], [q, 0], [0, q], [-q, 0]], i, j, V = function (p, y) { return [WX + p[0], y, WZ + p[1]]; };
       k.flood = ['#cfe2ff', 0.75, 0.25, 0, 57]; k.prism([WX - q, WZ - q, WX + q, WZ - q, WX + q, WZ + q, WX - q, WZ + q], 0, H1, 'wtcFin'); k.flood = null;
       // eight tall triangles: the square at the foot turns through 45 degrees on its way up
       for (i = 0; i < 4; i++) {
-        var a = b[i], c = b[(i + 1) % 4], m = t[i], n = t[(i + 1) % 4], P = function (p, y) { return [WX + p[0], y, WZ + p[1]]; };
-        k.seed = 11 + i; k.poly([P(c, H1), P(a, H1), P(m, H2)], 'wtc', { win: true, v: H1 }); k.poly([P(c, H1), P(m, H2), P(n, H2)], 'wtc', { win: true, v: H1 });
-        edge(k, P(a, H1), P(m, H2)); edge(k, P(c, H1), P(m, H2));
+        var a = b[i], c = b[(i + 1) % 4], m = t[i], n = t[(i + 1) % 4];
+        k.seed = 11 + i; k.poly([V(c, H1), V(a, H1), V(m, H2)], 'wtc', { win: true, v: H1 }); k.poly([V(c, H1), V(m, H2), V(n, H2)], 'wtc', { win: true, v: H1 });
+        // their edges: steel a good metre wide, folded round the corner
+        strip(k, V(a, H1), V(m, H2), V(c, H1)); strip(k, V(a, H1), V(m, H2), V(t[(i + 3) % 4], H2)); strip(k, V(c, H1), V(m, H2), V(a, H1)); strip(k, V(c, H1), V(m, H2), V(n, H2));
+        // on the faces that are widest at the top: the machine floors' eighteen upright slots, and two storeys that show lighter all round
+        var F = face(V(m, H2), V(n, H2), V(c, H1)), u = 0; [4, 5, 5, 4].forEach(function (N) { for (j = 0; j < N; j++, u++) F(k, 6.85 + u * 1.6, 0.4, 352.3, 376.2, 'wtcSlot'); u++; });
+        [[345.1, 348.4], [391.3, 394]].forEach(function (y) {
+          var h = (H2 - y[0]) / (H2 - H1) * 23.05 + 0.7; F(k, h, 46.1 - 2 * h, y[0], y[1], 'wtcBand', 0.04);
+          var w = (H2 - y[1]) / (H2 - H1) * q - 0.7, d = [(c[0] - a[0]) / 2 / q, (c[1] - a[1]) / 2 / q], o = 1 + 0.04 / q, P = function (s, h) { return V([m[0] * o + d[0] * s, m[1] * o + d[1] * s], h); }; if (w > 0.4) k.quad(P(w, y[0]), P(-w, y[0]), P(-w, y[1]), P(w, y[1]), 'wtcBand', { plain: true });
+        });
       }
-      var top = [WX, WZ - q, WX + q, WZ, WX, WZ + q, WX - q, WZ]; k.cap(top, H2 - 3, 'wtcDark'); k.cornice(top, H2 - 3, [[0, 0], [0.15, 0], [0.15, 4], [-0.6, 4], [-0.6, 0]], 'wtcEdge');
-      k.lathe(WX, WZ, [[17.5, 414], [17.5, 419.5]], 24, 'wtcDark'); k.flood = ['#dfe9ff', 1.1, 0.9, 414, 545]; k.lathe(WX, WZ, [[16.2, 420.5], [20.4, 420.5], [20.4, 422], [20.4, 430.6], [16.2, 430.6], [16.2, 420.5]], 28, 'wtcRing', { win: 60 });
-      // the mast and the rings that stiffen it
-      k.lathe(WX, WZ, [[3.4, 414], [3.2, 440], [2.7, 465], [2.2, 487], [1.7, 505], [1.2, 520], [0.9, 533], [0.9, 536]], 8, 'wtcMast', { flat: true, win: 8 }); [441, 453, 465, 477, 489, 501, 512, 522].forEach(function (y, j) { var r = 4.3 - j * 0.36; k.lathe(WX, WZ, [[r - 0.7, y], [r, y], [r, y + 0.8], [r - 0.7, y + 0.8]], 10, 'wtcEdge'); });
-      for (i = 0; i < 8; i++) { var an = i * Math.PI / 4 + 0.39; k.tube([[WX + Math.sin(an) * 17, 421, WZ + Math.cos(an) * 17], [WX + Math.sin(an) * 2.6, 464, WZ + Math.cos(an) * 2.6]], 0.11, 3, 'wtcEdge'); }
-      k.flood = null; k.lathe(WX, WZ, [[0.9, 536], [1.0, 536.4], [1.0, 540.2], [0, 541.3]], 8, 'glowwhite');
+      var top = [WX, WZ - q, WX + q, WZ, WX, WZ + q, WX - q, WZ]; k.cap(top, 413.2, 'wtcDark'); k.cornice(top, 413, [[0.2, 0], [0.4, 0], [0.12, 4.5], [-1.1, 4.5], [-1.1, 0.2]], 'wtcRim', { open: true });
+      // the ring the aerials stand on: a drum, three thin rims, a lattice between them
+      k.flood = ['#dfe9ff', 1.1, 0.9, 414, 545]; k.lathe(WX, WZ, [[21.3, 413], [21.3, 418.8]], 28, 'wtcDrum', { win: 28 * 4.78 });
+      [418.8, 422.7, 426.5].forEach(function (y) { k.lathe(WX, WZ, [[18.6, y + 0.05], [22.4, y], [22.4, y + 0.35], [18.6, y + 0.4]], 28, 'wtcRing'); });
+      for (j = 0; j < 2; j++) for (i = 0; i < 28; i++) { var y0 = j ? 423.05 : 419.15, A = pt(i, 19.9), B = pt(i + 0.5, 19.9), C = pt(i + 1, 19.9); bar(k, A, y0, B, y0 + 3.6); bar(k, C, y0, B, y0 + 3.6); }
+      // the mast: a lattice, a cone, a collar from which eight pairs of cables run down to the ring, five platforms, two white lengths, the beacon
+      k.lathe(WX, WZ, [[2.65, 413], [2.65, 439.5]], 8, 'wtcLat', { flat: true, win: 16.64 }); k.lathe(WX, WZ, [[2.75, 439.5], [1.75, 449.5], [1.7, 455]], 8, 'wtcSteel', { flat: true });
+      k.lathe(WX, WZ, [[1.7, 455], [3.9, 455.5], [3.9, 456.4], [3.1, 456.6], [3.1, 459.4], [4.05, 459.7], [4.05, 460.7], [1.8, 461.1]], 8, 'wtcRing', { flat: true });
+      k.lathe(WX, WZ, [[1.75, 461], [1.3, 493.4]], 8, 'wtcLat', { flat: true, win: 16.64 }); k.lathe(WX, WZ, [[1.75, 493.4], [1.65, 505.1]], 8, 'wtcWhite', { flat: true }); k.lathe(WX, WZ, [[1.1, 505.1], [1, 517]], 8, 'wtcLat', { flat: true, win: 16.64 }); k.lathe(WX, WZ, [[0.98, 517], [0.92, 527]], 8, 'wtcWhite', { flat: true });
+      [[470.2, 3.1, 1.6], [481.9, 2.85, 1.45], [493.4, 2.6, 1.3], [505.1, 2.1, 1.1], [517, 1.65, 0.95]].forEach(function (o) { k.lathe(WX, WZ, [[o[2], o[0] - 1.1], [o[1], o[0] - 0.6], [o[1], o[0] + 0.6], [o[2], o[0] + 1]], 8, 'wtcRing', { flat: true }); });
+      for (i = 0; i < 8; i++) { var an = (i + 0.5) * Math.PI / 4; k.tube([[WX + Math.sin(an) * 13.4, 426.9, WZ + Math.cos(an) * 13.4], [WX + Math.sin(an) * 3, 455.6, WZ + Math.cos(an) * 3]], 0.17, 3, 'wtcRing'); }
+      k.flood = null; k.lathe(WX, WZ, [[0.95, 526.8], [1.5, 527.4], [1.45, 529.6], [1.05, 533.4], [0.3, 539.2], [0.1, 539.8], [0.07, 541.4]], 8, 'wtcBeacon', { flat: true });
       k.solid(WX, WZ, q, q, 0, H1);
     },
     detail: function (k) {
@@ -220,7 +242,17 @@
   });
   S('wtcLobby', { bay: 1.8, fh: 4.4, w: 1.74, h: 4.3, sill: 0.05, n: 1, dep: 0.04, fr: 0.05, span: 0, bl: 0, lit: 5, gl: '#e8f2f6', f0: 0.12 }, 'wtc');
   S('wtcFinGlass', { kind: 0, tex: 'stucco', wall: '#b9cbd5', rough: 0.12, metal: 0.85, grit: 0.15 });
-  S('wtcRing', { kind: 2, bay: 1, fh: 1.4, h: 0.5, w: 1, mw: 0.12, sp: '#56626a', tex: 'stucco', wall: '#c4ccd0', mu: '#e6ebee', rough: 0.35, metal: 0.6, grit: 0.2 });
-  S('wtcMast', { kind: 2, bay: 0.25, fh: 1.6, h: 0.4, w: 1, mw: 0.02, sp: '#8d979c', tex: 'stucco', wall: '#c4ccd0', mu: '#e6ebee', rough: 0.35, metal: 0.6, grit: 0.2 });
-  function edge(k, a, b) { k.tube([a, b], 0.35, 4, 'wtcEdge'); }
+  S('wtcDrum', { kind: 1, bay: 2.39, fh: 2.9, w: 2, h: 2.2, sill: 0.35, dep: 0.5, n: 1, py: 1, fr: 0, tex: 'stucco', wall: '#454b4e', sp: '#1b2023', mu: '#454b4e', gl: '#7b848c', f0: 0.02, bl: 0, lit: 0, e: 0, rough: 0.55, metal: 0.4, grit: 0.4 });
+  // a flat strip 0.65 m wide along the edge a .. b of a face, on that face (c: a third corner of it)
+  function strip(k, a, b, c) {
+    var e = L.norm([b[0] - a[0], b[1] - a[1], b[2] - a[2]]), f = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], d = f[0] * e[0] + f[1] * e[1] + f[2] * e[2], g = L.norm([f[0] - d * e[0], f[1] - d * e[1], f[2] - d * e[2]]), n = L.cross(e, g), s = n[0] * (a[0] - WX) + n[2] * (a[2] - WZ) < 0 ? -1 : 1;
+    var P = function (p, w) { return [p[0] + g[0] * w + n[0] * s * 0.05, p[1] + g[1] * w + n[1] * s * 0.05, p[2] + g[2] * w + n[2] * s * 0.05]; }; k.poly(s > 0 ? [P(a, 0), P(b, 0), P(b, 0.65), P(a, 0.65)] : [P(b, 0), P(a, 0), P(a, 0.65), P(b, 0.65)], 'wtcEdge');
+  }
+  // a leaning face with the level upper edge a .. b and the lowest corner c: draws a panel on it, from its left end, w wide, between two heights
+  function face(a, b, c) {
+    var l = Math.hypot(b[0] - a[0], b[2] - a[2]), e = [(b[0] - a[0]) / l, 0, (b[2] - a[2]) / l], m = [(a[0] + b[0]) / 2, a[1], (a[2] + b[2]) / 2], h = a[1] - c[1], n = L.norm([m[0] - WX, 0, m[2] - WZ]);
+    return function (k, u, w, y0, y1, s, off) { var P = function (u, y) { var t = (a[1] - y) / h, o = off || 0.06; return [a[0] + e[0] * u + (c[0] - m[0]) * t + n[0] * o, y, a[2] + e[2] * u + (c[2] - m[2]) * t + n[2] * o]; }; k.quad(P(u + w, y0), P(u, y0), P(u, y1), P(u + w, y1), s, { plain: true }); };
+  }
+  function pt(i, r) { var a = i / 28 * Math.PI * 2; return [WX + Math.sin(a) * r, WZ + Math.cos(a) * r]; }
+  function bar(k, a, y0, b, y1) { k.tube([[a[0], y0, a[1]], [b[0], y1, b[1]]], 0.16, 3, 'wtcRing'); }
 })();

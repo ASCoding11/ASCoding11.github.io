@@ -92,7 +92,8 @@
      lvl: reputation level needed; cost; what it does (effects read by core.js); big: asks to confirm before buying.
      district: where it stands (home = Maple Street, coast = Harbor Row). old, oldNeed: the price and order a company
      from before the longer game (December 2026) keeps until it founds the next one; the levels are not asked of it. mid: the same for
-     a company from before the car collection counted (bal 2), price only: what a building pays did not change. */
+     a company from before the car collection counted (bal 2), price only: what a building pays did not change. last: the same once more, for a company
+     from before the foreman had his own pot (bal 3): better paid upgrades and a barn job at +2% made the first week too quick, so these cost twice that. */
   D.PADS = [
     // Stage 1: the run-down garage
     { id: 'tools', name: 'Tool rack', stage: 1, cost: 15, need: [], desc: 'Work 25% faster. Opens repair jobs.' },
@@ -115,7 +116,7 @@
     { id: 'resto', name: 'Restoration bay', stage: 2, cost: 19000, need: ['wash'], desc: 'Buy wrecks, restore them, keep or sell them.', big: true },
     // Stage 3: small dealership
     { id: 'show', name: 'Small showroom', stage: 3, cost: 45000, need: ['resto'], desc: 'Two display spots. Buyers start coming.', big: true },
-    { id: 'foreman', name: 'Hire a foreman', stage: 3, cost: 60000, need: ['show'], hire: 'foreman', desc: 'Wakes slacking helpers and spends a share of your cash on the cheapest upgrades and training.' },
+    { id: 'foreman', name: 'Hire a foreman', stage: 3, cost: 60000, need: ['show'], hire: 'foreman', desc: 'Wakes slacking helpers and puts a share of the register money into upgrades and training.' },
     { id: 'custom', name: 'Customization studio', stage: 3, cost: 75000, need: ['show'], desc: 'Paint, wheels, spoilers and performance parts. Opens tuning jobs.' },
     { id: 'lot', name: 'Outdoor sales lot', stage: 3, cost: 130000, need: ['custom'], desc: 'Four more display spots.' },
     { id: 'bay6', name: 'Bays five and six', stage: 3, cost: 220000, need: ['lot'], desc: 'Two more bays.' },
@@ -132,21 +133,21 @@
     // Stage 6: hypercar empire (Harbor Row)
     { id: 'hypershow', name: 'Hypercar pavilion', stage: 6, cost: 220000000, need: ['coast'], lvl: 8, district: 'coast', desc: 'Four display spots for the most expensive cars. Hypercar buyers.', big: true },
     { id: 'tower', name: 'Car elevator tower', stage: 6, cost: 5e9, old: 1200000000, need: ['hypershow'], lvl: 8, district: 'coast', desc: 'Six more gallery spots in a glass tower.', big: true },
-    { id: 'estate', name: 'Cliffside estate', stage: 6, cost: 40e9, old: 6000000000, need: ['tower'], lvl: 8, district: 'coast', desc: 'Your own house above the sea.', big: true },
-    { id: 'marina', name: 'Private marina', stage: 6, cost: 450e9, mid: 300e9, old: 25000000000, need: ['estate'], lvl: 9, district: 'coast', desc: 'A marina and a yacht. Charter guests pay by the hour.', big: true },
+    { id: 'estate', name: 'Cliffside estate', stage: 6, cost: 80e9, last: 40e9, old: 6000000000, need: ['tower'], lvl: 8, district: 'coast', desc: 'Your own house above the sea.', big: true },
+    { id: 'marina', name: 'Private marina', stage: 6, cost: 900e9, last: 450e9, mid: 300e9, old: 25000000000, need: ['estate'], lvl: 9, district: 'coast', desc: 'A marina and a yacht. Charter guests pay by the hour.', big: true },
     // Stage 7: Motor Valley (the long climb: every building here is a division that out-earns everything before it)
-    { id: 'valley', name: 'Open Motor Valley', stage: 7, cost: 5e12, mid: 2e12, old: 80e9, need: ['marina'], lvl: 9, district: 'valley', desc: 'A new district south of the main road. Its toll road pays from day one.', big: true },
-    { id: 'studio', name: 'Design studio', stage: 7, cost: 70e12, mid: 20e12, old: 320e9, need: ['valley'], lvl: 9, district: 'valley', desc: 'Sells car designs to other makers.', big: true },
-    { id: 'plant', name: 'Engine plant', stage: 7, cost: 1e15, mid: 200e12, old: 1.5e12, need: ['studio'], lvl: 10, district: 'valley', desc: 'Builds engines for half the country.', big: true },
-    { id: 'tunnel', name: 'Wind tunnel', stage: 7, cost: 14e15, mid: 2e15, old: 8e12, need: ['plant'], lvl: 10, district: 'valley', desc: 'Race teams rent it by the minute.', big: true },
-    { id: 'museum', name: 'Motor museum', stage: 7, cost: 360e15, mid: 40e15, old: 60e12, need: ['tunnel'], lvl: 10, district: 'valley', desc: 'A museum with your name over the door.', big: true },
-    { id: 'giga', name: 'Gigaplant', stage: 7, cost: 36e18, mid: 4e18, old: 15e15, need: ['museum'], lvl: 10, oldNeed: ['arena'], district: 'valley', desc: 'A car factory the size of a town.', big: true },
-    { id: 'arena', name: 'Grand Arena', stage: 7, cost: 2800e18, mid: 200e18, old: 900e12, need: ['giga'], lvl: 10, oldNeed: ['museum'], district: 'valley', desc: 'The last building, and the biggest show on earth. Opens the Grand Cups.', big: true }
+    { id: 'valley', name: 'Open Motor Valley', stage: 7, cost: 10e12, last: 5e12, mid: 2e12, old: 80e9, need: ['marina'], lvl: 9, district: 'valley', desc: 'A new district south of the main road. Its toll road pays from day one.', big: true },
+    { id: 'studio', name: 'Design studio', stage: 7, cost: 140e12, last: 70e12, mid: 20e12, old: 320e9, need: ['valley'], lvl: 9, district: 'valley', desc: 'Sells car designs to other makers.', big: true },
+    { id: 'plant', name: 'Engine plant', stage: 7, cost: 2e15, last: 1e15, mid: 200e12, old: 1.5e12, need: ['studio'], lvl: 10, district: 'valley', desc: 'Builds engines for half the country.', big: true },
+    { id: 'tunnel', name: 'Wind tunnel', stage: 7, cost: 28e15, last: 14e15, mid: 2e15, old: 8e12, need: ['plant'], lvl: 10, district: 'valley', desc: 'Race teams rent it by the minute.', big: true },
+    { id: 'museum', name: 'Motor museum', stage: 7, cost: 720e15, last: 360e15, mid: 40e15, old: 60e12, need: ['tunnel'], lvl: 10, district: 'valley', desc: 'A museum with your name over the door.', big: true },
+    { id: 'giga', name: 'Gigaplant', stage: 7, cost: 72e18, last: 36e18, mid: 4e18, old: 15e15, need: ['museum'], lvl: 10, oldNeed: ['arena'], district: 'valley', desc: 'A car factory the size of a town.', big: true },
+    { id: 'arena', name: 'Grand Arena', stage: 7, cost: 5.6e21, last: 2800e18, mid: 200e18, old: 900e12, need: ['giga'], lvl: 10, oldNeed: ['museum'], district: 'valley', desc: 'The last building, and the biggest show on earth. Opens the Grand Cups.', big: true }
   ];
 
   /* The Grand Cups: the goal that never runs out. Once the Grand Arena stands, its pad hosts a cup: per more on every job, sale
      and division for good, kept when you found a new company. Each costs g times the last. The arena shows them (world.js). */
-  D.CUP = { id: 'cup', name: 'Grand Cup', stage: 7, need: ['arena'], cost: 5600e18, mid: 400e18, g: 1.4, per: 0.1, big: true, district: 'valley', desc: 'All income +10% for good, even after you found a new company.' };
+  D.CUP = { id: 'cup', name: 'Grand Cup', stage: 7, need: ['arena'], cost: 11200e18, last: 5600e18, mid: 400e18, g: 1.4, per: 0.1, big: true, district: 'valley', desc: 'All income +10% for good, even after you found a new company.' };
 
   /* Divisions: big buildings that pay by themselves, all day, into the register. A division pays its pad's list price
      every `pay` seconds (from the tower on each is 7 to 100 times dearer than the last and pays back in about twice the time, so it
@@ -155,15 +156,15 @@
     { id: 'track', name: 'Ridge Circuit tickets', pay: 300 },
     { id: 'hq', name: 'Licensing', pay: 100 },
     { id: 'tower', name: 'Tower tours', pay: 2500, old: 200 },
-    { id: 'estate', name: 'Estate events', pay: 4000, old: 300 },
-    { id: 'marina', name: 'Yacht charters', pay: 9000, old: 400 },
-    { id: 'valley', name: 'Valley toll road', pay: 25000, old: 500 },
-    { id: 'studio', name: 'Design studio', pay: 70000, old: 600 },
-    { id: 'plant', name: 'Engine plant', pay: 200000, old: 700 },
-    { id: 'tunnel', name: 'Wind tunnel', pay: 560000, old: 800 },
-    { id: 'museum', name: 'Motor museum', pay: 1.35e6, old: 1000 },
-    { id: 'giga', name: 'Gigaplant', pay: 2.52e6, old: 1500 },
-    { id: 'arena', name: 'Grand Arena', pay: 7e6, old: 1200 }
+    { id: 'estate', name: 'Estate events', pay: 8000, old: 300 },
+    { id: 'marina', name: 'Yacht charters', pay: 18000, old: 400 },
+    { id: 'valley', name: 'Valley toll road', pay: 50000, old: 500 },
+    { id: 'studio', name: 'Design studio', pay: 140000, old: 600 },
+    { id: 'plant', name: 'Engine plant', pay: 400000, old: 700 },
+    { id: 'tunnel', name: 'Wind tunnel', pay: 1.12e6, old: 800 },
+    { id: 'museum', name: 'Motor museum', pay: 2.7e6, old: 1000 },
+    { id: 'giga', name: 'Gigaplant', pay: 5.04e6, old: 1500 },
+    { id: 'arena', name: 'Grand Arena', pay: 14e6, old: 1200 }
   ];
   D.KIT_PRICE = 2000000;        // what the parts works gets for one performance kit (before bonuses)
   D.GALLERY_RATE = 0.003;       // a gallery car earns this share of its list price every second
@@ -171,7 +172,7 @@
   D.LEGACY = 0.02;
   D.FOUND_POW = 0.2;            // Founder Points in all = 10 x (everything ever earned / $1M) ^ this
   D.FOUND_OLD = 0.25;           // the same, for one company's earnings, before the longer game (core.js sanitize)
-  D.BAL = 3;                    // the save's balance version: 2 = the longer game of December 2026, 3 = the car collection (dearer last buildings that pay the same)
+  D.BAL = 4;                    // the save's balance version: 2 = the longer game of December 2026, 3 = the car collection (dearer last buildings that pay the same), 4 = the foreman's pot (the same again)
   D.FLOW = 240;                 // seconds the steady income of core.steadyRate is averaged over
   D.WORTH = 2;                  // the income bonus has to grow this many times before the game calls a new company worth it (core.foundInfo)
   D.BACK = [15, 25, 30, 30, 30, 35, 45];   // minutes of play until a new company earns as much a second as the last one did: your second company, your third... (measured with the test player founding at x2; the last figure goes for all later ones)
@@ -184,7 +185,7 @@
      seconds; valet: parks the next car the moment a bay is free (without one a bay stands empty for D.CHANGE.slow
      seconds between cars); detailer: polishes finished cars for a bonus; restorer: works the restoration bay (and,
      with Auto-restore on, buys the next wreck and sends finished cars to the showroom); sales: closes car sales;
-     foreman: wakes slackers and spends a share of your cash on upgrades and training; factory: the parts line.
+     foreman: wakes slackers and buys upgrades and training from a pot of his own; factory: the parts line.
      train: what the first training level costs (then x D.TRAIN.g each level); each level makes that role faster. */
   D.STAFF = [
     { id: 'mechanic', name: 'Mechanic', base: 400, g: 2.4, speed: 0.6, train: 300 },
@@ -219,11 +220,10 @@
   // more hands stop mattering once the divisions earn most of the money (measured in shop/PRICING.md). hands: each Extra Hands.
   // auto: Auto-Collect; with 1.5 or more, every pass together mostly finishes the game in under 1.7 days.
   D.PERK = { auto: 1.4, speed: 1.4, vip: 1.2, hands: 1.35 };
-  // The foreman buys the cheapest upgrade or training every `every` seconds, for at most a share of your cash (budgets), once you have told him
-  // how to spend (core.foreAsk), and never out of the price of the building you are working towards (core.foreKeep). While you
-  // are away he spends at most `away` of what comes in and never touches what you left, and once you are back you have `first` seconds
-  // to spend before he goes on. (Nothing at all while you are away opened the Estate 57% and Motor Valley 44% sooner.)
-  D.FOREMAN = { every: 5, budgets: [0.1, 0.25, 0.5], first: 60, away: 0.25 };
+  // The foreman has a pot of his own (S.auto.pot): once you have told him how much (core.foreAsk), that share of what the shop puts in the
+  // register goes into it, here and while you are away, until it holds what he is saving for: the cheapest upgrade or training. He looks
+  // every `every` seconds and pays from the pot only. Your cash, and all you earn with your own hands, he never touches.
+  D.FOREMAN = { every: 2.5, budgets: [0.15, 0.3, 0.5] };
 
   /* Upgrades with levels (bought with x1, x10, x25, x100, next milestone or max). Each level multiplies by
      (1 + per); every milestone doubles it. */
@@ -272,7 +272,7 @@
      WRECKS: the cars in the order they come, and their jobs: [kind, bits]. The bits of engine, bed and wheels are the parts
      wrecks.js draws for that car (and one more to start the engine), those of clear its junk and then the six sides to hose down, those of rust,
      paint (primer, then color) and shine the sides, those of dents the dents, and those of the seat its seams and then six buttons. */
-  D.BARN = { need: 'resto', first: 3, every: [[30, 5], [41, 10]], per: 0.05, prize: 120, least: 5000, seats: ['#8a3b22', '#f3e7cf', '#c22f3d', '#1f5f8f', '#2b2f3a', '#e8a63a'], at: [-87, -22] };
+  D.BARN = { need: 'resto', first: 3, every: [[30, 5], [41, 10]], per: 0.02, prize: 120, least: 5000, seats: ['#8a3b22', '#f3e7cf', '#c22f3d', '#1f5f8f', '#2b2f3a', '#e8a63a'], at: [-87, -22] };
   D.WRECKS = [
     { id: 'wren', jobs: [['clear', 15], ['rust', 6], ['engine', 8], ['paint', 12], ['wheels', 8]] },
     { id: 'magpie', jobs: [['clear', 16], ['dents', 8], ['rust', 6], ['engine', 9], ['paint', 12], ['bed', 7], ['wheels', 8]] },

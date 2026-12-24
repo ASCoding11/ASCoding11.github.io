@@ -12,7 +12,7 @@
   var L = RP.Landmarks, K = L.Kit.prototype, S = L.style, PI = Math.PI, B = RP.Bridges = { list: [], make: {} };
 
   S('road', { kind: 0, tex: 'tar', wall: '#4b4c4e', rough: 0.9, grit: 0.7 }); S('paint', { kind: 0, tex: 'stucco', wall: '#d6d5cf', rough: 0.7, grit: 0.4 }); S('paintY', { wall: '#d8a92e' }, 'paint');
-  S('conc', { kind: 0, tex: 'concrete', wall: '#a39d92', jw: 4.8, rough: 0.85 }); S('girder', { kind: 0, tex: 'stucco', wall: '#6c7a72', rough: 0.6 });
+  S('conc', { kind: 0, tex: 'concrete', wall: '#a39d92', jw: 4.8, rough: 0.85 }); S('girder', { kind: 0, tex: 'stucco', wall: '#6c7a72', rough: 0.6 }); S('fdrSteel', { kind: 0, tex: 'stucco', wall: '#51557a', rough: 0.55 }); S('fdrPost', { kind: 0, tex: 'concrete', wall: '#b9b5aa', jw: 0, rough: 0.8 });
   S('bbStone', { kind: 0, tex: 'stone', wall: '#938879', jw: 1.7, jh: 0.75, rough: 0.85 }); S('bbStoneP', { jw: 0, jh: 0 }, 'bbStone'); S('bbSteel', { kind: 0, tex: 'stucco', wall: '#7b695a', rough: 0.6, grit: 0.4 }); S('planks', { kind: 2, bay: 0.145, fh: 60, h: 0, mw: 0.016, wall: '#85796a', mu: '#3c3226', tex: 'planks', rough: 0.85 }); S('wire', { kind: 0, tex: 'stucco', wall: '#8f8a80', rough: 0.55, grit: 0.2 });
   S('mbSteel', { kind: 0, tex: 'stucco', wall: '#6a8193', rough: 0.55, grit: 0.4 }); S('wbSteel', { kind: 0, tex: 'stucco', wall: '#8b8f92', rough: 0.55, grit: 0.45 }); S('qbSteel', { kind: 0, tex: 'stucco', wall: '#857b69', rough: 0.6, grit: 0.5 }); S('bulb', { kind: 4, tex: 'stucco', wall: '#fff3d6', sp: '#c9c7bf', glow: 2.4, grit: 0 });
   ['#8d2430', '#d3cfc6', '#26375f'].forEach(function (c, i) { S('stripe' + i, { kind: 0, tex: 'stucco', wall: c, rough: 0.85, grit: 0.2 }); });
@@ -68,11 +68,13 @@
       if (!ok) { a = i - 1; o.push(A[a]); }
     } o.push(A[A.length - 1]); return o;
   }
+  // (a road that lies on the ground for a while is drawn a finger above it; where an exit leaves there, d.gap from tools/city/climb.js, its parapet is open)
   function road(k, W, o) {
-    var h = W.hw, e0 = o.s0 || 0, e1 = o.s1 == null ? W.len : o.s1, A = lean(W.run(e0, e1, 9)), w = o.wall || 0.85; k.sweep(A, [[-h, 0], [h, 0]], 'road'); k.sweep(A, [[h, 0], [h, -o.deep], [-h, -o.deep], [-h, 0]], o.edge); if (o.under) k.sweep(A, [[h - 1.2, -o.deep - 0.02], [-h + 1.2, -o.deep - 0.02]], o.under);
+    var gaps = W.d.gap || [], low = function (A) { if (W.d.gap) A.forEach(function (q) { q.y = Math.max(q.y, 0.03); }); return A; };
+    var h = W.hw, e0 = o.s0 || 0, e1 = o.s1 == null ? W.len : o.s1, A = lean(low(W.run(e0, e1, 9))), w = o.wall || 0.85; k.sweep(A, [[-h, 0], [h, 0]], 'road'); k.sweep(A, [[h, 0], [h, -o.deep], [-h, -o.deep], [-h, 0]], o.edge); if (o.under) k.sweep(A, [[h - 1.2, -o.deep - 0.02], [-h + 1.2, -o.deep - 0.02]], o.under);
     // the parapets, left open where another deck joins
     [1, -1].forEach(function (m) {
-      var R = [], s0 = 0, open = false, s, ends = W.len < 500 && W.d.style === 'park'; if (!ends) R.push([e0, e1]); else { for (s = 0; s <= W.len; s += 0.5) { var g = joined(W, W.at(s), m * (h - 0.15)); if (g && !open) { if (s - s0 > 0.6) R.push([s0, s]); open = true; } if (!g && open) { s0 = s; open = false; } } if (!open) R.push([s0, W.len]); }
+      var R = [], s0 = 0, open = false, s, ends = W.len < 500 && W.d.style === 'park'; if (!ends) { s0 = e0; gaps.forEach(function (g) { if (g[0] !== m || g[2] <= s0 || g[1] >= e1) return; if (g[1] > s0 + 0.5) R.push([s0, g[1]]); s0 = Math.min(e1, g[2]); }); if (s0 < e1 - 0.5) R.push([s0, e1]); } else { for (s = 0; s <= W.len; s += 0.5) { var g = joined(W, W.at(s), m * (h - 0.15)); if (g && !open) { if (s - s0 > 0.6) R.push([s0, s]); open = true; } if (!g && open) { s0 = s; open = false; } } if (!open) R.push([s0, W.len]); }
       R.forEach(function (r) { var P = [[m * h, 0], [m * h, w], [m * (h - 0.3), w], [m * (h - 0.32), 0]]; k.sweep(r[1] - r[0] > e1 - e0 - 0.1 ? A : lean(W.run(r[0], r[1], 9)), m > 0 ? P.reverse() : P, o.edge);
         if (ends) for (var n = Math.max(1, Math.round((r[1] - r[0]) / 7)), i = 0; i < n; i++) { var a = W.at(r[0] + (r[1] - r[0]) * i / n), b = W.at(r[0] + (r[1] - r[0]) * (i + 1) / n), u = W.p(a, m * (h - 0.15)), v = W.p(b, m * (h - 0.15)); k.solids.push({ x: (u[0] + v[0]) / 2, z: (u[2] + v[2]) / 2, hx: 0.15, hz: Math.hypot(u[0] - v[0], u[2] - v[2]) / 2 + 0.05, y0: Math.min(a.y, b.y) - 0.4, y1: Math.max(a.y, b.y) + w, ramp: [a.y + w, b.y + w], yaw: Math.atan2(v[0] - u[0], v[2] - u[2]), mat: 'stone', kind: 'rail' }); } });
     });
@@ -100,15 +102,16 @@
       var C = [], j; for (j = 0; j <= 10; j++) { var t = PI * (1 - j / 10), sq = W.at((P[i] + P[i - 1]) / 2 + Math.cos(t) * (l / 2 - 1.5)); sq.y = y - rise - 0.4 + Math.sin(t) * rise; C.push(sq); } k.sweep(C, [[W.hw - 0.3, 0], [-W.hw + 0.3, 0]], style); }
   }
   // steel legs and cross beams under a raised road
-  function legs(k, W, s0, s1, step, s, wide, foot) { posts(W, s0, s1, step, 3.4).forEach(function (a) { var q = W.at(a), w = wide || W.hw - 1; k.at(q.x, q.z, q.yaw); k.box(0, 0, W.hw * 2 - 0.6, 0.9, q.y - 2.4, q.y - 1.1, s, { plain: true, under: true, top: null }); [-1, 1].forEach(function (m) { k.box(m * w, 0, 0.8, 0.8, foot || -0.2, q.y - 2.4, s, { plain: true, top: null }); k.box(m * w, 0, 1.4, 1.4, foot || -0.2, 0.7, 'conc', { plain: true }); }); k.at(); }); }
+  function legs(k, W, s0, s1, step, s, wide, foot) { posts(W, s0, s1, step, 3.4).forEach(function (a) { var q = W.at(a), w = wide || W.hw - 1; k.at(q.x, q.z, q.yaw); k.box(0, 0, W.hw * 2 - 0.6, 0.9, q.y - 2.4, q.y - 1.1, s, { plain: true, under: true, top: null }); [-1, 1].forEach(function (m) { k.box(m * w, 0, 0.8, 0.8, foot || -0.2, q.y - 2.4, s, { plain: true, top: null }); k.box(m * w, 0, 1.4, 1.4, foot || -0.2, 0.7, 'conc', { plain: true }); var lx = q.x - q.tz * m * w, lz = q.z + q.tx * m * w; if (RP.Roads.near(lx, lz, 16).every(function (n) { return n.e.deck || n.d > n.e.w / 2 + 0.7; })) { solid(k, W, q, m * w, 0, 0.45, 0.45, -0.2, q.y - 2.4); } });   /* (something to bump into and to hide behind, unless it stands in a lane) */ k.at(); }); }
   function flag(k, x, y, z, yaw) { k.at(x, z, yaw, y); k.tube([[0, 0, 0], [0, 13, 0]], [0.16, 0.08], 6, 'steel'); for (var i = 0; i < 7; i++) for (var j = 0; j < 3; j++) { var c = i > 2 && j === 0 ? 'stripe2' : 'stripe' + (i % 2), y0 = 8.4 + i * 0.6, w = function (t) { return Math.sin(t * 2.2) * 0.35; }, a = [j * 2.3, y0, w(j)], b = [j * 2.3 + 2.3, y0, w(j + 1)], d = [b[0], y0 + 0.6, b[2]], e = [a[0], y0 + 0.6, a[2]]; k.quad(a, b, d, e, c); k.quad(b, a, e, d, c); } k.at(); }
 
   B.kit = { Way: Way, path: path, free: free, bar: bar, posts: posts, solid: solid, beam: beam, lean: lean, road: road, paint: paint, pieces: pieces, hang: hang, hangers: hangers, arcade: arcade, legs: legs, flag: flag };
 
   // ------------------------------------------------------------------ the raised highways, the ramps round Grand Central, the Pulaski Bridge
   function viaduct(W, i) {
-    var st = W.d.style, park = st === 'park', id = 'viaduct' + i + '_'; var m = W.at(W.len / 2);
-    L.add(id, { x: m.x, z: m.z, near: 0, group: 'v' + i, seen: 1300, cut: i === 11 || i === 10 ? [[-1388.1, -2001, 2]] : [], shell: function (k) { road(k, W, { deep: park ? 1 : 1.5, edge: park ? 'lime' : 'conc', under: park ? 'lime' : 'girder', wall: park ? 1.05 : 0.95 }); if (park) legs(k, W, 0, W.len, 9, 'lime', W.hw - 0.8); else legs(k, W, 0, W.len, 22, W.at(W.len / 2).y > 9 ? 'conc' : 'girder', W.hw - 1); } });
+    if (W.d.gap) for (var s0 = -1, s = 0; s <= W.len + 1; s += 2) { var dn = s <= W.len && W.at(s).y < 5; if (dn && s0 < 0) s0 = s; if (!dn && s0 >= 0) { free(W, s0, Math.min(s, W.len), W.hw - 1.4, 5); s0 = -1; } }   // (no tree, shed or fence comes up through its low ends)
+    var st = W.d.style, park = st === 'park', fdr = W.d.name === 'FDR Drive', id = 'viaduct' + i + '_'; var m = W.at(W.len / 2);
+    L.add(id, { x: m.x, z: m.z, near: 0, group: 'v' + i, seen: 1300, cut: i === 11 || i === 10 ? [[-1388.1, -2001, 2]] : [], shell: function (k) { road(k, W, { deep: park ? 1 : 1.5, edge: park ? 'lime' : fdr ? 'fdrSteel' : 'conc', under: park ? 'lime' : fdr ? 'fdrSteel' : 'girder', wall: park ? 1.05 : 0.95 }); if (park) legs(k, W, 0, W.len, 9, 'lime', W.hw - 0.8); else legs(k, W, 0, W.len, fdr ? 16 : 22, fdr ? 'fdrPost' : W.at(W.len / 2).y > 9 ? 'conc' : 'girder', W.hw - 1);   /* the FDR: grey-blue steel on pale posts */ } });
     pieces(id, W, 0, W.len, function (k, a, b) { paint(k, W, a, b, { lamps: park ? null : 'girder' }); }, null);
   }
 

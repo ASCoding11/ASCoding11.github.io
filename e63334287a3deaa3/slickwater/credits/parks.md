@@ -44,6 +44,8 @@ The memorial's pools: the dark stone, the thin veil of water and the trough behi
 
 Greenacre Park: the falls, the terrace and the heights of the side walls were measured in the city's laser scan; the stones and planting are our own.
 
+Bethesda Terrace: the hall's tiles, its painted panels and the carving on the stairs are patterns of our own in the spirit of the place, not copies.
+
 No picture, map or 3D data of Google was used.
 
 Heights and places of Belvedere Castle's terrace, hall, block, towers and pavilion: measured in NOAA's laser scan of New York of 2017 (data set 9306, public domain). The East River walk at 53rd to 60th Street was compared with open photos by motocultrice on Panoramax (CC BY-SA 4.0), looked at only; none is in the game.

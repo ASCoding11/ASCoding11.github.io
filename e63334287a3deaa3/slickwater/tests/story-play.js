@@ -53,6 +53,7 @@ async function run(b, at, max) {
         const mm = RP.Run.cur; if (!mm || G.over) return false; if (G.loading) return true; if (G.player && RP.Rooms && RP.Rooms.list.some(r => r.st === 'coming' && r.d < 12)) { RP.sys.get('rooms').frame(.016, .016, false); return 'room'; } const s = mm.def.steps[mm.step], p = G.player;
         if (T.choice && T.choice.time - T.choice.left > 1.5 || T.choice && !T.choice.time) T.pick(picks.length ? picks.shift() : T.choice.def); if (p.vehicle && !p.vehicle.driven) p.vehicle.ctl = null; if (!K.locked && !K.going && B.BOT[id][s.id]) { key('interact', false); B.BOT[id][s.id](mm); } else { R.move(p.vehicle ? 0 : 0, 0); key('interact', false); }
         if (RP.In.keys && RP.In.keys.interact) { key('interact', true); RP.In.keys.interact = false; } if (p.vehicle) { const v = p.vehicle, u = v.ctl || { brake: 1 }; R.move(-(u.steer || 0), u.brake > 0 ? v.v > 0.3 ? -Math.max(0.3, u.brake) : 0 : u.throttle || 0); } p.hp = Math.max(p.hp, 60); RP._noDraw = true; R.tick(); RP._noDraw = false;
+        if (p.pos.x > 1450 && RP.Roads.over(p.pos.x, p.pos.z) > 0 && W.over !== s.id) { W.over = s.id; L.push('OVER THE RIVER in ' + s.id + ' at ' + Math.round(p.pos.x) + ',' + Math.round(p.pos.z)); }
         if (RP.Run.cur && RP.Run.cur.step !== mm.shownStep) { mm.shownStep = RP.Run.cur.step; return 'step'; }
       } return true;
     };
