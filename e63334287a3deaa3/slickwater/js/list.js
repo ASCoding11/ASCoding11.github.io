@@ -235,6 +235,7 @@
       city/landmarks/downtowntowers
       city/landmarks/timessquare-avenues
       city/landmarks/motorrow
+      city/landmarks/eighthavenue
       city/landmarks/sixthavenue
       city/landmarks/sixthavenue2
       city/landmarks/sidestreets
