@@ -70,7 +70,7 @@
     // the light on the way from the lamp's head to the ground: what stands between throws a shadow
     var SEE = 'float see(vec2 p, vec3 h){ for (int i = 0; i < 9; i++) { float f = (float(i) + 0.7) / 9.5; if (roof(mix(p, h.xy, f)) > h.z * f + 1.2) return 0.0; } return 1.0; }\n';
     lampM = mat('attribute vec4 aA; attribute vec4 aB; attribute vec3 aC; varying vec2 vP; flat varying vec4 vA; flat varying vec4 vB; flat varying vec3 vC; void main(){ vec2 h = aA.xy + aA.zw * aB.x; vB = aB; if (aB.z < 13.5) vB.z = 24.0; vP = h + (position.xy * 2.0 - 1.0) * vB.z; vA = vec4(h, aA.zw); vC = aC; gl_Position = at(vP); }',
-      SEE + 'varying vec2 vP; flat varying vec4 vA; flat varying vec4 vB; flat varying vec3 vC; void main(){ vec2 d = vP - vA.xy; float a = d.x * vA.w - d.y * vA.z, c = dot(d, vA.zw), h = max(vB.y, 5.0), e = 1.0 - smoothstep(0.55, 1.0, length(d) / vB.z); if (e <= 0.0) discard;' +
+      SEE + 'varying vec2 vP; flat varying vec4 vA; flat varying vec4 vB; flat varying vec3 vC; void main(){ vec2 d = vP - vA.xy; float a = d.x * vA.w - d.y * vA.z, c = dot(d, vA.zw), h = max(vB.y, 5.0) * (vB.z > 30.0 ? 1.5 : 1.0), e = 1.0 - smoothstep(0.55, 1.0, length(d) / vB.z); if (e <= 0.0) discard;' +
       ' a /= h * 1.45; c /= h * (c < 0.0 ? 0.85 : 1.15); float k = pow(1.0 + a * a + c * c, -1.7) * e, s = see(vP, vec3(vA.xy, vB.y)); vec3 E = vC * (k * s + 0.030 * e); gl_FragColor = vec4(E, (E.r + E.g + E.b) * vB.w); }');
     // the shops along a wall: light through every window that is open, falling across the sidewalk
     shopM = mat('attribute vec4 aA; attribute vec4 aB; attribute vec4 aC; varying vec2 vP; varying vec2 vQ; flat varying vec4 vB; flat varying float vL; void main(){ vec2 d = aA.zw - aA.xy; float l = max(length(d), 0.01); d /= l; float s = position.x * (l + 6.0) - 3.0, o = position.y * 11.0; vP = aA.xy + d * s + vec2(-d.y, d.x) * o; vQ = vec2(s - l * 0.5, o); vB = aB; vL = l; gl_Position = at(vP); }',
@@ -138,7 +138,7 @@
       if (v !== 2) for (var j = 0; j < 8; j++) { var ux = Math.cos(j * 0.7854), uz = Math.sin(j * 0.7854); if (RP.City.kind(X + ux * 4, Z + uz * 4) === 0) { dx += ux; dz += uz; } }
       var dl = Math.hypot(dx, dz); if (dl > 0.1) { dx /= dl; dz /= dl; } else { dx = 1; dz = 0; }
       if (v === 0 && dl > 0.1 && RP.City.kind(X + dx * 11, Z + dz * 11) === 0) v = 3;   // (a road that wide is an avenue)
-      I = sd > 0.985 ? 0 : [1.0, 0.9, 0.75, 1.25][v] * (0.85 + 0.3 * ((sd * 13.7) % 1)); N.color(sd, v === 3 ? 1 : 0, c); l.push(X, Z, dx, dz, 0, q4[i + 1] - 0.15, [22, 18, 13, 27][v], 0, c[0] * I, c[1] * I, c[2] * I, sd);
+      I = sd > 0.985 ? 0 : [1.0, 0.9, 0.75, 1.25][v] * (0.85 + 0.3 * ((sd * 13.7) % 1)); N.color(sd, v > 2 ? 1 : 0, c); l.push(X, Z, dx, dz, 0, q4[i + 1] - 0.15, [22, 18, 13, 36][v], 0, c[0] * I, c[1] * I, c[2] * I, sd);
     }
     s = RP.Shopfront.lights(t);
     t.night = { lamps: hw ? new Float32Array(l) : l, shops: new Float32Array(s) }; return t.night;
@@ -162,7 +162,7 @@
   function redInit() {
     var g = quadG(), m = glow.material, a = 'vC = vec4(aB.rgb * uK.x * on, big);'; if (m.vertexShader.indexOf(a) < 0) console.warn('red lights');
     redM = new T.ShaderMaterial({ uniforms: Object.assign({}, m.uniforms, { uPx: { value: 0.002 }, uK: { value: new T.Vector3(1, 2, 1.5) }, uT: RP.windU }), transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false, fragmentShader: m.fragmentShader,
-      vertexShader: 'uniform float uT;\n' + m.vertexShader.replace(a, 'vC = vec4(aB.rgb * uK.x * (aA.w < 0.0 ? 0.8 : 0.12 + 1.3 * smoothstep(0.25, 0.75, 0.5 + 0.5 * sin(uT * 3.1 + aA.w * 40.0))), big);') });
+      vertexShader: 'uniform float uT;\n' + m.vertexShader.replace('d * uPx * 5.0 / s', 'd * uPx * 2.8 / s').replace(a, 'vC = vec4(aB.rgb * uK.x * exp(-d / 9000.0) * (aA.w < 0.0 ? 0.8 : 0.12 + 1.3 * smoothstep(0.25, 0.75, 0.5 + 0.5 * sin(uT * 3.1 + aA.w * 40.0))), big);') });
     redM.customProgramCacheKey = function () { return 'gb-red'; }; red = new T.Mesh(g, redM); red.frustumCulled = false; red.renderOrder = 8; red.visible = false; red.name = 'red lights'; R.scene.add(red);
   }
   function redFind() {
@@ -231,7 +231,7 @@
       if (glowDirty && (L.now || R.frame % 30 === 0)) lampHeads();
     }
     glow.visible = N.k > 0.02 && glowG.instanceCount > 0; wet.visible = wetW.visible = glow.visible && RP.wetU.value > 0.03; mov.visible = nMov > 0; movWet.visible = nMov > 0 && RP.wetU.value > 0.03 && S.lampK > 0.02;
-    if (S.lampK > 0.03) { if (!red) redInit(); if (!redDone) { var t0 = performance.now(); do redFind(); while (todo && (L.now || performance.now() - t0 < 1)); } redM.uniforms.uK.value.set(Math.min(1, S.lampK * 1.6), 2, 1.5); redM.uniforms.uPx.value = 2 * Math.tan(c.fov * Math.PI / 360) / Math.max(200, R.renderer.domElement.height); }
+    if (S.lampK > 0.03) { if (!red) redInit(); if (!redDone) { var t0 = performance.now(); do redFind(); while (todo && (L.now || performance.now() - t0 < 1)); } redM.uniforms.uK.value.set(Math.min(1, S.lampK * 1.6), 2, 0.75); redM.uniforms.uPx.value = 2 * Math.tan(c.fov * Math.PI / 360) / Math.max(200, R.renderer.domElement.height); }
     if (red) red.visible = redDone && S.lampK > 0.03;
     if (sea) { sea.visible = N.k > 0.02 && seaG.instanceCount > 0; movSea.visible = nMov > 0 && S.lampK > 0.02 && shore(c.position.x, c.position.z); }
     if (nMov) { movB.clearUpdateRanges(); movB.addUpdateRange(0, nMov * 8); movB.needsUpdate = true; movG.instanceCount = nMov; nMov = 0; }

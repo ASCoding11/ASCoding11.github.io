@@ -5,13 +5,13 @@ RP.Talk.write('road', `
 jonah: You're doing great.
   > Lo estás haciendo muy bien.
 jonah: That's not me. That's the car. I was talking to the car.
-  > No yo. El carro. Le hablaba al carro.
+  > No yo. El auto. Le hablaba al auto.
 == j2 chat
 jonah: Nobody parks like that. That's a cry for help.
   > Nadie se estaciona así. Eso es un grito de auxilio.
 == j3 chat
 jonah: If I ever get a house, it's getting a driveway.
-  > Si algún día tengo casa, va a tener entrada para el carro.
+  > Si algún día tengo casa, va a tener entrada para el auto.
 [wait 1]
 jonah: Just the driveway, maybe. House later.
   > O nomás la entrada. La casa, después.
@@ -68,7 +68,7 @@ mara: Four cameras on that corner. Two of them work.
   > Cuatro cámaras en esa esquina. Dos funcionan.
 == m4 chat
 mara: If everybody left one car length, nobody would ever have to stop.
-  > Si todos dejaran un carro de distancia, nadie tendría que parar nunca.
+  > Si todos dejaran un auto de distancia, nadie tendría que parar nunca.
 mara: I've done the math. I've got nobody to show it to.
   > Hice las cuentas. No tengo a quién enseñárselas.
 == m5 chat

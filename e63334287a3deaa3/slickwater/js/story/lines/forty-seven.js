@@ -94,7 +94,7 @@ jonah: One friend. Who do we bring?
 - Dov: knows which stones are real -> withdov
   > Dov: sabe qué piedras son de verdad
 - Odell: a better car, waiting -> withodell
-  > Odell: un mejor carro, esperando
+  > Odell: un mejor auto, esperando
 
 == withfenn
 [do friend fenn]

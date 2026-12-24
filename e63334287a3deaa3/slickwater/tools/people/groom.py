@@ -98,7 +98,8 @@ def fur(h, kind, st, put, a):
     for k in range(1, K + 1):
         f = k / K; x = x + tang(D, no) * step[:, None]; s2, no = hd.out(x); x = x + no * ((.0030 if kind == 'under' else .0004) + ln * sd * f - s2)[:, None]
         Pp.append(x.copy()); Nn.append(unit(no + tang(D, no) * .25 * run)); U.append(np.clip(.5 + g / .6, 0, 1)); M.append(np.c_[np.full(len(P), f), on, dv])
-    m = len(P); lay = lambda ks: np.concatenate([T0 + (k - 1) * m for k in ks]); far = [K] if kind == 'under' else [K, max(1, round(K * .5))]; print('fur', kind, 'net', len(T0), 'layers', K)
+    m = len(P); lay = lambda ks: np.concatenate([T0 + (k - 1) * m for k in ks]); far = [K] if kind == 'under' else [max(2, round(K * .68)), max(1, round(K * .36))]      # (not the outermost: so few hairs reach it that from 3 m on they are loose specks against the sky)
+    print('fur', kind, 'net', len(T0), 'layers', K)
     return dict(pos=put(np.concatenate(Pp)), nrm=np.concatenate(Nn), uv=np.concatenate(U), mat=np.concatenate(M), idx=lay(range(K, 0, -1)), idx2=lay(far), long=False, fur='curl' if kind in ('coils', 'afro', 'curly') else 'hair')
 
 def grow(h, style, put, a, body=None):

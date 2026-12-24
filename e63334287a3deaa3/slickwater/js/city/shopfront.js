@@ -6,7 +6,7 @@
  * walls in one line, by where its middle is) and gives each wall two numbers, aShop: where the front's shops begin in that picture, and how many cells
  * of about a metre and a half it has. A front that isn't found gets a street floor without shops.
  *
- *   tShop, 1024 wide: first the cells, a texel each [shop low, shop high, cells back to the shop's first, its cells], then the shops, 8 texels each (PACK)
+ *   tShop, 1024 wide: first the cells, a texel each [shop low, shop high, cells back to the shop's first, its cells; from shop 65,536 on these two change places], then the shops, 8 texels each (PACK)
  *   tWin: 52 pictures of goods for the windows (tools/shops/windows.py), one for each `display`
  *   tSigns: six sheets of distances to the edge of a letter (tools/signs/pack.py), so the letters stay sharp and can be lit, raised or made of neon
  *
@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 28;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 33;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
@@ -171,8 +171,8 @@
   function read(buf) {
     view = new DataView(buf); var n = view.getUint32(0, true), o = 4 + n, i, j, l = [], cells = 0, shops = 0, W = 1024; o += -o & 3; head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))); tiles = {};
     for (n = view.getUint32(o, true), o += 4, i = 0; i < n; i++) { var t = { o: o + 4, n: view.getUint16(o + 2, true), id: (view.getInt8(o) + 64) * 128 + view.getInt8(o + 1) + 64 }; tiles[view.getInt8(o) + '_' + view.getInt8(o + 1)] = t; t.base = cells; t.first = shops; front(t).forEach(function (f) { cells += f.nc; shops += f.shops.length; }); o = t.end; l.push(t); }
-    var H0 = Math.ceil(cells / W), H = H0 + Math.ceil(shops * 8 / W), A = new Uint8Array(W * H * 4); S.count = shops;
-    l.forEach(function (t) { list(t, true).forEach(function (f) { f.shops.forEach(function (s, j) { var id = f.first + j, q; for (q = 0; q < s.c; q++) { var a = (f.base + s.at + q) * 4; A[a] = id & 255; A[a + 1] = id >> 8; A[a + 2] = q; A[a + 3] = s.c; } pack(A, (H0 * W + id * 8) * 4, s); }); }); });
+    var H0 = Math.ceil(cells / W), H = H0 + Math.ceil(shops * 8 / W), A = new Uint8Array(W * H * 4); S.count = shops; if (shops > 131071) console.error('more shops than tShop can number');
+    l.forEach(function (t) { list(t, true).forEach(function (f) { f.shops.forEach(function (s, j) { var id = f.first + j, q; for (q = 0; q < s.c; q++) { var a = (f.base + s.at + q) * 4; A[a] = id & 255; A[a + 1] = id >> 8; A[a + 2] = id > 65535 ? s.c : q; A[a + 3] = id > 65535 ? q : s.c; } pack(A, (H0 * W + id * 8) * 4, s); }); }); });
     var x = new T.DataTexture(A, W, H, T.RGBAFormat, T.UnsignedByteType); x.minFilter = x.magFilter = T.NearestFilter; x.generateMipmaps = false; x.unpackAlignment = 4; x.needsUpdate = true; U.tShop.value = x; S.ROW = H0;
   }
   // the sheets of letters: six layers, one byte a point
@@ -324,7 +324,7 @@
     'float icon(float id, vec2 p, vec2 dx, vec2 dy){ if (p.x < 0.0 || p.y < 0.0 || p.x > 1.0 || p.y > 1.0) return -9.0; vec2 k = vec2(0.0625, -0.0625); return (textureGrad(tSigns, vec3((mod(id, 16.0) + p.x) * 0.0625, 0.875 + (floor(id / 16.0) + 1.0 - p.y) * 0.0625, 5.0), dx * k, dy * k).r - 0.5) * 18.0; }',
     'DYES', 'HOURS'].join('\n').replace('DYES', S.DYE).replace('HOURS', S.HOURS);
   // at the top of the walls' main, once `ground` and `foot` are known
-  S.FIND = 'bool shop = false; vec4 sA = vec4(0.0), sB = vec4(0.0); if (vE.y > 0.5 && foot && ground) { float ci = clamp(floor(u / L * vE.y), 0.0, vE.y - 1.0); sA = shopT(vE.x + ci); sB = shopT(SHOPROW * 1024.0 + (sA.x + sA.y * 256.0) * 8.0); shop = sB.x > 0.5; sA.z = ci - sA.z; }';
+  S.FIND = 'bool shop = false; vec4 sA = vec4(0.0), sB = vec4(0.0); if (vE.y > 0.5 && foot && ground) { float ci = clamp(floor(u / L * vE.y), 0.0, vE.y - 1.0); sA = shopT(vE.x + ci); if (sA.z > sA.w) sA = vec4(sA.x, sA.y + 256.0, sA.wz); sB = shopT(SHOPROW * 1024.0 + (sA.x + sA.y * 256.0) * 8.0); shop = sB.x > 0.5; sA.z = ci - sA.z; }';
 
   S.GLSL = [
     '    float g = gh, sb = 0.0; bool side = L < 4.0;',
