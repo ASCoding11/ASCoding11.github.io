@@ -1,5 +1,5 @@
 // Somebody at the controls for tail-check.js (run in the page): turns the camera by the mouse, walks by the stick, presses what the screen offers.
-// BOT.run({ fps, end: 'case'|'door', mode: 'careful'|'clumsy' (wrong at every beat)|'rush'|'still'|'away'|'loses', from: step }) plays Forty Paces and says how it went.
+// BOT.run({ fps, end: 'case'|'door', mode: 'careful'|'clumsy' (wrong at every beat; or wrong: [ids])|'rush'|'still'|'away'|'loses', from: step }) plays Forty Paces and says how it went.
 window.BOT = (() => {
   const t = window.__RP__, G = RP.G, M = RP.M, HER_WAY = [[62.4, -20], [63.6, -12], [63, -7.6], [53, -7.6], [49.5, -8], [33, -8], [30, -8], [30, -12], [30.4, -20], [24, -20.4], [13.6, -20.4], [13, -10, 1], [24, -4.4, 1], [26.6, 2], [26.8, 8.6], [31, 12]];
   const pt = (o, x, z) => Math.hypot(o.x - x, o.z - z), r0 = v => typeof v === 'number' ? Math.round(v) : v;
@@ -17,21 +17,22 @@ window.BOT = (() => {
       G.civilians.forEach(c => { if (c.gone) return; const dx = c.pos.x - P.pos.x, dz = c.pos.z - P.pos.z, q = Math.hypot(dx, dz), b = M.wrap(Math.atan2(dx, dz) - a); if (q < 1.6 && Math.abs(b) < 0.9 && d > 1.4) a -= (b >= 0 ? 1 : -1) * (0.95 - Math.abs(b)); });   // (round people in the way)
       turn(look == null ? a : look); if (P.speed < 0.2) stuck += dt; else stuck = 0; if (stuck > 0.7) { a += 1.2; if (stuck > 1.5) { stuck = 0; nav.path = null; } } stick(a, sp == null ? 1 : sp); return d; };
     // the seven beats (tailbeats.js): what somebody does who reads the line on the screen, or gets every one of them wrong. True if that is all for this step
-    const TB = RP.TailBeats, bad = o.mode === 'clumsy', done = {};
-    const note = () => { const b = tl.bt; for (const id of TB.IDS) { const v = b[id], w = done[id] || (v === null ? null : done[id] = { from: Math.round(G.time - T0) }); if (w && v !== 0 && w.to == null) { w.to = Math.round(G.time - T0); w.v = v; } } st.beats = done; };
+    const TB = RP.TailBeats, bad = id => o.mode === 'clumsy' || (o.wrong || []).includes(id), done = {};
+    const note = () => { const b = tl.bt; if (st.lw == null) st.lw = tl.w; for (const id of TB.IDS) { const v = b[id], w = done[id] || (v === null ? null : done[id] = { from: Math.round(G.time - T0) }); if (w && v !== 0 && w.to == null) { w.to = Math.round(G.time - T0); w.v = v; w.up = tl.w - st.lw; } } st.lw = tl.w; st.beats = done; st.w = Math.max(st.w || 0, tl.w); };
     const beat = (P, him, vis, d) => {
       const b = tl.bt;
       const pick = ok => { if (RP.HUD.interact && ok) tap('interact'); };
-      if (b.paper === 0 && !bad) { const q = tl.sheet.position; if (him.mode === 'walk' && !tl.eyes.length || pt(P.pos, q.x, q.z) < 6) { go(q.x, q.z); pick(!m.looks.some(g => g.alive && g.spy > 0) && !tl.eyes.length); return true; } }
-      if (b.twin === 0 && bad && tl.twin.off) { go(tl.twin.pos.x, tl.twin.pos.z); return true; }
-      if (b.shade === 0) { if (bad) { if (d > 14) go(him.pos.x, him.pos.z); else still(); return true; } let k = null, kd = 1e9; RP.Tail.CROWD.forEach(c => { const q = pt(P.pos, c[0], c[1]); if (q < kd) { kd = q; k = c; } }); if (tl.blend) still(); else go(k[0], k[1]); return true; }
-      if (b.door === 0) { const q = bad ? tl.cross ? null : TB.TAKEN : TB.DOOR; if (q) { if (go(q.x, q.z, pt(P.pos, q.x, q.z) < 3 ? 0.6 : 1) < 0.5) still(); return true; } }
-      if (b.cut === 0 && (bad || o.cut)) { const Y = bad ? [[0, -56], [9, -57], [12, -56.6], [20, -51], [31, -47.5]] : [[0, -54.5], [8, -51.6], [20, -51], [31, -47.5]]; tl.leg = tl.leg || 0; t.press('sprint', bad && tl.leg > 0 && P.pos.x < 20); if (tl.leg < Y.length - 1 && pt(P.pos, Y[tl.leg][0], Y[tl.leg][1]) < 1.2) tl.leg++; go(Y[tl.leg][0], Y[tl.leg][1]); return true; }
-      if (bad && b.cut !== 0) t.press('sprint', false);
+      if (b.paper === 0 && !bad('paper')) { const q = tl.sheet.position; if (him.mode === 'walk' && !tl.eyes.length || pt(P.pos, q.x, q.z) < 6) { go(q.x, q.z); pick(!m.looks.some(g => g.alive && g.spy > 0) && !tl.eyes.length); return true; } }
+      if (b.twin === 0 && bad('twin') && tl.twin.off) { go(tl.twin.pos.x, tl.twin.pos.z); return true; }
+      if (b.shade === 0) { if (bad('shade')) { if (d > 14 || tl.blend) go(him.pos.x, him.pos.z); else still(); return true; } let k = null, kd = 1e9; RP.Tail.CROWD.forEach(c => { const q = pt(P.pos, c[0], c[1]); if (q < kd) { kd = q; k = c; } }); if (tl.blend) still(); else go(k[0], k[1]); return true; }
+      if (b.door === 0) { const q = bad('door') ? tl.cross ? null : TB.TAKEN : TB.DOOR; if (q) { if (go(q.x, q.z, pt(P.pos, q.x, q.z) < 3 ? 0.6 : 1) < 0.5) still(); return true; } }
+      if (b.cut === 0 && (bad('cut') || o.cut)) { const Y = bad('cut') ? [[0, -56], [9, -57], [12, -56.6], [20, -51], [31, -47.5]] : [[0, -54.5], [8, -51.6], [20, -51], [31, -47.5]]; tl.leg = tl.leg || 0; t.press('sprint', bad('cut') && tl.garden && P.pos.x < 20);   // (a run in the lane is noticed there, and is not this mistake)
+        if (tl.leg < Y.length - 1 && pt(P.pos, Y[tl.leg][0], Y[tl.leg][1]) < 1.2) tl.leg++; go(Y[tl.leg][0], Y[tl.leg][1]); return true; }
+      if (bad('cut') && b.cut !== 0) t.press('sprint', false);
       if (b.cut === 0 && !vis) { const q = G.objPos || { x: 14, z: -63 }; go(q.x, q.z); return true; }
-      if (b.hail === 0) { if (bad) { still(); return true; } go(tl.crier.pos.x, tl.crier.pos.z); pick(true); return true; }
-      if (b.walk === 0 && bad) { if (tl.pair.some(e => pt(P.pos, e.pos.x, e.pos.z) < 6)) still(); else go(35, -45); return true; }   // (keeps well away from the two of them)
-      if (b.walk === 0 && !bad) { const e = tl.pair, x = (e[0].pos.x + e[1].pos.x) / 2 - 0.9, z = (e[0].pos.z + e[1].pos.z) / 2, q = pt(P.pos, x, z); if (q < 0.4) still(); else go(x, z, q < 1.5 ? 0.6 : 1); return true; }
+      if (b.hail === 0) { if (bad('hail')) { still(); return true; } go(tl.crier.pos.x, tl.crier.pos.z); pick(true); return true; }
+      if (b.walk === 0 && bad('walk')) { if (tl.pair.some(e => pt(P.pos, e.pos.x, e.pos.z) < 6)) still(); else go(35, -45); return true; }   // (keeps well away from the two of them)
+      if (b.walk === 0 && !bad('walk')) { const e = tl.pair, x = (e[0].pos.x + e[1].pos.x) / 2 - 0.9, z = (e[0].pos.z + e[1].pos.z) / 2, q = pt(P.pos, x, z); if (q < 0.4) still(); else go(x, z, q < 1.5 ? 0.6 : 1); return true; }
       return false;
     };
     ['interact', 'sprint', 'fire', 'stealth', 'aim'].forEach(a => t.press(a, false)); still();
@@ -80,7 +81,7 @@ window.BOT = (() => {
     }
     still(); ['sprint', 'interact'].forEach(a => t.press(a, false)); if (!o.slice || G.over || m.losing) t.step(130, 1 / 60);   // (slice: stops part of the way, for a picture; go on with cont)
    
-    return Object.assign(st, { won: !!G.over && !m.losing, over: !!G.over, end: m.end, time: r0(G.time - T0), n: tl.n, lost: tl.lost, unseen: m.unseen, at: m.step, said: tl.said, result: document.getElementById('results').innerText.replace(/\n+/g, ' | ').slice(0, 300), me: [G.player.pos.x, G.player.pos.z].map(r0), him: [tl.mark.pos.x, tl.mark.pos.z, tl.mark.i, tl.mark.mode].map(r0), meter: +tl.meter.toFixed(2), out: r0(tl.out) });
+    return Object.assign(st, { won: !!G.over && !m.losing, over: !!G.over, end: m.end, time: r0(G.time - T0), n: tl.n, lost: tl.lost, w: tl.w, most: st.w || 0, unseen: m.unseen, at: m.step, said: tl.said, result: document.getElementById('results').innerText.replace(/\n+/g, ' | ').slice(0, 300), me: [G.player.pos.x, G.player.pos.z].map(r0), him: [tl.mark.pos.x, tl.mark.pos.z, tl.mark.i, tl.mark.mode].map(r0), meter: +tl.meter.toFixed(2), out: r0(tl.out) });
   }
   return { run, k: 0.0022 };
 })();
