@@ -4,7 +4,7 @@
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     // ---- title, before you play, loading
-    'Loading': 'Cargando', 'Loading the city': 'Cargando la ciudad', 'The streets are on their way': 'Las calles ya vienen', 'Something failed to load: {e}. Try reloading the page.': 'Algo no se cargó: {e}. Prueba a recargar la página.',
+    'Loading': 'Cargando', 'Loading the city': 'Cargando la ciudad', 'The streets are on their way': 'Las calles ya vienen', 'Streets: {a} of {b} blocks': 'Calles: {a} de {b} cuadras', 'Doors, signs and windows': 'Puertas, letreros y ventanas', 'Light and color: {a} of {b}': 'Luz y color: {a} de {b}', 'The people of the job': 'La gente del trabajo', 'Something failed to load: {e}. Try reloading the page.': 'Algo no se cargó: {e}. Prueba a recargar la página.',
     'A garage, a debt and one unfinished job. Two people who haven\'t spoken in six years. The whole city to take it from.': 'Un taller, una deuda y un trabajo sin terminar. Dos personas que llevan seis años sin hablarse. Y toda la ciudad para llevárselo.',
     // who speaks, in the subtitles, and cars with a plain name
     'Best man': 'Padrino', 'Receptionist': 'Recepción', 'Guest': 'Invitado', 'Patrol radio': 'Radio de la Patrulla', 'Bastion radio': 'Radio de Bastion', 'Officer': 'Agente', 'Crew': 'Equipo', 'Host': 'Anfitrión', 'Auctioneer': 'Subastador', 'Seller': 'Vendedor', 'Captain': 'Capitán', 'Someone': 'Alguien',
