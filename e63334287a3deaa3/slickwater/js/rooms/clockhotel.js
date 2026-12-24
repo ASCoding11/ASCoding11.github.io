@@ -33,7 +33,7 @@
         if (!RP.Cash.pay(60, 'hotel')) return; var to = night() ? 8 : 20; RP.HUD.fade(function () { RP.Clock.set(to); var w = P(); w.hp = w.maxHp || 100; sub(to === 8 ? 'Good morning. Breakfast was at seven.' : 'Good evening. You missed a very quiet afternoon.'); }); } });
       use('talk', { at: p.clock, r: 1.6, get label() { return RP.t('Ask the desk clerk the time'); }, when: function () { return calm() && !!(RP.Rob && RP.Rob.state('clockhotel')); }, fn: function () { sub(SAYS[said++ % SAYS.length]); } });
       use('shine', { at: p.shine, r: 1.4, hold: 1, get label() { return RP.t('Get a shoe shine') + ' · $6'; }, when: function () { return calm() && RP.G.time > shine && !(RP.Police && RP.Police.seen); }, fn: function () {
-        if (!RP.Cash.pay(6, 'shine')) return; shine = RP.G.time + 240; RP.HUD.fade(function () { RP.Clock.set((RP.Clock.h + 0.25) % 24); var w = P(); w.hp = Math.min(w.maxHp || 100, w.hp + 20); RP.emit('sub', RP.t('Your shoes now look better than you do.'), 3); }); } });
+        if (!RP.Cash.pay(6, 'shine')) return; shine = RP.G.time + 240; RP.HUD.fade(function () { RP.Clock.set((RP.Clock.h + 0.25) % 24); var w = P(); w.hp = Math.min(w.maxHp || 100, w.hp + 20); if (RP.Sit) { var L = r.loc(p.shine.x, p.shine.z), c = r.at(-4.6, 0, L.z); RP.Sit.down({ x: c.x, y: p.shine.y + 0.48, z: c.z }, r.yaw + Math.PI / 2, p.shine, 2.5); } RP.emit('sub', RP.t('Your shoes now look better than you do.'), 3); }); } });
     },
     leave: function () { ids.forEach(RP.Use.del); home(); },
     step: function (r) {

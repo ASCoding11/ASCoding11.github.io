@@ -391,6 +391,7 @@
     rooms: `
       rooms
       rooms/rob
+      rooms/sit
       rooms/lift
       rooms/garage
       rooms/diner
