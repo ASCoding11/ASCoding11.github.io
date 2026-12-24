@@ -117,6 +117,28 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.187.1', title: 'Boostball: Comet, Viper and Brick get their cleaner look back', kind: 'fix',
+     cover: 'Cleaner cars', tags: ['Boostball'], items: [
+      'Comet, Viper and Brick have their smooth, rounded shapes again.',
+      'They drive and hit exactly as before.']},
+    {date: '2026-12-23', version: '2.187', title: 'Canvas Wrapped: your school year, played back', kind: 'feature',
+     items: [
+      'See your top courses, your peak hour and your closest call before a deadline, from your own Canvas.',
+      'Find out what kind of student you are, then save a picture to share.']},
+    {date: '2026-12-23', version: '2.186.1', title: 'Trailer: ivy climbs Nassau Hall', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The trailer\'s Nassau Hall now wears the same green ivy as the Princeton you can walk around in Explore, climbing between its windows.',
+      'The trailer\'s picture on the home page is a new still, with the tiger at full gallop.']},
+    {date: '2026-12-23', version: '2.186', title: 'Deepword: a darker, sharper sea', kind: 'feature',
+     cover: 'Into darker water', tags: ['Deepword'], items: [
+      'The sea is darker and drawn in much finer pixels, with a depth ruler down the side.',
+      'Your answer stays on screen until you press Next.',
+      'No more checkmark while you type: send your answer to find out if it counts.',
+      'New art for all six creatures, and a new dive log on the results.']},
+    {date: '2026-12-23', version: '2.185.1', title: 'Trailer: the tiger gallops like a real one', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The tiger\'s run in the trailer is rebuilt from a real gallop: four paws landing one after another, a back that folds and stretches, a level head and a trailing tail.',
+      'Its paws now stay put where they land, and its fast legs blur the way they do on film.']},
     {date: '2026-12-23', version: '2.185', title: 'Explore: ivy on Princeton\'s walls', kind: 'feature',
      tags: ['Explore'], link: {text: 'Go to Princeton', href: '/explore/princeton/'}, items: [
       'Nassau Hall, East Pyne and four more Princeton buildings now wear the ivy they have in real life.',

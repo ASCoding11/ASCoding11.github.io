@@ -75,7 +75,7 @@
     id: 'piazza', num: 2, title: 'Saint\'s Square', where: 'Piazza Duomo, Amalfi · late afternoon',
     blurb: 'Your contact is pinned down in the cathedral porch at the top of the steps, and Halcyon\'s men hold the square. Come in through the Porta della Marina, clear the piazza, and get to the porch. Use the fountain, the stall and the van for cover.',
     tips: ['Tip: shoot from cover, then duck back to reload. Your armour does not stop everything.', 'Tip: a grenade moves men who will not leave their cover.', 'Tip: first aid and armour lie at the edges of the square.'],
-    atmos: 'golden', start: { x: 0.5, z: 11, y: 2.6, yaw: Math.PI }, alert: true, reinforce: false, armour: 100,
+    atmos: 'late', start: { x: 0.5, z: 11, y: 2.6, yaw: Math.PI }, alert: true, reinforce: false, armour: 100,
     loadout: { corsa: 60, tern: 150, breaker: 30, frag: 3, smoke: 1, _start: 'tern' },
     setup: function (m) {
       // the café is full; everybody runs when it starts
@@ -137,7 +137,6 @@
   }
 
   // ------------------------------------------------------------------ mission 3: the coast road
-  function chasers() { return RP.Vehicles.list.filter(function (v) { return v.ai && !v.dead && !v.ai.out; }).length; }
   RP.missions.stranded = stranded;   // (jobs.js too)
   function stranded(m, dt) {
     // on foot, or sitting in a wreck, with nothing to drive: after 8 s a car stands on the road, near enough to run to, out of sight if it can be
@@ -148,9 +147,7 @@
   }
   function pursuit(m, dt, want, level) {
     stranded(m, dt);
-    // keep Halcyon on your tail: up to `want` cars, a new one every so often from behind; the alert stays up
-    m.chT = (m.chT == null ? 4 : m.chT) - dt;
-    if (m.chT <= 0 && chasers() < want && RP.G.player.vehicle) { RP.Vehicles.chaser(75 + Math.random() * 30); m.chT = 11 + Math.random() * 6; RP.AI.line && RP.emit('sub', 'Radio: ' + ['He is on the coast road, heading east!', 'Second car, close up on him!', 'Run him off the road!'][Math.floor(Math.random() * 3)], 3); }
+    RP.Pursuit.direct(dt, want);   // up to `want` of Halcyon's saloons on your tail; the alert stays up
     m.alT = (m.alT || 0) - dt; if (m.alT <= 0) { m.alT = 2; RP.Alert.floor = level; if (RP.Alert.level < level) RP.Alert.set(level); RP.Alert.seen(RP.G.player.pos); }
   }
   function spareCar(p) {
@@ -169,26 +166,43 @@
     blurb: 'You have the ledger and Halcyon knows it. A Brezza Spider is waiting on the waterfront: take the coast road east, through the tunnels and over the viaduct, down into the next town, and out to sea on the launch at its pier. Their saloons will be on your tail and they have a helicopter.',
     tips: ['Tip: ease off before the bends. A scrape along the wall costs less than a crash.', 'Tip: you can shoot from the car. Aim for the driver.', 'Tip: if the car is finished, keep moving. Another one will be left on the road.'],
     footTips: ['Tip: shoot from cover, then duck back to reload. Your armour does not stop everything.', 'Tip: if the car is finished, keep moving. Another one will be left on the road.'],
-    atmos: 'golden', start: { x: 23, z: 18.4, y: 2.6, yaw: 1.7 }, out: { x: 1361.9, z: 40 }, alert: true, reinforce: false, armour: 100, traffic: true,
+    atmos: 'golden', start: { x: 23, z: 18.4, y: 2.6, yaw: 1.7 }, out: { x: 1361.9, z: 40 }, alert: true, reinforce: false, armour: 100, traffic: true, quiet: 90,
+    // Halcyon's two road blocks (js/roadblock.js): one past the belvedere, one at the top of the long climb
+    blocks: [
+      { s: 587, from: 306, cars: [[0, -1.95, 62], [14, -3.15, 176]], bar: [0.6, 2.0, 3.1], gas: [-2.5, -2.9], over: 0, men: [['enforcer', 1.9, -2.7], ['sentry', 2.6, -0.8], ['sentry', 16.8, -2.6]],
+        say: [[215, 'Radio: Road block in place at the lemon terraces. They will not get past it.', 4], [118, 'Radio: Road block ahead! Go through the barrier on the sea side, or put a round in those gas bottles.', 5]] },
+      { s: 1380, from: 1160, cars: [[0, -2.35, 38], [0, 1.62, -38]], gas: [-3.4, 2.7], over: 1, men: [['elite', 2.9, -2.6], ['enforcer', 3, 1.9], ['shotgunner', 4.4, -0.2]],
+        say: [[190, 'Radio: Second road block, top of the climb. Stop them there!', 3.5], [105, 'Radio: Two cars nose to nose. Ram them where they meet, or blow the bottles.', 4.5]] }
+    ],
     loadout: { corsa: 90, vespa: 192, frag: 2, _start: 'corsa' },
     setup: function (m) {
-      pickup('mod:extmag', 22, 22, 2.6); pickup('health', 468, 39, 33.8); pickup('armour', 1456, -58, 20); pickup('health', 1392, -27, 7.6); pickup('ammo', 1420, 0, 3.4);
-      for (var i = 0; i < 5; i++) RP.AI.spawnCiv({ x: 4 + i * 3, z: 24 + (i % 2) * 2 }, { wander: 6 });
+      pickup('mod:extmag', 22, 22, 2.6); pickup('health', 468, 39, 33.8); pickup('armour', 1455.4, -52.8, 20); pickup('health', 1453.4, -54.2, 20); pickup('health', 1392, -27, 7.6); pickup('ammo', 1420, 0, 3.4);
+      // people on the waterfront, clear of the road you drive off along
+      [[-6.2, 11.4, 1.2, 1], [-5.1, 11.9, -2.0, 1], [2.4, 20.6, 0.6, 1], [3.5, 21.2, -2.5, 1], [-20, 14, 0, 0]].forEach(function (q) { RP.AI.spawnCiv({ x: q[0], z: q[1], yaw: q[2] }, { wander: q[3] ? 0 : 5, talk: !!q[3] }); });
+      // Halcyon's men in the far town, between the street's end and the launch: the walk past the church, its square, the promenade, the pier
+      guard('sentry', 1408, -19, Math.PI / 2, { patrol: [V(1422, -19), V(1402, -19.5), V(1397, -31), V(1402, -19.5)] });
+      guard('enforcer', 1391, -28.5, Math.PI / 2); guard('sentry', 1385.5, -23, Math.PI / 2);
+      guard('enforcer', 1395, -4, Math.PI, { holds: true });
+      guard('sentry', 1366, 18.4, Math.PI, { y: 1.7, holds: true }); guard(RP.settings.difficulty === 'hard' ? 'elite' : 'enforcer', 1366.4, 31.2, Math.PI, { y: 1.7, holds: true });
     },
     steps: [
       { text: 'Take the Brezza Spider', sub: { keys: 'Any car will do. E by the door. W and S drive, A and D steer, Space is the handbrake.', pad: 'Any car will do. Y by the door. The left stick drives and steers, A is the handbrake.', touch: 'Any car will do. Tap Drive by the door. The left thumb steers; Go and Brake are on the right.' }, at: V(30, 17.5, 2.9),
         check: function (m) { return !!RP.G.player.vehicle; } },
       { text: 'Take the coast road east', sub: 'Through the first tunnel to the belvedere', at: V(466, 36, 33.8), checkpoint: true,
-        enter: function (m) { ensureCar(); m.chT = 9; },
-        check: function (m, dt) { pursuit(m, dt, 1, 2); return RP.G.player.pos.x > 440; } },
-      { text: 'Keep going: over the viaduct', sub: 'They have called in the helicopter', at: V(880, 16, 32), checkpoint: true,
-        enter: function (m) { ensureCar(); m.chT = 3; },
+        enter: function (m) { ensureCar(); },
+        // (their helicopter is waiting where the first tunnel ends)
+        check: function (m, dt) {
+          var x = RP.G.player.pos.x; if (!m.air && x > 298 && RP.G.player.vehicle) { m.air = true; m.alT = 0; RP.Alert.floor = 4; RP.Alert.set(4, null, true); RP.Heli.meet(); }
+          pursuit(m, dt, x > 190 ? 2 : 1, m.air ? 4 : 2); return x > 440;
+        } },
+      { text: 'Keep going: over the viaduct', sub: 'Swerve when the helicopter fires down the road', at: V(880, 16, 32), checkpoint: true,
+        enter: function (m) { ensureCar(); },
         check: function (m, dt) { pursuit(m, dt, 2, 4); return RP.G.player.pos.x > 870; } },
       { text: 'Through the second tunnel and down into the town', sub: 'Follow the street down to the piazzetta', at: V(1458, -56, 20), checkpoint: true,
-        enter: function (m) { ensureCar(); m.chT = 3; },
-        check: function (m, dt) { pursuit(m, dt, 2, 4); return near(RP.G.player, { x: 1458, z: -56 }, 16); } },
+        enter: function (m) { ensureCar(); },
+        check: function (m, dt) { pursuit(m, dt, RP.Pursuit.you().s > 1500 ? 1 : 2, 4); return near(RP.G.player, { x: 1458, z: -56 }, 16); } },   // (one car comes down into the town after you)
       { text: 'Get down to the pier', sub: 'The stair lane by the piazzetta leads to the church and the beach. The launch is at the gangway.', at: V(1361.9, 40, 1), checkpoint: true, boat: true,
-        enter: function (m) { RP.Alert.floor = 0; RP.Alert.set(Math.max(RP.Alert.level, 3)); },
+        enter: function (m) { RP.Alert.floor = 0; RP.Alert.set(Math.max(RP.Alert.level, 3)); RP.emit('sub', 'Radio: On foot from here. They have men by the church, and two more on the pier.', 4.5); },
         check: function (m) { var p = RP.G.player; return !!(p.vehicle && p.vehicle.ty.water); } },
       { text: 'Head out to sea', sub: 'South, away from the coast', at: V(1360, 210, 0),
         check: function (m) { return RP.G.player.pos.z > 190; } }

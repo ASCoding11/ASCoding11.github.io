@@ -441,8 +441,8 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   ok(o.S.fore.L === 0 && o.S.fore.on && o.S.fore.mode === 'half' && o.S.sup === 0 && o.S.plan.L === 0 && o.S.mines[0].brk === 0 && o.S.stats.wakes === 0, 'a save from before helpers loads with none');
   const j = MLCore.create({ fore: { L: 99, mode: 'evil' }, sup: -2, plan: 'x', mines: [{ brk: 50, shafts: [{ app: 99, mgr: true }] }] });
   ok(j.S.fore.L === D.HELP.fore.max && j.S.fore.mode === 'half' && j.S.sup === 0 && j.S.plan.L === 0 && j.S.mines[0].brk === D.HELP.brk.max && !('app' in j.S.mines[0].shafts[0]), 'junk helper values are cleaned');
-  const p = fresh(); p.S.cash = 1e12; p.buyHelp('fore', 0); p.buyHelp('brk', 0); p.hire(0, 'lift'); p.S.runEarn = p.S.starEarn = 3e7; p.prestige();
-  ok(p.S.fore.L === 1 && p.S.mines[0].brk === 0 && !p.S.mines[0].lift.boss, 'cashing in keeps the company\'s Foreman, Supervisor and Planner, and resets each mine\'s managers and break room');
+  const p = fresh(); p.S.cash = 1e12; p.buyHelp('fore', 0); p.buyHelp('brk', 0); p.hire(0, 'lift'); p.hire(0, 'yard'); p.build(0); p.hire(0, 'shaft', 1); p.S.runEarn = p.S.starEarn = 3e7; p.prestige(); p.S.cash = 1e12; p.build(0);
+  ok(p.S.fore.L === 1 && p.S.mines[0].brk === 0 && !p.S.mines[0].yard.boss && !p.S.mines[0].shafts[1].mgr, 'cashing in keeps the company\'s Foreman, Supervisor and Planner, and resets each mine\'s managers and break room');
 }
 
 // ---- pacing: a player who taps 4 times a second (the miner, the lift or the minecart, whichever is waiting), wakes
@@ -759,6 +759,44 @@ function longGame(perks, seed, days) {
   ok(o.starReady() && o.starGainMult() < D.STAR_FIRST, 'with Stars in hand x' + D.STAR_READY + ' is enough, as before (x' + o.starGainMult().toFixed(2) + ')');
 }
 
+// ---- cashing in: the advice, what comes along, what the card says (December 2026)
+{
+  const J = x => JSON.parse(JSON.stringify(x)), g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), h = require('fs').readFileSync(__dirname + '/index.html', 'utf8');
+  const c = fresh(); ok(!c.S.mines[0].shafts[0].mgr && !c.S.mines[0].lift.boss, 'a new game starts with everything to do by hand, as before');
+  c.S.cash = 1e12; for (let i = 0; i < 4; i++) c.build(0); c.hire(0, 'shaft', 0); c.hire(0, 'lift'); c.hire(0, 'yard'); c.openMine(1); run(c, 30); ok(c.income() > 0, 'it earns');
+  const hired = c.S.stats.hired; c.S.starEarn = MLCore.earnFor(6) * 1.001; c.prestige(); const M = c.S.mines[0];
+  ok(M.shafts.length === 1 && M.shafts[0].mgr && M.lift.boss && !M.yard.boss && !c.S.mines[1].open && c.S.stats.hired === hired, 'from the first cash-in on, Shaft 1\'s manager and the lift operator come along; the driver is hired again, and the other mines close');
+  ok(c.income() === 0 && c.S.cash === 0, 'and the counter says $0/s with $0 in the bank, not what the last run earned');
+  { let t = 0; while (!M.yard.boss && t < 120) { if (M.yard.ph === 'idle' && M.yard.pile > 0) c.tapYard(0); else c.tapShaft(0, 0); c.step(0.5); t += 0.5; if (c.S.cash >= c.hireCost(0, 'yard')) c.hire(0, 'yard'); } ok(M.yard.boss && t < 45, 'with no Star Power bought, at two taps a second, the driver is paid for in ' + t + ' s and everything runs'); }
+  // a save from before, in the middle of a run
+  const o = J(c.save()); o.mines[0].shafts[0].mgr = false; o.mines[0].lift.boss = false; const o2 = MLCore.create(o); ok(o2.S.mines[0].shafts[0].mgr && o2.S.mines[0].lift.boss && near(o2.S.cash, c.S.cash) && o2.S.stars === c.S.stars, 'a save in the middle of a later run gets the two as well');
+  const n = J(fresh().save()); ok(!MLCore.create(n).S.mines[0].shafts[0].mgr, 'one that never cashed in does not');
+  // Head Start pays the run that is going on: only what the new level adds, and no Stars for it
+  const p = fresh(); p.S.stars = 1e5; p.S.cash = 7; const se = p.S.starEarn, te = p.S.totalEarn, H = D.POWERS.head.cash; p.buyPower('head'); const a = p.S.cash; p.buyPower('head'); ok(a === 7 + H[0] && p.S.cash === 7 + H[1] && p.S.starEarn === se && p.S.totalEarn === te, 'Head Start counts at once: $' + H[0] + ', then up to $' + H[1] + ', and it is not income');
+  p.S.cash = 3; p.buyPower('gear'); ok(p.S.cash === 3, 'other powers pay nothing');
+  // how long the way back takes: a figure for every size of mine, longer for bigger ones
+  const b = fresh(), mins = []; b.S.cash = 1e300; for (let m = 0; m < D.MINES.length; m++) { if (m) b.openMine(m); b.S.cash = 1e300; while (b.build(m)) b.S.cash = 1e300; mins.push(b.backMins()); } ok(fresh().backMins() === 5 && mins.every((x, i) => x >= 5 && x <= 60 && (!i || x >= mins[i - 1])) && mins[5] === 35, 'the way back, in minutes, with one to six mines finished: ' + mins);
+  ok(/x >= w \* 1\.5 \? L\('A big jump, and worth it now\.'\) : L\('Worth it now\.'\) : L\('You can, but the jump is still small\./.test(g) && /\(can \? starAdvice\(\) : ''\)/.test(g), 'the Stars card says whether it is worth it yet, and from when');
+  ok(/if \(b\.id === 'starYes' && Date\.now\(\) - askAt > 500\) \{ closeModal\(\); core\.prestige\(\)/.test(g) && (g.match(/core\.prestige\(\)/g) || []).length === 1, 'cashing in happens only from the question, and a double tap does not answer it');
+  // the question, for a player with nothing, and for one with everything
+  const ES = {}; new Function('window', 'BackRoomLang', require('fs').readFileSync(__dirname + '/es.js', 'utf8'))({ BackRoomLang: 1 }, { add: x => Object.assign(ES, x) });
+  const src = g.match(/  function starAdvice\(\) \{[\s\S]*?\n  function starTx\(t\) \{.*\n/)[0], T = require('../tycoon.js');
+  const ask = (k, es, shop) => { const miss = []; const L = (s, v) => { if (es && !ES[s]) miss.push(s); return (es && ES[s] || s).replace(/\{(\w+)\}/g, (_, x) => v && v[x] != null ? v[x] : '{' + x + '}'); };
+    return [new Function('core', 'S', 'D', 'T', 'L', 'esc', 'money', 'multTx', 'helperName', 'shopOn', src + 'return askHtml();')(k, () => k.S, D, T, L, x => x, T.money, v => String(Math.round(v * 10) / 10), t => ({ fore: 'The Foreman', sup: 'The Supervisor', plan: 'The Power Planner' })[t], () => shop), miss]; };
+  const q1 = fresh(); q1.S.starEarn = MLCore.earnFor(6) * 1.001; q1.S.cash = 5e6; const [one] = ask(q1);
+  ok(/You keep/.test(one) && /You start over/.test(one) && /Your cash: \$5M/.test(one) && /they come along for free/.test(one) && /still small.*from x2\./.test(one) && !/closes? until|Foreman|Headframe|The dig|shop/.test(one), 'the question lists what this player has, and no more');
+  b.S.starEarn = 1e60; b.S.tower = 2; b.S.jobs = { d: 1, p: [1], j: [], all: 0, b: 0, t: 1e5, r: 0 }; b.S.dig = b.S.dig || { o: 42, n: 3 }; b.buyHelp('fore', 0); b.S.pow.crew = 1; const [all] = ask(b, false, true), [allEs, miss] = ask(b, true, true);
+  ok(D.MINES.slice(1).every(x => all.includes(x.name)) && /These mines close until you open them again/.test(all) && /The Foreman/.test(all) && /\+25% of every finished mine/.test(all) && /Golden Headframe/.test(all) && /What you bought in the shop/.test(all) && !/come along for free/.test(all) && /A big jump/.test(all), 'with every mine open it names each one that closes');
+  ok(!miss.length && !/\{\w+\}/.test(all + allEs + one) && /Conservas/.test(allEs), 'and all of it is there in Spanish' + (miss.length ? ', not: ' + miss.join(' | ') : ''));
+  // the letters after T
+  const let1 = (g.match(/var LETTERS = '([^']+)'/) || [])[1]; ok(T.fmt(1e15) === '1aa' && T.fmt(1e18) === '1ab' && T.fmt(1e21) === '1ac' && /^1aa is 1,000T, 1ab is 1,000aa, 1ac is 1,000ab/.test(let1) && ES[let1] && (g.match(/L\(LETTERS\)/g) || []).length === 2 && /!set\.abc && !set\.sci[^\n]*set\.abc = 1; toast\(L\('1aa = 1,000T'\)/.test(g), 'aa, ab and ac are explained when they first come up, and stay explained in Mines and Settings');
+  ok(/#dock\{pointer-events:none\}\s*#dock>\*\{pointer-events:auto\}/.test(h) && /@media \(max-height:500px\)\{[\s\S]*body\.adon #dock\{left:auto\}/.test(h), 'on a phone sideways the empty part of the button bar lets taps through to the mine');
+  ok(/<nav id="dock">\s*<button[^>]*id="crewBtn"[^\n]*\s*<button[^>]*id="minesBtn"/.test(h) && /#minesBtn\.wait\{visibility:hidden\}/.test(h) && /q\('#minesBtn'\)\.hidden = !crewOk && !minesOk;\s*q\('#minesBtn'\)\.classList\.toggle\('wait', !minesOk\)/.test(g), 'the Mines button\'s place is kept from the moment Crew is there, so Crew never moves');
+  ok(/var cc = modalEl\.hidden && panel\.hidden \? gf : gb;/.test(g) && /A\.coin\(cc, /.test(g) && !/A\.coin\(gf, /.test(g), 'coins fly under a card or a panel that is open, never over its words');
+  ok(g.indexOf('id="wGo"') > 0 && g.indexOf('id="wGo"') < g.indexOf('id="wAd"'), 'Welcome back: Collect comes first, the ad after it');
+  ok(!/crewHeld/.test(g) && /var cardM = T\.menu\(mbody\)/.test(g) && /var mgM = T\.menu\(q\('#pmg'\)\), handM = T\.menu\(q\('#phand'\)\)/.test(g) && !/mbody\.innerHTML = (crew|stars|mines)Html/.test(g), 'the cards and the panel are kept fresh by Tycoon.menu');
+}
+
 // ---- the FULL tags can be read
 {
   const read = f => require('fs').readFileSync(require('path').join(__dirname, f), 'utf8'), art = {}, said = [];
@@ -785,7 +823,7 @@ function longGame(perks, seed, days) {
   const one = 'Buys an upgrade for the slowest part every {s} s.'; ok(D.HELP.fore.buys[0] === 1 && uses(one) && es(one) && /H\.buys\[Lv - 1\] === 1\) return L\('Buys an upgrade for the slowest part every \{s\} s\.'/.test(g), 'a Foreman who buys one level at a time isn\'t said to buy "up to 1 levels"');
   ok(uses('Not built') && es('Not built') && /type === 'brk' \? L\('Not built'\) : L\('Not hired'\)/.test(g), 'a break room is built, not hired, and the Power Planner says when it isn\'t hired');
   // Spanish: one word for one thing. "mejoras" are upgrades, which cashing in takes away, so they can't be the word for boosts
-  const keep = Object.keys(ES).filter(k => /^Cashing in starts/.test(k)); ok(keep.length && keep.every(k => /potenciadores/.test(ES[k]) && !/mejoras/.test(ES[k])), 'the Spanish cash-in card says you keep your boosts, not your upgrades');
+  const keep = Object.keys(ES).filter(k => /^Trophies, goals and boosts/.test(k)); ok(keep.length && keep.every(k => uses(k) && /potenciadores/.test(ES[k]) && !/mejoras/.test(ES[k])), 'the Spanish cash-in card says you keep your boosts, not your upgrades');
   const hand = Object.keys(ES).filter(k => /hired hand/i.test(k)); ok(hand.length >= 4 && hand.every(k => /pe[oó]n/i.test(ES[k]) && !/ayudante/i.test(ES[k])) && es('Helpers') === 'Ayudantes', 'and hired hands are not called the same as the helpers');
   const shop = read('../tycoon-shop.js'), named = p => (shop.match(new RegExp("'" + p + "': '([^']+)'")) || [])[1] || '?';
   ok([['Auto-Run', 'Auto-Run is on: every part runs by itself and nobody slacks.'], ['Idle Pro', 'Idle Pro: away earnings at 100%, up to {h} hours.']].every(([p, k]) => es(k).includes(named(p))), 'and passes have the name the shop sells them under');
@@ -824,6 +862,10 @@ function longGame(perks, seed, days) {
   // no job is a sore finger: the most taps any crystal or digging job can ask for
   const MJ = require('./js/jobs.js'), many = MJ.LIST.filter(d => d.g === 'rock' || d.g === 'dig').map(d => [d.id, (typeof d.n === 'function' ? d.n(k) : d.n) * (d.per || 1) * (d.g === 'rock' ? MJ.HP : 1)]), most = many.filter(x => !(x[1] <= MJ.MAX_TAPS));
   ok(many.length === 10 && !most.length, 'jobs: none asks for more than ' + MJ.MAX_TAPS + ' taps ' + JSON.stringify(most));
+  { const cap = { lift: 30, cart: 30, lifttour: 28, wake: 5, power: 4, powers: 5, levels: 7 }, e = make(early()), big = Object.keys(cap).filter(id => [k, e].some(c => { const d = c.jobs.def(id); return !(d.n(c) * (d.per || 1) <= cap[id] && d.n(c) >= 1); })); ok(!big.length, 'jobs: nor for more than 30 trips or 7 levels, early or late' + (big.length ? ', but: ' + big : ''));
+    // a job begun when they were three times the size: the same part of it is done, and it can still be finished
+    const old = late(); old.jobs = { t: 9e4, d: Daily.day(1.7e12), p: [Daily.day(1.7e12)], b: 1, all: 0, r: 0, j: [{ i: 'dig', n: 90, g: 150, a: 0 }, { i: 'crysdeep', n: 2, g: 8, a: 0, s: { '0.shaft.0': 3, '0.shaft.1': 3, '0.shaft.2': 1 } }, { i: 'lift', n: 90, g: 90, a: 0, d: 1 }] };
+    const o = make(old), [a, b, d] = o.S.jobs.j; ok(a.n === 30 && a.g === 50 && !a.d && b.n === 2 && b.g === 8 && d.d && d.g === 90 && o.S.jobs.b === 1, 'jobs: one begun in an older save shrinks and keeps its share, a finished one stays finished'); o.jobs.now = () => 1.7e12; ok(hands(o, 'dig') < 60 && o.S.jobs.j[0].d, 'jobs: and it gets done'); }
   k.S.cur = 0; run(k, 0.1); ok(!k.crystal || k.crystal.m === 0, 'jobs: it follows the player to another mine');
   // a cash-in in the middle of the day: what is done stays done, what can't be done now is swapped
   const p = make(late()); p.jobs.now = () => 1.7e12; p.jobs.only(['crysmine', 'digtour', 'cart']); p.S.jobs.j[2].n = 1e9; p.jobs.look(); p.S.starEarn = 1e30; p.prestige(); run(p, 2); const now = p.jobs.today();
@@ -980,6 +1022,7 @@ function longGame(perks, seed, days) {
     const none = [...new Set(say)].filter(s => s && s !== 'Finished' && !ES[s]); ok(!none.length, 'Spanish for every line of the screen and the dig' + (none.length ? ', not: ' + none.slice(0, 4).join(' | ') : '')); }
 
   // the page: in the right order, the dig above the ad breaks, and ways in
+  ok(/function other\(e\) \{ return down && e\.pointerId !== finger; \}/.test(v) && (v.match(/other\(e\)/g) || []).length === 4, 'the dig follows one finger at a time: down, move and up all ask whose it is');
   { const pos = f => h.indexOf('<script src="js/' + f + '.js">'); ok(pos('data') > 0 && pos('dig') > pos('data') && pos('dig') < pos('core') && pos('bones') > pos('art') && pos('digjobs') > pos('bones') && pos('digjobs') > pos('audio') && pos('digview') > pos('digjobs') && pos('digview') > pos('bones') && pos('digview') > pos('audio') && pos('digview') < pos('game'), 'dig: the page loads it');
     ok(/<section id="dig" hidden[^>]*data-no-ad-refresh/.test(h) && /if \(dv\.isOpen\(\)\) dv\.frame\(dt\); else draw\(dt\);/.test(g) && /if \(w === 'jobs'\) openJobs\(\); else if \(w === 'dig'\) openDig\(\)/.test(g) && /q\('#gTwo'\)\.addEventListener\('click', function \(\) \{ AU\.play\('click'\); openDig\(\)/.test(g) && /drawCave\(cr\)/.test(g), 'dig: from the box, the menu and the cave at the bottom of the mine'); }
 }

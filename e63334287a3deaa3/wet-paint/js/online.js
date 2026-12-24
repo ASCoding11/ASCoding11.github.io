@@ -94,7 +94,7 @@
 
   function begin(r) {
     var me = N.uid, side = r.sides[me], at, i; if (R) stop(); view = 'brief';
-    R = { r: r, id: r.id, side: side, log: [], keys: {}, st: tally(r, []), bodies: {}, names: {}, art: {}, done: false, sentAt: 0, sent: '', changed: 0, tick: 0, paint: 0, n: 0, missing: {}, off: {}, card: 0 };
+    R = { r: r, id: r.id, side: side, log: [], keys: {}, st: tally(r, []), bodies: {}, names: {}, art: {}, done: false, sentAt: 0, sent: '', changed: 0, tick: 0, paint: 0, n: 0, missing: {}, off: {}, silent: 0, cried: 0, held: 0, card: 0 };      // held: when to settle what the log of a round you came back to says about you: in the cell or not, and in which clothes
     N.here().forEach(function (p) { R.names[p.uid] = p.n; }); i = uids(r, side).indexOf(me);
     at = side === 'g' ? [[22.5, 30.6, PI], [21.1, 31.4, PI], [23.9, 31.4, PI], [22.5, 32.4, PI], [20.2, 30.4, PI], [24.8, 30.4, PI], [21.4, 28.8, PI]][i % 7] : quiet(hash(r.id + me), []);
     job.join({ side: side === 'g' ? 'guard' : 'thief', look: firstLook(r, me), ids: r.ids, tw: r.tw || '', shuts: r.close, at: at, rogues: null, crowd: { visitors: VISITORS, guards: 0, seed: r.seed | 0, time: Math.max(0, secs(N.now())), clock: function () { return R ? secs(N.now()) : START; } },
@@ -154,7 +154,7 @@
     });
     for (id in st.jail) {
       any = true; if (was.jail[id]) continue; b = R.bodies[id]; n = R.bodies[st.jail[id].by];
-      if (id === me) { if (!st.over) { if (old) { job.pen = null; } job.grabbed(n ? n.p : { x: pos.x, z: pos.z + 1 }); } } else if (b) { b.p.jailed = true; b.hold = old ? 0 : 2.2; b.p.flee = null; }
+      if (id === me) { if (old) R.held = N.now() + 300; else if (!st.over) job.grabbed(n ? n.p : { x: pos.x, z: pos.z + 1 }); } else if (b) { b.p.jailed = true; b.hold = old ? 0 : 2.2; b.p.flee = null; }
       if (!old && id !== me) { job.toast(thief ? fill('{name} was caught.', { name: nameOf(id) }) : st.jail[id].by === me ? fill('You got {name}!', { name: nameOf(id) }) : fill('{guard} caught {name}!', { guard: nameOf(st.jail[id].by), name: nameOf(id) }), thief); if (st.jail[id].by !== me) WP.sound.play(thief ? 'oops' : 'got'); } job.forget();
     }
     for (id in was.jail) if (!st.jail[id] && id !== me) body(id);
@@ -195,6 +195,7 @@
       // hands on a painting: what they painted comes up over it here too
       if (!b.guard && b.at >= 0 && ANIMS[b.anim] === 'reach' && job.wanted[b.at] && job.wanted[b.at].step === 2 && !job.wanted[b.at].fake) job.hang(job.wanted[b.at]);
     }
+    if (R.held && now > R.held && view !== 'brief' && !R.done) { R.held = 0; if (R.side === 't') job.become('thief', lookOf(N.uid)); if (R.st.jail[N.uid] && !job.pen) job.lockUp(); }
     send(now); if (R.done) return; if (now < R.r.t0) M.keys.act = false;          // you may walk about before it starts, no more
     if (R.side === 't') { if (job.act() === 'paint') { R.paint += dt; if (R.paint > 7) { R.paint = 0; heard('paint'); } } else R.paint = 0; } else witnesses();
     if (now > R.r.t0 + R.r.close * 1000 + 1200) { R.st.over = closing(R.st); finish(); return; }
@@ -216,6 +217,9 @@
   }
   // once a second, by whoever has been here longest: who has gone, and is it over?
   function look() {
+    // without an answer from the server it is you who has gone, not everybody else: say nothing about them, least of all later, when the line is back
+    if (!N.steady()) { R.missing = {}; R.off = {}; if (++R.silent === 3) job.toast('You lost the connection. Trying again\u2026', true); return; } R.silent = 0;
+    if (R.st.gone[N.uid] && N.now() - R.cried > 3000) { R.cried = N.now(); say({ k: 'bk' }); }      // they gave you up while you were away (another app, a dead spot), and here you are
     var here = N.here(), first = here.filter(function (p) { return p.rid === R.id && !p.aw; })[0], id, on;
     for (id in R.r.sides) {                             // everybody is told at once; the round itself waits a little, in case they come back
       if (id === N.uid || R.st.gone[id]) { delete R.off[id]; continue; } on = here.some(function (p) { return p.uid === id && p.rid === R.id; });

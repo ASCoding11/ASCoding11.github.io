@@ -43,6 +43,7 @@
     reload: ['Reloading!', 'Changing mag!', 'I\'m empty, cover me!'],
     nade: ['Grenade out!', 'Flush them!', 'Frag going over!'],
     nadeIn: ['Grenade! Move!', 'Get away from it!'],
+    hot: ['It\'s going to blow! Get clear!', 'Away from the car, now!'],
     cover: ['Get to cover!', 'Stay behind something!'],
     flank: ['Moving round the side.', 'I\'ll go wide.', 'Keep them busy, I\'m going round.'],
     push: ['Moving up!', 'Pushing in!', 'Cover me, I\'m going in!'],
@@ -51,7 +52,13 @@
     hurt: ['I\'m hit!', 'I\'m hurt, falling back!'],
     brawl: ['Fists? Fine by me.', 'Come on, then!', 'No gun? Bad idea.'],
     line: ['Lining up the shot.', 'I\'ve got them in my sights.'],
-    won: ['They\'re down. It\'s over.', 'Got them. Call it in.']
+    won: ['They\'re down. It\'s over.', 'Got them. Call it in.'],
+    // from one of their cars (pursuit.js)
+    side: ['Bring us alongside!', 'Closer! Get me closer!', 'Hold it steady!'],
+    ram: ['Into the wall with them!', 'Hang on to something!', 'Push them off the road!'],
+    front: ['Get in front of them!', 'Cut them off!'],
+    out: ['They\'ve stopped. Everybody out!', 'Out, out, out!'],
+    hit: ['We\'re sliding!', 'Hold on!', 'I can\'t hold it!']
   };
   var RADIO = ['Control to all teams: intruder on the grounds.', 'All units, the {p}. Converge.', 'Bringing in the response team. Hold them there.', 'Send the elite squad. Now.', 'Every team we have, move. Do not let them reach the harbour.'];
   var RADIO_DOWN = ['Control: we have lost them. Search the area.', 'Control: sweep the area, stay sharp.', 'Control: all clear, back to posts.'];
@@ -115,7 +122,12 @@
     var c = { actor: a, team: 'civ', alive: true, radius: TU.radius, pos: new T.Vector3(spot.x, y, spot.z), yaw: spot.yaw == null ? Math.random() * 6.28 : spot.yaw, state: 'idle',
       home: { x: spot.x, z: spot.z }, wander: opts.wander == null ? 6 : opts.wander, wait: Math.random() * 6, path: null, pathI: 0, speed: 0, fear: 0, think: Math.random(), talk: opts.talk };
     c.takeDamage = function (amt, info) { c.scare(info && info.point || c.pos, 4); };
-    c.scare = function (from, k) { if (c.fear < 3 || k > c.fear) { c.fear = Math.max(c.fear, k); c.from = from.clone ? from.clone() : new T.Vector3(from.x, from.y, from.z); c.state = 'flee'; c.path = null; } };
+    // (k: 2 a fist fight, 3 shots or a gun pointed at them, 4 a car, 5 a blast; for shots they duck before they run)
+    c.scare = function (from, k) {
+      if (k <= c.fear && (c.fear >= 3 || c.path)) return;   // (already on the way)
+      var first = c.state === 'idle' && (k === 3 || k === 5); c.fear = Math.max(c.fear, k); c.car = k === 4; c.from = from.clone ? from.clone() : new T.Vector3(from.x, from.y, from.z); c.path = null;
+      c.state = first ? 'duck' : 'flee'; if (first) c.duckT = M.lerp(CV.duck[0], CV.duck[1], Math.random()) * (c.pos.distanceTo(c.from) < 14 ? 1 : 0.4);
+    };
     a.root.position.copy(c.pos); a.root.rotation.y = c.yaw;
     if (c.talk) a.setIdle('chat', 0);
     RP.G.civilians.push(c); RP.G.ents.push(c);
@@ -158,7 +170,7 @@
 
   // ------------------------------------------------------------------ speaking (subtitle + sound)
   // one voice at a time as far as it can be: the calls you can act on are always heard, the rest only when it is quiet
-  var MAIN = { spot: 1, again: 1, body: 1, callin: 1, nade: 1, nadeIn: 1, lost: 1, flank: 1, push: 1, hunt: 1, brawl: 1, won: 1 }, lastT = -9, lastLine = '';
+  var MAIN = { spot: 1, again: 1, body: 1, callin: 1, nade: 1, nadeIn: 1, hot: 1, lost: 1, flank: 1, push: 1, hunt: 1, brawl: 1, won: 1, side: 1, ram: 1, front: 1, out: 1 }, lastT = -9, lastLine = '';
   function say(g, key) {
     var now = RP.G.time, main = MAIN[key]; if (lastT > now) lastT = -9;   // (a new run starts the clock again)
     if (now - g.barkT < (main ? 1.2 : 3) || (!main && now - lastT < 2.4)) return;
@@ -172,21 +184,43 @@
 
   // ------------------------------------------------------------------ movement along a path
   var _goal = { x: 0, z: 0 };
+  // walkable ground straight ahead that lies a high step up (never the top of a wall, a car or a crate), or null
+  function ledge(g, dx, dz) {
+    for (var d = 0.45; d < 1.2; d += 0.3) {
+      var x = g.pos.x + dx * d, z = g.pos.z + dz * d, y = W.ground(x, z, g.pos.y + 1.3, 0.01).y, c = W.navCell(x, z);
+      if (y - g.pos.y > 0.36 && c >= 0 && W.nav.ok[c] && Math.abs(W.nav.h[c] - y) < 0.4 && !W.blocked(x, y + 0.05, z, g.radius, 1.5) && W.los(g.pos.x, y + 0.7, g.pos.z, x, y + 0.7, z)) return { x: x, y: y, z: z };
+    }
+    return null;
+  }
   function goTo(g, x, z, dt) {
     var off = g.goal ? Math.hypot(g.goal.x - x, g.goal.z - z) : 0;
     if (!g.path || g.repath <= 0 || !g.goal || (off > 1.5 && RP.G.time - g.pathT > 0.5)) {   // (a goal that moves: a new way at most twice a second)
-      g.goal = { x: x, z: z }; g.path = W.path(g.pos.x, g.pos.z, x, z, 6000, g.pos.y); g.pathI = g.path && g.path.snapped ? 0 : 1; g.repath = 2 + Math.random(); g.pathT = RP.G.time;
-      if (!g.path) { g.path = [{ x: g.pos.x, z: g.pos.z }, { x: x, z: z }]; g.pathI = 1; }
+      var way = W.path(g.pos.x, g.pos.z, x, z, 6000, g.pos.y); g.repath = 2 + Math.random(); g.pathT = RP.G.time;
+      if (way || !g.path || !g.goal || off > 1.5) { g.path = way || [{ x: g.pos.x, z: g.pos.z }, { x: x, z: z }]; g.pathI = way && way.snapped ? 0 : 1; }   // (none found this time: on along the one there is)
+      g.goal = { x: x, z: z };
     }
     g.repath -= dt;
     // the path ends at the middle of the goal's 1 m cell: the last leg goes to the goal itself (a guard used to stop
     // at the cell's middle, half a metre short of his cover spot, and run on the spot there for good)
     var tgt = g.pathI >= g.path.length - 1 ? (_goal.x = x, _goal.z = z, _goal) : g.path[g.pathI];
     var dx = tgt.x - g.pos.x, dz = tgt.z - g.pos.z, d = Math.hypot(dx, dz);
-    if ((d < 0.6 || (d < 1.6 && g.stuckT > 0.5)) && g.pathI < g.path.length - 1) { g.pathI++; return goTo(g, x, z, 0); }   // (someone standing on a waypoint can't be walked onto: go on to the next one)
+    if (g.pathI < g.path.length - 1 && W.passed(g.pos, g.path, g.pathI, g.stuckT > 0.5 ? 1.6 : 0.6)) { g.pathI++; return goTo(g, x, z, 0); }   // (someone standing on a waypoint can't be walked onto: go on to the next one)
+    // stuck below the way they are on (in the gap beside a flight of steps, at the foot of a kerb): up onto it, by the hands if need be
+    if (g.stuckT > 0.9 && d > 1e-3 && !g.lift) {
+      var on = tgt.y != null && d < 2.6 && tgt.y - g.pos.y > 0.3 && tgt.y - g.pos.y < 2.1 && W.los(g.pos.x, tgt.y + 0.7, g.pos.z, tgt.x, tgt.y + 0.7, tgt.z) ? tgt : ledge(g, dx / d, dz / d);
+      if (on) {
+        var up = on.y - g.pos.y; g.lift = { t: 0, dur: 0.45 + up * 0.35, x: g.pos.x, y: g.pos.y, z: g.pos.z, tx: on.x, ty: on.y, tz: on.z };
+        if (g.actor && g.actor.move) g.actor.move(up > 1 ? 'climb' : 'mantle', { speed: (up > 1 ? 0.95 : 0.6) / g.lift.dur });
+      }
+    }
     return { dx: d > 1e-3 ? dx / d : 0, dz: d > 1e-3 ? dz / d : 0, d: Math.hypot(x - g.pos.x, z - g.pos.z) };
   }
   function moveBody(e, dx, dz, speed, dt, faceMove) {
+    var up = e.lift; if (up) {
+      up.t = Math.min(1, up.t + dt / up.dur); var ku = M.smooth(M.clamp(up.t / 0.65, 0, 1)), kx = M.smooth(M.clamp((up.t - 0.35) / 0.65, 0, 1));
+      e.pos.set(M.lerp(up.x, up.tx, kx), M.lerp(up.y, up.ty, ku), M.lerp(up.z, up.tz, kx)); e.yaw = M.approachAngle(e.yaw, Math.atan2(up.tx - up.x, up.tz - up.z), 9, dt); e.speed = 0; e.stuckT = 0;
+      if (up.t >= 1) { e.lift = null; e._stk = null; } return;
+    }
     e.speed = M.approach(e.speed, speed, speed > e.speed ? 7 : 10, dt);
     // separation from others nearby, firm once they touch; and someone standing in the way is walked round (passing
     // them on the side they are not on, so two people meeting head-on step the same way and pass) instead of into
@@ -217,7 +251,7 @@
     k.t += dt;
     if (k.t >= 0.5) { k.n = e.speed > 0.5 && Math.hypot(e.pos.x - k.x, e.pos.z - k.z) < e.speed * k.t * 0.15 ? k.n + k.t : 0; k.x = e.pos.x; k.z = e.pos.z; k.t = 0; }
     e.stuckT = k.last = Math.max(k.s, k.n);
-    var gr = W.ground(e.pos.x, e.pos.z, e.pos.y + 0.5, 0.5);
+    var gr = W.tread(e.pos.x, e.pos.z, e.pos.y, 0.5, 0.5);
     e.pos.y = M.damp(e.pos.y, gr.y, 18, dt);
     if (faceMove && e.speed > 0.2) e.yaw = M.approachAngle(e.yaw, Math.atan2(dx, dz), 7, dt);
     e.moveYaw = Math.atan2(dx, dz);
@@ -226,12 +260,75 @@
   AI.goTo = goTo; AI.moveBody = moveBody;
 
   // ------------------------------------------------------------------ civilians
+  // Shots: they duck where they stand, then run; not simply away from the noise (in a fight across a square that is into the
+  // other side's arms) but to a place that nobody shooting can see, by a way that leads past none of them. There they go down
+  // and stay down, and run on if the fight comes after them.
+  var CV = AI.CIV = { duck: [0.3, 0.8], ring: [9, 46], car: [5, 14], clear: 20, past: 5.5, close: 9, again: 4, run: 4.7 }, _hot = [], _hotT = -9, _soughtT = -1, _cv = [];
+  // everybody who is shooting, or was a moment ago (those close together count as one)
+  function hot() {
+    var now = RP.G.time, p = RP.G.player; if (now >= _hotT && now - _hotT < 0.2) return _hot; _hotT = now; _hot = [];
+    function add(q) { if (_hot.length < 12 && !_hot.some(function (h) { return Math.hypot(h.x - q.x, h.z - q.z) < 3; })) _hot.push({ x: q.x, y: q.y, z: q.z }); }
+    if (p.alive && RP.Alert.level > 0) add(p.pos);
+    RP.G.guards.forEach(function (g) { if (g.alive && !g.ghost && g.state === 'combat') add(g.pos); });
+    RP.Combat.noises.forEach(function (n) { if (n.kind === 'shot' || n.kind === 'explosion') add(n.p); });
+    return _hot;
+  }
+  function onRoad(x, z, y) { var L = RP.map.driveLine, i, a, b, k, dx, dz; if (L) for (i = 1; i < L.length; i++) { a = L[i - 1]; b = L[i]; if (Math.abs(a[0] - x) > 40) continue; dx = b[0] - a[0]; dz = b[1] - a[1]; k = M.clamp(((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1); if (Math.abs(M.lerp(a[2], b[2], k) - y) < 3 && Math.hypot(a[0] + dx * k - x, a[1] + dz * k - z) < 3.6) return true; } return false; }
+  // the way to somewhere safe, or null (cornered)
+  function refuge(c) {
+    var N = W.nav, H = hot().slice(), p = c.pos, L = [], R = c.car ? CV.car : CV.ring, a0 = Math.random() * 6.283, i, j, k, tries = 0; if (!N) return null; if (c.from) H.push(c.from);
+    H = H.filter(function (h) { return Math.hypot(h.x - p.x, h.z - p.z) < 75; });
+    var others = RP.G.civilians.concat(RP.G.guards);
+    for (i = 0; i < 30; i++) {
+      var r = M.lerp(R[0], R[1], Math.sqrt((i + 0.5) / 30)), a = a0 + i * 2.39996, x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r, n = W.navCell(x, z), y, s, dm = 1e9; if (n < 0 || !N.ok[n]) continue;
+      y = N.h[n]; if (Math.abs(y - p.y) > 9) continue; s = r * 0.7 + Math.abs(y - p.y) * 0.8 + Math.random() * 6;
+      for (j = 0; j < H.length; j++) {
+        var h = H[j], d = Math.hypot(h.x - x, h.z - z), e = Math.hypot(h.x - p.x, h.z - p.z); dm = Math.min(dm, d);
+        if (e > 0.5 && d < r + e && ((h.x - p.x) * (x - p.x) + (h.z - p.z) * (z - p.z)) / (e * r) > 0.75) s += 16;   // (that way lies trouble)
+      }
+      if (!c.car && dm < CV.clear) s += (CV.clear - dm) * 2.5; if (onRoad(x, z, y)) s += 30;
+      if (others.some(function (o) { var g = o.hole || o.pos; return o !== c && Math.hypot(g.x - x, g.z - z) < 1.6; })) continue;
+      L.push({ x: x, z: z, y: y, s: s });
+    }
+    L.sort(function (u, v) { return u.s - v.s; });
+    function hides(q) { return !H.some(function (h) { return W.los(h.x, h.y + 1.5, h.z, q.x, q.y + 0.75, q.z); }); }
+    function way(q) {
+      var w = W.path(p.x, p.z, q.x, q.z, 3000, p.y); tries++; if (!w) return null;
+      for (var j = 0; j < H.length; j++) { var h = H[j], e = Math.hypot(h.x - p.x, h.z - p.z) - 1.5; for (k = 1; k < w.length; k++) { var u = M.clamp(((h.x - w[k - 1].x) * (w[k].x - w[k - 1].x) + (h.z - w[k - 1].z) * (w[k].z - w[k - 1].z)) / (Math.pow(w[k].x - w[k - 1].x, 2) + Math.pow(w[k].z - w[k - 1].z, 2) || 1), 0, 1), f = Math.hypot(M.lerp(w[k - 1].x, w[k].x, u) - h.x, M.lerp(w[k - 1].z, w[k].z, u) - h.z); if (f < CV.past && f < e) return null; } }
+      c.hole = { x: q.x, z: q.z }; return w;
+    }
+    for (i = 0, k = 0; i < L.length && i < 14 && tries < 3; i++) if (c.car || hides(L[i])) { var w = way(L[i]); if (w) return w; }
+    if (c.car) return null;
+    // nothing like that: behind the nearest solid thing
+    var pts = W.coverNear(p.x, p.z, 14, _cv), best = null, bs = 1e9;
+    for (i = 0; i < pts.length; i++) { var q = pts[i], ds = Math.hypot(q.x - p.x, q.z - p.z); if (q.taken || ds >= bs || others.some(function (o) { var g = o.hole || o.pos; return o !== c && Math.hypot(g.x - q.x, g.z - q.z) < 1.4; }) || !hides(q)) continue; bs = ds; best = q; }
+    return best && way(best);
+  }
+  // a car coming straight at them, fast, a second away: they jump aside
+  function hop(c) {
+    var L = RP.Vehicles.list, i, v, sp, fx, fz, dx, dz, t, off;
+    for (i = 0; i < L.length; i++) {
+      v = L[i]; sp = Math.abs(v.v); if (sp < 5 || v.traffic || v.ty.water || v.fly) continue;
+      fx = Math.sin(v.yaw) * Math.sign(v.v); fz = Math.cos(v.yaw) * Math.sign(v.v); dx = c.pos.x - v.pos.x; dz = c.pos.z - v.pos.z; t = dx * fx + dz * fz; off = dx * fz - dz * fx;
+      if (t < 1 || t > sp * 0.75 + 3 || Math.abs(off) > v.ty.wid / 2 + 0.55 || Math.abs(c.pos.y - v.pos.y) > 2.5) continue;
+      var sd = off >= 0 ? 1 : -1; if (!W.navOk(c.pos.x + fz * sd * 2.4, c.pos.z - fx * sd * 2.4) && W.navOk(c.pos.x - fz * sd * 2.4, c.pos.z + fx * sd * 2.4)) sd = -sd;
+      if (c.talk) { c.actor.stopFull(0.1); c.talk = false; }
+      c.hopT = 0.42; c.hopX = fz * sd * 5.6; c.hopZ = -fx * sd * 5.6; c.speed = 0; c.fear = 0; c.scare(v.pos, 4);
+      c.actor.st.dir = M.wrap(Math.atan2(c.hopX, c.hopZ) - c.yaw); c.actor.move('dodge'); return true;   // (the clip for that side)
+    }
+    return false;
+  }
   AI.stepCivs = function (dt) {
     var p = RP.G.player;
     RP.G.civilians.slice().forEach(function (c) {
       if (c.brain) return c.brain(c, dt);   // (somebody in the story, tail.js)
-      c.think -= dt;
-      if (c.think <= 0) {
+      if (c.outT > 0) { c.outT -= dt; return; }   // (still climbing out of a car)
+      var look = (c.think -= dt) <= 0;
+      if (c.hopT > 0) {   // (jumping out of a car's way)
+        c.hopT -= dt; W.move(c.pos, c.hopX * dt, c.hopZ * dt, c.radius, 1.7); c.pos.y = M.damp(c.pos.y, W.tread(c.pos.x, c.pos.z, c.pos.y, 0.5, 0.5).y, 18, dt); return;
+      }
+      if ((c.eyeT = (c.eyeT || 0) - dt) <= 0) { c.eyeT = 0.09; if (hop(c)) return; }
+      if (look) {
         c.think = 0.3;
         // a gun pointed at them, or shots / explosions close by
         if (p.alive && (p.aiming || p.fireHeld) && !RP.Weapons.DEFS[p.cur].melee && c.pos.distanceTo(p.pos) < 14) {
@@ -241,28 +338,29 @@
         if (AI.squad.brawl && p.alive && c.pos.distanceTo(p.pos) < 9) c.scare(p.pos, 2);   // (a fight: they get clear of it)
         RP.Combat.noises.forEach(function (n) { if ((n.kind === 'shot' || n.kind === 'explosion') && n.p.distanceTo(c.pos) < n.r * 0.7) c.scare(n.p, n.kind === 'explosion' ? 5 : 3); });
       }
-      if (c.state === 'flee') {
+      if (c.state === 'duck') {
+        if (c.talk) { c.actor.stopFull(0.15); c.talk = false; }
+        c.speed = M.approach(c.speed, 0, 8, dt); c.path = null; if ((c.duckT -= dt) <= 0) c.state = 'flee';
+      } else if (c.state === 'flee') {
         if (c.talk) { c.actor.stopFull(0.2); c.talk = false; }
         if (!c.path) {
-          // away from the danger if the streets go that way, else as near that way as they allow (a way straight off
-          // the terrace's edge or into a house is no way: they ran on the spot against it); cornered, they cower
-          var away = c.pos.clone().sub(c.from), a0 = Math.atan2(away.z, away.x), L = 25 + Math.random() * 15;
-          for (var k = 0; k < 7 && !c.path; k++) {
-            var fa = a0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.55, fx = c.pos.x + Math.cos(fa) * L, fz = c.pos.z + Math.sin(fa) * L;
-            if (W.navOk(fx, fz)) c.path = W.path(c.pos.x, c.pos.z, fx, fz, 4000, c.pos.y);
-          }
-          if (!c.path) { c.state = 'cower'; c.cowerT = 6 + Math.random() * 4; c.speed = 0; return; }
-          c.pathI = c.path.snapped ? 0 : 1; c.fleeT = 10;
+          if (_soughtT === RP.G.time) return; _soughtT = RP.G.time;   // (one of them a step looks for a way: a whole square at once was a hitch)
+          c.path = refuge(c);
+          if (!c.path) { c.state = 'cower'; c.cowerT = 6 + Math.random() * 4; c.downT = 0; c.speed = 0; c.hole = null; return; }
+          c.pathI = c.path.snapped ? 0 : 1; c.fleeT = 20;
         }
         c.fleeT -= dt;
         var wp = c.path[Math.min(c.pathI, c.path.length - 1)], dx = wp.x - c.pos.x, dz = wp.z - c.pos.z, dd = Math.hypot(dx, dz);
-        if ((dd < 0.7 || (dd < 1.6 && c.stuckT > 0.5)) && c.pathI < c.path.length - 1) c.pathI++;
+        if (c.pathI < c.path.length - 1 && W.passed(c.pos, c.path, c.pathI, c.stuckT > 0.5 ? 1.6 : 0.7)) c.pathI++;
         if (c.stuckT > 1.5) { var ra = Math.random() * 6.28; c.path = null; c.stuckT = 0; c.from = c.pos.clone().add(new T.Vector3(Math.cos(ra), 0, Math.sin(ra))); }   // blocked: run another way
-        else if ((dd < 0.7 && c.pathI >= c.path.length - 1) || c.fleeT <= 0) { c.state = 'cower'; c.cowerT = 8 + Math.random() * 6; c.speed = 0; }
-        else moveBody(c, dd ? dx / dd : 0, dd ? dz / dd : 0, 4.6, dt, true);
+        else if ((dd < 0.7 && c.pathI >= c.path.length - 1) || c.fleeT <= 0) {
+          if (c.car) { c.state = 'idle'; c.fear = 0; c.path = null; c.hole = null; c.wait = 3 + Math.random() * 4; }   // (out of the car's way: that will do)
+          else { c.state = 'cower'; c.cowerT = 8 + Math.random() * 6; c.downT = 0; c.speed = 0; }
+        } else moveBody(c, dd ? dx / dd : 0, dd ? dz / dd : 0, CV.run, dt, true);
       } else if (c.state === 'cower') {
-        c.speed = M.approach(c.speed, 0, 8, dt); c.cowerT -= dt;
-        if (c.cowerT <= 0 && RP.Alert.level === 0) { c.state = 'idle'; c.fear = 0; c.path = null; }
+        c.speed = M.approach(c.speed, 0, 8, dt); c.cowerT -= dt; c.downT += dt;
+        if (look && c.downT > CV.again && hot().some(function (h) { return Math.hypot(h.x - c.pos.x, h.z - c.pos.z) < CV.close && Math.abs(h.y - c.pos.y) < 4; })) { c.state = 'flee'; c.path = null; c.from = null; }   // (the fight is here now)
+        else if (c.cowerT <= 0 && RP.Alert.level === 0 && !hot().length) { c.state = 'idle'; c.fear = 0; c.path = null; c.hole = null; c.wait = 1 + Math.random() * 4; }
       } else {
         // idle: stand and chat, now and then stroll a few metres
         if (c.talk) { c.speed = 0; return; }
@@ -276,7 +374,7 @@
         if (c.path && c.stuckT > 2.5) { c.path = null; c.stuckT = 0; c.wait = 1 + Math.random() * 3; }   // can't get there: stop and choose again
         if (c.path) {
           var w2 = c.path[Math.min(c.pathI, c.path.length - 1)], ex = w2.x - c.pos.x, ez = w2.z - c.pos.z, ed = Math.hypot(ex, ez);
-          if (ed < 0.5) { if (c.pathI < c.path.length - 1) c.pathI++; else c.path = null; }
+          if (c.pathI < c.path.length - 1 ? W.passed(c.pos, c.path, c.pathI, 0.5) : ed < 0.5) { if (c.pathI < c.path.length - 1) c.pathI++; else c.path = null; }
           moveBody(c, ed ? ex / ed : 0, ed ? ez / ed : 0, TU.walk * 0.85, dt, true);
         } else c.speed = M.approach(c.speed, 0, 6, dt);
       }
@@ -288,9 +386,9 @@
   AI.frame = function (dt) {
     AI.frameGuards(dt);
     RP.G.civilians.forEach(function (c) {
-      var a = c.actor; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;
-      a.root.visible = !c.away && RP.R.camera.position.distanceTo(_cc.set(a.root.position.x, a.root.position.y + 1.5, a.root.position.z)) > 1.1;   // (a head right in front of the camera filled the screen)
-      a.setIdle(c.state === 'cower' ? 'cower' : c.talk && c.state === 'idle' ? 'chat' : null);
+      var a = c.actor; if (a.way && RP.Aboard.moving(a, dt)) return; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;
+      a.root.visible = !c.away && RP.R.camera.position.distanceTo(_cc.set(a.root.position.x, a.root.position.y + 1.5, a.root.position.z)) > (RP.R.q.shadow ? 0.9 : 1.6);   // (right in front of the camera they filled the screen; above Low they dissolve before that, chars.js)
+      a.setIdle(c.state === 'cower' || c.state === 'duck' ? 'cower' : c.talk && c.state === 'idle' ? 'chat' : null);
       a.drive({ speed: c.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: c.speed > 4 ? 1 : 0 });
       a.update(dt);
     });
@@ -304,11 +402,11 @@
   AL.seen = function (pos) { AL.seenT = RP.G.time; AL.searchCentre = pos.clone(); };
   AL.event = function (kind) { if (!AL.enabled || AL.level === 0) return;   // (nobody knows yet: a kill nobody noticed raises nothing)
     AL.prog += kind === 'kill' ? 1 : 0.25; check(); };
-  function set(l, g) {
+  function set(l, g, own) {   // own: a mission that says it with a radio line of its own
     l = M.clamp(l, 0, 5); if (l === AL.level) return;
     var up = l > AL.level; AL.level = l;
     if (up) {
-      RP.Audio.radio(); RP.emit('sub', 'Radio: ' + RP.t(RADIO[Math.min(RADIO.length - 1, l - 1)], { p: RP.t(placeName(RP.G.player.pos)) }), 3);
+      RP.Audio.radio(); if (!own) RP.emit('sub', 'Radio: ' + RP.t(RADIO[Math.min(RADIO.length - 1, l - 1)], { p: RP.t(placeName(RP.G.player.pos)) }), 3);
       RP.Audio.ui('alert');
       if (l >= 3) RP.Audio.alarm(true);
       if (!groups()) AL.reinfT = (RP.G.mission.def.free ? 9 : 3) + Math.random() * 4; else if (l === 1 || !AL.groups && AL.reinfT <= 0) AL.reinfT = 20 + Math.random() * 8;   // (named groups are on the road for a while)
@@ -328,7 +426,7 @@
   // is anybody after you: men on foot, a car with its crew still in it, the helicopter?
   AI.hunted = function () {
     if (AI.squad && AI.squad.on) return true;
-    var p = RP.G.player, h = RP.Heli && RP.Heli.h; if (h && (h.state === 'in' || h.state === 'orbit')) return true;
+    var p = RP.G.player, h = RP.Heli && RP.Heli.h; if (h && h.state !== 'out' && h.state !== 'down') return true;
     return !!p && RP.Vehicles.list.some(function (v) { return v.ai && !v.dead && !v.ai.out && v.pos.distanceTo(p.pos) < 140; });
   };
   AL.step = function (dt) {

@@ -3,7 +3,7 @@
    one mesh, so one draw call. EWHands(camera, H, storyTools) is called once, through EWLook.hands. */
 var EWHands=(function(){
 'use strict';
-var KIT=EWKit,K=KIT.K,LAY=KIT.LAY,Batch=KIT.Batch,shade=KIT.shade,PI=Math.PI;
+var KIT=EWKit,K=KIT.K,LK=window.FloodLooks,LAY=KIT.LAY,Batch=KIT.Batch,shade=KIT.shade,PI=Math.PI;
 
 // ---------------------------------------------------------------- a skin over soft shapes
 // limb: from a to b, ra thick at one end and rb at the other. lump: an egg with radii r, turned. k: how far each melts
@@ -31,8 +31,8 @@ function skin(P,u,look,layer,us){var lo=[9,9,9],hi=[-9,-9,-9],i,j,k,s;P.forEach(
 // A right hand closed round a handle that runs along x through the middle, seen in its own space: the back of the hand is
 // up (+y), the wrist is towards +z and the fingers go over the top, down the front and under. The left is its mirror.
 function rgb(c){return[(c>>16&255)/255,(c>>8&255)/255,(c&255)/255]}
-var GL={back:rgb(0x5f7180),palm:rgb(0x353d45),pad:rgb(0xe58a22),seam:rgb(0x2b333a)};
-function handGeo(u){var P=[],k,F=[];
+var PLAIN={back:rgb(0x5f7180),palm:rgb(0x353d45),pad:rgb(0xe58a22),seam:rgb(0x2b333a)};
+function handGeo(u,C){var P=[],k,F=[],GL=C||PLAIN;
   P.push(lump([0,0.026,0.044],[0.045,0.0165,0.044],0.01,[0.12,0,0]),lump([0.004,0.009,0.058],[0.040,0.017,0.034],0.012),limb([0,0.013,0.078],[0,0.010,0.118],0.030,0.031,0.014),lump([-0.030,0.012,0.054],[0.018,0.017,0.032],0.012,[0,0.35,0]));
   for(k=0;k<4;k++){var x=-0.0345+k*0.0232,l=k===0?0.95:k===3?0.84:1,r=k===3?0.0102:0.0114,s=(k-1.5)*0.0016,a=[x,0.0335,0.006],b=[x+s*0.6,0.0165*l+0.003,-0.0325*l],c=[x+s,-0.0195*l,-0.0315*l],d=[x+s,-0.0305,-0.006];
     P.push(limb([x*0.9,0.030,0.034],a,r*0.95,r*1.12,0.010),limb(a,b,r*1.10,r*1.02,0.0035),limb(b,c,r*1.03,r*0.98,0.003),limb(c,d,r*0.98,r*0.92,0.003));F.push([x,b,c]);
@@ -45,7 +45,7 @@ function handGeo(u){var P=[],k,F=[];
     t=0.42+0.58*o;return[c[0]*t,c[1]*t,c[2]*t]})}
 function mirror(g){var o=g.clone(),p=o.attributes.position.array,n=o.attributes.normal.array,ix=o.index.array,k,t;for(k=0;k<p.length;k+=3){p[k]=-p[k];n[k]=-n[k]}for(k=0;k<ix.length;k+=3){t=ix[k];ix[k]=ix[k+1];ix[k+1]=t}return o}
 
-return function(camera,H,TOOLM){
+function hands(camera,H,TOOLM){
   var root=new THREE.Group(),mods={},UP=KIT.UP,TH=EWThings;camera.add(root);
   function L(c,ly,us){var m=new THREE.MeshLambertMaterial({color:c});if(ly!=null)m.userData.L=ly;if(us)m.userData.us=us;return m}
   var wood=L(0xa8804e,LAY.timber),steel=L(0x9aa3a8,LAY.metal),dark=L(0x2f3639),glove=L(0x5d6e7c,LAY.cloth,9),or=L(0xe0701c),hess=L(0xb9a274,LAY.cloth),own=new THREE.MeshLambertMaterial({vertexColors:true});
@@ -61,10 +61,10 @@ return function(camera,H,TOOLM){
     for(k=0;k<n;k++)for(j=0;j<sg;j++){var q=k*(sg+1)+j;ix.push(q,q+sg+1,q+1,q+1,q+sg+1,q+sg+2)}void N;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(ix);g.computeVertexNormals();
     var m=new THREE.Mesh(g,gm);m.position.copy(wrist);m.quaternion.setFromUnitVectors(UP,elbow.clone().sub(wrist).normalize());b.add(m)}
   // a gloved fist round a handle whose direction is `dir`, with a forearm running back to `elbow`
-  function grip(at,dir,elbow,left){var g=new THREE.Group(),h=new THREE.Group();g.add(h);if(!hr){hr=handGeo(K.hi?0.0034:0.0056);hl=mirror(hr)}
-    h.add(new THREE.Mesh(left?hl:hr,gm));h.add(part(function(b){b.turn([[0.034,0.088],[0.0375,0.092],[0.0375,0.098],[0.0355,0.100],[0.0385,0.104],[0.0385,0.110],[0.0365,0.112],[0.040,0.116],[0.041,0.124],[0.038,0.128],[0.03,0.129]],0,0.011,0,0x353d45,LAY.cloth,K.hi?22:12,PI/2)}));
+  function grip(at,dir,elbow,left){var g=new THREE.Group(),h=new THREE.Group();g.add(h);if(!hr&&!LK.arm){hr=handGeo(K.hi?0.0034:0.0056);hl=mirror(hr)}
+    if(!LK.arm){h.add(new THREE.Mesh(left?hl:hr,gm));h.add(part(function(b){b.turn([[0.034,0.088],[0.0375,0.092],[0.0375,0.098],[0.0355,0.100],[0.0385,0.104],[0.0385,0.110],[0.0365,0.112],[0.040,0.116],[0.041,0.124],[0.038,0.128],[0.03,0.129]],0,0.011,0,0x353d45,LAY.cloth,K.hi?22:12,PI/2)}))}
     h.position.copy(at);var zA=new THREE.Vector3().subVectors(elbow,at).normalize(),xA=dir.clone().normalize(),yA=new THREE.Vector3().crossVectors(zA,xA).normalize();zA.crossVectors(xA,yA).normalize();h.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xA,yA,zA));
-    sleeve(g,at.clone().addScaledVector(zA,0.112).addScaledVector(yA,0.010),elbow);return g}
+    var w=at.clone().addScaledVector(zA,0.112).addScaledVector(yA,0.010);if(LK.arm)LK.arm(g,at,h.quaternion,w,elbow,left);else sleeve(g,w,elbow);return g}
   // a long tool in both hands: head(group) draws its working end, with -z pointing on down the handle
   function pole(head,len,headZ,handle){var g=new THREE.Group(),a=new THREE.Vector3(0.36,-0.36,-0.3),b=new THREE.Vector3(0.0,-0.6,-0.3-len),d=new THREE.Vector3().subVectors(b,a).normalize(),s=a.clone().addScaledVector(d,-0.14);
     var l=s.distanceTo(b),hm=part(function(q){q.turn([[0,0],[0.012,0.001],[0.0175,0.008],[0.019,0.02],[0.017,0.05],[0.0165,l*0.5],[0.0172,l-0.02],[0.0172,l]],0,0,0,handle||0xb39a74,LAY.timber,K.hi?16:9);if(K.hi){q.turn([[0.0174,0.028],[0.0195,0.03],[0.0195,0.034],[0.0174,0.036]],0,0,0,0x6d4a2a,LAY.timber,16)}});
@@ -99,14 +99,16 @@ return function(camera,H,TOOLM){
   mods.sack=carry(function(o){o.add(part(function(b){var g=MK.blob(K.hi?26:14,K.hi?20:10,function(d){var y=d[1],a=Math.atan2(d[2],d[0]),q=Math.sqrt(Math.max(0,1-y*y)),nk=y>0.45?Math.max(0.22,1-Math.pow((y-0.45)/0.42,0.8)):1,w=1+0.05*Math.sin(a*5+y*4)+0.04*Math.sin(a*9-y*7)+(y>0.4?0.10*Math.sin(a*11):0),r=Math.pow(q,0.55)*nk*w;if(y>0.96)r=0;return[Math.cos(a)*r*0.165,y*0.235-(y<-0.7?0:0)+(y>0.8?0.02:0),Math.sin(a)*r*0.125]});
       b.put(g,0,-0.01,0,0x5f7046,LAY.cloth);b.put(new THREE.TorusGeometry(0.036,0.007,6,16),0,0.168,0,0xc9b48a,LAY.cloth,PI/2,0,0);var g2=MK.turn([[0.03,0.17],[0.045,0.21],[0.06,0.235],[0.058,0.238],[0.04,0.21],[0.02,0.18]],K.hi?18:9);b.put(g2,0,0,0,0x6a7c50,LAY.cloth);b.put(g2,0,0,0,0x4d5c38,LAY.cloth,0,0,0,[0.96,0.995,0.96])}));o.userData.hy=0.195},0.3,-0.50,-0.64);
   mods.sandbags=carry(function(o){o.add(part(function(b){TH.bag(b,0,0,0,0,0xb9a274,0.82);TH.bag(b,0.01,-0.095,0.015,0.12,0xa98f60,0.82);b.pipe([[-0.06,0.055,0],[-0.045,0.09,0],[0.045,0.09,0],[0.06,0.055,0]],0.007,0x8a7448,LAY.cloth,6)}));o.userData.hy=0.09},0.26,-0.41,-0.7);
-  mods.pump=carry(function(o){o.add(part(function(b){TH.pump(b,0,-0.2,0,1.0)}));o.userData.hy=0.245},0.28,-0.56,-0.68);
+  mods.pump=carry(function(o){if(!LK.held)o.add(part(function(b){TH.pump(b,0,-0.2,0,1.0)}));o.userData.hy=0.245},0.28,-0.56,-0.68);
   mods.generator=carry(function(o){o.add(part(function(b){TH.generator(b,0,-0.2,0,0.66)}));o.userData.hy=0.186},0.28,-0.54,-0.72);
   // tools a story lends (EWLook.toolModel(id, function(k){...}) from stories/<id>.js): built with these same parts
   var kit={THREE:THREE,pole:pole,carry:carry,box:box,rod:rod,ball:ball,grip:grip,L:L,wood:wood,steel:steel,dark:dark,or:or,hess:hess,glove:glove,UP:UP,part:part,LAY:LAY,TH:TH,H:H,hi:K.hi};
   for(var tm in TOOLM)if(!mods[tm])mods[tm]=TOOLM[tm](kit);
   var bw=mods.bucket.children[0].userData.water,by0=0,id;
   for(id in mods){root.add(mods[id]);H.bake(mods[id],THREE.FrontSide,true);mods[id].visible=false}
+  if(LK.held)LK.held(mods.pump,0.28,-0.76,-0.68);
   by0=bw.position.y;
   return{root:root,mods:mods,show:function(id){for(var k in mods)mods[k].visible=k===id},bucketWater:function(f){bw.visible=f>0.02;bw.position.y=by0-0.2+0.2*Math.min(1,f)}};
-};
+}
+hands.glove=handGeo;hands.mirror=mirror;hands.skin=skin;hands.limb=limb;hands.lump=lump;return hands;   // (these on their own are for the Locker)
 })();

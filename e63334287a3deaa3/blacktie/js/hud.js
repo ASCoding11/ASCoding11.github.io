@@ -431,7 +431,7 @@
   }
   // following somebody (tail.js): how sure they are, and why
   function tailRow() {
-    var e = H.el.tail, m = RP.G.mission, s = m && m.tl, on = !!(s && s.line && m.step > 0 && s.bye == null && !RP.Cam.scoped); cls(e, 'on', on); if (!on) return;
+    var e = H.el.tail, m = RP.G.mission, s = m && m.tl, on = !!(s && s.line && m.step > 0 && s.bye == null && !RP.Cam.scoped); if (on !== H._tail) { H._tail = on; H._rects = null; } cls(e, 'on', on); if (!on) return;
     css(e.children[1].firstChild, 'transform', 'scaleX(' + s.meter.toFixed(3) + ')'); txt(e.children[2], again(s.line));
     cls(e, 'hot', s.meter > 0.66); cls(e, 'good', s.good); cls(e, 'up', !!s.rise); cls(e, 'half', s.eye === 1); cls(e, 'open', s.eye === 2);
   }
@@ -454,7 +454,7 @@
         var x = sw / 2 + ox, y = sh / 2 + oy;
         if (H._inCar !== !!p.vehicle) { H._inCar = !!p.vehicle; H._rects = null; }
         if (!H._rects) {   // measured once per window size and objective
-          H._rects = (RP.touch ? ['tl', 'bl', 'tWheel', 'tPause'] : ['tl', 'bl', 'br']).concat(p.vehicle ? 'speed' : []).map(function (id) { var r = $(id).getBoundingClientRect(); return room(r); });
+          H._rects = (RP.touch ? ['tl', 'bl', 'tWheel', 'tPause'] : ['tl', 'bl', 'br', 'alert']).concat(p.vehicle ? 'speed' : [], H._tail ? 'tail' : []).map(function (id) { var r = $(id).getBoundingClientRect(); return room(r); });
           if (RP.touch) { var bk = 246 * (parseFloat(getComputedStyle(document.body).getPropertyValue('--k')) || 1); H._rects.push([sw - bk, sh - bk, sw + 99, sh + 99]); }   // the thumb's buttons
         }
         // and round the words somebody is saying, whenever they change
@@ -573,9 +573,9 @@
     });
     // Halcyon's cars, then their men: red once they are after you, pale (with the way they look) while they are calm. An
     // arrow head up or down instead of a dot: on another floor
-    RP.Vehicles.list.forEach(function (v) { if (!v.ai || v.dead) return; tri(c, X(v.pos.x, v.pos.z), Y(v.pos.x, v.pos.z), 6 * k, -(v.yaw - yaw), '#ea5546'); });
+    RP.Vehicles.list.forEach(function (v) { if (!v.crew || v.dead) return; tri(c, X(v.pos.x, v.pos.z), Y(v.pos.x, v.pos.z), 6 * k, -(v.yaw - yaw), '#ea5546'); });
     RP.G.guards.forEach(function (g) {
-      if (!g.alive || g.ghost) return; var calm = g.state !== 'combat' && g.state !== 'search', gd = g.pos.distanceTo(p.pos); if (calm && gd > 50) return;
+      if (!g.alive || g.ghost || g.seat) return; var calm = g.state !== 'combat' && g.state !== 'search', gd = g.pos.distanceTo(p.pos); if (calm && gd > 50) return;
       var x = X(g.pos.x, g.pos.z), y = Y(g.pos.x, g.pos.z), dy = g.pos.y - p.pos.y, col = g.state === 'combat' ? '#ea5546' : calm && g.state !== 'suspicious' ? '#ece6d8' : '#f0c94e';
       if (calm) {
         var ga = -(g.yaw - yaw) - Math.PI / 2, f = (g.ty.fov || 110) / 2 / DEG, l = 13 * s, gr = c.createRadialGradient(x, y, 0, x, y, l);

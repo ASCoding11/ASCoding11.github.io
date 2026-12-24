@@ -7,7 +7,7 @@ note on its own part; this page is the map of them, the rules that are easy to b
 
 | File | What it makes |
 |---|---|
-| `js/render.js` | the renderer, the three qualities (`RP.QUALITY`), the three times of day (`R.ATMOS`), the sun's two shadow maps, contact shading, the final grade |
+| `js/render.js` | the renderer, the three qualities (`RP.QUALITY`), the four times of day (`R.ATMOS`), the sun's two shadow maps, contact shading, the final grade |
 | `js/sky.js` | the photographed sky, and everything that reads it: reflections, the light in the shade, the haze, the light inside rooms and tunnels |
 | `js/scans.js` | loads the scanned surfaces (`assets/tex/`) |
 | `js/maptex.js` | the town's one material: every wall, floor, sign and cloth is a line in its table (`def`) |
@@ -15,14 +15,17 @@ note on its own part; this page is the map of them, the rules that are easy to b
 | `js/build.js` | merges boxes, quads and shapes into chunks and streams them; draws the land at three distances |
 | `js/openings.js` | windows, doors and shops, all drawn by one shader, with real frames and shutters near by |
 | `js/flora.js` | every plant, four levels of detail each |
+| `js/grass.js` | real blades of grass on lawns and meadows near the camera, on all three qualities |
 | `js/rocks.js` | scanned rock faces and boulders set into the slopes |
 | `js/cars.js`, `js/craft.js` | the shapes of cars, the launch, small boats, scooters, van, coach, nets |
 | `js/mapkit.js` | the builders the map is written with (`RP.Kit`): land, stairs, lamps, tables, trees, planters |
 | `js/houses.js`, `js/landmarks.js`, `js/rooms.js`, `js/roads.js` | houses; cathedral, church, tower, fountains; the villa inside and out; roads, walls, terraces, tunnels, the bridge |
-| `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), boats' wakes (`S.wake`), pools |
+| `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), boats' wakes (`S.wake`), the rings and froth of a splash (`S.ring`), pools |
 | `js/maps/amalfi.js` | the map itself: heights, roads, pads, and what stands where |
 | `js/far.js` | the coast past either end, the islets and the mountains behind: seen, never reached |
 | `js/fx.js` | smoke, dust, fire and explosions, lit by the sun and the sky like everything else; bullet marks; the dark patch under a car |
+| `js/marks.js` | tyre marks on the road (and dents in cars) |
+| `js/searchlight.js` | the helicopter's light at dusk: a moving light in every lit material, its beam and its glare |
 
 ## Rules that are easy to break
 
@@ -54,6 +57,12 @@ a hedge (`kind: 'hedge'`) is never a floor. Plants never
 collide; trunks, pots and big boulders have boxes of their own. `K.steps` are laid on the land and walked on as land; where such a flight stands
 clear of it, `K.holdSteps` (run at the end) gives it a sloping box to walk on.
 
+**The path grid** has a cell to the metre. A way goes from cell to cell only where the real mover gets across (`edgeOk`), slantwise only
+round an open corner or where the slant itself has been walked (`slantOk`), and straightened only along such cells (`walkLine`); a walker makes for
+the next point of his way once that is open from where he stands (`W.passed`). It keeps off the brink of a drop where there is room beside
+it (`rim`) and off parked cars (`markCars`). Two things still trip people, so build without them: a gap of more than a few centimetres between a flight and
+its landing (`W.tread` spans a small one), and a hollow beside a flight that one can step into but not out of.
+
 ## The land
 
 `K.makeLand` turns the map's height formula into a grid of heights 2 m apart, then lays **pads** (`{x0, z0, x1, z1, y, blend}` or a
@@ -82,6 +91,11 @@ its own level, `K.holdRoads` builds what carries it (a floor to walk and drive o
 edge and at its height, never at its middle; `rows` keeps the line its houses stand along and `was` the heights they were laid out by. `K.bridge`, `K.tunnel`, `K.roadside` (signs, posts, kilometre stones)
 and `K.terraces` (the lemon farm's dry-stone walls, following the hill's own contours) are called from the map.
 
+Stairs: `K.sinkLand` lowers the land under a flight, and the points beside it go down too. Once everything stands, and before the wild scrub is
+sown, `K.verges` closes the slots that leaves between the steps and the houses with a sloping pavement, and `K.landings` lays a slab
+behind a top step that would end in a dip and a tread on the outside of a bend; `K.apron` is the same along a round square. They work from what stands there, so
+a new flight gets them by itself. New floors of any kind belong at that point too: laid earlier, they change the ground the plants are placed by.
+
 A house dug into the hill can have a street on both sides: `back: true` gives its other front shops and a door too, at the level of the
 ground there (the three tall houses over the coast road's start).
 
@@ -92,9 +106,14 @@ leaves, lit as part of the whole crown and darker the deeper they sit. `K.tree` 
 noted and then placed by `K.plantWild`: one that would stand in paving becomes a tree in a kerbed bed, a pot against a wall, or
 nothing. Ivy and bougainvillea are noted by `K.climbers` and grown at the very end, cut back round every window and door.
 
+Grass needs no placing: `RP.Grass.build` runs last and puts blades wherever the land's own pictures say lawn or meadow, in the same colours, so where
+the blades stop the ground carries on. A floor keeps them off if it is a box, a ramp, a ribbon or `K.pave`; anything drawn on
+the ground by other means will have blades coming through it. People press them down (`feet`). How many, how far and how wide: `SIZE`.
+
 ## Light
 
-One sun with two shadow maps: a sharp one round the player, and a wide one over the whole neighbourhood, redrawn only when the player has
+Afternoon, `late`, `golden` and `dusk` (the villa, the only mission with `night: true`) are entries of `R.ATMOS`; `late` borrows the golden
+sky and stands the sun higher, so the square isn't all in shade. One sun with two shadow maps: a sharp one round the player, and a wide one over the whole neighbourhood, redrawn only when the player has
 gone 45 m or the time of day changes (layer 1 is what goes into it; layer 2 holds simple stand-ins that only throw shadows). The shade is lit
 by the sky's own picture. Inside rooms and tunnels (`K.room` notes them) that light is cut down and lamps take over. Haze takes the
 sky's colour in the direction looked along, from sixteen colours round the compass at two heights that `tools/sky/pack.py` prints.
@@ -105,15 +124,18 @@ no final pass.
 
 - **Villa Calcara:** the house stands at x -182..-158, z 18..36, floor 24, storeys 3.6 m; the roof terrace's slab is at 31.5 (the
   marksman). The garden falls to about 20 m; its north wall is 2.2 m high over the lemon terrace and can be climbed, with the service gate
-  at x -172.6..-169.4. The first step counts you in above 19.5 m.
+  at x -172.6..-169.4. The first step counts you in above 19.5 m. The front gate stands in the east wall at x -138; behind it `K.forecourt`
+  lays the cobbled yard with the pine in its bed and the booth.
 - **Cathedral square:** the great stair's side walls and end piers are cover with sloping tops. The porch floor starts at the top step
   (x 26.5): anything higher than 0.42 m there stops people. A wall and balustrades close its north edge and the end of its south one
   (one could step off there and walk down under the slab). The square's cover (boxes, flower troughs, planters, urns on the stair)
   stands where the three fights were measured; move a piece and measure again.
 - **The harbour and the far pier:** the launch lies at (30.2, 52) and (1361.9, 40), beside a gap in the railing; `V.near` boards a boat
   from up to 2.6 m above it.
-- **Second town:** the last leg of the chase goes on foot from the square (1458, -56) down the stair lane whose head is at (1452.4, -49.8).
-- **The driving line** (`RP.map.driveLine`) is the coast road's own points: traffic, chasers and jobs follow it.
+- **Second town:** the last leg of the chase goes on foot from the square (1458, -56) down the stair lane whose head is at (1452.4, -49.8),
+  across the church square and the beach to the far pier: the stone troughs, the boats hauled out and the freight there are its cover.
+- **The driving line** (`RP.map.driveLine`) is the coast road's own points: traffic, the pursuit and jobs follow it. The chase's road
+  blocks stand at about (599, 21) and (1316, -80), 587 m and 1380 m along it, and its helicopter waits beyond the tunnels.
 
 ## What it costs
 

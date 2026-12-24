@@ -136,6 +136,7 @@
       var m = o.material; if (done.indexOf(m) >= 0) return; done.push(m);
       if (low) { m.normalMap = null; if (jobs.indexOf(m.map) < 0) jobs.push(m.map); }
       m.map.anisotropy = low ? 2 : 6; if (m.normalMap) m.normalScale.set(1, 1);
+      m.userData.near = name !== 'agent' && !low;
       if (hair) shadeHair(m); else shade(m);
     });
     TEMPLATES[name] = root;
@@ -146,13 +147,15 @@
   // tint). Skin gets a little sheen and a warm edge where the light falls off, so a face does not look like painted
   // plastic; cloth a soft sheen in the sky's colour where it turns away from the eye, so a black suit keeps its shape
   // (lapels, sleeves, the line of the back) instead of being one dark cut-out; shoes, belts and visors their shine.
+  // (near: whoever comes between the camera and the player dissolves instead of filling the screen; on Low they are hidden, AI.frame)
+  var NEAR = [1.0, 2.4];
   function shade(m) {
-    m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) };
+    var near = m.userData.near ? RP.NEAR_FADE_GLSL(NEAR[0], NEAR[1]) : ''; m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) };
     m.onBeforeCompile = function (sh) {
       sh.uniforms.uRim = RP.R.rimU; sh.uniforms.uTint = m.userData.tint;
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
       sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; varying vec4 vMat;\n' + sh.fragmentShader
-        .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);')
+        .replace('#include <map_fragment>', near + '\n#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);')
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(roughnessFactor, 0.1, vMat.z);')
         .replace('#include <lights_fragment_end>', [
           '#include <lights_fragment_end>',
@@ -165,24 +168,24 @@
           '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55; }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, vMat.z), vMat.y));');
     };
-    m.customProgramCacheKey = function () { return 'rp-person'; };
+    m.customProgramCacheKey = function () { return near ? 'rp-person-near' : 'rp-person'; };
   }
   // Hair is a few layers of cut-out cards. They are lit as one round head of hair: the mesh carries normals pointing out
   // of the skull, which must not flip on a card seen from behind. And they cast no shadow, because at a shadow map's
   // resolution each card drew a hard black patch on the next one and on the forehead (the head under them still does).
   function shadeHair(m) {
-    m.alphaTest = 0.36; m.roughness = 0.7; m.envMapIntensity = 0.3; m.alphaToCoverage = !!(RP.R.q && RP.R.q.msaa);
+    var near = m.userData.near ? RP.NEAR_FADE_GLSL(NEAR[0], NEAR[1]) : ''; m.alphaTest = 0.36; m.roughness = 0.7; m.envMapIntensity = 0.3; m.alphaToCoverage = !!(RP.R.q && RP.R.q.msaa);
     m.onBeforeCompile = function (sh) {
-      sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
+      sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', near + '\n#include <map_fragment>').replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35; material.specularF90 = 0.12;');   // (a flat card's glancing sheen is what turned dark hair grey)
     };
-    m.customProgramCacheKey = function () { return 'rp-hair'; };
+    m.customProgramCacheKey = function () { return near ? 'rp-hair-near' : 'rp-hair'; };
   }
   // the same body with its clothes in another colour (one material per body and tint, shared by everyone wearing it)
   var TINTED = {};
   function tinted(name, m, hex) {
     var k = name + hex; if (TINTED[k]) return TINTED[k];
-    var c = m.clone(); c.userData = { tint: { value: RP.col(hex) } }; shade(c); return (TINTED[k] = c);
+    var c = m.clone(); c.userData = { tint: { value: RP.col(hex) }, near: m.userData.near }; shade(c); return (TINTED[k] = c);
   }
 
   // ------------------------------------------------------------------ bone helpers
@@ -516,7 +519,9 @@
     if (this._idleAsk === name) return; this._idleAsk = name;
     var n = name === 'chat' ? CHAT[this.sex][Math.floor(Math.random() * CHAT[this.sex].length)] : name;
     this._ovs.forEach(function (o) { o.to = 0; });
-    if (n && A.clips[n]) this._ovs.push({ c: A.clips[n], t: name === 'chat' ? Math.random() * A.clips[n].dur : 0, w: fade === 0 ? 1 : 0, to: 1, rate: 1 / Math.max(0.05, fade || 0.35) });
+    // (cowering: right down on the heels, knees together, and the captured arms over the head on top of that)
+    var up = n === 'cower' && A.clips.hide ? A.clips.cower : null, c = up ? A.clips.hide : A.clips[n];
+    if (n && c) this._ovs.push({ c: c, up: up, t: name === 'chat' || up ? Math.random() * c.dur : 0, w: fade === 0 ? 1 : 0, to: 1, rate: 1 / Math.max(0.05, fade || 0.35) });
   };
   AP.move = function (name, o) {
     if (name === 'gunWhip' && this.held && !this.held.userData.oneHand && !this.held.userData.oneHandMelee) name = 'gunButt';
@@ -764,6 +769,7 @@
     if (this._blendFrom) this._ragBlend(dt);
     this.root.updateMatrixWorld(true);
     this._post(dt);
+    if (this.held && this._getW > 0.01) this._gunDown(this._getW);
     if (this.dead) this._deadFit(dt);
     if (this._back && this.lodLevel < 2) this._placeBack();
     if (fresh) this._snap = false;
@@ -804,7 +810,7 @@
     this.fulls = this.fulls.filter(function (f) { return !(f.w <= 0 && f.target === 0); });
     this._F = F; this._Fb = Fb;
     // moves
-    var MF = 0, MW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
+    var MF = 0, MW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0; this._getW = 0;
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def;
       m.t = m.t < 0 ? Math.min(0, m.t + dt) : m.t + dt * m.speed;
@@ -812,7 +818,7 @@
       if (d.loop && m.t >= m.dur) { m.t %= m.dur; m.laps++; }
       if (m.t >= m.dur && !m.hold) { m.done = true; continue; }
       if (d.proc === 'getUp' && m.t > m.dur * 0.6 && (st.speed || 0) > 0.6 && !m.fadeOut) m.fadeOut = 0.25;
-      m.env = envOf(m);
+      m.env = envOf(m); if (d.proc === 'getUp') this._getW = Math.max(this._getW, m.env);
       if (d.mask === 'full' || d.proc === 'getUp' || d.proc === 'swim' || (d.proc === 'jump')) { MF = Math.max(MF, m.env); if (!d.keepWeapon) MW = Math.max(MW, m.env); }
       if (d.mask === 'pickup' || (d.hand === 'r' && (d.mask === 'upper' || d.mask === 'strike')) || m.name === '_throw') MW = Math.max(MW, m.env);
       if (d.reach) {
@@ -944,7 +950,10 @@
       if (iw * set[0] > 0.001) A.add(P, A.sample(A.clips[this._idleN] || A.clips.idle, this._idleT, T1), iw * set[0]);
       if (iw * set[1] > 0.001) A.add(P, A.sample(A.clips.aimIdle, this._idleT, T1), iw * set[1]);
       if (iw * set[2] > 0.001) A.add(P, A.sample(A.clips.crouch, this._idleT, T1), iw * set[2]);
-      for (i = 0; i < ov.length; i++) A.add(P, A.sample(ov[i].c, ov[i].t, T1), (1 - mW) * ov[i].w / Math.max(1, ot));
+      for (i = 0; i < ov.length; i++) {
+        A.sample(ov[i].c, ov[i].t, T1); if (ov[i].up) mixUpper(T1, A.sample(ov[i].up, ov[i].t, T2), 1);
+        A.add(P, T1, (1 - mW) * ov[i].w / Math.max(1, ot));
+      }
     }
     if (mW > 0.001) for (i = 0; i < gl.length; i += 2) A.add(P, A.sample(gl[i], this.phase * gl[i].dur, T1), gl[i + 1] * mW);
     A.norm(P);
@@ -1060,8 +1069,9 @@
     // aim offset over the spine, neck and head
     var aw = this.aimW * (1 - F * 0.85) * (1 - MF * 0.85);
     if (aw > 0.01 && (Math.abs(this.aimP) > 1e-3 || Math.abs(this.aimY) > 1e-3)) {
-      for (i = 0; i < AY.length; i++) { bb = b[AY[i][0]]; if (bb) rotWorld(bb, _q.setFromAxisAngle(UP, this.aimY * AY[i][1] * aw)); }
-      _wv.copy(AXL).applyAxisAngle(UP, this.aimY * 0.7 * aw);
+      var sy = M.clamp(this.aimY, -1.6, 1.6);   // (as far round as a back goes; at the wheel the arm points further: player.js)
+      for (i = 0; i < AY.length; i++) { bb = b[AY[i][0]]; if (bb) rotWorld(bb, _q.setFromAxisAngle(UP, sy * AY[i][1] * aw)); }
+      _wv.copy(AXL).applyAxisAngle(UP, sy * 0.7 * aw);
       for (i = 0; i < APW.length; i++) { bb = b[APW[i][0]]; if (bb) rotWorld(bb, _q.setFromAxisAngle(_wv, -this.aimP * APW[i][1] * aw)); }
     }
     // the eyes on the aim: with a weapon up or the fists up the face turns to where the weapon points, wherever the chest
@@ -1070,7 +1080,7 @@
     var hw = free * Math.max(aimNow, gd, we.blind) * (1 - this._strikeW * 0.5);
     if (lod < 2 && b.Head && this._headFwd && hw > 0.01) {
       if (we.shoulder > 0.01) { rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.36 * we.shoulder)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXF, 0.18 * we.shoulder)); }
-      var ya = this.root.rotation.y + this.aimY, wp = this.aimP - 0.04;
+      var ya = this.root.rotation.y + M.clamp(this.aimY, -2.05, 2.05), wp = this.aimP - 0.04;   // (further round than that a neck doesn't go)
       b.Head.getWorldQuaternion(_pq); _hv.copy(this._headFwd).applyQuaternion(_pq); _wv.set(Math.sin(ya) * Math.cos(wp), Math.sin(wp), Math.cos(ya) * Math.cos(wp));
       _q.setFromUnitVectors(_hv, _wv); var ang = 2 * Math.acos(M.clamp(Math.abs(_q.w), 0, 1)), lk = hw * (ang > 1.1 ? 1.1 / ang : 1);
       _rq.identity().slerp(_q, lk * 0.35); rotWorld(b.neck_01, _rq);
@@ -1531,13 +1541,24 @@
     return this._armM;
   };
   AP._armLen = function () { return this._armL || (this._armL = (this.bones.lowerarm_l.position.length() + this.bones.hand_l.position.length())); };
-  // far away: the weapon simply in the hand
+  // far away, and whenever the hand has been put somewhere else since (on a ledge): the weapon simply in the hand
   AP._handsFar = function () {
     var held = this.held; if (!held || !this.bones.hand_r) return;
     var g = gripOf(this), hb = this.bones.hand_r;
     hb.getWorldQuaternion(_gqw); hb.getWorldPosition(_gpw).add(_v.copy(g.p).applyQuaternion(_gqw)); _gqw.multiply(g.q);
     held.quaternion.copy(_rq.copy(this.root.quaternion).invert()).multiply(_gqw);
     held.position.copy(this.root.worldToLocal(_v.copy(_gpw)));
+  };
+  // knocked over, or getting up again: while the hand is near the ground the gun in it lies there on its side, instead of
+  // standing in the floor (w: how much of that)
+  var _gdp = new T.Vector3(), _gdq = new T.Quaternion(), _gdf = new T.Vector3(), _gdx = new T.Vector3(), _gdm = new T.Matrix4();
+  AP._gunDown = function (w) {
+    var h = this.held; h.getWorldPosition(_gdp); h.getWorldQuaternion(_gdq);
+    var gy = RP.W.ground(_gdp.x, _gdp.z, _gdp.y + 0.3, 0.6).y, k = w * (1 - M.smooth((_gdp.y - gy - 0.1) / 0.35)); if (k < 0.01) { this._gunSide = 0; return; }
+    _gdf.set(0, 0, 1).applyQuaternion(_gdq); _gdx.set(1, 0, 0).applyQuaternion(_gdq); if (!this._gunSide) this._gunSide = _gdx.y < 0 ? -1 : 1;
+    _gdf.y = 0; if (_gdf.lengthSq() < 0.02) _gdf.set(Math.sin(this.root.rotation.y), 0, Math.cos(this.root.rotation.y)); _gdf.normalize(); _gdx.set(0, this._gunSide, 0);
+    _gdq.slerp(_rq.setFromRotationMatrix(_gdm.makeBasis(_gdx, _v.crossVectors(_gdf, _gdx), _gdf)), k); _gdp.y = M.lerp(_gdp.y, gy + 0.035, k);
+    h.quaternion.copy(_rq.copy(this.root.quaternion).invert()).multiply(_gdq); h.position.copy(this.root.worldToLocal(_gdp)); h.updateMatrixWorld(true);
   };
   // ---- loading: the left hand from place to place (LOAD), what it carries, and the gun's own moving parts
   var LHB = {}, _K = [0, 1, 2, 3].map(function () { return { p: new T.Vector3(), q: new T.Quaternion(), e: new T.Vector3(), c: 1 }; }), _H = { p: new T.Vector3(), q: new T.Quaternion(), e: new T.Vector3(), c: 1 };

@@ -232,7 +232,7 @@
       if (r === COAST && a[0] > 455 && b[0] < 484) return false;                    // the belvedere has its own
       if (r === COAST && a[0] > 997 && b[0] < 1023) return false;                   // so has the bus lay-by
       if (r === COAST && a[0] >= 1252 && a[0] < 1630) return a[0] < 1340 || a[0] > 1545;   // houses line the road round the bowl
-    }, stop: function (x, z) { return Math.hypot(x - 1458, z + 56) < 9.5; } });
+    }, stop: function (x, z) { return Math.hypot(x - 1458, z + 56) < 9.5 || (x < -133.6 && x > -153 && z > 5 && z < 23); } });   // (the piazzetta; the villa's forecourt: K.forecourt)
 
     K.laidOut({ x0: 4, z0: -58, x1: 78, z1: 20 }, early(PADS), early(ROADS)); K.laidOut({ x0: -8, z0: -66, x1: 18, z1: -44 }, early(PADS), early(ROADS)); K.laidOut({ x0: 842, z0: -34, x1: 872, z1: 18 }, early(PADS), early(ROADS));
     buildPiazza();
@@ -255,6 +255,8 @@
     }, 0.37);
     K.settle(LAND);   // (every building stands, so each house knows which of its walls show)
     K.holdSteps(); K.clearRoads();
+    // (the head of the stair lane down to the church, where the chase goes on on foot; then the slots beside the flights, and every other head that needs a landing)
+    K.keepDraws(0, function () { K.apron(1458, -56, 6.3, 9.04, 1.72, 3.02, 20.06, [1452.4, -49.8, -0.688, 0.7257]); K.verges(); K.landings(); }, 0.41);
 
     // terrain meshes and textures (after everything has marked the ground it stands on), then the merged scenery
     RP.Far.plan({ bounds: BOUNDS, base: baseH, coast: coastZ });   // (the coast past either end and the mountains behind: far.js)
@@ -265,10 +267,11 @@
       skip: function (x, z, h) { return (terrAt(x, z) > 0.25 && h > 7) || (x > -206 && x < -130 && z > 5 && z < 75) || (Math.abs(x) < 62 && z > 10) || (Math.abs(x - 1420) < 80 && z > 0) || (Math.abs(x - 880) < 19 && z > -56 && h < 6); },
       wild: function (x, z) { return (x < -70 || x > 100) && Math.abs(x - 1420) > 92 && Math.abs(x + 178) > 16 && z < 200; },
       green: function (x, z, h) { return M.clamp(0.25 + M.noise2(x * 0.02 + 3, z * 0.02) * 0.9, 0, 1) * (h > 6 ? 1 : 0.2); },
+      clear: function (x, z, r) { return x + r > -196 && x - r < -138.2 && z + r > 5.75 && z - r < 60; },   // (the villa's garden: they came through its wall)
       onStone: function (x, z, s, top) { reef.push(x, z, s, top); } });
     RP.Far.dress(reef);
     buildGreen();
-    K.growClimbers(); B.finish(); RP.Flora.finish();
+    K.growClimbers(); B.finish(); RP.Flora.finish(); RP.Grass.build();
     RP.map.lamps = K.LAMPS.slice(); RP.map.rooms = K.ROOMS.slice();
     W.buildNav(1);
     W.buildCover();
@@ -286,7 +289,7 @@
     // Villa Calcara's estate is marked occupied only to keep houses off it: inside its walls the garden is a watered
     // lawn (it read as grey trodden earth), and outside them the headland keeps its own scrub
     var villa = x > -204 && x < -132 && z > 7 && z < 73;
-    if (x > -196.5 && x < -137.5 && z > 5.5 && z < 66) { lawn = 1; veg = 1; dry = 1; }
+    if (x > -196.5 && x < -137.5 && z > 5.5 && z < 66) { lawn = 1; veg = 1; }   // (where it gets steep the headland's own rock shows)
     else if (occ && !villa) { r = 0.98; g = 0.94; b = 0.88; veg = 0.12; }
     else if (te > 0.3 && h > 9) { veg = 0.7; dry = z > coast0(x) - OFF - 72 ? 0 : 1; }   // (lower down the walls are real)
     else {
@@ -693,7 +696,7 @@
     // (the booth stands inside the gateway on its south side, on level ground and clear of the pool)
     B.box('aged', -142.8, by, 11.6, 2.2, 2.6, 2.2, 0, { col: C('#efe6d6'), collide: 'plaster', cover: true, kind: 'booth', cls: 'shell', uvs: 3 });
     B.geo('roof', K.hipGeo(2.8, 2.8, 0.8), -142.8, by + 2.6, 11.6, 0, 1, 1, 1, C('#ffffff'), { cls: 'shell' });
-    K.lamp(-136, 8.6, null); K.lamp(-136, 17.4, null);
+    K.lamp(-136, 8.6, null); K.lamp(-137.1, 18.2, null);
     // gardens inside the walls: cypress avenue, umbrella pines, hedges (block sight), lemon trees
     for (i = 0; i < 6; i++) { K.tree('cypress', -192, 10 + i * 4.4); }
     K.tree('pine', -150, 12); K.tree('pine', -186, 66); K.tree('pine', -142, 52);
@@ -704,7 +707,7 @@
       var hb = Math.min(W.terrainH(hx2 - 2, 11.6), W.terrainH(hx2 + 2, 11.6), W.terrainH(hx2, 12.4)) - 0.25;
       K.hedge(hx2, hb, 12, 4.4, 1.25, 1.0, 0); K.skip(i ? 2 : 6);   // (6: the first of the old hedges also made its shape)
     }
-    K.keepDraws(0, function () { K.villaGarden(y); }, 0.29);
+    K.keepDraws(0, function () { K.forecourt(y); K.villaGarden(y); }, 0.29);
     // things to hide behind where the grounds are open. On the terrace: flowers in stone troughs between the doors and at
     // the head of the cliff steps, a lemon tree in a stone bed where two of the inlaid bands cross. On the lawns: more of
     // the clipped hedge. By the service gate, inside and out: the caterers' delivery, still in its crates
@@ -718,7 +721,7 @@
       K.crate(-166.9, 2.5, 0.1, 1.1, null, g(-166.9, 2.5)); K.crate(-165.7, 2.2, -0.24, 1.0, '#8f7253', g(-165.7, 2.2)); K.box(-166.85, 2.45, g(-166.9, 2.5) + 1.1, 0.35, '#e9c93a', 1);
       K.crate(-175.2, 8.4, -0.08, 1.05, '#8f7253', g(-175.2, 8.4)); K.crate(-176.4, 8.2, 0.2, 1.1, null, g(-176.4, 8.2)); K.box(-174.2, 8.5, g(-174.2, 8.5), 1.3, '#e9c93a', 2);
     }, 0.47);
-    [[-153.5, 37.6], [-146.5, 37.8], [-141, 37.6], [-141, 14.5]].forEach(function (t) { K.tree('lemon', t[0], t[1], y); });   // round the pool, not in it
+    [[-153.5, 37.6], [-146.5, 37.8], [-141, 37.6], [-147.2, 8.1]].forEach(function (t, i) { K.tree('lemon', t[0], t[1], i < 3 ? y : null); });   // round the pool, not in it; by the forecourt
     // lemon terraces below the villa (stealth route): dry-stone retaining walls and pergolas
     // the upper terrace (20 m): a grove of nine lemons under a pergola of chestnut poles, west of the stair path's last
     // flight up to the service gate. (It used to run through the garden wall, with a retaining wall buried in the lawn.)
@@ -951,7 +954,7 @@
     // retaining wall between the square and the promenade, the steps down, a balustrade on top
     K.wall(1376, -15.6, 1396.8, -15.6, yB, yS - yB, 0.8, '#d9cfbd', { mat: 'rubble', cmat: 'stone', uvs: 2.4, noCover: true, cap: true });
     K.wall(1403.2, -15.6, 1432, -15.6, yB, yS - yB, 0.8, '#d9cfbd', { mat: 'rubble', cmat: 'stone', uvs: 2.4, noCover: true, cap: true });
-    K.stair(1400, -15.9, yS, 1400, -9.2, yB, 6, { base: yB - 1, sideMat: 'rubble' });
+    K.stair(1400, -16.02, yS, 1400, -9.2, yB, 6, { base: yB - 1, sideMat: 'rubble' });
     K.balustrade(1376.4, -16.2, 1396.9, -16.2, yS); K.balustrade(1403.1, -16.2, 1431.6, -16.2, yS);
     // the storerooms of the fishing boats under the square, their yard paved up to the promenade
     var sF = K.faceFrame(1404, -15.2, 1, 0, 0, 0, 0, 1), sW = C('#d9cfbd').clone(), door = ['#5f7f8c', '#7a8f7c', '#8a6a4a', '#5f7f8c', '#a3b1ad'];
@@ -979,10 +982,12 @@
     // low wall between promenade and sand, three gaps with steps
     [[1364, 1388], [1392, 1418], [1422, 1448], [1452, 1478]].forEach(function (s) { B.box('rubble', (s[0] + s[1]) / 2, yB - 1.2, 3.3, s[1] - s[0], 2.15, 0.5, 0, { col: C('#d3c9b7'), uvs: 2, cls: 'shell', collide: 'stone', cover: true, kind: 'wall', topMat: 'stone' }); });
     [1390, 1420, 1450].forEach(function (sx) { K.stair(sx, 3.1, yB, sx, 6.2, W.terrainH(sx, 6.8) + 0.05, 3.6, { base: 0.3 }); });
-    // the beach: rows of umbrellas in two colours (two lidos), loungers, boats hauled out in the middle, a rescue chair
+    // the beach: rows of umbrellas in two colours (two lidos), loungers, boats hauled out in the middle and three more on the way to the
+    // pier (each in the place of an umbrella), a rescue chair
+    var hauled = [[1383.3, 8.3, 0.62, '#2f6fa8', 5, 0.16], [1376.7, 12, 0.8, '#f2efe8', 5, -0.14], [1371, 8, 1.25, '#c9473b', 4.5, 0.12]];
     for (var r = 0; r < 4; r++) for (i = 0; i < 24; i++) {
       var x = 1370 + i * 4.4 + (r % 2) * 2.2, z = 8 + r * 3.6, ty = W.terrainH(x, z);
-      if (ty < 0.35 || Math.abs(x - 1420) < 9 || Math.abs(x - 1390) < 2.4 || Math.abs(x - 1450) < 2.4) continue;
+      if (ty < 0.35 || Math.abs(x - 1420) < 9 || Math.abs(x - 1390) < 2.4 || Math.abs(x - 1450) < 2.4 || hauled.some(function (b) { return Math.hypot(b[0] - x, b[1] - z) < 1.6; })) continue;
       var lido = x < 1420 ? 0 : 2;
       K.umbrella(x, z, ty, lido, { r: 2.5 });
       K.lounger(x + 1, z + 0.5, W.terrainH(x + 1, z + 0.5), 0.05, lido ? '#9fb7c9' : '#f1c9a8'); K.lounger(x - 0.9, z + 0.5, W.terrainH(x - 0.9, z + 0.5), -0.05, lido ? '#9fb7c9' : '#f1c9a8');
@@ -998,6 +1003,14 @@
     // 1.4 m further out: you could only get in from one spot pressed against the rail)
     K.railing(1363.4, py0 + 4, 1.7, 1363.4, 37.2, 1.7); K.railing(1363.4, 42.4, 1.7, 1363.4, py1, 1.7);
     K.bollard(1363.75, 36.8, 1.7, 'iron'); K.bollard(1363.75, 42.8, 1.7, 'iron'); K.lamp(1366, 54, 1.7); K.nets(1366.4, 48, 1.7); K.crate(1364.6, 24, 0.2, 0.9, null, 1.7);
+    // what the last of Halcyon's men stand behind in the chase, and you too: stone troughs on the church square, boats hauled out on the
+    // way across the beach, freight on the pier
+    K.keepDraws(0, function () {
+      [[1394.6, -35.6, 0.22, 2.6], [1396.2, -25.2, 1.36, 2.4], [1384.6, -21.4, -0.12, 2.6], [1422.4, -20.2, 1.5, 2.4], [1411.6, -21.7, 1.66, 2.4]].forEach(function (t) { K.flowerBox(t[0], t[1], yS, t[2], t[3], ['gerRed', 'gerPink', 'potIvy', 'gerPink', 'gerRed']); });
+      hauled.forEach(function (b) { K.boat(b[0], b[1], b[2], b[3], b[4], W.terrainH(b[0], b[1]) + 0.05, b[5]); });
+      [[1366.9, 16.4, 0.08, 1.05, null], [1365.75, 16.7, -0.12, 0.95, '#8f7253'], [1367.4, 29.6, 0.14, 1.05, '#8f7253'], [1366.2, 29.4, -0.05, 1.0, null], [1364.5, 34.4, 0.3, 1.05, null]].forEach(function (q) { K.crate(q[0], q[1], q[2], q[3], q[4], 1.7); });
+      K.box(1366.9, 16.4, 2.75, 0.3, '#6f9aa8', 1); K.box(1366.25, 29.4, 2.7, 0.1, '#6f9aa8', 2); K.box(1365.6, 23.6, 1.7, 0.7, '#6f9aa8', 3); K.nets(1367.3, 23.2, 1.7, '#4f7d6a');
+    }, 0.57);
     for (i = 0; i < 6; i++) K.boat(1374 + (i % 3) * 5, 30 + Math.floor(i / 3) * 12 + (i % 2) * 2, 0.2 * (i % 3) - 0.2, ['#f2efe8', '#2f6fa8', '#e9e2d0'][i % 3], 5 + (i % 2));
     for (i = 0; i < 5; i++) K.boat(1440 + i * 9, 44 + (i % 2) * 9, 1.2 + i * 0.3, ['#f2efe8', '#c9473b', '#e9e2d0', '#f2efe8', '#3a8b6f'][i], 6);
     // a watchtower on the rocks west of the beach
