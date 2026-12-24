@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.6', title: 'Docket makes sense on a phone now', kind: 'fix',
+     link: {text: 'Open Docket', href: '/docket/'}, items: [
+      'On a phone or tablet, Docket starts with the Canvas calendar link, the way that works without a bookmarks bar.',
+      'All four ways to add work fit on the screen, and the seven weekday buttons stay on one line with your phone sideways.']},
     {date: '2026-12-24', version: '2.188.5', title: 'A tidier menu, with Games on every page', kind: 'fix',
      items: [
       'Games is now in the menu on every main page, so you can get back to playing from anywhere.',
