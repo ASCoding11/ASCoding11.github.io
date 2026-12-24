@@ -282,7 +282,7 @@
     if (!CARS[no]) return g; var S = RP.Cars.mats().seat, M = paintMat(no), was = null;
     g.children.forEach(function (o) { if (!o.isMesh) return; if (o.material.name === 'car-paint') { was = o.material.color.clone(); o.material = M.paint; } else if (o.material === S) o.material = M.seat; });
     // the far car is one mesh coloured by corner: the old paint's corners take the new colour
-    var far = g.userData.far; if (was && far) {
+    var far = g.userData.far; if (was && far) { RP.Cars.size(far, 0);
       var key = no + was.getHexString(); if (!farGeo[key]) { var q = farGeo[key] = far.geometry.clone(), C = q.attributes.color, P = q.attributes.position, a = M.paint.color, b = CARS[no].how === 1 ? col(CARS[no].b) : a; for (var i = 0; i < C.count; i++) if (Math.abs(C.getX(i) - was.r) + Math.abs(C.getY(i) - was.g) + Math.abs(C.getZ(i) - was.b) < 0.004) { var c = P.getY(i) > 0.565 ? b : a; C.setXYZ(i, c.r, c.g, c.b); } }
       far.geometry = farGeo[key];
     }

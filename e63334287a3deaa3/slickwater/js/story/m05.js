@@ -133,8 +133,11 @@
       // over the river, 220 feet up, in the one place nobody can follow them to (js/story/tram.js)
       { id: 'end', sights: false, text: '',
         enter: function (mm) {
-          if (mm.bear) T.set('bear'); K.tram.on(1575); K.fade(function () { if (K.now !== mm) return; if (RP.Clock) RP.Clock.set(19.4); var v = K.car0(); if (v) { K.halt(v); RP.Vehicles.exit(RP.G.player); } delete T.as.mara; K.be('jonah', K.tram.at('me')); ['mara', 'odell', 'nell'].forEach(function (n) { K.person(mm, n, K.tram.at(n)); }); mm.up = true; });
-          K.say(mm, 'end', { then: function () { mm.told = true; T.save('key219'); if (mm.bear) T.save('bearhome'); K.fade(function () { if (K.now !== mm) return; K.tram.off(); ['mara', 'odell', 'nell'].forEach(function (n) { K.gone(mm, n); }); K.be('jonah', K.spot('', 'roosevelt', 2, 4.4)); mm.over = true; }); } });
+          if (mm.bear) T.set('bear'); K.tram.on(1640); K.fade(function () { if (K.now !== mm) return; if (RP.Clock) RP.Clock.set(19.4); var v = K.car0(); if (v) { K.halt(v); RP.Vehicles.exit(RP.G.player); } delete T.as.mara; K.be('jonah', K.tram.at('me')); ['mara', 'odell', 'nell'].forEach(function (n) { K.person(mm, n, K.tram.at(n)); }); mm.up = true; K.lock(true); K.tram.shot([-15, 6, -13], [2, 1, 0], 44); });
+          K.say(mm, 'end', { do: {
+            inside: function () { K.tram.shot([-2.7, 1.8, -1.25], [1.7, 1.25, -0.05], 50); }, odell: function () { K.tram.shot([-0.3, 1.62, 1.1], [1.35, 1.42, 0.5], 40); },
+            mara: function () { K.tram.shot([1.0, 1.65, 0.65], [-0.6, 1.35, -0.85], 42); }, away: function () { K.tram.shot([24, 1, -15], [-3, 2, 0], 42); }
+          }, then: function () { K.shot(null); K.lock(false); mm.told = true; T.save('key219'); if (mm.bear) T.save('bearhome'); K.fade(function () { if (K.now !== mm) return; K.tram.off(); ['mara', 'odell', 'nell'].forEach(function (n) { K.gone(mm, n); }); K.be('jonah', K.spot('', 'roosevelt', 2, 4.4)); mm.over = true; }); } });
         },
         check: function (mm) { return mm.over; } }
     ],

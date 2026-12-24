@@ -24,7 +24,7 @@
     if (p.st < dt * 2) { wait = 0; told = false; }
     if ((wait -= dt) <= 0) { wait = 0.5; S.near(p.pos.x, p.pos.z, at); }
     var dx = at.x - p.pos.x, dz = at.z - p.pos.z, d = Math.sqrt(dx * dx + dz * dz); if (d < PULL) { if (d < PULL - 15) told = false; return false; }
-    if (S.past(p.pos.x, p.pos.z, d)) { launch(p); return true; }
+    if (S.past(p.pos.x, p.pos.z, d)) { if (RP.Police && RP.Police.nab && RP.Police.nab()) return true; launch(p); return true; }
     if (!told) { told = true; RP.emit('callout', RP.t('The current is pulling you back')); }
     var v = M.lerp(0.35, 1.5, Math.min(1, (d - PULL) / (LIMIT - PULL))) * dt / d; RP.W.move(p.pos, dx * v, dz * v, p.radius, 1.2, 0.1); return false;
   };

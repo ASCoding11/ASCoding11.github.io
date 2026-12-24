@@ -51,6 +51,7 @@
       city/paint
       city/props
       city/dining
+      city/curbside
       city/fronts
       city/park
       city/medians
@@ -108,6 +109,9 @@
       city/landmarks/roofs
       city/screens-map
       city/landmarks/timessquare
+      city/landmarks/fortysecond
+      city/landmarks/timessquare-paving
+      city/landmarks/timessquare-paramount
       city/screens
       city/landmarks/mideast-data
       es/timessquare
@@ -136,6 +140,8 @@
       city/landmarks/villagesbars
       city/landmarks/villageplain
       city/landmarks/villageplainwest
+      city/landmarks/villagesseendata
+      city/landmarks/villagesseen
       city/landmarks/eastsiderows
       city/landmarks/eastsiderows2
       city/landmarks/eastsiderows3
@@ -144,6 +150,7 @@
       city/landmarks/garmentplain
       city/landmarks/mideast-rows
       city/landmarks/midwest-rows
+      city/landmarks/eastsidephoto
       city/landmarks/villages
       city/landmarks/sidehouses
       city/landmarks/villageswest
@@ -154,6 +161,7 @@
       city/landmarks/chelsealofts
       city/landmarks/chelsearest
       city/landmarks/villageblocksdata
+      city/landmarks/villagesturn
       city/landmarks/villagebigdata
       city/landmarks/villagecolours
       city/landmarks/midwest-blocks
@@ -195,6 +203,8 @@
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
       city/landmarks/villagesown
+      city/landmarks/villagesphoto
+      city/landmarks/villagesbway
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
       city/landmarks/villagebig
@@ -254,6 +264,7 @@
       city/landmarks/lowereastdata
       city/landmarks/lowereastwest
       city/landmarks/lowereast
+      city/landmarks/lowereastphotos
       city/landmarks/lowereastown
       city/landmarks/lowereastchurch
       city/landmarks/lowereastnewdata
@@ -289,6 +300,8 @@
       city/landmarks/garment-own
       city/landmarks/garment-park
       city/landmarks/eastside-own
+      city/landmarks/eastsidephoto2
+      city/landmarks/eastsidephoto3
       city/landmarks/eastsidedoors
       city/landmarks/eastsidehospital
       city/landmarks/mideast-corners
@@ -398,6 +411,12 @@
       rooms/pier
       rooms/nine
       rooms/stacks
+      rooms/church
+      rooms/longshelf
+      rooms/chromediner
+      rooms/clockhotel
+      rooms/daisys
+      rooms/subway
       es/rooms`,
 
     yards: `
@@ -424,7 +443,9 @@
       sets/forecourt
       sets/under
       sets/wedding
+      city/cuts
       city/railcut
+      city/ramps
       city/yards
       city/rooftops
       city/boards
@@ -463,6 +484,7 @@
       story/lines/races
       story/lines/sights
       story/lines/road
+      story/lines/ways
       story/lines/bounties
       story/lines/favours
       story/lines/strangers

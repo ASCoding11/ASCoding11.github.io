@@ -32,7 +32,7 @@
     if (el.tagName === 'SELECT') { var n = M.clamp(el.selectedIndex + d, 0, el.options.length - 1); if (n !== el.selectedIndex) { el.selectedIndex = n; el.dispatchEvent(new Event('change', { bubbles: true })); } return true; }
     if (el.type === 'range') { if (d > 0) el.stepUp(); else el.stepDown(); el.dispatchEvent(new Event('change', { bubbles: true })); return true; } return false;
   }
-  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#wearDone, #carDone, #photoDone, #missionsBack, #credBack, #setBack, #ctlBack, #mapBack, #pResume, #noteOk'); if (b) b.click(); }
+  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#wearDone, #carDone, #photoDone, #missionsBack, #credBack, #setBack, #ctlBack, #mapBack, #subDone, #pResume, #noteOk'); if (b) b.click(); }
   var mp = { dir: '', t: 0, a: false, b: false, x: false, y: false };
   function menuPad(dt) {
     if (RP.Photo && RP.Photo.on) { mp.b = true; return; }   // (js/photo.js reads the controller itself)

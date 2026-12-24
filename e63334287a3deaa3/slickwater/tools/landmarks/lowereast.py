@@ -291,6 +291,9 @@ if WEST:
     f = open(G + 'js/city/landmarks/lowereaststoopsdata.js', 'w'); f.write("/* Made by tools/landmarks/lowereast.py (PART=west) from the City's lots and 3D model; the stoops from the laser scan of 2017 (lowereaststoops.py). Don't edit. */\n(function () {\n  'use strict';\n  // [address, x, z of its cut, outline, height, wall, kind, windows, storeys, stoop, door, flags (1 shop, 4 fire stairs, 16 shutters), [front side, another side, its windows ..], how far out a deep stoop reaches]\n  RP.LowerEast.HOUSES = [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in QH) + '\n  ];\n})();\n'); f.close(); print(len(HOUSE), 'private houses in', len(QH), 'groups; walls to look at:', len(WALLS))
 got = [[o['r'][1], o['r'][2]] for o in out if taken(o['r'][1:3])]; print('taken over from the older rows:', len(got), 'of', len(TAKE), [o['r'][0] for o in out if taken(o['r'][1:3])])
 f = open(G + 'js/city/landmarks/' + OUT[0], 'w')
+for o in out:   # 120 Eleventh Avenue: its corner turret stands over the sidewalk, and the outline reached on to the road (the lead's correction of c04e51cd)
+    if o['r'][0] == '120 11 Av':
+        for g in [o['r'][3]] + [b[2] for b in o['r'][19].get('b', [])]: g[::2] = [max(x, -1045.8) for x in g[::2]]
 HEAD = '\n  RP.LowerEast.ROWS.push(\n' if WEST else '\n  RP.LowerEast = { ROWS: [\n'; TAIL = '\n  );\n})();\n' if WEST else '\n  ], TAKE: ' + json.dumps(got) + ' };      // TAKE: houses taken over from the older rows\n})();\n'
 f.write("/* Made by tools/landmarks/lowereast.py from the City's lots and 3D model and the National Register's nominations. Don't edit: hand corrections stand in lowereast.js (LE.FIX). */\n(function () {\n  'use strict';\n  // [address, x, z of its cut, outline, height, wall, family, windows, storeys, 0, 0, 1, [front side, another side, its windows ..], window heads, cornice, extras, trim, year, sides on the yard, { nm: name in the cornice, yr: year in it }]" + HEAD + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + TAIL); f.close()
 for k in (5, 6, 13, 14, 16): print(collections.Counter(o['r'][k] for o in out).most_common())
@@ -339,6 +342,15 @@ for i, w in SK:
         'glass' if mat in SHINY and year > 1945 else 'pre' if 0 < year < 1946 or form in ('grand', 'new law', 'three-part', 'prewar', 'garment', 'loft') else 'post' if year < 1984 or cl[:2] in ('D3', 'D4') and year < 1980 else 'bay' if year < 2003 else 'new'
     if kind == 'shop' and hm > 8.5 and fl > 1 and year < 1946 and cl[0] in 'CD': kind = 'pre'
     new.append([(p.get('address') or 'house %d' % q[1][0]).title().replace(' Street', '').replace(' Avenue', ' Av'), round(float(q[1][0]), 1), round(float(q[1][1]), 1), flat(T0[2]), T0[1], mat, kind, fl, [v[1] for v in F], round(st, 2), round(g, 1), year, [[t[0], t[1], flat(t[2])] for t in TI[1:]], PUBLIC.get(lot, '')])
+for o in new:   # two houses at the High Line where the tiles take crowns of trees over the deck for walls; the laser scan has nothing over the deck at 509 West 20th, and at 450 West 17th the low roof ends at z 2244
+    if o[0] == '509 West 20': o[12] = [t for t in o[12] if t[0] < 8.6]
+    if o[0] == '450 West 17':
+        o[12] = [t for t in o[12] if not (t[0] < 7 and all(-810 <= x <= -801 for x in t[2][::2]) and all(2255 <= z <= 2280 for z in t[2][1::2]))]
+        for t in o[12]:
+            if t[0] > 7: continue
+            for i in range(0, len(t[2]), 2):
+                x, z = t[2][i:i + 2]
+                if x < -806 and 2254 < z < 2258 or abs(x + 801.5) < .1 and abs(z - 2257.8) < .1: t[2][i + 1] = 2244
 new.sort(key=lambda o: (o[1] // 128, o[2] // 128)); used = sorted({o[5] for o in new}); f = open(G + 'js/city/landmarks/' + OUT[1], 'w')
 f.write("/* Made by tools/landmarks/lowereast.py (its second half) from the City's 3D model, lots and register of facilities, the laser scan and the aerial photos. Don't edit. */\n(function () {\n  'use strict';\n  // [address, x, z of its cut, outline at the street, its height, wall, kind, storeys, street sides (the main one first), storey, street floor, year, [[from, to, outline] ...] above and beside, public name]\n"
         + ("  Object.assign(RP.LowerEast.WALLS, " if WEST else "  RP.LowerEast.WALLS = ") + json.dumps({m: [re.search('brick|stucco|stone', WALL[m][0] + 'stone')[0], WALL[m][1], WALL[m][2]] for m in used}, separators=(',', ':')) + (");\n  RP.LowerEast.NEW.push(\n" if WEST else ";\n  RP.LowerEast.NEW = [\n") + ',\n'.join('    ' + json.dumps(o, separators=(',', ':')) for o in new) + ("\n  );\n})();\n" if WEST else "\n  ];\n})();\n")); f.close()
