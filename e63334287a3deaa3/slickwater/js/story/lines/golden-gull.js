@@ -396,6 +396,10 @@ mara: Got her. Walk out. Don't run. People who run have done something.
 guard: Miss? Miss, is that bag... beaked?
   > ¿Señorita? Señorita, ¿esa bolsa tiene... pico?
 
+== walktip story
+mara: They look at whoever runs. So: slow, and not right past their noses.
+  > Miran al que corre. Así que despacio, y sin pasarles por la nariz.
+
 # --- quiet
 == roof story
 marlow: Evening.

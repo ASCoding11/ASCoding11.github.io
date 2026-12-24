@@ -94,3 +94,12 @@ The names of Bellevue and the veterans' hospital are the real ones; the private 
   City's map; the little house is a guess), Church of Our Saviour, the post office on 23rd, the 13th Precinct and old Police Academy, the old Lying-In Hospital's temple on the roof, the sawtooth balconies at 200 E 32.
 - **Small churches, libraries and firehouses:** place, size and name are real, the faces are one simple design each (gable, window, door), NOT portraits. Whoever finds an openly licensed picture should start here.
 - **The garage on the pier at 23rd, and 417 E 37:** outline and number of decks from the City; the open decks, orange ramps and lettering are ours, from memory of the place and simplified.
+- **The low rows and ordinary fronts, 14th to 42nd (`eastsiderows2.js`, `eastsidedata3.js`):** outline, height, floors and year from the City; the fronts are fair guesses by year and type, not portraits.
+  No open street photo was found on Fifth between 34th and 42nd or on East 14th: colours there (445 and 487 Fifth, University Hall, Palladium Hall, the glass of 124 E 14, 14th at Second) are judged from the aerial photos or from memory.
+  461 Fifth is from published descriptions (pale precast, green mansard).
+- **The library at 40th and Fifth:** green sloping roof and terrace from published descriptions; the arrangement of the windows, doors and lettering is judged.
+- **The hospital tower at 34th (in `chelsea-street.js`):** heights and setbacks from the scan and the aerial photo of 2024; its height and floors are published; the pattern of the glass is judged.
+- **First Avenue, 26th to 33rd (`eastsidehospital.js`):** the tunnel's brick air shaft from the scan, its colour judged; Bellevue's gate, fence and lettering are judged; the glass louvres on the science building are from published descriptions.
+- **The three glass pyramids on 42nd Street:** 17, 21 and 22 m, grey glass on steel, between two low granite blocks, from published descriptions (Wikipedia's article on the Chrysler Building and others, read in a search's summary);
+  where they stand is from the scan and the aerial photo of 2023, which way each one leans is judged. The two shops' names are ours.
+- **Buildings since 2016:** checked against the City's list of footprints, 14th to 42nd, Fifth to the river: each one stands with its present outline, and its height within the roof machinery; the parking deck at 241 E 19 is still an ordinary building. Colours of the newest are as described above.

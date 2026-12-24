@@ -3,7 +3,7 @@
 The sessions that made this can measure loudness, peaks and pitch, and can ask a network what it thinks it hears. They cannot hear. Nobody has listened to any of it yet.
 Use headphones first, then a laptop's or a phone's own speaker. `tests/sound.html` has a button for almost every sound; the radio is only in the game (get in a car, N).
 
-Ten things, the most doubtful first:
+Twelve things, the most doubtful first:
 
 1. **The Grate (92.7), the rock station.** The guitars are an acoustic guitar put through an amplifier made in code. A network that names music mostly calls it "video game music". If it sounds fake, this is the first thing to redo, with recordings of a real electric guitar.
 2. **Shouting and passers-by.** A computer's voices. Does "City Patrol! Stop right there!" sound urgent, or read aloud? The patrol's dispatcher (get chased) is pieced together: sentence, street, cross street. Do the joins show? Do the people you overhear in the street (stand in Times Square, Chinatown or the Village for a few minutes) sound like people in passing, or like actors reading a line? The two or three street sellers are the likeliest to sound wrong.
@@ -15,6 +15,8 @@ Ten things, the most doubtful first:
 8. **Places** (`tests/sound.html`, "Places", "Neighborhoods", "Shops and the tram"): stone streets under your wheels on Greene Street, the skateboard, the jackhammer, the barber's clippers and the grinder are all made in code: real, or a toy? Trinity's bell at noon, the train on the Williamsburg Bridge from below, the ferry's horn (a fog horn from Los Angeles, slowed), chess (made in code). Is the drummer in Times Square fun or tiresome after a minute? Does any background repeat noticeably?
 9. **Helicopter, boat, cars.** Weight when climbing, the slap when it drops, changing gear, cars that pass you at speed.
 10. **The score and the rooms.** Do changes land on the beat, and is the fight music tiring after five minutes? Do a marble hall, a reading room, a station and a church sound different with your eyes shut?
+11. **The new neighborhood sounds** (`js/signature.js`), all played by code: the guitar in Washington Square and the fiddle in Columbus Park above all (musicians, or a toy?), the cleaver on Mott Street, sewing machines on West 37th, somebody practising the piano on West 73rd, steel plates on Canal Street, crickets in the Village after half past eight. Which one gets on your nerves after two minutes?
+12. **Rooms.** Until now every shop sounded like the open street. Is it too quiet inside now? Stand behind the clock at Grand Central: is the tick too loud?
 
 &nbsp;
 
