@@ -73,7 +73,7 @@ RP.PLACES = {
   timesSquare: { x: -1, z: -12, door: [7, -15, -1.18], name: 'Times Square' },
   tompkins: { x: 1973, z: 2896, door: [1973, 2896, 0], name: 'Tompkins Square Park' },
   unionSquare: { x: 779, z: 2366, door: [779, 2366, 0], name: 'Union Square' },
-  unitedNations: { x: 1782, z: 157, door: [1761.5, 153.5, 1.44], name: 'United Nations' },
+  unitedNations: { x: 1782, z: 157, door: [1666.8, 187.8, 1.571], name: 'United Nations' },
   washingtonArch: { x: 584, z: 3062, door: [584, 3057.5, 0.13], name: 'Washington Square Arch' },
   williamsburgBridge: { x: 2175, z: 3911, door: [2175, 3911, 1.05], name: 'Williamsburg Bridge, Delancey Street' },
   woolworth: { x: 770, z: 5345, door: [770, 5345, 0.26], name: 'Woolworth Building' },

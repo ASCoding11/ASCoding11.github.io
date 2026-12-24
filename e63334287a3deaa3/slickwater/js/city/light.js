@@ -72,7 +72,9 @@
     '  if (r.y < 0.0) { vec3 g = vec3(0.09) * (uSkyC * 0.6 * citySky(vec3(p.x, 0.0, p.z) + vec3(r.x, 0.0, r.z) * 8.0, vec3(0.0)) + uSunC * 0.3 * citySun(vec3(p.x + r.x / -r.y * p.y, 0.2, p.z + r.z / -r.y * p.y), vec3(0.0)));',
     '    float gd = p.y / max(-r.y, 0.001); float seen = hit > 0.5 ? step(gd, length(q - p)) : 1.0; b = mix(b, g, seen); hit = max(hit, 1.0 - exp(r.y * 60.0)); }',
     '  return mix(sky, b, hit);',
-    '}'
+    '}',
+    // what a window pane sends back of it by day: photographs of towers are grey-blue, so most of the sky's blue goes and the evening's gold stays; straight on it is darker, at a flat angle the full sky
+    'vec3 paneMirror(vec3 m, float flat1){ float day = 1.0 - min(1.0, uHr.y * 3.0), blue = clamp((m.b - m.r) / max(m.b, 1e-4) * 2.0, 0.0, 1.0) * day; return mix(m, dot(m, vec3(0.2126, 0.7152, 0.0722)) * vec3(0.95, 1.0, 1.07) * mix(0.80, 1.0, flat1), 0.62 * blue); }'
   ].join('\n');
 
   var own = [], dirty = true, step = -1, cx = 1e9, cz = 1e9, N = 2048, M = 1, NS = 1536, ROWS = 40, HT, A, B, front, quad, scene, cam, march, copy, keep, dir = new T.Vector3(), fade = 1, tall = 60;

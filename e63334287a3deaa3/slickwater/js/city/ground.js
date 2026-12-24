@@ -78,7 +78,7 @@
     if (cz < 0) { if (Math.abs(c.x - cgo[0]) < 16 && Math.abs(c.z - cgo[1]) < 16 && cgo[2] === C.count) return; cgo = [c.x, c.z, C.count]; cx0 = Math.round(c.x - CS / 2); cz0 = Math.round(c.z - CS / 2); cz = 0; }
     do {
       if (cz < CN) for (j = cz; j < cz + 32; j++) for (i = 0; i < CN; i++) {   // down: what is there, and the way from above and the left
-        k = C.kind(cx0 + (i + 0.5) / 2, cz0 + (j + 0.5) / 2); var o = j * CN + i; d = k === 1 || k === 2 || k === 6 || k === 8 || k === 4 ? 0 : k === 0 ? 4 : 9;
+        k = C.kind(cx0 + (i + 0.5) / 2, cz0 + (j + 0.5) / 2); var o = j * CN + i; d = k === 8 && C.flat(cx0 + (i + 0.5) / 2, cz0 + (j + 0.5) / 2) ? 4 : k === 1 || k === 2 || k === 6 || k === 8 || k === 4 ? 0 : k === 0 ? 4 : 9;
         if (k === 0) { if (i) d = Math.min(d, cd[o - 1] + 0.5); if (j) { d = Math.min(d, cd[o - CN] + 0.5); if (i) d = Math.min(d, cd[o - CN - 1] + 0.7071); if (i < CN - 1) d = Math.min(d, cd[o - CN + 1] + 0.7071); } } cd[o] = d; cb.image.data[o * 2 + 1] = k > 0 && k < 14 && k !== 4 && k !== 7 && k !== 12 && k !== 11 ? 255 : 0;
       } else for (j = CN * 2 - 1 - cz; j > CN * 2 - 33 - cz; j--) for (i = CN - 1; i >= 0; i--) {   // and back up from below and the right
         o = j * CN + i; d = cd[o]; if (d > 0 && d < 9) { if (i < CN - 1) d = Math.min(d, cd[o + 1] + 0.5); if (j < CN - 1) { d = Math.min(d, cd[o + CN] + 0.5); if (i) d = Math.min(d, cd[o + CN - 1] + 0.7071); if (i < CN - 1) d = Math.min(d, cd[o + CN + 1] + 0.7071); } cd[o] = d; } cb.image.data[o * 2] = Math.min(255, d * 60);

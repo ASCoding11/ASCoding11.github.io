@@ -116,11 +116,15 @@
   // how the water leans at p: sl, the slope of the waves seen one by one; spread, of those too small to see; crest, how high (also for the lamps' streaks, night.js)
   S.SLOPE = [
     '  float spread = 0.0012; vec2 sl = vec2(0.0); vec4 w;',
-    '  w = texture2D(tWave, p * 0.0117 + uTime * vec2(-0.0031, -0.0062)); sl += w.xy * 0.034; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0012; float crest = w.a;',
+    '  w = texture2D(tWave, p * 0.0117 + uTime * vec2(-0.0031, -0.0062)); sl += w.xy * 0.024; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0006; float crest = w.a;',
+    // (the same once more, turned and at a size that never falls in step with the first: one picture alone shows its 85 m squares from a roof)
+    '  w = texture2D(tWave, vec2(p.x * 0.788 - p.y * 0.616, p.x * 0.616 + p.y * 0.788) * 0.00723 + uTime * vec2(0.0021, -0.0043)); { vec2 t = vec2(w.x * 0.788 + w.y * 0.616, w.y * 0.788 - w.x * 0.616); sl += t * 0.024; } spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0006;',
     '  w = texture2D(tWave, vec2(p.y, -p.x) * 0.043 + uTime * vec2(-0.017, 0.006)); sl += vec2(-w.y, w.x) * 0.052; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0027;',
     '  #ifdef SEA_FINE',
     '  w = texture2D(tWave, p.yx * 0.19 + uTime * vec2(-0.041, -0.052)); sl += w.yx * 0.062; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0038;',
-    '  #else', '  spread += 0.0038;', '  #endif'
+    '  #else', '  spread += 0.0038;', '  #endif',
+    // seen from high up a river is calm: single waves melt into a sheen, with broad streaks where the wind or the tide runs
+    '  float high = smoothstep(12.0, 140.0, cameraPosition.y), gust = (textureLod(tWave, p * vec2(0.00131, 0.00047), 6.0).a + textureLod(tWave, p.yx * vec2(0.00061, 0.00183) + 0.37, 6.0).a - 1.0) * 1.3; spread += dot(sl, sl) * high * 0.8; sl *= 1.0 - 0.9 * high; spread *= max(0.5, 1.0 + 1.1 * gust * (0.35 + 0.65 * high));'
   ].join('\n');
 
   S.build = function () {
@@ -158,9 +162,9 @@
         '  float crown = 0.0; if (uRain > 0.02) { spread += 0.0035 * uRain; float px = max(length(dFdx(p)), length(dFdy(p))), k = smoothstep(0.10, 0.03, px); if (k > 0.0) { vec3 a = drops(p * 2.3, px * 2.3), b = drops(p.yx * 3.7 + 11.3, px * 3.7); sl += (a.xy * 1.5 + b.yx * 1.1) * k; crown = (a.z + b.z * 0.7) * k; } }',
         '  vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y)); float rough = sqrt(spread);',
         '  vec3 Nv = normalize(N + vec3(V.x, 0.0, V.z) * rough * 1.1 * (1.0 - V.y)); float cv = max(dot(Nv, V), 0.02), fres = 0.02 + 0.98 * pow(1.0 - cv, 5.0 * exp(-2.0 * rough)) / (1.0 + 16.0 * pow(rough, 1.5));',
-        '  vec3 rf = reflect(-V, Nv); rf.y = abs(rf.y) + 0.01; rf = normalize(rf); vec3 refl = cityMirror(vW + vec3(0.0, 0.3, 0.0), rf, 1.5 + rough * 22.0);',
+        '  vec3 rf = reflect(-V, Nv); rf.y = abs(rf.y) + 0.01; rf = normalize(rf); vec3 refl = paneMirror(cityMirror(vW + vec3(0.0, 0.3, 0.0), rf, 1.5 + rough * 22.0), 1.0);',
         // the river itself: silt and green, a little lighter where the light comes through a crest
-        '  float sun = citySun(vW, vec3(0.0)), open = citySky(vW, vec3(0.0)); vec3 lit = uSunC * max(uSunDir.y, 0.0) * sun + uSkyC * open; vec3 body = lit * vec3(0.017, 0.030, 0.026) + lit * vec3(0.006, 0.013, 0.010) * smoothstep(0.45, 0.95, crest) * (1.0 - smoothstep(40.0, 260.0, dist));',
+        '  float sun = cityOut(p) ? 1.0 : citySun(vW, vec3(0.0)), open = citySky(vW, vec3(0.0)); { vec2 e = abs((p - uCity.xy) * uCity.z - 0.5); open = mix(open, 1.0, smoothstep(0.30, 0.49, max(e.x, e.y))); } vec3 lit = uSunC * max(uSunDir.y, 0.0) * sun + uSkyC * open; vec3 body = lit * vec3(0.036, 0.047, 0.038) + lit * vec3(0.006, 0.013, 0.010) * smoothstep(0.45, 0.95, crest) * (1.0 - smoothstep(40.0, 260.0, dist));',
         '  vec3 col = mix(body, refl, fres);',
         '  vec3 H = normalize(uSunDir + V); vec2 hs = -H.xz / max(H.y, 0.05) - sl; float s2 = spread * 0.5 + 0.0009;',
         '  float gl = exp(-0.5 * dot(hs, hs) / s2) / (6.2832 * s2) * (0.02 + 0.98 * pow(1.0 - max(dot(H, V), 0.0), 5.0)) / (4.0 * pow(max(H.y, 0.2), 4.0) * max(V.y, 0.06)); col += uSunC * min(gl * 0.55, 9.0) * sun;',

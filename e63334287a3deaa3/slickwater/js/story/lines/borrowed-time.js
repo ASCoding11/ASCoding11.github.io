@@ -165,9 +165,9 @@ odell phone: He never said.
 jonah: A taxi just let me in. On purpose.
   > Un taxi me acaba de dejar pasar. A propósito.
 odell phone: Nobody cuts off a hearse.
-  > Nadie se le cruza a un coche fúnebre.
+  > Nadie se le cruza a un auto fúnebre.
 jonah: She's not a hearse.
-  > No es un coche fúnebre.
+  > No es un auto fúnebre.
 odell phone: She is today.
   > Hoy sí.
 

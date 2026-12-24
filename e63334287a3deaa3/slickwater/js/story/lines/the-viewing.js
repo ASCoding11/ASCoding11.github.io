@@ -10,9 +10,9 @@ jonah: So who are you?
 mara: Madame Ottoline Elevata. Of Zurich.
   > Madame Ottoline Elevata. De Zúrich.
 jonah: ... Elevata.
-  > ... Elevata. Como un elevador.
+  > ... Elevata. Como un ascensor.
 mara: I panicked. There was an elevator.
-  > Me puse nerviosa. Había un elevador.
+  > Me puse nerviosa. Había un ascensor.
 jonah: It's harder than it looks, isn't it?
   > Es más difícil de lo que parece, ¿verdad?
 [wait 0.8]
@@ -59,7 +59,7 @@ hale: Wonderful. And what is it you do, Madame Elevata?
 - I own some hills -> hills
   > Tengo unas montañas
 * I'm in elevators -> inlifts
-  > Me dedico a los elevadores
+  > Me dedico a los ascensores
 hale: Do look around. I'll be right beside you. All the time.
   > Mire con confianza. Yo voy a estar a su lado. Todo el tiempo.
 
@@ -76,7 +76,7 @@ mara: The ones at the back.
 == inlifts
 [do caught]
 hale: Madame Elevata is in elevators. ... Of course she is.
-  > Madame Elevata, de los elevadores. ... Pero claro.
+  > Madame Elevata, de los ascensores. ... Pero claro.
 
 # --- reasons for him to look the other way
 == faint story
@@ -115,7 +115,7 @@ hale: Forgive me. You have my full attention again.
 
 == seelift chat
 mara: Third elevator. There's no button for ninety-four. There's a keyhole.
-  > Tercer elevador. No hay botón para el noventa y cuatro. Hay una cerradura.
+  > Tercer ascensor. No hay botón para el noventa y cuatro. Hay una cerradura.
 == seeguards chat
 mara: They change at four. All of them at once. Somebody was saving on forms.
   > Cambian de turno a las cuatro. Todos a la vez. Alguien quiso ahorrar formatos.
@@ -156,7 +156,7 @@ hale: When I've finished shopping.
 mara: I hear you have a door that can't be opened.
   > Dicen que tiene una puerta que no se puede abrir.
 hale: I do. A craftsman made it. Came every day in an old green car. When it shut for the first time, he cried.
-  > Así es. La hizo un artesano. Venía todos los días en un carro verde viejo. Cuando se cerró por primera vez, lloró.
+  > Así es. La hizo un artesano. Venía todos los días en un auto verde viejo. Cuando se cerró por primera vez, lloró.
 [wait 1.2]
 hale: I thought that was charming.
   > Me pareció encantador.
@@ -187,7 +187,7 @@ mara: You should get out more.
 
 == knew story
 hale: Going down, Madame Elevata. You'll like this part. It's an elevator.
-  > Bajamos, Madame Elevata. Esta parte le va a gustar. Es un elevador.
+  > Bajamos, Madame Elevata. Esta parte le va a gustar. Es un ascensor.
 [wait 1.6]
 hale: Nine dollars, isn't it? In the account.
   > Son nueve dólares, ¿verdad? En la cuenta.

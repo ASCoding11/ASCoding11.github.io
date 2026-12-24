@@ -37,3 +37,7 @@ Which streets are granite block (`tools/tex/setts.json`, made by `tools/streets/
 - Subway house at 72nd Street (`js/city/landmarks/stations.js`): described in the Landmarks Preservation Commission's designation report LP-1021 (City of New York, 1979). Its size and roof, those of the glass house across the street, and the stair at Eighth Avenue and 40th Street: "2017 NYC Topobathy Lidar" (NOAA, public domain), measured. The painted corner at Ninth Avenue and 40th Street: looked at in pictures of the National Agriculture Imagery Program (USDA, public domain). No picture is in the game.
 
 Bus lanes of 42nd Street and Madison Avenue, how deep crossings are painted and Herald Square's crossing: measured on aerial photos of the National Agriculture Imagery Program (USDA, public domain, 2023). No picture is in the game.
+
+Islands that are only paint: "NYC Planimetric Database: Median" (City of New York, NYC Open Data, public domain), checked against "2017 NYC Topobathy Lidar" (NOAA, public domain).
+
+The deck over the FDR Drive at Sutton Place (`js/city/landmarks/fdr.js`): its outline, that it is level, and where the houses stand on it were measured on "2017 NYC Topobathy Lidar" (NOAA, public domain). Columns, wall, stair and planting are our own.

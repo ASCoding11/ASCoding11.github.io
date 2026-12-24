@@ -242,6 +242,7 @@
     if (iron && iron.loft) board(f, sign, line);
     f.shops.forEach(function (s, k) {
       var K = s.K.name, w = WANT[K], u0 = s.at * f.cw, sw = s.c * f.cw, F0 = s.F.p, q = function (i) { return S.rnd(f.id * 53 + k * 19 + 5, i); }, cols = [s.ground, s.ink, s.second]; if (!s.k || K === 'door' || K === 'empty' || K === 'lobby') return;
+      if (RP.Rooms && RP.Rooms.front && [0.25, 0.5, 0.75].some(function (m) { var c = at(u0 + sw * m, 0.4); return RP.Rooms.front(c[0], c[1]); })) return;   // (a room of the game's own stands here, with its own sign: js/rooms.js)
       var lost = gaps.reduce(function (m, g) { return Math.max(m, Math.min(u0 + sw, g[1]) - Math.max(u0, g[0])); }, 0); if (lost > sw * 0.5) return;
       if (inside(u0 + sw / 2, sw)) return;   // a shop you can walk into (js/rooms/corners.js) has a front, an awning and a sign of its own
       var pier = Math.min(F0[0], sw * 0.16), sy1 = f.gh - 0.18, sH = S.signH(f, s), sy0 = sy1 - sH, mid = u0 + sw / 2, sg = s.s >= 0 ? S.head().signs[s.s] : null, wide = sg ? sg[3] / 512 : 0;
