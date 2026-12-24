@@ -157,7 +157,7 @@
     for (slabs = 1; slabs >= 0; slabs--) for (z = b.z0 + 6; z < b.z1 - 6; z += step) for (x = b.x0 + 6; x < b.x1 - 6; x += step) for (k = 0; k < (!o.far ? 7 : low ? 3 : slabs ? 6 : 2); k++) {
       px = x + (r() - 0.5) * step; pz = z + (r() - 0.5) * step; h = W.terrainH(px, pz); if (h < 0.5) continue;
       var ny = W.terrainN(px, pz, _n).y; if (ny > (slabs || k ? 0.42 : 0.74) || o.skip(px, pz, h)) continue;
-      s = slabs ? 1.35 + r() * 1.15 : 0.95 + r() * r() * (k ? 0.8 : 1.5); if (near(px, pz, s, slabs ? 2.7 : 2.6)) continue;
+      s = slabs ? 1.35 + r() * 1.15 : 0.95 + r() * r() * (k ? 0.8 : 1.5); if (near(px, pz, s, (slabs ? 2.7 : 2.6) * (o.close || 1))) continue;
       face(px, pz, s, slabs ? 0.3 - 0.3 * r() : k ? 0.1 - 0.25 * r() : -0.05 - 0.32 * r(), slabs);
     }
     // boulders: in the shallows and along the shore below cliffs, and fallen where a slope meets level ground
