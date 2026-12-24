@@ -88,3 +88,5 @@ Irving Place, East 17th to 23rd and West 24th: "'Irving House' (4100633658)", "1
 Park Avenue South and Irving Place, a second look: "220 Park Avenue South (10063830454)", "225 Park Avenue South - American Woolen Building (55635087553)", "215 Park Avenue South (10063825564)", "381 Park Ave South NYC", "78 Irving Place (4100643344)", "81 Irving Place (54190262560)".
 
 Tenth Avenue: "248 & 246 Tenth Avenue", "258-250 Tenth Avenue", "Abington House".
+
+Sixth Avenue, the Ladies' Mile a second time: "675 Sixth Avenue", "675 Sixth Avenue entrance", "Ladies' Mile overview from north", "695 Sixth Avenue", "695 Sixth Avenue column ornamentation 1", "650 Sixth Avenue", "650 Sixth Avenue from west", "MMDA-Photos - 2018-11-19 - Cammeyer Bldg -1", "621 Sixth Avenue", "Andrew Heiskell NYPL 40 W20 jeh".

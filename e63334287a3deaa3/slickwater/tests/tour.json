@@ -929,5 +929,9 @@
 {"area": "chelsea", "name": "381 Park Avenue South", "at": [888, 2, 1424, 130, 28]},
 {"area": "chelsea", "name": "78 and 81 Irving Place", "at": [1056, 2, 2066, 150, 14]},
 {"area": "chelsea", "name": "246 to 258 Tenth Avenue", "at": [-828, 2, 1622, 75, 10]},
+{"area": "chelsea", "name": "675 Sixth Avenue, the block of arches", "at": [278, 2, 1912, 300, 18]},
+{"area": "chelsea", "name": "650 Sixth Avenue, the shoe store", "at": [268, 2, 1990, 140, 16]},
+{"area": "chelsea", "name": "695 Sixth Avenue's iron front", "at": [276, 2, 1836, 320, 16]},
+{"area": "chelsea", "name": "The library on West 20th", "at": [363, 2, 1984, 180, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
