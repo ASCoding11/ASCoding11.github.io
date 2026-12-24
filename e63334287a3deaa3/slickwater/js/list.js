@@ -305,6 +305,7 @@
       city/landmarks/eastsidedoors
       city/landmarks/eastsidehospital
       city/landmarks/mideast-corners
+      city/landmarks/mideast-corners2
       city/landmarks/mideast-faith
       city/landmarks/walls`,
 

@@ -785,5 +785,14 @@
 {"area": "lowereast", "name": "Canal Street at Mulberry, the white and red corner", "at": [1205, 2.5, 4500, 10, 10]},
 {"area": "lowereast", "name": "The Bowery below Hester Street, red fronts of 1890", "at": [1462, 2.5, 4385, 115, 14]},
 {"area": "lowereast", "name": "East Broadway from the Manhattan Bridge", "at": [1705, 2.5, 4662, 200, 16]},
+{"area": "midtown east", "name": "Second and 52nd, the striped brick corner", "at": [1430, 1.7, -545, 302, 16]},
+{"area": "midtown east", "name": "815 Second Avenue, fins over thin vaults", "at": [1434, 1.7, 160, 308, 24]},
+{"area": "midtown east", "name": "Second and 49th, round balconies on a tower a house wide", "at": [1406, 1.7, -296, 35, 18]},
+{"area": "midtown east", "name": "First and 50th, the swelling parapet and the red restaurant", "at": [1663, 1.7, -393, 310, 14]},
+{"area": "midtown east", "name": "First and 51st, grey and terracotta plaster", "at": [1664, 1.7, -498, 235, 12]},
+{"area": "midtown east", "name": "First and 53rd, brown brick beside white", "at": [1666, 1.7, -636, 305, 12]},
+{"area": "midtown east", "name": "The church centre at First and 44th", "at": [1664, 1.7, 62, 232, 24]},
+{"area": "midtown east", "name": "Lexington and 57th, the pale pavilion of the brown hotel", "at": [1060, 1.7, -985, 205, 22]},
+{"area": "midtown east", "name": "500 Park Avenue's tower, glass toward the avenue", "at": [912, 1.7, -1160, 235, 34]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
