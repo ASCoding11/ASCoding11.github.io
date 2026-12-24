@@ -11,367 +11,359 @@
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/deepword/">
 <meta name="description" content="Deepword: A daily word game where the rarest right answer wins. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#04111f">
+<meta name="theme-color" content="#050b18">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Press+Start+2P&family=Silkscreen&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="deepword" defer></script>
 <script src="/e63334287a3deaa3/gameshop.js" data-game="deepword" data-name="Deepword" data-looks="../look2d.js ../pagelooks.js locker.js" data-locker="#lockerBtn" data-after="#lockerBtn|#menu label.sel" data-class="ghost" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/elo.js" data-game="deepword" defer></script>
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <style>
-/* Layout: the ocean fills the screen on a canvas and sinks as you score. Everything else is one card in the
-   middle (menu, prompt, results). The top bar holds Back/Quit, the depth pill, sound and help.
-   Look: Deepword's own pixel art. The ocean is drawn at about a third of the screen's resolution and shown
-   with hard pixels, and the cards follow the same grid: one UI pixel is --p (3 CSS px), every border is one
-   pixel, corners are notched, shadows are hard and nothing is blurred. Type: Jersey 15 for text, Silkscreen
-   for small capitals, Press Start 2P for the title, the final depth and the zone banner.
-   Style brief (December 2026, the catch update):
-   1 Mood: bright, curious, deep. 2 Palette: navy panels over the sea's own blues; aqua is the accent, coral the
-   Brawl's, red the danger colour; the six tier colours and five zone colours are the only other hues (all named
-   below or in TIERS and ZCOL). 3 Shape: blocky, one UI pixel (--p), notched corners. 4 Lighting: flat, a lit top
-   row and a shaded bottom row. 5 Realism: stylized pixel art. 6 Type: Jersey 15, Silkscreen, Press Start 2P.
-   The catch: each tier has its own small creature (CATCH in the script, 12 by 12 sprite pixels, shown at one or
-   two UI pixels per sprite pixel), each category an icon, and the results open with the dive log: eight columns
-   sinking through the zones, each with its catch at the tip. All of it is Deepword's own art, drawn in code. */
+/* Layout: the ocean fills the screen on a canvas and sinks as you score. The menu and the results are open pages
+   over the water; a dive is a small question panel near the top, the answer box right under it (so a phone's
+   keyboard never covers it) and open water below, with a depth ruler down the right side (#rul, drawn in code).
+   Style brief (24 December 2026, "darker and finer"):
+   1 Mood: quiet, dark, deep. 2 Palette: near-black navy panels over the sea's own blues; slate for small text,
+   white for the question, and small lit touches: aqua (--aqua) for depth and main buttons, pink (--coral) for the
+   current prompt, the points and the send button. The six tier colours and five zone colours are the only other
+   hues (TIERS and ZCOL). 3 Shape: flat panels with two small steps cut from each corner (--cut), thin borders, no
+   bevels. 4 Light: only what glows is lit; creatures and plants are silhouettes. 5 Pixels: fine, about 1.3 CSS px
+   each (resize() in the script), with faint scan lines over everything (#scan). 6 Type: VT323 for all of it,
+   small labels in spaced capitals. All art is Deepword's own, drawn in code. */
 :root{
-  --ink:#f1f7ff;
-  --ink-2:rgba(241,247,255,.7);
-  --ink-3:rgba(241,247,255,.46);
-  --aqua:#4fe3c1;
-  --aqua-ink:#042a22;
+  --ink:#e8eeff;
+  --ink-2:#a9b8da;
+  --ink-3:#7f91ba;
+  --aqua:#52dcf2;
+  --aqua-ink:#04161d;
   --sun:#ffd166;
-  --coral:#ff7a59;
-  --red:#ff5c7a;
+  --coral:#ff5f86;
+  --red:#ff6a7d;
   --green:#5ef08f;
   --violet:#b48bff;
-  --night:#04111f;
-  --panel:#0b1d3a;   /* cards */
-  --panel-2:#14294d; /* raised: buttons, rows, slots */
-  --well:#030c1a;    /* sunk: inputs and bars */
-  --edge:#020814;    /* the dark outline round everything */
-  --steel:#2b4a78;   /* the light border of cards and inputs */
-  --line:rgba(241,247,255,.16);
+  --night:#050b18;
+  --panel:#0a1326;   /* panels */
+  --panel-2:#101c37; /* raised: buttons, chips */
+  --well:#060c1a;    /* sunk: inputs and bars */
+  --edge:#03060f;
+  --steel:#2b3f68;   /* thin borders */
+  --line:rgba(127,150,200,.2);
   --zone:#7df5dc;    /* the colour of the zone the diver is in; set from the script */
-  --zone-d:#3e7e83;  /* the same, dimmed toward the cards (the prompt card's border); set from the script */
-  --f-t:'Press Start 2P',ui-monospace,monospace;
-  --f-d:'Jersey 15',system-ui,sans-serif;
-  --f-u:'Jersey 15',system-ui,sans-serif;
-  --f-s:'Silkscreen',ui-monospace,monospace;
-  --p:3px;
+  --f-t:'VT323',ui-monospace,Menlo,monospace;
+  --f-d:var(--f-t);
+  --f-u:var(--f-t);
+  --f-s:var(--f-t);
+  --p:2px;
+  --n:5px; /* one step of a cut corner */
+  --cut:polygon(0 calc(var(--n)*2),var(--n) calc(var(--n)*2),var(--n) var(--n),calc(var(--n)*2) var(--n),calc(var(--n)*2) 0,
+    calc(100% - var(--n)*2) 0,calc(100% - var(--n)*2) var(--n),calc(100% - var(--n)) var(--n),calc(100% - var(--n)) calc(var(--n)*2),100% calc(var(--n)*2),
+    100% calc(100% - var(--n)*2),calc(100% - var(--n)) calc(100% - var(--n)*2),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)*2) calc(100% - var(--n)),calc(100% - var(--n)*2) 100%,
+    calc(var(--n)*2) 100%,calc(var(--n)*2) calc(100% - var(--n)),var(--n) calc(100% - var(--n)),var(--n) calc(100% - var(--n)*2),0 calc(100% - var(--n)*2));
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:var(--ink)}
-body{font:19px/1.3 var(--f-u);font-synthesis:none;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{font:20px/1.25 var(--f-u);font-synthesis:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 b,strong{font-weight:inherit}
 [hidden]{display:none!important}
 #app{position:fixed;inset:0;overflow:hidden;background:var(--night)}
-/* the canvases are a third of the screen's size (or so), scaled up with hard pixels; the script sets their size */
+/* the canvases are smaller than the screen and scaled up with hard pixels; the script sets their size */
 #sea,#fx{position:absolute;left:0;top:0;display:block;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;image-rendering:pixelated}
 #fx{pointer-events:none;z-index:7}
+#rul{position:absolute;right:0;top:0;pointer-events:none;z-index:1}
+/* faint scan lines, over everything */
+#scan{position:absolute;inset:0;z-index:40;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(0,4,14,.15) 0 1px,transparent 1px 3px)}
 button{font:inherit;color:inherit}
-button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{outline:var(--p) solid var(--sun);outline-offset:calc(var(--p)*3)}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
 button:disabled{opacity:.5;cursor:default}
 input{user-select:text;-webkit-user-select:text}
 
-/* ---- pixel frames ----
-   Each framed thing has a one-pixel border in --fc, made of four copies of its box shifted one pixel up, down,
-   left and right, so each corner pixel stays empty (the notch). --hi and --lo light the top row and shade the
-   bottom row inside. Cards add a dark outline round the border, stepped at the corners, and a hard shadow one
-   pixel down in --sh. Keys (buttons) add a lip under them in --lip that they press down into. */
-.card,.pcard{--fc:var(--steel);--hi:rgba(255,255,255,.07);--lo:rgba(0,0,0,.22);--sh:rgba(2,8,20,.5);
-  box-shadow:inset 0 var(--p) 0 0 var(--hi),inset 0 calc(var(--p)*-1) 0 0 var(--lo),
-    0 calc(var(--p)*-1) 0 0 var(--fc),0 var(--p) 0 0 var(--fc),calc(var(--p)*-1) 0 0 0 var(--fc),var(--p) 0 0 0 var(--fc),
-    0 0 0 var(--p) var(--edge),0 calc(var(--p)*-2) 0 0 var(--edge),0 calc(var(--p)*2) 0 0 var(--edge),calc(var(--p)*-2) 0 0 0 var(--edge),calc(var(--p)*2) 0 0 0 var(--edge),
-    0 calc(var(--p)*3) 0 0 var(--sh),calc(var(--p)*-2) var(--p) 0 0 var(--sh),calc(var(--p)*2) var(--p) 0 0 var(--sh),0 var(--p) 0 var(--p) var(--sh)}
-.pill,.text,.ans,.prefix,.sel select,.stats3>div,.plist li,.zoneTag,.rTier,.pcat,.chip,.rhead,.rbody,.hint .sugg,.air,#gauge .gline,.chk input,.lng-opts,.pips,.brev span.r{
-  --fc:var(--edge);--hi:transparent;--lo:transparent;
-  box-shadow:inset 0 var(--p) 0 0 var(--hi),inset 0 calc(var(--p)*-1) 0 0 var(--lo),
-    0 calc(var(--p)*-1) 0 0 var(--fc),0 var(--p) 0 0 var(--fc),calc(var(--p)*-1) 0 0 0 var(--fc),var(--p) 0 0 0 var(--fc)}
-.cta,.ghost{--fc:var(--edge);border:0;border-radius:0;cursor:pointer;white-space:nowrap;
-  box-shadow:inset 0 var(--p) 0 0 var(--hi),inset 0 calc(var(--p)*-1) 0 0 var(--lo),0 var(--p) 0 0 var(--lip),
-    0 calc(var(--p)*-1) 0 0 var(--fc),calc(var(--p)*-1) 0 0 0 var(--fc),var(--p) 0 0 0 var(--fc),
-    calc(var(--p)*-1) var(--p) 0 0 var(--fc),var(--p) var(--p) 0 0 var(--fc),0 calc(var(--p)*2) 0 0 var(--fc)}
-.cta:active:not(:disabled),.ghost:active:not(:disabled){transform:translateY(var(--p));
-  box-shadow:inset 0 var(--p) 0 0 var(--lo),
-    0 calc(var(--p)*-1) 0 0 var(--fc),0 var(--p) 0 0 var(--fc),calc(var(--p)*-1) 0 0 0 var(--fc),var(--p) 0 0 0 var(--fc)}
-/* a dashed one-pixel rule, for lines between rows */
-.group,.rlist li+li,.bl+.bl,.bfoot{background-image:repeating-linear-gradient(90deg,var(--line) 0 calc(var(--p)*2),transparent calc(var(--p)*2) calc(var(--p)*4));background-size:100% var(--p);background-repeat:no-repeat}
-/* a small pixel arrow pointing right (turns down when its row or box is open) */
-.chev,details.how summary::before{flex:none;width:var(--p);height:var(--p);background:currentColor;
-  box-shadow:calc(var(--p)*-1) calc(var(--p)*-1) 0 0 currentColor,calc(var(--p)*-1) 0 0 0 currentColor,calc(var(--p)*-1) var(--p) 0 0 currentColor,
-    calc(var(--p)*-2) calc(var(--p)*-2) 0 0 currentColor,calc(var(--p)*-2) calc(var(--p)*-1) 0 0 currentColor,calc(var(--p)*-2) 0 0 0 currentColor,calc(var(--p)*-2) var(--p) 0 0 currentColor,calc(var(--p)*-2) calc(var(--p)*2) 0 0 currentColor;
-  transform-origin:calc(var(--p)*-.5) calc(var(--p)*.5)}
+/* ---- buttons: a dark key with a thin lit border ---- */
+.cta,.ghost{border:2px solid var(--bc);border-radius:0;cursor:pointer;white-space:nowrap;background:var(--panel-2);color:var(--ink);text-transform:uppercase;letter-spacing:.1em}
+.cta{--bc:var(--aqua);padding:11px 24px 10px;font:26px/1 var(--f-d);letter-spacing:.14em;box-shadow:inset 0 0 0 3px var(--edge),0 0 16px rgba(82,220,242,.22),0 4px 0 rgba(82,220,242,.2)}
+.cta.coral{--bc:var(--coral);box-shadow:inset 0 0 0 3px var(--edge),0 0 16px rgba(255,95,134,.2),0 4px 0 rgba(255,95,134,.2)}
+.cta:hover:not(:disabled){background:#17284d}
+.ghost{--bc:var(--steel);padding:9px 14px 8px;font:20px/1 var(--f-d);color:var(--ink-2);background:rgba(10,19,38,.86)}
+.ghost:hover:not(:disabled){color:var(--ink);--bc:#4b66a0}
+.cta:active:not(:disabled),.ghost:active:not(:disabled){transform:translateY(2px)}
+.tiny{padding:6px 10px 5px;font-size:18px}
+/* a small arrow pointing right (turns down when its row or box is open) */
+.chev,details.how summary::before{flex:none;width:0;height:0;border:5px solid transparent;border-left:7px solid currentColor;border-right:0}
 
 /* top bar */
-#top{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top,0px)) 15px 0;display:flex;align-items:center;gap:12px;pointer-events:none;z-index:5}
+#top{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 0;display:flex;align-items:center;gap:8px;pointer-events:none;z-index:5}
 #top>*{pointer-events:auto}
-.pill{--hi:rgba(255,255,255,.1);--lo:rgba(0,0,0,.28);background:var(--panel);border:0;border-radius:0;padding:7px 12px 6px;font:20px/1 var(--f-d);color:var(--ink-2);white-space:nowrap}
+.pill{background:rgba(10,19,38,.8);border:1px solid var(--steel);border-radius:0;padding:7px 11px 6px;font:19px/1 var(--f-d);letter-spacing:.06em;color:var(--ink-2);white-space:nowrap}
 .pill b{color:var(--ink)}
 a.pill{text-decoration:none;cursor:pointer}
 button.pill{cursor:pointer}
 a.pill:hover,button.pill:hover{color:var(--ink);background:var(--panel-2)}
-#depthPill{margin-left:auto;font-variant-numeric:tabular-nums}
-#depthPill b{color:var(--zone)}
-.ico{width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;font:22px/1 var(--f-d)}
+.ico{width:38px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;font:22px/1 var(--f-d);letter-spacing:0}
+#mute{margin-left:auto}
 #mute.off{color:var(--ink-3);text-decoration:line-through}
+/* in a dive the depth, progress and points take the top row, and these buttons sit under them */
+#app[data-scene=dive] #top,#app[data-scene=pause] #top{padding-top:calc(72px + env(safe-area-inset-top,0px))}
 
 /* screens */
-.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(64px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));z-index:3}
-/* cards: a dark slab with a few flat bands of colour toward the top in place of a smooth gradient */
-.card,.pcard{background:linear-gradient(180deg,#11284e 0 calc(var(--p)*6),#0e2345 calc(var(--p)*6) calc(var(--p)*16),var(--panel) calc(var(--p)*16))}
-.card{width:min(520px,100%);max-height:100%;overflow:auto;padding:clamp(18px,3.5vh,30px) clamp(16px,4vw,30px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--steel) transparent}
-.kicker{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font:12px/1.3 var(--f-s);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(58px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));z-index:3}
+.card,.pcard{background:rgba(15,25,48,.94);clip-path:var(--cut)}
+.card{width:min(540px,100%);max-height:100%;overflow:auto;padding:clamp(20px,3.5vh,30px) clamp(18px,4vw,30px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--steel) transparent}
+/* open pages (the menu and the results): no box, the water shows behind; long ones scroll */
+#menu,#results{padding:0;align-items:stretch}
+.page{width:min(600px,100%);height:100%;overflow-y:auto;overflow-x:hidden;padding:calc(56px + env(safe-area-inset-top,0px)) 18px calc(26px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--steel) transparent}
+.kicker{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font:18px/1.2 var(--f-s);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
 .kicker b{color:var(--coral)}
-.kicker b.blip{display:inline-block;width:calc(var(--p)*3);height:calc(var(--p)*3);margin-right:9px;background:var(--coral);vertical-align:0;animation:blip 1.4s steps(1) infinite}
-@keyframes blip{50%{background:#7a2b1c}}
-.title{margin:14px 0 14px;font:48px/1 var(--f-t);letter-spacing:0;color:transparent;
-  background:linear-gradient(180deg,#f2fffc 0 .25em,#a9f9e7 .25em .5em,#4fe3c1 .5em .75em,#29b0c8 .75em);-webkit-background-clip:text;background-clip:text;
-  filter:drop-shadow(0 .125em 0 #183c82) drop-shadow(0 var(--p) 0 var(--edge))}
-.lede{margin:6px 0 18px;font:21px/1.3 var(--f-u);color:var(--ink-2)}
-.label{display:block;font:12px/1.2 var(--f-s);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
-.field{margin-bottom:18px}
-.text,.ans,.prefix,.sel select{--fc:var(--steel);--hi:rgba(0,0,0,.5);background:var(--well);border:0;border-radius:0;color:var(--ink);outline:0}
+.kicker b.blip{display:inline-block;width:8px;height:8px;margin-right:9px;background:var(--coral);vertical-align:1px;animation:blip 1.4s steps(1) infinite}
+@keyframes blip{50%{opacity:.25}}
+.label{display:block;font:17px/1.2 var(--f-s);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.text,.ans,.prefix,.sel select{background:rgba(6,12,26,.88);border:2px solid var(--steel);border-radius:0;color:var(--ink);outline:0}
 .text{padding:8px 12px 7px;font:22px/1.2 var(--f-u);width:100%}
 .text::placeholder,.ans::placeholder{color:var(--ink-3);opacity:1}
-.text:focus,.prefix:focus-within{--fc:#6f93c8}
-.row{display:flex;flex-wrap:wrap;gap:15px 15px;align-items:center}
-.row+.row{margin-top:15px}
-.cta{--hi:#a6f8e6;--lo:#2cc29d;--lip:#13866a;background:var(--aqua);color:var(--aqua-ink);padding:10px 22px 9px;font:25px/1 var(--f-d);letter-spacing:.02em}
-.cta:hover{background:#66ebcd}
-.cta.coral{--hi:#ffc0a7;--lo:#e45f3e;--lip:#9c3a22;background:var(--coral);color:#3a1208}
-.cta.coral:hover{background:#ff8c6e}
-.ghost{--hi:rgba(255,255,255,.14);--lo:rgba(0,0,0,.3);--lip:#06122a;background:var(--panel-2);color:var(--ink);padding:9px 16px 8px;font:21px/1 var(--f-d)}
-.ghost:hover{background:#1c3864}
-.tiny{padding:6px 11px 5px;font-size:18px}
-.group{margin-top:18px;padding-top:18px}
+.text:focus,.prefix:focus-within{border-color:#5f80bd}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.row+.row{margin-top:12px}
+.row .say{color:var(--ink-2);font:19px/1.2 var(--f-u)}
+.lede{margin:6px 0 18px;font:22px/1.25 var(--f-u);color:var(--ink-2)}
 .prefix{display:flex;align-items:center;flex:1;min-width:140px}
 .prefix span{padding-left:12px;font:22px/1 var(--f-u);color:var(--ink-3)}
-.prefix .text{box-shadow:none;background:transparent;padding-left:2px;min-width:0}
-.msg{margin:12px 0 0;font:18px/1.3 var(--f-u);color:var(--ink-2);min-height:1.3em}
+.prefix .text{border:0;background:transparent;padding-left:2px;min-width:0}
+.msg{margin:10px 0 0;font:19px/1.25 var(--f-u);color:var(--ink-2);min-height:1.25em}
 .msg.err{color:#ff8fa3}
-details.how summary{cursor:pointer;display:inline-flex;align-items:center;gap:12px;padding-left:9px;font:21px/1.2 var(--f-d);color:var(--ink-2);list-style:none}
+details.how summary{cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:4px 0;font:20px/1.2 var(--f-d);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);list-style:none}
 details.how summary::-webkit-details-marker{display:none}
 details.how summary::before{content:'';color:var(--aqua)}
 details.how[open] summary::before{transform:rotate(90deg)}
 details.how summary:hover{color:var(--ink)}
-details.how ul{margin:12px 0 0;padding-left:20px;font:18px/1.35 var(--f-u);color:var(--ink-2);list-style:square}
+details.how ul{margin:10px 0 0;padding-left:20px;font:19px/1.3 var(--f-u);color:var(--ink-2);list-style:square}
 details.how li::marker{color:var(--aqua)}
 details.how li+li{margin-top:7px}
 details.how b{color:var(--ink)}
-.foot{margin:18px 0 0;font:15px/1.3 var(--f-u);color:var(--ink-3)}
+.foot{margin:16px 0 0;font:17px/1.25 var(--f-u);color:var(--ink-3)}
 .foot a{color:var(--ink-2)}
-.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:18px 0 0;padding:0 var(--p)}
-.stats3 div{--hi:rgba(255,255,255,.08);--lo:rgba(0,0,0,.25);background:var(--panel-2);padding:8px 12px 7px;min-width:0}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 0}
+.stats3 div{padding:2px 10px;min-width:0;border-left:1px solid var(--line)}
+.stats3 div:first-child{border-left:0;padding-left:0}
 .stats3 b{display:block;font:32px/1 var(--f-d);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stats3 small{display:block;margin-top:5px;font:10px/1.2 var(--f-s);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
-.stats3 .gold b{color:var(--sun)}
+.stats3 small{display:block;margin-top:3px;font:16px/1.1 var(--f-s);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.stats3 .gold b{color:var(--aqua)}
 .adbox{margin-top:16px;text-align:center}
-.ad-lbl{display:block;font:10px var(--f-s);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.ad-lbl{display:block;font:15px var(--f-s);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
 .adbox ins{display:block;min-height:90px}
-.chk{display:inline-flex;align-items:center;gap:10px;font:19px/1.2 var(--f-u);color:var(--ink-2);cursor:pointer}
+.chk{display:inline-flex;align-items:center;gap:10px;font:20px/1.2 var(--f-u);color:var(--ink-2);cursor:pointer}
 .chk:has(input:disabled){cursor:default;opacity:.6}
-.chk input{--fc:var(--steel);appearance:none;-webkit-appearance:none;flex:none;margin:0 3px;width:18px;height:18px;background:var(--well);cursor:pointer}
-.chk input:checked{background:var(--aqua);--hi:var(--well);--lo:var(--well);box-shadow:inset 0 0 0 4px var(--well),0 calc(var(--p)*-1) 0 0 var(--fc),0 var(--p) 0 0 var(--fc),calc(var(--p)*-1) 0 0 0 var(--fc),var(--p) 0 0 0 var(--fc)}
-.chk input:focus-visible{outline:var(--p) solid var(--sun);outline-offset:calc(var(--p)*2)}
-.nobots{font:17px var(--f-u);color:var(--ink-3)}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:20px;height:20px;background:var(--well);border:2px solid var(--steel);cursor:pointer}
+.chk input:checked{background:var(--aqua);box-shadow:inset 0 0 0 3px var(--well)}
+.chk input:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.nobots{font:18px var(--f-u);color:var(--ink-3)}
 .sel{position:relative;display:inline-flex}
-.sel select{appearance:none;-webkit-appearance:none;padding:8px 34px 7px 12px;font:20px/1.1 var(--f-u);cursor:pointer}
-.sel select:hover{--fc:#6f93c8}
+.sel select{appearance:none;-webkit-appearance:none;padding:7px 32px 6px 12px;font:20px/1.1 var(--f-u);letter-spacing:.04em;color:var(--ink-2);cursor:pointer}
+.sel select:hover{border-color:#4b66a0}
 .sel select option{color:#000;font-family:system-ui,sans-serif}
-/* a pixel arrow pointing down */
-.sel::after{content:'';position:absolute;right:16px;top:50%;margin-top:0;width:var(--p);height:var(--p);background:var(--ink-2);pointer-events:none;
-  box-shadow:calc(var(--p)*-1) calc(var(--p)*-1) 0 var(--ink-2),0 calc(var(--p)*-1) 0 var(--ink-2),var(--p) calc(var(--p)*-1) 0 var(--ink-2),
-    calc(var(--p)*-2) calc(var(--p)*-2) 0 var(--ink-2),calc(var(--p)*-1) calc(var(--p)*-2) 0 var(--ink-2),0 calc(var(--p)*-2) 0 var(--ink-2),var(--p) calc(var(--p)*-2) 0 var(--ink-2),calc(var(--p)*2) calc(var(--p)*-2) 0 var(--ink-2)}
+.sel::after{content:'';position:absolute;right:12px;top:50%;margin-top:-2px;border:5px solid transparent;border-top:6px solid var(--ink-3);border-bottom:0;pointer-events:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.past{list-style:none;margin:10px 0 0;padding:6px 6px 12px;display:flex;flex-wrap:wrap;gap:15px 12px;max-height:200px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--steel) transparent}
-/* the language switch (from lang.js), redrawn in pixels */
-.lng-opts{--fc:var(--edge);border:0;border-radius:0;background:var(--panel-2);margin:0 var(--p)}
-.lng-opts button{font:18px/1 var(--f-d);letter-spacing:.04em;font-weight:400}
-.lng-opts button+button{border-left:var(--p) solid var(--edge)}
+.past{list-style:none;margin:10px 0 0;padding:3px 3px 10px;display:flex;flex-wrap:wrap;gap:10px;max-height:200px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--steel) transparent}
+/* the language switch (from lang.js), in this page's type */
+.lng-opts{border:1px solid var(--steel);border-radius:0;background:var(--panel-2)}
+.lng-opts button{font:18px/1 var(--f-d);letter-spacing:.06em;font-weight:400}
+.lng-opts button+button{border-left:1px solid var(--steel)}
 .lng-opts button[aria-checked="true"]{background:var(--aqua);color:var(--aqua-ink)}
-.lng-en{border:0;border-radius:0;padding:4px 6px 3px;font:10px/1 var(--f-s);letter-spacing:.04em;color:var(--ink-2);background:var(--panel-2);vertical-align:middle}
+.lng-en{border:1px solid var(--steel);border-radius:0;padding:3px 6px 2px;font:15px/1 var(--f-s);letter-spacing:.06em;color:var(--ink-2);background:var(--panel-2);vertical-align:middle}
+
+/* ---- the menu: the name in the sky, the buttons down in the water, everything else further down the page ---- */
+.hero{min-height:calc(100% - 34px);display:flex;flex-direction:column}
+.hero .kicker{justify-content:center;text-align:center;color:#cfdcf0;text-shadow:0 1px 0 rgba(3,10,24,.7)}
+/* the name sinks: each letter sits a little lower and a little bluer than the one before */
+.title{margin:clamp(14px,5vh,54px) 0 0;text-align:center;font:clamp(68px,20vw,118px)/.9 var(--f-t);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.title span{display:inline-block;transform:translateY(calc(var(--i)*3px));color:var(--c,#fff);text-shadow:0 3px 0 rgba(4,14,34,.55),0 0 22px rgba(120,225,255,.35)}
+.tag{margin:34px auto 0;max-width:24em;text-align:center;font:22px/1.2 var(--f-u);letter-spacing:.03em;color:#d5e3f5;text-shadow:0 1px 0 rgba(3,10,24,.7)}
+.go{margin-top:auto;padding-top:26px;text-shadow:0 1px 3px rgba(3,8,20,.8)}
+.go .who{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.go .who .label{margin:0;white-space:nowrap}
+.go .who .text{flex:1;min-width:0}
+#daily{display:block;width:100%;padding:20px 12px 18px;font-size:30px}
+#daily::before,#daily::after{content:'▼';font-size:.62em;vertical-align:.18em;color:var(--aqua);margin:0 .8em}
+.go .row{margin-top:16px}
+.group{margin-top:16px;padding:18px 18px 20px;background:rgba(8,15,31,.9);clip-path:var(--cut)}
 
 /* calendar */
-#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-#cal span{aspect-ratio:1;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font:16px/1 var(--f-d);color:var(--ink-3)}
-#cal span.h{font:10px/1 var(--f-s);background:none}
-#cal span.p{color:#031a14;box-shadow:inset 0 calc(var(--p)*-1) 0 0 rgba(0,0,0,.22)}
-#cal span.today{box-shadow:inset 0 0 0 var(--p) var(--sun);color:var(--ink)}
-#cal span.p.today{color:#031a14}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#cal span{aspect-ratio:1.25;background:rgba(127,150,200,.08);display:flex;align-items:center;justify-content:center;font:18px/1 var(--f-d);color:var(--ink-3)}
+#cal span.h{background:none;aspect-ratio:auto}
+#cal span.p{color:#04121c}
+#cal span.today{box-shadow:inset 0 0 0 2px var(--coral);color:var(--ink)}
+#cal span.p.today{color:#04121c}
 #cal span.x{background:none}
 
-/* prompt card (dive and brawl) */
-.hud{position:absolute;left:15px;right:15px;top:calc(64px + env(safe-area-inset-top,0px));display:flex;gap:12px;justify-content:space-between;pointer-events:none;z-index:4}
-.pwrap{width:min(560px,100%);display:flex;flex-direction:column;gap:18px;max-height:100%}
-.pcard{--fc:var(--zone-d);padding:clamp(16px,3vh,26px) clamp(16px,4vw,28px);position:relative;overflow:hidden}
-/* a strip of the zone's colour along the top */
-.pcard::before{content:'';position:absolute;left:0;right:0;top:0;height:var(--p);background:var(--zone)}
-/* screens rise into place when they open, a few pixels at a time */
+/* ---- the dive ---- */
+.hud{position:absolute;left:12px;right:12px;top:calc(56px + env(safe-area-inset-top,0px));display:flex;gap:10px;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:4}
+#dive .hud{top:calc(10px + env(safe-area-inset-top,0px))}
+.hbox{--n:4px;min-width:98px;padding:7px 14px 5px;background:rgba(15,25,48,.92);clip-path:var(--cut)}
+.hbox small{display:block;font:15px/1 var(--f-s);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.hbox b{display:block;margin-top:4px;font:28px/.95 var(--f-d);font-variant-numeric:tabular-nums;white-space:nowrap}
+#depthPill b{color:var(--aqua);text-shadow:0 0 10px rgba(82,220,242,.5)}
+.hbox.r{text-align:right}
+.hbox.r b{color:var(--coral);text-shadow:0 0 10px rgba(255,95,134,.5)}
+/* one small square per prompt: the tier's colour once answered, pink for the one being asked */
+.hprog{padding-top:4px;text-align:center;font:17px/1 var(--f-s);letter-spacing:.16em;color:var(--ink-2);text-shadow:0 1px 2px rgba(3,8,20,.8)}
+.sqs{display:flex;gap:3px;margin-bottom:6px}
+.sqs i{width:14px;height:14px;background:#0f1c38;border:2px solid var(--edge)}
+.sqs i.got{background:var(--c)}
+.sqs i.now{background:var(--coral);box-shadow:0 0 8px rgba(255,95,134,.8)}
+#dive{align-items:stretch;padding-top:calc(116px + env(safe-area-inset-top,0px))}
+.pwrap{width:min(620px,100%);display:flex;flex-direction:column;gap:14px;max-height:100%}
+#dive .pwrap{height:100%;max-height:820px}
+.pcard{padding:18px 20px 18px;position:relative}
+#dive .pcard{margin-right:44px} /* room for the ruler */
 .screen:not([hidden])>.card,.screen:not([hidden])>.pwrap{animation:rise .28s steps(4) both}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}}
-.pcat{--fc:rgba(79,227,193,.4);display:inline-block;margin-left:var(--p);font:11px/1 var(--f-s);letter-spacing:.05em;text-transform:uppercase;padding:5px 8px 4px;background:rgba(79,227,193,.14);color:var(--aqua)}
-.pq{margin:12px 0 14px;font:clamp(28px,5.6vw,40px)/1.05 var(--f-d);letter-spacing:.01em}
-/* air: twenty cells that empty one by one (the script rounds the bar to whole cells) */
-.air{height:18px;background:var(--well);margin:0 var(--p) 18px;position:relative}
-.air i{display:block;height:100%;width:100%;background:linear-gradient(180deg,#a6f8e6 0 var(--p),var(--aqua) var(--p) calc(100% - var(--p)),#23a886 calc(100% - var(--p)));transform-origin:left}
-.air i.low{background:linear-gradient(180deg,#ffb7a0 0 var(--p),var(--coral) var(--p) calc(100% - var(--p)),#c0402a calc(100% - var(--p)));animation:lowair .5s steps(1) infinite}
-@keyframes lowair{50%{opacity:.45}}
-.air::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - var(--p)),var(--well) calc(5% - var(--p)) 5%)}
-.ansrow{display:flex;gap:15px;align-items:stretch;padding:0 var(--p)}
-.ans{flex:1;min-width:0;padding:8px 12px 7px;font:clamp(24px,5.4vw,30px)/1.15 var(--f-u)}
-.ans:focus{--fc:#6f93c8}
-.ans.ok{--fc:var(--green)}
-.ans.bad{--fc:var(--red)}
-.ansrow .cta{padding:0 20px;font-size:25px;flex:none}
-.hint{margin:12px 0 0;font:19px/1.25 var(--f-u);color:var(--ink-3);min-height:1.3em;display:flex;align-items:center;gap:8px}
-.hint.ok{color:var(--green)}
-.hint.bad{color:#ff8fa3;flex-wrap:wrap;gap:8px 9px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.pcat{display:inline-block;font:19px/1 var(--f-s);letter-spacing:.24em;text-transform:uppercase;color:var(--coral);vertical-align:middle}
+.cicon{display:inline-block;width:14px;height:14px;margin-right:10px;vertical-align:middle;background:center/100% 100% no-repeat;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;image-rendering:pixelated}
+.pq{margin:10px 0 0;font:clamp(28px,7.2vw,40px)/1.08 var(--f-d);font-weight:400;letter-spacing:.01em;color:#f2f6ff;text-shadow:0 0 12px rgba(150,190,255,.25)}
+/* the answer row: seconds of air, the box, the send button, and the air as a thin line under it */
+.ansrow{display:flex;gap:10px;align-items:stretch}
+.clock{flex:none;width:54px;display:flex;align-items:center;justify-content:center;background:rgba(6,12,26,.88);border:2px solid var(--steel);font:30px/1 var(--f-d);color:var(--aqua);font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(82,220,242,.5)}
+.clock.low{color:var(--coral);border-color:var(--coral);text-shadow:0 0 10px rgba(255,95,134,.6)}
+.ans{flex:1;min-width:0;padding:11px 12px 10px;font:clamp(24px,6.4vw,28px)/1.1 var(--f-u);border-color:#3b7f9a;caret-color:var(--coral)}
+.ans:focus{border-color:var(--aqua)}
+.ans.bad{border-color:var(--red)}
+.ansrow .cta{flex:none;padding:0 16px;font-size:26px;letter-spacing:.08em;background:var(--coral);color:#1c0510;border-color:var(--edge);box-shadow:0 3px 0 rgba(255,95,134,.35),0 0 14px rgba(255,95,134,.25)}
+.ansrow .cta:hover:not(:disabled){background:#ff7a9b}
+.air{height:4px;margin:8px 0 0;background:rgba(127,150,200,.16)}
+.air i{display:block;height:100%;width:100%;background:var(--aqua);box-shadow:0 0 8px rgba(82,220,242,.7);transform-origin:left}
+.air i.low{background:var(--coral);box-shadow:0 0 8px rgba(255,95,134,.8)}
+.hint{margin:10px 0 0;font:21px/1.2 var(--f-u);color:var(--ink-2);min-height:1.2em;display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;text-shadow:0 1px 3px rgba(3,8,20,.9)}
+.hint.ok{color:var(--aqua)}
+.hint.bad{color:#ffab5e;flex-wrap:wrap;gap:6px 8px}
 /* the rest of a long list is still loading: the game is looking before it says an answer isn't there */
-.hint.wait{color:var(--ink-2)}
-.hint.wait::before{content:'';flex:none;width:12px;height:12px;background:conic-gradient(var(--aqua) 0 25%,rgba(241,247,255,.18) 0);animation:spin .8s steps(4) infinite}
+.hint.wait::before{content:'';flex:none;width:12px;height:12px;background:conic-gradient(var(--aqua) 0 25%,rgba(127,150,200,.25) 0);animation:spin .8s steps(4) infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hint .tick{display:inline-flex;width:18px;height:18px;background:var(--green);color:#042a22;align-items:center;justify-content:center;font:16px/1 var(--f-d)}
-.hint .sugg{--fc:var(--aqua);appearance:none;border:0;border-radius:0;margin:0 var(--p);background:rgba(79,227,193,.14);color:var(--aqua);padding:3px 9px 2px;font:19px/1.1 var(--f-d);cursor:pointer}
-.hint .sugg:hover{background:rgba(79,227,193,.26)}
-.pcard.shake{animation:shake .32s steps(8)}
+.hint .sugg{appearance:none;border:2px solid var(--aqua);border-radius:0;background:var(--panel-2);color:var(--aqua);padding:4px 10px 3px;font:21px/1.1 var(--f-d);cursor:pointer}
+.hint .sugg:hover{background:#17284d}
+.shake{animation:shake .32s steps(8)}
 @keyframes shake{20%{transform:translateX(-6px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}
-.pcard.sink{animation:sink .45s steps(5)}
-@keyframes sink{30%{transform:translateY(6px)}}
-.mark{margin:-2px 0 10px;font:18px/1.25 var(--f-u);color:var(--ink-3)}
-.mark.rank{color:var(--zone)}
 
-/* reveal: only the diver's own answer (the best answers wait for the results) */
-.reveal{text-align:center;padding:4px 0 2px}
-.rAns{font:clamp(34px,7.4vw,48px)/1.05 var(--f-d);color:var(--ink);word-break:break-word;animation:popin .3s steps(4)}
+/* reveal: no panel, just the answer in the water. It stays until Next is pressed. */
+#dive.rev .pcard{margin:0;padding:0 54px;background:none;clip-path:none;text-align:center}
+#dive.rev .pcard .cicon,#dive.rev .pcard .pcat,#dive.rev .pcard #pEn{display:none}
+#dive.rev .pq{margin:0;font-size:20px;color:var(--ink-3);text-shadow:none}
+.reveal{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;text-shadow:0 1px 3px rgba(3,8,20,.9)}
+.rTier{margin-top:8px;font:clamp(46px,13vw,62px)/1 var(--f-s);letter-spacing:.12em;margin-right:-.12em;text-transform:uppercase;color:var(--tc,#fff);text-shadow:0 0 18px var(--tc),0 2px 0 var(--edge);animation:popin .36s .08s both steps(6)}
+.rTier.t4,.rTier.t5{animation:popin .36s .08s both steps(6),lit 1.1s .5s ease-in-out 3}
+@keyframes lit{50%{text-shadow:0 0 34px var(--tc),0 0 8px var(--tc)}}
+.rAns{margin-top:12px;font:clamp(28px,8vw,36px)/1.05 var(--f-d);color:var(--ink);word-break:break-word;animation:popin .3s steps(6)}
+.rAns:not(.miss):not(.dwt)::before{content:'“'}
+.rAns:not(.miss):not(.dwt)::after{content:'”'}
 .rAns.miss{color:#ff8fa3}
-@keyframes popin{from{opacity:0;transform:scale(.6)}}
-.rTier{--fc:var(--tc,#fff);display:inline-block;margin:12px var(--p) 0;padding:6px 10px 5px;background:rgba(2,8,20,.55);font:13px/1 var(--f-s);letter-spacing:.06em;text-transform:uppercase;color:var(--tc,#fff);animation:popin .36s .08s both steps(4)}
-/* the two deepest tiers flash a few times, the colours swapped */
-.rTier.t4,.rTier.t5{animation:popin .36s .08s both steps(4),glint .4s .5s steps(1) 4}
-@keyframes glint{50%{background:var(--tc);color:var(--edge)}}
-.rPct{margin:10px 0 2px;font:clamp(20px,4.4vw,24px)/1.25 var(--f-u);color:var(--ink-2)}
-.rPct b{color:var(--sun)}
-.rPct small{color:var(--ink-3);font-size:.82em}
-.rPts{margin-top:4px;font:clamp(28px,6vw,36px)/1.1 var(--f-d);color:var(--aqua);text-shadow:0 var(--p) 0 #052a22;animation:popin .36s .14s both steps(4)}
-.rPts.zero{color:#ff8fa3;text-shadow:0 var(--p) 0 #3a0e18}
-.rRare{margin:8px 0 0;font:18px/1.25 var(--f-u);color:var(--ink-3)}
-.reveal .ghost{margin-top:16px}
+@keyframes popin{from{opacity:0;transform:scale(.7)}}
+.rPts{margin-top:10px;font:clamp(26px,7vw,32px)/1.1 var(--f-d);color:var(--tc,var(--aqua));animation:popin .36s .14s both steps(6)}
+.rPts.zero{color:#ff8fa3}
+.rPct{margin:10px 0 0;padding:0 10px;max-width:min(26em,calc(100vw - 116px));font:21px/1.2 var(--f-u);color:var(--ink-2)}
+.rPct small{color:var(--ink-3);font-size:.9em}
+.rRare{margin:4px 0 0;font:19px/1.2 var(--f-u);color:var(--ink-3)}
+#next{margin-top:auto;min-width:188px;padding:18px 26px 16px;font-size:28px}
+#next:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--edge),0 0 0 2px rgba(82,220,242,.45),0 0 26px rgba(82,220,242,.5),0 4px 0 rgba(82,220,242,.2)}
+#next::after{content:'▼';font-size:.6em;vertical-align:.18em;margin-left:.7em;color:var(--aqua)}
 
-/* ---- the catch: a creature per tier (the script makes the pictures), a rarity ladder, category icons, the dive log */
-.catch{display:inline-block;flex:none;width:calc(var(--p)*12);height:calc(var(--p)*12);background:center/100% 100% no-repeat;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;image-rendering:pixelated;vertical-align:middle}
-.catch.big{width:calc(var(--p)*24);height:calc(var(--p)*24)}
-#rCatch{display:block;margin:0 auto 6px;animation:popin .3s steps(4),bob 1.2s .3s steps(2) infinite}
-@keyframes bob{50%{transform:translateY(calc(var(--p)*-1))}}
-.ladder{display:flex;justify-content:center;gap:var(--p);margin:10px 0 0}
-.ladder i{width:calc(var(--p)*5);height:calc(var(--p)*2);background:var(--well);box-shadow:0 0 0 var(--p) var(--edge)}
+/* ---- the catch: a creature per tier (the script makes the pictures), a rarity ladder, the dive log */
+.catch{display:inline-block;flex:none;width:26px;height:26px;background:center/100% 100% no-repeat;vertical-align:middle}
+.catch.big{width:96px;height:96px;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;image-rendering:pixelated}
+#rCatch{margin-top:14px;filter:drop-shadow(0 0 14px var(--tc));animation:popin .3s steps(6),bob 2.4s .3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.ladder{display:flex;justify-content:center;gap:4px;margin:14px 0 18px}
+.ladder i{width:16px;height:4px;background:rgba(127,150,200,.22)}
 .ladder i.on{background:var(--c)}
-.ladder i.at{height:calc(var(--p)*3);margin-top:calc(var(--p)*-1)}
-.cicon{display:inline-block;width:calc(var(--p)*7);height:calc(var(--p)*7);margin:0 6px 0 var(--p);vertical-align:middle;background:center/100% 100% no-repeat;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;image-rendering:pixelated}
-.cicon+.pcat{vertical-align:middle;margin-left:0}
-/* the dive log: eight columns, one per prompt, each as deep as the dive was after it; --dh is the height of the
-   whole sea (0 to 10,935 m on the ocean's own scale, so the zone bands sit where the gauge's do) */
-.dlog{--dh:132px;position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--p);height:calc(var(--dh) + 42px);margin:8px var(--p) 16px;padding:18px 6px 24px;background:var(--well);--fc:var(--edge);
-  box-shadow:0 calc(var(--p)*-1) 0 0 var(--fc),0 var(--p) 0 0 var(--fc),calc(var(--p)*-1) 0 0 0 var(--fc),var(--p) 0 0 0 var(--fc)}
-.dlog::before{content:'';position:absolute;left:0;right:0;top:18px;height:var(--dh);opacity:.2;pointer-events:none;
-  background:linear-gradient(180deg,#7df5dc 0 12.8%,#4fe3c1 12.8% 30.8%,#5aa9ff 30.8% 56.4%,#b48bff 56.4% 74.4%,#ffd166 74.4%)}
-.dlog::after{content:'';position:absolute;left:0;right:0;top:calc(18px - var(--p));height:var(--p);background:#eaf8ff;opacity:.7}
+.ladder i.at{box-shadow:0 0 8px var(--c)}
+/* the dive log: a line per prompt, down to where the dive was after it, with its catch at the tip; --dh is the
+   height of the whole sea (0 to 10,935 m on the ocean's own scale) and the dashed lines are the zones */
+.dlog{--dh:210px;position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));height:calc(var(--dh) + 46px);margin:10px 0 18px;padding:14px 0 0 58px}
+.dz{position:absolute;left:58px;right:0;top:calc(14px + var(--dh)*var(--f));height:0;border-top:1px dashed var(--line);font:16px/1 var(--f-s);font-style:normal;color:var(--ink-3)}
+.dz span{position:absolute;left:-58px;top:-9px}
 .dcol{position:relative;min-width:0}
-.dcol b{position:absolute;left:50%;top:0;width:calc(var(--p)*4);margin-left:calc(var(--p)*-2);height:calc(var(--dh)*var(--f));
-  background:linear-gradient(180deg,#7df5dc 0 12.8%,#4fe3c1 12.8% 30.8%,#5aa9ff 30.8% 56.4%,#b48bff 56.4% 74.4%,#ffd166 74.4%) top/100% var(--dh) no-repeat;
-  box-shadow:calc(var(--p)*-1) 0 0 0 var(--edge),var(--p) 0 0 0 var(--edge);animation:sink .5s both steps(8);animation-delay:calc(var(--i)*70ms)}
-@keyframes sink{from{height:0}}
-.dcol .catch,.dcol .none{position:absolute;left:50%;top:calc(var(--dh)*var(--f));transform:translate(-50%,-50%);animation:popin .24s both steps(3);animation-delay:calc(var(--i)*70ms + .4s)}
-.dcol .none{width:calc(var(--p)*4);height:calc(var(--p)*4);background:var(--panel-2);box-shadow:0 0 0 var(--p) var(--edge)}
+.dcol b{position:absolute;left:50%;top:0;width:2px;margin-left:-1px;height:calc(var(--dh)*var(--f));background:linear-gradient(180deg,transparent,var(--c));animation:grow .5s both steps(16);animation-delay:calc(var(--i)*70ms)}
+@keyframes grow{from{height:0}}
+.dcol .catch,.dcol .none{position:absolute;left:50%;top:calc(var(--dh)*var(--f));margin:-13px 0 0 -13px;animation:popin .24s both steps(4);animation-delay:calc(var(--i)*70ms + .4s)}
+.dcol .catch{filter:drop-shadow(0 0 6px var(--c))}
+.dcol .none{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--steel)}
+.dcol small{position:absolute;left:0;right:0;top:calc(var(--dh) + 16px);text-align:center;font:17px/1 var(--f-s);color:var(--ink-3)}
 /* the tiers and their creatures, in How to play */
-.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin:12px 0 4px}
-.legend div{display:flex;align-items:center;gap:8px;min-width:0;font:17px/1.1 var(--f-u);color:var(--ink)}
-.legend small{display:block;font:10px/1.2 var(--f-s);letter-spacing:.04em;text-transform:uppercase;color:var(--tc)}
-.rme .catch{margin:-8px 0 -6px}
-@media (prefers-reduced-motion:reduce){#rCatch,.dcol b,.dcol .catch,.dcol .none{animation:none}}
-@media (max-width:600px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}.rme .tg{display:none}.dlog{padding-left:2px;padding-right:2px}}
-@media (max-height:460px){#rCatch{display:none}.ladder{margin-top:6px}}
-
-/* depth gauge: the zones in bands; the part not yet reached is shaded over (the fill's shadow) */
-#gauge{position:absolute;right:calc(18px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:34px;height:min(52vh,420px);display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;z-index:4}
-#gauge .gline{flex:1;width:12px;position:relative;overflow:hidden;
-  background:linear-gradient(180deg,#7df5dc 0 1.8%,#4fe3c1 1.8% 9.1%,#5aa9ff 9.1% 36.6%,#b48bff 36.6% 54.9%,#ffd166 54.9%)}
-#gauge .gline i{position:absolute;left:0;right:0;top:0;height:0;box-shadow:0 0 0 800px rgba(3,12,26,.82)}
-/* notches where the zones change: 200, 1,000, 4,000 and 6,000 m of 10,935 */
-#gauge .gline::after{content:'';position:absolute;inset:0;background:linear-gradient(var(--edge),var(--edge)) 0 1.8%/100% var(--p) no-repeat,linear-gradient(var(--edge),var(--edge)) 0 9.1%/100% var(--p) no-repeat,linear-gradient(var(--edge),var(--edge)) 0 36.6%/100% var(--p) no-repeat,linear-gradient(var(--edge),var(--edge)) 0 54.9%/100% var(--p) no-repeat}
-#gauge .gz{font:11px/1 var(--f-s);letter-spacing:.06em;text-transform:uppercase;color:var(--zone);writing-mode:vertical-rl;transform:rotate(180deg);text-shadow:1px 0 0 var(--edge),-1px 0 0 var(--edge),0 1px 0 var(--edge),0 -1px 0 var(--edge),2px 2px 0 var(--edge)}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin:14px 0 4px}
+.legend div{display:flex;align-items:center;gap:8px;min-width:0;font:19px/1.05 var(--f-u);color:var(--ink)}
+.legend small{display:block;font:17px/1.1 var(--f-s);color:var(--tc)}
+.legend .catch{width:32px;height:32px}
 
 /* results */
-.big{margin:8px 0 2px;font:clamp(44px,9vw,64px)/1 var(--f-d);letter-spacing:.01em;font-variant-numeric:tabular-nums}
-#rDepth{margin:14px 0 10px;font:40px/1.1 var(--f-t);word-spacing:-.5em;color:transparent;background:linear-gradient(180deg,#fff 0 .5em,var(--zone) .5em);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 var(--p) 0 var(--edge)) drop-shadow(0 var(--p) 0 rgba(2,8,20,.6))}
-.zoneTag{--fc:var(--zone);display:inline-block;font:12px/1 var(--f-s);letter-spacing:.06em;text-transform:uppercase;color:var(--zone);background:rgba(2,8,20,.35);padding:6px 9px 5px;margin:6px var(--p) 14px}
-.rhelp{margin:0 0 12px}
+#results{background:linear-gradient(180deg,rgba(5,11,24,.62),rgba(5,11,24,.86) 45%)}
+.big{margin:8px 0 2px;font:clamp(44px,11vw,60px)/1 var(--f-d);font-weight:400;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.rtop{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 16px;margin-top:16px}
+#rDepth{margin:0;word-spacing:-.28em;font:clamp(68px,20vw,104px)/.9 var(--f-t);color:#fff;text-shadow:0 0 22px rgba(150,200,255,.3)}
+#rTot{font:28px/1 var(--f-d);color:var(--aqua)}
+.zoneTag{display:inline-block;margin:12px 0 4px;font:20px/1.1 var(--f-s);letter-spacing:.18em;text-transform:uppercase;color:var(--zone)}
+.mark{margin:0 0 4px;font:20px/1.2 var(--f-u);color:var(--ink-2)}
+.mark.rank{font-size:21px;letter-spacing:.12em;text-transform:uppercase;color:var(--aqua)}
+.sec{display:flex;align-items:center;gap:12px;margin:22px 0 0;font:19px/1 var(--f-s);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.sec::after{content:'';flex:1;border-top:1px dashed var(--line)}
+.rhelp{margin:8px 0 4px;color:var(--ink-3)}
 /* each prompt is a row: the prompt, then your answer, its tier and points. Press it for the best answers. */
-.dlist{list-style:none;margin:0;padding:0 var(--p);display:flex;flex-direction:column;gap:12px}
-.dlist li{animation:rowin .3s both steps(3);animation-delay:calc(var(--i,0)*45ms)}
+.dlist{list-style:none;margin:0;padding:0}
+.dlist li{border-top:1px solid var(--line);animation:rowin .3s both steps(4);animation-delay:calc(var(--i,0)*45ms)}
+.dlist li:last-child{border-bottom:1px solid var(--line)}
 .dlist li:nth-child(2),.rlist li:nth-child(2){--i:1}.dlist li:nth-child(3),.rlist li:nth-child(3){--i:2}.dlist li:nth-child(4),.rlist li:nth-child(4){--i:3}.dlist li:nth-child(5),.rlist li:nth-child(5){--i:4}.dlist li:nth-child(6),.rlist li:nth-child(6){--i:5}.dlist li:nth-child(7),.rlist li:nth-child(7){--i:6}.dlist li:nth-child(8),.rlist li:nth-child(8){--i:7}.dlist li:nth-child(n+9),.rlist li:nth-child(n+9){--i:8}
 @keyframes rowin{from{opacity:0;transform:translateY(6px)}}
-.rhead{--hi:rgba(255,255,255,.08);--lo:rgba(0,0,0,.25);display:flex;flex-direction:column;gap:2px;width:100%;margin:0;padding:7px 12px 6px 18px;border:0;border-radius:0;background:var(--panel-2);text-align:left;cursor:pointer;position:relative}
-/* a bar in the tier's colour down the left edge */
-.rhead::before{content:'';position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*2);background:var(--tc,#33496c)}
-.rhead:hover{background:#1c3864}
-.rhead .q{font:17px/1.2 var(--f-u);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rme{display:flex;align-items:center;gap:10px;font:22px/1.15 var(--f-u);min-width:0}
+.rhead{display:flex;flex-direction:column;gap:3px;width:100%;margin:0;padding:10px 2px 9px;border:0;border-radius:0;background:none;text-align:left;cursor:pointer}
+.rhead:hover{background:rgba(127,150,200,.08)}
+.rhead .q{font:18px/1.2 var(--f-u);color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
+.rme{display:flex;align-items:center;gap:10px;font:24px/1.1 var(--f-u);min-width:0;width:100%}
 .rme .a{flex:1;min-width:0;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rme .a.miss{color:#ff8fa3}
-.rme .tg{font:10px/1 var(--f-s);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
-.rme .pc{font-size:16px;color:var(--ink-3);white-space:nowrap}
-.rme .p{color:var(--aqua);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
-.rme .chev{color:var(--ink-3);margin:0 2px 0 12px}
+.rme .catch{order:-1}
+.rme .tg{font:17px/1 var(--f-s);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.rme .pc{font-size:17px;color:var(--ink-3);white-space:nowrap}
+.rme .p{color:var(--tc,var(--ink-3));min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+.rme .chev{color:var(--ink-3);margin:0 2px 0 6px}
 .rhead:hover .chev,li.open .chev{color:var(--aqua)}
 li.open>.rhead .chev{transform:rotate(90deg)}
-li.open>.rhead{background:#1a3460}
-.rbody{--fc:var(--edge);margin-top:var(--p);padding:6px 12px 10px 18px;background:#0a1a34}
+.rbody{margin:0 0 12px;padding:4px 14px 12px;background:rgba(10,19,38,.85)}
 /* one line in an open row: what the answers are worth, then the answers (yours marked) */
 .bl{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;padding:9px 0 8px}
-.bl+.bl{padding-top:11px}
-.bt{font:11px/1 var(--f-s);letter-spacing:.05em;text-transform:uppercase;color:var(--tc,var(--ink-2))}
+.bl+.bl,.bfoot{border-top:1px dashed var(--line)}
+.bt{font:18px/1 var(--f-s);letter-spacing:.12em;text-transform:uppercase;color:var(--tc,var(--ink-2))}
 .bp{font:18px/1 var(--f-d);color:var(--ink-3)}
 .bl.gem{--tc:#ff9f5a}.bl.aby{--tc:#b48bff}.bl.dw{--tc:#5aa9ff}.bl.dr{--tc:#5ef08f}.bl.top{--tc:#bfe9ff}
-.chips{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px 12px;padding:3px var(--p) 2px}
-.chip{--hi:rgba(255,255,255,.08);--lo:rgba(0,0,0,.25);position:relative;background:var(--panel-2);padding:4px 9px 3px;font:19px/1.1 var(--f-u);color:var(--ink)}
-.chip.me{--fc:var(--aqua);color:var(--aqua);background:#0f3a3e}
-.bl.gem .chip{--fc:#ff9f5a;color:#ffd5b0;background:#3a2318}
-/* the Seafloor find twinkles */
-.bl.gem .chip::after{content:'';position:absolute;right:calc(var(--p)*-2);top:calc(var(--p)*-2);width:var(--p);height:var(--p);background:#fff;
-  box-shadow:var(--p) 0 0 0 var(--sun),calc(var(--p)*-1) 0 0 0 var(--sun),0 var(--p) 0 0 var(--sun),0 calc(var(--p)*-1) 0 0 var(--sun);animation:twinkle 1.6s steps(1) infinite}
-@keyframes twinkle{50%{opacity:0}}
-.bfoot{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-top:2px;padding-top:12px;font:17px/1.2 var(--f-u);color:var(--ink-3)}
-.bfoot .all{margin-right:var(--p)}
+.chips{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;background:var(--panel-2);border:1px solid var(--steel);padding:3px 9px 2px;font:20px/1.1 var(--f-u);color:var(--ink)}
+.chip.me{border-color:var(--aqua);color:var(--aqua)}
+.bl.gem .chip{border-color:#ff9f5a;color:#ffd5b0;box-shadow:0 0 10px rgba(255,159,90,.3)}
+.bfoot{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-top:2px;padding-top:12px;font:19px/1.2 var(--f-u);color:var(--ink-3)}
 /* lists of names or answers (the Brawl's final order, every answer to a prompt) */
-.rlist{list-style:none;margin:0;padding:0;font:19px/1.3 var(--f-u)}
-.rlist li{display:flex;gap:10px;align-items:baseline;padding:7px 0 6px}
-.rlist li+li{padding-top:9px}
-.rlist li{animation:rowin .3s both steps(3);animation-delay:calc(var(--i,0)*45ms)}
+.rlist{list-style:none;margin:0;padding:0;font:21px/1.25 var(--f-u)}
+.rlist li{display:flex;gap:10px;align-items:baseline;padding:7px 0 6px;animation:rowin .3s both steps(4);animation-delay:calc(var(--i,0)*45ms)}
+.rlist li+li{border-top:1px solid var(--line)}
 .rlist .q{flex:1;min-width:0;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rlist .a{color:var(--ink);max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rlist .a.miss{color:#ff8fa3}
 .rlist .p{color:var(--aqua);font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
-.rlist .pc{color:var(--ink-3);font-size:16px;min-width:38px;text-align:right}
+.rlist .pc{color:var(--ink-3);font-size:18px;min-width:38px;text-align:right}
 .rlist .rk{color:var(--ink-3);min-width:22px}
-.rlist .tg{font:10px/1 var(--f-s);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.rlist .tg{font:16px/1 var(--f-s);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .rlist li.me .a{color:var(--aqua)}
 .rlist .crown{color:var(--sun)}
 
 /* lobby */
-.plist{list-style:none;margin:16px 0;padding:0 var(--p);display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.plist li{--hi:rgba(255,255,255,.07);--lo:rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;background:var(--panel-2);padding:5px 10px 4px 6px;font:19px/1.2 var(--f-u);min-width:0}
+.plist{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.plist li{display:flex;align-items:center;gap:8px;background:var(--panel-2);padding:5px 10px 4px 6px;font:21px/1.2 var(--f-u);min-width:0}
+.plist li:has(small:not(:empty)){grid-column:1/-1}
 .plist .dot,.rlist .dot{width:36px;height:33px;flex:none;display:flex;align-items:center;justify-content:center}
 .rlist .dot{align-self:center}
 .plist .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.plist small{color:var(--ink-3);font:10px/1 var(--f-s);text-transform:uppercase;letter-spacing:.04em}
+.plist small{color:var(--ink-3);font:16px/1 var(--f-s);text-transform:uppercase;letter-spacing:.08em}
 
 /* brawl: every player is a pufferfish in a bubble seat. The fish swells with each puff until the bubble bursts.
    The fish and the bubbles are pixel pictures the script draws (--s is the size of one of their pixels). */
+#brawl .pcard .air{margin:12px 0 14px}
 .fishrow{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;padding:0 4px}
-.fish{--s:3px;display:flex;flex-direction:column;align-items:center;width:72px;gap:3px}
-.fsvg{position:relative;width:calc(20*var(--s));height:calc(20*var(--s));background:var(--bub) 0 0/100% 100% no-repeat;image-rendering:pixelated;animation:bob 3.2s steps(1) infinite;animation-delay:calc(var(--i,0)*-.41s)}
+.fish{--s:2.5px;display:flex;flex-direction:column;align-items:center;width:72px;gap:3px}
+.fsvg{position:relative;width:calc(20*var(--s));height:calc(20*var(--s));background:var(--bub) 0 0/100% 100% no-repeat;image-rendering:pixelated;animation:fbob 3.2s steps(1) infinite;animation-delay:calc(var(--i,0)*-.41s)}
 .fish.me .fsvg{background-image:var(--bub-me)}
 .fish.done .fsvg{background-image:var(--bub-ok)}
 .fish.popped .fsvg{background-image:var(--bub-pop);animation:none}
@@ -381,103 +373,111 @@ li.open>.rhead{background:#1a3460}
 .fish.pop .fpx{animation:popfish .55s steps(6)}
 @keyframes popfish{0%{transform:scale(1.35)}35%{transform:scale(1.7)}100%{transform:translateY(calc(var(--s)*2))}}
 @keyframes puffin{from{transform:scale(.7)}}
-@keyframes bob{50%{transform:translateY(calc(var(--s)*-1))}}
+@keyframes fbob{50%{transform:translateY(calc(var(--s)*-1))}}
 @keyframes wag{50%{background-position:100% 0}}
 .burst{position:absolute;left:50%;top:50%;width:calc(24*var(--s));height:calc(24*var(--s));margin:calc(-12*var(--s)) 0 0 calc(-12*var(--s));background:0 0/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none;animation:burst .6s steps(4) both}
 @keyframes burst{from{transform:scale(.5);opacity:1}to{transform:scale(1.5);opacity:0}}
 .plist .fpx,.rlist .fpx{position:static;margin:0;width:36px;height:33px}
-.pips{--fc:var(--edge);position:absolute;left:50%;bottom:calc(var(--s)*-2);transform:translateX(-50%);display:flex;gap:2px;padding:2px;background:var(--edge)}
+.pips{position:absolute;left:50%;bottom:calc(var(--s)*-2);transform:translateX(-50%);display:flex;gap:2px;padding:2px;background:var(--edge)}
 .pips i{width:6px;height:6px;background:rgba(255,255,255,.22)}
 .pips i.on{background:var(--coral)}
-.fish .fn{margin-top:6px;font:16px/1.1 var(--f-u);color:var(--ink);max-width:72px;padding:1px 6px;background:rgba(5,16,34,.75);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fish .fn{margin-top:6px;font:18px/1.1 var(--f-u);color:var(--ink);max-width:72px;padding:1px 6px;background:rgba(5,11,24,.8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fish.me .fn{color:var(--aqua)}
 .fish.popped .fn{color:var(--ink-3)}
-.fish .fa{font:16px/1.1 var(--f-u);color:var(--ink);max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:18px;padding:0 6px}
-.fish .fa:not(:empty){background:rgba(5,16,34,.75)}
+.fish .fa{font:18px/1.1 var(--f-u);color:var(--ink);max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:18px;padding:0 6px}
+.fish .fa:not(:empty){background:rgba(5,11,24,.8)}
 .fish.done .fa,.fish .fa.ok{color:var(--green)}
 .fish .fa.dup{color:var(--sun);text-decoration:line-through}
 .fish .fa.bad{color:#ff8fa3;text-decoration:line-through}
 .fish .fa.none,.fish .fa.left{color:var(--ink-3)}
-.brev{display:grid;grid-template-columns:1fr auto;gap:9px 14px;font:19px/1.2 var(--f-u);margin-top:4px;padding:0 var(--p);align-items:center}
-.brev span{animation:rowin .3s both steps(3);animation-delay:calc(var(--i,0)*70ms)}
-.brev span.r{--fc:transparent;justify-self:end;font:11px/1 var(--f-s);letter-spacing:.04em;text-transform:uppercase;text-align:right;white-space:nowrap;padding:5px 7px 4px;color:var(--ink-3);background:rgba(255,255,255,.07)}
-.brev span.r.ok{--fc:rgba(94,240,143,.4);color:var(--green);background:rgba(94,240,143,.12)}
-.brev span.r.dup{--fc:rgba(255,209,102,.4);color:var(--sun);background:rgba(255,209,102,.12)}
-.brev span.r.bad,.brev span.r.none,.brev span.r.left{--fc:rgba(255,92,122,.4);color:#ff8fa3;background:rgba(255,92,122,.12)}
+.brev{display:grid;grid-template-columns:1fr auto;gap:9px 14px;font:21px/1.2 var(--f-u);margin-top:4px;align-items:center}
+.brev span{animation:rowin .3s both steps(4);animation-delay:calc(var(--i,0)*70ms)}
+.brev span.r{justify-self:end;font:17px/1 var(--f-s);letter-spacing:.06em;text-transform:uppercase;text-align:right;white-space:nowrap;padding:5px 8px 4px;color:var(--ink-3);background:rgba(127,150,200,.1)}
+.brev span.r.ok{color:var(--green);background:rgba(94,240,143,.12)}
+.brev span.r.dup{color:var(--sun);background:rgba(255,209,102,.12)}
+.brev span.r.bad,.brev span.r.none,.brev span.r.left{color:#ff8fa3;background:rgba(255,92,122,.12)}
 .brev span.r b{color:#fff;background:var(--red);padding:2px 4px 1px;margin-left:2px}
 .brev span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .brev span.n b{color:var(--ink-2)}
 .brev span.n.me b{color:var(--aqua)}
 /* roomier seats when the window has the height for two rows of them */
-@media (min-width:601px) and (min-height:700px){.fish{width:82px}.fish .fn,.fish .fa{max-width:82px;font-size:17px}}
-@media (prefers-reduced-motion:reduce){.hint.wait::before,.fsvg,.fpx,.fish .fpx,.burst,.air i.low,.screen:not([hidden])>.card,.screen:not([hidden])>.pwrap,.rlist li,.dlist li,.brev span,.kicker b.blip,.rAns,.rTier,.rTier.t4,.rTier.t5,.rPts,.bl.gem .chip::after,.pcard.shake,.pcard.sink{animation:none}}
-#bLeave{position:absolute;left:15px;bottom:calc(15px + env(safe-area-inset-bottom,0px));z-index:4}
+@media (min-width:601px) and (min-height:700px){.fish{width:82px}.fish .fn,.fish .fa{max-width:82px;font-size:19px}}
+@media (prefers-reduced-motion:reduce){.hint.wait::before,.fsvg,.fpx,.fish .fpx,.burst,.screen:not([hidden])>.card,.screen:not([hidden])>.pwrap,.rlist li,.dlist li,.brev span,.kicker b.blip,.rAns,.rTier,.rTier.t4,.rTier.t5,.rPts,.shake,#rCatch,.dcol b,.dcol .catch,.dcol .none{animation:none}}
+#bLeave{position:absolute;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:4}
 .center{text-align:center}
 .center .row{justify-content:center}
 
-/* toast + zone banner: pixel type with a hard outline so it reads on any water */
-#toast{position:absolute;left:50%;top:calc(72px + env(safe-area-inset-top,0px));transform:translateX(-50%);font:clamp(24px,4.4vw,34px)/1 var(--f-d);color:var(--sun);
-  text-shadow:0 var(--p) 0 var(--edge),var(--p) 0 0 var(--edge),calc(var(--p)*-1) 0 0 var(--edge),0 calc(var(--p)*-1) 0 var(--edge),var(--p) var(--p) 0 var(--edge),0 calc(var(--p)*2) 0 var(--edge);
-  white-space:nowrap;pointer-events:none;transition:opacity .3s steps(3);opacity:0;z-index:6}
-#zone{position:absolute;left:12px;right:12px;bottom:12%;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s steps(5);z-index:2}
-#zone b{display:block;font:clamp(22px,4.6vw,40px)/1.25 var(--f-t);color:var(--zone);
-  text-shadow:0 var(--p) 0 var(--edge),var(--p) 0 0 var(--edge),calc(var(--p)*-1) 0 0 var(--edge),0 calc(var(--p)*-1) 0 var(--edge),var(--p) var(--p) 0 var(--edge),0 calc(var(--p)*2) 0 var(--edge),var(--p) calc(var(--p)*2) 0 var(--edge)}
-#zone small{display:block;margin-top:12px;font:13px/1.2 var(--f-s);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);
-  text-shadow:0 2px 0 var(--edge),2px 0 0 var(--edge),-2px 0 0 var(--edge),0 -2px 0 var(--edge)}
+/* toast + zone banner */
+#toast{position:absolute;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);font:clamp(26px,5vw,34px)/1 var(--f-d);color:var(--sun);text-shadow:0 2px 0 var(--edge),0 0 14px rgba(3,8,20,.9);white-space:nowrap;pointer-events:none;transition:opacity .3s;opacity:0;z-index:6}
+/* a new zone: its name low in the open water, above the Next button */
+#zone{position:absolute;left:12px;right:12px;bottom:calc(112px + env(safe-area-inset-bottom,0px));text-align:center;pointer-events:none;opacity:0;transition:opacity .5s;z-index:2}
+#zone b{display:block;font:clamp(26px,7vw,36px)/1 var(--f-t);letter-spacing:.2em;text-transform:uppercase;color:var(--zone);text-shadow:0 0 16px var(--zone)}
+#zone small{display:block;margin-top:6px;font:18px/1 var(--f-s);letter-spacing:.12em;color:var(--ink-3)}
 
 /* the full answer list */
-.overlay{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:calc(62px + env(safe-area-inset-top,0px)) 16px 16px;background:rgba(2,8,20,.62)}
+.overlay{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:calc(56px + env(safe-area-inset-top,0px)) 16px 16px;background:rgba(3,8,20,.72)}
 .overlay>.card{width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
 .overlay .kicker{align-items:center;justify-content:space-between}
-.alq{margin:10px 0 14px;font:clamp(24px,4.8vw,30px)/1.15 var(--f-d)}
+.alq{margin:10px 0 14px;font:clamp(26px,5vw,32px)/1.1 var(--f-d);font-weight:400}
 .alist{overflow-y:auto;min-height:0;flex:1;margin-top:6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--steel) transparent}
 .alist li{display:flex;animation:none}
-.alist li.me{background-color:rgba(79,227,193,.12);padding-left:6px;padding-right:6px}
+.alist li.me{background-color:rgba(82,220,242,.1);padding-left:6px;padding-right:6px}
 .alist .a{flex:1;max-width:none}
-.alist .rk{flex:none;min-width:40px;font-size:16px;font-variant-numeric:tabular-nums}
+.alist .rk{flex:none;min-width:40px;font-size:18px;font-variant-numeric:tabular-nums}
 #alMore{align-self:flex-start;margin-top:12px}
-@media (max-height:460px){.overlay{padding-top:calc(52px + env(safe-area-inset-top,0px))}.rRare{margin-top:2px;font-size:16px}.rTier{margin-top:4px;padding:4px 8px 3px;font-size:11px}.rAns{font-size:28px}.rPct{margin:2px 0 0;font-size:18px}.rPts{font-size:24px}#dive .pcard{max-height:calc(100vh - 60px);overflow-y:auto}}
 
 /* phones */
 @media (max-width:600px){
   .screen{padding-left:12px;padding-right:12px}
-  .card{padding:16px 15px 18px}
-  .title{font-size:40px}
-  .stats3{gap:12px}
-  .stats3 b{font-size:26px}
-  .ansrow .cta{padding:0 14px;font-size:22px}
-  #gauge{display:none} /* the depth pill shows the depth on phones */
-  /* prompt near the top, so the on-screen keyboard never covers it */
-  #dive,#brawl{align-items:flex-start;padding-top:calc(110px + env(safe-area-inset-top,0px))}
-  #top{gap:10px;padding-left:12px;padding-right:12px}
-  #depthPill{font-size:18px;padding:7px 9px 6px}
-  #rDepth{font-size:32px}
+  .legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rme .tg{display:none}
+  .hbox{min-width:88px;padding-left:12px;padding-right:12px}
+  .sqs i{width:12px;height:12px}
+  .ansrow{gap:7px}
+  .ansrow .cta{padding:0 12px;font-size:24px}
+  .clock{width:46px;font-size:28px}
+  /* the Brawl's prompt near the top, so the on-screen keyboard never covers it */
+  #brawl{align-items:flex-start;padding-top:calc(102px + env(safe-area-inset-top,0px))}
   .fishrow{gap:6px 4px}
   .fish{--s:2px;width:55px}
-  .fish .fn,.fish .fa{max-width:55px;padding-left:4px;padding-right:4px;font-size:15px}
+  .fish .fn,.fish .fa{max-width:55px;padding-left:4px;padding-right:4px;font-size:17px}
 }
-@media (max-width:380px){.title{font-size:32px}}
+/* short phone screens: nothing on the reveal may push Next off the bottom */
+@media (max-height:640px){
+  .catch.big{width:72px;height:72px}
+  #rCatch{margin-top:4px}
+  .rAns{margin-top:6px}.rPts,.rPct{margin-top:5px}.ladder{margin:8px 0 10px}
+  #next{padding:13px 22px 11px}
+  .tag{margin-top:26px}
+  .go{padding-top:16px}
+  #daily{padding:15px 10px 13px;font-size:26px}
+}
+/* sideways phones: the depth, squares and points move into the middle of the top row */
 @media (max-height:460px){
-  .screen{padding-top:calc(54px + env(safe-area-inset-top,0px));padding-bottom:10px;align-items:flex-start}
-  #dive,#brawl{padding-top:calc(54px + env(safe-area-inset-top,0px))}
-  /* sideways phones: the round and score pills move up into the top bar's free middle */
-  .hud{top:calc(12px + env(safe-area-inset-top,0px));left:110px;right:250px;justify-content:center}
-  .pwrap{flex-direction:row;align-items:flex-start;width:min(820px,100%)}
-  .pwrap .pcard{flex:1}
+  .screen{padding-top:calc(50px + env(safe-area-inset-top,0px));padding-bottom:8px;align-items:flex-start}
+  #app[data-scene=dive] #top,#app[data-scene=pause] #top{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .hud,#dive .hud{top:calc(8px + env(safe-area-inset-top,0px));left:110px;right:120px;justify-content:center;align-items:center}
+  .hbox{padding:4px 12px 3px;display:flex;align-items:center;gap:8px}.hbox b{margin:0;font-size:24px}
+  .hprog{padding:0;display:flex;align-items:center;gap:8px}.sqs{margin:0}
+  #dive{padding-top:calc(56px + env(safe-area-inset-top,0px))}
+  .pwrap{width:min(820px,100%)}
+  #dive .pwrap{gap:8px}
+  #brawl .pwrap{flex-direction:row;align-items:flex-start}
+  #brawl .pwrap .pcard{flex:1}
   .fishrow{flex:none;width:156px;gap:4px 4px;justify-content:flex-start;align-content:flex-start;padding:0}
-  .fish{--s:2px;width:48px;gap:1px}.pips{padding:1px;gap:1px}.pips i{width:4px;height:4px}.fish .fn,.fish .fa{max-width:48px;font-size:14px;padding-left:3px;padding-right:3px}.fish .fn{margin-top:4px}.fish .fa{min-height:15px}
-  .pq{font-size:26px;margin:6px 0 8px}
-  .ans{padding:5px 12px 4px;font-size:24px}
-  .air{margin-bottom:10px;height:15px}
-  .title{font-size:32px;margin:10px 0}
-  .lede{margin:4px 0 10px;font-size:18px}
-  #gauge{display:none}
-  .reveal .ghost{margin-top:10px}
-  #zone{bottom:6%}
-  #rDepth{font-size:32px}
+  .fish{--s:2px;width:48px;gap:1px}.pips{padding:1px;gap:1px}.pips i{width:4px;height:4px}.fish .fn,.fish .fa{max-width:48px;font-size:16px;padding-left:3px;padding-right:3px}.fish .fn{margin-top:4px}.fish .fa{min-height:15px}
+  .pcard{padding:12px 16px}
+  .pq{font-size:28px;margin:6px 0 0}
+  .ans{padding:7px 12px 6px;font-size:24px}
+  #rCatch,.ladder{display:none}
+  .rTier{margin-top:0;font-size:36px}
+  .rAns{margin-top:2px;font-size:26px}.rPts{margin-top:2px;font-size:24px}.rPct{margin-top:2px;font-size:19px}.rRare{margin:0;font-size:18px}
+  #next{padding:9px 20px 7px;font-size:24px}
+  #zone{display:none}
+  .title{margin-top:0;font-size:60px}
+  .tag{margin-top:24px}
+  .overlay{padding-top:calc(50px + env(safe-area-inset-top,0px))}
   #over .big,#lobby .big{font-size:34px!important;margin:2px 0}
-  .rlist li{padding:4px 0 3px}
-  .rlist li+li{padding-top:6px}
   .plist{margin:10px 0}
 }
 </style>
@@ -485,41 +485,49 @@ li.open>.rhead{background:#1a3460}
 <body>
 <div id="app">
   <canvas id="sea" aria-hidden="true"></canvas>
+  <canvas id="rul" aria-hidden="true" hidden></canvas>
   <div id="zone" aria-hidden="true"><b id="zoneName"></b><small id="zoneDepth"></small></div>
 
   <div id="top">
     <a id="back" class="pill" href="/e63334287a3deaa3/">‹ Back</a>
     <button id="quit" class="pill" type="button" hidden>‹ Quit</button>
-    <div id="depthPill" class="pill"><b id="dpM">0 m</b> · <span id="dpZ">Surface</span></div>
     <button id="mute" class="pill ico" type="button" aria-label="Sound on" title="Sound (M)">♪</button>
     <button id="helpBtn" class="pill ico" type="button" aria-label="How to play" title="How to play">?</button>
   </div>
 
   <!-- Menu -->
   <section id="menu" class="screen">
-    <div class="card">
-      <div class="kicker"><span><b class="blip" aria-hidden="true"></b>Daily rare-answer dive</span><span>Rarer answers sink deeper</span></div>
-      <h1 class="title" id="dwTitle">Deepword</h1>
-      <p class="lede">Eight prompts, thousands of right answers. Name the one hardly anyone would think of: the obvious answers barely dent the surface, the deep cuts carry you toward the trench.</p>
-      <div class="field">
-        <label class="label" for="name">Your name</label>
-        <input class="text" id="name" maxlength="14" autocomplete="off" spellcheck="false" style="max-width:280px" placeholder="Diver">
+    <div class="page">
+      <div class="hero">
+        <div class="kicker"><span>Daily rare-answer dive</span></div>
+        <h1 class="title" id="dwTitle" aria-label="Deepword" data-noi18n><span aria-hidden="true" style="--i:0;--c:#ffffff">D</span><span aria-hidden="true" style="--i:1;--c:#f0fbff">e</span><span aria-hidden="true" style="--i:2;--c:#dcf6ff">e</span><span aria-hidden="true" style="--i:3;--c:#c0eeff">p</span><span aria-hidden="true" style="--i:4;--c:#a0e4fb">w</span><span aria-hidden="true" style="--i:5;--c:#80d8f5">o</span><span aria-hidden="true" style="--i:6;--c:#62caee">r</span><span aria-hidden="true" style="--i:7;--c:#46b8e4">d</span></h1>
+        <p class="tag">Eight prompts a day. Find the right answer that hardly anyone else would say.</p>
+        <div class="go">
+          <div class="who">
+            <label class="label" for="name">Your name</label>
+            <input class="text" id="name" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Diver">
+          </div>
+          <button id="daily" class="cta" type="button">Daily Dive</button>
+          <div class="row"><button id="practice" class="ghost" type="button">Practice</button>
+            <label class="sel"><span class="vh">Practice topic</span><select id="pTopic" aria-label="Practice topic"><option value="">Any topic</option></select></label></div>
+          <p class="msg" id="dailyMsg"></p>
+          <div class="stats3">
+            <div><b id="mStreak">0</b><small>Day streak</small></div>
+            <div class="gold"><b id="mBest">–</b><small>Best depth</small></div>
+            <div><b id="mDives">0</b><small>Dives</small></div>
+          </div>
+        </div>
       </div>
-      <div class="row"><button id="daily" class="cta" type="button">Daily Dive</button><button id="practice" class="ghost" type="button">Practice</button>
-        <label class="sel"><span class="vh">Practice topic</span><select id="pTopic" aria-label="Practice topic"><option value="">Any topic</option></select></label></div>
-      <p class="msg" id="dailyMsg"></p>
-      <details class="how" id="pastBox"><summary>Past dives</summary><p class="msg">Replay any of the last 30 Daily Dives. It's practice: no streak, and nothing is sent.</p><ul class="past" id="pastList"></ul></details>
-      <div class="stats3">
-        <div><b id="mStreak">0</b><small>Day streak</small></div>
-        <div class="gold"><b id="mBest">–</b><small>Best depth</small></div>
-        <div><b id="mDives">0</b><small>Dives</small></div>
+
+      <div class="group">
+        <details class="how" id="pastBox"><summary>Past dives</summary><p class="msg">Replay any of the last 30 Daily Dives. It's practice: no streak, and nothing is sent.</p><ul class="past" id="pastList"></ul></details>
       </div>
 
       <div class="group">
         <span class="label">Blowfish Brawl · 2–12 players</span>
         <div class="row">
           <button id="quick" class="cta coral" type="button">Quick match</button>
-          <span style="color:var(--ink-2);font:600 14px var(--f-u)">Join the busiest public room.</span>
+          <span class="say">Join the busiest public room.</span>
         </div>
         <div class="row">
           <div class="prefix"><span>dw-</span><input class="text" id="room" maxlength="17" autocomplete="off" spellcheck="false" aria-label="Room code"></div>
@@ -533,7 +541,7 @@ li.open>.rhead{background:#1a3460}
         <span class="label">Puffer Party · 2–12 players</span>
         <div class="row">
           <button id="pfGo" class="cta coral" type="button">Puffer Party</button>
-          <span style="color:var(--ink-2);font:600 14px var(--f-u)">Hot potato with Deepword's answers.</span>
+          <span class="say">Hot potato with Deepword's answers.</span>
         </div>
         <p class="msg">Take turns naming answers while the pufferfish swells. Run out of time and it pops on you. Online, or solo against bots.</p>
       </div>
@@ -545,7 +553,7 @@ li.open>.rhead{background:#1a3460}
             <li data-i18n-html data-noi18n><b>Daily Dive:</b> the same eight prompts for everyone today. Type any right answer: the fewer people would say it, the more points (10 to 100), and every point is 15 m of depth. You have 30 seconds of air per prompt.</li>
             <li data-i18n-html data-noi18n><b>How deep is an answer?</b> Every prompt has a list of what people actually say, most said first; the Daily's lists are checked by hand. The three most-said answers score 10, the next seven 30, the next twenty 50 and the rest of that list 70. A right answer that isn't on it scores 90. Many prompts also hide one Seafloor find, a hand-picked answer worth 100 that changes from dive to dive. An answer that only sounds rare, the one lots of people reach for, scores 30. Letter puzzles go by how common the word is. The rule is the same on every prompt, and what other divers said never changes your points.</li>
             <li data-i18n-html data-noi18n><b>Tiers:</b> Shallows (10 points), Reef (30), Drop-off (50), Deep water (70), Abyss (90) and Seafloor (100).</li>
-            <li>The box turns green when your answer counts. Capitals, accents, "the", plurals, spaces, hyphens and British or American spelling never matter. A small typo of a well-known answer counts by itself; other near misses get a "Did you mean" button to press. When the dive is over, open each prompt to see its best answers, or every answer.</li>
+            <li>Nothing tells you while you type whether an answer counts: press Dive to find out, and try again while you have air. Capitals, accents, "the", plurals, spaces, hyphens and British or American spelling never matter. A small typo of a well-known answer counts by itself; other near misses get a "Did you mean" button to press. When the dive is over, open each prompt to see its best answers, or every answer.</li>
             <li data-i18n-html data-noi18n><b>Zones:</b> Sunlit to 200 m, Twilight to 1,000 m, Midnight to 4,000 m, Abyss to 6,000 m, then the Trench, down to the sea floor at 10,935 m.</li>
             <li data-i18n-html data-noi18n><b>Blowfish Brawl:</b> same prompt for everyone in the room, 10 seconds that shrink to 6. An answer nobody else sent first keeps you safe; a blank, an invalid answer or a duplicate puffs you up. Three puffs and you pop. Last one swimming wins.</li>
             <li data-i18n-html data-noi18n><b>Keys:</b> Enter sends, Esc pauses in Practice, M mutes.</li>
@@ -566,43 +574,49 @@ li.open>.rhead{background:#1a3460}
 
   <!-- Dive (daily and practice) -->
   <section id="dive" class="screen" hidden>
-    <div class="hud"><div class="pill" id="dProg">1 / 8</div><div class="pill"><b id="dPts">0</b> pts</div></div>
+    <div class="hud">
+      <div class="hbox" id="depthPill"><small id="dpZ">Surface</small><b id="dpM">0 m</b></div>
+      <div class="hprog"><div class="sqs" id="dSqs" aria-hidden="true"></div><span id="dProg">1 / 8</span></div>
+      <div class="hbox r"><small>Points</small><b id="dPts">0</b></div>
+    </div>
     <div class="pwrap">
       <div class="pcard" id="pcard">
         <i class="cicon" id="pIc" aria-hidden="true"></i><span class="pcat" id="pcat">Geography</span><span id="pEn"></span>
         <h2 class="pq" id="pq" data-noi18n>Name a country in Africa</h2>
+      </div>
+      <div id="askBox">
+        <form id="ansForm" class="ansrow" autocomplete="off">
+          <div class="clock" id="airN" aria-hidden="true">30</div>
+          <input id="ans" class="ans" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Type your answer…" aria-label="Your answer">
+          <button id="submit" class="cta" type="submit">Dive</button>
+        </form>
         <div class="air"><i id="airBar"></i></div>
-        <div id="askBox">
-          <form id="ansForm" class="ansrow" autocomplete="off">
-            <input id="ans" class="ans" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Type your answer…" aria-label="Your answer">
-            <button id="submit" class="cta" type="submit">Dive</button>
-          </form>
-          <div class="hint" id="ansHint" data-noi18n></div>
-        </div>
-        <div class="reveal" id="reveal" hidden>
-          <i class="catch big" id="rCatch" aria-hidden="true" hidden></i>
-          <div class="rAns" id="rAns" data-noi18n></div>
-          <div class="rTier" id="rTier" hidden></div>
-          <div class="ladder" id="rLad" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="rPct" id="rPct"></div>
-          <div class="rPts" id="rPts"></div>
-          <div class="rRare" id="rRare"></div>
-          <button class="ghost" id="next" type="button">Next</button>
-        </div>
+        <div class="hint" id="ansHint" data-noi18n aria-live="polite"></div>
+      </div>
+      <div class="reveal" id="reveal" hidden>
+        <i class="catch big" id="rCatch" aria-hidden="true" hidden></i>
+        <div class="rTier" id="rTier" hidden></div>
+        <div class="rAns" id="rAns" data-noi18n></div>
+        <div class="rPts" id="rPts"></div>
+        <div class="rPct" id="rPct"></div>
+        <div class="rRare" id="rRare"></div>
+        <div class="ladder" id="rLad" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="cta" id="next" type="button">Next</button>
       </div>
     </div>
-    <div id="gauge" aria-hidden="true"><div class="gline"><i id="gFill"></i></div><div class="gz" id="gZ">Sunlit</div></div>
   </section>
 
   <!-- Dive results -->
   <section id="results" class="screen" hidden>
-    <div class="card">
+    <div class="page">
       <div class="kicker"><span id="rKick">Daily Dive</span><span id="rDate"></span></div>
-      <h2 class="big" id="rDepth">0 m</h2>
+      <div class="rtop"><h2 class="big" id="rDepth">0 m</h2><span id="rTot"></span></div>
       <span class="zoneTag" id="rZone">Sunlit zone</span>
       <p class="mark" id="rMark"></p>
       <p class="mark rank" id="rRank" hidden></p>
+      <h3 class="sec">Dive log</h3>
       <div class="dlog" id="rSq" role="img" aria-label="Your dive, prompt by prompt"></div>
+      <h3 class="sec">Your answers</h3>
       <p class="msg rhelp" id="rHelp">Open a prompt to see its best answers.</p>
       <ol class="dlist" id="rList"></ol>
       <div class="stats3">
@@ -690,8 +704,8 @@ li.open>.rhead{background:#1a3460}
   <section id="help" class="screen" hidden>
     <div class="card">
       <div class="kicker"><span><b>?</b> How to play</span></div>
-      <ul style="margin:12px 0 0;padding-left:18px;font:600 15px/1.5 var(--f-u);color:var(--ink-2)">
-        <li data-i18n-html data-noi18n><b style="color:var(--ink)">Dive:</b> read the prompt, type an answer, press Enter or Dive. Right answers turn the box green. The fewer people would say your answer, the more it scores (10 to 100 points), and each point is 15 m deeper. Other divers' answers never change your score.</li>
+      <ul style="margin:12px 0 0;padding-left:18px;font:20px/1.3 var(--f-u);color:var(--ink-2)">
+        <li data-i18n-html data-noi18n><b style="color:var(--ink)">Dive:</b> read the prompt, type an answer, press Enter or Dive. That is when you find out if it counts; if it doesn't, try another while you have air. The fewer people would say your answer, the more it scores (10 to 100 points), and each point is 15 m deeper. Other divers' answers never change your score.</li>
         <li data-i18n-html data-noi18n><b style="color:var(--ink)">Tiers:</b> Shallows (10 points), Reef (30), Drop-off (50), Deep water (70), Abyss (90) and Seafloor (100). The more people would say an answer, the shallower it sits.</li>
         <li data-i18n-html data-noi18n><b style="color:var(--ink)">Air:</b> 30 seconds per prompt. Out of air means no points for that prompt.</li>
         <li data-i18n-html data-noi18n><b style="color:var(--ink)">Brawl:</b> one prompt for the whole room, 10 seconds down to 6. Duplicates go to whoever sent first; blank, invalid or duplicate puffs you. Three puffs and you pop.</li>
@@ -715,6 +729,7 @@ li.open>.rhead{background:#1a3460}
   </section>
   <div id="toast" aria-live="polite"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="scan" aria-hidden="true"></div>
 </div>
 
 <script src="prompts.js"></script>
@@ -1445,26 +1460,28 @@ function setMuted(m){muted=m;store.set('mute',m);$('mute').classList.toggle('off
 //  what grows on them come from a second generator on the same seed, so they never move the creatures.
 //  All art is drawn in code. Anything with shading is drawn once onto a small off-screen canvas (Art) and
 //  stamped each frame; only the moving parts (tails, fins, tentacles) are drawn live. No shadowBlur.
-//  It is pixel art: the sea is drawn small, one sea pixel for about 3 CSS px, and the page shows it with hard
-//  pixels (image-rendering: pixelated). Sprites get hard edges and a dark outline when they are made; the water and
-//  the light shafts are banded and dithered like old console art. Everything is still placed in CSS px: DPR is
-//  sea pixels per CSS px (a third, say), so the drawing code below doesn't need to know.
+//  It is pixel art, with fine pixels: the sea is drawn a little smaller than the screen, one sea pixel for about
+//  1.3 CSS px, and the page shows it with hard pixels (image-rendering: pixelated). Everything is still placed in
+//  CSS px: DPR is sea pixels per CSS px, so the drawing code below doesn't need to know.
+//  The water is dark and smooth. Creatures and plants are silhouettes: they are drawn on a layer of their own
+//  (lay), tinted toward the dark water in one go, then laid over the sea; only what glows (glow()) is lit.
 // =====================================================================
 const cv=$('sea'),ctx=cv.getContext('2d',{alpha:false})||cv.getContext('2d'),fxc=$('fx'),fx=fxc.getContext('2d');
-let W=1,H=1,DPR=1/3,PXS=0,CW=1,CH=1; // the screen in CSS px; sea pixels per CSS px; CSS px per sea pixel; the canvas in sea pixels
+const lay=document.createElement('canvas'),lx=lay.getContext('2d'),GQ=[]; // the silhouettes' layer, and the glows waiting to go over it
+let W=1,H=1,DPR=.75,PXS=0,CW=1,CH=1; // the screen in CSS px; sea pixels per CSS px; CSS px per sea pixel; the canvas in sea pixels
 // Reduced motion (the device's setting): the water's shimmer and drift slow right down, and no confetti or wake.
 let REDUCED=false;try{const mq=matchMedia('(prefers-reduced-motion: reduce)');REDUCED=mq.matches;if(mq.addEventListener)mq.addEventListener('change',e=>{REDUCED=e.matches})}catch(e){}
 function resize(){
   const r=$('app').getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);
-  // About 3 CSS px a sea pixel (4 on a big screen, 2 on a very short one), made a whole number of the screen's
-  // own pixels so every sea pixel shows at the same size.
-  const dpr=window.devicePixelRatio||1,px=Math.max(2,Math.round((H>=1000?4:H>=450?3:2)*dpr))/dpr;
+  // About 1.3 CSS px a sea pixel (2 on a big screen), made a whole number of the screen's own pixels so every sea
+  // pixel shows at the same size.
+  const dpr=window.devicePixelRatio||1,px=Math.max(1,Math.round((W>=900?2:1.34)*dpr))/dpr;
   if(px!==PXS){PXS=px;DPR=1/px;Art.reset()}
   CW=Math.ceil(W/px);CH=Math.ceil(H/px);
-  cv.width=fxc.width=CW;cv.height=fxc.height=CH;
+  cv.width=fxc.width=lay.width=CW;cv.height=fxc.height=lay.height=CH;
   cv.style.width=fxc.style.width=CW*px+'px';cv.style.height=fxc.style.height=CH*px+'px';
   ctx.imageSmoothingEnabled=fx.imageSmoothingEnabled=false;
-  Px.resize();Sea.place(true);
+  Px.resize();Ruler.key='';Sea.place(true);
 }
 addEventListener('resize',resize);
 // Depth to screen: each zone gets a few screens of water, so the dive always feels like travel.
@@ -1476,14 +1493,16 @@ function yOf(d){ // in screen heights
 function depthOfU(s){ // inverse of yOf: screens down -> metres
   if(s<=0)return s/2.5*200;let acc=0;for(let i=0;i<5;i++){if(s<=acc+ZS[i])return ZB[i]+(s-acc)/ZS[i]*(ZB[i+1]-ZB[i]);acc+=ZS[i]}return FLOOR;
 }
-// The colour script. Each zone has its own hue, not just a darker blue: turquoise in the sun, ocean blue,
-// indigo at midnight, violet-black in the abyss and a warm black in the trench, where the vents are the light.
-const KEYS=[[0,0x38c6e8],[200,0x1680c2],[1000,0x16378a],[2500,0x101f60],[4000,0x150f44],[6000,0x0e0828],[FLOOR,0x0d0610]];
+// The colour script: a clear blue just under the surface that is nearly gone by the twilight, then darker and
+// darker, with a little violet in the abyss and a little warmth in the trench.
+const KEYS=[[0,0x1a5580],[60,0x164a72],[200,0x0f3455],[600,0x0a203b],[1000,0x091a33],[2500,0x07132a],[4000,0x090f28],[6000,0x080a1c],[FLOOR,0x0a0813]];
 function colAt(d){
-  if(d<=0)return[0x38,0xc6,0xe8];
+  if(d<=0)return[0x1a,0x55,0x80];
   for(let i=0;i<KEYS.length-1;i++){const [a,ca]=KEYS[i],[b,cb]=KEYS[i+1];if(d<=b){const t=(d-a)/(b-a);return[lerp(ca>>16&255,cb>>16&255,t),lerp(ca>>8&255,cb>>8&255,t),lerp(ca&255,cb&255,t)]}}
-  return[13,6,16];
+  return[10,8,19];
 }
+// what a silhouette at this depth is tinted with: well below the water's own colour, and in the dark a touch above it
+function inkAt(d){const c=colAt(d);return mix(mix(c,[2,6,15],.78),mix(c,[96,122,176],.13),clamp((d-900)/1800,0,1))}
 const rgb=c=>'rgb('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+')';
 // ---- small drawing helpers (colours are '#rrggbb' or [r,g,b]) ----
 const asC=c=>typeof c==='string'?[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]:c;
@@ -1498,18 +1517,16 @@ function eye(g,x,y,r){g.fillStyle='#fff';disc(g,x,y,r);g.fillStyle='#0e1730';dis
 function halo(g,x,y,r,c,a){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,rgba(c,a));gr.addColorStop(.4,rgba(c,a*.4));gr.addColorStop(1,rgba(c,0));g.fillStyle=gr;disc(g,x,y,r)} // baking only
 // Art: sprites drawn once. get() makes one w by h units with (0,0) in the middle, one sprite pixel per sea pixel
 // (res scales that for big soft glows), then makes it pixel art (crisp below): mode 'o' hard edges and a dark
-// outline (the default), 'c' hard edges only, 'g' see-through things (glows, jellies, smoke): the see-through
-// parts keep three steps of light, like a glow drawn by hand.
+// outline (the default), 'c' hard edges only, 'g' see-through things (jellies, smoke, beams): these stay soft.
 const BMP=typeof createImageBitmap==='function';
-const Art={k:1/3,map:new Map(),
+const Art={k:.75,map:new Map(),
   reset(){this.k=DPR;this.map.clear()},
   get(key,w,h,draw,res,mode){let s=this.map.get(key);if(s)return s;const k=this.k*(res||1),cw=Math.ceil(w*k)+2,ch=Math.ceil(h*k)+2,c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d');g.setTransform(k,0,0,k,cw/2,ch/2);g.lineCap=g.lineJoin='round';draw(g);crisp(c,mode||'o');s={c,w:cw/k,h:ch/k};this.map.set(key,s);if(BMP)createImageBitmap(c).then(b=>{s.c=b}).catch(()=>{});return s}};
 const OUTLINE=[5,10,28,235]; // the outline round solid sprites: a deep navy, never pure black
 function crisp(c,mode){
   const w=c.width,h=c.height,g=c.getContext('2d');let im;try{im=g.getImageData(0,0,w,h)}catch(e){return}
   const d=im.data;
-  if(mode==='g'){for(let i=3;i<d.length;i+=4){const a=d[i];d[i]=a<40?0:a<120?96:a<205?176:255}}
-  else{
+  if(mode!=='g'){
     for(let i=3;i<d.length;i+=4)d[i]=d[i]<90?0:255;
     if(mode==='o'){const o=[];for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4+3;if(d[i])continue;if((x>0&&d[i-4])||(x<w-1&&d[i+4])||(y>0&&d[i-w*4])||(y<h-1&&d[i+w*4]))o.push(i-3)}
       for(const i of o){d[i]=OUTLINE[0];d[i+1]=OUTLINE[1];d[i+2]=OUTLINE[2];d[i+3]=OUTLINE[3]}}
@@ -1522,55 +1539,52 @@ function putR(g,s,x,y,r){g.drawImage(s.c,x-r,y-r,r*2,r*2)}
 // scale (sx<0 mirrors) and a turn; home() puts it back
 function at(g,x,y,sx,sy,r){const X=Math.round(DPR*x),Y=Math.round(DPR*y);if(r){const c=Math.cos(r),s=Math.sin(r);g.setTransform(DPR*c*sx,DPR*s*sx,-DPR*s*sy,DPR*c*sy,X,Y)}else g.setTransform(DPR*sx,0,0,DPR*sy,X,Y)}
 function home(g){g.setTransform(DPR,0,0,DPR,0,0)}
-// pixel space: one unit per sea pixel, for the dithered layers
+// pixel space: one unit per sea pixel
 function raw(g){g.setTransform(1,0,0,1,0,0)}
-// A glow r units round at x,y in the pen's current place: a disc of dithered dots, thick in the middle and thinning
-// out, made once per colour and size in sea pixels and stamped pixel for pixel.
+// A soft glow r units round at x,y in the pen's current place, made once per colour and size in sea pixels. One
+// drawn on the silhouettes' layer waits in GQ, so the tint never dims it.
 function glow(g,c,x,y,r,a){
   let m;try{m=g.getTransform()}catch(e){return}
-  const X=m.a*x+m.c*y+m.e,Y=m.b*x+m.d*y+m.f,R=Math.max(1,Math.round(r*Math.hypot(m.a,m.b))),key='gl'+c+R+'|'+(a||.85);
-  let s=Art.map.get(key);
-  if(!s){const n=2*R+3,cv2=document.createElement('canvas');cv2.width=cv2.height=n;const q=cv2.getContext('2d'),im=q.createImageData(n,n),d=im.data,col=asC(c),core=liteA(col,.55),A=a||.85;
-    for(let j=0;j<n;j++)for(let i=0;i<n;i++){const dd=Math.hypot(i-R-1,j-R-1)/(R+.5);if(dd>=1)continue;const v=A*Math.pow(1-dd,1.5);if(v*16<=BAYER[(j&3)*4+(i&3)]+.5)continue;const o=(j*n+i)*4,cc=v>.55?core:col;d[o]=cc[0];d[o+1]=cc[1];d[o+2]=cc[2];d[o+3]=255}
+  const X=m.a*x+m.c*y+m.e,Y=m.b*x+m.d*y+m.f,R=Math.max(1,Math.round(r*Math.hypot(m.a,m.b)));
+  if(g===lx)GQ.push([c,X,Y,R,a||.7]);else stampGlow(g,c,X,Y,R,a||.7);
+}
+function stampGlow(g,c,X,Y,R,a){
+  const key='gl'+c+R+'|'+a;let s=Art.map.get(key);
+  if(!s){const n=2*R+3,cv2=document.createElement('canvas');cv2.width=cv2.height=n;const q=cv2.getContext('2d'),im=q.createImageData(n,n),d=im.data,col=asC(c),core=liteA(col,.6);
+    for(let j=0;j<n;j++)for(let i=0;i<n;i++){const v=1-Math.hypot(i-R-1,j-R-1)/(R+.5);if(v<=0)continue;const o=(j*n+i)*4,cc=mix(col,core,clamp((v-.6)*2.5,0,1));d[o]=cc[0];d[o+1]=cc[1];d[o+2]=cc[2];d[o+3]=255*a*v*v}
     q.putImageData(im,0,0);s={c:cv2,R};Art.map.set(key,s)}
-  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(s.c,Math.round(X)-R-1,Math.round(Y)-R-1);g.restore();
+  g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='lighter';g.drawImage(s.c,Math.round(X)-R-1,Math.round(Y)-R-1);g.restore();
 }
 const bubSpr=()=>Art.get('bub',16,16,g=>{g.fillStyle='rgba(255,255,255,.2)';disc(g,0,0,6.5);g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2.6;g.beginPath();g.arc(0,0,6,0,TAU);g.stroke();g.fillStyle='#fff';disc(g,-2.4,-2.6,1.8)},1,'g');
 const smokeSpr=()=>Art.get('smoke',64,64,g=>halo(g,0,0,32,'#3a3340',.8),.5,'g');
-const cloudSpr=()=>Art.get('cloud',240,90,g=>{g.fillStyle='#d6ecfb';g.beginPath();g.ellipse(0,18,100,17,0,0,TAU);g.fill();g.fillStyle='#fff';
-  [[-58,8,34],[-16,-8,44],[36,0,38],[78,14,24],[-90,18,20]].forEach(q=>disc(g,q[0],q[1],q[2]));g.fillStyle='#bedef6';g.beginPath();g.ellipse(4,30,96,11,0,0,TAU);g.fill()},1,'c');
-// ---- the dithered layers, drawn in pixel space (raw) ----
-const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]; // a 4 by 4 ordered dither: each pixel's threshold, 0 to 15
-const QS=11; // the colour step of the water's bands
-// a channel rounded to its band: flat most of the way, dithered with the next band only near where they meet
-function band(v,th){const l=v/QS,b=Math.floor(l),f=clamp((l-b-.5)/.4+.5,0,1);return Math.min(255,(b+(f>th?1:0))*QS)}
-const SKY=[[0,[61,157,242]],[.55,[143,208,255]],[.9,[223,244,255]],[1,[255,243,210]]];
+const cloudSpr=()=>Art.get('cloud',240,90,g=>{g.fillStyle='#53799a';g.beginPath();g.ellipse(0,18,100,17,0,0,TAU);g.fill();g.fillStyle='#6b90ae';
+  [[-58,8,34],[-16,-8,44],[36,0,38],[78,14,24],[-90,18,20]].forEach(q=>disc(g,q[0],q[1],q[2]));g.fillStyle='#4a6f90';g.beginPath();g.ellipse(4,30,96,11,0,0,TAU);g.fill()},1,'c');
+// ---- the water and the sky, drawn in pixel space (raw) ----
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]; // a 4 by 4 ordered dither: only ever moves a channel by one, so dark blues don't show steps
+// a dusk sky: dim enough that white type reads on it, paler toward the horizon
+const SKY=[[0,[20,44,74]],[.6,[40,80,116]],[.88,[84,126,156]],[1,[146,168,178]]];
 function skyAt(f){for(let i=0;i<SKY.length-1;i++){const [a,ca]=SKY[i],[b,cb]=SKY[i+1];if(f<=b)return mix(ca,cb,(f-a)/(b-a))}return SKY[SKY.length-1][1]}
 const Px={
-  strip:null,sg:null,img:null,dots:[],vig:null,pat:null,ka:0,kb:0,
+  strip:null,sg:null,img:null,vig:null,pat:null,ka:0,kb:0,
   resize(){
-    // the dark round the edges, made once per size: dithered dots that thicken toward the corners
+    // the dark round the edges, made once per size
     const c=document.createElement('canvas');c.width=CW;c.height=CH;const g=c.getContext('2d'),im=g.createImageData(CW,CH),d=im.data;
-    for(let y=0;y<CH;y++){const dy=(y/CH-.5)*2;for(let x=0;x<CW;x++){const dx=(x/CW-.5)*2,v=clamp((Math.sqrt(dx*dx*.6+dy*dy*.9)-.5)/.75,0,1);
-      if(BAYER[(y&3)*4+(x&3)]+.5<v*v*16){const i=(y*CW+x)*4;d[i]=1;d[i+1]=3;d[i+2]=10;d[i+3]=255}}}
-    g.putImageData(im,0,0);this.vig=c;this.dots.length=0;this.pat=null;
+    for(let y=0;y<CH;y++){const dy=(y/CH-.5)*2;for(let x=0;x<CW;x++){const dx=(x/CW-.5)*2,v=clamp((Math.sqrt(dx*dx*.55+dy*dy*.8)-.42)/.8,0,1),i=(y*CW+x)*4;d[i]=1;d[i+1]=3;d[i+2]=10;d[i+3]=v*v*225+(BAYER[(y&3)*4+(x&3)]-7.5)/12*(v>0?1:0)}}
+    g.putImageData(im,0,0);this.vig=c;this.pat=null;
   },
-  // a 4 by 4 pattern of white dots, n of the 16 lit
-  dot(n){let p=this.dots[n];if(p)return p;const c=document.createElement('canvas');c.width=c.height=4;const g=c.getContext('2d');g.fillStyle='#fff';for(let i=0;i<16;i++)if(BAYER[i]<n)g.fillRect(i&3,i>>2,1,1);p=this.dots[n]=ctx.createPattern(c,'repeat');return p},
-  // The sky and the water for this frame: one colour per row of sea pixels (the zone's colour at that depth, paler
-  // just under the surface), rounded to bands with a dither between them. Made on a 4-pixel-wide strip and tiled.
+  // The sky and the water for this frame: one colour per row of sea pixels, made on a 4-pixel-wide strip and tiled.
   // Made again only when the view has moved by half a CSS pixel, so a diver at rest costs nothing here.
   column(camY,surfY){
     const ka=Math.round(camY*2),kb=Math.round(surfY*2);
     if(!this.strip||this.strip.height!==CH){this.strip=document.createElement('canvas');this.strip.width=4;this.strip.height=CH;this.sg=this.strip.getContext('2d');this.img=this.sg.createImageData(4,CH);this.pat=null}
     else if(this.pat&&ka===this.ka&&kb===this.kb)return this.pat;
     this.ka=ka;this.kb=kb;
-    const d=this.img.data,sh=Math.max(90,H*.2);
+    const d=this.img.data,sh=Math.max(60,H*.1);
     for(let y=0;y<CH;y++){
       const yy=(y+.5)*PXS;let c;
       if(yy<surfY)c=skyAt(clamp(1-(surfY-yy)/H,0,1));
-      else{c=colAt(depthOfU((camY+yy)/H));const u=yy-surfY;if(u<sh)c=mix(c,[210,250,255],.42*(1-u/sh))}
-      for(let x=0;x<4;x++){const th=(BAYER[(y&3)*4+x]+.5)/16,o=(y*4+x)*4;d[o]=band(c[0],th);d[o+1]=band(c[1],th);d[o+2]=band(c[2],th);d[o+3]=255}
+      else{c=colAt(depthOfU((camY+yy)/H));const u=yy-surfY;if(u<sh)c=mix(c,[120,190,215],.16*(1-u/sh))}
+      for(let x=0;x<4;x++){const th=(BAYER[(y&3)*4+x]+.5)/16,o=(y*4+x)*4;d[o]=Math.floor(c[0]+th);d[o+1]=Math.floor(c[1]+th);d[o+2]=Math.floor(c[2]+th);d[o+3]=255}
     }
     this.sg.putImageData(this.img,0,0);
     return this.pat=ctx.createPattern(this.strip,'repeat');
@@ -1578,12 +1592,11 @@ const Px={
 };
 // a four-cornered strip in pixel space: top edge from (xa,ya), bottom edge from (xb,yb), w wide
 function quad(g,xa,ya,xb,yb,w){g.beginPath();g.moveTo(xa,ya);g.lineTo(xa+w,ya);g.lineTo(xb+w,yb);g.lineTo(xb,yb);g.closePath();g.fill()}
-const ROCK=[4,6,20],ROCK2=[84,62,96];
-// Rock is darker than the water where there is light to see it against, and a little paler than the water in the dark.
-function rockAt(d,far){const c=colAt(d),dk=clamp((d-2600)/2400,0,1),f=far?.5:1;return rgb(mix(mix(c,ROCK,lerp(.34,.66,clamp(d/1500,0,1))*f),mix(c,ROCK2,.36*f),dk))}
+// Rock is always darker than the water in front of it; the far wall is halfway there.
+function rockAt(d,far){return rgb(mix(colAt(d),[2,5,12],far?.3:.68))}
 const Sea={
   d:0,target:0,seed:1,cre:[],snow:[],bub:[],decor:[],motes:[],wp:[],fl:[],t:0,boat:true,zoneSeen:'',menu:true,
-  ax:0,ay:0,tx:0,ty:0,off:0,pt:0,tilt:0,kick:0,camY0:0,bubT:0,ww:60,
+  ax:0,ay:0,tx:0,ty:0,top:0,tt:0,off:0,pt:0,tilt:0,kick:0,camY0:0,bubT:0,ww:60,
   build(seed){
     this.seed=seed;const rng=mulberry32(seed);this.cre.length=0;
     const T={sun:['fish','fish','school','school','turtle','jelly','ray','shark','fish'],twi:['fish','school','jelly','squid','shark','lantern','whale','jelly','fish'],mid:['angler','lantern','jelly','squid','eel','lantern','angler','jelly'],aby:['angler','blob','dumbo','jelly','eel','blob','dumbo'],tre:['amph','snail','cuke','vent','amph','cuke','snail']};
@@ -1605,22 +1618,34 @@ const Sea={
     for(let i=0;i<34;i++)this.motes.push({x:sr(),y:sr(),r:sr(),ph:sr()*TAU});
     // and more marine snow, from the scenery's generator so the creatures' numbers stay as they were
     for(let i=0;i<60;i++)this.snow.push({x:sr(),y:sr(),r:.6+sr()*1.6,v:.01+sr()*.03});
+    // tall kelp up both sides, rooted in the near wall, from the surface down to where the light is gone. It has a
+    // generator of its own too, so it moves nothing that was here before it.
+    const kr=mulberry32((seed^0x3e1b0a7)>>>0);this.weeds=[];
+    for(let side=0;side<2;side++)for(let u=.62+kr()*.25;u<9.5;u+=.34+kr()*(u<3?.35:.9))this.weeds.push({u,side,v:Math.floor(kr()*3),s:.7+kr()*.6,lean:.02+kr()*.12,inn:kr(),ph:kr()*TAU});
     this.wake=[];for(let i=0;i<48;i++)this.wake.push({a:0,x:0,y:0,vx:0,vy:0,c:0});this.wakeT=0;
   },
-  // Where the diver swims (and the boat floats): beside the card on a wide screen, under it on a narrow one.
+  // Where the diver swims (and the boat floats): in the open water under the answer box, and off to the side while an
+  // answer or the results are on the screen.
   place(snap){
     let x=W*.5,y=H*.42;
-    if(this.menu)x=W>=900?(W*.5-270)*.5:W*.3;
-    else{const el=G.scene==='results'?$('results').firstElementChild:$('pcard'),r=el.getBoundingClientRect();
-      if(r.width&&r.left>=150)x=r.left*.5;
-      else if(r.width&&H-r.bottom>=84)y=r.bottom+(H-r.bottom)*.5}
-    this.tx=x;this.ty=y;this.ww=clamp(W*.085,26,118);
-    if(snap){this.ax=x;this.ay=y}
+    if(this.menu)x=W>=900?(W*.5-300)*.5:W*.3;
+    else if(G.scene==='results'){const r=$('results').firstElementChild.getBoundingClientRect();x=r.left>=150?r.left*.5:W*.86;y=r.left>=150?H*.42:H*.24}
+    else if((G.scene==='dive'||G.scene==='pause')&&!$('reveal').hidden){ // beside the catch, clear of the words
+      const r=$('dive').querySelector('.pwrap').getBoundingClientRect(),c=$('rCatch').getBoundingClientRect();
+      x=r.left>=150?r.left*.6:W*.17;y=c.height?c.top+c.height*.5:H*.3}
+    else{const el=G.scene==='brawl'?$('bcard'):$('askBox'),r=el.getBoundingClientRect();
+      if(r.width&&H-r.bottom>=84)y=r.bottom+(H-r.bottom)*.45;
+      else if(r.width&&r.left>=150)x=r.left*.5}
+    // tt: where the diver's depth sits on the screen (so also the surface, before the first answer): at the top edge of
+    // the question panel in a dive, so the water fills the screen under it
+    let tt=H*.42;if(!this.menu){tt=H*.3;if(G.scene==='dive'||G.scene==='pause'){const r=$('dive').querySelector('.pwrap').getBoundingClientRect();tt=(r.height?r.top:H*.14)+6}}
+    this.tx=x;this.ty=y;this.tt=tt;this.ww=clamp(W*.11,34,130);
+    if(snap){this.ax=x;this.ay=y;this.top=tt}
   },
   // How far the rock wall reaches in from one side (0 left, 1 right) at a height u (in screens), in px.
   // Nothing near the surface; the two sides close in through the trench. far: the dimmer wall behind.
   wall(side,u,far){
-    const grow=clamp((u-.3)/1.3,0,1);if(grow<=0)return 0;
+    const grow=clamp((u-.1)/1.5,0,1);if(grow<=0)return 0;
     const P=this.wp[side+(far?2:0)],n=Math.sin(u*2.1+P[0])*.5+Math.sin(u*5.3+P[1])*.28+Math.sin(u*12.7+P[2])*.13+Math.abs(Math.sin(u*.9+P[3]))*.4;
     return grow*this.ww*(far?1.7:1)*(.55+.45*n+clamp((u-14.5)/3.5,0,1)*(far?1.3:.9));
   },
@@ -1631,56 +1656,65 @@ const Sea={
     for(let side=0;side<2;side++){
       g.beginPath();g.moveTo(side?W+3:-3,-step);
       for(let y=-step;y<=H+step;y+=step){const w=this.wall(side,(base+(y-ay)/p)/H,far);g.lineTo(side?W-w:w,y)}
-      g.lineTo(side?W+3:-3,H+step);g.closePath();g.fill();if(!far)g.stroke();
+      g.lineTo(side?W+3:-3,H+step);g.closePath();g.fill();
     }
   },
   frame(dt){
     this.t+=dt;const t=this.t,g=ctx;
     const k=1-Math.exp(-dt*1.6);this.d+=(this.target-this.d)*k;if(Math.abs(this.target-this.d)<.05)this.d=this.target;
     this.pt-=dt;if(this.pt<=0){this.pt=.4;this.place()}
-    const e=1-Math.exp(-dt*5);this.ax+=(this.tx-this.ax)*e;this.ay+=(this.ty-this.ay)*e;this.off+=((this.menu?0:66)-this.off)*e;
+    const e=1-Math.exp(-dt*5);this.ax+=(this.tx-this.ax)*e;this.ay+=(this.ty-this.ay)*e;this.top+=(this.tt-this.top)*e;this.off=this.ay-this.top;
     this.tilt+=(clamp((this.target-this.d)/500,0,1)-this.tilt)*(1-Math.exp(-dt*4));this.kick+=dt*(3.2+this.tilt*9);
-    const d=this.d,camY=yOf(d)*H-this.ay+this.off,vy=clamp((camY-this.camY0)/Math.max(dt,.001),-3000,3000);this.camY0=camY;
+    const d=this.d,camY=yOf(d)*H-this.top,vy=clamp((camY-this.camY0)/Math.max(dt,.001),-3000,3000);this.camY0=camY;
     const surfY=-camY,calm=REDUCED?.35:1;
     g.globalAlpha=1;g.globalCompositeOperation='source-over';
     // the sky and the water column, banded and dithered: the zone colours at every height on the screen
     raw(g);g.fillStyle=Px.column(camY,surfY);g.fillRect(0,0,CW,CH);home(g);
     // sun, clouds, the boat and the surface
     if(surfY>-30){
-      glow(g,'#fff0a0',W*.8,surfY-H*.28,H*.2,.55);g.fillStyle='#ffe37a';disc(g,W*.8,surfY-H*.28,H*.05);g.fillStyle='#fff3b8';disc(g,W*.8-H*.008,surfY-H*.288,H*.036);
-      const cl=cloudSpr();for(let i=0;i<3;i++){const sc=(.7+i*.22)*Math.min(1,W/800+.3),cx=(W*(.12+i*.33)+t*(5+i*4))%(W+300)-150;at(g,cx,surfY-H*(.15+i*.085),sc,sc,0);put(g,cl,0,0)}home(g);
-      g.fillStyle='#8fe2f6';g.beginPath();g.moveTo(0,surfY+14);for(let x=0;x<=W+14;x+=14)g.lineTo(x,surfY-5+Math.sin(x*.017-t*1.2)*5);g.lineTo(W,surfY+14);g.closePath();g.fill();
-      if(this.boat)drawBoat(g,this.ax,surfY+Math.sin(t*1.5)*3,clamp(W/820,.95,1.5),t);
-      home(g);g.fillStyle=rgb(mix(colAt(0),[210,250,255],.42));g.beginPath();g.moveTo(0,surfY+18);for(let x=0;x<=W+12;x+=12)g.lineTo(x,surfY+Math.sin(x*.02+t*1.8)*5+Math.sin(x*.047-t*1.1)*3);g.lineTo(W,surfY+18);g.closePath();g.fill();
-      // the bright skin of the surface, a pixel thick, with a dotted glint under it
-      raw(g);g.fillStyle='#ffffff';g.beginPath();for(let x=0;x<CW;x++){const X=x*PXS,y=Math.round((surfY+Math.sin(X*.02+t*1.8)*5+Math.sin(X*.047-t*1.1)*3)*DPR);g.rect(x,y,1,1);if((x+Math.floor(t*6))%5===0)g.rect(x,y+2,1,1)}g.fill();home(g);
+      g.save();g.beginPath();g.rect(0,0,W,Math.max(0,surfY+2));g.clip(); // the low sun, only above the water
+      glow(g,'#ffb877',W*.86,surfY-H*.012,Math.round(H*.12),.42);g.fillStyle='#eebb86';disc(g,W*.86,surfY-H*.012,H*.026);g.restore();
+      const cl=cloudSpr();for(let i=0;i<3;i++){const sc=(.7+i*.22)*Math.min(1,W/800+.3),cx=(W*(.12+i*.33)+t*(5+i*4))%(W+300)-150;at(g,cx,surfY-H*(.1+i*.085),sc*.72,sc*.72,0);g.globalAlpha=.6;put(g,cl,0,0)}g.globalAlpha=1;home(g);
+      g.fillStyle='#4a7f9f';g.beginPath();g.moveTo(0,surfY+14);for(let x=0;x<=W+14;x+=14)g.lineTo(x,surfY-5+Math.sin(x*.017-t*1.2)*5);g.lineTo(W,surfY+14);g.closePath();g.fill();
+      if(this.boat)drawBoat(g,this.ax,surfY+Math.sin(t*1.5)*3,clamp(W/1000,.62,1.05),t);
+      home(g);g.fillStyle=rgb(mix(colAt(0),[120,190,215],.16));g.beginPath();g.moveTo(0,surfY+18);for(let x=0;x<=W+12;x+=12)g.lineTo(x,surfY+Math.sin(x*.02+t*1.8)*5+Math.sin(x*.047-t*1.1)*3);g.lineTo(W,surfY+18);g.closePath();g.fill();
+      // the lit skin of the surface, a pixel thick, with a dotted glint under it
+      raw(g);g.fillStyle='#8fc3da';g.beginPath();for(let x=0;x<CW;x++){const X=x*PXS,y=Math.round((surfY+Math.sin(X*.02+t*1.8)*5+Math.sin(X*.047-t*1.1)*3)*DPR);g.rect(x,y,1,1);if((x+Math.floor(t*6))%9===0)g.rect(x,y+3,2,1)}g.fill();home(g);
     }
-    // light shafts from the surface, dithered: thick near the top and thinning out as they fall; they fade through
-    // the twilight and are gone below 600 m
-    const sunA=clamp(1-d/600,0,1)*(d<200?1:.7);
-    if(sunA>0&&surfY<H){const top=Math.max(0,Math.round((surfY+3)*DPR)),len=CH*1.12-top;raw(g);g.globalCompositeOperation='lighter';
-      for(let i=0;i<5;i++){const bw=Math.max(50,W*(.07+((i*37)%5)*.016))*DPR,x=(W*(-.02+i*.21)+Math.sin(t*.25*calm+i*1.7)*W*.03)*DPR,sk=.34*len;g.globalAlpha=sunA*(.3+.1*Math.sin(t*.6*calm+i*2.3));
-        for(let q=0;q<3;q++){const y0=top+len*q/3,y1=top+len*(q+1)/3+1;
-          g.fillStyle=Px.dot([4,2,1][q]);quad(g,x+sk*q/3,y0,x+sk*(q+1)/3,y1,bw);
-          g.fillStyle=Px.dot([7,4,2][q]);quad(g,x+bw*.28+sk*q/3,y0,x+bw*.28+sk*(q+1)/3,y1,bw*.44)}}
+    // light shafts from the surface: faint, thinning out as they fall; gone below 400 m
+    const sunA=clamp(1-d/400,0,1);
+    if(sunA>0&&surfY<H){const top=Math.max(0,Math.round((surfY+3)*DPR)),len=CH*.95,gr=g.createLinearGradient(0,top,0,top+len);
+      gr.addColorStop(0,'rgba(120,190,225,.085)');gr.addColorStop(.35,'rgba(120,190,225,.06)');gr.addColorStop(1,'rgba(120,190,225,0)');raw(g);g.globalCompositeOperation='lighter';g.fillStyle=gr;
+      for(let i=0;i<5;i++){const bw=Math.max(34,W*(.05+((i*37)%5)*.012))*DPR,x=(W*(.04+i*.2)+Math.sin(t*.25*calm+i*1.7)*W*.02)*DPR,sk=(i-1.6)*.13*len;g.globalAlpha=sunA*(.6+.25*Math.sin(t*.6*calm+i*2.3));
+        quad(g,x,top,x+sk,top+len,bw);quad(g,x+bw*.3,top,x+bw*.3+sk,top+len,bw*.4)}
       g.globalAlpha=1;g.globalCompositeOperation='source-over';home(g)}
     // shimmer under the surface: broken lines of light that ripple (the sun through the waves)
-    if(surfY>-60&&surfY<H){raw(g);g.globalCompositeOperation='lighter';g.fillStyle='#ffffff';
-      for(let i=0;i<7;i++){const base=(surfY+16+i*(10+i*7))*DPR;if(base>CH)break;g.globalAlpha=.36*(1-i/7);g.beginPath();
+    if(surfY>-60&&surfY<H){raw(g);g.globalCompositeOperation='lighter';g.fillStyle='#9fd6ea';
+      for(let i=0;i<7;i++){const base=(surfY+16+i*(10+i*7))*DPR;if(base>CH)break;g.globalAlpha=.16*(1-i/7);g.beginPath();
         for(let x=(i&1);x<CW;x+=2){if(Math.sin(x*.09-t*.8*calm+i*2.1)+Math.sin(x*.023+t*.35*calm+i)<.3)continue;g.rect(x,Math.round(base+Math.sin(x*.16+t*1.7*calm+i*1.3)*1.6),2,1)}g.fill()}
       g.globalAlpha=1;g.globalCompositeOperation='source-over';home(g)}
-    // far rock wall, far shoals, creatures, the things growing on the near wall, then the near wall over their roots
+    // far rock wall, far shoals, then the silhouettes (creatures, what grows on the walls, the tall kelp) on their
+    // own layer, then the near wall over the plants' roots, then whatever glows
     this.walls(g,camY,true);
     this.drawShoals(g,camY,t,d);
-    for(const c of this.cre){const y=yOf(c.d)*H-camY;if(y<-230||y>H+230)continue;drawCreature(g,c,y,t,surfY)}
+    const l=lx;l.setTransform(1,0,0,1,0,0);l.globalAlpha=1;l.globalCompositeOperation='source-over';l.clearRect(0,0,CW,CH);home(l);GQ.length=0;
+    for(const c of this.cre){const y=yOf(c.d)*H-camY;if(y<-230||y>H+230)continue;drawCreature(l,c,y,t,surfY)}
     for(const o of this.decor){const y=o.u*H-camY;if(y<-170||y>H+60)continue;const w=this.wall(o.side,o.u,false);if(w<9)continue;
       const sp=decorSpr(o.k,o.v),sh=(o.side?1:-1)*(o.k==='kelp'?o.lean*.3+Math.sin(t*.9*calm+o.ph)*.16:o.lean*.6+Math.sin(t*.9*calm+o.ph)*.04);
-      g.setTransform(DPR*(o.side?-o.s:o.s),0,DPR*o.s*sh,DPR*o.s,Math.round(DPR*(o.side?W-w+8:w-8)),Math.round(DPR*y));g.drawImage(sp.c,-sp.w/2,-sp.h+8,sp.w,sp.h)}
-    home(g);g.strokeStyle=d>3000?'rgba(255,225,255,.13)':'rgba(255,255,255,.08)';g.lineWidth=2;this.walls(g,camY,false);
+      l.setTransform(DPR*(o.side?-o.s:o.s),0,DPR*o.s*sh,DPR*o.s,Math.round(DPR*(o.side?W-w+8:w-8)),Math.round(DPR*y));l.drawImage(sp.c,-sp.w/2,-sp.h+8,sp.w,sp.h)}
+    for(const o of this.weeds){const y=o.u*H-camY,sp=decorSpr('strand',o.v);if(y<-40||y-sp.h*o.s>H)continue;
+      const x=this.wall(o.side,o.u,false)*(.25+o.inn*.6),sh=(o.side?1:-1)*o.lean+Math.sin(t*.6*calm+o.ph)*.045;
+      l.setTransform(DPR*(o.side?-o.s:o.s),0,DPR*o.s*sh,DPR*o.s,Math.round(DPR*(o.side?W-x:x)),Math.round(DPR*y));l.drawImage(sp.c,-sp.w/2,-sp.h+8,sp.w,sp.h)}
+    raw(l);l.globalCompositeOperation='source-atop';l.globalAlpha=.88;
+    const tg=l.createLinearGradient(0,0,0,CH);for(let i=0;i<=4;i++)tg.addColorStop(i/4,rgb(inkAt(Math.max(0,depthOfU((camY+H*i/4)/H)))));
+    l.fillStyle=tg;l.fillRect(0,0,CW,CH);l.globalAlpha=1;l.globalCompositeOperation='source-over';
+    raw(g);g.drawImage(lay,0,0);home(g);
+    this.walls(g,camY,false);
+    for(const q of GQ)stampGlow(g,q[0],q[1],q[2],q[3],q[4]);
     drawFloor(g,this,camY,t);
     // marine snow in three layers: far flakes dim and slow, near ones brighter, faster and sometimes two pixels
     // big; they stretch into streaks when the diver sinks fast
-    const HH=H+40,st=1+clamp(Math.abs(vy)/450,0,3),sa=clamp((d-120)/800,0,1)*.55+.16;raw(g);g.fillStyle='#e8f2ff';
+    const HH=H+40,st=1+clamp(Math.abs(vy)/450,0,3),sa=clamp((d-120)/800,0,1)*.22+.3;raw(g);g.fillStyle='#b9cdea';
     for(let L=0;L<3;L++){g.globalAlpha=sa*[.4,.7,1][L];g.beginPath();const par=[.35,.6,.95][L];
       for(let i=L;i<this.snow.length;i+=3){const f=this.snow[i];f.y+=f.v*dt*calm;if(f.y>1)f.y-=1;let y=(f.y*HH-camY*par)%HH;if(y<0)y+=HH;const x=f.x*W+Math.sin(t*.5+f.r*40)*5;
         const z=L===2&&f.r>1.55?2:1;g.rect(Math.round(x*DPR),Math.round((y-20)*DPR),z,Math.max(z,Math.round(z*st*(L?1:.6))))}
@@ -1696,9 +1730,9 @@ const Sea={
     this.drawWake(g,dt,d);
     home(g);
     // the dark closing in at the edges the deeper it gets
-    const vA=clamp(.1+d/3200,0,.92);if(vA>0){raw(g);g.globalAlpha=vA;g.drawImage(Px.vig,0,0);g.globalAlpha=1;home(g)}
+    const vA=clamp(.35+d/3200,0,.92);if(vA>0){raw(g);g.globalAlpha=vA;g.drawImage(Px.vig,0,0);g.globalAlpha=1;home(g)}
     this.vy=vy;
-    if(!this.menu){if(LK)LK.pal(g,DPR,{x:this.ax,y:this.ay,s:clamp(H/620,.82,1.25),t,dt,go:this.tilt});drawDiver(g,this,t,dt)}
+    if(!this.menu){if(LK)LK.pal(g,DPR,{x:this.ax,y:this.ay,s:diverS(),t,dt,go:this.tilt});drawDiver(g,this,t,dt)}
     home(g);
   },
   // Far shoals in the lit water: a cloud of specks that wheels as one, darker than the water, with a silver glint
@@ -1707,10 +1741,10 @@ const Sea={
     if(d>1500)return;raw(g);
     for(const s of this.shoals){
       const y0=(s.u*H-camY*.66),fade=clamp((1100-depthOfU(s.u))/600,0,1);if(y0<-160||y0>H+160||fade<=0)continue;
-      const cx=((s.x+t*s.sp*s.dir)%1.4+1.4)%1.4*W-W*.2,wc=colAt(depthOfU(s.u)),dark=rgb(mix(wc,[4,10,30],.45)),R=Math.min(W,H)*.09;
+      const cx=((s.x+t*s.sp*s.dir)%1.4+1.4)%1.4*W-W*.2,wc=colAt(depthOfU(s.u)),dark=rgb(mix(wc,[2,6,16],.5)),R=Math.min(W,H)*.09;
       g.globalAlpha=.85*fade;g.fillStyle=dark;g.beginPath();
       for(const q of s.m){const a=t*.35*s.dir+q[2],x=cx+(q[0]*R*1.6+Math.cos(a)*R*.35),y=y0+q[1]*R*.7+Math.sin(a*1.3)*R*.25;g.rect(Math.round(x*DPR),Math.round(y*DPR),2,1)}
-      g.fill();g.fillStyle='#e9f6ff';g.beginPath();
+      g.fill();g.fillStyle='#5f93b5';g.beginPath();
       for(const q of s.m){if(Math.sin(t*2+q[2]*5)<.93)continue;const a=t*.35*s.dir+q[2];g.rect(Math.round((cx+q[0]*R*1.6+Math.cos(a)*R*.35)*DPR),Math.round((y0+q[1]*R*.7+Math.sin(a*1.3)*R*.25)*DPR),1,1)}
       g.fill()}
     g.globalAlpha=1;home(g);
@@ -1718,7 +1752,7 @@ const Sea={
   drawWake(g,dt,d){
     const on=!this.menu&&d>600&&d<9000,col=d<3600?'#7df5dc':'#d1a6ff';raw(g);g.fillStyle=col;
     if(on&&!REDUCED&&this.tilt>.06){this.wakeT-=dt*(4+this.tilt*40);
-      while(this.wakeT<=0){this.wakeT+=1;const p=this.wake.find(q=>q.a<=0);if(!p)break;const s=clamp(H/620,.82,1.25);p.a=1;p.x=this.ax+rand(-30,30)*s;p.y=this.ay+rand(-22,26)*s;p.vx=rand(-12,12);p.vy=rand(-30,-8)}}
+      while(this.wakeT<=0){this.wakeT+=1;const p=this.wake.find(q=>q.a<=0);if(!p)break;const s=diverS();p.a=1;p.x=this.ax+rand(-30,30)*s;p.y=this.ay+rand(-22,26)*s;p.vx=rand(-12,12);p.vy=rand(-30,-8)}}
     for(const p of this.wake){if(p.a<=0)continue;p.a-=dt*.8;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.a<=0)continue;g.globalAlpha=p.a>.6?1:p.a>.3?.6:.3;g.fillRect(Math.round(p.x*DPR),Math.round(p.y*DPR),1,1)}
     g.globalAlpha=1;home(g);
   }
@@ -1873,10 +1907,15 @@ const ventSpr=()=>Art.get('vent',76,110,g=>{ // base at (0,46), mouth at (0,-40)
 // things that grow on the rock walls; each is drawn growing up from (0,0)
 function decorSpr(kind,v){
   const key=kind+v;let s=Art.map.get(key);if(s)return s;
-  const D={coral:[64,74],kelp:[60,150],fan:[76,70],whip:[48,96],sponge:[50,54],glow:[56,46],glass:[44,72],lily:[60,84],worm:[52,60]}[kind];
+  const D={coral:[64,74],kelp:[60,150],fan:[76,70],whip:[48,96],sponge:[50,54],glow:[56,46],glass:[44,72],lily:[60,84],worm:[52,60],strand:[96,[250,330,410][v]]}[kind];
   return Art.get(key,D[0],D[1],g=>{
     g.translate(0,D[1]/2-8);
-    if(kind==='coral'){const col=['#ff8f7a','#ffb35c','#f58ac2'][v];
+    if(kind==='strand'){ // a tall kelp: a winding stem, long hanging blades by turns left and right, a float at the foot of each
+      const hh=D[1]-34,X=f=>Math.sin(f*7+v*2)*7*f;g.fillStyle=g.strokeStyle='#23506a';g.lineWidth=3;g.beginPath();g.moveTo(0,8);for(let i=1;i<=24;i++)g.lineTo(X(i/24),-hh*i/24);g.stroke();
+      const n=Math.round(hh/17);for(let i=2;i<=n;i++){const f=i/n,x=X(f),y=-hh*f,q=i%2?1:-1,L=(22+((i*29+v*13)%16))*(f>.85?.7:1);
+        disc(g,x+q*4,y-1,2.6);g.beginPath();g.moveTo(x+q*4,y-3);g.quadraticCurveTo(x+q*L*.7,y-12,x+q*L,y+13);g.quadraticCurveTo(x+q*L*.55,y+1,x+q*4,y+2);g.closePath();g.fill()}
+      g.beginPath();g.moveTo(X(1)-3,-hh+6);g.quadraticCurveTo(X(1)+3,-hh-16,X(1)+12,-hh-22);g.quadraticCurveTo(X(1)+9,-hh-6,X(1)+3,-hh+6);g.fill()}
+    else if(kind==='coral'){const col=['#ff8f7a','#ffb35c','#f58ac2'][v];
       const br=(x,y,a,len,w,n)=>{const x2=x+Math.sin(a)*len,y2=y-Math.cos(a)*len;g.strokeStyle=n>1?rgb(asC(col)):lite(col,.3);g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();if(n>0){br(x2,y2,a-.5,len*.74,w*.74,n-1);br(x2,y2,a+.45,len*.7,w*.74,n-1)}else{g.fillStyle=lite(col,.5);disc(g,x2,y2,w*.9)}};
       g.strokeStyle=shade(col,.3);g.lineWidth=9;g.beginPath();g.moveTo(0,6);g.lineTo(0,-6);g.stroke();br(0,0,0,20,6.5,3)}
     else if(kind==='kelp'){for(let j=0;j<3;j++){const ox=-12+j*12,hh=100+((j*37+v*11)%30),col=['#3f9a56','#4fb05a','#2f8a58'][j];g.strokeStyle=shade(col,.2);g.lineWidth=3;g.beginPath();g.moveTo(ox,6);g.bezierCurveTo(ox+10,-hh*.3,ox-10,-hh*.6,ox+4,-hh);g.stroke();
@@ -1894,7 +1933,7 @@ function decorSpr(kind,v){
     else if(kind==='lily'){const col=['#f2df9a','#f0b8a0','#cfe0a8'][v];g.strokeStyle=shade(col,.35);g.lineWidth=2.2;g.beginPath();g.moveTo(0,6);g.quadraticCurveTo(6,-20,0,-44);g.stroke();
       for(let i=0;i<7;i++){const a=-1.2+i*.4,x2=Math.sin(a)*24,y2=-44-Math.cos(a)*24;g.strokeStyle=rgba(col,.9);g.lineWidth=1.5;g.beginPath();g.moveTo(0,-44);g.quadraticCurveTo(Math.sin(a)*8,-58,x2,y2);g.stroke();g.strokeStyle=rgba(col,.5);g.lineWidth=1;g.beginPath();for(let j=1;j<5;j++){const f=j/5,x=Math.sin(a)*24*f,y=-44-Math.cos(a)*24*f-4*f;g.moveTo(x-3,y-2);g.lineTo(x+3,y+2)}g.stroke()}}
     else{for(let i=0;i<6;i++){const x=-17+i*7,hh=18+((i*31+v*7)%22);g.strokeStyle=i%2?'#efe9df':'#cfc6ba';g.lineWidth=4;g.beginPath();g.moveTo(x,6);g.quadraticCurveTo(x+(i%2?3:-3),-hh*.5,x+(i%3-1)*2,-hh);g.stroke();halo(g,x+(i%3-1)*2,-hh-2,6,'#ff5a4a',.5);g.fillStyle='#e8433c';g.beginPath();g.ellipse(x+(i%3-1)*2,-hh-2,2.6,4,0,0,TAU);g.fill()}}
-  },1,kind==='glow'||kind==='glass'?'g':kind==='fan'||kind==='lily'?'c':'o');
+  },1,kind==='glow'||kind==='glass'?'g':kind==='fan'||kind==='lily'||kind==='strand'?'c':'o');
 }
 const EX=new Float32Array(12),EY=new Float32Array(12);
 function drawCreature(g,c,y,t,surfY){
@@ -1911,7 +1950,7 @@ function drawCreature(g,c,y,t,surfY){
     case 'jelly':{const z=zi,p=Math.sin(t*1.5+c.ph);at(g,x,yy-p*6,s*(1+p*.07),s*(1-p*.09),Math.sin(t*.6+c.ph)*.12);
       g.strokeStyle=JELLY_T[z];g.lineWidth=1.6;g.beginPath();for(let i=0;i<5;i++){const tx=-14+i*7;g.moveTo(tx,5);g.quadraticCurveTo(tx+Math.sin(t*2.2+i)*7,20,tx+Math.sin(t*1.7+i+1)*5,33);g.quadraticCurveTo(tx+Math.sin(t*1.5+i+2)*8,44,tx+Math.sin(t*1.3+i+3)*9,54+(i%2)*8)}g.stroke();
       g.strokeStyle=JELLY_A[z];g.lineWidth=3.6;g.beginPath();g.moveTo(-4,5);g.quadraticCurveTo(-6+Math.sin(t*2+1)*4,16,-3+Math.sin(t*1.6)*5,27);g.moveTo(4,5);g.quadraticCurveTo(6+Math.sin(t*2.1)*4,15,4+Math.sin(t*1.5+2)*5,24);g.stroke();
-      put(g,jellySpr(z),0,0);break}
+      put(g,jellySpr(z),0,0);if(z)glow(g,JELLY[z],0,-4,40,.42);break}
     case 'ray':{const fl=Math.sin(t*2.6+c.ph)*9;at(g,x,yy,c.dir*s,s,-c.dir*fl*.006);
       g.strokeStyle='#3f5279';g.lineWidth=2;g.beginPath();g.moveTo(-24,1);g.quadraticCurveTo(-48,5,-72,-5+fl*.5);g.stroke();
       g.fillStyle='#33456b';g.beginPath();g.moveTo(20,3);g.quadraticCurveTo(4,10,-6,22+fl*.6);g.quadraticCurveTo(-10,8,-24,2);g.closePath();g.fill();
@@ -1926,17 +1965,17 @@ function drawCreature(g,c,y,t,surfY){
       g.strokeStyle=SQUID[z];g.lineWidth=2.4;g.lineCap='round';g.beginPath();for(let i=0;i<6;i++){const y0=-5+i*2;g.moveTo(-16,y0);g.quadraticCurveTo(-28,y0*1.6+Math.sin(t*4+i)*4,-38-(i%2)*5,y0*2+Math.sin(t*3+i)*5)}g.stroke();
       g.lineWidth=1.5;g.beginPath();g.moveTo(-16,-2);g.quadraticCurveTo(-38,-9+Math.sin(t*2)*5,-60,-3+Math.sin(t*2.6)*6);g.moveTo(-16,2);g.quadraticCurveTo(-40,9+Math.sin(t*2.2)*5,-58,5+Math.sin(t*2.4+1)*6);g.stroke();
       put(g,squidSpr(z),0,0);break}
-    case 'lantern':{const w=Math.sin(t*7+c.ph);at(g,x,yy,c.dir*s*.85,s*.85,-c.dir*w*.05);tail(g,'#44557f',-16,w*3.5,.85);put(g,lanternSpr(),0,0);break}
+    case 'lantern':{const w=Math.sin(t*7+c.ph);at(g,x,yy,c.dir*s*.85,s*.85,-c.dir*w*.05);tail(g,'#44557f',-16,w*3.5,.85);put(g,lanternSpr(),0,0);glow(g,'#7df5dc',-8,5,10,.5);glow(g,'#7df5dc',4,5,12,.6);break}
     case 'whale':{const w=Math.sin(t*1.5+c.ph),k=s*1.05;at(g,x,yy,c.dir*k,k,-c.dir*w*.02);
       g.save();g.translate(-118,0);g.rotate(w*.3);g.fillStyle='#50608a';g.beginPath();g.moveTo(4,-5);g.quadraticCurveTo(-18,-8,-42,-24);g.quadraticCurveTo(-36,-7,-30,0);g.quadraticCurveTo(-36,7,-42,24);g.quadraticCurveTo(-18,8,4,5);g.closePath();g.fill();g.restore();
       put(g,whaleSpr(),0,0);break}
     case 'angler':{const w=Math.sin(t*4+c.ph),b=Math.sin(t*1.3+c.ph)*3;at(g,x,yy,c.dir*s,s,-c.dir*w*.04);
       tail(g,'#43305f',-21,w*4,1);put(g,anglerSpr(),0,0);
       g.strokeStyle='#7a5fa6';g.lineWidth=2;g.beginPath();g.moveTo(6,-18);g.quadraticCurveTo(13,-44+b,31,-33+b);g.stroke();
-      glow(g,'#ffe38a',31,-33+b,22+Math.sin(t*5+c.ph)*3);g.fillStyle='#fffbe0';disc(g,31,-33+b,3.4);break}
+      glow(g,'#ffe38a',31,-33+b,30+Math.round(Math.sin(t*5+c.ph)*2)*2,.85);g.fillStyle='#fffbe0';disc(g,31,-33+b,3.4);break}
     case 'eel':{at(g,x,yy,c.dir*s,s,0);
       for(let i=0;i<12;i++){EX[i]=-62+i*10.5;EY[i]=Math.sin(i*.75-t*3.5+c.ph)*9*(1-i/15)}
-      glow(g,'#ff8fd0',EX[0],EY[0],9);
+      glow(g,'#ff8fd0',EX[0],EY[0],18,.7);
       g.lineCap='round';g.lineJoin='round';g.strokeStyle='#6a3f8c';g.lineWidth=5;g.beginPath();g.moveTo(EX[0],EY[0]);for(let i=1;i<12;i++)g.lineTo(EX[i],EY[i]);g.stroke();
       g.lineWidth=8.5;g.beginPath();g.moveTo(EX[6],EY[6]);for(let i=7;i<12;i++)g.lineTo(EX[i],EY[i]);g.stroke();
       g.strokeStyle='#a57fce';g.lineWidth=1.8;g.beginPath();g.moveTo(EX[1],EY[1]-1.6);for(let i=2;i<12;i++)g.lineTo(EX[i],EY[i]-(i>6?2.8:1.6));g.stroke();
@@ -1955,7 +1994,7 @@ function drawCreature(g,c,y,t,surfY){
       at(g,vx,y,k,k,ln);g.drawImage(sp.c,-sp.w/2,-sp.h+9,sp.w,sp.h);
       const mx=vx+Math.sin(ln)*86*k,my=y-Math.cos(ln)*86*k,sm=smokeSpr();home(g);
       for(let i=0;i<4;i++){const q=(t*.22+i*.25+c.ph)%1;g.globalAlpha=(1-q)*.75;putR(g,sm,mx+Math.sin(q*5+i)*7*k+(side?-1:1)*q*16*k,my-q*84*k,(9+q*24)*k)}
-      g.globalAlpha=1;glow(g,'#ff8a4c',mx,my,(15+Math.sin(t*3+c.ph)*3)*k);break}
+      g.globalAlpha=1;glow(g,'#ff8a4c',mx,my,(26+Math.round(Math.sin(t*3+c.ph)*2)*2)*k,.75);break}
   }
 }
 const boatSpr=()=>Art.get('boat',150,104,g=>{ // waterline at y=0
@@ -1975,7 +2014,7 @@ const FONT3={A:'010101111101101',C:'011100100100011',D:'110101101101110',E:'1111
   0:'111101101101111',1:'010110010010111',3:'111001011001111',5:'111100111001111',9:'111101111001111',',':'000000000010100',' ':'000000000000000'};
 // text in sea pixels, centred on x; u is the size of one sea pixel in the units being drawn in
 function pxText(g,str,x,y,u){const w=str.length*4-1;x-=w*u/2;for(let i=0;i<str.length;i++){const m=FONT3[str[i]];if(!m)continue;for(let k=0;k<15;k++)if(m[k]==='1')g.fillRect(x+(i*4+k%3)*u,y+Math.floor(k/3)*u,u,u)}}
-const signSpr=()=>{const u=1/Art.k,bh=16*u;return Art.get('sign',70*u+8,2*(bh+40),g=>{g.fillStyle='#6b5134';g.fillRect(-3,-4,6,40);g.fillStyle=topLit(g,'#c99a5e',-bh-2,-2);g.fillRect(-33*u,-bh-2,66*u,bh);g.fillStyle='#8a6a42';g.fillRect(-33*u,-2-u*2,66*u,u*2);
+const signSpr=()=>{const u=Math.max(1,Math.round(2.4*Art.k))/Art.k,bh=16*u;return Art.get('sign',70*u+8,2*(bh+40),g=>{g.fillStyle='#6b5134';g.fillRect(-3,-4,6,40);g.fillStyle=topLit(g,'#c99a5e',-bh-2,-2);g.fillRect(-33*u,-bh-2,66*u,bh);g.fillStyle='#8a6a42';g.fillRect(-33*u,-2-u*2,66*u,u*2);
   g.fillStyle='#3a2613';pxText(g,'CHALLENGER DEEP',0,-bh-2+3*u,u);pxText(g,'10,935 M',0,-bh-2+9*u,u)})};
 function drawFloor(g,S,camY,t){
   const fy=yOf(FLOOR)*H-camY+S.off+clamp(H*.17,84,140);if(fy>H+70)return;
@@ -1983,7 +2022,7 @@ function drawFloor(g,S,camY,t){
   g.fillStyle='#1c1428';g.beginPath();g.moveTo(0,H+60);for(let x=0;x<=W+24;x+=24)g.lineTo(x,fy-22-Math.sin(x*.012+P[0])*16-Math.abs(Math.sin(x*.0045+P[1]))*46);g.lineTo(W,H+60);g.closePath();g.fill();
   const worm=decorSpr('worm',1);for(let i=0;i<3;i++){const x=W*(.08+P[2+i]*.84);at(g,x,fy+4,1,1,Math.sin(t*.8+i)*.05);g.drawImage(worm.c,-worm.w/2,-worm.h+8,worm.w,worm.h)}
   const vs=ventSpr(),vx=W*(.84+P[5]*.08);at(g,vx,fy+6,.9,.9,0);g.drawImage(vs.c,-vs.w/2,-vs.h+9,vs.w,vs.h);home(g);
-  const sm=smokeSpr();for(let i=0;i<4;i++){const q=(t*.22+i*.25)%1;g.globalAlpha=(1-q)*.75;putR(g,sm,vx+Math.sin(q*5+i)*7,fy-72-q*84,9+q*24)}g.globalAlpha=1;glow(g,'#ff8a4c',vx,fy-72,15+Math.sin(t*3)*3);
+  const sm=smokeSpr();for(let i=0;i<4;i++){const q=(t*.22+i*.25)%1;g.globalAlpha=(1-q)*.75;putR(g,sm,vx+Math.sin(q*5+i)*7,fy-72-q*84,9+q*24)}g.globalAlpha=1;glow(g,'#ff8a4c',vx,fy-72,28+Math.round(Math.sin(t*3)*2)*2,.75);
   const fl=x=>fy+Math.sin(x*.02+P[0])*6+Math.sin(x*.007+P[1])*10;
   const gr=g.createLinearGradient(0,fy-16,0,fy+190);gr.addColorStop(0,'#4a3a48');gr.addColorStop(.3,'#241a2a');gr.addColorStop(1,'#0a0710');g.fillStyle=gr;
   g.beginPath();g.moveTo(0,H+60);for(let x=0;x<=W+20;x+=20)g.lineTo(x,fl(x));g.lineTo(W,H+60);g.closePath();g.fill();
@@ -2013,11 +2052,13 @@ function limb(g,x,y,a,b,L1,L2,fin){ // a two-part arm or leg from (x,y); fin: dr
   g.beginPath();g.moveTo(x,y);g.lineTo(kx,ky);g.lineTo(fx2,fy2);g.stroke();
   if(fin){const c2=Math.cos(b+fin*.5),s2=Math.sin(b+fin*.5),tx=fx2-c2*19,ty=fy2+s2*19;g.beginPath();g.moveTo(fx2+s2*2.5,fy2+c2*2.5);g.lineTo(tx+s2*7,ty+c2*7);g.lineTo(tx-s2*7,ty-c2*7);g.lineTo(fx2-s2*2.5,fy2-c2*2.5);g.closePath();g.fill()}
 }
+const diverS=()=>clamp(H/900,.7,1.05); // the diver's size on this screen
 function drawDiver(g,S,t,dt){
-  const s=clamp(H/620,.82,1.25),x=S.ax,y=S.ay+Math.sin(t*1.7)*4,a=.16+S.tilt*.85+Math.sin(t*.9)*.04,k=S.kick,d=S.d;
+  const s=diverS(),x=S.ax,y=S.ay+Math.sin(t*1.7)*4,a=.16+S.tilt*.85+Math.sin(t*.9)*.04,k=S.kick,d=S.d;
   const torch=clamp((d-420)/480,0,1),ca=Math.cos(a),sa=Math.sin(a);
-  if(torch>0){const b=beamSpr(),bx=x+(ca*30+sa*14)*s,by=y+(sa*30-ca*14)*s;g.globalCompositeOperation='lighter';g.globalAlpha=torch*.85;at(g,bx,by,s,s,a+.2);g.drawImage(b.c,0,-75,230,150);
-    home(g);g.globalAlpha=torch*.5;glow(g,'#fff3c4',x,y,74*s,.6);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+  if(S===Sea)glow(g,'#7fcfff',x,y,Math.round(62*s),.3); // a little light of its own, so it reads on dark water
+  if(torch>0){const b=beamSpr(),bx=x+(ca*30+sa*14)*s,by=y+(sa*30-ca*14)*s;g.globalCompositeOperation='lighter';g.globalAlpha=torch*.42;at(g,bx,by,s,s,a+.2);g.drawImage(b.c,0,-75,230,150);
+    home(g);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
   // the trail the player won (locker.js), behind the diver, in place of the bubbles
   const trail=LK&&S===Sea&&LK.trail(g,DPR,{x:x+(ca*24+sa*12)*s,y:y+(sa*24-ca*12)*s,fx:x-ca*36*s,fy:y-sa*36*s,t,dt,go:S.tilt,cam:S.vy*dt});
   at(g,x,y,s,s,a);g.lineCap='round';g.lineJoin='round';g.lineWidth=7;
@@ -2037,13 +2078,32 @@ function drawDiver(g,S,t,dt){
 }
 // confetti
 const conf=[];for(let i=0;i<160;i++)conf.push({a:0,x:0,y:0,vx:0,vy:0,r:0,c:'',rot:0,vr:0});
-function confetti(){if(REDUCED)return;for(const p of conf){p.a=1+Math.random()*.6;p.x=W*(.3+Math.random()*.4);p.y=H*.4;p.vx=rand(-320,320);p.vy=rand(-520,-120);p.r=rand(4,9);p.c=pick(COLORS);p.rot=rand(0,TAU);p.vr=rand(-8,8)}}
+// cols: the colours to use (a deep answer uses its tier's)
+function confetti(cols){if(REDUCED)return;for(const p of conf){p.a=1+Math.random()*.6;p.x=W*(.3+Math.random()*.4);p.y=H*.4;p.vx=rand(-320,320);p.vy=rand(-520,-120);p.r=rand(1.5,4);p.c=pick(cols||['#52dcf2','#ff5f86','#e8eeff','#ffd166']);p.rot=rand(0,TAU);p.vr=rand(-8,8)}}
 function drawFx(dt){
   fx.setTransform(DPR,0,0,DPR,0,0);fx.clearRect(0,0,W,H);let any=false;
   for(const p of conf){if(p.a<=0)continue;any=true;p.a-=dt*.6;p.vy+=700*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;fx.save();fx.globalAlpha=clamp(p.a,0,1);fx.translate(p.x,p.y);fx.rotate(p.rot);fx.fillStyle=p.c;fx.fillRect(-p.r,-p.r*.6,p.r*2,p.r*1.2);fx.restore()}
   if(LK)LK.fx(fx,DPR,dt);
   return any;
 }
+
+// The depth ruler down the right side of a dive: the ocean's own scale (so the metres get closer together in the
+// deep zones), with a pointer at the diver's depth. Drawn at the screen's own resolution, and only when it moved.
+const rul=$('rul'),rc2=rul.getContext('2d');
+const RSTEP=[[5,25],[10,50],[25,100],[20,100],[50,200]]; // per zone: metres between ticks, and between numbers
+const Ruler={key:'',
+  draw(){
+    if(rul.hidden)return;
+    const cam=Sea.camY0,d=Math.max(0,Sea.d),dpr=window.devicePixelRatio||1,k=Math.round(cam*2)+'|'+Math.round(d)+'|'+W+'|'+H+'|'+dpr;if(k===this.key)return;this.key=k;
+    const w=86;if(rul.width!==Math.round(w*dpr)||rul.height!==Math.round(H*dpr)){rul.width=Math.round(w*dpr);rul.height=Math.round(H*dpr);rul.style.width=w+'px';rul.style.height=H+'px'}
+    const g=rc2;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,H);g.fillStyle='rgba(140,166,214,.55)';g.font="17px 'VT323',monospace";g.textAlign='right';g.textBaseline='middle';
+    const X=w-9,top=Math.max(0,Math.round(-cam));g.fillRect(X,top,2,H-top);
+    for(let z=0;z<5;z++){const [st,big]=RSTEP[z],y0=yOf(ZB[z])*H-cam,y1=yOf(ZB[z+1])*H-cam;if(y1<0||y0>H)continue;
+      const from=Math.max(ZB[z],Math.floor(depthOfU(cam/H)/st)*st),to=Math.min(ZB[z+1],depthOfU((cam+H)/H));
+      for(let m=from;m<=to;m+=st){const y=Math.round(yOf(m)*H-cam);if(m%big===0){g.fillRect(X-12,y,12,2);g.fillText(fmtM(m),X-16,y+1)}else g.fillRect(X-6,y,6,1)}}
+    const y=Math.round(yOf(d)*H-cam);g.fillStyle='#ff5f86';g.beginPath();g.moveTo(X-1,y+1);g.lineTo(X+9,y-5);g.lineTo(X+9,y+7);g.closePath();g.fill();g.fillRect(X-14,y,13,2);
+  }};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{Ruler.key=''});
 
 // =====================================================================
 //  App state
@@ -2076,29 +2136,19 @@ let myName=loadName(),myColor=colorFor(myName||'x');
 const SCREENS=['menu','dive','results','lobby','brawl','over','pause','help'];
 function show(name){
   for(const s of SCREENS)$(s).hidden=s!==name&&!(name==='pause'&&s==='dive')&&!(name==='help'&&s===G.helpUnder);
-  if(name!=='help')G.scene=name;
+  if(name!=='help'){G.scene=name;$('app').dataset.scene=name}
   const inGame=name!=='menu';
   $('back').hidden=inGame;$('quit').hidden=!inGame||name==='pause'||name==='help';
-  $('gauge').hidden=!(name==='dive'||name==='pause');
+  $('rul').hidden=!(name==='dive'||name==='pause'||(name==='help'&&G.scene==='dive'));Ruler.key='';
 }
 let toastT=0;
-const cells=f=>Math.ceil(f*20-1e-9)/20; // the air bars empty a whole cell at a time (see .air in the styles)
+const cells=f=>Math.ceil(f*120-1e-9)/120; // the air bars empty in small steps (see .air in the styles)
 function toast(msg,ms){const el=$('toast');el.textContent=msg;el.style.opacity=1;toastT=(ms||1800)/1000}
 let zoneT=0;
-function zoneBanner(z){$('zoneName').textContent=TR('{z} zone',{z:TR(z.n)});$('zoneDepth').textContent=z.d?TR('{m} m and below',{m:z.d.toLocaleString(LOC())}):TR('The surface');placeZone();$('zone').style.opacity=1;zoneT=2.4;Snd.zone()}
-// The banner sits low on the screen. Where the diver swims beside the card and the card covers the banner, it moves
-// into the open water under the card; where the diver swims under the card (phones), it goes between the two.
-function placeZone(){
-  const el=$('zone'),s=el.style;s.top='';s.bottom='';
-  const c=$('pcard').getBoundingClientRect();if(!c.height)return;
-  const a=$('app').getBoundingClientRect(),b=el.getBoundingClientRect(),room=a.bottom-c.bottom,at=y=>{s.top=Math.round(y-a.top)+'px';s.bottom='auto'};
-  if(c.left-a.left>=150){if(b.top<c.bottom+8&&b.bottom>c.top-8&&room>=b.height+20)at(c.bottom+(room-b.height)/2)}
-  else if(room>=b.height*2+90)at(c.bottom+16);
-}
+function zoneBanner(z){$('zoneName').textContent=TR('{z} zone',{z:TR(z.n)});$('zoneDepth').textContent=z.d?TR('{m} m and below',{m:z.d.toLocaleString(LOC())}):TR('The surface');$('zone').style.opacity=1;zoneT=2.4;Snd.zone()}
 const ZCOL=['#7df5dc','#4fe3c1','#5aa9ff','#b48bff','#ffd166'];let zoneCss='';
 function updateDepthPill(){const d=Sea.d,z=d<=0?{n:'Surface'}:zoneOf(d);setText('dpM',fmtM(Math.max(0,d)));setText('dpZ',z.n);
-  if(z.n!==zoneCss){zoneCss=z.n;const zc=ZCOL[Math.max(0,ZONES.indexOf(z))],st=$('app').style;st.setProperty('--zone',zc);st.setProperty('--zone-d',rgb(mix(zc,[11,29,58],.55)))} // cards, pills and the banner pick up the zone's colour
-  if(G.scene==='dive'||G.scene==='pause'){$('gFill').style.height=(clamp(d/FLOOR,0,1)*100)+'%';setText('gZ',z.n)}
+  if(z.n!==zoneCss){zoneCss=z.n;const zc=ZCOL[Math.max(0,ZONES.indexOf(z))],st=$('app').style;st.setProperty('--zone',zc)} // the banner and the results pick up the zone's colour
   if(G.scene==='dive'&&Sea.zoneSeen&&Sea.zoneSeen!==z.n&&d>0){Sea.zoneSeen=z.n;zoneBanner(z)}else if(!Sea.zoneSeen)Sea.zoneSeen=z.n}
 
 // ---- stats and calendar ----
@@ -2135,19 +2185,27 @@ function renderCal(days){
 }
 
 // =====================================================================
-//  The catch: Deepword's own creature for each tier, and an icon for each category. Each is a few rows of letters
-//  (one letter a sprite pixel, '.' clear) painted once onto a tiny canvas and used as a background picture, so
-//  they cost nothing per frame. Creatures get a one-pixel navy outline (12 by 12 with it); icons are one colour.
+//  The catch: Deepword's own creature for each tier, and an icon for each category. Creatures are drawn on a 48 by
+//  48 canvas and made pixel art the way the sea's sprites are (crisp: hard edges, a dark outline); icons are a few
+//  rows of letters in one colour. Each is made once and used as a background picture, so they cost nothing per frame.
 // =====================================================================
-const CATCH_PAL={a:'#eaf8ff',b:'#bfe9ff',c:'#7fb9dd',y:'#ffd166',o:'#f09a3a',l:'#fff1b8',w:'#ffffff',k:'#0e1730',
-  g:'#5ef08f',d:'#2f9e5c',s:'#c8f7a0',u:'#5aa9ff',n:'#2f6fd0',i:'#a9d2ff',v:'#b48bff',p:'#e3d2ff',m:'#7c53d6',f:'#ff9f5a',r:'#a8552a',e:'#5a2c12'};
 const CATCH=[ // in TIERS' order: a scallop shell, a reef fish, a turtle, an octopus, a jellyfish, a treasure chest
-  ['...aaaa...','.aabbbbaa.','abbcbbcbba','abcbbcbbcb','bbcbbcbbcb','.bcbccbcb.','.bbcbbcbb.','..bbccbb..','...cbbc...','..cccccc..'],
-  ['....oo....','...yyyy...','o.yylyyyy.','ooyyyoywky','oyyyyoyyyy','oyyyyoyyyy','ooyyyoyyy.','o.yyyyyy..','...yyyy...','....oo....'],
-  ['..........','...dddd...','..dggggd..','.dgdggdgd.','.dggdggdss','sddddddssk','.ssssssss.','..ss..ss..','.ss....ss.','..........'],
-  ['...uuuu...','..uiuuuu..','.uiuuuuuu.','.uuuuuuuu.','.uwkuuwku.','.uuuuuuuu.','.uunuunuu.','u.u.uu.u.u','u.n.uu.n.u','.n..nn..n.'],
-  ['...vvvv...','..vppvvv..','.vpvvvvvv.','.vvvvvvvv.','vvwvvwvvwv','.mvmvvmvm.','..v.vv.v..','.v..v.v.v.','..v.v..v..','.v...v..v.'],
-  ['.......w..','..rrrrwyw.','.rffffrwr.','rffffffffr','ryyyyyyyyr','rfffyeyffr','rfffyyyffr','rffffffffr','rrrrrrrrrr','..........']
+  g=>{const c='#bfe9ff';g.fillStyle=shade(c,.35);rr(g,-8,12,16,7,2);g.fill();
+    const fan=()=>{g.beginPath();g.moveTo(-6,15);g.quadraticCurveTo(-22,4,-20,-6);for(let i=0;i<7;i++){const a=-2.75+i*.41,b=a+.41;g.quadraticCurveTo(Math.cos((a+b)/2)*23,Math.sin((a+b)/2)*21,Math.cos(b)*20,Math.sin(b)*17)}g.quadraticCurveTo(22,4,6,15);g.closePath()};
+    fan();g.fillStyle=topLit(g,c,-20,18);g.fill();g.save();fan();g.clip();g.strokeStyle=shade(c,.38);g.lineWidth=1.8;g.beginPath();for(let i=0;i<8;i++){const a=-2.75+i*.36;g.moveTo(0,15);g.lineTo(Math.cos(a)*24,Math.sin(a)*22)}g.stroke();g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.4;g.beginPath();g.arc(0,6,17,-2.5,-1.7);g.stroke();g.restore()},
+  g=>{const c='#ffd166',f='#f09a3a';g.fillStyle=f;g.beginPath();g.moveTo(-9,0);g.lineTo(-22,-12);g.quadraticCurveTo(-17,0,-22,12);g.closePath();g.fill();
+    g.beginPath();g.moveTo(-6,-10);g.quadraticCurveTo(4,-22,12,-9);g.moveTo(-3,10);g.quadraticCurveTo(0,19,8,10);g.fill();
+    const b=()=>{g.beginPath();g.ellipse(4,0,16,12,0,0,TAU)};b();g.fillStyle=topLit(g,c,-12,12);g.fill();g.save();b();g.clip();g.fillStyle='#fff1b8';g.fillRect(-6,-13,4,26);g.fillRect(4,-13,3,26);g.fillStyle=f;g.fillRect(-2,-13,1.6,26);g.fillRect(7,-13,1.6,26);g.restore();
+    g.fillStyle=f;g.beginPath();g.ellipse(2,4,5,2.6,.5,0,TAU);g.fill();eye(g,13,-3,3.2)},
+  g=>{const k='#8fe0a4',c='#2f9e5c';g.fillStyle=topLit(g,k,-6,16);g.beginPath();g.ellipse(-12,12,5,8,.7,0,TAU);g.ellipse(9,13,5.5,9,-.6,0,TAU);g.fill();g.beginPath();g.ellipse(18,-1,6.5,5.5,-.2,0,TAU);g.fill();g.beginPath();g.moveTo(-19,5);g.lineTo(-23,9);g.lineTo(-16,9);g.closePath();g.fill();
+    const sh=()=>{g.beginPath();g.moveTo(-19,7);g.bezierCurveTo(-18,-19,12,-20,15,6);g.quadraticCurveTo(-2,12,-19,7);g.closePath()};sh();g.fillStyle=topLit(g,c,-15,10);g.fill();g.save();sh();g.clip();g.fillStyle='rgba(190,255,190,.45)';[[-10,-1,4],[-1,-6,4.6],[8,0,4],[-1,5,3.4]].forEach(q=>disc(g,q[0],q[1],q[2]));g.restore();eye(g,20,-2.5,2.2)},
+  g=>{const c='#5aa9ff';g.strokeStyle='#2f6fd0';g.lineWidth=4.4;g.lineCap='round';g.beginPath();[[-11,-17],[-6,-8],[-2,-3],[2,3],[6,8],[11,17]].forEach((q,i)=>{g.moveTo(q[0],5);g.bezierCurveTo(q[0],13,q[1],10,q[1]+(i%2?3:-3),19)});g.stroke();
+    g.beginPath();g.moveTo(-14,7);g.bezierCurveTo(-20,-24,20,-24,14,7);g.quadraticCurveTo(0,13,-14,7);g.closePath();g.fillStyle=topLit(g,c,-18,12);g.fill();g.fillStyle=lite(c,.5);disc(g,-6,-11,2.4);disc(g,1,-13,1.6);disc(g,7,-9,1.6);eye(g,-5,0,3.6);eye(g,6,0,3.6)},
+  g=>{const c='#b48bff';g.strokeStyle='#9a6cf0';g.lineWidth=2.2;g.lineCap='round';g.beginPath();for(let i=0;i<6;i++){const x=-12.5+i*5;g.moveTo(x,2);g.bezierCurveTo(x+4,9,x-5,14,x+(i%2?3:-2),20)}g.stroke();
+    g.beginPath();g.moveTo(-18,4);g.bezierCurveTo(-19,-25,19,-25,18,4);for(let i=0;i<4;i++)g.quadraticCurveTo(13.5-i*9,-1,9-i*9,4);g.closePath();g.fillStyle=topLit(g,c,-18,6);g.fill();g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.ellipse(-7,-9,5.5,2.8,-.5,0,TAU);g.fill();g.strokeStyle='#e3d2ff';g.lineWidth=1.4;g.beginPath();for(let i=0;i<3;i++){g.moveTo(-3+i*5,-4);g.arc(-5+i*5,-4,2,0,TAU)}g.stroke()},
+  g=>{const w='#a8552a',y='#ffd166';g.fillStyle=topLit(g,w,-6,18);rr(g,-19,-2,38,20,2);g.fill();g.fillStyle='#ffe9a8';g.beginPath();g.ellipse(0,-3,16,5.5,0,0,TAU);g.fill();g.fillStyle=y;[[-9,-5,3],[-3,-7,3.4],[4,-6,3.2],[10,-4,2.8]].forEach(q=>disc(g,q[0],q[1],q[2]));
+    g.fillStyle=topLit(g,mix(w,[8,14,44],.12),-20,-6);g.beginPath();g.moveTo(-19,-8);g.quadraticCurveTo(-18,-20,0,-20);g.quadraticCurveTo(18,-20,19,-8);g.quadraticCurveTo(0,-14,-19,-8);g.closePath();g.fill();
+    g.fillStyle=y;g.fillRect(-14,-2,3.4,20);g.fillRect(10.6,-2,3.4,20);g.fillRect(-19,4,38,2.4);rr(g,-4.5,1.5,9,9,1.5);g.fill();g.fillStyle='#5a2c12';disc(g,0,5,1.7);g.fillRect(-.8,5,1.6,3.6)}
 ];
 const CAT_ICON={
   geo:['..###..','.#.#.#.','#######','#..#..#','#######','.#.#.#.','..###..'],
@@ -2162,15 +2220,13 @@ const CAT_ICON={
 const artURL=new Map();
 function catchURL(ti){
   const k='c'+ti;if(artURL.has(k))return artURL.get(k);
-  const rows=CATCH[ti]||CATCH[0],G=pxGrid(12,12);
-  for(let y=0;y<10;y++)for(let x=0;x<10;x++){const c=CATCH_PAL[rows[y][x]];if(c)G[y+1][x+1]=c}
-  pxEdge(G,'#050a1c');
-  const u=pxURL(12,12,1,()=>G);artURL.set(k,u);return u;
+  let u='';try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.translate(24,24);g.lineJoin='round';(CATCH[ti]||CATCH[0])(g);crisp(c,'o');u=c.toDataURL()}catch(e){}
+  artURL.set(k,u);return u;
 }
 function catIconURL(cat){
   const k='i'+cat;if(artURL.has(k))return artURL.get(k);
   const rows=CAT_ICON[cat];if(!rows){artURL.set(k,'');return''}
-  const G=pxGrid(7,7);for(let y=0;y<7;y++)for(let x=0;x<7;x++)if(rows[y][x]==='#')G[y][x]='#4fe3c1';
+  const G=pxGrid(7,7);for(let y=0;y<7;y++)for(let x=0;x<7;x++)if(rows[y][x]==='#')G[y][x]='#ff5f86';
   const u=pxURL(7,7,1,()=>G);artURL.set(k,u);return u;
 }
 function setCatch(el,ti){const u=ti>=0?catchURL(ti):'';el.style.backgroundImage=u?'url('+u+')':'';return el}
@@ -2219,6 +2275,7 @@ const fmtN=n=>Math.round(n).toLocaleString(LOC());
 function answerCount(p){const x=extIndex()[p.L];if((EXT[p.L]&&!tailPending(p.L))||!x||p.f)return entriesOf(p).length;return Math.max(entriesOf(p).length,x[1])}
 function askPrompt(){
   const p=curPrompt();
+  $('dive').classList.remove('rev');paintProgress();setText('airN',String(AIR_MS/1000));$('airN').classList.remove('low');
   setText('dProg',(D.i+1)+' / '+PROMPTS_PER_DIVE);setText('pcat',CATS[p.cat]);setCatIcon($('pIc'),p.cat);setText('pq',p.q);
   $('askBox').hidden=false;$('reveal').hidden=true;$('airBar').style.transform='scaleX(1)';$('airBar').classList.remove('low');
   const inp=$('ans');inp.value='';inp.className='ans';$('ansHint').className='hint';
@@ -2231,19 +2288,15 @@ function askPrompt(){
   inp.disabled=false;$('submit').disabled=false;$('ansHint').textContent='';
   focusInput(inp);
 }
-function focusInput(inp){try{inp.focus({preventScroll:true})}catch(e){}}
-function liveCheck(inp,p,hint){
-  const v=inp.value;if(!v.trim()){inp.className='ans';hint.textContent='';hint.className='hint';return}
-  const e=check(p,v);
-  if(e){inp.className='ans ok';hint.className='hint ok';hint.innerHTML='<span class="tick">✓</span> ';hint.appendChild(document.createTextNode(e.raw))}
-  else if(tailPending(p.L)){
-    // the rest of the list is still loading: don't say "not on the list" yet, and look again when it is in
-    inp.className='ans';hint.className='hint wait';hint.textContent=TR('Checking the deep answers…');hint._p=p;
-    const L=p.L,w=hint.id+'|'+L;
-    if(liveCheck.w!==w){liveCheck.w=w;extFull(L).then(()=>{liveCheck.w='';const q=hint._p;if(q&&q.L===L&&hint.className==='hint wait'&&!inp.disabled&&inp.value.trim())liveCheck(inp,q,hint)})}
-  }
-  else{inp.className='ans';hint.className='hint';hint.textContent=TR('Not on the list yet…')}
+// the row of squares at the top: a tier's colour for each prompt answered, pink for the one being asked
+function paintProgress(){
+  const el=$('dSqs');while(el.children.length<PROMPTS_PER_DIVE)el.appendChild(document.createElement('i'));
+  Array.prototype.forEach.call(el.children,(c,i)=>{const got=i<D.pts.length;c.className=got?'got':i===D.i?'now':'';c.style.setProperty('--c',got&&D.pts[i]>0?tierOf(D.rs[i]!=null?D.rs[i]:D.pts[i]).c:'#3a4a6c')});
 }
+function focusInput(inp){try{inp.focus({preventScroll:true})}catch(e){}}
+// While someone types, the game says nothing about the answer: no tick, no colour, no "not on the list". They find
+// out when they send it. Typing only clears what was said about the last try. (Dive and Brawl both use this.)
+function clearCheck(inp,hint){inp.className='ans';hint.className='hint';hint.textContent=''}
 // The answer isn't in what has loaded, but the rest of the list (its tail files) is still on its way: stop the air
 // clock, say so, and check again once it is in (8 s after the head at most) before saying it isn't on the list.
 function waitDeep(p){
@@ -2257,7 +2310,7 @@ function waitDeep(p){
     if(D.state==='typing'&&!G.paused)focusInput(inp);
   });
 }
-$('ans').addEventListener('input',()=>{if(D.state==='typing'){liveCheck($('ans'),curPrompt(),$('ansHint'));Snd.type()}});
+$('ans').addEventListener('input',()=>{if(D.state==='typing'){clearCheck($('ans'),$('ansHint'));Snd.type()}});
 $('ansForm').addEventListener('submit',e=>{e.preventDefault();submitDive(false)});
 // "Did you mean ...?": buttons under the box for a near miss; pressing one answers with it.
 function offerSuggestions(p,raw){
@@ -2274,11 +2327,10 @@ function submitDive(timeout,picked){
   const how=timeout||picked?'':check.how; // how the typed text matched; nothing to say when a "Did you mean" button was pressed
   if(!timeout&&!e){
     if(raw.trim()&&tailPending(p.L)){waitDeep(p);return}
-    if(raw.trim()){$('pcard').classList.remove('shake');void $('pcard').offsetWidth;$('pcard').classList.add('shake');offerSuggestions(p,raw);inp.className='ans bad';Snd.bad()}
+    if(raw.trim()){const f=$('ansForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');offerSuggestions(p,raw);inp.className='ans bad';Snd.bad()}
     return;
   }
   D.resolving=true;D.state='reveal';inp.disabled=true;$('submit').disabled=true;
-  $('pcard').classList.remove('sink');void $('pcard').offsetWidth;$('pcard').classList.add('sink');
   if(e)Snd.plop();else Snd.bad();
   const ans=e?e.n:'';
   D.ans.push(ans);
@@ -2325,10 +2377,10 @@ function deepestR(p,seed){
 function reveal(e,raw,pts,ri,k,n,typed){
   D.state='reveal';
   const p=curPrompt(),R=ri.R;
-  $('askBox').hidden=true;$('reveal').hidden=false;
+  $('askBox').hidden=true;$('reveal').hidden=false;$('dive').classList.add('rev');paintProgress();
   const a=$('rAns');a.className='rAns'+(e?'':' miss');a.textContent=e?e.raw:(raw.trim()?raw.trim().slice(0,30):TR('Out of air'));
   if(LK){if(e)LK.tiles(a,e.raw);if(R>=90)LK.cheer();else if(!e)LK.miss()}
-  const t=tierOf(R),tb=$('rTier');
+  const t=tierOf(R),tb=$('rTier');$('reveal').style.setProperty('--tc',e?t.c:'#ff8fa3');
   tb.hidden=!e;if(e){tb.textContent=t.n;tb.style.setProperty('--tc',t.c);tb.className='rTier t'+TIERS.indexOf(t)}
   // the catch: the tier's creature, and a ladder of the six tiers lit up to this one
   const ti=e?TIERS.indexOf(t):-1,rc=$('rCatch'),lad=$('rLad');
@@ -2351,19 +2403,22 @@ function reveal(e,raw,pts,ri,k,n,typed){
   setText('dPts',String(D.total));
   Sea.target=depthOf(D.total);
   // rarer answers get a bigger moment
-  if(R>=90){Snd.great();confetti()}else if(R>=70)Snd.great();else if(pts>0)Snd.good();
+  if(R>=90){Snd.great();confetti([t.c,t.c,'#e8eeff'])}else if(R>=70)Snd.great();else if(pts>0)Snd.good();
   const last=D.i>=PROMPTS_PER_DIVE-1;$('next').textContent=last?'See results':'Next';
   $('next').focus({preventScroll:true});
-  // moves on by itself; a little longer after a deep answer, and after a lure's line
-  clearTimeout(D.autoT);if(!last)D.autoT=setTimeout(()=>{if(D.state==='reveal'&&G.scene==='dive'&&!G.paused)nextPrompt()},(R>=70?6000:4500)+(ri.lure?1500:0));
+  D.shownAt=performance.now(); // it stays here until the diver presses Next
+  Sea.place();
 }
-$('next').addEventListener('click',nextPrompt);
+// a held Enter or a double tap on Dive must not skip the answer that has only just come up
+function pressNext(){if(performance.now()-(D.shownAt||0)>450)nextPrompt()}
+$('next').addEventListener('click',pressNext);
 $('rList').addEventListener('click',ev=>{
   const b=ev.target.closest('[data-pi]');if(b){openAnswers(+b.dataset.pi,b.dataset.ans||'');return}
   const h=ev.target.closest('.rhead');if(h)toggleRow(h.parentNode);
 });
 function nextPrompt(){
-  if(D.state!=='reveal')return;clearTimeout(D.autoT);
+  if(D.state!=='reveal')return;
+  for(const p of conf)p.a=Math.min(p.a,.12); // the next question starts with clear water
   D.i++;if(D.i>=PROMPTS_PER_DIVE)finishDive();else askPrompt();
 }
 // Results rows: question, your answer, its tier and points. Pressing a row opens that prompt's best answers (the
@@ -2371,16 +2426,17 @@ function nextPrompt(){
 // answer. The rows are built once per dive; a later call (a big answer file arriving) only refreshes what they
 // show, so an open row stays open and nothing jumps.
 const RES={key:'',online:false};
-// the dive log on the results screen: a column per prompt, as deep as the dive was after it, with the answer's
+// the dive log on the results screen: a line per prompt, down to where the dive was after it, with the answer's
 // catch at its tip (the share text keeps the emoji squares)
 function paintSq(el,pts,rs){
   el.textContent='';let sum=0;
+  for(const z of ZB){const l=document.createElement('i'),m=document.createElement('span');l.className='dz';l.style.setProperty('--f',seaFrac(z).toFixed(4));m.textContent=z===FLOOR?'':fmtM(z);l.appendChild(m);el.appendChild(l)}
   pts.forEach((p,i)=>{
     sum+=p||0;
-    const t=p>0?tierOf(rs[i]!=null?rs[i]:p):null,col=document.createElement('div'),bar=document.createElement('b'),tip=document.createElement('i');
-    col.className='dcol';col.style.setProperty('--f',seaFrac(depthOf(sum)).toFixed(4));col.style.setProperty('--i',i);
+    const t=p>0?tierOf(rs[i]!=null?rs[i]:p):null,col=document.createElement('div'),bar=document.createElement('b'),tip=document.createElement('i'),no=document.createElement('small');
+    col.className='dcol';col.style.setProperty('--f',seaFrac(depthOf(sum)).toFixed(4));col.style.setProperty('--i',i);col.style.setProperty('--c',t?t.c:'#2b3f68');no.textContent=i+1;
     if(t){tip.className='catch';setCatch(tip,TIERS.indexOf(t));col.title=TR(t.n)+' · '+fmtM(depthOf(sum))}else{tip.className='none';col.title=TR('No points')}
-    col.append(bar,tip);el.appendChild(col);
+    col.append(bar,tip,no);el.appendChild(col);
   });
 }
 function fillResults(online){
@@ -2437,7 +2493,7 @@ function fillBest(li,i){
   f.append(n,go);body.appendChild(f);
 }
 const LANDMARKS=[[332,'the deepest scuba dive'],[1000,'where sunlight ends'],[2992,'the deepest whale dive on record'],[3800,'the wreck of the Titanic'],[6000,'the start of the trenches'],[8848,'the height of Everest, upside down'],[10935,'the bottom of the Challenger Deep']];
-function landmarkFor(d){let t='';for(const [m,s] of LANDMARKS)if(d>=m)t=TR('Deeper than {s} ({m}).',{s:TR(s),m:fmtM(m)});return t}
+function landmarkFor(d){let t='';for(const [m,s] of LANDMARKS)if(d>=m)t=TR('Deeper than {s} ({m}).',{s:TR(s),m:fmtM(m).replace(' ','\u00a0')});return t}
 function shareText(){
   const depth=depthOf(D.total),best=Math.max(0,...D.rs.map((r,i)=>D.pts[i]>0?r:0));
   const head=D.daily?'Deepword '+D.day.replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3'):D.past?'Deepword '+D.past.replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3')+' '+TR('(replay)'):TR('Deepword practice');
@@ -2460,10 +2516,10 @@ function finishDive(){
   showStanding('');
   if(stand)stand.then(r=>{const text=standingText(r);STAND={day,text};if(G.scene==='results'&&D.daily&&D.day===day&&!D.on)showStanding(text)}).catch(()=>{});
   Sea.target=depth;
-  show('results');
+  show('results');$('results').firstElementChild.scrollTop=0;
   const days=store.get('days',{})||{},best=shownBest(days,+store.get('best',0)||0);
   setText('rKick',D.daily?'Daily Dive':D.past?'Past dive · '+niceDay(D.past):D.cat?TR('{c} practice',{c:TR(CATS[D.cat])}):'Practice dive');setText('rDate',new Date().toLocaleDateString(LOC(),{month:'short',day:'numeric'}));
-  setText('rDepth',fmtM(depth));setText('rZone',depth>=FLOOR?'You touched the bottom!':TR('{z} zone',{z:TR(z.n)}));setText('rMark',landmarkFor(depth));
+  setText('rDepth',fmtM(depth));setText('rTot',TR('{n} pts',{n:D.total}));setText('rZone',depth>=FLOOR?'You touched the bottom!':TR('{z} zone',{z:TR(z.n)}));setText('rMark',landmarkFor(depth));
   paintSq($('rSq'),D.pts,D.rs);
   fillResults(online);
   setText('rStreak',String(streakFrom(days)));setText('rBest',best?fmtM(best):fmtM(depth));setText('rDivers',online&&Daily.total?String(Daily.total):'–');
@@ -2490,9 +2546,9 @@ function showResultsOfToday(){
   for(const pi of D.picks)loadExt(P[pi].L).then(()=>{if(G.scene==='results'&&!D.on&&D.daily&&D.day===day)fillResults(false)});
   D.total=Math.round(days[day]/M_PER_PT);
   Sea.menu=false;Sea.build(strHash('reef'+day));Sea.d=Sea.target=days[day];
-  show('results');
+  show('results');$('results').firstElementChild.scrollTop=0;
   setText('rKick','Daily Dive');setText('rDate',new Date().toLocaleDateString(LOC(),{month:'short',day:'numeric'}));
-  setText('rDepth',fmtM(days[day]));setText('rZone',TR('{z} zone',{z:TR(zoneOf(days[day]).n)}));setText('rMark',landmarkFor(days[day]));paintSq($('rSq'),D.pts,D.rs);
+  setText('rDepth',fmtM(days[day]));setText('rTot',TR('{n} pts',{n:D.total}));setText('rZone',TR('{z} zone',{z:TR(zoneOf(days[day]).n)}));setText('rMark',landmarkFor(days[day]));paintSq($('rSq'),D.pts,D.rs);
   fillResults(false);
   setText('rStreak',String(streakFrom(days)));const best=shownBest(days,store.get('best',0));setText('rBest',best?fmtM(best):'–');setText('rDivers','–');$('shareMsg').textContent='';
   showStanding(STAND&&STAND.day===day?STAND.text:''); // only what this page worked out when the dive ended: nothing is read or saved for it
@@ -2600,14 +2656,14 @@ const Daily={ref:null,ok:false,day:'',total:0,
 };
 
 // ---- pause (practice only) ----
-function pauseDive(){if(G.scene!=='dive'||G.mode!=='practice'||G.paused)return;G.paused=true;D.left=Math.max(0,D.deadline-performance.now());clearTimeout(D.autoT);show('pause')}
+function pauseDive(){if(G.scene!=='dive'||G.mode!=='practice'||G.paused)return;G.paused=true;D.left=Math.max(0,D.deadline-performance.now());show('pause')}
 function resumeDive(){if(!G.paused)return;G.paused=false;D.deadline=performance.now()+D.left;show('dive');if(D.state==='typing')focusInput($('ans'))}
 $('resume').addEventListener('click',resumeDive);
 $('restart').addEventListener('click',()=>{G.paused=false;startDive(false)});
 $('pQuit').addEventListener('click',()=>{G.paused=false;toMenu()});
 
 function toMenu(){
-  clearTimeout(D.autoT);D.on=false;D.state='done';G.paused=false;
+  D.on=false;D.state='done';G.paused=false;
   Daily.disconnect();if(Net.refs)Net.leave();
   B.reset();
   Sea.menu=true;Sea.target=0;Sea.zoneSeen='';Sea.boat=true;
@@ -2950,7 +3006,7 @@ function applyRS(rs){
   setText('bRound','Round '+Math.max(1,rs.rn));setText('bAlive',(rs.pl.length-rs.out.length)+' swimming');
 }
 $('bForm').addEventListener('submit',e=>{e.preventDefault();sendBrawl()});
-$('bAns').addEventListener('input',()=>{const rs=B.rs;if(rs&&rs.ph==='round'&&rs.pr){liveCheck($('bAns'),makePrompt(rs.pr),$('bHint'));Snd.type()}});
+$('bAns').addEventListener('input',()=>{const rs=B.rs;if(rs&&rs.ph==='round'&&rs.pr){clearCheck($('bAns'),$('bHint'));Snd.type()}});
 function sendBrawl(){
   const rs=B.rs;if(!rs||rs.ph!=='round'||!rs.pr||B.myAns)return;
   if(rs.pl.indexOf(Net.uid)<0||rs.out.indexOf(Net.uid)>=0)return;
@@ -3133,13 +3189,13 @@ function frame(now){
   requestAnimationFrame(frame);
   if(G.hidden)return;
   const dt=Math.min(.1,(now-last)/1000);last=now;
-  Sea.frame(dt);updateDepthPill();
+  Sea.frame(dt);updateDepthPill();Ruler.draw();
   if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.opacity=0}
   if(zoneT>0){zoneT-=dt;if(zoneT<=0||G.scene!=='dive'){zoneT=0;$('zone').style.opacity=0}} // and gone as soon as the dive's screen is
   // dive clock
   if(G.scene==='dive'&&D.state==='typing'&&!G.paused){
-    const left=D.deadline-now,f=clamp(left/AIR_MS,0,1);$('airBar').style.transform='scaleX('+cells(f)+')';
-    if(f<.25)$('airBar').classList.add('low');
+    const left=D.deadline-now,f=clamp(left/AIR_MS,0,1);$('airBar').style.transform='scaleX('+cells(f)+')';setText('airN',String(clamp(Math.ceil(left/1000),0,AIR_MS/1000)));
+    if(f<.25){$('airBar').classList.add('low');$('airN').classList.add('low')}
     if(left<=5000&&left>0&&Math.floor(left/1000)!==Math.floor((left+dt*1000)/1000))Snd.tick();
     if(left<=0)submitDive(true);
   }
@@ -3160,17 +3216,17 @@ addEventListener('keydown',e=>{
   if(typing)return;
   if(e.code==='Space'||/^Arrow/.test(e.code))e.preventDefault();
   if(e.key==='m'||e.key==='M')setMuted(!muted);
-  if(e.key==='Enter'&&G.scene==='dive'&&D.state==='reveal')nextPrompt();
+  if(e.key==='Enter'&&!e.repeat&&tag!=='button'&&G.scene==='dive'&&D.state==='reveal')pressNext();
 });
 $('mute').addEventListener('click',()=>{ac();setMuted(!muted)});
 function openHelp(){G.helpUnder=G.scene;$('help').hidden=false;$('helpBtn').hidden=true}
-function closeHelp(){$('help').hidden=true;$('helpBtn').hidden=false;if(G.scene==='dive'&&D.state==='typing')focusInput($('ans'))}
+function closeHelp(){$('help').hidden=true;Ruler.key='';$('helpBtn').hidden=false;if(G.scene==='dive'&&D.state==='typing')focusInput($('ans'))}
 $('helpBtn').addEventListener('click',openHelp);$('helpClose').addEventListener('click',closeHelp);
 $('name').addEventListener('change',saveName);
 // touch screens: mark the body so layouts can adapt; no extra controls are needed for a typing game
 if(matchMedia('(pointer: coarse)').matches)document.body.classList.add('touch');
 addEventListener('touchstart',()=>document.body.classList.add('touch'),{once:true,passive:true});
-document.addEventListener('touchmove',e=>{if(!e.target.closest('.card,.pcard,.brev'))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('.card,.page,.pcard,.brev'))e.preventDefault()},{passive:false});
 
 // ---- boot ----
 resize();Sea.build(strHash('reef'+dayKey()));Sea.d=Sea.target=0;
@@ -3188,7 +3244,7 @@ requestAnimationFrame(frame);
 
 // Test hook: only for automated browsers.
 if(navigator.webdriver)window.__dw={norm,check,nearMiss,oneOff,score,rarityOf,pointsFor,tierOf,ranksOf,fullEntries,loadExt,EXT,suggest,canon,coreCount,shareText,openAnswers,picksFor,randomPicks,dayKey,P,BANK,listEntries,entriesOf,mapOf,judge,cleanRS,onNode,applyRS,makePrompt,pickBrawlPrompt,safeRe,brawlCandidates,streakFrom,D,B,G,Net,Sea,Daily,store,startDive,submitDive,nextPrompt,joinBrawl,toMenu,zoneOf,depthOf,SQ,rematch,startMatch,
-  rankInfo,said,known,extFull,gemPool,seafloorFind,tailPending,byN,dlev,foldA,absBand,sendBrawl,liveCheck,TIERS,CATS,RANK,MORE,DAILY_POOLS,
+  rankInfo,said,known,extFull,gemPool,seafloorFind,tailPending,byN,dlev,foldA,absBand,sendBrawl,clearCheck,TIERS,CATS,RANK,MORE,DAILY_POOLS,
   bestOf,deepestR,shownBest,standingText,showStanding,slotEntry,answerOrder,finishDive,showResultsOfToday,extGaveUp,RULES_FROM,fishHTML,fishGrid,lookOf,showEmote,
   setDay(d){D.day=d},setToday(k){DAY_TEST=/^\d{8}$/.test(k)?k:''},setAir(ms){D.deadline=performance.now()+ms},
   // setSeed: the dive's seed (which gem is the Seafloor find); setPools: swap the Daily eras, [['YYYYMMDD',[prompt indices]],…]
