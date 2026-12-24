@@ -264,9 +264,12 @@
       city/landmarks/mideast-lex2
       city/landmarks/lowereastdata
       city/landmarks/lowereastwest
+      city/landmarks/lowereastvillage
       city/landmarks/lowereast
       city/landmarks/lowereastphotos
       city/landmarks/lowereastown
+      city/landmarks/lowereastbank
+      city/landmarks/lowereastneon
       city/landmarks/lowereastchurch
       city/landmarks/lowereastnewdata
       city/landmarks/lowereastwestnew
