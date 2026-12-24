@@ -245,6 +245,7 @@
       vehicles
       parked
       doors
+      loose
       boats
       helis
       tops

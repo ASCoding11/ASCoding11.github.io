@@ -72,8 +72,12 @@ Mended:
   (`js/vehicles.js`) turns the car no more than the wheel asks: 0.6 s now. It lets go for the handbrake and beyond 9 to 18 degrees of slide, so drifts are as they were.
 - Kerbs: a knock in the picture, the pad and the ear, and up to 3.5 % of the speed.
 
+- Nothing hung or fell off. Now bumpers and bonnets do (`js/loose.js`, cut by `tools/cars/loose.mjs`; run it after `bake.mjs`): from about 45 km/h into a wall a bumper drags by one end with
+  sparks and the bonnet stands up; harder, they fly off, lie in the road and are kicked along. A part is two more places in the cars' own draw (its outside and, mirrored, its inside), so no
+  new draw call. A car that has lost one keeps six dents, not eight. Trucks, buses and two-wheelers lose nothing. The engine is painted on, flat; no part throws a shadow.
+
 Still missing, worst first:
-- Damage is dents, glass, lamps, tyres and smoke. Nothing hangs or falls off: no loose bumper, bonnet or door.
+- Doors and boot lids don't come loose.
 - A nudge at walking pace makes the other driver stop and get out for ten seconds, and the queue behind waits. In GTA they mostly swear and drive on (`js/traffic.js`).
 - No look back over the shoulder on a button, and no choice of near or far camera at the wheel.
 - No tyre marks or smoke worth the name from a slide on Medium: not looked at closely.
@@ -99,5 +103,5 @@ Still missing, worst first:
 `tests/cans.js`, `tests/couriers.js` (`ROUNDS=6`: short), `tests/stops.js` (`PLACE=x,z`; `BARE=1` is the control in which buses break the shelters), `tests/lines.js` (bus boards and the bus lane; `SHORT=1`, `HOUR=22`), `tests/joints.js` (cars don't swing round where lanes shift, 7 minutes),
 `tests/traffic-check.js x,z minutes seed` (plain node; `LOG=swing` says where cars swing), `tests/transit.js` (pictures with `LOOK=ferry,small,tram,train HOUR=21.5`), `tests/cars-load.js` (MB before the title, 5 minutes),
 `tests/riders.js` (`HOUR=22`), `tests/trunks.js` (trees in parked cars or lanes), `tests/cars-feel.js` (plain node: weight, slides, damage, a line a car), `tests/cars-touch.js` (`TOUCH=1 W=844 H=390` and `W=390 H=844`),
-`tests/cars-drive.js` (a drive as a player has it: `KIND=van PAD=1 LEG=blocks|village|fdr|down MIN=3`), `tests/cars-horn.js` (horn, two keys at once, kerbs), `tests/doors.js` (needs `js/board.js`),
+`tests/cars-drive.js` (a drive as a player has it: `KIND=van PAD=1 LEG=blocks|village|fdr|down MIN=3`), `tests/cars-horn.js` (horn, two keys at once, kerbs), `tests/doors.js` (needs `js/board.js`), `tests/cars-loose.js` (`KIND=van`),
 `tests/cars-cost.js` (triangles the cars cost, `Q=low`), `tests/stand.js` (every kind stands on the road in a real street: run it whenever `RP.W.ground` changes). New materials go at the end of the table in `materials.mjs` only.
