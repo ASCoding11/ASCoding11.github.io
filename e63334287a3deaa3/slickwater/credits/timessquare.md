@@ -155,3 +155,39 @@ By hand, `js/city/landmarks/sideown.js`, 19 houses, among them **214 W 43rd** (t
 | 42nd Street New York 201; 42nd Street, Manhattan (5562891623); 42nd Street, New York with Loews and AMC Empire 25 - panoramio; 42ndStreetNightscape; 8th Avenue looking northeast from 42nd Street | Jérôme, GFDL; InSapphoWeTrust, CC BY-SA 2.0; qwesy qwesy, CC BY 3.0; Boston, CC BY-SA 3.0; Franz Golhen, public domain | the street as a whole |
 
 Outlines and roof heights: the City's 3D model. Heights inside a front were read off the photographs and can be half a metre out. Guesses: the shops' floors, which colour each window of the studios takes at night, where each single panel of the hotel's folded wing changes colour. The photographs are from 2004 to 2023; signs have changed since.
+
+## The square itself, compared with photographs from the same spots (December 2026)
+
+Looked at on Wikimedia Commons only (`tools/photos/commons.py`); no picture or part of one is in the game. Mended after them: the paving of 2016 (`timessquare-paving.js`: charcoal slabs, steel discs, white strips,
+paler speckled slabs in Duffy Square), the two statues' plinths and beds, 1501 Broadway from the walk to the globe (`timessquare-paramount.js`), the boards and the glass drum of the hotel at 45th Street,
+the colours and bands of 4 Times Square, 1500, 1540 and 1560 Broadway, the bent board over the shoemaker's.
+Our guesses: which slab lies where, where the gratings are, the pale panes of 1540 Broadway, the backs of the buildings. The statues are stand-ins of our own, not copies.
+
+- 1501 Broadway (55284019580).jpg (Ajay Suresh, CC BY 4.0)
+- 2024 in Times Square 20240523.jpg (颐园居, CC BY-SA 4.0)
+- 2025-10-19 02.41.42 Choi Kwang-mo Nongshim Shin Ramyun Light Ups New York Times Square with KPop Demon Hunters.jpg (Choikwangmo25, CC0)
+- At New York City 2024 098.jpg (Photograph by Mike Peel (www.mikepeel.net)., CC BY-SA 4.0)
+- Bertelsmann Building Times Square 001.jpg (Kidfly182, CC BY-SA 4.0)
+- Broadway (9073682978).jpg (Matias Garabedian from Montreal, Canada, CC BY-SA 2.0)
+- Clock on the Paramount Building (4672393664).jpg (Tony Hisgett from Birmingham, UK, CC BY 2.0)
+- Conde Nast building (8831669074).jpg (Filip Maljković from Pancevo, Serbia, CC BY-SA 2.0)
+- Condé Nast Building Times Square.jpg (Kidfly182, CC BY-SA 4.0)
+- Father Duffy by Charles Keck (May 2023).JPG (author as named on the file page, CC0)
+- George M. Cohan by Georg Lober - DSC06435.JPG (Daderot, Public domain)
+- George M Cohan statue and Duffy Square.jpg (Beyond My Ken, GFDL)
+- Good Riddance Day 2024 14.jpg (SWinxy, CC BY 4.0)
+- Good Riddance Day 2024 15.jpg (SWinxy, CC BY 4.0)
+- Maersk Drilling stock exchange.jpg (MaerskDrilling1972, CC BY-SA 4.0)
+- NYC 43 1 (6629462385).jpg (Javier Losa, CC BY 2.0)
+- New York Marriott Marquis (54077363060).jpg (ajay_suresh, CC BY 2.0)
+- New York, New York (2327070063).jpg (Jazz Guy from New Jersey, United States, CC BY 2.0)
+- Nova iorque (16082733527).jpg (Gabriel Fernandes from São Paulo, Brasil, CC BY-SA 2.0)
+- Summer Solstice Mind Over Madness Yoga in Times Square.jpg (MsGeverett, CC BY-SA 4.0)
+- Times Square - New York, NY, USA - August 2015 02.jpg (Giorgio Galeotti, CC BY 4.0)
+- Times Square Marriott by Matthew Bisanz.JPG (MBisanz talk, GFDL)
+- Times Sq Apr 2017 05.jpg (Epicgenius, CC BY-SA 4.0)
+- Times Sq Apr 2017 08.jpg (Epicgenius, CC BY-SA 4.0)
+- Times Sq Nov 2021 106.jpg (Epicgenius, CC BY-SA 4.0)
+- 2024-06-17 10 13 52 View north from near the intersection of Broadway and 43rd Street in Times Square, Manhattan, New York City, New York.jpg (Famartin, CC BY-SA 4.0)
+- 2024-06-17 10 15 14 View south-southwest from near the intersection of 7th Avenue, Broadway and 44th Street in Times Square, Manhattan, New York City, New York.jpg (Famartin, CC BY-SA 4.0)
+- 2024-06-17 10 18 23 View north-northeast from near the intersection of 7th Avenue, Broadway and 45th Street in Times Square, Manhattan, New York City, New York.jpg (Famartin, CC BY-SA 4.0)
