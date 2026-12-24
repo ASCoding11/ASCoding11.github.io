@@ -144,6 +144,7 @@
       city/landmarks/chelsealofts
       city/landmarks/chelsearest
       city/landmarks/villageblocksdata
+      city/landmarks/villagebigdata
       city/landmarks/villagecolours
       city/landmarks/midwest-blocks
       city/landmarks/midwest13
@@ -174,6 +175,8 @@
       city/landmarks/villagesown
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
+      city/landmarks/villagebig
+      city/landmarks/villagesfinish
       city/landmarks/chelsea-own
       city/landmarks/chelsea-tall
       city/landmarks/chelsea-found
