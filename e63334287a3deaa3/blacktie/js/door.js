@@ -42,7 +42,7 @@
   // the harbour's men, ordinary guards: [id, type, x, z, y or null, yaw]
   var HARBOUR = [['h1', 'sentry', -6, 13, null, 1.2], ['h2', 'sentry', 7.5, 15.5, null, -1.4], ['h4', 'sentry', 21, 25.5, null, -1.8], ['h5', 'sentry', 30, 26, null, -1.8]];
   var LATE = [['sentry', 32, 40], ['sentry', 33, 53]];   // (they come along the mole as you set out for it)
-  var LOCK = 84, COMERS = [4, 16, 31, 44, 57], LAMPS = [28, 54], SIGNAL = { easy: 12, normal: 8, hard: 7 }, LANDED = [3, 5], SHORT = { easy: 30, normal: 18, hard: 14 };   // s she needs for the lock on the launch's chain; when somebody comes for her meanwhile, when one comes to signal, how long his lamp has to burn, when those he has called come, and how long there is to free her after that
+  var LOCK = 84, COMERS = [4, 16, 31, 44, 57], LAMPS = [28, 54], SIGNAL = { easy: 11, normal: 7, hard: 6 }, LANDED = [3, 5], SHORT = { easy: 30, normal: 18, hard: 14 };   // s she needs for the lock on the launch's chain; when somebody comes for her meanwhile, when one comes to signal, how long his lamp has to burn, when those he has called come, and how long there is to free her after that
   var OUTS = [V(-27, 12), V(-5, -66), V(62, -12, 13), V(8, -10), V(33, 30), V(18, -40), V(-36, -26)];   // where she would be led to: a car, a lane, a side door
   var SEA = { high: [V(-37, 54, 0), V(-36, 84, 0), V(-34, 230, 0)], harbour: [V(10, 74, 0), V(-15, 103, 0), V(-34, 230, 0)] };   // round the rocks off the beach, or round the end of the breakwater
   var _v = new T.Vector3(), _s = new T.Vector3();
