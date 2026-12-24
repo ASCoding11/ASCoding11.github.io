@@ -63,7 +63,7 @@ class Bake:
     # ------------------------------------------------ what light meets: triangles, each with the samples at its corners
     def scene(B):
         R = B.R; V, base, emA, src, ch = [], [], [], [], []   # src: how to find a hit's sample; ch: (start, w, h, s0 t0 .. s2 t2)
-        R.T = [f for f in R.F if f.two != 'mul']   # (stains are not there for the light)
+        R.T = [f for f in R.F if f.two != 'mul' and not getattr(f, 'air', None)]   # (stains are not there for the light, nor what is too small to matter)
         for f in R.T:
             r, c = f.P.shape[:2]; i, j = np.meshgrid(np.arange(c - 1), np.arange(r - 1)); i, j = i.ravel(), j.ravel()
             if f.poly:
@@ -298,4 +298,5 @@ def run(id, q):
 import spots as _spots
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if x[0] != '-']
-    for i in a: run(i, QUICK if '--quick' in sys.argv else Q)
+    from coarse import coarse
+    for i in a: run(i, QUICK if '--quick' in sys.argv else Q); coarse(f'{OUT}/{i}.bin')   # (what Low draws)

@@ -28,8 +28,13 @@
     function bit(u0, u1, v0, v1, s) { var Q = [at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)]; k.poly(Q, s, { n: [1, 0, 0] }); k.poly(Q.slice().reverse(), s, { n: [-1, 0, 0] }); }
     for (var i = 0; i < 7; i++) bit(i < 4 ? 0.42 : 0, 1, i / 7, (i + 1) / 7, i % 2 ? 'vWhite' : 'wpRed'); bit(0, 0.42, 0, 4 / 7, 'wpBlue');
   }
+  // what descriptions say these fronts are made of, where the aerial photos had only the roof to go by: red brick with terracotta (1885), grey schist with limestone round everything
+  // (1902; the church behind that front is red brick), brick with a roof of slates in scales (1872)
+  var FACT = { '451 WEST 51': ['red', 'brick', '#8d4d3a', 'fpT2'], '503 WEST 40': ['schist', 'stone', '#6c6b66', 'wpPale'], "423 WEST 46": ['red', 'brick', '#8a4a38', 'wpTrim'] };
+  S('fpT2', { kind: 0, tex: 'stucco', wall: '#a8644a', rough: 0.7, grit: 0.4 }); S('wpPale', { kind: 0, tex: 'stone', wall: '#c4bdab', jw: 1, jh: 0.5, grit: 0.4 });
   V.WPUBLIC.forEach(function (c, ci) {
-    var h = hash(c[0]), kind = c[3], T = c[9], F = c[10], f = F[0], l = f[4], top = Math.max.apply(null, T.map(function (t) { return t[1]; })), low = T[0][1], ch = kind[0] === 'g' || kind === 'r', pt = kind[0] === 'g', w = style(c, ch ? 'g' : kind === 's' ? 's' : kind === 'o' ? 'o' : 'c'), tr = /brown|red|orange/.test(c[6]) ? 'wpTrim' : c[7] === 'brick' ? 'wpTrim' : 'wpGrey';
+    var fact = FACT[c[0]]; if (fact) c.splice(6, 3, fact[0], fact[1], fact[2]);
+    var h = hash(c[0]), kind = c[3], T = c[9], F = c[10], f = F[0], l = f[4], top = Math.max.apply(null, T.map(function (t) { return t[1]; })), low = T[0][1], ch = kind[0] === 'g' || kind === 'r', pt = kind[0] === 'g', w = style(c, ch ? 'g' : kind === 's' ? 's' : kind === 'o' ? 'o' : 'c'), tr = /brown|red|orange/.test(c[6]) ? 'wpTrim' : c[7] === 'brick' ? 'wpTrim' : 'wpGrey'; if (fact) tr = fact[3];
     var two = kind === 'g2', side = !two && ch && l > 14, tw = two ? l * 0.26 : side ? Math.min(6, l * 0.3) : 0, eave = ch ? Math.min(low, top * (tw ? 0.56 : 0.66)) : 0, ridge = tw ? top * 0.82 : top, a = side ? tw : two ? tw : 0, b = two ? l - tw : l, dw = Math.min(3, (b - a) * 0.28), ds = Math.max(1.6, Math.min(3.4, eave * 0.32, eave * 0.62 - 1.15 - dw * (pt ? 0.87 : 0.5))), depth;
     function towers(fn) { if (two) { fn(tw / 2); fn(l - tw / 2); } else if (side) fn(tw / 2); }
     // the nave stands behind the front, as deep as the outline goes
@@ -65,6 +70,14 @@
           k.box(m, -0.1, 0.16, 0.16, ridge + 0.6, ridge + 2.5, 'vIron', P0); k.box(m, -0.1, 0.95, 0.16, ridge + 1.6, ridge + 1.78, 'vIron', P0); towers(function (q) { opening(k, q, tw * 0.36, top - tw * 1.05, top - tw * 0.6, pt, 'wpRoll', tr, true, 0.03); [eave * 0.45, eave].forEach(function (y) { V.slab(k, q - tw / 2, q + tw / 2, y, y + 0.35, 0.22, tr); }); [-1, 1].forEach(function (d) { V.slab(k, q + d * (tw / 2 - 0.4) - 0.4, q + d * (tw / 2 - 0.4) + 0.4, 0, top - 0.4, 0.3, w + 'P', { top: false }); }); if (two) opening(k, q, tw * 0.3, 0.6, 2.7, pt, 'wpDoor', tr, true, 0.03); V.slab(k, q - tw / 2, q + tw / 2, top - tw * 1.25, top - tw * 1.15, 0.25, tr); V.slab(k, q - tw / 2, q + tw / 2, top - 0.4, top, 0.3, tr, { under: true }); });
           if (name) { var z = Math.min(0.42, W * 0.48 / V.width(name, 1)); V.text(k, name, m, eave * 0.62 - 0.72, z, 0.12, tr === 'wpTrim' && c[7] === 'brick' ? 'vWhite' : 'vBlack', { w: 1.2 }); }
           V.slab(k, a + 1.1, a + 2.3, 1.2, 2.5, 0.12, 'vBlack');
+          if (c[0] === '451 WEST 51') {   // Romanesque: a stair of little arches up the gable, bands of terracotta, round windows in a row over the doors
+            for (i = 0; i < 9; i++) { x = a + (i + 0.5) * W / 9; var gy = eave + 0.2 + (ridge - eave) * (1 - Math.abs(x - m) / (W / 2)) - 1.7; if (gy > eave * 0.9) opening(k, x, W / 9 * 0.62, gy - 0.6, gy, false, 'wpRoll', tr, true, 0.05); } [0.3, 0.56].forEach(function (q) { V.slab(k, a, b, eave * q, eave * q + 0.3, 0.3, tr); });
+          }
+          if (c[0] === '503 WEST 40') {   // the saint stands in the gable under a small canopy; pale stone round the corners of both towers
+            var sy = ridge - 3.6; opening(k, m, 1.5, sy - 0.6, sy + 1.5, true, 'wpRoll', tr, true, 0.12); k.lathe(m, 0.55, [[0.4, sy - 0.6], [0.34, sy - 0.3], [0.3, sy + 0.6], [0.36, sy + 1], [0.12, sy + 1.2], [0.17, sy + 1.4], [0, sy + 1.62]], 7, tr); V.slab(k, m - 0.7, m + 0.7, sy - 1, sy - 0.6, 0.95, tr, { under: true });
+            towers(function (q) { [-1, 1].forEach(function (d) { for (var y = 0.6; y < top - 1; y += 1.5) V.slab(k, q + d * (tw / 2 - 0.35) - 0.35, q + d * (tw / 2 - 0.35) + 0.35, y, y + 0.75, 0.34, tr); }); });
+          }
+          if (c[0] === '423 WEST 46') for (i = 0; i < 5; i++) V.slab(k, a, b, 1.6 + i * eave * 0.17, 1.78 + i * eave * 0.17, 0.07, i % 2 ? 'vBlack' : tr);   // courses of black and pale brick
         } else if (kind === 'f') {
           var n = l > 13 ? 2 : 1, dw2 = Math.min(4, l / n - 2.4); for (i = 0; i < n; i++) { x = (i + 0.5) * l / n; k.quad([x - dw2 / 2, 0.05, 0.12], [x + dw2 / 2, 0.05, 0.12], [x + dw2 / 2, 3.9, 0.12], [x - dw2 / 2, 3.9, 0.12], 'wpRed', P0); [0.9, 1.75, 2.6].forEach(function (y) { V.slab(k, x - dw2 / 2, x + dw2 / 2, y, y + 0.07, 0.17, 'vBlack'); }); k.quad([x - dw2 * 0.4, 2.8, 0.15], [x + dw2 * 0.4, 2.8, 0.15], [x + dw2 * 0.4, 3.4, 0.15], [x - dw2 * 0.4, 3.4, 0.15], 'wpGlass'); [-1, 1].forEach(function (d) { V.slab(k, x + d * (dw2 / 2 + 0.3) - 0.3, x + d * (dw2 / 2 + 0.3) + 0.3, 0, 4.1, 0.35, tr); k.box(x + d * (dw2 / 2 + 0.3), 0.55, 0.3, 0.3, 3.1, 3.6, 'glow', P0); }); V.slab(k, x - dw2 / 2 - 0.8, x + dw2 / 2 + 0.8, 4.1, 5, 0.42, tr, { under: true }); V.text(k, i ? 'LADDER' : 'ENGINE', x, 4.32, 0.48, 0.46, 'wpRed', { w: 1.5 }); } flag(k, m, 6.4);
         } else if (kind === 'p') {
@@ -92,7 +105,7 @@
   });
 
   // Fifth Avenue Presbyterian Church, 55th Street, 1875: red-brown stone, a steep roof, the tall spire on the corner and a small one beside it, the church house at its back.
-  // Heights and outline are read off the laser scan (ridge 30, eaves 18.5, the spire about 86, the small one 54); openings and stonework are from memory
+  // Heights and outline are read off the laser scan (ridge 30, eaves 18.5, the spire about 86, the small one 54); that it has a clock in the tower and doors on both streets is on record, how the openings and the stonework look is from memory
   S('fpP', { kind: 0, tex: 'stone', wall: '#7d5b4a', jh: 0.45, jw: 1 }); S('fpT', { kind: 0, tex: 'stone', wall: '#94705c', jh: 0.4, jw: 0.9 }); S('fpW', { kind: 5, bay: 6.2, fh: 18.5, w: 2.1, h: 11, sill: 3.4, n: 1, px: 2, py: 6, dep: 0.45, fr: 0.08, tex: 'stone', wall: '#7d5b4a', mu: '#5d4437', jh: 0.45, jw: 1, bl: 0, e: 1.6, gl: '#8290a8' }); S('fpH', { kind: 1, bay: 3.1, fh: 4.4, w: 1.35, h: 2.5, sill: 0.9, px: 2, py: 2, dep: 0.25, tex: 'stone', wall: '#7d5b4a', mu: '#4d392f', jh: 0.45, jw: 1, bl: 0.3, e: 0.7 });
   (function () {
     var X1 = 566.8, Z0 = -840.6, Z1 = -812.9, M = (Z0 + Z1) / 2, W = Z1 - Z0, R = function (a, b, c, d) { return [a, d, c, d, c, b, a, b]; };
@@ -112,6 +125,7 @@
         t = L.wound(R(561, Z0 - 0.2, 567.6, -834.4)); V.hard(k, t, 0, 36.4); k.prism(t, 0, 36.4, 'fpP', { plain: true }); k.cap(t, 36.4, 'fpT'); k.cornice(t, 35.8, [[0, 0], [0.35, 0.2], [0.35, 0.6], [0, 0.8]], 'fpT'); spire(k, 564.3, -837.5, 3, 36.4, 54.5);
         // big openings, seen from afar: the great window, the belfries
         front(k); opening(k, 0.6, 7.2, 9.6, 14.6, true, 'wpGlass', 'fpT', false, 0.05); opening(k, -9.1, 3, 34, 41, true, 'wpRoll', 'fpT', false, 1.2); opening(k, 10.6, 1.9, 25, 30, true, 'wpRoll', 'fpT', false, 0.8); k.at(562.7, -812.2, 0); opening(k, 0, 3, 34, 41, true, 'wpRoll', 'fpT', false); k.at(562.7, -823.4, PI); opening(k, 0, 3, 34, 41, true, 'wpRoll', 'fpT', false); k.at(557.4, -817.8, -PI / 2); opening(k, 0, 3, 34, 41, true, 'wpRoll', 'fpT', false); k.at();
+        [[562.7, -812.2, 0], [568, -817.8, PI / 2]].forEach(function (c) { k.at(c[0], c[1], c[2]); [[1.85, 'fpT', 0.1], [1.5, 'clockface', 0.16]].forEach(function (r) { var P = [], i; for (i = 0; i < 20; i++) P.push([Math.cos(i * PI / 10) * r[0], 45.8 + Math.sin(i * PI / 10) * r[0], r[2]]); k.poly(P, r[1], { n: [0, 0, 1] }); }); }); k.at();
       },
       detail: function (k) {
         front(k); var i, x;

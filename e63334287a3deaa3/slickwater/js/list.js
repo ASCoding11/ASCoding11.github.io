@@ -127,6 +127,7 @@
       city/landmarks/villagesknown
       city/landmarks/villageplain
       city/landmarks/villageplainwest
+      city/landmarks/eastsiderows
       city/landmarks/mideast-rows
       city/landmarks/midwest-rows
       city/landmarks/villages
@@ -166,6 +167,7 @@
       city/landmarks/villagesleft
       city/landmarks/chelsea-own
       city/landmarks/chelsea-tall
+      city/landmarks/chelsea-found
       city/landmarks/chelsearoofs
       city/landmarks/chelsea-roofs
       city/landmarks/villagesmarks
@@ -181,9 +183,12 @@
       city/landmarks/downtownmore
       city/landmarks/downtowntowers
       city/landmarks/timessquare-avenues
+      city/landmarks/sixthavenue
       city/landmarks/fultonstreet
       city/landmarks/downtownplaces
       city/landmarks/downtownbway
+      city/landmarks/downtowncourts
+      city/landmarks/downtownwest
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
@@ -201,9 +206,11 @@
       city/landmarks/lowereastown
       city/landmarks/lowereastchurch
       city/landmarks/eastsidedata
+      city/landmarks/eastsidedata2
       city/landmarks/eastsidebays
       city/landmarks/eastside
       city/landmarks/eastsidetowers
+      city/landmarks/eastsidelofts
       city/landmarks/eastside-own
       city/landmarks/mideast-corners
       city/landmarks/walls`,
@@ -239,6 +246,7 @@
       cars
       vehicles
       parked
+      doors
       boats
       helis
       tops
@@ -419,6 +427,7 @@
       menu
       locker
       mycars
+      photo
       roofads
       credits
       here

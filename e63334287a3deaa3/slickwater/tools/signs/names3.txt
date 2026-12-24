@@ -99,8 +99,8 @@ supermarket|*|Leafy Greenhorn|NATURAL GROCERS|r|c|white/darkgreen/darkgreen
 healthfood gourmet|*|Prana Drama Natural Foods|BULK · ORGANIC|r|p|green/cream/yellow
 bank|*|Hudson Mutual|ATM|m|c|blue/white/white
 bank|*|Hudson Mutual|ATM|m|c|blue/white/white
-bank|*|Citadella|BANKING|m|c|white/blue/red
-bank|*|Bank of Amerigo|FINANCIAL CENTER|m|c|white/navy/red
+bank|*|Under The Mattress|SAVINGS, SLIGHTLY SAFER|m|c|purple/white/yellow
+bank|*|Peg Leg Savings|A LEG UP SINCE 1653|m|c|white/darkgreen/orange
 bank|*|Loyalty Trust|CONVENIENT-ISH BANKING|m|c|green/white/white
 bank|*|Fort Amsterdam Savings|CHARTERED 1829|z|g|black/gold/gold
 bank|*|First & Last National|BANK|z|h|navy/white/white
@@ -125,7 +125,7 @@ ship|*|Pack Mule Shipping|MAILBOXES · NOTARY|m|b|brown/yellow/white
 post|*|UNITED POST OFFICE|10001-ISH|o|c|navy/white/red
 stationer|*|Prince & The Paper|STATIONERY · CARDS|y|p|cream/maroon/maroon
 stationer|*|Stationary Stationers|OFFICE SUPPLY|o|p|white/maroon/maroon
-newsagent|*|Glossy Pages|MAGAZINES · NEWS|b|a|white/red/blue
+fabric|*|Material Alibi|FABRICS BY THE YARD|f|p|navy/cream/yellow
 smoke|*|SMOKE SHOP|CIGARS · PIPES · LIGHTERS|a|n|green/yellow/red
 smoke|*|Smoke Signals Cigar Co.|TOBACCONIST|z|g|brown/gold/gold
 smoke|*|Puff The Magic Wagon|SMOKE · GIFTS|k|n|purple/lime/white

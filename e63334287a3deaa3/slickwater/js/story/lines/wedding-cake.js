@@ -86,6 +86,16 @@ jonah: You can't lose people gently!
 mara: You'd be surprised.
   > Te sorprendería.
 
+== decoy story
+scanner radio: White bakery van, reported stolen by a bakery. We have it on Canal Street, going the wrong way.
+  > Camioneta blanca de panadería, robada a una panadería. La tenemos en Canal, en sentido contrario.
+jonah: That's not us.
+  > Esos no somos nosotros.
+mara: That's Winnie's nephew.
+  > Es el sobrino de Winnie.
+scanner radio: Driver says he's never baked anything in his life.
+  > El chofer dice que no ha horneado nada en su vida.
+
 == arrive story
 mara: That's his case. Under the top table, with the chain on.
   > Ese es su maletín. Bajo la mesa principal, con la cadena puesta.
@@ -111,6 +121,12 @@ jonah: I can see that!
   > ¡Ya lo veo!
 mara radio: So keep them there.
   > Pues que sigan así.
+{?bestcards} jonah: Wait. I've got his cards. From the barber.
+  > Espera. Tengo sus tarjetas. Las de la peluquera.
+{?bestcards} mara radio: Are they any good?
+  > ¿Sirven?
+{?bestcards} jonah: They're numbered.
+  > Están numeradas.
 [do speech]
 
 # --- the speech
@@ -175,8 +191,17 @@ jonah: Now, marriage. What is marriage?
   > (Tierno) "Llegar"
 - (Risky) "A contract" -> r2
   > (Arriesgado) "Un contrato"
+{?bestcards} - (His card) "Card one: a joke" -> card1
+  > (Su tarjeta) "Tarjeta uno: un chiste"
 * "It's a question I ask you" -> x2
   > "Es una pregunta que les hago"
+== card1
+jonah: "Marriage is a contract, so Prentiss made her sign it twice. Pause for laugh."
+  > "El matrimonio es un contrato, así que Prentiss la hizo firmar dos veces. Pausa para risas."
+[wait 1]
+guest: Ha! He read the pause!
+  > ¡Ja! ¡Leyó la pausa!
+[do room 38]
 == k2
 jonah: It's turning up. That's all. You can be late. But you turn up.
   > Es llegar. Nada más. Puedes llegar tarde. Pero llegas.
@@ -208,8 +233,18 @@ jonah: And Philippa. Philippa...
   > (Tierno) "Te mereces a alguien maravilloso"
 - (Risky) "Blink twice if you need help" -> r3
   > (Arriesgado) "Parpadea dos veces si necesitas ayuda"
+{?bestcards} - (His card) "Card four: the bachelor party" -> card4
+  > (Su tarjeta) "Tarjeta cuatro: la despedida"
 * "What a dress" -> x3
   > "Qué vestido"
+== card4
+jonah: "The bachelor party." And then it's all crossed out. In a lawyer's pen.
+  > "La despedida de soltero." Y todo lo demás está tachado. Con pluma de abogado.
+philippa: Crossed out by who?
+  > ¿Tachado por quién?
+cole: Legal reasons.
+  > Motivos legales.
+[do room 40]
 == k3
 jonah: You deserve someone wonderful. And I hope he's... I hope you've told him that.
   > Te mereces a alguien maravilloso. Y espero que él... espero que se lo hayas dicho.
@@ -367,8 +402,10 @@ jonah: To the happy couple!
 [do run]
 
 == bestman story
-bestman: Sorry I'm late, the bathroom door... I'm the best man.
+{?!bestcards} bestman: Sorry I'm late, the bathroom door... I'm the best man.
   > Perdón por la demora, la puerta del baño... Soy el padrino.
+{?bestcards} bestman: Sorry! There was a towel. It was very warm. I'm the best man. She only did half.
+  > ¡Perdón! Había una toalla. Muy calientita. Soy el padrino. Solo me afeitó la mitad.
 [wait 1.1]
 guest: Then who's that?
   > ¿Entonces quién es ese?

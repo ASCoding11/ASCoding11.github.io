@@ -8,6 +8,18 @@
   function leg(mm, from, to) { var a = K.at(from), b = K.at(to), r = RP.Roads && RP.Roads.route(a.x, a.z, b.x, b.z); mm.hotT = (r ? r.L : 1300) / RUN + 60; mm.wasCold = false; }
   function soup(mm, dt) { if (mm.hotT == null || mm.wasCold) return; mm.hotT -= dt; K.meter('Soup', Math.max(0, mm.hotT / 150), mm.hotT < 25); if (mm.hotT <= 0) { mm.wasCold = true; mm.cold = (mm.cold || 0) + 1; K.meter(null); K.bark('cold'); } }
   function given(mm) { mm.hotT = null; K.meter(null); }
+  // the elbow of Doyers Street: Winnie's chair stands under the barber's pole of number 15, and whoever runs by can't see round the corner until he's round it
+  var DOY = { x: 1404.9, z: 4725.0, yaw: 2.06 };
+  function low(x, z) { var W = RP.W; return W && W.ground ? W.ground(x, z, (W.terrainH ? W.terrainH(x, z) : 0) + 1.4).y : 0; }
+  function chair(f, r) { var s = Math.sin(DOY.yaw), c = Math.cos(DOY.yaw), x = DOY.x + s * f + c * r, z = DOY.z + c * f - s * r; return { x: x, y: low(x, z), z: z, yaw: DOY.yaw }; }
+  function shop(mm) {
+    K.person(mm, 'winnie', chair(0.1, 1)); mm.lots = mm.lots || []; if (!RP.Yard || !RP.Yard.lot || mm.lots.some(function (l) { return l.id === 'chair'; })) return;
+    try { var q = chair(-0.3, 0), L = RP.Yard.lot('story chair', { x: q.x, z: q.z, yaw: q.yaw }); L.add('foldchair', 0, 0, 0, { y: q.y }); L.done(); L.near(true); L.id = 'chair'; mm.lots.push(L); } catch (e) { console.error(e); }
+  }
+  function sit() { var p = RP.G.player; if (p.vel) p.vel.set(0, 0, 0); if (p.cur && p.cur !== 'fists' && RP.Player.equip) RP.Player.equip(p, 'fists', true); if (p.actor && p.actor.act) p.actor.act('sit', { fade: 0 }); }
+  function runby(mm, dt) {                                                       // two men, off round the corner and past her nose
+    if (!mm.by) return; mm.by.forEach(function (h, n) { var m = mm.men[n ? 'guard1' : 'guard']; if (m) K.go(h, m, n ? { x: 1400, z: 4694 } : { x: 1398.6, z: 4690 }, 5, dt); });
+  }
   function tip(mm, id, at) { K.use(mm, 'tip' + id, at, 'Take the envelope', 0, function () { mm.tips = (mm.tips || 0) + 1; RP.Cash.add(40, 'tip'); }); }
   function ride(o) {
     return { id: o.id, text: o.text, sub: o.sub, at: function () { var a = K.spot(o.spot, o.to); return { x: a.x, y: a.y, z: a.z, r: 7 }; }, checkpoint: true,
@@ -17,7 +29,7 @@
 
   K.mission({
     id: 'lunch-rush', num: 2, title: 'Lunch Rush', kind: 'story', who: 'mara', giver: 'nell', at: 'diner', needs: ['borrowed-time'], pay: 600,
-    people: ['nell', 'nyf14', 'nym14', 'sentry'],
+    people: ['nell', 'nyf14', 'nym14', 'nyf18', 'sentry'],
     blurb: "Who bought Walter's loan? Nell knows how to ask: with lunch. Nobody has ever looked twice at a person holding soup.",
     setup: function (mm) { K.be('mara'); },
     steps: [
@@ -73,7 +85,26 @@
           mm.outT = K.to(LAW) > (mm.spotted ? 160 : 70) && close > 25 ? mm.outT + dt : 0; return mm.outT > 2 && !!mm.said.trouble;
         } },
 
-      { id: 'end', text: '', enter: function (mm) { K.gone(mm, 'jonah'); K.say(mm, 'end', { then: function () { mm.over = true; } }); }, check: function (mm) { return mm.over; } }
+      { id: 'bend', text: 'Lose them round the bend in Doyers Street', sub: 'Chinatown. The street turns where nobody can see it coming.', at: function () { var c = chair(0.6, 0); return { x: c.x, y: c.y, z: c.z, r: 3 }; }, checkpoint: true,
+        enter: function (mm) { if (mm.retry) { K.be('mara', K.spot('street', LAW, 2, 3)); bike(mm, LAW); } mm.sat = mm.jam = false; K.gone(mm, 'jonah'); K.say(mm, 'doyers'); var b = K.curb({ x: LAW.x - 40, z: LAW.z + 55 }); K.drive(mm, K.car(mm, 'bastion0', 'bastionTruck', b, '#8d9094'), { to: function () { return RP.G.player; }, near: 9, speed: 10.6, wild: 0.5 }); K.mark(mm, 'truck', function () { var v = mm.cars.bastion0; return v ? v.pos : DOY; }, 'Bastion', 'eye'); K.use(mm, 'seat', function () { return chair(0.6, 0); }, 'Sit down', 0, function () { mm.sat = true; }); },
+        check: function (mm, dt) { if (K.to(DOY) < 160) shop(mm); var b = mm.cars.bastion0; if (b && !mm.jam && K.to(DOY) < 60) { mm.jam = true; b.driven = null; K.halt(b); K.unmark(mm, 'truck'); if (K.off(b) < 120) K.once(mm, 'jam'); } if (b && !mm.jam && mm.said.doyers && K.off(b) < 45) K.bark('hail'); if (mm.said.doyers && K.speed() > 3) K.fill(mm, dt, mm.said.doyers2 ? 26 : 12, mm.said.doyers2 ? 'doyers3' : 'doyers2'); if (K.to(DOY) < 14 && !mm.sat) K.bark('sit'); return mm.sat; } },
+
+      { id: 'chair', sights: false, text: '', at: null,
+        enter: function (mm) {
+          var p = RP.G.player, c = chair(0.12, 0); shop(mm); mm.by = null; mm.shaved = false; T.hush(); K.wantedOff(); K.patrol(false); K.lock(true); mm.seated = c; sit();
+          K.face(mm.men.winnie, c); mm.look = 0.12;
+          K.say(mm, 'towel', { do: {
+            towel: function () { K.dark(-0.86); },
+            run: function () { K.gone(mm, 'guard'); K.gone(mm, 'guard1'); K.face(K.person(mm, 'guard', { x: 1412.6, z: 4733.4 }, 'guard'), c); K.face(K.person(mm, 'guard1', { x: 1414.6, z: 4734.6 }, 'guard'), c); },
+            gone: function () { mm.by = [{}, {}]; }, light: function () { K.dark(0); },
+            jonah: function () { mm.by = mm.seated = null; K.gone(mm, 'guard'); K.gone(mm, 'guard1'); K.face(K.person(mm, 'jonah', chair(2.6, -1.8))); if (p.actor && p.actor.act) p.actor.act(null); },
+            done: function () { mm.shaved = true; }
+          } });
+        },
+        check: function (mm, dt) { runby(mm, dt); var c = mm.seated, p = RP.G.player; if (c) { p.pos.x = c.x; p.pos.z = c.z; p.yaw = c.yaw; sit(); } if (mm.look > 0 && (mm.look -= dt) <= 0 && RP.Cam && RP.Cam.reset) { RP.Cam.reset(RP.G.player); RP.Cam.yaw = DOY.yaw + 2.75; }   // (from the street: the chair, Winnie and her pole)
+          if (!mm.shaved) return false; K.lock(false); K.patrol(true); return true; } },
+
+      { id: 'end', text: '', enter: function (mm) { K.say(mm, 'end', { then: function () { mm.over = true; } }); }, check: function (mm) { return mm.over; } }
     ],
     medals: [
       { id: 'hot', text: 'Still hot: all three on time', test: function (mm) { return !mm.cold; } },

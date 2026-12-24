@@ -1,0 +1,16 @@
+// See-through people with a thumb on the screen: how often somebody hides you, and who comes and goes within 0.4 s (the view swings to and fro all the time: 4 in 16 s in December 2026).   W=844 H=390 TOUCH=1 node tests/play.js tests/screens/crowd.js
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); });
+const cdp = await p.context().newCDPSession(p), W = await ev(() => [innerWidth, innerHeight]), tt = (type, L) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: L.map(([x, y], id) => ({ x, y, id })) });
+for (const [name, x, z, yaw] of [['times', -8, 60, 0.4], ['canal', 0, 0, 0]]) {
+  await ev(async ([x, z, yaw]) => { let e = null; if (!x) RP.Roads.E.forEach(q => { if (/^canal st/i.test(q.name || '') && q.L > 60 && Math.abs(q.P[0] - 1000) < 500 && (!e || q.L > e.L)) e = q; }); const s = e ? { e, s: 5 } : { x, z, yaw }, o = {}; if (s.e) RP.Roads.at(s.e, s.s, s.e.wr + 1.8, o); else { o.x = x; o.z = z; o.yaw = yaw; } await __RP__.go(o.x, o.z, o.yaw); for (let i = 0; i < 40; i++) __RP__.sim(15); RP.Cam.yaw = o.yaw;
+    window._t = { n: 0, thin: 0, hid: 0, flick: 0, near: 0, worst: 0, m: new Map() };
+    window._look = () => { const T = _t, f = new THREE.Vector3(), h = new THREE.Vector3(), c = RP.R.camera.position, me = RP.G.player, at = me.rpos || me.pos; T.n++; let any = false, block = false;
+      (RP.Crowd.list || []).concat(RP.G.ents.filter(e => e !== me && e.alive)).forEach(q => { const P = q.rpos || q.pos || q; if (!P || P.x == null) return; f.set(P.x, P.y || 0, P.z); if (f.distanceTo(c) > 9) return; h.copy(f); h.y += 1.62; const s = RP.Through.seen(f, h); T.near++; if (s < 0.9) any = true;
+        const wx = at.x - c.x, wz = at.z - c.z, l = Math.hypot(wx, wz), ax = f.x - c.x, az = f.z - c.z, t = (ax * wx + az * wz) / l, off = Math.abs(ax * wz - az * wx) / l; if (t > 0.2 && t < l - 0.5 && off < 0.3 && f.y + 1.7 > c.y - 1) block = true;
+        let o = T.m.get(q); if (!o) T.m.set(q, o = { s, d: 0, at: T.n }); const d = s - o.s; T.worst = Math.max(T.worst, Math.abs(d)); if (Math.abs(d) > 0.15) { const g = Math.sign(d); if (o.d && g !== o.d && T.n - o.at < 12) { T.flick++; (T.log = T.log || []).push([T.n, o.at, o.s.toFixed(2), s.toFixed(2)].join(' ')); } o.d = g; o.at = T.n; } o.s = s; });
+      if (any) T.thin++; if (block) T.hid++; }; }, [x, z, yaw]);
+  // left thumb walks, right thumb looks about a little
+  const a = [W[0] * 0.18, W[1] * 0.72], b = [W[0] * 0.62, W[1] * 0.4]; await tt('touchStart', [a, b]); let pic = 0;
+  for (let i = 0; i < 60; i++) { await tt('touchMove', [[a[0] + 8 * Math.sin(i / 9), a[1] - 50], [b[0] + 60 * Math.sin(i / 8), b[1]]]); const t = await ev(() => { let was = _t.thin; RP._noDraw = true; for (let i = 0; i < 8; i++) { __RP__.step(1, 1 / 30); _look(); } RP._noDraw = false; return _t.thin > was; }); if (t && pic < 4 && i % 3 === 0) { await ev(() => __RP__.step(1)); await shot(name + pic++); } }
+  await tt('touchEnd', []); const r = await ev(() => { const q = Object.assign({}, _t, { people: _t.m.size }); delete q.m; q.walked = 0; return q; }); log(name + ' ' + JSON.stringify(r)); ok(name + ': there were people near', r.near > 100); ok(name + ': hardly anybody comes and goes at once', r.flick <= 6);
+}
