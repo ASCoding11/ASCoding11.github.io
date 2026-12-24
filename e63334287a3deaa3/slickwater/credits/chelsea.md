@@ -90,3 +90,5 @@ Park Avenue South and Irving Place, a second look: "220 Park Avenue South (10063
 Tenth Avenue: "248 & 246 Tenth Avenue", "258-250 Tenth Avenue", "Abington House".
 
 Sixth Avenue, the Ladies' Mile a second time: "675 Sixth Avenue", "675 Sixth Avenue entrance", "Ladies' Mile overview from north", "695 Sixth Avenue", "695 Sixth Avenue column ornamentation 1", "650 Sixth Avenue", "650 Sixth Avenue from west", "MMDA-Photos - 2018-11-19 - Cammeyer Bldg -1", "621 Sixth Avenue", "Andrew Heiskell NYPL 40 W20 jeh".
+
+The small fronts between Fifth, Broadway and Union Square: "1 West 22nd Street", "11 East 17th Street", "5 East 20th Street", "178-180 Fifth Avenue", "129 & 131 Fifth Avenue", "18 East 16th Street", "Sidney Hillman Health Center 16 East 16th Street", "21 East 21st St", "7 East 15th Street", "5-7 East 16th St", "862-872 Broadway", "929-933 Broadway".

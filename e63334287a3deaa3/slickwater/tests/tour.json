@@ -1020,5 +1020,11 @@
 {"area": "villages", "name": "The tavern on Minetta Lane, MacDougal Street", "at": [404, 2, 3318, 220, 14]},
 {"area": "villages", "name": "116-120 MacDougal Street", "at": [396, 2, 3358, 60, 16]},
 {"area": "villages", "name": "The banded corner, Avenue C and 7th Street", "at": [2322, 2, 3012, 300, 14]},
+{"area": "chelsea", "name": "Six small houses, Broadway at Union Square", "at": [752, 2, 2184, 75, 12]},
+{"area": "chelsea", "name": "929 to 933 Broadway", "at": [666, 2, 1872, 285, 10]},
+{"area": "chelsea", "name": "16 and 18 East 16th", "at": [680, 2, 2278, 185, 18]},
+{"area": "chelsea", "name": "5 and 7 on East 16th and 15th", "at": [650, 2, 2292, 0, 10]},
+{"area": "chelsea", "name": "The raspberry house, East 21st", "at": [733, 2, 1921, 0, 18]},
+{"area": "chelsea", "name": "129 Fifth, the black and white arches", "at": [576, 2, 2000, 115, 22]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
