@@ -269,15 +269,20 @@
 
   // a street of the graph runs over what the map calls open ground (the ways up to the bridges): nothing may shut it off
   function driven(f) { if (!RP.Roads || !RP.Roads.near) return false; for (var i = -2; i < 3; i++) for (var j = -1; j < 2; j++) if (!f.roofed(i * f.w * 0.24, j * f.d * 0.46) && RP.Roads.near(f.wx(i * f.w * 0.24, j * f.d * 0.46), f.wz(i * f.w * 0.24, j * f.d * 0.46), 24).some(function (n) { return n.d < n.e.w / 2 - 0.3; })) return true; return false; }
+  // a house built by hand (Landmarks) stands behind it: its walls are not in the tile, and it has its doors
+  function handmade(f) { var q = f.t._hand || (f.t._hand = RP.Landmarks ? RP.Landmarks.housesBy(f.t.x0 + 128, f.t.z0 + 128, 326) : []); return q.some(function (h) { var dx = h.x - f.x, dz = h.z - f.z, R = h.r || 34; return Math.abs(dx * f.c - dz * f.s) < f.w / 2 + R * 0.8 && Math.abs(dx * f.s + dz * f.c) < f.d / 2 + R; }); }
   // a strip along the street with no door on it is nobody's front garden: it is boarded up, fenced in, parked on or kept by the neighbours
   function blind(f) {
-    if (f.d < 5.4 || f.w < 7.5 || f.area < 48 || f.w > f.d * 5.5 || f.L === 3 || f.R === 3 || f.B === 3 || f.B === 1 || f.roofed(0, 0) || entrance(f)) return null; var k = hash(f.x + 3.1, f.z + 5.7);
+    if (handmade(f)) return null; if (f.d < 5.4 || f.w < 7.5 || f.area < 48 || f.w > f.d * 5.5 || f.L === 3 || f.R === 3 || f.B === 3 || f.B === 1 || f.roofed(0, 0) || entrance(f)) return null; var k = hash(f.x + 3.1, f.z + 5.7);
     if (f.tall > 36) return k < 0.45 ? 'boarded' : null; return k < 0.42 ? 'boarded' : k < 0.58 ? 'vacant' : k < 0.82 && f.d > 7 ? 'parking' : f.d > 7 ? 'garden' : 'boarded';
   }
   // the real trees in a lot (laser scan of 2017), in its own frame
   function trees(f) { var B = f.t.real && f.t.props[0], o = [], i; if (B) for (i = 0; i < B.length; i += 6) { var dx = B[i] - f.x, dz = B[i + 2] - f.z, x = dx * f.c - dz * f.s, z = dx * f.s + dz * f.c; if (Math.abs(x) < f.w / 2 && Math.abs(z) < f.d / 2) o.push([x, z]); } return o; }
   function use(f) {
-    var u = use1(f); if (f.cls === 3 && /^(court|works|vacant|boarded|site|parking)$/.test(u)) { f.trees = trees(f); if (f.trees.length > 2 && f.area / f.trees.length < 130 && Math.min(f.w, f.d) > 3.5) u = 'grove'; } return u;
+    var u = use1(f); if (f.cls === 3 && /^(court|works|vacant|boarded|site|parking)$/.test(u)) { f.trees = trees(f); if (f.trees.length > 2 && f.area / f.trees.length < 130 && Math.min(f.w, f.d) > 3.5) u = 'grove'; }
+    // a strip between a front and the sidewalk along it is where people walk in, whichever way it was measured: a tower's plaza, or paved from the wall to the walk (fronts, below)
+    if (f.cls === 3 && !f.estate && /^(works|vacant|boarded|site|parking|court)$/.test(u) && Math.min(f.w, f.d) <= 9 && (f.w < f.d ? f.L === 1 && f.R === 2 || f.R === 1 && f.L === 2 : f.F === 1 && f.B === 2) && (handmade(f) || f.w < f.d && entrance(f))) return f.tall > 36 ? 'court' : null;
+    return u;
   }
   function use1(f) {
     var u = use0(f); if (f.cls === 3 && f.F === 1 && !f.estate) { if (/front|vacant|works|garden|site|court|parking/.test(u) && driven(f)) { (U.driven = U.driven || []).push([Math.round(f.x), Math.round(f.z), u, f.w, f.d]); return null; } if (u === 'front') u = blind(f) || u; else if (u === 'vacant' && hash(f.z, f.x + 9) < 0.45 && !entrance(f)) u = 'boarded'; } return u;
@@ -328,7 +333,7 @@
     if (RP.Sets && RP.Sets.has(x, z, r)) return true; var L = RP.Landmarks ? RP.Landmarks.housesBy(x, z, 260 + r) : [], i; for (i = 0; i < L.length; i++) if (Math.hypot(L[i].x - x, L[i].z - z) < (L[i].r || 34) + r * 0.6 && !/Bridge|highLine/.test(L[i].id) && !(open && L[i].local) && !(but && but.test(L[i].id))) return true; return false;
   }
   function tileIn(t) {
-    var A = DATA && DATA[t.k], t0 = performance.now(); if (!A || U.tiles[t.k]) return; var o = U.tiles[t.k] = { t: t, plans: [], at: 0, cmd: 0, L: Y.lot('open ' + t.k, { x: 0, z: 0, passing: true }) }, i, j, k, f; t.more = {};
+    var A = DATA && (DATA[t.k] || []), t0 = performance.now(); if (!A || U.tiles[t.k]) return; var o = U.tiles[t.k] = { t: t, plans: [], at: 0, cmd: 0, L: Y.lot('open ' + t.k, { x: 0, z: 0, passing: true }) }, i, j, k, f; t.more = {};
     for (i = 0; i < A.length; i += 7) {
       f = new Plan(t, [A[i], t.x0 + A[i + 1] / 4, t.z0 + A[i + 2] / 4, A[i + 3] / 500, A[i + 4] / 4, A[i + 5] / 4, A[i + 6]]); if (spoken(f.x, f.z, Math.min(f.w, f.d) / 2, null, f.cls === 3 && (f.area > 250 || f.F !== 1)) || RP.Play && RP.Play.on(f.x, f.z, f.c, f.s, f.w, f.d)) continue; k = use(f); if (!k) continue; for (j = 0; j < WALLED.length; j += 4) if (Math.abs(WALLED[j] - f.x) < WALLED[j + 2] && Math.abs(WALLED[j + 1] - f.z) < WALLED[j + 3]) break; if (j < WALLED.length) continue;
       // a place a mission needs is in it, or at its edge: nothing that shuts it off
@@ -338,7 +343,7 @@
       try { USE[k](f); } catch (e2) { console.error('yard ' + k, e2); continue; } o.plans.push(f);
     }
     try { stilts(t, o); } catch (e3) { console.error('yard under', e3); }
-    for (k in t.more) { B = t.props[k]; var M = t.more[k], G = new Float32Array((B ? B.length : 0) + M.length); if (B) G.set(B); G.set(M, B ? B.length : 0); t.props[k] = G; } t.more = null; o.ms = performance.now() - t0; o.bms = o.dms = 0; if (!o.plans.length) delete U.tiles[t.k];
+    for (k in t.more) { B = t.props[k]; var M = t.more[k], G = new Float32Array((B ? B.length : 0) + M.length); if (B) G.set(B); G.set(M, B ? B.length : 0); t.props[k] = G; } t.more = null; o.ms = performance.now() - t0; o.bms = o.dms = 0; if (!o.plans.length && !t.wallBuf) delete U.tiles[t.k];
   }
   // where a wall stands in front of (x, z), looking along (dx, dz): its distance and how high it goes
   var _w = [0, 0, 0];
@@ -364,8 +369,34 @@
     if (!o.sq) o.sq = squares(o.t); if (o.sq.every(function (q) { return q.state === 2; })) return false; if (d > 420) return true;   // (nothing of a yard is drawn from there)
     o.since = o.since || now; return now - o.since < 12000;   // (not for ever: a square that never comes must not keep the yards away)
   }
+  // What lies between a house and the sidewalk before it (the map calls it a lot, up to 8.5 m deep, before a tower to 14): paved from wall to walk. Low houses: concrete flags, or bluestone; taller
+  // ones: granite. Found by looking out from every wall that stands on the ground, a metre at a time. Places that have a use of their own (a car park, a garden) keep it
+  var BARE = 8.5, PAVED = /parking|vacant|boarded|works|garden|grove|site|court|playground|field|quay|estate|backyards/;
+  function* fronts(o) {
+    var t = o.t, W = [], i, j, ox = t.x0 + 128, oz = t.z0 + 128, H = t.h, own = o.plans.filter(function (f) { return PAVED.test(f.kind); }), n = 0; o.bare = o.paved = o.used = 0; o.strips = [];   // (metres of front: with a lot before them, paved here, with a use of their own)
+   
+    if (t.wallBuf) { var I = t._wI || (t._wI = new Int16Array(t.wallBuf)), V = new Uint16Array(t.wallBuf), V8 = new Uint8Array(t.wallBuf); for (i = 0; i < I.length; i += 16) if (V[i + 4] / 64 <= 1 && V[i + 5] / 64 > 3) W.push([I[i] / 64 + ox, I[i + 1] / 64 + oz, I[i + 2] / 64 + ox, I[i + 3] / 64 + oz, V[i + 5] / 64, hash(t.x0 + V8[i * 2 + 30], t.z0)]); }
+    (RP.Landmarks ? RP.Landmarks.housesBy(ox, oz, 326) : []).forEach(function (h) { (h.boxes || []).forEach(function (b) { if (b.y0 > 1 || b.y1 < 3 || Math.abs(b.x - ox) > 140 || Math.abs(b.z - oz) > 140) return; var c = Math.cos(b.yaw || 0), s = Math.sin(b.yaw || 0), P = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(function (e) { return [b.x + e[0] * b.hx * c + e[1] * b.hz * s, b.z + e[1] * b.hz * c - e[0] * b.hx * s]; }); for (var k = 0; k < 4; k++) { var p = P[k], q = P[(k + 1) & 3]; W.push([q[0], q[1], p[0], p[1], b.y1, hash(h.x, h.z)]); } }); });
+    function cell(x, z) { var a = Math.floor((x - t.x0) * 2), b = Math.floor((z - t.z0) * 2); return a < 0 || b < 0 || a > 511 || b > 511 ? C.kind(x, z) : t.kinds[b * 512 + a]; }
+    function high(x, z) { var a = Math.floor(x - t.x0), b = Math.floor(z - t.z0); return a < 0 || b < 0 || a > 255 || b > 255 ? false : H[b * 256 + a] > 90; }
+    for (i = 0; i < W.length; i++) {
+      var w = W[i], dx = w[2] - w[0], dz = w[3] - w[1], L = Math.hypot(dx, dz); if (L < 1.2 || (w[0] + w[2]) / 2 < t.x0 || (w[0] + w[2]) / 2 >= t.x0 + 256 || (w[1] + w[3]) / 2 < t.z0 || (w[1] + w[3]) / 2 >= t.z0 + 256) continue; dx /= L; dz /= L; var nx = dz, nz = -dx, m = Math.ceil(L), D = [], d;
+      for (j = 0; j < m; j++) { var u = (j + 0.5) * L / m, x = w[0] + dx * u, z = w[1] + dz * u, got = 0; for (d = 0.3; d < (w[4] > 27 ? 14 : BARE); d += 0.25) { var k = cell(x + nx * d, z + nz * d); if (d > 1.3 && high(x + nx * d, z + nz * d) && k !== 1) break; if (k === 3) continue; if (k === 1) got = d; break; } D.push(got); }
+      for (j = 0; j < m;) {   // stretches of one depth, 12 m at most
+        if (D[j] < 0.55) { j++; continue; } var a = j, sum = 0; while (j < m && D[j] >= 0.55 && Math.abs(D[j] - D[a]) < 0.45 && j - a < 12) sum += D[j++]; var e = sum / (j - a), l = (j - a) * L / m, mid = (a + j) / 2 * L / m, len = l; o.bare += len;
+        // round the outer corner of a house, to the walk of the other street
+        [-1, 1].forEach(function (s) { if (s < 0 ? a : j < m) return; var u = s < 0 ? 0 : L, g; for (g = 0.4; g < (w[4] > 27 ? 14 : BARE); g += 0.4) { var hx = w[0] + dx * (u + s * g), hz = w[1] + dz * (u + s * g), k1 = cell(hx + nx * 0.4, hz + nz * 0.4), k2 = cell(hx + nx * e * 0.6, hz + nz * e * 0.6); if (high(hx + nx * 1.4, hz + nz * 1.4)) return; if (k1 === 1 && k2 === 1) { if (g > 0.5) { l += g; mid += s * g / 2; } return; } if (k1 !== 3 && k1 !== 1 || k2 !== 3 && k2 !== 1) return; } });
+        var X = w[0] + dx * mid + nx * e / 2, Z = w[1] + dz * mid + nz * e / 2; if (l < 0.9) continue;
+        if (own.some(function (f) { var p = X - f.x, q = Z - f.z; return Math.abs(p * f.c - q * f.s) < f.w / 2 + 0.3 && Math.abs(p * f.s + q * f.c) < f.d / 2 + 0.3; }) || spokenFor(X, Z)) { o.used += len; continue; } o.strips.push([X, Z, Math.atan2(nx, nz), l, e, w[4], w[5]]); o.paved += len;
+      } if ((++n & 31) === 0) yield 0;
+    }
+  }
+  function spokenFor(x, z) { return Math.hypot(x - 458, z - 5628) < 120 || RP.Sets && RP.Sets.has(x, z, 0) || RP.Play && RP.Play.on(x, z, 1, 0, 2, 2); }
+  var FLAG = ['#8b9199', '#92989f', '#868c93', '#969ba0'], STONE = ['#b3b9c1', '#a1a7af', '#bbc1c8', '#c0c4c9'];   // (bluish here: the paint's light is warmer than the ground's)
+  function pave(o) {   // (a short piece, a recess or a slanted corner, goes with the long front beside it: its stone, and the way its joints run)
+    var S = o.strips, big = S.filter(function (q) { return q[3] > 5; }); o.L.frame(0, 0, 0); S.forEach(function (q) { var m = q, bd = 20; if (q[3] <= 5) big.forEach(function (e) { var r = Math.hypot(e[0] - q[0], e[1] - q[1]) - e[3] / 2; if (r < bd) { bd = r; m = e; } }); var k = m[6], tall = m[5] > 27, b = k * 7.31 % 1, p = tall ? (b < 0.75 ? 2 : 0) : b < 0.26 ? 1 : 0; o.L.paint('flags', q[0], q[1], q[3], q[4] + 0.08, q[2], { y: 0.003, p: p, seed: ((m[2] % HP) + HP) % HP, c: p === 1 ? (k < 0.5 ? '#626b75' : '#6b727a') : (p === 2 ? STONE : FLAG)[Math.floor(k * 4)] }); }); }
   function build(o, end) {
-    if (!o.wall) o.wall = walled(o.t);
+    if (!o.wall) o.wall = walled(o.t); if (!o.laid) { var g = o.lay || (o.lay = fronts(o)); while (!g.next().done) if (performance.now() > end) return false; pave(o); o.laid = true; o.lay = null; if (performance.now() > end) return false; }
     while (o.at < o.plans.length) { var f = o.plans[o.at], K = f.K; if (!o.cmd) o.L.frame(f.x, f.z, f.yaw); while (o.cmd < K.length) { var c = K[o.cmd++]; if (c[0] === 'mural') mural(o.L, f, c); else if (o.wall.length && (c[0] === 'add' && stuck(o.wall, f, c) || c[0] === 'solid' && within(o.wall, f.wx(c[1].x, c[1].z), f.wz(c[1].x, c[1].z), 0))) continue; else o.L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); if ((o.cmd & 7) === 0 && performance.now() > end) return false; } f.K = null; f.O = null; o.cmd = 0; o.at++; } return true;
   }
   U.busy = 0;
