@@ -149,13 +149,15 @@
   R.resize = () => {
     const el = R.renderer.domElement.parentElement, w = el.clientWidth || innerWidth, h = el.clientHeight || innerHeight;
     if (w === R.vw && h === R.vh && R.dpr === devicePixelRatio) return; R.dpr = devicePixelRatio;
-    R.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MO.touch ? 1.5 : 1.25) * R.Q.scale);
+    R.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MO.startTouch ? 1.5 : 1.25) * R.Q.scale);
     R.renderer.setSize(w, h, false);
     R.camera.aspect = R.wcam.aspect = w / h; R.camera.updateProjectionMatrix(); R.wcam.updateProjectionMatrix();
-    R.vw = w; R.vh = h;
+    R.vw = w; R.vh = h; R.zoom();
+  };
+  R.zoom = () => {
     // one scale for the whole HUD: it was drawn for a 1366 x 768 laptop, and grows with bigger screens so its text keeps
     // the same share of the picture (about 18 px at 1080p). Phones keep their own layout.
-    MO.uiK = MO.touch || !canZoom ? 1 : MO.clamp(Math.min(w / 1366, h / 768), 1, 2); document.documentElement.style.setProperty('--ui', MO.uiK.toFixed(3));
+    MO.uiK = MO.touch || !canZoom ? 1 : MO.clamp(Math.min(R.vw / 1366, R.vh / 768), 1, 2); document.documentElement.style.setProperty('--ui', MO.uiK.toFixed(3));
   };
   /* Build every shader the scene can need before play starts, so the first shot, blast, soldier or squadmate does not
      stall a frame while its program is compiled. Everything hidden is shown, and everything out of view is drawn too,

@@ -11,7 +11,7 @@ again, and stop when the game is smooth on the slowest machine it is meant for.
 
 ## Before anything else
 
-1. Read the project's own instructions (CLAUDE.md, the README, the game's section). They win over this file.
+1. Read the project's own instructions (CLAUDE.md, then the game's own notes, here `_docs/games/<folder>.md`). They win over this file.
    Look for what the project already does about speed (an automatic-resolution script, a graphics setting,
    an effects tier that steps down) and build on it instead of adding a second system.
 2. Decide what "fast enough" means and for whom. For a game played at school that is usually a steady 60
