@@ -369,7 +369,9 @@ test('reroll: unused months never add up, and the next month brings exactly one'
   // Two sent at once: one is done.
   seed(BOB, { balance: 0, owned: own, rolls, rr: 0 }); W.fs.gate = 2;
   const two = await Promise.all([redo(BOB, rolls[0].i), redo(BOB, rolls[1].i)]);
-  assert.deepEqual(two.map(r => r.status).sort(), [200, 409]); assert.equal(Object.keys(doc('wallets/' + BOB).owned).length, 3);
+  assert.deepEqual(two.map(r => r.status).sort(), [200, 409]);
+  const got = two.find(r => r.status === 200).data.got.draws[0];   // (one of the other two he has may come: a duplicate)
+  assert.equal(Object.keys(doc('wallets/' + BOB).owned).length, got.dup ? 2 : 3); assert.ok(doc('wallets/' + BOB).owned[got.item]);
   // At the first moment of the next month (UTC) there is one again.
   const real = Date.now, t = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, 1);
   try {
