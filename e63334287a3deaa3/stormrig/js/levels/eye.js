@@ -130,7 +130,7 @@
         t.aimT += dt; if (t.aimT < .6) t.aim.lerp(P0.copy(P.cpos).addScaledVector(P.v, .22), 1 - Math.exp(-9 * dt)); if (Math.random() < dt * 26) F.bolt(t.from.c, P1.lerpVectors(t.from.c, t.aim, M.sat(t.aimT / .85)), { w: .10, life: .08, k: .9, jag: .12 }); var cl = M.sat(t.aimT / .9), cr = 5 + 8 * (1 - cl); F.sign(t.aim.x, t.aim.y, t.aim.z, cr, cr, .045, [.8, 1.5, 3.2], { face: true, w: .10 + .12 * cl, a: .45 + .5 * cl }); F.glow(t.from.c.x, t.from.c.y, t.from.c.z, 1.6 + 1.6 * cl, [1, 1.8, 3.8], .05); if (t.aimT < .9) return;   // (a ring that closes round you, as wide at the end as the bolt will reach)
         var e = P.cpos.distanceTo(t.aim), got = e < 20 && P.S.storm > 0 && P.S.drink <= 0, to = got ? P.suit.fist.r : t.aim; F.bolt(t.from.c, to, { w: .85, life: .26, fork: 3, k: 1.6, col: BLUE, flick: .05 }); at('lightningNear', to, { k: 4 }); F.light(to, 60, .2, [.6, .8, 1], 40); if (got) { told = 9; P.stormT = 0; P.S.stormT = Math.max(P.S.stormT, 1.04); } else if (e < 5) P.hurt(17, { kind: 'arc', from: t.from.c.clone(), dir: P0.subVectors(P.cpos, t.from.c).normalize().clone(), at: P.cpos.clone(), force: 9 }); t.aim = null; t.zap = M.rnd(3.2, 5.2) / SR.diff().acc; return;
       }
-      if (d < 78 && P.cpos.y < 96) { t.zap -= dt; if (t.zap <= 0) { var up = t.coils.filter(function (k) { return k.alive; }), b = null, bd = 1e9; up.forEach(function (k) { var e = k.c.distanceTo(P.cpos); if (e < bd) { bd = e; b = k; } }); if (b) { t.from = b; t.aim = P.cpos.clone(); t.aimT = 0; at('coil', b.c, { rate: 1.3, k: 4 }); if (told < 2 && P.stormT <= .5 && P.can.storm && !SR.Hud.tipNow) { told++; SR.Hud.tip('It is aiming at you. Move, or hold {storm} and catch it', 5); } } } } else t.zap = Math.max(t.zap, 1.4);
+      if (d < 78 && P.cpos.y < 96) { t.zap -= dt; if (t.zap <= 0) { var up = t.coils.filter(function (k) { return k.alive; }), b = null, bd = 1e9; up.forEach(function (k) { var e = k.c.distanceTo(P.cpos); if (e < bd) { bd = e; b = k; } }); if (b) { t.from = b; t.aim = P.cpos.clone(); t.aimT = 0; at('coil', b.c, { rate: 1.3, k: 4 }); if (told < 2 && P.stormT <= .5 && P.can.storm && !SR.Hud.tipNow) { told++; SR.Hud.tip('It is aiming at you. Move, or hold {storm} and catch it', 5, SR.In.tried('storm'), 'once'); } } } } else t.zap = Math.max(t.zap, 1.4);
     };
     t.end = function () { if (hum) hum.stop(); t.coils.forEach(function (k) { if (k.alive) { F.drop(k.h); k.m.removeFromParent(); } }); g.position.copy(t.base); g.quaternion.copy(t.q); L.lv.boxes.forEach(function (b) { if (b.name === 'mast' + i) b.off = false; }); };
     // already broken, for a save point further on
@@ -166,12 +166,12 @@
 
     // down, and back up. The giant and the masts have had time to mend a little, and somebody has sent for more wisps
     function* down() {
-      stat.down++; SR.Hud.tip(null); SR.Hud.card('', 'The rig is down', 2.2); say(stat.down % 2 ? 'x_down1' : 'x_down2', { soft: 1 }); G.noPause = true; yield 1.0; if (!P.dead) { G.noPause = false; return; } if (K.toll(P)) return; SR.fade(1, .9); yield 1.15; P.revive(); P.S.stun = 0; P.frozen = false; P.vel.set(0, 0, 0); C.missiles.length = 0;
+      stat.down++; SR.Hud.tip(null); SR.Hud.lost(true); SR.Hud.card('', 'The rig is down', 2.2); say(stat.down % 2 ? 'x_down1' : 'x_down2', { soft: 1 }); G.noPause = true; yield 1.0; if (!P.dead) { G.noPause = false; SR.Hud.lost(false); return; } if (K.toll(P)) return; SR.fade(1, .9); yield 1.15; P.revive(); P.S.stun = 0; P.frozen = false; P.vel.set(0, 0, 0); C.missiles.length = 0;
       if (tube) { road.s = Math.max(0, road.best - 260); road.best = road.s; junk.live.slice().forEach(junk.drop); posts.list.length = 0; next = 1.6; bolt = 3; road.at(road.s, P1, P2); put(P1.x, P1.y - .95, P1.z, Math.atan2(P2.x, P2.z)); P.vel.copy(P2).multiplyScalar(40); }
       else if (where === 'sea') { strikes.list.length = 0; put(P.pos.x - 60, 40, P.pos.z + 130, 2.69); Cam.snap(Math.atan2(WC.x - P.pos.x, WC.z - P.pos.z), 0); }
       else if (b && b.stage !== 'dead') { var a = b.yaw + (Math.random() < .5 ? 1 : -1) * .9; strikes.list.length = 0; if (b.stage === 'last') { b.strikes.length = b.waves.length = 0; b.mt = 0; b.L.m = 'seek'; } else b.again(); put(b.pos.x + Math.sin(a) * 118, 34, b.pos.z + Math.cos(a) * 118, a + PI); }
       else { var x = P.pos.x - WC.x, z = P.pos.z - WC.z, d = Math.hypot(x, z) || 1; strikes.list.length = 0; towers.forEach(function (t) { if (t.alive) t.mend(.5); }); if (up().length) wisps(3, 150, 70, -1150, 60); put(WC.x + x / d * 236, 46, WC.z + z / d * 236, Math.atan2(-x, -z)); }
-      P.safe = 3; P.stormT = 0; G.noPause = false; SR.fade(0, .5);
+      P.safe = 3; P.stormT = 0; G.noPause = false; SR.Hud.lost(false); SR.fade(0, .5);
     }
 
     // ================================================================ 0  across the sea
@@ -279,7 +279,7 @@
       weather('dawn', 13); W.ring = null; tween(10, function (k) { wall.k = 1 - k; R.cloudU.uEye.value.w = 1.2 * (1 - k); });
       yield* scene(function* () {
         // it lets go, a bit at a time
-        P.auto = {}; put(kx - 5, 15, kz + 9, Math.atan2(5, -9)); P.frozen = true; P.god = true; drift(vec(kx - 12, 18.6, kz + 21), vec(kx - 10.6, 17.4, kz + 18.4), vec(c.x + 4, 8, c.z), vec(c.x + 2, 6, c.z), 6, 50); yield 3.1; music('home', 3);
+        P.auto = {}; P.soot = Math.min(P.soot, .25); put(kx - 5, 15, kz + 9, Math.atan2(5, -9)); P.frozen = true; P.god = true; drift(vec(kx - 12, 18.6, kz + 21), vec(kx - 10.6, 17.4, kz + 18.4), vec(c.x + 4, 8, c.z), vec(c.x + 2, 6, c.z), 6, 50); yield 3.1; music('home', 3);
         // one lamp, going down
         P.face = Math.atan2(kx - P.pos.x, kz - P.pos.z); low.k = .9; low.y = -.5; tween(3.4, function (k) { low.y = -.5 - 7 * k * k; low.k = .9 * (1 - k * k); }); drift(vec(kx - 4.2, 8.2, kz + 8), vec(kx - 3.2, 6.6, kz + 6.6), vec(kx, -1, kz), vec(kx, -1, kz), 3, 40); yield 1.7;
         P.frozen = false; P.S.diveTo.set(kx, -3, kz); P.S.diveT = .2; P.mode = 'dive'; shot(vec(kx + 9.5, 2.6, kz + 8.5), function () { return P1.set(kx, P.mode === 'dive' ? M.clamp(P.cpos.y * .35, .9, 3.4) : .9, kz); }, 46); yield function (dt) { return P.mode !== 'dive'; };
@@ -345,7 +345,7 @@
         shot(function () { var t = Math.max(0, G.time - t0), d = 4.4 + 2.6 * t + .55 * t * t; return P0.set(P.cpos.x - sx * d * .97 + sz * .5, P.cpos.y - d * .17 + .9, P.cpos.z - sz * d * .97 - sx * .5).clone(); }, function () { var t = Math.max(0, G.time - t0), d = 4.4 + 2.6 * t + .55 * t * t; return P1.set(P.cpos.x, P.cpos.y + d * .16, P.cpos.z); }, 46); yield 1.3; SR.Hud.card('', 'Stormrig', 5); yield 3.4; SR.fade(1, 1.4); yield 1.5;
       });
       if (line) { lineH(); line.end(); } SR.Hud.show(false);
-      SR.fade(1, .02); P.auto = null; P.frozen = true; P.god = true; yield .4; SR.Menu.done([['Out cold, sunk or in pieces', stat.ko], ['Shot out of the wind', stat.junk], ['Times down', stat.down]]);
+      SR.fade(1, .02); P.auto = null; P.frozen = true; P.god = true; P.visor = 0; yield .4; put(-250, 24, 30, 1.865); SR.Menu.done([['Out cold, sunk or in pieces', stat.ko], ['Shot out of the wind', stat.junk], ['Times down', stat.down]], { a: .6, h: -.3, d: 4.8 });
     }
 
     // ================================================================ every step, every frame

@@ -26,7 +26,8 @@
     /* 12 copper */ { c: 0xa85d38, r: .33, m: 1, k: 0, w: .4, u: 0xe2a07c },
     /* 13 dark   */ { c: 0x0c0e12, r: .62, m: .3, k: 0, w: .25, u: 0x33373d },
     /* 14 charge */ { c: 0x10141a, r: .30, m: 0, k: .5, w: 0, u: 0x10141a, e: 2 },
-    /* 15 white  */ { c: 0xf4f2ec, r: .50, m: 0, k: .3, w: .3, u: 0x77736c }
+    /* 15 white  */ { c: 0xf4f2ec, r: .50, m: 0, k: .3, w: .3, u: 0x77736c },
+    /* 16 rim    */ { c: 0xe8541a, r: .42, m: 0, k: .8, w: .5, u: 0x5c4a40 }     // trim (2) that shows for two or three millimetres round a plate
   ];
   // the four things that can glow, each with its own colour and strength: 0 lens, 1 spark, 2 charge, 3 visor edge
   Rig.material = function (opts) {
@@ -35,7 +36,8 @@
     var A = [], B = [], C = [], n = Z.length;
     Z.forEach(function (z) { var c = lin(z.c), u = lin(z.u); A.push(new T.Vector4(c[0], c[1], c[2], z.r)); B.push(new T.Vector4(u[0], u[1], u[2], z.w)); C.push(new T.Vector4(z.m, z.k, z.p || 0, z.e === undefined ? -1 : z.e)); });
     var U = m.userData.u = { zA: { value: A }, zB: { value: B }, zC: { value: C }, tWear: { value: opts.wear || Rig.wear || null }, uGlow: { value: [new T.Vector4(1, .62, .22, 1), new T.Vector4(.45, .75, 1, 0), new T.Vector4(1, .66, .26, 1), new T.Vector4(.5, .85, 1, .5)] },
-      uDirt: { value: opts.dirt === undefined ? .35 : opts.dirt }, uWet: { value: 0 }, uCharge: { value: 1 }, uFlash: { value: 0 }, uHit: { value: new T.Vector4(0, 0, -99, 0) }, uHitR: { value: 1 }, uHero: { value: new T.Color(opts.hero || 0) }, uCut: { value: opts.cut || null } };
+      uDirt: { value: opts.dirt === undefined ? .35 : opts.dirt }, uSoot: { value: 0 }, uWet: { value: 0 }, uCharge: { value: 1 }, uFlash: { value: 0 }, uHit: { value: new T.Vector4(0, 0, -99, 0) }, uHitR: { value: 1 }, uHero: { value: new T.Color(opts.hero || 0) }, uCut: { value: opts.cut || null } };
+    m.userData.zones = function (o) { ZONES.forEach(function (z, i) { z = Object.assign({}, z, o && o[i]); var c = lin(z.c), u = lin(z.u); A[i].set(c[0], c[1], c[2], z.r); B[i].set(u[0], u[1], u[2], z.w); }); };   // other colours on plates that are already made
     m.envMapIntensity = opts.env === undefined ? 1 : opts.env; m.metalness = 1; m.roughness = 1;
     m.onBeforeCompile = function (s) {
       Object.keys(U).forEach(function (k) { if (U[k].value !== null) s.uniforms[k] = U[k]; });
@@ -45,23 +47,29 @@
         .replace('#include <begin_vertex>', '#include <begin_vertex>\n vRz = _mat.x; vRp = _mat.w; vRg = vec3( _mat.y / 255., _mat.z / 255., 0. ); vRu = uv * 16.; vRo = position;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', [
         '#include <common>', 'varying vec3 vRg; varying vec2 vRu; varying vec3 vRo; flat varying float vRz; flat varying float vRp;\n' + SR.R.keep('vRg', 1),
-        'uniform vec4 zA[' + n + ']; uniform vec4 zB[' + n + ']; uniform vec4 zC[' + n + ']; uniform sampler2D tWear; uniform vec4 uGlow[4]; uniform float uDirt; uniform float uWet; uniform float uCharge; uniform float uFlash; uniform vec4 uHit; uniform float uHitR; uniform vec3 uHero;',
+        'uniform vec4 zA[' + n + ']; uniform vec4 zB[' + n + ']; uniform vec4 zC[' + n + ']; uniform sampler2D tWear; uniform vec4 uGlow[4]; uniform float uDirt; uniform float uSoot; uniform float uWet; uniform float uCharge; uniform float uFlash; uniform vec4 uHit; uniform float uHitR; uniform vec3 uHero;',
         'vec4 rgA, rgB, rgC, rgW; float rgRough, rgMetal, rgCoat; vec3 rgGlow;',
         'float rgH( float n ) { return fract( sin( n * 12.9898 ) * 43758.5453 ); }'].join('\n'))
         .replace('#include <color_fragment>', [
           'int zi = int( vRz + .5 ); rgA = zA[ zi ]; rgB = zB[ zi ]; rgC = zC[ zi ]; rgGlow = vec3( 0. );',
           'rgW = texture2D( tWear, vRu * 2.1 + rgH( vRp ) ); vec4 wB = texture2D( tWear, vRu * .55 + rgH( vRp + 7. ) );',
-          'float ao = vRg.y, ed = vRg.x;',
+          'float ao = vRg.y, ed = vRg.x, thin = 0.;',
+          // bevels and rims are two or three millimetres wide. Where that is less than a dot of the picture they come out as dashes that crawl whenever the
+          // hero moves: from there on a rim is as dark as the gap it is in, nothing that narrow glints, and no paint is worn off it (opts.fine: how much wider than the light suit's they are)
+          opts.fine ? 'float px = .5 * ( abs( dFdx( vViewPosition.x ) ) + abs( dFdy( vViewPosition.y ) ) ) / ' + opts.fine.toFixed(2) + '; thin = ( zi == 16 ? 1. : smoothstep( .3, .7, ed ) ) * smoothstep( .0013, .0034, px ); if ( zi == 16 ) rgA.rgb = mix( rgA.rgb, zA[ 1 ].rgb, thin * .92 ); else if ( zi == 3 || zi == 4 || zi == 12 ) rgA.rgb *= 1. - thin * .6;' : '',
           'vec3 col = rgA.rgb * ( 1. + ( rgH( vRp + 3. ) - .5 ) * .07 ) * ( .93 + .14 * wB.g ); rgRough = rgA.a; rgMetal = rgC.x; rgCoat = rgC.y;',
           // pattern 1: riveted, rusted plate. 2: woven webbing. 3: ribbed hose. 4: riveted plate somebody looks after
           'if ( rgC.z == 1. || rgC.z == 4. ) { float rn = wB.g * .62 + wB.a * .42 + ( rgW.g - .5 ) * .22; float ru = smoothstep( .54, .70, rn + ( .72 - ao ) * .22 - ( rgC.z == 4. ? .13 : 0. ) ) * .9; vec3 rc = mix( vec3( .085, .032, .016 ), vec3( .235, .085, .030 ), smoothstep( .25, .8, rgW.g * .7 + rgW.b * .3 ) ); col = mix( col, rc, ru ); rgRough = mix( rgRough, .9, ru ); rgMetal *= 1. - ru * .92; }',
           'else if ( rgC.z == 2. ) { vec2 w = vRu * 420.; float th = sin( w.x ) * sin( w.y + floor( w.x / 3.1416 ) * 3.1416 ); col *= .82 + .18 * th; }',
           // paint worn off the edges, deepest where the blotches are; scratches through the coat
-          'float wn = smoothstep( .35, .8, ed * ( .35 + 1.15 * rgW.g ) + rgW.r * .15 ) * rgB.a; float sc = rgW.r * rgB.a * ( .25 + .5 * wB.g ); float un = clamp( wn + sc * .6, 0., 1. );',
+          'float wn = smoothstep( .35, .8, ed * ( .35 + 1.15 * rgW.g ) + rgW.r * .15 ) * rgB.a * ( 1. - thin ); float sc = rgW.r * rgB.a * ( .25 + .5 * wB.g ); float un = clamp( wn + sc * .6, 0., 1. );',
           'col = mix( col, rgB.rgb, un ); rgRough = mix( rgRough, .42, un * ( 1. - rgMetal ) ); rgCoat *= 1. - un; rgRough += ( rgW.g - .5 ) * .16 + ( rgW.b - .5 ) * .06 + ( 1. - ao ) * .16;',
           // soot and salt settle where the sky cannot reach
           'float so = uDirt * smoothstep( .95, .35, ao + ( wB.g - .5 ) * .5 ); col *= mix( vec3( 1. ), vec3( .34, .30, .27 ), so * ( 1. - .4 * rgC.x ) ); rgCoat *= 1. - so * .8; rgRough = mix( rgRough, .85, so * .6 );',
+          // what fire and shot have left on it: it spreads in blotches, from the corners out
+          'if ( uSoot > .004 ) { float st = mix( .74, .36, uSoot ), sb = smoothstep( st, st + .15, wB.g * .62 + wB.a * .42 + ( rgW.g - .5 ) * .2 + ( .8 - ao ) * .3 ) * min( 1., uSoot * 4. ); col = mix( col, vec3( .020, .017, .015 ), sb * .80 ); rgCoat *= 1. - sb; rgRough = mix( rgRough, .92, sb * .9 ); rgMetal *= 1. - sb * .6; }',
           'col *= mix( 1., .72, uWet * ( 1. - rgMetal ) ); rgRough = mix( rgRough, .16, uWet * .55 );',
+          'rgCoat *= 1. - thin; rgRough = mix( rgRough, max( rgRough, .75 ), thin ); rgMetal *= 1. - thin * .5;',
           'if ( rgC.w >= 0. ) { int g = int( rgC.w + .5 ); vec4 gl = uGlow[ g ]; float k = gl.a; if ( g == 2 ) k *= smoothstep( 0., .02, uCharge - vRg.x );  if ( g == 0 ) { k *= .75 + .25 * sin( vRu.y * 900. ); } rgGlow = gl.rgb * k; }',
           'diffuseColor.rgb = col;'].join('\n'))
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp( rgRough, .05, 1. );').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = rgMetal;')
@@ -74,10 +82,12 @@
           // a blow: the iron lights up round the place that was struck, along its edges, and is dark again before you have seen it (uHit: where, as the eye sees it, and how hard)
           + ' if ( uHit.w > .003 ) { vec3 hq = ( vViewPosition + uHit.xyz ) / uHitR; totalEmissiveRadiance += vec3( 1., .60, .26 ) * uHit.w * exp( - dot( hq, hq ) * 1.6 ) * ( .035 + 1.7 * vRg.x * vRg.x + 1.1 * pow( 1. - saturate( dot( normal, normalize( vViewPosition ) ) ), 2. ) ); }')
         .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n { float a = vRg.y; float am = mix( a, 1., .1 ); reflectedLight.indirectDiffuse *= am; reflectedLight.indirectSpecular *= mix( a * a, 1., .08 ); reflectedLight.directDiffuse *= mix( a, 1., .55 ); reflectedLight.directSpecular *= mix( a, 1., .4 ); float hv = saturate( dot( normal, normalize( vViewPosition ) ) ); vec3 hb = normalize( viewMatrix[ 1 ].xyz * .85 - vec3( 0., 0., .6 ) ); float hk = 1. - smoothstep( .22, .8, length( fwidth( normal ) ) ), hu = saturate( dot( normal, hb ) ); reflectedLight.indirectSpecular += uHero * ( ( pow( hu, 1.6 ) * .9 + pow( 1. - hv, 3. ) * .35 ) * smoothstep( 0., .3, hv ) * hk * ( .3 + .7 * a ) + .07 * a * diffuseColor.rgb );\n#ifdef USE_CLEARCOAT\n clearcoatSpecularIndirect *= mix( a * a, 1., .08 ); clearcoatSpecularDirect *= mix( a, 1., .4 );\n#endif\n }');
+      // the lamp a suit wears stands inside its own outline and there are no shadows from it: it would light every ledge of the suit from within
+      if (opts.fine) s.fragmentShader = s.fragmentShader.replace('#include <lights_pars_begin>', T.ShaderChunk.lights_pars_begin.replace(/light\.color = pointLight\.color([^;]*);/, 'light.color = pointLight.color$1 * ( pointLight.decay > 2.005 ? smoothstep( .5, 1.2, lightDistance ) : 1. );'));
       Rig.oneBone(s); SR.R.light(s); if (opts.see) SR.R.giveWay(s); if (opts.lens) SR.R.lens(s, .62, 1.1);   // (see: a machine that gives way when it stands between the eye and the hero; lens: what the hero wears)
       if (opts.patch) opts.patch(s);
     };
-    m.customProgramCacheKey = function () { return 'sr-rig-' + (coat ? 'c' : 's') + (opts.key || '') + (opts.facet ? 'f' : '') + (opts.see ? 'w' : '') + (opts.lens ? 'l' : ''); };
+    m.customProgramCacheKey = function () { return 'sr-rig-' + (coat ? 'c' : 's') + (opts.key || '') + (opts.facet ? 'f' : '') + (opts.see ? 'w' : '') + (opts.lens ? 'l' : '') + (opts.fine || ''); };
     return m;
   };
   // something small made here rather than in Blender, in the same paint: parts = [[geometry, zone, x, y, z, turn x, turn y, turn z, edge wear 0..1], ...]

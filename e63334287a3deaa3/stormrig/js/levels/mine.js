@@ -340,7 +340,7 @@
       say('c1_30'); SR.Hud.goal('Shape the plate at the bench'); yield atBench('Hammer the plate'); say('c1_31', { now: 1 }); yield SR.Build.play('hammer', { at: vec(-12.02, .95, 1.6) }); SR.Hud.goal(null); yield* fit(['legs', 'body'], ['c1_32', 'c1_33']); openBoards('boardsN'); plan.got = 1; write(); SR.Menu.checkpoint(1);
     }
     function* winding() {
-      var t = steal('winch'); say('c1_40'); SR.Hud.tip('{objective} shows the way', 7, SR.In.tried('objective')); yield function () { return t.taken || near('fire1', 9)(); }; if (!t.taken) say('c1_41'); SR.Hud.tip('Hold {fire} and let go to throw a bolt. Guards go and look at the noise', 9); yield t; theft = null;
+      var t = steal('winch'); say('c1_40'); SR.Hud.tip('{objective} shows the way', 7, SR.In.tried('objective')); yield function () { return t.taken || near('fire1', 9)(); }; if (!t.taken) say('c1_41'); SR.Hud.tip('Hold {fire} and let go to throw a bolt. Guards go and look at the noise', 9, SR.In.tried('fire'), 'once'); yield t; theft = null;
       SR.Hud.goal('Weld the winch to its arm'); yield atBench('Weld the winch arm'); say('c1_43', { now: 1 }); yield SR.Build.play('weld', { at: vec(-12.02, .95, 1.6) }); SR.Hud.goal(null); yield* fit(['arms'], ['c1_44', 'c1_45', 'c1_46']); SR.Hud.card('', 'The Kettle', 3); plan.got = 2; write(); SR.Menu.checkpoint(2); yield 1;
     }
     // the last two are in one room: the helmet goes on Kit's back, the bottle into both arms, and then they count the bottles

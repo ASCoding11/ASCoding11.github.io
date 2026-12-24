@@ -30,8 +30,26 @@
     ['thigh_l', 'hiL', 'knL'], ['calf_l', 'knL', 'ftL'], ['foot_l', 'ftL', 'toL'], ['thigh_r', 'hiR', 'knR'], ['calf_r', 'knR', 'ftR'], ['foot_r', 'ftR', 'toR'], ['neck_01', 'chest', 'head']];
   var _v = new T.Vector3(), _v2 = new T.Vector3(), _v3 = new T.Vector3(), _q = new T.Quaternion(), _q2 = new T.Quaternion(), _m = new T.Matrix4();
   // scratch for pose() and collide(): they run for every falling body, every frame and every step
-  var _a = new T.Vector3(), _d0 = new T.Vector3(), _fP = new T.Quaternion(), _fC = new T.Quaternion(), _rotP = new T.Quaternion(), _rotC = new T.Quaternion(),
+  var _at = new T.Vector3(), _a = new T.Vector3(), _d0 = new T.Vector3(), _fP = new T.Quaternion(), _fC = new T.Quaternion(), _rotP = new T.Quaternion(), _rotC = new T.Quaternion(),
     _r = new T.Quaternion(), _inv = new T.Quaternion(), _base = new T.Quaternion(), _rel = new T.Quaternion(), _loc = { x: 0, z: 0 }, _w = { x: 0, z: 0 };
+
+  // Nobody who is thrown flies like a plank: until a second after they came down knees, elbows and back give way, every limb by its own measure, by soft
+  // springs, so they swing. A blow from in front folds the body round it, one from behind leaves the legs trailing; the feet come apart, and
+  // shoulders that are not hit quite in the middle turn (push). Whoever lies draws a knee up along the floor, not into it.
+  var LIMB = [['hiL', 'knL', 'ftL'], ['hiR', 'knR', 'ftR'], ['shL', 'elL', 'haL'], ['shR', 'elR', 'haR']], GIVE = 1.1, _fr = new T.Vector3(), _sd = new T.Vector3(), rub = true;
+  function facing(P) { return _fr.subVectors(P.shL, P.shR).cross(_v2.subVectors(P.chest, P.pelvis)).normalize(); }
+  function loosen(rag, imp) {
+    var P = rag.p, b = imp && imp.lengthSq() > 1 ? -M.clamp(_v.copy(imp).setY(0).normalize().dot(facing(P)), -1, 1) : 0, near = Math.random() < .5 ? 0 : 1;
+    rag.give = { t: 0, bend: b, want: LIMB.map(function (l, i) { var full = P[l[0]].distanceTo(P[l[1]]) + P[l[1]].distanceTo(P[l[2]]); return full * (i > 1 ? M.rnd(.6, .92) : i === near ? M.rnd(.56, .7) : M.rnd(.74, .92)); }), knee: [M.rnd(.5, .72), M.rnd(.5, .72)], apart: M.rnd(.3, .5) };
+  }
+  function pull(a, b, want, k, wa, more) { _v.subVectors(b, a); var L = _v.length() || 1e-4, d = L - want; if (more ? d >= 0 : d <= 0) return 0; d *= k / L; a.addScaledVector(_v, d * wa); b.addScaledVector(_v, d * (wa - 1)); return d * L; }
+  function give(rag, dt) {
+    var g = rag.give, P = rag.p, s, i, l, d, lie; g.t += rag.low ? dt : dt * .1; s = M.sat((GIVE - g.t) / .5); if (s <= 0) { rag.give = null; return; } facing(P); lie = rag.low ? M.smooth(M.inv(.35, .8, Math.abs(_fr.y))) : 0;
+    _sd.subVectors(P.hiL, P.hiR).setY(0).normalize(); _fr.multiplyScalar(1 - lie);
+    for (i = 0; i < 4; i++) { l = LIMB[i]; d = pull(P[l[0]], P[l[2]], g.want[i], .034 * s, .2); if (i < 2 && d) { _v3.copy(_fr).addScaledVector(_sd, i ? -lie : lie); P[l[1]].addScaledVector(_v3, d * .7); P[l[2]].addScaledVector(_v3, -d * .35); } }
+    if (g.bend > .2) { pull(P.chest, P.knL, g.knee[0], .03 * s * g.bend, .35); pull(P.chest, P.knR, g.knee[1], .03 * s * g.bend, .35); }
+    pull(P.ftL, P.ftR, g.apart, .05 * s, .5, true); pull(P.knL, P.knR, g.apart * .8, .05 * s, .5, true);
+  }
 
   function frame(a, b, c, out) {   // orthonormal basis: up = a->b, right = c (left-right), as a quaternion
     var up = _v.subVectors(b, a).normalize(), rt = _v2.copy(c).normalize();
@@ -66,6 +84,7 @@
   // add velocity (m/s) to the joints, most near the point `at`
   Rg.push = function (actor, imp, at) {
     var rag = actor.rag; if (!rag || !imp) return;
+    if (imp.lengthSq() > 9) { if (!rag.give || rag.give.t > .4) loosen(rag, imp); if (at) { _a.subVectors(rag.p.shL, rag.p.shR).multiplyScalar(M.rnd(-.5, .5)); at = _at.copy(at).add(_a); } }
     if (rag.frozen) { rag.frozen = false; rag.posed = false; rag.still = 0; rag.t = Math.min(rag.t, 9); }   // a body at rest moves again when shot or caught in a blast
     J.forEach(function (j) {
       var k = at ? Math.max(0.25, 1 - rag.p[j].distanceTo(at) / 1.2) : 1;
@@ -77,6 +96,7 @@
   Rg.drag = function (actor, v, k, all) { var rag = actor.rag; if (!rag) return; rag.still = 0; rag.t = Math.min(rag.t, 1); J.forEach(function (j) { _a.copy(rag.p[j]).addScaledVector(v, -1 / 60); rag.o[j].lerp(_a, all ? k : k * (GRIP[j] || .08)); }); };
   var _nb = [], slam = { v: 0, x: 0, z: 0, on: false };   // the hardest run into a wall this step (m/s) and the way the wall faces
   function wall(p, o, nx, nz) { if (!slam.on) return; var v = ((o.x - p.x) * nx + (o.z - p.z) * nz) * 60; if (v > slam.v) { slam.v = v; slam.x = nx; slam.z = nz; } }
+  var onFloor = false;
   function collide(p, o, rad) {
     var g = W.ground(p.x, p.z, p.y + 0.3, 0.6), sea = SR.Water ? SR.Water.height(p.x, p.z) - 0.12 : -1e9;
     if (g.y < sea && p.y < sea) { p.y += (sea - p.y) * 0.12; o.x += (p.x - o.x) * 0.06; o.z += (p.z - o.z) * 0.06; o.y += (p.y - o.y) * 0.2; return; }   // afloat
@@ -86,8 +106,11 @@
       // on the ground: a joint that has moved less than 3 mm this step stays where it was (static friction; without
       // it the solver walks a body that rests on a few joints slowly across the floor and it never comes to rest),
       // and one that is sliding loses most of its motion along the ground
-      if (dx * dx + dz * dz < 9e-6) { p.x = o.x; p.z = o.z; }
-      else if (p.y < floor) { o.x = p.x - dx * 0.55; o.z = p.z - dz * 0.55; }
+      // (faster than about a metre a second it is a skid, and skids go on for a bit)
+      var dd = dx * dx + dz * dz;
+      if (dd < 9e-6) { p.x = o.x; p.z = o.z; }
+      else if (p.y < floor) { var sk = dd > 3e-4 ? (rub ? .93 : 1) : 0.55; o.x = p.x - dx * sk; o.z = p.z - dz * sk; }
+      onFloor = true;
       if (p.y < floor) { p.y = floor; if (o.y < p.y) o.y = p.y + (p.y - o.y) * 0.2; }
     }
     var l = W.near(p.x, p.z, 0.4, _nb), loc = _loc;
@@ -119,9 +142,10 @@
       o.copy(p); p.x += vx; p.y += vy - g; p.z += vz;
       moving += vx * vx + vy * vy + vz * vz;
     }
+    if (rag.give) give(rag, dt);
     // which way the chest faces (1 up at the sky, -1 down at the ground)
     var P = rag.p, faceY = _v.subVectors(P.shL, P.shR).cross(_v2.subVectors(P.chest, P.pelvis)).normalize().y || 0;
-    slam.v = 0;
+    slam.v = 0; rag.low = false;
     for (var it = 0; it < 6; it++) {
       for (i = 0; i < LINKS.length; i++) {
         var a = rag.p[LINKS[i][0]], b = rag.p[LINKS[i][1]], L0 = rag.len[i];
@@ -134,7 +158,7 @@
         _v.subVectors(b, a); L = _v.length() || 1e-4;
         if (L < MINL[i][2]) { diff = (L - MINL[i][2]) / L * 0.5; a.addScaledVector(_v, diff); b.addScaledVector(_v, -diff); }
       }
-      for (i = 0; i < J.length; i++) { k = J[i]; slam.on = it === 0 && i < 3; collide(rag.p[k], rag.o[k], k === 'chest' ? RAD.chest - 0.035 * faceY : k === 'pelvis' ? RAD.pelvis - 0.02 * faceY : RAD[k]); }
+      for (i = 0; i < J.length; i++) { k = J[i]; slam.on = it === 0 && i < 3; rub = it === 0; onFloor = false; collide(rag.p[k], rag.o[k], k === 'chest' ? RAD.chest - 0.035 * faceY : k === 'pelvis' ? RAD.pelvis - 0.02 * faceY : RAD[k]); if (onFloor && i < 2) rag.low = true; }
     }
     if (slam.v > (rag.wall || 0)) { rag.wall = slam.v; rag.wx = slam.x; rag.wz = slam.z; }   // whoever owns the body reads it and sets it back to 0
     rag.still = moving < 1e-6 * J.length ? rag.still + dt : 0;

@@ -145,12 +145,20 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   move the body pushes those springs (`FX`); it does not get another animation.
 * **A blow comes from somewhere** (`react` in bird.js): eight points of damage and more bend the body away from it, by one of four poses, for about .4 s.
   Thrown at more than 15 m/s it goes head over heels once (twice above 38 m/s) until the jets catch it. In the claw it struggles (`P.grip`), and a dead suit drags its feet.
+  On the ground a blow shoves it a step or two and it keeps facing its way (`S.shoveT`); the Kettle rocks on its feet (`shaken` in kettle.js).
+* **Fire and shot leave soot on the paint** (`P.soot`, 0 to 1; `SOOTY` in bird.js and kettle.js says how much of which kind makes a suit black; `uSoot` in rig.js spreads it from the
+  corners out). The weather takes it off again within a minute. A scene that wants a clean suit sets `P.soot`.
 * **Weapons are made to be seen from behind.** The arm that fires is out to the side, clear of the helmet, and the flash at the hand is a small star that is gone after
   two or three frames, not a ball of light. A charged blast pushes a front of air ahead of it (`front` in bird.js). The Big Light's camera stands well to the side (`beam` in cam.js); the beam
   leaves the lens thin and only widens some metres on (`beamShape`, `ramp`), has two bright threads wound round it (`threads`), and lights the sea it runs over with the sea's own
   lamps (`along`; `unlit` takes them out again). The last blow against the Breakwater is seen from beside the hero (`BW.fromSide`): the beam is locked on the lamp by then.
 * **Light has a small hot heart and a wide faint shine.** A glow drawn as one disc is a solid ball that hides who stands in it; so is a halo. Both are drawn that way in fx.js (look 0, `F.halo`):
   make them bigger or stronger only after looking at what is behind them. A shock front (look 4) is thin, torn and uneven: an even ring looks like a wire hoop.
+* **A spark is a needle, not a match** (tile STREAK in fx.js): the shader draws it, with a small hot head and a tail that runs out to nothing. It is never thinner than 1.7 dots of the
+  picture, only fainter (`uPx`), or a hail of sparks flickers.
+* **Trim a few millimetres wide crawls** when the suit moves: dots and dashes along every edge. So the rims round a plate have a paint zone of their own (`RIM` in tools/rigs/hs.py, 16 in
+  rig.js), and with `opts.fine` whatever is narrower than a dot of the picture runs into the dark of the under-plates. A suit's own lamp stands inside the suit and lit those edges from
+  behind: it is marked `own` (`F.hold`), and the paint next to it takes no light from it.
 * **A broad beam is not a white bar.** Where one is broad in the picture (ribbon look 1 in fx.js: from the side in the last blow, near the eye) its light runs in
   streaks from its own deep colour to white-hot, two strands wind round it, and it covers the glow drawn under it, because added up it was flat white again.
   Far off it stays a white-hot line. It swells out of the lens over the first hand's breadth (`LENS`, `nr`, `out` in bird.js). The Breakwater's burning beam runs
@@ -192,6 +200,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **People at night** (`uFar` in chars.js) get a thin edge of sky light from 5 m on and a little more all over from 24 m, never enough to look like glass; none of it in scenes.
 * **Whoever is thrown keeps what they hold** (`_handsLimp` in chars.js): it hangs in the limp hand, lies down on the floor with it, and is still there when they get up.
   Only somebody knocked out lets go of it (`E.toss`).
+* **A thrown body gives** (`loosen` and `give` in rag.js). Knees, elbows and back bend by soft springs to measures that differ each time, the feet part, the blow hits a little off the
+  middle so that the body turns, and whoever lands lies with a knee out to the side. Without it people flew and lay as straight as planks. A body that lands fast skids and keeps most of
+  its speed; only a slow one is held by the floor.
 * **A camera close to the sea rides over what passes**: `SR.Water.over(x, z)` is how much higher than the sea it has to be there.
 * **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands. White water scatters light
   in every direction, so its folds are painted (four sizes of foam, two more close up), not lit: with strong normals it turned into carved rock.
@@ -270,13 +281,17 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   seen; what the player turns is added, and more than a little of it ends the help.
 * **A menu page fits every screen**: what stands between its heading and its last buttons goes into `div.mid` (`middle` in menu.js), and only that scrolls. While a page is open the display is hidden.
 * **The end card counts the whole chapter**, also what happened before a return to a save point: `SR.Menu.tally({ ko: 0 })` hands a level counters that live as long as the chapter.
+* **The world goes on behind the end card** (`stage` in menu.js). A level puts the hero somewhere worth looking at and says how the eye stands round them: `SR.Menu.done(rows, { a, d, h, fov,
+  yaw, c })`. The eye looks past them, so that they stand beside the words, or above them on an upright phone. A paint that was won is already on the suit; "Wear it from now on" keeps it
+  (`SR.Suit.repaint` changes the colours of a suit that is already made). Without the second argument the game just stops behind the card.
+* **After the story comes Patrol**: it is the first button on the last card and, from then on, on the title.
 
 ## Rules the game plays by
 
 * **Going down is never the end.** On foot you are marched back to the bench. The Kettle goes cold and the chapter carries on from its last
   save point. In the bird the picture goes black for a second and you are back near the fight (`K.downs` in levels/coast.js). If nothing
   has brought the player back after nine seconds (of the game's own clock: it must not overtake the story on a slow computer), menu.js does.
-  A fail clears the glass: `SR.Hud.lost` leaves nothing but the card, and the touch buttons go too.
+  A fail clears the glass: `SR.Hud.lost` leaves nothing but the card and what is being said, and the touch buttons go too. So does going down in the air, until the picture comes back.
 * **Each time you go down, it gets a little easier there.** Between the same two save points every knock-out (or being caught) takes 12% off what
   hits you, until it is half (9% on Hard), and guards notice you that much later: `SR.ease()` in core.js. It is never mentioned. The Kettle cannot
   step aside, so its plates take most of a flame, a bullet or a wrench (`PLATE` in kettle.js), and Hard raises what hits it by 25%, not 50%.
@@ -369,6 +384,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (`rag.js`, `splat` in foes.js). Men out cold are cleared away once nobody is looking. They change to simpler or finer bodies with distance like
   everybody else.
 * **A tip never lies over the goal** (`clear` in hud.js): it moves down as far as a goal of three lines needs.
+* **A tip goes with the deed** (`SR.Hud.tip(text, seconds, done, how)`): when `done()` says so, but not before it could be read. If it runs out first it comes back later, unless `how` is
+  `'once'`; `true` brings it back only while somebody is near.
+* **Words stay off the hero.** On a phone held sideways what is said stands at the lower edge, and the flier's speed and height go while somebody speaks. The prompt of a thing to use
+  stands beside whoever is to press it (`prompt` in hud.js), never on them.
 * **The flight that opens a new game** can be flown again: Chapters, "Before the storm" (`SR.Menu.fresh`); "Start again" begins with it.
 * **Paint** (`S.LIVERY` in suit.js, the Paint page in menu.js): Lifeboat for finishing chapter 4, Deep Water for chapter 5, Night Boat for 6
   patrol lamps, Salvage for 15.

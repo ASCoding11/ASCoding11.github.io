@@ -73,7 +73,9 @@
     var r = this.a.rag; if (!r) { this.rag = false; return; } this.c.copy(r.p.pelvis); this.aim.copy(r.p.chest); this.pos.copy(r.p.pelvis); this.down += dt;
     var wet = SR.Water && SR.Water.on && r.p.pelvis.y < SR.Water.height(r.p.pelvis.x, r.p.pelvis.z) + .2; if (wet && !this.wet) { this.wet = true; F.splash(r.p.pelvis.x, r.p.pelvis.y, r.p.pelvis.z, 1.5); snd('splashM', r.p.pelvis); if (this.alive) this.out({ kind: 'sea' }, true); }
     if (r.wall > 6 && !this.hitW) { this.hitW = true; splat(this, r); } r.wall = 0;
-    if (!this.hitG && this.down > .12 && r.p.pelvis.y - W.ground(r.p.pelvis.x, r.p.pelvis.z, r.p.pelvis.y + .3, .5).y < .32) { this.hitG = true; F.puff(r.p.pelvis.x, r.p.pelvis.y, r.p.pelvis.z, 3, { s0: .3, s1: 1.3, speed: 1.4, a: .4 }); snd('bodyfall', r.p.pelvis); if (this.fell > 2) landed(this, r.p.pelvis); }
+    if (!this.hitG && this.down > .12 && r.p.pelvis.y - W.ground(r.p.pelvis.x, r.p.pelvis.z, r.p.pelvis.y + .3, .5).y < .32) { this.hitG = true; F.puff(r.p.pelvis.x, r.p.pelvis.y, r.p.pelvis.z, 3, { s0: .3, s1: 1.3, speed: 1.4, a: .4 }); snd('bodyfall', r.p.pelvis); if (this.fell > 2) landed(this, r.p.pelvis); this.skidT = 0; }
+    // and skids on for a bit
+    if (r.low && this.hitG && !wet) { var o = r.o.pelvis, q = r.p.pelvis, sp = Math.hypot(q.x - o.x, q.z - o.z) / dt; if (sp > 2) { if (!this.skidT) snd('scrape', q, { vol: .3 + .03 * sp, rate: 1.25 }); this.skidT += dt; if (this.skidT % .06 < dt) F.puff(q.x, q.y - .08, q.z, 1, { s0: .25, s1: .8 + .06 * sp, speed: .5, a: .22 }); } }
     if (this.alive && SR.Rag.settled(this.a) && this.down > (this.D.stout ? 1.2 : 1.7)) { var u = SR.Rag.release(this.a); this.pos.set(u.x, W.ground(u.x, u.z, r.p.pelvis.y + .5, .5).y, u.z); this.pp.copy(this.pos); this.yaw = this.want = u.yaw; this.rag = false; var m = this.a.move('getUp'); this.upT = m ? m.dur * .95 : 1; this.stop(); this.fall = 0; if (this.gun && !this.gun.parent) this.a.hold(this.gun); }
   };
   // thrown against something solid: it shows, it is heard, and it counts

@@ -12,9 +12,11 @@
   S.lamps = function () { var p = SR.save.best.patrol; return p && p.lamps || 0; }; S.open = function (i) { var l = S.LIVERY[i]; return !!l && (!l.ch || !!SR.save.done[l.ch]) && (!l.lamps || S.lamps() >= l.lamps); };
   // black iron, brass, leather; the wreck's sea green and one red patch are the only paint
   var KET = { 9: { c: 0x363b41, p: 4 }, 10: { c: 0x64291f, p: 4 }, 11: { c: 0x46301f, u: 0x23170f }, 12: { c: 0x84492e }, 0: { c: 0x33594f, r: .55, k: .15, u: 0x4a4744, w: 1, p: 4 }, 15: { c: 0xc9bfa4, r: .7, k: 0, w: 1 }, 6: { c: 0x0a0806, r: .08, m: .1 }, 7: { c: 0x3a1a08 } };
+  function coat(i) { var l = S.LIVERY[i || 0]; return l && l.shell != null ? { 0: { c: l.shell }, 2: { c: l.trim }, 16: { c: l.trim }, 1: { c: l.under } } : {}; }
+  S.repaint = function (mat, i) { mat.userData.zones(coat(i)); };
   S.material = function (name, opts) {
-    opts = opts || {}; var z = name === 'kettle' ? KET : {}, lv = name === 'kittiwake' && S.LIVERY[opts.livery || 0]; if (lv && lv.shell != null) z = { 0: { c: lv.shell }, 2: { c: lv.trim }, 1: { c: lv.under } };
-    var m = Rig.material({ coat: R.q.coat && name !== 'kettle', zones: z, dirt: name === 'kettle' ? .6 : .3, patch: R.light, key: 'v', lens: name === 'kettle' }); m.userData.u.uWet = R.wet; return m;
+    opts = opts || {}; var z = name === 'kettle' ? KET : coat(opts.livery);
+    var m = Rig.material({ coat: R.q.coat && name !== 'kettle', zones: z, dirt: name === 'kettle' ? .6 : .3, patch: R.light, key: 'v', lens: name === 'kettle', fine: name === 'kettle' ? 1.6 : 1 }); m.userData.u.uWet = R.wet; return m;
   };
   R.later.push(function (L, add) { ['kettle', 'kittiwake'].forEach(function (n) { if ((L.rigs || []).indexOf(n) < 0) return; var m = S.material(n), r = Rig.make(Rig.protos[n], m); add(r.group, function () { r.dispose(); m.dispose(); }); }); });
   // whoever is inside the Kettle is a size bigger than they were: shoulders and hips set out, and padded canvas under the plate

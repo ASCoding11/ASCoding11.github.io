@@ -96,6 +96,7 @@ const state = () => {
     if (key !== last) { say('chapter', r.id, 'at', r.t, 's, save point', r.cp + (r.scene ? ' [scene]' : ''), '|', r.goal || '-', '| hp', r.hp, 'at', r.pos, '| down', r.downs); last = key; same = 0; }
     else if (++same > (r.id === 5 ? 60 : 42)) { say('STUCK', JSON.stringify(r)); await page.evaluate('__look()'); await shot('stuck'); process.exitCode = 1; break; }
     if (r.at === 'end') {
+      await page.evaluate('for (var i = 0; i < 100; i++) { SR.In.update(1 / 60); SR.Main.tick(1 / 60); } 1');   // the world goes on behind the card
       say('END of', r.id, '|', await page.evaluate("document.getElementById('screens').innerText.replace(/\\n+/g, ' · ').slice(0, 300)"), '|', r.memory); await shot('end-' + r.id);
       if (r.id === 'patrol' || +r.id >= +Z) break;
       await page.evaluate("(function () { var l = [].slice.call(document.querySelectorAll('#screens button')); (l.find(function (b) { return /Next/.test(b.textContent); }) || l[0]).click(); })()"); await page.waitForTimeout(600); await running(); last = '';

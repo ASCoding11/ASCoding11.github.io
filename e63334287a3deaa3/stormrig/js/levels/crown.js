@@ -30,7 +30,7 @@
     }
     function* story() {
       yield .15; yield* scene(function* () { yield* out(); yield* strike(); yield* boats(); }); ready(); yield* letGo(); yield* down(); yield* found();
-      SR.Menu.done([['Gunboats, by lightning', downed + ' / ' + guns.length], ['Knocked cold', SR.Menu.kos || '–']]);
+      SR.Menu.done([['Gunboats, by lightning', downed + ' / ' + guns.length], ['Knocked cold', SR.Menu.kos || '–']], { yaw: .5, d: 7.6, h: .8, fov: 37, c: function (o) { return o.set(FALL.x + 1.1, 1.35, FALL.z - .8); } });
     }
 
     // ================================================================ out
@@ -134,6 +134,8 @@
         // one brass helmet, the right way up
         rise(); shot(afloat(x + 1.7, z + 2.9, 1.15), rel(.2, 1.62, 0), 36); yield 2.5; Cam.snap(PI / 2, .55); shot(function () { return boat.at(1.05, 3.15, 2.5, P0); }, rel(0, 1.72, 0), 34); yield 2.3; follow(vec(x - 6.5, 2.9, z + 7.5), vec(x - 8, 3.6, z + 9), function () { return P1.set(x + 2.4, 1.6, z - 1); }, 4, 42); yield 1.7; SR.fade(1, 1.5); yield 1.6;
       }); if (key) F.drop(key); key = null; SR.fade(1, .01); SR.Hud.show(false);
+      // (skipped or not: Kit at her side, on the hook, and she lies still)
+      if (!hook) toss(); if (fl.m !== 'float') rise(); boat.put(x + 5.2, z - 2.7, -PI / 2); boat.yaw = -PI / 2;
     }
     // a camera that goes up and down with the sea, so the sea never goes over it
     function afloat(x, z, h) { var p = vec(x, h, z), y = null; return function () { var s = sea(x, z) + h; y = y == null ? s : M.lerp(y, s, .1); return p.set(x, y, z); }; }

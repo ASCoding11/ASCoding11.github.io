@@ -17,7 +17,7 @@
     var k = Array.prototype.slice.call(el.children), a = 0, z = k.length; k.forEach(function (e, i) { if (e.tagName === 'H2') a = i + 1; }); while (z > a && k[z - 1].tagName === 'BUTTON') z--; if (!el.classList.contains('pane') || z <= a || z === k.length) return;
     var m = h('div', 'mid'), f = function () { m.style.minHeight = Math.min(110, m.scrollHeight) + 'px'; m.classList.toggle('more', m.scrollHeight > m.clientHeight + (m.classList.contains('more') ? 34 : 4)); }; el.insertBefore(m, k[a]); k.slice(a, z).forEach(function (e) { m.appendChild(e); }); if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(f); }).observe(m); setTimeout(f, 0);
   }
-  function show(name, el) { root.innerHTML = ''; N.at = name; root.className = name || ''; if (el) { middle(el); root.appendChild(el); var f = el.querySelector('[data-first],button'); if (f && !SR.touch) setTimeout(function () { f.focus({ preventScroll: true }); }, 40); } document.body.classList.toggle('menu', !!name); }
+  function show(name, el) { root.innerHTML = ''; N.at = name; root.className = name || ''; if (el) { middle(el); root.appendChild(el); var f = el.querySelector('[data-first]') || el.querySelector('button'); if (f && !SR.touch) setTimeout(function () { f.focus({ preventScroll: true }); }, 40); } document.body.classList.toggle('menu', !!name); }
   N.init = function (host) {
     root = host; load = document.getElementById('load');
     // Esc, P or Start: one step back, always, and only here (main.js calls it once a press). lost: the Esc that took the mouse away has already opened the menu
@@ -25,12 +25,12 @@
     SR.on('wantPause', function () { if (!N.at && G.running && !G.noPause) { lost = performance.now(); N.pause(); } });
     document.addEventListener('visibilitychange', function () { if (document.hidden && G.running && !N.at && !SR.test) N.pause(); });
     document.addEventListener('pointerlockchange', function () { if (N.at || SR.Wait.asks()) SR.In.unlock(); });   // the browser can hand the mouse over a moment after the chapter that wanted it has failed
-    root.addEventListener('keydown', function (e) { var l = Array.prototype.slice.call(root.querySelectorAll('button,input,select')), i = l.indexOf(document.activeElement), side = i >= 0 && l[i].classList.contains('tile'); if (e.code === 'ArrowDown' || e.code === 'ArrowUp' || side && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) { if (document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName) && document.activeElement.type !== 'checkbox' && e.code === '') return; e.preventDefault(); l = l.filter(function (x) { return !x.disabled; }); i = l.indexOf(document.activeElement); i = (i + (/Down|Right/.test(e.code) ? 1 : -1) + l.length) % l.length; l[i].focus(); } });
+    root.addEventListener('keydown', function (e) { if (e.repeat && /Enter|Space/.test(e.code)) return e.preventDefault(); var l = Array.prototype.slice.call(root.querySelectorAll('button,input,select')), i = l.indexOf(document.activeElement), side = i >= 0 && l[i].classList.contains('tile'); if (e.code === 'ArrowDown' || e.code === 'ArrowUp' || side && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) { if (document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName) && document.activeElement.type !== 'checkbox' && e.code === '') return; e.preventDefault(); l = l.filter(function (x) { return !x.disabled; }); i = l.indexOf(document.activeElement); i = (i + (/Down|Right/.test(e.code) ? 1 : -1) + l.length) % l.length; l[i].focus(); } });
   };
   // a pad can work the menus too
   var padWait = 0; N.frame = function (real) { if (!N.at || SR.In.dev !== 'pad') return; padWait -= real; var l = Array.prototype.slice.call(root.querySelectorAll('button:not(:disabled),input')), i = l.indexOf(document.activeElement), side = i >= 0 && l[i].classList.contains('tile') ? SR.In.move.x : 0, d = SR.In.move.y > .5 || side < -.5 ? -1 : SR.In.move.y < -.5 || side > .5 ? 1 : 0; if (d && padWait <= 0) { padWait = .22; (l[(i + d + l.length) % l.length] || l[0]).focus(); } if (!d) padWait = 0; if (SR.In.take('jump') && l[i]) l[i].click(); };
 
-  function mark() { return '<div class="word"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 112V46M60 46 44 30V8M60 46 76 30V8"/><path class="b" d="M22 84a42 42 0 0 1 0-48M98 84a42 42 0 0 0 0-48M8 94a60 60 0 0 1 0-68M112 94a60 60 0 0 0 0-68"/></svg><h1>' + SR.GAME_NAME.toUpperCase() + '</h1></div>'; }
+  function mark() { return '<div class="word"><svg viewBox="-7 0 134 120" aria-hidden="true"><path d="M60 112V46M60 46 44 30V8M60 46 76 30V8"/><path class="b" d="M22 84a42 42 0 0 1 0-48M98 84a42 42 0 0 0 0-48M8 94a60 60 0 0 1 0-68M112 94a60 60 0 0 0 0-68"/></svg><h1>' + SR.GAME_NAME.toUpperCase() + '</h1></div>'; }
   // the picture behind the menus: a still (in game.css), then ten seconds of the game that go round (assets/ui/title.mp4)
   var film = null; function home(on) {
     document.body.classList.toggle('home', on); if (!on) { document.body.classList.remove('boot'); if (film) { film.pause(); film.removeAttribute('src'); film.load(); film.remove(); film = null; } return; }
@@ -40,10 +40,12 @@
     home(true); busy = true; SR.hush(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.unlock(); G.paused = false; if (!document.body.classList.contains('boot')) curtain(1); var go = function () { busy = false; curtain(0); draw(); setTimeout(function () { document.body.classList.remove('boot'); }, 700); };
     if (SR.Levels.title) SR.Main.start(SR.Levels.title(), {}, bar).then(function () { G.cine = true; go(); }).catch(oops); else { SR.Main.clear(); go(); }
     function draw() {
-      var b = h('div', 'ttl', mark()), l = h('div', 'list'), s = SR.save, any = s.done[1] || s.ch > 1 || s.cp, on = N.CH[s.cpc] ? s.cpc : Math.min(5, s.ch); N.back = null; if (any) l.appendChild(btn('Continue', function () { N.play(on, s.cpc === on ? s.cp : 0); }, 'go', N.CH[on][0])); l.appendChild(btn(any ? 'Start again' : 'Begin', function () { if (any) sure(); else N.play(1); }, any ? '' : 'go')); l.appendChild(btn('Chapters', N.chapters)); if (s.done[3] && SR.Levels.patrol) l.appendChild(btn('Patrol', function () { N.play('patrol'); }, '', 'Fly the coast')); if (s.done[3]) l.appendChild(btn('Paint', N.paint)); l.appendChild(btn('Settings', function () { N.settings(N.title2); })); l.appendChild(btn('Controls', function () { N.controls(N.title2); }));
+      var b = h('div', 'ttl', mark()), l = h('div', 'list'), s = SR.save, any = s.done[1] || s.ch > 1 || s.cp, on = N.CH[s.cpc] ? s.cpc : Math.min(5, s.ch), over = s.done[5] && !s.cp; N.back = null; if (over) l.appendChild(patrol()); else if (any) l.appendChild(btn('Continue', function () { N.play(on, s.cpc === on ? s.cp : 0); }, 'go', N.CH[on][0])); l.appendChild(btn(any ? 'Start again' : 'Begin', function () { if (any) sure(); else N.play(1); }, any ? '' : 'go')); l.appendChild(btn('Chapters', N.chapters)); if (s.done[3] && !over) l.appendChild(btn('Patrol', function () { N.play('patrol'); }, '', 'Fly the coast')); if (s.done[3]) l.appendChild(btn('Paint', N.paint)); l.appendChild(btn('Settings', function () { N.settings(N.title2); })); l.appendChild(btn('Controls', function () { N.controls(N.title2); }));
       b.appendChild(l); b.appendChild(h('p', 'foot', '<a href="/e63334287a3deaa3/">' + txt('Back Room') + '</a>' + (window.SR_PREVIEW ? '<span>' + txt('Preview build') + '</span>' : ''))); if (window.SR_PREVIEW && s.ch < 5) { var o = btn('Open every chapter (preview)', function () { s.ch = 5; [1, 2, 3, 4].forEach(function (c) { s.done[c] = s.done[c] || { t: 0 }; }); SR.writeSave(); draw(); }, 'tiny'); b.appendChild(o); } show('title', b); N.title2 = draw;
     }
   };
+  // once the story is told, this is what there is to do: on the last card and on the title
+  function patrol(name) { var p = SR.save.best.patrol, n = p && p.nights || 0; return btn(name || 'Patrol', function () { SR.In.lock(); N.play('patrol'); }, 'go', n ? SR.t('Night {n}', { n: n + 1 }) : 'The coast by night. Lamps you keep earn new paint'); }
   function sure() { var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('Start again'))); b.appendChild(h('p', 'now', txt('Back to the first minute of the story. The chapters you have finished stay open.'))); b.appendChild(btn('Start again', function () { N.play(1, 0, true); }, 'go')); b.appendChild(btn('Back', N.title2, 'back')); N.back = N.title2; show('chapters', b); }
   N.chapters = function () {
     var b = h('div', 'pane'), l = h('div', 'chs'); b.appendChild(h('h2', '', txt('Chapters')));
@@ -108,9 +110,9 @@
   };
 
   // the end of a chapter goes into the books: the best time, how far the story has come, new paint (a row of its own). Answers how long it took
-  function book(rows) {
+  var got = 0; function book(rows) {
     var id = N.id, t = N.time + G.time, d = SR.save.done[id] || {}; if (typeof id === 'number') { d.t = d.t ? Math.min(d.t, t) : t; SR.save.done[id] = d; SR.save.ch = Math.max(SR.save.ch, Math.min(5, id + 1)); SR.save.cp = 0; SR.save.cpc = Math.min(5, id + 1); SR.writeSave(); } N.time = N.kos = 0; N.book = {}; N.cp = 0;
-    var B = SR.save.best, had = B.paint || [0]; SR.Suit.LIVERY.forEach(function (p, i) { if (SR.Suit.open(i) && had.indexOf(i) < 0) { had = had.concat(i); rows.push(['New paint', txt(p.name)]); } }); if (had !== B.paint) { B.paint = had; SR.writeSave(); } return t;
+    var B = SR.save.best, had = B.paint || [0]; got = 0; SR.Suit.LIVERY.forEach(function (p, i) { if (SR.Suit.open(i) && had.indexOf(i) < 0) { had = had.concat(i); rows.unshift(['New paint', txt(p.name)]); got = i; } }); if (had !== B.paint) { B.paint = had; SR.writeSave(); } return t;
   }
   // straight on into the next chapter, behind a picture that is already black. What an end card would have said waits in N.past until the next chapter has a quiet moment for it (N.told)
   N.next = function (rows) {
@@ -118,10 +120,22 @@
     setTimeout(function () { enter(N.id, SR.Levels[N.id](), 0, true); }, 0);   // not from inside a step: the world it is standing in goes away
   };
   N.told = function (id) { var p = N.past; if (!p || p.id !== id) return; N.past = null; SR.Hud.toast(SR.T(N.CH[id][0]) + ' · ' + time(p.t) + p.rows.filter(function (r) { return r[1]; }).map(function (r) { return ' · ' + SR.T(r[0]) + ': ' + r[1]; }).join('')); };
-  N.done = function (rows, last) {
-    rows = rows || []; var id = N.id, t = book(rows); SR.Main.pause(true); SR.In.unlock(); if (SR.Hud) SR.Hud.show(false);
-    var b = h('div', 'pane end'); b.appendChild(h('small', '', typeof id === 'number' ? txt('Chapter {n}', { n: id }) : '')); b.appendChild(h('h2', '', txt(id === 'patrol' ? 'Patrol' : N.CH[id][0]))); var ul = h('div', 'rows'); [['Time', time(t)]].concat(rows || []).forEach(function (r) { ul.appendChild(h('div', 'row', '<span>' + txt(r[0]) + '</span><b>' + r[1] + '</b>')); }); b.appendChild(ul);
-    if (typeof id === 'number' && id < 5) b.appendChild(btn('Next chapter', function () { SR.In.lock(); N.play(id + 1); }, 'go', N.CH[id + 1][0])); b.appendChild(btn('Play it again', function () { N.play(id); })); b.appendChild(btn('Quit to title', N.title)); N.back = null; show('end', b); A('goal');
+  // Behind the card the world goes on: whoever was in it stands there, beside the words (above them on an upright phone), in the new paint if there is any.
+  // st: what the chapter wants to be seen: { a: where the eye stands round them (0 = in front), d: how far, h: how high, fov, c(out): the middle of it, sway }
+  function stage(st) {
+    N.st = st; var P = G.player, V = THREE.Vector3, c = new V(), e = new V(), f = new V(), r = new V(), u = new V(), t0 = performance.now(), up = new V(0, 1, 0); G.cine = true; P.god = P.frozen = true; P.auto = null; P.dark = P.soot = 0; P.actor.root.visible = true; if (got && P.kind === 'bird') SR.Suit.repaint(P.suit.mat, got);
+    function eye() {
+      var tm = (performance.now() - t0) / 1000, a = (st.yaw == null ? P.actor.root.rotation.y : st.yaw) + (st.a || 0) + (st.sway == null ? .13 : st.sway) * Math.sin(tm * .19 - .6), d = (st.d || 4.6) * (innerWidth < innerHeight ? 1.12 : 1); if (st.c) st.c(c); else c.copy(P.cpos); e.set(c.x + Math.sin(a) * d, c.y + (st.h || 0), c.z + Math.cos(a) * d);
+      // the eye looks past them, so that they stand where the words are not
+      var q = innerWidth / innerHeight, k = Math.tan((st.fov || 34) * Math.PI / 360) * (q < 1 ? Math.min(2.05, 1.05 / q) : 1); f.subVectors(c, e); d = f.length(); f.divideScalar(d); r.crossVectors(f, up).normalize(); u.crossVectors(r, f); c.addScaledVector(r, q < 1 ? 0 : -(st.x || .40) * k * q * d).addScaledVector(u, q < 1 ? -(st.y || .48) * k * d : 0); return e;
+    }
+    SR.Cam.cine = { pos: eye, at: function () { return c; }, fov: st.fov || 34, cut: true }; SR.fade(0, 1.3);
+  }
+  N.done = function (rows, st) {
+    rows = rows || []; var id = N.id, t = book(rows), D = SR.save.done, all = 0; SR.In.unlock(); if (SR.Hud) SR.Hud.show(false); if (st && G.player) stage(st); else SR.Main.pause(true); if (id === 5) { [1, 2, 3, 4, 5].forEach(function (c) { all += D[c] && D[c].t || 0; }); rows.push(['All five chapters, best times', time(all)]); }
+    var b = h('div', 'pane end'); b.appendChild(h('small', '', typeof id === 'number' ? txt('Chapter {n}', { n: id }) : '')); b.appendChild(h('h2', '', txt(id === 'patrol' ? 'Patrol' : N.CH[id][0]))); var ul = h('div', 'rows'); rows.splice(got ? 1 : 0, 0, ['Time', time(t)]); rows.forEach(function (r) { ul.appendChild(h('div', 'row', '<span>' + txt(r[0]) + '</span><b>' + r[1] + '</b>')); }); b.appendChild(ul);
+    if (got) { var n = got, w = btn('Wear it from now on', function () { SR.save.livery = n; SR.writeSave(); w.disabled = true; w.firstChild.textContent = SR.T('It is on the rig'); var g = b.querySelector('.go'); if (g) g.focus(); }, 'wear'); b.appendChild(w); }
+    if (id === 5 || id === 'patrol') b.appendChild(patrol(id === 5 ? '' : 'Next night')); else b.appendChild(btn('Next chapter', function () { SR.In.lock(); N.play(id + 1); }, 'go', N.CH[id + 1][0])); if (id !== 'patrol') b.appendChild(btn('Play it again', function () { N.play(id); })); b.appendChild(btn('Quit to title', N.title)); b.querySelector('.go').setAttribute('data-first', ''); N.back = null; show('end', b); A('goal');
   };
   // down: a breath of black, then back at the last safe place
   N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; N.time = (N.time || 0) + G.time; if (SR.Hud) { SR.Hud.lost(true); SR.Hud.card('', line || 'The rig is down', 2.6); } SR.G.noPause = true; SR.stopScripts('story'); var s = SR.fade(1, wait || 2.2); var iv = setInterval(function () { if (!s.done) return; clearInterval(iv); N.failing = false; N.retry(); }, 60); };

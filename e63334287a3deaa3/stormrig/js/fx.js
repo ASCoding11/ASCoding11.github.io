@@ -49,6 +49,7 @@
   F.kit.ROOM = ROOM; F.kit.room = { uPL: PL, uPC: PC, uHL: HL, uHD: HD };   // (and R.vol)
   // eyes used to the dark are blinded by less: how bright fire burns in this air (an atmosphere's fireK)
   var FK = { value: 1 }; SR.on('atmos', function (a) { FK.value = (a.fireK || 1) * (R.post ? 1 : .4); }); F.kit.fire = FK;   // without the glow of the better settings, fire that hot is only white
+  var PX = { value: .002 };        // how much of the world one dot of the picture covers, a metre away
   var ME = { value: new T.Vector4() }, _me = V();   // the hero as the eye sees them (w 0: nobody to keep clear)
   // the headlamp in use: a SpotLight, or null
   F.spot = null;
@@ -61,8 +62,8 @@
     PB = new T.InstancedInterleavedBuffer(PD, S); PB.setUsage(T.DynamicDrawUsage); PB.onUpload(function () { pLo = 1e9; pHi = -1; pWrap = false; });   // kept until the card has them: a frame may be worked out and never drawn
    
     for (i = 0; i < 6; i++) g.setAttribute('a' + i, new T.InterleavedBufferAttribute(PB, 4, i * 4)); g.instanceCount = PN;
-    var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ tMap: { value: F.sheet }, uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() }, uSunV: { value: V(0, 1, 0) }, uWind: { value: V() }, tVolA: R.vol.tVolA, uVolO: R.vol.uVolO, uVolS: R.vol.uVolS, uVolK: R.vol.uVolK, uPL: PL, uPC: PC, uHL: HL, uHD: HD, uFire: FK, uMe: ME }),
-      vertexShader: ['attribute vec4 a0; attribute vec4 a1; attribute vec4 a2; attribute vec4 a3; attribute vec4 a4; attribute vec4 a5;', 'uniform float uT; uniform vec3 uWind; uniform vec4 uMe; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR; varying vec3 vL; varying vec2 vN;', ROOM,
+    var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ tMap: { value: F.sheet }, uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() }, uSunV: { value: V(0, 1, 0) }, uWind: { value: V() }, tVolA: R.vol.tVolA, uVolO: R.vol.uVolO, uVolS: R.vol.uVolS, uVolK: R.vol.uVolK, uPL: PL, uPC: PC, uHL: HL, uHD: HD, uFire: FK, uMe: ME, uPx: PX }),
+      vertexShader: ['attribute vec4 a0; attribute vec4 a1; attribute vec4 a2; attribute vec4 a3; attribute vec4 a4; attribute vec4 a5;', 'uniform float uT; uniform vec3 uWind; uniform vec4 uMe; uniform float uPx; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR; varying vec3 vL; varying vec2 vN;', ROOM,
         'void main(){ float t = uT - a0.w, u = t / a1.w; if (t < 0.0 || u >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }',
         ' float tile = mod(a4.w, 16.0), mode = mod(floor(a4.w / 16.0), 4.0), look = floor(a4.w / 64.0);',
         ' float k = max(a4.x, 0.05), e = exp(-k * t); vec3 g = vec3(0.0, -a4.y, 0.0) + uWind * k * a5.z; vec3 v0 = mode > 2.5 ? vec3(0.0) : a1.xyz; vec3 p = a0.xyz + g * t / k + (v0 - g / k) * (1.0 - e) / k; vec3 v = g / k + (v0 - g / k) * e;',
@@ -70,19 +71,21 @@
         ' vL = look > 0.5 ? room(p) : vec3(0.0); float s = mix(a3.x, a3.y, look > 4.5 ? u : look > 3.5 ? 1.0 - (1.0 - u) * (1.0 - u) : look > 1.5 ? 1.0 - pow(1.0 - u, 3.5) : look > 0.5 ? u * (2.0 - u) : u); vec4 mv; vec2 q = position.xy; float ro = a3.z + a3.w * t; vec2 bit = vec2(0.0), z = q;',
         // a chip of stone or wood tumbles: seen edge on it is narrow, it turns dark and light, it comes to rest, and none fills the picture
         ' if (look > 2.5 && look < 3.5) { float w = (1.0 - e) / k; ro = a3.z + a3.w * w; float tw = cos(a3.w * 1.37 * w + a3.z * 5.0); z *= vec2(0.72 + 0.56 * fract(a3.z * 3.7), 0.42 + 0.58 * abs(tw)); bit = vec2(0.42 + 0.58 * (0.5 + 0.5 * tw), 1.0); s *= mix(0.25, 1.0, smoothstep(0.5, 2.6, length(p - cameraPosition))); }',
-        ' float c = cos(ro), sn = sin(ro);',
+        ' float c = cos(ro), sn = sin(ro), slim = 1.0;',
         ' if (mode < 0.5) { mv = viewMatrix * vec4(p, 1.0); vec2 r = vec2(c * z.x - sn * z.y, sn * z.x + c * z.y); mv.xy += r * s; }',
-        ' else if (mode < 1.5) { mv = viewMatrix * vec4(p, 1.0); vec4 tl = viewMatrix * vec4(p - v * a4.z, 1.0); vec2 d = mv.xy - tl.xy; float L = length(d); vec2 dn = L > 1e-4 ? d / L : vec2(0.0, 1.0); vec2 n = vec2(-dn.y, dn.x); vec4 a = mix(tl, mv, q.y + 0.5); a.xy += n * q.x * s + dn * q.y * s; mv = a; c = 1.0; sn = 0.0; }',
+        ' else if (mode < 1.5) { mv = viewMatrix * vec4(p, 1.0); float lw = uPx * max(0.1, -mv.z) * 1.7; if (s < lw) { slim = s / lw; s = lw; } vec4 tl = viewMatrix * vec4(p - v * a4.z, 1.0); vec2 d = mv.xy - tl.xy; float L = length(d); vec2 dn = L > 1e-4 ? d / L : vec2(0.0, 1.0); vec2 n = vec2(-dn.y, dn.x); vec4 a = mix(tl, mv, q.y + 0.5); a.xy += n * q.x * s + dn * q.y * s; mv = a; c = 1.0; sn = 0.0; }',
         ' else if (mode < 2.5) { vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv = viewMatrix * vec4(p + vec3(r.x, 0.0, r.y) * s, 1.0); }',
         ' else { vec3 n = normalize(a1.xyz), b = normalize(cross(abs(n.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv = viewMatrix * vec4(p + (b * r.x + w * r.y) * s, 1.0); }',
         ' vUv = (vec2(mod(tile, 4.0), 3.0 - floor(tile / 4.0)) + q * 0.97 + 0.5) * 0.25; vR = vec2(c, sn); vD = (vec4(mv.xyz, 0.0) * viewMatrix).xyz; float nearK = smoothstep(0.25, 0.8 + s * 0.45, -mv.z); vN = q * clamp(0.40 + s * 0.05, 0.42, 0.9) + vec2(fract(a0.w * 0.731 + a3.z * 0.159), fract(a0.w * 1.370 + a3.z * 0.613 - t * 0.05)); if (bit.y > 0.5) vN = bit;',
         // whatever hangs between the eye and the hero goes thin: a fight is only fun while you can see yourself in it
         ' if (mode < 0.5 && uMe.w > 0.0 && s > 0.5) { vec4 c4 = viewMatrix * vec4(p, 1.0); float nearer = smoothstep(-0.3, 1.2, c4.z - uMe.z), at = uMe.z / min(-0.2, c4.z); nearK *= 1.0 - 0.75 * uMe.w * nearer * smoothstep(1.6, 0.2, length(c4.xy * at - uMe.xy) - s * 0.28 * at); }',
-        ' float al = a2.w * min(1.0, a5.x > 0.0 ? t / a5.x : 1.0) * (look > 4.5 ? (0.4 + 0.6 * u) * min(1.0, (1.0 - u) * 14.0) : pow(1.0 - u, look > 3.5 ? 1.0 : look > 0.5 ? 0.8 : 1.5)); vC = vec4(a2.rgb, al * (look > 0.5 || s > 1.2 ? nearK : 1.0)); vK = vec4(look, u, look > 4.5 ? a5.w * 2.0 / max(s, 0.1) : a5.w, look > 4.5 ? 0.0 : look > 3.5 ? min(2.5, s * 0.05) : mode < 0.5 && (look > 0.5 || s > 0.6) ? min(1.2, s * 0.35) : 0.0); gl_Position = projectionMatrix * mv; }'].join('\n'),
+        ' float al = a2.w * slim * min(1.0, a5.x > 0.0 ? t / a5.x : 1.0) * (look > 4.5 ? (0.4 + 0.6 * u) * min(1.0, (1.0 - u) * 14.0) : pow(1.0 - u, look > 3.5 ? 1.0 : look > 0.5 ? 0.8 : 1.5)); vC = vec4(a2.rgb, al * (look > 0.5 || s > 1.2 ? nearK : 1.0)); vK = vec4(look, u, look > 4.5 ? a5.w * 2.0 / max(s, 0.1) : a5.w, look > 4.5 ? 0.0 : look > 3.5 ? min(2.5, s * 0.05) : mode < 0.5 && (look > 0.5 || s > 0.6) ? min(1.2, s * 0.35) : 0.0); gl_Position = projectionMatrix * mv; }'].join('\n'),
       fragmentShader: ['uniform sampler2D tMap; uniform float uFire; uniform vec3 uSun; uniform vec3 uAmb; uniform vec3 uSunV; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR; varying vec3 vL; varying vec2 vN; uniform sampler2D tNoise; uniform float uLid;', HAZE, SEE,
         'void main(){ vec3 tx = texture2D(tMap, vUv).rgb; tx.r = max(0.0, tx.r * 1.024 - 0.024); float d = tx.r * vC.a, body = tx.r;',
         // a strong light is a small hot heart with a wide faint shine round it. Drawn only brighter, the soft round spot of a weak one turns into a solid ball
         ' if (vK.x < 0.5 && vUv.x < 0.25 && vUv.y > 0.75) { float hot = clamp((max(vC.r, max(vC.g, vC.b)) * vC.a - 0.9) * 0.3, 0.0, 1.0); d = mix(d, (tx.r * tx.r * tx.r * 0.86 + tx.r * 0.14) * vC.a, hot); }',
+        // a streak: a hot round head on a tail that runs out to nothing (the picture's own is a wedge, and as bright as a spark is, a wedge is a matchstick)
+        ' if (vK.x < 0.5 && vUv.x > 0.5 && vUv.x < 0.75 && vUv.y > 0.25 && vUv.y < 0.5) { vec2 l = (fract(vUv * 4.0) - 0.5) / 0.485; float h = clamp(l.y * 0.5 + 0.5, 0.0, 1.0), th = mix(0.05, 0.30, h * h) * sqrt(max(0.0, 1.0 - smoothstep(0.82, 1.0, h))), w = max(max(th, fwidth(l.x) * 0.8), 0.001); d = exp(-2.2 * l.x * l.x / (w * w)) * th / w * mix(0.015, 1.0, h * h * h) * vC.a; }',
         ' if (vK.x < 3.5 && d < 0.002) discard;',
         // no two puffs alike, and none of them fades out like a slide: smoke, spray and fire are eaten away from their thin places
         ' vec4 ns = vec4(0.5); if (vK.x > 0.5 && (vK.x < 2.5 || vK.x > 3.5)) ns = texture2D(tNoise, vN); if (vK.x > 0.5 && vK.x < 2.5) { body = tx.r * (0.50 + 0.72 * ns.r + 0.30 * ns.g); float gone = vK.y * vK.y * 0.72; d = clamp((body - gone) / (1.0 - gone * 0.8), 0.0, 1.0) * vC.a; if (d < 0.002) discard; }',
@@ -343,7 +346,7 @@
   var SIX = [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0], [0, -1, 0]];
   function roomFor(p, k) { var W = SR.W, d = 0, h; if (!W || !W.cave || k <= 6) return k; for (var j = 0; j < 6; j++) { h = W.ray(p.x, p.y, p.z, SIX[j][0], SIX[j][1], SIX[j][2], 12); d += h ? h.t : 12; } d /= 6; return Math.min(k, Math.max(6, .55 * d * d)); }
   F.light = function (pos, k, dur, col, range) { k = roomFor(pos, k); flashes.push({ pos: pos.clone(), k: k * F.lightK, t: 0, dur: dur, col: col || [1, 0.7, 0.4], r: range || 22 }); if (flashes.length > 14) flashes.shift(); };
-  // a light that stays: { pos (by reference), k, col, r }. It gets a real lamp when it matters more than the others
+  // a light that stays: { pos (by reference), k, col, r }. It gets a real lamp when it matters more than the others (own: the hero wears it, js/rig.js)
   F.hold = function (o) { holds.push(o); return o; };
   var _lc = [], FULL = 2.6;
   function driveLights(dt) {
@@ -354,7 +357,7 @@
     _lc.sort(function (a, b) { return b.w - a.w; });
     // all of them together, where the hero is: more than so much, and every flash gives way a little (a lamp that stays does not)
     var P = SR.G && SR.G.player, me = P && P.cpos || c, sum = 0, cut; for (i = 0; i < Math.min(lamps.length, _lc.length); i++) { q = _lc[i]; if (q.dur) sum += q.now / (9 + me.distanceToSquared(q.pos)); } cut = sum > FULL ? FULL / sum : 1;
-    for (i = 0; i < lamps.length; i++) { var l = lamps[i], q = _lc[i]; if (!q) { l.intensity = 0; continue; } l.position.copy(q.pos); l.color.setRGB(q.col[0], q.col[1], q.col[2]); l.intensity = q.now * (q.dur ? cut : 1) * Math.PI * 0.5; l.distance = q.r; }
+    for (i = 0; i < lamps.length; i++) { var l = lamps[i], q = _lc[i]; if (!q) { l.intensity = 0; continue; } l.position.copy(q.pos); l.color.setRGB(q.col[0], q.col[1], q.col[2]); l.intensity = q.now * (q.dur ? cut : 1) * Math.PI * 0.5; l.distance = q.r; l.decay = q.own ? 2.01 : 2; }
     for (i = 0; i < NL; i++) { q = _lc[i]; if (!q) { PC.value[i].set(0, 0, 0); continue; } PL.value[i].set(q.pos.x, q.pos.y, q.pos.z, q.r); PC.value[i].set(q.col[0], q.col[1], q.col[2]).multiplyScalar(q.now * .5 / Math.max(.3, F.lightK)); }
     var sp = F.spot; if (sp && sp.visible && sp.intensity > .01) { HL.value.set(sp.position.x, sp.position.y, sp.position.z, sp.intensity * .10); _bp.subVectors(sp.target.position, sp.position).normalize(); HD.value.set(_bp.x, _bp.y, _bp.z, Math.cos(sp.angle)); } else HL.value.w = 0;
   }
@@ -380,8 +383,8 @@
   var amt = function (n) { n *= R.q.fx; return Math.floor(n) + (Math.random() < n % 1 ? 1 : 0); }, i;
   F.glow = function (x, y, z, size, col, life, grow) { p({ x: x, y: y, z: z, life: life || 0.12, s0: size, s1: size * (grow || 1.4), r: col[0], g: col[1], b: col[2], tile: GLOW }); };
   F.sparks = function (x, y, z, nx, ny, nz, n, o) { // hot metal: gold by default, falls and bounces
-    o = o || {}; var c = o.col || [9, 4.4, 1.3], sp = o.speed || 9, sprd = o.spread == null ? 0.7 : o.spread; n = amt(n || 12); var fl = o.floor == null ? (SR.W && SR.W.bounds ? SR.W.floor(x, y + 0.5, z).y : -999) : o.floor;
-    for (i = 0; i < n; i++) { var s = sp * rnd(0.25, 1.15); p({ x: x, y: y, z: z, vx: (nx + rnd(-sprd, sprd)) * s, vy: (ny + rnd(-sprd * 0.6, sprd)) * s, vz: (nz + rnd(-sprd, sprd)) * s, life: rnd(0.18, 0.7) * (o.life || 1), s0: rnd(0.018, 0.045) * (o.size || 1), s1: 0.006, r: c[0], g: c[1], b: c[2], drag: 1.1, grav: o.grav == null ? 12 : o.grav, tile: STREAK, mode: 1, stretch: 0.028, floor: fl }); }
+    o = o || {}; var c = o.col || [9, 4.4, 1.3], sp = o.speed || 9, sprd = o.spread == null ? 0.7 : o.spread; n = n || 12; n = amt(n * (n < 10 ? 2 : 1.4)); var fl = o.floor == null ? (SR.W && SR.W.bounds ? SR.W.floor(x, y + 0.5, z).y : -999) : o.floor;
+    for (i = 0; i < n; i++) { var s = sp * rnd(0.25, 1.15), h = rnd(0.45, 1); h *= h; p({ x: x, y: y, z: z, vx: (nx + rnd(-sprd, sprd)) * s, vy: (ny + rnd(-sprd * 0.6, sprd)) * s, vz: (nz + rnd(-sprd, sprd)) * s, life: rnd(0.18, 0.7) * (o.life || 1), s0: rnd(0.018, 0.045) * (o.size || 1), s1: 0.006, r: c[0] * h, g: c[1] * h, b: c[2] * h, drag: 1.1, grav: o.grav == null ? 12 : o.grav, tile: STREAK, mode: 1, stretch: 0.028, floor: fl }); }
   };
   F.arcs = function (x, y, z, k, n) { // a crackle of electricity
     k = k || 1; n = n || 3; for (i = 0; i < n; i++) p({ x: x + rnd(-0.2, 0.2) * k, y: y + rnd(-0.2, 0.2) * k, z: z + rnd(-0.2, 0.2) * k, life: rnd(0.05, 0.13), delay: i * 0.02, s0: rnd(0.6, 1.3) * k, r: 1.4, g: 2.7, b: 6, tile: ARC }); p({ x: x, y: y, z: z, life: 0.1, s0: 1.1 * k, s1: 0.4 * k, r: 0.42, g: 0.85, b: 2.1, tile: GLOW });
@@ -470,7 +473,7 @@
   F.lists = function () { return { trails: trails.length, bolts: bolts.length, cones: cones.length, halos: halos.length, holds: holds.length }; };
   // dt: the game's own seconds since the last frame (0 when held) · real: the player's
   F.update = function (dt, real) {
-    time += dt; F.time.value = time; F.fogD.value = R.fog.density;
+    time += dt; F.time.value = time; F.fogD.value = R.fog.density; PX.value = 2 * Math.tan(R.camera.fov * Math.PI / 360) / Math.max(1, R.renderer.domElement.height);
     SR.emit('ribbons', dt);   // (what was laid down since the last frame, by a level or a hero being drawn, is in there already)
     drawTrails(); drawBolts(dt); drawDarts(dt); RSM.visible = rI > 0; if (rI) { RG.setDrawRange(0, rI); RB.clearUpdateRanges(); RB.addUpdateRange(0, rN * RS); RB.needsUpdate = true; RG.index.clearUpdateRanges(); RG.index.addUpdateRange(0, rI); RG.index.needsUpdate = true; } rN = rI = 0;
     drawCones(dt); drawHalos(); drawBlobs(); driveLights(dt); driveRain(dt, real == null ? dt : real);
