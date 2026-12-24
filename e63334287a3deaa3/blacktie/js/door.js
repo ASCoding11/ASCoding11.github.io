@@ -17,7 +17,7 @@
  *   two ways   m.own.way: 'high' (stairs, terrace, back stairs, beach) or 'harbour' (arch, quay, mole). Any launch will do for either
  *   the lamp   twice while she is at the lock somebody stops a little way off and signals to Halcyon's boat (lamp()): left alone for
  *              SIGNAL seconds, more are put ashore, two who shoot at you (gunmen()) and one for her, and from then on there are only SHORT
- *              seconds to free her, their boat being close; the radio says why. Whoever stays with her can still win
+ *              seconds to free her, once and not twice, their boat being close; the radio says why. Whoever stays with her can still win
  *   idling     without progress for a while somebody comes for her wherever she is (press()), and there is an end to waiting
  * A checkpoint remembers m.own: the way, the times caught and lost, the book, and who is down (by name: g.id. The runner's own numbers
  * are not used: g.no is cleared, because who is here depends on the way). Everybody and everything placed is gone at the next start.
@@ -284,7 +284,7 @@
     say(m.own.caught > 1 ? 'Nora: Again. Thank you, again.' : 'Nora: Thank you. I shall put that down under sundries.', 3); RP.emit('callout', 'Nora is free');
   }
   function clockOut(m) {
-    var tl = m.tl, c = tl.nora, g = tl.captor; m.own.lost++; if (m.own.lost >= LOST) { tl.clock = 0; return RP.Run.lose('They have taken Nora', 'She was led away twice. The line under the objective shows how long you have: go for the man who holds her.'); }
+    var tl = m.tl, c = tl.nora, g = tl.captor; m.own.lost++; if (tl.called && m.step === 5) { tl.clock = 0; return RP.Run.lose('They have taken Nora', 'Their boat was close, and she is on it. Stop the man with the lamp before he is done, or be quick to whoever takes her.'); } if (m.own.lost >= LOST) { tl.clock = 0; return RP.Run.lose('They have taken Nora', 'She was led away twice. The line under the objective shows how long you have: go for the man who holds her.'); }
     tl.captor = null; unmark(g); g.mode = 'post'; g.stagger = 2.6; g.actor.playFull('stagger', { fade: 0.05 }); g.path = null; c.alive = true; c.path = null; c.stuckT = 0; c.mode = 'hide'; tl.safe = G.time + 14; tl.meter = 0;
     c.hide = nook(g.pos.x, g.pos.z, g.pos.y, 13, 26, { rise: 6, near: 0, score: function (x, z) { return Math.random() * 2; } }) || nook(c.pos.x, c.pos.z, c.pos.y, 3, 10) || V(c.pos.x, c.pos.z, c.pos.y); progress(m);
     RP.HUD.objective('Go to Nora', 'She has slipped away from him and is hiding at the marker.'); say('Radio: She has trodden on his foot and run. She is hiding: go to the marker. It will not work twice.', 5.5);
@@ -351,7 +351,7 @@
     once(m, 'lamp1', function () { RP.emit('sub', 'Radio: One of them has a lamp. If he signals to their boat, more of them will come. Leave Nora at the lock and stop him.', 5.5, true); }); return true;
   }
   function lamp(m, dt) {
-    var tl = m.tl, g = tl.lampMan; if (tl.ashore && tl.ashore.length && G.time > tl.ashore[0] && m.step === 5 && (tl.ashore.length % 2 ? send(m) : gunmen(m))) tl.ashore.shift(); if (!g) return; var on = g.alive && !g.down && g.brain && g.mode === 'lamp' && !(g.stagger > 0);
+    var tl = m.tl, g = tl.lampMan; if (tl.ashore && tl.ashore.length && G.time > tl.ashore[0] && m.step === 5 && (tl.ashore.length % 2 ? send(m, true) : gunmen(m))) tl.ashore.shift(); if (!g) return; var on = g.alive && !g.down && g.brain && g.mode === 'lamp' && !(g.stagger > 0);
     if (!on) { tl.lampMan = null; tl.lamp.visible = false; unmark(g); if (!m.losing) RP.emit('callout', 'No signal: well done'); return; }
     var s = Math.sin(g.yaw), k = Math.cos(g.yaw); tl.lamp.visible = !!g.lit && (G.time * 1.6) % 1 < 0.6; tl.lamp.position.set(g.pos.x + s * 0.42, g.pos.y + 1.45, g.pos.z + k * 0.42);
     if (g.lit && (tl.sig -= dt) <= 0) { tl.sig = 0; tl.called = (tl.called || 0) + 1; m.tip = 'Tip: stop the man with the lamp before he is done. Every signal brings more of them.'; g.mode = 'post'; g.lit = false; tl.lampMan = null; tl.lamp.visible = false; unmark(g); tl.ashore = (tl.ashore || []).slice(tl.ashore && tl.ashore.length % 2).concat(LANDED.map(function (t) { return G.time + t; })); RP.Audio.ui('alert'); RP.emit('callout', 'He has signalled: more of them are coming'); RP.emit('sub', tl.did.lamp2 ? 'Radio: Another signal, and more of them.' : 'Radio: Their boat has seen the lamp and put men ashore, some for you and one for Nora. Next time, stop him before he is done.', 5.5, true); tl.did.lamp2 = 1; }
@@ -359,8 +359,8 @@
   // the first from the boat (two of them, one on Easy, and one more after a second signal) have no eyes for her: they come for you, shooting, so that the last can take her
   function gunmen(m) { var c = m.tl.nora; for (var i = (RP.settings.difficulty === 'easy' ? 0 : 1) + Math.min(2, m.tl.called); i > 0; i--) { var g = RP.AI.arrive({ easy: 'sentry', hard: 'elite' }[RP.settings.difficulty] || 'enforcer', { x: c.pos.x, z: c.pos.z, y: c.pos.y }); g.no = null; if (RP.Warm) RP.Warm(g); } return true; }
   // somebody comes straight for her, from out of sight
-  function send(m) {
-    var c = m.tl.nora, at = RP.AI.wayIn({ x: c.pos.x, z: c.pos.z, y: c.pos.y }, G.player) || nook(c.pos.x, c.pos.z, c.pos.y, 20, 40, { unseen: true, near: -0.05, rise: 4 }); if (!at) return false;
+  function send(m, close) {   // (close: off their boat, so from nearer by)
+    var c = m.tl.nora, at = close && nook(c.pos.x, c.pos.z, c.pos.y, 13, 20, { unseen: true, near: 0, rise: 4, walk: 30 }) || RP.AI.wayIn({ x: c.pos.x, z: c.pos.z, y: c.pos.y }, G.player) || nook(c.pos.x, c.pos.z, c.pos.y, 20, 40, { unseen: true, near: -0.05, rise: 4 }); if (!at) return false;
     var g = RP.AI.spawnGuard('sentry', at, { weapon: 'corsa' }); g.no = null; g.ty = Object.assign({}, g.ty, WATCH); g.home = V(at.x, at.z, at.y); g.lt = 0; if (RP.Warm) RP.Warm(g); hunter(m, g, 'post'); g.sent = true; spotted(m, g); return true;
   }
   // (the seat height is where the hips are, and the sitting clip's hips are that much above its root; feet forward, as at the wheel)
