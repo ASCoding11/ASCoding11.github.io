@@ -2,7 +2,7 @@
 <!--
   A camera in the city without the game round it, for looking at the map: fly.html?q=high&x=0&z=20&y=1.7&yaw=0&pitch=0
     q low|medium|high · reach: how far tiles come in (m) · fov · h: the hour (0 to 24) · weather: clear, rain … · wet, night, lit: 0 to 1
-    with: the lines of js/list.js to load (base light city streets landmarks) · bare=1: no line of numbers in the picture
+    with: the lines of js/list.js to load (base light city streets landmarks) · bare=1: no line of numbers in the picture · trees=0: no street trees
   yaw and pitch are the camera's own, in degrees: 0 looks uptown (-z), 90 looks east (+x). Drag to look, WASD to fly, Q and E down and up.
   window.__go({ x, y, z, yaw, pitch }) moves it; window.__ready is true once everything near it is in and drawn.
   at=7 Av & W 38 St, up, right, 20, 10 (also __go({ at: '…' })): on 7 Av by W 38 St, looking uptown (up down east west), on the right sidewalk
@@ -26,6 +26,8 @@
     var e = best.e, s = num[0] == null ? 12 : num[0], L = Math.max(0, Math.min(e.L, best.out ? s : e.L - s)), off = side === 'mid' ? 0 : (side === 'right') === best.out ? e.wr + 2 : -e.wl - 2, q = RP.Roads.at(e, L, off, {}), y = best.out ? q.yaw : q.yaw + Math.PI;
     return { x: q.x, z: q.z, y: q.y + 1.7, yaw: (Math.PI - y) * 180 / Math.PI + (num[2] || 0), pitch: num[1] || 0 };   // (a street's yaw 0 looks downtown, this camera's uptown)
   }
+  // which part of the game stands where the City has the building that goes by this place: the ids of the landmarks that take its place, or 'city'
+  window.__who = function (x, z) { var L = window.RP && RP.Landmarks; return (L ? L.list.filter(function (o) { return !o.taken && (o.cut || []).some(function (c) { return Math.hypot(c[0] - x, c[1] - z) < (c[2] || 1); }); }).map(function (o) { return o.id; }) : []).join(' ') || 'city'; };
   window.__cam = cam; window.__ready = false; window.__go = function (o) { if (o.at) { var w = where(o.at); delete o.at; for (var i in w) if (o[i] == null) o[i] = w[i]; } for (var k in o) cam[k] = k === 'yaw' || k === 'pitch' ? o[k] * Math.PI / 180 : o[k]; still = 0; window.__ready = false; };
   s.src = 'js/list.js'; s.setAttribute('data-with', P.get('with') || 'base light city streets landmarks'); s.onload = function () { SCRIPTS.then(go).catch(function (e) { console.error(e && e.stack || e); }); }; document.head.appendChild(s);
   // does the camera stand in a house? (pictures from in there show roofs without walls, which look like mistakes and aren't)
@@ -36,13 +38,13 @@
   function go() {
     var R = RP.R; R.init(document.getElementById('view')); R.renderer.debug.checkShaderErrors = true; RP.G.focus = cam;
     return RP.sys.load().then(function () {
-      if (P.get('at')) window.__go({ at: P.get('at') }); RP.sys.run('init'); if (P.get('h')) RP.Clock.set(+P.get('h')); if (P.get('weather')) RP.Weather.set(P.get('weather'), 0); if (P.get('wet')) RP.Weather.wet = +P.get('wet'); if (P.get('night')) RP.night = +P.get('night');
+      if (P.get('at')) window.__go({ at: P.get('at') }); RP.sys.run('init'); if (P.get('trees') === '0' && RP.Flora) RP.Flora.no = function () { return true; }; if (P.get('h')) RP.Clock.set(+P.get('h')); if (P.get('weather')) RP.Weather.set(P.get('weather'), 0); if (P.get('wet')) RP.Weather.wet = +P.get('wet'); if (P.get('night')) RP.night = +P.get('night');
       R.camera.far = R.q.far; R.camera.near = 0.2; R.camera.fov = n('fov', 62); R.camera.updateProjectionMatrix(); if (P.get('reach')) RP.City.reach = [+P.get('reach'), 320]; RP.CityLight.now = true; if (RP.Landmarks) RP.Landmarks.now = true;
       var last = performance.now(), info = document.getElementById('i'), t = 0; if (P.get('bare')) info.style.opacity = 0;
       (function frame() {
         requestAnimationFrame(frame); var now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now; var v = (keys.ShiftLeft ? 90 : 18) * dt, f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0), r = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
         cam.x += (Math.sin(cam.yaw) * f + Math.cos(cam.yaw) * r) * v; cam.z += (-Math.cos(cam.yaw) * f + Math.sin(cam.yaw) * r) * v; cam.y = Math.max(window.RP && RP.Cuts && RP.Cuts.at(cam.x, cam.z, true) ? RP.Cuts.deep(RP.Cuts.at(cam.x, cam.z, true), cam.x, cam.z, true) + 0.3 : 0.3, cam.y + ((keys.KeyE ? 1 : 0) - (keys.KeyQ ? 1 : 0)) * v);
-        R.camera.position.set(cam.x, cam.y, cam.z); R.camera.rotation.set(cam.pitch, -cam.yaw, 0, 'YXZ'); R.camera.updateMatrixWorld();
+        var fv = cam.fov || n('fov', 62); if (R.camera.fov !== fv) { R.camera.fov = fv; R.camera.updateProjectionMatrix(); } R.camera.position.set(cam.x, cam.y, cam.z); R.camera.rotation.set(cam.pitch, -cam.yaw, 0, 'YXZ'); R.camera.updateMatrixWorld();
         RP.sys.run('frame', dt, dt, false);
         if (P.get('test') && RP.City.missing) { window.__miss = RP.City.missing; return; }
         RP.Sky.dome.position.copy(R.camera.position); RP.Sky.dome.scale.setScalar(3500); R.followSun(R.camera.position); R.draw(dt);

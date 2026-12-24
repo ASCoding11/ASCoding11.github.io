@@ -2,3 +2,4 @@
 js/list.js merge=union
 tests/tour.json merge=union
 tools/landmarks/README.md merge=union
+tools/photos/checked.txt merge=union

@@ -111,6 +111,13 @@
     if (this.rnd() < 0.45) this.any('rfcond', 1.2, 0.9); for (i = 0; i < 1 + A / 60 && i < 7; i++) this.any('rfvent', 1.0, 0.5); if (A > 200) this.any('rfcond', 1.2, 0.9); if (this.kind === 'deck' || this.green) this.hedge(this.green || 12);
   };
 
+  // the High Line runs over some low roofs near Tenth Avenue: what stood on them came up through its boards (12 m wide are kept free)
+  var LINE = null;
+  Q.under = function () {
+    if (this.y > 10.6 || !RP.Parks || !RP.Parks.lineWalk) return; LINE = LINE || RP.Parks.lineWalk(); var r = Math.hypot(this.w, this.d) / 2 + 6, i, dx, dz;
+    for (i = 0; i < LINE.length; i++) { dx = LINE[i][0] - this.x; dz = LINE[i][1] - this.z; if (Math.abs(dx) < r && Math.abs(dz) < r && LINE[i][2] > this.y - 0.5) this.O.push(dx * this.c - dz * this.s, dx * this.s + dz * this.c, 6, 6); }
+  };
+
   // ------------------------------------------------------------------ finding them
   // the largest rectangle of cells, rw by rh of them, that are full(i, j): its middle (u, v) from the middle, its size w by d; each side more than min
   var up = new Int16Array(400), SK = new Int32Array(1600);
@@ -142,7 +149,7 @@
     // its exact height: of the cell in the middle
     var hy = t.h[Math.floor(R.z - t.z0) * 256 + Math.floor(R.x - t.x0)] / 64, f = new Roof(t, R.x, R.z, hy, yaw, R.w - 1.8, R.d - 1.8, hy - C.floor(x, z), m), i, r = Math.hypot(R.w, R.d) / 2 + 3; if (hy < 4) return;
     for (i = 0; i < o.P.length; i += 4) { var dx = o.P[i] - R.x, dz = o.P[i + 1] - R.z; if (Math.abs(dx) > r || Math.abs(dz) > r) continue; if (o.P[i + 3] === 17) f.tank = true; f.O.push(dx * f.c - dz * f.s, dx * f.s + dz * f.c, o.P[i + 2], o.P[i + 2]); }
-    if (RP.Boards) RP.Boards.roof(o, f); f.fill(b.top > y + 100); if (!f.K.length) return; o.n++; o.list.push([R.x, R.z, hy, f.kind]); var L = o.L; L.frame(f.x, f.z, f.yaw); L.y = hy; f.K.forEach(function (c) { L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); });
+    f.under(); if (RP.Boards) RP.Boards.roof(o, f); f.fill(b.top > y + 100); if (!f.K.length) return; o.n++; o.list.push([R.x, R.z, hy, f.kind]); var L = o.L; L.frame(f.x, f.z, f.yaw); L.y = hy; f.K.forEach(function (c) { L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); });
   }
 
   // ------------------------------------------------------------------ the hand-made houses
@@ -169,7 +176,7 @@
       var h = Math.max(V[i + 1], V[i + 4], V[i + 7]); if (h < y + 0.6 || Math.min(V[i + 1], V[i + 4], V[i + 7]) > y + 7) continue; var u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9; for (j = 0; j < 9; j += 3) { dx = V[i + j] - x; dz = V[i + j + 2] - z; var u = dx * f.c - dz * f.s, v = dx * f.s + dz * f.c; u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
       if (u0 > a || u1 < -a || v0 > b || v1 < -b) continue; f.O.push((u0 + u1) / 2, (v0 + v1) / 2, (u1 - u0) / 2 + 0.25, (v1 - v0) / 2 + 0.25); top = Math.max(top, h - y);
     }
-    f.tank = top > 4; if (RP.Boards) RP.Boards.roof(o, f); f.fill(top > 1.9); if (!f.K.length) return; o.hn++; o.list.push([x, z, y, f.kind, 1]); var L = o.M = o.M || Y.lot('house roofs ' + o.t.k, { x: 0, z: 0, y: 0, passing: true }); L.frame(x, z, yaw); L.y = y; f.K.forEach(function (c) { L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); });
+    f.tank = top > 4; f.under(); if (RP.Boards) RP.Boards.roof(o, f); f.fill(top > 1.9); if (!f.K.length) return; o.hn++; o.list.push([x, z, y, f.kind, 1]); var L = o.M = o.M || Y.lot('house roofs ' + o.t.k, { x: 0, z: 0, y: 0, passing: true }); L.frame(x, z, yaw); L.y = y; f.K.forEach(function (c) { L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); });
   }
   // the houses of a tile, once its square stands; true when there is nothing left to do
   function hand(o, end) {

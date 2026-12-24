@@ -80,7 +80,7 @@
         S.add('stonewall', x, 0.15, zz, Math.atan2(-tz, tx), 1, 1); n++;
       }
     }
-    t.walls = n;
+    t.stones = n;   // (how many lengths of low wall; t.walls is the tile's own house walls)
     // the walkways through the middle strip: slabs of pale concrete from curb to curb, an iron bollard at each of their corners
     H.crossings(); WALKS.forEach(function (w) {
       if (w[1] < t.z0 - 12 || w[1] > t.z0 + 268) return; var dx = w[2] - w[0], dz = w[3] - w[1], l = Math.hypot(dx, dz), ux = dx / l, uz = dz / l, a = 0, b = l, s, yaw = Math.atan2(-uz, ux); if (l < 1.5 || l > 26) return; function k(s, o) { return C.kind(w[0] + ux * s - uz * (o || 0), w[1] + uz * s + ux * (o || 0)); }

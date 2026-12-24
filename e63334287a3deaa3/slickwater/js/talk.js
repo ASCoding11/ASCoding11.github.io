@@ -212,8 +212,8 @@
   var FB = 72, FT = 0.024, LATE = 1105 / 24000;
   T.ready = function (mission) {
     var g = lang(), id = g + '/' + mission; if (T.bufs[id]) return T.bufs[id].p;
-    var rec = T.bufs[id] = { b: null }, base = 'assets/story/voice/', list = T.voices[g] || (T.voices[g] = fetch(base + g + '.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }));
-    return (rec.p = list.then(function (V) { var v = V[mission], A = RP.Audio; if (!v || !A || !A.ctx) { if (v) delete T.bufs[id]; return false; } return fetch(base + v.file).then(function (r) { return r.arrayBuffer(); }).then(function (b) { rec.b = b; rec.at = v.at; return true; }); }).catch(function (e) { console.warn('[talk] voices of ' + mission + ': ' + e); return false; }));
+    var rec = T.bufs[id] = { b: null }, base = 'assets/story/voice/', list = T.voices[g] || (T.voices[g] = fetch(base + g + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }));
+    return (rec.p = list.then(function (V) { var v = V[mission], A = RP.Audio; if (!v || !A || !A.ctx) { if (v) delete T.bufs[id]; return false; } var n = 0; for (var h in v.at) n += v.at[h][0];   /* (where every line begins, added up: a new recording gets a new address, so nobody hears an old file with new places) */ return fetch(base + v.file + '?v=' + Math.round(n * 10)).then(function (r) { return r.arrayBuffer(); }).then(function (b) { rec.b = b; rec.at = v.at; return true; }); }).catch(function (e) { console.warn('[talk] voices of ' + mission + ': ' + e); return false; }));
   };
   function voice(mission, l) { var r = T.bufs[lang() + '/' + mission], a = r && r.b && r.at[T.hash(l.who, l.en)]; return a && RP.settings.voices !== false ? { b: r.b, from: a[0], dur: a[1] } : null; }
   function sound(v, l) {
