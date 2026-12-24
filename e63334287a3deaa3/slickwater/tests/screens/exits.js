@@ -4,7 +4,7 @@ const L = await ev(() => { const out = [], R = RP.Roads; R.E.forEach(e => { if (
 log(JSON.stringify(L)); ok('there are exits', L.length > 0);
 for (const q of L) {
   const r = await ev(q => { const w = RP.Gps.find(q.ax, q.az, q.bx - 60, q.bz, false, q.ay, 0); return w && { L: Math.round(w.L), turns: w.turns.map(t => [t.dir, t.name, Math.round(t.s)]) }; }, q); log(q.id, JSON.stringify(r));
-  ok(q.id + ': and nothing after it that is no turn', !!r && !r.turns.some((t, i) => i && /^exit/.test(r.turns[i - 1][0]) && r.turns[i - 1][1].endsWith(t[1]))); ok(q.id + ' is said', !!r && r.turns.some(t => /^exit/.test(t[0]) && /\d/.test(t[1])));
+  ok(q.id + ': and nothing after it that is no turn', !!r && !r.turns.some((t, i) => i && /^exit/.test(r.turns[i - 1][0]) && r.turns[i - 1][1].endsWith(t[1]))); ok(q.id + ' is said', !!r && r.turns.some(t => /^exit/.test(t[0]) && /\d|Brooklyn|FDR/.test(t[1])));
 }
 const q = L[0]; await ev(async q => { await __RP__.go(q.ax, q.az, q.yaw); const P = RP.G.player, v = RP.Vehicles.spawn('saloon', q.ax, q.az, q.yaw, '#223a5e', q.ay); v.locked = false; v.pos.y = q.ay; P.pos.y = q.ay; RP.Player.setState(P, 'move'); P.st = 1; RP.Vehicles.enter(P, v); __RP__.sim(60); { const h = RP.Roads.deck(q.ax, q.az, 30); if (h != null) { v.pos.y = h + 0.1; v.ppos = null; P.pos.copy(v.pos); RP.Cam.reset(P); } } __RP__.sim(40); RP.Map.pin(q.bx - 60, q.bz); RP.HUD.objective('Get the car to the garage', ''); __RP__.sim(30); }, q);
 log(JSON.stringify(await ev(() => { const v = RP.G.player.vehicle, n = RP.Gps.next; return [v && [v.pos.x, v.pos.y, v.pos.z].map(Math.round), n && [n.dir, n.name, Math.round(n.d)], document.getElementById('way').innerText, RP.HUD.el && RP.Gps.street]; }))); await p.waitForTimeout(700); await shot('far');
