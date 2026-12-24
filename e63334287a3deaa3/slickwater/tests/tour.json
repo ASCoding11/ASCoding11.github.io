@@ -881,5 +881,6 @@
 {"area": "chelsea", "name": "The High Line's window at 26th Street", "at": [-852, 10, 1512, 70, 2]},
 {"area": "chelsea", "name": "The children's center under the trees, Tenth Avenue", "at": [-815, 2, 1500, 70, 6]},
 {"area": "chelsea", "name": "The grocer's warehouse, Tenth Avenue and 26th", "at": [-815, 2, 1505, 215, 18]},
+{"area": "villages", "name": "435 Hudson Street, red brick on a stone foot", "at": [-72, 1.7, 3570, 300, 16]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
