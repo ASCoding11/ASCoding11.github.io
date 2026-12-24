@@ -30,7 +30,18 @@
   C.dirs = function (plain) { var p = C.pitch - (plain ? 0 : nod), y = C.yaw - (plain ? 0 : pan), cp = Math.cos(p); C.fwd.set(Math.sin(y) * cp, Math.sin(p), Math.cos(y) * cp); C.right.set(-Math.cos(y), 0, Math.sin(y)); C.up.crossVectors(C.right, C.fwd); };
   // after a dive the view comes up by itself, so that the landing is seen and who stands around it. A hand on the view keeps its say: what it turns is added, and more than a little ends this
   var lev = null; C.level = function (to, sec) { lev = C.pitch < to ? { by: to - C.pitch, t: 0, d: sec, hand: 0, done: 0 } : null; };
-  C.turn = function (look) { if (!C.free) return; var k = C.look; if (lev && (lev.hand += Math.abs(look.y * k)) > .12) lev = null; C.yaw = M.wrap(C.yaw - look.x * k); C.pitch = M.clamp(C.pitch - look.y * k, -1.45, 1.40); C.dirs(); };
+  // A thumb on glass is late and slides past, and whoever it is after keeps moving. So with aim help on (never with a mouse, and never in full flight, where the view steers) the view turns slower while
+  // somebody is near its middle, which lets it stop on them, and while they are shot at it goes along with them for a good half of the way they move across it. A quick swipe goes through as it always did
+  var fol = { e: null, y: 0, p: 0, wy: 0, wp: 0, ry: 0, rp: 0, at: 0, t: 0 };
+  function help(look, real) {
+    var I = SR.In, P = SR.G.player, A = SR.Combat.aim, e = A.foe || A.lock, S = P && P.S, on = real > 0 && I.dev !== 'kbm' && SR.settings.assist && e && e.alive && !e.ghost && !e.phases && P && !P.dead && !P.frozen && P.kind !== 'foot' && P.mode !== 'fly' && P.mode !== 'dive' && !(S && (S.lunge || S.painting));
+    if (!on) { fol.e = null; fol.wy = fol.wp = fol.ry = fol.rp = 0; return 1; }
+    var c = e.aim || e.c, x = c.x - C.pos.x, y = c.y - C.pos.y, z = c.z - C.pos.z, L = Math.hypot(x, z), ay = Math.atan2(x, z), ap = Math.atan2(y, L);
+    fol.t += real; if (fol.e !== e || L < 3) fol.ry = fol.rp = fol.t = 0; else if (SR.G.time !== fol.at) { fol.ry = M.clamp(M.wrap(ay - fol.y) / fol.t, -1.6, 1.6); fol.rp = M.clamp((ap - fol.p) / fol.t, -1, 1); } if (SR.G.time !== fol.at || !fol.t) { fol.e = e; fol.y = ay; fol.p = ap; fol.at = SR.G.time; fol.t = 0; }   // (from step to step: a fast screen draws twice for every step they take)
+    fol.wy = M.damp(fol.wy, fol.ry, 14, real); fol.wp = M.damp(fol.wp, fol.rp, 14, real); if (I.down('fire') || I.down('aim')) { C.yaw = M.wrap(C.yaw + fol.wy * .6 * real); C.pitch = M.clamp(C.pitch + fol.wp * .6 * real, -1.45, 1.40); }
+    var fast = Math.hypot(look.x, look.y) * C.look / real; return M.lerp(.58, 1, M.smooth((fast - 1.4) / 2.4));
+  }
+  C.turn = function (look, real) { if (!C.free) return; var k = C.look * help(look, real); if (lev && (lev.hand += Math.abs(look.y * k)) > .12) lev = null; C.yaw = M.wrap(C.yaw - look.x * k); C.pitch = M.clamp(C.pitch - look.y * k, -1.45, 1.40); C.dirs(); };
   // cine: { pos, at (Vector3s or functions), fov, roll, ease } takes the camera over until C.cine = null
   var want = new V3(), at = new V3(), tmp = new V3(), q = new T.Quaternion(), camQ = new T.Quaternion(), m4 = new T.Matrix4(), UP = new V3(0, 1, 0), cinK = 0, cinP = new V3(), low = new V3(), cinQ = new T.Quaternion(), pivS = new V3(), pv = new V3(), velS = new V3(), ls = new V3(), off = new V3(), aside = new V3();
   // the camera never ends up inside a big machine either (f.big: tells which of its parts are in the way)

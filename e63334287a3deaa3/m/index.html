@@ -85,9 +85,12 @@ h1 [data-door]{color:inherit;padding:12px 10px;margin:-12px -10px;-webkit-tap-hi
 button.full{background:none;cursor:pointer}
 .full{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;font:500 13.5px/1 var(--body);color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:999px;white-space:nowrap;transition:color .16s,border-color .16s}
 .full:hover{color:var(--ink);border-color:var(--ink-3)}
+/* the jump past the panels to the search and the games: filled, since it's what most people come for */
+.full.go,.full.go:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .tip{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:18px;font-size:14px;line-height:1.45;color:var(--ink-2)}
 .tip b{color:var(--ink)}
-.tip button{margin-left:auto;flex:0 0 auto;background:none;border:0;color:var(--ink-2);font-size:20px;line-height:1;padding:0 2px;cursor:pointer}
+.tip button{margin-left:auto;flex:0 0 auto;background:none;border:0;color:var(--ink-2);font-size:20px;line-height:1;padding:0 2px;cursor:pointer;position:relative}
+.tip button::after{content:"";position:absolute;inset:-12px -14px}   /* a thumb-sized tap area round the × */
 /* Keep playing: the last game played, a tap away */
 .cont{display:flex;align-items:center;gap:12px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px;margin-bottom:22px;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .16s,transform .15s}
 .cont:hover{border-color:var(--ink-3)}
@@ -197,6 +200,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     <div class="hbtns">
       <div data-theme-switch></div> <!-- Auto / Light / Dark (theme.js fills it in) -->
       <div data-lang-toggle></div> <!-- English / Español (lang.js fills it in) -->
+      <button class="full go" id="toGames" type="button"><span>Games</span> <span aria-hidden="true">↓</span></button> <!-- jumps to the game search, under all the panels -->
       <button class="full" id="myReplays" type="button">🎬 My replays</button> <!-- the replays/ page in the game frame (clips kept by replay.js) -->
       <a class="full" href="/" target="_top">Main site</a>
     </div>
@@ -583,6 +587,11 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   function barColour(){var m=document.querySelector('meta[name="theme-color"]'),g='';try{g=getComputedStyle(document.documentElement).getPropertyValue('--ground').trim()}catch(e){}if(m&&g)m.setAttribute('content',g)}
   barColour();addEventListener('site-theme',function(){setTimeout(barColour,60)});addEventListener('load',function(){setTimeout(barColour,400)});
   try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',barColour)}catch(e){}
+  // Games ↓: down past the panels to the search box (the tabs, if it hasn't come) and the games under it.
+  $('toGames').onclick=function(){
+    var t=document.querySelector('.gsearch')||document.querySelector('.gnav')||$('lists');
+    window.scrollTo({top:t.getBoundingClientRect().top+scrollY-10,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  };
   // My replays (replays/): opens in the game frame like a game, but isn't remembered as the last game played.
   $('myReplays').onclick=function(){openGame({id:'replays',name:'My replays',url:B+'replays/',noLast:1})};
 

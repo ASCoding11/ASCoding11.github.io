@@ -63,11 +63,6 @@ half the time at Night Drop, always in the bridge's first attack, and always at 
 loses most of the time at the first three (at the battery the stair and the grenades do it, not this) and about one
 time in three in the yard, where the second tank is still to come. Somebody who fights notices nothing.
 
-**Sound after leaving the page (24 December 2026; test: `tests/sound.js`):** `audio.js` itself stops the sound when the
-page is hidden and starts it again on the way back. An iPhone allows that only from inside a touch, and its context is
-then `interrupted`, not `suspended`, so every touch, click or key asks again until it runs, except behind the pause
-menu. Before, only Resume did, and a film, the death screen, the title and a Warzone match stayed silent.
-
 **Officers, grenadiers and runners (23 December 2026):** `js/jobs.js`, campaign only (index.html does not load it
 for Warzone, and `enemy.js` works without it). `MIX` says which mission has which, `N` holds the timings. The
 officer has the only cap, the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
@@ -1317,7 +1312,15 @@ divided by `MO.uiK`.
 **Words on a phone:** `.h-msg`, `.h-prompt` and `.h-wave` break over lines there and have places of their own,
 upright, sideways and on the smallest phones; `phone.js words` reads every message, thing to do, hint and red line
 out of the source and checks each in both languages at 390 x 844, 844 x 390 and 568 x 320, so a new one is checked
-by itself.
+by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time).
+
+**A long goal on a phone (24 December 2026; test: `phone.js words`).** The goal at the top left takes three or four
+lines there. `hud.js` measures where it ends (`--ob`) and the radar, the health bar, the clock, the bar of whoever you
+look after and, upright, the compass and the radio hang from `--ru` (`index.html`), which is never above that; they used
+to stand at fixed heights and the goal ran into the radar. Move them by `--rt` and `--rs`, not by a `top` of their own.
+The radio says a long line in parts on a phone (`short()`, `hud.js`): a sentence or two at a time, 100 letters at most
+on a narrow one and 150 on a wide one held sideways, each for its share of the line's time. A marker that would stand on
+the compass comes down under it, or is left out while the radio is there (the compass shows it).
 
 **A phone held sideways (24 December 2026):** the title's bars stand three by three in a window under 360 px high, so
 the name and the last bar both fit; Missions shows the missions first and the record under them; at 568 x 320 Duck is
@@ -1327,6 +1330,16 @@ where the red words go while there are none.
 **The way out of a page:** the buttons of Missions, Settings, Controls, Story and Pause stay at the bottom of the
 card while the rest scrolls; `phone.js pages` and `warzone` open and shut everything by taps, so add a new page
 there.
+
+**Leaving and coming back (24 December 2026; test: `phone.js leave`).** `js/audio.js` stops the sound itself whenever
+the page is out of sight, on every screen (until then only in play and in Warzone: the title, a film and the death screen
+played on in your pocket), and starts it again when you are back. A phone also stops it by itself (a call, an alarm;
+iPhones call that state `interrupted`) and may only let it start at a touch, so `wake()` asks again when the state
+changes, when the page is shown and at every touch, click or key until it runs; `check()` turns it off and on once when
+the phone says it runs but its clock stands still. While it is stopped `play()` drops sounds, so they don't all go off
+together afterwards. `I.drop()` (`js/input.js`) lets go of everything held when the game takes the buttons away (you
+die, a pause) or you leave: a thumb on the stick or on Fire used to stay there when the phone never said it was lifted.
+A finger that is still down is taken up again at its next move, the stick where it was.
 
 **The M1's own sights (24 December 2026, the owner's wish; test: `tests/sights.js`).** Aimed, the M1 comes up to the
 eye (`line` in `GUNS`, `js/weapon.js`): the tip of its front post stands where the round goes, seen through the ring

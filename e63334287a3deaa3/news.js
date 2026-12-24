@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.10', title: 'Start Canvas Wrapped from your phone', kind: 'fix',
+     link: {text: 'Open Canvas Wrapped', href: '/canvas-wrapped/'}, items: [
+      'Found Canvas Wrapped on your phone? A new button sends the link to your computer, where you make your story.']},
+    {date: '2026-12-24', version: '2.188.9', title: 'Easier taps on the main pages', kind: 'fix',
+     items: [
+      'The logo, the home page\'s See all links and the close button on tips are now easy to hit with a thumb.',
+      'The small grey words on the home page are darker in Light, so they\'re easier to read.']},
+    {date: '2026-12-24', version: '2.188.8', title: 'Straight to the games on your phone', kind: 'fix',
+     items: [
+      'Tap the new Games button at the top of the phone page to jump right to the search and the game covers.']},
     {date: '2026-12-24', version: '2.188.7', title: 'Daily Puzzles tell you the whole story', kind: 'fix',
      items: [
       'Every puzzle\'s description on the Daily Puzzles page now shows in full instead of trailing off.',

@@ -211,10 +211,6 @@ is in room ... yet" goes when somebody comes (`aloneNote`); the room's buttons s
 1v1 and 2v2 you come back at the nearer half of the safe places. On a phone the list of who fell stands under the
 radar (sideways) or under A, B and C (upright).
 
-**Sound after leaving the page (24 December 2026):** a match does not pause, so there is no Resume to press; on an
-iPhone the first touch after coming back starts the sound again (`audio.js`, shared with Frontline: see its notes;
-test: `../ironveil/tests/sound.js`).
-
 **On the real relay (22 December 2026):** `RELAY=live node …/ironveil/tests/versus.js` plays the whole match test
 through the site's own sign-in and relay, in a private room. The relay can close a room and open it again empty in
 the middle of a match, and says nothing: a page that sees its own entry without `j` puts the whole of it back (`up`
