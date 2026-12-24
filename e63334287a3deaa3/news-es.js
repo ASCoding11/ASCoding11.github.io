@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bed Battles: the walking stick works on phones": "Bed Battles: la palanca para caminar funciona en el móvil",
+    "Bed Battles": "Bed Battles",
+    "Push the stick and keep walking. It used to let go after one step.": "Empuja la palanca y sigue caminando. Antes se soltaba al primer paso.",
     "Start Canvas Wrapped from your phone": "Empieza Canvas Wrapped desde tu teléfono",
     "Found Canvas Wrapped on your phone? A new button sends the link to your computer, where you make your story.": "¿Encontraste Canvas Wrapped en tu teléfono? Un botón nuevo envía el enlace a tu computadora, donde haces tu historia.",
     "Open Canvas Wrapped": "Abrir Canvas Wrapped",

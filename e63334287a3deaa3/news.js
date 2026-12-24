@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.11', title: 'Bed Battles: the walking stick works on phones', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Push the stick and keep walking. It used to let go after one step.']},
     {date: '2026-12-24', version: '2.188.10', title: 'Start Canvas Wrapped from your phone', kind: 'fix',
      link: {text: 'Open Canvas Wrapped', href: '/canvas-wrapped/'}, items: [
       'Found Canvas Wrapped on your phone? A new button sends the link to your computer, where you make your story.']},
