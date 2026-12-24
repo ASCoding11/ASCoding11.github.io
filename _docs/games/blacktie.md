@@ -259,18 +259,22 @@ measured with a scripted driver, so play it after changing a number.
 
 **Traffic** (`traffic.js`, missions with `traffic: true`: free roam and mission 3): bystanders' cars drive both ways
 along `RP.map.driveLine` (its points carry the road height as a third number), keeping right, slowing for bends,
-braking and sounding the horn for whatever is in the lane, and overtaking a stopped car; they appear and leave out
-of sight around the player (4/7/10 on Low/Medium/High). F by a slow one pulls the driver out (they run off unhurt,
-keeping their own look) and the car is yours; shooting or ramming a car, or a fight on foot nearby, makes its driver
-pull over to the edge of the road, get out and run, and people on foot jump out of a car's way. `heli.js`: at alert
-level 4 a helicopter comes in from the sea. While you are on foot it goes from one open side of you to the next,
-about 38 m off, where its crew can see you and there is air to fly in (`orbit`: never through rock, and leaves count
-as hiding you); it keeps level with you over the water while you drive the coast road, waits beyond a tunnel, and
-flies gun runs along the road whose line of dust a late swerve gets out of; its door gunner can be shot out of the
-door, and the helicopter shot down. At dusk it carries a searchlight (`searchlight.js`: one moving light that every
-lit material reads, stopped by walls, with the shadows of whoever stands in it). It sweeps round where you were last
-seen; caught in it for a moment you are held, the guards on the ground hear where you are, and only then may the
-gunner fire; under a roof, leaves or smoke for two seconds and it has lost you.
+braking and sounding the horn for whatever is in the lane, and overtaking a stopped car; they appear and leave out of
+sight around the player (4/7/10 on Low/Medium/High). In a bend they steer for a nearer point, or they would cut it
+into the wall. Where their road ends (`TR.len`; mission 3 begins beside the western end) they pull over at the kerb,
+one behind the other, and wait there until nobody has seen them for a while (`toKerb`): keep people posted by the
+coast road off its lanes, or every car waits behind them. `tests/drive-check.js traffic` drives every kind of car both
+ways along the whole road and watches both ends. F by a slow one pulls the driver out (they run off unhurt, keeping
+their own look) and the car is yours; shooting or ramming a car, or a fight on foot nearby, makes its driver pull over
+to the edge of the road, get out and run, and people on foot jump out of a car's way. `heli.js`: at alert level 4 a
+helicopter comes in from the sea. While you are on foot it goes from one open side of you to the next, about 38 m off,
+where its crew can see you and there is air to fly in (`orbit`: never through rock, and leaves count as hiding you);
+it keeps level with you over the water while you drive the coast road, waits beyond a tunnel, and flies gun runs along
+the road whose line of dust a late swerve gets out of; its door gunner can be shot out of the door, and the helicopter
+shot down. At dusk it carries a searchlight (`searchlight.js`: one moving light that every lit material reads, stopped
+by walls, with the shadows of whoever stands in it). It sweeps round where you were last seen; caught in it for a
+moment you are held, the guards on the ground hear where you are, and only then may the gunner fire; under a roof,
+leaves or smoke for two seconds and it has lost you.
 
 **Content:** fights are only against the Halcyon Group's armed guards; there is no police: an alert level (five
 tiers, radio chatter, reinforcements, a search circle on the minimap, the helicopter) replaces a wanted level and
