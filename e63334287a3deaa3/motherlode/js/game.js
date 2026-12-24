@@ -797,6 +797,7 @@
     }
     else if (pt === 'up0') { var i0 = core.upInfo(m, 'shaft', 0, 1); if (!i0 || !i0.can) return; x = UPB.x + UPB.w / 2; y = UPB.y + 30; }
     else if (/^mgr\d$/.test(pt)) { var j = +pt.slice(3); if (!M.shafts[j] || core.hired(m, 'shaft', j) || S().cash < core.hireCost(m, 'shaft', j)) return; x = MGR.x; y = j * ROW + MGR.y + 4; }
+    else if (pt === 'pow0') { var s0 = M.shafts[0]; if (!core.hired(m, 'shaft', 0) || s0.ab > 0 || s0.cd > 0) return; x = MGR.x; y = MGR.y + 4; }
     else if (pt === 'mgrL' || pt === 'mgrY') { var kk = pt === 'mgrL' ? 'lift' : 'yard'; if (core.hired(m, kk, 0) || S().cash < core.hireCost(m, kk, 0)) return; var mp = kk === 'lift' ? LIFTM : YARDM; x = mp.x; y = mp.y + 4; }
     else if (pt === 'upL' || pt === 'upY') { var kd = pt === 'upL' ? 'lift' : 'yard', ii = core.upInfo(m, kd, 0, 1); if (!ii || !ii.can) return; var b = kd === 'lift' ? LIFTB : YARDB; x = b.x + b.w / 2; y = b.y + 30; }
     else if (pt === 'build') { var c = core.buildCost(m); if (!c || S().cash < c) return; x = 320; y = M.shafts.length * ROW + 120; }
@@ -1560,6 +1561,7 @@
     else if (gl.kind === 'shafts') scrollTo(M.shafts.length * ROW + 60);
     else if (gl.kind === 'liftL' || gl.kind === 'yardL' || gl.kind === 'lboss' || gl.kind === 'yboss') camGoal = minCam();
     else if (/^(fore|sup|brk|wakesG|plan)$/.test(gl.kind)) openCrew();
+    else if (gl.kind === 'abil') { if (M.shafts.length) { openPanel(m, 'shaft', 0); var pb = q('#ppow'); if (pb) pb.scrollIntoView({ block: 'center' }); } }
     else if (gl.kind === 'mines' || gl.kind === 'tower') openMines();
     else if (gl.kind === 'prest' || gl.kind === 'powers' || gl.kind === 'stars') openStars();
     else if (gl.kind === 'handsN') { if (M.shafts.length) openPanel(m, 'shaft', M.shafts.length - 1); }

@@ -114,7 +114,7 @@
     'Upgrade the minecart': 'Mejora la vagoneta', 'Hire a lift operator': 'Contrata un operador del ascensor', 'Hire a minecart driver': 'Contrata un conductor de la vagoneta',
     'Wake up a slacker': 'Despierta a un vago', 'Hire the Foreman': 'Contrata al capataz', 'Build a break room': 'Construye una sala de descanso', 'Hire a Supervisor': 'Contrata una supervisora', 'Shaft 1 to level 10: output x2': 'Pozo 1 al nivel 10: producción x2', 'Build Shaft 2': 'Construye el pozo 2',
     'Hire a manager for Shaft 2': 'Contrata un gerente para el pozo 2', 'Earn $5K in all': 'Gana $5K en total', 'Build Shaft 3': 'Construye el pozo 3',
-    'Use a manager’s power': 'Usa el poder de un gerente', 'Get the lift to level 25': 'Lleva el ascensor al nivel 25', 'Build Shaft 4': 'Construye el pozo 4',
+    'Use a manager’s power': 'Usa el poder de un gerente', 'Hire 3 hired hands': 'Contrata a 3 peones', 'Shaft 2 to level 10: output x2': 'Pozo 2 al nivel 10: producción x2', 'Use managers’ powers 5 times': 'Usa poderes de gerentes 5 veces', 'Minecart to level 10: a second wagon': 'Vagoneta al nivel 10: otro vagón', 'Lift to level 10: carries x2': 'Ascensor al nivel 10: lleva x2', 'Get the lift to level 25': 'Lleva el ascensor al nivel 25', 'Build Shaft 4': 'Construye el pozo 4',
     'Earn $1M in all': 'Gana $1M en total', 'Build Shaft 5': 'Construye el pozo 5', 'Open Ruby Ridge': 'Abre Cresta Rubí', 'Cash in for Stars': 'Canjea por Estrellas',
     'Earn {c} in all': 'Gana {c} en total',
     // trophies

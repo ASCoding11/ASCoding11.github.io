@@ -189,7 +189,7 @@ on every save and save code. Version 3 added `pow` (Star Power levels) and `star
 with `starEarn` set to what its Stars are worth plus the run's earnings (so held Stars are kept and the next ones
 start from there) and no powers. Version 2 added `fore {L, on, mode}`, `sup`, `plan {L, on}`, `mines[].brk`,
 `lift.q`, `yard {L, pile, carry, q, boss, ab, cd}` and `gid` (the open goal's id, so goals added to the list later
-keep players on the same goal; older saves are mapped by `OLD_GOALS`). A v1 save keeps its lift and warehouse
+keep players on the same goal; older saves are mapped by `OLD_GOALS`; `glen` is how long the list was, so a save past its end stays as far past a longer one. Shafts 2 and 3 of the first mine have their own low prices, `D.SHAFT.first`). A v1 save keeps its lift and warehouse
 working: any mine that already had a shaft manager gets the lift operator and minecart driver for free, and ore that
 warehouse workers were carrying goes back on the pile. `awayPaid` and `awayOwe` (December 2026) remember how much of
 the last absence was paid, so putting the computer's clock forward and back doesn't pay the same hours twice

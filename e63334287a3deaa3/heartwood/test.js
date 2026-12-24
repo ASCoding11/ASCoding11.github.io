@@ -1448,6 +1448,25 @@ test('your own work: walking and felling brings a share of what the camp earns o
   assert.ok(S.inc < 1e6, 'not part of the average it is taken from'); const l = S.life; S.p.x = 0; S.p.z = 6; for (let k = 0; k < 600; k++) { c.step(0.1, { mx: 0, mz: 0 }); assert.ok(!c.ev.some(e => e.e === 'hand')); c.ev.length = 0; }
 });
 
+test('the first minutes: with a player who stops to think, something new (not one more level) every three minutes and a half at the most, and the Oak Forest in five and a half', () => {
+  const r0 = Math.random; let seed = 7919; Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  try {
+    const c = fresh(), P = () => c.S.p, news = [0]; let t = 0, think = 2.5, was = '', pr = 0, wood = 0;
+    while (t < 600) {
+      const g = c.goal(), k = g.kind + (g.id || '') + (g.i == null ? '' : g.i); if (k !== was) { was = k; think = 2.5 * (0.5 + Math.random()); } let mx = 0, mz = 0;
+      if (think > 0) think -= 0.1; else {
+        if (!g.here) { let tx = g.x, tz = g.z, stop = 0.4; if (g.kind === 'tree') { const dx = P().x - g.x, dz = P().z - g.z, d = Math.hypot(dx, dz) || 1; tx = g.x + dx / d * (g.r + 0.7); tz = g.z + dz / d * (g.r + 0.7); stop = 0.3; }
+          const w = steer(c, P().x, P().z, tx, tz), far = w[0] !== tx || w[1] !== tz; if (far) { tx = w[0]; tz = w[1]; stop = 0; } const dx = tx - P().x, dz = tz - P().z, d = Math.hypot(dx, dz); if (d > stop) { mx = dx / d; mz = dz / d; if (d < 1 && !far) { mx *= d; mz *= d; } } }
+        if (g.kind === 'pad' && g.here && !c.pouring()) { pr += 0.1; if (pr >= 0.8) { pr = 0; c.putIn(); } } else pr = 0; }
+      c.step(0.1, { mx, mz }); t += 0.1; c.ev.forEach(e => { if (e.e === 'unlock' && /trees1|jack1|carry|forest|sawyer|jack2|workshop/.test(e.pad)) { news.push(t); if (e.pad === 'forest') wood = t; } }); c.ev.length = 0;
+    }
+    const gap = Math.max(...news.slice(1).map((x, i) => x - news[i])); assert.ok(wood && wood < 330 && gap < 210, 'forest ' + (wood / 60).toFixed(1) + ' min, longest ' + (gap / 60).toFixed(1));
+  } finally { Math.random = r0; }
+});
+test('a pad that has become cheaper gives back what was put in too much', () => {
+  const o = JSON.parse(JSON.stringify(fresh().save())); o.cash = 10; o.pads = Object.assign({}, o.pads, { trees1: [1, 0], jack1: [1, 0], forest: [0, 200] });
+  const b = fresh(); b.load(o); assert.strictEqual(b.padLeft('forest'), 0); assert.strictEqual(b.S.cash, 10 + 200 - b.padCost('forest'));
+});
 test('a low screen: the order choice is up on its own, without the goal box, and one message at a time', () => {
   const fs = require('fs'), h = fs.readFileSync(__dirname + '/index.html', 'utf8'), g = fs.readFileSync(__dirname + '/js/game.js', 'utf8'), b = h.split('@media (orientation:landscape) and (max-height:520px)')[1] || '';
   assert.ok(/body\.pks #goal\{[^}]*(visibility:hidden|display:none)/.test(b.slice(0, 1800)) && /classList\.toggle\('pks', !!pickFor\)/.test(g));

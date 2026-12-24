@@ -152,6 +152,7 @@
         // hires keep up to max + every Extra Hands pass (passes are set after loading, and a hire is never taken away)
         var lv = Math.min((p.max || 1) + (EXTRA_KIND[p.kind] ? D.EXTRA : 0), Math.floor(num(v[0], 0))), paid = num(v[1], 0);
         if (lv > 0 || paid > 0) f.pads[p.id] = { lv: lv, paid: Math.min(paid, padCostAt(p, lv)) };
+        if (p.id === 'forest' || p.id === 'sawyer') { if (lv < 1) f.cash += Math.max(0, paid - padCostAt(p, 0)); }   // these two became cheaper (December 2026): what was put in too much comes back
       });
       S = f; core.S = S; revBuckets.length = 0; revAcc = 0; core.river.halt();
       f.hall.length = Math.min(f.hall.length, padLv('makers'));

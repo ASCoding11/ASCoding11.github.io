@@ -6,7 +6,9 @@
  *
  * PACING. A new player taps the first miner and sees coins straight away (every tap chips a nugget, worth a third of a
  * second of that shaft's digging, which flies to the cash counter), sells the first crate about 3 s in, can afford the
- * first upgrade a few seconds later and the first manager inside a minute. The second shaft opens in about 3.5 minutes;
+ * first upgrade a few seconds later and the first manager inside a minute. A child who hesitates
+ * has the second shaft in about four minutes, with a new goal at least every minute or so (powers, a second wagon, a stronger
+ * lift);
  * from then on prices grow faster than output (cost x1.15 a level against output +1 level and x2 at milestones), so
  * each new shaft takes noticeably longer. test.js runs a pacing bot and checks those times.
  */
@@ -27,6 +29,7 @@
     C0: 4, G: 1.15,                                // first upgrade price and growth per level
     crateSec: 45,                                  // the crate holds this many seconds of output (x2 with Deep Bins)
     unlock0: 2500, unlockG: 12,                      // building shaft i (i >= 1) costs mult * unlock0 * unlockG^(i-1)
+    first: [1000, 20000],                          // but the first two you build, Shafts 2 and 3 of the first mine, cost this
     mgr0: 60, mgrG: 9,                              // a shaft manager costs mult * mgr0 * mgrG^i (each shaft needs its own)
     nugget: 0.25, nuggetMin: 1, nuggetPerSec: 8,   // a tap chips nugget seconds of output (at least $1), at most 8 a second
     hand: 0.1, handPerSec: 5,                     // but never less than hand seconds of what the whole company earns, for up to handPerSec taps a second over all shafts: 4 taps a second are x1.4, on any day
@@ -241,13 +244,19 @@
     { id: 'lboss', text: 'Hire a lift operator', kind: 'lboss', n: 1, pay: 8, min: 60, point: 'mgrL' },
     { id: 'yboss', text: 'Hire a minecart driver', kind: 'yboss', n: 1, pay: 8, min: 80, point: 'mgrY' },
     { id: 'lv10', text: 'Shaft 1 to level 10: output x2', kind: 'shaftL', i: 0, n: 10, pay: 10, min: 60, point: 'up0' },
+    // on the way to Shaft 2, each with something to see (December 2026: it was four minutes with the same three buttons)
+    { id: 'pow1', text: 'Use a manager’s power', kind: 'abil', n: 1, pay: 10, min: 60, point: 'pow0' },
+    { id: 'y10', text: 'Minecart to level 10: a second wagon', kind: 'yardL', n: 10, pay: 10, min: 60, point: 'upY' },
+    { id: 'l10', text: 'Lift to level 10: carries x2', kind: 'liftL', n: 10, pay: 10, min: 80, point: 'upL' },
     { id: 's2', text: 'Build Shaft 2', kind: 'shafts', n: 2, pay: 10, min: 150, point: 'build' },
     { id: 'mgr2', text: 'Hire a manager for Shaft 2', kind: 'mgr', i: 1, n: 1, pay: 10, min: 300, point: 'mgr1' },
     { id: 'wake', text: 'Wake up a slacker', kind: 'wakesG', n: 1, pay: 10, min: 300 },
     { id: 'e5k', text: 'Earn $5K in all', kind: 'earn', n: 5e3, pay: 15, min: 500 },
     { id: 'fore', text: 'Hire the Foreman', kind: 'fore', n: 1, pay: 15, min: 800 },
+    { id: 'hand1', text: 'Hire a hired hand', kind: 'handsN', n: 1, pay: 15, min: 500 },
+    { id: 's2l', text: 'Shaft 2 to level 10: output x2', kind: 'shaftL', i: 1, n: 10, pay: 15, min: 600 },
+    { id: 'abil', text: 'Use managers’ powers 5 times', kind: 'abil', n: 5, pay: 15, min: 1000 },
     { id: 's3', text: 'Build Shaft 3', kind: 'shafts', n: 3, pay: 15, min: 1000, point: 'build' },
-    { id: 'abil', text: 'Use a manager’s power', kind: 'abil', n: 1, pay: 15, min: 1000 },
     { id: 'l25', text: 'Get the lift to level 25', kind: 'liftL', n: 25, pay: 15, min: 1500, point: 'upL' },
     { id: 's4', text: 'Build Shaft 4', kind: 'shafts', n: 4, pay: 20, min: 5000, point: 'build' },
     { id: 'brk', text: 'Build a break room', kind: 'brk', n: 1, pay: 20, min: 5000 },
@@ -258,7 +267,7 @@
     { id: 'star', text: 'Cash in for Stars', kind: 'prest', n: 1, pay: 0, min: 0 },
     // after the first Stars: the long road (saves from before these goals pick up here, see core.js goalIndex)
     { id: 'pow', text: 'Buy a Star Power', kind: 'powers', n: 1, pay: 30, min: 500 },
-    { id: 'hand', text: 'Hire a hired hand', kind: 'handsN', n: 1, pay: 20, min: 500 },
+    { id: 'hand', text: 'Hire 3 hired hands', kind: 'handsN', n: 3, pay: 20, min: 500 },
     { id: 's6', text: 'Build 6 shafts in a mine', kind: 'shafts', n: 6, pay: 30, min: 1e6, point: 'build' },
     { id: 'l100', text: 'Any shaft to level 100', kind: 'anyL', n: 100, pay: 30, min: 1e6 },
     { id: 'mine3', text: 'Open Frostfang Peak', kind: 'mines', n: 3, pay: 30, min: 1e9 },
@@ -272,7 +281,8 @@
     { id: 'pow15', text: 'Own 15 Star Power levels', kind: 'powers', n: 15, pay: 60, min: 1e9 },
     { id: 'mine6', text: 'Open Prism Deep', kind: 'mines', n: 6, pay: 60, min: 1e26 }
   ];
-  D.GOALS_V2 = 25;                                 // how many goals the list had before the long road was added
+  D.GOALS_V2 = 30;                                 // where the long road starts: what came before it was the whole list once
+  D.GOALS_WAS = 39;                                // how long the list was before saves said so (glen)
 
   // Trophies: kept for good (prestige too); each one is +2% income.
   D.TROPHIES = [

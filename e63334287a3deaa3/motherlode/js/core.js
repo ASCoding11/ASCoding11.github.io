@@ -109,7 +109,7 @@
     if (at >= 0) return at;
     var g = int(o.goal, 0, 1e6, 0);
     // '' = past the list. A save from before the long road (v2: 25 goals) picks up at the first new goal.
-    if (typeof o.gid === 'string') return o.gid ? g : ageOf(o) < 3 ? Math.min(D.GOALS_V2, D.GOALS.length) : Math.max(g, D.GOALS.length);
+    if (typeof o.gid === 'string') return o.gid ? g : ageOf(o) < 3 ? Math.min(D.GOALS_V2, D.GOALS.length) : Math.max(g - int(o.glen, 1, 1e4, D.GOALS_WAS) + D.GOALS.length, D.GOALS.length);   // past a list that has grown since: as far past the new one
     if (g >= OLD_GOALS.length) return Math.min(D.GOALS_V2, D.GOALS.length);
     return Math.max(0, ids.indexOf(OLD_GOALS[g]));
   }
@@ -618,7 +618,7 @@
       emit({ k: 'up', m: m, kind: kind, i: i, n: inf.n, L: d.L, ms: ms, cost: inf.cost, by: by });
       return inf.n;
     };
-    core.buildCost = function (m) { var M = S.mines[m]; if (!M || !M.open || M.shafts.length >= MD(m).shafts) return 0; var i = M.shafts.length; return MD(m).mult * D.SHAFT.unlock0 * Math.pow(S.oldRun === 1 && MD(m).oldG || S.oldRun === 2 && MD(m).midG || MD(m).unlockG || D.SHAFT.unlockG, i - 1) * dealMult(); };
+    core.buildCost = function (m) { var M = S.mines[m]; if (!M || !M.open || M.shafts.length >= MD(m).shafts) return 0; var i = M.shafts.length; if (m === 0 && i <= D.SHAFT.first.length) return D.SHAFT.first[i - 1] * dealMult(); return MD(m).mult * D.SHAFT.unlock0 * Math.pow(S.oldRun === 1 && MD(m).oldG || S.oldRun === 2 && MD(m).midG || MD(m).unlockG || D.SHAFT.unlockG, i - 1) * dealMult(); };
     core.build = function (m, by) {   // by: 'fore' when the Foreman builds
       var c = core.buildCost(m); if (!c || S.cash < c) return false;
       S.cash -= c; S.mines[m].shafts.push(newShaft()); applyCrew(m);
@@ -939,7 +939,7 @@
     Object.defineProperty(core, 'redeemed', { get: function () { return S.redeemed.slice(); } });
     core.jobs = Jobs(core, Daily, emit);   // the three jobs a day; they listen to the events above
     core.dig = Dig(core, emit);            // the dig under the mine
-    core.save = function () { S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : ''; return S; };
+    core.save = function () { S.glen = D.GOALS.length; S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : ''; return S; };
     return core;
   }
 

@@ -504,6 +504,8 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   #sub{left:calc(140px + var(--sl));max-width:calc(100vw - 320px - var(--sl) - var(--sr))}
   body:not(.panel) #goal{max-width:100%}#goalB{gap:6px}#goal .gt{line-height:1.1}body:not(.panel) #goal :is(#gTwo,#jobLn){flex:1 1 100%;line-height:1.05}
   #toasts .toast{font-size:12px;padding:4px 10px}
+  #pbody .mg{flex-wrap:wrap}#pbody .mg canvas{width:40px;height:40px}#pbody .mg .mt{flex:1 1 60%}#pbody .mg>.cb,#pbody .mg .bc{flex:1 1 100%;width:100%}   /* the button under the words, not over them */
+  body.panel #goal{visibility:hidden}   /* no room for words beside an open panel */
   .adb{height:46px;padding:7px 3px 0;font-size:12px;white-space:normal}
   .adb .tv{display:none}
 }
