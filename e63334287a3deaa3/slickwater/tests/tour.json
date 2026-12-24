@@ -654,5 +654,11 @@
 {"area": "villages", "name": "East 11th Street: the high school", "at": [1755, 1.7, 2711, 18, 14]},
 {"area": "villages", "name": "West Street: the Sanitation garage", "at": [-194, 1.7, 4041, 92, 14]},
 {"area": "villages", "name": "East 14th Street: Engine 5", "at": [1584, 1.7, 2456, 187, 12]},
+{"area": "chelsea", "name": "Public School 33 on Ninth Avenue", "at": [-540, 3, 1500, 295, 8]},
+{"area": "chelsea", "name": "The small church among the towers, 26th Street", "at": [-452, 3, 1498, 195, 14]},
+{"area": "chelsea", "name": "The film stages on 26th Street", "at": [-104, 3, 1520, 0, 14]},
+{"area": "chelsea", "name": "The friars on 31st Street", "at": [-45, 3, 1112, 215, 12]},
+{"area": "chelsea", "name": "The hotel that is a warehouse, 27th Street", "at": [-945, 3, 1428, 215, 16]},
+{"area": "chelsea", "name": "Xavier High School on 15th Street", "at": [340, 3, 2376, 20, 18]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
