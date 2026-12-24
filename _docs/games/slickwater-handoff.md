@@ -66,8 +66,9 @@ Tests: `node tests/traffic-check.js 2880,3360`, cars-lanes, fdr-check, joints, a
 
 ## Decided, not yet passed on
 
-- 220 and 381 Park Avenue South and 81 Irving Place: East Side drops its three lines in `js/city/landmarks/eastsidelofts.js`,
-  Chelsea builds the whole houses (now one front stands .3 m before the other).
+- 220 and 381 Park Avenue South and 81 Irving Place: **leave both sides as they are for now.** Chelsea's pieces there are only
+  fronts laid over East Side's buildings (`js/city/landmarks/eastsidelofts.js`), and East Side saw them look right together. Its
+  three lines may go only once Chelsea draws the whole houses; before that nothing would stand behind the fronts.
 - Cars: the two places where cars drove through the drive's walls are mended (f769da1c2); the check counts none.
 - Rooms: blue sky shows above the brick wall in the Monarch's backstage passage. Screens: on a phone held sideways the police
   alert overlaps the goal box by 6 px.
@@ -78,7 +79,8 @@ Tests: `node tests/traffic-check.js 2880,3360`, cars-lanes, fdr-check, joints, a
 2. Houston Street's overpass (above).
 3. Photo check of fronts by address: `tools/photos/byaddress.py` puts 1,866 buildings beside a street photograph. Take in the
    parts' corrections, then `tools/city/fixes.py`, `node tools/city/over.js`, `tools/landmarks/near.js`,
-   `tools/city/seenbin.py`, and raise `LOOKS` in `js/city/city.js`. `checked.txt` is still empty.
+   `tools/city/seenbin.py`, and raise `LOOKS` in `js/city/city.js`. What was judged
+   so far is in `tools/photos/checked.txt` on the branches of East Side (271 houses), Villages (144) and Midtown East (127).
 4. Speed. Over budget on Medium (900,000 triangles, 300 calls): Times Square, Mulberry and Orchard Street at 20:00, Union Square,
    Tenth Avenue's seats, Washington Square, City Hall Park, Grand Central. On Low: about (1330,4600), Orchard, Mott at Canal.
    Ideas: skip empty roof meshes, one mesh for all near walls and one for all near roofs (about 46 calls), leave out bridges that
