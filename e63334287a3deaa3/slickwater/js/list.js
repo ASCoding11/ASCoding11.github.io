@@ -277,6 +277,8 @@
       city/landmarks/lowereastdispensary
       city/landmarks/lowereastfield
       city/landmarks/lowereaststorage
+      city/landmarks/lowereastdelancey
+      city/landmarks/lowereastnorfolk
       city/landmarks/lowereastneon
       city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch

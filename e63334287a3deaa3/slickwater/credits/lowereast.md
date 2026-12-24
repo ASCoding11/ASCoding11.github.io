@@ -77,3 +77,13 @@ Looked at on Wikimedia Commons, none of it in the game: "38-60 Eldridge Street",
 
 `js/city/landmarks/lowereastfield.js`: track, turf, clay, pitch, stands and dugouts are measured in New York State's aerial photo of 2024 (orthos.its.ny.gov, public), to about 0.3 m; the board's look, the backstop's height and the lamps are estimated.
 `js/city/landmarks/lowereaststorage.js`: the City's 3D model for outline and heights; fronts after "220 South Street 001", "220 South Street" and "2024-06-15 09 15 19 View south along the Franklin Delano Roosevelt-East River Drive from the Manhattan Bridge" (Wikimedia Commons, looked at only). The company's name and the three boards are our own; the Cherry Street side is estimated.
+
+### Delancey Street, Bowery to Norfolk Street
+
+`js/city/landmarks/lowereastdelancey.js` (43, 77, 85, 40 Delancey, 101 Ludlow, the gantries) and colours of 9, 47, 55, 61, 80, 81 and 86 Delancey. Looked at on Wikimedia Commons, none of it in the game: the drive "Mapillary (a3 XsPSEXRWmtreEiLQQhA) (mdroads) 2017-11-25 18H40M06S836" to "18H43M02S216" (CC BY-SA), "Delancey Street From Essex Crossing (51366604604)", "A Rainy Day on Delancey Street (featuring The Essex) 20200910", "Delancey St bikeway at Orchard 2019 jeh".
+The figure painted on 77 Delancey is an artist's; ours is another picture, a cat. Shop names are ours. Gantries: three pairs, their places read off the drive to a few metres; there are more towards the bridge. The north and east sides of 40 Delancey, and the shops of 2017, may have changed since.
+
+### Delancey Street, Essex to Suffolk Street; 100 Norfolk; Orchard at Stanton
+
+`js/city/landmarks/lowereastnorfolk.js`: outlines and heights of the City's model; how far the glass boxes of 100 Norfolk hang out is read off photographs, to about a metre. Looked at on Wikimedia Commons, none of it in the game: "100 Norfolk From Delancey (51366090638)", "Essex & Delancey (51366878540)", "Essex and Delancey, Lower East Side - Invader, Blue Condominium", "Delancey and Essex Streets, NYC", "Lower East Side October 2022 112" (167 Orchard).
+Every company name and sign is our own (the real shops are chains); "MUST" and "STAY" are our joke. The Suffolk Street side of the old cinema, the back of 100 Norfolk and the Norfolk Street side of 134 Delancey are estimated.
