@@ -81,7 +81,7 @@
     if (!fromStep && !back) RP.HUD.card(m.free ? 'Free roam' : m.job ? 'Job' : RP.t('Mission {n}', { n: m.num }), m.title, m.where, 5.5);
     RP.emit('alert', RP.Alert.level);
     R.warm();
-    RP.Music.start(); G.paused = false; G.running = true; sound(); keep();
+    RP.Music.start(); G.paused = false; G.running = true; sound(); keep(null, null, back);
     showScreen(null);
     lockPointer();
   };
@@ -94,9 +94,9 @@
   }
   // a start chosen in a menu: the loading screen (../loadscreen.js) with the mission's name on it while the start holds the page.
   // Only from the menus: trying again from a checkpoint goes straight back in
-  Run.open = function (id, step) {
-    var m = RP.missions.list[id]; if (!m) return; if (RP.test) return Run.start(id, step);   // (the checks step the game by hand, at once)
-    window.LoadScreen.again({ line: m.title, say: 'Setting the scene' }).then(function () { Run.start(id, step); window.LoadScreen.done(); });
+  Run.open = function (id, step, back) {
+    var m = RP.missions.list[id]; if (!m) return; var go = function () { Run.start(id, step, back); if (back) RP.HUD.card('Free roam', m.title, 'The guards you took down stay down.', 5.5); }; if (RP.test) return go();   // (the checks step the game by hand, at once)
+    window.LoadScreen.again({ line: m.title, say: 'Setting the scene' }).then(function () { go(); window.LoadScreen.done(); });
   };
   // what this run has done so far, and what is carried: for a checkpoint, and for getting up again in free roam
   function mark(mm) {
@@ -116,9 +116,9 @@
   // A reload (or new graphics, which need one) in the middle of a mission: its last checkpoint waits in this tab, and the
   // title offers to go on from it. Quitting or finishing forgets it.
   var KEEP = 'blacktie:run';
-  function keep(id, cp) {
+  function keep(id, cp, roam) {
     var c = Run.cpPos; if (cp == null) cp = Run.cp || 0;
-    try { sessionStorage.setItem(KEEP, JSON.stringify({ v: 1, id: id || G.mission.id, cp: cp, pos: c ? [c.x, c.y, c.z] : null, yaw: Run.cpYaw || 0, s: Run.cpS, kit: Run.cpKit, falls: Run.falls })); return true; } catch (e) { return false; }
+    try { sessionStorage.setItem(KEEP, JSON.stringify({ v: 1, id: id || G.mission.id, cp: cp, pos: c ? [c.x, c.y, c.z] : null, yaw: Run.cpYaw || 0, s: Run.cpS, kit: Run.cpKit, falls: Run.falls, roam: roam ? { x: roam.x, y: roam.y, z: roam.z, yaw: roam.yaw || 0 } : null })); return true; } catch (e) { return false; }
   }
   // Graphics found too slow for this computer (RP.R.watch) change here, where a mission starts, starts again or is left:
   // the page reloads on Low and the title offers to go straight on. If this browser can't keep the run or the setting, nothing changes.
@@ -136,17 +136,26 @@
     var m = k && k.v === 1 && RP.missions.list[k.id], num = function (n) { return typeof n === 'number' && isFinite(n); };
     if (!m) return null;
     if (!(k.cp > 0 && m.steps[k.cp] && m.steps[k.cp].checkpoint && Array.isArray(k.pos) && k.pos.length === 3 && k.pos.every(num) && k.s && ['time', 'takedowns', 'kills', 'shots', 'hits'].every(function (n) { return num(k.s[n]); }))) k.cp = 0;
+    // free roam has no checkpoints: what was done there, and the safe place to go on from
+    var w = k.roam; if (!(m.safe && k.s && Array.isArray(k.s.down) && w && [w.x, w.z].every(num))) k.roam = null;
     return k;
   }
+  // free roam is kept each time a guard goes down, and as the page is left or reloaded
+  function keepRoam() { var mm = G.mission, p = G.player; if (!mm || !mm.def.safe || !G.running || G.over || !p) return; mark(mm); keep(null, null, safeSpot() || mm.def.start); }
+  RP.on('guardDown', function () { if (G.mission && G.mission.def.safe) RP.after(0.1, keepRoam); });
+  window.addEventListener('pagehide', keepRoam);
   function offer() { var k = kept(), b = $('btnGoOn'); b.hidden = !k; $('btnPlay').classList.toggle('primary', !k); if (k) b.textContent = RP.t('Continue: {title}', { title: RP.t(RP.missions.list[k.id].title) }); }
   function goOn() {
     var k = kept(); if (!k) return offer();
+    if (k.roam) { Run.cp = 0; Run.cpPos = null; Run.cpS = k.s; }
     if (k.cp) {
       Run.cp = k.cp; Run.cpPos = new T.Vector3(k.pos[0], k.pos[1], k.pos[2]); Run.cpYaw = +k.yaw || 0; Run.cpS = k.s;
+    }
+    if (k.cp || k.roam) {
       Run.cpKit = k.kit && k.kit.armour >= 0 && k.kit.mods && typeof k.kit.mods === 'object' ? k.kit : null;
     }
     if (k.falls && typeof k.falls.at === 'string' && k.falls.n > 0) Run.falls = { at: k.falls.at, n: k.falls.n };
-    Run.open(k.id, k.cp);
+    Run.open(k.id, k.cp, k.roam);
   }
   function sound() { RP.Audio.hold(document.hidden || !G.running || G.paused); }
   document.addEventListener('visibilitychange', sound);
@@ -177,14 +186,17 @@
   RP.on('guardDown', function (g, info) { if (info && info.takedown) Run.stats.takedowns++; });
   // Free roam has no failing: a fall, or a launch lost out at sea, and you are back at the nearest safe place (the mission's
   // `safe`: no guard still standing within 35 m of it or in sight), the guards you took down still down, the clock running on
-  function again(title, why) {
-    var mm = G.mission, p = G.player, up = G.guards.filter(function (g) { return g.alive && g.no != null; }), best = null, bd = 1e9; if (G.over) return;
+  function safeSpot() {
+    var mm = G.mission, p = G.player, up = G.guards.filter(function (g) { return g.alive && g.no != null; }), best = null, bd = 1e9;
     mm.def.safe.forEach(function (k) {
       var s = RP.map.spots[k] || k, d = Math.hypot(s.x - p.pos.x, s.z - p.pos.z); if (d > bd) return;
       if (up.some(function (g) { return [g.post].concat(g.patrol || []).some(function (q) { var y = q === g.post && g.ty.stay ? g.pos.y : W.terrainH(q.x, q.z), r = Math.hypot(q.x - s.x, q.z - s.z); return r < 35 || r < 70 && W.los(q.x, y + 1.6, q.z, s.x, s.y + 1.6, s.z); }); })) return;
       bd = d; best = s;
     });
-    mark(mm); Run.start(mm.id, 0, best || mm.def.start);
+    return best;
+  }
+  function again(title, why) {
+    var mm = G.mission; if (G.over) return; mark(mm); Run.start(mm.id, 0, safeSpot() || mm.def.start);
     RP.HUD.card(title || 'Free roam', title ? 'Back on dry land' : 'Back on your feet', why || 'The guards you took down stay down.', 5.5);
   }
   function fell(title, why) { if (G.mission.def.safe) Run.due = function () { again(title, why); }; else finish(false, title, why); }   // (between two frames: it changes the whole world)
@@ -202,7 +214,9 @@
   // (`boat: true`) can't be done once the one waiting there is a wreck
   function adrift(mm, dt) {
     var p = G.player, v = p && p.alive && p.vehicle; mm.adrift = v && v.dead && v.ty.water ? (mm.adrift || 0) + dt : 0;
-    var s = mm.def.steps[mm.step], none = s && s.boat && s.at && p && p.alive && !p.vehicle && !RP.Vehicles.list.some(function (b) { return b.ty.water && !b.dead && Math.hypot(b.pos.x - s.at.x, b.pos.z - s.at.z) < 60; });
+    var s = mm.def.steps[mm.step], L = RP.Vehicles.list.filter(function (b) { return b.ty.water; }), by = function (at, dead) { return L.some(function (b) { return !b.dead === !dead && Math.hypot(b.pos.x - at.x, b.pos.z - at.z) < 60; }); };
+    // (one you left somewhere else yourself is not a wreck: it is lost when the one waiting there is, with no other near, or when none is left at all)
+    var none = s && s.boat && s.at && p && p.alive && !p.vehicle && !by(s.at) && !by(p.pos) && (by(s.at, true) || !L.some(function (b) { return !b.dead; }));
     if (mm.adrift > 2 || none) Run.lose('Launch wrecked', none ? 'The launch is your way out. Keep the shooting away from it.' : 'Ease off near the rocks, the piers and the other boats.');
   }
   function finish(won, title, why) {
@@ -237,6 +251,7 @@
 
   // ------------------------------------------------------------------ screens
   function showScreen(id) {
+    if (RP.HUD.wheelOn) RP.HUD.closeWheel(false);   // (the weapon cards lie over every screen)
     document.querySelectorAll('.screen').forEach(function (s) { s.hidden = s.id !== id; });
     document.body.classList.toggle('inmenu', !!id);
     $('hud').hidden = !!id && id !== 'pause';
