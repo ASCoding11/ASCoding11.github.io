@@ -198,6 +198,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Voices come first.** While somebody speaks, effects, music and weather go down (`A.frame` in audio.js) and `dip` takes a wide bite out of them round
   1.9 kHz, where words are made out. Measured on recordings of whole chapters, every line is to be 3 dB or more above everything else together.
 * Everything a scene sets inside `scene(...)` must also hold when the player skips it: set the final state again after it.
+* **What is in the way is moved between two shots.** The Hermit falls wherever it was hit last, which could be right between the hero and the eye afterwards. While the view is on the wall, `tidy()`
+  in boil.js sets the wreck down where it always lies after a save point (`h.layAt`), solid from then on, and nobody is left lying where the sea comes in.
 * **A press is never lost.** The fighting code does not ask "was this pressed in this step" but `SR.In.want(action)`: pressed within the last .3 s and not
   used yet (`spend` when it is used, `forget` when somebody is knocked out or a scene begins). A click shorter than the arm's rise still fires one bolt,
   and the Kettle remembers two blows on top of the one it is in the middle of, so three quick clicks are the whole combination.

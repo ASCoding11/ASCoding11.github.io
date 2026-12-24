@@ -145,6 +145,12 @@
   var GONE = ['shell', 'door_l', 'door_r', 'heart', 'arm_l', 'fore_r', 'femur0l', 'femur1r', 'eyes'];
   HP.burst = function (to) { var p = this.c.clone(), me = this, box = null; F.boom(p, 9); F.boom(a1.copy(p).setY(p.y + 2), 6, { noMark: true }); F.light(p, 90, .7, [1, .6, .3], 60); snd('boomL', p); Cam.quake(p, 16); Cam.shake(1); SR.hitstop(.1); GONE.forEach(function (n) { if (!me.by[n].on) return; a0.set(M.rnd(-9, 9), M.rnd(8, 15), M.rnd(-9, 9)); if (n === 'shell' && to) a0.subVectors(to, p).setY(0).normalize().multiplyScalar(19).setY(8); var d = me.shed(n, a0.clone(), 40, { ws: M.rnd(1, 4) }); if (n === 'shell') box = d; }); this.jit = 0; return box; };
   // ...and how it lies there ever after
+  // What is left of it is set down somewhere else between two shots, folded as it fell; from then on it is as solid as anything
+  HP.layAt = function (x, z, yaw) {
+    var me = this, s = this.scale, p = this.pos; p.set(x, W.ground(x, z, p.y + 1, .5).y, z); this.yaw = yaw; this.base(0); this.pp.copy(p); this.pyaw = yaw; this.laid = true;
+    this.legs.forEach(function (L) { if (!L.alive) return; a1.copy(L.tip); a1.x *= 1.16; a1.z *= 1.12; me.toWorld(a1); a1.y = me.floorAt(a1.x, a1.z); L.foot.copy(a1); L.u = 1; });
+    W.addBox({ x: x, z: z, hx: 1.5 * s, hz: 2.2 * s, y0: p.y - .5, y1: p.y + 1.9 * s, yaw: yaw, mat: 'metal' });
+  };
   HP.strip = function () { var me = this; GONE.forEach(function (n) { me.by[n].on = false; }); this.jit = 0; this.lift = this.liftTo * this.scale; };
 
   // ------------------------------------------------------------------ the boulder

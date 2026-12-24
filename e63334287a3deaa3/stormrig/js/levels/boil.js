@@ -209,7 +209,7 @@
       var ph = 0; L.on('hermitPhase', function (q, n) { ph = n; if (n === 1) wave([['hand', 0], ['hand', 1], ['lampman', 1]]); if (n === 2) wave([['hand', 2], ['hand', 0], ['stoker', 1], ['lampman', 0]]); }); yield function () { return L.dead; }; SR.Hud.boss(null); SR.Hud.unmark('goal'); SR.Hud.goal(null); legs(false); men.forEach(function (m) { if (m.alive) { m.o.hush = true; m.stop(); m.go(P.pos.x > 10 ? -7 : 27, 50, 4.6, 1); } });
       yield 1.1; var c = h.c; take(); yield* scene(function* () {
         P.god = true; var dx = P.pos.x - c.x, dz = P.pos.z - c.z, d = Math.hypot(dx, dz) || 1; if (d < 8) P.place(M.clamp(c.x + dx / d * 9, -4, 24), null, M.clamp(c.z + dz / d * 9, 46, 70), Math.atan2(-dx, -dz)); shot(function () { return P0.copy(P.pos).add(P1.set(dx / d * 3.4 + dz / d * 1.6, 1.0, dz / d * 3.4 - dx / d * 1.6)); }, function () { return P2.copy(h.c).setY(h.c.y + .6); }, 50); for (var i = 0; i < 4; i++) { P1.set(M.rnd(-2, 2), M.rnd(0, 2.4), M.rnd(-2, 2)).add(c); F.boom(P1, 2, { noMark: true }); at('boomS', P1); Cam.shake(.25); yield .38; } var flown = h.burst(GAP); blow(dx / d, dz / d, 5); if (SR.Audio) { SR.Audio.heat(0); } yield .85;
-        if (flown) flown.m.visible = false; P.place(17.2, null, 47.4, Math.atan2(GAP.x - 17.2, GAP.z - 47.4)); drift(vec(13.2, 1.5, 50.2), vec(13.8, 1.45, 50.0), vec(22.4, 3.3, 48.0), vec(22.4, 3.0, 48.2), 5, 54); yield* through(); yield .55; say('c2_35'); yield 2.7;
+        if (flown) flown.m.visible = false; tidy(); P.place(17.2, null, 47.4, Math.atan2(GAP.x - 17.2, GAP.z - 47.4)); drift(vec(13.2, 1.5, 50.2), vec(13.8, 1.45, 50.0), vec(22.4, 3.3, 48.0), vec(22.4, 3.0, 48.2), 5, 54); yield* through(); yield .55; say('c2_35'); yield 2.7;
       }); if (!sea) flood(true); lie(); P.place(13.4, null, 54.6, -.36); Cam.snap(-.36, -.02); SR.Menu.checkpoint(6); P.god = false;
     }
 
@@ -217,9 +217,12 @@
     // GAP: the middle of the hole, on the face of the rock. GDIR: into the stope. box: the container, as a thing of its own. REST: where it ends up
     function blow(x, z, v) { P.S.jolt = .5; P.vel.set(x * v, 0, z * v); }
     function take() { box = h.piece('shell'); box.visible = false; L.root.add(box); }
-    function lie() { if (!box || box.lain) return; box.lain = true; box.visible = true; box.position.copy(REST); box.quaternion.copy(QREST); W.addBox({ x: REST.x, z: REST.z, hx: 2.0, hz: 3.2, y0: 0, y1: 3.7, yaw: 2.0, mat: 'metal' }); }
+    // While the view is on the wall the wreck goes where it is in nobody's way (it fell wherever it was hit last: on the way to the shaft, or
+    // right between the hero and the eye), and nobody is left lying where the sea comes in
+    function tidy() { if (!h.laid) { h.strip(); h.layAt(15.7, 67.3, 2.3); } men.forEach(function (m) { if (!m.alive) away(m); }); }
+    function lie() { if (!box || box.lain) return; tidy(); box.lain = true; box.visible = true; box.position.copy(REST); box.quaternion.copy(QREST); W.addBox({ x: REST.x, z: REST.z, hx: 2.0, hz: 3.2, y0: 0, y1: 3.7, yaw: 2.0, mat: 'metal' }); }
     // (come back to after a failure, or from the menu: it all lies where it fell)
-    function wreck() { h = SR.Hermit(16.6, 70.2, { yaw: 2.3, hush: true }); h.alive = false; h.go('dead'); h.liftTo = -.74; take(); h.strip(); lie(); }
+    function wreck() { h = SR.Hermit(15.7, 67.3, { yaw: 2.3, hush: true }); h.alive = false; h.go('dead'); h.liftTo = -.74; take(); lie(); }
     // water under all that weight, out of the cracks round it: straight as rods, more of them every tenth of a second
     var leak = 0, _rod = new Float32Array(21); function leaks() {
       for (var j = 0; j < 9; j++) {
