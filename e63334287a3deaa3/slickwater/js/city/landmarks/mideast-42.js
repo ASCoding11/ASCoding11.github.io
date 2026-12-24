@@ -173,6 +173,7 @@
 
   // ------------------------------------------------------------------ One UN Plaza (1976): folded blue-green glass, no wall anywhere (the concrete tower north of it: mideast-mission.js)
   S('unp', { kind: 1, bay: 1.42, fh: 1.63, w: 1.38, h: 1.58, sill: 0.03, n: 1, dep: 0.02, px: 1, py: 1, fr: 0.025, tex: 'stucco', wall: '#8f9fa3', mu: '#c6cbcb', gl: '#adc8cf', f0: 0.36, bl: 0.12, e: 0, metal: 0.15, rough: 0.25, grit: 0.1, lit: 0.6 }); S('unpP', { kind: 0, wall: '#93acb2' }, 'unp'); S('unM', { kind: 0, tex: 'stucco', wall: '#868f9b', jw: 2.4, jh: 1.05, cast: 1, metal: 0.2, rough: 0.55, grit: 0.5, e: 0 }); S('unW', { kind: 0, tex: 'stucco', wall: '#dfe2e2', rough: 0.4, grit: 0.1, e: 0 });
+  S('unG', { kind: 0, tex: 'stucco', wall: '#5f7a72', metal: 0.2, rough: 0.5, grit: 0.15, e: 0 }); S('unC', { kind: 0, tex: 'stucco', wall: '#8fb0ab', metal: 0.2, rough: 0.2, grit: 0.05, e: 0 });
   L.add('un1', {
     x: 1607, z: 48, near: 170, high: 60, cut: [[1612.2, 41.6, 3]],
     shell: function (k) {
@@ -182,8 +183,10 @@
       // its foot (credits/mideast.md): grey metal over the doors on the avenue, and a skirt of the same glass that hangs over the whole sidewalk of 44th Street
       E.front(k, 'e', 1634.6, 47.95); k.box(0, 0.16, 30.7, 0.32, 3.8, 8, 'unM', { plain: true }); E.front(k, 's', 1609.2, 63.1); k.box(0, 2.25, 53, 4.5, 3.9, 9.2, 'unp', { top: 'gravel', under: true }); k.at(); k.solid(1609.2, 65.35, 26.5, 2.25, 3.9, 9.2);
     },
-    detail: function (k) {   // lamps under the skirt, the hotel's doors, the white roof over those on the avenue
-      E.front(k, 's', 1609.2, 63.1); for (var x = -23.4; x <= 24; x += 5.2) k.poly([[x - 0.5, 3.87, 1.6], [x + 0.5, 3.87, 1.6], [x + 0.5, 3.87, 2.6], [x - 0.5, 3.87, 2.6]], 'glow', { n: [0, -1, 0] }); E.doors(k, 0, 6, 3, 'glassDoor'); E.front(k, 'e', 1634.6, 40); k.box(0, 2.2, 12, 4.4, 4.1, 4.42, 'unW', { plain: true, under: true }); [-3.6, 0, 3.6].forEach(function (x) { k.box(x, 2.4, 0.9, 0.9, 4.06, 4.12, 'glow', { plain: true, under: true }); }); E.doors(k, 0, 5, 3, 'glassDoor'); }
+    detail: function (k) {   // lamps under the skirt, the hotel's doors, the glass roof on green steel over those on the avenue
+      E.front(k, 's', 1609.2, 63.1); for (var x = -23.4; x <= 24; x += 5.2) k.poly([[x - 0.5, 3.87, 1.6], [x + 0.5, 3.87, 1.6], [x + 0.5, 3.87, 2.6], [x - 0.5, 3.87, 2.6]], 'glow', { n: [0, -1, 0] }); E.doors(k, 0, 6, 3, 'glassDoor'); E.front(k, 'e', 1634.6, 40); k.box(0, 4.5, 12.2, 0.12, 4.98, 5.24, 'unW', { plain: true, under: true }); [-6.04, 6.04].forEach(function (x) { k.box(x, 2.24, 0.12, 4.5, 4.98, 5.24, 'unW', { plain: true, under: true }); }); k.poly([[-6, 5.2, 4.5], [6, 5.2, 4.5], [6, 5.2, 0], [-6, 5.2, 0]], 'unC'); k.poly([[-6, 5.16, 0], [6, 5.16, 0], [6, 5.16, 4.5], [-6, 5.16, 4.5]], 'unC', { n: [0, -1, 0] });
+      for (var i = 0; i < 8; i++) for (var j = 0; j < 3; j++) { var X = -6 + i * 1.5, Z = j * 1.48, m = [X + 0.75, 4.2, Z + 0.74]; [[X, 5.1, Z], [X + 1.5, 5.1, Z], [X, 5.1, Z + 1.48], [X + 1.5, 5.1, Z + 1.48]].forEach(function (c) { k.tube([m, c], 0.045, 3, 'unG'); }); if (i < 7) k.tube([m, [X + 2.25, 4.2, m[2]]], 0.045, 3, 'unG'); }
+      [-5.2, 5.2].forEach(function (x) { k.box(x, 0.9, 1.1, 1.4, 0, 4.15, 'blackstone', { plain: true }); }); for (x = -20; x < 9; x += 2.3) { k.lathe(x, 5.6, [[0.16, 0], [0.16, 0.98], [0.1, 1.04], [0, 1.05]], 12, 'chrome'); k.solid(1640.2, 40 - x, 0.16, 0.16, 0, 1.05); } k.solid(1635.5, 45.2, 0.7, 0.55, 0, 4.15); k.solid(1635.5, 34.8, 0.7, 0.55, 0, 4.15); E.doors(k, 0, 5, 3, 'glassDoor'); }
   });
 
   // ------------------------------------------------------------------ 845 UN Plaza (2001), 262 m of bronze glass

@@ -39,6 +39,7 @@
     F.water = Math.max(w > 4 ? 0.35 : 0, near_);
     // the highway along the river
     F.drive = 0; if (R && R.near && (F.water > 0.1 || x > 1500 || x < -900)) { L = R.near(x, z, 110); for (i = 0; i < L.length; i++) if (ROAD.test(L[i].e.name || '')) F.drive = Math.max(F.drive, 1 - sm(12, 110, Math.sqrt(L[i].d2))); F.drive *= 0.35 + 0.65 * Math.min(1, day(h, 2)); }
+    F.canal = 0; if (L) for (i = 0; i < L.length; i++) if (/^Canal St/.test(L[i].e.name || '')) F.canal = 1; if (F.canal) { F.market *= 0.3; F.kitchen *= 0.4; }      // (lorries for the tunnel, not fish on ice: the market is round the corner)
     F.deck = upThere(x, y, z); F.high = sm(18, 90, y); F.x = x; F.z = z; sign(F); if (F.sign && F.inPark < 0.5) { P *= F.sign.k[0]; T *= F.sign.k[1]; } F.under = A.under(x, y, z) ? 1 : 0; if (F.cables) P = 0; F.kind = A.indoor || y < -4 ? S.known(x, y, z) : null; F.room = F.kind === 'station' ? 'tunnel' : A.indoor ? (F.kind && F.kind !== 'room' || !F.kind && A.place === 'hall' ? 'hall' : 'room') : A.place === 'tunnel' ? 'tunnel' : null; F.car = !!(RP.G && RP.G.player && (RP.G.player.vehicle || RP.G.player.car)); F.solemn = 1 - sm(75, 150, Math.hypot(x - 458, z - 5628));          // (the memorial at the World Trade Center: the city steps back there)
     F.show = show(x, z, h); F.people = Math.max(P * day(h, 1), late * 0.62, F.show * 1.2) * (1 - F.rain * 0.65) * (1 - F.inPark * 0.75) * (1 - fear); F.cars = T * day(h, 2) * (1 - F.inPark * 0.8); S.last = F; return F;
   };
@@ -74,9 +75,11 @@
   function still() { if (leaf) { leaf.s.forEach(function (q) { try { q.s.stop(); } catch (e) {} }); leaf.g.disconnect(); leaf = null; } }
   // the theatres, West 44th to 48th between Seventh and Eighth: everybody arrives at once for the curtain at eight and is let out at half past ten; matinees on Wednesday and Saturday; dark on Monday
   function show(x, z, h) {
+    if (Math.abs(x + 185.3) < 130 && Math.abs(z - 1041) < 130) { var g = Math.hypot(x + 185.3, z - 1041); return S.game(h) ? Math.max(hump(h, 19.1, 0.9), hump(h, 22.4, 0.55)) * (1 - sm(80, 125, g)) : 0; }      // (Madison Square Garden: in for half past seven, out after ten)
     if (x < -285 || x > 12 || z < -275 || z > 100) return 0; var d = RP.Clock ? RP.Clock.day % 7 : 3, m = 99, i; if (d === 1) return 0; for (i = 0; i < 5; i++) m = Math.min(m, Math.abs(z - 72 + i * 79.3));
     var k = d === 0 ? Math.max(hump(h, 14.7, 0.75), hump(h, 17.6, 0.6)) : Math.max(hump(h, 19.75, 0.8), hump(h, 22.55, 0.6), d === 3 || d === 6 ? Math.max(hump(h, 13.75, 0.7), hump(h, 16.6, 0.6)) * 0.85 : 0); return k * (1 - 0.65 * sm(12, 32, m));
   }
+  S.game = function () { var d = RP.Clock ? RP.Clock.day % 7 : 2; return d !== 0 && d !== 3; };      // (something is on at the Garden: every evening but Wednesday and Sunday)
   function hump(h, at, wide) { var d = Math.abs(h - at); return d >= wide ? 0 : 0.5 + 0.5 * Math.cos(Math.PI * d / wide); }
   var ROAD = /F ?D ?R|Franklin D|Henry Hudson|West Side Hwy|West St|Harlem River Dr|South St|^12 Av/i;
   // district -> [whose it is (also which passers-by: js/passers.js), how much of a market]
@@ -147,7 +150,7 @@
   }
   // how loud each bed is, 0 to 1, from the scene
   var BEDS = S.BEDS = {
-    avenue: function (f) { return f.cables ? 0 : (f.deck ? 0.45 : 1) * f.cars * f.road * (0.55 + f.ave * 0.75) * (1 - f.high * 0.85); }, street: function (f) { return (0.15 + f.cars * 0.75) * (1 - f.inPark * 0.6) * (1 - f.dark * 0.35) * (1 - f.high * 0.75) * (f.cables ? 0.15 : f.deck ? 0.35 : 1); }, crowd: function (f) { return Math.pow(f.people, 1.4) * 1.1 * (1 - f.high) * (1 - f.market * 0.75) * (1 - f.lunch * 0.4); },
+    avenue: function (f) { return f.cables ? 0 : (f.deck ? 0.45 : f.canal ? 1.7 : 1) * f.cars * f.road * (0.55 + f.ave * 0.75) * (1 - f.high * 0.85); }, street: function (f) { return (0.15 + f.cars * 0.75) * (1 - f.inPark * 0.6) * (1 - f.dark * 0.35) * (1 - f.high * 0.75) * (f.cables ? 0.15 : f.deck ? 0.35 : 1); }, crowd: function (f) { return Math.pow(f.people, 1.4) * 1.1 * (1 - f.high) * (1 - f.market * 0.75) * (1 - f.lunch * 0.4); },
     calm: function (f) { return (0.3 + f.high * 0.35) * (1 - f.dark * 0.6); }, night: function (f) { return f.dark * 0.5 * (1 - f.cars * 0.4); }, park: function (f) { return f.inPark * (0.75 - f.dark * 0.4); }, birds: function (f) { return f.h > 4.6 && f.h < 19.5 ? Math.max(f.inPark * 0.7 + f.green * 0.25, f.trees * 0.18 * (1 - f.cars * 0.5)) * (0.75 + f.dawn * 0.9) * (1 - f.rain) : 0; },
     river: function (f) { return f.water * (f.cables ? 0.35 : 0.9); }, rain: function (f) { return f.rain > 0.02 ? Math.min(1, 0.35 + f.rain) * (1 - f.high * 0.2) : 0; }, downpour: function (f) { return f.rain > 0.6 ? (f.rain - 0.6) * 1.6 : 0; }, wind: function (f) { return f.high * 0.62 + f.water * 0.25; },
     market: function (f) { return f.market * (1 - f.high) * (1 - f.rain * 0.4); }, kitchen: function (f) { return f.kitchen * 0.32 * (1 - f.high); }, lunch: function (f) { return f.lunch * 0.8 * (1 - f.high) * (1 - f.rain * 0.6); }, shoes: function (f) { return f.shoes * 0.6 * (1 - f.high) * (1 - f.rain * 0.4); },
@@ -196,7 +199,8 @@
   function grating(x, z, reach) { var g = RP.Subway && RP.Subway.data && RP.Subway.data.g, b = -1, bd = reach * reach * 400; if (!g) return null; x *= 20; z *= 20; for (var i = 0; i < g.length; i += 5) { var a = g[i] - x, c = g[i + 1] - z, d = a * a + c * c; if (d < bd) { bd = d; b = i; } } return b < 0 ? null : { x: g[b] / 20, y: 0, z: g[b + 1] / 20, d: Math.sqrt(bd) / 20 }; }
   S.grating = grating;
   function trains(f, x, y, z, dt) {
-    under -= dt; if (under > 0) return; under = 50 + Math.random() * 110; var s = f.room === 'tunnel' ? { x: x + 6, y: y - 1, z: z + 18 } : grating(x, z, 45) || near(x, z, 7, 70); if (!s) { under = 12; return; }
+    under -= dt; if (under > 0) return; under = 50 + Math.random() * 110; var s = f.room === 'tunnel' ? { x: x + 6, y: y - 1, z: z + 18 } : grating(x, z, 45) || near(x, z, 7, 70); if (s && s.d < 7 && f.room !== 'tunnel') under = 24 + Math.random() * 22;      // (over a grating every train of four tracks is heard)
+    if (!s) { under = 12; return; }
     if (A.play('subway', { pos: s, gain: f.room === 'tunnel' ? 0.36 : f.car ? 0.3 : 0.65, bus: 'amb', ref: 14, roll: 0.9, far: 300, rev: f.room === 'tunnel' ? 0.45 : 0.1, lp: f.room === 'tunnel' ? 0 : 340 + 900 * Math.max(0, 1 - s.d / 14), prio: 1, wall: false })) S.events++;
   }
   // the nearest thing of a kind (js/city: props are x, y, z, yaw, v1, v2), looked for in the tile you stand on and the ones beside it

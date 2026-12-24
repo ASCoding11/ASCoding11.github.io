@@ -666,7 +666,12 @@
 {"area": "downtown", "name": "Schermerhorn Row's slate roofs", "at": [1440, 30, 5700, 150, -15]},
 {"area": "eastside", "name": "The three glass pyramids beside the Chrysler Building", "at": [1122, 1.8, 240, 45, 12]},
 {"area": "eastside", "name": "The library with the green roof, Fifth Avenue at 40th", "at": [575, 1.8, 427, 90, 14]},
-{"end": "add your views above this line, one a line, each with a comma"},
+{"area": "chelsea", "name": "Tin Pan Alley, 28th Street", "at": [322, 2, 1360, 0, 14]},
+{"area": "chelsea", "name": "The temple on the roof of 1181 Broadway", "at": [436, 50, 1343, 185, 0]},
+{"area": "chelsea", "name": "1181 Broadway from the corner", "at": [462, 2, 1352, 240, 33]},
+{"area": "chelsea", "name": "The Life Building, 31st Street", "at": [469, 2, 1124, 0, 20]},
+{"area": "chelsea", "name": "The old YMCA on 23rd", "at": [-64, 2, 1752, 0, 12]},
+{"area": "chelsea", "name": "The little cemetery on 21st Street", "at": [219, 2, 1919, 180, -2]},
 {"area": "downtown", "name": "The old post office over the painted lot, Vesey Street", "at": [512, 1.7, 5512, 30, 12]},
 {"area": "downtown", "name": "The footbridge over Trinity Place", "at": [668, 1.7, 5948, 20, 10]},
 {"area": "downtown", "name": "Trinity Church, the tower", "at": [778, 1.7, 5915, 235, 28]},
@@ -675,4 +680,14 @@
 {"area": "downtown", "name": "The stepped gables of South William Street", "at": [1012, 1.7, 6212, 75, 20]},
 {"area": "downtown", "name": "The half-timbered club, South William Street", "at": [1006, 1.7, 6222, 75, 18]},
 {"area": "downtown", "name": "The walled substation, West Broadway and Leonard Street", "at": [552, 1.7, 4735, 30, 6]}
+{"area": "eastside", "name": "48th Street east of Third, stoops and trees", "at": [1290, 1.8, -248, 90, 10]},
+{"area": "downtown", "name": "Governors Island from the end of the world", "at": [1150, 8, 7160, 170, 0]},
+{"area": "midtown east", "name": "Roosevelt Island, the memorial park", "at": [2210, 40, -90, 8, -10]},
+{"area": "midtown east", "name": "Midtown over U Thant Island", "at": [2215, 12, 250, 300, -4]},
+{"area": "midtown east", "name": "Midtown from Gantry Park", "at": [2560, 4, -33, 270, 5]},
+{"area": "midtown east", "name": "The mission across from the UN, First Av and 45th", "at": [1650, 1.7, 20, 335, 14]},
+{"area": "midtown east", "name": "821 First Avenue on its pale base", "at": [1665, 1.7, -60, 270, 18]},
+{"area": "midtown east", "name": "Tiled vault under the Queensboro Bridge, First Av", "at": [1649, 1.7, -1170, 350, 12]},
+{"area": "midtown east", "name": "Red church door, E 55th", "at": [1477, 1.7, -808, 0, 14]},
+{"end": "add your views above this line, one a line, each with a comma"}
 ]
