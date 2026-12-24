@@ -764,6 +764,7 @@
     if (this._blendFrom) this._ragBlend(dt);
     this.root.updateMatrixWorld(true);
     this._post(dt);
+    if (this.held && this._getW > 0.01) this._gunDown(this._getW);
     if (this.dead) this._deadFit(dt);
     if (this._back && this.lodLevel < 2) this._placeBack();
     if (fresh) this._snap = false;
@@ -804,7 +805,7 @@
     this.fulls = this.fulls.filter(function (f) { return !(f.w <= 0 && f.target === 0); });
     this._F = F; this._Fb = Fb;
     // moves
-    var MF = 0, MW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
+    var MF = 0, MW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0; this._getW = 0;
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def;
       m.t = m.t < 0 ? Math.min(0, m.t + dt) : m.t + dt * m.speed;
@@ -812,7 +813,7 @@
       if (d.loop && m.t >= m.dur) { m.t %= m.dur; m.laps++; }
       if (m.t >= m.dur && !m.hold) { m.done = true; continue; }
       if (d.proc === 'getUp' && m.t > m.dur * 0.6 && (st.speed || 0) > 0.6 && !m.fadeOut) m.fadeOut = 0.25;
-      m.env = envOf(m);
+      m.env = envOf(m); if (d.proc === 'getUp') this._getW = Math.max(this._getW, m.env);
       if (d.mask === 'full' || d.proc === 'getUp' || d.proc === 'swim' || (d.proc === 'jump')) { MF = Math.max(MF, m.env); if (!d.keepWeapon) MW = Math.max(MW, m.env); }
       if (d.mask === 'pickup' || (d.hand === 'r' && (d.mask === 'upper' || d.mask === 'strike')) || m.name === '_throw') MW = Math.max(MW, m.env);
       if (d.reach) {
@@ -1060,8 +1061,9 @@
     // aim offset over the spine, neck and head
     var aw = this.aimW * (1 - F * 0.85) * (1 - MF * 0.85);
     if (aw > 0.01 && (Math.abs(this.aimP) > 1e-3 || Math.abs(this.aimY) > 1e-3)) {
-      for (i = 0; i < AY.length; i++) { bb = b[AY[i][0]]; if (bb) rotWorld(bb, _q.setFromAxisAngle(UP, this.aimY * AY[i][1] * aw)); }
-      _wv.copy(AXL).applyAxisAngle(UP, this.aimY * 0.7 * aw);
+      var sy = M.clamp(this.aimY, -1.6, 1.6);   // (as far round as a back goes; at the wheel the arm points further: player.js)
+      for (i = 0; i < AY.length; i++) { bb = b[AY[i][0]]; if (bb) rotWorld(bb, _q.setFromAxisAngle(UP, sy * AY[i][1] * aw)); }
+      _wv.copy(AXL).applyAxisAngle(UP, sy * 0.7 * aw);
       for (i = 0; i < APW.length; i++) { bb = b[APW[i][0]]; if (bb) rotWorld(bb, _q.setFromAxisAngle(_wv, -this.aimP * APW[i][1] * aw)); }
     }
     // the eyes on the aim: with a weapon up or the fists up the face turns to where the weapon points, wherever the chest
@@ -1070,7 +1072,7 @@
     var hw = free * Math.max(aimNow, gd, we.blind) * (1 - this._strikeW * 0.5);
     if (lod < 2 && b.Head && this._headFwd && hw > 0.01) {
       if (we.shoulder > 0.01) { rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.36 * we.shoulder)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXF, 0.18 * we.shoulder)); }
-      var ya = this.root.rotation.y + this.aimY, wp = this.aimP - 0.04;
+      var ya = this.root.rotation.y + M.clamp(this.aimY, -2.05, 2.05), wp = this.aimP - 0.04;   // (further round than that a neck doesn't go)
       b.Head.getWorldQuaternion(_pq); _hv.copy(this._headFwd).applyQuaternion(_pq); _wv.set(Math.sin(ya) * Math.cos(wp), Math.sin(wp), Math.cos(ya) * Math.cos(wp));
       _q.setFromUnitVectors(_hv, _wv); var ang = 2 * Math.acos(M.clamp(Math.abs(_q.w), 0, 1)), lk = hw * (ang > 1.1 ? 1.1 / ang : 1);
       _rq.identity().slerp(_q, lk * 0.35); rotWorld(b.neck_01, _rq);
@@ -1531,13 +1533,24 @@
     return this._armM;
   };
   AP._armLen = function () { return this._armL || (this._armL = (this.bones.lowerarm_l.position.length() + this.bones.hand_l.position.length())); };
-  // far away: the weapon simply in the hand
+  // far away, and whenever the hand has been put somewhere else since (on a ledge): the weapon simply in the hand
   AP._handsFar = function () {
     var held = this.held; if (!held || !this.bones.hand_r) return;
     var g = gripOf(this), hb = this.bones.hand_r;
     hb.getWorldQuaternion(_gqw); hb.getWorldPosition(_gpw).add(_v.copy(g.p).applyQuaternion(_gqw)); _gqw.multiply(g.q);
     held.quaternion.copy(_rq.copy(this.root.quaternion).invert()).multiply(_gqw);
     held.position.copy(this.root.worldToLocal(_v.copy(_gpw)));
+  };
+  // knocked over, or getting up again: while the hand is near the ground the gun in it lies there on its side, instead of
+  // standing in the floor (w: how much of that)
+  var _gdp = new T.Vector3(), _gdq = new T.Quaternion(), _gdf = new T.Vector3(), _gdx = new T.Vector3(), _gdm = new T.Matrix4();
+  AP._gunDown = function (w) {
+    var h = this.held; h.getWorldPosition(_gdp); h.getWorldQuaternion(_gdq);
+    var gy = RP.W.ground(_gdp.x, _gdp.z, _gdp.y + 0.3, 0.6).y, k = w * (1 - M.smooth((_gdp.y - gy - 0.1) / 0.35)); if (k < 0.01) { this._gunSide = 0; return; }
+    _gdf.set(0, 0, 1).applyQuaternion(_gdq); _gdx.set(1, 0, 0).applyQuaternion(_gdq); if (!this._gunSide) this._gunSide = _gdx.y < 0 ? -1 : 1;
+    _gdf.y = 0; if (_gdf.lengthSq() < 0.02) _gdf.set(Math.sin(this.root.rotation.y), 0, Math.cos(this.root.rotation.y)); _gdf.normalize(); _gdx.set(0, this._gunSide, 0);
+    _gdq.slerp(_rq.setFromRotationMatrix(_gdm.makeBasis(_gdx, _v.crossVectors(_gdf, _gdx), _gdf)), k); _gdp.y = M.lerp(_gdp.y, gy + 0.035, k);
+    h.quaternion.copy(_rq.copy(this.root.quaternion).invert()).multiply(_gdq); h.position.copy(this.root.worldToLocal(_gdp)); h.updateMatrixWorld(true);
   };
   // ---- loading: the left hand from place to place (LOAD), what it carries, and the gun's own moving parts
   var LHB = {}, _K = [0, 1, 2, 3].map(function () { return { p: new T.Vector3(), q: new T.Quaternion(), e: new T.Vector3(), c: 1 }; }), _H = { p: new T.Vector3(), q: new T.Quaternion(), e: new T.Vector3(), c: 1 };
