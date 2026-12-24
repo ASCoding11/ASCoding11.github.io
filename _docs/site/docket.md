@@ -16,3 +16,7 @@ a JSON backup and restore (`tidy` fills in or drops anything damaged). The bookm
 import can also arrive as a `hashchange`. Its `preview.jpg` has two WebP copies beside it, `preview-1280.webp` and
 `preview-1920.webp`, which the home page shows (see `index.html`): make them again if the picture is retaken. No ads
 on this page.
+
+**On a phone or tablet** (`(hover:none) and (pointer:coarse)`) the Canvas tab puts the calendar feed first and shows the
+bookmark as copy-the-code only: no drag button or keyboard shortcuts, since there is no bookmarks bar. `.on-pc` and
+`.on-touch` hold the words that differ. Under 520 px the add tabs drop their "a" (`.lg`) so all four fit.
