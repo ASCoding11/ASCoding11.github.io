@@ -34,7 +34,8 @@ animation (`html.gs-swiped`), the page scrolls so it starts under the bar, and t
 Animations API. "Under the bar" is worked out from where the bar sticks, not where it is: on the Back Room page the
 bar's section can briefly end above the window when a long tab is swapped for a short one. The first eight pictures
 of the two tabs next to the open one are fetched in idle moments after each pick, so they're loaded when you swipe
-there. The open tab's CSS entrance animation is cancelled when a swipe starts, because a kept (fill-mode both) one
+there: only once the page itself has finished loading, never with Data Saver or on a 2G or 3G connection, and at the
+size the cards are drawn (so the copy fetched is the one the card uses). The open tab's CSS entrance animation is cancelled when a swipe starts, because a kept (fill-mode both) one
 would hold the content still. Swipes are left alone when they start on anything that scrolls sideways by itself, a
 text box, slider, canvas, video or `data-no-swipe`, within 14 px of the screen's edge (the browser's Back), or while
 the game search has text (every tab shows then), and a tap that ends a swipe doesn't click the card under it. On

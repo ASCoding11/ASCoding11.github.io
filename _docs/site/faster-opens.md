@@ -10,9 +10,12 @@ card size). The Back Room page's cards list all three in `srcset` with
 card as it is drawn (most cards take the 640 one: about a tenth of the bytes of the full shot); `src` stays
 `preview.jpg`, and a small script in the Back Room page's `<head>` (and the home page's, for its copy of the Back
 Room) drops the `srcset` of a card in `.br-games` whose copy fails to load, so it shows `preview.jpg` instead of a
-broken picture. What's new covers (`news.js`, `photo()`) take `preview-1280.webp` on screens up to 1.75x and
-`preview.jpg` on sharper ones (a cover crops the shot to its height, about 720 CSS pixels across), and fall back to
-`preview.jpg`, then the phone thumbnail, as before. The Games, Productivity and Engineering pages show the projects'
+broken picture. What's new covers (`news.js`, `photo()`) take `preview-1280.webp` on phones, upright or sideways, and
+on computer screens up to 1.75x, and `preview.jpg` on sharper computer screens (a cover crops the shot to its height,
+about 720 CSS pixels across), and fall back to `preview.jpg`, then the phone thumbnail, as before. **Copies of
+cards** (the New and Favorites tabs, `copyOf()` in `newest.js` and `favorites.js`) are made by reading the card's
+HTML in a `<template>`, never with `cloneNode`: a cloned picture gets its `src` before its `loading="lazy"`, so the
+browser fetched the 1280 copy of every card at once, with the tab still closed (about 1.2 MB on each visit). The Games, Productivity and Engineering pages show the projects'
 `preview-1920.webp` (the same size as their `preview.jpg`, about half the bytes; the home page already used these
 copies).
 
