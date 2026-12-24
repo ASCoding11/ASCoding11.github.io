@@ -46,11 +46,14 @@
       for (var t = 0; t + 1 < T.length; t++) { var m = (T[t] + T[t + 1]) / 2, um = u0 + du * m, inside = pass && Math.abs(um) < pass.hw; put(um - dv / l * 0.25, v0 + dv * m + du / l * 0.25, l * (T[t + 1] - T[t]) / 2, 0.25, Math.atan2(-dv, du), inside ? pass.h : y0); }
     }
     var cuts = [], step = Math.max(3, (e - a) / 9), N = Math.max(1, Math.round((e - a) / step)); for (i = 0; i <= N; i++) cuts.push(a + (e - a) * i / N); if (pass) cuts.push(-pass.hw, pass.hw); cuts.sort(function (p, q) { return p - q; });
-    for (i = 0; i + 1 < cuts.length; i++) {
-      var w = cuts[i + 1] - cuts[i], um2 = (cuts[i] + cuts[i + 1]) / 2, X = []; if (w < 0.2) continue;
-      for (var q = 0; q < n; q++) { var r = (q + 1) % n, ua = U[q * 2], ub = U[r * 2]; if ((ua > um2) !== (ub > um2)) X.push(U[q * 2 + 1] + (U[r * 2 + 1] - U[q * 2 + 1]) * (um2 - ua) / (ub - ua)); } X.sort(function (p, q) { return p - q; });
+    // the inside in strips; where a wall runs slantwise through a strip, the strip is cut finer, so that no box reaches out into the street (Morris Street, Liberty Park)
+    var ends = function (um) { var X = []; for (var q = 0; q < n; q++) { var r = (q + 1) % n, ua = U[q * 2], ub = U[r * 2]; if ((ua > um) !== (ub > um)) X.push(U[q * 2 + 1] + (U[r * 2 + 1] - U[q * 2 + 1]) * (um - ua) / (ub - ua)); } return X.sort(function (p, q) { return p - q; }); };
+    var strip = function (c0, c1, deep) {
+      var w = c1 - c0, um2 = (c0 + c1) / 2, X = ends(um2), q; if (w < 0.2) return;
+      if (deep < 3 && w > 1) { var A = ends(c0 + w * 0.04), B = ends(c1 - w * 0.04), odd = A.length !== X.length || B.length !== X.length; for (q = 0; !odd && q < X.length; q++) odd = Math.max(Math.abs(A[q] - X[q]), Math.abs(B[q] - X[q])) > 0.9; if (odd) { strip(c0, um2, deep + 1); strip(um2, c1, deep + 1); return; } }
       for (q = 0; q + 1 < X.length; q += 2) put(um2, (X[q] + X[q + 1]) / 2, w / 2, (X[q + 1] - X[q]) / 2 - 0.3, 0, pass && Math.abs(um2) < pass.hw ? pass.h : y0);
-    }
+    };
+    for (i = 0; i + 1 < cuts.length; i++) strip(cuts[i], cuts[i + 1], 0);
     return this;
   };
   K.mass = function (id, o) {
@@ -228,7 +231,7 @@
   });
 
   // ------------------------------------------------------------------ 8 Spruce Street (2011): 265 m of rippling steel over six storeys of brick
-  S('gehry', { kind: 1, bay: 3.0, fh: 3.35, w: 1.75, h: 1.75, sill: 0.85, n: 1, dep: 0.06, px: 1, py: 1, fr: 0.05, tex: 'stucco', wall: '#adb4b9', mu: '#666e73', rough: 0.34, metal: 0.85, grit: 0.25, jh: 1.1, bl: 0.35, e: 0, f0: 0.14, gl: '#dfe9f0' }); S('gehryP', { kind: 0, jh: 1.1 }, 'gehry');
+  S('gehry', { kind: 1, bay: 3.0, fh: 3.35, w: 1.75, h: 1.75, sill: 0.85, n: 1, dep: 0.06, px: 1, py: 1, fr: 0.05, tex: 'stucco', wall: '#a5a3a4', mu: '#63615f', rough: 0.42, metal: 0.85, grit: 0.25, jh: 1.1, bl: 0.35, e: 0, f0: 0.12, gl: '#e2dfda' }); S('gehryP', { kind: 0, jh: 1.1 }, 'gehry');
   S('dRed', { kind: 1, bay: 3.1, fh: 3.6, w: 1.25, h: 1.95, sill: 0.8, n: 1, dep: 0.22, px: 1, py: 2, tex: 'brick', wall: '#8f4f3c', mu: '#d3cbbb', bl: 0.4, e: 0.8 }); S('dRedP', { kind: 0 }, 'dRed');
   S('dOrange', { tex: 'brick', wall: '#ae7550', mu: '#3f3a35', bay: 4.2, fh: 5, w: 2.6, h: 3.1, n: 2 }, 'dRed');
   // walls that move with height: rows [[y, [x, z, x, z ...]] ...], the same number of points in each; the windows keep to the first row's metres
@@ -838,7 +841,7 @@ S('dPrB', { wall: '#8b7a6c', sp: '#6d6156' }, 'dBuff'); S('dPrT', { wall: '#9185
   });
   // Liberty Park: a garden on the roof of the yard where the trucks go in, a wall of green leaves below it
   L.add('libertyPark', { x: 521, z: 5783, near: 0, local: true, cut: [[521.1, 5782.9, 1.5], [553.5, 5791.9, 1.2], [455.3, 5763.2, 1.5]], shell: function (k) {
-    var P = L.wound([415, 5751, 427, 5789, 494, 5791, 497, 5801, 549, 5801, 550, 5757, 445, 5749]), i, r = RP.M.rng(77); k.prism(P, 0, 7.6, 'dLeaf', { plain: true }); k.cornice(P, 6.8, [[0, 0], [0.3, 0.1], [0.3, 0.8], [0, 0.8]], 'granite'); k.hull(L.wound([418, 5752, 430, 5787, 494, 5789, 498, 5799, 549, 5800, 550, 5757, 445, 5750]), 0, 7.6); k.cap(P, 7.6, 'granite'); k.parapet(P, 7.6, 1.1, 'granite'); } });   // (a hull's boxes reach past slanted walls, there into West Street)
+    var P = L.wound([415, 5751, 427, 5789, 494, 5791, 502, 5801, 549, 5801, 550, 5757, 445, 5749]), i, r = RP.M.rng(77); k.prism(P, 0, 7.6, 'dLeaf', { plain: true }); k.cornice(P, 6.8, [[0, 0], [0.3, 0.1], [0.3, 0.8], [0, 0.8]], 'granite'); k.hull(L.wound([418, 5752, 430, 5787, 494, 5789, 503, 5799, 549, 5800, 550, 5757, 445, 5750]), 0, 7.6); k.cap(P, 7.6, 'granite'); k.parapet(P, 7.6, 1.1, 'granite'); } });   // (a hull's boxes reach past slanted walls, there into West Street)
   S('dLeaf', { kind: 0, tex: 'tar', wall: '#4b5a3a', rough: 0.95 });
 S('dP30', { wall: '#aca495', sp: '#7d7a72' }, 'dLimV'); S('dP30P', { wall: '#aca495' }, 'limeP');
   L.town('park30', { local: false, near: 0, high: 120, shell: function (k) { k.mass('park30', { s: 'dP30', base: [12, 'dStore', { fl: 2 }], lip: 'dP30P', lipH: 1.8 }); var T = D.park30.l[2][2], b = k.on(T, 1, 0), w = b.w / 2, d = b.d / 2; k.flood = ['#fff0d2', 0.8, 1, 262, 290]; k.box(0, 0, b.w - 4, b.d - 4, 280, 286, 'dP30P'); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { k.pyr(c[0] * (w - 1.6), c[1] * (d - 1.6), [[1.3, 270], [1.3, 285], [0.9, 285.3], [0.9, 287], [0.1, 290]], 'dP30P'); }); k.flood = null; } });   // 2016, limestone in the manner of the 1920s
