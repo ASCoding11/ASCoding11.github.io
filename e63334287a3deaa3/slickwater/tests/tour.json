@@ -768,5 +768,6 @@
 {"area": "eastside", "name": "The white farmhouse on East 29th Street", "at": [1243, 1.8, 1281, 25, 16]},
 {"area": "eastside", "name": "The Estonian House on 34th Street", "at": [1379.7, 1.8, 880, 0, 24]},
 {"area": "eastside", "name": "The library on 23rd Street", "at": [1330, 1.8, 1749, 185, 18]},
+{"area": "midtown east", "name": "India's mission on 43rd Street, the painted porch", "at": [1372, 1.7, 158, 8, 28]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
