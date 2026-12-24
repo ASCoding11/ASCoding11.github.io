@@ -18,4 +18,15 @@ for f in json.load(open(W + '/undrawn.json')):
     if not best or f['L'] < 5 or best[2] < 3.6: continue
     d, e, h, l, dx, dz, u, v = best; u = -OUT * 0.8 if u < 1 else u; v = l + OUT * 0.8 if v > l - 1 else v; p = lambda u: [round(e[0] + dx * u - dz * OUT, 2), round(e[1] + dz * u + dx * OUT, 2)]
     out.append(p(u) + p(v) + [round(h, 1), round(f['H']), None, 1]); long += v - u
+# the ones made before stay while the wall they hang on is still there (undrawn.py lists only walls that are still bare)
+def on(q):
+    m = ((q[0] + q[2]) / 2, (q[1] + q[3]) / 2)
+    for e, h in E:
+        l = math.hypot(e[2] - e[0], e[3] - e[1]) or 1; dx, dz = (e[2] - e[0]) / l, (e[3] - e[1]) / l; ox, oz = m[0] - e[0], m[1] - e[1]
+        if -1 < ox * dx + oz * dz < l + 1 and abs(ox * -dz + oz * dx) < .6 and abs((q[2] - q[0]) * dz - (q[3] - q[1]) * dx) < .6 and abs(h - q[4]) < .3: return True
+near = lambda q, l: any(abs(q[0] + q[2] - p[0] - p[2]) < 5 and abs(q[1] + q[3] - p[1] - p[3]) < 5 for p in l)
+for q in json.load(open(HERE + '/square.json')) if os.path.exists(HERE + '/square.json') else []:
+    if near(q, out): continue
+    if on(q): out.append(q); long += math.hypot(q[2] - q[0], q[3] - q[1])
+    else: print('no wall any more', q[:5])
 json.dump(sorted(out), open(HERE + '/square.json', 'w'), separators=(',', ':')); print(len(out), 'street floors,', round(long), 'm')
