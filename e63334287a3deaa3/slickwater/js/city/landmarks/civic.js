@@ -113,7 +113,7 @@
   });
 
   // ------------------------------------------------------------------ the Long Lines Building, 33 Thomas Street (1974): 29 floors for machines, not one window
-  S('lines', { kind: 0, tex: 'stucco', wall: '#a29686', rough: 0.8, jw: 2.9, jh: 5.5, grit: 0.7 }); S('linesV', { kind: 2, bay: 3.2, fh: 1.05, h: 0.5, w: 1, mw: 0.35, tex: 'stucco', wall: '#625a51', sp: '#221f1e', mu: '#91867a', e: 0 });
+  S('lines', { kind: 0, tex: 'stucco', wall: '#8d8176', rough: 0.8, jw: 2.9, jh: 5.5, grit: 0.7 }); S('linesV', { kind: 2, bay: 3.2, fh: 1.05, h: 0.5, w: 1, mw: 0.35, tex: 'stucco', wall: '#625a51', sp: '#221f1e', mu: '#91867a', e: 0 });
   L.town('thomas33', {
     local: false, near: 0, high: 90,
     shell: function (k) {
@@ -189,7 +189,6 @@
   S('dHudA', { wall: '#877566', sp: '#a59c90', bay: 4.1, w: 2.1 }, 'dWest'); S('dHudC', {}, 'dHudA'); S('dHudP', { kind: 0 }, 'dHudA');   // brown brick piers with pale concrete between the windows, as the aerial photos show all three
   // 60 Hudson Street: downtowntowers.js
   // 32 Sixth Avenue: downtowntowers.js
-  L.town('harrison2', { near: 130, shell: function (k) { var P = L.wound(D.harrison2.l[0][2]), T = L.wound(D.harrison2.l[1][2]), i; k.hull(P, 0, 30); k.flood = ['#ffe3b8', 0.5, 0.5, 0, 42]; k.prism(P, 0, 5.6, 'dShop', { fl: 1 }); k.prism(P, 5.6, 27, 'dPotter', { fl: 5 }); k.cornice(P, 26, [[0, 0], [0.4, 0.3], [1, 0.9], [1, 1.5], [0, 1.7]], 'dPotterP'); k.cap(P, 27.4, 'gravel'); var U = L.grow(P, -3); for (i = 0; i < P.length / 2; i++) { var j = (i + 1) % (P.length / 2); k.quad([P[j * 2], 27.6, P[j * 2 + 1]], [P[i * 2], 27.6, P[i * 2 + 1]], [U[i * 2], 33, U[i * 2 + 1]], [U[j * 2], 33, U[j * 2 + 1]], 'slate'); } k.cap(U, 33, 'gravel'); k.prism(T, 26, 38, 'dPotter', { e: 0.5 }); var b = k.on(T, 0.93, -0.37); k.cornice([-b.w / 2, -b.d / 2, b.w / 2, -b.d / 2, b.w / 2, b.d / 2, -b.w / 2, b.d / 2], 37, [[0, 0], [0.4, 0.3], [0.8, 0.8], [0, 1.2]], 'dPotterP'); k.hip([[b.w / 2, b.d / 2, 38], [0.4, 0.4, 47]], 'slate'); k.flood = null; } });
   L.town('harrisonRow', { near: 130, cut: [[254.1, 4837, 1.5], [246.7, 4842.3, 1.5], [239.8, 4843.9, 1.5], [234.3, 4846.2, 1.5]], shell: function (k) { ['harrisonRow', 'hr2', 'hr3', 'hr4', 'hr5'].forEach(function (id) { L.house(k, id, { f: [-0.38, -0.93], back: [0.37, 0.93], slate: true, s: 'dTav', home: [-1.8] }); }); } });
   L.town('greenwich310', { local: false, near: 0, high: 80, cut: [[261.8, 4948.2, 1.5], [221, 4800.5, 1.5], [185, 4755.8, 1.5]], shell: function (k) {   // Independence Plaza (1975): straight up from the garden deck, a line of balconies on every edge (the laser scan: 106 m, the lift house 115)
     k.mass('greenwich310', { s: 'dHudC' }); ['ip1', 'ip2', 'ip3'].forEach(function (id) { var d = D[id]; if (!d) return; k.mass(id, { s: function (l, i) { return id === 'ip3' && i < 2 ? 'dHudP' : 'dHudA'; }, lip: 'dHudA', solid: false }); if (id === 'ip3') { d.l.slice(0, 4).forEach(function (q) { k.hull(L.wound(q[2]), q[0], Math.min(60, q[1])); }); return; } k.hull(L.wound(d.l[0][2]), 0, 60); });

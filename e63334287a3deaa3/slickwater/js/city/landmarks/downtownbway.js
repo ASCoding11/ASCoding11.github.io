@@ -108,7 +108,7 @@
   town('b55', { h: 7, p: 'fdP', g: 'fdG', bay: 4.6, n: '55', to: [[770, 6085], [680, 6082]], shell: function (k) { shaft(k, 'b55', 7, function (l, i, a, b, c, d) { return l[0] > 100 ? 'fdP' : 'fdR'; }, 'fdP'); } });
 
   // 45 Broadway (1983): tan brick with small windows, its uptown corners stepped like a saw
-  T('feB', '#85735f', { bay: 2.3, fh: 3.75, w: 1.35, h: 1.8, sill: 1, mu: '#33302c' }, 'brickbuff'); F('feP', '#85735f', {}, 'brickbuff'); glassy('feG', '#85735f', '#2f2c29', {});
+  T('feB', '#776656', { bay: 1.6, fh: 3.75, w: 1.56, h: 1.9, sill: 1, mu: '#33302c', gl: '#93a9b6' }, 'brickbuff'); F('feP', '#776656', {}, 'brickbuff'); glassy('feG', '#776656', '#2f2c29', {});
   D.b45.l.forEach(function (l) { var c = D.b45.c; if (l[0] > 40 && l[0] < 45) l[2] = [-25.1, 15.6, 24.2, 16.3, 24.9, 5.3, 20.2, 5.2, 20.2, 0.7, 15.6, 0.6, 15.6, -4, 11.1, -4.1, 11.1, -8.4, -11.6, -8.8, -11.6, -4.3, -16.1, -4.4, -16.1, 0.2, -20.6, 0.1, -20.6, 4.7, -25, 4.6].map(function (v, i) { return v + c[i % 2]; }); });
   town('b45', { h: 6.4, p: 'feP', g: 'feG', bay: 4.6, n: '45', to: [[770, 6121], [670, 6119]], shell: function (k) { shaft(k, 'b45', 6.4, function (l, i, a, b, c, d) { return l[0] > 120 || len(a, b, c, d) < 2.2 ? 'feP' : 'feB'; }, 'feP'); } });
 
@@ -144,8 +144,8 @@
     var P = L.wound(D.bchurch.l[0][2]), e = face(P, 640, 5628), l = V.front(k, e[0], e[1]); V.slab(k, 0, l, 8.9, 9.6, 0.18, 'gcP', { under: true }); k.letters('HARBOR SAVINGS BANK', l / 2, 8.95, 0.2, 0.6, 'gcE'); k.at();
   } });
   // The two brick blocks on Greenwich Street from Chambers to Murray Street (1987): round towers on the corners under ribbed metal cones, a strip of green copper along the top floor, a cream band at every floor
-  T('gdB', '#7f5546', { bay: 3, fh: 2.8, w: 1.75, h: 1.6, sill: 0.8, n: 2, py: 1, mu: '#d3cbb9' }, 'brick'); F('gdP', '#7f5546', {}, 'brick'); F('gdL', '#c9bfa9'); T('gdM', '#6f9c8a', { bay: 3, fh: 3.5, w: 1.6, h: 1.7, sill: 0.9, n: 2, py: 1, mu: '#d3cbb9', bl: 0.4 }, 'stucco'); F('gdG', '#6f9c8a', { rough: 0.7 }, 'stucco');
-  F('gdZ', '#b5b1a2', { rough: 0.5 }, 'stucco'); T('gdS', '#7f5546', { bay: 4.6, fh: 4.2, w: 3.6, h: 3.2, sill: 0.4, n: 2, mu: '#46604f', bl: 0, lit: 2.6 }, 'brick');
+  T('gdB', '#88583f', { bay: 3, fh: 2.8, w: 1.75, h: 1.6, sill: 0.8, n: 2, py: 1, mu: '#d3cbb9' }, 'brick'); F('gdP', '#88583f', {}, 'brick'); F('gdL', '#c9bfa9'); T('gdM', '#6f9c8a', { bay: 3, fh: 3.5, w: 1.6, h: 1.7, sill: 0.9, n: 2, py: 1, mu: '#d3cbb9', bl: 0.4 }, 'stucco'); F('gdG', '#6f9c8a', { rough: 0.7 }, 'stucco');
+  F('gdZ', '#b5b1a2', { rough: 0.5 }, 'stucco'); T('gdS', '#88583f', { bay: 4.6, fh: 4.2, w: 3.6, h: 3.2, sill: 0.4, n: 2, mu: '#46604f', bl: 0, lit: 2.6 }, 'brick');
   [['gcN', [[-10.5, -19.7], [3.3, 24.6]], [360, 5117], [397, 5080]], ['gcS', [[-13.4, -15.6], [0.6, 28.9]], [385, 5190], [420, 5150]]].forEach(function (q) {
     var id = q[0], c = D[id].c, P = L.wound(D[id].l[0][2]), G = [face(P, q[2][0], q[2][1]), face(P, q[3][0], q[3][1])], R = 5, H = 30.7;
     L.town(id, { near: 130, shell: function (k) {

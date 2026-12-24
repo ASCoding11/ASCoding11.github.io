@@ -33,3 +33,258 @@
 301	35 WEST 37 STREET	dark brown brick, wide windows
 305	1 WEST 34 STREET	grey stone, single windows
 308	358 5 AVENUE	grey stone; the photograph shows the bank that stood there before
+1531	415 GREENWICH STREET	fixed: pale brick, green copper cornice
+1550	405 BROADWAY	no use: a skyline; ours unchecked
+1557	72 WALKER STREET	no use: only a door
+1561	78 WALKER STREET	no use: an engraving of 1893 of an earlier house
+1587	408 GREENWICH STREET	fixed: built by hand
+1588	53 BEACH STREET	about right; its arches at the street are missing
+1589	375 GREENWICH STREET	fixed: rust brick, arches
+1590	135 HUDSON STREET	fixed: brown brick warehouse with fire stairs
+1591	355 GREENWICH STREET	still wrong: pale brick with round-headed windows on top in the photograph
+1592	6 HARRISON STREET	fixed: built by hand (street floor a guess)
+1593	153 FRANKLIN STREET	ok
+1594	20 NORTH MOORE STREET	no use: notes on a fence
+1597	2 WHITE STREET	fixed: built by hand
+1599	39 WORTH STREET	fixed: iron front, fire stairs
+1601	56 LEONARD STREET	ok
+1603	2 AVENUE OF THE AMERICAS	no use: another house of that number, in Midtown
+1604	295 CHURCH STREET	ok
+1605	79 WORTH STREET	ok (a print of the 1890s)
+1606	85 LEONARD STREET	fixed: iron, arches over two storeys
+1607	52 WHITE STREET	no use: a door
+1608	55 WHITE STREET	fixed: white iron over two storeys, bare brick side
+1609	359 BROADWAY	fixed: dark brown stone
+1610	350 BROADWAY	no use: a house that is gone
+1611	92 LAFAYETTE STREET	still: shape right only since its brick was changed, not looked at again
+1612	80 CENTRE STREET	ok
+1613	210 CANAL STREET	no use: a street
+1631	29 HARRISON STREET	ok
+1632	339 GREENWICH STREET	fixed: honey brick, arches
+1635	166 DUANE STREET	fixed: dark purple-brown brick
+1636	36 HUDSON STREET	fixed: tan brick, tall arches
+1637	56 HUDSON STREET	no use: a lobby
+1638	145 CHAMBERS STREET	photograph is of 121 Reade's Chambers side: fixed there
+1639	159 DUANE STREET	fixed: orange-red brick
+1640	16 HUDSON STREET	no use: 375 Hudson, another house
+1641	125 CHAMBERS STREET	fixed: painted red, arches
+1642	115 CHAMBERS STREET	fixed: built by hand
+1643	33 THOMAS STREET	fixed: greyer
+1644	22 THOMAS STREET	no use: an old print
+1645	105 DUANE STREET	no use: a print of a house that is gone
+1646	8 THOMAS STREET	fixed: built by hand
+1647	277 BROADWAY	ok
+1648	291 BROADWAY	ok
+1649	287 BROADWAY	fixed: built by hand
+1650	299 BROADWAY	fixed: grey-tan stone (photograph of the 1920s)
+1651	305 BROADWAY	fixed: greyer stone; its arches should start a storey higher
+1654	319 BROADWAY	fixed: white iron, round windows
+1655	325 BROADWAY	fixed: arches, red-brown cornice
+1656	280 BROADWAY	ok
+1662	325 NORTH END AVENUE	fixed: orange-red brick on limestone
+1663	455 NORTH END AVENUE	ok
+1664	300 NORTH END AVENUE	fixed: red brick, glass cage on top
+1665	450 NORTH END AVENUE	fixed: dark red-brown brick
+1666	200 NORTH END AVENUE	ok
+1667	102 NORTH END AVENUE	no use: another subject
+1668	200 WEST STREET	ok
+1669	200 CHAMBERS STREET	fixed: dark glass between pale fins
+1670	111 MURRAY STREET	ok
+1671	101 BARCLAY STREET	no use: another house
+1672	295 GREENWICH STREET	fixed: more orange
+1674	148 CHAMBERS STREET	no use: a shop window
+1675	53 PARK PLACE	no use: a view from the air, 1930s
+1676	122 CHAMBERS STREET	fixed after its neighbour's photograph
+1677	43 PARK PLACE	fixed: blue glass
+1678	118 CHAMBERS STREET	fixed: 120 white iron with arches, 118 grey
+1679	110 CHAMBERS STREET	fixed: grey paint
+1680	108 CHAMBERS STREET	fixed: built by hand
+1682	33 WARREN STREET	fixed: pale corner, red side
+1683	99 CHURCH STREET	ok
+1684	25 PARK PLACE	fixed: a white pair with arches
+1685	17 MURRAY STREET	no use: photograph of 50 Murray
+1686	11 PARK PLACE	no use: another house
+1687	9 MURRAY STREET	no use: another house
+1688	12 WARREN STREET	no use: a print
+1689	6 MURRAY STREET	no use: other houses
+1690	233 BROADWAY	ok
+1691	270 BROADWAY	no use: a house that is gone
+1692	258 BROADWAY	photograph is of 256 Broadway
+1693	250 BROADWAY	photograph is of 233 Broadway
+1694	253 BROADWAY	no use: a house that is gone
+1695	39 PARK ROW	fixed: greyer stone
+1696	138 NASSAU STREET	fixed: orange-red brick, pale top floors
+1697	150 NASSAU STREET	no use: a stereo card
+1707	140 WEST STREET	ok
+1708	90 CHURCH STREET	ok, but the photograph has a row of tall piers and an eagle at the corner
+1711	195 BROADWAY	ok
+1712	181 BROADWAY	no use: a print
+1713	225 BROADWAY	ok; its upper part should step back
+1714	170 BROADWAY	no use: a view from the air
+1716	222 BROADWAY	ok
+1717	9 MAIDEN LANE	no use: a shop
+1718	15 JOHN STREET	fixed: the photograph is the Corbin Building, built by hand next door
+1721	15 PARK ROW	ok
+1722	25 PARK ROW	fixed: steps back towards the top, how far is a guess
+1723	141 FULTON STREET	no use: 143 Fulton, gone since a hotel was built there in 2016
+1724	63 NASSAU STREET	fixed: tan iron, tall arches
+1725	85 NASSAU STREET	photograph is of 130 Fulton: its colour fixed, the round corner is missing
+1726	72 NASSAU STREET	no use: a shop
+1728	90 NASSAU STREET	fixed: honey-yellow brick
+1586	388 GREENWICH STREET	fixed: blue glass
+1729	122 FULTON STREET	no use: the photograph does not show this house
+1730	44 JOHN STREET	looked at: like it
+1731	120 NASSAU STREET	no use: the photograph does not show this house
+1732	125 FULTON STREET	looked at: like it (the corner house on Nassau Street)
+1733	114 FULTON STREET	no use: the house came down for a hotel of 2016
+1734	119 FULTON STREET	no use: an old print of an interior
+1735	19 BEEKMAN STREET	no use: the photograph does not show this house
+1736	123 WILLIAM STREET	no use: the photograph does not show this house
+1737	102 FULTON STREET	fixed: a pale front with broad windows
+1738	135 WILLIAM STREET	no use: the photograph does not show this house
+1739	100 WILLIAM STREET	fixed: dark grey-brown slate, was green
+1740	136 WILLIAM STREET	no use: the photograph does not show this house
+1741	110 WILLIAM STREET	no use: the photograph does not show this house
+1742	130 WILLIAM STREET	no use: an earlier house on this lot
+1743	99 JOHN STREET	fixed: greyer
+1744	64 FULTON STREET	colour fixed; its two lower floors of dark green iron are missing
+1745	25 CLIFF STREET	no use: the photograph does not show this house
+1746	111 JOHN STREET	no use: the photograph does not show this house
+1755	200 LIBERTY STREET	no use: the photograph does not show this house
+1756	225 RECTOR PLACE	fixed: redder brick, a green glass strip up the middle
+1757	90 WEST STREET	looked at: like it
+1758	40 RECTOR STREET	no use: the photograph does not show this house
+1759	109 WASHINGTON STREET	no use: the photograph does not show this house
+1760	94 GREENWICH STREET	fixed: dark red brick, few windows; the low gable is missing
+1761	133 GREENWICH STREET	looked at: like it
+1762	114 LIBERTY STREET	no use: the photograph does not show this house
+1763	111 BROADWAY	looked at: like it
+1764	115 BROADWAY	no use: the photograph does not show this house
+1765	71 BROADWAY	looked at: like it
+1766	2 WALL STREET	looked at: like it
+1767	100 BROADWAY	no use: a door only
+1768	150 BROADWAY	no use: other houses
+1769	120 BROADWAY	looked at: like it
+1770	67 LIBERTY STREET	the photograph is of the Chamber of Commerce next door: like it
+1771	14 WALL STREET	looked at: like it
+1772	140 BROADWAY	looked at: like it
+1773	160 BROADWAY	no use: the photograph does not show this house
+1774	18 PINE STREET	looked at: like it
+1775	30 WALL STREET	no use: the photograph does not show this house
+1776	40 WALL STREET	looked at: like it
+1777	28 LIBERTY STREET	looked at: like it
+1778	44 WALL STREET	the photograph shows William Street, not this house
+1779	48 WALL STREET	looked at: like it, as far as it can be seen
+1780	52 WILLIAM STREET	looked at: like it
+1781	62 WILLIAM STREET	fixed: brown-grey, no bare strip at the corner
+1782	50 PINE STREET	no use: the street floor only
+1783	84 WILLIAM STREET	fixed: cream stone; cut-stone foot and round roof turret are missing
+1784	10 LIBERTY STREET	fixed: pinker brick
+1785	56 PINE STREET	looked at: like it
+1786	60 WALL STREET	fixed: fields of blue glass between stone corners
+1787	80 MAIDEN LANE	still wrong: the columned white front below is missing
+1788	90 MAIDEN LANE	fixed: white iron front with arches and a white mansard, built by hand
+1789	66 PINE STREET	looked at: like it
+1790	2 GOLD STREET	looked at: right in kind, too low in the picture to judge
+1791	72 WALL STREET	no use: an old house
+1792	100 MAIDEN LANE	the photograph is of 90 Maiden Lane: fixed
+1793	116 JOHN STREET	fixed: thin piers over a sandstone foot, was a cream grid
+1804	380 RECTOR PLACE	no use: too far away
+1805	200 RECTOR PLACE	looked at: like it
+1806	99 BATTERY PLACE	fixed: browner brick
+1807	33 RECTOR STREET	no use: too far away
+1808	90 WASHINGTON STREET	no use: too far away
+1809	50 WEST STREET	no use: too far away
+1810	21 WEST STREET	fixed: greyer, purple-brown between the windows
+1811	20 WEST STREET	a little too orange still
+1812	81 GREENWICH STREET	no use: a building site
+1813	42 TRINITY PLACE	no use: a building site
+1814	25 BROADWAY	looked at: like it
+1815	29 BROADWAY	no use: too far away
+1816	45 BROADWAY	fixed: brown brick and unbroken dark window bands
+1817	65 BROADWAY	fixed: pinkish-brown stone, was white
+1818	1 WALL STREET	no use: the photograph is of 1 Wall Street Court
+1819	52 BROADWAY	no use: old, a detail or another house
+1820	50 BROADWAY	no use: too far away
+1821	42 BROADWAY	no use: old, a detail or another house
+1822	26 BROADWAY	looked at: like it
+1823	11 WALL STREET	no use: old, a detail or another house
+1824	20 BROAD STREET	no use: old, a detail or another house
+1825	30 BROAD STREET	fixed: grey-tan piers, red-brown between
+1826	40 BROAD STREET	no use: old, a detail or another house
+1827	50 BROAD STREET	looked at: like it
+1828	2 BROADWAY	looked at: right in kind; the glass in the photograph is greyer, ours green
+1829	60 BROAD STREET	fixed: broad pale metal uprights
+1830	26 BEAVER STREET	fixed: dark grey stone; its side walls stay brick
+1831	15 BROAD STREET	no use: old, a detail or another house
+1832	41 BROAD STREET	colour fixed
+1833	80 BROAD STREET	fixed: grey-brown brick
+1834	55 BROAD STREET	fixed: a fine cream grid
+1835	37 WALL STREET	no use: old, a detail or another house
+1836	75 BROAD STREET	fixed: grey-brown brick
+1837	44 BEAVER STREET	no use: old, a detail or another house
+1838	85 BROAD STREET	fixed: grey-brown stone
+1839	55 WALL STREET	looked at: like it
+1840	13 SOUTH WILLIAM STREET	looked at: like it
+1841	20 EXCHANGE PLACE	looked at: like it
+1842	1 WILLIAM STREET	fixed: grey-brown stone
+1843	3 HANOVER SQUARE	no use: the street floor only
+1844	1 HANOVER SQUARE	fixed: built again after the photograph
+1845	63 WALL STREET	fixed: tan brick, red-brown between the windows
+1846	7 HANOVER SQUARE	the photograph is of 1 William Street
+1847	67 WALL STREET	fixed: dark red-brown brick
+1848	10 HANOVER SQUARE	looked at: like it
+1849	75 WALL STREET	looked at: like it
+1850	77 WATER STREET	fixed: pale metal bands, was black
+1853	1 BROADWAY	looked at: like it
+1854	24 STATE STREET	no use: old, a detail or another house
+1855	17 STATE STREET	looked at: like it
+1856	7 STATE STREET	fixed: built again, with the church and its belfry
+1857	1 WHITEHALL STREET	no use: old, a detail or another house
+1858	8 STONE STREET	no use: old, a detail or another house
+1859	90 BROAD STREET	no use: old, a detail or another house
+1860	6 WATER STREET	no use: an earlier house; the hotel was seen on the photograph of 102 Broad Street
+1861	102 BROAD STREET	fixed: windows in rows of four, was blank
+1862	1 WATER STREET	the photograph is of 55 Water Street
+1863	10 SOUTH STREET	no use: old, a detail or another house
+1585	79 LAIGHT STREET	looked at: like it
+1595	14 LEONARD STREET	no use: another house
+1596	19 LEONARD STREET	no use: far away
+1598	23 AVENUE OF THE AMERICAS	no use: another house
+1600	11 AVENUE OF THE AMERICAS	no use: another house, the photograph is of a tower far uptown
+1602	1 AVENUE OF THE AMERICAS	no use: another house
+1633	311 GREENWICH STREET	looked at: like it, as far as it can be seen
+1634	157 CHAMBERS STREET	looked at: like it
+1652	311 BROADWAY	looked at: like it
+1653	315 BROADWAY	no use: another house
+1673	86 WARREN STREET	looked at: like it
+1681	111 CHURCH STREET	no use: too little to be seen
+1698	8 SPRUCE STREET	looked at: like it, from afar
+1705	250 VESEY STREET	looked at: like it, from afar
+1706	200 VESEY STREET	no use: another house
+1709	22 BARCLAY STREET	no use: far away
+1710	22 CORTLANDT STREET	no use: far away
+1715	176 BROADWAY	no use: an earlier house
+1719	14 MAIDEN LANE	no use: an earlier house
+1720	17 JOHN STREET	no use: an earlier house
+1727	5 BEEKMAN STREET	no use: far away; the red house with two pointed turrets stands
+1747	248 PEARL STREET	no use: an old street
+1748	40 FULTON STREET	no use: far away
+1749	11 WATER STREET	no use: a door
+1750	4 WATER STREET	no use: a door
+1751	5 FRONT STREET	no use: another house
+1752	55 WATER STREET	the photograph is of 55 Water Street
+1753	133 WATER STREET	no use: an earlier house
+1754	175 PARK AVENUE	no use: a tower in Midtown
+1794	100 WALL STREET	no use: other houses
+1795	88 PINE STREET	no use: a bench
+1796	156 FRONT STREET	fixed: dark red-brown brick, was sand
+1797	175 WATER STREET	fixed: a round corner of blue mirrors
+1798	120 WALL STREET	fixed: pale grey, was pinkish
+1799	199 WATER STREET	looked at: like it
+1800	180 MAIDEN LANE	no use: black and white
+1801	151 MAIDEN LANE	no use: other houses
+1802	161 FRONT STREET	looked at: its blank wall is in our picture, its windows in the photograph
+1803	161 MAIDEN LANE	looked at: like it
+1851	99 WALL STREET	no use: far away
+1852	111 WALL STREET	no use: an earlier house

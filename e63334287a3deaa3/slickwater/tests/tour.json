@@ -1039,5 +1039,16 @@
 {"area": "chelsea", "name": "5 and 7 on East 16th and 15th", "at": [650, 2, 2292, 0, 10]},
 {"area": "chelsea", "name": "The raspberry house, East 21st", "at": [733, 2, 1921, 0, 18]},
 {"area": "chelsea", "name": "129 Fifth, the black and white arches", "at": [576, 2, 2000, 115, 22]},
+{"area": "downtown", "name": "The church and the porch at 7 State Street", "at": [893, 1.7, 6553, 15, 12]},
+{"area": "downtown", "name": "India House on Hanover Square", "at": [1050, 1.7, 6172, 100, 12]},
+{"area": "downtown", "name": "60 Wall Street's blue glass, from the air", "at": [990, 120, 6060, 50, 3]},
+{"area": "downtown", "name": "The round glass corner of 175 Water Street", "at": [1385, 1.7, 5760, 232, 38]},
+{"area": "downtown", "name": "The orange brick school on Battery Place", "at": [385, 1.7, 6362, 35, 20]},
+{"area": "downtown", "name": "The old exchange, 6 Harrison Street", "at": [395, 1.7, 4771, 285, 16]},
+{"area": "downtown", "name": "The terracotta arches of 408 Greenwich Street", "at": [172, 1.7, 4542, 300, 24]},
+{"area": "downtown", "name": "2 White Street, with its gambrel roof", "at": [554, 1.7, 4582, 45, 8]},
+{"area": "downtown", "name": "The Corbin Building, John Street at Broadway", "at": [786, 1.7, 5614, 62, 28]},
+{"area": "downtown", "name": "8 Thomas Street's red gable", "at": [795, 1.7, 4878, 215, 22]},
+{"area": "downtown", "name": "287 Broadway's mansard", "at": [830, 1.7, 5030, 250, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

@@ -136,7 +136,7 @@ def shots(folder, L):   # our pictures of these houses -> {number: file}, {numbe
     views, who = [], []; Hs = houses()
     for i in L:
         h = Hs[i]; v = camera(h[0], h[1], h[2], h[3])
-        if v: views.append('%d:%s' % (i, ','.join(map(str, v)))); who.append((i, '%s,%s' % (h[0], h[1])))
+        if v: views.append('%d:%s' % (i, ','.join(map(str, v)))); who.append((i, '%s,%s' % tuple(tile.bld(h[0], h[1])[0][1])))
     if not views: return {}, {}
     env = dict(os.environ, W=str(W), H=str(H), WHO=';'.join(w for i, w in who)); env.setdefault('PORT', '8971')
     if 'NODE_PATH' not in env: env['NODE_PATH'] = subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip()

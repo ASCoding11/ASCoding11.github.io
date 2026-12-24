@@ -9,8 +9,9 @@
   var L = RP.Landmarks, S = L.style, V = RP.Villages, P0 = { plain: true };
   // ------------------------------------------------------------------ walls: W square-headed windows, A round-headed ones, P the bare stone or brick
   var C = { marble: ['stone', '#cbc7bb'], white: ['stucco', '#cdcac1'], sand: ['stone', '#a5957b'], brown: ['stone', '#6b574a'], lime: ['stone', '#b8ae99'], grey: ['stucco', '#94948f'], red: ['brick', '#7d5447'], deep: ['brick', '#65463c'], rust: ['brick', '#8c6450'], umber: ['brick', '#746556'], buff: ['brickbuff', '#a8977d'], pale: ['brickbuff', '#bdb5a6'], ash: ['brickbuff', '#8b8780'] };
+  (V.NEWWALL || []).forEach(function (q) { C[q[0]] = q[1]; });   // (walls after photographs: downtownseen.js)
   Object.keys(C).forEach(function (c) {
-    var b = /brick/.test(C[c][0]), n = 'q' + c; V.look(n + 'W', { kind: 1, bay: b ? 2.55 : 2, fh: 3.8, w: b ? 1.5 : 1.12, h: 2.35, sill: 0.62, dep: 0.26, px: b ? 2 : 1, py: 2, fr: 0.06, tex: C[c][0], wall: C[c][1], mu: b ? '#2c3632' : '#34322e', bl: 0.45, lit: 0.9, e: 0.45, rough: 0.88, jh: b ? 0 : 0.6 });
+    var b = /brick/.test(C[c][0]), n = 'q' + c; V.look(n + 'W', { kind: 1, bay: b ? 2.55 : 2, fh: 3.8, w: b ? 1.5 : 1.12, h: 2.35, sill: 0.62, dep: 0.26, px: b ? 2 : 1, py: 2, fr: 0.06, tex: C[c][0], wall: C[c][1], mu: C[c][2] || (b ? '#2c3632' : '#34322e'), bl: 0.45, lit: 0.9, e: 0.45, rough: 0.88, jh: b ? 0 : 0.6 });
     V.look(n + 'A', { kind: 5, h: 2.6 }, n + 'W'); V.look(n + 'T', { kind: 1, bay: 4.3, w: 3.3, h: 2.9, sill: 0.45, n: 3, mw: 0.24, dep: 0.45, px: 1, span: 1, sp: b ? '#5d4a40' : '#8a8475' }, n + 'W'); V.look(n + 'R', { kind: 5, bay: 4.3, w: 3.3, h: 3.4, sill: 0.02, dep: 0.45, px: 3, py: 3 }, n + 'W'); V.look(n + 'D', { kind: 5, bay: 2.15, w: 1.35, h: 2.6, sill: 0.6, dep: 0.35 }, n + 'W'); S(n + 'P', { kind: 0 }, n + 'W');
   });
   // the counting houses' shop fronts: posts and lintels of granite; and doors, docks and awnings
@@ -36,12 +37,12 @@
   function street(o) { var b = o.t === 'loft' || o.t === 'ware' || o.t === 'grand', len = Math.hypot(o.b[0] - o.a[0], o.b[1] - o.a[1]), hc = b ? 1.05 : 1.35; return { g: Math.min(4.7, (o.H - hc) / o.st + 0.8), n: Math.max(1, Math.round((len - 0.8) / (b ? 3.1 : 2.4))), c: pick(['black', 'dark', 'cream', 'grey', 'olive', 'white', 'red', 'dark'], o.h) }; }
   function loft(k, o, near) {
     if (o.t === 'grand') return grand(k, o, near);
-    var len = V.front(k, o.a, o.b), H = o.H, b = o.t === 'loft' || o.t === 'ware', c = 'q' + o.c, P = c + 'P', hc = b ? 1.05 : 1.35, g = Math.min(4.7, (H - hc) / o.st + 0.8), top = H - hc, f = (top - g) / (o.st - 1), n = o.n, e = 0.45, bw = (len - 2 * e) / n, ip = pick(['black', 'dark', 'cream', 'grey', 'olive', 'white', 'red', 'dark'], o.h), I = 'i' + ip, crown = b ? P : 'i' + pick(['cream', 'white', 'grey', 'dark', 'sand'], o.h >> 3) + 'P', i, j, x;
+    var len = V.front(k, o.a, o.b), H = o.H, b = o.t === 'loft' || o.t === 'ware', c = 'q' + o.c, P = c + 'P', hc = b ? 1.05 : 1.35, g = Math.min(4.7, (H - hc) / o.st + 0.8), top = H - hc, f = (top - g) / (o.st - 1), n = o.n, e = 0.45, bw = (len - 2 * e) / n, ip = pick(['black', 'dark', 'cream', 'grey', 'olive', 'white', 'red', 'dark'], o.h), I = 'i' + ip, crown = o.cor || (b ? P : 'i' + pick(['cream', 'white', 'grey', 'dark', 'sand'], o.h >> 3) + 'P'), i, j, x;
     var ng = Math.max(1, Math.round((len - 0.8) / (b ? 3.1 : 2.4))), gw = (len - 0.8) / ng, st = function (j) { return o.arch && (j === o.st - 1 || j === 1) ? 'A' : 'W'; };
     if (!near) {
       if (o.t === 'ware' || o.side && b && !o.sf) k.wall(len, 0, 0, 0, 0, g, c + (o.arch ? 'A' : 'W'), { n: ng, fl: 1, e: 0.4 }); else k.wall(len, 0, 0, 0, 0, g, I + 'G', { n: ng, fl: 1, e: 0.4, t: 0.6 });
       for (j = 1; j < o.st; j = i) { for (i = j + 1; i < o.st && st(i) === st(j); i++); k.wall(len, 0, 0, 0, g + (j - 1) * f, g + (i - 1) * f, c + st(j), { n: n, e: e, fl: i - j }); }
-      k.wall(len, 0, 0, 0, top, H, crown); V.run(k, 0, len, top, b ? [[0, 0], [0.12, 0.1], [0.12, hc * 0.5], [0.34, hc * 0.72], [0.34, hc], [0, hc]] : [[0.05, 0], [0.06, hc * 0.5], [0.62, hc * 0.68], [0.72, hc], [0, hc]], crown); V.run(k, 0, len, g - 0.32, [[0, 0], [0.22, 0.12], [0.22, 0.32], [0, 0.32]], o.t === 'ware' ? P : I + 'P');
+      k.wall(len, 0, 0, 0, top, H, crown); V.run(k, 0, len, top, o.cor ? V.crown(hc + 0.5, 1.5) : b ? [[0, 0], [0.12, 0.1], [0.12, hc * 0.5], [0.34, hc * 0.72], [0.34, hc], [0, hc]] : [[0.05, 0], [0.06, hc * 0.5], [0.62, hc * 0.68], [0.72, hc], [0, hc]], crown); V.run(k, 0, len, g - 0.32, [[0, 0], [0.22, 0.12], [0.22, 0.32], [0, 0.32]], o.t === 'ware' ? P : I + 'P');
       if (o.t === 'ware' && !o.side) { V.solid(k, 0.5, len - 0.5, 0, 1.15, 0, 0.95); shed(false); }
       return len;
     }
@@ -112,7 +113,7 @@
       if (r[8] < 2) continue; if (kind === 'h') F.push({ a: e[0], b: e[1], H: r[4], c: r[7], t: r[6], n: n, st: r[8], bh: 0, door: 0, seed: h + i, side: !main && l < 9, dorm: main && r[9] & 1 && !r.ridge ? 1 + (l > 8) : 0, depth: Math.min(11, Math.sqrt(Math.abs(L.area(r[3])))), tr: pick(['white', 'cream', 'black', 'green'], h >> 2), stone: 'tstone', esc: false, six: true,
         shop: { c: r[9] & 4 ? 'gran' : pick(['black', 'green', 'red', 'navy', 'wood'], h), name: main ? pick(r[2] > 5300 ? PORT : NAMES, (h >> 1) + i) : null, ink: r[9] & 4 ? 'vBlack' : null, aw: main && h % 3 === 0 ? pick(['Red', 'Green', 'Navy', 'Black'], h >> 5) : null } });
       else if (kind === 'i') F.push({ a: e[0], b: e[1], H: r[4], st: r[8], g: 4.8, n: n, t: r[6], c: r[7], d: h, k: n > 5 ? 3 : 0, esc: main && h % 3 === 0, iron: true });
-      else F.push({ a: e[0], b: e[1], H: r[4], st: r[8], n: n, t: r[6], c: r[7], arch: r[9] & 2, esc: main && r[9] & 8, side: !main, h: h, sf: shops(r), v: r[2] < 4480 });
+      else F.push({ a: e[0], b: e[1], H: r[4], st: r[8], n: n, t: r[6], c: r[7], arch: r[9] & 2, esc: main && r[9] & 8, side: !main, h: h, sf: shops(r), v: r[2] < 4480, cor: r.cor });
     } return F;
   }
   // the lower wings of a house (r[13]: [height, outline, storeys, [side, windows ...]]) as lines of their own, in the same dress

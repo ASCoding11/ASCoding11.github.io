@@ -62,7 +62,7 @@
     ftpark43: { c: [586.6, 5285.0], l: [[0,196.0,[-106,33,-33,36,-34,89,153,95,158,-101,-102,-109]]] },
     ftfulton114: { c: [977.5, 5562.8], l: [[0,221.6,[-168,119,143,152,179,-108,-130,-134]]] },
     ftwilliam15: { c: [998.0, 6119.0], l: [[0,8.4,[-297,-75,-142,85,-237,155,-151,259,-74,216,-39,267,140,129,105,86,166,32,232,41,141,-371]],[8.4,16.8,[-177,113,-39,267,140,129,105,86,166,32,167,32,232,41,141,-371,-79,-236,23,-109]],[16.8,149.9,[-177,113,-98,219,178,33,84,-276,23,-298,-79,-236,23,-109]],[149.9,154.3,[-154,70,-57,196,176,26,84,-276,23,-298,-15,-239,-13,-227,23,-110,23,-109]],[154.3,156.8,[-66,-29,-16,59,62,-1,29,-109]],[156.8,161.6,[-66,-29,-16,59,62,-1,29,-109]]] },
-    ftparkrow25: { c: [901.5, 5428.3], l: [[0,24,[-326,-57,-10,229,167,-213,-27,-388]],[24,203.9,[-278,-110,16,164,167,-213,-27,-388]]] },
+    ftparkrow25: { c: [901.5, 5428.3], l: [[0,24,[-326,-57,-10,229,167,-213,-27,-388]],[24,122,[-278,-110,16,164,167,-213,-27,-388]],[122,158,[-253,-113,11,134,147,-205,-27,-363]],[158,186,[-224,-116,6,98,124,-196,-28,-333]],[186,203.9,[-179,-121,-3,44,88,-182,-28,-288]]] },
     ftriver2: { c: [15.4, 5360.8], l: [[0,41.4,[-375,-454,-228,-60,-181,250,288,267,313,-429,174,-434,183,64,-89,54,-250,-447]],[41.4,45.8,[-375,-454,-228,-60,-181,250,288,267,295,62,-90,54,-250,-447]],[41.4,45.8,[200,-169,204,-73,276,-65,266,-177]],[45.8,50.0,[-375,-454,-216,23,-169,46,-181,250,288,267,295,62,-90,54,-250,-447]],[50.0,54.3,[-169,45,-181,250,288,267,295,62]],[50.0,54.3,[-239,-239,-226,-133,-172,-133,-174,-243]],[54.3,106.8,[-169,45,-181,250,288,267,295,62]]] },
     ftjohn99: { c: [1165.6, 5656.9], l: [[0,16.0,[-335,166,81,281,341,-66,-13,-206,-3,-284,-218,-354]],[16.0,20.5,[-335,166,81,281,341,-66,34,-187,5,-117,-45,-145,-54,-14,-284,-61]],[16.0,20.5,[-183,-275,-30,-216,-16,-283,-175,-316]],[16.0,20.5,[-189,-249,-201,-72,-149,-241]],[20.5,38.1,[-335,166,81,281,341,-66,272,-93,34,-187,-54,-14,-284,-61]],[38.1,46.3,[-324,178,94,274,341,-66,34,-187,-54,-14,-275,-59]],[46.3,72.9,[-262,147,107,213,272,-93,34,-187,-54,-14,-221,-48]],[72.9,77.2,[-225,121,107,213,272,-93,34,-187,-54,-14,-191,-42]],[77.2,91.4,[-225,121,61,181,251,-101,34,-187,-54,-14,-191,-42]],[91.4,95.0,[-147,79,19,146,131,25,131,-59,-21,-90,-54,-14,-125,-28]],[95.0,99.1,[-147,79,57,121,141,-27,-21,-90,-54,-14,-125,-28]],[99.1,103.4,[-71,72,40,95,106,-35,-21,-90]]] },
     ftgreenwich125: { c: [617.5, 5853.0], l: [[0,40.0,[-191,-120,-152,116,175,120,170,-117]],[40.0,274.0,[-117,-96,-136,-92,-146,-80,-147,-61,-127,58,-120,77,-106,89,-85,93,104,96,124,92,136,80,139,60,137,-58,132,-78,120,-90,100,-94]]] },
@@ -228,7 +228,6 @@
     ftlotn7: { c: [124.8, 4501.6], l: [[0,4.7,[-145,-145,-35,224,223,123,83,-234]],[4.7,22.5,[-145,-145,-84,12,-4,-19,38,85,-73,126,-35,224,223,123,83,-234]],[22.5,26.2,[-123,-87,-84,12,-3,-19,38,85,-73,126,-35,224,168,145,51,-155]],[26.2,29.0,[-4,-20,50,116,82,104,29,-33]],[26.2,29.0,[-55,173,-35,224,75,181,33,123]],[29.0,31.1,[-34,149,-8,214,75,181,33,123]],[31.1,32.6,[-28,163,-8,214,75,181,55,130]]] },
     ftgreenwich56n2: { c: [650.1, 6334.0], l: [[0,14.3,[-170,-72,-125,141,169,67,127,-134]],[14.3,20.4,[-170,-72,-125,141,169,67,127,-134],[96,78,-51,112,-74,9,73,-24]],[20.4,25.1,[-170,-72,-125,141,169,67,127,-134],[60,-80,96,79,-51,112,-86,-48]],[25.1,27.1,[-170,-72,-161,-31,60,-80,74,-24,114,-33,102,-89,134,-97,127,-134]],[27.1,31.7,[-170,-72,-161,-31,134,-97,127,-134]]] },
     ftsouthend345n2: { c: [172.2, 5785.0], l: [[0,20.0,[-395,-17,-351,174,202,47,194,7,272,-11,257,-78,411,-125,387,-231]],[20.0,23.0,[-218,26,-202,98,-50,35,-55,11]],[23.0,25.2,[-178,17,-161,89,-50,35,-55,11]]] },
-    ftlotn8: { c: [136.1, 4523.8], l: [[0,35.3,[-90,-15,-49,140,175,50,116,-97]],[35.3,38.8,[-90,-15,-8,123,7,75,114,75,55,-73]]] },
     ftwestbroadw176: { c: [522.3, 4756.7], l: [[0,25.5,[-64,186,93,191,105,-198,-51,-203]],[25.5,29.5,[-62,125,95,130,105,-198,-51,-203]],[29.5,37.2,[-62,125,16,127,22,-53,-56,-56]]] },
     ftnassau51: { c: [879.7, 5712.3], l: [[0,22.4,[-42,92,13,89,55,-152,-3,-181]],[22.4,57.4,[-42,92,13,89,42,-72,-17,-80]],[57.4,63.9,[-39,73,16,74,25,32,-32,24]]] },
     ftjohn110: { c: [1178.2, 5718.9], l: [[0,24,[-183,156,169,244,221,41,153,21,196,-128,-105,-209]],[24,92,[-165,140,150,222,192,27,-123,-56]]] },
@@ -316,14 +315,14 @@
   var T = {
     liberty1: [r('#26292b', 2.9, 4.05, 2, { dep: 0.5, mu: '#1b1d1f' }), p('#26292b'), lob('#26292b', 8.6), 9],                      // black steel, the beams broader than the windows: known from its record; the photos show it only in shade
     oldslip32: [r('#a0978b', 2.9, 3.95, 1.95), p('#a0978b', 'stone'), lob('#8d8277'), 10],                                       // air
-    maiden180: [c('#5d7a72', '#a5c9bd', { mu: '#73938a' }), p('#474e50'), lob('#3b5f56', 4), 11],   // skyline photos: bottle-green glass, a dark box on the roof
+    maiden180: [c('#4c6a6f', '#9cc3c9', { mu: '#66868b' }), p('#474e50'), lob('#3b5f56', 4), 11],   // skyline photos: bottle-green glass, a dark box on the roof
     barclay101: [g(K, 1.55, 1.2, 4.15, 1.9, { tex: 'stucco' }), p(K), lob(K, 6.2), 9],                                           // air
     broad125: [v('#b3a898', '#5b554d', 1.6, 1), p('#b3a898', 'stone'), lob('#b3a898'), 8],                                       // guess
     broad115: [g('#75523f', 3, 0.95, 3.9, 2.6, { tex: 'brickbuff', px: 2 }), p('#75523f', 'brickbuff'), lob('#5f4435'), 6],      // guess: brown brick, slits of windows
     water199: [g('#7d756a', 2.9, 1.7, 3.9, 1.7), p('#7d756a', 'stone'), lob('#6c655b'), 11],   // skyline photos: grey-brown granite
     rector200: [g('#8c8276', 3, 1.7, 2.95, 1.7, { tex: 'brickbuff', gl: '#b9c4c4' }), p('#6b3a33', 'brick'), lob('#8c8276'), 7, { strips: [[31, 108, '*', 0.33, 0.62, RD, 0.3], [31, 107, '*', 0, 0.07, BK, 0.5], [31, 107, '*', 0.93, 1, BK, 0.5]], zones: [[108.6, 0], [1e3, RD]], holes: [[127.2, 1.7]] }],   // harbour photos: taupe and dark red brick in upright strips, black glass at the corners, a red stepped crown with a round hole on each side
     william110: [g('#cbc5b6', 3.2, 1.75, 3.7, 1.7), p('#cbc5b6'), lob('#8f8a7f'), 7],   // skyline photo: cream white, single dark windows
-    broad85: [g('#b39a83', 2.65, 1.5, 3.95, 2, { dep: 0.5 }), p('#b39a83', 'stone'), lob('#a88f78', 5.3), 8],                     // air
+    broad85: [g('#75675c', 2.65, 1.3, 3.95, 2.5, { dep: 0.5 }), p('#75675c', 'stone'), lob('#74605a', 5.3), 8],   // photo: grey-brown stone, narrow upright windows
     cortlandt22: [v('#b0a797', '#59544c', 1.55, 1), p('#b0a797', 'stone'), lob('#8c8375'), 7],                                   // guess
     bway222: [v('#a9aaa8', '#75787a', 1.75, 1.05, { h: 2.15, sill: 0.8, gl: '#7f888c' }), p('#b6b6b2'), lob('#4d5254'), 7],   // Observatory photo: light grey, a dark window in each narrow bay
     state24: [g('#aaaeac', 1.9, 1.1, 3.75, 2.1), p('#aaaeac', 'stone'), lob('#8f9492'), 8],                                      // air
@@ -336,25 +335,25 @@
     gateway1: [g('#94826f', 3.7, 2.5, 2.8, 1.6, { tex: 'brickbuff' }), p('#94826f', 'brickbuff'), lob('#7d6d5c'), 4],            // guess, all three
     church55: [c('#1b1f22', '#6b757b', { bl: 0.05, fh: 3.2, h: 2.9 }), p('#1b1f22'), lob('#1b1f22', 3.1), 9],                     // air: nearly black
     bway250: [v('#b9bab3', '#5e6669', 1.6, 1.1), p('#b9bab3'), lob('#7a7f7f'), 7],                                               // guess
-    broad55: [v('#c0bbae', '#5a5a55', 1.6, 1.05), p('#c0bbae'), lob('#8b867b'), 7],                                              // guess
-    water175: [r('#5c453d', 1.6, 3.9, 1.85, { mu: '#4b302a', gl: '#8b979c' }), p('#5c453d', 'stone'), lob('#4d3a33'), 9, { by: function (nx, nz, l, y) { return y > 113 || nx > 0.35 && nz < -0.35 || nx < -0.35 && nz > 0.35 ? 'w175' : null; } }],   // skyline photos: ribbons of red-brown granite, the river corner and the top all dark mirrors
+    broad55: [g('#c3bba9', 1.6, 1.05, 3.8, 2.6, { sill: 0.7, dep: 0.4, gl: '#a3b4c2' }), p('#c3bba9'), lob('#77736a'), 7],   // photo of 2025: a fine cream grid with a window in every square
+    water175: [r('#5c453d', 1.6, 3.9, 1.85, { mu: '#4b302a', gl: '#8b979c' }), p('#5c453d', 'stone'), lob('#4d3a33'), 9, { by: function (nx, nz, l, y) { return y > 113 || nx > 0.35 && nz < -0.35 || nx < -0.35 && nz > 0.35 ? 'w175' : null; }, tubes: [[1343.6, 5792.6, 8.6, 0, 118, 'w175'], [1313, 5822, 8.4, 0, 114, 'w175']] }],   // photos: ribbons of red-brown granite and a round corner of blue mirrors, higher than the rest (that the opposite corner is round too is a guess)
     west85: [r('#55504c', 1.9, 3, 1.75, { mu: '#7f8587' }), p('#77594a', 'brick'), lob('#6d584b'), 8, { strips: [[28.7, 107, '*', 0, 0.13, p('#77594a', 'brick'), 0.4, 20], [28.7, 107, '*', 0.87, 1, p('#77594a', 'brick'), 0.4, 20]] }],   // harbour photos: dark bands of windows between corners of orange brick
     pine88: [g('#deded8', 8.5, 7.8, 4.1, 2.35, { tex: 'stucco', n: 5, dep: 0.5, gl: '#b4c6cc' }), p('#deded8'), lob('#deded8', 8.5), 9],   // air: white, seven bays of ribbon windows a side
     maiden33: [g('#a59788', 2.7, 1.25, 3.85, 2, { tex: 'brickbuff' }), p('#bba68a', 'brickbuff'), lob('#9d8268', 5.4), 9, { teeth: 1 }], // air; the battlements from its record
     pine80: [v('#8f9194', '#2f3033', 1.6, 1.32, { h: 2.5, sill: 0.6, mu: '#55575a', gl: '#8a8d8c', f0: 0.12, dep: 0.25 }), p('#363a3e'), lob('#4a4e50'), 7],     // skyline photos of 2019 and 2024: charcoal, thin grey uprights
     whitehall33: [c('#33474f', '#7f9aa4'), p('#3b4d55'), lob('#6e5b56', 4), 9],                                                  // air: dark blue-green mirrors
-    water77: [r('#303436', 1.6, 3.9, 2.1, { mu: '#1d2022' }), p('#303436'), lob('#303436', 8), 7, { plane: 1 }],                  // air
-    liberty10: [g('#8d6d60', 3.2, 2.1, 2.95, 1.9, { tex: 'brick', mu: '#2c2f31', px: 2 }), p('#b9ad98', 'stone'), lob('#b9ad98'), 7],              // air, and a street photo of 2025: pinkish red brick, pale stone bands, dark windows
+    water77: [r('#a9adb0', 1.6, 3.9, 2.35, { mu: '#3a3e42', gl: '#7d8a92' }), p('#a9adb0'), lob('#303436', 8), 7],   // photo of 2021: dark window bands between pale grey metal
+    liberty10: [g('#94756b', 3.2, 2.1, 2.95, 1.9, { tex: 'brick', mu: '#2c2f31', px: 2 }), p('#b9ad98', 'stone'), lob('#b9ad98'), 7],              // air, and a street photo of 2025: pinkish red brick, pale stone bands, dark windows
     wall100: [v('#d2cfc4', DK, 6.2, 5.2, { n: 4, dep: 0.8 }), p('#d2cfc4'), lob('#d2cfc4', 6.2), 9],                              // air: white piers, black glass
     water180: [c('#454d4f', '#8a979b'), p('#d6d6d0'), lob('#6d7373', 4), 8, { crown: 4 }],                                      // air: dark glass under a white band
     wall110: [v('#c4c0b4', '#515a5e', 3.1, 2.3, { n: 2 }), p('#c4c0b4'), lob('#9b978c'), 7],                                     // guess
     wall95: [v('#bcb7a9', '#6b6a63', 1.9, 1.2), p('#bcb7a9'), lob('#938e82'), 7],                                                // air
     hanover10: [v(K, '#3d4549', 2.6, 1.8, { dep: 0.6, n: 2, fh: 3 }), p(K), lob(K, 5.2), 8],                                     // air: white ribs
     water160: [g('#bcbdb6', 1.8, 1.3, 3.8, 1.9), p('#bcbdb6'), lob('#81837d'), 8],                                              // air
-    william100: [r('#525e58', 1.6, 3.8, 1.8), p('#525e58', 'stone'), lob('#414b46'), 12],                                        // guess: green slate
+    william100: [r('#666059', 1.6, 3.8, 1.8, { mu: '#3d3c39', gl: '#a8b4b8' }), p('#666059', 'stone'), lob('#54504a', 4.6), 12],   // photo: dark grey-brown slate in long bands
     maiden59: [v('#5b574f', '#403e3a', 1.6, 1), p('#5b574f'), lob('#4d4a44'), 8],   // Observatory photos: two dark olive-brown slabs, fine uprights
     maiden125: [r('#7c6b58', 1.6, 3.8, 1.9, { gl: '#a99a84' }), p('#7c6b58'), lob('#5f5345'), 7],                                // air (bronze)
-    broad60: [v('#cdc5b2', '#7d6c58', 2.9, 2, { tex: 'stone' }), p('#cdc5b2', 'stone'), lob('#a89f8d', 4), 7],   // Observatory photo: cream uprights, brown between the windows
+    broad60: [v('#c9c8c2', '#4a4c50', 3.1, 2.5, { n: 3, px: 1, mu: '#7d8084', dep: 0.45 }), p('#c9c8c2', 'stone'), lob('#8e9090', 4), 7],   // photo: broad pale metal uprights, dark bands between
     greenwich270: [v('#cbc6b8', '#3d464b', 2.4, 1.8, { fh: 3.4, h: 2.6, sill: 0.4 }), p('#cbc6b8', 'stone'), lob('#b7b1a2'), 8],  // air: pale fins on dark glass
     stuyvesant: [g('#ab9679', 3.4, 2, 3.9, 2.2, { tex: 'brickbuff', fr: 0.14, mu: '#41698a', n: 2 }), p('#c7beab', 'stone'), g('#ab9679', 3.4, 2, 4.4, 2.8, { tex: 'brickbuff', fr: 0.14, mu: '#41698a', n: 2 }), 4.4],   // an open photo of 2024: orange-tan brick, blue window frames, a doorway of grey granite
     northend1: [g('#a99e95', 3, 2.3, 4.1, 2.2), p('#a99e95', 'stone'), lob('#8f847b'), 9],                                       // guess
@@ -363,20 +362,20 @@
     murray111: [c('#93a5ae', '#c5d3da', { fh: 3.5, h: 3.3 }), p('#a7b4bb'), lob('#a7b4bb', 3.1), 9],
     washington123: [c('#56636c', '#96a5af', { fh: 3.1, h: 2.9 }), p('#5f6b73'), lob('#5f6b73', 3.1), 8],
     trinity68: [c('#7f939d', '#b7c8d0'), p('#8b9ba3'), lob('#8b9ba3', 3.1), 9], trinity42: [c('#8b9aa0', '#c0ced4', { fh: 3.4, h: 3.2 }), p('#97a4a9'), lob('#97a4a9', 3.1), 9],
-    park43: [g('#a9a69e', 3, 2.2, 3.4, 2.8), p('#a9a69e', 'stone'), lob('#a9a69e'), 9],
+    park43: [c('#4f7794', '#a6cbe2', { bay: 1.7, fh: 3.6, h: 3.4, mu: '#86a3b6', f0: 0.35, bl: 0.35 }), p('#a9bcc8'), lob('#8f9ba2', 4.4), 9, { bands: [58, 104, 150].map(function (y) { return [y, y + 0.7, p('#c5cfd4'), 0.08]; }) }],   // photo while it was built: sky-blue mirrors, thin white lines
     fulton114: [r('#9aa1a6', 3.3, 3.2, 2.75, { mu: '#2c333a', gl: '#55677a', f0: 0.14, bl: 0.1 }), p('#66767f'), lob('#66767f', 3.1), 8], william15: [c('#4a5358', '#93a3ab', { fh: 3.1, h: 2.8 }), p('#4a5358'), lob('#4a5358', 3.1), 8],
     parkrow25: [v('#b9bab8', '#4b5257', 2.3, 1.55, { fh: 3.4, h: 2.7, sill: 0.35, gl: '#aebcc4' }), p('#8f9292', 'stone'), lob('#b9bab8'), 9, { strips: [[24, 202, 'e', 0, 1, mk({ kind: 0, tex: 'stucco', wall: '#574c47', jw: 1.6, jh: 3.4, rough: 0.8 }), 0.12]] }],   // an open street photo (pairs.json 20): thin light strips, dark glass
     river2: [g('#b8a78f', 3.1, 2.2, 3, 1.9, { tex: 'brickbuff' }), p('#c5b69f', 'stone'), lob('#c5b69f'), 7],                    // air (colour)
-    john99: [v('#9d978a', '#3d3d3e', 2.95, 1.75, { tex: 'stone', fh: 3.75, h: 2.1, sill: 0.8, px: 2, dep: 0.35, mu: '#3d3d3e' }), p('#9d978a', 'stone'), lob('#8f897c', 3.6), 7],   // photos: limestone piers, dark ribbed metal between the windows
+    john99: [v('#8c8880', '#3d3d3e', 2.95, 1.75, { tex: 'stone', fh: 3.75, h: 2.1, sill: 0.8, px: 2, dep: 0.35, mu: '#3d3d3e' }), p('#8c8880', 'stone'), lob('#8f897c', 3.6), 7],   // photos: limestone piers, dark ribbed metal between the windows
     // the older towers, and the houses of Battery Park City
     greenwich125: [c('#8fa2ac', '#c3d2da', { fh: 3.3, h: 3.1 }), p('#c3c4bf'), lob('#8b9aa2', 3.1), 9, { fins: 1 }],   // rounded corners and two white walls over its roof: the State's air photo of 2024; the glass is a guess
     washington111: [c('#66727a', '#a5b3bb', { fh: 3.2, h: 2.9 }), p('#66727a'), lob('#66727a', 3.1), 8],   // guess
     greenwich133: [c('#8d9698', '#bac5c8', { fh: 3.1, h: 2.8 }), p('#c4c0b4'), lob('#8d9698', 3.1), 8],   // guess
     pace: [v('#bdb29e', '#6a655b', 3.4, 1.7, { dep: 0.8 }), p('#bdb29e', 'stone'), lob('#a89d8a'), 7],   // air (colour): pale concrete
     bway225: [old('#a08e75'), p('#aa9a82', 'stone'), lob('#aa9a82', 4.2), 11, { cor: 1 }],   // colour: an open street photo (pairs.json 20)
-    broad75: [old('#bfb39c'), p('#c8bda7', 'stone'), lob('#c8bda7', 4.2), 12, { cor: 1 }],   // air (colour): limestone
-    broad30: [v('#c6beac', '#6f6a60', 2.4, 1.2, { tex: 'stone', px: 2 }), p('#c6beac', 'stone'), lob('#a39b8a', 4), 12],   // its record: limestone piers
-    wall63: [old('#bdb5a3', { span: 1, sp: '#8d8676' }), p('#c5bdab', 'stone'), lob('#c5bdab', 4.2), 12],   // air (colour)
+    broad75: [old('#8f8270', { tex: 'brickbuff' }), p('#a3967f', 'stone'), lob('#a3967f', 4.2), 12, { cor: 1 }],   // photo: grey-brown brick
+    broad30: [v('#a89a87', '#7d5a4b', 2.6, 1.5, { tex: 'brickbuff', px: 2, py: 2 }), p('#a89a87', 'stone'), lob('#958a79', 4), 12, { zones: [[95, 0], [1e3, v('#b1a492', '#8d8272', 1.9, 0.95, { tex: 'stone' })]] }],   // photo: grey-tan brick piers, red-brown between the windows, a finely ribbed top
+    wall63: [v('#a39884', '#8d6656', 2.75, 1.4, { tex: 'brickbuff', px: 2, py: 2 }), p('#a89d88', 'stone'), lob('#a89d88', 4.2), 12],   // photo: tan brick, red-brown between the windows
     church100: [v('#b5afa2', '#6c6d69', 1.7, 1.05), p('#b5afa2', 'stone'), lob('#8c877c'), 7],   // guess
     worth40: [old('#b19a77', { bay: 3.4, w: 2.3, tex: 'brickbuff', n: 3 }), p('#c3b295', 'stone'), lob('#c3b295', 5), 7, { cor: 1 }],   // guess: buff brick
     fulton81: [old('#bfb49d'), p('#c7bda8', 'stone'), lob('#c7bda8', 4.6), 9, { cor: 1 }],   // air (colour)
@@ -384,15 +383,15 @@
     duane105: [g('#b3b1aa', 3.2, 2.2, 2.9, 1.6), p('#b3b1aa', 'stone'), lob('#98968f'), 6],   // air (colour)
     wall45: [v('#bfb6a4', '#7d776b', 1.7, 1.1), p('#bfb6a4', 'stone'), lob('#9a9284'), 7],   // guess
     bway270: [old('#c9c1aa'), p('#cdc6b2', 'stone'), lob('#c5bfb1', 4.4), 10, { cor: 1 }],   // Observatory photo: cream brick
-    broad80: [old('#bdb7a7', { span: 1, sp: '#8a8577' }), p('#c5bfaf', 'stone'), lob('#c5bfaf', 4.4), 11],   // air (colour)
-    chambers200: [c('#4d565a', '#9fb0b8', { fh: 3.1, h: 2.8 }), p('#a8a399', 'stone'), lob('#a8a399', 4), 8],   // air (dark glass)
-    john116: [old('#bfb196', { tex: 'brickbuff' }), p('#cbbfa7', 'stone'), lob('#cbbfa7', 4.2), 9],   // air (colour)
+    broad80: [v('#9d907f', '#5d564e', 2.9, 1.45, { tex: 'brickbuff', px: 2, py: 2, fh: 3.5, h: 2 }), p('#a5988a', 'stone'), lob('#a5988a', 4.4), 11],   // photo of 2025: grey-brown brick, dark between the windows
+    chambers200: [c('#5c6468', '#a3b4bd', { bay: 1.55, fh: 3.1, h: 2.85, mu: '#b9bdbd', f0: 0.25 }), p('#b9bdbd'), lob('#8d8f8e', 4), 8, { bands: [14.4, 20.6, 26.8, 33, 39.2, 45.4, 51.6, 57.8, 64, 70.2, 76.4, 82.6, 88.8].map(function (y) { return [y, y + 0.3, p('#b9bdbd'), 0.06]; }) }],   // photo: dark glass between pale grey fins, a pale line at every second floor
+    john116: [v('#a59c8e', '#665f55', 2.7, 1.45, { tex: 'brickbuff', fh: 3.35, h: 2.05, sill: 0.7, dep: 0.3, mu: '#4b4a47' }), p('#b9a88c', 'stone'), lob('#b9a88c', 4.2), 9, { belt: [16], zones: [[16.5, old('#b9a88c')], [1e3, 0]] }],   // photo: thin grey-buff piers from the fourth floor up, sandstone below
     maiden80: [old('#cfccc1'), p('#d5d2c8', 'stone'), lob('#c9c5b9', 4.4), 10, { cor: 1 }],   // air: white
     john90: [old('#a09280', { tex: 'brickbuff' }), p('#b9a689', 'stone'), lob('#b9a689', 4.2), 9],   // air (colour)
     john111: [old('#ac9f8f', { tex: 'brickbuff' }), p('#c1b192', 'stone'), lob('#c1b192', 4.2), 9],   // guess
     littlewest30: [g('#80766f', 3.1, 2.15, 3.05, 2.2, { tex: 'brickbuff', gl: '#d5e4e1', mu: '#c7cdc9', n: 2, f0: 0.25, bl: 0.6 }), p('#7c675d', 'brickbuff'), lob('#80766f', 3.6), 8],   // harbour photo: a grid of taupe brick filled with pale glass
     washington90: [mk({ kind: 1, tex: 'stucco', wall: '#d2cfc6', sp: '#2f3235', span: 1, bay: 1.75, w: 1.45, fh: 2.85, h: 1.7, sill: 0.75, dep: 0.25, gl: '#8d989b' }), p('#cbc8bf', 'stone'), lob('#8f8c85'), 6],   // harbour photo: black between thin white uprights
-    wall44: [old('#b49e7b'), p('#c3b08f', 'stone'), lob('#c3b08f', 4.2), 10, { cor: 1 }],   // air (colour)
+    wall44: [old('#b49e7b'), p('#c3b08f', 'stone'), lob('#c3b08f', 4.2), 10, { cor: 1 }],   // air (colour); the street photograph under its address shows other houses
     bway185: [c('#a2a9aa', '#c4d0d4', { fh: 3.4, h: 3 }), p('#b9b6ac'), lob('#b9b6ac', 4), 10],   // guess
     broad40: [g('#a99b89', 2.9, 1.8, 3.3, 2), p('#a99b89', 'stone'), lob('#8f8271'), 9],   // guess
     chambers399: [g('#846457', 3.1, 1.9, 2.95, 1.7, { tex: 'brick' }), p('#c5b8a0', 'stone'), lob('#c5b8a0'), 8],   // guess: red brick over stone
@@ -403,21 +402,21 @@
     whitehall1: [v('#b6b1a5', '#686c69', 1.6, 1.1), p('#b6b1a5', 'stone'), lob('#8d897e'), 7],   // guess
     broad90: [old('#c9c4b7'), p('#cfcabd', 'stone'), lob('#c1bcae', 4.4), 9],   // air (colour)
     rector380: [g('#8a8172', 3, 1.8, 2.95, 1.7, { tex: 'brickbuff', gl: '#b5c0bf' }), p('#8d5a4b', 'brick'), lob('#8a5145'), 7, { by: function (nx, nz, l, y) { return y < 25 || nx < -0.6 || nz < -0.5 ? RB : null; }, caps: [[74, p('#8d5a4b', 'brick')]], drum: [218.5, 6065, 83.4, 86, 3.1, 90, 93.5, WH] }],   // harbour photos: red brick to the river, taupe to the south, a white drum with columns on the roof
-    rector225: [g('#7c4f49', 3, 1.9, 2.95, 1.7, { tex: 'brick', mu: '#d5d6d2' }), p('#b9ab95', 'stone'), lob('#b9ab95'), 7],   // harbour photo: dark red brick, white window frames
+    rector225: [g('#7a463c', 3, 1.9, 2.95, 1.7, { tex: 'brick', mu: '#d5d6d2' }), p('#b9ab95', 'stone'), lob('#b9ab95'), 7, { belt: [15.3, 37.1], strips: [[16, 66, '*', 0.45, 0.55, c('#a3b3a8', '#c9d8d3', { fh: 2.95, h: 2, sill: 0.6, mu: '#adbbb0', f0: 0.2, bl: 0.35 }), 0.25]] }],   // photo: red brick, white window frames, a strip of pale green bays up the middle
     rector377: [g('#a08d7d', 3.1, 1.8, 2.95, 1.6, { tex: 'brickbuff' }), p('#c5b8a0', 'stone'), lob('#c5b8a0'), 7],   // guess
     rector333: [g('#87564a', 3, 1.8, 2.95, 1.7, { tex: 'brick' }), p('#b9ab95', 'stone'), lob('#b9ab95'), 7],   // harbour photo: red brick
-    battery99: [g('#7f6252', 3, 1.8, 2.95, 1.7, { tex: 'brick' }), p('#7a5d4e', 'brick'), lob('#a58a68'), 7, { strips: [[33.2, 81, 'w', 0.5, 1, BF, 0.4], [33.2, 81, 's', 0, 0.62, BF, 0.4], [33.2, 79, 'w', 0.5, 0.72, BC, 0.7]] }],   // harbour photos: orange brick, one corner of buff brick with balconies let in
+    battery99: [g('#74503f', 3, 1.8, 2.95, 1.7, { tex: 'brick' }), p('#6f4c3d', 'brick'), lob('#a58a68'), 7, { strips: [[33.2, 81, 'w', 0.5, 1, BF, 0.4], [33.2, 81, 's', 0, 0.62, BF, 0.4], [33.2, 79, 'w', 0.5, 0.72, BC, 0.7]] }],   // harbour photos, and one from West Street (2021): orange-brown brick, one corner of buff brick with balconies let in
     river20: [g('#917869', 3.1, 2.1, 2.95, 1.7, { tex: 'brick' }), p('#6f7f86'), lob('#b6a78e'), 8],   // guess
-    northend450: [g('#a58e82', 3.1, 1.8, 2.95, 1.6, { tex: 'brickbuff' }), p('#c7b7a5', 'stone'), lob('#c7b7a5'), 7],   // air (colour): pinkish
-    northend300: [c('#9fa5a2', '#bccacd', { fh: 3.1, h: 2.5 }), p('#b9b2a2', 'stone'), lob('#b9b2a2', 4), 8],   // guess
-    northend325: [g('#988173', 3.1, 2, 2.95, 1.7, { tex: 'brickbuff' }), p('#bfb199', 'stone'), lob('#bfb199'), 7],   // guess
+    northend450: [g('#5b3d35', 3.1, 2.1, 2.95, 1.75, { tex: 'brick', mu: '#3e4644', n: 2, px: 1 }), p('#5f423a'), lob('#7a6a60', 5), 7],   // photo from the ballfields: dark red-brown brick, paired windows
+    northend300: [g('#7a5146', 3.1, 2, 3.05, 1.7, { tex: 'brick', mu: '#c2c7c4', n: 2 }), p('#74695f'), lob('#77787a', 5), 7, { strips: [[44, 82, 's', 0.1, 0.9, c('#a9b7bb', '#cfe0e6', { fh: 3.05, h: 2.6, sill: 0.3, mu: '#c9d0d1', f0: 0.3, bl: 0.35 }), 0.35], [44, 82, 'w', 0.1, 0.7, c('#a9b7bb', '#cfe0e6', { fh: 3.05, h: 2.6, sill: 0.3, mu: '#c9d0d1', f0: 0.3, bl: 0.35 }), 0.35], [8, 40, '*', 0, 0.1, c('#a9b7bb', '#cfe0e6', { fh: 3.05, h: 2.6, sill: 0.3, mu: '#c9d0d1', f0: 0.3, bl: 0.35 }), 0.3]] }],   // photo from the ballfields: red brick, the tower's top a cage of grey glass
+    northend325: [g('#7d5648', 3.1, 2, 2.95, 1.7, { tex: 'brick', mu: '#5c6c66', n: 2, px: 1 }), p('#b3a995', 'stone'), lob('#b3a995', 4.4), 5, { belt: [11.5, 41.5], zones: [[12, g('#b3a995', 2.9, 1.8, 3.2, 1.9, { mu: '#4d6158', px: 2 })], [1e3, 0]] }],   // photo along the avenue: orange-red brick on three storeys of limestone
     warren212: [g('#907464', 3.1, 1.9, 2.95, 1.7, { tex: 'brick' }), p('#c5b8a0', 'stone'), lob('#c5b8a0'), 7],   // guess
     northend102: [g('#a7a197', 3.6, 2.4, 3.3, 1.9), p('#a7a197', 'stone'), lob('#8e887d'), 6],   // guess
     worth111: [g('#8c5d4f', 3.1, 2, 2.95, 1.7, { tex: 'brick' }), p('#8c5d4f', 'brick'), lob('#a08c78'), 7],   // Observatory photo: red brick
     nassau113: [c('#6d7a80', '#a9b8bf', { fh: 3.1, h: 2.6 }), p('#8c8d88'), lob('#8c8d88', 4), 7],   // guess
     rector40: [old('#d2cfc7', { bay: 3.2, w: 2 }), p('#d2ccbd', 'stone'), lob('#c4bdad', 4.6), 8, { cor: 1 }],   // air: cream
     gold100: [r('#c4b9a3', 1.6, 3.9, 1.7), p('#c4b9a3', 'stone'), lob('#a59b87'), 6],   // air: cream
-    wall67: [old('#b5a78e'), p('#c1b49c', 'stone'), lob('#c1b49c', 4.4), 10, { cor: 1 }],   // guess
+    wall67: [old('#6f5349', { tex: 'brick' }), p('#8a7a6a', 'stone'), lob('#8a7a6a', 4.4), 10, { cor: 1 }],   // photo: dark red-brown brick over a carved foot of stone
     wall72: [old('#b9ad97'), p('#c4b9a4', 'stone'), lob('#c4b9a4', 4.6), 9, { cor: 1 }],   // guess
     bway150: [old('#b79f88', { tex: 'brickbuff' }), p('#c5b49f', 'stone'), lob('#c5b49f', 4.4), 9, { cor: 1 }],   // air (colour)
     wall2: [old('#bbb4a4'), p('#c4bdad', 'stone'), lob('#c4bdad', 4.4), 10],   // guess
@@ -435,7 +434,7 @@
     john80: [v('#a3967e', '#79705f', 2.6, 1.5, { tex: 'stone', fh: 3.6, h: 2.1, px: 2, py: 2 }), p('#a3967e', 'stone'), lob('#a3967e', 4.6), 8, { cor: 1 }],   // photos of Gold Street: tan stone, windows in upright strips
     beekman52: [r('#92836f', 1.9, 3.4, 1.7, { mu: '#5e564b' }), p('#92836f', 'brickbuff'), lob('#5e564b', 4.4), 4.6],   // guess from its year and kind: 1968
     lafayette76: [old('#c9bb95', { tex: 'brickbuff' }), p('#cdc2a2', 'stone'), lob('#c0b493', 4.4), 8, { cor: 1 }],   // Observatory photo: golden cream
-    broad102: [g('#75746f', 4.4, 1.5, 4.1, 1.9, { px: 1, py: 2 }), p('#75746f', 'stone'), lob('#75746f', 5.4), 8, { cor: 1, strips: [[9, 80, '*', 0.36, 0.86, p('#7c7a74', 'stone'), 0.12]] }],   // photos from Peter Minuit Plaza: a grey stone telephone building, more blank wall than window
+    broad102: [g('#a29d90', 4.3, 3.3, 4.1, 2, { n: 4, px: 1, py: 2, mw: 0.2 }), p('#a29d90', 'stone'), lob('#8f8a7e', 5.4), 8, { cor: 1, strips: [[9, 80, 'w', 0.3, 0.86, p('#7c7a74', 'stone'), 0.12]] }],   // photos: a stone telephone building, windows in rows of four; towards Whitehall Street mostly blank wall
     washington99: [v('#54575b', '#74787b', 3.5, 2.1, { fh: 3, h: 1.75, sill: 0.7, dep: 0.25, jw: 1.75, jh: 1.5, mu: '#2b2d30' }), p('#54575b'), lob('#4b4e52', 5.2), 8],   // photos: dark grey metal, the windows in upright strips
     hanoversqu3: [g('#aaa69b', 3.1, 1.5, 3.7, 2.15, { px: 2, py: 2, dep: 0.4, jw: 1.55, jh: 0.9 }), p('#aaa69b', 'stone'), lob('#a29e93', 4.4), 6.5, { cor: 1, belt: [6.4] }],   // photo of its front door: pale limestone, a carved band over the shops; higher up a guess
     exchange40: [old('#a59b85', { bay: 2.9, w: 1.5, h: 2.15, gl: '#6f7678' }), p('#a59b85', 'stone'), lob('#a59b85', 5), 8, { cor: 'fwCu', belt: [12.5, 20], bands: [[69.5, 70.6, 'fwCu', 0.5]] }],   // photo from above Exchange Place: buff stone, a green copper cornice and a green band four storeys below it
@@ -448,7 +447,7 @@
     fulton56: [c('#23292c', '#7f9298', { fh: 3, h: 2.6, sill: 0.25, bay: 1.9, w: 1.75, mu: '#1b1f21' }), p('#23292c'), lob('#23292c', 3.8), 6.8],   // skyline photo: a dark glass box with black bars
     stone8: [g('#aeaca5', 2.9, 1.25, 3, 1.8, { jw: 1.45, jh: 3, px: 2 }), p('#aeaca5', 'stone'), lob('#9b9992', 5.4), 9],   // photo: pale stone, one narrow window a room
     maidenlane15: [old('#a3957c'), p('#a99b82', 'stone'), lob('#a99b82', 4.4), 8, { cor: 1 }],   // Observatory photo: tan stone, a rich top
-    water6: [g('#8b9088', 3.3, 2.3, 3.0, 2.0, { tex: 'stucco', n: 2, gl: '#9fb3b6', mu: '#4c5254', dep: 0.15 }), p('#8b9088'), lob('#4c5254', 4), 6],   // guess from its year and kind: a hotel of 2015, grey-green panels; colour seen from the air
+    water6: [v('#c9c8c1', '#5c6a66', 3.3, 1.5, { tex: 'stucco', px: 2, py: 1, fh: 3, h: 2, gl: '#8ba39c', mu: '#4c5254', dep: 0.2 }), p('#c9c8c1'), lob('#4c5254', 4), 6],   // seen beside 104 Broad Street on a photo: a white hotel tower with dark upright strips of windows
     maidenlane151: [c('#5f7d92', '#b4cede', { fh: 3, h: 2.8 }), p('#75797c'), lob('#4a4f53', 3.4), 7, { by: function (nx, nz, l) { return l > 20 ? 'w151' : null; } }],   // photos: blue mirrors to the river, long blind walls of grey-blue sheet
     washington140: [r('#7f8487', 1.5, 3.05, 2.1, { mu: '#5e6467', gl: '#a7b7bd' }), p('#7f8487'), lob('#6b7073'), 5],   // a hotel of 2010 between the older houses: grey panels and glass; the lead's towers.json has its far look
     cparkrow33: [c('#4a4a45', '#a7b1ad', { bay: 2.2, w: 2.05, fh: 3.5, h: 3.1 }), p('#3f423f'), lob('#4a4a45', 4.4), 8],   // the same photo: bronze glass, big crosses in the top floors
@@ -460,12 +459,12 @@
     littlewest10: [c('#7d9390', '#a7c3c4', { fh: 3.4, h: 3.1, mu: '#8a9c9b' }), p('#8a9794'), lob('#6f625b', 5), 6, { zones: [[40.2, g('#8b7d73', 3.4, 2.8, 3.3, 1.9, { gl: '#a9bcbd' })], [115.1, g('#8c8a84', 3.4, 2.9, 3.2, 2, { gl: '#b3c5c6', mu: '#c9cdca' })], [1e3, 0]], strips: [[40.2, 114, 's', 0.62, 1, RW, 0.4], [40.2, 114, 'e', 0, 1, RW, 0.4], [40.2, 118, 's', 0, 0.12, TG, 0.6], [40.2, 118, 'w', 0.3, 1, TG, 0.6]] }],   // harbour photos: a sail of green-blue glass at the west corner, broad windows, then red brick to the east
     broadway182: [v('#cdc3a6', '#524f48', 2, 1, { tex: 'stone' }), p('#cdc3a6', 'stone'), lob('#a89f88', 4.6), 7],   // Observatory photo: cream uprights, dark slots between
     pearl411: rest('slit', '#8f6f62', 31),   // Observatory photo: red-brown brick
-    battery55: rest('white', '#b8b1a2', 41),   // 55 Battery Place, 2008: guess
+    battery55: [r('#8a4c33', 5.2, 4.3, 2.0, { tex: 'brick', n: 4, w: 4.4, mu: '#4a4e4e', gl: '#93a5a8', dep: 0.25 }), p('#a9aaa6'), g('#a9aaa6', 5.2, 4.2, 4.6, 3.2, { tex: 'stucco', n: 3, mu: '#3f4344', dep: 0.8, lit: 2 }), 5, { zones: [[27, 0], [1e3, r('#b4b5b0', 5.2, 3.9, 1.9, { n: 4, w: 4.6, mu: '#4a4e4e', gl: '#93a5a8' })]], strips: [[0, 40.5, 's', 0.42, 1, g('#8b8c8a', 6, 1.6, 4.3, 2.4, { tex: 'stucco', mu: '#4a4e4e' }), 0.5]], pergola: [[31, 36.7], 40.8], rim: [20, p('#8a4c33', 'brick')] }],   // photos of the school: bands of orange brick and windows, the top storeys pale, a grey stair block on the south side, a steel frame for sun panels on the roof
     broadway291: [g('#94887c', 2.75, 1.35, 3.6, 2, { px: 2, py: 2, dep: 0.35 }), p('#cbc5b8', 'stone'), lob('#cbc5b8', 4.3), 7.8, { cor: 1, belt: [12.4, 18.8, 64.5], cols: [[0.6, 12.4, 5.2, 1.3, 0.45], [66, 75.6, 2.75, 0.6, 0.4]], zones: [[13, g('#cbc5b8', 5.2, 3.6, 5, 4.4, { n: 3, py: 2, mu: '#3b3f3e', sill: 0.3 })], [19.5, old('#cbc5b8', { bay: 2.6 })], [65, 0], [80, old('#94887c', { bay: 2.75, w: 1.6, h: 2.6 })]] }],   // photos: white pilasters below, grey-tan stone, columns round the top floors
     wall99: [old('#a19a8a', { bay: 2.7, w: 1.4, fh: 3.5, h: 2 }), p('#a19a8a', 'stone'), lob('#8d8678', 5.2), 8, { belt: [12, 55.4], zones: [[12.4, g('#97907f', 5.2, 3.7, 4.2, 3, { n: 2, py: 2 })], [1e3, 0]] }],   // steps from the City's model, colour from the air; the windows are a guess
     broadway336: [g('#8d5a4b', 3.1, 1.7, 2.95, 1.7, { tex: 'brick', mu: '#d0cfc9' }), p('#8d5a4b', 'brick'), lob('#a08c78', 4.6), 7],   // Observatory photo: red brick, square windows
     william52: [g('#806a5b', 2.8, 1.3, 3.6, 2, { tex: 'brick', px: 2, py: 2 }), p('#b3a590', 'stone'), lob('#b3a590', 4.4), 8, { cor: 1, belt: [14, 69], zones: [[14.5, old('#b3a590', { bay: 2.8 })], [69.5, 0], [90, old('#94836f', { bay: 2.8, w: 1.5 })]] }],   // photo: brown brick between a stone foot and top; the foot is a guess
-    platt4: rest('glass', '#9aa7a9', 99),   // 4 Platt Street, 2012: guess
+    platt4: [g('#8d9293', 2.9, 1.9, 3.0, 2.15, { tex: 'stucco', n: 2, gl: '#a5b5ba', mu: '#43484a', dep: 0.15 }), p('#8d9293'), lob('#43484a', 3.8), 6, { strips: [[7, 83, 's', 0, 0.2, c('#6f787c', '#a9b9c0', { fh: 3, h: 2.7, sill: 0.2 }), 0.25, 8]] }],   // guess from its year and kind: a hotel of 2012
     chambers157: [v('#847766', '#665b4e', 2.45, 1.75, { tex: 'brickbuff', fh: 3.75, h: 2.2, n: 3, px: 3, py: 3, mu: '#3b3a35', dep: 0.35 }), p('#847766', 'brickbuff'), lob('#847766', 4.9), 7, { cols: [[7, 54, 7.35, 0.9, 0.25]] }],   // photos: buff brick, thin piers in groups of three wide factory windows, plain at the top
     leonard59: [r('#9f9482', 2.2, 3.7, 1.9, { mu: '#5b5a55' }), p('#9f9482', 'stone'), lob('#7f7668', 5), 6],   // guess from its year and kind: offices of 1948, colour seen from the air
     greenwich56: rest('deck', '#b4b0a4', 26),   // 56 Greenwich Street, 1949: guess
@@ -482,13 +481,13 @@
     lot: [g('#8f5a4c', 3.2, 2.1, 2.95, 1.8, { tex: 'brick', mu: '#d5d6d2' }), p('#cfc5b2', 'stone'), lob('#8f5a4c', 3.8), 4.6, { zones: [[17.5, 0], [1e3, g('#cfc5b2', 3.2, 2.1, 2.95, 1.8, { mu: '#e0e0da' })]], belt: [17.2] }],   // harbour photos: red brick, the upper storeys cream
     front161: [v('#50545b', '#b4b7b6', 4.1, 2.9, { fh: 2.95, h: 2.2, sill: 0.4, n: 2, px: 2, jw: 2, jh: 1.5, mu: '#b4b7b6', dep: 0.2 }), p('#50545b'), lob('#50545b', 4.6), 5, { by: function (nx, nz, l, y) { return y > 28 && l > 8 ? 'w161' : null; }, maze: 1 }],   // photos: dark panels, strips of windows with pale slabs; the long walls blind and white, with grey lines like a maze
     park19: [c('#c6c8c4', '#b4c4ca', { fh: 3.1, h: 2.5, sill: 0.3 }), p('#cfd0cb'), lob('#9da19f', 4), 7, { trays: [['s', 0.5, 7.6, 10, WH, 1], ['s', 0.5, 40.6, 11, WH, 3]] }],   // Observatory photo: slim, with white balconies up the front
-    lotn2: rest('stone', '#c0b299', 59),   // no lot, year unknown: colour seen
+    lotn2: [g('#8a6350', 4.6, 3.6, 3.75, 2.75, { tex: 'brick', n: 3, px: 3, py: 2, mu: '#4b655c', gl: '#9db0ac', dep: 0.35 }), p('#a89f8d', 'stone'), lob('#a89f8d', 4.6), 5.5, { belt: [25], cols: [[5.5, 18, 4.6, 0.8, 0.3]] }],   // 7 Hubert Street, 2004: seen behind others in a photo of Hubert Street: brown brick and pale stone, broad windows in green frames
     john24: [r('#8b8f8c', 1.75, 3.6, 1.85, { mu: '#656b6b', gl: '#8d9a9c' }), p('#8b8f8c', 'stone'), lob('#5c6162', 4.6), 5],   // guess from its year and kind: offices of 1952, ribbons of windows; colour seen from the air
     northend211: [g('#80675a', 3.1, 1.95, 3.05, 1.7, { tex: 'brick', mu: '#d3d5d1', n: 2 }), p('#77655b'), lob('#6d6b69', 5), 6, { strips: [[7, 40, '*', 0, 0.12, c('#a9b7bb', '#cfe0e6', { fh: 3.05, h: 2.6, sill: 0.3, mu: '#c9d0d1', f0: 0.3, bl: 0.35 }), 0.35], [41, 76, 's', 0, 0.55, c('#a9b7bb', '#cfe0e6', { fh: 3.05, h: 2.6, sill: 0.3, mu: '#c9d0d1', f0: 0.3, bl: 0.35 }), 0.4], [41, 76, 'w', 0.6, 1, c('#a9b7bb', '#cfe0e6', { fh: 3.05, h: 2.6, sill: 0.3, mu: '#c9d0d1', f0: 0.3, bl: 0.35 }), 0.4]] }],   // photos from the ballfields: brown brick, white window frames, corners of pale glass
     lafayette38: rest('white', '#c4c1b6', 33),   // 38 Lafayette Street, 1968: guess
     maidenlane83: [g('#857260', 2.9, 1.9, 3.6, 2.1), p('#c3b490', 'stone'), lob('#a39478', 3.8), 4.6, { cor: 1 }],   // Observatory photo: a brown grid of square windows, cream at the edges and top
     william90: [r('#7a6a59', 2.1, 2.95, 1.6, { mu: '#4b443c' }), p('#7a6a59', 'brickbuff'), lob('#5a5047', 4.4), 5],   // guess from its year and kind: 1967; colour seen from the air
-    broad41: [g('#928a7a', 3.6, 1.6, 3.85, 2, { px: 2, py: 2, jw: 1.5, jh: 0.7 }), p('#928a7a', 'stone'), g('#928a7a', 7.4, 2.4, 14, 8.6, { sill: 1.2, px: 3, py: 5, dep: 0.6, jw: 1.5, jh: 0.7, lit: 2.5 }), 14, { cor: 1, belt: [21.9], row: [22.9, 33.6] }],   // photos: limestone, a plain high foot, a row of columns over three floors
+    broad41: [g('#988a70', 3.6, 1.6, 3.85, 2, { px: 2, py: 2, jw: 1.5, jh: 0.7 }), p('#988a70', 'stone'), g('#988a70', 7.4, 2.4, 14, 8.6, { sill: 1.2, px: 3, py: 5, dep: 0.6, jw: 1.5, jh: 0.7, lit: 2.5 }), 14, { cor: 1, belt: [21.9], row: [22.9, 33.6] }],   // photos: limestone, a plain high foot, a row of columns over three floors
     trinity96: [mk({ kind: 0, tex: 'brick', wall: '#96928b', jw: 6.2, jh: 3.8 }), p('#a7a6a1'), lob('#6d6a55', 6.2), 5.2, { cols: [[5.2, 37.4, 6.2, 0.35, 0.18]], zones: [[33.4, 0], [48, r('#96928b', 1.55, 3.8, 1.6, { tex: 'brick', mu: '#c9ccca' })]] }],   // photos: pale grey brick without windows, thin metal strips, ribbons of glass only at the top
     leonard40: rest('white', '#b8b1a2', 31),   // 40 Leonard Street, 2006: guess
     trinity90: [g('#5b4f50', 3.1, 2.35, 3.6, 1.75, { tex: 'brick', dep: 0.55 }), p('#5b4f50', 'brick'), lob('#4b4243', 6), 7],   // photos: purple-brown brick, deep dark windows
@@ -512,7 +511,7 @@
     chambers165: rest('flats', '#9c7a6c', 31),   // 165 Chambers Street, 1987: guess
     rector300: [g('#8b5749', 3.1, 1.9, 2.95, 1.7, { tex: 'brick', mu: '#d5d6d2' }), p('#c5b9a3', 'stone'), lob('#a08c78', 3.8), 4.6],   // harbour photo: red brick
     southend250: rest('flats', '#9c7a6c', 37),   // 250 South End Avenue, 1985: guess
-    reade121: rest('flats', '#a68c78', 32),   // 121 Reade Street, 1997: guess
+    reade121: [g('#6a4a42', 4.4, 2.5, 2.95, 1.75, { tex: 'brick', n: 2, px: 2, py: 1, mu: '#34383a', gl: '#a3b2b6' }), p('#6a4a42', 'brick'), lob('#4d4744', 4), 4.6, { bands: [7.2, 10.1, 13.1, 16, 19].map(function (y) { return [y, y + 0.55, p('#a99f90'), 0.05]; }) }],   // 121 Reade Street, 1997, through to Chambers Street: photo of that side, red-brown brick with pale stripes
     murray71: [g('#968775', 3.2, 2.0, 3.0, 1.8, { tex: 'brickbuff', n: 2, mu: '#4c4f4c' }), p('#aaa08e', 'stone'), lob('#aaa08e', 4.4), 5, { belt: [11] }],   // guess from its year and kind: flats of 2001
     southend345: rest('flats', '#94826f', 20),   // 345 South End Avenue, 1983: guess
     gold40: [g('#9c9382', 3.4, 2.4, 3.0, 1.95, { tex: 'brickbuff', n: 2, gl: '#97a8ad', mu: '#45484a' }), p('#8b8375'), lob('#5a564f', 4), 5, { strips: [[7, 45, 'e', 0.6, 0.95, BKD, 0.3, 12]] }],   // photo of the street sign and its dark street floor only; the rest a guess
@@ -529,7 +528,6 @@
     lotn7: rest('brick', '#b09a80', 26),   // no lot, year unknown: guess
     greenwich56n2: rest('deck', '#b4b0a4', 32),   // 56 Greenwich Street, 1949: colour seen
     southend345n2: rest('flats', '#94826f', 20),   // 345 South End Avenue, 1983: guess
-    lotn8: rest('brick', '#b39a78', 39),   // no lot, year unknown: colour seen
     westbroadw176: rest('flats', '#6b7376', 29),   // 176 West Broadway, 2008: colour seen
     nassau51: [g('#7c6a5a', 3.3, 2.2, 3.0, 1.9, { tex: 'brickbuff', n: 2, gl: '#9fb0b5', mu: '#4a4844' }), p('#7c6a5a', 'brickbuff'), lob('#4c4742', 4), 5.5],   // guess from its year and kind: a hotel of 2006; colour seen from the air
     john110: [c('#4f7fa8', '#a3c9e8', { fh: 3.1, h: 2.72, sill: 0.3, bay: 2.9, w: 2.78, mu: '#32475c' }), p('#2b2c2e'), lob('#2b2c2e', 3.2), 6, { trays: [[2, 0.02, 68, 7, p('#a8916f')], [1, 0.42, 58, 6, p('#a8916f')]], zones: [[24, c('#26282b', '#8fa6b4', { fh: 3.6, h: 3, sill: 0.35, bay: 1.6, w: 1.35, dep: 0.3, mu: '#26282b' })]] }],   // 7 Platt Street / 110 John Street, 2023: newer than the laser scan. Photos: a blue glass slab on a dark foot, stacks of sand-coloured balconies. Height from the storeys counted; on which side of the lot the slab stands is a guess
@@ -603,8 +601,8 @@
         var P = q[2], y0 = q[0], y1 = q[1], s = t[0], one = o.by ? function (i, a, b, c2, e) { var l = Math.hypot(c2 - a, e - b) || 1, b1 = o.by((e - b) / l, -(c2 - a) / l, l, y0); return b1 ? { s: b1 } : null; } : o.west && function (i, a, b, c2, e) { return e - b > 6 ? { s: o.west } : null; }, small = Math.abs(L.area(P)) < 0.3 * A0 && y0 > tall - 1, y = y0;
         if (small) { s = t[1]; (o.caps || []).forEach(function (z) { if (y0 >= z[0] - 0.05) s = z[1]; }); } if (y0 < 0.1) { y = Math.min(t[3], y1); k.prism(P, 0, y, t[2], { fl: 1 }); if (y1 - y > 1) k.prism(P, y - 0.7, y, t[1]); }
         var e = o.crown && Math.abs(y1 - main) < 0.1 ? y1 - o.crown : y1 - (small || y1 - y < 6 ? 0 : 1.1); if (e > y + 0.2) { var Z = small || !o.zones ? [] : o.zones, yy = y; Z.concat([[1e3, 0]]).forEach(function (z) { var y2 = Math.min(e, z[0]); if (y2 > yy + 0.2) { k.prism(P, yy, y2, z[1] || s, one ? { each: one } : {}); yy = y2; } }); }
-        if (e < y1 && y1 > y) k.prism(P, Math.max(e, y), y1, t[1]);   // zones: [up to this height, another front]
-        var H = q.slice(3); H.forEach(function (h) { h = L.wound(h); for (var u = 0; u < h.length; u += 2) { var b2 = (u + 2) % h.length; k.wall(h[b2], h[b2 + 1], h[u], h[u + 1], y0, y1, s, { e: 0.6 }); } }); k.cap(P, y1, 'gravel', H.length ? { holes: H } : null); if (!small && y1 < top + 1) k.parapet(P, y1, 1, t[1], 0.35); if (y0 < 1) k.hull(P, 0, y1); else if (y0 < 60) k.hull(P, y0, y1);
+        if (e < y1 && y1 > y) k.prism(P, Math.max(e, y), y1, o.rim && y1 < o.rim[0] ? o.rim[1] : t[1]);   // zones: [up to this height, another front]; rim: [below this height, the edges in this stuff]
+        var H = q.slice(3); H.forEach(function (h) { h = L.wound(h); for (var u = 0; u < h.length; u += 2) { var b2 = (u + 2) % h.length; k.wall(h[b2], h[b2 + 1], h[u], h[u + 1], y0, y1, s, { e: 0.6 }); } }); k.cap(P, y1, 'gravel', H.length ? { holes: H } : null); if (!small && y1 < top + 1) k.parapet(P, y1, 1, o.rim && y1 < o.rim[0] ? o.rim[1] : t[1], 0.35); if (y0 < 1) k.hull(P, 0, y1); else if (y0 < 60) k.hull(P, y0, y1);
         if (o.cor && !small && Math.abs(L.area(P)) > 0.4 * A0 && y1 > 24) k.cornice(P, y1 - 1, [[0, 0], [0.3, 0.2], [0.8, 0.7], [0.8, 1.1], [0, 1.2]], typeof o.cor === 'string' ? o.cor : t[1]);
         if (o.teeth && Math.abs(y1 - main) < 0.1) { var w = L.wound(P), n2 = w.length, j; for (j = 0; j < n2; j += 2) { var a = [w[j], w[j + 1]], b = [w[(j + 2) % n2], w[(j + 3) % n2]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.max(1, Math.round(l / 3.4)), h; for (h = 0; h < m; h++) { var f = (h + 0.5) / m; k.at(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Math.atan2(-(b[1] - a[1]), b[0] - a[0])); k.box(0, 0, Math.min(1.8, l * 0.6), 0.7, y1, y1 + 2.4, t[1], { plain: true }); } } k.at(); }
       });
@@ -619,7 +617,9 @@
         for (var i = 0; i < Q.length; i += 2) { var j = (i + 2) % Q.length, dx = Q[j] - Q[i], dz = Q[j + 1] - Q[i + 1], l = Math.hypot(dx, dz), ew = Math.abs(dz) > Math.abs(dx), sd = ew ? (dz > 0 ? 'e' : 'w') : dx > 0 ? 'n' : 's'; if (l < (z[7] || 14) || (z[2] !== '*' && z[2].indexOf(sd) < 0)) continue;
           var fl = (ew ? dz : dx) < 0, f0 = fl ? 1 - z[4] : z[3], f1 = fl ? 1 - z[3] : z[4], g2 = (f0 + f1) / 2, out = z[6] || 0.3; k.at(Q[i] + dx * g2, Q[i + 1] + dz * g2, Math.atan2(dz, -dx)); k.box(0, out - 0.4, l * (f1 - f0), 0.8, z[0], z[1], z[5]); } k.at(); });
       (o.holes || []).forEach(function (z) { var Q = null; d.l.forEach(function (q) { if (z[0] >= q[0] && z[0] < q[1]) Q = q[2]; }); Q = L.wound(Q); for (var i = 0; i < Q.length; i += 2) { var j = (i + 2) % Q.length, l = Math.hypot(Q[j] - Q[i], Q[j + 1] - Q[i + 1]); if (l < 9) continue; k.at((Q[i] + Q[j]) / 2, (Q[i + 1] + Q[j + 1]) / 2, Math.atan2(Q[j + 1] - Q[i + 1], Q[i] - Q[j])); var R = [], u; for (u = 0; u < 16; u++) R.push([Math.cos(u * Math.PI / 8) * z[1], z[0] + Math.sin(u * Math.PI / 8) * z[1], 0.06]); k.poly(R, 'fwIr'); k.tube(R.concat([R[0]]), 0.22, 4, t[1]); } k.at(); });   // round windows: [height, radius]
+      (o.tubes || []).forEach(function (q) { var R = [], u; for (u = 0; u < 16; u++) R.push(q[0] + Math.cos(u * Math.PI / 8) * q[2], q[1] + Math.sin(u * Math.PI / 8) * q[2]); k.at(); R = L.wound(R); k.prism(R, q[3], q[4], q[5], { fl: Math.round((q[4] - q[3]) / 3.9), e: 0 }); k.cap(R, q[4], 'gravel'); });
       if (o.drum) { k.at(); var dr = o.drum; [[dr[2], dr[3], dr[4]], [dr[3], dr[5], dr[4] * 0.62], [dr[5], dr[6], dr[4] * 1.02]].forEach(function (z) { var R = [], u; for (u = 0; u < 14; u++) R.push(dr[0] + Math.cos(u * Math.PI / 7) * z[2], dr[1] + Math.sin(u * Math.PI / 7) * z[2]); k.prism(R, z[0], z[1], dr[7]); k.cap(R, z[1], dr[7]); }); for (var du = 0; du < 10; du++) k.column(dr[0] + Math.cos(du * Math.PI / 5) * dr[4] * 0.88, dr[1] + Math.sin(du * Math.PI / 5) * dr[4] * 0.88, 0.22, dr[3], dr[5], dr[7], { n: 5 }); }
+      if (o.pergola) { var GP = null; d.l.forEach(function (q) { if (Math.abs(q[0] - o.pergola[0][0]) < 0.1) GP = L.wound(L.grow(L.wound(q[2]), -0.6)); }); for (var gi = 0; gi < GP.length; gi += 2) { var gj = (gi + 2) % GP.length, gl = Math.hypot(GP[gj] - GP[gi], GP[gj + 1] - GP[gi + 1]), gn = Math.max(1, Math.round(gl / 7)), gu; k.at((GP[gi] + GP[gj]) / 2, (GP[gi + 1] + GP[gj + 1]) / 2, Math.atan2(GP[gj + 1] - GP[gi + 1], GP[gi] - GP[gj])); k.box(0, 0, gl, 0.4, o.pergola[1] + 1.4, o.pergola[1] + 1.8, t[1], { under: true }); for (gu = 0; gu < gn; gu++) k.box((gu / gn - 0.5) * gl, 0, 0.35, 0.35, o.pergola[0][1], o.pergola[1] + 1.4, t[1], { plain: true }); } k.at(); }   // a steel frame round the roof
       if (o.fins) { k.at(); [-4.6, 4.2].forEach(function (x) { k.box(d.c[0] + x, d.c[1], 0.8, 18, d.l[1][1] - 0.5, d.l[1][1] + 4, t[1], { plain: true }); }); }
       k.flood = null;
     }, detail: function (k) {
