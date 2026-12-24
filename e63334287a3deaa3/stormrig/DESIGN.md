@@ -150,6 +150,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   that stays. Their picture stands up the way it flies.
 * **Thin things are clamped.** On Medium and High the edge of a triangle is looked at in places just outside it, so what runs from -1 to 1 across a raindrop or a ribbon is far more than
   that at its rim: `1 - x * x` was hugely negative there, and the rain was full of black dashes. Always `max(0.0, ...)`.
+* **No light may be no number, or less than nothing.** One such pixel is a black speck, and with the bloom a black shard with a white-hot rim. What did it here: a varying read far
+  outside its triangle on a thin face seen from the side (shade of -40; `R.keep(name, most)` in a fragment shader holds one in its range from there on); `normalize` of something without
+  a length (stone whose faces have no size, relief seen exactly edge-on); the root of a time a hair below 0 (times kept in a `Float32Array` lose digits: `old()` in fx.js); a ribbon's end behind
+  the eye, with no width to divide by. `tests/specks.js` finds them and says whose they are.
 * **Speed pulls only the rim of the picture** (the last pass in render.js), and no single bright spot more than a little, so the hero and what is ahead stay sharp.
 * **Water running off something big** is `SR.Pour(edges, place)` (pour.js): sheets that fall from the edges you name, soaked while an edge is under and then running dry by
   themselves. One draw for all of them. An effect with a file of its own takes its light, blending and depth test from `F.kit` (`F.HAZE` for the haze), so it sits in the picture like the rest.
@@ -199,6 +203,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   and the Kettle remembers two blows on top of the one it is in the middle of, so three quick clicks are the whole combination.
 * **Esc is answered in one place** (`pauseKey` in menu.js), as are P and the pad's Start: play → pause → play, and one page back everywhere else. After an
   Esc a browser only gives the mouse back to a click, so going on from the pause that way asks for one ("Click to go on").
+* **A phone held upright** is a third as wide as it is tall, so in cam.js the eye stands a little farther back there and less to the side, or whoever is played is half out of the picture;
+  scenes get a wider lens, and `BW.fromSide` has numbers of its own. On the display `tall()` says so: no compass, and the arrows for what is off the picture keep clear of the texts and the thumbs.
+  `text()` never writes smaller than 11 pixels on a touch screen, and `sub()` is how far under a figure its name then has to stand. While Kit's hands are busy at a bench the subtitles stand at
+  the top on every screen.
 * **A menu page fits every screen**: what stands between its heading and its last buttons goes into `div.mid` (`middle` in menu.js), and only that scrolls. While a page is open the display is hidden.
 * **The end card counts the whole chapter**, also what happened before a return to a save point: `SR.Menu.tally({ ko: 0 })` hands a level counters that live as long as the chapter.
 

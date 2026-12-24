@@ -146,6 +146,9 @@
     if (!v.tex) { vols.push(v); v.tex = [v.a, v.b].map(function (d) { var t = new T.Data3DTexture(d, v.nx, v.ny, v.nz); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.minFilter = t.magFilter = T.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; return t; }); } return v.tex;
   };
   SR.on('levelClear', function () { R.setVolume(null); vols.forEach(function (v) { v.tex.forEach(function (t) { t.dispose(); }); v.tex = null; }); vols = []; });
+  // At the edge of a triangle seen from the side the card reads what the corners carry from far outside it: shade of -40, and with it a row of
+  // black specks. For a fragment shader, right after the varying: from there on its name means the value held between 0 and most.
+  R.keep = function (name, most) { return '#define ' + name + ' clamp( ' + name + ', 0.0, ' + most.toFixed(1) + ' )\n'; };
   // wire a standard material's shader (inside onBeforeCompile) into the light volume and the wet of the rain
   R.light = function (sh) {
     if (sh.fragmentShader.indexOf('tVolA') >= 0) return;
@@ -331,7 +334,7 @@
       if (!tri2) while (gl.getError()); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, from); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, to); gl.blitFramebuffer(0, 0, P.w, P.h, 0, 0, P.w, P.h, gl.COLOR_BUFFER_BIT, gl.NEAREST); gl.bindFramebuffer(gl.FRAMEBUFFER, from); if (!tri2) tri2 = gl.getError() ? -1 : 1; return tri2 > 0;
     };
     P.bl = []; for (i = 0; i < LEVELS; i++) P.bl.push(new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: false }));
-    P.pre = pass(['uniform sampler2D tA; uniform vec2 uPx; uniform float uGlow;', 'vec3 s(vec2 o){ return min(max(vec3(0.0), texture2D(tA, vUv + o * uPx).rgb), vec3(16.0)); }', 'float kw(vec3 c){ return 1.0 / (1.0 + max(c.r, max(c.g, c.b))); }',
+    P.pre = pass(['uniform sampler2D tA; uniform vec2 uPx; uniform float uGlow;', 'vec3 s(vec2 o){ vec3 c = texture2D(tA, vUv + o * uPx).rgb; return c.r + c.g + c.b < 1e5 ? clamp(c, 0.0, 16.0) : vec3(0.0); }', 'float kw(vec3 c){ return 1.0 / (1.0 + max(c.r, max(c.g, c.b))); }',
       'void main(){ vec3 a = s(vec2(-1.0, -1.0)), b = s(vec2(1.0, -1.0)), c = s(vec2(-1.0, 1.0)), d = s(vec2(1.0, 1.0));', '  float wa = kw(a), wb = kw(b), wc = kw(c), wd = kw(d); vec3 col = (a * wa + b * wb + c * wc + d * wd) / (wa + wb + wc + wd);',
       '  float l = max(col.r, max(col.g, col.b)); gl_FragColor = vec4(col * smoothstep(uGlow * 0.55, uGlow * 1.6, l), 1.0); }'].join('\n'), { tA: { value: null }, uPx: { value: new T.Vector2() }, uGlow: { value: 1.5 } });
     P.down = pass(['uniform sampler2D tA; uniform vec2 uPx;', 'void main(){ vec3 c = texture2D(tA, vUv).rgb * 4.0;', '  c += texture2D(tA, vUv + vec2(-1.0, -1.0) * uPx).rgb + texture2D(tA, vUv + vec2(1.0, -1.0) * uPx).rgb + texture2D(tA, vUv + vec2(-1.0, 1.0) * uPx).rgb + texture2D(tA, vUv + vec2(1.0, 1.0) * uPx).rgb;', '  gl_FragColor = vec4(c / 8.0, 1.0); }'].join('\n'), { tA: { value: null }, uPx: { value: new T.Vector2() } });
@@ -342,7 +345,7 @@
       'uniform vec3 uFlash; uniform float uHurt; uniform float uLow; uniform float uTime; uniform vec3 uSpeed; uniform float uFade; uniform float uCharge;',
       'float luma(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }', 'vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }',
       'float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }', 'vec3 aaT(vec3 c){ return c / (1.0 + max(c.r, max(c.g, c.b))); }', 'vec3 aaI(vec3 c){ return c / max(1.0 - max(c.r, max(c.g, c.b)), 1e-4); }',
-      'vec3 scene(vec2 uv){', '  vec3 raw = texture2D(tA, uv).rgb; if (uAA < 0.5) return raw;', '  vec3 nw = aaT(texture2D(tA, uv + vec2(-1.0, -1.0) * uPx).rgb), ne = aaT(texture2D(tA, uv + vec2(1.0, -1.0) * uPx).rgb);', '  vec3 sw = aaT(texture2D(tA, uv + vec2(-1.0, 1.0) * uPx).rgb), se = aaT(texture2D(tA, uv + vec2(1.0, 1.0) * uPx).rgb);',
+      'vec3 scene(vec2 uv){', '  vec3 raw = texture2D(tA, uv).rgb; if (!(raw.r + raw.g + raw.b < 1e5)) return vec3(0.0); if (uAA < 0.5) return raw;', '  vec3 nw = aaT(texture2D(tA, uv + vec2(-1.0, -1.0) * uPx).rgb), ne = aaT(texture2D(tA, uv + vec2(1.0, -1.0) * uPx).rgb);', '  vec3 sw = aaT(texture2D(tA, uv + vec2(-1.0, 1.0) * uPx).rgb), se = aaT(texture2D(tA, uv + vec2(1.0, 1.0) * uPx).rgb);',
       '  float lM = luma(aaT(raw)), lNW = luma(nw), lNE = luma(ne), lSW = luma(sw), lSE = luma(se);', '  float lMin = min(lM, min(min(lNW, lNE), min(lSW, lSE))), lMax = max(lM, max(max(lNW, lNE), max(lSW, lSE)));', '  if (lMax - lMin < max(0.02, lMax * 0.11)) return raw;',
       '  vec2 dir = vec2(-((lNW + lNE) - (lSW + lSE)), (lNW + lSW) - (lNE + lSE));', '  dir = clamp(dir / (min(abs(dir.x), abs(dir.y)) + max((lNW + lNE + lSW + lSE) * 0.03125, 0.0078)), -8.0, 8.0) * uPx;',
       '  vec3 a = 0.5 * (aaT(texture2D(tA, uv - dir / 6.0).rgb) + aaT(texture2D(tA, uv + dir / 6.0).rgb));', '  vec3 b = a * 0.5 + 0.25 * (aaT(texture2D(tA, uv - dir * 0.5).rgb) + aaT(texture2D(tA, uv + dir * 0.5).rgb));', '  float lB = luma(b); return aaI((lB < lMin || lB > lMax) ? a : b);', '}',

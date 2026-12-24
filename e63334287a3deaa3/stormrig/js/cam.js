@@ -60,7 +60,8 @@
     tmp.set(M.clamp(lag.x.x, -2.4, 2.4), M.clamp(lag.y.x, -1.8, 1.8), M.clamp(lag.z.x, -2.4, 2.4)); at.copy(C.piv); var ll = tmp.length(); if (ll > .02) { tmp.divideScalar(ll); var hl = SR.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, ll + .3, THIN); if (hl) ll = Math.max(0, hl.t - .3); at.addScaledVector(tmp, ll); }
     // a giant close by: a step further off, so that both are in the picture
     var gd = 99; for (var gi = 0, GL = SR.G.foes; gi < GL.length; gi++) { var gf = GL[gi]; if (gf.big && gf.gives && gf.alive && !gf.hush) gd = Math.min(gd, gf.c.distanceTo(P.cpos)); } big = hold ? (gd < 12 ? 1 : 0) : M.damp(big, 1 - M.smooth(M.inv(9, 14, gd)), 1.6, dt);
-    var side = cur.side * (C.sideK == null ? 1 : C.sideK), up = cur.up + .25 * big, back = cur.back * (C.distK || 1) * (1 + .42 * big);
+    var side = cur.side * (C.sideK == null ? 1 : C.sideK), up = cur.up + .25 * big, back = cur.back * (C.distK || 1) * (1 + .42 * big), asp = cam.aspect;
+    if (asp < 1) { back *= 1 + .16 * M.smooth(M.inv(1, .5, asp)); var thin = Math.tan(cur.fov * Math.PI / 360) * Math.min(1.45, 1.05 / asp) * asp * .54 * back; side = M.clamp(side, -thin, thin); }   // an upright phone is narrow: whoever it follows stays in the picture
     // no room behind: it climbs and slides in behind the head, and looks over whoever it follows instead of at the rivets on their back
     if (cur.lift > .01 && back > 0) { var r = M.smooth(M.sat((back * .75 - feel(boom(side, up, back), back)) / 1.5)); if (hold || r >= rise) { rise = hold ? r : M.damp(rise, r, 7, dt); still = .5; } else if ((still -= dt) <= 0) rise = M.damp(rise, r, 1.8, dt); side *= 1 - .6 * rise; up += cur.lift * rise; } else rise = 0;
     // it draws in as a corner comes, and goes out again gently; and never through a wall
@@ -79,7 +80,7 @@
     } else {
       if (cinK > 0 && C.cut) cinK = 0; if (cinK > 0) { cinK = Math.max(0, cinK - dt / .7); var u2 = M.smooth(cinK); cam.position.lerpVectors(C.pos, cinP, u2); cam.quaternion.slerpQuaternions(camQ, C._cq, u2); fov = M.lerp(fov, C._cf, u2); } else { cam.position.copy(C.pos); cam.quaternion.copy(camQ); }
     }
-    var asp = cam.aspect; if (asp < 1) fov = Math.min(100, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * Math.min(1.45 + .6 * M.smooth(cinK), 1.05 / asp)) * 180 / Math.PI);   // an upright phone sees taller, not narrower; scenes and jobs, framed for a wide screen, wider still
+    if (asp < 1) fov = Math.min(100, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * Math.min(1.45 + .6 * M.smooth(cinK), 1.05 / asp)) * 180 / Math.PI);   // an upright phone sees taller, not narrower; scenes and jobs, framed for a wide screen, wider still
     if (Math.abs(cam.fov - fov) > .01) { cam.fov = fov; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); hold = 0;
     if (R.post) { var u3 = R.post.fin.uniforms.uSpeed.value; var sx = .5, sy = .5; tmp.copy(P.v); if (tmp.lengthSq() > 100 && !C.cine) { tmp.transformDirection(cam.matrixWorldInverse); if (tmp.z < -.05) { sx = M.clamp(.5 - .5 * tmp.x / tmp.z * cam.projectionMatrix.elements[0], .25, .75); sy = M.clamp(.5 - .5 * tmp.y / tmp.z * cam.projectionMatrix.elements[5], .25, .75); } else { sx = u3.x; sy = u3.y; } } u3.x = M.damp(u3.x, sx, 6, dt); u3.y = M.damp(u3.y, sy, 6, dt); R.speedK = C.cine ? (C.cine.cut ? .2 : M.damp(R.speedK, .2, 5, dt)) : M.damp(R.speedK, 1, 5, dt); }   // where the speed blur opens from; scenes get only a breath of it
   };

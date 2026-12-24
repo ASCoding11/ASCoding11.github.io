@@ -114,13 +114,14 @@
     RX = new Uint16Array(RV * 3); RG.setIndex(new T.BufferAttribute(RX, 1)); RG.index.setUsage(T.DynamicDrawUsage);
     var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() } }),
       vertexShader: ['attribute vec3 aDir; attribute vec4 aCol; attribute vec4 aSd; varying vec4 vC; varying vec4 vS; varying vec3 vD;', 'void main(){ vec4 mv = viewMatrix * vec4(position, 1.0); vec3 d = mat3(viewMatrix) * aDir; vec3 sd = cross(d, mv.xyz); float l = length(sd); sd = l > 1e-5 ? sd / l : vec3(1.0, 0.0, 0.0);',
-        ' float w = max(aSd.w > 2.5 ? min(aSd.y, 0.012 - mv.z * 0.013) : aSd.y, -mv.z * 0.0018); mv.xyz += sd * aSd.x * w; vC = aCol; vS = aSd; vC.a *= aSd.y / w * smoothstep(aSd.y * 1.2, aSd.y * 4.0 + 0.25, -mv.z); vD = position - cameraPosition; gl_Position = projectionMatrix * mv; }'].join('\n'),
+        // (one end of a strip may be behind the eye, and it may be nothing wide there: 0 / 0 is no number, and one such pixel makes a black hole in the glow)
+        ' float w = max(max(aSd.w > 2.5 ? min(aSd.y, 0.012 - mv.z * 0.013) : aSd.y, -mv.z * 0.0018), 1e-4); mv.xyz += sd * aSd.x * w; vC = aCol; vS = aSd; vC.a *= min(4.0, aSd.y / w) * smoothstep(aSd.y * 1.2, aSd.y * 4.0 + 0.25, -mv.z); vD = position - cameraPosition; gl_Position = projectionMatrix * mv; }'].join('\n'),
       fragmentShader: ['uniform float uT; uniform sampler2D tNoise; uniform vec3 uSun; uniform vec3 uAmb; varying vec4 vC; varying vec4 vS; varying vec3 vD;', HAZE,
-        'void main(){ float u = min(1.0, abs(vS.x)), f = hazeF(vD), a = 0.0; vec3 c;',      // (at the rim of a very thin one the middle of the pixel lies outside it)
-        ' if (vS.w < 0.5) { float g = 1.0 - u; g *= g; c = vC.rgb * g * vC.a * (1.0 - f); }',
-        ' else if (vS.w < 1.5) { float n = texture2D(tNoise, vec2(vS.z * 0.013 - uT * 2.1, vS.x * 0.22 + uT * 0.13)).r, n2 = texture2D(tNoise, vec2(vS.z * 0.04 - uT * 4.7, vS.x * 0.5 - uT * 0.31)).g; float core = smoothstep(0.42 + n * 0.12, 0.10, u), g = pow(max(0.0, 1.0 - u), 2.2); c = (vC.rgb * g * (0.45 + 1.1 * n * n2 * 2.0) + (vC.rgb * 0.45 + 3.2) * core * (0.75 + 0.5 * n2)) * vC.a * (1.0 - f * 0.7); }',
-        ' else if (vS.w < 2.5) { float ag = (vS.w - 2.0) * 2.22, n = texture2D(tNoise, vec2(vS.z * 0.09, vS.x * 0.18 + vS.z * 0.013)).r, m = texture2D(tNoise, vec2(vS.z * 0.034 + uT * 0.02, vS.x * 0.10 - vS.z * 0.021)).g; a = smoothstep(0.0, 0.75 - 0.2 * ag, (1.0 - u) - (1.0 - n) * (0.45 + 0.5 * ag) - max(0.0, 0.62 - m) * 2.4 * ag) * vC.a; c = mix(vC.rgb * (uAmb + uSun * (0.55 + 0.3 * vS.x)) * (0.72 + 0.56 * n), hazeC(vD), f) * a; }',
-        ' else { float core = smoothstep(0.24, 0.05, u), g = 1.0 - u; g = g * g * g; c = (vC.rgb * g * 0.5 + (vC.rgb * 0.5 + 2.4) * core) * vC.a * (1.0 - f * 0.6); }',
+        'void main(){ float u = min(1.0, abs(vS.x)), f = hazeF(vD), a = 0.0, al = max(0.0, vC.a); vec3 c;',      // (at the rim of a very thin one the middle of the pixel lies outside it)
+        ' if (vS.w < 0.5) { float g = 1.0 - u; g *= g; c = vC.rgb * g * al * (1.0 - f); }',
+        ' else if (vS.w < 1.5) { float n = texture2D(tNoise, vec2(vS.z * 0.013 - uT * 2.1, vS.x * 0.22 + uT * 0.13)).r, n2 = texture2D(tNoise, vec2(vS.z * 0.04 - uT * 4.7, vS.x * 0.5 - uT * 0.31)).g; float core = smoothstep(0.42 + n * 0.12, 0.10, u), g = pow(max(0.0, 1.0 - u), 2.2); c = (vC.rgb * g * (0.45 + 1.1 * n * n2 * 2.0) + (vC.rgb * 0.45 + 3.2) * core * (0.75 + 0.5 * n2)) * al * (1.0 - f * 0.7); }',
+        ' else if (vS.w < 2.5) { float ag = (vS.w - 2.0) * 2.22, n = texture2D(tNoise, vec2(vS.z * 0.09, vS.x * 0.18 + vS.z * 0.013)).r, m = texture2D(tNoise, vec2(vS.z * 0.034 + uT * 0.02, vS.x * 0.10 - vS.z * 0.021)).g; a = smoothstep(0.0, 0.75 - 0.2 * ag, (1.0 - u) - (1.0 - n) * (0.45 + 0.5 * ag) - max(0.0, 0.62 - m) * 2.4 * ag) * al; c = mix(vC.rgb * (uAmb + uSun * (0.55 + 0.3 * vS.x)) * (0.72 + 0.56 * n), hazeC(vD), f) * a; }',
+        ' else { float core = smoothstep(0.24, 0.05, u), g = 1.0 - u; g = g * g * g; c = (vC.rgb * g * 0.5 + (vC.rgb * 0.5 + 2.4) * core) * al * (1.0 - f * 0.6); }',
         ' gl_FragColor = vec4(c, a);', OUT, '}'].join('\n') }));
     RSM = new T.Mesh(RG, m); RSM.frustumCulled = false; RSM.renderOrder = 21; R.scene.add(RSM);
   }
@@ -155,14 +156,16 @@
   };
   // its oldest point goes; how long it was is kept, or the pattern along it would slide
   function lose(t) { var P = t.P; if (t.c > 1) t.s0 += Math.hypot(P[3] - P[0], P[4] - P[1], P[5] - P[2]); P.copyWithin(0, 3); t.B.copyWithin(0, 1); t.K.copyWithin(0, 1); t.c--; }
+  // how old a point is, 0..1. (Never below 0: B keeps only seven digits, so the newest one may lie a hair in the future, and the root of that is no number)
+  function old(t, j, L) { return Math.max(0, time - t.B[j]) / L; }
   // smoke does not stay where it was laid: it curls, a little more every moment, and rises
-  var curl = new Float32Array(180); function curled(t, L, w) { var P = t.P, n = t.c, i, j, u, a, h; if (curl.length < n * 3) curl = new Float32Array(n * 3); for (i = 0; i < n; i++) { j = i * 3; u = Math.min(1, (time - t.B[i]) / L); a = w * 2.3 * u * (1.2 - .4 * u); h = t.B[i] * 5.2 + t.sd; curl[j] = P[j] + Math.sin(h * 1.7 + u * 2) * a; curl[j + 1] = P[j + 1] + Math.sin(h * 1.13 + 1.3 - u) * a * .8 + u * u * w * 1.6; curl[j + 2] = P[j + 2] + Math.cos(h * 1.41 + u) * a; } return curl; }
+  var curl = new Float32Array(180); function curled(t, L, w) { var P = t.P, n = t.c, i, j, u, a, h; if (curl.length < n * 3) curl = new Float32Array(n * 3); for (i = 0; i < n; i++) { j = i * 3; u = Math.min(1, old(t, i, L)); a = w * 2.3 * u * (1.2 - .4 * u); h = t.B[i] * 5.2 + t.sd; curl[j] = P[j] + Math.sin(h * 1.7 + u * 2) * a; curl[j + 1] = P[j + 1] + Math.sin(h * 1.13 + 1.3 - u) * a * .8 + u * u * w * 1.6; curl[j + 2] = P[j + 2] + Math.cos(h * 1.41 + u) * a; } return curl; }
   // (o.near: metres from the eye within which it thins out: what runs past the camera is not to stand before the one who makes it)
   function away(t, j, n) { var c = R.camera.position, x = t.P[j * 3] - c.x, y = t.P[j * 3 + 1] - c.y, z = t.P[j * 3 + 2] - c.z; return M.smooth((Math.sqrt(x * x + y * y + z * z) - .5) / n); }
   function drawTrails() {
     for (var i = trails.length - 1; i >= 0; i--) {
       var t = trails[i], o = t.o, L = o.life; while (t.c && time - t.B[0] > L) lose(t); if (!t.c && !t.live) { trails.splice(i, 1); continue; } if (t.c < 2) continue;
-      strip(o.look === 2 ? curled(t, L, o.w) : t.P, t.c, function (j) { var u = (time - t.B[j]) / L; return o.look === 2 ? o.w * (0.35 + 2.3 * Math.sqrt(u)) : o.w * (1 - u * 0.75) * (0.3 + 0.7 * t.K[j]); }, o.col, function (j) { var u = (time - t.B[j]) / L; return (o.a == null ? 1 : o.a) * t.K[j] * (1 - u) * (o.look === 2 ? Math.min(1, u * 14) : 1) * (o.near ? away(t, j, o.near) : 1); }, o.look === 2 ? function (j) { return 2 + .45 * Math.min(1, (time - t.B[j]) / L); } : o.look || 0, t.s0);
+      strip(o.look === 2 ? curled(t, L, o.w) : t.P, t.c, function (j) { var u = old(t, j, L); return o.look === 2 ? o.w * (0.35 + 2.3 * Math.sqrt(u)) : o.w * (1 - u * 0.75) * (0.3 + 0.7 * t.K[j]); }, o.col, function (j) { var u = old(t, j, L); return (o.a == null ? 1 : o.a) * t.K[j] * (1 - u) * (o.look === 2 ? Math.min(1, u * 14) : 1) * (o.near ? away(t, j, o.near) : 1); }, o.look === 2 ? function (j) { return 2 + .45 * Math.min(1, old(t, j, L)); } : o.look || 0, t.s0);
     }
   }
 

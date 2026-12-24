@@ -19,6 +19,8 @@ triangles, and what it looks like. What they cannot: frame rate on a real laptop
   `HOOK=tests/hitch.js PORT=8080 node tests/whole.js 1 5 medium` should print no `PROGRAM` lines. Run it after adding a model, a material or a scene.
 * `steps.js` finds what stutters on a fast screen or in slow motion because it is drawn only where the last step left it:
   `HOOK=tests/steps.js PORT=8080 node tests/whole.js 1 5 low 0`. Run it after adding anything that moves. A rattle or two of a few pixels is all it should print.
+* `specks.js` finds black specks and shards: pixels whose light is no number, or less than nothing, and says whose they are.
+  `HOOK=tests/specks.js PORT=8080 node tests/whole.js 4 4 medium` (about ten minutes a chapter) should print no `SPECK` lines. Run it after touching a shader.
 * `ropes.js` tries a thousand landings for the men who come down ropes at the lift: none in the rock, none cut off, nothing in the rope's way.
   `PORT=8080 node tests/ropes.js`.
 * `page.js` the real page with its own clock and a real mouse: a new save and its opening, the end card, a knock-out, "Continue", and a

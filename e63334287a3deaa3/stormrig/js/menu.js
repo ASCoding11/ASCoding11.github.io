@@ -15,7 +15,7 @@
   // a pane that is too tall for the screen: its heading and its buttons stay, what is between them scrolls and fades out where it goes on
   function middle(el) {
     var k = Array.prototype.slice.call(el.children), a = 0, z = k.length; k.forEach(function (e, i) { if (e.tagName === 'H2') a = i + 1; }); while (z > a && k[z - 1].tagName === 'BUTTON') z--; if (!el.classList.contains('pane') || z <= a || z === k.length) return;
-    var m = h('div', 'mid'), f = function () { m.style.minHeight = Math.min(110, m.scrollHeight) + 'px'; m.classList.toggle('more', m.scrollHeight > m.clientHeight + (m.classList.contains('more') ? 34 : 4)); }; el.insertBefore(m, k[a]); k.slice(a, z).forEach(function (e) { m.appendChild(e); }); if (window.ResizeObserver) new ResizeObserver(f).observe(m); setTimeout(f, 0);
+    var m = h('div', 'mid'), f = function () { m.style.minHeight = Math.min(110, m.scrollHeight) + 'px'; m.classList.toggle('more', m.scrollHeight > m.clientHeight + (m.classList.contains('more') ? 34 : 4)); }; el.insertBefore(m, k[a]); k.slice(a, z).forEach(function (e) { m.appendChild(e); }); if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(f); }).observe(m); setTimeout(f, 0);
   }
   function show(name, el) { root.innerHTML = ''; N.at = name; root.className = name || ''; if (el) { middle(el); root.appendChild(el); var f = el.querySelector('[data-first],button'); if (f && !SR.touch) setTimeout(function () { f.focus({ preventScroll: true }); }, 40); } document.body.classList.toggle('menu', !!name); }
   N.init = function (host) {

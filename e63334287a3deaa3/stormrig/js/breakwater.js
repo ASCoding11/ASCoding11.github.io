@@ -265,8 +265,8 @@
   };
   // given back: once it is on its way to the lamp it does not miss, and it is seen from beside them: the flyer near, the giant far, and the light all the way between
   BW.fromSide = function (P) {
-    var L = this.L.p, d = V(), s = Cam.right.clone().setY(0).normalize(), t = 0, me = this, pos = V(), at = V(); P.beamAt = L; SR.Hud.bars(true); SR.Hud.tip(null);
-    this.blowCam = Cam.cine = { cut: true, cutOut: true, fov: 54, pos: function () { d.subVectors(L, P.cpos).normalize(); return pos.copy(P.cpos).addScaledVector(s, 6.6 + 1.2 * t).addScaledVector(d, -4.2).setY(P.cpos.y + 1.1 + .3 * t); }, at: function () { return at.copy(P.cpos).addScaledVector(d, 8.6).setY(P.cpos.y + d.y * 8.6 + .5); } };
+    var L = this.L.p, d = V(), s = Cam.right.clone().setY(0).normalize(), t = 0, me = this, up = R.camera.aspect < 1, pos = V(), at = V(); P.beamAt = L; SR.Hud.bars(true); SR.Hud.tip(null);
+    this.blowCam = Cam.cine = { cut: true, cutOut: true, fov: 54, pos: function () { d.subVectors(L, P.cpos).normalize(); return pos.copy(P.cpos).addScaledVector(s, up ? 4.0 + .4 * t : 6.6 + 1.2 * t).addScaledVector(d, up ? -8.4 : -4.2).setY(P.cpos.y + 1.1 + .3 * t); }, at: function () { return at.copy(P.cpos).addScaledVector(d, up ? 14 : 8.6).setY(P.cpos.y + d.y * (up ? 14 : 8.6) + .5); } };
     var q = SR.on('drawn', function (dt) { t += dt || 0; var mine = Cam.cine === me.blowCam; if (mine && P.S.beam > 0 && !P.dead && !(me.mode === 'dead' && me.mt > .5)) return; q(); if (mine) { Cam.cine = null; SR.Hud.bars(false); } me.blowCam = P.beamAt = null; });
   };
   BW.die = function () { this.alive = false; this.stage = 'dead'; this.hp = 0; this.go('dead'); this.tied = 0; var P = G.player; if (P) P.safe = 6; this.strikes.length = this.waves.length = 0; this.L.m = 'seek'; SR.hitstop(.2); SR.slow(.18, 1.6); SR.emit('ko', this); SR.emit('bwFall', this); snd('bwFall', this.c); };

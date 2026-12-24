@@ -44,7 +44,7 @@
         .replace('#include <skinnormal_vertex>', '#ifdef USE_SKINNING\n objectNormal = mat3( boneMatX ) * objectNormal;\n#endif')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\n vRz = _mat.x; vRp = _mat.w; vRg = vec3( _mat.y / 255., _mat.z / 255., 0. ); vRu = uv * 16.; vRo = position;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', [
-        '#include <common>', 'varying vec3 vRg; varying vec2 vRu; varying vec3 vRo; flat varying float vRz; flat varying float vRp;',
+        '#include <common>', 'varying vec3 vRg; varying vec2 vRu; varying vec3 vRo; flat varying float vRz; flat varying float vRp;\n' + SR.R.keep('vRg', 1),
         'uniform vec4 zA[' + n + ']; uniform vec4 zB[' + n + ']; uniform vec4 zC[' + n + ']; uniform sampler2D tWear; uniform vec4 uGlow[4]; uniform float uDirt; uniform float uWet; uniform float uCharge; uniform float uFlash; uniform vec4 uHit; uniform float uHitR; uniform vec3 uHero;',
         'vec4 rgA, rgB, rgC, rgW; float rgRough, rgMetal, rgCoat; vec3 rgGlow;',
         'float rgH( float n ) { return fract( sin( n * 12.9898 ) * 43758.5453 ); }'].join('\n'))
@@ -68,7 +68,7 @@
         .replace('#include <normal_fragment_maps>', [
           '#include <normal_fragment_maps>', '{ vec3 dpx = dFdx( vViewPosition ), dpy = dFdy( vViewPosition ); float hh = rgW.b * .00003 * step( .5, rgA.a ) - rgW.r * .00005; float fd = smoothstep( 9., 2.5, length( vViewPosition ) );',
           ' if ( rgC.z == 1. || rgC.z == 4. ) hh += wB.g * .0011 + rgW.g * .0008 + rgW.b * .00012;',
-          ' if ( fd > 0. ) { vec3 r1 = cross( dpy, normal ), r2 = cross( normal, dpx ); float dt = dot( dpx, r1 ); vec3 gr = sign( dt ) * ( dFdx( hh ) * r1 + dFdy( hh ) * r2 ); normal = normalize( mix( normal, normalize( abs( dt ) * normal + gr ), fd ) ); } }'].join('\n'))
+          ' if ( fd > 0. ) { vec3 r1 = cross( dpy, normal ), r2 = cross( normal, dpx ); float dt = dot( dpx, r1 ); vec3 gr = sign( dt ) * ( dFdx( hh ) * r1 + dFdy( hh ) * r2 ), nb = abs( dt ) * normal + gr; float nl = length( nb ); if ( nl > 1e-9 ) normal = normalize( mix( normal, nb / nl, fd ) ); } }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\n material.clearcoat = rgCoat;\n#endif')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += rgGlow' + (opts.facet ? ' * ( .10 + 1.7 * pow( 1. - saturate( dot( normal, normalize( vViewPosition ) ) ), 1.5 ) + .5 * smoothstep( .012, .0, length( vRo.xy ) ) )' : '') + ' + vec3( .6, .8, 1. ) * uFlash;\n'
           // a blow: the iron lights up round the place that was struck, along its edges, and is dark again before you have seen it (uHit: where, as the eye sees it, and how hard)
