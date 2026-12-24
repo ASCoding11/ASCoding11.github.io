@@ -206,13 +206,14 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
   - **Work by hand** (`D.HAND`, December 2026). Beside a shop that earns a trillion a second your own repairs used to
     be worth nothing from day 4 on, so everything you do yourself has a floor that is a share of the current income.
     Repairs: a fifth of what the shop earns in the seconds you worked, times the combo. Restoring a whole car takes at
-    least 30 s with any tools and pays three minutes of income on the spot; that prize grows back in about 3 hours,
-    away or not (`S.handW`). Contracts: 16 to 50 s of income more for your own part (`a.m`; races count whole). The
+    least 15 s with any tools (`car`), pays two fifths of what the shop earns meanwhile (`carShare`; without it fewer
+    cars made somebody who restores half a day slower than before) and pays three minutes of income on
+    the spot; that prize grows back in about 3 hours, away or not (`S.handW`). Contracts: 16 to 50 s of income more for your own part (`a.m`; races count whole). The
     crew steps back from the bay you stand at, also when a mechanic is hired for it, and comes back after 8 s without
     work. This money is `'hand'` in `earn`: it stays out of the averages it is sized by. Measured in ten minutes from
-    saves of days 2 to 14, against somebody who only watches: repairs x1.3, restoring x1.1 to x1.3, contracts x1.2 to
-    x1.7 (before: x1.00, x1.00, x1.2). With somebody who works like that all the time the Grand Arena stands on day
-    9.7 (9.4 to 10.4, six seeds; 10.3 before).
+    saves of days 2 to 14, against somebody who only watches: repairs x1.2 to x1.3, restoring x1.3 to x2.0, contracts
+    x1.4 to x2.2 (before: x1.00, x1.00, x1.2). With somebody who works like that all the time the Grand Arena stands on day
+    9.4 (9.4 to 9.6, six seeds; 10.3 before); with somebody who only does the bays without a mechanic on day 10.0 (10.2).
     chip with a draining bar shows it, and a banner appears at x1.5 and x2.0. Staff work never combos. The objective
     is separate (`core.combo.row`): 3 cars in a row by yourself, each within 25 s of the last, and it passes by
     itself once a mechanic holds every bay.
@@ -458,6 +459,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     mechanic of the bay you stand in, the restorers or the salespeople wait for you, until 45 seconds pass with
     nothing done there. The page sets `core.mine` every frame (`bay:0`, `resto`, `show` or nothing) and
     `core.jobs.yours` answers; it never holds while you are away or somewhere else, so a job you skip costs nothing.
+    The two restoring jobs count on `HAND.car` seconds a car and ask for 12 to 16 steps or 2 to 3 wrecks: 28 to 62 s.
     While you stand at the restoration bay, Auto-restore brings the wreck a job names in next. A wreck you buy
     yourself while such a job is open is left to you for three minutes (`D.WRECK_HOLD`), wherever you are. Gift
     boxes land sooner while a job wants them. At the showroom the 45 seconds only count while a buyer is there:

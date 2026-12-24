@@ -1402,7 +1402,7 @@
     head: ['💰', 'Head Start', function (l) { return L('Every run starts with {c} in the bank. A level you buy counts at once.', { c: money(D.POWERS.head.cash[l - 1]) }); }, function (l) { return money(D.POWERS.head.cash[l - 1]); }],
     shine: ['✨', 'Brighter Stars', function (l) { return L('Every Star is worth +{p}% income.', { p: Math.round((D.STAR.bonus + D.POWERS.shine.add * l) * 100) }); }, function (l) { return '+' + Math.round((D.STAR.bonus + D.POWERS.shine.add * l) * 100) + '%'; }],
     gear: ['⚙️', 'Greased Gear', function (l) { return L('The lift and the minecart move {p}% faster.', { p: Math.round(D.POWERS.gear.add * l * 100) }); }, function (l) { return Math.round(D.POWERS.gear.add * l * 100) + '%'; }],
-    arm: ['💪', 'Strong Arm', function (l) { return L('Every tap chips {n} nuggets.', { n: l + 1 }); }, function (l) { return String(l + 1); }],
+    arm: ['💪', 'Strong Arm', function (l) { return L('Every tap pays at least {p}% of what you earn in a second.', { p: Math.round(core.handShare(l) * 100) }); }, function (l) { return Math.round(core.handShare(l) * 100) + '%'; }],
     deal: ['🏷️', 'Haggler', function (l) { return L('New shafts and new mines cost {p}% less.', { p: Math.round(D.POWERS.deal.off * l * 100) }); }, function (l) { return Math.round(D.POWERS.deal.off * l * 100) + '%'; }],
     night: ['🌙', 'Night Shift', function (l) { var h = D.POWERS.night.hours * l; return h === 1 ? L('Away earnings count 1 more hour.') : L('Away earnings count {h} more hours.', { h: h }); }, function (l) { return '+' + D.POWERS.night.hours * l + ' h'; }]
   };

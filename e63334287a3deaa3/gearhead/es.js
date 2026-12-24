@@ -142,7 +142,7 @@
 
     // messages, prompts and panels
     'A boost ran out': 'Se terminó un impulso', 'A buyer is looking: walk up and press E to sell': 'Un comprador está mirando: acércate y pulsa E para vender', 'A buyer is looking: walk up and tap USE to sell': 'Un comprador está mirando: acércate y toca USAR para vender',
-    'Restored all by yourself: +{m}': 'Restaurado todo por ti: +{m}', 'Prize for doing it all yourself: {m} now.': 'Premio por hacerlo todo tú: {m} ahora.', 'It pays once a visit and grows back in about {n} hours.': 'Se paga una vez por visita y vuelve a crecer en unas {n} horas.',
+    'For your work on this car: +{m}': 'Por tu trabajo en este auto: +{m}', 'Restored all by yourself: +{m}': 'Restaurado todo por ti: +{m}', 'Prize for doing it all yourself: {m} now.': 'Premio por hacerlo todo tú: {m} ahora.', 'It pays once a visit and grows back in about {n} hours.': 'Se paga una vez por visita y vuelve a crecer en unas {n} horas.',
     '+{m} more if you fix {n} of them yourself': '+{m} más si arreglas {n} tú mismo', '+{m} more if you sell {n} of them yourself': '+{m} más si vendes {n} tú mismo', '+{m} more if you restore {n} of them all by yourself': '+{m} más si restauras {n} todo por ti mismo', '+{m} more for your own work: {k} of {n} by you': '+{m} más por tu propio trabajo: {k} de {n} hechos por ti', '+{m} more, it is your own work': '+{m} más, porque es trabajo tuyo',
     'A salesperson is closing the deal': 'Un vendedor está cerrando la venta',
     'Accept': 'Aceptar', 'Achievement: {a}': 'Logro: {a}', 'Achievements': 'Logros', 'Achievements, best race times and ghosts': 'Los logros, los mejores tiempos y los fantasmas',

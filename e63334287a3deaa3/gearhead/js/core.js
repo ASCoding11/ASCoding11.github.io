@@ -159,7 +159,7 @@
        nothing beside the big buildings. handSecs turns a claim (seconds worked, and the walk) into seconds paid: never more of them than
        have really gone by since the last pay, so faster tools or two jobs at once cannot run away with it. It is income of its own
        ('hand'): out of the averages it is sized by, or it would grow by itself. */
-    var handW = '', handAt = -1e9, handPaid = 0;   // where you stand, when you last did something there, up to when your time is paid
+    var handW = '', handAt = -1e9, handPaid = 0, restoSecs = 0;   // where you stand, when you last did something there, up to when your time is paid
     function atHand(where) { return !offAcc && core.mine === where && S.time - handAt < D.HAND.idle; }   // the crew steps back there
     function handSecs(claim) { var s = Math.max(0, Math.min(claim, S.time - handPaid)); handPaid = S.time; return s; }
     core.handRate = function () { return core.steadyRate() * core.boostMult(tnow()); };
@@ -589,7 +589,7 @@
       var need = core.restoreNeed() * D.RESTORE[r.stage].work;
       if (r.work >= need) { r.work = 0; r.stage++; r.paid = false; emit({ t: 'stage', stage: r.stage }); if (byMe) core.jobs.did('stage', { id: r.id, whole: r.stage >= D.RESTORE.length && helped !== r.uid }); }
     }
-    core.restoreWork = function (dt) { handAt = S.time; if (S.resto && !core.restoreReady()) { if (mineTill) mineTill = Math.max(mineTill, S.time + D.HAND.hold); } restoreAdd(Math.min(dt / D.HAND.car * core.restoreNeed(), dt * core.workMult() * core.restoreSpeed() * upMult('resgear')), true); return S.resto ? S.resto.stage : -1; };
+    core.restoreWork = function (dt) { handAt = S.time; if (S.resto && !core.restoreReady()) restoSecs += dt; if (S.resto && !core.restoreReady()) { if (mineTill) mineTill = Math.max(mineTill, S.time + D.HAND.hold); } restoreAdd(Math.min(dt / D.HAND.car * core.restoreNeed(), dt * core.workMult() * core.restoreSpeed() * upMult('resgear')), true); return S.resto ? S.resto.stage : -1; };
     core.restoreReady = function () { return !!(S.resto && S.resto.stage >= D.RESTORE.length); };
     core.finishRestore = function (keep) {
       if (!core.restoreReady()) return { ok: false };
@@ -598,11 +598,12 @@
       if (!r.help) car.h = 1;   // all your own work: it sells for more (D.TRADE.hand)
       if (keep) S.cars.push(car); else S.stock.push(car);
       // a car you brought back all by yourself: the prize that has grown since the last one (D.HAND.wholeMax)
-      var paid = r.help ? 0 : core.wholePrize();
-      if (paid) { S.handW = 0; earn(paid, 'hand', 'hand'); }
+      // and for the seconds you worked on it what a repair pays (D.HAND.share), if that is all there is
+      var prize = r.help ? 0 : core.wholePrize(), paid = Math.max(prize, restoSecs ? handSecs(restoSecs + D.HAND.walk) * D.HAND.carShare * core.handRate() : 0);
+      if (prize) S.handW = 0; if (paid) earn(paid, 'hand', 'hand'); restoSecs = 0;
       S.resto = null; S.stats.restore++; bump('restore', 1, car, !r.help);
       addRep(10 * CAR[r.id].tier);
-      emit({ t: 'restored', id: r.id, keep: !!keep, amt: paid, whole: !r.help });
+      emit({ t: 'restored', id: r.id, keep: !!keep, amt: paid, prize: prize > 0, whole: !r.help });
       return { ok: true };
     };
     function stepResto(dt) {

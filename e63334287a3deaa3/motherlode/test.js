@@ -692,8 +692,9 @@ function longGame(perks, seed, days) {
       if (t % 5 === 0) for (const m in at) if (play - at[m] < 300) R.share[m] = Math.max(R.share[m] || 0, c.mineShares()[m]);
       if (tap >= 0.5) { tap = 0; const m = S().cur, M = S().mines[m]; c.slackers(m).forEach(x => c.wake(m, x.kind, x.i));
         if (!c.yardAuto(m) && M.yard.ph === 'idle' && M.yard.pile > 0) c.tapYard(m); else if (!c.liftAuto(m) && M.lift.ph === 'idle' && !M.lift.cargo && M.shafts.some(s => s.bin > 0)) c.tapLift(m); else c.tapShaft(m, Math.max(0, M.shafts.findIndex(s => !s.mgr))); }
-      if (press < 2.5 || busy > 0) continue; press = 0;
-      if (c.starReady()) { c.prestige(); busy = 25; for (;;) { const id = D.POWER_ORDER.filter(k => c.powerCost(k)).sort((a, b) => c.powerCost(a) - c.powerCost(b))[0]; if (!id || !c.buyPower(id)) break; } dry = 0; continue; }
+      if (press < 2.5 || busy > 0) continue; press = perks.mega ? -3 * rng() : 0;   // (with every pass nothing else is left to chance)
+      // nobody starts again with one or two shafts to go; the script did, which made a run a day longer by luck
+      if (c.starReady() && !(perks.mega && S().mines.reduce((n, M) => n + (M.open ? M.shafts.length : 0), 0) >= 57)) { c.prestige(); busy = 25; for (;;) { const id = D.POWER_ORDER.filter(k => c.powerCost(k)).sort((a, b) => c.powerCost(a) - c.powerCost(b))[0]; if (!id || !c.buyPower(id)) break; } dry = 0; continue; }
       if (act()) dry = 0; else { dry += 2.5; if (play < 3 * 3600) R.dry = Math.max(R.dry, dry); }
       if (!R.built && S().mines.every((M, m) => M.shafts.length >= D.MINES[m].shafts)) R.built = day;
     }
@@ -702,18 +703,18 @@ function longGame(perks, seed, days) {
   return R;
 }
 {
-  const f = longGame({}, 4242, 16), all = longGame({ x2: 1, auto: 1, speed: 1, storage: 1, offline: 1, lift: 1, mega: 1, crew1: 1, crew2: 1, crew3: 1 }, 4242, 6), dd = o => Object.values(o).map(x => x.toFixed(1)).join(', ');
+  const f = longGame({}, 4242, 16), alls = [4242, 7, 31].map(s => longGame({ x2: 1, auto: 1, speed: 1, storage: 1, offline: 1, lift: 1, mega: 1, crew1: 1, crew2: 1, crew3: 1 }, s, 6)), all = alls[0], allB = alls.reduce((t, x) => t + (x.built || 6), 0) / 3, dd = o => Object.values(o).map(x => x.toFixed(1)).join(', ');
   console.log('long game, free: mines open on days ' + dd(f.open) + '; everything built on day ' + f.built.toFixed(1) + '; ' + f.legs.length + ' cash-ins (x' + Math.min(...f.legs).toFixed(1) + ' to x' + Math.max(...f.legs).toFixed(1) + '); Golden Headframe floors ' + f.tower.map(x => x.toFixed(1)).join(', ') + '; the most a new mine earns of the income in its first 5 minutes: ' + Object.values(f.share).map(x => Math.round(x * 100) + '%').join(', '));
-  console.log('long game, every pass: mines open on days ' + dd(all.open) + '; everything built on day ' + all.built.toFixed(1));
+  console.log('long game, every pass: mines open on days ' + dd(all.open) + '; everything built on day ' + alls.map(x => x.built.toFixed(1)).join(', '));
   ok(f.built >= 8.5 && f.built <= 14.5, 'free: everything is built in 9 to 14 days');   // (six seeds: 9.6 on average, it was 9.7 before a tap paid a share)
   ok(f.dry <= 60, 'something to press at least once a minute in the first three hours (longest wait ' + f.dry + ' s)');
   ok(Object.keys(f.open).length === 5 && Object.values(f.open).every((x, k, a) => k === 0 || x > a[k - 1]) && f.open[5] - f.open[4] > 1, 'mines open one at a time');
   ok(Object.values(f.share).filter(x => x > 0.9).length >= 4, 'within five minutes of play a new mine earns over 90% of the money, four times in five at the least: the ones before are small change');   // (one that opens just before a visit ends has had hardly any of them)
   ok(f.legs.length >= 10 && f.legs.every(x => x >= 1.45 && x < 8), 'each cash-in multiplies income by about 1.5 or more: a clear step, never a leap to the end');
   ok(f.tower.length >= 1 && f.tower[0] > f.built, 'and then the Golden Headframe');
-  // (3.2 days or 4.0: it sits on the edge between two visits, and a fiftieth of a second more or less per tap moves it over)
+  // (three players who hesitate, each differently: one alone is up to a day off, by where the last visit falls)
   // 2.7 days until December 2026; a finished mine's +25% brings the last shaft one visit closer (2.3), since passes finish mines sooner
-  ok(all.built >= 2.3 && all.built <= f.built / 2.2, 'every pass: at least twice as fast, and still days, not an afternoon');
+  ok(allB >= 2.3 && allB <= f.built / 2.8, 'every pass: at least twice as fast, and still days, not an afternoon');
 }
 
 // ---- every goal and every number, from $1 to the end of what a number can be, reads as a real amount
@@ -1067,6 +1068,16 @@ function longGame(perks, seed, days) {
   const r = c.idleRate(); let n = 0, got = 0; for (let i = 0; i < 600; i++) { c.step(0.1); if (i % 5 < 2) { got += c.tapShaft(0, 0); n++; } }
   ok(r > 0 && got / 60 / r > 0.3 && got / 60 / r < 0.5, 'four taps a second on the top shaft add 30 to 50% (' + (got / 60 / r).toFixed(2) + ')');
   got = 0; for (let i = 0; i < 600; i++) { c.step(0.1); for (let k = 0; k < 5; k++) got += c.tapShaft(0, 0); } ok(got / 60 / r < 0.6, 'and fifty a second not much more (' + (got / 60 / r).toFixed(2) + ')');
+  // and against a copy that nobody taps, in a mine where one shaft earns nearly all: everything a tap does counts, not only its nugget
+  const whole = tap => { const d = fresh(), M = d.S.mines[0]; d.S.stars = 50; d.S.pow.arm = 5; while (M.shafts.length < 6) M.shafts.push(Object.assign({}, M.shafts[0])); M.shafts.forEach((s, i) => { s.L = i === 5 ? 200 : 5; s.mgr = true; }); M.lift.L = M.yard.L = 600; M.lift.mgr = M.yard.mgr = true; d.setPerks({ auto: 1 });
+    for (let i = 0; i < 1200; i++) d.step(0.1); const was = d.S.totalEarn; for (let i = 0; i < 1800; i++) { d.step(0.1); if (tap && i % 5 < 2) d.tapShaft(0, 5); } return d.S.totalEarn - was; };
+  const all2 = whole(1) / whole(0); ok(all2 > 1.6 && all2 <= 2.1, 'tapping the shaft that earns the most is x2 at most with all it does: x' + all2.toFixed(2));
+  // the deepest shaft of the newest mine, right after a cash-in: its nugget was worth 3 to 6 times the whole company; x2 at most now, with Strong Arm too
+  const go = (stars, arm, shaft, per) => { const d = fresh(), M = d.S.mines[0]; d.S.stars = stars; d.S.pow.arm = arm; while (M.shafts.length < 6) M.shafts.push(Object.assign({}, M.shafts[0])); M.shafts.forEach(s => { s.L = 60; s.mgr = true; }); M.lift.L = M.yard.L = 300; d.setPerks({ auto: 1 });
+    for (let i = 0; i < 1200; i++) d.step(0.1); const r = d.idleRate(); let sum = 0; for (let i = 0; i < 600; i++) { d.step(0.1); if (i % 5 < 2) for (let k = 0; k < per; k++) sum += d.tapShaft(0, shaft); } return 1 + sum / 60 / r; };
+  const deep = [0, 5].map(a => go(50, a, 5, 1)), top = [0, 2, 5].map(a => go(50, a, 0, 1)), first = go(0, 5, 5, 1), fast = go(50, 5, 5, 9), show = a => a.map(x => 'x' + x.toFixed(2)).join(', ');
+  ok(deep.every(x => x > 1.3 && x <= 2.05), 'four taps a second on the deepest shaft, without and with Strong Arm: ' + show(deep)); ok(top[0] > 1.35 && top[1] > top[0] + 0.15 && top[2] > top[1] + 0.2 && top[2] <= 2.05, 'on the top shaft with Strong Arm 0, 2 and 5: ' + show(top));
+  ok(first > 4, 'before the first cash-in a tap is a nugget as before: x' + first.toFixed(2)); ok(fast < 3, 'an autoclicker gets no more than x' + fast.toFixed(2));
 }
 
 // ---- the first minutes of a player who hesitates (one press every 4 seconds or so, and buys what the goal says): always something new

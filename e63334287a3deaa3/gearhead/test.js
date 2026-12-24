@@ -1537,10 +1537,15 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     const s = rich('tower'), c = mk(s), mine = () => c.S.cust.find(x => x.st === 'bay' && x.bay === 0); c.mine = 'bay:0'; let quick = 0; for (let t = 0; t < 7; t += 0.1) { c.step(0.1); quick += c.ev.filter(e => e.t === 'jobdone' && e.bay === 0).length; c.ev.length = 0; }
     assert.ok(quick <= 1 && mine(), 'left to you: ' + quick); let n = 0; for (let t = 0; t < 90; t += 0.1) { c.step(0.1); n += c.ev.filter(e => e.t === 'jobdone' && e.bay === 0).length; c.ev.length = 0; } assert.ok(n > 2, 'and back after a while: ' + n);
   });
-  test('hand: a whole car takes half a minute with any tools, pays its prize at once, and the next prize has to grow back, away too', () => {
+  test('hand: a whole car takes a quarter of a minute with any tools, pays its prize at once, and the next prize has to grow back, away too', () => {
     const c = mk(rich('arena')); c.S.auto.resto = false; c.S.resto = null; c.S.cash = 1e30; c.S.up.gear = 200; c.mine = 'resto'; const one = () => { const w = c.wrecks().filter(w => c.trade(w.id)).pop(); assert.ok(c.buyWreck(w.id, true).ok); let t = 0; while (!c.restoreReady() && t < 200) { c.restoreWork(0.1); c.step(0.1); t += 0.1; } c.ev.length = 0; assert.ok(!c.S.resto.help); const r = c.handRate(); c.finishRestore(false); const e = c.ev.find(e => e.t === 'restored'); return [t, e.amt / r]; };
-    const a = one(), b = one(); assert.ok(a[0] > 28 && a[0] < 45, a[0] + ' s'); assert.ok(near(a[1], D.HAND.wholeMax, 5) || Math.abs(a[1] - D.HAND.wholeMax) < 5, 'three minutes of income: ' + a[1]); assert.ok(b[1] < 5, 'not twice: ' + b[1]);
+    const a = one(), b = one(); assert.ok(a[0] > 13 && a[0] < 25, a[0] + ' s'); assert.ok(near(a[1], D.HAND.wholeMax, 5) || Math.abs(a[1] - D.HAND.wholeMax) < 5, 'three minutes of income: ' + a[1]); assert.ok(b[1] < 12, 'not twice: ' + b[1]); assert.ok(b[1] > 0.3 * b[0], 'but the work itself is paid: ' + b[1]);
     c.S.handW = 0; c.touch(); const d = mk(JSON.parse(JSON.stringify(c.S)), c.clock.t + 4 * 3600e3); d.welcomeBack(); assert.ok(d.S.handW > D.HAND.wholeMax * 0.95, 'grown back: ' + d.S.handW);
+  });
+  test("today's restoring jobs are half a minute to a minute of work, going for the next wreck included", () => {
+    for (const step of ['hypershow', 'tower', 'arena']) for (const id of ['steps', 'wreck']) { const c = mk(rich(step)); c.S.cash = 1e30; c.S.up.gear = 200; const j = require('./js/jobs.js').LIST.find(x => x.id === id), a = j.a ? j.a(c, 3) : 0, n = j.n(c, a); c.S.auto.resto = false; c.S.resto = null; c.mine = 'resto'; let t = 0, left = n;
+      while (left > 0 && t < 600) { if (!c.S.resto) { t += 4; assert.ok(c.buyWreck(a || c.wrecks().filter(w => c.trade(w.id)).pop().id, true).ok); } const s = c.S.resto.stage; c.restoreWork(0.1); c.step(0.1); t += 0.1; if (id === 'steps') left -= c.S.resto.stage - s; if (c.restoreReady()) { c.finishRestore(false); if (id === 'wreck') left--; } }
+      assert.ok(t >= 25 && t <= 75, step + ', ' + id + ' x' + n + ': ' + t.toFixed(0) + ' s'); }
   });
   test('hand: a contract pays more for your own part of it, nothing more for the crew\'s, and says how much', () => {
     const done = f => { const c = mk(rich('tower')); c.S.contracts = { offer: [], active: [{ id: 'serve5', n: 0, g: 40 }], done: {} }; let e; for (let t = 0; t < 900 && !e; t += 0.1) { f && f(c); c.step(0.1); e = c.ev.find(e => e.t === 'contract'); c.ev.length = 0; } return e.cash / c.handRate(); };

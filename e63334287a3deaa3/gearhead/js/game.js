@@ -928,7 +928,7 @@
       if (e.t === 'gift' && !e.id) { world.showGift(e.spot); toast(tr('A gift box dropped on the lot!'), 'pink'); Au.sfx('pop'); }
       if (e.t === 'giftgone') world.showGift(null);
       if (e.t === 'sold') { var sp = life.dispSpot(e.uid) || L.DESK; floatText('+' + money(e.amt), sp.x, 2.8, sp.z, true); if (e.me) toast(tr('Sold a {c} for {m}', { c: CAR[e.id].name, m: money(e.amt) }), 'green'); Au.sfx('cash'); dirtyPanel = true; }
-      if (e.t === 'restored' && e.amt) { toast(tr('Restored all by yourself: +{m}', { m: money(e.amt) }), 'gold'); Au.sfx('win'); coinsFrom3D(L.RESTO.x, 1.6, L.RESTO.z, 12); }
+      if (e.t === 'restored' && e.amt) { toast(tr(e.prize ? 'Restored all by yourself: +{m}' : 'For your work on this car: +{m}', { m: money(e.amt) }), 'gold'); Au.sfx(e.prize ? 'win' : 'level'); coinsFrom3D(L.RESTO.x, 1.6, L.RESTO.z, 12); }
       if (e.t === 'contract') { toast(tr('Contract done: +{m}', { m: money(e.cash) }), 'gold'); Au.sfx('win'); coinsFromEl($('toasts'), 10); dirtyPanel = true; }
       if (e.t === 'obj') objDone(e);
       if (e.t === 'ach') { var a = D.ACHIEVEMENTS.filter(function (x) { return x.id === e.id; })[0]; toast(tr('Achievement: {a}', { a: tr(a.name) }) + (S.cycleN > 0 ? ' · ' + tr('+{n} FP', { n: D.ACH_FP }) : ''), 'gold'); }

@@ -193,7 +193,7 @@
     'Head Start': 'Ventaja inicial', 'Every run starts with {c} in the bank. A level you buy counts at once.': 'Cada vuelta empieza con {c} en el banco. El nivel que compras cuenta al momento.',
     'Brighter Stars': 'Estrellas más brillantes', 'Every Star is worth +{p}% income.': 'Cada Estrella vale +{p}% de ingresos.',
     'Greased Gear': 'Engranajes aceitados', 'The lift and the minecart move {p}% faster.': 'El ascensor y la vagoneta van un {p}% más rápido.',
-    'Strong Arm': 'Brazo fuerte', 'Every tap chips {n} nuggets.': 'Cada toque arranca {n} pepitas.',
+    'Strong Arm': 'Brazo fuerte', 'Every tap pays at least {p}% of what you earn in a second.': 'Cada toque paga al menos el {p}% de lo que ganas en un segundo.',
     'Haggler': 'Regateador', 'New shafts and new mines cost {p}% less.': 'Los pozos nuevos y las minas nuevas cuestan un {p}% menos.',
     'Night Shift': 'Turno de noche', 'Away earnings count 1 more hour.': 'Las ganancias en ausencia cuentan 1 hora más.', 'Away earnings count {h} more hours.': 'Las ganancias en ausencia cuentan {h} horas más.',
     // the deep mines and their ores

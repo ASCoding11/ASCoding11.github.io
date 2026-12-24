@@ -28,7 +28,7 @@
     return Math.max(c.changeover() + 2 + w / n / c.workMult(), 1 / c.arrivalRate());
   }
   function handSpeed(c) { return c.workMult() * c.restoreSpeed() * c.upMult('resgear'); }
-  function restoreTime(c, car) { return D.RESTORE_WORK(car) / handSpeed(c); }
+  function restoreTime(c, car) { return Math.max(D.HAND.car, D.RESTORE_WORK(car) / handSpeed(c)); }   // (a car takes HAND.car seconds at least, however good the tools)
   // wrecks one can pay for a few times over, that take no longer than two minutes each by hand; and the day's one of the best four
   function wrecks(c) { return c.wrecks().filter(function (w) { return c.trade(w.id) && c.wreckPrice(w.id) * 3 <= c.S.cash && restoreTime(c, w) <= 120; }).sort(function (a, b) { return a.price - b.price; }).slice(-4); }
   function wreck(c, day) { var w = wrecks(c); return w.length ? w[day % w.length].id : ''; }
@@ -53,8 +53,8 @@
     // in the garage
     { id: 'fix', g: 'shop', on: 'fix', n: function (c) { return between(5, 15, 130 / perCar(c)); }, t: 'Fix {n} cars yourself', how: 'Work at any bay with your own hands. The mechanic steps back while you are there.' },
     { id: 'row', g: 'shop', on: 'fix', gap: 12, n: function (c) { return between(5, 12, 90 / perCar(c)); }, ok: function (c) { return perCar(c) < 9; }, t: 'Fix {n} cars in a row', how: 'Each one within {s} seconds of the last. Stay in your bay: the mechanic steps back while you are there.' },
-    { id: 'steps', g: 'shop', on: 'stage', n: function (c) { return between(5, 20, 130 / stepTime(c)); }, ok: function (c) { return c.has('resto') && stepTime(c) < 60; }, t: 'Do {n} restoration steps yourself', how: 'Work at the restoration bay, on any wreck. The restorers step back while you are there.' },
-    { id: 'wreck', g: 'shop', on: 'stage', a: wreck, keep: function (c) { return c.has('resto'); }, hit: function (e, j) { return e.id === j.a && e.whole; }, v: function (c, j) { return { w: CAR[j.a] ? CAR[j.a].name : '' }; }, n: function (c, id) { var w = CAR[id]; return w ? between(2, Math.max(2, Math.min(8, Math.floor(c.S.cash / c.wreckPrice(id) / 1.5))), 130 / (restoreTime(c, w) + gap(c))) : 2; }, ok: function (c) { return wrecks(c).length > 0; }, t: 'Restore {n} {w} wrecks yourself', how: 'All five steps of each one must be yours. The restorers step back while you are there.' },
+    { id: 'steps', g: 'shop', on: 'stage', n: function (c) { return between(5, 20, 60 / stepTime(c)); }, ok: function (c) { return c.has('resto') && stepTime(c) < 60; }, t: 'Do {n} restoration steps yourself', how: 'Work at the restoration bay, on any wreck. The restorers step back while you are there.' },
+    { id: 'wreck', g: 'shop', on: 'stage', a: wreck, keep: function (c) { return c.has('resto'); }, hit: function (e, j) { return e.id === j.a && e.whole; }, v: function (c, j) { return { w: CAR[j.a] ? CAR[j.a].name : '' }; }, n: function (c, id) { var w = CAR[id]; return w ? between(2, Math.max(2, Math.min(8, Math.floor(c.S.cash / c.wreckPrice(id) / 1.5))), 60 / (restoreTime(c, w) + gap(c))) : 2; }, ok: function (c) { return wrecks(c).length > 0; }, t: 'Restore {n} {w} wrecks yourself', how: 'All five steps of each one must be yours. The restorers step back while you are there.' },
     // on the track
     { id: 'sprint', g: 'race', on: 'race', a: target('sprint'), v: secs, hit: under('sprint'), n: 2, t: 'Town Sprint in {q} seconds, {n} times', how: 'Drive into its start arch to begin. Every run inside the time counts.' },
     { id: 'ridge', g: 'race', on: 'race', a: target('ridge'), v: secs, hit: under('ridge'), n: 2, ok: function (c) { return c.has('track'); }, t: 'Ridge Circuit in {q} seconds, {n} times', how: 'Drive into its start arch to begin. Every run inside the time counts.' },

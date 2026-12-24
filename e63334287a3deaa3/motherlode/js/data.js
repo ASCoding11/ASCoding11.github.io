@@ -32,7 +32,9 @@
     first: [1000, 20000],                          // but the first two you build, Shafts 2 and 3 of the first mine, cost this
     mgr0: 60, mgrG: 9,                              // a shaft manager costs mult * mgr0 * mgrG^i (each shaft needs its own)
     nugget: 0.25, nuggetMin: 1, nuggetPerSec: 8,   // a tap chips nugget seconds of output (at least $1), at most 8 a second
-    hand: 0.1, handPerSec: 5,                     // but never less than hand seconds of what the whole company earns, for up to handPerSec taps a second over all shafts: 4 taps a second are x1.4, on any day
+    // From the first cash-in on, in seconds of what the whole company earns: a tap pays at least hand (handArm more for each Strong Arm)
+    // and at most handMax, for handPerSec taps a second over all shafts. Four taps a second: x1.4 on any shaft, x2 at the very most
+    hand: 0.1, handArm: 0.03, handMax: 0.25, handPerSec: 5,
     miners: [1, 10, 25, 50, 100, 200]              // a miner joins at each of these levels (up to 6)
   };
   // The lift: one cage that goes down stopping at each crate with ore until it is full, then comes up and tips it on the
@@ -209,7 +211,7 @@
   //          and so do the managers of the first shafts[L-1] shafts of every mine.
   //   shine  Brighter Stars: every Star is worth `add` more income (10% -> 11% ... 20%).
   //   gear   Greased Gear: the lift and the minecart move `add` faster per level.
-  //   arm    Strong Arm: a tap chips (1 + L) nuggets' worth.
+  //   arm    Strong Arm: a tap chips (1 + L) nuggets' worth, and is worth D.SHAFT.handArm more of all you earn.
   //   night  Night Shift: away earnings count `hours` more hours per level.
   //   deal   Haggler: new shafts and new mines cost `off` less per level.
   D.POWERS = {

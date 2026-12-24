@@ -62,13 +62,19 @@ and every 10th sale in Prism pays 3 times (`y.ec`, not saved).
 
 **Pacing** (December 2026), for a free player who makes three 12-minute visits a day and cashes in when the game
 says so: Ruby Ridge on day 1, Prism Deep around day 5, the last shaft around day 10 (8 to 10.3 over nine seeds, all
-bones dug up, none of the day's jobs done); with every pass from the first minute it is day 3.2. A new mine earns
+bones dug up, none of the day's jobs done); with every pass from the first minute it is day 2.7 (2.7 to 3.0 over 16 players who
+hesitate, each differently). One scripted player alone is up to a day off: the old one cashed in with one or two shafts
+to go, and an earlier version that earned more at every visit looked slower for it. A new mine earns
 over 90% of the money within five minutes.
 
 **A tap** chips a nugget worth a quarter second of its own shaft, which on any shaft but the deepest was nothing
 beside a big company; so from the first cash-in on it is worth at least a tenth of a second of what everything earns
 (`D.SHAFT.hand`, five taps a second over all shafts): four taps a second are x1.4 on every day measured (2 to 13;
-before: x1.01 to x1.05). The deepest shaft of the newest mine pays far more per tap, as it always did.
+before: x1.01 to x1.05). And at most a quarter of a second (`handMax`): the deepest shaft of the newest mine used to pay
+x2.9 to x7.4 for four taps a second, and is about x2 now (x1.7 to x2.2 on 26 saves of days 1 to 13). A tap hurries the
+miners too, but from the first cash-in on not those of a manager: that shaft earns most of the money, so it was another
+x2 on top. Before the first cash-in nothing is capped. Who only taps the deepest shaft has the last one on day 10.3
+(9.6 before December 2026, 8.6 without the cap), who plays normally on day 11.2.
 
 **A finished mine** (`D.FULL`, `core.fullMult(m)`, saved in `full` by mine id): build all 10 shafts of a mine once
 and everything it sells, nuggets too, is worth 25% more for good, and everything every other mine sells 10% more for
@@ -187,7 +193,8 @@ banner that counts the multiplier up.
 operator, driver and the first 1, 2, 4, 6, 8, 10 shaft managers of every mine work for free), Head Start (10: a run
 starts with $500 up to $3e16; a level bought pays the difference into the run that is going on, and it is not
 income), Brighter Stars (10: +1% per Star each), Greased Gear (6: lift and minecart +15% faster each), Strong Arm
-(5: one more nugget per tap each), Haggler (5: shafts and mines 10% cheaper each) and Night Shift (4: one more hour
+(5: a tap pays at least 13, 16, 19, 22, 25% of a second of all income in place of 10, `core.handShare`: four a second
+are x1.4 without it and x2 with all of it, on any shaft), Haggler (5: shafts and mines 10% cheaper each) and Night Shift (4: one more hour
 of away earnings each).
 
 **Saving:** `Tycoon.store('motherlode:v2', 1, migrate)`, every 5 s and on `pagehide`/`visibilitychange`, with a

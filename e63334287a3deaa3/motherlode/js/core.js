@@ -558,12 +558,15 @@
     core.tick = function (real) { return stepper(real); };
 
     // ---------------------------------------------------------------- taps
+    core.handShare = function (l) { return D.SHAFT.hand + D.SHAFT.handArm * (l == null ? powL('arm') : l); };
     core.tapShaft = function (m, i) {
       var M = S.mines[m]; if (!M || !M.open || !M.shafts[i]) return 0;
       var s = M.shafts[i];
       S.stats.taps++;
       if (s.slk > 0) { wake(m, 'shaft', i, -1, false); return 0; }
-      s.burst = 1;
+      // (it also hurries the miners; not those of a manager from the first cash-in on: the deepest shaft earns most of all there is, so
+      // twice as fast there was twice the income before the nugget even counted)
+      if (!(S.stars > 0 && isAuto(s))) s.burst = 1;
       if (!isAuto(s)) { if (s.ph === 'idle' && s.q < 1) s.q = 1; else if (s.q < 1) s.q = 1; }
       var got = 0;
       if (s.tok >= 1) {
@@ -571,9 +574,13 @@
         var v = Math.max(D.SHAFT.nuggetMin * MD(m).mult, rate(m, i, s.L) * D.SHAFT.nugget) * (rule(m).tap || 1) * (1 + powL('arm'));
         S.stats.nug += v;
         v *= saleMult() * fullMult(m);
-        // work by hand keeps paying: in a big company a tap is worth a share of what everything earns a second (D.SHAFT.hand), a few taps a second.
-        // From the first cash-in on: before it a tap is worth plenty as it is
-        if (handTok >= 1 && S.stars > 0) { handTok -= 1; v = Math.max(v, core.idleRate() * D.SHAFT.hand * (1 + 0.05 * powL('arm'))); }
+        // From the first cash-in on a tap is worth a share of what everything earns a second, on every shaft: at least D.SHAFT.hand
+        // (more with Strong Arm), so work by hand keeps paying, and at most D.SHAFT.handMax, so four taps a second never more than
+        // double it. Taps past handPerSec a second only get the small share. Before the first cash-in a tap is a nugget and no more
+        if (S.stars > 0) {
+          var own = handTok >= 1, lo = core.idleRate() * core.handShare(), hi = Math.max(core.fullRate() * (own ? D.SHAFT.handMax : D.SHAFT.hand), D.SHAFT.nuggetMin * MD(m).mult * (1 + powL('arm')) * saleMult());
+          if (own) handTok -= 1; v = Math.min(hi, own ? Math.max(v, lo) : v);
+        }
         got = earn(v, m, 'nugget');
         emit({ k: 'nugget', m: m, i: i, cash: got });
       }
