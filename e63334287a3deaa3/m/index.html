@@ -152,6 +152,8 @@ footer a{color:var(--ink-2)}
 @media (orientation:landscape){#turn{display:none}}
 #frame{flex:1;width:100%;border:0;display:block;background:var(--ground)}
 body.playing{overflow:hidden}
+/* nothing moves under an open game: it shares this page's thread */
+body.playing #home *,body.playing #home *::before,body.playing #home *::after{animation-play-state:paused!important}
 /* Party panel (party.js) and the other live panels: the home page's headings and buttons, as on the Back Room page (games.css). */
 body #party{padding-top:0;margin-bottom:18px}
 :is(#hotnow,#climbing,#playingnow,#party,#online,#leaderboards) h2{font-family:var(--head);font-weight:700;letter-spacing:-.03em;text-transform:none}
@@ -602,7 +604,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
 })();
 </script>
 <script src="/analytics/tracker.js" data-site="phone-games" defer></script>
-<script src="/e63334287a3deaa3/seasons.js?v=20261217a" defer></script>
+<script src="/e63334287a3deaa3/seasons.js?v=20261224a" defer></script>
 <script src="/e63334287a3deaa3/events.js" defer></script>
 </body>
 </html>

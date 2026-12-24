@@ -105,6 +105,14 @@ tab (`.gs-ask.gs-ask-sm`, in the section's colour) asks "Miss a puzzle we took a
 us button (`data-feedback-open="Puzzles: "`, which starts the suggestion box with that text; see `feedback.js`).
 There is no big Daily Puzzles card any more: the line above the covers (`.pz-h`) has today's progress
 (`#dailyToday`) and a link to the Daily Puzzles page (`daily/`), which has every listed daily puzzle and the streak.
+**The page rests under an open game (December 2026):** a game opened from here runs in a layer over the page and shares
+its thread, so anything still moving underneath takes time from every game. `openGame` on the home page and
+`ownOverlay` in party.js put `game-open` on `<html>` while the layer is up, and a rule in `games.css` pauses every
+animation in the page's header, sections, main and footer (toasts and dialogs added straight to `<body>` still move);
+the phone page does the same with `body.playing`. seasons.js stops its snow by itself. An endless animation on this page
+should only change `transform` or `opacity`: the Online dot's ring (`gc-live`) used to animate its shadow, which kept
+the browser restyling and repainting the cards 60 times a second, about a sixth of the main thread under every game.
+
 The puzzle covers aren't game cards, so Edit layout's sizes leave them alone. Each section is a
 `<section class="gs gs-<name>">` (`gs-cars`, `gs-shooters`, `gs-parkour`, `gs-partygames`, `gs-puzzles`,
 `gs-arcade`; not `gs-party`, because layout.js names a section's block after its class and `party` is the Party
