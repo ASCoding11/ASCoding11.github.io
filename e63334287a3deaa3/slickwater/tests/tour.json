@@ -674,5 +674,6 @@
 {"area": "chelsea", "name": "The little cemetery on 21st Street", "at": [219, 2, 1919, 180, -2]},
 {"area": "downtown", "name": "The old post office over the painted lot, Vesey Street", "at": [512, 1.7, 5512, 30, 12]},
 {"area": "downtown", "name": "The footbridge over Trinity Place", "at": [668, 1.7, 5948, 20, 10]},
+{"area": "eastside", "name": "48th Street east of Third, stoops and trees", "at": [1290, 1.8, -248, 90, 10]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
