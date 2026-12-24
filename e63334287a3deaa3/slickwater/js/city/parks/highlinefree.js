@@ -6,6 +6,8 @@
 (function () {
   'use strict';
   var N = RP.LowerEast && RP.LowerEast.NEW; if (!N) return;
+  // the washrooms of three parks, which the parks build (see heraldfree.js)
+  [[1247.7, 4774], [1649.9, 5035.3], [1950.3, 4890.5]].forEach(function (q) { for (var i = N.length - 1; i >= 0; i--) if (N[i][1] === q[0] && N[i][2] === q[1]) N.splice(i, 1); });
   function of(name) { return N.filter(function (r) { return r[0] === name; })[0]; }
   function high(l, x0, z0, x1, z1) { for (var i = 0, q = l[2]; i < q.length; i += 2) if (q[i] < x0 || q[i] > x1 || q[i + 1] < z0 || q[i + 1] > z1) return false; return true; }   // (all of it in this box)
   var a = of('509 West 20'), b = of('450 West 17'), q, i;
