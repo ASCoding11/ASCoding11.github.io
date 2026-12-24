@@ -85,17 +85,17 @@
   }
   // The Founder's Car as a look: put on or tried out it comes and stands beside you; put away, the car from before is back. At the
   // start of a visit (the first call) it only comes if it was the car you left in.
-  var lookN = 0, carOn = false, carWas = 0;
+  var lookN = 0, carOn = false;   // (SET.carWas: the last car of your own you had out, kept in the save)
   function founderLook(on) {
     var first = !lookN++; if (on === carOn) return;   // (another look was changed)
     carOn = on; core.lookCar(on); dirtyPanel = true;
     if (on && (!first || lastUid === 9)) {
       if (P.mode === 'drive') exitCar();
-      if (CARX.uid !== 9) carWas = CARX.uid;
       var st = carStats(9), at = first ? CARX.s : world.carSpot(P.x, P.z, st.len, st.wid, life.carCircles()) || L.HOMECAR; spawnCar(9, at.x, at.z, at.yaw);
     } else noFounder();
   }
-  function noFounder() { if (!core.findCar(CARX.uid)) { if (P.mode === 'drive') exitCar(); var s = CARX.s; spawnCar(core.findCar(carWas) ? carWas : S.cars[0].uid, s.x, s.z, s.yaw); } }
+  function ownCar() { return core.findCar(SET.carWas) ? SET.carWas : S.cars[0].uid; }
+  function noFounder() { if (!core.findCar(CARX.uid)) { if (P.mode === 'drive') exitCar(); var s = CARX.s; spawnCar(ownCar(), s.x, s.z, s.yaw); } }
   // it trots after you, a step behind and to one side, sits when you stop, and waits out of sight while you drive
   function stepPet(dt, t) {
     if (!pet) return;
@@ -120,10 +120,10 @@
     if (CARX) scene.remove(CARX.g);
     var g = M.car(c.id, c.c); scene.add(g);
     CARX = { uid: c.uid, id: c.id, g: g, s: GH.Cars.newState(x, z, yaw), st: carStats(c.uid), key: JSON.stringify(c.c) };
-    SET.car = c.uid; place();
+    SET.car = c.uid; if (c.uid !== 9) SET.carWas = c.uid; place();
   }
   function place() { var s = CARX.s; CARX.g.position.set(s.x, 0, s.z); CARX.g.rotation.y = s.yaw; }
-  spawnCar(core.findCar(lastUid) ? lastUid : S.cars[0].uid, L.HOMECAR.x, L.HOMECAR.z, L.HOMECAR.yaw);
+  spawnCar(core.findCar(lastUid) ? lastUid : ownCar(), L.HOMECAR.x, L.HOMECAR.z, L.HOMECAR.yaw);
   function carCircles() { if (!CARX || P.mode === 'drive') return []; var s = CARX.s, fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), h = CARX.st.len / 2 - 0.9; return [{ x: s.x + fx * h, z: s.z + fz * h, r: 1 }, { x: s.x, z: s.z, r: 1 }, { x: s.x - fx * h, z: s.z - fz * h, r: 1 }]; }
 
   // ---------- quality
@@ -317,6 +317,7 @@
   }
   function enterCar() {
     if (!CARX) return;
+    if (CARX.uid === 9) CARX.st = carStats(9);   // the best of your cars may be a better one by now
     P.mode = 'drive'; pg.visible = false; document.body.classList.add('drive'); Au.sfx('door'); Au.drive(true);
     cam.yaw = CARX.s.yaw + Math.PI; cam.pitch = 0.3; cam.dist = Math.max(cam.dist, 8 + CARX.st.len * 0.4);
     S.stats.drove++;
@@ -1332,7 +1333,7 @@
     if (a === 'wreck') { r = core.buyWreck(x, true); if (r.ok) { Au.sfx('build'); toast(tr('The wreck is in the restoration bay')); } }
     if (a === 'rkeep' || a === 'rsell') { r = core.finishRestore(a === 'rkeep'); if (r.ok) Au.sfx('win'); }
     if (a === 'cpick') custUid = +x;
-    if (a === 'cset') { r = core.customize(custUid, x, +y); if (r.ok) { Au.sfx('spray'); if (CARX && CARX.uid === custUid) refreshCar(); } }
+    if (a === 'cset') { r = core.customize(custUid, x, +y); if (r.ok) { Au.sfx('spray'); if (CARX && (CARX.uid === custUid || CARX.uid === 9)) refreshCar(); } }
     if (a === 'cacc') r = core.acceptContract(x);
     if (a === 'cdrop') core.dropContract(x);
     if (a === 'fbuy') { r = core.founderBuy(x); if (r.ok) Au.sfx('level'); }

@@ -156,7 +156,7 @@
     if (confetti.length > 260) confetti.splice(0, confetti.length - 260);
   }
   // ---------------------------------------------------------------- the banner for big moments
-  var cineEl = q('#cine'), cineT = 0;
+  var cineEl = q('#cine'), cineT = 0, cineTill = 0;
   function flash() { if (calm()) return; cineEl.hidden = false; cineEl.classList.remove('flash'); void cineEl.offsetWidth; cineEl.classList.add('flash'); clearTimeout(cineT); cineT = setTimeout(cineOff, 700); }
   function cineOff() { if (cineEl.classList.contains('go')) return; cineEl.hidden = true; cineEl.classList.remove('flash'); }
   // kicker (small label), title (big), sub (one line under it). o: { sec, sm (smaller, higher up), star (gold), flash }
@@ -165,6 +165,7 @@
     q('#cineK').textContent = kicker || ''; q('#cineT').textContent = title || ''; q('#cineS').textContent = sub || '';
     cineEl.hidden = false; cineEl.className = ''; void cineEl.offsetWidth;
     var sec = o.sec || 2.4; cineEl.style.setProperty('--cd', sec + 's');
+    cineTill = Date.now() + sec * 1000 + 60; if (VH < 500 && backToast()) nextToast();   // (a low screen: the banner lies over the messages, so they come after it)
     cineEl.className = 'go' + (o.sm ? ' sm' : '') + (o.star ? ' star' : '') + (o.flash ? ' flash' : '');
     clearTimeout(cineT); cineT = setTimeout(function () { cineEl.className = ''; cineEl.hidden = true; }, sec * 1000 + 60);
   }
@@ -646,7 +647,7 @@
     if (b) { var pu = calm() ? 0 : Math.sin(tNow * 4) * 2; A.button(g, x + w / 2 - 88, y + h - 26 + pu, 176, 34, 'up'); A.text(g, '🦴 ' + (n > 1 ? L('{n} bones waiting', { n: n }) : L('A bone is waiting')), x + w / 2, y + h - 9 + pu, 15, '#fff'); }
     addHit(x, y, w, h + 14, openDig, 2);
   }
-  function openDig() { closePanel(); if (!modalEl.hidden) closeModal(); if (dv.open()) { digSeen = true; toasts.innerHTML = ''; clearTimeout(cineT); cineEl.className = ''; cineEl.hidden = true; } }
+  function openDig() { closePanel(); if (!modalEl.hidden) closeModal(); if (dv.open()) { digSeen = true; backToast(); clearTimeout(cineT); cineTill = 0; cineEl.className = ''; cineEl.hidden = true; } }
   // The Golden Headframe's sign, under the last shaft of a finished mine: its next floor and the price.
   function drawTowerSign(i) {
     var y0 = i * ROW, cost = core.towerCost(), can = S().cash >= cost, x = 130, w = 340, h = 112, y = y0 + 26, bob = can ? Math.sin(tNow * 4) * 3 : 0, nv = vis.nope;
@@ -1009,9 +1010,12 @@
     while (tq.length > D.TOAST.queue) tq.shift();
     if (!tBusy) nextToast();
   }
+  // a message already up goes back to the front of the line, to be said again. Its own timer then does nothing, so tBusy must not stay on
+  function backToast() { if (!tBusy || !toasts.firstChild) return false; toasts.innerHTML = ''; tq.unshift(tCur); tBusy = false; return true; }
   function nextToast() {
     if (dv.isOpen() || welcoming) { tBusy = false; return; }   // nor under the welcome-back card
     var now = Date.now();
+    if (VH < 500 && now < cineTill) { tBusy = true; setTimeout(function () { tq.forEach(function (x) { x.at = Date.now(); }); nextToast(); }, cineTill - now); return; }
     while (tq.length && now - tq[0].at > D.TOAST.stale * 1000) tq.shift();
     var t = tq.shift(); if (!t) { tBusy = false; return; }
     tBusy = true; tCur = t;
@@ -1528,7 +1532,7 @@
       '<button class="cb y shine" id="wGo">' + esc(L('Collect!')) + '</button>' +
       '<button class="cb adw" id="wAd" type="button" data-no-ad-refresh hidden><span class="tv" aria-hidden="true">📺</span>' + esc(L('Watch ad: +25%')) + '<small class="adt">' + esc(L('AD')) + '</small></button></div>';
     openModal(L('Welcome back'), html, true); welcoming = true;
-    if (tBusy && toasts.firstChild) { toasts.innerHTML = ''; tq.unshift(tCur); tBusy = false; }   // a message already up is said again when the card is gone
+    backToast();   // a message already up is said again when the card is gone
     hold = res.cash;                                        // the counter waits, then counts up as the coins land
     roll(q('#wAmt'), 0, res.cash, 900, function (v) { return '+' + money(v); });
     function collect() { welcoming = false; tq.forEach(function (x) { x.at = Date.now(); }); if (!tBusy) nextToast(); welcomeAd = null; core.youFirst(); hold = 0; flyCoins(WW / 2, camY + VH / SC / 2, 24); party(110); kick(0.4); AU.play('welcome'); }

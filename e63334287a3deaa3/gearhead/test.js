@@ -909,6 +909,18 @@ test('objectives go on to the end of the game: each can be done without a pass, 
   run(c, 40); assert.strictEqual(c.objective(), null);
 });
 
+test('founding: the goals it wins, and the other late ones you count, put no money worth a word into a new company', () => {
+  const at = id => D.OBJECTIVES.findIndex(o => o.id === id);
+  for (const o of D.OBJECTIVES.filter(o => o.k && o.k !== 'cars')) { const c = mk(); buildAll(c, 'valley'); run(c, 5); c.S.life = 1e17; c.S.obj = at(o.id);
+    if (o.k === 'found') { c.S.stats.prestige = o.n - 1; run(c, 1); } assert.ok(c.prestige().ok); const start = c.S.cash; if (o.k === 'cups') c.S.cups = o.n; else if (o.k === 'barn') c.barn.done = () => o.n; else if (o.k !== 'found') c.S.stats[o.k] = o.n;
+    run(c, 2); assert.ok(c.S.obj > at(o.id), o.id + ' is done'); assert.ok(c.S.cash - start < 5000, o.id + ' put in ' + (c.S.cash - start)); }
+  const c = mk(); buildAll(c, 'estate'); run(c, 30); assert.ok(c.objCash(D.OBJECTIVES[at('gifts200')]) > 1e6, 'in a big one they pay as before');
+});
+test('the Founder\'s Car: put away, the last car of your own you had out is back, after a reload too', () => {
+  const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'); assert.ok(/SET\.car = c\.uid; if \(c\.uid !== 9\) SET\.carWas = c\.uid;/.test(g) && /spawnCar\(core\.findCar\(lastUid\) \? lastUid : ownCar\(\),/.test(g));
+  const own = new Function('SET', 'core', 'S', g.match(/  function ownCar\(\) \{.*\}\n/)[0] + 'return ownCar();'), cars = [{ uid: 1 }, { uid: 12 }], core = { findCar: u => cars.find(c => c.uid === u) };
+  assert.strictEqual(own({ carWas: 12 }, core, { cars }), 12); [undefined, 77, '<b>'].forEach(x => assert.strictEqual(own({ carWas: x }, core, { cars }), 1));
+});
 test('a new company: a big building or a Cup you can pay for goes first, and the card says so', () => {
   const c = mk(); buildAll(c, 'valley'); c.S.life = 1e17; assert.ok(c.foundInfo().worth);
   const n = c.nextBuild(), p = D.PADS.find(q => q.id === n.id); assert.ok(p.big, p.id); c.S.cash = 0; c.S.till = 0; assert.strictEqual(c.timeTo(1e30) > D.FIRST && c.foundFirst(), c.timeTo(c.padCost(p.id)) <= D.FIRST ? c.foundFirst() : null);
@@ -1551,6 +1563,12 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     for (const step of ['hypershow', 'tower', 'arena']) for (const id of ['steps', 'wreck']) { const c = mk(rich(step)); c.S.cash = 1e30; c.S.up.gear = 200; const j = require('./js/jobs.js').LIST.find(x => x.id === id), a = j.a ? j.a(c, 3) : 0, n = j.n(c, a); c.S.auto.resto = false; c.S.resto = null; c.mine = 'resto'; let t = 0, left = n;
       while (left > 0 && t < 600) { if (!c.S.resto) { t += 4; assert.ok(c.buyWreck(a || c.wrecks().filter(w => c.trade(w.id)).pop().id, true).ok); } const s = c.S.resto.stage; c.restoreWork(0.1); c.step(0.1); t += 0.1; if (id === 'steps') left -= c.S.resto.stage - s; if (c.restoreReady()) { c.finishRestore(false); if (id === 'wreck') left--; } }
       assert.ok(t >= 25 && t <= 75, step + ', ' + id + ' x' + n + ': ' + t.toFixed(0) + ' s'); }
+  });
+  test('hand: holding Use at a wreck whose parts you cannot pay is no work, and is not paid', () => {
+    const pay = idle => { const c = mk(rich('arena')); c.S.auto.resto = false; c.S.resto = null; c.S.handW = 0; c.S.cash = 1e30; c.mine = 'resto'; assert.ok(c.buyWreck(c.wrecks().filter(w => c.trade(w.id)).pop().id, true).ok);
+      if (idle) { c.S.cash = c.S.till = 0; c.hold = true; for (let i = 0; i < 600; i++) { c.S.cash = 0; c.restoreWork(0.1); c.step(0.1); } assert.strictEqual(c.S.resto.stage + c.S.resto.work, 0); c.S.cash = 1e30; }
+      while (!c.restoreReady()) { c.restoreWork(0.1); c.step(0.1); } c.S.handW = 0; c.ev.length = 0; const r = c.handRate(); c.finishRestore(false); return c.ev.find(e => e.t === 'restored').amt / r; };
+    const a = pay(false), b = pay(true); assert.ok(a > 4 && Math.abs(a - b) < 1.5, a + ' and ' + b + ' s of income');
   });
   test('hand: a car you are restoring stays yours over a reload, also one the crew brought in', () => {
     const sec = (c, n) => { for (let i = 0; i < n * 10; i++) c.step(0.1); };

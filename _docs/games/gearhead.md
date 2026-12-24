@@ -21,7 +21,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
 - **Files.**
   - `index.html`: markup, styles, HUD, panels and touch controls.
   - `es.js`: its Spanish, through `BackRoomLang.add`.
-  - `test.js`: `node e63334287a3deaa3/gearhead/test.js`, 208 tests of the economy and saving with no browser (about
+  - `test.js`: `node e63334287a3deaa3/gearhead/test.js`, 218 tests of the economy and saving with no browser (about
     a minute), including the town itself (the real `world.js`: every place can be reached as it opens, the arrow's
     ways, the camera, the low walls), the old barn (its rules, and that every shape, part and word of its cars is
     there), today's jobs, the next step (`core.aim`), the box up top, contracts, the music's note lists, the words
@@ -35,7 +35,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       races, contracts, 9 Founder upgrades (with `LEGACY`, `FOUND_POW` and `FOUND_MIN` for the Founder bonus), `CUP`
       (the Grand Cups), `PERK` (what each pass adds to sales), 71 objectives with rewards (after `aurora` the long way
       to the end of the game: late buildings and things you count, `k` and `n`, `core.objCount`; they pay `OBJ_LATE`
-      seconds of income, one done early goes by without a word, and no car goal may ask for more than the 29 cars
+      seconds of income, the counted ones with no least amount, because some are won in the first minutes of a new
+      company; one done early goes by without a word, and no car goal may ask for more than the 29 cars
       there are without a pass; `opt`: only a suggestion,
       dropped once the one after it is done; `ready`: what the founding goal says while the gold button shows),
       `CAR_STEPS`, `CAR_BONUS` and `TRADE` (what a car of your own adds, what a sold one brings),
@@ -203,6 +204,9 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     no real brands.
 - **The rush.**
   - **Combo** (`D.COMBO`): each car you finish yourself within 9 s of the last adds x0.1 to its pay, up to x2.0. A
+    chip with a draining bar shows it, and a banner appears at x1.5 and x2.0. Staff work never combos. The objective
+    is separate (`core.combo.row`): 3 cars in a row by yourself, each within 25 s of the last, and it passes by
+    itself once a mechanic holds every bay.
   - **Work by hand** (`D.HAND`, December 2026). Beside a shop that earns a trillion a second your own repairs used to
     be worth nothing from day 4 on, so everything you do yourself has a floor that is a share of the current income.
     Repairs: a fifth of what the shop earns in the seconds you worked, times the combo. Restoring a whole car takes at
@@ -214,9 +218,6 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     saves of days 2 to 14, against somebody who only watches: repairs x1.2 to x1.3, restoring x1.3 to x2.0, contracts
     x1.4 to x2.2 (before: x1.00, x1.00, x1.2). With somebody who works like that all the time the Grand Arena stands on day
     9.4 (9.4 to 9.6, six seeds; 10.3 before); with somebody who only does the bays without a mechanic on day 10.0 (10.2).
-    chip with a draining bar shows it, and a banner appears at x1.5 and x2.0. Staff work never combos. The objective
-    is separate (`core.combo.row`): 3 cars in a row by yourself, each within 25 s of the last, and it passes by
-    itself once a mechanic holds every bay.
   - **Lucky customer** (`D.LUCKY`): every 70–130 s of play the next customer is a golden car with a LUCKY tag and
     sparkles. It pays 4x plus a tip of 20 s of what the business earns now (`core.liveRate`, at least $50; the tip
     is its own income source, `tip`), and triples the reputation.

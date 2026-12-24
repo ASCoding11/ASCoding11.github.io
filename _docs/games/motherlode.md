@@ -239,7 +239,8 @@ button only once it is useful: Crew after the first hire, Mines from the 5th sha
 Crew is kept from the start, `.wait`, so Crew never moves), Shop and the 2x boost only while the shop is open.
 Toasts come one at a time (`D.TOAST`: 2.2 s each, at most 3 waiting, older than 6 s dropped) as small pills, placed
 by `placeToasts` each time and while they stay: inside the top bar's band on a computer, just under the goal box on
-a phone, always clear of the box, an open panel and a glowing crystal; none come while the dig is open.
+a phone, always clear of the box, an open panel and a glowing crystal; none come while the dig is open, and on a low screen
+(under 500 px) none under a banner, which lies over them: they wait, and one already up is said again (`backToast`).
 
 **One box, two lines:** the goal, and under it (beside it with the phone sideways, when both fit) whichever matters
 now (`secondLine`): a new dig until it has been looked at, the job or the bone you are in the middle of (its count
@@ -311,7 +312,7 @@ Only the player's presses count, never a manager, a hired hand, the foreman or t
 minutes** of x2, as an ad does, and all three a tenth of the Stars the next cash-in would give, at least 1 (what
 longer boosts do to the pace is at the top of `js/jobs.js`).
 
-**Tests:** `node e63334287a3deaa3/motherlode/test.js` (477 checks, including what a cash-in gives, keeps and says,
+**Tests:** `node e63334287a3deaa3/motherlode/test.js` (508 checks, including what a cash-in gives, keeps and says,
 the Foreman's four rules in the very situations that used to go wrong, today's jobs, the dig (when bones come, the
 order of its three jobs, that every bone can be done, how long one takes, the save), a finished mine's 25%, the goal
 box and where toasts go, a tune per mine, every bone drawn, a save's age through the real `Tycoon.store`, boosts

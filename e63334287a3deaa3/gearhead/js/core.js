@@ -583,14 +583,15 @@
     }
     var helped = 0;
     function restoreAdd(amount, byMe) {
-      var r = S.resto; if (!r || r.stage >= D.RESTORE.length) return;
-      if (!payParts()) return;
+      var r = S.resto; if (!r || r.stage >= D.RESTORE.length) return false;
+      if (!payParts()) return false;
       if (!byMe) { helped = r.uid; r.help = 1; }   // a restorer had a hand in this one
       r.work += amount;
       var need = core.restoreNeed() * D.RESTORE[r.stage].work;
       if (r.work >= need) { r.work = 0; r.stage++; r.paid = false; emit({ t: 'stage', stage: r.stage }); if (byMe) core.jobs.did('stage', { id: r.id, whole: r.stage >= D.RESTORE.length && helped !== r.uid }); }
+      return true;
     }
-    core.restoreWork = function (dt) { handAt = S.time; if (S.resto && !core.restoreReady()) { restoSecs += dt; if (!S.resto.help) mineTill = Math.max(mineTill, S.time + D.HAND.hold); } restoreAdd(Math.min(dt / D.HAND.car * core.restoreNeed(), dt * core.workMult() * core.restoreSpeed() * upMult('resgear')), true); return S.resto ? S.resto.stage : -1; };
+    core.restoreWork = function (dt) { handAt = S.time; if (S.resto && !core.restoreReady() && !S.resto.help) mineTill = Math.max(mineTill, S.time + D.HAND.hold); if (restoreAdd(Math.min(dt / D.HAND.car * core.restoreNeed(), dt * core.workMult() * core.restoreSpeed() * upMult('resgear')), true)) restoSecs += dt; return S.resto ? S.resto.stage : -1; };
     core.restoreReady = function () { return !!(S.resto && S.resto.stage >= D.RESTORE.length); };
     core.finishRestore = function (keep) {
       if (!core.restoreReady()) return { ok: false };
@@ -967,7 +968,9 @@
     };
     // what a goal pays: the figure in the list, or, from D.OBJ_FROM on, a few seconds of what the shop earns (two figures, so the words hold still)
     function two(v) { var p = v > 100 ? Math.pow(10, Math.floor(Math.log(v) / Math.LN10) - 1) : 1; return Math.round(v / p) * p; }
-    core.objCash = function (o) { if (o && D.OBJECTIVES.indexOf(o) < OBJ_FROM) return o.cash || 0; return o && o.cash ? Math.max(o.cash, two((D.OBJECTIVES.indexOf(o) > LATE ? D.OBJ_LATE : D.OBJ_SECS) * core.steadyRate())) : 0; };
+    core.objCash = function (o) { if (o && D.OBJECTIVES.indexOf(o) < OBJ_FROM) return o.cash || 0; if (!o || !o.cash) return 0;
+      // (the late ones that count something can fall in the first minutes of a new company, one is even won by founding it: no least there, or $1M would buy the whole start of it)
+      var late = D.OBJECTIVES.indexOf(o) > LATE; return Math.max(late && o.k ? 0 : o.cash, two((late ? D.OBJ_LATE : D.OBJ_SECS) * core.steadyRate())); };
     // the car the next step wins: the one it names, or the next dearer you don't have, or the best of the others
     core.stepCar = function () {
       var s = D.CAR_STEPS[S.steps]; if (!s) return null;
