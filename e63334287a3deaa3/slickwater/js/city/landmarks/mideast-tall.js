@@ -39,7 +39,7 @@
     mpSn45: 'k white WS | Black 4.6 |', mp54e3: 'k pink WS | Gran 4.6 | f=9', mp54e321: 'k red S | Lime 5 | crown=.8 belt=1',
     mp54e3b: 'k ash WSW | Grey 4.6 |', mp54e125: 'k brown WNW | Gran 4.8 |', mp54e425b: 'k white WS | Black 4.6 |',
     mpMn532: 'k tan WSW | Grey 4.6 |', mp54e320: 'k #8a745c WS | Grey 4.6 |', mp54e232: 'd #55595b #33383b | Glass 5 | flats',
-    mpTn885: 'k deep NWN | Gran 4.8 | f=8', mp54e220: 'k red WS | Black 4.6 |', mpSn60: 'k gold WSW | Grey 4.6 |',
+    mpTn885: 'k deep NWN | Gran 4.8 | f=8', mp54e220: 'k red WS | Black 4.6 |', mpSn60: 'k deep WSW | Grey 4.6 |',
     mpMn521: 'l buff W | Iron 5.4 | beaux', mp53e1: 'l cream N | Iron 5.4 | gothic', mp53e347: 'k buff WSW | Black 4.6 |',
     mp53e211: 'k grey WS | Grey 4.6 | f=14', mp53e333: 'k red SDS | Lime 5.6 | crown=1 belt=2,-2', mp53e326: 'k salmon SDS | Lime 5.6 | crown=.8 belt=2,-2',
     mp53e154: 'o conc | Grey 4 | f=10 noshops', mp52e155: 'k tan S | Lime 5 | crown=.8 belt=1',

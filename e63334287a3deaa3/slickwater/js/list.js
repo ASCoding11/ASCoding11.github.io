@@ -324,6 +324,7 @@
       city/landmarks/mideast-corners
       city/landmarks/mideast-corners2
       city/landmarks/mideast-streets
+      city/landmarks/mideast-river
       city/landmarks/mideast-faith
       city/landmarks/walls`,
 

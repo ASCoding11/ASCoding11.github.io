@@ -223,3 +223,6 @@ Outlines and heights are the City's. Ours: the pattern of the coloured glass at 
 Looked at on Wikimedia Commons for facts only, as above: "Sutton Place Synagogue (55273540956).jpg" and "Sutton Place Synagogue.JPG" (225 East 51st), "Hungary Consulate E52 jeh.jpg" and "Hungary Mission to UN E52 jeh.jpg" (227 East 52nd),
 "224 East 52nd Street, New York.jpg", "Royal Thai consulate 351 E52 St jeh.jpg", "Timekeeper Bldg 307 E53 jeh.jpg", "Verizon, 228 East 56th Street.jpg", "441 East 57th Street, New York City.jpg" (and its two brown neighbours).
 Outlines and heights are the City's. Ours: every back and side, the size and order of the rough stones on 51st, the exchange above its second floor. "Yeshiva on E 58 St jeh.jpg" could not be placed for certain, so nothing was built after it.
+
+Above the river drive (`mideast-river.js`, River House in `mideast-42.js`, the Campanile in `mideast-hand.js`): the terrace behind Beekman Place and the lawns of River House and the Campanile were measured in the States' aerial photographs (New York 2022, New Jersey
+2022); colours, belts, metal bays and both crowns after "River House Manhattan.jpg" on Wikimedia Commons. Ours: the stone of the terrace's wall, its benches and tubs, the garden house, and how far the balconies of 60 Sutton Place South go round.

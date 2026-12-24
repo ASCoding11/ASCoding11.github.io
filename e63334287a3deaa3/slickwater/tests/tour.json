@@ -891,5 +891,9 @@
 {"area": "midtown east", "name": "52nd Street east of Second, the white consulate", "at": [1610, 1.7, -556, 10, 24]},
 {"area": "midtown east", "name": "53rd Street, the red works", "at": [1476, 1.7, -636, 0, 20]},
 {"area": "midtown east", "name": "56th Street, the telephone exchange", "at": [1316, 1.7, -892, 178, 14]},
+{"area": "midtown east", "name": "River House, the Campanile and Sutton Place South from the river", "at": [2075, 6, -500, 295, 12]},
+{"area": "midtown east", "name": "The paved terrace behind Beekman Place", "at": [1822, 9.3, -470, 170, -3]},
+{"area": "midtown east", "name": "River House's lawn above the drive", "at": [1866, 1.7, -604, 320, 8]},
+{"area": "midtown east", "name": "57th Street east of First, the glass sliver between brown houses", "at": [1782, 1.7, -957, 5, 34]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
