@@ -69,6 +69,8 @@ takes pictures. Not good yet:
 
 - nyf16's hair from 2 m on: a strip of forehead shows between the fringe and the crown (the strands of the lighter hair are too few there). nyf03: faint straight lines across the chest, in her picture itself.
 
+- Who belongs where: `RP.Crowd.fit(body, x, z)` in js/crowd.js knows it, and those who sit and lean (js/idlers.js) go by it, as do backpacks, bags and ways of walking. The passers-by are chosen in js/peds.js (`wears`), which would have to multiply by it. Not looked at yet: the High Line and the hall of Grand Central.
+
 ## Speed
 
 - `tests/crowd-check.js`, everybody and their dogs. Times Square in the rush: 30k triangles for about 68 people on Low, 228k to 246k
