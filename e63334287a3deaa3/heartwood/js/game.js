@@ -70,7 +70,7 @@
   // ---------------------------------------------------------------- input
   var keys = {}, stick = null, mouse = null, started = false, everMoved = false, legacyBusy = false;
   var KEYMAP = { KeyW: 'u', ArrowUp: 'u', KeyS: 'd', ArrowDown: 'd', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r' };
-  function overlayOpen() { return !$('title').hidden || !$('welcome').hidden || !$('settings').hidden || !$('legacy').hidden || !$('crew').hidden || !$('jobs').hidden || !$('hall').hidden || legacyBusy || shopIsOpen() || adOpen(); }
+  function overlayOpen() { return !$('title').hidden || !$('welcome').hidden || !$('settings').hidden || !$('wipe').hidden || !$('legacy').hidden || !$('crew').hidden || !$('jobs').hidden || !$('hall').hidden || legacyBusy || shopIsOpen() || adOpen(); }
   function shopIsOpen() { return !!(window.TycoonShop && TycoonShop.isOpen && TycoonShop.isOpen()); }
   function adOpen() { return !!(window.TycoonAds && TycoonAds.isOpen && TycoonAds.isOpen()); }
   addEventListener('keydown', function (e) {
@@ -79,7 +79,7 @@
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     var k = KEYMAP[e.code];
     if (k) { keys[k] = true; e.preventDefault(); }
-    if (e.code === 'Escape') { if (!$('settings').hidden) closeSettings(); else if (!$('legacy').hidden) { if ($('lgAsk').hidden) $('legacy').hidden = true; else askCamp(false); } else if (!$('hall').hidden) $('hall').hidden = true; else if (!$('crew').hidden) closeCrew(); else if (!$('jobs').hidden) closeJobs(); }
+    if (e.code === 'Escape') { if (!$('wipe').hidden) askWipe(false); else if (!$('settings').hidden) closeSettings(); else if (!$('legacy').hidden) { if ($('lgAsk').hidden) $('legacy').hidden = true; else askCamp(false); } else if (!$('hall').hidden) $('hall').hidden = true; else if (!$('crew').hidden) closeCrew(); else if (!$('jobs').hidden) closeJobs(); }
     if (e.code === 'KeyC' && !e.repeat && $('title').hidden && $('welcome').hidden && $('settings').hidden && $('legacy').hidden && $('jobs').hidden && $('hall').hidden && !legacyBusy) { if ($('crew').hidden) openCrew(); else closeCrew(); }
     if (e.code === 'KeyJ' && !e.repeat && core.jobs.ready()) { if (!$('jobs').hidden) closeJobs(); else if (!overlayOpen()) openJobs(); }
     if (e.code === 'KeyE' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !overlayOpen()) act();
@@ -1094,7 +1094,7 @@
     [].forEach.call($('sNum').children, function (b) { b.classList.toggle('on', (b.dataset.n === '1') === !!s.sci); });
     $('sSfx').value = s.sfx; $('sMus').value = s.mus;
     [].forEach.call($('sSnd').children, function (b) { b.classList.toggle('on', (b.dataset.s === '0') === !!s.mute); });
-    $('sJobRow').hidden = !core.jobs.ready();
+    $('sJobRow').hidden = !core.jobs.ready(); $('sOld').innerHTML = T.oldGames(store, 'btn');
     $('sLegacy').textContent = S().legacy ? t('Legacy: {n} points, income +{p}%', { n: S().legacy, p: Math.round(S().legacy * D.LEGACY.per * 100) }) : '';
   }
   function closeSettings() { $('settings').hidden = true; $('sText').hidden = true; $('sImpRow').hidden = true; save(); }
@@ -1116,15 +1116,30 @@
   $('sImpGo').addEventListener('click', function () {
     var o = store.importText($('sText').value);
     if (!o) { $('sImpMsg').textContent = t('That save text could not be read.'); return; }
-    core.load(o); core.touch(Date.now()); T.sci = !!S().set.sci; cashShown = S().cash; W.resetPeople(); W.snap(); applyQuality(); setMute(S().set.mute); closeSettings(); toast(esc(t('Save loaded')));
+    save(); store.shelve(S().life); takeSave(o); toast(esc(t('Save loaded')));
   });
-  var resetArmed = false;
-  $('sReset').addEventListener('click', function () {
-    if (!resetArmed) { resetArmed = true; $('sResetMsg').textContent = t('This deletes your whole camp, Legacy too. Click again to confirm.'); setTimeout(function () { resetArmed = false; $('sResetMsg').textContent = ''; }, 6000); return; }
-    resetArmed = false; var set = S().set; store.wipe(); core.reset(false); S().set = set; cashShown = 0; W.resetPeople(); W.snap(); save(); closeSettings(); toast(esc(t('A fresh start')));
+  function takeSave(o) { core.load(o); core.touch(Date.now()); T.sci = !!S().set.sci; cashShown = S().cash; W.resetPeople(); W.snap(); applyQuality(); setMute(S().set.mute); closeSettings(); }
+  // the camps from before a fresh start (tycoon.js, OLD GAMES)
+  $('sOld').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-old]'); if (!b) return;
+    save(); var o = store.swap(b.dataset.old, S().life);
+    if (o) takeSave(o); toast(esc(T.say(o ? 'Your old game is back' : 'Your old game could not be loaded')));
+  });
+  // the question before everything goes
+  var wipeAt = 0;
+  function askWipe(on) {
+    $('wipe').hidden = !on; if (!on) { if (!$('settings').hidden) $('sReset').focus({ preventScroll: true }); return; }
+    wipeAt = performance.now(); $('wpHead').textContent = T.say('Start over from nothing?'); $('wpBody').innerHTML = T.startOver(esc(t('Your whole camp goes: your cash, every building and helper, your Legacy, the treehouse and your presents.')));
+    $('wpNo').textContent = T.say('Cancel'); $('wpYes').textContent = T.say('Delete my save'); $('wpNo').focus({ preventScroll: true });
+  }
+  $('sReset').addEventListener('click', function () { askWipe(true); });
+  $('wpNo').addEventListener('click', function () { askWipe(false); });
+  $('wpYes').addEventListener('click', function (e) {
+    if (e.timeStamp - wipeAt < 500) return;   // the second half of a double tap does not answer (timeStamp: when it was tapped, however late a slow laptop gets to it)
+    var set = S().set; save(); store.shelve(S().life); store.wipe(); core.reset(false); S().set = set; cashShown = 0; W.resetPeople(); W.snap(); save(); askWipe(false); closeSettings(); toast(esc(t('A fresh start')));
   });
   $('sFull').addEventListener('click', function () { var el = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(function () {}); });
-  document.addEventListener('backroom:lang', function () { goalKey = ''; labelKeys = {}; shopKey = ''; boostKey = ''; crewKey = ''; lgKey = ''; chipKey = ''; if (!$('jobs').hidden) drawJobs(); if (!$('hall').hidden) drawHall(); if (!$('lgAsk').hidden) askCamp(true); syncSettings(); });
+  document.addEventListener('backroom:lang', function () { goalKey = ''; labelKeys = {}; shopKey = ''; boostKey = ''; crewKey = ''; lgKey = ''; chipKey = ''; if (!$('jobs').hidden) drawJobs(); if (!$('hall').hidden) drawHall(); if (!$('lgAsk').hidden) askCamp(true); if (!$('wipe').hidden) askWipe(true); syncSettings(); });
 
   // ---------------------------------------------------------------- saving and coming back
   document.addEventListener('visibilitychange', function () {

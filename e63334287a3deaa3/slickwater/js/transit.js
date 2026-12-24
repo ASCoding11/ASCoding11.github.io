@@ -87,29 +87,14 @@
   function lamps(e) { var s = new Shape(); [-1.1, 1.1].forEach(function (x) { s.poly([[x - 0.2, 1.3, e * 9.05], [x + 0.2, 1.3, e * 9.05], [x + 0.2, 1.52, e * 9.05], [x - 0.2, 1.52, e * 9.05]], e > 0 ? HEAD : TAIL, [0, 2, 0]); }); return s.done().near; }
 
   // ------------------------------------------------------------------ the bridges: where the rails hang, and when a train comes
-  // off: the tracks, metres right of the deck's middle; dir: 1 away from Manhattan; from, to: metres along it between the two dark mouths; at: when its first one comes
-  var LOW = -6.35, CAR = 18.6, LINES = [
-    { id: 'manhattan', style: 'manhattan', cars: 8, v: 13, from: 585, to: 1475, piers: [], tracks: [{ off: 12.15, dir: 1, every: 230, at: 20 }, { off: 15.35, dir: 1, every: 310, at: 170 }, { off: -12.15, dir: -1, every: 230, at: 120 }, { off: -15.35, dir: -1, every: 310, at: 15 }] },
-    { id: 'williamsburg', style: 'williamsburg', cars: 8, v: 11, from: 317, to: 1678, piers: [790], tracks: [{ off: 1.95, dir: 1, every: 200, at: 60 }, { off: -1.95, dir: -1, every: 200, at: 160 }] }
+  // off: the tracks, metres right of the deck's middle; dir: 1 away from Manhattan; from, to: metres along it between the two dark mouths; at: when its first one comes.
+  // The rails, their beds and the mouths belong to the bridges (js/city/eastriver.js); RP.Bridges.track says how high over the road they lie
+  var CAR = 18.6, RAIL = 0.07, LINES = [
+    { id: 'manhattan', style: 'manhattan', cars: 8, v: 13, from: 440, to: 1746.1, tracks: [{ off: 8.6, dir: 1, every: 230, at: 20 }, { off: 12.3, dir: 1, every: 310, at: 170 }, { off: -8.6, dir: -1, every: 230, at: 120 }, { off: -12.3, dir: -1, every: 310, at: 15 }] },
+    { id: 'williamsburg', style: 'williamsburg', cars: 8, v: 11, from: 250, to: 2192.5, tracks: [{ off: 1.95, dir: 1, every: 230, at: 60 }, { off: -1.95, dir: -1, every: 230, at: 180 }] }
   ];
-  function tracks() {   // runs with the bridges' own building (landmarks.js, L.before)
-    var B = RP.Bridges; if (!B) return; LINES.forEach(function (l) {
-      var w = B.list.filter(function (w) { return w.d.style === l.style; })[0]; if (!w) return; l.way = w; var s = l.style === 'manhattan' ? 'mbSteel' : 'wbSteel', wide = l.style === 'manhattan' ? [[10.45, 17.05], [-17.05, -10.45]] : [[-4.05, 4.05]], y = LOW, stone = 'granite';
-      function floor(k, a, b, step) { var A = w.run(a, b, step); wide.forEach(function (o) { k.sweep(A, [[o[0], y - 0.05], [o[1], y - 0.05], [o[1], y - 0.5], [o[0], y - 0.5], [o[0], y - 0.05]], 'trackbed'); [o[0], o[1]].forEach(function (x) { k.sweep(A, [[x - 0.16, y - 1], [x - 0.16, y + 0.75], [x + 0.16, y + 0.75], [x + 0.16, y - 1], [x - 0.16, y - 1]], s); }); }); }
-      L.add('rails-' + l.id, { x: w.at((l.from + l.to) / 2).x, z: w.at((l.from + l.to) / 2).z, near: 0, group: l.style === 'manhattan' ? 'mb' : 'wb', shell: function (k) {
-        floor(k, l.from, l.to, 16); for (var a = l.from + 6; a < l.to; a += 24) { var q = w.at(a); if (l.piers.concat([l.from, l.to]).some(function (p) { return Math.abs(p - a) < 15; })) continue; wide.forEach(function (o) { [o[0], o[1]].forEach(function (x) { k.tube([w.p(q, x, y + 0.5), w.p(q, x, -1.7)], 0.17, 4, s, { turn: PI / 4 }); }); }); }
-        // where it goes into the stone: a dark mouth with a frame round it, on both faces
-        l.piers.concat(l.style === 'manhattan' ? [l.from, l.to] : [l.to]).forEach(function (p) { [-1, 1].forEach(function (m) { if (p === l.from && m < 0 || p === l.to && m > 0) return; mouth(k, w.at(p), m, l.style === 'manhattan' ? 15 : 14); }); });
-        if (l.style === 'williamsburg') { q = w.at(l.from); k.at(q.x, q.z, q.yaw); k.box(0, 0, 11, 20, -0.2, q.y - 1.7, stone, { plain: true, top: null }); k.solid(q.x, q.z, 5.5, 10, 0, q.y - 1.7, q.yaw); k.at(); mouth(k, q, 1, 10); }
-        function mouth(k, q, m, d) { k.at(q.x, q.z, m > 0 ? q.yaw : q.yaw + PI); wide.forEach(function (o) { var c = (o[0] + o[1]) / 2 * m, h = (o[1] - o[0]) / 2 + 0.1, y0 = q.y + y - 0.5, y1 = q.y - 1.85, z = d + 0.04; k.quad([c - h, y0, z], [c + h, y0, z], [c + h, y1, z], [c - h, y1, z], 'trackhole', { plain: true }); [-1, 1].forEach(function (e) { k.box(c + e * (h + 0.45), d + 0.2, 0.9, 0.7, y0 - 1.2, y1, 'marbleP', { plain: true }); }); k.box(c, d + 0.25, h * 2 + 2.2, 0.9, y0 - 1.3, y0 - 0.1, 'marbleP', { plain: true }); }); k.at(); }
-      } });
-      var n = Math.round((l.to - l.from) / 130), i; for (i = 0; i < n; i++) (function (a, b) { var q = w.at((a + b) / 2); L.add('rails-' + l.id + i, { x: q.x, z: q.z, near: 170, high: q.y + 40, group: l.style === 'manhattan' ? 'mb' : 'wb', shell: function () { }, detail: function (k) {
-        var A = w.run(a, b, 13); l.tracks.forEach(function (t) { [-0.72, 0.72].forEach(function (r) { k.sweep(A, [[t.off + r - 0.04, y - 0.05], [t.off + r - 0.04, y + 0.1], [t.off + r + 0.04, y + 0.1], [t.off + r + 0.04, y - 0.05]], 'steel'); }); });
-        for (var s0 = a; s0 < b - 1; s0 += 6) { var q0 = w.at(s0), q1 = w.at(Math.min(b, s0 + 3)), q2 = w.at(Math.min(b, s0 + 6)); wide.forEach(function (o) { [o[0], o[1]].forEach(function (x) { k.tube([w.p(q0, x, y + 0.7), w.p(q1, x, -1.75)], 0.07, 4, s); k.tube([w.p(q1, x, -1.75), w.p(q2, x, y + 0.7)], 0.07, 4, s); }); k.tube([w.p(q0, o[0], y - 0.75), w.p(q0, o[1], y - 0.75)], 0.14, 4, s); }); }
-      } }); })(l.from + (l.to - l.from) * i / n, l.from + (l.to - l.from) * (i + 1) / n);
-    });
-  }
-  L.style('trackbed', { kind: 0, tex: 'stucco', wall: '#4a443c', rough: 0.95, grit: 0.7 }); L.style('trackhole', { kind: 0, tex: 'stucco', wall: '#050506', rough: 1, grit: 0 });
+  function tracks() { var B = RP.Bridges; if (B) LINES.forEach(function (l) { l.way = B.list.filter(function (w) { return w.d.style === l.style; })[0]; }); }   // (runs with the bridges' own building: landmarks.js, L.before)
+  function low(l, s) { return RP.Bridges.track(l.style, s) + RAIL; }
   // the trains on a line's tracks now. A car shows while its middle is between the mouths; behind them there is stone
   function trains(l, f) { l.tracks.forEach(function (t, j) { var half = l.cars * CAR / 2, len = l.to - l.from, take = (len + half * 2) / l.v, u = X.t - t.at; if (u < 0) return; u %= t.every; if (u > take) return; var s = -half + u * l.v; f(t, t.dir > 0 ? l.from + s : l.to - s, half, j); }); }
   X.next = function (id) { var l = LINES.filter(function (l) { return l.id === id; })[0], b = 1e9; if (l) l.tracks.forEach(function (t) { var u = X.t - t.at; b = Math.min(b, u < 0 ? -u : t.every - u % t.every); }); return b; };
@@ -117,10 +102,10 @@
   function run(draw) {
     var A = X.trains, n = 0, k = 0, near = 1e9, f = RP.G.focus; if (draw) heads.count = tails.count = 0; LINES.forEach(function (l) {
       if (!l.way) return; var e = l.way.e; trains(l, function (t, s, half) {
-        var o = A[n] || (A[n] = {}); n++; o.id = l.id; o.e = e; o.s = s; o.v = l.v * t.dir; RP.Roads.at(e, M.clamp(s, 0, e.L), 0, _q); o.x = _q.x - Math.cos(_q.yaw) * t.off; o.y = _q.y + LOW + 0.1; o.z = _q.z + Math.sin(_q.yaw) * t.off; if (!draw) return;
+        var o = A[n] || (A[n] = {}); n++; o.id = l.id; o.e = e; o.s = s; o.v = l.v * t.dir; RP.Roads.at(e, M.clamp(s, 0, e.L), 0, _q); o.x = _q.x - Math.cos(_q.yaw) * t.off; o.y = _q.y + low(l, M.clamp(s, 0, e.L)); o.z = _q.z + Math.sin(_q.yaw) * t.off; if (!draw) return;
         for (var i = 0; i < l.cars; i++) {
-          var c = s + (i - (l.cars - 1) / 2) * CAR * t.dir; if (c < l.from || c > l.to || k >= MOST) continue; RP.Roads.at(e, c - 7, 0, _q); var x0 = _q.x - Math.cos(_q.yaw) * t.off, y0 = _q.y, z0 = _q.z + Math.sin(_q.yaw) * t.off; RP.Roads.at(e, c + 7, 0, _q); var x1 = _q.x - Math.cos(_q.yaw) * t.off, y1 = _q.y, z1 = _q.z + Math.sin(_q.yaw) * t.off, sg = t.dir;
-          _e.set(-Math.atan2((y1 - y0) * sg, 14), Math.atan2((x1 - x0) * sg, (z1 - z0) * sg), 0); _qt.setFromEuler(_e); _v.set((x0 + x1) / 2, (y0 + y1) / 2 + LOW + 0.1, (z0 + z1) / 2); _m.compose(_v, _qt, _1); cars.setMatrixAt(k++, _m); if (i === l.cars - 1 && heads.count < 8) heads.setMatrixAt(heads.count++, _m); if (!i && tails.count < 8) tails.setMatrixAt(tails.count++, _m); if (f) near = Math.min(near, Math.hypot(_v.x - f.x, _v.z - f.z)); 
+          var c = s + (i - (l.cars - 1) / 2) * CAR * t.dir; if (c < l.from || c > l.to || k >= MOST) continue; RP.Roads.at(e, c - 7, 0, _q); var x0 = _q.x - Math.cos(_q.yaw) * t.off, y0 = _q.y + low(l, c - 7), z0 = _q.z + Math.sin(_q.yaw) * t.off; RP.Roads.at(e, c + 7, 0, _q); var x1 = _q.x - Math.cos(_q.yaw) * t.off, y1 = _q.y + low(l, c + 7), z1 = _q.z + Math.sin(_q.yaw) * t.off, sg = t.dir;
+          _e.set(-Math.atan2((y1 - y0) * sg, 14), Math.atan2((x1 - x0) * sg, (z1 - z0) * sg), 0); _qt.setFromEuler(_e); _v.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); _m.compose(_v, _qt, _1); cars.setMatrixAt(k++, _m); if (i === l.cars - 1 && heads.count < 8) heads.setMatrixAt(heads.count++, _m); if (!i && tails.count < 8) tails.setMatrixAt(tails.count++, _m); if (f) near = Math.min(near, Math.hypot(_v.x - f.x, _v.z - f.z)); 
         }
       });
     }); A.length = n; if (!draw) return; if (cars.count || k) cars.instanceMatrix.needsUpdate = true; cars.count = k; cars.visible = heads.visible = tails.visible = k > 0 && near < 4000; heads.instanceMatrix.needsUpdate = tails.instanceMatrix.needsUpdate = true; cars.geometry = near < 260 ? shapeCar.near : shapeCar.far;

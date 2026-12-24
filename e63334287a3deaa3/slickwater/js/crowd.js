@@ -140,7 +140,7 @@
     var many = function (g, n, name) { var o = new T.InstancedMesh(g, new T.MeshStandardMaterial({ vertexColors: !!g.attributes.color, roughness: 0.75, side: name === 'prams' ? T.DoubleSide : T.FrontSide }), n); o.setColorAt(0, new T.Color(1, 1, 1)); o.count = 0; o.visible = false; o.frustumCulled = false; o.castShadow = !low; o.name = name; RP.R.scene.add(o); return o; }; things = many(RP.Motion.farThing(), C.MAX, 'things'); prams = many(RP.Motion.farStroller(), 24, 'prams');
     if (!low) { mesh.castShadow = true; mesh.customDepthMaterial = patch(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), 'gb-crowd-shade', false);
       // (a shadow does not show how many corners a person has: for its picture everybody is one of the simple shapes)
-      var was = [], draw = mesh.onBeforeShadow; mesh.onBeforeShadow = function () { was.length = 0; C.list.forEach(function (h) { if (h.seen && h.lod < 2) { was.push(h); mesh.setGeometryIdAt(h.id, SHAPE[h.body].id[2]); } }); draw.apply(this, arguments); };
+      var was = [], draw = mesh.onBeforeShadow; mesh.onBeforeShadow = function () { was.length = 0; C.list.forEach(function (h) { var l = h.d < 12 ? 2 : 3; if (h.seen && h.lod < l) { was.push(h); mesh.setGeometryIdAt(h.id, SHAPE[h.body].id[l]); } }); draw.apply(this, arguments); };
       mesh.onAfterShadow = function () { was.forEach(function (h) { mesh.setGeometryIdAt(h.id, SHAPE[h.body].id[h.lod]); }); was.length = 0; }; }
   }
   // one more body: its shapes, its small picture; the first of each sex also gives the poses
@@ -166,15 +166,30 @@
     var L = (RP.Chars.KINDS[kind || 'guest'] || []).filter(function (n) { return SHAPE[n] && (!like || !RP.Chars.BODIES[n].fem === !RP.Chars.BODIES[like].fem && (!RP.Chars.BODIES[n].job)); }), best = null, b = 1e9, mix = RP.Peds && RP.Peds.mix, wear = RP.Peds && RP.Peds.WEAR; if (!L.length) return null;
     if (kind !== 'doorman' && mix && wear) { var fit = L.filter(function (n) { var w = mix[wear[n]]; return w == null || w > 0.25; }); if (fit.length > 5) L = fit; }   // (work clothes at the hours and in the places for them: js/peds.js, S)
     // the body used least, and least near here: nobody meets their own double
-    L.forEach(function (n) { var s = Math.random() * 0.5 + (count[n] || 0) * (RP.Chars.BODIES[n].job ? 9 : 2) + (RP.Chars.BODIES[n].job && kind !== 'doorman' ? 1 : 0);      // (one at work for four others)
+    L.forEach(function (n) { var s = Math.random() * 0.5 + (count[n] || 0) * (RP.Chars.BODIES[n].job ? 9 : 2) + (RP.Chars.BODIES[n].job && kind !== 'doorman' ? 1 : 0) - 3 * Math.log(C.fit(n, x, z));      // (one at work for four others)
       C.list.forEach(function (h) { if (h.body === n) { var d = Math.hypot(h.pos.x - x, h.pos.z - z); if (d < APART) s += 40 + 3 * (APART - d); if (d < 70) s += (70 - d) / 7; } }); if (s < b) { b = s; best = n; } }); return best;
   }
+  // ---- who belongs where: the bodies by what they wear, the districts (RP.Gps.zone) by who is out there, and how many times likelier than elsewhere that makes them
+  var WEARS = {}; [['smart', 'nyf02 nyf05 nyf07 nyf11 nym01 nym06 nym11'], ['young', 'nyf03 nyf04 nyf06 nyf08 nyf12 nym02 nym04 nym08 nym12 nym13'], ['home', 'nyf01 nyf09 nyf10 nym03 nym05 nym07 nym09 nym10 nym22 nym24'], ['suit', 'nyf13 nyf14 nyf15 nyf16 nym14 nym15 nym16 nym17 nym18 nym19'], ['vest', 'nym20 nym21 nyf17'], ['sport', 'nym25 nyf19']].forEach(function (g) { g[1].split(' ').forEach(function (n) { WEARS[n] = g[0]; }); });
+  var AREA = {}; [['office', "Midtown|Midtown East|Midtown South|Murray Hill|Flatiron District|Hudson Yards|Financial District|Civic Center|Garment District"], ['sights', "Theater District|The Battery|Central Park|Seaport|Dumbo"], ['posh', "Upper East Side|Upper West Side|SoHo|Tribeca|West Village|Brooklyn Heights|Battery Park City|Nolita|Gramercy|Meatpacking District|Chelsea|Hudson Square"], ['young', "Greenwich Village|East Village|Alphabet City|Lower East Side|Union Square|Williamsburg"], ['home', "Chinatown|Little Italy|East Harlem|Two Bridges|Long Island City|Greenpoint|Vinegar Hill|Roosevelt Island|Downtown Brooklyn|Hell's Kitchen|Kips Bay|Navy Yard"]].forEach(function (g) { g[1].split('|').forEach(function (n) { AREA[n] = g[0]; }); });
+  var FIT = {   // style: how those walk and stand who have no way of their own (js/motion.js); pack, bag: how many times as many
+    any: { style: ['own', 'own', 'office', 'tourist', 'young', 'cool'], pack: 1, bag: 1 },
+    office: { smart: 1.8, young: 0.6, home: 0.7, style: ['own', 'office', 'office', 'office', 'tourist', 'cool'], pack: 0.8, bag: 0.8 },
+    sights: { smart: 0.7, young: 1.3, home: 1.3, suit: 0.5, style: ['tourist', 'tourist', 'tourist', 'own', 'young', 'tourist'], pack: 0.9, bag: 1.2 },
+    posh: { smart: 2, young: 0.9, home: 0.5, vest: 0.6, style: ['own', 'office', 'cool', 'own', 'cool'], pack: 0.5, bag: 1.5 },
+    young: { smart: 0.5, young: 2.4, home: 0.7, suit: 0.4, style: ['young', 'young', 'cool', 'own', 'young', 'cool'], pack: 1.8, bag: 0.7 },
+    home: { smart: 0.6, young: 0.9, home: 2, suit: 0.6, style: ['own', 'own', 'own', 'young', 'cool'], pack: 0.7, bag: 1.8 }
+  };
+  function area(x, z) { return RP.Gps && RP.Gps.zone && AREA[RP.Gps.zone(x, z)] || 'any'; }
+  // how well a body goes with a place and the hour: 1 as elsewhere. Vests go home when the work ends, whatever the place
+  C.fit = function (n, x, z) { var w = WEARS[n], h = RP.Clock ? RP.Clock.h : 12, k = w && FIT[area(x, z)][w] || 1; if (w === 'vest') k *= h > 6 && h < 16.5 && !(RP.Traffic && RP.Traffic.rest && RP.Traffic.rest()) ? 0.4 : 0.06; if (w === 'smart' && (h > 21 || h < 5)) k *= 0.6; if (w === 'young' && (h > 20 || h < 4)) k *= 1.5; return k; };
+  C.area = area;
   // who has what in their hands: a coffee, shopping, a case with a suit
   function shops(o) { return o.x > -60 && o.x < 640 && o.z > 3720 && o.z < 4560 || o.x > 380 && o.x < 640 && o.z > -900 && o.z < 200; }     // (SoHo and Fifth Avenue)
-  function load(n, o) { var r = Math.random(); if (shops(o) && r > 0.35 && r < 0.6) return 'bag'; return r < 0.12 ? 'coffee' : r < 0.3 ? 'bag' : r < 0.35 ? (/suit|office/.test(RP.Motion.styleOf(n) || '') ? 'case' : 'duffel') : null; }
+  function load(n, o) { var r = Math.random(), b = 0.12 + 0.18 * FIT[area(o.x, o.z)].bag; if (shops(o) && r > 0.35 && r < 0.6) return 'bag'; return r < 0.12 ? 'coffee' : r < b ? 'bag' : r < b + 0.05 ? (/suit|office/.test(RP.Motion.styleOf(n) || '') ? 'case' : 'duffel') : null; }
   // and a backpack on some: students and visitors most of all, nobody at work or in a suit
   var PACK = ['#23262c', '#2b3a55', '#5b2a2a', '#3f4a35', '#23262c', '#6a5a44', '#7a7f86'];
-  function packs(n, h) { if (RP.Chars.BODIES[n].job || h.style === 'office' || h.style === 'old' || h.carry === 'duffel' || h.carry === 'case' || h.carry === 'stroller') return null; return Math.random() < (h.style === 'young' ? 0.42 : h.style === 'tourist' ? 0.36 : 0.14) ? PACK[Math.floor(Math.random() * PACK.length)] : null; }
+  function packs(n, h) { if (RP.Chars.BODIES[n].job || h.style === 'office' || h.style === 'old' || h.carry === 'duffel' || h.carry === 'case' || h.carry === 'stroller') return null; return Math.random() < (h.style === 'young' ? 0.42 : h.style === 'tourist' ? 0.36 : 0.14) * FIT[area(h.pos.x, h.pos.z)].pack ? PACK[Math.floor(Math.random() * PACK.length)] : null; }
   function worn(h) { return h.pack && h.act !== 'sit' && h.act !== 'lean' && h.act !== 'leanText' ? h.pack : null; }     // (not against a wall or the back of a bench)
   // the colours that fewest of the same body have near here
   function wash(n, x, z) { var S = [], i, b = 0; for (i = 0; i < C.TINTS.length; i++) S[i] = Math.random() * 0.2; C.list.forEach(function (h) { if (h.body === n) S[h.tint] += 40 / (8 + Math.hypot(h.pos.x - x, h.pos.z - z)); }); for (i = 1; i < S.length; i++) if (S[i] < S[b]) b = i; return b; }
@@ -182,7 +197,7 @@
     if (!mesh || C.list.length >= C.MAX) return null; var n = o.body && SHAPE[o.body] ? o.body : pick(o.kind, o.x, o.z); if (!n) return null;
     // (somebody asked for a kind of look that is already standing here: another one like it, but the one who was a passer-by a moment ago stays who they are)
     if (o.body && !C.again && o.tint == null && RP.Chars.BODIES[n].ny && !RP.Chars.BODIES[n].job && twin(n, o.x, o.z, APART)) n = pick('guest', o.x, o.z, n) || n; count[n] = (count[n] || 0) + 1;
-    var h = { body: n, pos: new T.Vector3(o.x, o.y || 0, o.z), yaw: o.yaw || 0, speed: o.speed || 0, act: o.act || 'walk', tint: o.tint != null ? o.tint : count[n] > 1 ? wash(n, o.x, o.z) : 0, phase: Math.random(), carry: o.carry === undefined ? load(n, o) : o.carry, brolly: o.brolly == null ? Math.random() < 0.6 : o.brolly, style: o.style || RP.Motion.styleOf(n), hue: Math.floor(Math.random() * 5), actor: null, own: false, f0: 0, f1: 0, w: 0, was: '', off: Math.random(), size: 0.97 + Math.random() * 0.06, d: 1e9 };
+    var h = { body: n, pos: new T.Vector3(o.x, o.y || 0, o.z), yaw: o.yaw || 0, speed: o.speed || 0, act: o.act || 'walk', tint: o.tint != null ? o.tint : count[n] > 1 ? wash(n, o.x, o.z) : 0, phase: Math.random(), carry: o.carry === undefined ? load(n, o) : o.carry, brolly: o.brolly == null ? Math.random() < 0.6 : o.brolly, style: o.style || RP.Motion.styleOf(n, FIT[area(o.x, o.z)].style), hue: Math.floor(Math.random() * 5), actor: null, own: false, f0: 0, f1: 0, w: 0, was: '', off: Math.random(), size: 0.97 + Math.random() * 0.06, d: 1e9 };
     h.pack = o.pack !== undefined ? o.pack : packs(n, h);
     h.id = mesh.addInstance(SHAPE[n].id[1]); h.lod = 1; mesh.setVisibleAt(h.id, false); h.seen = false; C.list.push(h);
     // somebody who sat here a moment ago (js/idlers.js): the same clothes, whatever anybody picks for them

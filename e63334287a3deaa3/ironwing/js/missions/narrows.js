@@ -35,7 +35,7 @@
     loadout: { bombs: 2, rockets: 8 },
     par: 600,
     medals: [
-      { text: 'Reach the radar unseen', ok: (s, M) => !M.flags.seen },
+      { text: 'Reach the radar unseen', ok: (s, M) => !M.flags.seen || !!M.flags.unseen },      // (unseen: settled when the order is ticked. Being seen over the masts, attacking them, takes nothing back)
       { text: 'Shoot down two Wraiths yourself', ok: (s, M) => (M.flags.wraith || 0) >= 2 },
       { text: 'Take less than 40 damage', ok: s => s.damage < 40 }
     ],
@@ -73,6 +73,7 @@
           M.done('out'); M.say('Resolute', left('wraith') ? 'You are clear, Whistler. Skarn is dark. Come home.' : 'Skarn is dark and their jets are in the sea. Come home, Whistler.'); M.after(4, () => M.complete());
         }));
       };
+      const there = () => { if (!M.flags.seen) M.flags.unseen = 1; M.done('run'); };      // the way in is over
       const way = () => { for (let i = 1; i < FJ.length; i++) if (P.pos.z < FJ[i][1] - 250) return pt(i).setY(120); return head.clone().setY(90); };
       M.obj('run', 'Fly up the Narrows below 430 m', { marker: way }); if (M.flags.seen) M.lose('run');
       // (once that order has failed, the fjord is still the way in: its next bend is marked along with the masts)
@@ -83,11 +84,11 @@
       if (cp === 1) M.say('Hale', 'Half-way. Stay under the rim.');
       else M.say('Hale', 'There is the mouth of the Narrows, dead ahead. Down on the water, Whistler. I am on your wing.');
       if (cp < 1) M.when(() => P.pos.z > FJ[2][1], () => M.checkpoint(1));
-      M.when(() => P.pos.distanceTo(head) < 2600, () => { M.done('run'); if (!M.flags.seen) M.say('Hale', 'They never saw us. Masts dead ahead. Take them!'); });
+      M.when(() => P.pos.distanceTo(head) < 2600, () => { there(); if (M.flags.unseen) M.say('Hale', 'They never saw us. Masts dead ahead. Take them!'); });
       // seen on the way in: their jets come early; the rim guns are already awake
       M.when(() => M.flags.seen && !M.flags.jets, () => { M.flags.jets = 1; M.after(8, () => { M.say('Resolute', 'Whistler, jets scrambling from the anchorage. They know where you are.'); wraiths(M.diff > 1 ? 4 : 3); }); });
       M.when(() => left('radar') === 1, () => M.say('Hale', 'One mast down!'));
-      M.when(() => left('radar') === 0, () => { M.done('run'); M.done('radar'); M.say('Hale', 'Both masts are down. Skarn is blind!'); M.checkpoint(2); out(); });
+      M.when(() => left('radar') === 0, () => { there(); M.done('radar'); M.say('Hale', 'Both masts are down. Skarn is blind!'); M.checkpoint(2); out(); });
     }
   });
 })();
