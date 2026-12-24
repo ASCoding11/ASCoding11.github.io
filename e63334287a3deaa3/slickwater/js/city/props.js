@@ -23,7 +23,7 @@
 
   // ------------------------------------------------------------------ the models: name, builder, argument, where levels change (m), radius, middle, shadow
   B.jobs = function () {
-    var q = RP.R.qname, k = q === 'high' ? 1.5 : q === 'low' ? 0.55 : 1, J = F.make, L = (RP.Dining ? RP.Dining.models : []).concat([
+    var q = RP.R.qname, k = q === 'high' ? 1.5 : q === 'low' ? 0.55 : 1, J = F.make, L = (RP.Dining ? RP.Dining.models : []).concat(RP.Drive && RP.Drive.models || [], [
       ['hydrant', 'hydrant', 0, [8, 24, 85], 0.6, 0.45, 1], ['guardpipe', 'guardpipe', 0, [14, 70], 0.5, 0.45, 1], ['lamp', 'lamp', 0, [22, 75, 330], 5.2, 4.6, 1], ['lampTop', 'lampTop', 0, [22, 75, 330], 5.2, 5, 1], ['crook', 'crook', 0, [20, 65, 300], 4.4, 4, 1],
       ['basket', 'basket', 0, [9, 28, 95], 0.6, 0.45, 1], ['mailbox', 'mailbox', 0, [12, 36, 130], 0.8, 0.65, 1], ['bag1', 'bag1', 0, [9, 32, 110], 0.5, 0.3, 1], ['bags0', 'bags', 0, [9, 32, 110], 1.1, 0.4, 1], ['bags1', 'bags', 1, [9, 32, 110], 1.4, 0.5, 1], ['bags2', 'bags', 2, [9, 32, 110], 1.4, 0.4, 1],
       ['news0', 'news', 0, [10, 34, 120], 0.8, 0.6, 1], ['news1', 'news', 1, [10, 34, 120], 1, 0.6, 1], ['news2', 'news', 2, [10, 34, 120], 1.3, 0.6, 1], ['cabinet', 'cabinet', 0, [12, 40, 150], 0.9, 0.75, 1], ['meter', 'meter', 0, [16, 90], 1, 0.8, 1], ['rack', 'rack', 0, [12, 70], 0.7, 0.5, 1], ['bike', 'bike', 0, [8, 22, 75], 1, 0.5, 1],
@@ -94,11 +94,13 @@
     var S = P.set(), T = t.props, R = M.rng((t.tx * 7919 + t.tz * 104729) & 0xffffff), C = RP.City, i, j, a; hh = RP.Flora.hash; RP.Subway.tile(t); if (RP.Records) { RP.Records.tile(t, free); RP.Paint.free(t); } t.stLamps = []; var lamps = [], busy = [];
     function each(k, fn) { var A = T[k]; if (A) for (var i = 0; i < A.length; i += 6) { if (k > 16 && A[i + 1] > 3 && C.height(A[i], A[i + 2]) < A[i + 1] - 3) continue; if (k > 4 && k < 16 && k !== 7 && k !== 13 && C.kind(A[i], A[i + 2]) === 4 && !taken(A[i], A[i + 2])) continue; if (k > 3 && k < 11 && k !== 7 && RP.Rooms && RP.Rooms.front && RP.Rooms.front(A[i], A[i + 2], 6)) continue; fn(A[i], A[i + 1], A[i + 2], A[i + 3], A[i + 4], A[i + 5]); } }   // (17 and up stand on roofs: gone with a building that a landmark took out)
     var no = B.clear.filter(function (c) { return c[0] > t.x0 - 9 && c[0] < t.x0 + 265 && c[1] > t.z0 - 9 && c[1] < t.z0 + 265; });
-    function add(m, x, y, z, yaw, s, sy, tint, slot, way) { if (y < 1 && SOLID[m] && m.indexOf('sigpost') !== 0 && m !== 'lamp' && m !== 'crook' && lane(x, z)) return -1; for (var i = 0; i < no.length; i++) if (Math.abs(no[i][0] - x) < no[i][2] && Math.abs(no[i][1] - z) < no[i][2]) return -1; return S.add(m, x, y, z, yaw, s, sy, tint, slot, way); }
+    function add(m, x, y, z, yaw, s, sy, tint, slot, way) { if (y < 1 && SOLID[m] && m.indexOf('sigpost') !== 0 && m !== 'lamp' && m !== 'crook' && lane(x, z)) return -1; if (bare(x, z)) return -1; return S.add(m, x, y, z, yaw, s, sy, tint, slot, way); }
+    function bare(x, z) { for (var i = 0; i < no.length; i++) if (Math.abs(no[i][0] - x) < no[i][2] && Math.abs(no[i][1] - z) < no[i][2]) return true; return false; }
     // the junctions first: their posts carry the lamps that would stand next to them
     var near = RP.Roads.N.length ? junctions(t) : [], posts = [];
     near.forEach(function (n) { posts = posts.concat(corner(n, add)); });
     each(2, function (x, y, z, yaw, v) {
+      if (bare(x, z)) return;   // (no lamp, no light)
       var dk = RP.Roads.deck(x, z, 13); if (dk != null && dk > 2.5) { t.stLamps.push(x, dk - 1.2, z, v > 0.5 ? 3 : 0); return; }   // (under a raised road the light hangs from it: a post would come up through its lanes, as it did on the FDR Drive at 23rd Street)
       for (var i = 0; i < posts.length; i++) { var p = posts[i], d = Math.hypot(p.x - x, p.z - z); if (d < 7) { if (p.big && !p.lamp) { p.lamp = true; add('lampTop', p.x, 0.15, p.z, yaw); t.stLamps.push(p.x + Math.sin(yaw) * 2.28, 9.2, p.z + Math.cos(yaw) * 2.28, v > 0.5 ? 3 : 0); } if (d < 4.5 || p.big) return; } }
       var at = B.beside(x, z); if (!at) { t.stLamps.push(x, 9.2, z, v > 0.5 ? 3 : 0); return; } x = at[0]; z = at[1]; var old = !v && B.old(x, z) || IRONS.some(function (r) { return x > r[0] && z > r[1] && x < r[2] && z < r[3]; }); add(old ? 'crook' : 'lamp', x, y, z, yaw); t.stLamps.push(x + Math.sin(yaw) * (old ? 1.05 : 2.28), old ? 6.55 : 9.2, z + Math.cos(yaw) * (old ? 1.05 : 2.28), old ? 1 : v > 0.5 ? 3 : 0); busy.push([x, z]);
