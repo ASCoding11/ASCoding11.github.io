@@ -178,7 +178,7 @@ fenn: That's exactly what Bastion would say.
 - Open the door, Fenn -> wrongopen
   > Abre la puerta, Fenn
 * Jonah got lost in an elevator once -> right2
-  > Jonah se perdió una vez en un elevador
+  > Jonah se perdió una vez en un ascensor
 
 == door3 story
 fenn: Last go. Think about who's standing next to you.

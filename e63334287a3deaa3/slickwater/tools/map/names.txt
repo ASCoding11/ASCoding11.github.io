@@ -56,7 +56,7 @@ s|Cooper Square||40.7281|-73.9908|3
 s|Father Duffy Square||40.7590|-73.9849|3
 s|Worth Square||40.7424|-73.9890|3
 s|Father Demo Square||40.7304|-74.0022|3
-s|Sheridan Square||40.7332|-74.0006|3
+s|Sheridan Square||40.73325|-74.0019|3
 s|Abingdon Square||40.7372|-74.0056|3
 s|Jackson Square||40.7393|-74.0024|3
 s|Petrosino Square||40.7220|-73.9976|3

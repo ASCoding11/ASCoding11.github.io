@@ -1,4 +1,4 @@
-// See-through people with a thumb on the screen: how often somebody hides you, and who comes and goes within 0.4 s (the view swings to and fro all the time: 4 in 16 s in December 2026).   W=844 H=390 TOUCH=1 node tests/play.js tests/screens/crowd.js
+// See-through people with a thumb on the screen: how often somebody hides you, and who comes and goes within 0.4 s (the view swings to and fro all the time: 0 to 3 in 16 s, six runs in December 2026).   W=844 H=390 TOUCH=1 node tests/play.js tests/screens/crowd.js
 await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); });
 const cdp = await p.context().newCDPSession(p), W = await ev(() => [innerWidth, innerHeight]), tt = (type, L) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: L.map(([x, y], id) => ({ x, y, id })) });
 for (const [name, x, z, yaw] of [['times', -8, 60, 0.4], ['canal', 0, 0, 0]]) {
@@ -12,5 +12,5 @@ for (const [name, x, z, yaw] of [['times', -8, 60, 0.4], ['canal', 0, 0, 0]]) {
   // left thumb walks, right thumb looks about a little
   const a = [W[0] * 0.18, W[1] * 0.72], b = [W[0] * 0.62, W[1] * 0.4]; await tt('touchStart', [a, b]); let pic = 0;
   for (let i = 0; i < 60; i++) { await tt('touchMove', [[a[0] + 8 * Math.sin(i / 9), a[1] - 50], [b[0] + 60 * Math.sin(i / 8), b[1]]]); const t = await ev(() => { let was = _t.thin; RP._noDraw = true; for (let i = 0; i < 8; i++) { __RP__.step(1, 1 / 30); _look(); } RP._noDraw = false; return _t.thin > was; }); if (t && pic < 4 && i % 3 === 0) { await ev(() => __RP__.step(1)); await shot(name + pic++); } }
-  await tt('touchEnd', []); const r = await ev(() => { const q = Object.assign({}, _t, { people: _t.m.size }); delete q.m; q.walked = 0; return q; }); log(name + ' ' + JSON.stringify(r)); ok(name + ': there were people near', r.near > 100); ok(name + ': hardly anybody comes and goes at once', r.flick <= 6);
+  await tt('touchEnd', []); const r = await ev(() => { const q = Object.assign({}, _t, { people: _t.m.size }); delete q.m; q.walked = 0; return q; }); log(name + ' ' + JSON.stringify(r)); ok(name + ': there were people near', r.near > 100); ok(name + ': hardly anybody comes and goes at once', r.flick <= 4);
 }

@@ -331,7 +331,9 @@
       var vs = Math.abs(p.vehicle.v) / p.vehicle.ty.top;
       var vt = p.vehicle.ty; dist = (vt.water ? 9 : 3.3 + vt.len * 0.84) + vs * 1.6 - aim * 2.2; h = vt.water ? 2.45 : Math.max(1.75, vt.h + 0.46); sh = aim * 0.5; fov += vs * 9;
       C._idleLook = Math.abs(I.look.x) + Math.abs(I.look.y) > 1e-4 || p.aiming ? 0 : (C._idleLook || 0) + dt;
-      if (C._idleLook > 1.1 && Math.abs(p.vehicle.v) > 2) { C.yaw = M.dampAngle(C.yaw, p.vehicle.yaw + (p.vehicle.v < -1 ? Math.PI : 0), 2.2, dt); C.pitch = M.damp(C.pitch, -0.16, 1.5, dt); }
+      C.backT = p.vehicle.v < -1 ? (C.backT || 0) + dt : p.vehicle.v > 0.5 ? 0 : C.backT || 0;   // (it only turns round for a real drive backwards, not for a bit of room to get past somebody)
+      if (C._idleLook > 1.1 && Math.abs(p.vehicle.v) > 2) { var cw = p.vehicle.w || 0, go = p.vehicle.yaw + (C.backT > 1.6 ? Math.PI : 0); if (!vt.water && !vt.air && p.vehicle.v > 2) { C.turnK = M.damp(C.turnK || 0, cw, 5, dt); go += M.clamp(C.turnK * 0.3, -0.35, 0.35) + M.clamp(p.vehicle.slip || 0, -0.6, 0.6) * 0.5; } else C.turnK = 0;   // (in a corner it looks into the street you turn into, and in a slide halfway to where you are going)
+        C.yaw = M.dampAngle(C.yaw, go, 2.2 + Math.min(2.6, Math.abs(C.turnK) * 3.4), dt); C.pitch = M.damp(C.pitch, -0.16, 1.5, dt); }
     }
     // shoulder side: in cover, the side the player faces; otherwise the one you chose, or the free one beside a wall
     if (p.state !== 'dead' && !p.vehicle && !cover && !p.aiming) shoulder(dt);
