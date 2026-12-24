@@ -10,13 +10,16 @@
  * another shaft a moment later. A tap on it is also an ordinary tap on the shaft and digs the same nugget; the crystal
  * itself pays nothing, so days with one and days without earn the same.
  *
- * SIZES. A job is about half a minute to a minute of play: no more than MAX_TAPS taps (checked in test.js), or some 50 seconds of
+ * SIZES. A job is about half a minute to a minute of play: no more than MAX_TAPS taps (checked in test.js), or some 30 seconds of
  * hurried trips. Until December 2026 they were three times as long (150 nuggets, 90 trips), and players called them chores. A
+ * trips and runs were cut again (30 to 12 at most, half a minute) for the same reason. A
  * job already under way in a save from then shrinks to the size it has now and keeps the part of it that was done.
  *
  * THE PRIZES are shorter boosts and more Stars than in the other games. This economy grows so fast that ten minutes of x2 three
  * times a day opened new mines about a third sooner over the first two weeks (scripted players, ten seeds), and two minutes a
- * quarter; with one minute each it is about a tenth. The Stars, even at three times the share, move nothing one can measure.
+ * quarter; with one minute each it was about a tenth. They are three minutes now, the same as the x2 for watching an ad: work must not
+ * pay less than an ad. With Prism Deep's new prices (data.js D.FULL) every mine is built in 9.7 to 11 days with all three
+ * jobs a day and 9.7 to 11.3 without (scripted players, three seeds). The Stars, even at three times the share, move nothing one can measure.
  */
 (function (root) {
   'use strict';
@@ -43,8 +46,8 @@
       return M.shafts.map(function (s, i) { return ['shaft', i]; }).concat([['lift', 0], ['yard', 0]]).filter(function (x) { var u = c.upInfo(m, x[0], x[1], 1); return u && u.n && (!now || u.can); }).length;
     });
   }
-  // trips to ask for: about 50 seconds of hurried ones, between lo and hi
-  function trips(sec, lo, hi) { return Math.max(lo, Math.min(hi, Math.round(50 / sec / 5) * 5)); }
+  // trips to ask for: about 30 seconds of hurried ones, between lo and hi
+  function trips(sec, lo, hi) { return Math.max(lo, Math.min(hi, Math.round(30 / sec))); }
   function liftTrip(c) { var M = c.S.mines[c.S.cur], n = M.shafts.length; return (2 * n * D.LIFT.row + (n + 1) * D.LIFT.load) / (2 * c.liftSpd(c.S.cur)); }
   function cartTrip(c) { return (2 * D.YARD.run + 2 * D.YARD.load) / (2 * c.yardSpd(c.S.cur)); }
 
@@ -62,9 +65,9 @@
     { id: 'digrow', g: 'dig', on: 'nugget', n: 40, gap: 2, t: 'Dig {n} nuggets without a break', how: 'Keep tapping. Stop for {s} seconds and the count starts again.' },
     { id: 'digtour', g: 'dig', on: 'nugget', key: function (e) { return e.m; }, per: 12, n: function (c) { return Math.min(4, open(c).length); }, ok: function (c) { return open(c).length > 2; }, t: 'Dig {p} nuggets in each of {n} mines', how: 'Tap shafts in one mine, then go to the next mine and do it again.' },
     // the lift and the minecart
-    { id: 'lift', g: 'haul', on: 'lift', n: function (c) { return trips(liftTrip(c), 5, 30); }, t: 'Hurry the lift on {n} trips', how: 'Tap the lift while it is moving. Each trip you hurry counts once, when it reaches the top.' },
-    { id: 'cart', g: 'haul', on: 'cart', n: function (c) { return trips(cartTrip(c), 5, 30); }, t: 'Hurry the minecart on {n} runs', how: 'Tap the minecart while it is moving. Each run you hurry counts once, when it sells.' },
-    { id: 'lifttour', g: 'haul', on: 'lift', key: function (e) { return e.m; }, per: 7, n: function (c) { return Math.min(4, open(c).length); }, ok: function (c) { return open(c).length > 1; }, t: 'Hurry {p} lift trips in each of {n} mines', how: 'Tap the lift while it is moving. Do enough trips in one mine, then go to the next.' },
+    { id: 'lift', g: 'haul', on: 'lift', n: function (c) { return trips(liftTrip(c), 4, 12); }, t: 'Hurry the lift on {n} trips', how: 'Tap the lift while it is moving. Each trip you hurry counts once, when it reaches the top.' },
+    { id: 'cart', g: 'haul', on: 'cart', n: function (c) { return trips(cartTrip(c), 4, 12); }, t: 'Hurry the minecart on {n} runs', how: 'Tap the minecart while it is moving. Each run you hurry counts once, when it sells.' },
+    { id: 'lifttour', g: 'haul', on: 'lift', key: function (e) { return e.m; }, per: 4, n: function (c) { return Math.min(4, open(c).length); }, ok: function (c) { return open(c).length > 1; }, t: 'Hurry {p} lift trips in each of {n} mines', how: 'Tap the lift while it is moving. Do enough trips in one mine, then go to the next.' },
     // the crew
     { id: 'wake', g: 'crew', on: 'wake', n: function (c) { return Math.max(2, Math.min(5, Math.round(naps(c, 50)))); }, ok: function (c) { return !c.perks.auto && c.S.sup < 3 && naps(c, 200) >= 4; }, t: 'Wake {n} sleepy workers', how: 'Tap anyone who sits down for a nap, in any mine, before they get up by themselves.' },
     { id: 'power', g: 'crew', on: 'power', n: function (c) { return Math.min(4, sum(c, managed)); }, ok: function (c) { return !planner(c) && sum(c, managed) >= 5; }, t: 'Use {n} manager powers yourself', how: 'Tap a manager whose power is ready. Any mine counts.' },
@@ -80,7 +83,7 @@
       core: core, list: LIST, state: function () { return core.S; }, tick: tick,
       // a save from before the jobs has no clock of its own: past the start once it has a second mine, four shafts or a cash-in
       played: function () { return core.S.stats.prest > 0 || core.S.mines[1].open || core.S.mines[0].shafts.length > 3 ? Daily.WAIT : 0; },
-      run: function () { return core.S.stats.prest; }, sec: 60, share: 0.1,   // measured: see THE PRIZES above
+      run: function () { return core.S.stats.prest; }, sec: 180, share: 0.1,   // measured: see THE PRIZES above
       boost: function (sec) { core.addBoost('job', 2, sec); },
       gain: function () { return core.starsFor(); },
       // starOff keeps what the next cash-in gives the same (core.starsFor)
