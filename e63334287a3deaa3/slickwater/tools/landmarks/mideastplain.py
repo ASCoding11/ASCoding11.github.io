@@ -35,5 +35,8 @@ def deck(T):
     return out
 def onroad(x, z): return EDGE[0][0] < z < EDGE[-1][0] and x > np.interp(z, [e[0] for e in EDGE], [e[1] for e in EDGE]) - 1   # (no doors, hedges or shops there)
 sub("        if not sides: print(", "        sides = [s for s in sides if not onroad(s[1], s[2])]\n        if not sides: print(")
+# these stand by hand in mideast-hand.js
+BYHAND = '1 SUTTON PLACE SOUTH', '450 EAST 52 STREET', '322 EAST 57 STREET'
+sub("if r['by'] or not r['E']", "if r['by'] or r['addr'] in %r or not r['E']" % (BYHAND,))
 sub("T = tiers(r['P'], 1.2, 30)", "T = deck(tiers(r['P'], 1.2, 30))")
 exec(compile(t, F, 'exec'), {'__file__': F, '__name__': '__main__', 'deck': deck, 'onroad': onroad})

@@ -256,6 +256,7 @@
       city/landmarks/chelseatall
       city/landmarks/mideast-talldata
       city/landmarks/mideast-tall
+      city/landmarks/mideast-hand
       city/landmarks/eastside-own
       city/landmarks/eastsidedoors
       city/landmarks/eastsidehospital

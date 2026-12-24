@@ -688,5 +688,9 @@
 {"area": "midtown east", "name": "Roosevelt Island, the memorial park", "at": [2210, 40, -90, 8, -10]},
 {"area": "midtown east", "name": "Midtown over U Thant Island", "at": [2215, 12, 250, 300, -4]},
 {"area": "midtown east", "name": "Midtown from Gantry Park", "at": [2560, 4, -33, 270, 5]},
+{"area": "midtown east", "name": "1 Sutton Place South, the three arches", "at": [1845, 1.7, -921, 90, 18]},
+{"area": "midtown east", "name": "450 E 52 St, the pointed door", "at": [1851, 1.7, -566, 180, 10]},
+{"area": "midtown east", "name": "322 E 57 St, the tall studio windows", "at": [1500, 1.7, -985, 160, 24]},
+{"area": "midtown east", "name": "The falls on E 51 St", "at": [1291, 1.7, -503, 0, 6]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
