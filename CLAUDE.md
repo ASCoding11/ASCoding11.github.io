@@ -2,9 +2,13 @@
 
 This site (ascoding11.github.io, also served at ascoding11.com) is co-owned by Arjun and ngcoding10, who have equal say. Either owner can decide on changes and merge pull requests on their own; don't ask one owner for the other's approval. When an owner asks Claude to merge, or has said Claude may merge automatically, Claude merges once the change is tested. Standing instruction from an owner: for every change they ask for, Claude tests it, opens the pull request and merges it automatically, without asking whether to merge; ask first only when that owner says so for a specific change, or when it is a risky change: one that alters how online play, sign-in and accounts, or saved progress works. For those (owner decision, December 2026), run `/code-review`, fix what it finds, then show the owner the result and wait for their go-ahead before merging. Looks, levels, text and small fixes still merge automatically. Other contributors work in a fork and send pull requests for an owner to review. `README.md` is a short index of every page, game and shared script. Before changing one, read its notes file, `_docs/games/<folder>.md` or `_docs/site/<name>.md`: what it is, how it stores its data and what must not break. Open only the notes you need; the long ones have bold titles to search for.
 
-## Agent swarms
+## Plan first
 
-Standing instruction from Arjun (December 2026): for every major assignment Arjun gives (creating a new game, or substantial edits to a game or the site), use a swarm of agents (the Agent tool, or a workflow; this counts as Arjun asking for one). Small fixes, text changes and questions don't need one. Split the work into parts that don't depend on each other, run them at the same time, and have a separate agent check the result. Agents that edit files at the same time each get their own files or their own worktree. The main session puts the parts together, runs the tests and opens the one pull request. Every other rule here, including which changes wait for an owner's go-ahead, applies to the agents too.
+Standing instruction from Arjun (December 2026): always, before starting work on anything Arjun asks for, write a one-sentence plan that maps out the work, then start. It is a guide for Claude, not a question: don't wait for an answer to it.
+
+## Agent teams
+
+Standing instruction from Arjun (December 2026): for every major assignment Arjun gives (creating a new game, or substantial edits to a game or the site), use a swarm of agents (the Agent tool, or a workflow; this counts as Arjun asking for one). Small fixes, text changes and questions don't need one. Each project's swarm is a managed team in three levels, like a company: the main session is the director, department leads (`build-lead`, `quality-lead` and, for looks or levels, `design-lead`) manage in the middle, and specialists do the work. Use the `agent-team` skill, which says who decides what and how they report. Agents that edit files at the same time each get their own files or their own worktree. Only the main session commits, opens the one pull request and merges. Every other rule here, including which changes wait for an owner's go-ahead, applies to the agents too.
 
 ## How the site is built
 
@@ -33,7 +37,7 @@ When renaming a game, keep its folder and saved data as they are, and add its pr
 
 ## Skills
 
-`.claude/skills/` has this repo's own skills (new-game, character-animation, game-graphics, game-models, game-performance, war-game-series, and for Slickwater open-world-game, city-streaming, vehicle-handling and traffic-and-crowds) and all the game-dev skills from awesome-gamedev-agent-skills (see `.claude/gamedev-skills/README.md`), including engines and workflows the site doesn't use yet, for later projects. Use them, but the general ones often show Godot or Unity code: translate the idea to this site's plain JavaScript and three.js, and where they disagree with this file or the repo's own skills, this file and the repo's own skills win. The three.js skills target r187 with ES modules; follow them only for pages that have moved to r187.
+`.claude/skills/` has this repo's own skills (new-game, agent-team, character-animation, game-graphics, game-models, game-performance, war-game-series, and for Slickwater open-world-game, city-streaming, vehicle-handling and traffic-and-crowds) and all the game-dev skills from awesome-gamedev-agent-skills (see `.claude/gamedev-skills/README.md`), including engines and workflows the site doesn't use yet, for later projects. Use them, but the general ones often show Godot or Unity code: translate the idea to this site's plain JavaScript and three.js, and where they disagree with this file or the repo's own skills, this file and the repo's own skills win. The three.js skills target r187 with ES modules; follow them only for pages that have moved to r187.
 
 ## Rules
 
