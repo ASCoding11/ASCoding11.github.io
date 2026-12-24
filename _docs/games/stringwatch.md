@@ -77,3 +77,6 @@ monitors drawn just for a look go into three spare pictures at the end of the st
 and the camera map gets a thin frame in the same picture. The Locker's preview is the real booth, drawn by the
 game's own renderer, because the picture stack can't be shared with a second one; the game itself stops drawing
 while the Locker is open (`LK.still`).
+
+**Two thumbs:** a phone sends no `click` for a second finger, so the shutters, the vent and the cameras act as the touch lands
+(`tapBtn()`); you can hold Light and slam the shutter. Sideways the Power box sits beside the clock, clear of the camera map.
