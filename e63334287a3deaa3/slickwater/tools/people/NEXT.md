@@ -91,4 +91,5 @@ takes pictures. Not good yet:
 - Stairs: `_slope` in `js/chars.js` is how steep the body really moves. Down them the steps get shorter and quicker and the hips sink evenly (`_hy`). The first step
   down still dips a little, as the slope is only known once they are on it. Film: `tests/moves.js`, a sixth value in a row, 1 up or -1 down.
 - Along a wall `js/peds.js` go() side-steps at full walking speed while the body faces the wall: about 1 % of the time, and it looks like gliding. (Street life's file: turn them the way they go.)
-- "young" walk: fingertips up to 4 cm into the thigh on nym20, nym22, nym03. On Low: far packs are grey slabs, only 12 bodies.
+- "young" walk: fingertips up to 4 cm into the thigh on nym20, nym22, nym03. Low has some 14 bodies: on Fifth Avenue the same woman in the same navy suit stood twice, 7 m apart (two tints that dye a suit alike count as different in tests/doubles-check.js).
+- Pictures from a camera of your own: set it inside `RP.Cam.update`, not in a late system, or street furniture outside the game's own view is missing.

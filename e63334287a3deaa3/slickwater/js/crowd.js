@@ -141,7 +141,7 @@
     cv = document.createElement('canvas'); cv.width = cv.height = W; cx = cv.getContext('2d', { willReadFrequently: true });
     var mat = patch(new T.MeshStandardMaterial({ roughness: 0.92, metalness: 0 }), 'gb-crowd', true); mesh = new T.BatchedMesh(C.MAX, nb * 3900, nb * 15000, mat); mesh.name = 'crowd'; mesh.sortObjects = false; mesh.frustumCulled = false; mesh.receiveShadow = true; RP.R.scene.add(mesh);
     brollies = new T.InstancedMesh(RP.Motion.farUmbrella(), new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, side: T.DoubleSide }), C.MAX); brollies.setColorAt(0, new T.Color(1, 1, 1)); brollies.count = 0; brollies.visible = false; brollies.frustumCulled = false; brollies.castShadow = !low; RP.R.scene.add(brollies);
-    var many = function (g, n, name) { var o = new T.InstancedMesh(g, new T.MeshStandardMaterial({ vertexColors: !!g.attributes.color, roughness: 0.75, side: name === 'prams' ? T.DoubleSide : T.FrontSide }), n); o.setColorAt(0, new T.Color(1, 1, 1)); o.count = 0; o.visible = false; o.frustumCulled = false; o.castShadow = !low; o.name = name; RP.R.scene.add(o); return o; }; things = many(RP.Motion.farThing(), C.MAX, 'things'); prams = many(RP.Motion.farStroller(), 24, 'prams');
+    var many = function (g, n, name) { var o = new T.InstancedMesh(g, new T.MeshStandardMaterial({ vertexColors: !!g.attributes.color, roughness: 0.75, side: name === 'prams' ? T.DoubleSide : T.FrontSide }), n); o.setColorAt(0, new T.Color(1, 1, 1)); o.count = 0; o.visible = false; o.frustumCulled = false; o.castShadow = !low; o.name = name; RP.R.scene.add(o); return o; }; sacks = many(sack(), C.MAX, 'sacks'); sacks.material.side = T.DoubleSide; things = many(RP.Motion.farThing(), C.MAX, 'things'); prams = many(RP.Motion.farStroller(), 24, 'prams');
     if (!low) { mesh.castShadow = true; mesh.customDepthMaterial = patch(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), 'gb-crowd-shade', false);
       // (a shadow does not show how many corners a person has: for its picture everybody is one of the simple shapes)
       var was = [], draw = mesh.onBeforeShadow; mesh.onBeforeShadow = function () { was.length = 0; C.list.forEach(function (h) { var l = h.d < 12 ? 2 : 3; if (h.seen && h.lod < l) { was.push(h); mesh.setGeometryIdAt(h.id, SHAPE[h.body].id[l]); } }); draw.apply(this, arguments); };
@@ -224,7 +224,8 @@
   var BUSY = { text: 1, phone: 1, film: 1, cower: 1, run: 1 };
   function holds(h) { var w = h.carry === 'stroller' ? 'stroller' : wet(h) ? 'umbrella' : h.carry || null; return w === 'coffee' && (BUSY[h.act] || h.speed > 2.8) ? null : w; }
   function hue(h, w) { var L = w === 'umbrella' ? HUES : RP.Motion.HOLD[w].colors; return L[h.hue % L.length]; }
-  function hold(h, a) { var w = a.rag || a.dead ? null : holds(h); if ((a._holds || null) !== w) a.carry(w, w ? hue(h, w) : null); if ((a._style || 'own') !== h.style) a.gait(h.style); if (a.backpack) a.backpack(worn(h)); }
+  // (what they are doing is asked of the body itself: for people js/peds.js moves, h.act stands still while they have one, and packs went through the backs of benches)
+  function hold(h, a) { var w = a.rag || a.dead ? null : holds(h); if ((a._holds || null) !== w) a.carry(w, w ? hue(h, w) : null); if ((a._style || 'own') !== h.style) a.gait(h.style); if (a.backpack) a.backpack(a._act && /^(sit|lean$|leanText)/.test(a._act.name) ? null : worn(h)); }
   var HUES = ['#15171c', '#15171c', '#1c2740', '#5a1a20', '#20382c'], brollies = null, _c = new T.Color();
   function pose(h, dt) {
     var a = h.actor, go = h.act === 'walk' ? h.speed : 0; a.root.position.copy(h.pos); a.root.rotation.y = h.yaw;
@@ -233,7 +234,16 @@
   }
   var _m = new T.Matrix4(), _q = new T.Quaternion(), _s = new T.Vector3(), _t = new T.Vector3(), UP = new T.Vector3(0, 1, 0), wait = 0;
   // where a far person's hand is, in their own frame: from the same table of poses their shape is drawn with
-  var things = null, prams = null, HB = {};
+  var things = null, prams = null, sacks = null, HB = {};
+  // a backpack seen from some way off: rounded, a pocket below with a dark seam over it, two straps going over the shoulders. Its middle is the middle, the wearer looks along +z
+  function sack() {
+    var P = [], C2 = [], I = [], N = 12, R = [[-0.21, 0.09, 0.03, 0.7], [-0.2, 0.135, 0.07, 0.8], [-0.17, 0.148, 0.095, 0.95], [-0.04, 0.148, 0.1, 1], [-0.02, 0.147, 0.082, 0.45], [0, 0.146, 0.08, 1], [0.1, 0.14, 0.076, 1.04], [0.17, 0.12, 0.062, 1.1], [0.205, 0.075, 0.035, 1.15]], i, j;
+    R.forEach(function (r) { for (j = 0; j < N; j++) { var a = j / N * Math.PI * 2, c = Math.cos(a), q = Math.sin(a), e = 0.55; P.push(Math.sign(c) * Math.pow(Math.abs(c), e) * r[1], r[0], q > 0 ? 0.055 * Math.pow(q, 0.4) : -Math.pow(-q, e) * r[2]); C2.push(r[3], r[3], r[3]); } });
+    for (i = 0; i < R.length - 1; i++) for (j = 0; j < N; j++) { var k = (j + 1) % N, a0 = i * N + j, b0 = i * N + k; I.push(a0, a0 + N, b0, b0, a0 + N, b0 + N); }
+    for (j = 1; j < N - 1; j++) I.push((R.length - 1) * N, (R.length - 1) * N + j + 1, (R.length - 1) * N + j);
+    [-1, 1].forEach(function (s) { var at = P.length / 3, S1 = [[0.14, 0.04], [0.22, 0.09], [0.235, 0.15], [0.19, 0.205], [0.04, 0.235]]; S1.forEach(function (q) { P.push(s * 0.078, q[0], q[1], s * 0.13, q[0], q[1]); C2.push(0.7, 0.7, 0.7, 0.7, 0.7, 0.7); }); for (i = 0; i < S1.length - 1; i++) { var o = at + i * 2; I.push(o, o + 1, o + 2, o + 2, o + 1, o + 3); } });
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C2, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
+  }
   function hand(sex, s, f, out) {
     var R = REF[sex], k = sex + s, i, e, D = bones.image.data, r = Math.floor(f), o; if (!HB[k]) { i = R.names.indexOf('middle_01_' + s); if (i < 0) return false; HB[k] = { i: i, p: new T.Vector3().setFromMatrixPosition(R.inv[i].clone().invert()) }; } e = HB[k]; o = (r * NB * 3 + e.i * 3) * 4;
     out.set(D[o] * e.p.x + D[o + 1] * e.p.y + D[o + 2] * e.p.z + D[o + 3], D[o + 4] * e.p.x + D[o + 5] * e.p.y + D[o + 6] * e.p.z + D[o + 7], D[o + 8] * e.p.x + D[o + 9] * e.p.y + D[o + 10] * e.p.z + D[o + 11]); return true;
@@ -242,7 +252,7 @@
   function dyes(h) { if (!h.tint) return PLAIN; var k = h.body + h.tint; return DYES[k] || (DYES[k] = RP.col(RP.Chars.dyeOf(h.body, C.TINTS[h.tint]))); }
   function hairs(h, S) { if (!h.tint || S.hat) return S.hair; var k = h.body + h.tint; if (HAIRS[k]) return HAIRS[k]; var x = RP.Chars.hairOf(h.body, C.TINTS[h.tint]); return (HAIRS[k] = x ? RP.col(x) : S.hair); }
   C.update = function (dt) {
-    if (!mesh) return; var cam = RP.R.camera.position, q = Q[RP.R.qname] || Q.medium, D = info.image.data, i, h, n = 0, fresh = 0, drawn = 0, nb = 0, nt = 0, np = 0;
+    if (!mesh) return; var cam = RP.R.camera.position, q = Q[RP.R.qname] || Q.medium, D = info.image.data, i, h, n = 0, fresh = 0, drawn = 0, nb = 0, nt = 0, np = 0, ns = 0;
     // one new body at a time: it takes a few milliseconds
     if ((wait -= dt) < 0) { wait = 0.12; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf', 'door1', 'door2']); for (i = 0; i < L.length; i++) if (!SHAPE[L[i]] && !coming[L[i]] && RP.Chars.template(L[i])) { take(L[i]); break; } }
     for (i = 0; i < C.list.length; i++) { h = C.list[i]; h.d = Math.hypot(h.pos.x - cam.x, h.pos.y + 1 - cam.y, h.pos.z - cam.z); }
@@ -262,11 +272,11 @@
       var w = h.d < 110 ? holds(h) : null, F = w && h.d < (w === 'coffee' ? 40 : 75) && RP.Motion.FAR[w];
       if (w === 'stroller' && np < 24) { _s.set(0, 0, 0.4 * S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.setScalar(S.h * h.size)); prams.setMatrixAt(np, _m); prams.setColorAt(np++, _c.copy(RP.col(hue(h, w)))); }
       else if (F && nt < C.MAX && hand(S.sex, w === 'coffee' ? 'r' : 'l', f, _s)) { if (w === 'coffee') _s.y += F[3]; _s.multiplyScalar(S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.set(F[0], F[1], F[2])); things.setMatrixAt(nt, _m); things.setColorAt(nt++, _c.copy(RP.col(hue(h, w)))); }
-      if (h.d < 75 && nt < C.MAX && worn(h)) { _s.set(0, 1.43, -0.17).multiplyScalar(S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.set(0.29, 0.38, 0.14)); things.setMatrixAt(nt, _m); things.setColorAt(nt++, _c.copy(RP.col(h.pack)).multiplyScalar(0.8)); }
+      if (h.d < 75 && ns < C.MAX && worn(h)) { _s.set(0, 1.255, -0.165).multiplyScalar(S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.setScalar(S.h * h.size)); sacks.setMatrixAt(ns, _m); sacks.setColorAt(ns++, _c.copy(RP.col(h.pack)).multiplyScalar(0.8)); }
       if (w === 'umbrella') { _s.set(0.17, 1.13, 0.2).applyQuaternion(_q).multiplyScalar(S.h * h.size).add(h.pos); _m.compose(_s, _q, _t.setScalar(1)); brollies.setMatrixAt(nb, _m); brollies.setColorAt(nb++, _c.copy(RP.col(HUES[h.hue]))); }
     }
     brollies.count = nb; brollies.visible = nb > 0; if (nb) { brollies.instanceMatrix.needsUpdate = true; brollies.instanceColor.needsUpdate = true; }
-    things.count = nt; things.visible = nt > 0; prams.count = np; prams.visible = np > 0; [[things, nt], [prams, np]].forEach(function (p) { if (p[1]) p[0].instanceMatrix.needsUpdate = p[0].instanceColor.needsUpdate = true; });
+    things.count = nt; things.visible = nt > 0; prams.count = np; prams.visible = np > 0; sacks.count = ns; sacks.visible = ns > 0; [[things, nt], [prams, np], [sacks, ns]].forEach(function (p) { if (p[1]) p[0].instanceMatrix.needsUpdate = p[0].instanceColor.needsUpdate = true; });
     info.needsUpdate = true; C.near = n; C.drawn = drawn;
   };
   C.Q = Q; C.shapes = SHAPE;
