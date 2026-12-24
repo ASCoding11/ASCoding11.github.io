@@ -12,7 +12,7 @@ Slide Squad (Back Room), an original 3D drifting game: ten cars and six places, 
 ## Where it lives
 
 - Folder: `e63334287a3deaa3/drift/`: `index.html`, `js/core.js` (driving, scoring and bots, no drawing), `js/places.js`, `js/world.js`, `js/cars.js`, `js/fx.js`, `js/garage.js`, `js/audio.js`, `js/net.js`, `js/game.js`, `es.js`, `places/`, `tests/`, `preview.jpg`
-- Docs: the bullet for `e63334287a3deaa3/drift/` in `README.md` (and the indented points under it). Read it in full before changing anything, and update it when behaviour, storage or file layout changes.
+- Docs: `_docs/games/drift.md`. Read it in full before changing anything, and update it when behaviour, storage or file layout changes.
 - Phone page thumbnail, ready for opening day: `e63334287a3deaa3/m/thumbs/drift.jpg`.
 
 ## What it uses
@@ -32,7 +32,7 @@ Slide Squad (Back Room), an original 3D drifting game: ten cars and six places, 
 
 ## How to work
 
-1. Read `CLAUDE.md`, then this game's README entry, then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
+1. Read `CLAUDE.md`, then this game's notes (see Docs above), then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
 2. Make the smallest change that does the job. One feature or fix per pull request; leave unrelated code alone.
 3. Any change players can notice gets a new file in `e63334287a3deaa3/news/` (see the README there), with its Spanish in `es`.
 4. Test by serving the repo (`python3 -m http.server` from the repo root) and opening `/e63334287a3deaa3/drift/` with Playwright (pre-installed; `require('playwright')`, `chromium.launch()`): a laptop size such as 1366×768, a phone in portrait (390×844) and sideways (844×390) with touch on. Check the console for errors. For online play, open two pages in the same room and check both see each other move smoothly.

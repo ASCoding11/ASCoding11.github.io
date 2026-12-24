@@ -67,7 +67,11 @@
       k.at(925.5, 2471.55, PI); k.box(0, 0, 26, 0.12, 16.7, 19.5, 'black', { under: true }); D.text(k, '184207051753', 0, 17.2, 0.12, 1.75, 'us1D', { t: 1.15, wide: 0.72, gap: 3 }); k.at();
       k.solid(910, 2484, 31, 12.4, 0, 26); k.solid(934, 2515, 33, 19, 0, 26);
     },
-    detail: function (k) { k.at(910, 2471.8, PI); [[-22, 'neonB'], [-6, 'neonR'], [10, 'neonW']].forEach(function (s, i) { k.box(s[0], 0.3, 12, 0.5, 4.8, 6.4, 'black', { under: true }); D.text(k, ['RACK & RUIN', 'PILL & BEYOND', 'PLUG & PRAY'][i], s[0], 5.15, 0.6, 0.9, s[1], { t: 1.1 }); }); }
+    detail: function (k) { k.at(910, 2471.8, PI); [[-22, 'neonB'], [-6, 'neonR'], [10, 'neonW']].forEach(function (s, i) { k.box(s[0], 0.3, 12, 0.5, 4.8, 6.4, 'black', { under: true }); D.text(k, ['RACK & RUIN', 'PILL & BEYOND', 'PLUG & PRAY'][i], s[0], 5.15, 0.6, 0.9, s[1], { t: 1.1 }); });
+      // the cinema at the back, Broadway and 13th Street (after photographs, Commons "Broadway and 13th Street, Manhattan"): a black marquee with a line of orange light round it, a red name, a band of glass with blue light behind
+      k.at(897.6, 2524.8, Math.atan2(-0.941, 0.336)); k.box(0, 1.3, 17, 2.6, 5.3, 7.1, 'black', { under: true }); k.box(0, 1.33, 17.1, 2.68, 5.35, 5.5, 'us1D', { plain: true }); k.box(0, 1.33, 17.1, 2.68, 6.9, 7.05, 'us1D', { plain: true }); D.text(k, 'THE LAST LOCAL + CHOWDER', 0, 5.85, 2.64, 0.72, 'us1D', { t: 1 });
+      k.box(-1, 0.25, 13, 0.4, 18.4, 21.4, 'black', { under: true }); D.text(k, 'CINEMA', -1, 18.95, 0.5, 1.9, 'neonR', { t: 1.3 }); [9, 14].forEach(function (y, i) { k.box(-1, 0.1, 17, 0.2, y, y + 3.6, 'us1G', { plain: false }); k.box(-1, 0.22, 17, 0.1, y + 3.6, y + 3.75, 'neonB', { plain: true }); });
+      k.at(); }
   });
 
   // ------------------------------------------------------------------ Tammany Hall (1929), its new glass dome like a turtle's shell (2020)

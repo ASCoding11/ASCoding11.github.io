@@ -29,7 +29,7 @@
 (function () {
   'use strict';
   var M = RP.M, R = RP.Roads = { E: [], N: [], decks: [] }, CELL = 64, cells = new Map(), deckCells = new Set();
-  var sE, sX, sZ, sU, sV, sS, sL, KIND = ['street', 'highway', 'ramp', 'deck', 'park'], VERSION = 30;   // the straight bits: piece, start, direction, metres along, length
+  var sE, sX, sZ, sU, sV, sS, sL, KIND = ['street', 'highway', 'ramp', 'deck', 'park'], VERSION = 32;   // the straight bits: piece, start, direction, metres along, length
   R.load = function () { return fetch('assets/city/roads.json?v=' + VERSION).then(function (r) { return r.json(); }).then(read); };
   function read(D) {
     var i, j, k, n = D.N.length / 4, seg = 0; R.names = D.names; R.decks = D.decks;
@@ -39,8 +39,9 @@
       P[0] = a.x; P[1] = a.z; if (dk) Y[0] = a.y;
       for (j = 1; j < m - 1; j++) { k = (j - 1) * st; x += inner[k]; z += inner[k + 1]; P[j * 2] = x / 10; P[j * 2 + 1] = z / 10; if (dk) { y += inner[k + 2]; Y[j] = y / 10; } }
       P[m * 2 - 2] = b.x; P[m * 2 - 1] = b.z; if (dk) Y[m - 1] = b.y;
+      if (q[19]) { P = P.slice(q[19] & 1 ? 2 : 0, m * 2 - (q[19] & 2 ? 2 : 0)); m = P.length / 2; S = new Float32Array(m); }   // (a ramp that begins (1), ends (2) beside its junction, on the lane of the drive it leaves or joins)
       for (j = 1; j < m; j++) S[j] = S[j - 1] + Math.hypot(P[j * 2] - P[j * 2 - 2], P[j * 2 + 1] - P[j * 2 - 1]);
-      var e = { i: i, a: q[0], b: q[1], name: D.names[q[2]], kind: KIND[q[3]], ok: q[4] === 1, cut: q[4] < 0, wl: q[5] / 100, wr: q[6] / 100, w: (q[5] + q[6]) / 100, park: q[7], v: q[8] * 0.447, ca: q[9], cb: q[10], da: q[11] / 100, db: q[12] / 100, sa: q[13] / 100, sb: q[14] / 100, f: q[16].map(function (v) { return v / 100; }), r: q[17].map(function (v) { return v / 100; }), P: P, Y: Y, S: S, L: S[m - 1] };
+      var e = { i: i, a: q[0], b: q[1], name: D.names[q[2]], kind: KIND[q[3]], ok: q[4] === 1, cut: q[4] < 0, wl: q[5] / 100, wr: q[6] / 100, w: (q[5] + q[6]) / 100, park: q[7], v: q[8] * 0.447, ca: q[9], cb: q[10], da: q[11] / 100, db: q[12] / 100, sa: q[13] / 100, sb: q[14] / 100, f: q[16].map(function (v) { return v / 100; }), r: q[17].map(function (v) { return v / 100; }), P: P, Y: Y, S: S, L: S[m - 1], beside: q[19] || 0 };
       if (dk) { var d = e.deck = D.decks[q[15]]; if (!d.es) { d.es = []; d.e = i; d.L = 0; } d.es.push(i); e.ds = d.L; d.L += e.L; }   // (a deck may be cut into pieces where ramps leave it: d.es, in their order; e.ds: metres along the deck where this one begins)
       R.E.push(e); a.e.push(i); if (b !== a) b.e.push(i); seg += m - 1;
     }
@@ -72,7 +73,7 @@
   function edge() {
     R.cuts = []; R.E.forEach(function (e) {
       if (e.P[0] < 1450 && e.P[e.P.length - 2] < 1450) return; var a = R.over(e.P[0], e.P[1]), b = R.over(e.P[e.P.length - 2], e.P[e.P.length - 1]); if (a > 0 && b > 0) { e.far = true; e.ok = false; return; }
-      if (a <= 0 && b > 0 && e.deck) { var s = 0, p = { x: 0, y: 0, z: 0, yaw: 0 }; while (s < e.L && R.over(R.at(e, s, 0, p).x, p.z) < 0) s += 2; e.shut = s; e.ok = false; R.cuts.push({ name: e.name, e: e, s: s, x: p.x, y: p.y, z: p.z, yaw: p.yaw, hw: e.deck.hw }); }
+      if (a <= 0 && b > 0 && e.deck) { var s = 0, p = { x: 0, y: 0, z: 0, yaw: 0 }; while (s < e.L && R.over(R.at(e, s, 0, p).x, p.z) < 0) s += 2; if (/^Manhattan Br/.test(e.name)) R.at(e, s = 846, 0, p); /* the line runs through its tower's gate, too narrow to turn a car in: shut before it */ e.shut = s; e.ok = false; R.cuts.push({ name: e.name, e: e, s: s, x: p.x, y: p.y, z: p.z, yaw: p.yaw, hw: e.deck.hw }); }
     }); RAMPS.forEach(function (i) { R.E[i].ok = false; });
   }
 
@@ -173,7 +174,8 @@
     var put = function (e, s, o) { R.at(e, s, o, p); var n = P.length; if (n) { var d = Math.hypot(p.x - P[n - 2], p.z - P[n - 1]); if (d < 0.5) return; L += d; } P.push(p.x, p.z); };
     for (i = 0; i < W.length; i++) {
       var e = W[i][0], dir = W[i][1], l = dir > 0 ? e.f : e.r, o = 0, s0 = dir > 0 ? Math.min(e.da, e.L / 2) : Math.max(e.L - e.db, e.L / 2), s1 = dir > 0 ? Math.max(e.L - e.db, e.L / 2) : Math.min(e.da, e.L / 2); for (j = 0; j < l.length; j++) o += l[j] / l.length;
-      if (i === 0) s0 = A.s; if (i === W.length - 1) s1 = B.s; put(e, s0, o);
+      if (i === 0) s0 = A.s; if (i === W.length - 1) s1 = B.s; var room = Math.min(25, Math.abs(s1 - s0) / 2);   // (a ramp that begins or ends beside the drive's middle: the line slants over to it)
+      if (i < W.length - 1 && W[i + 1][0].beside & (W[i + 1][1] > 0 ? 1 : 2)) s1 -= dir * room; if (i && W[i - 1][0].beside & (W[i - 1][1] > 0 ? 2 : 1)) s0 += dir * room; put(e, s0, o);
       if (dir > 0) { for (j = 0; j < e.S.length; j++) if (e.S[j] > s0 && e.S[j] < s1) put(e, e.S[j], o); } else for (j = e.S.length - 1; j >= 0; j--) if (e.S[j] < s0 && e.S[j] > s1) put(e, e.S[j], o);
       put(e, s1, o);
     }

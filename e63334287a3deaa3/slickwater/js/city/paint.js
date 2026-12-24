@@ -25,7 +25,7 @@
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
-    return Promise.all([fetch('assets/streets/paint.json?v=30').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
+    return Promise.all([fetch('assets/streets/paint.json?v=32').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
   };
   A.of = function (e) { return sec[e.i]; };
   // crossings of wide streets are painted 5 to 6 m deep, not the 3.3 m of a side street (measured on aerial photos): 1.4 m of it away from the junction, 1 m toward it. e.xa, e.xb: by how much an end was moved out
@@ -46,6 +46,8 @@
       e.box = [x0 - 20, z0 - 20, x1 + 20, z1 + 20]; if (!sec[e.i] && Math.max(e.f.length, e.r.length) < 3 && !deep(e)) return;
       for (var x = Math.floor((x0 - 16) / TILE); x <= Math.floor((x1 + 16) / TILE); x++) for (var z = Math.floor((z0 - 16) / TILE); z <= Math.floor((z1 + 16) / TILE); z++) { var k = x + '_' + z, l = lots.get(k); if (!l) lots.set(k, l = []); l.push(e); }
     });
+    // Route 9A knows its own crossings (highway.js); what the network guessed there goes
+    var H9 = RP.Highway; if (D && D.X && H9 && !A.nine) { A.nine = H9.crossings(); if (A.nine.length) D.X = D.X.filter(function (q) { return !H9.over(q[0] / 10, q[1] / 10, q[2] / 10, q[3] / 10); }).concat(A.nine); }
     // crossings the City's outlines had no paint for: [x, z, x, z] from curb to curb
     if (D && D.X && !A.lost) D.X.forEach(function (q) { var k = Math.floor((q[0] + q[2]) / 20 / TILE) + '_' + Math.floor((q[1] + q[3]) / 20 / TILE), l = cross.get(k); if (!l) cross.set(k, l = []); l.push(q); });
     // and whoever drives stops before them: the crossing's far side (e.sa, e.sb) moves out to where it is painted
@@ -146,11 +148,17 @@
       for (j = 0; j < C.length; j += 6) { var g = RP.City.kind(C[j], C[j + 2]); if (g === 1 || g === 2 || g === 4 || g === 5 || g === 6 || g === 8) { if (RP.Parked && RP.Parked.clearAt) RP.Parked.clearAt(C[j], C[j + 2], 0.6); } else for (i = 0; i < 6; i++) out.push(C[j + i]); }
       if (out.length < C.length) t.props[3] = new Float32Array(out); }
   };
+  function drive(e) { return !!RP.Drive && RP.Drive.mine(e); }
   A.tile = function (t) {
     var L = lots.get(t.tx + '_' + t.tz), more = cross.get(t.tx + '_' + t.tz); var bay = lot(t); if (!L && (more || bay.length)) L = []; if (!L && t.painted) L = []; if (!L || !t.marks || !mat) return; var t0 = performance.now(), R = RP.Roads, G = t.marks.geometry, I = G.attributes.aP.data.array, U = G.attributes.aK.data.array, n = U.length / 64, ox = t.x0 + TILE / 2, oz = t.z0 + TILE / 2, low = [], top = [], keep = [], i, k, e;
     var S = L.filter(function (e) { return sec[e.i]; });
     // two crossings painted over each other (at slanting corners): the striped one stays before the plain one, the shorter before the longer
-    var Z = [], dead = {}; for (i = 0; i < n; i++) { k = U[i * 64 + 8]; if (k !== 4 && k !== 14) continue; var c4 = []; for (var c = 0; c < 4; c++) c4.push(I[i * 32 + c * 8] / 64 + ox, I[i * 32 + c * 8 + 1] / 64 + oz); Z.push({ i: i, k: k, p: c4, l: Math.max(Math.hypot(c4[2] - c4[0], c4[3] - c4[1]), Math.hypot(c4[6] - c4[0], c4[7] - c4[1])) }); }
+    // on Route 9A only its own list counts: a crossing of the City's there goes, and so does a stop line within 30 m of one of ours
+    function nine(p, stop) {
+      if (!A.nine || !A.nine.length || p[0] > 640 || p[0] < -1440) return false; var l0 = Math.hypot(p[2] - p[0], p[3] - p[1]), l1 = Math.hypot(p[6] - p[0], p[7] - p[1]), m = l0 > l1 ? [(p[0] + p[6]) / 2, (p[1] + p[7]) / 2, (p[2] + p[4]) / 2, (p[3] + p[5]) / 2] : [(p[0] + p[2]) / 2, (p[1] + p[3]) / 2, (p[4] + p[6]) / 2, (p[5] + p[7]) / 2], w = RP.Highway.over(m[0], m[1], m[2], m[3]); if (!w) return false; if (!stop) return true;
+      var z = (m[1] + m[3]) / 2; return A.nine.some(function (q) { return q[4] && (q[2] > q[0] ? 1 : 2) === w && Math.abs((q[1] + q[3]) / 20 - z) < 30; });
+    }
+    var Z = [], dead = {}; for (i = 0; i < n; i++) { k = U[i * 64 + 8]; if (k !== 4 && k !== 14) continue; var c4 = []; for (var c = 0; c < 4; c++) c4.push(I[i * 32 + c * 8] / 64 + ox, I[i * 32 + c * 8 + 1] / 64 + oz); if (nine(c4, 0)) { dead[i] = true; continue; } Z.push({ i: i, k: k, p: c4, l: Math.max(Math.hypot(c4[2] - c4[0], c4[3] - c4[1]), Math.hypot(c4[6] - c4[0], c4[7] - c4[1])) }); }
     Z.sort(function (a, b) { return a.k - b.k || a.l - b.l; }); var laid = []; Z.forEach(function (q) { if (laid.some(function (o) { return over(q.p, o.p) > 0.12 || over(o.p, q.p) > 0.12; })) dead[q.i] = true; else laid.push(q); });
     // the way out of the junction at a mark `back` metres from where a deepened crossing ended, or null; h: the mark's own direction
     function outward(x, z, hx, hz, back, tol) {
@@ -164,7 +172,7 @@
       for (var k = 0; k < 2; k++) { var inn = k ? 0 : IN, m = (OUT - inn) / 2, w = q[4] + OUT + inn, a = [q[0] + nx * m, q[1] + nz * m, q[2] + nx * m, q[3] + nz * m, w], x = -hz * w / 2, z = hx * w / 2, p = [a[0] - x, a[1] - z, a[2] - x, a[3] - z, a[2] + x, a[3] + z, a[0] + x, a[1] + z]; if (!k && laid.some(function (c) { return c !== o && over(p, c.p) > 0.03; })) continue; o.p = p; return a; }
     }
     laid.forEach(function (o) { var p = o.p, w = Math.hypot(p[6] - p[0], p[7] - p[1]); if (w > 4.4) return; var a = deeper([(p[0] + p[6]) / 2, (p[1] + p[7]) / 2, (p[2] + p[4]) / 2, (p[3] + p[5]) / 2, w], o); if (a) { dead[o.i] = true; top.push(o.k, a[0], a[1], a[2], a[3], a[4], 0, o.i); } });
-    for (i = 0; i < n; i++) { if (U[i * 64 + 8] !== 5) continue; var g = i * 32, gx = (I[g] + I[g + 24]) / 128 + ox, gz = (I[g + 1] + I[g + 25]) / 128 + oz, hx = (I[g + 8] + I[g + 16]) / 128 + ox, hz = (I[g + 9] + I[g + 17]) / 128 + oz, gl = Math.hypot(hx - gx, hz - gz) || 1, go = outward((gx + hx) / 2, (gz + hz) / 2, (hx - gx) / gl, (hz - gz) / gl, 1.3, 1.5); if (go) { dead[i] = true; top.push(5, gx + go[0] * OUT, gz + go[1] * OUT, hx + go[0] * OUT, hz + go[1] * OUT, U[i * 64 + 9] / 32, 0, i); } }
+    for (i = 0; i < n; i++) { if (U[i * 64 + 8] !== 5) continue; var g = i * 32; if (nine([0, 1, 2, 3].map(function (c) { return [I[g + c * 8] / 64 + ox, I[g + c * 8 + 1] / 64 + oz]; }).reduce(function (a, b) { return a.concat(b); }), 1)) { dead[i] = true; continue; } var gx = (I[g] + I[g + 24]) / 128 + ox, gz = (I[g + 1] + I[g + 25]) / 128 + oz, hx = (I[g + 8] + I[g + 16]) / 128 + ox, hz = (I[g + 9] + I[g + 17]) / 128 + oz, gl = Math.hypot(hx - gx, hz - gz) || 1, go = outward((gx + hx) / 2, (gz + hz) / 2, (hx - gx) / gl, (hz - gz) / gl, 1.3, 1.5); if (go) { dead[i] = true; top.push(5, gx + go[0] * OUT, gz + go[1] * OUT, hx + go[0] * OUT, hz + go[1] * OUT, U[i * 64 + 9] / 32, 0, i); } }
     for (i = 0; i < n; i++) {
       k = U[i * 64 + 8]; if (dead[i] || k >= 8 && k <= 10) continue; if (t.low && k < 3 && RP.City.flat((I[i * 32] + I[i * 32 + 16]) / 128 + ox, (I[i * 32 + 1] + I[i * 32 + 17]) / 128 + oz)) continue;   // (no lane line across a painted island)
       if (k < 3 || k === 17) { var a = i * 32, x = (I[a] + I[a + 8] + I[a + 16] + I[a + 24]) / 256 + ox, z = (I[a + 1] + I[a + 9] + I[a + 17] + I[a + 25]) / 256 + oz, gone = false; for (var j = 0; j < S.length && !gone; j++) gone = inside(S[j], x, z, 1); if (gone) continue; }
@@ -182,7 +190,7 @@
     // something `len` long, `s` metres before (s > 0) the stop line of those going `way`, or -s metres after they came in
     function sign(kind, e, way, s, off, w, len) { var end = way > 0 ? e.L - (e.sb || e.db) - 1.8 : (e.sa || e.da) + 1.8, start = way > 0 ? (e.sa || e.da) + 1.8 : e.L - (e.sb || e.db) - 1.8, m = s > 0 ? end - way * s : start - way * s; var a = way > 0 ? m : m - len; for (var j = 0; j < 3; j++) { var p = R.at(e, a + len * j / 2, off, _a); if (p.x >= t.x0 && p.z >= t.z0 && p.x < t.x0 + TILE && p.z < t.z0 + TILE && RP.City.kind(p.x, p.z) !== 0) return; if (more && more.some(function (c) { var hx = c[2] - c[0], hz = c[3] - c[1], hl = Math.hypot(hx, hz) || 1, u = ((p.x * 10 - c[0]) * hx + (p.z * 10 - c[1]) * hz) / hl; return u > -10 && u < hl + 10 && Math.abs((p.z * 10 - c[1]) * hx - (p.x * 10 - c[0]) * hz) / hl < 38; })) return; } quad(top, kind, e, a, a + len, off, w, way); }   // (none on an island, none on a crossing)
     L.forEach(function (e) {
-      var o = sec[e.i], s0 = (e.sa || e.da) + 1.8, s1 = e.L - (e.sb || e.db) - 1.8, long = s1 - s0; if (long < 9) return;
+      var o = sec[e.i], s0 = (e.sa || e.da) + 1.8, s1 = e.L - (e.sb || e.db) - 1.8, long = s1 - s0; if (long < 9 || drive(e)) return;
       if (o) o.B.forEach(function (b) {
         var k = b[0], way = b[3] || 1, s; if (k === 20 || k === 21 || k === 24 || k === 35) strip(low, k, e, s0, s1, b[1], b[2], way); else if (k === 22 || k < 20) strip(k === 17 ? low : top, k, e, s0, s1, b[1], b[2], way);
         if (k === 20 || k === 25) for (s = 7; s < long - 9; s += 48) { sign(30, e, way, -s, b[1], 2.3, 2.6); sign(31, e, way, -s - 3.9, b[1], 2.3, 2.6); }
@@ -208,7 +216,7 @@
       open.push(e, x - ux * q, z - uz * q, x + ux * q, z + uz * q, 2 * (r + 0.22 + 0.35 * (h * 53 % 1)), 0, i, k, x - ux * r, z - uz * r, x + ux * r, z + uz * r, U[i * 64 + 9] / 32, 0, i); return false; });
     // what is under an avenue has been dug up again and again: long trenches along a lane, short ones across, square holes, now and then a steel plate, and covers in a line along the main
     L.forEach(function (e) {
-      var wide = e.f.length + e.r.length, s0 = (e.sa || e.da) + 5, s1 = e.L - (e.sb || e.db) - 5; if (e.kind !== 'street' && e.kind !== 'highway' || s1 - s0 < 15) return; var M = R.at(e, e.L / 2, 0, _a), g = hash(M.x, M.z), l = e.f.concat(e.r), main = l[Math.floor(g * 97) % l.length] + (g - 0.5) * 0.8, s, j = 0;
+      var wide = e.f.length + e.r.length, s0 = (e.sa || e.da) + 5, s1 = e.L - (e.sb || e.db) - 5; if (e.kind !== 'street' && e.kind !== 'highway' || s1 - s0 < 15 || drive(e)) return; var M = R.at(e, e.L / 2, 0, _a), g = hash(M.x, M.z), l = e.f.concat(e.r), main = l[Math.floor(g * 97) % l.length] + (g - 0.5) * 0.8, s, j = 0;
       if (l.length) for (s = s0 + g * 14; s < s1; s += 12 + 16 * hash(M.x + s, M.z), j++) {
         var a = hash(M.x + j, M.z + 1), b = hash(M.x + j, M.z + 7), o = l[Math.floor(b * 61) % l.length] + (a - 0.5) * 1.1, n = Math.round(M.x + M.z) + j * 7;
         if (a < 0.34) strip(low, 19, e, s, Math.min(s1, s + 7 + 24 * b), o, 0.7 + 0.8 * hash(M.x, M.z + j), 1); else if (a < 0.52) quad(low, 19, e, s, s + 0.8 + 0.7 * b, (e.wr - e.wl) / 2, (e.wl + e.wr) * (0.45 + 0.5 * b), 1); else if (a < 0.86) quad(low, 19, e, s, s + 1.4 + 2.6 * b, o, 1.3 + 1.2 * a, 1);
@@ -229,6 +237,8 @@
       var o = { p: m }, d = q[5] ? null : deeper([a, b, a + hx, b + hz, W], o), c = d || [a, b, a + hx, b + hz, W]; laid.push(o); top.push(4, c[0], c[1], c[2], c[3], c[4], 0, i);
       if (q[4]) { var u = v + 1.5, y = d ? outward(a + hx / 2, b + hz / 2, hx / hl, hz / hl, -1.65, 1.6) : null; a += y ? y[0] * OUT : 0; b += y ? y[1] * OUT : 0; if (q[5]) { wx = Math.abs(wx); } var hf = q.half ? q.half / hl : 1; top.push(5, a - wx * u, b - wz * u, a + hx * hf - wx * u, b + hz * hf - wz * u, 0.5, 0, i); } });
     LATTICE.forEach(function (q) { if (q[0] < t.x0 || q[1] < t.z0 || q[0] >= t.x0 + TILE || q[1] >= t.z0 + TILE) return; for (i = 2; i < q.length; i += 4) top.push(0, q[0] + q[i] / 10, q[1] + q[i + 1] / 10, q[0] + q[i + 2] / 10, q[1] + q[i + 3] / 10, 0.3, 0, 180 + i); });
+    if (RP.Drive) RP.Drive.paint(t, low, top);   // (the FDR Drive on the ground brings its own: js/city/drive.js)
+    if (RP.Highway && t.x0 < -1290 && t.x0 > -1600 && t.z0 < -460 && t.z0 > -770) RP.Highway.net().forEach(function (q, i) { var x = (q[0] + q[2]) / 2, z = (q[1] + q[3]) / 2; if (x >= t.x0 && x < t.x0 + TILE && z >= t.z0 && z < t.z0 + TILE) top.push(0, q[0], q[1], q[2], q[3], 0.16, 0, 60 + i); });
     // the outlines and stripes of the islands that are only paint (flat.js, worker.js)
     var F = t.painted; if (F) { for (i = 0; i < F.length; i += 6) top.push(F[i + 5], F[i], F[i + 1], F[i + 2], F[i + 3], F[i + 4], 0, -1 - i / 6); t.painted = null; }
     top = top.concat(open, bay); var N = low.length / 8 + keep.length + top.length / 8, buf = new ArrayBuffer(N * 64), V = new Int16Array(buf), B = new Uint8Array(buf), X = new Uint16Array(N * 6), at = 0;

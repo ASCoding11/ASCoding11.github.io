@@ -1802,7 +1802,7 @@
   const _m = new THREE.Matrix4(), _f = new THREE.Vector3(), _r = new THREE.Vector3(), _u = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color(), _c2 = new THREE.Color();
   const cStorm = col(0x4a535f), cStormTop = col(0x232a33);
   const lightK = () => (0.14 + 0.86 * HK.Sky.light) * (1 - 0.35 * A.dark);
-  const lowQ = () => { const q = HK.settings.quality; return q === 'low' || (q === 'auto' && HK.isTouch); };
+  const lowQ = () => { const q = HK.settings.quality; return q === 'low' || (q === 'auto' && HK.phone); };
 
   // One sprite, always turned to the camera. add: 0 covers what is behind it (smoke, steam), 1 adds its light to it
   // (sparks, glows), anything between is a bit of both (flame). shape: 0 a soft round glow, 1 a tongue of flame,

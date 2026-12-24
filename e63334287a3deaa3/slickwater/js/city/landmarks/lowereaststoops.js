@@ -5,11 +5,12 @@
  */
 (function () {
   'use strict';
-  var L = RP.Landmarks, V = RP.Villages, E = RP.LowerEast, P0 = { plain: true }, LOOK = {};
+  var L = RP.Landmarks, V = RP.Villages, E = RP.LowerEast, P0 = { plain: true }, LOOK = { '134 10 Av': { c: 'pink' } };
   function fronts(r) { var F = V.rowFront(r), o = LOOK[r[0]]; F.forEach(function (f, i) { if (r[13] && !i) f.yard = r[13]; if (o) Object.assign(f, o); }); return F; }
   function door(f) { var l = f._l || V.lay(f); return l.e + (l.di + 0.5) * l.bw; }
   function gaps(f, fn) { var len = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]), x = door(f); [[0.05, x - 1], [x + 1, len - 0.05]].forEach(function (s) { if (s[1] - s[0] > 0.5) fn(s[0], s[1]); }); }
   E.HOUSES.forEach(function (G, gi) {
+    G = G.filter(function (r) { return !(E.OUT && E.OUT[r[0]]); }); if (!G.length) return;
     var c = G[0], own = function (r) { return r.F || (r.F = fronts(r)); };
     L.add('lestoop' + gi, {
       local: true, rows: G, x: c[1], z: c[2], near: 42, high: 12, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),

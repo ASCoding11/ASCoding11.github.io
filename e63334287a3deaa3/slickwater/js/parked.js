@@ -16,20 +16,30 @@
   var M = RP.M, W = RP.W, C = RP.Cars, V = RP.Vehicles, P = RP.Parked = { n: 0, shown: 0 };
   // how often each is seen at a kerb. Richer streets have more of the last ones
   var MIX = { saloon: 20, crossover: 21, suv: 13, hatch: 12, minivan: 6, pickup: 5, van: 5, blackcar: 4, cab: 2, cabsuv: 3, muscle: 1.6, sports: 1.2, scooter: 1.4 };
+  // and where: what differs from that list in a part of the city (X.district of js/traffic.js; Harlem is uptown north of 96th Street). Work stands at Midtown's kerbs
+  var HERE = {
+    midtown: { saloon: 14, crossover: 15, suv: 15, hatch: 4, van: 20, blackcar: 13, cab: 5, cabsuv: 4, pickup: 5 },
+    finance: { saloon: 15, crossover: 15, suv: 15, hatch: 4, van: 15, blackcar: 14, cab: 3 },
+    uptown: { crossover: 27, suv: 20, hatch: 7, van: 3, pickup: 2, blackcar: 6, sports: 2.2, muscle: 0.6, cab: 1, cabsuv: 1.5 },
+    harlem: { saloon: 26, minivan: 8, pickup: 4, blackcar: 5, muscle: 2.4, sports: 0.6 },
+    village: { hatch: 15, suv: 11, scooter: 2.6, blackcar: 3 }, china: { van: 19, minivan: 11, hatch: 9, suv: 9, blackcar: 2 }
+  }, SUM = {};
   var ROOM = V.ROOM = { saloon: 6, cab: 6, patrol: 6, suv: 10, cabsuv: 8, patrolsuv: 8, hatch: 4, crossover: 7, blackcar: 6, pickup: 14, minivan: 12, sports: 2, muscle: 4, van: 30, ambulance: 10, foodtruck: 12, boxtruck: 60, bus: 20, garbage: 40, fire: 10, motorbike: 0, ebike: 0, scooter: 0, icecream: 12, tagtruck: 60, schoolbus: 20, topdeck: 20 };
-  var kinds = [], sum = 0, tiles = [], all = {}, taken = {}, holes = [], boxes = [], SOLID = 60;
+  var kinds = [], tiles = [], all = {}, taken = {}, holes = [], boxes = [], SOLID = 60;
 
   // where only one kind stands [x from, x to, z from, z to, kinds]: the cab stand under the bus terminal (js/city/landmarks/timessquare.js)
   var ONLY = [[-388, -338, 324.6, 327.4, ['cab', 'cabsuv', 'cab']]];
   function only(x, z, q) { for (var i = 0; i < ONLY.length; i++) { var o = ONLY[i]; if (x > o[0] && x < o[1] && z > o[2] && z < o[3]) return o[4][Math.floor(q * o[4].length)]; } return null; }
   function hash(x, z) { var n = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return n - Math.floor(n); }
-  function choose(r) { r *= sum; for (var i = 0; i < kinds.length; i++) { r -= MIX[kinds[i]]; if (r < 0) return kinds[i]; } return kinds[0]; }
+  function place(x, z) { var d = RP.Traffic && RP.Traffic.district ? RP.Traffic.district(x, z) : ''; return d === 'uptown' && z < -4120 ? 'harlem' : HERE[d] ? d : ''; }
+  function share(k, d) { var h = HERE[d]; return h && h[k] != null ? h[k] : MIX[k]; }
+  function choose(r, x, z) { var d = place(x, z), i; if (!SUM[d] || SUM[d].n !== kinds.length) { SUM[d] = { n: kinds.length, s: 0 }; for (i = 0; i < kinds.length; i++) SUM[d].s += share(kinds[i], d); } r *= SUM[d].s; for (i = 0; i < kinds.length; i++) { r -= share(kinds[i], d); if (r < 0) return kinds[i]; } return kinds[0]; }
   // (on a drive or a ramp nobody parks in a lane: ten stood along the ramp by East 16th Street)
   function driven(x, z, yaw) { var B = RP.Props, s = Math.sin(yaw) * 1.8, c = Math.cos(yaw) * 1.8, i, h; if (!B || !B.lane) return false; for (i = -1; i < 2; i++) { h = B.lane(x + s * i, z + c * i, 1.65); if (h && (h.e.kind !== 'street' || h.e.name === 'FDR Drive')) return true; } return false; }
   function tileIn(t) {
     var A = t.props && t.props[3]; if (!A || !kinds.length || all[t.k]) return; var n = A.length / 6, L = [];
     for (var i = 0; i < n; i++) { var x = A[i * 6], z = A[i * 6 + 2], id = Math.round(x * 4) + '_' + Math.round(z * 4); if (taken[id] || t.kinds && t.kinds[Math.floor((z - t.z0) * 2) * 512 + Math.floor((x - t.x0) * 2)] === 15) continue;   // (15: water; six stood in the Lake)
-       var r = hash(x, z), q = hash(z, x), k = only(x, z, q) || choose(r), yaw = A[i * 6 + 3] + (q - 0.5) * 0.045 + (k === 'scooter' ? 0.95 : 0);   // (a scooter stands at a slant to the kerb)
+       var r = hash(x, z), q = hash(z, x), k = only(x, z, q) || choose(r, x, z), yaw = A[i * 6 + 3] + (q - 0.5) * 0.045 + (k === 'scooter' ? 0.95 : 0);   // (a scooter stands at a slant to the kerb)
       if (driven(x, z, yaw)) continue;
       L.push({ x: x + (q - 0.5) * 0.16, y: A[i * 6 + 1], z: z + (r - 0.5) * 0.16, yaw: yaw, k: k, r: r, q: q, id: id, h: null, box: null, t: t.k, gone: false }); }
     L.forEach(function (c) { if (!C.has(c.k)) { c.want = c.k; c.lean = c.k === 'scooter' ? 0.95 : 0; c.k = first(c.q); c.yaw -= c.lean; } });
@@ -97,7 +107,7 @@
 
   P.init = function () {
     var st = RP.sys.get('traffic'); if (st && st.by === 'stand') st.step = null;   // (js/stand.js put a dozen parked cars out while there were none)
-    for (var k in MIX) if (C.kinds[k]) { kinds.push(k); sum += MIX[k]; } if (!RP.City || !RP.City.on) return; RP.City.on('tile', tileIn); RP.City.on('drop', tileOut); for (k in RP.City.tiles) tileIn(RP.City.tiles[k]);
+    for (var k in MIX) if (C.kinds[k]) kinds.push(k); if (!RP.City || !RP.City.on) return; RP.City.on('tile', tileIn); RP.City.on('drop', tileOut); for (k in RP.City.tiles) tileIn(RP.City.tiles[k]);
   };
   P.start = function () { RP.Use.add({ id: 'kerb', at: function () { return RP.G.player ? mine(RP.G.player) : null; }, r: 1.7, label: 'Pick the lock', hold: 1.9, rank: -1, when: function (p) { return p.state === 'move' && !p.vehicle; }, fn: pick }); };
   P.clear = function () { taken = {}; if (RP.Use) RP.Use.del('kerb'); tiles.forEach(function (o) { o.L.forEach(function (c) { c.gone = false; }); }); };

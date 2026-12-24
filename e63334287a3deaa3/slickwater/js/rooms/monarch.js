@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var PI = Math.PI, DOOR = { x: -205.1, y: 0.15, z: 64.5 }, STAGE = { x: -229.6, y: 0.15, z: 64.8 }, FARE = 15, UP = 7.4, LONG = 64, N = 8, ids = [], cast = [], folk = [], star = null, day = null, lift = 0, t = -1, bowed = 0, said = 0, set = null, clapT = 0;
+  var PI = Math.PI, DOOR = { x: -205.1, y: 0.15, z: 64.5 }, STAGE = { x: -229.6, y: 0.15, z: 64.8 }, FARE = 15, UP = 7.4, LONG = 64, N = 8, late = 0, asked = 0, ids = [], cast = [], folk = [], star = null, day = null, lift = 0, t = -1, bowed = 0, said = 0, set = null, clapT = 0;
   var SAYS = ['The show is ninety minutes. It feels like a pie.', 'Nobody is admitted late. Nobody has ever been on time either.', 'The pie on the stage is real. The coffee is an actor.'];
   function P() { return RP.G.player; }
   function play(n, p, g) { if (RP.Audio.play) RP.Audio.play(n, { pos: p, gain: g }); }
@@ -48,8 +48,12 @@
   }
   function begin(r) {
     if (on() || !RP.Crowd || RP.Crowd.ready && !RP.Crowd.ready()) return false; t = 0; bowed = 0; if (star) { RP.Crowd.remove(star); star = null; }
+    late = 0; company(r, false); tune(true); return true;
+  }
+  // the eight come on in uniform, or the curtain waits for the uniforms to arrive (8 s at most: then they dance in what they have)
+  function company(r, any) {
     for (var i = 0; i < N; i++) { spot(i, 0, A); var w = r.at(A.x, 0, A.z), h = RP.Crowd.add({ x: w.x, y: r.points.stage.y, z: w.z, yaw: r.yaw + PI, act: 'stand', speed: 0, body: 'door' + (1 + i % 2), tint: 0, pack: null, brolly: false, carry: null }); if (h) cast.push(h); }
-    tune(true); return true;
+    if (!any && cast.some(function (h) { return !/^door/.test(h.body); })) { cast.forEach(function (h) { RP.Crowd.remove(h); }); cast = []; }
   }
   function end(r) { t = -1; cast.forEach(function (h) { RP.Crowd.remove(h); }); cast = []; tune(false); if (r) dresser(r); }
   function dresser(r) { if (star || on() || !folkHere(r)) return; var q = r.points.dresser; star = RP.Crowd.add({ x: q.x, y: q.y, z: q.z, yaw: q.yaw, act: 'sit', speed: 0, kind: 'guest', brolly: false, carry: null }) || null; }
@@ -58,7 +62,7 @@
   RP.Rooms.add({
     id: 'monarch', at: { x: -205.1, z: 63.1, yaw: PI }, lift: 320, noWall: true, a: 1, b: 0.12, flights: [{ line: [[-8.2, 19.0], [-8.2, 21.3]], y: [0, 0.95] }, { line: [[10.7, 24.7], [8.5, 24.7]], y: [0, 0.95] }],
     rob: {
-      clerk: { kind: 'guest', name: 'Box office' }, till: { cash: [520, 980] }, bell: 7, hey: 'Tickets are on the other side of the glass!', plea: 'Take it! We were half empty anyway!',
+      not: ['paste'], clerk: { kind: 'guest', name: 'Box office' }, till: { cash: [520, 980] }, bell: 7, hey: 'Tickets are on the other side of the glass!', plea: 'Take it! We were half empty anyway!',
       things: { necklace: { part: 'loot.necklace', cash: [1900, 2600], sec: 1.6, label: 'Take the necklace' } },
       sees: function () { var r = RP.Rooms.all.monarch, q; if (!star || star.hid || !r.points) return false; q = r.loc(P().pos.x, P().pos.z); return q.x > 11.1 && q.z > 24.5; }
     },
@@ -69,7 +73,7 @@
       use('out', { at: p.front, r: 1.7, rank: 2, get label() { return RP.t('Out to 44th Street'); }, fn: function () { play('door.wood.shut', P().pos, 0.4); put(DOOR, 0); } });
       use('stagedoor', { at: p.stagedoor, r: 1.2, get label() { return RP.t('Out by the stage door'); }, fn: function () { var K = RP.Police; play('door.wood.shut', P().pos, 0.5); if (K && K.level > 0 && K.level < 3 && !K.seen) { K.clear(); RP.emit('sub', RP.t('Six people ask for your autograph. City Patrol asks for none.'), 3); } put(STAGE, 0); } });
       use('seat', { at: p.seat, r: 1.7, get label() { return RP.t('Take a seat for the show') + ' · $' + FARE; }, when: function () { return !on() && calm() && !RP.G.mission; }, fn: function () {
-        if (!RP.Cash.pay(FARE, 'ticket')) return; RP.HUD.fade(function () { var K = RP.Police, w = P(); if (K && K.level > 0 && !K.seen) { if (K.level < 3) K.clear(); else K.hid += 25; } w.hp = Math.min(w.maxHp || 100, w.hp + 30); w.yaw = r.yaw; RP.Cam.yaw = r.yaw; begin(r); }); } });
+        if (!RP.Cash.pay(FARE, 'ticket')) return; RP.HUD.fade(function () { var K = RP.Police, w = P(); if (K && K.level > 0 && !K.seen) { if (K.level < 3) K.clear(); else K.hid += 25; } w.hp = Math.min(w.maxHp || 100, w.hp + 30); w.yaw = r.yaw; RP.Cam.yaw = r.yaw; if (RP.Sit) RP.Sit.down(chair(r), r.yaw, p.seat); begin(r); }); } });
       use('talk', { at: p.counter, r: 1.4, get label() { return RP.t('Ask at the box office'); }, when: function () { return calm() && !!(RP.Rob && RP.Rob.state('monarch')); }, fn: function () { sub(SAYS[said++ % SAYS.length]); } });
     },
     leave: function () { ids.forEach(RP.Use.del); end(null); home(); },
@@ -77,6 +81,7 @@
       var here = RP.Rooms.here === r; if (!here) { if (folk.length || on()) { end(null); home(); } return; } if (!folk.length) seat(r); if (!star && !on()) dresser(r); dt = dt || 0.033;
       if (on()) {
         if (!calm()) { cast.concat(folk).forEach(function (h) { h.hid = 1; h.act = 'cower'; h.speed = 0; }); tune(false); if ((t += dt) > LONG) end(r); return; }
+        if (!cast.length) { t = 0; if ((asked -= dt) < 0) { asked = 0.4; company(r, late > 8); } late += dt; return; }
         t += dt; if (t > LONG) { end(r); RP.emit('sub', RP.t('The end. Somebody behind you was crying. It was about the parking.'), 3.5); return; }
         var p = P(), q = r.loc(p.pos.x, p.pos.z); if (!bowed && t > 7 && p.pos.y - r.fl > 0.8 && Math.abs(q.x) < 5.5 && q.z > 21 && q.z < 28) { bowed = 1; RP.emit('sub', RP.t('You are on the stage. They think you are the new waiter. They love the new waiter.'), 4); }
       }
@@ -87,6 +92,8 @@
       r.ta = on() ? 0.2 : 1; r.tb = on() ? 1.25 : 0.12;
     }
   });
+  // an empty seat in the middle block by the aisle, about ten rows from the stage (tools/rooms/rooms/monarch.py: a row every 0.93 m, a seat every 0.54)
+  function chair(r) { for (var i = 0, q, k, a; i < 8; i++) { q = r.at(1.89 - (i >> 2) * 0.54, 0, 7.3 + (9 - i % 4) * 0.93); for (k = 0; (a = r.points['a' + k]) && Math.hypot(a.x - q.x, a.z - q.z) > 0.3; k++); if (!a) return q; } return r.points.seat; }
   function seat(r) {
     if (!folkHere(r)) return; var h = RP.Clock.h, n = h >= 18 && h < 24 ? 26 : 7, i, q, w; for (i = 0; i < n && (q = r.points['a' + (n < 10 ? i * 4 : i)]); i++) { w = RP.Crowd.add({ x: q.x, y: q.y, z: q.z, yaw: q.yaw, act: 'sit', speed: 0, kind: 'guest', brolly: false, carry: null }); if (w) folk.push(w); }
   }

@@ -103,7 +103,7 @@
       // two guards saying the same line at once show it once
       for (var i = 0; i < H.subs.length; i++) if (H.subs[i].text === text) { H.subs[i].t = Math.max(H.subs[i].t, dur || 2.5); return; }
       // two lines at a time; a phone has room for one, and there the radio isn't cut off by a shout
-      if (RP.touch && H.subs.length && /^Radio/.test(H.subs[0].text) && !/^Radio/.test(text)) return;
+      if (RP.touch && !must && H.subs.length && /^Radio/.test(H.subs[0].text) && !/^Radio/.test(text)) return;
       H.subs.push({ text: text, t: dur || 2.5 }); if (H.subs.length > (RP.touch ? 1 : 2)) H.subs.shift(); renderSubs();
     });
     RP.on('toast', feed);

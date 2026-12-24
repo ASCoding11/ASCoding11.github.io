@@ -36,7 +36,7 @@
   K.man = function (k, x, y, z, yaw, h, s, o) { if (k.later) return k.later(function (k) { K.man(k, x, y, z, yaw, h, s, o); });
     o = o || {}; var m = h / 1.8; k.at(x, z, yaw, y);
     if (o.sit) { [-1, 1].forEach(function (e) { limb(k, [[e * 0.1, 0.52, 0], [e * 0.15, 0.54, 0.44], [e * 0.15, 0.3, 0.5], [e * 0.15, 0.06, 0.46]], [0.1, 0.085, 0.07, 0.05], s, m); foot(k, e * 0.15, 0.52, s, m); }); if (o.robe) up(k, [[0, 0.02, 0.3 * m], [0, 0.3 * m, 0.28 * m], [0, 0.6 * m, 0.12 * m]], [0.32 * m, 0.29 * m, 0.24 * m], [0.32 * m, 0.3 * m, 0.24 * m], 10, s); torso(k, Object.assign({}, o, { robe: false }), s, m, 0.52, 0.02); }
-    else { if (!o.robe) [-1, 1].forEach(function (e) { var st = e > 0 ? 0.06 : -0.05; limb(k, [[e * 0.1, 0.95, 0], [e * 0.105, 0.5, st * 0.5 + 0.02], [e * 0.11, 0.06, st]], [0.105, 0.075, 0.052], s, m); foot(k, e * 0.11, st + 0.06, s, m); }); torso(k, o, s, m, 0.92, 0); }
+    else { if (!o.robe) [-1, 1].forEach(function (e) { if (o.peg === e) { limb(k, [[e * 0.1, 0.95, 0], [e * 0.13, 0.66, 0.06], [e * 0.135, 0.5, 0.07]], [0.11, 0.09, 0.075], s, m); limb(k, [[e * 0.135, 0.52, 0.07], [e * 0.14, 0.3, 0.08], [e * 0.145, 0, 0.09]], [0.05, 0.036, 0.024], s, m); [0.42, 0.34].forEach(function (y) { limb(k, [[e * 0.137, y, 0.075], [e * 0.137, y + 0.03, 0.075]], [0.058, 0.058], s, m); }); return; } var st = e > 0 ? 0.06 : -0.05; limb(k, [[e * 0.1, 0.95, 0], [e * 0.105, 0.5, st * 0.5 + 0.02], [e * 0.11, 0.06, st]], [0.105, 0.075, 0.052], s, m); foot(k, e * 0.11, st + 0.06, s, m); }); torso(k, o, s, m, 0.92, 0); }
     k.at();
   };
   function foot(k, x, z, s, m) { up(k, [[x * m, 0, z * m], [x * m, 0.05 * m, z * m], [x * m, 0.1 * m, (z - 0.04) * m]], [0.05 * m, 0.05 * m, 0.03 * m], [0.14 * m, 0.12 * m, 0.05 * m], 8, s); }

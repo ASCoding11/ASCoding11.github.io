@@ -19,3 +19,5 @@ Which lots are green (`assets/yards/green.json`) is measured by tools/yards/gree
 - The cruise terminal's lower road and its two ramps (`js/sets/terminal.js`): place and heights from NOAA's laser scan "2017 NYC Topobathy Lidar" (public domain) and New York State's aerial photograph of 2024, measured only.
 
 - **The ramps to the road tunnels** (`js/city/ramps.js`): lines and depths from NOAA's laser scan "2017 NYC Topobathy Lidar" (public domain) and New York State's aerial photograph of 2024, measured only. How such walls, rails and portals are built was seen on photos in the Wikimedia Commons categories "Battery Park Underpass", "Lincoln Tunnel Expressway" and "Dyer Avenue (Manhattan)"; looked at only, no picture is in the game.
+
+- **The heliport at East 34th Street and the switchyard on 14th Street** (`js/sets/pads34.js`, `js/sets/switchyard.js`): outlines, lines and heights from NOAA's laser scan "2017 NYC Topobathy Lidar" (public domain) and New York State's aerial photograph of 2024, measured only. The power plant beside the yard was looked at in the Wikimedia Commons category "East River Generating Station"; no picture is in the game.

@@ -467,8 +467,10 @@
     K.box(VO, 0.021, 0.0006, 0.068, 0, 0.0294, -0.04, { ch: 0, k: 0 });
     [-0.0118, 0.0118].forEach((x) => K.box(SB, 0.0018, 0.0012, 0.068, x, 0.0297, -0.04, { ch: 0.0004, col: 2.0, k: 0 }));       // bright rails of the opening
     K.box(SB, 0.04, 0.015, 0.036, 0, 0.0335, 0.064, { ch: 0.004, k: 1.2 });
-    const hole = []; for (let i = 0; i < 14; i++) hole.push([Math.cos(i / 14 * PI * 2) * 0.0024, R_SIGHT + Math.sin(i / 14 * PI * 2) * 0.0024]);
-    B.add(wear(MO.extrude([[-0.0075, 0.04], [0.0075, 0.04], [0.0075, 0.057], [0.0045, 0.061], [-0.0045, 0.061], [-0.0075, 0.057]], 0.0022, [hole]), 0.9), SD, MO.xf(0, 0, 0.071), 1.2);
+    // the peep: a thin ring on a short neck, wide enough to see a man through (24 December 2026: aimed, you look through it; weapon.js, line)
+    const hole = [], ring = [[-0.0035, 0.04], [0.0035, 0.04]]; for (let i = 0; i < 20; i++) hole.push([Math.cos(i / 20 * PI * 2) * 0.0066, R_SIGHT + Math.sin(i / 20 * PI * 2) * 0.0066]);
+    for (let i = 0; i <= 20; i++) { const a = -1.16 + i / 20 * (PI + 2.32); ring.push([Math.cos(a) * 0.0084, R_SIGHT + Math.sin(a) * 0.0084]); }
+    B.add(wear(MO.extrude(ring, 0.0022, [hole]), 0.9), SD, MO.xf(0, 0, 0.071), 1.2);
     [-1, 1].forEach((s) => {
       K.side(SD, [[0.05, 0.04], [0.087, 0.04], [0.087, 0.047], [0.079, 0.063], [0.069, 0.063], [0.05, 0.045]], 0.0026, s * 0.0135, { bev: 0.0004, col: 1.25, k: 1.3 });
       K.rx(SD, 0.0075, 0.007, s * 0.0235, 0.046, 0.069, { col: 1.4, seg: 12 });

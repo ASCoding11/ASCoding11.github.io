@@ -1,0 +1,65 @@
+# Grand Burglary
+
+`e63334287a3deaa3/slickwater/` · [All notes](../../README.md)
+
+Grand Burglary (formerly Slickwater; **preview, admin page only**: `window.SW_PREVIEW` at the top of its
+`index.html` gates it on the `slickwater:preview` flag that the admin page's "Grand Burglary (preview)" button sets,
+like WWII: Frontline; while it is a preview it is `noindex` and has no Back Room card, phone row, typed address or
+What's new entry), a single-player open-world crime caper in a real Manhattan, rebuilt from scratch in December 2026.
+You play Mara and Jonah, half-siblings who inherit a garage, a debt and one unfinished job, and switch between them.
+Three.js r187 with the r128 compatibility layer, plain scripts under one namespace `RP` (the engine came from Agent
+00X; our copies are ours to change), Web Audio; no Firebase, nothing online.
+
+**Before touching it read `DESIGN.md`** (what every part does, who calls whom, what is easy to get wrong, how to
+check your work) **and `MANHATTAN.md`** (the plan for the map and how true each area has to be).
+
+**The map:** Manhattan from the Battery to 110th Street in metres, with the East River waterfront across the water
+to look at. `assets/city/` holds 1,100 tiles of 256 m made from the City's records: 58,872 buildings with their true
+place, height, shape and roof and a material and colour from the records, sidewalks, curbs, lane paint, trees and
+street things; `far.bin` draws every building beyond the tiles near you. South of 59th Street more than 20,000 buildings
+are made one by one instead (`js/city/landmarks/`: some 1,200 landmarks by hand, the rest old houses, shops and
+lofts as rows in a list), checked against street photos, landmark reports and the City's laser scan; the parks and
+squares are laid out one by one (`js/city/parks/`, `assets/parks/`); shops get goods, names and awnings that suit
+their street (`js/city/shops.js`, `assets/city/shops.bin`). Below 59th Street everything should be recognisable;
+from there up to 110th it is the City's own shapes with general fronts, plainly less.
+
+**Never export all tiles again** (40 MB in the repo's history each time): single buildings are put right with
+`tools/city/fixes/*.json` and `fixes.py`, and `tools/photos/byaddress.py` puts 1,866 of them beside a street photograph
+(looked at only, never in the repo). **Where it ends:** Manhattan is all there is. The four East River bridges
+can be driven up to the middle, where City Patrol has shut them (`js/sets/bridges.js`; `js/here.js` says so on the
+way up, at the fence and on the water), the four road tunnels are shut at their mouths (`js/sets/tunnels.js`),
+streets that leave the map are closed off (`js/city/edges.js`), and a current brings swimmers and boats back.
+
+**No real brands:** shops, hotels, theatres, police and companies have made-up names; streets, parks and public
+buildings keep theirs; sculptures still in copyright are our own designs. **The game:** 16 story missions (four of
+them big heists) and 19 side jobs (races, bounties, Marlow's favours, strangers, papers), all as data (`js/story/`,
+`js/missions.js`), plus work that never runs out: cars for Odell, deliveries for Nell, cab fares, Walter's boxes and
+postcards. 195 rooms to walk into (`js/rooms/`), 160 of them corner shops of eleven kinds you can shop in or rob
+(`js/rooms/corners.js`), and one of them the subway, which waits under every way down in town and takes you to any
+stop of its lines (`js/rooms/subway.js`), driving, boats, helicopters, trains, traffic and crowds by district and
+hour, City Patrol that works on clues (`js/police.js`), guns and cover, day, night, weather, radio, map, phone. The
+big map (`js/map.js`, `js/atlas.js`) finds any address, corner, stop or place and has buttons that show one kind of
+place alone: food, clothes, barbers, pharmacies, shops, gardens (`A.SHOW`; a room or shop added to the city goes on
+it with `RP.Atlas.add`). A computer that runs below 25 pictures a second for a minute is offered Low graphics once,
+ever (`js/hints.js`). Nobody bleeds unless the Blood setting is on, bystanders are never killed, and the World Trade
+Center memorial stays quiet (no weapons, no jobs). `js/list.js` names every script, one a line, by part;
+`node tests/list-check.js` after a merge.
+
+**People** are avatars from the Microsoft Rocketbox library (MIT) reworked by `tools/people/`, moved by
+`../motionkit/` and motion capture from CMU. **Everything not ours is in `credits/*.md`** with its licence, and
+players find it under Credits in Settings.
+
+**Storage:** `localStorage` `slickwater:save` = `{ v: 1, done: {}, cash, story: { done: { id: { n, best, medals } },
+cur: { id, step }, flags }, you (where you are, health, guns), two (the other one of the pair), cars, garage, rooms,
+wear, phone, radio, hints }`, every part's own corner through `RP.part(name, defaults)`; the first version's fields
+(`missions`, `orders`, `gold`, `left`, `settings`, its `garage`) stay in it untouched, so its saves load;
+`slickwater:settings` has the settings and changed keys, `slickwater:note` whether the first note was read. Spanish
+is in `js/es/<part>.js`, one entry for every string.
+
+**The first version** (an invented port city, eight jobs) is still playable from the title (`old/`, with its own
+`DESIGN.md` and tests) until the new one replaces it; its Locker (`locker.js`, `../shop/catalog/slickwater.js`,
+`slickwater:locker`) is for captains only and not yet used by the new game.
+
+**To check it:** serve the repo on port 8971 (or set `PORT`), then `node tests/play.js tests/smoke.js` in the folder
+starts it, walks, shoots, drives and saves; `node tests/shot.js` takes pictures of any corner and
+`node tests/tour.js` of the 250 places in `tests/tour.json`.

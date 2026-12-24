@@ -23,8 +23,8 @@
       use('out', { at: p.door, r: 1.3, rank: 2, get label() { return RP.t('Out to Baxter Street'); }, fn: function () { play('door.wood.shut', P().pos, 0.5); put(DOOR, IN - PI); } });
       use('candle', { at: p.candles, r: 1.4, hold: 0.8, get label() { return RP.t('Light a candle') + ' · $' + WISH; }, when: function () { return calm() && RP.G.time > lit; }, fn: function (w) {
         if (!RP.Cash.pay(WISH, 'candle')) return; lit = RP.G.time + 20; w = w || P(); w.hp = Math.min(w.maxHp || 100, w.hp + 15); RP.emit('sub', RP.t('You make a wish. It is about money, mostly.'), 3); } });
-      use('sit', { at: p.pew, r: 1.6, hold: 0.8, get label() { return RP.t(RP.Police && RP.Police.level > 0 ? 'Sit down until they stop looking' : 'Sit down for a while'); }, when: function () { return calm() && !RP.G.mission && !(RP.Police && RP.Police.seen); }, fn: function () {
-        RP.HUD.fade(function () { var K = RP.Police, w = P(); if (K && K.level > 0) { if (K.level < 3) K.clear(); else K.hid += SIT; } if (RP.Clock.set) RP.Clock.set((RP.Clock.h + 0.5) % 24); w.hp = Math.min(w.maxHp || 100, w.hp + 25); }); } });
+      use('sit', { at: p.pew, r: 1.6, hold: 0.8, get label() { return RP.t(RP.Sit && RP.Sit.on ? 'Stay a while longer' : RP.Police && RP.Police.level > 0 ? 'Sit down until they stop looking' : 'Sit down for a while'); }, when: function () { return calm() && !RP.G.mission && !(RP.Police && RP.Police.seen); }, fn: function () {
+        RP.HUD.fade(function () { var K = RP.Police, w = P(); if (K && K.level > 0) { if (K.level < 3) K.clear(); else K.hid += SIT; } if (RP.Clock.set) RP.Clock.set((RP.Clock.h + 0.5) % 24); w.hp = Math.min(w.maxHp || 100, w.hp + 25); if (RP.Sit) { RP.Sit.down(r.at(1.5, 0, 9.55), r.yaw, p.pew); RP.Cam.yaw = r.yaw; } }); } });
       use('talk', { at: { x: p.front.x, y: p.front.y, z: p.front.z }, r: 2, get label() { return RP.t('Talk to the caretaker'); }, when: function () { return calm() && !!(RP.Rob && RP.Rob.state('church')); }, fn: function () { sub(SAYS[said++ % SAYS.length]); } });
     },
     leave: function () { ids.forEach(RP.Use.del); home(); },
