@@ -9,9 +9,11 @@
  */
 (function () {
   'use strict';
-  var L = RP.Landmarks, S = L.style, V = RP.Villages, D = L.D, P0 = { plain: true }, LOOK = {};
-  var WALL = { lime: ['stone', '#b3a994'], marble: ['stone', '#c4c0b4'], terra: ['stucco', '#bfb49c'], buff: ['brickbuff', '#a59473'], tan: ['brickbuff', '#8a785f'], red: ['brick', '#7d5548'], deep: ['brick', '#624037'], brown: ['stone', '#6b5546'], grey: ['concrete', '#99978f'] };
-  var TRIM = { lime: 'lime', marble: 'marble', terra: 'terra', buff: 'terra', tan: 'lime', red: 'lime', deep: 'brown', brown: 'brown', grey: 'grey' };
+  var L = RP.Landmarks, S = L.style, V = RP.Villages, D = L.D, PI = Math.PI, P0 = { plain: true };
+  // open: a shop in every bay, no roll gate · boards: painted panels in some of the sashes above · blade: a tall sign that stands out, [metres from the left end of side `side`, words]
+  var LOOK = { '558 7 Av': { c: 'dark', open: true, boards: true, side: 3, blade: [29.6, 'BIFF & POW'] } };   // (the low black corner of West 40th, after an open photo of 2023; the comics upstairs)
+  var WALL = { lime: ['stone', '#b3a994'], marble: ['stone', '#c4c0b4'], terra: ['stucco', '#bfb49c'], buff: ['brickbuff', '#a59473'], tan: ['brickbuff', '#8a785f'], red: ['brick', '#7d5548'], deep: ['brick', '#624037'], brown: ['stone', '#6b5546'], grey: ['concrete', '#99978f'], dark: ['stucco', '#403f42'] };
+  var TRIM = { lime: 'lime', marble: 'marble', terra: 'terra', buff: 'terra', tan: 'lime', red: 'lime', deep: 'brown', brown: 'brown', grey: 'grey', dark: 'dark' };
   Object.keys(WALL).forEach(function (c) {
     var n = 'lf' + c, w = WALL[c], f = /red|deep|brown/.test(c) ? '#26302b' : '#34352f';
     S(n, { kind: 1, bay: 5.4, fh: 4, w: 4.3, h: 2.55, sill: 0.8, n: 3, mw: 0.2, dep: 0.36, px: 1, py: 2, fr: 0.07, tex: w[0], wall: w[1], mu: f, bl: 0.4, lit: 0.9, e: 0.7, rough: 0.85 });
@@ -20,6 +22,7 @@
     S(n + 'B', { bay: 5.4, fh: 4.4, w: 4.3, h: 3.4, sill: 0.5, n: 3, py: 2, dep: 0.45, bl: 0.2 }, n); S(n + 'G', { bay: 5.4, fh: 5, w: 4.4, h: 3.5, sill: 0.55, n: 1, px: 3, py: 1, dep: 0.5, bl: 0, lit: 3 }, n);
     S(n + 'P', { kind: 0 }, n); S(n + 'R', { kind: 0, jh: 0.62, jw: 1.2 }, n); S(n + 'K', { bay: 4.2, w: 1.5, h: 1.9, sill: 1, n: 1, mw: 0, px: 3, py: 4, fr: 0.045, dep: 0.16, tex: 'brick', wall: c === 'buff' || c === 'terra' || c === 'lime' ? '#8a7a68' : '#6d544a', e: 1.6 }, n);
   });
+  S('lfBoard', { kind: 0, tex: 'stucco', wall: '#6a2468', rough: 0.6 }); S('lfBurst', { kind: 0, tex: 'stucco', wall: '#d9a92c', rough: 0.6 });
   var PT = ['black', 'green', 'red', 'navy', 'wood', 'cream', 'teal', 'grey'];
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   // the parts of a building: heights of base, shaft and top, and what each is made of
@@ -73,6 +76,11 @@
         if (q.t === 'gothic') V.slab(k, x - 0.3, x + 0.3, q.y1, q.H + 1.3, 0.3, w + 'P'); else if (q.t === 'plain' || q.t === 'round') V.slab(k, x - 0.34, x + 0.34, q.y1, q.H - q.hc - (q.t === 'round' ? q.nt * q.f : 0), 0.18, w + 'P');
       }
       if (q.t === 'beaux' || q.t === 'round') { var c = Math.max(2, Math.round(len / 1.35)), ch = q.H - q.hc + 0.15; for (a = 0; a < c; a++) { x = (a + 0.5) * len / c; V.slab(k, x - 0.13, x + 0.13, ch, ch + 0.75, q.t === 'beaux' ? 0.7 : 0.4, (q.t === 'beaux' ? tr : w) + 'P', { under: true, top: false }); } }
+      var o = LOOK[r[0]] || {}, fl; if (o.boards) for (a = 0; a < m; a++) for (fl = 0; fl < q.st - 1; fl++) if ((a + fl) % 3 !== 2) [-1, 1].forEach(function (d) {   // panels with a burst on them, two to a window
+        var cx = X(a + 0.5) + d * 1.02, y0 = q.g + fl * q.f + 0.62, y1 = y0 + 2.75, cy = (y0 + y1) / 2, j; k.quad([cx - 0.88, y0, 0.05], [cx + 0.88, y0, 0.05], [cx + 0.88, y1, 0.05], [cx - 0.88, y1, 0.05], 'lfBoard', P0);
+        for (j = 0; j < 4; j++) { var t = j * PI / 4 + d * 0.2, s1 = Math.sin(t), c1 = Math.cos(t), R = j % 2 ? 0.55 : 0.75; k.quad([cx - c1 * R, cy - s1 * R, 0.07 + j * 0.004], [cx + s1 * 0.14, cy - c1 * 0.14, 0.07 + j * 0.004], [cx + c1 * R, cy + s1 * R, 0.07 + j * 0.004], [cx - s1 * 0.14, cy + c1 * 0.14, 0.07 + j * 0.004], 'lfBurst', P0); }
+      });
+      if (o.blade && i === o.side) [-1, 1].forEach(function (d) { V.blade(k, o.blade[0], q.g + 0.3, 0.3, o.blade[1], 0.58, d, 'lfBoard', 'neonY'); });
       // the street floor: a door to the lofts in one bay, shops in the others: here only their joinery, as the glass, the goods and the names are the city's own (shopfront.js, shops.js)
       bays(r, q, i, m).forEach(function (v, a) {
         var x0 = X(a) + 0.5, x1 = X(a + 1) - 0.5, mid = (x0 + x1) / 2, h = q.h + a * 7 + i * 3;
@@ -88,7 +96,7 @@
   }
   // what stands in each bay of side i: { k: 'door' to the lofts, 'gate', 'shop' or 'none' (windows: r[11]), c: its paint, d: which of its panes is the door }
   function bays(r, q, i, m) {
-    var door = m > 1 ? (q.h + i) % m : -1, out = [], a, h; for (a = 0; a < m; a++) { h = q.h + a * 7 + i * 3; out.push({ k: a === door ? 'door' : r[11] ? 'none' : (q.meat ? h % 7 === 3 : q.west ? h % 3 === 0 : h % 5 === 4) ? 'gate' : 'shop', c: q.west ? ['grey', 'black', 'white'][h % 3] : PT[h % PT.length], d: h % 2 }); } return out;
+    var door = m > 1 ? (q.h + i) % m : -1, out = [], a, h; for (a = 0; a < m; a++) { h = q.h + a * 7 + i * 3; out.push({ k: a === door ? 'door' : r[11] ? 'none' : (q.meat ? h % 7 === 3 : q.west ? h % 3 === 0 : h % 5 === 4) && !(LOOK[r[0]] || {}).open ? 'gate' : 'shop', c: q.west ? ['grey', 'black', 'white'][h % 3] : PT[h % PT.length], d: h % 2 }); } return out;
   }
   function shopTop(q) { return Math.max(q.meat ? Math.min(q.g - 0.45, 3.6) : q.g - 0.45, Math.min(q.H - 0.3, 3.3)); }   // (under the meatpackers' awning, or nobody could read the name; and never lower than a door)
   // the same for the shops: one front a side, m bays wide, 0.7 m of pier at each end (loft: true)

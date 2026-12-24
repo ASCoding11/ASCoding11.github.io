@@ -27,17 +27,34 @@ function brow(n, pos, nrm, mat) {
 // The new neck goes down into the chest of the body it stands on, two skins one through the other: where they lie close the neck takes the chest's normals, so
 // the light doesn't draw a jagged line along the crossing. And the root of a pony tail that nyf19's body left standing out behind the neck goes back into its line
 let CHEST = null;
+function chest(ey) {
+  if (!CHEST) { CHEST = []; const m = man.meshes.find(q => q.name === 'Body'), A = at, P = A(m.at.pos, m.n * 3, Float32Array), N = A(m.at.nrm, m.n * 3, Float32Array), M = A(m.at.mat, m.n * 4, Float32Array), I = A(m.at.idx, m.tris * 3, Uint32Array);
+    for (let t = 0; t < I.length; t += 3) { const f = [I[t], I[t + 1], I[t + 2]]; if (f.some(i => M[i * 4] < 0.5 || P[i * 3 + 1] < ey - 0.34 || P[i * 3 + 1] > ey - 0.06 || Math.abs(P[i * 3]) > 0.2)) continue; const L = Math.max(...[0, 1, 2].map(a => Math.hypot(...[0, 1, 2].map(j => P[f[a] * 3 + j] - P[f[(a + 1) % 3] * 3 + j])))), k = Math.min(24, Math.max(1, Math.ceil(L / 0.004)));
+      for (let a = 0; a <= k; a++) for (let b = 0; a + b <= k; b++) { const w = [a / k, b / k, 1 - (a + b) / k], g = X => [0, 1, 2].map(j => X[f[0] * 3 + j] * w[0] + X[f[1] * 3 + j] * w[1] + X[f[2] * 3 + j] * w[2]); CHEST.push([...g(P), ...g(N)]); } } }
+}
 function neck(n, pos, nrm, mat) {
   let ey = 0, c = 0; for (let i = 0; i < n; i++) if (mat[i * 4 + 2] > 0.5) { ey += pos[i * 3 + 1]; c++; } if (!c) return; ey /= c;
   const back = [9, 9]; for (let i = 0; i < n; i++) { const y = ey - pos[i * 3 + 1]; if (Math.abs(pos[i * 3]) < 0.05) for (const k of [0, 1]) if (Math.abs(y - (k ? 0.126 : 0.078)) < 0.006) back[k] = Math.min(back[k], pos[i * 3 + 2]); } let moved = 0;
   if (/nyf19\/?$/.test(dir) && back[0] < 9 && back[1] < 9) for (let i = 0; i < n; i++) { const y = ey - pos[i * 3 + 1]; if (y < 0.078 || y > 0.126 || Math.abs(pos[i * 3]) > 0.07) continue; const z = back[0] + (back[1] - back[0]) * (y - 0.078) / 0.048 - 0.008 * Math.sin(Math.PI * (y - 0.078) / 0.048) ** 0.5; if (pos[i * 3 + 2] < z - 0.003) { pos[i * 3 + 2] = z; const v = [pos[i * 3] * 9, 0.2, -1], l = Math.hypot(...v); for (let j = 0; j < 3; j++) nrm[i * 3 + j] = v[j] / l; moved++; } }
-  if (!CHEST) { CHEST = []; const m = man.meshes.find(q => q.name === 'Body'), A = at, P = A(m.at.pos, m.n * 3, Float32Array), N = A(m.at.nrm, m.n * 3, Float32Array), M = A(m.at.mat, m.n * 4, Float32Array), I = A(m.at.idx, m.tris * 3, Uint32Array);
-    for (let t = 0; t < I.length; t += 3) { const f = [I[t], I[t + 1], I[t + 2]]; if (f.some(i => M[i * 4] < 0.5 || P[i * 3 + 1] < ey - 0.34 || P[i * 3 + 1] > ey - 0.06 || Math.abs(P[i * 3]) > 0.2)) continue; const L = Math.max(...[0, 1, 2].map(a => Math.hypot(...[0, 1, 2].map(j => P[f[a] * 3 + j] - P[f[(a + 1) % 3] * 3 + j])))), k = Math.min(24, Math.max(1, Math.ceil(L / 0.004)));
-      for (let a = 0; a <= k; a++) for (let b = 0; a + b <= k; b++) { const w = [a / k, b / k, 1 - (a + b) / k], g = X => [0, 1, 2].map(j => X[f[0] * 3 + j] * w[0] + X[f[1] * 3 + j] * w[1] + X[f[2] * 3 + j] * w[2]); CHEST.push([...g(P), ...g(N)]); } } }
+  chest(ey);
   let met = 0; if (CHEST.length) for (let i = 0; i < n; i++) { if (pos[i * 3 + 1] > ey - 0.10 || mat[i * 4] < 0.5) continue; let q = 0, d0 = 9; const v = [0, 0, 0]; for (const b of CHEST) { const d = Math.hypot(b[0] - pos[i * 3], b[1] - pos[i * 3 + 1], b[2] - pos[i * 3 + 2]); if (d > 0.03) continue; if (d < d0) d0 = d; }
     if (d0 > 0.026) continue; for (const b of CHEST) { const d = Math.hypot(b[0] - pos[i * 3], b[1] - pos[i * 3 + 1], b[2] - pos[i * 3 + 2]); if (d > d0 + 0.012) continue; const e = Math.exp(-(((d - d0) / 0.004) ** 2)); for (let j = 0; j < 3; j++) v[j] += b[3 + j] * e; q += e; }
     const l = Math.hypot(...v) || 1, t = Math.min(1, Math.max(0, (d0 - 0.007) / 0.019)), w = 1 - t * t * (3 - 2 * t); if ((v[0] * nrm[i * 3] + v[1] * nrm[i * 3 + 1] + v[2] * nrm[i * 3 + 2]) / l < -0.2) continue; const a = [0, 1, 2].map(j => nrm[i * 3 + j] * (1 - w) + v[j] / l * w), h = Math.hypot(...a) || 1; for (let j = 0; j < 3; j++) nrm[i * 3 + j] = a[j] / h; met++; }
   console.log('neck: drawn in', moved, 'meets the chest', met);
+}
+// Where neck and chest pass through each other both take their normals from one soft field, made from the two skins together: the light runs on over the crossing
+let FIELD = null, NECKY = 0;
+function meet(n, pos, nrm, mat) {
+  if (!FIELD) { FIELD = { neck: [], chest: [] }; const read = nm => { const m = man.meshes.find(q => q.name === nm); return { n: m.n, P: at(m.at.pos, m.n * 3, Float32Array), N: at(m.at.nrm, m.n * 3, Float32Array), M: at(m.at.mat, m.n * 4, Float32Array) }; }, f = read('Face'); let c = 0;
+    for (let i = 0; i < f.n; i++) if (f.M[i * 4 + 2] > 0.5) { NECKY += f.P[i * 3 + 1]; c++; } NECKY /= c || 1;
+    for (let i = 0; i < f.n; i++) { const y = NECKY - f.P[i * 3 + 1]; if (y > 0.09 && y < 0.24 && f.M[i * 4] > 0.5) FIELD.neck.push([...f.P.slice(i * 3, i * 3 + 3), ...f.N.slice(i * 3, i * 3 + 3)]); }
+    chest(NECKY); for (let i = 0; i < CHEST.length; i += 3) FIELD.chest.push(CHEST[i]); }
+  if (!FIELD.chest.length || !FIELD.neck.length) return; const near = (L, x, y, z) => { let d = 9; for (const b of L) { const e = (b[0] - x) ** 2 + (b[1] - y) ** 2 + (b[2] - z) ** 2; if (e < d) d = e; } return Math.sqrt(d); }, s01 = (x, a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }; let met = 0;
+  for (let i = 0; i < n; i++) { const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2], dy = NECKY - y; if (mat[i * 4] < 0.5 || dy < 0.095 || dy > 0.27 || Math.abs(x) > 0.2) continue;
+    const w = s01(dy, 0.095, 0.125) * (1 - s01(near(FIELD.chest, x, y, z), 0.014, 0.036)) * (1 - s01(near(FIELD.neck, x, y, z), 0.022, 0.060)); if (w < 0.01) continue; const v = [0, 0, 0];
+    for (const L of [FIELD.neck, FIELD.chest]) { const u = [0, 0, 0]; let q = 1e-9; for (const b of L) { const d = (b[0] - x) ** 2 + (b[1] - y) ** 2 + (b[2] - z) ** 2; if (d > 0.0025 || b[3] * nrm[i * 3] + b[4] * nrm[i * 3 + 1] + b[5] * nrm[i * 3 + 2] < -0.1) continue; const e = Math.exp(-d / 0.0004); q += e; for (let j = 0; j < 3; j++) u[j] += b[3 + j] * e; } const k = L === FIELD.chest ? 1 : 0.6; for (let j = 0; j < 3; j++) v[j] += u[j] / q * k * Math.min(1, q); }
+    const l = Math.hypot(...v); if (l < 0.2) continue; const a = [0, 1, 2].map(j => nrm[i * 3 + j] * (1 - w) + v[j] / l * w), h = Math.hypot(...a) || 1; for (let j = 0; j < 3; j++) nrm[i * 3 + j] = a[j] / h; met++; }
+  console.log('neck and chest lit as one', met);
 }
 // The fit to a photograph taken from the front can't see how far a nose stands out, and overshoots on some: measured on the middle line from the root to the
 // upper lip, whatever is more than 18 mm (20 for a man) before the face is brought back by two thirds. The rest keep the nose they have
@@ -61,7 +78,8 @@ const u8 = a => new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
 const meshes = [], nodes = [], info = [];
 for (const m of man.meshes) {
   const n = m.n, pos = at(m.at.pos, n * 3, Float32Array), nrm = at(m.at.nrm, n * 3, Float32Array), uv = at(m.at.uv, n * 2, Float32Array), mat = at(m.at.mat, n * 4, Float32Array), jnt = at(m.at.jnt, n * 4, Uint32Array), wgt = at(m.at.wgt, n * 4, Float32Array), idx = at(m.at.idx, m.tris * 3, Uint32Array);
-  if (m.name === 'Far' || m.name === 'Face') { neck(n, pos, nrm, mat); nose(n, pos, nrm, mat, man.height < 1.76); /* (the women are 1.72 m here, the men 1.80) */ brow(n, pos, nrm, mat); }
+  if (m.name === 'Far' || m.name === 'Face') { neck(n, pos, nrm, mat); meet(n, pos, nrm, mat); nose(n, pos, nrm, mat, man.height < 1.76); /* (the women are 1.72 m here, the men 1.80) */ brow(n, pos, nrm, mat); }
+  if (m.name === 'Body') meet(n, pos, nrm, mat);
   const lists = [idx];
   if (m.name === 'Far') {
     // simplify on position, normal and texture position together, so seams and lapels hold
