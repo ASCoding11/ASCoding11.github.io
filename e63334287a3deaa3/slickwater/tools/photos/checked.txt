@@ -34,3 +34,35 @@
 1627	125 MADISON STREET	photograph is a view down the street
 1628	113 DIVISION STREET	old photograph of a shop
 1658	47 MONROE STREET	photograph shows roofs seen from the bridge
+1324	190 ALLEN STREET	fixed: built by hand after the photograph
+1329	178 NORFOLK STREET	fixed: built by hand after the photograph
+1403	255 BOWERY	fixed: built by hand after the photograph
+1404	245 BOWERY	fixed: built by hand after the photograph
+1407	172 ELDRIDGE STREET	fixed: built by hand after the photograph
+1512	97 ORCHARD STREET	fixed: built by hand after the photograph
+1513	96 ORCHARD STREET	fixed: built by hand after the photograph
+1519	299 HENRY STREET	fixed: built by hand after the photograph
+1520	305 HENRY STREET	fixed: built by hand after the photograph
+1521	511 GRAND STREET	fixed: built by hand after the photograph
+1522	513 GRAND STREET	fixed: built by hand after the photograph
+1568	101 BOWERY	fixed: built by hand after the photograph
+1570	85 BOWERY	fixed: built by hand after the photograph
+1571	81 BOWERY	fixed: built by hand after the photograph
+1572	149 CANAL STREET	fixed: built by hand after the photograph
+1574	22 ELDRIDGE STREET	fixed: built by hand after the photograph
+1575	20 ELDRIDGE STREET	fixed: built by hand after the photograph
+1617	65 MOTT STREET	fixed: built by hand after the photograph
+1619	62 BAYARD STREET	fixed: built by hand after the photograph
+1620	21 PELL STREET	fixed: built by hand after the photograph
+1624	18 BOWERY	fixed: built by hand after the photograph
+1630	209 MADISON STREET	fixed: built by hand after the photograph
+1657	51 MARKET STREET	fixed: built by hand after the photograph
+1415	93 PITT STREET	fixed: 89 to 93 Pitt built by hand as one front
+1511	101 ORCHARD STREET	fixed: the photograph is 103 Orchard at the corner of Delancey, built by hand
+1618	33 MOTT STREET	fixed: the photograph is the school at 29 Mott, built by hand
+1579	33 CANAL STREET	ok: the photograph is the old cinema next door, which stands
+1626	98 DIVISION STREET	ok
+1583	269 HENRY STREET	ok
+1582	263 HENRY STREET	ok
+1580	39 ESSEX STREET	ok
+1569	97 BOWERY	ok, roughly

@@ -309,6 +309,8 @@
       city/landmarks/lowereastfronts
       city/landmarks/lowereastbowery
       city/landmarks/lowereastcorners
+      city/landmarks/lowereastbeside
+      city/landmarks/lowereastchina
       city/landmarks/lowereastneon
       city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch
