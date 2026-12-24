@@ -442,6 +442,14 @@
       chair(g, l, 0.05, 0.62, Math.PI + 0.2, c); chair(g, l, -0.12, -0.6, -0.25, c); if (big) chair(g, l, 0.66, -0.1, -1.7, c);
     });
   };
+  // a boulder a square is closed off with
+  J.boulder = function () { return lv(3, function (g, l) {   // broken faces, widest a hand above the ground, so that it sits in it
+    var n = [9, 7, 5][l], H = [[0, 1], [0.2, 1.06], [0.46, 0.86], [0.64, 0.5]], c = [0.21, 0.2, 0.185], la = P.SCAN + RP.Scans.id.stone, i, k; if (l) H = [H[0], H[2], H[3]];
+    function at(i, k) { i %= n; var a = i / n * TAU + 0.35 * Math.sin(i * 7.3 + k * 1.9), h = H[k], r = 0.56 * h[1] * (1 + 0.17 * Math.sin(i * 4.7 + k * 0.8 + 1)); return [Math.cos(a) * r * 1.2, k ? h[0] * (1 + 0.16 * Math.sin(i * 2.9 + k * 2.2)) : 0, Math.sin(a) * r * 0.86]; }
+    function uv(q, i) { return [i * 0.37, 0, i * 0.37 + Math.hypot(q[1][0] - q[0][0], q[1][2] - q[0][2]) / 0.8, Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1], q[3][2] - q[0][2]) / 0.8]; }
+    for (k = 0; k + 1 < H.length; k++) for (i = 0; i < n; i++) { var q = [at(i + 1, k), at(i, k), at(i, k + 1), at(i + 1, k + 1)], t = 0.9 + 0.2 * Math.abs(Math.sin(i * 5.1 + k * 3.3)); S.panel(g, q[0], q[1], q[2], q[3], c.map(function (v) { return v * t; }), 'stone', la, uv(q, i + k)); }
+    for (i = 1; i + 1 < n; i += 2) { k = H.length - 1; var w = [at(0, k), at(Math.min(i + 2, n - 1), k), at(i + 1, k), at(i, k)]; S.panel(g, w[0], w[1], w[2], w[3], c, 'stone', la, uv(w, i)); }
+  }); };
   // a block of granite that keeps cars off a plaza, sawn on top and rough below
   J.granite = function () { return lv(2, function (g, l) { var c = [0.33, 0.32, 0.305]; S.box(g, 0, 0.24, 0, 0.6, 0.24, 0.3, c, 'stone', P.SCAN + RP.Scans.id.stone, 0.8, { skip: 'b' }); if (!l) box(g, 0, 0.48, 0, 1.14, 0.02, 0.54, [0.4, 0.39, 0.37], 'stone', { skip: 'b' }); }); };
   // the bicycle share (our own: Hopper): one dock with its rail, and the pay post at the end of the row. The wheel goes in at -z

@@ -48,4 +48,16 @@ After `paint.py` comes `python3 -B tools/city/lanes.py <ground cache> write` (ne
 - `shift.js`: three streets whose lanes lay partly on a curb or among parked cars (South, Monroe, E 33 between Second and First, which goes both ways). Run last; it can run again.
 - `flat.py`: which islands in the road are only paint (the City's `median` layer, sub_code 360010; 2,927 pieces on the whole island) → `js/city/flat.js`. `js/city/worker.js` lays them level with the road (`painted`, `curbs`), and moves the lamps, hydrants and racks that had been set against their curb to the sidewalk (`ashore`); `js/city/paint.js` paints the outline and stripes. `RP.City.kind` still says 8 there; `RP.City.flat(x, z)` is true. Check: `node tests/flat-check.js`. Raise `WORK` in `city.js` when `worker.js` changes.
 - `canal.py`: the lanes of seven pieces of Canal Street, read off aerial pictures, into `assets/streets/paint.json`. Run once; raise `paint.json?v=` in `js/city/paint.js` afterwards.
+- `rotary.py`: the road out of the Holland Tunnel south of Canal Street: two nodes and two edges at the end of `assets/city/roads.json`, the lanes of its pieces in `assets/streets/paint.json`. Can be run again; raise `VERSION` in `js/city/roads.js` and `paint.json?v=` afterwards.
 - `yellow.py`: marks in `js/city/flat.js` which painted islands lie between two directions and are yellow. Run it again after `canal.py` or any change to the lanes.
+
+## Where the streets part stands (24 December 2026, for whoever takes over)
+
+Not in the lead branch yet: the blue square at the foot of Tenth Avenue, the road out of the Holland Tunnel, Fulton Street's crossing of West Street. Files of others touched with them:
+`js/city/ramps.js` (`hoout`: only the first piece of its floor stays), `js/city/worker.js` (one line in `STRIP`), `js/city/parks.js` (`touch: 'cut'` in `erase`: a pool is cut out of the
+ground's triangles instead of dropping them, open water lay along Fulton Street; no bicycle symbols on Route 9A's roadway), `js/city/parks/memorial.js` (uses it), `tools/tex/paving.py`.
+Tested: smoke, streets-check, bridges-check, ramps-check with `ONLY=hoout`, traffic, flat, list, cars-rows. Not run: ramps-check for the other tunnels, a walk over the Memorial's ground.
+
+Guesses: where the board at the tunnel's mouth hangs, the stairs of the southern footbridge, the lanes of exits 2 to 5. Not built, no photograph found: the gantry over Canal Street near x 107,
+the "Exit 4" sign. Missing: lane arrows and "ONLY" on the tunnel road's bend; cars start at the top of its ramp, not in the tunnel. Crossings nobody has confirmed: Broadway at 23rd,
+Fourth Avenue at Union Square, Forsyth at Houston, Christopher at Bleecker. Glass subway elevators, black cast bollards at City Hall and the Hudson River Park's paving symbols are still to do.

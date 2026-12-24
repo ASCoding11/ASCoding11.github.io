@@ -72,5 +72,9 @@ for e in R['E']:
     for i in range(0, len(e[18]), 2): x += e[18][i] / 10; z += e[18][i + 1] / 10; q.append((x, z))
     dd.line(px(q + [tuple(N[e[1]][:2])]), fill=245, width=int(math.ceil((e[5] + e[6]) / 100 + 6) / S))
 out[..., 1] = np.array(drive)
+# the road out of the Holland Tunnel is asphalt between two streets of granite block, whose edge would reach over it (its line and width: STRIP in js/city/worker.js)
+rot = sg.LineString([(338, 4292), (351, 4299.3), (361.5, 4307), (368.5, 4314.6), (374, 4323.3), (380.2, 4336), (383.3, 4350), (384, 4361), (383, 4369), (380.6, 4378), (375.8, 4387.7), (369, 4396.7), (358, 4406)])
+for j in range(int((4270 - Z0) / S), int((4430 - Z0) / S)):
+    for i in range(int((320 - X0) / S), int((410 - X0) / S)): out[j, i, 0] = min(out[j, i, 0], np.clip(128 + (rot.distance(sg.Point(X0 + (i + .5) * S, Z0 + (j + .5) * S)) - 8.6) * 8, 0, 255))
 Image.fromarray(out).save(os.path.join(G, 'tex', 'paving.png'), optimize=True)
 print('blocks', tried, 'with a rating of their own', hit, '| Belgian block, not found:', sorted(set(BLOCK) - used), '|', os.path.getsize(os.path.join(G, 'tex', 'paving.png')) // 1024, 'KB')
