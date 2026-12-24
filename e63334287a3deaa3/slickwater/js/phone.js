@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   var G = RP.G, M = RP.M, $ = function (id) { return document.getElementById(id); }, t = function (s, p) { return RP.t(s, p); };
-  var P = RP.Phone = { up: false, who: {}, page: null }, S, el, scr, pageEl, stack = [], sel = 0, rows = [], rot = 0, home = 0, dirty = true;
+  var P = RP.Phone = { up: false, who: {}, page: null, all: {} }, S, el, scr, pageEl, stack = [], sel = 0, rows = [], rot = 0, home = 0, dirty = true;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function part() { return (S = RP.part('phone', { msgs: [], news: [], bank: [] })); }
   function me() { return G.player && G.player.who || 'jonah'; }
@@ -175,14 +175,19 @@
     person: function (id) { return { title: name(id), sub: t(P.who[id] && P.who[id].role || ''), rows: acts(id) }; },
     // what waits for you, what you can always do, and what is done. A row opens its own page: all of the words, the medals, the way there
     jobs: function () {
-      var c = RP.Run.cur, o = RP.HUD.obj || {}, L = [], p = G.player.pos, D = (RP.save.story || {}).done || {}, had = [];
+      var c = RP.Run.cur, o = RP.HUD.obj || {}, L = [], p = G.player.pos, D = (RP.save.story || {}).done || {}, had = [], all = P.all;
+      function more(k, n) { L.push({ icon: 'plus', t: t('{n} more', { n: n }), fn: function () { all[k] = 1; dirty = true; RP.Audio.ui('tick'); } }); }
       if (c) L.push({ icon: 'goal', t: t(c.def.title), s: t(o.text || '') + (o.sub ? '. ' + t(o.sub) : ''), sel: true, fn: function () { go('job', c.id); } });
-      else RP.Run.offers().forEach(function (q) { var d = q.def; L.push({ icon: icon(d), t: t(d.title), s: RP.Run.hour(d) ? t(d.blurb || '') : t('Come back after {h}:00', { h: d.hours[0] }), r: RP.HUD.dist(Math.hypot(q.x - p.x, q.z - p.z)), sel: RP.Marks.route === 'job.' + q.id, fn: function () { go('job', q.id); } }); });
+      else {
+        // the story first, then what is nearest; a long list keeps its end behind one row
+        var far = function (q) { return Math.hypot(q.x - p.x, q.z - p.z); }, wait = RP.Run.offers().slice().sort(function (a, b) { return (b.def.num > 0) - (a.def.num > 0) || (RP.Marks.route === 'job.' + b.id) - (RP.Marks.route === 'job.' + a.id) || far(a) - far(b); });
+        wait.slice(0, all.wait || wait.length < 6 ? 99 : 4).forEach(function (q) { var d = q.def; L.push({ icon: icon(d), t: t(d.title), s: RP.Run.hour(d) ? t(d.blurb || '') : t('Come back after {h}:00', { h: d.hours[0] }), r: RP.HUD.dist(Math.hypot(q.x - p.x, q.z - p.z)), sel: RP.Marks.route === 'job.' + q.id, fn: function () { go('job', q.id); } }); }); if (!all.wait && wait.length > 5) more('wait', wait.length - 4);
+      }
       var free = WORK.filter(function (w) { return w.open(); }), shut = WORK.filter(function (w) { return !w.open() && w.after; });
       free.forEach(function (w, i) { L.push({ cap: i ? '' : t('Whenever you like'), icon: w.icon, t: t(w.t), s: w.s(), r: w.r(), fn: function () { go('work', w); } }); });
       shut.forEach(function (w, i) { L.push({ cap: i ? '' : t('Later'), icon: w.icon, t: t(w.t), s: t('After \u201C{job}\u201D', { job: t(RP.missions.list[after(w)].title) }), dim: true, fn: function () { go('work', w); } }); });
       RP.missions.order.forEach(function (id) { if (D[id] && !(c && c.id === id)) had.unshift(id); });
-      had.forEach(function (id, i) { var d = RP.missions.list[id], M = d.medals || []; L.push({ cap: i ? '' : t('Done'), icon: icon(d), t: t(d.title), s: t('Best {v}', { v: mmss(D[id].best) }), medals: M.map(function (m) { return !!(D[id].medals || {})[m.id]; }), fn: function () { go('job', id); } }); });
+      had.slice(0, all.done || had.length < 6 ? 99 : 4).forEach(function (id, i) { var d = RP.missions.list[id], M = d.medals || []; L.push({ cap: i ? '' : t('Done'), icon: icon(d), t: t(d.title), s: t('Best {v}', { v: mmss(D[id].best) }), medals: M.map(function (m) { return !!(D[id].medals || {})[m.id]; }), fn: function () { go('job', id); } }); }); if (!all.done && had.length > 5) more('done', had.length - 4);
       return { title: 'Jobs', none: 'Nothing right now. Somebody will ring.', rows: L };
     },
     job: function (id) {
@@ -226,7 +231,7 @@
     if (cam.on) { shoot(false); dirty = true; return; } RP.Audio.ui('tick'); if (!P.page) return P.close(); var o = stack.pop(); P.page = o ? o[0] : null; P.arg = o && o[1]; sel = o ? o[2] : 0; P.note = P.sure = ''; dirty = true;
   }
   function openApp(id) {
-    if (id === 'map') { P.close(); RP.In.tap('map'); return; } stack = []; P.page = null; if (id === 'camera') loadPics(); go(id); stack = [];
+    if (id === 'map') { P.close(); RP.In.tap('map'); return; } stack = []; P.all = {}; P.page = null; if (id === 'camera') loadPics(); go(id); stack = [];
   }
   function draw() {
     dirty = false; var h = !P.page; el.classList.toggle('home', h); $('tNow').textContent = clock(RP.Clock.h);

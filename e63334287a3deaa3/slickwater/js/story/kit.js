@@ -318,7 +318,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     if (!css) { css = document.createElement('style'); css.textContent = 'body.shot #bl,body.shot #tl,body.shot #tr,body.shot #br,body.shot #speed,body.shot #objMark,body.shot #cross,body.shot #place,body.shot #way,body.shot #hint,body.shot #prompt,body.shot #radioTag,body.shot #touch>:not(#tPause){visibility:hidden!important}'; document.head.appendChild(css); }
     var c = RP.R.camera; if (!from) { if (shot) { shot = null; document.body.classList.remove('shot'); c.fov = RP.Cam.fov; c.updateProjectionMatrix(); RP.Cam.reset(G.player); } return; }
     if (!hooked) { hooked = true; var up = RP.Cam.update; RP.Cam.update = function (dt, p) { up(dt, p); if (!shot) return; if (!K.now || !K.locked) return K.shot(null);
-      var a = shot.from, b = typeof shot.to === 'function' ? shot.to() : shot.to, k; shot.t += dt; k = Math.min(0.35, shot.t * shot.drift / Math.max(1, Math.hypot(b.x - a.x, b.z - a.z))); c.position.set(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k); c.lookAt(b.x, b.y, b.z);
+      var a = typeof shot.from === 'function' ? shot.from() : shot.from, b = typeof shot.to === 'function' ? shot.to() : shot.to, k; shot.t += dt; k = Math.min(0.35, shot.t * shot.drift / Math.max(1, Math.hypot(b.x - a.x, b.z - a.z))); c.position.set(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k); c.lookAt(b.x, b.y, b.z);
       c.fov = shot.fov; c.updateProjectionMatrix(); c.updateMatrixWorld(); if (p.actor && p.actor.root) p.actor.root.visible = true; }; }
     shot = { from: from, to: to, fov: fov || 40, drift: drift || 0, t: 0 }; document.body.classList.add('shot');
   };

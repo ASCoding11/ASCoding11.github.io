@@ -589,7 +589,7 @@
       var l = Q[kind], n = l.k.length, K = KIND[kind], order = new Uint32Array(n), key = new Int32Array(n), i, j;
       for (i = 0; i < n; i++) { order[i] = i; key[i] = (Math.floor(l.r[i * 6] / CS) + 400) * 1000 + Math.floor(l.r[i * 6 + 2] / CS) + 400; }
       order = Array.prototype.slice.call(order).sort(function (a, b) { return key[a] - key[b]; });
-      var g = { kind: kind, n: n, r: new Float32Array(n * 6), c: new Float32Array(n * 3), k: new Float32Array(n), m: l.m ? new Float32Array(n * 9) : null, lod: new Int8Array(n).fill(-1), T: dist[K[0]], rad: K[1], cy: K[2], mesh: [], cnt: [0, 0, 0, 0], sh: null, scnt: 0, far: 0, back: K[0] === 'face' }, gi = G.length, last = -1, cell = null;
+      var g = { kind: kind, n: n, r: new Float32Array(n * 6), c: new Float32Array(n * 3), k: new Float32Array(n), m: l.m ? new Float32Array(n * 9) : null, lod: new Int8Array(n).fill(-1), T: dist[K[0]], rad: K[1], cy: K[2], mesh: [], cnt: [0, 0, 0, 0], d: [0, 0, 0, 0], sh: null, scnt: 0, far: 0, back: K[0] === 'face' }, gi = G.length, last = -1, cell = null;
       for (i = 0; i < n; i++) {
         var o = order[i]; for (j = 0; j < 6; j++) g.r[i * 6 + j] = l.r[o * 6 + j]; for (j = 0; j < 3; j++) g.c[i * 3 + j] = l.c[o * 3 + j]; g.k[i] = l.k[o]; if (l.m) for (j = 0; j < 9; j++) g.m[i * 9 + j] = l.m[o * 9 + j];
         if (key[o] !== last) { last = key[o]; cell = map[last]; if (!cell) { cell = map[last] = { x0: Math.floor(l.r[o * 6] / CS) * CS, z0: Math.floor(l.r[o * 6 + 2] / CS) * CS, y0: 1e9, y1: -1e9, rg: [], d: 0 }; cells.push(cell); } cell.rg.push(gi, i, i); }
@@ -609,7 +609,7 @@
   function again() { this.count = this._n; }
   function instanced(geo, shadowOnly, mat) {
     var m = new T.InstancedMesh(geo, mat || F.mat, 32); m.instanceMatrix.setUsage(T.DynamicDrawUsage); m.instanceColor = new T.InstancedBufferAttribute(new Float32Array(32 * 3), 3); m.instanceColor.setUsage(T.DynamicDrawUsage);
-    m.frustumCulled = false; m.matrixAutoUpdate = false; m.castShadow = false; m.receiveShadow = !shadowOnly && (RP.R.q.shadow > 0 || !!RP.R.q.wide); m.count = 0; m.visible = false; m.userData.cap = 32; if (mat) m.renderOrder = -1; else m.customDepthMaterial = F.depth;   // (rocks hide much of the ground behind them: drawn first)
+    m.frustumCulled = false; m.matrixAutoUpdate = false; m.castShadow = false; m.receiveShadow = !shadowOnly && (RP.R.q.shadow > 0 || !!RP.R.q.wide); m.count = 0; m.visible = false; m.userData.cap = 32; if (mat) m.renderOrder = -1; else m.customDepthMaterial = F.depth;   // (rocks hide much of what is behind them: drawn before the plants and the ground's colours, see sent)
     if (shadowOnly) { m.onBeforeRender = nothing; m.onAfterRender = again; }   // drawn into the shadow map only
     RP.R.scene.add(m); return m;
   }
@@ -672,11 +672,11 @@
           if (g.back) { var w = g.m, z = j * 9; if (dx * w[z + 6] + dy * w[z + 7] + dz * w[z + 8] > away * d * s * s) continue; }   // set in a slope that faces away
           if (one) { var rad = g.rad * s, out = false; for (var u = 0; u < 4; u++) { q = pl[u]; if (q.normal.x * px + q.normal.y * py + q.normal.z * pz + q.constant < -rad) { out = true; break; } } if (out) continue; }
           if (pn + 2 > pick.length) { var np = new Int32Array(pick.length * 2); np.set(pick); pick = np; }
-          pick[pn++] = j; pick[pn++] = gi * 4 + L; g.cnt[L]++;
+          pick[pn++] = j; pick[pn++] = gi * 4 + L; if (!g.cnt[L]++ || d * s < g.d[L]) g.d[L] = d * s;
         }
       }
     }
-    for (i = 0; i < G.length; i++) { g = G[i]; for (j = 0; j < 4; j++) if (g.mesh[j]) { room(g.mesh[j], g.cnt[j]); sent(g.mesh[j], g.cnt[j]); g.cnt[j] = 0; } }
+    for (i = 0; i < G.length; i++) { g = G[i]; for (j = 0; j < 4; j++) if (g.mesh[j]) { room(g.mesh[j], g.cnt[j]); sent(g.mesh[j], g.cnt[j]); if (g.mesh[j].renderOrder < 0) g.mesh[j].renderOrder = -1 - 1 / (1 + g.d[j]); g.cnt[j] = 0; } }   // (of the rocks, the kind with the nearest one first)
     for (i = 0; i < pn; i += 2) { g = G[pick[i + 1] >> 2]; j = pick[i + 1] & 3; write(g, pick[i], g.mesh[j], g.cnt[j]++); }
     F.drawn = pn / 2;
     if (!shadow) return;

@@ -156,7 +156,7 @@
     for (var i = 0; i < n; i++) {
       var b = _near[i]; if (b.veh === v || b.off || b.nocol || b.y0 >= v.pos.y + t.h * 0.9 || b.y1 <= v.pos.y + 0.1) continue; var o = b.veh, bd = Math.hypot(b.x - v.pos.x, b.z - v.pos.z); if (bd > b.r + t.reach + 0.2) continue;
       var c = Math.cos(v.yaw), s = Math.sin(v.yaw), deep = 0, nx = 0, nz = 0, px = 0, pz = 0, B = t.ball;
-      for (var k = 0; k < B.length; k++) { var x = v.pos.x + B[k][0] * c + B[k][1] * s, z = v.pos.z - B[k][0] * s + B[k][1] * c, p = overlap(b, x, z, B[k][2]); if (p > deep) { W.toLocal(b, x, z, _l); if (W.topAt(b, M.clamp(_l.z, -b.hz, b.hz)) <= v.pos.y + 0.36) continue; deep = p; nx = _n.x; nz = _n.z; px = x - nx * (B[k][2] - p); pz = z - nz * (B[k][2] - p); } }
+      for (var k = 0; k < B.length; k++) { var x = v.pos.x + B[k][0] * c + B[k][1] * s, z = v.pos.z - B[k][0] * s + B[k][1] * c, p = overlap(b, x, z, B[k][2]); if (p > deep) { W.toLocal(b, x, z, _l); if (W.topAt(b, M.clamp(_l.z, -b.hz, b.hz)) <= v.pos.y + 0.36) continue; if (b.ramp && W.topAt(b, M.clamp(_l.z, -b.hz, b.hz)) - 1.5 >= v.pos.y + t.h * 0.9) continue; deep = p; nx = _n.x; nz = _n.z; px = x - nx * (B[k][2] - p); pz = z - nz * (B[k][2] - p); } }
       if (!deep) continue; if (b.onCar && b.onCar(v, Math.hypot(v.vx, v.vz), nx, nz)) continue;
       if (b.parked && RP.Parked) { o = RP.Parked.wake(b); if (o) b = o.box; } if (o && o.rail && Math.abs(v.v - o.v) > 0.5) o.rail = false;
       var rx = px - v.pos.x, rz = pz - v.pos.z, im = 1 / t.kg, ii = 1 / (t.kg * t.kz2), a = rz * nx - rx * nz, ux = v.vx + v.w * rz, uz = v.vz - v.w * rx, om = 0, oi = 0, ox = 0, oz = 0, oa = 0;

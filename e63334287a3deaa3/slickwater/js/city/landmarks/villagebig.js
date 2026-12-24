@@ -9,6 +9,8 @@
  */
 (function () {
   'use strict';
+  // two bridges between the power station's houses, over 14th Street and Avenue D: ours would come down to the road and wall it off, the City's own begins above it (GATE in worker.js, HANG in fdr.js)
+  RP.Villages.BIG = RP.Villages.BIG.filter(function (r) { return r[0] !== 'E 14 St 2527' && r[0] !== 'Av D 2477'; });
   var L = RP.Landmarks, S = L.style, V = RP.Villages, D = L.D, G0 = { plain: true }, LOOK = {};
   S('vbGlass', { kind: 1, bay: 1.7, fh: 4.4, w: 1.6, h: 3.7, sill: 0.25, px: 1, py: 1, fr: 0.045, dep: 0.1, tex: 'stucco', wall: '#33383a', mu: '#23282a', bl: 0, lit: 2.4, f0: 0.14, e: 0.12, rough: 0.5 });
   S('vbMetal', { kind: 0, tex: 'stucco', wall: '#71777a', rough: 0.45, metal: 0.3, grit: 0.3 }); S('vbDark', { wall: '#2b2f31' }, 'vbMetal'); S('vbConc', { kind: 0, tex: 'concrete', wall: '#96928a', rough: 0.9 }); S('vbStone', { kind: 0, tex: 'stone', wall: '#aba18c', rough: 0.85, jw: 1.3, jh: 0.62 });

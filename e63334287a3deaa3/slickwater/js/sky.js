@@ -341,6 +341,16 @@
     }
     return false;
   }
+  // What a camera makes of a clear sky. The table above is right for the light that falls from it, but shown as it is it was far too pale: a photograph of the skyline from the Brooklyn Bridge
+  // (15 June 2024, 8:38; same place, same hour) has #6189ce where ours had #a4b8d0, and nine other open photographs of clear days lie between #325096 and #79a1d3. Film and phones expose for the
+  // sunlit walls and hold the sky back, most of all near the horizon. So what one SEES of a clear sky by day (the dome, its mirror in glass and water, the haze) is darker and bluer than what lights
+  // the streets. Not under clouds and not while the sun is low
+  S.FILM = [0.47, 0.80, 1.65, 1.35];   // [light left low down, high up, colour, blue low down]
+  function film(o, el) {
+    var C = S.cloud, k = ss(S.elev, 5, 16) * (1 - ss(C.cover, 0.55, 0.95)) * (1 - Math.min(1, 1.5 * (C.gloom || 0))); if (k <= 0) return o; el /= RAD;
+    var F = S.FILM, g = 1 + (M.lerp(F[0], F[1], ss(el, 6, 50)) - 1) * k, q = 1 + (F[2] - 1) * (1 - 0.4 * ss(el, 20, 60)) * k, b = 1 + (F[3] - 1) * (1 - 0.8 * ss(el, 15, 45)) * k, l = lum(o);
+    for (var c = 0; c < 3; c++) o[c] = Math.max(0, l + (o[c] - l) * q) * g; o[0] *= 1 - 0.04 * k; o[2] *= b; return o;
+  }
   function publish() {   // the table's average light on level ground
     go = 1; for (var c = 0; c < 3; c++) { rawP[c] = raw[c]; raw[c] = 0; }
     for (var j = 0; j < 8; j++) { var el = (j + 0.5) / 8 * PI / 2, w = Math.sin(el) * Math.cos(el) * PI / 8; for (var i = 0; i < 12; i++) { clear(el, i / 12 * TAU, _s); for (c = 0; c < 3; c++) raw[c] += _s[c] * w / 12; } } go = 0;
@@ -401,7 +411,7 @@
     var hz = W.haze, dayK = ss(el, 4, 22) * (1 - 0.8 * grey);   // (FAR: by day the air near the ground is a pale grey-blue in photographs, not white: the far shore stands darker before it)
     for (i = 0; i < 16; i++) for (j = 0; j < 2; j++) {
       clear(j ? 0.42 : 0.10, (i - 8) / 16 * TAU, _s); k = (j * 16 + i) * 3; hide = opaq * (j ? 0.8 : 0.72);
-      var sq = 1 / (1 + lum(_s) * X * 0.24); for (c = 0; c < 3; c++) { v = _s[c] * X * WB[c] * sq; f[k + c] = (v * (1 - hide) + cl[c] * hide * 0.96) * (j ? 0.97 : 0.94) * (1 - (j ? FAR1 : FAR0)[c] * dayK) + dark[c] + S.glow[c] * (j ? 0.10 : 0.62); }
+      var sq = 1 / (1 + lum(_s) * X * 0.24); for (c = 0; c < 3; c++) _s[c] *= X * WB[c]; film(_s, j ? 0.42 : 0.10); for (c = 0; c < 3; c++) { v = _s[c] * sq; f[k + c] = (v * (1 - hide) + cl[c] * hide * 0.96) * (j ? 0.97 : 0.94) * (1 - (j ? FAR1 : FAR0)[c] * dayK) + dark[c] + S.glow[c] * (j ? 0.10 : 0.62); }
     }
     f[96] = hz[0]; f[97] = 1 / hz[1]; f[98] = hz[2]; f[99] = turn / TAU; f[100] = 0.55 * ss(-el, -16, -3) * (1 - ss(-el, 4, 9)) * (1 - 0.7 * grey);   // (f[100]: how much darker the haze is in front of what stands near, while the sun is low: towers before a sunset are dark)
     R.fog.density = hz[0]; R.fog.color.setRGB(f[0], f[1], f[2]);
@@ -421,7 +431,7 @@
     sh[12 + c] += k * 0.9375 * x * y; sh[15 + c] += k * 0.9375 * y * z; sh[18 + c] += k * 0.078125 * (3 * z * z - 1); sh[21 + c] += k * 0.9375 * x * z; sh[24 + c] += k * 0.234375 * (x * x - y * y);
   }
   function start() {
-    var X = S.X, d = airT.image.data, i, u = cloudM.uniforms, C = S.cloud, H = T.DataUtils.toHalfFloat; for (i = 0; i < NA * NE; i++) { d[i * 4] = H(Math.min(6000, (prev[i * 3] + (sky[i * 3] - prev[i * 3]) * go) * X * WB[0])); d[i * 4 + 1] = H(Math.min(6000, (prev[i * 3 + 1] + (sky[i * 3 + 1] - prev[i * 3 + 1]) * go) * X * WB[1])); d[i * 4 + 2] = H(Math.min(6000, (prev[i * 3 + 2] + (sky[i * 3 + 2] - prev[i * 3 + 2]) * go) * X * WB[2])); d[i * 4 + 3] = 15360; } airT.needsUpdate = true;
+    var X = S.X, d = airT.image.data, i, u = cloudM.uniforms, C = S.cloud, H = T.DataUtils.toHalfFloat; for (i = 0; i < NA * NE; i++) { for (var c = 0; c < 3; c++) _s[c] = (prev[i * 3 + c] + (sky[i * 3 + c] - prev[i * 3 + c]) * go) * X * WB[c]; film(_s, elOf(Math.floor(i / NA) / (NE - 1))); for (c = 0; c < 3; c++) d[i * 4 + c] = H(Math.min(6000, _s[c])); d[i * 4 + 3] = 15360; } airT.needsUpdate = true;
     u.uS.value.copy(S.true); u.uAz.value = Math.atan2(S.true.z, S.true.x); if (u.uS.value.y < 0.03) { u.uS.value.y = 0.03; u.uS.value.normalize(); }
     // (from a little before the sun is down until a quarter of an hour after, it lights the clouds from below through all of the air: gold, then crimson)
     var k = S.sc * 1.15, el = S.elev, ag = ss(el, -5.5, -1.2) * (1 - ss(el, 0.5, 3)) * (1 - 0.8 * (C.gloom || 0)) * lum(airUp) * X * 3.2, red = ss(-el, -1, 3), T0 = [S.clT[0] * k, S.clT[1] * k, S.clT[2] * k], dim = 1 - 0.6 * (ag > 0 ? ss(-el, -0.5, 1) : 0);

@@ -8,12 +8,12 @@ from cut import SR, Pack, average, filt
 G = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'said.json')))
 # who says it: always one man and one woman, so that the voice fits the person (js/audio.js: sexOf)
 WHO = dict(guard=[('am_fenrir', 1.15), ('af_kore', 1.12)], crooks=[('am_michael', 1.14), ('af_aoede', 1.16)], police=[('am_michael', 1.2), ('af_sarah', 1.15)], crowd=[('am_puck', 1.15), ('af_nicole', 1.1)], driver=[('am_puck', 1.2), ('af_aoede', 1.2)], radio=[('bf_emma', 1.16)])
-SAID = dict(guard=dict(G['guard'], out=['You can\'t be in here.', 'This floor is closed. Turn around.']), police=dict(G['police'], stop=['City Patrol! Stop right there!', 'Hold it! Do not move!']),
+SAID = dict(guard=dict(G['guard'], out=['You can\'t be in here.', 'This floor is closed. Turn around.']), police=dict(G['police'], stop=['City Patrol! Stop right there!', 'Hold it! Do not move!'], got=['That\'s it. You\'re coming with us.']),
     crowd=dict(G['crowd'], fright=['Somebody call the police!', 'Oh my God, run!', 'Get inside! Get inside!'], gun=['They\'ve got a gun!', 'Okay, okay, take it easy!'], car=['Are you out of your mind?', 'This is a sidewalk!'], rob=['Hey! That\'s mine!', 'Stop, thief!']),
     driver=dict(horn=['Come on, move it!', 'It\'s green, pal! Green!', 'Pick a lane!'], hit=['My car! Look at my car!', 'You better have insurance!'], taken=['Hey! That\'s my car!', 'What are you doing? Get off!']))
 CALM = {'see', 'hear', 'lost', 'calm', 'out', 'chat', 'see_crooks', 'hear_crooks', 'lost_crooks', 'calm_crooks'}
 # said faster than this, a speech recognizer hears 'Do close', 'A turnaround', 'Screen pal'
-SLOW = {'Too close, too close!': .84, 'Hey! Turn around!': .92, "It's green, pal! Green!": .84}
+SLOW = {'Man down!': .84, 'Too close, too close!': .84, 'Hey! Turn around!': .92, "It's green, pal! Green!": .84}
 def words(t): return re.sub(r'[^.!?]*\{p\}[^.!?]*[.!?]?', '', t).replace('\u2019', "'").replace('Un-be-lievable', 'Unbelievable').strip()      # (a street in a shout is left out: nobody recorded three hundred of them shouting)
 NTH = 'zeroth first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth'.split(); TEN = 'x x twent thirt fort fift sixt sevent eight'.split()
 def nth(n): return NTH[n] if n < 20 else TEN[n // 10] + 'ieth' if n % 10 == 0 else TEN[n // 10] + 'y-' + NTH[n % 10]

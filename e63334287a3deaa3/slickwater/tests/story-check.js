@@ -39,6 +39,8 @@ function bumpy(every, key) {
 }
 for (const every of [1.3, 2.2, 4, 9]) for (const key of ['shopping-list/open', 'shopping-list/home4', 'shopping-list/truckride']) { const w = bumpy(every, key); if (w) { console.log('FAIL a bump every ' + every + ' s: ' + key + ' ' + w); process.exitCode = 1; } }
 // ------------------------------------------------------------------ the runner, as DESIGN.md 9 has it
+// the four bridges are shut over the middle of the East River (RP.Roads.cuts): nothing a mission asks for may lie beyond (OVER: where a mission carries you across itself)
+const OVER = {}, seen = {}; function far(where, what, q) { if (!(q.x > 1450) || RP.Roads.over(q.x, q.z) <= 0) return; const k = where + ' ' + what; if (!seen[k]) seen[k] = Math.round(q.x) + ',' + Math.round(q.z); }
 function play(id, from, o) {
   const def = RP.missions.list[id], mm = { id, def }; said = []; o = o || {}; let n = 0, t = 0, step = from, st = 0, dist = 0, last = null, log = [], quiet = 0, worst = 0, where = ''; T.heard = {};
   RP.sys.run('clear'); RP.Vehicles.list.length = 0; G.ents.length = 0; G.mission = mm; const a = K.at(def.at); G.player = { pos: vec(a.x + 3, 0, a.z + 3), vel: vec(0, 0, 0), yaw: 0, hp: 100, alive: true, state: 'move', car: null, who: def.who, team: 'player' };
@@ -48,7 +50,7 @@ function play(id, from, o) {
     const s = def.steps[step], b = BOT[id][s.id], p = G.player; t += DT; st += DT; G.time += DT; RP.In.keys = {}; if (T.choice && T.choice.time - T.choice.left > 1.5 || T.choice && !T.choice.time) T.pick(picks.length ? picks.shift() : T.choice.def);
     if (!K.locked && b) b(mm); else if (K.locked && p.car && !p.car.driven) p.car.v *= 0.9; if (K.locked && p.car) { K.halt(p.car); }
     RP.Use.step(p, DT, !!RP.In.keys.interact, n++ % 2 === 0 && !!RP.In.keys.interact); RP.sys.run('step', DT); cars(DT); if (loud) while (said.length) { const l = said.shift(); console.log('   ' + Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') + '  ' + l.name + ': ' + l.text); }
-    if (last) { dist += Math.hypot(p.pos.x - last[0], p.pos.z - last[1]); } last = [p.pos.x, p.pos.z]; quiet = T.busy() ? 0 : quiet + DT; if (quiet > worst) { worst = quiet; where = s.id; }
+    if (last) { dist += Math.hypot(p.pos.x - last[0], p.pos.z - last[1]); } last = [p.pos.x, p.pos.z]; far(id + ' ' + s.id, 'the player', p.pos); for (const m in RP.Marks.all) { const o = RP.Marks.where ? RP.Marks.where(RP.Marks.all[m]) : null; if (o) far(id + ' ' + s.id, 'the mark ' + m, o); } for (const u in RP.Use.all) { const o = RP.Use.all[u].at, q = typeof o === 'function' ? o() : o; if (q) far(id + ' ' + s.id, 'the use ' + u, q); } quiet = T.busy() ? 0 : quiet + DT; if (quiet > worst) { worst = quiet; where = s.id; }
     const why = s.fail && s.fail(mm); if (why) return lost('lost in ' + s.id + ': ' + why);
     if (s.check(mm, DT)) { log.push(s.id + ' ' + Math.round(st) + 's' + (dist > 300 ? '/' + Math.round(dist) + 'm' : '')); st = 0; dist = 0; if (++step >= def.steps.length) { gone = true; break; } const e = def.steps[step]; if (e.enter) e.enter(mm); }
     if (RP.sys.errors.length) return lost(RP.sys.errors[0]); if (st > 420) return lost('stuck in step ' + s.id + ' after ' + Math.round(t) + ' s (' + JSON.stringify({ x: Math.round(p.pos.x), z: Math.round(p.pos.z), busy: T.busy(), run: T.run && T.run.key, lock: K.locked }) + ')');
@@ -75,6 +77,7 @@ function play(id, from, o) {
     if (id === 'dust-to-dust') [['he was crying, the tape', [1, 1]], ['burp, a license', [2, 2]]].forEach(x => { const w = play(id, 0, { pick: x[1] }); if (w.bad) bad.push(x[0] + ': ' + w.bad); else out.push('   ' + x[0] + ': ' + Math.round(w.t) + ' s'); });
     if (id === 'slow-tail') [['Pete in the tank, by radio', [1, 1, 1]], ['the duck, his own way', [2, 1]]].forEach(x => { const w = play(id, 0, { pick: x[1] }); if (w.bad) bad.push(x[0] + ': ' + w.bad); else out.push('   ' + x[0] + ': ' + Math.round(w.t) + ' s, ' + w.medals.join(' ')); });
     if (id === 'slow-tail') { const w = play(id, 5, { pick: [0, 2] }); out.push('   a bad Pete: ' + (w.bad || w.medals)); } }
+  for (const k in seen) if (!OVER[k.split(' ').slice(0, 2).join(' ')]) bad.push('beyond the shut bridges: ' + k + ' at ' + seen[k]);
   { const have = (def.people || []).concat(def.later || []), miss = [...CAST].filter(k => !have.includes(k)); if (miss.length && !process.env.CAST) bad.push("people: [...] in K.mission lacks '" + miss.join("', '") + "'"); if (process.env.CAST) console.log('CAST ' + id + ' ' + [...CAST].sort().join(' ')); }
   console.log((bad.length ? 'FAIL ' : 'ok   ') + out.join('\n') + (bad.length ? '\n   ' + bad.join('\n   ') : '') + '\n   checked in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s'); process.exit(bad.length ? 1 : 0);
 })();
