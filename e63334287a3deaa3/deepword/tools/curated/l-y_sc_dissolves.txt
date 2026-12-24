@@ -1,0 +1,45 @@
+list: y_sc_dissolves
+# Name something that dissolves or disappears in water
+
+[said]
+sugar
+salt
+soap
+--- 3
+Alka-Seltzer
+Kool-Aid
+toilet paper
+bath bomb
+medicine
+powder
+candy
+--- 10
+cotton candy
+hot chocolate mix
+baking soda
+laundry detergent
+honey
+paper
+shampoo
+Gatorade powder
+coffee
+food coloring
+sugar cube
+ice
+Jell-O
+flour
+lemonade powder
+Tide Pods
+dirt
+aspirin
+vitamin C
+
+[gem]
+Epsom salt
+antacid tablet
+Wicked Witch of the West
+seltzer tablet
+limescale
+fish food
+packing peanuts
+denture tablet

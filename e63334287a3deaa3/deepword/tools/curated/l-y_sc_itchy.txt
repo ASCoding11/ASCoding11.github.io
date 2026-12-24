@@ -1,0 +1,47 @@
+list: y_sc_itchy
+# Name something that can make you itch
+
+[said]
+mosquito bite
+poison ivy
+bug bite
+--- 3
+wool
+fleas
+lice
+allergies
+grass
+chickenpox
+rash
+--- 10
+dry skin
+hair
+tag
+ants
+spider
+hay
+feathers
+scab
+itching powder
+hives
+dandruff
+sunburn
+poison oak
+cat
+dust
+pollen
+clothes
+eczema
+beard
+blanket
+--- 30
+
+[gem]
+fiberglass
+chiggers
+poison sumac
+ringworm
+jellyfish sting
+stinging nettle
+Christmas sweater
+contact lenses

@@ -1,0 +1,45 @@
+list: y_p_kidol
+# Name a K-pop singer
+
+[said]
+Jungkook
+Jennie
+Lisa
+--- 3
+Jimin
+Rosé
+V
+Jisoo
+RM
+Suga
+Jin
+--- 10
+J-Hope
+Felix
+Bang Chan
+Hyunjin
+Han
+Psy
+Lee Know
+Changbin
+Seungmin
+I.N
+Karina
+Winter
+IU
+Wonyoung
+Yeonjun
+Soobin
+Momo
+Sana
+Nayeon
+G-Dragon
+--- 30
+
+[gem]
+BoA
+Baekhyun
+Taeyeon
+Jackson Wang
+CL
+Hwasa

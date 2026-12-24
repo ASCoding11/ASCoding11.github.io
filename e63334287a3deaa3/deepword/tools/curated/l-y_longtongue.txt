@@ -1,0 +1,45 @@
+list: y_longtongue
+# Name an animal with a long or sticky tongue
+
+[said]
+Frog
+Anteater
+Chameleon
+--- 3
+Giraffe
+Snake
+Lizard
+Toad
+Dog
+Cow
+Iguana
+--- 10
+Hummingbird
+Cat
+Butterfly
+Woodpecker
+Aardvark
+Horse
+Camel
+Bearded dragon
+Komodo dragon
+Human
+Bear
+Whale
+Lion
+Bat
+Tiger
+Salamander
+Llama
+Goat
+Python
+
+[gem]
+Pangolin
+Okapi
+Sun bear
+Echidna
+Tube-lipped nectar bat
+Numbat
+Kinkajou
+Blue-tongued skink

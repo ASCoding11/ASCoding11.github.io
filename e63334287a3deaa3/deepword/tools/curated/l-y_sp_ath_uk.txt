@@ -1,0 +1,45 @@
+list: y_sp_ath_uk
+# Name an athlete from the United Kingdom who is not a soccer player
+
+[said]
+Lewis Hamilton
+Andy Murray
+Emma Raducanu
+--- 3
+Mo Farah
+Tom Daley
+Lando Norris
+George Russell
+Jessica Ennis-Hill
+Chris Hoy
+Anthony Joshua
+--- 10
+Rory McIlroy
+Ben Stokes
+Bradley Wiggins
+Adam Peaty
+Keely Hodgkinson
+Dina Asher-Smith
+Luke Littler
+Ronnie O'Sullivan
+Jenson Button
+Max Whitlock
+Laura Kenny
+Tim Henman
+Roger Bannister
+Steve Redgrave
+Rebecca Adlington
+Jonny Wilkinson
+Sky Brown
+Joe Root
+Eddie the Eagle
+
+[gem]
+Tanni Grey-Thompson
+Daley Thompson
+Fred Perry
+Jayne Torvill
+Christopher Dean
+Ellen MacArthur
+Beth Tweddle
+Nicola Adams

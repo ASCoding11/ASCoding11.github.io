@@ -5,7 +5,7 @@ and made.txt: Q=low AREA=soho ALL=1 MANY=600 node tests/play.js tests/register.j
 RUN IT AGAIN WHEN THE TILES CHANGE."""
 import json, re, sys, os, collections, hashlib, subprocess, numpy as np, shapely, shapely.geometry as sg
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..', 'city'), os.path.join(H, 'villages')]
-import iron; from tile import bld
+import iron; from tile import bld; from chelsea_body import front, steps
 IN = sys.argv[1]; G0 = os.path.join(H, '..', '..'); STREETS = 'Broadway|Broome|Canal|Crosby|Grand|Greene|Howard|Mercer|Prince|Spring|West Broadway|West Houston|Wooster|Thompson'
 def nums(a):   # '104-110 Greene Street (aka 123-125 Mercer Street)' -> [(street, 104, 110), (street, 123, 125)]
     out = []
@@ -97,7 +97,7 @@ for o in OUT:
     r = o['row']; key = (r[0], r[1]); i = K.get(key)
     if key in made or i in seen: why['by hand or twice'] += 1; continue
     if i is None: why['not found'] += 1; continue
-    P = np.array(sg.polygon.orient(big(U[i]).simplify(.5), 1).exterior.coords)[:-1]; h = float(B[i][6][0]); low = min((float(y) for y, p in B[i][4] if len(p) > 2 and sg.Polygon(p).area > .25 * U[i].area), default=h); h = low if low > 11 else h
+    h, bd = front(B[i], U[i], street, 3); P = np.array(sg.polygon.orient(bd, 1).exterior.coords)[:-1]
     if h < 3.4 or len(P) > 40: why['height or shape'] += 1; print('shape:', r[4][:50], h, len(P)); continue
     F = []
     for near in (3, 7):
@@ -128,14 +128,11 @@ for o in OUT:
     if kd != 'l' and ns > 2 and (('fire escape' in t) or q % 100 < 42): x['esc'] = 1
     if kd != 'l' and re.search('Greene|Mercer|Wooster', F[0][1]) and q % 5 < 3: x['pl'] = 1 + q % 2
     if re.search('urn|finial', t) or kd == 'i' and y < 1880 and q % 4 == 0: x['urn'] = 1
-    lv = collections.defaultdict(list)
-    for yy, p in B[i][4]:
-        if len(p) > 2 and yy > h + 1.8 and sg.Polygon(p).area > 12: lv[round(float(yy))].append(sg.Polygon(p).buffer(.06))
-    up = sorted(((big(shapely.union_all(v)).area, y0, big(shapely.union_all(v)).simplify(.4)) for y0, v in lv.items()), key=lambda t: -t[0])[:3]; up = [[y0, [round(float(v), 1) for p in list(sg.polygon.orient(g0, 1).exterior.coords)[:-1] for v in p]] for ar, y0, g0 in up if len(g0.exterior.coords) < 20]
+    up = steps(B[i], h, bd)
     out.append(dict(c=(float(P[:, 0].mean()), float(P[:, 1].mean())), k=tuple(int(v) for v in B[i][7][:2]), r=[re.sub(r' Street|\s*\(.*', '', r[4])[:36], r[0], r[1], [round(float(v), 1) for p in P for v in p], round(h, 1), kd, c, tt, ns, fe, x, up])); how[kd + ' ' + tt] += 1
 G = collections.defaultdict(list)
 for o in out: G[(o['k'], int(o['c'][0] // 64), int(o['c'][1] // 64))].append(o)
 Q = [g[i:i + 4] for g in G.values() for i in range(0, len(g), 4)]; OF = os.path.join(G0, 'js', 'city', 'landmarks', 'sohofronts.js')
 with open(OF, 'w') as f:
-    f.write("/* Made by tools/landmarks/chelsea-soho.py from the landmark commission's two reports on SoHo and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, i iron / m masonry / l loft, colour, kind of front, storeys, [side, bays, ...], extras (p paint of the street floor, ped pediment, y year, esc fire stairs, pl loading platform, urn, q quoins, cor), what stands higher]\n  RP.Villages.SOHO = [\n" + ',\n'.join('    [' + ',\n     '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ];\n})();\n')
+    f.write("/* Made by tools/landmarks/chelsea-soho.py from the landmark commission's two reports on SoHo and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, i iron / m masonry / l loft, colour, kind of front, storeys, [side, bays, ...], extras (p paint of the street floor, ped pediment, y year, esc fire stairs, pl loading platform, urn, q quoins, cor), what stands higher or lower: [top, outline, foot]]\n  RP.Villages.SOHO = [\n" + ',\n'.join('    [' + ',\n     '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ];\n})();\n')
 print(len(out), 'built in', len(Q), 'groups;', os.path.getsize(OF), 'bytes; left out', dict(why)); print(dict(how))

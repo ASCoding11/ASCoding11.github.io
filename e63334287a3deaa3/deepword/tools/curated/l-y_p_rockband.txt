@@ -1,0 +1,45 @@
+list: y_p_rockband
+# Name a rock or metal band
+
+[said]
+Queen
+AC/DC
+Metallica
+--- 3
+Nirvana
+The Beatles
+Guns N' Roses
+Green Day
+Led Zeppelin
+Imagine Dragons
+The Rolling Stones
+--- 10
+Foo Fighters
+Linkin Park
+KISS
+Red Hot Chili Peppers
+Fall Out Boy
+Pink Floyd
+Bon Jovi
+Aerosmith
+Coldplay
+Twenty One Pilots
+Journey
+Paramore
+Weezer
+U2
+My Chemical Romance
+The Who
+Black Sabbath
+Def Leppard
+Pearl Jam
+Blink-182
+--- 30
+
+[gem]
+Creedence Clearwater Revival
+ZZ Top
+They Might Be Giants
+The White Stripes
+Boston
+Talking Heads

@@ -1,0 +1,47 @@
+list: y_sp_footstadium
+# Name a stadium in the United States where football is played
+
+[said]
+MetLife Stadium
+SoFi Stadium
+AT&T Stadium
+--- 3
+Lambeau Field
+Arrowhead Stadium
+Allegiant Stadium
+Levi's Stadium
+Mercedes-Benz Stadium
+Gillette Stadium
+Rose Bowl
+--- 10
+Soldier Field
+Lincoln Financial Field
+Hard Rock Stadium
+Lumen Field
+Caesars Superdome
+Raymond James Stadium
+U.S. Bank Stadium
+Acrisure Stadium
+Ford Field
+State Farm Stadium
+Lucas Oil Stadium
+M&T Bank Stadium
+Empower Field at Mile High
+NRG Stadium
+Highmark Stadium
+Bank of America Stadium
+Paycor Stadium
+Huntington Bank Field
+Northwest Stadium
+Nissan Stadium
+--- 30
+
+[gem]
+Bryant-Denny Stadium
+Neyland Stadium
+Ohio Stadium
+Notre Dame Stadium
+Kyle Field
+Tiger Stadium
+Yale Bowl
+Harvard Stadium

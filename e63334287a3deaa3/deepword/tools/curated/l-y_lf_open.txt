@@ -1,0 +1,52 @@
+list: y_lf_open
+# Name something you open
+
+[said]
+Door
+Book
+Box
+--- 3
+Window
+Jar
+Present
+Bottle
+Can
+Bag
+Mouth
+--- 10
+Letter
+Eyes
+Fridge
+Package
+Drawer
+Chips
+Lock
+Car door
+Umbrella
+Phone
+Laptop
+Candy
+Envelope
+Backpack
+Cabinet
+Gate
+Wallet
+Lunchbox
+Suitcase
+Closet
+--- 30
+
+[lure]
+Treasure chest
+Safe
+Bank account
+Garage door
+Locker
+
+[gem]
+Parachute
+Can of worms
+Pomegranate
+Oyster
+Pandora's box
+Time capsule

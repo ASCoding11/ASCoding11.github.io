@@ -30,7 +30,7 @@
       local: top < 100, x: c[1], z: c[2], near: 150, high: 70, cut: [[c[1], c[2], 0.8]],
       shell: function (k) {
         T.forEach(function (t, i) {
-          var P = t[2], y0 = t[0], y1 = t[1], A = size(P), cap = i && (A < 130 || y1 - y0 < 5) && y1 > top - 14; V.hard(k, P, y0, y1);
+          var P = t[2], y0 = t[0], y1 = t[1], A = size(P), cap = i && (A < 130 || y1 - y0 < 5) && y1 > top - 14; V.hard(k, P, y0, y1); V.rim(k, P, y1);
           if (!y0) { k.prism(P, 0, g, F.length ? w + 'P' : 'wtFoot', { fl: 1 }); y0 = g; if (y1 - y0 < 1) { k.cap(P, y1, 'gravel'); return; } }
           if (cap) k.prism(P, y0, y1, h % 2 ? 'wtRoll' : w + 'P', { fl: h % 2 ? Math.max(1, Math.round((y1 - y0) / 0.3)) : 1 }); else k.prism(P, y0, y1, w, { fl: Math.max(1, Math.round((y1 - y0) / fh)) });
           k.cap(P, y1, 'gravel'); if (A > 60) k.parapet(P, y1, cap ? 0.4 : 1.1, w + 'P', 0.25);

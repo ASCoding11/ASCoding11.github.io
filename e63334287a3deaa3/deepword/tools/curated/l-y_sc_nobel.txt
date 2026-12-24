@@ -1,0 +1,44 @@
+list: y_sc_nobel
+# Name someone who has won a Nobel Prize
+
+[said]
+Albert Einstein
+Marie Curie
+Martin Luther King Jr.
+--- 3
+Barack Obama
+Malala Yousafzai
+Nelson Mandela
+Mother Teresa
+Bob Dylan
+Theodore Roosevelt
+Jimmy Carter
+--- 10
+Ernest Hemingway
+Al Gore
+Dalai Lama
+Woodrow Wilson
+Winston Churchill
+Toni Morrison
+Alexander Fleming
+Niels Bohr
+James Watson
+Francis Crick
+Richard Feynman
+John Steinbeck
+Elie Wiesel
+Desmond Tutu
+Max Planck
+Jennifer Doudna
+William Faulkner
+Gabriel Garcia Marquez
+
+[gem]
+Rudyard Kipling
+Ivan Pavlov
+Jane Addams
+William Golding
+Linus Pauling
+Pablo Neruda
+John Nash
+Katalin Kariko

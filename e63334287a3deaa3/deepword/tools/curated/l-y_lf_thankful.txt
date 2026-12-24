@@ -1,0 +1,51 @@
+list: y_lf_thankful
+# Name something people are thankful for
+
+[said]
+Family
+Friends
+Food
+--- 3
+House
+Health
+Life
+Pets
+Parents
+Water
+Clothes
+--- 10
+Mom
+School
+Love
+Money
+Teachers
+God
+Job
+Dad
+Siblings
+Turkey
+Freedom
+Bed
+Phone
+Grandparents
+Children
+Toys
+Video games
+Vacation
+Sleep
+Sports
+--- 30
+
+[lure]
+Peace
+Soldiers
+Nature
+Music
+Doctors
+
+[gem]
+Second chances
+Indoor plumbing
+Hand-me-downs
+Peace and quiet
+The farmers

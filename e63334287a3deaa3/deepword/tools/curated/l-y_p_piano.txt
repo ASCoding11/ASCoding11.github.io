@@ -1,0 +1,40 @@
+list: y_p_piano
+# Name someone famous for playing the piano or keyboard
+
+[said]
+Ludwig van Beethoven
+Wolfgang Amadeus Mozart
+Elton John
+--- 3
+Billy Joel
+Alicia Keys
+Stevie Wonder
+Ray Charles
+Lady Gaga
+John Legend
+Frédéric Chopin
+--- 10
+Johann Sebastian Bach
+Lang Lang
+Liberace
+Duke Ellington
+Herbie Hancock
+Charlie Puth
+Jon Batiste
+Little Richard
+Sara Bareilles
+Regina Spektor
+Ludovico Einaudi
+Scott Joplin
+Franz Liszt
+Freddie Mercury
+Sergei Rachmaninoff
+Thelonious Monk
+
+[gem]
+Clara Schumann
+Glenn Gould
+Vince Guaraldi
+Fats Domino
+Yuja Wang
+Victor Borge

@@ -1,0 +1,47 @@
+list: y_sp_ath_nordic
+# Name an athlete from Norway, Sweden, Denmark, Finland or Iceland who is not a soccer player
+
+[said]
+Bjorn Borg
+Magnus Carlsen
+Armand Duplantis
+--- 3
+Hafþór Björnsson
+Jakob Ingebrigtsen
+Kimi Räikkönen
+Henrik Lundqvist
+Caroline Wozniacki
+Casper Ruud
+Lauri Markkanen
+--- 10
+Annika Sorenstam
+Viktor Hovland
+Johannes Høsflot Klæbo
+Karsten Warholm
+Holger Rune
+Jonas Vingegaard
+Kevin Magnussen
+Sarah Sjöström
+Mika Häkkinen
+Teemu Selanne
+Valtteri Bottas
+Aksel Lund Svindal
+Nicklas Lidstrom
+Peter Forsberg
+Stefan Edberg
+William Nylander
+Gabriel Landeskog
+Marit Bjørgen
+Ludvig Åberg
+Viktor Axelsen
+--- 30
+
+[gem]
+Paavo Nurmi
+Sonja Henie
+Grete Waitz
+Lasse Virén
+Katrín Davíðsdóttir
+Daniel Ståhl
+Ingemar Johansson
+Jan-Ove Waldner

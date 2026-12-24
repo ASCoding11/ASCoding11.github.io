@@ -1,0 +1,39 @@
+list: y_longlegs
+# Name a bird with long legs
+
+[said]
+Flamingo
+Ostrich
+Heron
+--- 3
+Crane
+Stork
+Emu
+Egret
+Ibis
+Spoonbill
+Cassowary
+--- 10
+Whooping crane
+Sandhill crane
+White stork
+Rhea
+Snowy egret
+Secretary bird
+Stilt
+Avocet
+Sandpiper
+Roadrunner
+Shoebill
+Crowned crane
+Curlew
+Marabou stork
+
+[gem]
+Red-legged seriema
+Jabiru
+Demoiselle crane
+Limpkin
+Black-winged stilt
+Kori bustard
+Hamerkop

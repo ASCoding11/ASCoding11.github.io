@@ -1,0 +1,43 @@
+list: y_c_talkanimal
+# Name a talking animal from a movie, show, book or game
+
+[said]
+Donkey
+Scooby-Doo
+Mickey Mouse
+--- 3
+Bugs Bunny
+Simba
+Nemo
+Dory
+Winnie the Pooh
+Puss in Boots
+Timon
+--- 10
+Pumbaa
+Paddington
+Judy Hopps
+Nick Wilde
+Bluey
+Sebastian
+Peppa Pig
+Donald Duck
+Daffy Duck
+Goofy
+Alex the Lion
+Marty the Zebra
+Po
+Dug
+Rocket Raccoon
+Aslan
+Mushu
+Cheshire Cat
+Sonic the Hedgehog
+
+[gem]
+Babe
+Mister Ed
+Zazu
+Sid the Sloth
+Rocky the Flying Squirrel
+Wilbur

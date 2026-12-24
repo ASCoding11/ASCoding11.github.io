@@ -258,6 +258,34 @@
     }
     return null;
   };
+  // How a spot stands to one event, in one place so the title, the line at the top and the compass can't disagree:
+  // 'in' it now; in its 'path' (it will get here: m metres off, or s seconds); 'high' above a flood; 'clear' of it though
+  // inside its circle; or '' outside it. (Flames NEAR metres off count as here.)
+  const NEAR = 9;
+  A.where = function (e, x, z, t) {
+    const inside = Math.hypot(x - e.x, z - e.z) < e.r;
+    if (e.kind === 'pack' || e.kind === 'drop') return { k: '' };
+    if (e.kind === 'herd') { const s = A.herdAt(e, x, z, t); return s != null ? { k: 'path', s } : { k: inside ? 'clear' : '' }; }
+    if (!inside) return { k: '' };
+    if (e.kind === 'fire') {
+      const m = (x - e.x) * e.ux + (z - e.z) * e.uz - frontAt(e, t);
+      return m < -BAND - 1 ? { k: 'clear' } : m > NEAR || t < e.ts ? { k: 'path', m } : { k: 'in' };
+    }
+    if (e.kind === 'flood' && W.h(x, z) > e.top + 0.5) return { k: 'high' };
+    return { k: 'in' };
+  };
+  // The way to walk from here toward a spot without going through something that is going on: a bearing (an atan2 angle),
+  // the straight one if that is clear for the next seventy metres, else the nearest to it that is, or null if none is.
+  A.wayRound = function (x, z, gx, gz, t) {
+    const a0 = Math.atan2(gx - x, gz - z), far = Math.min(70, Math.hypot(gx - x, gz - z));
+    for (let k = 0; k < 15; k++) {
+      const a = a0 + (k & 1 ? 1 : -1) * Math.ceil(k / 2) * 0.22;
+      let ok = true;
+      for (let d = 6; d <= far && ok; d += 6) { const e = A.unsafe(x + Math.sin(a) * d, z + Math.cos(a) * d, t, 2); if (e && e.kind !== 'drop') ok = false; }
+      if (ok) return a;
+    }
+    return null;
+  };
   // How hard it is raining at a spot, 0 to 1: under a stormfront's cloud, as it builds and passes (people out in it get
   // wet: rig.js)
   A.rainAt = function (x, z, t) {

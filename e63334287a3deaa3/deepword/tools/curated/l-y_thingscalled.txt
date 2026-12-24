@@ -1,0 +1,47 @@
+list: y_thingscalled
+# Name a thing that isn't an animal but is called after one (like a crane or a computer mouse)
+
+[said]
+Hot dog
+Computer mouse
+Crane
+--- 3
+Butterfly
+Crowbar
+Cattail
+Corn dog
+Bat
+Bear hug
+Dragonfruit
+--- 10
+Kiwi
+Monkey bars
+Goosebumps
+Catwalk
+Horseradish
+Cat's cradle
+Bull's-eye
+Pigtails
+Ponytail
+Horseshoe
+Horsepower
+Sawhorse
+Rocking horse
+Piggy bank
+Teddy bear
+Dog tag
+Zebra crossing
+Dandelion
+Chicken pox
+Turtleneck
+--- 30
+
+[gem]
+Dovetail
+Foxglove
+Tiger lily
+Pommel horse
+Bird of paradise
+Kangaroo court
+Bearskin
+Crow's nest

@@ -1,0 +1,8 @@
+prompt: 1768 | Name a word with a body part hiding inside it (ARM, LEG, EAR, EYE, LIP, HIP, CHIN or TOE), like tEARs
+
+[gem]
+chinchilla
+knitwear
+chintz
+hackneyed
+hearer

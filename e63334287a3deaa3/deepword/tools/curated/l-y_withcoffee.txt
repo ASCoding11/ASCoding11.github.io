@@ -1,0 +1,38 @@
+list: y_withcoffee
+# Name a food or drink that tastes like coffee or has coffee in it
+
+[said]
+tiramisu
+coffee ice cream
+frappuccino
+--- 3
+mocha
+latte
+espresso
+coffee cake
+iced coffee
+cappuccino
+mocha ice cream
+--- 10
+cold brew
+chocolate covered espresso beans
+caramel macchiato
+coffee candy
+americano
+coffee creamer
+affogato
+mocha cake
+coffee milkshake
+pumpkin spice latte
+coffee jelly
+coffee yogurt
+chocolate cake
+mocha frappe
+coffee boba
+cinnamon dolce latte
+
+[gem]
+opera cake
+kopiko
+red eye gravy
+yuenyeung

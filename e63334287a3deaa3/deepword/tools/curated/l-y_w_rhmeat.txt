@@ -1,0 +1,46 @@
+list: y_w_rhmeat
+# Name a word that rhymes with MEAT
+
+[said]
+Feet
+Eat
+Heat
+--- 3
+Seat
+Beat
+Sweet
+Street
+Treat
+Sheet
+Neat
+--- 10
+Cheat
+Tweet
+Wheat
+Meet
+Greet
+Trick or treat
+Complete
+Pete
+Defeat
+Repeat
+Fleet
+Concrete
+Delete
+Compete
+Bleat
+Pleat
+Parakeet
+Athlete
+Car seat
+Heartbeat
+--- 30
+
+[gem]
+Spreadsheet
+Discreet
+Bittersweet
+Obsolete
+Petite
+Mincemeat
+Sugar beet

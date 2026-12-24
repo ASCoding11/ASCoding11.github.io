@@ -1,0 +1,47 @@
+list: y_g_geoword
+# Name a word you'd learn in geography class (like equator or peninsula)
+
+[said]
+Continent
+Equator
+Latitude
+--- 3
+Longitude
+Country
+Mountain
+Peninsula
+Island
+River
+Ocean
+--- 10
+Compass
+Map
+Hemisphere
+Globe
+Climate
+Capital
+Prime Meridian
+Desert
+Valley
+Volcano
+Border
+Lake
+Isthmus
+Plateau
+Population
+Archipelago
+Delta
+State
+Legend
+Tectonic Plates
+--- 30
+
+[gem]
+Cartographer
+Topography
+Tropic of Cancer
+Biome
+Atlas
+Megalopolis
+Fjord
+International Date Line

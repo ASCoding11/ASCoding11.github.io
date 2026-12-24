@@ -1,0 +1,42 @@
+list: y_g_beach
+# Name a beach
+
+[said]
+Waikiki
+Miami Beach
+Venice Beach
+--- 3
+Myrtle Beach
+Malibu
+Zuma Beach
+Bondi
+Copacabana
+Huntington Beach
+Long Beach
+--- 10
+Virginia Beach
+Santa Monica Beach
+Daytona Beach
+Omaha Beach
+Newport Beach
+Laguna Beach
+Ipanema
+Coney Island
+Brighton Beach
+Cocoa Beach
+Clearwater Beach
+Pebble Beach
+Palm Beach
+Jones Beach
+Siesta Key
+Hermosa Beach
+Sunset Beach
+Whitehaven Beach
+
+[gem]
+Reynisfjara
+Pfeiffer Beach
+Maya Bay
+Bowling Ball Beach
+Navagio
+Chesil Beach

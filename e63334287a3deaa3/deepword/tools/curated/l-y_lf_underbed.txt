@@ -1,0 +1,51 @@
+list: y_lf_underbed
+# Name something you'd find under a bed
+
+[said]
+Shoes
+Dust
+Monster
+--- 3
+Toys
+Clothes
+Socks
+Boxes
+Spider
+Books
+Carpet
+--- 10
+Bugs
+Cat
+Storage bins
+Money
+Food
+Trash
+Slippers
+Blanket
+Stuffed animal
+Pillow
+Legos
+Pencil
+Phone
+Suitcase
+Ball
+Hair
+Cobwebs
+Candy
+Remote
+Presents
+--- 30
+
+[lure]
+Hair ties
+Plate
+Photo albums
+Laptop
+Wires
+
+[gem]
+Trundle bed
+Retainer
+Hockey stick
+Bed slats
+Secret diary

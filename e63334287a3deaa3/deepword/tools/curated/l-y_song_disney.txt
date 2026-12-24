@@ -1,0 +1,45 @@
+list: y_song_disney
+# Name a Disney song (from a movie or show)
+
+[said]
+Let It Go
+How Far I'll Go
+We Don't Talk About Bruno
+--- 3
+Hakuna Matata
+You've Got a Friend in Me
+Circle of Life
+Under the Sea
+Do You Want to Build a Snowman?
+Into the Unknown
+A Whole New World
+--- 10
+Part of Your World
+Be Our Guest
+You're Welcome
+I'll Make a Man Out of You
+Surface Pressure
+Remember Me
+Can You Feel the Love Tonight
+When You Wish Upon a Star
+For the First Time in Forever
+Beauty and the Beast
+Friend Like Me
+Bibbidi-Bobbidi-Boo
+I Just Can't Wait to Be King
+A Spoonful of Sugar
+Supercalifragilisticexpialidocious
+Reflection
+The Bare Necessities
+I See the Light
+Colors of the Wind
+Heigh-Ho
+--- 30
+
+[gem]
+Cruella de Vil
+Poor Unfortunate Souls
+Whistle While You Work
+Almost There
+Chim Chim Cher-ee
+Once Upon a Dream

@@ -1,0 +1,42 @@
+list: y_film_animal
+# Name a movie with an animal in its title
+
+[said]
+The Lion King
+Kung Fu Panda
+Sonic the Hedgehog
+--- 3
+How to Train Your Dragon
+Black Panther
+The Princess and the Frog
+Teenage Mutant Ninja Turtles
+Chicken Run
+Planet of the Apes
+A Bug's Life
+--- 10
+The Fox and the Hound
+Bee Movie
+Puss in Boots
+Hotel for Dogs
+Ant-Man
+The Cat in the Hat
+101 Dalmatians
+Shark Tale
+Peter Rabbit
+Dog Man
+Fantastic Mr. Fox
+Pete's Dragon
+Raya and the Last Dragon
+Beverly Hills Chihuahua
+To Kill a Mockingbird
+Chicken Little
+Spider-Man
+Penguins of Madagascar
+Snow Dogs
+
+[gem]
+Crouching Tiger, Hidden Dragon
+March of the Penguins
+The Secret Life of Bees
+A Dog's Purpose
+Dolphin Tale

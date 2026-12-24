@@ -1,0 +1,46 @@
+list: y_spicemixkind
+# Name a spice mix or seasoning you can buy in a jar
+
+[said]
+salt
+pepper
+garlic powder
+--- 3
+taco seasoning
+everything bagel seasoning
+onion powder
+paprika
+italian seasoning
+pumpkin spice
+ranch seasoning
+--- 10
+cajun
+chili powder
+lemon pepper
+oregano
+cinnamon
+old bay
+tajin
+garlic salt
+cayenne pepper
+basil
+parsley
+curry powder
+adobo
+lawry's
+red pepper flakes
+steak seasoning
+cumin
+cinnamon sugar
+tony chachere's
+bbq rub
+--- 30
+
+[gem]
+garam masala
+za'atar
+herbes de provence
+chinese five spice
+furikake
+ras el hanout
+berbere

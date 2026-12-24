@@ -57,7 +57,7 @@
   var who = null, shape, me, ghost, wears = null;
   try { who = localStorage.getItem('wetpaint:who'); } catch (e) {}
   if (!WP.CAST.some(function (c) { return c.id === who && c.role === 'visitor'; })) who = 'milo';
-  var RADIUS, HEAD, side = 'thief', as_ = null, WALK = WP.PACE, RUN = 3.3;      // walking, the player moves exactly like the crowd
+  var RADIUS, HEAD, side = 'thief', as_ = null, WALK = WP.PACE, RUN = 3.3, AFTER = 3.5;      // walking, the player moves exactly like the crowd
   var pos = { x: 22.5, z: 31.2 }, vel = { x: 0, z: 0 }, yaw = PI, moving = 0;
   var blobM = new T.MeshBasicMaterial({ transparent: true, depthWrite: false }), blob = new T.Mesh(new T.PlaneGeometry(1, 1), blobM);
   function become(as, look) {                         // look: an online thief is dressed as whichever visitor the round says
@@ -153,12 +153,15 @@
   }
   function shut(x, y, z) { for (var j = -1; j < 2; j++) for (var i = -1; i < 2; i++) if (solid(x + i * GAP, z + j * GAP)) return true; return y > world.ceiling(x, z) - 0.14 || y < 0.16; }       // nine points: a wall is one cell thick and four corners can straddle it
   function tall(x, y, z) { var g = 0.14, i, j; for (j = -1; j < 2; j++) for (i = -1; i < 2; i++) if (MAP.high[MAP.cj(z + j * g) * MAP.W + MAP.ci(x + i * g)] > y - 0.12) return true; return false; }
+  function lone() { return side === 'guard' && job && !job.net && job.state === 'on'; }
   function boom(dx, dy, dz) {
     var d, x, y, z, wallD = reach; for (d = 0; d <= reach + 1e-6; d += 0.06) { x = cam.x + dx * d; y = HEAD + dy * d; z = cam.z + dz * d; if (shut(x, y, z)) { wallD = Math.max(0, d - 0.06); break; } }
     for (d = wallD; d > 0.24 && tall(cam.x + dx * d, HEAD + dy * d, cam.z + dz * d); d -= 0.08);
-    return { wall: wallD, want: Math.max(0, d) };
+    // a guard on their own has to see who is there: the camera comes in front of a plant or a case that stands in between, unless that is right behind them
+    var w = Math.max(0, d), e; if (lone()) for (e = 1.1; e < w; e += 0.08) if (tall(cam.x + dx * e, HEAD + dy * e, cam.z + dz * e)) { w = e - 0.1; break; }
+    return { wall: wallD, want: w };
   }
-  var clear = WP.Figure.clear;                                        // what stands between the camera and the player is cut away round them (js/figure.js, clear)
+  var thin = 1, clear = WP.Figure.clear;                                        // what stands between the camera and the player is cut away round them (js/figure.js, clear)
   function aim(dt) {
     if (free) { world.lift(-1); clear.w = 0;                                       // tests and screenshots: from anywhere to anywhere, or straight down on a stretch of floor
       if (free.from) { camera.position.set(free.from[0], free.from[1], free.from[2]); tgt.set(free.to[0], free.to[1], free.to[2]); camera.lookAt(tgt); camera.updateMatrixWorld(); world.see(free.all ? null : camera, here); }
@@ -171,7 +174,8 @@
     // squeezed against a wall, it rises to look over the player's head instead of into their back
     var px = cam.x + dx * far, pz = cam.z + dz * far, squeeze = clamp((1.9 - far) / 1.4, 0, 1), up = Math.min(squeeze * 0.55, Math.max(0, world.ceiling(px, pz) - 0.16 - HEAD - dy * far));
     camera.position.set(px, HEAD + dy * far + up, pz); tgt.set(cam.x - dx * 2.2, HEAD - dy * 2.2 + up - squeeze * 0.85, cam.z - dz * 2.2); camera.lookAt(tgt); camera.updateMatrixWorld();
-    var a = clamp((far + up * 0.5 - 0.42) / 0.3, 0, 1); me.root.visible = a > 0.02; me.mesh.material.opacity = a; if (me.ink) me.ink.material.opacity = a; ghost.visible = a > 0.9;
+    var a = clamp((far + up * 0.5 - 0.42) / 0.3, 0, 1), through = lone() ? Math.min(job.hands ? 0.4 : 1, 0.4 + 0.6 * clamp((far - 1.1) / 0.5, 0, 1)) : 1; thin += (through - thin) * (dt === undefined ? 1 : 1 - Math.exp(-dt * 9)); a *= thin;       // and their own back and cap go see-through when they would hide somebody
+    me.root.visible = a > 0.02; me.mesh.material.opacity = a; if (me.ink) me.ink.material.opacity = a; ghost.visible = a > 0.9;
     world.lift(behind(px, camera.position.y, pz), dt); world.see(camera, here); clear.set(cam.x, MIDDLE, cam.z, 1); crowd.draw(dt || 0, camera, false, cam, dt === undefined);
   }
 
@@ -279,7 +283,7 @@
     });
   }
   function step(dt) {
-    var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), pose = job && job.pose, still = pose || (job && job.card) || mapOpen, m = still ? 0 : Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q, fast = job && job.net && side === 'guard' ? job.net.RUN : RUN;       // online, a guard is a little quicker than a thief who runs
+    var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), pose = job && job.pose, still = pose || (job && job.card) || mapOpen, m = still ? 0 : Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q, fast = job && side === 'guard' ? job.net ? job.net.RUN : AFTER : RUN;       // online, a guard is a little quicker than a thief who runs
     clock += dt; if (keys.ql || keys.qr) look((keys.qr ? 1 : 0) - (keys.ql ? 1 : 0), 0, 2.1 * dt);
     if (m > 0) { ix /= m; iz /= m; speed = keys.run ? fast : WALK; }
     else if (stick.on && !still) { m = Math.sqrt(stick.x * stick.x + stick.z * stick.z); if (m > 0.14) { ix = stick.x / m; iz = stick.z / m; speed = m > 0.86 ? fast : WALK * clamp(m / 0.7, 0.35, 1); } }
@@ -290,7 +294,9 @@
     moving += (went - moving) * (1 - Math.exp(-dt * 14));
     if (!hinted && moving > 0.6) { hinted = true; document.body.classList.add('moved'); }                 // the how-to line has done its job
     if (speed > 0) { var want = Math.atan2(ix, iz), dy = want - yaw; while (dy > PI) dy -= 2 * PI; while (dy < -PI) dy += 2 * PI; yaw += dy * (1 - Math.exp(-dt * 12)); }
-    if (speed > 0 && !held && eye.id === null && clock - lastLook > 0.9) { var off = wrap(yaw - aimYaw); if (Math.abs(off) < 2.3) aimYaw = wrap(aimYaw + off * (1 - Math.exp(-dt * 1.1))); if (clock - lastLook > 2.5) tilt += (0.17 - tilt) * (1 - Math.exp(-dt * 0.6)); }      // drift round behind them
+    // while the guard has somebody by the collar the view stays on the two of them
+    var grab = lone() && keys.act && job.hands, gy; if (grab) { gy = wrap(Math.atan2(grab.x - pos.x, grab.z - pos.z) - aimYaw); if (Math.abs(gy) > 0.5) aimYaw = wrap(aimYaw + (gy - (gy > 0 ? 0.5 : -0.5)) * (1 - Math.exp(-dt * 6))); }
+    if (speed > 0 && !held && !grab && eye.id === null && clock - lastLook > 0.9) { var off = wrap(yaw - aimYaw); if (Math.abs(off) < 2.3) aimYaw = wrap(aimYaw + off * (1 - Math.exp(-dt * 1.1))); if (clock - lastLook > 2.5) tilt += (0.17 - tilt) * (1 - Math.exp(-dt * 0.6)); }      // drift round behind them
     if (pose && pose.yaw !== null) yaw = wrap(yaw + wrap(pose.yaw - yaw) * (1 - Math.exp(-dt * 12)));
     if (pose && pose.anim === 'caught') { aimYaw = wrap(aimYaw + wrap(pose.yaw + (wrap(aimYaw - pose.yaw) > 0 ? 1.35 : -1.35) - aimYaw) * (1 - Math.exp(-dt * 4))); }        // round to the side, to see you both
     if (pose) { me.play(pose.anim, 0.2); me.rate = 1; }

@@ -1,0 +1,35 @@
+list: y_g_fort
+# Name a place with "Fort" in its name
+
+[said]
+Fort Worth
+Fort Lauderdale
+Fort Myers
+--- 3
+Fort Knox
+Fort Collins
+Fort Wayne
+Fort Bragg
+Fort Smith
+Fort Sumter
+Fort McHenry
+--- 10
+Fort Hood
+Fort Benning
+Fort Ticonderoga
+Fort Pierce
+Fort McMurray
+Fort Lee
+Fort Kent
+Fort Walton Beach
+Fort Mill
+Fort Dodge
+Fort Bend
+Fort Greene
+
+[gem]
+Fort Yukon
+Fort Lamy
+Fort William
+Fort Nelson
+Fort Jefferson

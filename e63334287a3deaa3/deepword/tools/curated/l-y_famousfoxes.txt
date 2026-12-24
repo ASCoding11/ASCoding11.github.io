@@ -1,0 +1,45 @@
+list: y_famousfoxes
+# Name a famous fox, wolf, raccoon or other wild woods animal, real or made up
+
+[said]
+Nick Wilde
+Fantastic Mr. Fox
+Swiper
+--- 3
+Big Bad Wolf
+Todd
+Tails
+Rocket Raccoon
+Bambi
+Balto
+Meeko
+--- 10
+Robin Hood
+Fox McCloud
+Wile E. Coyote
+Thumper
+Rigby
+Pepé Le Pew
+Flower
+Jacob
+Rudolph
+Sly Cooper
+White Fang
+Bullwinkle
+Akela
+Vulpix
+Kurama
+Maid Marian
+Moro
+Kung Fu Panda's Master Shifu
+Lucario
+
+[gem]
+Fenrir
+Reynard
+Rascal
+Foxy
+Ghost
+Nine-tailed fox
+Basil Brush
+Mr. Tod

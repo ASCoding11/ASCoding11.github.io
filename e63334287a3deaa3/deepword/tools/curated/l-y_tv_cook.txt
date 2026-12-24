@@ -1,0 +1,45 @@
+list: y_tv_cook
+# Name a cooking show or a TV cook
+
+[said]
+MasterChef
+Gordon Ramsay
+Chopped
+--- 3
+The Great British Bake Off
+Cake Boss
+Hell's Kitchen
+Diners, Drive-Ins and Dives
+Guy Fieri
+Cupcake Wars
+Iron Chef
+--- 10
+Kitchen Nightmares
+MasterChef Junior
+Rachael Ray
+Is It Cake?
+Top Chef
+Nailed It!
+Bobby Flay
+Kids Baking Championship
+Martha Stewart
+Beat Bobby Flay
+Buddy Valastro
+Cutthroat Kitchen
+Julia Child
+Jamie Oliver
+Guy's Grocery Games
+Alton Brown
+The Pioneer Woman
+Giada De Laurentiis
+Worst Cooks in America
+Good Eats
+--- 30
+
+[gem]
+The French Chef
+Yan Can Cook
+The Galloping Gourmet
+Chef's Table
+Ugly Delicious
+Ina Garten

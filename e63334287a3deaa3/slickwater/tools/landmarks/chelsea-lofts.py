@@ -5,6 +5,7 @@ RUN IT AGAIN WHENEVER THE TILES CHANGE, and after a landmark's cut takes one of 
 import json, re, sys, os, collections, hashlib, subprocess, numpy as np, shapely, shapely.geometry as sg
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..', 'city')]; from tile import bld; from common import polys
 G0 = os.path.join(H, '..', '..'); OUT = os.path.join(G0, 'js', 'city', 'landmarks', 'chelsealofts.js'); NOT = re.compile('Dwelling|Row House|Garage|Parking|Vacant|Taxpayer|Stable|Residence|Museum|Church|Dock|Addition|Hotel and')
+if len(sys.argv) < 2: sys.exit(__doc__)   # (without the data it would empty the table)
 D = [x for p in sys.argv[1:] for x in json.load(open(p)) if not NOT.search(x['build_type'])]
 R = json.load(open(os.path.join(G0, 'assets', 'city', 'roads.json'))); N = np.array(R['N']).reshape(-1, 4) / 10; L = []
 for q in R['E']:
@@ -18,6 +19,9 @@ def street(m, n, near=3):   # near: what stands closer than this is a step or a 
         p = sg.Point(m + n * d)
         if near <= d < 15 and any(U[i].contains(p) for i in T.query(p)): return False
         if any(L[i].distance(p) < 2.2 for i in RT.query(p.buffer(2.2))): return True
+from chelsea_body import tidy, front as front_, steps as steps_   # noqa: the measured body
+front = lambda i: front_(B[i], U[i], street)
+steps = lambda i, h, body: steps_(B[i], h, body)
 own = set()
 for x, z in json.loads(subprocess.check_output(['node', os.path.join(H, 'chelsea-cuts.js')])) + [o[1:3] for o in json.load(open(os.path.join(H, 'chelsea-others.json')))]:   # and what other parts made by hand (tests/chelsea-doubles.js)
     c = [i for i in T.query(sg.Point(x, z)) if U[i].buffer(.1).contains(sg.Point(x, z))]
@@ -31,28 +35,24 @@ for x in sorted(D, key=lambda x: (x.get('ours', 0), -shapely.union_all(geo(x)).a
     if c[0] < .6 * g.area: why['not found'] += 1; continue
     if i in own or i in seen: why['taken'] += 1; continue
     if not .6 < g.area / U[i].area < 1.6: why['several in one'] += 1; continue
-    P = np.array(sg.polygon.orient(big(U[i]).simplify(.5), 1).exterior.coords)[:-1]; h = float(B[i][6][0]); low = min((float(y) for y, p in B[i][4] if len(p) > 2 and sg.Polygon(p).area > .25 * U[i].area), default=h); h = low if low > 14 else h
+    h, body = front(i); P = np.array(sg.polygon.orient(body, 1).exterior.coords)[:-1]
     if x['des_addres'].startswith('507-509 West 25'): h = 7.3   # (stands under the High Line: the City measured the walkway above it)
     if h < (3.4 if x.get('ours') else 12) or len(P) > (48 if x.get('ours') else 30): print('shape:', x['des_addres'][:50], h, len(P)); why['height or shape'] += 1; continue
     F = []
     for j in range(len(P)):
         a, b = P[j], P[(j + 1) % len(P)]; l = float(np.hypot(*(b - a)))
         if l > 4.5 and street((a + b) / 2, np.array([(b - a)[1], -(b - a)[0]]) / l): F.append(j)
-    if not F and x.get('ours'): F = [j for j in range(len(P)) for a, b in [(P[j], P[(j + 1) % len(P)])] for l in [float(np.hypot(*(b - a)))] if l > 4.5 and street((a + b) / 2, np.array([(b - a)[1], -(b - a)[0]]) / l, 7)]
+    if not F: F = [j for j in range(len(P)) for a, b in [(P[j], P[(j + 1) % len(P)])] for l in [float(np.hypot(*(b - a)))] if l > 4.5 and street((a + b) / 2, np.array([(b - a)[1], -(b - a)[0]]) / l, 7)]
     if not F: print('no front:', x['des_addres'][:50]); why['no front'] += 1; continue
     seen.add(i); addr = re.sub(r'\s*\(.*', '', x['des_addres']); q = hsh(addr); st = x['style_prim']; m = x['mat_prim'] + ' ' + x['mat_sec']; y = int(re.search(r'1[789]\d\d|20\d\d', x['date_combo'] + ' 1905').group(0))
     k = 'iron' if 'Cast Iron' in x['mat_prim'] or 'Commercial Palace' in st else 'gothic' if re.search('Goth|Mediev|Deco|Modern', st) else 'plain' if re.search('Industr|20th|None|Not|apply', st) else 'round' if re.search('Roman|Round|neo-Grec|Arcade|19th|Queen', st) else 'beaux'
     c = 'marble' if re.search('Marble|White', m) else 'lime' if re.search('Limestone|Granite', x['mat_prim']) else 'terra' if 'Terra' in x['mat_prim'] else 'buff' if re.search('Buff|Tan|Roman|Beige', m) else 'brown' if 'Brownstone' in x['mat_prim'] else 'grey' if 'Concrete' in m else 'red' if 'Red' in m else ['red', 'buff', 'deep', 'lime', 'buff', 'red', 'tan'][q % 7] if 'Brick' in m else ['lime', 'buff', 'terra', 'lime', 'tan', 'grey'][q % 6]
-    lv = collections.defaultdict(list)
-    for yy, p in B[i][4]:
-        if len(p) > 2 and yy > h + 1.8 and sg.Polygon(p).area > 14: lv[round(float(yy))].append(sg.Polygon(p).buffer(.06))
-    up = sorted(((round(float(big(shapely.union_all(v)).area)), y0, big(shapely.union_all(v)).simplify(.4)) for y0, v in lv.items()), key=lambda t: -t[0])[:3]
-    up = [[y0, [round(float(v), 1) for p in list(sg.polygon.orient(g0, 1).exterior.coords)[:-1] for v in p]] for ar, y0, g0 in up if len(g0.exterior.coords) < 20]
+    up = steps(i, h, body)
     n = max(3, round((h - 1.6) / (4.2 if y < 1900 else 3.95))) if h >= 12 else 1 if h < 6.6 else 2 if h < 9.6 else 3
     out.append(dict(c=(float(P[:, 0].mean()), float(P[:, 1].mean())), k=(int(B[i][7][0]), int(B[i][7][1])), r=[re.sub(' Street', '', addr)[:40], round(float(B[i][1][0]), 1), round(float(B[i][1][1]), 1), [round(float(v), 1) for p in P for v in p], round(h, 1), c, k, n, F, up] + ([1] if x.get('market') else [])))
 G = collections.defaultdict(list)
 for o in out: G[(o['k'], int(o['c'][0] // 64), int(o['c'][1] // 64))].append(o)
 Q = [g[i:i + 4] for g in G.values() for i in range(0, len(g), 4)]
 with open(OUT, 'w') as f:
-    f.write("/* Made by tools/landmarks/chelsea-lofts.py from the landmark commission's open data and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, wall, kind of front, storeys, sides on a street, what stands higher: [height, outline], 1 for the meatpackers' iron awning]\n  RP.Villages.CHLOFTS = [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ];\n})();\n')
+    f.write("/* Made by tools/landmarks/chelsea-lofts.py from the landmark commission's open data and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, wall, kind of front, storeys, sides on a street, what stands higher or lower behind: [height, outline, from what height up], 1 for the meatpackers' iron awning]\n  RP.Villages.CHLOFTS = [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ];\n})();\n')
 print(len(D), 'in the data,', len(out), 'built in', len(Q), 'groups;', os.path.getsize(OUT), 'bytes; left out:', dict(why)); print(collections.Counter(o['r'][6] for o in out), collections.Counter(o['r'][5] for o in out))

@@ -1,0 +1,47 @@
+list: y_g_million
+# Name a city with more than a million people
+
+[said]
+New York City
+Los Angeles
+Tokyo
+--- 3
+London
+Chicago
+Paris
+Mexico City
+Beijing
+Houston
+Shanghai
+--- 10
+Mumbai
+Moscow
+Phoenix
+Philadelphia
+Delhi
+Hong Kong
+Dallas
+Toronto
+Berlin
+Madrid
+Rome
+San Diego
+San Antonio
+Seoul
+Cairo
+Sydney
+Istanbul
+Dubai
+Barcelona
+Rio de Janeiro
+--- 30
+
+[gem]
+Surabaya
+Chongqing
+Kinshasa
+Luanda
+Belo Horizonte
+Chittagong
+Omsk
+Antananarivo

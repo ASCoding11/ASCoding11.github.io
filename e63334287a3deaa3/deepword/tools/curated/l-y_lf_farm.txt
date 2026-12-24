@@ -1,0 +1,53 @@
+list: y_lf_farm
+# Name something you'd see on a farm
+
+[said]
+Cow
+Pig
+Chickens
+--- 3
+Horse
+Tractor
+Barn
+Sheep
+Hay
+Goat
+Ducks
+--- 10
+Farmer
+Corn
+Rooster
+Dog
+Eggs
+Crops
+Fence
+Scarecrow
+Cat
+Grass
+Turkey
+Mud
+Vegetables
+Milk
+Wheat
+Stable
+Field
+Donkey
+Silo
+Chicken coop
+--- 30
+
+[lure]
+Pitchfork
+Windmill
+Pumpkins
+Mice
+Manure
+
+[gem]
+Scythe
+Combine harvester
+Weather vane
+Hayloft
+Milking stool
+Trough
+Llama

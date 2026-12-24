@@ -1,0 +1,41 @@
+list: y_n_threenames
+# Name a famous person who is known by three names (like Martin Luther King)
+
+[said]
+Martin Luther King Jr.
+Neil Patrick Harris
+Sarah Jessica Parker
+--- 3
+Edgar Allan Poe
+Jamie Lee Curtis
+John Quincy Adams
+Louisa May Alcott
+Laura Ingalls Wilder
+George Washington Carver
+Millie Bobby Brown
+--- 10
+Tommy Lee Jones
+James Earl Jones
+Billy Ray Cyrus
+Harriet Beecher Stowe
+Franklin Delano Roosevelt
+Mary Tyler Moore
+Philip Seymour Hoffman
+Hans Christian Andersen
+Robert Louis Stevenson
+Frank Lloyd Wright
+Francis Scott Key
+Wolfgang Amadeus Mozart
+Ludwig van Beethoven
+Johann Sebastian Bach
+Jennifer Love Hewitt
+Helena Bonham Carter
+Billie Joe Armstrong
+Ralph Waldo Emerson
+
+[gem]
+Pyotr Ilyich Tchaikovsky
+Henry David Thoreau
+Alexander Graham Bell
+Zora Neale Hurston
+Haley Joel Osment

@@ -27,6 +27,16 @@
   if (w && OLD[w]) w = OLD[w];
   // Motion Lab, the owners' animation playground, has no card for the home page to open, so it goes straight there, settings and all.
   if (w === 'motion-lab') { document.documentElement.style.visibility = 'hidden'; location.replace('/e63334287a3deaa3/motion-lab/' + location.search + location.hash); return; }
+  // The places to walk around in 3D (explore/) answer to their own names too.
+  var PLACES = ['princeton', 'chicago', 'national-mall', 'statue-of-liberty', 'eiffel-tower', 'giza', 'taj-mahal', 'colosseum'];
+  if (w === 'uchicago') w = 'chicago';
+  if (w === 'mall' || w === 'washington') w = 'national-mall';
+  if (w === 'liberty' || w === 'liberty-island') w = 'statue-of-liberty';
+  if (w === 'eiffel' || w === 'paris') w = 'eiffel-tower';
+  if (w === 'pyramids' || w === 'pyramid' || w === 'sphinx' || w === 'egypt') w = 'giza';
+  if (w === 'taj' || w === 'tajmahal' || w === 'agra' || w === 'india') w = 'taj-mahal';
+  if (w === 'colosseo' || w === 'coliseum' || w === 'rome' || w === 'roma' || w === 'italy') w = 'colosseum';
+  if (w && PLACES.indexOf(w) >= 0) { document.documentElement.style.visibility = 'hidden'; location.replace('/explore/' + w + '/' + location.search); return; }
   if (w && GO.indexOf(w) >= 0) {
     document.documentElement.style.visibility = 'hidden';
     location.replace('/' + (/^#[a-z0-9-]{1,20}$/.test(location.hash) ? location.hash : '#play=' + w));

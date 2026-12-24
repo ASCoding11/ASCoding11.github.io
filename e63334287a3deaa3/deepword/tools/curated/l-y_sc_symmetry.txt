@@ -1,0 +1,47 @@
+list: y_sc_symmetry
+# Name something that has symmetry: two halves that match
+
+[said]
+butterfly
+circle
+square
+--- 3
+heart
+face
+snowflake
+rectangle
+triangle
+star
+people
+--- 10
+leaf
+flower
+letter A
+mirror
+ladybug
+oval
+hexagon
+bird
+ball
+Taj Mahal
+eyes
+starfish
+bridge
+airplane
+glasses
+pizza
+cube
+Eiffel Tower
+letter O
+pants
+--- 30
+
+[gem]
+spider web
+White House
+sand dollar
+honeycomb
+kaleidoscope
+Rorschach inkblot
+hourglass
+letter H

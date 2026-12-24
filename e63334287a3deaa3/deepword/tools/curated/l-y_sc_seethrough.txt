@@ -1,0 +1,42 @@
+list: y_sc_seethrough
+# Name something you can see through
+
+[said]
+window
+glass
+water
+--- 3
+plastic wrap
+plastic bag
+bottle
+ice
+tape
+air
+windshield
+--- 10
+fish tank
+door
+goggles
+magnifying glass
+bubble
+jar
+phone case
+contact lens
+vase
+ghost
+telescope
+lens
+light bulb
+jellyfish
+shower door
+diamond
+
+[gem]
+glass frog
+raindrop
+cellophane
+glasswing butterfly
+quartz
+X-ray
+glass-bottom boat
+prism

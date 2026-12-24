@@ -1,0 +1,37 @@
+list: y_hoppersdragons
+# Name an insect with long wings or legs: a dragonfly, grasshopper, cricket or mantis
+
+[said]
+Grasshopper
+Cricket
+Dragonfly
+--- 3
+Praying mantis
+Locust
+Katydid
+Damselfly
+Stick bug
+House cricket
+Field cricket
+--- 10
+Cave cricket
+Mole cricket
+Tree cricket
+Orchid mantis
+Leaf insect
+Jiminy Cricket
+Green darner
+Bush cricket
+Desert locust
+Mormon cricket
+Blue dasher
+Jerusalem cricket
+
+[gem]
+Weta
+Emperor dragonfly
+Eastern lubber grasshopper
+Dead leaf mantis
+Snowy tree cricket
+Ghost mantis
+Giant weta

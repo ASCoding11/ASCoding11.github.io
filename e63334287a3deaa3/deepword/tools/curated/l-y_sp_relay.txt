@@ -1,0 +1,47 @@
+list: y_sp_relay
+# Name an activity you might do at a school field day or in a relay race
+
+[said]
+sack race
+three-legged race
+tug of war
+--- 3
+egg and spoon race
+relay race
+water balloon toss
+obstacle course
+hula hoop
+wheelbarrow race
+sprint
+--- 10
+long jump
+kickball
+dodgeball
+sponge race
+soccer
+jump rope
+capture the flag
+parachute
+frisbee toss
+bean bag toss
+softball throw
+limbo
+musical chairs
+basketball shooting
+face painting
+bounce house
+scooter race
+tag
+crab walk race
+high jump
+--- 30
+
+[gem]
+shoe kick
+dizzy bat race
+over-under relay
+dress-up relay
+pie eating contest
+leapfrog race
+cotton ball race
+teacher dunk tank

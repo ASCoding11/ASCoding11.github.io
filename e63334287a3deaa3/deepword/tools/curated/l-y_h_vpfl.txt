@@ -1,0 +1,42 @@
+list: y_h_vpfl
+# Name a First Lady or a vice president of the United States
+
+[said]
+Michelle Obama
+Kamala Harris
+JD Vance
+--- 3
+Mike Pence
+Melania Trump
+Jill Biden
+Hillary Clinton
+Joe Biden
+Eleanor Roosevelt
+Martha Washington
+--- 10
+John Adams
+Abigail Adams
+Jacqueline Kennedy Onassis
+Al Gore
+Mary Todd Lincoln
+Aaron Burr
+Thomas Jefferson
+Dolley Madison
+Nancy Reagan
+Laura Bush
+Barbara Bush
+Lyndon B. Johnson
+Theodore Roosevelt
+Richard Nixon
+George H. W. Bush
+Harry S. Truman
+Betty Ford
+Rosalynn Carter
+Gerald Ford
+
+[gem]
+Hannibal Hamlin
+Lady Bird Johnson
+Elbridge Gerry
+Edith Wilson
+Dan Quayle

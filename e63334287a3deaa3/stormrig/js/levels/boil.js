@@ -1,0 +1,169 @@
+/*
+ * Chapter 2, Boiling Point: the Kettle. Out through the gate, free the others, through the iron door, hold the lift, the Hermit, the
+ * sea, and up the shaft on one boiler of steam. The same mine as chapter 1 (levels/mine.js has what the two share).
+ *
+ *   save points: 1 the haulage way · 2 the cells are open · 3 the iron door · 4 the great stope · 5 the Hermit · 6 the sea is in
+ *   · 7 the top of the shaft (levels/crown.js)
+ */
+(function () {
+  'use strict';
+  var T = THREE, M = SR.M, G = SR.G, W = SR.W, F = SR.FX, C = SR.Combat, Cam = SR.Cam, V3 = T.Vector3, Lv = SR.Levels, X = Lv.tools, HPI = Math.PI / 2;
+  var say = function (id, o) { return SR.say(id, o); }, snd = function (n, o) { if (SR.Audio) SR.Audio.play(n, o); }, at = function (n, p, o) { if (SR.Audio) SR.Audio.at(n, p, o); }, vec = function (x, y, z) { return new V3(x, y, z); }, tween = X.tween, shot = X.shot, drift = X.drift, spot = X.spot, scene = Lv.scene, R1 = Lv._R1;
+  var P0 = new V3(), P1 = new V3(), P2 = new V3();
+  function away(m) { if (m && !m.gone) { m.dispose(); m.gone = true; } }
+
+  Lv[2] = function () {
+    if (SR.Menu.cp >= 7) return Lv._crown();
+    var P, h = null, kos = 0, men = [], den, jago, tam, mor, riders = [], cage = null, bottles = [], sea = null, shaft = null, lampK = .28, L = Lv._mine({ begin: begin, step: step, draw: draw, end: end, level: { people: ['hand', 'lampman', 'stoker', 'foreman', 'morwenna', 'denzil', 'jago', 'tamsin'], rigs: ['kettle', 'props', 'hermit'] } });
+
+    // ---------------------------------------------------------------- things that break
+    // a moving part comes loose: from here on it turns about its middle, and it is not good to be in front of it
+    function fly(name, v, o) {
+      var g = L.dyn[name], b, c = new T.Group(); g.updateWorldMatrix(true, true); b = new T.Box3().setFromObject(g); b.getCenter(c.position); SR.R.scene.add(c); c.updateMatrixWorld(true); c.attach(g); g.traverse(function (m) { if (m.isMesh) m.matrixAutoUpdate = true; }); var hit = [];
+      return SR.Foes.toss(c, v, 90, Object.assign({ r: .16, ws: 3, land: function (d, k) { at('clank', c.position, { rate: .5, vol: Math.min(1, k * .1) }); Cam.quake(c.position, 3); F.puff(c.position.x, c.position.y, c.position.z, 8, { s0: .5, s1: 2.6, speed: 4 }); }, each: function (d) { if (d.v.lengthSq() < 30) return; G.foes.forEach(function (f) { if (!f.alive || hit.indexOf(f) >= 0 || f.kind === 'hermit' || f.c.distanceTo(c.position) > 2) return; hit.push(f); C.hit(f, 90, { kind: 'debris', from: c.position.clone(), dir: P0.copy(d.v).normalize().clone(), at: f.c.clone(), force: 14 }); }); } }, o));
+    }
+    // something in the way that takes some hitting. need: how much of it; a charge counts for more
+    function sturdy(box, need, o) {
+      var got = 0, last = -9, h2 = { done: false }; box.smash = function (who, kind, p) {
+        if (box.off || G.time - last < .3) return; last = G.time; var k = (o.k && o.k[kind] != null) ? o.k[kind] : { ram: 1, charge: 2, slam: .7, boil: .5 }[kind] || .5; if (!k) { if (o.no) o.no(kind, p); return; } got += k; P0.set(Math.sin(P.yaw), 0, Math.cos(P.yaw)); F.sparks(p.x, p.y, p.z, -P0.x, .4, -P0.z, 26, { speed: 11 }); F.puff(box.x, box.y1 - .1, box.z, 8, { s0: .3, s1: 1.8, speed: 2, area: 1.4, col: [.42, .39, .35] }); Cam.shake(.35);
+        if (got < need) { at('doorDent', p); if (o.dent) o.dent(got / need, P0.clone(), kind); return; } box.off = true; h2.done = true; at('doorBurst', p); SR.hitstop(.13); SR.slow(.3, .55); Cam.shake(.7); Cam.punch(7); F.ring(p.x, p.y, p.z, .4, 4.5, .3, [2.2, 1.7, 1.1], { n: P0, a: .7 }); F.puff(p.x, p.y, p.z, 20, { s0: .6, s1: 3.2, speed: 6, area: 1, col: [.42, .39, .35] }); F.chips(p.x, p.y, p.z, P0.x, .4, P0.z, 24, [.2, .19, .17], { speed: 10 }); o.go(P0.clone(), kind);
+      }; return h2;
+    }
+    function shudder(g, k) { var t0 = g.userData.y0 == null ? (g.userData.y0 = g.rotation.y) : g.userData.y0; tween(.4, function (u) { g.rotation.x = Math.sin(u * 26) * .03 * k * (1 - u); g.rotation.y = t0 + Math.sin(u * 31) * .02 * k * (1 - u); }); }
+    // a bottle of gas somebody left lying about. Anything at all sets it off
+    var bg = null; function bottle(x, z) {
+      var src = L.dyn.bottleA; if (!src) return; var o = src.children[0], m = new T.Mesh(o.geometry, o.material), p = vec(x, W.ground(x, z, 9, 0).y, z), g = new T.Group(); m.scale.copy(o.scale); m.position.copy(o.position); g.add(m); g.position.copy(p); g.rotation.y = Math.random() * 6; SR.R.scene.add(g); var b = { p: p, g: g, fuse: 0, lit: false, gone: false, box: W.addBox({ x: x, z: z, y0: p.y, y1: p.y + 1.4, hx: .16, hz: .16, mat: 'metal', see: true }) }; bottles.push(b);
+      function light() { if (b.lit) return; b.lit = true; b.box.nocol = true; b.fuse = .55; at('vent', p); } b.box.hit = function (d, kind) { if (kind !== 'spit') light(); }; b.box.smash = function () { light(); }; b.light = light; return b;
+    }
+    function stepBottles(dt) {
+      for (var i = bottles.length - 1; i >= 0; i--) { var b = bottles[i]; if (!b.lit) continue; b.fuse -= dt; P0.copy(b.p).setY(b.p.y + 1.36); F.steam(P0.x, P0.y, P0.z, P1.set(M.rnd(-1, 1), 7, M.rnd(-1, 1)), .5, 1); F.glow(P0.x, P0.y, P0.z, .5, [5, 2.4, .7], .05); b.g.rotation.z = Math.sin(b.fuse * 60) * .05; if (b.fuse > 0) continue;
+        bottles.splice(i, 1); b.box.off = true; b.g.removeFromParent(); P0.copy(b.p).setY(b.p.y + .8); F.boom(P0, 5); F.light(P0, 60, .35, [1, .6, .3], 34); at('boom', P0); Cam.quake(P0, 8); C.blast(P0, 5.2, 95, { kind: 'blast', force: 16 }); if (P.cpos.distanceTo(P0) < 3) P.hurt(14, { kind: 'blast', from: P0.clone(), dir: P1.subVectors(P.cpos, P0).normalize().clone(), at: P.cpos.clone(), force: 5 }); bottles.forEach(function (q) { if (q.p.distanceTo(b.p) < 5) SR.after(.18, q.light); }); }
+    }
+
+    // ---------------------------------------------------------------- who is about
+    function man(kind, x, z, o) { var m = SR.Foes.man(kind, x, null, z, Object.assign({ yaw: Math.atan2(P.pos.x - x, P.pos.z - z), lampLen: 10 }, o)); men.push(m); return m; }
+    function squad(l) { var s = { all: l.map(function (e) { return man(e[0], e[1], e[2], e[3]); }) }; s.left = function () { var n = 0; s.all.forEach(function (m) { if (m.alive) n++; }); return n; }; s.to = function (n) { return function () { return s.left() <= n; }; }; return s; }
+    function sp(n) { var s = L.spots['sp' + n]; return [s[0] + M.rnd(-1, 1), s[2] + M.rnd(-1, 1)]; }
+    function wave(l) { return squad(l.map(function (e) { var q = sp(e[1]); return [e[0], q[0], q[1], e[2]]; })); }
+    function near(x, z, r) { return function () { return Math.hypot(P.pos.x - x, P.pos.z - z) < r; }; }
+    function goal(t, p, o) { SR.Hud.goal(t); if (p) SR.Hud.mark('goal', p, o); else SR.Hud.unmark('goal'); }
+    // the three from the cells keep up, a little way behind, and stop when it stops
+    function follow(m, i) { m.idle = null; m.script = function (q, dt) { var d = q.pos.distanceTo(P.pos); q.ft = (q.ft || 0) - dt; if (d > 5.5 + i * 1.3 && q.ft <= 0) { q.ft = .7; q.go(P.pos.x, P.pos.z, d > 12 ? 4.4 : 3.2, 4.2 + i * 1.3); } if (d < 4 + i) q.stop(); if (!q.path) q.turnTo(P.pos.x, P.pos.z); return true; }; }
+    function crew(where) { den = SR.Foes.friend('denzil', where[0][0], null, where[0][1], { yaw: where[0][2], say: 'den' }); jago = SR.Foes.friend('jago', where[1][0], null, where[1][1], { yaw: where[1][2], say: 'jago' }); tam = SR.Foes.friend('tamsin', where[2][0], null, where[2][1], { yaw: where[2][2], say: 'tam' }); return [den, jago, tam]; }
+    function lamps(k, sec) { var a = lampK; lampK = k; if (sec) tween(sec, function (u) { R1(M.lerp(a, k, u) * (u < 1 && Math.random() < .12 ? .6 : 1)); }); else R1(k); }
+
+    function begin() {
+      P = G.player = SR.Kettle({}); var cp = L.opts.cp || 0, S = [[-7.4, 3.0, HPI], [3.4, 2, HPI], [26.4, -22.4, HPI], [10, 27, 0], [10, 40.6, 0], [10, 46, 0], [8, 50, 0]][cp] || [-7.4, 3, HPI]; P.place(S[0], null, S[1], S[2]); Cam.snap(S[2], -.06); P.actor.root.visible = true; P.steam = .7; P.can.charge = cp > 0; P.can.rivet = P.can.hook = cp > 1; P.can.boil = cp > 2; W.buildCover();
+      var sl = new T.SpotLight(SR.col(0xffdfb4), 0, 30, .46, .85, .62); L.root.add(sl); L.root.add(sl.target); L.sl = sl; if (!SR.R.q.small) P.lamp = F.spot = sl;
+      L.on('playerDown', function () { SR.Menu.fail('The Kettle has gone cold', 2.4); }); L.on('ko', function (m) { if (m.D) kos++; }); L.dyn.boards.visible = L.dyn.boardsN.visible = L.dyn.boardsE.visible = true; ['plateA', 'winchA', 'helmetA'].forEach(function (n) { L.dyn[n].visible = false; });
+      if (cp >= 1) gone('gate', 'gate'); if (cp >= 2) gone('cell', 'cell'); if (cp >= 4) gone('irondoor', 'iron'); [[11.7, 13.2], [8.4, -9.5], [11.8, -16.8], [18.2, -23.8], [8.5, 24], [11.6, 29.6], [2.2, 52.6], [18.8, 55.2], [-2.6, 60.2], [22.6, 59.4], [5.6, 71.6], [16.4, 69.2]].forEach(function (b) { bottle(b[0], b[1]); }); L.dyn.bottleA.visible = false;
+      if (SR.Audio) { SR.Audio.through('mor', cp >= 4 ? 'room' : 'pipe'); } SR.run(story(cp), 'story');
+      var sh = L.spots.shaftTop; L.day = F.cone({ pos: vec(sh[0], 46, sh[2]), dir: vec(0, -1, 0), len: 50, spread: .046, col: [.5, .72, 1], k: .10 });
+    }
+    function gone(d, s) { L.dyn[d].visible = false; L.solid[s].off = true; }
+
+    // ================================================================ the chapter
+    function story(cp) { return function* () {
+      SR.Hud.show(true); if (SR.Audio) SR.Audio.music('kettle', 2); lamps(cp < 1 ? .5 : .8);
+      if (cp < 1) yield* wakes(); if (cp < 2) yield* haulage(cp); if (cp < 3) yield* cells(cp); if (cp < 4) yield* iron(cp); if (cp < 5) yield* lift(); if (cp < 6) yield* hermit(); yield* up();
+    }; }
+
+    // ---- "There's something here."
+    function* wakes() {
+      var s = P.suit, a, b, c, d, fl = { k: 0 }; P.noLamp = true; P.pose = 'stand'; P.steam = .1; lamps(.10); L.solid.gate.off = false;
+      a = man('lampman', .1, 1.1, { hush: true, yaw: -HPI, lampLen: 8 }); b = man('hand', -1.2, 3.9, { hush: true, yaw: -HPI }); c = man('hand', -.4, 5.4, { hush: true, yaw: -HPI - .3 }); d = man('lampman', -.2, 2.9, { hush: true, yaw: -HPI, lampLen: 8 }); var four = [a, b, c, d];
+      SR.fade(1, .01); yield* scene(function* () {
+        SR.Hud.card('Chapter 2', 'Boiling Point', 4); yield .6; SR.fade(0, 1.6); drift(vec(1.35, 1.95, 3.5), vec(.75, 1.8, 3.3), vec(-7, 1.3, 2.7), vec(-7, 1.4, 2.8), 6, 44); a.go(-2.3, 1.5, 1.0, .2); d.go(-2.6, 3.1, 1.0, .2); yield .9; b.go(-3.2, 4.4, 1.0, .2); yield say('c2_01'); yield .4; shot(vec(-5.5, 1.62, .9), vec(-7.45, 1.56, 3.0), 36); yield .7; yield say('c2_02');
+        // fire, needle, lamp
+        shot(vec(-6.05, 1.18, 3.55), vec(-7.3, 1.28, 2.95), 32); s.want.door = .8; at('forge', P.cpos); tween(1.1, function (k) { P.steam = .1 + .75 * k; fl.k = k; }); yield 1.0; shot(vec(-5.5, 1.75, 2.1), vec(-7.3, 1.86, 3.0), 30); yield .35; P.noLamp = false; snd('lampOn'); snd('whistle', { rate: 1.05 }); Cam.shake(.3); F.glow(P.cpos.x + .4, P.cpos.y + .8, P.cpos.z, 1.6, [6, 4, 2], .2); yield .9;
+        four.forEach(function (m) { m.a.flinch(1, 0, .6); m.go(m.pos.x + 1.6, m.pos.z, 2.4, .2); }); shot(vec(-1.4, .55, 4.6), vec(-7.0, 1.5, 2.9), 46); P.pose = null; P.auto = { x: 0, y: 0, to: vec(-5.2, 0, 2.9) }; yield 1.15; P.auto = null; yield say('c2_03'); lamps(.5, .8);
+      }); fl.k = 1; P.auto = null; P.pose = null; P.noLamp = false; P.steam = Math.max(P.steam, .8); s.want.door = 0; SR.fade(0, .3); P.place(P.pos.x, null, P.pos.z, HPI); Cam.snap(HPI, -.06); four.forEach(function (m) { m.o.hush = false; m.armed = 1; m.wait = M.rnd(.2, 1); }); lampK = .5; R1(.5);
+      goal('Out of the way'); SR.Hud.tip('{fire} is the ram. Three in a row, and the third one throws them', 9); var n0 = kos; yield function () { return kos > n0; }; SR.Hud.tip('{melee} puts both fists on the floor', 6); yield function () { return four.every(function (m) { return !m.alive; }); };
+      if (SR.Audio) SR.Audio.through('mor', 'pipe'); say('c2_04'); say('c2_05'); yield .6; man('hand', 5.0, 1.2, { hush: true, yaw: -HPI }); man('hand', 5.6, 2.8, { hush: true, yaw: -HPI });
+      var g = L.dyn.gate, q = sturdy(L.solid.gate, 2, { dent: function (k) { shudder(g, 1.6); g.position.x = 1.75 + .16 * k; g.rotation.z = -.05 * k; }, go: function (d) { fly('gate', P1.copy(d).multiplyScalar(17).setY(4.5), { ws: 2.6 }); men.forEach(function (m) { m.o.hush = false; }); } });
+      goal('Go through the gate', vec(1.75, 1.4, 2)); P.give('charge'); SR.Hud.tip('Hold {sprint} and go forward to charge. The gate will not mind', 9); yield q; SR.Hud.tip(null); SR.Hud.unmark('goal'); SR.Menu.checkpoint(1);
+    }
+
+    // ---- the haulage way: rivets, then the hook
+    function* haulage(cp) {
+      if (cp === 1) { P.steam = .8; } lamps(.8, 1.6); var a = squad([['lampman', 10.9, 15.5], ['hand', 9.2, 12.5], ['lampman', 9.0, -11.5], ['hand', 10.6, -8]]); say('c2_06'); say('c2_07'); goal('Find the cells', spot(L, 'cell', 1.4)); yield near(6, 2, 2.6); P.give('rivet'); SR.Hud.tip('Hold {aim} for rivets. Good for anyone who keeps their distance', 8); yield a.to(2); say('c2_08', { soft: 1 }); yield a.to(1);
+      var b = squad([['lampman', 10.8, -24.6], ['hand', 9, -22.5], ['stoker', 10, -26], ['hand', 13.5, -22.6]]); yield function () { return P.pos.z < -4 || b.left() < 3; }; P.give('hook'); SR.Hud.tip('{sprat} throws the winch hook. It brings them to you', 8); yield function () { return b.left() <= 1 || P.pos.z < -15 && P.pos.x > 13; };
+      squad([['lampman', 25.0, -21.2], ['hand', 24.2, -23.4], ['hand', 23.4, -22.4]]); if (!den) crew([[32.2, -23.8, -HPI], [33.4, -21.2, -HPI], [31.4, -20.2, -HPI]]); yield near(24.5, -22.5, 4.2); say('c2_10'); say('c2_11'); [den, jago, tam].forEach(function (m) { m.watch = P.pos; m.go(m.pos.x + 1.6, m.pos.z, 1.8, .2); }); goal('Break the bars', vec(27.77, 1.4, -22.5)); var g = L.dyn.cell;
+      yield sturdy(L.solid.cell, 1, { go: function (d) { at('cellBurst', g.position); fly('cell', P1.copy(d).multiplyScalar(9).setY(3), { ws: 2.4, each: null }); } }); SR.Hud.unmark('goal'); yield .8; say('c2_12'); yield say('c2_13'); [den, jago, tam].forEach(function (m, i) { m.watch = null; follow(m, i); }); SR.Menu.checkpoint(2);
+    }
+
+    // ---- back up the haulage way, and they come from both ends at once
+    function* cells(cp) {
+      if (cp === 2) { crew([[29.6, -23.4, -HPI], [30.6, -21.6, -HPI], [29.0, -21.2, -HPI]]); [den, jago, tam].forEach(follow); } say('c2_14'); goal('Take them to the iron door', vec(10, 1.7, 36.6)); yield function () { return P.pos.z > -13.5 && P.pos.x < 13; };
+      var a = squad([['hand', 9.2, 3.2], ['hand', 10.8, 5.0], ['hand', 7.6, 2.0], ['hand', 9.6, 7.5], ['stoker', 10.4, 10.5], ['lampman', 9.6, 13.5]]); P.steam = Math.max(P.steam, .55); SR.after(1.2, function () { P.give('boil'); SR.Hud.tip('{beam} opens every valve at once. Use it when they are all round you', 9); }); yield a.to(1); yield near(10, 30, 7); SR.Menu.checkpoint(3);
+    }
+
+    // ---- "It's a foot thick." "So am I."
+    function* iron(cp) {
+      if (cp === 3) { crew([[9.2, 23.4, 0], [10.8, 22.6, 0], [10, 21, 0]]); [den, jago, tam].forEach(follow); } goal('Open the iron door', vec(10, 1.7, 36.6)); yield near(10, 34, 6); yield say('c2_15'); yield say('c2_16'); SR.Hud.tip('A charge does the most. Take a run at it', 9); var g = L.dyn.irondoor;
+      var q = sturdy(L.solid.iron, 4, { dent: function (k, d) { shudder(g, 1); tween(.12, function (u) { g.position.z = 37 + .14 * k * u; g.rotation.x = .05 * k * u; }); for (var i = 0; i < 4; i++) F.puff(10 + M.rnd(-1.6, 1.6), 3.2, 36.8, 2, { s0: .3, s1: 1.6, speed: 1, col: [.42, .39, .35] }); }, go: function (d) { fly('irondoor', P1.copy(d).multiplyScalar(15).setY(3.4), { ws: 1.6, r: .2 }); F.light(P1.set(10, 2, 38), 30, .4, [1, .8, .6], 20); } }); yield q; SR.Hud.tip(null); SR.Hud.unmark('goal'); SR.Hud.goal(null); yield 1.1; SR.Menu.checkpoint(4);
+    }
+
+    // ---- the great stope, and the lift
+    function board(m, x, z) { m.watch = null; m.script = function (q) { if (q.aboard) { q.turnTo(P.pos.x, P.pos.z); return true; } if (!q.path) q.go(x, z, 3.0, .3); if (Math.hypot(q.pos.x - x, q.pos.z - z) < .7) { q.stop(); q.aboard = true; riders.push(q); } return true; }; }
+    function* lift() {
+      if (!den || den.gone) crew([[8.6, 36.2, 0], [11.2, 36.6, 0], [10, 35, 0]]); if (SR.Audio) SR.Audio.through('mor', 'room'); mor = SR.Foes.friend('morwenna', 11.2, null, 59.6, { yaw: Math.PI, say: 'mor' }); mor.watch = P.pos; cage = { y: 0, v: 0, k: 0 }; lamps(.85, 1);
+      yield* scene(function* () {
+        P.place(10, null, 41.5, 0); [den, jago, tam].forEach(function (m, i) { m.script = null; m.pos.set(8.4 + i * 1.6, W.ground(8.4 + i * 1.6, 38.4, 5, 0).y, 38.4 + (i & 1) * .8); m.stop(); m.go(8.2 + i * 1.8, 54.6 + (i & 1), 2.4, .3); }); P.auto = { x: 0, y: 0, to: vec(10, 0, 55.6) }; drift(vec(4.5, 1.0, 45.5), vec(4.0, 1.4, 48.5), vec(10, 4.5, 60), vec(10, 13, 63), 4.8, 60); yield 3.6; shot(vec(12.6, 1.55, 55.2), X.head(mor, -.05), 34); yield 1.0; P.auto = null; P.place(10, null, 55.8, 0); yield say('c2_20'); shot(vec(10.9, 1.5, 58.2), function () { return P0.copy(P.cpos).setY(P.pos.y + 1.72); }, 36); yield say('c2_21'); drift(vec(5.2, 1.7, 57.4), vec(5.8, 1.9, 58.0), vec(10, 1.5, 60), vec(10.4, 1.4, 62), 4, 50); board(den, 9.4, 62.9); board(jago, 10.7, 62.8); board(tam, 9.4, 64.3); yield say('c2_22'); shot(vec(9.3, 1.7, 57.6), X.head(mor, -.04), 32); yield say('c2_23'); shot(vec(10.9, 1.5, 58.2), function () { return P0.copy(P.cpos).setY(P.pos.y + 1.72); }, 34); yield say('c2_24'); board(mor, 10.6, 64.2);
+      }); P.auto = null; [[den, 9.4, 62.9], [jago, 10.7, 62.8], [tam, 9.4, 64.3], [mor, 10.6, 64.2]].forEach(function (q) { board(q[0], q[1], q[2]); }); P.place(10, null, 55.4, Math.PI); Cam.snap(Math.PI, -.05); if (SR.Audio) SR.Audio.heat(1);
+      goal('Hold the lift', vec(10, 3.4, 63.5)); at('liftClank', vec(10, 2, 63.5)); var w = wave([['hand', 0], ['hand', 0], ['lampman', 0], ['hand', 1], ['hand', 1], ['lampman', 1]]); yield 1.5; if (P.steam < .5) P.steam = .5; yield w.to(1);
+      SR.Hud.goal('Hold the lift', { n: 1, of: 3 }); w = wave([['stoker', 2], ['hand', 2], ['hand', 2], ['lampman', 3], ['hand', 3], ['lampman', 3]]); yield 5; cage.v = .55; at('liftGo', vec(10, 2, 63.5)); if (SR.Audio) cage.loop = SR.Audio.loopAt('liftLoop', cage.p = vec(10, 2, 63.5), .8); riders.forEach(function (m) { m.watch = P.pos; }); yield w.to(1);
+      SR.Hud.goal('Hold the lift', { n: 2, of: 3 }); w = wave([['stoker', 4], ['stoker', 1], ['hand', 4], ['hand', 5], ['hand', 5], ['lampman', 0], ['foreman', 5]]); cage.v = .9; yield w.to(0); SR.Hud.unmark('goal'); SR.Hud.goal(null); men.forEach(function (m) { if (m.alive) m.hurt(999, { kind: 'slam', dir: vec(0, 1, 0), from: m.pos, at: m.c }); }); SR.Menu.checkpoint(5); yield 1.2;
+    }
+
+    // ---- the Hermit
+    function* hermit() {
+      SR.Mat.warm('coast');
+      var s = L.spots.hermit, f; h = SR.Hermit(s[0] + 3.4, s[2] - 2.4, { yaw: Math.PI + .5, hush: true, onDie: function () { L.dead = true; } }); lamps(.85); men.forEach(function (m) { if (!m.alive && m.goneT > 6) m.goneT = 6; });
+      yield* scene(function* () {
+        f = SR.Foes.friend('foreman', 4.6, null, 72.2, { yaw: 2.6, say: 'fore' }); f.watch = P.pos; P.place(9.0, null, 52.0, .1); shot(vec(6.0, 1.5, 70.0), X.head(f, -.05), 34); yield say('c2_30'); f.watch = null; f.go(-6, 67, 4.4, .5); shot(vec(10.6, .75, 65.4), vec(16.2, 2.7, 68.6), 50); yield .45; h.eye = 1.6; snd('hermitDoor'); yield .5; h.hush = false; h.go('rise'); h.struck = true; at('hermitRoar', h.c); yield 1.1; drift(vec(6.6, 2.0, 49.6), vec(6.2, 2.4, 49.2), vec(14, 3, 66), vec(14, 3.2, 64), 3, 52); say('c2_31'); yield 1.9; h.hush = false; h.go('sleep'); h.go('stalk');
+      }); away(f); h.hush = false; h.go('stalk'); h.cool = 1.4; h.stepTo(); P.place(9.0, null, 52.0, .3); Cam.snap(.3, .02); P.hp = P.hpMax; P.steam = Math.max(.6, P.steam); SR.Hud.boss(h, 'The Hermit'); if (SR.Audio) SR.Audio.heat(1); say('c2_33'); goal('Break its legs'); legs(true);
+      var told = 0, rocks = 0; L.on('hermitDown', function () { legs(false); SR.Hud.goal('Hit the fire behind it'); SR.Hud.mark('goal', h.aim, { kind: 'foe' }); if (!told++) say('c2_34'); }); L.on('hermitUp', function () { if (!h.alive) return; SR.Hud.unmark('goal'); SR.Hud.goal(h.live.length ? 'Break its legs' : 'Wait for the doors'); legs(true); }); L.on('hermitRock', function () { if (rocks++ < 2) SR.Hud.tip('Ram it back: {fire}', 3); }); L.on('hermitLeg', function (q, n) { if (n === 1) SR.Hud.toast('One down. One more and it falls'); });
+      var ph = 0; L.on('hermitPhase', function (q, n) { ph = n; if (n === 1) wave([['hand', 0], ['hand', 1], ['lampman', 1]]); if (n === 2) wave([['hand', 2], ['hand', 0], ['stoker', 1], ['lampman', 0]]); }); yield function () { return L.dead; }; SR.Hud.boss(null); SR.Hud.unmark('goal'); SR.Hud.goal(null); legs(false); men.forEach(function (m) { if (m.alive) { m.o.hush = true; m.stop(); m.go(P.pos.x > 10 ? -7 : 27, 50, 4.6, 1); } });
+      yield 1.1; var c = h.c, wall = vec(28.6, 4.2, 57.0); yield* scene(function* () {
+        P.god = true; var dx = P.pos.x - c.x, dz = P.pos.z - c.z, d = Math.hypot(dx, dz) || 1; if (d < 8) P.place(M.clamp(c.x + dx / d * 9, -4, 24), null, M.clamp(c.z + dz / d * 9, 46, 70), Math.atan2(-dx, -dz)); shot(function () { return P0.copy(P.pos).add(P1.set(dx / d * 3.4 + dz / d * 1.6, 1.0, dz / d * 3.4 - dx / d * 1.6)); }, function () { return P2.copy(h.c).setY(h.c.y + .6); }, 50); for (var i = 0; i < 4; i++) { P1.set(M.rnd(-2, 2), M.rnd(0, 2.4), M.rnd(-2, 2)).add(c); F.boom(P1, 2, { noMark: true }); at('boomS', P1); Cam.shake(.25); yield .38; } h.burst(); if (SR.Audio) { SR.Audio.heat(0); } yield 1.5;
+        shot(vec(15.5, 2.2, 52.0), wall, 48); yield .3; at('floodBurst', wall); Cam.shake(1); F.chips(wall.x, wall.y, wall.z, -1, .3, 0, 60, [.2, .19, .17], { speed: 15, size: 3 }); F.puff(wall.x, wall.y, wall.z, 26, { s0: 1, s1: 5, speed: 9, area: 2 }); flood(wall); yield 1.0; say('c2_35'); yield 2.3;
+      }); SR.Menu.checkpoint(6); P.god = false;
+    }
+    // small marks on the legs that are left
+    function legs(on) { if (!h) return; h.legs.forEach(function (l) { var id = 'leg' + l.n; if (on && l.alive) SR.Hud.mark(id, l.lo.c, { kind: 'foe', near: 26 }); else SR.Hud.unmark(id); }); }
+
+    // ---- the sea is in
+    function flood(wall) {
+      var n = 128, d = new Uint8Array(n * n * 4), i, x, y, hh = new Float32Array(n * n), r = M.rng(5), wv = []; for (i = 0; i < 26; i++) { var a = r() * 6.283, f = 1 + Math.floor(r() * 9); wv.push([Math.round(Math.sin(a) * f), Math.round(Math.cos(a) * f), r() * 6.28, 1 / (1 + f * .5)]); } for (y = 0; y < n; y++) for (x = 0; x < n; x++) { var s = 0; wv.forEach(function (w) { s += w[3] * Math.sin((w[0] * x + w[1] * y) / n * 6.2832 + w[2]); }); hh[y * n + x] = s; } for (y = 0; y < n; y++) for (x = 0; x < n; x++) { i = (y * n + x) * 4; d[i] = 128 + M.clamp((hh[y * n + (x + n - 1) % n] - hh[y * n + (x + 1) % n]) * 60, -110, 110); d[i + 1] = 128 + M.clamp((hh[((y + n - 1) % n) * n + x] - hh[((y + 1) % n) * n + x]) * 60, -110, 110); d[i + 2] = 235; d[i + 3] = 255; }
+      var t = new T.DataTexture(d, n, n, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.repeat.set(16, 16); t.needsUpdate = true; var m = new T.MeshPhysicalMaterial({ color: SR.col(0x0d1f20), roughness: .08, metalness: 0, normalMap: t, normalScale: new T.Vector2(.5, .5), clearcoat: 1, clearcoatRoughness: .05 }); SR.Build.lit(m); var g = new T.Mesh(new T.PlaneGeometry(90, 90, 1, 1).rotateX(-HPI), m); g.position.set(10, -.3, 58); L.root.add(g); sea = { m: g, t: t, y: -.3, to: 1.15, wall: wall, k: 1 }; if (SR.Audio) sea.loop = SR.Audio.loopAt('flood', wall, 1);
+    }
+    function* up() {
+      if (!sea) { flood(vec(28.6, 4.2, 57.0)); sea.y = .3; lamps(.8); } if (SR.Audio) { SR.Audio.through('mor', 'horn'); SR.Audio.heat(.7); } say('c2_36'); say('c2_37'); goal('Get under the shaft', vec(10, 1.6, 63.5)); yield near(10, 63.5, 1.25); goal(null); P.frozen = true; P.god = true; for (var n in P.can) P.can[n] = false; P.place(10, null, 63.5, P.yaw); say('c2_38'); SR.Hud.tip('Hold {jump} to fill the boiler', 20); var k = 0, tk = 0; P.steam = 0;
+      yield function (dt) { var on = SR.In.down('jump') || SR.In.down('use') || SR.In.down('fire'); k = M.sat(k + (on ? dt / 3 : -dt * .25)); P.steam = k; Cam.shake(on ? .035 * k * 2 : 0); if (on && Math.random() < .5 + k) { P0.set(M.rnd(-1, 1), .3, M.rnd(-1, 1)).add(P.pos); F.steam(P0.x, P0.y, P0.z, P1.set(M.rnd(-2, 2), 3 + 5 * k, M.rnd(-2, 2)), 1, 1); } tk -= dt; if (on && tk <= 0) { tk = .5 - .3 * k; snd('jobTick', { rate: .7 + .7 * k }); } return k >= 1; };
+      SR.Hud.tip(null); snd('whistle', { rate: 1.2 }); snd('shaftGo'); Cam.shake(.9); SR.hitstop(.08); for (var i = 0; i < 40; i++) { var a = Math.random() * 6.28; F.steam(P.pos.x, P.pos.y + .3, P.pos.z, P1.set(Math.cos(a) * 12, M.rnd(0, 3), Math.sin(a) * 12), 1.7, 1); } F.boom(P.pos, 4, { noMark: true }); shaft = { t: 0, v: 5, y: P.pos.y, x: 0, z: 0, hit: 0, rocks: [], next: .8 }; if (SR.Audio) shaft.loop = SR.Audio.loop('shaftLoop'); SR.Hud.tip('{move} to steer. Mind the falling timber', 4); yield function () { return shaft.y > 42; }; snd('whistle', { rate: 1.3 }); yield SR.fade(1, .3);  SR.Menu.swap(7);
+    }
+    var ST = new V3(), SA = new V3(); function rise(dt) {
+      var s = shaft, In = SR.In, i; s.t += dt; s.v = M.damp(s.v, 9.5 + 2 * Math.sin(s.t * 1.3), .9, dt); s.hit = Math.max(0, s.hit - dt); s.y += s.v * (1 - .7 * s.hit) * dt; var cy = Cam.yaw, mx = In.move.x, my = In.move.y; s.vx = M.damp(s.vx || 0, (Math.sin(cy) * my - Math.cos(cy) * mx) * 4.2, 6, dt); s.vz = M.damp(s.vz || 0, (Math.cos(cy) * my + Math.sin(cy) * mx) * 4.2, 6, dt); s.x = M.clamp(s.x + s.vx * dt, -1.0, 1.0); s.z = M.clamp(s.z + s.vz * dt, -1.0, 1.0); P.pos.set(10 + s.x, s.y, 63.5 + s.z); P.S.fall = 0; P.S.air = true; P.S.y0 = s.y; P.steam = Math.max(.05, 1 - s.t / 7); SR.R.speed = .8;
+      for (i = 0; i < 3; i++) F.steam(P.pos.x + M.rnd(-.3, .3), P.pos.y + .1, P.pos.z + M.rnd(-.3, .3), P1.set(M.rnd(-1.5, 1.5), -9, M.rnd(-1.5, 1.5)), 1.3, 1); if (Math.random() < .6) F.sparks(P.pos.x, P.pos.y, P.pos.z, 0, -1, 0, 3, { speed: 8 }); F.light(P0.copy(P.pos), 14, .05, [1, .6, .3], 9); Cam.shake(.02);
+      s.next -= dt; if (s.next <= 0 && s.y < 38) { s.next = M.rnd(.45, .8); var g = new T.Mesh(new T.BoxGeometry(M.rnd(1.2, 2.2), .24, .24), SR.Build.lit(new T.MeshStandardMaterial({ color: SR.col(0x5b4734), roughness: .9 }))); g.position.set(10 + M.rnd(-.8, .8), s.y + 17, 63.5 + M.rnd(-.8, .8)); g.rotation.set(M.rnd(-.4, .4), Math.random() * 6, M.rnd(-.4, .4)); L.root.add(g); s.rocks.push({ m: g, v: -2, w: M.rnd(-3, 3) }); }
+      for (i = s.rocks.length - 1; i >= 0; i--) { var q = s.rocks[i]; q.v -= 6 * dt; q.m.position.y += q.v * dt; q.m.rotation.x += q.w * dt; P0.copy(P.cpos).setY(P.pos.y + 1.7); if (!q.hit && Math.abs(q.m.position.y - P0.y) < .9 && Math.hypot(q.m.position.x - P0.x, q.m.position.z - P0.z) < 1.0) { q.hit = 1; s.hit = .5; Cam.shake(.6); SR.hitstop(.05); snd('ramHit'); F.chips(q.m.position.x, q.m.position.y, q.m.position.z, 0, 1, 0, 20, [.36, .27, .18], { speed: 8 }); q.m.position.y = -99; } if (q.m.position.y < s.y - 12) { L.root.remove(q.m); s.rocks.splice(i, 1); } }
+    }
+
+    // ================================================================ every step
+    function step(L_, dt) {
+      stepBottles(dt); if (h && !h.gone && h.alive) { P0.set(10, 0, 63.5); var dx = h.pos.x - 10, dz = h.pos.z - 63.5, d = Math.hypot(dx, dz), R = 2.2 + 2.15 * h.scale * .8; if (d < R && !(cage && cage.y < 4)) { h.pos.x += dx / d * (R - d); h.pos.z += dz / d * (R - d); } }
+      if (cage && cage.v > 0) { cage.y = Math.min(47, cage.y + cage.v * M.sat(cage.y * .5 + .15) * 2.2 * dt); L.dyn.cage.position.y = cage.y; if (cage.p) cage.p.y = cage.y + 2; if (cage.y > 44) { cage.v = 0; L.dyn.cage.visible = false; riders.forEach(away); riders = []; if (cage.loop) cage.loop.stop && cage.loop.stop(); } } if (cage) riders.forEach(function (m) { m.pos.y = cage.y + .13; m.fall = 0; });
+      if (shaft) rise(dt); if (sea) { sea.y = M.approach(sea.y, sea.to, .075, dt); }
+    }
+    function draw(L_, dt, real) {
+      if (dt <= 0) return; if (L.day) L.day.k = .09 + (Math.random() < dt * .22 ? (L.fl = .8, .8) : 0) + (L.fl = Math.max(0, (L.fl || 0) - dt * 3)) * .5; if (L.fl > .75) at('thunder', P0.set(10, 40, 63.5), { vol: .5 });
+      if (h && h.alive) legs2(); if (sea) { sea.m.position.y = sea.y + .02 * Math.sin(G.time * 1.3); sea.t.offset.x = (sea.t.offset.x + dt * .05) % 1; sea.t.offset.y = (sea.t.offset.y + dt * .032) % 1; var w = sea.wall; for (var i = 0; i < 3; i++) { F.spray(w.x + M.rnd(-1, .2), w.y + M.rnd(-1.2, 1.2), w.z + M.rnd(-1.2, 1.2), -11, 1, M.rnd(-1.5, 1.5), 2.2, 1); if (Math.random() < .5) F.puff(w.x - 7 + M.rnd(-3, 3), sea.y + .3, w.z + M.rnd(-3, 3), 1, { s0: 1, s1: 4, speed: 4, col: [.72, .8, .82], a: .5 }); } if (Math.random() < dt * 24) F.foam(P.pos.x + M.rnd(-16, 16), sea.y + .02, P.pos.z + M.rnd(-14, 14), M.rnd(1, 2.4), 2.4); if (P.spd > .5 && P.pos.y < sea.y && Math.random() < dt * 26) { F.spray(P.pos.x, sea.y, P.pos.z, P.v.x * .5, 2.4, P.v.z * .5, .8, 2); F.foam(P.pos.x, sea.y + .02, P.pos.z, 1.6, 1.6); } }
+      if (shaft && !L.shot) { L.shot = 1; Cam.cine = { pos: function () { return ST.set(10 - Math.sin(Cam.yaw) * 1.5, P.actor.root.position.y - 2.2, 63.5 - Math.cos(Cam.yaw) * 1.5); }, at: function () { return SA.set(10 + shaft.x * .6, P.actor.root.position.y + 5, 63.5 + shaft.z * .6); }, fov: 82, ease: .5 }; }
+    }
+    function legs2() { if (h.mode === 'down') return; }
+    function end() { if (L.day) F.drop(L.day); bottles.forEach(function (b) { b.g.removeFromParent(); }); bottles = []; if (shaft && shaft.loop) shaft.loop.stop(); }
+    L._t = { get h() { return h; }, get cage() { return cage; }, get sea() { return sea; }, get shaft() { return shaft; }, men: men };
+    return L;
+  };
+})();

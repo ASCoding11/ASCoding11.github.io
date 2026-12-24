@@ -1,0 +1,56 @@
+list: y_lf_rainy
+# Name something fun to do on a rainy day
+
+[said]
+Read
+Watch TV
+Watch a movie
+--- 3
+Sleep
+Play board games
+Play video games
+Play cards
+Jump in puddles
+Bake
+Draw
+--- 10
+Color
+Play in the rain
+Do a puzzle
+Cook
+Listen to music
+Build a fort
+Paint
+Stay inside
+Do crafts
+Drink hot chocolate
+Play with toys
+Listen to the rain
+Go to the movies
+Hide and seek
+Go on your phone
+Clean
+Dance
+Go bowling
+Play Legos
+Go to a museum
+--- 30
+
+[lure]
+Make soup
+Cuddle
+Charades
+Play an instrument
+Go to the library
+Make slime
+Write a story
+Go to the mall
+
+[gem]
+Make paper boats
+Indoor camping
+Karaoke
+Shadow puppets
+Look for a rainbow
+Watch the raindrops race down the window
+Collect worms

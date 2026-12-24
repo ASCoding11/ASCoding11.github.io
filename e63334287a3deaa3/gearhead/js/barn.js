@@ -6,7 +6,8 @@
  * Each takes one crate of parts and is made of small bits (a dent, a bolt, a side of the car); every bit you finish is kept.
  * You pick the colors. The last job of a car adds it to your collection: it counts there like any other and can't be sold.
  *
- * WHEN. The barn opens with the Tycoon Marina (D.BARN.need) and stays open for good. A crate of parts comes every few hours
+ * WHEN. The barn opens with the Restoration bay (D.BARN.need), early on the second day, and stays open for good; a save that is past
+ * that, or has founded a company before, finds it open at its next visit. A crate of parts comes every few hours
  * (D.BARN.every), played or not, and waits: nothing runs out, there is no streak, and a day away is a day's crates to come back
  * to. A clock put back and forth brings nothing twice. Helpers never touch it, and nothing here is done while the player is away.
  *
@@ -21,9 +22,9 @@
   var ALL = JOBS.length;
   function whole(v, max) { return typeof v === 'number' && isFinite(v) && v > 0 ? Math.min(max, Math.floor(v)) : 0; }
 
-  // win(id, looks) puts the finished car in the collection
+  // win(id, looks) puts the finished car in the collection, pays its prize and returns it
   function Barn(core, win) {
-    var api = { all: ALL, jobs: JOBS };
+    var api = { all: ALL, jobs: JOBS, paid: 0 };   // paid: the prize of the car finished last
     function st() { return core.S.barn; }
     function gap(got) { for (var i = 0; i < B.every.length; i++) if (got < B.every[i][0]) return B.every[i][1] * HOUR; return B.every[B.every.length - 1][1] * HOUR; }
     // how far the last crate's time can lie ahead of a clock turned back, if the barn opened on the right day
@@ -47,14 +48,14 @@
       s.m += Math.pow(2, i);
       if (s.m < Math.pow(2, j.bits) - 1) return true;
       s.m = 0; s.n++;
-      if (j.job === j.of - 1) { win(j.car, { paint: s.paint, seat: s.seat }); s.paint = -1; s.seat = 0; }
-      core.ev.push({ t: 'barn', kind: j.kind, car: j.car, whole: j.job === j.of - 1, n: s.n, all: s.n >= ALL, left: api.crates() });
+      if (j.job === j.of - 1) { api.paid = win(j.car, { paint: s.paint, seat: s.seat }); s.paint = -1; s.seat = 0; }
+      core.ev.push({ t: 'barn', kind: j.kind, car: j.car, whole: j.job === j.of - 1, cash: j.job === j.of - 1 ? api.paid : 0, n: s.n, all: s.n >= ALL, left: api.crates() });
       return true;
     };
     // the barn opens, and crates come in
     api.step = function () {
       var s = st(), t = core.now(), n = 0;
-      if (!s) { if (core.has(B.need)) { core.S.barn = { t: t, got: B.first, n: 0, m: 0, paint: -1, seat: 0 }; core.ev.push({ t: 'barnOpen' }); } return; }
+      if (!s) { if (core.has(B.need) || core.S.cycleN > 0 || core.S.stats.restore > 0) { core.S.barn = { t: t, got: B.first, n: 0, m: 0, paint: -1, seat: 0 }; core.ev.push({ t: 'barnOpen' }); } return; }
       if (s.t > t + ahead(s.got)) s.t = t;   // the barn opened while the clock was far ahead, and it has been put right: count from now
       while (s.got < ALL && t - s.t >= gap(s.got)) { s.t += gap(s.got); s.got++; n++; }
       if (n) core.ev.push({ t: 'crate', n: n, left: api.crates() });

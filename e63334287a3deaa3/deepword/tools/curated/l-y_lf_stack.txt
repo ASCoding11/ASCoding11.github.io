@@ -1,0 +1,54 @@
+list: y_lf_stack
+# Name something you stack
+
+[said]
+Blocks
+Books
+Boxes
+--- 3
+Cups
+Plates
+Chairs
+Paper
+Legos
+Pancakes
+Cards
+--- 10
+Money
+Dishes
+Bricks
+Wood
+Coins
+Jenga blocks
+Rocks
+Bowls
+Towels
+Clothes
+Toys
+Crates
+Tires
+Hay
+Dominoes
+Chips
+Oreos
+Cans
+Hats
+Pillows
+--- 30
+
+[lure]
+Donuts
+Crackers
+Magazines
+Trays
+Pizza boxes
+Shelves
+
+[gem]
+Poker chips
+Turtles
+Shipping containers
+Pringles
+Cairn stones
+Cheerleaders
+Tetris blocks

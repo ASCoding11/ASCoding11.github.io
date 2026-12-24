@@ -1,0 +1,49 @@
+list: y_sp_outdoor
+# Name a sport you can only really play outdoors
+
+[said]
+football
+soccer
+baseball
+--- 3
+golf
+softball
+cross country
+skiing
+surfing
+rugby
+lacrosse
+--- 10
+cricket
+field hockey
+sailing
+snowboarding
+horse racing
+skydiving
+mountain biking
+ultimate frisbee
+fishing
+kayaking
+polo
+motocross
+hiking
+javelin
+disc golf
+triathlon
+dirt biking
+bobsled
+Formula 1
+hunting
+--- 30
+
+[lure]
+tennis
+cycling
+swimming
+
+[gem]
+fell running
+land sailing
+gaelic football
+orienteering
+skijoring

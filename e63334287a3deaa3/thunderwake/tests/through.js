@@ -1,0 +1,5 @@
+// Plays a chapter by itself:  CH=1 CP=0 MAX=600 SHOT=30 node tests/play.js "q=low&ch=1" /tmp/shots/c1 640 360 tests/through.js
+const fs = require('fs'), src = fs.readFileSync(__dirname + '/bot.js', 'utf8'), l = [{ do: src }], every = +(process.env.SHOT || 0), max = +(process.env.MAX || 400);
+if (process.env.PRE) l.push({ do: process.env.PRE });
+const step = every || 20; for (let t = 0; t < max; t += step) { l.push({ t: step, until: "TW.Menu.at==='end'" }, { get: "[Math.round(TW.G.time),'hp '+Math.round(TW.G.player?TW.G.player.hp:0),TW.Hud.goalText,TW.Menu.N||'',TW.save.cp,'foes '+TW.Foes.alive(),TW.Menu.at]" }); l.push({ do: "TW.G.player&&TW.G.player.dead||!TW.G.running&&!TW.Menu.at?new Promise(r=>{let n=0,i=setInterval(()=>{if(++n>120||TW.G.running&&TW.G.player&&!TW.G.player.dead){clearInterval(i);r('came back at save '+TW.Menu.cp)}},100)}):undefined" }); if (every) l.push({ shot: 't' + String(t / step).padStart(2, '0') }); }
+l.push({ get: 'Bot.log.slice(-90).join(" | ")' }, { get: '[Bot.dmg|0,Bot.by]' }); module.exports = l;

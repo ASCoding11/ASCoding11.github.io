@@ -1,0 +1,47 @@
+list: y_anycat
+# Name a cat of any kind (a pet breed, a wild cat or a famous cat)
+
+[said]
+Lion
+Tiger
+Siamese
+--- 3
+Leopard
+Cheetah
+Garfield
+Persian
+Tabby
+Bobcat
+Jaguar
+--- 10
+Black cat
+House cat
+Calico
+Panther
+Lynx
+Maine Coon
+Mountain lion
+Sphynx
+Bengal
+Tom
+Ragdoll
+Snow leopard
+Hello Kitty
+Orange cat
+Kitten
+Grumpy Cat
+Russian Blue
+Tuxedo cat
+Scottish Fold
+Alley cat
+--- 30
+
+[gem]
+Pallas's cat
+Rusty-spotted cat
+Black-footed cat
+Margay
+Ocicat
+Kodkod
+Turkish Van
+Devon Rex

@@ -44,7 +44,9 @@
     var m = k.m, W = [], i, j, A = 0, best = 0, u = 1, v = 0, n; for (i = 0; i < P.length; i += 2) W.push(m ? m[0] + P[i] * m[2] + P[i + 1] * m[3] : P[i], m ? m[1] - P[i] * m[3] + P[i + 1] * m[2] : P[i + 1]); if (m) { y0 += m[4]; y1 += m[4]; } if (y0 < 1) y0 = -1;
     W = L.wound(W); n = W.length / 2; for (i = 0; i < n; i++) { j = (i + 1) % n; var dx = W[j * 2] - W[i * 2], dz = W[j * 2 + 1] - W[i * 2 + 1], l = Math.hypot(dx, dz); A += W[i * 2] * W[j * 2 + 1] - W[j * 2] * W[i * 2 + 1]; if (l > best) { best = l; u = dx / l; v = dz / l; } }
     var a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (i = 0; i < n; i++) { var s = W[i * 2] * u + W[i * 2 + 1] * v, t = -W[i * 2] * v + W[i * 2 + 1] * u; a = Math.min(a, s); b = Math.max(b, s); c = Math.min(c, t); d = Math.max(d, t); }
-    if (Math.abs(A) / 2 > 0.95 * (b - a) * (d - c)) { var x = (a + b) / 2, z = (c + d) / 2; k.solids.push({ x: x * u - z * v, z: x * v + z * u, hx: (b - a) / 2, hz: (d - c) / 2, y0: y0, y1: y1, yaw: Math.atan2(-v, u), mat: 'stone', kind: 'building' }); return; }
+    // (one box, if it does not stand out over a slanting front by more than a hand or two: at 307 Canal Street it closed the fire escape)
+    var out = [[a, c], [b, c], [b, d], [a, d]].some(function (q) { for (var h = 0; h < n; h++) if (Math.hypot(W[h * 2] * u + W[h * 2 + 1] * v - q[0], -W[h * 2] * v + W[h * 2 + 1] * u - q[1]) < 0.9) return false; return true; });
+    if (!out && Math.abs(A) / 2 > 0.95 * (b - a) * (d - c)) { var x = (a + b) / 2, z = (c + d) / 2; k.solids.push({ x: x * u - z * v, z: x * v + z * u, hx: (b - a) / 2, hz: (d - c) / 2, y0: y0, y1: y1, yaw: Math.atan2(-v, u), mat: 'stone', kind: 'building' }); return; }
     for (i = 0; i < n; i++) { j = (i + 1) % n; dx = W[j * 2] - W[i * 2]; dz = W[j * 2 + 1] - W[i * 2 + 1]; l = Math.hypot(dx, dz); if (l < 0.1) continue; var nx = dz / l, nz = -dx / l; if (V.inside(W, W[i * 2] + dx / 2 + nx * 0.05, W[i * 2 + 1] + dz / 2 + nz * 0.05)) { nx = -nx; nz = -nz; } k.solids.push({ x: W[i * 2] + dx / 2 - nx * 0.15, z: W[i * 2 + 1] + dz / 2 - nz * 0.15, hx: l / 2, hz: 0.15, y0: y0, y1: y1, yaw: Math.atan2(-nx, -nz), mat: 'stone', kind: 'building', face: true }); }
     V.lid(k, W, u, v, y1);
   };
@@ -194,13 +196,15 @@
     }
     if (v % 3 === 1) { b(0.8, 0.95, 1.15, 1.5, 0.07, 'vSteel'); for (var i = 0; i < 4; i++) b(0.83, 0.86, 1.2 + i * 0.075, 1.23 + i * 0.075, 0.085, 'vIron'); }
   };
+  // the floors above the street floor, from the first to where the cornice begins: o.ys if they are known, else each storey o.r times as high as the one below it (as built: they get lower toward the top)
+  V.levels = function (o, top) { var g = o.g || 5, n = o.st - 1, r = o.r || 1, R = [g], s = 0, i; if (o.ys) return o.ys.slice(0, n).concat([top]); for (i = 0; i < n; i++) s += Math.pow(r, i); for (i = 0; i < n; i++) R.push(i === n - 1 ? top : R[i] + (top - g) / s * Math.pow(r, i)); return R; };
   V.iron = function (k, o, near) {
-    var len = V.front(k, o.a, o.b), n = o.n, t = o.t || 'c', c = 'i' + (o.c || 'cream'), P = c + 'P', e = o.e || 0.42, hc = o.h || 1.25, g = o.g || 5, bw = (len - 2 * e) / n, top = o.H - hc, f = (top - g) / (o.st - 1), i, j, y, x, W = c + (t === 'v' ? 'A' : t === 's' ? 'S' : t === 'w' ? 'T' : 'W'), nb = t === 'w' ? Math.max(1, Math.round(n / 3)) : n;
+    var len = V.front(k, o.a, o.b), n = o.n, t = o.t || 'c', c = 'i' + (o.c || 'cream'), P = c + 'P', e = o.e || 0.42, hc = o.h || 1.25, g = o.g || 5, bw = (len - 2 * e) / n, top = o.H - hc, Y = V.levels(o, top), i, j, y, x, W = c + (t === 'v' ? 'A' : t === 's' ? 'S' : t === 'w' ? 'T' : 'W'), nb = t === 'w' ? Math.max(1, Math.round(n / 3)) : n;
     if (!near) {
       if (o.open) { var u = 0; V.ironBays(o).forEach(function (q) { k.wall(q.lx - q.w / 2, 0, u, 0, 0, g, P); k.wall(q.lx + q.w / 2, 0, q.lx - q.w / 2, 0, 0, q.y, P); k.wall(q.lx + q.w / 2, 0, q.lx - q.w / 2, 0, q.y + q.h, g, P); u = q.lx + q.w / 2; }); k.wall(len, 0, u, 0, 0, g, P); }
       else k.wall(len, 0, 0, 0, 0, g, c + 'G', { n: n, e: e, fl: 1, t: 0.7 });
-      if (t === 's') { for (i = 1; i < o.st; i += 2) { var up = Math.min(2, o.st - i); k.wall(len, 0, 0, 0, g + (i - 1) * f, g + (i - 1 + up) * f, W, { n: n, e: e, fl: up }); } } else k.wall(len, 0, 0, 0, g, top, W, { n: nb, e: e, fl: o.st - 1 });
-      k.wall(len, 0, 0, 0, top, o.H, P); V.run(k, 0, len, o.H - hc, V.crown(hc, 0.95), P); for (i = 1; i < o.st; i++) if (t !== 's' || i % 2) V.run(k, 0, len, g + (i - 1) * f - 0.3, V.belt(0.42, i === 1 ? 0.5 : 0.3), P);
+      if (t === 's') { for (i = 1; i < o.st; i += 2) { var up = Math.min(2, o.st - i); k.wall(len, 0, 0, 0, Y[i - 1], Y[i - 1 + up], W, { n: n, e: e, fl: up }); } } else if (!o.r && !o.ys) k.wall(len, 0, 0, 0, g, top, W, { n: nb, e: e, fl: o.st - 1 }); else for (i = 1; i < o.st; i++) k.wall(len, 0, 0, 0, Y[i - 1], Y[i], W, { n: nb, e: e, fl: 1 });
+      k.wall(len, 0, 0, 0, top, o.H, P); V.run(k, 0, len, o.H - hc, V.crown(hc, 0.95), P); for (i = 1; i < o.st; i++) if (t !== 's' || i % 2) V.run(k, 0, len, Y[i - 1] - 0.3, V.belt(0.42, i === 1 ? 0.5 : 0.3), P);
       if (o.ped) { x = o.pedx || len / 2; k.poly([[x - o.ped / 2, o.H, 0.7], [x + o.ped / 2, o.H, 0.7], [x, o.H + o.ped * 0.2, 0.7]], P); k.poly([[x + o.ped / 2, o.H, 0.3], [x - o.ped / 2, o.H, 0.3], [x, o.H + o.ped * 0.2, 0.3]], P); k.quad([x - o.ped / 2 - 0.2, o.H, 0.85], [x, o.H + o.ped * 0.2 + 0.1, 0.85], [x, o.H + o.ped * 0.2 + 0.1, 0.2], [x - o.ped / 2 - 0.2, o.H, 0.2], P, { plain: true }); k.quad([x, o.H + o.ped * 0.2 + 0.1, 0.85], [x + o.ped / 2 + 0.2, o.H, 0.85], [x + o.ped / 2 + 0.2, o.H, 0.2], [x, o.H + o.ped * 0.2 + 0.1, 0.2], P, { plain: true }); }
       return len;
     }
@@ -210,11 +214,11 @@
     for (i = 0; i < n; i++) { x = X(i + 0.5); if ((i + (o.d || 0)) % 3 === 1 || n < 3 && i === n - 1) { if (!o.open) V.ironDoor(k, x, 0.32, P, Math.abs(Math.floor(o.a[0] * 7 + o.a[1] * 3)) + i * 5); V.slab(k, x - 0.95, x + 0.95, 0.1, 0.32, 0.75, 'vIron'); } }
     if (o.shop && !o.open) { var sh = o.shop; if (sh % 3 === 0 && n > 2) { V.text(k, sh === 0 ? 'ATELIER' : V.SHOPS[sh % V.SHOPS.length], len / 2, g - 0.56, 0.3, 0.1, /dark|black|olive|red/.test(c) ? 'vWhite' : 'vIron', { sp: 2.6, w: 0.8 }); } else if (sh % 3 === 1) { x = X(1) + 0.02; k.box(x, 0.62, 0.06, 0.95, g - 1.75, g - 1.0, sh % 2 ? 'vBlack' : 'vWhite', { plain: true, under: true }); k.tube([[x, g - 0.92, 0], [x, g - 0.92, 1.15]], 0.02, 3, 'vIron'); } else V.awning(k, X(0) + 0.2, X(Math.min(n, 3)) - 0.2, g - 0.9, 1.3, sh % 4 ? 'vBlack' : 'vCream', { h: 0.75, fall: 0.2 }); }
     // fire stairs, as many have them
-    if (o.esc) V.escape(k, X(Math.floor(n / 2) + (n % 2 ? 0.5 : 0)), Math.min(3.9, len * 0.55), Array.apply(null, Array(o.st - 1)).map(function (v, i) { return g + i * f + 0.32; }), { s: P, bars: 0.4 });
+    if (o.esc) V.escape(k, X(Math.floor(n / 2) + (n % 2 ? 0.5 : 0)), Math.min(3.9, len * 0.55), Array.apply(null, Array(o.st - 1)).map(function (v, i) { return Y[i] + 0.32; }), { s: P, bars: 0.4 });
     // the floors above
     var hb = 0.42, rep = t === 'w' ? nb : n, ww = (len - 2 * e) / rep, two = t === 's';
     for (j = 1; j < o.st; j += two ? 2 : 1) {
-      var y0 = g + (j - 1) * f + 0.12, y1 = g + (j - 1 + (two ? Math.min(2, o.st - j) : 1)) * f - 0.3; if (y1 > top - 0.3 && j + (two ? 2 : 1) >= o.st) y1 = top;
+      var f = Y[j] - Y[j - 1], y0 = Y[j - 1] + 0.12, y1 = Y[j - 1 + (two ? Math.min(2, o.st - j) : 1)] - 0.3; if (y1 > top - 0.3 && j + (two ? 2 : 1) >= o.st) y1 = top;
       for (i = 0; i <= rep; i++) {
         x = i === 0 ? e / 2 : i === rep ? len - e / 2 : e + i * ww; var end = i === 0 || i === rep, big = end || heavy(i);
         if (big && t !== 'v') { pier(x, end ? e * 0.94 : 0.5, y0, y1, 0.2); V.slab(k, x - 0.29, x + 0.29, y1 - 0.36, y1, 0.3, P, { under: true, top: false }); if (o.q) for (var m = 0; m < 5; m++) V.slab(k, x - e * 0.55, x + e * 0.55, y0 + 0.2 + m * (y1 - y0 - 0.6) / 5, y0 + 0.2 + (m + 0.62) * (y1 - y0 - 0.6) / 5, 0.29, P); }
@@ -227,7 +231,7 @@
         x = e + (i + 0.5) * ww;
         if (t === 'v') { var aw = ww * 0.6, sp = y0 - 0.12 + f * 0.905 - aw / 2; V.ring(k, x, sp, aw, 0.15, 0.17, P, { key: true, n: 6, inner: false }); [-1, 1].forEach(function (q) { var cx = x + q * (aw / 2 + 0.12); k.lathe(cx, 0, [[0.09, y0 + 0.62], [0.08, sp - 0.24], [0.13, sp]], 3, P, { a0: -PI / 2, a1: PI / 2 }); V.slab(k, cx - 0.14, cx + 0.14, sp - 0.05, sp + 0.03, 0.17, P, { top: false, noEnds: true }); }); V.slab(k, x - ww / 2 + 0.26, x + ww / 2 - 0.26, y0 + 0.5, y0 + 0.62, 0.3, P, { noEnds: true, under: true }); for (m = 0; m < 5; m++) { var bx = x + (m - 2) * (ww - 0.6) / 5; k.quad([bx - 0.055, y0, 0.2], [bx + 0.055, y0, 0.2], [bx + 0.055, y0 + 0.5, 0.2], [bx - 0.055, y0 + 0.5, 0.2], P, { plain: true }); } }
         else if (two) V.ring(k, x, y1 - 0.25 - ww * 0.36, ww * 0.64, 0.1, 0.1, P, { n: 6, inner: false });
-        else if (t === 'c') { var q0 = x - ww * 0.388, q1 = x + ww * 0.388, yt = g + (j - 1) * f + f * 0.856; [[q0, 1], [q1, -1]].forEach(function (q) { k.poly([[q[0], yt + 0.02, 0.02], [q[0], yt - 0.42, 0.02], [q[0] + q[1] * 0.09, yt - 0.16, 0.02], [q[0] + q[1] * 0.4, yt + 0.02, 0.02]], P, { n: [0, 0, 1] }); }); V.slab(k, q0, q1, y0 + 0.12, y0 + 0.27, 0.12, P, { noEnds: true }); }
+        else if (t === 'c') { var q0 = x - ww * 0.388, q1 = x + ww * 0.388, yt = Y[j - 1] + f * 0.856; [[q0, 1], [q1, -1]].forEach(function (q) { k.poly([[q[0], yt + 0.02, 0.02], [q[0], yt - 0.42, 0.02], [q[0] + q[1] * 0.09, yt - 0.16, 0.02], [q[0] + q[1] * 0.4, yt + 0.02, 0.02]], P, { n: [0, 0, 1] }); }); V.slab(k, q0, q1, y0 + 0.12, y0 + 0.27, 0.12, P, { noEnds: true }); }
         else if (t === 'w') [-1, 1].forEach(function (q) { V.half(k, x + q * ww * 0.147, 0.09, y0 + 0.3, y1 - 0.45, P, { n: 4, cap: 0.24, foot: 0.14 }); });
         else V.slab(k, x - ww * 0.36, x + ww * 0.36, y0 + 0.02, y0 + 0.24, 0.1, P, { noEnds: true });
       }

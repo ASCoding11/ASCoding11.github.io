@@ -1,0 +1,47 @@
+list: y_sp_actorath
+# Name an athlete who has also been in movies or on TV as an actor
+
+[said]
+Dwayne Johnson
+John Cena
+LeBron James
+--- 3
+Shaquille O'Neal
+Michael Jordan
+Arnold Schwarzenegger
+Dave Bautista
+Terry Crews
+Jackie Chan
+Bruce Lee
+--- 10
+Kareem Abdul-Jabbar
+Hulk Hogan
+Jason Statham
+Vinnie Jones
+Chuck Norris
+Ronda Rousey
+Tony Hawk
+Muhammad Ali
+Travis Kelce
+Andre the Giant
+Jet Li
+Kevin Garnett
+Ray Allen
+Terry Bradshaw
+Carl Weathers
+Zlatan Ibrahimović
+Lou Ferrigno
+David Beckham
+Wayne Gretzky
+Dolph Lundgren
+--- 30
+
+[gem]
+Johnny Weissmuller
+Merlin Olsen
+Alex Karras
+Eric Cantona
+Bob Uecker
+Chuck Connors
+Rosey Grier
+Jason Lee

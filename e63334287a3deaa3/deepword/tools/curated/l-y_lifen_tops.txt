@@ -1,0 +1,53 @@
+list: y_lifen_tops
+# Name a kind of shirt or top (like a T-shirt)
+
+[said]
+T-shirt
+Tank top
+Hoodie
+--- 3
+Long sleeve
+Polo
+Sweater
+Blouse
+Button-up
+Sweatshirt
+Crop top
+--- 10
+Dress shirt
+Short sleeve
+Turtleneck
+Flannel
+Jersey
+Tube top
+V-neck
+Crewneck
+Hawaiian shirt
+Undershirt
+Cardigan
+Graphic tee
+Halter top
+Vest
+Henley
+Muscle shirt
+Off the shoulder
+Tie-dye shirt
+Cami
+Collared shirt
+--- 30
+
+[lure]
+Baseball tee
+Peplum
+Quarter zip
+Oxford shirt
+
+[gem]
+Tunic
+Dashiki
+Guayabera
+Cowl neck
+Raglan
+Peasant blouse
+Rash guard
+Dickey

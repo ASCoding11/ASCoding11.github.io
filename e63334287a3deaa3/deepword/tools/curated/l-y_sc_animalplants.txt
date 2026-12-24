@@ -1,0 +1,44 @@
+list: y_sc_animalplants
+# Name a plant with an animal in its name (like catnip)
+
+[said]
+catnip
+snapdragon
+dogwood
+--- 3
+tiger lily
+dandelion
+spider plant
+cattail
+Venus flytrap
+elephant ear
+snake plant
+--- 10
+foxglove
+crabapple
+butterfly bush
+lamb's ear
+monkey puzzle tree
+bird of paradise
+bee balm
+horseradish
+zebra plant
+buckeye
+monkey grass
+goosefoot
+oxeye daisy
+cowslip
+hens and chicks
+rattlesnake plant
+larkspur
+crane's-bill
+
+[gem]
+skunk cabbage
+toadflax
+leopard's bane
+lizard's tail
+pussytoes
+kangaroo paw
+partridge berry
+wolfsbane

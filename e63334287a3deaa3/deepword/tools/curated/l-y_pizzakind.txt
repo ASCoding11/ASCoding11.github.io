@@ -1,0 +1,45 @@
+list: y_pizzakind
+# Name a kind of pizza
+
+[said]
+pepperoni
+cheese
+hawaiian
+--- 3
+sausage
+supreme
+meat lovers
+veggie
+margherita
+bbq chicken
+buffalo chicken
+--- 10
+mushroom
+white
+deep dish
+thin crust
+stuffed crust
+new york style
+bacon
+ham
+sicilian
+mac and cheese
+olive
+four cheese
+detroit
+anchovy
+chicken bacon ranch
+taco
+spinach
+frozen
+neapolitan
+ham and pineapple
+--- 30
+
+[gem]
+grandma
+new haven
+quattro stagioni
+st. louis style
+clam
+prosciutto and arugula

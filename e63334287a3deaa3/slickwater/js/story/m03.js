@@ -40,7 +40,7 @@
         },
         check: function (mm, dt) {
           var v = mm.cars.van; feel(mm, dt); if (K.in(v)) { mm.drove += K.speed() * dt; if (mm.drove > 60) K.once(mm, 'ride'); }
-          if (!mm.called && mm.drove > 1100) { mm.called = true; K.say(mm, 'van'); K.wanted({ level: 1, easy: true, car: { kind: 'van', color: '#e9e6dc' } }); }
+          if (!mm.called && mm.drove > 1100) { mm.called = true; if (T.flag('decoyvan')) K.say(mm, 'decoy'); else { K.say(mm, 'van'); K.wanted({ level: 1, easy: true, car: { kind: 'van', color: '#e9e6dc' } }); } }
           return K.in(v) && K.near({ x: K.at(TABLE).x, z: K.at(TABLE).z - 22 }, 18) && K.speed() < 3 && K.heat() === 0;
         },
         fail: function (mm) { var v = mm.cars.van; return v && v.dead ? 'The cake went down with the van' : null; } },
@@ -72,7 +72,7 @@
           if (her) K.meter(mm.pins < 3 ? 'Lock' : null, (mm.pins + mm.pin) / 3, mm.room < S.safe); else K.meter('The room', mm.room, mm.room < S.safe);
           if (mm.room < 0.35) K.bark('drift');
           if (mm.sus >= 1) { finish(mm, 'caught'); return false; } if (mm.pins >= 3) { if (!mm.told3) { mm.told3 = true; T.hush(); K.say(mm, 'pin3', { then: function () { finish(mm, 'bestman'); } }); } return false; }
-          if (mm.talkT > S.late) { finish(mm, 'bestman'); return false; }
+          if (mm.talkT > S.late + (T.flag('bestcards') ? 60 : 0)) { finish(mm, 'bestman'); return false; }
           if (!T.busy(1)) { mm.pause -= dt; if (mm.pause <= 0) round(mm); } return false;
         } },
 

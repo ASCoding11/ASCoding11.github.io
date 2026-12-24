@@ -1,0 +1,45 @@
+list: y_sp_niners
+# Name a player who has played for the San Francisco 49ers
+
+[said]
+Christian McCaffrey
+Brock Purdy
+Joe Montana
+--- 3
+Jerry Rice
+George Kittle
+Deebo Samuel
+Nick Bosa
+Colin Kaepernick
+Steve Young
+Brandon Aiyuk
+--- 10
+Fred Warner
+Jimmy Garoppolo
+Trey Lance
+Frank Gore
+Patrick Willis
+Richard Sherman
+Trent Williams
+Vernon Davis
+Terrell Owens
+Deion Sanders
+Alex Smith
+NaVorro Bowman
+Ricky Pearsall
+Charvarius Ward
+Ronnie Lott
+Randy Moss
+Robbie Gould
+Joe Staley
+Raheem Mostert
+Michael Crabtree
+--- 30
+
+[gem]
+Dwight Clark
+Y. A. Tittle
+Roger Craig
+John Taylor
+Jeff Garcia
+Charles Haley

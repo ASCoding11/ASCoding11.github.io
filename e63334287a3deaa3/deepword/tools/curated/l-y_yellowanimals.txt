@@ -1,0 +1,47 @@
+list: y_yellowanimals
+# Name a yellow or golden animal
+
+[said]
+Lion
+Bee
+Duck
+--- 3
+Chick
+Giraffe
+Canary
+Snake
+Fish
+Bird
+Cheetah
+--- 10
+Dog
+Butterfly
+Pufferfish
+Frog
+Lizard
+Goldfish
+Parakeet
+Wasp
+Banana slug
+Seahorse
+Cat
+Leopard
+Python
+Parrot
+Hornet
+Spider
+Snail
+Jellyfish
+Worm
+Koi
+--- 30
+
+[gem]
+Golden lion tamarin
+Boxfish
+Yellow mongoose
+Oriole
+Warbler
+Golden tortoise beetle
+Butterflyfish
+Eyelash viper

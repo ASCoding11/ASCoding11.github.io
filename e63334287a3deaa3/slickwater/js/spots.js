@@ -94,6 +94,84 @@
     if (!b) return null; var s = Math.sin(b[3]), c = Math.cos(b[3]); return { x: b[0] + s * 0.42, y: b[1], z: b[2] + c * 0.42, sx: b[0], sz: b[2], yaw: b[3], pose: 'seat' };
   }
 
+  // Dinner in the street: the tables in the parking lane (js/city/dining.js), four chairs to a floor, by the hour; in the rain only where there is a roof.
+  // They sit in twos, and nobody takes a chair in front of you; when the hour is over they get up and go, a few at a time
+  var DC = [[-1.27, 1], [-0.23, -1], [0.23, 1], [1.27, -1]], tabs = [], tx = 1e9, tz = 1e9, tt = 0, dk = null;
+  function supper(h, r) { return mid(h, 18.5, 22) ? 0.62 : mid(h, 17, 18.5) || mid(h, 22, 23.5) ? 0.34 : r && mid(h, 11, 15) ? 0.5 : mid(h, 11.8, 14.2) ? 0.42 : mid(h, 11, 17) ? 0.14 : 0; }
+  function tables() {
+    var F = G.focus, P = RP.Pool, N = P && P.N; if (!P || !P.near || !P.id || G.time < tt && Math.hypot(F.x - tx, F.z - tz) < 12) return tabs; tt = G.time + 5; tx = F.x; tz = F.z; tabs = [];
+    if (!dk) { dk = {}; [0, 1, 2].forEach(function (k) { if (P.id['deck' + k] != null) dk[P.id['deck' + k]] = k + 1; }); } var rain = wet();
+    P.near(F.x, F.z, 80, function (S, i) { var a = S.a, j = i * N, k = dk[a[j + 7]]; if (!k || rain && k !== 2) return; var c = Math.cos(a[j + 3]), q = Math.sin(a[j + 3]); for (var n = 0; n < 4; n += 2) tabs.push([0, 1].map(function (e) { var l = DC[n + e], u = l[0] + l[1] * 0.42; return { x: a[j] + c * u + q * 0.95, y: a[j + 1] + 0.15, z: a[j + 2] - q * u + c * 0.95, sx: a[j] + c * l[0] + q * 0.95, sz: a[j + 2] - q * l[0] + c * 0.95, yaw: a[j + 3] + l[1] * PI / 2, pose: 'seat' }; })); });
+    return tabs;
+  }
+  function had(q) { for (var i = 0; i < diners.m.length; i++) { var o = diners.m[i].spot; if (o && Math.abs(o.sx - q.sx) + Math.abs(o.sz - q.sz) < 0.4) return true; } return false; }
+  var diners = X.diners = { id: 'diners', m: [], x: 0, z: 0, many: true, stay: true, n: function (h, r) { var k = supper(h, r); return k ? Math.min(34, Math.round(tables().length * 2 * k)) : 0; }, pick: function () {
+    var L = tabs, i, b = null, F = G.focus; for (i = 0; i < 14; i++) { var t = L[Math.floor(Math.random() * L.length)]; if (!t) return null; var d = Math.hypot(t[0].x - F.x, t[0].z - F.z); if (d < 4) continue; var u = had(t[0]), v = had(t[1]); if (u && v) continue; if (u || v) return u ? t[1] : t[0]; if (!b || d < b.d) b = { d: d, p: t[i % 2] }; } return b && b.p; } };
+  X.LIST.push(diners);
+
+  // ------------------------------------------------------------------ what belongs to one street, at its own hour
+  // o: on (the street's name), near [x, z] (a place on that block), sd 1 or -1 (which side), dir (which way it runs on from there, along the street as it is drawn), n(h, rest)
+  //   how 'line'   along the houses, one behind the other, everybody moves up now and then     (step: how far apart, 0.85 m)
+  //       'knots'  in twos and threes who face each other, by the wall and now and then by the curb     (step: 5 m)
+  //       'row'    one by one with their backs to the houses     (step: 1.6 m)
+  // Only where the sidewalk is wide enough to get by; on a narrow one, in twos flat along the houses. pose: what they do, in turn. body: who
+  function street(o) {
+    var L = null, tried = 0, K = o.how, gap = o.step || (K === 'line' ? 0.85 : K === 'knots' ? 5 : 1.6), dir = o.dir || 1, max = o.max || 26, POSE = o.pose || (K === 'line' ? ['text', 'idle', 'talk', 'listen', 'text', 'idle', 'phone'] : K === 'row' ? ['text', 'idle', 'text', 'phone'] : ['talk', 'listen', 'idle']);
+    function lay() {
+      var R = RP.Roads, h = R.near(o.near[0], o.near[1], 45).filter(function (q) { return q.e.name === o.on && q.e.kind === 'street'; }).sort(function (a, b) { return a.d - b.d; })[0], a = {}, c = {}, s, i, w, r; if (!h) return []; var e = h.e, out = []; w = RP.Peds.side(e, o.sd);
+      function put(s, off, yaw, k) { R.at(e, s, o.sd * (w.half + off), a); if (!RP.Collide.ready(a.x, a.z)) return null; var g = W.ground(a.x, a.z, 1.6); if (road(a.x, a.z) || W.blocked(a.x, g.y + 0.3, a.z, 0.3, 1.2)) return false; return { x: a.x, z: a.z, yaw: yaw, pose: POSE[k % POSE.length], body: o.body && o.body[(k * 5 + 1) % o.body.length] }; }
+      for (s = M.clamp(h.s, 8, e.L - 8), i = 0; s > 7 && s < e.L - 7 && out.length < max; s += dir * gap, i++) {
+        r = RP.Peds.range(w, s); if (r[2] < (K === 'knots' ? 0.8 : 1.4)) continue; R.at(e, s, 0, c); var along = c.yaw + (dir > 0 ? PI : 0), q, k;
+        if (K === 'line') { q = put(s, r[1] + 0.12, along + (h01(i, o.near[0]) - 0.5) * 0.5, i); if (q === null) return null; if (q) out.push(q); continue; }
+        if (K === 'row') { q = put(s + (h01(i, 3) - 0.5) * 0.6, r[1] + 0.12, 0, i); if (q === null) return null; if (q) { q.yaw = Math.atan2(c.x - q.x, c.z - q.z) + (h01(i, 5) - 0.5) * 0.8; out.push(q); } continue; }
+        var slim = r[2] < 2.2, m = slim || h01(i, o.near[1]) < 0.55 ? 2 : 3, rad = m === 2 ? 0.45 : 0.6, set = [], off = r[2] > 3.4 && h01(i, 8) < 0.3 ? r[0] + 0.35 : r[1] - rad + 0.15, t = slim ? 0.2 : h01(i, 2) * 6.28; if (slim) off = r[1] + 0.2; for (k = 0; k < m; k++) { var b = t + k * PI * 2 / m; q = put(s + Math.cos(b) * rad, off + Math.sin(b) * rad, 0, k); if (q === null) return null; if (q) set.push(q); }
+        if (set.length === m) { var mx = 0, mz = 0; set.forEach(function (p) { mx += p.x / m; mz += p.z / m; }); set.forEach(function (p) { p.yaw = Math.atan2(mx - p.x, mz - p.z); out.push(p); }); }
+      }
+      return out;
+    }
+    add({ id: o.id, x: o.near[0], z: o.near[1], line: K === 'line', slow: o.slow, low: K !== 'line', street: true, n: function (h, r) { return wet() ? Math.round(o.n(h, r) * (o.wet == null ? 0.3 : o.wet)) : o.n(h, r); }, at: function (i) { if (!L && G.time > tried) { tried = G.time + 1; L = lay(); } return L && L[i] || null; } });
+  }
+  X.street = street; var SUIT = ['nym14', 'nym15', 'nym16', 'nym17', 'nym18', 'nym19', 'nyf13', 'nyf14', 'nyf15', 'nyf16'];
+  function day() { return RP.Clock ? RP.Clock.day % 7 : 3; }
+  // the theatres: in at a quarter to eight, out after half past ten; two matinees a week; Mondays dark (as js/citysound.js has it)
+  function show(h) { var d = day(); if (d === 1) return 0; if (d === 0) return mid(h, 14.1, 15.1) ? 1 : 0; return mid(h, 18.9, 20.1) || (d === 3 || d === 6) && mid(h, 13, 14.1) ? 1 : 0; }
+  function out(h) { var d = day(); if (d === 1) return 0; if (d === 0) return mid(h, 17.3, 18) ? 1 : 0; return mid(h, 22.4, 23.3) || (d === 3 || d === 6) && mid(h, 16.5, 17.2) ? 1 : 0; }
+  function night(h, r, a, b) { return mid(h, a, 24) || mid(h, 0, b) ? (r || day() === 5 ? 1 : 0.65) : 0; }
+  street({ id: 'theatre 45', on: 'W 45 St', near: [-180, -14], sd: 1, dir: 1, how: 'line', n: function (h) { return show(h) * 24; } });
+  street({ id: 'theatre 44', on: 'W 44 St', near: [-180, 66], sd: 1, dir: 1, how: 'line', n: function (h) { return show(h) * 20; } });
+  street({ id: 'stage door', on: 'W 45 St', near: [-215, -14], sd: -1, dir: 1, how: 'knots', step: 3, pose: ['film', 'talk', 'listen'], n: function (h) { return out(h) * 18; } });
+  // dealers in stones settle it on the sidewalk, and on the phone
+  street({ id: 'jewels', on: 'W 47 St', near: [540, -173], sd: 1, dir: 1, how: 'knots', body: SUIT.slice(0, 6), pose: ['talk', 'listen', 'phone'], n: function (h, r) { return mid(h, 10, 17.5) ? (r ? 4 : 15) : 0; } });
+  street({ id: 'jewels too', on: 'W 47 St', near: [540, -173], sd: -1, dir: 1, how: 'knots', body: SUIT.slice(0, 6), pose: ['phone', 'talk', 'listen'], n: function (h, r) { return mid(h, 10, 17.5) ? (r ? 2 : 10) : 0; } });
+  // half of 32nd Street waits for a table
+  street({ id: 'koreatown', on: 'W 32 St', near: [420, 1047], sd: 1, dir: 1, how: 'knots', step: 3.6, pose: ['text', 'talk', 'listen'], n: function (h, r) { return mid(h, 18.5, 24) ? (r ? 20 : 16) : mid(h, 0, 2) ? 10 : mid(h, 12, 14) ? 7 : 0; } });
+  // outside the bars
+  street({ id: 'st marks', on: "St Mark's Pl", near: [1500, 2926], sd: 1, dir: 1, how: 'knots', step: 4.5, n: function (h, r) { return Math.round(16 * night(h, r, 20, 2.5)); } });
+  street({ id: 'ludlow', on: 'Ludlow St', near: [1822, 3740], sd: 1, dir: -1, how: 'knots', step: 4, n: function (h, r) { return Math.round(20 * night(h, r, 21, 3.5)); } });
+  street({ id: 'orchard', on: 'Orchard St', near: [1753, 3727], sd: -1, dir: 1, how: 'knots', step: 5, n: function (h, r) { return Math.round(14 * night(h, r, 21, 3)); } });
+  street({ id: 'macdougal', on: 'MacDougal St', near: [390, 3380], sd: 1, dir: -1, how: 'knots', step: 4, n: function (h, r) { return Math.round(18 * night(h, r, 20, 2.5)); } });
+  street({ id: 'christopher', on: 'Christopher St', near: [87, 3019], sd: 1, dir: 1, how: 'knots', step: 4.5, n: function (h, r) { return Math.round(16 * night(h, r, 19, 2.5)); } });
+  street({ id: 'av a', on: 'Av A', near: [1855, 2985], sd: -1, dir: -1, how: 'knots', step: 6, n: function (h, r) { return Math.round(12 * night(h, r, 21, 3)); } });
+  street({ id: 'ninth av', on: '9 Av', near: [-563, -120], sd: 1, dir: 1, how: 'knots', step: 6, n: function (h, r) { return Math.round(14 * night(h, r, 18.5, 1)); } });
+  // the clubs of the Meatpacking District: a rope, and a list you aren't on
+  street({ id: 'club', on: 'W 14 St', near: [-580, 2449], sd: 1, dir: -1, how: 'line', slow: true, n: function (h, r) { return Math.round(24 * night(h, r, 22.5, 3)); } });
+  // a slice at one in the morning, eaten standing
+  street({ id: 'slice', on: 'Carmine St', near: [215, 3390], sd: 1, dir: 1, how: 'knots', step: 2.6, max: 12, n: function (h, r) { return Math.round(11 * night(h, r, 21.5, 3)); } });
+  // parents before a school, five minutes early
+  street({ id: 'school 78', on: 'E 78 St', near: [1000, -2669], sd: 1, dir: -1, how: 'row', step: 1.3, n: function (h, r) { return r ? 0 : mid(h, 14.6, 15.4) ? 16 : mid(h, 7.9, 8.5) ? 8 : 0; } });
+  street({ id: 'school 11', on: 'W 11 St', near: [240, 2713], sd: 1, dir: -1, how: 'row', step: 1.4, n: function (h, r) { return r ? 0 : mid(h, 14.6, 15.4) ? 14 : mid(h, 7.9, 8.5) ? 7 : 0; } });
+  // ten minutes off the trading floor
+  street({ id: 'floor', on: 'Broad St', near: [885, 6040], sd: 1, dir: -1, how: 'knots', body: SUIT, pose: ['phone', 'talk', 'listen'], n: function (h, r) { return r ? 0 : mid(h, 9.5, 16.5) ? 10 : mid(h, 16.5, 18.5) ? 14 : 0; } });
+  // SoHo stands in line for shoes, Mulberry Street for pastry, Houston Street for a sandwich, Bayard Street for dumplings
+  street({ id: 'drop', on: 'Greene St', near: [752, 3800], sd: 1, dir: 1, how: 'line', slow: true, n: function (h, r) { return mid(h, 9.5, 14) ? (r ? 24 : 12) : mid(h, 14, 18) && r ? 12 : 0; } });
+  street({ id: 'pastry', on: 'Mulberry St', near: [1207, 4200], sd: -1, dir: -1, how: 'line', n: function (h, r) { return mid(h, 19, 23) ? (r ? 14 : 9) : r && mid(h, 13, 19) ? 9 : 0; } });
+  street({ id: 'sandwich', on: 'E Houston St', near: [1770, 3509], sd: 1, dir: -1, how: 'line', n: function (h, r) { return mid(h, 12, 15) ? (r ? 20 : 10) : mid(h, 18.5, 23) ? (r ? 18 : 10) : 0; } });
+  street({ id: 'dumplings', on: 'Mott St', near: [1318, 4610], sd: 1, dir: -1, how: 'line', n: function (h, r) { return mid(h, 11.5, 14) || mid(h, 17.5, 21) ? (r ? 13 : 9) : 0; } });
+  // the galleries open their new shows together: wine on the sidewalk
+  street({ id: 'opening', on: 'W 24 St', near: [-880, 1675], sd: 1, dir: -1, how: 'knots', step: 3.4, n: function (h) { return day() === 4 && mid(h, 18, 20.6) ? 24 : 0; } });
+  // Canal Street haggles
+  street({ id: 'canal', on: 'Canal St', near: [978, 4435], sd: 1, dir: 1, how: 'knots', step: 3.2, n: function (h, r) { return mid(h, 11, 19.5) ? (r ? 18 : 13) : 0; } });
+
   // Who waits at a bus stop is js/idlers.js's; who gets in and out of the bus, js/stops.js's.
 
   // ------------------------------------------------------------------ filling them
@@ -114,10 +192,10 @@
   function loose(o) { return o.many || o.walk || o.low; }
   function room(o) { var w = RP.Peds.want(), all = Math.round(w * 0.66) - men.length; return loose(o) ? Math.min(all, Math.round(w * 0.36) - lows) : Math.min(all, Math.round(w * 0.55) - men.length + lows); }   // (lines and steps, and plazas and benches, each have a share; a third at least walk down the street)
   function fill(o, n) {
-    var i, j, p = null, m; if (o.m.length >= n || room(o) <= 0) return false; if (o.many || o.walk) { i = 0; p = o.walk ? from(o) : seat(); } else for (i = 0; i < n + 6; i++) { for (j = 0; j < o.m.length; j++) if (o.m[j].spot.i === i) break; if (j === o.m.length && (p = o.at(i))) break; }
+    var i, j, p = null, m; if (o.m.length >= n || room(o) <= 0) return false; if (o.many || o.walk) { i = 0; p = o.walk ? from(o) : o.pick ? o.pick() : seat(); } else for (i = 0; i < n + 6; i++) { for (j = 0; j < o.m.length; j++) if (o.m[j].spot.i === i) break; if (j === o.m.length && (p = o.at(i))) break; }
     if (!p) return false; var d = Math.hypot(p.x - G.focus.x, p.z - G.focus.z); if (d > IN + 20 || !RP.Collide.ready(p.x, p.z)) return false;
     if (fresh > 4.2 || d > 75 || !sees(p.x, 1.3, p.z) && d > 14) { if (!swap()) return false; m = RP.Peds.add({ x: p.x, z: p.z, y: p.y, yaw: p.yaw }, { keep: true, mood: 'stand', pose: p.pose, body: p.body }); if (!m) return false; take(o, i, p, m); settle(m, p); return true; }
-    if (Math.random() < 0.25 && (m = passer(p))) { take(o, i, p, m); walkTo(m, p); return true; } return false;
+    if (!o.stay && Math.random() < 0.25 && (m = passer(p))) { take(o, i, p, m); walkTo(m, p); return true; } return false;
   }
   // one more here is one less elsewhere: somebody out of your sight, or anybody when you have only just come
   X.swap = swap; function swap() { var L = RP.Peds.list, i, m; if (L.length < RP.Peds.room()) return true; for (i = 0; i < 30; i++) { m = L[Math.floor(Math.random() * L.length)]; if (!m.keep && !m.call && !m.scene && m.state !== 'down' && (fresh > 4.2 || !m.seen)) { RP.Peds.remove(m); return true; } } return false; }
@@ -135,13 +213,13 @@
       var F = G.focus, P = RP.Peds, i, o, m; if (!P || !P.list) return; if (Math.hypot(F.x - lx, F.z - lz) > 60) fresh = 5; lx = F.x; lz = F.z; fresh -= dt; if ((T -= dt) > 0) return; T = fresh > 4.2 ? 0 : 0.12; X.n = men.length;
       for (i = men.length - 1; i >= 0; i--) {   // frightened, hit, gone, or a long time there: on with their own lives
         m = men[i]; var s = m.spot, d = Math.hypot(m.pos.x - F.x, m.pos.z - F.z); if (m.gone) { forget(m); continue; } if (m.state !== 'act' && m.state !== 'to') { leave(m); continue; }
-        if (d > OUT || (s.o.many || s.o.walk) && d > 85 && !m.seen) { forget(m); P.remove(m); continue; } s.t += 0.12; if (d < 80 && s.t > (s.ok || 0) && m.state === 'act') { s.ok = s.t + 4; if (s.p.y == null && W.blocked(m.pos.x, m.pos.y + 0.35, m.pos.z, 0.2, 1.1)) { if (m.seen) leave(m); else { forget(m); P.remove(m); } continue; } } if (X.off || !s.o.line && s.t > s.left && m.state === 'act') { if (m.seen || d < 30) { if (d < 60) leave(m); else s.t = 0; } else s.t = 0; }
+        if (d > OUT || (s.o.many || s.o.walk) && d > 85 && !m.seen) { forget(m); P.remove(m); continue; } s.t += 0.12; if (d < 80 && s.t > (s.ok || 0) && m.state === 'act') { s.ok = s.t + 4; if (s.p.y == null && W.blocked(m.pos.x, m.pos.y + 0.35, m.pos.z, 0.2, 1.1)) { if (m.seen) leave(m); else { forget(m); P.remove(m); } continue; } } if (s.o.stay) { s.t = 0; continue; } if (X.off || !s.o.line && s.t > s.left && m.state === 'act') { if (m.seen || d < 30) { if (d < 60) leave(m); else s.t = 0; } else s.t = 0; }
       }
       if (X.off) return; var h = hour(), r = rest(), tries = fresh > 0 ? 40 : 2, t0 = performance.now();
       if (fresh > 0) for (i = 0; i < X.LIST.length; i++) { o = X.LIST[i]; if (o.many || o.walk || o.low || !here(o)) continue; while (performance.now() - t0 < 2.5 && fill(o, X.want(o, h, r))); }   // you have just come: the lines and the steps first
       while (tries-- > 0 && performance.now() - t0 < 2.5) {
         for (i = 0; i < X.LIST.length; i++) if (here(o = X.LIST[turn = (turn + 1) % X.LIST.length])) break; if (i === X.LIST.length) break; if (o.walk && o.tried < o.max) { net(o); if (fresh > 0) net(o); } var n = X.want(o, h, r); fill(o, n);
-        if (o.m.length > n + 1) { m = o.m[o.m.length - 1]; if (!m.seen && m.near > 30) { forget(m); P.remove(m); } else if (m.state === 'act') leave(m); }
+        if (o.m.length > n + 1 && !(o.stay && G.time < (o.next || 0) && G.time > (o.next || 0) - 20)) { m = o.m[o.m.length - 1]; if (o.stay) o.next = G.time + 9 / (o.m.length - n); if (!m.seen && m.near > 30) { forget(m); P.remove(m); } else if (m.state === 'act') leave(m); }
         if (o.line && fresh <= 0 && o.m.length && G.time > (o.next || 0)) { o.next = G.time + (o.slow ? 16 : 9) + Math.random() * 12; up(o); }
       }
     } });

@@ -1,0 +1,47 @@
+list: y_sp_baseballgear
+# Name something you would use or wear for baseball or softball
+
+[said]
+bat
+glove
+ball
+--- 3
+helmet
+cleats
+hat
+jersey
+bases
+pants
+catcher's mask
+--- 10
+batting gloves
+chest protector
+shin guards
+socks
+belt
+home plate
+tee
+catcher's mitt
+sunflower seeds
+eye black
+cup
+pitching machine
+sunglasses
+softball
+scorebook
+pine tar
+sliding shorts
+bat bag
+water bottle
+bubble gum
+--- 30
+
+[gem]
+donut
+rosin bag
+fungo bat
+pitcher's rubber
+elbow guard
+stirrups
+bat grip tape
+glove oil

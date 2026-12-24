@@ -1,0 +1,44 @@
+list: y_sc_springs
+# Name something with a spring in it
+
+[said]
+bed
+trampoline
+pen
+--- 3
+Slinky
+car
+clock
+pogo stick
+couch
+stapler
+toy
+--- 10
+jack-in-the-box
+watch
+mousetrap
+diving board
+toaster
+clothespin
+door
+pinball machine
+chair
+shoes
+scale
+Nerf gun
+garage door
+keyboard
+bike
+screen door
+doorbell
+truck
+
+[gem]
+mechanical pencil
+cuckoo clock
+Olympic vault springboard
+retractable dog leash
+piano
+Pez dispenser
+umbrella
+playground rider

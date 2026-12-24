@@ -1,0 +1,38 @@
+list: y_g_okks
+# Name a city or town in Oklahoma, Kansas or Arkansas
+
+[said]
+Oklahoma City
+Tulsa
+Wichita
+--- 3
+Little Rock
+Kansas City
+Topeka
+Norman
+Fayetteville
+Lawrence
+Bentonville
+--- 10
+Stillwater
+Hot Springs
+Dodge City
+Fort Smith
+Edmond
+Manhattan
+Texarkana
+Overland Park
+Jonesboro
+Enid
+Broken Arrow
+Lawton
+Muskogee
+Salina
+Pine Bluff
+
+[gem]
+Pawhuska
+Eureka Springs
+Hope
+Liberal
+Tahlequah

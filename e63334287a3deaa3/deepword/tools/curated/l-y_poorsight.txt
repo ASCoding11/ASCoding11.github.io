@@ -1,0 +1,43 @@
+list: y_poorsight
+# Name an animal that cannot see well, or that has no eyes at all
+
+[said]
+Bat
+Mole
+Worm
+--- 3
+Rhino
+Jellyfish
+Starfish
+Snake
+Mouse
+Dog
+Naked mole rat
+--- 10
+Bull
+Elephant
+Clam
+Cow
+Coral
+Sponge
+Deer
+Horse
+Ant
+Rat
+Slug
+Sea urchin
+Pig
+Skunk
+Star-nosed mole
+Snail
+Hedgehog
+
+[gem]
+Olm
+Caecilian
+Blind snake
+Hagfish
+Golden mole
+Ganges river dolphin
+Yeti crab
+Texas blind salamander

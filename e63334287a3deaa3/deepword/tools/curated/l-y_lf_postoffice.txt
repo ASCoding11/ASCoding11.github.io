@@ -1,0 +1,52 @@
+list: y_lf_postoffice
+# Name something you'd see at a post office
+
+[said]
+Mail
+Stamps
+Boxes
+--- 3
+Mailman
+Envelopes
+People
+Mail truck
+Line
+Mailbox
+Tape
+--- 10
+Counter
+Scale
+Pens
+Cards
+Computer
+Trucks
+Desk
+Bags
+American flag
+Bubble wrap
+Cash register
+Labels
+Chairs
+Paper
+Passport photos
+Money
+Clock
+Door
+Signs
+Trash can
+--- 30
+
+[lure]
+Packing peanuts
+Bills
+Blue collection box
+Priority mail box
+Barcode scanner
+
+[gem]
+Rubber stamp
+Pen on a chain
+Mail slot
+Change-of-address form
+Wanted posters
+Customs form

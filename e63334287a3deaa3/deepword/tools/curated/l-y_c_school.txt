@@ -1,0 +1,43 @@
+list: y_c_school
+# Name a made-up school, or a real-sounding school from a show, movie, book or game
+
+[said]
+Hogwarts
+East High
+Rydell High
+--- 3
+Bayside High
+Xavier's School for Gifted Youngsters
+Monsters University
+Nevermore Academy
+Springfield Elementary
+Boating School
+Westview High
+--- 10
+Beauxbatons
+Durmstrang
+Hawkins Middle School
+Hollywood Arts
+Sky High
+Crunchem Hall
+Abbott Elementary
+William McKinley High
+Midtown High
+Shiz University
+Auradon Prep
+Wayside School
+Ridgeway Junior High
+Hawkins High School
+Riverdale High
+Degrassi High
+UA High School
+Greendale Community College
+Horace Green Prep
+
+[gem]
+Miss Cackle's Academy for Witches
+Lowood
+Third Street School
+Starfleet Academy
+Ilvermorny
+Walkerville Elementary School

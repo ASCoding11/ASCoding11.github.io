@@ -1,0 +1,43 @@
+list: y_b_name
+# Name a book with a person's name in its title
+
+[said]
+Harry Potter and the Sorcerer's Stone
+Percy Jackson and the Lightning Thief
+Matilda
+--- 3
+Charlie and the Chocolate Factory
+Charlotte's Web
+Alice's Adventures in Wonderland
+James and the Giant Peach
+Peter Pan
+The Great Gatsby
+Junie B. Jones
+--- 10
+Harry Potter and the Chamber of Secrets
+Frankenstein
+Coraline
+Winnie-the-Pooh
+Tom Sawyer
+Huckleberry Finn
+Pippi Longstocking
+Oliver Twist
+Amelia Bedelia
+Jane Eyre
+Anne of Green Gables
+Harold and the Purple Crayon
+Stuart Little
+Fantastic Mr. Fox
+Curious George
+Sherlock Holmes
+Diary of Anne Frank
+Judy Moody
+Harry Potter and the Goblet of Fire
+
+[gem]
+Madeline
+Harriet the Spy
+Robinson Crusoe
+Mrs. Frisby and the Rats of NIMH
+Ella Enchanted
+Mr. Popper's Penguins

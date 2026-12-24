@@ -1,0 +1,57 @@
+list: y_lf_hwexcuse
+# Name an excuse for not doing your homework
+
+[said]
+My dog ate it
+I forgot
+I was sick
+--- 3
+I lost it
+I left it at home
+I was busy
+Didn't understand it
+I was tired
+I fell asleep
+No time
+--- 10
+Left it in my locker
+Family emergency
+Didn't know we had homework
+Computer broke
+No internet
+Power went out
+I was absent
+Soccer practice
+My little brother ripped it
+Printer broke
+Grandma died
+I was at the hospital
+It got wet
+Left it on the bus
+I didn't want to
+Babysitting
+Lazy
+I had a game
+Vacation
+Forgot my book
+--- 30
+
+[lure]
+My cat peed on it
+I was at a birthday party
+Didn't have a pencil
+House burned down
+I did it but forgot to turn it in
+My mom forgot to put it in my backpack
+I was grounded
+The website crashed
+
+[gem]
+I thought it was due tomorrow
+Aliens took it
+It blew away
+My mom threw it away
+It's opposite day
+I was saving paper
+It was used as toilet paper
+It went through the wash

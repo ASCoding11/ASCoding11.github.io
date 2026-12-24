@@ -1,0 +1,38 @@
+list: y_turkeyduck
+# Name a dish or food made with turkey, duck or other birds (not chicken)
+
+[said]
+turkey sandwich
+thanksgiving turkey
+turkey burger
+--- 3
+turkey leg
+turkey bacon
+turkey soup
+peking duck
+roast duck
+turkey club
+turkey and gravy
+--- 10
+turkey chili
+turkey meatballs
+turkey wrap
+duck soup
+turkey sausage
+turkey jerky
+smoked turkey
+fried turkey
+ground turkey tacos
+turkey pot pie
+turkey and cheese
+turkey tetrazzini
+roast goose
+turkey sub
+quail
+
+[gem]
+turducken
+duck confit
+duck a l'orange
+foie gras
+hot brown

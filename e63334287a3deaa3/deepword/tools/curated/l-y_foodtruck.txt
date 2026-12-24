@@ -1,0 +1,44 @@
+list: y_foodtruck
+# Name something you could buy from a food truck
+
+[said]
+tacos
+burger
+hot dogs
+--- 3
+pizza
+ice cream
+burrito
+french fries
+quesadilla
+nachos
+chicken
+--- 10
+gyro
+sandwich
+grilled cheese
+soda
+barbecue
+pretzel
+funnel cake
+water
+chicken tenders
+kebab
+sushi
+popsicles
+corn dogs
+lemonade
+donuts
+churros
+wings
+philly cheesesteak
+coffee
+ramen
+--- 30
+
+[gem]
+arepa
+banh mi
+birria tacos
+elote
+lobster roll

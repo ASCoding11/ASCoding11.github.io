@@ -1,0 +1,39 @@
+list: y_fishdish
+# Name a dish made with fish
+
+[said]
+fish and chips
+tuna sandwich
+fish sticks
+--- 3
+sushi
+salmon
+fish tacos
+filet o fish
+tuna melt
+fried fish
+tuna casserole
+--- 10
+fried catfish
+poke
+sashimi
+smoked salmon
+caesar salad
+clam chowder with fish
+fish curry
+blackened fish
+tuna steak
+salmon burger
+fish soup
+baked cod
+tilapia
+ceviche
+anchovy pizza
+california roll
+
+[gem]
+bouillabaisse
+nicoise salad
+gravlax
+escabeche
+kedgeree

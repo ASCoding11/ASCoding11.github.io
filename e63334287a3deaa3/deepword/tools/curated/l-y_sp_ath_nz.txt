@@ -1,0 +1,47 @@
+list: y_sp_ath_nz
+# Name an athlete from New Zealand
+
+[said]
+Jonah Lomu
+Steven Adams
+Dan Carter
+--- 3
+Richie McCaw
+Lydia Ko
+Israel Adesanya
+Kane Williamson
+Brendon McCullum
+Beauden Barrett
+Valerie Adams
+--- 10
+Lisa Carrington
+Sonny Bill Williams
+Chris Wood
+Scott Dixon
+Liam Lawson
+Ardie Savea
+Portia Woodman
+Hamish Kerr
+Lewis Clareburt
+Trent Boult
+Tim Southee
+Joseph Parker
+Sophie Devine
+Kieran Read
+Jordie Barrett
+Zoi Sadowski-Synnott
+Winston Reid
+Eliza McCartney
+Nico Porteous
+Aaron Smith
+--- 30
+
+[gem]
+Bruce McLaren
+Edmund Hillary
+Peter Snell
+Tom Walsh
+Mahe Drysdale
+Danyon Loader
+Richard Hadlee
+Brendon Hartley

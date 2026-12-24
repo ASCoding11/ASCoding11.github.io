@@ -1,0 +1,45 @@
+list: y_sp_mma
+# Name a famous martial artist or MMA fighter
+
+[said]
+Bruce Lee
+Jackie Chan
+Chuck Norris
+--- 3
+Jet Li
+Khabib Nurmagomedov
+Ronda Rousey
+Israel Adesanya
+Anderson Silva
+Dustin Poirier
+Georges St-Pierre
+--- 10
+Donnie Yen
+Kamaru Usman
+Max Holloway
+Alex Pereira
+Francis Ngannou
+Sean O'Malley
+Amanda Nunes
+Holly Holm
+Islam Makhachev
+Jean-Claude Van Damme
+Zhang Weili
+Royce Gracie
+Charles Oliveira
+Justin Gaethje
+Michelle Yeoh
+Ilia Topuria
+Michael Bisping
+Randy Couture
+Tony Jaa
+
+[gem]
+Ip Man
+Jigoro Kano
+Gichin Funakoshi
+Cynthia Rothrock
+Helio Gracie
+Teddy Riner
+Kayla Harrison
+Morihei Ueshiba

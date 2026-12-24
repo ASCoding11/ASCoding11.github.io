@@ -1,0 +1,41 @@
+list: y_sp_defender
+# Name a famous NFL defensive player
+
+[said]
+JJ Watt
+Aaron Donald
+TJ Watt
+--- 3
+Deion Sanders
+Myles Garrett
+Micah Parsons
+Nick Bosa
+Von Miller
+Troy Polamalu
+Richard Sherman
+--- 10
+Khalil Mack
+Luke Kuechly
+Jalen Ramsey
+Reggie White
+Maxx Crosby
+Patrick Willis
+Sauce Gardner
+Ed Reed
+Brian Urlacher
+Bobby Wagner
+Joey Bosa
+Fred Warner
+Chris Jones
+Michael Strahan
+Ndamukong Suh
+Terrell Suggs
+Junior Seau
+
+[gem]
+Mean Joe Greene
+Mike Singletary
+Deacon Jones
+Jack Lambert
+Ronnie Lott
+Bruce Smith

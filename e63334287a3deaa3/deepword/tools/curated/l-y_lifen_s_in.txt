@@ -1,0 +1,55 @@
+list: y_lifen_s_in
+# Name an Indian last name (like Patel)
+
+[said]
+Patel
+Singh
+Kumar
+--- 3
+Gupta
+Sharma
+Shah
+Khan
+Reddy
+Desai
+Gandhi
+--- 10
+Mehta
+Agarwal
+Jain
+Joshi
+Verma
+Das
+Rao
+Nair
+Kapoor
+Kohli
+Chopra
+Iyer
+Mishra
+Modi
+Malhotra
+Bose
+Chatterjee
+Banerjee
+Bhatt
+Khanna
+--- 30
+
+[lure]
+Nahasapeemapetilon
+Sundar
+Koothrappali
+Dhoni
+Pichai
+Ramaswamy
+
+[gem]
+Mukherjee
+Srinivasan
+Krishnamurthy
+Tendulkar
+Chaudhary
+Ramanujan
+Chakraborty
+Venkatesan

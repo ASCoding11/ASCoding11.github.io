@@ -1,0 +1,47 @@
+list: y_sc_vines
+# Name a vine or climbing plant
+
+[said]
+ivy
+grape
+poison ivy
+--- 3
+pumpkin
+tomato
+watermelon
+honeysuckle
+cucumber
+green beans
+wisteria
+--- 10
+kudzu
+morning glory
+jungle vine
+squash
+jasmine
+climbing rose
+peas
+beanstalk
+pothos
+clematis
+zucchini
+cantaloupe
+kiwi
+passion fruit
+sweet pea
+bougainvillea
+hops
+blackberry
+Devil's Snare
+pepper
+--- 30
+
+[gem]
+vanilla
+Boston ivy
+dragon fruit
+luffa
+cat's claw
+Virginia creeper
+chayote
+moonflower

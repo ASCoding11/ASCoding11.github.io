@@ -1,0 +1,52 @@
+list: y_lf_locker
+# Name something you'd find in a school locker
+
+[said]
+Books
+Backpack
+Lock
+--- 3
+Pencils
+Jacket
+Notebooks
+Mirror
+Shoes
+Binders
+Folders
+--- 10
+Pictures
+Lunch
+Food
+Clothes
+Papers
+Magnets
+Pens
+Homework
+Gym shoes
+Stickers
+Posters
+Calculator
+Water bottle
+Trash
+Hat
+Umbrella
+Computer
+Deodorant
+Markers
+Sweatshirt
+--- 30
+
+[lure]
+Gym bag
+Perfume
+Hairbrush
+Headphones
+Tissues
+
+[gem]
+A nerd
+Love note
+Lip gloss mirror
+Moldy sandwich
+Class schedule
+Mini whiteboard

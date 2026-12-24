@@ -1,0 +1,47 @@
+/*
+ * Wreckers on watch (SR.Guard): the brain for chapter 1. They walk their rounds, look about, listen, and see by lamplight:
+ * how far off they notice Kit depends on how brightly Kit is lit, how low Kit is, and how fast Kit moves.
+ *
+ *   m = SR.Foes.man('lampman', x, y, z, { brain: SR.Guard.brain, route: [[x, z, wait, yaw], ...], sight: 1 })
+ *   m.see 0..1 how sure he is · m.gm 'round' | 'hm' (heard or half saw something) | 'look' (searching) | 'chase' | 'post'
+ *   events: 'hm'(m) 'spotted'(m) 'lost'(m) 'caught'(m)
+ */
+(function () {
+  'use strict';
+  var M = SR.M, G = SR.G, W = SR.W, V3 = THREE.Vector3, Gd = SR.Guard = { on: true, calm: false }, v = new V3();
+  // how sure of it he gets in a second (0: cannot see Kit at all)
+  Gd.sight = function (m, P) {
+    if (P.dead || P.unseen || Gd.calm) return 0; var dx = P.pos.x - m.pos.x, dz = P.pos.z - m.pos.z, d = Math.hypot(dx, dz), dy = P.pos.y - m.pos.y; if (d > 24 || Math.abs(dy) > 5) return 0;
+    var lk = m.yaw + (m.lookA || 0), a = Math.abs(M.wrap(Math.atan2(dx, dz) - lk)), half = d < 2.2 ? 1.9 : 1.02; if (a > half) return 0; var lit = P.lit, R = (2.6 + 15 * lit) * (P.crouch ? .72 : 1) * (P.spd > 3 ? 1.25 : P.spd < .2 ? .85 : 1) * (m.o.sight || 1) * (m.gm === 'look' ? 1.25 : m.gm === 'chase' ? 1.8 : 1); if (d > R) return 0;
+    var hy = P.crouch ? .75 : 1.45; if (!W.los(m.pos.x, m.pos.y + 1.62, m.pos.z, P.pos.x, P.pos.y + hy, P.pos.z)) return 0; var near = 1 - d / R; return (.24 + 2.7 * near * near) * (a > .7 ? .5 : 1) * SR.diff().acc / SR.diff().react * (d < 1.6 ? 3 : 1);
+  };
+  function goto(m, x, z, sp, near) { return m.go(x, z, sp, near); }
+  function set(m, g) { if (m.gm === g) return; m.gm = g; m.gt = 0; }
+  Gd.brain = function (m, dt) {
+    var P = G.player, D = m.D; m.gt = (m.gt || 0) + dt; m.aimP = -.08; if (!m.gm) { m.gm = 'round'; m.ri = 0; m.see = 0; m.lookT = 0; }
+    if (G.cine || !P || P.kind !== 'foot') { m.see = 0; m.lookA = M.damp(m.lookA || 0, 0, 4, dt); m.aimYaw = m.lookA; if (m.script) m.script(m, dt); return; }
+    if (m.script && m.script(m, dt)) { m.see = Math.max(0, m.see - dt); return; }
+    var s = Gd.sight(m, P); m.see = s > 0 ? Math.min(1, m.see + s * dt) : Math.max(0, m.see - dt * (m.gm === 'round' ? .42 : .22)); if (s > 0) { m.sx = P.pos.x; m.sz = P.pos.z; m.lastSee = G.time; }
+    if (m.see >= 1 && m.gm !== 'chase') { set(m, 'chase'); m.armed = 1; SR.emit('spotted', m); others(m); }
+    else if (m.see > .32 && m.gm === 'round') { set(m, 'hm'); m.stop(); m.turnTo(m.sx, m.sz); SR.emit('hm', m); }
+    if (m.gm === 'round') { m.strafe = false; m.armed = 0; round(m, dt); }
+    else if (m.gm === 'hm') { m.armed = 0; m.lookA = M.damp(m.lookA || 0, 0, 5, dt); if (m.gt < .9) { m.stop(); m.turnTo(m.sx, m.sz); m.strafe = true; } else { m.strafe = false; if (!m.path && !m.there) { m.there = goto(m, m.sx, m.sz, D.walk * 1.15, 1.0) ? 1 : 2; } if (!m.path && m.there) { m.there = 0; set(m, 'look'); m.lookN = 0; m.stop(); } } }
+    else if (m.gm === 'look') { look(m, dt, .62); if (!m.path && m.lookT <= 0) { if (m.lookN++ < 2) { var a = Math.random() * 6.28, r = M.rnd(2, 5); if (!goto(m, m.pos.x + Math.sin(a) * r, m.pos.z + Math.cos(a) * r, D.walk)) m.stop(); m.lookT = M.rnd(1.6, 2.6); } else { set(m, 'round'); SR.emit('lost', m, 'bored'); } } else if (!m.path) m.lookT -= dt; }
+    else if (m.gm === 'chase') {
+      m.strafe = false; m.lookA = 0; var d = Math.hypot(P.pos.x - m.pos.x, P.pos.z - m.pos.z), seen = G.time - (m.lastSee || 0) < .35; if (seen || m.gt < .8) { m.sx = P.pos.x; m.sz = P.pos.z; } m.cT = (m.cT || 0) - dt; if (m.cT <= 0) { m.cT = .22; goto(m, m.sx, m.sz, D.run, .6); }
+      if (d < 1.15 && Math.abs(P.pos.y - m.pos.y) < 1.4 && !P.unseen) { SR.emit('caught', m); m.stop(); return; } if (!seen && G.time - (m.lastSee || 0) > 1.2 && !m.path) { set(m, 'look'); m.lookN = 0; m.lookT = 1; m.see = .6; SR.emit('lost', m, 'hid'); }
+    }
+    m.aimYaw = m.lookA || 0;
+  };
+  function look(m, dt, w) { m.lookPh = (m.lookPh || Math.random() * 6) + dt * 1.25; m.lookA = M.damp(m.lookA || 0, Math.sin(m.lookPh) * w, 3, dt); }
+  function round(m, dt) {
+    var R = m.o.route; if (!R || !R.length) { m.want = m.face0; look(m, dt, .75); return; } var p = R[m.ri % R.length]; if (m.lookT > 0) { m.lookT -= dt; if (p[3] != null) { m.want = p[3]; } look(m, dt, .7); if (m.lookT <= 0) m.ri++; return; }
+    m.lookA = M.damp(m.lookA || 0, Math.sin(m.t * .8) * .18, 3, dt); if (!m.path) { if (Math.hypot(m.pos.x - p[0], m.pos.z - p[1]) < .7) { m.stop(); m.lookT = p[2] || .01; if (!p[2]) m.ri++; } else if (!goto(m, p[0], p[1], m.o.pace || m.D.walk, .3)) m.ri++; }
+  }
+  function others(m) { G.foes.forEach(function (f) { if (f === m || !f.alive || !f.gm || f.gm === 'chase' || f.o.brain !== Gd.brain) return; if (Math.hypot(f.pos.x - m.pos.x, f.pos.z - m.pos.z) < 17) { f.sx = m.sx; f.sz = m.sz; f.see = Math.max(f.see, .5); f.there = 0; set(f, 'hm'); f.gt = .6; } }); }
+  SR.on('noise', function (at, r, by) {
+    if (!Gd.on || Gd.calm || !by || by.kind !== 'foot') return; G.foes.forEach(function (m) { if (!m.alive || m.o.brain !== Gd.brain || m.gm === 'chase' || m.rag) return; var d = Math.hypot(at.x - m.pos.x, at.z - m.pos.z); if (d > r) return; if (!W.los(m.pos.x, m.pos.y + 1.5, m.pos.z, at.x, at.y + .5, at.z)) d *= 1.7; if (d > r) return; var bolt = at !== by.pos;
+      if (!bolt && m.gm === 'hm' && m.gt < 1.5) return; m.sx = at.x; m.sz = at.z; m.there = 0; if (!bolt) m.see = Math.max(m.see, .34); var was = m.gm; set(m, 'hm'); m.gt = bolt ? 0 : .2; m.stop(); if (was === 'round') SR.emit('hm', m); });
+  });
+  Gd.reset = function (m) { m.gm = 'round'; m.see = 0; m.there = 0; m.lookT = 0; m.stop(); };
+})();

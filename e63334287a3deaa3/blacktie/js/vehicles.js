@@ -136,11 +136,11 @@
         a.shotT = 0.09; a.burst--;
         _a.set(v.pos.x, v.pos.y + 1.15, v.pos.z); _b.set(p.pos.x, p.pos.y + 1.0, p.pos.z).sub(_a).normalize();
         v.box.off = true; RP.Combat.fire(a, _a.clone().addScaledVector(_b, 1.2), _b.clone(), CGUN, { spread: 3.2 + Math.abs(v.v) * 0.12 + (p.vehicle ? Math.abs(p.vehicle.v) * 0.1 : 0), dmgMul: 0.6 }); v.box.off = false;
-        RP.FX.muzzle(_a.clone().addScaledVector(_b, 1.2), _b, false); RP.Audio.shot('smg', _a.clone(), { gain: 0.8 });
+        RP.FX.muzzle(_a.clone().addScaledVector(_b, 1.2), _b, false); RP.Audio.shot('smg', _a.clone(), { by: v });
         if (a.burst === 0) a.gunT = 1.7 + Math.random() * 1.7;
       }
     } else if (a.gunT <= 0 && dP < 75 && W.los(v.pos.x, v.pos.y + 1.2, v.pos.z, p.pos.x, p.pos.y + 1.1, p.pos.z)) { a.burst = 4 + Math.floor(Math.random() * 4); a.shotT = 0; }
-    if (v.hit > 8) { v.hp -= v.hit * 2; if (v.hp <= 0) kill(v); } v.hit = 0;
+    if (v.hit > 3) RP.Audio.crash(v.pos, v.hit * 0.11); if (v.hit > 8) { v.hp -= v.hit * 2; if (v.hp <= 0) kill(v); } v.hit = 0;
   }
   // take one vehicle out of the world (traffic leaving)
   V.remove = function (v) {
@@ -150,7 +150,7 @@
   };
   V.clear = function () {
     V.list.forEach(function (v) { if (v.g.parent) v.g.parent.remove(v.g); v.box.off = true; });
-    V.list = []; stopEngine(); RP.Sea.calm();
+    V.list = []; _one = null; RP.Sea.calm();
   };
   function cellsOf(b) {
     var out = [], gx0 = Math.floor((b.x - b.r) / CELL), gx1 = Math.floor((b.x + b.r) / CELL), gz0 = Math.floor((b.z - b.r) / CELL), gz1 = Math.floor((b.z + b.r) / CELL);
@@ -174,26 +174,27 @@
   V.near = function (p) {
     var best = null, bd = 2.3;
     V.list.forEach(function (v) {
-      if (v.driver || v.dead || (v.traffic && Math.abs(v.v) > 3)) return;
+      if (v.driver || v.dead || (v.ai && !v.ai.out) || (v.traffic && Math.abs(v.v) > 3)) return;
       var d = Math.min(doorPoint(v, _dp).distanceTo(p.pos), Math.hypot(v.pos.x - p.pos.x, v.pos.z - p.pos.z) - v.ty.wid / 2);
       if (Math.abs(v.pos.y - p.pos.y) < (v.ty.water ? 2.6 : 1.8) && d < bd) { bd = d; best = v; }   // (a launch rides 1.7 m under a quay and bobs)
     });
     return best;
   };
+  // what can be used at the wheel: one-handed guns and SMGs
+  V.fits = function (id) { var d = RP.Weapons.DEFS[id]; return !!d && (d.oneHand && !d.melee || d.cat === 'smg' || !!d.unarmed); };
   V.enter = function (p, v) {
     if (p.state !== 'move' || v.driver || p.st < 0.3) return false;   // (not on the frame you got out)
+    var cold = !v.traffic && !v.ai;
     if (v.traffic && RP.Traffic) RP.Traffic.eject(v, p.pos);           // the driver is pulled out and runs
     v.driver = p; p.vehicle = v; RP.Player.setState(p, 'drive');
     v.box.see = true;   // sight passes through the glass to the driver (bullets still hit the bodywork; see onHit)
-    p.speed = 0; p.cover = null; p.reload = null; p.melee = null; p.stealth = false; p.sprinting = false;
-    // only one-handed guns and SMGs can be used at the wheel
-    var d = RP.Weapons.DEFS[p.cur];
-    if (!(d.oneHand && !d.melee) && d.cat !== 'smg') {
+    p.speed = 0; p.cover = null; p.reload = null; p.melee = null; p.stealth = false; p.sprinting = false; RP.Player.dropThrow(p);
+    if (!V.fits(p.cur) || p.cur === 'fists') {
       var alt = RP.Items.slotOf(p, 'pistol') || RP.Items.slotOf(p, 'smg');
       RP.Player.equip(p, alt || 'fists', true);
     }
     p.actor.playFull('sitIdle', { fade: 0.2, loop: true, hold: true });
-    RP.Audio.mech('close', p.pos); startEngine(v);
+    RP.Audio.getIn(v, cold);
     RP.emit('toast', v.ty.name);
     return true;
   };
@@ -215,11 +216,11 @@
     p.actor.stopFull(0.2); RP.Player.setState(p, 'move');
     p.vel.set(Math.sin(v.yaw) * v.v, 0, Math.cos(v.yaw) * v.v);
     if (bail && Math.abs(v.v) > 5.5 && RP.Player.tumble) RP.Player.tumble(p, p.vel.clone().multiplyScalar(0.6));
-    RP.Audio.mech('close', p.pos); stopEngine();
+    RP.Audio.getOut(v);
   };
 
   // ------------------------------------------------------------------ driving
-  var _w = { x: 0, z: 0 }, _g = {}, _f = new T.Vector3(), _r = new T.Vector3();
+  var _w = { x: 0, z: 0 }, _g = {}, _edge = {}, _f = new T.Vector3(), _r = new T.Vector3();
   // Ground rising steeper than about 35 degrees is a wall to a car, and like any wall it is slid along: `at` (an axle that
   // was at x0, z0) keeps only the part of its step that runs across the slope. Returns how squarely it was met, 0 to 1.
   function hillside(at, x0, z0, y0, yRef) {
@@ -253,8 +254,16 @@
     if (Math.abs(v.slip) > 0.05) v.v -= Math.sign(v.v) * Math.abs(v.slip) * 9 * dt;
     v.yaw += yawRate * dt;
     v.screech = Math.abs(v.slip) > 0.14 && sp > 6 && !ty.water;
+    // the sea has no wall round it: out at the map's edge a current turns the bow for home and carries the boat back
+    var ed = ty.water ? W.edge(v.pos.x, v.pos.z, 30, _edge) : null, ek = ed ? ed.k : 0;
+    if (ek > 0) {
+      var outw = -(Math.sin(v.yaw) * ed.x + Math.cos(v.yaw) * ed.z), hm = M.wrap(Math.atan2(ed.x, ed.z) - v.yaw);
+      if (outw > -0.6) v.yaw += (hm < 0 ? -1 : 1) * Math.min(Math.abs(hm), Math.min(1, ek * 2.2) * 1.3 * dt);
+      if (outw > 0) v.v -= v.v * outw * ek * 2.2 * dt;
+      if (v.driver && v.driver === RP.G.player && outw > 0) RP.Player.edge(v.driver, 'The current turns you back');
+    }
     // move as two circles (front and rear axle) so walls and kerbs turn the body
-    var head = v.yaw - v.slip, dx = Math.sin(head) * v.v * dt, dz = Math.cos(head) * v.v * dt, half = (ty.wb || ty.len * 0.6) / 2, rad = ty.wid / 2 + 0.05;
+    var head = v.yaw - v.slip, dx = (Math.sin(head) * v.v + (ek ? ed.x * ek * 6 : 0)) * dt, dz = (Math.cos(head) * v.v + (ek ? ed.z * ek * 6 : 0)) * dt, half = (ty.wb || ty.len * 0.6) / 2, rad = ty.wid / 2 + 0.05;
     _f.set(v.pos.x + Math.sin(v.yaw) * half, v.pos.y, v.pos.z + Math.cos(v.yaw) * half); _r.set(v.pos.x - Math.sin(v.yaw) * half, v.pos.y, v.pos.z - Math.cos(v.yaw) * half);
     var fx = _f.x + dx, fz = _f.z + dz, rx = _r.x + dx, rz = _r.z + dz;
     v.box.off = true; _w.x = _w.z = 0;
@@ -281,7 +290,7 @@
       }
       var lost = Math.hypot(_f.x - fx, _f.z - fz) + Math.hypot(_r.x - rx, _r.z - rz);
       if (lost > 0.02 * Math.max(1, sp * dt * 20)) {
-        var hitK = M.clamp(lost / Math.max(1e-3, sp * dt), 0, 1);
+        var hitK = M.clamp(lost / Math.max(1e-3, sp * dt), 0, 1); if (sp > 2) v.rub = 0.14;   // (rub: bodywork along a wall, for as long as it's heard)
         // an impact is speed lost at once: only a real hit (more than 3 m/s gone) shakes and damages the car;
         // leaning on a wall or scraping a parapet just slows it
         if (hitK > 0.35 && sp * hitK > 3) {
@@ -343,7 +352,7 @@
     RP.G.guards.forEach(function (g) {
       if (!g.alive || !local(g)) return;
       var imp = new T.Vector3(Math.sin(v.yaw) * dir, 0.45, Math.cos(v.yaw) * dir).multiplyScalar(Math.min(9, sp * 0.7));
-      if (sp > 4 && !v.traffic) { g.takeDamage(sp * 7, { dir: imp.clone().normalize(), force: Math.min(6, sp * 0.4), from: v.driver, vehicle: true }); v.v *= 0.9; RP.Cam.shake(0.25); RP.Audio.impact && RP.Audio.impact('car', g.pos, 1.5); }
+      if (sp > 4 && !v.traffic) { g.takeDamage(sp * 7, { dir: imp.clone().normalize(), force: Math.min(6, sp * 0.4), from: v.driver, vehicle: true }); v.v *= 0.9; RP.Cam.shake(0.25); RP.Audio.crash(g.pos, 0.6); }
       else { g.pos.x += Math.sign(_a.x || 1) * c * 0.06; g.pos.z -= Math.sign(_a.x || 1) * s * 0.06; }
     });
     // a Halcyon car into the player on foot
@@ -364,7 +373,7 @@
     var v = p.vehicle, I = RP.In;
     var thr = I.move.y, st = -I.move.x, hb = I.down('jump');
     drive(v, dt, thr, st, hb); hitPeople(v);
-    if (v.hit > 3) { RP.Cam.shake(Math.min(0.9, v.hit * 0.05)); RP.Audio.impact && RP.Audio.impact('car', v.pos, Math.min(2, v.hit * 0.15)); if (v.hit > 17) p.takeDamage((v.hit - 8) * 1.4, {}); }   // (a big smash hurts; scrapes and knocks don't)
+    if (v.hit > 3) { RP.Cam.shake(Math.min(0.9, v.hit * 0.05)); RP.Audio.crash(v.pos, v.hit * 0.11); if (v.hit > 17) p.takeDamage((v.hit - 8) * 1.4, {}); }   // (a big smash hurts; scrapes and knocks don't)
     v.hit = 0;
     // the player rides in the seat
     var c = Math.cos(v.yaw), s = Math.sin(v.yaw), se = v.ty.seat;
@@ -373,8 +382,9 @@
     p.noise = Math.abs(v.v) > 2 ? 22 : 8;
     if (I.pressed('enter') || I.pressed('interact')) V.exit(p, true);
   };
-  // level of detail by camera distance: 0 the full car, 1 one mesh, 2 not drawn
-  var FAR_D = { low: 30, medium: 50, high: 80 };
+  // level of detail by camera distance: 0 the full car, 1 one mesh, 2 not drawn. A full car is some 16,000 triangles: beyond
+  // 9 m Low draws only the nearest one so (_one, given up only to one that is clearly nearer)
+  var FAR_D = { low: 21, medium: 50, high: 80 }, _one = null;
   function setLod(v, lvl) {
     if (v.lod === lvl) return; v.lod = lvl;
     var g = v.g, far = g.userData.far;
@@ -383,13 +393,14 @@
   }
   V.update = function (dt) {
     var p = RP.G.player, cam = RP.R.camera, qn = RP.R.qname, farD = FAR_D[qn] || 50;
+    var low = qn === 'low', od = 1e9; if (low) { if (_one && (_one.driver === p || V.list.indexOf(_one) < 0)) _one = null; if (_one) od = cam.position.distanceTo(_one.pos) - 2; V.list.forEach(function (v) { var d = v === _one || v.driver === p ? 1e9 : cam.position.distanceTo(v.pos); if (d < od) { od = d; _one = v; } }); }
     var hideD = Math.max(160, ((RP.B && RP.B.range && RP.B.range.civ) || 240) * 1.5);
     for (var i = 0; i < V.list.length; i++) {
       var v = V.list[i];
       var cd = cam.position.distanceTo(v.pos);
-      setLod(v, v.driver === p || cd < farD ? 0 : cd < hideD ? 1 : 2);
+      setLod(v, v.driver === p || (cd < farD && (!low || cd < 9 || v === _one)) ? 0 : cd < hideD ? 1 : 2);
       if (v.traffic && RP.Traffic) RP.Traffic.step(v, dt);
-      else if (v.ai) stepAI(v, dt);
+      else if (v.ai && !v.driver) stepAI(v, dt);   // (a saloon the player has taken is theirs to drive)
       else if (!v.driver && (Math.abs(v.v) > 0.05 || v.air)) { drive(v, dt, 0, 0, true); hitPeople(v); v.hit = 0; }   // rolls to a stop
       else if (!v.driver && v.ty.water && cd < 200) float(v, dt, 0, 0);   // lies at its berth
       if (v.dead && !v.ty.water) { v.smokeT = (v.smokeT || 0) - dt; if (v.smokeT <= 0) { v.smokeT = 0.14; RP.FX.dust(v.pos.x + Math.sin(v.yaw) * 1.3, v.pos.y + 0.9, v.pos.z + Math.cos(v.yaw) * 1.3, 0, 1, 0, '#2b2b2b', 1, 1.1, 0.8); } }
@@ -404,8 +415,7 @@
     // prompt
     if (p && p.alive && p.state === 'move' && !RP.HUD.interact) { var nv = V.near(p); V._near = nv; if (nv) RP.HUD.interact = RP.t(nv.ty.water || nv.traffic ? 'Take the {v}' : 'Drive the {v}', { v: RP.t(nv.ty.name) }); } else V._near = null;
     // a driver who was killed or thrown out leaves the car
-    V.list.forEach(function (v) { if (v.driver && (v.driver.state !== 'drive' || !v.driver.alive)) { v.driver.vehicle = null; v.driver = null; v.box.see = false; stopEngine(); } });
-    engine(p && p.vehicle, dt);
+    V.list.forEach(function (v) { if (v.driver && (v.driver.state !== 'drive' || !v.driver.alive)) { v.driver.vehicle = null; v.driver = null; v.box.see = false; } });
   };
   V.drive = drive; V.hitPeople = hitPeople; V.syncBox = syncBox;
   V.interact = function (p) { if (p.vehicle) return false; var v = V._near || V.near(p); return v ? V.enter(p, v) : false; };
@@ -430,27 +440,4 @@
     w.updateMatrixWorld(true); _hl.set(0.16, 0.02, 0).applyMatrix4(w.matrixWorld);
     if (!p.aiming && !(p.hipT > 0)) { b.upperarm_r.getWorldPosition(_pl).add(_a.set(-0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_r, b.lowerarm_r, b.hand_r, _hr, _pl, 1); }
   };
-
-  // ------------------------------------------------------------------ engine sound
-  var eng = null;
-  function startEngine(v) {
-    var ctx = RP.Audio && RP.Audio.ctx; if (!ctx || eng) return;
-    try {
-      var o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
-      o1.type = 'sawtooth'; o2.type = 'square'; lp.type = 'lowpass'; lp.frequency.value = 500; g.gain.value = 0;
-      o1.connect(lp); o2.connect(lp); lp.connect(g); g.connect(RP.Audio.sfxBus || ctx.destination); o1.start(); o2.start();
-      eng = { o1: o1, o2: o2, lp: lp, g: g, water: !!v.ty.water };
-    } catch (e) { eng = null; }
-  }
-  function stopEngine() { if (!eng) return; try { eng.g.gain.setTargetAtTime(0, RP.Audio.ctx.currentTime, 0.1); var e = eng; setTimeout(function () { try { e.o1.stop(); e.o2.stop(); } catch (x) {} }, 500); } catch (x) {} eng = null; }
-  function engine(v, dt) {
-    if (!eng || !v) return;
-    var ctx = RP.Audio.ctx, sp = Math.abs(v.v), top = v.ty.top;
-    // revs rise through four "gears"
-    var gr = Math.min(3, Math.floor(sp / top * 4)), inGear = (sp / top * 4) - gr, rev = 0.25 + 0.75 * inGear;
-    var f = (eng.water ? 38 : 46) + rev * (eng.water ? 50 : 95) + gr * 6;
-    eng.o1.frequency.setTargetAtTime(f, ctx.currentTime, 0.06); eng.o2.frequency.setTargetAtTime(f * 0.5, ctx.currentTime, 0.06);
-    eng.lp.frequency.setTargetAtTime(350 + rev * 900 + Math.abs(RP.In.move.y) * 500, ctx.currentTime, 0.08);
-    eng.g.gain.setTargetAtTime((0.05 + 0.05 * Math.abs(RP.In.move.y)) * (RP.settings.volume == null ? 1 : RP.settings.volume), ctx.currentTime, 0.1);
-  }
 })();

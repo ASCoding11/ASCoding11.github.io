@@ -1,0 +1,55 @@
+list: y_lifen_s_fr
+# Name a French last name (like Dubois)
+
+[said]
+Dubois
+Martin
+Bernard
+--- 3
+Laurent
+Rousseau
+Moreau
+Durand
+Dupont
+Leblanc
+Lefebvre
+--- 10
+Leroy
+Simon
+Michel
+Garnier
+Fournier
+Girard
+Bonnet
+Dumas
+Lambert
+Fontaine
+Mercier
+Blanc
+Beaumont
+Bouvier
+Renault
+Curie
+Bonaparte
+Macron
+Mbappé
+Beauchamp
+--- 30
+
+[lure]
+Boudreaux
+Broussard
+Hebert
+Landry
+Guidry
+Arceneaux
+
+[gem]
+Thibodeaux
+Boulanger
+Charpentier
+Deschamps
+Toussaint
+Villeneuve
+Chevalier
+Desjardins

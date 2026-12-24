@@ -1,0 +1,47 @@
+list: y_sp_olyword
+# Name a word you hear during the Olympics
+
+[said]
+gold medal
+torch
+medal
+--- 3
+silver medal
+bronze medal
+rings
+flag
+flame
+opening ceremony
+athlete
+--- 10
+country
+podium
+winter olympics
+summer olympics
+national anthem
+swimming
+gymnastics
+usa
+champion
+track
+race
+world record
+closing ceremony
+paralympics
+event
+judge
+relay
+skiing
+sports
+greece
+--- 30
+
+[gem]
+ioc
+citius altius fortius
+olympiad
+mascot
+parade of nations
+repechage
+cauldron
+demonstration sport

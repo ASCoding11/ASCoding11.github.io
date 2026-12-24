@@ -1,0 +1,47 @@
+list: y_sc_blackstem
+# Name a Black scientist, inventor, doctor, engineer or astronaut
+
+[said]
+George Washington Carver
+Mae Jemison
+Katherine Johnson
+--- 3
+Neil deGrasse Tyson
+Garrett Morgan
+Benjamin Banneker
+Madam C. J. Walker
+Dorothy Vaughan
+Mary Jackson
+Lewis Latimer
+--- 10
+Charles Drew
+Elijah McCoy
+Granville Woods
+Bessie Coleman
+Ben Carson
+Guion Bluford
+Lonnie Johnson
+Daniel Hale Williams
+Percy Julian
+Patricia Bath
+Marie Van Brittan Brown
+Mark Dean
+Jan Matzeliger
+Ronald McNair
+Rebecca Lee Crumpler
+Victor Glover
+Vivien Thomas
+Sarah Boone
+Annie Easley
+Gladys West
+--- 30
+
+[gem]
+Alice Ball
+Ernest Just
+Shirley Ann Jackson
+Kizzmekia Corbett
+Jerry Lawson
+Otis Boykin
+Christine Darden
+Frederick McKinley Jones

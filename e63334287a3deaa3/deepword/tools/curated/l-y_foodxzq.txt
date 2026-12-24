@@ -1,0 +1,47 @@
+list: y_foodxzq
+# Name a food with an X, a Z or a Q in its name
+
+[said]
+pizza
+quesadilla
+pretzel
+--- 3
+cheez-it
+twix
+trix
+zucchini
+bbq
+ritz
+frozen pizza
+--- 10
+squash
+ziti
+queso
+mozzarella
+twizzlers
+quinoa
+blizzard
+chex
+squid
+hazelnut
+quiche
+quail
+kix
+pizza rolls
+cheez whiz
+quaker oats
+mix
+kix cereal
+mexican food
+tex-mex
+--- 30
+
+[gem]
+zest
+kumquat
+gazpacho
+tzatziki
+quince
+chorizo
+queso fresco
+za'atar

@@ -1,0 +1,47 @@
+list: y_sp_soc_asia
+# Name a soccer player from Asia or Australia
+
+[said]
+Son Heung-min
+Park Ji-sung
+Kaoru Mitoma
+--- 3
+Takefusa Kubo
+Sam Kerr
+Takumi Minamino
+Kim Min-jae
+Shinji Kagawa
+Wataru Endo
+Keisuke Honda
+--- 10
+Tim Cahill
+Lee Kang-in
+Hwang Hee-chan
+Takehiro Tomiyasu
+Mehdi Taremi
+Mathew Ryan
+Sardar Azmoun
+Hidetoshi Nakata
+Shunsuke Nakamura
+Salem Al-Dawsari
+Harry Kewell
+Shinji Okazaki
+Daichi Kamada
+Mark Viduka
+Ritsu Doan
+Ali Daei
+Sunil Chhetri
+Homare Sawa
+Yuto Nagatomo
+Akram Afif
+--- 30
+
+[gem]
+Cha Bum-kun
+Sun Jihai
+Sun Wen
+Kazuyoshi Miura
+Abbosbek Fayzullaev
+Mile Jedinak
+Aaron Mooy
+Eldor Shomurodov

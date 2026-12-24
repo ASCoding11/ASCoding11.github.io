@@ -1,0 +1,39 @@
+list: y_pastasauce
+# Name something you put on pasta, or a pasta sauce
+
+[said]
+marinara
+alfredo
+pesto
+--- 3
+tomato sauce
+cheese
+parmesan
+meatballs
+meat sauce
+butter
+vodka sauce
+--- 10
+chicken
+olive oil
+garlic
+salt
+shrimp
+pepper
+basil
+mushrooms
+sausage
+broccoli
+cheese sauce
+carbonara
+tomatoes
+spinach
+oregano
+white sauce
+
+[gem]
+puttanesca
+arrabbiata
+amatriciana
+cacio e pepe
+clam sauce

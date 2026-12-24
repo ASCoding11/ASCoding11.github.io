@@ -1,0 +1,39 @@
+list: y_b_animal
+# Name a book with an animal in its title
+
+[said]
+The Cat in the Hat
+Dog Man
+To Kill a Mockingbird
+--- 3
+The Very Hungry Caterpillar
+Fantastic Mr. Fox
+The Lion, the Witch and the Wardrobe
+Brown Bear, Brown Bear, What Do You See?
+If You Give a Mouse a Cookie
+One Fish, Two Fish, Red Fish, Blue Fish
+How to Train Your Dragon
+--- 10
+Of Mice and Men
+The Mouse and the Motorcycle
+Don't Let the Pigeon Drive the Bus!
+War Horse
+Clifford the Big Red Dog
+The Rainbow Fish
+The Three Little Pigs
+The Tale of Peter Rabbit
+Pete the Cat
+Fox in Socks
+Frog and Toad Are Friends
+Make Way for Ducklings
+The Velveteen Rabbit
+The Black Stallion
+Dragons Love Tacos
+The Hound of the Baskervilles
+
+[gem]
+The Wolves of Willoughby Chase
+Mr. Popper's Penguins
+Island of the Blue Dolphins
+The Cricket in Times Square
+The Trumpet of the Swan

@@ -1,0 +1,47 @@
+list: y_waterjuicebrand
+# Name a brand of bottled water, juice or tea
+
+[said]
+dasani
+aquafina
+fiji
+--- 3
+smartwater
+tropicana
+minute maid
+simply
+capri sun
+ozarka
+evian
+--- 10
+nestle
+arizona
+snapple
+lipton
+poland spring
+deer park
+motts
+juicy juice
+ocean spray
+sunny d
+welch's
+hint
+essentia
+voss
+pure leaf
+core
+brisk
+perrier
+gold peak
+v8
+--- 30
+
+[gem]
+mountain valley
+icelandic
+topo chico
+san pellegrino
+honest tea
+pom
+bolthouse
+martinelli's

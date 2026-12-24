@@ -1,0 +1,47 @@
+list: y_treefruit
+# Name a fruit that grows on a tree
+
+[said]
+apple
+orange
+banana
+--- 3
+peach
+mango
+cherry
+pear
+lemon
+coconut
+plum
+--- 10
+avocado
+lime
+fig
+apricot
+pomegranate
+papaya
+olive
+grapefruit
+nectarine
+tangerine
+persimmon
+date
+mulberry
+star fruit
+guava
+lychee
+jackfruit
+green apple
+crabapple
+mandarin orange
+--- 30
+
+[gem]
+quince
+loquat
+soursop
+cherimoya
+breadfruit
+pawpaw
+mangosteen
+tamarind

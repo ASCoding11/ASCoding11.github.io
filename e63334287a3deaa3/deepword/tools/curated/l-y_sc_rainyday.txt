@@ -1,0 +1,47 @@
+list: y_sc_rainyday
+# Name something you'd see, hear, feel or wear outside on a rainy day
+
+[said]
+umbrella
+puddles
+raincoat
+--- 3
+rain boots
+rainbow
+clouds
+thunder
+lightning
+rain
+mud
+--- 10
+worms
+windshield wipers
+poncho
+water
+wet dog
+splash
+frog
+flood
+raindrops
+ducks
+hood
+wind
+wet hair
+wet shoes
+cars
+wet grass
+hoodie
+wet socks
+cold
+people running
+--- 30
+
+[gem]
+petrichor
+storm drain
+snail
+paper boat
+double rainbow
+leaky roof
+rain gauge
+tarp on the baseball field

@@ -1,0 +1,46 @@
+list: y_sp_soc_argentina
+# Name a soccer player from Argentina
+
+[said]
+Lionel Messi
+Diego Maradona
+Julián Álvarez
+--- 3
+Ángel Di María
+Emiliano Martínez
+Sergio Agüero
+Lautaro Martínez
+Paulo Dybala
+Enzo Fernández
+Rodrigo De Paul
+--- 10
+Alexis Mac Allister
+Alejandro Garnacho
+Lisandro Martínez
+Cristian Romero
+Leandro Paredes
+Javier Mascherano
+Gonzalo Higuaín
+Nicolás Otamendi
+Carlos Tevez
+Juan Román Riquelme
+Giovani Lo Celso
+Franco Mastantuono
+Nahuel Molina
+Papu Gómez
+Gabriel Batistuta
+Nicolás Tagliafico
+Javier Zanetti
+Diego Simeone
+Ángel Correa
+Marcos Acuña
+--- 30
+
+[gem]
+Mario Kempes
+Alfredo Di Stéfano
+Hernán Crespo
+Claudio Caniggia
+Daniel Passarella
+Ariel Ortega
+Pablo Aimar

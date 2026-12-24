@@ -1,0 +1,55 @@
+list: y_lifen_g_in
+# Name an Indian first name (like Priya)
+
+[said]
+Priya
+Raj
+Arjun
+--- 3
+Rahul
+Krishna
+Aarav
+Maya
+Ravi
+Anjali
+Aditya
+--- 10
+Rohan
+Aryan
+Neha
+Sanjay
+Vikram
+Amit
+Deepak
+Pooja
+Ananya
+Rohit
+Divya
+Isha
+Shreya
+Nikhil
+Meera
+Anil
+Lakshmi
+Vijay
+Ram
+Sachin
+--- 30
+
+[lure]
+Baljeet
+Indira
+Virat
+Mohan
+Kumar
+Padma
+
+[gem]
+Siddharth
+Kavya
+Harpreet
+Vivek
+Lata
+Tejas
+Ishaan
+Madhuri

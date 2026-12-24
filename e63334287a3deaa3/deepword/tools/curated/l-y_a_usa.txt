@@ -1,0 +1,47 @@
+list: y_a_usa
+# Name a wild animal that lives in the United States
+
+[said]
+Deer
+Bear
+Squirrel
+--- 3
+Raccoon
+Coyote
+Bald eagle
+Wolf
+Bison
+Fox
+Moose
+--- 10
+Mountain lion
+Alligator
+Rabbit
+Skunk
+Turkey
+Opossum
+Rattlesnake
+Bobcat
+Grizzly bear
+Snake
+Elk
+Beaver
+Chipmunk
+Hawk
+Owl
+Bird
+Armadillo
+Otter
+Groundhog
+Porcupine
+--- 30
+
+[gem]
+Ringtail
+Pronghorn
+Red wolf
+Black-footed ferret
+Gila monster
+Roadrunner
+California condor
+Jaguarundi

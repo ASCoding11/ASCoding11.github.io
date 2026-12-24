@@ -1,0 +1,44 @@
+list: y_song_party
+# Name a hit song you'd hear at a summer party
+
+[said]
+Uptown Funk
+Shake It Off
+Levitating
+--- 3
+Can't Stop the Feeling!
+Espresso
+Party in the U.S.A.
+Dynamite
+Cruel Summer
+Old Town Road
+Call Me Maybe
+--- 10
+Blinding Lights
+Happy
+Despacito
+Watermelon Sugar
+Cupid Shuffle
+Macarena
+I Gotta Feeling
+Shut Up and Dance
+Golden
+Party Rock Anthem
+YMCA
+Gangnam Style
+Teenage Dream
+California Gurls
+As It Was
+Single Ladies (Put a Ring on It)
+Just Dance
+Firework
+Bad Guy
+Don't Start Now
+--- 30
+
+[gem]
+Walking on Sunshine
+Dancing in the Street
+Summer of '69
+Vacation
+Under the Boardwalk

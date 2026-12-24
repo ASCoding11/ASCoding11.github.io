@@ -1,0 +1,47 @@
+list: y_sc_strike
+# Name something that lightning could strike
+
+[said]
+tree
+house
+person
+--- 3
+lightning rod
+water
+pole
+car
+building
+ground
+metal
+--- 10
+plane
+power line
+Empire State Building
+antenna
+golfer
+boat
+flagpole
+kite
+umbrella
+church
+tower
+cow
+telephone pole
+tent
+barn
+skyscraper
+golf club
+fence
+lake
+mountain
+--- 30
+
+[gem]
+Doc Brown's clock tower
+Statue of Liberty
+Ben Franklin's key
+giraffe
+transformer
+rocket
+metal bleachers
+Eiffel Tower

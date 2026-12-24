@@ -1,0 +1,47 @@
+list: y_g_gulf
+# Name a city in Saudi Arabia, the UAE, Qatar or another country on the Arabian Peninsula
+
+[said]
+Dubai
+Abu Dhabi
+Mecca
+--- 3
+Medina
+Riyadh
+Doha
+Kuwait City
+Jeddah
+Muscat
+Manama
+--- 10
+Sharjah
+Sanaa
+Aden
+Dammam
+Al Ain
+Ajman
+Fujairah
+Khobar
+Taif
+Tabuk
+Salalah
+Lusail
+Ras Al Khaimah
+Yanbu
+Dhahran
+Al Wakrah
+Nizwa
+Umm Al Quwain
+Jubail
+Hofuf
+--- 30
+
+[gem]
+Abha
+Najran
+Sohar
+Al Ula
+Buraydah
+Mukalla
+Riffa
+Al Khor

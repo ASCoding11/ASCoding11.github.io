@@ -1,0 +1,38 @@
+list: y_easteurope
+# Name a food from Poland, Hungary or the Czech Republic
+
+[said]
+pierogi
+kielbasa
+goulash
+--- 3
+cabbage rolls
+sausage
+paczki
+dumplings
+sauerkraut
+potato pancakes
+borscht
+--- 10
+pickles
+chicken paprikash
+paprika
+poppy seed roll
+chimney cake
+kolache
+bigos
+schnitzel
+langos
+noodles
+rye bread
+hungarian salami
+dobos torte
+sour cream
+mushroom soup
+
+[gem]
+zapiekanka
+svickova
+sernik
+zurek
+somloi galuska
