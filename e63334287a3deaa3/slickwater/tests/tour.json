@@ -903,5 +903,12 @@
 {"area": "midtown east", "name": "The dark green glass tower with copper fins, Third Avenue at 42nd", "at": [1222, 1.7, 240, 312, 26]},
 {"area": "midtown east", "name": "The grey metal tower round the old brick bar, Third Avenue at 55th", "at": [1192, 1.7, -790, 60, 22]},
 {"area": "midtown east", "name": "Park Avenue's east side from 45th Street", "at": [880, 1.7, -150, 60, 24]},
+{"area": "midtown east", "name": "The red brick consulate with the green mansard, Beekman Place and 50th", "at": [1778, 1.7, -405, 124, 12]},
+{"area": "midtown east", "name": "The house with the glass perch and the brick corner house, Beekman Place", "at": [1776, 1.7, -398, 48, 18]},
+{"area": "midtown east", "name": "The old brick hotel with the green cornice, Lexington at 55th", "at": [1046, 1.7, -795, 55, 18]},
+{"area": "midtown east", "name": "The stepped mirror tower, Lexington at 52nd", "at": [1068, 1.7, -560, 310, 36]},
+{"area": "midtown east", "name": "Park Avenue's west side at 54th, white bars and dark green glass", "at": [912, 1.7, -705, 300, 24]},
+{"area": "midtown east", "name": "The green glass front, Park Avenue at 55th", "at": [912, 1.7, -835, 270, 24]},
+{"area": "midtown east", "name": "The silver bands, Park Avenue at 49th", "at": [912, 1.7, -365, 270, 24]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

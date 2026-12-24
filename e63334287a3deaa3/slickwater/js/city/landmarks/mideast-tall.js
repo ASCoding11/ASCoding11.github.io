@@ -31,7 +31,7 @@
     mpSn20: 'k salmon WS | Grey 4.6 |', mpAv1n1005: 'l red V | Show 5.4 | round f=7', mp56e160: 'l buff N | Lime 5.4 | gothic',
     mp56e60: 'k tan WS | Grey 4.6 |', mpSn25b: 'k pink WSW | Grey 4.6 |', mp55e121: 'k #b5afa4 WS | Gran 4.6 |',
     mp55e155: 'k deep WS | Black 4.6 |', mp56e36: 'k red WSW | Gran 4.6 |', mp55e115: 'd #6f7577 #3d4245 | Glass 5 | flats',
-    mp55e333: 'k tan WSW | Black 4.6 |', mp55e231: 'g #9aa6aa #b9c2c4 #cddade | Glass 5 | flats', mpLn661: 'l tan S | Show 5.4 | beaux',
+    mp55e333: 'k tan WSW | Black 4.6 |', mp55e231: 'g #9aa6aa #b9c2c4 #cddade | Glass 5 | flats',
     mp55e141: 'k tan WS | Black 4.6 |', mp55e127: 'k tan WNW | Gran 4.8 |', mp55e412: 'k #8a745c WSW | Gran 4.6 |',
     mp55e238: 'k tan WSW | Gran 4.6 |', mp55e160: 'k salmon WS | Gran 4.6 |', mp55e310: 'k rust SDDS | Lime 5.6 | crown=1 belt=2,-2',
     mp55e152: 'k tan NWN | Gran 4.8 |', mpAv1n984: 'k conc S | Lime 5.6 | crown=.8 belt=2,-2', mp54e425: 'k white WSW | Grey 4.6 |',
