@@ -1,0 +1,56 @@
+list: y_lifen_m_sports
+# Name a model of sports car or supercar (like the Corvette)
+
+[said]
+Ford Mustang
+Chevy Corvette
+Chevy Camaro
+--- 3
+Dodge Challenger
+Dodge Charger
+Porsche 911
+Lamborghini Aventador
+Lamborghini Huracán
+Bugatti Chiron
+Nissan GT-R
+--- 10
+Bugatti Veyron
+Toyota Supra
+McLaren P1
+Ford GT
+Ferrari F40
+Audi R8
+McLaren 720S
+Mazda Miata
+Dodge Viper
+Ferrari 488
+LaFerrari
+Tesla Roadster
+Lamborghini Gallardo
+Pontiac Firebird
+BMW M3
+Ferrari Enzo
+BMW M4
+Nissan 350Z
+Subaru WRX
+Pontiac GTO
+--- 30
+
+[lure]
+Dodge Demon
+Hellcat
+Porsche Carrera GT
+Nissan 370Z
+Subaru BRZ
+Mitsubishi Eclipse
+Lamborghini Veneno
+
+[gem]
+Koenigsegg Agera
+Pagani Huayra
+Acura NSX
+Ford GT40
+Lamborghini Countach
+Aston Martin DB5
+Mazda RX-7
+DeLorean

@@ -1,0 +1,45 @@
+list: y_famousapes
+# Name a famous monkey or ape, real or made up
+
+[said]
+Curious George
+King Kong
+Donkey Kong
+--- 3
+Diddy Kong
+Harambe
+Abu
+Rafiki
+Boots
+King Louie
+Caesar
+--- 10
+Koko
+Winston
+Sun Wukong
+Grodd
+Terk
+Kala
+Kerchak
+Magilla Gorilla
+Marcel
+Kong
+Bubbles
+Dixie Kong
+Mojo Jojo
+Funky Kong
+Ham
+Monkey
+Congo
+Mankey
+Planet of the Apes
+
+[gem]
+Grape Ape
+Cheeta
+Hanuman
+Kanzi
+Washoe
+Mighty Joe Young
+Titano
+Ishmael

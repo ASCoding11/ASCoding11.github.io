@@ -1,0 +1,47 @@
+list: y_g_viewpark
+# Name a town or city with "Park", "View", "Valley" or "Heights" in its name (like Oak Park)
+
+[said]
+Mountain View
+Park City
+Overland Park
+--- 3
+Menlo Park
+College Park
+Winter Park
+Highland Park
+Orland Park
+Tinley Park
+Oak Park
+--- 10
+Buena Park
+Monterey Park
+Asbury Park
+Estes Park
+Simi Valley
+Moreno Valley
+Apple Valley
+Sun Valley
+Spring Valley
+Golden Valley
+Castro Valley
+Yucca Valley
+Shaker Heights
+Cleveland Heights
+Arlington Heights
+Jackson Heights
+Sterling Heights
+Plainview
+Longview
+Grandview
+--- 30
+
+[gem]
+Chula Vista
+Buena Vista
+Takoma Park
+Mill Valley
+Scotts Valley
+Citrus Heights
+Huntington Park
+Pleasant View

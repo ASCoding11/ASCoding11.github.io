@@ -1,0 +1,47 @@
+list: y_g_langafrica
+# Name a language spoken in Africa
+
+[said]
+Swahili
+Arabic
+French
+--- 3
+English
+Zulu
+Afrikaans
+Amharic
+Yoruba
+Igbo
+Hausa
+--- 10
+Somali
+Xhosa
+Portuguese
+Twi
+Shona
+Oromo
+Wolof
+Berber
+Kinyarwanda
+Lingala
+Tswana
+Malagasy
+Tigrinya
+Fula
+Spanish
+Sotho
+Ewe
+Luganda
+Kikuyu
+Bambara
+--- 30
+
+[gem]
+Afar
+Chewa
+Kirundi
+Khoekhoe
+Mandinka
+Luo
+Fang
+Coptic

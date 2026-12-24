@@ -1,0 +1,57 @@
+list: y_lf_smellsbad
+# Name something that smells bad
+
+[said]
+Skunk
+Trash
+Feet
+--- 3
+Poop
+Fart
+Rotten eggs
+Socks
+Diaper
+Fish
+Shoes
+--- 10
+Sweat
+Armpits
+Cheese
+Toilet
+Bathroom
+Dog
+Body odor
+Sewer
+Rotten food
+Vomit
+Locker room
+Dirty clothes
+Garlic
+Onion
+Breath
+Smoke
+Gym socks
+Pig
+Dumpster
+Milk
+--- 30
+
+[lure]
+Blue cheese
+Cat litter
+Burnt hair
+Manure
+Sulfur
+Stink bug
+Vinegar
+Swamp
+
+[gem]
+Durian
+Corpse flower
+Stink bomb
+Limburger cheese
+Ammonia
+Low tide
+Porta potty
+Landfill

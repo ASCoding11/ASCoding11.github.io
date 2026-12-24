@@ -1,0 +1,42 @@
+list: y_beeswasps
+# Name a bee, wasp or hornet
+
+[said]
+Honeybee
+Bumblebee
+Hornet
+--- 3
+Yellow jacket
+Queen bee
+Killer bee
+Wasp
+Bee
+Carpenter bee
+Worker bee
+--- 10
+Murder hornet
+Drone
+Paper wasp
+Mud dauber
+Red wasp
+Mason bee
+Leafcutter bee
+Sweat bee
+Ground bee
+European hornet
+Stingless bee
+Bald-faced hornet
+Tarantula hawk
+Parasitic wasp
+African bee
+Fig wasp
+Digger bee
+
+[gem]
+Cicada killer
+Orchid bee
+Emerald cockroach wasp
+Rusty patched bumblebee
+Ichneumon wasp
+Wool carder bee
+Teddy bear bee

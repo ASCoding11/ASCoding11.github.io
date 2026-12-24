@@ -1,0 +1,46 @@
+list: y_candyflavor
+# Name a flavor of lollipop, gummy or hard candy
+
+[said]
+cherry
+strawberry
+grape
+--- 3
+watermelon
+blue raspberry
+green apple
+orange
+lemon
+apple
+raspberry
+--- 10
+lime
+cotton candy
+bubble gum
+mango
+peach
+pineapple
+root beer
+cream soda
+cola
+caramel
+blueberry
+butterscotch
+mystery
+peppermint
+fruit punch
+cinnamon
+chocolate
+banana
+vanilla
+caramel apple
+--- 30
+
+[gem]
+tamarind
+horehound
+anise
+lychee
+buttered popcorn
+pickle
+black cherry

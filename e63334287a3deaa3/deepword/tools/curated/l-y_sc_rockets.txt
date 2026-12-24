@@ -1,0 +1,47 @@
+list: y_sc_rockets
+# Name a rocket, or a space flight with people on board
+
+[said]
+Apollo 11
+Apollo 13
+Challenger
+--- 3
+Columbia
+Falcon 9
+space shuttle
+Apollo
+Saturn V
+Starship
+Discovery
+--- 10
+Endeavour
+Atlantis
+Artemis
+Apollo 8
+Falcon Heavy
+Crew Dragon
+Artemis I
+New Shepard
+Soyuz
+Apollo 17
+Gemini
+Mercury
+Apollo 12
+Apollo 1
+Starliner
+SpaceX
+Apollo 14
+Apollo 10
+Vostok 1
+Freedom 7
+--- 30
+
+[gem]
+Inspiration4
+SpaceShipOne
+New Glenn
+Voskhod 2
+Gemini 8
+Ariane 5
+Atlas V
+Demo-2

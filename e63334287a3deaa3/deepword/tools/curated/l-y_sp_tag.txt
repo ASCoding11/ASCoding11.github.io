@@ -1,0 +1,44 @@
+list: y_sp_tag
+# Name a game of tag, or a chasing game
+
+[said]
+freeze tag
+tag
+tv tag
+--- 3
+flashlight tag
+sharks and minnows
+cops and robbers
+laser tag
+duck duck goose
+manhunt
+stuck in the mud
+--- 10
+capture the flag
+red rover
+octopus tag
+zombie tag
+freeze dance tag
+hide and seek tag
+ball tag
+shadow tag
+chain tag
+british bulldog
+what time is it mr fox
+everybody's it
+red light green light
+reverse tag
+toilet tag
+blob tag
+partner tag
+cat and mouse
+ghost in the graveyard
+hospital tag
+--- 30
+
+[gem]
+marco polo
+prisoners base
+kick the can
+candlestick tag
+fox and hounds

@@ -1,0 +1,51 @@
+list: y_lf_waitingroom
+# Name something you'd see in a doctor's waiting room
+
+[said]
+Chairs
+Magazines
+People
+--- 3
+Receptionist
+TV
+Toys
+Books
+Clipboard
+Tissues
+Fish tank
+--- 10
+Water cooler
+Hand sanitizer
+Plants
+Clock
+Kids
+Phone
+Nurse
+Pens
+Table
+Posters
+Masks
+Pictures
+Door
+Window
+Couch
+Trash can
+Babies
+Doctor
+Lamp
+Computer
+--- 30
+
+[lure]
+Insurance card
+Vending machine
+Crossword puzzle
+Candy
+Coffee machine
+
+[gem]
+Bead maze
+Coat rack
+Highlights magazine
+Sign-in sheet
+Sliding glass window

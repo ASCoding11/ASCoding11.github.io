@@ -1,0 +1,39 @@
+list: y_g_royalplaces
+# Name a place with a king, queen, prince or other royal word in its name
+
+[said]
+Queens
+Kings Canyon
+Prince Edward Island
+--- 3
+Princeton
+Kingston
+King of Prussia
+United Kingdom
+Queensland
+Buckingham Palace
+Kingsport
+--- 10
+Kingsland
+Kingstown
+Prince George
+Empire State Building
+Prince George's County
+Kings Canyon National Park
+Queenstown
+King's Cross
+King County
+Kings Mountain
+Royal Oak
+Kings Point
+Queen Creek
+Magic Kingdom
+Princess Anne
+
+[gem]
+Prince Rupert
+Queen Maud Land
+Isle Royale
+King George Island
+Queen Charlotte Islands
+Kingsford

@@ -1,0 +1,47 @@
+list: y_sc_aitools
+# Name an AI chatbot, a voice assistant or another AI tool
+
+[said]
+ChatGPT
+Siri
+Alexa
+--- 3
+Gemini
+Google Assistant
+Claude
+Copilot
+Grok
+Cortana
+Snapchat My AI
+--- 10
+Bixby
+Meta AI
+DeepSeek
+DALL-E
+Character.AI
+Midjourney
+Bard
+Perplexity
+Google Translate
+Grammarly
+Google Lens
+Bing
+Photomath
+Sora
+OpenAI
+Canva
+Cleverbot
+Akinator
+Tesla Autopilot
+YouTube recommendations
+--- 30
+
+[gem]
+ELIZA
+Suno
+Stable Diffusion
+Watson
+AlphaGo
+Deep Blue
+Duolingo Max
+NotebookLM

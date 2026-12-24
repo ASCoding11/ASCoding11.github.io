@@ -1,0 +1,46 @@
+list: y_w_rhbug
+# Name a word that rhymes with BUG
+
+[said]
+Hug
+Rug
+Mug
+--- 3
+Jug
+Pug
+Slug
+Plug
+Dug
+Tug
+Shrug
+--- 10
+Snug
+Chug
+Lug
+Smug
+Thug
+Ladybug
+Unplug
+Ugh
+Bear hug
+Jitterbug
+Group hug
+Doug
+Debug
+Coffee mug
+Earplug
+Milk jug
+Stink bug
+Sea slug
+Litterbug
+Fireplug
+--- 30
+
+[gem]
+Spark plug
+Doodlebug
+Bearskin rug
+Humbug
+Water bug
+June bug
+Bunny hug

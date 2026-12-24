@@ -1,0 +1,47 @@
+list: y_swampanimals
+# Name an animal that lives in a swamp or marsh
+
+[said]
+Alligator
+Crocodile
+Frog
+--- 3
+Snake
+Turtle
+Mosquito
+Heron
+Duck
+Fish
+Bird
+--- 10
+Toad
+Dragonfly
+Beaver
+Raccoon
+Otter
+Muskrat
+Flamingo
+Lizard
+Salamander
+Crane
+Rat
+Egret
+Bear
+Hippo
+Leech
+Deer
+Nutria
+Opossum
+Crawfish
+Anaconda
+--- 30
+
+[gem]
+Roseate spoonbill
+Bittern
+Capybara
+Gar
+Bowfin
+Shoebill
+Sitatunga
+Marsh wren

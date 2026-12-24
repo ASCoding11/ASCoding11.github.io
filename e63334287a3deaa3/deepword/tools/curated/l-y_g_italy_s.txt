@@ -1,0 +1,46 @@
+list: y_g_italy_s
+# Name a famous sight or place to visit in Italy
+
+[said]
+Colosseum
+Leaning Tower of Pisa
+Rome
+--- 3
+Venice
+Vatican
+Trevi Fountain
+Pompeii
+Pantheon
+Sistine Chapel
+Florence
+--- 10
+St. Peter's Basilica
+Grand Canal
+Mount Vesuvius
+Milan
+Roman Forum
+Mount Etna
+Milan Cathedral
+Spanish Steps
+Amalfi Coast
+Tuscany
+Lake Como
+Sicily
+Rialto Bridge
+Uffizi
+Ponte Vecchio
+Cinque Terre
+St. Mark's Square
+Capri
+Florence Cathedral
+Naples
+--- 30
+
+[gem]
+Alberobello
+Castel Sant'Angelo
+Herculaneum
+Matera
+Blue Grotto
+Villa d'Este
+Bocca della Verita

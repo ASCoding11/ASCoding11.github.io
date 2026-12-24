@@ -1,0 +1,47 @@
+list: y_sp_ath_japan
+# Name an athlete from Japan
+
+[said]
+Shohei Ohtani
+Naomi Osaka
+Ichiro Suzuki
+--- 3
+Yoshinobu Yamamoto
+Kei Nishikori
+Yuzuru Hanyu
+Rui Hachimura
+Yuki Tsunoda
+Roki Sasaki
+Hideki Matsui
+--- 10
+Takefusa Kubo
+Kaoru Mitoma
+Hideki Matsuyama
+Shota Imanaga
+Masahiro Tanaka
+Yuta Watanabe
+Naoya Inoue
+Yu Darvish
+Yuki Kawamura
+Yuji Nishida
+Yuto Horigome
+Mao Asada
+Kohei Uchimura
+Asuka
+Shinsuke Nakamura
+Keisuke Honda
+Shinji Kagawa
+Yuki Ishikawa
+Takumi Minamino
+Daisuke Matsuzaka
+--- 30
+
+[gem]
+Antonio Inoki
+Hidetoshi Nakata
+Homare Sawa
+Sadaharu Oh
+Hideo Nomo
+Kosuke Kitajima
+Kaori Icho
+Hiroshi Hoketsu

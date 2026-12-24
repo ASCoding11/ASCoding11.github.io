@@ -1,0 +1,6 @@
+prompt: 1752 | Name a word with HAM hiding inside it (like sHAMe)
+
+[gem]
+chamomile
+gingham
+chamois

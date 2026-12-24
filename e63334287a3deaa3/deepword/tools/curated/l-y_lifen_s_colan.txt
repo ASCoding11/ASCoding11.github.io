@@ -1,0 +1,55 @@
+list: y_lifen_s_colan
+# Name a last name that is also a color or an animal (like Brown or Fox)
+
+[said]
+Brown
+White
+Green
+--- 3
+Black
+Wolf
+Fox
+Gray
+Bird
+Blue
+Lyon
+--- 10
+Bear
+Hawk
+Silver
+Gold
+Lamb
+Fish
+Rose
+Swan
+Hart
+Finch
+Buck
+Bull
+Drake
+Pink
+Crow
+Crane
+Robin
+Violet
+Wren
+Gosling
+--- 30
+
+[lure]
+Fawn
+Orange
+Salmon
+Teal
+Martin
+Stagg
+
+[gem]
+Peacock
+Partridge
+Nightingale
+Bullock
+Redd
+Sparrow
+Starling
+Hogg

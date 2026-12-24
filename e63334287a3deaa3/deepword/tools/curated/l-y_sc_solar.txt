@@ -1,0 +1,47 @@
+list: y_sc_solar
+# Name something that can run on sunlight (solar power)
+
+[said]
+house
+calculator
+car
+--- 3
+lights
+solar panel
+phone charger
+flashlight
+plants
+watch
+street light
+--- 10
+satellite
+radio
+oven
+water heater
+battery
+fan
+toy
+spaceship
+space station
+airplane
+boat
+school
+computer
+road sign
+phone
+pool heater
+backpack
+lamp
+Christmas lights
+robot
+--- 30
+
+[gem]
+parking meter
+dancing flower toy
+emergency phone
+security camera
+electric fence
+trash compactor
+bird bath fountain
+speed limit sign

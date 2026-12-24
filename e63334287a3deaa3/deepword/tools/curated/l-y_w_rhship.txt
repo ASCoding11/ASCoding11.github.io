@@ -1,0 +1,47 @@
+list: y_w_rhship
+# Name a word that rhymes with SHIP
+
+[said]
+Flip
+Skip
+Trip
+--- 3
+Chip
+Drip
+Clip
+Dip
+Lip
+Rip
+Slip
+--- 10
+Zip
+Grip
+Sip
+Hip
+Tip
+Whip
+Strip
+Nip
+Blip
+Snip
+Quip
+Equip
+Field trip
+Road trip
+Friendship
+Spaceship
+Pirate ship
+Potato chip
+Chocolate chip
+Internship
+--- 30
+
+[gem]
+Rosehip
+Paperclip
+Fingertip
+Filmstrip
+Catnip
+Microchip
+Championship
+Unzip

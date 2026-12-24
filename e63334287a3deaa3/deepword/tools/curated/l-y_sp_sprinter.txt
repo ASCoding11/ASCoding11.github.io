@@ -1,0 +1,46 @@
+list: y_sp_sprinter
+# Name a sprinter
+
+[said]
+Usain Bolt
+Sha'Carri Richardson
+Noah Lyles
+--- 3
+Jesse Owens
+Florence Griffith Joyner
+Shelly-Ann Fraser-Pryce
+Allyson Felix
+Michael Johnson
+Carl Lewis
+Gabby Thomas
+--- 10
+Yohan Blake
+Kishane Thompson
+Sydney McLaughlin-Levrone
+Letsile Tebogo
+Fred Kerley
+Andre De Grasse
+Quincy Hall
+Elaine Thompson-Herah
+Wilma Rudolph
+Julien Alfred
+Asafa Powell
+Dina Asher-Smith
+Marcell Jacobs
+Gout Gout
+Christian Coleman
+Melissa Jefferson-Wooden
+Shericka Jackson
+Donovan Bailey
+Linford Christie
+Maurice Greene
+--- 30
+
+[gem]
+Wyomia Tyus
+Tommie Smith
+Cathy Freeman
+Bob Hayes
+Betty Robinson
+Merlene Ottey
+Su Bingtian

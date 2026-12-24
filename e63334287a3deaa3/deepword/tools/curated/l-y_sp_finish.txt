@@ -1,0 +1,44 @@
+list: y_sp_finish
+# Name a sport where you race to a finish line
+
+[said]
+running
+swimming
+NASCAR
+--- 3
+horse racing
+cycling
+marathon
+cross country
+skiing
+Formula 1
+triathlon
+--- 10
+rowing
+motocross
+speed skating
+bobsled
+go-karting
+sprinting
+hurdles
+relay
+luge
+sailing
+dragon boat racing
+drag racing
+dog sledding
+snowmobile racing
+snowboard cross
+mountain biking
+canoeing
+kayaking
+biathlon
+steeplechase
+--- 30
+
+[gem]
+camel racing
+keirin
+ski mountaineering
+soapbox racing
+race walking

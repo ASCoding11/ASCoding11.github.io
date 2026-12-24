@@ -1,0 +1,42 @@
+list: y_song_place
+# Name a song with a place in its title (a city, state or country)
+
+[said]
+Party in the U.S.A.
+Havana
+Sweet Home Alabama
+--- 3
+New York, New York
+Hotel California
+Africa
+California Gurls
+Texas Hold 'Em
+Georgia on My Mind
+Born in the U.S.A.
+--- 10
+Welcome to New York
+Viva Las Vegas
+California Dreamin'
+Miami
+Malibu
+London Bridge Is Falling Down
+California Girls
+Dani California
+Walk Like an Egyptian
+Surfin' U.S.A.
+American Idiot
+Budapest
+Pompeii
+Waterloo
+I Left My Heart in San Francisco
+American Pie
+God Bless America
+London Boy
+
+[gem]
+Istanbul (Not Constantinople)
+Do You Know the Way to San Jose
+Wichita Lineman
+Galway Girl
+Midnight Train to Georgia
+Back in the U.S.S.R.

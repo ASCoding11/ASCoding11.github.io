@@ -1,0 +1,45 @@
+list: y_gasstationfood
+# Name something you would buy to eat or drink at a gas station
+
+[said]
+chips
+soda
+candy
+--- 3
+water
+gum
+slushie
+hot dog
+snickers
+coffee
+beef jerky
+--- 10
+doritos
+energy drink
+gatorade
+donuts
+pizza
+m&ms
+red bull
+ice cream
+hot cheetos
+takis
+sunflower seeds
+cookies
+skittles
+pretzels
+nachos
+peanuts
+reese's
+iced tea
+sandwich
+slim jim
+--- 30
+
+[gem]
+taquitos
+boiled peanuts
+pickled eggs
+pickle in a bag
+boudin
+kolache

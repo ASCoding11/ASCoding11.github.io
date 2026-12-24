@@ -1,0 +1,45 @@
+list: y_sp_para
+# Name a Paralympic athlete or an athlete with a disability
+
+[said]
+Tatyana McFadden
+Jessica Long
+Bethany Hamilton
+--- 3
+Tanni Grey-Thompson
+Ellie Simmonds
+Amy Purdy
+Hunter Woodhall
+Aaron Fotheringham
+Jim Abbott
+Shaquem Griffin
+--- 10
+Ezra Frech
+Kyle Maynard
+David Weir
+Oksana Masters
+Bebe Vio
+Jonnie Peacock
+Sarah Storey
+Brad Snyder
+Matt Stutzman
+Trischa Zorn
+Natalia Partyka
+Ade Adepitan
+Dylan Alcott
+Terry Fox
+Diede de Groot
+Alfie Hewett
+Alex Zanardi
+Markus Rehm
+Steve Serio
+
+[gem]
+Tom Dempsey
+Sheetal Devi
+Ibrahim Hamadtou
+Marla Runyan
+Pete Gray
+Mark Zupan
+Chantal Petitclerc
+Zheng Tao

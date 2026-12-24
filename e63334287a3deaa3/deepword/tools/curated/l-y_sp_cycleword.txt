@@ -1,0 +1,46 @@
+list: y_sp_cycleword
+# Name a cycling word
+
+[said]
+bike
+pedal
+wheel
+--- 3
+helmet
+gear
+chain
+handlebars
+brake
+seat
+tire
+--- 10
+yellow jersey
+race
+ride
+spokes
+tour de france
+mountain bike
+flat tire
+lycra
+sprint
+hill
+bike lane
+reflector
+training wheels
+pump
+kickstand
+bell
+peloton
+frame
+water bottle
+shorts
+--- 30
+
+[gem]
+domestique
+derailleur
+maillot jaune
+velodrome
+king of the mountains
+musette
+lanterne rouge

@@ -1,0 +1,46 @@
+list: y_sp_coachsays
+# Name something a coach might shout or say to the team
+
+[said]
+let's go
+run
+good job
+--- 3
+defense
+hustle
+pass the ball
+keep going
+you got this
+focus
+shoot
+--- 10
+practice makes perfect
+work harder
+keep your eye on the ball
+take a lap
+teamwork
+move
+good game
+time out
+huddle up
+get back
+don't give up
+hands up
+win
+have fun
+faster
+hurry up
+bench
+there's no i in team
+nice shot
+start warming up
+--- 30
+
+[gem]
+walk it off
+one more time
+leave it all on the field
+drop and give me twenty
+communicate
+one game at a time
+no pain no gain

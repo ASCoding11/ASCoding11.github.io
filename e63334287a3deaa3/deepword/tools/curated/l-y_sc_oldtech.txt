@@ -1,0 +1,47 @@
+list: y_sc_oldtech
+# Name a piece of technology that hardly anyone uses anymore
+
+[said]
+VCR
+flip phone
+floppy disk
+--- 3
+CD player
+typewriter
+Walkman
+cassette tape
+pager
+DVD player
+landline
+--- 10
+fax machine
+iPod
+payphone
+MP3 player
+rotary phone
+record player
+telegraph
+Game Boy
+box TV
+dial-up internet
+phone book
+BlackBerry
+film camera
+radio
+boombox
+8-track player
+answering machine
+black and white TV
+overhead projector
+abacus
+--- 30
+
+[gem]
+LaserDisc
+Betamax
+phonograph
+slide projector
+slide rule
+MiniDisc
+Palm Pilot
+AOL disc

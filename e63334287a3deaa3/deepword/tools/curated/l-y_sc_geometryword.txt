@@ -1,0 +1,47 @@
+list: y_sc_geometryword
+# Name a geometry word that isn't the name of a shape (like angle)
+
+[said]
+line
+point
+area
+--- 3
+perimeter
+volume
+degrees
+radius
+diameter
+ray
+circumference
+--- 10
+vertex
+side
+parallel
+segment
+perpendicular
+proof
+acute
+obtuse
+right angle
+protractor
+pi
+hypotenuse
+symmetry
+Pythagorean theorem
+congruent
+edge
+face
+plane
+surface area
+length
+--- 30
+
+[gem]
+isosceles
+scalene
+equilateral
+tessellation
+supplementary
+bisect
+transversal
+tangent

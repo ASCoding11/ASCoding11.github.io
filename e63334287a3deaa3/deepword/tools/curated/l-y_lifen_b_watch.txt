@@ -1,0 +1,55 @@
+list: y_lifen_b_watch
+# Name a brand of watch or jewelry (like Rolex)
+
+[said]
+Rolex
+Apple
+Casio
+--- 3
+Pandora
+Tiffany & Co.
+Fossil
+Swatch
+Cartier
+Timex
+Omega
+--- 10
+Fitbit
+Garmin
+G-Shock
+Seiko
+Samsung
+Michael Kors
+Kay Jewelers
+Gucci
+Swarovski
+Citizen
+Patek Philippe
+Armitron
+Claire's
+Jared
+Audemars Piguet
+Alex and Ani
+Invicta
+Guess
+TAG Heuer
+Zales
+--- 30
+
+[lure]
+Kate Spade
+Coach
+Nixon
+Pura Vida
+Skagen
+Daniel Wellington
+
+[gem]
+Harry Winston
+Bulova
+James Avery
+Breitling
+Hublot
+David Yurman
+Movado
+Richard Mille

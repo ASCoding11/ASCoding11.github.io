@@ -1,0 +1,47 @@
+list: y_sp_ballpark
+# Name a baseball stadium or ballpark
+
+[said]
+Yankee Stadium
+Fenway Park
+Wrigley Field
+--- 3
+Dodger Stadium
+Citi Field
+Oracle Park
+Truist Park
+Citizens Bank Park
+Petco Park
+Minute Maid Park
+--- 10
+Globe Life Field
+T-Mobile Park
+Camden Yards
+Busch Stadium
+PNC Park
+Coors Field
+Comerica Park
+Progressive Field
+Great American Ball Park
+Target Field
+Kauffman Stadium
+Nationals Park
+Chase Field
+American Family Field
+Tropicana Field
+Rate Field
+loanDepot Park
+Angel Stadium
+Rogers Centre
+Oakland Coliseum
+--- 30
+
+[gem]
+Ebbets Field
+Polo Grounds
+Rickwood Field
+Howard J. Lamade Stadium
+Field of Dreams
+Forbes Field
+Tokyo Dome
+Doubleday Field

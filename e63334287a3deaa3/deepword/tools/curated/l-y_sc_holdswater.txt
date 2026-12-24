@@ -1,0 +1,47 @@
+list: y_sc_holdswater
+# Name something that can hold water
+
+[said]
+cup
+bucket
+bottle
+--- 3
+bowl
+bathtub
+pool
+sponge
+sink
+vase
+pitcher
+--- 10
+pot
+tank
+toilet
+fish tank
+balloon
+hands
+mug
+jar
+hose
+lake
+barrel
+dam
+cloud
+cactus
+ocean
+well
+Hydro Flask
+mouth
+camel
+pond
+--- 30
+
+[gem]
+water tower
+canteen
+swamp
+fire hydrant
+coconut
+fire truck
+birdbath
+dog bowl

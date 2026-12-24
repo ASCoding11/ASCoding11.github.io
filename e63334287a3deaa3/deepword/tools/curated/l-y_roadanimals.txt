@@ -1,0 +1,47 @@
+list: y_roadanimals
+# Name an animal you might see on or next to the road
+
+[said]
+Deer
+Squirrel
+Raccoon
+--- 3
+Dog
+Cow
+Cat
+Horse
+Skunk
+Possum
+Turtle
+--- 10
+Rabbit
+Bird
+Fox
+Moose
+Bear
+Coyote
+Snake
+Duck
+Goose
+Armadillo
+Turkey
+Frog
+Crow
+Elk
+Vulture
+Hawk
+Sheep
+Goat
+Kangaroo
+Porcupine
+--- 30
+
+[gem]
+Roadrunner
+Bighorn sheep
+Groundhog
+Tarantula
+Caribou
+Cassowary
+Camel
+Desert tortoise

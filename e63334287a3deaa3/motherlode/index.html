@@ -67,6 +67,7 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:700}
 #cash.pop{animation:pop .28s}
 @keyframes pop{40%{transform:scale(1.12);color:#ff8a1f}}
 #inc{font-size:13px;color:#16a34a;white-space:nowrap;margin-top:2px}
+#inc.slk{color:#c2186a}
 #cashPlus{width:34px;height:34px;min-height:0;padding:0;border-radius:12px;font-size:22px}
 #topR{margin-left:auto;display:flex;gap:8px;align-items:flex-start}
 /* the Stars chip: how many Stars you hold; gold and pulsing once cashing in is worth it */
@@ -74,6 +75,8 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:700}
 #starBtn .sl{display:none;font-size:14px}
 #starBtn.ready{background:linear-gradient(180deg,#fff07a,#ffb21f);animation:sready 1.3s ease-in-out infinite}
 #starBtn.ready .sl{display:inline}
+/* a star on a gold button, with an ink line round it: yellow on yellow can't be seen */
+#starBtn i,.star{font-style:normal;text-shadow:1.5px 0 0 var(--ink),-1.5px 0 0 var(--ink),0 1.5px 0 var(--ink),0 -1.5px 0 var(--ink),1px 1px 0 var(--ink),-1px 1px 0 var(--ink),1px -1px 0 var(--ink),-1px -1px 0 var(--ink)}
 @keyframes sready{50%{transform:scale(1.06);box-shadow:0 4px 0 var(--ink),0 0 16px 4px rgba(255,210,31,.9)}}
 #menuBtn{position:relative;width:48px;padding:0;font-size:24px}
 #menuBtn.alert{animation:wob 1s ease-in-out infinite}
@@ -128,6 +131,9 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:700}
 .adb small[data-ad-left]:empty{display:none}
 .adw{width:100%;justify-content:center;min-height:52px;font-size:19px;margin-top:10px}
 body.panel #ads{display:none}
+/* on a computer the buttons stand in the corner beside the mine, not on it */
+@media (min-width:900px) and (min-height:501px){#dock{left:calc(10px + var(--sl));transform:none;bottom:calc(14px + var(--sb))}}
+@media (min-width:900px) and (max-width:1099px) and (min-height:501px){body.panel #dock{display:none}}
 /* one ad button at a time: the 2x boost while it can be watched, otherwise free cash */
 #ads .adb:not([hidden])~.adb{display:none}
 /* the menu (Stars, Trophies, Settings) */
@@ -159,7 +165,9 @@ a.mi{color:inherit;text-decoration:none}
 .hcard{padding:8px 10px;border-radius:16px;background:#f6f1fc;border:2px solid #e4daf2;display:flex;flex-direction:column;gap:6px}
 .hcard.got{background:#eaffdf;border-color:#9dff6a}
 .hcard .hrow{display:flex;align-items:center;gap:10px}
-.seg.sm button{min-height:34px;font-size:13px;border-width:2px;box-shadow:0 2px 0 var(--ink)}
+.fline{display:block;font-size:12.5px;line-height:1.3;color:var(--dim);margin:6px 2px 0}
+.fline b{color:var(--ink)}
+.seg.sm button{min-height:34px;padding:3px 2px;line-height:1.1;font-size:13px;border-width:2px;box-shadow:0 2px 0 var(--ink)}
 .st .spd{color:var(--ink);font-size:17px}
 .st b.spd{font-size:19px}
 @media (max-width:420px){.hgrid{grid-template-columns:1fr}}
@@ -313,7 +321,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
 .card .step{color:#b45309;font-family:var(--f-d);font-size:15px}
 .card .step.got{color:#15803d}
 /* ---- the dig (js/digview.js): its own screen over the mine. The picture is one canvas; these are the words and buttons on it ---- */
-#dig{position:absolute;inset:0;z-index:8;background:#1d1230;padding-bottom:var(--sb)}
+#dig{outline:none;position:absolute;inset:0;z-index:8;background:#1d1230;padding-bottom:var(--sb)}
 #digC{touch-action:none}
 #digTop{position:absolute;top:calc(6px + var(--st));left:6px;display:flex;align-items:center;gap:8px;padding:4px 5px 4px 12px;border-radius:18px;background:linear-gradient(180deg,#ffe766,#ffb21f);border:3px solid var(--ink)}
 #digTop h2{font-size:21px;line-height:1.1;white-space:nowrap}
@@ -423,6 +431,11 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   /* modals sideways: a slim header and compact content, so the main button is on screen without scrolling */
   #modal{padding:calc(6px + var(--st)) calc(8px + var(--sr)) calc(6px + var(--sb)) calc(8px + var(--sl))}
   #mbox.sm{width:min(640px,100%)}
+  /* the ranking row scrolls along with the settings instead of standing in front of them */
+  #mbox:has(#boardHost:not([hidden])){display:block;overflow:auto}
+  #mbox:has(#boardHost:not([hidden])) .hd{position:sticky;top:0;z-index:1}
+  #mbox:has(#boardHost:not([hidden])) #mbody{overflow:visible}
+  #brlb-pin{display:none!important}
   #mbox .hd{padding:5px 12px}
   #mbox .hd h2{font-size:20px}
   #mbox .x{width:36px;height:36px}
@@ -493,7 +506,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
     <button class="cb p" id="boostBtn" data-tycoon-shop="boost" hidden><i>⚡</i><span id="boostTx">2x</span></button>
   </nav>
 
-  <section id="dig" hidden role="dialog" aria-label="The dig" data-noi18n data-no-ad-refresh>
+  <section id="dig" hidden tabindex="-1" role="dialog" aria-label="The dig" data-noi18n data-no-ad-refresh>
     <canvas id="digC"></canvas>
     <div id="digTop"><h2 id="digT"></h2><span id="digPay" class="num"></span><button class="cb x" id="digX" type="button" aria-label="Close">✕</button></div>
     <button class="digA" id="digL" type="button" aria-label="Back">‹</button><button class="digA" id="digR" type="button" aria-label="Next">›</button>
@@ -508,9 +521,9 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   </aside>
 
   <div id="modal" hidden>
-    <div id="mbox" data-noi18n>
-      <div class="hd"><h2 id="mtitle"></h2><button class="cb x" id="mclose" aria-label="Close">✕</button></div>
-      <div id="mbody"></div>
+    <div id="mbox">
+      <div class="hd"><h2 id="mtitle" data-noi18n></h2><button class="cb x" id="mclose" aria-label="Close">✕</button></div>
+      <div id="mbody" data-noi18n></div>
       <div id="boardHost" hidden></div>
     </div>
   </div>
@@ -532,6 +545,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
 <script src="js/art.js"></script>
 <script src="js/bones.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/digjobs.js"></script>
 <script src="js/digview.js"></script>
 <script src="js/game.js"></script>
 </body>

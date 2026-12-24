@@ -1,0 +1,36 @@
+list: y_g_ak
+# Name a city or town in Alaska
+
+[said]
+Anchorage
+Juneau
+Fairbanks
+--- 3
+Nome
+Sitka
+Ketchikan
+North Pole
+Wasilla
+Utqiagvik
+Seward
+--- 10
+Skagway
+Homer
+Kodiak
+Valdez
+Palmer
+Bethel
+Talkeetna
+Kenai
+Whittier
+Soldotna
+Unalaska
+Hoonah
+Haines
+
+[gem]
+Chicken
+Coldfoot
+Tok
+Kotzebue
+Unalakleet

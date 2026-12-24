@@ -1,0 +1,53 @@
+list: y_lf_zipper
+# Name something with a zipper
+
+[said]
+Jacket
+Pants
+Backpack
+--- 3
+Jeans
+Purse
+Coat
+Bag
+Hoodie
+Boots
+Dress
+--- 10
+Suitcase
+Sweatshirt
+Pencil case
+Wallet
+Tent
+Sleeping bag
+Lunchbox
+Skirt
+Pillow
+Shorts
+Onesie
+Makeup bag
+Binder
+Shoes
+Duffel bag
+Costume
+Couch cushion
+Snowsuit
+Pocket
+Fanny pack
+--- 30
+
+[lure]
+Raincoat
+Wedding dress
+Vest
+Laptop case
+Cosmetic bag
+
+[gem]
+Garment bag
+Wetsuit
+Bean bag chair
+Guitar case
+Mattress cover
+Hazmat suit
+Flight suit

@@ -1,0 +1,43 @@
+list: y_p_oscar
+# Name someone who has won or been nominated for an acting Oscar
+
+[said]
+Leonardo DiCaprio
+Tom Hanks
+Meryl Streep
+--- 3
+Emma Stone
+Jennifer Lawrence
+Will Smith
+Denzel Washington
+Brad Pitt
+Sandra Bullock
+Morgan Freeman
+--- 10
+Julia Roberts
+Timothée Chalamet
+Tom Cruise
+Anne Hathaway
+Natalie Portman
+Matthew McConaughey
+Cillian Murphy
+Robert Downey Jr.
+Angelina Jolie
+Margot Robbie
+Scarlett Johansson
+Robin Williams
+Viola Davis
+Joaquin Phoenix
+Lady Gaga
+Kate Winslet
+Ryan Gosling
+Halle Berry
+Bradley Cooper
+
+[gem]
+Sidney Poitier
+Tatum O'Neal
+Hattie McDaniel
+Katharine Hepburn
+Whoopi Goldberg
+Anna Paquin

@@ -1,0 +1,57 @@
+list: y_lf_boxed
+# Name something that comes in a box
+
+[said]
+Cereal
+Shoes
+Pizza
+--- 3
+Toys
+Crayons
+Tissues
+Chocolate
+Legos
+Game
+Package
+--- 10
+Present
+Jewelry
+Candy
+Donuts
+Mac and cheese
+Phone
+Juice
+Crackers
+TV
+Books
+Cookies
+Pop-Tarts
+Computer
+Doll
+Puzzle
+Granola bars
+Furniture
+Markers
+Band-Aids
+Cake mix
+--- 30
+
+[lure]
+Light bulbs
+Matches
+Christmas ornaments
+Christmas lights
+Raisins
+Pencils
+Baby wipes
+Popcorn
+
+[gem]
+Jack-in-the-box
+Mattress
+Takeout
+Happy Meal
+Kittens
+Baking soda
+Tea
+Surprise

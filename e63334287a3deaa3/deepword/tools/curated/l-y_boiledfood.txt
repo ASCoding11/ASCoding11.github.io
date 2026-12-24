@@ -1,0 +1,46 @@
+list: y_boiledfood
+# Name a food that is steamed or boiled
+
+[said]
+eggs
+rice
+broccoli
+--- 3
+pasta
+potatoes
+corn
+carrots
+hot dogs
+ramen
+dumplings
+--- 10
+lobster
+crab
+green beans
+shrimp
+spaghetti
+vegetables
+crawfish
+macaroni
+asparagus
+clams
+beans
+cabbage
+peas
+soup
+chicken
+cauliflower
+mussels
+tamales
+fish
+spinach
+--- 30
+
+[gem]
+artichokes
+edamame
+bagels
+corned beef
+christmas pudding
+idli
+brisket

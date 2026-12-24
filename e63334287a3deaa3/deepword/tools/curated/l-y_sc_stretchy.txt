@@ -1,0 +1,41 @@
+list: y_sc_stretchy
+# Name something stretchy
+
+[said]
+rubber band
+elastic
+hair tie
+--- 3
+leggings
+slime
+gum
+rubber
+bungee cord
+balloon
+yoga pants
+--- 10
+spandex
+pants
+socks
+waistband
+Slinky
+skin
+swimsuit
+cheese
+pizza dough
+Silly Putty
+taffy
+resistance band
+trampoline
+headband
+muscle
+Mr. Fantastic
+
+[gem]
+kangaroo pouch
+spider silk
+Stretch Armstrong
+mochi
+snake's jaw
+tendon
+cat

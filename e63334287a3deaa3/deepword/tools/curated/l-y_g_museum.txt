@@ -1,0 +1,46 @@
+list: y_g_museum
+# Name a famous museum anywhere in the world
+
+[said]
+Louvre
+Metropolitan Museum of Art
+Smithsonian
+--- 3
+British Museum
+Museum of Modern Art
+American Museum of Natural History
+Air and Space Museum
+Guggenheim
+Field Museum
+Natural History Museum
+--- 10
+Madame Tussauds
+Vatican Museums
+Musee d'Orsay
+Uffizi
+National Gallery
+Getty Museum
+Tate Modern
+Van Gogh Museum
+Hermitage
+Prado
+Art Institute of Chicago
+Rijksmuseum
+Victoria and Albert Museum
+Whitney
+Spy Museum
+Science Museum
+Acropolis Museum
+Egyptian Museum
+Rock and Roll Hall of Fame
+Children's Museum of Indianapolis
+--- 30
+
+[gem]
+Museum of Bad Art
+Neue Galerie
+Topkapi Palace
+Pergamon Museum
+Museo Larco
+Miniatur Wunderland
+Vasa Museum

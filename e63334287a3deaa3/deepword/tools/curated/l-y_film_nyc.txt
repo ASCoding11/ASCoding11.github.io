@@ -1,0 +1,43 @@
+list: y_film_nyc
+# Name a movie set in New York City
+
+[said]
+Home Alone 2: Lost in New York
+Spider-Man
+Elf
+--- 3
+Ghostbusters
+The Avengers
+Night at the Museum
+King Kong
+Madagascar
+Men in Black
+Annie
+--- 10
+Enchanted
+Teenage Mutant Ninja Turtles
+Spider-Man: Homecoming
+Big
+West Side Story
+Miracle on 34th Street
+Spider-Man: Into the Spider-Verse
+Stuart Little
+You've Got Mail
+Tootsie
+Breakfast at Tiffany's
+Godzilla
+In the Heights
+Soul
+The Secret Life of Pets
+Doctor Strange
+Newsies
+Cloverfield
+The Smurfs
+
+[gem]
+Splash
+Harriet the Spy
+On the Town
+Oliver & Company
+Hello, Dolly!
+Mr. Popper's Penguins

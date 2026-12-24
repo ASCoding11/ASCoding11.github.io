@@ -1,0 +1,47 @@
+list: y_sc_lastw
+# Name a scientist or inventor whose last name starts with W
+
+[said]
+Orville Wright
+Wilbur Wright
+James Watt
+--- 3
+Eli Whitney
+James Watson
+Madam C. J. Walker
+George Westinghouse
+Steve Wozniak
+E. O. Wilson
+Ruth Wakefield
+--- 10
+Alfred Russel Wallace
+Granville T. Woods
+Daniel Hale Williams
+Alfred Wegener
+Jimmy Wales
+Mary Walton
+Susan Wojcicki
+Gladys West
+Andrew Wiles
+Frank Whittle
+Charles Wheatstone
+John Wheeler
+Chien-Shiung Wu
+Maurice Wilkins
+Frank Wilczek
+Steven Weinberg
+Peggy Whitson
+Warren Washington
+Robert Watson-Watt
+John Walker
+--- 30
+
+[gem]
+Paul Winchell
+Gustave Whitehead
+Selman Waksman
+Hermann Weyl
+Stephen Wolfram
+Thomas J. Watson
+John Watson
+Charles Wilson

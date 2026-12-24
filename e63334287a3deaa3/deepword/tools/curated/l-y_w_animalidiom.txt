@@ -1,0 +1,47 @@
+list: y_w_animalidiom
+# Name a phrase or idiom with an animal in it (like "raining cats and dogs")
+
+[said]
+Raining cats and dogs
+Hold your horses
+Kill two birds with one stone
+--- 3
+Let the cat out of the bag
+The elephant in the room
+Busy as a bee
+Cat got your tongue
+Early bird gets the worm
+When pigs fly
+Curiosity killed the cat
+--- 10
+A little birdie told me
+Wild goose chase
+Black sheep
+Butterflies in my stomach
+Eat like a horse
+Quiet as a mouse
+Straight from the horse's mouth
+Sly as a fox
+Fish out of water
+Stubborn as a mule
+Birds of a feather
+Monkey business
+Monkey see monkey do
+Ants in your pants
+Dog days
+Teach an old dog new tricks
+Free as a bird
+Beat a dead horse
+Bull in a china shop
+Copycat
+--- 30
+
+[gem]
+Cry wolf
+Snug as a bug in a rug
+Crocodile tears
+The bee's knees
+A leopard can't change its spots
+Take the bull by the horns
+Open a can of worms
+Cat nap

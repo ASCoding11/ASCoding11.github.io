@@ -1,0 +1,47 @@
+list: y_sc_fuel
+# Name something people burn to make heat, light or power
+
+[said]
+wood
+coal
+gas
+--- 3
+candle
+oil
+paper
+natural gas
+logs
+matches
+propane
+--- 10
+charcoal
+leaves
+trash
+torch
+sticks
+fire
+lighter fluid
+kerosene
+diesel
+tree
+cardboard
+wax
+lighter
+newspaper
+fossil fuels
+calories
+incense
+lamp oil
+gas stove
+campfire
+--- 30
+
+[gem]
+peat
+cow dung
+whale oil
+dryer lint
+corn
+beeswax
+old Christmas tree
+lava log

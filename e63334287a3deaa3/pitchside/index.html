@@ -115,7 +115,7 @@ body.touch #radar{left:auto;right:calc(62px + env(safe-area-inset-right));top:ca
 .tw{width:min(560px,100%);text-align:center}
 #logo{font:clamp(72px,16vw,132px)/.85 var(--f-d);letter-spacing:.03em;text-shadow:0 4px 0 rgba(0,0,0,.4)}
 #logo i{font-style:normal;color:var(--acc)}
-.tag{color:var(--ink2);font-size:17px;margin:12px 0 20px;font-weight:600}
+.tag{color:var(--ink);font-size:17px;margin:12px 0 20px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.6)}
 .col{display:flex;flex-direction:column;gap:10px;align-items:center}
 .btn{min-width:230px;min-height:48px;padding:8px 24px 4px;font:26px/1 var(--f-d);letter-spacing:.07em;text-transform:uppercase;background:var(--bg2);border:1px solid var(--line);border-radius:8px;transition:transform .12s ease-out,background .12s}
 .btn:hover{background:#21402c}
@@ -423,10 +423,17 @@ function ctex(w, h, draw) {
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = ANISO; return t;
 }
 // the sky: a dome that fades from deep blue overhead to a hazy horizon, with a few soft clouds
-const sky = new THREE.Mesh(new THREE.SphereGeometry(330, 32, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, depthWrite: false, map: ctex(512, 256, (g, W, H) => {
-  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#2f6fc4'); gr.addColorStop(0.32, '#5d9ad8'); gr.addColorStop(0.47, '#b9d7ee'); gr.addColorStop(0.5, '#d9e9f3'); gr.addColorStop(1, '#d9e9f3');
+const sky = new THREE.Mesh(new THREE.SphereGeometry(330, 32, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, depthWrite: false, map: ctex(1024, 512, (g, W, H) => {
+  g.scale(2, 2); W /= 2; H /= 2;   // drawn in 512 x 256 units, at twice the sharpness
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#2f6fc4'); gr.addColorStop(0.32, '#5d9ad8'); gr.addColorStop(0.46, '#a9cdea'); gr.addColorStop(0.5, '#cfe2ee'); gr.addColorStop(1, '#cfe2ee');
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  for (let i = 0; i < 26; i++) { const x = Math.random() * W, y = H * rnd(0.22, 0.45), r = rnd(14, 40); const cg = g.createRadialGradient(x, y, 0, x, y, r); cg.addColorStop(0, 'rgba(255,255,255,.5)'); cg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = cg; g.save(); g.translate(x, y); g.scale(2.6, 0.6); g.translate(-x, -y); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.restore(); }
+  for (let i = 0; i < 15; i++) { const cx = Math.random() * W, y = H * rnd(0.22, 0.43), r = rnd(12, 32); for (const x of [cx - W, cx, cx + W]) {   // three times, so a cloud over the edge joins up instead of leaving a line down the sky
+    const cg = g.createRadialGradient(x, y, 0, x, y, r); cg.addColorStop(0, 'rgba(255,255,255,.5)'); cg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = cg; g.save(); g.translate(x, y); g.scale(2.6, 0.6); g.translate(-x, -y); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.restore(); } }
+  // the town around the ground: hazy blocks and trees on the skyline, then parkland below it (the TV camera looks down, so the gaps between the stands show this half)
+  const land = g.createLinearGradient(0, H * 0.5, 0, H * 0.72); land.addColorStop(0, '#a9c3c4'); land.addColorStop(0.25, '#8fb08f'); land.addColorStop(1, '#6f9464'); g.fillStyle = land; g.fillRect(0, H * 0.5, W, H * 0.5);
+  for (let x = 0; x < W;) { const w = 4 + Math.random() * 9, h = 2 + Math.random() * Math.random() * 11; g.fillStyle = Math.random() < 0.5 ? '#9fb9cc' : '#aec5d4'; g.fillRect(x, H * 0.5 - h, w + 0.5, h + 1); x += w; }
+  for (let x = 0; x < W; x += 3) { const r = 1.5 + Math.random() * 2.6; g.fillStyle = Math.random() < 0.5 ? '#83a596' : '#78998a'; g.beginPath(); g.arc(x, H * 0.503, r, 0, 7); g.fill(); }
+  for (let i = 0; i < 260; i++) { const y = H * (0.52 + Math.random() * 0.2), k = (y / H - 0.5) * 5; g.fillStyle = ['rgba(92,128,82,.5)', 'rgba(150,176,132,.4)', 'rgba(176,184,178,.35)'][i % 3]; g.fillRect(Math.random() * W, y, 5 + k * 16 * Math.random(), 1 + k * 2); }
 }) }));
 sky.renderOrder = -1; scene.add(sky);
 

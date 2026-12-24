@@ -1,0 +1,38 @@
+list: y_g_mteu
+# Name a mountain in Europe
+
+[said]
+Matterhorn
+Mont Blanc
+Mount Olympus
+--- 3
+Mount Etna
+Vesuvius
+Ben Nevis
+Eiger
+Mount Elbrus
+Snowdon
+Zugspitze
+--- 10
+Jungfrau
+Rock of Gibraltar
+Scafell Pike
+Monte Rosa
+Triglav
+Grossglockner
+Teide
+Arthur's Seat
+Eyjafjallajokull
+Mount Hekla
+Slieve Donard
+Croagh Patrick
+Carrauntoohil
+Marmolada
+
+[gem]
+Galdhopiggen
+Gerlachovsky stit
+Mulhacen
+Piz Bernina
+Musala
+Aiguille du Midi

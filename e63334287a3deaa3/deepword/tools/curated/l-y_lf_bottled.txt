@@ -1,0 +1,57 @@
+list: y_lf_bottled
+# Name something that comes in a bottle
+
+[said]
+Water
+Soda
+Juice
+--- 3
+Shampoo
+Milk
+Ketchup
+Medicine
+Perfume
+Soap
+Lotion
+--- 10
+Coke
+Gatorade
+Mustard
+Conditioner
+Pills
+Glue
+Syrup
+Bubbles
+Baby bottle milk
+Hand sanitizer
+Hot sauce
+Nail polish
+Oil
+Vitamins
+Orange juice
+Sprite
+Body wash
+Sunscreen
+Ranch
+Cologne
+--- 30
+
+[lure]
+Olive oil
+Mouthwash
+Essential oil
+Root beer
+Iced tea
+Soy sauce
+Barbecue sauce
+Honey
+
+[gem]
+Message
+Genie
+Ship
+Sand art
+Potion
+Ink
+Tabasco
+Vanilla extract

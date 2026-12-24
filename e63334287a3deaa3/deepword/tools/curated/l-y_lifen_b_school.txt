@@ -1,0 +1,56 @@
+list: y_lifen_b_school
+# Name a brand of school supply, art supply or backpack (like Crayola)
+
+[said]
+Crayola
+Sharpie
+Bic
+--- 3
+Elmer's
+Ticonderoga
+Expo
+Jansport
+Five Star
+Paper Mate
+Post-it
+--- 10
+Scotch
+Pilot
+Pentel
+Texas Instruments
+Mead
+Staedtler
+Prismacolor
+Rose Art
+Fiskars
+Casio
+Vans
+Avery
+Nike
+Adidas
+Trapper Keeper
+Westcott
+Wite-Out
+Zebra
+Moleskine
+Under Armour
+--- 30
+
+[lure]
+Dollar Tree
+Pottery Barn Kids
+Gelly Roll
+Hydro Flask
+Stanley
+L.L.Bean
+Target
+
+[gem]
+Mr. Sketch
+Faber-Castell
+Uni-ball
+Copic
+Gorilla Glue
+Swingline
+Composition Book
+Pink Pearl

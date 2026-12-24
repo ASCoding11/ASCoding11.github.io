@@ -1,0 +1,46 @@
+list: y_sp_soc_brazil
+# Name a soccer player from Brazil
+
+[said]
+Neymar
+Pelé
+Vinícius Júnior
+--- 3
+Ronaldinho
+Ronaldo
+Kaká
+Marta
+Rodrygo
+Casemiro
+Thiago Silva
+--- 10
+Roberto Carlos
+Marcelo
+Alisson Becker
+Raphinha
+Endrick
+Gabriel Jesus
+Richarlison
+Philippe Coutinho
+Cafu
+Rivaldo
+Roberto Firmino
+Ederson
+Fabinho
+Marquinhos
+Bruno Guimarães
+Antony
+Lucas Paquetá
+Romário
+David Luiz
+Zico
+--- 30
+
+[gem]
+Garrincha
+Sócrates
+Jairzinho
+Bebeto
+Carlos Alberto
+Formiga
+Tostão

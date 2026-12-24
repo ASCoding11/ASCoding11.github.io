@@ -1,0 +1,46 @@
+list: y_g_sf
+# Name a famous sight or place to visit in San Francisco
+
+[said]
+Golden Gate Bridge
+Alcatraz
+Lombard Street
+--- 3
+Fisherman's Wharf
+Pier 39
+Golden Gate Park
+Chinatown
+Bay Bridge
+Oracle Park
+Painted Ladies
+--- 10
+Ghirardelli Square
+Transamerica Pyramid
+Union Square
+Palace of Fine Arts
+Coit Tower
+Haight-Ashbury
+Presidio
+Ferry Building
+Twin Peaks
+Chase Center
+California Academy of Sciences
+Exploratorium
+Mission District
+Cable Cars
+Salesforce Tower
+Castro
+Nob Hill
+Muir Woods
+Embarcadero
+Ocean Beach
+--- 30
+
+[gem]
+Sutro Baths
+Wave Organ
+Musee Mecanique
+Mission Dolores
+Seward Street Slides
+16th Avenue Tiled Steps
+Japanese Tea Garden

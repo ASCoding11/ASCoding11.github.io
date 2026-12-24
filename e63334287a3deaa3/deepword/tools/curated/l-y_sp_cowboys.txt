@@ -1,0 +1,43 @@
+list: y_sp_cowboys
+# Name a player who has played for the Dallas Cowboys
+
+[said]
+Dak Prescott
+Tony Romo
+Emmitt Smith
+--- 3
+Micah Parsons
+CeeDee Lamb
+Ezekiel Elliott
+Troy Aikman
+Dez Bryant
+Michael Irvin
+Deion Sanders
+--- 10
+Jason Witten
+Trevon Diggs
+Roger Staubach
+Amari Cooper
+DeMarcus Ware
+Terrell Owens
+Jake Ferguson
+George Pickens
+DeMarcus Lawrence
+Tyron Smith
+Zack Martin
+Leighton Vander Esch
+Brandon Aubrey
+Tony Pollard
+Cole Beasley
+Tony Dorsett
+Dan Bailey
+Sean Lee
+Cooper Rush
+
+[gem]
+Bob Lilly
+Ed Jones
+Bob Hayes
+Larry Allen
+Drew Pearson
+Randy White

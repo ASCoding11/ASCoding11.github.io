@@ -3,43 +3,66 @@
 //   python3 -m http.server 8123 (repo root), then NODE_PATH=$(npm root -g) node e63334287a3deaa3/wet-paint/tests/guards.js <rounds> <level 0 to 3> [seed]
 //   NEW=1: a newcomer who only does what the screen says. The habits, all of them guesses at a person:
 //     - goes where the card sends them (the radio, then a witness, then the room the witness named), otherwise walks between the three paintings
+//     - follows wet footprints it can see within 8 m, to the newest one
 //     - knows only the telltales the hints name: drawing, painting, hands on a picture, running, a staff room
-//     - sees them up to 8 m off and takes about 1.7 seconds to notice (the practised one: 12 m, 0.8 s); what the game marks (job.spots, first level) as fast as the practised one
+//     - sees them up to 8 m off and takes about 1.7 seconds to notice (the practised one: 12 m, 0.8 s); what the game marks (job.spots, first two levels) as fast as the practised one
 //     - arrests nobody they haven't seen at it
+//   LAG=0.5: sees everybody where they were half a second ago, as somebody with slow hands does; WALK=1: walks up to them instead of running
 //   NEW=2: the same, but arrests the first person in the clothes the witness named, in that room, until told that this proves nothing (once a round)
-//   When this was written, December 2026, level 1 with TWIST=none: NEW=1 79%, NEW=2 69%, practised 93%; level 2: NEW=1 45%. Before the ! and the hints a newcomer won 6%
+//   Both of them check that the prompt names the right clothes before arresting, so only somebody dressed the same can fool them
+//   Out of sight, they go to where they last saw the thief and a little on the way that thief was going. (Until December 23, 2026 the script knew the spot through walls: older rates are far too high)
+//   December 2026, TWIST=none, LAG=1, 60 rounds a level: NEW=1 100%, 75%, 48%, 27%; without NEW 100%, 82%, 57%, 48%. The game before the clues, by the same script, NEW=1: 77%, 17%, 8%, 3%
+//   Also printed: dull: longest stretch with nothing to act on (seconds; dulls: average of each round's longest); unwarned: thefts (swaps and outs) with no sign in the 15 s before; sure, sureWrong: arrests on three clues and how many
+//   were wrong; shut: rounds that ended at closing time; chases: rounds with one of 8 s or more; chased: average longest; how: what a thief was doing when caught.  SET='{"run":3.3}' tries other numbers for the level
 //   TWIST=party (js/twists.js) plays every round with that twist, TWIST=none without any; DEAF=1: one who never asks a witness, like somebody who hasn't understood them yet
 const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://localhost:8123', N = +process.argv[2] || 10, LV = +process.argv[3] || 0, SEED = +process.argv[4] || 1;
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 400, height: 240 } }); p.on('pageerror', e => console.log('ERR', e.message));
   await p.addInitScript(() => { delete Element.prototype.requestPointerLock; window.requestAnimationFrame = () => 0; localStorage.setItem('wetpaint:levels', JSON.stringify({ thief: [1, 1, 1, 1], guard: [1, 1, 1, 1] })); });
   await p.goto(BASE + '/e63334287a3deaa3/wet-paint/'); await p.waitForFunction(() => window.WP && WP.museum, null, { polling: 100, timeout: 60000 }); await p.evaluate(() => { AutoRes.off(); return Promise.all(Object.keys(WP.PAINTINGS).map(k => new Promise(r => { if (WP.ART.loaded(k)) r(); else { WP.ART.when(k, r); setTimeout(r, 20000); } }))); });
-  const r = await p.evaluate(async ({ N, LV, SEED, TW, ASK, NEW }) => {
+  const r = await p.evaluate(async ({ N, LV, SEED, TW, ASK, NEW, LAG, WALK, SET }) => {
     let sd = SEED; const rnd = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; Math.random = rnd;
-    const M = WP.museum, J = M.job, K = M.keys, F = M.crowd.floor, MAP = WP.MAP, dt = 1 / 20, R = { win: 0, n: 0, time: 0, wrong: 0, stolen: 0 }, wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+    const M = WP.museum, J = M.job, K = M.keys, F = M.crowd.floor, MAP = WP.MAP, dt = 1 / 20, R = { win: 0, n: 0, time: 0, wrong: 0, stolen: 0, shut: 0, dull: 0, dulls: 0, swaps: 0, outs: 0, unwarned: 0, sure: 0, sureWrong: 0, chases: 0, chased: 0, longest: 0, fled: 0, how: {} }, wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+    const PAST = q => LAG ? q.__was[0] : q;
     for (let g = 0; g < N; g++) {
       await new Promise(r => setTimeout(r, 20));      // let the browser tidy up between rounds
-      sd = SEED * 1000 + g; WP.twist.only = TW || 'none'; J.list(); document.getElementById('sideGuard').click(); document.querySelectorAll('#levels button')[LV].click(); J.start();
-      const tw = J.twist, dark = tw && tw.dark, shut = tw && tw.shut; let path = null, k = 1, tx = 99, tz = 99, old = 0, at = 0, wait = 0, who = null, lost = 0, t = 0, there = 0, yaw = Math.PI, tip = null, guess = null;
+      sd = SEED * 1000 + g; WP.twist.only = TW || 'none'; J.list(); document.getElementById('sideGuard').click(); document.querySelectorAll('#levels button')[LV].click(); if (J.rules) Object.assign(J.rules, SET); J.start();
+      const tw = J.twist, dark = tw && tw.dark, shut = tw && tw.shut; let path = null, k = 1, tx = 99, tz = 99, old = 0, at = 0, wait = 0, who = null, lost = 0, t = 0, there = 0, yaw = Math.PI, tip = null, guess = null, had = null, last = null, sign = 0, quiet = 0, worst = 0, steps = J.wanted.map(() => 0), left = J.arrests, sure = false, run = 0, best = 0, gone = 0;
+      // what the player has to go on now: a call, somebody to ask, a room somebody named, a ! or one of them running
+      const lead = () => (J.tip && J.tip.till > J.time) || J.clues.length > 0 || J.spots.length > 0 || (J.book ? J.book.files.some(f => !f.t.caught && f.where && !f.where.gone) : J.heard && J.time - J.heard.heard < 25) || !!who;
       const walk = (x, z, run) => { if (Math.hypot(tx - x, tz - z) > 0.5 || old++ > 30) { tx = x; tz = z; old = 0; const w = F.route('guard', M.pos.x, M.pos.z, x, z); path = w && w.pts; k = 1; } let q = [x, z]; if (path) { while (k < path.length - 1 && Math.hypot(path[k][0] - M.pos.x, path[k][1] - M.pos.z) < 0.4) k++; if (k < path.length - 1) q = path[k]; } yaw = Math.atan2(q[0] - M.pos.x, q[1] - M.pos.z); K.up = true; K.run = !!run; return Math.hypot(x - M.pos.x, z - M.pos.z); };
       const see = p => { const d = Math.hypot(p.x - M.pos.x, p.z - M.pos.z), here = MAP.at(p.x, p.z), far = 12 * (dark && here && here.id === dark ? WP.twist.DIM : 1); return d < far && (d < 1.2 || Math.abs(wrap(Math.atan2(p.x - M.pos.x, p.z - M.pos.z) - yaw)) < 0.8) && J.line(M.pos.x, M.pos.z, p.x, p.z); };
-      const guilty = p => { const h = MAP.at(p.x, p.z); return p.pad || p.easel || (p.ctl && p.ctl.anim === 'reach') || (h && (h.staff || h.id === shut)) || (p.ctl && p.go > 2.4 && M.crowd.wild <= 0); };
+      const guilty = p => { const h = MAP.at(p.x, p.z); return p.pad || p.easel || (p.ctl && p.ctl.anim === 'reach') || (h && (h.staff || h.id === shut)) || (p.ctl && p.go > 2.4 && M.crowd.wild <= 0) || !!(J.prints && J.prints.on(p)); };
+      const fresh = () => { const L = J.prints ? J.prints.list : []; for (let i = L.length - 1; i >= 0; i--) { const d = Math.hypot(L[i].x - M.pos.x, L[i].z - M.pos.z); if (L[i].age > LAG && d < 8 && d > 0.7 && !L[i].who.jailed && Math.abs(wrap(Math.atan2(L[i].x - M.pos.x, L[i].z - M.pos.z) - yaw)) < 0.8 && J.line(M.pos.x, M.pos.z, L[i].x, L[i].z)) return L[i]; } return null; };
       while (t < 900 && J.state === 'on') {
+        M.crowd.people.forEach(q => { (q.__was = t < 0.1 ? [] : q.__was || []).push({ x: q.x, z: q.z }); if (q.__was.length > 1 + LAG / dt) q.__was.shift(); });
         t += dt; K.act = K.up = K.run = false; const V = M.crowd.people.filter(p => !p.guard && !p.gone && !p.jailed && !(p.ctl && p.ctl.anim === 'caught'));
         if (who && (who.jailed || (who.ctl && who.ctl.anim === 'caught'))) who = null;
         if (!who || (who !== guess && !guilty(who) && !(who.go > 2.4))) { const s = V.filter(p => guilty(p) && see(p) && (!NEW || Math.hypot(p.x - M.pos.x, p.z - M.pos.z) < 8 || J.spots.some(q => q.p === p))).sort((a, b) => Math.hypot(a.x - M.pos.x, a.z - M.pos.z) - Math.hypot(b.x - M.pos.x, b.z - M.pos.z))[0]; if (s && rnd() < (NEW && !J.spots.some(q => q.p === s) ? 0.03 : 0.06)) { who = s; lost = 0; } }      // it takes a moment to notice
         // the newcomer, in the room the witness named: the nearest one in those clothes will do
         if (NEW === 2 && !guess && !who && J.heard && J.time - J.heard.heard < 25 && J.arrests > 1 && there > 1) { const s = V.filter(p => p.id === J.heard.id && see(p) && (MAP.at(p.x, p.z) || {}).id === J.heard.at).sort((a, b) => Math.hypot(a.x - M.pos.x, a.z - M.pos.z) - Math.hypot(b.x - M.pos.x, b.z - M.pos.z))[0]; if (s) { who = s; lost = 0; there = 9; guess = s; } }
-        if (who) { if (see(who)) lost = 0; else lost += dt; const d = walk(who.x, who.z, true); if (d < 1.4) { yaw = Math.atan2(who.x - M.pos.x, who.z - M.pos.z); K.act = true; if (d < 0.9) K.up = false; } if (lost > 2.2) who = null; }
+        const file = J.book && J.book.best(), room = file && file.f.where && !file.f.where.gone && file.f.where.room, known = file && file.f.deed && !file.f.deed.gone && file.f.deed.what;
+        // looking over a shoulder: the practised one knows what that means, the newcomer only once somebody has said it
+        if (!who && J.book && !J.spots.length) { const s = V.filter(p => p.ctl && see(p) && Math.hypot(p.x - M.pos.x, p.z - M.pos.z) < 8 && (Math.abs(p.peek || 0) > 0.6 && (!NEW || known === 'glance') || (known && J.book.fits(p, file.f) === 3 && known !== 'glance')) && J.book.files.some(f => !f.t.caught && J.book.fits(p, f) >= 0))[0]; if (s && rnd() < 0.03) { who = guess = s; lost = 0; } }
+        // out of sight: to where they were last seen, and on the way they were going
+        if (who) { if (see(who)) { lost = 0; const q = PAST(who); if (last) { const vx = q.x - last.px, vz = q.z - last.pz, v = Math.hypot(vx, vz); last = { x: q.x, z: q.z, px: q.x, pz: q.z, vx: v > 0.02 ? vx / v : last.vx, vz: v > 0.02 ? vz / v : last.vz }; } else last = { x: q.x, z: q.z, px: q.x, pz: q.z, vx: 0, vz: 0 }; } else { lost += dt; if (last && lost < 1.2 && J.line(last.x, last.z, last.x + last.vx * 0.4, last.z + last.vz * 0.4)) { last.x += last.vx * 3 * dt; last.z += last.vz * 3 * dt; } } const at = last || PAST(who);
+          const d = walk(at.x, at.z, !WALK || Math.hypot(who.x - M.pos.x, who.z - M.pos.z) > 8.5 || who.go > 2.4); if (d < 1.4) { yaw = Math.atan2(at.x - M.pos.x, at.z - M.pos.z); K.act = (!J.hands || J.hands.id === who.id) && (!had || !J.hands || J.hands === had); if (d < 0.9) K.up = false; } if (lost > 3) who = last = null; }
+        else if (fresh()) { const q = fresh(); walk(q.x, q.z, true); }      // wet footprints: along them, to the newest in sight
         else if (J.tip && J.tip.till > J.time && !(tip === J.tip && wait > 1)) { if (tip !== J.tip) { tip = J.tip; wait = 0; } const m = F.places.filter(q => q.room === tip.room && !q.shut)[0] || F.posts.filter(q => q.room === tip.room)[0] || tip; if (walk(m.x, m.z, true) < 1) { K.up = false; wait += dt; yaw += dt * 3; } }
         else if (ASK && J.clues.some(c => !c.p.gone && Math.hypot(c.p.x - M.pos.x, c.p.z - M.pos.z) < 15 && J.time - c.t > 1.5)) { const c = J.clues.filter(c => !c.p.gone).sort((a, b) => Math.hypot(a.p.x - M.pos.x, a.p.z - M.pos.z) - Math.hypot(b.p.x - M.pos.x, b.p.z - M.pos.z))[0]; walk(c.p.x, c.p.z, true); there = 0; }
+        else if (ASK && room) { const m = F.places.filter(q => q.room === room && !q.shut), c = m.sort((a, b) => Math.hypot(a.x - MAP.room[room].cx, a.z - MAP.room[room].cz) - Math.hypot(b.x - MAP.room[room].cx, b.z - MAP.room[room].cz))[0]; if (!c || walk(c.x, c.z, true) < 1 || old > 29) { K.up = false; yaw += dt * 2; } }
         else if (ASK && J.heard && J.time - J.heard.heard < 25 && there < 4) { const m = F.places.filter(q => q.room === J.heard.at && !q.shut)[2] || F.places[0]; if (walk(m.x, m.z, true) < 1 || old > 29) { K.up = false; there += dt; yaw += dt * 2.4; } }
         else { const w = J.wanted[at % 3], s = F.places.filter(q => q.room === w.p.room && !q.shut)[(at * 7) % 5] || F.places[0]; if (walk(s.x, s.z, false) < 0.6 || old > 29) { K.up = false; wait += dt; yaw += dt * 1.6; if (wait > 4) { wait = 0; at++; } } }
-        M.face(yaw, 0); M.step(dt);
+        had = J.hands; M.face(yaw, 0); sure = !!(J.book && J.hands && J.book.sure(J.hands)); const caught = J.rogues().list.filter(q => q.caught).length, now = J.rogues().list.map(q => q.caught ? '' : q.plan === 'flee' ? q.slow > 0 ? 'held' : q.breath <= 0 ? 'spent' : 'chase' : q.p.pad ? 'drawing' : q.p.easel ? 'painting' : q.w && q.w.prog > 0 ? 'swap' : 'walking'); M.step(dt);
+        (J.rogues() ? J.rogues().list : []).forEach((q, i) => { const f = q.plan === 'flee'; if (q.caught && now[i]) R.how[now[i]] = (R.how[now[i]] || 0) + 1; else if (f && now[i] && !/chase|held|spent/.test(now[i])) R.fled++; });
+        if (J.arrests < left) { if (sure) { R.sure++; if (J.rogues() && J.rogues().list.filter(q => q.caught).length === caught) R.sureWrong++; } left = J.arrests; }
+        J.wanted.forEach((w, i) => { if (w.step > steps[i] && w.step > 2) { R[w.step === 3 ? 'swaps' : 'outs']++; if (J.time - sign > 15) R.unwarned++; } steps[i] = w.step; });
+        if (lead()) { sign = J.time; quiet = 0; } else { quiet += dt; if (quiet > worst) worst = quiet; }
+        { const f = J.state === 'on' && J.rogues().list.find(q => !q.caught && q.plan === 'flee' && Math.hypot(q.p.x - M.pos.x, q.p.z - M.pos.z) < 16); if (f) { run += dt; gone = 0; if (run > best) best = run; } else if ((gone += dt) > 1.5) run = 0; }
       }
-      K.act = K.up = K.run = false; R.n++; if (J.state === 'won') R.win++; R.time += J.time; R.wrong += 3 - J.arrests - J.rogues().list.filter(q => q.caught).length; R.stolen += J.info().out;
+      K.act = K.up = K.run = false; R.n++; if (J.state === 'won') R.win++; if (J.state === 'shut') R.shut++; R.dull = Math.max(R.dull, worst); R.dulls += worst; R.chases += best >= 8; R.chased += best; R.longest = Math.max(R.longest, best); R.time += J.time; R.wrong += 3 - J.arrests - J.rogues().list.filter(q => q.caught).length; R.stolen += J.info().out;
     }
-    R.time = Math.round(R.time / R.n); R.wrong = +(R.wrong / R.n).toFixed(2); R.stolen = +(R.stolen / R.n).toFixed(2); return R;
-  }, { N, LV, SEED, TW: process.env.TWIST || '', ASK: !process.env.DEAF, NEW: +process.env.NEW || 0 });
+    R.time = Math.round(R.time / R.n); R.wrong = +(R.wrong / R.n).toFixed(2); R.stolen = +(R.stolen / R.n).toFixed(2); ['dulls', 'chased'].forEach(k => R[k] = +(R[k] / R.n).toFixed(1)); R.dull = +R.dull.toFixed(1); R.longest = +R.longest.toFixed(1); return R;
+  }, { N, LV, SEED, TW: process.env.TWIST || '', ASK: !process.env.DEAF, NEW: +process.env.NEW || 0, LAG: +process.env.LAG || 0, WALK: !!process.env.WALK, SET: JSON.parse(process.env.SET || '{}') });
   console.log((process.env.TWIST || 'none').padEnd(8), 'level', LV + 1, 'won', r.win + '/' + r.n, '(' + Math.round(100 * r.win / r.n) + '%)', JSON.stringify(r)); await b.close();
 })();

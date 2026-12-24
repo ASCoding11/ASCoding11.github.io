@@ -1,0 +1,57 @@
+list: y_lf_craftmake
+# Name something you can make at arts and crafts time
+
+[said]
+Painting
+Bracelet
+Card
+--- 3
+Paper airplane
+Drawing
+Necklace
+Origami
+Slime
+Paper flowers
+Collage
+--- 10
+Picture frame
+Pottery
+Mask
+Snowflake
+Ornament
+Paper crane
+Hat
+Crown
+Puppet
+Popsicle stick house
+Clay pot
+Heart
+Scrapbook
+Turkey
+Macaroni necklace
+Tie-dye shirt
+Jewelry
+Dream catcher
+Paper chain
+Paper mache
+--- 30
+
+[lure]
+Pinwheel
+Bookmark
+Candle
+Wreath
+Keychain
+Volcano
+Paper plate animal
+Kite
+
+[gem]
+Diorama
+Piñata
+Lava lamp
+Fortune teller
+God's eye
+Sun catcher
+Pet rock
+Lanyard

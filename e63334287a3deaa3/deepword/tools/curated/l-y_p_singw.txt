@@ -1,0 +1,45 @@
+list: y_p_singw
+# Name a woman who is a famous singer
+
+[said]
+Taylor Swift
+Beyoncé
+Ariana Grande
+--- 3
+Billie Eilish
+Sabrina Carpenter
+Lady Gaga
+Rihanna
+Olivia Rodrigo
+Adele
+Katy Perry
+--- 10
+Selena Gomez
+Miley Cyrus
+Dua Lipa
+Chappell Roan
+Dolly Parton
+Whitney Houston
+Madonna
+Shakira
+Celine Dion
+Mariah Carey
+Britney Spears
+Demi Lovato
+Cher
+Doja Cat
+SZA
+Camila Cabello
+Christina Aguilera
+Carrie Underwood
+Kelly Clarkson
+Gwen Stefani
+--- 30
+
+[gem]
+Cyndi Lauper
+Enya
+Sade
+Norah Jones
+Kate Bush
+Idina Menzel

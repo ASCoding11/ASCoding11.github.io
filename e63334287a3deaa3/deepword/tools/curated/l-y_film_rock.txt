@@ -1,0 +1,45 @@
+list: y_film_rock
+# Name a movie with The Rock or Jack Black in it
+
+[said]
+Jumanji: Welcome to the Jungle
+Moana
+Kung Fu Panda
+--- 3
+School of Rock
+A Minecraft Movie
+The Super Mario Bros. Movie
+Moana 2
+Jungle Cruise
+Jumanji: The Next Level
+Nacho Libre
+--- 10
+San Andreas
+Goosebumps
+Central Intelligence
+Red Notice
+Rampage
+Kung Fu Panda 2
+Black Adam
+Tooth Fairy
+The Game Plan
+Kung Fu Panda 3
+The Fate of the Furious
+Skyscraper
+Gulliver's Travels
+Kung Fu Panda 4
+Furious 7
+Hobbs & Shaw
+Fast Five
+Race to Witch Mountain
+DC League of Super-Pets
+The Scorpion King
+--- 30
+
+[gem]
+Be Kind Rewind
+The House with a Clock in Its Walls
+Walking Tall
+Shark Tale
+Journey 2: The Mysterious Island
+The NeverEnding Story III

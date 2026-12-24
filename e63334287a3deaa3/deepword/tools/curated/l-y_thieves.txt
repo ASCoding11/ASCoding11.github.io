@@ -1,0 +1,47 @@
+list: y_thieves
+# Name an animal that steals food or gets into the trash
+
+[said]
+Raccoon
+Bear
+Rat
+--- 3
+Seagull
+Dog
+Squirrel
+Fox
+Mouse
+Monkey
+Cat
+--- 10
+Crow
+Opossum
+Skunk
+Coyote
+Pigeon
+Hyena
+Ant
+Goat
+Pig
+Raven
+Bird
+Human
+Magpie
+Chipmunk
+Fly
+Blue jay
+Cockroach
+Deer
+Duck
+Wolf
+--- 30
+
+[gem]
+Kea
+Ibis
+Baboon
+Frigatebird
+Coati
+Badger
+Sulphur-crested cockatoo
+Skua

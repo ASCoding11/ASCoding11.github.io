@@ -1,0 +1,44 @@
+list: y_sp_sitting
+# Name a sport you do sitting down
+
+[said]
+rowing
+horse riding
+kayaking
+--- 3
+cycling
+NASCAR
+bobsled
+canoeing
+chess
+wheelchair basketball
+luge
+--- 10
+Formula 1
+go-karting
+motocross
+fishing
+sailing
+esports
+sledding
+sitting volleyball
+polo
+jet skiing
+motorcycle racing
+snowmobiling
+rodeo
+wheelchair tennis
+wheelchair racing
+white water rafting
+dog sledding
+wheelchair rugby
+drag racing
+monster trucks
+--- 30
+
+[gem]
+sled hockey
+handcycling
+land sailing
+canoe polo
+sit skiing

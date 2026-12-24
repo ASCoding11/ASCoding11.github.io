@@ -1,0 +1,46 @@
+list: y_w_rhface
+# Name a word that rhymes with FACE
+
+[said]
+Race
+Place
+Space
+--- 3
+Lace
+Case
+Base
+Ace
+Grace
+Chase
+Trace
+--- 10
+Vase
+Pace
+Mace
+Brace
+Erase
+Replace
+Embrace
+Shoelace
+Fireplace
+Bass
+Outer space
+First place
+Suitcase
+Disgrace
+Staircase
+Workplace
+Database
+Bookcase
+Misplace
+Birthplace
+--- 30
+
+[gem]
+Steeplechase
+Commonplace
+Carapace
+Interlace
+Briefcase
+Marketplace
+Cyberspace

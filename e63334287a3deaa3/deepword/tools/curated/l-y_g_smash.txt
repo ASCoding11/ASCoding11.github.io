@@ -1,0 +1,45 @@
+list: y_g_smash
+# Name a fighter from the Super Smash Bros. games
+
+[said]
+Mario
+Link
+Pikachu
+--- 3
+Kirby
+Donkey Kong
+Sonic
+Princess Peach
+Yoshi
+Bowser
+Samus
+--- 10
+Luigi
+Fox
+Jigglypuff
+Ness
+Captain Falcon
+Zelda
+King Dedede
+Meta Knight
+Pac-Man
+Wario
+Falco
+Marth
+Pit
+Mega Man
+Cloud
+Inkling
+Villager
+Steve
+Mr. Game & Watch
+Isabelle
+--- 30
+
+[gem]
+Sora
+Banjo & Kazooie
+Piranha Plant
+R.O.B.
+Ice Climbers
+Duck Hunt

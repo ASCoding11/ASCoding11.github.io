@@ -1,0 +1,46 @@
+list: y_w_rich
+# Name a word that means RICH
+
+[said]
+Wealthy
+Loaded
+Money
+--- 3
+Billionaire
+Millionaire
+Expensive
+Well-off
+Luxury
+Fancy
+Affluent
+--- 10
+Bougie
+Prosperous
+Filthy rich
+Successful
+Lavish
+Posh
+Stacked
+Fortune
+Baller
+Wealth
+Rolling in it
+Upper class
+Spoiled
+Snobby
+Royal
+Privileged
+Balling
+Golden
+Gucci
+Swag
+--- 30
+
+[gem]
+Opulent
+Well-heeled
+Flush
+Minted
+Well-to-do
+Moneybags
+Made of money

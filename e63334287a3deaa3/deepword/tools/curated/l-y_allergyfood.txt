@@ -1,0 +1,47 @@
+list: y_allergyfood
+# Name a food people are often allergic to, or can't eat
+
+[said]
+peanuts
+milk
+eggs
+--- 3
+shrimp
+shellfish
+tree nuts
+gluten
+wheat
+fish
+almonds
+--- 10
+strawberries
+soy
+cashews
+walnuts
+peanut butter
+cheese
+crab
+lobster
+pineapple
+bananas
+kiwi
+sesame
+pistachios
+avocado
+tomatoes
+ice cream
+red dye
+mango
+apples
+chocolate
+--- 30
+
+[gem]
+mustard
+sulfites
+casein
+lupin
+celery
+red meat
+garlic
+latex fruits

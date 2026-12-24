@@ -1,0 +1,46 @@
+prompt: 2216 | Name a science word that starts with G
+
+[said]
+gravity
+gas
+gene
+--- 3
+genetics
+geology
+gold
+galaxy
+germ
+glucose
+graph
+--- 10
+greenhouse gas
+goggles
+gram
+global warming
+glacier
+gland
+granite
+graduated cylinder
+geothermal
+genome
+gravitational pull
+generator
+gear
+genotype
+genus
+greenhouse effect
+germination
+gallium
+gamma ray
+Golgi body
+--- 30
+
+[gem]
+geode
+geyser
+gluon
+gallbladder
+gamete
+graphene
+gyroscope
+geiger counter

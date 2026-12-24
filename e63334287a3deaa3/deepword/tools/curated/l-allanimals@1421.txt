@@ -1,0 +1,41 @@
+prompt: 1421 | Name an animal with "dog" or "cat" in its name
+
+[said]
+Catfish
+Prairie dog
+Caterpillar
+--- 3
+Bobcat
+Wildcat
+House cat
+Bulldog
+Wild dog
+Dogfish
+Raccoon dog
+--- 10
+Siamese cat
+Bearcat
+Sand cat
+Sheepdog
+Bernese mountain dog
+Polecat
+Cattle
+Catbird
+French bulldog
+Persian cat
+Fishing cat
+Cat shark
+Black-footed cat
+Sphynx cat
+Bush dog
+Dog tick
+Sled dog
+Electric catfish
+
+[gem]
+Black-tailed prairie dog
+Glass catfish
+Channel catfish
+Walking catfish
+Dog-faced water snake
+Australian cattle dog

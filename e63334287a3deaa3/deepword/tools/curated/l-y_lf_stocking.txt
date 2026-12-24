@@ -1,0 +1,50 @@
+list: y_lf_stocking
+# Name something you'd find in a Christmas stocking
+
+[said]
+Candy
+Chocolate
+Candy cane
+--- 3
+Toys
+Socks
+Gift card
+Money
+Orange
+Coal
+Chapstick
+--- 10
+Gum
+Toothbrush
+Lip gloss
+Jewelry
+Keychain
+Pencils
+Stickers
+Playing cards
+Small stuffed animal
+Hot Wheels
+Nail polish
+Hair ties
+Book
+Nuts
+Peppermints
+Lottery ticket
+Pokemon cards
+Gloves
+Ornament
+Coins
+--- 30
+
+[lure]
+Apple
+Toothpaste
+Perfume
+Batteries
+
+[gem]
+Clementine
+Walnuts
+Chocolate orange
+Jacks
+Dreidel gelt

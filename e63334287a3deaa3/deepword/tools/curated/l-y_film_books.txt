@@ -1,0 +1,45 @@
+list: y_film_books
+# Name a movie that was a book first
+
+[said]
+Harry Potter and the Sorcerer's Stone
+The Hunger Games
+Diary of a Wimpy Kid
+--- 3
+Percy Jackson & the Olympians: The Lightning Thief
+The Lord of the Rings: The Fellowship of the Ring
+Matilda
+Charlie and the Chocolate Factory
+Twilight
+Wonder
+The Hobbit: An Unexpected Journey
+--- 10
+The Maze Runner
+Divergent
+Holes
+Jurassic Park
+Charlotte's Web
+The Chronicles of Narnia: The Lion, the Witch and the Wardrobe
+Coraline
+The Wizard of Oz
+Little Women
+The Cat in the Hat
+The Lorax
+The Fault in Our Stars
+How to Train Your Dragon
+Alice in Wonderland
+James and the Giant Peach
+The Polar Express
+The BFG
+The Giver
+Bridge to Terabithia
+The Outsiders
+--- 30
+
+[gem]
+Hoot
+Hugo
+The Phantom Tollbooth
+Tuck Everlasting
+Millions
+The Mouse and the Motorcycle

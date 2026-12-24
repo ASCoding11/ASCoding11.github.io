@@ -1,0 +1,45 @@
+list: y_pinkfood
+# Name a pink food or drink
+
+[said]
+strawberry ice cream
+cotton candy
+strawberry milk
+--- 3
+bubble gum
+pink lemonade
+salmon
+ham
+watermelon
+pink starburst
+strawberries
+--- 10
+grapefruit
+dragon fruit
+frosting
+cupcakes
+bacon
+shrimp
+strawberry yogurt
+pink donut
+peppermint
+strawberry milkshake
+raspberries
+pink drink
+guava
+cake
+candy
+hot dog
+bologna
+peeps
+raw chicken
+steak
+--- 30
+
+[gem]
+pink peppercorns
+pink himalayan salt
+rhubarb
+turkish delight
+taramasalata
+bakewell tart

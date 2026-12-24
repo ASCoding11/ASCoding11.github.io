@@ -1,0 +1,35 @@
+list: y_g_rivafrica
+# Name a river in Africa
+
+[said]
+Nile
+Congo
+Niger
+--- 3
+Zambezi
+Blue Nile
+White Nile
+Limpopo
+Orange River
+Senegal
+Okavango
+--- 10
+Volta
+Gambia
+Mara
+Vaal
+Ubangi
+Kasai
+Atbara
+Benue
+Omo
+Shire
+Rufiji
+Black Volta
+
+[gem]
+Chobe
+Tugela
+Lualaba
+Olifants
+Kafue

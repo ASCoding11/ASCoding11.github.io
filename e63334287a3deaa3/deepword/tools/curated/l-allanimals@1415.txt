@@ -1,0 +1,36 @@
+prompt: 1415 | Name an animal with a job or a title in its name (like carpenter ant or secretary bird)
+
+[said]
+Clownfish
+Carpenter ant
+Kingfisher
+--- 3
+Cardinal
+Monarch butterfly
+King snake
+Emperor penguin
+King penguin
+King cobra
+Nurse shark
+--- 10
+Secretary bird
+Carpenter bee
+Hermit crab
+German shepherd
+Army ant
+Australian shepherd
+Fiddler crab
+King crab
+Weaver bird
+Cleaner shrimp
+Clown loach
+Emperor scorpion
+Archerfish
+
+[gem]
+Bishop
+Sergeant major
+Harlequin duck
+Tailorbird
+Butcherbird
+Monk seal

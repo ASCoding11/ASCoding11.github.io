@@ -1,0 +1,47 @@
+list: y_sc_brief
+# Name something that only lasts a few seconds or minutes
+
+[said]
+sneeze
+lightning
+bubble
+--- 3
+TikTok
+rainbow
+hiccup
+commercial
+shooting star
+yawn
+race
+--- 10
+blink
+song
+firework
+popsicle
+candle
+burp
+roller coaster
+shower
+match
+laugh
+thunder
+kiss
+bull ride
+red light
+joke
+sunset
+cough
+earthquake
+phone call
+phone battery
+--- 30
+
+[gem]
+Snapchat
+brain freeze
+Super Bowl commercial
+solar eclipse
+mayfly's life
+Wright brothers' flight
+sugar rush
+microwave popcorn

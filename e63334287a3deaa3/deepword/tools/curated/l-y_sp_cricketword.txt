@@ -1,0 +1,45 @@
+list: y_sp_cricketword
+# Name a cricket word
+
+[said]
+bat
+ball
+wicket
+--- 3
+bowler
+batsman
+stumps
+over
+six
+run
+innings
+--- 10
+umpire
+bowl
+catch
+four
+fielder
+out
+wicketkeeper
+pitch
+bails
+century
+crease
+spin
+test
+lbw
+pads
+duck
+no ball
+run out
+helmet
+maiden
+--- 30
+
+[gem]
+googly
+silly mid-off
+nightwatchman
+yorker
+cow corner
+doosra

@@ -1,0 +1,47 @@
+list: y_w_endfish
+# Name a word or phrase that ends with FISH (like GOLDFISH)
+
+[said]
+Goldfish
+Catfish
+Starfish
+--- 3
+Jellyfish
+Swordfish
+Clownfish
+Blowfish
+Pufferfish
+Shellfish
+Selfish
+--- 10
+Angelfish
+Betta fish
+Swedish Fish
+Go Fish
+Cuttlefish
+Crawfish
+Flying fish
+Sailfish
+Monkfish
+Lionfish
+Big Fish
+Codfish
+Sunfish
+Anglerfish
+Fried fish
+One fish two fish
+Parrotfish
+Zebrafish
+Silverfish
+Rainbow Fish
+--- 30
+
+[gem]
+Lungfish
+Stonefish
+Garfish
+Oarfish
+Kingfish
+Triggerfish
+Cold fish
+Unselfish

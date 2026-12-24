@@ -1,0 +1,57 @@
+list: y_lf_dadgift
+# Name a good gift for a dad or a grandpa
+
+[said]
+Tie
+Watch
+Tools
+--- 3
+Socks
+Mug
+Card
+Golf clubs
+Grill
+Money
+Wallet
+--- 10
+Shirt
+Hat
+Car
+Book
+Hammer
+Clothes
+Slippers
+Cologne
+Shoes
+TV
+Gift card
+Belt
+Fishing pole
+Golf balls
+Hug
+Food
+Phone
+Barbecue set
+Video game
+Picture frame
+--- 30
+
+[lure]
+Razor
+Football tickets
+Power drill
+Pocketknife
+Robe
+Tackle box
+Handkerchief
+Candy
+
+[gem]
+Whoopee cushion
+Dad joke book
+A day off
+Steak
+Beef jerky
+Noise-canceling headphones
+Handmade card
+Metal detector

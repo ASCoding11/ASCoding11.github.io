@@ -1,0 +1,47 @@
+list: y_orangeanimals
+# Name an orange animal
+
+[said]
+Tiger
+Fox
+Cat
+--- 3
+Clownfish
+Orangutan
+Goldfish
+Butterfly
+Fish
+Lobster
+Lion
+--- 10
+Oriole
+Crab
+Starfish
+Giraffe
+Koi
+Frog
+Red panda
+Lizard
+Snake
+Newt
+Spider
+Octopus
+Bird
+Dog
+Betta fish
+Squirrel
+Dragonfly
+Jellyfish
+Fire ant
+Highland cow
+--- 30
+
+[gem]
+Garibaldi
+Golden lion tamarin
+Crested gecko
+Orange roughy
+Tarantula hawk
+Painted lady
+Gulf fritillary
+Julia butterfly

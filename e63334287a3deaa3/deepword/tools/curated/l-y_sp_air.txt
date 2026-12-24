@@ -1,0 +1,44 @@
+list: y_sp_air
+# Name a sport that takes place up in the air
+
+[said]
+skydiving
+hang gliding
+paragliding
+--- 3
+ski jumping
+bungee jumping
+hot air ballooning
+wingsuit flying
+base jumping
+parasailing
+gliding
+--- 10
+trampoline
+ziplining
+kite flying
+air racing
+quidditch
+acrobatics
+drone racing
+pole vault
+parkour
+indoor skydiving
+high jump
+snowboarding
+cliff diving
+diving
+flyboarding
+trapeze
+gymnastics
+aerials
+sky surfing
+paramotoring
+--- 30
+
+[gem]
+speed flying
+canopy piloting
+highlining
+heli skiing
+rope jumping

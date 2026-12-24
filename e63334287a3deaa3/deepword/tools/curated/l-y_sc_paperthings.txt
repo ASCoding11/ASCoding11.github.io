@@ -1,0 +1,44 @@
+list: y_sc_paperthings
+# Name something made of paper or cardboard
+
+[said]
+book
+box
+notebook
+--- 3
+newspaper
+money
+magazine
+toilet paper
+paper airplane
+paper towel
+envelope
+--- 10
+poster
+homework
+pizza box
+card
+tissue
+paper bag
+map
+napkin
+cereal box
+letter
+paper plate
+paper cup
+receipt
+calendar
+origami
+ticket
+comic book
+toilet paper roll
+
+[gem]
+papier-mache mask
+pinata
+kite
+egg carton
+sheet music
+passport
+dress pattern
+lampshade

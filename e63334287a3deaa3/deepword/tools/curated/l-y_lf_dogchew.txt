@@ -1,0 +1,51 @@
+list: y_lf_dogchew
+# Name something a dog would chew or chase
+
+[said]
+Ball
+Bone
+Cat
+--- 3
+Shoes
+Squirrel
+Stick
+Toy
+Tail
+Frisbee
+Mailman
+--- 10
+Socks
+Car
+Rabbit
+Slippers
+Treat
+Stuffed animal
+Furniture
+Couch
+Rope
+Birds
+Pillow
+Other dogs
+Mouse
+Laser
+Bug
+Food
+Homework
+Rawhide
+Person
+Bike
+--- 30
+
+[lure]
+Remote
+Vacuum
+Ducks
+Butterfly
+Dog bed
+
+[gem]
+Antler
+Bully stick
+Its own shadow
+Kong
+Garden hose

@@ -1,0 +1,43 @@
+list: y_sp_receiver
+# Name an NFL wide receiver or tight end
+
+[said]
+Travis Kelce
+Justin Jefferson
+Jerry Rice
+--- 3
+Odell Beckham Jr
+Rob Gronkowski
+Ja'Marr Chase
+Randy Moss
+CeeDee Lamb
+Davante Adams
+AJ Brown
+--- 10
+Julian Edelman
+Stefon Diggs
+George Kittle
+Cooper Kupp
+DK Metcalf
+Julio Jones
+Terrell Owens
+Calvin Johnson
+Mike Evans
+DeVonta Smith
+Larry Fitzgerald
+DeAndre Hopkins
+Amon-Ra St. Brown
+Puka Nacua
+Deebo Samuel
+Malik Nabers
+Brock Bowers
+Mark Andrews
+Tony Gonzalez
+
+[gem]
+Lynn Swann
+Don Hutson
+Steve Largent
+Antonio Gates
+Wes Welker
+Raymond Berry

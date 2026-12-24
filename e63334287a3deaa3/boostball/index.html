@@ -344,7 +344,7 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
         <div id="newHere" hidden><span>New here? Learn the controls in two minutes.</span><button id="newYes" class="btn org" type="button">Show me</button><button id="newNo" class="x" type="button" aria-label="No thanks">✕</button></div>
         <button id="quick" class="btn big" type="button">Quick match</button>
         <div class="roomrow">
-          <div class="prefix"><span>bb-</span><input id="room" maxlength="17" autocomplete="off" spellcheck="false" aria-label="Room code" placeholder="room code"></div>
+          <div class="prefix"><span>bb-</span><input id="room" maxlength="17" autocomplete="off" spellcheck="false" aria-label="Room code" placeholder="code"></div>
           <button id="joinRoom" class="btn alt" type="button">Play in room</button>
         </div>
         <div class="opts">
@@ -405,7 +405,7 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
 
       <div class="card">
         <div class="label" style="margin-top:0">Your name</div>
-        <div class="field"><input id="name" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Your name"></div>
+        <div class="field"><input id="name" maxlength="14" placeholder="Your name" autocomplete="off" spellcheck="false" aria-label="Your name"></div>
         <div class="label">Garage</div>
         <canvas id="garage" aria-label="Your car"></canvas>
         <div class="bodies" id="bodies" role="group" aria-label="Car body"></div>
@@ -1590,7 +1590,7 @@ const bloom=(function(){
   return{run};
 })();
 // One place draws the match: the scene, then the bloom on Pretty graphics.
-function drawScene(){renderer.render(scene,camera);if(lookGl&&fxTier>=2)bloom.run();fxWatch()}
+function drawScene(){if(cold)return;renderer.render(scene,camera);if(lookGl&&fxTier>=2)bloom.run();fxWatch()}
 
 // ---------- blob shadows ----------
 const shadowTex=canvasTex(64,64,(g,w,h)=>{const gr=g.createRadialGradient(32,32,2,32,32,32);gr.addColorStop(0,'rgba(0,0,0,.75)');gr.addColorStop(.6,'rgba(0,0,0,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
@@ -2498,6 +2498,56 @@ function superTrail(c){
   for(const s of [-1,1])emit(c.pos.x-_f.x*1.2+_rt.x*s*.8,c.pos.y-.25,c.pos.z-_f.z*1.2+_rt.z*s*.8,c.vel.x*.1,0,c.vel.z*.1,.3,.4,0xffffff);
 }
 
+// ---------- the first picture ----------
+// Drawing the arena for the first time makes about 40 small programs for the graphics card and sends it every shape and
+// picture. All in one frame, that froze the menu for a second or more on a slow laptop. So while cold, nothing is shown and
+// warmUp() (once a frame) gets it ready a few materials at a time, the garage's car first, and the menu works meanwhile.
+// Where the browser can make programs in the background (KHR_parallel_shader_compile) they are all asked for first and
+// waited for. Pressing Play sooner (busy), or COLD_MAX, ends it, and whatever is left is done by the first picture, as it always was.
+const COLD_MAX=6000,SLICE=20;   // ms: the longest wait for the picture, and about how long one frame may work on it
+let cold=true,garageCold=true,warm=null;
+// everything drawn in a scene, grouped by material. A mesh is kept out of the picture by its layers (its children, the lights
+// and anything that shows and hides things are left alone), and let in for the slice that draws it
+function warmJob(rdr,sc,cam){
+  const by=new Map();
+  sc.traverse(o=>{if(!o.material||!(o.isMesh||o.isPoints||o.isLine||o.isSprite))return;const k=Array.isArray(o.material)?o.material[0]:o.material;by.has(k)?by.get(k).push(o):by.set(k,[o])});
+  const groups=[...by.values()],masks=groups.map(g=>g.map(o=>o.layers.mask));
+  let bg=!!(rdr.extensions&&rdr.extensions.has('KHR_parallel_shader_compile')),i=0,n=1;
+  for(const g of groups)for(const o of g)o.layers.mask=0;
+  const show=k=>groups[k].forEach((o,j)=>{o.layers.mask=masks[k][j]});
+  return{
+    slice(){   // true when there is nothing left
+      const t=performance.now();let d=0;
+      if(bg){
+        while(i<groups.length&&performance.now()-t<SLICE){const seen={};for(const o of groups[i++]){const k=o.isInstancedMesh+' '+o.receiveShadow+' '+Object.keys(o.geometry?o.geometry.attributes:0);if(o.visible&&!seen[k]){seen[k]=1;rdr.compile(o,cam,sc)}}}   // one of each kind is enough
+        if(i<groups.length||!rdr.info.programs.every(p=>p.isReady()))return false;
+        bg=false;i=0;
+      }
+      while(i<groups.length&&(d=performance.now()-t)<SLICE){   // d so far: one at a time after a slow one, more at once while they are quick
+        const was=d,now=[],to=Math.min(groups.length,i+n);for(;i<to;i++){show(i);now.push(...groups[i])}
+        const on=rdr.getScissorTest();rdr.getScissor(_wsc);rdr.setScissor(0,0,1,1);rdr.setScissorTest(true);
+        try{rdr.render(sc,cam)}finally{rdr.setScissor(_wsc);rdr.setScissorTest(on)}
+        if(i<groups.length)for(const o of now)o.layers.mask=0;
+        n=performance.now()-t-was<8?Math.min(16,n*2):1;
+      }
+      return i>=groups.length;
+    },
+    end(){for(let k=0;k<groups.length;k++)show(k)}
+  };
+}
+const holdRes=v=>{if(window.AutoRes&&AutoRes.hold)AutoRes.hold(v)};   // these busy frames aren't a reason to draw less sharply
+function warmEnd(){if(warm&&warm.job)warm.job.end();if(warm)warm.job=null;cold=garageCold=false;holdRes(false)}
+function warmUp(){
+  const t=performance.now();if(!warm){warm={t,job:null};holdRes(true)}
+  let on=state==='menu'&&t-warm.t<COLD_MAX;
+  if(on)try{
+    if(garageCold&&!(garage&&garage.model))garageCold=false;
+    if(!warm.job)warm.job=garageCold?warmJob(garage.r,garage.sc,garage.cam):warmJob(renderer,scene,camera);
+    if(warm.job.slice()){warm.job.end();warm.job=null;if(garageCold)garageCold=false;else on=false}
+  }catch(e){on=false}
+  if(!on)warmEnd();
+}
+
 // ---------- garage preview (menu) ----------
 let garage=null;
 function initGarage(){
@@ -2520,6 +2570,7 @@ function renderGarage(dt){
     if(garage.model){garage.sc.remove(garage.model.g);dropModel(garage.model)}
     garage.model=buildCarModel(0,myBody,myAccent,myKit);garage.model.g.position.y=.3;garage.sc.add(garage.model.g);garage.key=key;
   }
+  if(garageCold)return;
   if(garageOn())drawThumbs();
   garage.rot+=dt*.5;garage.model.g.rotation.y=garage.rot;
   if(KIT&&KIT.garageFrame(garage,dt))return; // the kit's previews: a boost trail behind the turning car, or a goal explosion
@@ -3734,7 +3785,7 @@ const Net={
     // one is showing, and put that message back once signed in), and only give up after 25 s.
     const m0=$('netMsg').textContent,slow=setTimeout(()=>{const m=$('netMsg');if(m.textContent&&!m.classList.contains('err'))setMsg('Still signing in…')},8000);
     try{await withTimeout((a=>new Promise(r=>{const s=a.onAuthStateChanged(()=>{s();r()})}).then(()=>a.currentUser||a.signInAnonymously()))(firebase.auth()),25000,'Signing in to the game server timed out. Check your connection, or play Practice.')}
-    catch(err){const c=err&&err.code||'';if(/timed out/.test(err&&err.message||''))throw err;throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':'Sign-in failed: '+(err.message||c))}
+    catch(err){const c=err&&err.code||'';if(/timed out/.test(err&&err.message||''))throw err;throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':/network-request-failed/.test(c)?NET_BLOCKED:'Sign-in failed: '+(err.message||c))}
     finally{clearTimeout(slow);if($('netMsg').textContent==='Still signing in…')setMsg(m0)}
     this.uid=firebase.auth().currentUser.uid;this.db=(window.NetRelay?NetRelay.database(firebase.database(),window.RELAY_ROOMS):firebase.database());
     await new Promise(res=>{setTimeout(res,3000);this.db.ref('.info/serverTimeOffset').once('value',s=>{this.offset=s.val()||0;res()})});
@@ -4113,7 +4164,7 @@ function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('e
 function isPartyRoom(r){return /^p[a-hjkmnp-z2-9]{6}$/.test(sanitizeRoom(r))}
 function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^bb-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17)}
 function randomRoom(){return pick(['nitro','kickoff','turbo','aerial','flip','boost','bicycle','ceiling'])+'-'+Math.floor(100+Math.random()*900)}
-function busy(on){for(const id of ['quick','joinRoom','practice','freeplay','season','training','learn'])$(id).disabled=on}
+function busy(on){if(on&&cold)warmEnd();for(const id of ['quick','joinRoom','practice','freeplay','season','training','learn'])$(id).disabled=on}
 function saveProfile(){myName=cleanName($('name').value);store.set('name',myName);if(myBody<PUBLIC_BODIES)store.set('body',myBody);if(garageOn())store.set('gbody',myBody<PUBLIC_BODIES?-1:myBody);store.set('accent',myAccent)}
 function makeMe(team){
   if(me)removeCar(me);
@@ -4421,6 +4472,7 @@ function step(dt,bg){
   try{stepVisuals(dt,now,freeze)}finally{tweenOut()}
   if(!noRender&&!bg)drawScene();
   if(state==='menu'&&!$('menu').hidden)renderGarage(dt);
+  if(cold&&!bg)warmUp();
 }
 function stepVisuals(dt,now,freeze){
   ballVisOff.multiplyScalar(Math.exp(-dt*9));
@@ -4649,7 +4701,7 @@ if(navigator.webdriver)window.__bb={get SOLO(){return SOLO},placeCar,toMenu,get 
   // HUD, landing marker) at 60 Hz without drawing; render() draws one frame.
   manual(v){manual=!!v},set noRender(v){noRender=!!v},set testInput(f){testInput=f},
   advance(sec,fps){const f=fps||60,n=Math.round(sec*f);const nr=noRender;noRender=true;try{for(let i=0;i<n;i++){if(!online)warp+=1000/f;step(1/f)}}finally{noRender=nr}},
-  render(){drawScene()},physStep,carCar,ballVsCars,sdf,land,predictLanding,ballInPlay,get camUp(){return camUp},camFwd,camPos,camLook,get ballVisOff(){return ballVisOff},
+  render(){if(cold)warmEnd();drawScene()},get cold(){return cold},physStep,carCar,ballVsCars,sdf,land,predictLanding,ballInPlay,get camUp(){return camUp},camFwd,camPos,camLook,get ballVisOff(){return ballVisOff},
   get ballHidden(){return ballHidden},set ballHidden(v){ballHidden=!!v},updateCamera,setupKickoff,landDecal,arcPts,
   boom,fxMat,fxLight,goalExplosion,TEAM,SCHEMES,buildCarModel,BODY_SHAPES,BODIES,THREE,get garageOn(){return garageOn()},garageSync,get myBody(){return myBody},get garage(){return garage},get schemeIdx(){return schemeIdx},get teamPref(){return teamPref}};
 

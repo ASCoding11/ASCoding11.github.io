@@ -297,7 +297,7 @@
     S.domeU = { uSunD: { value: new T.Vector3(0, 1, 0) }, uSunK: { value: new T.Vector3() }, uMoonD: { value: new T.Vector3(0, 1, 0) }, uMoonC: { value: new T.Vector3() }, uStar: { value: 0 }, uFl: { value: 0 }, tN: { value: nt.texture }, uSize: { value: new T.Vector2(W, H) } };
     var mat = S.mat = new T.ShaderMaterial({
       uniforms: Object.assign({}, S.U, S.domeU), side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
-      vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
+      vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.999999; }',   // (behind everything as far as 11 km; with one nine less it lay before the city beyond 7 km)
       fragmentShader: 'precision highp sampler3D;\n' + S.GLSL + '\n' + S.HAZE_GLSL + [
         '', 'uniform vec3 uSunD; uniform vec3 uSunK; uniform vec3 uMoonD; uniform vec3 uMoonC; uniform float uStar; uniform float uFl; uniform sampler3D tN; uniform vec2 uSize; varying vec3 vD;',
         'vec4 at(vec2 uv){ vec2 p = uv * uSize - 0.5, i = floor(p), f = p - i; vec2 a = f * f, b = a * f, w0 = (1.0 - 3.0 * f + 3.0 * a - b) / 6.0, w1 = (4.0 - 6.0 * a + 3.0 * b) / 6.0, w3 = b / 6.0, w2 = 1.0 - w0 - w1 - w3, g0 = w0 + w1, g1 = w2 + w3, h0 = (i - 0.5 + w1 / g0) / uSize, h1 = (i + 1.5 + w3 / g1) / uSize;',

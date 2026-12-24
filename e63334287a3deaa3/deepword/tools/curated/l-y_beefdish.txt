@@ -1,0 +1,39 @@
+list: y_beefdish
+# Name a dish made with beef
+
+[said]
+burger
+steak
+tacos
+--- 3
+meatballs
+meatloaf
+beef stew
+roast beef
+spaghetti
+chili
+sloppy joe
+--- 10
+brisket
+pot roast
+beef jerky
+beef and broccoli
+beef stroganoff
+philly cheesesteak
+lasagna
+ribs
+shepherd's pie
+corned beef
+burritos
+fajitas
+carne asada
+nachos
+steak and eggs
+beef wellington
+
+[gem]
+boeuf bourguignon
+ropa vieja
+sauerbraten
+bobotie
+steak tartare

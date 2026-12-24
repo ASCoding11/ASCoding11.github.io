@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap">
-<script src="/e63334287a3deaa3/stats.js" data-game="heartwood" data-board-in="#title .card" defer></script>
+<script src="/e63334287a3deaa3/stats.js" data-game="heartwood" data-board-in="#boardHost" defer></script>
 <style>
 /* Idle Woodshop Tycoon: the camp fills the screen; chunky, bright buttons sit over it. Nothing on the screen is needed to play:
    you walk (WASD, arrow keys, hold the mouse, or drag anywhere on a touch screen) and everything else happens by
@@ -84,6 +84,7 @@ h1,h2{font-family:var(--f-d);margin:0;font-weight:700}
 .plab .pr{display:flex;align-items:center;gap:4px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:1px 9px 1px 4px;font:700 17px var(--f-d)}
 .plab .pr .coinI{width:20px;height:20px;border-width:2px;font-size:10px}
 .plab .ds{max-width:230px;white-space:normal;text-wrap:balance;text-align:center;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:2px 8px 3px;font:800 13px/1.2 var(--f-b);color:var(--ink)}
+.plab .pr.wt{background:linear-gradient(90deg,#8ff0ad calc(var(--p) * 1%),#fff 0);animation:none}
 .plab.under{transform:translate(-50%,0)}
 .plab.can .pr{background:#d6ffe2;animation:bob 1s infinite}
 .plab.lv .nm::after{content:attr(data-lv);margin-left:5px;color:var(--sun)}
@@ -162,6 +163,7 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
 .edgeA{position:absolute;width:0;height:0;pointer-events:none}
 .edgeA i{position:absolute;left:-20px;top:-20px;width:40px;height:40px;border-radius:50%;background:var(--rose);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
 .edgeA.home i{background:var(--sun)}
+.edgeA.star i{background:#9b7bff}
 .edgeA i::after{content:'';position:absolute;right:-13px;top:9px;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:12px solid var(--ink)}
 .edgeA span{position:absolute;left:-12px;top:-13px;font-size:20px;line-height:1;animation:hb2 .8s infinite alternate}
 @keyframes hb2{to{transform:scale(1.15)}}
@@ -195,7 +197,6 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
 .cHelp .cIco{width:22px;text-align:center}
 .cHelp .cSt{margin-left:auto;color:var(--ink-2);white-space:nowrap}
 .cHelp.slack .cSt{color:#d6336c}
-#wAd{margin-right:4px}
 .obub{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:3px;font-size:16px;line-height:1;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:2px 6px;box-shadow:0 3px 0 var(--ink);pointer-events:none;white-space:nowrap}
 .obub b{font:700 14px var(--f-d)}
 .wd{display:inline-block;width:11px;height:11px;border-radius:3px;border:2px solid var(--ink);vertical-align:-1px;margin-right:3px}
@@ -261,6 +262,33 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
 #jobLn{width:100%;margin-top:2px;padding:3px 2px 1px;border-top:2px dashed #cfdaea;border-radius:0;background:none;touch-action:none}
 #jobs .tj-go{font-family:var(--f-d);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
 
+/* before a new camp: what stays and what starts over */
+.lgQ{font:700 21px var(--f-d);color:var(--ink);text-align:center}
+.keep{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.keep div{border:2px solid #dfe6f1;border-radius:14px;padding:9px 11px;font-size:13px;background:#f8fbff}
+.keep div:first-child{background:#effbf2;border-color:#bfe8cb}
+.keep b{display:block;margin-bottom:4px;font:700 15px var(--f-d)}
+.keep ul{margin:0;padding-left:17px;line-height:1.4;color:var(--ink-2)}
+.ask{justify-content:center;margin-top:12px}
+.ask .bigb{font-size:19px;padding:9px 18px}
+/* the Makers' House: who moves in */
+.mk{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:3px solid #dfe6f1;border-radius:14px;padding:7px 10px;margin:6px 0 0;background:#f8fbff}
+.mk[aria-pressed=true]{border-color:var(--violet);background:#f3eeff}
+.mk.home{opacity:.6;cursor:default}
+.mkI{font-size:28px;line-height:1;width:34px;text-align:center;flex:0 0 auto}
+.mkT{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.mkT b{font:700 16px var(--f-d)}
+.mkT span{font-size:14px}
+.mkT small{font-size:12.5px;color:var(--ink-2)}
+#hlIntro{margin-top:0}
+.stay{position:sticky;bottom:calc(-1 * max(14px,var(--sb)));background:#fff;padding:9px 0 3px}   /* its buttons stay in view while the card scrolls */
+#hlGo:disabled{opacity:.45;cursor:default}
+#wAd{font-size:14px;padding:5px 12px}
+#wOk{font-size:25px;padding:11px 40px;min-width:210px;justify-content:center}
+#boardHost{min-height:44px}
+#brlb-pin{display:none!important}
+.toast small{font-weight:800;font-size:14px}
+
 /* phones */
 @media (max-width:720px),(max-height:520px){
   #goal{width:max-content;max-width:min(400px,calc(100vw - 20px));min-width:0;top:auto;bottom:calc(12px + var(--sb));padding:5px 12px 6px}
@@ -286,7 +314,21 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
   #toasts{top:calc(112px + var(--st));left:calc(50% - 52px);width:min(400px,72vw)}
   #getCash,#buyNow{bottom:calc(14px + var(--sb));left:calc(50% - 60px)}
   .rb{width:40px;height:40px}
+  /* sideways the cards use the width, so nothing you have to press is below the edge */
+  .card.wide,#legacy .card:has(#lgAsk:not([hidden])){width:min(800px,100%)}
+  #hlBody{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px}
+  .mk{padding:6px 8px;gap:7px;margin-top:5px}.mkI{font-size:22px;width:26px}.mkT span{font-size:13px}.mkT small{font-size:12px}
+  #hlIntro,.lgQ{margin:0 0 2px;font-size:15px}
+  .head .btn{padding:3px 12px}
+  .ask{margin-top:4px}
+  #title .card{width:min(660px,100%);padding:10px 18px 12px}
+  #title h1{font-size:33px}
+  #title .sub{font-size:15px}
+  #title p{margin:4px 0;font-size:14.5px;line-height:1.3}
+  .steps{margin:8px 0 4px}.steps b{width:38px;height:38px;font-size:20px;border-radius:12px}
+  #play{font-size:22px;padding:7px 36px;margin-top:6px}
 }
+@media (max-width:720px),(max-height:520px),(pointer:coarse){.cBuy,.cMore,.head .btn{min-height:44px}}   /* big enough for a thumb */
 body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one is up */
 @media (max-width:480px){.lgChip{max-width:164px;font-size:12.5px;padding:3px 9px 3px 7px;gap:4px}#lgChipT{overflow:hidden;text-overflow:ellipsis}}
 @media (max-width:480px){
@@ -334,7 +376,7 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
       <button class="rb" id="bSet" type="button" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
       <a class="rb" id="bBack" href="../" title="Back to the Back Room" aria-label="Back to the Back Room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a>
     </div>
-    <div id="hAds"><button class="adb" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x for 3 minutes" aria-label="Watch an ad: 2x for 3 minutes" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>2x for 3 min</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button><button class="adb" data-tycoon-ad="cash" hidden type="button" title="Watch an ad for free cash" aria-label="Watch an ad for free cash" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>Free cash</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button></div>
+    <div id="hAds"><button class="adb" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x for 3 minutes" aria-label="Watch an ad: 2x for 3 minutes" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>2x for 3 min</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button></div>
     <div id="toasts" data-noi18n></div>
     <div id="banner" hidden data-noi18n><b id="bnT"></b><span id="bnS"></span></div>
     <div id="keys" hidden><span class="kbonly kc"><span>W</span><span>A</span><span>S</span><span>D</span></span><span class="kbonly">or the arrow keys to walk</span><span class="tonly">Drag anywhere to walk</span></div>
@@ -364,7 +406,7 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
     <div class="card">
       <div class="head"><h2>Welcome back!</h2></div>
       <div id="wBody" data-noi18n></div>
-      <div class="row" style="justify-content:center;margin-top:12px"><button class="bigb sun" id="wAd" type="button" hidden data-no-ad-refresh><span aria-hidden="true">📺</span><span>Watch ad: +25%</span></button><button class="bigb" id="wOk" type="button">Collect</button></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:12px"><button class="bigb" id="wOk" type="button">Collect</button><button class="btn" id="wAd" type="button" hidden data-no-ad-refresh><span aria-hidden="true">📺</span><span>Watch ad: +25%</span></button></div>
     </div>
   </div>
 
@@ -391,6 +433,16 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
       <div id="lgBody" data-noi18n></div>
       <div class="row" id="lgGoRow" style="justify-content:center;margin:12px 0 4px"><button class="bigb violet" id="lgGo" type="button" data-no-ad-refresh>Start a new camp</button></div>
       <div id="lgUps" data-noi18n></div>
+      <div id="lgAsk" hidden><div id="lgAskBody" data-noi18n></div><div class="row ask stay"><button class="btn" id="lgNo" type="button" data-no-ad-refresh>Not yet</button><button class="bigb violet" id="lgYes" type="button" data-no-ad-refresh>Start a new camp</button></div></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="hall" hidden>
+    <div class="card wide">
+      <div class="head"><h2>Who moves in?</h2><button class="btn" id="hlClose" type="button">Decide later</button></div>
+      <p id="hlIntro" data-noi18n></p>
+      <div id="hlBody" data-noi18n></div>
+      <div class="row ask stay"><button class="bigb violet" id="hlGo" type="button" disabled data-no-ad-refresh>Move in</button></div>
     </div>
   </div>
   <div id="lgFx" hidden data-noi18n><div><b id="lgFxN"></b><span id="lgFxL"></span></div></div>
@@ -406,6 +458,7 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
       <div class="set"><span>Big numbers</span><div class="seg" id="sNum"><button type="button" data-n="0">1.5M</button><button type="button" data-n="1">1.5e6</button></div></div>
       <div class="set"><span>Language</span><div data-lang-toggle></div></div>
       <p class="note" id="sLegacy" data-noi18n></p>
+      <div id="boardHost"></div>
       <p class="sec">Save</p>
       <p class="note">Your camp saves itself every few seconds in this browser. Copy the save text to keep it or move it to another browser.</p>
       <div class="row"><button class="btn" id="sExport" type="button">Copy save text</button><button class="btn" id="sImport" type="button">Load save text</button><button class="btn" id="sFull" type="button">Full screen</button></div>
@@ -424,6 +477,7 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
 <script src="../tycoon-ads.js"></script>
 <script src="js/data.js"></script>
 <script src="js/house.js"></script>
+<script src="js/boat.js"></script>
 <script src="../tycoon-jobs.js"></script>
 <script src="js/jobs.js"></script>
 <script src="js/core.js"></script>
@@ -433,6 +487,7 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
 <script src="js/folk.js"></script>
 <script src="js/yard.js"></script>
 <script src="js/treehouse.js"></script>
+<script src="js/gifts.js"></script>
 <script src="js/world.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/game.js"></script>

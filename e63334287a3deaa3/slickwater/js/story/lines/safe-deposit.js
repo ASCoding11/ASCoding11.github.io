@@ -358,6 +358,16 @@ jonah: I know. I heard.
 jonah: Get in.
   > Súbete.
 
+== honest story
+marlow radio: All cars. The driver went west. I'm sure of it.
+  > Todas las unidades. El conductor se fue al oeste. Estoy segura.
+marlow radio: I know his face. He was very honest with me once.
+  > Conozco su cara. Una vez fue muy honesto conmigo.
+jonah: ... We're going east.
+  > ... Vamos al este.
+mara: Then thank her and drive.
+  > Pues dale las gracias y maneja.
+
 == off1 chat
 {?gusbridge} jonah: Gus says this road holds anything, if you don't stop.
   > Gus dice que esta autopista aguanta lo que sea, si no te paras.

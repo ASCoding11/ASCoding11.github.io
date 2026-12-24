@@ -1,0 +1,47 @@
+list: y_sp_club_south
+# Name a soccer club from Argentina, Uruguay, Chile, Colombia or another Spanish-speaking country in South America
+
+[said]
+Boca Juniors
+River Plate
+Racing Club
+--- 3
+Independiente
+San Lorenzo
+Newell's Old Boys
+Rosario Central
+Estudiantes
+Peñarol
+Nacional
+--- 10
+Colo-Colo
+Atlético Nacional
+Millonarios
+Argentinos Juniors
+Vélez Sarsfield
+Universidad de Chile
+LDU Quito
+Barcelona SC
+América de Cali
+Alianza Lima
+Olimpia
+Universitario
+Independiente del Valle
+Lanús
+Junior
+Talleres
+Huracán
+Belgrano
+Universidad Católica
+Emelec
+--- 30
+
+[gem]
+Defensa y Justicia
+Godoy Cruz
+Deportivo Cali
+The Strongest
+Bolívar
+Danubio
+Everton de Viña del Mar
+O'Higgins

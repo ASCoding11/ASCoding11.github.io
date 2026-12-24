@@ -1,0 +1,47 @@
+list: y_w_howmany
+# Name a word or phrase for HOW MUCH or HOW MANY (like PLENTY)
+
+[said]
+A lot
+Many
+Few
+--- 3
+Some
+None
+All
+Tons
+More
+Most
+Little
+--- 10
+Less
+Couple
+Several
+Bunch
+Half
+Enough
+Dozen
+Zero
+Everything
+Nothing
+Too much
+Million
+Hundred
+One
+Thousand
+Loads
+Any
+Billions
+Double
+Infinity
+--- 30
+
+[gem]
+Oodles
+Smidgen
+Multitude
+Gazillion
+Baker's dozen
+Myriad
+Plethora
+Umpteen

@@ -1,0 +1,46 @@
+list: y_g_greece_s
+# Name a famous sight or place to visit in Greece
+
+[said]
+Parthenon
+Acropolis
+Athens
+--- 3
+Santorini
+Mount Olympus
+Mykonos
+Crete
+Temple of Zeus
+Olympia
+Delphi
+--- 10
+Sparta
+Corfu
+Rhodes
+Knossos
+Meteora
+Thessaloniki
+Temple of Poseidon
+Panathenaic Stadium
+Corinth
+Mycenae
+Zakynthos
+Ithaca
+Temple of Apollo
+Navagio Beach
+Acropolis Museum
+Marathon
+Agora
+Epidaurus
+Corinth Canal
+Temple of Hephaestus
+--- 30
+
+[gem]
+Samaria Gorge
+Monemvasia
+Mount Athos
+Vikos Gorge
+Antikythera
+Erechtheion
+Lion Gate

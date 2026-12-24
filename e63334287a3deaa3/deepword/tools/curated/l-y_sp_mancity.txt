@@ -1,0 +1,46 @@
+list: y_sp_mancity
+# Name a player who has played for Manchester City
+
+[said]
+Erling Haaland
+Kevin De Bruyne
+Phil Foden
+--- 3
+Jack Grealish
+Sergio Agüero
+Ederson
+Bernardo Silva
+Riyad Mahrez
+Kyle Walker
+Rodri
+--- 10
+John Stones
+Rúben Dias
+Gabriel Jesus
+Julián Álvarez
+Raheem Sterling
+Vincent Kompany
+David Silva
+Yaya Touré
+Jérémy Doku
+Joe Hart
+Omar Marmoush
+Mario Balotelli
+İlkay Gündoğan
+Savinho
+João Cancelo
+Leroy Sané
+Joško Gvardiol
+Carlos Tevez
+Gianluigi Donnarumma
+Rayan Cherki
+--- 30
+
+[gem]
+Colin Bell
+Shaun Goater
+Bert Trautmann
+Georgi Kinkladze
+Emmanuel Adebayor
+Pablo Zabaleta
+Frank Lampard

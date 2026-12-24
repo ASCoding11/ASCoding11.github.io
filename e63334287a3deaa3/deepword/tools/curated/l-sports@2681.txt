@@ -1,0 +1,38 @@
+prompt: 2681 | Name a sport that starts with P
+
+[said]
+polo
+paintball
+ping pong
+--- 3
+pickleball
+parkour
+pole vault
+pool
+paddleboarding
+powerlifting
+pilates
+--- 10
+padel
+paragliding
+parachuting
+pro wrestling
+platform diving
+paddle tennis
+petanque
+parasailing
+pair skating
+pigeon racing
+powerboat racing
+punting
+platform tennis
+
+[gem]
+peteca
+pesapallo
+pankration
+pencak silat
+pushball
+
+[add]
+pair skating

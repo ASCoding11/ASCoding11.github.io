@@ -1,0 +1,45 @@
+list: y_a_meme
+# Name a meme, a viral trend or something the internet went crazy for
+
+[said]
+Rickroll
+Doge
+Grumpy Cat
+--- 3
+Baby Shark
+Ice Bucket Challenge
+Mannequin Challenge
+Skibidi Toilet
+Harlem Shake
+Gangnam Style
+6-7
+--- 10
+Nyan Cat
+Distracted Boyfriend
+Among Us
+Dabbing
+Bottle flipping
+Fidget spinner
+Charlie Bit My Finger
+Ohio
+Woman yelling at a cat
+Dancing banana
+Wordle
+Trollface
+Success Kid
+Baby Yoda
+The Dress
+Dubai chocolate
+Labubu
+Moo Deng
+Planking
+Flossing
+--- 30
+
+[gem]
+Keyboard Cat
+Dramatic Chipmunk
+All your base are belong to us
+Hampster Dance
+Yanny or Laurel
+Ermahgerd

@@ -1,0 +1,42 @@
+list: y_tv_anime
+# Name an anime series
+
+[said]
+Naruto
+Dragon Ball Z
+One Piece
+--- 3
+Demon Slayer: Kimetsu no Yaiba
+My Hero Academia
+Pokémon
+Attack on Titan
+Jujutsu Kaisen
+Death Note
+Sailor Moon
+--- 10
+Hunter × Hunter
+Haikyu!!
+Bleach
+Spy × Family
+Yu-Gi-Oh!
+Blue Lock
+Fullmetal Alchemist: Brotherhood
+Solo Leveling
+Black Clover
+Fairy Tail
+Naruto: Shippuden
+One-Punch Man
+Mob Psycho 100
+Dan Da Dan
+Boruto: Naruto Next Generations
+Assassination Classroom
+Beyblade
+Sword Art Online
+
+[gem]
+Cardcaptor Sakura
+Cowboy Bebop
+Kaguya-sama: Love Is War
+Inazuma Eleven
+Nichijou
+Little Witch Academia

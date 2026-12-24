@@ -24,7 +24,7 @@
   IW.missions.register({
     id: 'longreach', num: 3, title: 'Long Reach', kind: 'Bomber escort', mood: 'noon',
     sky: { sun: [36, 128, '#fff2dc', 2.8], clouds: { cover: 0.5, type: 0.92, base: 1200, top: 3900, seed: 19, cirrus: 0.4 } },   // an afternoon of towering cloud
-    line: 'Four Herons are going for the stores on Tern Rock. Get them there and back.',
+    line: 'Four Herons are going for the stores on Tern Rock. Get them there, and get them clear.',
     briefing: [
       'The raids on Kestrel Field were fed from Tern Rock: fuel, bombs and spares, stacked on a terrace on the south side of the volcano. Now that the field is ours, four Heron bombers can reach it.',
       'The Herons will circle the field until you are up. Join them and they set course: fifteen kilometres north, just under the cloud.',
@@ -45,6 +45,7 @@
         if (left.length) { h.target = left[Math.floor(Math.random() * left.length)]; h.st = 'cruise'; } else h.payload = 0;
       }
     },
+    again: () => { const h = IW.units.byTag('heron').find(h => h.alive); return { pos: h.pos.clone().addScaledVector(h.dir, -450).add(new V3(0, 60, 0)), dir: h.dir.clone().setY(0).normalize(), t: 40 }; },
     build(M) {
       const W = IW.world, U = IW.units;
       W.addIsland({ x: 0, z: 0, r: 1550, h: 95, seed: 5, flats: [{ x: RW.x + 60 * c0, z: RW.z - 60 * s0, hx: 260, hz: 760, rot: RW.heading, y: RW.y, blend: 90 }] });
@@ -56,7 +57,7 @@
       M.ship({ kind: 'tanker', team: 'red', pos: new V3(DEP.x + 700, 0, DEP.z - 3100), heading: 1.3, speed: 0, hp: 750, tag: 'supply', uid: 'sup' });
       M.ship({ kind: 'destroyer', team: 'red', pos: new V3(DEP.x - 1500, 0, DEP.z - 3600), heading: -1.2, speed: 5, zigzag: 55, tag: 'picket', uid: 'pk' });
     },
-    setup(M, cp) {
+    setup(M, cp, data) {
       const P = IW.player, U = IW.units;
       const stores = () => U.byTag('store');
       const tgt = i => { const a = stores().filter(e => e.alive); return a.length ? a[i % a.length] : stores()[0]; };
@@ -75,15 +76,17 @@
         }
         return out;
       };
+      const fired = () => M.stats.shots + M.stats.rockets, f0 = fired(), idle = () => fired() === f0;      // (not a shot from you since this start)
       let herons;
       if (cp >= 2) { herons = spawn(new V3(DEP.x + 500, ALT, DEP.z + 700), new V3(0.3, 0, -1).normalize(), 'out'); M.airStart(new V3(DEP.x + 350, ALT + 70, DEP.z + 1100), new V3(0.3, 0, -1).normalize(), 120); }
       else if (cp === 1) { const at = new V3(DEP.x * 0.6, ALT, 8300); herons = spawn(at, toDep(at), 'in'); M.airStart(at.clone().add(new V3(-160, 60, -260)), toDep(at), 115); }
+      else if (data.air) { const at = new V3(DEP.x * 0.2, ALT, 2600); herons = spawn(at, toDep(at), 'in'); M.launch(field); }      // (after a failure: they are on their way, and you come up behind them)
       else { herons = spawn(new V3(0, 700, -1900), new V3(1, 0, 0), 'hold'); M.launch(field); }
       M.wingmen(2);
       M.ward(herons, 'Herons');
       const up = () => herons.filter(h => h.alive).length, live = () => herons.filter(h => h.alive && !h.falling);
       const loaded = () => live().filter(h => h.payload > 0).length, lead = () => live()[0] || null, prog = () => { const l = lead(); return l ? l.pos.z : 1e9; };
-      const bandits = (n, off, o) => { const l = lead(); if (!l) return; M.bandits(Object.assign({ n, pos: l.pos.clone().add(off), toward: l.pos, tag: 'bandit', hunt: 'heron' }, o || {})); };
+      const bandits = (n, off, o) => { const l = lead(); if (!l) return; M.bandits(Object.assign({ n, pos: l.pos.clone().add(off), toward: l.pos, tag: 'bandit', hunt: 'heron' }, o || {})); M.after(30, () => { if (idle() && U.alive('bandit') && !M.flags.told) { M.flags.told = 1; M.say('Hale', 'You have not fired a shot, and they are all over the Herons. Get in there!'); } }); };
       const away = () => {
         if ((M.flags.dropped || 0) < 2 && stores().some(e => e.alive)) return M.fail('The strike was broken up before it reached Tern Rock.');
         M.done('escort'); M.flags.out = 1;
@@ -94,7 +97,7 @@
         M.obj('home', 'Cover the Herons on the way out', { count: () => up() + ' flying', marker: () => live() });
         M.after(14, () => { M.say('Hale', 'They are coming after the bombers. Six o\'clock, closing!'); bandits(M.diff > 1 ? 5 : 4, new V3(900, 300, 5200), { skill: 1.1 }); });   // from the north: behind the Herons now
         M.after(22, () => M.when(() => U.alive('bandit') === 0 || prog() < 5600, () => {
-          M.done('home'); M.say('Heron One', up() === 4 ? 'All four of us are going home. We owe you a drink, Kestrel.' : 'We are clear. Thank you, Kestrel.'); M.after(4, () => M.complete());
+          if (idle()) return M.fail('You left it to your wingmen.'); M.done('home'); M.say('Heron One', up() === 4 ? 'All four of us are going home. We owe you a drink, Kestrel.' : 'We are clear. Thank you, Kestrel.'); M.after(4, () => M.complete());
         }));
         M.when(() => up() === 0, () => M.fail('Every Heron was lost.'));
       };
@@ -104,7 +107,7 @@
         if (!U.byTag('supply').length) M.done('supply');
         M.when(() => U.byTag('supply').length && U.alive('supply') === 0, () => { M.done('supply'); M.say('Hale', 'The supply ship is going down.'); });
         if (cp < 1) {
-          M.when(() => prog() > 5200, () => { M.say('Heron One', 'Fighters, eleven o\'clock high! Kestrels, keep them off us.'); bandits(4, new V3(2600, 500, 6200)); });
+          M.when(() => prog() > 5200, () => { M.say('Heron One', 'Fighters, eleven o\'clock high! Kestrels, keep them off us.'); bandits(cp || data.air || M.diff > 1 ? 4 : 2, new V3(2600, 500, 6200)); });
           M.when(() => prog() > 8200 && U.alive('bandit') <= 1, () => M.checkpoint(1));
         }
         M.when(() => prog() > 9600, () => { M.say('Hale', 'More of them, climbing up from the island!'); bandits(3, new V3(-3000, 350, 4200)); bandits(2, new V3(600, -450, 3800), { skill: 0.9 }); });
@@ -117,7 +120,8 @@
       if (cp >= 2) { M.obj('escort', 'Get the Herons to Tern Rock', {}); M.done('escort'); M.flags.out = 1; M.say('Heron One', 'Bombs are gone. Take us home, Kestrel.'); out(); return; }
       if (cp === 1) { M.say('Heron One', 'Eight kilometres to run. They will be back.'); inbound(); return; }
       M.say('Kestrel Field', 'Kestrel flight, the Herons are circling the field at seven hundred metres. Get up there and join them.');
-      M.when(() => !P.grounded && P.pos.y > 40, () => M.done('takeoff'));
+      // two of the first four come early, for the Herons while they circle: something to do on the way up
+      M.when(() => !P.grounded && P.pos.y > 40, () => { M.done('takeoff'); if (data.air) return; M.say('Hale', 'Two fighters over the field already! They want the Herons. Clear them off.'); M.bandits({ n: 2, pos: new V3(1800, 750, 3900), toward: new V3(0, 0, -400), tag: 'bandit', hunt: 'heron' }); });
       M.obj('join', 'Join the Herons over the field', { marker: () => live() });
       M.when(() => !P.grounded && live().some(h => h.pos.distanceTo(P.pos) < 650), () => {
         M.done('takeoff'); M.done('join');

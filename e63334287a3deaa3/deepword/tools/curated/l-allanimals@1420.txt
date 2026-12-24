@@ -1,0 +1,36 @@
+prompt: 1420 | Name an animal with a metal, a gem or something shiny in its name (like goldfish or ruby-throated hummingbird)
+
+[said]
+Goldfish
+Golden retriever
+Copperhead
+--- 3
+Golden eagle
+Silverfish
+Diamondback rattlesnake
+Silverback gorilla
+Goldfinch
+Coral snake
+Golden lion tamarin
+--- 10
+Ruby-throated hummingbird
+Glass frog
+Emerald tree boa
+Diamondback terrapin
+Golden pheasant
+Silver fox
+Jewel beetle
+Bronze whaler
+American goldfinch
+Golden hamster
+Golden jackal
+Pearl gourami
+Silver dollar
+
+[gem]
+Goldcrest
+Coppersmith barbet
+Diamond dove
+Silver arowana
+Topaz hummingbird
+Marbled murrelet

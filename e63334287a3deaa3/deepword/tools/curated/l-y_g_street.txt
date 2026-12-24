@@ -1,0 +1,45 @@
+list: y_g_street
+# Name a famous street, road or avenue anywhere in the world
+
+[said]
+Wall Street
+Broadway
+Hollywood Boulevard
+--- 3
+Fifth Avenue
+Rodeo Drive
+Sunset Boulevard
+Abbey Road
+Lombard Street
+Route 66
+Champs-Elysees
+--- 10
+Bourbon Street
+Las Vegas Strip
+Park Avenue
+Baker Street
+Pennsylvania Avenue
+Madison Avenue
+Downing Street
+Beale Street
+Michigan Avenue
+Main Street
+Lexington Avenue
+Mulholland Drive
+Oxford Street
+Penny Lane
+42nd Street
+Drury Lane
+Ocean Drive
+Autobahn
+Elm Street
+
+[gem]
+Las Ramblas
+Via Appia
+Khao San Road
+Unter den Linden
+Baldwin Street
+Royal Mile
+Carnaby Street
+Orchard Road
