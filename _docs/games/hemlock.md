@@ -18,7 +18,7 @@ order people went out. Bots come Easy, Normal or Hard (under the solo button and
 `js/core.js`, and below Normal's lowest skill `AI.gentle` in `js/ai.js` also makes them swing less often and start
 fewer fights with people; `HK.LEVELS` sets, for each level, how hard a bot's blow lands on a person, how long before
 the same bot can hit them again, how long everyone leaves them alone at the start unless they strike first, how far
-off bots pick fights with each other early on, and on Normal how long they keep out of a person's way unless they come
+off bots pick fights with each other early on, and on Normal and Hard how long they keep out of a person's way unless they come
 within a few steps (`fair`), all decided by the page that runs the bots), fight with their stamina in mind, and see
 what is in front of them but hear what isn't (a sprint some way off, a crouched step only at their back); everyone's
 footsteps are heard where they fall. Your look on the menu shows you on a start stone and lets you pick hair, hair
@@ -112,16 +112,19 @@ counts half) has crows over them, which call the nearest bots that can come, and
 keeps hiding fair, and any fight starts the count again. Online only the host counts, for everybody, since it alone
 knows what the bots are at: every page tells of blows (`C.fought`), the host warns a guest with the event `cw`, and
 it only sends bots to a guest whose page has said it can show that warning (the second `1` after the match's id in
-`st`; `phone-check.js stay`).
+`st`; `phone-check.js stay`). Where the fog will be next nobody is sent, so nobody is warned either.
 
 **A page that stands still** (a slow laptop, a lid shut) must not leave a match with two hosts. `js/net.js` goes by
 its own doings, not only by the database's answers, which can queue up and make the line look fine: nothing sent for
 11 seconds, and the page takes itself to the lobby (`awake`), since the others give it up at 12, and won't start a
 match called while it was away (`backAt`); its own timers late by 3, and it gives everybody else six more seconds
 before calling them gone. A silence that begins before the start has 18 seconds more, on every page, because getting
-the match ready is the longest wait there is. Should there be two hosts all the same, the one with more people stays
-(`pn` in the match state), of two alike the one who took over last (`tk`), and the other goes to the lobby
-(`twoHosts`). A page from before this change never gives way; `phone-check.js freeze`.
+the match ready is the longest wait there is. Should there be two hosts all the same, the one more people
+follow stays (each page says whom it takes for the host: the last number in `st`, a place in the match's list of
+players), of two alike the one who took over last (`tk` in the match state), and the other goes to the lobby, a second
+and a half after they first hear of each other (`twoHosts`). A page from before this change never gives way. Someone
+who fell and went back to the lobby is no longer in the match (`o.left`) and is never made its host;
+`phone-check.js freeze`.
 
 **Small print the player sees:** at most two messages at a time (`UI.msg`), beside the character rather than over
 them; what is said about the player themselves says "You" (`YOU` in `js/match.js`, in both languages: a new way to

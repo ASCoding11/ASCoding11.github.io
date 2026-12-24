@@ -271,9 +271,10 @@
 
   // Staying in one place gives you away. A person who has not been more than STAY metres from where they were for the
   // level's "call" seconds (HK.LEVELS; asleep it counts half) has crows calling over them, and the nearest few bots free to
-  // go come and look. They are told twenty seconds before, and only when there is somebody who could come. Ten metres on, it
-  // starts again: hiding is fine, for as long as you move from place to place. So does a fight: any blow between them and
-  // another contender, landed or stopped (C.fought in combat.js), an animal's bite, or a bot that has set about them.
+  // go come and look. They are told twenty seconds before, and only when there is somebody who could come, and not where the
+  // fog will be next, since nobody comes there. Ten metres on, it starts again: hiding is fine, for as long as you move
+  // from place to place. So does a fight: any blow between them and another contender, landed or stopped (C.fought in
+  // combat.js), an animal's bite, or a bot that has set about them.
   // Only the host counts, for everybody: it alone knows what the bots are at. A guest is told by it ("cw", net.js), and
   // only a guest whose page can say the warning (c.crowOK) has anybody sent.
   // c.called: the bots on their way. c.freed: until when each of them needn't leave this person be (ai.js: letBe), which
@@ -283,7 +284,7 @@
   const canGo = (b, c) => b.isBot && b.alive && b.present && b.ai && b.hp > 45 && !b.sleeping && !b.climb && !b.onPlat && !/^(hide|tree|perch|down|flee)$/.test(b.ai.state) &&
     (b.ai.state !== 'fight' || b.ai.target === c) && b.belt.some(q => q && HK.ITEMS[q.type].kind === 'weapon' && HK.ITEMS[q.type].rank >= 2);
   function crows(chars) {
-    const [at, few] = HK.LEVELS[M.level].call, now = HK.now();
+    const [at, few] = HK.LEVELS[M.level].call, now = HK.now(), zn = M.zone;
     for (const c of chars) if (!c.isBot) {
       const s = c.stay;
       if (!M.isHost || !c.alive || !c.present || !(c.isLocal || c.crowOK)) { c.stay = c.called = c.freed = null; continue; }
@@ -292,7 +293,8 @@
       if (!s || on || Math.hypot(c.pos.x - s.x, c.pos.z - s.z) > STAY) { c.stay = { x: c.pos.x, z: c.pos.z, t: 0, told: false }; c.called = null; continue; }
       s.t += c.sleeping ? 0.25 : 0.5;
       if (s.t < at - 20 || (s.told && s.t < at)) continue;
-      const free = !s.told || !c.called || M.stepN % 480 === 15 ? chars.filter(b => canGo(b, c)) : null;
+      // (nobody follows a call to where the fog is about to be: ai.js)
+      const dry = Math.hypot(c.pos.x - zn.nx, c.pos.z - zn.nz) < zn.nr, free = !dry ? [] : !s.told || !c.called || M.stepN % 480 === 15 ? chars.filter(b => canGo(b, c)) : null;
       if (!s.told) {
         // (nobody to send: no crows, and no warning, until there is somebody; and then the twenty seconds from there)
         if (!free.length) { s.t = at - 20; continue; }

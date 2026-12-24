@@ -176,7 +176,7 @@
     const room = HK.ROOM_PREFIX + '-' + code;
     if (await A.count(room) >= HK.MAX_PLAYERS) throw new Error('That room is full (' + HK.MAX_PLAYERS + ' players). Try another code.');
     Net.uid = A.uid; Net.room = room; Net.code = code; Net.others.clear(); Net.matchId = 0; Net.lastMS = null; Net.isHost = false; Net.hostUid = null;
-    sentAt = beatAt = backAt = 0;
+    sentAt = beatAt = backAt = 0; A.ackAt = 0; split = null;      // (or the silence since the last room would count in this one)
     Net.j = Math.round(A.now()); evSeq = Net.j % 1e9; evOut = []; npSent = {}; claims = [];
     myName = cleanName(name);
     HK.clockOffset = A.offset || 0;
@@ -228,7 +228,12 @@
   };
   function live(o) { const now = Net.now(); const ms = Net.lastMS, t0 = M.net === Net ? M.t0 : ms && ms.ph === 'play' && inMatch(o.uid) ? ms.t0 : 0; return now - o.at < LIVE_MS + slack0(o.ts - 1000, t0) || now < o.till; }
   // is this someone playing in the match going on here?
-  const inMatch = uid => !outs.has(uid) && !!Net.lastMS && Array.isArray(Net.lastMS.ro) && Net.lastMS.ro.indexOf(uid) >= 0;
+  // (o.left: they were out, and have gone back to the lobby while it goes on: onNode)
+  const inMatch = uid => { const ms = Net.lastMS, o = Net.others.get(uid); return !outs.has(uid) && !!ms && Array.isArray(ms.ro) && ms.ro.indexOf(uid) >= 0 && !(o && o.left === ms.id); };
+  // what is said behind their character in "st" (Net.tick): [18] the match it is from, [21] whom they take for its host, as a
+  // place in the match's list of players (-1: not in this match, or a page from before it said so)
+  const stAt = (st, i) => { const v = typeof st === 'string' ? st.split(',')[i] : ''; return v ? +v : -1; };
+  const follows = o => Net.lastMS && stAt(o.stRaw, 18) === Net.lastMS.id ? stAt(o.stRaw, 21) : -1;
   function elect() {
     // during a match its host stays the host as long as they are there, and only someone playing in it can follow them:
     // somebody back from being away, or watching from the lobby, has no bots to run
@@ -238,6 +243,15 @@
       let b = Net.uid, j = Net.j;
       for (const [k, o] of Net.others) if (live(o) && inMatch(k) && (o.j < j || (o.j === j && k < b))) { b = k; j = o.j; }
       return b;
+    }
+    // in the lobby while the others play on: the host is one of them, not whoever has been in the room longest, or we would
+    // be shown as host here and could call a match over the one being played
+    const ms = Net.lastMS, plays = (k, o) => o && live(o) && inMatch(k) && stAt(o.stRaw, 18) === ms.id;
+    if (ms && ms.ph === 'play') {
+      if (plays(Net.hostUid, Net.others.get(Net.hostUid))) return Net.hostUid;
+      let b = null;
+      for (const [k, o] of Net.others) if (plays(k, o) && (!b || o.j < b.j || (o.j === b.j && k < b.uid))) b = o;
+      if (b) return b.uid;
     }
     let best = Net.uid, bj = Net.j;
     for (const [k, o] of Net.others) if (live(o) && (o.j < bj || (o.j === bj && k < best))) { best = k; bj = o.j; }
@@ -281,7 +295,7 @@
     const l = roster(), r = HK.rng((Net.now() | 0) + 7), names = M.BOT_NAMES.slice().sort(() => r() - 0.5), bl = [];
     if (bots) for (let i = l.length; i < HK.MAX_PLAYERS; i++) bl.push(['bot' + i, names[i], i % M.COLORS.length, r2(HK.botSkill(r()))]);
     if (l.length + bl.length < 2) { UI.lobbyWarn('It takes at least two. Wait for someone, or fill the places with bots.'); return; }
-    const ms = { id: Math.round(Net.now()), ph: 'play', t0: Math.round(Net.now() + (T.COUNTDOWN + 1.5) * 1000), seed: (Math.random() * 1e9) | 0, ro: l.map(p => p.uid), bots: bl, win: '', pn: l.length, nw: 1, cr: 1 };      // (nw: this host knows the kinds of contender and the wild side, cr: and of the crows over whoever stays put: match.js)
+    const ms = { id: Math.round(Net.now()), ph: 'play', t0: Math.round(Net.now() + (T.COUNTDOWN + 1.5) * 1000), seed: (Math.random() * 1e9) | 0, ro: l.map(p => p.uid), bots: bl, win: '', nw: 1, cr: 1 };      // (nw: this host knows the kinds of contender and the wild side, cr: and of the crows over whoever stays put: match.js)
     Net.lastMS = ms;
     // (np: the bots and animals of the match before go, or someone who joined since would take them for these)
     send({ ms, np: null });
@@ -354,7 +368,6 @@
     if (m.nw === 1) o.nw = 1;
     if (m.cr === 1) o.cr = 1;
     if (+m.tk > 0 && +m.tk < Net.now() + 5000) o.tk = +m.tk;
-    if (+m.pn >= 1 && +m.pn <= HK.MAX_PLAYERS) o.pn = m.pn | 0;
     if (+m.hu > 0 && +m.hu < 1200) o.hu = +m.hu;
     if (m.az && typeof m.az === 'object') {
       o.az = {};
@@ -399,23 +412,30 @@
     npSent = {};
     UI.endButtons();
     // (tk: when we took over, for the day two pages both think they run this match: twoHosts)
-    if (Net.lastMS) { Net.lastMS = Object.assign({}, Net.lastMS, { tk: Math.round(Net.now()), pn: people() }); send({ ms: Net.lastMS }); }
+    if (Net.lastMS) { Net.lastMS = Object.assign({}, Net.lastMS, { tk: Math.round(Net.now()) }); send({ ms: Net.lastMS }); }
     HK.emit('feed', HK.t('The host left. You now run the bots.'), M.aliveCount());
   }
   // Somebody else is running this very match as well, and it is still being played there: two halves that each took the other
-  // for gone. The one with more people in it stays (pn: how many the host has with it); of two alike the one who took over
-  // last (tk); the other goes to the lobby. Both read the same numbers, so they come to the same answer. A page from before
-  // this sends none and never gives way: whoever took over from it stays all the same, whoever called the match goes.
+  // for gone. The one more people follow stays (every page says whom it takes for the host, "st" [21]: what a host believes
+  // it has with it can be a dozen seconds old); of two alike the one who took over last (tk); the other goes to the lobby.
+  // Both read the same numbers, so they come to the same answer, SETTLE_MS after they first hear of each other: until then
+  // the others may still be changing sides. A page from before this never gives way: whoever took over from it stays all
+  // the same, whoever called the match goes.
+  const SETTLE_MS = 1500;
+  let split = null;      // (whom else we hear running it, since when, and when last)
+  const side = uid => { const i = Net.lastMS.ro.indexOf(uid); let n = 1; for (const [k, o] of Net.others) if (k !== uid && Net.now() - o.ts < LIVE_MS && follows(o) === i) n++; return n; };
   function twoHosts(uid, raw) {
     const me = Net.lastMS;
     if (!Net.isHost || M.net !== Net || !raw || raw.ph !== 'play' || +raw.id !== Net.matchId || !me || me.ro.indexOf(uid) < 0) return false;
-    const it = cleanMS(raw);
+    const it = cleanMS(raw), now = Net.now();
     if (!it) return false;
-    const more = it.pn ? (me.pn || 1) - it.pn : 0, later = (me.tk || 0) - (it.tk || 0);
-    if (more > 0 || (!more && (later > 0 || (!later && it.pn && Net.uid < uid)))) return false;
-    Net.dropped(true); return true;
+    if (!split || split.uid !== uid || now - split.seen > 3000) split = { uid, at: now };
+    split.seen = now;
+    if (now - split.at < SETTLE_MS) return false;
+    const says = follows(Net.others.get(uid)) >= 0, more = says ? side(Net.uid) - side(uid) : 0, later = (me.tk || 0) - (it.tk || 0);
+    if (more > 0 || (!more && (later > 0 || (!later && says && Net.uid < uid)))) return false;
+    split = null; Net.dropped(true); return true;
   }
-  const people = () => { let n = 1; for (const [k, o] of Net.others) if (inMatch(k) && live(o)) n++; return n; };
   function gone(uid) {
     const o = Net.others.get(uid);
     if (!o) return;
@@ -426,10 +446,7 @@
       c.present = false;
       if (c.alive) { c.alive = false; c.deadT = 0; C.setAct(c, 'dead', {}); HK.emit('feed', HK.t('{name} left the forest', { name: c.name }), M.aliveCount()); M.checkWin(); }
     }
-    const was = Net.isHost;
     refreshLobby();
-    // (one fewer with us: twoHosts)
-    if (was && Net.isHost && M.net === Net && M.phase !== 'end' && Net.lastMS && Net.lastMS.pn) { Net.lastMS = Object.assign({}, Net.lastMS, { pn: people() }); send({ ms: Net.lastMS }); }
   }
 
   // ------------------------------------------------------------------ what arrives
@@ -450,6 +467,8 @@
     if (!o) { o = { uid, lag: NetSmooth.lag(), npLag: NetSmooth.lag(), npLast: 0, evSeq: -1, evStr: '', stStr: '', npSeen: {}, tNow: 0, npNow: 0 }; Net.others.set(uid, o); }
     if (v.n !== o.nRaw) { o.nRaw = v.n; o.n = cleanName(v.n); }
     o.lk = HK.lookOf(v.lk); o.j = +v.j || +v.ts || 0; o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.at = Net.now();
+    // (their character taken away while the match it was in goes on: out, and back in the lobby. They run no bots)
+    if (Net.lastMS && v.st == null && stAt(o.stRaw, 18) === Net.lastMS.id) o.left = Net.lastMS.id;
     o.stRaw = v.st;
     if (first) refreshLobby();
     // events: everything newer than the last one seen from them (what was already there when we met is old news)
@@ -771,7 +790,7 @@
     if (pnow - lastSend >= iv || evDirty) {
       go = true; lastSend = pnow;
       patch.ts = Math.round(now);
-      if (me) { patch.x = r2(me.pos.x); patch.z = r2(me.pos.z); patch.h = r3(me.yaw); patch.st = encState(me) + ',' + Net.matchId + ',' + FOG_OK + ',' + CROW_OK; Net.sentSeq = me.act.seq; Net.sentYaw = me.yaw; }
+      if (me) { patch.x = r2(me.pos.x); patch.z = r2(me.pos.z); patch.h = r3(me.yaw); patch.st = encState(me) + ',' + Net.matchId + ',' + FOG_OK + ',' + CROW_OK + ',' + (Net.lastMS ? Net.lastMS.ro.indexOf(Net.hostUid) : -1); Net.sentSeq = me.act.seq; Net.sentYaw = me.yaw; }
       if (evDirty) { patch.ev = JSON.stringify(evOut.map(o => [o.s].concat(o.e))); evDirty = false; }
     }
     // host: bots and animals, the ones near a person often, the rest now and then
