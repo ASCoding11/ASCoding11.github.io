@@ -93,3 +93,6 @@ takes pictures. Not good yet:
 - Along a wall `js/peds.js` go() side-steps at full walking speed while the body faces the wall: about 1 % of the time, and it looks like gliding. (Street life's file: turn them the way they go.)
 - "young" walk: fingertips up to 4 cm into the thigh on nym20, nym22, nym03. Low has some 14 bodies. Look-alike dyes now count as the same clothes (`likes` in js/crowd.js) and the suits have seven colours that can be told apart; in the first minute of a game, while bodies still arrive, Times Square has about 5 look-alike pairs within 15 m.
 - Pictures from a camera of your own: set it inside `RP.Cam.update`, not in a late system, or street furniture outside the game's own view is missing.
+- Owner rule since 24 December: no more models, pictures or motion from outside, and none converted or traced. Shape people in code.
+- At night (seen at Times Square, W 45th): shop paint, white crossings and the walls beside shop windows still burn out to white; only people have a ceiling (`C.LAMPS`).
+- nym22's collar shows a small hole on the lighter shape (LOD1).
