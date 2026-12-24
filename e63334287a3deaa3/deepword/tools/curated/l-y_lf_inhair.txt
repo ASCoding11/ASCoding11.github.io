@@ -1,0 +1,57 @@
+list: y_lf_inhair
+# Name something people put in their hair or on their hair
+
+[said]
+Hair tie
+Bow
+Clips
+--- 3
+Headband
+Gel
+Shampoo
+Hairspray
+Bobby pins
+Hat
+Hair dye
+--- 10
+Ribbon
+Conditioner
+Flowers
+Extensions
+Beads
+Oil
+Barrette
+Claw clip
+Rubber band
+Wig
+Comb
+Crown
+Mousse
+Curlers
+Feathers
+Wax
+Brush
+Highlights
+Water
+Grease
+--- 30
+
+[lure]
+Glitter
+Bandana
+Pomade
+Bonnet
+Veil
+Helmet
+Bleach
+Dry shampoo
+
+[gem]
+Gum
+Chopsticks
+Pencil
+Mayonnaise
+Lemon juice
+Eggs
+Foil
+Tinsel

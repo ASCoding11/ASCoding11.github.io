@@ -1,0 +1,47 @@
+list: y_sp_lacrosseword
+# Name a lacrosse, field hockey or handball word
+
+[said]
+stick
+ball
+net
+--- 3
+goal
+goalie
+helmet
+pass
+cradle
+defense
+score
+--- 10
+shin guards
+mouthguard
+field
+team
+attack
+midfielder
+shoot
+penalty
+crease
+gloves
+check
+goggles
+face-off
+jersey
+scoop
+captain
+cleats
+offense
+throw
+pads
+--- 30
+
+[gem]
+penalty corner
+drag flick
+pinnie
+ground ball
+cross-check
+seven-meter throw
+bully-off
+pivot

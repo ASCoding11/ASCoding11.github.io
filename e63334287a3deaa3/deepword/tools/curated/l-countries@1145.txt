@@ -1,0 +1,43 @@
+prompt: 1145 | Name a country whose flag has a picture on it (an animal, plant, person, sun, moon, sword…)
+
+[said]
+Canada
+Mexico
+Japan
+--- 3
+Turkey
+Brazil
+India
+Spain
+Argentina
+Pakistan
+Saudi Arabia
+--- 10
+Wales
+Lebanon
+Egypt
+Portugal
+Philippines
+Sri Lanka
+Albania
+Bangladesh
+Singapore
+Malaysia
+Cambodia
+Uruguay
+Vatican City
+Ecuador
+Kenya
+Croatia
+Iran
+Nepal
+Peru
+Bolivia
+--- 30
+
+[gem]
+Dominica
+Vanuatu
+Belize
+Sint Maarten
+Eritrea

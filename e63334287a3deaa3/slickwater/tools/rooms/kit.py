@@ -30,7 +30,7 @@ def unit(v): v = np.asarray(v, float); return v / max(1e-9, np.linalg.norm(v))
 def rot(yaw): c, s = math.cos(yaw), math.sin(yaw); return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
 
 class Face:   # a grid of n x m points: P, N, uv; how it is lit is a little picture of its own (chart)
-    __slots__ = 'P N uv surf tint glow lamp out part ts poly lm at print nolight two mirror'.split()
+    __slots__ = 'P N uv surf tint glow lamp out part ts poly lm at print nolight two mirror air'.split()   # air: too small to stand in the light's way (keys on a board): R.F[n:] of them, set by the room
 
 class Room:
     def __init__(R, id, at=(0, 0, 0), props=(), h=3.2, name=''):

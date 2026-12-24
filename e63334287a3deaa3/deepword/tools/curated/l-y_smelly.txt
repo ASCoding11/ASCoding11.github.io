@@ -1,0 +1,47 @@
+list: y_smelly
+# Name an animal that smells bad
+
+[said]
+Skunk
+Pig
+Cow
+--- 3
+Dog
+Stink bug
+Goat
+Horse
+Fish
+Camel
+Monkey
+--- 10
+Raccoon
+Sheep
+Elephant
+Chicken
+Rat
+Ferret
+Possum
+Gorilla
+Human
+Cat
+Hippo
+Lion
+Bear
+Hamster
+Buffalo
+Warthog
+Fox
+Hog
+Wolf
+Seal
+--- 30
+
+[gem]
+Zorilla
+Hoatzin
+Lesser anteater
+Musk ox
+Wolverine
+Stinkpot turtle
+Polecat
+Hagfish

@@ -1,0 +1,44 @@
+list: y_sp_nbaworld
+# Name an NBA player from outside the United States
+
+[said]
+Giannis Antetokounmpo
+Luka Doncic
+Nikola Jokic
+--- 3
+Yao Ming
+Victor Wembanyama
+Joel Embiid
+Dirk Nowitzki
+Shai Gilgeous-Alexander
+Tony Parker
+Manu Ginobili
+--- 10
+Rudy Gobert
+Steve Nash
+Hakeem Olajuwon
+Kristaps Porzingis
+Pascal Siakam
+Domantas Sabonis
+Pau Gasol
+Andrew Wiggins
+Dikembe Mutombo
+Jamal Murray
+Ben Simmons
+Lauri Markkanen
+Marc Gasol
+Franz Wagner
+Rui Hachimura
+Deandre Ayton
+Alperen Sengun
+Patty Mills
+Drazen Petrovic
+
+[gem]
+Peja Stojakovic
+Toni Kukoc
+Manute Bol
+Detlef Schrempf
+Hamed Haddadi
+Yuta Watanabe
+Leandro Barbosa

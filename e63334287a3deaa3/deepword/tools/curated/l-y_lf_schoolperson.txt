@@ -1,0 +1,57 @@
+list: y_lf_schoolperson
+# Name someone who works at a school or helps out there
+
+[said]
+Teacher
+Principal
+Janitor
+--- 3
+Nurse
+Lunch lady
+Counselor
+Librarian
+Bus driver
+Coach
+Secretary
+--- 10
+Vice principal
+Gym teacher
+Substitute
+Crossing guard
+Art teacher
+Music teacher
+Math teacher
+Science teacher
+Teacher's aide
+Security guard
+Police officer
+English teacher
+Superintendent
+History teacher
+Receptionist
+Dean
+Volunteer
+Tutor
+Band teacher
+Spanish teacher
+--- 30
+
+[lure]
+Occupational therapist
+Recess monitor
+Professor
+IT guy
+Headmaster
+Kindergarten teacher
+School board member
+Reading specialist
+
+[gem]
+Groundskeeper
+School psychologist
+Athletic trainer
+Registrar
+Driver's ed teacher
+Attendance clerk
+Choir director
+Homeroom teacher

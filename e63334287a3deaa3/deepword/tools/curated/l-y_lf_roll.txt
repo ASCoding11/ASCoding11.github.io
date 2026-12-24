@@ -1,0 +1,57 @@
+list: y_lf_roll
+# Name something that comes on a roll
+
+[said]
+Toilet paper
+Paper towels
+Tape
+--- 3
+Stickers
+Aluminum foil
+Wrapping paper
+Film
+Duct tape
+Carpet
+Ribbon
+--- 10
+String
+Paper
+Coins
+Stamps
+Trash bags
+Yarn
+Fabric
+Plastic wrap
+Tickets
+Wallpaper
+Money
+Hot dog
+Masking tape
+Hose
+Rope
+Wax paper
+Receipt paper
+Bubble wrap
+Dental floss
+Gauze
+--- 30
+
+[lure]
+Labels
+Shelf liner
+Velcro
+Freezer paper
+Packing tape
+Electrical tape
+Streamers
+Sushi
+
+[gem]
+Sod
+Raffle tickets
+Fruit by the Foot
+Caution tape
+Mentos
+Butcher paper
+Player piano music
+Film for a camera

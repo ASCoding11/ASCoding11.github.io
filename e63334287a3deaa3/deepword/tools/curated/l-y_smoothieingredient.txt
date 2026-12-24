@@ -1,0 +1,39 @@
+list: y_smoothieingredient
+# Name something you would put in a smoothie
+
+[said]
+strawberries
+bananas
+blueberries
+--- 3
+milk
+mango
+yogurt
+ice
+spinach
+pineapple
+raspberries
+--- 10
+orange juice
+kale
+peaches
+peanut butter
+protein powder
+honey
+apple juice
+kiwi
+almond milk
+avocado
+coconut water
+oranges
+blackberries
+ice cream
+water
+oats
+
+[gem]
+chia seeds
+spirulina
+dragon fruit
+flaxseed
+wheatgrass

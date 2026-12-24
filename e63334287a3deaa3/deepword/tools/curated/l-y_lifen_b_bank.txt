@@ -1,0 +1,56 @@
+list: y_lifen_b_bank
+# Name a bank, a credit card company or an insurance company (like Visa)
+
+[said]
+Chase
+Bank of America
+Wells Fargo
+--- 3
+Capital One
+Visa
+Mastercard
+American Express
+Discover
+State Farm
+Geico
+--- 10
+Progressive
+Allstate
+Citibank
+PNC
+TD Bank
+U.S. Bank
+Liberty Mutual
+Farmers
+PayPal
+Aflac
+Nationwide
+Truist
+Fifth Third Bank
+USAA
+Goldman Sachs
+Navy Federal
+Ally
+HSBC
+Regions
+Blue Cross Blue Shield
+--- 30
+
+[lure]
+AAA
+Santander
+KeyBank
+Venmo
+Cash App
+Charles Schwab
+Fidelity
+
+[gem]
+The General
+Gringotts
+Credit Karma
+MetLife
+Mutual of Omaha
+Citizens Bank
+Huntington
+SunTrust

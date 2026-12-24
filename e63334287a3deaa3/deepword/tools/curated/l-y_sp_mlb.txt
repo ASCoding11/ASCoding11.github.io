@@ -1,0 +1,45 @@
+list: y_sp_mlb
+# Name a famous baseball player
+
+[said]
+Babe Ruth
+Shohei Ohtani
+Aaron Judge
+--- 3
+Derek Jeter
+Jackie Robinson
+Mike Trout
+Mookie Betts
+Hank Aaron
+Bryce Harper
+Barry Bonds
+--- 10
+Willie Mays
+Ken Griffey Jr
+Mickey Mantle
+Lou Gehrig
+Alex Rodriguez
+Juan Soto
+David Ortiz
+Fernando Tatis Jr
+Clayton Kershaw
+Ichiro Suzuki
+Yogi Berra
+Ronald Acuña Jr
+Joe DiMaggio
+Ted Williams
+Freddie Freeman
+Cal Ripken Jr
+Albert Pujols
+Sandy Koufax
+Francisco Lindor
+Giancarlo Stanton
+--- 30
+
+[gem]
+Satchel Paige
+Roberto Clemente
+Honus Wagner
+Rickey Henderson
+Josh Gibson
+Ozzie Smith

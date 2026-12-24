@@ -1,0 +1,47 @@
+list: y_sp_bballteam
+# Name a basketball team that is not in the NBA and is not a college team
+
+[said]
+Harlem Globetrotters
+Washington Generals
+Las Vegas Aces
+--- 3
+Indiana Fever
+Real Madrid
+Barcelona
+Chicago Sky
+New York Liberty
+Phoenix Mercury
+Panathinaikos
+--- 10
+Olympiacos
+Fenerbahçe
+Los Angeles Sparks
+Monstars
+Toon Squad
+Ignite
+Anadolu Efes
+Santa Cruz Warriors
+Partizan
+Žalgiris Kaunas
+Westchester Knicks
+South Bay Lakers
+Maccabi Tel Aviv
+CSKA Moscow
+Seattle Storm
+Dallas Wings
+Minnesota Lynx
+Atlanta Dream
+Golden State Valkyries
+Baskonia
+--- 30
+
+[gem]
+Fort Wayne Mad Ants
+Rio Grande Valley Vipers
+Maine Celtics
+Sioux Falls Skyforce
+Delaware Blue Coats
+Indiana Mad Ants
+Capital City Go-Go
+ASVEL

@@ -1,0 +1,47 @@
+list: y_sc_slow
+# Name something that moves very slowly
+
+[said]
+turtle
+snail
+sloth
+--- 3
+slug
+tortoise
+old person
+traffic
+worm
+time
+molasses
+--- 10
+glacier
+caterpillar
+starfish
+line
+internet
+school
+koala
+steamroller
+tractor
+boat
+clouds
+lava
+honey
+cow
+elephant
+train
+mail
+syrup
+plants growing
+ketchup
+--- 30
+
+[gem]
+Flash the sloth
+tectonic plates
+seahorse
+Zamboni
+escalator
+minute hand
+hot air balloon
+sand in an hourglass

@@ -1,0 +1,46 @@
+list: y_w_rhnine
+# Name a word that rhymes with NINE
+
+[said]
+Line
+Fine
+Mine
+--- 3
+Vine
+Pine
+Shine
+Sign
+Dine
+Spine
+Design
+--- 10
+Sunshine
+Valentine
+Online
+Divine
+Combine
+Shrine
+Twine
+Swine
+Stop sign
+Deadline
+Resign
+Porcupine
+Align
+Cloud nine
+Define
+Headline
+Grapevine
+Finish line
+Refine
+Confine
+--- 30
+
+[gem]
+Turpentine
+Columbine
+Clementine
+Equine
+Alpine
+Serpentine
+Frankenstein

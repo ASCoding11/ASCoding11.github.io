@@ -1,0 +1,47 @@
+list: y_jurassicpark
+# Name a dinosaur, person or other creature from the Jurassic Park and Jurassic World movies
+
+[said]
+T. rex
+Velociraptor
+Blue
+--- 3
+Triceratops
+Indominus rex
+Mosasaurus
+Brachiosaurus
+Chris Pratt
+Dilophosaurus
+Pterodactyl
+--- 10
+Jeff Goldblum
+Alan Grant
+John Hammond
+Stegosaurus
+Spinosaurus
+Ellie Sattler
+Ankylosaurus
+Indoraptor
+Claire Dearing
+Giganotosaurus
+Compsognathus
+Dennis Nedry
+Carnotaurus
+Dr. Wu
+Lex
+Tim
+Mosquito
+Gallimimus
+Allosaurus
+Baryonyx
+--- 30
+
+[gem]
+Ray Arnold
+Robert Muldoon
+Mr. DNA
+Donald Gennaro
+Lewis Dodgson
+Therizinosaurus
+Atrociraptor
+Bumpy

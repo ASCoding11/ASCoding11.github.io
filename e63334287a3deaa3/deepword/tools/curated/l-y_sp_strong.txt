@@ -1,0 +1,47 @@
+list: y_sp_strong
+# Name a famous strongman, weightlifter or bodybuilder
+
+[said]
+Arnold Schwarzenegger
+Hafþór Björnsson
+Eddie Hall
+--- 3
+Brian Shaw
+Ronnie Coleman
+Lou Ferrigno
+Chris Bumstead
+Mitchell Hooper
+Tom Stoltman
+Zydrunas Savickas
+--- 10
+Mariusz Pudzianowski
+Lasha Talakhadze
+Dorian Yates
+Jay Cutler
+Magnus Ver Magnusson
+Robert Oberst
+Martins Licis
+Olivia Reeves
+Charles Atlas
+Franco Columbu
+Eugen Sandow
+Larry Wheels
+Jack LaLanne
+Phil Heath
+Jujimufu
+Steve Reeves
+Lee Haney
+Frank Zane
+David Laid
+Clarence Kennedy
+--- 30
+
+[gem]
+Paul Anderson
+Louis Cyr
+Katie Sandwina
+Jón Páll Sigmarsson
+Naim Süleymanoğlu
+Hidilyn Diaz
+Vasily Alekseyev
+Sarah Robles

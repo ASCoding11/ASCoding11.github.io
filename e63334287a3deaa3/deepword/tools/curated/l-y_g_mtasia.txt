@@ -1,0 +1,40 @@
+list: y_g_mtasia
+# Name a mountain in Asia
+
+[said]
+Mount Everest
+K2
+Mount Fuji
+--- 3
+Kangchenjunga
+Annapurna
+Lhotse
+Makalu
+Mount Sinai
+Nanga Parbat
+Mount Ararat
+--- 10
+Manaslu
+Cho Oyu
+Dhaulagiri
+Krakatoa
+Mount Kailash
+Mount Pinatubo
+Tai Shan
+Mount Kinabalu
+Ama Dablam
+Mount Merapi
+Mount Bromo
+Paektu
+Mount Aso
+Hallasan
+Mount Rinjani
+Yellow Mountain
+
+[gem]
+Nuptse
+Nanda Devi
+Machapuchare
+Lenin Peak
+Gunung Agung
+Emei Shan

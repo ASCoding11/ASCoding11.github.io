@@ -1,0 +1,42 @@
+list: y_song_number
+# Name a song with a number in its title
+
+[said]
+22
+7 Rings
+1985
+--- 3
+24K Magic
+Fifteen
+One Dance
+One More Night
+One Call Away
+7 Years
+A Thousand Miles
+--- 10
+9 to 5
+Seven Nation Army
+Three Little Birds
+Summer of '69
+1999
+I'm Gonna Be (500 Miles)
+Mambo No. 5
+Seven
+One More Time
+Million Reasons
+1, 2 Step
+The Twelve Days of Christmas
+Five Little Monkeys
+A Thousand Years
+99 Luftballons
+7 Things
+...Baby One More Time
+Year 3000
+
+[gem]
+867-5309/Jenny
+Knock Three Times
+One Is the Loneliest Number
+25 or 6 to 4
+Eight Days a Week
+Sixteen Tons

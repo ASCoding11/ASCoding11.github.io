@@ -1,0 +1,47 @@
+list: y_sc_fossils
+# Name something that has been found as a fossil
+
+[said]
+dinosaur
+bones
+shell
+--- 3
+fish
+leaf
+footprint
+T. rex
+shark tooth
+trilobite
+woolly mammoth
+--- 10
+fern
+bug
+snail
+Triceratops
+ammonite
+human
+tree
+bird
+starfish
+crab
+plant
+Stegosaurus
+velociraptor
+pterodactyl
+Megalodon
+skull
+saber-toothed tiger
+egg
+Brachiosaurus
+mosquito in amber
+--- 30
+
+[gem]
+coprolite
+Archaeopteryx
+crinoid
+sea scorpion
+Dunkleosteus
+giant sloth
+feather
+horseshoe crab

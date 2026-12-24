@@ -8,7 +8,7 @@
   var A = 'auction', M5 = 'golden-gull';
   function room() { var r = RP.Rooms.all[A]; return r.st === 'in' ? r : null; }
   function story() { return !!RP.G.mission && RP.G.mission.id === M5; }
-  RP.Rooms.add({ id: A, at: { x: 1898.36, z: -2157.75, yaw: 0 }, stairs: [[8.72, 1.5], [8.72, 10.1], [7.2, 10.1]],
+  RP.Rooms.add({ id: A, at: { x: 1898.36, z: -2157.75, yaw: 0 }, lamps: [[-6, 3.8, -0.9, 6, 0.38], [0, 3.8, -0.9, 6, 0.42], [6, 3.8, -0.9, 6, 0.38]], stairs: [[8.72, 1.5], [8.72, 10.1], [7.2, 10.1]],
     rob: { clerk: { kind: 'guest', name: 'Front desk' }, till: { cash: [200, 450] }, fuse: 'fuse', bell: 5, not: [M5], goods: 'art', plea: 'That is not your lot!',
       cases: { a: [900, 2], b: [2400, 3.5], c: [700, 1.6], d: [800, 1.8], e: [1300, 2.6] }, staff: function (q) { return q.x > 9.9 || (q.x > 3.5 && q.z > 11.5); } },
     use: function (r) {

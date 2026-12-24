@@ -1,0 +1,47 @@
+list: y_britishdogs
+# Name a dog breed from Britain or Ireland
+
+[said]
+Bulldog
+Corgi
+Beagle
+--- 3
+Golden retriever
+Border collie
+Yorkshire terrier
+Cocker spaniel
+Cavalier King Charles spaniel
+Irish setter
+Scottish terrier
+--- 10
+Irish wolfhound
+Jack Russell terrier
+Collie
+Labrador
+Greyhound
+Westie
+Old English sheepdog
+Mastiff
+Whippet
+Springer spaniel
+Sheltie
+Bull terrier
+English setter
+Bloodhound
+Irish terrier
+Foxhound
+Staffordshire bull terrier
+Airedale terrier
+Bullmastiff
+Cairn terrier
+--- 30
+
+[gem]
+Clumber spaniel
+Otterhound
+Glen of Imaal terrier
+Bedlington terrier
+Dandie Dinmont terrier
+Sealyham terrier
+Kerry blue terrier
+Lancashire heeler

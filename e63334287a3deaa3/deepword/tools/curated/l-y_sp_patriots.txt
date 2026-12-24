@@ -1,0 +1,46 @@
+list: y_sp_patriots
+# Name a player who has played for the New England Patriots
+
+[said]
+Tom Brady
+Rob Gronkowski
+Julian Edelman
+--- 3
+Drake Maye
+Randy Moss
+Mac Jones
+Cam Newton
+Wes Welker
+Drew Bledsoe
+Stephon Gilmore
+--- 10
+Devin McCourty
+Danny Amendola
+Stefon Diggs
+Rhamondre Stevenson
+Jacoby Brissett
+James White
+Malcolm Butler
+Dont'a Hightower
+Adam Vinatieri
+Tedy Bruschi
+Vince Wilfork
+Jerod Mayo
+Matthew Judon
+Christian Gonzalez
+LeGarrette Blount
+Darrelle Revis
+Kyle Van Noy
+Chris Hogan
+Sony Michel
+Jimmy Garoppolo
+--- 30
+
+[gem]
+Doug Flutie
+Steve Grogan
+Andre Tippett
+Troy Brown
+Ty Law
+John Hannah
+Mike Vrabel

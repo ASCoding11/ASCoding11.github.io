@@ -1,0 +1,38 @@
+list: y_g_sc
+# Name a city or town in North or South Carolina
+
+[said]
+Charlotte
+Raleigh
+Charleston
+--- 3
+Myrtle Beach
+Columbia
+Greenville
+Durham
+Greensboro
+Asheville
+Hilton Head
+--- 10
+Wilmington
+Clemson
+Winston-Salem
+Rock Hill
+Chapel Hill
+Spartanburg
+Fayetteville
+Florence
+Beaufort
+Cary
+Sumter
+Aiken
+Mount Pleasant
+North Charleston
+Fort Mill
+
+[gem]
+Due West
+Folly Beach
+Ninety Six
+Pawleys Island
+Kure Beach

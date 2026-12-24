@@ -1,0 +1,45 @@
+list: y_saltyfood
+# Name a salty food
+
+[said]
+chips
+fries
+pretzels
+--- 3
+popcorn
+crackers
+nuts
+pickles
+ramen
+bacon
+beef jerky
+--- 10
+sunflower seeds
+doritos
+soy sauce
+pizza
+goldfish
+hot dogs
+ham
+cheetos
+takis
+cheez-its
+soup
+olives
+steak
+chicken nuggets
+cheese
+fish
+seaweed
+salami
+tortilla chips
+mcdonald's fries
+--- 30
+
+[gem]
+capers
+feta
+miso soup
+sardines
+prosciutto
+salt water taffy

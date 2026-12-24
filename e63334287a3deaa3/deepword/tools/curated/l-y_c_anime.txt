@@ -1,0 +1,43 @@
+list: y_c_anime
+# Name an anime or manga character
+
+[said]
+Goku
+Naruto Uzumaki
+Pikachu
+--- 3
+Monkey D. Luffy
+Ash Ketchum
+Sasuke Uchiha
+Sailor Moon
+Totoro
+Vegeta
+Tanjiro Kamado
+--- 10
+Nezuko Kamado
+Deku
+Kakashi Hatake
+Roronoa Zoro
+Sakura Haruno
+Saitama
+Astro Boy
+All Might
+Ichigo Kurosaki
+Gohan
+Sanji
+Nami
+Kiki
+Yugi Muto
+Anya Forger
+Edward Elric
+Inuyasha
+Zenitsu Agatsuma
+Gojo
+
+[gem]
+Doraemon
+Conan Edogawa
+Speed Racer
+Sakura Kinomoto
+Lupin III
+Luna

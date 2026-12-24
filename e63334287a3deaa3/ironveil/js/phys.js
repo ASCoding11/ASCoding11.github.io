@@ -140,7 +140,14 @@
         if (a >= 0 && b >= 0 && a < NN && b < NN && !P.nav[b * NN + a]) { const d = Math.hypot((a + 0.5) * NS - NH - x, (b + 0.5) * NS - NH - z); if (d < bd) { bd = d; best = b * NN + a; } } }
       if (best >= 0) return best; }
     return -1; }
-  function gridClear(x0, z0, x1, z1) { const d = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(d / 0.5); for (let k = 1; k < n; k++) { const t = k / n; if (P.nav[nc(z0 + (z1 - z0) * t) * NN + nc(x0 + (x1 - x0) * t)]) return false; } return true; }
+  /* a straight walk over free cells only, for a man 0.6 m wide: his middle and both his shoulders. From one cell to the next across
+     a corner, both cells beside that corner must be free too, as in the search below. (With his middle alone, as until December 2026, a
+     route could shave the corner of a house and he caught on it.) */
+  function lineClear(x0, z0, x1, z1) { const n = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 0.25); let i = nc(x0), j = nc(z0);
+    for (let k = 0; k <= n; k++) { const t = n ? k / n : 0, a = nc(x0 + (x1 - x0) * t), b = nc(z0 + (z1 - z0) * t);
+      if (k && k < n && P.nav[b * NN + a]) return false; if (a !== i && b !== j && (P.nav[j * NN + a] || P.nav[b * NN + i])) return false; i = a; j = b; } return true; }
+  function gridClear(x0, z0, x1, z1) { if (!lineClear(x0, z0, x1, z1)) return false; const d = Math.hypot(x1 - x0, z1 - z0); if (d < 0.01) return true;
+    const ox = -(z1 - z0) / d * 0.32, oz = (x1 - x0) / d * 0.32; return lineClear(x0 + ox, z0 + oz, x1 + ox, z1 + oz) && lineClear(x0 - ox, z0 - oz, x1 - ox, z1 - oz); }
   const gs = new Float32Array(NN * NN), came = new Int32Array(NN * NN), state = new Uint8Array(NN * NN);
   /* the open list: a binary heap kept in two fixed arrays (cost, cell), so a search makes no garbage. A soldier asks for a
      path about once a second, and an array per entry used to add up to megabytes a second in a big fight. */

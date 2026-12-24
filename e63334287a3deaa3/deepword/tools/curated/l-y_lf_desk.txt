@@ -1,0 +1,51 @@
+list: y_lf_desk
+# Name something you'd find on a desk
+
+[said]
+Pencil
+Computer
+Pen
+--- 3
+Paper
+Lamp
+Book
+Phone
+Keyboard
+Mouse
+Notebook
+--- 10
+Stapler
+Monitor
+Cup
+Homework
+Calculator
+Eraser
+Markers
+Ruler
+Tape
+Scissors
+Sticky notes
+Tissues
+Calendar
+Clock
+Plant
+Picture frame
+Crayons
+Folder
+Water bottle
+Glue
+--- 30
+
+[lure]
+Name plate
+Mouse pad
+Highlighter
+Pencil sharpener
+Charger
+
+[gem]
+Newton's cradle
+Blotter
+Paperweight
+Bobblehead
+Stress ball

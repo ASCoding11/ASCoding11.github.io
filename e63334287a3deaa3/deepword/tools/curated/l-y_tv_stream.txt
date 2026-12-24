@@ -1,0 +1,44 @@
+list: y_tv_stream
+# Name a streaming service or app for watching or listening
+
+[said]
+Netflix
+YouTube
+Hulu
+--- 3
+Disney+
+Spotify
+Amazon Prime Video
+Max
+Peacock
+Paramount+
+Apple Music
+--- 10
+Apple TV+
+Tubi
+Pandora
+Twitch
+SoundCloud
+Crunchyroll
+ESPN+
+YouTube Music
+YouTube TV
+Amazon Music
+iHeartRadio
+Pluto TV
+TikTok
+YouTube Kids
+Roku
+Sling TV
+Audible
+Fubo
+Discovery+
+SiriusXM
+--- 30
+
+[gem]
+Kanopy
+Tidal
+BritBox
+CuriosityStream
+Libby

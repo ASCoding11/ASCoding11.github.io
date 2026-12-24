@@ -1,0 +1,47 @@
+list: y_grocerystore
+# Name a grocery store or supermarket
+
+[said]
+walmart
+target
+kroger
+--- 3
+aldi
+costco
+publix
+whole foods
+trader joe's
+h-e-b
+safeway
+--- 10
+sam's club
+albertsons
+food lion
+meijer
+wegmans
+stop & shop
+giant
+sprouts
+winn-dixie
+shoprite
+piggly wiggly
+hy-vee
+harris teeter
+lidl
+ralphs
+vons
+tom thumb
+dollar general
+7-eleven
+giant eagle
+--- 30
+
+[gem]
+h mart
+99 ranch
+ingles
+fairway
+king soopers
+winco
+price chopper
+hannaford

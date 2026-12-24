@@ -56,8 +56,8 @@
   }
   S('mpTop', { kind: 2, bay: 0, fh: 0.6, h: 0.04, mw: 0, wall: '#54524c', sp: '#3d3b37', tex: 'stucco', grit: 1, e: 0 }); S('mpUnder', { kind: 0, tex: 'stucco', wall: '#4b4e4c', grit: 0.9 }); S('mpEdge', { kind: 2, bay: 0.22, fh: 50, h: 0, w: 0, mw: 0.09, wall: '#6a6d69', sp: '#6a6d69', mu: '#4a4d4a', tex: 'stucco', grit: 0.9, e: 0 });
   function up(k, r, q, w) {   // what stands on the roof, and a tank where there is none
-    var P = r[3], x = 0, z = 0, n = P.length / 2, i; r[9].forEach(function (u) { k.prism(u[1], q.H, u[0], L.area(u[1]) > 120 ? w : w + 'P', { fl: Math.max(1, Math.round((u[0] - q.H) / 4)) }); k.cap(u[1], u[0], 'vTar'); });
-    r[9].some(function (u) { var c = L.area(u[1]); if (c < 30 || c > 160 || q.h % 2) return false; D.tank(k, (u[1][0] + u[1][4]) / 2, (u[1][1] + u[1][5]) / 2, u[0], 1.6); return true; }); if (r[9].length || q.h % 3 || q.H < 20) return; for (i = 0; i < n; i++) { x += P[i * 2] / n; z += P[i * 2 + 1] / n; } if (inside(P, x, z)) D.tank(k, x, z, q.H + 0.1, 1.7);
+    var P = r[3], x = 0, z = 0, n = P.length / 2, i; r[9].forEach(function (u) { var b = u[2] == null ? q.H : u[2]; if (u[2] === 0) { k.prism(u[1], 0, u[0], u[0] > 6.5 ? w + 'K' : w + 'P', { fl: Math.max(1, Math.round(u[0] / 4)) }); k.cap(u[1], u[0], 'vTar'); return; } k.prism(u[1], b, u[0], L.area(u[1]) > 120 ? w : w + 'P', { fl: Math.max(1, Math.round((u[0] - b) / 4)) }); k.cap(u[1], u[0], 'vTar'); });
+    r[9].some(function (u) { var c = L.area(u[1]); if (u[2] === 0 || c < 30 || c > 160 || q.h % 2) return false; D.tank(k, (u[1][0] + u[1][4]) / 2, (u[1][1] + u[1][5]) / 2, u[0], 1.6); return true; }); if (r[9].some(function (u) { return u[2] !== 0; }) || q.h % 3 || q.H < 20) return; for (i = 0; i < n; i++) { x += P[i * 2] / n; z += P[i * 2 + 1] / n; } if (inside(P, x, z)) D.tank(k, x, z, q.H + 0.1, 1.7);
   }
   function inside(P, x, z) { var c = false, n = P.length / 2, i, j; for (i = 0, j = n - 1; i < n; j = i++) if ((P[i * 2 + 1] > z) !== (P[j * 2 + 1] > z) && x < (P[j * 2] - P[i * 2]) * (z - P[i * 2 + 1]) / (P[j * 2 + 1] - P[i * 2 + 1]) + P[i * 2]) c = !c; return c; }
   function detail(k, r) {

@@ -1,0 +1,47 @@
+list: y_sc_needswater
+# Name something people use a lot of water for, or something that needs water to work
+
+[said]
+shower
+pool
+washing machine
+--- 3
+toilet
+bath
+plants
+dishwasher
+sink
+drinking
+cooking
+--- 10
+car wash
+sprinkler
+fish tank
+garden
+hose
+washing hands
+fish
+boat
+farming
+grass
+water park
+cleaning
+brushing teeth
+coffee maker
+fire truck
+hot tub
+waterslide
+Slip 'N Slide
+water balloons
+squirt gun
+--- 30
+
+[gem]
+hydroelectric dam
+golf course
+fountain
+steam engine
+ice rink
+rice paddies
+power plants
+making jeans

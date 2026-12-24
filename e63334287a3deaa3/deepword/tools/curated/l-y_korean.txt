@@ -1,0 +1,38 @@
+list: y_korean
+# Name a Korean food or dish
+
+[said]
+kimchi
+korean bbq
+bibimbap
+--- 3
+bulgogi
+ramen
+tteokbokki
+kimbap
+fried chicken
+corn dog
+japchae
+--- 10
+short ribs
+rice
+hot pot
+bingsu
+fire noodles
+soju chicken
+kimchi fried rice
+mandu
+tofu soup
+kimchi stew
+army stew
+gochujang
+cold noodles
+pork belly
+seaweed soup
+
+[gem]
+bungeoppang
+hotteok
+tteokguk
+sundae
+dalgona

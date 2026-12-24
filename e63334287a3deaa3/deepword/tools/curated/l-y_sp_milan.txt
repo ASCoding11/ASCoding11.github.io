@@ -1,0 +1,47 @@
+list: y_sp_milan
+# Name a player who has played for AC Milan or Inter Milan
+
+[said]
+Zlatan Ibrahimović
+Christian Pulisic
+Lautaro Martínez
+--- 3
+Kaká
+Romelu Lukaku
+Paolo Maldini
+Ronaldo
+Mario Balotelli
+Ronaldinho
+Rafael Leão
+--- 10
+Olivier Giroud
+David Beckham
+Andrea Pirlo
+Javier Zanetti
+Gianluigi Donnarumma
+Nicolò Barella
+Samuel Eto'o
+Marcus Thuram
+Wesley Sneijder
+Luka Modrić
+Theo Hernández
+Andriy Shevchenko
+Alexis Sánchez
+Diego Milito
+Clarence Seedorf
+Thiago Silva
+Julio César
+Filippo Inzaghi
+Yunus Musah
+Christian Eriksen
+--- 30
+
+[gem]
+Marco van Basten
+Ruud Gullit
+Franco Baresi
+Giuseppe Meazza
+George Weah
+Adriano
+Iván Zamorano
+Roberto Baggio

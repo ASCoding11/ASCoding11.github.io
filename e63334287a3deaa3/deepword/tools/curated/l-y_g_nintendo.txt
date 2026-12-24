@@ -1,0 +1,45 @@
+list: y_g_nintendo
+# Name a game made by Nintendo
+
+[said]
+Super Mario Bros.
+Mario Kart
+The Legend of Zelda
+--- 3
+Animal Crossing
+Super Smash Bros.
+Pokémon
+Mario Party
+Splatoon
+Wii Sports
+Donkey Kong
+--- 10
+Kirby
+Mario Kart 8 Deluxe
+Super Mario Odyssey
+The Legend of Zelda: Breath of the Wild
+The Legend of Zelda: Tears of the Kingdom
+Animal Crossing: New Horizons
+Luigi's Mansion
+Super Smash Bros. Ultimate
+Mario Kart World
+Nintendo Switch Sports
+Donkey Kong Bananza
+Super Mario Maker
+Super Mario 64
+Super Mario Galaxy
+Super Mario Bros. Wonder
+Ring Fit Adventure
+Pokémon Red
+Wii Fit
+Mario Tennis
+Yoshi's Island
+--- 30
+
+[gem]
+Duck Hunt
+Punch-Out!!
+Nintendogs
+Pikmin
+WarioWare
+F-Zero

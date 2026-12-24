@@ -63,7 +63,7 @@ class Bake:
     # ------------------------------------------------ what light meets: triangles, each with the samples at its corners
     def scene(B):
         R = B.R; V, base, emA, src, ch = [], [], [], [], []   # src: how to find a hit's sample; ch: (start, w, h, s0 t0 .. s2 t2)
-        R.T = [f for f in R.F if f.two != 'mul']   # (stains are not there for the light)
+        R.T = [f for f in R.F if f.two != 'mul' and not getattr(f, 'air', None)]   # (stains are not there for the light, nor what is too small to matter)
         for f in R.T:
             r, c = f.P.shape[:2]; i, j = np.meshgrid(np.arange(c - 1), np.arange(r - 1)); i, j = i.ravel(), j.ravel()
             if f.poly:
@@ -112,9 +112,9 @@ class Bake:
                 for ch in range(3): add(I, g + ch, w0 * col[ch], d[I], cs[I]) if ch == 0 or SHv is None else add2(E, SHv, I, g + ch, w0 * col[ch], d[I])
         tot = sum(np.linalg.norm(np.cross(w['q'][1] - w['q'][0], w['q'][2] - w['q'][0])) for w in B.R.wins)
         for w in B.R.wins:
-            a, b, c = w['q']; A = np.linalg.norm(np.cross(b - a, c - a)); nn = -unit(np.cross(b - a, c - a)); m = max(2, int(kp * A / max(tot, 1e-6)))   # nn: outward
-            for _ in range(m):
-                r = B.rng.random((n, 2)); q = a + (b - a) * r[:, :1] + (c - a) * r[:, 1:]; v = q - P; dist = np.linalg.norm(v, axis=1); d = v / np.maximum(dist, 1e-6)[:, None]; cs = (d * N).sum(1) if SHv is None else np.ones(n); cl = d @ nn; ww = cs * cl * A / np.maximum(dist ** 2, max(.02, A / m / np.pi)) / np.pi * B.sky(d) * w['sky']   # (no nearer than its own share of the window is wide: else specks)
+            a, b, c = w['q']; A = np.linalg.norm(np.cross(b - a, c - a)); nn = -unit(np.cross(b - a, c - a)); m = max(2, int(kp * getattr(B.R, 'glassy', 1) * A / max(tot, 1e-6)))   # nn: outward
+            for i_ in range(m):   # (the same spots for every point, a little shaken, as with the lamps)
+                r = (np.array([(.5 + i_ * .7548777) % 1, (.5 + i_ * .5698403) % 1]) + (B.rng.random((n, 2)) - .5) * min(1, 1.1 / math.sqrt(m))).clip(0, 1); q = a + (b - a) * r[:, :1] + (c - a) * r[:, 1:]; v = q - P; dist = np.linalg.norm(v, axis=1); d = v / np.maximum(dist, 1e-6)[:, None]; cs = (d * N).sum(1) if SHv is None else np.ones(n); cl = d @ nn; ww = cs * cl * A / np.maximum(dist ** 2, max(.02, A / m / np.pi)) / np.pi * B.sky(d) * w['sky']   # (no nearer than its own share of the window is wide: else specks)
                 I = np.nonzero((ww > 1e-5) & (cs > 0) & (cl > 0))[0]
                 if not len(I): continue
                 ok = B.hit(P[I], d[I], dist[I] - .02)[0] < 0; I = I[ok]; add(I, 6, ww[I] / np.maximum(cs[I], 1e-6) / m, d[I], cs[I])
@@ -298,4 +298,5 @@ def run(id, q):
 import spots as _spots
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if x[0] != '-']
-    for i in a: run(i, QUICK if '--quick' in sys.argv else Q)
+    from coarse import coarse
+    for i in a: run(i, QUICK if '--quick' in sys.argv else Q); coarse(f'{OUT}/{i}.bin')   # (what Low draws)

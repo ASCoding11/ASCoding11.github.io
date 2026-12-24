@@ -1,0 +1,47 @@
+list: y_w_strange
+# Name a word that means STRANGE
+
+[said]
+Weird
+Odd
+Different
+--- 3
+Unusual
+Crazy
+Peculiar
+Bizarre
+Creepy
+Funny
+Mysterious
+--- 10
+Freaky
+Abnormal
+Quirky
+Unique
+Suspicious
+Alien
+Foreign
+Wacky
+Curious
+Eccentric
+Unfamiliar
+Uncommon
+Unknown
+Oddball
+Eerie
+Random
+Confusing
+Awkward
+Kooky
+Not normal
+--- 30
+
+[gem]
+Outlandish
+Uncanny
+Idiosyncratic
+Eldritch
+Zany
+Offbeat
+Surreal
+Anomalous

@@ -799,6 +799,13 @@ function grad(key, y0, y1, c0, c1) {
   var g = cx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, c0); g.addColorStop(1, c1);
   return (bgCache[key] = g);
 }
+// something drawn once into its own canvas (thrown away with the gradients when the window changes size)
+function sprite(key, w, h, draw) {
+  if (bgCache[key]) return bgCache[key];
+  var c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w * LAY.dpr)); c.height = Math.max(1, Math.ceil(h * LAY.dpr));
+  var g = c.getContext('2d'); g.scale(LAY.dpr, LAY.dpr); draw(g);
+  return (bgCache[key] = c);
+}
 function hash(n) { n = Math.sin(n * 127.1 + 311.7) * 43758.5453; return n - Math.floor(n); }
 
 function drawSky(T, cam, time) {
@@ -809,18 +816,32 @@ function drawSky(T, cam, time) {
   // night: seam up to the roof (and above it)
   cx.fillStyle = grad('n' + T.n, LAY.seam, LAY.roof, T.n[0], T.n[1]);
   cx.fillRect(0, 0, w, LAY.seam);
-  // the sun low on the seam, the moon high (upside down) on it
-  var sx = w * 0.78, r = u * 1.6;
-  var sg = cx.createRadialGradient(sx, LAY.seam, r * 0.2, sx, LAY.seam, r * 3);
-  sg.addColorStop(0, 'rgba(255,240,200,.95)'); sg.addColorStop(0.3, 'rgba(255,210,140,.45)'); sg.addColorStop(1, 'rgba(255,200,140,0)');
-  cx.fillStyle = sg; cx.fillRect(sx - r * 3, LAY.seam, r * 6, r * 3);
-  cx.fillStyle = '#fff4d6'; cx.beginPath(); cx.arc(sx, LAY.seam, r, 0, Math.PI); cx.fill();
-  var mx = w * 0.62, mr = u * 1.05;
-  var mg = cx.createRadialGradient(mx, LAY.seam, mr * 0.3, mx, LAY.seam, mr * 3);
-  mg.addColorStop(0, 'rgba(220,228,255,.5)'); mg.addColorStop(1, 'rgba(200,210,255,0)');
-  cx.fillStyle = mg; cx.fillRect(mx - mr * 3, LAY.seam - mr * 3, mr * 6, mr * 3);
-  cx.fillStyle = '#e6eaff'; cx.beginPath(); cx.arc(mx, LAY.seam, mr, Math.PI, 0); cx.fill();
-  cx.fillStyle = T.n[0]; cx.beginPath(); cx.arc(mx - mr * 0.38, LAY.seam - mr * 0.05, mr * 0.9, Math.PI, 0); cx.fill();
+  // the sun low on the seam, the moon high (upside down) on it: each drawn once, then stamped
+  var sx = w * 0.78, r = u * 1.6, sun = sprite('sun', r * 7, r * 3.5, function (c) {
+    var m = r * 3.5, sg = c.createRadialGradient(m, 0, r * 0.2, m, 0, m);
+    sg.addColorStop(0, 'rgba(255,240,200,.95)'); sg.addColorStop(0.3, 'rgba(255,214,150,.42)'); sg.addColorStop(0.62, 'rgba(255,204,140,.14)'); sg.addColorStop(1, 'rgba(255,200,140,0)');
+    c.fillStyle = sg; c.fillRect(0, 0, r * 7, m);
+    c.strokeStyle = 'rgba(255,246,222,.3)'; c.lineWidth = Math.max(1, u * 0.03);                  // two faint rings of light
+    [1.55, 2.2].forEach(function (k, i) { c.globalAlpha = 1 - i * 0.45; c.beginPath(); c.arc(m, 0, r * k, 0, Math.PI); c.stroke(); });
+    c.globalAlpha = 1;
+    var dg = c.createLinearGradient(0, 0, 0, r); dg.addColorStop(0, '#fffbea'); dg.addColorStop(1, '#ffdf9a');
+    c.fillStyle = dg; c.beginPath(); c.arc(m, 0, r, 0, Math.PI); c.fill();
+  });
+  cx.drawImage(sun, sx - r * 3.5, LAY.seam, r * 7, r * 3.5);
+  var mx = w * 0.62, mr = u * 1.05, moon = sprite('moon', mr * 8, mr * 4, function (c) {
+    var m = mr * 4, mg = c.createRadialGradient(m, m, mr * 0.3, m, m, m);
+    mg.addColorStop(0, 'rgba(220,228,255,.5)'); mg.addColorStop(0.45, 'rgba(208,218,255,.16)'); mg.addColorStop(1, 'rgba(200,210,255,0)');
+    c.fillStyle = mg; c.fillRect(0, 0, mr * 8, m);
+    c.fillStyle = 'rgba(224,231,255,.1)'; c.beginPath(); c.arc(m, m, mr, Math.PI, 0); c.fill();   // the dark side, just visible
+    // the crescent is cut out of its own disc, so the glow behind it stays whole
+    var d = document.createElement('canvas'); d.width = c.canvas.width; d.height = c.canvas.height;
+    var q = d.getContext('2d'); q.scale(LAY.dpr, LAY.dpr);
+    var cg = q.createLinearGradient(m - mr, m - mr, m + mr, m); cg.addColorStop(0, '#ffffff'); cg.addColorStop(1, '#cfd8ff');
+    q.fillStyle = cg; q.beginPath(); q.arc(m, m, mr, Math.PI, 0); q.fill();
+    q.globalCompositeOperation = 'destination-out'; q.beginPath(); q.arc(m - mr * 0.42, m - mr * 0.12, mr * 0.92, 0, Math.PI * 2); q.fill();
+    c.drawImage(d, 0, 0, mr * 8, m);
+  });
+  cx.drawImage(moon, mx - mr * 4, LAY.seam - mr * 4, mr * 8, mr * 4);
   // stars (night), drifting slowly
   var off = cam * 0.04;
   for (var i = 0; i < 40; i++) {
@@ -843,8 +864,10 @@ function drawSky(T, cam, time) {
   }
   cx.globalAlpha = 1;
   // hills: day ones stand on the floor, night ones hang from the roof
-  hills(0, T.h[1], cam * 0.3, 1.7, 0.45, 23);
-  hills(1, T.hn[1], cam * 0.3, 1.7, 0.6, 47);
+  hills(0, T.h[0], cam * 0.13, 2.25, 0.3, 61);
+  hills(1, T.hn[0], cam * 0.13, 2.1, 0.38, 83);
+  hills(0, T.h[1], cam * 0.3, 1.7, 0.55, 23);
+  hills(1, T.hn[1], cam * 0.3, 1.7, 0.7, 47);
   // the seam: a soft band of light where day meets night
   var sb = cx.createLinearGradient(0, LAY.seam - u * 0.5, 0, LAY.seam + u * 0.5);
   sb.addColorStop(0, 'rgba(255,255,255,0)'); sb.addColorStop(0.5, 'rgba(255,248,230,.55)'); sb.addColorStop(1, 'rgba(255,255,255,0)');
@@ -853,7 +876,7 @@ function drawSky(T, cam, time) {
 }
 function hills(li, col, off, amp, alpha, seed) {
   var u = LAY.u, w = LAY.w, base = Y(li, 0), dir = laneUp(li);
-  cx.fillStyle = col; cx.globalAlpha = alpha;
+  cx.fillStyle = grad('h' + col + seed, base + dir * amp * 1.5 * u, base, col, col + '55'); cx.globalAlpha = alpha;   // mist at the foot
   cx.beginPath(); cx.moveTo(0, base);
   for (var px = 0; px <= w + 8; px += 8) {
     var wx = px / u + off;
@@ -872,10 +895,13 @@ function drawGround(T, li, lane, cam) {
   gaps.forEach(function (g) { if (g.x > cur) segs.push([cur, g.x]); cur = Math.max(cur, g.x + g.w); });
   if (cur < x1) segs.push([cur, x1]);
   var gc = li === 0 ? T.g : T.m, ec = li === 0 ? T.e : T.f;
+  var deep = grad('gd' + li, base, farEdge, 'rgba(0,0,0,0)', 'rgba(0,0,0,.34)'), lit = grad('gl' + li + ec, base, base - laneUp(li) * u * 0.55, ec + '40', ec + '00');
   segs.forEach(function (s) {
     var a = X(s[0], cam), b = X(s[1], cam);
     cx.fillStyle = gc;
     cx.fillRect(a, Math.min(base, farEdge), b - a, Math.abs(farEdge - base));
+    cx.fillStyle = deep; cx.fillRect(a, Math.min(base, farEdge), b - a, Math.abs(farEdge - base));
+    cx.fillStyle = lit; cx.fillRect(a, Math.min(base, base - laneUp(li) * u * 0.55), b - a, u * 0.55);
     // lit edge
     cx.fillStyle = ec; cx.fillRect(a, li === 0 ? base : base - 3, b - a, 3);
   });
@@ -893,13 +919,16 @@ function drawBlock(T, li, b, cam) {
   var yTop = Y(li, b.y + b.h), yBot = b.y < 0 ? (li === 0 ? LAY.h + 4 : -4) : Y(li, b.y);
   var y0 = Math.min(yTop, yBot), hpx = Math.abs(yBot - yTop);
   var bc = li === 0 ? T.b : T.k, ec = li === 0 ? T.e : T.f;
-  cx.fillStyle = bc; roundRect(a, y0, wpx, hpx, Math.min(6, u * 0.12)); cx.fill();
-  cx.globalAlpha = li === 0 ? 0.35 : 0.55; cx.strokeStyle = ec; cx.lineWidth = 1.5; cx.stroke(); cx.globalAlpha = 1;
-  // brick lines
-  cx.fillStyle = 'rgba(0,0,0,.12)';
-  for (var r = 1; r < Math.abs(b.h) && b.y >= 0; r++) cx.fillRect(a + 3, Y(li, b.y + r) - 0.5, wpx - 6, 1);
-  // lit top (the side you stand on)
+  var rad = Math.min(8, u * 0.16, wpx / 2, hpx / 2), dir = laneUp(li);
+  cx.fillStyle = bc; roundRect(a, y0, wpx, hpx, rad); cx.fill();
+  var fg = cx.createLinearGradient(0, yTop, 0, yTop - dir * Math.min(hpx, u * 2.4));
+  fg.addColorStop(0, 'rgba(255,255,255,.17)'); fg.addColorStop(0.35, 'rgba(255,255,255,.05)'); fg.addColorStop(1, 'rgba(0,0,0,.18)');
+  cx.fillStyle = fg; cx.fill();
+  // lit top (the side you stand on), clipped to the block so it follows the round corners
+  cx.save(); cx.clip();
   cx.fillStyle = ec; cx.fillRect(a, li === 0 ? yTop : yTop - 3, wpx, 3);
+  cx.globalAlpha = 0.28; cx.fillRect(a, y0, 1.5, hpx); cx.fillRect(a + wpx - 1.5, y0, 1.5, hpx);
+  cx.restore();
 }
 function roundRect(x, y, w, h, r) {
   cx.beginPath(); cx.moveTo(x + r, y); cx.lineTo(x + w - r, y); cx.quadraticCurveTo(x + w, y, x + w, y + r); cx.lineTo(x + w, y + h - r);
@@ -927,7 +956,8 @@ function drawShard(li, s, cam, time) {
 function drawRoof(T, li, r, cam, time) {
   var u = LAY.u, a = X(r.x, cam), wpx = r.w * u, yIn = Y(li, r.y + 0.35), ySeam = LAY.seam;
   var y0 = Math.min(yIn, ySeam), h = Math.abs(ySeam - yIn);
-  cx.fillStyle = li === 0 ? T.b : T.k; roundRect(a, y0, wpx, h, 4); cx.fill();
+  cx.fillStyle = li === 0 ? T.b : T.k; roundRect(a, y0, wpx, h, Math.min(8, u * 0.16)); cx.fill();
+  cx.fillStyle = grad('rf' + li, ySeam, ySeam + (li === 0 ? 1 : -1) * u * 2, 'rgba(255,255,255,.16)', 'rgba(0,0,0,.18)'); cx.fill();
   cx.fillStyle = 'rgba(255,255,255,.1)'; cx.fillRect(a, li === 0 ? y0 + h - 3 : y0, wpx, 3);
   // a fringe of crystals pointing at the floor
   var down = li === 0 ? Math.PI / 2 : -Math.PI / 2;
@@ -976,6 +1006,12 @@ function drawCheckpoints(cam) {
   });
 }
 
+// the top of what is right under a runner (drawing only: the rules are HS.floorAt's), or null over a gap
+function underRunner(lane, x, y) {
+  var m = x + HS.R / 2, top = lane.g.some(function (g) { return m > g.x && m < g.x + g.w; }) ? null : 0;
+  lane.b.forEach(function (b) { var t = b.y + b.h; if (m > b.x && m < b.x + b.w && t <= y + 0.25 && (top === null || t > top)) top = t; });
+  return top;
+}
 function drawRunner(li, cam, time) {
   var S = G.S, p = S.r[li], u = LAY.u;
   if (p.dead) return;
@@ -988,6 +1024,17 @@ function drawRunner(li, cam, time) {
     cx.beginPath(); cx.arc(X(q.x + HS.R / 2, cam), Y(li, q.y + HS.R / 2), r * (0.5 + a * 0.45), 0, Math.PI * 2); cx.fill();
   }
   cx.globalAlpha = 1;
+  // a pool of its own light on whatever is under it, wider and fainter the higher it is
+  var fl = underRunner(G.L.lanes[li], S.x, p.y);
+  if (fl !== null) {
+    var up = Math.max(0, p.y - fl), k = Math.max(0, 1 - up / 3.2), pr = r * (1.5 + up * 0.5), py = Y(li, fl) - laneUp(li) * 2;
+    if (k > 0.02) {
+      cx.save(); cx.translate(cxp, py); cx.scale(1, 0.2);
+      var pg = cx.createRadialGradient(0, 0, 0, 0, 0, pr);
+      pg.addColorStop(0, (li ? 'rgba(214,224,255,' : 'rgba(255,226,140,') + (0.75 * k) + ')'); pg.addColorStop(1, li ? 'rgba(214,224,255,0)' : 'rgba(255,214,120,0)');
+      cx.fillStyle = pg; cx.fillRect(-pr, -pr, pr * 2, pr * 2); cx.restore();
+    }
+  }
   // glow
   var gl = cx.createRadialGradient(cxp, cyp, r * 0.5, cxp, cyp, r * 2);
   gl.addColorStop(0, li ? 'rgba(200,212,255,.45)' : 'rgba(255,200,90,.5)'); gl.addColorStop(1, 'rgba(255,255,255,0)');

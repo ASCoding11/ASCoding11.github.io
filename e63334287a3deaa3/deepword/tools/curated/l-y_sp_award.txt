@@ -1,0 +1,42 @@
+list: y_sp_award
+# Name a prize or award an athlete or team could win
+
+[said]
+trophy
+medal
+gold medal
+--- 3
+ribbon
+plaque
+certificate
+silver medal
+bronze medal
+ring
+belt
+--- 10
+mvp award
+money
+jersey
+banner
+photo
+game ball
+golden boot
+crown
+scholarship
+shield
+signed ball
+golden glove
+flowers
+gold star
+patch
+rookie of the year
+participation trophy
+most improved player
+
+[gem]
+green jacket
+laurel wreath
+wooden spoon
+heisman trophy
+ballon d'or
+letterman jacket

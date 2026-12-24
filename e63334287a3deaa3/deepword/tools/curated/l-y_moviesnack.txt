@@ -1,0 +1,44 @@
+list: y_moviesnack
+# Name a snack you eat at the movies
+
+[said]
+popcorn
+candy
+m&ms
+--- 3
+soda
+nachos
+skittles
+sour patch kids
+hot dog
+icee
+pretzel
+--- 10
+milk duds
+twizzlers
+junior mints
+raisinets
+reese's pieces
+gummy bears
+chips
+chocolate
+water
+ice cream
+swedish fish
+snickers
+reese's
+kit kat
+buncha crunch
+cookie dough bites
+nerds
+mike and ike
+whoppers
+red vines
+--- 30
+
+[gem]
+sno-caps
+goobers
+bon bons
+good and plenty
+dots

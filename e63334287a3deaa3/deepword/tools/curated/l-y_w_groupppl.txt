@@ -1,0 +1,47 @@
+list: y_w_groupppl
+# Name a word for a GROUP of people (like TEAM)
+
+[said]
+Team
+Family
+Crowd
+--- 3
+Class
+Club
+Crew
+Squad
+Group
+Band
+Gang
+--- 10
+Army
+Audience
+Community
+Tribe
+Choir
+Pack
+Bunch
+Committee
+Friends
+Mob
+Party
+Village
+Cast
+Company
+Staff
+Population
+Society
+Troop
+Trio
+Clique
+--- 30
+
+[gem]
+Posse
+Ensemble
+Congregation
+Delegation
+Orchestra
+Entourage
+Quartet
+Battalion

@@ -1,0 +1,8 @@
+prompt: 1767 | Name a word with a color hiding inside it (RED, TAN, PINK, GOLD, GRAY, TEAL, LIME or ROSE), like tiRED
+
+[gem]
+orangutan
+stealthy
+roseate
+flavoured
+undesired

@@ -1,0 +1,47 @@
+list: y_sodabrand
+# Name a brand of soda or soft drink
+
+[said]
+coca-cola
+pepsi
+sprite
+--- 3
+dr pepper
+mountain dew
+fanta
+7up
+root beer
+diet coke
+sunkist
+--- 10
+canada dry
+crush
+starry
+sierra mist
+barq's
+mug
+big red
+coke zero
+ginger ale
+jarritos
+squirt
+fresca
+mello yello
+cherry coke
+cream soda
+rc cola
+poppi
+olipop
+faygo
+ibc
+--- 30
+
+[gem]
+cheerwine
+vernors
+moxie
+irn-bru
+ramune
+zevia
+sun drop
+inca kola

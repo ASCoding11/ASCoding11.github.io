@@ -186,8 +186,9 @@
       P.hp = Math.min(P.cap, P.hp + TP.regen * dt); if (P.hp >= P.cap) { wound = healing = false; saved = false; } }
     hurtK = Math.max(0, hurtK - dt * 0.9); land = Math.max(0, land - dt * 4.5);
     // camera
-    P.fovK = MO.damp(P.fovK, P.fovT, 45, dt); P.fovT = MO.damp(P.fovT, 0, 11, dt);      // a shot's punch of the field of view: out fast, back over a fifth of a second
-    kp = MO.damp(kp, P.kickP, 30, dt); ky = MO.damp(ky, P.kickY, 30, dt); kr = MO.damp(kr, P.kickR, 30, dt); P.kickP = MO.damp(P.kickP, 0, 9, dt); P.kickY = MO.damp(P.kickY, 0, 9, dt); P.kickR = MO.damp(P.kickR, 0, 9, dt);
+    P.fovK = MO.chase(P.fovK, P.fovT, 45, 11, dt, 1.107); P.fovT = MO.damp(P.fovT, 0, 11, dt);      // a shot's punch of the field of view: out fast, back over a fifth of a second
+    // (1.084 and 1.107: what the old steps came to at 60 frames a second, so that is how it feels at any speed: tests/kick.js)
+    kp = MO.chase(kp, P.kickP, 30, 9, dt, 1.084); ky = MO.chase(ky, P.kickY, 30, 9, dt, 1.084); kr = MO.chase(kr, P.kickR, 30, 9, dt, 1.084); P.kickP = MO.damp(P.kickP, 0, 9, dt); P.kickY = MO.damp(P.kickY, 0, 9, dt); P.kickR = MO.damp(P.kickR, 0, 9, dt);
     // the head bob (BOB, above): the view drops sharply into each footfall (|sin|) and rises between, sways over the foot it
     // stands on and rolls with it; it grows and fades with speed, never cut off
     const sk = MO.shakeK === undefined ? 1 : MO.shakeK, gait = MO.sat(P.speed / WALK) * (1 + 0.45 * P.sprintK) * MO.lerp(1, 0.5, P.crouchK) * MO.lerp(1, 0.33, P.proneK);
@@ -211,7 +212,7 @@
     P.eye = MO.lerp(MO.lerp(1.66, 1.02, P.crouchK), 0.42, P.proneK) - dead * MO.lerp(1.1, 0.25, P.proneK) - (P.slideT > 0 ? 0.18 : 0) + mEye - 0.42 * rb;
     cam.position.set(P.pos.x + Math.cos(P.yaw) * bx, P.pos.y + Math.max(0.22, P.eye + by + lag + bounce.x + breath), P.pos.z - Math.sin(P.yaw) * bx);
     const W = MO.weapon, zk = W.scopeK || 0;
-    cam.rotation.set(P.pitch + kp + W.swayP + mPitch + spin, P.yaw + ky + W.swayY, roll + kr + dead * 0.9 + BOB.r * amp * Math.sin(ph - 0.3) + mRoll + 0.12 * rb * (sk < 1 ? sk : 0), 'YXZ');      // (the scope's drift is where you really aim; the roll follows the sway a moment behind)
+    cam.rotation.set(P.pitch + kp + W.swayP + mPitch + spin, P.yaw + ky + W.swayY, roll + kr + dead * (MO.mp ? 0 : 0.9) + BOB.r * amp * Math.sin(ph - 0.3) + mRoll + 0.12 * rb * (sk < 1 ? sk : 0), 'YXZ');      // (in Warzone you fall often, so the view goes down but stays level; the scope's drift is where you really aim; the roll follows the sway a moment behind)
     P.nodP = (nod.x + bounce.x * 0.35 + by * 0.16) * sk; P.bobYaw = BOB.yaw * amp * Math.sin(ph - 0.5) * sk;      // fx.js adds these after the shot: a nod down at each footfall and on landing, and a small turn with the sway
     let fov = S.fov + 5 * P.sprintK + (aimFov(S.fov, W.zoom) - S.fov) * P.aimK;
     if (zk > 0) fov = Math.atan(MO.lerp(Math.tan(fov * Math.PI / 360), Math.tan(S.fov * Math.PI / 360) / W.scope, zk)) * 360 / Math.PI;      // into the scope: W.scope times narrower than your normal view

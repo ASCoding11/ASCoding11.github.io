@@ -1,0 +1,38 @@
+list: y_indiansnack
+# Name an Indian sweet, snack or street food
+
+[said]
+samosa
+gulab jamun
+jalebi
+--- 3
+pani puri
+pakora
+laddu
+kheer
+naan
+mango lassi
+barfi
+--- 10
+ras malai
+kulfi
+halwa
+dosa
+chaat
+bhel puri
+vada pav
+rasgulla
+pav bhaji
+papadum
+masala chips
+aloo tikki
+soan papdi
+paneer tikka
+chai
+
+[gem]
+dhokla
+mysore pak
+dabeli
+ghevar
+modak

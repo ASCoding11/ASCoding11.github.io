@@ -1,0 +1,47 @@
+list: y_sc_mathclass
+# Name something you do, use or hear about in math class
+
+[said]
+calculator
+pencil
+add
+--- 3
+fractions
+numbers
+ruler
+multiply
+paper
+teacher
+division
+--- 10
+subtract
+algebra
+geometry
+protractor
+homework
+test
+graph
+shapes
+textbook
+pi
+word problem
+times tables
+equations
+whiteboard
+decimals
+eraser
+compass
+percent
+quiz
+angles
+--- 30
+
+[gem]
+number line
+long division
+PEMDAS
+flash cards
+graph paper
+show your work
+FOIL
+Kahoot

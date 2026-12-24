@@ -1,0 +1,43 @@
+list: y_w_opposites
+# Name a pair of opposites (like HOT and COLD)
+
+[said]
+Up and down
+Big and small
+Black and white
+--- 3
+Left and right
+Day and night
+Good and bad
+Tall and short
+Fast and slow
+Happy and sad
+On and off
+--- 10
+In and out
+Light and dark
+Open and closed
+High and low
+Old and new
+Old and young
+Hard and soft
+Boy and girl
+Stop and go
+Love and hate
+Loud and quiet
+Wet and dry
+Rich and poor
+Front and back
+Big and little
+Good and evil
+Clean and dirty
+North and south
+Heavy and light
+
+[gem]
+Ebb and flow
+Yin and yang
+Zenith and nadir
+Feast and famine
+Stalactite and stalagmite
+Host and guest

@@ -1,0 +1,44 @@
+list: y_f_sequel
+# Name a movie sequel (a part two or later in a movie series)
+
+[said]
+Shrek 2
+Toy Story 2
+Toy Story 3
+--- 3
+Frozen 2
+Inside Out 2
+Moana 2
+Incredibles 2
+Finding Dory
+Cars 2
+Despicable Me 2
+--- 10
+Harry Potter and the Chamber of Secrets
+Avengers: Endgame
+The Empire Strikes Back
+Home Alone 2: Lost in New York
+Spider-Man 2
+Back to the Future Part II
+The Lion King 2
+Kung Fu Panda 2
+Top Gun: Maverick
+Iron Man 2
+Black Panther: Wakanda Forever
+Toy Story 4
+The Dark Knight
+Monsters University
+Jurassic World
+Avatar: The Way of Water
+Zootopia 2
+Sonic the Hedgehog 2
+Paddington 2
+Wicked: For Good
+--- 30
+
+[gem]
+The Muppets Take Manhattan
+Addams Family Values
+Babe: Pig in the City
+Mary Poppins Returns
+Stuart Little 2

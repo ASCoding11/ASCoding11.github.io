@@ -214,6 +214,9 @@
     'varying vec3 vC; varying vec4 vU; varying vec3 vK; uniform highp sampler2DArray uPA; uniform highp sampler2DArray uPB; uniform vec4 uMat[' + Object.keys(P.MAT).length + ']; uniform vec4 uFoc; uniform float uPN; uniform float uNightK; uniform float uSig; uniform sampler2D uSignT;',
     'float ign(){ return fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); }',
     'void dissolve(){ float h = ign(); if (h >= vK.x || h < vK.y) discard; }',
+    // benches, lamps and bins between the camera and the player thin out to a tenth, right before the camera they are gone (as people do: js/through.js). uFoc.w: the camera is behind the player
+    'void inTheWay(vec3 p){ float d = length(p); if (uFoc.w < 0.5 || d > 7.0) return; float t = dot(p, uFoc.xyz) / max(dot(uFoc.xyz, uFoc.xyz), 1e-3), k = smoothstep(0.8, 1.8, d);',
+    '  if (t < 0.84) k = min(k, mix(0.1, 1.0, smoothstep(0.3, 0.75, length(p - uFoc.xyz * clamp(t, 0.0, 1.0))))); if (k < 1.0 && ign() > k - 0.001) discard; }',
     'vec3 pBump(vec3 N, vec2 t, vec2 uv, vec3 P) {',
     '  vec3 q0 = dFdx(P), q1 = dFdy(P); vec2 s0 = dFdx(uv), s1 = dFdy(uv); vec3 q1p = cross(q1, N), q0p = cross(N, q0);',
     '  vec3 A = q1p * s0.x + q0p * s1.x, B = q1p * s0.y + q0p * s1.y; float d = max(dot(A, A), dot(B, B)); float k = d == 0.0 ? 0.0 : inversesqrt(d);',
@@ -288,7 +291,7 @@
     m.onBeforeCompile = function (sh) {
       uniforms(sh, pool); sh.uniforms.uSA = S.uSA; sh.vertexShader = vert(sh.vertexShader, pool);
       sh.fragmentShader = (low ? '' : '#define RELIEF\n') + HEAD + '\nuniform highp sampler2DArray uSA; vec4 gM; vec2 gT; vec3 gE;\n' + means + '\n' + SIG + '\n' + sh.fragmentShader
-        .replace('#include <map_fragment>', ['dissolve(); { float ly = floor(vU.z + 0.5); vec2 uv = vU.xy; gM = uMat[int(vU.w + 0.5)]; gT = vec2(0.0); gE = vec3(0.0); vec4 s;',
+        .replace('#include <map_fragment>', ['dissolve(); inTheWay(-vViewPosition); { float ly = floor(vU.z + 0.5); vec2 uv = vU.xy; gM = uMat[int(vU.w + 0.5)]; gT = vec2(0.0); gE = vec3(0.0); vec4 s;',
           'if (ly > 38.5) { s = texture(uSA, vec3(uv, ly - 40.0)); s.rgb /= sMean(int(ly - 39.5)); s.a = 1.0; }',
           'else if (ly > 29.5) { float w = floor(vK.z + 0.5) - 1.0; vec2 nu = (uv + vec2(mod(w, 4.0), 15.0 - floor(w / 4.0))) * vec2(0.25, 0.0625); s = texture(uSignT, nu); if (w < -0.5 || w > 63.5) s = vec4(0.012, 0.11, 0.06, 1.0); }',
           'else { if (ly > 23.5 && ly < 27.5 && vK.z < 8.5) { float w = floor(vK.z + 0.5); uv.x += 0.5 * mod(w, 2.0); ly += floor(w * 0.5); } s = texture(uPA, vec3(uv, ly)); s.rgb /= pMean(ly); float wear = ly == 20.0 ? (gM.y > 0.5 ? 0.12 : 0.4) : 1.0; if (ly == 20.0) s.rgb = mix(vec3(1.0), s.rgb, wear);', '#ifdef RELIEF', 'gT = (texture(uPB, vec3(uv, ly)).xy * 2.0 - 1.0) * gM.z * (ly == 20.0 ? wear * 0.6 : 1.0);', '#endif', '}',

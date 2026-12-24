@@ -18,7 +18,7 @@
     { id: 'gh-worker-golden-chief-mechanic', slot: 'worker', name: 'Golden Chief Mechanic', desc: 'A gold work suit, a red cape and a crown. You own the place.', c: ['#ffc93c', '#c0203c'],
       draw: { shirt: 0xffc93c, stripe: 0xffffff, sleeve: 0xffffff, pants: 0xd99a10, hat: 0xffc21f, hatKind: 'crown', cape: 0xd01f3c, boots: 0x7a2a22 } },
     { id: 'gh-worker-company-founder', slot: 'worker', name: 'Company Founder', desc: 'A violet jacket and a gold badge, for someone who started over and came back bigger.', c: ['#8a5cff', '#ffd21f'],
-      earn: { txt: 'Found a new company.', done: function (c) { return c.S.stats.prestige > 0; } },
+      earn: { txt: 'Start a new company.', done: function (c) { return c.S.stats.prestige > 0; } },
       draw: { shirt: 0x8a5cff, stripe: 0xffd21f, sleeve: 0xffd21f, pants: 0x2b2d42, hat: 0x8a5cff, badge: 0xffd21f } },
     // ---- pets
     { id: 'gh-pet-garage-cat', slot: 'pet', name: 'Garage Cat', desc: 'Orange stripes, white socks, naps on warm bonnets.', c: ['#ff9a3c', '#fff3e0'], draw: { c: 0xff9a3c, belly: 0xfff3e0, stripes: 0xd9661a, tip: 0xfff3e0, ear: 'point', tail: 'thin', size: 1.35 } },
@@ -49,7 +49,7 @@
     'Candy Pit Crew Suit': 'Mono de boxes caramelo', 'A pink and mint race suit with a helmet, visor up.': 'Un mono de carreras rosa y menta con casco y la visera levantada.',
     'Neon Turbo Suit': 'Mono Turbo neón', 'A midnight suit with bright cyan lines that glow after dark and before it.': 'Un mono azul medianoche con líneas cian que brillan de noche y de día.',
     'Golden Chief Mechanic': 'Jefe mecánico dorado', 'A gold work suit, a red cape and a crown. You own the place.': 'Un mono dorado, una capa roja y una corona. Aquí mandas tú.',
-    'Company Founder': 'Fundador de la empresa', 'A violet jacket and a gold badge, for someone who started over and came back bigger.': 'Una chaqueta violeta y una insignia dorada, para quien empezó de nuevo y volvió más grande.', 'Found a new company.': 'Funda una empresa nueva.',
+    'Company Founder': 'Fundador de la empresa', 'A violet jacket and a gold badge, for someone who started over and came back bigger.': 'Una chaqueta violeta y una insignia dorada, para quien empezó de nuevo y volvió más grande.', 'Start a new company.': 'Funda una empresa nueva.',
     'Garage Cat': 'Gato del taller', 'Orange stripes, white socks, naps on warm bonnets.': 'Rayas naranjas, calcetines blancos y siestas sobre capós calientes.',
     'Spanner Pup': 'Cachorro llave', 'Floppy ears and a nose for lost bolts.': 'Orejas caídas y buen olfato para los tornillos perdidos.',
     'Turbo Fox': 'Zorro Turbo', 'Red, quick, with a big white-tipped tail.': 'Rojo, rápido y con una gran cola de punta blanca.',

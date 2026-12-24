@@ -1,0 +1,44 @@
+list: y_sc_conducts
+# Name something that conducts electricity
+
+[said]
+metal
+copper
+water
+--- 3
+wire
+gold
+silver
+iron
+aluminum
+steel
+light bulb
+--- 10
+fork
+battery
+power line
+human body
+penny
+plug
+lightning rod
+salt water
+lightning
+paper clip
+spoon
+electric eel
+key
+tin foil
+graphite
+charger
+nail
+circuit
+
+[gem]
+pickle
+mercury
+gallium
+plasma
+graphene
+tungsten
+blood
+lemon juice

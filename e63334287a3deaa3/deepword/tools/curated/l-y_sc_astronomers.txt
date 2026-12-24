@@ -1,0 +1,41 @@
+list: y_sc_astronomers
+# Name an astronomer or space scientist
+
+[said]
+Galileo
+Neil deGrasse Tyson
+Stephen Hawking
+--- 3
+Carl Sagan
+Nicolaus Copernicus
+Edwin Hubble
+Isaac Newton
+Johannes Kepler
+Albert Einstein
+Ptolemy
+--- 10
+Edmond Halley
+Brian Cox
+Tycho Brahe
+Katherine Johnson
+Aristotle
+Caroline Herschel
+William Herschel
+Giovanni Cassini
+Clyde Tombaugh
+Bill Nye
+Patrick Moore
+Vera Rubin
+Henrietta Leavitt
+Percival Lowell
+Charles Messier
+
+[gem]
+Annie Jump Cannon
+Benjamin Banneker
+Hypatia
+Jocelyn Bell Burnell
+Maria Mitchell
+Frank Drake
+Eratosthenes
+Nancy Grace Roman

@@ -1,0 +1,47 @@
+list: y_sp_shotkind
+# Name a kind of pitch in baseball or a serve, shot or hit in tennis, volleyball or golf
+
+[said]
+fastball
+curveball
+slider
+--- 3
+knuckleball
+ace
+serve
+backhand
+forehand
+spike
+lob
+--- 10
+changeup
+volley
+slice
+drive
+putt
+screwball
+overhand serve
+underhand serve
+splitter
+chip
+drop shot
+bunt
+sinker
+smash
+hole in one
+home run
+set
+bump
+dig
+topspin
+--- 30
+
+[gem]
+gyroball
+eephus
+tweener
+float serve
+bump and run
+flop shot
+vulcan changeup
+kick serve

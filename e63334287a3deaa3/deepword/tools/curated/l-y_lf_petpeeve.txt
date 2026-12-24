@@ -1,0 +1,57 @@
+list: y_lf_petpeeve
+# Name something that annoys people
+
+[said]
+Bugs
+Siblings
+Loud noises
+--- 3
+Traffic
+Chewing loudly
+Ads
+Homework
+Talking
+Screaming
+Barking dogs
+--- 10
+Tapping
+Whistling
+Kids
+Crying babies
+Alarm clock
+Humming
+Repeating
+Slow Wi-Fi
+Slow drivers
+Singing
+Nails on a chalkboard
+Copying
+Snoring
+Spam calls
+Cutting in line
+Lying
+Being late
+Clicking a pen
+Burping
+Interrupting
+--- 30
+
+[lure]
+Slow walkers
+Long lines
+Mondays
+Know-it-alls
+Bragging
+Dripping faucet
+Robocalls
+Hiccups
+
+[gem]
+A wet sleeve
+A pebble in your shoe
+Leaf blowers
+The song stuck in your head
+Spoilers
+The itchy tag on a shirt
+Car alarm
+A wobbly table

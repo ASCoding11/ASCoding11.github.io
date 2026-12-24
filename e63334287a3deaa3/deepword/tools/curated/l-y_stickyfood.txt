@@ -1,0 +1,46 @@
+list: y_stickyfood
+# Name a sticky food
+
+[said]
+honey
+syrup
+gum
+--- 3
+peanut butter
+caramel
+marshmallows
+cinnamon rolls
+candy
+donuts
+jelly
+--- 10
+rice
+taffy
+cotton candy
+ribs
+caramel apple
+s'mores
+rice krispies treats
+popsicle
+nutella
+honey buns
+gummy bears
+barbecue sauce
+chocolate
+pancakes
+ice cream
+wings
+sour patch kids
+orange chicken
+cheese
+frosting
+--- 30
+
+[gem]
+baklava
+molasses
+tanghulu
+sticky toffee pudding
+dates
+natto
+gulab jamun

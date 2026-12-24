@@ -1,0 +1,45 @@
+list: y_smellyfood
+# Name a smelly food
+
+[said]
+fish
+eggs
+onions
+--- 3
+garlic
+cheese
+tuna
+broccoli
+blue cheese
+kimchi
+shrimp
+--- 10
+cabbage
+pickles
+sauerkraut
+egg salad
+salmon
+brussels sprouts
+asparagus
+sardines
+curry
+durian
+parmesan
+cauliflower
+hot dogs
+popcorn
+beans
+doritos
+bacon
+coffee
+anchovies
+feta
+--- 30
+
+[gem]
+limburger
+natto
+surstromming
+stinky tofu
+hakarl
+fish sauce

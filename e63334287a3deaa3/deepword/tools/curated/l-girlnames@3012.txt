@@ -1,0 +1,40 @@
+prompt: 3012 | Name a girl's name with four letters
+
+[said]
+Emma
+Lily
+Ella
+--- 3
+Anna
+Mary
+Lucy
+Maya
+Sara
+Zoey
+Jane
+--- 10
+Kate
+Ruby
+Jada
+Nora
+Emmy
+Rose
+Leah
+Mila
+Aria
+Lola
+Lisa
+Lila
+Luna
+Jade
+Erin
+Beth
+Jenn
+Tina
+Skye
+
+[gem]
+Faye
+Inez
+Nell
+Orla

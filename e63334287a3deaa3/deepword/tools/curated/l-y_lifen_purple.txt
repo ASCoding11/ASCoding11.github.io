@@ -1,0 +1,53 @@
+list: y_lifen_purple
+# Name a shade of purple (like violet)
+
+[said]
+Lavender
+Violet
+Lilac
+--- 3
+Dark purple
+Light purple
+Indigo
+Magenta
+Plum
+Royal purple
+Periwinkle
+--- 10
+Mauve
+Eggplant
+Grape
+Neon purple
+Amethyst
+Fuchsia
+Orchid
+Deep purple
+Pastel purple
+Bright purple
+Hot purple
+Wisteria
+Purple blue
+Purple pink
+Mulberry
+Berry
+Galaxy purple
+Grape purple
+Dusty purple
+Red violet
+--- 30
+
+[lure]
+Iris
+Burgundy
+Ube
+Barney purple
+
+[gem]
+Heliotrope
+Tyrian purple
+Byzantium
+Aubergine
+Mountain's majesty
+Thistle
+Eminence
+Boysenberry

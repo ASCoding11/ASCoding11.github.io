@@ -1,0 +1,57 @@
+list: y_lf_mall
+# Name something you'd see at a shopping mall
+
+[said]
+Clothes
+Stores
+Shoes
+--- 3
+People
+Food court
+Escalator
+Food
+Santa
+Security guard
+Elevator
+--- 10
+Jewelry
+Toys
+Bathroom
+Mannequins
+Benches
+Pretzels
+Fountain
+Hot Topic
+Kids
+Shopping bags
+Perfume
+Teenagers
+Macy's
+Bath & Body Works
+Christmas tree
+Food samples
+GameStop
+Claire's
+Carousel
+American Eagle
+--- 30
+
+[lure]
+Cash register
+Victoria's Secret
+Build-A-Bear
+Play area
+Movie theater
+Foot Locker
+Stairs
+Spencer's
+
+[gem]
+Stand selling phone cases
+People giving out bourbon chicken samples
+Mall walkers
+Photo booth
+You are here map
+Massage chairs
+Coin wishing fountain
+Gumball machines

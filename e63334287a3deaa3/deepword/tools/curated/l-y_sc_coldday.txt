@@ -1,0 +1,47 @@
+list: y_sc_coldday
+# Name something you do, wear or use when it is really cold outside
+
+[said]
+coat
+gloves
+hat
+--- 3
+scarf
+hot chocolate
+boots
+blanket
+heater
+sweater
+fire
+--- 10
+socks
+hoodie
+ski
+snow pants
+earmuffs
+sled
+hot coffee
+soup
+ice skate
+build a snowman
+hot tea
+stay inside
+hand warmers
+parka
+layers
+pajamas
+long johns
+snowboard
+bath
+cuddle
+--- 30
+
+[gem]
+heated car seats
+balaclava
+Snuggie
+electric blanket
+turtleneck
+ice fishing
+chili
+let the faucet drip

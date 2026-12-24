@@ -1,0 +1,47 @@
+list: y_sc_social
+# Name an app, website or service where people post, chat or share things
+
+[said]
+Instagram
+TikTok
+Snapchat
+--- 3
+Facebook
+Twitter
+YouTube
+WhatsApp
+Discord
+Reddit
+Pinterest
+--- 10
+Messenger
+FaceTime
+Roblox
+BeReal
+Tumblr
+LinkedIn
+Twitch
+Skype
+Zoom
+Threads
+iMessage
+Vine
+MySpace
+Gmail
+Musical.ly
+Telegram
+WeChat
+GroupMe
+Google Classroom
+Marco Polo
+--- 30
+
+[gem]
+AOL Instant Messenger
+Friendster
+Google+
+Bluesky
+Nextdoor
+Strava
+ICQ
+Letterboxd

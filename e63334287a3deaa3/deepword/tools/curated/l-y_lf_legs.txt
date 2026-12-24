@@ -1,0 +1,56 @@
+list: y_lf_legs
+# Name something with legs
+
+[said]
+Table
+Chair
+People
+--- 3
+Dog
+Spider
+Cat
+Horse
+Pants
+Couch
+Bed
+--- 10
+Ant
+Stool
+Chicken
+Desk
+Insects
+Bird
+Cow
+Centipede
+Millipede
+Lion
+Animals
+Elephant
+Frog
+Baby
+Monkey
+Crab
+Jeans
+Piano
+Lobster
+Giraffe
+--- 30
+
+[lure]
+Caterpillar
+Ostrich
+Flamingo
+Robot
+Daddy longlegs
+Pig
+Praying mantis
+
+[gem]
+Tripod
+Piano bench
+Music stand
+Easel
+Water strider
+Compass
+Bathtub
+Relay race

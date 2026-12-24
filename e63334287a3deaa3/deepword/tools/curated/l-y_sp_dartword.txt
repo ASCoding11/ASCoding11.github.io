@@ -1,0 +1,44 @@
+list: y_sp_dartword
+# Name a darts or archery word
+
+[said]
+bullseye
+target
+arrow
+--- 3
+bow
+dart
+board
+aim
+triple 20
+throw
+points
+--- 10
+string
+quiver
+shoot
+double
+triple
+feathers
+180
+score
+inner ring
+miss
+wall
+outer ring
+tip
+flight
+sharp
+line
+release
+accuracy
+bull
+
+[gem]
+oche
+nock
+checkout
+arm guard
+fletcher
+double top
+nine-dart finish

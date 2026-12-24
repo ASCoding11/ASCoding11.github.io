@@ -1,0 +1,8 @@
+prompt: 1815 | Name a word that ends in -ory (like STORY)
+
+[gem]
+laudatory
+backstory
+clerestory
+dedicatory
+initiatory

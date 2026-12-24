@@ -1,21 +1,14 @@
-/*
- * What a room costs on the main thread when you walk up to it in the middle of a game:  node tests/rooms-cost.js [garage diner ...]
- * Needs a web server on the repo's root (python3 -m http.server 8971). Script time only (there is no graphics card here): every job by name, slowest
- * first, then the worst frame of the whole system while the room comes, while it stands there, while the hour changes, and on leaving.
- */
-const { chromium } = require('playwright'), names = process.argv.slice(2);
-(async () => {
-  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 320, height: 180 } }); p.on('pageerror', e => console.log(String(e.stack || e).slice(0, 400)));
-  for (const id of names.length ? names : ['garage', 'diner']) {
-    await p.goto(`http://127.0.0.1:${process.env.PORT || 8971}/e63334287a3deaa3/slickwater/tests/rooms.html?test=1&q=${process.env.Q || 'medium'}&reach=60&room=${id}&x=0&y=1.6&z=-4`);
-    await p.waitForFunction(i => window.RP && RP.Rooms && RP.Rooms.all[i] && RP.Rooms.all[i].st === 'in' && window.__ready, id, { timeout: 100000 });
-    const o = await p.evaluate(async id => {
-      const X = RP.Rooms, r = X.all[id], S = RP.sys.get('rooms'), f = RP.G.focus, keep = { focus: f }, out = {}, wait = ms => new Promise(k => setTimeout(k, ms)), run = () => { const t = performance.now(); S.frame(.016, .016, false); return performance.now() - t; };
-      const real = RP.sys.run; RP.sys.run = () => {}; RP.R.draw = () => {}; X.now = false; RP.G.loading = false; RP.G.focus = { x: f.x + 400, y: 0, z: f.z }; let m = 0; for (let i = 0; i < 40; i++) m = Math.max(m, run()); out.leaving = m; if (r.st !== 'far') out.odd = r.st; await wait(300);
-      for (const pass of ['first', 'again']) { RP.G.focus = f; X.log = []; m = 0; let n = 0, t0 = performance.now(); while (r.st !== 'in' && performance.now() - t0 < 30000) { m = Math.max(m, run()); n++; await wait(8); } out[pass] = { worst: m, frames: n, took: performance.now() - t0, jobs: X.log.sort((a, b) => b[1] - a[1]).slice(0, 7).map(q => q[0] + ' ' + q[1].toFixed(1)).join(', ') }; m = 0; for (let i = 0; i < 60; i++) m = Math.max(m, run()); out[pass].there = m; if (pass === 'first') { RP.G.focus = { x: f.x + 400, y: 0, z: f.z }; for (let i = 0; i < 40; i++) run(); await wait(200); } }
-      const day = RP.CityLight.U.uSkyC.value.slice ? RP.CityLight.U.uSkyC.value : null; const L = []; if (day) for (let i = 0; i < 20; i++) { day[0] *= .97; day[1] *= .97; day[2] *= .97; L.push(run()); } out.hour = Math.max(...L, 0); return out;
-    }, id);
-    const q = v => (+v).toFixed(1); console.log(id, 'leaving', q(o.leaving), 'ms · hour changing', q(o.hour), o.odd || ''); for (const k of ['first', 'again']) console.log('  ' + k, 'worst frame', q(o[k].worst), 'in', o[k].frames, 'frames,', (o[k].took / 1000).toFixed(1), 's · standing there', q(o[k].there), '·', o[k].jobs);
-  }
-  await b.close();
-})();
+// What each room costs: draw calls and triangles from the worst of its places, looking four ways, with the room drawn and not drawn.   Q=low node tests/play.js tests/rooms-cost.js   (ONLY=jewel,bank). On Low the aim is 60 000 triangles; the jeweller and the hardware store may have 64 000
+const ONLY = (process.env.ONLY || 'auction,jewel,bank,garage,seaport,hardware,deli,diner,brownstone,precinct,law,records,pier').split(','), LOW = process.env.Q === 'low';
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); const p = RP.G.player; if (p.vehicle) RP.Vehicles.exit(p); RP.Clock.set(13); });
+for (const id of ONLY) {
+  const a = await ev(async id => {
+    const r = RP.Rooms.all[id], p = RP.G.player, I = RP.R.renderer.info; await RP.Game.go({ x: r.x - r.s * 3, y: 0.15, z: r.z - r.c * 3, yaw: r.yaw }); for (let i = 0; i < 900 && (r.st !== 'in' || i < 30); i++) { __RP__.step(i % 8 ? 0.03 : 1); await new Promise(f => setTimeout(f, 15)); } if (r.st !== 'in') return { st: r.st, why: r.why };
+    let W = { calls: 0, tris: 0 }; const ns = Object.keys(r.points).filter(n => r.points[n].kind === 'stand'), pick = ns.filter((n, i) => i % Math.ceil(ns.length / 6) === 0), P = RP.R.camera.projectionMatrix;
+    for (const n of pick) for (let q = 0; q < 4; q++) { const o = r.points[n]; p.pos.set(o.x, o.y, o.z); p.yaw = RP.Cam.yaw = r.yaw + q * Math.PI / 2; if (RP.Cam.reset) RP.Cam.reset(p); __RP__.sim(2); __RP__.step(0.03); __RP__.step(0.03);
+      const M = r.meshes, F = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(P, RP.R.camera.matrixWorldInverse)), S = new THREE.Sphere(); let c = 0, t = 0;
+      if (r.root.visible) M.forEach(m => { let v = m.visible, g = m; while ((g = g.parent) && g !== RP.R.scene) v = v && g.visible; if (!v || !m.material.colorWrite) return; if (m.frustumCulled && !F.intersectsSphere(S.copy(m.geometry.boundingSphere || (m.geometry.computeBoundingSphere(), m.geometry.boundingSphere)).applyMatrix4(m.matrixWorld))) return; const k = m.geometry.drawRange.count, n = Math.min(m.geometry.index.count, k); if (!n) return; c++; t += n / 3; });
+      if (c > W.calls) { W.calls = c; W.at = n + q; } W.tris = Math.max(W.tris, Math.round(t)); W.all = Math.max(W.all || 0, I.render.calls); }
+    const o = r.points[pick[0]]; p.pos.set(o.x, o.y, o.z); p.yaw = RP.Cam.yaw = o.yaw; if (RP.Cam.reset) RP.Cam.reset(p); __RP__.sim(8); __RP__.step(1); return W; }, id);
+  log(id + ' ' + JSON.stringify(a)); await shot('cost_' + (LOW ? 'low_' : '') + id); ok(id + ' within budget', a.calls <= 40 && a.tris <= (LOW ? 64000 : 151000));
+}

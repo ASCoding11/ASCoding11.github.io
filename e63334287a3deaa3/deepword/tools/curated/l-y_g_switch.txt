@@ -1,0 +1,45 @@
+list: y_g_switch
+# Name a game you can play on a Nintendo Switch
+
+[said]
+Mario Kart 8 Deluxe
+Super Smash Bros. Ultimate
+Animal Crossing: New Horizons
+--- 3
+The Legend of Zelda: Breath of the Wild
+Super Mario Odyssey
+The Legend of Zelda: Tears of the Kingdom
+Minecraft
+Fortnite
+Splatoon 3
+Super Mario Party
+--- 10
+Pokémon Scarlet
+Nintendo Switch Sports
+Luigi's Mansion 3
+Mario Kart World
+Just Dance
+Kirby and the Forgotten Land
+Pokémon Sword
+Rocket League
+Super Mario Bros. Wonder
+Among Us
+Stardew Valley
+Overcooked
+Hollow Knight
+Pokémon Violet
+Donkey Kong Bananza
+Mario Party Superstars
+Cuphead
+Undertale
+Pokémon Legends: Arceus
+New Super Mario Bros. U Deluxe
+--- 30
+
+[gem]
+Ring Fit Adventure
+Untitled Goose Game
+Nintendo Labo
+Snipperclips
+Clubhouse Games: 51 Worldwide Classics
+Metroid Dread

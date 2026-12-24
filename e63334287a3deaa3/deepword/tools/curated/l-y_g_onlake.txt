@@ -1,0 +1,47 @@
+list: y_g_onlake
+# Name a city on a lake
+
+[said]
+Chicago
+Milwaukee
+Cleveland
+--- 3
+Buffalo
+Toronto
+Geneva
+Salt Lake City
+Orlando
+Zurich
+Madison
+--- 10
+Erie
+Detroit
+Toledo
+Rochester
+Duluth
+Green Bay
+Seattle
+Burlington
+Lake Tahoe
+Como
+New Orleans
+Lucerne
+Minneapolis
+Lake Placid
+Austin
+Mexico City
+Gary
+Lausanne
+Sandusky
+Traverse City
+--- 30
+
+[gem]
+Bujumbura
+Ohrid
+Bregenz
+Kampala
+Coeur d'Alene
+Managua
+Marquette
+Puno

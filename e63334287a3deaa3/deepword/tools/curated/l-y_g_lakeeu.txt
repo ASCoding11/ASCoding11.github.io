@@ -1,0 +1,37 @@
+list: y_g_lakeeu
+# Name a lake in Europe
+
+[said]
+Loch Ness
+Lake Como
+Lake Geneva
+--- 3
+Lake Garda
+Lake Windermere
+Loch Lomond
+Lake Lucerne
+Lake Constance
+Lake Bled
+Lake Zurich
+--- 10
+Caspian Sea
+Lake Ladoga
+Lake Balaton
+Lake Maggiore
+Lake Onega
+Lake Ohrid
+Lake Lugano
+Lake Neusiedl
+Lake Trasimeno
+Lake Vanern
+Lough Neagh
+Ullswater
+Coniston Water
+
+[gem]
+Lake Inari
+Lake Saimaa
+Konigssee
+Lake Annecy
+Lake Skadar
+Loch Awe

@@ -1,0 +1,43 @@
+list: y_g_puzzle
+# Name a puzzle or brain video game or app
+
+[said]
+Tetris
+Candy Crush Saga
+Wordle
+--- 3
+Block Blast
+Portal
+2048
+Sudoku
+Minesweeper
+Connections
+Bejeweled
+--- 10
+Cut the Rope
+Angry Birds
+Portal 2
+Royal Match
+Homescapes
+Words With Friends
+Wordscapes
+Unblock Me
+Flow Free
+The Room
+Monument Valley
+Baba Is You
+Professor Layton
+Color Sort
+Two Dots
+Brain Test
+Where's My Water?
+Gardenscapes
+Puzzle Bobble
+
+[gem]
+Lemmings
+Dr. Mario
+Peggle
+Myst
+Puyo Puyo
+World of Goo

@@ -130,11 +130,61 @@
   // ------------------------------------------------------------------ the bridge's approach at 59th Street (1909): bridges.js has the roadway; this is the granite round it. off and s as in bridges.js
   S('qmStone', { kind: 0, tex: 'stone', wall: '#8f8d86', bay: 3, fh: 1, jw: 1.5, jh: 0.55, rough: 0.92, grit: 0.9 }); S('qmCut', { kind: 0, tex: 'stone', wall: '#9c9a92', rough: 0.85 }); S('qmRing', { kind: 0, tex: 'stone', wall: '#82807a', rough: 0.95, grit: 0.9 }); S('qmTile', { kind: 2, bay: 0.42, fh: 0.42, w: 0.24, h: 0.24, tex: 'stucco', wall: '#a9b4ba', sp: '#3a4348', rough: 0.5 });
   S('qmPost', { kind: 0, tex: 'stucco', wall: '#aca28c', rough: 0.6, grit: 0.4 }); S('qmBeam', { kind: 0, tex: 'stucco', wall: '#45423d', rough: 0.7, grit: 0.4 }); S('qmSash', { kind: 0, tex: 'stucco', wall: '#24342e', rough: 0.55 }); S('qmMaroon', { kind: 0, tex: 'stucco', wall: '#5d2026', rough: 0.45, grit: 0.2 }); S('qmGlobe', { kind: 4, tex: 'stucco', wall: '#fff0cf', sp: '#d9d6ca', glow: 2.2, grit: 0 });
-  S('qmPale', { kind: 0, tex: 'concrete', wall: '#9d9a92', rough: 0.9 }); S('qmDark', { kind: 0, tex: 'concrete', wall: '#5b5e61', rough: 0.85 });
-  var OFF = 15.2, FROM = 100, TO = 262, AV = [125.5, 159.3], H0 = 172, BAY = 8.2, NB = 10, UP0 = 112, UP1 = 289, TOPH = 1.35, SPR = 2.3, RISE = 2.65, AW = 6.2;
-  function up(s) { return 6 + Math.max(0, Math.min(1, (s - 134) / 153)) * 3.7; }
+  S('qmFence', { kind: 0, tex: 'stucco', wall: '#2c5a41', rough: 0.8, grit: 0.5 }); S('qmPale', { kind: 0, tex: 'concrete', wall: '#9d9a92', rough: 0.9 }); S('qmDark', { kind: 0, tex: 'concrete', wall: '#5b5e61', rough: 0.85 });
+  var OFF = 15.2, FROM = 100, TO = 262, AV = [125.5, 159.3], H0 = 172, BAY = 8.2, NB = 10, UP1 = 289, TOPH = 1.35, SPR = 2.3, RISE = 2.65, AW = 6.2;
+  // The upper level, as the laser scan of 2017 has it: from Second Avenue's side two roads of their own with open steel between them, the south one down to
+  // East 58th Street, the north one over East 61st and down before 62nd; from JOIN on they are one deck. [x, z, height over the street] of each one's middle
+  var JOIN = 205, UW = 4.3, UPPER = {
+    south: [[1705, -1169.6, 21.5], [1675, -1168.6, 19.3], [1650, -1168, 17.4], [1635, -1167.7, 16.2], [1620, -1167.4, 15], [1600, -1167, 13.3], [1580, -1167, 11.7], [1560, -1167, 10.2], [1545, -1167, 9], [1533, -1166.3, 7.9], [1521, -1163.6, 7.1], [1511, -1158.6, 6.6], [1503.6, -1150.6, 6.3], [1499, -1140.5, 6.05], [1497.2, -1130, 5.6], [1496.7, -1118, 4.6], [1496.6, -1104, 3.4], [1496.6, -1088, 2.2], [1496.6, -1072, 1.05], [1496.6, -1060, 0.17], [1496.6, -1055.4, 0.17]],
+    north: [[1705, -1188.6, 21.5], [1675, -1191.6, 19.3], [1650, -1193.6, 17.4], [1635, -1194.6, 16.2], [1620, -1195.5, 15], [1600, -1196.3, 13.3], [1580, -1197.2, 11.7], [1566, -1199.3, 10.7], [1553, -1203.2, 9.9], [1541.5, -1208.8, 9], [1531.5, -1216.2, 8.1], [1523.6, -1226, 7.3], [1518.4, -1237.5, 6.8], [1516, -1250, 6.6], [1515.5, -1264, 6.4], [1515.5, -1279, 5.9], [1515.6, -1293, 5.3], [1515.7, -1308, 4.1], [1515.7, -1324, 2.75], [1515.7, -1340, 1.4], [1515.7, -1358, 0.17], [1515.7, -1365.6, 0.17]] };
+  function upper(W) {
+    // a path with the same questions as a bridge's (Way in bridges.js): at(s), p(q, off, h), run(s0, s1, step)
+    function path(P) {
+      var A = [], i, j, s = 0; function cr(a, b, c, d, t) { return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t); }
+      for (i = 0; i + 1 < P.length; i++) { var a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)]; for (j = 0; j < 8; j++) A.push([0, 1, 2].map(function (k) { return cr(a[k], b[k], c[k], d[k], j / 8); })); } A.push(P[P.length - 1].slice());
+      A.forEach(function (q, i) { if (i) s += Math.hypot(q[0] - A[i - 1][0], q[1] - A[i - 1][1]); q.s = s; });
+      var U = { len: s, at: function (s) { s = Math.max(0, Math.min(U.len, s)); for (var i = 1; i < A.length - 1 && A[i].s < s; i++); var a = A[i - 1], b = A[i], t = (s - a.s) / (b.s - a.s), l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (b[0] - a[0]) / l, z = (b[1] - a[1]) / l; return { s: s, x: a[0] + (b[0] - a[0]) * t, z: a[1] + (b[1] - a[1]) * t, y: a[2] + (b[2] - a[2]) * t, tx: x, tz: z, yaw: Math.atan2(x, z) }; },
+        p: function (q, o, h) { return [q.x - q.tz * o, q.y + (h || 0), q.z + q.tx * o]; },
+        run: function (s0, s1, step) { var n = Math.max(1, Math.ceil((s1 - s0) / step)), R = [], i; for (i = 0; i <= n; i++) { var q = U.at(s0 + (s1 - s0) * i / n), a = U.at(q.s - 2), b = U.at(q.s + 2), l = Math.hypot(b.x - a.x, b.z - a.z); q.tx = (b.x - a.x) / l; q.tz = (b.z - a.z) / l; q.yaw = Math.atan2(q.tx, q.tz); R.push(q); } return R; } }; return U;
+    }
+    var wide = [path(UPPER.south), path(UPPER.north)];
+    // no tree of the City's grows through them
+    if (RP.Flora && RP.Flora.NOT) wide.forEach(function (U) { U.run(0, U.len, 1).forEach(function (q) { if (q.y < 12) for (var o = -6; o <= 6; o++) { var t = U.p(q, o); RP.Flora.NOT[Math.round(t[0]) + ',' + Math.round(t[2])] = 1; } }); });
+    // nor does anything stand where they come down: no street things, no fences or sheds of the yards
+    var low = []; wide.forEach(function (U) { U.run(0, U.len, 2).forEach(function (q) { if (q.y < 3.6) low.push([q.x, q.z]); }); }); low.forEach(function (c) { if (RP.Props) RP.Props.clear.push([c[0], c[1], UW + 0.5]); });
+    var told = false; RP.City.on('tile', function () { if (told || !RP.Yards || !RP.Yards.keep) return; told = true; low.forEach(function (c) { RP.Yards.keep.push(c[0], c[1]); }); });
+    function box(k, a, b, o, w, y0, h, x) { var c = Math.atan2(b[0] - a[0], b[2] - a[2]), l = Math.hypot(b[0] - a[0], b[2] - a[2]) / 2 + 0.12; k.solids.push(Object.assign({ x: (a[0] + b[0]) / 2, z: (a[2] + b[2]) / 2, hx: w, hz: l, y0: y0, y1: Math.max(a[1], b[1]) + h, ramp: [a[1] + h, b[1] + h], yaw: c, mat: 'stone' }, x)); }
+    L.add('bridgeRamps', { x: 1560, z: -1190, near: 0, high: 40, group: 'qb', shell: function (k) {
+      wide.forEach(function (U, south) { south = !south;   // (cars go up the south one and come down the north one: the yellow line is on their left)
+        var A = U.run(0, U.len, 5), B = A.filter(function (q) { return q.s < U.len - 7; }), foot = 0, i, m, s; for (i = 0; i < A.length; i++) if (A[i].y > 2.6) foot = i; var H = A.slice(0, foot + 1), F = A.slice(foot);
+        k.sweep(A, [[-UW, 0], [UW, 0]], 'road'); k.sweep(H, [[UW, 0], [UW, -0.35], [UW - 0.5, -0.45], [UW - 0.5, -0.95], [0.5 - UW, -0.95], [0.5 - UW, -0.45], [-UW, -0.35], [-UW, 0]], 'qmBeam');
+        [1, -1].forEach(function (m) { var P = [[m * UW, -0.35], [m * UW, 0.86], [m * (UW - 0.28), 0.86], [m * (UW - 0.36), 0]]; k.sweep(B, m > 0 ? P.reverse() : P, 'qmPale'); for (i = 0; i + 1 < F.length; i++) { var a = U.p(F[i], m * UW, -0.3), b = U.p(F[i + 1], m * UW, -0.3), l = [a[0], -0.1, a[2]], r = [b[0], -0.1, b[2]]; if (m > 0) k.quad(r, l, a, b, 'qmPale'); else k.quad(l, r, b, a, 'qmPale'); }
+          k.sweep(A, [[m * 3.72 - 0.06, 0.035], [m * 3.72 + 0.06, 0.035]], m > 0 === south ? 'paintY' : 'paint'); });
+        for (s = 4; s < U.len - 4; s += 12) k.sweep(U.run(s, s + 3.2, 3.2), [[-0.06, 0.035], [0.06, 0.035]], 'paint');
+        // the end of the stone, where it gets high enough to go under
+        i = A[foot]; var e0 = U.p(i, UW, -0.3), e1 = U.p(i, -UW, -0.3); k.quad([e1[0], -0.1, e1[2]], [e0[0], -0.1, e0[2]], e0, e1, 'qmPale'); k.quad([e0[0], -0.1, e0[2]], [e1[0], -0.1, e1[2]], e1, e0, 'qmPale');
+        for (i = 0; i + 1 < A.length; i++) { box(k, U.p(A[i], 0), U.p(A[i + 1], 0), 0, UW, i < foot ? Math.min(A[i].y, A[i + 1].y) - 0.95 : -0.2, 0, { deck: true, kind: 'deck' }); if (i + 1 < B.length) [-1, 1].forEach(function (m) { box(k, U.p(A[i], m * (UW - 0.15)), U.p(A[i + 1], m * (UW - 0.15)), 0, 0.15, Math.min(A[i].y, A[i + 1].y) - 0.4, 0.86, { kind: 'rail' }); }); }
+        // legs under the part that has left the bridge, none in a street
+        var last = -99; for (s = 168; s < A[foot].s - 4; s += 1.5) { if (s - last < 13) continue; var q = U.at(s), L2 = [-1, 1].map(function (m) { return U.p(q, m * 2.9); }); if (L2.some(function (c) { return RP.Roads.near(c[0], c[2], 20).some(function (n) { return n.e.ok && !n.e.deck && n.d < n.e.w / 2 + 2; }); })) continue; last = s;
+          k.at(q.x, q.z, q.yaw); k.box(0, 0, 7.6, 0.8, q.y - 1.75, q.y - 0.9, 'qmPost', { plain: true, under: true, top: null }); [-2.9, 2.9].forEach(function (x) { k.box(x, 0, 0.62, 0.62, 0, q.y - 1.7, 'qmPost', { plain: true, top: null }); k.box(x, 0, 1.1, 1.1, 0, 0.5, 'qmPale', { plain: true }); }); k.at(); L2.forEach(function (c) { k.solids.push({ x: c[0], z: c[2], hx: 0.36, hz: 0.36, y0: 0, y1: q.y - 1.7, yaw: q.yaw, mat: 'metal' }); }); }
+      });
+      // the open steel between the two: long beams, and crossed ones from bay to bay
+      function Q(s) { var q = W.at(s); q.y += up(W, s); return q; } var s, T = []; for (s = 42; s < JOIN; s += BAY) T.push(s); T.push(JOIN);
+      var Z = T.map(function (s) { var q = Q(s), a = W.at(s - 3), b = W.at(s + 3), l = Math.hypot(b.x - a.x, b.z - a.z); q.tx = (b.x - a.x) / l; q.tz = (b.z - a.z) / l; return q; }); [-6.4, -2.1, 2.1, 6.4].forEach(function (o) { k.sweep(Z, [[o - 0.16, -1.05], [o - 0.16, -0.5], [o + 0.16, -0.5], [o + 0.16, -1.05], [o - 0.16, -1.05]].map(function (v) { return [o + (v[0] - o) * 1.5, v[1]]; }), 'qmPost'); });
+      for (s = 0; s + 1 < Z.length; s++) [-4.25, 0, 4.25].forEach(function (o) { k.tube([W.p(Z[s], o - 2.1, -0.8), W.p(Z[s + 1], o + 2.1, -0.8)], 0.16, 4, 'qmPost'); k.tube([W.p(Z[s], o + 2.1, -0.8), W.p(Z[s + 1], o - 2.1, -0.8)], 0.16, 4, 'qmPost'); });
+      // the surface of the one deck, and its lines: each road's own two lanes going on, and hatching where the gap between them was
+      for (T = [], s = JOIN; s < UP1; s += 14) T.push(Q(s)); T.push(Q(UP1)); k.sweep(T, [[-14.9, 0.03], [14.9, 0.03]], 'road'); [[-13.1, 'paint'], [13.1, 'paint'], [-5.6, 'paintY'], [5.6, 'paintY']].forEach(function (l) { k.sweep(T, [[l[0] - 0.06, 0.065], [l[0] + 0.06, 0.065]], l[1]); });
+      for (s = JOIN + 4; s < UP1 - 12; s += 12) [-9.4, 9.4].forEach(function (o) { k.sweep([Q(s), Q(s + 3.2)], [[o - 0.06, 0.065], [o + 0.06, 0.065]], 'paint'); });
+      // where the one deck begins, a parapet between the two roads; near the steel bridge a building fence: the road over the river is closed
+      var e = Q(JOIN), c = W.p(e, 0); k.at(e.x, e.z, e.yaw); k.box(0, 0.15, 10.6, 0.3, e.y - 1.2, e.y + 0.95, 'qmPale', { plain: true }); k.at(); k.solids.push({ x: c[0], z: c[2], hx: 5.3, hz: 0.2, y0: e.y - 1.2, y1: e.y + 0.95, yaw: e.yaw, mat: 'stone' });
+      for (s = JOIN; s < UP1; s += 14) { var a = Q(s), b = Q(Math.min(UP1, s + 14)); box(k, W.p(a, 0), W.p(b, 0), 0, 15.1, Math.min(a.y, b.y) - 1.2, 0, { deck: true, kind: 'deck' }); [-1, 1].forEach(function (m) { box(k, W.p(a, m * 15.2), W.p(b, m * 15.2), 0, 0.18, Math.min(a.y, b.y) - 1.2, 0.95, { kind: 'rail' }); }); }
+      e = Q(UP1 - 7); k.at(e.x, e.z, e.yaw); k.box(0, 0, 30.2, 0.12, e.y - 0.1, e.y + 2.6, 'qmFence', { plain: true }); for (s = -14; s <= 14; s += 4) k.box(s, -0.9, 3.7, 0.55, e.y - 0.1, e.y + 0.8, 'qmPale', { plain: true }); k.at(); k.solids.push({ x: e.x, z: e.z, hx: 15.2, hz: 0.6, y0: e.y - 0.6, y1: e.y + 5, yaw: e.yaw, mat: 'wood' });
+    } });
+  }
+  // how high the upper level lies over the lower one
+  function up(W, s) { if (s < JOIN + 8) { var P = UPPER.south, x = W.at(s).x, i = 0; while (i < P.length - 2 && P[i + 1][0] > x) i++; var h = P[i][2] + (P[i + 1][2] - P[i][2]) * (P[i][0] - x) / (P[i][0] - P[i + 1][0]); return h - W.at(s).y; } var a = up(W, JOIN); return a + (9.7 - a) * Math.min(1, (s - JOIN) / (UP1 - JOIN)); }
   function hall() {
-    var W = RP.Bridges && RP.Bridges.list.filter(function (w) { return w.d.style === 'queensboro'; })[0]; if (!W) return; W.roof = [UP0, UP1];
+    var W = RP.Bridges && RP.Bridges.list.filter(function (w) { return w.d.style === 'queensboro'; })[0]; if (!W) return; W.roof = [40, UP1]; upper(W);
     // trees of the City's list that would grow up through the roadway or stand in a turret (whole metres, as in notrees.js)
     if (RP.Flora && RP.Flora.NOT) [[1797, -1195], [1789, -1196], [1821, -1185], [1796, -1177], [1801, -1183], [1829, -1181], [1806, -1169], [1815, -1170], [1821, -1170], [1774, -1198], [1778, -1177], [1772, -1169], [1771, -1163], [1782, -1165], [1789, -1165]].forEach(function (t) { for (var i = -1; i < 2; i++) for (var j = -1; j < 2; j++) RP.Flora.NOT[(t[0] + i) + ',' + (t[1] + j)] = 1; });
     var c = W.at(181), Y = function (s) { return W.at(s).y; };
@@ -153,8 +203,8 @@
         // the far end, and the posts and beams that carry the upper roadway
         var e = W.at(TO), a = W.p(e, OFF), b = W.p(e, -OFF); k.wall(b[0], b[2], a[0], a[2], 0, e.y - 0.4, 'qmStone', P0); e = W.at(FROM); a = W.p(e, OFF); b = W.p(e, -OFF); k.wall(a[0], a[2], b[0], b[2], 0, e.y - 1.9, 'qmStone', P0);
         [1, -1].forEach(function (m) { var A = W.run(FROM, TO, 27), P = [[m * (OFF + 0.0), 0.1], [m * (OFF + 0.2), 0.45], [m * (OFF + 0.55), 0.75], [m * (OFF + 0.55), TOPH], [m * 14.6, TOPH], [m * 14.6, 0]]; k.sweep(A, m > 0 ? P.reverse() : P, 'qmCut'); });
-        var R = W.run(UP0, UP1, 12).map(function (q) { q.y += up(q.s); return q; }); k.sweep(R, [[-15.4, 0.9], [-15.4, 0.95], [-15.1, 0.95], [-15.1, 0], [15.1, 0], [15.1, 0.95], [15.4, 0.95], [15.4, -1.3], [14.9, -1.3], [14.9, -0.5], [-14.9, -0.5], [-14.9, -1.3], [-15.4, -1.3], [-15.4, 0.9]], 'qmBeam');
-        for (s = H0 - 5 * BAY - 5; s < UP1 - 4; s += BAY) { var q = W.at(s); k.at(q.x, q.z, q.yaw); [-1, 1].forEach(function (m) { k.box(m * 15, 0, 0.5, 0.62, s < TO ? q.y + TOPH - 0.1 : q.y - 1.5, q.y + up(s) - 1.2, 'qmPost', { plain: true, top: null }); }); k.box(0, 0, 29.6, 0.45, q.y + up(s) - 1.5, q.y + up(s) - 0.45, 'qmBeam', { plain: true, under: true, top: null }); k.at(); }
+        var R = W.run(JOIN, UP1, 12).map(function (q) { q.y += up(W, q.s); return q; }); k.sweep(R, [[-15.4, 0.9], [-15.4, 0.95], [-15.1, 0.95], [-15.1, 0], [15.1, 0], [15.1, 0.95], [15.4, 0.95], [15.4, -1.3], [14.9, -1.3], [14.9, -0.5], [-14.9, -0.5], [-14.9, -1.3], [-15.4, -1.3], [-15.4, 0.9]], 'qmBeam');
+        for (s = H0 - 5 * BAY - 5 - 10 * BAY; s < UP1 - 4; s += BAY) { var q = W.at(s), uy = q.y + up(W, s); k.at(q.x, q.z, q.yaw); [-1, 1].forEach(function (m) { k.box(m * 15, 0, 0.5, 0.62, s < FROM ? 0 : s < TO ? q.y + TOPH - 0.1 : q.y - 1.5, uy - 1.2, 'qmPost', { plain: true, top: null }); }); k.box(0, 0, 29.6, 0.45, uy - 1.5, uy - 0.45 - (s < JOIN ? 0.5 : 0), 'qmBeam', { plain: true, under: true, top: null }); k.at(); }
         // two round stone turrets where the steel begins
         [1, -1].forEach(function (m) { var q = W.at(272), p = W.p(q, m * 18.6), y = q.y; k.lathe(p[0], p[2], [[3.3, 0], [3.3, y + 0.6], [3.9, y + 1.2], [3.9, y + 1.8], [2.7, y + 1.9], [2.7, y + 6.6], [3.4, y + 7.1], [3.4, y + 7.7], [2.8, y + 7.8], [2.6, y + 9], [1.7, y + 10.2], [0.6, y + 10.8], [0.5, y + 11.6], [0, y + 12.2]], 14, 'qmCut'); k.solid(p[0], p[2], 2.8, 2.8, 0, y + 7); });
         // solid: the hall, its ends, the piers of the great arch

@@ -1,0 +1,40 @@
+list: y_g_compass
+# Name a place with North, South, East or West in its name
+
+[said]
+North Carolina
+South Carolina
+North Dakota
+--- 3
+South Dakota
+West Virginia
+North Korea
+South Korea
+South Africa
+South America
+North America
+--- 10
+West Palm Beach
+Northern Ireland
+North Pole
+South Pole
+East Lansing
+South Bend
+Westminster
+Western Australia
+East Rutherford
+South Sudan
+Key West
+East Los Angeles
+West Point
+South Beach
+Western Sahara
+North Macedonia
+Southampton
+
+[gem]
+South Georgia
+North Yorkshire
+East Kilbride
+West Lothian
+South Uist

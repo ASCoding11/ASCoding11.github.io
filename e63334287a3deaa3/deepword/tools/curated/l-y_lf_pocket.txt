@@ -1,0 +1,53 @@
+list: y_lf_pocket
+# Name something you'd keep in your pocket
+
+[said]
+Phone
+Money
+Keys
+--- 3
+Wallet
+Candy
+Gum
+Hand
+Lint
+Change
+Chapstick
+--- 10
+Pencil
+Tissue
+AirPods
+Paper
+Receipt
+Rock
+Dollar
+Toy
+ID
+Credit card
+Hair tie
+Lego
+Pocketknife
+Ticket
+Mints
+Snack
+Glasses
+Watch
+Kleenex
+Bandana
+--- 30
+
+[lure]
+Marbles
+Dice
+Yo-yo
+Tamagotchi
+Ring
+Nothing
+
+[gem]
+Acorn
+Handkerchief
+Compass
+Harmonica
+Golf tee
+Four-leaf clover

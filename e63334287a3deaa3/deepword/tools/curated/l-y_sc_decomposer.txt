@@ -1,0 +1,45 @@
+list: y_sc_decomposer
+# Name something that helps dead things rot, or any kind of mushroom or fungus
+
+[said]
+worms
+bacteria
+mushroom
+--- 3
+mold
+fungus
+maggots
+flies
+beetles
+vultures
+ants
+--- 10
+water
+sun
+termites
+dirt
+toadstool
+snails
+bugs
+portobello
+slugs
+yeast
+millipede
+crab
+air
+shiitake
+time
+cockroach
+button mushroom
+truffle
+pill bug
+
+[gem]
+dung beetle
+slime mold
+oyster mushroom
+puffball
+hagfish
+penicillium
+morel
+carrion beetle

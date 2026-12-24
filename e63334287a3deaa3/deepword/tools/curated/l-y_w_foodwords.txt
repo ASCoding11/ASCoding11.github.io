@@ -1,0 +1,47 @@
+list: y_w_foodwords
+# Name a word that describes how food tastes or feels in your mouth
+
+[said]
+Sweet
+Sour
+Salty
+--- 3
+Spicy
+Bitter
+Crunchy
+Delicious
+Juicy
+Tasty
+Yummy
+--- 10
+Savory
+Creamy
+Crispy
+Hot
+Chewy
+Good
+Bland
+Tangy
+Cheesy
+Soft
+Gross
+Buttery
+Smooth
+Greasy
+Fresh
+Moist
+Hard
+Umami
+Flavorful
+Sticky
+--- 30
+
+[gem]
+Scrumptious
+Zesty
+Piquant
+Al dente
+Velvety
+Smoky
+Succulent
+Peppery

@@ -1,0 +1,34 @@
+list: y_g_colombia
+# Name a city or town in Colombia
+
+[said]
+Bogota
+Medellin
+Cartagena
+--- 3
+Cali
+Barranquilla
+Santa Marta
+Bucaramanga
+Pereira
+Cucuta
+Manizales
+--- 10
+Armenia
+Popayan
+Villavicencio
+Ibague
+Leticia
+Pasto
+Neiva
+Monteria
+Buenaventura
+Salento
+Guatape
+
+[gem]
+Aracataca
+Barichara
+Villa de Leyva
+Zipaquira
+Mompox

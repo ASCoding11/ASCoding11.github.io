@@ -1,0 +1,46 @@
+list: y_g_india_s
+# Name a famous sight or place to visit in India
+
+[said]
+Taj Mahal
+Ganges River
+Himalayas
+--- 3
+New Delhi
+Mumbai
+Red Fort
+Gateway of India
+Golden Temple
+Lotus Temple
+Jaipur
+--- 10
+India Gate
+Goa
+Agra Fort
+Hawa Mahal
+Varanasi
+Kerala
+Qutub Minar
+Kolkata
+Bangalore
+Agra
+Ajanta Caves
+Ellora Caves
+Mysore Palace
+Statue of Unity
+Humayun's Tomb
+Khajuraho
+Amber Fort
+Jama Masjid
+Thar Desert
+Kashmir
+--- 30
+
+[gem]
+Hampi
+Chand Baori
+Living Root Bridges
+Rann of Kutch
+Valley of Flowers
+Konark Sun Temple
+Ladakh

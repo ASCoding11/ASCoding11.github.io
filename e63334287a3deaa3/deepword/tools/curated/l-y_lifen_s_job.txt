@@ -1,0 +1,54 @@
+list: y_lifen_s_job
+# Name a last name that is also a job (like Baker)
+
+[said]
+Baker
+Smith
+Cook
+--- 3
+Miller
+Carpenter
+Taylor
+Farmer
+Mason
+Butcher
+Hunter
+--- 10
+Fisher
+Potter
+Gardner
+Cooper
+Carter
+Judge
+Archer
+Butler
+Turner
+Parker
+Bishop
+Shepherd
+Weaver
+Clark
+Knight
+Barber
+Painter
+Porter
+Marshall
+King
+--- 30
+
+[lure]
+Page
+Plummer
+Cartwright
+Doctor
+Banks
+
+[gem]
+Fletcher
+Chandler
+Wainwright
+Thatcher
+Sawyer
+Tanner
+Webster
+Bowman

@@ -1,0 +1,56 @@
+list: y_lf_black
+# Name something that is usually black
+
+[said]
+Tire
+Crow
+Night
+--- 3
+Hair
+Pen
+Cat
+Bat
+TV
+Phone
+Coal
+--- 10
+Shoes
+Computer
+Vinyl record
+Suit
+Sunglasses
+Bear
+Chalkboard
+Coffee
+Spider
+Leather jacket
+Shirt
+Keyboard
+Remote
+Car
+Piano
+Road
+Olives
+Shadow
+Pepper
+Marker
+--- 30
+
+[lure]
+Penguin
+Boots
+Belt
+Ant
+Witch's hat
+Cauldron
+Burnt toast
+
+[gem]
+Black hole
+Licorice
+Bowling ball
+Eight ball
+Batman
+Hockey puck
+Blackout
+Panther

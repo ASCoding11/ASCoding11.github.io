@@ -1,0 +1,40 @@
+list: y_asiandogs
+# Name a dog breed from Asia
+
+[said]
+Shiba Inu
+Pug
+Shih Tzu
+--- 3
+Chow Chow
+Akita
+Pekingese
+Husky
+Shar Pei
+Chinese crested
+Tibetan mastiff
+--- 10
+Japanese Chin
+Lhasa Apso
+Japanese spitz
+Afghan hound
+Jindo
+Tibetan terrier
+Tibetan spaniel
+Saluki
+Samoyed
+Anatolian shepherd
+Hokkaido
+Kangal
+Thai ridgeback
+Indian pariah dog
+
+[gem]
+Kai Ken
+Shikoku
+Kishu Ken
+Phu Quoc ridgeback
+Canaan dog
+Mudhol hound
+Rajapalayam
+Taiwan dog
