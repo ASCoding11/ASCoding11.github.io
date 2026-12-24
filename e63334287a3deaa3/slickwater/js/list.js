@@ -128,6 +128,7 @@
       city/landmarks/villageplain
       city/landmarks/villageplainwest
       city/landmarks/eastsiderows
+      city/landmarks/chelseaplain
       city/landmarks/mideast-rows
       city/landmarks/midwest-rows
       city/landmarks/villages
@@ -213,6 +214,8 @@
       city/landmarks/eastside
       city/landmarks/eastsidetowers
       city/landmarks/eastsidelofts
+      city/landmarks/chelseatalldata
+      city/landmarks/chelseatall
       city/landmarks/eastside-own
       city/landmarks/mideast-corners
       city/landmarks/walls`,
