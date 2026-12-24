@@ -311,6 +311,7 @@
     'The Blue Door': 'La puerta azul',
     'Amalfi · that evening': 'Amalfi · esa misma noche',
     'Halcyon has found out the Bureau\'s accountant. Knock at the blue door tonight and bring her out. They are looking for her, not for you.': 'Halcyon ha descubierto a la contadora del Bureau. Toca esta noche a la puerta azul y sácala de ahí. La buscan a ella, no a ti.',
+    'Tip: stop the man with the lamp before he is done. Every signal brings more of them.': 'Consejo: detén al hombre del farol antes de que termine. Cada señal trae a más de ellos.',
     'Tip: tell Nora to wait round a corner, deal with the man ahead, then call her.': 'Consejo: dile a Nora que espere a la vuelta de una esquina, ocúpate del hombre que hay delante y luego llámala.',
     'Tip: if a man runs at Nora, any blow will stop him. If he has hold of her, it frees her.': 'Consejo: si un hombre corre hacia Nora, cualquier golpe lo detiene. Si ya la tiene, la libera.',
     'Knock at the blue door': 'Toca a la puerta azul',
