@@ -788,5 +788,6 @@
 {"area": "lowereast", "name": "East Broadway from the Manhattan Bridge", "at": [1705, 2.5, 4662, 200, 16]},
 {"end": "add your views above this line, one a line, each with a comma"},
 {"area": "midtown west", "name": "The music hall's corner", "at": [272, 2, -388, 28, 20]},
-{"area": "midtown east", "name": "Rockefeller Center from Fifth", "at": [578, 2, -364, 270, 16]}
+{"area": "midtown east", "name": "Rockefeller Center from Fifth", "at": [578, 2, -364, 270, 16]},
+{"area": "downtown", "name": "The merry-go-round on Brooklyn's shore", "at": [2330, 4, 5420, 125, 3]}
 ]
