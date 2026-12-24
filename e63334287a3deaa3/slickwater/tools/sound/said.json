@@ -189,7 +189,7 @@
   ],
   "hurt": [
    "I'm hit!",
-   "Ow! Ow!"
+   "That hurt!"
   ]
  },
  "crowd": {
@@ -207,7 +207,7 @@
    "Take it easy, take it easy!",
    "Please! I don’t want any trouble!",
    "Okay! Okay! I’m not moving!",
-   "Whoa, whoa, whoa!"
+   "Let’s not do anything crazy!"
   ],
   "hurt": [
    "Somebody help me!",

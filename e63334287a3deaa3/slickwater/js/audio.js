@@ -243,6 +243,7 @@
   }
   // (three echoes are kept: here and the last two)
   function tail(k) { var K = Object.keys(spaces); if (K.length < 4 || ctx.startRendering) return; K.sort(function (a, b) { return spaces[a].t - spaces[b].t; }); for (var i = 0; i < K.length - 3; i++) { var q = spaces[K[i]]; if (K[i] === k || ctx.currentTime - q.t < 4) continue; q.inp.disconnect(); q.cv.disconnect(); q.out.disconnect(); delete spaces[K[i]]; } }
+  A.echo = function () { return space && space.inp; };      // (for what is made elsewhere and wants the echo of the place)
   A.roomIs = function (k) { roomKind = k || null; }; A.SPACE = SPACE;
   // streets that go through under a building [x from, x to, z from, z to, how high]: West 41st under the bus terminal
   var UNDER = [[-397, -293, 314, 332, 6.6]]; A.under = function (x, y, z) { for (var i = 0; i < UNDER.length; i++) { var u = UNDER[i]; if (x > u[0] && x < u[1] && z > u[2] && z < u[3] && y < u[4] && y > -3) return u; } return null; };
