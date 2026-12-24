@@ -64,3 +64,5 @@ in the crowd a dome with rows going down from it (`shell` in `js/crowd.js`). `te
 
 `coat.py` finds the colour of the jacket or shirt (build.py calls it; after changing it alone: `python3 -I coat.py <out>/ny*`, then pack.mjs again). `dye` in `js/chars.js` gives that garment another colour, and
 `hairOf` other hair to go with it. The fourth number of `coat` is the height where the dye stops, 0 for nowhere; `HEM`, `WIDE` and nyf15 in `coat.py` are set by eye. See them all: `tests/people.html?who=nym05,nym05,…&twins=1`.
+
+The finest body casts no shadow of its own: `C.show` in `js/chars.js` keeps `LOD1` there as well, on layer 2, which only the sun's shadow camera sees. `RP.Chars.LEAN = false` turns that off, to compare.

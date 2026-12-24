@@ -182,6 +182,13 @@
   }
   C.loadLate = function () { return C.load().then(function () { return C._late; }); };
 
+  // which meshes of a body are drawn. The finest one casts no shadow itself: the next one (LOD1, a fifth of the triangles) is there
+  // as well, on layer 2, which only the sun's shadow camera sees (render.js)
+  C.LEAN = true;
+  C.show = function (meshes, lvl) {
+    for (var i = 0; i < meshes.length; i++) { var m = meshes[i], L = m.userData.lods, sh = C.LEAN && !lvl && m.name === 'LOD1' && m.castShadow && RP.R.q && RP.R.q.shadow > 0; m.visible = !!L[lvl] || sh; if (m.name === 'LOD1') m.layers.set(sh ? 2 : 0); }
+  };
+
   // the library was baked on a skeleton whose hips stand 0.896 m up; every body scales its hip motion by its own
   var REF_PELVIS = 0.8961;
   function template(name, g) {
@@ -191,7 +198,7 @@
       if (o.isBone && o.name === 'pelvis') u.sc = o.position.z / REF_PELVIS;
       if (!o.isMesh) return;
       var hair = /^Hair/.test(o.name), L = /^LOD(\d)/.exec(o.name);
-      o.castShadow = !hair; o.receiveShadow = true;
+      o.castShadow = !hair && !(C.LEAN && /^(Body|Face)/.test(o.name)); o.receiveShadow = true;
       o.userData.lods = /^HairT?1$/.test(o.name) ? [0, 1, 1] : hair ? (BODIES[name].own ? [1, 0, 0] : [1, 1, 0]) : L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0];
       // three.js culls a skinned mesh by a sphere of its own, measured once from the first pose it is drawn in: a roll
       // then showed a bald head. One sphere that holds any pose does for every mesh.
@@ -636,8 +643,8 @@
       if (!o.isMesh) return;
       if (tint && tint !== 'none' && !/^Hair|^Face/.test(o.name)) o.material = tinted(name, o.material, tint);
       else if (tint && def.ny && /^Hair/.test(o.name)) { var hx = C.hairOf(name, tint); if (hx) o.material = strandsOf(hx, /^HairT/.test(o.name) ? null : rootHair(tpl, 'fur')); }
-      meshes.push(o); o.visible = !!o.userData.lods[0];
-    });
+      meshes.push(o);
+    }); C.show(meshes, 0);
     this.lodLevel = 0;
     this.height = tpl.userData.h; this.hs = this.height / 1.8;
     this.sc = tpl.userData.sc || 1;
@@ -661,7 +668,7 @@
   Actor.prototype.dress = function (name) {
     if (!TEMPLATES[name] || name === this.body) return; if (this.model.parent) this.root.remove(this.model); this.phone = null; this._face = null;
     var rq = this.root.rotation.clone(), rp = this.root.position.clone(), lod = this.lodLevel; this.root.position.set(0, 0, 0); this.root.quaternion.identity(); this._body(name); this._faceway(); this.root.position.copy(rp); this.root.rotation.copy(rq);     // (the angles, not the quaternion: from that, anybody turned by more than 90 degrees came back with x and z at 180, and faced the other way once `rotation.y` was set)
-    this.lodLevel = lod; this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lod]; }); this._seatH = 0.63 * this.hs * 1.04 / this.sc; this._lk = null; this._fp = null; this._fd = null; this._fresh = 3; this.update(0);
+    this.lodLevel = lod; C.show(this.meshes, lod); this._seatH = 0.63 * this.hs * 1.04 / this.sc; this._lk = null; this._fp = null; this._fd = null; this._fresh = 3; this.update(0);
   };
   var AP = Actor.prototype;
   AP.bone = function (n) { return this.bones[n]; };
@@ -923,7 +930,7 @@
       if (!lvl && this.def.civ && !this.isPlayer && d > 1.8 && !fineOne(this)) lvl = 1;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
-        this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lvl]; });
+        C.show(this.meshes, lvl);
         if (this.held && this.held.userData.far) RP.GunModels.setFar(this.held, lvl);
         if (this._back && this._back.userData.far) RP.GunModels.setFar(this._back, lvl);
       }

@@ -64,6 +64,8 @@ takes pictures. Not good yet:
 - Two people with the same body (3.5% of the pairs within 15 m in a full Times Square) differ in the main garment and the hair, not in face, build or trousers; nyf15's suit can't be dyed (its cloth counts as skin).
 - `tests/people-check.js`, "no pose jumps", failed once in some fourteen runs (December 24) and never in 677 rounds of the same moves alone. Cause unknown; the check now says which move and joint.
 
+- Once (December 24) a test picture on W 11th St came out blank behind the HUD, right after switching the shadow bodies on. The same steps repeated, and 24 more pictures elsewhere, were fine. Cause unknown.
+
 ## Speed
 
 - `tests/crowd-check.js`, everybody and their dogs. Times Square in the rush: 30k triangles for about 68 people on Low, 228k to 246k
