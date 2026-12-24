@@ -293,6 +293,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **The stick comes along with the thumb** (`LEASH`, `RUN`, `WALK` in input.js). It runs, or flies, from 66 pixels out, and only stops below 42: before, both were at 72 from where the thumb came
   down, and a thumb that slid back by a hair dropped the hero out of a flight. The flier's buttons for all the time (Blast, Up, Down, Punch) lie where the thumb is, and those that have to charge
   first (Light, Catch) farther out. Every one of the flier's buttons also turns the view while it is held, or going up would mean flying blind.
+* **With a thumb or a pad the view helps too** (`help` in cam.js), as long as "Aim help" is on. It turns at .58 of its speed while somebody is near its middle, unless it is a quick swipe, and while they are shot
+  at it goes along with .6 of the way they move across it. Never with a mouse, never in full flight or a dive (there the view steers), nor while the sprats are being painted. A made-up thumb, a fifth of a
+  second late, lands 65 bolts in a hundred on the men in the square of chapter 4 with it, and 50 without.
 * **Speed shows in the air on Low** (the streaks in bird.js): there is no blur there, so there are two and a half times as many, wider, brighter and nearer.
 * **Above a hundred knots the suit goes straight through a storm lantern** (`through` in bird.js, a hit of kind `ram`, which also sends out `ram`): one pass, one lantern, next to no speed lost and a
   little charge gained. Chapter 5 says so once the first two are down.

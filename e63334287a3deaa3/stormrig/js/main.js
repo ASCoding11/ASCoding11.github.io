@@ -35,7 +35,7 @@
     var L = G.level, In = SR.In; if (In.take('pause')) SR.emit('pauseKey'); if (SR.Menu && SR.Menu.frame) SR.Menu.frame(real); if (SR.touch) SR.Touch.frame(real); if (!L || !G.running) { In.clearEdges(); return; }
     // slow motion eases back by itself; a hitstop all but stops the world for a few frames
     var sc = 1; if (G.paused) sc = 0; else { if (G.slowT > 0) { G.slowT -= real; var u = M.sat(G.slowT / Math.min(.35, G.slowD)); sc = M.lerp(1, G.slowK, M.smooth(u)); } if (G.hit > 0) { G.hit -= real; sc *= .04; } } G.scale = sc;
-    var dt = real * sc; if (SR.Build && SR.Build.cur && !G.paused) SR.Build.frame(real); if (!G.paused) { SR.Cam.turn(In.look); acc += dt; var n = 0; while (acc >= STEP && n++ < 8) { step(STEP); acc -= STEP; In.clearEdges(); } if (n > 8) acc = 0; }
+    var dt = real * sc; if (SR.Build && SR.Build.cur && !G.paused) SR.Build.frame(real); if (!G.paused) { SR.Cam.turn(In.look, real); acc += dt; var n = 0; while (acc >= STEP && n++ < 8) { step(STEP); acc -= STEP; In.clearEdges(); } if (n > 8) acc = 0; }
     draw(acc / STEP, dt, real);
   }
   // Between two steps. What a step moves by hand (a door, a crate on its rope, a gun knocked out of a hand) is drawn between where it was and where it is:
