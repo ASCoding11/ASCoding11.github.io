@@ -65,3 +65,9 @@ Pizza, grocery, laundromat, coffee, barber, second-hand books, pharmacy, bar, an
 Sitting down: `RP.Sit.down(at, yaw, back, look)` (`js/rooms/sit.js`), used by the theatre, the church, the Cellar, the Chrome Diner and the hotel's shoe-shine chair. The seat must be 0.46 m above the feet: a bar stool is too high.
 
 A hall under a vault (`rooms/concourse.py`): the sun is kept out by an unseen roof made from a room's flat ceilings, and a vault has none, so give it one: `R.roof = [(height, [(x, z), ...])]`. If no street sun may fall in by its front either, `sun: false` in `RP.Rooms.add`. The daylight is then all in the light map.
+
+**A room longer than 60 m** (`rooms/cathedral.py`, `rooms/oculus.py`): places are kept in 16 bits, 64 m either way from the origin, and from its pivot for a loose part; what lies further is squashed flat at 64 m without a word. Put the origin in the room's middle (`with R.frame(0, 0, -42): fill(R)`), move the pivot of a part that spans the room there too, and say `mid: true` in `RP.Rooms.add`, or half the room counts as outside.
+
+**Pictures don't repeat.** They lie on one sheet, so a picture's own uv must stay within 0..1: a pattern along a rail is one quad for every repeat (`screen` in `rooms/cathedral.py`).
+
+**Stained glass** (`stained`, `glassy` in `rooms/cathedral.py`): dark on the wall itself, the lit picture in the part `day`. Glow 1.25 and dark bars; brighter, or with pale bars, and it looks like a cartoon.

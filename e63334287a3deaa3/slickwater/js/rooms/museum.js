@@ -26,13 +26,15 @@
   [HIGH, ALL, STAND].forEach(function (L) { L.forEach(function (q) { if (q[1] > 30) q[1] += 0.4; }); });   // (the upper floor lies a little further back)
   function person(r, x, z, yaw, o) { var w = r.at(x, 0, z), q = Object.assign({ x: w.x, y: r.fl + height(x, z), z: w.z, yaw: r.yaw + yaw, act: 'stand', speed: 0, kind: 'guest', brolly: false }, o), h = RP.Crowd.add(q); if (h) { h.p = [x, z]; h.held = 0; h.wait = 0; h.home = h.yaw; } return h; }
   function on(h, L, i, pace) { h.L = L; h.i = i; h.pace = pace; h.act = 'walk'; return h; }
+  function dressed(n) { var p = P().pos, h = RP.Crowd.add({ x: p.x, y: p.y, z: p.z, body: n, far: true }), ok = !!h && h.body === n; if (h) RP.Crowd.remove(h); return ok; }   // the crowd gives somebody else when it hasn't drawn that body yet
   function people(r) {
-    if (!RP.Crowd || RP.Crowd.ready && !RP.Crowd.ready()) return false; var i, h; if (late < 12 && !(RP.Chars.template('door1') && RP.Chars.template('door2'))) return false;   // (their uniforms are on the way; after twelve seconds anybody will do)
+    if (!RP.Crowd || RP.Crowd.ready && !RP.Crowd.ready()) return false; var i, h; var set = late >= 20 || ['door1', 'door2'].every(dressed);   // (the guards' uniforms may still be on the way; after twenty seconds anybody will do)
     if (isOpen()) {
-      STAND.forEach(function (s) { h = person(r, s[0], s[1], s[2], { act: s[3] }); if (h) folk.push(h); });
-      for (i = 0; i < 9; i++) { var L = i % 3 === 2 ? ALL : i % 3 ? HIGH.slice().reverse() : LOW, k = Math.floor((i / 9 * 1.0 + 0.05) * L.length * 2.1) % L.length; h = person(r, L[k][0], L[k][1], 0, {}); if (h) folk.push(on(h, L, (k + 1) % L.length, 0.85 + (i * 7 % 5) * 0.08)); }
+      if (!folk.length) { STAND.forEach(function (s) { h = person(r, s[0], s[1], s[2], { act: s[3] }); if (h) folk.push(h); });
+      for (i = 0; i < 9; i++) { var L = i % 3 === 2 ? ALL : i % 3 ? HIGH.slice().reverse() : LOW, k = Math.floor((i / 9 * 1.0 + 0.05) * L.length * 2.1) % L.length; h = person(r, L[k][0], L[k][1], 0, {}); if (h) folk.push(on(h, L, (k + 1) % L.length, 0.85 + (i * 7 % 5) * 0.08)); } }
+      if (!set) return false;
       [[-3.4, 15.9, PI], [G0 + 1.4, 13.6, -PI / 2], [-G0 - 1.4, 13.8, PI / 2], [9.9, 33.2, -PI / 2]].forEach(function (s, j) { h = person(r, s[0], s[1], s[2], { body: j % 2 ? 'door2' : 'door1', pack: null, carry: null }); if (h) guards.push(h); });
-    } else [[LOW, 3], [HIGH, 1]].forEach(function (q, j) { h = person(r, q[0][q[1]][0], q[0][q[1]][1], 0, { body: j ? 'door2' : 'door1', pack: null, carry: null }); if (h) guards.push(on(h, q[0], q[1] + 1, 1.05)); });
+    } else if (!set) return false; else [[LOW, 3], [HIGH, 1]].forEach(function (q, j) { h = person(r, q[0][q[1]][0], q[0][q[1]][1], 0, { body: j ? 'door2' : 'door1', pack: null, carry: null }); if (h) guards.push(on(h, q[0], q[1] + 1, 1.05)); });
     return true;
   }
   function home() { folk.concat(guards).forEach(function (h) { RP.Crowd.remove(h); }); folk = []; guards = []; spotted = 0; if (light) light.visible = false; }
@@ -117,7 +119,7 @@
     step: function (r, dt) {
       var here = RP.Rooms.here === r, o = isOpen(), c; if (!here) { if (folk.length || guards.length) home(); return; }
       if (o !== open) { open = o; home(); }
-      if (!guards.length && !people(r)) { late += dt; return; } late = 0; if (busy()) { folk.forEach(function (h) { h.hid = 1; h.act = 'cower'; h.speed = 0; }); return; } folk.forEach(function (h) { if (h.hid) { h.hid = 0; h.act = h.L ? 'walk' : 'stand'; } }); watch(r, dt);
+      if (!guards.length) { if (people(r)) late = 0; else { late += dt; if (!folk.length) return; } } if (busy()) { folk.forEach(function (h) { h.hid = 1; h.act = 'cower'; h.speed = 0; }); return; } folk.forEach(function (h) { if (h.hid) { h.hid = 0; h.act = h.L ? 'walk' : 'stand'; } }); watch(r, dt);
     },
     frame: function (r, dt) { if (RP.Rooms.here === r) { walk(r, Math.min(dt, 0.1)); shine(); } var d = !(RP.night > 0.5), o = isOpen(), k = d ? 0.7 : o ? 0.8 : 0.07; if (r.ta !== k) r.ta = k; if (d === day) return; day = d; r.parts.day.show(d); }
   });
