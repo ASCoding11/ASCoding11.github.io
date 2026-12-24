@@ -187,8 +187,8 @@ PART.contrast = async () => {
     let bare = null;
     // (what the page still builds bit by bit after the match starts, done first, or the ground changes under the pictures)
     for (let i = 0; i < 40; i++) { K.draw(); await new Promise(k => setTimeout(k, 100)); }
-    // (the page must get a breath between pictures, or it keeps every one of them in memory)
-    const breath = () => new Promise(k => setTimeout(k, 0));
+    // (the page must get a breath between pictures, or it keeps every one of them in memory; and now and then it is told to clear up)
+    let breaths = 0; const breath = () => new Promise(k => setTimeout(() => { if (window.gc && ++breaths % 6 === 0) gc(); k(); }, 0));
     const each = async (l, fn) => { const o = []; for (let i = 0; i < l.length; i++) { o.push(fn(l[i], i)); await breath(); } return o; };
     const pixels = ch => { M.chars.push(ch); const d = grab(); M.chars.length = 0; if (ch.body) { HK.Body.drop(ch.body); ch.body = null; } const l = []; for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - bare[i]) + Math.abs(d[i + 1] - bare[i + 1]) + Math.abs(d[i + 2] - bare[i + 2]) > 14 && (i / 4 / w | 0) < h * 0.93) l.push(lab(d[i], d[i + 1], d[i + 2])); return l; };
     const items = L.kit.items.outfit;
@@ -441,11 +441,14 @@ PART.room = async () => {
   }
 };
 // ------------------------------------------------------------------------------------------------------------- same
+// (the menu behind the start turns with the clock, and AutoRes goes by how quick the frames come: on a busy machine both left
+// something different behind for the pictures. So the clock stands still from the first script on, and `same` moves it itself)
+const STILL = "performance.now = () => 100000; { const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = f => raf(() => f(100000)); } ";
 PART.same = async () => {
   // the same match, clock and dice on the game without the Locker and on this one with it off: every pixel, and what is sent
   const res = [];
   for (const before of [true, false]) {
-    const c = await context({ before, ctx: { viewport: { width: 480, height: 320 } }, init: "localStorage.setItem('hemlock:settings', JSON.stringify({ v: 1, name: 'Ada', quality: 'low', look: { s: 77, h: 1, c: 2, k: 3, b: 0, o: 1, f: 2, y: 1, e: 1, m: 1, w: 2, n: 1 } }));" + (before ? '' : "localStorage.setItem('hemlock:locker', JSON.stringify({v:1,w:'o12p6b5v5',e:['o63'],c:{},n:[]}));") }), p = await open(c, '&bots=11&seed=11&net=local');
+    const c = await context({ before, ctx: { viewport: { width: 480, height: 320 } }, init: STILL + "localStorage.setItem('hemlock:settings', JSON.stringify({ v: 1, name: 'Ada', quality: 'low', look: { s: 77, h: 1, c: 2, k: 3, b: 0, o: 1, f: 2, y: 1, e: 1, m: 1, w: 2, n: 1 } }));" + (before ? '' : "localStorage.setItem('hemlock:locker', JSON.stringify({v:1,w:'o12p6b5v5',e:['o63'],c:{},n:[]}));") }), p = await open(c, '&bots=11&seed=11&net=local');
     res.push(await p.evaluate(async before => {
       const K = window.__HK__, M = HK.Match, out = { shots: [], sent: '', locker: !!HK.Locker, off: before || !HK.Locker.kit.on() };
       K.manual(true); K.nodraw(true); let seed = 1, now = 100000; Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647; performance.now = () => now;
@@ -454,6 +457,7 @@ PART.same = async () => {
       let T = 50; M.time = () => T; HK.Game.startSolo('T'); seed = 5; for (const a of M.chars) { a.frozen = false; } M.phase = 'play';
       M.chars.forEach((a, i) => { a.hasPack = i % 2 === 0; a.pack = a.hasPack ? [null, null, null, null, null, null] : null; a.belt = [{ type: ['bow', 'sword', 'spear', 'axe'][i % 4], n: 1 }, { type: 'bow', n: 1 }, null, null]; a.arrowsN = i % 3 ? 5 : 0; a.refreshItem(); });
       for (let i = 0; i < 40; i++) { K.step(1); T += 1 / 60; now += 1000 / 60; }
+      { const q = M.chars[0].pos; for (let i = 0; i < 4; i++) pic([q.x + 30, q.y + 9, q.z + 30, q.x, q.y, q.z, 40]); }      // (a few pictures thrown away: the first ones finish what the menu's frames, few or many, had begun)
       for (const a of M.chars) { const f = [Math.sin(a.yaw), Math.cos(a.yaw)], q = a.pos; for (const [d, s] of [[2.5, 1], [2.5, -1], [16, 1]]) out.shots.push(pic([q.x + f[0] * d * s, q.y + 1.5, q.z + f[1] * d * s, q.x, q.y + 1, q.z, 40])); }
       M.finish(M.me.id); for (let i = 0; i < 70; i++) { K.step(1); T += 1 / 60; now += 1000 / 60; } { const a = M.me, q = a.pos; out.shots.push(pic([q.x + 2, q.y + 1.5, q.z + 2, q.x, q.y + 1, q.z, 40])); out.up = a.winUp; }
       HK.Game.toMenu(); localStorage.removeItem('hemlock:goals');      // (the win above earns a title, which has a place of its own at the end of the line: phone-check.js titles)
@@ -504,7 +508,7 @@ PART.cost = async () => {
 
 (async () => {
   const want = process.argv.slice(2).filter(a => PART[a]), t0 = Date.now();
-  browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--in-process-gpu', '--enable-webgl', '--ignore-gpu-blocklist', '--js-flags=--expose-gc'] });
   for (const k of want.length ? want : Object.keys(PART)) { const a = passed, b = failed, t = Date.now(); console.log(k); try { await PART[k](); } catch (e) { ok(false, k + ' stopped: ' + (e.stack || e).toString().slice(0, 900)); for (const c of browser.contexts()) await c.close().catch(() => {}); } console.log('  ' + (passed - a) + ' passed, ' + (failed - b) + ' failed, ' + Math.round((Date.now() - t) / 1000) + ' s'); }
   ok(!errors.length, 'errors on the page: ' + [...new Set(errors)].slice(0, 5).join(' | '));
   await browser.close();

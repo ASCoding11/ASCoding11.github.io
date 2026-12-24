@@ -525,7 +525,7 @@ test('parts works: every worker, every level of training and Turbo Crew sell mor
   const c = mk(); buildAll(c, 'hq'); c.S.staff.factory = 2; near(c.kitRate(), 2 * c.staffMult() / 25);
 });
 test('passes: each one pays at every stage, from the first bays to the last building', () => {
-  const at = (upto, perks) => { const c = mk(); buildAll(c, upto); c.setPerks(perks); D.STAFF.forEach(st => { c.S.staff[st.id] = c.staffCap(st.id); }); run(c, 600, 0.25); const l = c.S.life; run(c, 1200, 0.25); return c.S.life - l; };
+  const at = (upto, perks) => { const c = mk(); buildAll(c, upto); c.foreAnswer(1); c.setPerks(perks); D.STAFF.forEach(st => { c.S.staff[st.id] = c.staffCap(st.id); }); run(c, 600, 0.25); const l = c.S.life; run(c, 1200, 0.25); return c.S.life - l; };
   ['bay4', 'lounge', 'hypershow', 'arena'].forEach(up => {
     const base = at(up, {});
     [['x2', 1.95], ['mega', 1.95], ['auto', 1.33], ['speed', 1.38], ['vip', 1.15], ['crew1', 1.33]].forEach(([k, min]) => { const r = at(up, { [k]: true }) / base; assert.ok(r >= min, up + ' ' + k + ' x' + r.toFixed(2)); });
@@ -696,7 +696,7 @@ test('Grand Cups: after the last building, each adds a tenth to all income for g
 });
 
 // ---------- helpers, training and slacking
-function crew(c, upto) { c.S.cash = 1e12; c.S.rep = 1e9; buildAll(c, upto || 'foreman'); c.S.cash = 0; return c; }
+function crew(c, upto) { c.S.cash = 1e12; c.S.rep = 1e9; buildAll(c, upto || 'foreman'); c.S.cash = 0; c.foreAnswer(1); return c; }   // (1: he may spend a quarter)
 test('helpers: every helper is bought, on a pad or in the Staff panel, and each costs more', () => {
   const c = mk();
   for (const r of ['cashier', 'valet', 'detailer', 'foreman']) { assert.strictEqual(c.staffCap(r), 0, r + ' needs its pad'); assert.strictEqual(c.hire(r).ok, false); }
@@ -732,8 +732,33 @@ test('helpers: the foreman buys the cheapest upgrade or training within the budg
   const d = crew(mk(), 'foreman'); d.S.cash = 1e5; d.setAuto('foreman', false); const lv2 = JSON.stringify([d.S.up, d.S.lv]); run(d, 30); assert.strictEqual(JSON.stringify([d.S.up, d.S.lv]), lv2, 'switched off');
   const e = crew(mk(), 'foreman'); e.setAuto('budget', 0); e.S.cash = e.foremanPick().cost * 5; const lv3 = JSON.stringify([e.S.up, e.S.lv]); run(e, D.FOREMAN.every + 0.5); assert.strictEqual(JSON.stringify([e.S.up, e.S.lv]), lv3, 'too dear for a 10% budget');
 });
+test('foreman: he asks once, when he is hired, and spends nothing until you answer; what you say goes with you to the next company', () => {
+  const c = mk(); c.S.rep = 1e9; c.S.cash = 1e12; assert.ok(!c.foreAsk()); buildAll(c, 'foreman'); assert.ok(c.S.staff.foreman > 0 && c.foreAsk());
+  const n = (x, s) => { let k = 0; for (let i = 0; i < s * 10; i++) { x.step(0.1); x.ev.forEach(e => { if (e.t === 'foreman') k++; }); x.ev.length = 0; } return k; };
+  assert.strictEqual(n(c, 60), 0, 'waits'); c.foreAnswer(0); assert.ok(!c.foreAsk() && c.S.auto.foreman && c.S.auto.budget === 0); assert.ok(n(c, 30) > 0);
+  const back = mk(JSON.parse(JSON.stringify(c.S))); assert.ok(!back.foreAsk() && back.S.auto.foreman && back.S.auto.budget === 0);
+  c.S.life = 1e14; assert.ok(c.prestige().ok); assert.ok(c.S.auto.asked && c.S.auto.foreman && c.S.auto.budget === 0); c.foreAnswer(-1); assert.ok(!c.S.auto.foreman && !c.foreAsk());
+  // saves from before he asked: never touched = asked once and nothing spent meanwhile; an answer given in the Staff panel then still counts
+  const old = a => { const s = JSON.parse(JSON.stringify(back.S)); s.auto = a; return mk(s); };
+  const p = old({ foreman: true, budget: 1, resto: false }); assert.ok(p.foreAsk() && !p.S.auto.foreman && !p.S.auto.resto); assert.strictEqual(n(p, 30), 0);
+  const q = old({ foreman: true, budget: 2, resto: true }); assert.ok(!q.foreAsk() && q.S.auto.foreman && q.S.auto.budget === 2); const r = old({ foreman: false, budget: 1, resto: true }); assert.ok(!r.foreAsk() && !r.S.auto.foreman);
+});
+test('foreman: he never takes your cash below the price of the building you are working towards, here or away', () => {
+  assert.ok(D.FOREMAN.away <= 0.25);
+  for (const upto of ['foreman', 'custom', 'coast', 'hypershow']) for (const k of [0.5, 1.02, 1.5, 4]) for (let b = 0; b < 3; b++) {
+    const c = crew(mk(), upto); c.setAuto('resto', false); c.foreAnswer(b); const keep = c.foreKeep(); assert.ok(keep && c.padState(keep.id) === 'open', upto);
+    for (const id of [(c.aim() || {}).pad, c.nextBuild().open && c.nextBuild().id]) if (id) assert.ok(keep.cost >= c.padCost(id));
+    c.S.cash = keep.cost * k; let bought = 0;
+    for (let i = 0; i < 600; i++) { const was = c.S.cash; c.step(0.1); c.ev.forEach(e => { if (e.t === 'foreman') { bought++; assert.ok(c.S.cash >= c.foreKeep().cost - 1e-6, upto + ' x' + k + ' ' + was + ' -> ' + c.S.cash); assert.ok(e.cost <= was * D.FOREMAN.budgets[b] * 1.05 + 1, 'over his share'); } }); c.ev.length = 0; }
+    if (k <= 0.5 && c.S.cash < keep.cost) assert.strictEqual(bought, 0); if (k === 4 && b === 2) assert.ok(bought > 0, upto + ': he does buy when there is more than that');
+    c.S.cash = keep.cost * 1.2; c.touch(); c.clock.t += 3 * 3600e3; const w = c.welcomeBack(); assert.ok(w.fore <= w.total * 0.25 + 1e-6 && (!w.buys || c.S.cash >= c.foreKeep().cost - 1e-6), upto + ' away');
+  }
+});
+test('restoration: your own work pays from the very first car', () => {
+  const c = mk(); buildAll(c, 'show'); D.CARS.filter(x => x.forSale !== false && x.tier <= 3 && !x.starter && !x.perk).forEach(x => { const a = c.handPrice(x.id, false), h = c.handPrice(x.id, true); assert.ok(h >= a * 1.99, x.id + ' ' + a + ' ' + h); assert.strictEqual(c.salePrice({ id: x.id, h: 1 }), h); });
+});
 test('helpers: while the shop is open nobody spends your cash, so a Buy now pack still covers what it is for', () => {
-  const c = mk(); buildAll(c, 'foreman'); c.S.staff.foreman = 1; c.S.staff.restorer = 1; c.S.cash = 1e6; c.setPerks({}); c.hold = true;
+  const c = mk(); buildAll(c, 'foreman'); c.S.staff.foreman = 1; c.S.staff.restorer = 1; c.foreAnswer(1); c.S.cash = 1e6; c.setPerks({}); c.hold = true;
   let low = c.S.cash; for (let i = 0; i < 600; i++) { const b = c.S.cash; c.step(0.1); low = Math.min(low, c.S.cash - b); }
   assert.ok(low >= 0, 'cash never went down'); assert.strictEqual(c.S.resto, null);
   c.hold = false; const up = JSON.stringify([c.S.up, c.S.lv]); run(c, 60); assert.ok(c.S.resto && JSON.stringify([c.S.up, c.S.lv]) !== up, 'and they carry on after');
@@ -775,7 +800,7 @@ test('saves: a save from before the helpers loads, with its staff and hire pads'
   const old = { v: 1, cash: 100, built: { tools: 1, bay2: 1, mech1: 1, lift: 1, sign: 1, wait: 1, parking: 1, expand: 1, staff: 1 }, staff: { mechanic: 3, sales: 0, restorer: 0, factory: 0 } };
   const c = mk(T.migrate ? old : old); assert.strictEqual(c.S.staff.mechanic, 3); assert.strictEqual(c.S.staff.cashier, 0);
   assert.ok(c.has('mech2'), 'already has two mechanics'); assert.strictEqual(c.padState('cashier'), 'open');
-  assert.deepStrictEqual(c.S.lv, {}); assert.strictEqual(c.S.auto.foreman, true);
+  assert.deepStrictEqual(c.S.lv, {}); assert.strictEqual(c.S.auto.foreman, false, 'he waits to be told');
   const back = mk(JSON.parse(JSON.stringify(c.S))); assert.deepStrictEqual(back.S.staff, c.S.staff);
   const j = mk({ lv: { mechanic: 'x', nobody: 4, cashier: 99 }, auto: { budget: 7, foreman: false } }); assert.deepStrictEqual(j.S.lv, { cashier: D.TRAIN.max }); assert.strictEqual(j.S.auto.budget, 2); assert.strictEqual(j.S.auto.foreman, false);
 });
@@ -918,7 +943,7 @@ test('phones: at the wheel the arrow, the race clock and the goal card keep clea
 });
 
 test('the box up top: one card, two lines and at most the next build small between them, and everything that floats keeps clear of it', () => {
-  const css = src('index.html'), js = src('js/game.js'), box = css.slice(css.indexOf('<div id="hObj">'), css.indexOf('<div id="hTR">')); ['objList', 'guide', 'goalX', 'gNext', 'jobLn'].forEach(id => assert.ok(box.includes('id="' + id + '"'), id)); assert.ok(js.includes("var nx = !race.run && !objBusy && aim && (bn || !pad) ? nextWords().tx : ''"), 'the next build is always in the box, once'); assert.strictEqual((box.match(/class="chip"/g) || []).length, 1, 'one card');
+  const css = src('index.html'), js = src('js/game.js'), box = css.slice(css.indexOf('<div id="hObj">'), css.indexOf('<div id="hTR">')); ['objList', 'guide', 'goalX', 'gNext', 'gnX', 'gnArr', 'jobLn'].forEach(id => assert.ok(box.includes('id="' + id + '"'), id)); assert.ok(js.includes("var nx = !race.run && !objBusy && aim && (bn || !pad) ? nextWords().tx : ''"), 'the next build is always in the box, once'); assert.strictEqual((box.match(/class="chip"/g) || []).length, 1, 'one card');
   ['#toasts', '#raceHud'].forEach(q => assert.ok(new RegExp('\\n' + q + '\\{[^}]*top:calc\\(var\\(--boxb').test(css), q)); assert.ok(/body\.touch #prompt\{bottom:calc\(var\(--boxt/.test(css)); assert.ok(/setProperty\('--boxb'/.test(js) && /setProperty\('--boxt'/.test(js));
   // which line comes second
   const f = js.slice(js.indexOf('function secondLine() {'), js.indexOf('function goalBox(')), say = o => new Function('o', 'D', `var race = { run: o.race }, objBusy = false, jobSeen = 'x', jobAt = o.at == null ? -1e9 : o.at, performance = { now: function () { return 1e6; } }, P = { mode: o.mode || 'walk' }, aim = o.aim, S = { cash: o.cash || 0, obj: o.obj || 0 }, barnMute = o.mute || 0, core = { barn: { crates: function () { return o.crates || 0; }, now: function () { return { nth: 0, job: o.fresh ? 0 : 1, m: 0 }; } }, jobs: { today: function () { return [{ i: 'x', n: '' }]; }, line: function () { return o.job; }, drop: function () { return o.drop; } }, padCost: function () { return 100; }, income: function () { return 1; } }; ${f} return secondLine();`)(o, D);
@@ -1060,7 +1085,7 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
   const make = o => { const c = mk(o && copy(o)); c.save = () => copy(c.S); return c; }, day = c => { c.S.jobs = { t: Daily.WAIT, d: 0, j: [], p: [], b: 0 }; return copy(c.S); }, today = (o, ids) => { const c = make(o); c.jobs.now = () => NOON; c.jobs.only(ids); return c; };
   // twenty minutes into a first company; and one with everything up to the pavilion, a full crew and points to found with
   const a = mk(); buildAll(a, 'expand'); a.S.cash = 3000; run(a, 30); const e0 = day(a);
-  const b = mk(); buildAll(b, 'hypershow'); b.S.cash = 1e12; D.STAFF.forEach(r => { while (b.S.staff[r.id] < b.staffCap(r.id)) b.S.staff[r.id]++; }); b.S.up.gear = 30; b.S.life = b.S.cycle = 1e13; ['sprig', 'meridian'].forEach(id => b.S.cars.push({ uid: ++b.S.uidN, id, c: Object.assign({}, b.S.cars[0].c), gal: false }));
+  const b = mk(); buildAll(b, 'hypershow'); b.foreAnswer(1); b.S.cash = 1e12; D.STAFF.forEach(r => { while (b.S.staff[r.id] < b.staffCap(r.id)) b.S.staff[r.id]++; }); b.S.up.gear = 30; b.S.life = b.S.cycle = 1e13; ['sprig', 'meridian'].forEach(id => b.S.cars.push({ uid: ++b.S.uidN, id, c: Object.assign({}, b.S.cars[0].c), gal: false }));
   ['sprig', 'haulwell', 'meridian', 'sprig'].forEach(id => b.S.stock.push({ uid: ++b.S.uidN, id, c: Object.assign({}, b.S.cars[0].c), gal: false })); b.S.races = { sprint: { best: 40, medal: 2, ghost: null } }; run(b, 60); const l0 = day(b);
   const took = require('../tycoon-jobs-test.js')({
     ok, make, early: () => e0, late: () => l0, es: ES, step: (c, s) => { for (let i = 0; i < s * 10; i++) { c.clock.t += 100; c.step(0.1); } c.ev.length = 0; },
@@ -1139,8 +1164,8 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     const d = again(c); assert.ok(d.barn.isDone(3) && !d.barn.isDone(0), 'after a reload too'); for (let i = j.bits - 1; i >= 0; i--) d.barn.bit(i); assert.strictEqual(d.barn.done(), 1); assert.strictEqual(d.barn.crates(), F - 1); assert.ok(!d.barn.isDone(3));
     while (d.barn.crates()) job(d); assert.ok(!d.barn.now().ready && !d.barn.bit(0)); assert.strictEqual(d.barn.done(), F);
   });
-  test('barn: every job adds 1% to all income for good, sales and services alike', () => {
-    const c = open(), p = c.payMult(), s = c.saleMult(), l = c.legacyMult(); job(c); near(c.payMult(), p * 1.01); near(c.saleMult(), s * 1.01); near(c.legacyMult(), l); const d = again(c); near(d.payMult(), c.payMult()); full(d); near(d.barn.mult(), 1 + ALL * D.BARN.per);
+  test('barn: every job adds 5% (as much as a new car) to all income for good, sales and services alike', () => {
+    const c = open(), p = c.payMult(), s = c.saleMult(), l = c.legacyMult(); job(c); assert.ok(D.BARN.per >= D.CAR_BONUS); near(c.payMult(), p * (1 + D.BARN.per)); near(c.saleMult(), s * (1 + D.BARN.per)); near(c.legacyMult(), l); const d = again(c); near(d.payMult(), c.payMult()); full(d); near(d.barn.mult(), 1 + ALL * D.BARN.per);
   });
   test('barn: the last job of a car puts it in the collection in your colors; it counts there, and can be driven, painted and shown but never sold', () => {
     const c = open(), id = D.WRECKS[0].id, n = c.distinctOwned(), k = c.S.cars.length; assert.ok(c.barn.pick('paint', 6) && c.barn.pick('seat', 3) && !c.barn.pick('paint', D.PAINTS.length) && !c.barn.pick('seat', -1) && !c.barn.pick('roof', 1));
@@ -1204,10 +1229,11 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     const miss = [...new Set(need)].filter(k => !ES[k]); assert.deepStrictEqual(miss, []); assert.ok(need.every(k => !/—|–/.test(k + ES[k])));
     D.WRECKS.forEach(w => w.jobs.forEach(j => assert.ok(T[j[0]] && T[j[0]].length === 3, j[0])));
   });
+  test('goal box: a pad you can pay for has an arrow on whichever line names it', () => { const g = read('js/game.js'); assert.ok(/nRow = nx \? \$\('gNext'\) : \$\('gRow'\)/.test(g) && /home !== nRow/.test(g) && /nGo\.parentNode !== nRow\) nRow\.appendChild\(nGo\)/.test(g)); });
   test('barn: the page has it: scripts in order, its own layer that ads and the site\'s words leave alone, the way in, the line in the box', () => {
     const h = read('index.html'), g = read('js/game.js'), at = f => h.indexOf('<script src="js/' + f + '.js">'); assert.ok(at('data') < at('barn') && at('barn') < at('core') && at('wrecks') < at('models') && at('models') < at('barnview') && at('barnview') < at('game') && at('barn') > 0);
     const layer = h.match(/<div id="barn"[\s\S]*?\n  <\/div>/)[0]; assert.ok(/id="barn" hidden data-noi18n data-no-ad-refresh/.test(layer)); (layer.match(/<button[^>]*>/g)).forEach(b => assert.ok(b.includes('data-no-ad-refresh'))); [...new Set([...read('js/barnview.js').matchAll(/q\('(br\w+)'\)/g)].map(m => m[1]))].forEach(id => assert.ok(layer.includes('id="' + id + '"'), id));
-    assert.ok(/anyOverlay\(\) \{[^\n]*barnV\.isOpen\(\)/.test(g) && /barnV\.isOpen\(\)\) barnV\.close\(\)/.test(g) && /barnV\.frame\(dt\)[^\n]*return;/.test(g)); assert.ok(/crates\(\) > 0[^\n]*return 'barn'/.test(g) && /kind: 'barn'/.test(g));
+    assert.ok(/anyOverlay\(\) \{[^\n]*barnV\.isOpen\(\)/.test(g) && /barnV\.isOpen\(\)\) barnV\.close\(\)/.test(g) && /barnV\.frame\(dt\)[^\n]*return;/.test(g)); assert.ok(/addEventListener\('blur', function \(\) \{ held = \{\}; \}\)/.test(read('js/barnview.js')), 'a key held while the window goes away is let go of'); assert.ok(/crates\(\) > 0[^\n]*return 'barn'/.test(g) && /kind: 'barn'/.test(g));
   });
 }
 
@@ -1292,6 +1318,16 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     return out;
   }
   const JOBS_DROPS = require('./js/jobs.js').DROPS;
+  test('cars: the desk of the showroom is solid, in the small one and the big one', () => { for (const last of ['show', 'glass']) { const t = town(), c = mk(); for (const p of D.PADS) { next(c, p.id); if (p.id === last) break; } t.W.sync(c); assert.ok(t.W.collide(t.L.DESK.x, t.L.DESK.z, t.L.BODY).hit, last); assert.ok(!t.W.collide(t.L.DESK.x, t.L.DESK.z + 1.5, t.L.BODY).hit); } });
+  test('cars: a car you call stands clear from bumper to bumper, with room to drive off and for the camera behind it', () => {
+    const t = town(), { W, L } = t, c = mk(); W.sync(c); const bad = []; let n = 0, far = 0;
+    const from = () => { for (let x = -84; x <= 84; x += 14) for (let z = -44; z <= 44; z += 11) { const f = W.collide(x, z, L.BODY); for (const [len, wid] of [[3.6, 1.7], [5.4, 2.2]]) {
+      const s = W.carSpot(f.x, f.z, len, wid); n++; if (!s) { bad.push('none at ' + x + ',' + z); continue; }
+      if (W.indoors(s.x, s.z)) bad.push('indoors at ' + x + ',' + z);
+      const fx = Math.sin(s.yaw), fz = Math.cos(s.yaw); far = Math.max(far, Math.hypot(s.x - f.x, s.z - f.z)); for (let m = -len / 2; m <= len / 2 + 4; m += 0.5) if (W.collide(s.x + fx * m, s.z + fz * m, wid / 2).hit) { bad.push('blocked at ' + x + ',' + z); break; }
+      const q = W.camPlace(s.x, 1.7, s.z, s.yaw + Math.PI, 0.3, 8 + len * 0.4); if (q.pitch > 0.5 || q.d < 7) bad.push('camera at ' + x + ',' + z + ' ' + q.pitch.toFixed(2)); } } };
+    from(); for (const p of D.PADS) next(c, p.id); W.sync(c); from(); assert.ok(!bad.length, bad.slice(0, 8).join(' | ')); assert.ok(n > 400 && far < 45, n + ' calls, at most ' + far.toFixed(0) + ' m off');
+  });
   /* Walk there: from `at`, half a metre at a time, over every spot world.collide leaves you alone at (r: how wide you are), the ones
      nearest the place first, until one is near enough or there is nowhere left to step. */
   const GX = 1200, GZ = 960;

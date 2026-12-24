@@ -150,9 +150,9 @@
     SC.fog_pars_vertex = '#ifdef USE_FOG\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n#endif\n#define fogDepth vFogDepth\n';
     SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
     SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n' + RP.CityLight.GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
-    // (bounceK: houses that hide the sky, and the sunlit street itself, send on some of the light that falls on them, so shade is never black. Deep in a court little sun gets in to be sent on. blueK: the warm tints make up for a blue sky, so where its light is grey already, by day, they go)
+    // (bounceK: houses that hide the sky, and the sunlit street itself, send on some of the light that falls on them, so shade is never black, and the ground, which looks up at the sunlit walls, gets the most. Deep in a court little sun gets in to be sent on. blueK: the warm tints make up for a blue sky, so where its light is grey already, by day, they go)
     SC.lights_fragment_maps += [
-      '', '#ifdef USE_FOG', '\tvec3 roomK = vec3( roomLight( cameraPosition + vFogDir ) ), bounceK; { float cityK = citySky( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); float blueK = clamp( ( uSkyC.b - uSkyC.r ) / max( uSkyC.b, 1e-4 ) * 2.5, 0.0, 1.0 ); bounceK = roomK * ( 1.15 - cityK ) * mix( 0.45, 1.0, smoothstep( 0.10, 0.65, cityK ) ) * mix( vec3( 0.95, 0.925, 0.90 ), vec3( 1.0, 0.90, 0.74 ), blueK ) * ( uSunC * max( uSunDir.y, 0.0 ) * 0.46 + uSkyC * 0.16 ); roomK *= cityK * mix( mix( vec3( 1.0 ), vec3( 1.22, 1.0, 0.74 ), blueK ), vec3( 1.0 ), cityK ); }',
+      '', '#ifdef USE_FOG', '\tvec3 roomK = vec3( roomLight( cameraPosition + vFogDir ) ), bounceK; { float cityK = citySky( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); float blueK = clamp( ( uSkyC.b - uSkyC.r ) / max( uSkyC.b, 1e-4 ) * 2.5, 0.0, 1.0 ); bounceK = roomK * ( 1.15 - cityK ) * mix( 0.58, 1.0, smoothstep( 0.10, 0.65, cityK ) ) * ( 1.0 + 2.2 * max( inverseTransformDirection( geometryNormal, viewMatrix ).y, 0.0 ) ) * mix( vec3( 0.95, 0.925, 0.90 ), vec3( 1.0, 0.90, 0.74 ), blueK ) * ( uSunC * max( uSunDir.y, 0.0 ) * 0.46 + uSkyC * 0.16 ); roomK *= cityK * mix( mix( vec3( 1.0 ), vec3( 1.22, 1.0, 0.74 ), blueK ), vec3( 1.0 ), cityK ); }',
       '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + bounceK + cityLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ) + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif'].join('\n');
     // rain on everything that doesn't do its own (walls, ground and landmarks do: MIRROR_N): what is rough soaks it up and darkens, all of it shines more, tops more than sides, nothing indoors
     SC.lights_physical_fragment += [
@@ -324,6 +324,7 @@
   };
 
   // ------------------------------------------------------------------ every frame
+  var FAR0 = [0.36, 0.29, 0.19], FAR1 = [0.14, 0.10, 0.05];
   var _s = [0, 0, 0], up = [0, 0, 0], sunT = [0, 0, 0], clT = [0, 0, 0], airUp = [0, 0, 0], WB = [1, 1, 1], jump = true, lum = function (c) { return c[0] * 0.2126 + c[1] * 0.7152 + c[2] * 0.0722; };
   // a new table is finished every NE / 2 frames, and at dusk each is much darker than the last: until the next one, the sky goes over from the one before (prev) to it; go: how far
   var go = 1, _p = [0, 0, 0], _q = [0, 0, 0], raw = [0, 0, 0], rawP = [0, 0, 0];
@@ -346,6 +347,7 @@
   }
   S.jump = function () { jump = true; };
   // the grade: R.LOOK (render.js) by the sun's height. w: RP.Weather's numbers of the moment
+  S.underU = { value: 0 };
   S.update = function (dt) {
     var h = RP.Clock.h, W = RP.Weather, C = S.cloud, i, j, c, k, first = jump || S.now;
     S.sunAt(h, S.true); S.moonAt(h, S.moon); var el = S.elev = Math.asin(S.true.y) / RAD;
@@ -369,7 +371,11 @@
     var sunUp = Math.max(0, S.true.y), cl = [0, 0, 0], sc = full * (el > 2 ? hold : 1 / Math.max(1, lum(clT) * full / 1.3)) * ss(el, -4.5, 1), opaq = ss(cov, 0.1, 0.95); 
     var white = 0.6 * (1 - ss(el, 2, 9)), clL = lum(clT);   // (a low sun's red comes down through the cloud half washed out)
     for (c = 0; c < 3; c++) cl[c] = (M.lerp(clT[c], clL, white) * sc * (0.16 + 0.22 * sunUp) * (1 - 0.72 * grey) + airUp[c] * X * WB[c] * 0.75 * (1 - 0.5 * grey) + S.glow[c] * 1.6 + (W.flash || 0) * (0.5 + 0.12 * c));
-    var f = S.fogU.value, amb = 1.12 * (1 + 0.8 * S.lampK), sh = [], n = 0, gr = S.groundV, bare = M.lerp(1, 0.75, thick);
+    // (under a closed sky by day walls are much darker than the clouds: about 1 to 6 in photographs, where all of that light made it 1 to 2; the camera opens a little for it, S.under. Rain has its own numbers)
+    var under = thick * ss(el, 0, 12) * (1 - ss(grey, 0.4, 0.75));
+    // (seen from a tower the same city is mostly roofs with the whole sky above them, and the eye opens for it: the cut goes and more light comes, 60 to 240 m up)
+    var air = ss(R.camera.position.y, 60, 240); S.under = under; S.underU.value = under;   // (render.js: and the camera opens a little; water.js)
+    var f = S.fogU.value, amb = 1.12 * (1 + 0.8 * S.lampK) * (1 - 0.45 * under + 1.0 * under * air), sh = [], n = 0, gr = S.groundV, bare = M.lerp(1, 0.75, thick);
     for (i = 0; i < 27; i++) sh.push(0);
     up[0] = up[1] = up[2] = 0;
     var turn = Math.atan2(S.true.z, S.true.x);
@@ -388,12 +394,14 @@
     if (nk > 0 && !useMoon && lit > 0.02) { k = S.sunBlue * ss(lit, 0.1, 0.6) / (lit * 0.6); var sr = [sc3.r + (u0[0] - up[0]) * k, sc3.g + (u0[1] - up[1]) * k, sc3.b + (u0[2] - up[2]) * k], sl = lum([sc3.r, sc3.g, sc3.b]) / Math.max(1e-4, lum(sr)); sc3.setRGB(Math.max(0, sr[0] * sl), Math.max(0, sr[1] * sl), Math.max(0, sr[2] * sl)); }
     for (c = 0; c < 3; c++) { var alb = c === 0 ? 0.20 : c === 1 ? 0.185 : 0.165; gr[c] = alb * (up[c] + (c === 0 ? sc3.r : c === 1 ? sc3.g : sc3.b) * lit * held.y * 0.55); }
     for (j = 0; j < 4; j++) { e2 = -(j + 0.5) / 4 * PI / 2; ce = Math.cos(e2); for (i = 0; i < 6; i++) { az = i / 6 * TAU; for (c = 0; c < 3; c++) add(sh, c, Math.cos(az) * ce, Math.sin(e2), Math.sin(az) * ce, gr[c] * 1.35 * ce * (PI / 8) * (TAU / 6)); } }
+    // (what lies flat looks at all of that sky and keeps more of it than a wall: + (y + y y) / 2 of what the cut took, written in the nine numbers)
+    if (under > 0.01) for (c = 0; c < 3; c++) { k = up[c] * 0.30 * under * (1 - 0.5 * air); sh[3 + c] += k * 0.5; sh[c] += k / 6; sh[18 + c] -= k / 12; sh[24 + c] -= k * 0.25; }
     for (i = 0; i < 27; i++) f[102 + i] = sh[i] * amb;
     // the haze: the sky near the horizon and higher up, less bright straight into the sun than the sky itself
-    var hz = W.haze;
+    var hz = W.haze, dayK = ss(el, 4, 22) * (1 - 0.8 * grey);   // (FAR: by day the air near the ground is a pale grey-blue in photographs, not white: the far shore stands darker before it)
     for (i = 0; i < 16; i++) for (j = 0; j < 2; j++) {
       clear(j ? 0.42 : 0.10, (i - 8) / 16 * TAU, _s); k = (j * 16 + i) * 3; hide = opaq * (j ? 0.8 : 0.72);
-      var sq = 1 / (1 + lum(_s) * X * 0.24); for (c = 0; c < 3; c++) { v = _s[c] * X * WB[c] * sq; f[k + c] = (v * (1 - hide) + cl[c] * hide * 0.96) * (j ? 0.97 : 0.94) + dark[c] + S.glow[c] * (j ? 0.10 : 0.62); }
+      var sq = 1 / (1 + lum(_s) * X * 0.24); for (c = 0; c < 3; c++) { v = _s[c] * X * WB[c] * sq; f[k + c] = (v * (1 - hide) + cl[c] * hide * 0.96) * (j ? 0.97 : 0.94) * (1 - (j ? FAR1 : FAR0)[c] * dayK) + dark[c] + S.glow[c] * (j ? 0.10 : 0.62); }
     }
     f[96] = hz[0]; f[97] = 1 / hz[1]; f[98] = hz[2]; f[99] = turn / TAU; f[100] = 0.55 * ss(-el, -16, -3) * (1 - ss(-el, 4, 9)) * (1 - 0.7 * grey);   // (f[100]: how much darker the haze is in front of what stands near, while the sun is low: towers before a sunset are dark)
     R.fog.density = hz[0]; R.fog.color.setRGB(f[0], f[1], f[2]);

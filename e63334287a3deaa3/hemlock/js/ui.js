@@ -144,6 +144,14 @@
   }
 
   const LOOK = { sunberry: 'yellow-orange berries, by bushes', duskberry: 'dark violet berries, by bushes', redcap: 'red cap with white spots, under trees', browncap: 'plain brown cap, under trees', marshbulb: 'white bulb with green shoots, at the water', thornfruit: 'green and spiky, among rocks' };
+  // the kinds of contender (match.js: KINDS): their name, and what the logbook says of one once you have met it
+  const KIND = UI.KIND = {
+    lurker: ['Lurker', 'waits in a thick bush for someone to walk by. Go round big bushes, or strike first.'],
+    hunter: ['Hunter', 'goes after people by day and rests by night. Keep out of sight until dark.'],
+    keeper: ['Crate keeper', 'heads for every supply crate and stays beside it. Get there first, or come well armed.'],
+    wader: ['Wader', 'keeps to the edge of the water. Run away from the pond and they let you go.']
+  };
+  const whoHtml = M => '<h3>' + L('Contenders') + '</h3>' + M.KINDS.map(k => '<p>' + (M.met[k] ? '<b>' + L(KIND[k][0]) + '</b>: ' + L(KIND[k][1]) : '<b>?</b> ' + L('A kind you have not met yet.')) + '</p>').join('');
   let logAt = -1;
   UI.logScroll = function (px) { const e = $('logbook').querySelector('.pg'); if (e) e.scrollTop += px; };
   function renderLog() {
@@ -161,10 +169,11 @@
       h = '<h3>' + L('Always safe') + '</h3><p class="new">' + L('Safe wild food mends you a little. So does sleep, unless your stomach is empty.') + '</p>' + row('apple', 'Wild apple', 'under oaks') + row('ration', 'Dried ration', 'from the stone ring and caches') + row('meat', 'Raw meat', 'from deer, boar and wolves') +
         '<h3 style="margin-top:10px">' + L('If you eat the wrong thing') + '</h3>' + row('cure', 'Charcoal root', 'cures poison. Deadly food kills in about a quarter of a minute without it.') + row('bandage', 'Bandage', 'mends wounds, not poison.');
     } else if (p === 2) {
-      h = '<h3>' + L('Beasts') + '</h3>' + ['<b>Wolves</b> keep their distance by day and hunt at night, in packs. They are faster than you. They cannot climb: get up a tree and wait them out, or stand and fight.',
+      if (M.wild != null) h += whoHtml(M);
+      h += '<h3>' + L('Beasts') + '</h3>' + ['<b>Wolves</b> keep their distance by day and hunt at night, in packs. They are faster than you. They cannot climb: get up a tree and wait them out, or stand and fight.',
         '<b>Boars</b> charge anyone who comes close. They cannot turn quickly, so step aside, then strike while they catch their breath.', '<b>Deer</b> run. Their meat is worth the arrow.'].map(t => '<p>' + L(t) + '</p>').join('');
     } else if (p === 4) {
-      h = '<h3>' + L('Dangers of the forest') + '</h3>' + ['<b>Keep moving.</b> Trouble breaks out where people are, more often near fights and near anyone who stays in one place too long, hiding or not.', '<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
+      h = '<h3>' + L('Dangers of the forest') + '</h3>' + (M.wild != null ? '<p class="new">' + L('This match the wild side is the {dir}: most dangers strike there, and supply crates land there. The other side is quieter, with less to find.', { dir: L(HK.Arena.dirName(M.wild)) }) + '</p>' : '') + ['<b>Keep moving.</b> Trouble breaks out where people are, more often near fights and near anyone who stays in one place too long, hiding or not.', '<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
         '<b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.', '<b>Wildfire.</b> A line of flame, slower than a run. Get ahead of it or into water. Burnt ground is safe.',
         '<b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.', '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.',
         '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.',
@@ -258,6 +267,13 @@
       ctx.save(); ctx.translate(px(s.pos.x), px(s.pos.z)); ctx.rotate(-s.yaw);
       ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(0, 10); ctx.lineTo(6.5, -7); ctx.lineTo(0, -3.5); ctx.lineTo(-6.5, -7); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
+    // the wild side of the ring: its edge drawn thick, and named
+    if (M.wild != null && z && z.nr > 14) {
+      const a = Math.PI / 2 - M.wild, R = z.nr / W.SIZE * S, X = px(z.nx), Z = px(z.nz);
+      ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,155,80,.9)'; ctx.beginPath(); ctx.arc(X, Z, R, a - 1.1, a + 1.1); ctx.stroke();
+      ctx.font = '700 13px "Barlow Condensed", sans-serif'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)';
+      const tx = clamp(X + Math.cos(a) * (R - 26), 34, S - 34), ty = clamp(Z + Math.sin(a) * (R - 14), 30, S - 8); ctx.strokeText(L('wild side'), tx, ty); ctx.fillStyle = '#ffb27a'; ctx.fillText(L('wild side'), tx, ty);
     }
     ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '700 15px "Barlow Condensed", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('N', S / 2, 16);
   }
@@ -462,7 +478,7 @@
     const v = me.alive ? Math.max(UI.hurtK || 0, me.hp < 35 ? (35 - me.hp) / 60 : 0) : 0.22;
     UI.hurtK = Math.max(0, (UI.hurtK || 0) - dt * 1.4);
     $('vig').style.opacity = v.toFixed(2);
-    if (me.sleeping) set('sleepT', 'text', L('Rest {n}% · move to get up', { n: Math.round(me.rest) }));
+    if (me.sleeping) set('sleepT', 'text', me.rest >= 100 ? L(HK.isTouch ? 'Fully rested. Move to get up.' : 'Fully rested. Press any move key to get up.') : L('Rest {n}% · move to get up', { n: Math.round(me.rest) }));
   };
   // a red arc round the reticle on the side a hit came from (angle: 0 ahead, + to the left)
   UI.dmgDir = function (angle) {
@@ -546,6 +562,11 @@
     hold('tMenu', () => {}, () => HK.Game.pause(true));           // (as the finger lifts, so it isn't still down on the screen that opens)
     hold('tLog', () => UI.toggleLog());
     hold('tMap', () => UI.toggleMap());
+    // a tap anywhere on the map, or on its cross, shuts it: on an upright phone it lies over the Map button. (Only a tap that
+    // began on it: the one that opened it ends with a click on whatever is under the finger by then, and that is the map.)
+    let onMap = false;
+    $('map').addEventListener('pointerdown', () => { onMap = true; });
+    $('map').addEventListener('click', () => { if (onMap) UI.toggleMap(false); onMap = false; });
     const tog = (id, key) => { const b = $(id); b.addEventListener('pointerdown', e => { e.preventDefault(); TC[key] = !TC[key]; b.classList.toggle('on', TC[key]); }); };
     tog('tRun', 'run'); tog('tCr', 'crouch');
   }
@@ -663,7 +684,8 @@
     HK.on('nostam', () => { const b = document.querySelector('#vitals .bar.st'); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); });
     HK.on('kill', name => UI.big('<small>' + esc(L('You felled {name}', { name })) + '</small>', 2.5));
     HK.on('sleep', on => { $('sleep').classList.toggle('on', on); document.body.classList.toggle('asleep', on); });
-    HK.on('go', () => { UI.big(L('GO'), 1.2); });
+    HK.on('go', () => { UI.big(L('GO') + (HK.Match.wild != null ? '<small>' + esc(L('Wild side: {dir}. Dangers and crates.', { dir: L(HK.Arena.dirName(HK.Match.wild)) })) + '</small>' : ''), HK.Match.wild != null ? 4 : 1.2); });
+    HK.on('met', (k, c) => UI.msg(L('{name} is a {kind}. The logbook says more.', { name: c.name, kind: L(KIND[k][0]) }), '', 5));
     HK.on('hurry', () => { const M = HK.Match; UI.big('<small>' + esc(L('Only {n} left. The fog is hurrying!', { n: M.aliveCount() })) + '</small>', 3); });
     // something has been let loose (arena.js): what, and where it is from you
     HK.on('arena', e => {

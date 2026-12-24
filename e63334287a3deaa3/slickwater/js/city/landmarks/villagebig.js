@@ -45,10 +45,16 @@
   }
   function main(r) { if (r.main) return r.main; var b = null, bl = 0; r[10].forEach(function (y, l) { var P = y[2], n = P.length / 2, i, j; for (i = 0; i < n; i++) if ('fs'.indexOf(y[3].charAt(i)) >= 0) { j = (i + 1) % n; var d = Math.hypot(P[j * 2] - P[i * 2], P[j * 2 + 1] - P[i * 2 + 1]) * (y[3].charAt(i) === 'f' && !/chap|fire|civ/.test(r[3]) ? 1.25 : 1); if (d > bl) { bl = d; b = [l, i]; } } }); return (r.main = b); }
   // Where the City's list knows the shops of a side on a shopping street, shopfront.js puts its own shopfronts there, V.G metres high (V.realShops, villagehouse.js): r.real = { layer|side: the front }. Such a side has no street floor here
-  var was = V.realShops, done = null;
+  // A side the City's list has no shops for (the lot has been built on since, or its outline is cut up otherwise) has those of a house front as long as it is, 350 to 1,200 m away: each front is lent once
+  var was = V.realShops, done = null, lent = {};
+  function lend(l, a, b) {
+    var L = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, best = 0.22, r = null; if (L < 3.5) return null;
+    l.forEach(function (o) { if (lent[o.f.id] || !o.f.shops.length || o.f.shops.some(function (s) { return /^(empty|none|garage)$/.test(s.K.name); }) || !o.f.shops.some(function (s) { return !/^(door|lobby)$/.test(s.K.name); })) return; var d = Math.hypot(o.a[0] - x, o.a[1] - z), e = Math.abs(Math.hypot(o.b[0] - o.a[0], o.b[1] - o.a[1]) / L - 1) + d / 12000; if (d > 350 && d < 1200 && e < best) { best = e; r = o; } });
+    if (!r) return null; lent[r.f.id] = 1; return { f: Object.assign({}, r.f, { id: r.f.id + 400000, ups: [] }), t: Math.floor(x / 256) + '_' + Math.floor(z / 256) };
+  }
   V.realShops = function () {
-    var l = was(); if (!l.length || done === l) return l; done = l;
-    V.BIG.forEach(function (r) { if (!parts(r).shops) return; var c = r[4] === 'brick' ? /^#([0-9a-f]{2})/.exec(r[5]) : null, m = main(r); c = c ? parseInt(c[1], 16) > 160 ? 'buff' : 'brown' : 'cream'; r[10].forEach(function (y, n) { if (y[0] >= 1 || y[1] < V.G + 0.4) return; for (var i = 0; i < y[3].length; i++) { if (y[3].charAt(i) !== 's') continue; var P = y[2], j = (i + 1) % y[3].length, a = [P[j * 2], P[j * 2 + 1]], b = [P[i * 2], P[i * 2 + 1]], q = RP.Shopfront.near(a, b); if (!q || !q.f.shops.length) continue; (r.real = r.real || {})[n + '|' + i] = q.f; parts(r).g = Math.max(parts(r).g, V.G); l.push({ g: V.G, r: [r[0], r[1], 0, 0, r[9], c], a: a, b: b, f: q.f, t: q.t, front: m[0] === n && m[1] === i }); } }); });
+    var l = was(); if (!l.length || done === l) return l; done = l; var own = l.slice(); lent = {};
+    V.BIG.forEach(function (r) { if (!parts(r).shops) return; var c = r[4] === 'brick' ? /^#([0-9a-f]{2})/.exec(r[5]) : null, m = main(r); c = c ? parseInt(c[1], 16) > 160 ? 'buff' : 'brown' : 'cream'; r[10].forEach(function (y, n) { if (y[0] >= 1 || y[1] < V.G + 0.4) return; for (var i = 0; i < y[3].length; i++) { if (y[3].charAt(i) !== 's') continue; var P = y[2], j = (i + 1) % y[3].length, a = [P[j * 2], P[j * 2 + 1]], b = [P[i * 2], P[i * 2 + 1]], q = RP.Shopfront.near(a, b); if (!q || !q.f.shops.length) q = lend(own, a, b); if (!q) continue; (r.real = r.real || {})[n + '|' + i] = q.f; parts(r).g = Math.max(parts(r).g, V.G); l.push({ g: V.G, r: [r[0], r[1], 0, 0, r[9], c], a: a, b: b, f: q.f, t: q.t, front: m[0] === n && m[1] === i }); } }); });
     return l;
   };
   // the street floor from end to end: [x0, x1, 'shop', 'door', 'dock' or 'wall']

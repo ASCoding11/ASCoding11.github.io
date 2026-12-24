@@ -106,6 +106,7 @@
     look(dx, dy, held ? 0.0024 : 0.005);
   });
   window.addEventListener('mouseup', function () { drag = null; });
+  window.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') document.body.classList.remove('touch'); }, true);          // a laptop with a touch screen: the mouse takes over again wherever it clicks, on a card or the map too
   canvas.addEventListener('wheel', function (e) { if (mapOpen) return; reach = clamp(reach * (e.deltaY > 0 ? 1.1 : 0.91), 1.7, 5.2); e.preventDefault(); }, { passive: false });
   // on a phone: a thumb-stick wherever a finger lands on the left half, looking round on the right half
   var STICK = 56, eye = { id: null, x: 0, y: 0 };
@@ -226,7 +227,7 @@
   var miniAt = { x: -99, z: -99, a: 9 };
   function drawMini(force) {
     var c = $('miniC'); if (!c) return;
-    var tip = !!(job && job.tip && job.tip.till > job.time); if (tip !== miniAt.tip) { miniAt.tip = tip; force = true; }
+    var tip = !!(job && job.tip && job.tip.till > job.time); if (tip !== miniAt.tip) { miniAt.tip = tip; force = true; } tip = job && side === 'guard' ? job.clues.map(function (c) { return Math.round(c.p.x) + ',' + Math.round(c.p.z); }).join() : ''; if (tip !== miniAt.asks) { miniAt.asks = tip; force = true; }
     if (!force && Math.abs(miniAt.x - pos.x) + Math.abs(miniAt.z - pos.z) + Math.abs(wrap(miniAt.a - aimYaw)) * 2 < 0.25) return;
     miniAt.x = pos.x; miniAt.z = pos.z; miniAt.a = aimYaw;
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth || 132, h = c.clientHeight || 126;
@@ -282,12 +283,32 @@
       p.tread = 0; q = MAP.at(p.x, p.z); WP.sound.step(q && q.floor, (p.go > 2 ? 1 : 0.6) * (1 - far / 9), far > 0.5 ? -(dx * Math.cos(aimYaw) - dz * Math.sin(aimYaw)) / far * 0.8 : 0);
     });
   }
+  // Walking on into a plinth, a pot or a stand, the player goes round it: past the nearer side that is clear within ROUND metres. Never along a wall, or
+  // somebody who stands at a painting would drift off, and always the same way until they are past, or they would dither in the middle.
+  var ROUND = 1.6, round = 0, probe = { x: 0, z: 0 };
+  function rounded(ix, iz) {
+    var best = 0, bd = 9, s, d, n, x, z;
+    function ahead(d) { probe.x = pos.x; probe.z = pos.z; for (var i = 0; i < 3; i++) MAP.move(probe, ix * d / 3, iz * d / 3, RADIUS); return (probe.x - pos.x) * ix + (probe.z - pos.z) * iz; }
+    if (ahead(0.18) > 0.09 || (shownWork && ix * shownWork.nx + iz * shownWork.nz < -0.7)) return 0;      // (clear ahead, or up to the rope in front of a picture: stay)
+    var walls = 0; for (n = -1; n < 2; n++) for (d = RADIUS * 0.6; d < RADIUS + 0.4; d += 0.08) { x = pos.x + ix * d - iz * n * 0.2; z = pos.z + iz * d + ix * n * 0.2; if (MAP.blocked(x, z)) { if (MAP.kind[MAP.cj(z) * MAP.W + MAP.ci(x)] === 1) walls++; break; } }
+    if (walls > 1) return 0;                  // what is in the way is mostly wall
+    for (s = -1; s < 2; s += 2) {
+      x = pos.x; z = pos.z; probe.x = x; probe.z = z;
+      for (d = 0.1; d <= ROUND; d += 0.1) {
+        MAP.move(probe, iz * s * 0.1, -ix * s * 0.1, RADIUS); if ((probe.x - pos.x) * iz * s - (probe.z - pos.z) * ix * s < d - 0.06) break;      // no way through on this side
+        x = probe.x; z = probe.z; for (n = 0; n < 3; n++) MAP.move(probe, ix * 0.15, iz * 0.15, RADIUS); n = (probe.x - x) * ix + (probe.z - z) * iz; probe.x = x; probe.z = z;
+        if (n > 0.38) { if (d - (s === round ? 0.5 : 0) < bd) { bd = d - (s === round ? 0.5 : 0); best = s; } break; }
+      }
+    }
+    return best;
+  }
   function step(dt) {
     var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), pose = job && job.pose, still = pose || (job && job.card) || mapOpen, m = still ? 0 : Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q, fast = job && side === 'guard' ? job.net ? job.net.RUN : AFTER : RUN;       // online, a guard is a little quicker than a thief who runs
     clock += dt; if (keys.ql || keys.qr) look((keys.qr ? 1 : 0) - (keys.ql ? 1 : 0), 0, 2.1 * dt);
     if (m > 0) { ix /= m; iz /= m; speed = keys.run ? fast : WALK; }
     else if (stick.on && !still) { m = Math.sqrt(stick.x * stick.x + stick.z * stick.z); if (m > 0.14) { ix = stick.x / m; iz = stick.z / m; speed = m > 0.86 ? fast : WALK * clamp(m / 0.7, 0.35, 1); } }
     fx = Math.sin(aimYaw); fz = Math.cos(aimYaw); q = ix; ix = -fz * q - fx * iz; iz = fx * q - fz * iz;                                  // from the screen's directions to the museum's
+    if (speed > 0) { round = rounded(ix, iz); if (round) { q = ix; ix = iz * round; iz = -q * round; } } else round = 0;
     var kv = 1 - Math.exp(-dt * 11); vel.x += (ix * speed - vel.x) * kv; vel.z += (iz * speed - vel.z) * kv;
     var bx = pos.x, bz = pos.z, pen = job && job.pen; MAP.move(pos, vel.x * dt, vel.z * dt, RADIUS); if (pen) { pos.x = clamp(pos.x, pen[0], pen[2]); pos.z = clamp(pos.z, pen[1], pen[3]); }
     var went = dt > 0 ? Math.sqrt((pos.x - bx) * (pos.x - bx) + (pos.z - bz) * (pos.z - bz)) / dt : 0;
@@ -339,7 +360,7 @@
   job.list();
 
   WP.sound.music(true);
-  WP.museum = { who: function () { return who; }, pos: pos, keys: keys, stick: stick, job: job, put: put, turn: function (a, t) { if (a !== undefined) aimYaw = a; if (t !== undefined) tilt = t; aim(); }, face: function (a, t) { aimYaw = a; tilt = t; }, frame: function (dt) { step(dt); aim(dt); }, step: step,
+  WP.museum = { who: function () { return who; }, dressed: function () { return as_; }, pos: pos, keys: keys, stick: stick, job: job, put: put, turn: function (a, t) { if (a !== undefined) aimYaw = a; if (t !== undefined) tilt = t; aim(); }, face: function (a, t) { aimYaw = a; tilt = t; }, frame: function (dt) { step(dt); aim(dt); }, step: step,
     look: function (v) { free = v || null; aim(); renderer.render(scene, camera); }, render: function () { aim(); renderer.render(scene, camera); },
     facing: function () { return { yaw: aimYaw, tilt: tilt, far: far, held: held, reach: reach }; }, world: world, crowd: crowd, get me() { return me; }, renderer: renderer, scene: scene, camera: camera, view: view, showMap: showMap,
     info: function () { return { room: here && here.id, work: shownWork && shownWork.id, moving: moving, anim: me.anim, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, stats: world.stats, shown: Object.keys(world.shown).filter(function (k) { return world.shown[k]; }) }; } };

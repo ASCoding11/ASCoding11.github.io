@@ -481,6 +481,12 @@ body.barn #hud,body.barn #touch{visibility:hidden}
   #brLow{bottom:calc(6px + var(--sb));padding:6px 10px}.brend{gap:5px;width:min(560px,calc(100vw - 180px))}.brend .btn{min-height:40px;padding:7px 16px;font-size:15px}.brsw{gap:6px;flex-wrap:nowrap}.brsw .swatch{width:34px;height:34px}.brs{font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){#brDots i.on{animation:none}}
 /* the next building, small, while the second line is about something else */
+#gNext:not([hidden]){display:flex;align-items:center;gap:8px}
+#gnX{flex:1;min-width:0}
+#gnGo:not([hidden]){flex:none;display:flex;align-items:center;gap:4px;color:var(--ink);font-weight:900;white-space:nowrap}
+#gnGo svg{width:13px;height:13px}
+.fask{flex-direction:column;align-items:stretch}
+@media (max-height:430px){.acts.col.fask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-content:stretch}.fask .btn{font-size:13px;padding:8px 10px;white-space:normal}}
 #gNext{font-size:12px;line-height:1.25;font-weight:800;color:var(--ink-2);padding:0 2px}
 #objRow[hidden]~#gNext[hidden]~#jRow{border-top:0;padding-top:0}
 /* the button the goal is about (light() in game.js), and the row it wants in the panel */
@@ -521,7 +527,7 @@ body.barn #hud,body.barn #touch{visibility:hidden}
       <div class="chip" id="obj" data-noi18n>
         <div id="objRow"><div id="objList"></div><div id="guide" hidden><span id="gTxt"></span><svg viewBox="0 0 24 24" id="gArr"><path d="M12 2l7 18-7-4-7 4z" fill="#1d2b44"/></svg></div></div>
         <div id="goal" hidden><div id="gRow"><span id="goalX"></span><b id="goalP">0%</b></div><div class="bar"><i id="goalBar"></i></div></div>
-        <div id="gNext" hidden></div>
+        <div id="gNext" hidden><span id="gnX"></span><span id="gnGo" hidden><span id="gnT"></span><svg viewBox="0 0 24 24" id="gnArr"><path d="M12 2l7 18-7-4-7 4z" fill="currentColor"/></svg></span></div>
         <div id="jRow" hidden><button id="jobLn" class="tj-line" type="button" title="Today's jobs (J)" data-no-ad-refresh hidden></button></div>
       </div>
     </div>
@@ -591,7 +597,7 @@ body.barn #hud,body.barn #touch{visibility:hidden}
     <div class="card">
       <div class="hero"><div class="burst"></div><h1>Idle Garage Tycoon</h1><p>Start with a rusty one-bay garage and one old hatchback. Build it into a hypercar empire.</p></div>
       <div class="mini">
-        <div class="keys kbonly"><kbd>W A S D</kbd> walk or drive · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump / drift · <kbd>E</kbd> use, hold to work · <kbd>F</kbd> leave a car · <kbd>R</kbd> reset car · move the mouse to look · <kbd>Tab</kbd> hold for the cursor · <kbd>B</kbd> business · <kbd>C</kbd> cars</div>
+        <div class="keys kbonly"><kbd>W A S D</kbd> walk · move the mouse to look · hold <kbd>E</kbd> to work</div>
         <p>Fix customers' cars, step on the glowing pads to build, hire staff so the shop runs without you, then collect, customize and race your cars.</p>
         <div class="acts"><div id="tLang"><div data-lang-toggle></div></div><button class="btn gold" id="play" type="button" style="font-size:17px;padding:12px 26px">Play</button></div>
       </div>

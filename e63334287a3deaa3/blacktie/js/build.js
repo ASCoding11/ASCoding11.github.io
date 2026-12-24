@@ -68,7 +68,7 @@
   B.reset = function () {
     B.lite = RP.R.qname === 'low';   // the makers of small things give Low plainer shapes: the same places, fewer triangles
     B.buckets = {}; B.handles = {}; B.chunks = {}; B.chunkList = []; B.meshes = []; B.instanced = []; B.tris = 0; B.cls = 'shell';
-    B.crowns = {}; B.shades = {}; B.cells = []; B.land = null; RP.Open.reset(); B.farTown = null; B.farLand = null; B.midLand = null; B.rings = []; B.patches = []; B.hills = []; B.low = {}; B.places = [];
+    B.crowns = {}; B.strips = []; B.shades = {}; B.cells = []; B.land = null; RP.Open.reset(); B.farTown = null; B.farLand = null; B.midLand = null; B.rings = []; B.patches = []; B.hills = []; B.low = {}; B.places = [];
   };
   function chunkOf(cx, cz) {
     var k = cx + '|' + cz, c = B.chunks[k];
@@ -158,11 +158,12 @@
     // UVs: u along the face, v up the face (metres / us), world-anchored v so stacked boxes line up
     var v0 = y0 / us, v1 = y1 / us, uw = w / us, ud = d / us;
     if (opts.fitUV) { v0 = 0; v1 = opts.fitUV[1]; uw = ud = opts.fitUV[0]; }
-    if (!opts.noSides) {
-      B.quad(bk, p[3], p[2], p[6], p[7], [0, v0, uw, v0, uw, v1, 0, v1], cb, cb, col, col);   // +z (front)
-      if (!opts.noBack) B.quad(bk, p[1], p[0], p[4], p[5], [0, v0, uw, v0, uw, v1, 0, v1], cb, cb, col, col);   // -z
-      if (!opts.noEnds) B.quad(bk, p[2], p[1], p[5], p[6], [0, v0, ud, v0, ud, v1, 0, v1], cb, cb, col, col);   // +x
-      if (!opts.noEnds) B.quad(bk, p[0], p[3], p[7], p[4], [0, v0, ud, v0, ud, v1, 0, v1], cb, cb, col, col);   // -x
+    if (!opts.noSides) {   // (noEnds: the two ends along x, or along z if it says 'z', aren't drawn)
+      var ez = opts.noEnds === 'z', ex = opts.noEnds && !ez;
+      if (!ez) B.quad(bk, p[3], p[2], p[6], p[7], [0, v0, uw, v0, uw, v1, 0, v1], cb, cb, col, col);   // +z (front)
+      if (!ez && !opts.noBack) B.quad(bk, p[1], p[0], p[4], p[5], [0, v0, uw, v0, uw, v1, 0, v1], cb, cb, col, col);   // -z
+      if (!ex) B.quad(bk, p[2], p[1], p[5], p[6], [0, v0, ud, v0, ud, v1, 0, v1], cb, cb, col, col);   // +x
+      if (!ex) B.quad(bk, p[0], p[3], p[7], p[4], [0, v0, ud, v0, ud, v1, 0, v1], cb, cb, col, col);   // -x
     }
     if (!opts.noTop) {
       var tk = opts.topMat ? bucket(opts.topMat, x, z, opts.cls || opts.flags) : bk, ts = opts.topUvs || us;
@@ -247,6 +248,7 @@
       }
       row.v = dist / us; row.x = p.x; row.z = p.z; row.nx = nx; row.nz = nz; R.push(row);
     }
+    B.strips.push(R.map(function (r) { return [(r[0].x + r[m - 1].x) / 2, (r[0].z + r[m - 1].z) / 2, Math.hypot(r[0].x - r[m - 1].x, r[0].z - r[m - 1].z) / 2]; }));   // (nothing grows on it: grass.js)
     var last = null, base = 0;
     function put(h, i) {
       var row = R[i], up = R[Math.min(R.length - 1, i + 1)], dn = R[Math.max(0, i - 1)], b0 = h.b.n;

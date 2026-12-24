@@ -49,10 +49,10 @@ function half(v) {
 // the whole run, so they line up.
 // (a building that a hand-made one stands in for, D.cut, keeps its place in the list but gets no walls and no roof. A cut is one
 // building, { x, z: its tile from this one, b: its number }, or every building whose middle (bX, its footprint's) is in a circle, { x, z, r }, from this tile's middle)
-function gone(D, dx, dz, b, x, z) { for (var i = 0; i < D.cut.length; i++) { var c = D.cut[i]; if (c.b == null ? Math.hypot(c.x - x, c.z - z) < c.r : c.b === b && c.x === dx && c.z === dz) return true; } return false; }
+function gone(D, dx, dz, b, x, z) { for (var i = 0; i < D.cut.length; i++) { var c = D.cut[i]; if (c.b == null ? Math.hypot(c.x - x, c.z - z) < c.r : c.b === b && c.x === dx && c.z === dz) return c.gone ? 2 : 1; } return 0; }   // (2: nothing stands there now, it shades nobody)
 function skipped(t, D) {
   var S = null, b; if (!D.cut || !D.cut.length) return null;
-  for (b = 0; b < t.n_bI; b++) if (gone(D, 0, 0, b, t.bX[b * 2] * Q, t.bX[b * 2 + 1] * Q)) (S = S || {})[b] = 1;
+  for (b = 0; b < t.n_bI; b++) { var g = gone(D, 0, 0, b, t.bX[b * 2] * Q, t.bX[b * 2 + 1] * Q); if (g) (S = S || {})[b] = g; }
   return S;
 }
 // the roofs of what a hand-made one stands in for, so that it gets the same: eight numbers each: x, z of its middle, height, m2, what it is covered with, its colour (landmarks.js)
@@ -170,12 +170,12 @@ function seams(t, K) {
 }
 function ground(t, K) {
   var nv = 0, ni = 0, i, j; for (i = 0; i < t.n_gC; i++) { nv += t.gC[i * 2]; ni += t.gC[i * 2 + 1]; }
-  if (K && t.rim.length) { t.gone = new Uint8Array(t.n_cX); for (i = 0; i < t.n_cX; i++) if (t.cK[i] === 0 && rimmed(t, K, t.cX[i * 4], t.cX[i * 4 + 1], t.cX[i * 4 + 2], t.cX[i * 4 + 3])) t.gone[i] = 1; }
+  if (K) { t.gone = new Uint8Array(t.n_cX); for (i = 0; i < t.n_cX; i++) if (t.cK[i] === 0 && (t.rim.length && rimmed(t, K, t.cX[i * 4], t.cX[i * 4 + 1], t.cX[i * 4 + 2], t.cX[i * 4 + 3]) || loose(t, K, t.cX[i * 4], t.cX[i * 4 + 1], t.cX[i * 4 + 2], t.cX[i * 4 + 3]))) t.gone[i] = 1; }
   if (K && t.stripped) { t.gone = t.gone || new Uint8Array(t.n_cX); for (i = 0; i < t.n_cX; i++) if (t.cK[i] === 0) { var mx = (t.cX[i * 4] + t.cX[i * 4 + 2]) / 64 + 256, mz = (t.cX[i * 4 + 1] + t.cX[i * 4 + 3]) / 64 + 256, on = 0; for (j = 0; j < 4; j++) { var kx = Math.floor(mx + [2, -2, 0, 0][j]), kz = Math.floor(mz + [0, 0, 2, -2][j]); if (K[kz * 512 + kx] === 0) on++; } if (on === 4) t.gone[i] = 1; } }   // (a curb with road all round it)
   var nc = t.n_cX, more = K ? seams(t, K) : []; nc += more.length / 5; nv += nc * 4; ni += nc * 6;
   var buf = new ArrayBuffer(nv * 12), I = new Int16Array(buf), U = new Uint16Array(buf), N = new Int8Array(buf), X = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), v = 0, x = 0, rv = 0, ri = 0;
   for (i = 0; i < t.n_gC; i++) {
-    var n = t.gC[i * 2], m = t.gC[i * 2 + 1], k = t.flat[i] ? 0 : t.gK[i * 2], code = k * 256 + t.gK[i * 2 + 1], y = Math.round(GY[k] * 64), cr = area(t.gX, rv, t.gI[ri], t.gI[ri + 1], t.gI[ri + 2]);
+    var n = t.gC[i * 2], m = t.gC[i * 2 + 1], k = t.flat[i] ? t.flat[i] > 1 ? 19 : 0 : t.gK[i * 2], code = k * 256 + t.gK[i * 2 + 1], y = k === 19 ? 0 : Math.round(GY[k] * 64), cr = area(t.gX, rv, t.gI[ri], t.gI[ri + 1], t.gI[ri + 2]);
     for (j = 0; j < m; j += 3) { X[x++] = v + t.gI[ri + j]; X[x++] = v + t.gI[ri + j + (cr < 0 ? 1 : 2)]; X[x++] = v + t.gI[ri + j + (cr < 0 ? 2 : 1)]; }
     for (j = 0; j < n; j++, v++) { I[v * 6] = t.gX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.gX[(rv + j) * 2 + 1]; U[v * 6 + 3] = code; N[v * 12 + 9] = 127; }
     rv += n; ri += m;
@@ -223,7 +223,7 @@ function heights(t, D) {
           p = s === 0 ? ax : s === 1 ? bx : cx; y0 = s === 0 ? az : s === 1 ? bz : cz; q = s === 0 ? bx : s === 1 ? cx : ax; y1 = s === 0 ? bz : s === 1 ? cz : az;
           if ((y0 <= z && y1 >= z) || (y1 <= z && y0 >= z)) { if (Math.abs(y1 - y0) < 1e-6) { lo = Math.min(lo, p, q); hi = Math.max(hi, p, q); } else { var w = p + (q - p) * (z - y0) / (y1 - y0); lo = Math.min(lo, w); hi = Math.max(hi, w); } }
         }
-        for (x = Math.max(0, Math.ceil(lo)), hi = Math.min(255, hi); x <= hi; x++) { if (out) { cut[z * 256 + x] = 1; L = L || new Uint16Array(65536); if (L[z * 256 + x] < y) L[z * 256 + x] = y; } else if (H[z * 256 + x] < y) { H[z * 256 + x] = y; own[z * 256 + x] = h + 1; } }
+        for (x = Math.max(0, Math.ceil(lo)), hi = Math.min(255, hi); x <= hi; x++) { if (out) { cut[z * 256 + x] = 1; if (out === 2) continue; L = L || new Uint16Array(65536); if (L[z * 256 + x] < y) L[z * 256 + x] = y; } else if (H[z * 256 + x] < y) { H[z * 256 + x] = y; own[z * 256 + x] = h + 1; } }
       }
     }
     rv += n; ri += m;
@@ -233,7 +233,7 @@ function heights(t, D) {
     for (r = V.getUint16(0, true); r > 0; r--) {
       out = D.cut && D.cut.length && gone(D, V.getInt8(o), V.getInt8(o + 1), V.getUint16(o + 2, true), V.getInt16(o + 4, true) / 8, V.getInt16(o + 6, true) / 8); y = V.getUint16(o + 8, true); n = V.getUint16(o + 10, true); o += 12;
       if (out && !cut) cut = new Uint8Array(65536); h = 32768 + from.length / 3; from.push(V.getInt8(o - 12), V.getInt8(o - 11), V.getUint16(o - 10, true));
-      for (; n > 0; n--, o += 3) for (j = O[o] * 256 + O[o + 1], x = j + O[o + 2]; j <= x; j++) { if (out) { cut[j] = 1; L = L || new Uint16Array(65536); if (L[j] < y) L[j] = y; } else if (H[j] < y) { H[j] = y; own[j] = h; } }
+      for (; n > 0; n--, o += 3) for (j = O[o] * 256 + O[o + 1], x = j + O[o + 2]; j <= x; j++) { if (out) { cut[j] = 1; if (out === 2) continue; L = L || new Uint16Array(65536); if (L[j] < y) L[j] = y; } else if (H[j] < y) { H[j] = y; own[j] = h; } }
     }
   }
   var F = new Uint16Array(65536); for (j = 0; j < 65536; j++) { y = L && L[j] > H[j] ? L[j] : H[j]; if (y) F[j] = half(y * Q); }
@@ -323,11 +323,14 @@ function relay(t, m) {
   });
 }
 // a roadway the City's map doesn't show, as something lies over it: the drive's southbound side by Carl Schurz Park is under the park's promenade, and here its lanes ran over the lawn.
-// The ground along the line becomes road [half its width, x, z, x, z ...]. Curbs come by themselves (seams)
-var STRIP = [[5, 2221.7, -3281, 2222, -3289.8, 2222.5, -3301.8, 2222.9, -3313.8, 2222.8, -3337.8, 2222.4, -3361.8, 2221.1, -3385.7, 2219, -3409.6, 2216.6, -3433.5, 2213.1, -3457.3, 2209.1, -3480.9, 2206.8, -3492.7, 2203.9, -3506.5, 2197.4, -3519.7, 2191.5, -3530.2, 2185.7, -3540.7]];
+// The ground along the line becomes road [half its width (below nought: islands become road too), x, z, x, z ...]. Curbs come by themselves (seams)
+// First Avenue before the United Nations, 42nd to 47th: the map has the lid of the tunnel under it as lots and lawns; measured on aerial photos
+// Second Avenue between 36th and 37th: lots, islands and curbs of the tunnel's road, which runs below it
+var STRIP = [[-10.5, 1421.4, 645, 1421.4, 669.6], [9.8, 1649.9, -118, 1650.2, -87, 1650.2, 128], [10.2, 1650.2, 127, 1651.4, 140, 1651.6, 188], [4.2, 1657.4, 187, 1658.6, 199],
+  [5, 2221.7, -3281, 2222, -3289.8, 2222.5, -3301.8, 2222.9, -3313.8, 2222.8, -3337.8, 2222.4, -3361.8, 2221.1, -3385.7, 2219, -3409.6, 2216.6, -3433.5, 2213.1, -3457.3, 2209.1, -3480.9, 2206.8, -3492.7, 2203.9, -3506.5, 2197.4, -3519.7, 2191.5, -3530.2, 2185.7, -3540.7]];
 function strip(t, x0, z0) {
   STRIP.forEach(function (L) {
-    var w = L[0], n = (L.length - 1) / 2, E = [], i, j, k, r; for (i = 0; i < n; i++) {   // both edges, mitred by the direction from the point before to the one after
+    var w = Math.abs(L[0]), n = (L.length - 1) / 2, E = [], i, j, k, r; for (i = 0; i < n; i++) {   // both edges, mitred by the direction from the point before to the one after
       var p = Math.max(0, i - 1) * 2 + 1, q = Math.min(n - 1, i + 1) * 2 + 1, dx = L[q] - L[p], dz = L[q + 1] - L[p + 1], l = Math.hypot(dx, dz) / w; E.push([(L[i * 2 + 1] - x0 - 128 - dz / l) * 64, (L[i * 2 + 2] - z0 - 128 + dx / l) * 64, (L[i * 2 + 1] - x0 - 128 + dz / l) * 64, (L[i * 2 + 2] - z0 - 128 - dx / l) * 64]);
     }
     if (!E.some(function (e) { return Math.abs(e[0]) < 9500 && Math.abs(e[1]) < 9500; })) return;
@@ -339,7 +342,7 @@ function strip(t, x0, z0) {
     quads.forEach(function (q) { var s = 0; for (var h = 0; h < 4; h++) { var a = q[h], b = q[(h + 1) % 4]; s += a[0] * b[1] - b[0] * a[1]; } if (s < 0) q.reverse(); });
     for (r = 0; r < t.n_gC; r++) {
       var nv = t.gC[r * 2], ni = t.gC[r * 2 + 1], kd = t.gK[r * 2], V = [], J = [], any = false;
-      for (j = 0; kd !== 0 && kd !== 8 && j < ni; j += 3) {
+      for (j = 0; kd !== 0 && (kd !== 8 || L[0] < 0) && j < ni; j += 3) {
         var T = [0, 1, 2].map(function (h) { var a = (rv + t.gI[ri + j + h]) * 2; return [t.gX[a], t.gX[a + 1]]; }), F = [T], cut = false;
         quads.forEach(function (q) {
           var G = []; F.forEach(function (P) {
@@ -363,14 +366,14 @@ function strip(t, x0, z0) {
 // islands that are only paint (flat.js, [x, z, degrees, how] each): the ground there lies level with the road and has no curb. What the ground
 // is stays 'island' for everybody who asks (nobody parks there), only t.low has a 1 for each such half metre. Gives their paint as lines [x0, z0, x1, z1, width, kind]
 function painted(t, m) {
-  var F = m.flat, out = [], i, j, r, rv = 0, ri = 0, D = 64; t.flat = {}; t.rim = []; if (!F) return null;
+  var F = m.flat, out = [], i, j, r, rv = 0, ri = 0, D = 64; t.flat = {}; t.rim = []; if (!F) return null; var tan = [], near;
   for (r = 0; r < t.n_gC; r++) {
     var n = t.gC[r * 2], c = t.gC[r * 2 + 1], hit = -1; if (t.gK[r * 2] === 8) for (i = 0; i < F.length && hit < 0; i += 4) { var x = (F[i] / 10 - 128) * D, z = (F[i + 1] / 10 - 128) * D; for (j = 0; j < c; j += 3) {
       var a = (rv + t.gI[ri + j]) * 2, b = (rv + t.gI[ri + j + 1]) * 2, d = (rv + t.gI[ri + j + 2]) * 2, s = function (p, q) { return (t.gX[q] - t.gX[p]) * (z - t.gX[p + 1]) - (t.gX[q + 1] - t.gX[p + 1]) * (x - t.gX[p]) >= 0; }, u = s(a, b); if (u === s(b, d) && u === s(d, a)) { hit = i; break; } } }
-    if (hit >= 0) { t.flat[r] = 1; lines(rv, ri, c, F[hit + 2] * Math.PI / 180, F[hit + 3]); }
+    if (hit >= 0) { t.flat[r] = F[hit + 3] === 4 ? 2 : 1; lines(rv, ri, c, F[hit + 2] * Math.PI / 180, F[hit + 3]); }
     rv += n; ri += c;
   }
-  if (t.rim.length) curbs();
+  if (tan.length) near = finder(tan); if (t.rim.length) curbs();
   // the band of curb round it goes too. A curb is a piece of ground of its own and may run on round a real island: what lies along the paint and
   // not along anything raised becomes road, long triangles cut up for it
   function curbs() {
@@ -394,7 +397,7 @@ function painted(t, m) {
     }
     function add(L, kind, turn, flat) {   // a new piece of ground from triangles
       var at = new Map(), X = [], I = [], E = new Map(); L.forEach(function (T) { for (var h = 0; h < 6; h += 2) { var x = Math.round(T[h] * D), z = Math.round(T[h + 1] * D), key = x * 65536 + z, w = at.get(key); if (w === undefined) { at.set(key, w = X.length / 2); X.push(x, z); } I.push(w); } });
-      if (flat) { t.flat[first + NC.length / 2] = 1; edges(I, function (w) { return [X[w * 2] / D, X[w * 2 + 1] / D]; }); } NC.push(X.length / 2, I.length); NK.push(kind, turn); X.forEach(function (w) { NX.push(w); }); I.forEach(function (w) { NI.push(w); });
+      if (flat) { t.flat[first + NC.length / 2] = tan.length && near(X[0] / D, X[1] / D, 0.6) ? 2 : 1; edges(I, function (w) { return [X[w * 2] / D, X[w * 2 + 1] / D]; }); } NC.push(X.length / 2, I.length); NK.push(kind, turn); X.forEach(function (w) { NX.push(w); }); I.forEach(function (w) { NI.push(w); });
     }
     function edges(I, p) { var E = new Map(), i; for (i = 0; i < I.length; i++) { v = I[i]; q = I[i % 3 === 2 ? i - 2 : i + 1]; k = v < q ? v * 65536 + q : q * 65536 + v; E.set(k, (E.get(k) || 0) + 1); } E.forEach(function (w, k) { if (w > 1) return; var a = p(Math.floor(k / 65536)), b = p(k % 65536); rim.push(a[0], a[1], b[0], b[1]); }); }
     rv = ri = 0; for (r = 0; r < first; r++) {
@@ -403,6 +406,8 @@ function painted(t, m) {
           var T = []; for (i = 0; i < 3; i++) { v = (rv + t.gI[ri + j + i]) * 2; T.push(t.gX[v] / D, t.gX[v + 1] / D); }
           var hot = false; for (i = 0; i < 6 && !hot; i += 2) { var w = (i + 2) % 6, m2 = Math.ceil(Math.hypot(T[w] - T[i], T[w + 1] - T[i + 1])) || 1; for (k = 0; k < m2 && !hot; k++) { ex = T[i] + (T[w] - T[i]) * k / m2; ez = T[i + 1] + (T[w + 1] - T[i + 1]) * k / m2; hot = !far(ex, ez) && paint(ex, ez, 0.5); } }
           q = hot ? sort(T, S) : 0; if (q >= 0) S[q].push(T); if (q) some = true; }
+        if (some && S[0].length) {   // what is left of the curb and hangs on nothing raised, only scraps at the tip of the paint (under 2 square metres): paint too
+          var ar = 0, own = true; S[0].forEach(function (T) { ar += Math.abs((T[2] - T[0]) * (T[5] - T[1]) - (T[4] - T[0]) * (T[3] - T[1])) / 2; own = own && !raised(T[0], T[1], 0.3) && !raised(T[2], T[3], 0.3) && !raised(T[4], T[5], 0.3); }); if (own && ar < 2) { S[1] = S[1].concat(S[0]); S[0] = []; } }
         if (some) { var turn = t.gK[r * 2 + 1]; if (S[1].length) add(S[1], 8, turn, true); if (S[0].length) add(S[0], 2, turn, false); t.gK[r * 2] = 0; for (j = 0; j < c; j++) t.gI[ri + j] = 0; } }
       rv += n; ri += c;
     }
@@ -413,12 +418,12 @@ function painted(t, m) {
   function lines(rv, ri, c, ang, how) {
     var E = new Map(), R = [], j, k, len = 0, ar = 0, ox = m.tx * 256 + 128, oz = m.tz * 256 + 128; for (j = 0; j < c; j++) { var a = t.gI[ri + j], b = t.gI[ri + (j % 3 === 2 ? j - 2 : j + 1)]; k = a < b ? a * 65536 + b : b * 65536 + a; E.set(k, (E.get(k) || 0) + 1); }
     for (j = 0; j < c; j++) {
-      a = t.gI[ri + j]; b = t.gI[ri + (j % 3 === 2 ? j - 2 : j + 1)]; if (E.get(a < b ? a * 65536 + b : b * 65536 + a) !== 1) continue; var o = t.gI[ri + (j % 3 === 0 ? j + 2 : j - 1)], x0 = t.gX[(rv + a) * 2] / D, z0 = t.gX[(rv + a) * 2 + 1] / D, x1 = t.gX[(rv + b) * 2] / D, z1 = t.gX[(rv + b) * 2 + 1] / D, L = Math.hypot(x1 - x0, z1 - z0); t.rim.push(x0, z0, x1, z1); if (L < 0.02) continue;
+      a = t.gI[ri + j]; b = t.gI[ri + (j % 3 === 2 ? j - 2 : j + 1)]; if (E.get(a < b ? a * 65536 + b : b * 65536 + a) !== 1) continue; var o = t.gI[ri + (j % 3 === 0 ? j + 2 : j - 1)], x0 = t.gX[(rv + a) * 2] / D, z0 = t.gX[(rv + a) * 2 + 1] / D, x1 = t.gX[(rv + b) * 2] / D, z1 = t.gX[(rv + b) * 2 + 1] / D, L = Math.hypot(x1 - x0, z1 - z0); t.rim.push(x0, z0, x1, z1); if (how === 4) tan.push(x0, z0, x1, z1); if (L < 0.02) continue;
       var nx = -(z1 - z0) / L, nz = (x1 - x0) / L; if ((t.gX[(rv + o) * 2] / D - x0) * nx + (t.gX[(rv + o) * 2 + 1] / D - z0) * nz < 0) { nx = -nx; nz = -nz; } R.push([x0, z0, x1, z1, nx, nz, L]); len += L; }
     for (j = 0; j < c; j += 3) ar += Math.abs(area(t.gX, rv, t.gI[ri + j], t.gI[ri + j + 1], t.gI[ri + j + 2])) / D / D / 2; var wide = 2 * ar / (len || 1); if (!how || wide < 0.12) return;
     var kind = how === 2 ? 36 : 0, w = how === 3 ? 0.12 : 0.15; R.forEach(function (e) { if (e[6] < 0.25 || Math.abs(e[0]) > 127.9 && Math.abs(e[2]) > 127.9 && e[0] * e[2] > 0 || Math.abs(e[1]) > 127.9 && Math.abs(e[3]) > 127.9 && e[1] * e[3] > 0) return; var q = -0.1;   // (the band of curb was taken off the City's outline)
       out.push(e[0] + e[4] * q + ox, e[1] + e[5] * q + oz, e[2] + e[4] * q + ox, e[3] + e[5] * q + oz, w, kind); });
-    if (wide < 0.45) return; var p = how === 3 ? 2.4 : Math.min(5, 2.6 + wide * 0.5), sw = how === 3 ? 0.2 : 0.3, ux = Math.cos(ang), uz = Math.sin(ang), lo = 1e9, hi = -1e9, off = -uz * ox + ux * oz; R.forEach(function (e) { for (var i = 0; i < 4; i += 2) { var v = -uz * e[i] + ux * e[i + 1] + off; lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+    if (wide < 0.45 || how === 4) return; var p = how === 3 ? 2.4 : Math.min(5, 2.6 + wide * 0.5), sw = how === 3 ? 0.2 : 0.3, ux = Math.cos(ang), uz = Math.sin(ang), lo = 1e9, hi = -1e9, off = -uz * ox + ux * oz; R.forEach(function (e) { for (var i = 0; i < 4; i += 2) { var v = -uz * e[i] + ux * e[i + 1] + off; lo = Math.min(lo, v); hi = Math.max(hi, v); } });
     for (var v = Math.ceil(lo / p) * p; v < hi; v += p) {
       var H = []; R.forEach(function (e) { var a = -uz * e[0] + ux * e[1] + off - v, b = -uz * e[2] + ux * e[3] + off - v; if (a < 0 === b < 0) return; var f = a / (a - b); H.push(ux * (e[0] + (e[2] - e[0]) * f) + uz * (e[1] + (e[3] - e[1]) * f)); }); H.sort(function (a, b) { return a - b; });
       for (j = 0; j + 1 < H.length; j += 2) if (H[j + 1] - H[j] > 0.4) { var g = v - off; out.push(ux * (H[j] - 0.1) - uz * g + ox, uz * (H[j] - 0.1) + ux * g + oz, ux * (H[j + 1] + 0.1) - uz * g + ox, uz * (H[j + 1] + 0.1) + ux * g + oz, sw, kind); }
@@ -434,7 +439,8 @@ var AWAY = [1.4, 0.8, 0.85, 0, 0.95, 1.95, 1.7, 0, 0.85, 1.1, 0.85, 0.85, 1.05, 
 function ashore(t, K, P, x0, z0) {
   var all = [], k, i, h; for (k in P) if (+k < 17 && +k !== 3) for (i = 0; i < P[k].length; i += 6) if (!off(k, P[k][i], P[k][i + 2], P[k][i + 1])) all.push(P[k][i], P[k][i + 2], +k ? 1 : 1.7);
   function on(x, z) { return t.low && t.low[Math.floor((z - z0) * 2) * 512 + Math.floor((x - x0) * 2)]; }
-  function off(k, x, z, y) { return on(x, z) || +k !== 3 && y < 1 && what(x, z) === 0 && what(x + 0.8, z) === 0 && what(x - 0.8, z) === 0 && what(x, z + 0.8) === 0 && what(x, z - 0.8) === 0; }
+  function bare(x, z) { return what(x, z) === 0 || on(x, z); }   // (paint is road)
+  function off(k, x, z, y) { return on(x, z) || +k !== 3 && y < 1 && bare(x, z) && bare(x + 0.8, z) && bare(x - 0.8, z) && bare(x, z + 0.8) && bare(x, z - 0.8); }
   function what(x, z) { var X = Math.floor((x - x0) * 2), Z = Math.floor((z - z0) * 2); return X < 0 || Z < 0 || X > 511 || Z > 511 ? 255 : K[Z * 512 + X]; }
   for (k in P) {
     var A = P[k], out = [], some = false; if (+k > 16 || +k === 7) continue;
@@ -453,6 +459,11 @@ function ashore(t, K, P, x0, z0) {
 function rimmed(t, K, x0, z0, x1, z1) {
   var mx = (x0 + x1) / 128, mz = (z0 + z1) / 128, L = Math.hypot(x1 - x0, z1 - z0) || 1, nx = (z1 - z0) / L, nz = -(x1 - x0) / L, s, k, c; if (!(t.near = t.near || finder(t.rim))(mx, mz, 0.3)) return false;
   for (s = -0.6; s < 0.7; s += 0.3) { c = Math.floor((mz + nz * s + 128) * 2) * 512 + Math.floor((mx + nx * s + 128) * 2); k = K[c]; if (k !== undefined && !t.low[c] && k < 20 && GY[k] > 0.1) return false; } return true;
+}
+// a curb the City's list still has though the ground there is road on both sides, along two thirds of it at least (seams() puts back what a real edge needs)
+function loose(t, K, x0, z0, x1, z1) {
+  var L = Math.hypot(x1 - x0, z1 - z0) || 1, nx = (z1 - z0) / L, nz = -(x1 - x0) / L, u, s, q, X, Z, c, up, n; for (s = -1; s < 2; s += 2) { for (n = 0, u = 0.15; u < 0.9; u += 0.35) { for (up = 0, q = 0.55; q < 1; q += 0.35) {
+    X = Math.floor(((x0 + (x1 - x0) * u) / 64 + nx * s * q + 128) * 2); Z = Math.floor(((z0 + (z1 - z0) * u) / 64 + nz * s * q + 128) * 2); if (X < 0 || Z < 0 || X > 511 || Z > 511) return false; c = Z * 512 + X; if (K[c] !== 0 && !(t.low && t.low[c])) up = 1; } n += up; } if (n > 1) return false; } return true;
 }
 // is a point within d (up to 4) metres of one of the lines R [x0, z0, x1, z1 ...]? By squares of 4 m, so that asking is quick
 function finder(R) {
