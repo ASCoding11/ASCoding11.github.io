@@ -432,6 +432,666 @@ Masak lemak cili api|masak lemak cili padi|gulai lemak cili api|masak lemak
 Laing|spicy laing|gising gising|kinunot|sinilihan
 Dynamite lumpia|dinamita lumpia|dynamite sticks|dynamite cheese sticks|dynamite
 Kaldereta|caldereta|spicy caldereta|kalderetang kambing
+Phaal|phall
+Rogan josh
+Bhuna
+Chana masala
+Chicken 65
+Chilli chicken
+Vada pav
+Mango pickle
+Lime pickle
+Chilli pickle
+Tamarind chutney
+Garam masala
+Curry powder
+Chili powder
+Gochugaru
+Bird's eye chili|thai chili|birds eye chili
+Thai chili pepper
+Long hot peppers
+Poblano
+Anaheim pepper
+Ancho
+Mulato
+Piquin
+Peppadew
+Pepperoncini
+Shishito peppers
+Bishop's crown
+Lemon drop pepper
+Cumari
+Fatalii
+Madame Jeanette
+Jwala chili
+Byadgi chili
+Bhut jolokia
+Chocolate bhutlah
+Apollo pepper
+Tabasco pepper sauce
+Cholula
+Valentina
+Tapatio
+Crystal hot sauce
+Louisiana hot sauce
+Texas Pete
+El Yucateco
+Grace hot pepper sauce
+Mad Dog
+Da Bomb
+Blair's
+Chili crisp
+Sambal
+Nuoc cham with chili
+XO sauce
+Hot bean paste
+Chili bean sauce
+Nduja
+Peperonata
+Diavola pizza|pizza diavola
+Penne arrabbiata
+Spaghetti aglio olio e peperoncino
+Puttanesca
+Pasta all'amatriciana
+Pepperoni
+Jambalaya
+Gumbo
+Andouille
+Chili dog
+Chili cheese fries
+Enchiladas rojas
+Enchiladas verdes
+Chilaquiles
+Birria
+Mole
+Adobo
+Spicy tuna tostada
+Aguachile
+Camarones a la diabla style
+Michelada
+Bloody Mary
+Spicy margarita
+Jalapeno margarita
+Elote with chili
+Spicy Doritos
+Doritos Flamin Hot
+Hot fries
+Lays flamas
+Pringles hot and spicy
+Chili cheese
+Sabritas
+Ruffles flamin hot
+Paqueta
+Chili lime chips
+Hot pickled eggs
+Pepperoncini pickles
+Hot sauce chips
+Chili gummies
+Spicy gummies
+Red hots
+Cinnamon candy
+Paqui one chip|one chip challenge
+Fire chips
+Spicy ramen
+Shin ramyun
+Jin ramen spicy
+Samyang
+Spicy chicken sandwich
+Nashville hot tenders
+Hot chicken
+KFC hot and spicy
+Dragon wings
+Spicy chili crisp noodles
+Sichuan noodles
+Sichuan chicken
+Sichuan fish
+Sichuan dumplings
+Twice cooked pork
+Spicy crayfish noodles
+Chili garlic noodles
+Chairman Mao's red pork
+Hunan fish head with chopped chilies
+Spicy rabbit head
+Spicy eggplant
+Spicy cucumber salad
+Hot and spicy beef
+Szechuan shrimp
+Orange chicken spicy
+Spicy pork belly
+Kimchi jjigae
+Jjamppong
+Buldak chicken
+Haemul pajeon spicy
+Bibimbap
+Bibim naengmyeon
+Jungle curry
+Som tam|papaya salad
+Thai chili sauce
+Sriracha chicken
+Pho with chili
+Vietnamese chili sauce
+Chili lemongrass tofu
+Nasi lemak
+Mee goreng
+Mie goreng
+Curry laksa
+Assam laksa
+Chilli pan mee
+Chili crab sauce
+Pepper steak
+Peppercorn sauce
+Steak au poivre
+Philadelphia pepper pot
+Curry goat
+Curry chicken
+Roti with curry
+Pepper sauce
+Trinidad pepper sauce
+Jamaican hot sauce
+Pepper shrimp
+Jerk pork
+Brown stew chicken
+Chicken suya|suya
+Jollof rice
+Egusi soup
+Nkatenkwan
+Kontomire stew
+Doro wat
+Shiro
+Sik sik wat
+Piri piri
+Chakalaka relish
+Peri peri sauce
+Chermoula
+Shakshuka
+Merguez
+Spicy hummus
+Harissa chicken
+Muhammara
+Shatta
+Spicy falafel
+Doner with chili sauce
+Chilli sauce
+Garlic chili sauce
+Csabai sausage
+Ajvar spicy
+Patatas a la riojana
+Romesco
+Hot mustard
+English mustard
+Dijon mustard
+Wasabi peas
+Spicy tuna
+Spicy salmon roll
+Dynamite roll
+Dragon roll
+Tuna tartare spicy
+Spicy miso ramen
+Tantanmen
+Karaage spicy
+Mapo don
+Kara kara
+Curry bread
+Spicy curry udon
+Jalapeno cheese dip
+Stuffed jalapenos
+Atomic buffalo turds|abts
+Rotel dip
+Buffalo sauce
+Chipotle mayo
+Sriracha mayo
+Spicy chili oil dumplings
+Spicy beef jerky
+Spicy sausage
+Spicy meatballs
+Spicy shrimp
+Spicy chicken
+Spicy noodles
+Spicy rice
+Spicy tofu soup
+Spicy mac and cheese
+Spicy nachos
+Spicy chili beans
+Refried beans with chili
+Spicy black bean soup
+Spicy lentils
+Spicy chickpeas
+Spicy peanut sauce
+Spicy almonds
+Chili roasted nuts
+Bombay mix
+Chakli
+Chivda
+Masala dosa
+Rasam
+Sambar
+Kozhi varutha curry
+Chicken chukka
+Mutton curry
+Andhra mutton
+Kolkata biryani
+Fish curry Kerala
+Bengali fish curry
+Chingri malai curry
+Kosha mangsho
+Aloo dum
+Phuchka
+Momos with chili sauce
+Thukpa
+Sha phaley
+Ema datshi chili cheese
+Spicy cheese
+Habanero cheese
+Ghost pepper cheese
+Hot cheese
+Chili hot chocolate
+Spicy mango
+Spicy pineapple
+Spicy watermelon
+Chili mango candy
+Tamarind candy
+Pulparindo
+Chamoy
+Spicy salt
+Old Bay
+Creole seasoning
+Tony Chachere's
+Chili garlic paste
+Sambal paste
+Harissa paste
+Red curry paste
+Green curry paste
+Jerk paste spicy
+Fire cider
+Spicy pickled radish
+Spicy kimchi noodles
+Spicy seaweed snacks
+Spicy dried fish
+Spicy dried squid
+Hot crab legs
+Cajun crab
+Cajun corn
+Cajun wings
+Cajun sausage
+Cajun rice
+Lemon pepper wings
+Honey sriracha wings
+Korean wings
+Thai chili wings
+Hot honey chicken
+Spicy pepperoni pizza
+Spicy Italian sausage
+Chorizo pizza
+Burrito with hot sauce
+Spicy quesadilla
+Taco Bell fire sauce|fire sauce packets
+Diablo sauce packets
+Volcano taco
+Spicy potato soft taco
+Hot dog with chili
+Spicy hot dog
+Texas hot wieners
+Hot link sandwich
+Spicy fried rice
+Thai fried rice spicy
+Nasi goreng
+Spicy wonton soup
+Spicy Thai soup
+Thai curry soup
+Spicy pho
+Spicy udon
+Spicy soba
+Lamb tikka
+Paneer tikka
+Fish tikka
+Tandoori fish
+Tandoori prawns
+Tandoori lamb chops
+Tandoori paneer
+Beef madras
+Prawn madras
+Chicken vindaloo with potatoes|vindaloo aloo
+Lamb jalfrezi
+Prawn jalfrezi
+Chilli garlic chicken
+Chicken chilli masala
+Chicken lollipop
+Chilli prawns Indian
+Chilli mushroom
+Szechuan chicken Indian
+Chicken 555
+Mutton rogan josh
+Kashmiri rogan josh
+Goat vindaloo
+Pork vindaloo Goan
+Goan prawn curry
+Malvani chicken
+Malvani fish curry
+Kolhapuri mutton
+Pandhra rassa
+Varhadi chicken
+Mangalorean chicken sukka
+Pandi curry
+Coorg pork curry
+Chicken kosha
+Railway mutton curry
+Kerala prawn fry
+Andhra fish curry
+Chicken 65 biryani
+Andhra biryani
+Chicken pepper fry
+Pepper mutton
+Kozhi milagu
+Milagu rasam
+Mulagu bajji
+Mysore chilli
+Puliyogare
+Tamarind rice
+Lemon rice with green chili
+Chilli idli
+Spicy chutney
+Coconut chutney with green chili
+Red chili chutney
+Thecha chutney
+Mirchi thecha
+Kanda bhaji
+Usal
+Kat
+Sev bhaji
+Pav bhaji spicy
+Chole kulche
+Amritsari chole
+Pindi chole
+Aloo sabzi
+Aloo gobi spicy
+Bharwan mirch
+Mirchi ka achar
+Fried green chilies
+Pickled green chilies
+Chilli pakora
+Chilli cheese toast
+Chilli cheese naan
+Masala omelette
+Egg bhurji
+Anda curry
+Keema pav
+Kheema samosa
+Nihari spicy
+Paya
+Bhuna gosht
+Junglee maas
+Mirchi bada
+Kachori with spicy chutney
+Pyaaz kachori
+Chaat
+Kathi roll
+Chicken kathi roll
+Kolkata chilli chicken
+Chilli garlic noodles Indian
+Triple Schezwan rice
+Chatamari
+Aloo dum Nepali
+Wai wai
+Kimchi momo
+Ema datshi Bhutanese
+Phaksha paa
+Kebab
+Reshmi kebab
+Tikka boti
+Seekh kebab roll
+Bun kebab
+Mutton karahi
+Peshawari karahi
+Sajji
+Haleem Hyderabadi
+Paya curry
+Aloo keema
+Golgappay
+Chicken tikka pizza
+Tandoori pizza
+Peri peri pizza
+Ghost pepper pizza
+Hot honey pepperoni
+Spicy chicken pizza
+Mexican pizza Taco Bell
+Spicy beef burrito
+Chili cheese burrito
+Carne asada fries
+Birria ramen
+Red chile enchiladas
+Green chile enchiladas
+Christmas style
+Firehouse chili
+Pork green chili
+Tamales rojos
+Tamales verdes
+Tamales de rajas|rajas con queso
+Rajas
+Rajas poblanas
+Chiles en nogada
+Chile toreado
+Jalapenos rellenos
+Salsa roja
+Salsa macha
+Salsa de chile pasilla
+Salsa habanera
+Pico de gallo
+Habanero salsa
+Cebollas encurtidas
+Pickled red onions with habanero
+Papadzules
+Sikil pak
+Pollo pibil
+Poc chuc
+Mole verde
+Mole amarillo
+Coloradito
+Chileatole
+Tinga de res
+Chile con carne Tex Mex
+Spicy guac
+Elote en vaso
+Chicharrones con salsa
+Chicharrones preparados
+Tostitos Hint of Jalapeno
+Doritos Spicy Nacho
+Doritos Spicy Sweet Chili
+Sweet chili Doritos
+Hot and spicy pork rinds
+Hot Takis
+Takis Dragon
+Takis Intense Nacho
+Funyuns Flamin Hot
+Chester's Flamin Hot Fries
+Munchies Flamin Hot
+Cheez-It Hot and Spicy
+Goldfish Flavor Blasted Spicy
+Lays Fiery Hot
+Kettle jalapeno chips
+Zapp's Voodoo
+Utz Red Hot
+Herr's Fire Roasted
+Indonesian chili chips
+Keripik balado
+Krupuk with sambal
+Spicy rice crackers
+Wasabi rice crackers
+Shrimp chips spicy
+Spicy squid snack
+Spicy fish skin
+Mala peanuts
+La tiao spicy strips
+Spicy konjac
+Spicy duck tongue
+Spicy duck wings
+Zhou Hei Ya
+Spicy crayfish tails
+Spicy snails
+Spicy clams
+Spicy mussels
+Chili clams
+Chilli mussels
+Spicy lobster
+Spicy crab
+Chili lobster
+Kerala crab roast
+Crab curry
+Spicy shrimp boil
+Chicken creole
+Cajun jambalaya
+Spicy shrimp pasta
+Chicken diablo
+Penne alla vodka spicy
+Calabrian chili pasta
+Nduja pasta
+Spicy sausage pasta
+Pasta alla diavola
+Spaghetti peperoncino
+Pizza with chili oil
+Spicy honey pizza
+Diavola
+Spicy salami pizza
+Chili flakes on pizza
+Crushed red pepper pizza
+Spicy tomato soup
+Spicy pumpkin soup
+Spicy chicken soup
+Spicy beef stew
+Spicy chili stew
+Goulash soup
+Hungarian paprika chicken
+Paprika pork
+Spicy pork stew
+Spicy Korean pork
+Jeyuk deopbap
+Spicy squid stir fry
+Spicy chicken stew Korean
+Andong jjimdak
+Spicy short ribs
+Galbi jjim spicy
+Spicy tofu stew
+Spicy kimchi fried rice
+Kimchi pancakes spicy
+Spicy rice cake skewers
+Cheese tteokbokki
+Spicy fish cake
+Eomuk spicy
+Spicy Korean wings
+Yangnyeom chicken
+Spicy fried chicken Korean
+Spicy cold noodles Korean
+Spicy buckwheat noodles
+Spicy Japanese curry
+Spicy ramen Japanese
+Mabo tofu Japanese
+Spicy tuna don
+Spicy salmon don
+Spicy yellowtail roll
+Spicy shrimp tempura roll
+Jalapeno yellowtail
+Spicy edamame garlic
+Spicy cucumber
+Smashed cucumber salad
+Spicy wood ear mushroom
+Spicy lotus root
+Spicy potato strips
+Hot and sour potato
+Spicy green beans
+Spicy eggplant Sichuan
+Spicy cabbage
+Hot and sour cabbage
+Spicy bok choy
+Spicy noodles Taiwanese
+Taiwanese beef noodle soup spicy
+Spicy wontons Sichuan
+Spicy dumplings
+Spicy sesame noodles
+Spicy tofu pudding
+Spicy douhua
+Sichuan spicy fish
+Pickled fish soup|suan cai yu
+Chilli fish head
+Hunan chili pork
+Hunan shrimp
+Spicy lamb skewers
+Chuan'r|chuanr
+Spicy beef skewers
+Spicy chicken skewers
+Spicy tofu skewers
+Spicy fried rice cakes
+Spicy rice noodles
+Guilin rice noodles
+Yunnan rice noodles
+Spicy hot noodles Wuhan|re gan mian
+Spicy beef tendon
+Spicy tripe
+Fuqi feipian
+Couple's lung slices
+Spicy pig ear
+Spicy cold chicken
+Spicy peanuts Sichuan
+Sichuan pepper oil
+Mala sauce
+Hot pot broth
+Chengdu hot pot
+Yuanyang hot pot
+Spicy fish hot pot
+Spicy lamb hot pot
+Spicy dry pot
+Griddle cooked chicken
+Spicy shrimp dry pot
+Spicy cauliflower dry pot
+Spicy frog
+Spicy rabbit
+Spicy duck blood
+Spicy intestines
+Spicy pork intestine
+Spicy kidney
+Thai green curry chicken
+Thai red curry duck
+Gaeng daeng
+Gaeng som pla
+Kaeng hang le
+Larb moo
+Nam tok moo
+Moo ping with jaew
+Gai yang with nam jim jaew
+Som tam Thai
+Som tam Lao
+Tam sua
+Pla kapong
+Pla rad prik
+Nam pla prik
+Phrik khi nu
+Moo pad prik gaeng
+Panang neua
+Tom yum fried rice
+Mama tom yum
+Thai basil pork
+Pad krapow moo
+Crispy pork with chili
+Spicy Thai beef salad
+Spicy seafood salad
+Spicy mango salad
+Spicy green papaya salad
+Spicy pomelo salad
+Spicy tuna salad
+Spicy chicken salad
+Spicy coleslaw
+Spicy potato salad
+Spicy deviled eggs
+Diablo shrimp
+Hellfire wings
+Death wings
+Reaper wings
+Habanero wings
+Jalapeno wings
+Chipotle wings
+Sriracha wings
+Mala wings
+Nashville hot wings
+Hot lemon pepper wings
+Atomic wings Buffalo
 
 [drop]
 

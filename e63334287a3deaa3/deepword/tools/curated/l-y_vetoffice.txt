@@ -45,3 +45,688 @@ Nail clippers
 Clipboard
 Poop sample
 Cat carrier
+
+[add]
+Veterinarian|veterinarian|doctor|animal doctor
+Vet tech|veterinary technician|vet nurse|veterinary nurse
+Vet assistant|veterinary assistant
+Office manager
+Kennel attendant
+Waiting room
+Exam room|examination room
+Exam table|examination table
+Lobby
+Reception desk
+Check-in counter
+Weighing scale|dog scale|pet scale
+Baby scale
+Elizabethan collar|e collar|cone of shame
+Inflatable collar|donut collar
+Recovery suit|surgical recovery suit
+Pet carrier|carrier|dog carrier
+Crate|dog crate
+Leash hooks
+Slip lead|slip leash
+Dog bed
+Heating pad
+Warming blanket
+Vaccines|vaccine|vaccination|vaccinations
+Rabies shot|rabies vaccine
+Distemper shot|distemper vaccine
+Parvo vaccine|parvo shot
+Bordetella vaccine|kennel cough vaccine
+Feline leukemia vaccine
+Booster shot
+Flea treatment
+Tick treatment|tick medicine
+Flea comb
+Tick remover|tick tweezers
+Flea and tick prevention
+Heartworm prevention
+Worming tablets|worm pills
+Prescription food|prescription diet|prescription pet food
+Kidney diet
+Weight loss food
+Dental chews
+Dog treats|cat treats
+Cat food|dog food
+Pill crusher
+Pill gun|pill popper|pill pusher
+Liquid medicine
+Oral syringe
+Insulin
+Steroids
+Anti-inflammatories
+Pain medication
+Sedative
+Ear mites medicine
+Eye ointment
+Ointment
+Cream
+Wound spray
+Antiseptic
+Iodine
+Rubbing alcohol|alcohol wipes
+Saline|saline solution
+Hydrogen peroxide
+Chlorhexidine
+Bandage scissors
+Scissors
+Scalpel
+Forceps
+Hemostat
+Needle|needles
+Needle holder
+Sharps container|sharps bin
+Biohazard bin
+Medical waste
+Vet wrap|self adhesive bandage
+Splint
+Sling
+Drip|iv drip|iv bag|fluids
+IV pole
+Catheter
+Feeding tube
+Oxygen cage|oxygen tank
+Incubator
+Ventilator
+Defibrillator
+Blood pressure cuff
+Pulse oximeter
+ECG machine|ekg machine
+Monitor
+Anesthesia machine
+Endotracheal tube
+Autoclave
+Sterilizer
+Operating room|surgery room|operating theatre
+Operating table
+Surgical lights
+Surgical gown
+Surgical mask
+Surgical cap
+Hair net
+Shoe covers
+Laboratory|lab
+Blood test
+Blood analyzer
+Centrifuge
+Urine sample|urine test
+Stool sample|fecal sample|fecal test
+Skin scraping
+Slides|microscope slides
+Petri dish
+Swabs|cotton swabs|q tips
+Lab results
+X-ray machine
+X-ray film|x ray images
+Lead apron
+Digital radiography
+CT scanner|ct scan
+MRI machine|mri
+Endoscope
+Dental x-ray
+Dental scaler
+Ultrasound gel
+Doppler
+Clippers for fur|hair clippers
+Nail grinder
+Nail file
+Styptic powder
+Grooming scissors
+Dog brush
+Comb
+Ear cleaning solution
+Cotton pads
+Toothpaste|pet toothpaste
+Lick mat
+Squeeze cheese
+Spray cheese
+Treat jar
+Treat pouch
+Squeaky toy
+Chew toy
+Catnip
+Pheromone diffuser|feliway|adaptil
+Calming spray
+Calming treats
+Thundershirt
+Towels for cats|cat towel
+Cat bag
+Cat litter
+Litter tray
+Water dish
+Feeding bowl
+Pet gate|baby gate
+Dog run
+Isolation ward|isolation room
+Hospital ward
+Recovery room
+Boarding kennels|boarding
+Cattery
+Pharmacy
+Medicine cabinet
+Fridge for vaccines|vaccine fridge
+Freezer
+Cold storage
+Washing machine
+Dryer
+Laundry
+Spray bottle
+Cleaning spray
+Bleach
+Paper roll|exam table paper
+Wipes
+Disinfectant wipes
+Paper cups
+Water cooler
+Coffee machine
+Vending machine
+Waiting chairs
+Benches
+Couch
+Rug
+Floor mats
+Non slip mat
+Plants
+Fake plants
+Artwork|paintings
+Pet portraits
+Wall of fame
+Brochures|leaflets|flyers
+Pet insurance leaflets
+Price list
+Notice board
+Lost pet posters
+Adoption flyers|adoption posters
+Rescue animals|shelter animals
+Donation box|donation jar
+Anatomy charts|anatomy poster
+Dog breed poster
+Cat breed poster
+Body condition chart
+Parasite poster
+Model of a dog skeleton
+Teeth chart
+Medical records|pet records|patient files
+Patient chart
+Consent form
+Forms|paperwork
+Invoice
+Receipt
+Prescription
+Payment terminal|card reader
+Cash register|till
+Printer
+Fax machine
+Telephone
+Headset
+Appointment book|appointment schedule
+Waiting list
+Reminder cards|reminder postcards
+Vaccination record|vaccine record|vaccination booklet
+Pet passport
+Health certificate
+Rabies certificate
+Microchip|microchips
+Microchip implanter
+Leashes for sale
+Retail shelf
+Pet supplies
+Pet shampoo
+Flea shampoo
+Medicated shampoo
+Conditioner
+Supplements|joint supplements
+Fish oil
+Probiotics
+Glucosamine
+Dog sweaters|dog coats
+Booties|dog boots
+Pooper scooper
+Poop bags|dog waste bags
+Waste bin
+Bins
+Hose
+Drain
+Bathing station|wash station
+Hair dryer|blow dryer
+Kennel cough
+Sick animals|sick pets
+Injured animals
+Pets|pet|patients
+Mouse|mice
+Rat|rats
+Gerbil
+Chinchilla
+Degu
+Budgie|budgerigar|parakeet
+Cockatiel
+Canary
+Finch
+Chicken|hen
+Duck
+Tortoise
+Gecko|leopard gecko
+Bearded dragon
+Iguana
+Chameleon
+Frog
+Axolotl
+Goldfish|fish
+Tarantula
+Pig|pot bellied pig|mini pig
+Sheep
+Cow
+Llama
+Alpaca
+Donkey
+Pony
+Sugar glider
+Rescue dog
+Service dog|guide dog
+Police dog
+Owner|owners|pet parent
+Family
+Children|kids
+Vet student|veterinary student
+Intern
+Volunteer
+Specialist
+Dermatologist
+Cardiologist
+Dentist|pet dentist
+Anesthesiologist
+Radiologist
+Behaviorist|animal behaviorist
+Nutritionist
+Pet groomer
+Cleaner|janitor
+Security guard
+Whining
+Meowing
+Hissing
+Howling
+Growling
+Squawking
+Wagging tail|wagging tails
+Shaking dog|trembling
+Nervous pets
+Smell|animal smell
+Fur on the floor
+Vomit|sick
+Accidents
+Blood
+Hair
+Feathers
+Cuts
+Wounds
+Broken bones
+Fleas
+Ticks
+Worms
+Ringworm
+Mites
+Ear infection
+Allergies
+Spay|spaying|spay surgery
+Neuter|neutering|castration
+Check-up|checkup|annual exam|wellness exam
+Physical exam
+Dental cleaning
+Teeth cleaning
+Tooth extraction
+Nail trim|nail trimming
+Grooming
+Bath
+Ear cleaning
+Euthanasia
+Cremation
+Urn
+Pet memorial
+Paw print keepsake
+Sympathy card
+Grief pamphlet
+Emergency
+After hours line
+Ambulance|pet ambulance
+Stretcher board
+Gurney
+Trolley|cart
+Wheelchair
+Crutches
+Hydrotherapy pool|underwater treadmill
+Physiotherapy|physical therapy
+Laser therapy
+Acupuncture
+Massage table
+Treadmill
+Balance ball
+Exercise yard|play yard
+Grass area|pee patch
+Fire hydrant|toy fire hydrant
+Front door
+Automatic door
+Doorbell
+Waiting area
+Window blinds
+Air freshener
+Air purifier
+Air conditioner|ac
+Fan
+Heater
+Ceiling lights
+Exam light
+Magnifying glass
+Head lamp
+Ophthalmoscope
+Reflex hammer
+Tape measure
+Ruler
+Stopwatch
+Timer
+Clock on the wall
+Whiteboard
+Marker|markers
+Sticky notes|post it notes
+Stapler
+Paper clips
+Folders
+Filing cabinet
+Laptop
+Tablet|ipad
+Mouse pad
+Keyboard
+Monitor screen|screen
+TV|television
+Radio
+Music
+Wi-Fi sign
+Lollipops|candy
+Dog bowl of water
+Mints
+Stickers
+Coloring books
+Kids corner
+Magazine rack
+Sign-in sheet
+Name badge
+Uniform
+Stethoscope around the neck
+Vet coat|white coat
+Rubber boots|wellies
+Apron
+Goggles|safety glasses
+Face shield
+Latex gloves|nitrile gloves
+Thick gloves|bite gloves|handling gloves
+Catch pole|control pole
+Net
+Restraint bag
+Squeeze cage
+Dog muzzle|cat muzzle
+Blindfold for birds
+Bird cage
+Perch
+Terrarium
+Vivarium
+Heat lamp
+UV lamp
+Aquarium
+Feeding syringe
+Baby bottle|feeding bottle
+Milk replacer|puppy milk|kitten milk
+Puppy pads|pee pads|wee wee pads
+Diapers|dog diapers
+Belly band
+Bandana
+Bow
+Treat bag
+Clicker
+Whistle
+Golden retriever
+Labrador|lab dog
+German shepherd
+Poodle
+Beagle
+Bulldog
+Chihuahua
+Dachshund
+Pug
+Husky
+Corgi
+Persian cat
+Siamese cat
+Maine Coon
+Tabby cat
+Stray cat
+Barn cat
+Lamb
+Calf
+Foal
+Goose
+Turkey
+Peacock
+Pigeon
+Owl
+Hawk
+Crow
+Squirrel
+Raccoon
+Fox
+Bat
+Deer
+Wildlife
+Exotic pets
+Koi
+Snail
+Hermit crab
+Scorpion
+Python
+Corn snake
+Ball python
+Box turtle
+Red-eared slider
+Rat terrier
+Mutt
+Puppy shots
+Kitten shots
+Deworming
+Flea bath
+Skin test
+Allergy test
+Heartworm medicine
+Insulin syringe
+Glucose meter
+Thyroid test
+Urinalysis
+Biopsy
+Lump removal
+Stitches removal
+Staples
+Surgical staples
+Drain tube
+Bone saw
+Drill
+Surgical drape
+Gauze pads
+Sponges
+Cotton wool
+Adhesive tape
+Medical tape
+Ice pack
+Hot pack
+Cold compress
+Heat lamp for puppies
+Blood bank
+Blood transfusion
+Plasma
+Blood donor dog
+Blood bag
+Specimen jar
+Sample cups
+Labels
+Barcode scanner
+Label printer
+Pill counter
+Pill tray
+Pill bags|pill envelopes
+Medicine labels
+Dosage chart
+Measuring cup
+Dropper|eye dropper
+Nebulizer
+Inhaler|aerochamber
+Spacer
+Chamber for inhalers
+Cage cards
+Kennel cards
+Dog tags
+Rabies vaccine tags
+Weight chart
+Growth chart
+Wall clock
+Weighing platform
+Lift table|hydraulic table
+Stainless steel table
+Exam room door
+Hallway
+Back room
+Treatment room
+Dental suite
+Prep room
+Storage room|supply closet
+Break room|staff room
+Staff kitchen
+Bathroom|restroom|toilet
+Staff lockers|lockers
+Office
+Vet's office|clinic|animal hospital
+Pet ID card
+Membership card
+Wellness plan
+Pet insurance
+Payment plan
+Estimate|treatment estimate
+Discount sign
+Gift cards
+Online booking
+Phone call reminders
+Text reminders
+Email reminders
+Fees|vet bill
+Waiting time
+Queue|line
+Ticket number
+Bell on the counter
+Hand bell
+Sign on the door
+Opening hours sign
+Closed sign
+Open sign
+No dogs on furniture sign
+Please keep pets on leash sign
+Caution wet floor sign
+Wet floor sign
+Mop bucket
+Broom
+Dustpan
+Vacuum cleaner|vacuum
+Lint brush
+Sticky roller
+Pet hair remover
+Odor eliminator
+Enzyme cleaner
+Paper towel dispenser
+Soap dispenser
+Hand dryer
+Glove box
+Mask box
+Tissue box
+First aid kit
+Fire extinguisher
+Smoke detector
+Security camera
+Exit sign
+Emergency exit
+Alarm
+Ramp
+Stairs
+Elevator
+Steps for dogs|pet steps|pet ramp
+Dog ramp
+Waiting room bench
+Plastic chairs
+Separate cat waiting room|cat waiting area
+Dog waiting area
+Dividers
+Curtains
+Privacy screen
+Hooks
+Coat rack
+Umbrella stand
+Shoe rack
+Doormat
+Welcome mat
+Paw print stickers
+Paw print floor decals
+Dog statue
+Cat statue
+Stuffed animal|plush toy
+Teddy bear
+Model of a cat
+Model of a dog
+Ear model
+Eye model
+Joint model
+Parasite model|heartworm model
+Specimen jars of worms
+Preserved specimens
+Bones
+X-ray light box|lightbox
+Viewing screen
+Radiology room
+X-ray room
+Ultrasound probe
+Ultrasound machine|sonogram
+Clippers blade
+Shaving
+Shaved patch
+Cone collar
+Bandaged paw
+Cast on a leg
+Pet stroller
+Wagon
+Blankets for cats
+Snuffle mat
+Puzzle feeder
+Kong|kong toy
+Tennis ball|ball
+Rope toy
+Laser pointer
+Feather wand|cat wand
+Scratching post
+Cat tree
+Hiding box
+Cardboard box
+Bird seed
+Hay
+Pellets
+Rabbit food
+Guinea pig food
+Fish food
+Crickets
+Mealworms
+Frozen mice
+Raw food
+Kibble
+Canned food|wet food
+Senior food
+Puppy food
+Kitten food
+Hypoallergenic food
+Treat dispenser
+Pet water fountain
+Travel bowl
+Slow feeder bowl
+Bowls

@@ -581,5 +581,38 @@ Jet ski freestyle
 Thundercat racing
 IRB racing
 Sagol kangjei
+land sailing
+lead climbing
+trick riding
+tobogganing
+ski racing
+cross triathlon
+quadrathlon
+kickboxing
+american kickboxing
+savate boxing
+sport fencing
+foil fencing
+sabre fencing
+softball slowpitch
+slowpitch softball
+deaf cricket
+wheelchair cricket
+indoor hockey
+individual pursuit
+omnium
+park skating
+speed skating mass start
+iceboat racing
+land windsurfing
+raft racing
+mongolian horse racing
+snow kayaking
+snow rafting
+cable wakeboarding
+Fox hunting
+Equitation
+Side saddle riding
+Hunter pace
 
 [drop]

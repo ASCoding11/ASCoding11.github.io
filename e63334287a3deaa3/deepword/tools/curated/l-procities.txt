@@ -181,6 +181,58 @@ dallas|dfw|dallas fort worth
 minneapolis|minneapolis st paul
 houston|h town
 toronto|6ix
+Chavez Ravine
+Fenway
+South Philadelphia|south philly
+Meadowlands
+SoDo
+Mission Bay
+LoDo|lower downtown
+Wrigleyville
+Hempstead
+Nassau County
+Prince George's County
+Bergen County
+Erie County
+Clark County
+Miami-Dade County|miami dade
+Broward County
+Hamilton County
+Cook County
+Los Angeles County
+Harris County
+Tarrant County
+Jackson County
+Maricopa County
+Allegheny County
+Cuyahoga County
+Wayne County
+Hennepin County
+Ramsey County
+King County
+Davidson County
+Shelby County
+Orleans Parish
+Marion County
+Duval County
+Hillsborough County
+Pinellas County
+Orange County
+Wake County
+Mecklenburg County
+Fulton County
+Brown County
+Franklin County
+Salt Lake County
+Multnomah County
+Yolo County
+Sacramento County
+San Diego County
+Bexar County
+Oklahoma County
+Essex County
+Suffolk County
+Canada
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

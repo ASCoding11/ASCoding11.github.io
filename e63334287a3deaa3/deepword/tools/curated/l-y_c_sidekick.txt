@@ -43,3 +43,783 @@ Short Round
 Rufus
 Toto
 Sebastian
+
+[add]
+Nightwing
+Jason Todd
+Tim Drake
+Damian Wayne
+Ace the Bat-Hound|ace the bathound
+Krypto
+Lois Lane
+Wonder Girl
+Superboy
+Impulse|bart allen
+Wally West
+Cyborg
+Raven
+Starfire
+Arsenal|roy harper
+Snapper Carr
+Steve Trevor
+Rhodey|james rhodes
+Pepper Potts
+Sam Wilson
+Redwing
+Mary Jane Watson|mary jane
+Ganke Lee|ganke
+Harry Osborn
+Foggy Nelson
+Karen Page
+Hawkeye
+Black Widow
+Korg
+Miek
+Okoye
+Kate Bishop
+Lucky the Pizza Dog|pizza dog
+Cosmo the Spacedog
+Bruno Carrelli
+Devil Dinosaur
+Drax
+Mantis
+Yondu
+Dopinder
+Blind Al
+Weasel
+Abe Sapien
+Liz Sherman
+Bulk and Skull
+Alpha 5
+Much the Miller's Son|much the millers son
+Alan-a-Dale|alan a dale
+Maid Marian
+Sir Kay
+Sir Bedivere
+Gawain
+Patsy
+Archimedes
+Iolaus
+Gabrielle
+Joxer
+Wamba
+Planchet
+Athos
+Porthos
+Aramis
+Sam Weller
+Herbert Pocket
+Joe Gargery
+Mrs Hudson
+Inspector Lestrade|lestrade
+Ariadne Oliver
+Miss Lemon
+Inspector Japp
+Archie Goodwin
+Paul Drake
+Della Street
+Mervyn Bunter|bunter
+Bunny Manders
+Ned Nickerson
+Chet Morton
+Biff Hooper
+Sally Kimball
+Ben Gunn
+Queequeg
+Starbuck
+Tom Sawyer
+Becky Thatcher
+Joe Harper
+Chingachgook
+Uncas
+Leporello
+Figaro
+Sganarelle
+Cacambo
+Rocinante
+Dapple|rucio
+William Bush
+Stephen Maturin|maturin
+Kaa
+Hathi
+Akela
+Grey Brother
+Rikki-Tikki-Tavi|rikki tikki tavi
+Mahbub Ali
+Aouda
+Conseil
+Ned Land
+Pencroff
+Neb
+Lord John Roxton
+Ned Malone
+Frodo Baggins|frodo
+Aragorn
+Gandalf
+Faramir
+Eowyn
+Treebeard
+Bill the Pony
+Fatty Bolger
+Rosie Cotton
+Balin
+Kili
+Fili
+Bard the Bowman
+Beorn
+Eomer
+Shadowfax
+Lucy Pevensie
+Edmund Pevensie
+Peter Pevensie
+Susan Pevensie
+Mr Beaver
+Mrs Beaver
+Trumpkin
+Trufflehunter
+Bree
+Hwin
+Jewel the Unicorn
+Jill Pole
+Eustace Scrubb
+Polly Plummer
+Fledge
+Fred Weasley
+George Weasley
+Dean Thomas
+Seamus Finnigan
+Lee Jordan
+Fang
+Buckbeak
+Fawkes
+Crookshanks
+Scabbers
+Pigwidgeon
+Errol
+Winky
+Sirius Black
+Remus Lupin
+Tonks|nymphadora tonks
+Oliver Wood
+Colin Creevey
+Crabbe
+Goyle
+Scorpius Malfoy
+Jacob Kowalski
+Queenie Goldstein
+Tina Goldstein
+Pickett
+Niffler
+Thalia Grace
+Nico di Angelo
+Leo Valdez
+Jason Grace
+Piper McLean
+Frank Zhang
+Hazel Levesque
+Reyna
+Clarisse La Rue
+Charles Beckendorf
+Rachel Elizabeth Dare
+Blackjack
+Mrs O'Leary|mrs oleary
+Chiron
+Coach Hedge|gleeson hedge
+Meg McCaffrey
+Alex Fierro
+Samirah al-Abbas|samirah
+Hearthstone
+Blitzen
+Jack the Sword
+Bast
+Zia Rashid
+Bes
+Gale Hawthorne
+Peeta Mellark
+Finnick Odair
+Johanna Mason
+Beetee
+Cinna
+Effie Trinket
+Primrose Everdeen|prim
+Madge Undersee
+Four|tobias eaton
+Christina
+Uriah
+Minho
+Newt
+Teresa
+Chuck
+Frypan
+Alby
+Alice Cullen
+Jacob Black
+Seth Clearwater
+Angela Weber
+Simon Lewis
+Jace Herondale|jace wayland
+Alec Lightwood
+Isabelle Lightwood
+Magnus Bane
+Jem Carstairs
+Fitz Vacker
+Keefe Sencen
+Dex Dizznee
+Biana Vacker
+Iggy
+Tsunami
+Glory
+Starflight
+Moonwatcher
+Qibli
+Kinkajou
+Graystripe
+Ravenpaw
+Sandstorm
+Halt
+Horace
+Gilan
+Tug
+Hawthorne Swift
+Jupiter North
+Wybie
+Liza Hempstock
+Silas
+Dustfinger
+Farid
+Atreyu
+Falkor
+Artax
+Engywook
+Rockbiter
+Beppo
+Gigi
+Cassiopeia
+Tock
+Humbug
+Scarecrow
+Tin Man|tin woodman
+Cowardly Lion
+Glinda
+Billina
+Tik-Tok|tik tok
+Jack Pumpkinhead
+Wogglebug
+Sawhorse
+Shaggy Man
+Hungry Tiger
+Cheshire Cat
+White Knight
+Wendy Darling
+John Darling
+Michael Darling
+Tiger Lily
+Nana
+Mr Smee|smee
+Tootles
+Mole
+Ratty|water rat
+Badger
+Mr Toad
+Otter
+Roo
+Kanga
+Owl
+Kessie
+Darby
+Buster
+Mr Gruber
+Aunt Lucy
+Finnick
+Clawhauser
+Flash
+Yax
+Cri-Kee|cri kee
+Khan
+Ling
+Yao
+Chien-Po|chien po
+Percy
+Grandmother Willow
+Nakoma
+Raja
+Iago
+Magic Carpet|carpet
+Djali
+Hugo
+Victor
+Laverne
+Achilles
+Thalia
+Calliope
+Tantor
+Kronk
+Bucky the Squirrel
+Koda
+Rutt
+Tuke
+Jumba
+Pleakley
+Angel
+Reuben
+Vinny
+Mole Atlantis|moliere
+Audrey Ramirez
+Dr Sweet|joshua sweet
+Cookie
+Morph
+B.E.N.|ben
+Mittens
+Rhino
+Louis
+Ray
+Juju
+Charlotte La Bouff
+Hook Hand
+Cassandra
+Ruddiger
+Angus
+Vanellope von Schweetz|vanellope
+Sergeant Calhoun|calhoun
+Fix-It Felix|fix it felix
+Shank
+Yesss
+Bruni
+Oaken
+Go Go Tomago|go go
+Wasabi
+Honey Lemon
+Fred
+Tadashi
+Mochi
+Gramma Tala
+Pepita
+Dante
+Hector
+Alberto Scorfano|alberto
+Giulia Marcovaldo|giulia
+Machiavelli
+Miriam
+Priya
+Abby
+Antonio
+Luisa
+Isabela
+Camilo
+Dolores
+Valentino
+Star
+Twenty-Two|22
+Moonwind
+Barley Lightfoot
+Blazey
+Corey the Manticore|the manticore
+Joy
+Sadness
+Anger
+Fear
+Disgust
+Anxiety
+Wade Ripple
+Clod
+Dot
+Francis
+Slim
+Tuck and Roll
+Dim
+Rosie
+Emile
+Colette
+Linguini
+Django
+Gusteau
+Wall-E|wall e
+EVE
+M-O
+Hal the cockroach
+Russell
+Kevin
+Ellie
+Sally Carrera|sally
+Luigi Cars|luigi tire shop
+Guido
+Fillmore
+Sarge
+Ramone
+Flo
+Doc Hudson
+Holley Shiftwell
+Finn McMissile
+Cruz Ramirez
+Mack
+Squirt
+Crush
+Gill
+Bloat
+Peach
+Jacques the shrimp|jacques
+Nigel
+Destiny
+Bailey
+Hank
+Gerald
+Becky
+Frozone
+Edna Mode
+Dash
+Violet
+Jack-Jack|jack jack
+Bo Peep
+Mr Potato Head
+Mrs Potato Head
+The Aliens|little green men
+Wheezy
+Lenny
+RC|rc car
+Mr Pricklepants
+Dolly
+Trixie
+Buttercup the unicorn
+Ducky
+Bunny
+Duke Caboom
+Giggle McDimples
+Chatter Telephone
+Elena Fisher
+Sully|victor sullivan
+Sam Drake
+Chloe Frazer
+Cortana
+Sergeant Johnson
+Alyx Vance
+Dog|dog half life
+Barney Calhoun
+Atreus
+Mimir
+Brok
+Sindri
+Freya
+Tommy
+Lev
+Dina
+Jesse
+Jacob Frye
+Evie Frye
+Leonardo da Vinci
+Shaun Hastings
+Rebecca Crane
+Lucy Stillman
+Claptrap
+Roscoe
+Paimon
+Amber
+Kaeya
+Lisa
+Barbara
+Garrus Vakarian|garrus
+Tali
+Liara
+Wrex
+Mordin
+Grunt
+Jack
+Miranda
+Joker
+Kaidan
+Ashley Williams
+James Vega
+EDI
+Varric
+Cassandra Pentaghast
+Solas
+Sera
+Iron Bull
+Dorian
+Cole
+Blackwall
+Morrigan
+Alistair
+Leliana
+Zevran
+Sten
+Oghren
+Shale
+Dog Mabari|mabari
+Carth
+HK-47|hk 47
+T3-M4|t3 m4
+Bastila
+Mission Vao
+Zaalbar
+Canderous
+Jolee Bindo
+Juhani
+Kreia
+Astarion
+Shadowheart
+Gale|gale of waterdeep
+Karlach
+Lae'zel|laezel
+Wyll
+Halsin
+Minthara
+Jaheira
+Minsc
+Boo|boo the hamster
+Imoen
+Aerie
+Viconia
+Edwin
+Keldorn
+Anomen
+Lydia
+Serana
+Barbas
+Shadowmere
+Meeko|meeko skyrim
+J'zargo|jzargo
+Mjoll the Lioness|mjoll
+Aela
+Farkas
+Vilkas
+Dogmeat
+Codsworth
+Nick Valentine
+Piper Wright
+Preston Garvey
+Paladin Danse
+Hancock
+Curie
+MacCready
+Strong
+Deacon
+Cait
+Boone|craig boone
+Arcade Gannon
+Veronica Santangelo
+Raul Tejada
+ED-E|ede
+Lily Bowen
+Rex|rex cyberdog
+Cass
+Johnny Silverhand
+Jackie Welles
+Judy Alvarez
+Panam Palmer
+River Ward
+Kerry Eurodyne
+Goro Takemura
+Viktor Vektor
+Misty
+T-Bug
+Lamar Davis
+Franklin Clinton
+Chop
+Sweet
+Cesar
+Roman Bellic
+Little Jacob
+Lance Vance
+Hosea Matthews
+Charles Smith
+Sadie Adler
+Javier Escuella
+Lenny Summers
+Kieran Duffy
+Jack Marston
+Abigail Roberts|abigail marston
+Sean MacGuire
+Princess Peach
+F.L.U.D.D.|fludd
+Starlow
+Goombario
+Kooper
+Bombette
+Parakarry
+Lady Bow|bow
+Watt
+Sushie
+Lakilester
+Goombella
+Koops
+Flurrie
+Vivian
+Yoshi Kid|yoshi kid
+Bobbery
+Ms. Mowz|ms mowz
+Tippi
+Olivia
+Kersti
+Polterpup
+Gooigi
+Dixie Kong
+Funky Kong
+Cranky Kong
+Kiddy Kong
+Rambi
+Enguarde
+Squawks
+Chunky Kong
+Lanky Kong
+Tiny Kong
+Rattly
+Squitter
+Kazooie
+Bottles
+Mumbo Jumbo
+Jamjars
+Humba Wumba
+Tooty
+Sparx the dragonfly|sparx dragonfly
+Hunter|hunter the cheetah
+Elora
+Zoe the fairy|zoe
+Sgt. Byrd|sgt byrd
+Sheila the kangaroo|sheila
+Bentley
+Bianca
+Agent 9
+Murray
+Carmelita Fox
+Penelope
+Coco Bandicoot|coco
+Crunch Bandicoot|crunch
+Pura
+Polar
+Tawna
+Amy Rose
+Cream the Rabbit|cream
+Cheese the Chao|cheese
+Big the Cat
+Froggy
+Rouge the Bat|rouge
+Silver the Hedgehog|silver
+Blaze the Cat|blaze
+Espio
+Vector
+Charmy Bee|charmy
+Omochao
+Sticks the Badger|sticks
+Mighty the Armadillo|mighty
+Ray the Flying Squirrel|ray the squirrel
+Tikal
+Chao
+Tatl
+Paya
+Falco Lombardi|falco
+Peppy Hare|peppy
+Slippy Toad|slippy
+ROB 64|rob 64
+Krystal
+Waddle Dee
+Bandana Dee
+Adeleine
+Ribbon
+Gooey
+Rick the hamster|rick
+Kine
+Coo
+Nago
+Chuchu
+Elfilin
+Paula
+Jeff
+Poo
+Kumatora
+Duster
+Boney
+Adam Malkovich
+Baby Metroid
+Pikmin
+Louie
+President|the president
+Alph
+Brittany
+Charlie
+Moss
+Oatchi
+Isabelle
+Tom Nook
+Timmy and Tommy|timmy|tommy
+K.K. Slider|kk slider
+Resetti|mr resetti
+Tracey Sketchit|tracey
+May
+Max
+Dawn
+Cilan
+Iris
+Serena
+Clemont
+Bonnie
+Lillie
+Kiawe
+Lana
+Mallow
+Sophocles
+Goh
+Chloe
+Liko
+Roy|roy pokemon
+Hop
+Hau
+Barry
+Wally
+Brendan
+N
+Cheren
+Shauna
+Tierno
+Trevor
+Arven
+Nemona
+Penny Pokemon|penny
+Koraidon
+Miraidon
+Sylveon
+Eevee
+Meowth
+Psyduck
+Togepi
+Piplup
+Oshawott
+Snivy
+Pignite
+Buneary
+Dedenne
+Rotom
+Rowlet
+Lycanroc
+Torracat
+Popplio
+Grookey
+Scorbunny
+Sobble
+Cubone
+Bulbasaur
+Charmander
+Squirtle
+Snorlax
+Lapras
+Gengar
+Lucario
+Riolu
+Greninja
+Totodile
+Chikorita
+Cyndaquil
+Mudkip
+Torchic
+Treecko
+Swellow
+Sceptile
+Bayleef
+Noctowl
+Heracross
+Kingler
+Krabby
+Wobbuffet
+Mime Jr.|mime jr
+Happiny
+Croagunk
+Nebby

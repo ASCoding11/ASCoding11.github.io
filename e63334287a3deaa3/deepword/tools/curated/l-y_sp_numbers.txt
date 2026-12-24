@@ -42,3 +42,366 @@ kabaddi
 korfball
 floorball
 goalball
+
+[add]
+American football
+Ice hockey
+College football
+College basketball
+High school football
+Youth soccer
+Little league
+Little league baseball
+Tee ball|t ball
+Coach pitch
+Minor league baseball
+Wiffle ball
+Stickball
+Kickball
+Punchball
+Vigoro cricket
+Test cricket
+Odi cricket
+Rugby football
+Touch rugby
+Mixed touch
+Oztag
+League tag
+Wheelchair basketball 3x3
+Streetball
+Street hockey
+Ball hockey
+Inline hockey
+Pond hockey
+Bandy hockey
+Ice sledge hockey
+Para ice hockey
+Rink hockey
+Roller derby jammer
+Quad hockey
+Polo
+Water polo junior
+Bicycle polo
+Bike polo
+Elephant polo
+Canoe polo junior
+Polocrosse
+Barrel racing
+Motorcycle speedway
+Motocross racing
+Enduro
+Bmx freestyle
+Bmx
+Mountain bike racing
+Gravel racing
+Gravel cycling
+Track sprint
+Keirin
+Team pursuit
+Individual pursuit
+Points race
+Scratch race
+Omnium
+Elimination race
+Marathon
+Ironman
+Ironman triathlon
+Half ironman
+Aquathlon
+Aquabike
+Modern pentathlon
+Pentathlon
+Decathlon
+Heptathlon junior
+Shot put
+Racewalking|race walking
+Sprinting
+100 metres|100 meter dash
+Middle distance running
+Long distance running
+Cross country running
+Hill running
+Mountain running
+Vertical kilometer
+Ultra trail
+Adventure racing
+Rogaining
+Spartan race
+Tough mudder
+Hyrox
+Crossfit games
+Ski jumping
+Nordic combined
+Alpine skiing
+Downhill skiing
+Freestyle skiing
+Moguls
+Aerials
+Snowboarding
+Snowboard halfpipe
+Big air
+Halfpipe
+Ski mountaineering
+Telemark skiing
+Luge
+Bobsled|bobsleigh
+Skeleton
+Team handball
+Sepak takraw
+Throwball
+Lacrosse sixes
+Intercrosse
+Gaelic games
+Hurling camogie
+Ladies football
+Rounders gaelic
+Aussie rules
+Afl
+Indoor soccer
+Arena soccer
+Street soccer
+Walking football
+Walking netball
+Walking basketball
+Walking rugby
+Seniors softball
+Mixed netball
+Fastnet
+Fast5
+Wheelchair netball
+Wheelchair volleyball
+Wheelchair hockey
+Power hockey
+Blind hockey
+Ice sledge racing
+Para athletics
+Para swimming relay
+Para alpine skiing
+Para snowboard
+Para nordic skiing
+Para canoe
+Ringette junior
+Underwater polo
+Octopush
+Kayak polo
+Paddle racing
+Stand up paddle racing
+Sled dog racing
+Mushing
+Skijoring
+Bikejoring
+Canicross
+Endurance riding
+Rodeo
+Bull riding
+Bronc riding
+Roping
+Calf roping
+Team roping
+Steer wrestling
+Goat tying
+Bareback riding
+Saddle bronc
+Ultimate
+Bossaball beach
+Pesapallo finnish baseball
+Cricket sevens
+Sixes cricket
+Hundred cricket
+The hundred
+Quadball
+Muggle quidditch
+Hockey nines
+Indoor field hockey
+Hockey5s
+Roller skiing
+Skateboarding
+Speed climbing
+Sport climbing
+Bouldering
+Lead climbing
+Gymnastics team
+Athletics
+Track and field
+Indoor track
+High school track
+College track
+60 metres|60 meter dash
+300 metres
+600 metres
+3000 metres
+3000 metres steeplechase
+2 mile run
+100 metres hurdles
+60 metres hurdles
+300 metres hurdles
+4x200 relay
+4x800 relay
+Distance medley relay
+Sprint medley relay
+Shuttle hurdle relay
+Mixed relay
+Mixed 4x400
+20 km race walk
+35 km race walk
+50 km race walk
+Road mile
+5 mile race
+10 mile race
+Turkey trot
+Ekiden
+Relay marathon
+Beer mile
+Backyard ultra
+Stair climbing race
+Trail marathon
+50k race
+100 mile race
+Sky marathon
+Charity run
+Santa run
+Glow run
+Corporate run
+Xterra
+Mixed relay triathlon
+Supertri
+Aquathlon relay
+Skiathlon
+Cross country pursuit
+Mass start skiing
+Sprint skiing
+Team sprint skiing
+Biathlon pursuit
+Biathlon sprint
+Biathlon individual
+Biathlon relay
+Biathlon mass start
+Mixed relay biathlon
+Single mixed relay
+Nordic combined team
+Alpine combined
+Super combined
+Alpine team event
+Slopestyle
+Snowboard big air
+Ski halfpipe
+Freeski
+Freestyle snowboarding
+Dual moguls
+Aerials team
+Snowboard parallel slalom
+Speed skating team pursuit
+500 metres speed skating
+Short track 500 metres
+Road race
+Road racing
+Individual time trial
+Team time trial
+Gran fondo
+Sportive
+Century ride
+Kermesse
+Fat bike racing
+E mountain bike racing
+Bmx supercross
+Pump track racing
+Four cross|4x mountain biking
+Supermoto
+Hard enduro
+Endurocross
+Atv racing|quad racing
+Snocross
+Snowmobile racing
+Motocross des nations
+Canoe sprint
+Kayak sprint
+Wildwater canoeing
+Artistic gymnastics
+Gridiron football
+Association football
+Footy
+Flag rugby
+Rugby league nines
+Sevens
+Seven a side rugby
+Fifteens rugby
+Women's rugby|womens rugby
+Women's soccer
+Women's basketball|womens basketball
+Women's hockey
+Women's volleyball
+Men's lacrosse
+Girls lacrosse
+Boys lacrosse
+College hockey
+Junior hockey
+Youth hockey
+High school basketball
+Middle school basketball
+Rec league basketball
+Intramural basketball
+Intramural football
+Club rugby
+Sunday league football
+Pub league soccer
+Youth football
+Pop warner football
+Peewee football
+Junior rugby
+Under 11 football
+Schoolboy rugby
+School football
+Varsity football
+Varsity basketball
+Varsity soccer
+Jv basketball
+Unihockey
+Innebandy
+Baseball5
+Tee ball softball
+Fastpitch
+Slowpitch
+Co ed softball
+Church league softball
+Women's cricket
+Twenty20
+T20
+Odi
+Indoor soccer league
+Five a side
+Six a side
+Seven a side soccer
+Small sided football
+Mini soccer
+Mini basketball
+Mini volleyball
+Kids soccer
+Kids basketball
+Ball hockey league
+Inline roller hockey
+Sledge hockey
+Wheelchair floorball
+Blind soccer
+Partially sighted football
+Deaf rugby
+Mixed ability rugby
+Touch tag
+Tag football
+Flag football women
+Netball nets
+Deaf netball
+Junior netball
+Ladies hurling
+Wheelchair hurling
+Shinty hurling
+Hurling sevens
+Gaelic football sevens
+Water polo women
+Beach water polo
+Inner tube water polo
+Swim polo
+Inline speed skating
+Roller derby women
+Junior roller derby
+Speed skating marathon
+Ice speed skating

@@ -36,3 +36,741 @@ momo
 pastel de nata
 bobotie
 plov
+
+[add]
+Bibimbap
+Japchae
+Samgyetang
+Tteokbokki
+Naengmyeon
+Budae jjigae
+Kimchi jjigae
+Galbi
+Samgyeopsal
+Banh mi
+Bun cha
+Bun bo Hue
+Com tam
+Cao lau
+Goi cuon|spring rolls
+Massaman curry
+Green curry
+Khao soi
+Som tam
+Khao man gai
+Pad see ew
+Mango sticky rice
+Laksa
+Char kway teow
+Hokkien mee
+Roti prata
+Bak kut teh
+Kaya toast
+Fish head curry
+Mee goreng
+Sate|sateh
+Soto ayam
+Gudeg
+Bakso
+Babi guling
+Nasi uduk
+Sinigang
+Lechon
+Kare-kare|kare kare
+Sisig
+Pancit
+Halo-halo|halo halo
+Balut
+Fish amok
+Lok lak
+Khmer red curry
+Kuy teav
+Tam mak hoong
+Khao piak sen
+Mok pa
+Shan noodles
+Lahpet thoke|tea leaf salad
+Ohn no khao swe
+Kung pao chicken
+Mapo tofu
+Xiaolongbao|xiao long bao
+Char siu
+Dim sum
+Jiaozi
+Hot pot
+Chow mein
+Fried rice
+Sweet and sour pork
+Dan dan noodles
+Zhajiangmian
+Lanzhou beef noodles
+Gua bao
+Lu rou fan|braised pork rice
+Oyster omelette
+Stinky tofu
+Sukiyaki
+Okonomiyaki
+Takoyaki
+Tonkatsu
+Udon
+Soba
+Yakitori
+Onigiri
+Miso soup
+Gyoza
+Katsudon
+Oyakodon
+Nikujaga
+Khuushuur
+Tsuivan
+Boodog
+Kazy
+Shubat
+Lagman
+Samsa
+Shashlik
+Chuchvara
+Kurutob
+Qurutob
+Oshi palov
+Ashlyamfu
+Chak-chak|chak chak
+Boorsok
+Dograma
+Ichlekli
+Chorba
+Dal bhat
+Sel roti
+Yomari
+Thukpa
+Masala dosa|dosa
+Idli
+Butter chicken
+Rogan josh
+Chole bhature
+Rajma chawal
+Pav bhaji
+Vada pav
+Paneer tikka
+Tandoori chicken
+Samosa
+Dal makhani
+Hyderabadi biryani
+Fish curry
+Panta bhat
+Bhuna khichuri
+Kacchi biryani
+Haleem
+Paya
+Chapli kebab
+Sajji
+Karahi
+Kothu roti
+Hoppers|appa
+Lamprais
+Pol sambol
+Mas huni
+Garudiya
+Bolani
+Ashak
+Kabuli palaw
+Mantu
+Chelo kebab|chelow kebab
+Fesenjan
+Tahdig
+Dizi|abgoosht
+Ash reshteh
+Kashk-e bademjan
+Kuku sabzi
+Zereshk polo
+Kubba
+Tashreeb
+Kofta
+Shawarma
+Kibbeh nayyeh
+Fattoush
+Hummus
+Manakish
+Mujaddara
+Mezze
+Knafeh|kunafa
+Zarb
+Jareesh
+Al machboos
+Luqaimat
+Thareed
+Madrouba
+Fahsa
+Bint al sahn
+Koshari|kushari
+Molokhia|molokhiya
+Fattah
+Ta'ameya
+Mahshi
+Hawawshi
+Feteer meshaltet
+Bamia
+Kisra
+Asida
+Bazeen
+Lablabi
+Ojja
+Mechoui
+Chakhchoukha
+Rechta
+Chorba frik
+Pastilla|bastilla
+Harira
+Rfissa
+Tanjia
+Zaalouk
+Yassa
+Chicken yassa
+Maafe
+Jollof
+Waakye
+Kenkey
+Red red
+Banku
+Kelewele
+Groundnut soup
+Pounded yam
+Suya
+Moi moi|moin moin
+Pepper soup
+Efo riro
+Akara
+Ofada rice
+Kedjenou
+Attieke
+Alloco
+Garba
+To
+Eru
+Achu
+Poulet DG
+Poulet yassa
+Mbongo tchobi
+Fumbwa
+Pondu|saka saka
+Kapenta
+Nshima
+Chikanda
+Mopane worms
+Braai
+Boerewors
+Biltong
+Pap|pap en vleis
+Chakalaka
+Potjiekos
+Bredie
+Koeksister
+Malva pudding
+Melktert
+Kapana
+Oshifima
+Matapa
+Piri piri chicken|peri peri chicken
+Xima
+Mukimo
+Nyama choma
+Githeri
+Pilau
+Chapati
+Mandazi
+Mutura
+Rolex|Ugandan rolex
+Luwombo
+Isombe
+Ibihaza
+Zanzibar pizza
+Mishkaki
+Doro wat
+Tibs
+Kitfo
+Shiro
+Firfir
+Zigni
+Sambusa
+Bariis iskukaris
+Laxoox
+Skoudehkaris
+Lasary voatabia
+Ravitoto
+Rougaille
+Dholl puri
+Octopus curry
+Ladob
+Cari coco
+Mataba
+Calulu
+Muamba de galinha
+Funge
+Kalulu
+Ndole
+Plasas
+Cassava leaf stew
+Palm butter
+Fufu and light soup
+Superkanja
+Thiebou yapp
+Kilishi
+Dambou
+Tuwo shinkafa
+Miyan kuka
+Masa
+Kosai
+Boule
+Daraba
+Muufo
+Fatira
+Buffalo wings
+Barbecue ribs
+Clam chowder
+Gumbo
+Jambalaya
+Fried chicken
+Meatloaf
+Cornbread
+Grits
+Biscuits and gravy
+Chili con carne
+Cheeseburger
+Thanksgiving turkey
+Pumpkin pie
+Lobster roll
+Philly cheesesteak
+Reuben sandwich
+Nanaimo bars
+Montreal smoked meat
+Peameal bacon
+Bannock
+Split pea soup
+Maple taffy
+Beaver tails
+Tamales
+Enchiladas
+Pozole
+Chiles en nogada
+Chilaquiles
+Tacos al pastor
+Cochinita pibil
+Birria
+Tlayuda
+Sopa de lima
+Huevos rancheros
+Menudo
+Elote
+Pupusas salvadoran
+Yuca frita
+Panes con pollo
+Sopa de pata
+Kak'ik
+Hilachas
+Jocón
+Baleadas honduran
+Sopa de caracol
+Plato tipico
+Nacatamal
+Vigorón
+Indio viejo
+Olla de carne
+Chifrijo
+Sancocho panamanian
+Arroz con pollo
+Lechon asado
+Picadillo
+Ajiaco
+Tostones
+Mofongo
+Pernil
+Pastelón
+Mangu
+Chicharron
+Diri ak djon djon
+Pikliz
+Soup joumou
+Ackee and saltfish
+Jerk pork
+Curry goat
+Escovitch fish
+Festival
+Bammy
+Pelau
+Doubles
+Bake and shark
+Metemgee
+Cou-cou|coucou
+Pudding and souse
+Conch salad
+Johnny cake
+Fungee
+Saltfish
+Breadfruit
+Stewed oxtail
+Stoba
+Funchi
+Pepperpot
+Bouillon
+Accras
+Colombo
+Boudin
+Lechona
+Pabellón criollo|pabellon criollo
+Hallaca
+Cachapa
+Tequeños
+Locro de papa
+Fanesca
+Hornado
+Cuy
+Ají de gallina
+Anticuchos
+Causa limeña|causa
+Rocoto relleno
+Pachamanca
+Papa a la huancaína
+Salteñas
+Silpancho
+Pique macho
+Sopa de maní
+Chairo
+Chipa
+Mbeju
+Vori vori
+Milanesa
+Empanadas
+Locro
+Choripán
+Dulce de leche
+Alfajores
+Provoleta
+Humita
+Cazuela
+Curanto
+Completo
+Pebre
+Porotos granados
+Charquicán
+Moqueca
+Pão de queijo
+Coxinha
+Acarajé
+Vatapá
+Churrasco
+Brigadeiro
+Picanha
+Tacacá
+Pato no tucupi
+Bife a cavalo
+Pastel de choclo
+Lamington
+Vegemite toast
+Pavlova
+Sausage sizzle
+Anzac biscuits
+Barramundi
+Chicken parmigiana|chicken parma
+Pāua fritters
+Whitebait fritters
+Kumara
+Hokey pokey
+Lovo
+Rourou
+Oka i'a
+Sapasui
+Lu pulu
+'Ota 'ika
+Ika mata
+Tuluk
+Kelaguen
+Red rice
+Kalua pig
+Spam musubi
+Haupia
+Coconut crab
+Bwabwa
+Te bua
+Ika
+Sunday roast
+Shepherd's pie
+Cottage pie
+Bangers and mash
+Toad in the hole
+Full English breakfast
+Beef Wellington
+Cornish pasty
+Ploughman's lunch
+Scotch broth
+Cullen skink
+Cranachan
+Neeps and tatties
+Stovies
+Arbroath smokie
+Welsh rarebit
+Laverbread
+Bara brith
+Glamorgan sausage
+Ulster fry
+Boxty
+Coddle
+Soda bread
+Champ
+Bacon and cabbage
+Coq au vin
+Boeuf bourguignon
+Bouillabaisse
+Cassoulet
+Ratatouille
+Quiche Lorraine
+Croque monsieur
+Confit de canard
+Blanquette de veau
+Tartiflette
+Raclette
+Choucroute
+Escargots
+Steak tartare
+Crème brûlée
+Moules frites
+Carbonnade flamande
+Waterzooi
+Stoemp
+Liège waffles
+Speculoos
+Bouchée à la reine
+Kniddelen
+Gromperekichelcher
+Bouneschlupp
+Erwtensoep
+Hutspot
+Bitterballen
+Kibbeling
+Haring
+Poffertjes
+Stroopwafel
+Currywurst
+Sauerkraut
+Spätzle
+Schweinshaxe
+Rouladen
+Kartoffelsalat
+Pretzel
+Black Forest cake
+Leberkäse
+Maultaschen
+Königsberger Klopse
+Labskaus
+Wiener schnitzel
+Tafelspitz
+Kaiserschmarrn
+Sachertorte
+Apfelstrudel
+Germknödel
+Käsespätzle
+Zürcher Geschnetzeltes
+Älplermagronen
+Birchermüesli
+Polenta
+Risotto
+Lasagna
+Spaghetti carbonara
+Spaghetti bolognese
+Ossobuco
+Arancini
+Pasta alla Norma
+Cacio e pepe
+Gelato
+Tiramisu
+Bistecca alla fiorentina
+Saltimbocca
+Minestrone
+Torta di fave
+Piadina
+Fenek|stuffat tal-fenek
+Pastizzi
+Ħobż biż-żejt|hobz biz-zejt
+Gazpacho
+Fabada asturiana
+Cocido madrileño
+Pulpo a la gallega
+Jamón ibérico
+Churros
+Croquetas
+Pa amb tomàquet
+Calçots
+Fideuà
+Caldo verde
+Francesinha
+Bifana
+Arroz de marisco
+Sardinhas assadas
+Cataplana
+Alheira
+Leitão
+Sopa da pedra
+Pastel de Belém
+Pa i all
+Trinxat
+Escudella i carn d'olla
+Gyro
+Spanakopita
+Pastitsio
+Avgolemono
+Dolmades
+Gemista
+Tzatziki
+Halloumi
+Souvla
+Kolokassi
+Sheftalia
+Koupepia
+Kofte
+İskender kebab|iskender
+Lahmacun
+Pide
+Menemen
+Mantı
+Karnıyarık
+Börek
+Künefe
+Musaka
+Banitsa
+Kavarma
+Tarator
+Lyutenitsa
+Kebapche
+Sarmi
+Mici
+Mămăligă|mamaliga
+Ciorbă de burtă|ciorba
+Cozonac
+Papanași
+Placinte
+Zeama
+Pörkölt
+Halászlé
+Lángos
+Töltött káposzta
+Dobos torte
+Kürtőskalács
+Ćevapi|cevapcici
+Karađorđeva šnicla
+Prebranac
+Burek
+Ajvar
+Kajmak
+Begova čorba
+Bosanski lonac
+Klepe
+Tufahija
+Pašticada
+Štrukli
+Čobanac
+Peka
+Fritule
+Kranjska klobasa
+Potica
+Jota
+Ričet
+Prekmurska gibanica
+Tavče gravče
+Pastrmajlija
+Selsko meso
+Turli tava
+Fërgesë
+Byrek
+Tavë kosi albanian
+Qofte
+Kačamak
+Cicvara
+Pierogi ruskie
+Żurek
+Gołąbki
+Kiełbasa
+Oscypek
+Placki ziemniaczane
+Rosół
+Knedlíky|knedliky
+Vepřo knedlo zelo
+Trdelník
+Bramboráky
+Guláš
+Bryndzové pirohy
+Kapustnica
+Machanka
+Kalduny
+Babka
+Varenyky
+Holubtsi
+Deruny
+Salo
+Chicken Kiev
+Syrniki
+Olivier salad
+Solyanka
+Okroshka
+Kulebyaka
+Herring under a fur coat
+Vinegret
+Pirozhki
+Kotlety
+Šaltibarščiai|saltibarsciai
+Kugelis
+Šakotis
+Grey peas with bacon
+Sklandrausis
+Rupjmaize
+Mulgipuder
+Kiluvõileib
+Karjalanpiirakka
+Kalakukko
+Lohikeitto
+Poronkäristys
+Leipäjuusto
+Köttbullar|swedish meatballs
+Surströmming
+Gravlax
+Janssons frestelse
+Raggmunk
+Kanelbulle|cinnamon bun
+Smörgåstårta
+Pyttipanna
+Lutefisk
+Raspeball
+Brunost
+Lapskaus
+Pinnekjøtt
+Rakfisk
+Stegt flæsk
+Æbleskiver
+Rødgrød med fløde
+Flæskesteg
+Plokkfiskur
+Kjötsúpa
+Skyr
+Hangikjöt
+Pylsur|Icelandic hot dog
+Ræst kjøt
+Garnatálg
+Skerpikjøt
+Kiviaq
+Mattak
+Khachapuri adjaruli
+Mtsvadi
+Chakhokhbili
+Lobio
+Pkhali
+Badrijani
+Churchkhela
+Ghapama
+Lavash
+Tolma
+Piti
+Dushbara
+Kufta bozbash
+Saj
+Kebab
+Kokoretsi
+Mageiritsa
+Bacalhau

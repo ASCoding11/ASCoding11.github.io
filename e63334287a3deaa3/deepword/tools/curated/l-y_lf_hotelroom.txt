@@ -51,3 +51,307 @@ Mini bar
 Peephole
 Luggage rack
 Chocolate on the pillow
+
+[add]
+King bed
+Queen bed
+Double bed
+Twin bed
+Loveseat
+Desk chair
+Desk lamp
+Floor lamp
+Reading light
+Bedside lamp
+Clock radio
+Bluetooth speaker
+Smart speaker|alexa
+Tablet|ipad
+Smart TV
+HDMI port
+Cable box
+DVD player
+Pay-per-view|pay per view
+Movie menu
+Chromecast
+Wireless charger
+Universal adapter
+Desk phone
+Wake-up call|wake up call
+Voicemail light
+Pencil
+Key card|keycard
+Card slot for power|key card power switch
+In-room safe
+Snack basket
+Honor bar
+Chips
+Candy bar
+Nuts
+M&Ms|m and ms
+Pringles
+Granola bar
+Cookie|warm cookie
+Wine
+Champagne
+Beer
+Mini liquor bottles|minis
+Soda
+Sparkling water
+Welcome note|welcome letter
+Welcome basket
+Fruit bowl|fruit basket
+Mint
+Towel animal|towel swan
+Rose petals
+Champagne bucket
+Room service tray
+Cloche
+Breakfast menu|breakfast door hanger
+Newspaper
+Hotel magazine
+Guidebook
+Takeout menus
+Book of Mormon
+Teachings of Buddha
+Facial soap
+Mini shampoo
+Travel size toiletries|toiletries
+Amenity kit
+Vanity kit
+Nail file
+Bath salts
+Bath gel
+Loofah
+Sponge
+Dental kit
+Disposable razor
+Hairbrush
+Towel rack
+Heated towel rail|towel warmer
+Disposable slippers
+Laundry list|laundry price list
+Folded toilet paper|toilet paper triangle
+Paper band on the toilet|sanitized for your protection strip
+Wrapped cups
+Coasters
+Ice tongs
+Coffee filters
+Keurig
+Nespresso machine
+French press
+Instant coffee
+Hot chocolate packets
+Stirrers
+Sweetener packets
+Napkins
+Cutlery|silverware
+Bottle opener
+Toaster
+Stove
+Dishwasher
+Dining table
+Kitchen
+PTAC unit|wall air conditioner
+Air purifier
+Humidifier
+Sheer curtains
+Framed print
+Garment steamer|steamer
+Suitcase stand
+Shoe rack
+Non-removable hangers|anti theft hangers
+Feather pillows
+Hypoallergenic pillow
+Pillow menu
+Bolster
+Decorative pillow
+Bed runner|bed scarf
+Laminated card
+Wi-Fi card
+Remote in a plastic bag
+Phone extension list
+Emergency instructions
+Door chain|security latch
+Make up room sign
+Reuse your towels card|towel reuse card
+Guest survey|comment card
+Tip envelope
+Bill under the door|folio
+Receipt
+Alarm clock with phone dock|ihome
+Record player
+Game console
+PlayStation
+Baby cot
+High chair
+Murphy bed
+Fireplace
+Electric fireplace
+Patio furniture
+Balcony chairs
+Hammock
+Terrace
+City view
+Steam shower
+Rain shower
+Handheld showerhead
+Walk-in shower
+Grab bars
+Emergency pull cord
+Rubber bath mat
+Bathroom scale
+Hair straightener
+Curling iron
+Makeup wipes
+Sleep mask|eye mask
+Earplugs
+White noise machine|sound machine
+Pillow spray
+Shoe polish
+Yoga mat
+Peloton
+Dumbbells
+Pet bowl
+Backpack
+Carry-on
+Souvenirs
+Shopping bags
+Room service cart
+Dirty dishes
+Leftover pizza
+Pizza box
+Takeout containers
+Empty bottles
+Luggage cart|bellhop cart
+Mosquito
+Ant
+Mouse
+Gecko
+Lizard
+Mold
+Stain
+Hair in the drain
+Forgotten charger
+Lost earring
+Teddy bear
+Room control tablet
+Key card envelope
+Door wedge
+Desk drawer
+Ironing board cover
+Valet stand
+Clothes brush
+Water glass
+Glass carafe|water pitcher
+Fruit
+Apple
+Hotel brochure
+Spa menu
+Minibar price list
+Bottle of wine
+Bathroom phone
+Telephone book
+Light dimmer|dimmer switch
+Reading glasses
+Magnifying glass
+Pajamas
+Bath robe hook
+Swimming towel|pool towel
+Beach towel
+Beach bag
+Flip-flops|flip flops
+Sun hat
+Lamp shade
+Chandelier
+Wall sconce|sconce
+Ethernet cable
+Phone cord
+TV stand
+TV cabinet
+Entertainment center
+Umbrella stand
+Magazine rack
+Bed linens
+Paper cups
+Lids
+Shower head
+Towel hook
+Toilet seat cover
+Sanitary bag
+Hair ties
+Lighted mirror
+Bathroom fan|exhaust fan
+Bath tray
+Bath pillow
+Soap dish
+Toothbrush holder
+Tumbler
+Laundry hamper
+Skirt hangers|clip hangers
+Wooden hangers
+Garment bag
+Luggage bench
+Desk blotter
+Pen cup
+Letter opener
+Bus schedule
+Shuttle schedule
+Key card sleeve
+Breakfast voucher
+Parking pass
+Valet ticket
+Wristband
+Pool pass
+Vase of flowers|flowers
+Orchid
+Scented candle|candle
+Reed diffuser|diffuser
+Charging station
+USB-C port
+Window latch
+Curtain rod
+Valance
+Curtain tie-back
+Wall-mounted TV
+Bedside outlets
+Lint roller
+Tide pen
+Hand sanitizer
+Face masks
+Disinfecting wipes
+Room cleaned seal|door seal
+Room service waiter
+Housekeeping cart
+Bedside table
+Footstool
+Writing desk
+Vanity stool
+Pillow top mattress
+Down comforter
+Bath sheet
+Face towel
+Pool rules sign
+Fire safety card
+Fire exit sign
+Hotel logo
+Hotel notepad
+Coat closet
+Sliding closet door
+Mirror closet door
+Wallpaper accent wall|accent wall
+Wood paneling
+Tile floor
+Hardwood floor
+Mosquito net
+Mini sewing kit
+Earbuds
+Headphones
+Book
+Novel
+Board game
+Deck of cards|playing cards
+Crayons
+Kids' activity book|coloring sheets
+Rubber duck
+Bath toys

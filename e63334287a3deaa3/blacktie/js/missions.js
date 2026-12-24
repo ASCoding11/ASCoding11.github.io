@@ -12,11 +12,10 @@
   var T = THREE, M = RP.M, W = RP.W;
   var V = function (x, z, y) { return { x: x, z: z, y: y }; };
   function near(p, s, r) { return Math.hypot(p.pos.x - s.x, p.pos.z - s.z) < r && (s.y == null || Math.abs(p.pos.y - s.y) < 4); }
-  // the ledger on the study's desk: its own little mesh, so it can be gone once you have it
-  var BOOK = null;
+  // the ledger on the study's desk: its own little mesh, so it can be gone once you have it (the fixer sits at -z: he could read its title)
   function ledger(m) {
     if (m.book) return; var s = RP.map.spots.ledger;
-    m.book = new T.Mesh(BOOK || (BOOK = new T.BoxGeometry(0.5, 0.06, 0.36)), new T.MeshStandardMaterial({ color: RP.col('#6e1f24'), roughness: 0.6 })); m.book.position.set(-177.6, s.y - 0.02, 20.2); m.book.rotation.y = 0.2; RP.R.scene.add(m.book);
+    m.book = RP.Items.book('ledger'); m.book.position.set(-177.74, s.y, 20.38); m.book.rotation.y = Math.PI + 0.22; RP.R.scene.add(m.book);
   }
   function guard(type, x, z, yaw, opts) { return RP.AI.spawnGuard(type, { x: x, z: z, y: opts && opts.y, yaw: yaw || 0 }, opts); }   // (opts.y: a roof or tower top rather than the street)
   function pickup(kind, x, z, y) { RP.Run.pickup(kind, x, z, y); }
@@ -119,7 +118,8 @@
         enter: function (m) { nextWave(m, 2); },
         check: function (m, dt) { return waveDone(m, 2, dt); } },
       { text: 'Reach your contact in the cathedral porch', at: V(30, -20, 13),
-        enter: function (m) { m.contact = RP.AI.spawnCiv({ x: 31.2, z: -20, y: 13, yaw: -Math.PI / 2 }, { wander: 0 }); m.contact.scare = function () {}; },
+        enter: function (m) { m.contact = RP.AI.spawnCiv({ x: 31.2, z: -20, y: 13, yaw: -Math.PI / 2 }, { body: 'civm1', tint: '#8fa9bf', wander: 0 });   // (the same person as in the film, story.js)
+          m.contact.scare = function () {}; },
         check: function (m, dt) {
           if (m.met == null) { if (!near(RP.G.player, { x: 30, z: -20, y: 13 }, 3.5)) return false; m.met = 3.2; m.contact.talk = true; RP.G.objPos = null; RP.emit('sub', 'Contact: You took your time. Come on, there is a way out through the crypt.', 3.2); }
           m.met -= dt; return m.met <= 0;
@@ -241,7 +241,7 @@
       guard('sentry', 8, -30, -2.4); guard('sentry', -12, -8, 2.6, { patrol: [V(-12, -8), V(6, -8), V(6, -34), V(-12, -34)] });
       guard('sentry', 28.5, 27.2, Math.PI); guard('enforcer', 18, 30, 2.8, { patrol: [V(18, 30), V(34, 30), V(35, 70), V(18, 30)] });
       guard('sentry', -134, 11, Math.PI / 2); guard('sentry', -134, 15.5, Math.PI / 2); guard('enforcer', -168, 50, 0, { patrol: [V(-180, 50), V(-155, 52)] }); guard('elite', -170, 30, Math.PI);
-      guard('enforcer', 96, 27, -1.6); guard('sentry', 92, 25, -1.6);
+      guard('enforcer', 97.2, 25.1, -1.6); guard('sentry', 93.6, 24.1, -0.9);   // (on the verge: traffic would wait behind a man in the lane)
       m.high = guard('marksman', 138.4, 52.4, -2.2, { y: W.terrainH(140, 54) + 13 });   // on the Saracen tower's top (he used to hang in the air beside it)
       guard('sentry', -9, -84, 0, { patrol: [V(-9, -84), V(-12, -118), V(-9, -84)] });
       for (var i = 0; i < 8; i++) RP.AI.spawnCiv({ x: -13 + (i % 2) * 2.5, z: -32 + i * 3 }, { talk: i % 3 !== 0, wander: 4 });

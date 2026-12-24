@@ -42,3 +42,133 @@ stickball
 barrel racing
 platform tennis
 ringette
+
+[add]
+Padel|paddle tenis
+Frontenis
+Pelota purepecha
+Ulama|mesoamerican ballgame|pok ta pok|pok-ta-pok
+Charreria|charrería
+Escaramuza
+Jaripeo
+Lucha libre
+Rarajipari
+Pelota mixteca
+Vitilla
+Batu
+Skeet shooting|skeet
+Practical shooting|ipsc
+Benchrest shooting
+Bodyboarding|boogie boarding
+Skimboarding
+Stand up paddleboarding|sup|paddleboarding
+Tow-in surfing|tow surfing
+Big wave surfing
+Wakesurfing
+Flowboarding
+BASE jumping|base jumping
+Highlining
+Aggressive inline skating
+Freestyle BMX
+BMX racing
+Dirt jumping
+Flatland BMX
+Downhill mountain biking
+Freeride mountain biking
+Fat biking
+Indoor cycling|spinning|spin class
+Tae Bo
+Step aerobics
+Street skateboarding
+Vert skateboarding
+Bowl skating
+Freestyle skateboarding
+Downhill skateboarding
+Slalom skateboarding
+Snowskating
+Quadball|quidditch
+Kin-Ball|kinball|omnikin
+Intercrosse|soft stick lacrosse
+Women's lacrosse|womens lacrosse
+Shinny
+Pond hockey
+Ball hockey
+Ice hockey
+Bankshot basketball
+Around the world
+Half rubber
+Indoor baseball
+Fuzzball
+Vintage base ball
+Nine man football
+Nine man volleyball
+Indoor football
+Backyard football
+Double disc court
+Archery tag
+Spec tennis
+American kickboxing|full contact karate
+Jeet Kune Do
+Kajukenbo
+Tricking|martial arts tricking
+Folkstyle wrestling|collegiate wrestling
+Shootfighting
+Saddle bronc riding
+Bareback riding|bareback bronc riding
+Tie-down roping|tie down roping
+Steer roping
+Team penning
+Ranch sorting
+Reined cow horse|working cow horse
+Western pleasure
+Mutton busting
+Wild horse racing
+Ranch rodeo
+Stock car racing
+Late model racing
+Modified racing
+Figure 8 racing
+Dirt track racing
+Monster truck freestyle
+Off-road racing
+Short course off-road racing
+Desert racing
+Stadium Super Trucks
+Top Fuel
+Funny car racing
+Pro stock
+Bracket racing
+Street stock racing
+Watercross
+Rally obedience
+Armadillo racing
+Frog jumping
+Alaskan high kick
+One foot high kick
+Two foot high kick
+Knuckle hop
+Kneel jump
+Arm pull
+Seal hop
+One hand reach
+Head pull
+Stick pull
+Finger pull
+Toe kick
+Hoop and pole
+Toli
+One pocket
+Ten ball
+Rotation pool
+Cutthroat pool
+Obstacle course racing
+Spartan Race
+Roundnet
+Snowboard cross
+Big air snowboarding
+Rail jam
+Mogul skiing|moguls
+Dek hockey
+Hardcourt bike polo
+Pickup basketball
+Ultimate

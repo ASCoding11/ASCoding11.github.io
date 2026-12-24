@@ -45,3 +45,710 @@ brightness
 circumference
 horsepower
 altitude
+
+[add]
+Inseam
+Sleeve length
+Shoulder width
+Bust
+Chest size|chest measurement
+Waist size
+Hip size
+Collar size
+Ring size
+Glove size
+Dress size
+Pant size
+Thigh
+Calf
+Bicep|biceps
+Forearm
+Ankle
+Hand span
+Hand size
+Foot length
+Head circumference
+Torso length
+Sitting height
+Standing reach
+Reach
+Wing length
+Tail length
+Body length
+Shoulder height
+Withers
+Girth
+Bone density
+Bone age
+Blood oxygen|oxygen saturation
+Pulse
+Resting heart rate
+Max heart rate
+VO2 max
+Respiration rate
+Blood alcohol|blood alcohol level
+Hemoglobin
+Iron level
+Vitamin D level
+Blood type
+Platelet count
+White blood cell count
+Red blood cell count
+Kidney function
+Liver function
+Thyroid level
+Hormone levels
+Testosterone
+Insulin level
+Ketones
+Hydration
+Sweat rate
+Metabolism|metabolic rate
+Basal metabolic rate
+Calories burned
+Calorie intake
+Protein intake
+Water intake
+Body water
+Lean mass
+Waist to hip ratio
+Skinfold thickness
+Grip strength
+Bench press
+Squat
+Deadlift
+One rep max
+Push ups
+Pull ups
+Sit ups
+Plank time
+Flexibility
+Sit and reach
+Balance
+Endurance
+Stamina
+Agility
+Sprint time
+Mile time
+Marathon time
+Lap time
+40 yard dash
+Throwing distance
+Kick distance
+Serve speed
+Swing speed
+Punch force
+Jump height
+High jump
+Triple jump
+Shot put distance
+Javelin distance
+Bowling speed
+Exit velocity
+Spin rate
+Shooting percentage
+Pass completion
+Goals
+Assists
+Rebounds
+Home runs
+Strikeouts
+ERA
+Handicap
+Golf score
+Par
+Typing speed
+Words per minute
+Reading speed
+Attention span
+Memory
+Test score
+GPA|grade point average
+SAT score
+Rank
+Class rank
+Attendance
+Height percentile
+Weight percentile
+Head size
+Baby length
+Birth weight
+Gestational age
+Due date
+Contractions
+Dilation
+Fever
+Eyesight
+Visual acuity
+Prescription
+Pupil size
+Eye pressure
+Hearing range
+Lung function
+Peak flow
+Blood flow
+Brain waves
+Brain activity
+Stress level
+Anxiety
+Mood
+Sleep quality
+Sleep duration
+REM sleep
+Steps per day
+Distance walked
+Income
+Salary
+Wealth
+Net worth
+Savings
+Debt
+Credit score
+Tax
+Rent
+Cost
+Value
+Profit
+Revenue
+Sales
+Market share
+Stock price
+Interest rate
+Exchange rate
+Productivity
+Output
+Efficiency
+Fuel efficiency
+Miles per gallon|mpg
+Range
+Top speed
+Engine size
+Displacement
+RPM|revolutions per minute
+Mileage
+Odometer reading
+Payload
+Towing capacity
+Load
+Cargo space
+Wheelbase
+Ground clearance
+Turning radius
+Braking distance
+Stopping distance
+Lift
+Drag
+Thrust
+Buoyancy
+Displacement of water
+Draft
+Tonnage
+Knots
+Mach number
+Airspeed
+Ground speed
+Rate of climb
+Descent rate
+Flight time
+Travel time
+Commute time
+Wait time
+Delay
+Duration
+Lifespan
+Shelf life
+Expiration date
+Ripeness
+Freshness
+Sugar content
+Fat content
+Salt content
+Sodium
+Protein
+Fiber
+Carbs|carbohydrates
+Vitamins
+Caffeine
+Alcohol content|abv
+Proof
+Calories in food
+Serving size
+Portion size
+Cup size
+Cooking time
+Oven temperature
+Internal temperature
+Doneness
+Sweetness level
+Bitterness
+Sourness
+Saltiness
+Heat level|scoville
+Scoville units
+pH|ph level
+Acidity of soil
+Soil moisture
+Soil temperature
+Soil quality
+Fertility
+Crop yield
+Harvest
+Growth rate
+Plant height
+Leaf size
+Fruit size
+Root depth
+Trunk diameter
+Tree rings
+Canopy
+Wood density
+Moisture content
+Grain
+Weight of an animal
+Animal speed
+Horn length
+Antler size
+Fin length
+Shell size
+Egg size
+Egg weight
+Litter size
+Herd size
+Flock size
+Migration distance
+Dive depth
+Bite force
+Jump distance
+Brain size
+Tooth length
+Claw length
+Beak length
+Neck length
+Trunk length
+Ear size
+Paw size
+Fur length
+Coat thickness
+Feather length
+Snake length
+Fish length
+Fish weight
+Catch
+Water depth
+Water temperature
+Water level
+Water pressure
+Water flow
+Current speed
+Flow rate
+Discharge
+River width
+Lake area
+Coastline
+Shoreline
+Wave height
+Tide height
+Surf
+Ice thickness
+Snow depth
+Snowpack
+Glacier size
+Visibility
+Fog
+Dew point
+Heat index
+Wind chill
+Feels like temperature
+Wind direction
+Gusts
+Barometric pressure
+Precipitation
+Drought
+Storm surge
+Lightning strikes
+Hail size
+Pollen count
+Smog
+Ozone
+Carbon dioxide|co2
+Pollution
+Emissions
+Carbon footprint
+Noise level
+Decibels
+Sound level
+Echo
+Light level
+Glare
+Shade
+Sunrise time
+Sunset time
+Day length
+Daylight hours
+Solar radiation
+Time zone
+Distance from the equator
+Distance from the sea
+Size of a country
+Land area
+Border length
+Elevation gain
+Slope
+Gradient
+Incline
+Grade of a road
+Road length
+Road width
+Lane width
+Traffic
+Traffic flow
+Bridge length
+Span
+Clearance
+Tunnel length
+Dam height
+Tower height
+Floor area
+Square footage
+Ceiling height
+Room temperature
+Wall thickness
+Insulation
+R-value
+Energy use
+Electricity use
+Water use
+Gas use
+Heat loss
+Lot size
+Plot
+Frontage
+Garden size
+Pool depth
+Pool size
+Distance to school
+Walking distance
+Driving distance
+Stadium capacity
+Seating capacity
+Occupancy
+Crowd size
+Attendance figures
+Number of people
+Ratings
+Audience
+Ratings on TV|tv ratings
+Box office
+Downloads
+Streams
+Subscribers
+Shares
+Comments
+Clicks
+Traffic to a website
+Bandwidth
+Latency
+Ping
+Download speed
+Upload speed
+Processor speed|clock speed
+Memory size|ram
+Hard drive space
+Resolution
+Screen size
+Refresh rate
+Brightness of a screen|nits
+Battery charge
+Battery capacity
+Charging time
+Signal strength
+Bars
+Data usage
+Word count
+Page count
+Book length
+Font size
+Line spacing
+Margins
+Movie length|running time
+Song length
+Album length
+Beats per minute|bpm
+Key
+Note length
+Decibel level
+Volume level
+Sound frequency
+Bass
+Treble
+Paper size
+Paper weight
+Thread count
+Yarn weight
+Gauge
+Wire gauge
+Caliber
+Bore
+Shot size
+Nail size
+Screw size
+Bolt size
+Drill size
+Pipe diameter
+Hose length
+Cable length
+Wire length
+Rope length
+Thickness of glass
+Carat|carats
+Clarity
+Cut
+Color of a diamond
+Gold purity
+Weight of gold
+Thickness of ice
+Sharpness
+Roughness
+Smoothness
+Stiffness
+Elasticity
+Flexibility of material
+Strength of material
+Tensile strength
+Load capacity
+Breaking point
+Durability
+Wear
+Shrinkage
+Expansion
+Thermal conductivity
+Conductivity
+Specific heat
+Heat
+Thermal energy
+Kinetic energy
+Potential energy
+Work
+Charge
+Capacitance
+Inductance
+Magnetic field
+Magnetism
+Luminosity
+Intensity
+Refraction
+Reflectivity
+Opacity
+Transparency
+Mass of a star
+Orbit
+Orbital period
+Rotation
+Day length on a planet
+Gravity on a planet
+Escape velocity
+Redshift
+Age of the universe
+Distance to the moon
+Distance to the sun
+Size of an atom
+Atomic mass
+Atomic number
+Molecular weight
+Molarity
+Ion concentration
+Reaction rate
+Decay rate
+Radioactivity
+Dose
+Dosage
+Blood volume
+Lung volume
+Tidal volume
+Stride length
+Cadence
+Gait speed
+Posture
+Spine curve
+Arch height
+Leg strength
+Arm strength
+Core strength
+Muscle size
+Muscle strength
+Range of motion
+Nail length
+Hair length
+Beard length
+Hair growth
+Skin thickness
+Skin tone
+Tan
+Wrinkles
+Moisture of skin
+Weight loss
+Weight gain
+Ideal weight
+Body shape
+Bone length
+Femur
+Skull
+Spine length
+Tooth size
+Mouth size
+Nose length
+Lip
+Eye color
+Distance between eyes
+Face width
+Jaw width
+Smile
+Height of a wave
+Height of a waterfall
+Length of a coastline
+Size of a city
+City population
+Area of a park
+Number of trees
+Forest cover
+Biodiversity
+Species count
+Number of houses
+Housing prices
+Cost of living
+Average income
+Literacy rate
+Poverty rate
+Death rate
+Infant mortality
+Obesity rate
+Happiness index
+Air traffic
+Rainfall per year
+Average temperature
+Climate
+Sunshine hours
+Days of rain
+Frost
+Time to cook
+Timer
+Speed of light
+Speed of sound
+Toe length
+Finger length
+Thumb
+Palm width
+Knuckle
+Shin length
+Hip width
+Belly|belly size
+Back length
+Eye size
+Eyelash length
+Height of a building
+Height of a mountain
+Width of a river
+Depth of a well
+Length of a bridge
+Length of a runway
+Size of a lake
+Width of a door
+Height of a door
+Length of a bed
+Mattress size
+Table height
+Desk height
+Chair height
+Step height
+Stair count
+Number of floors
+Weight of a car
+Weight of a truck
+Length of a car
+Width of a car
+Height of a car
+Wheel size
+Tire size
+Tread depth
+Rim size
+Spoke tension
+Chain length
+Frame size
+Seat height
+Saddle height
+Gear ratio
+Bike weight
+Pressure in a ball
+Ball size
+Ball weight
+Bat length
+Bat weight
+Racket weight
+String tension
+Club length
+Ski length
+Board length
+Skate size
+Court size
+Pitch length
+Field size
+Goal size
+Rim height
+Net height
+Pool length
+Track length
+Race distance
+Lap count
+Elapsed time
+Split time
+Pace
+Speed of a pitch
+Wind speed of a storm
+Hurricane size
+Eye of the storm
+Rain intensity
+Flood level
+River level
+Water quality
+Water hardness
+Chlorine level
+Pool temperature
+Bath temperature
+Shower pressure
+Steam
+Weight of luggage
+Bag size
+Suitcase size
+Box size
+Package weight
+Shipping weight
+Postage
+Envelope size
+Letter size
+Photo size
+Canvas size
+Frame size of a picture
+Wall size
+Paint needed
+Carpet size
+Rug size
+Curtain length
+Window size
+Pane thickness
+Fence height
+Hedge height
+Grass length
+Lawn size
+Pond depth
+Well depth
+Basement depth
+Foundation depth
+Roof pitch
+Roof area
+Gutter length
+Chimney height
+Fireplace temperature
+Fridge temperature
+Freezer temperature
+Water heater temperature
+Thermostat setting

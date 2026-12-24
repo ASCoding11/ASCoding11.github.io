@@ -38,3 +38,250 @@ mango float
 pasteles de guayaba
 pineapple tarts
 pavlova
+
+
+[add]
+# Batch 44: more dishes, drinks, sweets and branded flavors with pineapple, mango, guava, passion fruit, lychee, papaya and other tropical fruit
+mango nectar
+papaya nectar
+passion fruit nectar
+lychee nectar
+soursop nectar|guanabana nectar
+Starbucks Pineapple Passionfruit Refresher
+Paradise Drink
+Dunkin Mango Pineapple Refresher
+Jamba Mango-a-go-go
+Fanta Pineapple|pineapple fanta
+Fanta Mango
+Jarritos Mango
+Jarritos Guava
+Pepsi Mango
+Monster Mango Loco
+Monster Pipeline Punch
+Red Bull Tropical|Red Bull Yellow Edition
+Bang Purple Guava Pear
+Snapple Mango Madness
+AriZona Mucho Mango
+Hawaiian Sun
+Pass-O-Guava
+Kerns mango nectar
+Jumex mango
+Simply Mango
+Simply Tropical
+V8 Splash Tropical Blend
+Maaza
+Slice mango drink|Slice
+Hi-Chew Mango
+Hi-Chew Dragon Fruit
+7D dried mangoes|Philippine dried mangoes
+Dole Fruit Bowls
+Dole pineapple
+yam mamuang|green mango salad
+goi du du
+canh chua
+sinh to xoai
+che thai
+rujak
+rojak
+asinan
+pengat durian
+durian crepe
+pajeri nanas
+turon
+pininyahang manok
+pork hamonado
+mango shake
+sinigang sa bayabas
+mango bravo
+mango royale
+Jollibee Peach Mango Pie
+McDonalds Pineapple Pie
+aamras
+pineapple kesari
+mambazha pulissery
+chakka pradhaman
+kathal sabzi
+mango rasmalai
+mango barfi
+guava chaat
+mango chow
+pineapple chow
+guava cheese
+batido de mamey
+batido de papaya
+batido de guanabana
+jugo de maracuya
+champola
+chicha de pina
+fruta picada
+bionico
+gringa
+pizza al pastor
+lilikoi chiffon pie
+guava chiffon cake
+Hawaiian burger
+Hawaiian chicken
+Hawaiian haystacks
+Hawaiian meatballs
+sweet and sour pork
+sweet and sour shrimp
+Splice ice block
+mai tai
+Blue Hawaiian
+painkiller cocktail
+jungle bird
+hurricane cocktail
+passion fruit martini
+Bahama Mama
+rum punch
+Singapore Sling
+mango margarita
+pineapple margarita
+passion fruit margarita
+mango daiquiri
+pineapple mojito
+batida de maracuja
+planters punch
+Malibu Bay Breeze
+lava flow
+Miami Vice
+virgin pina colada
+mango tres leches
+mango mousse cake
+passion fruit pavlova
+pineapple upside down cupcakes
+tropical trifle
+mango cobbler
+pineapple crisp
+quesitos de guayaba
+bolo de rolo
+Romeu e Julieta
+mousse de maracuja
+torta de maracuya
+acai na tigela
+cupuacu juice
+cupuacu ice cream
+acerola juice
+caju juice|cashew fruit juice
+graviola juice
+suco de manga
+pitanga juice
+tamarind candy
+agua de tamarindo
+Pulparindo
+starfruit juice
+carambola salad
+mangosteen juice
+rambutan
+mangosteen
+longan
+longan soup
+lychee martini
+lychee soda
+lychee black tea
+lychee rose cake
+dragon fruit popsicle
+atchara
+papaya curry
+tinolang manok
+papaya boat
+papaya smoothie bowl
+jackfruit crab cakes
+durian candy
+durian chips
+durian pizza
+soursop ice cream
+soursop juice
+mamey milkshake
+mamey ice cream
+chikoo shake|sapodilla milkshake
+chikoo ice cream
+guava shake
+guava margarita
+guava BBQ sauce
+guava mimosa
+passion fruit mimosa
+mango mimosa
+pineapple mimosa
+mango bellini
+mango salsa chicken
+mango salmon
+mango chicken
+pineapple salmon
+pineapple pork chops
+pineapple meatballs
+pineapple stuffing
+pineapple bread pudding
+pineapple pie
+pineapple cream pie
+pineapple angel food cake
+pineapple dream dessert
+pineapple pudding
+pineapple with Tajin
+chamoy pineapple rings
+pineapple gummies
+tropical fruit cup
+fruit cocktail
+frog eye salad
+Talenti Alphonso Mango sorbetto
+Outshine mango bars
+Solero Exotic
+pineapple whip
+mango smoothie bowl
+mango overnight oats
+pineapple overnight oats
+mango chia pudding
+pineapple green smoothie
+tropical green smoothie
+mango spinach smoothie
+pineapple ginger juice
+pineapple turmeric shot
+guava lemonade
+lychee lemonade
+passion fruit lemonade
+pineapple lemonade
+mango iced tea
+passion fruit iced tea
+pineapple iced tea
+mango matcha
+mango sago smoothie
+mango yakult
+lychee yakult
+passion fruit green tea
+mango green tea
+mango milk tea
+taro milk tea with lychee jelly
+pineapple soju
+mango soju
+lychee soju
+mango kombucha
+pineapple kombucha
+guava kombucha
+passion fruit kombucha
+mango wheat beer
+pineapple cider
+mango seltzer
+pineapple seltzer
+mango White Claw
+Truly pineapple
+mango ice
+pineapple ice pop
+tropical ice pop
+starfruit
+cupuacu
+acerola
+sapodilla|chikoo
+mamey
+cherimoya
+custard apple
+breadfruit
+breadfruit chips
+breadfruit salad
+mango sticky rice ice cream
+lychee granita
+passion fruit granita
+pineapple granita
+mango granita
+guava pastry
+mango puff pastry
+pineapple puff pastry

@@ -42,3 +42,157 @@ speedcubing
 korfball
 kabaddi
 orienteering
+
+
+[add]
+Baseball
+Softball
+Tennis
+Snooker shoot out
+Pool
+Archery
+Shooting
+Practical shooting|ipsc
+Weightlifting
+Powerlifting
+Strongman
+Gymnastics
+Artistic gymnastics
+Rhythmic gymnastics
+Acrobatic gymnastics
+Aerobic gymnastics
+Cheerleading
+Competitive cheer
+Dancesport|dance sport
+Ballroom dancing
+Breaking|breakdancing
+Baton twirling
+Bouldering
+Lead climbing
+Sport climbing
+Ice climbing
+Esports
+Rocket League
+Go
+Shogi
+Xiangqi
+Checkers|draughts
+Backgammon
+Scrabble
+Othello
+Speed chess
+Chess960|fischer random chess
+Bughouse chess|bughouse
+Memory sports
+Curling
+Wheelchair curling
+Ice hockey
+American football
+Gridiron football
+Association football
+Sumo
+Kendo
+Naginata
+Sanda
+Wushu
+Pencak silat
+Lethwei
+Kurash
+Schwingen
+Pehlwani|kushti
+Brazilian jiu jitsu|bjj
+Epee fencing
+Sport karate
+Pole vault
+High jump
+Long jump
+Triple jump
+Shot put
+Discus
+Javelin
+Hammer throw
+Track and field
+Athletics
+Skateboarding
+Surfing
+Bodyboarding
+Artistic swimming
+Freediving
+Static apnea
+Synchronized skating
+Ice dancing
+Pairs skating
+Dressage
+Eventing
+Equestrian vaulting
+Polocrosse
+Horseball
+Pato
+Rodeo
+Cutting
+Reining
+Team penning
+Goat tying
+Pole bending
+Gymkhana
+Tie down roping|calf roping
+Mutton busting
+Sheep shearing
+Timbersports|lumberjack sports
+Hot dog eating contest|competitive eating
+Jump rope|speed jump rope
+Double dutch
+Footbag
+Freestyle football
+Paintball
+Airsoft
+Laser tag
+World Chase Tag|chase tag
+Cricket
+T20 cricket|twenty20
+Test cricket
+One day cricket
+Calcio storico
+Kin-ball|kinball
+Cycle ball|radball
+Inline skating
+Inline hockey
+Pond hockey
+Rink hockey
+Para ice hockey
+Alpine skiing
+Downhill skiing
+Ski mountaineering|skimo
+Telemark skiing
+Ski cross
+Sled dog racing|mushing
+Skijoring
+Mountain biking
+Cyclocross
+Motorcycle trials
+Speedway
+Ice speedway
+Karting
+Stock car racing
+Monster truck racing|monster jam
+Autocross
+Time attack
+Gliding
+Skydiving
+Formation skydiving
+Canopy piloting
+Sailing
+Yacht racing
+Windsurfing
+Kitesurfing
+Water skiing
+Whitewater rafting|rafting
+Parkour
+Spartan race
+Tough Mudder
+Robot combat
+Speed golf
+Sheepdog trials
+Barn hunt
+Scent work
+Disc dog

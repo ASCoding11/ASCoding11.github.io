@@ -370,3 +370,54 @@ Light-fortnight|light fortnight
 Earth diameter
 Solar diameter
 Lunar radius
+block
+linear foot
+running metre
+flight level
+siegbahn
+viewport height
+viewport width
+vmax
+vmin
+scale independent pixel
+altuve
+birmingham wire gauge
+needle gauge
+Admiralty mile
+Portuguese league
+Hao (Chinese unit)|hao
+Ren (Chinese unit)
+Sun (Japanese inch)|sun
+Duym
+Fut (Russian foot)|fut
+Palec
+Aln
+Fod (Danish foot)|fod
+Rode (Danish rod)|rode
+Vadem
+Linie
+Schritt
+Spanne
+Wegstunde
+Cordel
+Milla
+Oncia
+Lichas
+Gradus
+Mille passus
+Sesquipes
+Palmipes
+Kaneh
+Gomed
+Kush (cubit)|kush
+Nindan
+Beru
+Shusi
+Arm's length|arms length
+Linear yard
+Kaki (Malay foot)|kaki
+Dangkal
+Phan (Vietnamese unit)|phan
+Gyrd
+Chek (Hong Kong foot)|chek
+Tsun

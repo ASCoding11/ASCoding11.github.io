@@ -45,3 +45,390 @@ The Valley
 Tannadice Park
 Windsor Park
 Cardiff City Stadium
+
+[add]
+Cherry Red Records Stadium
+Rodney Parade
+DW Stadium|JJB Stadium|Brick Community Stadium
+Totally Wicked Stadium|Langtree Park
+Mend-A-Hose Jungle|Wheldon Road
+Be Well Support Stadium
+Millennium Stadium
+St Helen's Swansea
+Stradey Park
+Brewery Field
+Sardis Road
+Eugene Cross Park
+Talbot Athletic Ground
+hampden park|Hampden
+tynecastle park|Tynecastle
+tannadice park|Tannadice
+gayfield park|Gayfield
+ochilview park|Ochilview
+Central Park Cowdenbeath
+Westfield Stadium
+Scotstoun Stadium
+Kingspan Stadium|Ravenhill
+The Oval Belfast
+Ferney Park
+Brandywell Stadium|Ryan McBride Brandywell
+St Tiernach's Park
+Brewster Park
+Owenbeg
+Kingston Park
+Welford Road
+Franklin's Gardens
+Kingsholm
+The Rec
+Gallagher Stadium
+StoneX Stadium|Allianz Park
+barnet copthall|Copthall Stadium
+Butts Park Arena
+kenilworth road|Kenilworth
+selhurst park|Selhurst
+barnet copthall|Copthall
+Champion Hill
+crabble athletic ground|Crabble
+Rockingham Road
+Nene Park
+Millmoor
+Saltergate
+bramall lane|Bramall
+ayresome park|Ayresome
+roker park|Roker
+Suit Direct Stadium
+Feethams
+prenton park|Prenton
+goodison park|Goodison
+City of Manchester Stadium
+edgeley park|Edgeley
+gigg lane|Gigg
+Central Park Wigan
+Knowsley Road
+Wilderspool
+Naughton Park
+Hilton Park Leigh
+Bower Fold
+The Dell Southampton
+EBB Stadium
+Borough Sports Ground
+Rose Lane
+Princes Park
+Broadfield Stadium
+Pilot Field
+Woodside Road
+Westleigh Park
+Silverlake Stadium
+Ten Acres
+Raymond McEnhill Stadium
+Manor Ground
+Elm Park
+Loakes Park
+Southbury Road
+Vauxhall Road
+Clarence Park
+Melbourne Stadium
+Cressing Road
+New Lodge
+Thames Road
+Earlsmead
+Silver Jubilee Park
+Grosvenor Vale
+Honeycroft
+Park View Road
+Cold Blow Lane
+Upton Park
+Crystal Palace Athletics Stadium
+Harringay Stadium
+Walthamstow Stadium
+Romford Greyhound Stadium
+Catford Stadium
+West Ham Stadium
+New Cross Stadium
+National Speedway Stadium
+Kirkmanshulme Lane
+Owlerton Stadium
+Monmore Green Stadium
+Perry Barr Stadium
+Hall Green Stadium
+Brandon Stadium
+Arena Essex
+Lakeside Raceway
+Foxhall Stadium
+Adrian Flux Arena
+East of England Arena
+Wimborne Road
+Blunsdon Stadium
+Arlington Stadium
+Rye House Stadium
+Armadale Stadium
+Ashfield Stadium
+Derwent Park
+Brough Park
+Beaumont Park
+Trent Bridge
+Rose Bowl|Ageas Bowl|Utilita Bowl
+Sophia Gardens|SWALEC Stadium
+Chester-le-Street
+Grace Road
+New Road
+St Lawrence Ground
+North Marine Road
+The Grange Edinburgh
+Mannofield
+Titwood
+Stormont Cricket Ground
+Hove
+All England Club|All England Lawn Tennis Club
+Centre Court
+No. 1 Court
+Devonshire Park
+Manchester Velodrome|National Cycling Centre
+Sir Chris Hoy Velodrome
+Derby Arena
+Herne Hill Velodrome
+gateshead international stadium|Gateshead Stadium
+Cardiff International Sports Stadium
+Leckwith Stadium
+Grangemouth Stadium
+Scotstoun
+Christie Park
+Victory Park
+Mill Farm
+Caernarfon Oval
+Maes Tegid
+Deeside Stadium
+Bryntirion Park
+Cyncoed
+Bridge Meadow
+Pontypool Park
+Pandy Park
+Spytty Park
+Gay Meadow
+Croud Meadow
+New Bucks Head
+Fellows Park
+Highfield Road
+Baseball Ground
+Eton Park
+Lamb Ground
+Eastville Stadium
+Treyew Road
+Brickfields
+Goldstone Ground
+Withdean Stadium
+Hop Oast
+Longmead Stadium
+Maidstone Athletic Ground
+Hartsdown Park
+Cheriton Road
+Kingsmead Stadium
+Iffley Road
+Gtech Community Stadium|Gtech
+oval|Kennington Oval
+abbey stadium|Cledara Abbey Stadium
+colchester community stadium|JobServe Community Stadium
+mkm stadium|KCOM Stadium|KC Stadium
+toughsheet community stadium|University of Bolton Stadium|Macron Stadium|Reebok Stadium
+alexandra stadium|Gresty Road|Mornflake Stadium
+moor lane|Peninsula Stadium
+salford city stadium|AJ Bell Stadium|Salford Community Stadium
+kirklees stadium|John Smith's Stadium|Galpharm Stadium|McAlpine Stadium
+liberty stadium|Swansea.com Stadium
+madejski stadium|Select Car Leasing Stadium|SCL Stadium
+brighton community stadium|American Express Stadium|Amex Stadium|Falmer Stadium
+dean court|Vitality Stadium
+britannia stadium|bet365 Stadium
+victoria park|Global Energy Stadium
+st mirren park|SMiSA Stadium|Simple Digital Arena
+almondvale stadium|Tony Macaroni Arena|Livingston Football Stadium
+excelsior stadium|Penny Cars Stadium
+new douglas park|Hope CBD Stadium|Fountain of Youth Stadium
+recreation park|Indodrill Stadium
+coventry building society arena|CBS Arena|Ricoh Arena
+brisbane road|Breyer Group Stadium|Gaughan Group Stadium
+london road stadium|Weston Homes Stadium
+broadhall way|Lamex Stadium
+field mill|One Call Stadium
+sincil bank|LNER Stadium
+glanford park|Sands Venue Stadium
+keepmoat stadium|Eco-Power Stadium
+proact stadium|SMH Group Stadium
+valley parade|University of Bradford Stadium|Coral Windows Stadium|Northern Commercials Stadium
+Holker Street|Holker Street Barrow|Dunes Hotel Stadium|SO Legal Stadium
+moss lane|J Davidson Stadium
+halton stadium|DCBL Stadium
+whaddon road|Completely-Suzuki Stadium|Jonny-Rocks Stadium
+gander green lane|VBS Community Stadium
+stonebridge road|Kuflink Stadium
+broadfield stadium|Checkatrade Stadium
+victoria road|Chigwell Construction Stadium
+globe arena|Mazuma Mobile Stadium
+crown ground|Wham Stadium
+haig avenue|Merseyrail Community Stadium
+Deva Stadium|Swansway Chester Stadium
+bescot stadium|Banks's Stadium
+Richmond Park Carmarthen
+Eddie Wright Raceway
+Herns Lane
+Nyewood Lane
+Mayesbrook Park
+Robin Park
+Woodstock Park
+Avenue Stadium Dorchester
+Croft Park
+Blackwell Meadows
+Mariners Park
+Turnbull Ground
+Flamingo Land Stadium
+wetherby road|EnviroVent Stadium
+Nethermoor Park
+Throstle Nest
+Ingfield
+Westfield Lane
+Causeway Lane
+Northolme
+Jakemans Stadium
+Latimer Park
+Spencer Stadium
+Court Place Farm
+Bulpit Lane
+Arbour Park
+York Road
+Beveree Stadium
+Wheatsheaf Park
+Camrose
+Privett Park
+Hardenhuish Park
+Woodspring Stadium
+Bolitho Park
+Ladysmead
+Corinium Stadium
+Valley Stadium
+War Memorial Athletic Ground
+Keys Park
+New Windmill Ground
+Owen Street
+Marston Road
+Harrison Park
+Tameside Stadium
+Stainton Park
+Cantilever Park
+Rossett Park
+Valerie Park
+Wincham Park
+Drill Field
+Weaver Stadium
+Parkside Road
+Giant Axe
+Borough Park
+Frenchfield Park
+Heritage Park
+Craik Park
+Hillheads Park
+Leicester Road Stadium
+Coles Park
+Abbey Stadium Swindon
+Riada Stadium
+Dixon Park
+Clandeboye Park
+Blanchflower Stadium
+Annfield Stadium
+Kilbowie Park
+Muirton Park
+Bellslea Park
+Grant Street Park
+Mosset Park
+Princess Royal Park
+Harlaw Park
+Kynoch Park
+Spain Park
+Mackessack Park
+Kingsmills Park
+Dudgeon Park
+Ferguson Park
+Penicuik Park
+Greenyards
+Philiphaugh
+Mansfield Park
+Poynder Park
+Prestonfield
+Somervell Park
+Glenafton Park
+Newlandsfield
+New Central Park
+Bridge Meadow Stadium
+Kingsholm Stadium
+Twickenham Stoop Stadium
+Stoop
+Rectory Field
+Old Deer Park
+Richmond Athletic Ground
+Memorial Ground
+Coundon Road
+Goldington Road
+Heywood Road
+Morfa Stadium
+Impact Arena
+Silverlands
+Dales Lane
+Lyme Valley Stadium
+Greenwich Avenue
+Southwood Stadium
+Rookery Hill
+Ship Lane
+Larges Lane
+Elmbridge Sports Hub
+Alwyns Lane
+Meadowbank Dorking
+Grant Park Lossiemouth
+Airbus UK Stadium
+Cae-y-Castell
+Wilgar Park
+Mennaye Field
+Trailfinders Sports Ground
+Virginia Park
+Myreside
+Goldenacre
+Inverleith
+Bridgehaugh
+Old Anniesland
+Mount Pleasant Batley|Fox's Biscuits Stadium
+Crown Flatt
+Thrum Hall
+Lawkholme Lane
+Fartown
+The Willows
+Station Road Swinton
+Watersheddings
+South Leeds Stadium
+Queen's Park Chesterfield
+Aigburth
+Woodbridge Road
+Nevill Ground
+Arundel Castle Cricket Ground
+Cheltenham College Ground
+Fenner's
+University Parks
+Wormsley
+Penrhyn Avenue
+Castle Park Colchester
+Linford Christie Stadium
+Mile End Stadium
+Crayford Stadium
+Central Park Stadium Sittingbourne
+Nottingham Greyhound Stadium
+Kinsley Stadium
+Sunderland Greyhound Stadium
+Pelaw Grange
+Henlow Stadium
+Yarmouth Stadium
+Oxford Stadium
+Valley Greyhound Stadium
+Drumbo Park
+Springfield Park
+Peel Park
+Sealand Road
+The Nest
+Old Showground
+Boothferry Park

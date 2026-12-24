@@ -45,3 +45,367 @@ peach melba
 crepes suzette
 tarte tatin
 hoppin' john
+
+[add]
+Hardee's|hardees
+Little Caesars|little caesar
+Jack in the Box
+Long John Silver's|long john silvers
+Captain D's|captain ds
+Dairy Queen
+Burger King
+Taco John's|taco johns
+Papa Murphy's|papa murphys
+Zaxby's|zaxbys
+Culver's|culvers
+Freddy's Frozen Custard|freddys
+Church's Chicken|churchs chicken
+Bojangles
+Mrs. Winner's|mrs winners
+Big Boy|bobs big boy
+Wahlburgers
+Sbarro
+Marco's Pizza|marcos pizza
+Hungry Howie's|hungry howies
+Mountain Mike's Pizza|mountain mikes
+Shakey's Pizza|shakeys
+Chuck E. Cheese|chuck e cheese
+Peter Piper Pizza
+Godfather's Pizza|godfathers pizza
+Mr. Gatti's Pizza|mr gattis
+Giordano's|giordanos
+Lou Malnati's|lou malnatis
+Portillo's|portillos
+Jersey Mike's|jersey mikes
+Charleys Philly Steaks|charleys
+Jason's Deli|jasons deli
+McAlister's Deli|mcalisters
+Dave's Hot Chicken|daves hot chicken
+Shoney's|shoneys
+Carrabba's|carrabbas
+Maggiano's|maggianos
+Ruth's Chris Steak House|ruths chris
+Morton's Steakhouse|mortons
+Tim Hortons|tim horton
+Wetzel's Pretzels|wetzels pretzels
+Baskin-Robbins|baskin robbins
+Rita's Italian Ice|ritas
+Smoothie King
+Johnny Rockets
+Ruby Tuesday
+O'Charley's|ocharleys
+Joe's Crab Shack|joes crab shack
+Bubba Gump Shrimp|bubba gump
+Arthur Treacher's|arthur treachers
+Nando's|nandos
+Greggs
+Wimpy
+Hungry Jack's|hungry jacks
+Mary Brown's Chicken|mary browns
+Harvey's|harveys
+St-Hubert|st hubert
+Mr. Sub|mr sub
+Mang Inasal
+Max's Restaurant|maxs
+Uncle John's|uncle johns
+Count Chocula
+King Vitaman
+Mr. T Cereal|mr t cereal
+Quaker Oats
+Bob's Red Mill|bobs red mill
+King Arthur Flour|king arthur
+Kellogg's|kelloggs
+Post cereal
+Uncle Sam cereal
+Cadbury
+Hershey bar
+Nestlé|nestle
+Ghirardelli
+Lindt
+Godiva
+See's Candies|sees candies
+Whitman's Sampler|whitmans
+Brach's|brachs
+Wrigley's|wrigleys
+Welch's|welchs
+Breyers
+Edy's|edys
+Dreyer's|dreyers
+Hormel
+Nathan's Famous|nathans
+Heinz
+Hellmann's|hellmanns
+Kraft
+Pillsbury
+Martha White
+Lay's|lays
+Utz
+Snyder's of Hanover|snyders
+Herr's|herrs
+Tom's Snacks|toms snacks
+Lance crackers|lance
+Keebler
+Otis Spunkmeyer
+Tate's Bake Shop|tates
+Tootsie Roll
+York Peppermint Pattie|peppermint pattie|peppermint patty
+Andes Mints|andes
+Ferrero Rocher
+Toblerone
+Marie biscuit|marie biscuits|maria cookies
+Bourbon biscuit
+Jammie Dodgers
+Tunnock's Teacakes|tunnocks
+McVitie's|mcvities
+Bird's Custard|birds custard
+Lyle's Golden Syrup|lyles golden syrup
+Colman's Mustard|colmans
+Lea & Perrins|lea and perrins
+Ben's Original|bens original
+Uncle Tobys
+Arnott's|arnotts
+Peach Melba toast
+Bloody Mary mix
+Virgin Mary
+Roy Rogers
+Tom and Jerry
+Barq's|barqs
+Hires Root Beer|hires
+A&W Root Beer|a and w
+Mello Yello
+Lipton
+Twinings
+Lady Grey tea|lady grey
+Prince of Wales tea
+Folgers
+Peet's Coffee|peets
+Juan Valdez coffee|juan valdez
+Eggs Sardou
+Oysters Bienville
+Shrimp de Jonghe
+Veal Orloff|veal prince orloff
+Potatoes O'Brien|potatoes obrien
+Sole Véronique|sole veronique
+Sole meunière|sole meuniere
+Pommes dauphine
+Pasta alla Norma|pasta norma
+Pizza marinara
+Spaghetti alla carbonara|carbonara
+Kaiserschmarrn
+Prinzregententorte
+Fürst Pückler ice cream|furst puckler
+Leibniz biscuits|leibniz keks
+Herrencreme
+Financier
+Religieuse
+Saint-Honoré cake|st honore cake|saint honore
+Croque monsieur
+Croque madame
+Béchamel sauce|bechamel sauce|bechamel
+Soubise sauce|soubise
+Choron sauce
+Sauce Robert
+Marquise au chocolat|chocolate marquise
+Galette des rois
+Moules marinières|moules marinieres
+Olivier salad|salade olivier
+Tosca cake|toscakake
+Gustav Adolf pastry|gustavus adolphus pastry
+Runeberg torte|runebergs torte
+Jansson's temptation|janssons frestelse
+Sarah Bernhardt cake|sarah bernhardt
+Othello cake
+King Haakon cake|kong haakon kake
+Fyrstekake|prince cake
+Karl Johan mushroom|karljohan
+Pozharsky cutlet
+Guriev porridge|guryev porridge
+Rigó Jancsi|rigo jancsi
+Gundel pancake|gundel palacsinta
+Rákóczi túrós|rakoczi turos
+Bath Oliver
+Arnold Bennett omelette|omelette arnold bennett
+Poor knights of Windsor
+Parson's nose|parsons nose
+Gentleman's Relish|gentlemans relish
+Jacob's crackers|jacobs crackers
+Mrs Crimble's|mrs crimbles
+Rowntree's|rowntrees
+Terry's Chocolate Orange|terrys chocolate orange
+Fry's Turkish Delight|frys turkish delight
+Bassetts
+Maynards
+Mr Porky
+Fisherman's Friend|fishermans friend
+Dolly mixtures
+Rachel sandwich
+Martha Washington candy
+Graham flour
+Green Goddess dressing|green goddess
+Nachos
+Huevos rancheros
+Tacos al pastor|al pastor
+Papa a la huancaína|papa a la huancaina
+Brigadeiro
+Romeu e Julieta
+Bacalhau à Gomes de Sá|bacalhau a gomes de sa
+Francesinha
+Kung Pao chicken|kung pao
+Mapo tofu
+Dongpo pork
+Buddha jumps over the wall
+Beggar's chicken|beggars chicken
+Husband and wife lung slices|fuqi feipian
+Oyakodon
+Botchan dango
+Ledikeni
+Nawabi biryani
+Maharaja Mac
+Reed avocado
+Pinkerton avocado
+Bacon avocado
+Haden mango
+Tommy Atkins mango
+Kent mango
+Keitt mango
+Ataulfo mango
+Alphonso mango
+Jonathan apple
+Jonagold
+Cox's Orange Pippin|coxs orange pippin
+Bramley apple|bramley
+Idared|ida red
+Northern Spy
+Baldwin apple
+Lady apple
+Stayman apple|stayman winesap
+Grimes Golden
+Seckel pear
+Packham's Triumph|packhams triumph
+Williams pear
+Victoria plum
+Santa Rosa plum
+Greengage
+Reine Claude
+Elberta peach
+Loganberry
+Boysenberry
+Youngberry
+Royal Ann cherry
+Lambert cherry
+Thompson seedless grapes|thompson seedless
+Honey Murcott
+Mandarin orange|mandarin
+Bibb lettuce
+Burbank potato|russet burbank
+King Edward potato|king edward
+Desiree potato
+Charlotte potato
+Anya potato
+Jersey Royal potato|jersey royals
+Better Boy tomato
+Big Boy tomato
+Mr. Stripey tomato|mr stripey
+Aunt Ruby's German Green|aunt rubys german green
+San Marzano tomato|san marzano
+Juliet tomato
+Jacob's Cattle bean|jacobs cattle beans
+Hubbard squash
+Jack Be Little pumpkin|jack be little
+Cinderella pumpkin
+Lady Godiva pumpkin
+Country Gentleman corn
+Sugar Ann pea
+Lincoln pea
+Tom Thumb lettuce
+Bishop's crown pepper|bishops crown
+Joe's Long cayenne|joes long cayenne
+Jimmy Nardello pepper|jimmy nardello
+Marconi pepper
+Sugar Baby watermelon
+Bradford watermelon
+Imperator carrot
+Thumbelina carrot
+King bolete
+Caesar's mushroom|caesars mushroom
+St. George's mushroom|st georges mushroom
+Prince mushroom
+King salmon
+King mackerel
+Queenfish
+Red emperor
+John Dory
+Amberjack
+Crevalle jack
+Jack mackerel
+Monkfish
+Ladyfish
+King prawn
+Kingklip
+Tomcod
+Pepper jack
+Saint Agur
+Saint-Nectaire|saint nectaire
+Saint-Paulin|saint paulin
+Saint André|saint andre
+Saint-Marcellin|saint marcellin
+Pont-l'Évêque|pont leveque
+Brillat-Savarin|brillat savarin
+Boursin
+Prästost|prastost|priest cheese
+Tête de Moine|tete de moine
+Vacherin
+Explorateur
+Dorset Blue Vinny|blue vinny
+Baron Bigod
+Cornish Yarg|yarg
+Kirkham's Lancashire|kirkhams lancashire
+Mrs Bell's Blue|mrs bells blue
+Lincolnshire Poacher
+Cabot cheese
+Polly-O|polly o
+Galbani
+Président cheese|president cheese
+Cœur de Lion cheese|coeur de lion
+Parker House rolls|parker house roll
+Anadama bread
+Poilâne bread|poilane
+Arnold bread
+Mrs Baird's bread|mrs bairds
+King's Hawaiian rolls|kings hawaiian
+Warburtons
+Kingsmill bread|kingsmill
+Mother's Pride|mothers pride
+Allinson bread
+Helga's bread|helgas
+Vogel's bread|vogels
+Rao's sauce|raos
+Bertolli
+Hunt's ketchup|hunts
+Dole
+Chiquita banana|chiquita
+Zatarain's|zatarains
+Mrs. T's pierogies|mrs ts
+Mrs. Paul's fish sticks|mrs pauls
+Gorton's|gortons
+Van de Kamp's|van de kamps
+Van Camp's beans|van camps
+Bush's Baked Beans|bushs baked beans
+French's mustard|frenchs
+Grey Poupon
+Gulden's mustard|guldens
+Valentina hot sauce|valentina
+Texas Pete
+Famous Dave's|famous daves
+McCormick
+Morton Salt
+Slap Ya Mama
+Emeril's seasoning|emerils
+Lee Kum Kee
+Skippy peanut butter|skippy
+Knott's Berry Farm jam|knotts
+Bonne Maman
+St. Dalfour|st dalfour
+Hartley's jam|hartleys
+Robertson's jam|robertsons
+Barbara's cereal|barbaras

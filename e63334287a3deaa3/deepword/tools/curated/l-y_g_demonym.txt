@@ -45,3 +45,386 @@ Granite Stater
 Nutmegger
 Yooper
 Haligonian
+
+[add]
+Sacramentan
+Fresnan
+Oaklander
+Long Beacher
+Bakersfieldian
+Tucsonan
+Omahan
+Tulsan
+Oklahoma Citian
+Des Moinesian
+Louisvillian
+Lexingtonian
+Indianapolitan
+Columbusite
+Daytonian
+Toledoan
+Akronite
+Charlottean
+Raleighite
+Richmonder
+Norfolkian
+Savannahian
+Charlestonian
+Jacksonvillian
+Tallahasseean
+Birminghamian
+Mobilian
+Montgomerian
+Little Rocker
+Shreveporter
+Baton Rougean
+Fort Worthian
+Corpus Christian
+Lubbockite
+Amarilloan
+Providentian
+New Havener
+Burlingtonian
+Anchorageite
+Juneauite
+Fairbanksan
+Boisean
+Tacoman
+Salemite
+Eugenean
+Renoite
+Santa Fean
+Cheyennean
+Fargoan
+Bismarckian
+Madisonian
+Duluthian
+Saint Paulite|St. Paulite
+Rochesterian
+Syracusan
+Ithacan
+Queensite
+Hobokenite
+Trentonian
+Wilmingtonian
+DCer
+Harrisburger
+Scrantonian
+Allentonian
+Grand Rapidian
+Lansingite
+Flintstone
+Kalamazooan
+Ann Arborite
+Peorian
+Springfieldian
+Rockfordian
+Evanstonian
+Topekan
+Knoxvillian
+Chattanoogan
+Huntsvillian
+Ashevillean
+Greenvillian
+Augustan
+Maconite
+Gainesvillian
+Pensacolan
+Saint Petersburgian
+Key Wester|Conch
+Sarasotan
+Fort Lauderdalian
+Boulderite
+Fort Collinsite
+Aspenite
+Provoan
+Ogdenite
+Tempean
+Mesan
+Pasadenan
+Berkeleyan
+Santa Barbaran
+Santa Cruzan
+Palo Altan
+Santa Monican
+Malibuite
+Anaheimer
+Modestan
+Stocktonian
+Sooner
+Tar Heel|Tarheel
+Buckeye
+Badger
+Wolverine
+Hawkeye
+Cornhusker
+Jayhawker
+Mountaineer
+Sandlapper
+Keystoner
+Okie
+Downeaster|Down Easter
+Sourdough
+Webfoot
+Cajun
+Creole
+Kamaaina|kama'aina
+Old Liner
+Green Mountain Boy
+Swamp Yankee
+Boricua
+Nuyorican
+Virgin Islander
+American Samoan
+Chamorro
+Southern Californian
+Northern Californian
+Upstate New Yorker
+Midwesterner
+Southerner
+Westerner
+Pacific Northwesterner
+Appalachian
+Chilango|chilanga
+Defeno|defeño
+Capitalino
+Regiomontano
+Tapatio|tapatío
+Poblano
+Porteno|porteño
+Santiaguino
+Caraqueno|caraqueño
+Havanan
+Paulistano
+Soteropolitano
+Recifense
+Brasiliense
+Curitibano
+Porto Alegrense
+Gaucho
+Mineiro
+Baiano
+Quiteno|quiteño
+Paceno|paceño
+Asunceno|asunceño
+Paisa
+Medellinense
+Cartagenero
+Sanjuanero
+Josefino
+Panameno|panameño
+Kingstonian
+Nassauvian
+Cockney
+Bristolian
+Leodensian
+Sheffielder|Sheffieldian
+Nottinghamian
+Aberdonian
+Dundonian
+Novocastrian
+Mackem
+Sotonian
+Plymothian
+Exonian
+Bathonian
+Brightonian
+Wulfrunian
+Coventrian
+Swansea Jack
+Limerickman
+Marseillais|Marseillaise
+Lyonnais|Lyonnaise
+Toulousain
+Nicois|Niçois
+Bordelais
+Lillois
+Nantais
+Strasbourgeois
+Montpellierain
+Rennais
+Grenoblois
+Corsican
+Breton
+Norman
+Alsatian
+Provencal|Provençal
+Burgundian
+Gascon
+Parisienne
+Munchner|Münchner|Munichite
+Stuttgarter
+Dusseldorfer|Düsseldorfer
+Dresdner
+Leipziger
+Nuremberger|Nürnberger
+Bremer
+Hanoverian
+Bavarian
+Saxon
+Swabian
+Prussian
+Rhinelander
+Westphalian
+Hessian
+Thuringian
+Franconian
+Salzburger
+Innsbrucker
+Grazer
+Tyrolean
+Carinthian
+Styrian
+Zuricher|Zürcher
+Bernese
+Baseler
+Lausannois
+Lucerner
+Ticinese
+Torinese|Turinese
+Bolognese
+Palermitan
+Veronese
+Paduan
+Pisan
+Sienese
+Perugian
+Bergamasque
+Mantuan
+Parmesan
+Modenese
+Triestine
+Sardinian
+Calabrian
+Apulian
+Lombard
+Piedmontese
+Ligurian
+Umbrian
+Valencian
+Sevillian|Sevillano
+Malagueno|malagueño
+Bilbaino|bilbaíno
+Zaragozan
+Granadino
+Cordoban
+Toledan
+Galician
+Asturian
+Aragonese
+Castilian
+Murcian
+Canarian
+Majorcan|Mallorcan
+Navarrese
+Cantabrian
+Extremaduran
+Lisboeta
+Portuense|tripeiro
+Madeiran
+Azorean
+Rotterdammer
+Hagenaar
+Utrechter
+Frisian
+Zeelander
+Bruxellois|Brusselaar
+Antwerpian
+Walloon
+Fleming
+Gothenburger
+Osloite
+Helsinkian
+Reykjaviker
+Petersburger|St. Petersburger
+Odessan|Odessite
+Lvivian
+Minsker
+Sofian
+Ljubljanan
+Sarajevan
+Skopjan
+Thessalonian
+Ankaran
+Tbilisian
+Yerevantsi
+Rigan
+Vilnian
+Tallinner
+Alexandrian
+Aleppine
+Jeddawi
+Medinan
+Sanaani
+Muscati
+Tunisois
+Algerois|Algérois
+Oranais
+Marrakchi
+Tangerine
+Rabati
+Tripolitan
+Addis Ababan
+Mombasan
+Abujan
+Dakarois
+Kinois|Kinshasan
+Joburger|Johannesburger
+Durbanite
+Pretorian
+Luandan
+Zanzibari
+Dilliwala
+Bombayite
+Calcuttan
+Madrasi
+Bangalorean
+Hyderabadi
+Puneite
+Goan
+Malayali
+Tamilian
+Bengali
+Punjabi
+Kashmiri
+Sindhi
+Chittagonian
+Kandyan
+Edokko
+Kyotoite
+Okinawan
+Beijinger
+Cantonese
+Macanese
+Jeju Islander
+Hanoian
+Saigonese
+Penangite
+Balinese
+Javanese
+Sumatran
+Manileno|manileño
+Cebuano
+Samarkandi
+Shirazi
+Tabrizi
+Adelaidean
+Perthite
+Darwinite
+Hobartian
+Territorian
+Sandgroper
+Croweater
+Banana bender
+Dunedinite
+Hamiltonian
+Saskatonian
+Sudburian
+Townie
+Labradorian
+Prince Edward Islander
+Quebecois|Québécois
+Acadian
+Bluenoser
+Hamptonite
+Harlemite

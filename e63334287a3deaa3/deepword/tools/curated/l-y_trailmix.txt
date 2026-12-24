@@ -37,3 +37,212 @@ candied ginger
 carob chips
 goji berries
 sesame sticks
+
+[add]
+Peanut M&Ms|peanut m and ms|peanut mms
+Peanut butter M&Ms|peanut butter m and ms
+Mini M&Ms|mini m and ms
+Dark chocolate M&Ms|dark chocolate m and ms
+Almond M&Ms|almond m and ms
+Pretzel M&Ms|pretzel m and ms
+Smarties
+Milk chocolate chips|milk chocolate
+Semi sweet chocolate chips
+Mint chocolate chips
+Cinnamon chips
+Chocolate covered raisins
+Chocolate covered almonds
+Chocolate covered peanuts
+Chocolate covered espresso beans
+Chocolate covered pretzels
+Chocolate covered cranberries
+Chocolate covered blueberries
+Chocolate covered cherries
+Yogurt covered cranberries
+Yogurt chips
+Yogurt covered almonds
+Carob covered raisins
+Golden raisins
+Black raisins
+Flame raisins
+Craisins
+Dried cranberries with orange
+Dried tart cherries|tart cherries
+Dried coconut|coconut flakes|toasted coconut|shredded coconut
+Coconut chips
+Dried kiwi
+Dried peaches
+Dried pears
+Dried plums
+Dried figs
+Dried dates
+Dried goji
+Dried mulberries
+Dried golden berries
+Dried jackfruit
+Dried apple rings
+Freeze dried strawberries
+Freeze dried raspberries
+Freeze dried bananas
+Freeze dried corn
+Freeze dried peas
+Dried pineapple rings
+Candied pineapple
+Candied orange peel
+Crystallized ginger
+Dried cantaloupe
+Dried watermelon
+Banana slices
+Apple chips
+Coconut clusters
+Cashew pieces
+Smoked almonds
+Salted almonds
+Slivered almonds
+Marcona almonds
+Tamari almonds
+Honey roasted almonds
+Candied pecans|glazed pecans
+Candied walnuts
+Spiced nuts
+Salted peanuts
+Dry roasted peanuts
+Spanish peanuts
+Virginia peanuts
+Beer nuts
+Cajun peanuts
+Chili lime peanuts
+Deluxe mixed nuts
+Roasted cashews
+Honey roasted cashews
+Pistachio kernels|shelled pistachios
+Pine nuts
+Brazil nuts
+Macadamia nuts
+Tiger nuts
+Hazelnut pieces|filberts
+Pili nuts
+Baruka nuts|baru nuts
+Watermelon seeds
+Roasted pumpkin seeds
+Hemp hearts
+Sacha inchi
+Edamame|roasted edamame
+Roasted fava beans|broad beans
+Roasted soybeans
+Green peas|roasted green peas
+Chickpea snacks
+Puffed rice
+Puffed corn
+Puffed quinoa
+Puffed millet
+Rolled oats
+Muesli
+Toasted oats
+Bran cereal
+Rice krispies
+Corn pops
+Froot loops|fruit loops
+Lucky charms
+Honey bunches of oats
+Frosted mini wheats
+Cracklin oat bran
+Fruity pebbles
+Cocoa krispies
+Reese's puffs|reeses puffs
+Trix
+Apple jacks
+Cookie crisp
+Special K
+Mini pretzels
+Pretzel twists
+Pretzel rods
+Pretzel nuggets
+Peanut butter pretzels|peanut butter filled pretzels
+Honey wheat pretzels
+Chocolate pretzels
+Bugles
+Fritos
+Cheese crackers
+Cheese curls
+Pita chips
+Wheat thins
+Triscuits
+Ritz bits
+Mini ritz
+Club crackers
+Chex mix
+Gardetto's|gardettos
+Sesame crackers
+Rye chips
+Melba toast
+Bagel bites chips
+Japanese rice crackers|arare|senbei
+Crispy chickpeas
+Crunchy corn
+Corn kernels|corn nuggets
+Banana chips with honey
+Plantain strips
+Veggie straws
+Sweet potato chips
+Kale chips
+Seaweed snacks
+Sunflower kernels
+Chocolate chunks
+Chocolate candies
+Butterscotch
+Toffee bits|toffee
+Caramel bits|caramels
+Malted milk balls|whoppers
+Milk duds
+Junior mints
+Jelly beans
+Jelly babies
+Gumdrops
+Dots
+Swedish fish
+Sour patch kids
+Mike and ikes
+Hot tamales
+Good and plenty
+Nerds
+Runts
+Jolly ranchers
+Tootsie rolls
+Rolos
+Hershey's kisses|hersheys kisses
+Kit kat pieces
+Snickers bites
+Twix bites
+Peanut butter cups
+Mini reese's|mini reeses
+Peanut butter chocolate chips
+Heath bits
+Junior jelly beans
+Candy coated chocolate
+Rainbow chips
+Sprinkles
+Mini cookies
+Mini chocolate chip cookies
+Mini oreos
+Nilla wafers|vanilla wafers
+Biscotti pieces
+Fig newtons
+Graham bites
+Teddy grahams honey
+Granola bites
+Energy bites
+Protein balls
+Coffee beans
+Cocoa nibs
+Cinnamon
+Brown sugar
+Maple syrup
+Sea salt
+Cayenne
+Chili powder
+Jerky bits
+Turkey jerky
+Biltong
+Freeze dried cheese|cheese bites
+Orange zest

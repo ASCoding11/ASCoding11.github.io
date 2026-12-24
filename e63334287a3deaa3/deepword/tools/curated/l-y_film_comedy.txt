@@ -43,3 +43,493 @@ The Princess Bride
 Spaceballs
 What's Up, Doc?
 Duck Soup
+
+[add]
+Step Brothers
+The Hangover
+Bridesmaids
+Anchorman 2|Anchorman 2 The Legend Continues
+Old School
+Wedding Crashers
+Tropic Thunder
+Forgetting Sarah Marshall
+I Love You Man
+Role Models
+Hot Fuzz
+Shaun of the Dead
+The World's End
+The Dictator
+Office Space
+Idiocracy
+Super Troopers
+Super Troopers 2
+Meet the Parents
+Meet the Fockers
+Little Fockers
+Zoolander No. 2
+There's Something About Mary
+Shallow Hal
+Kingpin
+Stuck on You
+Tommy Boy
+Black Sheep
+Dirty Work
+Joe Dirt
+Big Stan
+Mr. Deeds
+The Longest Yard
+Anger Management
+50 First Dates
+Just Go With It
+Blended
+Jack and Jill
+That's My Boy
+Murder Mystery
+Murder Mystery 2
+You Don't Mess with the Zohan
+I Now Pronounce You Chuck and Larry
+The Wedding Singer
+Little Nicky
+Spanglish
+The Ridiculous 6
+Sandy Wexler
+The Do-Over
+Semi-Pro
+The Other Guys
+The Campaign
+Land of the Lost
+Stranger Than Fiction
+The Spy Next Door
+Rush Hour 2
+Rush Hour 3
+Shanghai Noon
+Shanghai Knights
+Bad Boys
+Friday
+Next Friday
+Friday After Next
+Barbershop
+Barbershop 2
+Ride Along
+Think Like a Man
+Girls Trip
+Fist Fight
+The House
+Game Night
+Horrible Bosses
+We're the Millers
+Identity Thief
+The Heat
+Spy
+Tammy
+The Boss
+Superintelligence
+Long Shot
+Easy A
+21 Jump Street
+22 Jump Street
+Due Date
+Tag
+Vacation
+National Lampoon's Vacation
+National Lampoon's Christmas Vacation
+European Vacation
+Christmas Vacation
+Caddyshack
+Caddyshack II
+Stripes
+Meatballs
+Ghostbusters Afterlife
+Ghostbusters Frozen Empire
+Trading Places
+Coming to America 2
+Beverly Hills Cop
+Beverly Hills Cop II
+Beverly Hills Cop Axel F
+48 Hrs
+Another 48 Hrs
+The Nutty Professor II The Klumps
+Doctor Dolittle 2
+Daddy Day Camp
+Fletch
+Spies Like Us
+Three Amigos
+The Jerk
+Planes Trains and Automobiles
+Father of the Bride Part II
+Cheaper by the Dozen 2
+Bringing Down the House
+Parenthood
+Roxanne
+The Man with Two Brains
+All of Me
+Dead Men Don't Wear Plaid
+Blazing Saddles
+History of the World Part I
+Silent Movie
+High Anxiety
+Dracula Dead and Loving It
+Top Secret
+Police Academy
+Police Academy 2
+Hot Shots Part Deux
+Airplane II
+Life of Brian|Monty Python's Life of Brian
+The Meaning of Life|Monty Python's The Meaning of Life
+A Fish Called Wanda
+Fierce Creatures
+Four Weddings and a Funeral
+Notting Hill
+Love Actually
+Bridget Jones's Diary
+Bridget Jones The Edge of Reason
+Bridget Jones's Baby
+About a Boy
+Johnny English Reborn
+Johnny English Strikes Again
+Paul
+In Bruges
+The Death of Stalin
+In the Loop
+Kind Hearts and Coronets
+The Ladykillers
+The Lavender Hill Mob
+Sightseers
+The Full Monty
+Calendar Girls
+The Inbetweeners Movie
+Mrs. Brown's Boys D'Movie
+Four Lions
+What We Do in the Shadows
+Eagle vs Shark
+Boy
+Thor Ragnarok
+Muriel's Wedding
+Strictly Ballroom
+The Castle
+Crocodile Dundee
+Crocodile Dundee II
+Kath and Kimderella
+Amelie
+The Intouchables
+Welcome to the Sticks
+The Dinner Game
+Les Visiteurs
+Asterix and Obelix Take On Caesar
+Playtime
+Mon Oncle
+La Cage aux Folles
+The Birdcage
+Mrs. Henderson Presents
+Tampopo
+Shaolin Soccer
+Kung Fu Hustle
+The God of Cookery
+Hera Pheri
+Andaz Apna Apna
+Munna Bhai MBBS
+Lage Raho Munna Bhai
+PK
+Golmaal
+Dhamaal
+Welcome
+Bhool Bhulaiyaa
+Chupke Chupke
+Jaane Bhi Do Yaaro
+Stree
+Badhaai Ho
+Chennai Express
+Housefull
+No Entry
+The Gods Must Be Crazy II
+Babe
+Babe Pig in the City
+Beethoven
+Beethoven's 2nd
+Homeward Bound
+Air Bud
+Snow Dogs
+Garfield
+Garfield A Tail of Two Kitties
+Alvin and the Chipmunks
+Alvin and the Chipmunks The Squeakquel
+Hop
+Scooby-Doo
+Scooby-Doo 2 Monsters Unleashed
+The Flintstones
+The Flintstones in Viva Rock Vegas
+The Brady Bunch Movie
+George of the Jungle
+Richie Rich
+Blank Check
+Little Giants
+The Mighty Ducks
+D2 The Mighty Ducks
+Rookie of the Year
+Angels in the Outfield
+Major League
+Major League II
+Balls of Fury
+Baseketball
+Slap Shot
+Tin Cup
+Happy Gilmore II
+The Benchwarmers
+Sixteen Candles
+The Breakfast Club
+Weird Science
+Pretty in Pink
+Some Kind of Wonderful
+Bill & Ted's Bogus Journey
+Dazed and Confused
+Everybody Wants Some
+Rushmore
+The Royal Tenenbaums
+The Grand Budapest Hotel
+Moonrise Kingdom
+The Life Aquatic with Steve Zissou
+The Darjeeling Limited
+Bottle Rocket
+The French Dispatch
+The Big Lebowski
+Raising Arizona
+O Brother Where Art Thou
+Burn After Reading
+Hail Caesar
+Intolerable Cruelty
+Lost in Translation
+Little Miss Sunshine
+Garden State
+Sideways
+Election
+About Schmidt
+The Grand Seduction
+Chef
+Zombieland
+Zombieland Double Tap
+Tucker and Dale vs Evil
+Gremlins
+Gremlins 2 The New Batch
+Mars Attacks
+Men in Black
+Men in Black II
+Men in Black 3
+Men in Black International
+Ghostbusters 2016
+Evolution
+Mystery Men
+Deadpool
+Deadpool 2
+Shazam
+Guardians of the Galaxy Vol. 2
+Thor Love and Thunder
+The Nice Guys
+Kiss Kiss Bang Bang
+Midnight Run
+Ruthless People
+Big Business
+Outrageous Fortune
+First Wives Club
+9 to 5|Nine to Five
+Private Benjamin
+Overboard
+Goodbye Girl
+Working Girl
+Splash
+The Money Pit
+Joe Versus the Volcano
+Sleepless in Seattle
+When Harry Met Sally
+Annie Hall
+Sleeper
+Bananas
+Take the Money and Run
+Love and Death
+Radio Days
+What's New Pussycat
+Pink Panther Strikes Again
+A Shot in the Dark
+Return of the Pink Panther
+Revenge of the Pink Panther
+The Party
+Dr. Strangelove
+It's a Mad Mad Mad Mad World
+The Apartment
+Bringing Up Baby
+His Girl Friday
+The Philadelphia Story
+It Happened One Night
+My Man Godfrey
+The Lady Eve
+Sullivan's Travels
+Arsenic and Old Lace
+Harvey
+Mister Roberts
+The Seven Year Itch
+How to Marry a Millionaire
+Gentlemen Prefer Blondes
+Pillow Talk
+The Court Jester
+The Nutty Professor 1963
+The Bellboy
+The General
+Sherlock Jr.
+Safety Last
+The Kid
+A Night at the Opera
+Animal Crackers
+Horse Feathers
+A Day at the Races
+Abbott and Costello Meet Frankenstein
+Problem Child
+Problem Child 2
+Home Alone 2 Lost in New York
+Home Alone 3
+Honey I Blew Up the Kid
+Flubber
+The Absent-Minded Professor
+The Shaggy D.A.
+Freaky Friday 1976
+The Parent Trap 1961
+Herbie Fully Loaded
+The Love Bug
+Herbie Goes Bananas
+The Santa Clause
+The Santa Clause 2
+The Santa Clause 3
+Fred Claus
+Four Christmases
+Christmas with the Kranks
+Deck the Halls
+The Christmas Chronicles
+Spirited
+Red One
+Noelle
+Night at the Museum Battle of the Smithsonian
+Night at the Museum Secret of the Tomb
+Zootopia
+Toy Story
+Toy Story 2
+Toy Story 4
+Monsters Inc
+Monsters University
+Finding Dory
+The Incredibles
+Inside Out 2
+Ratatouille
+Luca
+Turning Red
+Onward
+Elio
+Shrek 2
+Shrek the Third
+Shrek Forever After
+Puss in Boots
+Puss in Boots The Last Wish
+Madagascar
+Madagascar Escape 2 Africa
+Madagascar 3 Europe's Most Wanted
+Penguins of Madagascar
+Kung Fu Panda
+Kung Fu Panda 2
+Kung Fu Panda 3
+Kung Fu Panda 4
+Megamind
+Monsters vs Aliens
+Bee Movie
+Shark Tale
+Over the Hedge
+Flushed Away
+The Croods
+The Croods A New Age
+Trolls
+Trolls World Tour
+Trolls Band Together
+Boss Baby
+The Boss Baby Family Business
+Captain Underpants
+The Bad Guys
+Orion and the Dark
+The Wild Robot
+Kung Pow Enter the Fist
+Despicable Me 2
+Despicable Me 3
+Despicable Me 4
+Minions The Rise of Gru
+The Secret Life of Pets
+The Secret Life of Pets 2
+Sing 2
+Migration
+Hotel Transylvania 2
+Open Season
+Surf's Up
+The Mitchells vs the Machines
+Wallace and Gromit The Curse of the Were-Rabbit
+Chicken Run
+Shaun the Sheep
+Ice Age 2
+The Lego Batman Movie
+The Lego Movie 2
+Jimmy Neutron
+Rugrats in Paris
+The Super Mario Bros. Movie
+Space Jam A New Legacy
+Looney Tunes Back in Action
+She's All That
+10 Things I Hate About You
+Bring It On
+John Tucker Must Die
+Wild Child
+Aquamarine
+Hairspray
+Legally Blonde 2
+Legally Blonde 2 Red White and Blonde
+The Princess Diaries
+The Princess Diaries 2
+13 Going on 30
+Never Been Kissed
+Bedazzled 2000
+Pitch Perfect 2
+Pitch Perfect 3
+Crazy Stupid Love
+The Proposal
+The Ugly Truth
+27 Dresses
+The Wedding Planner
+Runaway Bride
+Hitch
+Along Came Polly
+The Other Woman
+What Happens in Vegas
+Just Friends
+The Break-Up
+Couples Retreat
+It's Complicated
+Something's Gotta Give
+Sisters
+Baby Mama
+Date Night
+Palm Springs
+Jexi
+Bullet Train
+The Holdovers
+Everything Everywhere All at Once
+American Fiction
+The Menu
+The Banshees of Inisherin
+Don't Look Up
+Licorice Pizza
+The Farewell
+Lady Bird
+Eighth Grade
+The Big Sick
+Frances Ha
+Swiss Army Man
+Popstar Never Stop Never Stopping
+MacGruber
+Brigsby Bear
+Hot Frosty
+Do Revenge
+80 for Brady
+Theater Camp
+Barb and Star Go to Vista Del Mar

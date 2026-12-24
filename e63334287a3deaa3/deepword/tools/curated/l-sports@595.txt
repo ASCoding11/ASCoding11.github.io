@@ -375,6 +375,13 @@ Quadcross
 Truck trials
 Eco-marathon
 Formula Student
+bullock cart racing
+wheel gymnastics
+cyr wheel
+wheelbarrow race
+outhouse racing
+segway polo
+Urban mushing
 
 [drop]
 street hockey

@@ -45,3 +45,266 @@ Mrs. Puff
 Migaloo
 Tamatoa
 Inky
+
+[add]
+King Neptune
+Mermaid Man
+Barnacle Boy
+Man Ray
+Dirty Bubble
+Kevin the sea cucumber
+Fred the fish
+Mama Krabs
+Fluke
+Rudder
+Gerald
+Jenny
+Ursula
+King Triton
+Ariel
+Angie
+Ernie and Bernie
+Luca
+Alberto
+Cthulhu
+Charybdis
+Cetus
+Sea serpent
+Mermaid
+Merman
+Lusca
+Umibozu
+Zaratan
+Aspidochelone
+Bakunawa
+Ningen
+Hafgufa
+Lyngbakr
+Selkie
+Kelpie
+Ponyo
+Barboach
+Whiscash
+Wishiwashi
+Arrokuda
+Barraskewda
+Basculin
+Basculegion
+Relicanth
+Huntail
+Gorebyss
+Chinchou
+Lanturn
+Qwilfish
+Overqwil
+Corsola
+Mareanie
+Toxapex
+Bruxish
+Frillish
+Jellicent
+Alomomola
+Stunfisk
+Dondozo
+Tatsugiri
+Wiglett
+Wugtrio
+Veluza
+Skrelp
+Dragalge
+Clobbopus
+Grapploct
+Inkay
+Malamar
+Kabuto
+Kabutops
+Omanyte
+Omastar
+Spheal
+Sealeo
+Walrein
+Seel
+Dewgong
+Wimpod
+Golisopod
+Binacle
+Barbaracle
+Shellos
+Gastrodon
+Tirtouga
+Carracosta
+Arctovish
+Dracovish
+Unagi
+Gooper Blooper
+Boss Bass
+Fish Bone
+Rip Van Fish
+Sushi the shark
+Jelectro
+Jabu Jabu
+Sidon
+Mipha
+Wind Fish
+Enguarde
+Croctopus
+Callie
+Marie
+Squid Sisters
+Oswald the octopus
+Squiddly Diddly
+Sharky and George
+Granny the orca|j2
+Mary Lee
+Katharine the shark
+Nukumi
+Chessie the manatee
+Hugh the manatee
+Hope the dolphin
+Delta and Dawn
+Pinchy
+Billy the Marlin
+Finn the goldfish
+Mister Seahorse
+Clark the Shark
+Squid Girl|ika musume
+Gawr Gura
+Blahaj|ikea shark
+Abe Sapien
+Gill man|creature from the black lagoon
+Amphibian Man
+Jinbe|jinbei
+Arlong
+Hachi|hatchan
+Shirahoshi
+Fisher Tiger
+Hody Jones
+Surume
+Kisame
+Payakan
+Dagon
+Early Cuyler
+Rusty Cuyler
+Sammy the turtle
+Hungry Shark
+Milo the fish
+Bea Goldfishberg
+Molly
+Goby
+Deema
+Oona
+Nonny
+Blue whale
+Great white shark
+Colossal squid
+Blobfish
+Anglerfish
+Coelacanth
+Narwhal
+Clownfish
+Killer whale|orca
+Whale shark
+Hammerhead shark
+Manta ray
+Stingray
+Sea turtle
+Seahorse
+Starfish|sea star
+Octopus
+Jellyfish
+Lobster
+Crab
+Sea urchin
+Sea cucumber
+Pufferfish
+Swordfish
+Barracuda
+Ocean sunfish|mola mola
+Goblin shark
+Frilled shark
+Vampire squid
+Dumbo octopus
+Mantis shrimp
+Giant isopod
+Portuguese man o war
+Box jellyfish
+Immortal jellyfish
+Greenland shark
+Oarfish
+Lionfish
+Beluga
+Humpback whale
+Sperm whale
+Walrus
+Sea otter
+Seal
+Sea lion
+Manatee
+Dugong
+Horseshoe crab
+Nautilus
+Cuttlefish
+Krill
+Nudibranch
+Sea anemone
+Moray eel
+Electric eel
+Piranha
+Tiger shark
+Bull shark
+Mako shark
+Blue tang
+Yeti crab
+Coconut crab
+Japanese spider crab
+Blue ringed octopus
+Mimic octopus
+Leafy sea dragon
+Flying fish
+Viperfish
+Gulper eel
+Stonefish
+Parrotfish
+Sailfish
+Marlin fish|blue marlin
+Tuna
+Salmon
+Betta fish|siamese fighting fish
+Catfish
+Bass
+Trout
+Cod
+Sardine
+Anchovy
+Eel
+Shrimp
+Squid
+Sea slug
+Sea dragon
+Basking shark
+Cookiecutter shark
+Megamouth shark
+Leopard seal
+Elephant seal
+Fin whale
+Bowhead whale
+Minke whale
+Pilot whale
+Dunkleosteus
+Mosasaurus
+Plesiosaur
+Liopleurodon
+Ichthyosaur
+Helicoprion
+Leedsichthys
+Anomalocaris
+Trilobite
+Ammonite
+Sea pig
+Barreleye fish
+Christmas tree worm
+Pistol shrimp
+Peacock mantis shrimp
+Irukandji jellyfish
+Lion's mane jellyfish|lions mane jellyfish
+Sea bunny

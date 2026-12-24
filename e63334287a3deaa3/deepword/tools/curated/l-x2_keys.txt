@@ -339,3 +339,15 @@ Burn key
 DVD key
 Game key
 Volume slider
+Return|return key
+Option|option key
+Question mark
+Plus key|plus sign
+Arrow up|up arrow
+Down arrow
+Left arrow
+Right arrow
+Break|pause break
+Context menu key|application key
+At sign|@ key
+Hyphen|dash key

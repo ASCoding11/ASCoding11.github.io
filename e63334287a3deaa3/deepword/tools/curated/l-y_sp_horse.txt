@@ -42,3 +42,168 @@ tent pegging
 skijoring
 horseball
 pato
+
+[add]
+Icelandic horse riding|tolt riding
+Flying pace racing
+Gaited racing
+Racking horse showing
+Tennessee walking horse showing
+Saddlebred showing
+Friesian showing
+Classical dressage
+Haute ecole
+Garrocha
+Extreme cowboy racing
+Mountain trail riding
+Obstacle course riding
+Working hunter
+Hunter hack
+Show hack
+Draft horse showing
+Clydesdale hitch
+Six horse hitch
+Para driving
+Para equestrian
+Full contact jousting
+Bumper race|National Hunt flat racing
+Trot monte|monte racing
+Prince Philip Cup
+Hunter seat
+Lance tent pegging
+Hunt chase
+Mounted fencing
+Equestrian ballet|horse ballet
+Caballo bailador|dancing horse
+Ranch horse showing
+Pleasure horse showing
+Mustang makeover
+Colt starting competition
+Futurity|cutting futurity
+Reining futurity
+Freestyle reining
+Horsemanship class
+Cross country riding
+Grand prix dressage
+Young horse classes
+Eventing cross country
+Trotting|trotting races|trot racing
+Pacing|pacing races
+Standardbred racing
+Sulky racing
+Puissance
+Hunter pace
+Fox hunting
+Polocrosse
+Gymkhana
+Cross country jumping
+Combined driving
+Four in hand driving
+Coaching
+Horse ploughing|horse plowing
+Logging with horses|horse logging
+Mounted archery
+Mounted orienteering
+Team chasing|team chase
+Side saddle riding|sidesaddle
+Western trail
+Reined cow horse
+Cattle penning
+Tilting at the ring|ring jousting|ring tournament
+Kokpar
+Kok boru
+Ulak tartysh
+Tbourida|fantasia
+Equestrian vaulting
+Modern pentathlon
+Horseback riding|horse riding
+Pleasure riding
+Tetrathlon
+Pony Club games
+Paso Fino showing
+Gaited horse showing
+Hackney driving
+Halter showing|halter classes
+In hand showing
+Equitation|hunt seat equitation
+Western horsemanship
+Ranch riding
+Versatility ranch horse
+Tie down roping|calf roping
+Goat tying
+Bareback bronc riding|bareback riding
+Bulldogging
+Keyhole race
+Flag racing
+Stake racing
+Appaloosa racing
+Grand Prix show jumping
+Hunter derby
+Freestyle dressage|kur
+Wild horse racing
+Ranch bronc riding
+Pig sticking
+Quadrille riding
+Musical ride
+Draft horse pulling|horse pulling contest
+Pleasure driving
+Long distance riding
+Kentucky Derby
+Grand National
+Hunt racing
+Point to point racing
+Harness driving
+Ice racing on horseback|horse ice racing
+Show driving
+Liberty horse training|liberty work
+Natural horsemanship
+Chariot driving
+Saddle seat equitation
+Hunter under saddle
+Western riding pattern
+Trail class
+Mounted shooting
+Cowboy dressage
+Ranch versatility
+Jumper classes
+Arena eventing
+Pony jumping
+Bareback horse racing
+Nadaam horse racing|Naadam horse racing
+Mounted wrestling|horseback wrestling|audaryspak
+Gaucho games
+Sortija
+Doma clasica
+Acoso y derribo
+Charreada
+Coleadero
+Jaripeo
+Paso fino racing
+Turkish cirit|cirit|jereed
+Ice polo
+Horse archery
+Yabusame
+Kisha
+Equestrian endurance|endurance riding race
+Tevis Cup
+Mongol Derby
+Hunting on horseback
+Quarter mile racing
+Match racing
+Claiming race
+Handicap race
+Maiden race
+Hurdling
+Timber racing
+Cross country racing
+Arabian horse showing
+Morgan showing
+Dressage driving
+Carriage racing
+Cone driving
+Marathon driving
+Scurry racing
+Pairs driving
+Tandem driving
+Unicorn driving
+Shetland pony grand national

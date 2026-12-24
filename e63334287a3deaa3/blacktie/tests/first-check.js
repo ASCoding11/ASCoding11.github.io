@@ -5,7 +5,7 @@
  *   stand   standing still where a mission or free roam begins: nobody comes for you in free roam, however long
  *   signs   the Takedown button goes when it is used; the marksman on the tower has to be shot from further off, and you are told
  *   square  Saint's Square on Normal: a late and inexact player gets through with 0 to 2 falls, even in the open; cover is taught first.
- *           (COVER=1: only the one who keeps to the walls. It is slow, uses no first aid or grenades, and falls 1 to 4 times: a number to compare, not a pass mark)
+ *           (COVER=1: only the one who keeps to the walls. It takes first aid when low but throws nothing: a number to compare, not a pass mark)
  */
 const { ok, page, run } = require('./lib');
 const N = +process.env.N || 20;
@@ -56,7 +56,7 @@ run({
       for (let i = 0; i < n; i++) {
         H.off(); RP.save.done = {}; t.start('piazza'); const falls = [], T = [], by = {}, mineRun = window.run = (window.run || 0) + 1; RP.on('hurt', (q, i) => { if (q === G.player && i && i.from && i.from.type && !G.over && window.run === mineRun) by[G.mission.step + i.from.type.slice(0, 4)] = Math.round((by[G.mission.step + i.from.type.slice(0, 4)] || 0) + 1); }); let tries = 0, taught = null, total = 0;
         while (tries++ < 14) {
-          const m = G.mission, P = G.player; let react = 0, burst = 0, err = 0, errP = 0, errT = 0, spot = null, spotT = 0, hunt = false, rest = 0, dryT = 0, hits0 = 0, bold = 0; const nav = {}, T0 = G.time;
+          const m = G.mission, P = G.player; let react = 0, burst = 0, err = 0, errP = 0, errT = 0, spot = null, spotT = 0, hunt = false, rest = 0, dryT = 0, hits0 = 0, bold = 0, kitT = 0; const nav = {}, T0 = G.time;
           const walk = (x, z, sp, look) => { nav.pos = P.pos; const mv = RP.AI.goTo(nav, x, z, 1 / 60), a = Math.atan2(mv.dx, mv.dz); H.turn(look == null ? a : look, 3); H.stick(a, sp || 1); return Math.hypot(P.pos.x - x, P.pos.z - z); };
           for (let f = 0; f < 60 * 300 && !G.over && P.alive; f++) {
             if (m.step === 0) { t.press('aim', false); t.press('fire', false); if (cover && !m.taught) { if (P.state === 'cover') { t.move(0, 0); t.step(1); continue; } if (walk(5, 7.9) < 0.9) { t.move(0, 0); H.turn(Math.PI, 6); H.tap('cover'); t.step(30); if (taught == null) taught = P.state; continue; } } else { if (P.state === 'cover') { H.tap('cover'); t.step(20); } walk(0.5, 0); } t.step(1); continue; }
@@ -66,6 +66,10 @@ run({
             const aim = () => { const ray = RP.Cam.aimRay(), dx = q.g.pos.x - ray.o.x, dz = q.g.pos.z - ray.o.z; return H.turn(Math.atan2(dx, dz) + err, 2.4, Math.atan2(q.g.pos.y + (q.g.crouch ? 0.8 : 1.25) - ray.o.y, Math.hypot(dx, dz)) + errP); }, shoot = d => { burst += 1 / 60; t.press('fire', react > 0.9 && d < 0.07 && burst % 1.1 < 0.4); };
             if (e && e.mag + e.reserve < 1 && !P.swap) { const w = ['tern', 'corsa', 'breaker'].find(k => P.inv[k] && P.inv[k].mag + P.inv[k].reserve > 0); t.press('fire', false); t.press('aim', false); if (w) { H.tap('slot' + (RP.Weapons.CATS.indexOf(RP.Weapons.DEFS[w].cat) + 1)); t.step(30); continue; } if (P.state === 'cover') { H.tap('cover'); t.step(15); } walk(RP.G.time % 60 < 30 ? -16 : 12, RP.G.time % 60 < 30 ? -10 : -6); t.step(1); continue; }   // (nothing left to shoot with: to the ammunition)
             if (e && e.mag < 1 && !P.reload) { t.press('fire', false); t.press('aim', false); H.tap('reload'); continue; }
+            if (cover && P.hp >= 40 && P.hp <= 60 && P.onGround) {   // got its breath back behind a wall, and that is all that comes back by itself: to the first aid
+              const kit = RP.Items.list.filter(i => i.kind === 'health' && !i.gone && Math.abs(i.g.position.y - P.pos.y) < 4 && P.pos.distanceTo(i.g.position) < 24).sort((a, b) => P.pos.distanceTo(a.g.position) - P.pos.distanceTo(b.g.position))[0];
+              if (kit && (kitT += 1 / 60) < 12) { t.press('fire', false); t.press('aim', false); if (P.state === 'cover') { H.tap('cover'); t.step(15); } walk(kit.g.position.x, kit.g.position.z); spot = null; spotT = 0; t.step(1); continue; }
+            } else if (P.hp > 60) kitT = 0;
             if (cover) {
               if (P.state === 'cover') {   // out for a second and a half, in for one; stays in while hurt or loading
                 rest += 1 / 60; const round = P.cover && (P.cover.n.x * (q.g.pos.x - P.pos.x) + P.cover.n.z * (q.g.pos.z - P.pos.z)) > 2, out1 = P.hp > 45 && !P.reload && rest % 2.6 < 1.7; const d = aim(); t.press('aim', out1); if (out1) shoot(d); else t.press('fire', false); t.move(0, 0);

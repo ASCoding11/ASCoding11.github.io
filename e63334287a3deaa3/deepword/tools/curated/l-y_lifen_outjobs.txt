@@ -51,3 +51,562 @@ Ski patrol
 Wildlife biologist
 Volcanologist
 Surveyor
+
+[add]
+mail carrier
+postal worker
+letter carrier
+paperboy
+milkman
+ice cream man
+food truck owner
+farmers market vendor
+fruit stand seller
+flower seller
+newspaper seller
+shoe shiner
+rickshaw driver
+pedicab driver
+carriage driver
+horse carriage driver
+gondolier
+ferryman
+boatman
+dock worker
+longshoreman
+stevedore
+harbor master
+harbor pilot
+lock keeper
+bridge keeper
+canal boat operator
+barge captain
+river boat pilot
+fishing boat captain
+whale watching guide
+marine mammal trainer
+dolphin trainer
+sea lion trainer
+aquarium diver
+commercial diver
+underwater welder
+salvage diver
+navy seal
+marine
+army ranger
+paratrooper
+border patrol agent
+customs officer
+park police
+mounted police
+state trooper
+highway patrol officer
+motorcycle cop
+sheriff
+deputy
+ranger
+national guard
+military police
+sniper
+infantry soldier
+combat engineer
+airport ramp agent
+baggage handler
+aircraft marshaller
+ground crew
+air traffic controller
+pilot
+bush pilot
+helicopter pilot
+crop dusting pilot
+skydiving instructor
+paragliding instructor
+hot air balloon pilot
+balloonist
+astronaut
+rocket launch technician
+wind turbine technician
+solar installer
+oil field worker
+roughneck
+roustabout
+pipeline worker
+pipeline welder
+quarry worker
+stonemason
+paver
+asphalt worker
+road paver
+road crew
+highway worker
+traffic flagger
+bridge builder
+ironworker
+steel worker
+scaffolder
+demolition worker
+excavator operator
+bulldozer driver
+backhoe operator
+heavy equipment operator
+forklift driver
+truck loader
+moving company worker
+mover
+furniture delivery driver
+courier
+package delivery driver
+amazon delivery driver
+ups driver
+fedex driver
+pizza delivery driver
+food delivery rider
+bike courier
+garbage collector
+trash collector
+waste collector
+recycling worker
+landfill worker
+street cleaner
+graffiti remover
+pest control technician
+exterminator
+termite inspector
+home inspector
+roof inspector
+building inspector
+utility worker
+meter reader
+water meter reader
+telephone lineman
+cable installer
+satellite dish installer
+antenna installer
+cell tower climber
+tower climber
+signal maintainer
+railroad worker
+track worker
+train conductor
+brakeman
+railway engineer
+switchman
+snowplow operator
+salt truck driver
+ski lift operator
+chairlift operator
+snowmaker
+snow groomer
+grooming machine operator
+avalanche forecaster
+avalanche technician
+ski patroller
+ice road trucker
+dog sled musher
+musher
+ice fisherman
+glaciologist
+polar researcher
+antarctic researcher
+field researcher
+field biologist
+field geologist
+seismologist
+hydrologist
+soil scientist
+agronomist
+range manager
+rangeland scientist
+wildlife rehabilitator
+wildlife manager
+fisheries biologist
+fish and game officer
+conservation officer
+naturalist
+park naturalist
+nature guide
+interpretive ranger
+trail guide
+trail maintenance worker
+trail crew
+hotshot firefighter
+hotshot crew
+forest firefighter
+fire chief
+fire lookout tower watcher
+lookout
+lifeguard instructor
+beach patrol
+beach lifeguard
+ocean lifeguard
+beach cleaner
+beach vendor
+surf school teacher
+windsurfing instructor
+kitesurfing instructor
+paddleboard instructor
+canoe guide
+rafting guide
+whitewater rafting guide
+canyoneering guide
+caving guide
+cave guide
+spelunker
+treehouse builder
+tree climber
+logger
+timber faller
+log driver
+sawyer
+choker setter
+log truck driver
+pulp cutter
+christmas tree farmer
+maple syrup farmer
+sugar maker
+orchard worker
+apple picker
+grape picker
+vineyard worker
+grape grower
+olive farmer
+citrus grower
+strawberry picker
+cotton farmer
+wheat farmer
+soybean farmer
+tobacco farmer
+tea picker
+tea farmer
+banana farmer
+sugarcane farmer
+flower farmer
+tulip farmer
+lavender farmer
+mushroom forager
+forager
+herbalist
+seed collector
+sheep shearer
+goat herder
+herder
+cowhand
+wrangler
+horse wrangler
+ranch hand
+cattle rancher
+sheep farmer
+alpaca farmer
+llama farmer
+ostrich farmer
+bison rancher
+deer farmer
+goat farmer
+egg farmer
+duck farmer
+turkey farmer
+dairyman
+milker
+farrier
+blacksmith
+horseshoer
+horse groom
+racehorse trainer
+polo player
+equestrian
+rodeo rider
+bull rider
+rodeo clown
+bullfighter
+matador
+show jumper
+mountain biker
+bmx rider
+skateboarder
+rollerblader
+marathon runner
+triathlete
+long distance runner
+race walker
+pole vaulter
+javelin thrower
+discus thrower
+shot putter
+high jumper
+long jumper
+hurdler
+sprinter
+decathlete
+rugby player
+cricket player
+lacrosse player
+field hockey player
+american football player
+softball player
+volleyball player
+beach volleyball player
+ultimate frisbee player
+rower
+yachtsman
+kayaker
+canoeist
+open water swimmer
+water skier
+wakeboarder
+jet ski instructor
+parasailing operator
+boat rental worker
+marina worker
+dock master
+yacht crew
+fishing charter captain
+charter boat captain
+deck officer
+ship's mate|ships mate
+merchant sailor
+able seaman
+cruise ship deckhand
+coast guard rescue swimmer
+rescue swimmer
+mountain rescuer
+mountain rescue
+search and rescue dog handler
+k9 handler
+dog handler
+police dog handler
+shepherd dog trainer
+dog musher
+pet sitter
+horse riding guide
+pony ride operator
+petting zoo worker
+zoo vet
+large animal vet
+farm vet
+wildlife vet
+animal tracker
+tracker
+scout
+explorer
+adventurer
+expedition leader
+travel guide
+city tour guide
+walking tour guide
+bus tour guide
+ghost tour guide
+museum groundskeeper
+cemetery groundskeeper
+gravedigger
+grave digger
+sexton
+groundsman
+turf manager
+golf course superintendent
+greenskeeper
+golf caddy
+ball boy
+ball girl
+line judge
+linesman
+field umpire
+track official
+race marshal
+pit crew member
+race car driver
+rally driver
+motocross rider
+motorcycle racer
+stunt rider
+stuntman
+film location scout
+location manager
+outdoor photographer
+landscape photographer
+sports photographer
+nature photographer
+wedding photographer
+news camera operator
+camera operator
+drone pilot
+drone operator
+aerial photographer
+cartographer
+land surveyor assistant
+geodesist
+geographer
+urban planner
+archaeology field tech
+fossil hunter
+rock hound
+gemologist
+gem miner
+prospector
+diamond miner
+silver miner
+iron miner
+quarryman
+sand miner
+oil driller
+gas field worker
+fracking worker
+offshore worker
+offshore driller
+wind farm technician
+lighthouse attendant
+coastguard
+lifeboat crew
+lifeboat volunteer
+weather observer
+weather balloon launcher
+storm spotter
+hurricane hunter
+tornado chaser
+volcano guide
+geyser guide
+glacier guide
+ice climbing guide
+rock climber
+climbing guide
+alpine guide
+ski guide
+heli ski guide
+backcountry guide
+outfitter
+packer
+mule packer
+pack station worker
+horse packer
+camp cook
+camp host
+campground host
+campground manager
+park manager
+park maintenance worker
+park attendant
+playground inspector
+recreation leader
+outdoor educator
+outdoor school teacher
+forest school teacher
+environmental educator
+youth camp leader
+summer camp counselor
+camp lifeguard
+adventure guide
+safari driver
+game ranger
+game keeper
+gamekeeper
+anti poaching ranger
+elephant keeper
+mahout
+camel driver
+camel herder
+yak herder
+reindeer herder
+nomad herder
+shepherdess
+goatherd
+cowherd
+swineherd
+falconry instructor
+pigeon keeper
+bird bander
+bird surveyor
+whale researcher
+shark researcher
+coral reef scientist
+sea turtle researcher
+marine conservationist
+beach ranger
+dune restoration worker
+tree nursery worker
+nursery worker
+plant grower
+landscape designer
+lawn mower operator
+yard worker
+pruner
+irrigation technician
+sprinkler installer
+fence installer
+paving contractor
+patio builder
+pool builder
+concrete worker
+concrete finisher
+cement mason
+carpenter
+framer
+siding installer
+gutter installer
+roofer's helper|roofers helper
+chimney repairman
+painter and decorator
+exterior painter
+sign painter
+muralist
+mural painter
+billboard painter
+street artist
+chalk artist
+sand sculptor
+ice sculptor
+snow sculptor
+busker
+juggler
+balloon artist
+face painter
+caricature artist
+street musician
+outdoor event staff
+festival worker
+carnival worker
+fair worker
+circus performer
+parking lot attendant
+car park warden
+traffic warden
+crossing attendant
+school crossing guard
+bus stop attendant
+bike rental worker
+scooter charger
+hedge cutter
+leaf collector
+snow removal worker
+ice rink attendant
+zamboni driver
+outdoor ice rink worker
+sledding hill attendant
+water park lifeguard
+water park attendant
+slide attendant
+amusement park ride operator
+roller coaster operator
+zoo educator
+zoo guide
+aviary keeper
+reptile keeper
+botanical garden gardener
+arboretum curator
+grounds manager
+estate gardener
+allotment gardener
+community gardener
+urban farmer
+beekeeper's assistant|beekeepers assistant
+apiarist
+shellfish harvester
+clam digger
+seaweed harvester
+kelp farmer
+sponge diver
+abalone diver
+salmon fisherman
+tuna fisherman
+trawlerman
+net mender
+fish spotter
+bait seller

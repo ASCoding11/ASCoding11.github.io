@@ -45,3 +45,114 @@ Kangal
 Borzoi
 Neapolitan mastiff
 Bouvier des Flandres
+
+[add]
+Plott hound
+Bluetick coonhound
+Catahoula leopard dog
+Black mouth cur
+Mountain cur
+American leopard hound
+Alano espanol
+Ca de Bou|perro de presa mallorquin
+Slovak Cuvac
+Karakachan
+West Siberian Laika
+East Siberian Laika
+Russo-European Laika
+Yakutian Laika
+Chortai
+Taigan
+Chippiparai
+Kanni
+Mudhol hound|caravan hound
+Rajapalayam
+Kombai
+Hungarian greyhound|magyar agar
+Irish red and white setter
+Large Munsterlander
+Pudelpointer
+Wirehaired pointing griffon
+Cesky fousek
+Hungarian wirehaired vizsla
+Braque d'Auvergne
+Braque du Bourbonnais
+Braque francais
+Drentsche patrijshond
+Irish water spaniel
+Clumber spaniel
+Grand Bleu de Gascogne
+Grand Griffon Vendeen
+Billy hound
+Francais tricolore
+Francais blanc et noir
+Francais blanc et orange
+Poitevin
+Great Anglo-French Tricolour Hound
+Grand Gascon-Saintongeois
+Russian hound
+Russian spotted hound
+Finnish hound
+Norwegian hound|dunker
+Schillerstovare
+Smalandsstovare
+Halden hound
+Hygen hound
+English foxhound
+Entlebucher
+Cao de Castro Laboreiro
+Cao Fila de Sao Miguel
+Belgian Tervuren
+Belgian Laekenois
+Groenendael
+Bouvier des Ardennes
+Chinook
+Alaskan husky
+Greenland dog
+Canadian Eskimo dog
+Inuit dog
+Aussiedoodle
+Newfypoo
+Shepadoodle
+Rottle
+Doberdoodle
+Pyredoodle
+Irish doodle
+Gerberian Shepsky
+Shepweiler
+Mastador
+Golden Pyrenees
+Daniff
+Mastidoodle
+American bully XL|xl bully
+Bull Arab
+Rough collie
+Armenian gampr|gampr
+Gaddi kutta
+Bakharwal dog
+Tibetan kyi apso
+Do Khyi
+Persian mastiff
+Pakistani mastiff
+Alangu mastiff
+Gull dong
+Indian mastiff
+English mastiff
+Old English mastiff
+Dobermann pinscher
+Siberian husky
+Labrador retriever
+Great Bernard
+Labmaraner
+Weimardoodle
+Rottsky
+Chusky
+Malamute husky|alusky
+Goberian
+Pitsky
+Labrottie
+Boxador
+Dalmadoodle
+Bernese shepherd
+Great Shepherd
+Dane shepherd

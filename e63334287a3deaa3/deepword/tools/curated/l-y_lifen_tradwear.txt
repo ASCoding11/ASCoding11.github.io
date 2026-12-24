@@ -52,3 +52,556 @@ Huipil
 Geta
 Parka
 Keffiyeh
+
+[add]
+qipao
+uchikake
+shiromuku
+tomesode
+homongi
+iromuji
+komon
+tsumugi
+montsuki
+jinbei
+samue
+fundoshi
+hachimaki
+tenugui
+kanzashi
+waraji
+jika-tabi
+mompe
+kasa
+sugegasa
+amigasa
+zukin
+mino straw cape
+haramaki
+obiage
+obijime
+eboshi
+kariginu
+juni-hitoe
+hitatare
+kamishimo
+sokutai
+beoseon
+dopo
+jobawi
+binyeo
+norigae
+daenggi
+jokduri
+hwarot
+dangui
+magoja
+baeja
+kkachi durumagi
+gwanbok
+aoqun
+beizi
+zhiduo
+yuanlingpao
+magua
+mamianqun|horse-face skirt
+changpao
+dragon robe|longpao
+futou
+lotus shoes
+bufu
+ao tu than
+ao gam
+khăn vấn|khan van
+ao ba ba
+yem
+pha biang
+pha sin|sinh skirt
+suea pat
+chong kraben
+sbai
+krama
+pha khao ma
+htamein
+gaung baung
+yinzi
+kain
+peci
+blangkon
+beskap
+kemben
+baju bodo
+baju kurung cekak musang
+samping
+tengkolok
+destar
+tanjak
+baju kedah
+barong tagalog
+camisa de chino
+inabal
+t'nalak
+tapis
+putong
+tubao
+Filipiniana
+lehenga choli
+ghagra choli
+ghaghra
+odhni
+chaniya choli
+mekhela chador
+mekhela
+riha
+phanek
+innaphi
+puan
+kurta pajama
+pathani suit
+dhoti kurta
+veshti
+mundum neriyathum
+set mundu
+kasavu saree
+pavadai
+langa voni
+half saree
+nauvari
+Paithani
+Banarasi sari
+Kanjeevaram
+Bandhani
+leheriya
+Patola
+jama
+angarkha
+bandhgala
+jodhpuri suit
+jodhpurs
+safa
+peta
+Mysore peta
+pheta
+Kolhapuri chappal
+jutti
+mojari
+paduka|khadau
+lugade
+Himachali topi|Kullu cap
+gunyu cholo
+haku patasi
+bakhu
+kho
+tego
+kabney
+rachu
+pangden
+lhamo boots
+zhuba
+khet partug
+peshawari chappal
+Chitrali cap
+Sindhi topi
+ajrak
+Jinnah cap
+Balochi dress
+kurti
+gamcha
+panjabi
+fatua
+Qashqai dress
+Kurdish dress
+Kurdish shal u shapik
+jamadani
+kalaghai|kelaghayi
+Azerbaijani kelaghayi
+arkhaluk
+nabadi
+kartuli
+cherkeska
+bashlyk
+beshmet
+taraz
+entari
+cepken
+zeybek costume
+yazma
+çarşaf
+hırka
+bindallı
+Ottoman kaftan
+sirwal
+dishdasha
+thawb
+shemagh
+egal
+shayla
+boshiya
+mukhawwar
+tatreez dress
+Bedouin dress
+kumma
+massar
+futa|Yemeni futa
+takchita
+jabador
+gandora
+tarboosh
+melhfa
+tagelmust
+litham
+chech
+jebba|Tunisian jebba
+safsari
+kachabia
+karakou|Algerian karakou
+blouza
+Coptic dress
+netela|Ethiopian netela
+gabi
+kuta
+shamma
+zuria|Eritrean zuria
+dirac
+guntiino
+macawis|ma'awis|ma'awaz
+khamiis
+koofiyad
+garbasaar
+toob
+kikoi
+Maasai beadwork
+Maasai collar
+chitenge
+lappa
+wrapper
+iro and buru
+iro
+buba
+sokoto
+fila
+abeti aja
+aso ebi
+isiagu
+akwete
+okpu agu
+ichafu
+George wrapper
+Akwa Ocha
+babban riga
+kente stole
+batakari|fugu|smock
+kaba and slit
+kaba
+adinkra cloth
+grand boubou
+Senegalese kaftan
+Fulani hat
+isidwaba
+amabeshu
+ibheshu
+umutsha
+Zulu beadwork
+umbhaco|Xhosa umbhaco
+Xhosa beads
+Ndebele beadwork
+Ndebele neck rings|dzilla
+Ndebele blanket
+mokorotlo
+Basotho hat
+seshoeshoe
+Herero dress|ohorokova
+lamba
+salovana
+leso
+capulana|Mozambican capulana
+shiromani|chiromani
+kofia
+buibui
+great kilt
+féileadh mòr|feileadh mor
+philabeg
+trews
+Prince Charlie jacket
+Argyll jacket
+sgian-dubh|sgian dubh
+kilt hose
+glengarry
+Fair Isle jumper|Fair Isle sweater
+Shetland jumper
+Guernsey jumper|gansey
+Welsh hat
+Welsh costume
+Welsh shawl
+Irish kilt
+Irish brat
+léine|leine
+Claddagh cloak
+Kinsale cloak
+Pearly King and Queen
+Morris dancer costume
+smock frock
+Manx kilt
+coiffe
+sabots
+Provençal dress
+Arlésienne costume
+Alsatian dress
+Alsatian headdress
+Normandy bonnet
+klederdracht|Dutch klederdracht
+Volendam costume
+Marken costume
+Zeeland costume
+Trachtenjacke|Janker
+Gamsbart
+Tyrolean costume
+Alpine hat
+Bollenhut
+Schwarzwald costume|Black Forest costume
+Spreewald costume
+Sorbian costume
+Swiss Tracht
+Appenzell costume
+Bernese costume
+Sennenkutteli
+Edelweiss shirt
+Trachtenanzug
+Goldhaube cap
+Danish national costume
+Faroese national costume
+Swedish folkdräkt|folkdrakt
+Sverigedräkten
+Finnish national costume|kansallispuku
+Sami hat
+Icelandic þjóðbúningur|thjodbuningur
+peysuföt
+upphlutur
+skautbúningur
+Telemark bunad
+Beltestakk
+Estonian national costume
+Latvian national costume
+Lithuanian national costume
+juosta sash
+Polish folk costume
+Łowicz costume|Lowicz
+góral costume|goral
+kontusz
+konfederatka
+Krakow costume
+Kashubian costume
+kroj
+Slovak čepiec
+Hungarian folk costume
+Matyó
+Kalocsa
+szűr|szur
+suba
+mente
+dolman|Hungarian dolman
+attila jacket
+bocskai
+ie blouse|Romanian ie
+catrința|catrinta|fota
+opinci
+cojoc
+Moldovan costume
+Bulgarian nosiya
+sukman
+poyas
+kalpak|Kyrgyz kalpak
+šajkača|sajkaca|Serbian sajkaca
+jelek
+Serbian folk costume
+Croatian folk costume
+Lička kapa|Licka kapa
+Dalmatian costume
+Montenegrin cap
+Montenegrin costume
+dimije|Bosnian dimije
+Macedonian costume
+xhubleta|Albanian xhubleta
+qeleshe|plis
+evzone uniform|Evzone
+vrakes
+Cretan costume
+Amalia dress
+Cypriot costume
+Sardinian costume
+coppola|Sicilian coppola
+Venetian bauta
+tabarro
+Ciociaria costume
+cioce
+traje de lavradeira
+Nazaré seven skirts
+capote
+peineta
+traje corto
+chulapo|chulapa
+Galician costume
+Asturian costume
+Basque costume
+fallera dress|Valencian fallera
+Mallorcan costume
+Andalusian costume
+lapti
+shapka
+Pavlovo Posad shawl
+vinok
+Hutsul costume
+Belarusian costume
+saukele
+kimeshek
+elechek
+doppa|tubeteika
+Uzbek ikat robe
+paranja
+chachvan
+telpek|Turkmen telpek
+Turkmen dress
+Tajik chakan
+toqi
+Mongolian boots|gutal
+Mongolian hat
+loovuuz
+Buryat costume
+Tuvan costume
+Yakut costume
+malitsa|Nenets malitsa
+yaguşka|yagushka
+Chukchi kerker
+kuklyanka
+Inuit parka
+atigi
+sealskin boots
+qulittaq
+Yup'ik parka
+kuspuk
+powwow regalia
+fancy shawl
+grass dance outfit
+fancy dance regalia
+ribbon skirt
+breechcloth
+buckskin dress
+Navajo velvet shirt
+Navajo concho belt
+manta dress
+Seminole patchwork
+Seminole jacket
+tear dress|Cherokee tear dress
+Chilkat blanket|Chilkat robe
+button blanket
+cedar bark hat
+spruce root hat
+Haida hat
+Métis sash|ceinture fléchée
+Hudson's Bay blanket coat
+charro suit|traje de charro
+Tehuana dress|Tehuana
+enredo
+faja
+jorongo
+sombrero charro
+corte
+tzute
+perraje
+montuno|Panamanian montuno
+sombrero pintao
+sombrero vueltiao|Colombian vueltiao
+carriel
+Otavalo dress
+montera|Peruvian montera
+lliclla
+cholita dress|Bolivian pollera
+Bolivian bowler|bombin
+chupalla
+rastra
+ao po'i
+baiana dress|Bahian dress
+Cuban bata
+rumbera dress
+pava hat
+karabela|Haitian karabela
+Jamaican bandana
+quadrille dress
+madras
+grand-robe
+West Indian headwrap
+Hawaiian muʻumuʻu
+holokū|holoku
+kīhei
+malo
+pāʻū
+lei hulu
+haku lei
+puletasi|Samoan puletasi
+ie faitaga
+ta'ovala|Tongan taovala
+kiekie
+tupenu
+sulu
+sulu jaba
+piupiu
+kahu huruhuru
+kākahu
+grass skirt
+meri blouse
+laplap
+koteka
+possum skin cloak
+sombrero jipijapa
+toquilla straw hat
+chilaba
+caftan dress
+kurta shirt
+kufi hat
+fascinator
+morning coat
+tailcoat
+kilt sporran
+plaid
+tartan sash
+Highland dress
+Highland outfit
+clan tartan
+tam
+Dutch cap
+lace cap
+bonnet
+sunbonnet
+prairie dress
+Amish bonnet
+Amish dress
+Mennonite dress
+kapp
+prayer covering
+tichel
+snood
+kippah
+tzitzit
+spodik
+shtreimel|streimel
+sheitel
+rekel
+gartel
+habit
+nun's habit
+cassock
+chasuble
+alb
+mitre|miter
+zucchetto
+kesa
+monk robe
+saffron robe
+Buddhist robe
+kasaya
+dastar turban
+patka
+keski
+pagdi
+Rajasthani turban
+lehariya turban

@@ -42,3 +42,424 @@ pickerelweed
 horsetail
 bull kelp
 pitcher plant
+
+[add]
+# Aquarium plants
+Christmas moss
+Flame moss
+Weeping moss
+Peacock moss
+Marimo|moss ball|marimo moss ball
+Vallisneria|jungle val
+Cabomba
+Ludwigia
+Rotala
+Bacopa
+Hygrophila
+Water wisteria
+Dwarf sagittaria
+Dwarf hairgrass
+Monte Carlo|micranthemum monte carlo
+Dwarf baby tears|hemianthus callitrichoides
+Hemianthus glomeratus
+Glossostigma
+Staurogyne repens
+Bucephalandra
+Aponogeton
+Crinum
+Water sprite|indian fern
+Limnophila
+Ammania
+Alternanthera reineckii
+Red root floater
+Dwarf water lettuce
+Amazon frogbit
+Water spangles
+Riccia
+Pellia
+Subwassertang
+Lilaeopsis
+Echinodorus
+Red tiger lotus
+Banana plant
+Madagascar lace plant
+Brazilian pennywort
+Pennywort
+Marsh pennywort
+Didiplis
+Guppy grass|najas
+Cryptocoryne wendtii
+Cryptocoryne parva
+Water trumpet
+Eriocaulon
+Blyxa
+Myriophyllum
+Moneywort
+Proserpinaca
+Ceratopteris
+Bolbitis|african water fern
+Pogostemon
+Lagenandra
+Rotala rotundifolia
+Ludwigia repens
+Hygrophila polysperma
+Water fern
+Mosquito fern
+# Pond and marsh plants
+Water iris
+Japanese iris
+Siberian iris
+Louisiana iris
+Dwarf cattail
+Narrowleaf cattail
+Broadleaf cattail
+Graceful cattail
+Zebra rush
+Corkscrew rush
+Soft rush
+Horsetail rush|scouring rush
+Equisetum
+Water mint
+Marsh cinquefoil
+Bog bean|buckbean
+Marsh St. John's wort
+Marsh fern
+Royal fern
+Cinnamon fern
+Sensitive fern
+Ostrich fern
+Lady fern
+Water horsetail
+Hemlock water dropwort
+Water hemlock
+Water parsley
+Fool's watercress
+Great willowherb
+Purple loosestrife
+Yellow loosestrife
+Meadowsweet
+Hemp agrimony
+Water avens
+Ragged robin
+Marsh woundwort
+Marsh thistle
+Marsh bedstraw
+Marsh valerian
+Marsh lousewort
+Bog asphodel
+Bog myrtle|sweet gale
+Bog cotton|cotton grass
+Leatherleaf
+Labrador tea
+Cloudberry
+Bog bilberry
+Bog sedge
+Tussock sedge
+Fox sedge
+Lurid sedge
+Hop sedge
+Pendulous sedge
+Greater pond sedge
+Lesser pond sedge
+Bottle sedge
+Water sedge
+Bur-reed|bur reed
+Branched bur-reed
+Flowering rush
+Sweet grass
+Reed canary grass
+Reed mannagrass
+Water foxtail
+Floating sweetgrass
+Rice cutgrass
+Giant reed|arundo
+Common reed
+Vetiver
+Wild celery
+Water smartweed
+Smartweed
+Water dock
+Great water dock
+Swamp dock
+Water pepper
+Kingcup
+Globe flower
+Lady's smock|cuckooflower
+Monkey flower|monkeyflower
+Musk flower
+Blue vervain
+Swamp verbena
+Turtlehead
+Boneset
+Eutrochium
+Ironweed
+Sneezeweed
+Swamp aster
+New England aster
+Great blue lobelia
+Obedient plant
+Swamp lily
+Spider lily
+Crinum lily
+Swamp hibiscus|scarlet rose mallow
+Halberd-leaved rose mallow
+Seashore mallow
+Rose mallow
+Water canna
+Thalia|powdery thalia
+Alligator flag
+Fire flag
+Sagittaria latifolia|duck potato
+Water primrose
+Creeping water primrose
+Parrot feather
+Water purslane
+Water pennywort
+Water willow
+Swamp loosestrife
+Water dropwort
+Water figwort
+Water betony
+Marsh speedwell
+Water lobelia
+Quillwort
+Shoreweed
+Pillwort
+Water soldier
+Water fringe|yellow floating heart
+Floating heart
+Banana lily
+Snowflake lily
+Sacred lotus
+American lotus
+Indian lotus
+Egyptian lotus
+Pink water lily
+Hardy water lily
+Tropical water lily
+Night-blooming water lily
+Fragrant water lily
+Dwarf water lily
+Cape pondweed|water hawthorn
+Water snowflake
+Mosaic plant
+Water spinach|kangkong
+Chinese water chestnut
+Lotus root
+Wasabi
+Ginger lily
+Kahili ginger
+Umbrella palm|umbrella sedge
+Dwarf papyrus
+Calamus
+Variegated sweet flag
+Japanese sweet flag
+Golden sweet flag
+Pickerel rush
+Water arum
+Bog arum
+Western skunk cabbage
+Eastern skunk cabbage
+Arum lily
+Colocasia
+Alocasia
+Chilean rhubarb
+Rodgersia
+Ligularia
+Astilbe
+Primula florindae|giant cowslip
+Candelabra primula
+Butterbur
+# Trees and shrubs by water
+Weeping willow
+White willow
+Black alder
+Common alder
+Hazel alder
+Swamp white oak
+Overcup oak
+Pin oak
+Water oak
+Willow oak
+Nuttall oak
+Swamp chestnut oak
+Cherrybark oak
+Water hickory
+Pecan
+Shellbark hickory
+Red maple
+Silver maple
+Boxelder
+Green ash
+Black ash
+Pumpkin ash
+Pop ash
+Water elm|planer tree
+American elm
+Hackberry
+Sugarberry
+Sweetgum
+Black gum
+Water ash
+Swamp bay
+Sweetbay magnolia
+Red bay
+Loblolly bay
+Atlantic white cedar
+Northern white cedar
+Black spruce
+Tamarack|larch
+Eastern hemlock
+Pond cypress
+Pond pine
+Cabbage palm|sabal palm
+Saw palmetto
+Dwarf palmetto
+Nipa palm
+Sago palm
+Raffia palm
+Date palm
+Moriche palm
+Açaí palm|acai palm
+Buriti palm
+Mangrove apple
+Red mangrove
+Black mangrove
+White mangrove
+Grey mangrove
+Buttonwood
+Nypa
+Sea hibiscus
+Sea almond|tropical almond
+Seagrape
+Beach naupaka
+Screw pine|pandanus
+Casuarina|she-oak
+River red gum
+Paperbark|melaleuca
+Swamp mahogany
+Swamp gum
+River oak
+Weeping bottlebrush
+Water gum
+Kahikatea
+Dawn redwood
+Chinese tallow
+Elderberry
+Red osier dogwood
+Silky dogwood
+Spicebush
+Winterberry
+Inkberry
+Highbush blueberry
+Sweet pepperbush|summersweet
+Virginia sweetspire
+Fetterbush
+Swamp privet
+Wax myrtle
+Bayberry
+Groundsel tree
+Sea myrtle
+Tamarisk|saltcedar
+Russian olive
+Sea buckthorn
+Black poplar
+White poplar
+Balsam poplar
+Fremont cottonwood
+Plains cottonwood
+Eastern cottonwood
+London plane
+Oriental plane
+American sycamore
+California sycamore
+Arizona sycamore
+Western sycamore
+Bigleaf maple
+Water birch
+Downy birch
+Bog birch
+Dwarf birch
+Musclewood
+Pawpaw
+Swamp cottonwood
+Basket willow|osier
+Almond-leaved willow
+Purple osier
+Coyote willow
+Arjun tree
+Jamun
+Kapok tree
+Water apple
+Water berry
+Water fig
+# Seaweeds and sea plants
+Sea palm
+Feather boa kelp
+Oarweed
+Kombu
+Hijiki
+Sea spaghetti
+Thongweed
+Knotted wrack
+Channelled wrack
+Spiral wrack
+Egg wrack
+Carrageen
+Coralline algae
+Sea fern
+Shoal grass
+Widgeon grass
+Ditch grass
+Tasselweed
+Dugong grass
+Halophila
+Posidonia
+Zostera
+Codium
+Caulerpa
+Ulva
+Gracilaria
+Laver
+Glasswort|samphire
+Sea purslane
+Sea aster
+Sea plantain
+Sea arrowgrass
+Sea rocket
+Sea kale
+Sea beet
+Sea pea
+Beach grass|marram grass
+Saltgrass
+Saltmeadow cordgrass
+Smooth cordgrass
+Black needlerush
+Sea blite
+Seaside goldenrod
+Beach plum
+Beach rose
+Railroad vine|beach morning glory
+Sea oxeye
+Seashore paspalum
+Sea poppy|yellow horned poppy
+Thrift|sea pink
+Sea campion
+Rock samphire
+Golden samphire
+Sea spurge
+Sea bindweed
+Sea milkwort
+Saltbush
+Mangrove fern
+Leather fern
+Swamp fern
+Marsh horsetail
+Bog clubmoss
+Peat moss
+Hair cap moss
+Feather moss
+Liverwort
+Water moss|fontinalis
+Willow moss
+Brook moss

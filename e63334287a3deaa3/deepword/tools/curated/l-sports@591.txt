@@ -510,5 +510,264 @@ Surf ironman
 Nippers
 Pool lifesaving
 Sea swimming
+rhythmic gymnastics
+acrobatic gymnastics
+aerobic gymnastics
+rope climbing
+double mini trampoline
+synchronised trampoline
+teamgym
+mens artistic gymnastics
+womens artistic gymnastics
+acro dance
+wheelchair dance
+roller dance
+ice dance
+ice theatre
+solo ice dance
+ice skating
+freestyle wrestling
+greco roman wrestling
+catch wrestling
+submission wrestling
+sport jujitsu
+judo kata
+shotokan karate
+kyokushin karate
+enshin karate
+ashihara karate
+full contact karate
+combat jiu jitsu
+savate boxing
+bare knuckle boxing
+shoot boxing
+american kickboxing
+martial arts
+chess boxing
+arm wrestling
+wristwrestling
+sport fencing
+foil fencing
+sabre fencing
+wheelchair fencing
+historical fencing
+longsword fencing
+rapier fencing
+track cycling
+madison cycling
+para table tennis
+para badminton
+hardball squash
+rugby fives
+english billiards
+three cushion billiards
+artistic billiards
+bar billiards
+straight pool
+trick shot pool
+table hockey
+bubble hockey
+table shuffleboard
+candlestick bowling
+nine pin bowling
+chess960
+blitz chess
+bullet chess
+correspondence chess
+virtual cycling
+indoor skiing
+indoor lacrosse
+box lacrosse
+cheer
+stunt cheer
+wall trampoline
+roller hockey
+roller soccer
+wheelchair rugby
+unicycle basketball
+unicycle hockey
+curling mixed doubles
+stick curling
+mixed curling
+wheelchair curling
+sled hockey
+para swimming
+arena football
+artistic cycling
+drone soccer
+robot soccer
+para rowing
+underwater orienteering
+underwater target shooting
+underwater ice hockey
+synchronised diving
+platform diving
+springboard diving
+ice diving
+constant weight apnea
+no limits apnea
+variable weight apnea
+wreck diving
+drift diving
+technical diving
+mob football
+royal shrovetide football
+rugby tens
+mini rugby
+wheelchair rugby league
+international rules football
+composite rules shinty hurling
+harrow football
+winchester college football
+bubble football
+six man football
+eight man football
+sprint football
+powderpuff football
+backyard football
+field lacrosse
+womens lacrosse
+blind football
+amputee football
+deaf football
+three sided football
+5k running
+10k running
+mile run
+backward running
+man versus horse marathon
+wheelchair marathon
+frame running
+triathlon sprint
+cross triathlon
+winter triathlon
+off road triathlon
+quadrathlon
+aquabike
+para triathlon
+para canoe
+rowing eights
+catamaran sailing
+kite foiling
+windfoiling
+wakefoiling
+pump foiling
+downwind foiling
+sup foiling
+whitewater sup
+iqfoil
+formula kite
+prone paddleboarding
+paddleboard racing
+stand up paddle surfing
+sup surfing
+sup polo
+tow in surfing
+tandem surfing
+tidal bore surfing
+wave pool surfing
+kneeboard surfing
+alaia surfing
+canoe surfing
+kite racing
+windsurf slalom
+speed sailing
+freestyle kayaking
+surf kayaking
+kayak polo
+kayak cross
+boatercross
+waveski
+wakeskating
+cable wakeboarding
+cable skiing
+water ski racing
+show skiing
+slalom water skiing
+trick skiing
+water ski jumping
+barefoot water skiing
+jet ski racing
+personal watercraft racing
+jet ski freestyle
+jet surfing
+hydrofoiling
+efoiling
+canyoneering
+big game fishing
+bowfishing
+beach water polo
+water jousting
+board rescue
+water zorbing
+mountain bike marathon
+tour cycling
+touring cycling
+bike packing
+cross country eliminator
+short track cross country
+hard enduro
+enduro motorcycling
+superenduro
+endurocross
+arenacross
+mud racing
+cross country rallying
+dakar rally
+road rally
+rallysprint
+ultra4 racing
+quadcross
+sidecarcross
+trail riding
+cross country riding
+competitive trail riding
+hound trailing
+mountain bike orienteering
+trail orienteering
+golf putting
+speed golf
+urban golf
+hickory golf
+snag golf
+fling golf
+hill climb cycling
+time trial cycling
+laser run
+military pentathlon
+Pike fishing
+Salmon fishing
+Shark fishing
+Feeder fishing
+Float fishing
+Lure fishing
+Rock fishing
+Pier fishing
+Bonefishing
+Tarpon fishing
+Muskie fishing
+Walleye fishing
+Kite fishing
+Boat fishing
+Freshwater fishing
+Saltwater fishing
+Predator fishing
+Specimen fishing
+Halibut fishing
+Tuna fishing
+Marlin fishing
+Fox hunting
+Duck hunting
+Deer hunting
+Turkey hunting
+Elk hunting
+Boar hunting
+Stag hunting
+Beagling
+Hare coursing
+Ferreting
+Pheasant shooting
+Grouse shooting
+Game shooting
 
 [drop]

@@ -44,7 +44,6 @@ kaleidoscope
 telegraph
 phonograph
 endoscope
-theodolite
 stereoscope
 applausemeter|applause meter
 postage meter

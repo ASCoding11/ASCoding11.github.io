@@ -43,3 +43,588 @@ Whooping crane
 Pine marten
 Hoary marmot
 Spirit bear
+
+[add]
+Canada goose
+Trumpeter swan
+Tundra swan
+Mallard
+American black duck
+Wood duck
+Blue-winged teal|blue winged teal
+Green-winged teal|green winged teal
+Gadwall
+Canvasback
+Redhead
+Ring-necked duck|ring necked duck
+Lesser scaup
+Greater scaup
+Bufflehead
+Common goldeneye
+Long-tailed duck|long tailed duck
+Harlequin duck
+Ruddy duck
+Brant
+Ross's goose
+Cackling goose
+Greater white-fronted goose|white fronted goose
+Sandhill crane
+American white pelican
+Double-crested cormorant|double crested cormorant
+Pied-billed grebe|pied billed grebe
+Horned grebe
+Red-necked grebe|red necked grebe
+Western grebe
+Eared grebe
+American bittern
+Black-crowned night heron|black crowned night heron
+Green heron
+Great egret
+Turkey vulture
+Golden eagle
+Red-tailed hawk|red tailed hawk
+Rough-legged hawk|rough legged hawk
+Broad-winged hawk|broad winged hawk
+Cooper's hawk|coopers hawk
+Sharp-shinned hawk|sharp shinned hawk
+Northern goshawk
+Swainson's hawk
+Ferruginous hawk
+Merlin
+Gyrfalcon
+Prairie falcon
+Snowy owl
+Barred owl
+Great grey owl|great gray owl
+Short-eared owl|short eared owl
+Long-eared owl|long eared owl
+Eastern screech owl
+Burrowing owl
+Ruffed grouse
+Spruce grouse
+Sharp-tailed grouse|sharp tailed grouse
+Greater sage-grouse|sage grouse
+Dusky grouse
+Gray partridge|grey partridge
+Ring-necked pheasant|pheasant
+Rock ptarmigan
+Killdeer
+Piping plover
+Semipalmated plover
+Spotted sandpiper
+Least sandpiper
+Semipalmated sandpiper
+Pectoral sandpiper
+Dunlin
+Sanderling
+Red knot
+Ruddy turnstone
+Greater yellowlegs
+Lesser yellowlegs
+Wilson's snipe
+Short-billed dowitcher
+Red-necked phalarope
+Wilson's phalarope
+Marbled godwit
+Long-billed curlew
+Upland sandpiper
+Ring-billed gull|ring billed gull
+Herring gull
+Great black-backed gull
+Glaucous gull
+Iceland gull
+Bonaparte's gull
+Franklin's gull
+Black-legged kittiwake|kittiwake
+Ivory gull
+Ross's gull
+Sabine's gull
+Caspian tern
+Common tern
+Black tern
+Common murre
+Thick-billed murre
+Razorbill
+Black guillemot
+Dovekie
+Atlantic puffin
+Tufted puffin
+Horned puffin
+Rhinoceros auklet
+Ancient murrelet
+Marbled murrelet
+Cassin's auklet
+Leach's storm petrel|storm petrel
+Northern fulmar
+Great shearwater
+Sooty shearwater
+Black-footed albatross
+Laysan albatross
+Belted kingfisher
+Downy woodpecker
+Hairy woodpecker
+Pileated woodpecker
+Red-headed woodpecker
+Red-bellied woodpecker
+Black-backed woodpecker
+Lewis's woodpecker
+Ruby-throated hummingbird
+Rufous hummingbird
+Anna's hummingbird
+Calliope hummingbird
+Chimney swift
+Common nighthawk
+Eastern whip-poor-will|whip poor will
+Eastern kingbird
+Western kingbird
+Eastern phoebe
+Say's phoebe
+Least flycatcher
+Alder flycatcher
+Olive-sided flycatcher
+Great crested flycatcher
+Eastern wood-pewee
+Northern shrike
+Loggerhead shrike
+Red-eyed vireo
+Warbling vireo
+Blue-headed vireo
+Gray jay
+Steller's jay
+Black-billed magpie|magpie
+Clark's nutcracker
+Common raven
+American crow
+Northwestern crow
+Horned lark
+Tree swallow
+Barn swallow
+Bank swallow
+Purple martin
+Violet-green swallow
+Red-breasted nuthatch
+White-breasted nuthatch
+Brown creeper
+House wren
+Winter wren
+Pacific wren
+Marsh wren
+Sedge wren
+Carolina wren
+Rock wren
+American dipper
+Eastern bluebird
+Mountain bluebird
+Western bluebird
+Townsend's solitaire
+Veery
+Hermit thrush
+Swainson's thrush
+Gray-cheeked thrush
+Wood thrush
+Varied thrush
+American robin
+Gray catbird
+Brown thrasher
+European starling|starling
+Cedar waxwing
+Bohemian waxwing
+Ovenbird
+Northern waterthrush
+Black-and-white warbler
+Tennessee warbler
+Nashville warbler
+Yellow warbler
+Chestnut-sided warbler
+Magnolia warbler
+Cape May warbler
+Black-throated blue warbler
+Yellow-rumped warbler
+Black-throated green warbler
+Blackburnian warbler
+Palm warbler
+Bay-breasted warbler
+Blackpoll warbler
+Kirtland's warbler
+Mourning warbler
+Common yellowthroat
+Wilson's warbler
+American redstart
+Scarlet tanager
+Western tanager
+Rose-breasted grosbeak
+Evening grosbeak
+Pine grosbeak
+Indigo bunting
+Snow bunting
+Eastern towhee
+Spotted towhee
+Chipping sparrow
+Clay-colored sparrow
+Field sparrow
+Vesper sparrow
+Savannah sparrow
+Grasshopper sparrow
+Baird's sparrow
+Le Conte's sparrow
+Nelson's sparrow
+Fox sparrow
+Song sparrow
+Lincoln's sparrow
+Swamp sparrow
+White-throated sparrow
+White-crowned sparrow
+Harris's sparrow
+House sparrow
+Bobolink
+Red-winged blackbird
+Eastern meadowlark
+Western meadowlark
+Yellow-headed blackbird
+Rusty blackbird
+Brewer's blackbird
+Common grackle
+Brown-headed cowbird
+Baltimore oriole
+Bullock's oriole
+Purple finch
+House finch
+Cassin's finch
+Gray-crowned rosy-finch
+Red crossbill
+White-winged crossbill
+Common redpoll
+Hoary redpoll
+Pine siskin
+American goldfinch
+Rock pigeon
+Mourning dove
+Band-tailed pigeon
+Peary caribou
+Woodland caribou
+Mountain caribou
+Plains bison
+Wood bison
+Roosevelt elk
+Rocky Mountain elk
+Black-tailed deer
+Sitka deer
+Kermode bear
+Barren-ground grizzly
+Gray wolf
+Eastern wolf
+Coywolf
+Red fox
+Kit fox
+Canada lynx
+Bobcat
+Mountain lion
+River otter
+Least weasel
+Long-tailed weasel
+American marten
+Pacific marten
+Striped skunk
+Spotted skunk
+Western spotted skunk
+Raccoon
+Virginia opossum
+Woodchuck
+Yellow-bellied marmot
+Olympic marmot
+Eastern chipmunk
+Least chipmunk
+Yellow-pine chipmunk
+Red-tailed chipmunk
+Eastern gray squirrel|grey squirrel
+Black squirrel
+Fox squirrel
+Douglas squirrel
+Richardson's ground squirrel|gopher
+Columbian ground squirrel
+Franklin's ground squirrel
+Thirteen-lined ground squirrel
+Golden-mantled ground squirrel
+Black-tailed prairie dog
+Southern flying squirrel
+Northern pocket gopher
+Plains pocket gopher
+Olive-backed pocket mouse
+Ord's kangaroo rat
+American beaver
+Mountain beaver
+Muskrat
+Meadow vole
+Southern red-backed vole
+Water vole
+Brown lemming
+Collared lemming
+Bushy-tailed woodrat|packrat
+House mouse
+Norway rat|brown rat
+Black rat
+Snowshoe rabbit
+White-tailed jackrabbit
+Eastern cottontail
+Nuttall's cottontail
+Mountain cottontail
+Collared pika
+Little brown bat
+Big brown bat
+Hoary bat
+Eastern red bat
+Silver-haired bat
+Tri-colored bat
+Pallid bat
+Townsend's big-eared bat
+Spotted bat
+Masked shrew
+Pygmy shrew
+Water shrew
+Hairy-tailed mole
+Eastern mole
+Coast mole
+Grey seal|gray seal
+Harbour seal|harbor seal
+Hooded seal
+Bearded seal
+Steller sea lion
+California sea lion
+Minke whale
+Fin whale
+Blue whale
+Sei whale
+Sperm whale
+Gray whale
+Right whale
+Long-finned pilot whale|pilot whale
+Harbour porpoise|harbor porpoise
+Dall's porpoise
+White-beaked dolphin
+Risso's dolphin
+Short-beaked common dolphin
+Basking shark
+Greenland shark
+Porbeagle
+Blue shark
+Spiny dogfish
+Shortfin mako
+Thresher shark
+Sixgill shark
+Bluntnose sixgill shark
+Atlantic salmon
+Chinook salmon
+Coho salmon
+Sockeye salmon
+Pink salmon
+Chum salmon
+Rainbow trout
+Brook trout
+Lake trout
+Brown trout
+Cutthroat trout
+Bull trout
+Dolly Varden
+Steelhead
+Lake whitefish
+Muskellunge|muskie
+Smallmouth bass
+Rock bass
+Pumpkinseed
+Bluegill
+Black crappie
+White crappie
+Sauger
+Burbot
+Channel catfish
+Brown bullhead
+White sucker
+Longnose sucker
+Common carp
+Goldeye
+Mooneye
+Lake herring
+Rainbow smelt
+Capelin
+Atlantic herring
+Haddock
+Pollock
+Atlantic wolffish
+Lumpfish
+Redfish
+Turbot
+Greenland halibut
+Yellowtail flounder
+Winter flounder
+Lingcod
+Rockfish
+Sablefish|black cod
+Pacific sardine
+Eulachon
+White sturgeon
+Green sturgeon
+Shortnose sturgeon
+Sea lamprey
+Northern pike
+Round goby
+Sea cucumber
+Snow crab
+Dungeness crab
+King crab
+Rock crab
+Green crab
+Northern shrimp
+Spot prawn
+Atlantic scallop
+Blue mussel
+Oyster
+Geoduck
+Razor clam
+Soft-shell clam
+Quahog
+Moon jellyfish
+Lion's mane jellyfish
+Sea star|starfish
+Sunflower sea star
+Purple sea urchin
+Green sea urchin
+Giant Pacific octopus
+Humboldt squid
+Sea anemone
+Sea sponge
+Blue-spotted salamander
+Spotted salamander
+Eastern newt|red eft
+Red-backed salamander
+Mudpuppy
+Rough-skinned newt
+Long-toed salamander
+Tiger salamander
+Coastal giant salamander
+Northern dusky salamander
+Spring salamander
+Four-toed salamander
+American toad
+Fowler's toad
+Great Plains toad
+Western toad
+Gray treefrog
+Green frog
+Mink frog
+Pickerel frog
+Northern red-legged frog
+Columbia spotted frog
+Coastal tailed frog
+Plains spadefoot
+Western chorus frog
+Blanding's turtle
+Wood turtle
+Spotted turtle
+Spiny softshell turtle
+Eastern musk turtle|stinkpot
+Northern map turtle
+Western painted turtle
+Leatherback sea turtle
+Eastern garter snake
+Common garter snake
+Red-sided garter snake
+Plains garter snake
+Ribbon snake
+Northern water snake
+Eastern milksnake|milk snake
+Eastern hog-nosed snake
+Smooth green snake
+Red-bellied snake
+DeKay's brownsnake|brown snake
+Ring-necked snake
+Eastern foxsnake|fox snake
+Gray ratsnake
+Blue racer
+Bullsnake
+Gopher snake
+Rubber boa
+Prairie rattlesnake
+Massasauga
+Timber rattlesnake
+Five-lined skink
+Prairie skink
+Short-horned lizard
+Northern alligator lizard
+Western fence lizard
+Monarch
+Tiger swallowtail
+Black swallowtail
+Mourning cloak
+Red admiral
+Painted lady
+Viceroy
+White admiral
+Cabbage white
+Clouded sulphur
+Spring azure
+Great spangled fritillary
+Luna moth
+Cecropia moth
+Polyphemus moth
+Io moth
+Spongy moth
+Tent caterpillar
+Woolly bear caterpillar|woolly bear
+Bumblebee
+Honeybee|honey bee
+Yellowjacket
+Bald-faced hornet
+Paper wasp
+Mason bee
+Leafcutter bee
+Carpenter ant
+Fire ant
+Ladybug|ladybird
+Firefly
+June bug
+Dragonfly
+Damselfly
+Mayfly
+Stonefly
+Caddisfly
+Deer fly
+Horsefly
+Housefly
+Blackfly
+No-see-um|no see um|biting midge
+Mosquito
+Cricket
+Grasshopper
+Katydid
+Praying mantis
+Cicada
+Water strider
+Backswimmer
+Whirligig beetle
+Diving beetle
+Mountain pine beetle
+Emerald ash borer
+Spruce budworm
+Asian long-horned beetle
+Japanese beetle
+Colorado potato beetle
+Stag beetle
+Click beetle
+Dung beetle
+Black widow spider
+Wolf spider
+Fishing spider
+Orb weaver
+Jumping spider
+Crab spider
+Daddy longlegs|harvestman
+Deer tick|blacklegged tick
+Wood tick
+Centipede
+Millipede
+Earthworm
+Leech
+Slug
+Banana slug
+Snail
+Crayfish

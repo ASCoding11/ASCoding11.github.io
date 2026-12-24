@@ -42,3 +42,67 @@ quoits
 molkky
 club throw
 petanque
+
+[add]
+Curling
+Rhythmic gymnastics
+Cheerleading
+Wrestling
+Greco-Roman wrestling
+Freestyle wrestling
+Sumo|sumo wrestling
+Aikido
+Jiu-jitsu|jujitsu|ju jitsu|brazilian jiu jitsu|bjj
+Sambo
+Schwingen|swiss wrestling
+Ssireum
+Glima
+Water balloon fight
+Spear throwing
+Tenpin bowling|ten pin bowling
+Skee-ball|skeeball
+Lapta
+Oina
+Brannboll
+Kilikiti
+Danish longball|langbold
+Corkball
+Vitilla
+Soccer|association football
+Futsal
+Beach soccer
+Horseball
+Pato
+Buzkashi
+Canoe polo|kayak polo
+Quadball
+Basque pelota|pelota
+Double ball
+Hoop and pole
+Snow snake
+Diabolo
+Winter guard
+Throws pentathlon
+Strongman
+Cow chip throwing|cow pat throwing|cowpat throwing
+Tuna toss|tuna throwing
+Jeu provencal
+Raffa
+Bolas criollas
+Bombardment
+Murderball
+Vintage base ball
+Walking rugby
+Walking basketball
+Streetball
+Ultimate frisbee|ultimate
+Bean bag toss
+Shuriken throwing
+Javelin throw
+Discus throw
+Hammer
+Medicine ball throw
+Little League baseball|little league
+Bocce ball
+Sevens rugby
+Team handball|olympic handball

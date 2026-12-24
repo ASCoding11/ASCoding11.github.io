@@ -36,3 +36,160 @@ pavlova
 mallomars
 whippet cookies
 eton mess
+
+[add]
+Tiramisu
+Lemon lush|chocolate lush|lush dessert
+Cherry delight
+Possum pie
+Mud pie|mississippi mud pie
+Fantasy fudge
+Marshmallow popcorn|popcorn balls
+Cocoa Krispies treats
+Fruity Pebbles treats
+Cereal bars|cereal treats
+Five cup salad
+Pink fluff|pink salad
+Cookie salad
+Cranberry fluff
+Orange fluff|orange creamsicle salad
+Lemon fluff
+Glorified rice
+Choco Pie|lotte choco pie|orion choco pie
+Wagon Wheels
+Flodeboller
+Schokokuss|schaumkuss
+Zefir
+Iced VoVo
+Scooter Pie
+Marshmallow chicks
+Marshmallow bunnies
+Marshmallow pumpkins
+Idaho Spud bar|idaho spud
+Marshmallow Alpha Bits
+Marshmallow Krispies
+Fruity Marshmallow Krispies
+Kaboom cereal|kaboom
+Froot Loops with marshmallows
+Mallow Oats
+Fruity Yummy Mummy
+Fruit Brute
+Irish coffee
+Cafe mocha
+White hot chocolate
+Frozen hot chocolate
+Hot cocoa bomb|hot chocolate bomb
+Einspanner|cafe einspanner
+Mexican hot chocolate
+Peppermint hot chocolate
+Cinnamon dolce latte
+Toffee nut latte
+Chestnut praline latte
+Caramel brulee latte
+Gingerbread latte
+White chocolate mocha
+Shamrock Shake
+Freakshake
+Java chip frappuccino
+Mocha frappuccino
+Caramel frappuccino
+Smores frappuccino
+McCafe frappe
+Candied yams with marshmallows|yams with marshmallows
+Dutch baby
+Smores pancakes
+Smores waffles
+Smores French toast
+Chiffon cake
+Roll cake|japanese roll cake
+Charlotte russe|charlotte
+Princess cake|prinsesstarta
+Semla|semlor
+Maritozzi
+Cream horn|schaumrolle
+Vacherin
+Banoffee pie
+Knickerbocker glory
+Coupe Denmark
+Spaghettieis|spaghetti ice cream
+Gateau St Honore
+Mont Blanc
+Fruit sando|fruit sandwich
+Cream filled donut
+Whoopie pie
+Hot cocoa cookies
+Jello poke cake|poke cake
+Better than anything cake
+Pig pickin cake
+Punch bowl cake
+Lemon icebox pie
+Chocolate icebox pie
+Eclair cake
+No bake cheesecake
+Oreo delight|oreo dessert
+Dirt pudding
+Ice cream pie
+Chocolate pie
+Strawberry pie
+Sweet potato pie
+Peaches and cream
+Bananas and cream
+Smores cupcakes
+Hot chocolate cupcakes
+Smores milkshake
+Lucky Charms milkshake
+Smores hot chocolate
+Fruity Pebbles milkshake
+Yule log|buche de noel
+Rocky road bark
+Smores bark
+Corn flake wreaths|christmas wreath cookies
+Marshmallow fondant
+Skumbananer|marshmallow bananas
+Bubulubu
+Paleta Payaso
+Brazo de gitano
+Merengon
+Malakoff torte
+Herrencreme
+Maulwurfkuchen|mole cake
+Cafe liegeois
+Chocolat liegeois
+Kirschtorte
+Strawberry cake
+Fresh fruit with whipped cream
+Whipped cream frosting
+Cool Whip frosting
+Marshmallow frosting
+Chocolate mousse cake
+Strawberry mousse
+Pudding parfait
+Hot fudge brownie
+Smores pie
+Rocky road pie
+Fluff pie
+Marshmallow fluff fudge
+Hot cocoa mix with marshmallows
+Swiss Miss with marshmallows
+Lucky Charms treats
+Marshmallow cereal bars
+Unicorn hot chocolate
+Pumpkin cheesecake
+Pumpkin mousse
+Strawberry crepes
+Nutella crepes
+Banana crepes
+Mango float
+Cookie dough sundae
+Strawberry waffles
+Chocolate milkshake
+Strawberry milkshake
+Vanilla milkshake
+Malted milkshake
+Mint chocolate chip milkshake
+Oreo milkshake
+Cookies and cream milkshake
+Peanut butter milkshake
+Banana milkshake
+Coffee milkshake
+Pumpkin milkshake

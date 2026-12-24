@@ -45,3 +45,548 @@ Backyard Brawl
 Senna vs Prost
 Civil War game
 Merseyside derby
+
+[add]
+Cowboys vs Giants
+Cowboys vs Commanders
+Cowboys vs 49ers
+Giants vs Eagles
+Eagles vs Commanders
+Giants vs Commanders
+Bears vs Vikings
+Packers vs Vikings
+Lions vs Packers
+Bears vs Lions
+Steelers vs Browns
+Ravens vs Browns
+Steelers vs Bengals
+Bengals vs Browns
+Patriots vs Jets
+Patriots vs Colts
+Patriots vs Steelers
+Patriots vs Dolphins
+Bills vs Dolphins
+Jets vs Giants
+49ers vs Seahawks
+49ers vs Rams
+Rams vs Seahawks
+Cardinals vs Rams
+Broncos vs Raiders
+Chiefs vs Broncos
+Raiders vs 49ers
+Chargers vs Raiders
+Saints vs Falcons
+Panthers vs Saints
+Buccaneers vs Saints
+Texans vs Colts
+Titans vs Colts
+Jaguars vs Titans
+Dolphins vs Jets
+Bills vs Patriots
+Chiefs vs Chargers
+Eagles vs Steelers
+Ravens vs Colts
+Packers vs Cowboys
+Lakers vs Clippers
+Lakers vs Kings
+Lakers vs Spurs
+Lakers vs Warriors
+Celtics vs 76ers
+Celtics vs Knicks
+Celtics vs Pistons
+Knicks vs Nets
+Knicks vs Heat
+Knicks vs Pacers
+Knicks vs Bulls
+Bulls vs Cavaliers
+Heat vs Celtics
+Heat vs Spurs
+Spurs vs Mavericks
+Rockets vs Spurs
+Jazz vs Bulls
+Suns vs Lakers
+Mavericks vs Heat
+Thunder vs Warriors
+Trail Blazers vs Lakers
+Pacers vs Pistons
+Clippers vs Warriors
+Nuggets vs Lakers
+Bucks vs Celtics
+Yankees vs Mets
+Yankees vs Orioles
+Yankees vs Dodgers
+Cubs vs White Sox
+Dodgers vs Padres
+Giants vs Athletics
+Dodgers vs Angels
+Mets vs Braves
+Mets vs Phillies
+Phillies vs Braves
+Cardinals vs Royals
+Astros vs Rangers
+Red Sox vs Rays
+Blue Jays vs Yankees
+Cardinals vs Brewers
+Cubs vs Brewers
+Reds vs Pirates
+Pirates vs Phillies
+Mariners vs Astros
+Rangers vs Islanders
+Rangers vs Devils
+Flyers vs Penguins
+Flyers vs Rangers
+Penguins vs Capitals
+Red Wings vs Avalanche
+Red Wings vs Blackhawks
+Maple Leafs vs Canadiens
+Maple Leafs vs Senators
+Bruins vs Maple Leafs
+Oilers vs Flames
+Canucks vs Flames
+Kings vs Ducks
+Blues vs Blackhawks
+Stars vs Blackhawks
+Sharks vs Kings
+Lightning vs Panthers
+Canada vs Russia hockey
+Canada vs USA women's hockey
+USA vs Soviet Union hockey
+Sweden vs Finland hockey
+Michigan vs Michigan State
+Michigan vs Notre Dame
+Notre Dame vs USC
+USC vs UCLA
+Texas vs Texas A&M
+Oklahoma vs Texas
+Oklahoma vs Oklahoma State
+Florida vs Florida State
+Florida vs Georgia
+Georgia vs Georgia Tech
+Clemson vs South Carolina
+Miami vs Florida State
+Auburn vs Georgia
+LSU vs Alabama
+Tennessee vs Alabama
+Ole Miss vs Mississippi State
+Kentucky vs Louisville
+Kansas vs Missouri
+Kansas vs Kansas State
+Iowa vs Iowa State
+Minnesota vs Wisconsin
+Oregon vs Oregon State
+Washington vs Washington State
+Stanford vs Cal
+Utah vs BYU
+Pitt vs Penn State
+Penn State vs Ohio State
+Virginia vs Virginia Tech
+North Carolina vs NC State
+Duke vs Kentucky
+Kentucky vs Indiana
+Indiana vs Purdue
+UConn vs Tennessee
+Syracuse vs Georgetown
+Villanova vs Georgetown
+Arizona vs Arizona State
+Army vs Air Force
+Navy vs Air Force
+Harvard vs Princeton
+Yale vs Princeton
+Cornell vs Harvard
+Lehigh vs Lafayette
+Grambling vs Southern
+England vs Germany
+England vs Scotland
+England vs Argentina
+Germany vs Netherlands
+Netherlands vs Belgium
+Spain vs Portugal
+France vs Italy
+Italy vs Germany
+Brazil vs Uruguay
+Argentina vs Uruguay
+Argentina vs Chile
+Japan vs South Korea
+Iran vs Iraq
+Egypt vs Algeria
+Ghana vs Nigeria
+Australia vs New Zealand
+India vs Pakistan
+India vs Australia
+England vs India
+Australia vs South Africa
+New Zealand vs South Africa rugby
+All Blacks vs Springboks
+England vs Wales
+Calcutta Cup
+Ireland vs England rugby
+Lions vs All Blacks
+Real Madrid vs Atletico Madrid
+Barcelona vs Espanyol
+Athletic Bilbao vs Real Sociedad
+Sevilla vs Real Betis
+Valencia vs Levante
+Liverpool vs Manchester City
+Arsenal vs Chelsea
+Arsenal vs Manchester United
+Chelsea vs Tottenham
+Chelsea vs Liverpool
+Tottenham vs West Ham
+West Ham vs Millwall
+Leeds vs Manchester United
+Leeds vs Chelsea
+Aberdeen vs Rangers
+Napoli vs Juventus
+Ajax vs PSV
+Porto vs Sporting
+Fenerbahce vs Besiktas
+Galatasaray vs Besiktas
+Dinamo Zagreb vs Hajduk Split
+Santos vs Corinthians
+Atletico Mineiro vs Cruzeiro
+Esperance vs Club Africain
+Kashima vs Urawa
+Toronto vs Montreal
+Orlando vs Tampa Bay
+Atlanta vs Orlando
+Federer vs Djokovic
+Nadal vs Djokovic
+Sampras vs Agassi
+Connors vs McEnroe
+Borg vs Connors
+Lendl vs McEnroe
+Becker vs Edberg
+Alcaraz vs Sinner
+Serena vs Venus
+Serena Williams vs Maria Sharapova
+Graf vs Seles
+Navratilova vs Evert
+King vs Court
+Billie Jean King vs Bobby Riggs
+Hingis vs Davenport
+Henin vs Clijsters
+Murray vs Djokovic
+Federer vs Murray
+Ali vs Foreman
+Ali vs Liston
+Ali vs Norton
+Frazier vs Foreman
+Leonard vs Hearns
+Leonard vs Duran
+Hagler vs Hearns
+Leonard vs Hagler
+Tyson vs Holyfield
+Holyfield vs Bowe
+Lewis vs Holyfield
+Mayweather vs Pacquiao
+Pacquiao vs Marquez
+Gatti vs Ward
+Morales vs Barrera
+Canelo vs Golovkin
+Fury vs Wilder
+Fury vs Usyk
+Joshua vs Usyk
+Louis vs Schmeling
+Dempsey vs Tunney
+Robinson vs LaMotta
+Taylor vs Serrano
+Shields vs Marshall
+Jake Paul vs Tommy Fury
+Conor McGregor vs Khabib
+McGregor vs Diaz
+Jon Jones vs Daniel Cormier
+Ronda Rousey vs Holly Holm
+Amanda Nunes vs Valentina Shevchenko
+Israel Adesanya vs Alex Pereira
+GSP vs Matt Hughes
+Brock Lesnar vs Frank Mir
+Hulk Hogan vs Andre the Giant
+Rock vs Stone Cold
+Stone Cold vs Mr McMahon
+Triple H vs Shawn Michaels
+Undertaker vs Kane
+Cena vs Orton
+Bret Hart vs Shawn Michaels
+Ric Flair vs Dusty Rhodes
+Hogan vs Savage
+Edge vs Christian
+Rock vs Cena
+Hamilton vs Rosberg
+Schumacher vs Hakkinen
+Schumacher vs Hill
+Schumacher vs Villeneuve
+Mansell vs Piquet
+Prost vs Mansell
+Alonso vs Hamilton
+Vettel vs Webber
+Vettel vs Hamilton
+Ferrari vs McLaren
+Ferrari vs Mercedes
+Red Bull vs Mercedes
+Verstappen vs Norris
+Norris vs Piastri
+Earnhardt vs Gordon
+Petty vs Pearson
+Rossi vs Marquez
+Rossi vs Biaggi
+Rossi vs Lorenzo
+Kevin Harvick vs Jeff Gordon
+Tiger Woods vs Phil Mickelson
+Nicklaus vs Palmer
+Nicklaus vs Watson
+Rory vs Brooks
+Seve vs Faldo
+Ryder Cup
+Solheim Cup
+Presidents Cup
+USA vs Europe golf
+Coe vs Ovett
+Bolt vs Gatlin
+Bolt vs Blake
+Carl Lewis vs Ben Johnson
+Michael Phelps vs Ryan Lochte
+Phelps vs Le Clos
+Phelps vs Cavic
+Ian Thorpe vs Pieter van den Hoogenband
+Ledecky vs Titmus
+Tonya Harding vs Nancy Kerrigan
+Battle of the Brians figure skating
+Katarina Witt vs Debi Thomas
+Plushenko vs Yagudin
+Lance Armstrong vs Jan Ullrich
+Anquetil vs Poulidor
+Coppi vs Bartali
+Pogacar vs Vingegaard
+Hinault vs LeMond
+Merckx vs Ocana
+Kasparov vs Karpov
+Fischer vs Spassky
+Carlsen vs Caruana
+Magnus Carlsen vs Hans Niemann
+Shaq vs Kobe
+Jordan vs Isiah Thomas
+Jordan vs Pistons
+LeBron vs Curry
+LeBron vs Celtics
+Wilt vs Russell
+Kareem vs Wilt
+Bird vs Dr J
+Reggie Miller vs Knicks
+Reggie Miller vs Spike Lee
+Kobe vs LeBron
+Durant vs Westbrook
+Kevin Garnett vs Tim Duncan
+Duncan vs Shaq
+A'ja Wilson vs Breanna Stewart
+Caitlin Clark vs Angel Reese
+Diana Taurasi vs Sue Bird
+Brady vs Manning
+Mahomes vs Allen
+Aaron Rodgers vs Bears
+Montana vs Marino
+Elway vs Marino
+Favre vs Bears
+Lawrence Taylor vs Joe Gibbs
+Ray Lewis vs Ben Roethlisberger
+Jerry Rice vs Deion Sanders
+Crosby vs Ovechkin
+Gretzky vs Lemieux
+Connor McDavid vs Auston Matthews
+Patrick Roy vs Red Wings
+McGwire vs Sosa
+Pedro Martinez vs Yankees
+Mantle vs Maris
+Ted Williams vs Joe DiMaggio
+Babe Ruth vs Lou Gehrig
+Derek Jeter vs Nomar
+Ohtani vs Judge
+Pele vs Maradona
+Zidane vs Materazzi
+Mourinho vs Wenger
+Ferguson vs Wenger
+Mourinho vs Guardiola
+Guardiola vs Klopp
+Keane vs Vieira
+Gerrard vs Lampard
+Haaland vs Mbappe
+Neymar vs Mbappe
+Totti vs Del Piero
+Maldini vs Ronaldo
+Rooney vs Ronaldo
+Suarez vs Evra
+Hamann vs Kahn
+England vs USA soccer
+USWNT vs Canada
+USA vs Sweden women
+US vs Japan women's soccer
+West Indies vs England
+Bodyline series
+Warne vs Tendulkar
+Ambrose vs Atherton
+Tendulkar vs McGrath
+Anderson vs Kohli
+Stokes vs Australia
+Smith vs Kohli
+Kohli vs Gambhir
+Sri Lanka vs India
+Afghanistan vs Pakistan
+Bangladesh vs Sri Lanka
+Ireland vs New Zealand rugby
+Leinster vs Munster
+Toulouse vs Stade Francais
+Leicester vs Bath
+Wasps vs Saracens
+Northampton vs Leicester
+Crusaders vs Blues
+Chiefs vs Crusaders
+Rabbitohs vs Roosters
+Broncos vs Cowboys
+Storm vs Sea Eagles
+Wigan vs St Helens
+Wigan vs Leeds
+Leeds vs Bradford
+Warrington vs Wigan
+Collingwood vs Carlton
+Essendon vs Carlton
+Richmond vs Carlton
+Hawthorn vs Geelong
+Geelong vs Collingwood
+Sydney vs Hawthorn
+West Coast vs Fremantle
+Western Derby
+Q-Clash
+Kerry vs Dublin
+Kerry vs Cork
+Kilkenny vs Tipperary
+Kilkenny vs Cork
+Cork vs Tipperary
+Galway vs Kilkenny
+Limerick vs Clare
+Tyrone vs Armagh
+Mayo vs Galway
+Dublin vs Meath
+Harlem Globetrotters vs Washington Generals
+Real Madrid vs CSKA Moscow basketball
+Maccabi Tel Aviv vs Hapoel Tel Aviv
+USA vs Spain basketball
+USA vs USSR basketball
+Lithuania vs Latvia basketball
+Serbia vs Croatia
+Greece vs Turkey
+Brazil vs Italy volleyball
+Cuba vs USA baseball
+Japan vs Korea baseball
+Japan vs Cuba baseball
+Giants vs Tigers
+Yomiuri Giants vs Hanshin Tigers
+Kia Tigers vs Samsung Lions
+Taiwan vs Japan baseball
+Doosan vs LG
+Harvard vs Yale regatta
+Australia II vs Liberty
+Team New Zealand vs Alinghi
+Federer vs Agassi
+Sampras vs Rafter
+Hewitt vs Safin
+Roddick vs Federer
+Wawrinka vs Djokovic
+Medvedev vs Djokovic
+Swiatek vs Sabalenka
+Sabalenka vs Gauff
+Osaka vs Serena
+Barty vs Halep
+Coco Gauff vs Iga Swiatek
+Emma Raducanu vs Leylah Fernandez
+Ohio State vs Notre Dame
+Michigan vs Minnesota
+Lone Star Showdown
+World's Largest Outdoor Cocktail Party
+Palmetto Bowl
+Bayou Bucket
+Battle for the Golden Boot
+Land Grant Trophy
+Floyd of Rosedale
+Heroes Game
+Territorial Cup
+Clean Old-Fashioned Hate
+Brawl of the Wild
+Big Game Stanford Cal
+Old Oaken Bucket
+Monon Bell
+Notre Dame vs Navy
+Notre Dame vs Michigan State
+Megaphone Trophy
+Tobacco Road
+Kansas vs Kentucky basketball
+Border Showdown
+Gonzaga vs Saint Mary's
+Xavier vs Cincinnati
+Big Five Philadelphia
+Villanova vs Saint Joseph's
+Louisville vs Memphis
+Arizona vs UCLA
+UConn vs Syracuse
+UConn vs Notre Dame women
+Tennessee vs UConn women
+South Carolina vs UConn
+Stanford vs Tennessee
+ohio state vs michigan|The Game
+alabama vs auburn|Iron Bowl
+red river rivalry|Red River Showdown
+el clasico|Barcelona vs Real Madrid|Real Madrid vs Barcelona
+derby della madonnina|Inter vs Milan|AC Milan vs Inter
+derby della capitale|Roma vs Lazio
+derby ditalia|Juventus vs Inter
+derby della mole|Juventus vs Torino
+derby della lanterna|Genoa vs Sampdoria
+der klassiker|Bayern vs Dortmund
+revierderby|Dortmund vs Schalke
+munich derby|Bayern vs 1860 Munich
+le classique|PSG vs Marseille
+derby du rhone|Lyon vs Saint-Etienne
+de klassieker|Ajax vs Feyenoord
+o classico|Benfica vs Porto
+derby de lisboa|Benfica vs Sporting
+derby of the eternal enemies|Olympiacos vs Panathinaikos
+ukrainian derby|Dynamo Kyiv vs Shakhtar
+main moscow derby|Spartak vs CSKA
+superclasico|Boca Juniors vs River Plate
+uruguayan derby|Nacional vs Penarol
+cairo derby|Al Ahly vs Zamalek
+soweto derby|Kaizer Chiefs vs Orlando Pirates
+casablanca derby|Wydad vs Raja
+kolkata derby|Mohun Bagan vs East Bengal
+big blue|Melbourne Victory vs Sydney FC
+el trafico|LA Galaxy vs LAFC
+cascadia cup|Seattle vs Portland|Sounders vs Timbers
+hudson river derby|Red Bulls vs NYCFC
+merseyside derby|Liverpool vs Everton
+man city vs man united|Manchester United vs Manchester City
+edinburgh derby|Hearts vs Hibs
+dundee derby|Dundee vs Dundee United
+south wales derby|Cardiff vs Swansea
+steel city derby|Sheffield United vs Sheffield Wednesday
+bristol derby|Bristol City vs Bristol Rovers
+south coast derby|Portsmouth vs Southampton
+m23 derby|Brighton vs Crystal Palace
+east anglian derby|Norwich vs Ipswich
+second city derby|Aston Villa vs Birmingham
+rhine derby|Cologne vs Gladbach
+derby paulista|Corinthians vs Palmeiras
+chilean football derby|Colo-Colo vs Universidad de Chile
+clasico regiomontano|Monterrey vs Tigres
+riyadh derby|Al Hilal vs Al Nassr
+super match|Seoul vs Suwon
+oxford vs cambridge|The Boat Race|Oxford vs Cambridge Boat Race
+Tyne-Wear derby|Newcastle vs Sunderland
+Le Crunch|England vs France rugby
+Fla-Flu|Flamengo vs Fluminense
+Gre-Nal|Gremio vs Internacional
+Tehran derby|Persepolis vs Esteghlal
+Nordderby|Hamburg vs Werder Bremen
+Clasico Nacional|Club America vs Guadalajara|America vs Chivas
+Hull derby|Hull FC vs Hull KR
+State of Origin|Queensland vs New South Wales|Blues vs Maroons
+Bledisloe Cup|All Blacks vs Wallabies
+Collingwood vs Essendon|Anzac Day match
+Hunt vs Lauda|Lauda vs Hunt
