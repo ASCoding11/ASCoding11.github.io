@@ -112,7 +112,7 @@
     const P = MO.player, A = MO.audio;
     MO.fx.explosion(q.x, 0, q.z, 1.0); A.play('explosion', { x: q.x, y: 1, z: q.z, vol: 0.9, pitch: 1.1 });
     for (const s of MO.enemies.list) { const ds = Math.hypot(s.x - q.x, s.z - q.z); if (s.alive && ds < 4) s.hit(200, false, s.x - q.x, s.z - q.z, false, { x: q.x, y: 0.5, z: q.z, f: 5 + 4 * (1 - ds / 4), kind: 'blast' }); }
-    const d = Math.hypot(q.x - P.pos.x, q.z - P.pos.z); if (d < 10 && MO.phys.los(q.x, 0.6, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(55 * (1 - d / 10), q.x, q.z);
+    const d = Math.hypot(q.x - P.pos.x, q.z - P.pos.z); if (d < 10 && MO.phys.los(q.x, 0.6, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(55 * (1 - d / 10), q.x, q.z, 'mortar');
     MO.squad.blast(q.x, 0.3, q.z, 10, 55);      // the squad too
   }
   function tankOne(M, st) {
@@ -243,6 +243,7 @@
       { x: 0, z: BAR - 1, y: 1.6, label: MO.T('Barricade'), get hide() { return phase(M.state_()) !== 0; } },
       { x: FY.x1, z: -25, y: 1.8, label: MO.T('Farm'), get hide() { return phase(M.state_()) !== 4; } }
     ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: 1.1, label: MO.T('Ammunition'), opt: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
+    lean: 0.25,      // (squad.js: your men hold on without you, but the fight is yours to win)
     skipPost: () => true,      // (the posts are only the tanks' men, put out by spawnPart)
     intro: (M) => { M.say(WHO, 'This crossroads is the only road north their armour can use. We hold it until the relief column gets here.', 6);
       M.say(WHO, 'They will come up the south road first. Get down to the barricade with Abbott and Reyes.', 5.5); },

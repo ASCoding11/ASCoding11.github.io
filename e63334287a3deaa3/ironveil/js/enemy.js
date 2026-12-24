@@ -386,7 +386,8 @@
           if (fl && !this.fLos) this.fireT = Math.max(this.fireT, T.hunt.react[0] + Math.random() * T.hunt.react[1]);
           this.fLos = fl; }
         else this.fLos = false;
-        let see = P.alive && inArc && !(!fight && d > 5 && MO.time < EN.glareT) && d < (hunt ? Math.min(range, T.hunt.notice) : range) && (dot > (fight ? -0.3 : 0.25) || d < 2.5 && !(this.post && this.post.drowsy && !fight && dot < 0 && P.crouchK > 0.5)) && firstClear(this.x, this.y + 1.55 - this.crouch * 0.5 - this.duck * 0.4 - this.low(), this.z, SIGHT, null);
+        const dark = d > 9 && (this.state === 'patrol' || this.state === 'idle') && MO.missions.current.shade;      // (shade: a part of a mission's map where a man who isn't looking for you doesn't make you out: the woods before The Château)
+        let see = P.alive && inArc && !(!fight && d > 5 && MO.time < EN.glareT) && !(dark && dark(px, pz)) && d < (hunt ? Math.min(range, T.hunt.notice) : range) && (dot > (fight ? -0.3 : 0.25) || d < 2.5 && !(this.post && this.post.drowsy && !fight && dot < 0 && P.crouchK > 0.5)) && firstClear(this.x, this.y + 1.55 - this.crouch * 0.5 - this.duck * 0.4 - this.low(), this.z, SIGHT, null);
         if (see && (MO.mission.state === 'intro' || MO.mission.state === 'cine') && !fight) see = false;     // nobody notices you during the opening title (or the film before it: cine.js)
         if (see) this.sawT = MO.time;
         this.los = see || fight && MO.time - this.sawT < T.losHold;      // one glimpse holds him on you for a moment (see the top of this file)

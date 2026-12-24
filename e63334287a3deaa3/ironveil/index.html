@@ -364,6 +364,8 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
   .t-logo{font-size:clamp(30px,10vh,48px)}.n-head{font-size:clamp(24px,8vh,36px)}.t-tag{margin-top:6px}.t-menu{margin-top:12px;gap:2px}.t-menu .btn{height:32px;font-size:13px}.t-foot,.t-keys{display:none}.t-line,.t-desc{font-size:14px;margin-top:8px;min-height:0}.t-col{margin-top:0}
   /* a phone held sideways (its browser's bars can leave only 330 px): the bars two by two, the way in on its own row when there is only one */
   #title .t-col{width:min(520px,60vw)}#t-menu{display:grid;grid-template-columns:1fr 1fr}#t-menu .btn{height:38px;font-size:12px;letter-spacing:.2em;padding:0 10px}#b-cont[hidden]+#b-deploy{grid-column:1/-1}
+  /* your missions first, the record under them: above them it filled the whole card of a phone held sideways */
+  #missions .card{display:flex;flex-direction:column}#missions #rc-camp{order:1;margin:12px 0 0;padding:12px 10px 0;border-bottom:0}#missions .card>.t-btns{order:2}
   .b-tip{font-size:14px;margin-top:10px}.b-col{top:34%}
   #t-jump{bottom:calc(var(--gb) + 14px);right:calc(var(--gr) + 112px)}#t-fire{bottom:calc(var(--gb) + 60px)}#t-aim{right:calc(var(--gr) + 112px);bottom:calc(var(--gb) + 82px)}#t-reload{right:calc(var(--gr) + 186px);bottom:calc(var(--gb) + 46px)}#t-crouch{right:calc(var(--gr) + 250px);bottom:calc(var(--gb) + 6px);width:50px;height:50px}
   #t-hit{right:calc(var(--gr) + 186px);bottom:calc(var(--gb) + 120px)}
@@ -379,6 +381,8 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
   .h-prompt{top:54%}body.touch #h-map{left:42%;top:50%}
   body.touch #h-map.on{display:flex;gap:14px}body.touch #h-map canvas{width:min(80vh,56vw);height:min(80vh,56vw)}body.touch #h-map p{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:10px;margin:0;max-width:120px}      /* the legend beside the map */
 }
+/* a very low window (the smallest phones sideways, or a phone's browser with its bars): the bars three by three, so the name above them and the last bar are both on the screen */
+@media (max-height:360px){#title .t-col{width:min(520px,78vw)}#t-menu{grid-template-columns:repeat(3,1fr);margin-top:8px}#t-menu .btn{height:40px;font-size:11.5px;letter-spacing:.1em;padding:0 6px}#title .t-line,#title .t-desc{font-size:13px;line-height:1.3;margin-top:6px}}
 /* the smallest phones sideways: what you can do, and its button, to the left of the buttons under your right thumb */
 @media (max-height:460px) and (max-width:700px){#compass{width:42vw}body.touch #t-use{left:auto;margin:0;right:calc(var(--gr) + 314px);top:auto;bottom:calc(var(--gb) + 48px)}
   body.touch .h-prompt{left:auto;right:calc(var(--gr) + 304px);transform:none;top:auto;bottom:calc(var(--gb) + 95px);gap:3px}body.touch .h-prompt span{font-size:11.5px;line-height:14px;letter-spacing:0;max-width:calc(100vw - 420px)}body.touch .h-prompt u{width:120px}body.touch .h-msg{font-size:13px;line-height:16px}body.touch .h-wave{font-size:17px;letter-spacing:.06em}body.touch #h-hint{top:calc(var(--gt) + 77px)!important;width:324px!important;box-sizing:border-box;padding:4px 8px}body.touch #h-hint p{font-size:12.5px;line-height:15px;letter-spacing:0}}
@@ -486,8 +490,8 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
   </div></div>
 
   <div class="screen card-wrap" id="dead"><div class="card">
-    <h2 id="d-head" data-noi18n>Killed in action</h2><p id="d-line" data-noi18n></p>
-    <div class="t-btns"><button class="btn go" id="b-retry">Try again</button><button class="btn" id="b-dquit">Quit</button></div>
+    <h2 id="d-head" data-noi18n>Killed in action</h2><p id="d-line" data-noi18n></p><p id="d-easy" hidden>Hard going? On Recruit they miss more and hits hurt less. You can change it back in Settings.</p>
+    <div class="t-btns"><button class="btn go" id="b-retry">Try again</button><button class="btn" id="b-easy" hidden>Try again on Recruit</button><button class="btn" id="b-dquit">Quit</button></div>
   </div></div>
 
   <div class="screen card-wrap" id="glost"><div class="card">
