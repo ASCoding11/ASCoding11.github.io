@@ -169,6 +169,7 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:900;letter-spacing:-.01em}
 .mini h2{font-size:24px}
 .mini p{margin:0;color:var(--ink-2);line-height:1.45}
 .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media (pointer:coarse){textarea,.card textarea{font-size:16px!important}}   /* smaller, and an iPhone zooms the whole page in when it is tapped */
 textarea{width:100%;min-height:70px;border-radius:12px;border:1px solid var(--line);padding:8px;font:12px monospace}
 input[type=range]{width:160px;accent-color:var(--ink)}
 #title .card{width:min(480px,100%)}
@@ -271,7 +272,7 @@ body.touch #speedo b{font-size:32px}
 .toast.gold{background:linear-gradient(180deg,#ffc928,#ff9a1f);color:#fff;text-shadow:0 1px 0 rgba(150,70,0,.5)}
 .toast.green{background:linear-gradient(180deg,#3ce07a,#17a84f)}
 .toast.pink{background:linear-gradient(180deg,#ff6ad5,#d13fb5)}
-#title .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#2f8cff,#9a4dff 55%,#ff5ad1);padding:26px 20px 20px}
+#title .hero{position:relative;overflow:hidden;flex:none;background:linear-gradient(135deg,#2f8cff,#9a4dff 55%,#ff5ad1);padding:26px 20px 20px}
 #title .hero h1{font-size:54px;text-shadow:0 4px 0 rgba(60,20,140,.45);position:relative}
 #title .hero p{color:#fff;position:relative}
 #title .hero .burst{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.22) 0 12deg,transparent 12deg 24deg);animation:spin 18s linear infinite}
@@ -359,7 +360,7 @@ b.red,.ds b.red{color:#e8455b}
   #raceHud{top:calc(172px + var(--st))}
   body.touch #speedo{top:calc(186px + var(--st))}
 }
-@media (max-height:500px){
+@media (orientation:landscape) and (max-height:500px){
   #cash{font-size:19px;padding:2px 10px}
   .chip{padding:3px 9px;font-size:12.5px}
   #cash{min-width:118px}
@@ -458,7 +459,7 @@ body.bn #toasts,body.bn.racing #toasts{top:58%}
 .founded .acts{justify-content:center}
 @media (max-width:700px){.inc .ir{grid-template-columns:1fr auto 40px}.inc .ir .bar{grid-column:1/-1;order:5;height:6px}}
 /* a phone sideways: the goals start at max(50vw - 170px, 170px) (#hObj, above), so the gold button stops short of them, on two lines if it must */
-@media (max-height:500px) and (max-width:780px){#found{max-width:calc(max(50vw - 170px,170px) - 20px - var(--sl));font-size:12.5px;line-height:1.15;text-align:left;padding:5px 9px;gap:5px}#foundN{white-space:normal}}
+@media (orientation:landscape) and (max-height:500px) and (max-width:780px){#found{max-width:calc(max(50vw - 170px,170px) - 20px - var(--sl));font-size:12.5px;line-height:1.15;text-align:left;padding:5px 9px;gap:5px}#foundN{white-space:normal}}
 body.drive #found{display:none}   /* at the wheel the left column stays short, clear of the race clock */
 @media (prefers-reduced-motion:reduce){#found{animation:none}}
 /* inside the old barn (js/barnview.js): a card up top, the tray or the buttons below, the car in between */
@@ -497,7 +498,7 @@ body.barn #hud,body.barn #touch{visibility:hidden}
 .brw.gold{color:#fff27a;-webkit-text-stroke-color:#c96a00;font-size:29px}
 @keyframes brw{0%{scale:.3}18%{scale:1.15}30%{scale:1}75%{opacity:1}100%{opacity:0;translate:0 -36px}}
 @media (max-width:700px) and (orientation:portrait){#brTop{top:calc(58px + var(--st));width:min(430px,calc(100vw - 24px))}.brt{top:auto;bottom:max(170px + var(--sb),var(--low,0px) + 14px)}}
-@media (max-height:500px){#brTop{width:min(400px,calc(100vw - 300px));top:calc(6px + var(--st));padding:4px 12px 6px}#brJob,#brMain{font-size:17px}#brTip{font-size:12.5px}#brDots{margin-top:3px}#brDots i{width:10px;height:10px}#brBarB{height:6px;margin-top:4px}#brHd{font-size:12px}
+@media (orientation:landscape) and (max-height:500px){#brTop{width:min(400px,calc(100vw - 300px));top:calc(6px + var(--st));padding:4px 12px 6px}#brJob,#brMain{font-size:17px}#brTip{font-size:12.5px}#brDots{margin-top:3px}#brDots i{width:10px;height:10px}#brBarB{height:6px;margin-top:4px}#brHd{font-size:12px}
   #brLow{bottom:calc(6px + var(--sb));padding:6px 10px}.brend{gap:5px;width:min(560px,calc(100vw - 180px))}.brend .btn{min-height:40px;padding:7px 16px;font-size:15px}.brsw{gap:6px;flex-wrap:nowrap}.brsw .swatch{width:34px;height:34px}.brs{font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){#brDots i.on{animation:none}}
 /* the next building, small, while the second line is about something else */
@@ -525,6 +526,26 @@ body.barn #hud,body.barn #touch{visibility:hidden}
 @media (max-width:480px){#panel:not(.look) #tabs{gap:0 1px;padding:6px 4px 0}#tabs button,#tabs button.ico{padding:8px 5px;font-size:12.5px;letter-spacing:-.2px}#tabs button.ico svg{width:18px;height:18px}}   /* two rows, not three */
 @media (max-width:374px){#panel:not(.look) #tabs{padding:6px 2px 0}#tabs button,#tabs button.ico{padding:8px 3.5px;font-size:11.8px;gap:0}}
 @media (max-width:700px) and (orientation:portrait){#panel.look #tabs{flex-wrap:wrap!important;overflow:visible}}
+/* the lowest screens there are (a small iPhone sideways): the tabs on one line that slides, so the page under them has room, and a short title card */
+@media (orientation:landscape) and (max-height:300px){
+  #panel:not(.look) #tabs{flex-wrap:nowrap;overflow-x:auto;padding:4px 6px 0}
+  #pBody{padding:9px 12px 12px}
+  #title .hero{padding:8px 18px 8px}#title .hero h1{font-size:27px}#title .hero p{font-size:14px;line-height:1.2;margin-top:3px}
+  #title .mini>p{display:none}
+}
+/* room for a thumb round the small ones */
+#jobLn,.swatch,.seg button{position:relative}
+#jobLn::after{content:'';position:absolute;inset:-6px -8px -8px}
+.swatch::after{content:'';position:absolute;inset:-5px}
+.seg button::after{content:'';position:absolute;inset:-7px -1px}
+/* the smallest phones upright */
+@media (orientation:portrait) and (max-width:374px){
+  #title .hero{padding:12px 16px}#title .hero h1{font-size:32px}#title .hero p{font-size:14.5px;line-height:1.25}#title .mini>p{font-size:13.5px;line-height:1.3;margin:0}
+  #brlb-pin{display:none!important}   /* the board's round button lay on Play: the board itself is one swipe down */
+  #obj{padding:5px 9px 6px;gap:3px}#hObj{bottom:calc(150px + var(--sb))}
+  #panel:not(.look) #tabs,#panel.look #tabs{flex-wrap:nowrap!important;overflow-x:auto}   /* one line that slides: they took three */
+  .row:has(>.seg){flex-wrap:wrap}.row:has(>.seg)>.grow{flex:1 1 80px}
+}
 #tabs.more #pClose::before{content:'›';position:absolute;right:100%;top:0;bottom:0;width:30px;display:flex;align-items:center;justify-content:center;font:900 26px/1 var(--f-d);color:var(--ink);background:linear-gradient(90deg,transparent,#fff 45%);pointer-events:none}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="gearhead" data-board-in="#title .mini" defer></script>

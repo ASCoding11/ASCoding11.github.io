@@ -1,13 +1,14 @@
 /* Idle Garage Tycoon sound, all made in code with Web Audio (no sound files). Nothing plays until the first key, click or
-   touch (browsers require that). GH.Audio.start() on first input; engine(on, rpm, load) every frame while driving;
+   touch (browsers require that). GH.Audio.start() on first input; tycoon.js (T.sound) stops it all while the page is away and brings it back; engine(on, rpm, load) every frame while driving;
    sfx(name) for one-off sounds; the music is three short loops (bass, chords, tune, drums) written out as note lists: two take turns in
    the garage, the third plays while you drive (A.drive). */
 (function () {
   'use strict';
   var GH = window.GH, A = GH.Audio = { ok: false, sfxVol: 0.8, musicVol: 0.45 };
   var ctx, master, sfxBus, musicBus, eng = null, noiseBuf = null;
+  A.ctx = function () { return ctx; };
   A.start = function () {
-    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    if (ctx) return;
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     try { ctx = new AC(); } catch (e) { return; }
     master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);

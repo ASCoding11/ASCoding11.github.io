@@ -1604,5 +1604,14 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
   });
 }
 
+test('sideways means wider than high; the smallest phones get one line of tabs and a whole title card', () => {
+  const h = require('fs').readFileSync(__dirname + '/index.html', 'utf8');
+  // a small phone held upright leaves a page 460 px high: it must not get the sideways goal box
+  h.split('@media ').forEach(b => { if (/^\(max-height:500px\)( and \(max-width:\d+px\))?\{/.test(b)) assert.ok(!/#hObj\{|#tStick\{|#found\{|#brTop\{/.test(b), b.slice(0, 200)); });
+  assert.ok(/@media \(orientation:landscape\) and \(max-height:300px\)\{\s*#panel:not\(\.look\) #tabs\{flex-wrap:nowrap/.test(h));
+  assert.ok(/#title \.hero\{[^}]*overflow:hidden;flex:none/.test(h), 'a card taller than the screen scrolls: it must not squeeze the words out of its banner');
+  assert.ok(/pointer:coarse\)\{textarea[^}]*font-size:16px/.test(h), 'an iPhone does not zoom in on the save text');
+});
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

@@ -7,7 +7,7 @@
    on localhost or under automation (navigator.webdriver). */
 (function () {
   'use strict';
-  var GH = window.GH, D = GH.DATA, M = GH.models, T = window.Tycoon;
+  var GH = window.GH, D = GH.DATA, M = GH.models, T = window.Tycoon, Au = GH.Audio;
   var $ = function (id) { return document.getElementById(id); };
   var tr = function (s, v) { return window.BackRoomLang ? BackRoomLang.t(s, v) : (v ? s.replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }) : s); };
   var money = GH.money = function (n) { return T.money(Math.floor(n)); };
@@ -28,7 +28,9 @@
   var saver = GH.makeSaver(store, core);
   function save() { S.set = SET; saver.save(); }
   // The garage open in a newer tab: that one has the save now, so this one stops (frame below) and goes quiet.
-  T.oneTab(store, function () { Au.engine(false); Au.setVol(0, 0); });
+  // Its sound starts with the first tap or key, stops while the page is away or an ad plays, and comes back by itself.
+  var adPlaying = false, snd = T.sound({ ctx: Au.ctx, start: Au.start, quiet: function () { return adPlaying; } });
+  T.oneTab(store, function () { Au.engine(false); snd.check(); });
 
   // ---------- renderer, scene, light, sky
   var canvas = $('view');
@@ -42,6 +44,7 @@
   M.reflect = MK.env(renderer, { sky: '#59b2ff', horizon: '#eaf8ff', ground: '#8f8f9c', lights: [[18, 30, 16, 16, '#ffffff', 2.2], [-26, 22, -14, 12, '#fff3dc', 1.4]] });
   M.lowCars = touchDev || SET.q === 'low';
   var scene = new THREE.Scene(), SKY = 0x9fe2ff;
+  T.skipHidden(scene);
   scene.background = new THREE.Color(SKY); scene.fog = new THREE.Fog(SKY, 160, 560);
   var camera = new THREE.PerspectiveCamera(62, 1, 0.3, 1600);
   var hemi = new THREE.HemisphereLight(0xd8f0ff, 0x9ad07a, 0.55); scene.add(hemi);
@@ -63,7 +66,6 @@
   var world = GH.World(scene, SET.q);
   var life = GH.Cars.Life(world, scene, core);
   var race = GH.Race(world, scene, core);
-  var Au = GH.Audio;
   var L = world.L;
 
   // ---------- the player
@@ -138,7 +140,7 @@
     resize();
   }
   function resize() { var w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 74 : 62; camera.updateProjectionMatrix(); }
-  addEventListener('resize', resize);
+  T.onSize(resize);
   applyQuality();
 
   // ---------- perks and the hooks for the site wallet
@@ -168,8 +170,7 @@
   // Rewarded ads (../tycoon-ads.js): "2x for 3 min" by the 2x button, "Free cash" by Get cash, and +25% on the
   // welcome-back pay. The file shows and hides the buttons; while an ad plays the game pauses and goes quiet.
   if (window.TycoonAds && TycoonAds.attach) TycoonAds.attach({ game: 'gearhead', core: shopCore, toast: function (txt) { toast(txt, 'gold'); } });
-  var adPlaying = false;
-  document.addEventListener('tycoon:ad', function (e) { adPlaying = !!(e.detail && e.detail.playing); keys = {}; eHeld = false; applyVol(); if (adPlaying) Au.engine(false); });
+  document.addEventListener('tycoon:ad', function (e) { adPlaying = !!(e.detail && e.detail.playing); keys = {}; eHeld = false; letGo(); if (adPlaying) Au.engine(false); snd.check(); });
   document.addEventListener('tycoon:adstate', function () { var b = $('wbAd'); if (b && !b.dataset.used) b.hidden = !(window.TycoonAds && TycoonAds.ready('away')); });
   // the shop shortcuts (the "+" by the cash, 2x, Get cash) only show while the shop is open to this player
   var shopOn = false;
@@ -204,7 +205,7 @@
     Au.start();
   });
   addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); keys[k] = false; barnV.key(k, false); if (k === 'e') eHeld = false; if (k === 'tab' && tabHeld) { tabHeld = false; lockMouse(); } });
-  addEventListener('blur', function () { keys = {}; eHeld = false; tabHeld = false; });
+  addEventListener('blur', function () { keys = {}; eHeld = false; tabHeld = false; letGo(); });
   // ---------- mouse look (computers): the cursor is captured, so just moving the mouse turns the camera. Hold Tab to
   // get the cursor back and click buttons or helpers; let go and it's captured again. Esc also frees it (the browser's
   // rule); a click on the view captures it again. While Tab is held, dragging still looks around. Touch is unchanged.
@@ -263,7 +264,7 @@
     if (d > m) { dx *= m / d; dy *= m / d; }
     stick.x = dx / m; stick.y = dy / m; knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
   }
-  canvas.addEventListener('touchstart', function (e) { e.preventDefault(); var t = e.changedTouches[0]; if (look.id == null) { look.id = t.identifier; look.x = t.clientX; look.y = t.clientY; } }, { passive: false });
+  canvas.addEventListener('touchstart', function (e) { e.preventDefault(); var t = e.changedTouches[0]; if (look.id == null || !Array.prototype.some.call(e.touches, function (x) { return x.identifier === look.id; })) { look.id = t.identifier; look.x = t.clientX; look.y = t.clientY; } }, { passive: false });
   addEventListener('touchmove', function (e) {
     for (var i = 0; i < e.changedTouches.length; i++) {
       var t = e.changedTouches[i];
@@ -287,6 +288,13 @@
     el.addEventListener('touchend', up); el.addEventListener('touchcancel', up);
     el.addEventListener('click', function () { if (id === 'tAct') { ePressed = true; } });
   });
+  // A finger that was down when a call or another app took the screen never says it was lifted: let go of everything, or the gas stays on
+  // and the view can't be turned any more.
+  function letGo() {
+    stick.id = null; stick.x = stick.y = 0; knob.style.transform = ''; look.id = null;
+    Object.keys(tbtn).forEach(function (id) { tbtn[id] = false; var b = $(id); if (b) b.classList.remove('on'); });
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { keys = {}; eHeld = false; letGo(); } });
 
   // ---------- moving about
   function jump() { if (P.mode === 'walk' && P.y <= 0.001) { P.vy = 6.2; Au.sfx('jump'); } }
@@ -1000,7 +1008,7 @@
   var shownTab = '';
   // tabs on one row (Customize): a sign while there are more to the right
   function moreTabs() { var e = $('tabs'); e.classList.toggle('more', e.scrollWidth > e.clientWidth + e.scrollLeft + 6); }
-  $('tabs').addEventListener('scroll', moreTabs, { passive: true }); addEventListener('resize', moreTabs);
+  $('tabs').addEventListener('scroll', moreTabs, { passive: true }); T.onSize(moreTabs);
   function renderPanel() {
     dirtyPanel = false; panelT = 0.5;
     document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.hidden = !tabOpen(b.getAttribute('data-tab')); });
@@ -1313,7 +1321,7 @@
     [].forEach.call($('pBody').querySelectorAll('[data-old]'), function (b) { b.onclick = function () { if (saver.back(b.getAttribute('data-old'))) location.reload(); else toast(T.say('Your old game could not be loaded')); }; });
     if (window.BackRoomLang && BackRoomLang.apply) BackRoomLang.apply($('pBody'));
   }
-  function applyVol() { var q = SET.mute || adPlaying; Au.setVol(q ? 0 : SET.sfx, q ? 0 : SET.music); }
+  function applyVol() { var q = SET.mute; Au.setVol(q ? 0 : SET.sfx, q ? 0 : SET.music); }
   function doPanel(a, x, y) {
     var r = null;
     if (a === 'mode') buyMode = isNaN(+x) ? x : +x;

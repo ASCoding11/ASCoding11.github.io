@@ -580,7 +580,7 @@
       if (b.dataset.do) act(b.dataset.do);
     });
     function act(k) { if (k === 'next') { o.sfx('pop'); load(); } if (k === 'out') api.close(); if (k === 'drive') { var id = job.car; api.close(); o.drive(id); } }
-    addEventListener('resize', function () { if (isOpen) { measure(); sizeCam(); if (phase === 'work') next(); else if (car) aim(null); } });
+    window.Tycoon.onSize(function () { if (isOpen) { measure(); sizeCam(); if (phase === 'work') next(); else if (car) aim(null); } });
     function sizeCam() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 
     var api = {

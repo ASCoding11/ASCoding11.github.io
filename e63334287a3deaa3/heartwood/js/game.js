@@ -38,7 +38,9 @@
   core.setPerks(window.TycoonShop && TycoonShop.perksNow ? TycoonShop.perksNow('heartwood') : {});
   if (saved) core.load(saved);
   // The camp open in a newer tab: that one has the save now, so this one stops and goes quiet (tycoon.js oneTab).
-  T.oneTab(store, function () { A.suspend(true); });
+  // Its sound starts with the first tap or key, stops while the page is away or an ad plays, and comes back by itself.
+  var adPlaying = false, snd = T.sound({ ctx: A.ctx, start: A.init, quiet: function () { return adPlaying; } });
+  T.oneTab(store, snd.check);
   T.sci = !!S().set.sci;
   var DEV = /[?&]dev=1\b/.test(location.search) && (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || navigator.webdriver === true);
   if (saved) offlineResult = core.offline(Date.now());
@@ -62,8 +64,9 @@
     W.setQuality(q);
   }
   applyQuality();
-  function resize() { var w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); W.resize(w, h); }
-  addEventListener('resize', resize); resize();
+  var NOTCH = { t: 0, r: 0, b: 0, l: 0 };   // what the notch and the home bar take of the screen
+  function resize() { var w = innerWidth, h = innerHeight; NOTCH = T.notch(); renderer.setSize(w, h, false); W.resize(w, h); }
+  T.onSize(resize); resize();
   W.setGold(core.perks.tool);
   W.snap();
 
@@ -93,11 +96,10 @@
   addEventListener('blur', function () { keys = {}; stick = null; mouse = null; $('joy').hidden = true; });
   document.addEventListener('tycoon:shop', function () { keys = {}; stick = null; mouse = null; $('joy').hidden = true; });
   // a rewarded ad (tycoon-ads.js) pauses the camp and its sound while it plays
-  var adPlaying = false;
   document.addEventListener('tycoon:ad', function (e) {
     adPlaying = !!(e.detail && e.detail.playing);
     keys = {}; stick = null; mouse = null; $('joy').hidden = true;
-    A.suspend(adPlaying || document.hidden);
+    snd.check();
     if (!adPlaying) { last = performance.now(); save(); }
   });
   // the line of today's jobs is in the goal pill, right where a thumb walks on a phone: a tap there opens the card, a drag walks
@@ -110,6 +112,7 @@
     if (overlayOpen()) return;
     if (e.pointerType === 'touch' || e.pointerType === 'pen') {
       if (!document.body.classList.contains('touch')) document.body.classList.add('touch');
+      if (stick && e.pointerId !== stick.id && !e.isPrimary) return;   // a second finger on the camp doesn't take the stick from the thumb that walks
       stick = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
       $('keys').hidden = true;   // the hint would sit under the stick
       var j = $('joy'); j.hidden = false; j.style.left = e.clientX + 'px'; j.style.top = e.clientY + 'px'; $('joyK').style.transform = '';
@@ -386,7 +389,7 @@
       var R = { l: e.x + m.dx + 1, t: e.y + m.dy + 1, r: e.x + m.dx + m.w - 1, b: e.y + m.dy + m.h - 1 }, hit = false;
       if (e.pri < 2) {
         // always-shown labels slide back inside the screen instead of being cut off at its side
-        var sh = R.l < 4 ? 4 - R.l : R.r > innerWidth - 4 ? innerWidth - 4 - R.r : 0;
+        var x0 = 4 + NOTCH.l, x1 = innerWidth - 4 - NOTCH.r, sh = R.l < x0 ? x0 - R.l : R.r > x1 ? x1 - R.r : 0;
         if (sh) { R.l += sh; R.r += sh; e.el.style.left = (e.x + sh) + 'px'; }
         // and one that would cover another always-shown label moves up just above it
         var up = 0;
@@ -535,14 +538,16 @@
     if (starred) edge(D.LEGACY.zone[0], D.LEGACY.zone[1], '⭐');
     function edge(x, z, pic) {
       var p = W.toScreen(x, 1, z);
-      if (p.x > m && p.x < cw - m && p.y > m + 50 && p.y < ch - m) return;
+      if (p.x > NOTCH.l + m && p.x < cw - NOTCH.r - m && p.y > m + 50 && p.y < ch - m) return;
       var el = edgeEls[ei];
       if (!el) { el = edgeEls[ei] = document.createElement('div'); el.className = 'edgeA'; el.innerHTML = '<i></i><span></span>'; $('labels').appendChild(el); }
       if (el.lastChild.textContent !== pic) { el.lastChild.textContent = pic; el.className = 'edgeA' + (pic === '💤' ? '' : pic === '⭐' ? ' home star' : ' home'); }
-      var cx = cw / 2, cy = ch / 2, dx = p.x - cx, dy = p.y - cy, k = Math.min((cw / 2 - m) / Math.max(1, Math.abs(dx)), (ch / 2 - m - 26) / Math.max(1, Math.abs(dy)));
+      var cx = cw / 2, cy = ch / 2, dx = p.x - cx, dy = p.y - cy, half = cw / 2 - m - (dx < 0 ? NOTCH.l : NOTCH.r), k = Math.min(half / Math.max(1, Math.abs(dx)), (ch / 2 - m - 26) / Math.max(1, Math.abs(dy)));
       // two places on the same side (the landing and the star are neighbours): their arrows go side by side
-      var ax = cx + dx * k, ay = cy + dy * k, side = Math.abs(dx * k) > cw / 2 - m - 2, step = (side ? ay > cy : ax > cx) ? -46 : 46;
+      var ax = cx + dx * k, ay = cy + dy * k, side = Math.abs(dx * k) > half - 2, step = (side ? ay > cy : ax > cx) ? -46 : 46;
       for (var tries = 0; tries < 4 && put.some(function (q) { return Math.hypot(q[0] - ax, q[1] - ay) < 44; }); tries++) if (side) ay += step; else ax += step;
+      // never under the cash, the goal or the corner buttons: further in, until it is clear of them
+      for (tries = 0; tries < 12 && hudRects.some(function (q) { return ax > q.l - 22 && ax < q.r + 22 && ay > q.t - 22 && ay < q.b + 22; }); tries++) { ax += (cx - ax) * 0.1; ay += (cy - ay) * 0.1; }
       put.push([ax, ay]);
       el.hidden = false; el.style.left = Math.round(ax) + 'px'; el.style.top = Math.round(ay) + 'px';
       el.firstChild.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
@@ -1167,8 +1172,8 @@
   // ---------------------------------------------------------------- saving and coming back
   document.addEventListener('visibilitychange', function () {
     if (T.stale) return;
-    if (document.hidden) { save(); A.suspend(true); return; }
-    A.suspend(adPlaying); last = performance.now();
+    if (document.hidden) { save(); return; }
+    last = performance.now();
     var r = core.offline(Date.now());
     core.ev.length = 0;
     if (r && r.paid > 0) { offlineResult = r; save(); if (started) showWelcome(r); }

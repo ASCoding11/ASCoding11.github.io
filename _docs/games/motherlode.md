@@ -30,8 +30,8 @@ cleaning and fitting, on the same screen), `js/bones.js` (`MLBones`, the six ske
 in teal with a sky-blue hat) with friendly faces (`face`) and gloved arms (`arm`), slackers and their bubbles, the
 foreman, rails and the minecart, ores, rock tiles, buildings, buttons; and the optional sprites, see `IMAGES`),
 `js/audio.js` (music and sound made in code, started by the first input; each mine plays the tune in its own key and
-speed, Cinder and Comet in minor: `tune` in `D.MINES`, `MLAudio.tune`; `suspend` mutes it during an ad, while the
-tab is hidden and once another tab has taken over), `js/game.js` (layout, camera, drawing, juice, the banner, the
+speed, Cinder and Comet in minor: `tune` in `D.MINES`, `MLAudio.tune`; `Tycoon.sound` stops it during an ad, while the
+tab is hidden and once another tab has taken over, and brings it back), `js/game.js` (layout, camera, drawing, juice, the banner, the
 toast queue, panels, the Crew panel, the Stars card, the menu, input, saving, the loop, dev tools), `es.js`
 (Spanish).
 
@@ -267,8 +267,12 @@ ever replaced under a finger; a new `data-` attribute on such a button belongs i
 
 **Touch:** drag scrolls the mine with inertia, a tap digs, wakes, sends a trip or opens a panel; on a phone the
 panel is a bottom sheet and the dock moves to the side in landscape, where the panel's Upgrade button stays on
-screen while the rest scrolls; a fade at the panel's bottom edge shows there is more below; laid out for 390×844 and
-844×390, checked down to 320×568 and 740×360. Desktop: wheel scrolls, arrows/PageUp/PageDown/Home move, C opens the
+screen while the rest scrolls; a fade at the panel's bottom edge shows there is more below; checked upright from 412×785 down
+to 320×460 (what Safari leaves of an iPhone SE) and sideways from 932×382 down to 568×268, with the notch. **Sideways
+(`LAND`, from `Tycoon.low()`: wider than high and at most 500 px high; the CSS uses the same test, never the height
+alone)** the lift's and the minecart's buttons stand beside the rails instead of above them (`place`, `UPRIGHT`,
+`SIDEWAYS`), the camera starts at the hut's roof so two shafts are in sight, and `EL`/`ER` keep everything clear of the
+notch. Every finger taps for itself (`fingers`): two thumbs drumming count twice, and only the first one down scrolls. Desktop: wheel scrolls, arrows/PageUp/PageDown/Home move, C opens the
 Crew, M mutes, Esc closes.
 
 **Dev switch:** `?dev=1`, only on localhost or in an automated browser, folded into a small "dev" tab (+$1K, +$1M,
