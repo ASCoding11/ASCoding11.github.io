@@ -174,4 +174,18 @@
   M.ewUnionsquarewest15 = { detail: function (k, d) {
     d.s.forEach(function (s) { if (s[3] < 14) return; O.front(k, s); var n = Math.round(s[3] / 4), w = (s[3] - 1) / n; for (var i = 0; i < n; i++) for (var f = 0; f < 4; f++) { var x = -s[3] / 2 + 0.5 + (i + 0.5) * w, y = 6.6 + f * 4.7; V.ring(k, x, y + 2.6, w - 1, 0.32, 0.07, 'esfMarbP', { n: 6, inner: false }); [-1, 1].forEach(function (e) { V.slab(k, x + e * (w / 2 - 0.34) - 0.16, x + e * (w / 2 - 0.34) + 0.16, y, y + 2.6, 0.07, 'esfMarbP', { noEnds: true, top: false }); }); } });
   } };
+
+  // ------------------------------------------------------------------ houses that aren't in the City's outlines (eastsideshapes.js), and the cleared corners of 2026: tax lots without a building, behind the green fence
+  O.towers({ esGramercy38: 'l #8d8377 S | Lime 11 | round fresh flats noshops trim=lime', esThird585: 'k red S | Iron 4 | old flats crown=.7' });
+  // each: middle, the fence from corner to corner (street on its right hand seen from inside: runs so that the plot lies to the left), the plot
+  [['esLot22', 1571, 1813, [[1560.2, 1828.4, 1582.4, 1828.4]], [1560.2, 1798.4, 1560.2, 1828.4, 1582.4, 1828.4, 1582.4, 1798.4]],
+    ['esLot38', 1251, 541, [[1220.4, 532.6, 1220.4, 549.3], [1220.4, 549.3, 1282.6, 549.3]], [1220.4, 532.6, 1220.4, 549.3, 1282.6, 549.3, 1282.6, 527, 1241.6, 527, 1241.6, 532.6]],
+    ['esLot33', 612, 946, [[598.6, 938.4, 598.6, 953.4], [598.6, 953.4, 627, 953.4]], [598.6, 938.4, 598.6, 953.4, 627, 953.4, 627, 938.4]],
+    ['esLot28', 1028, 1337, [[1016.4, 1345.6, 1038.8, 1345.6], [1038.8, 1345.6, 1038.8, 1327.8]], [1016.4, 1327.8, 1016.4, 1345.6, 1038.8, 1345.6, 1038.8, 1327.8]]].forEach(function (q) {
+    var each = function (k, fn) { q[3].forEach(function (f) { var dx = f[2] - f[0], dz = f[3] - f[1], l = Math.hypot(dx, dz); k.at((f[0] + f[2]) / 2, (f[1] + f[3]) / 2, Math.atan2(-dz, dx)); fn(l, f); }); k.at(); };
+    L.add(q[0], { x: q[1], z: q[2], near: 90, high: 4, local: true, shell: function (k) {
+      k.cap(L.wound(q[4]), 0.12, 'soil'); each(k, function (l) { V.slab(k, -l / 2, l / 2, 0, 2.45, 0.05, 'esGreen', { z0: -0.05 }); V.slab(k, -l / 2, l / 2, 2.45, 2.58, 0.12, 'esGreen', { z0: -0.12, under: true }); });
+      q[3].forEach(function (f) { k.solid((f[0] + f[2]) / 2, (f[1] + f[3]) / 2, Math.max(0.12, Math.abs(f[2] - f[0]) / 2), Math.max(0.12, Math.abs(f[3] - f[1]) / 2), 0, 2.5); });
+    }, detail: function (k) { each(k, function (l) { for (var i = 0, n = Math.round(l / 2.44), x; i < n; i++) { x = -l / 2 + (i + 0.5) * l / n; V.slab(k, x - l / n / 2 - 0.02, x - l / n / 2 + 0.02, 0.05, 2.4, 0.07, 'esDark', { noEnds: true, top: false }); if (i % 3 === 0) V.text(k, 'POST NO BILLS', x, 1.75, 0.17, 0.08, 'vWhite', { w: 1 }); if (i % 4 === 1) k.quad([x - 0.3, 1.25, 0.07], [x + 0.3, 1.25, 0.07], [x + 0.3, 1.85, 0.07], [x - 0.3, 1.85, 0.07], 'esPane'); } }); } });
+  });
 })();

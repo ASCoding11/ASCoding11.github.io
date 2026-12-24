@@ -20,7 +20,7 @@ mara: Service elevator. Goes from the loading bay to the second floor. Slowly.
 odell phone: Big enough for a gull?
   > ¿Cabe una gaviota?
 mara: Big enough for a car.
-  > Cabe un carro.
+  > Cabe un auto.
 
 == picsky chat
 mara: Skylight. One latch, painted shut in about 1960.
@@ -569,9 +569,9 @@ odell: It IS for tourists. Look at it.
 odell: ... It's pretty good.
   > ... Está bastante bien.
 nell: I brought Walter. He always said he'd ride it the day the car broke down.
-  > Traje a Walter. Siempre dijo que se subiría el día que se descompusiera el coche.
+  > Traje a Walter. Siempre dijo que se subiría el día que se descompusiera el auto.
 odell: The car never broke down.
-  > El coche nunca se descompuso.
+  > El auto nunca se descompuso.
 [wait 1.8]
 jonah: Is it supposed to swing like that?
   > ¿Es normal que se columpie así?

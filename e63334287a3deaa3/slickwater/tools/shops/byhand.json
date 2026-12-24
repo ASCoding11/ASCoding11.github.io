@@ -1,4 +1,10 @@
 [
  [-566.2, 388.5, "fish", "Ninth Avenue at 40th Street, west side: the fish market on the corner"],
- [-566.2, 384.0, "gourmet", "the same: the grocery beside it, with its sacks of spices"]
+ [-566.2, 384.0, "gourmet", "the same: the grocery beside it, with its sacks of spices"],
+ [292, 893.4, "clothes", "Herald Square, south side of 34th: chain stores side by side under the coloured awnings"],
+ [303, 893.4, "shoes", "Herald Square, south side of 34th: chain stores side by side under the coloured awnings"],
+ [314, 893.4, "cosmetics", "Herald Square, south side of 34th: chain stores side by side under the coloured awnings"],
+ [325, 893.4, "electronics", "Herald Square, south side of 34th: chain stores side by side under the coloured awnings"],
+ [336, 893.4, "sports", "Herald Square, south side of 34th: chain stores side by side under the coloured awnings"],
+ [345, 893.4, "clothes", "Herald Square, south side of 34th: chain stores side by side under the coloured awnings"]
 ]

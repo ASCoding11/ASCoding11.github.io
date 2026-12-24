@@ -40,7 +40,7 @@
             if (q.quoin) for (i = t[0] + 0.3; i < t[1] - 0.6; i += 1.1) [0, l - 0.7].forEach(function (a) { V.slab(k, a, a + 0.7, i, i + 0.7, 0.1, st); });
           });
           if (o.teeth) o.teeth.forEach(function (b) { var N = Math.round(l / b[2]), j; for (j = 0; j < N; j++) { var x = (j + 0.5) * l / N; V.slab(k, x - 0.14, x + 0.14, b[0], b[0] + 0.45, b[3] || 0.6, b[1], { under: true, top: false }); } });
-          (o.shops || []).forEach(function (s, j) { if (j >= n || !s || fi > (o.shopSides || 0)) return; V.text(k, s, 0.4 + (j + 0.5) * w, o.sign || 3.9, Math.min(0.42, w * 0.8 / V.width(s, 1)), 0.25, /lime|marble|grey|terra/.test(o.T[0][2]) ? 'vBlack' : 'vCream', { w: 1 }); });
+          (RP.Shops && RP.Shops.TIERS[id] ? [] : o.shops || []).forEach(function (s, j) { if (j >= n || !s || fi > (o.shopSides || 0)) return; V.text(k, s, 0.4 + (j + 0.5) * w, o.sign || 3.9, Math.min(0.42, w * 0.8 / V.width(s, 1)), 0.25, /lime|marble|grey|terra/.test(o.T[0][2]) ? 'vBlack' : 'vCream', { w: 1 }); });
         });
         if (o.more) o.more(k, function (i) { var s = V.side(P, i); return V.front(k, s[0], s[1]); }); k.at();
       } });

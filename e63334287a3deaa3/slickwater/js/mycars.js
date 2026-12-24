@@ -49,11 +49,14 @@
     if (!C.may()) return false; from = back || null; G.paused = true; RP.Game.sound(); RP.Game.unlock(); up = true; spin = 0; note = ''; sure = false; var v = sitting(), i;
     sel = v ? (v.mine || 0) - 1 : 0; if (!v) for (i = 0; i < Ga.cars().length; i++) if (out(i) && far(out(i)) < 30) { sel = i; break; } look(); draw(); RP.Menu.show('mycars'); focus(); return true;
   };
-  function shut() { up = false; RP.R.camera.clearViewOffset(); RP.Game.keep(); if (G.player) RP.Cam.reset(G.player); RP.Game.pause(from === 'pause'); }
+  // the car alone in the picture: whoever was half way out of it when the screen came up is left out until it closes
+  var gone = null;
+  function alone(on) { var r = on && G.player && G.player.actor && G.player.actor.root || null; if (r === gone) return; if (gone) gone.visible = true; gone = r && r.visible ? r : null; if (gone) gone.visible = false; }
+  function shut() { up = false; alone(false); RP.R.camera.clearViewOffset(); RP.Game.keep(); if (G.player) RP.Cam.reset(G.player); RP.Game.pause(from === 'pause'); }
   C.shut = shut;
 
   function frame() {
-    if (!up) return; var c = RP.R.camera, v, p = G.player; if (!p || $('mycars').hidden) { up = false; c.clearViewOffset(); return; } v = shown(); var at = v ? v.pos : p.pos, L = v ? 6.4 : 4;
+    if (!up) return; var c = RP.R.camera, v, p = G.player; if (!p || $('mycars').hidden) { up = false; alone(false); c.clearViewOffset(); return; } v = shown(); alone(!!v); var at = v ? v.pos : p.pos, L = v ? 6.4 : 4;
     var q = $('mycars').querySelector('.sheet').getBoundingClientRect(), tall = q.width > innerWidth * 0.8, bot = tall ? q.top : innerHeight, cx = tall ? innerWidth / 2 : (q.right + innerWidth) / 2, wide = tall ? innerWidth : innerWidth - q.right, a = cam.a + spin, d = 6.6;
     var f = Math.max(L * 0.56 / d * innerHeight / wide, 1.5 / d * innerHeight / bot) * 2; c.fov = Math.min(80, 2 * Math.atan(f / 2) * 180 / Math.PI); c.setViewOffset(innerWidth, innerHeight, innerWidth / 2 - cx, innerHeight / 2 - bot / 2, innerWidth, innerHeight);
     c.position.set(at.x + Math.sin(a) * d, at.y + 1.9, at.z + Math.cos(a) * d); c.lookAt(at.x, at.y + 0.7, at.z); c.updateMatrixWorld(true);

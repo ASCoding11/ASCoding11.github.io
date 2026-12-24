@@ -93,7 +93,7 @@
 
       { id: 'fight', text: 'Reach the subway stairs', at: function () { return K.curb(SUBWAY); }, checkpoint: true,
         enter: function (mm) {
-          mm.way = mm.way || 'front'; out(mm); var c = K.curb(B), n = mm.way === 'front' ? 6 : mm.way === 'back' ? 4 : 3, e = K.curb(SUBWAY), other = K.who() === 'mara' ? 'jonah' : 'mara'; if (mm.retry) K.be('mara', sp('street', 4, 5)); other = K.who() === 'mara' ? 'jonah' : 'mara';
+          mm.way = mm.way || 'front'; out(mm); var c = K.curb(B), n = mm.way === 'front' ? 6 : mm.way === 'back' ? 4 : 3, e = K.curb(SUBWAY), other = K.who() === 'mara' ? 'jonah' : 'mara'; if (mm.retry) K.be('mara', sp('street', 4, 5)); other = K.who() === 'mara' ? 'jonah' : 'mara'; K.vest(); n = Math.max(Math.min(n, 3), n - K.tries());
           K.person(mm, other, sp('street2', 2, 6)); for (var i = 0; i < n; i++) { var k = 0.3 + 0.55 * i / n; K.guard(mm, 'st' + i, K.spot('', { x: c.x + (e.x - c.x) * k, z: c.z + (e.z - c.z) * k }, (i % 3 - 1) * 2, i % 2 ? 4.4 : 2.6), { type: i % 3 === 2 ? 'enforcer' : 'sentry' }); }
           K.both(mm, true); K.say(mm, 'fight1'); if (mm.way === 'front') K.wanted({ level: 1 });
         },
@@ -142,7 +142,7 @@
           K.patrol(false); mm.start = 12 + 12 * K.tries() + (T.flag('drove') ? 10 : 0);   // (City Patrol is a few streets behind Bastion: time to get out of this one. Every time they catch you, they start later)
         },
         check: function (mm, dt) {
-          var s = along(), v = K.car0(); if (mm.start > 0 && (mm.start -= dt) <= 0) { K.patrol(true); if (T.flag('drove')) K.once(mm, 'honest'); K.wanted({ level: T.flag('drove') ? 1 : 2, car: { kind: 'coupe', color: DARK } }, true); } gaps(mm, s, v); if (s > 60 && s < 2450 && K.speed() < 1.5) mm.stopped = true; if (s > 40) K.once(mm, 'off1'); if (s < 1300 || s > 2150) K.fill(mm, dt, mm.said.off2 ? 28 : 14, mm.said.off3 ? 'off4' : mm.said.off5 ? 'off3' : mm.said.off2 ? 'off5' : 'off2'); if (!K.near(K.curb(OVER), 45)) return false; return !!K.car0();
+          var s = along(), v = K.car0(); if (mm.start > 0 && (mm.start -= dt) <= 0) { K.patrol(true); mm.kind = T.flag('drove'); K.wanted({ level: T.flag('drove') ? 1 : 2, car: { kind: 'coupe', color: DARK } }, true); } if (mm.kind && !T.busy(1)) { mm.kind = false; K.once(mm, 'honest'); } gaps(mm, s, v); if (s > 60 && s < 2450 && K.speed() < 1.5) mm.stopped = true; if (s > 40) K.once(mm, 'off1'); if (s < 1300 || s > 2150) K.fill(mm, dt, mm.said.off2 ? 28 : 14, mm.said.off3 ? 'off4' : mm.said.off5 ? 'off3' : mm.said.off2 ? 'off5' : 'off2'); if (!K.near(K.curb(OVER), 45)) return false; return !!K.car0();
         },
         fail: function (mm) { return mm.cars.duchess.dead ? 'So nearly out of there' : null; } },
 

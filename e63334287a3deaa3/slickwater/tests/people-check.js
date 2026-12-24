@@ -17,13 +17,13 @@ const m = await ev(async () => {
   name = 'startle'; a.startle(); run(1.5);
   name = 'carry'; for (const n of ['umbrella', 'coffee', 'bag', 'case', 'duffel']) { a.carry(n); a.drive({ speed: 1.4 }); run(1.5); out[n] = a._carry.mesh.visible; a.drive({ speed: 0 }); run(0.5); } a.carry(null); run(1); out.empty = a._carry == null;
   name = 'walk off'; a.act('sit'); run(5); a.drive({ speed: 1.4 }); run(1); out.left = [a._act == null, head()];
-  name = 'styles'; for (const n of ['cool', 'brisk', 'stroll', 'slow', 'hurt', 'own']) { a.gait(n); run(1); } out.jump = +jump.toFixed(3); out.where = where; a.root.removeFromParent(); return out;
+  name = 'styles'; for (const n of ['cool', 'brisk', 'stroll', 'slow', 'hurt', 'own']) { a.gait(n); run(1); } out.jump = +jump.toFixed(3); out.where = where; out.cam = Math.round(RP.R.camera.position.distanceTo(a.root.position)); a.root.removeFromParent(); return out;
 }); log(m);
 ok('sits down and gets up again', m.sat < m.stand - 0.3 && Math.abs(m.up - m.stand) < 0.05);
 ok('films with a phone in front of the face, and puts it away', m.film[0] && Math.abs(m.film[1] - m.stand) < 0.35 && !m.filmOff);
 ok('carries things while walking', ['umbrella', 'coffee', 'bag', 'case', 'duffel'].every(k => m[k]) && m.empty);
 ok('walking off ends an act', m.left[0] && m.left[1] > m.stand - 0.1);
-ok('no pose jumps', m.jump < 0.16);
+ok('no pose jumps (largest ' + m.jump + ' m: ' + m.where + ', camera ' + m.cam + ' m away)', m.jump < 0.16);
 const w = await ev(() => {
   const p = RP.G.player.pos, a = RP.Chars.spawn('guest', { body: 'nym02', plain: true }); a.root.position.set(p.x + 3, p.y, p.z); RP.R.scene.add(a.root); const lean = [];
   const run = (n, v, turn) => { let top = 0, roll = 0; for (let i = 0; i < n; i++) { a.drive({ speed: v(i), turnRate: 0, accel: 0 }); a.root.rotation.y += turn / 60; a.update(1 / 60); if (Math.abs(a._pitchLean) > Math.abs(top)) top = a._pitchLean; if (Math.abs(a._lean) > Math.abs(roll)) roll = a._lean; } return [+top.toFixed(3), +roll.toFixed(3)]; };

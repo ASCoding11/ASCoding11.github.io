@@ -89,7 +89,8 @@
     var N = R().near(m.pos.x, m.pos.z, 45), b = null, bs = 1e9; for (var i = 0; i < N.length; i++) { var h = N[i]; for (var sd = -1; sd < 2; sd += 2) { var w = side(h.e, sd); if (!good(w)) continue; at(w, h.s, m.f, _p); var d = Math.hypot(_p.x - m.pos.x, _p.z - m.pos.z); if (d < bs) { bs = d; b = w; m.s = h.s; } } }
     if (!b) return false; m.w = b; R().at(b.e, m.s, 0, _p); m.dir = Math.cos((yaw == null ? m.yaw : yaw) - _p.yaw) >= 0 ? 1 : -1; m.q.length = 0; aim(m); return true;
   }
-  function aim(m) { if (!m.w) return; var ahead = M.clamp(m.s + m.dir * (2.6 + m.speed * 0.5), 0, m.w.e.L), e = m.w.e, end = m.dir > 0 ? e.L - ahead : ahead, f = m.f; if (end < 14) f *= 0.35 + 0.65 * Math.max(0, end - 7) / 7; at(m.w, ahead, m.state === 'window' ? 1 : f, _p); m.tx = _p.x; m.tz = _p.z; }
+  function aim(m) { if (!m.w) return; var ahead = M.clamp(m.s + m.dir * (2.6 + m.speed * 0.5), 0, m.w.e.L), e = m.w.e, end = m.dir > 0 ? e.L - ahead : ahead, f = m.f; if (end < 14) f *= 0.35 + 0.65 * Math.max(0, end - 7) / 7; at(m.w, ahead, m.state === 'window' ? 1 : f, _p); m.tx = _p.x; m.tz = _p.z;
+    if (kindAt(m.tx, m.tz) === 0 && off(m.tx, m.tz) && !range(m.w, m.s)[4]) { var a = ashore(_p); if (a) { m.tx = a.x; m.tz = a.z; } } }   // (where the curb is rounded, the straight line of the sidewalk ends in the road)
 
   // the sidewalk you come onto when you turn the corner at node n without crossing anything: null, or { w, dir: which way it is walked toward the corner }
   function bend(w, n) {
@@ -139,7 +140,8 @@
     if (m.fear > 0 && st !== 'cower') m.fear = Math.max(0, m.fear - dt * 0.18);
     if (m.lead) { var l = m.lead; if (l.gone || alarmed(l) || alarmed(m) || m.fear > 0) { part(m); st = m.state; } else { var sy = Math.sin(l.yaw), cy = Math.cos(l.yaw); tx = l.pos.x - cy * m.side + sy * 0.5; tz = l.pos.z + sy * m.side + cy * 0.5; m.w = l.w; m.dir = l.dir; m.s = l.s; dx = tx - p.x; dz = tz - p.z; d = Math.hypot(dx, dz); var fwd = dx * sy + dz * cy; want = l.speed < 0.15 && d < 1.1 ? 0 : M.clamp(l.speed + (fwd - 0.5) * 1.6, 0, 3); m.state = l.state === 'cross' || m.state === 'cross' && kindAt(p.x, p.z) === 0 ? 'cross' : 'mate'; if (want < 0.15) { m.face = m.face || null; turn(m, l.state === 'curb' ? l.yaw : Math.atan2(l.pos.x - p.x, l.pos.z - p.z), dt, 3); } go(m, tx + sy * want * 0.8, tz + cy * want * 0.8, want, dt); return; } }
     if (st === 'go' || st === 'cross') {
-      if (m.q.length) { dx = tx - p.x; dz = tz - p.z; d = Math.hypot(dx, dz); want = m.top * (st === 'cross' ? 1.12 : 1); if (d < 0.45 || d < 1.1 && m.stuck > 0.6 || d < 3.5 && m.edge > G.time - 0.1 && m.q[0].k === 'curb') { var q = m.q[0]; if (q.k === 'curb' && !m.over && !clear(m, q)) { m.state = 'curb'; m.t = 0; m.pose = 'idle'; } else { m.over = false; m.q.shift(); step(m); } } }
+      if (m.q.length) { dx = tx - p.x; dz = tz - p.z; d = Math.hypot(dx, dz); want = m.top * (st === 'cross' ? 1.12 : 1); var rim = d < 3.5 && m.edge > G.time - 0.1 && m.q[0].k === 'curb', dry = rim && !WALK[kindAt(p.x, p.z)] && !m.q[0].dry && ashore(p); if (dry) { m.q[0].x = dry.x; m.q[0].z = dry.z; m.q[0].dry = true; } else if (d < 0.45 || d < 1.1 && m.stuck > 0.6 || rim) {   // (held by the curb close by: they wait right there, up on the sidewalk)
+        var q = m.q[0]; if (q.k === 'curb' && !m.over && !clear(m, q)) { m.state = 'curb'; m.t = 0; m.pose = 'idle'; } else { m.over = false; m.q.shift(); step(m); } } }
       else if (m.w) { want = m.top; var e = m.w.e; if (m.dir > 0 ? m.s > e.L - (ringAt(e.b, e, false)) + m.jit : m.s < ringAt(e.a, e, true) + m.jit) { if (!corner(m)) m.dir = -m.dir; } }
       else if (!join(m)) { want = 0; }
     } else if (st === 'curb') { want = 0; var c0 = m.q[0]; if (!c0) { m.state = 'go'; } else { R().at(c0.e, c0.e.a === c0.n ? 3 : c0.e.L - 3, 0, _p); if (m.q[1]) turn(m, Math.atan2(m.q[1].x - p.x, m.q[1].z - p.z), dt, 4); if ((m.wt = (m.wt || 0) - dt) < 0) { m.wt = 0.3 + Math.random() * 0.3; if (clear(m, c0) || m.t > 100) { m.q.shift(); step(m); m.t = 0; } } } }
@@ -184,7 +186,7 @@
   var GN = 33, GH = 0.5, _g = new Int16Array(GN * GN), _gq = new Int16Array(GN * GN), wayT = 0; X.ways = [0, 0, 0];
   function sync(m) { if (!m.w) return; for (var i = 0; i < 2; i++) { var o = R().at(m.w.e, M.clamp(m.s, 0, m.w.e.L), 0, _k); m.s = M.clamp(m.s + (m.pos.x - o.x) * Math.sin(o.yaw) + (m.pos.z - o.z) * Math.cos(o.yaw), 0, m.w.e.L); } }
   function wayRound(m, tx, tz) {
-    var p = m.pos, h = GN >> 1, i, j, c, n = 0, a = 0, best = h * GN + h, bd = 1e9, t0 = performance.now(), road = m.state === 'cross', kerbed = m.edge > G.time - 2.5, deep = wall(p.x, p.z, m.y); if (m.w && !m.q.length) { sync(m); at(m.w, M.clamp(m.s + m.dir * 7, 0, m.w.e.L), m.f, _k); tx = _k.x; tz = _k.z; }
+    var p = m.pos, h = GN >> 1, i, j, c, n = 0, a = 0, best = h * GN + h, bd = 1e9, t0 = performance.now(), road = m.state === 'cross', kerbed = !m.wet || m.edge > G.time - 2.5, deep = wall(p.x, p.z, m.y); if (m.w && !m.q.length) { sync(m); at(m.w, M.clamp(m.s + m.dir * 7, 0, m.w.e.L), m.f, _k); tx = _k.x; tz = _k.z; }
     _g.fill(-1); _g[best] = best; _gq[n++] = best;
     while (a < n && a < 700) { c = _gq[a++]; i = c % GN; j = (c - i) / GN; var x = p.x + (i - h) * GH, z = p.z + (j - h) * GH, d = Math.hypot(tx - x, tz - z); if (d < bd) { bd = d; best = c; if (d < 0.5) break; }
       for (var k = 0; k < 4; k++) { var u = i + (k === 0) - (k === 1), v = j + (k === 2) - (k === 3), e = v * GN + u; if (u < 0 || v < 0 || u >= GN || v >= GN || _g[e] >= 0 || _g[e] === -2) continue; var X1 = p.x + (u - h) * GH, Z1 = p.z + (v - h) * GH, q = kindAt(X1, Z1); if (!WALK[q] && !(q === 0 && (road || !kerbed && gutter(X1, Z1))) || wall(X1, Z1, m.y) && !(deep && Math.hypot(X1 - p.x, Z1 - p.z) < 1.1)) { _g[e] = -2; continue; } _g[e] = c; _gq[n++] = e; } }
@@ -196,7 +198,8 @@
   function getOn(m, tx, tz, want, dt) {
     if (m.way) { var W1 = m.way, a = W1[0]; m.wayT -= dt; if (Math.hypot(a.x - m.pos.x, a.z - m.pos.z) < 0.3) W1.shift(); else if ((m.wayL = (m.wayL || 0) - dt) < 0) { m.wayL = 0.25; for (var i = Math.min(W1.length - 1, 5); i > 0; i--) if (straight(m, W1[i])) { W1.splice(0, i); break; } } if (!W1.length || m.wayT < 0) { m.way = null; m.hT = 0; if (!m.q.length) { sync(m); aim(m); } } return; }
     if (want < 0.4 || m.lead || m.near > 65) { m.hT = 0; return; } if (!m.hT || Math.hypot(m.pos.x - m.hx, m.pos.z - m.hz) > 0.6) { m.hT = G.time; m.hx = m.pos.x; m.hz = m.pos.z; return; }
-    if (G.time - m.hT < 1.1 || wayT > G.time && wayT < G.time + 1) return; wayT = G.time + 0.15; m.way = wayRound(m, tx, tz); m.wayT = 14; m.hT = G.time + (m.way ? 0 : 2); if (m.way) m.stuck = 0; else m.lost = (m.lost || 0) + 1;   // (no way: they go once nobody looks)
+    if (G.time - m.hT < 1.1 || wayT > G.time && wayT < G.time + 1) return; wayT = G.time + 0.15; m.way = wayRound(m, tx, tz); m.wayT = 14; m.hT = G.time + (m.way ? 0 : m.wet ? 2 : 0); if (m.way) { m.stuck = 0; m.wet = false; } else if (!m.wet) m.wet = true; else { m.wet = false; m.lost = (m.lost || 0) + 1; }   // (first on the sidewalk; only if there is no way there, along the gutter)
+      // (no way: they go once nobody looks)
   }
   // in the middle of the road without crossing it (a crossing given up, a push): the nearest sidewalk
   function off(x, z) { return !WALK[kindAt(x + 0.45, z)] && !WALK[kindAt(x - 0.45, z)] && !WALK[kindAt(x, z + 0.45)] && !WALK[kindAt(x, z - 0.45)]; }
