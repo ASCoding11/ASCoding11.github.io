@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>checks</title>
+<style>body{margin:0;font:13px/1.4 monospace;background:#fff;color:#000} iframe{position:fixed;left:0;top:0;border:0;background:#000;z-index:1} #out{position:absolute;left:0;top:0;padding:4px;white-space:pre-wrap;z-index:0} body.done iframe{display:none} body.see iframe{display:block} body.see #out{display:none}</style>
+<pre id="out">running</pre>
+<script>
+var Q = new URLSearchParams(location.search), out = document.getElementById('out'), lines = [], good = 0, bad = 0, CT = [];
+var log = function () { lines.push([].map.call(arguments, function (a) { return typeof a === 'string' ? a : JSON.stringify(a); }).join(' ').slice(0, +Q.get('max') || 700)); out.textContent = lines.join('\n'); };
+console.log = log;
+window.__CTX = function (w) { return CT.filter(function (c) { return c.f && c.f.contentWindow === w; })[0]; };
+var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+var ok = function (c, what, extra) { if (c) good++; else { bad++; log('FAIL', what, extra === undefined ? '' : extra); } };
+function Page(o, ctx) {
+  var c = { touch: !!o.touch, local: ctx ? ctx.local : {}, session: {}, init: ctx ? ctx.init : [], err: function (m) { ok(false, m); } }; CT.push(c);
+  var f = c.f = document.createElement('iframe'), P = { c: c }; f.width = o.w || 480; f.height = o.h || 300;
+  var W = function () { return f.contentWindow; }, loaded = function () { return new Promise(function (r) { f.addEventListener('load', function () { r(); }, { once: true }); }); };
+  P.evaluate = async function (fn, arg) { var w = W(); w.__arg = arg === undefined ? undefined : w.JSON.parse(JSON.stringify(arg)); var v = w.eval('(' + String(fn) + ')'); if (typeof v === 'function') v = v(w.__arg); v = await v; return v === undefined ? undefined : JSON.parse(JSON.stringify(v, function (k, x) { return typeof x === 'number' && !isFinite(x) ? String(x) : x; }) || 'null'); };
+  P.waitForFunction = async function (fn, arg) { for (var i = 0; i < 4000; i++) { var v = 0; try { v = await P.evaluate(fn, arg); } catch (e) {} if (v) return v; await sleep(50); } throw new Error('timed out ' + fn); };
+  P.waitForTimeout = sleep; P.close = async function () { f.remove(); }; P.context = function () { return { close: P.close }; }; P.on = P.route = P.screenshot = async function () {}; P.url = function () { return W().location.href; };
+  P.addStyleTag = async function (o) { var s = W().document.createElement('style'); s.textContent = o.content; W().document.head.appendChild(s); };
+  P.setViewportSize = async function (s) { f.width = s.width; f.height = s.height; await sleep(200); };
+  P.reload = async function () { var l = loaded(); W().location.reload(); await l; }; P.waitForNavigation = loaded;
+  P.touchscreen = { tap: async function (x, y) { var w = W(), e = w.document.elementFromPoint(x, y); if (!e) return; var b = { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, pointerId: 2, pointerType: 'touch', isPrimary: true }; e.dispatchEvent(new w.PointerEvent('pointerdown', b)); var t = new w.Touch({ identifier: 1, target: e, clientX: x, clientY: y }); e.dispatchEvent(new w.TouchEvent('touchstart', { bubbles: true, cancelable: true, touches: [t], targetTouches: [t], changedTouches: [t] })); await sleep(30); e.dispatchEvent(new w.PointerEvent('pointerup', b)); var up = new w.TouchEvent('touchend', { bubbles: true, cancelable: true, changedTouches: [t] }); if (e.dispatchEvent(up)) e.click(); await sleep(10); } };
+  P.tap = async function (s) { var r = W().document.querySelector(s).getBoundingClientRect(); await P.touchscreen.tap(r.left + r.width / 2, r.top + r.height / 2); }; P.click = async function (s) { W().document.querySelector(s).click(); };
+  var key = function (t) { return async function (k) { var w = W(), code = k.length === 1 ? (/\d/.test(k) ? 'Digit' + k : 'Key' + k.toUpperCase()) : k; (w.document.activeElement || w.document.body).dispatchEvent(new w.KeyboardEvent(t, { key: k, code: code, bubbles: true, cancelable: true })); }; };
+  P.keyboard = { down: key('keydown'), up: key('keyup') }; P.keyboard.press = async function (k) { await P.keyboard.down(k); await P.keyboard.up(k); };
+  P.$ = async function (s) { return W().document.querySelector(s); };
+  P.open = async function (q) { var l = loaded(); f.src = '/e63334287a3deaa3/blacktie/?test&q=' + q; document.body.appendChild(f); await l; await P.waitForFunction('window.__ready'); return P; };
+  return P;
+}
+var lib = { ok: ok, page: async function (b, o) { o = o || {}; var P = Page(o); if (o.init) P.c.init.push(typeof o.init === 'string' ? o.init : '(' + o.init + ')(' + JSON.stringify(o.arg) + ')'); return P.open((o.q || 'low') + (o.query || '')); },
+  run: async function (PARTS) { var names = (Q.get('p') || Object.keys(PARTS).join()).split(','), t = Date.now(); for (var i = 0; i < names.length; i++) { try { await PARTS[names[i]]({ newContext: async function () { throw new Error('no context'); } }); } catch (e) { ok(false, names[i] + ' stopped', String(e.stack || e).slice(0, 600)); } log(names[i] + ' done, ' + Math.round((Date.now() - t) / 1000) + ' s'); } log(good + ' passed, ' + bad + ' failed'); log('ALL DONE'); document.body.className = 'done'; } };
+var process = { env: Object.fromEntries(Q), argv: [] }, __dirname = '/', module = {}, exports = {};
+var require = function (n) { return n === './lib' ? lib : n === 'path' ? { join: function () { return [].join.call(arguments, '/'); }, resolve: function () { return '/'; } } : { readFileSync: function () { throw new Error('no files here'); }, existsSync: function () { return false; } }; };
+fetch('/e63334287a3deaa3/blacktie/tests/' + (Q.get('f') || 'es-check') + '.js').then(function (r) { return r.text(); }).then(function (t) { (0, eval)('(function(){' + t + '\n})()'); }).catch(function (e) { log('could not start ' + e); });
+</script>
