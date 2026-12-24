@@ -339,7 +339,8 @@
   }
   // Goods in the windows of buildings that keep their own street floor (stone arches, great bays): nothing is built, a pane with a lit room and its display hangs just before
   // the glass that is there. One line a wall: [left end x, z, right end x, z (seen from the street), windows, blank at each end, share of a bay that is glass, foot, height,
-  // how far before the wall, round head (its rise, 0 none), windows left out, trades from left to right]. The sizes are those of the building's own file.
+  // how far before the wall, round head (its rise, 0 none), windows left out, trades from left to right,
+  // and for a wall whose shops get a door and a board with their name: how high its street floor is (less than 0: only the board, it has doors of its own)]. The sizes are those of the building's own file.
   var OWN = [
     // the store on Fifth from 57th to 58th Street (midwest3.js, bergdorf): arches 5.4 m apart, doors in the middle and at both ends
     [568, -982.95, 568, -1042.35, 11, 0, 0.6, 0.45, 5.15, 0.17, 1.9, [0, 5, 10], 'boutique boutique shoes cosmetics boutique'],
@@ -347,6 +348,13 @@
     // Rockefeller Center's two low houses on Fifth, with the gardens between them (midtown.js, rockShop)
     [566.6, -334.4, 566.6, -355, 4, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'leather clothes'], [566.6, -374.4, 566.6, -395, 4, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'toys sweets'],
     [507.2, -374.4, 566.6, -374.4, 13, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'books shoes clothes sweets toys'], [566.6, -355, 507.2, -355, 13, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'cosmetics boutique optician cafe books'],
+    // the building with the bronze globe before it, across from the cathedral (midtown.js): its two wings on Fifth, their doors left alone, and its side to 50th Street
+    [567.03, -413.91, 567, -434.83, 4, 1, 0.773, 0.43, 4.5, 0.05, 0, [1, 2], 'clothes jewelry'], [567.03, -453.3, 567, -474.2, 4, 1, 0.773, 0.43, 4.5, 0.05, 0, [1, 2], 'bank clothes'],
+    [506.72, -413.81, 567.03, -413.91, 13, 1, 0.773, 0.43, 4.5, 0.05, 0, [], 'cafe jewelry leather clothes'],
+    // the green and white house at 49th, the two old stores at 37th (midwest4.js, mideast-5th.js)
+    [567.41, -294.72, 567.36, -315.98, 5, 0, 0.84, 0.4, 4, 0.05, 0, [], 'boutique jewelry cafe', 5.1],
+    [567.97, 664.55, 567.77, 644.8, 3, 0, 0.76, 0.4, 3.9, 0.12, 0, [], 'cosmetics clothes shoes', 4.95],
+    [596.98, 643.83, 597.02, 680.72, 6, 0.3, 0.64, 0.4, 3.9, 0.06, 0, [2], 'furniture clothes cafe', -4.95],
     // the old department store at 38th Street, to both sides of its arch (midwest3.js, fifth424)
     [570.2, 544.9, 570.2, 528.7, 3, 0, 0.77, 0.64, 4.12, 0.14, 0, [], 'boutique'], [570.2, 518.3, 570.2, 502.1, 3, 0, 0.77, 0.64, 4.12, 0.14, 0, [], 'leather clothes'],
     // the one at 34th, a university and a library now: books and pictures between its columns (mideast-5th.js, fifth365)
@@ -356,19 +364,19 @@
     // the Empire State Building, to both sides of its doors on Fifth (towers.js, esbShop)
     [567.25, 952.1, 567.25, 893.9, 11, 1.6, 0.82, 0.46, 5.05, 0.03, 0, [3, 4, 5, 6, 7], 'cafe souvenir'],
     // Broadway below Canal Street and round City Hall (downtownbway.js: 401, One Walker, 100 Church, 39, 45, 55, 52, 50, 42, 32, and 88 Greenwich); the bays by the doors stay as they are
-    [849.4, 4500.4, 849.9, 4484.9, 3, 0, 0.826, 0.5, 3.9, 0.04, 0, [1], 'deli furniture'],
-    [803.2, 4498.8, 849.4, 4500.4, 10, 0, 0.826, 0.5, 3.9, 0.04, 0, [6, 7], 'deli tailor gallery'],
-    [626.2, 4512.7, 652.2, 4556.7, 10, 0, 0.82, 0.41, 3.92, 0.04, 0, [4, 5], 'cafe bar cafe diner bar'],
-    [664.2, 4555.3, 665.8, 4513, 8, 0, 0.82, 0.41, 3.92, 0.04, 0, [3, 4], 'hair cafe'],
-    [637.6, 5363.3, 639.2, 5315.7, 10, 0, 0.804, 0.44, 4.6, 0.04, 0, [4, 5], 'electronics cafe'],
-    [745, 6160.8, 746.8, 6134.2, 6, 0, 0.804, 0.4, 4.5, 0.04, 0, [2, 3], 'cafe diner'],
-    [746.8, 6134.2, 748.4, 6109.7, 5, 0, 0.804, 0.43, 4.6, 0.04, 0, [2], 'barber deli'],
-    [749.5, 6089.6, 750.5, 6076.4, 3, 0, 0.804, 0.47, 4.6, 0.04, 0, [1], 'cafe'],
-    [774.6, 6066.9, 772.1, 6104.6, 8, 0, 0.935, 0.47, 4.6, 0.04, 0, [3, 4], 'cafe bank'],
-    [772, 6104.6, 771.2, 6128.9, 5, 0, 0.804, 0.4, 5.1, 0.04, 0, [2], 'cafe deli'],
-    [771.2, 6128.9, 770.4, 6164.4, 8, 0, 0.804, 0.4, 4.5, 0.04, 0, [3, 4], 'deli cafe clothes phone'],
-    [770.4, 6164.4, 769.2, 6180.7, 4, 0, 0.804, 0.4, 4.5, 0.04, 0, [1, 2], 'bakery pizza'],
-    [554.9, 6009.6, 563.5, 6048.2, 9, 0, 0.804, 0.35, 3.97, 0.04, 0, [4], 'bar cleaner pets diner gallery']
+    [849.4, 4500.4, 849.9, 4484.9, 3, 0, 0.826, 0.5, 3.9, 0.04, 0, [1], 'deli furniture', -4.5],
+    [803.2, 4498.8, 849.4, 4500.4, 10, 0, 0.826, 0.5, 3.9, 0.04, 0, [6, 7], 'deli tailor gallery', -4.5],
+    [626.2, 4512.7, 652.2, 4556.7, 10, 0, 0.82, 0.41, 3.92, 0.04, 0, [4, 5], 'cafe bar cafe diner bar', -4.5],
+    [664.2, 4555.3, 665.8, 4513, 8, 0, 0.82, 0.41, 3.92, 0.04, 0, [3, 4], 'hair cafe', -4.5],
+    [637.6, 5363.3, 639.2, 5315.7, 10, 0, 0.804, 0.44, 4.6, 0.04, 0, [4, 5], 'electronics cafe', -5.2],
+    [745, 6160.8, 746.8, 6134.2, 6, 0, 0.804, 0.4, 4.5, 0.04, 0, [2, 3], 'cafe diner', -5.0],
+    [746.8, 6134.2, 748.4, 6109.7, 5, 0, 0.804, 0.43, 4.6, 0.04, 0, [2], 'barber deli', -5.1],
+    [749.5, 6089.6, 750.5, 6076.4, 3, 0, 0.804, 0.47, 4.6, 0.04, 0, [1], 'cafe', -5.2],
+    [774.6, 6066.9, 772.1, 6104.6, 8, 0, 0.935, 0.47, 4.6, 0.04, 0, [3, 4], 'cafe bank', -5.2],
+    [772, 6104.6, 771.2, 6128.9, 5, 0, 0.804, 0.4, 5.1, 0.04, 0, [2], 'cafe deli', -5.6],
+    [771.2, 6128.9, 770.4, 6164.4, 8, 0, 0.804, 0.4, 4.5, 0.04, 0, [3, 4], 'deli cafe clothes phone', -5.0],
+    [770.4, 6164.4, 769.2, 6180.7, 4, 0, 0.804, 0.4, 4.5, 0.04, 0, [1, 2], 'bakery pizza', -5.0],
+    [554.9, 6009.6, 563.5, 6048.2, 9, 0, 0.804, 0.35, 3.97, 0.04, 0, [4], 'bar cleaner pets diner gallery', -4.4]
   ];
   // The corners of the Ladies' Mile and Park Avenue South (chelsea-fifth.js, chelsea-gramercy.js): what is sold behind each name over the glass, bay after bay from the left;
   // the lines for them are worked out from the building's own list of fronts and tiers (V.tierFloors). A name of several bays, or none: the shop before goes on
@@ -380,18 +388,24 @@
     var V = RP.Villages, B = V && V.tierFloors, k; if (!B) return; tiers = function () {};
     for (k in TIERS) if (B[k]) (function (o, K) {
       var t = o.T[0], c = (t[1] - t[0]) / 5, g = /G$/.test(t[2]) ? [0.8, 0.57 * c, 3.46 * c] : /[LB]$/.test(t[2]) ? [0.74, 0.42, 3.85] : null; if (!g) return;   // (these shop windows: 4.4 m of glass in a bay of 5.4, 3.5 m high on a sill of 0.55, in a floor of 5; under a great arch the lowest 4 m)
-      o.F.forEach(function (f) { if (!f[1]) return; var s = V.side(o.P, f[0]); OWN.push([s[0][0], s[0][1], s[1][0], s[1][1], f[1], 0.4, g[0], g[1], g[2], 0.03, 0, [], K]); });
+      o.F.forEach(function (f) { if (!f[1]) return; var s = V.side(o.P, f[0]); OWN.push([s[0][0], s[0][1], s[1][0], s[1][1], f[1], 0.4, g[0], g[1], g[2], 0.03, 0, [], K, t[1]]); });
     })(B[k], TIERS[k]);
   }
-  O.OWN = OWN;   // (the windows stay lit until midnight, whatever hours the shop keeps)
+  O.TIERS = TIERS; O.OWN = OWN;   // (the windows stay lit until midnight, whatever hours the shop keeps)
+  // the board with a shop's name over those windows: one of the names of its trade (head.trade, build.py), no two alike in a house
+  function board2(o, m, j, k, dx, dz, nx, nz, u, wide, yaw, out) {
+    var H = S.head(), l = H.trade && H.trade[k.name]; if (!l || !l.length) return; var i = l[(Math.floor(S.rnd(m + 700, 5) * l.length) + j * 5) % l.length], g = H.signs[i], w = g[3] / 512, h = Math.min(0.44, wide / (8 * w + 0.7)), c = g[2].map(S.hex);
+    out.s.push(o[0] + dx * u + nx * 0.06, Math.abs(o[13]) - 0.98, o[1] + dz * u + nz * 0.06, yaw, h * 8 * w + 0.6, h * 1.3, 0.14, 0, (i % 4) * 0.25, (Math.floor(i / 4) % 32) / 32, Math.floor(i / 128), S.STYLE[g[1]] + (g[4] ? 32 : 0), h * 8, h, k.hours[0][0], 24, pk(c[0]), pk(c[1]), pk(c[2] || c[1]), 0);
+  }
   function own(t, out) {
     tiers();
     OWN.forEach(function (o, m) {
       var mx = (o[0] + o[2]) / 2, mz = (o[1] + o[3]) / 2; if (mx < t.x0 || mx >= t.x0 + 256 || mz < t.z0 || mz >= t.z0 + 256) return;
       var L = Math.hypot(o[2] - o[0], o[3] - o[1]), dx = (o[2] - o[0]) / L, dz = (o[3] - o[1]) / L, nx = -dz, nz = dx, bw = (L - 2 * o[5]) / o[4], w = bw * o[6], K = o[12].split(' '), i, yaw = Math.atan2(nx, nz);
       for (i = 0; i < o[4]; i++) {
-        if (o[11].indexOf(i) >= 0) continue; var j = Math.floor(i * K.length / o[4]), k = S.KINDS.filter(function (q) { return q.name === K[j]; })[0], id = 700000 + m * 50 + j, u = o[5] + (i + 0.5) * bw, h = k.hours[0], from = o[5] + Math.ceil(j * o[4] / K.length) * bw;
-        out.g.push(o[0] + dx * u + nx * o[9], o[7], o[1] + dz * u + nz * o[9], yaw, w, o[8], u - w / 2 - from, Math.max(4, o[4] / K.length * bw), k.name === 'boutique' ? 35 : k.rooms[Math.floor(S.rnd(id, 5) * k.rooms.length)], k.name === 'boutique' ? 24 : k.disp, S.rnd(id, 3), o[10] ? 1 + o[10] : 0, h[0], Math.max(24, h[1]), 0x4a4338, S.rnd(id * 7 + i, 72));
+        if (o[11].indexOf(i) >= 0) continue; var way = 0, j = Math.floor(i * K.length / o[4]), k = S.KINDS.filter(function (q) { return q.name === K[j]; })[0], id = 700000 + m * 50 + j, u = o[5] + (i + 0.5) * bw, h = k.hours[0], from = o[5] + Math.ceil(j * o[4] / K.length) * bw, a = Math.ceil(j * o[4] / K.length), b = Math.ceil((j + 1) * o[4] / K.length), first = i === a || o[11].indexOf(i - 1) >= 0 && i === a + 1;
+        if (o[13]) { way = o[13] > 0 && i === a + Math.floor((b - a) / 2) ? 0.5 : 0; if (first) board2(o, m, j, k, dx, dz, nx, nz, o[5] + (a + Math.floor((b - a) / 2) + 0.5) * bw, bw * 0.94, yaw, out); }
+        out.g.push(o[0] + dx * u + nx * o[9], way ? 0.02 : o[7], o[1] + dz * u + nz * o[9], yaw, w, way ? o[8] + o[7] - 0.02 : o[8], u - w / 2 - from, Math.max(4, o[4] / K.length * bw), k.name === 'boutique' ? 35 : k.rooms[Math.floor(S.rnd(id, 5) * k.rooms.length)], (k.name === 'boutique' ? 24 : k.disp) + way, S.rnd(id, 3), o[10] ? 1 + o[10] : 0, h[0], Math.max(24, h[1]), 0x4a4338, S.rnd(id * 7 + i, 72));
       }
     });
   }
@@ -413,14 +427,16 @@
     'float h11(float p){ p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }',
     'float cov(float x, float a, float b, float w){ return clamp((min(x + w * 0.5, b) - max(x - w * 0.5, a)) / w, 0.0, 1.0); }'].join('\n'),
     ['{ vec3 N = gN, Tn = vec3(N.z, 0.0, -N.x), P = cameraPosition + vFogDir, V = -vFogDir; V /= length(V); vec3 v = vec3(dot(V, Tn), V.y, max(dot(V, N), 0.02));',
-      '  float hw = gD.x * 0.5; if (gE.w > 1.5) { vec2 a = vec2(gW.x / hw, (gW.y - gD.y + gE.w - 1.0) / (gE.w - 1.0)); if (a.y > 0.0 && dot(a, a) > 1.0) discard; } vec2 e = gW.xy, w = max(fwidth(e), vec2(1e-4)), q = e - v.xy / v.z * 0.16; vec3 ci = vec3(floor(gC.z / 65536.0), mod(floor(gC.z / 256.0), 256.0), mod(gC.z, 256.0)) / 255.0; ci *= ci;',
+      '  float hw = gD.x * 0.5, dsp = floor(gE.y), way = step(0.25, fract(gE.y)); if (gE.w > 1.5) { vec2 a = vec2(gW.x / hw, (gW.y - gD.y + gE.w - 1.0) / (gE.w - 1.0)); if (a.y > 0.0 && dot(a, a) > 1.0) discard; } vec2 e = gW.xy, w = max(fwidth(e), vec2(1e-4)), q = e - v.xy / v.z * 0.16; vec3 ci = vec3(floor(gC.z / 65536.0), mod(floor(gC.z / 256.0), 256.0), mod(gC.z, 256.0)) / 255.0; ci *= ci;',
       '  float pane = cov(q.x, -hw, hw, w.x) * cov(q.y, 0.0, gD.y, w.y), gl = cov(q.x, -hw + 0.055, hw - 0.055, w.x) * cov(q.y, 0.055, gD.y - 0.055, w.y) * (1.0 - cov(q.y, gD.y - 0.85, gD.y - 0.79, w.y)), open = shopHours(uHr.x, gC.x, gC.y);',
+      // a door in the middle, two leaves under a light, and paint below the glass to both sides
+      '  float leaf = min(0.92, hw * 0.55), ax = abs(e.x), post = way * max(cov(ax, leaf, leaf + 0.09, w.x), cov(e.y, 2.42, 2.52, w.y) * step(ax, leaf)), low = way * step(leaf + 0.05, ax) * cov(e.y, -1.0, 0.42, w.y), knob = way * cov(ax, 0.10, 0.13, w.x) * cov(e.y, 0.85, 1.45, w.y); pane *= 1.0 - low; if (way > 0.5) gl *= (1.0 - post) * (1.0 - step(ax, leaf) * step(e.y, 2.45) * max(cov(ax, -0.04, 0.04, w.x), cov(e.y, -1.0, 0.24, w.y))) * (1.0 - knob);',
       '  vec3 lc = mix(vec3(1.0, 0.82, 0.58), vec3(0.96, 0.97, 1.0), step(0.45, gE.z)), lit = lc * (0.20 * open + uHr.y * mix(0.08, 1.25, open)), sz = vec3(gD.w, 4.9, 8.0);',
       '  vec3 c = photo(vec2(clamp(q.x + hw + gD.z, 0.02, sz.x - 0.02), clamp(q.y + 0.5, 0.02, 4.8)), vec3(-v.x, -v.y, v.z), sz, gE.x, gE.z < 0.5 ? 1.0 : -1.0, lit);',
       '  if (gE.w > 0.5 && gE.w < 1.5) c = mix(vec3(0.40, 0.27, 0.15), vec3(0.62, 0.62, 0.58), step(0.5, gE.z)) * (uSkyC * 0.30 + 0.02);',
-      '  else if (gE.y > 0.5) { vec2 g2 = q - v.xy / v.z * 0.42; float s = (g2.x + hw + gD.z) / 3.0 + floor(gC.w * 7.0) * 0.37, fl = gC.w < 0.5 || gE.y < 22.5 || gE.y > 25.5 ? 1.0 : -1.0, y = (g2.y - 0.14) / 1.5; vec2 k = vec2(0.33333, -0.66667), dx = dFdx(gW.xy) * k, dy = dFdy(gW.xy) * k; vec3 l2 = uSkyC * 0.42 + 0.02 + lc * mix(0.05, mix(0.30, 1.05, uHr.y), open);',
-      '    if (y < 0.0) c = vec3(0.60, 0.58, 0.54) * l2 * 0.8; else if (y < 1.0 && h11(floor(s) * 3.7 + gE.z * 91.0) > 0.25 && !(gE.y == 26.0 && open < 0.5)) { float wd = altOf(gE.y, gE.z, floor(s)); vec4 t = textureGrad(tWin, vec3(clamp(fract(s * fl), 0.002, 0.998), 1.0 - y, wd - 1.0), dx * vec2(fl, 1.0), dy * vec2(fl, 1.0)); c = mix(c, dye(t.rgb, vec2(clamp(fract(s * fl), 0.0, 1.0), y), wd, gE.z + 0.31 * floor(s)) * l2, t.a); } }',
-      '  float Fr = 0.05 + 0.95 * pow(1.0 - clamp(v.z, 0.0, 1.0), 5.0); vec3 m = cityMirror(P, reflect(-V, N), 0.0); gEm = pane * gl * mix(c, m, Fr); diffuseColor.rgb = mix(ci * 0.5, vec3(0.035), pane) * (1.0 - pane * gl); }'].join('\n')];
+      '  else if (dsp > 0.5 && way * step(ax, leaf + 0.09) < 0.5) { vec2 g2 = q - v.xy / v.z * 0.42; g2.y -= way * 0.4; float s = (g2.x + hw + gD.z) / 3.0 + floor(gC.w * 7.0) * 0.37, fl = gC.w < 0.5 || dsp < 22.5 || dsp > 25.5 ? 1.0 : -1.0, y = (g2.y - 0.14) / 1.5; vec2 k = vec2(0.33333, -0.66667), dx = dFdx(gW.xy) * k, dy = dFdy(gW.xy) * k; vec3 l2 = uSkyC * 0.42 + 0.02 + lc * mix(0.05, mix(0.30, 1.05, uHr.y), open);',
+      '    if (y < 0.0) c = vec3(0.60, 0.58, 0.54) * l2 * 0.8; else if (y < 1.0 && h11(floor(s) * 3.7 + gE.z * 91.0) > 0.25 && !(dsp == 26.0 && open < 0.5)) { float wd = altOf(dsp, gE.z, floor(s)); vec4 t = textureGrad(tWin, vec3(clamp(fract(s * fl), 0.002, 0.998), 1.0 - y, wd - 1.0), dx * vec2(fl, 1.0), dy * vec2(fl, 1.0)); c = mix(c, dye(t.rgb, vec2(clamp(fract(s * fl), 0.0, 1.0), y), wd, gE.z + 0.31 * floor(s)) * l2, t.a); } }',
+      '  float Fr = 0.05 + 0.95 * pow(1.0 - clamp(v.z, 0.0, 1.0), 5.0); vec3 m = cityMirror(P, reflect(-V, N), 0.0); gEm = pane * gl * mix(c, m, Fr); diffuseColor.rgb = mix(mix(ci * 0.5, vec3(0.035), pane), vec3(0.42, 0.33, 0.16), knob) * (1.0 - pane * gl); }'].join('\n')];
 
   // ------------------------------------------------------------------ tile by tile, and by the hour
   var sets = O.sets = {}, jobs = [], slot = -1;
