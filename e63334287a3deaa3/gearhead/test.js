@@ -905,6 +905,17 @@ test('objectives go on to the end of the game: each can be done without a pass, 
   run(c, 40); assert.strictEqual(c.objective(), null);
 });
 
+test('a new company: a big building or a Cup you can pay for goes first, and the card says so', () => {
+  const c = mk(); buildAll(c, 'valley'); c.S.life = 1e17; assert.ok(c.foundInfo().worth);
+  const n = c.nextBuild(), p = D.PADS.find(q => q.id === n.id); assert.ok(p.big, p.id); c.S.cash = 0; c.S.till = 0; assert.strictEqual(c.timeTo(1e30) > D.FIRST && c.foundFirst(), c.timeTo(c.padCost(p.id)) <= D.FIRST ? c.foundFirst() : null);
+  c.S.cash = c.padCost(p.id) * 1.01; assert.deepStrictEqual(c.foundFirst(), { id: p.id, ready: true }, 'at 101%');
+  const d = mk(); buildAll(d); d.S.cash = d.cupCost(); assert.deepStrictEqual(d.foundFirst(), { id: 'cup', ready: true }); d.S.cash = 0; d.S.till = 0; d.S.cups = 300; assert.strictEqual(d.foundFirst(), null, 'far off: nothing to wait for');
+  assert.ok(/function confirmDlg[\s\S]{0,240}acts stick/.test(src('js/game.js')), 'the answers stay in sight on a low screen');
+  // the page: the banner and the gold button wait for it, ten minutes at most; the card and its question both say it
+  const g = src('js/game.js'); assert.ok(/foundHeld < 600 && core\.foundFirst\(\)/.test(g)); assert.strictEqual((g.match(/firstLine\(\)/g) || []).length, 3); assert.ok(!/fi\.worth \? o\.ready/.test(g), 'the goal does not name a button that is not there');
+  ['You can pay for this now: {p}. Do that first: in the next company it costs half.', 'Only minutes away: {p}. Do that first: in the next company it costs half.', 'You can pay for the {c} now. Win it first: you keep it in every company.', 'The {c} is only minutes away. Win it first: you keep it in every company.'].forEach(k => assert.ok(g.includes(k) && spanish[k], k));
+});
+
 test('phones: the arrow to the next step shows there too', () => {
   const css = src('index.html'); assert.ok(css.includes('id="guide"')); assert.ok(!/#guide\s*\{[^}]*display:\s*none/.test(css), 'the arrow is hidden on some screens');
 });

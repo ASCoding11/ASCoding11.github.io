@@ -1120,6 +1120,12 @@
       var g = core.prestigeGain(), a = core.legacyMult(), b = core.legacyMult(g), need = core.foundNeed();
       return { fp: g, mins: D.BACK[Math.min(S.cycleN, D.BACK.length - 1)], ok: g >= D.FOUND_MIN, now: a, after: b, gain: b / a, worth: g >= D.FOUND_MIN && b / a >= D.WORTH, great: g >= D.FOUND_MIN && b / a >= D.WORTH * 1.5, need: need, pct: need > 0 ? S.life / (S.life + need) : 1 };
     };
+    /* A big building (or a Grand Cup) you can pay for now, or within D.FIRST seconds: it goes before a new company, which would take
+       it away just as you get there. Its id and whether you have the money, or null. game.js keeps "New company ready" back for it. */
+    core.foundFirst = function () {
+      var g = core.nextBuild(), t = g && g.open && PAD[g.id].big ? core.timeTo(core.padCost(g.id)) : Infinity;
+      return t <= D.FIRST ? { id: g.id, ready: S.cash >= core.padCost(g.id) } : null;
+    };
     core.founderCost = function (id) { return FOUND[id].base * ((S.fpUp[id] || 0) + 1); };
     core.founderBuy = function (id) {
       var f = FOUND[id]; if (!f || (S.fpUp[id] || 0) >= f.max) return { ok: false };

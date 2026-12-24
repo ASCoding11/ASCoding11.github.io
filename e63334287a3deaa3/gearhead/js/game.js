@@ -659,15 +659,17 @@
     var d = S.cash - shownCash; shownCash = Math.abs(d) < 1 || d < 0 ? S.cash : shownCash + d * Math.min(1, dt * 7) + Math.sign(d) * 0.5;
     var tx = T.fmt(Math.floor(shownCash)); if (tx !== cashTxt) { cashTxt = tx; $('cashN').textContent = tx; }
   }
-  var hudT = 0, lastObj = '', guideTarget = null, foundTold = -1, founding = false, objTouch = false;
+  var hudT = 0, lastObj = '', guideTarget = null, foundTold = -1, foundHeld = 0, foundAt = 0, foundUp = false, founding = false, objTouch = false;
   function fmtX(n) { return n >= 100 ? T.fmt(Math.round(n)) : n >= 10 ? n.toFixed(0) : n.toFixed(1); }
   function hud(dt) {
     hudT -= dt; if (hudT > 0) return; hudT = 0.12;
     $('rate').textContent = '+' + money(core.income()) + '/s';
     // the Founder chip: shows once founding a new company is worth it, and says what it would give
-    var fi = core.foundInfo(), fo = $('found');
-    if (fo.hidden !== !fi.worth) { fo.hidden = !fi.worth; if (fi.worth && foundTold !== S.cycleN) { foundTold = S.cycleN; Au.sfx('level'); banner(tr('New company ready'), tr('It would earn {n} times as much', { n: fmtX(fi.gain) }), 'gold'); } }
-    if (fi.worth) { var ft = tr('New company: x{n} income', { n: fmtX(fi.gain) }); if ($('foundN').textContent !== ft) $('foundN').textContent = ft; fo.classList.toggle('hot', fi.great); }
+    // "New company ready" lets a big building you can pay for go first, for ten minutes at most: somebody who does not want it is not kept waiting
+    var fi = core.foundInfo(), fo = $('found'), show = fi.worth;
+    if (show && foundTold !== S.cycleN && foundHeld < 600 && core.foundFirst()) { show = false; foundHeld += (performance.now() - foundAt) / 1000 < 2 ? (performance.now() - foundAt) / 1000 : 0; } foundAt = performance.now(); foundUp = show;
+    if (fo.hidden !== !show) { fo.hidden = !show; if (show && foundTold !== S.cycleN) { foundTold = S.cycleN; Au.sfx('level'); banner(tr('New company ready'), tr('It would earn {n} times as much', { n: fmtX(fi.gain) }), 'gold'); } }
+    if (show) { var ft = tr('New company: x{n} income', { n: fmtX(fi.gain) }); if ($('foundN').textContent !== ft) $('foundN').textContent = ft; fo.classList.toggle('hot', fi.great); }
     var lv = core.repLevel(), a = D.REP_LEVELS[lv - 1], b = D.REP_LEVELS[lv];
     var rn = tr(D.REP_NAMES[lv - 1]); if ($('repName').textContent !== rn) { $('repName').textContent = rn; $('cash').title = tr('Reputation level {n}: {name}', { n: lv, name: rn }); } $('repLvl').textContent = tr('Lv {n}', { n: lv });
     $('repBar').style.width = (b ? Math.min(100, (S.rep - a) / (b - a) * 100) : 100) + '%';
@@ -681,7 +683,7 @@
       if (wide < 300) { var x0 = Math.ceil((hTLr.right + 12) / 20) * 20, gap = mr.left - 12 - x0; if (gap > wide) { wide = gap; at = Math.round(x0 + gap / 2) + 'px'; } }   // no room in the middle of the screen: the middle of the free space
       var mw = Math.round(Math.max(150, Math.min(460, wide))) + 'px'; if (ho.style.maxWidth !== mw) ho.style.maxWidth = mw; if (ho.style.left !== at) ho.style.left = at;
     } else if (ho.style.maxWidth) { ho.style.maxWidth = ''; ho.style.left = ''; }
-    var goal = core.objective(), gk = goal ? goal.id + carsOf(goal) + (goal.ready && fi.worth ? fmtX(fi.gain) : '') + core.objCash(goal) : 'done'; if ((gk !== lastObj || touchUI() !== objTouch) && !objBusy) { lastObj = gk; objTouch = touchUI(); drawObjectives(); }   // the wording follows the controls (E, or the USE button)
+    var goal = core.objective(), gk = goal ? goal.id + carsOf(goal) + (goal.ready && foundUp ? fmtX(fi.gain) : '') + core.objCash(goal) : 'done'; if ((gk !== lastObj || touchUI() !== objTouch) && !objBusy) { lastObj = gk; objTouch = touchUI(); drawObjectives(); }   // the wording follows the controls (E, or the USE button)
     var x2 = bs.filter(function (x) { return x.mult >= 2; }).reduce(function (m, x) { return Math.max(m, x.left); }, 0), bt = x2 > 0 ? T.time(x2) : '';
     if ($('mBoostT').textContent !== bt) $('mBoostT').textContent = bt;
     document.body.classList.toggle('racing', !!race.run); world.turn(race.run && race.run.id === 'sprint' && race.run.next === 0);
@@ -704,7 +706,7 @@
   var objBusy = false;
   function goalText(o) {
     var c = o.cars ? core.stepCar() : null, fi = o.ready ? core.foundInfo() : null;
-    return tr(fi && fi.worth ? o.ready : touchUI() && o.touch ? o.touch : o.text, { c: c ? CAR[c.id].name : '', n: fi ? fmtX(fi.gain) : '' });
+    return tr(fi && foundUp ? o.ready : touchUI() && o.touch ? o.touch : o.text, { c: c ? CAR[c.id].name : '', n: fi ? fmtX(fi.gain) : '' });
   }
   function carsOf(o) { var n = o.cars || o.n || (o.id === 'aurora' ? 12 : 0); return n ? Math.min(n, o.k ? core.objCount(o) : core.distinctOwned()) + '/' + n : ''; }
   function drawObjectives() {
@@ -1242,6 +1244,13 @@
     if (S.contracts.rest > 0 && S.contracts.offer.length + S.contracts.active.length < 3) h += '<p class="note">' + tr('New offers come in after {t}', { t: T.time(S.contracts.rest) }) + '</p>';
     return h + '</div><p class="note">' + tr('Contracts done: {n}', { n: S.stats.contracts }) + '</p>';
   }
+  // what to do before a new company, on the Founder card and in its question: the building you can (nearly) pay for
+  function firstLine() {
+    var f = core.foundFirst(); if (!f) return '';
+    var v = { p: '<b>' + esc(tr(PAD[f.id].name)) + '</b>' }; v.c = v.p;
+    return '<div class="fd first">' + (f.id === D.CUP.id ? tr(f.ready ? 'You can pay for the {c} now. Win it first: you keep it in every company.' : 'The {c} is only minutes away. Win it first: you keep it in every company.', v)
+      : tr(f.ready ? 'You can pay for this now: {p}. Do that first: in the next company it costs half.' : 'Only minutes away: {p}. Do that first: in the next company it costs half.', v)) + '</div>';
+  }
   function renderFound() {
     var fi = core.foundInfo(), g = fi.fp;
     var h = '<div class="sec"><h3>' + tr('Founder Points') + ' <small>' + tr('You have {n}', { n: T.fmt(S.fp) }) + ' · ' + tr('All income x{n}', { n: fmtX(fi.now) }) + '</small></h3>';
@@ -1250,7 +1259,7 @@
     else {
       h += '<div class="fbig"><span>' + tr('All income x{n}', { n: fmtX(fi.now) }) + '</span><i>→</i><b>x' + fmtX(fi.after) + '</b><span class="fpc">+' + tr('{n} FP', { n: T.fmt(g) }) + '</span></div>';
       h += '<div class="fd">' + tr(fi.great ? 'A big jump, and worth it now.' : fi.worth ? 'Worth it now.' : 'You can, but the bonus is still small. Earn more first: it is worth it from x{w}.', { w: fmtX(fi.now * D.WORTH) }) + ' ' + tr('You start at $0 again: it takes about {t} minutes of play until you earn as much as now. Then you go further than before.', { t: fi.mins }) + '</div>';
-      h += btn(tr('Start it (+{n} FP)', { n: T.fmt(g) }), 'prest', null, null, 'gold');
+      h += firstLine() + btn(tr('Start it (+{n} FP)', { n: T.fmt(g) }), 'prest', null, null, 'gold');
     }
     h += '<div class="fd sm">' + tr('Every Founder Point you ever earn adds {p}% to all income, for good. Spending points on upgrades does not lower it.', { p: Math.round(D.LEGACY * 100) }) + ' ' + tr('Points come from all you have ever earned ({m} so far), so each company has to go further than the last.', { m: money(S.life) }) + ' ' + tr('Awards give one point each, for upgrades only.') + '</div></div>';
     h += '<div class="keep"><div><b>' + tr('You keep') + '</b><ul><li>' + tr('Every car in your collection') + '</li><li>' + tr('Founder Points and their upgrades') + '</li><li>' + tr('Achievements, best race times and ghosts') + '</li><li>' + tr('The plans: buildings you had cost half next time') + '</li><li>' + tr('The collection book and lifetime stats') + '</li>' + (S.cups ? '<li>' + tr('Your Grand Cups') + '</li>' : '') + '</ul></div><div><b>' + tr('You start over') + '</b><ul><li>' + tr('Cash and the register') + '</li><li>' + tr('Every building and pad') + '</li><li>' + tr('Staff, upgrades and stock') + '</li><li>' + tr('Reputation and contracts') + '</li></ul></div></div></div>';
@@ -1328,7 +1337,7 @@
   function refreshCar() { var s = CARX.s; var g = M.car(CARX.id, core.findCar(CARX.uid).c); scene.remove(CARX.g); CARX.g = g; scene.add(g); CARX.st = carStats(CARX.uid); place(); }
   function prestigeDlg() {
     var fi = core.foundInfo(), n = S.cycleN + 2;
-    confirmDlg(tr('Start a new company?'), tr('You get {n} Founder Points and all income goes from x{a} to x{b}. You keep your car collection, Founder upgrades, achievements and race records. Cash, buildings, staff, upgrades, stock and reputation start again.', { n: T.fmt(fi.fp), a: fmtX(fi.now), b: fmtX(fi.after) }) + '<br><br>' + tr('You start at $0 again: it takes about {t} minutes of play until you earn as much as now. Then you go further than before.', { t: fi.mins }), tr('Start it'), function () {
+    confirmDlg(tr('Start a new company?'), firstLine() + tr('You get {n} Founder Points and all income goes from x{a} to x{b}. You keep your car collection, Founder upgrades, achievements and race records. Cash, buildings, staff, upgrades, stock and reputation start again.', { n: T.fmt(fi.fp), a: fmtX(fi.now), b: fmtX(fi.after) }) + '<br><br>' + tr('You start at $0 again: it takes about {t} minutes of play until you earn as much as now. Then you go further than before.', { t: fi.mins }), tr('Start it'), function () {
       var r = core.prestige(); if (!r.ok) { toast(tr(r.why)); return; }
       if (P.mode === 'drive') exitCar();
       race.stop(); $('raceHud').hidden = true; $('count').hidden = true; closePanel(); save(); founding = true;
@@ -1349,7 +1358,7 @@
   function closeDlg() { $('dlg').hidden = true; dlgShut = null; }
   function leaveDlg() { var f = dlgShut; closeDlg(); if (f) f(); }
   function confirmDlg(title, body, yes, fn, cls) {
-    showDlg('<h2 data-noi18n>' + esc(title) + '</h2>' + (/^<p/.test(body) ? body : '<p>' + body + '</p>') + '<div class="acts"><button class="btn ghost" type="button" id="dNo">' + tr('Cancel') + '</button><button class="btn ' + (cls || 'gold') + '" type="button" id="dYes">' + esc(yes) + '</button></div>');
+    showDlg('<h2 data-noi18n>' + esc(title) + '</h2>' + (/^<p/.test(body) ? body : '<p>' + body + '</p>') + '<div class="acts stick"><button class="btn ghost" type="button" id="dNo">' + tr('Cancel') + '</button><button class="btn ' + (cls || 'gold') + '" type="button" id="dYes">' + esc(yes) + '</button></div>');
     var at = performance.now();
     $('dNo').onclick = closeDlg; $('dYes').onclick = function (e) { if (e.timeStamp - at < 500) return; closeDlg(); fn(); };   // (the second half of a double tap does not answer)
   }

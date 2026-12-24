@@ -36,7 +36,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       (the Grand Cups), `PERK` (what each pass adds to sales), 71 objectives with rewards (after `aurora` the long way to the end of the game: late buildings and things you count, `k` and `n`, `core.objCount`; they pay `OBJ_LATE` seconds of income, one done early goes by without a word, and no car goal may ask for more than the 29 cars there are without a pass; `opt`: only a suggestion,
       dropped once the one after it is done; `ready`: what the founding goal says while the gold button shows),
       `CAR_STEPS`, `CAR_BONUS` and `TRADE` (what a car of your own adds, what a sold one brings),
-      `WORTH`/`BACK`/`PLANS` (when a new company is worth it, how long it takes to catch up, the half-price
+      `WORTH`/`BACK`/`PLANS` (when a new company is worth it, how a big building or Cup you can pay for within `FIRST` seconds goes before it, `core.foundFirst`: the gold button and its banner wait ten minutes at most and the card says so, how long it takes to catch up, the half-price
       buildings), `CON_GROUP`/`CON_PAY`/`CON_REST`/`CON_SERVE` (contracts), `OBJ_SECS`, `ACH_FP`, 22 achievements,
       and the rush settings `COMBO`, `LUCKY` and `GIFT`. Adding a car or pad needs no other change; a new pad also
       wants a place in `world.js`'s `PADPOS`.

@@ -179,6 +179,7 @@
   D.FOUND_OLD = 0.25;           // the same, for one company's earnings, before the longer game (core.js sanitize)
   D.BAL = 5;                    // the save's balance version: 2 = the longer game of December 2026, 3 = the car collection (dearer last buildings that pay the same), 4 = the foreman's pot (the same again), 5 = the Grand Cups further apart
   D.FLOW = 240;                 // seconds the steady income of core.steadyRate is averaged over
+  D.FIRST = 180;                // a big building this many seconds away or less goes before a new company (core.foundFirst)
   D.WORTH = 2;                  // the income bonus has to grow this many times before the game calls a new company worth it (core.foundInfo)
   D.BACK = [15, 25, 30, 30, 30, 35, 45];   // minutes of play until a new company earns as much a second as the last one did: your second company, your third... (measured with the test player founding at x2; the last figure goes for all later ones)
   D.PLANS = 0.5;                // a building you had in an earlier company costs this share of its price: you keep the plans (S.plans)
