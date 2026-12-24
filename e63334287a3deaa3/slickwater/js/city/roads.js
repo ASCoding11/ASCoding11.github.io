@@ -29,7 +29,7 @@
 (function () {
   'use strict';
   var M = RP.M, R = RP.Roads = { E: [], N: [], decks: [] }, CELL = 64, cells = new Map(), deckCells = new Set();
-  var sE, sX, sZ, sU, sV, sS, sL, KIND = ['street', 'highway', 'ramp', 'deck', 'park'], VERSION = 12;   // the straight bits: piece, start, direction, metres along, length
+  var sE, sX, sZ, sU, sV, sS, sL, KIND = ['street', 'highway', 'ramp', 'deck', 'park'], VERSION = 13;   // the straight bits: piece, start, direction, metres along, length
   R.load = function () { return fetch('assets/city/roads.json?v=' + VERSION).then(function (r) { return r.json(); }).then(read); };
   function read(D) {
     var i, j, k, n = D.N.length / 4, seg = 0; R.names = D.names; R.decks = D.decks;

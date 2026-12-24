@@ -118,8 +118,8 @@
     }
   }
   S.deck = [];
-  // the tram's wheels go over the saddle of a tower: the whole cabin knocks (js/story/tram.js: at 1571 and 2262)
-  var TOWER = [1571, 2262], tramX = 0; function tower(x, y, z) { var r = RP.Story && RP.Story.tram; if (!r || !r.riding) { tramX = 0; return; } for (var i = 0; i < 2; i++) if (tramX && (tramX - TOWER[i]) * (r.x - TOWER[i]) <= 0 && tramX !== r.x) { _p.x = x; _p.y = y + 2.4; _p.z = z; if (A.play('tram.tower', { pos: _p, gain: 0.7, bus: 'amb', ref: 6, rev: 0.1, prio: 4, wall: false })) { S.played++; S.last = 'tram.tower'; } } tramX = r.x; }
+  // the tram's wheels go over the saddle of a tower: the whole cabin knocks (js/story/tram.js: three towers)
+  var TOWER = [1582, 1900, 2260], tramX = 0; function tower(x, y, z) { var r = RP.Story && RP.Story.tram; if (!r || !r.riding) { tramX = 0; return; } for (var i = 0; i < TOWER.length; i++) if (tramX && (tramX - TOWER[i]) * (r.x - TOWER[i]) <= 0 && tramX !== r.x) { _p.x = x; _p.y = y + 2.4; _p.z = z; if (A.play('tram.tower', { pos: _p, gain: 0.7, bus: 'amb', ref: 6, rev: 0.1, prio: 4, wall: false })) { S.played++; S.last = 'tram.tower'; } } tramX = r.x; }
 
   // the shops one can go into: the bell over the door, and the till when somebody has paid
   var BELL = /^(tailor|hardware|deli|diner|loan|jewel)$/; RP.on('door', function (room, part, to) {
