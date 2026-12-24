@@ -1,6 +1,6 @@
 /*
- * The everyday shops you can walk into, all over the island (RP.CORNERS: where, made by tools/rooms/sites.js): a slice counter, a corner grocery, a laundromat, a coffee place. Each kind is one
- * pack (tools/rooms/rooms/slice.py, grocer.py, laundry.py, cafe.py on tools/rooms/corner.py); the sign over the door (parts sign0..3) and who stands behind the counter differ from place to place.
+ * The everyday shops you can walk into, all over the island (RP.CORNERS: where, made by tools/rooms/sites.js): a slice counter, a corner grocery, a laundromat, a coffee place, a barber, second-hand books. Each kind is one
+ * pack (tools/rooms/rooms/slice.py, grocer.py, laundry.py, cafe.py, barber.py, books.py on tools/rooms/corner.py); the sign over the door (parts sign0..3) and who stands behind the counter differ from place to place.
  * A few dollars make you better, the till and the tip jar make you worse.
  */
 (function () {
@@ -9,7 +9,9 @@
     slice: { till: [90, 220], snack: 4, meal: 'Eat a slice', enjoy: 'Fold it. Don’t make me watch you use a fork.', hey: 'Hey! Customers eat on that side!', plea: 'Take it! Leave the oven on!', staff: function (q) { return q.x < -0.6 && q.z < 6.8 || q.z > 6.9; } },
     grocer: { till: [120, 280], snack: 6, meal: 'Buy a bacon, egg and cheese', enjoy: 'Salt, pepper, ketchup. I know, I know.', hey: 'Boss, that side is mine!', plea: 'Okay, okay! Don’t scare the cat!', staff: function (q) { return q.x < -1.35 && q.z < 3.9 || q.z > 8; } },
     laundry: { till: [60, 160], hey: 'Back here is drop-off only!', plea: 'It’s mostly quarters!', staff: function (q) { return q.z > 7 && q.x > -0.3 || q.z > 8.2; } },
-    cafe: { till: [80, 190], snack: 5, meal: 'Have a coffee', enjoy: 'It’s hot. It’s coffee. Go be somebody.', hey: 'The bar is for baristas!', plea: 'Take it! Take the oat milk!', staff: function (q) { return q.x > 0.25 && q.z > 1.7 && q.z < 6.2 || q.z > 7.4; } }
+    cafe: { till: [80, 190], snack: 5, meal: 'Have a coffee', enjoy: 'It’s hot. It’s coffee. Go be somebody.', hey: 'The bar is for baristas!', plea: 'Take it! Take the oat milk!', staff: function (q) { return q.x > 0.25 && q.z > 1.7 && q.z < 6.2 || q.z > 7.4; } },
+    barber: { till: [90, 210], snack: 22, meal: 'Get a haircut', enjoy: 'There. Now you look like you have a lawyer.', hey: 'Behind there is scissors and me!', plea: 'Take it! Mind the mirrors!', staff: function (q) { return q.z > 5.4 && q.x < -0.9 || q.z > 7; } },
+    books: { till: [40, 130], snack: 3, meal: 'Buy a paperback', enjoy: 'Good one. The butler is innocent. Oh. Sorry.', hey: 'The till is not self-service!', plea: 'It’s a bookshop! What did you expect?', staff: function (q) { return q.z > 6.6; } }
   };
   function dice(x, z) { var v = Math.imul(Math.round(x * 100), 0x9E3779B1) ^ Math.imul(Math.round(z * 100), 0x85EBCA6B); v = Math.imul(v ^ v >>> 15, 0x2C1B3C6D); return (v ^ v >>> 13) >>> 0; }
   function sign(r) { var n = dice(r.x, r.z) % 4; for (var i = 0; i < 4; i++) if (r.parts['sign' + i]) r.parts['sign' + i].show(i === n); }
