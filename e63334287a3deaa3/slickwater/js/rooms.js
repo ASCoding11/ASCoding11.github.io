@@ -499,6 +499,7 @@
         r = X.list[i]; if (r.st !== 'in') continue; r.d = Math.hypot(f.x - r.x, f.z - r.z); if (r.d < bd && Math.abs((f.y || 0) - r.fl) < 12) { bd = r.d; best = r; }   // (not the lobby's, 94 floors up)
         if (r.la !== r.ta || r.lb !== r.tb) { var k = (r.lv || 1e9) * dt; r.la = M.clamp(r.ta, r.la - k, r.la + k); r.lb = M.clamp(r.tb, r.lb - k, r.lb + k); }
         if (R.qname === 'low') far(r); mixLight(r); var sh = r.d < 32; if (r.sh !== sh) { r.sh = sh; r.meshes.forEach(function (m) { m.castShadow = sh && (m.kind === 'S' || m.kind === 'V'); }); } if (r.def.frame) r.def.frame(r, dt);
+        if (r.def.lamps && RP.Night.k > 0.02) r.def.lamps.forEach(function (q) { var a = r.at(q[0], 0, q[2]), v = q[4]; RP.Night.spot(a.x, r.fl + q[1], a.z, q[3], v, v * 0.76, v * 0.5); });   // def.lamps: what the lamps over its sign throw on the wall and the pavement: x, y, z, how far, how much
       }
       if (best) { E.uRmL.value.set(best.la * X.K.lamp, best.lb * X.K.lamp, 1); } useVol(best); under();
     }
