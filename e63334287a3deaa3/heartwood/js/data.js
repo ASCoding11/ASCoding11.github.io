@@ -286,6 +286,10 @@
   D.ORDER = { secs: 240, first: 40, min: 20, max: 5000, pay: 60, who: ['the school', 'the bakery', 'the boat yard', 'the farm', 'the hotel', 'the fire station', 'the library', 'the music shop'],
     pick: 30, loyal: 0.05, most: 10, signs: [3, 8, 16], ico: ['🏫', '🥐', '⛵', '🐄', '🏨', '🚒', '📚', '🎺'],
     kinds: [{ k: 'furn', x: 1, pay: 75 }, { k: '', x: 1, pay: 95, secs: 200, late: 40 }, { k: '', x: 2.5, pay: 165 }, { k: 'plank', x: 1, pay: 75 }] };
+  // your own work (core.js, WORK BY HAND): each second of it brings at least `share` of the camp's average income on top of the wood itself,
+  // paid when the work leads to something and for `max` seconds at most, so whoever works earns about 1.3 to 1.5 times what somebody does
+  // who only stands there, in a grown camp too (measured: 1.07 to 1.23 without it)
+  D.HAND = { share: 0.33, max: 20, rest: 40 };   // rest: standing at the counter counts for so long after your last step
   D.INC = 300;            // S.inc, the average income: over how many seconds of play
   D.BAL = 2;              // the price list saves are stamped with (core.js oldPrices)
 

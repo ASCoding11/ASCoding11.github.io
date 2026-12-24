@@ -288,7 +288,7 @@ Only the player's presses count, never a manager, a hired hand, the foreman or t
 minutes** of x2, as an ad does, and all three a tenth of the Stars the next cash-in would give, at least 1 (what
 longer boosts do to the pace is at the top of `js/jobs.js`).
 
-**Tests:** `node e63334287a3deaa3/motherlode/test.js` (475 checks, including what a cash-in gives, keeps and says,
+**Tests:** `node e63334287a3deaa3/motherlode/test.js` (477 checks, including what a cash-in gives, keeps and says,
 the Foreman's four rules in the very situations that used to go wrong, today's jobs, the dig (when bones come, the
 order of its three jobs, that every bone can be done, how long one takes, the save), a finished mine's 25%, the goal
 box and where toasts go, a tune per mine, every bone drawn, a save's age through the real `Tycoon.store`, boosts

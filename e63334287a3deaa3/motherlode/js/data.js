@@ -29,6 +29,7 @@
     unlock0: 2500, unlockG: 12,                      // building shaft i (i >= 1) costs mult * unlock0 * unlockG^(i-1)
     mgr0: 60, mgrG: 9,                              // a shaft manager costs mult * mgr0 * mgrG^i (each shaft needs its own)
     nugget: 0.25, nuggetMin: 1, nuggetPerSec: 8,   // a tap chips nugget seconds of output (at least $1), at most 8 a second
+    hand: 0.1, handPerSec: 5,                     // but never less than hand seconds of what the whole company earns, for up to handPerSec taps a second over all shafts: 4 taps a second are x1.4, on any day
     miners: [1, 10, 25, 50, 100, 200]              // a miner joins at each of these levels (up to 6)
   };
   // The lift: one cage that goes down stopping at each crate with ore until it is full, then comes up and tips it on the

@@ -194,7 +194,7 @@
     var S = sanitize(saved);
     var rnd = typeof opts.random === 'function' ? opts.random : Math.random;
     var slackOn = opts.slack !== false;
-    var foreT = 0, planT = 0, restT = 0;
+    var foreT = 0, planT = 0, restT = 0, handTok = D.SHAFT.handPerSec;
     var perks = {}; PERKS.forEach(function (k) { perks[k] = false; });
     var subs = [];
     var ring = [], ringT = 0, ringAcc = 0;        // income in the last 10 seconds, for the "$/s" on the counter
@@ -540,6 +540,7 @@
         for (var i = 0; i < M.shafts.length; i++) stepShaft(m, i, dt);
         stepLift(m, dt); stepYard(m, dt);
       }
+      if (handTok < D.SHAFT.handPerSec) handTok = Math.min(D.SHAFT.handPerSec, handTok + D.SHAFT.handPerSec * dt);
       if (restT > 0) restT = Math.max(0, restT - dt);
       if (S.fore.L > 0 && S.fore.on) { foreT += dt; if (foreT >= D.HELP.fore.every[S.fore.L - 1]) { foreT = 0; foremanAct(); } }
       if (S.plan.L > 0 && S.plan.on) { planT += dt; if (planT >= 0.5) { planT = 0; plannerAct(); } }
@@ -567,7 +568,11 @@
         s.tok -= 1;
         var v = Math.max(D.SHAFT.nuggetMin * MD(m).mult, rate(m, i, s.L) * D.SHAFT.nugget) * (rule(m).tap || 1) * (1 + powL('arm'));
         S.stats.nug += v;
-        got = earn(v * saleMult() * fullMult(m), m, 'nugget');
+        v *= saleMult() * fullMult(m);
+        // work by hand keeps paying: in a big company a tap is worth a share of what everything earns a second (D.SHAFT.hand), a few taps a second.
+        // From the first cash-in on: before it a tap is worth plenty as it is
+        if (handTok >= 1 && S.stars > 0) { handTok -= 1; v = Math.max(v, core.idleRate() * D.SHAFT.hand * (1 + 0.05 * powL('arm'))); }
+        got = earn(v, m, 'nugget');
         emit({ k: 'nugget', m: m, i: i, cash: got });
       }
       return got;

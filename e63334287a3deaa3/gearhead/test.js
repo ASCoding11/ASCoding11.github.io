@@ -1482,6 +1482,27 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     const d = mk(JSON.parse(JSON.stringify(c.S))); assert.strictEqual(d.S.bal, D.BAL); assert.strictEqual(d.padCost('plant'), 200e12, 'after saving too'); d.S.life = 1e18; assert.ok(d.prestige().ok); assert.strictEqual(d.padCost('plant'), 2e15); assert.strictEqual(d.padCost('marina'), Math.round(900e9 * D.PLANS), 'the plans of a building you had'); assert.strictEqual(mk().padCost('plant'), 2e15);
     const e = mk(Object.assign(JSON.parse(JSON.stringify(old)), { bal: 3 })), f = mk(JSON.parse(JSON.stringify(e.S))); [e, f].forEach(x => { assert.strictEqual(x.padCost('plant'), 1e15, 'one from before the pot keeps those'); assert.strictEqual(x.cupCost(), 5600e18); near(x.divisionBase('plant'), 1e15 / 200000, 1e-9); }); assert.strictEqual(mk(Object.assign(JSON.parse(JSON.stringify(old)), { bal: 3, midRun: 1 })).padCost('plant'), 200e12);
   });
+  // work by hand (D.HAND): the same business, once watched and once worked in, on day 2 and on day 12
+  const rich = id => { const c = mk(); buildAll(c, id); D.STAFF.forEach(s => { c.S.staff[s.id] = c.staffCap(s.id); }); c.S.auto.foreman = false; c.S.rep = 1e6; run(c, 120); return JSON.parse(JSON.stringify(c.S)); };
+  const work = (s, secs, f) => { const c = mk(JSON.parse(JSON.stringify(s))); c.mine = ''; run(c, 5); const l = c.S.life; for (let t = 0; t < secs; t += 0.1) { f && f(c); c.step(0.1); c.ev.length = 0; if (c.S.till) c.collect(); } return { c, e: c.S.life - l }; };
+  const fixing = c => { c.mine = 'bay:0'; const b = c.bayList()[0]; if (b.cust && b.cust.t > 1.3) c.work(0, 0.1); };
+  test('hand: fixing cars yourself earns 1.2 to 1.5 times what watching earns, in a small shop and in the last one, mechanics or not', () => {
+    ['staff', 'tower', 'arena'].forEach(id => { const s = rich(id), a = work(s, 300), b = work(s, 300, fixing), x = b.e / a.e; assert.ok(b.c.S.stats.serve > 0 && x > 1.2 && x < (id === 'staff' ? 2.2 : 1.5), id + ' x' + x.toFixed(2)); });
+  });
+  test('hand: the crew steps back from the bay you stand at, waits while no car is in, and comes back when you do nothing or leave', () => {
+    const s = rich('tower'), c = mk(s), mine = () => c.S.cust.find(x => x.st === 'bay' && x.bay === 0); c.mine = 'bay:0'; let quick = 0; for (let t = 0; t < 7; t += 0.1) { c.step(0.1); quick += c.ev.filter(e => e.t === 'jobdone' && e.bay === 0).length; c.ev.length = 0; }
+    assert.ok(quick <= 1 && mine(), 'left to you: ' + quick); let n = 0; for (let t = 0; t < 90; t += 0.1) { c.step(0.1); n += c.ev.filter(e => e.t === 'jobdone' && e.bay === 0).length; c.ev.length = 0; } assert.ok(n > 2, 'and back after a while: ' + n);
+  });
+  test('hand: a whole car takes half a minute with any tools, pays its prize at once, and the next prize has to grow back, away too', () => {
+    const c = mk(rich('arena')); c.S.auto.resto = false; c.S.resto = null; c.S.cash = 1e30; c.S.up.gear = 200; c.mine = 'resto'; const one = () => { const w = c.wrecks().filter(w => c.trade(w.id)).pop(); assert.ok(c.buyWreck(w.id, true).ok); let t = 0; while (!c.restoreReady() && t < 200) { c.restoreWork(0.1); c.step(0.1); t += 0.1; } c.ev.length = 0; assert.ok(!c.S.resto.help); const r = c.handRate(); c.finishRestore(false); const e = c.ev.find(e => e.t === 'restored'); return [t, e.amt / r]; };
+    const a = one(), b = one(); assert.ok(a[0] > 28 && a[0] < 45, a[0] + ' s'); assert.ok(near(a[1], D.HAND.wholeMax, 5) || Math.abs(a[1] - D.HAND.wholeMax) < 5, 'three minutes of income: ' + a[1]); assert.ok(b[1] < 5, 'not twice: ' + b[1]);
+    c.S.handW = 0; c.touch(); const d = mk(JSON.parse(JSON.stringify(c.S)), c.clock.t + 4 * 3600e3); d.welcomeBack(); assert.ok(d.S.handW > D.HAND.wholeMax * 0.95, 'grown back: ' + d.S.handW);
+  });
+  test('hand: a contract pays more for your own part of it, nothing more for the crew\'s, and says how much', () => {
+    const done = f => { const c = mk(rich('tower')); c.S.contracts = { offer: [], active: [{ id: 'serve5', n: 0, g: 40 }], done: {} }; let e; for (let t = 0; t < 900 && !e; t += 0.1) { f && f(c); c.step(0.1); e = c.ev.find(e => e.t === 'contract'); c.ev.length = 0; } return e.cash / c.handRate(); };
+    const crew = done(), me = done(fixing), k = D.HAND.con[0] + D.HAND.con[1] * 2; assert.ok(me - crew > k * 0.8 && me - crew < k * 1.2, crew.toFixed(1) + ' and ' + me.toFixed(1) + ' s of income');
+  });
+  test('hand: it stays out of the averages it is sized by, so it cannot grow by itself', () => { const s = rich('arena'), a = work(s, 60), b = work(s, 600, fixing); assert.ok(b.c.handRate() < a.c.handRate() * 1.1, b.c.handRate() / a.c.handRate()); });
   test('contracts: a customer contract asks for its minutes of work from a busy shop, and keeps the number it was taken at', () => {
     const c = mk(), K = id => D.CONTRACTS.find(x => x.id === id); assert.strictEqual(c.contractGoal(K('serve5')), 5); buildAll(c, 'hypershow'); D.STAFF.forEach(r => { c.S.staff[r.id] = c.staffCap(r.id); }); c.S.up.gear = 60; run(c, 60);
     const g = c.contractGoal(K('serve5')); assert.ok(g > 50, 'asks for ' + g); c.S.contracts.offer = ['serve5']; c.S.contracts.active = []; c.acceptContract('serve5'); assert.strictEqual(c.S.contracts.active[0].g, g); assert.strictEqual(sanitize(JSON.parse(JSON.stringify(c.S))).contracts.active[0].g, g);

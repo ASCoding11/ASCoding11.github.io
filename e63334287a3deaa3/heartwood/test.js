@@ -1441,5 +1441,12 @@ test('helpers find their way round the buildings and never stand inside one', ()
   });
 }
 
+test('your own work: walking and felling brings a share of what the camp earns on top, standing about brings none, and it stays out of the average', () => {
+  const c = fresh(); c.S.inc = 1e6; c.S.incT = 300; const S = c.S, i = D.TREES.findIndex((t, i) => c.treeOn(i)), tr = D.TREES[i], sp = D.SPECIES[tr.sp]; S.tut = 5;
+  S.p.x = tr.x; S.p.z = tr.z + sp.r + 0.7; let v = 0, felled = 0; for (let t = 0; t < 30 && !felled; t += 0.1) { c.step(0.1, { mx: 0, mz: 0 }); c.ev.forEach(e => { if (e.e === 'hand') v += e.v; if (e.e === 'fell' && e.by === -1) felled = t; }); c.ev.length = 0; }
+  assert.ok(felled > 0 && v > S.inc * D.HAND.share * Math.min(felled, D.HAND.max) * 0.8 && v < 1e6 * D.HAND.share * (felled + 1), felled + ' s, ' + v);
+  assert.ok(S.inc < 1e6, 'not part of the average it is taken from'); const l = S.life; S.p.x = 0; S.p.z = 6; for (let k = 0; k < 600; k++) { c.step(0.1, { mx: 0, mz: 0 }); assert.ok(!c.ev.some(e => e.e === 'hand')); c.ev.length = 0; }
+});
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

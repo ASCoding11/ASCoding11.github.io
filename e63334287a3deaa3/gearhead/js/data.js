@@ -390,6 +390,17 @@
   D.LUCKY = { min: 70, max: 130, mult: 4, tip: 20 };
   D.GIFT = { min: 45, max: 90, life: 40, secs: 25, least: 25, spots: 8, goal: 3, near: 2 };   // goal: seconds until one turns up when the next step asks for it, on one of the first `near` spots, in front of the bays
 
+  /* WORK BY HAND, beside a shop that earns a trillion a second (core.js, WORK BY HAND). Each second of your own repair work, with `walk`
+     seconds to get there, pays at least `share` of what the shop earns in that second, times the combo (up to 2); restoring by hand takes
+     at least `car` seconds for a whole car, however good the tools (a second a car, by day 4, was no work at all), and a car you did
+     from start to end sells for more (D.TRADE.hand) and pays a prize on the spot: wholeMax seconds of what the shop earns, once it has
+     grown back, which takes wholeIn seconds of business, so three hours away (they count half). So there is one waiting on every visit.
+     A contract adds con[0] + con[1] x its mins seconds of income for your own part of it, conOwn cars being all of it.
+     Together that is about 1.3 to 1.5 times what somebody earns who only watches (measured: README, Numbers). idle: the crew steps back
+     from the bay you stand at and comes back after so many seconds without work. hold: restorers leave alone a wreck you brought in or
+     worked on for this long. */
+  D.HAND = { share: 0.2, walk: 3, car: 30, wholeMax: 180, wholeIn: 5400, con: [10, 3], conOwn: 8, idle: 8, hold: 45 };
+
   D.ACH_FP = 1;   // Founder Points to spend for each award, from the second company on
   D.ACHIEVEMENTS = [
     { id: 'first', name: 'First dollar', text: 'Get paid for a job' },

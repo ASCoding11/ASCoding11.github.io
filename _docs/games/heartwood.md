@@ -231,6 +231,7 @@ is back goes straight to the camp (`startGame(true)`), and the sound starts with
   - Pass a label's priority as `label(id, cls, html, x, y, z, pri)`: under 2 is always shown, -1 takes no part, and
     the default is 10 + its distance from you.
 - **Chopping.** A sideways swing at the trunk, like a real lumberjack, not an overhead chop: both hands out front
+- **Your own work** (`D.HAND`, December 2026). The seconds you walk and chop, and up to 40 s of serving after your last step, are paid with a third of the camp's average income (`S.inc`) the moment they lead to something: a tree felled, wood handed in, a customer served (`handPay`, event `hand`). It is on top of what the wood brings and out of the average it is taken from.
   and angled down, the axe turned flat (`u.axe.rotation` z = π while chopping, back to its carry angle otherwise),
   the shoulders wind the axe round behind the axe-hand side, then sweep it flat into the trunk with the blade
   leading, a short follow-through, feet planted and the head kept on the tree; contact is at the end of the swing
@@ -406,7 +407,7 @@ is back goes straight to the camp (`startGame(true)`), and the sound starts with
   smaller) shows only when `TycoonAds.ready('away')`, grants a quarter of the away amount (`TycoonAds.AWAY`) through
   `core.grant(amount, 'ad')` and hides. On `tycoon:ad` with `playing`, the game pauses (no steps), mutes and drops
   input. The keyboard is ignored while `TycoonAds.isOpen()`.
-- **Tests.** `node e63334287a3deaa3/heartwood/test.js` runs 145 tests. They cover:
+- **Tests.** `node e63334287a3deaa3/heartwood/test.js` runs 146 tests. They cover:
   - over the river (the way there, seeds, which planting brings a new kind, chopping, every level of the log run,
     time away, a new camp, broken saves) and choosing the next big order (the four sorts, late ones, friends and
     signs);

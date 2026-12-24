@@ -420,7 +420,6 @@
       var b = L.BAYS[i];
       if (Math.abs(P.x - b.x) < 3.2 && P.z > b.z - 3.4 && P.z < b.z + 7.2) {
         if (!bl[i].cust || !life.arrived(i)) return { kind: 'info', text: tr('Bay {n}: waiting for a car', { n: i + 1 }) };
-        if (bl[i].staffed && !core.jobs.wants('fix')) return { kind: 'info', text: tr('A mechanic is on this one') };   // (for a job of today they step back)
         return { kind: 'work', bay: i, cust: bl[i].cust };
       }
     }
@@ -911,6 +910,7 @@
       if (e.t === 'gift' && !e.id) { world.showGift(e.spot); toast(tr('A gift box dropped on the lot!'), 'pink'); Au.sfx('pop'); }
       if (e.t === 'giftgone') world.showGift(null);
       if (e.t === 'sold') { var sp = life.dispSpot(e.uid) || L.DESK; floatText('+' + money(e.amt), sp.x, 2.8, sp.z, true); if (e.me) toast(tr('Sold a {c} for {m}', { c: CAR[e.id].name, m: money(e.amt) }), 'green'); Au.sfx('cash'); dirtyPanel = true; }
+      if (e.t === 'restored' && e.amt) { toast(tr('Restored all by yourself: +{m}', { m: money(e.amt) }), 'gold'); Au.sfx('win'); coinsFrom3D(L.RESTO.x, 1.6, L.RESTO.z, 12); }
       if (e.t === 'contract') { toast(tr('Contract done: +{m}', { m: money(e.cash) }), 'gold'); Au.sfx('win'); coinsFromEl($('toasts'), 10); dirtyPanel = true; }
       if (e.t === 'obj') objDone(e);
       if (e.t === 'ach') { var a = D.ACHIEVEMENTS.filter(function (x) { return x.id === e.id; })[0]; toast(tr('Achievement: {a}', { a: tr(a.name) }) + (S.cycleN > 0 ? ' · ' + tr('+{n} FP', { n: D.ACH_FP }) : ''), 'gold'); }
@@ -1178,6 +1178,7 @@
         h += '<div class="row"><div class="grow"><div class="nm">' + (done ? '✓ ' : cur ? '▶ ' : '') + tr(s.name) + '</div><div class="ds">' + (s.parts ? tr('Parts {m}', { m: money(core.restoBase() * s.parts) }) : tr('No parts')) + (cur ? ' · ' + Math.round(r.work / (core.restoreNeed() * s.work) * 100) + '%' : '') + '</div></div></div>';
       });
       if (!r.help && !(r.own && !core.owns(r.id))) h += '<p class="note">' + tr('All your own work so far: it sells for {v}, not {a}. Do every step yourself to keep it that way.', { v: money(core.handPrice(r.id, true)), a: money(core.handPrice(r.id, false)) }) + '</p>';
+      if (!r.help) h += '<p class="note"><b>' + tr('Prize for doing it all yourself: {m} now.', { m: money(core.wholePrize()) }) + '</b> ' + tr('It pays once a visit and grows back in about {n} hours.', { n: Math.round(D.HAND.wholeIn / core.offlineEff() / 3600) }) + '</p>';
       if (core.restoreReady() && r.own && !core.owns(r.id)) h += '<div class="acts stick">' + btn(tr('Keep it'), 'rkeep', null, null, 'gold') + '</div>';
       else if (core.restoreReady()) h += '<div class="acts stick">' + btn(tr('Keep it'), 'rkeep', null, null, 'ghost') + btn(core.has('show') ? tr('Send to the showroom') : tr('Build the showroom to sell'), 'rsell', null, null, 'gold', !core.has('show')) + '</div>';
       else h += '<p class="note">' + tr(touchUI() ? 'Hold USE at the restoration bay to work on it, or hire restorers in the Staff panel. Each stage buys its parts when it starts.' : 'Hold E at the restoration bay to work on it, or hire restorers in the Staff panel. Each stage buys its parts when it starts.') + '</p>';
@@ -1217,17 +1218,24 @@
     return h + '</div>';
   }
   function conText(c, a) { return tr(c.text, { n: c.kind === 'raceTime' ? c.goal : T.fmt(core.contractGoal(c, a)) }); }
+  // what your own part of a contract adds (core.contractHand)
+  function conHand(c, a) {
+    var all = core.contractHand(c.id), k = c.kind, n = Math.min(D.HAND.conOwn, core.contractGoal(c, a)), have = a ? Math.min(n, a.m || 0) : 0; if (!(all >= 1)) return '';
+    var o = { m: money(all), n: n, k: have };
+    if (a && /^(serve|sell|restore)$/.test(k)) return '<br>' + tr('+{m} more for your own work: {k} of {n} by you', o);
+    return '<br>' + (k === 'serve' ? tr('+{m} more if you fix {n} of them yourself', o) : k === 'sell' ? tr('+{m} more if you sell {n} of them yourself', o) : k === 'restore' ? tr('+{m} more if you restore {n} of them all by yourself', o) : tr('+{m} more, it is your own work', o));
+  }
   function renderCon() {
     var h = '<div class="sec"><h3>' + tr('Active') + ' <small>' + tr('up to 3 at a time') + '</small></h3>';
     if (!S.contracts.active.length) h += '<p class="note">' + tr('Pick a contract below. Progress counts from when you accept it.') + '</p>';
     S.contracts.active.forEach(function (a) {
       var c = D.CONTRACTS.filter(function (x) { return x.id === a.id; })[0], g = core.contractGoal(c, a);
-      h += '<div class="row"><div class="grow"><div class="nm">' + esc(conText(c, a)) + '</div><div class="ds">' + T.fmt(a.n) + '/' + T.fmt(g) + ' · ' + tr('Reward {m} and {r} rep', { m: money(core.contractReward(a.id)), r: c.rep }) + '</div><div class="bar" style="margin-top:4px"><i style="width:' + Math.min(100, a.n / g * 100) + '%"></i></div></div>' + btn(tr('Drop'), 'cdrop', a.id, null, 'ghost') + '</div>';
+      h += '<div class="row"><div class="grow"><div class="nm">' + esc(conText(c, a)) + '</div><div class="ds">' + T.fmt(a.n) + '/' + T.fmt(g) + ' · ' + tr('Reward {m} and {r} rep', { m: money(core.contractReward(a.id)), r: c.rep }) + conHand(c, a) + '</div><div class="bar" style="margin-top:4px"><i style="width:' + Math.min(100, a.n / g * 100) + '%"></i></div></div>' + btn(tr('Drop'), 'cdrop', a.id, null, 'ghost') + '</div>';
     });
     h += '</div><div class="sec"><h3>' + tr('Offers') + '</h3>';
     S.contracts.offer.forEach(function (id) {
       var c = D.CONTRACTS.filter(function (x) { return x.id === id; })[0];
-      h += '<div class="row"><div class="grow"><div class="nm">' + esc(conText(c)) + '</div><div class="ds">' + tr('Reward {m} and {r} rep', { m: money(core.contractReward(id)), r: c.rep }) + '</div></div>' + btn(tr('Accept'), 'cacc', id, null, 'green', S.contracts.active.length >= 3) + '</div>';
+      h += '<div class="row"><div class="grow"><div class="nm">' + esc(conText(c)) + '</div><div class="ds">' + tr('Reward {m} and {r} rep', { m: money(core.contractReward(id)), r: c.rep }) + conHand(c) + '</div></div>' + btn(tr('Accept'), 'cacc', id, null, 'green', S.contracts.active.length >= 3) + '</div>';
     });
     if (S.contracts.rest > 0 && S.contracts.offer.length + S.contracts.active.length < 3) h += '<p class="note">' + tr('New offers come in after {t}', { t: T.time(S.contracts.rest) }) + '</p>';
     return h + '</div><p class="note">' + tr('Contracts done: {n}', { n: S.stats.contracts }) + '</p>';

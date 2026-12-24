@@ -914,6 +914,7 @@
         if (e.all) banner(t('The treehouse is finished!'), t('Every sale pays {p}% more now, for good', { p: Math.round((core.house.mult() - 1) * 100) }), '', 5);
         else banner(t('{n}: done!', { n: t(e.name) }), e.part === 'zip' ? t('Stand at the foot of the ladder and hold on!') : t('Every sale pays {p}% more now, for good', { p: Math.round((core.house.mult() - 1) * 100) }));
         buzz(60); save(); break;
+      case 'hand': float('+' + money(e.v), W.headPos().x, W.headPos().y + 0.3, W.headPos().z, 'money small'); break;   // your own work
       case 'served':
         // a sale you made yourself: what it paid, over the customer
         if (e.by === -1 && e.v > 0) float('+' + money(e.v), e.x, 2.3, e.z, 'money small');

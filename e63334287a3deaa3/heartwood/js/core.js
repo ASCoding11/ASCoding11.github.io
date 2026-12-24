@@ -459,7 +459,7 @@
       S.stats.felled++;
       tr.st = 1; tr.hp = 0; tr.left = sp.logs; tr.t = 0.85;   // the logs can be picked up once it has fallen, bounced and popped
       tr.g = perks.tool && S.stats.felled % D.PERK.goldEvery === 0 ? 1 : 0;                      // a golden one: logs worth double
-      ev.push({ e: 'fell', tree: i, by: by, gold: tr.g });
+      ev.push({ e: 'fell', tree: i, by: by, gold: tr.g }); if (by === -1) handPay();
     }
     function takeLog(i) {
       var tr = S.trees[i], v = D.SPECIES[D.TREES[i].sp].v * (tr.g ? D.PERK.gold : 1);
@@ -665,6 +665,7 @@
         v += sell(it, who, { c: f.id, from: from, n: got++ });
       }
       C.shift(); S.stats.served++; if (!offlineMode) kindRev[who < 0 ? 'you' : 'crew']++;
+      if (who === -1) handPay();
       if (who < 0 && S.tut === 3) S.tut = 4;
       if (!offlineMode) ev.push({ e: 'served', c: f.id, k: f.k, sp: f.sp, n: got, v: v, by: who, x: f.x, z: f.z, look: f.look });
     }
@@ -751,6 +752,16 @@
     // the second you stand still before small change goes in: 0 to 1, or -1 when there is no such wait
     core.padWait = function () { var P = S.p; return P.pad && !pour && P.padT > 0 && P.padT < D.PAY.still && core.small(P.pad) ? P.padT / D.PAY.still : -1; };
     core.closer = function () { return S.p.far >= 0 && S.p.farT > 0.7 ? S.p.far : -1; };
+    // WORK BY HAND (D.HAND). The seconds you spend walking and working are paid the moment they lead to something: a tree felled, wood
+    // brought where it is needed, a customer served. A share of the camp's average income, on top of what the wood itself brings, so your
+    // own work still counts beside a big crew. It is left out of that average (revAcc), or it would grow by itself.
+    var handT = 0, restT = 1e9;
+    function handPay() {
+      if (offlineMode || handT < 1) return;
+      var v = T.safe(handT * D.HAND.share * S.inc); handT = 0;
+      if (!(v >= 1)) return;
+      S.cash += v; S.run += v; S.life += v; ev.push({ e: 'hand', v: v });
+    }
     function stepPlayer(dt, inp) {
       var P = S.p, cap = stackCap();
       core.boat.step(dt); core.river.step(dt); P.giant = -1; if (core.house.step(dt)) return;   // on the zip line
@@ -767,6 +778,9 @@
       pushOut(P);
       if (m > 0.05) { P.fx = mx / m; P.fz = mz / m; }
       var moving = Math.abs(P.vx) + Math.abs(P.vz) > 0.4;
+      // (whoever has not taken a step for a while and only stands at the counter is not working)
+      if (m > 0.05 || P.chop >= 0) restT = 0; else restT += dt;
+      if (restT < D.HAND.rest && (restT === 0 || server() === -1 && C.length)) handT = Math.min(D.HAND.max, handT + dt);
 
       // pads (see putIn): any step starts the wait for small change again
       var speed = Math.sqrt(P.vx * P.vx + P.vz * P.vz), still = m < 0.1 && speed < 0.6;
@@ -788,7 +802,7 @@
           if (ii >= 0 && canDrop(z.st, P.stack[ii][1])) {
             busy = true;
             while (P.xt >= xfer && ii >= 0 && canDrop(z.st, P.stack[ii][1])) {
-              P.xt -= xfer; var it = P.stack.splice(ii, 1)[0]; dropInto(z.st, it);
+              P.xt -= xfer; var it = P.stack.splice(ii, 1)[0]; dropInto(z.st, it); handPay();
               ev.push({ e: 'drop', st: z.st, k: it[0], sp: spOf(it[1]), who: -1 }); ii = topIndex(P.stack, [D.STATIONS[z.st].from]);
               if (S.tut === 1) S.tut = 2;
             }
@@ -811,11 +825,11 @@
         } else if (z.kind === 'house') {
           var li = core.house.pick(P.stack);
           if (li >= 0) busy = true;
-          while (P.xt >= xfer && li >= 0) { P.xt -= xfer; core.house.take(P.stack.splice(li, 1)[0]); li = core.house.wants() ? core.house.pick(P.stack) : -1; }
+          while (P.xt >= xfer && li >= 0) { P.xt -= xfer; core.house.take(P.stack.splice(li, 1)[0]); handPay(); li = core.house.wants() ? core.house.pick(P.stack) : -1; }
         } else if (z.kind === 'boat') {
           var bi = core.boat.pick(P.stack);
           if (bi >= 0) busy = true;
-          while (P.xt >= xfer && bi >= 0) { P.xt -= xfer; core.boat.take(P.stack.splice(bi, 1)[0]); bi = core.boat.pick(P.stack); }
+          while (P.xt >= xfer && bi >= 0) { P.xt -= xfer; core.boat.take(P.stack.splice(bi, 1)[0]); handPay(); bi = core.boat.pick(P.stack); }
         }
       }
       // Auto-Collect: output piles fly to you from further away

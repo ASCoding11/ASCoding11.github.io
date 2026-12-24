@@ -21,7 +21,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
 - **Files.**
   - `index.html`: markup, styles, HUD, panels and touch controls.
   - `es.js`: its Spanish, through `BackRoomLang.add`.
-  - `test.js`: `node e63334287a3deaa3/gearhead/test.js`, 200 tests of the economy and saving with no browser (about
+  - `test.js`: `node e63334287a3deaa3/gearhead/test.js`, 205 tests of the economy and saving with no browser (about
     a minute), including the town itself (the real `world.js`: every place can be reached as it opens, the arrow's
     ways, the camera, the low walls), the old barn (its rules, and that every shape, part and word of its cars is
     there), today's jobs, the next step (`core.aim`), the box up top, contracts, the music's note lists, the words
@@ -192,6 +192,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     no real brands.
 - **The rush.**
   - **Combo** (`D.COMBO`): each car you finish yourself within 9 s of the last adds x0.1 to its pay, up to x2.0. A
+  - **Work by hand** (`D.HAND`, December 2026). Beside a shop that earns a trillion a second your own repairs used to be worth nothing from day 4 on, so everything you do yourself has a floor that is a share of the current income. Repairs: a fifth of what the shop earns in the seconds you worked, times the combo. Restoring a whole car takes at least 30 s with any tools and pays three minutes of income on the spot; that prize grows back in about 3 hours, away or not (`S.handW`). Contracts: 16 to 50 s of income more for your own part (`a.m`; races count whole). The crew steps back from the bay you stand at, also when a mechanic is hired for it, and comes back after 8 s without work. This money is `'hand'` in `earn`: it stays out of the averages it is sized by. Measured in ten minutes from saves of days 2 to 14, against somebody who only watches: repairs x1.3, restoring x1.1 to x1.3, contracts x1.2 to x1.7 (before: x1.00, x1.00, x1.2). With somebody who works like that all the time the Grand Arena stands on day 9.7 (9.4 to 10.4, six seeds; 10.3 before).
     chip with a draining bar shows it, and a banner appears at x1.5 and x2.0. Staff work never combos. The objective
     is separate (`core.combo.row`): 3 cars in a row by yourself, each within 25 s of the last, and it passes by
     itself once a mechanic holds every bay.
