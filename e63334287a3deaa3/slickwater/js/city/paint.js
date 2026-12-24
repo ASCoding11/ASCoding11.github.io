@@ -18,7 +18,7 @@
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
-    return Promise.all([fetch('assets/streets/paint.json?v=24').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
+    return Promise.all([fetch('assets/streets/paint.json?v=25').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
   };
   A.of = function (e) { return sec[e.i]; };
   // crossings of wide streets are painted 5 to 6 m deep, not the 3.3 m of a side street (measured on aerial photos): 1.4 m of it away from the junction, 1 m toward it. e.xa, e.xb: by how much an end was moved out
@@ -92,9 +92,21 @@
   A.free = function (t) {
     var C = t.props && t.props[3], H = t.props && t.props[1] || [], W = t.props && t.props[6] || [], out = [], i, j; if (!C || !C.length) return;
     function rel(Q, i, x, z, along) { var dx = x - Q[i], dz = z - Q[i + 2], s = Math.sin(Q[i + 3]), c = Math.cos(Q[i + 3]), f = dx * s + dz * c, a = dx * c - dz * s; return f > 0 && f < 5 && Math.abs(a) < along; }
-    for (j = 0; j < C.length; j += 6) { var x = C[j], z = C[j + 2], g = RP.City.kind(x, z), no = g === 1 || g === 2 || g === 4 || g === 5 || g === 6 || g === 8; for (i = 0; i < H.length && !no; i += 6) no = Math.hypot(H[i] - x, H[i + 2] - z) < 4.6; for (i = 0; i < W.length && !no; i += 6) no = rel(W, i, x, z, 15); if (!no) no = onCross(x, z) || turning(x, z); if (!no) for (i = 0; i < 6; i++) out.push(C[j + i]); }
-    if (out.length < C.length) t.props[3] = new Float32Array(out);
+    var E = RP.Roads.E.filter(function (e) { var b = e.box; return b && e.ok && b[0] < t.x0 + TILE && b[2] > t.x0 && b[1] < t.z0 + TILE && b[3] > t.z0; }), put = 0;
+    for (j = 0; j < C.length; j += 6) { var x = C[j], z = C[j + 2], g = RP.City.kind(x, z), no = g === 1 || g === 2 || g === 4 || g === 5 || g === 6 || g === 8; for (i = 0; i < H.length && !no; i += 6) no = Math.hypot(H[i] - x, H[i + 2] - z) < 4.6; for (i = 0; i < W.length && !no; i += 6) no = rel(W, i, x, z, 15); if (!no) no = onCross(x, z) || turning(x, z); if (!no && g === 0) { var c = clear(E, x, z, C[j + 3]); if (!c) no = true; else if (c !== true) { for (i = 0; i < C.length && !no; i += 6) no = i !== j && Math.hypot(C[i] - c[0], C[i + 2] - c[1]) < 4.6; C[j] = c[0]; C[j + 2] = c[1]; put++; } } if (!no) for (i = 0; i < 6; i++) out.push(C[j + i]); }
+    A.put = (A.put || 0) + put; if (out.length < C.length) t.props[3] = new Float32Array(out);
   };
+  // is a parked car out of the way of those who drive: true, or where it stands clear of them by the curb, or null if there is no room for it
+  function clear(E, x, z, yaw) {
+    for (var i = 0, was = true; i < E.length; i++) {
+      var e = E[i], b = e.box; if (x < b[0] || z < b[1] || x > b[2] || z > b[3] || !on(e, x, z) || _p.s < 1 || _p.s > e.L - 1) continue;
+      var s = _p.s, o = _p.o, n = 9, l = 0; e.f.concat(e.r).forEach(function (v) { if (Math.abs(o - v) < Math.abs(n)) { n = o - v; l = v; } }); if (Math.abs(n) > 1.75) continue;
+      var p = RP.Roads.at(e, s, 0, _a), q = RP.Roads.at(e, Math.min(e.L, s + 1), 0, _b), ux = q.x - p.x, uz = q.z - p.z, h = Math.hypot(ux, uz) || 1; ux /= h; uz /= h;
+      if (was !== true || Math.abs(Math.sin(yaw) * ux + Math.cos(yaw) * uz) < 0.9) return null;
+      var w = (n < 0 ? -1 : 1) * 1.95 - n, nx = x - uz * w, nz = z + ux * w, y = (n < 0 ? -1 : 1) * 0.9; if (RP.City.kind(nx - uz * y, nz + ux * y) !== 0 || RP.City.kind(nx, nz) !== 0) return null; was = [nx, nz]; x = nx; z = nz; i = -1;   // (and once more through all of them from there: moved a second time it has no room)
+    }
+    return was;
+  }
   // where the last 30 m before the signal are a lane for turning right instead of a row of parked cars: which way they drive on which street, seen on photographs
   var RIGHT = { 9508: 1 };   // (Chambers Street, down to West Street)
   function turning(x, z) { for (var i in RIGHT) { var e = RP.Roads.E[i], o = sec[i], w = RIGHT[i]; if (!e || !o || !on(e, x, z) || Math.abs(_p.o - (w > 0 ? o.pr : o.pl)) > 1.6) continue; if ((w > 0 ? e.L - _p.s : _p.s) < (w > 0 ? e.sb || e.db : e.sa || e.da) + 32) return true; } return false; }
