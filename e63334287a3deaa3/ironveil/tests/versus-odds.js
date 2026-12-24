@@ -71,7 +71,7 @@ if (require.main === module) (async () => {
   /* THE CHECK: a few matches of each kind, with limits loose enough not to fail by chance (what 20 a kind gave is in the README). On the main of
      23 December 2026 the first three fail: doing nothing won 100% on Easy and lost only 23 to 29 on Regular, and the player had 11% of his side's kills. */
   console.log('WWII Frontline: Warzone, how much the player matters'); let failed = 0; const check = (ok, what, more) => { console.log((ok ? '  ok   ' : '  FAIL ') + what + (ok || !more ? '' : '  ' + JSON.stringify(more))); if (!ok) failed++; };
-  const KINDS = [[{ size: 4, who: 'idle', lv: 0 }, 4], [{ size: 4, who: 'idle', lv: 1 }, 4], [{ size: 4, who: 'clumsy', lv: 0 }, 6], [{ size: 4, who: 'clumsy', lv: 2 }, 6], [{ size: 1, who: 'clumsy', lv: 1 }, 6], [{ size: 1, who: 'clumsy', lv: 0 }, 10], [{ size: 1, who: 'clumsy', lv: 2 }, 10],
+  const KINDS = [[{ size: 4, who: 'idle', lv: 0 }, 4], [{ size: 4, who: 'idle', lv: 1 }, 4], [{ size: 4, who: 'clumsy', lv: 0 }, 6], [{ size: 4, who: 'clumsy', lv: 2 }, 16], [{ size: 1, who: 'clumsy', lv: 1 }, 6], [{ size: 1, who: 'clumsy', lv: 0 }, 10], [{ size: 1, who: 'clumsy', lv: 2 }, 10],
     [{ size: 4, who: 'clumsy', lv: 0, mode: 'hold', map: 'hamlet' }, 8], [{ size: 4, who: 'clumsy', lv: 2, mode: 'hold', map: 'hamlet' }, 8]], R = []; const L = KINDS.map((k, i) => [i, ...k]);
   await Promise.all([0, 1, 2].map(async () => { while (L.length) { const [i, o, n] = L.shift(); R[i] = await run(browser, o, n); say(o, R[i]); } }));
   check(R[0].win === 0 && R[0].a < R[0].b * 0.8, 'doing nothing loses clearly on Easy: ' + R[0].all); check(R[1].win === 0 && R[1].a < R[1].b * 0.7, 'and on Regular: ' + R[1].all);

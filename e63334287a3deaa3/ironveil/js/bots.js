@@ -81,10 +81,10 @@
     return best;
   }
   /* where to go when nobody is in sight: where he last saw one, or towards the nearest of the others (not straight to him: a little to one side) */
-  /* A PLAYER NOBODY HAS MET for TB.lonely seconds (no bot of the other side has had him in sight): the two of them nearest to him go and look for him,
+  /* A PLAYER NOBODY HAS MET for TB.lonely seconds (no bot of the other side has had him in sight): the two of them nearest to him and not in a fight go and look for him,
      so a quiet corner does not stay quiet for ever. (In Strongpoints one goes: the others have places to hold.) */
   const met = new Map(); const lone = (b, L) => { if (!mans[1 - b.tm]) return null; for (const m of L) { if (m.bot || m.tm === b.tm || !m.up || MO.time - (met.has(m.uid) ? met.get(m.uid) : MO.time) < TB.lonely) continue;
-    const d = Math.hypot(m.x - b.x, m.z - b.z); let nearer = 0; for (const q of B.list) if (q !== b && q.up && q.tm === b.tm && Math.hypot(m.x - q.x, m.z - q.z) < d) nearer++; if (nearer < (MP.hold && MP.hold.on() ? 1 : 2)) return m; } return null; };
+    const d = Math.hypot(m.x - b.x, m.z - b.z); let nearer = 0; for (const q of B.list) if (q !== b && q.up && !q.foe && q.tm === b.tm && Math.hypot(m.x - q.x, m.z - q.z) < d) nearer++; if (nearer < (MP.hold && MP.hold.on() ? 1 : 2)) return m; } return null; };
   function meet(L) { for (const m of L) if (!m.bot && (!m.up || !met.has(m.uid) || met.get(m.uid) > MO.time || B.list.some((b) => b.foe === m.uid))) met.set(m.uid, MO.time); }
   let searched = false; function plan(b, L) {
     if (searched) return; searched = true; let x, z; const H = MP.hold && MP.hold.on() ? MP.hold : null, al = lone(b, L), g = H && !al && (MO.time - b.seenT > 6 || H.empty() || R() < 0.65) ? H.goal(b, B.list) : null; if (!g) b.goal = -1; if (g) { x = g.x; z = g.z; } else if (al) { x = al.x + (R() - 0.5) * 8; z = al.z + (R() - 0.5) * 8; } else if (MO.time - b.seenT < 6) { x = b.seenX; z = b.seenZ; b.seenT = -99; } else { let m = null, bd = 1e9; for (const q of L) if (q.up && q.tm !== b.tm) { const d = Math.hypot(q.x - b.x, q.z - b.z) * (0.8 + R() * 0.5); if (d < bd) { bd = d; m = q; } }
