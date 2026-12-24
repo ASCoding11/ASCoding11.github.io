@@ -554,7 +554,9 @@
   var Q = {};   // kind -> rows of [x, y, z, a, b, sy] and tints, until finish()
   function list(kind) { return Q[kind] || (Q[kind] = { r: [], c: [], m: /patch|face|stone/.test(KIND[kind][0]) ? [] : null, k: [] }); }
   // tint: [r, g, b] times the plant's own colours
+  F.keepOff = null;   // (x, z): nothing is planted there for the time being (a place that gets its own plants later)
   F.plant = function (kind, x, y, z, yaw, s, sy, tint) {
+    if (F.keepOff && F.keepOff(x, z)) return;
     var l = list(kind), h; s = s || 1; h = s * (sy || 1); l.r.push(x, y, z, Math.cos(yaw) * s, Math.sin(yaw) * s, h); l.k.push(s);
     if (tint) l.c.push(tint[0], tint[1], tint[2]); else l.c.push(1, 1, 1);
     var c = CROWN[kind]; if (c && c[1] * s > 0.7 && c[2] * h > 0.45) crown([x, y + c[0] * h, z, c[1] * s, c[2] * h, c[1] * s]);

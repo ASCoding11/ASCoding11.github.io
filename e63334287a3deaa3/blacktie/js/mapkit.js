@@ -185,6 +185,18 @@
     });
   };
 
+  // The rocks of the whole map come from one random stream, and so do its small plants, and how many numbers each spot uses
+  // up depends on the ground there. So where a place is shaped anew (pads with `anew`), both are given out over the ground
+  // as it was: this height field, which is L's own but for the piece b (bounds, even numbers) that holds all those pads.
+  // The place gets its own rocks and plants afterwards. (more: as for K.sinkLand)
+  K.before = function (L, b, more) {
+    var d = L.def, hf = L.hf, h = new Float32Array(hf.h), segs = d.roads.map(function (r) { return r.segs; }), i, j;
+    var old = K.makeLand({ bounds: b, cell: hf.cell, base: d.base, pads: d.pads.filter(function (p) { return !p.anew; }), roads: d.roads }), o = old.hf, i0 = (b.x0 - hf.x0) / hf.cell, j0 = (b.z0 - hf.z0) / hf.cell;
+    K.sinkLand(old, more); K.land = L; d.roads.forEach(function (r, k) { r.segs = segs[k]; });
+    for (j = 0; j < o.nz; j++) for (i = 0; i < o.nx; i++) h[(j0 + j) * hf.nx + i0 + i] = o.h[j * o.nx + i];
+    return { x0: hf.x0, z0: hf.z0, cell: hf.cell, nx: hf.nx, nz: hf.nz, h: h };
+  };
+
   // occupancy grid so houses don't overlap roads, squares or each other (2 m cells)
   var OC = 2;
   function occIdx(x, z) { var b = K.bounds; return Math.floor((M.clamp(z, b.z0, b.z1) - b.z0) / OC) * K.occN + Math.floor((M.clamp(x, b.x0, b.x1) - b.x0) / OC); }
