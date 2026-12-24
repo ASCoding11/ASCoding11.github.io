@@ -27,15 +27,20 @@
   var U = N.U = { tNight: { value: null }, uHr: { value: new Float32Array([3.5, 0, 0, 0]) }, uNW: { value: new Float32Array(4) }, uND: { value: new Float32Array(4) }, uNT: { value: new Float32Array(4) }, uNK: { value: new Float32Array(3) } };
   Object.assign(L.U, U);
   L.GLSL += '\n' + [
+    // (nightAir: from a roof or a tower a camera is set for the lights below: the avenues are white rivers and the walls between them nearly black, photographs from the Empire State Building)
+    'float nightAir(){ return smoothstep(40.0, 220.0, cameraPosition.y); }',
     'uniform sampler2D tNight; uniform vec4 uHr; uniform vec4 uNW; uniform vec4 uND; uniform vec4 uNT; uniform vec3 uNK;',
     'vec3 cityLamps(vec3 p, vec3 n){',
     '  vec3 c = vec3(0.0); vec2 q = p.xz + n.xz * 1.5;',
     '  if (uNK.x > 0.0) {',
-    '    vec2 u = (q - uNW.xy) * uNW.z, e = abs(u - 0.5); float in1 = smoothstep(0.5, 0.45, max(e.x, e.y)); vec4 s = vec4(0.30, 0.21, 0.125, 0.0);',   // (further off than the picture reaches: what a street gets on average)
+    '    vec2 u = (q - uNW.xy) * uNW.z, e = abs(u - 0.5); float in1 = smoothstep(0.5, 0.45, max(e.x, e.y)); float air = nightAir(); vec4 s = vec4(0.30, 0.255, 0.20, 0.0) * (1.0 + 1.2 * air);',   // (further off than the picture reaches: what a street gets on average)
+    // (out there every lamp by itself: sparks along the streets with darkness between them, not a sheet of light. The further off, the more ground each spark stands for)
+    '    vec2 v = p.xz - cameraPosition.xz; float D = length(vec3(v, cameraPosition.y - p.y)), fd = smoothstep(500.0, 1100.0, D); if (fd > 0.0 && in1 < 1.0) { float g = 30.0 * exp2(floor(max(0.0, log2(D / 1500.0)))); vec2 i = floor(q / g), f = q / g - i; float r = fract(sin(dot(i, vec2(12.9898, 78.233))) * 43758.5453), r2 = fract(r * 57.31), r3 = fract(r * 311.7); float dt = length(f - 0.3 - 0.4 * vec2(r2, r3)); s.rgb *= mix(1.0, 0.16 + 7.0 * step(0.45, r) * (0.4 + r3) * smoothstep(0.30, 0.08, dt), fd); s.rgb = mix(s.rgb, s.rgb * vec3(1.15, 0.82, 0.45), step(0.72, r2) * fd); }',
     '    if (in1 > 0.0) s = mix(s, textureLod(tNight, vec2(clamp(u.x, 0.002, 0.998) * uNT.x, u.y), 0.0), in1);',
     '    float h = p.y - s.a / max(s.r + s.g + s.b, 1e-4), up = n.y > 0.0 ? mix(0.62, 1.0, n.y) : mix(0.62, 0.16, -n.y);',
-    '    c = s.rgb * uNK.x * up * (0.90 * smoothstep(12.0, 3.5, h) + 0.10 * exp(-max(h, 0.0) * 0.03)) + uNK.x * vec3(0.150, 0.122, 0.096) * exp(-max(h, 0.0) * 0.022); }',
-    '  if (uND.w > 0.0) { vec2 u = (q - uND.xy) * uND.z; if (all(greaterThan(u, vec2(0.004))) && all(lessThan(u, vec2(0.996)))) { vec4 s = textureLod(tNight, vec2(uNT.x + u.x * uNT.y, u.y * uNT.z), 0.0); float h = p.y - s.a / max(s.r + s.g + s.b, 1e-4); c += s.rgb * uNK.y * mix(1.5, 0.75, abs(n.y)) * exp(-max(h - 0.6, 0.0) * 0.55); } }',
+    '    s.rgb /= 1.0 + 1.1 * max(dot(s.rgb, vec3(0.3, 0.5, 0.2)) - 0.30, 0.0);',   // (where many lamps and shop windows meet, Times Square, the eye closes a little: its road was twice as bright as in photographs)
+    '    c = s.rgb * (1.0 + 1.3 * air) * uNK.x * up * (0.90 * smoothstep(12.0, 3.5, h) + 0.10 * exp(-max(h, 0.0) * 0.03)) + uNK.x * vec3(0.235, 0.208, 0.176) * (1.0 - 0.78 * air) * exp(-max(h, 0.0) * 0.045); }',
+    '  if (uND.w > 0.0) { vec2 u = (q - uND.xy) * uND.z; if (all(greaterThan(u, vec2(0.004))) && all(lessThan(u, vec2(0.996)))) { vec4 s = textureLod(tNight, vec2(uNT.x + u.x * uNT.y, u.y * uNT.z), 0.0); float h = p.y - s.a / max(s.r + s.g + s.b, 1e-4); c += s.rgb / (1.0 + 1.1 * max(dot(s.rgb, vec3(0.3, 0.5, 0.2)) - 0.2, 0.0)) * uNK.y * mix(1.5, 0.75, abs(n.y)) * exp(-max(h - 0.6, 0.0) * 0.55); } }',
     '  return c;',
     '}'].join('\n');
 
@@ -128,8 +133,8 @@
     sea.material.customProgramCacheKey = function () { return 'gb-seashine'; }; sea.frustumCulled = false; sea.renderOrder = 4; sea.visible = false; sea.name = 'river shine'; R.scene.add(sea);
     movSea = new T.Mesh(movG, sea.material); movSea.frustumCulled = false; movSea.visible = false; movSea.renderOrder = 4; R.scene.add(movSea);
   }
-  N.color = function (seed, wide, o) {   // side streets warm, avenues whiter; every lamp a little its own
-    var a = (seed * 7.31) % 1; if (wide) { o[0] = 1.0; o[1] = 0.80 + 0.06 * a; o[2] = 0.55 + 0.14 * a; } else { o[0] = 1.0; o[1] = 0.66 + 0.08 * a; o[2] = 0.33 + 0.13 * a; } return o;
+  N.color = function (seed, wide, o) {   // white LEDs since 2017, the avenues' a little colder; every lamp a little its own
+    var a = (seed * 7.31) % 1; if (wide) { o[0] = 1.0; o[1] = 0.89 + 0.05 * a; o[2] = 0.74 + 0.14 * a; } else { o[0] = 1.0; o[1] = 0.82 + 0.07 * a; o[2] = 0.58 + 0.14 * a; } return o;
   };
   // a tile's lamps and shops, once: [x, z, dx, dz, reach, h, radius, y, r, g, b, seed] · shops (RP.Shopfront.lights): [x0, z0, x1, z1, opens, closes, how white, how strong]
   function of(t) {
