@@ -23,7 +23,7 @@ note on its own part; this page is the map of them, the rules that are easy to b
 | `js/cars.js`, `js/craft.js` | the shapes of cars, the launch, small boats, scooters, van, coach, nets |
 | `js/mapkit.js` | the builders the map is written with (`RP.Kit`): land, stairs, lamps, tables, trees, planters |
 | `js/houses.js`, `js/landmarks.js`, `js/rooms.js`, `js/roads.js` | houses; cathedral, church, tower, fountains; the villa inside and out; roads, walls, terraces, tunnels, the bridge |
-| `js/court.js` | the court behind the cathedral, where mission 4 ends: the walk with its crossing arches, the two fountains, the niches, the sailors' shrine, the alley |
+| `js/court.js` | the court behind the cathedral, where mission 4 ends: the walk with its crossing arches, the two fountains, the niches, the sailors' shrine, the alley; and `K.gardenWall`, the wall that holds up the villa's garden |
 | `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), boats' wakes (`S.wake`), the rings and froth of a splash (`S.ring`), pools, the net of light on the bottom |
 | `js/maps/amalfi.js` | the map itself: heights, roads, pads, and what stands where |
 | `js/far.js` | the coast past either end, the islets and the mountains behind: seen, never reached |
@@ -47,7 +47,8 @@ and plant after it moves. So:
   court behind the cathedral: mark its pads `anew: true` and list its outline (`COURT` in the map). `K.before` rebuilds the ground there as it was, the
   main passes of rocks and plants run over that and put nothing into the outline (`F.keepOff`, `anew` in `Rk.clothe`), and then the place gets its
   own builder and passes of its own. A house whose ground moved is named in `K.raiseHouses([[x, z, numbers it drew before], …])`, or the creepers on
-  every house after it move.
+  every house after it move. Where nothing is built, the ground can simply be cut once the houses and walls stand, as for the spur below the
+  villa's garden (`SPUR`, `FOOT` and `lowered` in the map): only take away, never fill up, and give the place its own passes in the same way.
 
 **Colours.** `K.C('#hex')` hands back a shared colour: `clone()` it before changing it. Vertex colours in `build.js` stop at 1; a
 surface that must be brighter needs a `def` with a higher `mean`. Planks: `wood` has its boards standing upright on a wall, `board` (and `timber`, darker) lying down,
@@ -150,7 +151,8 @@ sixteen colours round the compass at two heights that `tools/sky/pack.py` prints
 
 **Low has Medium's colours.** It has no final pass, but the exposure, the curve and the tints of that pass run inside every material instead
 (`R.gradeU` and `lowToneMapping` in `render.js`; a material of one's own takes them as `uGrade`). What it lacks is contact shading, which on Medium and
-High darkens corners and the ground under things, and bloom. Where that made a place far too bright, its corners are painted darker for Low (`B.lite` in
+High darkens corners and the ground under things (how far it looks round shrinks close to the camera, and its strength is worked out for what
+it looked at: `buildAO`), and bloom. Where that made a place far too bright, its corners are painted darker for Low (`B.lite` in
 `K.steps` and `K.greatStair`; lawns in `landmat.js` and `grass.js`). Compare the two when you build something with deep corners.
 
 The sun is switched off inside rooms and tunnels, but for the first steps behind a door (`roomSun` in `sky.js`; Low only, the others have the sharp map).
@@ -171,7 +173,9 @@ its builder (`LP.KINDS` lists the kinds). What to know:
 
 - **Villa Calcara:** the house stands at x -182..-158, z 18..36, floor 24, storeys 3.6 m; the roof terrace's slab is at 31.5 (the
   marksman). The garden falls to about 20 m; its north wall is 2.2 m high over the lemon terrace and can be climbed, with the service gate
-  at x -172.6..-169.4. The first step counts you in above 19.5 m. The front gate stands in the east wall at x -138; behind it `K.forecourt`
+  at x -172.6..-169.4. East of the stairs, where the garden stands 7 m above the lower lemon terrace, `K.gardenWall` holds it up (face at z 1.85,
+  x -162..-143; a planted strip on top at 24 m, from which one can climb into the garden or jump down), and beyond it a rock spur
+  runs up to the cliff. The first step counts you in above 19.5 m. The front gate stands in the east wall at x -138; behind it `K.forecourt`
   lays the cobbled yard with the pine in its bed and the booth.
 - **Cathedral square:** the great stair's side walls and end piers are cover with sloping tops. The porch floor starts at the top step
   (x 26.5): anything higher than 0.42 m there stops people. A wall and balustrades close its north edge and the end of its south one
@@ -182,7 +186,7 @@ its builder (`LP.KINDS` lists the kinds). What to know:
   a wall: the player listens at (61.4, -32.2), the two meet at (64.4, -20.6), and the woman leaves down the alley and west along z -7.6. The shrine
   hangs right in front of where the courier stands, at z -21.6. The walk begins as far east as x 46 for a reason: from the top of the lane (x 22..32, z -55..-47) the player
   has to see him all the way along it, so nothing in the corner before it (x 39..46, z -51..-45) may stand higher than 1.4 m, but for what is tight against the walls. A niche that holds something is built from real faces (`niche`): the blind arches
-  of `RP.Open` are a picture of depth on a flat wall. A cached shape (`K.mason.lathe`) is known by its name alone, so give a new one a new name.
+  of `RP.Open` are a picture of depth on a flat wall. A cached shape (`K.mason.lathe`) is kept by its name and its profile.
 - **The harbour and the far pier:** the launch lies at (30.2, 52) and (1361.9, 40), beside a gap in the railing; `V.near` boards a boat
   from up to 2.6 m above it.
 - **Second town:** the last leg of the chase goes on foot from the square (1458, -56) down the stair lane whose head is at (1452.4, -49.8),
