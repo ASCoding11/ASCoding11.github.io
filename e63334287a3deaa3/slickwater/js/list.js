@@ -85,6 +85,7 @@
       city/parks/eastriver
       city/parks/eastwalk
       city/parks/riverpark
+      city/parks/minuit
       city/parks/hills
       city/parks/upper
       city/greenway`,

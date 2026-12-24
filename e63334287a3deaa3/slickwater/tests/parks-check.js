@@ -15,6 +15,7 @@ const WAYS = {
   // up Belvedere Castle's stairs onto its terrace, and over the rock under it
   ewalk: [1956, -1160, 0.02, 700, r => r.d > 45 && r.end < 0.6], elow: [1969, -930, 0, 700, r => r.d > 45 && r.max < 0.4, 0.4], eover: [1914.5, -700.8, -1.705, 360, r => r.end > 5 && r.d > 22, 5.5], ecurl: [1915.9, -659.5, 3.0, 160, r => r.d > 8 && r.end > 1.5, 1.9], ebridge: [1881.8, -722, 0, 420, r => r.max > 5],
   // East River Park: along the river by the track, through the wood, along the new promenade; from the round stage up between the seats and over the hill; onto the tennis courts
+  minuit: [972, 6534, 0.34, 700, r => r.d > 40 && r.max < 0.5], tkhall: [1982.1, 2837, 0, 260, r => r.d > 12 && r.max < 0.5], egg: [-968, 916.35, -1.57, 300, r => r.d > 6 && r.d < 12.5 && r.max < 0.5],
   eside: [2883, 2960, 0.33, 900, r => r.d > 60 && r.max < 0.5], ewood: [2844, 3149, 1.912, 700, r => r.d > 45 && r.max < 0.6], eprom: [3108, 3900, 0.13, 900, r => r.d > 60 && r.max < 0.7], ehill: [3102, 4222.9, -1.49, 700, r => r.max > 1.4 && r.d > 30],
   castle: [60.5, -2746, Math.PI, 500, r => r.max > 5.2 && r.end > 5.2 && r.d > 18], vista: [37, -2790, 1.57, 420, r => r.max > 1.2 && r.d > 8],
   // the High Line's seats over Tenth Avenue: down the steps to the window, which must stop you

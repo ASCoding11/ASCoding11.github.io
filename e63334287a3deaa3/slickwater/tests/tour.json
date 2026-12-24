@@ -885,5 +885,8 @@
 {"area": "chelsea", "name": "The Masonic Hall and its door, 23rd and Sixth", "at": [345, 2, 1766, 315, 14]},
 {"area": "chelsea", "name": "The general mail building, Ninth Avenue and 30th", "at": [-535, 2, 1190, 235, 16]},
 {"area": "chelsea", "name": "The mail building from the High Line's spur", "at": [-835, 11, 1190, 110, 6]},
+{"area": "parks", "name": "Peter Minuit Plaza and its white pavilion", "at": [946, 1.75, 6540, 140, 3]},
+{"area": "parks", "name": "The way down to the 7 in Hudson Boulevard Park", "at": [-963, 1.75, 917.5, -88, 5]},
+{"area": "parks", "name": "Temperance fountain, Tompkins Square", "at": [1980, 1.75, 2882, 0, 4]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

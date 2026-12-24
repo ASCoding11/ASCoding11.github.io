@@ -84,7 +84,7 @@ PARKS = {
   'coleman': dict(of=[410310399], base='asph', pave='asph', trees=MIX, fence='link', edge=('low', 0.45), rim=('fence', 1.5), ring=8, lamps=22, benches=0.35),
   'rector': dict(of=[16822857], base='hexa', trees=MIX, fence='fence', edge=('low', 0.45), lamps=17, benches=0.35),
   'abzug': dict(of=[13678220], base='hexa', trees=MIX, fence='fence', edge=('low', 0.45), lamps=17, benches=0.35),
-  'battery': dict(of=[5029111], base='hexa', trees=MIX, fence='fence', edge=('low', 0.45), lamps=17, benches=0.35, noWater=True, bed='grasses'),
+  'battery': dict(of=[5029111], base='hexa', trees=MIX, fence='fence', edge=('low', 0.45), lamps=17, benches=0.35, noWater=True, bed=['bosque', 'bosque', 'bosque', 'shrub']),
   'aids': dict(of=[471549306], base='hexa', trees=MIX, fence='fence', edge=('low', 0.45), lamps=17, benches=0.35),
   'corlears': dict(of=[108235832], base='lawn', paths=4, pave='hexa', trees=MIX + ELM, fence='fence', edge=('low', 0.45), plant=12, lamps=17, benches=0.28),
   'teardrop': dict(of=[372721441], base='hexa', trees=MIX, fence='fence', edge=('low', 0.45), lamps=17, benches=0.35),
@@ -152,6 +152,9 @@ PARKS = {
   'hud12': dict(drop=[313639516], river=True, bike=True, of=[20812866], clip=[-1700, 3900, 200, 4300], minus=[[-229, 4108, -227.4, 4118.6, -224.3, 4124.3, -205, 4172, -202.6, 4178.4, -200, 4186, -240, 4200, -430, 4290, -520, 4290, -520, 4190]], base='conc', trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
   'hud13': dict(river=True, bike=True, of=[20812866], clip=[-1700, 4300, 200, 4700], base='conc', trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
   'hud14': dict(nobench=[[-300, 4758, -248, 4815]], river=True, bike=True, of=[20812866], clip=[-1700, 4700, 200, 5100], base='conc', trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
+  # Peter Minuit Plaza before the ferry: crushed stone round the pavilion, dark granite with bands of warm sandstone (js/city/parks/minuit.js) toward the terminal; read off the State's photograph of 2024
+  'minuit': dict(of=[], poly=[[920.5, 6552.5, 924, 6550.5, 962, 6526, 966, 6525.2, 972, 6524.2, 978.5, 6526.2, 984, 6530.5, 998, 6545, 1012.5, 6566, 1001, 6580, 1003, 6594, 1000.5, 6600, 985, 6606, 981.5, 6597, 977, 6587, 967, 6579, 948, 6573.5, 926, 6567.8, 921, 6560.5]], base='gravel', bed='grasses', lamps=0, benches=0, plant=0, edge=('kerb', 0.15), skirt=0, noring=True,
+      trees=[['locust', 7], ['locust', 6], ['locust', 7]], add=[('dark', [963.5, 6531.5, 966, 6525.2, 972, 6524.2, 978.5, 6526.2, 977.3, 6535, 979.4, 6545.7, 983.4, 6554.3, 988.6, 6563.6, 992.4, 6568.3, 1001, 6580, 1003, 6594, 1000.5, 6600, 985, 6606, 981.5, 6597, 977, 6587, 967, 6579, 948, 6573.5, 926, 6567.8, 921, 6560.5, 920.5, 6552.5, 926, 6555.4, 931, 6560, 939, 6566.2, 951, 6569.8, 964, 6572, 976.6, 6571.4, 974.6, 6563, 970.9, 6555, 967.9, 6545, 966.9, 6537])]),
   'east0': dict(river=True, hand='riverpark', of=[108235842], clip=[2600, 2440, 3200, 2920], base='hexa', trees=MIX + [['plane', 18], ['plane', 16]], edge=('low', 0.45), lamps=19, benches=0.35, bed='grasses', skirt=0),
   'east1': dict(river=True, hand='riverpark', of=[108235842], clip=[2600, 2920, 3200, 3490], base='hexa', trees=MIX + [['plane', 18], ['plane', 16]], edge=('low', 0.45), lamps=19, benches=0.35, bed='grasses', skirt=0),
   'east2': dict(river=True, hand='riverpark', of=[108235842], clip=[2600, 3490, 3200, 3880], base='hexa', trees=[['locust', 7], ['oak', 7], ['elm', 8], ['cherry', 5], ['pear', 6]], edge=('kerb', 0.15), lamps=19, benches=0.3, bed='grasses', skirt=0),
