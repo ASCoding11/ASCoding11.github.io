@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/e63334287a3deaa3/lang.js"></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="thereabouts" data-name="Thereabouts" data-after="#statsBtn" data-at="before" data-icon defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="thereabouts" data-name="Thereabouts" data-after="#statsBtn" data-at="before" data-icon data-looks="../look2d.js ../pagelooks.js locker.js" data-locker="#lockerBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/thereabouts/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Thereabouts</title>
@@ -385,8 +385,9 @@ function lock(i, v) {
   if (okGuess(st.g[i])) return;
   st.g[i] = v; save();
   if (st.mode === 'free') { st.n++; st.sum += C.score(v, q(i).a); }
-  if (st.mode === 'daily' && firstOpen() < 0) finishDaily();
+  const end = st.mode === 'daily' && firstOpen() < 0; if (end) finishDaily();
   render(true);
+  if ((end || C.score(v, q(i).a) <= 1.25) && window.PageWin) PageWin(); // a won win effect (locker.js): a sharp guess, or the day's last
 }
 
 function meter(g, a) {

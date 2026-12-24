@@ -454,8 +454,8 @@
     var W = 0, H = 0, DPR = 1, M = null, raf = 0, anim = null;
     function base() { return Math.min(W, H) * 0.46; }
     g.R = function () { return base() * g.zoom; };
-    g.resize = function () {
-      var r = canvas.getBoundingClientRect(); DPR = Math.min(2.5, window.devicePixelRatio || 1);
+    g.resize = function (w, h, q) {   // (a size of its own, for a picture that isn't on the page)
+      var r = w > 0 ? { width: w, height: h } : canvas.getBoundingClientRect(); DPR = w > 0 ? q || 1 : Math.min(2.5, window.devicePixelRatio || 1);
       W = Math.max(1, r.width); H = Math.max(1, r.height);
       canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); g.draw(true);
     };
@@ -520,32 +520,37 @@
       if (!now) { if (!raf) raf = requestAnimationFrame(function () { raf = 0; g.draw(true); }); return; }
       if (!W) return;
       M = matrix();
-      var R = g.R(), cx = W / 2, cy = H / 2;
+      var R = g.R(), cx = W / 2, cy = H / 2, K = g.skin || null;   // g.skin: how the globe is painted, when a game's locker sets one (hotspot/locker.js): { sea(ctx, cx, cy, R, g), land(id), over(...), grid, border, rim }
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.clearRect(0, 0, W, H);
       // glow and ocean
+      if (K) K.sea(ctx, cx, cy, R, g, W, H); else {
       var glow = ctx.createRadialGradient(cx, cy, R * 0.98, cx, cy, R * 1.12);
       glow.addColorStop(0, 'rgba(79,227,193,.18)'); glow.addColorStop(1, 'rgba(79,227,193,0)');
       ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, 7); ctx.fill();
       var sea = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
       sea.addColorStop(0, '#123a66'); sea.addColorStop(1, '#0a1f3d');
       ctx.fillStyle = sea; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+      }
       ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip();
       // graticule
-      ctx.strokeStyle = 'rgba(160,200,255,.07)'; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.strokeStyle = K ? K.grid : 'rgba(160,200,255,.07)'; ctx.lineWidth = 1; ctx.beginPath();
       for (var lo = -180; lo < 180; lo += 30) line(function (t) { return [lo, -90 + t * 180]; });
       for (var la = -60; la <= 60; la += 30) line(function (t) { return [-180 + t * 360, la]; });
       ctx.stroke();
       // countries
       var lw = Math.max(0.5, Math.min(1.3, 0.4 + g.zoom * 0.08));
-      for (var i = 0; i < geo.length; i++) {
-        var c = geo[i], st = g.style(c.id) || {};
+      function country(c, st) {
         ctx.beginPath(); var any = false;
         for (var j = 0; j < c.rings.length; j++) { var r = c.rings[j]; if (!ringVisible(r, R)) continue; trace(r.v, R, cx, cy); any = true; }
-        if (!any) continue;
-        ctx.fillStyle = st.fill || (c.id[0] === '_' ? '#22344d' : g.land); ctx.fill('evenodd');
-        ctx.strokeStyle = st.stroke || g.border; ctx.lineWidth = st.lw || lw; ctx.stroke();
+        if (!any) return;
+        ctx.fillStyle = st.fill || (K ? K.land(c.id) : c.id[0] === '_' ? '#22344d' : g.land); ctx.fill('evenodd');
+        ctx.strokeStyle = st.stroke || (K ? K.border : g.border); ctx.lineWidth = st.lw || lw; ctx.stroke();
       }
+      var later = [];   // (with a skin on, the countries the game has coloured go over it, so their colours are exactly the game's)
+      for (var i = 0; i < geo.length; i++) { var c = geo[i], st = g.style(c.id) || {}; if (K && st.fill) later.push([c, st]); else country(c, st); }
+      if (K && K.over) K.over(ctx, cx, cy, R, g);
+      later.forEach(function (q) { country(q[0], q[1]); });
       ctx.restore();
       // rings around small places and labels
       var marks = g.labels() || [], boxes = [];
@@ -565,7 +570,7 @@
           ctx.fillStyle = m.color || '#fff'; ctx.fillText(m.text, p[0], y);
         }
       });
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.strokeStyle = 'rgba(160,200,255,.22)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.strokeStyle = K ? K.rim : 'rgba(160,200,255,.22)'; ctx.lineWidth = 1; ctx.stroke();
       if (g.onDraw) g.onDraw();
     };
     function line(f) {

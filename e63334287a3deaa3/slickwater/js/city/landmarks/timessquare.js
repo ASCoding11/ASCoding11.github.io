@@ -47,31 +47,47 @@
   // what stands on every flat roof here: tanks, fans, a lift's house
   function plant(k, x, z, w, d, y, h) { k.box(x, z, w, d, y, y + h, 'tsLouvre', { top: 'tsRoof' }); }
 
-  // ------------------------------------------------------------------ One Times Square, with the ball on its pole
+  // ------------------------------------------------------------------ One Times Square as it stands since its rebuilding (2022-2025): mirror glass with black metal, the north half 69 m high (laser scan) under
+  // the deck of the 19th floor, which reaches 16.8 m north, 1.8 m to both avenues and 3 m south behind glass 2.4 m high; lifts in a glass shaft outside, one ribbon of light up the shaft and round the deck;
+  // twelve floors of screens on the north face, more on every side. Published: these measures and the roof, 110.6 m. Ours: which wall the lifts run up, and how the screens are shared out
+  S('otGlass', { sp: '#20252a', wall: '#2b3035', mu: '#3a4046', gl: '#d3e2ea', f0: 0.46, bl: 0.12, w: 1.42, h: 2.9, sill: 0.7, rough: 0.2, metal: 0.4 }, 'tsGlass'); S('otBlack', { kind: 0, tex: 'stucco', wall: '#1b1d20', rough: 0.35, metal: 0.4, grit: 0.15, jw: 1.5, jh: 3.9 });
+  S('otPave', { kind: 0, tex: 'stone', wall: '#9a9b9a', jw: 0.6, jh: 0.6, grit: 0.3 }); S('otRib', { kind: 0, tex: 'stucco', wall: '#dfeaff', glow: 1.6, grit: 0, e: 0 }); S('otShaft', { bay: 1.6, w: 1.52, fh: 4.1, h: 3.95, sill: 0.08, sp: '#5d6970', wall: '#767f85', mu: '#8d979d', gl: '#c4dbe4', f0: 0.3, bl: 0, lit: 2.2 }, 'tsGlass');
+  var DECK = 73.6, OTD = [10.3, 226.4, 33.9, 226.6, 28.4, 204.4, 25.4, 188.8, 10.5, 188.6];
   L.add('oneTimes', { x: 20, z: 205, near: 320, high: 100, cut: [[17.7, 203.6, 3]],
     shell: function (k) {
-      var A = [12.1, 223.0, 31.2, 223.2, 20.0, 180.5, 13.3, 180.4], B = [12.1, 223.0, 31.2, 223.2, 26.6, 205.6, 12.3, 205.4]; solid(k, [12, 205, 28, 223], 100); solid(k, [12.5, 180.5, 22, 205], 100);
-      k.flood = LIT; shops(k, A, 9, ['lobby', 'news', 'kerb', 'tap'], { b: 10 }); k.prism(A, 9, 68, 'tsGlass', { top: 'tsRoof' }); k.flood = null; k.prism(B, 68, 102, 'tsGlass', { top: 'tsRoof' });
-      // the wall of signs at its north end, wider than the building itself
-      k.prism([22, 180.2, 22, 189, 24.6, 199, 24.6, 206, 11.2, 206, 11.2, 180.2], 12.6, 104.5, 'tsDark', { top: 'tsRoof' });
+      var A = [12.1, 223.0, 31.2, 223.2, 20.0, 180.5, 13.3, 180.4], B = [12.1, 223.0, 31.2, 223.2, 26.6, 205.6, 12.3, 205.4]; solid(k, [12, 205, 28, 223], 100); solid(k, [12.5, 180.5, 22, 205], 69);
+      k.flood = LIT; shops(k, A, 9, ['lobby', 'news', 'kerb', 'tap'], { b: 10 }); k.prism(A, 9, 69.2, 'otGlass', { top: 'tsRoof' }); k.flood = null;
+      k.prism(B, 69.2, 103.6, 'otGlass', { top: 'tsRoof' }); k.prism(L.grow(B, -1.6), 103.6, 110.6, 'otShaft', { fl: 2, top: 'tsRoof' }); k.prism(L.grow(B, 0.25), 102.9, 104.6, 'otBlack', { plain: true, top: 'tsRoof' });   // (the lit glass top)
+      // black metal: the edges, a band under the deck, the foot of the glass top
+      k.prism(L.grow(A, 0.12), 66, 69.6, 'otBlack', { plain: true, top: 'tsRoof' }); [[12.1, 223], [31.2, 223.2]].forEach(function (p) { k.box(p[0], p[1], 0.9, 0.9, 12.6, 103, 'otBlack', { plain: true, top: false }); });
+      // the frame of the screens at its north end, a little wider than the building
+      k.prism([22, 180.2, 22, 189, 11.2, 189, 11.2, 180.2], 12.6, 66.4, 'tsDark', { top: 'tsRoof' });
       k.prism([11.6, 223.5, 31.8, 223.7, 20.4, 180, 12.8, 179.9], 8.6, 12.6, 'tsDark', { top: 'tsDark' }); k.cap([11.6, 223.5, 31.8, 223.7, 20.4, 180, 12.8, 179.9], 8.6, 'tsDark', { down: true });
-      var W = [22, 188.5, 22, 180.2, 11.2, 180.2, 11.2, 189.5], F = [22, 180.2, 11.2, 180.2];
+      var W = [22, 188.5, 22, 180.2, 11.2, 180.2, 11.2, 188.5], N = [26.2, 205.3, 12.7, 205.1];
       scr([31.8, 223.7, 20.4, 180, 12.8, 179.9, 11.6, 223.5], 9.0, 12.2, { kind: 'news', k: 1.2, off: 0.15 }); scr([11.6, 223.5, 31.8, 223.7], 9.0, 12.2, { kind: 'news', k: 1.2, off: 0.15 });
-      scr(W, 13.6, 31.5, { ads: 'big', t: 8, k: 1.05 }); scr(W, 32.6, 45.5, { ads: 'shows', t: 9 }); scr(F, 46.6, 56.4, { ads: 'food', t: 7 }); scr(F, 57.4, 75.4, { ads: 'film', t: 10 }); scr(F, 76.4, 92.8, { ads: 'big2', t: 8 });
-      scr(F, 99.2, 101.9, { kind: 'sign', s: '2027', k: 1.6, off: 0.5 }); scr(F, 93.6, 98.4, { kind: 'stocks', k: 1.1 });
-      // two on its long sides
-      scr([28.6, 214.2, 22.6, 191.2], 14, 30, { ads: 'shop', t: 9 }); scr([11.7, 193.0, 12.2, 219.0], 14, 32, { ads: 'big3', t: 8 }); scr([12.5, 223.1, 30.8, 223.3], 14, 26, { ads: 'town', t: 9 });
-      // roof house, railings, the pole and the ball
-      k.box(20.5, 214, 11, 14, 102, 106.5, 'tsLouvre', { top: 'tsRoof' }); k.box(17, 197, 10, 14, 104.5, 105.3, 'tsSteel');
-      k.lathe(17, 199, [[1.1, 105.3], [0.75, 118], [0.45, 134], [0.28, 141.5]], 8, 'tsSteel');
-      k.lathe(17, 199, [[0, 136.2], [1.0, 136.45], [1.6, 137.1], [1.86, 138], [1.6, 138.9], [1.0, 139.55], [0, 139.8]], 12, 'tsBall', { win: 11.55, flat: true });
-      if (RP.Screens) RP.Screens.ball = [17, 138, 199];
+      scr(W, 13.4, 36.4, { ads: 'big', t: 8, k: 1.05 }); scr([22, 180.2, 11.2, 180.2], 36.9, 47.9, { ads: 'town', t: 9 }); scr([22, 180.2, 11.2, 180.2], 48.4, 65.8, { ads: 'film', t: 10 });
+      // over the deck, on the north wall of the tall half
+      scr(N, 80, 93.4, { ads: 'big2', t: 8 }); scr(N, 93.9, 97.6, { kind: 'stocks', k: 1.1 }); scr(N, 98.4, 102, { kind: 'sign', s: '2027', k: 1.6, off: 0.5 });
+      // its long sides and the south wall
+      scr([28.6, 214.2, 22.6, 191.2], 14, 30, { ads: 'shop', t: 9 }); scr([30.4, 221, 26.9, 207.7], 34, 62, { ads: 'shows', t: 9 }); scr([11.7, 193.0, 12.2, 219.0], 14, 32, { ads: 'big3', t: 8 }); scr([11.8, 206.5, 12.1, 220.5], 36, 62, { ads: 'shows', t: 8 }); scr([20.2, 223.2, 30.8, 223.3], 14, 34, { ads: 'town', t: 9 });
+      // the lifts' glass shaft on 42nd Street, up through the deck to the glass top
+      k.box(16.2, 224.5, 5.2, 3, 12.6, 82, 'otShaft', { top: 'otBlack', under: true }); [13.5, 18.9].forEach(function (x) { k.box(x, 226.05, 0.28, 0.16, 12.6, DECK, 'otRib', { plain: true }); });
+      // the deck: slab, a deep black edge, beams drawn in toward the end of the reach
+      k.prism(OTD, DECK - 0.75, DECK, 'otBlack', { plain: true }); k.cap(OTD, DECK - 0.75, 'otBlack', { down: true }); k.flat(OTD, DECK, 'otPave'); k.prism(L.grow(OTD, 0.07), DECK - 0.5, DECK - 0.28, 'otRib', { plain: true });
+      [13.4, 18, 22.4].forEach(function (x) { k.poly([[x, 69.2, 205], [x, DECK - 0.75, 205], [x, DECK - 0.75, 189.4], [x, DECK - 1.3, 189.4]], 'otBlack', { both: true }); k.box(x, 197.2, 0.5, 15.8, DECK - 1.5, DECK - 0.7, 'otBlack', { plain: true, under: true }); });
+      k.solid(19, 197, 7.6, 8.4, DECK - 1, DECK); k.solid(22, 215.4, 11.6, 11, DECK - 1, DECK);
+      // roof house, the pole and the ball
+      k.box(20.5, 214, 11, 12, 110.6, 113, 'tsLouvre', { top: 'tsRoof' });
+      k.lathe(17, 209, [[1.1, 110.4], [0.75, 120], [0.45, 134], [0.28, 141.5]], 8, 'tsSteel');
+      k.lathe(17, 209, [[0, 136.2], [1.0, 136.45], [1.6, 137.1], [1.86, 138], [1.6, 138.9], [1.0, 139.55], [0, 139.8]], 12, 'tsBall', { win: 11.55, flat: true });
+      if (RP.Screens) RP.Screens.ball = [17, 138, 209];
     },
     detail: [function (k) {
-      // steel behind the signs' edges, catwalks, the entrance to the lifts on Broadway, the subway's stair at its foot
-      for (var y = 12.6; y < 100; y += 14.5) { k.box(16.6, 180.6, 11.8, 1.2, y - 0.12, y, 'tsSteel', { under: true }); }
-      for (var i = 0; i < 4; i++) k.tube([[17 + (i & 1 ? 2.6 : -2.6), 105.3, 199 + (i & 2 ? 2.6 : -2.6)], [17, 124, 199]], 0.09, 5, 'tsSteel');
-      k.lathe(17, 199, [[1.9, 134.6], [1.9, 134.8], [0.4, 134.8]], 12, 'tsSteel'); k.box(20.4, 221.7, 9, 5.4, 4.4, 4.7, 'tsSteel', { under: true });
+      // the glass round the deck: its posts and rails (the panes themselves are left out, clear glass), catwalks between the screens, the entrance to the lifts, the subway's stair at its foot
+      var P = L.wound(OTD), n = P.length, i, j; for (i = 0; i < n; i += 2) { var a = [P[i], P[i + 1]], b = [P[(i + 2) % n], P[(i + 3) % n]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.round(l / 1.5); k.tube([[a[0], DECK + 2.42, a[1]], [b[0], DECK + 2.42, b[1]]], 0.05, 4, 'tsSteel'); k.tube([[a[0], DECK + 0.12, a[1]], [b[0], DECK + 0.12, b[1]]], 0.07, 4, 'tsSteel'); for (j = 0; j < m; j++) { var x = a[0] + (b[0] - a[0]) * j / m, z = a[1] + (b[1] - a[1]) * j / m; k.tube([[x, DECK, z], [x, DECK + 2.42, z]], 0.03, 4, 'tsSteel'); } }
+      [36.65, 48.15].forEach(function (y) { k.box(16.6, 180.1, 11.4, 0.9, y - 0.1, y + 0.05, 'tsSteel', { under: true }); });
+      for (i = 0; i < 4; i++) k.tube([[17 + (i & 1 ? 2.6 : -2.6), 113, 209 + (i & 2 ? 2.6 : -2.6)], [17, 126, 209]], 0.09, 5, 'tsSteel');
+      k.lathe(17, 209, [[1.9, 134.6], [1.9, 134.8], [0.4, 134.8]], 12, 'tsSteel'); k.box(20.4, 224.6, 12, 3, 4.4, 4.7, 'otBlack', { under: true }); k.box(20.4, 226.15, 12, 0.08, 4.47, 4.63, 'otRib', { plain: true });
     }]
   });
 
@@ -625,7 +641,8 @@
   });
 
   // ------------------------------------------------------------------ the bus terminal: brick and dark glass behind steel trusses in great Xs, ramps behind
-  S('paGran', { kind: 0, tex: 'stucco', wall: '#372c2a', rough: 0.14, grit: 0.15, jw: 2.4, jh: 1.6 }); S('paPan', { kind: 0, tex: 'concrete', wall: '#9c9a94', jw: 2.42, jh: 1.25, grit: 0.5 }); S('paGrey', { kind: 0, tex: 'stucco', wall: '#77756f', jw: 2.4, jh: 1.6, rough: 0.7 }); S('paPlum', { kind: 0, tex: 'brick', wall: '#5b3a37' }); S('paYel', { kind: 0, tex: 'stucco', wall: '#d9a514', rough: 0.55, grit: 0.7 }); S('paBlk', { kind: 0, tex: 'stucco', wall: '#1b1b1d', rough: 0.45, grit: 0.4 }); S('paBlue', { kind: 0, tex: 'stucco', wall: '#6d8296', rough: 0.5, grit: 0.7 }); S('paGrn', { kind: 0, tex: 'stucco', wall: '#24483a', rough: 0.8, jw: 1.2, jh: 1.2, grit: 0.7 }); S('paDark', { kind: 1, bay: 1.8, fh: 2.9, w: 1.7, h: 2.74, sill: 0.08, n: 1, dep: 0.1, px: 1, py: 1, fr: 0.05, tex: 'stucco', wall: '#232424', mu: '#232424', gl: '#77807f', bl: 0, e: 0, lit: 1.4, rough: 0.4 }); S('paDoor', { kind: 0, tex: 'stucco', wall: '#4b5357', metal: 0.5, rough: 0.45, jw: 1.4 });
+  S('paBol', { kind: 0, tex: 'stucco', wall: '#8b8781', metal: 0.35, rough: 0.45, grit: 0.5, jw: 0, jh: 0 });
+  S('paGran', { kind: 0, tex: 'stucco', wall: '#4d413d', rough: 0.2, grit: 0.55, jw: 2.4, jh: 1.6 }); S('paPan', { kind: 0, tex: 'concrete', wall: '#9c9a94', jw: 2.42, jh: 1.25, grit: 0.5 }); S('paGrey', { kind: 0, tex: 'stucco', wall: '#77756f', jw: 2.4, jh: 1.6, rough: 0.7 }); S('paPlum', { kind: 0, tex: 'brick', wall: '#5b3a37' }); S('paYel', { kind: 0, tex: 'stucco', wall: '#d9a514', rough: 0.55, grit: 0.7 }); S('paBlk', { kind: 0, tex: 'stucco', wall: '#1b1b1d', rough: 0.45, grit: 0.4 }); S('paBlue', { kind: 0, tex: 'stucco', wall: '#6d8296', rough: 0.5, grit: 0.7 }); S('paGrn', { kind: 0, tex: 'stucco', wall: '#24483a', rough: 0.8, jw: 1.2, jh: 1.2, grit: 0.7 }); S('paDark', { kind: 1, bay: 1.8, fh: 2.9, w: 1.7, h: 2.74, sill: 0.08, n: 1, dep: 0.1, px: 1, py: 1, fr: 0.05, tex: 'stucco', wall: '#232424', mu: '#232424', gl: '#77807f', bl: 0, e: 0, lit: 1.4, rough: 0.4 }); S('paDoor', { kind: 0, tex: 'stucco', wall: '#4b5357', metal: 0.5, rough: 0.45, jw: 1.4 });
   S('paWin', { kind: 1, bay: 4.9, fh: 6.4, w: 4.5, h: 4.7, sill: 1.1, n: 3, mw: 0.1, dep: 0.5, px: 1, py: 3, fr: 0.06, tex: 'brick', wall: '#6b4a3c', mu: '#3a3a3a', gl: '#9ba7a8', bl: 0.05, e: 0, lit: 1.6 }); S('paBrick', { kind: 0, tex: 'brick', wall: '#a8705a' }); S('paSteel', { kind: 0, tex: 'stucco', wall: '#8b8f90', metal: 0.45, rough: 0.5, grit: 0.7 }); S('paConc', { kind: 0, tex: 'concrete', wall: '#8f8a82', jw: 3, jh: 1.5 });
   L.add('portAuthority', { x: -340, z: 325, near: 320, high: 40, cut: [[-349.7, 339.6, 6]],
     shell: function (k) {
@@ -669,7 +686,7 @@
       // steel hatches in the sidewalk, each in its pale frame
       [-331, -341, -352, -404].forEach(function (u) { k.box(u, 393.95, 3, 1.3, 0.1, 0.162, 'paPan', { plain: true }); k.box(u, 393.95, 2.7, 1, 0.1, 0.17, 'paDoor', { plain: true }); });
       // iron hoops round the beds of the trees
-      [-519.5, -479.9, -456.4, -431.4, -395.3, -384, -310.3].forEach(function (u) { var w = u < -450 ? 395.35 : 395, Y = [0.28, 0.5]; Y.forEach(function (y) { [-0.62, 0.55].forEach(function (d) { k.box(u, w + d, 2.3, 0.03, y, y + 0.03, 'paBlk', { plain: true }); }); [-1.15, 1.15].forEach(function (d) { k.box(u + d, w - 0.035, 0.03, 1.17, y, y + 0.03, 'paBlk', { plain: true }); }); }); for (i = 0; i < 7; i++) k.box(u - 1.15 + i * 0.383, w - 0.62, 0.03, 0.03, 0.1, 0.5, 'paBlk', { plain: true }); });
+      [-519.5, -479.9, -456.4, -431.4, -395.3, -384, -310.3].forEach(function (u) { var w = u < -450 ? 395.35 : 395, Y = [0.28, 0.5]; Y.forEach(function (y) { [-0.62, 0.55].forEach(function (d) { k.box(u, w + d, 2.3, 0.03, y, y + 0.03, 'paBlk', { plain: true }); }); [-1.15, 1.15].forEach(function (d) { k.box(u + d, w - 0.035, 0.03, 1.17, y, y + 0.03, 'paBlk', { plain: true }); }); }); for (i = 0; i < 7; i++) k.box(u - 1.15 + i * 0.383, w - 0.62, 0.03, 0.03, 0.1, 0.5, 'paBlk', { plain: true }); hedge(k, u, w - 0.03, 2.1, 1.0, u); });
       // yellow barriers in front of the bowling lounge
       [-532, -529.6, -524.4, -522].forEach(function (u) { var w = 393.7; k.tube([[u - 1.1, 0.25, w], [u - 1.1, 1.12, w], [u + 1.1, 1.12, w], [u + 1.1, 0.25, w], [u - 1.1, 0.25, w]], 0.025, 5, 'paYel'); for (i = 0; i < 12; i++) k.tube([[u - 1 + i * 0.18, 0.25, w], [u - 1 + (i + (i % 2 ? -0.35 : 0.35)) * 0.18, 1.12, w]], 0.012, 3, 'paYel'); [-0.8, 0.8].forEach(function (d) { k.tube([[u + d, 0.12, w - 0.28], [u + d, 0.27, w], [u + d, 0.12, w + 0.28]], 0.022, 4, 'paYel'); }); k.solid(u, w, 1.1, 0.08, 0, 1.1); });
       // scaffolding over the sidewalk, on pipes painted in whatever paint there was
@@ -722,11 +739,20 @@
     for (var y = 0.6, i = 0; y < h - 0.6; y += 0.62, i++) strut(k, [x + (a ? -0.24 : 0.16), y, z + (a ? 0.16 : -0.24)], [x + (a ? 0.24 : 0.16), y + 0.58, z + (a ? 0.16 : 0.24)], 0.035, 'nyFr'), strut(k, [x + (a ? 0.24 : -0.16), y, z + (a ? -0.16 : 0.24)], [x + (a ? -0.24 : -0.16), y + 0.58, z + (a ? -0.16 : -0.24)], 0.035, 'nyFr');
   }
   // a stout steel bollard, its top cut at a slant
-  function slant(k, x, z) { var n = 8, R = 0.2, T = [], i, a, b; for (i = 0; i <= n; i++) { a = i / n * Math.PI * 2; T.push([x + Math.cos(a) * R, 0.98 + Math.sin(a) * 0.09, z + Math.sin(a) * R]); } for (i = 0; i < n; i++) { a = T[i]; b = T[i + 1]; k.quad([b[0], 0.1, b[2]], [a[0], 0.1, a[2]], a, b, 'tsSteel', { plain: true }); } k.poly(T.slice(0, n).reverse(), 'tsSteel'); k.solid(x, z, R, R, 0, 1.1); }
+  function slant(k, x, z) { var n = 12, R = 0.2, T = [], i, a, b; for (i = 0; i <= n; i++) { a = i / n * Math.PI * 2; T.push([x + Math.cos(a) * R, 0.98 + Math.sin(a) * 0.09, z + Math.sin(a) * R]); } for (i = 0; i < n; i++) { a = T[i]; b = T[i + 1]; k.quad([b[0], 0.1, b[2]], [a[0], 0.1, a[2]], a, b, 'paBol', { plain: true }); } k.poly(T.slice(0, n).reverse(), 'paBol'); k.solid(x, z, R, R, 0, 1.1); }
+  // a low bed of box: tufts of small leaves, three shades of green
+  function hedge(k, x, z, w, d, seed) { var i, j, n = Math.round(w * d * 60), h = function (a) { var v = Math.sin(a * 127.1 + seed * 31.7) * 43758.5; return v - Math.floor(v); }; k.box(x, z, w, d, 0.08, 0.3, 'hdA', { plain: true });
+    for (i = 0; i < n; i++) { var px = x + (h(i) - 0.5) * w, pz = z + (h(i + 0.31) - 0.5) * d, y = 0.24 + h(i + 0.57) * 0.16, a = h(i + 0.77) * 6.28, r = 0.09 + h(i + 0.13) * 0.07; for (j = 0; j < 2; j++) { var c = Math.cos(a + j * 1.9) * r, q = Math.sin(a + j * 1.9) * r; k.poly([[px - c, y, pz - q], [px + c, y, pz + q], [px + q * 0.7, y + 0.14, pz - c * 0.7]], ['hdA', 'hdB', 'hdC'][i % 3]); k.poly([[px + c, y, pz + q], [px - c, y, pz - q], [px + q * 0.7, y + 0.14, pz - c * 0.7]], ['hdA', 'hdB', 'hdC'][i % 3]); } } }
+  S('hdA', { kind: 0, tex: 'stucco', wall: '#33451f', rough: 1, grit: 0.4, jw: 0, jh: 0 }); S('hdB', { kind: 0, tex: 'stucco', wall: '#4d6530', rough: 0.9, grit: 0.3, jw: 0, jh: 0 }); S('hdC', { kind: 0, tex: 'stucco', wall: '#6a8140', rough: 0.9, grit: 0.3, jw: 0, jh: 0 });
+  // the low wing after photos of March 2024: blue-grey steel, tall panes with warm rooms behind them, and grey screens of rods hung before the upper floors
+  S('nyCol', { kind: 0, tex: 'stucco', wall: '#5b6470', metal: 0.3, rough: 0.55, grit: 0.4, jw: 0, jh: 0 }); S('nyWing', { kind: 1, bay: 3.05, fh: 4, w: 2.92, h: 3.35, sill: 0.35, n: 2, mw: 0.06, dep: 0.12, px: 1, py: 3, fr: 0.05, tex: 'stucco', wall: '#59626c', mu: '#4d555f', gl: '#c9d2d4', f0: 0.14, bl: 0.1, e: 0, lit: 1.8, metal: 0.3, rough: 0.5, grit: 0.3 });
+  S('nyShop', { kind: 1, bay: 3.05, fh: 6, w: 2.95, h: 5.5, sill: 0.2, n: 2, mw: 0.07, dep: 0.1, px: 1, py: 3, fr: 0.06, tex: 'stucco', wall: '#555d66', mu: '#4d555f', gl: '#d9b88a', f0: 0.08, bl: 0, e: 0, lit: 9, metal: 0.3, rough: 0.5, grit: 0.3 });
+  S('nyLet', { kind: 0, tex: 'stucco', wall: '#f4f1ea', glow: 0.7, jw: 0, jh: 0, grit: 0 }); S('nyRoof', { kind: 0, tex: 'stucco', wall: '#8f9a9c', rough: 0.2, grit: 0.3, jw: 1.5, jh: 1.1 }); S('nyScr', { kind: 2, bay: 3.05, fh: 0.3, h: 0.17, w: 1, mw: 0.07, tex: 'stucco', wall: '#a2a4a5', sp: '#50555a', mu: '#7d8287', rough: 0.6, grit: 0.4 });
+  var WING = [[-209.5, -181.8], [-172.6, -148.2]];   // from where to where the screens hang (on 41st Street taken to be the same)
   L.add('timesTower', { x: -230, z: 362, near: 380, high: 250, cut: [[-193.8, 364.2, 5]],
     shell: function (k) {
       var P = [-260.4, 337.9, -260.3, 383.4, -245.8, 383.3, -245.7, 391.1, -227.4, 391, -227.3, 382.2, -212.7, 382.1, -212.8, 338.2, -228.2, 338.2, -228.3, 332.5, -246.5, 332.5, -246.6, 337.9], Q = [-212.8, 334, -212.8, 390.4, -139, 390.2, -139.2, 334]; solid(k, [-260, 338, -212.8, 383], 240); solid(k, [-246, 332.5, -227.4, 391], 240); solid(k, Q, 22);
-      shops(k, Q, 6, ['news', 'lobby', 'coffee', 'kerb', 'lobby', 'slurp', 'stiff', 'bank'], { b: 10 }); k.prism(Q, 6, 22, 'nyGl', { top: 'tsRoof' }); 
+      k.prism([-212.8, 333.6, -212.8, 390.8, -138.7, 390.6, -138.9, 333.6], 0, 6, 'nyShop', { fl: 1, top: 'nyCol' }); k.prism(Q, 6, 22, 'nyWing', { top: 'tsRoof', fl: 4 }); WING.forEach(function (w) { k.box((w[0] + w[1]) / 2, 391.55, w[1] - w[0], 0.22, 7.6, 21, 'nyScr', { under: true }); k.box((w[0] + w[1]) / 2, 332.8, w[1] - w[0], 0.22, 7.6, 21, 'nyScr', { under: true }); }); for (var c = 0; c < 9; c++) [390.75, 333.65].forEach(function (z) { k.box(-211 + c * 9 - (c === 8 ? 0.6 : 0), z, 0.5, 0.6, 6, 22, 'nyCol', { plain: true }); });
       // the hall: open from street to street behind the glass, walls the colour of marigolds round the lifts, steel columns, a garden of birches at its back
       [[-236.55, 360.7, 47.4, 45.2, 0], [-236.95, 361.75, 18.8, 58.4, 0.02]].forEach(function (b) { k.box(b[0], b[1], b[2], b[3], 7.18 - b[4], 7.42, 'nyCl', { under: true }); k.box(b[0], b[1], b[2], b[3], 0, 0.17 + b[4] * 0.5, 'nyFl', { top: 'nyFl' }); });
       k.box(-237, 356, 13, 9, 0.1, 7.2, 'nyOr', { plain: true }); k.box(-237, 369, 13, 7, 0.1, 7.2, 'nyOr', { plain: true }); [-232, -242].forEach(function (x) { k.box(x, 362.9, 0.8, 4.2, 0.1, 7.2, 'nyWd', { plain: true }); }); [345.5, 379].forEach(function (z) { k.box(-237, z, 26, 0.3, 7.02, 7.12, 'tsWarm', { under: true, plain: true }); }); [-252, -221].forEach(function (x) { k.box(x, 361, 0.3, 34, 7.02, 7.12, 'tsWarm', { under: true, plain: true }); }); k.flood = ['#e8eef4', 0.35, 0.12, 8, 240, 1]; k.prism(P, 7.4, 227.6, 'nyGl', { top: 'tsRoof' });
@@ -738,7 +764,10 @@
       scr([-261.6, 341, -261.6, 380.4], 13, 18, { kind: 'sign', s: 'THE NEW YORK MINUTE', cut: true, k: 1.3, off: 0.4, rim: 0 }); k.box(-263.4, 360.6, 4, 26, 6.6, 7.1, 'nySteel', { under: true });
       [[-259.6, 332.9], [-247.6, 332.9], [-226.6, 332.9], [-259.6, 389.8], [-226.2, 389.8], [-214, 389.8]].forEach(function (c) { k.box(c[0], c[1], 0.62, 0.42, 9.8, 227, 'nySteel', { plain: true }); });
       // the low wing's steel: one beam over all its shops instead of painted names
-      [[-175.9, 333.7, 73.8, 0.5], [-175.9, 390.6, 73.8, 0.5]].forEach(function (b) { k.box(b[0], b[1], b[2], b[3], 4.7, 6.3, 'nyFr', { plain: true, under: true }); });
+      [[-175.9, 333.7, 73.8, 0.5], [-175.9, 390.6, 73.8, 0.5]].forEach(function (b) { k.box(b[0], b[1], b[2], b[3], 5.75, 6.3, 'nyCol', { plain: true, under: true }); });
+      // the names of its two shops, cut out and hung in the glass; a roof of steel and glass over the sidewalk
+      k.letters('BEAN COUNTER COFFEE', -198.4, 4.5, 394.2, 0.55, 'nyLet', { r: 0.5 }); k.letters('PLAIN & SIMPLE', -161.5, 4.6, 391.0, 0.62, 'nyLet', { r: 0.5 });
+      k.box(-198.4, 392.5, 25.2, 3.4, 4.36, 4.44, 'nyRoof', { under: true }); for (c = 0; c < 9; c++) k.box(-211 + c * 3.15, 392.5, 0.1, 3.5, 4.18, 4.36, 'nyCol', { plain: true, under: true }); k.box(-198.4, 394.2, 25.4, 0.14, 4.12, 4.46, 'nyCol', { plain: true, under: true });
     },
     detail: function (k) {
       // the panes' frames all round the hall, one bar at the height of the doors

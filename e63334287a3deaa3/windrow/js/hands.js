@@ -81,7 +81,8 @@
     P.push(limb([-0.034, 0, 0.018], [-0.0585, -0.002, -0.012], 0.0170, 0.0155, 0.014), limb([-0.0585, -0.002, -0.012], [-0.0680, -0.007, -0.038], 0.0155, 0.0145, 0.008));
     return badge(P, 0.002, 0.026, skin(P, u, function (x, y, z, nx, ny, nz) { return z > 0.060 ? [CC, LAY.cloth] : dipped(Math.max(x < -0.050 ? step(-0.026, -0.034, z) : step(-0.070, -0.078, z), step(-0.10, -0.45, ny))); }));
   }
-  var MADE = {}, SKIN = {};
+  var MADE = {}, SKIN = {}, HANDS = WR.HANDS = [];   // (HANDS: every glove and sleeve made, for locker.js, which dresses them)
+  function worn(mesh, pose, side) { HANDS.push({ mesh: mesh, pose: pose, side: side }); return mesh; }
   function hand(pose, side, mat) {
     var g = MADE[pose + side], k, t; if (!g) {
       var o = SKIN[pose] || (SKIN[pose] = (pose === 'grip' ? gripGeo : openGeo)(WR.fine ? 0.0042 : 0.0072)), b = new Builder(), w = pose === 'grip' ? [0.086, 0.0112] : [0.060, 0.0004]; b.raw(o.p, o.n, o.c, o.u, o.l);
@@ -90,7 +91,7 @@
       if (side < 0) for (k = 0; k < b.p.length; k += 9) { [b.p, b.n].forEach(function (a) { a[k] = -a[k]; a[k + 3] = -a[k + 3]; a[k + 6] = -a[k + 6]; for (var i = 3; i < 6; i++) { t = a[k + i]; a[k + i] = a[k + i + 3]; a[k + i + 3] = t; } }); for (var i = 3; i < 6; i++) { t = b.c[k + i]; b.c[k + i] = b.c[k + i + 3]; b.c[k + i + 3] = t; } var q = k / 9 * 6; for (i = 2; i < 4; i++) { t = b.u[q + i]; b.u[q + i] = b.u[q + i + 2]; b.u[q + i + 2] = t; } }
       g = MADE[pose + side] = b.geometry();
     }
-    return new THREE.Mesh(g, mat || HM);
+    return worn(new THREE.Mesh(g, mat || HM), pose, side);
   }
   // a tube along +z, from z to z + len
   function tube(b, x, y, z, r0, r1, len, color, seg) { b.rod(x, y, z, x, y, z + len, r0, r1, color, seg || 12); }
@@ -106,7 +107,7 @@
   function sleeve(b, len, color) {
     return shell(b, function (t, a) { if (!WR.fine) t = Math.pow(t, 1.8); var w = 0.0034 * Math.sin(t * 26 + Math.sin(a * 2) * 1.6 + a) + 0.0024 * Math.sin(t * 47 - a * 2 + 1), r = 0.0395 + 0.010 * Math.min(1, t * 5) + 0.006 * t + w * Math.min(1, t * 6) + (t < 0.05 ? 0.004 : 0); if (t === 0) r = 0.031; return [Math.cos(a) * r, Math.sin(a) * r * 0.95, t * len, t < 0.08 && t > 0.05 ? 0.6 : 0.80 + w * 42]; }, WR.fine ? 22 : 7, WR.fine ? 18 : 9, color || SLEEVE, [3, 6]);
   }
-  function arm(len, mat) { var b = new Builder(); return sleeve(b, len).mesh(mat || HM); }
+  function arm(len, mat) { var b = new Builder(); return worn(sleeve(b, len).mesh(mat || HM), 'arm', 0); }
 
   /* Close hand f (from grip) round a handle and lead its forearm to the elbow. at: the middle of the hand; dir: the way
      the thumb points along the handle; elbow: where the forearm ends (all THREE.Vector3 in the space f and arm share).

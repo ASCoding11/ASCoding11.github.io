@@ -39,11 +39,14 @@
 
   // ------------------------------------------------------------------ 53rd to 54th: white brick on a travertine foot behind a low brown terrace with flower boxes
   var F54 = str('-6 s3.2 s3.2 s3.2 s3 s3.2 s3.2 s3.2 -2.4'); shops('first54', [['w', 1670.95, -841.9, 30.3, -1, 0]], 'black', { g: 5.2, n: [6] });
+  var GAR = [[1667.9, -870.3, 1.9, 16], [1676.6, -877.3, 15.4, 1.9]]; if (RP.Park && RP.Park.PLANT) [[1671.6, -873.4], [1678, -873.8], [1671.8, -866.4], [1678.4, -867.6]].forEach(function (p, i) { RP.Park.PLANT.push(['locust', p[0], p[1], 7 + i * 0.6, 0.8]); });
   L.add('first54', { x: 1700, z: -842, near: 130, local: true, cut: [[1704.6, -839.8, 2]],
     shell: function (k) { var T = D.first54; tier(k, T[0], 0, 5.9, 'fiTrav', []); tier(k, T[0], 5.9, 111.6, 'fiVg', [['x', 1671]]); strips(k, 'w', 1671, -842, 'fiV', F54, 5.9, 111.6, 36); tier(k, T[1], 111.6, 119.3, 'fiV', []); tier(k, T[2], 119.3, 125.6, 'fiV', []); k.parapet(L.wound(T[0][2]), 111.6, 1, 'fiV'); E.solid(k, T, 30); },
     detail: function (k) { E.shopDraw(k, 'first54', 'fiTrav'); E.front(k, 'w', 1671, -842); V.slab(k, -15.3, 15.3, 5.75, 6, 0.7, 'fiBlk', { under: true }); acs(k, F54, 5.9, 4, 2.94, 54);
       // the terrace's wall, rail and flower boxes, open at the two ends
-      k.box(0.6, 4.1, 24, 0.35, 0, 0.95, 'fiBrn', { plain: true, top: 'fiSmooth' }); k.solid2(0.6, 4.1, 12, 0.18, 0, 1.2); V.fence(k, -11.4, 4.1, 12.6, 4.1, 0.95, 0.75, { gap: 0.2 }); for (var i = 0; i < 9; i++) { var x = -10 + i * 2.65; k.box(x, 4.4, 1.5, 0.26, 0.95, 1.2, 'fiRed', { plain: true, under: true, top: 'soil' }); k.box(x, 4.4, 1.4, 0.3, 1.2, 1.42, 'hedge', P0); } } });
+      k.box(0.6, 4.1, 24, 0.35, 0, 0.95, 'fiBrn', { plain: true, top: 'fiSmooth' }); k.solid2(0.6, 4.1, 12, 0.18, 0, 1.2); V.fence(k, -11.4, 4.1, 12.6, 4.1, 0.95, 0.75, { gap: 0.2 }); for (var i = 0; i < 9; i++) { var x = -10 + i * 2.65; k.box(x, 4.4, 1.5, 0.26, 0.95, 1.2, 'fiRed', { plain: true, under: true, top: 'soil' }); k.box(x, 4.4, 1.4, 0.3, 1.2, 1.42, 'hedge', P0); }
+      // the garden at the corner of 55th Street: a low wall, a thick hedge, trees over it
+      k.at(); GAR.forEach(function (g) { k.box(g[0], g[1], g[2], g[3], 0, 0.6, 'fiBrn', { plain: true, top: 'soil' }); k.solid(g[0], g[1], g[2] / 2, g[3] / 2, 0, 1.6); k.box(g[0], g[1], g[2] - 0.3, g[3] - 0.3, 0.6, 1.75, 'hedge', P0); }); } });
 
   // ------------------------------------------------------------------ 54th to 55th: the white glazed house of the fifties, windows of every width in black frames, three lights round its corners, over a black shop floor
   var A1 = str('c3.4 s2.4 s2.4 p3.4 t1 t1 w4.4 t1.4 s2.2 s2.2 p3.6 t1.4 p3.4 t1 t1 w4.4 t1.4 s2.2 s2.2 p3.6 t1.4 p3.4 p3 s2.4 c3.2'), A2 = str('c3.2 s2.1 s2.1 s2.1 s2.1 s2.1 s2.1 s2.1 s2.1 s2.1 c3.1'), A3 = str('c3.1 s2.1 s2.1 s2.1 s2.1 s2.1 s2.1 s2.1 s2.1 c3.2'); shops('first400', [['w', 1664.65, -921.2, 61.4, -1, 0]], 'black', { g: 4.6 });
@@ -128,10 +131,10 @@
   function arches(k, l, n) { var A = [], b = l / n; for (var i = 0; i < n; i++) A.push(k.arch((i + 0.5) * b, 0, b - 1.15, 2.3, 11, 1.7)); k.face(-l / 2, 0, l / 2, 0, 0, [0, 0, l, 0, l, 4.8, 0, 4.8], A, 'fiOld', { off: 0.7, deep: 0.55, noFoot: true }); k.quad([-l / 2, 4.8, 0], [-l / 2, 4.8, 0.7], [l / 2, 4.8, 0.7], [l / 2, 4.8, 0], 'fiWht', { n: [0, 1, 0] }); }
 
   // ------------------------------------------------------------------ the bridge's approach at 59th Street (1909): bridges.js has the roadway; this is the granite round it. off and s as in bridges.js
-  S('qmStone', { kind: 0, tex: 'stone', wall: '#8f8d86', bay: 3, fh: 1, jw: 1.5, jh: 0.55, rough: 0.92, grit: 0.9 }); S('qmCut', { kind: 0, tex: 'stone', wall: '#9c9a92', rough: 0.85 }); S('qmRing', { kind: 0, tex: 'stone', wall: '#82807a', rough: 0.95, grit: 0.9 }); S('qmTile', { kind: 2, bay: 0.42, fh: 0.42, w: 0.24, h: 0.24, tex: 'stucco', wall: '#a9b4ba', sp: '#3a4348', rough: 0.5 });
+  S('qmStone', { kind: 0, tex: 'stone', wall: '#7f7c74', bay: 3, fh: 1, jw: 1.5, jh: 0.55, rough: 0.92, grit: 0.9 }); S('qmCut', { kind: 0, tex: 'stone', wall: '#8b887e', rough: 0.85 }); S('qmRing', { kind: 0, tex: 'stone', wall: '#716e67', rough: 0.95, grit: 0.9 }); S('qmTile', { kind: 2, bay: 0.42, fh: 0.42, w: 0.24, h: 0.24, tex: 'stucco', wall: '#a9b4ba', sp: '#3a4348', rough: 0.5 });
   S('qmPost', { kind: 0, tex: 'stucco', wall: '#aca28c', rough: 0.6, grit: 0.4 }); S('qmBeam', { kind: 0, tex: 'stucco', wall: '#45423d', rough: 0.7, grit: 0.4 }); S('qmSash', { kind: 0, tex: 'stucco', wall: '#24342e', rough: 0.55 }); S('qmMaroon', { kind: 0, tex: 'stucco', wall: '#5d2026', rough: 0.45, grit: 0.2 }); S('qmGlobe', { kind: 4, tex: 'stucco', wall: '#fff0cf', sp: '#d9d6ca', glow: 2.2, grit: 0 });
-  S('qmFence', { kind: 0, tex: 'stucco', wall: '#2c5a41', rough: 0.8, grit: 0.5 }); S('qmPale', { kind: 0, tex: 'concrete', wall: '#9d9a92', rough: 0.9 }); S('qmDark', { kind: 0, tex: 'concrete', wall: '#5b5e61', rough: 0.85 });
-  var OFF = 15.2, FROM = 100, TO = 262, AV = [125.5, 159.3], H0 = 172, BAY = 8.2, NB = 10, UP1 = 289, TOPH = 1.35, SPR = 2.3, RISE = 2.65, AW = 6.2;
+  S('qmVault', { kind: 0, tex: 'brickbuff', wall: '#8c8374', rough: 0.8, grit: 0.7 }); S('qmFence', { kind: 0, tex: 'stucco', wall: '#2c5a41', rough: 0.8, grit: 0.5 }); S('qmPale', { kind: 0, tex: 'concrete', wall: '#9d9a92', rough: 0.9 }); S('qmDark', { kind: 0, tex: 'concrete', wall: '#5b5e61', rough: 0.85 });
+  var OFF = 15.2, FROM = 100, TO = 262, AV = [125.5, 159.3], H0 = 172, BAY = 8.2, NB = 10, UP1 = 289, TOPH = 1.35, SPR = 3.55, RISE = 3, AW = 6.2;
   // The upper level, as the laser scan of 2017 has it: from Second Avenue's side two roads of their own with open steel between them, the south one down to
   // East 58th Street, the north one over East 61st and down before 62nd; from JOIN on they are one deck. [x, z, height over the street] of each one's middle
   var JOIN = 205, UW = 4.3, UPPER = {
@@ -209,6 +212,11 @@
         [1, -1].forEach(function (m) { var q = W.at(272), p = W.p(q, m * 18.6), y = q.y; k.lathe(p[0], p[2], [[3.3, 0], [3.3, y + 0.6], [3.9, y + 1.2], [3.9, y + 1.8], [2.7, y + 1.9], [2.7, y + 6.6], [3.4, y + 7.1], [3.4, y + 7.7], [2.8, y + 7.8], [2.6, y + 9], [1.7, y + 10.2], [0.6, y + 10.8], [0.5, y + 11.6], [0, y + 12.2]], 14, 'qmCut'); k.solid(p[0], p[2], 2.8, 2.8, 0, y + 7); });
         // solid: the hall, its ends, the piers of the great arch
         for (s = 161; s < TO; s += 20.2) { var t = Math.min(TO, s + 20.2), z = W.at((s + t) / 2); k.solids.push({ x: z.x, z: z.z, hx: OFF, hz: (t - s) / 2, y0: 0, y1: Y(s) - 2, yaw: z.yaw, mat: 'stone' }); } z = W.at((FROM + AV[0]) / 2); [-1, 1].forEach(function (m) { var p = W.p(z, m * (OFF - 0.4)); k.solids.push({ x: p[0], z: p[2], hx: 0.4, hz: (AV[0] - FROM) / 2, y0: 0, y1: 3, yaw: z.yaw, mat: 'stone' }); });
+        // the vault over the avenue: thin brown tiles laid like brick, between broad ribs of stone (the rough shape: arcade() in bridges.js, whose curve this follows)
+        var ps = RP.Bridges.posts(W, 70, 281, 18, 4.6), mid = (AV[0] + AV[1]) / 2; for (i = 1; i < ps.length; i++) if (ps[i - 1] < mid && ps[i] > mid) {
+          var l = ps[i] - ps[i - 1], vy = Math.min(W.at(ps[i - 1]).y, W.at(ps[i]).y) - 1.2, vr = Math.min(l / 2 - 1.6, vy - 2.6), C = []; for (s = 0; s <= 10; s++) { t = PI * (1 - s / 10); z = W.at((ps[i] + ps[i - 1]) / 2 + Math.cos(t) * (l / 2 - 1.5)); z.y = vy - vr - 0.46 + Math.sin(t) * vr; C.push(z); }
+          k.sweep(C, [[W.hw - 0.3, 0], [-W.hw + 0.3, 0]], 'qmVault'); [-14, -7, 0, 7, 14].forEach(function (o) { k.sweep(C, [[o + 0.65, 0], [o + 0.65, -0.42], [o - 0.65, -0.42], [o - 0.65, 0]], 'qmCut'); [C[0], C[10]].forEach(function (c, e) { k.at(c.x, c.z, c.yaw); k.box(o, e ? -0.2 : 0.2, 1.3, 0.7, 0, c.y + 0.2, 'qmCut', { plain: true, top: null }); k.at(); }); });
+        }
         kiosk(k);
       },
       detail: [function (k) {
@@ -222,7 +230,7 @@
           for (i = 0; i < NB; i++) {
             x = u(H0 + (i + 0.5) * BAY); var t = Y(H0 + (i + 0.5) * BAY) - 0.55, r = AW / 2, P = [], a; lintel(k, x, SPR, AW, RISE, 0.62, 0.14, 10); V.slab(k, x - BAY / 2 - 0.45, x - BAY / 2 + 0.45, 0, t + 0.3, 0.28, 'qmCut');
             P.push([x + 3.55, SPR + 1.7, 0.05], [x + 3.55, t, 0.05], [x - 3.55, t, 0.05], [x - 3.55, SPR + 1.7, 0.05]); for (j = 0; j <= 8; j++) { a = PI * (1 - (0.17 + 0.66 * j / 8)); P.push([x + Math.cos(a) * (r + 0.72), SPR + Math.sin(a) * (RISE + 0.72), 0.05]); } k.poly(P, 'qmTile', { n: [0, 0, 1], win: true });
-            [-0.5, 0, 0.5].forEach(function (f) { V.slab(k, x + f * r - 0.07, x + f * r + 0.07, 0, SPR + RISE * Math.sqrt(1 - f * f), -0.55, 'qmSash', { z0: -0.75, top: false }); }); [0.05, 1.05, SPR + 0.1, 3.7].forEach(function (y, n) { var ww = y > SPR ? r * Math.sqrt(1 - Math.pow((y - SPR) / RISE, 2)) : r; V.slab(k, x - ww, x + ww, y - 0.06, y + (n === 2 ? 0.24 : 0.06), -0.52, 'qmSash', { z0: -0.75, under: true }); });
+            [-0.5, 0, 0.5].forEach(function (f) { V.slab(k, x + f * r - 0.07, x + f * r + 0.07, 0, SPR + RISE * Math.sqrt(1 - f * f), -0.55, 'qmSash', { z0: -0.75, top: false }); }); [0.05, 1.9, SPR + 0.1, 5.1].forEach(function (y, n) { var ww = y > SPR ? r * Math.sqrt(1 - Math.pow((y - SPR) / RISE, 2)) : r; V.slab(k, x - ww, x + ww, y - 0.06, y + (n === 2 ? 0.24 : 0.06), -0.52, 'qmSash', { z0: -0.75, under: true }); });
           }
           V.slab(k, u(H0 + NB * BAY) - 0.45, u(H0 + NB * BAY) + 0.45, 0, Y(H0 + NB * BAY) - 0.25, 0.28, 'qmCut');
           for (x = 0.4; x < TO - FROM; x += 0.95) { var yy = Y(m > 0 ? FROM + x : TO - x); V.slab(k, x - 0.16, x + 0.16, yy + 0.02, yy + 0.62, 0.42, 'qmCut', { top: false }); }
@@ -242,7 +250,7 @@
     for (i = 0; i <= nx; i++) q(x0 + i * dx - g, x0 + i * dx + g, z0 - g, z1 + g, 'qmPale'); for (i = 0; i < nx; i++) for (j = 0; j <= nz; j++) { q(x0 + i * dx + g, x0 + (i + 1) * dx - g, z0 + j * dz - g, z0 + j * dz + g, 'qmPale'); if (j < nz) q(x0 + i * dx + g, x0 + (i + 1) * dx - g, z0 + j * dz + g, z0 + (j + 1) * dz - g, 'qmDark'); }
     // steps up to the terrace, with rails, between two planters
     E.front(k, 'w', TE[0], -1153.3); k.steps(0, 0, 11.5, TY, 4, 'qmCut', 0.36); [-5.5, 0, 5.5].forEach(function (x) { k.tube([[x, 0.15, 1.5], [x, 1.1, 1.5], [x, 1.6, 0.05], [x, TY, 0.05]], 0.03, 4, 'fiBlk'); }); k.at(); for (i = 0; i < 4; i++) k.solid(TE[0] - 0.36 * (i + 0.5), -1153.3, 0.18, 5.75, 0, TY * (4 - i) / 4);
-    [[1672.6, -1162.6, 9.4, 1.7], [1675.8, -1144.6, 2.6, 4.6]].forEach(function (p) { k.box(p[0], p[1], p[2], p[3], 0, 0.75, 'qmCut', { plain: true, top: 'soil' }); k.solid(p[0], p[1], p[2] / 2, p[3] / 2, 0, 0.9); var n = Math.round(Math.max(p[2], p[3]) / 1.5), al = p[2] > p[3]; for (i = 0; i < n; i++) { var t = ((i + 0.5) / n - 0.5) * (al ? p[2] : p[3]), h = 1.5 + r() * 0.8, X = p[0] + (al ? t : 0), Z = p[1] + (al ? 0 : t); k.lathe(X, Z, [[0.62, 0.75], [0.7, 1.0], [0.42, 0.75 + h * 0.55], [0, 0.75 + h]], 7, 'hedge'); } });
+    [[1672.6, -1162.6, 9.4, 1.7], [1675.8, -1144.6, 2.6, 4.6]].forEach(function (p) { k.box(p[0], p[1], p[2], p[3], 0, 0.75, 'qmCut', { plain: true, top: 'soil' }); k.solid(p[0], p[1], p[2] / 2, p[3] / 2, 0, 0.9); var n = Math.round(Math.max(p[2], p[3]) / 1.5), al = p[2] > p[3]; for (i = 0; i < n; i++) { var t = ((i + 0.5) / n - 0.5) * (al ? p[2] : p[3]), h = 1.5 + r() * 0.8, X = p[0] + (al ? t : 0), Z = p[1] + (al ? 0 : t); k.shrub(X, Z, 0.75, 0.72, h, 'hedge', 8); } });
     [[1664.2, -1161.6], [1664.2, -1142.6], [1676.6, -1160.4]].forEach(function (p) { globe(k, p[0], p[1], 0.15); });
     // the pavilion's posts, bars, doors and sign
     [['s', (KX[0] + KX[1]) / 2, KZ[1], KX[1] - KX[0]], ['n', (KX[0] + KX[1]) / 2, KZ[0], KX[1] - KX[0]], ['w', KX[0], (KZ[0] + KZ[1]) / 2, KZ[1] - KZ[0]], ['e', KX[1], (KZ[0] + KZ[1]) / 2, KZ[1] - KZ[0]]].forEach(function (f, n) {

@@ -103,12 +103,15 @@ pete radio: Oh, thank goodness.
 pete radio: Subject reacquired! He came back! He actually came back!
   > ¡Sujeto recuperado! ¡Volvió! ¡De verdad volvió!
 
-== spot1 chat
-fenn radio: That's one. He's ordering lunch. He's ordering it on the emergency channel.
-  > Va uno. Está pidiendo el almuerzo. Lo pide por el canal de emergencias.
-== spot2 chat
-fenn radio: Two. I've got their numbers now. They change them every week. To the next number.
-  > Dos. Ya tengo sus claves. Las cambian cada semana. Al número siguiente.
+== near0 chat
+fenn radio: That's the park done. It's on the sled dog. He's ordering lunch. On the emergency channel.
+  > Listo el parque. Lo puse en el perro de trineo. Está pidiendo el almuerzo. Por el canal de emergencias.
+== near1 chat
+fenn radio: That's the bridge. I've got their code now. They change it every week. To the next number.
+  > Listo el puente. Ya tengo su clave. La cambian cada semana. Al número siguiente.
+== near2 chat
+fenn radio: That's the gate. Eight streets meet there. He's asked the office which one's forward.
+  > Lista la puerta. Ahí se juntan ocho calles. Le preguntó a la oficina cuál es para adelante.
 == spot3 story
 fenn radio: Three. I'm in. I can hear all of Bastion. It's so sad in here.
   > Tres. Ya entré. Oigo a todo Bastion. Qué triste es esto.
