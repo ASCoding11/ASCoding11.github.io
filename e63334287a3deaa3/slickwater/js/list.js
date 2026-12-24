@@ -311,6 +311,7 @@
       city/landmarks/lowereastcorners
       city/landmarks/lowereastbeside
       city/landmarks/lowereastchina
+      city/landmarks/lowereastmore
       city/landmarks/lowereastneon
       city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch

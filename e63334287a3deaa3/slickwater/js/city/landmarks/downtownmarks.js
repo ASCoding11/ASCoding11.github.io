@@ -408,7 +408,7 @@
   } });
 
   // ------------------------------------------------------------------ the synagogue in Pike Street (1904; LP-1960): two square towers, a stair from either side to a porch of three arches; today a temple, a shop below
-  F('mPkP', '#b9ad94', { jw: 1.3, jh: 0.5 }); T('mPkS', '#8a5b4b', { bay: 4, w: 1, h: 2 }, 'brick');
+  F('mPkP', '#b9ad94', { jw: 1.3, jh: 0.5 }); T('mPkS', '#8a5b4b', { bay: 4, w: 1, h: 2 }, 'brick'); F('mPkR', '#5d2c28');
   var PK = { x: 1899.7 - 10.15, z: 4574.6 + 7.6, yaw: Math.atan2(-0.82, 0.573), w: 16.2 };
   function twin(k, x, y, w, h, z) { arched(k, x, y, w, h, z, 'mPkP', 'mPkP'); k.box(x, z + 0.16, 0.16, 0.16, y, y + h, 'mPkP', P0); [-1, 1].forEach(function (q) { arched(k, x + q * w / 4, y, w / 2 - 0.5, h, z + 0.05, 'mPkP', 'mPane'); }); }
   L.town('pike13', { near: 170, shell: function (k) {
@@ -419,7 +419,7 @@
     k.box(0, 2, 6.4, 2, 0, 2.7, 'mPkP', { plain: true }); k.solid2(0, 2, 3.2, 1, 0, 2.7); [-1, 1].forEach(function (q) { for (var i = 0; i < 15; i++) { var x = q * (3.2 + 0.28 * (i + 0.5)), y = 2.7 * (15 - i) / 16; k.box(x, 2.1, 0.28, 1.7, 0, y, 'mPkP', { plain: true }); k.solid2(x, 2.1, 0.14, 0.85, 0, y); } }); k.at(); k.flood = null;
   }, detail: function (k) {
     var i, W = PK.w / 2 - 2.2; k.flood = ['#ffe9c8', 0.55, 0.5, 0, 20]; k.at(PK.x, PK.z, PK.yaw); [2.7, 8.6].forEach(function (y) { k.box(0, 0.4, 7.4, 0.25, y, y + 0.35, 'mPkP', PU); [-1, 1].forEach(function (q) { k.box(q * W, 1.15, 4.5, 0.25, y, y + 0.35, 'mPkP', PU); }); });
-    [-2.1, 0, 2.1].forEach(function (x) { arched(k, x, 2.75, 1.7, 3.2, 0.36, 'mPkP', 'mRed'); k.quad([x - 0.7, 2.75, 0.6], [x + 0.7, 2.75, 0.6], [x + 0.7, 5.6, 0.6], [x - 0.7, 5.6, 0.6], 'mRed', P0); arched(k, x, 0.05, 1.5, 1.5, 2.98, 'mPkP', 'mPane'); }); [-3.15, -1.05, 1.05, 3.15].forEach(function (x) { k.column(x, 0.85, 0.17, 2.7, 6, 'mPkP', { order: 1, n: 8 }); });
+    [-2.1, 0, 2.1].forEach(function (x) { arched(k, x, 2.75, 1.7, 3.2, 0.36, 'mPkP', 'mPkR'); k.quad([x - 0.7, 2.75, 0.6], [x + 0.7, 2.75, 0.6], [x + 0.7, 5.6, 0.6], [x - 0.7, 5.6, 0.6], 'mPkR', P0); arched(k, x, 0.05, 1.5, 1.5, 2.98, 'mPkP', 'mPane'); }); [-3.15, -1.05, 1.05, 3.15].forEach(function (x) { k.column(x, 0.85, 0.17, 2.7, 6, 'mPkP', { order: 1, n: 8 }); });
     [-1, 1].forEach(function (q) { k.lion(q * 2.7, 2.72, 1.6, 0.9, 'mPkP'); [-1, 1].forEach(function (r) { k.quad([q * W + r * 0.6 - 0.45, 9.5, 1.14], [q * W + r * 0.6 + 0.45, 9.5, 1.14], [q * W + r * 0.6 + 0.45, 11.3, 1.14], [q * W + r * 0.6 - 0.45, 11.3, 1.14], 'winBig'); }); k.box(q * W, 1.18, 2.6, 0.2, 11.35, 11.6, 'mPkP', PU); k.box(q * W, 1.18, 2.6, 0.2, 9.2, 9.45, 'mPkP', PU);
       k.box(q * 7.6, 2.1, 0.5, 0.5, 0, 1.7, 'mPkP', P0); k.pyr(q * 7.6, 2.1, [[0.36, 1.7], [0.02, 2.1]], 'mPkP'); k.tube([[q * 7.5, 1.35, 2.95], [q * 3.2, 3.6, 2.95]], 0.09, 5, 'mPkP'); for (i = 0; i < 9; i++) { var x = q * (3.4 + i * 0.48), y = 2.7 - 2.6 * (Math.abs(x) - 3.2) / 4.2; k.lathe(x, 2.95, [[0.09, y - 0.1], [0.06, y + 0.4], [0.1, y + 0.75]], 5, 'mPkP'); }
       [W].forEach(function (c) { for (i = 0; i < 4; i++) arched(k, q * c + (i - 1.5) * 1, 16, 0.6, 1, 1.02, 'mPkP', 'mPkP'); for (i = 0; i < 8; i++) k.box(q * c + (i - 3.5) * 0.52, 1.18, 0.24, 0.2, 14.7, 15.1, 'mPkP', PU); k.box(q * c, 1.2, 4.5, 0.26, 15.1, 15.4, 'mPkP', PU); }); });

@@ -66,3 +66,16 @@
 1582	263 HENRY STREET	ok
 1580	39 ESSEX STREET	ok
 1569	97 BOWERY	ok, roughly
+1410	90 RIVINGTON STREET	fixed: built or painted after the photograph
+1506	130 BOWERY	fixed: built or painted after the photograph
+1614	70 MULBERRY STREET	fixed: built or painted after the photograph
+1622	4 DOYERS STREET	fixed: built or painted after the photograph
+1629	13 PIKE STREET	fixed: built or painted after the photograph
+1660	82 RUTGERS SLIP	fixed: built or painted after the photograph
+1414	106 RIDGE STREET	fixed: colours
+1515	242 BROOME STREET	fixed: bronze metal
+1576	59 ORCHARD STREET	fixed: colour
+1581	13 ESSEX STREET	fixed: colour
+1573	38 ELDRIDGE STREET	fixed: colour
+1411	121 LUDLOW STREET	ok, roughly
+1315	306 BOWERY	ok, roughly: the photograph shows a red row house

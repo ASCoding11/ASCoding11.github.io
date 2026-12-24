@@ -16,7 +16,7 @@
   var L = RP.Landmarks, S = L.style, V = RP.Villages, E = RP.LowerEast, P0 = { plain: true };
 
   // ------------------------------------------------------------------ looks
-  var WALLS = { red: ['brick', '#7a5145'], phil: ['brick', '#86493c'], deep: ['brick', '#5f423b'], orange: ['brick', '#946a55'], barn: ['brick', '#74382f'], buff: ['brickbuff', '#a5967c'], tan: ['brickbuff', '#8d7a63'], ochre: ['brickbuff', '#a08457'], brown: ['brick', '#5a4539'], greybrick: ['brickbuff', '#86847d'],
+  var WALLS = { red: ['brick', '#7a5145'], phil: ['brick', '#86493c'], rust: ['brick', '#884332'], deep: ['brick', '#5f423b'], orange: ['brick', '#946a55'], barn: ['brick', '#74382f'], buff: ['brickbuff', '#a5967c'], tan: ['brickbuff', '#8d7a63'], ochre: ['brickbuff', '#a08457'], brown: ['brick', '#5a4539'], greybrick: ['brickbuff', '#86847d'],
     white: ['brick', '#c2bfb5'], cream: ['brick', '#b8ab8c'], grey: ['brick', '#8b8d8a'], dark: ['brick', '#47494b'], pink: ['brick', '#b08d80'], blue: ['brick', '#6f7f8a'], green: ['brick', '#58695b'], yellow: ['brickbuff', '#b0a178'], lime: ['stone', '#b9ae98'], brownstone: ['stone', '#695045'], mint: ['brick', '#8fae9e'], iron: ['stucco', '#50647a'], slate: ['brick', '#8c95a0'], sky: ['brick', '#6fa3bd'] };
   Object.keys(WALLS).forEach(function (c) {
     var w = WALLS[c], n = 'le_' + c, pale = /buff|tan|ochre|white|cream|lime|yellow|pink|mint|slate|sky/.test(c);

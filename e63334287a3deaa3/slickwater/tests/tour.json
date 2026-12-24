@@ -1026,5 +1026,11 @@
 {"area": "chelsea", "name": "381 Park Avenue South", "at": [888, 2, 1424, 130, 28]},
 {"area": "chelsea", "name": "78 and 81 Irving Place", "at": [1056, 2, 2066, 150, 14]},
 {"area": "chelsea", "name": "246 to 258 Tenth Avenue", "at": [-828, 2, 1622, 75, 10]},
+{"area": "lowereast", "name": "The savings bank on the Bowery: under the coffered vault", "at": [1428, 1.7, 4173, 265, 22]},
+{"area": "lowereast", "name": "The post office in Doyers Street", "at": [1437, 1.7, 4740, 310, 6]},
+{"area": "lowereast", "name": "13 Pike Street, pale grey", "at": [1880, 1.7, 4595, 45, 16]},
+{"area": "lowereast", "name": "The school at Mulberry and Bayard after its fire", "at": [1291, 1.7, 4642, 330, 18]},
+{"area": "lowereast", "name": "90 Rivington, pink awning", "at": [1788, 1.7, 3799, 0, 14]},
+{"area": "lowereast", "name": "82 Rutgers Slip from above the drive", "at": [2230, 30, 4900, 350, 2]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

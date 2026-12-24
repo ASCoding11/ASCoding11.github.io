@@ -37,6 +37,7 @@
   E.WALLS.estatered = ['brick', RP.Walls.brick('#a1857b'), '#c4b79e'];
   E.NEW = E.NEW.filter(function (r) { return !(E.OUT && E.OUT[r[0]]); });
   E.ROWS.forEach(function (G) { G.forEach(function (r) { if (r[0] === '59 East Broadway') E.NEW.push([r[0], r[1], r[2], r[3], r[4], 'bluemirror', 'glass', 7, [r[12][0]], 3.2, 4.4, 2005, [], '']); }); });   // (mirror glass from top to bottom)
+  E.WALLS.bronzeskin = ['stucco', '#7f6a52', '#5d5145']; E.NEW.forEach(function (r) { if (r[0] === '242 Broome' && r[2] > 4010) r[5] = 'bronzeskin'; });      // (its folded metal skin)
   E.NEW.forEach(function (r) { var m = MEND[r[0]]; if (m && E.WALLS[m[0]]) { r[5] = m[0]; r[6] = m[1]; } });
   E.NEW.forEach(function (r) { if (r[6] === 'pray' && holy(r)[0] === 'bath') r[5] = 'limestone'; style(r, lookOf(r)); });      // (now: the table of styles is made once)
   // how high the wall over a street side goes on in the same plane (many houses have a low wing at the back, so that their first level is only a floor high)
