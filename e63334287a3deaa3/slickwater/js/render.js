@@ -100,13 +100,13 @@
   function lowToneMapping() {
     var tm = [
       'vec3 CustomToneMapping( vec3 color ) {',
-      '\tvec3 x = color * toneMappingExposure; float l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );',
-      '\tx *= mix( 1.35, 1.0, smoothstep( 0.012, 0.09, l0 ) ); x = max( mix( vec3( l0 ), x, 1.08 ), 0.0 );',
+      '\tfloat pk = floor( toneMappingExposure / 8.0 ); vec3 x = color * ( toneMappingExposure - pk * 8.0 ); pk /= 63.0; float l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );',
+      '\tx *= mix( mix( 1.35, 1.05, pk ), 1.0, smoothstep( 0.012, 0.09, l0 ) ); x = max( mix( vec3( l0 ), x, 1.08 ), 0.0 );',
       '\tfloat m = max( x.r, max( x.g, x.b ) ); vec4 y = vec4( x, m ), k = clamp( ( y * ( 2.51 * y + 0.03 ) ) / ( y * ( 2.43 * y + 0.59 ) + 0.14 ), 0.0, 1.0 );',
       '\tvec3 c = mix( k.rgb, x / max( m, 1e-5 ) * k.a, 0.4 ); float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );',
-      '\tc = mix( vec3( l ), c, 1.0 - 0.22 * smoothstep( 0.6, 1.0, l ) ); c += vec3( -0.003, 0.002, 0.008 ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) );',
-      '\tc *= mix( vec3( 1.0 ), vec3( 1.04, 1.0, 0.95 ), smoothstep( 0.45, 1.0, l ) );',
-      '\tc = clamp( ( sqrt( max( c, 0.0 ) ) - 0.5 ) * 1.05 + 0.5, 0.0, 1.0 ); c *= c;',   // (the contrast, on the picture as seen: a square root stands in for the screen's curve)
+      '\tc = mix( vec3( l ), c, 1.0 - 0.22 * smoothstep( 0.6, 1.0, l ) ); c += vec3( -0.003, 0.002, 0.008 ) * ( 1.0 - pk ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) );',
+      '\tc *= mix( vec3( 1.0 ), mix( vec3( 1.04, 1.0, 0.95 ), vec3( 1.0 ), pk ), smoothstep( 0.45, 1.0, l ) );',
+      '\tc = clamp( ( sqrt( max( c, 0.0 ) ) - 0.5 ) * mix( 1.05, 1.18, pk ) + 0.5, 0.0, 1.0 ); c *= c;',   // (the contrast, on the picture as seen: a square root stands in for the screen's curve)
       '\treturn clamp( c, 0.0, 1.0 );',
       '}'].join('\n');
     var tp = T.ShaderChunk.tonemapping_pars_fragment, ti = tp.indexOf('vec3 CustomToneMapping'), te = ti >= 0 ? tp.indexOf('}', ti) : -1;
@@ -175,16 +175,19 @@
     [-4, { exp: 1.18, lift: 1.15, sat: 1.08, cool: [-0.004, 0.001, 0.014], warm: [1.04, 1.0, 0.95], con: 1.08, vig: 0.26, bloom: 0.18, glow: 1.1, hue: 0.45 }],
     [1, { exp: 1.08, lift: 1.15, sat: 1.08, cool: [-0.004, 0.002, 0.012], warm: [1.05, 1.0, 0.93], con: 1.08, vig: 0.24, bloom: 0.14, glow: 1.4, hue: 0.45 }],
     [12, { exp: 0.92, lift: 1.3, sat: 1.08, cool: [-0.004, 0.002, 0.010], warm: [1.04, 1.0, 0.95], con: 1.05, vig: 0.22, bloom: 0.12, glow: 1.5, hue: 0.4 }],
-    [35, { exp: 0.86, lift: 1.4, sat: 1.08, cool: [-0.002, 0.002, 0.006], warm: [1.03, 1.0, 0.96], con: 1.035, vig: 0.2, bloom: 0.1, glow: 1.6, hue: 0.35 }]
+    [35, { exp: 0.86, lift: 1.4, sat: 1.08, cool: [-0.002, 0.002, 0.006], warm: [1.0, 1.0, 1.0], con: 1.035, vig: 0.2, bloom: 0.1, glow: 1.6, hue: 0.35 }]
   ];
   var _look = { cool: [0, 0, 0], warm: [1, 1, 1] };
   R.look = _look;
+  // Daylight out of doors has more punch than the table says: beside photographs of the same corners (tools/photos/pairs.py tone) ours was milky, its darkest tenth
+  // at .41 where theirs is at .32. So by day the lift goes and the contrast grows, but not under rain clouds, not indoors and not in the evening. [lift, contrast]
+  R.PUNCH = [0.88, 1.225]; R.punch = 0;
   R.grade = function (el, W) {   // (called by RP.Sky.update)
     var L = R.LOOK, i = 1, j, a, b, k; while (i < L.length - 1 && el > L[i][0]) i++;
     k = Math.max(0, Math.min(1, (el - L[i - 1][0]) / (L[i][0] - L[i - 1][0]))); a = L[i - 1][1]; b = L[i][1];
     for (j = 0; j < K.length; j++) _look[K[j]] = a[K[j]] + (b[K[j]] - a[K[j]]) * k;
     for (j = 0; j < 3; j++) { _look.cool[j] = a.cool[j] + (b.cool[j] - a.cool[j]) * k; _look.warm[j] = a.warm[j] + (b.warm[j] - a.warm[j]) * k; }
-    if (W && W.grade) W.grade(_look);
+    if (W && W.grade) W.grade(_look); k = Math.max(0, Math.min(1, (el - 2) / 12)); R.punch = k * k * (3 - 2 * k) * (1 - Math.min(1, 1.45 * RP.Sky.cloud.gloom)); for (j = 0; j < 3; j++) _look.cool[j] *= 1 - R.punch;
     if (R.post) R.post.look(_look);
   };
   // the old names for a time of day, for scenes that ask for one: they set the clock
@@ -399,7 +402,8 @@
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
     RP.Sky.rooms(R.camera.position, dt);
-    var eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside); if (P) P.fin.uniforms.uExp.value = eye; else r.toneMappingExposure = eye * 0.9;
+    var eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside); var pk = R.punch * (1 - RP.Sky.inside);
+    if (P) { var fu = P.fin.uniforms; fu.uExp.value = eye; fu.uLift.value = _look.lift + (R.PUNCH[0] - _look.lift) * pk; fu.uCon.value = _look.con + (R.PUNCH[1] - _look.con) * pk; } else r.toneMappingExposure = eye * 0.9 + 8 * Math.round(pk * 63);   // (Low has no final pass: the punch rides along in whole eights)
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
       // ../autores.js changes the drawing size by itself when frames drop: the targets follow it

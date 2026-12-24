@@ -411,7 +411,7 @@
     '  if (kind == 7.0) { float hg; wall = roofTop(floor(vL.rgb * 255.0 + 0.5) / 255.0, int(vL.a * 63.75 + 0.5), P.xz, true, fRough, hg); wall *= mix(1.0, 0.68, uWet); fRough = mix(fRough, 0.30, uWet * 0.6); nt = vec2(0.0); }',   // (a flat roof, like the City's: ground.js)
     '  fN = normalize(fN + (Tn * nt.x + Bn * nt.y)); fCol = wall * (1.0 - wGlass);',
     '  if (kind != 7.0) fEmi += fCol * vL.rgb * vL.a * uNight * 0.5;',
-    '  if (wGlass > 0.002) { float c = 1.0 - clamp(dot(V, nG), 0.0, 1.0); c *= c; float Fr = A4.x + (1.0 - A4.x) * c * c; fCol += wGlass * (1.0 - Fr) * cBl * mix(vec3(1.0), gT, 0.5); vec3 m = cityMirror(P, reflect(-V, nG), 0.0); fEmi += wGlass * (Fr * m * gT + (1.0 - Fr) * cGlass * mix(vec3(1.0), gT, 0.5));',
+    '  if (wGlass > 0.002) { float c = 1.0 - clamp(dot(V, nG), 0.0, 1.0); c *= c; float Fr = A4.x + (1.0 - A4.x) * c * c; fCol += wGlass * (1.0 - Fr) * cBl * mix(vec3(1.0), gT, 0.5); vec3 m = paneMirror(cityMirror(P, reflect(-V, nG), 0.0), c * c); fEmi += wGlass * (Fr * m * gT + (1.0 - Fr) * cGlass * mix(vec3(1.0), gT, 0.5));',
     // the low sun in single panes (facade.js)
     '    if (uSunDir.y > 0.0 && uSunDir.y < 0.36) { vec3 r2 = reflect(-V, normalize(N + Tn * gLean.x + Bn * gLean.y)); float s1 = smoothstep(5.0e-4, 1.2e-4, 1.0 - dot(r2, uSunDir)), s2 = 0.12 * exp((dot(reflect(-V, N), uSunDir) - 1.0) * 900.0), s = mix(s1, s2, gLean.z) * smoothstep(0.36, 0.20, uSunDir.y);',
     '      if (s > 0.002) fEmi += wGlass * (Fr + 0.08) * uSunC * s * 70.0 * citySun(P, N); } }',
