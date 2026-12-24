@@ -154,15 +154,22 @@ run({
   async who(b) {
     const p = await open(b), r = await p.evaluate(() => {
       const t = __RP__, G = RP.G, m = G.mission, tl = m.tl, P = G.player, o = { looks: [], said: [] }; RP.on('sub', s => o.said.push(s));
-      const shape = c => { let hat = false, bag = false; c.actor.root.traverse(x => { if (x.isMesh && x.userData.is === 'hat') hat = true; if (x.isMesh && x.userData.is === 'case') bag = true; }); return { hat, bag, long: c.body !== 'civm3' && !/^civf/.test(c.body) }; };
+      // bare shins? Read from the body itself, not from its name: skin has much more red than green in it, khaki hardly any more (its lightness is no help)
+      const legs = {}, bare = c => {
+        if (c.body in legs) return legs[c.body]; let B; c.actor.root.traverse(x => { if (x.name === 'Body') B = x; }); const g = B.geometry.attributes, map = [].concat(B.material)[0].map, w = map.image.width, h = map.image.height, k = new OffscreenCanvas(w, h).getContext('2d'); k.drawImage(map.image, 0, 0); map.updateMatrix();
+        const px = k.getImageData(0, 0, w, h).data, v = new THREE.Vector2(), L = { calf: [], hand: [] };
+        for (let i = 0; i < g.uv.count; i++) for (let j = 0; j < 4; j++) if (g.skinWeight.getComponent(i, j) > 0.9) { const n = L[B.skeleton.bones[g.skinIndex.getComponent(i, j)].name.split('_')[0]]; if (!n) continue; v.set(g.uv.getX(i), g.uv.getY(i)).applyMatrix3(map.matrix); const o = (Math.floor(v.y * h) * w + Math.floor(v.x * w)) * 4; n.push(px[o] / Math.max(1, px[o + 1])); }
+        const mid = A => A.sort((a, b) => a - b)[A.length >> 1]; return legs[c.body] = Math.abs(mid(L.calf) - mid(L.hand)) < 0.15;
+      };
+      const shape = c => { let hat = false, bag = false; c.actor.root.traverse(x => { if (x.isMesh && x.userData.is === 'hat') hat = true; if (x.isMesh && x.userData.is === 'case') bag = true; }); return { hat, bag, long: !/^civf/.test(c.body) && !bare(c) }; };
       G.civilians.forEach(c => { if (c !== tl.aud) { const s = shape(c); o.looks.push([c === tl.him ? 'him' : c.no ? 'like' : 'crowd', s.hat && s.bag && s.long, s.hat + s.bag + s.long]); } });
       const stand = (c, tl) => { const P = G.player; for (let k = 0; k < 12; k++) { P.pos.set(c.pos.x + Math.cos(k * 0.52) * 4, c.pos.y, c.pos.z + Math.sin(k * 0.52) * 4); P.pos.y = RP.W.ground(P.pos.x, P.pos.z, 3).y; tl.safe = 0; for (let i = 0; i < 4; i++) { RP.Cam.yaw = Math.atan2(c.pos.x - P.pos.x, c.pos.z - P.pos.z); t.step(4); } if (tl.eyed === c) return; } };   // (from a side with nobody and nothing between)
       const at = c => { stand(c, tl); const mine = tl.eyed === c, pr = RP.HUD.interact; t.press('interact', true); t.step(1); t.press('interact', false); t.step(3); return [mine, pr, m.step, tl.found]; };
-      G.civilians.filter(c => !c.brain).forEach(c => { c.brain = () => {}; }); o.wrong = G.civilians.filter(c => c.no).map(c => at(c).concat(o.said[o.said.length - 1] === c.no)); o.goal = RP.Goals.has('tail', 'eye'); o.right = at(tl.him); o.step = m.step; o.after = RP.Goals.has('tail', 'eye');
+      G.civilians.filter(c => !c.brain).forEach(c => { c.brain = () => {}; }); o.wrong = G.civilians.filter(c => c.no).map(c => at(c).concat(o.said[o.said.length - 1] === c.no)); o.goal = RP.Goals.has('tail', 'eye'); o.right = at(tl.him); o.step = m.step; o.after = RP.Goals.has('tail', 'eye'); o.legs = legs;
       RP.save.goals = undefined; t.start('tail'); const m2 = G.mission; m2.tl.aud.pos.y = 13; const him = m2.tl.him; P2(); function P2() { stand(him, m2.tl); t.press('interact', true); t.step(1); t.press('interact', false); t.step(3); } o.first = [G.mission.step, RP.Goals.has('tail', 'eye')];
       t.start('tail'); G.player.godT = 1e9; t.step(60 * 145, 1 / 60); o.waits = [G.mission.step, !!G.over]; return o;
     });
-    console.log('who', JSON.stringify(r)); ok(r.looks.filter(l => l[1]).length === 1 && r.looks.find(l => l[1])[0] === 'him', 'hat, long trousers and case together: only he has all three', r.looks.filter(l => l[1])); ok(r.looks.filter(l => l[0] === 'like').every(l => l[2] === 2), 'the ones like him lack just one', r.looks.filter(l => l[0] === 'like'));
+    console.log('who', JSON.stringify(r)); ok(r.looks.filter(l => l[1]).length === 1 && r.looks.find(l => l[1])[0] === 'him', 'hat, long trousers and case together: only he has all three', r.looks.filter(l => l[1])); ok(r.looks.filter(l => l[0] === 'like').every(l => l[2] === 2), 'the ones like him lack just one', r.looks.filter(l => l[0] === 'like')); ok(r.legs.civm1 && !r.legs.civm2 && !r.legs.civm3, 'who wears shorts, read from their legs', r.legs);
     ok(r.wrong.length === 4 && r.wrong.every(w => w[0] && w[1] && w[2] === 0 && !w[3] && w[4]), 'a wrong pick says what is wrong, and you may look again', r.wrong); ok(!r.goal && r.step === 1 && !r.after, 'then the right one: on, without the goal', r.right); ok(r.first[0] === 1 && r.first[1], 'right at the first try: the goal', r.first); ok(r.waits[0] === 1 && !r.waits[1], 'nobody picked: he sets off and is pointed out', r.waits);
   },
   async keep(b) {

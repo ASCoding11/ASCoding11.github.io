@@ -25,7 +25,8 @@
 const VERSION = 2;
 const CACHE = 'site-v' + VERSION;
 // The app shell, saved on install so the installed app and the home page open offline straight away.
-const CORE = ['/', '/offline.html', '/manifest.webmanifest', '/site.css', '/theme.js', '/offline.js', '/install.js',
+// 404.html is what opens a game's own address (/slipstream), so a reload in a game works offline too (see own()).
+const CORE = ['/', '/404.html', '/offline.html', '/manifest.webmanifest', '/site.css', '/theme.js', '/offline.js', '/install.js',
   '/icons/app-192.png', '/icons/app-512.png', '/icons/app-maskable-512.png', '/icons/favicon-32.png', '/icons/favicon-96.png', '/icons/apple-touch-icon.png'];
 // Cross-origin files that are worth keeping (versioned libraries and fonts). Anything not listed is left alone.
 const CDN = [
@@ -111,6 +112,12 @@ async function own(e, nav) {
   } catch (err) {
     const hit = (await saved(key)) || (await saved(key, { ignoreSearch: true }));
     if (hit) return hit;
+    // A game's own address isn't a file: 404.html sends it on to the home page, which opens the game from its saved copy.
+    const word = nav && /^\/([a-z0-9-]{1,40})\/?$/i.exec(new URL(key).pathname), page = word && await saved('/404.html');
+    if (page) {
+      const go = /var GO = \(([\s\S]*?)\)\.split/.exec(await page.clone().text());
+      if (go && go[1].split(/[' +\n]+/).includes(word[1].toLowerCase())) return page;
+    }
     // A page must never fail outright (the browser would show its own "may have moved" error), so if even
     // offline.html isn't saved, a short built-in note is shown instead.
     if (nav) return (await saved('/offline.html')) || fallback();
