@@ -596,5 +596,12 @@
 {"area": "lowereast", "name": "East Broadway under the bridge", "at": [1674, 2, 4692, 93, 9]},
 {"area": "lowereast", "name": "Grand Street at the high school", "at": [1910, 2, 4151, 45, 9]},
 {"area": "lowereast", "name": "Engine 15 and Ladder 18, Broome and Pitt", "at": [2365, 1.8, 3990, -25, 17]},
+{"area": "downtown", "name": "388 Greenwich Street from the river", "at": [-90, 60, 4760, 60, 15]},
+{"area": "downtown", "name": "Independence Plaza's three towers", "at": [420, 120, 5050, 300, -8]},
+{"area": "eastside", "name": "Lexington Avenue, Curry Hill from 28th Street", "at": [1058, 1.7, 1350, 200, 10]},
+{"area": "eastside", "name": "The folded glass corner, 23rd and Lexington", "at": [1062, 1.7, 1748, 235, 22]},
+{"area": "eastside", "name": "Park Avenue South from 32nd Street", "at": [887, 1.7, 1048, 165, 10]},
+{"area": "eastside", "name": "Madison Avenue from 27th Street", "at": [731, 1.7, 1440, 15, 10]},
+{"area": "eastside", "name": "29th Street west of Park Avenue South", "at": [870, 1.7, 1277, 275, 8]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

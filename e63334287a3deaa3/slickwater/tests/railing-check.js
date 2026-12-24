@@ -9,5 +9,10 @@ for (const q of [[295, 6408], [780, 6700], [-86, 5515]]) {
     for (const r of R) { let nx = Math.sin(r[3]), nz = Math.cos(r[3]); if (C.kind(r[1] + nx * 3, r[2] + nz * 3) !== 255) { nx = -nx; nz = -nz; } go(r[1] + nx * 3.2, r[2] + nz * 3.2, -2.6, Math.atan2(-nx, -nz), 70, () => P.pos.y > 0); if (P.pos.y < 0) stuck.push([r[1] | 0, r[2] | 0]); P.pos.set(q[0], 0.3, q[1]); P.vel.set(0, 0, 0); __RP__.sim(40);
       go(r[1] - nx * 1.2, r[2] - nz * 1.2, 0.2, Math.atan2(nx, nz), 14, () => false); if (P.pos.y < 0) through.push([r[1] | 0, r[2] | 0]); P.pos.set(q[0], 0.3, q[1]); P.vel.set(0, 0, 0); __RP__.sim(40); }
     return { n: R.length, stuck, through, worst: +worst.toFixed(1), bare, all }; }, q);
-  log(q + ' ' + JSON.stringify(r)); ok(q + ': railed', r.n > 3 && r.bare < r.all * 0.08); ok(q + ': a swimmer climbs out past it', !r.stuck.length); ok(q + ': a walker is kept in', !r.through.length);
+  log(q + ' ' + JSON.stringify(r)); ok(q + ': railed', r.bare < r.all * 0.08);   // (by us or by the park, js/city/parks.js)
+  ok(q + ': a swimmer climbs out past it', !r.stuck.length); ok(q + ': a walker is kept in', !r.through.length);
 }
+// where the park has a railing of its own, right at the edge (the Battery)
+{ const r = await ev(async () => { await RP.Game.go({ x: 285, y: 0.2, z: 6390, yaw: 0 }); for (let k = 0; k < 300 && (k < 60 || RP.Riverside.busy); k++) { __RP__.sim(1); await new Promise(r => setTimeout(r, 10)); }
+    const P = RP.G.player, bad = []; for (const [x, z, a] of [[261, 6317], [264, 6329], [267, 6341], [279, 6377], [294, 6419, 0.82], [309, 6434], [324, 6449]]) { P.pos.set(x, -2.6, z); P.vel.set(0, 0, 0); P.hp = 100; for (let j = 0; j < 45 && P.pos.y < 0; j++) { P.yaw = a ? Math.PI - a : Math.PI / 2; RP.Cam.reset(P); __RP__.move(0, 1); __RP__.sim(8); } __RP__.move(0, 0); __RP__.sim(60); if (P.pos.y < 0) bad.push([x, z]); P.pos.set(290, 0.3, 6385); P.vel.set(0, 0, 0); __RP__.sim(20); } return bad; });
+  log(JSON.stringify(r)); ok('the Battery: a swimmer climbs out', !r.length); }
