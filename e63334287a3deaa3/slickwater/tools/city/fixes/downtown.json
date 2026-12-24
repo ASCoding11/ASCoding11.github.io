@@ -213,7 +213,7 @@
  {"name":"wall99 as its model","at":[1258.3,6044.8],"form":"grid","mat":"limegrey"},
  {"name":"broadway336 as its model","at":[869.7,4793.9],"form":"postwar","mat":"red"},
  {"name":"william52 as its model","at":[1033.2,5928.2],"form":"postwar","mat":"estatebrown"},
- {"name":"platt4 as its model","at":[1175.2,5764.2],"form":"glass","mat":"aluminium"},
+ {"name":"platt4 as its model","at":[1175.2,5764.2],"form":"grid","mat":"panelgrey"},
  {"name":"chambers157 as its model","at":[434.5,5061.7],"form":"stripe","mat":"lightbrown"},
  {"name":"william156 as its model","at":[1110.7,5489.9],"form":"ribbon","mat":"panelwhite"},
  {"name":"reade57 as its model","at":[790.5,5050.7],"form":"glass","mat":"greenglass"},
