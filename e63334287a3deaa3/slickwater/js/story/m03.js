@@ -70,7 +70,7 @@
         },
         check: function (mm) { return mm.down; } },
 
-      { id: 'speech', text: 'Keep them looking at Jonah until Mara has the case open', sub: 'Switch between the two. She is safe while the room is more than half full.', at: null, checkpoint: true,
+      { id: 'speech', text: 'Keep them looking at Jonah until Mara has the case open', sub: { keys: 'Change over: {switch}. As Mara, hold {interact} at the lock. She is safe while the room is more than half full.', pad: 'Change over: {switch}. As Mara, hold {interact} at the lock. She is safe while the room is more than half full.', touch: 'Change over with the button with the two heads. She is safe while the room is more than half full.' }, at: null, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { ['cole', 'philippa', 'guest'].forEach(function (k, i) { K.person(mm, k, plaza(30 + i, i * 1.4), 'guest'); }); }
           mm.room = 0.55; mm.sus = 0; mm.pins = 0; mm.pin = 0; mm.n = 0; mm.pause = 0; mm.talkT = 0; mm.over3 = null; mm.run = false; mm.low = 1; mm.speaking = false;
@@ -78,8 +78,8 @@
           K.say(mm, 'mistake', { do: { speech: function () { mm.speaking = true; K.both(mm, true); round(mm); } } });
         },
         check: function (mm, dt) {
-          if (!mm.speaking) return false; if (mm.over3) return mm.run; mm.talkT += dt; var me = K.who(), her = me === 'mara';
-          if (her !== mm.wasHer) { mm.wasHer = her; if (her) { K.gone(mm, 'mara'); T.as.jonah = K.person(mm, 'jonah', mm.mic); } else { K.gone(mm, 'jonah'); K.person(mm, 'mara', mm.lock); } }
+          if (!mm.speaking) return false; if (mm.over3) { K.unuse(mm, 'lock'); return mm.run; } mm.talkT += dt; var me = K.who(), her = me === 'mara';
+          if (her !== mm.wasHer) { mm.wasHer = her; if (her) { K.use(mm, 'lock', mm.lock, 'Pick the lock', 99, function () {}); K.gone(mm, 'mara'); T.as.jonah = K.person(mm, 'jonah', mm.mic); } else { K.unuse(mm, 'lock'); K.gone(mm, 'jonah'); K.person(mm, 'mara', mm.lock); } }
           mm.room = Math.max(0, mm.room - (her ? S.drainAlone : S.drain) * dt); if (mm.talkT > 6) mm.low = Math.min(mm.low, mm.room);
           // the lock: hers to hold, or she goes on by herself and stops while they look
           var hand = false; if (her) hand = K.near(mm.lock, 2.6) && RP.In.down('interact'); else hand = mm.room > S.safe;
@@ -92,7 +92,7 @@
           if (!T.busy(1)) { mm.pause -= dt; if (mm.pause <= 0) round(mm); } return false;
         } },
 
-      { id: 'getaway', text: 'Take the wedding car and get away', sub: 'It has eleven tin cans tied to it. Everyone can hear you.', at: null, checkpoint: true,
+      { id: 'getaway', text: 'Take the wedding car and get away', sub: 'It has eleven tin cans tied to it. Everyone can hear you.', at: function () { var c = K.now && K.now.cars.limo; return !c || c.dead || K.car0() ? null : { x: c.pos.x, y: c.pos.y, z: c.pos.z, r: 3 }; }, checkpoint: true,
         enter: function (mm) {
           if (mm.got == null) mm.got = true; mm.cans = 11; mm.canT = null; mm.goneT = 0; mm.next = 0; K.meter(null); var c = K.car(mm, 'limo', 'weddingCar', K.curb({ x: K.at(TABLE).x + 25, z: K.at(TABLE).z - 20 }), '#f4f1ea'); if (mm.retry) { K.be('jonah'); K.sit(c); }
           K.say(mm, 'car'); K.gone(mm, 'mara'); T.as.mara = c; c.car = c;

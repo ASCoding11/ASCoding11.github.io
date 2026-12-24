@@ -22,6 +22,9 @@
   Hi.add('sneak', { on: 'foot', keys: ['stealth'], pad: ['stealth'], t: 'Sneak. Behind a guard who hasn\'t seen you: take them down', wait: 0.5, when: function (p) { return calm < 28 && foe > 60 && !p.stealth && !!RP.Run.cur; }, done: function (p) { return p.stealth; } });
   var whistled = false; RP.on('whistle', function () { whistled = true; });
   Hi.add('whistle', { on: 'foot', keys: ['melee'], pad: ['melee'], t: 'Whistle: they come to look', touch: 'Hit: whistle, and they come to look', wait: 4, when: function (p) { return !!RP.Switch && p.stealth && calm < 17 && calm > 4 && foe > 60; }, done: function () { return whistled; } });
+  // Walter wrote down where to honk: said in the last street before City Hall (js/story/m01.js), where a thumb or a hand looks for the button
+  var hooted = false; RP.on('horn', function () { hooted = true; });
+  Hi.add('horn', { on: 'car', keys: ['horn'], pad: [10], t: 'Honk', touch: 'Honk: the button with the speaker, left of Brake', wait: 0.3, when: function (p, v) { var c = RP.Run.cur; return !!c && c.def.id === 'borrowed-time' && c.def.steps[c.step].id === 'hall' && Math.hypot(v.pos.x - 813, v.pos.z - 5215) < 230; }, done: function () { return hooted; } });
   Hi.add('radio', { on: 'car', keys: ['radio'], pad: [13], t: 'Radio: next station', wait: 25, when: function (p, v) { return !v.ty.water && speed(v) > 5 && !RP.Run.cur; }, done: function () { return RP.In.down('radio'); } });
   Hi.add('switch', { keys: ['switch'], pad: ['switch'], t: 'Change over: Mara or Jonah', wait: 30, when: function () { return RP.HUD.maySwap(); }, done: function () { return swapped; } });
   var swapped = false; RP.on('switched', function () { swapped = true; });

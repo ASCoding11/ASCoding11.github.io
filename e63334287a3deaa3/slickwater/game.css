@@ -466,3 +466,4 @@ body.touch:not(.driving) #radioTag{opacity:0!important}
 body:has(#card.on:not(.done)) #meters{opacity:0}
 #meters:has(>*){--mt:2px} #objective.calm~#meters:has(>*){--mt:-12px} body.touch #objective.calm~#meters:has(>*){--mt:0px} body.touch #meters:has(>*){margin-bottom:5px}
 body:not(.touch) #objective.calm~#meters{margin-top:-24px;transition:margin .25s .5s} body:not(.touch) #objective.calm~#meters:has(>*){--mt:-6px}
+#objective b,#objective span{text-wrap:balance}

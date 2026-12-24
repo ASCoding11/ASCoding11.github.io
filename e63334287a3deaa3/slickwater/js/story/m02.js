@@ -23,7 +23,7 @@
   function tip(mm, id, at) { K.use(mm, 'tip' + id, at, 'Take the envelope', 0, function () { mm.tips = (mm.tips || 0) + 1; RP.Cash.add(40, 'tip'); }); }
   function ride(o) {
     return { id: o.id, text: o.text, sub: o.sub, at: function () { var a = K.spot(o.spot, o.to); return { x: a.x, y: a.y, z: a.z, r: 7 }; }, checkpoint: true,
-      enter: function (mm) { if (mm.retry || o.first) bike(mm, o.from); if (mm.retry) K.be('mara', K.spot('street', o.from, 2, 3)); leg(mm, o.from, o.to); if (o.enter) o.enter(mm); },
+      enter: function (mm) { if (mm.retry || o.first || !mm.cars.bike) bike(mm, o.from); /* (gone on from inside the office before: the bike was never made) */ if (mm.retry) K.be('mara', K.spot('street', o.from, 2, 3)); leg(mm, o.from, o.to); if (o.enter) o.enter(mm); },
       check: function (mm, dt) { soup(mm, dt); if (o.mid && K.speed() > 3) K.fill(mm, dt, 22, o.mid === 'mid1' && mm.said.mid1 ? 'mid1b' : o.mid); return K.near(K.spot(o.spot, o.to), 8) && K.speed() < 4; } };
   }
 
