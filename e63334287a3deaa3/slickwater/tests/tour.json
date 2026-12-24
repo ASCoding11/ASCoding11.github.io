@@ -666,5 +666,11 @@
 {"area": "downtown", "name": "Schermerhorn Row's slate roofs", "at": [1440, 30, 5700, 150, -15]},
 {"area": "eastside", "name": "The three glass pyramids beside the Chrysler Building", "at": [1122, 1.8, 240, 45, 12]},
 {"area": "eastside", "name": "The library with the green roof, Fifth Avenue at 40th", "at": [575, 1.8, 427, 90, 14]},
+{"area": "chelsea", "name": "Tin Pan Alley, 28th Street", "at": [322, 2, 1360, 0, 14]},
+{"area": "chelsea", "name": "The temple on the roof of 1181 Broadway", "at": [436, 50, 1343, 185, 0]},
+{"area": "chelsea", "name": "1181 Broadway from the corner", "at": [462, 2, 1352, 240, 33]},
+{"area": "chelsea", "name": "The Life Building, 31st Street", "at": [469, 2, 1124, 0, 20]},
+{"area": "chelsea", "name": "The old YMCA on 23rd", "at": [-64, 2, 1752, 0, 12]},
+{"area": "chelsea", "name": "The little cemetery on 21st Street", "at": [219, 2, 1919, 180, -2]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
