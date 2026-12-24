@@ -286,7 +286,7 @@
 
   // ------------------------------------------------------------------ the World Trade Center's other towers
   S('dGlass', { kind: 1, bay: 1.55, fh: 4.1, w: 1.5, h: 3.5, sill: 0.35, n: 1, mw: 0.05, dep: 0.03, px: 1, py: 1, fr: 0.03, span: 0, tex: 'stucco', wall: '#8fa1ab', sp: '#8296a2', mu: '#9fb0b9', gl: '#d3e5ef', f0: 0.34, bl: 0.12, e: 0, rough: 0.3, metal: 0.4, grit: 0.15, lit: 1 });
-  S('dPavR', { kind: 0, tex: 'stucco', wall: '#a7a9a6', rough: 0.75, grit: 0.4, jw: 1.55, jh: 3 }); S('dMirror', { bay: 1.55, w: 1.53, h: 4.02, sill: 0.04, fr: 0.015, gl: '#e6f1f6', f0: 0.55, bl: 0 }, 'dGlass'); S('dSilver', { kind: 0, tex: 'stucco', wall: '#c3cacd', rough: 0.3, metal: 0.85, grit: 0.2, jh: 1.4, jw: 1.55 });
+  S('dPavR', { kind: 0, tex: 'stucco', wall: '#a7a9a6', rough: 0.75, grit: 0.4, jw: 1.55, jh: 3 }); S('dMirror', { bay: 1.55, w: 1.53, h: 4.02, sill: 0.04, fr: 0.015, wall: '#6f8cb4', sp: '#6684ad', mu: '#6f8cb4', gl: '#dcedff', f0: 0.64, bl: 0, metal: 0.1 }, 'dGlass'); S('dSilver', { kind: 0, tex: 'stucco', wall: '#c3cacd', rough: 0.3, metal: 0.85, grit: 0.2, jh: 1.4, jw: 1.55 });
   S('dScreen', { kind: 2, bay: 1.55, fh: 0.42, h: 0.16, w: 1, mw: 0.05, tex: 'stucco', wall: '#c5cbce', sp: '#7c868c', mu: '#e4e9eb', rough: 0.3, metal: 0.8, grit: 0.2, e: 0 });
   S('dLobby', { bay: 2.6, fh: 6, w: 2.5, h: 5.85, sill: 0.05, n: 1, fr: 0.05, wall: '#6d7477', mu: '#7d8588', gl: '#e2edf1', f0: 0.12, lit: 5, bl: 0 }, 'dGlass');
   L.town('wtc3', {

@@ -185,7 +185,7 @@
   // ------------------------------------------------------------------ One World Trade Center (2014), 417 m to the parapet, 541 m to the tip
   // Heights of the crown, the slots and the mast measured in two photographs of Commons (tools/photos/solve.py): from the Brooklyn Bridge (15 June 2024) and
   // "1WTC at Sunset"; the ring's three rims, its lattice and the cables after "CBP Returns to the Freedom Tower WTC"
-  S('wtc', { bay: 1.52, fh: 4.02, w: 1.48, h: 3.86, sill: 0.08, n: 1, mw: 0.05, dep: 0.03, px: 1, py: 1, fr: 0.02, span: 1, tex: 'stucco', wall: '#5b708c', sp: '#34465f', mu: '#3f526c', gl: '#c9d6f6', f0: 0.36, bl: 0.03, e: 0, rough: 0.2, metal: 0.8, grit: 0.25, lit: 0.6 });
+  S('wtc', { bay: 1.52, fh: 4.02, w: 1.48, h: 3.86, sill: 0.08, n: 1, mw: 0.05, dep: 0.03, px: 1, py: 1, fr: 0.02, span: 1, tex: 'stucco', wall: '#5b708c', sp: '#34465f', mu: '#3f526c', gl: '#dcedf6', f0: 0.45, bl: 0.02, e: 0, rough: 0.2, metal: 0.8, grit: 0.25, lit: 0.6 });
   S('wtcEdge', { kind: 0, tex: 'stucco', wall: '#d3dade', rough: 0.18, metal: 1, grit: 0.15 });
   S('wtcRim', { kind: 0, tex: 'stucco', wall: '#a7aeb0', rough: 0.34, metal: 0.8, jw: 1.52, grit: 0.2 });
   S('wtcFin', { kind: 2, bay: 1.52, fh: 4.0, h: 0.22, w: 1, mw: 0.5, tex: 'stucco', wall: '#a9bac4', sp: '#5f7380', mu: '#dfe8ed', rough: 0.25, metal: 0.7, grit: 0.25, e: 0 });

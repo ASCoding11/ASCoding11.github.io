@@ -86,7 +86,7 @@
   }
   function soft(P) { var Q = [], n = P.length; for (var i = 0; i < n; i += 2) { var x = P[i], z = P[i + 1], X = P[(i + 2) % n], Z = P[(i + 3) % n]; Q.push(x * 0.78 + X * 0.22, z * 0.78 + Z * 0.22, x * 0.22 + X * 0.78, z * 0.22 + Z * 0.78); } return Q; }   // corners cut, for the wing of 2023
   L.add('naturalHistory', {
-    x: -400, z: -2740, near: 270, cut: [[-402.8, -2662.4, 3], [-491.8, -2761.5, 3]],
+    x: -400, z: -2740, near: 270, local: true, cut: [[-402.8, -2662.4, 3], [-491.8, -2761.5, 3]],
     shell: function (k) {
       var R = k.rect, i, j, y, blk = function (x0, z0, x1, z1, y0, y1, s, fl, top) { k.prism(R(x0, z0, x1, z1), y0, y1, s, { t: 1.6, b: 1, fl: fl || Math.max(1, Math.round((y1 - y0) / 7)), top: top || 'gravel' }); };
       k.cap([-512, -2647, -313, -2647, -313, -2780, -512, -2722], 0.3, 'gravel');
