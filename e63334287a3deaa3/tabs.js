@@ -213,9 +213,16 @@
       }));
     }
     // Pictures for the tabs next to the open one, fetched while nothing else is happening, so they're ready when you
-    // swipe or tap across (the page's own pictures only load once their tab shows).
+    // swipe or tap across (the page's own pictures only load once their tab shows). Only once the page itself has
+    // finished loading, and never with Data Saver on or on a slow connection: they'd hold up the pictures you can see.
     function preload() {
       if (drag || busy) return;
+      if (document.readyState !== 'complete') { addEventListener('load', function () { later(preload); }, { once: true }); return; }
+      var c = navigator.connection;
+      if (c && (c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType || ''))) return;
+      // how wide this page draws a picture, so the copy fetched is the copy the card will use (sizes="auto" can't be
+      // asked of a picture that isn't showing)
+      var seen = [].concat.apply([], panels().map(function (p) { return Array.prototype.slice.call(p.querySelectorAll('img')); })).map(function (im) { return im.offsetWidth; }).filter(function (w) { return w > 40; }).sort(function (x, y) { return x - y; });
       [neighbour(-1), neighbour(1)].forEach(function (b) {
         var src = contentOf(b); if (!src || src.__pre === idOf(b)) return;
         src.__pre = idOf(b);
@@ -223,7 +230,7 @@
         Array.prototype.slice.call(list, 0, 8).forEach(function (im) {
           if (im.complete && im.naturalWidth) return;
           var p = new Image();
-          var sz = (im.getAttribute('sizes') || '').replace(/^\s*auto\s*,?\s*/, '');
+          var sz = seen.length && /^\s*auto/.test(im.getAttribute('sizes') || '') ? seen[seen.length >> 1] + 'px' : (im.getAttribute('sizes') || '').replace(/^\s*auto\s*,?\s*/, '');
           if (im.getAttribute('srcset')) { if (sz) p.sizes = sz; p.srcset = im.getAttribute('srcset'); }
           p.src = im.currentSrc || im.getAttribute('src') || '';
         });

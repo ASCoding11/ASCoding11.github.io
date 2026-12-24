@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "The games page loads faster",
+  "items": [
+    "The games page downloads about half of what it used to, so it's ready much sooner on slow phone data.",
+    "The New and Favorites tabs now wait to load their pictures until you open them."
+  ],
+  "es": {
+    "The games page loads faster": "La página de juegos carga más rápido",
+    "The games page downloads about half of what it used to, so it's ready much sooner on slow phone data.": "La página de juegos descarga cerca de la mitad que antes, así que está lista mucho antes con datos móviles lentos.",
+    "The New and Favorites tabs now wait to load their pictures until you open them.": "Las pestañas Nuevos y Favoritos ahora esperan a que las abras para cargar sus imágenes."
+  }
+}

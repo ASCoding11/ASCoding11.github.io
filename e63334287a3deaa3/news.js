@@ -3189,10 +3189,11 @@
         });
         // A game's preview.jpg comes as its smaller WebP copy (preview-1280.webp, made from it) where that is sharp
         // enough: a cover crops the 16:10 shot to its height, about 720 CSS pixels of it across, so screens of up to
-        // 1.75x get the copy and sharper ones the full preview.jpg.
+        // 1.75x get the copy and sharper ones the full preview.jpg. A phone always gets the copy (its covers are half
+        // the size, so that is still two pixels to one), which is half the download.
         if (/(^|\/)preview\.jpg$/.test(p.src)) {
           var wb = BASE + p.src.replace(/preview\.jpg$/, 'preview-');
-          im.sizes = '720px'; im.srcset = wb + '1280.webp 1280w, ' + BASE + p.src + ' 1920w';
+          im.sizes = '(max-width:700px) 426px, (max-height:500px) 426px, 720px'; im.srcset = wb + '1280.webp 1280w, ' + BASE + p.src + ' 1920w';
         }
         im.src = BASE + p.src;
         ph.appendChild(im);
