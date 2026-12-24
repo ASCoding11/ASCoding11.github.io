@@ -86,7 +86,7 @@
   ];
   F.PAR = F.STYLES.map(function (s) { return Math.round(s.par * 10); });   // (the worker writes these on the walls)
   F.load = function () { return RP.Shopfront.load(); };   // the shop signs
-  F.U = { tSt: { value: null }, tShop: RP.Shopfront.U.tShop, tSigns: RP.Shopfront.U.tSigns, tWin: RP.Shopfront.U.tWin, uWet: RP.wetU, uSR: RP.Scans.uSR, uRain: { value: 0 }, uNight: { value: 0 }, uLitWin: { value: 0 } };   // (the last two are for landmarks.js: how strongly lamps show, and the share of windows lit, both set by night.js)
+  F.U = { tSt: { value: null }, tShop: RP.Shopfront.U.tShop, tSigns: RP.Shopfront.U.tSigns, tWin: RP.Shopfront.U.tWin, uGone: RP.Shopfront.U.uGone, uGoneN: RP.Shopfront.U.uGoneN, uWet: RP.wetU, uSR: RP.Scans.uSR, uRain: { value: 0 }, uNight: { value: 0 }, uLitWin: { value: 0 } };   // (the last two are for landmarks.js: how strongly lamps show, and the share of windows lit, both set by night.js)
   // dice without a sine: graphics cards round a sine each in its own way, and fronts.js has to throw the very same numbers as the shader (h11 there)
   F.HASH = 'float h11(float p){ p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }';
 
