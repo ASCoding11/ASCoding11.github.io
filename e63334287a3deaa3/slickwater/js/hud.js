@@ -483,6 +483,7 @@
         var hx = sw / 2 - mg, hy = sh / 2 - mg, edge = behind || Math.abs(ox) > hx || Math.abs(oy) > hy;
         if (edge) { var kk = Math.min(hx / Math.max(1e-3, Math.abs(ox)), hy / Math.max(1e-3, Math.abs(oy))); ox *= kk; oy *= kk; }
         var x = sw / 2 + ox, y = sh / 2 + oy; if (edge && RP.Gps.way && dist > 60) on = false;   // (the way there says it better)
+        if (H._veh !== p.vehicle) { H._veh = p.vehicle; boxT = 0.03; }   // (in or out of a car: other buttons, the next picture)
         if ((boxT -= dt || 0.016) <= 0 || !H._rects) { boxT = 0.3; H._rects = boxes(sw, sh); }
         // off the words and buttons: the nearest spot that is free. (up, down, side: how much room the arrow and its distance take)
         var up = (edge ? 26 : 38) * ui, dn = (edge ? 30 : 6) * ui, sd = 32 * ui, L = H._rects, nx = x, ny = y;
