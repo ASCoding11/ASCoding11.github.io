@@ -58,7 +58,7 @@
   RP.Rooms.add({
     id: 'monarch', at: { x: -205.1, z: 63.1, yaw: PI }, lift: 320, noWall: true, a: 1, b: 0.12, flights: [{ line: [[-8.2, 19.0], [-8.2, 21.3]], y: [0, 0.95] }, { line: [[10.7, 24.7], [8.5, 24.7]], y: [0, 0.95] }],
     rob: {
-      clerk: { kind: 'guest', name: 'Box office' }, till: { cash: [520, 980] }, bell: 7, hey: 'Tickets are on the other side of the glass!', plea: 'Take it! We were half empty anyway!',
+      not: ['paste'], clerk: { kind: 'guest', name: 'Box office' }, till: { cash: [520, 980] }, bell: 7, hey: 'Tickets are on the other side of the glass!', plea: 'Take it! We were half empty anyway!',
       things: { necklace: { part: 'loot.necklace', cash: [1900, 2600], sec: 1.6, label: 'Take the necklace' } },
       sees: function () { var r = RP.Rooms.all.monarch, q; if (!star || star.hid || !r.points) return false; q = r.loc(P().pos.x, P().pos.z); return q.x > 11.1 && q.z > 24.5; }
     },
