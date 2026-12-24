@@ -23,7 +23,7 @@
   function fill(s) {
     var W = s.walls.geometry, seg = W.getAttribute('aSeg').data, y = W.getAttribute('aY').data, st = W.getAttribute('aS').data, dst = new Uint32Array(seg.array.buffer), I = s.roofs.geometry.index, out = I.array, n = 0, ni = 0, w = 0, r = 0, here = [], b, k, c, q, cut = [];
     for (k = 0; k < 16; k++) here[k] = !!C.tiles[(s.tx + (k & 3)) + '_' + (s.tz + (k >> 2))];
-    for (k in C.cuts) { c = C.cuts[k]; if (c.local) continue; if (c.k) { q = c.k.split('_'); var i = +q[0] - s.tx, j = +q[1] - s.tz; if (i >= 0 && j >= 0 && i < 4 && j < 4) cut.push({ b: (j * 4 + i) * 4096 + c.b }); } else if (Math.abs(c.x - s.x) < SQ * 0.6 + c.r && Math.abs(c.z - s.z) < SQ * 0.6 + c.r) cut.push({ b: -1, x: (c.x - s.x) * 32, z: (c.z - s.z) * 32, r: c.r * 32 }); }
+    for (b = C.plain(), k = 0; k < b.length; k++) { c = b[k]; if (c.k) { q = c.k.split('_'); var i = +q[0] - s.tx, j = +q[1] - s.tz; if (i >= 0 && j >= 0 && i < 4 && j < 4) cut.push({ b: (j * 4 + i) * 4096 + c.b }); } else if (Math.abs(c.x - s.x) < SQ * 0.6 + c.r && Math.abs(c.z - s.z) < SQ * 0.6 + c.r) cut.push({ b: -1, x: (c.x - s.x) * 32, z: (c.z - s.z) * 32, r: c.r * 32 }); }
     for (b = 0; b < s.n; b++) {
       var nw = s.bC[b * 2], nr = s.rn[b], on = !here[s.bK[b] >> 12] && s.bH[b * 2 + 1] >= s.min * 64;
       for (k = 0; on && k < cut.length; k++) { c = cut[k]; if (c.b < 0 ? Math.hypot(c.x - s.bX[b * 2], c.z - s.bX[b * 2 + 1]) < c.r : c.b === s.bK[b]) on = false; }
@@ -36,7 +36,7 @@
   function changed(t) { var s = at(t.tx, t.tz); if (s) s.now = true; }
   X.again = function () { X.list.forEach(function (s) { s.now = true; }); };   // (a building was cut)
 
-  var cutKey = '';
+  var cutKey = -1;
   RP.sys.add('far', {
     order: 13,
     init: function () { LOW = LOWS[R.qname] || LOWS.medium; C.on('tile', changed); C.on('drop', changed); },
@@ -44,7 +44,7 @@
       var c = R.camera.position, i, s, n = 0, k; if (!asked) { if (C.count && !C.missing || !C.missing && (alone += dt || 0) > 4) {   // (out on the water there are no tiles to wait for)
         asked = true; C.work({ far: new URL('assets/city/far.bin?v=' + VERSION, document.baseURI).href, seen: C.seen }, add); } return; }
       high = Math.min(1, Math.max(0, (c.y - 40) / 160)); high = Math.round(high * 4) / 4;
-      k = Object.keys(C.cuts).length + ''; if (k !== cutKey) { cutKey = k; X.again(); }
+      if (C.cutN !== cutKey) { cutKey = C.cutN; X.again(); }
       X.walls = 0;
       for (i = 0; i < X.list.length; i++) {
         s = X.list[i]; var d = Math.hypot(Math.max(0, Math.abs(c.x - s.x) - SQ / 2), Math.max(0, Math.abs(c.z - s.z) - SQ / 2)), m = lowest(d);
