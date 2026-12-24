@@ -80,14 +80,15 @@
   function ends(e) { var a = trim(e, false), b = trim(e, true); if (a + b > e.L - 1) { var q = Math.max(0.05, e.L - 1) / (a + b); a *= q; b *= q; } return [a, b]; }
   function offs(e, dir) { return dir > 0 ? e.f : e.r; }
   function tip(e, dir, n, end) { var t = ends(e); R().at(e, (dir > 0) === end ? e.L - t[1] : t[0], offs(e, dir)[n], _p); return { x: _p.x, z: _p.z, y: _p.y, yaw: _p.yaw + (dir > 0 ? 0 : Math.PI) }; }
-  function ahead(e, dir) {   // the piece that is this one's straight on, or null
-    var b = null; R().next(e, dir).forEach(function (q) { if (q.e.ok && !q.back && q.e !== e && Math.abs(q.turn) < 0.45 && (!b || Math.abs(q.turn) < Math.abs(b.turn))) b = q; }); return b;
+  function slip(e) { return !!(e.deck && e.deck.ramp); }   // (a ramp of the raised FDR Drive: tools/city/fdrramps.py)
+  function ahead(e, dir) {   // the piece that is this one's straight on, or null. Where a ramp leaves a road, that is the road
+    var b = null, m = 1; R().next(e, dir).forEach(function (q) { var t = Math.abs(q.turn) + (slip(q.e) && !slip(e) ? 0.4 : 0); if (q.e.ok && !q.back && q.e !== e && Math.abs(q.turn) < 0.45 && t < m) { m = t; b = q; } }); return b;
   }
   function behind(e, dir) {   // and the one it is straight on for
-    var N = R().N[dir > 0 ? e.a : e.b], b = null, t = 1; N.e.forEach(function (i) { var o = R().E[i]; if (o === e || !o.ok) return; [1, -1].forEach(function (d) { if ((d > 0 ? o.b : o.a) !== N.i || !offs(o, d).length) return; var q = ahead(o, d); if (q && q.e === e && q.dir === dir && Math.abs(q.turn) < t) { t = Math.abs(q.turn); b = { e: o, dir: d }; } }); }); return b;
+    var N = R().N[dir > 0 ? e.a : e.b], b = null, t = 1; N.e.forEach(function (i) { var o = R().E[i]; if (o === e || !o.ok) return; [1, -1].forEach(function (d) { if ((d > 0 ? o.b : o.a) !== N.i || !offs(o, d).length) return; var q = ahead(o, d), u = q ? Math.abs(q.turn) + (slip(o) && !slip(e) ? 0.4 : 0) : 1; if (q && q.e === e && q.dir === dir && u < t) { t = u; b = { e: o, dir: d }; } }); }); return b;
   }
   function onto(a, da, n, b, db) {   // which lane of b lane n of a goes on as
-    var l = offs(a, da), m = offs(b, db), k = order(l, da).indexOf(n), o = order(m, db); if (m.length >= l.length) return o[k + (m.length > l.length && k * 2 >= l.length ? m.length - l.length : 0)];
+    var l = offs(a, da), m = offs(b, db), k = order(l, da).indexOf(n), o = order(m, db); if (m.length >= l.length && (slip(a) === slip(b) || m.length === l.length)) return o[k + (m.length > l.length && k * 2 >= l.length ? m.length - l.length : 0)];
     var p = tip(a, da, n, true), c = Math.cos(p.yaw), s = Math.sin(p.yaw), g = 1e9, r = o[0]; m.forEach(function (x, i) { var t = tip(b, db, i, false), d = Math.abs((t.x - p.x) * c - (t.z - p.z) * s); if (d < g) { g = d; r = i; } }); return r;
   }
   function swing(e) { var t = ends(e); return Math.min(9, (e.L - t[0] - t[1]) * 0.14); }   // how far sideways its lanes can go over half its length
@@ -177,10 +178,11 @@
       only = p.node.by && any.length === 1 && !q.back; if (!only && (!pass && side > 0 && p.rank !== p.of - 1 || !pass && side < 0 && p.rank !== 0)) return;
       if (side) n = ord[side > 0 ? Math.max(0, ord.length - 1 - (only ? p.of - 1 - p.rank : 0)) : only ? Math.min(p.rank, ord.length - 1) : 0];   /* (nowhere else to go: all its lanes turn, side by side) */ else if (main && main.e === q.e && main.dir === q.dir) n = onto(p.e, p.dir, p.n, q.e, q.dir); else {
         // straight on: the lane that lies ahead
-        var h = p.H[p.m - 1], x = p.X[p.m - 1], z = p.Z[p.m - 1], b = 1e9; n = ord[0];
-        if (l.length === p.of || any.length === 1 && l.length > p.of) { n = ord[p.rank + (l.length > p.of && p.rank * 2 >= p.of ? l.length - p.of : 0)]; } else l.forEach(function (o, i) { var t = lane(q.e, q.dir, i), s = Math.abs((t.X[0] - x) * Math.cos(h) - (t.Z[0] - z) * Math.sin(h)); if (s < b) { b = s; n = i; } });
+        var h = p.H[p.m - 1], x = p.X[p.m - 1], z = p.Z[p.m - 1], b = 1e9, off = slip(q.e) && !slip(p.e); n = ord[0];
+        if (!off && l.length === p.of || !off && any.length === 1 && l.length > p.of) { n = ord[p.rank + (l.length > p.of && p.rank * 2 >= p.of ? l.length - p.of : 0)]; } else l.forEach(function (o, i) { var t = lane(q.e, q.dir, i), s = Math.abs((t.X[0] - x) * Math.cos(h) - (t.Z[0] - z) * Math.sin(h)); if (s < b) { b = s; n = i; } }); if (off && b > 2.2) return;   // (up a ramp only from the lane it goes on from)
       }
-      var to = lane(q.e, q.dir, n); if (to === p) return; out.push({ k: link(p, to, q.turn), side: side, w: q.back ? 0.02 : (side ? 0.22 : 1) * (q.e.kind === 'ramp' && p.e.kind !== 'ramp' ? 0.3 : 1) * (0.5 + 0.25 * l.length) });
+      var to = lane(q.e, q.dir, n); if (to === p) return; out.push({ k: link(p, to, q.turn), side: side, w: q.back ? 0.02 : (side ? 0.22 : 1) * ((q.e.kind === 'ramp' || slip(q.e)) && p.e.kind !== 'ramp' && !slip(p.e) ? 0.3 : 1) * (0.5 + 0.25 * l.length) });
+      if (slip(p.e) && slip(q.e) && p.of === 1 && l.length === 2) out.push({ k: link(p, lane(q.e, q.dir, 1 - n), q.turn), side: side, w: 1 });   // (one lane of a ramp becomes two)
     });
     return (p.go = out);
   }

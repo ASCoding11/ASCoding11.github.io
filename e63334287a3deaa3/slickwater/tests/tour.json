@@ -842,5 +842,11 @@
 {"area": "villages", "name": "Striped flats on Sixth Avenue below Bleecker", "at": [304, 1.7, 3484, 80, 18]},
 {"area": "villages", "name": "Bell tower flats, Waverly Place and Sixth Avenue", "at": [281, 1.7, 2985, 215, 36]},
 {"area": "villages", "name": "Dormers on King Street", "at": [318, 1.7, 3662, 320, 12]},
+{"area": "fdr", "name": "Exit 9 leaves the drive", "at": [1789, 9.2, 706, 4, -3]},
+{"area": "fdr", "name": "Under Exit 9 beside the UN library", "at": [1815, 3.2, 233, 275, -6]},
+{"area": "fdr", "name": "Exit 9 comes down to First Avenue", "at": [1660, 1.7, 236, 88, 2]},
+{"area": "fdr", "name": "Exit 9 over the drive, from below", "at": [1816, 1.7, 470, 340, 12]},
+{"area": "fdr", "name": "The drive at Kips Bay from the E 25th footbridge", "at": [1936, 7.4, 1576, 3, 1]},
+{"area": "fdr", "name": "The Stuyvesant curve from the E 25th footbridge", "at": [1936, 7.4, 1576, 192, -3]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
