@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk;
-  var SPOTS = [{ x: 1640, z: 4300, n: 'Noodle shop' }, { x: 1456, z: 4399, n: 'Phone box' }, { x: 1351, z: 4633, n: 'Rooftop' }], ROOF = { x: 1244, z: 4640 }, YARD = 'pier36', VAN = { x: 2712.2, z: 4620.7, yaw: -0.94 };
+  var SPOTS = [{ x: 2095, z: 4365, n: 'Seward Park' }, { x: 1515, z: 4490, n: 'The arch of the Manhattan Bridge' }, { x: 1470, z: 4826, n: 'The gate on Chatham Square' }], ROOF = { x: 1244, z: 4640 }, YARD = 'pier36', VAN = { x: 2712.2, z: 4620.7, yaw: -0.94 };
   var EAR = 34, NEED = 10, LOST = 160;                                         // m from a place Fenn can hear him; s of it; m from you that he's lost you
   function pete(mm) { var v = K.car(mm, 'tail', 'bastionVan', mm.petePos || K.curb({ x: 1985, z: 4440 }), '#8d9094'); K.person(mm, 'pete', { x: v.pos.x, z: v.pos.z }, 'guard'); mm.men.pete.car = v; return v; }
   function follow(mm) { return K.drive(mm, mm.cars.tail, mm.tail = { to: function () { return K.car0() || RP.G.player; }, near: 13, speed: 9.5, wild: 0.2, trail: true }); }
@@ -17,7 +17,7 @@
         enter: function (mm) { pete(mm); K.car(mm, 'mine', 'hatch', K.curb('diner'), '#3d6b8f'); K.say(mm, 'open'); },
         check: function (mm) { return !!K.car0() && mm.said.open; } },
 
-      { id: 'tail', text: 'Lead the van past the three places', sub: 'A quarter of a minute near each. Do not lose him. He is not good at this.', at: null, checkpoint: true,
+      { id: 'tail', text: 'Lead the van past Fenn’s three ears', sub: 'A quarter of a minute near each. Do not lose him. He is not good at this.', at: null, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { K.sit(K.car(mm, 'mine', 'hatch', K.curb('diner'), '#3d6b8f')); } pete(mm); follow(mm); mm.stall = mm.t + 32; mm.lost = false; K.patrol(false); K.say(mm, 'fenn');   // (you have to stop and wait for Pete: a dent may not end that in handcuffs)
           SPOTS.forEach(function (s, i) { if (mm.heard[i] < NEED) K.mark(mm, 'ear' + i, K.curb(s), s.n, 'ear'); });
@@ -32,7 +32,7 @@
           if (!mm.lost) { if (mm.t > mm.stall && far < 45) { mm.stall = mm.t + 46 + (mm.losses % 3) * 5; mm.tail.pause = 5.5; if (!T.busy(1)) K.say(mm, 'stall'); } else if (!T.busy(0)) K.say(mm, 'pete'); }
           var on = -1; SPOTS.forEach(function (s, i) {
             if (mm.heard[i] >= NEED) return; d = Math.hypot(v.pos.x - s.x, v.pos.z - s.z); if (d > EAR || mm.lost) return; on = i; mm.heard[i] += dt;
-            if (mm.heard[i] >= NEED) { K.unmark(mm, 'ear' + i); mm.done = (mm.done || 0) + 1; K.say(mm, 'spot' + mm.done, { prio: 2, then: function () { if (mm.done >= 3) mm.found = true; } }); }
+            if (mm.heard[i] >= NEED) { K.unmark(mm, 'ear' + i); mm.done = (mm.done || 0) + 1; K.say(mm, mm.done > 2 ? 'spot3' : 'near' + i, { prio: 2, then: function () { if (mm.done >= 3) mm.found = true; } }); }
           });
           K.meter(on >= 0 ? 'Listening' : null, on >= 0 ? mm.heard[on] / NEED : 0); return !!mm.found;
         },
