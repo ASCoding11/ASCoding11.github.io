@@ -1487,6 +1487,8 @@
       store.wipe(); loadState(null); closeModal(); toast(L('A fresh start'), '');
     });
   }
+  var welcomeAd = null;                                     // while the card is open: shows its ad button, or hides it
+  document.addEventListener('tycoon:adstate', function () { if (welcomeAd) welcomeAd(); });
   function welcome(res) {
     var capH = Math.round((res.cap || core.offlineCap()) / 3600), doubled = false;
     var html = '<div class="ctr welc"><div class="wl"><p>' + esc(L('Welcome back! Your managers kept the mine going:')) + '</p>' +
@@ -1498,17 +1500,19 @@
     openModal(L('Welcome back'), html, true); welcoming = true;
     hold = res.cash;                                        // the counter waits, then counts up as the coins land
     roll(q('#wAmt'), 0, res.cash, 900, function (v) { return '+' + money(v); });
-    function collect() { welcoming = false; core.youFirst(); hold = 0; flyCoins(WW / 2, camY + VH / SC / 2, 24); party(110); kick(0.4); AU.play('welcome'); }
+    function collect() { welcoming = false; welcomeAd = null; core.youFirst(); hold = 0; flyCoins(WW / 2, camY + VH / SC / 2, 24); party(110); kick(0.4); AU.play('welcome'); }
     onModalClose = collect;
     q('#wGo').addEventListener('click', closeModal);
+    // the ad can be ready later than this card: at the start of the page it always is (attach comes after), and Google takes seconds
     var ad = q('#wAd');
-    ad.hidden = !(window.TycoonAds && TycoonAds.ready && TycoonAds.ready('away') && res.cash > 0);
+    welcomeAd = function () { ad.hidden = doubled || !(res.cash > 0 && window.TycoonAds && TycoonAds.ready && TycoonAds.ready('away')); };
+    welcomeAd();
     ad.addEventListener('click', function () {
       if (doubled || !window.TycoonAds) return;
       TycoonAds.watch('away', function () {
         if (doubled) return; doubled = true;
         var more = res.cash * TycoonAds.AWAY; shopCore.grant(more, 'ad'); hold += more;
-        ad.hidden = true;
+        welcomeAd();
         var a = q('#wAmt'); if (a) { a.textContent = '+' + money(res.cash + more); a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop'); }
         party(80); AU.play('big');
       });
