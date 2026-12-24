@@ -557,5 +557,10 @@
 {"area": "midtown east", "name": "The bridge to the East River walk, 54th Street", "at": [1990, 22, -640, -55, -16]},
 {"area": "midtown west", "name": "The Hudson greenway, 47th Street", "at": [-1329, 1.7, -329, 180, -14]},
 {"area": "central park", "name": "Belvedere Castle from the transverse road", "at": [60, 1.8, -2728, 8, 8]},
+{"area": "eastside", "name": "Lexington Avenue, Curry Hill from 28th Street", "at": [1058, 1.7, 1350, 200, 10]},
+{"area": "eastside", "name": "The folded glass corner, 23rd and Lexington", "at": [1062, 1.7, 1748, 235, 22]},
+{"area": "eastside", "name": "Park Avenue South from 32nd Street", "at": [887, 1.7, 1048, 165, 10]},
+{"area": "eastside", "name": "Madison Avenue from 27th Street", "at": [731, 1.7, 1440, 15, 10]},
+{"area": "eastside", "name": "29th Street west of Park Avenue South", "at": [870, 1.7, 1277, 275, 8]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

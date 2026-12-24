@@ -36,6 +36,20 @@
 - **Storeys of the low houses** (`tools/city/fixes/eastside.json`): 347 ordinary houses on the avenues and side streets get the height of their ground floor and storeys as measured. The number of storeys follows the City's
   record, but for eight houses where every floor in the scan says otherwise. Brownstones and row houses on the side streets were left alone: their stoops are made for the old height.
 
+## The second list, 14th to 34th Street, Fifth Avenue to the river (December 2026)
+
+What was still ordinary there: 246 bigger buildings (`eastsidelofts.js`, outlines in `eastsidedata2.js`) and about 780 low houses (`eastsiderows.js`).
+
+- **From records:** outline, setbacks and height (the City's building model), address, class, year and number of floors (MapPLUTO), shops on each front (`shops.bin`).
+- **Measured in the laser scan of 2017:** the height of the street floor and the storeys of the low houses where the reading was clear (about 950 of 1,375 fronts tried, high and low); on 131 fronts a stoop with its place and height; fire stairs on
+  about 600; how far cornices stand out; water tanks on 60 of the bigger buildings. The finder takes some other things in front of a wall for stoops or fire stairs, and misses some. It was checked against a handful of houses only.
+- **Drawn after what is known of the house:** 82 of the 246 have a line written by hand, from memory of the building or its type; no picture was used. The rest follow from year, class and wall material by rule: how windows are grouped, whether the
+  top is Beaux-Arts, round-arched or Gothic, and what the street floor is made of is a GUESS there. The colours are the map's own.
+- **Low houses:** cornice, lintels and style follow from year and class, the same for neighbours that look built together: a judgement, not a record. The names on their shops, the spice shops of Curry Hill among them, are invented.
+- **By hand, from memory:** the folded glass corner at 23rd and Lexington (`ew23e122`; the real folds are finer and lie differently) and the arches behind the glass at 15 Union Square West (`ewUnionsquarewest15`; their number is a guess).
+- The landmark report on Madison Square North (LP-2094) was read; none of the houses still missing here stands in it.
+- About 38 schools, churches and other public buildings among the low ones were left out and are still ordinary.
+
 ## How sure the looks are
 
 (This is about character; for colour and balconies the two measurements above come first.)
