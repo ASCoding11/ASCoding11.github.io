@@ -43,7 +43,7 @@ def white(R):
     for x in (-3.6, 3.6):   # six pillars, in felt to the shoulder
         for z in (4.4, 9.0, 13.6): R.box(x, 0, z, .84, H - .4, .84, 'wool', FELT, bevel=.07, skip='tb'); R.solid(x, 0, z, .9, H, .9, 0, 'stone', cover=True); R.box(x, 0, z, .9, .1, .9, 'brass', BR, bevel=.006); R.box(x, 2.6, z, .865, .03, .865, 'brass', BR, bevel=.004)
     # the way in: an elevator that opens on a bench, eight pairs of guards' boots, and a request
-    R.box(0, 0, .09, 3.7, 2.9, .16, 'paint', '#dcdad3', bevel=.01, skip='b'); [R.box(s * .56, .01, .18, 1.09, 2.45, .03, 'chrome', '#c9ccca', bevel=.004) for s in (-1, 1)]; [R.box(s * 1.17, 0, .19, .1, 2.56, .08, 'brass', BR, bevel=.008) for s in (-1, 1)]; R.box(0, 2.46, .19, 2.44, .1, .08, 'brass', BR, bevel=.008); im = sign(200, 90, '#16150f', [('94', 'Oswald', '#ffd98a', .52, .8)]); wallpic(R, im, 0, 2.7, .172, .34, .15, 0, glow=1.0)
+    R.box(0, 0, .09, 3.7, 2.9, .16, 'paint', '#dcdad3', bevel=.01, skip='b'); [R.box(s * .56, .01, .18, 1.09, 2.45, .03, 'paint', '#aeb3b1', bevel=.004) for s in (-1, 1)]; [R.box(s * 1.17, 0, .19, .1, 2.56, .08, 'brass', BR, bevel=.008) for s in (-1, 1)]; R.box(0, 2.46, .19, 2.44, .1, .08, 'brass', BR, bevel=.008); im = sign(200, 90, '#16150f', [('94', 'Oswald', '#ffd98a', .52, .8)]); wallpic(R, im, 0, 2.7, .172, .34, .15, 0, glow=1.0)
     for s in (-1, 1):
         x = s * 3.2; R.box(x, .4, .72, 1.7, .05, .42, 'oak', '#c9a173', bevel=.012); [R.box(x + q * .76, 0, .72, .05, .4, .38, 'oak', '#c9a173', bevel=.006) for q in (-1, 1)]; R.box(x, .16, .72, 1.5, .025, .38, 'oak', '#c9a173', bevel=.004); R.solid(x, 0, .72, 1.7, .45, .42, 0, 'wood')
         for i in range(4):
