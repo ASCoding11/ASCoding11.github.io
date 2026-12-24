@@ -140,7 +140,7 @@
     if (sp < 0.25 && !thr && !v.air) { v.vx *= 0.7; v.vz *= 0.7; Ff = Fl = 0; }
     v.vx += (Ff * s + Fl * c) * dt; v.vz += (Ff * c - Fl * s) * dt; v.ax += (Ff - v.ax) * Math.min(1, 14 * dt); v.ay += (Fl - v.ay) * Math.min(1, 14 * dt);
     v.yaw = M.wrap(v.yaw + v.w * dt); v.slip = beta; v.v = v.vx * Math.sin(v.yaw) + v.vz * Math.cos(v.yaw);
-    var sc = v.air || sp < 3 ? 0 : M.clamp(Math.max(ar - 0.20, af - 0.30, hand && sp > 3 ? 0.35 : 0, br > 0.92 && sp > 6 ? 0.12 : 0, spin * 0.03) * 3.2, 0, 1); v.screech += (sc - v.screech) * Math.min(1, 14 * dt);
+    var sc = v.air || sp < 3 ? 0 : M.clamp(Math.max(ar - 0.20, af - 0.30, hand && sp > 3 ? 0.35 : 0, br > 0.92 && sp > 6 ? 0.12 : 0, spin * 0.03) * 3.2, 0, 1); v.screech += (sc - v.screech) * Math.min(1, 14 * dt); var sk = v.air || sp < 1.5 && !(spin > 1) ? 0 : 1, lock = br > 0.92 && sp > 6 ? 0.085 : 0; v.skF = sk * M.clamp(Math.max(af - 0.30, lock) * 3.2, 0, 1); v.skR = sk * M.clamp(Math.max(ar - 0.20, hand && sp > 3 ? 0.35 : 0, lock, spin * 0.05) * 3.2, 0, 1);   // (what js/skids.js draws: each pair on its own)
   }
 
   // ------------------------------------------------------------------ bumping into things
@@ -341,12 +341,14 @@
   // the driver's hands on the wheel, feet to the pedals (after the actor's pose is made)
   V.pose = function (p) {
     var v = p.vehicle, a = p.actor, b = a.bones, w = v.g.userData.wheel; if (a.held && !(p.actor.isPlayer && (p.aiming || p.hipT > 0 || p.swap))) { a.held.visible = false; put = a.held; } else if (put) { put.visible = true; put = null; }   // (a pistol in the hand only while it is used)
+    if (w && RP.Cockpit && RP.Cockpit.v === v) { var ck = RP.Cockpit.shape(v.h.kind); if (ck) { w.position.fromArray(ck.wheel); w.rotation.x = 0.40; w.rotation.z = -M.clamp(v.steer * 1.6, -0.9, 0.9); } } else if (w) w.position.set(v.ty.seat[0], v.ty.seat[1] + 0.32, v.ty.seat[2] + 0.42), w.rotation.x = -0.42;   // (seen from the seat there is a wheel to hold: js/cockpit.js)
     if (!w || !RP.Chars.ikPole) return; if (RIDE[v.type]) return ride(p, v, RIDE[v.type]); var lean = v.ty.air || v.ty.water;
     if (lean) { v.g.updateMatrixWorld(true); a.root.quaternion.copy(v.g.quaternion); a.root.position.set(v.ty.seat[0], v.ty.seat[1] - (C.SUNK[v.type] || 0) - 0.655 * ((a.height || 1.8) / 1.8), v.ty.seat[2]).applyMatrix4(v.g.matrixWorld); a.root.updateMatrixWorld(true); }   // (these heel over far enough to leave a level driver behind)
     w.updateMatrixWorld(true); _hl.set(0.16, 0.02, 0).applyMatrix4(w.matrixWorld); _hr.set(-0.16, 0.02, 0).applyMatrix4(w.matrixWorld); var rq = a.root.quaternion;
     b.upperarm_l.getWorldPosition(_pl).add(_a.set(0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_l, b.lowerarm_l, b.hand_l, _hl, _pl, 1);
     var vp = v.rpos || v.pos, vy = v.ryaw != null ? v.ryaw : v.yaw, c = Math.cos(vy), s = Math.sin(vy), se = v.ty.seat, fy = vp.y + se[1] - 0.26;
     for (var i = 0; i < 2; i++) { var sd = i ? 'r' : 'l', lx = se[0] + (i ? -0.11 : 0.13), lz = se[2] + 0.76; if (lean) _hl.set(lx, se[1] - 0.26, lz).applyMatrix4(v.g.matrixWorld); else _hl.set(vp.x + lx * c + lz * s, fy, vp.z - lx * s + lz * c); b['thigh_' + sd].getWorldPosition(_pl).add(_a.set(0, 1, 0.6).applyQuaternion(rq)); RP.Chars.ikPole(b['thigh_' + sd], b['calf_' + sd], b['foot_' + sd], _hl, _pl, 1); }
+    if (put === a.held && put) for (i = 1; i < 4; i++) if (b['index_0' + i + '_r'] && b['middle_0' + i + '_r']) b['index_0' + i + '_r'].quaternion.copy(b['middle_0' + i + '_r'].quaternion);   // (the hidden pistol's trigger finger closes round the wheel with the others)
     if (!p.aiming && !(p.hipT > 0)) { b.upperarm_r.getWorldPosition(_pl).add(_a.set(-0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_r, b.lowerarm_r, b.hand_r, _hr, _pl, 1); }
   };
 

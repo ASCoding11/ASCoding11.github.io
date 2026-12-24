@@ -294,6 +294,8 @@
       vehicles
       parked
       doors
+      cockpit
+      skids
       loose
       boats
       helis
