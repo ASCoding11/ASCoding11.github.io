@@ -12,10 +12,10 @@ prove the result with pictures.
 
 ## Before anything else
 
-1. Read the project's own instructions (CLAUDE.md, the README, the game's own section in it). They win over this
+1. Read the project's own instructions (CLAUDE.md, then the game's own notes, here `_docs/games/<folder>.md`). They win over this
    file. Typical house rules that matter here: no build step, no new outside scripts or downloaded art, files that
    must not change, how saved data and multiplayer messages work, and what to update when a game's look changes
-   (card pictures, thumbnails, README).
+   (card pictures, thumbnails, notes).
 2. Find out what draws the game: search its file for `THREE.` and `REVISION`, for `getContext('2d')`, or for
    another engine. Then read the matching reference: `references/threejs.md` or `references/canvas2d.md`.
 3. Find the game's quality settings if it has any (a "graphics" option, an effects tier, automatic resolution).
@@ -30,9 +30,9 @@ specific: "the ground is one flat green with no shading, so nothing looks like i
 
 **2. Decide a direction, in one or two sentences.** For example: "bright toy stadium at golden hour: warm key
 light, long soft shadows, saturated team colours against a muted pitch." A direction names the palette, the
-light and the shape language, and everything after is checked against it. Make it the game's own. Do not copy
-the look, characters or assets of an existing game, even when the user names one as inspiration: take the
-qualities they like (clean, bold, cosy) and build those.
+light and the shape language, and everything after is checked against it. If the game is based on something, match
+that thing's style (blocky for Roblox-style, as real as possible for a realistic subject; see the `new-game` skill).
+Match the style only: do not copy an existing game's characters, maps, logos or assets.
 
 **3. Pull the levers in this order.** Each is worth more than everything below it put together, and the top
 ones are nearly free at run time.
@@ -94,9 +94,8 @@ can be turned down:
 - **What is saved and what is sent to other players.** Visual settings are local. Do not add fields to saved
   data or network messages for looks.
 - **Touch controls and layouts** at phone sizes, upright and sideways.
-- **Licences.** Make textures and shapes in code or draw them yourself. Do not download art, fonts, models or
-  sounds unless the user says the project allows it and the licence is clear, and never lift assets from
-  another game.
+- **Licences.** Make textures, shapes and sounds in code. Do not download art, models or sounds, even free ones: online
+  models are for reference only (see `new-game`). Never lift assets from another game.
 
 ## Files in this skill
 

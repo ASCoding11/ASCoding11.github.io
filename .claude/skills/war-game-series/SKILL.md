@@ -1,13 +1,13 @@
 ---
 name: war-game-series
-description: Build or extend a game in Arjun's realistic war-game series (Midnight Ops and its follow-ups: infantry, tanks, aircraft, warships) in three.js r128, reusing Midnight Ops' engine patterns, render stack, asset pipeline and licence-safe asset list. Use whenever a war, military, WW2, tank, plane, dogfight, naval or battleship game is started, extended or restyled in the ASCoding11.github.io repo.
+description: Build or extend a game in Arjun's realistic war-game series (Midnight Ops and its follow-ups: infantry, tanks, aircraft, warships) in three.js r128, reusing Midnight Ops' engine patterns, render stack, quality tiers and content rules, with every asset built in code. Use whenever a war, military, WW2, tank, plane, dogfight, naval or battleship game is started, extended or restyled in the ASCoding11.github.io repo.
 ---
 
 # War-game series
 
 > **Midnight Ops was rebuilt from scratch.** It no longer uses model files, the `IVEnv` environment kit, the Blender
 > tools in `ironveil/tools/` or the old `IV.*` modules described below: everything is generated in code on a
-> `window.MO` namespace (see its README entry for the files). Where this skill names an old Midnight Ops file or
+> `window.MO` namespace (see `_docs/games/ironveil.md` for the files). Where this skill names an old Midnight Ops file or
 > pipeline, treat it as history. Ironwing no longer loads `ironveil/env/` either: it has its own render stack (see
 > Aircraft below).
 
@@ -19,7 +19,7 @@ and the code disagree, trust the code and update this file.
 
 ## Before anything else
 
-1. Read the repo's `CLAUDE.md` (it wins over this file), then the game's section of `README.md`. Midnight Ops'
+1. Read the repo's `CLAUDE.md` (it wins over this file), then the game's notes in `_docs/games/`. Midnight Ops'
    section is long because it records every decision. Read the parts that touch what you are changing.
 2. Use the repo's other game skills alongside this one: `game-graphics` for the look loop and before/after shots,
    and `game-performance` for measuring. This skill says *what the series standard is*. Those skills say *how to
@@ -131,23 +131,16 @@ from the new path, and check Midnight Ops still plays. Don't copy and diverge.
   a hero vehicle under about 40k triangles plus a far LOD under 5k. A distant ship or plane might be a 1k-triangle
   silhouette. Keep the whole scene inside the game-performance targets (about 200 draw calls and 200k triangles a
   frame on a low-end laptop).
-- **Two ways to get a model, in order of preference:**
-  1. **Build it.** `ironveil/tools/weapons/` already models, unwraps, bakes wear and packs weapons in Blender Python
-     (`models.py` lofts and lathes in real dimensions, `mats.py` procedural steel, wood and paint wear, `pack.mjs`).
-     A `tools/vehicles/` alongside it, built the same way, is the cleanest route for tanks, planes and ships: it
-     matches the series' realism, has no licence or insignia risk, and outputs exactly the node layout above.
-  2. **Adapt a downloaded model** from the list below. Then demark it (see content rules), cut it to budget, rename
-     its nodes to the contract, pack it, and add a CREDITS row.
-- **Downloads:** the coding workspace usually can't reach Sketchfab, Fab or itch.io, and Sketchfab needs a signed-in
-  download. Ask Arjun to download the file and attach it or put it in the repo outside the served game folder. Don't
-  commit raw downloads. Commit only the processed `.glb`.
+- **Build every model, texture and sound in code** (owner rule, December 2026; see the `new-game` skill). Online models
+  and photos are reference only: take real dimensions and part layout from them, then build your own as Midnight Ops
+  does now. Never download, adapt or convert a model, even a CC0 one. The glTF notes above only describe files older
+  games already have.
 
 ## Content rules (non-negotiable for the series)
 
 - **No national, political or hate symbols anywhere**, including inside textures: no roundels, stars, crosses,
-  ensigns, eagles, swastikas, unit badges or real hull numbers. Downloaded WWII vehicles almost always carry these.
-  Paint them out of the colour, normal and roughness maps the way `tools/weapons/demark.py` did for the Poly Haven
-  rifle. Factions are told apart by invented plain markings (Midnight Ops' enemy uses a plain white chevron) and by
+  ensigns, eagles, swastikas, unit badges or real hull numbers. Reference photos of WWII vehicles
+  almost always show these: leave them off. Factions are told apart by invented plain markings (Midnight Ops' enemy uses a plain white chevron) and by
   colour schemes.
 - No maker's names, logos or proof marks. No real people modelled.
 - Violence: a content-note screen on first open, a Blood effects setting that turns all blood into dust, no gore
@@ -157,59 +150,13 @@ from the new path, and check Midnight Ops still plays. Don't copy and diverge.
 
 ## Licences
 
-- **Allowed:** CC0 and public domain, used freely. **CC BY 4.0** is allowed with a CREDITS row (title, author,
-  link, licence, what was changed). MIT for code.
-- **NonCommercial (CC BY-NC) is allowed too.** The site is ad-free and just for fun (November 2026: ads removed after
-  the AdSense rejection). Mark every NC asset as "NC" in its CREDITS row. If the site ever shows ads or earns money
-  again, those rows are the list of assets to replace first. Prefer CC0 or CC BY when an equally good option exists.
-- **Skip models tagged "NoAI"** on Sketchfab. Their terms forbid using them as input to AI programs, and the
-  processing here (demarking, cutting, packing) is done by an AI.
-- **Not allowed:** "editorial use only", models labelled as ripped or extracted from another game (for example
-  World of Warships, War Thunder, Steel Armor or Strike Fighters assets re-uploaded by fans), paid marketplace models
-  unless Arjun buys them, and anything whose licence you can't see on the page.
-- Every game keeps `CREDITS.md` (plus `CREDITS-*.md` per area) with one row per outside asset, as Midnight Ops does.
-
-## Licence-checked starting points (as of November 2026)
-
-Re-check each licence on its page before using it. Licences can change.
-
-**Textures, skies and code (realistic, CC0 or MIT): use these first**
-- Poly Haven (polyhaven.com): CC0 scanned materials, already used for Midnight Ops' brick, stone, mud, gravel and
-  walnut. Also has HDRI skies (overcast, sunset, open sea) and a few CC0 models (Midnight Ops' rifle and pistol).
-- ambientCG (ambientcg.com): CC0 PBR materials, including painted and rusted metal, which suit armour plate, hulls
-  and decks.
-- three.js r128 `examples/js/objects/Water.js` and `Sky.js` (MIT): an ocean surface and an analytic sky, copied
-  unchanged into `assets/lib/`.
-
-**Armour**
-- *Low Poly M4 Early*, *M4A1(76)* and *M4A3(76) HVSS* by Dezryelle on Sketchfab: CC BY 4.0, 27k to 35k triangles,
-  made as low-poly FPS assets. The best free realistic tank found. Credit required. Remove the white star and markings.
-- *Military Landvehicle Kit 1.2* by britdawgmasterfunk on Sketchfab: CC0 according to the author (Sketchfab files it
-  as CC BY because the attribution box can't be unticked). A kitbash set of modern parts (bar armour, snorkels, winch,
-  weapon ring) for dressing vehicles, not a whole tank.
-
-**Aircraft**
-- *Spitfire* by manilov.ap on Sketchfab: CC BY 4.0, about 28k triangles, downloadable. Check its textures and quality
-  in the viewer first. Remove the roundels and codes.
-- *Aircraft_kit_1.1* by britdawgmasterfunk on Sketchfab: CC0 according to the author. Kitbash airframe parts and
-  cockpit detail, 7.8M triangles in total, so take individual parts only.
-- Aircraft are the weakest category for free realistic models. Plan to build the player's plane in `tools/vehicles/`
-  and use downloads for reference or for distant planes.
-
-**Naval**
-- *Bismark battleship* by everlasting17th on Sketchfab: CC BY 4.0, about 258k triangles, with separate main, secondary
-  and flak guns and boats. Far over budget: cut it to a hero LOD and a silhouette. Its flags and insignia must go.
-- *WW2 RTS & SLG Naval Fleet Pack* by winyunq on Fab: free, CC BY 4.0. Eight generic ships (submarine to carrier) as
-  GLB, 818 to 4,032 triangles each, with LODs. Stylized and AI-generated, so use it for distant fleets and the map view,
-  not for close-ups.
-
-**Stylized only (doesn't match Midnight Ops' realism)**
-- Quaternius and Kenney packs, padadu's CC0 voxel tanks and planes, and Quaternius's Lowpoly Ship Pack (CC0). Fine for
-  a deliberately toy-like spin-off. Don't mix them into the realistic series.
+- No new outside models, textures, skies or sounds. Copied code (three.js examples, MIT) is still fine with a CREDITS row.
+- Any game that already has outside assets keeps its `CREDITS.md` with one row per asset. When one is replaced by a
+  code-built version, remove its row.
 
 ## Per-domain notes
 
-**Infantry (Midnight Ops).** Follow its README section exactly: `actor.drive({...})` once per rendered frame for every
+**Infantry (Midnight Ops).** Follow its notes (`_docs/games/ironveil.md`) exactly: `actor.drive({...})` once per rendered frame for every
 character, first-person arms in their own pass (55° camera, depth cleared), every bullet a projectile with drag,
 gravity and wind, and stealth light from game data. Missions 2 to 8 are already listed in `IV.menus.COMING`.
 
@@ -246,11 +193,11 @@ into (`js/clouds.js`), an ocean whose wave function is written twice with the sa
 splashes and in GLSL for the drawn mesh (`js/ocean.js`), height-field islands whose one grid feeds the mesh, the
 textures and `W.landAt` (`js/terrain.js`), and one half-float frame path for every tier (`js/render.js`).
 `js/world.js` is the hub and holds the Low/Medium/High table. The bullets above (impostor-sprite clouds, the IVEnv
-ground below 300 m) were the plan before that stack existed: where they differ, follow Ironwing's code and its README
-entry. A chase camera did fine with a 3 m near plane and a 40 km far plane, no logarithmic depth buffer.
+ground below 300 m) were the plan before that stack existed: where they differ, follow Ironwing's code and its notes
+file. A chase camera did fine with a 3 m near plane and a 40 km far plane, no logarithmic depth buffer.
 
 **Naval.**
-- Ocean from `Water.js` (r128) plus a sea HDRI or `Sky.js`.
+- Ocean from `Water.js` (r128) plus `Sky.js`.
 - Buoyancy samples the **same** wave function the water shader uses at the hull's `buoyancy` points, so ships never
   float through the visible surface.
 - Ships are 100 to 250 m long. Shell flight and splash timing use real distances, and shells are projectiles like
@@ -260,7 +207,7 @@ entry. A chase camera did fine with a 3 m near plane and a 40 km far plane, no l
 
 ## Before calling it done
 
-1. Do the CLAUDE.md checklist: README section, What's new entry (unless players can't notice the change), phone
+1. Do the CLAUDE.md checklist: notes file, What's new entry (unless players can't notice the change), phone
    controls and phone row once public, preview gate while not.
 2. Take before and after shots (`game-graphics/scripts/shots.js`) and run the perf probe
    (`game-performance/scripts/perf_probe.js`) on Low and High. Report draw calls, triangles and download size.

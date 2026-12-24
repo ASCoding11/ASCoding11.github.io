@@ -8,6 +8,7 @@
   const V3 = THREE.Vector3;
   const ISL = { x: 0, z: 12500, r: 6200 }, CEIL = 430;
   const FJ = [[-400, 5200], [300, 7800], [-600, 9600], [350, 11300], [-150, 12800], [500, 13900]];   // the channel, south to north
+  const OUT = 6400;      // south of this you are out of the fjord, and the mission is over
   const HEAD = { x: 640, z: 14420, y: 30, rot: 0.4 };                            // the levelled ground at its head
   const c1 = Math.cos(HEAD.rot), s1 = Math.sin(HEAD.rot);
   const L = (lx, lz) => new V3(HEAD.x + lx * c1 + lz * s1, 0, HEAD.z - lx * s1 + lz * c1);
@@ -41,9 +42,9 @@
     ],
     // the radar ceiling: above it, inside the island's reach and before the masts are down, the clock runs
     step(M, dt) {
-      const P = IW.player; if (M.flags.seen || M.flags.blind || !P.alive) { M.alert = null; return; }
+      const P = IW.player; if (M.flags.seen || M.flags.blind || !P.alive) { M.alert = null; M.ceil = 0; return; }
       const inside = P.pos.z > 5400 && Math.hypot(P.pos.x - ISL.x, P.pos.z - ISL.z) < ISL.r + 2500;
-      M.alert = inside && P.pos.y > CEIL - 90 ? 'RADAR CEILING: GET DOWN' : null;
+      M.ceil = P.pos.z < 5400 || inside ? CEIL : 0; M.alert = !inside || P.pos.y < CEIL - 40 ? null : P.pos.y > CEIL ? 'RADAR CEILING: GET DOWN' : 'CLOSE TO THE RADAR CEILING';      // (said by the same height as the order and the dial: above the sea)
       if (inside && P.pos.y > CEIL) { M.flags.up = (M.flags.up || 0) + dt; if (M.flags.up > 2.5) seen(M); } else M.flags.up = Math.max(0, (M.flags.up || 0) - dt * 0.5);
     },
     build(M) {
@@ -58,7 +59,7 @@
     },
     setup(M, cp) {
       const P = IW.player, U = IW.units, head = new V3(HEAD.x, 0, HEAD.z);
-      const wraiths = n => { M.bandits({ n, pos: head.clone().add(new V3(-500, 650, 3600)), toward: P.pos, kind: 'ejet', tag: 'wraith', skill: 1.05 }); };
+      const wraiths = (n, front) => { if (front) { const a = P.pos.clone().add(new V3(0, 200, -4800)); a.z = Math.max(a.z, 2500); M.bandits({ n: 1, pos: a, toward: P.pos, kind: 'ejet', tag: 'wraith', skill: 1.05 }); n--; } M.bandits({ n, pos: head.clone().add(new V3(-500, 650, 2800)), toward: P.pos, kind: 'ejet', tag: 'wraith', skill: 1.05 }); };
       const pt = i => new V3(FJ[i][0], 0, FJ[i][1]);
       if (cp >= 2) M.airStart(head.clone().add(new V3(-300, 260, -1500)), new V3(-0.2, 0, -1).normalize(), 190);
       else if (cp === 1) M.airStart(pt(2).setY(150), pt(3).sub(pt(2)).normalize(), 180);
@@ -67,9 +68,10 @@
       const left = tag => U.alive(tag);
       const out = () => {
         M.flags.blind = 1; M.alert = null;
-        M.obj('out', 'Get clear to the south', { marker: () => new V3(0, 300, 3000) });
-        if (!M.flags.jets) { M.flags.jets = 1; M.after(M.flags.seen ? 2 : 9, () => { M.say('Hale', 'Wraiths, coming down the fjord behind us! Go, go!'); wraiths(M.flags.seen ? 2 : 3); }); }
-        M.after(12, () => M.when(() => P.hands < 1e8 && P.pos.z < 3600 || (U.byTag('wraith').length && left('wraith') === 0), () => {
+        M.obj('out', 'Get clear to the south', { marker: () => new V3(FJ[0][0], 300, OUT - 200) });
+        // (one of them meets you head on, so that the way out is not all running from something out of sight)
+        if (!M.flags.jets) { M.flags.jets = 1; M.after(M.flags.seen ? 2 : 7, () => { M.say('Hale', 'Wraiths! Coming down the fjord behind us, and one more dead ahead! Go, go!'); wraiths(M.flags.seen ? 2 : 3, true); }); }
+        M.after(12, () => M.when(() => P.hands < 1e8 && (P.pos.z < OUT || U.byTag('wraith').length && left('wraith') === 0), () => {      // (never for somebody who has not touched the controls: your wingmen can deal with the Wraiths by themselves)
           M.done('out'); M.say('Resolute', left('wraith') ? 'You are clear, Whistler. Skarn is dark. Come home.' : 'Skarn is dark and their jets are in the sea. Come home, Whistler.'); M.after(4, () => M.complete());
         }));
       };

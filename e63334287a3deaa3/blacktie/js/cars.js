@@ -722,7 +722,7 @@
   // how near a thing has to be to be drawn in full, and how far off it is still drawn, in metres (n, at the quality's own scale)
   var NEAR = { low: 0.42, medium: 1, high: 1.6 }, REACH = C.REACH = { city: [50, 1], berlina: [50, 1], spider: [50, 1] };
   C.parked = function () { return PARK; };
-  C.clear = function () { PARK.forEach(function (o) { if (o.g && o.g.parent) o.g.parent.remove(o.g); }); Object.keys(LOTS).forEach(function (k) { if (LOTS[k].parent) LOTS[k].parent.remove(LOTS[k]); }); PARK = []; LOTS = {}; last.set(1e9, 0, 0); };
+  C.clear = function () { PARK.forEach(function (o) { if (o.g && o.g.parent) o.g.parent.remove(o.g); }); Object.keys(LOTS).forEach(function (k) { [LOTS[k], LOTS[k].userData.sun].forEach(function (m) { if (m && m.parent) m.parent.remove(m); }); }); PARK = []; LOTS = {}; last.set(1e9, 0, 0); };
   C.park = function (type, hex, x, y, z, yaw, o) {
     o = o || {}; var r = { type: type, hex: hex, m: new T.Matrix4(), x: x, y: y, z: z, yaw: yaw || 0, pitch: o.pitch || 0, roll: o.roll || 0, s: o.s || 1, bob: o.bob ? 1 + PARK.length : 0, lvl: 9 }; put(r, 0, 0, 0); PARK.push(r);
   };
@@ -765,6 +765,16 @@
     o.pitch += Math.atan2(up(0, -hz) - up(0, hz), 2 * hz * o.s); o.roll += Math.atan2(up(hx, 0) - up(-hx, 0), 2 * hx * o.s); o.y = 0; put(o, 0, 0, 0);
     var y = -1e9; R.at.forEach(function (p) { _p.set(p[0], p[1], p[2]).applyMatrix4(o.m); y = Math.max(y, W.ground(_p.x, _p.z, y0 + 0.4, 0.5).y - _p.y); }); o.y = y - (R.sink || 0); put(o, 0, 0, 0);
   }
+  // the far shapes once more, for the kept map of the sun's shadows (sunmap.js): `cast` lays out those whose shadows reach the square it is about to draw (as Flora.cast does)
+  C.casters = function (scene, mat) { Object.keys(LOTS).forEach(function (t) { var L = LOTS[t], m = L.userData.sun = new T.InstancedMesh(plain(t), mat, L.userData.list.length); m.name = 'parked ' + t; m.frustumCulled = m.matrixAutoUpdate = false; m.visible = false; scene.add(m); }); };
+  C.cast = function (x0, z0, x1, z1, kx, kz, m) {
+    var ex = Math.sqrt(1 + kx * kx), ez = Math.sqrt(1 + kz * kz), all = 0;
+    Object.keys(LOTS).forEach(function (t) {
+      var im = LOTS[t].userData.sun, r, n = 0; if (!im) return; r = im.geometry.boundingSphere || (im.geometry.computeBoundingSphere(), im.geometry.boundingSphere);
+      LOTS[t].userData.list.forEach(function (o) { var e = r.radius * o.s, c = _p.copy(r.center).applyMatrix4(o.m), x = c.x - kx * c.y, z = c.z - kz * c.y; if (e > Math.max(0.8, m * 1.3) && x - e * ex < x1 && x + e * ex > x0 && z - e * ez < z1 && z + e * ez > z0) im.setMatrixAt(n++, o.m); });
+      im.count = n; im.visible = n > 0; all += n; if (n) im.instanceMatrix.needsUpdate = true;
+    }); return all;
+  };
   C.finish = function () {
     PARK.forEach(rest);
     var by = {}; PARK.forEach(function (o) { (by[o.type] = by[o.type] || []).push(o); });

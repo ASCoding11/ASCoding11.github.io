@@ -94,7 +94,7 @@
     'Watch for drawing, painting, hands on a picture, or running.': 'Fíjate en quien dibuje, pinte, toque un cuadro o corra.',
     'Sketch it': 'Dibújalo', 'Paint it': 'Píntalo', 'Swap it': 'Cámbialo', 'Get it out': 'Sácalo', 'Out': 'Afuera', 'Stolen': 'Robado', 'It’s a fake!': '¡Es una copia!',
     'Paint your copy': 'Pinta tu copia', 'Paint your copies': 'Pinta tus copias', 'Hold to sketch': 'Mantén para dibujar', 'Hold to swap in your fake': 'Mantén para poner tu copia', 'Somebody is looking at it': 'Alguien lo está mirando', 'Hold to leave with {n} of 3': 'Mantén para irte con {n} de 3', 'Hold to pick the lock': 'Mantén para forzar la cerradura', 'Hold to arrest: {n}': 'Mantén para arrestar: {n}', 'Hold to arrest': 'Mantén para arrestar',
-    'A guard is watching you': 'Un guardia te está mirando', 'Run!': '¡Corre!', 'They are looking for you': 'Te están buscando', 'Hidden in the crowd': 'Escondido entre la gente',
+    'They let you go': 'Te dejan ir', 'Back to the other visitors': 'Vuelve con los demás visitantes', 'A guard is watching you': 'Un guardia te está mirando', 'Run!': '¡Corre!', 'They are looking for you': 'Te están buscando', 'Hidden in the crowd': 'Escondido entre la gente',
     'No running in here': 'Aquí no se corre', 'Staff only': 'Solo personal', 'Hands off the pictures': 'No toques los cuadros', 'No painting in here': 'Aquí no se pinta', 'What are you drawing?': '¿Qué dibujas?', 'Step away from that door': 'Aléjate de esa puerta', 'They know your face': 'Conocen tu cara', 'Get out of sight': 'Que no te vean', 'Get through a door, or in among visitors': 'Pasa una puerta o métete entre la gente', 'Shut the door': 'Cierra la puerta', 'Shut the door behind you': 'Cierra la puerta al pasar', 'You tore loose! Keep running!': '¡Te soltaste! ¡Sigue corriendo!', 'That door will hold them for a moment.': 'Esa puerta los frena un momento.', 'Stay close to the visitors': 'Quédate cerca de los visitantes',
     'Sketched. Now paint it in a quiet corner.': 'Listo el dibujo. Ahora píntalo en un rincón tranquilo.', 'Sketched. On to the next one, or paint this one now.': 'Listo el dibujo. Ve por el siguiente o pinta este ahora.', 'That will do. Now swap it.': 'Con eso basta. Ahora cámbialo.', 'That will do. Now the next one.': 'Con eso basta. Ahora el siguiente.', 'Got it. The fake is wet: don’t hang about.': 'Listo. La copia está fresca: no te demores.', 'That’s all three. Get out!': 'Ya están las tres. ¡Sal de ahí!', 'One picture is out of the building.': 'Ya hay un cuadro afuera.', 'Two pictures are out of the building.': 'Ya hay dos cuadros afuera.', 'The paint is running': 'La pintura está chorreando', 'A fake has been noticed!': '¡Descubrieron una copia!',
     'Give up this round?': '¿Dejar esta ronda?',
@@ -340,6 +340,8 @@
       if (g.sus >= 1 && rules.mild && b && b[1] === 'No running in here') g.sus = 0.95;
       if (g.sus >= 1 && job.pen) { g.sus = 0.3; picking = 0; act = ''; WP.sound.play('look'); return; }                             // behind bars all they can do is shout
       if (g.sus >= 1) { last.x = pos.x; last.z = pos.z; last.vx = o.vel.x; last.vz = o.vel.z; spot(g); return; }
+      // just out of the cell nobody stops you: a guard who stands there gets out of your way, so that it shows
+      if (slip > 0 && !net && g.mode === 'round' && !job.pen && near(g) < 4 && (p.go || 0) < 0.3) { g.idle = (g.idle || 0) + dt; if (g.idle > 0.7) { g.idle = -6; crowd.take(p); crowd.back(p); } }
       if (g.mode === 'round') { if (g.sus > WONDER && !job.pen) { set(g, 'look'); WP.sound.play('look'); g.at = { x: pos.x, z: pos.z }; } return; }
       if (g.mode === 'look') {                           // stop, stare, then stroll over
         if (v) { g.at.x = pos.x; g.at.z = pos.z; } g.wait += dt; s = Math.atan2(g.at.x - p.x, g.at.z - p.z);
@@ -421,7 +423,7 @@
         q = GATES.filter(function (g) { return (pos.x - g.x) * (pos.x - g.x) + (pos.z - g.z) * (pos.z - g.z) < 2.6; })[0]; if (!q) { picking = 0; return; }
         if (down) { picking += dt / (net ? net.LOCK : LOCK); act = 'lock'; job.pose = { anim: 'reach', yaw: Math.atan2(q.x - pos.x, q.z - pos.z) }; scratch(dt, 'pick', 0.55); } else picking = Math.max(0, picking - dt / (net ? net.LOCK : LOCK)); task = { icon: 'lock', label: 'Hold to pick the lock', k: picking };
         if (picking >= 1 && net) { unlock(); o.keys.act = false; job.pose = task = null; act = ''; fade(); net.freed(); return; }
-        if (picking >= 1) { unlock(); slip = SLIP; o.keys.act = false; job.pose = task = null; act = ''; toast('You are out. Nobody stops you on the way back.'); WP.sound.play('swap'); } return;
+        if (picking >= 1) { unlock(); slip = SLIP; guards.forEach(function (g) { g.idle = g.sus = 0; if (g.mode === 'look') set(g, 'round'); }); o.keys.act = false; job.pose = task = null; act = ''; toast('You are out. Nobody stops you on the way back.'); WP.sound.play('swap'); } return;
       }
       if (n) for (i = 0; i < OUT.length; i++) {
         q = OUT[i]; if ((pos.x - q.x) * (pos.x - q.x) + (pos.z - q.z) * (pos.z - q.z) > 1.7) continue; if (net) { net.did('ou'); job.gear.tube = false; return; }
@@ -688,11 +690,12 @@
       // one line at the top: only when somebody minds
       x = !on || !thief ? '' : chase ? 'Run!' : best && best.sus > 0.08 && best.sees ? 'A guard is watching you' : heat > 0 ? (blend ? 'Hidden in the crowd' : 'They are looking for you') : best && best.sus > 0.08 ? 'A guard is watching you' : '';
       z = !x ? '' : chase ? 'Get through a door, or in among visitors' : x === 'A guard is watching you' ? best.why : 'Stay close to the visitors';
+      if (!x && on && thief && !net && slip > 0 && !job.pen && guards.some(function (g) { return !g.p.gone && near(g) < 36 && line(g.p.x, g.p.z, pos.x, pos.z); })) { x = 'They let you go'; z = 'Back to the other visitors'; }
       // painting, you cannot see who walks up: say so before they can see you, with a mark on the edge of the screen on their side
       g = on && thief && !net && painting ? walkingUp(dt) : null; if (g && !closeTo && closeFor <= 0) WP.sound.play('near'); if (g) closeFor = 3; else closeFor -= dt; closeTo = g;
       y = g ? sideOf(g.p) : ''; if (edge.__s !== y) { edge.__s = y; edge.className = y; } if (g && !x) { x = 'A guard is close'; z = 'Fold it away, or be quick'; }
       if (net) { chase = on && thief && !!act && act !== 'lock' && watching(11); x = chase ? 'A guard can see you' : ''; z = x ? 'Stop, and act like a visitor' : ''; }
-      if (pill.__x !== x) { pill.__x = x; pill.classList.toggle('on', !!x); pill.classList.toggle('hot', chase); pill.classList.toggle('safe', x === 'Hidden in the crowd'); if (x) say(pillT, x); } if (x && z) say(pillW, z); if (z === 'They know your face') once('face', 'They know your face: keep your distance, or stand with two visitors.');
+      if (pill.__x !== x) { pill.__x = x; pill.classList.toggle('on', !!x); pill.classList.toggle('hot', chase); pill.classList.toggle('safe', x === 'Hidden in the crowd' || x === 'They let you go'); if (x) say(pillT, x); } if (x && z) say(pillW, z); if (z === 'They know your face') once('face', 'They know your face: keep your distance, or stand with two visitors.');
       if (x) { y = chase ? 1 : x === 'A guard is watching you' ? best.sus : x === 'A guard is close' ? 1 - Math.sqrt(near(g)) / CLOSE_BY * 0.9 : heat / HEAT; pillB.style.transform = 'scaleX(' + y.toFixed(3) + ')'; }
       // the action: a key and a line on a computer, a round button on a phone
       var t = on ? task : null; if (!!t !== doEl.__on) { doEl.__on = !!t; doEl.classList.toggle('on', !!t); btn.classList.toggle('on', !!t); document.body.classList.toggle('doing', !!t); }

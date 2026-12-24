@@ -26,7 +26,7 @@
   const GUNS = [
     { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1.3, vk: 1.3, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20, smoke: 0.045,
       pose: { p: [0.1, -0.065, -0.30], r: [0, 0.1, -0.05] } },      // held higher and closer, a little turned in, so the gun and hands fill the lower right (until December 2026: p [0.105, -0.082, -0.37], r [0.05, 0.07, -0.10])
-    { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 85, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.86, vk: 4.42, pitch: 1.04, rEmpty: 2.45, rFull: 2.45, pouch: 8, smoke: 0.11, clip: true, sound: 'shot_rifle', act: 'action', zoom: 2,      // (the same .30-06 round as the M1903, so the same report, and its action cycling; until December 2026 the Thompson's shot played lower)
+    { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 85, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.86, vk: 4.42, pitch: 1.04, rEmpty: 2.45, rFull: 2.45, pouch: 8, smoke: 0.11, clip: true, sound: 'shot_rifle', act: 'action', zoom: 2, line: true,      // line: aimed, you look through its own sights, the tip of the front post where the round goes (24 December 2026, the owner's wish; the others stand lower); (the same .30-06 round as the M1903, so the same report, and its action cycling; until December 2026 the Thompson's shot played lower)
       pose: { p: [0.1, -0.064, -0.25], r: [0, 0.1, -0.05] } },      // (until December 2026: p [0.108, -0.09, -0.3], r [0.05, 0.07, -0.10])
     { name: 'M1903 SNIPER', mag: 5, reserve: 25, cap: 40, rpm: 60, auto: false, dmg: 150, far: 1, hip: 0.055, ads: 0, heatHip: 0.02, heatAds: 0, heat: 0, kick: 3.12, vk: 4.94, pitch: 1, rEmpty: 0, rFull: 0, pouch: 5, smoke: 0.16,
       bolt: true, scope: 4, adsRate: 9, eye: true, sound: 'shot_rifle',      // worked by hand; magnifies 4 times; slower to the eye; aimed, its `sight` (the eye point) goes to your eye
@@ -79,7 +79,7 @@
   // what the rest of the game reads (ammunition, magazine size, name) belongs to the gun in the hands
   Object.defineProperties(W, { ammo: { get: () => S.ammo, set: (n) => { S.ammo = n; } }, reserve: { get: () => S.reserve, set: (n) => { S.reserve = n; } },
     mag: { get: () => G.mag }, name: { get: () => G.name }, slot: { get: () => LO.indexOf(cur) }, other: { get: () => (LO.length > 1 ? GUNS[LO[1 - LO.indexOf(cur)]].name : '') },
-    busy: { get: () => cyc >= 0 }, adsRate: { get: () => G.adsRate || 14 }, scope: { get: () => G.scope || 0 }, zoom: { get: () => G.zoom || 0 } });      // (zoom: player.js, the field of view aimed)
+    busy: { get: () => cyc >= 0 }, adsRate: { get: () => G.adsRate || 14 }, scope: { get: () => G.scope || 0 }, zoom: { get: () => G.zoom || 0 }, line: { get: () => !!G.line } });      // (zoom: player.js, the field of view aimed)
 
   function fallback() {      // if a detailed model failed to build: a plain stand-in so the game still plays
     const root = new THREE.Group(), b = new MO.Builder();
@@ -466,7 +466,7 @@
     const bx = Math.sin(gph) * 0.011 * ba, by = -Math.cos(2 * gph) * 0.0065 * ba + (P.nodP || 0) * 0.25 + (P.landY || 0) * 0.3, bRoll = Math.sin(gph) * 0.035 * ba, bYaw = Math.sin(gph) * 0.018 * ba, bPitch = -Math.cos(2 * gph) * 0.014 * ba;
     const wb = 1 + 2 * (P.winded || 0), br = Math.sin(t * (1.3 + 0.9 * (P.winded || 0))) * 0.0016 * wb * (1 - 0.6 * aim), br2 = Math.sin(t * 0.9 + 1) * 0.0012 * wb, HIP = G.pose;
     // aimed: the gun drops low and forward so the view stays open and the reticle marks the aim; a scope comes to the eye
-    const ax = -M.sight.x, ay = G.eye ? -M.sight.y : -M.sight.y - 0.078, az = G.eye ? -M.sight.z : -0.3 - M.sight.z;
+    const ax = -M.sight.x, ay = G.eye || G.line ? -M.sight.y : -M.sight.y - 0.078, az = G.eye ? -M.sight.z : -0.3 - M.sight.z;
     const hk = P.handsK || 0;      // climbing, vaulting or rolling (player.js): the gun comes down across the body, out of the way
     root.position.set(MO.lerp(HIP.p[0], ax, aim) + bx + sx * 0.0035 - run * 0.05 + rx - hk * 0.04,
       MO.lerp(HIP.p[1], ay, aim) + by + br + dy * 0.02 - drop - run * 0.035 - P.crouchK * 0.008 * (1 - aim) + sy * -0.003 - hk * 0.2,
