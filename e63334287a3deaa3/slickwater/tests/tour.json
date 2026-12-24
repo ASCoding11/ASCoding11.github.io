@@ -885,5 +885,11 @@
 {"area": "chelsea", "name": "The Masonic Hall and its door, 23rd and Sixth", "at": [345, 2, 1766, 315, 14]},
 {"area": "chelsea", "name": "The general mail building, Ninth Avenue and 30th", "at": [-535, 2, 1190, 235, 16]},
 {"area": "chelsea", "name": "The mail building from the High Line's spur", "at": [-835, 11, 1190, 110, 6]},
+{"area": "midtown east", "name": "51st Street, the synagogue of rough stone blocks", "at": [1310, 1.7, -479, 5, 14]},
+{"area": "midtown east", "name": "52nd Street, arched windows and white rails", "at": [1318, 1.7, -555, 340, 24]},
+{"area": "midtown east", "name": "52nd Street, the pale frame with round balconies", "at": [1307, 1.7, -567, 162, 30]},
+{"area": "midtown east", "name": "52nd Street east of Second, the white consulate", "at": [1610, 1.7, -556, 10, 24]},
+{"area": "midtown east", "name": "53rd Street, the red works", "at": [1476, 1.7, -636, 0, 20]},
+{"area": "midtown east", "name": "56th Street, the telephone exchange", "at": [1316, 1.7, -892, 178, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
