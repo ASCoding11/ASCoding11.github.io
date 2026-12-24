@@ -67,12 +67,15 @@
         ' float tile = mod(a4.w, 16.0), mode = mod(floor(a4.w / 16.0), 4.0), look = floor(a4.w / 64.0);',
         ' float k = max(a4.x, 0.05), e = exp(-k * t); vec3 g = vec3(0.0, -a4.y, 0.0) + uWind * k * a5.z; vec3 v0 = mode > 2.5 ? vec3(0.0) : a1.xyz; vec3 p = a0.xyz + g * t / k + (v0 - g / k) * (1.0 - e) / k; vec3 v = g / k + (v0 - g / k) * e;',
         ' if (a5.y > -900.0 && p.y < a5.y) { p.y = a5.y + abs(p.y - a5.y) * 0.18 * (1.0 - u); }',
-        ' vL = look > 0.5 ? room(p) : vec3(0.0); float s = mix(a3.x, a3.y, look > 4.5 ? u : look > 3.5 ? 1.0 - (1.0 - u) * (1.0 - u) : look > 1.5 ? 1.0 - pow(1.0 - u, 3.5) : look > 0.5 ? u * (2.0 - u) : u); vec4 mv; vec2 q = position.xy; float ro = a3.z + a3.w * t; float c = cos(ro), sn = sin(ro);',
-        ' if (mode < 0.5) { mv = viewMatrix * vec4(p, 1.0); vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv.xy += r * s; }',
+        ' vL = look > 0.5 ? room(p) : vec3(0.0); float s = mix(a3.x, a3.y, look > 4.5 ? u : look > 3.5 ? 1.0 - (1.0 - u) * (1.0 - u) : look > 1.5 ? 1.0 - pow(1.0 - u, 3.5) : look > 0.5 ? u * (2.0 - u) : u); vec4 mv; vec2 q = position.xy; float ro = a3.z + a3.w * t; vec2 bit = vec2(0.0), z = q;',
+        // a chip of stone or wood tumbles: seen edge on it is narrow, it turns dark and light, it comes to rest, and none fills the picture
+        ' if (look > 2.5 && look < 3.5) { float w = (1.0 - e) / k; ro = a3.z + a3.w * w; float tw = cos(a3.w * 1.37 * w + a3.z * 5.0); z *= vec2(0.72 + 0.56 * fract(a3.z * 3.7), 0.42 + 0.58 * abs(tw)); bit = vec2(0.42 + 0.58 * (0.5 + 0.5 * tw), 1.0); s *= mix(0.25, 1.0, smoothstep(0.5, 2.6, length(p - cameraPosition))); }',
+        ' float c = cos(ro), sn = sin(ro);',
+        ' if (mode < 0.5) { mv = viewMatrix * vec4(p, 1.0); vec2 r = vec2(c * z.x - sn * z.y, sn * z.x + c * z.y); mv.xy += r * s; }',
         ' else if (mode < 1.5) { mv = viewMatrix * vec4(p, 1.0); vec4 tl = viewMatrix * vec4(p - v * a4.z, 1.0); vec2 d = mv.xy - tl.xy; float L = length(d); vec2 dn = L > 1e-4 ? d / L : vec2(0.0, 1.0); vec2 n = vec2(-dn.y, dn.x); vec4 a = mix(tl, mv, q.y + 0.5); a.xy += n * q.x * s + dn * q.y * s; mv = a; c = 1.0; sn = 0.0; }',
         ' else if (mode < 2.5) { vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv = viewMatrix * vec4(p + vec3(r.x, 0.0, r.y) * s, 1.0); }',
         ' else { vec3 n = normalize(a1.xyz), b = normalize(cross(abs(n.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv = viewMatrix * vec4(p + (b * r.x + w * r.y) * s, 1.0); }',
-        ' vUv = (vec2(mod(tile, 4.0), 3.0 - floor(tile / 4.0)) + q * 0.97 + 0.5) * 0.25; vR = vec2(c, sn); vD = (vec4(mv.xyz, 0.0) * viewMatrix).xyz; float nearK = smoothstep(0.25, 0.8 + s * 0.45, -mv.z); vN = q * clamp(0.40 + s * 0.05, 0.42, 0.9) + vec2(fract(a0.w * 0.731 + a3.z * 0.159), fract(a0.w * 1.370 + a3.z * 0.613 - t * 0.05));',
+        ' vUv = (vec2(mod(tile, 4.0), 3.0 - floor(tile / 4.0)) + q * 0.97 + 0.5) * 0.25; vR = vec2(c, sn); vD = (vec4(mv.xyz, 0.0) * viewMatrix).xyz; float nearK = smoothstep(0.25, 0.8 + s * 0.45, -mv.z); vN = q * clamp(0.40 + s * 0.05, 0.42, 0.9) + vec2(fract(a0.w * 0.731 + a3.z * 0.159), fract(a0.w * 1.370 + a3.z * 0.613 - t * 0.05)); if (bit.y > 0.5) vN = bit;',
         // whatever hangs between the eye and the hero goes thin: a fight is only fun while you can see yourself in it
         ' if (mode < 0.5 && uMe.w > 0.0 && s > 0.5) { vec4 c4 = viewMatrix * vec4(p, 1.0); float nearer = smoothstep(-0.3, 1.2, c4.z - uMe.z), at = uMe.z / min(-0.2, c4.z); nearK *= 1.0 - 0.75 * uMe.w * nearer * smoothstep(1.6, 0.2, length(c4.xy * at - uMe.xy) - s * 0.28 * at); }',
         ' float al = a2.w * min(1.0, a5.x > 0.0 ? t / a5.x : 1.0) * (look > 4.5 ? (0.4 + 0.6 * u) * min(1.0, (1.0 - u) * 14.0) : pow(1.0 - u, look > 3.5 ? 1.0 : look > 0.5 ? 0.8 : 1.5)); vC = vec4(a2.rgb, al * (look > 0.5 || s > 1.2 ? nearK : 1.0)); vK = vec4(look, u, look > 4.5 ? a5.w * 2.0 / max(s, 0.1) : a5.w, look > 4.5 ? 0.0 : look > 3.5 ? min(2.5, s * 0.05) : mode < 0.5 && (look > 0.5 || s > 0.6) ? min(1.2, s * 0.35) : 0.0); gl_Position = projectionMatrix * mv; }'].join('\n'),
@@ -91,7 +94,7 @@
         '  if (vK.x < 1.5) { rgb = vC.rgb * lit; a = d; }',
         // fire: orange where it is thick, red where it thins, dark crust between; white only in its first moment; then only its smoke
         '  else if (vK.x < 2.5) { float h = clamp(body * 1.18 - vK.y * vK.z * 0.92 + n2.y * 0.10, 0.0, 1.0); vec3 fire = (vec3(1.5, 0.22, 0.02) * smoothstep(0.03, 0.40, h) + vec3(2.7, 0.98, 0.10) * smoothstep(0.32, 0.86, h) + vec3(3.4, 2.7, 1.5) * smoothstep(0.55, 0.95, h) * smoothstep(0.15, 0.0, vK.y)) * uFire; float sm = 1.0 - smoothstep(0.03, 0.45, h); rgb = fire * (1.0 - f) + vC.rgb * lit * sm; a = mix(0.6, 1.0, sm); rgb *= d; rgb = mix(rgb, hazeC(vD) * a * d, f * sm); gl_FragColor = vec4(rgb, a * d);', OUT, ' return; }',
-        '  else { rgb = vC.rgb * (lit + uSun * li * 0.3); a = smoothstep(0.3, 0.6, tx.r) * step(0.01, vC.a); } rgb = mix(rgb, hazeC(vD), f) * a; }',
+        '  else { rgb = vC.rgb * vN.x * (uAmb + uSun * li * 1.4 + vL * (0.16 + 0.30 * nz)); a = smoothstep(0.3, 0.6, tx.r) * step(0.01, vC.a); } rgb = mix(rgb, hazeC(vD), f) * a; }',
         ' gl_FragColor = vec4(rgb, a);', OUT, '}'].join('\n') }));
     PM = new T.Mesh(g, m); PM.frustumCulled = false; PM.renderOrder = 20; R.scene.add(PM); F.kit.sun = m.uniforms.uSun; F.kit.amb = m.uniforms.uAmb;
   }
