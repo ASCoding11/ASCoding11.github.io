@@ -43,3 +43,4 @@ Bus lanes of 42nd Street and Madison Avenue, how deep crossings are painted and 
 Islands that are only paint: "NYC Planimetric Database: Median" (City of New York, NYC Open Data, public domain), checked against "2017 NYC Topobathy Lidar" (NOAA, public domain).
 
 The deck over the FDR Drive at Sutton Place (`js/city/landmarks/fdr.js`): its outline, that it is level, and where the houses stand on it were measured on "2017 NYC Topobathy Lidar" (NOAA, public domain). Columns, wall, stair and planting are our own.
+- Where cars stand on 50 blocks of side street (`G` in `assets/streets/paint.json`, made by `tools/streets/curbs.py`): City of New York, Department of Transportation, "Parking Regulation Locations and Signs", NYC Open Data, https://data.cityofnewyork.us/d/nfid-uabd . The aerial photo of 2023 of West 35th Street was looked at only.

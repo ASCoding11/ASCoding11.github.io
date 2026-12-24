@@ -18,7 +18,7 @@
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
-    return Promise.all([fetch('assets/streets/paint.json?v=26').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
+    return Promise.all([fetch('assets/streets/paint.json?v=27').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
   };
   A.of = function (e) { return sec[e.i]; };
   // crossings of wide streets are painted 5 to 6 m deep, not the 3.3 m of a side street (measured on aerial photos): 1.4 m of it away from the junction, 1 m toward it. e.xa, e.xb: by how much an end was moved out
@@ -98,10 +98,11 @@
   };
   // curbs along which cars stand in life (paint.json, F: number of the street x 2, and 1 for its right side) and the City's list has none: one in every 6.4 m, five in six of them taken
   function row(t, E, C) {
-    var F = A.data && A.data.F; if (!F || A.lost) return; A.fill = A.fill || new Set(F);
+    var F = A.data && A.data.F; if (!F || A.lost) return; if (!A.fill) { A.fill = new Map(); F.forEach(function (f) { A.fill.set(f, null); }); (A.data.G || []).forEach(function (g) { A.fill.set(g[0], g); }); }   // (G: only from here to there, by the parking signs: tools/streets/curbs.py)
+   
     E.forEach(function (e) { [0, 1].forEach(function (r) {
       if (!A.fill.has(e.i * 2 + r)) return; var o = sec[e.i], p = o && (r ? o.pr : o.pl) || (r ? e.wr - 1.2 : 1.2 - e.wl), way = e.f.length && e.r.length ? (r ? 1 : -1) : e.f.length ? 1 : -1;
-      for (var s = (e.sa || e.da) + 7, i = 0; s < e.L - (e.sb || e.db) - 7; s += 6.4, i++) {
+      var only = A.fill.get(e.i * 2 + r); for (var s = (e.sa || e.da) + 7, i = 0; s < e.L - (e.sb || e.db) - 7; s += 6.4, i++) { if (only) { for (var k = 1, ok = false; k < only.length && !ok; k += 2) ok = s > only[k] + 2.5 && s < only[k + 1] - 2.5; if (!ok) continue; }
         var q = RP.Roads.at(e, s, p, _a), x = q.x, z = q.z; if (x < t.x0 || z < t.z0 || x >= t.x0 + TILE || z >= t.z0 + TILE || hash(x, z) > 0.84) continue; var g = RP.Roads.at(e, s + 1, p, _b), u = (g.x - x) * way, v = (g.z - z) * way;
         for (var j = 0, no = false; j < C.length && !no; j += 6) no = Math.hypot(C[j] - x, C[j + 2] - z) < 5; if (!no) { C.push(x, 0, z, Math.atan2(u, v) + (hash(z, x) - 0.5) * 0.04, Math.floor(hash(x + 5, z) * 100), 0); A.filled = (A.filled || 0) + 1; }
       } }); });
