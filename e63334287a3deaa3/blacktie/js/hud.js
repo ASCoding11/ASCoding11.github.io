@@ -573,9 +573,9 @@
     });
     // Halcyon's cars, then their men: red once they are after you, pale (with the way they look) while they are calm. An
     // arrow head up or down instead of a dot: on another floor
-    RP.Vehicles.list.forEach(function (v) { if (!v.ai || v.dead) return; tri(c, X(v.pos.x, v.pos.z), Y(v.pos.x, v.pos.z), 6 * k, -(v.yaw - yaw), '#ea5546'); });
+    RP.Vehicles.list.forEach(function (v) { if (!v.crew || v.dead) return; tri(c, X(v.pos.x, v.pos.z), Y(v.pos.x, v.pos.z), 6 * k, -(v.yaw - yaw), '#ea5546'); });
     RP.G.guards.forEach(function (g) {
-      if (!g.alive || g.ghost) return; var calm = g.state !== 'combat' && g.state !== 'search', gd = g.pos.distanceTo(p.pos); if (calm && gd > 50) return;
+      if (!g.alive || g.ghost || g.seat) return; var calm = g.state !== 'combat' && g.state !== 'search', gd = g.pos.distanceTo(p.pos); if (calm && gd > 50) return;
       var x = X(g.pos.x, g.pos.z), y = Y(g.pos.x, g.pos.z), dy = g.pos.y - p.pos.y, col = g.state === 'combat' ? '#ea5546' : calm && g.state !== 'suspicious' ? '#ece6d8' : '#f0c94e';
       if (calm) {
         var ga = -(g.yaw - yaw) - Math.PI / 2, f = (g.ty.fov || 110) / 2 / DEG, l = 13 * s, gr = c.createRadialGradient(x, y, 0, x, y, l);

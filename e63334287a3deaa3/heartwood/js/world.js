@@ -121,6 +121,8 @@
     for (var shk in D.SHEDS) { var sb = D.SHEDS[shk]; keep.push([(sb[0] + sb[1]) / 2, (sb[2] + sb[3]) / 2, Math.max(sb[1] - sb[0], sb[3] - sb[2]) * 0.72]); }
     keep.push([D.HOUSE.at[0], D.HOUSE.at[1], 4], [D.HOUSE.at[0] - 4, D.HOUSE.at[1] + 2.5, 2.2], [D.HOUSE.at[0] + 5, D.HOUSE.at[1] - 0.6, 1.5], [D.HOUSE.drop[0], D.HOUSE.drop[1], 2], [D.HOUSE.land[0], D.HOUSE.land[2], 1.6], [D.HALL.door[0], D.HALL.door[1], 2], [35.2, 3.3, 1.8], [D.BOAT.drop[0], D.BOAT.drop[1], 2]);
     var WIDE = { band: 2.3, cake: 1.9, sheet: 1.6, seesaw: 1.8, sheep: 1.8, hens: 1.7, hop: 1.7, engine: 1.6 }; D.BOAT.gifts.forEach(function (q) { keep.push([q[2][0], q[2][1], WIDE[q[0]] || 1.4]); });
+    D.FAR.plots.concat([D.FAR.run.at]).forEach(function (q) { keep.push([q[0], q[1], 2.4]); }); keep.push([D.FAR.run.x, 11.5, 1.6], [D.FAR.run.x, 18.4, 2]);   // over the river (bank.js)
+    for (var sx = -4; sx < 10.5; sx += 1.3) keep.push([sx, 17.5, 1]);   // the shops' signs
     D.SHOP.slots.concat(D.SPOTS.shelf, D.SPOTS.dock, D.HOUSE.spots).forEach(function (q) { keep.push([q[0], q[1], 0.9]); });
     for (var rz = 4; rz < 13; rz += 1.5) keep.push([D.SHOP.road[0], rz, 1.1]);
     for (var px = -27; px <= 27; px += 1.4) keep.push([px, -20, 1.25]);   // the road through the far lands
@@ -160,7 +162,7 @@
       var bx = D.SHOP.spawn[0], b = M.bridge(2.3, 4.5), r = rng(31); b.position.set(bx, 0, 14.6); scene.add(b);
       function along(geo, n, cols, at, sMin, sMax) {
         var m = new THREE.InstancedMesh(geo, vcol, n), o = new THREE.Object3D(), c = new THREE.Color(), k = 0;
-        for (var i = 0; i < n * 3 && k < n; i++) { var x = -44 + r() * 88, q = at(r), s1 = sMin + r() * (sMax - sMin); if (Math.abs(x - bx) < 2 || Math.abs(x - D.BOAT.at[0]) < 2.5) continue;   // (clear of the bridge and of the boat's landing)
+        for (var i = 0; i < n * 3 && k < n; i++) { var x = -44 + r() * 88, q = at(r), s1 = sMin + r() * (sMax - sMin); if (Math.abs(x - bx) < 2 || Math.abs(x - D.BOAT.at[0]) < 2.5 || Math.abs(x - D.FAR.run.x) < 2.2) continue;   // (clear of the bridges and of the boat's landing)
           o.position.set(x, q[1] * s1, q[0]); o.rotation.set(0, r() * 6.28, 0); o.scale.setScalar(s1); o.updateMatrix(); m.setMatrixAt(k, o.matrix); m.setColorAt(k, c.copy(lin(cols[Math.floor(r() * cols.length)]))); k++; }
         m.count = k; m.receiveShadow = true; scene.add(m); return m;
       }
@@ -175,7 +177,8 @@
         var x = -70 + r() * 140, z = -70 + r() * 110;
         var inside = x > -42 && x < 42 && z > -40 && z < 12.5;
         if (inside || (z > 12 && z < 19 && Math.abs(x) < 70)) continue;
-        (r() < 0.55 ? cones : balls).push([x, z, 0.8 + r() * 0.8, r()]);
+        var kindOf = r() < 0.55 ? cones : balls, one = [x, z, 0.8 + r() * 0.8, r()];
+        if (z < 12.5 || (x < D.FAR.rect[0] - 4 || x > D.FAR.rect[1] + 4 || z > 30) && (x < -7 || x > 13 || z > 23)) kindOf.push(one);   // (none on the far bank or by the shops' signs, nor between them and you)
       }
       // (in blocks: five across, by behind, beside and in front of the camp, so only those in view are drawn)
       function blockOf(q) { return Math.min(4, Math.floor((q[0] + 70) / 28)) + (q[1] < -40 ? 0 : q[1] < 12.5 ? 5 : 10); }
@@ -235,7 +238,7 @@
         if (n) { L = SHED.lodge = { g: tall(M.lodge(b[1] - b[0], b[3] - b[2], n)), pop: grew ? 0 : 1 }; L.g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); scene.add(L.g); if (grew) { confetti(L.g.position.x, L.g.position.z + 2, lowQ ? 30 : 80); ring(L.g.position.x, L.g.position.z, '#ffd23f', 6, 0.8, 0); } }
       }
       if (SHED.lodge) SHED.lodge.g.userData.flag.rotation.y = Math.sin(t * 2.2) * 0.35;
-      drawMakers(dt, t); drawBoat(dt, t);
+      drawMakers(dt, t); drawBoat(dt, t); bank.update(dt, t);
       started = true;
     }
     var started = false;
@@ -338,6 +341,9 @@
       }
       if (!up) bounce = 0; pv.up = up;
     }
+    // THE FAR BANK and the shops' signs (bank.js), with the tools it borrows from here
+    var bank = HW.makeBank(scene, core, { back: back, tall: tall, ground: groundMat, burst: burst, ring: ring, flash: flash, celebrate: celebrate, shake: function (a) { W.shake(a); }, lowQ: function () { return lowQ; }, started: function () { return started; },
+      coins: function (x, z, k) { for (var i = 0; i < k; i++) fly('coin', new THREE.Vector3(x + (Math.random() - 0.5) * 2, 0.8, z + (Math.random() - 0.5)), function () { return backTop(-1); }, 0.5, null, { arc: 2.6, delay: 0.7 + i * 0.05 }); } });
     var market = tall(M.market(D.MARKET)); scene.add(market);
     var zSell = M.zone('serve', '#ff9f1c'); zSell.position.set(D.MARKET.sell[0], 0, D.MARKET.sell[1]); scene.add(zSell);
     var zCash = M.zone('$', '#2ec46b'); zCash.position.set(D.MARKET.cash[0], 0, D.MARKET.cash[1]); scene.add(zCash);
@@ -396,7 +402,7 @@
     var PD = {};
     // the picture painted on each pad, so you can tell them apart from across the camp: 👷 is somebody to hire
     var PICT = { trees: '🌲', pack: '🎒', axe: '🪓', boots: '🥾', till: '🔔', sign: '👋', price: '💲', ads: '📣', crew: '💪', bags: '📦', coffee: '☕', jack: '👷', carry: '👷', cashier: '👷', op: '👷', boss: '👷', fork: '👷',
-      'spd saw': '🪚', 'spd shop': '🔨', build: '🔨', nursery: '🌱', kiln: '♨️', carve: '🪑', lodge: '🏠', hall: '🏡', forest: '🌳', hills: '🍁', redwoods: '🌲', frost: '❄️', ember: '🔥', cherry: '🌸', golden: '🌟', star: '⭐' };
+      'spd saw': '🪚', 'spd shop': '🔨', build: '🔨', nursery: '🌱', kiln: '♨️', carve: '🪑', lodge: '🏠', hall: '🏡', forest: '🌳', hills: '🍁', redwoods: '🌲', frost: '❄️', ember: '🔥', bridge: '🌉', logrun: '🪵', cherry: '🌸', golden: '🌟', star: '⭐' };
     D.PADS.forEach(function (p) {
       var g = M.padMesh(D.PADR, PICT[p.kind + ' ' + p.st] || PICT[p.kind] || PICT[p.area || p.id]); g.position.set(p.x, 0, p.z); g.visible = false; scene.add(g);
       PD[p.id] = { g: g, vis: false, pop: 0, fill: 0, punch: 0, out: 0 };
@@ -706,6 +712,7 @@
         case 'dip':   // a paint chosen: it splashes out of its pot
           burst(e.x, 0.9, e.z, lowQ ? 10 : 24, [D.SPECIES[e.sp].plank, D.SPECIES[e.sp].plank, '#ffffff'], { speed: 2.4, up: 4, life: 0.8, size: 0.14 }); ring(e.x, e.z, D.SPECIES[e.sp].plank, 2.4, 0.5); if (A) A.buy();
           break;
+        case 'ghit': case 'giant': case 'seed': case 'run': case 'catch': case 'miss': case 'runEnd': bank.handle(e, pv); break;
         case 'tap':
           burst(e.x + (HO.at[0] - e.x) * 0.25, 1.1, e.z + (HO.at[1] - e.z) * 0.25, lowQ ? 3 : 7, e.c ? [D.SPECIES[e.c].plank, '#ffffff'] : ['#f5cf8e', '#fff1cc', '#ffd23f'], { speed: 2.2, up: 2.2, life: 0.4, size: e.c ? 0.12 : 0.08 });
           if (e.c) { if (A) A.drop(); } else { W.shake(0.03); if (A) A.knock(); }
@@ -811,13 +818,14 @@
       pv.x += (P.x - pv.x) * k; pv.z += (P.z - pv.z) * k;
       var wantYaw = Math.atan2(P.fx, P.fz);
       if (P.chop >= 0) { var ct = D.TREES[P.chop]; wantYaw = Math.atan2(ct.x - P.x, ct.z - P.z); }
+      else if (P.giant >= 0) { var gp = bank.plotAt(P.giant); wantYaw = Math.atan2(gp[0] - P.x, gp[1] - P.z); }
       else if (P.ham >= 0) wantYaw = Math.atan2(HO.at[0] - P.x, HO.at[1] - P.z);
       var dy = ((wantYaw - pv.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; pv.yaw += dy * Math.min(1, dt * 14);
       player.position.set(pv.x, (P.y || 0) + (pv.up || 0), pv.z); player.rotation.y = pv.yaw;
       // a little squash each time something lands on your back
       pv.squash = (pv.squash || 0) * Math.exp(-dt * 14); player.scale.set(1 + 0.05 * pv.squash, 1 - 0.07 * pv.squash, 1 + 0.05 * pv.squash);
       var spd = Math.hypot(P.vx, P.vz), mv = Math.min(1, spd / 6);
-      M.animPerson(player, dt, mv, P.chop >= 0 ? P.sw / core.swingTime() : P.ham >= 0 ? P.ham : -1, s.p.stack.length > 0 || P.ride > 0);
+      M.animPerson(player, dt, mv, P.chop >= 0 ? P.sw / core.swingTime() : P.giant >= 0 ? core.river.swing() : P.ham >= 0 ? P.ham : -1, s.p.stack.length > 0 || P.ride > 0);
       player.updateMatrixWorld(true);
       stackLayout(player, P.stack, inbound.p, mv * 6, pv.yaw, 2.5, 2);
       if (gold) { goldSpark -= dt; if (goldSpark <= 0) { goldSpark = 0.12; var bw = new THREE.Vector3(); player.userData.blade.getWorldPosition(bw); burst(bw.x, bw.y, bw.z, 1, ['#fff3a0', '#ffd23f'], { speed: 0.4, up: 0.6, life: 0.6, size: 0.06, g: -0.5 }); } }
