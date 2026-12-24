@@ -6,7 +6,7 @@
 `projects/`, `productivity/` and `engineering/` pages, the Back Room page and the phone page) registers `sw.js`, one
 service worker for the whole site and the installed app. Every page, game and file of the site that a browser opens
 is kept in its Cache Storage (`site-v2`), so it opens again on that device with no internet; ahead of time it only
-saves the app shell (`CORE` in `sw.js`: home page, `offline.html`, manifest, icons, `site.css`, `theme.js`,
+saves the app shell (`CORE` in `sw.js`: home page, `404.html` (which opens a game's own address), `offline.html`, manifest, icons, `site.css`, `theme.js`,
 `install.js`). The site's own files are fetched network-first, exactly as without the worker, and the saved copy is
 used only when the network fails, so online players always get the newest version and nothing needs bumping when a
 game changes. Answers go to the page as soon as they start arriving; the copy is saved in the background

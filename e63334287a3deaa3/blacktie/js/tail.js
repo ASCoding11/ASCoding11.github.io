@@ -57,9 +57,9 @@
   // on the quay with him: each like him but for one thing you can see the shape of, and what the radio says about it
   var ALIKE = [
     { x: 25.5, z: 30.6, yaw: 2.6, body: 'civm2', tint: RED, hat: true, no: 'Radio: Hat and trousers, but empty hands. Ours never puts his case down.' },
-    { x: 33.4, z: 29.6, yaw: -2, body: 'civm3', tint: '#c9d6e8', hat: true, bag: true, no: 'Radio: Short trousers. Our man is at work.' },
+    { x: 33.4, z: 29.6, yaw: -2, body: 'civm1', tint: '#c9d6e8', hat: true, bag: true, no: 'Radio: Short trousers. Our man is at work.' },
     { x: 20.6, z: 26.8, yaw: 0.4, body: 'civm2', tint: '#b9c6d2', bag: true, no: 'Radio: A case, but no hat. Ours burns easily.' },
-    { x: 27.6, z: 26.4, yaw: 1.2, body: 'civm1', tint: '#a9b79a', hat: true, no: 'Radio: A hat and nothing to carry. That is a holiday.' }];
+    { x: 27.6, z: 26.4, yaw: 1.2, body: 'civm3', tint: '#a9b79a', hat: true, no: 'Radio: A hat and nothing to carry. That is a holiday.' }];
   var TALK = ['Courier: One page from the ledger. One from the accounts office. The same green ink.', 'Auditor: So our leak is not a thief in a dinner suit. It is somebody with a pen.', 'Courier: There are four people in that office.',
     'Auditor: Three of them cannot add. That leaves the accountant.', 'Courier: Shall I see to it?', 'Auditor: Not today. She is doing the wages. Tomorrow.', 'Auditor: Wait here five minutes. We were never seen together.'];
 
@@ -377,14 +377,14 @@
   }
   var DEF = {
     id: 'tail', num: 4, title: 'Forty Paces', where: 'Amalfi · market day', ghost: true,
-    blurb: 'The ledger pays the same courier every market day. Pick him out on the quay, follow him through the town without being noticed, and hear who he meets and why. It is a stroll in the sun, as long as nobody turns round.',
+    blurb: 'Pick out Halcyon\'s courier on the quay, follow him through the town unnoticed, and hear who he meets.',
     tips: ['Tip: when he stops, he is about to look back. Stand between two people and look away.', 'Tip: about twenty metres is right in a square. In an alley, wait at the corner.', 'Tip: a lookout sees only the way he faces. The small map shows which way that is.'],
     atmos: 'market', start: { x: 33.6, z: 47, y: 2.2, yaw: Math.PI }, alert: false, reinforce: false,
     loadout: { corsa: 30, _start: 'fists' },
     setup: setup, clearView: function (m) { return m.step > 0 && !G.over; },   // (camera.js: an upright phone sees past your shoulder)
     clear: function () { if (JOG) { TU.jog = JOG[0]; TU.sprint = JOG[1]; TU.stealthJog = JOG[2]; JOG = null; } var m = G.mission, tl = m && m.tl; if (!tl) return; BT.clear(tl); tl.stalls.forEach(function (o) { RP.R.scene.remove(o); }); if (tl.bag.parent) tl.bag.parent.remove(tl.bag); if (BLOCKS) BLOCKS.forEach(function (b) { b.off = true; }); RP.HUD.tail = null; },
     steps: [
-      { text: 'Pick out the courier', sub: { keys: 'Straw hat, long trousers, square case in his hand: all three. Look at a man and press E when you are sure.', pad: 'Straw hat, long trousers, square case in his hand: all three. Look at a man and press Y when you are sure.', touch: 'Straw hat, long trousers, square case in his hand: all three. Look at a man and tap the button when you are sure.' }, at: null,
+      { text: 'Pick out the courier', sub: { keys: 'Straw hat, long trousers and a square case: all three. Look at a man and press E.', pad: 'Straw hat, long trousers and a square case: all three. Look at a man and press Y.', touch: 'Straw hat, long trousers and a square case: all three. Look at a man and tap the button.' }, at: null,
         enter: function (m) { if (m.step) return; radio(m, 1.2, 'Radio: Welcome back to dry land. Our courier is on the quay: straw hat, long trousers, square case in his hand.', 6); radio(m, 7.5, 'Radio: Plenty of men have two of those. Only one has all three. The shirt is dark red, if that helps.', 4.5); },
         check: function (m, dt) {
           var tl = m.tl; if (tl.found) return true; thin(tl); pick(m); tl.t0 = (tl.t0 || 0) + dt;

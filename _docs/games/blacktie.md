@@ -30,6 +30,11 @@ you walked, stops short of anybody's view, waits or comes on one press of Use, a
 her; lost twice, the mission is over) but never hurt; the men after her are `brain`s too until you give them a
 reason to think about you. `m.own` (way, times caught and lost, book, who is down) is all a checkpoint keeps.
 `tests/door-check.js` plays both ways with the controls only (`tests/door-bot.js`).
+In its last stand, while Nora opens the lock, a man with a lamp comes twice to signal to Halcyon's boat (`LAMPS`,
+`lampMan()`): stop him in time (`SIGNAL`: 7 s on Normal) and nothing comes of it; let him finish and three men land, two
+who shoot at you (one on Easy, one more after a second signal) and one for Nora, and whoever takes her must be stopped within 18 s
+instead of 48 (`SHORT`), with no second chance. Never an instant defeat: whoever stays beside her all the time can still win. A man who has
+given up on her does not call her out again for 20 s, so the lock can't be held up for ever.
 
 **Built** on three.js r187 from `/lib/three/r187/` (the r128 layer; colours are authored in sRGB and run through
 `RP.col()`), then `../autores.js`, as plain scripts in `js/` under one namespace `RP` (every feel number is in
@@ -565,6 +570,16 @@ when `more` is set). A wrecked car or launch ends a driving job with its own scr
 the launch waiting there is wrecked, and traffic nudged in a job drives on instead of being left in the lane.
 Clearing free roam is saved too, and its results, like the last mission's, lead to the jobs. `RP.Audio.hold`
 silences everything while paused, on the title and in a hidden tab.
+
+The title and the missions page show one total, goals and medals (`RP.Goals.total()`: every extra goal, and one to three
+for each job's medal). It is only read from the save, nothing new is kept.
+
+The first minutes teach (`tests/first-check.js` plays them as somebody new). In Lemon Light the man at the service
+gate (`gateman()` in `js/missions.js`) walks a short beat, turns his back on the steps for about 25 s and does not
+turn round on somebody sneaking up behind him (14 s at most, not on Hard); the radio names him before you can reach
+him, and says why if he sees you. In Saint's Square you take cover beside the archway once before the first shot;
+whoever walks past it isn't held up. Off Hard its second and third fights have one easier man each, two men firing at
+a time and worse aim. In free roam nobody sees you from afar until you set off.
 
 **The full map** (`js/map.js`, `RP.Map`): M, a tap on the small map on a phone (`#tMap` lies over it) or Map in the
 pause menu; `openMap` in `main.js` stops the game behind it. It is drawn from the small map's own shapes

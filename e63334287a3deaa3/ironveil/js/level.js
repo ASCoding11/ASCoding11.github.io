@@ -87,6 +87,7 @@
       m.onBeforeCompile = (sh, r) => { ob(sh, r); const f = sh.fragmentShader;
         if (f.indexOf(a) > 0 && f.indexOf(e) > f.indexOf(a)) sh.fragmentShader = f.replace(a, 'vec3 bS0 = reflectedLight.directSpecular;\n' + a).replace(e, 'reflectedLight.directSpecular = bS0 + (reflectedLight.directSpecular - bS0) * 0.2;\n' + e); }; }
     L.grass = new THREE.Group(); L.grass.matrixAutoUpdate = false; S.add(L.grass);
+    if (!reeds) MO.on('reflect', (on) => { L.grass.visible = !on; });      // (short grass is left out of the puddles' mirror; the reeds along a river are not)
     for (const key in cells) { const q = cells[key], ts = q.t, n = ts.length * T9, p = new Float32Array(n + q.p.length), nn = new Float32Array(p.length), u = new Float32Array(p.length / 3 * 2), c = new Float32Array(p.length);
       ts.forEach((t, i) => { p.set(P.subarray(t * T9, t * T9 + T9), i * T9); nn.set(N.subarray(t * T9, t * T9 + T9), i * T9); u.set(U.subarray(t * T6, t * T6 + T6), i * T6); c.set(C.subarray(t * T9, t * T9 + T9), i * T9); });
       p.set(q.p, n); nn.set(q.n, n); u.set(q.u, n / 3 * 2); c.set(q.c, n);
