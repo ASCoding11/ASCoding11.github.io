@@ -1308,6 +1308,16 @@ where the red words go while there are none.
 card while the rest scrolls; `phone.js pages` and `warzone` open and shut everything by taps, so add a new page
 there.
 
+**Leaving and coming back (24 December 2026; test: `phone.js leave`).** `js/audio.js` stops the sound itself whenever
+the page is out of sight, on every screen (until then only in play and in Warzone: the title, a film and the death screen
+played on in your pocket), and starts it again when you are back. A phone also stops it by itself (a call, an alarm;
+iPhones call that state `interrupted`) and may only let it start at a touch, so `wake()` asks again when the state
+changes, when the page is shown and at every touch, click or key until it runs; `check()` turns it off and on once when
+the phone says it runs but its clock stands still. While it is stopped `play()` drops sounds, so they don't all go off
+together afterwards. `I.drop()` (`js/input.js`) lets go of everything held when the game takes the buttons away (you
+die, a pause) or you leave: a thumb on the stick or on Fire used to stay there when the phone never said it was lifted.
+A finger that is still down is taken up again at its next move, the stick where it was.
+
 **The M1's own sights (24 December 2026, the owner's wish; test: `tests/sights.js`).** Aimed, the M1 comes up to the
 eye (`line` in `GUNS`, `js/weapon.js`): the tip of its front post stands where the round goes, seen through the ring
 of the rear sight, which was made thin and wide for it (`ring`, `hole` in `buildRifle`), and the screen's own mark

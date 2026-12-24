@@ -1,7 +1,8 @@
 /* WWII: Frontline and Warzone by hand: real fingers (and a real mouse) on four kinds of machine. What a test that calls the page's own functions never notices.
-     BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/phone.js [machines] [play] [words] [pages] [warzone]      (no word: all of it; SHOTS=<folder> takes pictures)
+     BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/phone.js [machines] [play] [leave] [words] [pages] [warzone]      (no word: all of it; SHOTS=<folder> takes pictures; CAMPAIGN=1 leaves Warzone's words out)
    machines  a phone, a tablet, a laptop with a touch screen, a plain computer: who gets the buttons and who gets the mouse, and changing over
    play      sideways: Duck while sprinting slides; Aim goes out when you leave the page
+   leave     another app, a call: the sound stops and comes back on every screen, and no thumb is left on the stick or on Fire (dying too)
    words     every line the game can put on the screen, English and Spanish, on three phones: whole, and over nothing
    pages     everything that opens is opened by a tap and shut again by a tap on something that is on the screen without scrolling. warzone: the same there */
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright'), fs = require('fs'), path = require('path');
@@ -56,6 +57,40 @@ const SIZES = [[390, 844], [844, 390], [568, 320]];
     await tap(p, 't-aim'); await sleep(400); const a = await p.evaluate(() => [MO.input.aim, document.getElementById('t-aim').classList.contains('held')]); await p.evaluate(() => window.dispatchEvent(new Event('blur'))); await sleep(400); const b = await p.evaluate(() => [MO.input.aim, document.getElementById('t-aim').classList.contains('held')]);
     check(a[0] && a[1] && b[0] === b[1], 'you leave the page and come back: the Aim button says what is so', [a, b]); await tap(p, 't-aim'); await sleep(400); check(await p.evaluate(() => MO.input.aim), 'and the next tap aims'); await p.context().close(); }
 
+  if (want('leave')) { console.log('Leaving the game and coming back');
+    const p = await open({ ctx: { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true } });
+    /* `out` and `home`: what the page is told when another app comes to the front, and when you are back. A phone's own stop: the sound says
+       'interrupted' whatever is asked, until `calm()`, and will only start at a touch */
+    await p.evaluate(() => { let hid = false; Object.defineProperty(document, 'hidden', { get: () => hid }); Object.defineProperty(document, 'visibilityState', { get: () => (hid ? 'hidden' : 'visible') });
+      window.__see = (on) => { hid = !on; document.dispatchEvent(new Event('visibilitychange')); };
+      const A = window.AudioContext, st = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, 'state').get, res = A.prototype.resume, sus = A.prototype.suspend; let cut = 0, touch = 0;
+      for (const e of ['touchend', 'pointerup']) addEventListener(e, () => { touch = performance.now(); }, true);
+      Object.defineProperty(A.prototype, 'state', { get() { window.__ac = this; const s = st.call(this); return cut && s !== 'running' ? 'interrupted' : s; } });
+      A.prototype.resume = function () { return cut === 2 || cut === 1 && performance.now() - touch > 200 ? Promise.reject(new Error('not now')) : res.call(this).then(() => { cut = 0; }); };
+      window.__cut = () => { cut = 2; return sus.call(window.__ac); }; window.__calm = () => { cut = 1; }; window.__snd = () => window.__ac ? window.__ac.state : 'none'; });
+    const snd = (want, ms) => until(p, (w) => (window.__snd() === 'running') === w, ms || 4000, want), see = (on) => p.evaluate((on) => window.__see(on), on), round = async (name) => {
+      const a = await snd(true); await see(false); const b = await snd(false); await sleep(200); await see(true); const c = await snd(true); check(a && b && c, name + ': the sound stops when you leave and is back when you are', [a, b, c]); };
+    await tap(p, 'b-settings'); await sleep(200); await tap(p, 'b-sclose'); await p.evaluate(() => { MO.audio.init(); }); await blind(p, true); await round('the title');
+    await p.evaluate(() => { MO.save.seen = {}; __mo.deploy(false, true); }); await until(p, () => MO.mission.state === 'cine', 60000); await round('the film'); check(await p.evaluate(() => MO.cine.on), 'and the film goes on');
+    await tap(p, 'c-skip'); await play(p); await until(p, () => MO.mission.state === 'play', 5000);
+    await see(false); const q0 = await snd(false), ps = await p.evaluate(() => MO.mission.state); await see(true); await sleep(500); const q1 = await p.evaluate(() => window.__snd()); await tap(p, 'b-resume'); check(q0 && ps === 'pause' && q1 !== 'running' && await snd(true), 'in play: it pauses, stays quiet behind the menu, and Resume brings the sound', [q0, ps, q1]);
+    // the phone stops it (a call): refused at first, back at the first touch once the call is over
+    await p.evaluate(() => window.__cut()); await sleep(600); const c0 = await p.evaluate(() => window.__snd()); await p.touchscreen.tap(500, 200); await sleep(400); const c1 = await p.evaluate(() => window.__snd());
+    await p.evaluate(() => window.__calm()); await sleep(300); const c2 = await p.evaluate(() => window.__snd()); const n0 = await p.evaluate(() => { for (let i = 0; i < 60; i++) MO.audio.play('ui_click'); return MO.audio._stats().voices; });
+    await p.touchscreen.tap(500, 200); check(c0 === 'interrupted' && c1 === 'interrupted' && c2 === 'interrupted' && await snd(true), 'a call stops the sound: it is back at the first touch afterwards', [c0, c1, c2, await p.evaluate(() => window.__snd())]); check(n0 < 20, 'and what was missed does not all go off at once', n0);
+    // a thumb on the stick, and one on Fire, when the game takes the buttons away
+    const st = () => p.evaluate(() => [MO.input.mx, MO.input.my, MO.input.fire, MO.input.sprint]), still = (s) => !s[0] && !s[1] && !s[2] && !s[3];
+    const hold = async () => { const f = await spot(p, 't-fire'); await p.fingers('touchStart', [[150, 250]]); await p.fingers('touchMove', [[150, 160]]); await p.fingers('touchStart', [[150, 160], [f.x, f.y]]); await sleep(120); return st(); };
+    const works = async () => { await p.fingers('touchStart', [[150, 250]]); await p.fingers('touchMove', [[150, 215]]); await sleep(120); const a = await st(); await p.fingers('touchEnd', []); await sleep(120); const b = await st(); return [a[1] > 0.3 && still(b), a, b]; };
+    for (const [name, lift] of [['you leave with both thumbs down', false], ['you die with both thumbs down', false], ['you die, and lift them on the death screen', true]]) { await p.evaluate(() => { MO.player.god = true; MO.player.hp = 100; MO.input.crouch = false; }); const h = await hold();
+      if (/leave/.test(name)) { await see(false); await sleep(300); await see(true); await sleep(200); const s = await st(); await p.fingers('touchCancel', []); await tap(p, 'b-resume'); await sleep(300); const s2 = await st(), w = await works(); check(h[1] > 0.5 && h[2] && still(s) && still(s2) && w[0], name + ': nobody walks or fires, and the stick works again', [h, s, s2, w]); continue; }
+      await p.evaluate(() => { MO.player.god = false; MO.player.damage(9999, 60, -5, 'r'); }); await until(p, () => MO.screen === 'dead', 15000); await sleep(200); if (lift) await p.fingers('touchEnd', []); await round('the death screen');
+      await p.evaluate(() => { document.getElementById('b-retry').click(); }); await until(p, () => /play|intro/.test(MO.mission.state) && MO.input.active, 20000); await p.evaluate(() => { MO.player.god = true; for (let i = 0; i < 80 && MO.mission.state !== 'play'; i++) __mo.step(5); MO.enemies.clear(); }); await sleep(200);
+      const s = await st(); if (!lift) await p.fingers('touchEnd', []); await sleep(200); const s2 = await st(), w = await works(); check(h[1] > 0.5 && h[2] && still(s) && still(s2) && w[0], name + ': after Retry nobody walks or fires, and the stick works', [h, s, s2, w]); }
+    { await p.fingers('touchStart', [[150, 250]]); await p.fingers('touchMove', [[150, 200]]); const z = await spot(p, 't-pause'); await p.fingers('touchStart', [[150, 200], [z.x, z.y]]); await until(p, () => MO.screen === 'pause', 4000); const a = await st(); await p.evaluate(() => document.getElementById('b-resume').click()); await sleep(200);
+      const b = await st(); await p.fingers('touchMove', [[150, 198], [z.x, z.y]]); await sleep(120); const c = await st(); await p.fingers('touchEnd', []); await sleep(120); check(still(a) && still(b) && c[1] > 0.8 && still(await st()), 'a thumb kept on the stick through a pause goes on from where it was', [a, b, c]); }
+    await p.context().close(); }
+
   if (want('words')) { console.log('Words on small screens');
     const dir = path.join(__dirname, '../js'), src = [dir, path.join(dir, 'maps')].flatMap((d) => fs.readdirSync(d).filter((f) => f.endsWith('.js')).map((f) => [f, fs.readFileSync(path.join(d, f), 'utf8')]));
     const txt = (s) => s.replace(/\\'/g, '\''), W = { msg: new Set(), wave: new Set(), prompt: new Set(['Hold to plant the charge']) };
@@ -63,7 +98,7 @@ const SIZES = [[390, 844], [844, 390], [568, 320]];
     for (const [f, s] of src) for (const l of s.split('\n')) { for (const m of l.matchAll(/(hud\.msg\(|'msg', |hud\.wave\(|[^.]\bsay\('\w+', )/g)) { const bit = l.slice(m.index, m.index + 260).split(/; /)[0], set = /wave/.test(m[1]) ? W.wave : W.msg; for (const q of bit.matchAll(/T\((?:\w+ \? )?'((?:[^'\\]|\\.)+)'(?: : '((?:[^'\\]|\\.)+)')?/g)) for (const t of [q[1], q[2]]) if (t) set.add(txt(t)); if (f === 'jobs.js' && /say/.test(m[1])) { const q = bit.match(/say\('\w+', '([^']+)'/); if (q) set.add(q[1]); } }
       for (const q of l.matchAll(/doneMsg: '((?:[^'\\]|\\.)+)'/g)) W.msg.add(txt(q[1])); for (const q of l.matchAll(/verb: '((?:[^'\\]|\\.)+)'/g)) W.prompt.add(txt(q[1])); }
     check(W.msg.size > 25 && W.wave.size > 7 && W.prompt.size > 5, 'the lines are found: ' + W.msg.size + ' messages, ' + W.wave.size + ' in red, ' + W.prompt.size + ' things to do', [[...W.msg], [...W.wave], [...W.prompt]]);
-    for (const wz of [false, true]) for (const lang of ['', 'es']) { const p = await open({ ctx: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, lang: lang, wz: wz });
+    for (const wz of process.env.CAMPAIGN ? [false] : [false, true]) for (const lang of ['', 'es']) { const p = await open({ ctx: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, lang: lang, wz: wz });
       if (wz) { await p.evaluate(() => { document.getElementById('mp-go').click(); }); await until(p, () => MO.mp.state === 'lobby', 60000); await p.evaluate(() => document.getElementById('mp-start').click()); await until(p, () => MO.mp.state === 'match' && MO.mission.state === 'play', 120000); await p.evaluate(() => { MO.player.damage = () => {}; }); } else { await p.evaluate(() => __mo.deploy(false)); await play(p); }
       await blind(p, true); await sleep(500);
       for (const [w, h] of SIZES) { await p.setViewportSize({ width: w, height: h }); await sleep(500); const L = {}; for (const k in W) L[k] = [...W[k]];

@@ -67,13 +67,13 @@
       if (on) { if (M.state !== 'play' || MO.mp.menu) return; MO.mp.menu = true; MO.input.active = false; MO.input.reset(); MO.input.unlock(); $('p-obj').textContent = MO.T('The fight goes on while this menu is open.'); $('b-restart').hidden = true; show('pause'); }
       else { MO.mp.menu = false; show(''); if (M.state === 'play') { MO.input.active = true; MO.input.lock(); } last = performance.now(); }
       return; }
-    if (on) { if (M.state !== 'play' && M.state !== 'intro') return; M.prev = M.state; M.state = 'pause'; MO.input.active = false; MO.input.unlock(); MO.audio.pause(true); $('p-obj').textContent = MO.T(MO.missions.current.title) + ': ' + MO.T(MO.missions.current.objective(M).title); show('pause'); }
+    if (on) { if (M.state !== 'play' && M.state !== 'intro') return; M.prev = M.state; M.state = 'pause'; MO.input.active = false; MO.input.drop(); MO.input.unlock(); MO.audio.pause(true); $('p-obj').textContent = MO.T(MO.missions.current.title) + ': ' + MO.T(MO.missions.current.objective(M).title); show('pause'); }
     else { M.state = M.prev || 'play'; show(''); MO.input.active = true; MO.input.lock(); MO.audio.pause(false); last = performance.now(); } }
   function toTitle() { if (MO.mp) MO.mp.leaveMatch();
     if (deployT) { clearTimeout(deployT); deployT = 0; $('fade').classList.remove('on'); }      // (Retry, then Quit before the fade is over: quitting wins)
     if (MO.cine && MO.cine.on) { M.state = 'title'; MO.cine.stop(true); }
     M.state = 'title'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); MO.R.hideWeapon = true; MO.enemies.clear(); MO.squad.clear(); MO.audio.pause(false); MO.audio.setMusic(false); MO.audio.setRain(0.5); MO.audio.setIntensity(0); show('title'); }
-  MO.on('state', (s) => { MO.hud.show(false); MO.input.active = false; const end = s === 'done' && !MO.mp && !MO.params.has('nocine') && MO.missions.current.num === MO.missions.list.length;
+  MO.on('state', (s) => { MO.hud.show(false); MO.input.active = false; MO.input.drop(); const end = s === 'done' && !MO.mp && !MO.params.has('nocine') && MO.missions.current.num === MO.missions.list.length;
     if (end && ending(() => { MO.input.unlock(); show('done'); })) return;      // (the last mission: the film that closes the campaign, then the grade)
     MO.input.unlock(); show(s); });
   /* the closing film (story.js 'end'), over the last mission's own world; false if there is none. M.state stays 'cine' while it runs */
@@ -176,7 +176,7 @@
     $('s-auto').addEventListener('change', (e) => { S.autoReload = e.target.checked; MO.store(); }); for (const id of ['s-blood', 'n-blood']) $(id).addEventListener('change', (e) => { S.blood = $('s-blood').checked = $('n-blood').checked = e.target.checked; if (MO.mp) MO.mp.setBlood(S.blood); MO.store(); });      // (in Settings, and on the note before a first visit)
     for (const id of ['s-sens', 's-fov', 's-vol', 's-mus', 's-inv', 's-bright']) $(id).addEventListener('change', MO.store);      // kept as soon as it is let go of, not only on Done
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));
-    document.addEventListener('visibilitychange', () => { if (document.hidden && (M.state === 'play' || M.state === 'intro')) pause(true); if (MO.mp && MO.audio.ready) MO.audio.pause(document.hidden); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && (M.state === 'play' || M.state === 'intro')) pause(true); });      // (the sound stops and starts by itself, on every screen: audio.js)
     MO.on('touch', () => { keyLists(); $('p-tip').hidden = canFull || !MO.touch; $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); });      // (input.js: from fingers to the mouse and keys, or back)
     if (MO.mp) MO.mp.ui({ show: show, pause: pause, toTitle: toTitle, mark: () => { last = performance.now(); } });
     if (window.BackRoomLang && BackRoomLang.apply) BackRoomLang.apply(document.body);
