@@ -158,11 +158,12 @@
     // UVs: u along the face, v up the face (metres / us), world-anchored v so stacked boxes line up
     var v0 = y0 / us, v1 = y1 / us, uw = w / us, ud = d / us;
     if (opts.fitUV) { v0 = 0; v1 = opts.fitUV[1]; uw = ud = opts.fitUV[0]; }
-    if (!opts.noSides) {
-      B.quad(bk, p[3], p[2], p[6], p[7], [0, v0, uw, v0, uw, v1, 0, v1], cb, cb, col, col);   // +z (front)
-      if (!opts.noBack) B.quad(bk, p[1], p[0], p[4], p[5], [0, v0, uw, v0, uw, v1, 0, v1], cb, cb, col, col);   // -z
-      if (!opts.noEnds) B.quad(bk, p[2], p[1], p[5], p[6], [0, v0, ud, v0, ud, v1, 0, v1], cb, cb, col, col);   // +x
-      if (!opts.noEnds) B.quad(bk, p[0], p[3], p[7], p[4], [0, v0, ud, v0, ud, v1, 0, v1], cb, cb, col, col);   // -x
+    if (!opts.noSides) {   // (noEnds: the two ends along x, or along z if it says 'z', aren't drawn)
+      var ez = opts.noEnds === 'z', ex = opts.noEnds && !ez;
+      if (!ez) B.quad(bk, p[3], p[2], p[6], p[7], [0, v0, uw, v0, uw, v1, 0, v1], cb, cb, col, col);   // +z (front)
+      if (!ez && !opts.noBack) B.quad(bk, p[1], p[0], p[4], p[5], [0, v0, uw, v0, uw, v1, 0, v1], cb, cb, col, col);   // -z
+      if (!ex) B.quad(bk, p[2], p[1], p[5], p[6], [0, v0, ud, v0, ud, v1, 0, v1], cb, cb, col, col);   // +x
+      if (!ex) B.quad(bk, p[0], p[3], p[7], p[4], [0, v0, ud, v0, ud, v1, 0, v1], cb, cb, col, col);   // -x
     }
     if (!opts.noTop) {
       var tk = opts.topMat ? bucket(opts.topMat, x, z, opts.cls || opts.flags) : bk, ts = opts.topUvs || us;

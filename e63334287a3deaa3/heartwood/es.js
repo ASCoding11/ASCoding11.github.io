@@ -86,7 +86,9 @@
     'Start a new camp': 'Empezar un campamento nuevo',
     'A new camp earns ×{x}': 'Un campamento nuevo gana ×{x}', 'You keep your treehouse and presents. Stand on the star': 'Te quedas con tu casa del árbol y tus regalos. Ponte en la estrella',
     'You keep your treehouse. Stand on the star': 'Te quedas con tu casa del árbol. Ponte en la estrella', 'Everything sells for more. Stand on the star': 'Todo se vende más caro. Ponte en la estrella',
-    'New camp: +{p}%': 'Nuevo: +{p}%', 'Legacy {n}': 'Legado {n}', 'Legacy {p}%': 'Legado {p}%',
+    'New camp: ×{x}': 'Nuevo: ×{x}', 'New camp: sales ×{x}': 'Campamento nuevo: ventas ×{x}',
+    'It takes about {a} to {b} minutes of play until you sell as much as now. Then you go further.': 'Tardarás de {a} a {b} minutos de juego en vender tanto como ahora. Después llegarás más lejos.',
+    'Buy {n} small upgrades': 'Compra {n} mejoras pequeñas', '{n} upgrades bought!': '¡{n} mejoras compradas!', 'Legacy {n}': 'Legado {n}', 'Legacy {p}%': 'Legado {p}%',
     'Start a fresh camp and keep what this one taught you: every sale pays more, for good.':
       'Empieza un campamento nuevo y quédate con lo que este te enseñó: cada venta paga más, para siempre.',
     'Sales now': 'Ventas ahora', 'In a new camp': 'En un campamento nuevo',
@@ -165,7 +167,7 @@
     'Paste a save text, then load it.': 'Pega un texto de partida y después cárgalo.', 'Save loaded': 'Partida cargada',
     'Save text copied': 'Texto de la partida copiado', 'That save text could not be read.': 'No se pudo leer ese texto de partida.',
     'Start over': 'Empezar de cero', 'Reset everything': 'Borrar todo',
-    'This deletes your whole camp, Legacy too. Click again to confirm.': 'Esto borra todo tu campamento, también el Legado. Haz clic otra vez para confirmar.',
+    'Your whole camp goes: your cash, every building and helper, your Legacy, the treehouse and your presents.': 'Se borra todo tu campamento: tu dinero, los edificios y ayudantes, tu Legado, la casa del árbol y tus regalos.',
     'Full screen': 'Pantalla completa',
 
     // what a pad does (game.js DOES)

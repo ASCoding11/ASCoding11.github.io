@@ -306,13 +306,10 @@
     var sg = new T.CylinderGeometry(0.005, 0.005, 0.022, 6); sg.rotateZ(Math.PI / 2);
     F.shellMesh = new T.InstancedMesh(sg, new T.MeshStandardMaterial({ metalness: 0.75, roughness: 0.32 }), 60);
     F.shellMesh.count = 0; F.shellMesh.frustumCulled = false; F.shellMesh.setColorAt(0, CASE[0]); R.scene.add(F.shellMesh); F.shells = [];
-    // point lights: muzzle flashes and explosions; lamps at dusk (fixed counts per quality)
+    // point lights: muzzle flashes and explosions (fixed counts per quality; lamps are lamplight.js's)
     F.flashLights = [];
     var nf = R.qname === 'low' ? 1 : 2;
     for (i = 0; i < nf; i++) { var l = new T.PointLight(0xffc27a, 0, 14, 2); R.scene.add(l); F.flashLights.push({ l: l, t: 0, max: 0.06, i0: 0 }); }
-    F.lampLights = [];
-    var nl = R.qname === 'low' ? 0 : R.qname === 'medium' ? 3 : 5;
-    for (i = 0; i < nl; i++) { var ll = new T.PointLight(0xffb36b, 0, 16, 2); R.scene.add(ll); F.lampLights.push(ll); }
     F.smokes = [];
 
     // contact shadows: a soft dark patch under everyone's feet and under every car. Without sun shadows (Low) it is
@@ -611,15 +608,5 @@
       }
       F.under.count = nu; F.under.instanceMatrix.needsUpdate = true;
     }
-    // lamp lights at dusk: the nearest lamps to the camera
-    if (F.lampLights.length && RP.map && RP.map.lamps && RP.G.night) {
-      var cam = R.camera.position, L = RP.map.lamps, best = [];
-      for (i = 0; i < L.length; i++) { var d = L[i].distanceToSquared(cam); if (d < 3600) best.push([d, L[i]]); }
-      best.sort(function (a, b) { return a[0] - b[0]; });
-      for (i = 0; i < F.lampLights.length; i++) {
-        var ll = F.lampLights[i];
-        if (best[i]) { ll.position.copy(best[i][1]); ll.position.y -= 0.3; ll.intensity = 1.6; } else ll.intensity = 0;
-      }
-    } else F.lampLights.forEach(function (l) { l.intensity = 0; });
   };
 })();

@@ -185,7 +185,9 @@
     var sp = p.speed;
     p.noise = p.stealth ? (sp > 0.3 ? TU.noiseStealth : 0) : sp > 5 ? TU.noiseSprint : sp > 2.5 ? TU.noiseJog : sp > 0.4 ? TU.noiseWalk : 0;
     footsteps(p, dt);
-    p.vis = (p.stealth ? 0.55 : 1) * (RP.G.night && !RP.Searchlight.lit() ? 0.7 : 1) * (p.state === 'cover' && !p.aiming ? 0.6 : 1);
+    // in the evening the dark hides you where no lamp reaches; under one, or in the helicopter's light, you are seen as if by day
+    p.lit = M.damp(p.lit == null ? 1 : p.lit, !RP.G.night || RP.Searchlight.lit() ? 1 : M.clamp(RP.Lamps.at(p.pos.x, p.pos.y + 1.1, p.pos.z) / 0.3, 0, 1), 5, dt);
+    p.vis = (p.stealth ? 0.55 : 1) * M.lerp(0.6, 1, p.lit) * (p.state === 'cover' && !p.aiming ? 0.6 : 1);
     // interact (objectives, weapon swaps), drop the weapon in hand
     if (I.pressed('interact')) RP.emit('interact', p);
     if (I.pressed('enter') && p.state === 'move' && !p.swap) RP.Vehicles.interact(p);
