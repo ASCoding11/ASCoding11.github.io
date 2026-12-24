@@ -26,6 +26,7 @@ note on its own part; this page is the map of them, the rules that are easy to b
 | `js/court.js` | the court behind the cathedral, where mission 4 ends: the walk with its crossing arches, the two fountains, the niches, the sailors' shrine, the alley; and `K.gardenWall`, the wall that holds up the villa's garden |
 | `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), boats' wakes (`S.wake`), the rings and froth of a splash (`S.ring`), pools, the net of light on the bottom |
 | `js/maps/amalfi.js` | the map itself: heights, roads, pads, and what stands where |
+| `js/cine.js`, `js/story.js` | the films before and after a mission: the player of them and their scripts |
 | `js/far.js` | the coast past either end, the islets and the mountains behind: seen, never reached |
 | `js/fx.js` | smoke, dust, fire and explosions, lit by the sun and the sky like everything else; bullet marks; the dark patch under a car |
 | `js/marks.js` | tyre marks on the road (and dents in cars) |
