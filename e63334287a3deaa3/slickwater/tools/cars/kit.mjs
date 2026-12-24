@@ -86,7 +86,7 @@ function slide(p, fn, pull) { for (let i = 0; i < 5; i++) { const f = fn(p); if 
 // points: [[a, b, r], ...] with a rounding radius each (r is the default); f(a, b) < 0 inside. open: a line, not a shape (its distance)
 export class Outline {
   constructor(P, r = 0.02, open = false) {
-    const Q = [], n = P.length; this.open = open;
+    const Q = [], n = P.length; this.open = open; this.raw = P;
     P.forEach((p, i) => {
       if (open && (i === 0 || i === n - 1)) { Q.push([p[0], p[1]]); return; }
       const a = P[(i + n - 1) % n], b = P[(i + 1) % n], ua = [a[0] - p[0], a[1] - p[1]], ub = [b[0] - p[0], b[1] - p[1]], la = Math.hypot(...ua), lb = Math.hypot(...ub), co = clamp((ua[0] * ub[0] + ua[1] * ub[1]) / (la * lb), -0.9999, 0.9999), half = Math.acos(co) / 2;
