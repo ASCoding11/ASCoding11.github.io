@@ -223,6 +223,7 @@
       city/landmarks/villagesspot
       city/landmarks/villagesdoors
       city/landmarks/villagessheridan
+      city/landmarks/villagesseventh
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
       city/landmarks/villagebig

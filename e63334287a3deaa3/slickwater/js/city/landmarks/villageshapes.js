@@ -36,13 +36,13 @@
   // a piece of wall between two heights, with its roof; big ones have windows
   function part(k, P, y0, y1, s) {
     P = L.wound(P); V.hard(k, P, y0, y1); for (var n = P.length / 2, i = 0; i < n; i++) { var j = (i + 1) % n, l = Math.hypot(P[j * 2] - P[i * 2], P[j * 2 + 1] - P[i * 2 + 1]); k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], y0, y1, l > 4.5 && y1 - y0 > 2.9 && s === 'vParty' ? 'vRear' : s, null); }
-    k.cap(P, y1, 'vTar'); if (y1 > 5 && Math.abs(L.area(P)) > 90) k.parapet(P, y1, 0.3, s, 0.3);
+    k.cap(P, y1, 'vTar'); if (y1 > 5 && Math.abs(L.area(P)) > 90) V.parapet(k, P, y1, 0.3, s, 0.3);
   }
   // The measured masses of a big building (villagesteps.js) in the walls it is drawn with: o.w its wall and o.fh a storey of it, o.p the plain wall, o.g its street floor to o.y0
   V.steps = function (k, id, o) {
     V.STEPS[id].forEach(function (q) {
       var P = L.wound(q[1]), y = q[0], y0 = o.y0 && y > o.y0 + 2 ? o.y0 : 0, big = Math.abs(L.area(P)) > 45; if (y0) k.prism(P, 0, y0, o.g, { fl: 1 });
-      k.prism(P, y0, y, big ? o.w : o.p, { fl: Math.max(1, Math.round((y - y0) / o.fh)), top: 'vTar' }); if (big) k.parapet(P, y, 0.6, o.p, 0.4);
+      k.prism(P, y0, y, big ? o.w : o.p, { fl: Math.max(1, Math.round((y - y0) / o.fh)), top: 'vTar' }); if (big) V.parapet(k, P, y, 0.6, o.p, 0.4);
     });
   };
   // Called just before anything is built: whatever list a group comes from, its houses get these parts with their shell.
