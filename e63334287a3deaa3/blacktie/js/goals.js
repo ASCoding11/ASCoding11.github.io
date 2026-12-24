@@ -62,8 +62,8 @@
     RP.save.goals[m].push(id); fresh.push(id); RP.writeSave(); return true;
   }
   function say(line, g) { RP.emit('toast', RP.t(line, { g: RP.t(g.say || g.text) })); }   // (say: a shorter one for the line in play)
-  function earn(id) { var g = here(id); if (g && !lost(id) && st.did.indexOf(id) < 0) st.did.push(id); if (g && !lost(id) && put(st.m.id, id)) say('Goal earned: {g}', g); }
-  function lose(id) { var g = here(id); if (!g || lost(id)) return; st.lost.push(id); if (!own(st.m.id, id)) say('Goal lost: {g}', g); }
+  function earn(id) { var g = here(id); if (!g || lost(id)) return; var now = st.did.indexOf(id) < 0; if (now) st.did.push(id); if (put(st.m.id, id) || now && RP.Day.wants(st.m, id)) say('Goal earned: {g}', g); }
+  function lose(id) { var g = here(id); if (!g || lost(id)) return; st.lost.push(id); if (!own(st.m.id, id) || RP.Day.wants(st.m, id)) say('Goal lost: {g}', g); }
 
   // ------------------------------------------------------------------ the run (main.js): start, checkpoint, every step, the end
   G.start = function (m, was) {
@@ -99,12 +99,13 @@
     var left = RP.G.guards.filter(function (g) { return g.alive; }).length + (m.late ? m.late.men.length : 0); (m.waves || []).slice((m.waveGuards || []).length).forEach(function (w) { left += w.length; });
     return left < (id === 'nade' ? 2 : 3 - st.close);
   }
-  function state(m, id) { return own(m, id) ? 'on' : st && st.m.id === m && (lost(id) || gone(id)) ? 'off' : ''; }
+  // (the one the assignment of the day asks for stands as it does in this run, however often it was earned before)
+  function state(m, id, now) { if (now && st && st.m.id === m && RP.Day.wants(st.m, id)) return lost(id) ? 'off' : st.did.indexOf(id) >= 0 ? 'on' : gone(id) ? 'off' : ''; return own(m, id) ? 'on' : st && st.m.id === m && (lost(id) || gone(id)) ? 'off' : ''; }
   // where: '' the card (kept or not), 'pause' how each stands now, 'end' the results. A tick, a cross or an empty ring, and
   // on the last two a word as well
   function rows(id, where) {
     return LIST[id].map(function (g) {
-      var s = where ? state(id, g.id) : own(id, g.id) ? 'on' : '', w = where === 'end' ? (fresh.indexOf(g.id) >= 0 ? 'New' : s === 'off' ? 'Lost' : '') : where ? (s === 'on' ? 'Achieved' : s ? 'Lost' : 'Possible') : '';
+      var s = where ? state(id, g.id, where === 'pause') : own(id, g.id) ? 'on' : '', w = where === 'end' ? (fresh.indexOf(g.id) >= 0 ? 'New' : s === 'off' ? 'Lost' : '') : where ? (s === 'on' ? 'Achieved' : s ? 'Lost' : 'Possible') : '';
       return '<span class="goal ' + s + '"><i>' + (s === 'on' ? '✓' : s ? '✕' : '') + '</i><span>' + g.text + '</span>' + (w ? '<b>' + w + '</b>' : '') + '</span>';
     }).join('');
   }
