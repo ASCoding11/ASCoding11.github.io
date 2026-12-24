@@ -381,7 +381,7 @@
         slab(g, 19.6, 11.6, 0.12, std(0xf6f4ee, 0.25, 0.1)); roofPlane(g, 21, 13, 4.75, white);
         var s = sign('TYCOON MOTORS', '#ffffff', '#2f5bff', 9, 1.1); s.position.set(0, 5.6, 6.1); g.add(s);
         var desk = mesh(box(3, 1.1, 1), red, 0, 0.55, -3.5); g.add(desk);
-        return cl;
+        return cl.concat([{ x0: A.show[0] - 1.5, z0: A.show[1] - 4, x1: A.show[0] + 1.5, z1: A.show[1] - 3, h: 1.1 }]);
       },
       custom: function (g) {
         var cl = walls(g, A.custom[0], A.custom[1], 14, 12, 5, std(0x7a4dff, 0.6), 's');
@@ -411,7 +411,7 @@
         roofPlane(g, 33, 23, 9.2, white); g.add(mesh(box(33.2, 0.35, 0.35), goldM, 0, 9.45, 11.4)); g.add(mesh(box(0.4, 9, 0.4), white, -16, 4.5, 11)); g.add(mesh(box(0.4, 9, 0.4), white, 16, 4.5, 11));
         var s = sign('TYCOON MOTORS', '#ffffff', '#b8901f', 14, 1.6, '900'); s.position.set(0, 7.6, 11.1); g.add(s);
         var desk = mesh(box(3.4, 1.1, 1), goldM, -4, 0.55, -6.5); g.add(desk);
-        return cl;
+        return cl.concat([{ x0: A.glass[0] - 5.7, z0: A.glass[1] - 7, x1: A.glass[0] - 2.3, z1: A.glass[1] - 6, h: 1.1 }]);
       },
       gallery: function (g) {
         var cl = walls(g, A.gallery[0], A.gallery[1], 24, 14, 6, std(0x3a3fb8, 0.4), null, { side: 'e', w: 4 }, 's');
@@ -1010,6 +1010,30 @@
       return out;
     };
     var TOP = 1.5;   // almost straight down
+    /* Where a car you call (Cars menu, Drive) stands: the nearest spot to x, z, on a road or the lot if there is one, that is clear from
+       bumper to bumper, not inside a building, has room ahead to drive off and room behind for the camera to look over the car. { x, z, yaw } or null.
+       extra: other circles in the way (the cars and people of this moment). */
+    function indoors(x, z) {   // tall walls close by on three sides or all four
+      var side = [0, 0, 0, 0];
+      allBoxes.forEach(function (b) { if (!(b.h >= 3)) return; if (z > b.z0 && z < b.z1) { if (b.x0 >= x && b.x0 < x + 26) side[0] = 1; if (b.x1 <= x && b.x1 > x - 26) side[1] = 1; } if (x > b.x0 && x < b.x1) { if (b.z0 >= z && b.z0 < z + 26) side[2] = 1; if (b.z1 <= z && b.z1 > z - 26) side[3] = 1; } });
+      return side[0] + side[1] + side[2] + side[3] > 2;
+    }
+    W.indoors = indoors;
+    W.carSpot = function (x, z, len, wid, extra) {
+      var best = null, bs = 1e9, r0 = wid / 2 + 0.25, d = 8 + len * 0.4;
+      for (var r = 3; r < 90 && r < bs; r += 3) for (var a = 0, n = Math.max(12, Math.round(r * 1.5)); a < n; a++) {
+        var px = x + Math.sin(a / n * Math.PI * 2) * r, pz = z + Math.cos(a / n * Math.PI * 2) * r, road = isRoad(px, pz), s0 = r + (road ? 0 : onLot(px, pz) ? 8 : 30);
+        if (s0 >= bs || (!W.gateOpen && (px > L.GATE.x - 6) !== (x > L.GATE.x)) || W.collide(px, pz, r0, extra).hit || indoors(px, pz)) continue;
+        for (var k = 0; k < 8; k++) {
+          var yaw = k * Math.PI / 4, fx = Math.sin(yaw), fz = Math.cos(yaw), ok = true;
+          for (var m = -len / 2; ok && m <= len / 2 + 7; m += 1) ok = !W.collide(px + fx * m, pz + fz * m, r0, extra).hit;
+          if (!ok) continue;
+          var q = W.camPlace(px, 1.7, pz, yaw + Math.PI, 0.3, d); if (q.d < d - 0.5 || q.pitch > 0.31) continue;
+          var s = s0 + (road && !isRoad(px + fx * 14, pz + fz * 14) ? 4 : 0); if (s < bs) { bs = s; best = { x: px, z: pz, yaw: yaw }; }
+        }
+      }
+      return best;
+    };
     // is this place inside something solid?
     W.camIn = function (tx, tz, x, y, z) {
       return camVols(tx, tz, 60).some(function (v) { var c = v[5]; return y < v[4] && (c ? Math.hypot(x - c.x, z - c.z) < c.r : x > v[0] && x < v[2] && z > v[1] && z < v[3]); });

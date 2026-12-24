@@ -24,11 +24,44 @@ function brow(n, pos, nrm, mat) {
   for (const i of near) { const y = pos[i * 3 + 1] - ey, k = s(0.010, 0.022, y) * (1 - s(0.085, 0.10, y)); if (k <= 0) continue; const a = [0, 0, 0]; for (const j of near) { const d = Math.hypot(pos[i * 3] - pos[j * 3], pos[i * 3 + 1] - pos[j * 3 + 1], pos[i * 3 + 2] - pos[j * 3 + 2]); if (d > 0.03) continue; const w = Math.exp(-d * d / 0.00032); for (let q = 0; q < 3; q++) a[q] += old[j * 3 + q] * w; }
     const l = Math.hypot(...a) || 1; for (let q = 0; q < 3; q++) a[q] = old[i * 3 + q] * (1 - k) + a[q] / l * k; const m = Math.hypot(...a) || 1; for (let q = 0; q < 3; q++) nrm[i * 3 + q] = a[q] / m; }
 }
+// The new neck goes down into the chest of the body it stands on, two skins one through the other: where they lie close the neck takes the chest's normals, so
+// the light doesn't draw a jagged line along the crossing. And the root of a pony tail that nyf19's body left standing out behind the neck goes back into its line
+let CHEST = null;
+function neck(n, pos, nrm, mat) {
+  let ey = 0, c = 0; for (let i = 0; i < n; i++) if (mat[i * 4 + 2] > 0.5) { ey += pos[i * 3 + 1]; c++; } if (!c) return; ey /= c;
+  const back = [9, 9]; for (let i = 0; i < n; i++) { const y = ey - pos[i * 3 + 1]; if (Math.abs(pos[i * 3]) < 0.05) for (const k of [0, 1]) if (Math.abs(y - (k ? 0.126 : 0.078)) < 0.006) back[k] = Math.min(back[k], pos[i * 3 + 2]); } let moved = 0;
+  if (/nyf19\/?$/.test(dir) && back[0] < 9 && back[1] < 9) for (let i = 0; i < n; i++) { const y = ey - pos[i * 3 + 1]; if (y < 0.078 || y > 0.126 || Math.abs(pos[i * 3]) > 0.07) continue; const z = back[0] + (back[1] - back[0]) * (y - 0.078) / 0.048 - 0.008 * Math.sin(Math.PI * (y - 0.078) / 0.048) ** 0.5; if (pos[i * 3 + 2] < z - 0.003) { pos[i * 3 + 2] = z; const v = [pos[i * 3] * 9, 0.2, -1], l = Math.hypot(...v); for (let j = 0; j < 3; j++) nrm[i * 3 + j] = v[j] / l; moved++; } }
+  if (!CHEST) { CHEST = []; const m = man.meshes.find(q => q.name === 'Body'), A = at, P = A(m.at.pos, m.n * 3, Float32Array), N = A(m.at.nrm, m.n * 3, Float32Array), M = A(m.at.mat, m.n * 4, Float32Array), I = A(m.at.idx, m.tris * 3, Uint32Array);
+    for (let t = 0; t < I.length; t += 3) { const f = [I[t], I[t + 1], I[t + 2]]; if (f.some(i => M[i * 4] < 0.5 || P[i * 3 + 1] < ey - 0.34 || P[i * 3 + 1] > ey - 0.06 || Math.abs(P[i * 3]) > 0.2)) continue; const L = Math.max(...[0, 1, 2].map(a => Math.hypot(...[0, 1, 2].map(j => P[f[a] * 3 + j] - P[f[(a + 1) % 3] * 3 + j])))), k = Math.min(24, Math.max(1, Math.ceil(L / 0.004)));
+      for (let a = 0; a <= k; a++) for (let b = 0; a + b <= k; b++) { const w = [a / k, b / k, 1 - (a + b) / k], g = X => [0, 1, 2].map(j => X[f[0] * 3 + j] * w[0] + X[f[1] * 3 + j] * w[1] + X[f[2] * 3 + j] * w[2]); CHEST.push([...g(P), ...g(N)]); } } }
+  let met = 0; if (CHEST.length) for (let i = 0; i < n; i++) { if (pos[i * 3 + 1] > ey - 0.10 || mat[i * 4] < 0.5) continue; let q = 0, d0 = 9; const v = [0, 0, 0]; for (const b of CHEST) { const d = Math.hypot(b[0] - pos[i * 3], b[1] - pos[i * 3 + 1], b[2] - pos[i * 3 + 2]); if (d > 0.03) continue; if (d < d0) d0 = d; }
+    if (d0 > 0.026) continue; for (const b of CHEST) { const d = Math.hypot(b[0] - pos[i * 3], b[1] - pos[i * 3 + 1], b[2] - pos[i * 3 + 2]); if (d > d0 + 0.012) continue; const e = Math.exp(-(((d - d0) / 0.004) ** 2)); for (let j = 0; j < 3; j++) v[j] += b[3 + j] * e; q += e; }
+    const l = Math.hypot(...v) || 1, t = Math.min(1, Math.max(0, (d0 - 0.007) / 0.019)), w = 1 - t * t * (3 - 2 * t); if ((v[0] * nrm[i * 3] + v[1] * nrm[i * 3 + 1] + v[2] * nrm[i * 3 + 2]) / l < -0.2) continue; const a = [0, 1, 2].map(j => nrm[i * 3 + j] * (1 - w) + v[j] / l * w), h = Math.hypot(...a) || 1; for (let j = 0; j < 3; j++) nrm[i * 3 + j] = a[j] / h; met++; }
+  console.log('neck: drawn in', moved, 'meets the chest', met);
+}
+// The fit to a photograph taken from the front can't see how far a nose stands out, and overshoots on some: measured on the middle line from the root to the
+// upper lip, whatever is more than 18 mm (20 for a man) before the face is brought back by two thirds. The rest keep the nose they have
+let told = 0;
+function nose(n, pos, nrm, mat, fem) {
+  let ey = 0, ez = -9, c = 0; for (let i = 0; i < n; i++) if (mat[i * 4 + 2] > 0.5) { ey += pos[i * 3 + 1]; ez = Math.max(ez, pos[i * 3 + 2]); c++; } if (!c) return; ey /= c; const B = 0.003, out = {};
+  for (let i = 0; i < n; i++) { const y = Math.round((pos[i * 3 + 1] - ey) / B), z = pos[i * 3 + 2] - ez; if (mat[i * 4 + 2] <= 0.5 && Math.abs(pos[i * 3]) < 0.004 && y > -24 && y < 6 && z > -0.005) out[y] = Math.max(out[y] ?? -9, z); }
+  for (let y = -23; y < 6; y++) if (out[y] == null) out[y] = out[y - 1] != null && out[y + 1] != null ? (out[y - 1] + out[y + 1]) / 2 : out[y - 1] ?? out[y + 1] ?? 0;
+  let t = -7, r = -3, s; for (let y = -7; y >= -16; y--) if (out[y] > out[t]) t = y; for (let y = -3; y <= 4; y++) if (out[y] < out[r]) r = y; const lip = [out[-17], out[-18], out[-19]].sort((a, b) => a - b)[1]; for (s = t - 2; s > -18 && out[s] > lip + 0.002; s--);
+  const base = y => y >= r ? out[r] : y <= s ? lip : lip + (out[r] - lip) * (y - s) / (r - s), D = out[t] - base(t), T = fem ? 0.018 : 0.020, k = D > T ? (T + (D - T) * 0.35) / D : 1; if (!told++) console.log('nose', (D * 1000).toFixed(1), k < 1 ? 'to ' + (D * k * 1000).toFixed(1) : 'as it is');
+  const S3 = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); };
+  if (k < 1) for (let i = 0; i < n; i++) { const y = (pos[i * 3 + 1] - ey) / B, x = Math.abs(pos[i * 3]), z = pos[i * 3 + 2] - ez; if (mat[i * 4 + 2] > 0.5 || y > r || y < s - 2 || x > 0.026) continue; const b = base(y); if (z <= b) continue; const w = (1 - S3(0.016, 0.026, x)) * S3(s - 2, s, y), q = 1 - (1 - k) * w; pos[i * 3 + 2] = ez + b + (z - b) * q; const a = [nrm[i * 3], nrm[i * 3 + 1], nrm[i * 3 + 2] / q], l = Math.hypot(...a) || 1; for (let j = 0; j < 3; j++) nrm[i * 3 + j] = a[j] / l; }
+  // and the tip is a ball, not a beak: near the point the surface is averaged with what lies around it, further up and down than across
+  let c0 = -1; for (let i = 0; i < n; i++) if (mat[i * 4 + 2] <= 0.5 && Math.abs(pos[i * 3]) < 0.006 && Math.abs((pos[i * 3 + 1] - ey) / B - t) < 3 && (c0 < 0 || pos[i * 3 + 2] > pos[c0 * 3 + 2])) c0 = i; if (c0 < 0) return;
+  const C = [0, pos[c0 * 3 + 1], pos[c0 * 3 + 2]], near = []; for (let i = 0; i < n; i++) { const d = [0, 1, 2].map(j => pos[i * 3 + j] - C[j]); if (mat[i * 4 + 2] <= 0.5 && Math.hypot(...d) < 0.030 && nrm[i * 3 + 2] > -0.35) near.push({ i, p: [0, 1, 2].map(j => pos[i * 3 + j]), m: [0, 1, 2].map(j => nrm[i * 3 + j]), d: Math.hypot(...d) }); }
+  for (const a of near) { let q = 0; for (const b of near) { const e = (a.p[0] - b.p[0]) ** 2 + (a.p[1] - b.p[1]) ** 2 + (a.p[2] - b.p[2]) ** 2; q += Math.exp(-e / (2 * 0.0015 ** 2)); } a.q = 1 / q; } // (so that where the points lie close they don't count for more)
+  for (const a of near) { const w = 1 - S3(0.007, 0.017, a.d); if (w <= 0) continue; let q = 0; const P = [0, 0, 0], M = [0, 0, 0]; for (const b of near) { const e = b.q * Math.exp(-((a.p[0] - b.p[0]) ** 2 / (2 * 0.003 ** 2) + (a.p[1] - b.p[1]) ** 2 / (2 * 0.0048 ** 2) + (a.p[2] - b.p[2]) ** 2 / (2 * 0.006 ** 2))); q += e; for (let j = 0; j < 3; j++) { P[j] += b.p[j] * e; M[j] += b.m[j] * e; } }
+    const l = Math.hypot(...M) || 1; for (let j = 1; j < 3; j++) pos[a.i * 3 + j] += (P[j] / q - a.p[j]) * w; const v = [0, 1, 2].map(j => a.m[j] * (1 - w) + M[j] / l * w), g = Math.hypot(...v) || 1; for (let j = 0; j < 3; j++) nrm[a.i * 3 + j] = v[j] / g; }
+}
 const u8 = a => new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
 const meshes = [], nodes = [], info = [];
 for (const m of man.meshes) {
   const n = m.n, pos = at(m.at.pos, n * 3, Float32Array), nrm = at(m.at.nrm, n * 3, Float32Array), uv = at(m.at.uv, n * 2, Float32Array), mat = at(m.at.mat, n * 4, Float32Array), jnt = at(m.at.jnt, n * 4, Uint32Array), wgt = at(m.at.wgt, n * 4, Float32Array), idx = at(m.at.idx, m.tris * 3, Uint32Array);
-  if (m.name === 'Far' || m.name === 'Face') brow(n, pos, nrm, mat);
+  if (m.name === 'Far' || m.name === 'Face') { neck(n, pos, nrm, mat); nose(n, pos, nrm, mat, man.height < 1.76); /* (the women are 1.72 m here, the men 1.80) */ brow(n, pos, nrm, mat); }
   const lists = [idx];
   if (m.name === 'Far') {
     // simplify on position, normal and texture position together, so seams and lapels hold
@@ -80,7 +113,7 @@ for (const m of man.meshes) {
 const ibm = new Float32Array(67 * 16); man.joints.forEach((j, i) => ibm.set(j.ibm, i * 16)); const bv0 = push(ibm); views.push({ buffer: 0, byteOffset: bv0, byteLength: ibm.byteLength }); acc.push({ bufferView: views.length - 1, componentType: 5126, count: 67, type: 'MAT4' }); const ibmA = acc.length - 1;
 const images = ['color', 'normal'].map(f => { const b = fs.readFileSync(`${dir}/${f}.webp`); const o = push(b); views.push({ buffer: 0, byteOffset: o, byteLength: b.length }); return { bufferView: views.length - 1, mimeType: 'image/webp', name: f }; });
 man.joints.forEach((j, i) => { const n = { name: j.name, translation: j.t, rotation: j.q }; const c = man.joints.map((k, q) => k.parent === i ? q : -1).filter(q => q >= 0); if (c.length) n.children = c; nodes.push(n); });
-const top = [0]; meshes.forEach((m, i) => { nodes.push({ name: m.name, mesh: i, skin: 0 }); top.push(nodes.length - 1); }); nodes.push({ name: 'Armature', children: top, extras: { h: man.height, eyes: man.eyes, hair: man.hairU || undefined, fur: man.fur || undefined, coat: man.coat || undefined } });
+const top = [0]; meshes.forEach((m, i) => { nodes.push({ name: m.name, mesh: i, skin: 0 }); top.push(nodes.length - 1); }); nodes.push({ name: 'Armature', children: top, extras: { h: man.height, eyes: man.eyes, hair: man.hairU || undefined, fur: man.fur || undefined, coat: man.coat || undefined, tones: man.tones } });
 while (len % 4) { chunks.push(Buffer.alloc(1)); len++; }
 const hair = false;
 const js = { asset: { version: '2.0', generator: 'Grand Burglary tools/people', copyright: 'Body (c) 2020 Microsoft, MIT License; head: MakeHuman, CC0; face: Synthetic Identity Faces, CC BY 4.0' }, scene: 0, scenes: [{ nodes: [nodes.length - 1] }], nodes, meshes,
