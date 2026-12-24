@@ -96,6 +96,8 @@
   function calm(c) { if (c.r <= c.g || c.g < c.b * 0.95) return c; var s = 1 - c.b / c.r, k, l; if (s < 0.56) return c; k = (0.56 + (s - 0.56) * 0.4) / s; l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return { r: l + (c.r - l) * k, g: l + (c.g - l) * k, b: l + (c.b - l) * k }; }
   // the table the shader reads (tSt): a row a form · from COMP on what a form is put together from · TRADES: the rooms behind the shop signs · MATS: the materials
   var W = 32, H = 256, COMP = F.COMP = 64, TRADES = F.TRADES = 128, MATS = F.MATS = 140;
+  // whose brick the back of a tower with such a front takes: its own, or the brick (its scan, not its colour) that goes with its stone
+  function backOf(m, j) { if (/^brick/.test(m.tex) || m.f0) return j; var c = RP.col(m.wall); return RP.Walls.id[c.r > c.b * 2.4 ? 'brownred' : 'buff']; }
   function table() {
     var A = new Float32Array(W * H * 4), S = RP.Scans, M = RP.Walls, c, k;
     function put(row, i, v) { for (var k = 0; k < 4; k++) A[(row * W + i) * 4 + k] = v[k] || 0; }
@@ -108,7 +110,7 @@
       if (s.back) s.back.split(' ').forEach(function (n, k) { put(COMP + j, 8 + k, [M.id[n]]); });
     });
     M.list.forEach(function (m, j) {
-      var L = S.id[m.tex], r = MATS + j; put(r, 0, [L, 1 / S.L[L][1], m.jw, m.jh]); put(r, 1, [1 / S.L[L][2], 1 / S.L[L][3], 1 / S.L[L][4], 1 / S.L[L][5]]); put(r, 2, [m.rough, m.metal, m.f0, 0]);
+      var L = S.id[m.tex], r = MATS + j; put(r, 0, [L, 1 / S.L[L][1], m.jw, m.jh]); put(r, 1, [1 / S.L[L][2], 1 / S.L[L][3], 1 / S.L[L][4], 1 / S.L[L][5]]); put(r, 2, [m.rough, m.metal, m.f0, backOf(m, j)]);
       c = RP.col(m.wall); if (!m.f0) { c.b *= 0.90; c = calm(c); } put(r, 3, [c.r, c.g, c.b]);   // (the sky puts that blue back on brick and stone)
       for (k = 0; k < 4; k++) { c = RP.col(m.trim[k % m.trim.length]); put(r, 4 + k, [c.r, c.g, c.b]); c = RP.col(m.dark[k % m.dark.length]); put(r, 8 + k, [c.r, c.g, c.b]); }
     });
@@ -242,9 +244,11 @@
     '  vec3 cW, cT, cD;',
     '  if (ti < 8 && !plain) { cW = texelFetch(tSt, ivec2(8 + ti, si), 0).rgb; cT = texelFetch(tSt, ivec2(16 + ((ti + (sd & 1)) & 7), si), 0).rgb; cD = texelFetch(tSt, ivec2(24 + ((sd >> 2) & 7), si), 0).rgb; }',
     '  else {',
-    '    int r = MATS + (plain ? int(texelFetch(tSt, ivec2(8 + ((sd >> 4) & 7), COMP + si), 0).x + 0.5) : ti - 8); vec4 M0 = texelFetch(tSt, ivec2(0, r), 0), M1 = texelFetch(tSt, ivec2(1, r), 0), M2 = texelFetch(tSt, ivec2(2, r), 0);',
+    // (from 17 floors on the back is no longer any old brick: a tower is one brick all round, and brick of the same colour behind its stone: M2.w, the brick to take, see backOf)
+    '    int r = MATS + (plain ? int(texelFetch(tSt, ivec2(8 + ((sd >> 4) & 7), COMP + si), 0).x + 0.5) : ti - 8), rc = r; if (plain && ti >= 8 && vB.z > 16.5) { rc = MATS + ti - 8; r = MATS + int(texelFetch(tSt, ivec2(2, rc), 0).w + 0.5); }',
+    '    vec4 M0 = texelFetch(tSt, ivec2(0, r), 0), M1 = texelFetch(tSt, ivec2(1, r), 0), M2 = texelFetch(tSt, ivec2(2, r), 0);',
     '    P3.xy = M0.xy; P5.xy = M0.zw; P7.xyz = M1.xyz; P6.w = M1.w; P5.w = M2.x; P6.z = M2.y; if (M2.z > 0.0) P4.x = M2.z;',
-    '    cW = texelFetch(tSt, ivec2(3, r), 0).rgb; cT = texelFetch(tSt, ivec2(4 + (sd & 3), r), 0).rgb; cD = texelFetch(tSt, ivec2(8 + ((sd >> 2) & 3), r), 0).rgb;',
+    '    cW = texelFetch(tSt, ivec2(3, rc), 0).rgb; cT = texelFetch(tSt, ivec2(4 + (sd & 3), r), 0).rgb; cD = texelFetch(tSt, ivec2(8 + ((sd >> 2) & 3), r), 0).rgb; if (rc != r) cW *= vec3(0.94, 0.93, 0.92);',
     '  }',
     '  if (plain) { P0 = REAR; P1 = vec4(0.12, 1.0, 1.0, 2.0); P2 = vec4(1.0, 0.18, 1.0, 0.0); P3.z = 0.0; K0 = vec4(1.0, 0.0, 0.0, 0.0); K1 = vec4(0.0); }',
     '  float seed = vA.z + vA.x * 7.0 + float((bf >> 4) & 7) * 37.0, u = vU.x, y = vU.y, L = vD.x, fh = vB.x, gh = vB.y, top = vC.y;',
@@ -394,7 +398,7 @@
     // ---- put it together
     '  if (uWet > 0.0 && !inner) { float st = h21(vec2(floor(u * 2.3), seed)), run = st * smoothstep(0.0, 12.0, y) * smoothstep(0.5, 0.1, w.x); wall *= 1.0 - uWet * (0.24 + 0.10 * run); fRough = mix(fRough, 0.42, uWet * 0.6 * (1.0 - fMetal)); }',   // rain soaks in, more in some stretches than others
     '  fN = normalize(fN + (Tn * nt.x + vec3(0.0, nt.y, 0.0)) * (inner ? 0.0 : 0.9)); fCol = wall * (1.0 - wGlass);',
-    '  if (wGlass > 0.002) { float c = 1.0 - clamp(dot(V, nG), 0.0, 1.0); c *= c; float Fr = f0 + (1.0 - f0) * c * c; fCol += wGlass * (1.0 - Fr) * cBl * mix(vec3(1.0), gTint, 0.5); vec3 r = reflect(-V, nG); vec3 m = cityMirror(P, r, 0.0); fEmi += wGlass * (Fr * m * gTint + (1.0 - Fr) * cGlass * mix(vec3(1.0), gTint, 0.5));',
+    '  if (wGlass > 0.002) { float c = 1.0 - clamp(dot(V, nG), 0.0, 1.0); c *= c; float Fr = f0 + (1.0 - f0) * c * c; fCol += wGlass * (1.0 - Fr) * cBl * mix(vec3(1.0), gTint, 0.5); vec3 r = reflect(-V, nG); vec3 m = paneMirror(cityMirror(P, r, 0.0), c * c); fEmi += wGlass * (Fr * m * gTint + (1.0 - Fr) * cGlass * mix(vec3(1.0), gTint, 0.5));',
     // the low sun in the glass: every pane hangs a little differently, so a few flash at a time and others as you move; panes smaller than a pixel share one faint gleam
     '    if (uSunDir.y > 0.0 && uSunDir.y < 0.36) { vec3 r2 = reflect(-V, normalize(N + Tn * gLean.x + vec3(0.0, gLean.y, 0.0))); float s1 = smoothstep(5.0e-4, 1.2e-4, 1.0 - dot(r2, uSunDir)), s2 = 0.12 * exp((dot(reflect(-V, N), uSunDir) - 1.0) * 900.0), s = mix(s1, s2, gLean.z) * smoothstep(0.36, 0.20, uSunDir.y);',
     '      if (s > 0.002) fEmi += wGlass * (Fr + 0.08) * uSunC * s * 70.0 * citySun(P, N); } }',
