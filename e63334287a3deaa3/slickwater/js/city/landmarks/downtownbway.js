@@ -94,7 +94,7 @@
       if (!m && o.n) k.letters(o.n, d, 3.52, 1.84, 0.4, 'fgS'); if (o.more) o.more(k, len, m);
     }); k.at();
   }
-  function town(id, o) { L.town(id, { near: 130, local: false, shell: function (k) { k.flood = ['#ffe9c8', 0.45, 0.3, 0, 26]; foot(k, id, o); if (o.shell) o.shell(k); k.flood = null; }, detail: function (k) { street(k, id, o); } }); }
+  function town(id, o) { L.town(id, { near: 130, local: Math.max.apply(null, D[id].l.map(function (l) { return l[1]; })) < 91, shell: function (k) { k.flood = ['#ffe9c8', 0.45, 0.3, 0, 26]; foot(k, id, o); if (o.shell) o.shell(k); k.flood = null; }, detail: function (k) { street(k, id, o); } }); }
   function len(a, b, c, d) { return Math.hypot(c - a, d - b); }
   function glassy(n, wall, mu, o) { T(n, wall, Object.assign({ bay: 4.6, fh: 6, w: 3.7, h: 5, sill: 0.4, n: 3, py: 2, mu: mu, bl: 0, lit: 2.4, e: 0.4 }, o)); }
 
@@ -165,13 +165,24 @@
         for (j = 0; j < 20; j++) { var a = j * Math.PI / 10; k.tube([[x + Math.sin(a) * (R + 0.15), H + 0.35, z + Math.cos(a) * (R + 0.15)], [x + Math.sin(a) * R * 0.55, H + 1.95, z + Math.cos(a) * R * 0.55], [x, H + 3.05, z]], 0.06, 3, 'gdZ'); } });
     } });
   });
+  // ------------------------------------------------------------------ the footbridge from Trinity's churchyard over Trinity Place to the house across it (the City's scan: 26 m long, 2.7 m wide, its railing 6.7 m over the street; steel and glass is a guess)
+  // (the churchyard lies a storey above Trinity Place; our ground is level, so here a flight of steps leads up to it along the churchyard's wall)
+  F('trB', '#4d4a46', { rough: 0.5, metal: 0.3 }, 'stucco'); F('trS', '#6d5a4e'); T('trG', '#4d4a46', { bay: 1.6, fh: 1.1, w: 1.5, h: 0.95, sill: 0.08, dep: 0.03, mu: '#4d4a46', bl: 0, lit: 0, e: 0 }, 'stucco');
+  L.add('trinityBridge', { local: true, x: 673, z: 5919.6, near: 120, high: 7, cut: [[668.8, 5918.6, 1.5]], shell: function (k) {
+    var x0 = 661, x1 = 686.4, z = 5919.6, u = 5.0, t = 5.55, i, n = 18; k.at(0, 0, 0); k.box((x0 + x1) / 2, z, x1 - x0, 2.7, u, t, 'trB', PU); k.solid2((x0 + x1) / 2, z, (x1 - x0) / 2, 1.35, u, t);
+    k.box(x1 + 1.3, z, 2.6, 2.7, 0, t, 'trS', { plain: true, top: 'granite' }); k.solid2(x1 + 1.3, z, 1.3, 1.35, 0, t);
+    [[x0, z - 1.3, x1 + 2.6, z - 1.3], [x0, z + 1.3, x1, z + 1.3], [x1 + 2.55, z - 1.3, x1 + 2.55, z + 1.3]].forEach(function (r) { var a = r[0] === r[2], w = a ? 0.1 : r[2] - r[0], d = a ? r[3] - r[1] : 0.1, cx = (r[0] + r[2]) / 2, cz = (r[1] + r[3]) / 2; k.box(cx, cz, w, d, t, t + 1.1, 'trG', { fl: 1, top: 'trB' }); k.box(cx, cz, w + 0.06, d + 0.06, t + 1.1, t + 1.18, 'trB', PU); k.solid2(cx, cz, w / 2, d / 2, t, t + 1.18); });
+    k.at(x1 + 1.3, z + 1.35, 0); for (i = 0; i < n; i++) k.box(0, (i + 0.5) * 0.56, 2.6, 0.56, 0, t * (1 - (i + 1) / (n + 1)), 'trS', { plain: true, top: 'granite' });
+    k.at(0, 0, 0); k.solids.push({ x: x1 + 1.3, z: z + 1.35 + n * 0.28, hx: 1.3, hz: n * 0.28, y0: 0, y1: t, ramp: [t, 0], yaw: 0, mat: 'stone' });
+    [0, 2.6].forEach(function (d) { k.tube([[x1 + d, t + 1, z + 1.4], [x1 + d, 1, z + 1.35 + n * 0.56]], 0.05, 5, 'trB'); }); [664, 682.5].forEach(function (x) { k.box(x, z, 0.5, 2, 0, u, 'trB', { plain: true }); k.solid2(x, z, 0.25, 1, 0, u); }); k.at();
+  } });
   // ------------------------------------------------------------------ round the Trade Center and at White Street
   D.t10b.l = D.t10b.l.filter(function (l) { return l[0] < 190; });
   F('hLawn', '#3c4d2b', {}, 'lawn'); F('hDk', '#3b3f40', { rough: 0.6 }, 'stucco');
   // lawns on the roofs: the outline of a stage drawn in by d, a hand above its gravel
   function lawn(k, P, y, d) { k.cap(L.wound(L.grow(L.wound(P), -d)), y + 0.25, 'hLawn'); }
   // 10 Barclay Street (2007): pale concrete with tall ribs, small windows close together, and on top a crown of eight open boxes
-  T('haB', '#b3aea0', { bay: 2.2, fh: 3.3, w: 1.55, h: 1.75, sill: 0.8, mu: '#8b8f8c', py: 1 }, 'stucco'); F('haP', '#bcb7a9', {}, 'stucco'); glassy('haG', '#a39e91', '#7f8584', {});
+  T('haB', '#9c9e9d', { bay: 2.9, fh: 3.3, w: 1.95, h: 2.35, sill: 0.45, px: 2, py: 1, span: 1, sp: '#8796a0', mu: '#93a0a8', gl: '#c4d4de' }, 'stucco'); F('haP', '#a4a5a2', {}, 'stucco'); glassy('haG', '#a3a4a1', '#7f8584', {});
   town('t10b', { h: 7, p: 'haP', g: 'haG', bay: 4.6, n: '10', to: [[717, 5365], [662, 5404]], shell: function (k) {
     shaft(k, 't10b', 7, function (l, i, a, b, c, d) { return len(a, b, c, d) < 2 ? 'haP' : 'haB'; }, 'haP');
     var c0 = D.t10b.c, Y = 194.2, XA = c0[0] - 12.9, XB = c0[0] + 14, ZA = c0[1] - 8.4, ZB = c0[1] + 4.3, bw = (XB - XA) / 4, w;   // the crown: two rows of four boxes, open to the sky
@@ -179,14 +190,16 @@
     var A = D.t10b.l.filter(function (l) { return l[1] > 150; })[0], P = L.wound(A[2]), x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, y = A[1], i; for (i = 0; i < P.length; i += 2) { x0 = Math.min(x0, P[i]); x1 = Math.max(x1, P[i]); z0 = Math.min(z0, P[i + 1]); z1 = Math.max(z1, P[i + 1]); }
     var e = face(P, (x0 + x1) / 2, z0 - 30), n = V.front(k, e[0], e[1]); for (i = 0; i <= 4; i++) { var x = Math.max(0.6, Math.min(n - 0.6, i * n / 4)); V.slab(k, x - 0.6, x + 0.6, 7, y + 1, 0.8, 'haP'); } k.at();
   } });
-  // Church Street at Vesey Street (1920s): cream stone under a dark green hipped roof
-  T('hbB', '#b9af9b', { bay: 2.7, fh: 3.46, w: 1.4, h: 2.1 }); F('hbP', '#b9af9b'); F('hbR', '#4a5b50', { rough: 0.6 }, 'stucco'); glassy('hbG', '#b3a994', '#3d3a35', { fh: 8, h: 6.8, n: 2, py: 3 });
+  // 30 Vesey Street, on the corner of Church Street (1920s; an open street photo of 2025): brown stone gone dark, windows in pairs; on top three storeys behind light terracotta piers, an attic of small windows, green copper along the edge
+  T('hbB', '#8a7862', { bay: 5.35, fh: 2.97, w: 3.3, h: 1.95, sill: 0.6, n: 2, mw: 0.45, mu: '#8a7862' }); F('hbP', '#8a7862'); T('hbT', '#b5a994', { bay: 5.35, fh: 3.87, w: 3.7, h: 2.9, sill: 0.75, n: 2, mw: 0.25, mu: '#a89c88', dep: 0.5 }, 'stucco'); F('hbL', '#b5a994', {}, 'stucco'); T('hbA', '#8f8774', { bay: 2.67, fh: 3.2, w: 1.7, h: 1.9, sill: 0.7, n: 2, mw: 0.3 }, 'stucco'); F('hbR', '#5b8577', { rough: 0.6 }, 'stucco'); glassy('hbG', '#8a7862', '#3d3a35', { fh: 8, h: 6.8, n: 2, py: 3 });
   town('v30', { h: 7, p: 'hbP', g: 'hbG', bay: 4.6, n: '30', to: [[673, 5470], [640, 5436]], shell: function (k) {
-    var l = D.v30.l, P = L.wound(l[0][2]), H = l[0][1], T1 = l[l.length - 1], Q = L.wound(L.grow(P, -4.5)), i, n = P.length / 2; k.hull(P, 0, H); k.prism(P, 7, H, 'hbB'); k.cornice(P, 6.4, [[0, 0], [0.4, 0.2], [0.4, 0.8], [0, 1]], 'hbP'); k.cornice(P, H - 0.6, [[0, 0], [0.5, 0.4], [1.2, 0.8], [1.3, 1.5], [0, 1.7]], 'hbP');
-    for (i = 0; i < n; i++) { var j = (i + 1) % n; k.quad([P[j * 2], H + 0.9, P[j * 2 + 1]], [P[i * 2], H + 0.9, P[i * 2 + 1]], [Q[i * 2], H + 9, Q[i * 2 + 1]], [Q[j * 2], H + 9, Q[j * 2 + 1]], 'hbR'); } k.cap(Q, H + 9, 'hbR'); k.prism(Q, H + 9, T1[1], 'hbP', { top: 'gravel' });
+    var l = D.v30.l, P = L.wound(l[0][2]), T1 = l[l.length - 1], n = P.length / 2, i; k.hull(P, 0, 66); k.prism(P, 7, 51.6, 'hbB', { fl: 15 }); k.prism(P, 51.6, 63.2, 'hbT', { fl: 3 }); k.prism(P, 63.2, 66.4, 'hbA', { fl: 1 }); k.cap(P, 66.4, 'gravel');
+    k.cornice(P, 6.4, [[0, 0], [0.4, 0.2], [0.4, 0.8], [0, 1]], 'hbP'); k.cornice(P, 51.1, [[0, 0], [0.5, 0.3], [0.5, 0.7], [0, 0.9]], 'hbL'); k.cornice(P, 62.6, [[0, 0], [0.5, 0.4], [1.2, 0.8], [1.3, 1.3], [0, 1.4]], 'hbL'); k.parapet(P, 66.4, 1, 'hbR', 0.35);
+    for (i = 0; i < n; i++) { var j = (i + 1) % n, a = [P[j * 2], P[j * 2 + 1]], b = [P[i * 2], P[i * 2 + 1]], w = V.front(k, a, b), m = Math.max(1, Math.round(w / 5.35)), q; for (q = 0; q <= m; q++) { var x = Math.max(0.55, Math.min(w - 0.55, q * w / m)); k.box(x, 0.16, 1.1, 0.5, 52, 62.6, 'hbL', PU); } } k.at();
+    k.prism(T1[2], 66, T1[1], 'hbP', { plain: true }); k.cap(T1[2], T1[1], 'gravel'); k.parapet(L.wound(T1[2]), T1[1] - 0.1, 1.3, 'hbR', 0.5);
   } });
-  // 101 Barclay Street (1983): a red-brown frame of seven wide bays, the top row blind and white, a wedge of glass towards West Street, lawns on the roofs
-  T('hcB', '#80543f', { bay: 6.1, fh: 4.06, w: 4.7, h: 2.8, sill: 0.7, n: 2, py: 1, dep: 0.35, e: 0.6, mu: '#2f3233' }, 'stucco'); F('hcP', '#80543f', {}, 'stucco'); F('hcW', '#d5d2c6', { rough: 0.6 }, 'stucco'); T('hcG', '#8d9698', { bay: 1.5, fh: 4.06, w: 1.42, h: 3.3, sill: 0.5, dep: 0.05, e: 0, mu: '#8d9698', bl: 0.2 }, 'stucco'); glassy('hcS', '#80543f', '#2f3233', { bay: 6.1, w: 5, fh: 7, h: 6 });
+  // the college's hall at Greenwich and Barclay Street (2012): dull red brick with one very wide pane a storey, no two floors in line, a wedge of glass towards West Street, lawns on the roofs
+T('hcB', '#8a655c', { bay: 9.2, fh: 4.06, w: 7.6, h: 3.1, sill: 0.5, n: 1, px: 6, py: 2, dep: 0.2, e: 0.5, mu: '#8f8d84', fr: 0.05, bl: 0.05 }, 'brickmix'); F('hcP', '#8a655c', {}, 'brickmix'); F('hcW', '#d5d2c6', { rough: 0.6 }, 'stucco'); T('hcG', '#8d9698', { bay: 1.5, fh: 4.06, w: 1.42, h: 3.3, sill: 0.5, dep: 0.05, e: 0, mu: '#8d9698', bl: 0.2 }, 'stucco'); glassy('hcS', '#8a655c', '#2f3233', { bay: 6.1, w: 5, fh: 7, h: 6 });
   town('b101', { h: 7.15, p: 'hcP', g: 'hcS', bay: 6.1, n: '101', to: [[530, 5335], [483, 5290], [483, 5380]], shell: function (k) {
     shaft(k, 'b101', 7.15, function (l, i, a, b, c, d) { return len(a, b, c, d) < 3 ? 'hcP' : (a + c) / 2 < 474 && Math.abs(c - a) < Math.abs(d - b) * 1.4 || l[0] > 60 ? 'hcG' : 'hcB'; }, null);
     D.b101.l.forEach(function (l) { if (l[1] < 70) lawn(k, l[2], l[1], 2); if (l[1] > 60) k.parapet(L.wound(l[2]), l[1], 1, 'hcW', 0.5); });

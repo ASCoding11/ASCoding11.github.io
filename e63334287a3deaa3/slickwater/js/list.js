@@ -134,6 +134,7 @@
       city/landmarks/villageplainwest
       city/landmarks/eastsiderows
       city/landmarks/eastsiderows2
+      city/landmarks/eastsiderows3
       city/landmarks/chelseaplain
       city/landmarks/mideast-rows
       city/landmarks/midwest-rows
@@ -192,6 +193,7 @@
       city/landmarks/chelsea-churches
       city/landmarks/chelsea-schools
       city/landmarks/chelseapublic
+      city/landmarks/chelseawalk
       city/landmarks/chelsearoofs
       city/landmarks/chelsea-roofs
       city/landmarks/villagesmarks
@@ -217,6 +219,7 @@
       city/landmarks/downtowncourts
       city/landmarks/downtownwest
       city/landmarks/downtownoffice
+      city/landmarks/downtownvesey
       city/landmarks/libertyplaza
       city/landmarks/bridgefoot
       city/beyond
@@ -245,12 +248,14 @@
       city/landmarks/eastsidedata
       city/landmarks/eastsidedata2
       city/landmarks/eastsidedata3
+      city/landmarks/eastsidedata4
       city/landmarks/eastsidebays
       city/landmarks/eastside
       city/landmarks/eastsideshapes
       city/landmarks/eastsidetowers
       city/landmarks/eastsidelofts
       city/landmarks/eastsidefifth
+      city/landmarks/eastsideturtle
       city/landmarks/chelseatalldata
       city/landmarks/chelseatall
       city/landmarks/eastside-own
@@ -387,6 +392,7 @@
       sets/forecourt
       sets/under
       sets/wedding
+      city/railcut
       city/yards
       city/rooftops
       city/boards
