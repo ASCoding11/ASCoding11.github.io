@@ -84,6 +84,11 @@
     heavy: { back: [9, 0, 0], head: [-8, 0, 0], arm: arm([.50, -.85, .14], [.24, -.85, .47], [.16, -.90, .40], [-.9, .1, -.2], 5), l: leg([.24, -.95, .20], [.08, -.96, -.26], [.20, -.58, .79]), r: leg([-.24, -.95, .20], [-.08, -.96, -.26], [-.20, -.58, .79]) },
     // its charge: head down, shoulder first, ram arm cocked
     charge: { back: [36, 16, 0], head: [-30, -12, 0], armL: arm([.46, -.50, .73], [-.45, .10, .89], [-.5, .1, .86], [-.4, -.8, -.4], 10), armR: arm([-.55, -.60, -.58], [-.22, -.40, .89], [-.1, -.4, .9], [.9, .1, .2], 4), l: leg([.24, -.95, .20], [.08, -.96, -.26], [.20, -.58, .79]), r: leg([-.24, -.95, .20], [-.08, -.96, -.26], [-.20, -.58, .79]) },
+    // the flier's punch that closes the gap, here with the right (the left's are its mirror, below): drawn back on the way, landed, and swung on through. The eye is
+    // behind, where a straight one cannot be seen: so it comes round wide, and ends across the body with the back turned after it
+    blowAR: { back: [20, -36, -5], head: [-16, 32, 0], p: [0, -.10, .05], armR: arm([-.78, .16, -.60], [-.52, .60, .60], [-.24, .62, .74], [.4, -.5, .7], 14), armL: arm([.36, -.16, .92], [.02, .26, .96], [0, .3, .95], [-.3, -.9, .2], 8), l: leg([.12, -.46, .88], [.04, -.90, -.43], [.06, -.62, .78]), r: leg([-.14, -.70, -.70], [-.05, -.56, -.83], [-.04, -.97, -.24]) },
+    blowBR: { back: [30, 28, 5], head: [-25, -22, 0], p: [0, -.17, .12], armR: arm([-.50, .10, .86], [.10, .16, .98], [.14, .1, .98], [.8, -.5, 0], 22), armL: arm([.66, -.40, -.63], [.42, -.52, .74], [.3, -.4, .86], [-.3, -.8, -.5], 6), l: leg([.14, -.56, .82], [.05, -.985, -.16], [.08, -.58, .81]), r: leg([-.15, -.68, -.72], [-.06, -.66, -.75], [-.06, -.88, .47]) },
+    blowCR: { back: [22, 60, 13], head: [-15, -46, 0], p: [0, -.15, .12], armR: arm([.40, .34, .85], [.72, .60, .34], [.8, .58, .1], [-.2, -.5, .84], 28), armL: arm([.80, -.42, -.42], [.62, -.50, -.60], [.5, -.5, -.7], [-.2, -.8, .5], 10), l: leg([.14, -.60, .79], [.05, -.98, -.20], [.08, -.58, .81]), r: leg([-.18, -.76, -.62], [-.08, -.72, -.69], [-.08, -.88, .47]) },
     // Boil Over: hunched round the boiler, then thrown open
     clench: { back: [30, 0, 0], head: [16, 0, 0], p: [0, -.10, 0], arm: arm([.46, -.80, .38], [-.52, -.02, .85], [-.7, .1, .7], [0, -.3, -1], 6), l: leg([.28, -.84, .46], [.10, -.90, -.42], [.20, -.58, .79]), r: leg([-.28, -.84, .46], [-.10, -.90, -.42], [-.20, -.58, .79]) },
     // bounced off a wall: back arched, chin down, the arms still going where the body was going, a foot behind to catch it
@@ -99,6 +104,12 @@
     // sat on the floor against a wall
     slump: { back: [8, 0, 0], head: [22, 8, 0], p: [0, -.80, 0], arm: arm([.30, -.85, .43], [-.20, -.30, .93], [-.3, -.4, .86], [0, -.9, .3], 0), l: leg([.22, .30, .93], [.02, -.90, .43], [.2, .1, .97]), r: leg([-.20, .02, .98], [-.04, -.30, .95], [-.2, .8, .55]) }
   };
+  // the same with the other hand: left and right change places
+  function other(d) {
+    var x = function (a) { return a && [-a[0], a[1], a[2]]; }, all = function (o) { if (!o) return o; var r = {}; for (var k in o) r[k] = Array.isArray(o[k]) ? x(o[k]) : o[k]; return r; }, t = function (a) { return a && [a[0], -a[1], -a[2]]; };
+    return { back: t(d.back), head: t(d.head), p: x(d.p), armL: all(d.armR), armR: all(d.armL), l: all(d.r), r: all(d.l) };
+  }
+  ['blowA', 'blowB', 'blowC'].forEach(function (n) { DEF[n + 'L'] = other(DEF[n + 'R']); });
   var FING = /^(thumb|index|middle|ring|pinky)_/, V = function (a) { return new T.Vector3(a[0], a[1], a[2]).normalize(); };
 
   S.bake = function (tpl) {

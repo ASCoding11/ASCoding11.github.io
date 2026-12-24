@@ -215,6 +215,11 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Our shots are drawn for the eye behind them** (`drawLines` and `strike` in combat.js). Seen from behind, a bolt is a dot that shrinks: so every bolt and charged blast leaves a line of light
   from the fist that fades from the moment it was there, carries a glow that never gets smaller than a few pixels, and what it does where it hits is drawn larger the farther away that is
   (and smaller at arm's length, where it would fill the picture).
+* **The flier's punch lands when the arm does** (`melee` and `stepLunge` in bird.js; the poses `blowAR`, `blowBR`, `blowCR` in poses.js, drawn back, landed and swung on through; the left's are
+  made from the right's). The way there takes at least .11 s, so wind-up, contact and the frozen moment fall on the same step from any distance: `S.blow` counts down to it and on from it. It
+  comes round wide and ends across the body, because from behind a straight punch cannot be seen.
+* **A burst of the jets is the jets' own flame** (`S.flare`), never a flash left behind in the air. After a dive the view comes up by itself (`SR.Cam.level(pitch, seconds)`), so the landing is
+  seen; what the player turns is added, and more than a little of it ends the help.
 * **A menu page fits every screen**: what stands between its heading and its last buttons goes into `div.mid` (`middle` in menu.js), and only that scrolls. While a page is open the display is hidden.
 * **The end card counts the whole chapter**, also what happened before a return to a save point: `SR.Menu.tally({ ko: 0 })` hands a level counters that live as long as the chapter.
 
