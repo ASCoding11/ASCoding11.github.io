@@ -425,18 +425,8 @@
   J.blade = function () { return lv(2, function (g) { box(g, 0.52, 0, 0, 0.92, 0.23, 0.006, ALU, 'galv'); two(g, 0.52, 0, 0, 0.92, 0.23, 0, [0, 0, 1, 1], L.names, 'paint', W, 0.0055); }); };
   J.oneway = function (k) { return lv(2, function (g) { flat(g, 0, 0, 0.012, 0.92, 0.35, 0, U(256, k * 48, 128, 48), L.print, 'paint'); flat(g, 0, 0, 0.008, 0.92, 0.35, Math.PI, [0, 0, 1, 1], L.paint, 'galv', GALV); }); };
 
-  // ------------------------------------------------------------------ carts, sheds, steam
+  // ------------------------------------------------------------------ sheds, steam (carts: carts.js)
   function parasol(g, x, z, l) { var n = 8, i; S.tube(g, [[x, 0.9, z], [x, 2.35, z]], 0.02, l ? 3 : 6, STEEL, 'steel'); for (i = 0; i < n; i++) { var a = i / n * TAU, b = (i + 1) / n * TAU, c = i % 2 ? [0.75, 0.72, 0.62] : [0.02, 0.12, 0.42], q = [[x, 2.45, z], [x + Math.sin(a) * 1.1, 2.08, z + Math.cos(a) * 1.1], [x + Math.sin(b) * 1.1, 2.08, z + Math.cos(b) * 1.1]], m = (a + b) / 2, e = function (p, s) { return g.v(p[0], p[1], p[2], Math.sin(m) * 0.32 * s, 0.94 * s, Math.cos(m) * 0.32 * s, c, s > 0 ? 1 : 0.45, 0, 0, L.film, 'dull'); }; g.t(e(q[0], 1), e(q[1], 1), e(q[2], 1)); g.t(e(q[0], -1), e(q[2], -1), e(q[1], -1)); } }
-  J.cart = function (k) {
-    return lv(3, function (g, l, h) {
-      var c = [0.55, 0.56, 0.56]; if (!k) {
-        box(g, 0, 0.28, 0, 1.9, 0.72, 0.85, c, 'steel'); flat(g, 0, 0.42, -0.43, 1.7, 0.44, Math.PI, U(256, 256, 256, 64)); flat(g, 0, 0.42, 0.43, 1.7, 0.44, 0, U(256, 256, 256, 64)); parasol(g, 0.2, 0, l); if (l > 1) return; box(g, -0.5, 1.0, 0, 0.6, 0.12, 0.6, c, 'steel'); box(g, 0.55, 1.0, 0.1, 0.5, 0.34, 0.4, c, 'steel'); [[-0.6, 0.45], [-0.6, -0.45], [0.6, 0.45], [0.6, -0.45]].forEach(function (q) { wheel(g, q[0], 0.2, q[1], 0.17, 0.035, l ? 8 : 16, RUBBER, 'dull'); }); if (!l) for (var i = 0; i < 9; i++) { S.lathe(g, -0.1 + i * 0.07, -0.3, [[0.026, 1.0], [0.026, 1.12], [0.012, 1.14], [0.012, 1.19], [0.001, 1.19]], 7, [[0.55, 0.03, 0.02], [0.65, 0.42, 0.02], [0.5, 0.5, 0.48]][i % 3], 'gloss'); }
-        return;
-      }
-      box(g, 0, 0.35, 0, 3.0, 0.75, 1.55, c, 'steel'); box(g, 0, 2.05, 0, 3.05, 0.22, 1.65, c, 'steel'); box(g, 0, 1.1, 0.72, 3.0, 0.95, 0.08, c, 'steel'); [-1.45, 1.45].forEach(function (x) { box(g, x, 1.1, 0, 0.08, 0.95, 1.5, c, 'steel'); }); flat(g, 0, 0.42, -0.78, 2.6, 0.62, Math.PI, U(0, 384, 256, 128)); flat(g, 0, 2.29, -0.86, 2.9, 0.42, Math.PI, U(0, 320, 256, 64), L.print, 'glow'); flat(g, 0, 2.29, -0.85, 2.9, 0.42, 0, U(0, 320, 256, 64)); if (l > 1) { flat(g, 0, 1.1, -0.77, 2.8, 0.95, Math.PI, [0, 0, 1, 1], L.paint, 'glow', [0.16, 0.12, 0.08]); return; }
-      box(g, 0, 1.08, -0.9, 2.9, 0.04, 0.35, c, 'steel'); S.box(g, 0, 2.03, 0, 1.4, 0.01, 0.6, [0.9, 0.82, 0.62], 'glow'); flat(g, 0, 1.12, 0.67, 2.7, 0.9, Math.PI, [0, 0, 1, 1], L.paint, 'glow', [0.2, 0.17, 0.13]); [[-1, 0.8], [1, 0.8], [-1, -0.8], [1, -0.8]].forEach(function (q) { wheel(g, q[0], 0.24, q[1], 0.19, 0.05, l ? 8 : 16, RUBBER, 'dull'); }); [[-0.9, 0.4], [-0.3, 0.4], [0.5, 0.35]].forEach(function (q) { box(g, q[0], 1.1, -0.35, 0.45, 0.16, 0.5, STEEL, 'steel'); }); S.panel(h, [1.3, 1.12, -0.74], [0.2, 1.12, -0.74], [0.2, 1.5, -0.74], [1.3, 1.5, -0.74], [0.3, 0.35, 0.35], 'glass', L.paint);
-    });
-  };
   // a plaza's folding tables and chairs: k 0 two chairs, 1 three under a parasol. The iron is red or green (the tint would dye the parasol too, so they are models)
   function chair(g, l, x, z, a, c) {
     var s = Math.sin(a), o = Math.cos(a); function p(u, y, v) { return [x + u * o + v * s, y, z - u * s + v * o]; } var i, r = 0.011;
@@ -446,7 +436,7 @@
   }
   J.bistro = function (k) {
     return lv(3, function (g, l) {
-      var c = k % 2 ? [0.02, 0.10, 0.06] : [0.42, 0.018, 0.014], big = k > 1; S.lathe(g, 0, 0, [[0.001, 0.735], [0.33, 0.735], [0.33, 0.715], [0.02, 0.71]].reverse(), [18, 10, 6][l], c, 'paint', null, 1, { flat: true }); if (big) parasol(g, 0, 0, l);
+      var c = k % 2 ? [0.02, 0.10, 0.06] : [0.42, 0.018, 0.014], big = k > 1, shut = k > 3; S.lathe(g, 0, 0, [[0.001, 0.735], [0.33, 0.735], [0.33, 0.715], [0.02, 0.71]].reverse(), [18, 10, 6][l], c, 'paint', null, 1, { flat: true }); if (shut) RP.Carts.tied(g, l, 0, 0, [0.02, 0.12, 0.42], [0.75, 0.72, 0.62], 1.3, 2.45); else if (big) parasol(g, 0, 0, l);
       if (l > 1) { [[0, 0.62], [0.1, -0.6]].forEach(function (q) { box(g, q[0], 0.42, q[1], 0.38, 0.04, 0.36, c, 'paint'); box(g, q[0], 0.46, q[1] * 1.28, 0.38, 0.36, 0.03, c, 'paint'); }); return; }
       [0.8, 2.37, 3.94, 5.5].forEach(function (a) { S.tube(g, [[Math.sin(a) * 0.27, 0, Math.cos(a) * 0.27], [Math.sin(a + 3) * 0.2, 0.71, Math.cos(a + 3) * 0.2]], 0.011, l ? 3 : 5, c, 'paint'); });
       chair(g, l, 0.05, 0.62, Math.PI + 0.2, c); chair(g, l, -0.12, -0.6, -0.25, c); if (big) chair(g, l, 0.66, -0.1, -1.7, c);
