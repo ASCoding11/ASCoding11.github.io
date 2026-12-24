@@ -135,6 +135,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Weapons are made to be seen from behind.** The arm that fires is out to the side, clear of the helmet, and the flash at the hand is a small star with
   needles, not a ball of light. The Big Light's camera stands well to the side (`beam` in cam.js); the beam widens on its way, lights the sea it
   runs over (`along`) and boils it where it goes in. The last blow against the Breakwater is seen from beside the hero (`BW.fromSide`): the beam is locked on the lamp by then.
+* **A broad beam is not a white bar.** Where one is broad in the picture (ribbon look 1 in fx.js: from the side in the last blow, near the eye) its light runs in
+  streaks from its own deep colour to white-hot, two strands wind round it, and it covers the glow drawn under it, because added up it was flat white again.
+  Far off it stays a white-hot line. It swells out of the lens over the first hand's breadth (`LENS`, `nr`, `out` in bird.js). The Breakwater's burning beam runs
+  through whoever it is after and on past the eye: within some 20 m of the eye it thins to a thread (`BEND` in breakwater.js), or it was half the picture.
 * **Foam is a picture of foam** (`assets/fx/foam.webp`, made by `tools/fx/foam.py`: two and a half million flecks carried about by welling water, which pile up into
   streaks, nets and torn patches). The sea lays it over itself in three sizes and takes the strongest, each stronger in its own places, never the average: averaged, any
   picture turns into the same even net. Close up the fine one tears holes into the others. No milky film over clean water, or it reads as plastic.
