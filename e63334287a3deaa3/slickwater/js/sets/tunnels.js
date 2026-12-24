@@ -1,7 +1,7 @@
 /*
- * The mouths of the four road tunnels, all shut (RP.Shut goes on here): where their streets end in the map's flat ground stands a portal of our own
+ * The mouths of the road tunnels that don't have a real ramp yet (js/city/ramps.js), all shut (RP.Shut goes on here): where their streets end in the map's flat ground stands a portal of our own
  * drawing, a stone wall with arches, a tiled throat and a roller gate, and City Patrol's boards before it.
- *   sets 'holland' (its exit at Laight Street), 'lincoln' (west of 10th Avenue), 'midtown' (Queens-Midtown, east of 2nd Avenue), 'battery': +z leads into the tunnel
+ *   sets 'holland' (its exit at Laight Street), 'lincoln' (west of 10th Avenue), 'battery': +z leads into the tunnel
  * The real portals lie in cuts some metres down; the land here is flat, so ours stand on it.
  */
 (function () {
@@ -12,7 +12,6 @@
   var ALL = {
     holland: { x: 374.9, z: 4389.6, yaw: 2.411, at: 3, mid: -1, w: 11, d: 8, n: 1, a: 7.2, h: 5.0, H: 8.2, c: '#b9ae98', name: 'HOLLAND TUNNEL', wing: 0 },
     lincoln: { x: -1060, z: 464.5, yaw: -1.335, at: 2.4, mid: 0.5, w: 15, d: 9, n: 2, a: 6.0, h: 4.9, H: 8.0, c: '#c0b79f', name: 'LINCOLN TUNNEL', wing: 9 },
-    midtown: { x: 1569.9, z: 686.9, yaw: 1.544, at: 7, mid: -4, w: 20, d: 14, n: 2, a: 7.4, h: 5.0, H: 7.8, c: '#a9a69c', name: 'QUEENS MIDTOWN TUNNEL', wing: 10 },
     battery: { x: 622, z: 6250.6, yaw: 0.505, at: 7, mid: 1, w: 20, d: 14, n: 2, a: 7.4, h: 5.0, H: 8.2, c: '#b3a88f', name: 'BATTERY TUNNEL', wing: 10 }
   };
   // a flat piece facing out, its stone in true size
