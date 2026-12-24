@@ -20,7 +20,8 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
       J.list(); pick(1); J.start(); aside(); const g = J.guards[0], staff = how === 'staff', x = staff ? 20 : 22.5, z = staff ? 5.6 : 23.4; g.p.x = x; g.p.z = z; g.p.yaw = Math.PI; if (staff) g.p.yaw = -Math.PI / 2;
       g.mode = 'look'; g.at = { x: x, z: z }; g.sus = 0.35; M.put(staff ? x - 3 : x, staff ? z : z - 3, 0); let s = 0; for (; s < 8 && g.mode !== 'chase'; s += 1 / 20) { if (how === 'run') { M.face(Math.sin(s * 3 + 0.01) > 0 ? Math.PI / 2 : -Math.PI / 2, 0.17); K.up = K.run = true; } M.step(1 / 20); } K.up = K.run = false; out.chase[how] = [g.mode, +s.toFixed(1)];
       if (how !== 'run') continue;
-      const n = J.arrests; for (let i = 0; i < 600 && !(J.pen && J.state === 'on'); i++) M.step(1 / 20); out.caught = [J.arrests, n, J.pen, J.state]; M.put(21.3, 3.75, 0); K.act = true; for (let i = 0; i < 160 && J.pen; i++) M.step(1 / 20); K.act = false; out.free = !J.pen;
+      const n = J.arrests, away = M.crowd.people.filter(q => !q.guard && !q.gone && !q.ctl); away.forEach(q => { M.crowd.take(q); q.x = 5; q.z = 6; });          // two visitors beside you would hide you, as they should
+      for (let i = 0; i < 600 && !(J.pen && J.state === 'on'); i++) M.step(1 / 20); out.caught = [J.arrests, n, J.pen, J.state]; away.forEach(q => { q.x = 22.5; q.z = 24; M.crowd.back(q); }); M.put(21.3, 3.75, 0); K.act = true; for (let i = 0; i < 160 && J.pen; i++) M.step(1 / 20); K.act = false; out.free = !J.pen;
       // the way out of the cell leads through the staff corridor: nobody minds, however long it takes, until you have been out among the visitors for five seconds
       const stare = () => { let seen = 0; g.sus = 0; for (let i = 0; i < 160 && g.mode !== 'chase'; i++) { M.crowd.take(g.p); M.put(17, 5.6, Math.PI / 2); g.mode = 'look'; g.p.x = 20; g.p.z = 5.6; g.p.yaw = -Math.PI / 2; g.at = { x: 20, z: 5.6 }; M.step(1 / 20); if (g.sees) seen++; } return [g.mode, seen, +g.sus.toFixed(2)]; }; aside(); g.mode = 'round'; M.put(17, 5.6, Math.PI / 2); for (let i = 0; i < 800; i++) { aside(); M.step(1 / 20); } out.wayOut = [stare()]; aside(); g.mode = 'round'; const outside = n => { aside(); g.mode = 'round'; for (let i = 0; i < n; i++) { M.put(22.5, 23.4, 0); aside(); M.step(1 / 20); } }; outside(20); out.wayOut.push(stare()); outside(120); out.wayOut.push(stare());
     }
@@ -48,16 +49,18 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
   const c = await p.evaluate(() => {
     const M = WP.museum, J = M.job, out = { looks: [], seen: [], bad: [], told: 0 };
     const hue = { Blue: (r, g, b) => b > r && b > g, Red: (r, g, b) => r > 1.6 * g && r > 1.6 * b, Green: (r, g, b) => g > r && g > b, White: (r, g, b) => Math.min(r, g, b) > 205 };
+    // on top of them, or, when what they sit or stand by pushes the player away (the hall bench does), on the free spots beside them until they have spoken
+    const up = c => { const q = c.p; for (const d of [0, 0.7, 1.2, 1.8]) for (let a = 0; a < 6.2; a += d ? 0.785 : 9) { M.put(q.x + d * Math.cos(a), q.z + d * Math.sin(a)); M.step(1 / 20); if (J.clues.indexOf(c) < 0) return; } };
     WP.CAST.filter(q => q.role === 'visitor').forEach(q => { const l = J.LOOKS[q.id], h = hue[(l || '').split(' ')[0]], v = parseInt(q.make().colors.top.slice(1), 16); out.looks.push([q.id, l, !!l && q.tag.indexOf(l) === 0, !!h && h(v >> 16, v >> 8 & 255, v & 255)]); });
     for (let n = 0; n < 4 && out.seen.length < 6; n++) {
       J.list(); document.getElementById('sideGuard').click(); J.start(); M.put(22.5, 34); const met = new Map();      // who really was near a thief, with nothing in between, and when
       for (let i = 0; i < 4000 && J.state === 'on' && out.seen.length < 6; i++) {
         M.step(1 / 20);
-        if (i % 4 === 0) J.rogues().list.forEach(t => M.crowd.people.forEach(p => { if (!p.guard && Math.hypot(p.x - t.p.x, p.z - t.p.z) < 9.1 && J.line(p.x, p.z, t.p.x, t.p.z)) { if (!met.has(p)) met.set(p, new Map()); met.get(p).set(t, J.time); } }));
+        J.rogues().list.forEach(t => M.crowd.people.forEach(p => { if (!p.guard && Math.hypot(p.x - t.p.x, p.z - t.p.z) < 9.1 && J.line(p.x, p.z, t.p.x, t.p.z)) { if (!met.has(p)) met.set(p, new Map()); met.get(p).set(t, J.time); } }));
         J.clues.slice().forEach(q => {
           if (q.__seen) return; q.__seen = true; const t = q.file.t, at = met.get(q.p) && met.get(q.p).get(t), n = J.book.next(q.file);
           out.seen.push(n + ' ' + q.id); if (!t || t.p.id !== q.id || at === undefined || J.time - at > 41) out.bad.push(n + ' ' + q.id + ' ' + (J.time - at));
-          M.put(q.p.x, q.p.z); M.step(1 / 20); if (J.known.indexOf(q.id) >= 0 && (n === 'look' ? q.file.look : q.file[n] && !q.file[n].gone)) out.told++; M.put(22.5, 34);
+          up(q); if (J.known.indexOf(q.id) >= 0 && (n === 'look' ? q.file.look : q.file[n] && !q.file[n].gone)) out.told++; M.put(22.5, 34);
         });
       }
     }
