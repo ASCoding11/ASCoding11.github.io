@@ -896,15 +896,6 @@
 {"area": "eastside", "name": "The red side of 135 East 36th Street", "at": [1052, 1.8, 716, 335, 22, 70]},
 {"area": "eastside", "name": "The doorway of 34 Gramercy Park East", "at": [1118, 1.8, 1971, 90, 6, 60]},
 {"area": "eastside", "name": "160 East 48th Street from Third Avenue", "at": [1212, 1.8, -245, 235, 20, 85]},
-{"area": "chelsea", "name": "Four houses west of Sixth Avenue, 14th Street", "at": [212, 2, 2446, 200, 18]},
-{"area": "chelsea", "name": "The yellow juice corner, Seventh Avenue and 23rd", "at": [4, 2, 1752, 35, 10]},
-{"area": "chelsea", "name": "A green copper cornice over 34th Street", "at": [455, 2, 888, 340, 26]},
-{"area": "chelsea", "name": "The High Line's window at 26th Street", "at": [-852, 10, 1512, 70, 2]},
-{"area": "chelsea", "name": "The children's center under the trees, Tenth Avenue", "at": [-815, 2, 1500, 70, 6]},
-{"area": "chelsea", "name": "The grocer's warehouse, Tenth Avenue and 26th", "at": [-815, 2, 1505, 215, 18]},
 {"area": "villages", "name": "435 Hudson Street, red brick on a stone foot", "at": [-72, 1.7, 3570, 300, 16]},
-{"area": "chelsea", "name": "The Masonic Hall and its door, 23rd and Sixth", "at": [345, 2, 1766, 315, 14]},
-{"area": "chelsea", "name": "The general mail building, Ninth Avenue and 30th", "at": [-535, 2, 1190, 235, 16]},
-{"area": "chelsea", "name": "The mail building from the High Line's spur", "at": [-835, 11, 1190, 110, 6]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
