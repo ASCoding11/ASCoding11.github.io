@@ -115,4 +115,4 @@ def make():
     # ---- places
     for n_, x, z, q, k in (('counter', -2.35, 1.9, -PI / 2, 'stand'), ('clerk', -3.8, 1.85, PI / 2, 'stand'), ('till', -3.8, 1.75, PI / 2, 'till'), ('in', xd, 1.5, 0, 'stand'), ('out', xd, -1.4, PI, 'street'), ('aisle0', .4, 5, 0, 'stand'), ('aisle1', 2.4, 5, 0, 'stand'), ('safe', 4.25, 7.42, -PI / 2, 'safe'), ('stock', 4.2, 6.3, 0, 'stand')): R.point(n_, x, 0, z, q, kind=k)
     R.point('fuse', 4.55, 1.4, 8.6, PI / 2, kind='switch'); R.point('light', -3.9, 1.2, .5, PI, kind='switch'); switch(R, -4.2, 1.3, .3, 0)
-    return R
+    sill(R, 5.25, 7.54, 0.15, 0.7, 'concrete', '#8b8a84'); return R

@@ -1,7 +1,7 @@
 import gzip,json,struct,sys,numpy as np
 import os; D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','assets','city','t','')
 OV=None
-def over():   # what each building is made of where photographs from the air say otherwise than the tiles (tools/city/seenbin.py writes it): {tile: {number: (tint, form, flags)}}
+def over():   # what each building is made of where photographs from the air say otherwise than the tiles (tools/city/seenbin.py writes it): {tile: {number: (tint, form, seed)}}
     global OV
     if OV is None:
         OV={}; f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','looks','measured.bin'); b=gzip.open(f).read() if os.path.exists(f) else b''; o=0
@@ -17,7 +17,7 @@ def load(tx,tz,bare=False):   # bare: as in the file, without what was measured 
         A=v.T; mask=(1<<abs(bits))-1; A=A&mask
         if bits<0: A=np.where(A>>(abs(bits)-1),A-(mask+1),A)
         out[name]=A
-    for k,q in ({} if bare else over().get((tx,tz),{})).items(): out['bI'][k][1],out['bI'][k][0],out['bI'][k][3]=q
+    for k,q in ({} if bare else over().get((tx,tz),{})).items(): out['bI'][k][1],out['bI'][k][0],out['bI'][k][2]=q
     return out
 class Ring(np.ndarray): holes=()   # a roof's outline as one line. A roof with a hole (where a higher part of the house stands): the outside, over to the hole, round it and back, so that area and "inside" come out right; .outer and .holes are the rings by themselves
 def ring(V,I):   # V: a roof's points as in the file (rings one after the other, sometimes mixed), I: its triangles. The edges that only one triangle has are the rings

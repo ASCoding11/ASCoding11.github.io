@@ -137,23 +137,30 @@
       box(g, 0, y0, d - 0.04, w, kind === 0 ? 0.05 : h - y0, t, k, m, {}); if (l < 2) [-x + 0.03, x - 0.03].forEach(function (e) { box(g, e, y0, d / 2, t, h - y0, d - 0.06, k, m, { skip: 'fk' }); }); if (kind === 1 && l < 2) box(g, 0, h, d - 0.04, w, 0.04, 0.06, F.geo.GALV, 'galv', {});
     });
   };
+  // 3 m of the pipe railing round the roof of a housing estate's tower, on its parapet
+  J.roofrail = function () {
+    return lv(2, function (g, l) {
+      var c = F.geo.GALV, i, r = l ? 0.075 : 0.045; (l ? [0.62, 1.12] : [0.2, 0.66, 1.12]).forEach(function (y) { if (l) box(g, 0, y, 0, 3, r, r, c, 'galv', { skip: 'lr' }); else S.tube(g, [[-1.5, y, 0], [1.5, y, 0]], r / 2, 5, c, 'galv'); });
+      for (i = 0; i < (l ? 1 : 3); i++) box(g, l ? 0 : -1 + i, 0, 0, l ? 0.09 : 0.05, 1.14, l ? 0.09 : 0.05, c, 'galv', { skip: 'b' });
+    });
+  };
   B.jobs = function () {
     var q = RP.R.qname, k = q === 'high' ? 1.4 : q === 'low' ? 0.5 : 1;
     return [['fe0', 'escape', 0, [17, 48, 260], 2.6, 1.6, 1], ['fe1', 'escape', 1, [17, 48, 260], 2.8, 1.6, 1], ['fe2', 'escape', 2, [17, 48, 260], 2.9, 1.2, 1], ['cor0', 'cornice', 0, [26, 70, 230], 1.2, 0.5, 2], ['cor1', 'cornice', 1, [26, 70, 230], 1.2, 0.5, 2], ['acu', 'unit', 0, [20, 110], 0.6, 0.2, 1],
-      ['awn0', 'awning', 0, [18, 50, 170], 2.9, -0.4, 2], ['awn1', 'awning', 1, [18, 50, 170], 2.9, -0.4, 2], ['canopy', 'canopy', 0, [16, 45, 170], 2.7, 1.8, 2], ['poles', 'poles', 0, [16, 120], 2.7, 1.2, 1], ['railing', 'railing', 0, [10, 28, 80], 0.8, 0.5, 1], ['steps', 'steps', 0, [12, 35, 110], 1.3, 0.5, 1], ['stoop0', 'stoop', 'stoop0', [16, 46, 190], 2.6, 1.0, 1], ['stoop1', 'stoop', 'stoop1', [16, 46, 170], 2.0, 0.8, 1], ['bal0', 'balcony', 0, [14, 46, 300], 1.9, 0.4, 1], ['bal1', 'balcony', 1, [14, 46, 300], 1.9, 0.4, 1], ['bal2', 'balcony', 2, [14, 46, 300], 1.9, 0.4, 1]
+      ['awn0', 'awning', 0, [18, 50, 170], 2.9, -0.4, 2], ['awn1', 'awning', 1, [18, 50, 170], 2.9, -0.4, 2], ['canopy', 'canopy', 0, [16, 45, 170], 2.7, 1.8, 2], ['poles', 'poles', 0, [16, 120], 2.7, 1.2, 1], ['roofrail', 'roofrail', 0, [45, 330], 1.7, 0.6, 1], ['railing', 'railing', 0, [10, 28, 80], 0.8, 0.5, 1], ['steps', 'steps', 0, [12, 35, 110], 1.3, 0.5, 1], ['stoop0', 'stoop', 'stoop0', [16, 46, 190], 2.6, 1.0, 1], ['stoop1', 'stoop', 'stoop1', [16, 46, 170], 2.0, 0.8, 1], ['bal0', 'balcony', 0, [14, 46, 300], 1.9, 0.4, 1], ['bal1', 'balcony', 1, [14, 46, 300], 1.9, 0.4, 1], ['bal2', 'balcony', 2, [14, 46, 300], 1.9, 0.4, 1]
     ].map(function (d) { return function () { P.model(d[0], { levels: J[d[1]](d[2]), lines: d[3].map(function (v) { return v * k; }), rad: d[4], cy: d[5], cast: q === 'low' ? -1 : d[6] }); }; });
   };
 
   // ------------------------------------------------------------------ how the shader lays a wall out
   var IRONS = null, CLOTH = null, SEEN = {}, LY = {}, DR = {};
-  function lin(hex, k, m) { var c = RP.col(hex), l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return P.tint((l + (c.r - l) * k) * m, (l + (c.g - l) * k) * m, (l + (c.b - l) * k) * m); }
+  function lin(hex, k, m, tex) { var c = RP.col(hex); if (tex) c = RP.Walls.worn(c, tex); var l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return P.tint((l + (c.r - l) * k) * m, (l + (c.g - l) * k) * m, (l + (c.b - l) * k) * m); }
   function colours() {
     IRONS = [[0.022, 0.023, 0.025], [0.022, 0.023, 0.025], [0.03, 0.045, 0.036], [0.075, 0.03, 0.022], [0.05, 0.05, 0.05], [0.3, 0.27, 0.21]].map(function (c) { return P.tint(c[0], c[1], c[2]); });
     CLOTH = [[0.02, 0.11, 0.06], [0.26, 0.025, 0.025], [0.02, 0.045, 0.16], [0.03, 0.03, 0.03], [0.30, 0.13, 0.02], [0.12, 0.02, 0.035], [0.05, 0.12, 0.13]].map(function (c) { return P.tint(c[0], c[1], c[2]); });
     // (the colours of a building's trim and dark parts: look())
   }
   // a building's trim and dark colour as tints, k: how much of the colour stays
-  function look(si, tint, sd) { var id = si * 65536 + tint * 256 + sd, o = SEEN[id]; if (!o) { var c = RP.Facade.look(si, tint, sd); o = SEEN[id] = c.mat ? { trim: lin(c.trim, 1, 1), dark: lin(c.dark, 1, 1), corn: lin(c.corn, 1, 1), step: lin(c.trim, 0.9, 0.95) } : { trim: lin(c.trim, 0.75, 0.9), dark: lin(c.dark, 1, 1), corn: lin(c.corn, 1, 1), step: lin(c.trim, 0.7, 0.85) }; } return o; }
+  function look(si, tint, sd) { var id = si * 65536 + tint * 256 + sd, o = SEEN[id]; if (!o) { var c = RP.Facade.look(si, tint, sd); o = SEEN[id] = c.mat ? { trim: lin(c.trim, 1, 1, c.mat.f0 ? '' : 'stone'), dark: lin(c.dark, 1, 1), corn: lin(c.corn, 1, 1), step: lin(c.trim, 0.9, 0.95, c.mat.f0 ? '' : 'stone') } : { trim: lin(c.trim, 0.75, 0.9), dark: lin(c.dark, 1, 1), corn: lin(c.corn, 1, 1), step: lin(c.trim, 0.7, 0.85) }; } return o; }
   var q = {};
   function lay(t, j, i) {   // wall i of the tile
     var I = j.I, U = j.U, b = j.B, o = i * 16, e = i * 32, dx = (I[o + 2] - I[o]) / 64, dz = (I[o + 3] - I[o + 1]) / 64, wl = Math.sqrt(dx * dx + dz * dz); if (wl < 0.3) return null;
@@ -189,7 +196,9 @@
   }
   B.shed = function (t, b, sd) { return !!(t.frSheds || (t.frSheds = sheds(t)))[b * 256 + sd]; };
   function wall(t, j, i) {
-    if (!lay(t, j, i)) return; var s = q.st, S = j.S, face = q.wf & 3, foot = !!(q.wf & 128), H = q.y1 - q.par, corH = s.cor > 0 && q.wf & 64 ? s.ch : 0, k, n, u, y, hh = RP.Flora.hash; if (q.bf & 4 && face) balconies(j, H, foot, face !== 3); if (face !== 1 && face !== 2) return;
+    if (!lay(t, j, i)) return; var s = q.st, S = j.S, face = q.wf & 3, foot = !!(q.wf & 128), H = q.y1 - q.par, corH = s.cor > 0 && q.wf & 64 ? s.ch : 0, k, n, u, y, hh = RP.Flora.hash; if (q.bf & 4 && face) balconies(j, H, foot, face !== 3);
+    if (q.si === 8 && q.y1 > 15 && q.wl > 1) { n = Math.max(1, Math.round(q.wl / 3)); u = q.wl / n; for (k = 0; k < n; k++) S.add('roofrail', q.x0 + q.dx * (k + 0.5) * u - q.nx * 0.2, q.y1, q.z0 + q.dz * (k + 0.5) * u - q.nz * 0.2, q.yaw, u / 3, 1); }
+    if (face !== 1 && face !== 2) return;
     var o = RP.Facade.lay(q.si, q.L, H, q.fh, q.gh, true, foot, LY), C = look(q.si, q.tint, q.sd); q.fh = o.fh;
     var edge = o.edge, nb = o.nb, bw = o.bw, wh = o.wh, nf = 0; while (nf < 40 && H - corH * 0.7 - (q.gh + nf * q.fh) >= s.sill + wh * 0.85) nf++;
     // the cornice, in lengths that fill this wall

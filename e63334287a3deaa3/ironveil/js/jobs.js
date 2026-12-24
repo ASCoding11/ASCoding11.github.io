@@ -4,7 +4,8 @@
                 each time, one rifleman near him breaks cover and comes at you. Bring him down and everyone within 30 m
                 loses heart for a few seconds: they duck and do not shoot.
      grenadier  the man in the gas mask with the big pack (their only gas mask). In the campaign nobody else throws. He stands up
-                and holds the grenade over his head for a second first: hit him then and he drops it at his own feet.
+                and holds the grenade over his head for a second first: hit him then and he drops it at his own feet. After that second he
+                throws, also at a man he can see, or puts it away if he cannot reach him.
      runner     where a mission calls for help the first time you are seen, one man now has to run and fetch it (MO.jobs.run).
                 He does not shoot, and a red mark shows him. Stop him and that help never comes.
    Which missions have which: MIX. Warzone does not load this file, and enemy.js works without it. */
@@ -14,7 +15,7 @@
   const MIX = { nightdrop: { nade: 4 }, bridge: { nade: 5, officer: 3 }, railyard: { officer: 2 }, clocktower: { nade: 4, officer: 3 },
     battery: { nade: 5 }, crossroads: { nade: 4, officer: 3 }, chateau: { officer: 2 }, radiomast: { nade: 4, officer: 3 } };      // one in how many: of the riflemen, of the men with submachine guns
   const CAP = 0, GAS = 1;      // gear.js KITS: s[0], r[1]
-  const N = JB.N = { every: [8, 5], rush: 5, heart: 30, daze: 4.5, wind: 1.0, late: 45 };
+  const N = JB.N = { every: [8, 5], rush: 5, heart: 30, daze: 4.5, wind: 1.0, again: 5, late: 45 };
   let n = { r: 0, s: 0 }, told = {}, run = null, el = null;
   const say = (k, text) => { if (told[k]) return; told[k] = 1; MO.hud.msg(T(text)); };
   JB.reset = () => { n = { r: 0, s: 0 }; run = null; if (el) el.style.display = 'none'; };
@@ -45,6 +46,9 @@
     const P = MO.player, t = MO.time;
     if (s.runTo) { if (s.downT >= 0) return false; s.cover = null; s.mk = null; s.repath -= dt; if (!s.path || s.repath <= 0) s.goTo(s.runTo.x, s.runTo.z); o.run = true; o.aim = false; return true; }
     if (s.dazeT > t) { s.cover = null; s.path = null; s.mk = null; o.aim = false; o.crouch = true; return true; }
+    /* his second is over. He was hidden from you and has thrown it already, or he can see you now: then he throws it at you. Too near, too far, a wall in the way,
+       hit in the legs or another man's grenade in the air: he puts it away and fights on (until December 2026 he stood there with his arm up for as long as he saw you) */
+    if (s.windT && t >= s.windT) { if (!(s.los && P.alive && s.nade > 0 && s.downT < 0 && t > MO.enemies.nadeAt && s.lob(P.pos.x, P.pos.z)) && s.windT) { s.windT = 0; s.noLosT = 0; if (s.nade > 0) MO.enemies.nadeAt = Math.max(MO.enemies.nadeAt, t + N.again); } }
     if (s.windT) { s.path = null; s.mk = null; o.aim = false; o.face = Math.atan2(s.seen.x - s.x, s.seen.z - s.z); return true; }
     if (s.state !== 'combat' || !P.alive) return false;
     if (s.rushT > t) { s.cover = null; if (d > 8 && !s.path) s.goTo(P.pos.x, P.pos.z); if (d <= 8) s.rushT = 0; }
@@ -88,9 +92,10 @@
     if (s.downT >= 0) { s.runTo = null; s.job = ''; stopped(); return; }
     if (Math.hypot(s.x - s.runTo.x, s.z - s.runTo.z) < 3 || run.t > N.late) { const f = run.then; run = null; s.runTo = null; s.job = ''; if (el) el.style.display = 'none'; f(); MO.hud.wave(T('Reinforcements')); return; }
     if (!el) { el = document.createElement('div'); el.className = 'h-mark runner'; el.innerHTML = '<b></b><i></i>'; document.getElementById('h-ping').parentNode.appendChild(el); }
+    const K = MO.uiK || 1;      // (the HUD is scaled as a whole: its own pixels are K screen pixels)
     v.set(s.x, s.y + 2.1, s.z).project(MO.R.camera);
     if (v.z > 1 || Math.abs(v.x) > 1.02 || Math.abs(v.y) > 1.02) { el.style.display = 'none'; return; }
-    el.style.display = ''; el.firstChild.textContent = T('Runner'); el.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * innerWidth).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * innerHeight - 30).toFixed(1) + 'px) translateX(-9px)';
+    el.style.display = ''; el.firstChild.textContent = T('Runner'); el.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * MO.R.vw / K).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * MO.R.vh / K - 30).toFixed(1) + 'px) translateX(-9px)';
   };
   JB.running = () => run && run.s;
 })();

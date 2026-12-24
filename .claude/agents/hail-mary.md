@@ -16,7 +16,7 @@ Hail Mary: pixel American football for two, four 3-minute quarters, calling play
 ## Where it lives
 
 - Folder: `e63334287a3deaa3/hail-mary/`: `index.html`, `preview.jpg`
-- Docs: there is no README entry of its own; see the "Archived Back Room games" point in `README.md`, then the code itself.
+- Docs: there are no notes of its own; see `_docs/games/archived-games.md`, then the code itself.
 
 ## What it uses (detected from the code)
 
@@ -38,7 +38,7 @@ Hail Mary: pixel American football for two, four 3-minute quarters, calling play
 
 ## How to work
 
-1. Read `CLAUDE.md`, then this game's README entry, then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
+1. Read `CLAUDE.md`, then this game's notes (see Docs above), then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
 2. Make the smallest change that does the job. One feature or fix per pull request; leave unrelated code alone.
 3. Any change players can notice gets an entry at the top of `NEWS` in `e63334287a3deaa3/news.js` (follow the how-to at the top of that file: date, next version, `kind`, short title, bullets written for players) and the Spanish for each new line in `e63334287a3deaa3/news-es.js`.
 4. Test by serving the repo (`python3 -m http.server` from the repo root) and opening `/e63334287a3deaa3/hail-mary/` with Playwright (pre-installed; `require('playwright')`, `chromium.launch()`): a laptop size such as 1366×768, a phone in portrait (390×844) and sideways (844×390) with touch on. Check the console for errors. For online play, open two pages in the same room and check both see each other move smoothly.

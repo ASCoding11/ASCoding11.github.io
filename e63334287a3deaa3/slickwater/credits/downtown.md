@@ -93,3 +93,5 @@ Battery Park City's towers (200, 225, 333 and 380 Rector Place, 99 Battery Place
 Liberty Street's wall of leaves and the vehicle entrance under Liberty Park after "Liberty Park Sep 2018 33" and "34" on Wikimedia Commons (only looked at).
 
 The Seaport's front against the sky (Fulton Market's tin roof, Pier 17, the Tin Building, 130 William Street, the tower at 5 Beekman Street, 161 Maiden Lane, 127 John, 80 Pine, 60 Wall, 70 Pine, Southbridge Towers) after "2024-06-15 08 38 00 View west towards Lower Manhattan from the middle of the Brooklyn Bridge" on Wikimedia Commons, solved and measured, only looked at; 140 Broadway's street floor after two photographs of 2008 in the category "28 Liberty Street".
+
+The Stone Street and alley sides of 21-23 South William Street after "Financial District Jun 2022 80", "82" and "New York City, July 2009 (3735977289)" on Wikimedia Commons (only looked at).

@@ -92,14 +92,12 @@
 
   // paint and brick a city has breathed on: less colour, a little darker
   function aged(hex, k) { var c = RP.col(hex), l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return { r: (l + (c.r - l) * k) * 0.9, g: (l + (c.g - l) * k) * 0.9, b: (l + (c.b - l) * k) * 0.9 }; }
-  // red and orange walls: the colours in the lists come off sunlit photographs. Weathered brick with its mortar has a good third as much blue as red, seldom less; what goes beyond that is halved and more
-  function calm(c) { if (c.r <= c.g || c.g < c.b * 0.95) return c; var s = 1 - c.b / c.r, k, l; if (s < 0.56) return c; k = (0.56 + (s - 0.56) * 0.4) / s; l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return { r: l + (c.r - l) * k, g: l + (c.g - l) * k, b: l + (c.b - l) * k }; }
   // the table the shader reads (tSt): a row a form · from COMP on what a form is put together from · TRADES: the rooms behind the shop signs · MATS: the materials
   var W = 32, H = 256, COMP = F.COMP = 64, TRADES = F.TRADES = 128, MATS = F.MATS = 140;
   // whose brick the back of a tower with such a front takes: its own, or the brick (its scan, not its colour) that goes with its stone
   function backOf(m, j) { if (/^brick/.test(m.tex) || m.f0) return j; var c = RP.col(m.wall); return RP.Walls.id[c.r > c.b * 2.4 ? 'brownred' : 'buff']; }
   function table() {
-    var A = new Float32Array(W * H * 4), S = RP.Scans, M = RP.Walls, c, k;
+    var A = new Float32Array(W * H * 4), S = RP.Scans, M = RP.Walls, c, k, q;
     function put(row, i, v) { for (var k = 0; k < 4; k++) A[(row * W + i) * 4 + k] = v[k] || 0; }
     F.STYLES.forEach(function (s, j) {
       var L = S.id[s.tex];
@@ -111,8 +109,8 @@
     });
     M.list.forEach(function (m, j) {
       var L = S.id[m.tex], r = MATS + j; put(r, 0, [L, 1 / S.L[L][1], m.jw, m.jh]); put(r, 1, [1 / S.L[L][2], 1 / S.L[L][3], 1 / S.L[L][4], 1 / S.L[L][5]]); put(r, 2, [m.rough, m.metal, m.f0, backOf(m, j)]);
-      c = RP.col(m.wall); if (!m.f0) { c.b *= 0.90; c = calm(c); } put(r, 3, [c.r, c.g, c.b]);   // (the sky puts that blue back on brick and stone)
-      for (k = 0; k < 4; k++) { c = RP.col(m.trim[k % m.trim.length]); put(r, 4 + k, [c.r, c.g, c.b]); c = RP.col(m.dark[k % m.dark.length]); put(r, 8 + k, [c.r, c.g, c.b]); }
+      c = RP.col(m.wall); if (!m.f0) { q = M.worn(c, m.tex); if (q === c) c.b *= 0.90; c = q; } put(r, 3, [c.r, c.g, c.b]);   // (the sky puts that blue back on stone)
+      for (k = 0; k < 4; k++) { c = RP.col(m.trim[k % m.trim.length]); if (!m.f0) c = M.worn(c, 'stone'); put(r, 4 + k, [c.r, c.g, c.b]); c = RP.col(m.dark[k % m.dark.length]); put(r, 8 + k, [c.r, c.g, c.b]); }
     });
     var t = F.U.tSt.value = new T.DataTexture(A, W, H, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
   }

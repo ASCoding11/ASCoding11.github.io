@@ -40,4 +40,13 @@
         if (!cut) { out.push(l); return; } if (run.length > 2) R.push(run); if (l[3] && R.length > 1 && R[0][0] === q[0] && R[0][1] === q[1]) R[0] = R.pop().concat(R[0].slice(2)); R.forEach(function (r) { var k = l.slice(); k[3] = 0; k[4] = r; out.push(k); }); }); J.l = out;
     };
   });
+  // two short links of the map's cycle routes lie as asphalt right across the highway, at Clarkson and at 26th Street, and one at Gansevoort: in life the crossing there is the way over
+  var STRAY = { hud11: [-352, 3743, -326, 3771], hud6: [-1336, 1506, -1296, 1534], hud9: [-811, 2799, -777, 2818] };
+  Object.keys(STRAY).forEach(function (id) {
+    var own = K.own[id] = K.own[id] || {}, prep = own.prep, B = STRAY[id]; own.prep = function (J) {
+      if (prep) prep.apply(this, arguments); var b = J.b; function box(q) { var o = [1e9, 1e9, -1e9, -1e9]; for (var i = 0; i < q.length; i += 2) { var x = b[0] + q[i] / 100, z = b[1] + q[i + 1] / 100; o[0] = Math.min(o[0], x); o[1] = Math.min(o[1], z); o[2] = Math.max(o[2], x); o[3] = Math.max(o[3], z); } return o; }
+      function hit(q) { var o = box(q); return o[0] > B[0] && o[1] > B[1] && o[2] < B[2] && o[3] < B[3]; }
+      J.g = J.g.filter(function (g) { if (!/^(bike|wline|yline|line)$/.test(g[0])) return true; if (hit(g[2])) return false; if (id === 'hud9') { var q = g[2], n = [], i, cut = false; for (i = 0; i < q.length; i += 2) { if (b[0] + q[i] / 100 > -783 && b[1] + q[i + 1] / 100 < 2808) { cut = true; continue; } n.push(q[i], q[i + 1]); } if (cut && n.length > 5 && g[0] === 'bike') g[2] = n; else if (cut) return false; } return true; });
+    };
+  });
 })();

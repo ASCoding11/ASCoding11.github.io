@@ -325,6 +325,12 @@
       '  gl_FragColor.rgb = mix( gl_FragColor.rgb, hkZoneCol, vHkZone );', '#endif'].join('\n');
   })();
 
-  HK.isTouch = (('ontouchstart' in window) || navigator.maxTouchPoints > 0) && !/[?&]desktop\b/.test(location.search);
+  // Touch controls or mouse and keys. A laptop whose screen also takes a finger starts with its mouse; the first finger on it
+  // brings up the touch buttons, and moving the mouse puts them away again (js/ui.js: UI.setTouch). HK.phone is what the page
+  // started as, and stays: how much the machine can draw doesn't change with the finger.
+  const fine = q => { try { return matchMedia('(' + q + ': fine)').matches; } catch (e) { return false; } };
+  HK.canTouch = (('ontouchstart' in window) || navigator.maxTouchPoints > 0) && !/[?&]desktop\b/.test(location.search);
+  HK.hasMouse = fine('any-pointer');
+  HK.phone = HK.isTouch = HK.canTouch && !fine('pointer');
   HK.params = new URLSearchParams(location.search);
 })();

@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var PI = Math.PI, H = RP.High = {}, DOOR = { x: 894, y: 0.15, z: 207.1 }, r = null, want = 0, look = null, t = 0, beat = 0, side = 0, ids = [];
-  function play(n, p, g, rate) { if (RP.Audio.play) RP.Audio.play(n, { pos: p, gain: g, rate: rate || 1 }); }
+  function play(n, p, g, rate) { if (RP.Audio && RP.Audio.play) RP.Audio.play(n, { pos: p, gain: g, rate: rate || 1 }); }
   function put(q, yaw) { RP.HUD.fade(function () { var p = RP.G.player; p.pos.set(q.x, q.y, q.z); if (p.vel) p.vel.set(0, 0, 0); p.yaw = yaw; if (RP.Cam.reset) RP.Cam.reset(p); RP.Cam.yaw = yaw; }); }
   function use(id, u) { id = 'clock.' + id; u.id = id; ids.push(id); RP.Use.add(u); }
   H.open = function () { return want > 0; };

@@ -180,8 +180,8 @@
   }
   RP.on('interact', function (p) {
     if (RP.Items.interact(p)) return;
-    if (p.state === 'move' && RP.Vehicles.interact(p)) return;
-    if (Run.interact && p.pos.distanceTo(Run.interact.p) < Run.interact.r) { var f = Run.interact.fn; Run.interact = null; f(); }
+    if (Run.interact && p.pos.distanceTo(Run.interact.p) < Run.interact.r) { var f = Run.interact.fn; Run.interact = null; f(); return; }   // (before a car alongside: this is what the prompt says)
+    if (p.state === 'move') RP.Vehicles.interact(p);
   });
   RP.on('guardDown', function (g, info) { if (info && info.takedown) Run.stats.takedowns++; });
   // Free roam has no failing: a fall, or a launch lost out at sea, and you are back at the nearest safe place (the mission's

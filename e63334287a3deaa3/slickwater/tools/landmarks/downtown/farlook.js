@@ -11,7 +11,8 @@ const W = [...fs.readFileSync(R + 'js/city/walls.js', 'utf8').matchAll(/^    '([
 const lab = h => { let q = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(v => v > .04045 ? ((v + .055) / 1.055) ** 2.4 : v / 12.92), x = (q[0] * .4124 + q[1] * .3576 + q[2] * .1805) / .9505, y = q[0] * .2126 + q[1] * .7152 + q[2] * .0722, z = (q[0] * .0193 + q[1] * .1192 + q[2] * .9505) / 1.089, f = t => t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; return [116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))]; };
 const kind = { brick: 'brick', brickbuff: 'brick', brickmix: 'brick', stone: 'stone', ashlar: 'stone', concrete: 'stone', stucco: 'stone' };
 const L0 = JSON.parse(fs.readFileSync(F, 'utf8')).filter(e => !/ as its model$/.test(e.name)), taken = new Set(L0.map(e => e.at.map(v => Math.round(v)).join()));
-const add = []; for (const n in out.T) {
+const add = [], OTHERS = ['washington140'];   // (done in towers.json)
+for (const n in out.T) { if (OTHERS.includes(n)) continue;
   const d = out.D['ft' + n]; if (!d || d.l[d.l.length - 1][1] < 40) continue; const at = d.c, s = ST[out.T[n][0]]; if (!s || taken.has(at.map(v => Math.round(v)).join())) continue;
   const glass = s.f0 && s.w / s.bay > .88 && s.h / s.fh > .75, a = lab(s.wall), M = W.filter(m => glass ? GL.test(m.n) && !/gold|copper/.test(m.n) : !GL.test(m.n) && (kind[m.tex] === kind[s.tex]) && !/^iron|^paint|corten|zinc/.test(m.n));
   const best = M.map(m => { const b = lab(m.c); return [Math.hypot(a[0] - b[0], 1.4 * (a[1] - b[1]), 1.4 * (a[2] - b[2])), m]; }).sort((p, q) => p[0] - q[0])[0];

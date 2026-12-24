@@ -108,9 +108,21 @@ export function weld(L) {
   const at = new Map(), v = [], ix = []; for (const t of L) for (let c = 0; c < 3; c++) { const p = t.p[c], n = t.n[c], s = t.s ? t.s[c] : 1, k = Math.round(p[0] * 2e4) + ',' + Math.round(p[1] * 2e4) + ',' + Math.round(p[2] * 2e4) + ',' + Math.round(n[0] * 200) + ',' + Math.round(n[1] * 200) + ',' + Math.round(n[2] * 200) + ',' + t.m + ',' + (t.w || 0) + ',' + Math.round(s * 50); let e = at.get(k); if (e == null) { at.set(k, e = v.length); v.push({ p, n, s, m: t.m, w: t.w || 0 }); } ix.push(e); }
   return { v, i: ix };
 }
+// The points that give the outlines between two materials their shape (windows, lamps, grilles), to within eps: the simplifier weighs a lost corner of a
+// window against the whole flat side round it and finds it small. So these stay where they are (Douglas and Peucker's way of thinning a line)
+export function corners(M, eps) {
+  const n = M.v.length, id = new Uint32Array(n), at = new Map(), pos = []; M.v.forEach((q, i) => { const k = q.p.map(x => Math.round(x * 2e4)).join(); let e = at.get(k); if (e == null) { at.set(k, e = pos.length); pos.push(q.p); } id[i] = e; });
+  const E = new Map(), N = new Map(), keep = new Set(), link = (a, b) => { if (!N.has(a)) N.set(a, new Set()); N.get(a).add(b); }; for (let i = 0; i < M.i.length; i += 3) for (let c = 0; c < 3; c++) { const a = id[M.i[i + c]], b = id[M.i[i + (c + 1) % 3]]; if (a === b) continue; const k = a < b ? a * 4194304 + b : b * 4194304 + a, m = M.v[M.i[i]].m, e = E.get(k); if (e == null) E.set(k, m); else if (e !== m) { link(a, b); link(b, a); } }
+  const done = new Set(), ek = (a, b) => a < b ? a * 4194304 + b : b * 4194304 + a, off = (p, a, b) => { const d = sub(b, a), l = dot(d, d), t = l ? clamp(dot(sub(p, a), d) / l, 0, 1) : 0; return len(sub(p, add(a, d, t))); };
+  const thin = L => { const st = [[0, L.length - 1]]; keep.add(L[0]); keep.add(L[L.length - 1]); while (st.length) { const [a, b] = st.pop(); let w = -1, best = eps; for (let i = a + 1; i < b; i++) { const d = off(pos[L[i]], pos[L[a]], pos[L[b]]); if (d > best) { best = d; w = i; } } if (w > 0) { keep.add(L[w]); st.push([a, w], [w, b]); } } };
+  const walk = (a, b) => { const L = [a, b]; done.add(ek(a, b)); for (;;) { const q = L[L.length - 1]; if (N.get(q).size !== 2 || q === a) return L; const c = [...N.get(q)].find(x => !done.has(ek(q, x))); if (c == null) return L; done.add(ek(q, c)); L.push(c); } };
+  const go = L => { let l = 0; for (let i = 1; i < L.length; i++) l += len(sub(pos[L[i]], pos[L[i - 1]])); if (l < eps * 3) return; if (L[0] === L[L.length - 1]) { let w = 1; for (let i = 1; i < L.length; i++) if (len(sub(pos[L[i]], pos[L[0]])) > len(sub(pos[L[w]], pos[L[0]]))) w = i; thin(L.slice(0, w + 1)); thin(L.slice(w)); } else thin(L); };
+  for (const [a, s] of N) if (s.size !== 2) for (const b of s) if (!done.has(ek(a, b))) go(walk(a, b)); for (const [a, s] of N) for (const b of s) if (!done.has(ek(a, b))) go(walk(a, b));
+  return Uint8Array.from(M.v, (q, i) => keep.has(id[i]) ? 1 : 0);
+}
 export function simplify(M, target, err, o = {}) {
   const n = M.v.length, P = new Float32Array(n * 3), A = new Float32Array(n * 5), I = new Uint32Array(M.i); M.v.forEach((q, i) => { P.set(q.p, i * 3); A.set([q.n[0], q.n[1], q.n[2], q.s, q.m * 0.05], i * 5); }); const nw = o.normal == null ? 0.05 : o.normal;
-  const [r, e] = MeshoptSimplifier.simplifyWithAttributes(I, P, 3, A, 5, [nw, nw, nw, o.seam == null ? 0.008 : o.seam, 0], null, Math.min(Math.floor(target) * 3, I.length), err, ['ErrorAbsolute', ...(o.flags || [])]);
+  const [r, e] = MeshoptSimplifier.simplifyWithAttributes(I, P, 3, A, 5, [nw, nw, nw, o.seam == null ? 0.008 : o.seam, 0], o.corners ? corners(M, o.corners) : null, Math.min(Math.floor(target) * 3, I.length), err, ['ErrorAbsolute', ...(o.flags || [])]);
   return compact({ v: M.v, i: Array.from(r), e });
 }
 export function compact(M) { const at = new Map(), v = []; const i = M.i.map(k => { let e = at.get(k); if (e == null) { at.set(k, e = v.length); v.push(M.v[k]); } return e; }); return { v, i, e: M.e }; }

@@ -13,8 +13,8 @@
     ['asphalt', '#53655a', 0.85, 0, 0.6], ['dirt', '#8a7455', 0.98, 0, 1.2], ['lawn', '#566a38', 0.9, 3, 0.8], ['asphalt', '#54606b', 0.92, 0, 0.6], ['stucco', '#3f8fa8', 0.08, 4, 0],
     ['stucco', '#2c3a2e', 0.05, 4, 0], ['asphalt', '#9a5240', 0.92, 0, 0.6], ['planks', '#8a7864', 0.85, 0, 1], ['ashlar', '#7d776c', 0.9, 0, 1], ['asphalt', '#8b8171', 0.9, 0, 0.7]   // the last: walking space painted on the road, beige with fine gravel in it
   ];
-  function table() {
-    var W = 4, H = 40, A = new Float32Array(W * H * 4), S = RP.Scans;
+  function table() {   // (rows 40 to 159: the edges of the concrete highway along the Hudson, highway.js)
+    var W = 4, H = 160, A = new Float32Array(W * H * 4), S = RP.Scans;
     G.KINDS.forEach(function (k, j) {
       var i = S.id[k[0]], l = S.L[i], c = RP.col(k[1]); [[i, 1 / l[1], k[2], k[3]], [c.r / l[2], c.g / l[3], c.b / l[4], k[4]], [c.r, c.g, c.b, k[2] / l[5]]].forEach(function (v, x) { for (var q = 0; q < 4; q++) A[(j * W + x) * 4 + q] = v[q]; });
     });
@@ -60,7 +60,7 @@
   G.pave = { value: null };
   G.load = function () {
     var one = function (d, w, h) { var t = new T.DataTexture(d, w, h, T.RGBAFormat, T.UnsignedByteType); t.minFilter = t.magFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; }; G.pave.value = one(new Uint8Array([0, 188, 0, 255]), 1, 1);
-    return fetch('assets/tex/paving.png?v=4').then(function (q) { if (!q.ok) throw 0; return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }).then(function (m) {
+    return fetch('assets/tex/paving.png?v=5').then(function (q) { if (!q.ok) throw 0; return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }).then(function (m) {
       // (G.stones: its first number, for whoever asks what is underfoot: audio.js)
       var c = document.createElement('canvas'), x, d, i, n = m.width * m.height; c.width = m.width; c.height = m.height; x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(m, 0, 0); d = x.getImageData(0, 0, m.width, m.height).data; G.stones = { w: m.width, h: m.height, d: new Uint8Array(n) }; for (i = 0; i < n; i++) G.stones.d[i] = d[i * 4]; c.width = c.height = 1;
       var t = new T.Texture(m); t.format = T.RGBAFormat; t.flipY = false; t.minFilter = t.magFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; G.pave.value = RP.picOnce(t);
@@ -123,6 +123,13 @@
         '  if (cl == 0 && pave.r > 0.44) { vec2 su = q / 1.6, sx = qx / 1.6, sy = qy / 1.6; vec4 s = textureGrad(uSA, vec3(su, SCAN_setts), sx, sy); vec2 mg = floor(q / vec2(11.0, 6.5)), mo = q - mg * vec2(11.0, 6.5) - vec2(5.5, 3.25) - (vec2(h21(mg + 2.0), h21(mg + 6.0)) - 0.5) * vec2(5.0, 3.0), mh = vec2(0.5 + 2.2 * h21(mg + 11.0), 0.4 + 0.9 * h21(mg + 17.0)), md = mh - abs(mo + 0.05 * (vn(q * 3.0) - 0.5)); float mend = step(0.82, h21(mg + 23.0)) * smoothstep(-w, w + 0.01, min(md.x, md.y)), on = smoothstep(0.495, 0.515, pave.r) * (1.0 - mend);',   // Belgian block, mended with asphalt here and there
         '    vec3 g = s.rgb * vec3(0.150, 0.138, 0.122) / vec3(0.2626, 0.2547, 0.2329) * (0.72 + 0.36 * n2 + 0.24 * n1); g = mix(g, g * vec3(1.18, 0.98, 0.84), smoothstep(0.45, 0.75, vn(P.xz * 0.55 + 90.0)) * 0.6); g = mix(g, vec3(dot(g, vec3(0.3, 0.6, 0.1))) * vec3(0.72, 0.68, 0.60), smoothstep(1.02, 1.25, s.g / max(s.r, 0.004)) * 0.85); g *= mix(1.0, 0.45 + 0.75 * s.a, smoothstep(0.25, 0.03, w)); c = mix(c, g, on); hgt = mix(hgt, s.a, on); gRough = mix(gRough, 0.78, on);',
         '#ifdef RELIEF', '    vec3 sb = textureGrad(uSB, vec3(su, SCAN_setts), sx, sy).xyz; nn = mix(nn, (sb.xy * 2.0 - 1.0) * 1.5, on);', '#endif', '  }',
+        // Route 9A along the Hudson is concrete: slabs of 5.3 m between joints that keep to the lanes, each poured or mended in another year, darker where the wheels and the oil go, rusty along the walls (highway.js has its edges)
+        '  if (cl == 0 && up && P.y < 0.09 && pave.r < 0.47 && P.x < 640.0 && P.x > -1440.0) { float si = (P.z + 1200.0) / 16.0; if (si > 0.0 && si < 478.0) { int i = int(si); vec4 a = texelFetch(tGK, ivec2(i & 3, 40 + (i >> 2)), 0), b = texelFetch(tGK, ivec2((i + 1) & 3, 40 + ((i + 1) >> 2)), 0), m = mix(a, b, fract(si)); if (max(max(a.x, b.x), max(a.w, b.w)) < 9e5 && P.x > m.x - 4.6 && P.x < m.w + 2.2) {',
+        '    float sl = (b.x - a.x) / 16.0, k = inversesqrt(1.0 + sl * sl), u = (P.x < (m.y + m.z) * 0.5 ? m.y - P.x : P.x - m.z) * k, v = P.z + (P.x - m.x) * sl * k * k, wx = w, z = 16.0 / 3.0; vec2 f = vec2(floor(u / 3.5) + (P.x < m.y ? 40.0 : 0.0), floor(v / z)); float h = h21(f + 3.0), h2 = h21(f + 19.0), far = smoothstep(1.0, 4.0, w);',
+        '    vec3 cc = texture(uSA, vec3(P.xz / 2.7, SCAN_concrete)).rgb / vec3(0.2619, 0.2331, 0.1592); cc = vec3(0.157, 0.147, 0.125) * mix(vec3(1.0), cc, 0.30) * (0.80 + 0.22 * n1 + 0.14 * n2) * mix(0.90 + 0.17 * h, 0.985, far); cc *= mix(1.0, h2 > 0.93 ? 1.16 : h2 < 0.05 ? 0.80 : 1.0, 1.0 - far);',
+        '    float lc = abs(fract(u / 3.5) - 0.5), oil = smoothstep(0.20, 0.02, lc) * (0.5 + 0.7 * vn(vec2(u * 0.6, v * 0.09) + 5.0)), tyre = smoothstep(0.11, 0.02, abs(lc - 0.26)) * (0.4 + 0.6 * vn(vec2(u, v * 0.05) + 60.0)); cc *= 1.0 - 0.15 * oil - 0.10 * tyre; cc = mix(cc, cc * vec3(1.12, 0.92, 0.70), 0.7 * smoothstep(0.8, 0.1, gd + 0.4 * vn(P.xz * 0.6)) * step(u, 3.0));',
+        '    float j = max(grid(u, 3.5, 0.028, wx), grid(v, z, 0.022, wx)); cc *= 1.0 - 0.66 * j; if (w < 0.10) { float cr = 1.0 - smoothstep(0.004, 0.012 + w, abs(vn(P.xz * 0.5 + 8.0) - 0.5) / 0.6); cc *= 1.0 - 0.45 * cr * step(0.80, h21(f + 31.0)) * smoothstep(0.10, 0.04, w); }',
+        '    c = cc; gRough = 0.86; nn *= 0.35; cond = 1.0; } } }',
         // seen from close by: where the tar is worn off, the stones in it show pale and dark (most along the curb, where nobody drives it smooth), and scraps of paper and flat gum lie about
         '  if (w < 0.022 && up && pave.r < 0.5) { float nr = smoothstep(0.022, 0.006, w), bare = clamp(0.30 + 0.9 * (0.80 - cond) + 0.45 * (n2 - 0.5) + 0.40 * smoothstep(3.0, 0.4, gd), 0.0, 1.0); vec2 g = P.xz / 0.019, i = floor(g); float r = h21(i + 3.0), l = length(g - i - 0.5 - (vec2(h21(i + 11.0), h21(i + 27.0)) - 0.5) * 0.45);',
         '    float on = smoothstep(0.44, 0.24, l) * nr * bare * smoothstep(0.028, 0.045, c.g); c = mix(c, r > 0.70 ? vec3(0.150, 0.143, 0.130) * (0.6 + 0.9 * (r - 0.70) / 0.30) : c * (0.62 + 0.7 * r), on * (r > 0.70 ? 0.85 : 0.6));',
