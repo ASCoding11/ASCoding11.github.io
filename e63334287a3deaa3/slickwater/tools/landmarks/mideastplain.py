@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The ordinary houses, lofts and bigger blocks between Lexington Avenue and the river, 50th to 59th Street -> js/city/landmarks/mideast-plain.js, mideast-talldata.js and mideast-tall.js.
+"""The ordinary houses, lofts and bigger blocks between Fifth Avenue and the river, 50th to 59th Street -> js/city/landmarks/mideast-plain.js, mideast-talldata.js and mideast-tall.js.
 Made the way Chelsea's are: this runs chelsea-plain.py, as it is, with our streets, our file names and our ids (mp...). How it works and what it reads: top of chelsea-plain.py. In order, from the
 game's folder, WORK a folder outside the repo:
     OUT=$WORK/heights Q=low node tests/play.js tools/landmarks/heights.js;  node tools/landmarks/chelsea-shops.js $WORK/shops.json
@@ -12,11 +12,11 @@ import os, sys
 H = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(H, 'chelsea-plain.py'); t = open(F).read()
 def sub(a, b, n=1):
     global t; assert t.count(a) == n, (t.count(a), a); t = t.replace(a, b)
-sub("AREA = 'shapely.union_all([sg.box(-1330, 870, 585, 1748), sg.box(8, 1748, 585, 2456)])'", "AREA = 'sg.box(1050, -1132, 2050, -366)'")
-sub("'chelseaplain.js')", "'mideast-plain.js')", 2); sub("bld(-370, 1660, 1300)", "bld(1550, -750, 900)"); sub("startswith('cw')", "startswith('mp')"); sub("'-1500<a[0]<800 and 700<a[1]<2600'", "'850<a[0]<2300 and -1400<a[1]<0'")
+sub("AREA = 'shapely.union_all([sg.box(-1330, 870, 585, 1748), sg.box(8, 1748, 585, 2456)])'", "AREA = 'sg.box(598, -1132, 2050, -366)'")
+sub("'chelseaplain.js')", "'mideast-plain.js')", 2); sub("bld(-370, 1660, 1300)", "bld(1325, -750, 1150)"); sub("startswith('cw')", "startswith('mp')"); sub("'-1500<a[0]<800 and 700<a[1]<2600'", "'500<a[0]<2300 and -1400<a[1]<0'")
 sub(r"r'(\d+)\D*? WEST (\d+)'", r"r'(\d+)\D*? EAST (\d+)'"); sub("'cw%sw%s'", "'mp%se%s'"); sub("else 'cw%s%s' %", "else 'mp%s%s' %"); sub("else 'cw%dz%d' %", "else 'mp%dz%d' %"); sub("abs(r['x'])", "r['x']"); sub(", r['z']); used", ", -r['z']); used")
 sub("chelsea-tall-lines.json", "mideast-tall-lines.json", 3); sub("'/chelseatalldata.js'", "'/mideast-talldata.js'"); sub("'/chelseatall.js'", "'/mideast-tall.js'")
-sub("between Fifth Avenue and the river, 23rd to 34th Street, and from Fifth to Seventh, 14th to 23rd: made by tools/landmarks/chelsea-plain.py", "between Lexington Avenue and the river, 50th to 59th Street: made by tools/landmarks/mideastplain.py")
+sub("between Fifth Avenue and the river, 23rd to 34th Street, and from Fifth to Seventh, 14th to 23rd: made by tools/landmarks/chelsea-plain.py", "between Fifth Avenue and the river, 50th to 59th Street: made by tools/landmarks/mideastplain.py")
 sub("The bigger ordinary buildings of Chelsea and Herald Square", "The bigger ordinary buildings of Midtown East, 50th to 59th Street"); sub("Made by tools/landmarks/chelsea-plain.py tall: don't", "Made by tools/landmarks/mideastplain.py tall: don't"); sub("(credits/chelsea.md)", "(credits/mideast.md)")
 sub("[[304.5, 1229.3, 1, 'city']]", "[]"); sub("Made by tools/landmarks/chelsea-plain.py from", "Made by tools/landmarks/mideastplain.py from")
 sub('''put("AREA = sg.box(585, 860, 1760, 2456)", 'AREA = ' + AREA)''', '''put("sg.box(590, 232, 2050, 2500) if NORTH else sg.box(585, 860, 1760, 2456)", AREA); put("NORTH = 'north' in sys.argv", "NORTH = True"); put("|34 St|", "|34 St|57 St|")''')
