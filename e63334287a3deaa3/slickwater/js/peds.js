@@ -84,9 +84,11 @@
     var D = RP.Dogs, h = hour(), k = district(), z = G.focus.z, n = h > 6 && h < 9.5 ? 1 : h > 17.5 && h < 21 ? 0.6 : 0, i; if (!D || !D.give || !n || RP.touch || k !== 'village' && k !== 'soho' && k !== 'uptown' && !(k === 'midtown' && z > 1300 && G.focus.x < 420)) return; n = Math.round(n * (qn() === 'low' ? 4 : qn() === 'high' ? 11 : 9)); if (D.list.length >= n) return;
     for (i = 0; i < 12; i++) { var m = L[Math.floor(Math.random() * L.length)]; if (!m || !m.h || m.dog || m.keep || m.mate || m.lead || m.state !== 'go' || m.h.carry === 'stroller' || m.h.carry === 'bag' || m.seen && m.near < 60 && fresh <= 0) continue; m.noDog = true; m.top = Math.min(m.top, 1.35); D.give(m); return; }
   }
-  // onto the nearest sidewalk, going the way it points most nearly
+  // onto the nearest sidewalk, going the way it points most nearly. A sidewalk's line runs on through the crossing to the middle of it: only the part between the corners counts,
+  // and one across the street only when there is nothing on this side
+  function over(x, z, u, v) { for (var i = 1, n = Math.ceil(Math.hypot(u - x, v - z) / 1.5), k = 0; i < n; i++) { var a = x + (u - x) * i / n, b = z + (v - z) * i / n; if (kindAt(a, b) === 0 && off(a, b)) { if (++k > 1) return true; } } return false; }
   function join(m, yaw) {
-    var N = R().near(m.pos.x, m.pos.z, 45), b = null, bs = 1e9; for (var i = 0; i < N.length; i++) { var h = N[i]; for (var sd = -1; sd < 2; sd += 2) { var w = side(h.e, sd); if (!good(w)) continue; at(w, h.s, m.f, _p); var d = Math.hypot(_p.x - m.pos.x, _p.z - m.pos.z); if (d < bs) { bs = d; b = w; m.s = h.s; } } }
+    var N = R().near(m.pos.x, m.pos.z, 45), b = null, bs = 1e9, dry = WALK[kindAt(m.pos.x, m.pos.z)] || !off(m.pos.x, m.pos.z); for (var i = 0; i < N.length; i++) { var h = N[i]; for (var sd = -1; sd < 2; sd += 2) { var w = side(h.e, sd); if (!good(w)) continue; var s0 = ringAt(h.e.a, h.e, true), s1 = h.e.L - ringAt(h.e.b, h.e, false), s = s1 > s0 ? M.clamp(h.s, s0, s1) : h.e.L / 2; at(w, s, m.f, _p); var d = Math.hypot(_p.x - m.pos.x, _p.z - m.pos.z); if (d < bs && dry && over(m.pos.x, m.pos.z, _p.x, _p.z)) d += 30; if (d < bs) { bs = d; b = w; m.s = s; } } }
     if (!b) return false; m.w = b; R().at(b.e, m.s, 0, _p); m.dir = Math.cos((yaw == null ? m.yaw : yaw) - _p.yaw) >= 0 ? 1 : -1; m.q.length = 0; aim(m); return true;
   }
   function aim(m) { if (!m.w) return; var ahead = M.clamp(m.s + m.dir * (2.6 + m.speed * 0.5), 0, m.w.e.L), e = m.w.e, end = m.dir > 0 ? e.L - ahead : ahead, f = m.f; if (end < 14) f *= 0.35 + 0.65 * Math.max(0, end - 7) / 7; at(m.w, ahead, m.state === 'window' ? 1 : f, _p);
