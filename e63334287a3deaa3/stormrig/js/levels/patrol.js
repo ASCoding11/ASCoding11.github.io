@@ -24,7 +24,7 @@
 
   Lv.patrol = function () {
     var B = best(), num = B.nights, big = !!SR.save.done[5] && num % 3 === 2, night = plan(num), P, st = null, tr = null, now = -1, lamp = null, kept = [], list = [], gates = null, boats = [], ferry = null, mines = [], tower = [], strikes = K.strikes(), b = null, sky = 0, call = 0, safe = null, stat = { ko: 0, down: 0, runs: [] }, spot = null, calm = true, lampK = 0;
-    var L = Lv._coast({ begin: begin, step: step, draw: draw, end: end, level: { atmos: 'home', people: ['kitsuit', 'hand', 'lampman', 'stoker', 'foreman'], rigs: ['kittiwake', 'wisp', 'gunboat', 'props'].concat(big ? ['breakwater'] : []) } });
+    var L = Lv._coast({ begin: begin, step: step, draw: draw, end: end, level: { atmos: 'home', makes: ['gates', 'chanlight', 'marigold', function (add) { var m = K.made([K.box(.1, .1, .1, 9, 0, 0, 0)]); add(m, function () { m.geometry.dispose(); }); }], people: ['kitsuit', 'hand', 'lampman', 'stoker', 'foreman'], rigs: ['kittiwake', 'wisp', 'gunboat', 'props'].concat(big ? ['breakwater'] : []) } });
 
     // six calls: an easy one while it is still light, four in the storm, and the way home
     function plan(n) {
