@@ -258,7 +258,7 @@
   // ------------------------------------------------------------------ ray casts
   // W.ray(ox,oy,oz, dx,dy,dz (unit), maxT, opts) -> {t, x,y,z, nx,ny,nz, mat, box, terrain, water} or null
   // opts.skip(box) -> true to ignore a box; opts.noWater
-  var _hit = {};
+  var _hit = {}, _nl0 = [0, 0, 0], _nlUp = [0, 1, 0];   // (_hit and its nl are used again by the next box: take what you need out at once)
   function rayBox(b, ox, oy, oz, dx, dy, dz, maxT) {
     // into the box's frame (rotation about Y only)
     var px = ox - b.x, pz = oz - b.z;
@@ -266,10 +266,11 @@
     var ldx = dx * b.c - dz * b.s, ldz = dx * b.s + dz * b.c;
     var cy = (b.y0 + b.y1) / 2, hy = (b.y1 - b.y0) / 2, ly = oy - cy;
     var t0 = 0, t1 = maxT, n = 0, sgn = 0;
-    var o = [lx, ly, lz], d = [ldx, dy, ldz], h = [b.hx, hy, b.hz];
+    // (a few thousand times a frame: no lists, they were a tenth of all the memory a frame uses up)
     for (var a = 0; a < 3; a++) {
-      if (Math.abs(d[a]) < 1e-9) { if (o[a] < -h[a] || o[a] > h[a]) return null; continue; }
-      var inv = 1 / d[a], ta = (-h[a] - o[a]) * inv, tb = (h[a] - o[a]) * inv, s = -1;
+      var o = a === 0 ? lx : a === 1 ? ly : lz, d = a === 0 ? ldx : a === 1 ? dy : ldz, h = a === 0 ? b.hx : a === 1 ? hy : b.hz;
+      if (Math.abs(d) < 1e-9) { if (o < -h || o > h) return null; continue; }
+      var inv = 1 / d, ta = (-h - o) * inv, tb = (h - o) * inv, s = -1;
       if (ta > tb) { var tt = ta; ta = tb; tb = tt; s = 1; }
       if (ta > t0) { t0 = ta; n = a; sgn = s; }
       if (tb < t1) t1 = tb;
@@ -281,19 +282,19 @@
         for (var pk = 1, pa = t0, pt = 0; pk <= 12 && !pt; pk++) { var pb = t0 + (t1 - t0) * pk / 12; if (oy + dy * pb <= topAt(b, lz + ldz * pb)) pt = pb; else pa = pb; }
         if (!pt) return null;
         for (pk = 0; pk < 4; pk++) { pb = (pa + pt) / 2; if (oy + dy * pb <= topAt(b, lz + ldz * pb)) pt = pb; else pa = pb; }
-        _hit.t = pt; _hit.nl = [0, 1, 0]; return _hit;
+        _hit.t = pt; _hit.nl = _nlUp; return _hit;
       }
     } else if (b.ramp) {
       // sloped top: step along the hit span and find where the ray goes under the slope
       var tEnter = t0, steps = 12;
       for (var k = 0; k <= steps; k++) {
         var tt2 = tEnter + (t1 - tEnter) * k / steps, yy = oy + dy * tt2, zz = lz + ldz * tt2;
-        if (yy <= topAt(b, zz)) { _hit.t = tt2; _hit.nl = [0, 1, 0]; return _hit; }
+        if (yy <= topAt(b, zz)) { _hit.t = tt2; _hit.nl = _nlUp; return _hit; }
       }
       return null;
     }
     _hit.t = t0;
-    var nl = [0, 0, 0]; nl[n] = sgn; _hit.nl = nl;
+    _nl0[0] = _nl0[1] = _nl0[2] = 0; _nl0[n] = sgn; _hit.nl = _nl0;
     return _hit;
   }
   W.ray = function (ox, oy, oz, dx, dy, dz, maxT, opts) {

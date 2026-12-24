@@ -104,7 +104,7 @@ async function run(b, at, max) {
   out.push(`== ${id} from ${at}: ${how}, ${Math.round(t)} s of the game in ${Math.round((Date.now() - t0) / 1000)} s`); errs.length && out.push(...[...new Set(errs)].slice(0, 6).map(e => 'ERROR ' + e)); await c.close(); return out.join('\n');
 }
 (async () => {
-  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-angle-features=enableParallelCompileAndLink'] });
   if (from === 'all') { let n = +(E.STEPS || 9), at = [...Array(n).keys()].slice(+(E.SKIP || 0)); await Promise.all([0, 1, 2].map(async () => { while (at.length) console.log(await run(b, at.shift(), +(E.MAX || 60)).catch(e => 'BROKE ' + e.message)); })); } else console.log(await run(b, isNaN(from || 0) ? from : +(from || 0), +(E.MAX || 900)));
   await b.close();
 })();

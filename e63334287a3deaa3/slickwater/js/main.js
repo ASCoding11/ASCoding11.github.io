@@ -54,8 +54,8 @@
   function wait(x, z, tell) {
     var t0 = performance.now(), n = 0, t1 = 0, L = RP.Landmarks; if (L) L.now = true; count.all = 0; return new Promise(function (ok) { (function again() {
       if (RP.test && !RP.live) tick(1 / 60, true); if (tell) tell(); count(t1, n); var t = performance.now(); if (++n > 3 && !t1 && here(x, z)) t1 = t;
-      // (once the streets are in, the doors, flags and windows of the famous buildings round you get two seconds more, so none of it comes in before your eyes)
-      if (t1 && (!L || !L.busy(x, z, 260, 170) || t - t1 > 2000) || t - t0 > 40000) { if (L) L.now = false; return ok(); } setTimeout(again, RP.test ? 8 : 30); })(); });
+      // (once the streets are in, the doors, flags and windows of the famous buildings round you get two seconds more, so none of it comes in before your eyes; and what the first picture is drawn with is built)
+      if (t1 && (!L || !L.busy(x, z, 260, 170) || t - t1 > 2000) && (t - t1 > 20000 || !R.ahead(null)) || t - t0 > 40000) { if (L) L.now = false; return ok(); } setTimeout(again, RP.test ? 8 : 30); })(); });
   }
   Game.go = function (at, o) {
     o = o || {}; if (typeof at === 'string') at = RP.PLACES[at]; var d = at.door, x = d ? d[0] : at.x, z = d ? d[1] : at.z, yaw = d ? d[2] : at.yaw || 0, y = at.y || 0, p = G.player, v = p && p.vehicle;
@@ -144,6 +144,8 @@
   var acc = 0, last = 0, STEP = TU.step;
   function loop(now) { requestAnimationFrame(loop); var dt = Math.min(0.1, (now - last) / 1000 || 0.016); last = now; if (document.hidden || (RP.test && !RP.live)) return; tick(dt); }
   var unseen = 0;
+  // (behind the dark: are programs for this picture still being built? For 20 s at most; then it is drawn all the same)
+  var aheadT = 0; function ahead() { var n = R.ahead(null), t = performance.now(); if (!n) { aheadT = 0; return false; } aheadT = aheadT || t; return t - aheadT < 20000; }
   function tick(dt) {
     var p, on, sdt = 0; RP.In.update(dt); RP.In.edges(); RP.Menu.pad(dt); p = G.player; on = G.running && !!p;
     if (on && !G.loading) {
@@ -160,7 +162,7 @@
     } else { RP.In.clearEdges(); if (!on) menuCamera(dt); }
     S.run('frame', dt, sdt, on);
     var c = R.camera.position; if (RP.Sky.dome) { RP.Sky.dome.position.copy(c); if (RP.Sky.dome.scale.x < 50) RP.Sky.dome.scale.setScalar(R.camera.far * 0.9); }
-    R.followSun(on && p ? p.pos : c); if (G.loading ? ++unseen % 6 !== 3 : unseen = 0) return; if (!RP._noDraw) R.draw(dt); perf(dt);   // (behind the loading screen or the dark: one picture in six, so that the time goes into the streets)
+    R.followSun(on && p ? p.pos : c); if (G.loading ? ++unseen % 6 !== 3 : unseen = 0) return; if (!RP._noDraw && !(G.loading && ahead())) R.draw(dt); perf(dt);   // (behind the loading screen or the dark: one picture in six, so that the time goes into the streets, and only when its programs are built)
   }
   // The simulation moves in fixed 60 Hz steps but pictures come when the screen asks for them, so drawing the newest step's positions
   // makes motion stutter. Instead each picture draws everybody part-way between the last two steps: keepPrev remembers where they were

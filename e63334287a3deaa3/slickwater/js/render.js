@@ -430,17 +430,33 @@
     R.stats.calls = r.info.render.calls; R.stats.tris = r.info.render.triangles;
   };
 
+  // What loading waits for longest are the card's programs: a big one takes the driver up to a second, and to draw with it is to wait for it, one after the other. So behind the
+  // loading screen and the dark they are asked for first and drawn with when they are there: the driver builds several side by side (KHR_parallel_shader_compile; without it nothing changes).
+  //   R.ahead(things)   asks for the next of what these need, MANY at a time, and says how many are still being built. null: what the camera sees now
+  var MANY = 16, asked = new Set(), flying = [], _fr = new T.Frustum(), _pm = new T.Matrix4();
+  function kind(o, m) { return m.uuid + (o.isSkinnedMesh ? 's' : '') + (o.isInstancedMesh ? 'i' : '') + (o.isBatchedMesh ? 'b' : ''); }
+  function needs(o) { return [].concat(o.material).filter(function (m) { return m && !asked.has(kind(o, m)); }); }
+  function drawn(o) { return (o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.material; }
+  R.ahead = function (L) {
+    var r = R.renderer, go = [], i, was; if (R.ahead.off || !r.extensions.has('KHR_parallel_shader_compile')) return 0;
+    flying = flying.filter(function (m) { var p = r.properties.get(m).currentProgram; return p && !p.isReady(); }); if (flying.length >= MANY) return flying.length;
+    if (!L) { L = []; R.camera.updateMatrixWorld(); _fr.setFromProjectionMatrix(_pm.multiplyMatrices(R.camera.projectionMatrix, R.camera.matrixWorldInverse)); R.scene.traverseVisible(function (o) { if (drawn(o) && o.layers.test(R.camera.layers) && needs(o).length && (!o.frustumCulled || _fr.intersectsObject(o))) L.push(o); }); }
+    for (i = 0; i < L.length && flying.length < MANY; i++) { var N = needs(L[i]); if (!N.length) continue; N.forEach(function (m) { asked.add(kind(L[i], m)); flying.push(m); }); go.push(L[i]); }
+    if (go.length) { was = r.getRenderTarget(); try { r.setRenderTarget(R.post && R.post.hdr || null); r.compile({ traverse: function (f) { go.forEach(f); }, traverseVisible: function () {} }, R.camera, R.scene); } catch (e) { console.warn(e); flying = []; } r.setRenderTarget(was); }
+    return flying.length;
+  };
+
   // one frame with every hidden thing shown, so shaders compile behind the loading screen and not mid-fight
   // Everything there is to draw is made ready for the card while the picture is dark: a few materials at a time, so that the page goes on living meanwhile
   // (all in one go it stood still for 3 to 10 s). tell(done, all): how far it is. A promise
   R.warm = function (tell) {
     var r = R.renderer, gl = r.getContext(), hidden = [], groups = new Map(), all = [], px = new Uint8Array(4), H = R.post && R.post.hdr || null;
     R.scene.traverse(function (o) {
-      if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite) || !o.material) return;
+      if (!drawn(o)) return;
       var k = [].concat(o.material).map(function (m) { return m.uuid; }).join() + (o.isSkinnedMesh ? 's' : '') + (o.isInstancedMesh ? 'i' : '') + (o.isBatchedMesh ? 'b' : ''), g = groups.get(k); if (!g) groups.set(k, g = []); g.push(o); all.push([o, o.layers.mask]);
     });
     if (RP.Night && RP.Night.warm) RP.Night.warm();
-    var L = Array.from(groups.values()), n = L.length, i = 0, size = 6;
+    var L = Array.from(groups.values()), n = L.length, i = 0, size = 6, one = L.map(function (g) { return g[0]; }), had = 0, since = performance.now();
     function some() {   // these few alone, drawn for good (the one pixel read back waits until the card is done with them)
       var part = L.slice(i, i += size), t0 = performance.now(); hidden = []; R.scene.traverse(function (o) { if (!o.visible) { hidden.push(o); o.visible = true; } }); all.forEach(function (q) { q[1] = q[0].layers.mask; q[0].layers.mask = 0; });
       part.forEach(function (g) { g.forEach(function (o) { o._warm = true; }); g.cull = g[0].frustumCulled; g[0].frustumCulled = false; });   // (one of each also when it lies outside the picture: else it would be made ready at the first turn of the head)
@@ -450,7 +466,9 @@
       var ms = performance.now() - t0; size = ms > 700 ? Math.max(2, size >> 1) : ms < 200 ? Math.min(24, size * 2) : size;
     }
     return new Promise(function (ok) { (function on() {
-      if (i < n) { some(); if (tell) tell(Math.min(i, n), n); return setTimeout(on, 0); }
+      // (first all programs, then a picture of each thing: half the way each. 20 s without a new one: draw all the same)
+      if (!i && R.ahead(one)) { var k = one.filter(function (o) { return !needs(o).length; }).length - flying.length, t = performance.now(); if (k > had) { had = k; since = t; } if (tell) tell(Math.max(0, had), n * 2); if (t - since < 20000) return setTimeout(on, 25); }
+      if (i < n) { some(); if (tell) tell(n + Math.min(i, n), n * 2); return setTimeout(on, 0); }
       hidden = []; R.scene.traverse(function (o) { if (!o.visible) { hidden.push(o); o.visible = true; } }); try { R.draw(0); RP.CityLight.leafCheck(true); } catch (e) { console.warn(e); } hidden.forEach(function (o) { o.visible = false; }); ok();
     })(); });
   };
