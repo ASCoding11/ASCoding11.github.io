@@ -983,5 +983,7 @@
 {"area": "chelsea", "name": "150 West 22nd", "at": [95, 2, 1829, 215, 30]},
 {"area": "lowereast", "name": "Tenth Avenue and 18th Street from the High Line: yellow corner, black and white tower, blue folded glass", "at": [-836, 9, 2146, 62, 8, 55]},
 {"area": "lowereast", "name": "Ludlow Street: the side of the old Canal Street cinema", "at": [1900, 2, 4350, 120, 15, 85]},
+{"area": "chelsea", "name": "The painted wall over the garden, West 14th", "at": [70, 2, 2452, 60, 12]},
+{"area": "chelsea", "name": "The bronze hall, 45 West 14th", "at": [376, 2, 2456, 350, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
