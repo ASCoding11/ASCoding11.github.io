@@ -132,7 +132,7 @@
     if (!p) { if (this.expo && Math.abs(this.b) > 1.6) p = this.heart; else { var bd = 3.4; this.live.forEach(function (L) { var d = L.lo.c.distanceTo(h.at || h.from); if (d < bd) { bd = d; p = L.lo; } }); } } if (!p) { this.clank(h); return; }
     if (p === this.heart) { this.core(dmg * 1.35, h); return; } if (p.leg && p.leg.alive) { this.leg1(p.leg, dmg, h); return; } this.clank(h, big);
   };
-  HP.clank = function (h) { var p = h.at || this.c; F.sparks(p.x, p.y, p.z, -h.dir.x, .3, -h.dir.z, h.kind === 'rivet' ? 4 : 14); snd(h.kind === 'rivet' ? 'ricochet' : 'clank', p); SR.emit('armour', this); };
+  HP.clank = function (h) { h.blocked = true; var p = h.at || this.c; F.sparks(p.x, p.y, p.z, -h.dir.x, .3, -h.dir.z, h.kind === 'rivet' ? 4 : 14); snd(h.kind === 'rivet' ? 'ricochet' : 'clank', p); SR.emit('armour', this); };
   HP.leg1 = function (L, dmg, h) { L.hp -= dmg; var c = L.lo.c; this.bruise(h.at && h.at.distanceTo(c) < 3 ? h.at : c, Math.min(1, .3 + dmg * .012), .85); if (dmg > 20) { F.sparks(c.x, c.y, c.z, -h.dir.x, .4, -h.dir.z, 12, { speed: 9 }); L.kick = 1; } if (L.hp <= 0) this.snap(L, h); };
   HP.snap = function (L, h) {
     L.alive = false; L.lo.alive = L.hi.alive = false; this.live.splice(this.live.indexOf(L), 1); this.nb++; var c = L.lo.c; F.boom(c, 1.8, { noMark: true }); F.sparks(c.x, c.y, c.z, 0, 1, 0, 26, { speed: 13 }); snd('boomS', c); snd('hermitScreech', this.c); this.torn = this.shed('tibia' + L.n, a1.copy(h.dir).multiplyScalar(this.trip ? 13 : 6).add(a2.set(L.side * 3 * Math.cos(this.yaw), 7, -L.side * 3 * Math.sin(this.yaw))), 30, { ws: 4 }); SR.hitstop(.1); Cam.shake(.4); this.bruise(c, 1, 2.2); SR.emit('partBroken', this, L.lo); SR.emit('hermitLeg', this, this.nb); this.leans = -L.side * .16;

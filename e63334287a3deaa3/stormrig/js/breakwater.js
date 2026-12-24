@@ -13,7 +13,7 @@
   var T = THREE, M = SR.M, G = SR.G, W = SR.W, F = SR.FX, C = SR.Combat, Cam = SR.Cam, R = SR.R, V3 = T.Vector3, Q4 = T.Quaternion, Mc = SR.Machine, MP = Mc.prototype;
   var a0 = new V3(), a1 = new V3(), a2 = new V3(), a3 = new V3(), b0 = new V3(), b1 = new V3(), b2 = new V3(), q0 = new Q4(), q1 = new Q4(), q2 = new Q4(), eu = new T.Euler(0, 0, 0, 'YXZ'), UP = new V3(0, 1, 0), AX = new V3(1, 0, 0), m4 = new T.Matrix4(), one = new V3(1, 1, 1), fl = {};
   var snd = function (n, p, o) { if (SR.Audio) SR.Audio.at(n, p, o); }, sea = function (x, z) { return SR.Water && SR.Water.on ? SR.Water.height(x, z) : 0; }, V = function (x, y, z) { return new V3(x, y, z); };
-  var HP = { shoulder: 820, mast: 380, lamp: 1500 }, LAMP = V(0, 22.3, -.8), TIP = [V(0, 24.0, -7.9), V(-3.3, 22.4, -7.1), V(3.3, 22.4, -7.1)], REACH = 12.6, BLUE = [1.6, 3, 6.4], PALE = [3.6, 3.5, 1.7];
+  var HP = { shoulder: 820, mast: 380, lamp: 1500 }, LAMP = V(0, 22.3, -.8), TIP = [V(0, 24.0, -7.9), V(-3.3, 22.4, -7.1), V(3.3, 22.4, -7.1)], REACH = 12.6, NAMES = { arm: 'Shoulder', mast: 'Mast', lamp: 'Her lamp' }, BLUE = [1.6, 3, 6.4], PALE = [3.6, 3.5, 1.7];
   var ARM = { l: { sh: V(5.4, 16.1, -.6), rest: V(6.8, 8.0, 7.4) }, r: { sh: V(-5.4, 16.1, -.6), rest: V(-6.6, 7.0, 8.9) } };
 
   function Breakwater(x, z, o) {
@@ -214,7 +214,7 @@
     for (k in this.arms) { a = this.arms[k]; if (!a.alive) continue; if (a.hard) { a.v.subVectors(a.to, a.p).divideScalar(dt); if (a.v.length() > 120) a.v.setLength(120); a.p.copy(a.to); } else { var w = a.w, z = a.zz || .8, f = 1 + 2 * dt * z * w, oo = w * w * dt; a0.copy(a.to).sub(a.p); a.v.addScaledVector(a0, oo).divideScalar(f + oo * dt); a.p.addScaledVector(a.v, dt); } a.jaw = M.damp(a.jaw, a.jawTo, 7, dt); a.run += dt * .4; }
     this.c.set(0, 14.6, .5); this.toWorld(this.c); this.c.y += this.lift; if (this.wet > 0) this.wet -= dt * .12;
     // whichever weak place is nearest the middle of the view is the one the shots lean toward
-    var best = null, ba = 9; this.weak.forEach(function (w) { if (!w.alive || !w.open) return; a0.subVectors(w.c, Cam.pos).normalize(); var an = Math.acos(M.clamp(a0.dot(Cam.fwd), -1, 1)); if (an < ba) { ba = an; best = w; } }); this.nearest = best; this.aim.copy(best ? best.c : this.c); if (this.mode === 'last' && this.inv) this.pt('light', LAMP, this.aim);
+    if (P) this.sees(P); var best = null, ba = 9; this.weak.forEach(function (w) { if (!w.alive || !w.open || !w.seen) return; a0.subVectors(w.c, Cam.pos).normalize(); var an = Math.acos(M.clamp(a0.dot(Cam.fwd), -1, 1)); if (an < ba) { ba = an; best = w; } }); this.nearest = best; this.far = !!best || this.mode === 'last'; this.aim.copy(best ? best.c : this.c); if (this.mode === 'last' && this.inv) this.pt('light', LAMP, this.aim); if (this.tagged) { this.tagT = (this.tagT || 0) + dt; this.tags(); }
     stepLamp(this, P, dt); stepStrikes(this, P, dt); stepWaves(this, P, dt); if (P && !P.dead && this.mode !== 'held' && this.mode !== 'act' && this.lift > -40) this.shove(P);
   };
   // two feet the size of lorries. One moves at a time, up out of the water and down hard
@@ -233,10 +233,18 @@
   Object.defineProperty(BW, 'stops', { get: function () { return this.mode !== 'last'; } });   // the Big Light ends in it, until the very last one, which goes through
   BW.hurt = function (dmg, h) {
     if (!this.alive || !this.awake || this.mode === 'rise' || this.mode === 'roar') return; var me = this, p = h.part; if (h.kind === 'beam' && h.blast) return; if (this.mode === 'last') { if (h.kind === 'beam' && this.tied >= 1) { this.final += SR.STEP; this.jit = .03; } else this.clank(h); return; }
-    if (h.blast) { var got = false; this.targets().forEach(function (w) { var d = me.near(h.from, w); if (d < 4.6) { got = true; me.wound(w, dmg * (1 - .45 * d / 4.6), h); } }); if (!got) this.clank(h); return; }
-    if ((!p || !p.weak) && h.at) { var bd = p ? 2.6 : 5; this.targets().forEach(function (w) { var d = me.near(h.at, w); if (d < bd) { bd = d; p = w; } }); } if (p && p.weak) this.wound(p, dmg, h); else this.clank(h);
+    if (h.blast) { var got = false; this.targets().forEach(function (w) { var d = me.near(h.from, w); if (d < 4.6) { got = true; me.wound(w, dmg * (1 - .45 * d / 4.6), h); } }); if (!got) { ['arm_l', 'fore_l', 'arm_r', 'fore_r'].some(function (n) { p = me.parts[n]; return p.alive && me.near(h.from, p) < 2.4 && (got = me.strain(p, dmg, h)); }); if (!got) this.clank(h); } return; }
+    if ((!p || !p.weak) && h.at) { var bd = p ? 2.6 : 5; this.targets().forEach(function (w) { var d = me.near(h.at, w); if (d < bd) { bd = d; p = w; } }); } if (p && p.weak) this.wound(p, dmg, h); else if (!this.strain(p, dmg, h)) this.clank(h);
   };
-  BW.clank = function (h) { h.blocked = true; var p = h.at || this.c; if (h.kind !== 'beam' || Math.random() < .3) { F.sparks(p.x, p.y, p.z, -h.dir.x, .3, -h.dir.z, 7, { speed: 8 }); if (Math.random() < .5) snd('clank', p, { vol: .6, rate: .7 }); } SR.emit('armour', this); };
+  // the arms hang from the shoulders by chains: what hits an arm pulls at its shoulder, half as hard
+  BW.strain = function (p, dmg, h) { var k = p ? /^(arm|fore)_(.)$/.exec(p.name) : null, w = k && this.arms[k[2]].weak; if (!w || !w.alive || !w.open) return false; this.wound(w, dmg * .5, h); return true; };
+  // everything else is plate, and says so: a few grey sparks that go nowhere, a dull clank
+  BW.clank = function (h) { h.blocked = true; var p = h.at || this.c, now = F.time.value; if (h.kind !== 'beam' || Math.random() < .3) F.sparks(p.x, p.y, p.z, -h.dir.x, .3, -h.dir.z, 6, { speed: 7, col: [1.1, 1.25, 1.4], life: .4 }); if (now - (this.rang || 0) > .12) { this.rang = now; snd('clank', p, { vol: .7, rate: .52 + .1 * Math.random() }); } SR.emit('armour', this); };
+  // Which of its weak places a shot from here would reach (one is looked at each step): what the giant's own body hides takes no lock
+  BW.sees = function (P) { var w = this.weak[this.seeN = ((this.seeN || 0) + 1) % this.weak.length]; if (!w.alive || !w.open || !this.inv) return; a0.subVectors(w.c, P.cpos); var d = a0.length(), h = this.trace(P.cpos, a0.divideScalar(d), d, 0, function (p) { return p !== w && !(w.tag === 'arm' && /^(arm|fore)_/.test(p.name)); }); w.seen = !h || h.t > d - 3.4; };
+  // Each of them wears a mark while the fight is on (tagged): full where a shot would reach it, hollow while its own body is in the way.
+  // What it is called stands over the one the shots lean toward, and over all of them for the first twenty seconds
+  BW.tags = function () { var me = this, H = SR.Hud, on = this.awake && this.alive && this.mode !== 'last'; this.weak.forEach(function (w, i) { var id = 'bw' + i; if (!on || !w.alive || !w.open) { if (H.marks[id]) H.unmark(id); } else if (!H.marks[id]) H.mark(id, w.c, { kind: 'foe', lift: w.half.y * me.scale + .9, near: 1e9, one: true, dim: function () { return !w.seen; }, label: function () { return me.tagT < 20 || me.nearest === w ? NAMES[w.tag] : null; } }); }); };
   BW.wound = function (w, dmg, h) {
     if (!w.alive || !w.open) { this.clank(h); return; } if (this.mode === 'stagger') dmg *= 1.4; dmg = Math.min(dmg, w.hp); w.hp -= dmg; this.hp -= dmg; w.hurtT = 0; if (dmg > 3 || !(this.soreK > .2)) this.bruise(h.at && h.at.distanceTo(w.c) < 9 ? h.at : w.c, Math.min(1, .3 + dmg * .01), dmg > 40 ? 4 : 2.6); if (dmg > 25) { F.sparks(w.c.x, w.c.y, w.c.z, -h.dir.x, .4, -h.dir.z, 22, { speed: 15, size: 1.6 }); F.glow(w.c.x, w.c.y, w.c.z, 5, [4, 2.2, .8], .12); if (dmg > 80) this.sp.rol.v += .10 * (w.c.x > this.c.x ? 1 : -1); }
     if (w.hp <= 0.01) { w.hp = 0; this.snap(w, h); }

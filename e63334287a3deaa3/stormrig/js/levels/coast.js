@@ -121,10 +121,20 @@
   };
   // marks over everybody still standing, and over nobody else. K.marks(list): called each frame. A mark belongs to the one it is over, not to a place in the list
   var tags = 0; K.marks = function (list, far) {
-    var n = 0, P = G.player, A = SR.Hud.marks, seen = {}; list.forEach(function (f) { if (!f.alive) return; n++; if (far && P && P.cpos.distanceTo(f.aim || f.c) > far) return; var id = 'f' + (f.tag || (f.tag = ++tags)); seen[id] = 1; if (!A[id]) SR.Hud.mark(id, function () { return SR.Hud.seen(f); }, { kind: 'foe' }); });
+    var n = 0, P = G.player, A = SR.Hud.marks, seen = {}; list.forEach(function (f) { if (!f.alive) return; n++; if (far && P && P.cpos.distanceTo(f.aim || f.c) > far) return; var id = 'f' + (f.tag || (f.tag = ++tags)); seen[id] = 1; if (!A[id]) SR.Hud.mark(id, function () { return SR.Hud.seen(f); }, { kind: 'foe', foe: f }); });
     for (var k in A) if (!seen[k] && /^f\d+$/.test(k)) SR.Hud.unmark(k); return n;
   };
   K.unmark = function () { Object.keys(SR.Hud.marks).forEach(function (k) { if (/^f\d+$/.test(k)) SR.Hud.unmark(k); }); };
+  // Whoever is still about when a part of the chapter is over: the goal says how many, and after `sec` seconds they lose heart and make off
+  K.rest = function* (list, sec) {
+    var of = K.marks(list), t = 0, last = -1, P = G.player; if (of) yield function (dt) { t += dt; var n = K.marks(list); if (n !== last && n) SR.Hud.goal('Bring down the rest', { n: of - n, of: of }); last = n; return n <= 0 || t > sec; };
+    list.forEach(function (x) { if (!x.alive || !x.o) return; x.o.home = new V3(P.pos.x + 700, 90, P.pos.z - 500); x.o.hush = true; SR.after(9, function () { if (x.alive) { x.alive = false; if (x.dispose) x.dispose(); x.gone = true; } }); }); K.unmark(); if (SR.Hud.goalText === 'Bring down the rest') SR.Hud.goal(null);
+  };
+  // Taking the Breakwater apart: every part that can be hurt gets its mark, a word when shots only ring on the hull. What comes back says what is left to do
+  K.apart = function (L, b) {
+    b.tagged = true; L.on('dull', function (f) { if (f === b && b.stage === 'body') SR.Hud.tip('The hull is armour. Hit what is marked', 5); });
+    return function () { var l = b.live(), m = b.mastsUp(); SR.Hud.goal(l && m ? 'Break its arms at the shoulders, and the masts on its back' : l ? 'Break its arms at the shoulders' : m ? 'Break the masts on its back' : 'Put out her light', l + m ? { n: 5 - l - m, of: 5 } : null); };
+  };
   // Kit in the air somewhere, for a scene
   K.pose = function (P, x, y, z, yaw) { P.place(x, y, z, yaw); Cam.snap(yaw, 0); P.vel.set(0, 0, 0); };
   // What going down costs. On Hard: back to the save point (true: the menu has taken over). Otherwise one of the three charges

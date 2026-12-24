@@ -251,8 +251,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Losing costs something, and less than a restart.** In the bird a knock-out takes one charge and gives the other side a breath (`more` in
   `K.downs`): three more men up from the quay in the square, the gunboats and the storm masts half mended, the launch's boiler a bit. On Patrol a
   timed lamp loses a third of its time. On Hard you are back at the save point (`K.toll`), and a Patrol lamp is lost. The chase can be lost (more
-  than 400 m behind for a second: `gone()` in harbour.js) and won early (the launch's boiler has hit points of its own). In the mine the foreman
-  takes the plate back if the crawl is open or the bench is empty when he comes. Flying flat into rock, or into the sea at speed, hurts a little.
+  than 400 m behind for a second and a half: `gone()` in harbour.js, and never in the first six seconds of control) and won early (the launch's boiler
+  has hit points of its own). It begins in the air behind the launch, looking at it, and the launch waits a little: nobody loses a chase during its scene.
+  In the mine the foreman walks in and takes the plate back if the crawl is open or nobody is at the bench (anywhere along it counts) when he comes. Flying flat into rock, or into the sea at speed, hurts a little.
 * **Nothing is watched twice.** After a failure the scenes already seen from that save point pass by at once (`SR.Menu.seen`, in `scene()` in mine.js).
 * **People talk while you work.** No scene longer than about 40 s before the end of the story: the first minute at home is a shot, a walk to the microphone, a scene, and then the
   plan told on the way to the press; after the lamp is lit Kit stands on the gallery for a few seconds with the player's own eyes.
@@ -300,6 +301,12 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   fifteen of those become loose things (`SR.Foes.toss`), and the rest is taken out of the cell's mesh. Where a crate stood, the baked light has a hole:
   `unlit` fills it from its neighbours at the start. Whatever lay on top falls (`SR.Foes.wake`).
 * **A red mark belongs to the one it is over** (`K.marks` in levels/coast.js: by the enemy's own tag, not its place in the list), and goes when they do.
+  It hangs over the head, never on the body, and fades for somebody close by in plain sight; of those outside the picture only the nearest three get an
+  arrow, and distances are only written while few are left (`marks()` in hud.js). A mark on a part that is out of reach just now is hollow (`dim`).
+* **Shots that do nothing say so.** A part that is only armour answers with grey sparks and a clank and sets `h.blocked`: the crosshair then shows a grey
+  ring and "Armour", and after eight in a row the event `dull` lets the chapter say what to hit instead (`K.apart` for the Breakwater). The aim help and
+  the lock only take parts that can be hurt and be seen (`BW.sees`).
+* **Never shot at without a goal.** Whoever is left when a part of the chapter is over is counted in the goal (`K.rest` in coast.js), and flees after a while.
 * **The iron door takes blows from the first moment**, also while somebody is still talking about it.
 * **The Breakwater has a blind side.** It turns nearly as fast as anybody can fly round it, so whoever gets past its shoulder it loses for about
   five seconds (its masts are on its back); then it groans and swings round hard (`aimYaw`, `lost` and `swing` in breakwater.js).
@@ -317,7 +324,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   for whoever is looking 9 of 9 unseen.
 * **Tab shows the way** (`SR.Way`, way.js; the flag on a phone): a line of small lamps along the floor to the gold marker, round every corner, for four and a half
   seconds, and the view turns to it. In the air only the view turns. It uses the walkers' map; a chapter with a door that map does not know gives its own points
-  (`L.way`, the three crawls in mine.js). After 38 seconds without getting any nearer the game says that Tab is there.
+  (`L.way`, the three crawls in mine.js). The way keeps an elbow's room from walls, props and edges where there is any (`wide` in `W.path`). After 38 seconds
+  without getting any nearer the game says that Tab is there. At every save point after the first the hero and the view turn to the first stretch of it
+  (`Way.face`, when nobody has touched anything yet).
+* **Nobody wades in out of their depth.** `W.deep(x, z, floor)` from the chapter (mine.js: the pool) stops Kit at knee height, as at any other edge.
 * **A tip stays until it has been done.** `Hud.tip(text, seconds, until, foe)`: with an `until` it goes as soon as that is true, and if its seconds run out first it
   comes back every quarter of a minute (with `foe`, only while there is somebody near to try it on). `SR.In.tried('melee')` is the usual one. Weapons are
   taught while there are people left to use them on: in the first fight two of the four stand off until the other two are down. **On a phone the same tip is

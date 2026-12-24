@@ -32,7 +32,7 @@
     return gx >= GX0 && gz >= GZ0 && gx < GX0 + GW && gz < GZ0 + GH ? (gz - GZ0) * GW + (gx - GX0) : -1;
   }
   W.reset = function (bounds) {
-    W.boxes = []; W.bounds = bounds;   // {x0, z0, x1, z1}
+    W.boxes = []; W.deep = null; W.bounds = bounds;   // {x0, z0, x1, z1}
     GX0 = Math.floor(bounds.x0 / CELL) - 2; GZ0 = Math.floor(bounds.z0 / CELL) - 2;
     GW = Math.ceil(bounds.x1 / CELL) + 2 - GX0; GH = Math.ceil(bounds.z1 / CELL) + 2 - GZ0;
     GRID = new Array(GW * GH);
@@ -397,8 +397,9 @@
   function push(c, f) { if (hn === hf.length) { var a = hf, b = hc; hf = new Float64Array(hn * 2); hf.set(a); hc = new Int32Array(hn * 2); hc.set(b); } var i = hn++; while (i > 0) { var p = (i - 1) >> 1; if (hf[p] <= f) break; hf[i] = hf[p]; hc[i] = hc[p]; i = p; } hf[i] = f; hc[i] = c; }
   function pop() { var top = hc[0], f = hf[--hn], c = hc[hn], i = 0; for (;;) { var m = 2 * i + 1; if (m >= hn) break; if (m + 1 < hn && hf[m + 1] < hf[m]) m++; if (hf[m] >= f) break; hf[i] = hf[m]; hc[i] = hc[m]; i = m; } hf[i] = f; hc[i] = c; return top; }
   var DX = [1, -1, 0, 0, 1, 1, -1, -1], DZ = [0, 0, 1, -1, 1, -1, 1, -1], DC = [1, 1, 1, 1, 1.414, 1.414, 1.414, 1.414];
-  W.path = function (ax, az, bx, bz, maxNodes, ay) {
-    var N = W.nav; if (!N) return null;
+  // wide (metres): keep that far from walls, edges and water where there is room for it. The way shown to the player is asked for like that; the people know their way
+  W.path = function (ax, az, bx, bz, maxNodes, ay, wide) {
+    var N = W.nav; if (!N) return null; var room = wide ? N.room || (N.room = elbow(N)) : null;
     var s = W.navSnap(ax, az, 4, ay), g = W.navSnap(bx, bz, 8);
     if (s < 0 || g < 0) return null;
     var n = N.nx * N.nz;
@@ -420,7 +421,7 @@
         var nc = z * N.nx + x; if (!N.ok[nc] || closedS[nc] === stampA) continue;
         if (!riseOk(cur, nc) || !edgeOk(cur, nc, k)) continue;
         if (k >= 4 && (!N.ok[cz * N.nx + x] || !N.ok[z * N.nx + cx])) continue;   // no corner cutting
-        var ng = gScore[cur] + DC[k] + Math.max(0, N.h[nc] - ch) * 0.5;
+        var ng = gScore[cur] + DC[k] * (room && room[nc] < wide ? 1 + 3 * (1 - room[nc] / wide) : 1) + Math.max(0, N.h[nc] - ch) * 0.5;
         if (seenS[nc] === stampA && ng >= gScore[nc]) continue;
         seenS[nc] = stampA; gScore[nc] = ng; came[nc] = cur; push(nc, ng + hfun(nc) * 1.05);
       }
@@ -432,12 +433,25 @@
     var out = [], last = 0;
     out.push(cellPt(cells[0]));
     for (var i = 2; i < cells.length; i++) {
-      if (!walkLine(cells[last], cells[i])) { last = i - 1; out.push(cellPt(cells[last])); }
+      if (!walkLine(cells[last], cells[i]) || room && !roomy(cells, last, i, room, wide)) { last = i - 1; out.push(cellPt(cells[last])); }
     }
     out.push(cellPt(cells[cells.length - 1]));
     out.snapped = s !== W.navCell(ax, az);   // the walker's own cell was too near a wall: walk to out[0] first (it was skipped, and the walk from where they stood to out[1] could cut through the end of a balustrade)
     return out;
   };
+  // How far it is from the middle of every cell to the nearest place nobody can stand on, or to a ledge: metres, up to three
+  function elbow(N) {
+    var nx = N.nx, nz = N.nz, r = new Float32Array(nx * nz), s = N.cell, d = s * 1.414, i, j, c; for (c = 0; c < r.length; c++) r[c] = N.ok[c] ? 3 : 0;
+    for (j = 0; j < nz; j++) for (i = 0; i < nx; i++) { c = j * nx + i; if (!N.ok[c]) continue; if (i + 1 < nx && N.ok[c + 1] && !riseOk(c, c + 1)) r[c] = r[c + 1] = Math.min(r[c], s * .5); if (j + 1 < nz && N.ok[c + nx] && !riseOk(c, c + nx)) { r[c] = Math.min(r[c], s * .5); r[c + nx] = s * .5; } }
+    for (j = 0; j < nz; j++) for (i = 0; i < nx; i++) { c = j * nx + i; if (i) r[c] = Math.min(r[c], r[c - 1] + s); if (j) { r[c] = Math.min(r[c], r[c - nx] + s); if (i) r[c] = Math.min(r[c], r[c - nx - 1] + d); if (i + 1 < nx) r[c] = Math.min(r[c], r[c - nx + 1] + d); } }
+    for (j = nz - 1; j >= 0; j--) for (i = nx - 1; i >= 0; i--) { c = j * nx + i; if (i + 1 < nx) r[c] = Math.min(r[c], r[c + 1] + s); if (j + 1 < nz) { r[c] = Math.min(r[c], r[c + nx] + s); if (i) r[c] = Math.min(r[c], r[c + nx - 1] + d); if (i + 1 < nx) r[c] = Math.min(r[c], r[c + nx + 1] + d); } }
+    return r;
+  }
+  // a straight cut from one cell of a way to a later one may not be any tighter than the way itself was in between
+  function roomy(cells, a, b, room, wide) {
+    var N = W.nav, least = wide, i; for (i = a; i <= b; i++) least = Math.min(least, room[cells[i]]); var p = cells[a], q = cells[b], x0 = p % N.nx, z0 = (p / N.nx) | 0, x1 = q % N.nx, z1 = (q / N.nx) | 0, n = Math.max(1, Math.max(Math.abs(x1 - x0), Math.abs(z1 - z0)) * 2);
+    for (i = 1; i < n; i++) if (room[Math.round(z0 + (z1 - z0) * i / n) * N.nx + Math.round(x0 + (x1 - x0) * i / n)] < least - .01) return false; return true;
+  }
   // a rise between neighbouring cells is fine on stairs (several small steps in a metre) but not at a ledge the walker
   // can't step onto (a slab edge on rising ground reads as a gentle slope in the cell heights): such edges are walked
   // once with the real mover (W.move, the player's radius and step) and the answer is cached per edge

@@ -92,12 +92,10 @@
       var alive = function () { return boats.filter(function (x) { return x.alive; }); }, c = vec(0, 0, 0), left = n; goal('Sink the gunboats', function () { var a = alive(); if (!a.length) return null; c.set(0, 0, 0); a.forEach(function (x) { c.add(x.c); }); return c.multiplyScalar(1 / a.length).setY(8); }, { n: { n: 0, of: n }, near: 200 }); SR.Hud.mark('home', vec(q.z[0], 12, q.z[1]), { label: q.what, col: '#a9dcec' });
       if (num) SR.after(6, function () { if (alive().length) lanterns(2, c.x, 40, c.z, 30); }); heat(.5);
       yield function () { var a = alive(), d = 1e9; a.forEach(function (x) { d = Math.min(d, Math.hypot(x.pos.x - q.z[0], x.pos.z - q.z[1])); }); if (a.length) lamp.k = lamp.k > 0 ? M.sat((d - 45) / (len - 45)) : 0; if (a.length !== left) { left = a.length; SR.Hud.goal('Sink the gunboats', { n: n - left, of: n }); } K.marks(a.concat(list), 420); return !left; };
-      SR.Hud.unmark('home'); if (lamp.k > 0) say('x_p17', { soft: 1 }); yield 1.6; yield* sweep(8);
+      SR.Hud.unmark('home'); if (lamp.k > 0) say('x_p17', { soft: 1 }); goal(null); yield* K.rest(list, 14); yield 1.2;
     }
     // storm lanterns, down out of the cloud
     function lanterns(n, x, y, z, r) { for (var i = 0; i < n; i++) { var a = i / n * 6.283 + M.rnd(-.3, .3); list.push(SR.Foes.wisp(x + Math.cos(a) * r * 1.5, Math.max(16, y) + M.rnd(70, 96), z + Math.sin(a) * r * 1.5, {})); } }
-    // whatever is still about when a call is over: a little while to finish them, then they lose interest
-    function* sweep(sec) { var t = 0; yield function (dt) { t += dt; return K.marks(list) <= 0 || t > sec; }; list.forEach(function (x) { if (x.alive && x.o) { x.o.home = vec(P.pos.x + 700, 90, P.pos.z - 500); x.o.hush = true; SR.after(9, function () { if (x.alive) { x.alive = false; if (x.dispose) x.dispose(); x.gone = true; } }); } }); K.unmark(); }
 
     // ================================================================ the Marigold, and what is in front of her
     var LANE = { a: [560, -300], z: [425, 520] };
@@ -114,7 +112,7 @@
         var l = left(); l.forEach(function (m) { var rx = m.c.x - ferry.p.x, rz = m.c.z - ferry.p.z, a = rx * ux + rz * uz, c = Math.abs(rx * uz - rz * ux); m.d = a; if (a < 27 && a > -26 && c < 7.2) { m.go(.01); hits++; lamp.k = Math.max(0, 1 - hits / 2); ferry.heel = (rx * uz - rz * ux > 0 ? 1 : -1) * .2; ferry.v = Math.max(5, ferry.v - 1.5); at('ferryGroan', m.c, { k: 4 }); snd('ferryHorn', { vol: .5 }); } else if (a < -30) { m.pass = true; } });
         l = l.filter(function (m) { return m.alive && !m.pass; }); if (l.length !== last) { last = l.length; SR.Hud.goal('Clear the mines', { n: n - last, of: n }); } if (!half && last < n * .55) { half = true; lanterns(Math.min(7, 4 + num), ferry.p.x + ux * 60, 34, ferry.p.z + uz * 60, 34); } K.marks(list, 420); return !last;
       };
-      mines.forEach(function (m) { if (m.alive) m.go(M.rnd(.1, 1)); }); goal(null); SR.Hud.boss(null); yield* sweep(14); if (!hits) say('x_p18', { soft: 1 }); else snd('ferryHorn', { vol: .4 }); yield 1.6;
+      mines.forEach(function (m) { if (m.alive) m.go(M.rnd(.1, 1)); }); goal(null); SR.Hud.boss(null); yield* K.rest(list, 16); if (!hits) say('x_p18', { soft: 1 }); else snd('ferryHorn', { vol: .4 }); yield 1.6;
     }
     function mine(x, z, geo, mat) {
       var m = new T.Mesh(geo, mat), c = vec(x, 0, z), f = { kind: 'mine', c: c, aim: c, pos: c, vel: vec(0, 0, 0), r: 1.5, half: .7, hp: 14, hpMax: 14, alive: true, lockMax: 1, team: 'wreckers', quiet: true, d: 1e9, g: m, t: Math.random() * 9, h: F.halo({ pos: vec(x, 1, z), s: .34, far: .010, max: 3, col: [5, .8, .3], k: 1, flick: 0 }) }; m.castShadow = true; m.rotation.set(M.rnd(-.4, .4), Math.random() * 6, 0); L.root.add(m); mines.push(f); G.foes.push(f);
@@ -135,7 +133,7 @@
       var i = (num + 1) % 3, t; if (!tower.length) { tower = [0, 1, 2].map(function (j) { return K.tower(L, j); }); tower.forEach(function (q, j) { if (j !== i) q.lie(); }); } t = tower[i]; if (!t.alive) { yield* swarm(); return; }
       say('x_p11', { soft: 1 }); light(95); goal('Break the storm mast', t.mid, { near: 90 }); [[3.9, 3.2], [-3.4, -4.2]].forEach(function (q, j) { t.g.localToWorld(P0.set(q[0], .02, q[1])); var m = SR.Foes.man('lampman', P0.x, 8.8, P0.z, { yaw: t.g.rotation.y + (j ? PI : 0), lampLen: 10 }); t.men.push(m); list.push(m); }); lanterns(3 + Math.min(4, num), t.base.x, 60, t.base.z, 44);
       safe = function () { var a = Math.atan2(t.out.x, t.out.z); return [t.base.x + Math.sin(a) * 130, 46, t.base.z + Math.cos(a) * 130]; }; yield function () { return near(t.mid, 260); }; lamp.on = true; heat(.8); sky = .5; SR.Hud.tip('Three coils on every mast. Blast them, or sweep the Big Light across them', 8); var n = 3; yield function () { var l = t.left(); if (l !== n) { n = l; SR.Hud.goal('Break the storm mast', { n: 3 - l, of: 3 }); } K.marks(list.concat(t.coils.map(function (k) { return k.f; })), 260); return !t.alive; };
-      lamp.on = false; goal(null); K.unmark(); say('c5_07', { soft: 1 }); yield function () { return t.state === 2 && t.tm > 1.5; }; yield* sweep(9);
+      lamp.on = false; goal(null); say('c5_07', { soft: 1 }); yield* K.rest(list, 14); yield function () { return t.state === 2 && t.tm > 1.5; };
     }
 
     // ================================================================ on foot, or nearly
@@ -150,7 +148,7 @@
     function* giant() {
       var c = vec(K.WALL.x, 20, K.WALL.z), tied = false; if (!tower.length) { tower = [0, 1, 2].map(function (j) { return K.tower(L, j); }); tower.forEach(function (q) { q.lie(); }); } else tower.forEach(function (q) { if (q.alive) q.lie(); });
       say('x_p13', { soft: 1 }); light(210); goal('Something large', c, { near: 60 }); yield function () { return near(c, 300); }; SR.Hud.unmark('goal'); goal(null); b = SR.Breakwater(c.x, c.z, { yaw: Math.atan2(P.pos.x - c.x, P.pos.z - c.z), floor: -6 }); b.rise(5.5); music('fight', 1); heat(1); safe = function () { var a = b.yaw + (Math.random() < .5 ? 1 : -1) * .9; return [b.pos.x + Math.sin(a) * 118, 34, b.pos.z + Math.cos(a) * 118]; };
-      yield function () { return b.mode === 'stalk'; }; W.nav = null; lamp.on = true; SR.Hud.boss(b, 'The Breakwater'); SR.Hud.goal('Take it apart'); L.on('bwTie', function () { if (!tied) { tied = true; SR.Hud.tip('Hold on!', 4); } }); var t = 0, last = 0; yield function (dt) { t += dt; if (t > 30 && b.live() === 2 && b.heldT > 30) b.heldT = 0; if (t - last > 1) { last = t; var l = b.live(), m = b.mastsUp(); SR.Hud.goal(l && m ? 'Break its arms at the shoulders, and the masts on its back' : l ? 'Break its arms at the shoulders' : 'Break the masts on its back', { n: 5 - l - m, of: 5 }); } return b.stage !== 'body' && b.told; };
+      yield function () { return b.mode === 'stalk'; }; W.nav = null; lamp.on = true; SR.Hud.boss(b, 'The Breakwater'); SR.Hud.goal('Take it apart'); L.on('bwTie', function () { if (!tied) { tied = true; SR.Hud.tip('Hold on!', 4); } }); var t = 0, last = 0, left = K.apart(L, b); yield function (dt) { t += dt; if (t > 30 && b.live() === 2 && b.heldT > 30) b.heldT = 0; if (t - last > 1) { last = t; left(); } return b.stage !== 'body' && b.told; };
       SR.Hud.goal('Put out her light'); yield function () { return b.stage === 'last'; }; SR.Hud.goal('Hold the other end of it'); SR.Hud.tip('Hold {storm}', 99); yield function () { return b.tied >= 1; }; SR.Hud.goal('Give it back'); SR.Hud.tip('{beam}: give it back', 99); yield function () { return b.stage === 'dead'; }; lamp.on = false; goal(null); SR.Hud.tip(null); SR.Hud.boss(null); music('fly', 3); yield 6;
     }
 
