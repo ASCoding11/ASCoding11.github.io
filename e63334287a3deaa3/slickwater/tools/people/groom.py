@@ -159,6 +159,13 @@ def grow(h, style, put, a, body=None):
         if comb == 'tied': x = x - n2 * np.maximum(0, s2 - want - .004 * (f > .8))[:, None] * .9 * (f < .86)
         if comb == 'down': fr = (x[:, 2] > L[33, 2] - .012) & (x[:, 1] < brow + .03) & (np.abs(x[:, 0]) < half * .93); x[fr, 0] = np.sign(P[fr, 0] - st.get('part', 0)) * half * .93
         pts[:, k] = x; nr[:, k] = n2
+    if comb == 'down':
+        # loose hair has been cut: what hangs below the cut line ends there, a few millimetres up or down, a little shorter to the front
+        ey = pts[:, -1, 1]; hang = ey < brow - .05
+        if hang.sum() > 20:
+            hem = np.quantile(ey[hang], .55) + .10 * np.clip(pts[:, -1, 2] - ear[2], 0, .06) + g.normal(0, .0035 if st['nape'] < .2 else .009, n)
+            for i in np.nonzero(ey < hem)[0]:
+                y = pts[i, :, 1]; k = int(np.argmax(y < hem[i])); q = k - 1 + (y[k - 1] - hem[i]) / max(y[k - 1] - y[k], 1e-6) if k else seg; at = np.linspace(0, q, seg + 1); pts[i] = np.stack([np.interp(at, np.arange(seg + 1), pts[i, :, c]) for c in range(3)], 1); nr[i] = unit(np.stack([np.interp(at, np.arange(seg + 1), nr[i, :, c]) for c in range(3)], 1))
     # cut closer than this it is painted on the skin (skin.py), not grown
     if comb != 'out': ok = fine | (ln > st.get('least', .0105)); pts, nr, lay, hgt, fine = pts[ok], nr[ok], lay[ok], hgt[ok], fine[ok]; n = len(pts)
     if not n: return None
@@ -170,7 +177,8 @@ def grow(h, style, put, a, body=None):
         n, sg = pt.shape[0], pt.shape[1] - 1; tn = np.zeros_like(pt); tn[:, 1:-1] = pt[:, 2:] - pt[:, :-2]; tn[:, 0] = pt[:, 1] - pt[:, 0]; tn[:, -1] = pt[:, -1] - pt[:, -2]; tn = unit(tn); across = unit(np.cross(tn, nn)); tw = g.normal(0, .22 if comb != 'out' else 1.2, (n, 1, 1)); across = unit(across * np.cos(tw) + np.cross(tn, across) * np.sin(tw)); f = np.linspace(0, 1, sg + 1)[None, :, None]; ww = wd[:, None, None] / 2 * (.8 + .3 * np.sin(np.pi * f) - .25 * f); sp = g.integers(s0, s1, n); fl = g.random(n) < .5
         A, B = pt - across * ww, pt + across * ww; v = np.stack([A, B], 2).reshape(-1, 3); rad = unit(pt - C0); nn2 = unit(nn * .6 + rad * .55); an = np.stack([nn2 - across * .35, nn2 + across * .35], 2).reshape(-1, 3)
         u0 = (sp + .04) / 16; u1 = (sp + .96) / 16; u0, u1 = np.where(fl, u1, u0), np.where(fl, u0, u1); vv = np.broadcast_to(f[..., 0], (n, sg + 1)); U.append(np.stack([np.stack([np.repeat(u0[:, None], sg + 1, 1), vv], -1), np.stack([np.repeat(u1[:, None], sg + 1, 1), vv], -1)], 2).reshape(-1, 2))
-        dep = np.clip((.40 + .60 * (ly + 1) / max(1, st['layers'])) if full == 1 else full, 0, 1); ao = np.clip(np.broadcast_to(np.asarray(dep)[..., None], (n, sg + 1)) * (.45 + .55 * sm(f[..., 0], 0, .45)), 0, 1); rnd = np.broadcast_to(g.random((n, 1)), (n, sg + 1)); mm = np.stack([ao, rnd, vv, np.ones_like(vv)], -1); M.append(np.repeat(mm[:, :, None], 2, 2).reshape(-1, 4))
+        dep = np.clip((.40 + .60 * (ly + 1) / max(1, st['layers'])) if full == 1 else full, 0, 1); ao = np.clip(np.broadcast_to(np.asarray(dep)[..., None], (n, sg + 1)) * (.45 + .55 * sm(f[..., 0], 0, .45)), 0, 1); rnd = np.broadcast_to(g.random((n, 1)), (n, sg + 1)); mm = np.stack([ao, rnd, vv, np.full_like(vv, .5 if comb in ('down', 'tied') else 1.)], -1)      # (.5: long hair, its strands all end near the end of the card, js/chars.js)
+        M.append(np.repeat(mm[:, :, None], 2, 2).reshape(-1, 4))
         i = (np.arange(n)[:, None] * (sg + 1) + np.arange(sg)[None]) * 2; i = i.reshape(-1); I.append(np.stack([i, i + 1, i + 3, i, i + 3, i + 2], 1).reshape(-1, 3) + base); rows = list(range(0, sg, 2)) + [sg]; c2 = np.arange(0, n, 2)[:, None] * (sg + 1); i = (c2 + np.array(rows[:-1])[None]).reshape(-1) * 2; e = (c2 + np.array(rows[1:])[None]).reshape(-1) * 2; I2.append(np.stack([i, i + 1, e + 1, i, e + 1, e], 1).reshape(-1, 3) + base); Pp.append(v); Nn.append(unit(an)); base += len(v)
     pos = put(np.concatenate(Pp)); return dict(pos=pos, nrm=np.concatenate(Nn), uv=np.concatenate(U), mat=np.concatenate(M), idx=np.concatenate(I), idx2=np.concatenate(I2), long=st['comb'] == 'down' and st['nape'] > .15 or bool(st.get('tail')))
 

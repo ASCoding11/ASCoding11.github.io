@@ -5,13 +5,20 @@
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk, B = 'stockExchange', UNDER = { x: 1959, z: 5059 }, DOWN = -0.88, MARKET = { x: 1452, z: 5751 }, BLUE = '#5b8fc2', WHITE = '#d9d8d0', WALK = 2.7, LEAD = 170;    // m the pickup stands from trouble before you may swap
+  // lunchtime at the fish hall: who is eating, who is cooking, who can't decide (x, z and yaw in the room's own space)
+  var EATERS = ['nym13', 'nyf12', 'nym24', 'nyf05', 'nym16', 'nyf10'], SEATS = [[7.2, 9.7, 1.57], [7.2, 11.5, 1.57], [10.72, 9.4, -1.57], [10.72, 10.3, -1.57], [10.72, 11.7, -1.57]];
+  function lunch(mm) {
+    var r = RP.Rooms && RP.Rooms.ready && RP.Rooms.ready('seaport') && RP.Rooms.all.seaport; if (!r || mm.lunch) return; mm.lunch = true;
+    SEATS.forEach(function (s, i) { var a = r.at(s[0], 0, s[1]); K.sitting(mm, 'eater' + i, { x: a.x, y: a.y, z: a.z, yaw: r.yaw + s[2], room: 'seaport' }, EATERS[i]); });
+    K.person(mm, 'monger', K.spot('seaport.clerk'), 'nym10'); K.person(mm, 'cook', K.spot('seaport.chef'), 'nym21'); K.person(mm, 'picky', K.spot('seaport.fruit'), EATERS[5]);
+  }
   function car(mm) { return K.car(mm, 'first', 'hatch', K.curb(B), BLUE); }
   function dov(mm, v) { K.gone(mm, 'dov'); T.as.dov = v; v.car = v; }
   function clean(mm) { return mm.jacket && !mm.ran; }
 
   K.mission({
     id: 'keep-it-running', num: 7, title: 'Keep It Running', kind: 'story', who: 'jonah', giver: 'nell', at: B, needs: ['golden-gull'], pay: 1800,
-    people: ['dov', 'patrol'],
+    people: ['dov', 'patrol'], later: EATERS.concat('nym10', 'nym21'),
     blurb: "Nell's cousin Dov is an accountant at Hale's bank. He is giving notice at noon. He has asked for a car with the engine on.",
     setup: function (mm) { K.be('jonah'); mm.hp = 100; mm.ran = false; },
     steps: [
@@ -53,15 +60,16 @@
         fail: function (mm) { return mm.cars.pickup.dead ? 'The dullest car in New York, and it is on fire' : null; } },
 
       { id: 'dull', text: 'Drive to the Seaport. Dully', at: function () { var c = K.curb(MARKET); return { x: c.x, z: c.z, r: 9 }; }, checkpoint: true,
-        enter: function (mm) { var c = K.curb(UNDER, DOWN), v = K.car(mm, 'pickup', 'pickup', c, WHITE); if (mm.retry) { mm.jacket = true; K.sit(v); dov(mm, v); } K.say(mm, 'quietride'); },
+        enter: function (mm) { var c = K.curb(UNDER, DOWN), v = K.car(mm, 'pickup', 'pickup', c, WHITE); if (mm.retry) { mm.jacket = true; K.sit(v); dov(mm, v); } K.say(mm, 'quietride'); if (RP.Chars && RP.Chars.need) RP.Chars.need.apply(RP.Chars, EATERS.concat('nym10', 'nym21')).catch(function () {}); },
         check: function (mm, dt) { if (mm.said.quietride && K.speed() > 3) K.fill(mm, dt, 20, 'quietride2'); return K.near(K.curb(MARKET), 10) && K.speed() < 3 && !T.busy(1); } },
 
       { id: 'past', text: 'Walk past them to the benches', sub: 'Walk. You like fish.', at: function () { var s = K.spot('seaport.bench', MARKET, 46, 7); return { x: s.x, z: s.z, r: 4 }; }, checkpoint: true,
         enter: function (mm) {
-          if (mm.retry) { mm.jacket = true; } K.be('jonah', K.spot('seaport.gate', MARKET, 0, 6)); mm.ran = mm.seen2 = false; var d = K.person(mm, 'dov', K.spot('seaport.gate2', MARKET, -1.4, 7)); mm.dov = d; if (d) d.follow = true;
+          if (mm.retry) { mm.jacket = true; } K.be('jonah', K.spot('seaport.gate', MARKET, 0, 6)); mm.ran = mm.seen2 = mm.lunch = false; var d = K.person(mm, 'dov', K.spot('seaport.gate2', MARKET, -1.4, 7)); mm.dov = d; if (d) d.follow = true;
           K.face(K.person(mm, 'officer', K.spot('seaport.stall', MARKET, 22, 9), 'officer')); K.person(mm, 'officer2', K.spot('seaport.stall2', MARKET, 23.5, 9), 'officer'); K.say(mm, 'walk');
         },
         check: function (mm, dt) {
+          lunch(mm);
           var p = RP.G.player, d = mm.men.dov, o = mm.men.officer; if (d) { var dx = p.pos.x - d.pos.x, dz = p.pos.z - d.pos.z, r = Math.hypot(dx, dz); if (r > 1.6 && !(d.go && d.go(p.pos))) { var s = Math.min(3.4, r - 1.4) * dt; d.pos.x += dx / r * s; d.pos.z += dz / r * s; d.yaw = Math.atan2(dx, dz); } }
           var far = o ? Math.hypot(o.pos.x - p.pos.x, o.pos.z - p.pos.z) : 99; if (far < 14 && mm.said.walk) K.once(mm, 'hum');
           if (!mm.ran && far < 13 && K.speed() > WALK && !K.car0()) { mm.ran = true; T.hush(); K.say(mm, 'spotted'); K.wanted({ level: 1, clothes: 'shirt' }); }

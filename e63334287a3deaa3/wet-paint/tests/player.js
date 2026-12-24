@@ -101,5 +101,16 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
     });
     ok(!r.out.length && r.chips === 3 && /^\d+ m$/.test(r.far || ''), w + 'x' + h + ' ' + lang + ': clues and all three pictures fit, and the witness says how far', r); await p.context().close();
   }
+  // ---- a message while the arrest prompt is up, with clues on the card and with the long card of somebody to look for
+  for (const [w, h, t] of [[640, 360], [844, 390, 1], [667, 375, 1], [667, 331, 1], [568, 320, 1], [390, 844, 1], [360, 640, 1]]) for (const lang of ['en', 'es']) {
+    p = await open(w, h, t, lang);
+    r = await p.evaluate(async () => { const out = []; let seen = 0; const bx = []; for (const how of ['clues', 'heard']) {
+      begin('sideGuard', 1); empty(); J.guards.forEach(g => { M.crowd.take(g.p); g.p.x = 9; g.p.z = 3; }); if (how === 'clues') J.book.files.forEach(f => { f.look = true; f.where = { room: 'antiq', from: '', at: 1, gone: 0 }; f.deed = { what: 'back', work: 'x', room: '', at: 1, gone: 0 }; }); else { J.known = ['sam', 'dev']; J.heard = { id: 'sam', what: 'paint', room: 'x', at: 'antiq', t: J.time }; }
+      M.put(22.5, 29, Math.PI); const v = M.crowd.people.find(q => !q.guard && !q.gone && q.id === 'sam'); v.x = 22.5; v.z = 28; v.go = 0; J.toast('Somebody saw something. Walk up to them.'); M.frame(0.02); v.x = 22.5; v.z = 28; M.frame(0.02); await new Promise(q => setTimeout(q, 500));
+      const IDS = ['#toast', '#do', '#doBtn', '.goal', '.files', '.chips3', '#plate', '#mini', '#shutsIn'], B = IDS.map(k => { const e = document.querySelector(k), c = getComputedStyle(e), q = e.getBoundingClientRect(); return +c.opacity < 0.1 || c.visibility === 'hidden' || !q.width || !q.height ? null : q; }); if (B[0] && B[1]) seen++; const zz = k => { const q = document.querySelector(k).getBoundingClientRect(); return k + [q.left, q.top, q.right, q.bottom].map(Math.round).join(); }; bx.push(how, zz('#toast'), zz('#do'), zz('.chips3'), zz('#label'), zz('#hint'));
+      B.forEach((a, i) => { if (a && (a.left < 0 || a.right > innerWidth || a.bottom > innerHeight)) out.push(how + ': ' + IDS[i] + ' off the screen'); B.slice(i + 1).forEach((c, j) => { if (a && c && a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1) out.push(how + ': ' + IDS[i] + ' over ' + IDS[i + 1 + j]); }); }); }
+     return { out, seen, boxes: out.length ? bx : 0 }; });
+    ok(!r.out.length && r.seen === 2, w + 'x' + h + ' ' + lang + ': a message and the arrest prompt never cover each other', r); await p.context().close();
+  }
   await b.close(); console.log(bad ? bad + ' FAILED' : 'all passed'); process.exit(bad ? 1 : 0);
 })();

@@ -121,7 +121,7 @@
         V.hard(k, b[0], 0, b[1]); k.prism(b[0], 0, b[1], 'skB', { fl: Math.round(b[1] / 6.4) }); k.cap(b[0], b[1], b[2] ? 'gravel' : 'nxPave'); if (b[2]) k.parapet(b[0], b[1], b[2], 'skD', 0.25); });
       V.hard(k, SK, 0, 195.5); k.prism(SK, 0, 14, 'skB', { fl: 2 }); k.prism(SK, 14, 195.5, 'skG', { fl: 67 }); k.cap(SK, 195.5, 'skF'); k.parapet(SK, 195.5, 1.1, 'skW', 0.3);
       // the taller slab ends in a screen of glass eleven metres high, open to the sky, the machines inside
-      k.prism(SCR, 195.5, 206.4, 'skN', { fl: 4 }); k.cornice(SCR, 195.5, [[-0.1, 10.9], [-0.5, 10.9], [-0.5, 0]], 'skD'); k.cornice(SCR, 206, [[0, 0], [0.12, 0], [0.12, 0.45], [-0.5, 0.45]], 'skW'); k.box(-1148, 180.2, 17.5, 13, 195.5, 205.4, 'skD', P0);
+      for (var q = 0; q < 4; q++) { var u = (q * 2 + 2) % 8, X0 = SCR[q * 2], Z0 = SCR[q * 2 + 1], X1 = SCR[u], Z1 = SCR[u + 1]; k.wall(X0, Z0, X1, Z1, 195.5, 206.4, 'skN', { fl: 4 }); k.solid((X0 + X1) / 2, (Z0 + Z1) / 2, Math.abs(X1 - X0) / 2 + 0.1, Math.abs(Z1 - Z0) / 2 + 0.1, 195.5, 206.4, 0); } k.cornice(SCR, 195.5, [[-0.1, 10.9], [-0.5, 10.9], [-0.5, 0]], 'skD'); k.cornice(SCR, 206, [[0, 0], [0.12, 0], [0.12, 0.45], [-0.5, 0.45]], 'skW'); k.box(-1148, 180.2, 17.5, 13, 195.5, 205.4, 'skD', P0);
       k.box(-1166.5, 192, 21, 10.4, 195.5, 199.2, 'skW', { plain: true, top: 'skF' });
       // white fins where the two slabs meet, and down the east end
       [[-1147.5, 203.2, 0.5, 0.6], [-1119.4, 190.2, 0.5, 0.6], [-1189, 184.4, 0.5, 0.5], [-1163.1, 170.4, 0.5, 0.5]].forEach(function (p) { k.box(p[0], p[1], p[2], p[3], 14, 196.6, 'skW', P0); });
