@@ -163,6 +163,7 @@
     } });
   }
   Object.keys(AVE).forEach(house);
+  L.avenueHouse = function (id, o) { AVE[id] = o; house(id); };   // the same for the side streets (sidestreets.js)
 
   // the tall glass flats of 2018 where the old dance hall stood, 53rd between Broadway and Eighth: boxes pushed a little out of line with each other, 226 m. The City's model has them as one block
   // over the whole lot; the laser scan of 2017 met the tower half built, at 171 m, and that is where it stands and how big it is

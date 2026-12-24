@@ -89,6 +89,6 @@
   var LOOK = { '443-445 Broadway': { p: 'cream', fine: 1, esc: 0 } }; V.SOHO.forEach(function (G) { G.forEach(function (r) { if (LOOK[r[0]]) Object.assign(r[10], LOOK[r[0]]); }); });
   V.SOHO.forEach(function (G, gi) {
     G.forEach(function (r) { if (r[5] === 'l') V.loft.fronts(loft(r)).forEach(function (o) { o.r = r; o.G = G; V.GRAND.push(o); }); else sides(r, function (s, n, l, i) { var o = front(r, s, n, l, i); if (l > 2.6) V.GRAND.push({ a: o.a, b: o.b, H: o.H, g: o.g, n: n, c: o.c, d: o.d, r: r, G: G }); }); });   // (the shops between the columns: shopfront.js)
-    L.add('soho' + gi, { local: true, rows: G, x: G[0][1], z: G[0][2], near: 90, high: 18, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }), shell: function (k) { G.forEach(function (r) { shell(k, r); }); }, detail: G.map(function (r) { return function (k) { detail(k, r); }; }) });
+    L.add('soho' + gi, { local: true, rows: G, x: G[0][1], z: G[0][2], near: 58, high: 18, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }), shell: function (k) { G.forEach(function (r) { shell(k, r); }); }, detail: G.map(function (r) { return function (k) { detail(k, r); }; }) });
   });
 })();

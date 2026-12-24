@@ -129,7 +129,7 @@ crew: Clutch sticks in second. Don't use the back while it's humming.
 
 == recall
 jonah: Recall. It's the... lifter. They fall off.
-  > Aviso de fábrica. Es el... elevador. Se caen.
+  > Aviso de fábrica. Es el... ascensor. Se caen.
 crew: It's held on with my belt.
   > Está amarrado con mi cinturón.
 jonah: That's exactly what they said.
@@ -356,7 +356,7 @@ mara: It's armored. It doesn't have a radio. It has a slot.
   > Está blindado. No tiene radio. Tiene una ranura.
 [wait 1]
 jonah phone: He used to sing in the car. Remember?
-  > Él cantaba en el carro. ¿Te acuerdas?
+  > Él cantaba en el auto. ¿Te acuerdas?
 mara: One song.
   > Una canción.
 jonah phone: Half of one.

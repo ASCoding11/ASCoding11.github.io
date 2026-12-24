@@ -23,7 +23,15 @@ for (const m of man.meshes) {
   if (m.name === 'Far') {
     // simplify on position, normal and texture position together, so seams and lapels hold
     const attr = new Float32Array(n * 6); for (let i = 0; i < n; i++) { attr.set(nrm.subarray(i * 3, i * 3 + 3), i * 6); attr[i * 6 + 3] = uv[i * 2]; attr[i * 6 + 4] = uv[i * 2 + 1]; attr[i * 6 + 5] = mat[i * 4]; }
-    for (const [t, e] of LODS) { const [r] = S.simplifyWithAttributes(idx, pos, 3, attr, 6, [0.35, 0.35, 0.35, 1.2, 1.2, 0.2], null, Math.floor(idx.length * t / 3) * 3, e, ['Prune']); lists.push(new Uint32Array(r)); }
+    // the first of the two is what a player sees most of all, people 2 to 15 m away, and there they look at the head: the whole body is thinned until the head has HEAD
+    // triangles, then only the rest further (a thinning that treats all alike leaves the head 450, and cheeks and noses fall in)
+    const HEAD = man.lite ? 1300 : 1700, hj = man.joints.findIndex(j => j.name === 'Head'), big = v => { let b = 0; for (let c = 1; c < 4; c++) if (wgt[v * 4 + c] > wgt[v * 4 + b]) b = c; return jnt[v * 4 + b]; }, isHead = new Uint8Array(n); for (let i = 0; i < n; i++) isHead[i] = big(i) === hj ? 1 : 0;
+    const heads = l => { let c = 0; for (let i = 0; i < l.length; i += 3) c += isHead[l[i]]; return c; }, thin = (l, t, e, lock, uvw = 1.2) => new Uint32Array(S.simplifyWithAttributes(l, pos, 3, attr, 6, [uvw > 2 ? 0.2 : 0.35, uvw > 2 ? 0.2 : 0.35, uvw > 2 ? 0.2 : 0.35, uvw, uvw, 0.2], lock, Math.floor(t) * 3, e, ['Prune'])[0]);
+    const until = (want, e, uvw) => { let a0 = 0.02, a1 = 1, some = idx; for (let k = 0; k < 10; k++) { const a = (a0 + a1) / 2, l = thin(idx, idx.length / 3 * a, e, null, uvw); if (heads(l) > want) { a1 = a; some = l; } else a0 = a; } return some; };
+    { const some = until(HEAD, 0.05), h = heads(some), rest = man.lite ? (idx.length / 3 - heads(idx)) * 0.27 : (idx.length / 3 - heads(idx)) * 0.4; lists.push(thin(some, h + rest, 0.03, isHead)); console.log('LOD1 head', h, 'all', lists.at(-1).length / 3); }
+    const UVW = +(process.env.UVW || 5);      // (the picture held fast, or a triangle reaches from the dark of the eye's corner over the cheek)
+    // the second stands 17 m away and further, js/crowd.js draws it too: 300 for the head, or eyes and nose run together
+    { const some = until(300, 0.2, UVW), h = heads(some); lists.push(thin(some, h + (idx.length / 3 - heads(idx)) * LODS[1][0] * 2.2, 0.08, isHead)); console.log('LOD2 head', h, 'all', lists.at(-1).length / 3); }
   }
   if (m.name === 'Far') lists.shift();
   if (man.lite && m.name === 'Face') {
@@ -57,7 +65,7 @@ for (const m of man.meshes) {
 const ibm = new Float32Array(67 * 16); man.joints.forEach((j, i) => ibm.set(j.ibm, i * 16)); const bv0 = push(ibm); views.push({ buffer: 0, byteOffset: bv0, byteLength: ibm.byteLength }); acc.push({ bufferView: views.length - 1, componentType: 5126, count: 67, type: 'MAT4' }); const ibmA = acc.length - 1;
 const images = ['color', 'normal'].map(f => { const b = fs.readFileSync(`${dir}/${f}.webp`); const o = push(b); views.push({ buffer: 0, byteOffset: o, byteLength: b.length }); return { bufferView: views.length - 1, mimeType: 'image/webp', name: f }; });
 man.joints.forEach((j, i) => { const n = { name: j.name, translation: j.t, rotation: j.q }; const c = man.joints.map((k, q) => k.parent === i ? q : -1).filter(q => q >= 0); if (c.length) n.children = c; nodes.push(n); });
-const top = [0]; meshes.forEach((m, i) => { nodes.push({ name: m.name, mesh: i, skin: 0 }); top.push(nodes.length - 1); }); nodes.push({ name: 'Armature', children: top, extras: { h: man.height, eyes: man.eyes, hair: man.hairU || undefined, fur: man.fur || undefined } });
+const top = [0]; meshes.forEach((m, i) => { nodes.push({ name: m.name, mesh: i, skin: 0 }); top.push(nodes.length - 1); }); nodes.push({ name: 'Armature', children: top, extras: { h: man.height, eyes: man.eyes, hair: man.hairU || undefined, fur: man.fur || undefined, coat: man.coat || undefined } });
 while (len % 4) { chunks.push(Buffer.alloc(1)); len++; }
 const hair = false;
 const js = { asset: { version: '2.0', generator: 'Grand Burglary tools/people', copyright: 'Body (c) 2020 Microsoft, MIT License; head: MakeHuman, CC0; face: Synthetic Identity Faces, CC BY 4.0' }, scene: 0, scenes: [{ nodes: [nodes.length - 1] }], nodes, meshes,

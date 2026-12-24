@@ -53,11 +53,11 @@ for a,b in [(i*256,j*256) for j in range(int(BX[1]//256),int(-(-BX[3]//256))) fo
     c=chunk(a,b); j,i=b-Z0,a-X0; ys=slice(max(j,0),min(j+256,H)); xs=slice(max(i,0),min(i+256,W))
     if ys.stop<=ys.start or xs.stop<=xs.start: continue
     t=lambda q:q[ys.start-j:ys.stop-j,xs.start-i:xs.stop-i]; T[ys,xs]=t(c[0]); M[ys,xs]=t(c[1]); S[ys,xs]=True
-lo=nd.median_filter(T,3); rough=np.abs(T-lo); calm=nd.uniform_filter((rough<.35).astype(np.float32),5)>.55; few=nd.uniform_filter(M,5)<.3
-m=(lo>3.5)&calm&few&~have; m=nd.binary_opening(m,iterations=2); L,n=nd.label(m); out=[]
+lo=nd.median_filter(T,3); rough=np.abs(T-lo); calm=nd.uniform_filter((rough<.6).astype(np.float32),5)>.5; few=nd.uniform_filter(M,5)<.42
+m=(lo>3.5)&calm&few&~have; m=nd.binary_opening(m,iterations=1); L,n=nd.label(m); out=[]
 for k,s in enumerate(nd.find_objects(L),1):
     q=L[s]==k; a=int(q.sum())
-    if a<45: continue
+    if a<30: continue
     j,i=np.nonzero(q); h=float(np.median(lo[s][q])); out.append((round(a*h),round(X0+s[1].start+i.mean(),1),round(Z0+s[0].start+j.mean(),1),a,round(h,1),[X0+s[1].start,Z0+s[0].start,X0+s[1].stop,Z0+s[0].stop]))
 out.sort(reverse=True); print('scanned km2 %.2f'%(S.sum()/1e6),len(out),'patches')
 for o in out:
