@@ -229,10 +229,10 @@ def dchair(R, x, z, yaw, seat='#8e1c1a'):   # chromed tube and padded vinyl; it 
     with R.frame(x, 0, z, yaw):
         for s in (-1, 1): R.tube([(s * .19, 0, .19), (s * .185, .43, .17), (s * .185, .44, -.15), (s * .19, 0, -.22)], .011, 'chrome', n=6); R.tube([(s * .175, .44, -.14), (s * .18, .62, -.2), (s * .17, .86, -.26)], .011, 'chrome', n=6)
         R.box(0, .435, .01, .41, .06, .4, 'leather', seat, bevel=.022); R.box(0, .6, -.225, .37, .27, .045, 'leather', seat, bevel=.02, tilt=-.2); R.solid(0, 0, 0, .42, .85, .46, 0, 'metal')
-def booth(R, z, wall=.34, seat='#8e1c1a', L=1.22, ends=(True, True)):   # a table and its two benches, against the wall at x = wall; z: its middle
+def booth(R, z, wall=.34, seat='#8e1c1a', L=1.22, ends=(True, True), back='#651413'):   # a table and its two benches, against the wall at x = wall; z: its middle
     xm = wall + L / 2
     for s in (-1, 1):
-        zb = z + s * .84; R.box(xm, 0, z + s * .56, L, .1, .42, 'steel', '#8d9090', bevel=0, skip='b'); R.box(xm, .1, z + s * .565, L, .22, .47, 'leather', '#651413', bevel=.006); R.box(xm, 0, zb, L, 1.02, .07, 'leather', '#651413', bevel=.01); R.box(xm, 1.02, zb, L + .02, .035, .1, 'chrome', bevel=.012)
+        zb = z + s * .84; R.box(xm, 0, z + s * .56, L, .1, .42, 'steel', '#8d9090', bevel=0, skip='b'); R.box(xm, .1, z + s * .565, L, .22, .47, 'leather', back, bevel=.006); R.box(xm, 0, zb, L, 1.02, .07, 'leather', back, bevel=.01); R.box(xm, 1.02, zb, L + .02, .035, .1, 'chrome', bevel=.012)
         n = 5
         for i in range(n): R.box(wall + L * (i + .5) / n, .32, z + s * .55, L / n - .004, .13, .52, 'leather', seat, bevel=.03); R.box(wall + L * (i + .5) / n, .47, z + s * .765, L / n - .004, .52, .1, 'leather', seat, bevel=.035, tilt=0)
         R.solid(xm, 0, z + s * .58, L, .46, .52, 0, 'cloth'); R.solid(xm, 0, zb, L, 1.05, .12, 0, 'cloth', cover=True)
