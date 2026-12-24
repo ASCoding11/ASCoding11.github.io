@@ -84,3 +84,7 @@ Third round: "23rd St 6th Av 15 - Masonic Hall" (the hall's foot, its door, the 
 14th Street and Seventh: "14th St 6th 7th Avs Mid td (2019-07-11) 01, 05 and 07", "31 West 14th Street", "District Council 9 Building 45 West 14th Street", "245 Seventh Avenue" and its top, "275 Seventh Avenue (50511415022)", "478 Seventh Avenue". The painted wall in the 2019 picture belongs to its artists; ours is our own picture.
 
 Irving Place, East 17th to 23rd and West 24th: "'Irving House' (4100633658)", "121 East 17th St The House", "73 Irving Place", "115-117 East 19th Street", "18 East 22nd Street", "20 East 22nd Street", "34 East 23rd Street", "40 East 23rd Street", "Wyndham Garden Hotel Manhattan".
+
+Park Avenue South and Irving Place, a second look: "220 Park Avenue South (10063830454)", "225 Park Avenue South - American Woolen Building (55635087553)", "215 Park Avenue South (10063825564)", "381 Park Ave South NYC", "78 Irving Place (4100643344)", "81 Irving Place (54190262560)".
+
+Tenth Avenue: "248 & 246 Tenth Avenue", "258-250 Tenth Avenue", "Abington House".
