@@ -109,9 +109,54 @@
 
   // ------------------------------------------------------------------ the raised highways (the FDR Drive has its own file, fdrdrive.js), the ramps round Grand Central, the Pulaski Bridge
   function viaduct(W, i) {
-    var st = W.d.style, park = st === 'park', id = 'viaduct' + i + '_'; var m = W.at(W.len / 2);
-    L.add(id, { x: m.x, z: m.z, near: 0, group: 'v' + i, seen: 1300, cut: i === 11 || i === 10 ? [[-1388.1, -2001, 2]] : [], shell: function (k) { road(k, W, { deep: park ? 1 : 1.5, edge: park ? 'lime' : 'conc', under: park ? 'lime' : 'girder', wall: park ? 1.05 : 0.95 }); if (park) legs(k, W, 0, W.len, 9, 'lime', W.hw - 0.8); else legs(k, W, 0, W.len, 22, W.at(W.len / 2).y > 9 ? 'conc' : 'girder', W.hw - 1); } });
-    pieces(id, W, 0, W.len, function (k, a, b) { paint(k, W, a, b, { lamps: park ? null : 'girder' }); }, null);
+    var st = W.d.style, park = st === 'park', id = 'viaduct' + i + '_'; if (park && RP.Villages) (RP.Villages.BLOCKS || []).forEach(function (G) { G.forEach(function (r) { if (r[0] === '90 East 42nd') r[4] = 3.5; }); }); var m = W.at(W.len / 2);
+    L.add(id, { x: m.x, z: m.z, near: 0, group: 'v' + i, seen: 1300, cut: i === 11 || i === 10 ? [[-1388.1, -2001, 2]] : [], shell: function (k) { road(k, W, { deep: park ? 1 : 1.5, edge: park ? 'pvStone' : 'conc', under: park ? 'pvSteel' : 'girder', wall: park ? 1.05 : 0.95 }); if (park) parkUnder(k, W); else legs(k, W, 0, W.len, 22, W.at(W.len / 2).y > 9 ? 'conc' : 'girder', W.hw - 1); } });
+    pieces(id, W, 0, W.len, function (k, a, b) { paint(k, W, a, b, { lamps: park ? null : 'girder' }); if (park) parkNear(k, W, a, b); }, null);
+  }
+  // ------------------------------------------------------------------ the Park Avenue Viaduct at 42nd Street (Warren & Wetmore, 1919): a ramp between granite walls, three shallow arches of olive steel on granite piers (a cafe stands under two of them), and the terrace along the station's front.
+  // Seen on photographs in "Park Avenue Viaduct" and "Grand Central Terminal at night" on Wikimedia Commons; the arches' shape simplified
+  S('pvStone', { kind: 0, tex: 'stone', wall: '#998a79', jw: 1.7, jh: 0.75, rough: 0.8 }); S('pvSteel', { kind: 0, tex: 'stucco', wall: '#84836c', rough: 0.55, grit: 0.4, jw: 0, jh: 0 }); S('pvDeep', { kind: 0, tex: 'stucco', wall: '#5d5d4d', rough: 0.6, grit: 0.5 }); S('pvDark', { kind: 0, tex: 'stucco', wall: '#57503f', rough: 0.9, grit: 0.3 });
+  S('pvCafe', { kind: 1, bay: 2.45, fh: 4.3, w: 2.1, h: 3.2, sill: 0.5, n: 2, mw: 0.09, dep: 0.15, px: 1, py: 3, fr: 0.1, tex: 'stucco', wall: '#5d5d4d', mu: '#5d5d4d', rough: 0.6, grit: 0.4, bl: 0, e: 0.2, lit: 3 });
+  var PX = 893.5, PH = 6.42, SPANS = [[218.6, 250], [253.4, 282], [285.4, 313.4], [316, 328.4]];   // (the last: a flat girder over 41st Street)
+  function deckY(z) { return z < 250 ? 6.38 : 6.4 - Math.max(0, z - 250) * 0.0175 - Math.max(0, z - 315) * 0.047; }
+  function archY(s, z) { if (s === SPANS[3]) return deckY(z) - 0.98; var t = (2 * z - s[0] - s[1]) / (s[1] - s[0]), top = Math.min(deckY(s[0]), deckY(s[1])) - 1.25; return 2.1 + (top - 2.1) * Math.pow(Math.max(0, 1 - t * t), 0.55); }
+  function parkUnder(k, W) {
+    if (W.len > 200) {   // the two roads round the station: legs beside it, a row of broad granite piers under the terrace in front of it
+      var first = W.at(0).z > 200, a = first ? 31 : 324, b = first ? 65 : 366; legs(k, W, first ? 70 : 0, first ? W.len : 318, 9, 'pvStone', W.hw - 0.8);
+      k.sweep(W.run(a - 2, b + 2, 3), bar(W.hw - 0.4, -2.1, -0.98, 0.7), 'pvStone'); for (var n = 5, i = 0; i < n; i++) { var q = W.at(a + (b - a) * i / (n - 1)); k.at(q.x, q.z, q.yaw); k.box(-(W.hw - 0.75), 0, 1.3, 2.6, -0.2, q.y - 2.1, 'pvStone', { plain: true, top: null }); k.box(-(W.hw - 0.75), 0, 1.5, 2.8, -0.2, 0.9, 'granite', { plain: true }); k.at(); solid(k, W, q, W.hw - 0.75, 0, 0.75, 1.4, -0.2, q.y - 1); } return;
+    }
+    // the ramp's walls, up from 40th Street
+    [-1, 1].forEach(function (m) { for (var z = 331, d = 7; z < 389; z += d) { var y0 = W.at(395 - z).y - 0.95, y1 = Math.max(0, W.at(395 - z - d).y - 0.95), x = PX + m * 6.28; if (y0 < 0.05) break; if (m > 0) k.quad([x, -0.2, z + d], [x, -0.2, z], [x, y0, z], [x, y1, z + d], 'pvStone', { plain: true }); else k.quad([x, -0.2, z], [x, -0.2, z + d], [x, y1, z + d], [x, y0, z], 'pvStone', { plain: true }); k.solid(x - m * 0.2, z + d / 2, 0.2, d / 2, -0.2, Math.max(0.3, y0), 0); } });
+    // the piers, open in the middle at the station's door
+    [[250, 253.4], [282, 285.4], [313.4, 316], [328.4, 331]].forEach(function (p) { var z = (p[0] + p[1]) / 2, y = deckY(z); k.box(PX, z, 13.3, p[1] - p[0], -0.2, y - 0.9, 'pvStone', { plain: true, top: null }); k.box(PX, z, 13.4, p[1] - p[0] + 0.2, -0.2, 1, 'granite', { plain: true }); [-1, 1].forEach(function (m) { k.box(PX + m * 6.4, z, 0.9, p[1] - p[0], y - 0.95, y + 1.35, 'pvStone', { plain: true }); }); k.solid(PX, z, 6.7, (p[1] - p[0]) / 2 + 0.1, -0.2, y - 0.9); });
+    [-1, 1].forEach(function (m) { k.box(PX + m * 5.5, 217.1, 2.4, 3, -0.2, 5.4, 'pvStone', { plain: true, top: null }); k.solid(PX + m * 5.5, 217.1, 1.2, 1.5, -0.2, 5.4); });
+    // the cafe under two of the arches (round the plain house that stands there, lowered: its roof stood up through the road)
+    var C = [889, 254, 899.6, 254, 899.6, 313, 889, 313]; k.prism(C, 0, 4.3, 'pvCafe', { fl: 1 }); k.cap(C, 4.3, 'pvDeep'); k.solid(894.3, 283.5, 5.3, 29.5, 0, 4.3);
+    // the road is as wide over 42nd Street as on the ramp
+    [-1, 1].forEach(function (m) { var x0 = PX + m * 3.9, x1 = PX + m * PH; k.box((x0 + x1) / 2, 236.5, Math.abs(x1 - x0), 27, 5.5, 6.36, 'pvSteel', { plain: true, under: true, top: 'pvStone' }); });
+    SPANS.forEach(function (s) {
+      var n = 14, Z = [], i; for (i = 0; i <= n; i++) Z.push((s[0] + s[1]) / 2 - Math.cos(PI * i / n) * (s[1] - s[0]) / 2);
+      k.flood = ['#ffcf90', 0.9, 0.7, 0, 6]; for (i = 0; i < n; i++) { var y0 = archY(s, Z[i]) + 0.12, y1 = archY(s, Z[i + 1]) + 0.12; k.quad([PX - 6.1, y0, Z[i]], [PX + 6.1, y0, Z[i]], [PX + 6.1, y1, Z[i + 1]], [PX - 6.1, y1, Z[i + 1]], 'pvDeep', { plain: true }); }
+      [-1, 1].forEach(function (m) {
+        k.flood = ['#e9d8f4', 0.45, 0.2, 2, 7]; k.at(PX + m * PH, 0, m * PI / 2); for (i = 0; i < n; i++) { var a = m > 0 ? n - i : i, b = m > 0 ? a - 1 : a + 1, u = -Z[a] * m, v = -Z[b] * m, ta = Z[a] < 223 ? 5.4 : deckY(Z[a]) + 0.05, tb = Z[b] < 223 ? 5.4 : deckY(Z[b]) + 0.05, ya = archY(s, Z[a]), yb = archY(s, Z[b]); k.quad([u, ya, 0], [v, yb, 0], [v, tb, 0], [u, ta, 0], 'pvSteel', { plain: true }); k.quad([u, ya - 0.02, 0.14], [v, yb - 0.02, 0.14], [v, yb + 0.5, 0.14], [u, ya + 0.5, 0.14], 'pvSteel', { plain: true }); k.quad([u, ya + 0.5, 0.14], [v, yb + 0.5, 0.14], [v, yb + 0.5, 0], [u, ya + 0.5, 0], 'pvSteel', { plain: true }); }
+        // the iron railing hides the parapet
+        var z0 = Math.max(223, s[0]), z1 = s[1], e = m > 0 ? [z1, z0] : [z0, z1]; k.quad([-e[0] * m, deckY(e[0]) - 0.02, 0.05], [-e[1] * m, deckY(e[1]) - 0.02, 0.05], [-e[1] * m, deckY(e[1]) + 1.12, 0.05], [-e[0] * m, deckY(e[0]) + 1.12, 0.05], 'pvSteel', { plain: true }); if (s[0] < 219) k.quad([-e[1] * m, deckY(e[1]), -0.1], [-e[0] * m, deckY(e[0]), -0.1], [-e[0] * m, deckY(e[0]) + 1.12, -0.1], [-e[1] * m, deckY(e[1]) + 1.12, -0.1], 'pvSteel', { plain: true });
+        k.at(); k.flood = null;
+      });
+    });
+  }
+  // from near: ribs over the arches, the pattern of the railing, the name, slots between the balusters
+  function parkNear(k, W, a, b) {
+    var s, q, m; if (W.len > 200) { var f = W.at(0).z > 200; for (s = Math.max(a, f ? 27 : 322); s < Math.min(b, f ? 200 : 368); s += 0.5) { q = W.at(s); var p = W.p(q, W.hw + 0.02); k.at(p[0], p[2], q.yaw - PI / 2); k.quad([-0.11, q.y + 0.24, 0], [0.11, q.y + 0.24, 0], [0.11, q.y + 0.78, 0], [-0.11, q.y + 0.78, 0], 'pvDark', { plain: true }); } k.at(); return; }
+    for (m = -1; m < 2; m += 2) {
+      k.at(PX + m * PH, 0, m * PI / 2); SPANS.forEach(function (c) {
+        for (var z = Math.max(224, c[0] + 0.8); z < c[1] - 0.3; z += 1.05) { var y = deckY(z), u = -z * m; [-0.26, 0.26].forEach(function (d) { k.quad([u + d - 0.2, y + 0.5, 0.07], [u + d, y + 0.2, 0.07], [u + d + 0.2, y + 0.5, 0.07], [u + d, y + 0.8, 0.07], 'pvDark', { plain: true }); }); }
+        for (z = c[0] + 1.4; z < c[1] - 1; z += 1.7) { y = archY(c, z) + 0.5; var t = z < 224 ? 5.4 : deckY(z) - 0.12; if (t - y > 0.3) k.box(-z * m, 0.06, 0.12, 0.14, y, t, 'pvSteel', { plain: true }); }
+        k.box(-m * (Math.max(224, c[0]) + c[1]) / 2, 0.1, c[1] - Math.max(224, c[0]), 0.22, deckY(c[1]) - 0.1, deckY(c[1]) + 0.06, 'pvSteel', { plain: true, under: true });
+      }); var lx = -m * 234.3, ly = archY(SPANS[0], 234.3) + 0.54; k.letters('PERSHING SOUARE', lx, ly, 0.17, 0.42, 'pvDark', { r: 0.4 }); lx += 1.037; k.quad([lx + 0.15, ly + 0.12, 0.17], [lx + 0.29, ly - 0.06, 0.17], [lx + 0.34, ly - 0.02, 0.17], [lx + 0.2, ly + 0.16, 0.17], 'pvDark', { plain: true });   // (the font has no Q: an O with a tail) k.at();
+    }
+    k.at(899.6, 0, PI / 2); [262, 276, 297].forEach(function (z, i) { k.quad([-z - 1.1, 0.05, 0.06], [-z + 1.1, 0.05, 0.06], [-z + 1.1, 2.7, 0.06], [-z - 1.1, 2.7, 0.06], 'door', { plain: true }); }); [[-268, 'THE VIADUCT CAFE'], [-303, 'COFFEE & PIE']].forEach(function (n) { k.box(n[0], 0.1, n[1].length * 0.52, 0.16, 3.0, 3.75, 'pvDeep', { plain: true }); k.letters(n[1], n[0], 3.15, 0.2, 0.45, 'glow', { r: 0.5 }); }); k.at();
+    for (s = 1; s < 64; s += 0.5) { q = W.at(s); for (m = -1; m < 2; m += 2) { k.at(PX + m * 6.33, q.z, m * PI / 2); k.quad([-0.11, q.y + 0.24, 0], [0.11, q.y + 0.24, 0], [0.11, q.y + 0.78, 0], [-0.11, q.y + 0.78, 0], 'pvDark', { plain: true }); } } k.at();
   }
 
   // ------------------------------------------------------------------ the tower the Park Avenue roads run through (1929), with its lantern
