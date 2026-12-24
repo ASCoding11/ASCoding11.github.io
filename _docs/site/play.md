@@ -1,0 +1,26 @@
+# play
+
+`play/` · [All notes](../../README.md)
+
+the public Games pages, made so Google (and AdSense) can see the site's games. `play/index.html` is the hub, grouped
+by the Back Room's game types (Shooter, Racing, Obby, Party, Puzzle, Sports, Fighting, Arcade, Horror; `CATS` in the
+script, `cat` in the JSON), and `play/<slug>/index.html` is one page per game: what it is, how to play, controls,
+tips and three more games like it. All of it is generated from `play/games.json` by
+`python3 .claude/scripts/gen_play_pages.py`, which also copies each game's phone thumbnail
+(`e63334287a3deaa3/m/thumbs/<folder>.jpg`) to `play/img/<slug>.jpg`; edit the JSON and rerun it rather than editing
+the pages.
+
+**Search and tabs (December 2026):** `play/find.js`, only on the hub, adds a search box (matched by `/gamefind.js`,
+like the Back Room's) and a tab per type above the games; without JavaScript every game still shows. Typing swaps
+the groups for the games found, best first, and Enter opens the first; a tab puts its type in the address
+(`/play/#sports`), where each game page's type link goes. The words it searches are in each card's `data-also` (the
+game's other names, such as Kerfuffle for Smash Dudes) and `data-words`, which the script reads from gamesearch.js's
+lists and the phone page's names, so rerun it after changing those. The pages never name the Back Room folder: each
+Play button goes to the game's typed address (`/<slug>`, which must be in the `GO` list in `404.html`). They load
+`pages.css`, are indexed, and every address is in `sitemap.xml` and `_routes.json` (so `functions/_middleware.js`
+points their canonical links at ascoding11.com and adds the AdSense site code). The Back Room itself is still
+noindex. Only original games belong here (no secret or preview games, nothing made from another game's characters or
+art). The games go by the names they have in the Back Room (13 were still under their old ones until 23 Dec 2026),
+while their addresses (`slug`) keep the name they were first published under; when you rename a game, change its
+`name` and text in the JSON too. When a game is added there, add it to `games.json`, rerun the script and add the
+new address to `sitemap.xml` and `_routes.json`.

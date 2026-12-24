@@ -12,10 +12,10 @@ prove the result with pictures.
 
 ## Before anything else
 
-1. Read the project's own instructions (CLAUDE.md, the README, the game's own section in it). They win over this
+1. Read the project's own instructions (CLAUDE.md, then the game's own notes, here `_docs/games/<folder>.md`). They win over this
    file. Typical house rules that matter here: no build step, no new outside scripts or downloaded art, files that
    must not change, how saved data and multiplayer messages work, and what to update when a game's look changes
-   (card pictures, thumbnails, README).
+   (card pictures, thumbnails, notes).
 2. Find out what draws the game: search its file for `THREE.` and `REVISION`, for `getContext('2d')`, or for
    another engine. Then read the matching reference: `references/threejs.md` or `references/canvas2d.md`.
 3. Find the game's quality settings if it has any (a "graphics" option, an effects tier, automatic resolution).

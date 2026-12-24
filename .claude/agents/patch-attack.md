@@ -12,7 +12,7 @@ Patch Attack (Back Room), a land-grabbing arena sewn out of felt: pull a ribbon 
 ## Where it lives
 
 - Folder: `e63334287a3deaa3/turf/`: `es.js`, `index.html`, `preview.jpg` and its WebP copies
-- Docs: the bullet for `e63334287a3deaa3/turf/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
+- Docs: `_docs/games/turf.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Creatures: `CRS` + `creature()` (from above) and `portrait()` (front view for still pictures); the arena uses `critter()`, which keeps a picture of each pose. Only add creatures at the end of `CRS`: saved looks use the place in the list.
 - Pace: `PACES`; a room plays at the newest pace every page in it knows. Run `node e63334287a3deaa3/turf/rules.test.js` after changing the rules.
 - Online: the relay drops the connection on any message over 4,096 bytes; `send` splits long ones, so keep new fields small.
@@ -36,12 +36,12 @@ Patch Attack (Back Room), a land-grabbing arena sewn out of felt: pull a ribbon 
 - Don't change Firebase security rules or the Firebase config, and don't create a new Firebase project. If a change needs storage the rules don't allow, stop and say so instead.
 - Keep the keyboard-and-mouse version unchanged on computers, and keep the touch controls working: shown only on touch screens, nothing overlapping in portrait or with the phone sideways.
 - Other players must be stamped with `ts` and drawn from a short history of updates (`../netsmooth.js` or the game's own equivalent), not snapped to the newest one.
-- Change the rules in `PACore` only with a test in node first (`require` the first script), and keep the order inside a step that the README describes. Nothing in the game is sold for real money.
+- Change the rules in `PACore` only with a test in node first (`require` the first script), and keep the order inside a step that its notes describes. Nothing in the game is sold for real money.
 - Write all game text, questions and prompts in your own words; no copyrighted text. No new outside scripts, trackers or ads.
 
 ## How to work
 
-1. Read `CLAUDE.md`, then this game's README entry, then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
+1. Read `CLAUDE.md`, then this game's notes (see Docs above), then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
 2. Make the smallest change that does the job. One feature or fix per pull request; leave unrelated code alone.
 3. Any change players can notice gets its own new file in `e63334287a3deaa3/news/` (see the README there), with the Spanish for each line in `es`.
 4. Test by serving the repo (`python3 -m http.server` from the repo root) and opening `/e63334287a3deaa3/turf/` with Playwright (pre-installed; `require('playwright')`, `chromium.launch()`): a laptop size such as 1366×768, a phone in portrait (390×844) and sideways (844×390) with touch on. Check the console for errors. For online play, open two pages in the same room and check both see each other move smoothly.

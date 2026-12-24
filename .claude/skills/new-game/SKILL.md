@@ -53,21 +53,21 @@ movement, `game-performance` for speed, `war-game-series` for war games.
 ## 3. Checklist
 
 Copy this into your task list. A preview game (admin page only) can leave "Hooking it into the site" and "Telling
-people" until it opens, except its README section.
+people" until it opens, except its notes file and README line.
 
 ### Files and pictures
 
-- [ ] Give it its own folder with a self-contained `index.html` and a `preview.jpg` screenshot (1920 × 1200) for its card, plus its WebP copies from `python3 .github/scripts/previews.py e63334287a3deaa3/<game>` (run it again whenever a `preview.jpg` changes; see Faster opens in `README.md`). Copy the card markup and the page `<head>` (fonts, `site.css`, robots tag, canonical link) from an existing Back Room game; a preview stays `noindex` until it opens to everyone.
+- [ ] Give it its own folder with a self-contained `index.html` and a `preview.jpg` screenshot (1920 × 1200) for its card, plus its WebP copies from `python3 .github/scripts/previews.py e63334287a3deaa3/<game>` (run it again whenever a `preview.jpg` changes; see `_docs/site/faster-opens.md`). Copy the card markup and the page `<head>` (fonts, `site.css`, robots tag, canonical link) from an existing Back Room game; a preview stays `noindex` until it opens to everyone.
 
 ### Online play
 
 - [ ] Multiplayer games use the existing Firebase Realtime Database under `rooms/<prefix>-<code>`, with a new two-letter prefix not already used (see the list in the invite-link code in `index.html`). Add the prefix there and a matching `data-invite` on the game's Play button, so invite links like `ascoding11.github.io/#xx-1234` open the game.
-- [ ] Draw other players with `../netsmooth.js` (see `README.md` and how Spire or Shell Crackers use it): stamp every position update with the time (`ts`), and show remote players from a short history of updates rather than moving them straight to the newest one, or they'll jump around over school Wi-Fi. Racing and ball games can project cars forward from their speed instead, like Kartwheel.
+- [ ] Draw other players with `../netsmooth.js` (see `_docs/site/netsmooth.md` and how Spire or Shell Crackers use it): stamp every position update with the time (`ts`), and show remote players from a short history of updates rather than moving them straight to the newest one, or they'll jump around over school Wi-Fi. Racing and ball games can project cars forward from their speed instead, like Kartwheel.
 
 ### Building it
 
 - [ ] A game that takes about two seconds or more to start on a school laptop opens with the shared loading screen, `../loadscreen.js`: two lines at the start of `<body>` with the game's own picture, colours, controls and tips, then `LoadScreen.step()` and `LoadScreen.done()` as it starts (how to at the top of the file). A quicker game doesn't need one.
-- [ ] 3D games using three.js load `../autores.js` straight after `three.min.js`, so they drop resolution automatically on slow laptops (see `README.md`).
+- [ ] 3D games using three.js load `../autores.js` straight after `three.min.js`, so they drop resolution automatically on slow laptops (see `_docs/site/autores.md`).
 - [ ] The shared model maker, `../modelkit.js`, makes people, crowds and props for 3D games, and `../carkit.js` on top of it makes cars (see `.claude/skills/game-models/SKILL.md`); look there before building a character out of boxes and capsules. Not for blocky games: those get plain box people (section 1).
 - [ ] In a new 3D game, anyone who walks, runs, jumps, fights or dances moves with `../motionkit/` (see `.claude/skills/character-animation/SKILL.md`). Give each game its own character text, tuned in Motion Lab (ascoding11.com/motion-lab), so no two games jump or punch the same way.
 - [ ] Make it playable on a phone: on-screen touch controls shown only on touch screens (see how Shell Crackers or Kartwheel do it), with nothing overlapping in portrait or with the phone sideways. Then add it to the phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and a 560 × 350 thumbnail in `e63334287a3deaa3/m/thumbs/`.
@@ -75,13 +75,13 @@ people" until it opens, except its README section.
 ### Hooking it into the site
 
 - [ ] When it opens to everyone: a card in `e63334287a3deaa3/index.html`, `<meta name="robots" content="index,follow">`, a canonical link to its ascoding11.com address and an entry in `sitemap.xml` (secret, preview and archived games stay `noindex` and out of the sitemap; see Games in `CLAUDE.md`).
-- [ ] Add its name (lower case, dashes) and its folder to the `GO` list at the top of `404.html`, so typing ascoding11.com/<name> opens it (see Typed game addresses in `README.md`).
-- [ ] Load the shop inside the game: `<script src="/e63334287a3deaa3/gameshop.js" data-game="<folder>" defer></script>` (see `gameshop.js` in `README.md` for where its button goes). Looks are only ever won by chance, in drops, never picked and bought; a game that draws its own looks asks `GameShop` which ones the player has. `shop/tests/gameshop.test.mjs` fails for a game with a card and no tag.
+- [ ] Add its name (lower case, dashes) and its folder to the `GO` list at the top of `404.html`, so typing ascoding11.com/<name> opens it (see `_docs/site/typed-game-addresses.md`).
+- [ ] Load the shop inside the game: `<script src="/e63334287a3deaa3/gameshop.js" data-game="<folder>" defer></script>` (see `_docs/site/gameshop.md` for where its button goes). Looks are only ever won by chance, in drops, never picked and bought; a game that draws its own looks asks `GameShop` which ones the player has. `shop/tests/gameshop.test.mjs` fails for a game with a card and no tag.
 - [ ] If the game shows ads, follow the existing `AD_SLOT` pattern and leave `AD_SLOT` empty; Arjun fills it in, and load `/adrefresh.js` in the `<head>`. Mark in-game touch buttons that aren't inside `#touch` with `data-no-ad-refresh`, so tapping them during play never reloads an ad.
 
 ### Telling people
 
-- [ ] Add a section for the game to `README.md`, in the same style as the others: what it is, how it stores data, and anything a later editor needs to know.
+- [ ] Write its notes in `_docs/games/<folder>.md`, in the same style as the others (title, folder, then what it is, how it stores data, and anything a later editor needs to know), and add its one line to `README.md`.
 - [ ] Add a `kind: 'game'` What's new entry for it as a new file in `e63334287a3deaa3/news/` (see the README there), with the game in `games`, its phone thumbnail as `img` and its Spanish in `es`, so it gets an "All new" cover with a Play button in What's new.
 
 ### Before the pull request

@@ -1,0 +1,25 @@
+# prompted
+
+`prompted/` · [All notes](../../README.md)
+
+Prompted, a supplemental essay tracker for college applicants (plain JavaScript, no backend; everything is saved in
+the student's browser under `prompted:v1`). Students add schools with a plan and deadline, paste a supplement page
+to pull out each prompt with its word or character limit and whether it's optional (`parsePrompts` in the page),
+write drafts with a live count, save and restore versions, and start new essays from existing drafts. A reuse map
+groups similar prompts across schools by kind (Why us, academic interest, community, and so on). Backups download as
+JSON; all drafts download as one .txt. Once there's a school the page drops its intro and leads with the overview
+(`body.in-use`); a school's prompts can be folded away (`shut`, and submitted schools start folded); example schools
+carry `sample` so "Clear the example" removes only them. `tidy` checks saved data and backups before they're shown,
+an open essay is merged into what another tab saved (the `storage` listener), and notes to the student go inside
+whichever dialog is open, because a dialog covers everything else on the page. `prompted/schools.js` is the school
+library: the U.S. News 2027 top 50 national universities with their 2026–27 supplement prompts (as short summaries
+in our own words, with real limits), choose-N sets, college- or program-specific prompts keyed to the student's
+intended major, application plans and deadlines. UC campuses share one application, so they're added as a single
+school. Update the file each August when schools publish new prompts, and keep every prompt as a summary in your own
+words: don't paste schools' official prompt text into this repo, even though it's posted publicly. Its `preview.jpg`
+has two WebP copies beside it, `preview-1280.webp` and `preview-1920.webp`, which the home page shows (see
+`index.html`): make them again if the picture is retaken. No ads on this page.
+
+**Deadlines:** when a date in `schools.js` turns out to be wrong, correct it there and add the old date to its
+`fixes` list: `tidy()` in the page then corrects the copies already saved in students' browsers and tells them
+(`sayFixed`).
