@@ -7,6 +7,12 @@ import numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage
 from scipy.spatial import cKDTree
+def even(lum, m):
+    """skin put together from patches has straight steps where they meet, which no blur takes out: a median keeps a step, so what is divided by it has none"""
+    k = max(1, lum.shape[0] // 512); on = m > .6; ix = ndimage.distance_transform_edt(~on, return_distances=False, return_indices=True); f = lum[ix[0], ix[1]][::k, ::k]; md = ndimage.median_filter(f, 13)
+    if k > 1: md = np.asarray(Image.fromarray(md.astype(np.float32)).resize(lum.shape[1::-1], Image.BILINEAR))
+    return np.where(m > .02, np.clip(lum / np.maximum(md, .05), .6, 1.4), lum)
+
 def _bt(n):
     import importlib.util; sp = importlib.util.spec_from_file_location(n, os.path.join(BT, n + '.py')); m = importlib.util.module_from_spec(sp); sys.modules[n] = m; sp.loader.exec_module(m); return m
 _mine = sys.modules.pop('cast', None); BC = _bt('cast'); fbx = _bt('fbx'); BP = _bt('people')
@@ -91,7 +97,7 @@ def build(kind, spec, root, outdir):
     ref_ = [np.median(x, 0) if len(x) > 60 else None for x in ref]; goal = h['cheek'] * np.array(S.NECK)
     for p, rf in zip(('body', 'head'), ref_):
         if rf is None: continue
-        c = full[p]; m = np.asarray(Image.fromarray((skins[p] * 255).astype(np.uint8)).resize(c.shape[1::-1], Image.BICUBIC)) / 255.; x = S.lin(c[..., :3]); g = (rf @ [.3, .6, .1]); lum = (x @ [.3, .6, .1]) / g; nr_ = np.asarray(Image.fromarray((near[p] * 255).astype(np.uint8)).resize(c.shape[1::-1], Image.BICUBIC)) / 255.; sg_ = c.shape[0] / 90; ml = np.maximum(ndimage.gaussian_filter(m, sg_), 1e-3); lo_ = np.maximum(ndimage.gaussian_filter(lum * m, sg_) / ml, .05); lum = np.maximum(lum, .02) / lo_ ** (.35 + .65 * nr_)      # the source's own broad shading goes, most of all where it meets the new neck
+        c = full[p]; m = np.asarray(Image.fromarray((skins[p] * 255).astype(np.uint8)).resize(c.shape[1::-1], Image.BICUBIC)) / 255.; x = S.lin(c[..., :3]); g = (rf @ [.3, .6, .1]); lum = (x @ [.3, .6, .1]) / g; nr_ = np.asarray(Image.fromarray((near[p] * 255).astype(np.uint8)).resize(c.shape[1::-1], Image.BICUBIC)) / 255.; sg_ = c.shape[0] / 90; ml = np.maximum(ndimage.gaussian_filter(m, sg_), 1e-3); lo_ = np.maximum(ndimage.gaussian_filter(lum * m, sg_) / ml, .05); lum = np.maximum(lum, .02) / lo_ ** (.35 + .65 * nr_); lum = even(lum, m)      # the source's own broad shading goes, most of all where it meets the new neck
         new = goal * lum[..., None] ** .85 * (np.maximum(x, 1e-4) / np.maximum((x @ [.3, .6, .1])[..., None], 1e-4) / (rf / g)) ** (.35 * (1 - nr_[..., None])); c[..., :3] = S.srgb(x * (1 - m[..., None]) + new * m[..., None])
     # the back of the neck still has the old hair painted on it: plain skin there
     kb = kept[V[vt[kept]][:, :, 2].mean(1) < nk[2] + .012] if len(kept) else kept
@@ -210,7 +216,7 @@ def build(kind, spec, root, outdir):
     J = []
     for j in range(67):
         p = BP.PAR[j]; R_, t = (W[j], P[j]) if p < 0 else (W[p].T @ W[j], W[p].T @ (P[j] - P[p])); M = np.eye(4); M[:3, :3] = W[j]; M[:3, 3] = P[j]; J.append({'name': NAMES[j], 'parent': int(p), 't': np.round(t, 6).tolist(), 'q': np.round(BP.quat(R_), 7).tolist(), 'ibm': np.linalg.inv(M).T.reshape(-1).astype('f4').tolist()})
-    ev = (put(h['eyes'][0]) + put(h['eyes'][1])) / 2 - hd; man = {'eyes': [round(abs(h['eyes'][0][0] - h['eyes'][1][0]) * k / 2, 4), round(float(ev[1]), 4), round(float(ev[2]), 4)], 'kind': kind, 'height': round(float(hp[:, 1].max()), 4), 'joints': J, 'meshes': [], 'hairU': spec.get('hairc', '#241a14') if hairs else None, 'fur': hairs[0][1].get('fur') if hairs else None, 'lite': spec.get('lite', 0), 'src': name, 'face': spec['face']}
+    ev = (put(h['eyes'][0]) + put(h['eyes'][1])) / 2 - hd; man = {'tones': [round(float(q), 4) for q in [*(h['cheek'] * np.array([.95, .91, .90])), *h['paint']]], 'eyes': [round(abs(h['eyes'][0][0] - h['eyes'][1][0]) * k / 2, 4), round(float(ev[1]), 4), round(float(ev[2]), 4)], 'kind': kind, 'height': round(float(hp[:, 1].max()), 4), 'joints': J, 'meshes': [], 'hairU': spec.get('hairc', '#241a14') if hairs else None, 'fur': hairs[0][1].get('fur') if hairs else None, 'lite': spec.get('lite', 0), 'src': name, 'face': spec['face']}
     with open(os.path.join(out, 'raw.bin'), 'wb') as f:
         def w4(x, ty): o = f.tell(); f.write(np.ascontiguousarray(x).astype(ty).tobytes()); return o
         for nme, m, ix, mo in meshes:

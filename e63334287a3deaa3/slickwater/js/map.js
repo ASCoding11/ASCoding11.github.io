@@ -170,7 +170,7 @@
     steps(mk ? K.route === mk.id && a : pin && pin.of === o.key && K.route === 'pin' && a);
     var mine = mk && mk.id === 'pin' || !mk && pin && pin.of === o.key, on = mk && K.route === mk.id, go = $('mapWay'); go.hidden = o.sort === 'y' || o.key === 'memorial' || !mk && off; go.textContent = t(mine ? 'Take it off' : on ? 'On the way there' : 'Take me there'); go.disabled = !!on && !mine; go.className = 'btn' + (mine ? '' : ' primary');
     go.onclick = function () { if (mine) { Mp.pin(null); if (mk) pick = null; } else if (mk) around(mk.id); else { var f = At.foot(o); Mp.pin(f[0], f[1], o.en ? o.en[0] : o.name, o.key); } RP.Audio.ui('tick'); list(); say(); beside(pick && (pick.mark ? K.where(pick.mark) : pick)); ask(); };
-    if (off && !mk && o.sort !== 'y') { line.hidden = false; line.textContent = [words[1], t(!At.beyond(o.x, o.z) ? 'No road goes there.' : words[1] ? 'The bridges are shut tonight.' : 'Across the water. The bridges are shut tonight.')].filter(Boolean).join(' '); }
+    if (off && !mk && o.sort !== 'y') { line.hidden = false; line.textContent = [words[1], t(!At.beyond(o.x, o.z) ? 'No road goes there.' : words[1] ? 'The bridges are shut for now.' : 'Across the water. The bridges are shut for now.')].filter(Boolean).join(' '); }
   }
   // the card stands on the right of a wide map, at the foot of a tall one: the place it is about moves out from under it
   function beside(a) {

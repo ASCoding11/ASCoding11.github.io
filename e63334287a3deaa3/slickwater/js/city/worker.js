@@ -439,7 +439,8 @@ var AWAY = [1.4, 0.8, 0.85, 0, 0.95, 1.95, 1.7, 0, 0.85, 1.1, 0.85, 0.85, 1.05, 
 function ashore(t, K, P, x0, z0) {
   var all = [], k, i, h; for (k in P) if (+k < 17 && +k !== 3) for (i = 0; i < P[k].length; i += 6) if (!off(k, P[k][i], P[k][i + 2], P[k][i + 1])) all.push(P[k][i], P[k][i + 2], +k ? 1 : 1.7);
   function on(x, z) { return t.low && t.low[Math.floor((z - z0) * 2) * 512 + Math.floor((x - x0) * 2)]; }
-  function off(k, x, z, y) { return on(x, z) || +k !== 3 && y < 1 && what(x, z) === 0 && what(x + 0.8, z) === 0 && what(x - 0.8, z) === 0 && what(x, z + 0.8) === 0 && what(x, z - 0.8) === 0; }
+  function bare(x, z) { return what(x, z) === 0 || on(x, z); }   // (paint is road)
+  function off(k, x, z, y) { return on(x, z) || +k !== 3 && y < 1 && bare(x, z) && bare(x + 0.8, z) && bare(x - 0.8, z) && bare(x, z + 0.8) && bare(x, z - 0.8); }
   function what(x, z) { var X = Math.floor((x - x0) * 2), Z = Math.floor((z - z0) * 2); return X < 0 || Z < 0 || X > 511 || Z > 511 ? 255 : K[Z * 512 + X]; }
   for (k in P) {
     var A = P[k], out = [], some = false; if (+k > 16 || +k === 7) continue;
