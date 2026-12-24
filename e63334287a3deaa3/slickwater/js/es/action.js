@@ -144,6 +144,8 @@
     'They’re on a fire escape. {p}. Going up.': 'Está en una escalera de incendios. {p}. Subimos.',
     'They’re on the roofs. {p}.': 'Está en los tejados. {p}.',
     'Lost them over the roofs. {p}.': 'Lo hemos perdido por los tejados. {p}.',
+    'Break the window: quick, but loud': 'Rompe la ventanilla: rápido, pero ruidoso',
+    'Hit: break the window. Quick, but loud': 'Golpear: rompe la ventanilla. Rápido, pero ruidoso',
     'Robber': 'Ladrón',
     'Big Robber': 'Ladrón grande'
   });
