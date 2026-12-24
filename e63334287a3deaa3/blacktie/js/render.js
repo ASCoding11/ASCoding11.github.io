@@ -196,7 +196,7 @@
     afternoon: { sun: [0.55, 0.66, 0.62], sunCol: '#fff0dc', sunI: 1.27, win: 0.015, sky: 0.95, amb: 1.85, fill: 0.75, bounce: [0.28, 0.235, 0.175], haze: 0.92, fogD: 0.00046, fogH: 200,
       look: { exp: 0.84, lift: 1.05, sat: 1.1, cool: [-0.004, 0.002, 0.01], warm: [1.04, 1.0, 0.95], con: 1.1, vig: 0.2, bloom: 0.1, glow: 1.6 } },
     // market day's: the same clear sky with the sun gone round to the west, so that the lane, the great stair and the court
-    // behind the cathedral, where that day ends, have sun on them (from the south-east the church keeps it all in shade)
+    // behind the cathedral, where that day ends, have sun on them (from the south-east the church keeps most of it in shade)
     market: { pic: 'afternoon', sun: [-0.74, 0.62, 0.27], sunCol: '#ffecd2', sunI: 1.3, win: 0.015, sky: 0.95, amb: 1.8, fill: 0.75, bounce: [0.28, 0.235, 0.175], haze: 0.92, fogD: 0.00046, fogH: 200,
       look: { exp: 0.85, lift: 1.05, sat: 1.1, cool: [-0.004, 0.002, 0.01], warm: [1.04, 1.0, 0.95], con: 1.1, vig: 0.2, bloom: 0.1, glow: 1.6 } },
     // the square's: the sun still clears the houses on its west side, so the paving lies half in sun, half in shade, and
