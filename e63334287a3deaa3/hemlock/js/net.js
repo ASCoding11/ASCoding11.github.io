@@ -347,6 +347,29 @@
       else if (ms.ph === 'lobby' && (!prev || prev.ph !== 'lobby')) toLobby();
     }
   }
+  // A bot just taken over, if it is up a tree. All we knew was that it climbs, not what, and it is shown a little behind
+  // where it was: so on the branches it stays there, on the trunk or between the two it climbs down, and still on the
+  // ground it thinks again. Nobody is left in the air.
+  function upTree(c) {
+    const W = HK.World, p = c.pos, was = c.climb;
+    c.climb = null;
+    if (!c.alive || c.swimming) return;
+    const on = W.perchOf(p.x, p.z, p.y);
+    if (on && (!was || p.y >= on.perchY - 0.02)) {
+      c.grounded = c.onPlat = true;
+      c.ai.state = 'perch'; c.ai.tree = on; c.ai.treeWhy = 'pack'; c.ai.perchAt = c.ai.calmAt = M.time();
+      return;
+    }
+    // (the trunk beside it; or, further out, the tree whose branches it is under: the elder oak's reach well past 1 m)
+    let tr = W.nearestTree(p.x, p.z, 1);
+    if (!tr) { tr = W.nearestTree(p.x, p.z, 2.3); if (tr && Math.hypot(p.x - tr.x, p.z - tr.z) > tr.perchR + 0.1) tr = null; }
+    // (no longer climbing but just short of the branches: about to step out onto them. Off its feet, it is falling: let it)
+    const high = p.y - W.support(p.x, p.z, p.y) > 0.6;
+    if (tr && high && p.y < tr.perchY && (was || (c.grounded && p.y > tr.perchY - 0.95))) {
+      c.climb = { tree: tr, ang: Math.atan2(p.z - tr.z, p.x - tr.x), h: Math.max(0.05, p.y - tr.y), down: true, held: true };
+      c.ai.state = 'down'; c.ai.tree = tr;
+    } else if (was) c.grounded = true;
+  }
   // the host left: this browser takes over the bots and animals where they stand
   // (as good as they were, and with the weapons they were seen carrying: rig.js's GEAR. What food they had only the old
   // host knew)
@@ -363,6 +386,7 @@
       for (const k of kit) { const i = c.belt.indexOf(null, 1); if (i > 0) c.belt[i] = { type: k, n: 1 }; }
       c.refreshItem();
       C.idle(c);
+      upTree(c);
     }
     for (const a of M.animals) { a.owned = true; a.net = null; }
     npSent = {};
