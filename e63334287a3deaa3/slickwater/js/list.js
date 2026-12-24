@@ -159,9 +159,11 @@
       city/landmarks/midwest7
       city/landmarks/chelsea-lofts
       city/landmarks/midwest-cakes
+      city/landmarks/garment-sides
       city/landmarks/midwest8
       city/landmarks/midwest9
       city/landmarks/midwest-towers
+      city/landmarks/timessquare-own
       city/landmarks/midwest-rest
       city/landmarks/midwest10
       city/landmarks/midwest-public
@@ -212,6 +214,7 @@
       city/landmarks/downtownmore
       city/landmarks/downtowntowers
       city/landmarks/timessquare-avenues
+      city/landmarks/motorrow
       city/landmarks/sixthavenue
       city/landmarks/sidestreets
       city/landmarks/garment
