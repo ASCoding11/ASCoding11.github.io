@@ -146,6 +146,7 @@
     'Lost them over the roofs. {p}.': 'Lo hemos perdido por los tejados. {p}.',
     'Break the window: quick, but loud': 'Rompe la ventanilla: rápido, pero ruidoso',
     'Hit: break the window. Quick, but loud': 'Golpear: rompe la ventanilla. Rápido, pero ruidoso',
+    'Get ashore, or they’ll haul you in!': '¡Sal del agua o te suben a bordo!',
     'Robber': 'Ladrón',
     'Big Robber': 'Ladrón grande'
   });

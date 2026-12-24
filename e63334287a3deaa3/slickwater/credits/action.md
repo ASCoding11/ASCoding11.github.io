@@ -204,3 +204,18 @@ Corners where nothing gives cover within four steps on three sides or more (`tes
 - A shop with one big pane used to break across its own door. Now a pane ends at the door: left, right, or the light over it.
 - SoHo's shop windows (the panes of js/city/shops.js, also in many hand-made houses) were stone to a bullet: no pane was ever found there. Now 148 of 148 tried on Greene Street are glass, crack and go.
 - Test: `PART=glass,iron tests/scars-check.js`.
+
+## A chase that ends in the river (`js/police.js` `harbor`, `eyes`, `X.nab`; `js/shore.js`; `tests/swim-check.js`)
+- Before: jump in, tread water, and City Patrol was gone after 42 to 56 s, every time, with no boat. Now, from two stars on, a patrol boat comes after 10 s in the water. It arrests whoever lets it lie within 6.5 m for 2.5 s, and says so first: "Get ashore, or they'll haul you in!"
+- Played: treading water, arrested after 28 to 43 s; swimming on along the shore, after 38 to 46 s; ashore in time, free of the boat. At one star no boat comes.
+- Drifting past the limit with City Patrol after you ends in an arrest, not in a free lift to dry land. Without them the harbour launch still sets you ashore.
+- Not good yet: officers on the shore don't come down to the water's edge to wait for a swimmer.
+
+## Shoot-outs in known places (`tests/places-check.js`)
+Five guards at 12 to 24 m, once hiding, once shooting with a mouse-like aim. Numbers from Low.
+- **The High Line**: its deck didn't tell the walking grid that people stand on it, so guards up there planned their way along the street nine metres below, and there was no cover at all. One word in `js/city/landmarks/uptown.js` (`deck: true`): 44 places for cover, guards use them for two thirds of the fight.
+- **Piers under every raised road** (Park Avenue at Grand Central, the West Side, the FDR; `legs` in `js/city/bridges.js`) were painted air: you walked and shot through them. Now solid, except where one stands in a lane.
+- **Cover** (`js/inside.js`): what is taller than 3.5 m or up to 16 m long and isn't a house counts too: monuments, piers, the red steps. Times Square: nearest cover from 13 to 16 m down to 3 to 6.
+- **Washington Square**: the plaza is as open as the real one, the nearest cover 17 to 22 m away. A fight there starts badly for whoever stands in the middle.
+- SoHo and Mott Street: parked cars, cover within 3 m on every side. A player who hides behind one car and never moves loses 180 to 280 health in 25 s there, because guards come round it.
+- Grand Central's main hall can't be entered, and the closed station and the whispering arch are only there in their missions.
