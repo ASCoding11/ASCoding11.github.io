@@ -54,6 +54,8 @@
     'More of them in the garden. They can\'t see through smoke: throw it, then cross.': 'Hay más en el jardín. No ven a través del humo: lánzalo y cruza.',
     'He is right on top of the tower. Step back a good way and you will have a shot at him.': 'Está en lo alto de la torre. Aléjate bastante y podrás dispararle.',
     'Goals and medals: {a} of {b}': 'Metas y medallas: {a} de {b}',
+    'Assignment of the day': 'Encargo del día', 'Win a silver medal or better.': 'Consigue una medalla de plata o mejor.', 'Done today': 'Cumplido hoy', 'The same for everybody, until midnight': 'El mismo para todos, hasta medianoche',
+    '{n} days in a row': '{n} días seguidos', 'Not yet': 'Todavía no',
     'He is signalling: stop him': 'Está haciendo señales: detenlo', 'No signal: well done': 'Sin señal: bien hecho', 'Lamp': 'Farol', 'He is signalling: {n} s': 'Está haciendo señales: {n} s',
     'One of them has a lamp. If he signals to their boat, more of them will come. Leave Nora at the lock and stop him.': 'Uno de ellos lleva un farol. Si hace señales a su barco, vendrán más. Deja a Nora con el candado y detenlo.',
     'He has signalled: two more are coming': 'Ha hecho la señal: vienen dos más', 'Another signal, and two more of them.': 'Otra señal, y dos más.',

@@ -235,7 +235,7 @@
   function unmark(g) { if (g.mark) { g.mark = false; g.callT = 0; } }
   function seek(m, g, dt) {
     var tl = m.tl, c = tl.nora, p = G.player, d, mv;
-    if (g.state !== 'idle' && g.state !== 'patrol' || g.mode !== 'hold' && loud(g)) return drop(m, g);
+    if (g.state !== 'idle' && g.state !== 'patrol' || g.mode !== 'hold' && !g.deaf && loud(g)) return drop(m, g);
     g.state = 'idle'; g.aware = 0; g.sees = false; g.actor._up = null; g.lt += dt; g.gaze = 0;
     if (g.mode === 'call') {   // he has seen her: he stands, points and says so
       g.speed = M.approach(g.speed, 0, 10, dt); look(g, c.pos, dt); g.t += dt; mark(g, Math.max(0.02, 1 - g.t / CALL)); if (g.t >= CALL) { g.mode = 'chase'; g.t = g.out = g.reach = 0; g.path = null; } return;
@@ -264,7 +264,7 @@
     if (flat(g.pos, g.home) > 1 && !(g.stuckT > 3)) { mv = RP.AI.goTo(g, g.home.x, g.home.z, dt); RP.AI.moveBody(g, mv.dx, mv.dz, 1.6, dt, true); return; }
     g.speed = M.approach(g.speed, 0, 8, dt); if (g.looks) g.yaw = M.approachAngle(g.yaw, g.looks[Math.floor(g.lt / 4.6) % g.looks.length], 1.8, dt); else g.yaw += Math.sin(g.lt * 0.7) * 0.5 * dt;
   }
-  function giveUp(m, g) { if (m.tl.after === g) { m.tl.after = null; m.tl.meter = 0.25; m.tl.safe = G.time + 2.5; } unmark(g); g.blind = G.time + 20; g.mode = 'post'; g.path = null; g.stuckT = 0; g.sent = false; if (g.plain) { g.seeks = false; g.brain = null; } }
+  function giveUp(m, g) { if (m.tl.after === g) { m.tl.after = null; m.tl.meter = 0.25; m.tl.safe = G.time + 2.5; } unmark(g); g.blind = G.time + 20; g.mode = 'post'; g.path = null; g.stuckT = 0; g.sent = g.deaf = false; if (g.plain) { g.seeks = false; g.brain = null; } }
   // he is sure it is her
   function spotted(m, g, how) {
     var tl = m.tl; if (tl.after || tl.captor || m.losing) return; if (!g.brain) { if (!g.seeks) g.plain = true; RP.AI.release(g); g.state = 'idle'; g.sus = null; g.act = null; g.path = null; g.crouch = 0; hunter(m, g, 'call'); }
@@ -276,7 +276,7 @@
     m.own.caught++; tl.total = tl.clock = tl.called ? LATE[RP.settings.difficulty] || LATE.normal : RP.settings.difficulty === 'hard' ? HARD : CLOCK; if (RP.Goals.lose) RP.Goals.lose('safe');
     var P = G.player.pos, best = null, bs = -1e9; OUTS.forEach(function (o) { var d = flat(o, g.pos); if (d < 14 || d > 75) return; var s = flat(o, P) - d * 0.4; if (s > bs) { bs = s; best = o; } }); g.to = best;
     RP.Audio.ui('alert'); RP.HUD.objective('Free Nora', 'Stop the man who has her: from behind, with your fists, or any way you like.'); say('Nora: Let go! I have not finished the wages!', 3); once(m, 'held', function () { radio(m, 2.6, 'Radio: They have her. He is walking her to a car. Stop him.', 4, true); });
-    g.sent = false;
+    g.sent = g.deaf = false;
   }
   function free(m) {
     var tl = m.tl, c = tl.nora; tl.captor = null; c.alive = true; c.mode = 'come'; c.pos.y = floor(c.pos.x, c.pos.z, c.pos.y); c.path = null; c.stuckT = 0; tl.trail.length = 0; tl.meter = 0; tl.safe = G.time + 6; progress(m); restore(m); RP.Audio.ui('ok');
@@ -297,13 +297,13 @@
     if (!up || tl.after) { if (!tl.after) tl.meter = Math.max(0, tl.meter - dt * 0.2); tl.spied = null; return; }
     if ((tl.eT -= dt) <= 0) {
       tl.eT = 0.1; tl.spy = 0; tl.spied = null; c.vis = c.low ? 0.6 : 1; c.stealth = c.low; c.aiming = c.fireHeld = false;
-      G.guards.forEach(function (g) { if (!calm(g) || g.mode === 'lamp' || g.blind > G.time || far(g.pos, c.pos) > 20 || Math.abs(g.pos.y - c.pos.y) > 6) return; var k = RP.AI.sight(g, c); if (k > tl.spy) { tl.spy = k; tl.spied = g; } });
+      G.guards.forEach(function (g) { if (!calm(g) || g.mode === 'lamp' || g.blind > G.time || loud(g) || far(g.pos, c.pos) > 20 || Math.abs(g.pos.y - c.pos.y) > 6) return; var k = RP.AI.sight(g, c); if (k > tl.spy) { tl.spy = k; tl.spied = g; } });
       if (G.time < tl.safe) { tl.spy = 0; tl.spied = null; }
     }
     if (tl.spied) { tl.meter = Math.min(1, tl.meter + (0.16 + tl.spy * 0.95) * dt); tl.rise = true; if (tl.meter >= 1) spotted(m, tl.spied); } else tl.meter = Math.max(0, tl.meter - dt * 0.16);
     // in a fight one of them may go for her, if you leave her on her own
     if (RP.Alert.level > 0 && RP.AI.squad.on) {
-      tl.fight = (tl.fight || 0) + dt; if (tl.fight > 14 && far(c.pos, G.player.pos) > 6.5) { var b = null, bd = 26; G.guards.forEach(function (g) { var d = far(g.pos, c.pos); if (g.alive && !g.down && !g.ty.stay && !(g.stagger > 0) && d < bd && far(g.pos, G.player.pos) > 7 && W.los(g.pos.x, g.pos.y + 1.6, g.pos.z, c.pos.x, c.pos.y + 1.2, c.pos.z)) { bd = d; b = g; } }); tl.fight = b ? -8 : 11; if (b) { b.seeks = false; spotted(m, b); } }
+      tl.fight = (tl.fight || 0) + dt; if (tl.fight > 14 && far(c.pos, G.player.pos) > 6.5) { var b = null, bd = 26; G.guards.forEach(function (g) { var d = far(g.pos, c.pos); if (g.alive && !g.down && !g.ty.stay && !(g.stagger > 0) && d < bd && far(g.pos, G.player.pos) > 7 && W.los(g.pos.x, g.pos.y + 1.6, g.pos.z, c.pos.x, c.pos.y + 1.2, c.pos.z)) { bd = d; b = g; } }); tl.fight = b ? -8 : 11; if (b) { b.seeks = false; b.deaf = true; spotted(m, b); } }
     } else tl.fight = Math.min(tl.fight || 0, 8);
   }
 

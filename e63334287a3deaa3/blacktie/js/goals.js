@@ -62,19 +62,19 @@
     RP.save.goals[m].push(id); fresh.push(id); RP.writeSave(); return true;
   }
   function say(line, g) { RP.emit('toast', RP.t(line, { g: RP.t(g.say || g.text) })); }   // (say: a shorter one for the line in play)
-  function earn(id) { var g = here(id); if (g && !lost(id) && put(st.m.id, id)) say('Goal earned: {g}', g); }
+  function earn(id) { var g = here(id); if (g && !lost(id) && st.did.indexOf(id) < 0) st.did.push(id); if (g && !lost(id) && put(st.m.id, id)) say('Goal earned: {g}', g); }
   function lose(id) { var g = here(id); if (!g || lost(id)) return; st.lost.push(id); if (!own(st.m.id, id)) say('Goal lost: {g}', g); }
 
   // ------------------------------------------------------------------ the run (main.js): start, checkpoint, every step, the end
   G.start = function (m, was) {
     var k = was && obj(was.goals) ? was.goals : null, L = LIST[m.id] || [], from = !!was || m.from > 0, n = function (v) { return typeof v === 'number' && v > 0 && isFinite(v) ? v : 0; };
-    st = { m: m, lost: [], alarm: false, close: 0, kinds: [], among: 0, blast: null };
+    st = { m: m, lost: [], did: [], alarm: false, close: 0, kinds: [], among: 0, blast: null };
     if (!from) { fresh = []; return; }
     if (!k || !Array.isArray(k.lost)) st.lost = L.filter(function (g) { return g.end; }).map(function (g) { return g.id; });
-    else { st.lost = k.lost.filter(function (id) { return L.some(function (g) { return g.id === id; }); }); st.alarm = k.alarm === true; st.close = n(k.close); if (Array.isArray(k.kinds)) st.kinds = k.kinds.filter(function (s) { return typeof s === 'string'; }); }
+    else { st.lost = k.lost.filter(function (id) { return L.some(function (g) { return g.id === id; }); }); if (Array.isArray(k.did)) st.did = k.did.filter(function (id) { return L.some(function (g) { return g.id === id; }); }); st.alarm = k.alarm === true; st.close = n(k.close); if (Array.isArray(k.kinds)) st.kinds = k.kinds.filter(function (s) { return typeof s === 'string'; }); }
   };
   // (an alarm still going at a checkpoint is not remembered: the retry starts in the quiet, and that would be losing them for nothing)
-  G.keep = function () { return st ? { lost: st.lost.slice(), alarm: st.alarm && RP.Alert.level === 0, close: st.close, kinds: st.kinds.slice() } : null; };
+  G.keep = function () { return st ? { lost: st.lost.slice(), did: st.did.slice(), alarm: st.alarm && RP.Alert.level === 0, close: st.close, kinds: st.kinds.slice() } : null; };
   G.step = function (dt) {
     var m = RP.G.mission, p = RP.G.player; if (!st || st.m !== m || RP.G.over || !p.alive) return;
     var x = p.pos.x, z = p.pos.z;
@@ -110,6 +110,11 @@
   }
   function head(id) { return LIST[id].length > 1 ? 'Extra goals' : 'Extra goal'; }
   function fill(el, id, where) { el.hidden = !LIST[id]; el.innerHTML = LIST[id] ? '<div class="ghead">' + head(id) + '</div>' + rows(id, where) : ''; }
+  // was it done in this very run, however often before (the assignment of the day, day.js)
+  G.did = function (id, won) {
+    var g = st && st.m === RP.G.mission && (LIST[st.m.id] || []).filter(function (g) { return g.id === id; })[0]; if (!g) return false;
+    return g.end ? won && !lost(id) : id === 'lose' ? won && st.alarm && RP.Alert.level === 0 : st.did.indexOf(id) >= 0;
+  };
   G.card = function (id) { return LIST[id] ? '<span class="goals"><span class="ghead">' + head(id) + '</span>' + rows(id) + '</span>' : ''; };
   G.paused = function () { fill(document.getElementById('pGoals'), RP.G.mission.id, 'pause'); };
   G.finished = function (won) {
