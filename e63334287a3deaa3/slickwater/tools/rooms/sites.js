@@ -20,8 +20,8 @@ for (let i = 0; i < count; i++) { const tx = V.getInt8(o), tz = V.getInt8(o + 1)
 console.log(L.length, 'shops of these kinds'); const good = [], why = {};
 // the bridges are shut: a shop past the line in the river would never have a customer (R.over in js/city/roads.js)
 const EDGE = JSON.parse('[' + fs.readFileSync(D + 'js/city/roads.js', 'utf8').match(/var EDGE = \[([\s\S]*?)\]/)[1] + ']'), over = (x, z) => { let i = 0; const n = EDGE.length - 4; while (i < n && z > EDGE[i + 2]) i += 2; const t = Math.max(0, Math.min(1, (z - EDGE[i]) / (EDGE[i + 2] - EDGE[i]))); return x - EDGE[i + 1] - (EDGE[i + 3] - EDGE[i + 1]) * t; };
-// hand-made houses that only clear their ground when you come near, so that cuts.json doesn't know them (tests/rooms-corner.js finds them: 'a hand-made house stands there')
-const NEAR = [[1877.26, 4187.1]];
+// hand-made houses that only clear their ground when you come near, so that cuts.json doesn't know them (tests/rooms-corner.js finds them: 'a hand-made house stands there'), and places where a neighbour's walls run through the back room (its 'backroom':0)
+const NEAR = [[1877.26, 4187.1], [1038.35, -947.08], [1607.5, 892.46], [-869.07, 222.67]];
 const no = (w) => { why[w] = (why[w] || 0) + 1; return false; };
 function fits(s) {
   const [, W, deep, H] = PACKS[s.p]; if (s.w < W + .05 || s.w > W + 1.9) return no('width'); const t = tile(s.k); if (!t) return no('tile'); if (over(s.x, s.z) > -20) return no('across'); if (NEAR.some(q => Math.hypot(q[0] - s.x, q[1] - s.z) < 12)) return no('near');
