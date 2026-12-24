@@ -11,3 +11,5 @@ Where lots, courts and piers lie (`assets/yards/lots.json`) is worked out by too
 The Hudson greenway by the cruise terminal, West 46th to 54th Street (js/sets/terminal.js): what stands there, how high and which color, was looked up in street photos by motocultrice and iragersh1 (Panoramax, May 2024, CC BY-SA 4.0). They were looked at only: no part of a photo is in the game.
 
 Which lots are green (`assets/yards/green.json`) is measured by tools/yards/green.py from the National Agriculture Imagery Program's flights over New York and New Jersey, 2019 to 2024 (U.S. Department of Agriculture, public domain). Bigger lots were looked at in the same pictures one by one (tools/yards/seen.json). No picture is in the game.
+
+- **The railway's open cut west of Tenth Avenue** (`js/city/railcut.js`): depths, banks and the service ramp measured in NOAA's laser scan "2017 NYC Topobathy Lidar" (public domain); which blocks are still open today seen in New York State's aerial photograph of 2024. Looked at and measured only, no picture is in the game.

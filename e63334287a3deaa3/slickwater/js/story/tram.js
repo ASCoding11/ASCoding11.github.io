@@ -3,7 +3,7 @@
  * glass; this takes one of them, hides it and hangs an open one with a floor in its place, which follows it along the cable and carries whoever
  * is in it. You can walk about in it and look out; you can't fall out.
  *
- *   A.on(x)      the first cabin sets off at x (1402 Manhattan, 1571 the first tower, 2262 the second, 2308 the island), going east
+ *   A.on(x)      the first cabin sets off at x (1402 Manhattan, 1582 the first tower, 1900 the second, 2260 the third, 2337 the island), going east
  *   A.at(name)   a spot in it: me mara odell nell (null: the middle)      A.x  how far it is      A.off()  away, and the city has its cabin back
  *
  * Without a picture (the tests' stand-in for the world) only the spots are there.
@@ -24,7 +24,7 @@
       b(0, 0, s * hz, L, 0.86, 0.07, RED); b(0, 0.86, s * hz, L, 0.05, 0.11, DARK); b(0, 2.1, s * hz, L, 0.26, 0.07, RED); b(s * hx, 0, 0, 0.07, 0.86, WD, RED); b(s * hx, 0.86, 0, 0.11, 0.05, WD, DARK); b(s * hx, 2.1, 0, 0.07, 0.26, WD, RED);
       for (i = 0; i <= 4; i++) b(-hx + i * L / 4, 0.86, s * hz, 0.08, 1.3, 0.08, DARK); b(s * hx, 0.86, 0, 0.08, 1.3, 0.08, DARK); b(0, 2.02, s * 0.75, L * 0.86, 0.035, 0.035, '#c9ccc8'); for (i = -2; i <= 2; i++) b(i * 1.3, 2.02, s * 0.75, 0.03, 0.34, 0.03, '#c9ccc8');
       b(s * (hx - 0.3), 0.42, 0, 0.42, 0.06, WD * 0.74, '#8d9296'); b(s * (hx - 0.3), 0, 0, 0.3, 0.42, WD * 0.6, DARK); b(s * 0.9, 2.7, 0, 0.14, 4.6, 0.14, DARK); b(0, 2.3, s * 0.55, L * 0.7, 0.035, 0.16, '#fff3d8');
-    }); b(0, 7.2, 0, 5.6, 0.35, 1.5, DARK);
+    }); b(0, 7.1, 0, 3, 0.3, 0.5, DARK); [-1, 1].forEach(function (s) { b(0, 7.3, s * 2.2, 6.2, 0.3, 0.3, DARK); b(s * 1.3, 7.1, 0, 0.34, 0.3, 4.6, DARK); });
     var P = [], N = [], C = [], col = new THREE.Color(); B.forEach(function (q) { var u = new THREE.BoxGeometry(q[3], q[4], q[5]), p = u.attributes.position, n = u.attributes.normal, ix = u.index, k; col.set(q[6]).multiplyScalar(0.55); for (k = 0; k < ix.count; k++) { var v = ix.getX(k); P.push(p.getX(v) + q[0], p.getY(v) + q[1] + q[4] / 2, p.getZ(v) + q[2]); N.push(n.getX(v), n.getY(v), n.getZ(v)); C.push(col.r, col.g, col.b); } u.dispose(); });
     geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
     mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.05 }); g = new THREE.Mesh(geo, mat); g.name = 'story-tram'; g.castShadow = g.receiveShadow = true; g.frustumCulled = false; RP.R.scene.add(g);
