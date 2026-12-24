@@ -361,6 +361,7 @@
       placesound
       nearsound
       signature
+      roomsound
       passers
       motor
       music

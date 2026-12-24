@@ -94,6 +94,20 @@
       J.push(function () { ever(d, 50, 190, 0.7); }); J.push(function () { ever(d, 300, 1100, 0.12); }); [0.3, 1.2, 2.9, 3.6, 5.2, 6.1, 6.7, 8.5, 9.9, 10.6, 12.2, 13.4, 14.1, 15.7, 16.6].forEach(function (a, i) { J.push(function () {
         var heavy = i % 5 === 3, v = 0.6 + 0.4 * Math.abs(Math.sin(i * 1.9)), t = a + 0.55; mix(d, a, air(1.4, 260, 1500, 0.55 * v, 0.6, 0.75)); [0, 0.11 + i % 4 * 0.012].concat(heavy ? [0.42, 0.53] : []).forEach(function (o) { mix(d, t + o, knock(heavy ? 58 : 74, 0.075, (heavy ? 1 : 0.75) * v)); mix(d, t + o, knock(176, 0.03, 0.28 * v, 0.4)); }); if (heavy) mix(d, a, air(2, 60, 240, 0.9, 0.7, 1)); }); });
     }],
+    cart: [14, function (d, J) {           // a food cart: the little generator under the counter, onions in fat on a steel plate, the scraper, tongs, a lid
+      J.push(function () { drone(d, 57, 0.2, 3.1); drone(d, 114, 0.15, 3.1); drone(d, 228, 0.05, 6.2); ever(d, 90, 420, 0.3); }); J.push(function () { ever(d, 3200, 9000, 0.3); });
+      for (var k = 0; k < 14; k++) (function (k) { J.push(function () { for (var i = 0; i < 26; i++) mix(d, k + rnd(0, 1), air(rnd(0.004, 0.02), 2600, 9800, rnd(0.15, 0.7), 0.001, 0.004)); }); })(k); [2.4, 3.1, 8.8, 9.4, 10].forEach(function (a) { J.push(function () { mix(d, a, air(0.3, 1700, 5200, 0.42, 0.05, 0.12)); mix(d, a + 0.3, bar(1150, 0.05, 0.16)); }); });
+      J.push(function () { [5.2, 5.38, 12.1].forEach(function (a) { mix(d, a, bar(2350, 0.04, 0.22)); }); mix(d, 11.2, bar(690, 0.2, 0.3)); });
+    }],
+    clapping: [6.5, function (d, J) {      // twenty-six pairs of hands, no two alike: they start one after another, and the last ones stop alone
+      for (var k = 0; k < 26; k++) (function (k) { J.push(function () { var t = 0.05 + rnd(0, 0.55), end = rnd(3.4, 6), f = rnd(620, 1500), gap = rnd(0.19, 0.29), v = rnd(0.4, 1), hollow = rnd(0.35, 0.7); while (t < end) { mix(d, t, knock(f * rnd(0.94, 1.06), 0.0055, 0.5 * v * Math.min(1, (end - t) / 0.8 + 0.25), hollow)); t += gap * rnd(0.9, 1.12); } }); })(k);
+    }],
+    curtain: [3.4, function (d, J) {       // velvet on its way up: cloth that drags over boards, rings on a rail, and somebody at a wheel
+      J.push(function () { mix(d, 0.05, air(3.1, 180, 1500, 0.8, 0.5, 1.1)); mix(d, 0.2, air(2.6, 2200, 5600, 0.16, 0.6, 1)); }); J.push(function () { for (var i = 0; i < 24; i++) mix(d, 0.2 + i * 0.105 + rnd(0, 0.02), knock(rnd(330, 420), 0.007, 0.13, 0.3)); mix(d, 2.95, knock(82, 0.06, 0.5)); });
+    }],
+    whisper: [4.6, function (d, J) {       // no words, only the breath of them: fourteen syllables in three groups
+      [0.1, 0.32, 0.5, 0.68, 0.95, 1.5, 1.66, 1.86, 2.02, 2.24, 2.8, 3.02, 3.26, 3.5].forEach(function (a, i) { J.push(function () { var b = [[500, 1500], [1100, 2600], [1900, 3300]][i * 5 % 3]; mix(d, a, air(0.17, b[0], b[1], 0.8, 0.035, 0.09)); if (i % 3 === 1) mix(d, a + 0.12, air(0.1, 4200, 8800, 0.5, 0.03, 0.05)); }); });
+    }],
     court: [18, function (d, J) {          // the Cage at West 4th: a ball on asphalt, soles that squeak, the board, a net of chain, and somebody who wants it passed
       function dribble(a, n, gap) { for (var i = 0; i < n; i++) (function (t) { J.push(function () { mix(d, t, knock(112, 0.045, 0.75)); mix(d, t, air(0.06, 700, 3800, 0.45, 0.002, 0.05)); mix(d, t + 0.004, knock(390, 0.02, 0.2)); }); })(a + i * gap + rnd(-0.015, 0.015)); }
       function chain(a) { J.push(function () { for (var i = 0; i < 16; i++) mix(d, a + i * 0.03 + rnd(0, 0.02), bar(rnd(2600, 5200), 0.05, 0.13 * (1 - i / 20))); }); }
@@ -125,7 +139,7 @@
   S.make = function (name) { var q = build(name); work(1e9); return Promise.resolve(q.b); }; S.names = Object.keys(PIECE); S.tone = function (k, f) { return ({ string: string, key: key, bow: function (f, l, a) { return bow(f, f, l, a); } })[k](f, 1.2, 0.4); };
 
   // ------------------------------------------------------------------ where: [how far it carries, loudness, ref m, how dull (Hz; behind a window or a wall)]
-  var HOW = { guitar: [70, 0.62, 6, 9000], erhu: [120, 0.6, 9, 9000], cleaver: [36, 0.5, 5, 5200], sewing: [48, 0.85, 8, 5600], piano: [48, 0.8, 8, 2400], plates: [80, 0.85, 8, 9000], crickets: [40, 0.23, 8, 9000], ferry: [240, 1, 26, 9000], crew: [120, 0.62, 10, 9000], plant: [45, 0.55, 7, 1500], draught: [11, 0.26, 2.5, 9000], deck: [75, 0.8, 13, 1500], viaduct: [48, 0.62, 8, 2600], court: [110, 0.7, 9, 9000], pipes: [22, 0.3, 4, 5200], shore: [60, 0.4, 9, 9000], arena: [95, 0.7, 16, 780], meadow: [40, 0.3, 8, 11000] };
+  var HOW = { guitar: [70, 0.62, 6, 9000], erhu: [120, 0.6, 9, 9000], cleaver: [36, 0.5, 5, 5200], sewing: [48, 0.85, 8, 5600], piano: [48, 0.8, 8, 2400], plates: [80, 0.85, 8, 9000], crickets: [40, 0.23, 8, 9000], ferry: [240, 1, 26, 9000], crew: [120, 0.62, 10, 9000], plant: [45, 0.55, 7, 1500], draught: [11, 0.26, 2.5, 9000], deck: [75, 0.8, 13, 1500], viaduct: [48, 0.62, 8, 2600], cart: [24, 0.42, 2.6, 9000], court: [110, 0.7, 9, 9000], pipes: [22, 0.3, 4, 5200], shore: [60, 0.4, 9, 9000], arena: [95, 0.7, 16, 780], meadow: [40, 0.3, 8, 11000] };
   var want = {}; function put(name, x, y, z, v, alone) {      // alone: nobody is drawn there, so it is never heard from close by, only from round the corner
     var d = Math.hypot(x - S.x, z - S.z), H = HOW[name], g = v * Math.min(1, (H[0] - d) / (H[0] * 0.35)); if (alone) g *= Math.max(0, Math.min(1, (d - alone) / 6)); if (g > 0.02 && !(want[name] && want[name].v > g)) want[name] = { x: x, y: y, z: z, v: Math.min(1, g) };
   }
@@ -139,6 +153,7 @@
     if (dry) { put('court', 301, 1, 3231, span(h, 10, 22.8) * (h > 15 || f.rest ? 1 : 0.6), 13); put('guitar', 577, 0.8, 3099, span(h, 11, 22.5), 9); put('erhu', 1203, 0.9, 4675, span(h, 9, 19.5), 11); if (!(RP.PlaceSound && RP.PlaceSound.drummer && RP.PlaceSound.drummer.on)) put('crew', 23, 0.6, -52, span(h, 11, 23.8), 11); }
     var gx = x + 185.3, gz = z - 1041.05, gd = Math.hypot(gx, gz) || 1; if (gd < 170 && RP.CitySound.game && RP.CitySound.game()) put('arena', -185.3 + gx / gd * 65, 3, 1041.05 + gz / gd * 65, span(h, 19.3, 22.3));      // (through the wall nearest to you)
     if (f.water > 0.5 && low) { var N = RP.Sea && RP.Sea.land, q, m, u; for (m = 8; N && m < 60; m += 8) { for (q = 0, u = -1; q < 12 && u < 0; q++) if (!N(x + Math.cos(q * 0.524) * m, z + Math.sin(q * 0.524) * m)) u = q * 0.524; if (u >= 0) { put('shore', x + Math.cos(u) * m, 0, z + Math.sin(u) * m, 1); break; } } }
+    var K = RP.Outings && RP.Outings.CARTS, m2; for (m2 = 0; low && K && m2 < K.length; m2++) if (K[m2].a) put('cart', K[m2].a.x, 1, K[m2].a.z, 1);      // (the open ones that are drawn: js/outings.js)
     put('ferry', 1016, 1, 6668, h > 1 && h < 5 ? 0.35 : 1); if (!low) return want;
     var N2 = RP.Roads && RP.Roads.near ? RP.Roads.near(x, z, 70) : [], j; for (j = 0; j < N2.length; j++) { g = N2[j].e.deck; if (!g || !/^(brooklyn|manhattan|williamsburg|queensboro|viaduct)$/.test(g.style)) continue; RP.Roads.at(N2[j].e, N2[j].s, 0, _q); if (_q.y - y > 2.5) { put(g.style === 'viaduct' ? 'viaduct' : 'deck', _q.x, _q.y, _q.z, g.style === 'viaduct' ? 0.5 + 0.5 * Math.min(1, f.cars) : 0.3 + 0.7 * Math.min(1, f.cars)); break; } }
     if (air_ === 'china') house('cleaver', x, z, 1.4, 58, span(h, 8, 21.5) * (f.canal ? 0.3 : 1)); if (V === 'Garment District') house('sewing', x, z, 9, 62, span(h, 7.5, 18.5) * (f.rest ? 0.25 : 1));
@@ -155,6 +170,12 @@
   function pos(p, q, s) { var t = A.ctx.currentTime; if (p.positionX) { p.positionX.setTargetAtTime(q.x, t, s); p.positionY.setTargetAtTime(q.y, t, s); p.positionZ.setTargetAtTime(q.z, t, s); } else p.setPosition(q.x, q.y, q.z); }
   function loop(b, H) { var c = A.ctx, s = c.createBufferSource(), g = c.createGain(), f = c.createBiquadFilter(), p = c.createPanner(); s.buffer = b; s.loop = true; g.gain.value = 0; f.type = 'lowpass'; f.frequency.value = H[3]; p.panningModel = 'equalpower'; p.distanceModel = 'inverse'; p.refDistance = H[2]; p.rolloffFactor = 1.1; s.connect(f); f.connect(g); g.connect(p); p.connect(A.bus.amb); s.start(0, Math.random() * b.duration); return { s: s, g: g, f: f, p: p, x: 1e9, z: 0 }; }
   function stop(l) { try { l.s.stop(); } catch (e) {} l.p.disconnect(); }
+  // one that is heard once and not round and round: made ready ahead, then played from one spot. false: not ready yet
+  S.ready = function (name) { var q = build(name); q.idle = 0; return !q.left; };
+  S.once = function (name, at, v, o) {
+    if (!A.ok || !S.ready(name)) return false; o = o || {}; var c = A.ctx, s = c.createBufferSource(), g = c.createGain(), p = c.createPanner(), e = o.rev && A.echo && A.echo(), w; s.buffer = made[name].b; s.playbackRate.value = rnd(0.96, 1.04); g.gain.value = v; p.panningModel = 'equalpower'; p.distanceModel = 'inverse'; p.refDistance = o.ref || 4; p.rolloffFactor = 1;
+    if (p.positionX) { p.positionX.value = at.x; p.positionY.value = at.y; p.positionZ.value = at.z; } else p.setPosition(at.x, at.y, at.z); s.connect(g); g.connect(p); p.connect(A.bus.amb); if (e) { w = c.createGain(); w.gain.value = o.rev; g.connect(w); w.connect(e); } s.onended = function () { g.disconnect(); p.disconnect(); if (w) w.disconnect(); }; s.start(); return true;
+  };
   S.stop = function () { for (var k in on) stop(on[k]); on = {}; S.now = {}; }; S.playing = function () { return Object.keys(on); };
   RP.sys.add('signature', { order: 92.7, clear: function () { S.stop(); }, frame: function (dt, sdt, live) { if (!live || !A.ok || !A.ready) return; if (jobs.length) work(2.5); S.acc = (S.acc || 0) + dt; if (S.acc < 0.33) return; var d = S.acc, c = RP.R.camera.position; S.acc = 0; S.tick(c.x, c.y, c.z, d); } });
 })();

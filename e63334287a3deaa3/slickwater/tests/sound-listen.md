@@ -19,6 +19,7 @@ Twelve things, the most doubtful first:
 12. **Rooms.** Until now every shop sounded like the open street. Is it too quiet inside now? Stand behind the clock at Grand Central: is the tick too loud?
 13. New, all made in code, so your ears decide: under the Manhattan Bridge on Division Street (do the tyres sing, or drone?); the courts at West 4th Street and Sixth Avenue about 6 pm (a ball game, or just knocking?); inside the brownstone at 7 am (steam pipes that knock); any shopping street at 8 am (roll gates going up: too many?).
 14. South Street under the FDR Drive: cars rush over your head and thump at the joints. Is it a road, or drums? Do your own steps echo off the lid? And West 37th Street at 11 am: are the sewing machines sewing machines?
+15. The Monarch on 44th Street, take a seat: is the applause hands, or rain on a roof? Does the curtain sound like cloth? Grand Central, the low hall, "Whisper into the corner": is it a whisper? And beside a hot dog cart: is that a grill?
 
 &nbsp;
 
