@@ -7,12 +7,12 @@
  *   W=844 H=390 TOUCH=1 a phone, EVERY=20 a picture every 20 s of the game,
  *   the step can be given by its name; FAIL=8 loses it once after 8 s (the hints after a first loss),
  *   FRESH=1 the very first minutes of a new game, as it starts by itself; FREE=60 goes on for a minute after the end,
- *   Q=medium (it plays on Low otherwise), GREED=all everything there is to take, ES=1 in Spanish, LOOK=1 watches for words cut off, over each other or still in English,
+ *   STREAM=/tmp/now.txt what it finds, line by line while it still plays, Q=medium (it plays on Low otherwise), GREED=all everything there is to take, ES=1 in Spanish, LOOK=1 watches for words cut off, over each other or still in English,
  *   OUT=/tmp/shots/ (pictures, one a step), MAX=600 s of the game, V=1 prints what is said, TRIES=0 stops at the first loss (3: it tries again from the checkpoint, like a player), PICK=1,0 the answers to give, FLAGS=bestcards,decoyvan what earlier missions left behind, PLAN=quiet the way chosen before, TRACE=tail how that car is driving, every 5 s
  */
 const { chromium } = require('playwright'), path = require('path'), E = process.env, [id, from] = process.argv.slice(2), OUT = E.OUT || '/tmp/story_';
 async function run(b, at, max) {
-  let wrecked = false, failed = false; const out = [], errs = [], c = await b.newContext({ viewport: { width: +(E.W || 960), height: +(E.H || 540) }, ...(E.TOUCH ? { hasTouch: true, isMobile: true } : {}) }), p = await c.newPage(); if (E.ES) await p.addInitScript(() => localStorage.setItem('lang:v1', 'es')); p.on('pageerror', e => errs.push(e.stack.slice(0, 500))); p.on('console', m => { if (m.type() === 'error' && !/en\.json|404/.test(m.text())) errs.push(m.text().slice(0, 400)); });
+  let wrecked = false, failed = false; const out = [], errs = []; if (E.STREAM) out.push = (...L) => { L.forEach(l => require('fs').appendFileSync(E.STREAM, l + '\n')); return Array.prototype.push.apply(out, L); }; const c = await b.newContext({ viewport: { width: +(E.W || 960), height: +(E.H || 540) }, ...(E.TOUCH ? { hasTouch: true, isMobile: true } : {}) }), p = await c.newPage(); if (E.ES) await p.addInitScript(() => localStorage.setItem('lang:v1', 'es')); p.on('pageerror', e => errs.push(e.stack.slice(0, 500))); p.on('console', m => { if (m.type() === 'error' && !/en\.json|404/.test(m.text())) errs.push(m.text().slice(0, 400)); });
   await p.goto(`http://localhost:${E.PORT || 8971}/e63334287a3deaa3/slickwater/?test&q=${E.Q || 'low'}`); await p.waitForFunction('window.__ready', null, { timeout: 400000 }); await p.addScriptTag({ path: path.join(__dirname, 'story-bot.js') });
   await p.evaluate(async ([id, at, pick, plan, flags, fresh, greed]) => {
     if (typeof at === 'string') at = RP.missions.list[id].steps.findIndex(s => s.id === at);

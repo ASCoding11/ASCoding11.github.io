@@ -160,7 +160,7 @@
     'Navy': 'Azul marino',
     'Camel': 'Camel',
     'Cream': 'Crema',
-    'Fire': 'Disparar', 'Jump': 'Saltar', 'Cover': 'Cubrirse', 'Hit': 'Golpear', 'Hold': 'Mantén', 'Throw': 'Lanzar', 'Sneak': 'Sigilo', 'Go': 'Acelerar', 'Brake': 'Frenar', 'Slide': 'Derrapar', 'Weapons': 'Armas',
+    'Fire': 'Disparar', 'Jump': 'Saltar', 'Cover': 'Cubrirse', 'Hit': 'Golpear', 'Hold': 'Mantén', 'Next': 'Seguir', 'Throw': 'Lanzar', 'Sneak': 'Sigilo', 'Go': 'Acelerar', 'Brake': 'Frenar', 'Slide': 'Derrapar', 'Weapons': 'Armas',
     // ---- HUD
     'New objective': 'Nuevo objetivo', 'Sneaking': 'Con sigilo', 'You lost them': 'Los perdiste', 'Guards searching': 'Los guardias te buscan', 'Guards on you': 'Guardias encima', 'City Patrol sees you': 'La patrulla te ve', 'City Patrol is looking': 'La patrulla te busca', 'You got away': 'Te escapaste', 'They remember': 'Se acuerdan', 'Your car': 'Tu auto', 'Your clothes': 'Tu ropa', 'Your face': 'Tu cara', 'A gun': 'Un arma', 'Your plate': 'Tu placa', 'A mask': 'Una máscara',
     'Takedown': 'Derribar', 'Get out': 'Bajar', 'Leave cover': 'Salir de la cobertura', 'Vault': 'Saltar', 'Not enough money': 'No te alcanza', 'Knocked out': 'Fuera de combate', 'You were knocked out': 'Te dejaron fuera de combate', 'They patched you up': 'Te curaron', 'It cost you ${n}': 'Te costó ${n}', 'mph': 'mph', 'km/h': 'km/h', 'kn': 'nudos',

@@ -405,14 +405,16 @@
     if (H.ask && H.ask.time) css(e.choice.firstChild.firstChild, 'width', (M.clamp(H.ask.left / H.ask.time, 0, 1) * 100).toFixed(1) + '%');
     // ---- prompts
     if (RP.touch) {
-      if (p.locked) useButton('', ''); else if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact, RP.Use.best && RP.Use.best.hold); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');   // (while a scene holds you it would do nothing)
+      cls(document.body, 'held', p.locked);   // (a scene holds you: the buttons that would do nothing go; js/talk.js moves it along)
+      if (p.locked) useButton('interact', RP.Talk && RP.Talk.scene() ? t('Next') : ''); else if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact, RP.Use.best && RP.Use.best.hold); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');   // (while a scene holds you it would do nothing)
       // with bare hands or a bat the big button hits, and shows it; the small one beside it would be the same (keeping low it is a whistle). At the wheel neither does anything
       if (H._fist !== !!d.melee) { H._fist = !!d.melee; H.tb.tFire.innerHTML = H.icon(d.melee ? 'melee' : 'fire') + (d.melee ? '<i>' + t('Hit') + '</i>' : ''); H.tb.tFire.setAttribute('aria-label', t(d.melee ? 'Hit' : 'Fire')); }
       cls(H.tb.tMelee, 'hide', d.melee && !p.stealth && p.state !== 'cover'); cls(H.tb.tFire, 'hide', d.melee && !!p.vehicle); cls(H.tb.tAim, 'hide', d.melee && !!p.vehicle);
       cls(H.tb.tReload, 'hide', d.melee); cls(H.tb.tThrow, 'hide', !tn); cls(H.tb.tStealth, 'lit', p.stealth); cls(H.tb.tCover, 'lit', p.state === 'cover'); cls(H.tb.tSwitch, 'hide', !H.maySwap()); cls(H.tb.tHorn, 'hide', !p.vehicle || !!(p.vehicle.ty.water || p.vehicle.ty.air));
     } else {
-      var pr = '';
-      if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
+      var pr = '', sc = p.locked && RP.Talk && RP.Talk.scene(); H.heldT = sc ? (H.heldT || 0) + dt : 0;
+      if (p.locked) pr = sc && H.heldT < 6 ? keyCap('interact') + t('Next') : '';   // (said for a moment at the start of a scene; the key goes on working)
+      else if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
       else if (H.interact) { var hold = RP.Use.best && RP.Use.best.hold; pr = (hold ? '<i class="hold">' + keyCap('interact') + '</i>' : keyCap('interact')) + esc(H.interact); if (hold) css(e.prompt, '--h', (RP.Use.held || 0).toFixed(3));   /* (held is a share already, 0 to 1) */ }
       else if (p.state === 'cover' && p.st < 3.5) pr = keyCap('cover') + t('Leave cover') + (p.cover && p.cover.low ? keyCap('jump') + t('Vault') : '');
       else if (!d.melee && !p.reload && inv.mag === 0 && inv.reserve > 0) pr = keyCap('reload') + t('Reload');

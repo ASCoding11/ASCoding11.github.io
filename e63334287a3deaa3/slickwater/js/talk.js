@@ -28,7 +28,7 @@
  *         RP.Talk.as.odell = actor   who that is in the world just now (its mouth moves, and you have to be near enough)
  *         RP.Talk.flag(name), .set(name, v)   what the scenes know · .forget(mission) when a mission is over
  *         RP.Talk.busy(min)  somebody is talking (at least that important: 0 bark, 1 chat, 2 story) · .hush() stops everything
- *         RP.Talk.ready(mission) loads its voices · .skip() goes to the next line · .pick(i) answers · .check() lists mistakes
+ *         RP.Talk.ready(mission) loads its voices · .skip() goes to the next line (the Use key does, in a scene that holds you: .scene()) · .pick(i) answers · .check() lists mistakes
  * EVENTS  'line' { who, name, text, via, mood, dur } or null (HUD) · 'choice' { opts: [text], left, time } or null · 'talk' name, args
  *         'speech' true/false (the mix makes room). Without RP.HUD.line it uses 'sub'; without RP.HUD.choice it shows its own box.
  * VOICES  assets/story/voice/<en|es>.json says, for each mission, which file and where in it each line is; no file, no voice: then
@@ -171,8 +171,12 @@
       if (r.lone > 3) RP.emit('waited', l.who, r.sc.key, r.lone); if (r.lone >= 12) r.tired = true; r.lone = 0; say(r, l); return;
     }
   }
+  // While a scene holds you (K.lock) the Use key, or its button on a phone, goes on to the next line. T.scene(): is there one that could be moved along.
+  // A line stands for a moment first, so that the press which began the scene, or a double tap, jumps over nothing
+  T.scene = function () { var K = RP.Story; return !!(K && K.locked && T.run && !T.choice); };
   T.step = function (dt) {
     T.t += dt; var r = T.run, n = T.now, c = T.choice;
+    if (n && n.of === r && n.t > 0.35 && T.scene() && RP.In && RP.In.pressed && RP.In.pressed('interact')) T.skip();
     if (n) { n.t += dt; if (n.t < n.len) return; T.now = null; RP.emit('line', null); RP.emit('speech', false); }
     if (T.hold > 0) { T.hold -= dt; return; }
     if (c) { if (c.time) { c.left -= dt; if (c.left <= 0) T.pick(c.def); } return; }
