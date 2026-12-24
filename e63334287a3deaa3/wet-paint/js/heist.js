@@ -423,7 +423,7 @@
         q = GATES.filter(function (g) { return (pos.x - g.x) * (pos.x - g.x) + (pos.z - g.z) * (pos.z - g.z) < 2.6; })[0]; if (!q) { picking = 0; return; }
         if (down) { picking += dt / (net ? net.LOCK : LOCK); act = 'lock'; job.pose = { anim: 'reach', yaw: Math.atan2(q.x - pos.x, q.z - pos.z) }; scratch(dt, 'pick', 0.55); } else picking = Math.max(0, picking - dt / (net ? net.LOCK : LOCK)); task = { icon: 'lock', label: 'Hold to pick the lock', k: picking };
         if (picking >= 1 && net) { unlock(); o.keys.act = false; job.pose = task = null; act = ''; fade(); net.freed(); return; }
-        if (picking >= 1) { unlock(); slip = SLIP; guards.forEach(function (g) { g.idle = 0; }); o.keys.act = false; job.pose = task = null; act = ''; toast('You are out. Nobody stops you on the way back.'); WP.sound.play('swap'); } return;
+        if (picking >= 1) { unlock(); slip = SLIP; guards.forEach(function (g) { g.idle = g.sus = 0; if (g.mode === 'look') set(g, 'round'); }); o.keys.act = false; job.pose = task = null; act = ''; toast('You are out. Nobody stops you on the way back.'); WP.sound.play('swap'); } return;
       }
       if (n) for (i = 0; i < OUT.length; i++) {
         q = OUT[i]; if ((pos.x - q.x) * (pos.x - q.x) + (pos.z - q.z) * (pos.z - q.z) > 1.7) continue; if (net) { net.did('ou'); job.gear.tube = false; return; }
