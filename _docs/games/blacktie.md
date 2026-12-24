@@ -564,6 +564,13 @@ the launch waiting there is wrecked, and traffic nudged in a job drives on inste
 Clearing free roam is saved too, and its results, like the last mission's, lead to the jobs. `RP.Audio.hold`
 silences everything while paused, on the title and in a hidden tab.
 
+The first minutes teach (`tests/first-check.js` plays them as somebody new). In Lemon Light the man at the service
+gate (`gateman()` in `js/missions.js`) walks a short beat, turns his back on the steps for about 25 s and does not
+turn round on somebody sneaking up behind him (14 s at most, not on Hard); the radio names him before you can reach
+him, and says why if he sees you. In Saint's Square you take cover beside the archway once before the first shot;
+whoever walks past it isn't held up. Off Hard its second and third fights have one easier man each, two men firing at
+a time and worse aim. In free roam nobody sees you from afar until you set off.
+
 **The full map** (`js/map.js`, `RP.Map`): M, a tap on the small map on a phone (`#tMap` lies over it) or Map in the
 pause menu; `openMap` in `main.js` stops the game behind it. It is drawn from the small map's own shapes
 (`K.minimap`), north up, only when something changes: streets, buildings, the inside of every indoor zone
