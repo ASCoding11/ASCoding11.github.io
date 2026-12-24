@@ -109,6 +109,8 @@
       city/screens-map
       city/landmarks/timessquare
       city/landmarks/fortysecond
+      city/landmarks/timessquare-paving
+      city/landmarks/timessquare-paramount
       city/screens
       city/landmarks/mideast-data
       es/timessquare
