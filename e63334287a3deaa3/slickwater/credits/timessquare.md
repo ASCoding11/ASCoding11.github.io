@@ -337,3 +337,32 @@ playhouse front on 43rd Street (its name here is invented), compared with:
 - 52nd St 6th Av td 11 - 1285 Avenue of the Americas.jpg (Tdorante10, CC BY-SA 4.0)
 
 The street floors of 162 West 56th and 501 West 49th were not compared with a photograph.
+
+The playhouse on 51st Street (rebuilt: tower, pillars, panel, copper hood) and the new wing beside the one on 48th, compared with:
+
+- James Earl Jones Theater - 2025 (54816369318).jpg (ajay_suresh, CC BY 4.0)
+- Times Square Church (51494549693).jpg (ajay_suresh, CC BY 2.0)
+- Times Square Church Mar 2022 05.jpg (Epicgenius, CC BY-SA 4.0)
+- Times Square Church Mar 2022 06.jpg (Epicgenius, CC BY-SA 4.0)
+
+The theatre upstairs on 51st Street, the great one on Broadway at 53rd and the playhouse on 42nd west of Ninth, compared with:
+
+- Broadway Theatre Nov 2021 01.jpg (Epicgenius, CC BY-SA 4.0)
+- Broadway Theatre Nov 2021 03.jpg (Epicgenius, CC BY-SA 4.0)
+- Broadway Theatre Nov 2021 07.jpg (Epicgenius, CC BY-SA 4.0)
+- Broadway Theatre Nov 2021 11.jpg (Epicgenius, CC BY-SA 4.0)
+- Gershwin Theatre - Wicked (54077363135).jpg (ajay_suresh, CC BY 2.0)
+- Gershwin Theatre NYC.jpg (Photo: Andreas Praefcke, GFDL)
+- Gershwin Theatre, September 2024 01.jpg (DaHuzyBru, CC BY-SA 4.0)
+- King Kong at the Broadway Theater (48047447453).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- Playwrights-horizons.jpg (Americasroof, CC BY-SA 3.0)
+- Playwrights Horizons (55283801874).jpg (Ajay Suresh, CC BY 4.0)
+
+The old front on 43rd Street and the dance hall on 54th, compared with:
+
+- 54-ny.jpg (Americasroof (talk), CC BY-SA 3.0)
+- Ny-lyric-theatre.jpg (Americasroof at en.wikipedia, CC BY-SA 3.0)
+- Studio 54 (48269674087).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- W 43 St Dec 2021 01.jpg (Epicgenius, CC BY-SA 4.0)
+- W 43 St Dec 2021 05.jpg (Epicgenius, CC BY-SA 4.0)
+- W 43 St Dec 2021 10.jpg (Epicgenius, CC BY-SA 4.0)
