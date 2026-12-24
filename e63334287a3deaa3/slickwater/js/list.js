@@ -408,6 +408,12 @@
       rooms/pier
       rooms/nine
       rooms/stacks
+      rooms/church
+      rooms/longshelf
+      rooms/chromediner
+      rooms/clockhotel
+      rooms/daisys
+      rooms/subway
       es/rooms`,
 
     yards: `
