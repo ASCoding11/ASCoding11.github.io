@@ -99,6 +99,21 @@ def wing(y, P, F, kind, main):   # [height, outline] of a lower part; with a wal
 st = collections.Counter(); before, after, area = 0., 0., 0.
 FILES = 'villagerows', 'villageblocksdata', 'villageplain', 'villageplainwest', 'villagedata'
 TWICE = collections.Counter((float(a), float(b)) for f in FILES for a, b in re.findall(r'^\s*\[?\["(?:[^"\\]|\\.)*",(-?[\d.]+),(-?[\d.]+),\[', open(J + f + '.js').read(), re.M))
+def half(r, q, kind):   # two or more row houses of ours in one of the City's: each keeps its height and its front; where the measured roofs lie far below it (the yard, a kitchen wing), its outline is cut back to them
+    if kind != 'row' or len(r) > 13: st[kind + ": half of one of the City's"] += 1; return r
+    P = poly(r[3]); F = [edge(r[3], i) for i in r[12][:1] + r[12][1::2]]; L = levels(q); high = shapely.union_all([grow(g, .3) for y, g in L if y > .72 * r[4]]) if L else sg.Polygon(); foot = shapely.union_all([grow(g, .3) for y, g in L])
+    g = grow(grow(P.intersection(high), -.8), .8).intersection(P); g = max(geoms(g), key=lambda v: v.area, default=None)
+    if g is None or not .3 * P.area < g.area < .9 * P.area: st["row: half of one of the City's"] += 1; return r
+    R = ring(sg.Polygon(g.exterior), .4, 16); E = fronts(R, F); had = np.hypot(*(F[0][1] - F[0][0])); own = [i for i in E if E[i][0] == 0 and E[i][1] > .85 * had]
+    if not own: st["row: half of one of the City's"] += 1; return r
+    low = []
+    for y, p in sorted(((y, p) for y, p in L if 2.2 < y <= .72 * r[4]), key=lambda a: -a[1].area):
+        for v in geoms(grow(grow(p.intersection(P).difference(poly(R)), -.5), .5)):
+            if v.area > 9: low.append(wing(y, ring(sg.Polygon(v.exterior), .4, 14), F, kind, r[4]))
+    r = json.loads(json.dumps(r)); r[3] = R; w = {j: r[12][2 * j] for j in range(1, len(F))}; r[12] = [own[0]]
+    for i in E:
+        if i != own[0] and E[i][0]: r[12] += [i, max(1, round(w[E[i][0]] * E[i][1] / max(1., float(np.hypot(*(F[E[i][0]][1] - F[E[i][0]][0]))))))]
+    r[13:] = [low[:4], []]; st['row: half, cut back to its roof'] += 1; return r
 def redo(r):
     global before, after, area
     k = r[6] if len(r) > 6 else None; kind = 'row' if k in ROWS and len(r) > 12 else 'block' if k in BLOCKS and len(r) > 11 else 'loft' if k in LOFTS else 'iron' if isinstance(r[5], int) else None
@@ -107,7 +122,7 @@ def redo(r):
     if q is None:
         d = np.hypot(PT[:, 0] - r[1], PT[:, 1] - r[2]); i = int(d.argmin()); q = B[i] if d[i] < .4 else None
     if q is None: st[kind + ': not in the tiles'] += 1; return r
-    if TWICE[round(r[1], 1), round(r[2], 1)] > 1: st[kind + ': half of one of the City\'s'] += 1; return r   # (two houses of ours in one of theirs)
+    if TWICE[round(r[1], 1), round(r[2], 1)] > 1: return half(r, q, kind)
     S = r[12][:1] + r[12][1::2] if kind == 'row' else r[8][::2] if kind == 'iron' else r[8]; P = r[3]; F = [edge(P, i) for i in S]
     if kind in ('block', 'loft'): F.sort(key=lambda e: -np.hypot(*(e[1] - e[0])))   # (the longest is the main one)
     ix = {'row': 13, 'block': 12, 'loft': 11, 'iron': 10}[kind]; lows = r[ix] if len(r) > ix else []; ups = (r[14] if len(r) > 14 else []) if kind == 'row' else r[9] if kind in ('block', 'loft') else (r[11] if len(r) > 11 else [])
