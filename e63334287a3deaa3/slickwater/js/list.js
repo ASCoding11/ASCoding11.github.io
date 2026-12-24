@@ -251,6 +251,7 @@
       city/landmarks/downtownrows
       city/landmarks/sohorows
       city/landmarks/downtownside
+      city/landmarks/downtownseen
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
       city/landmarks/downtownmore
@@ -272,10 +273,11 @@
       city/landmarks/downtownoffice
       city/landmarks/downtownvesey
       city/landmarks/downtownstone
+      city/landmarks/downtownphoto
       city/landmarks/libertyplaza
       city/landmarks/bridgefoot
       city/beyond
-      es/landmarks
+      es/landmarks es/downtown
       city/landmarks/mideast-quiet
       city/landmarks/mideast-towersdata
       city/landmarks/mideast-towers

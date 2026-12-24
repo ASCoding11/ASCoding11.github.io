@@ -144,8 +144,8 @@
     var P = L.wound(D.bchurch.l[0][2]), e = face(P, 640, 5628), l = V.front(k, e[0], e[1]); V.slab(k, 0, l, 8.9, 9.6, 0.18, 'gcP', { under: true }); k.letters('HARBOR SAVINGS BANK', l / 2, 8.95, 0.2, 0.6, 'gcE'); k.at();
   } });
   // The two brick blocks on Greenwich Street from Chambers to Murray Street (1987): round towers on the corners under ribbed metal cones, a strip of green copper along the top floor, a cream band at every floor
-  T('gdB', '#7f5546', { bay: 3, fh: 2.8, w: 1.75, h: 1.6, sill: 0.8, n: 2, py: 1, mu: '#d3cbb9' }, 'brick'); F('gdP', '#7f5546', {}, 'brick'); F('gdL', '#c9bfa9'); T('gdM', '#6f9c8a', { bay: 3, fh: 3.5, w: 1.6, h: 1.7, sill: 0.9, n: 2, py: 1, mu: '#d3cbb9', bl: 0.4 }, 'stucco'); F('gdG', '#6f9c8a', { rough: 0.7 }, 'stucco');
-  F('gdZ', '#b5b1a2', { rough: 0.5 }, 'stucco'); T('gdS', '#7f5546', { bay: 4.6, fh: 4.2, w: 3.6, h: 3.2, sill: 0.4, n: 2, mu: '#46604f', bl: 0, lit: 2.6 }, 'brick');
+  T('gdB', '#88583f', { bay: 3, fh: 2.8, w: 1.75, h: 1.6, sill: 0.8, n: 2, py: 1, mu: '#d3cbb9' }, 'brick'); F('gdP', '#88583f', {}, 'brick'); F('gdL', '#c9bfa9'); T('gdM', '#6f9c8a', { bay: 3, fh: 3.5, w: 1.6, h: 1.7, sill: 0.9, n: 2, py: 1, mu: '#d3cbb9', bl: 0.4 }, 'stucco'); F('gdG', '#6f9c8a', { rough: 0.7 }, 'stucco');
+  F('gdZ', '#b5b1a2', { rough: 0.5 }, 'stucco'); T('gdS', '#88583f', { bay: 4.6, fh: 4.2, w: 3.6, h: 3.2, sill: 0.4, n: 2, mu: '#46604f', bl: 0, lit: 2.6 }, 'brick');
   [['gcN', [[-10.5, -19.7], [3.3, 24.6]], [360, 5117], [397, 5080]], ['gcS', [[-13.4, -15.6], [0.6, 28.9]], [385, 5190], [420, 5150]]].forEach(function (q) {
     var id = q[0], c = D[id].c, P = L.wound(D[id].l[0][2]), G = [face(P, q[2][0], q[2][1]), face(P, q[3][0], q[3][1])], R = 5, H = 30.7;
     L.town(id, { near: 130, shell: function (k) {

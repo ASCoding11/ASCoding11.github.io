@@ -1,0 +1,99 @@
+1531	415 GREENWICH STREET	fixed: pale brick, green copper cornice
+1550	405 BROADWAY	no use: a skyline; ours unchecked
+1557	72 WALKER STREET	no use: only a door
+1561	78 WALKER STREET	no use: an engraving of 1893 of an earlier house
+1586	388 GREENWICH STREET	still wrong: blue glass with a round front in the photograph, ours is a darker block
+1587	408 GREENWICH STREET	fixed: built by hand
+1588	53 BEACH STREET	about right; its arches at the street are missing
+1589	375 GREENWICH STREET	fixed: rust brick, arches
+1590	135 HUDSON STREET	fixed: brown brick warehouse with fire stairs
+1591	355 GREENWICH STREET	still wrong: pale brick with round-headed windows on top in the photograph
+1592	6 HARRISON STREET	fixed: built by hand (street floor a guess)
+1593	153 FRANKLIN STREET	ok
+1594	20 NORTH MOORE STREET	no use: notes on a fence
+1597	2 WHITE STREET	fixed: built by hand
+1599	39 WORTH STREET	fixed: iron front, fire stairs
+1601	56 LEONARD STREET	ok
+1603	2 AVENUE OF THE AMERICAS	no use: another house of that number, in Midtown
+1604	295 CHURCH STREET	ok
+1605	79 WORTH STREET	ok (a print of the 1890s)
+1606	85 LEONARD STREET	fixed: iron, arches over two storeys
+1607	52 WHITE STREET	no use: a door
+1608	55 WHITE STREET	fixed: white iron over two storeys, bare brick side
+1609	359 BROADWAY	fixed: dark brown stone
+1610	350 BROADWAY	no use: a house that is gone
+1611	92 LAFAYETTE STREET	still: shape right only since its brick was changed, not looked at again
+1612	80 CENTRE STREET	ok
+1613	210 CANAL STREET	no use: a street
+1631	29 HARRISON STREET	ok
+1632	339 GREENWICH STREET	fixed: honey brick, arches
+1635	166 DUANE STREET	fixed: dark purple-brown brick
+1636	36 HUDSON STREET	fixed: tan brick, tall arches
+1637	56 HUDSON STREET	no use: a lobby
+1638	145 CHAMBERS STREET	photograph is of 121 Reade's Chambers side: fixed there
+1639	159 DUANE STREET	fixed: orange-red brick
+1640	16 HUDSON STREET	no use: 375 Hudson, another house
+1641	125 CHAMBERS STREET	fixed: painted red, arches
+1642	115 CHAMBERS STREET	fixed: built by hand
+1643	33 THOMAS STREET	fixed: greyer
+1644	22 THOMAS STREET	no use: an old print
+1645	105 DUANE STREET	no use: a print of a house that is gone
+1646	8 THOMAS STREET	fixed: built by hand
+1647	277 BROADWAY	ok
+1648	291 BROADWAY	ok
+1649	287 BROADWAY	fixed: built by hand
+1650	299 BROADWAY	fixed: grey-tan stone (photograph of the 1920s)
+1651	305 BROADWAY	fixed: greyer stone; its arches should start a storey higher
+1654	319 BROADWAY	fixed: white iron, round windows
+1655	325 BROADWAY	fixed: arches, red-brown cornice
+1656	280 BROADWAY	ok
+1662	325 NORTH END AVENUE	fixed: orange-red brick on limestone
+1663	455 NORTH END AVENUE	ok
+1664	300 NORTH END AVENUE	fixed: red brick, glass cage on top
+1665	450 NORTH END AVENUE	fixed: dark red-brown brick
+1666	200 NORTH END AVENUE	ok
+1667	102 NORTH END AVENUE	no use: another subject
+1668	200 WEST STREET	ok
+1669	200 CHAMBERS STREET	fixed: dark glass between pale fins
+1670	111 MURRAY STREET	ok
+1671	101 BARCLAY STREET	no use: another house
+1672	295 GREENWICH STREET	fixed: more orange
+1674	148 CHAMBERS STREET	no use: a shop window
+1675	53 PARK PLACE	no use: a view from the air, 1930s
+1676	122 CHAMBERS STREET	fixed after its neighbour's photograph
+1677	43 PARK PLACE	fixed: blue glass
+1678	118 CHAMBERS STREET	fixed: 120 white iron with arches, 118 grey
+1679	110 CHAMBERS STREET	fixed: grey paint
+1680	108 CHAMBERS STREET	fixed: built by hand
+1682	33 WARREN STREET	fixed: pale corner, red side
+1683	99 CHURCH STREET	ok
+1684	25 PARK PLACE	fixed: a white pair with arches
+1685	17 MURRAY STREET	no use: photograph of 50 Murray
+1686	11 PARK PLACE	no use: another house
+1687	9 MURRAY STREET	no use: another house
+1688	12 WARREN STREET	no use: a print
+1689	6 MURRAY STREET	no use: other houses
+1690	233 BROADWAY	ok
+1691	270 BROADWAY	no use: a house that is gone
+1692	258 BROADWAY	photograph is of 256 Broadway
+1693	250 BROADWAY	photograph is of 233 Broadway
+1694	253 BROADWAY	no use: a house that is gone
+1695	39 PARK ROW	fixed: greyer stone
+1696	138 NASSAU STREET	fixed: orange-red brick, pale top floors
+1697	150 NASSAU STREET	no use: a stereo card
+1707	140 WEST STREET	ok
+1708	90 CHURCH STREET	ok, but the photograph has a row of tall piers and an eagle at the corner
+1711	195 BROADWAY	ok
+1712	181 BROADWAY	no use: a print
+1713	225 BROADWAY	ok; its upper part should step back
+1714	170 BROADWAY	no use: a view from the air
+1716	222 BROADWAY	ok
+1717	9 MAIDEN LANE	no use: a shop
+1718	15 JOHN STREET	fixed: the photograph is the Corbin Building, built by hand next door
+1721	15 PARK ROW	ok
+1722	25 PARK ROW	fixed: steps back towards the top, how far is a guess
+1723	141 FULTON STREET	no use: 143 Fulton, gone since a hotel was built there in 2016
+1724	63 NASSAU STREET	fixed: tan iron, tall arches
+1725	85 NASSAU STREET	photograph is of 130 Fulton: its colour fixed, the round corner is missing
+1726	72 NASSAU STREET	no use: a shop
+1728	90 NASSAU STREET	fixed: honey-yellow brick
