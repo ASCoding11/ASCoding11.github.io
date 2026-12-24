@@ -145,10 +145,10 @@ const PARTS = {
         __IW__.teleport(-9000, 900, -9000, 0, 0, 1, 90); __IW__.step(30); let e = null; if (off != null) { const a = off * Math.PI / 180, f = P.fwd(new V()); e = U.spawnPlane({ kind: 'raider', team: 'red', role: 'drone', pos: P.pos.clone().add(new V(-Math.sin(a) * 400, 0, Math.cos(a) * 400)), dir: new V(0, 0, 1), home: new V(-9000, 0, 90000), ring: 90000, alt: 900, droneSpeed: 90, tag: 'x' }); }
         I.stick.active = true; I.stick.x = x; I.stick.y = 0; const h0 = Math.atan2(P.fwd().x, P.fwd().z); __IW__.step(12); const t = P.thumb().x; __IW__.step(78); const f = P.fwd(), turn = -(Math.atan2(f.x, f.z) - h0) * 57.3, left = e ? e.pos.clone().sub(P.pos).normalize().angleTo(f) * 57.3 : 0; I.stick.x = 0; I.stick.active = false; if (e) { e.alive = false; e.gone = true; } __IW__.step(2); return { t: +t.toFixed(3), turn: +turn.toFixed(1), left: +left.toFixed(1) };
       };
-      o.free = go(null, 0.2); o.near = go(5, 0.2); o.hard = go(5, 1); return o;
+      o.free = go(null, 0.2); o.near = go(5, 0.2); o.hard = go(5, 1); const K = IW.TUNING.touch, k = K.draw; o.leave = go(5, -0.35).turn; K.draw = 0; o.leave0 = go(5, -0.35).turn; K.draw = k; return o;
     });
     ok(r.some < 0.11 && r.full === 1 && Math.abs(r.some + r.back) < 1e-9 && r.far > 0.17, 'a quarter of the way the stick gives a tenth, all the way all of it, the same to both sides; with the thumb far over a little sideways counts as before', r);
-    ok(r.near.t < r.free.t * 0.8 && r.hard.t === 1, 'with an enemy close in front a small push counts for less, a full one for as much', r); ok(r.near.left < 3, 'and the nose comes round to him and stays there', r); ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+    ok(r.near.t < r.free.t * 0.8 && r.hard.t === 1, 'with an enemy close in front a small push counts for less, a full one for as much', r); ok(r.near.left < 3, 'and the nose comes round to him and stays there', r); ok(r.leave < -3 && Math.abs(r.leave - r.leave0) < 1, 'pushed away from him, the thumb is not held back: she turns as if the nose were not drawn at all', [r.leave, r.leave0]); ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
   /* the total on the title, Back, the two short paragraphs, "More below" beside the text and not over it, how many Herons came home, and what the ferry flight has left */
   async total(b) {

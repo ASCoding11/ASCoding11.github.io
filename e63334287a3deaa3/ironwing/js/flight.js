@@ -207,7 +207,9 @@
       const t = IW.intercept(P.pos, e.pos, tA.copy(e.vel).sub(P.vel), T.guns.speed); if (!t) continue;
       const d = tB.copy(e.pos).sub(P.pos).addScaledVector(tA, t); d.y += 0.5 * T.g * t * t; d.normalize(); const a = d.angleTo(f); if (a < best) { best = a; drawTo.copy(d); }
     }
-    if (best >= K.cone) return v; const k = K.draw * help * Math.min(1, 2 * (1 - best / K.cone)) * (1 - 0.6 * push); if (k > 0.2) { bankAsk = null; diveE = null; }
+    if (best >= K.cone) return v;
+    const sx = -IW.wrapPi(Math.atan2(drawTo.x, drawTo.z) - Math.atan2(f.x, f.z)), sy = Math.asin(IW.clamp(drawTo.y, -1, 1)) - Math.asin(IW.clamp(f.y, -1, 1)), away = Math.max(0, -(st.x * sx + st.y * sy) / (push * Math.hypot(sx, sy) + 1e-6)) * Math.min(1, push / 0.15);      // (a thumb that pushes away from him is after somebody else, or leaving: then he does not hold the nose)
+    const k = K.draw * help * Math.min(1, 2 * (1 - best / K.cone)) * (1 - 0.6 * push) * (1 - away); if (k > 0.2) { bankAsk = null; diveE = null; }
     return v.lerp(drawTo.multiplyScalar(2).sub(f), k).normalize();      // (as far again past him as he is off the nose: she comes round a little behind what is asked)
   }
   P.bank = bankAngle;
