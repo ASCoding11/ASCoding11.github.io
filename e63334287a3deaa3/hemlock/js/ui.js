@@ -562,6 +562,11 @@
     hold('tMenu', () => {}, () => HK.Game.pause(true));           // (as the finger lifts, so it isn't still down on the screen that opens)
     hold('tLog', () => UI.toggleLog());
     hold('tMap', () => UI.toggleMap());
+    // a tap anywhere on the map, or on its cross, shuts it: on an upright phone it lies over the Map button. (Only a tap that
+    // began on it: the one that opened it ends with a click on whatever is under the finger by then, and that is the map.)
+    let onMap = false;
+    $('map').addEventListener('pointerdown', () => { onMap = true; });
+    $('map').addEventListener('click', () => { if (onMap) UI.toggleMap(false); onMap = false; });
     const tog = (id, key) => { const b = $(id); b.addEventListener('pointerdown', e => { e.preventDefault(); TC[key] = !TC[key]; b.classList.toggle('on', TC[key]); }); };
     tog('tRun', 'run'); tog('tCr', 'crouch');
   }
