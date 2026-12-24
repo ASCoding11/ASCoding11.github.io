@@ -34,6 +34,18 @@
   Hi.add('map', { keys: ['map'], pad: ['map'], t: 'The whole map', touch: 'Tap the small map for the whole one', wait: 40, when: function () { return !!RP.Marks.route; }, done: function () { var m = document.getElementById('map'); return !!m && !m.hidden; } });
   Hi.add('wheel', { on: 'foot', keys: ['wheel'], pad: ['wheel'], t: 'Hold to choose a weapon', touch: 'Tap the gun to see everything you carry', wait: 4, when: function (p) { return guns(p) > 1 && (moved > 120 || !!part().done.sprint); }, done: function () { return RP.HUD.wheelOn; } });
 
+  // ---- a machine that can't keep up. ../autores.js has made the picture as coarse as it goes and it is still slow: say once in a visit that Graphics has a lower setting; the pause menu
+  // then has a button for it (js/menu.js). Counted in real time and only while playing: 20 slow seconds more than quick ones. Hi.lower(): the setting below, or ''. Hi.slow: it has been slow
+  var was = 0, bad = 0, played = 0, one = 0, KEY = 'slickwater:slow'; Hi.slow = false; Hi.trial = false;
+  Hi.lower = function () { return { high: 'medium', medium: 'low' }[RP.R.qname] || ''; };
+  function pace(at) {
+    var n = at || performance.now(), d = (n - was) / 1000; was = n; if (d <= 0 || d > 1 || document.hidden || RP.test && !Hi.trial) return; one += (d - one) * 0.08; if ((played += d) < 40) return;
+    bad = Math.max(0, Math.min(30, bad + (one > 1 / 26 && (!window.AutoRes || AutoRes.scale < 0.55 || one > 1 / 15) ? d : -d))); if (bad > 20 && !Hi.slow && Hi.lower()) Hi.slow = true;
+  }
+  Hi.pace = pace;   // (with a time: for the tests)
+  function saidSlow(on) { try { if (on) sessionStorage.setItem(KEY, '1'); return !!sessionStorage.getItem(KEY); } catch (e) { return !!Hi.told; } }
+  Hi.add('slow', { always: true, keys: ['pause'], pad: ['pause'], t: 'Running slowly? There is a smoother setting in the pause menu', touch: 'Running slowly? Pause: there is a smoother setting', wait: 0, when: function () { return Hi.slow && !Hi.told && !saidSlow(); }, done: function () { return false; } });
+
   function caps(h) {
     var I = RP.In, pad = I.lastDevice === 'pad'; return (pad ? h.pad : h.keys).map(function (a) { var s = typeof a === 'number' ? I.padName(a) : /^[A-Z]/.test(a) ? RP.t(a) : pad ? I.label(a, true) : RP.t(I.label(a, false)); return s ? '<kbd' + (pad ? ' class="pad"' : '') + '>' + esc(s) + '</kbd>' : ''; }).join('');
   }
@@ -41,7 +53,7 @@
   function draw() { var h = now, tc = touching(), pad = RP.In.lastDevice === 'pad'; now.dev = RP.In.lastDevice; el.innerHTML = tc ? '<span>' + esc(RP.t(h.touch)) + '</span>' : caps(h) + '<span>' + esc(RP.t(pad && h.tp || h.t)) + '</span>'; }
   function hide(s) { if (!now) return; now = Hi.cur = null; el.classList.remove('on'); pause = s; }
   function frame(dt, sdt, on) {
-    if (!on || !el) return; var p = RP.G.player, v = p && p.vehicle, S, i, h; if (!p || RP.G.paused) { return; }
+    if (!on || !el) { was = 0; return; } pace(); var p = RP.G.player, v = p && p.vehicle, S, i, h; if (!p || RP.G.paused) { return; }
     if (sdt && !v && p.pos && first) { var d = Math.hypot(p.pos.x - first.x, p.pos.z - first.z); if (d < 3) moved += d * Hi.rate; first.x = p.pos.x; first.z = p.pos.z; } else first = p.pos && !v ? { x: p.pos.x, z: p.pos.z } : null;
     S = part(); if (now) { left -= dt; if (now.dev !== RP.In.lastDevice) draw(); }
     if ((tick -= dt) > 0) return; tick = 0.25; if (RP.settings.hints === false) { hide(0); return; } look(p);
@@ -49,9 +61,9 @@
     var busy = RP.Phone && RP.Phone.up || RP.HUD.wheelOn || RP.Talk && RP.Talk.choice || RP.Story && RP.Story.scene && RP.Story.scene() || p.locked || !p.alive || document.getElementById('card').classList.contains('on') || document.getElementById('ping').classList.contains('on');
     if (now) { if (left <= 0 || busy || S.done[now.id] || now.on && now.on !== (v ? 'car' : 'foot')) hide(6); return; }
     pause -= 0.25 * Hi.rate; for (i = 0; i < L.length; i++) {
-      h = L[i]; if (S.done[h.id] || (S.n[h.id] || 0) >= 2 || h.on && h.on !== (v ? 'car' : 'foot') || touching() && !h.touch) continue;
+      h = L[i]; if (S.done[h.id] || !h.always && (S.n[h.id] || 0) >= 2 || h.on && h.on !== (v ? 'car' : 'foot') || touching() && !h.touch) continue;
       if (!h.when(p, v)) { held[h.id] = Math.min(0, (held[h.id] || 0) + 0.25 * Hi.rate); continue; } held[h.id] = (held[h.id] || 0) + 0.25 * Hi.rate; if (busy || pause > 0 || held[h.id] < h.wait) continue;
-      now = h; Hi.cur = h.id; S.n[h.id] = (S.n[h.id] || 0) + 1; held[h.id] = -150; left = 9; draw(); el.classList.add('on'); return;
+      now = h; Hi.cur = h.id; if (h.always) { Hi.told = true; saidSlow(true); } else S.n[h.id] = (S.n[h.id] || 0) + 1; held[h.id] = -150; left = 9; draw(); el.classList.add('on'); return;
     }
   }
   RP.sys.add('hints', { order: 94, init: function () { el = document.getElementById('hint'); }, start: function () { moved = steered = 0; held = {}; pause = 3; first = null; }, clear: function () { hide(3); first = null; }, frame: frame });
