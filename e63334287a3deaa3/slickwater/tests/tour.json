@@ -897,5 +897,9 @@
 {"area": "eastside", "name": "The doorway of 34 Gramercy Park East", "at": [1118, 1.8, 1971, 90, 6, 60]},
 {"area": "eastside", "name": "160 East 48th Street from Third Avenue", "at": [1212, 1.8, -245, 235, 20, 85]},
 {"area": "villages", "name": "435 Hudson Street, red brick on a stone foot", "at": [-72, 1.7, 3570, 300, 16]},
+{"area": "chelsea", "name": "Six old shopfronts, Sixth Avenue below 29th", "at": [268, 2, 1300, 110, 8]},
+{"area": "chelsea", "name": "The round pub corner, Eighth Avenue and 30th", "at": [-284, 2, 1204, 40, 10]},
+{"area": "chelsea", "name": "The joke theater with green awnings, West 29th Street", "at": [-219, 2, 1274, 215, 8]},
+{"area": "chelsea", "name": "The blue and yellow door, West 30th Street", "at": [-190, 2, 1206, 350, 4]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
