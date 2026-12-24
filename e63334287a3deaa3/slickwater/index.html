@@ -48,7 +48,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
   tips: ['City Patrol looks for the car it saw. Leave it round a corner and take another.', 'A guard who hasn’t seen you can be taken down quietly from behind.', 'Lost? Streets count up as you go uptown, and Broadway cuts across them all.', 'Low walls, parked cars and mailboxes all stop bullets for a while.', 'The bridges are shut. Everything worth stealing is on this side anyway.'],
   css: '#ls{--ls-bg:#10151b;--ls-ink:#eef0ec;--ls-dim:rgba(238,240,236,.84);--ls-hot:#ff9a3c;--ls-btn-ink:#1a1006;--ls-track:rgba(238,240,236,.24);--ls-big:Jost,"Century Gothic",system-ui,sans-serif;--ls-text:"Hanken Grotesk",system-ui,sans-serif;--ls-size:clamp(44px,7vw,108px);--ls-r:3px;--ls-key:rgba(16,21,27,.7);--ls-key-line:rgba(238,240,236,.3);' +
     '--ls-shade:linear-gradient(90deg,rgba(16,21,27,.9),rgba(16,21,27,.55) 34%,rgba(16,21,27,0) 62%),linear-gradient(0deg,rgba(16,21,27,.88),rgba(16,21,27,.3) 34%,rgba(16,21,27,0) 58%),radial-gradient(70% 90% at 100% 100%,rgba(16,21,27,.7),rgba(16,21,27,0) 70%)}' +
-    '#ls .ls-name{font-weight:600;letter-spacing:-.02em;line-height:.92;max-width:6em}#ls .ls-line{max-width:34ch}#ls .ls-bar{height:14px;gap:6px}#ls .ls-bar i{-webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 8px);mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 8px)}',
+    '#ls .ls-name{font-weight:600;letter-spacing:-.02em;line-height:.92;max-width:6em}#ls .ls-line{max-width:34ch}#ls kbd{font-size:max(13px,.86em)}@media (max-height:480px){#ls .ls-line{margin-top:12px}}#ls .ls-bar{height:14px;gap:6px}#ls .ls-bar i{-webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 8px);mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 8px)}',
   es: { 'Two thieves, one debt, and all of Manhattan to take it from.': 'Dos ladrones, una deuda y todo Manhattan para cobrársela.', 'Fetching the city': 'Trayendo la ciudad', 'Laying the streets': 'Trazando las calles', 'Putting up the buildings': 'Levantando los edificios',
     'Run, or drive': 'Correr o conducir', 'Aim, fire': 'Apuntar, disparar', 'Take cover': 'Cubrirse', 'Get in or out of a car': 'Subir o bajar de un auto', 'Sneak': 'Ir con sigilo', 'Use, open, pick up': 'Usar, abrir, recoger', 'Map of the city': 'Mapa de la ciudad',
     'Left thumb': 'Pulgar izquierdo', 'Right thumb': 'Pulgar derecho', 'Fire': 'Disparar', 'Small map': 'Mapa pequeño', 'Run, or steer': 'Correr o girar', 'Look around': 'Mirar alrededor', 'Drag on it to aim as you shoot': 'Arrastra sobre él para apuntar mientras disparas', 'Tap it for the whole city': 'Tócalo para ver toda la ciudad', 'Middle click': 'Clic central',
@@ -143,7 +143,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
   <div id="jobPick" data-noi18n hidden><p id="jobKind"></p><h3 id="jobName"></h3><p id="jobWhat"></p><ul id="jobMedals"></ul><div class="row"><button class="btn primary" id="jobPlay"></button><span id="jobBest"></span></div></div></div></div></div>
 
 <div class="screen" id="map" hidden><canvas id="mapView"></canvas>
-  <div id="mapTop"><div><h2>Map</h2><p id="mapGoal" data-noi18n></p></div><input id="mapFind" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" data-noi18n><button class="btn" id="mapBack">Close</button></div>
+  <div id="mapTop"><div><h2>Map</h2><p id="mapGoal" data-noi18n></p></div><input id="mapFind" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" data-noi18n><button class="btn" id="mapBack">Close</button><div id="mapShow" data-noi18n></div></div>
   <div id="mapSide"><div id="mapFound" data-noi18n></div><div id="mapList" data-noi18n></div></div>
   <div id="mapPick" data-noi18n hidden><img id="mpPic" alt="" hidden><b id="mpName"></b><div id="mpStops"></div><span id="mpMeta"></span><span id="mpFact" hidden></span><p id="mpLine"></p><ol id="mpTurns" hidden></ol><button class="btn primary" id="mapWay"></button></div>
   <div id="mapPad" data-noi18n></div>
@@ -155,7 +155,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
   <div class="menu">
     <button class="btn primary" id="pResume">Resume</button><button class="btn" id="pRestart">Restart from checkpoint</button><button class="btn" id="pLeave">Leave the job</button>
     <button class="btn" id="pMap">Map</button><button class="btn" id="pPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4zM15.500 13.200a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0z"/></svg><span>Take a photo</span></button><button class="btn" id="pClothes" hidden>Clothes</button><button class="btn" id="pCars" hidden>Your cars</button><button class="btn" id="pShop" hidden>Shop</button>
-    <button class="btn" id="pSmooth" hidden>Smoother, simpler picture</button><button class="btn" id="pSettings">Settings</button><button class="btn" id="pControls">Controls</button><button class="btn" id="pQuit">Quit to title</button>
+    <button class="btn" id="pSmooth" hidden>Low graphics: smoother</button><button class="btn" id="pSettings">Settings</button><button class="btn" id="pControls">Controls</button><button class="btn" id="pQuit">Quit to title</button>
   </div>
 </div></div>
 

@@ -1,0 +1,50 @@
+/*
+ * What photographs on Wikimedia Commons show of a front, where the City's records and the Register's words had it wrong: the wall's colour, the heads of the windows, the cornice and the fire stairs.
+ * It fills E.FIX (lowereast.js, which see for the letters). The files that were looked at are listed in credits/lowereast.md; nothing of theirs is in the game.
+ *   [address, wall, heads, cornice, extras, trim, { tin: cornice's colour, es: the fire stairs', ... }]     '' or null: leave what the list says
+ */
+(function () {
+  'use strict';
+  var E = RP.LowerEast, F = E.FIX;
+  [
+    // Bayard Street, north side from the Bowery, and south
+    ['45 Bayard', 'white', 'flat', 'simp', 'e', 'stone'], ['47 Bayard', 'deep', 'flat', 'brac', 'e', 'brown', { tin: 'brown' }], ['49 Bayard', 'phil', 'band', 'trip', 'pbe', 'cream', { tin: 'green' }], ['51 Bayard', 'grey', 'flat', '', null, 'stone'],
+    ['53 Bayard', 'lime', 'jack', 'deep', 'te', 'lime', { tin: 'green' }], ['55 Bayard', 'orange', 'round', 'brac', 'pe', 'teal', { tin: 'teal' }], ['57 Bayard', 'buff', 'round', 'brac', 'pe', 'red', { tin: 'red', es: 'red' }], ['59 Bayard', 'phil', 'flat', 'trip', 'e', 'cream'],
+    ['62 Bayard', 'lime'], ['60 Bayard', 'barn', 'round', 'arch', null, 'red', { tin: 'red' }], ['66 Bayard', 'phil', 'cap', '', null, 'white'], ['69 Bayard', 'tan', 'flat', 'gone', 'te', 'cream'], ['72 Bayard', 'tan', 'round', 'brac', null, 'red', { tin: 'red' }],
+    // Mott Street below Canal
+    ['14 Mott', 'buff'], ['16 Mott', 'barn', '', '', null, 'cream'], ['18 Mott', 'phil', 'round', 'ped', 'pte', 'red', { tin: 'red', es: 'cream' }], ['33 Mott', 'red', 'flat', 'step', 'be', 'cream', { es: 'green' }], ['39 Mott', 'red', 'flat', 'brac', 'e', 'cream', { tin: 'cream', es: 'green' }],
+    ['58 Mott', 'red', 'flat', 'gone', 'e', 'brown', { es: 'green' }], ['66 Mott', 'tan', 'flat', 'gone', 'e', 'stone', { es: 'black' }], ['68 Mott', 'dark', '', '', null, 'stone'], ['70 Mott', 'red', 'ped', 'simp', 'e', 'stone'],
+    ['72 Mott', 'white', 'ped', 'brac', 'e', 'green', { tin: 'green', es: 'green' }], ['74 Mott', 'white', 'ped', 'brac', 'e', 'green', { tin: 'green', es: 'green' }], ['76 Mott', 'red', 'none', 'gone', '', 'brown'], ['73 Mott', 'red', '', '', null, 'stone', { es: 'red' }],
+    ['77 Mott', 'pink', 'flat', 'gone', 'e', 'cream'], ['79 Mott', 'phil', 'flat', 'brac', 'te', 'brown', { es: 'green' }],
+    // Mulberry Street
+    ['102 Mulberry', 'cream', 'flat', 'gone', 'e', 'cream'], ['106 Mulberry', 'cream', 'flat', 'gone', 'bpe', 'lime', { es: 'red' }], ['110 Mulberry', 'white', 'flat', 'gone', 'e', 'stone'], ['119 Mulberry', 'mint', 'cap', 'ped', 'e', 'stone'],
+    ['121 Mulberry', 'pink', 'flat', 'arch', 'e', 'cream', { tin: 'cream' }], ['123 Mulberry', 'red', 'flat', 'gone', 'e', 'cream'], ['131 Mulberry', 'deep', 'flat', 'brac', 'e', 'brown', { tin: 'brown' }], ['133 Mulberry', '', '', '', null, '', { es: 'red' }],
+    ['132 Mulberry', 'yellow', 'jack', 'deep', 'e', 'cream', { tin: 'cream' }], ['140 Mulberry', 'orange', '', 'ped', null, '', { es: 'cream' }], ['142 Mulberry', 'red', '', 'step'], ['167 Mulberry', 'red', 'jack', '', 'qe', 'cream'],
+    // Grand Street
+    ['186 Grand', 'red', 'band', 'corb', 'be', 'lime'], ['218 Grand', 'white', 'cap', 'gone', 'e', 'red', { es: 'red' }], ['339 Grand', 'phil', 'flat', 'simp', 'd', 'brown', { tin: 'white', H: 11.6, st: 3, n: 3, sides: [0], side: 'le_slateP', bare: 1 }], ['343 Grand', 'slate'], ['345 Grand', 'iron', 'round', 'ped', '', '', { tin: 'blue', t: 'loft', n: 6 }],
+    // Essex, Ludlow
+    ['13 Essex', 'red', 'round', 'deep', 'bpe', 'cream', { tin: 'black', es: 'brown' }], ['17 Essex', 'red', 'jack', 'brac', 'qe', 'white', { tin: 'black', es: 'black' }], ['19 Essex', 'brown', 'flat', 'brac', 'e', 'stone', { tin: 'white', es: 'black' }], ['21 Essex', 'red', 'jack', 'step', 'e', 'brown', { es: 'black' }],
+    ['39 Essex', 'orange', 'band', 'deep', 'be', 'sky', { tin: 'sky', es: 'sky' }], ['41 Essex', 'red', 'hood', 'brac', 'e', 'brown', { tin: 'green', es: 'black' }], ['43 Essex', 'barn', 'flat', 'gone', 'e', 'brown', { es: 'black' }], ['45 Essex', 'pink', 'flat', 'brac', 'e', 'cream', { tin: 'cream', es: 'sky' }],
+    ['47 Essex', 'deep', 'jack', 'deep', 'qe', 'green', { tin: 'black', es: 'black' }], ['49 Essex', 'barn', 'flat', 'deep', 'pe', 'brown', { tin: 'brown', es: 'black' }], ['56 Ludlow', 'red', 'band', 'sun', 'pbe', 'cream', { tin: 'red' }], ['121 Ludlow', 'tan'],
+    // East Broadway by the Manhattan Bridge
+    ['67 East Broadway', 'greybrick', 'flat', 'brac', 'e', 'cream', { tin: 'gold', es: 'yellow' }], ['65 East Broadway', 'grey', 'flat', 'brac', 'e', 'stone', { tin: 'grey', es: 'green' }], ['63 East Broadway', 'yellow', 'round', 'corb', '', 'cream'], ['61 East Broadway', 'deep', 'flat', 'brac', 'e', 'brown', { tin: 'brown' }],
+    ['68 East Broadway', 'white', 'flat', 'simp', 'e', 'stone', { tin: 'white' }], ['66 East Broadway', 'yellow', 'cap', 'gone', 'e', 'cream', { es: 'red' }], ['92 East Broadway', 'orange', 'cap', 'brac', 'e', 'brown', { tin: 'green' }],
+    ['121 East Broadway', 'phil', 'flat', 'gone', 'e', 'stone', { es: 'green' }], ['127 East Broadway', 'phil', 'flat', 'arch', 'e', 'brown', { tin: 'green', es: 'black' }], ['129 East Broadway', 'red', 'band', 'trip', 'pbe', 'cream', { tin: 'green' }],
+    // the Bowery and Canal Street
+    ['101 Bowery', 'slate', 'seg', 'simp', 'q', 'cream', { tin: 'cream', t: 'pre' }], ['103 Bowery', 'barn', 'cap', 'brac', 'e', 'red', { tin: 'black', es: 'black' }], ['85 Bowery', 'barn', 'round', 'ped', 'be', 'red', { tin: 'brown', es: 'black' }], ['83 Bowery', 'barn', 'flat', 'brac', 'e', 'red', { tin: 'brown', es: 'black' }], ['81 Bowery', 'barn', 'band', 'step', 'e', 'cream', { tin: 'cream', es: 'black' }],
+    ['34 Eldridge', 'brown', 'band', 'step', 'b', 'cream', { t: 'loft', n: 4 }], ['203 Canal', 'barn', 'flat', 'brac', 'e', 'red', { tin: 'black' }], ['207 Canal', 'white', 'flat', 'brac', 'e', 'stone', { tin: 'black' }], ['209 Canal', 'white', 'flat', 'brac', '', 'stone', { tin: 'cream' }], ['219 Canal', 'red', 'flat', 'simp', '', 'brown', { tin: 'black' }], ['102 Canal', 'barn']
+  ].forEach(function (q) {
+    var o = F[q[0]] || (F[q[0]] = {}), k, X = q[6]; if (q[1]) o.c = q[1]; if (q[2]) o.hd = q[2]; if (q[3]) o.cn = q[3]; if (q[4] != null) o.fx = q[4]; if (q[5]) o.tr = q[5]; for (k in X) o[k] = X[k];
+  });
+
+  // On the shopping streets every house has a shop below, but the city's register of businesses left some sixty of them out (an empty month, a landlord's name): they get one of ours, by street and number.
+  var CH = ['LUCKY EIGHT MARKET', 'GINSENG & HERBS', 'JADE CORNER', 'DUMPLING WINDOW', 'TEA & SESAME', 'ROAST DUCK HOUSE', 'GOLD & WATCHES', 'FISH ON ICE', 'BUNS BUNS BUNS', 'HAPPY FOOT REFLEXOLOGY', 'NOODLES PULLED HERE', 'PHONE REPAIR', 'BUBBLE TEA STOP', 'RICE COOKERS & WOKS'],
+    IT = ['CANNOLI CORNER', 'NONNA ROSETTA', 'CHEESE & SALAMI', 'ESPRESSO UPRIGHT', 'RED SAUCE KITCHEN', 'TRATTORIA PEPE'], LE = ['VINTAGE BY WEIGHT', 'THE LOUD ROOM', 'TACO CELLAR', 'EYEGLASSES', 'RECORDS & TAPES', 'NAIL BAR', 'SNEAKER LAUNDRY', 'LAST CALL TAVERN', 'SOUP DEPARTMENT', 'TATTOO UPSTAIRS', 'LUGGAGE', 'ONE SLICE PIZZA'],
+    CO = ['red', 'yellow', 'green', 'white', 'blue', 'cream', 'black', 'teal', 'navy'], AW = ['Red', 'Green', null, 'Yellow', 'Navy', null, 'Wine', null];
+  E.fill = function (r) {
+    var m = /^(\d+)[^A-Z]* (.+)$/.exec(r[0]), n = m && +m[1], s = m && m[2]; if (!m || r[4] < 6) return;
+    var P = s === 'Canal' || s === 'Bayard' || s === 'Pell' || s === 'Mott' && n < 140 || s === 'Mulberry' && n < 100 || s === 'East Broadway' && n < 165 || s === 'Grand' && n > 215 && n < 300 || s === 'Eldridge' && n < 60 || s === 'Division' ? CH : s === 'Mulberry' && n < 200 || s === 'Grand' && n < 216 ? IT :
+      s === 'Orchard' || s === 'Essex' && n < 160 || s === 'Delancey' || s === 'Ludlow' && n > 84 || s === 'Grand' && n < 400 || /^(Mott|Mulberry|Elizabeth)$/.test(s) && n > 200 || /^(Stanton|Rivington|Clinton)$/.test(s) ? LE : null; if (!P) return;
+    var e = RP.Villages.side(r[3], r[12][0]), l = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]), q = Math.max(1, Math.round(l / 7)), o = [], h = n * 7 + Math.round(r[2]), i; for (i = 0; i < q; i++) o.push({ name: P[(h + i * 5) % P.length], c: CO[(h + i * 4) % CO.length], aw: AW[(h + i * 3) % AW.length] }); return o;
+  };
+})();

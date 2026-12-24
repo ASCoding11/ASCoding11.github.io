@@ -19,6 +19,7 @@
   var DAY = [[0, 0.3, 0.45], [2, 0.12, 0.25], [4, 0.04, 0.15], [6, 0.2, 0.45], [8, 0.8, 1], [10, 0.8, 0.9], [13, 1, 0.9], [17, 1, 1], [19, 0.95, 0.95], [21, 0.75, 0.75], [24, 0.3, 0.45]];
   function day(h, k) { for (var i = 1; i < DAY.length; i++) if (h <= DAY[i][0]) { var a = DAY[i - 1], b = DAY[i], u = (h - a[0]) / (b[0] - a[0]); return a[k] + (b[k] - a[k]) * u; } return 0.3; }
   // what is round a point: worked out for the ears of whoever stands there
+  var _dk = { x: 0, y: 0, z: 0, yaw: 0 };
   S.scene = function (x, y, z, o) {
     o = o || o; F = F || {}; var C = RP.City, h = RP.Clock ? RP.Clock.h : 14, W = RP.Weather || {}, i, k, g = 0, w = 0, r = 0, e, C_ = C && C.kind;
     if (C_) for (i = 0; i < 17; i++) { var a = i * 2.4, d = i * 5.2; k = C.kind(x + Math.cos(a) * d, z + Math.sin(a) * d); if (k === 0 || k === 8) r++; else if (k === 4 || k === 5 || k === 11 || k === 12) g++; else if (k === 15) w++; }
@@ -27,7 +28,7 @@
     var R = RP.Roads, L = R && R.near ? R.near(x, z, 26) : null, wide = 0; if (L) for (i = 0; i < L.length; i++) if (L[i].e.w > wide) wide = L[i].e.w; F.ave = L ? sm(9, 17, wide) : 0.6;                // an avenue, or a side street between two of them
     // whose streets these are: AIR, by the names of js/gps.js; the day of the week; and what follows from both
     var zn = RP.Gps && RP.Gps.zone ? RP.Gps.zone(x, z) : '', B = AIR[zn], rest = RP.Traffic && RP.Traffic.rest ? RP.Traffic.rest() : 0, deck = null; F.zone = zn; F.air = B ? B[0] : null; F.rest = rest;
-    if (L) for (i = 0; i < L.length; i++) if (L[i].e.deck && /brooklyn/i.test(L[i].e.deck.style || L[i].e.deck.name || '')) deck = L[i]; F.cables = deck && y > 12 ? 1 : 0;
+    if (L) for (i = 0; i < L.length; i++) if (L[i].e.deck && /brooklyn/i.test(L[i].e.deck.style || L[i].e.deck.name || '')) deck = L[i]; F.cables = 0; if (deck) { R.at(deck.e, deck.s, 0, _dk); if (y > _dk.y) F.cables = sm(434, 500, deck.s) * (1 - sm(1497, 1563, deck.s)); }      // (over the deck, and where the cables are: from one anchorage to the other)
     var work = rest ? 0 : hump(h, 8.4, 1.5) + hump(h, 12.9, 1.3) * 0.7 + hump(h, 17.6, 1.5); F.shoes = F.air === 'bankers' ? Math.min(1, work) : F.air === 'office' ? Math.min(1, work) * 0.7 : 0; F.lunch = F.air === 'office' && !rest ? hump(h, 13, 1.7) : 0;
     F.market = F.air === 'china' ? B[1] * (h > 6 && h < 19.5 ? sm(6, 7.6, h) * (1 - sm(17.5, 19.5, h)) * (h < 13 ? 1 : 0.75) : 0) : 0; F.kitchen = F.air === 'china' ? sm(10.5, 12, h) * (1 - sm(22, 23.8, h)) * (h > 17 ? 1 : 0.55) : 0;
     if (F.air === 'bankers') { var idle = rest === 2 ? 0.1 : rest ? 0.25 : h > 20 || h < 6 ? 0.45 : 1; P *= idle; T *= rest ? 0.3 : h > 21 || h < 5 ? 0.6 : 1; } else if (F.air === 'office' && rest) P *= 0.6;
@@ -38,7 +39,7 @@
     var N = RP.Sea && RP.Sea.land, near_ = 0; if (N) for (i = 0; i < 24 && near_ < 1; i++) { var u = i % 8 * 0.785, l = i < 8 ? 28 : i < 16 ? 75 : 140; if (!N(x + Math.cos(u) * l, z + Math.sin(u) * l)) near_ = i < 8 ? 1 : i < 16 ? 0.6 : 0.25; if (near_ && i % 8 === 7) break; }
     F.water = Math.max(w > 4 ? 0.35 : 0, near_);
     // the highway along the river
-    F.drive = 0; if (R && R.near && (F.water > 0.1 || x > 1500 || x < -900)) { L = R.near(x, z, 110); for (i = 0; i < L.length; i++) if (ROAD.test(L[i].e.name || '')) F.drive = Math.max(F.drive, 1 - sm(12, 110, Math.sqrt(L[i].d2))); F.drive *= 0.35 + 0.65 * Math.min(1, day(h, 2)); }
+    F.drive = 0; if (R && R.near && (F.water > 0.1 || x > 1500 || x < -900)) { L = R.near(x, z, 110); for (i = 0; i < L.length; i++) if (ROAD.test(L[i].e.name || '')) F.drive = Math.max(F.drive, 1 - sm(12, 110, Math.sqrt(L[i].d2))); F.drive *= (0.35 + 0.65 * Math.min(1, day(h, 2))) * (A.deck(x, y, z) ? 0.6 : 1); }      // (under it one hears the cars themselves: js/signature.js)
     F.canal = 0; if (L) for (i = 0; i < L.length; i++) if (/^Canal St/.test(L[i].e.name || '')) F.canal = 1; if (F.canal) { F.market *= 0.3; F.kitchen *= 0.4; }      // (lorries for the tunnel, not fish on ice: the market is round the corner)
     F.deck = upThere(x, y, z); F.high = sm(18, 90, y); F.x = x; F.z = z; sign(F); if (F.sign && F.inPark < 0.5) { P *= F.sign.k[0]; T *= F.sign.k[1]; } F.under = A.under(x, y, z) ? 1 : 0; if (F.cables) P = 0; F.kind = A.indoor || y < -4 ? S.known(x, y, z) : null; F.room = F.kind === 'station' && !(A.indoor && room && room.quiet) ? 'tunnel' : A.indoor ? (F.kind && F.kind !== 'room' || !F.kind && A.place === 'hall' ? 'hall' : 'room') : A.place === 'tunnel' ? 'tunnel' : null; F.car = !!(RP.G && RP.G.player && (RP.G.player.vehicle || RP.G.player.car)); F.solemn = 1 - sm(75, 150, Math.hypot(x - 458, z - 5628));          // (the memorial at the World Trade Center: the city steps back there)
     F.show = show(x, z, h); F.people = Math.max(P * day(h, 1), late * 0.62, F.show * 1.2) * (1 - F.rain * 0.65) * (1 - F.inPark * 0.75) * (1 - fear); F.cars = T * day(h, 2) * (1 - F.inPark * 0.8); S.last = F; return F;

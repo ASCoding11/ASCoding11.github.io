@@ -137,3 +137,105 @@ About 270 houses in four generated files (`sidehouses.js`, `siderows.js`, `sidec
 By hand, `js/city/landmarks/sideown.js`, 19 houses, among them **214 W 43rd** (the theatre front of 1903), **4 W 43rd** and **227 W 46th** (two clubhouses that the City's model had given church windows), **556 Fifth Avenue**, **1567 Broadway** and the 44th Street side of the old newspaper building. Outlines and steps are the City's. That 556 Fifth is white with three windows a floor was seen in the government's aerial photos (`tools/photos/air.py`). No open street photo was compared for any of them: the order of arches, piers and doors is from general knowledge and the ornament is a guess.
 
 **The electricity yard on 41st Street** (`substation42`): built again after the State's laser scan of 2017 and the aerial photos (`tools/photos/scan.py`, `air.py`, public domain): three high blocks of bays of 15 m, gaps between them, a spine of 12 m behind and a brick house round a court. The first version was an open yard, which was wrong. Louvres, gates and posters are guesses.
+
+## 42nd Street from Seventh to Eighth Avenue, compared with photographs (December 2026)
+
+`js/city/landmarks/fortysecond.js`, both glass towers at the ends (`fiveTimes`, `elevenTimes`) and the hotel in two colours (`splitHotel`) were built again beside photographs on Wikimedia Commons. They were looked at only: none is in the game or the repository, no texture comes from them, and real signs were replaced by our own.
+
+| Photographs (names on Commons) | By, licence | Used for |
+|---|---|---|
+| Times Sq Sep 2021 94, 99, 106, 111; Times Sq Oct 2021 04, 07, 11, 13, 68, 72; W 42 St Dec 2021 05, 17 | Epicgenius, CC BY-SA 4.0 | the theatre of 1900 and its stoop, the narrow musical house, the pylon theatre, the drum and red letters of the corner tower, the subway door |
+| 42nd St 7th 8th Avs Mid td (2018-05-18) 01, 08, 09, 13; 42nd St 8th Av td (2018-05-18) 04, 06; 42nd St 8th Av td 01 | Tdorante10, CC BY-SA 4.0 | the white tower of 1914, the wax museum, the red net, the cinema |
+| At New York City 2023 103, 104, 106, 108, 109 | Mike Peel (www.mikepeel.net), CC BY-SA 4.0 | the round corner at Eighth Avenue, the old playhouse |
+| 5 Times Square I (8156007823), II (8156029768) | Eden, Janine and Jim, CC BY 2.0 | the corner tower's glass |
+| AMC Empire 25 jeh; AMC Empire 25 NYC; Amc Empire 25 Manhattan TK | Jim.henderson, public domain; Andreas Praefcke, GFDL; Tero Koistinen, CC BY-SA 4.0 | the old playhouse |
+| Madame Tussauds New York (51494328416); Madam tussads new york 2013-10-14 22-49 | ajay_suresh, CC BY 2.0; Petemali7, CC BY-SA 3.0 | the wax museum by day and night |
+| Times Square Theatre NYC 3 | Found5dollar, CC BY-SA 4.0 | the front with the six columns |
+| The Westin New York at Times Square (55282653197); … - panoramio; WestinTimesSquare | ajay_suresh, CC BY 4.0; Pablo Costa Tirado, CC BY-SA 3.0; Pixuk, GFDL | the hotel's colours: blue with upright strips to the west, copper with lying strips to the east |
+| 42nd Street New York 201; 42nd Street, Manhattan (5562891623); 42nd Street, New York with Loews and AMC Empire 25 - panoramio; 42ndStreetNightscape; 8th Avenue looking northeast from 42nd Street | Jérôme, GFDL; InSapphoWeTrust, CC BY-SA 2.0; qwesy qwesy, CC BY 3.0; Boston, CC BY-SA 3.0; Franz Golhen, public domain | the street as a whole |
+
+Outlines and roof heights: the City's 3D model. Heights inside a front were read off the photographs and can be half a metre out. Guesses: the shops' floors, which colour each window of the studios takes at night, where each single panel of the hotel's folded wing changes colour. The photographs are from 2004 to 2023; signs have changed since.
+
+## The square itself, compared with photographs from the same spots (December 2026)
+
+Looked at on Wikimedia Commons only (`tools/photos/commons.py`); no picture or part of one is in the game. Mended after them: the paving of 2016 (`timessquare-paving.js`: charcoal slabs, steel discs, white strips,
+paler speckled slabs in Duffy Square), the two statues' plinths and beds, 1501 Broadway from the walk to the globe (`timessquare-paramount.js`), the boards and the glass drum of the hotel at 45th Street,
+the colours and bands of 4 Times Square, 1500, 1540 and 1560 Broadway, the bent board over the shoemaker's.
+Our guesses: which slab lies where, where the gratings are, the pale panes of 1540 Broadway, the backs of the buildings. The statues are stand-ins of our own, not copies.
+
+- 1501 Broadway (55284019580).jpg (Ajay Suresh, CC BY 4.0)
+- 2024 in Times Square 20240523.jpg (颐园居, CC BY-SA 4.0)
+- 2025-10-19 02.41.42 Choi Kwang-mo Nongshim Shin Ramyun Light Ups New York Times Square with KPop Demon Hunters.jpg (Choikwangmo25, CC0)
+- At New York City 2024 098.jpg (Photograph by Mike Peel (www.mikepeel.net)., CC BY-SA 4.0)
+- Bertelsmann Building Times Square 001.jpg (Kidfly182, CC BY-SA 4.0)
+- Broadway (9073682978).jpg (Matias Garabedian from Montreal, Canada, CC BY-SA 2.0)
+- Clock on the Paramount Building (4672393664).jpg (Tony Hisgett from Birmingham, UK, CC BY 2.0)
+- Conde Nast building (8831669074).jpg (Filip Maljković from Pancevo, Serbia, CC BY-SA 2.0)
+- Condé Nast Building Times Square.jpg (Kidfly182, CC BY-SA 4.0)
+- Father Duffy by Charles Keck (May 2023).JPG (author as named on the file page, CC0)
+- George M. Cohan by Georg Lober - DSC06435.JPG (Daderot, Public domain)
+- George M Cohan statue and Duffy Square.jpg (Beyond My Ken, GFDL)
+- Good Riddance Day 2024 14.jpg (SWinxy, CC BY 4.0)
+- Good Riddance Day 2024 15.jpg (SWinxy, CC BY 4.0)
+- Maersk Drilling stock exchange.jpg (MaerskDrilling1972, CC BY-SA 4.0)
+- NYC 43 1 (6629462385).jpg (Javier Losa, CC BY 2.0)
+- New York Marriott Marquis (54077363060).jpg (ajay_suresh, CC BY 2.0)
+- New York, New York (2327070063).jpg (Jazz Guy from New Jersey, United States, CC BY 2.0)
+- Nova iorque (16082733527).jpg (Gabriel Fernandes from São Paulo, Brasil, CC BY-SA 2.0)
+- Summer Solstice Mind Over Madness Yoga in Times Square.jpg (MsGeverett, CC BY-SA 4.0)
+- Times Square - New York, NY, USA - August 2015 02.jpg (Giorgio Galeotti, CC BY 4.0)
+- Times Square Marriott by Matthew Bisanz.JPG (MBisanz talk, GFDL)
+- Times Sq Apr 2017 05.jpg (Epicgenius, CC BY-SA 4.0)
+- Times Sq Apr 2017 08.jpg (Epicgenius, CC BY-SA 4.0)
+- Times Sq Nov 2021 106.jpg (Epicgenius, CC BY-SA 4.0)
+- 2024-06-17 10 13 52 View north from near the intersection of Broadway and 43rd Street in Times Square, Manhattan, New York City, New York.jpg (Famartin, CC BY-SA 4.0)
+- 2024-06-17 10 15 14 View south-southwest from near the intersection of 7th Avenue, Broadway and 44th Street in Times Square, Manhattan, New York City, New York.jpg (Famartin, CC BY-SA 4.0)
+- 2024-06-17 10 18 23 View north-northeast from near the intersection of 7th Avenue, Broadway and 45th Street in Times Square, Manhattan, New York City, New York.jpg (Famartin, CC BY-SA 4.0)
+
+## Seventh Avenue and Broadway, 47th to 53rd Street, and Eighth Avenue, 42nd to 45th, compared with photographs (December 2026)
+
+Looked at on Wikimedia Commons, beside our own pictures from the same corners: the shape and place of the screens, the colour of the walls, the windows, the shop floors. Nothing was copied from them, no picture is in the game, and every name on a sign is ours. Changed after them: 1515, 1585, 1601, 1619 and 1633 Broadway, 3 Times Square, the recruiting station, the ticket booth, 701, 745 and 811 Seventh Avenue, the theatre at 1634 Broadway, 700 Eighth Avenue, the hotel at 43rd Street and its folded wing, 11 Times Square.
+
+- 1585 Broadway - Morgan Stanley Building (55283615766).jpg (Ajay Suresh, CC BY 4.0)
+- Morgan Stanley Building NY.jpg (Icc1977, CC BY-SA 4.0)
+- MorganStanley HQ TimesSquare May 2019.jpg (Icc1977, CC BY-SA 4.0)
+- 745 Seventh Avenue (55284019830).jpg (Ajay Suresh, CC BY 4.0)
+- Barclays - NYC Headquarters (48105882878).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- 1601Broadway.jpg (Jimormond, CC BY-SA 4.0)
+- Crowne Plaza Times Square Exterior.jpg (Crowne Plaza Times Square, CC BY-SA 3.0)
+- Crowne Plaza Times Square Manhattan (54077363125) (cropped).jpg (ajay_suresh, CC BY 2.0)
+- Crowne Plaza Hotel Times Square 20100618.JPG (Estormiz, Public domain)
+- View of Times Square (May 2023).JPG (see its page, CC0)
+- Back To the Future- The Musical at the Winter Garden Theatre, August 2023, night.jpg (Joshcoin, CC BY-SA 4.0)
+- Mamma Mia! - The Smash Hit Musical Based On The Songs Of ABBA (4763412369).jpg (Yusuke Kawasaki from Tokyo, Japan, CC BY 2.0)
+- Much Ado About Nothing Winter Garden Marquis.jpg (Engrigg22, CC BY 4.0)
+- Paramount Plaza - 1633 Broadway (55282696692).jpg (Ajay Suresh, CC BY 4.0)
+- Paramount Plaza Nov 2021 01.jpg (Epicgenius, CC BY-SA 4.0)
+- Paramount Plaza Nov 2021 10.jpg (Epicgenius, CC BY-SA 4.0)
+- 7th Av north from 51 St quiet 2020-05 jeh.jpg (Jim.henderson, CC BY-SA 4.0)
+- Sheraton New York Times Square Hotel (51494330596).jpg (ajay_suresh, CC BY 2.0)
+- Sheraton New York Times Square Hotel - 2026 (55283846704).jpg (Ajay Suresh, CC BY 4.0)
+- Sheraton New York Times Square Hotel alternate exterior view.jpg (Nielsoncaetanosalmeron, CC BY 4.0)
+- Brill Building Dec 2021 01.jpg (Epicgenius, CC BY-SA 4.0)
+- Brill Building Dec 2021 12.jpg (Epicgenius, CC BY-SA 4.0)
+- Brill Building Dec 2021 17.jpg (Epicgenius, CC BY-SA 4.0)
+- Brill Building Dec 2021 07.jpg (Epicgenius, CC BY-SA 4.0)
+- Milford Plaza Hotel.jpg (Fletcher6, CC BY-SA 3.0)
+- Row NYC Hotel (55283801674).jpg (Ajay Suresh, CC BY 4.0)
+- W 44 St Jun 2025 07.jpg (Epicgenius, CC BY-SA 4.0)
+- The Westin New York at Times Square - panoramio.jpg (Pablo Costa Tirado (…, CC BY-SA 3.0)
+- Westin New York.jpg (Beyond My Ken, GFDL)
+- 42nd St 8th Av td (2018-05-18) 02 - 11 Times Square.jpg (Tdorante10, CC BY-SA 4.0)
+- 11 Times Square (51985985604).jpg (Eden, Janine and Jim from New York City, CC BY 2.0)
+- One Astor Plaza (55283615616).jpg (Ajay Suresh, CC BY 4.0)
+- Times Sq Feb 2022 20.jpg (Epicgenius, CC BY-SA 4.0)
+- Times Sq Nov 2021 116.jpg (Epicgenius, CC BY-SA 4.0)
+- 3 Times Square (55283615431).jpg (Ajay Suresh, CC BY 4.0)
+- Times Sq Sep 2021 146.jpg (Epicgenius, CC BY-SA 4.0)
+- Chase Bank Times Square (August 2025).jpg (Busition, CC BY 4.0)
+- TKTS 47 st jeh.JPG (Jim.henderson, Public domain)
+- NASA Mars Perseverance Live at One Times Square (NHQ202102180103).jpg (NASA Headquarters / NASA/Emma Howells, Public domain)
+- Time Square - TKTS Stand (48193461362).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- New York City am 20.4.2014 8.jpg (Christian Alexander Tietgen, CC BY 4.0)
+- From Murray Hill to Sutton Place - panoramio (12).jpg (Patrick Nouhailler's…, CC BY-SA 3.0)
+- 2024-06-17 10 13 20 View north-northeast from the intersection of 7th Avenue and 43rd Street in Times Square, Manhattan, New York City, New York.jpg (Famartin, CC BY-SA 4.0)

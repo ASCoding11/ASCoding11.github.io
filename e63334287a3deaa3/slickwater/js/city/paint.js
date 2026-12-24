@@ -18,7 +18,7 @@
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
-    return Promise.all([fetch('assets/streets/paint.json?v=26').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
+    return Promise.all([fetch('assets/streets/paint.json?v=30').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
   };
   A.of = function (e) { return sec[e.i]; };
   // crossings of wide streets are painted 5 to 6 m deep, not the 3.3 m of a side street (measured on aerial photos): 1.4 m of it away from the junction, 1 m toward it. e.xa, e.xb: by how much an end was moved out
@@ -98,10 +98,11 @@
   };
   // curbs along which cars stand in life (paint.json, F: number of the street x 2, and 1 for its right side) and the City's list has none: one in every 6.4 m, five in six of them taken
   function row(t, E, C) {
-    var F = A.data && A.data.F; if (!F || A.lost) return; A.fill = A.fill || new Set(F);
+    var F = A.data && A.data.F; if (!F || A.lost) return; if (!A.fill) { A.fill = new Map(); F.forEach(function (f) { A.fill.set(f, null); }); (A.data.G || []).forEach(function (g) { A.fill.set(g[0], g); }); }   // (G: only from here to there, by the parking signs: tools/streets/curbs.py)
+   
     E.forEach(function (e) { [0, 1].forEach(function (r) {
       if (!A.fill.has(e.i * 2 + r)) return; var o = sec[e.i], p = o && (r ? o.pr : o.pl) || (r ? e.wr - 1.2 : 1.2 - e.wl), way = e.f.length && e.r.length ? (r ? 1 : -1) : e.f.length ? 1 : -1;
-      for (var s = (e.sa || e.da) + 7, i = 0; s < e.L - (e.sb || e.db) - 7; s += 6.4, i++) {
+      var only = A.fill.get(e.i * 2 + r); for (var s = (e.sa || e.da) + 7, i = 0; s < e.L - (e.sb || e.db) - 7; s += 6.4, i++) { if (only) { for (var k = 1, ok = false; k < only.length && !ok; k += 2) ok = s > only[k] + 2.5 && s < only[k + 1] - 2.5; if (!ok) continue; }
         var q = RP.Roads.at(e, s, p, _a), x = q.x, z = q.z; if (x < t.x0 || z < t.z0 || x >= t.x0 + TILE || z >= t.z0 + TILE || hash(x, z) > 0.84) continue; var g = RP.Roads.at(e, s + 1, p, _b), u = (g.x - x) * way, v = (g.z - z) * way;
         for (var j = 0, no = false; j < C.length && !no; j += 6) no = Math.hypot(C[j] - x, C[j + 2] - z) < 5; if (!no) { C.push(x, 0, z, Math.atan2(u, v) + (hash(z, x) - 0.5) * 0.04, Math.floor(hash(x + 5, z) * 100), 0); A.filled = (A.filled || 0) + 1; }
       } }); });
@@ -164,10 +165,13 @@
     }
     // a strip along e from s0 to s1, off to the right of its middle, read by those going `way`: pieces of 60 m at most, each in the tile its middle lies in
     function strip(to, kind, e, s0, s1, off, w, way) {
+      if (t.lowEnd && e.kind !== 'deck') { for (var h = s0, from = hid(e, s0, off) ? null : s0; h < s1; h += 0.5) { var g = hid(e, h, off); if (g && from != null) { if (h - from > 1) cut(from, h); from = null; } else if (!g && from == null) from = h; } if (from == null) return; if (from > s0) return cut(from, s1); }   // (nothing under a low end of the FDR Drive: its deck has its own paint)
+      cut(s0, s1); function cut(s0, s1) {
       var c = [s0], j, s; for (j = 1; j < e.S.length - 1; j++) if (e.S[j] > s0 + 0.5 && e.S[j] < s1 - 0.5) c.push(e.S[j]); c.push(s1);
-      for (j = 0; j < c.length - 1; j++) { var m = Math.ceil((c[j + 1] - c[j]) / 60), d = (c[j + 1] - c[j]) / m; for (s = 0; s < m; s++) quad(to, kind, e, c[j] + s * d, c[j] + (s + 1) * d, off, w, way, c[j] + s * d - s0); }
+      for (j = 0; j < c.length - 1; j++) { var m = Math.ceil((c[j + 1] - c[j]) / 60), d = (c[j + 1] - c[j]) / m; for (s = 0; s < m; s++) quad(to, kind, e, c[j] + s * d, c[j] + (s + 1) * d, off, w, way, c[j] + s * d - s0); } }
     }
-    function quad(to, kind, e, s0, s1, off, w, way, ph) { var p = R.at(e, s0, off, _a), q = R.at(e, s1, off, _b), x = (p.x + q.x) / 2, z = (p.z + q.z) / 2; if (x < t.x0 || z < t.z0 || x >= t.x0 + TILE || z >= t.z0 + TILE) return; if (way < 0) to.push(kind, q.x, q.z, p.x, p.z, w, 0, e.i); else to.push(kind, p.x, p.z, q.x, q.z, w, ph || 0, e.i); }
+    function hid(e, s, off) { var p = R.at(e, s, off, _b); return t.lowEnd.some(function (q) { for (var i = 0; i < 4; i++) { var P = q[i], Q = q[(i + 1) % 4]; if ((Q[0] - P[0]) * (p.z - P[1]) - (Q[1] - P[1]) * (p.x - P[0]) < 0) return false; } return true; }); }
+    function quad(to, kind, e, s0, s1, off, w, way, ph) { if (t.lowEnd && e.kind !== 'deck' && hid(e, (s0 + s1) / 2, off)) return; var p = R.at(e, s0, off, _a), q = R.at(e, s1, off, _b), x = (p.x + q.x) / 2, z = (p.z + q.z) / 2; if (x < t.x0 || z < t.z0 || x >= t.x0 + TILE || z >= t.z0 + TILE) return; if (way < 0) to.push(kind, q.x, q.z, p.x, p.z, w, 0, e.i); else to.push(kind, p.x, p.z, q.x, q.z, w, ph || 0, e.i); }
     // something `len` long, `s` metres before (s > 0) the stop line of those going `way`, or -s metres after they came in
     function sign(kind, e, way, s, off, w, len) { var end = way > 0 ? e.L - (e.sb || e.db) - 1.8 : (e.sa || e.da) + 1.8, start = way > 0 ? (e.sa || e.da) + 1.8 : e.L - (e.sb || e.db) - 1.8, m = s > 0 ? end - way * s : start - way * s; var a = way > 0 ? m : m - len; for (var j = 0; j < 3; j++) { var p = R.at(e, a + len * j / 2, off, _a); if (p.x >= t.x0 && p.z >= t.z0 && p.x < t.x0 + TILE && p.z < t.z0 + TILE && RP.City.kind(p.x, p.z) !== 0) return; if (more && more.some(function (c) { var hx = c[2] - c[0], hz = c[3] - c[1], hl = Math.hypot(hx, hz) || 1, u = ((p.x * 10 - c[0]) * hx + (p.z * 10 - c[1]) * hz) / hl; return u > -10 && u < hl + 10 && Math.abs((p.z * 10 - c[1]) * hx - (p.x * 10 - c[0]) * hz) / hl < 38; })) return; } quad(top, kind, e, a, a + len, off, w, way); }   // (none on an island, none on a crossing)
     L.forEach(function (e) {

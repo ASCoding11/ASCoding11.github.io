@@ -21,7 +21,7 @@
       // the copper roof: a steep pyramid in two steps, dormers, the lantern
       k.lathe(0, -12.4, [[11.6, 206], [11.2, 209], [6.4, 224.5]], 8, 'woolRoof', { flat: true, turn: PI / 8 }); k.lathe(0, -12.4, [[6.8, 224.3], [6.8, 225.3], [5.4, 225.3], [5.2, 230], [5.5, 230.2], [1.4, 238], [1.2, 239.5], [0.2, 243]], 8, 'woolRoof', { flat: true, turn: PI / 8 });
       for (i = 0; i < 8; i++) { q = i * PI / 4; k.box(Math.sin(q) * 9.6, -12.4 + Math.cos(q) * 9.6, 1.8, 2.6, 207, 211.5, 'woolP', { yaw: q }); k.lathe(Math.sin(q) * 9.9, -12.4 + Math.cos(q) * 9.9, [[1.35, 211.5], [0.1, 215]], 4, 'woolRoof', { flat: true, turn: q + PI / 4 }); }
-      k.flood = null; k.at(); k.solid(779, 5331.7, 15.6 + 13, 8, 0, 118, 0.036); k.solid(779, 5361, 28.6, 7.8, 0, 118, 0.036); k.solid(780, 5347, 14, 22, 0, 176, 0.036);
+      k.flood = null; k.solid2(-14.25, -29.35, 7.75, 29.35, 0, 118); k.solid2(14.1, -29.35, 7.9, 29.35, 0, 118); k.solid2(0, -14.25, 6.6, 14.25, 0, 118); k.solid2(0, -12.4, 13.4, 13.1, 118, 176); k.at();   // (they stood 13 m too far east, over Broadway)
     },
     detail: function (k) {   // the great pointed door, and slender shafts up the first floors
       k.at(794.4, 5347.3, 1.534); for (var i = 0; i < 3; i++) { var w = 5.4 + i * 0.9, O = k.arch(0, 0, w, 5.6 + i * 0.3, 12, w * 0.75).slice(4), P = [[w / 2, 0.2, 0.5 + i * 0.35]], j; for (j = 0; j < O.length; j += 2) P.push([O[j], O[j + 1], 0.5 + i * 0.35]); P.push([-w / 2, 0.2, 0.5 + i * 0.35]); k.tube(P, 0.3, 6, 'woolP'); } k.quad([-2.6, 0.1, 0.12], [2.6, 0.1, 0.12], [2.6, 5.4, 0.12], [-2.6, 5.4, 0.12], 'door');

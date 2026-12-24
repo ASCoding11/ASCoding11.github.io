@@ -50,6 +50,11 @@ whole map there, and `pickLow` in `build.js` draws only the 32 m pieces of it th
 things to use plainer shapes. They may change shapes only: a builder must use up the same random numbers at every quality, and boxes that
 stop people stay as they are, or the town would differ from one quality to the next. `tests/draw-check.js whole` checks that nothing goes missing.
 
+**What hides the most is drawn first,** so that what it hides is never coloured in: the depth of the ground within 48 m (no colour, `depthOnly` in
+`build.js`), the walls, nearest first, scanned rocks (the kind with the nearest one first), then everything else, and the sky in what is left
+(`renderOrder` -4, -3, -2 to -1, 0, 0.5). It takes about 45% off the time of a picture in the test browser, on every quality, and changes nothing in it.
+A cut-out or half see-through surface can't go first: it has to know what is behind it. Something solid and new that hides a lot belongs in class `shell`.
+
 **Collision is separate from what is drawn.** `B.box(…, { collide })`, `W.addBox` and the heightfield are all that people, cars and
 bullets touch. `ramp` slopes a box's top, `deck: true` lets the path grid walk on it, `cover: true` offers it as cover
 (a hiding place every 1.3 m along each side somebody can stand at). A floor laid over a hollow, such as a porch or a terrace on a slope, needs
@@ -157,7 +162,7 @@ Measured in this repo's test browser (software drawing, so only counts are meani
 | | Low | Medium | High |
 |---|---|---|---|
 | draw calls | 140 | 320 | 355 |
-| triangles | 300,000 | 1.57 million | 2.13 million |
+| triangles | 307,000 | 2.1 million | 2.7 million |
 | scenery downloaded | 1.6 MB | 5.0 MB | 11.5 MB |
 
 The first start of the villa also works out its lamplight, once a page: about 0.7 s in that browser.

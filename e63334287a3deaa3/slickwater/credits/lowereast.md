@@ -52,3 +52,17 @@ What the Chelsea files had left as ordinary walls: 155 private houses, about 446
 - The years in the City's lots are round guesses for most of these houses (1900, 1910, 1920), so whether a front is Greek Revival or Italianate follows from its height and stoop, and is often a guess. Shops, colours not seen from the air, cornices and window heads: worked out, as on the Lower East Side.
 - **The seminary's hall on Tenth Avenue** (1895, Charles C. Haight, red brick, Collegiate Gothic; Wikipedia's article on the hotel in it). Wings and roof from the City's model and the scan; gable window, dormers and doorway are ours.
 - Names of schools and the police station: the City's register of facilities and its lots.
+
+## Fronts put right from photographs (December 2026)
+
+About eighty houses in `js/city/landmarks/lowereastphotos.js` (wall colour, window heads, cornice, fire stairs) and the hall at 62 Mott Street were compared with these pictures on Wikimedia Commons. They were only looked at; none is in the game, and shop names and signs are ours.
+
+- Categories "Mott Street (Manhattan)", "Mulberry Street (Manhattan)", "Bayard Street (Manhattan)", "Grand Street (Manhattan)", "Orchard Street (Manhattan)", "Ludlow Street (Manhattan)", "Essex Street (Manhattan)", "East Broadway (Manhattan)", "Canal Street (Manhattan)", "Bowery".
+- Most used: "Chinatown Manhattan October 2021 026 / 030 / 121 / 124 / 127 / 131 / 133", "Chinatown-manhattan-2004" (62 Mott's lattice), "Mott Street Chinatown Manhattan at night 2", "Chinatown - panoramio (1)" (Canal at Baxter), "Chinatown, July 2019 (48612688146)" (Canal at Eldridge), "Chinatown-little-italy-manhattan-2004" (Canal at Mulberry), "Forsyth St Chinatown", "85, 83, 81 Bowery today", "Bowery Lodge 81 Bowery", "101 Bowery", "345 Grand Street", "218 Grand Street", "186 Grand St sun jeh", "Fukien Benevolent Association of America (55380818666)".
+- Not certain: some pictures are fifteen or twenty years old and houses get painted. Where two disagreed, the later one was taken if its date was known. Fire stairs, window counts and cornices of houses no picture shows are still worked out from the year and width.
+- About fifty shops on the main streets that the City's register of businesses leaves out are filled with names of ours, by street and house number.
+
+### East Village (St. Mark's Place, Avenue A, First and Second Avenue)
+
+`js/city/landmarks/lowereastvillage.js` (sixteen houses), `lowereastbank.js` (72 Second Avenue), `lowereastneon.js`. Looked at on Wikimedia Commons, none of it in the game: "119 Second Avenue (54835699164)", "132 Second Avenue (52148426516)", "144 Second Avenue", "188 Second Avenue (49916042806)", "50 Second Avenue (51937548020)", "72 Second Avenue", "84 Second Ave", "35 St. Marks Place (51231844145)", "122-126 St. Mark's Place", "'Corner of 1st Avenue and East 9th Manhattan' (NY) April 2016", "171 First Avenue", "1st Ave and 3rd St (4683775802)", and the categories "Avenue A (Manhattan)" (109 and 211 Avenue A, the Boys' Club at 10th Street, the night pictures) and "St. Mark's Place".
+House numbers: the City's lots and building footprints (NYC Open Data 64uk-42ks, 5zhs-2jue, blocks 427 to 473). The mural at 147 First Avenue is not copied: its wall is plain sky blue; the picture is of 2016 and the wall may have been painted again since. The neon says only what trade a shop is in.

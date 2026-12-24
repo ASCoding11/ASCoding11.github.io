@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var P = RP.Pool, U = RP.Subway = { data: null }, by = null, TILE = 256;
-  U.load = function () { return fetch('assets/streets/subway.json?v=2').then(function (r) { if (!r.ok) throw new Error('subway.json ' + r.status); return r.json(); }).then(function (d) { U.data = d; }, function (e) { console.warn('Subway: ' + e.message + ', the map\'s own entrances stay'); }); };
+  U.load = function () { return fetch('assets/streets/subway.json?v=3').then(function (r) { if (!r.ok) throw new Error('subway.json ' + r.status); return r.json(); }).then(function (d) { U.data = d; }, function (e) { console.warn('Subway: ' + e.message + ', the map\'s own entrances stay'); }); };
   function sort() {
     by = {}; var d = U.data; function lot(x, z) { var k = Math.floor(x / 20 / TILE) + '_' + Math.floor(z / 20 / TILE); return by[k] || (by[k] = { e: [], g: [], h: [] }); }
     for (var i = 0; i < d.e.length; i += 7) lot(d.e[i], d.e[i + 1]).e.push(i); ['g', 'h'].forEach(function (n) { for (i = 0; i < d[n].length; i += 5) lot(d[n][i], d[n][i + 1])[n].push(i); });
@@ -45,7 +45,15 @@
   var NAME = ['subway', 'lift', 'subdoor', 'kiosk', 'vault'];
   U.name = function (v) { var k = Math.floor(v / 10); return NAME[k] + (k ? '' : v % 10); };
   U.put = function (t, add, word) {
-    var A = t.props[7], L = lotOf(t), d = U.data, i; if (A) for (i = 0; i < A.length; i += 6) add(L ? U.name(A[i + 5]) : 'subway0', A[i], A[i + 1], A[i + 2], A[i + 3], 1, 1, null, 0, word(t.txt[A[i + 4]] || '|Subway')); if (!L) return;
+    var A = t.props[7], L = lotOf(t), d = U.data, i; if (A) for (i = 0; i < A.length; i += 6) one(L ? U.name(A[i + 5]) : 'subway0', A[i], A[i + 1], A[i + 2], A[i + 3], t.txt[A[i + 4]] || '|Subway'); if (!L) return;
+    // a stair and what stands on its rail: the sign at the closed end, a poster over two in three of them, the lamps on the side where people walk by
+    function one(m, x, y, z, yaw, txt) {
+      var k = m.indexOf('subway') ? -1 : +m[6]; if (add(m, x, y, z, yaw, 1, 1, null, 0, word(k < 0 ? txt : '^2|')) === -1 || k < 0) return;
+      var D = RP.Furniture.STAIR(k), s = Math.sin(yaw), c = Math.cos(yaw), e = D.z1 + 0.08, hash = RP.Flora.hash, side = open(1) >= open(-1) ? 1 : -1;
+      function open(q) { var n = 0, d; for (d = 0.7; d < 3; d += 0.5) [D.z0, 0, D.z1].forEach(function (a) { var X = x + c * q * (D.w + d) + s * a, Z = z - s * q * (D.w + d) + c * a, g = RP.City.kind(X, Z); if (high(t, X, Z) === 0 && (g === 1 || g === 6)) n++; }); return n; }
+      [D.z0, e].forEach(function (a) { add('subglobe' + (k > 5 ? 1 : 0), x + c * side * D.w + s * a, y, z - s * side * D.w + c * a, yaw, 1, 1); }); if (k > 5) return;
+      x += s * e; z += c * e; add('subsign0', x, y, z, yaw, 1, 1, null, 0, word('^0|' + txt)); add('subsign1', x, y, z, yaw, 1, 1, null, 0, word('^1|' + txt)); if (hash(x, z, 3) < 0.66) add('subad', x, y, z, yaw, 1, 1, null, Math.floor(hash(z, x, 5) * 8));
+    }
     function flat(a, i, fn) { var x = a[i] / 20, z = a[i + 1] / 20, l = a[i + 3] / 10, w = a[i + 4] / 10, yaw = a[i + 2] * Math.PI / 180, s = Math.sin(yaw), c = Math.cos(yaw), k = RP.City.kind(x, z), k1, k2, e = Math.min(l / 2, 4); if (high(t, x, z) !== 0) return; k1 = RP.City.kind(x + s * e, z + c * e); k2 = RP.City.kind(x - s * e, z - c * e); if (k === 255 || (k === 0) !== (k1 === 0) || (k === 0) !== (k2 === 0) || k > 9) return; fn(x, k === 0 ? 0.012 : 0.162, z, yaw, l, w, s, c); }
     L.g.forEach(function (i) { flat(d.g, i, function (x, y, z, yaw, l, w, s, c) {
       var f = Math.max(0.6, Math.min(1.35, w / 1.2)), rows = Math.max(1, Math.round(w / (1.2 * f))), n = Math.max(1, Math.round(l / (1.5 * f))), r, k; for (r = 0; r < rows; r++) for (k = 0; k < n;) { var m = n - k >= 4 ? 4 : 1, o = (k + m / 2 - n / 2) * 1.5 * f, q = (r - (rows - 1) / 2) * 1.2 * f; add('grate' + m, x + s * o + c * q, y, z + c * o - s * q, yaw, f); k += m; }
@@ -53,5 +61,6 @@
     L.h.forEach(function (i) { flat(d.h, i, function (x, y, z, yaw, l, w) { add('hatch', x, y, z, yaw, Math.max(0.7, Math.min(1.3, l / 2.2))); }); });
   };
   U.solid = function (n) { if (n.indexOf('subway') === 0) { var D = RP.Furniture.STAIR(+n.slice(6)); return [D.w + 0.08, (D.z1 - D.z0) / 2, 1.2, (D.z0 + D.z1) / 2]; } return { lift: [1.07, 1.22, 3.2, 0], kiosk: [1.9, 3.95, 2.9, 0.25], vault: [1.9, 4.1, 2.6, 0], subdoor: [1.5, 0.16, 3.1, 0.12] }[n] || null; };
+  U.worded = /^(subway\d|subsign\d|lift|subdoor|kiosk|vault|busstop)$/;
   U.named = /^(subway\d|lift|subdoor|kiosk|vault)$/;
 })();

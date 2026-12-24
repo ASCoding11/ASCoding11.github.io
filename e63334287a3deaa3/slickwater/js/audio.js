@@ -220,6 +220,7 @@
   var SPACE = {   // length s, decay (how fast), first wash s, tone Hz, loudness, slaps [seconds, gain, side]
     street: [1.3, 5, 0.03, 3200, 0.5, [[0.052, 0.5, -0.7], [0.088, 0.42, 0.7], [0.14, 0.3, 0], [0.19, 0.2, -0.4], [0.28, 0.14, 0.4], [0.47, 0.1, 0]]], open: [1.2, 6, 0.12, 1400, 0.16, [[0.28, 0.12, -0.8], [0.41, 0.1, 0.6]]],
     room: [0.55, 7, 0.004, 4200, 0.55, [[0.009, 0.4, -0.5], [0.014, 0.35, 0.6], [0.022, 0.25, 0]]], hall: [2.4, 5, 0.03, 3400, 0.6, [[0.04, 0.25, -0.6], [0.06, 0.25, 0.6]]], tunnel: [1.9, 5, 0.015, 2000, 0.7, [[0.022, 0.4, -0.6], [0.044, 0.35, 0.6], [0.066, 0.3, -0.6], [0.09, 0.25, 0.6]]],
+    deck: [1.1, 5.2, 0.012, 2300, 0.55, [[0.036, 0.5, -0.4], [0.072, 0.3, 0.5], [0.108, 0.18, -0.5]]],      // (open at the sides, a concrete lid seven to ten metres up)
     car: [0.16, 7, 0.002, 2600, 0.4, [[0.004, 0.4, -0.5], [0.006, 0.4, 0.5]]],
     // rooms that people know: a marble hall 40 m high answers late and long; a reading room is as big but full of wood, books and hush; tiles and rails ring bright and flutter between
     // two walls; a garage is low bare concrete: hard, dark and quick; a church is the longest; a vault is steel all round
@@ -246,8 +247,9 @@
   // streets that go through under a building [x from, x to, z from, z to, how high]: West 41st under the bus terminal
   var UNDER = [[-397, -293, 314, 332, 6.6]]; A.under = function (x, y, z) { for (var i = 0; i < UNDER.length; i++) { var u = UNDER[i]; if (x > u[0] && x < u[1] && z > u[2] && z < u[3] && y < u[4] && y > -3) return u; } return null; };
   // from the ground you stand on and the roofs round you: eight looks, at a pavement's, a street's and an avenue's width
+  A.deck = function (x, y, z) { var R = RP.Roads, h = R && R.deck ? R.deck(x, z, 16) : null; return h != null && h > y + 2.5; };      // (a raised road over your head, low enough to throw a sound back: the FDR Drive)
   A.look = function (x, y, z) {
-    var p = RP.G && RP.G.player; if (A.indoor) return roomKind || 'room'; if (y < -4) return 'tunnel'; if (A.under(x, y, z)) return 'garage'; if (!RP.City || !RP.City.height) return A.place === 'room' || A.place === 'hall' ? 'street' : A.place;
+    var p = RP.G && RP.G.player; if (A.indoor) return roomKind || 'room'; if (y < -4) return 'tunnel'; if (A.under(x, y, z)) return 'garage'; if (A.deck(x, y, z)) return 'deck'; if (!RP.City || !RP.City.height) return A.place === 'room' || A.place === 'hall' ? 'street' : A.place;
     var n = 0; for (var i = 0; i < 8; i++) { var a = i * 0.7854, c = Math.cos(a), s = Math.sin(a); if (RP.City.height(x + c * 13, z + s * 13) > y + 7 || RP.City.height(x + c * 24, z + s * 24) > y + 9 || RP.City.height(x + c * 38, z + s * 38) > y + 18) n++; } A.walls = n; return n >= 3 ? 'street' : 'open';
   };
   // guns, ricochets and echoes are fetched when somebody could shoot; a car needs the sounds of a crash; the rest when a minute has gone by
@@ -286,7 +288,7 @@
     pistol: ['small', 'small', 1.1, 105, 0.35, 0.045], revolver: ['mid', 'big', 1.15, 80, 0.6, 0], smg: ['small', 'auto', 0.8, 115, 0.28, 0.03], rifle: ['mid', 'rifle', 0.92, 92, 0.45, 0.04], rifle2: ['mid', 'rifle', 0.95, 84, 0.5, 0.045],
     shotgun: ['big', 'big', 1.1, 66, 0.8, 0], shotgun2: ['big', 'big', 1.15, 60, 0.9, 0], sniper: ['big', 'big', 1.15, 64, 0.85, 0], mg: ['big', 'rifle', 0.95, 80, 0.5, 0.05], gl: ['small', 'big', 0.8, 72, 0.6, 0.05], rl: ['big', 'big', 1, 55, 0.9, 0]
   };
-  var TAIL = { street: 'street', open: 'open', room: 'room', vault: 'room', car: 'street' };      // (every other room is a big one)
+  var TAIL = { deck: 'street', street: 'street', open: 'open', room: 'room', vault: 'room', car: 'street' };      // (every other room is a big one)
   A.shot = function (profile, pos, o) {
     if (!A.ok) return; o = o || {}; var P = GUN[profile] || GUN.pistol, name = 'own.' + (o.suppressed ? 'quiet' : GUN[profile] ? profile : 'pistol'), d = pos && !o.own ? dist(pos) : 0, k = P[2] * (o.gain || 1), t = ctx.currentTime;
     if (!clips[name]) return SYN.shot(profile, pos, o);
@@ -433,8 +435,10 @@
   }
   A.radio = function () { if (A.ok) later('radio'); };
   A.bark = function (pos, urgent) { if (A.ok && pos) later('guard', pos, urgent); };
+  if (RP.on) RP.on('busted', function () { var p = RP.G && RP.G.player; if (p) A.say('police.got', { pos: { x: p.pos.x + 0.8, y: p.pos.y + 1.6, z: p.pos.z + 0.8 } }); });
   if (RP.on) RP.on('sub', function (text) {
-    if (!waiting || typeof text !== 'string') return; var i = text.indexOf(': '), w = waiting, said = i < 0 ? text : text.slice(i + 2), x, k;
+    if (typeof text !== 'string') return; if (!waiting) { var on = RP.t('Radio') + ': ', y; if (A.ok && text.indexOf(on) === 0 && dispatch() && (y = sentence(text.slice(on.length)))) { y.text = text; onAir(y); } return; }      // (the guards' own radio, when nobody said beforehand that it would speak)
+    var i = text.indexOf(': '), w = waiting, said = i < 0 ? text : text.slice(i + 2), x, k;
     if (w.kind === 'radio') { if (dispatch() && (x = sentence(said))) { waiting = null; x.text = text; onAir(x); } return; }
     if (!voices()) return; if (!words) { words = {}; for (k in index.voices.said) { x = index.voices.said[k]; words[x] = words[x] || k; if (x.indexOf('{p}') < 0) words[RP.t(x)] = words[RP.t(x)] || k; } }
     k = words[said] || words[text] || heardAs(said); if (k) { waiting = null; speak(k, { pos: w.pos, who: w.pos }); }

@@ -47,6 +47,8 @@
   }
 
   // ------------------------------------------------------------------ bridges and viaducts
+  // what is left of a parapet from s0 to s1 beside the gaps on that side of the deck
+  function whole(gap, side, s0, s1) { var R = [[s0, s1]]; (gap || []).forEach(function (g) { if (g[0] !== side) return; var N = []; R.forEach(function (r) { if (g[2] <= r[0] || g[1] >= r[1]) return N.push(r); if (g[1] > r[0]) N.push([r[0], g[1]]); if (g[2] < r[1]) N.push([g[2], r[1]]); }); R = N; }); return R.filter(function (r) { return r[1] - r[0] > 0.3; }); }
   function decks() {
     var R = RP.Roads; K.decks = [];
     R.decks.forEach(function (d) {
@@ -56,7 +58,7 @@
         var bend = function (k) { if (k < 0 || k > n - 2) return 0.1; var ax = P[k * 2 + 2] - P[k * 2], az = P[k * 2 + 3] - P[k * 2 + 1], l = Math.sqrt(ax * ax + az * az) || 1; return Math.min(3, d.hw * Math.abs(ax * dz - az * dx) / l / L * 0.55 + 0.05); };
         var a = bend(i - 1), c = bend(i + 1), g = (Y[i + 1] - Y[i]) / L, ya = Y[i] - g * a, yb = Y[i + 1] + g * c, hz = (L + a + c) / 2, m = (c - a) / 2, ux = dx / L, uz = dz / L, cx = x + dx / 2 + ux * m, cz = z + dz / 2 + uz * m, yaw = Math.atan2(ux, uz), lo = Math.min(ya, yb);
         K.decks.push(W.addBox({ own: d.style, x: cx, z: cz, hx: d.hw, hz: hz, y0: lo < 3.2 ? -1 : lo - 1.1, y1: Math.max(ya, yb), ramp: [ya, yb], yaw: yaw, mat: 'stone', deck: true, kind: 'deck' }));
-        if (d.rail) for (var s = -1; s <= 1; s += 2) K.decks.push(W.addBox({ own: d.style, x: cx + uz * s * (d.hw - 0.15), z: cz - ux * s * (d.hw - 0.15), hx: 0.15, hz: hz, y0: lo - 0.4, y1: Math.max(ya, yb) + 1.05, ramp: [ya + 1.05, yb + 1.05], yaw: yaw, mat: 'metal', see: true, kind: 'rail' }));
+        if (d.rail) for (var s = -1; s <= 1; s += 2) whole(d.gap, -s, e.S[i] - a, e.S[i + 1] + c).forEach(function (q) { var u = (q[0] + q[1]) / 2 - e.S[i], v = Y[i] + g * (q[0] - e.S[i]), w = Y[i] + g * (q[1] - e.S[i]); K.decks.push(W.addBox({ own: d.style, x: x + ux * u + uz * s * (d.hw - 0.15), z: z + uz * u - ux * s * (d.hw - 0.15), hx: 0.15, hz: (q[1] - q[0]) / 2, y0: Math.min(v, w) - 0.4, y1: Math.max(v, w) + 1.05, ramp: [v + 1.05, w + 1.05], yaw: yaw, mat: 'metal', see: true, kind: 'rail' })); });
       }
     });
   }

@@ -54,6 +54,12 @@ Run these inside an **empty working folder** (they read and write the current fo
 
 It can also stand for a building that isn't there at all (`tiers`). Tiles are binary and don't merge, so a part commits only its list, not `assets/city`; the lead runs the script when the part comes in. Buildings everybody knows are made by hand instead (`js/city/landmarks/`).
 
+## The raised FDR Drive (`fdr.py`, `climb.js`)
+
+Its six roadways (edges 10792 to 10797 of `assets/city/roads.json`, decks 4 to 9) lie where the 2017 laser scan has them: `fdr.py` holds their points, every one [x, z, height over the street], and writes them. Three stretches: South Street from Old Slip to Montgomery Street, the Stuyvesant curve from E 15th to E 25th, Kips Bay from E 27th to E 39th. A roadway is 11.74 m wide, the middles of the two lie exactly that far apart, one barrier stands between them. `js/city/fdrdrive.js` builds it from there; the ground under its low ends becomes road in `js/city/worker.js` (STRIP, half width -6.1), where the City's own paint and painted islands go as well.
+
+After `middle.js`, `graph.py` or `decks.py`: `python3 -B tools/city/fdr.py`, then `node tools/city/climb.js write`. The second opens the parapets where an exit or entrance leaves the roadway (`decks[i].gap` = [[side, from, to], ...], side 1 right, -1 left; drawn by `js/city/fdrdrive.js`, solid in `js/city/collide.js`) and moves the lanes in its list LANES away from walls, lawns and islands (in `roads.json` and `paint.json`). A second run of either changes nothing. Raise VERSION in `js/city/roads.js` and `?v=` of `paint.json` in `js/city/paint.js` after them. Look at `tests/cars-lanes.js`, `tests/cars-posts.js`, `tests/cars-ground.js` and `tests/fdr-check.js`.
+
 ## Lanes put right (`middle.js`)
 
 `node tools/city/middle.js write` moves, narrows, shuts and joins lanes in `assets/city/roads.json` and writes `assets/streets/paint.json` to match, from the lists NARROW, SHUT and JOIN at its top (piece numbers); HOUSTON and NORTH further down take lights away and open the drive as far as E 111th Street, where traffic leaves the map (`c.out` in `js/traffic.js`). It must start from
