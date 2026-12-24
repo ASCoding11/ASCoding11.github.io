@@ -186,4 +186,5 @@
     }
   });
   H.late([L.by.lot46]);
+  L.ts.halve(['worldwide'], 2);
 })();

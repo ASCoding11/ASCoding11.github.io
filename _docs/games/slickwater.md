@@ -2,6 +2,8 @@
 
 `e63334287a3deaa3/slickwater/` · [All notes](../../README.md)
 
+**Where the rebuild stands, what is half done and what is left: [slickwater-handoff.md](slickwater-handoff.md).**
+
 Grand Burglary (formerly Slickwater; **preview, admin page only**: `window.SW_PREVIEW` at the top of its
 `index.html` gates it on the `slickwater:preview` flag that the admin page's "Grand Burglary (preview)" button sets,
 like WWII: Frontline; while it is a preview it is `noindex` and has no Back Room card, phone row, typed address or
