@@ -401,6 +401,7 @@
       rooms/chromediner
       rooms/clockhotel
       rooms/daisys
+      rooms/subway
       es/rooms`,
 
     yards: `

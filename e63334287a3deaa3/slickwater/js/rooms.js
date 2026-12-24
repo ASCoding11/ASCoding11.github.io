@@ -468,6 +468,8 @@
   };
   var AS = {};
   X.add = function (o) { var r = X.all[o.id] = new Room(o); X.list.push(r); for (var k in o.as || {}) AS[k] = o.id + '.' + o.as[k]; return r; };
+  // a room that has no place of its own (the subway, js/rooms/subway.js) stands here from now on; if it was in somewhere else, it goes first
+  X.move = function (id, x, z, yaw) { var r = X.all[id]; if (r.st !== 'far') go(r); r.x = x; r.z = z; r.yaw = yaw; r.c = Math.cos(yaw); r.s = Math.sin(yaw); r.asked2 = false; if (r.box) places(r, r.box.points); return r; };
   X.of = function (x, z, y) { for (var i = 0; i < X.list.length; i++) if (X.list[i].st === 'in' && X.list[i].has(x, z, y)) return X.list[i]; return null; };
   // 'garage.plan' -> the point's { x, y, z, yaw, kind } in the world, or null if there is no such room or place
   function places(r, L) { r.points = {}; L.forEach(function (q) { var a = r.at(q.x, q.y, q.z); r.points[q.name] = Object.assign({}, q, { x: a.x, y: a.y, z: a.z, yaw: M.angNorm ? M.angNorm(q.yaw + r.yaw) : q.yaw + r.yaw }); }); }
