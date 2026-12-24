@@ -24,7 +24,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, R = RP.R, M = RP.M, X = RP.Rooms = { all: {}, here: null, list: [] }, DIR = 'assets/rooms/', VERSION = 1, FLOOR = 0.15;
+  var T = THREE, R = RP.R, M = RP.M, X = RP.Rooms = { all: {}, here: null, list: [] }, DIR = 'assets/rooms/', VERSION = 2, FLOOR = 0.15;
   var NEAR = 100, FAR = 150;          // m from its door: where a room comes in and where it goes
   var VX = 72, VY = 24, VZ = 72;      // the light grid's texture: three of these on top of each other
   X.K = { lamp: 0.85, day: 8 };     // how bright the lamps and the daylight are against the city's sun (at the usual exposure)
@@ -295,7 +295,7 @@
     var bx = new Float32Array(12); bx.set([r.vlo[0] - 0.1, r.vlo[1], r.vlo[2] - 0.1, H.lmk[0], r.vhi[0] + 0.1, r.vhi[1] + 0.05, r.vhi[2] + 0.1, H.lmk[1], H.env[0], H.env[1], H.env[2], 1]); r.boxU = { value: bx };
     var su = new Float32Array(160), pu = new Float32Array(160); H.surf.forEach(function (s, i) { su.set([s[2], s[3], s[4], r.su[i].i], i * 4); }); H.sheets.forEach(function (s, i) { pu.set([1, 1, 1, r.sh[i].i], i * 4); });
     var sg = new Float32Array(32), sgc = new T.Vector3(1, 0.8, 0.55); (H.signs || []).slice(0, 8).forEach(function (q, i) { var a = r.at(q[0], q[1], q[2]); sg.set([a.x, a.y, a.z, q[3]], i * 4); sgc.set(q[4], q[5], q[6]); });
-    var pl = r.plane = { value: [0, 1].map(function (i) { var q = r.fronts[i] || r.fronts[0], a = r.at(q.x, 0, q.z), y = r.yaw + q.yaw, ox = -Math.sin(y), oz = -Math.cos(y); return new T.Vector4(ox, oz, a.x * ox + a.z * oz, 0); }) }, uni = { tLm: { value: r.lm }, tPrint: { value: r.print }, tEnvR: { value: et }, uBox: r.boxU, uRmO: pl, uSg: { value: sg }, uSgC: { value: sgc }, uSgN: RP.nightU };
+    var pl = r.plane = { value: [0, 1].map(function (i) { if (r.def.sun === false) return new T.Vector4(0, 0, 0, 0); var q = r.fronts[i] || r.fronts[0], a = r.at(q.x, 0, q.z), y = r.yaw + q.yaw, ox = -Math.sin(y), oz = -Math.cos(y); return new T.Vector4(ox, oz, a.x * ox + a.z * oz, 0); }) }, uni = { tLm: { value: r.lm }, tPrint: { value: r.print }, tEnvR: { value: et }, uBox: r.boxU, uRmO: pl, uSg: { value: sg }, uSgC: { value: sgc }, uSgN: RP.nightU };
     var make = function (nm, def, u, front) { var m = std(nm, def, front); m.u = Object.assign({}, uni, u); r.mats.push(m); return m; }, S_ = { uSurf: { value: su }, uRA: pools.s.uA, uRB: pools.s.uB }, V_ = { uSurf: { value: pu }, uRA: pools.p.uA, uRB: pools.p.uB };
     var MM = { S: make('S', { RM_S: 1 }, S_), V: make('V', { RM_V: 1 }, V_), K: make('K', { RM_K: 1 }, S_), O: make('O', { RM_O: 1 }, S_, true) }; MM.P = make('P', { RM_K: 1, RM_O: 1 }, S_, true); [MM.K, MM.P].forEach(function (m) { m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = -1; delete m.defines.RM_NR; });
     MM.D = mats.D.clone(); MM.D.onBeforeCompile = function (s) { s.uniforms.tPrint = uni.tPrint; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aUV; varying vec2 vUvR;').replace('#include <begin_vertex>', 'vec3 transformed = position; vUvR = aUV / 16384.0;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tPrint; varying vec2 vUvR;').replace('#include <map_fragment>', 'diffuseColor.rgb = texture2D(tPrint, vUvR).rgb;'); }; MM.D.customProgramCacheKey = function () { return 'gb-room-D'; }; r.mats.push(MM.D);
@@ -489,6 +489,7 @@
   }
   // is this stretch of a wall a room's own front? Then the street puts no awning, sign or stall there (js/city/)
   // def.lift: its floor is so many metres over the street (a platform over its track) · def.lazy: fn: it is fetched when that says so, or when somebody is put down in it, not whenever you pass
+  // def.sun: false: none of the street's sun falls in by its front (a hall whose daylight is all in its light map)
   // def.low: how high the view may stay in this room (m over the floor) while somebody drives in it, or a camera's place in it does. 0: no limit
   X.low = function (p, c) { for (var i = 0; i < X.list.length; i++) { var r = X.list[i], q; if (!r.def.low || r.st !== 'in' || Math.abs(p.x - r.x) + Math.abs(p.z - r.z) > 40) continue; q = r.loc(c.x, c.z); if (r.bbox && q.z > -0.6 && q.z < r.bbox.max.z && q.x > r.bbox.min.x && q.x < r.bbox.max.x) return r.fl + r.def.low; } return 0; };
   X.front = function (x, z, d) { return X.list.some(function (r) { if (r.st === 'none') return false; var L = r.box ? r.box.fronts : r.def.w && [{ x: 0, z: 0, yaw: 0, w: r.def.w }]; if (!L || Math.abs(x - r.x) + Math.abs(z - r.z) > 80) return false; var q = r.loc(x, z); return L.some(function (f) { var c = Math.cos(f.yaw), s = Math.sin(f.yaw), dx = q.x - f.x, dz = q.z - f.z; return Math.abs(dx * c - dz * s) < f.w / 2 && Math.abs(dx * s + dz * c) < (d || 1.5); }); }); };

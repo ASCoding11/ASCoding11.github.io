@@ -100,6 +100,11 @@
     p.model = null; p.reload = p.swap = p.melee = p.takedown = p.lock = null; p.cover = null; p.aiming = false; p.stealth = false; p.sprinting = false; p.speed = 0; p.lunge = 0; if (!p.vehicle) setState(p, 'move');
     RP.R.scene.add(a.root); a.root.position.copy(p.pos); a.root.rotation.y = p.yaw; p.actor = a; if (p.vehicle) a.playFull('sitIdle', { fade: 0, loop: true, hold: true }); return old;
   };
+  // put down somewhere else (Game.go: a ride by phone, the other lead, a jump in the story): nothing of the old place holds on. Cover, a ladder or a vault would pull them straight back
+  P.loose = function (p) {
+    p.cover = p.stepOut = p.lad = p.lock = p.melee = p.takedown = null; p.aiming = p.sprinting = false; p.lunge = 0; if (!p.alive || p.vehicle || /^(move|dead|ragdoll|getup)$/.test(p.state)) return;
+    if (p.actor) p.actor.stopFull(0); setState(p, 'move');
+  };
   P.refit = function (p) { if (p.cur !== 'fists') setHeld(p, p.cur); };
 
   // ------------------------------------------------------------------ helpers

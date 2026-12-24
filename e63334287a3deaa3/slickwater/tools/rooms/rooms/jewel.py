@@ -124,7 +124,7 @@ def make():
     for n_, x, z, q, k in (('counter', -1.35, 3.6, -PI / 2, 'stand'), ('counter2', -1.35, 4.45, -PI / 2, 'stand'), ('counter3', -1.35, 2.85, -PI / 2, 'stand'), ('pike', -2.75, 3.6, PI / 2, 'stand'), ('clerk', -2.75, 3.6, PI / 2, 'stand'), ('till', -2.75, 2.25, PI / 2, 'till'), ('door', xd, .9, 0, 'stand'), ('in', xd, 1.9, 0, 'stand'), ('outside', xd - 1.0, -1.6, 0, 'street'), ('out', xd, -1.4, PI, 'street'), ('window', wx, -1.2, 0, 'street'), ('alarm', 2.3, 11.0, PI / 2, 'stand'), ('cases', -1.3, 6.9, -PI / 2, 'stand'), ('stairs', 4.05, 12.6, 0, 'far'), ('dov', .3, 6.4, 0, 'stand'), ('safe', vc + .1, 15.75, 0, 'safe'), ('vault', vc + .1, 15.75, 0, 'stand'), ('loot', -1.25, 17.75, 0, 'safe'),
         ('case.a', 2.3, 2.75, PI / 2, 'stand'), ('case.b', .3, 3.85, 0, 'stand'), ('case.c', -1.45, 5.55, -PI / 2, 'stand'), ('case.d', 2.3, 7.35, PI / 2, 'stand'), ('case.e', .3, 7.95, 0, 'stand'), ('case.f', -2.3, 13.0, -PI / 2, 'case'), ('case.g', .45, 15.6, PI / 2, 'case'), ('case.h', -1.25, 19.6, 0, 'stand'), ('street0', -4.5, -3, 0, 'street'), ('street1', 5.5, -3, 0, 'street')): R.point(n_, x, 0, z, q, kind=k)
     R.point('fuse', 2.95, 1.35, 11.0, PI / 2, kind='switch'); R.point('light', 3.06, 1.2, .5, PI, kind='switch'); R.point('workshop', hx + .9, UP, hz, -PI / 2, kind='far'); R.point('stairtop', 4.3, UP, 9.2, 0, kind='far')
-    return R
+    sill(R, 3.37, 13.51, 0.3, 0.95, 'oldtiles', '#8b8a78'); return R
 def pigeon(R, x, z, yaw, w):   # a wall of small drawers with labels
     r = np.random.default_rng(9)
     with R.frame(x, 0, z, yaw):

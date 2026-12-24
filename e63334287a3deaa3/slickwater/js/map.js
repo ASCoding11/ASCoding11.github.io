@@ -169,7 +169,7 @@
   // the way there in words: the first turns, when this is where you are going
   function steps(a) {
     var L = $('mpTurns'), p = you(), g = G.player, car = g && g.vehicle, w = null, many = M.clamp(Math.floor((window.innerHeight - 480) / 30) - 1, 0, window.innerWidth < 760 ? 3 : 6); L.textContent = ''; if (a && many && !(car && (car.ty.water || car.ty.air))) w = RP.Gps.find(p.x, p.z, a.x, a.z, !car); L.hidden = !w; if (!w) return;
-    var T = w.turns.slice(0, many), at = 0; T.forEach(function (q) { var i = document.createElement('li'); i.innerHTML = RP.Icons.svg(q.dir) + '<b></b><span></span>'; i.children[1].textContent = q.name || t(q.dir === 'left' ? 'Left' : q.dir === 'right' ? 'Right' : 'Turn back'); i.children[2].textContent = RP.HUD.dist(q.s - at); at = q.s; L.appendChild(i); });
+    var T = w.turns.slice(0, many), at = 0; T.forEach(function (q) { var i = document.createElement('li'); i.innerHTML = RP.Icons.svg(q.dir) + '<b></b><span></span>'; i.children[1].textContent = q.name || t(q.dir === 'left' ? 'Left' : q.dir === 'right' ? 'Right' : q.dir === 'uturn' ? 'Turn back' : 'Exit'); i.children[2].textContent = RP.HUD.dist(q.s - at); at = q.s; L.appendChild(i); });
     var e = document.createElement('li'), n = w.turns.length - T.length; e.innerHTML = RP.Icons.svg('goal') + '<b></b><span></span>'; e.children[1].textContent = n > 0 ? t(n === 1 ? '1 more turn, then there' : '{n} more turns, then there', { n: n }) : t('You are there'); e.children[2].textContent = RP.HUD.dist(w.L - at); L.appendChild(e);
   }
   function say() {

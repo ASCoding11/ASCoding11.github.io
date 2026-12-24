@@ -444,6 +444,7 @@ body.touch #touch :is(#tAim,#tFire,#tUse){transition:opacity .35s} body.touch.cr
 #pObj:empty{display:none}
 @media (orientation:landscape) and (max-height:520px){ body.touch:is([data-sub=l],[data-sub=xl]):has(#subs div) #radioTag{opacity:0!important} }   /* big subtitles reach over the radio line */
 @media (orientation:portrait){ body.touch:has(#subs div) #place{top:calc(var(--t) + 268px)} }   /* clear of three lines of talk */
+@media (orientation:landscape) and (max-height:520px){ body.touch:not(.driving):has(#subs div) #place{opacity:0!important} }   /* sideways there is no room for both: the talk goes first */
 
 /* the big map: one kind of place alone. Under the search on a wide screen; on a phone a row that slides, over the map */
 #mapTop>#mapShow{display:flex;flex-wrap:wrap;gap:8px;flex:none} #mapShow button{display:flex;align-items:center;gap:7px;min-height:38px;padding:0 13px 0 10px;border:0;border-radius:3px;background:rgba(238,240,236,.1);color:#eef0ec;font:500 15px/1 var(--f)} #mapShow svg{width:19px;height:19px;stroke-width:2;color:#ffd9ae}
@@ -458,3 +459,5 @@ body.touch #touch :is(#tAim,#tFire,#tUse){transition:opacity .35s} body.touch.cr
 @media (max-width:760px) and (min-height:481px){ #mapPick{padding:14px 16px 16px} #mpPic{width:calc(100% + 32px);margin:-14px -16px 8px} }
 /* on a phone the station's card belongs to the seat: whoever gets out at once takes nothing of it along */
 body.touch:not(.driving) #radioTag{opacity:0!important}
+/* a small upright phone: the city's names stand higher and wider, clear of the radio, the dial and the way out of the car */
+@media (orientation:portrait) and (max-height:760px){ body.touch #place{top:calc(var(--t) + 196px);max-width:calc(100vw - 20px)} body.touch:has(#subs div) #place{top:calc(var(--t) + 252px)} body.touch:has(#subs div):has(#place.on) #radioBtn{opacity:0;pointer-events:none} body.touch #place{margin-top:-7px} }

@@ -63,9 +63,9 @@
   function table() {
     var W = 16 * Math.max(1, Math.ceil(rows.length / 1024)), H = 1024, A = new Float32Array(W * H * 4), S = RP.Scans;
     rows.forEach(function (s, j) {
-      if (S.id[s.tex] == null) { console.error('landmarks: ' + s.file + ' asks for a surface that is not there: ' + s.tex); s.tex = 'stucco'; } var q = S.id[s.tex], l = S.L[q], put = function (i, a, b, c, d) { var o = ((j & 1023) * W + (j >> 10) * 16 + i) * 4; A[o] = a; A[o + 1] = b; A[o + 2] = c; A[o + 3] = d || 0; }, col = function (i, h, a) { var c = RP.col(h); put(i, c.r, c.g, c.b, a); };
+      if (S.id[s.tex] == null) { console.error('landmarks: ' + s.file + ' asks for a surface that is not there: ' + s.tex); s.tex = 'stucco'; } var q = S.id[s.tex], l = S.L[q], put = function (i, a, b, c, d) { var o = ((j & 1023) * W + (j >> 10) * 16 + i) * 4; A[o] = a; A[o + 1] = b; A[o + 2] = c; A[o + 3] = d || 0; }, col = function (i, h, wall) { var c = RP.col(h); if (wall) c = RP.Walls.worn(c, s.tex); put(i, c.r, c.g, c.b); };   // (brick with its joints: walls.js)
       put(0, s.bay, s.fh, s.w, s.h); put(1, s.sill, s.dep, s.kind, s.span); put(2, s.px, s.py, s.fr, s.n); put(3, q, 1 / l[1], s.rough, s.metal); put(4, s.f0, s.bl, s.lit, s.mw); put(5, s.jw, s.jh, s.grit, s.glow); put(6, 1 / l[2], 1 / l[3], 1 / l[4], 1 / l[5]); put(7, s.bn, s.bh, s.tiny, s.cast);
-      col(8, s.wall); col(9, s.sp); col(10, s.mu); col(11, s.gl);
+      col(8, s.wall, 1); col(9, s.sp, 1); col(10, s.mu); col(11, s.gl);
     });
     var t = tS.value = new T.DataTexture(A, W, H, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
   }

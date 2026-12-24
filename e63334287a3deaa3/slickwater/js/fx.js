@@ -206,11 +206,14 @@
     for (var i = 0; i < n; i++) emit(F.alpha, { x: x, y: y, z: z, vx: nx * speed * rnd(0.3, 1) + rnd(-1, 1) * speed * 0.4, vy: ny * speed * rnd(0.3, 1) + rnd(0, 0.6), vz: nz * speed * rnd(0.3, 1) + rnd(-1, 1) * speed * 0.4,
       max: rnd(0.6, 1.4), size0: size * 0.5, size1: size * rnd(1.6, 2.8), r: c.r, g: c.g, b: c.b, a0: 0.6, a1: 0, drag: 3, grav: -0.15, tile: 2, spin: rnd(-0.8, 0.8) });
   };
+  // a spark is a thin streak: about two dots of the screen wide wherever it flies, 13 cm long (it was 3 cm wide, a lozenge from close by)
+  function thin(x, y, z, most) { return Math.max(0.007, Math.min(most, 0.0032 * Math.sqrt(R.camera.position.distanceToSquared(_at.set(x, y, z))))); }
   F.sparks = function (x, y, z, nx, ny, nz, n) {
+    var w = thin(x, y, z, 0.03), st = Math.max(5, 0.13 / w);
     n = Math.round((n || 10) * R.q.particles);
     for (var i = 0; i < n; i++) {
       var sp = rnd(3, 9);
-      emit(F.add, { x: x, y: y, z: z, vx: nx * sp + rnd(-3, 3), vy: ny * sp + rnd(-1, 4), vz: nz * sp + rnd(-3, 3), max: rnd(0.12, 0.35), size0: 0.03, size1: 0.008, r: 7, g: 4, b: 1.3, a0: 1, a1: 0.3, grav: 9.8, drag: 1, stretch: 5, align: true });
+      emit(F.add, { x: x, y: y, z: z, vx: nx * sp + rnd(-3, 3), vy: ny * sp + rnd(-1, 4), vz: nz * sp + rnd(-3, 3), max: rnd(0.12, 0.35), size0: w, size1: w * 0.4, r: 9, g: 5, b: 1.6, a0: 1, a1: 0.3, grav: 9.8, drag: 1, stretch: st * rnd(0.6, 1.2), align: true });
     }
   };
   F.chunks = function (x, y, z, nx, ny, nz, colHex, n) {
@@ -297,7 +300,7 @@
     if (!quiet) {
       emit(F.add, { x: x + dir.x * 0.06, y: y + dir.y * 0.06, z: z + dir.z * 0.06, vx: dir.x * 2, vy: dir.y * 2, vz: dir.z * 2, max: 0.042, size0: s, size1: s * 1.3, r: 7.5, g: 4.6, b: 1.8, a0: 1, a1: 0.2, tile: 1 });
       emit(F.add, { x: x + dir.x * 0.2, y: y + dir.y * 0.2, z: z + dir.z * 0.2, vx: dir.x * 5, vy: dir.y * 5, vz: dir.z * 5, max: 0.04, size0: s * 0.42, size1: s * 0.3, r: 7, g: 3.6, b: 1.1, a0: 0.95, a1: 0, stretch: big || long ? 4.2 : 2.6, align: true });
-      for (var i = 0; i < (big ? 6 : 2) * q; i++) emit(F.add, { x: x, y: y, z: z, vx: dir.x * rnd(8, 16) + rnd(-2.5, 2.5), vy: dir.y * rnd(8, 16) + rnd(-2, 2.5), vz: dir.z * rnd(8, 16) + rnd(-2.5, 2.5), max: rnd(0.06, 0.16), size0: 0.022, size1: 0.006, r: 7, g: 4, b: 1.3, a0: 1, a1: 0.2, drag: 3, stretch: 5, align: true });
+      var w = thin(x, y, z, 0.022); for (var i = 0; i < (big ? 6 : 2) * q; i++) emit(F.add, { x: x, y: y, z: z, vx: dir.x * rnd(8, 16) + rnd(-2.5, 2.5), vy: dir.y * rnd(8, 16) + rnd(-2, 2.5), vz: dir.z * rnd(8, 16) + rnd(-2.5, 2.5), max: rnd(0.06, 0.16), size0: w, size1: w * 0.4, r: 9, g: 5, b: 1.6, a0: 1, a1: 0.2, drag: 3, stretch: Math.max(5, 0.11 / w), align: true });
       F.light(pos, big ? 5 : 3, 0.05);
     }
     emit(F.alpha, { x: x + dir.x * 0.2, y: y + dir.y * 0.2, z: z + dir.z * 0.2, vx: dir.x * (big ? 3 : 1.6) + rnd(-0.2, 0.2), vy: 0.35 + dir.y, vz: dir.z * (big ? 3 : 1.6) + rnd(-0.2, 0.2), max: rnd(0.6, 1.1), size0: 0.08, size1: big ? 0.9 : quiet ? 0.4 : 0.5, r: 0.72, g: 0.72, b: 0.72, a0: quiet ? 0.16 : 0.22, a1: 0, drag: 2.6, tile: 2, spin: rnd(-1, 1) });
