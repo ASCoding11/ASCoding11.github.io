@@ -363,10 +363,12 @@
   A.glass = function (pos) { if (!A.ok) return; if (!A.play('glass.big', { pos: pos, gain: 0.42, rev: 0.4, prio: 7, ref: 6, vary: 0.06 })) SYN.impact('glass', pos, 1.5); };
   // the horn of a car: `len` seconds, `twice` for a double beep
   // A driver who can't get on blows it, waits, blows it again, and then gives up more and more: from one spot after 4, 8, 16, 32 seconds, and not two cars of one queue in the same breath
-  var hoots = []; function patient(pos) {
-    var g = RP.G, v = g && g.player && g.player.vehicle, L = RP.Vehicles && RP.Vehicles.list || [], t = ctx.currentTime, i, h, b = null; if (!pos || v && v.pos === pos) return true; for (i = 0; i < L.length; i++) if (L[i].pos === pos && L[i].alarm > 0) return true;      // (you, and an alarm, as often as they like)
-    for (i = hoots.length - 1; i >= 0; i--) { h = hoots[i]; if (t - h.t > 45) hoots.splice(i, 1); else { var d = Math.hypot(h.x - pos.x, h.z - pos.z); if (d < 4) b = h; else if (d < 30 && t - h.t < 1.8) return false; } }
-    if (b) { if (t - b.t < b.gap) return false; b.gap = Math.min(32, b.gap * 2); b.t = t; return true; } hoots.push({ x: pos.x, z: pos.z, t: t, gap: 4 }); return true;
+  var hoots = [], blown = [], QUEUE = [0, 1.8, 4, 8, 13, 18]; function patient(pos) {
+    var g = RP.G, v = g && g.player && g.player.vehicle, L = RP.Vehicles && RP.Vehicles.list || [], t = ctx.currentTime, i, h, b = null, n = 0, near = -99; if (!pos || v && v.pos === pos) return true; for (i = 0; i < L.length; i++) if (L[i].pos === pos && L[i].alarm > 0) return true;      // (you, and an alarm, as often as they like)
+    for (i = hoots.length - 1; i >= 0; i--) { h = hoots[i]; if (t - h.t > 45) hoots.splice(i, 1); else if (Math.hypot(h.x - pos.x, h.z - pos.z) < 4) b = h; }
+    for (i = blown.length - 1; i >= 0; i--) { h = blown[i]; if (t - h.t > 45) blown.splice(i, 1); else if (Math.hypot(h.x - pos.x, h.z - pos.z) < 45) { n++; near = Math.max(near, h.t); } }
+    if (t - near < QUEUE[Math.min(n, 5)]) return false;      // (a queue is one crowd: the more horns there were in three quarters of a minute, the longer until the next one)
+    if (b) { if (t - b.t < b.gap) return false; b.gap = Math.min(32, b.gap * 2); b.t = t; } else hoots.push({ x: pos.x, z: pos.z, t: t, gap: 4 }); blown.push({ x: pos.x, z: pos.z, t: t }); return true;
   }
   A.horn = function (pos, len, twice) {
     if (!A.ok || !patient(pos)) return; if (!A.has('horn')) return SYN.horn(pos, len, twice); len = len || 0.4; var o = { pos: pos, gain: 0.3, bus: 'cars', ref: 7, roll: 1, far: 260, rev: 0.35, len: len, vary: 0.06 };
