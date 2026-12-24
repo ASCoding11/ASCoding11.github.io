@@ -58,7 +58,7 @@
   };
   X.report = function (o) {
     o = o || {}; if (X.off) return; var p = P(); easy = !!o.easy; K.who = who(); if (o.car) { K.car = { kind: o.car.kind, color: o.car.color, plate: !!o.car.plate }; clue('car', true); } if (o.clothes) { K.clothes = wears(); clue('clothes', true); } if (o.face) { K.face = 1; clue('face', true); } if (o.weapon) { K.weapon = 1; clue('weapon', true); }
-    if (!o.car && !o.clothes && !o.face) { if (p.vehicle) learn(20, true); else { K.clothes = wears(); clue('clothes', true); } } blind = 0; var l = M.clamp(o.level || 1, 1, 5); pts = Math.max(pts, A.steps[l]); at(o.x == null ? p.pos.x : o.x, o.z == null ? p.pos.z : o.z); raise(l);
+    if (!o.car && !o.clothes && !o.face) { if (p.vehicle) learn(20, true); else { K.clothes = wears(); clue('clothes', true); } } blind = 0; var l = M.clamp(o.level || 1, 1, 5); pts = Math.max(pts, A.steps[l]); at(o.x == null ? p.pos.x : o.x, o.z == null ? p.pos.z : o.z); raise(l); if (o.wait) sendT = Math.max(sendT, o.wait);   // (wait: s before the first car comes: they were sent somewhere else)
   };
   function at(x, z) { X.where = X.where || { x: x, z: z, t: 0, r: 0 }; X.where.x = x; X.where.z = z; if (P()) X.where.y = (P().vehicle || P()).pos.y; X.where.t = G.time; X.hid = 0; var v = P() && P().vehicle, n = v ? Math.hypot(v.vx, v.vz) : 0; X.where.dx = n > 4 ? v.vx / n : 0; X.where.dz = n > 4 ? v.vz / n : 0; }
   function levelOf(n) { for (var l = 5; l > 0; l--) if (n >= A.steps[l]) return l; return 0; }
