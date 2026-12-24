@@ -277,8 +277,15 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   fills the suit instead of hurting it; the first times one takes aim the game says so (`told` in eye.js).
 * **The camera has room to breathe in the mine.** Where there is none behind, it climbs and slides in behind the helmet, so you look over the Kettle
   and not at its boiler (`lift` in cam.js). Eight feelers round the way back tell it that a corner is coming, so it draws in before the view is cut off,
-  and goes out again gently. It never goes through a wall. In whole runs of chapter 2 it was close up 7% of the time (28% before) and jumped about half
+  and goes out again gently. In whole runs of chapter 2 it was close up 7% of the time (28% before) and jumped about half
   as often. `tests/camera.js` measures it; run it after touching cam.js.
+* **Whoever stands with their back to the wall stays in the picture.** Rock is only drawn from the front, so in a tall hall the eye may back up to
+  2.2 m into it (`deeper` in cam.js), as long as all four corners of the picture still open into the hall (`opens`). What is drawn then goes by where the
+  view comes out of the rock (`C.out`, `Mt.see`), or the whole mine would be. Where there is no room behind the right shoulder it looks over the left one
+  (`shoulder`), and stays there while you aim. It is pulled in at 18 m/s at most: no more leaps. With the view turned once round close to a wall, the hero
+  was in the picture 63% of the time in the first boss's hall before, 91% now; jumps of more than a metre in three runs of chapter 2: 20 before, none now.
+* **A pose is measured against the turn that is drawn** (`a.root.rotation.y`), never against the step's `yaw`: a man who turned while he swung a wrench
+  shook sixty times a second (`tests/steps.js` finds it).
 * **Near a giant the camera steps back** (`big` in cam.js), and the Hermit gives way like a post does (`GIVES` in machine.js) instead of pushing the camera into the
   Kettle's back: the hero's head was out of the picture at 14 of 90 looks in that fight, now at 1 of 79.
 * **A thrown bolt goes where the eye points** (`point` and `lob` in foot.js), as far as 14 m; the arc shows it while Throw is held.

@@ -266,7 +266,7 @@
     }
     // terrain: adaptive march, then bisection
     var tt0 = 0, prevT = 0, hitT = -1, ch = null;
-    if (W.cave) { ch = caveRay(ox, oy, oz, dx, dy, dz, bt); if (ch) { bt = ch.t; bb = null; } }
+    if (W.cave) { ch = caveRay(ox, oy, oz, dx, dy, dz, bt, opts && opts.into || 0); if (ch) { bt = ch.t; bb = null; } }
     else while (tt0 < bt) {
       var yy = oy + dy * tt0, hh = W.terrainH(ox + dx * tt0, oz + dz * tt0);
       if (yy < hh) { hitT = tt0; break; }
@@ -538,10 +538,11 @@
     return hit;
   }
   var _ch = { t: 0, nx: 0, ny: 0, nz: 0 };
-  function caveRay(ox, oy, oz, dx, dy, dz, maxT) {
-    var t = 0, hl = Math.hypot(dx, dz), h = _ch;
+  // into: so many metres it may go on in the rock of a wall (the eye's way back in a tall hall: rock is only seen from inside). Not out into the next tunnel, though: there the way to the wall grows longer again
+  function caveRay(ox, oy, oz, dx, dy, dz, maxT, into) {
+    var t = 0, hl = Math.hypot(dx, dz), h = _ch, deep = 0;
     for (var k = 0; k < 140 && t < maxT; k++) {
-      var x = ox + dx * t, y = oy + dy * t, z = oz + dz * t, d = W.caveD(x, z), f = y - W.terrainH(x, z), c = W.ceiling(x, z) - y, m = Math.min(d, f, c);
+      var x = ox + dx * t, y = oy + dy * t, z = oz + dz * t, d = W.caveD(x, z), f = y - W.terrainH(x, z), c = into && d < .3 ? 99 : W.ceiling(x, z) - y, m; if (d < 0 && into) { if (d > deep + .1) into = -d; else deep = Math.min(deep, d); } d += into; m = Math.min(d, f, c);
       if (m < 0.02) {
         if (t <= 0.001) return null;
         h.t = t; h.nx = h.ny = h.nz = 0; if (m === f) h.ny = 1; else if (m === c) h.ny = -1; else { var gx = W.caveD(x + 0.2, z) - W.caveD(x - 0.2, z), gz = W.caveD(x, z + 0.2) - W.caveD(x, z - 0.2), l = Math.hypot(gx, gz) || 1; h.nx = gx / l; h.nz = gz / l; } return h;

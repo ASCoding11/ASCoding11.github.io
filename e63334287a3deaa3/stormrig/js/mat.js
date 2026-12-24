@@ -250,9 +250,10 @@
     lv.eye = { s: s, of: of, sets: [null].concat(s.sets.map(function (t) { return Uint32Array.from(t.split('.'), function (w) { return parseInt(w, 36); }); })), m: order, cast: order.map(function (m) { return m.castShadow; }), a: -1, b: -1 };
   };
   function spotOf(E, p) { var s = E.s, i = Math.floor((p.x - s.x0) / s.cell), j = Math.floor((p.z - s.z0) / s.cell); return i < 0 || j < 0 || i >= s.nx || j >= s.nz ? 0 : E.of[j * s.nx + i]; }
-  Mt.see = function (lv, p, lamp) {
-    var E = lv.eye; if (!E) return; var a = E.off ? 0 : spotOf(E, p), b = lamp ? spotOf(E, lamp) : -1; if (a === E.a && b === E.b) return; E.a = a; E.b = b;
-    var A = E.sets[a], B = b < 0 ? null : E.sets[b]; for (var i = 0, n = E.m.length; i < n; i++) { var w = i >> 5, q = 1 << (i & 31), lit = b >= 0 && (!B || !!(B[w] & q)); E.m[i].visible = !A || !!(A[w] & q) || lit; E.m[i].castShadow = E.cast[i] && (lit || b < 0); }
+  // out: with the eye inside the rock (cam.js backs it in there), the places where its view comes out of it: what can be seen from any of them is drawn
+  Mt.see = function (lv, p, lamp, out) {
+    var E = lv.eye; if (!E) return; var a = E.off ? 0 : spotOf(E, p), b = lamp ? spotOf(E, lamp) : -1, o = 0, j; if (out && out.length && !E.off) for (j = 0; j < out.length; j++) o = (o * 8191 + spotOf(E, out[j])) % 1e9; if (a === E.a && b === E.b && o === E.o) return; E.a = a; E.b = b; E.o = o;
+    var A = E.sets[a]; if (o) { var U_ = E.many || (E.many = new Uint32Array(E.sets[1].length)); U_.fill(0); if (A) out = out.concat(p); for (j = 0; j < out.length; j++) { var S_ = E.sets[spotOf(E, out[j])]; if (S_) for (var z = 0; z < U_.length; z++) U_[z] |= S_[z]; } A = U_; } var B = b < 0 ? null : E.sets[b]; for (var i = 0, n = E.m.length; i < n; i++) { var w = i >> 5, q = 1 << (i & 31), lit = b >= 0 && (!B || !!(B[w] & q)); E.m[i].visible = !A || !!(A[w] & q) || lit; E.m[i].castShadow = E.cast[i] && (lit || b < 0); }
   };
   // a copy of a template that looks after its own detail
   // the fishing boats' sterns were built facing inward, so nobody ever saw them: whatever lies against its own normals is turned round
