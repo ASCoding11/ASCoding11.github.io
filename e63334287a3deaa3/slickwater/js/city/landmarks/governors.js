@@ -9,7 +9,7 @@
   var T = THREE, L = RP.Landmarks, S = L.style, G = RP.GovernorsData, PI = Math.PI; if (!G) return;
   function raw(s, A) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new A(u.buffer); }
   // (most of the island is empty at night: few windows are lit)
-  S('gvBrick', { kind: 1, tex: 'brick', wall: '#7d4a3b', bay: 3.3, fh: 3.7, w: 1.15, h: 2.0, sill: 0.9, px: 2, py: 2, mu: '#dedace', e: 0.9, lit: 0.12, bn: 0 }); S('gvWood', { tex: 'stucco', wall: '#cdbd84', bay: 2.7, fh: 3.4, w: 1, h: 1.8, mu: '#f0ece0', lit: 0.1 }, 'gvBrick');
+  S('gvBrick', { kind: 1, tex: 'brick', wall: '#7d4a3b', bay: 3.3, fh: 3.7, w: 1.15, h: 2.0, sill: 0.9, px: 2, py: 2, mu: '#dedace', e: 0, lit: 0.12, bn: 0 }); S('gvWood', { tex: 'stucco', wall: '#cdbd84', bay: 2.7, fh: 3.4, w: 1, h: 1.8, mu: '#f0ece0', lit: 0.1 }, 'gvBrick');
   S('gvShed', { tex: 'stucco', wall: '#a9a69c', bay: 6, fh: 5, w: 3, h: 1.4, sill: 2.6, mu: '#5c5f5e', lit: 0.1 }, 'gvBrick'); S('gvFlat', { tex: 'brick', wall: '#8f6a50', bay: 3.6, fh: 2.9, w: 1.8, h: 1.4, lit: 0 }, 'gvBrick');
   S('gvCastle', { kind: 1, tex: 'stone', wall: '#96705f', jw: 1.3, jh: 0.6, bay: 4.7, fh: 4.7, w: 1.25, h: 1.35, sill: 1.6, px: 1, py: 1, mu: '#2b2220', dep: 0.6, e: 0, bl: 0, lit: 0.05 }); S('gvCastleP', { kind: 0 }, 'gvCastle');
   S('gvSlate', { kind: 0, tex: 'stucco', wall: '#5f666c', rough: 0.75 }); S('gvDark', { wall: '#4b4a48' }, 'gvSlate'); S('gvPale', { wall: '#a3a5a3' }, 'gvSlate'); S('gvTin', { wall: '#7e827f' }, 'gvSlate'); S('gvWhite', { wall: '#d8d4c8' }, 'gvSlate'); S('gvGreen', { wall: '#6f9886' }, 'gvSlate');
