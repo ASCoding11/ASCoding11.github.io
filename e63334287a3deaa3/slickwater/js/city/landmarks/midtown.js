@@ -270,7 +270,7 @@
       k.box(1773.5, 66, 20.4, 23, 0, 14, 'unGlass', { top: 'gravel' });
       k.solid(1773, 156, 10.6, 43.3, 0, 155); k.solid(1738.8, 0, 31.5, 28.8, 0, 17); k.solid(1739, 58.4, 25, 29.6, 0, 17); [62, 103, 144].forEach(function (z) { var e = road(z + 20) - 0.4; k.solid((1784 + e) / 2, z, (e - 1784) / 2, 21, 0, H0); }); k.solid(1809, 103, 25, 62, H0, 18.6); k.solid(1833.5, 103, 1.5, 62, H0, 14.2); k.solid(1800.4, 34, 19.4, 7, 0, 5); k.solid(1829.4, 34, 9.6, 7, 4.7, 5); k.solid(1773.5, 66, 10.2, 11.5, 0, 14);
     },
-    detail: function (k) { k.at(1690, 128, -PI / 2); for (var i = -26; i < 27; i++) { k.flagpole(i * 5.4, 0.15, 4, 12); flag(k, i * 5.4, 10.4, 4, i * 5 + 3); } }
+    detail: function () { }   // (its flags: unflags.js)
   });
   // its library at the corner of 42nd Street (1961), by the laser scan and open photos of 2024: bare marble ends, glass on three floors along both sides, and on top a
   // reading room behind glass under a thin roof that sags like a sail. (The low block east of it, over the highway, is the City's own model)

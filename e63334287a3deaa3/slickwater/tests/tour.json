@@ -687,5 +687,9 @@
 {"area": "eastside", "name": "Gramercy Park Theatre, 23rd Street", "at": [1010, 1.8, 1752, 15, 14]},
 {"area": "eastside", "name": "511 Third Avenue from 34th Street", "at": [1240, 1.8, 885, 0, 25]},
 {"area": "eastside", "name": "The tunnel's open cuts at Second Avenue", "at": [1450, 25, 720, 340, -20]},
+{"area": "midtown west", "name": "The farm on the convention centre's north hall, over 40th Street", "at": [-1140, 95, 360, 235, -28]},
+{"area": "midtown west", "name": "The footbridge to the carrier, 46th Street", "at": [-1255, 22, -105, 245, -14]},
+{"area": "midtown west", "name": "The cruise terminal's upper deck from the north", "at": [-1280, 45, -690, 215, -18]},
+{"area": "midtown east", "name": "The flags along First Avenue, 44th Street", "at": [1655, 1.7, 95, 120, 8]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

@@ -26,7 +26,7 @@
     var r = loft(c), G = [r], h = hash(c[0]), w = 'lf' + c[5], rear = /tan|marble|grey/.test(c[5]) ? 'mkK' : w + 'K', tr = /lime|marble|grey/.test(c[5]) ? w : c[5] === 'buff' ? 'lfterra' : 'lflime', T = c[9], top = T.length ? T[T.length - 1][1] : c[4], home = /^[RDH]/.test(c[6]), fh = home ? 3.3 : 3.7;
     var bays = V.loft.fronts(r); bays.forEach(function (o) { o.r = r; o.G = G; V.GRAND.push(o); });
     L.add('cake' + ci, {
-      local: top < 95, rows: G, x: c[1], z: c[2], near: 110, high: 50, cut: [[c[1], c[2], 0.8]],
+      local: top < 112, rows: G, x: c[1], z: c[2], near: 110, high: 50, cut: [[c[1], c[2], 0.8]],
       shell: function (k) {
         V.loft.shell(k, r); k.at(); (c[10] || []).forEach(function (q) { V.hard(k, q[1], 0, q[0]); var P = q[1], n = P.length / 2; q[2].forEach(function (i) { var j = (i + 1) % n; k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], 0, q[0], rear, { fl: Math.max(1, Math.round(q[0] / 3.85)) }); }); k.cap(P, q[0], 'mkDeck'); });
         T.forEach(function (t, ti) {

@@ -27,7 +27,7 @@
     var lob = F.map(function (f, i) { return i === way ? Math.min(6.5, f[3] * 0.4) : 0; });
     if (F.length) E.shopRow(id, F.map(function (f, i) { return [f[0], f[1], f[2], f[3], i === way ? f[3] * (0.34 + h % 4 * 0.1) : -1, lob[i]]; }), E.nearest(c[6] ? '#2c2d2e' : ['#4a4d4e', '#9c9d9b', '#2c2d2e', '#c9bfa9'][h % 4]), { g: g });
     L.add(id, {
-      local: top < 100, x: c[1], z: c[2], near: 150, high: 70, cut: [[c[1], c[2], 0.8]],
+      local: top < 112, x: c[1], z: c[2], near: 150, high: 70, cut: [[c[1], c[2], 0.8]],
       shell: function (k) {
         T.forEach(function (t, i) {
           var P = t[2], y0 = t[0], y1 = t[1], A = size(P), cap = i && (A < 130 || y1 - y0 < 5) && y1 > top - 14; V.hard(k, P, y0, y1); V.rim(k, P, y1);
