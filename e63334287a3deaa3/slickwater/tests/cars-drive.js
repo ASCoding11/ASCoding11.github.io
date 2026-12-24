@@ -1,10 +1,11 @@
 // A drive as a player has it: from Times Square down to the Battery and back up the FDR, on real key presses or a made-up controller, with the traffic there. A driver in the test looks
 // ahead along the way, brakes for corners and for whoever is in front, and tries to get round. Then: what the hands and eyes had to put up with.
-//   KIND=saloon|cab|van|sports PAD=1 LEG=down|up|fdr|blocks|village MIN=minutes Q=medium node tests/play.js tests/cars-drive.js        (about a minute of clock for a minute of play)
+//   KIND=saloon|cab|van|sports PAD=1 LEG=down|up|fdr|fdrall|blocks|village MIN=minutes Q=medium node tests/play.js tests/cars-drive.js        (about a minute of clock for a minute of play)
+//   LEG=fdrall: the Battery to 97th Street and back · EVERY=500: a picture every so many metres, with a line of where it is
 //   corners: the way the car is going against the middle of the view, in degrees (how much of the corner is out of sight) · near: how close the camera was pushed in behind the car
 //   held: seconds stood still behind somebody · hits: harder than 1.6 m/s · kerbs: wheels up or down a kerb, how hard it is felt (roll and shake) and what it costs in speed
 const E = process.env, kind = E.KIND || 'saloon', pad = !!E.PAD, leg = E.LEG || 'blocks', min = +(E.MIN || 3);
-const LEGS = { down: [[-560, -870], [-560, 5380]], up: [[-560, 5380], [1830, 900], [-560, -870]], fdr: [[1862, -240, 0.1], [1904, -690]], blocks: [[-560, -870], [-300, -560], [-620, -200], [-200, 60], [-600, 420], [-300, 900], [-700, 1300], [-200, 1700]], village: [[-560, 2300], [-700, 2700], [-300, 3000], [-800, 3500], [-200, 3900], [-500, 4500], [-300, 5200]] };
+const every = +E.EVERY || 0, LEGS = { fdrall: [[900, 6500], [1790, -4360], [900, 6500]], down: [[-560, -870], [-560, 5380]], up: [[-560, 5380], [1830, 900], [-560, -870]], fdr: [[1862, -240, 0.1], [1904, -690]], blocks: [[-560, -870], [-300, -560], [-620, -200], [-200, 60], [-600, 420], [-300, 900], [-700, 1300], [-200, 1700]], village: [[-560, 2300], [-700, 2700], [-300, 3000], [-800, 3500], [-200, 3900], [-500, 4500], [-300, 5200]] };
 await ev(async ([kind, pad, legs]) => {
   const G = RP.G, R = __RP__, M = RP.M; let gp = null;
   if (pad) { gp = { id: 'test', index: 0, connected: true, mapping: 'standard', axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) }; navigator.getGamepads = () => [gp]; }
@@ -34,9 +35,10 @@ await ev(async ([kind, pad, legs]) => {
     return true; };
   D.hp = v.hp; D.sum = () => { const L = D.log, q = (a, p) => a.length ? +a.slice().sort((x, y) => x - y)[Math.min(a.length - 1, a.length * p | 0)].toFixed(1) : 0; return { t: Math.round(L.t), km: +(L.m / 1000).toFixed(2), kmh: Math.round(L.m / L.t * 3.6), held: Math.round(L.held), round: L.stuck, hits: L.hits.length, hard: Math.max(0, ...L.hits), hp: Math.round(v.hp), corner50: q(L.corner, 0.5), corner90: q(L.corner, 0.9), cornerMax: q(L.corner, 1), near10: q(L.near, 0.02), near50: q(L.near, 0.5), slide: Math.round(L.slip), top: Math.round((L.top || 0) * 3.6), slid: D.slAt, kerbs: L.kerb.length, lean: q(L.kerb.map(k => k.r * 57.3), 0.5), shake: q(L.kerb.map(k => k.sh), 0.5), at: [v.pos.x | 0, v.pos.z | 0] }; };
 }, [kind, pad, LEGS[leg]]);
-let n = 0, last = 0;
+let n = 0, last = 0, nextM = every;
 for (let k = 0; k < min * 60; k++) {
   const r = await ev(() => { let go = true; for (let i = 0; i < 60 && go; i++) { go = D.step(); if (D.off > 18 && D.off > D.worst + 3 && D.log.t > 5) { D.worst = D.off; return { go, pic: 'corner' }; } if (D.crash) { const c = D.crash; D.crash = null; return { go, pic: 'hit' }; } } return { go }; });
+  if (every) { const p = await ev(() => { const v = D.v, e = (RP.Roads.near(v.pos.x, v.pos.z, 12)[0] || { e: {} }).e; return [D.log.m, v.pos.x | 0, v.pos.z | 0, e.name + ' ' + e.kind, Math.round(Math.hypot(v.vx, v.vz) * 3.6), Math.round(v.hp), Math.round(D.log.t)]; }); if (p[0] >= nextM) { const id = String(nextM).padStart(5, '0'); nextM += every; await ev(() => { __RP__.step(1); }); await shot('go_' + id); log(id, p.slice(1).join(' ')); } }
   if (r.pic && n < 12 && k - last > 4) { last = k; await ev(() => { __RP__.step(1); }); await shot('drive_' + kind + '_' + (n++) + '_' + r.pic); } if (k % 60 === 59) log(JSON.stringify(await ev(() => D.sum()))); if (!r.go) break;
 }
 log(kind, pad ? 'pad' : 'keys', leg, JSON.stringify(await ev(() => D.sum())));

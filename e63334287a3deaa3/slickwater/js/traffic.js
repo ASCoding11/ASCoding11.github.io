@@ -423,7 +423,7 @@
   X.hit = function (v, from) {
     var c = v.traffic; if (!c || c.v !== v) return; var k = Math.max(v.hit || 0, Math.abs((v.v || 0) - c.sp)); if (c.hurtT > G.time) return; c.hurtT = G.time + 0.4; c.from = from; v.hit = 0;
     if (k > 3.5 && c.near < 80) { c.st = 1; c.t = Math.min(2, 0.5 + k * 0.1); freeAll(c); c.spin = (Math.random() - 0.5) * Math.min(1, k / 12); if (NEW()) v.rail = false; else v.v = v.v || c.sp; }
-    else { c.sp = Math.min(c.sp, 1); c.a = -4; }
+    else { var on = v.rail === false && v.vx != null ? v.vx * c.fx + v.vz * c.fz : c.sp; c.sp = M.clamp(on, Math.max(0, c.sp - 1.5), c.sp + 1.5); if (c.sp < 0.8) c.a = -1; else c.a = -2.5; if (k > 0.6 && RP.Audio && RP.Audio.bark && c.near < 30 && Math.random() < 0.4) RP.Audio.bark(v.pos, true); }   // (a nudge: it keeps the speed it has. It used to stand still at once, and whoever had only touched it drove into a wall)
     c.upset = Math.max(c.upset, k); if (k > 9 || v.dead) c.fear = 14; else if (!c.angry) c.angry = Math.random(); honk(c, 0.6);
   };
   function thrown(c, dt) {
