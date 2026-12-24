@@ -95,7 +95,7 @@
   S('bronzeL', { kind: 0, tex: 'stucco', wall: '#9a6a43', metal: 0.7, rough: 0.35, grit: 0.4 });
   // A honeycomb of stairs, open to the sky: every landing sends a flight up to either side, and the next ring takes them half a step on. Copper outside and
   // underneath, pale stone underfoot, wider at the top than at the foot. Our own plan (six sides, fourteen rings), not the real one's
-  S('hiveC', { kind: 0, tex: 'stucco', wall: '#a87350', rough: 0.3, metal: 0.85, grit: 0.25 }); S('hiveI', { kind: 0, tex: 'stucco', wall: '#8d8a85', rough: 0.5, metal: 0.2, grit: 0.3 });
+  S('hiveC', { kind: 0, tex: 'stucco', wall: '#a5826a', rough: 0.3, metal: 0.85, grit: 0.25 }); S('hiveI', { kind: 0, tex: 'stucco', wall: '#3b3e44', rough: 0.5, metal: 0.2, grit: 0.3 });
   L.add('hudsonLantern', {
     x: -1005, z: 1077, near: 200, high: 50, cut: [[-1007.3, 1079.3, 3], [-993.4, 1097.1, 1]],
     shell: function (k) {
