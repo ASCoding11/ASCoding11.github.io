@@ -436,7 +436,7 @@
   }
   function tileIn(t) {
     var A = DATA && (DATA[t.k] || []), t0 = performance.now(); if (!A || U.tiles[t.k]) return; var o = U.tiles[t.k] = { t: t, plans: [], at: 0, cmd: 0, L: Y.lot('open ' + t.k, { x: 0, z: 0, passing: true }) }, i, j, k, f; t.more = {};
-    for (k in SCHOOLS) { var sc = SCHOOLS[k]; if (sc[0] < t.x0 || sc[1] < t.z0 || sc[0] >= t.x0 + 256 || sc[1] >= t.z0 + 256) continue; f = new Plan(t, [10, sc[0], sc[1], 0, 14, 14, 0]); f.yaw = 0; f.c = 1; f.s = 0; f.kind = 'schoolyard'; f.items = sc[2]; USE.schoolyard(f); o.plans.push(f); }
+    for (k in SCHOOLS) { var sc = SCHOOLS[k]; if (sc[0] < t.x0 || sc[1] < t.z0 || sc[0] >= t.x0 + 256 || sc[1] >= t.z0 + 256 || RP.Parks && RP.Parks.claims && RP.Parks.claims.some(function (q) { return q(sc[0], sc[1], 0); })) continue; f = new Plan(t, [10, sc[0], sc[1], 0, 14, 14, 0]); f.yaw = 0; f.c = 1; f.s = 0; f.kind = 'schoolyard'; f.items = sc[2]; USE.schoolyard(f); o.plans.push(f); }
     (REAL[t.k] || []).forEach(function (c) {
       f = new Plan(t, [10, c[1], c[2], c[3], c[5] / 2, c[4] / 2, 0]); f.yaw = c[3]; f.c = Math.cos(f.yaw); f.s = sin(f.yaw); f.w = c[5]; f.d = c[4]; f.green = -1; f.court = c; f.kind = 'ballcourt'; if (spoken(f.x, f.z, 6, null, true)) return;
       for (var j = 0, ok = 0; j < 9; j++) if (FLAT[kindAt(t, f.wx((j % 3 - 1) * f.w * 0.4, ((j / 3 | 0) - 1) * f.d * 0.4), f.wz((j % 3 - 1) * f.w * 0.4, ((j / 3 | 0) - 1) * f.d * 0.4))]) ok++; if (ok < 7) { (U.nocourt = U.nocourt || []).push([c[0], Math.round(c[1]), Math.round(c[2]), ok]); return; } f.O = []; USE.ballcourt(f); o.plans.push(f);
