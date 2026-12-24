@@ -254,7 +254,7 @@
 
   // 620 West 42nd (2009): two plain silver slabs of sixty floors, one a step behind the other
   S('silv', { bay: 1.5, fh: 3.05, w: 1.42, h: 2.2, sill: 0.6, wall: '#a9b3b8', sp: '#8d9aa1', mu: '#c2cacd', gl: '#c3d0d6', f0: 0.3, bl: 0.35, lit: 0.8 }, 'mwGlass');
-  L.add('west42_620', { x: -1156, z: 280, near: 180, high: 60, cut: [[-1151.2, 278.4, 3]], shell: function (k) {
+  L.add('west42_620', { x: -1156, z: 280, near: 180, high: 60, cut: [[-1151.2, 278.4, 3], [-1121.9, 295.8, 1]], shell: function (k) {
     // two square towers corner to corner round a court, each in four steps (tiers of the laser scan), on a base of seven storeys
     [[[-1151.8, 257.6, -1118.4, 286.8], [-1150, 258, -1119.8, 285.6], [-1147, 258.6, -1121.2, 284], [-1141, 260, -1123.4, 279]], [[-1196.8, 279.8, -1164, 309], [-1195, 280.4, -1165.4, 307.8], [-1193.6, 281.6, -1167.8, 307], [-1190.8, 286.4, -1174.6, 306]]].forEach(function (t) {
       [0, 150.5, 166, 187, 198.8].forEach(function (y, i, Y) { if (i > 3) return; var A = rect.apply(null, t[i]); if (!i) { k.prism(A, 0, 7, 'mwLobby', { t: 0.4 }); y = 7; } k.prism(A, y, Y[i + 1], i > 2 ? 'mwLouvre' : 'silv'); k.cap(A, Y[i + 1], 'gravel'); }); ground(k, t[0], 199);

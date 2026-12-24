@@ -687,5 +687,7 @@
 {"area": "midtown east", "name": "821 First Avenue on its pale base", "at": [1665, 1.7, -60, 270, 18]},
 {"area": "midtown east", "name": "Tiled vault under the Queensboro Bridge, First Av", "at": [1649, 1.7, -1170, 350, 12]},
 {"area": "midtown east", "name": "Red church door, E 55th", "at": [1477, 1.7, -808, 0, 14]},
+{"area": "midtown west", "name": "605 West 42nd from Eleventh Av", "at": [-1075, 1.7, 250, 300, 34]},
+{"area": "midtown west", "name": "Roofs at Eleventh Av and 43rd", "at": [-1290, 90, 120, 115, -30]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

@@ -16,7 +16,8 @@ MAT = [[f.strip() for f in l.split('|')] for l in re.findall(r"^    '([a-z]+: .*
 GLASS = 'bronze bronzelight blackglass blackmetal greyglass aluminium steel whitemetal champagne greenglass seagreen blueglass deepblue paleglass clearglass silvermirror bluemirror goldglass copperglass'.split()
 # kind: g garage or depot (doors for trucks), s shops with something over them, o offices and lofts, r flats, c school, u works without windows, m a hall of glass; then what stands on the roof
 KIND = {(-1250, 454): 'm farm', (-409, -686): 'u barrel', (-986, -451): 'c', (-1206, -208): 'g trucks', (-1060, -357): 'o solar', (-1253, -357): 'g', (-710, 298): 'u', (-888, -1016): 'o', (-1304, -920): 'g', (-1280, -858): 'g', (-471, 756): 'o'}
-SKIP = [(-1121.9, 295.8), (-411.4, 538.1)]      # inside a building made by hand that goes by another point
+SKIP = [(-1121.9, 295.8), (-411.4, 538.1),      # inside a building made by hand that goes by another point
+        (-1180.5, 194.2)]      # 605 West 42nd: two buildings in the City's model, base and slabs, and right as they are (tools/city/fixes/towers.json)
 R = g['R']; N = g['N']; RT = STRtree([sg.LineString([N[q[0]][:2], N[q[1]][:2]]) for q in R['E'] if isinstance(q[2], int) and 0 <= q[2] < len(R['names']) and q[15] < 0 and -1500 < N[q[0]][0] < 150 and -1300 < N[q[0]][1] < 1000])
 TOP = np.load(TOPF, mmap_mode='r')
 def vals(p):
