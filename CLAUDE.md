@@ -6,9 +6,9 @@ This site (ascoding11.github.io, also served at ascoding11.com) is co-owned by A
 
 Standing instruction from Arjun (December 2026): always, before starting work on anything Arjun asks for, write a one-sentence plan that maps out the work, then start. It is a guide for Claude, not a question: don't wait for an answer to it.
 
-## Agent swarms
+## Agent teams
 
-Standing instruction from Arjun (December 2026): for every major assignment Arjun gives (creating a new game, or substantial edits to a game or the site), use a swarm of agents (the Agent tool, or a workflow; this counts as Arjun asking for one). Small fixes, text changes and questions don't need one. Split the work into parts that don't depend on each other, run them at the same time, and have a separate agent check the result. Agents that edit files at the same time each get their own files or their own worktree. The main session puts the parts together, runs the tests and opens the one pull request. Every other rule here, including which changes wait for an owner's go-ahead, applies to the agents too.
+Standing instruction from Arjun (December 2026): for every major assignment Arjun gives (creating a new game, or substantial edits to a game or the site), use a swarm of agents (the Agent tool, or a workflow; this counts as Arjun asking for one). Small fixes, text changes and questions don't need one. Each project's swarm is a managed team in three levels, like a company: the main session is the director, department leads (`build-lead`, `quality-lead` and, for looks or levels, `design-lead`) manage in the middle, and specialists do the work. Use the `agent-team` skill, which says who decides what and how they report. Agents that edit files at the same time each get their own files or their own worktree. Only the main session commits, opens the one pull request and merges. Every other rule here, including which changes wait for an owner's go-ahead, applies to the agents too.
 
 ## How the site is built
 
@@ -37,7 +37,7 @@ When renaming a game, keep its folder and saved data as they are, and add its pr
 
 ## Skills
 
-`.claude/skills/` has this repo's own skills (new-game, character-animation, game-graphics, game-models, game-performance, war-game-series, and for Slickwater open-world-game, city-streaming, vehicle-handling and traffic-and-crowds) and all the game-dev skills from awesome-gamedev-agent-skills (see `.claude/gamedev-skills/README.md`), including engines and workflows the site doesn't use yet, for later projects. Use them, but the general ones often show Godot or Unity code: translate the idea to this site's plain JavaScript and three.js, and where they disagree with this file or the repo's own skills, this file and the repo's own skills win. The three.js skills target r187 with ES modules; follow them only for pages that have moved to r187.
+`.claude/skills/` has this repo's own skills (new-game, agent-team, character-animation, game-graphics, game-models, game-performance, war-game-series, and for Slickwater open-world-game, city-streaming, vehicle-handling and traffic-and-crowds) and all the game-dev skills from awesome-gamedev-agent-skills (see `.claude/gamedev-skills/README.md`), including engines and workflows the site doesn't use yet, for later projects. Use them, but the general ones often show Godot or Unity code: translate the idea to this site's plain JavaScript and three.js, and where they disagree with this file or the repo's own skills, this file and the repo's own skills win. The three.js skills target r187 with ES modules; follow them only for pages that have moved to r187.
 
 ## Rules
 
