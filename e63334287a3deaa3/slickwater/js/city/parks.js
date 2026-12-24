@@ -24,7 +24,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 22, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
+  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 23, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
   K.add = function (id, o) { K.own[id] = Object.assign(K.own[id] || {}, o); };
 
   // ------------------------------------------------------------------ what lies there
@@ -191,7 +191,7 @@
         [1, -1].forEach(function (s) { for (var a = -0.4; a <= 0.4; a += 0.4) lo = Math.min(lo, p.y(mx + uz * s * 0.6 + ux * L * a, mz - ux * s * 0.6 + uz * L * a)); }); if (lo > Y - 0.05) continue; if (y > 6) lo = Y - 0.4;   // (on a roof: only the edge of the slab)
         var kk = MAT.conc[0] * 256, q = [vert(x0 + b[0] - cx, Y, z0 + b[1] - cz, kk, uz, 0, -ux), vert(x1 + b[0] - cx, Y, z1 + b[1] - cz, kk, uz, 0, -ux), vert(x1 + b[0] - cx, lo - 0.1, z1 + b[1] - cz, kk, uz, 0, -ux), vert(x0 + b[0] - cx, lo - 0.1, z0 + b[1] - cz, kk, uz, 0, -ux)]; X.push(q[0], q[1], q[2], q[0], q[2], q[3]); } });
     }
-    for (var gi = 0; gi < p.J.g.length; gi++) { var gg = p.J.g[gi]; if (gg[0] !== 'none') yield* piece(gg[0], gg[1] / 100, gg.slice(2)); if (gi % 24 === 23) { yield; since = performance.now(); } } yield; since = performance.now(); for (gi = 0; p.own.ground && gi < p.own.ground.length; gi++) yield* piece(p.own.ground[gi][0], p.own.ground[gi][1], [p.own.ground[gi][2]], true); for (gi = 0; p.paint && gi < p.paint.length; gi++) { yield* piece('line', p.paint[gi][1], [p.paint[gi][0]], true); if (gi % 60 === 59) yield; }
+    for (var gi = 0; gi < p.J.g.length; gi++) { var gg = p.J.g[gi]; if (gg[0] !== 'none') yield* piece(gg[0], gg[1] / 100, gg.slice(2)); if (gi % 24 === 23 || performance.now() - since > 1.2) { yield; since = performance.now(); } } yield; since = performance.now(); for (gi = 0; p.own.ground && gi < p.own.ground.length; gi++) yield* piece(p.own.ground[gi][0], p.own.ground[gi][1], [p.own.ground[gi][2]], true); for (gi = 0; p.paint && gi < p.paint.length; gi++) { yield* piece('line', p.paint[gi][1], [p.paint[gi][0]], true); if (gi % 60 === 59) yield; }
     yield; if (K.knolls) yield* K.knolls(p, cx, cz, MAT.lawn[0] * 256, vert, X);
     // own.over: the ground that goes on over a tunnel: { q: [x0, z0, x1, z1], h: its height, mat(x, z) }
     if (p.own.over) { var ov = p.own.over; for (var ox = ov.q[0]; ox < ov.q[2] - 0.01; ox += 0.5) for (var oz = ov.q[1]; oz < ov.q[3] - 0.01; oz += 0.5) { var ok = MAT[ov.mat(ox + 0.25, oz + 0.25)][0] * 256, o0 = n; [[0, 0], [0, 0.5], [0.5, 0.5], [0.5, 0]].forEach(function (e) { var x = ox + e[0], z = oz + e[1], gx = ov.h(x - 0.6, z) - ov.h(x + 0.6, z), gz = ov.h(x, z - 0.6) - ov.h(x, z + 0.6), l = Math.hypot(gx, 1.2, gz); V.push(x - cx, 0.166 + ov.h(x, z), z - cz, ok, gx / l, 1.2 / l, gz / l); n++; }); X.push(o0, o0 + 1, o0 + 2, o0, o0 + 2, o0 + 3); } yield; }
@@ -263,9 +263,9 @@
       var x = X(a[1]), z = Z(a[2]), i = Math.floor(x / 3), j = Math.floor(z / 3), u, v; for (u = -1; u < 2; u++) for (v = -1; v < 2; v++) if (near[(i + u) + '_' + (j + v)]) return; if (own.noTree && own.noTree(x, z)) return;
       var H = a[3] / 10, y = p.y(x, z); F.addTree(S, a[0], x, y - 0.02, z, h(x, z, 8) * TAU, H, 1, J_t.length > 90 ? 'w' : '', a[4]); K.solid(p, { x: x, z: z, hx: 0.013 * H, hz: 0.013 * H, y0: y - 0.5, y1: y + 3.2, yaw: 0.4, mat: 'wood', cover: true });
     }
-    for (i = 0; i < J_t.length; i++) { tree(J_t[i]); if (i % 25 === 24) yield 0; } yield 0;
+    for (i = 0; i < J_t.length; i++) { tree(J_t[i]); if (i % 12 === 11) yield 0; } yield 0;
     function bench(a) { var x = X(a[0]), z = Z(a[1]), y = p.y(x, z), w = a[2] / 57.2958; S.add(own.bench || 'parkbench', x, y, z, w, 0.9); p.seats.push([x, y, z, w]); K.solid(p, { x: x, z: z, hx: 1.02, hz: 0.27, y0: y, y1: y + 0.6, yaw: w, mat: 'wood' }); }
-    for (i = 0; i < J.e.length; i++) { bench(J.e[i]); if (i % 60 === 59) yield 0; } yield 0;
+    for (i = 0; i < J.e.length; i++) { bench(J.e[i]); if (i % 25 === 24) yield 0; } yield 0;
     function line(l) { if (own.noLine && own.noLine(l, X, Z)) return;   // (something else stands there: js/sets/terminal.js)
       var q = l[4], hh = l[1] / 100, y = 0.15 + l[2] / 100, i, j; if (l[0] === 'wall' || l[0] === 'kerb') { p.walls.push(l); return; }
       if (l[0] === 'hedge') { for (i = 0; i + 3 < q.length; i += 2) { var dx = q[i + 2] - q[i], dz = q[i + 3] - q[i + 1], L = Math.hypot(dx, dz) / 100, n = Math.max(1, Math.round(L / 0.62)); for (j = 0; j < n; j++) { var x = X(q[i] + dx * (j + 0.5) / n), z = Z(q[i + 1] + dz * (j + 0.5) / n); S.add('box', x, y, z, j * 2.1, 0.95, hh / 0.86); } K.solid(p, { x: X(q[i] + dx / 2), z: Z(q[i + 1] + dz / 2), hx: L / 2, hz: 0.3, y0: y, y1: y + hh, yaw: Math.atan2(-dz, dx), mat: 'dirt' }); } return; }
@@ -388,7 +388,7 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
   function up(J, h) { J.g.forEach(function (g) { g[1] += h; }); J.l.forEach(function (l) { l[2] += h; }); J.s.forEach(function (s) { s[5] += h; s[6] += h; }); }   // (own.lift: a park on a roof, metres over the sidewalk; own.prep(J): puts right what the map has wrong, once; own.scan = own.h: a ground of its own that is cut fine where it bends)
   function fetchIt(p) { p.state = 1; p.own = K.own[p.id] || {}; if (p.own.J) { p.J = p.own.J; raster(p); return; } fetch(DIR + p.id + '.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (J) { p.J = J; p.own = K.own[p.id] || {}; if (p.own.prep) p.own.prep(J); if (p.own.scan && !J.H) p.own.follow = true; if (p.own.lift) up(J, p.own.lift * 100); if (J.H) { p.own.scan = K.scanned(J); p.own.h = p.own.h || p.own.scan; p.own.follow = true; } raster(p); }, function (e) { p.state = 9; console.error('park ' + p.id, e); }); }
   function away(p) {   // its drawn part; the data stay
-    if (p.ground) { C.root.remove(p.ground); p.ground.geometry.dispose(); p.ground = null; } P.drop('pk ' + p.id); P.farDrop('pk ' + p.id); undo(p); for (var i = 0; i < p.cells.length; i++) if (p.cells[i].on) RP.W.drop(p.cells[i].on); p.cells = []; p.boxes = []; p.seats = []; p.state = 2;
+    if (p.ground) { C.root.remove(p.ground); p.ground.geometry.dispose(); p.ground = null; } (p.keys || []).forEach(P.drop); p.keys = []; P.farDrop('pk ' + p.id); undo(p); for (var i = 0; i < p.cells.length; i++) if (p.cells[i].on) RP.W.drop(p.cells[i].on); p.cells = []; p.boxes = []; p.seats = []; p.state = 2;
     for (var k in C.tiles) if (C.tiles[k].gbLit) delete C.tiles[k].gbLit[p.id];
   }
   function undo(p) { if (p.mesh) { RP.Landmarks.root.remove(p.mesh); p.mesh.geometry.dispose(); p.mesh = null; } p.todo = p.gen = null; if (p.kit) { p.cells = p.cells.filter(function (c) { if (c.kit && c.on) RP.W.drop(c.on); return !c.kit; }); p.kit = null; } if (p.own.gone) p.own.gone(p); else if (p.jet) K.jetsOff(p); p.live = false; p.step = 0; }
@@ -411,13 +411,20 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
     var P = g.attributes.position.array, b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (o = 0; o < P.length; o += 21000) { for (e = Math.min(P.length, o + 21000), j = o; j < e; j += 3) { if (P[j] < b[0]) b[0] = P[j]; if (P[j] > b[3]) b[3] = P[j]; if (P[j + 1] < b[1]) b[1] = P[j + 1]; if (P[j + 1] > b[4]) b[4] = P[j + 1]; if (P[j + 2] < b[2]) b[2] = P[j + 2]; if (P[j + 2] > b[5]) b[5] = P[j + 2]; } yield 0; }
     g.boundingBox = new T.Box3(new T.Vector3(b[0], b[1], b[2]), new T.Vector3(b[3], b[4], b[5])); g.boundingSphere = g.boundingBox.getBoundingSphere(new T.Sphere()); return g;
   }
+  // Its trees, plants and benches go to the pool by blocks of 128 m (four of the pool's own squares), one a frame: the Battery's five thousand at once took 10 ms.
+  function* blocks(p) {
+    var N = P.N, l = p.set.l, n = p.set.n, A = new Float32Array(n * N), by = {}, i, j, k, w; p.keys = [];
+    for (i = 0; i < n; i++) { w = i * N; k = Math.floor(l[w] / 128) + '_' + Math.floor(l[w + 2] / 128); var s = by[k] || (by[k] = P.set()); for (j = 0; j < N; j++) { A[w + j] = l[w + j]; s.l.push(l[w + j]); } s.n++; if (i % 1500 === 1499) yield 0; }
+    yield 0; for (k in by) { p.keys.push('pk ' + p.id + ' ' + k); P.put('pk ' + p.id + ' ' + k, by[k]); yield 0; }
+    P.farPut('pk ' + p.id, { n: n, a: A }); yield 0;
+  }
   function work(p, ms) {   // one step of the way there; true when there is more
     var L = RP.Landmarks; if (p.state === 1) { p.prep.shift()(); if (!p.prep.length) { p.prep = null; p.state = 2; } return true; }
     if (p.state === 2) { p.part = 0; p.paint = null; p.set = P.set(); p.boxes = []; p.seats = []; sitting(p); p.cells = []; p.walls = []; p.job = 0; p.bedZ = 0; p.gen = things(p, p.set); p.state = 2.5; return true; }
     if (p.state === 2.5) { if (p.gen.next().done) { p.gen = null; p.state = 3; } return true; }
     if (p.state === 3) { if (plant(p, p.set, ms)) p.state = 4; return true; }
     if (p.state === 4) { p.gen = p.gen || ground(p); if (p.gen.next().done) { p.gen = null; p.state = 5; } return true; }
-    if (p.state === 5) { p.part = (p.part || 0) + 1; if (p.part === 1) P.put('pk ' + p.id, p.set); else if (p.part === 2) P.farPut('pk ' + p.id, p.set); else { cells(p, p.boxes, false); p.set = null; p.boxes = []; p.part = 0; p.state = 6; } return true; }   // (a frame each)
+    if (p.state === 5) { p.part = (p.part || 0) + 1; if (p.part === 1) p.gen = blocks(p); if (p.gen) { if (p.gen.next().done) p.gen = null; } else { cells(p, p.boxes, false); p.set = null; p.boxes = []; p.part = 0; p.state = 6; } return true; }   // (a frame each)
     if (p.state === 6 && p.want && L && L.root) {
       if (!p.kit) { p.kitSeats = []; p.kit = new L.Kit(null, L.NOBODY); p.kit.i = L.NOBODY;   /* (nobody's number: never hidden) */ p.kit.lm = { i: 0 }; p.kit.solids = []; p.steps = (p.rk || []).map(function (g) { return function (k) { K.rockDraw(k, g); }; }).concat((p.own.forms || []).map(function (f) { return function (k) { form(k, f); }; }), [walls, houses, function (k, p) { if (K.waters) K.waters(k, p); }], p.own.build || []); p.step = 0; }
       if (p.todo && p.done < p.todo.length) { var kit = p.kit, E = performance.now() + ms; do { var c = p.todo[p.done++]; try { make(kit, c); } catch (e) { console.error('park ' + p.id, e); } } while (p.done < p.todo.length && performance.now() < E); return true; }

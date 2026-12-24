@@ -1026,5 +1026,8 @@
 {"area": "chelsea", "name": "381 Park Avenue South", "at": [888, 2, 1424, 130, 28]},
 {"area": "chelsea", "name": "78 and 81 Irving Place", "at": [1056, 2, 2066, 150, 14]},
 {"area": "chelsea", "name": "246 to 258 Tenth Avenue", "at": [-828, 2, 1622, 75, 10]},
+{"area": "parks", "name": "The playground in the Battery", "at": [895, 1.75, 6650, 60, 2]},
+{"area": "parks", "name": "Bryant Park's corner at 42nd Street and Sixth Avenue", "at": [281, 1.75, 251, 125, 6]},
+{"area": "parks", "name": "The flagstaff on Union Square", "at": [845, 3.5, 2339, -45, 6]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

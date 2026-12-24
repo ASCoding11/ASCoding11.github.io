@@ -6,9 +6,9 @@
   'use strict';
   var K = RP.Parks, TAU = Math.PI * 2, FX = 319.5, FZ = 319.9, W = -Math.PI / 2, KEEP = [[FX, FZ, 6.6], [311, 296, 4], [311, 345, 4], [365.5, 366, 6.5], [332, 378, 4.5], [366, 372, 4]];
   K.add('bryant', {
-    noTree: function (x, z) { return Math.hypot(x - 448.6, z - 317) < 6 || Math.hypot(x - 446, z - 301) < 6 || Math.hypot(x - 449.5, z - 288) < 7; },   // (the terrace's monument and the two kiosks)
+    noTree: function (x, z) { return x < 308.4 && z < 271 || Math.hypot(x - 289.8, z - 388.3) < 4.5 || x < 293 && z > 308 && z < 333 || Math.hypot(x - 448.6, z - 317) < 6 || Math.hypot(x - 446, z - 301) < 6 || Math.hypot(x - 449.5, z - 288) < 7; },   // (the terrace's monument and the two kiosks)
     near: 200, stone: 'pkGranite', cut: [[289.5, 387.5, 3], [292, 264, 3], [299, 256.5, 3], [311, 296, 3], [311, 345, 3], [317.5, 320.5, 4], [332, 378, 3], [365.5, 366, 4], [423, 255, 4], [423, 386.5, 4], [446.5, 350, 6], [448, 301, 5], [449.5, 288, 5]], grass: 1.0,
-    ground: [['water', 2.02, K.disc(FX, FZ, 4.3, 40), true], ['pale', 1.515, K.disc(FX, FZ, 7.4, 40), true]],
+    ground: [['conc', 0.006, [284.7, 252.6, 284.7, 271.4, 298.4, 271.4, 298.4, 252.6], true], ['conc', 0.006, [285.4, 378.4, 285.4, 392, 293, 392, 293, 378.4], true], ['water', 2.02, K.disc(FX, FZ, 4.3, 40), true], ['pale', 1.515, K.disc(FX, FZ, 7.4, 40), true]],
     things: function (S, p, L) {
       var i, a, B = ['blue', 'gravel']; function sc(m, x0, z0, x1, z1, st, sh, o, k) { K.scatter(p, S, m, x0, z0, x1, z1, st, sh, B, KEEP.concat(k || []), o); }
       var T = ['pkset0', 'pkset1', 'pkset2', 'pkset1', 'pkchair2', 'pkchair1'];
@@ -62,7 +62,21 @@
     for (i = 0; i < 24; i++) { a = i / 24 * TAU; b = (i + 1) / 24 * TAU; if (i === 12) continue; var r = 5.0, A = [CX + Math.sin(a) * r, CZ + Math.cos(a) * r], B = [CX + Math.sin(b) * r, CZ + Math.cos(b) * r]; [0.12, 0.5, 0.98].forEach(function (h) { k.tube([[A[0], y + h, A[1]], [B[0], y + h, B[1]]], 0.016, 4, 'pkGreen'); }); k.tube([[A[0], y, A[1]], [A[0], y + 1.05, A[1]]], 0.025, 5, 'pkGreen'); k.solid((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, 0.68, 0.05, y, y + 1.05, (a + b) / 2); }
     k.solid(CX, CZ, 3.2, 3.2, y, y + 4); void turn;
   }
-  function kiosks(k) {
+  // the kiosks at the corners of Sixth Avenue: green posts and glass under a wide skirt of canvas, a seamed roof of green copper that sweeps up to a louvred lantern, a second small roof, a ball
+  // (their places: the State's aerial picture of 2024; their look: photographs)
+  function pagoda(k, x, z, y, cloth) {
+    function ring(h, a, c) { c = a * (c || 0.42); return [[-a, h, c], [-c, h, a], [c, h, a], [a, h, c], [a, h, -c], [c, h, -a], [-c, h, -a], [-a, h, -c]]; }
+    function band(A, B, s, out) { for (var i = 0; i < 8; i++) { var j = (i + 1) % 8, m = [(A[i][0] + A[j][0]) / 2, out == null ? 0.4 : out, (A[i][2] + A[j][2]) / 2]; K.face(k, [A[i], A[j], B[j], B[i]], s, m, true); } }
+    k.at(x, z, 0, y); band(ring(-0.1, 1.95), ring(0.75, 1.95), 'pkGreen', 0); band(ring(0.75, 1.88), ring(2.55, 1.88), 'pkPaneG', 0); band(ring(2.55, 1.98), ring(3.25, 1.98), 'pkGreen', 0);
+    ring(0, 1.96).forEach(function (q) { k.box(q[0], q[2], 0.16, 0.16, 0, 2.6, 'pkGreen', { plain: true }); }); [0, 1, 2, 3].forEach(function (i) { var s = Math.sin(i * Math.PI / 2), c = Math.cos(i * Math.PI / 2); k.box(s * 2.08, c * 2.08, s ? 0.5 : 1.5, s ? 1.5 : 0.5, 0.95, 1.02, 'pkSteel', { plain: true, under: true }); });
+    band(ring(3.2, 2.05), ring(2.62, 3.05), cloth, 1); band(ring(2.62, 3.05), ring(2.42, 3.05), cloth, 0);
+    var R = [[3.25, 2.45], [3.42, 2.4], [3.8, 1.72], [4.25, 1.15], [4.62, 0.82]], i, j; band(ring(3.2, 2.0), ring(3.25, 2.45), 'pkGreen', -1); for (i = 0; i < 4; i++) band(ring(R[i][0], R[i][1]), ring(R[i + 1][0], R[i + 1][1]), i ? 'pkCopper' : 'pkGreen', i ? 1 : 0);
+    for (j = 0; j < 8; j++) [0, 0.25, 0.5, 0.75].forEach(function (t) { k.tube([1, 2, 3, 4].map(function (i) { var q = ring(R[i][0] + 0.03, R[i][1]), a = q[j], b = q[(j + 1) % 8]; return [a[0] + (b[0] - a[0]) * t, a[1], a[2] + (b[2] - a[2]) * t]; }), t ? 0.022 : 0.04, 3, 'pkCopper'); });
+    band(ring(4.6, 0.7), ring(5.02, 0.7), 'pkGreen', 0); for (i = 0; i < 3; i++) band(ring(4.72 + i * 0.1, 0.71), ring(4.68 + i * 0.1, 0.8), 'pkGreen', 1); band(ring(5.0, 0.7), ring(5.02, 1.0), 'pkGreen', -1); band(ring(5.02, 1.0), ring(5.1, 0.98), 'pkCopper', 0); band(ring(5.1, 0.98), ring(5.36, 0.5), 'pkCopper', 1); band(ring(5.36, 0.5), ring(5.72, 0.1), 'pkCopper', 1);
+    k.lathe(0, 0, [[0.1, 5.68], [0.05, 5.8], [0.2, 5.92], [0.25, 6.07], [0.2, 6.22], [0.04, 6.34], [0, 6.5]], 10, 'pkCopper'); k.at(); k.solid(x, z, 2, 2, y - 0.2, y + 5);
+  }
+  function kiosks(k, p) {
+    [[292.4, 264.8, 'pkCream'], [299.4, 257.6, 'pkCanvas'], [289.8, 388.3, 'pkCream']].forEach(function (q) { var f = function (k) { pagoda(k, q[0], q[1], p.y(q[0], q[1]), q[2]); }; if (k.later) k.later(f); else f(k); });
     [[311, 296, -1], [311, 345, -1], [332, 378, Math.PI]].forEach(function (q, i) { K.shed(k, q[0], q[1], q[2] === -1 ? W : q[2], 3.7, 3.7, 3.0, 1.65, { roof: 'hip', wall: 'pkGreen', top: 'pkCopper', awn: i === 1 ? 'pkRed' : 'pkGreen', counter: true, over: 0.35, rise: 1.3 }); });
     K.shed(k, 423.0, 386.2, Math.PI, 5, 4, 3.1, 1.65, { roof: 'hip', wall: 'pkGreen', top: 'pkCopper', awn: 'pkCream', counter: true });
     K.shed(k, 449.5, 288, W, 12, 6, 3.6, 2.15, { wall: 'pkGreen', top: 'pkCopper', over: 0.9 }); K.shed(k, 448, 301, W, 6, 9, 3.3, 2.15, { wall: 'pkGreen', top: 'pkCopper', over: 0.7 });

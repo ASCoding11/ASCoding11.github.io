@@ -8,7 +8,7 @@
   'use strict';
   var K = RP.Parks, Y = 0.15, CX = 959.2, CZ = 6553.3;
   if (RP.City && RP.City.cuts) { RP.City.cuts['pk-minuit'] = { k: '3_25', b: 9 }; RP.City.cuts['pk-tompkins'] = { k: '7_11', b: 13 }; }
-  var styles = K.styles; K.styles = function () { styles(); var S = RP.Landmarks.style; S('pkFlag', { kind: 0, tex: 'pavers', wall: '#a18a70', rough: 0.85 }); S('pkBrickT', { kind: 0, tex: 'brick', wall: '#80594a', rough: 0.9 }); S('pkPurple', { kind: 0, tex: 'stucco', wall: '#8a3a9a', rough: 0.5, grit: 0 }); S('pkMarbleP', { kind: 0, tex: 'stucco', wall: '#c9b0a4', rough: 0.55, grit: 0.7 }); S('pkShell', { kind: 0, tex: 'stucco', wall: '#e9e9e6', rough: 0.4, grit: 0.25 }); S('pkPaneG', { kind: 0, tex: 'stucco', wall: '#5d7672', rough: 0.06, metal: 0.7, grit: 0.05 }); };
+  var styles = K.styles; K.styles = function () { styles(); var S = RP.Landmarks.style; S('pkFlag', { kind: 0, tex: 'pavers', wall: '#a18a70', rough: 0.85 }); S('pkBrickT', { kind: 0, tex: 'brick', wall: '#80594a', rough: 0.9 }); S('pkPurple', { kind: 0, tex: 'stucco', wall: '#8a3a9a', rough: 0.5, grit: 0 }); S('pkGraniteR', { kind: 0, tex: 'stone', wall: '#a48b78', rough: 0.75 }); S('pkCanvas', { kind: 0, tex: 'stucco', wall: '#6f7472', rough: 0.85, grit: 0.4 }); S('pkMarbleP', { kind: 0, tex: 'stucco', wall: '#c9b0a4', rough: 0.55, grit: 0.7 }); S('pkShell', { kind: 0, tex: 'stucco', wall: '#e9e9e6', rough: 0.4, grit: 0.25 }); S('pkPaneG', { kind: 0, tex: 'stucco', wall: '#5d7672', rough: 0.06, metal: 0.7, grit: 0.05 }); };
 
   // a smooth sheet: rows of points, its front away from the middle
   function sheet(k, G, s, m) {
