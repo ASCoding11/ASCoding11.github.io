@@ -3057,7 +3057,15 @@
       });
       return out;
     }
-    function gameCard(nm) { return cardOf(nm) || tileOf(nm); }
+    // While the list is gone through, each name is looked for once: the same few games come up in hundreds of entries,
+    // and every look goes through the whole page. Let go once the rack is up, since cards can change after that.
+    var found = {};
+    function gameCard(nm) {
+      if (!found) return cardOf(nm) || tileOf(nm);
+      var k = 'g:' + String(nm).trim();
+      return k in found ? found[k] : (found[k] = cardOf(nm) || tileOf(nm));
+    }
+    function nameNow(d, nm) { var k = 'n:' + d + ':' + nm; return !found ? cardName(d, nm) : k in found ? found[k] : (found[k] = cardName(d, nm)); }
     // The name game folder d has on this page today ("Open Chromeline" on its card, Chromeline on its tile), else nm.
     function cardName(d, nm) {
       var a = document.querySelector('a[aria-label^="Open "][href="' + BASE + d + '/"]');
@@ -3084,7 +3092,7 @@
     // with a card here, the "Game name:" its title starts with, or else a game its title names.
     function gamesIn(e) {
       var out = [], seen = {};
-      function add(nm) { nm = String(nm || '').trim(); var d = nm && gameCard(nm); if (d && !seen[d]) { seen[d] = 1; out.push({ n: cardName(d, nm), d: d }); } }
+      function add(nm) { nm = String(nm || '').trim(); var d = nm && gameCard(nm); if (d && !seen[d]) { seen[d] = 1; out.push({ n: nameNow(d, nm), d: d }); } }
       tagsOf(e).forEach(add);
       var c = e.title.indexOf(':'); if (c > 0) add(e.title.slice(0, c));
       if (!out.length) namesOnPage().forEach(function (nm) { if (namesAt(e.title, nm)) add(nm); });
@@ -3324,25 +3332,39 @@
     rack.appendChild(brief);
     var runEl = el('div', 'nws-run'), runI = el('i'); runEl.setAttribute('aria-hidden', 'true'); runEl.appendChild(runI);
     box.append(np, rack, runEl);
+    found = null;
     drawDateline(); redraws.push(drawDateline);
 
     // Headlines as big as their cover allows: every word fits the width, and the headline stays under its share of the
     // height. A kicker too long for its cover ("Update · Flood Crew & Leaf Sweep" on a phone) keeps just the games.
     // Redone when the size, the fonts or the words change.
+    // All the covers take each step together, every size set before any is measured: one at a time, each measurement
+    // made the browser lay the whole page out again (about 70 times in a pass, a third of a second on a slow phone).
     var fitQ = 0;
     function fit() {
       fitQ = 0;
-      rack.querySelectorAll('.nws-cv').forEach(function (cv) {
-        var hl = cv.querySelector('.nws-hl'), W = cv.clientWidth; if (!hl || !W) return;
-        fitMast(cv);
-        var lead = cv.classList.contains('lead'), wide = lead && W > cv.clientHeight;
-        var maxH = cv.clientHeight * (wide ? .42 : .36), lo = 14, hi = Math.min(wide ? 132 : 96, W * (wide ? .2 : .3)), best = lo;
-        for (var k = 0; k < 8; k++) {
-          var mid = (lo + hi) / 2; hl.style.fontSize = mid + 'px';
-          if (hl.scrollWidth <= hl.clientWidth + 1 && hl.offsetHeight <= maxH) { best = mid; lo = mid; } else hi = mid;
-        }
-        hl.style.fontSize = Math.floor(best) + 'px';
+      var cvs = Array.prototype.filter.call(rack.querySelectorAll('.nws-cv'), function (cv) { return cv.querySelector('.nws-hl') && cv.clientWidth; });
+      fitMasts(cvs);
+      var fits = cvs.map(function (cv) {
+        var W = cv.clientWidth, H = cv.clientHeight, wide = cv.classList.contains('lead') && W > H;
+        return { hl: cv.querySelector('.nws-hl'), maxH: H * (wide ? .42 : .36), lo: 14, hi: Math.min(wide ? 132 : 96, W * (wide ? .2 : .3)), best: 14 };
       });
+      function test(size) {
+        fits.forEach(function (f) { f.hl.style.fontSize = size(f) + 'px'; });
+        fits.forEach(function (f) { f.ok = f.hl.scrollWidth <= f.hl.clientWidth + 1 && f.hl.offsetHeight <= f.maxH; });
+      }
+      // Done over and over while the page loads, nearly always with the same answer: when the sizes from last time still
+      // fit and one more pixel doesn't, they stay.
+      var same = fits.length > 0 && fits.every(function (f) { f.was = parseInt(f.hl.style.fontSize, 10); return f.was > 0 && f.was <= f.hi; });
+      if (same) { test(function (f) { return f.was + 1; }); same = fits.every(function (f) { return !f.ok || f.was + 1 > f.hi; }); }
+      if (same) { test(function (f) { return f.was; }); same = fits.every(function (f) { return f.ok; }); }
+      if (!same) {
+        for (var k = 0; k < 8; k++) {
+          test(function (f) { return f.mid = (f.lo + f.hi) / 2; });
+          fits.forEach(function (f) { if (f.ok) { f.best = f.mid; f.lo = f.mid; } else f.hi = f.mid; });
+        }
+        fits.forEach(function (f) { f.hl.style.fontSize = Math.floor(f.best) + 'px'; });
+      }
       // In brief: as many lines as fit whole
       var lis = brief.querySelectorAll('li'), H = brL.clientHeight;
       lis.forEach(function (li) { li.hidden = false; });
@@ -3350,13 +3372,19 @@
       scrolled();
     }
     // A game's name in the masthead shrinks to fit the top of its cover (beside the issue line on a wide lead cover).
-    function fitMast(box) {
-      var m = box.querySelector('.nws-mast'), b = box.querySelector('.nws-band'), is = box.querySelector('.nws-iss');
-      if (!m || !b) return;
-      m.style.fontSize = '';
-      var cs = getComputedStyle(b), room = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      if (getComputedStyle(b).flexDirection === 'row' && is) room -= is.offsetWidth + 12;
-      if (m.scrollWidth > room && room > 0) m.style.fontSize = Math.max(11, Math.floor(parseFloat(getComputedStyle(m).fontSize) * room / m.scrollWidth)) + 'px';
+    function fitMast(box) { fitMasts([box]); }
+    function fitMasts(boxes) {
+      var ms = [];
+      boxes.forEach(function (box) {
+        var m = box.querySelector('.nws-mast'), b = box.querySelector('.nws-band');
+        if (m && b) { m.style.fontSize = ''; ms.push({ m: m, b: b, is: box.querySelector('.nws-iss') }); }
+      });
+      ms.forEach(function (x) {
+        var cs = getComputedStyle(x.b), room = x.b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), w = x.m.scrollWidth;
+        if (cs.flexDirection === 'row' && x.is) room -= x.is.offsetWidth + 12;
+        if (w > room && room > 0) x.size = Math.max(11, Math.floor(parseFloat(getComputedStyle(x.m).fontSize) * room / w)) + 'px';
+      });
+      ms.forEach(function (x) { if (x.size) x.m.style.fontSize = x.size; });
     }
     function refit() { if (!fitQ) fitQ = requestAnimationFrame(fit); }
     if (window.ResizeObserver) new ResizeObserver(refit).observe(rack); else window.addEventListener('resize', refit);
