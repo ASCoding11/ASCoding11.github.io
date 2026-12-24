@@ -426,6 +426,8 @@ function buildBar(){var h=$('hot');h.innerHTML='';h.classList.toggle('one',bar.l
 function selectTool(k,say){if(k<0||k>=bar.length)return;cur=k;hosePump=null;var bs=$('hot').children;for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',i===k?'true':'false');
   hands.show(bar[k]);$('tRot').hidden=bar[k]!=='sandbags';$('tAlt').hidden=!TOOLS[bar[k]].alt;sfx('tick',0.4);if(say&&tutK<0)toast(T(GEARBY[bar[k]].name)+': '+T(touchUI?TOOLS[bar[k]].ttip:TOOLS[bar[k]].tip),2.8)}
 var hands=EWLook.hands(camera);
+// looks were put on or taken off in the Locker (which opens from the title only): the arms are made again, the rest when a site is drawn
+var LK=window.FloodLooks;LK.changed=function(){var v=hands.root.visible;camera.remove(hands.root);EWLook.dispose(hands.root,[]);hands=EWLook.hands(camera);hands.root.visible=v;if(bar.length)hands.show(bar[cur]);dynDirty=true};
 // the outline that shows where something will go
 var ghost=new THREE.Group();scene.add(ghost);var ghostM=new THREE.MeshBasicMaterial({color:0x8fd66a,transparent:true,opacity:0.5,depthWrite:false}),ghostC=[];
 (function(){for(var k=0;k<3;k++){var m=new THREE.Mesh(new THREE.BoxGeometry(0.48,0.04,0.48),ghostM);m.visible=false;ghost.add(m);ghostC.push(m)}})();
@@ -816,7 +818,7 @@ function frame(now){
     placeCamera();
     acc+=dt;var n=0,t0=performance.now();while(acc>=STEP&&n<8){world.step(STEP);acc-=STEP;n++}if(n){updateWaterMesh();simMs+=(performance.now()-t0-simMs)*0.1}if(acc>STEP)acc=0;U.uLerp.value=clamp(acc/STEP,0,1);U.uHi.value=quality()==='high'?1:0;
     var hid=tool();if(useHeld&&(hid==='rake'||hid==='shovel'||hid==='squeegee'||(hid&&TOOLS[hid].auto)))useTool(false);
-    updateThings(dt,now/1000);updateFx(dt,now/1000);updateWeather(dt);if(lv.story&&lv.story.update)lv.story.update(dt,now/1000,API);updateGhost();animView(dt);updateHud(dt);
+    updateThings(dt,now/1000);updateFx(dt,now/1000);updateWeather(dt);if(lv.story&&lv.story.update)lv.story.update(dt,now/1000,API);updateGhost();animView(dt);if(LK.tick)LK.tick(dt,pl,fx,hands.root);updateHud(dt);
     if(!def.depot&&state==='play'&&tutK<0&&world.isDone()){endT+=dt;if(endT>2.2)finishJob()}else endT=0;
   }
   audioTick();

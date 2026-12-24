@@ -174,10 +174,18 @@
       return out;
     };
 
+    // each leaf's colour, from its area's palette (and again if locker.js changes the palette)
+    function tint(m) {
+      var o = m.userData, pal = A[o.ai].pal, q3 = WR.rng(o.seed), col = new THREE.Color();
+      for (var k = 0; k < o.n; k++) { col.set(pal[(q3() * pal.length) | 0]).convertSRGBToLinear(); var b = 0.75 + q3() * 0.4; col.r *= b; col.g *= b; col.b *= b; m.setColorAt(k, col); }
+      if (m.instanceColor) m.instanceColor.needsUpdate = true;
+    }
+    this.tint = function () { meshes.forEach(tint); };
+
     /* 2. shape, size, colour, and a slot in a mesh. Slots go tile by tile, so leaves that lie together sit together
           in the buffer and a tool working in one corner only re-sends that corner. */
     (function () {
-      var r = WR.rng(4242), i = 0, col = new THREE.Color(), first = 0;
+      var r = WR.rng(4242), i = 0, first = 0;
       A.forEach(function (a, ai) {
         var base = meshes.length, lists = [[], [], [], []], k, s2;
         for (k = 0; k < counts[ai]; k++, i++) {
@@ -194,9 +202,7 @@
           var m = new THREE.InstancedMesh(geos[s2], mat, Math.max(1, L.length)); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
           m.frustumCulled = true; m.receiveShadow = true; m.matrixAutoUpdate = false; m.instanceMatrix.array.fill(0);
           m.boundingSphere = new THREE.Sphere(new THREE.Vector3((a.x0 + a.x1) / 2, 0, (a.z0 + a.z1) / 2), Math.hypot(a.x1 - a.x0, a.z1 - a.z0) / 2 + 9);
-          var q3 = WR.rng(77 + ai * 13 + s2);
-          for (k = 0; k < L.length; k++) { col.set(a.pal[(q3() * a.pal.length) | 0]).convertSRGBToLinear(); var b = 0.75 + q3() * 0.4; col.r *= b; col.g *= b; col.b *= b; m.setColorAt(k, col); }
-          if (m.instanceColor) m.instanceColor.needsUpdate = true;
+          m.userData = { ai: ai, seed: 77 + ai * 13 + s2, n: L.length }; tint(m);
           meshes.push(m); meshDirty.push(false); tileDirty.push(new Uint8Array(TILES)); tileStart.push(starts); scene.add(m);
         }
         first += counts[ai];

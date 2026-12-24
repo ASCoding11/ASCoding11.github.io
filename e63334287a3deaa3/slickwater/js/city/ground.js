@@ -111,7 +111,7 @@
         'float gd = 9.0; if (cl == 0 && up && uCurb.w > 0.5) { vec2 u = (P.xz - uCurb.xy) * uCurb.z, e = abs(u - 0.5); if (max(e.x, e.y) < 0.49) gd = textureLod(tCurb, u, 0.0).r * 4.25 - 0.25 + 4.0 * smoothstep(0.42, 0.49, max(e.x, e.y)); }',
         'if (A.w == 2.0) {',                                          // asphalt: worn and patched differently from one stretch to the next
         '  vec4 t2 = texture(uSA, vec3(q / 6.0 + 0.37, SCAN_patchy)); float k = smoothstep(0.42, 0.8, n1 + (t2.a - 0.5) * 0.3 + (0.74 - cond) * 0.8); c = mix(c, mix(C.rgb, t2.rgb * C.rgb / vec3(0.0441, 0.0432, 0.0396), 0.6), k * 0.55); hgt = mix(hgt, t2.a, k);',
-        '  c *= 0.82 + 0.30 * n1 * n2 + 0.10 * n2; c = mix(c, c * vec3(1.05, 1.0, 0.93), n2 * 0.5); if (cl == 0) c *= mix(1.30, 0.70, smoothstep(0.45, 1.0, cond));',   // new asphalt is black, old is grey
+        '  c *= 0.82 + 0.30 * n1 * n2 + 0.10 * n2; c = mix(c, c * vec3(1.05, 1.0, 0.93), n2 * 0.5); if (cl == 0) c *= mix(1.50, 1.02, smoothstep(0.45, 1.0, cond));',   // new asphalt is dark, old is grey (photographs of the same streets have none as dark as fresh asphalt)
         '  if (up && w < 0.12) { float nr = smoothstep(0.12, 0.04, w), old = smoothstep(0.30, 0.52, vn(P.xz * 0.028 + 40.0) + (0.72 - cond) * 0.9);',   // cracks somebody has run a tar wand along, and a finer net where the road is oldest
         '    if (old > 0.0) { vec2 tw = 0.10 * vec2(vn(P.xz * 0.9) - 0.5, vn(P.xz * 0.9 + 31.0) - 0.5) + 0.035 * vec2(vn(P.xz * 4.0) - 0.5, vn(P.xz * 4.0 + 9.0) - 0.5), tq = q + tw;',
         // (nearly straight: along the joints between the lanes, a stretch at a time, and square across the street every 5 to 12 m; a few short crooked ones between)
@@ -153,7 +153,7 @@
         // yards, lots and the decks of piers: concrete poured in big slabs, some of it asphalted over; tarred joints, cracks, oil, tyre marks, weeds
         'if (up && (cl == 3 || cl == 9)) { float z = cl == 9 ? 6.1 : 4.57; vec2 sl = P.xz / z + 0.3, f = floor(sl), wx = vec2(length(vec2(dFdx(P.x), dFdy(P.x))), length(vec2(dFdx(P.z), dFdy(P.z)))) + 1e-4; float a = h21(f + 3.0), old = vn(P.xz * 0.06 + 20.0), far = smoothstep(1.0, 3.0, w);',
         '  vec3 con = c * 0.80 * mix(0.74 + 0.42 * a, 0.95, far); con = mix(con, con * vec3(1.06, 1.0, 0.90), step(0.6, h21(f + 9.0)) * 0.7);',
-        '  float tar = smoothstep(0.485, 0.515, vn(P.xz * 0.043 + 8.0) + 0.05 * (h21(f + 12.0) - 0.5) + 0.02 * (vn(P.xz * 1.3) - 0.5) - (cl == 9 ? 0.16 : 0.02)); vec3 asp = vec3(0.074, 0.073, 0.071) * (0.72 + 0.35 * n2 + 0.30 * hgt);',
+        '  float tar = smoothstep(0.485, 0.515, vn(P.xz * 0.043 + 8.0) + 0.05 * (h21(f + 12.0) - 0.5) + 0.02 * (vn(P.xz * 1.3) - 0.5) - (cl == 9 ? 0.16 : 0.02)); vec3 asp = vec3(0.098, 0.097, 0.094) * (0.72 + 0.35 * n2 + 0.30 * hgt);',
         '  float jo = max(grid(P.x + 0.3 * z, z, 0.030, wx.x), grid(P.z + 0.3 * z, z, 0.030, wx.y)); con *= 1.0 - 0.72 * jo;',
         '  if (w < 0.10) { float nr = smoothstep(0.10, 0.03, w), e = plates(P.xz * 0.55 + 0.30 * vec2(vn(P.xz * 1.7), vn(P.xz * 1.7 + 5.0)) + 0.045 * vec2(vn(P.xz * 9.0), vn(P.xz * 9.0 + 5.0))) / 0.55, cr = (1.0 - smoothstep(0.001, 0.005 + w * 0.8, e)) * smoothstep(0.25, 0.55, vn(P.xz * 1.1 + 9.0)) * step(0.62, h21(f + 21.0)); con *= 1.0 - 0.70 * cr * nr;',
         '    float weed = max(cr, jo) * smoothstep(0.55, 0.75, vn(P.xz * 2.3 + 40.0)) * smoothstep(0.45, 0.7, old); con = mix(con, vec3(0.060, 0.072, 0.026), weed * 0.8 * nr); }',

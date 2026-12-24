@@ -21,7 +21,7 @@
     if ((seenT -= dt) > 0) return; seenT = 0.2;
     var cam = RP.R.camera, m = cam.matrixWorld.elements, p = cam.position, fx = -m[8], fy = -m[9], fz = -m[10], ty = Math.tan(cam.fov * Math.PI / 360), lim = Math.cos(Math.atan(ty * Math.hypot(1, cam.aspect)) * 0.92);
     RP.G.guards.forEach(function (g) {
-      if (!g.alive || g.ghost) return; var x = g.pos.x - p.x, y = g.pos.y + 1.5 - p.y, z = g.pos.z - p.z, d = Math.hypot(x, y, z);
+      if (!g.alive || g.ghost || g.seat) return; var x = g.pos.x - p.x, y = g.pos.y + 1.5 - p.y, z = g.pos.z - p.z, d = Math.hypot(x, y, z);
       if (d > SIGHT || (x * fx + y * fy + z * fz) < d * lim || !W.los(p.x, p.y, p.z, g.pos.x, g.pos.y + 1.5, g.pos.z)) return;
       var k = g.known || (g.known = {}); k.x = g.pos.x; k.z = g.pos.z; k.t = RP.G.time;
     });

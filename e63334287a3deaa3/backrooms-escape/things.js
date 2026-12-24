@@ -118,7 +118,7 @@ const VH = `attribute vec3 aM;varying vec3 vP,vN,vC,vM,vO;void main(){vec4 w=mod
 BE.held = function () {
   const g = new T.Group(), lit = { value: 0 }, off = { value: new T.Vector2() };
   const m = BE.mat(`varying vec3 vP,vN,vC,vM,vO;uniform float uLit;void main(){vec3 n=normalize(vN),v=normalize(uEye-vP),d,s,c=vC;float r=vM.x;vec2 g=texture2D(tNoise,vO.xz*9.+vO.y*5.).rg;c*=.8+.4*g.x;r=clamp(r+(g.y-.5)*.2,.1,1.);
-lightAt(vP,n,v,r,d,s);d=d*.8+vec3(.05,.045,.03)+uLit*vec3(1.,.93,.78)*(.05+.22*max(0.,-n.z*.4+.6)*smoothstep(-.02,-.2,vO.z));gl_FragColor=vec4(tone(c*d*(1.-vM.y*.6)+s*mix(vec3(1.),c*6.,vM.y)+c*vM.z*uLit),1.);}`,
+lightAt(vP,n,v,r,d,s);d=d*.8+vec3(.05,.045,.03)+uLit*vec3(1.,.93,.78)*(.05+.22*max(0.,-n.z*.4+.6)*smoothstep(-.02,-.2,vO.z));gl_FragColor=vec4(grade(tone(c*d*(1.-vM.y*.6)+s*mix(vec3(1.),c*6.,vM.y)+c*vM.z*uLit)),1.);}`,
     { vert: 'uniform vec3 uEye;' + VH, u: { uLit: lit, uTor: off }, more: { vertexColors: true, transparent: true } });
   const k = new BE.Kit(), AL = 0x24262a, M = [0.36, 0.55, 0], F = [-Math.PI / 2, 0, 0]; // turned parts point forward
   k.turn([[0, -0.112], [0.015, -0.112], [0.0175, -0.108], [0.0175, -0.088], [0.0165, -0.086], [0.0165, -0.082], [0.0172, -0.08], [0.0172, 0.05], [0.0163, 0.052], [0.0163, 0.057], [0.019, 0.06], [0.0265, 0.082], [0.0285, 0.086], [0.0285, 0.092], [0.0265, 0.094], [0.0265, 0.098], [0.0285, 0.1], [0.0285, 0.106], [0.0265, 0.108], [0.0265, 0.112], [0.0295, 0.115], [0.0295, 0.128], [0.027, 0.131], [0.0255, 0.131]], 32, { r: F, c: AL, m: M });
@@ -126,6 +126,7 @@ lightAt(vP,n,v,r,d,s);d=d*.8+vec3(.05,.045,.03)+uLit*vec3(1.,.93,.78)*(.05+.22*m
   for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283; k.box(0.0022, 0.0016, 0.115, { at: [Math.sin(a) * 0.0174, Math.cos(a) * 0.0174, 0.014], r: [0, 0, -a], c: 0x1a1b1e, m: M }); } // the grip
   k.box(0.013, 0.006, 0.03, { b: 0.002, at: [0, 0.0185, -0.043], c: 0x4a1612, m: [0.7, 0, 0] });
   // a jacket sleeve with a knitted cuff
+  const cut = k.p.length / 3; // where the flashlight ends and the sleeve starts (locker.js can put another in its place)
   { const P0 = new T.Vector3(0.05, -0.034, 0.112), dir = new T.Vector3(0.10, -0.12, 0.30).normalize(), q = new T.Euler().setFromQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), dir)), r = [q.x, q.y, q.z], at = [P0.x, P0.y, P0.z], C = 0x3d4a3c;
     k.turn([[0.027, 0.0], [0.033, 0.002], [0.0345, 0.022], [0.034, 0.044]], 30, { r, at, c: 0x232a24, m: [0.95, 0, 0] }); for (let i = 0; i < 30; i++) { const a = i / 30 * 6.283, o = new T.Vector3(Math.cos(a) * 0.0342, 0.023, Math.sin(a) * 0.0342).applyEuler(q).add(P0); k.box(0.0028, 0.042, 0.0028, { at: [o.x, o.y, o.z], r, c: 0x2c342d, m: [0.95, 0, 0] }); }
     const S = [[0.034, 0.042]]; for (let i = 0; i <= 12; i++) S.push([0.041 + i * 0.0018 + Math.sin(i * 1.9) * 0.0018, 0.047 + i * 0.026]); k.turn(S, 30, { r, at, c: C, m: [0.85, 0, 0] }); }
@@ -140,7 +141,7 @@ lightAt(vP,n,v,r,d,s);d=d*.8+vec3(.05,.045,.03)+uLit*vec3(1.,.93,.78)*(.05+.22*m
   const hand = new T.Mesh(BE.flesh.none(), m), steps = (function* () { hand.geometry = BE.flesh.join([yield* BE.flesh.steps(ready(H), 0.0038, { look, more: crease })]); })(); g.add(hand); let done = false;
   hand.frustumCulled = tor.frustumCulled = false; tor.renderOrder = 1000; hand.renderOrder = 1001; tor.onBeforeRender = (r) => r.clearDepth();
   const halo = new T.Mesh(new T.PlaneGeometry(0.13, 0.13), new T.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, uniforms: { uLit: lit }, vertexShader: 'varying vec2 vU;void main(){vU=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 vU;uniform float uLit;void main(){float d=length(vU)*2.;gl_FragColor=vec4(vec3(1.,.93,.76)*pow(max(1.-d,0.),2.6)*.55*uLit,1.);}' })); halo.position.set(0, 0, -0.14); halo.renderOrder = 999; halo.frustumCulled = false; g.add(halo);
-  return { group: g, lit(v) { lit.value = v; }, grow(ms) { const end = performance.now() + (ms || Infinity); while (!done && performance.now() < end) done = steps.next().done; return done; } };
+  return { group: g, tor, halo, cut, uLit: lit, lit(v) { lit.value = v; }, grow(ms) { const end = performance.now() + (ms || Infinity); while (!done && performance.now() < end) done = steps.next().done; return done; } };
 };
 
 // ---------- dust ----------

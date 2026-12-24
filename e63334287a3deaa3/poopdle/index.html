@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="poopdle" data-board-in="#lbHold" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="poopdle" data-name="Poopdle" data-after="#lbBtn" data-icon defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="poopdle" data-name="Poopdle" data-after="#lbBtn" data-icon data-looks="../look2d.js ../pagelooks.js locker.js" data-locker="#lockerBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Poopdle: the daily word ladder to POOP. Same dark navy look, fonts, top bar, pills and modals as Deepword and the daily geography games. */
 :root{
@@ -468,6 +468,7 @@ function giveUp() {
 }
 function finish(win) {
   st.done = true; st.win = win; st.t1 = Date.now(); st.cue = null; typed = '';
+  if (win && window.PageWin) setTimeout(PageWin, 60); // a won win effect (locker.js), once the end card is there
   if (st.mode === 'daily') {
     const over = st.moves - st.par;
     Daily.finish(st.day, { win: win, score: win ? over : null, tries: st.moves, time: st.t0 ? (st.t1 - st.t0) / 1000 : null, dist: win ? distKey(over) : 'X', perfect: win && over === 0 && !st.hints });

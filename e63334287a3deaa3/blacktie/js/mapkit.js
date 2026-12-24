@@ -243,6 +243,95 @@
       if (gap > 0.24) W.addBox({ x: f.x + f.s * f.L / 2, z: f.z + f.c * f.L / 2, y0: low - 0.3, y1: Math.max(f.y, f.y + f.rise), hx: f.hw, hz: f.L / 2, yaw: yaw, mat: 'stone', ramp: [f.y, f.y + f.rise], kind: 'stairs', deck: true });
     });
   };
+  // The land's points are 2 m apart, and those round a stair were lowered with it (K.sinkLand): behind its top step the ground
+  // lies in a dip, too deep to step out of again. A landing bridges it: a slab level with the top step, on a rubble footing.
+  // yaw: the way on from the step
+  K.landing = function (x, z, y, yaw, w, len) {
+    var s = Math.sin(yaw), c = Math.cos(yaw), mx = x + s * len / 2, mz = z + c * len / 2, lo = y;
+    for (var k = 0; k <= 4; k++) for (var q = -1; q < 2; q++) lo = Math.min(lo, W.terrainH(x + s * len * k / 4 + c * q * w / 2, z + c * len * k / 4 - s * q * w / 2));
+    B.box('stone', mx, y - 0.14, mz, w, 0.14, len, yaw, { col: C('#cfc6b6'), uvs: 1.2, cls: 'shell', collide: 'stone', kind: 'floor', deck: true });
+    if (y - lo > 0.12) B.box('rubble', mx, lo - 0.4, mz, w - 0.08, y - 0.14 - lo + 0.4, len - 0.04, yaw, { col: C('#bdb3a2'), uvs: 2, cls: 'shell', collide: 'stone', kind: 'floor' });
+  };
+  // The same where a flight leaves a round square between two curves of its wall: a band of slabs along the wall, r0..r1 from the
+  // square's middle and from angle a0 to a1, cut off straight at the first step. cut: a point of that line and the way down
+  K.apron = function (cx, cz, r0, r1, a0, a1, y, cut) {
+    var n = Math.round((a1 - a0) * r1 / 1.1), h = B.bucket('stone', cx, cz, 'shell'), col = C('#cfc6b6'), dk = C('#a89f8f'), I = [], O = [], i, a, c, s, k, r, t = 1.2;
+    for (i = 0; i <= n; i++) {
+      a = a0 + (a1 - a0) * i / n; c = Math.cos(a); s = Math.sin(a); k = c * cut[2] + s * cut[3]; r = r1; if (k > 0.05) r = Math.min(r1, ((cut[0] - cx) * cut[2] + (cut[1] - cz) * cut[3]) / k);
+      I.push([cx + c * r0, cz + s * r0, a * r1 / t, r0 / t]); O.push([cx + c * r, cz + s * r, a * r1 / t, r / t]);
+    }
+    for (i = 0; i < n; i++) {
+      var p = I[i], q = I[i + 1], u = O[i + 1], v = O[i]; B.quad(h, V3(p[0], y, p[1]), V3(q[0], y, q[1]), V3(u[0], y, u[1]), V3(v[0], y, v[1]), [p[2], p[3], q[2], q[3], u[2], u[3], v[2], v[3]], col);
+      B.quad(h, V3(q[0], y - 0.2, q[1]), V3(p[0], y - 0.2, p[1]), V3(p[0], y, p[1]), V3(q[0], y, q[1]), [q[2], 0, p[2], 0, p[2], 0.17, q[2], 0.17], dk);
+      var ax = (p[0] + q[0]) / 2, az = (p[1] + q[1]) / 2, bx = (u[0] + v[0]) / 2, bz = (u[1] + v[1]) / 2, l = Math.hypot(bx - ax, bz - az);
+      W.addBox({ x: (ax + bx) / 2, z: (az + bz) / 2, y0: y - 1.6, y1: y, hx: Math.hypot(u[0] - v[0], u[1] - v[1]) / 2 + 0.03, hz: l / 2, yaw: Math.atan2(bx - ax, bz - az), mat: 'stone', kind: 'floor', deck: true });
+    }
+    [0, n].forEach(function (i) { var p = i ? I[n] : O[0], q = i ? O[n] : I[0]; B.quad(h, V3(q[0], y - 0.2, q[1]), V3(p[0], y - 0.2, p[1]), V3(p[0], y, p[1]), V3(q[0], y, q[1]), [q[3], 0, p[3], 0, p[3], 0.17, q[3], 0.17], dk); });
+  };
+  // Two flights of a lane that meet at an angle leave a wedge open on the outside of the bend, a metre deep: a tread closes it
+  function winder(a, b, c, w) {
+    var ux = b[0] - a[0], uz = b[1] - a[1], l = Math.hypot(ux, uz), vx = c[0] - b[0], vz = c[1] - b[1], m = Math.hypot(vx, vz), y = b[2] + 0.06, hw = w / 2; ux /= l; uz /= l; vx /= m; vz /= m;
+    var dot = ux * vx + uz * vz, sin = Math.abs(ux * vz - uz * vx); if (sin < 0.06 || dot < -0.2) return;
+    function P(x, z, q) { return V3(b[0] + x * hw, y + (q || 0), b[1] + z * hw); }
+    var ox = (dot * ux - vx) / sin, oz = (dot * uz - vz) / sin, px = (ux - dot * vx) / sin, pz = (uz - dot * vz) / sin, k = 1 / (1 + ox * px + oz * pz), mx = (ox + px) * k, mz = (oz + pz) * k;   // outward from either flight, and the corner between
+    var F = [P(0, 0), P(ox, oz), P(mx, mz), P(px, pz)], up = (F[1].z - F[0].z) * (F[2].x - F[0].x) - (F[1].x - F[0].x) * (F[2].z - F[0].z) > 0; if (!up) F = [F[0], F[3], F[2], F[1]];
+    B.quad(B.bucket('stone', b[0], b[1], 'detail'), F[0], F[1], F[2], F[3], [0, 0, hw / 1.2, 0, hw / 1.2, 0.4, 0, 0.4], C('#cfc6b6'));
+    var g = Math.min(W.terrainH(b[0] + mx * hw, b[1] + mz * hw), W.terrainH(b[0], b[1])) - 0.5 - y, h = B.bucket('rubble', b[0], b[1], 'shell'), bc = C('#bdb3a2');
+    [[F[1], F[2]], [F[2], F[3]]].forEach(function (e) { var p = e[0], q = e[1]; B.quad(h, V3(q.x, y + g, q.z), V3(p.x, y + g, p.z), V3(p.x, y - 0.02, p.z), V3(q.x, y - 0.02, q.z), [0, g / 2, 0.4, g / 2, 0.4, 0, 0, 0], bc); });
+    W.addBox({ x: b[0] + (px - vx * sin) * hw / 2, z: b[1] + (pz - vz * sin) * hw / 2, y0: y + g, y1: y, hx: hw / 2, hz: hw * sin / 2, yaw: Math.atan2(vx, vz), mat: 'stone', kind: 'stairs', deck: true });
+  }
+  // wherever a stair's top needs a landing, or a bend in a stair lane its tread. Once everything stands
+  K.landings = function () {
+    function steep(r, k) { var a = r.pts[k], b = r.pts[k + 1]; return !r.segs[k].bridge && Math.abs(b[2] - a[2]) / Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.3; }
+    K.land.roads.forEach(function (r) { if (r.steps) for (var k = 1; k < r.pts.length - 1; k++) if (steep(r, k - 1) && steep(r, k)) winder(r.pts[k - 1], r.pts[k], r.pts[k + 1], r.w); });
+    W.boxes.filter(function (b) { return b.kind === 'stairs' && b.ramp && !b.off; }).forEach(function (b) {
+      var up = b.ramp[1] > b.ramp[0] ? 1 : -1, top = Math.max(b.ramp[0], b.ramp[1]), yaw = b.yaw + (up > 0 ? 0 : Math.PI), s = Math.sin(yaw), c = Math.cos(yaw), x = b.x + s * b.hz, z = b.z + c * b.hz, len = 0, dip = 0, d, q, g, lo, hi;
+      for (d = 0.05; d <= 3.01; d += d < 0.2 ? 0.05 : 0.2) {
+        lo = 1e9; hi = -1e9; for (q = -1; q < 2; q++) { g = W.ground(x + s * d + c * q * b.hx * 0.7, z + c * d - s * q * b.hx * 0.7, top + 0.35, 0.1).y; lo = Math.min(lo, g); hi = Math.max(hi, g); }
+        if (d < 1) dip = Math.max(dip, top - lo); if (lo > top - 0.2 || W.blocked(x + s * d, top + 0.3, z + c * d, 0.3, 1.4)) break; len = d;
+      }
+      if (dip > 0.3 && len > 0.04 && len < 2.9) K.landing(x, z, top, yaw, b.hx * 2, len + 0.15);
+    });
+  };
+  // The land beside a flight was lowered with it (K.sinkLand), which left a slot up to a metre and a half deep between the steps and
+  // the houses along a stair lane: their doorsteps hung over it, and whoever strayed off the steps fell in. A sloping pavement
+  // closes it, from the edge of the steps to the wall (or the railing, or the bank). Once everything stands
+  K.verges = function () {
+    var col = C('#c4bbab'), bc = C('#bdb3a2');
+    W.boxes.filter(function (b) { return b.kind === 'stairs' && b.ramp && !b.off; }).forEach(function (b) {
+      var n = Math.max(2, Math.round(b.hz / 0.15)), i;
+      function P(lx, y, lz) { return V3(b.x + lx * b.c + lz * b.s, y, b.z - lx * b.s + lz * b.c); }
+      function side(sd, lz, y, at, far) { var e = P(sd * (b.hx + 0.02), 0, lz), h = W.ray(e.x, y + at, e.z, sd * b.c, 0, -sd * b.s, far, { noWater: true }); return h && { gap: h.t, open: !!h.box && (h.box.kind === 'railing' || h.box.kind === 'balustrade') }; }
+      function under(sd, lz, y, d) { var q = P(sd * (b.hx + 0.02 + d), 0, lz); return W.ground(q.x, q.z, y + 0.1, 0.1).y; }
+      [-1, 1].forEach(function (sd) {
+        var S = [], from = -1;
+        for (i = 0; i <= n; i++) {
+          var lz = -b.hz + 2 * b.hz * i / n, y = W.topAt(b, lz), s = side(sd, lz, y, 0.75, 1.5) || side(sd, lz, y, 0.25, 1.5), k;
+          if (!s) for (k = 0.4; k < 2 && !s; k += 0.2) if (under(sd, lz, y, k) > y - 0.25) s = { gap: k };   // (no wall, but the ground comes up again: a pit)
+          if (s && s.gap > 0.06) for (s.g = y, k = 1; k < 5; k++) s.g = Math.min(s.g, under(sd, lz, y, s.gap * k / 5));
+          S.push(s && s.g < y - 0.3 ? { lz: lz, y: y - 0.03, gap: s.gap, g: s.g, open: s.open } : null);
+        }
+        // up to the top step, also where the wall ends before it
+        var up = b.ramp[1] > b.ramp[0] ? 1 : -1, end = up > 0 ? n : 0;
+        for (i = end - up * 6; up > 0 ? i <= n : i >= 0; i += up) if (!S[i] && S[i - up]) { var pz = -b.hz + 2 * b.hz * i / n, py = W.topAt(b, pz), low = Math.min(under(sd, pz, py, 0.2), under(sd, pz, py, 0.45)); if (low < py - 0.3) S[i] = { lz: pz, y: py - 0.03, gap: S[i - up].gap, g: low, open: true }; }
+        for (i = 1; i < n; i++) if (!S[i] && S[i - 1] && (S[i + 1] || S[i + 2])) { var a = S[i - 1], z = S[i + 1] || S[i + 2]; S[i] = { lz: -b.hz + 2 * b.hz * i / n, y: W.topAt(b, -b.hz + 2 * b.hz * i / n) - 0.03, gap: Math.max(a.gap, z.gap), g: Math.min(a.g, z.g), open: a.open }; }   // (across a drainpipe, a lamp)
+        for (i = 0; i <= n + 1; i++) { if (S[i] && from < 0) from = i; else if (!S[i] && from >= 0) { if (i - from > 1) run(S.slice(from, i), sd); from = -1; } }
+      });
+      function run(R, sd) {
+        var x0 = b.hx - 0.03, w = 0, lo = 1e9, m = R.length - 1, h = B.bucket('stone', b.x, b.z, 'shell'), r = B.bucket('rubble', b.x, b.z, 'shell'), j;
+        R.forEach(function (s) { w = Math.max(w, s.gap); lo = Math.min(lo, s.g); });
+        function face(p, q, s, t) { B.quad(r, V3(p.x, s - 0.5, p.z), V3(q.x, t - 0.5, q.z), q, p, [0, s / 2 - 0.25, p.distanceTo(q) / 2, t / 2 - 0.25, p.distanceTo(q) / 2, q.y / 2, 0, p.y / 2], bc); }
+        for (j = 0; j < m; j++) {
+          var s = R[j], t = R[j + 1], A = P(sd * x0, s.y, s.lz), D = P(sd * x0, t.y, t.lz), E = P(sd * (b.hx + s.gap + 0.05), s.y, s.lz), F = P(sd * (b.hx + t.gap + 0.05), t.y, t.lz), u0 = s.lz / 1.2, u1 = t.lz / 1.2, v0 = x0 / 1.2, vs = (b.hx + s.gap) / 1.2, vt = (b.hx + t.gap) / 1.2;
+          if (sd > 0) B.quad(h, A, D, F, E, [u0, v0, u1, v0, u1, vt, u0, vs], col); else B.quad(h, D, A, E, F, [u1, v0, u0, v0, u0, vs, u1, vt], col);
+          if (s.open || t.open) { if (sd > 0) face(F, E, t.g, s.g); else face(E, F, s.g, t.g); }
+        }
+        var a = R[0], z = R[m], i0 = P(sd * x0, a.y, a.lz), o0 = P(sd * (b.hx + a.gap), a.y, a.lz), i1 = P(sd * x0, z.y, z.lz), o1 = P(sd * (b.hx + z.gap), z.y, z.lz);
+        if (sd > 0) { face(o0, i0, a.g, a.g); face(i1, o1, z.g, z.g); } else { face(i0, o0, a.g, a.g); face(o1, i1, z.g, z.g); }
+        var c = P(sd * (b.hx + w / 2), 0, (a.lz + z.lz) / 2); W.addBox({ x: c.x, z: c.z, y0: lo - 0.5, y1: Math.max(a.y, z.y), hx: w / 2 + 0.03, hz: (z.lz - a.lz) / 2, yaw: b.yaw, mat: 'stone', ramp: [a.y, z.y], kind: 'stairs', deck: true });
+      }
+    });
+  };
   // Where a pot stands: in the middle of the tread it is over when there are steps there, else on the ground (at y still, when
   // whatever it stands on has no collision yet). Doors on stair lanes are level with their house, not with the steps outside
   K.footing = function (x, y, z, door) {

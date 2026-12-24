@@ -28,7 +28,7 @@
    shootAt(), the same cover-checked shot a hunter fires, and need no token: they are not aimed at you. */
 (function () {
   'use strict';
-  const MO = window.MO, EN = MO.enemies = { list: [], tokens: 0, queue: [], alerted: false, kills: 0, nadeAt: 0 };
+  const MO = window.MO, EN = MO.enemies = { list: [], tokens: 0, queue: [], alerted: false, kills: 0, nadeAt: 0, glareT: 0 }      // (glareT: until then nobody who is not fighting sees further than 5 m: a mission's blaze in their eyes, mission 3);
   const PI = Math.PI, xf = MO.xf;
   /* The numbers that set how a fight feels, in one place. They were chosen from a time-to-kill table (see the README):
      a rifleman should take about a quarter of a second of Thompson fire to bring down, not a tenth, so a fight is an
@@ -291,6 +291,7 @@
          turns, looks and fights, but never walks. focus: someone else he is sent to kill (an object with x, y, z, ay (where to
          aim), live, hit(by, weapon) and shotAt(by), and optionally from(soldier): false where he may not shoot at it from): while it
          lives he hunts it, not you, unless you come close or hurt him. */
+      this.onto = 0;      // (until then he does not stop for one of ours: he is coming round something to get at you, mission 3)
       this.mk = null; this.mkT = 0; this.mkPick = false;      // one of ours he may shoot at instead of you (see the top of this file)
       this.perch = o.perch; this.focus = o.focus || null; this.fLos = false; this.hunting = false; if (o.perch !== undefined) this.nade = 0;
       /* how a hit moves him (react(), added in pose()): rx holds twelve damped springs, angle then speed (trunk pitch, roll, turn;
@@ -315,7 +316,7 @@
     goTo(x, z) {
       if (MO.time < this.noPathT || this.perch !== undefined || this.downT >= 0) return;        // nowhere to go a moment ago: don't search again every frame (and a man on a perch, or on the ground with his legs shot, never walks)
       this.path = MO.phys.path(this.x, this.z, x, z); this.pi = 0; this.repath = 0.8 + Math.random() * 0.5; if (!this.path) this.noPathT = MO.time + 1 + Math.random(); }
-    alert(x, z, hard) { if (!this.alive) return; this.seen.x = x; this.seen.z = z; this.seen.t = MO.time; if (hard || this.state === 'combat') { if (this.state !== 'combat') { this.state = 'combat'; this.first = true; this.fireT = T.react[0] + Math.random() * T.react[1]; this.path = null; } } else if (this.state !== 'combat') { this.state = 'alert'; this.goTo(x, z); this.searchT = 9; } }
+    alert(x, z, hard) { if (!this.alive) return; this.seen.x = x; this.seen.z = z; this.seen.t = MO.time; if (hard || this.state === 'combat') { if (this.state !== 'combat') { this.state = 'combat'; this.first = true; this.fireT = (T.react[0] + Math.random() * T.react[1]) * (this.sharp ? 0.6 : 1); this.path = null; } } else if (this.state !== 'combat') { this.state = 'alert'; this.goTo(x, z); this.searchT = 9; } }
     /* w (optional) says more about the hit: { x, y, z: where it landed, dy: the bullet's climb, f: how hard, kind: 'blast' or
        'melee', zone: the part struck, gun: 'rifle' or 'smg', fx: true when the caller (wounds.js) has already shown the blood and
        the wound }. Without a zone, wounds.js works it out from where it landed. */
@@ -374,7 +375,7 @@
           if (fl && !this.fLos) this.fireT = Math.max(this.fireT, T.hunt.react[0] + Math.random() * T.hunt.react[1]);
           this.fLos = fl; }
         else this.fLos = false;
-        let see = P.alive && inArc && d < (hunt ? Math.min(range, T.hunt.notice) : range) && (dot > (fight ? -0.3 : 0.25) || d < 2.5 && !(this.post && this.post.drowsy && !fight && dot < 0 && P.crouchK > 0.5)) && firstClear(this.x, this.y + 1.55 - this.crouch * 0.5 - this.duck * 0.4 - this.low(), this.z, SIGHT, null);
+        let see = P.alive && inArc && !(!fight && d > 5 && MO.time < EN.glareT) && d < (hunt ? Math.min(range, T.hunt.notice) : range) && (dot > (fight ? -0.3 : 0.25) || d < 2.5 && !(this.post && this.post.drowsy && !fight && dot < 0 && P.crouchK > 0.5)) && firstClear(this.x, this.y + 1.55 - this.crouch * 0.5 - this.duck * 0.4 - this.low(), this.z, SIGHT, null);
         if (see && (MO.mission.state === 'intro' || MO.mission.state === 'cine') && !fight) see = false;     // nobody notices you during the opening title (or the film before it: cine.js)
         if (see) this.sawT = MO.time;
         this.los = see || fight && MO.time - this.sawT < T.losHold;      // one glimpse holds him on you for a moment (see the top of this file)
@@ -444,7 +445,7 @@
       if (MO.jobs) { JO.aim = wantAim; JO.run = run; JO.face = face; JO.crouch = this.wantCrouch; if (MO.jobs.tick(this, dt, d, JO)) { wantAim = JO.aim; run = JO.run; face = JO.face; this.wantCrouch = JO.crouch; this.wantDuck = false; } }
       // --- one of ours to shoot at instead of you (his mark): he stands, turns to him and aims
       let mk = this.mk, md = 0;
-      if (mk && mk.alive && this.state === 'combat' && !this.wantDuck && !(this.downT >= 0 && this.downT <= 1.1)) { md = Math.hypot(mk.x - this.x, mk.z - this.z); if (this.los && P.alive && !this.mkPick && md >= d * T.mate.near) mk = null; } else mk = null;
+      if (mk && mk.alive && this.state === 'combat' && !(this.onto > MO.time && !this.los) && !this.wantDuck && !(this.downT >= 0 && this.downT <= 1.1)) { md = Math.hypot(mk.x - this.x, mk.z - this.z); if (this.los && P.alive && !this.mkPick && md >= d * T.mate.near) mk = null; } else mk = null;
       const stand = !!mk && !this.los;       // (he was on his way to where he last saw you: he stops to fire, and keeps his route for afterwards)
       if (mk) { wantAim = true; face = Math.atan2(mk.x - this.x, mk.z - this.z); }
       // --- walk the path
@@ -515,13 +516,14 @@
     shoot(d) {
       const P = MO.player, A = MO.audio, my = this.y + 1.42 - this.crouch * 0.45 - this.low(), mx = this.x + Math.sin(this.h) * 0.7, mz = this.z + Math.cos(this.h) * 0.7;
       let p = MO.clamp(T.acc.near - d * T.acc.perM, T.acc.min, T.acc.max) * (P.speed > 4.5 ? 0.55 : 1) * (P.proneK > 0.5 ? 0.6 : P.crouchK > 0.5 ? 0.8 : 1) * (this.first ? T.first : 1) * T.accK[wk(this)] * (MO.diffK || 1) * this.shaken(); this.first = false;
+      if (this.sharp && (P.speed > 4.5 || P.speed < 1 && P.crouchK < 0.4 && P.proneK < 0.4 && Math.hypot(MO.level.exit.x - P.pos.x, MO.level.exit.z - P.pos.z) < 8)) p = Math.max(p, (this.kind === 's' ? 0.55 : 0.75) * (MO.diffK || 1));      // (sharp: a guard who is waiting for you, mission 3: running straight at him in the open makes you easy to hit, not hard, and so does standing upright at the way out while he shoots)
       // checked now, not when he last looked: the first part of you with a clear line from his gun, or (all of you behind cover) the round goes into it
       const open = firstClear(this.x, my, this.z, ROUND, AIMPT); if (!open) { AIMPT.x = P.pos.x; AIMPT.y = P.pos.y + P.eye - 0.35 * MO.lerp(1, 0.35, P.proneK); AIMPT.z = P.pos.z; }
       let hx = AIMPT.x, hy = AIMPT.y, hz = AIMPT.z; const good = open && Math.random() < p;
       if (open && !good) { const a = Math.random() * 6.28, r = 0.6 + Math.random() * 1.6; hx += Math.cos(a) * r; hy += (Math.random() - 0.4) * 1.3; hz += Math.sin(a) * r; }
       const ox = open ? mx : this.x, oz = open ? mz : this.z;      // into cover: traced from his body, so it stops on the cover even with the muzzle past a corner
       let dx = hx - ox, dy = hy - my, dz = hz - oz; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
-      if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, false); P.damage(T.dmg[wk(this)], this.x, this.z); }
+      if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, false); P.damage(T.dmg[wk(this)], this.x, this.z, wk(this)); }
       else { const far = MO.phys.ray(ox, my, oz, dx, dy, dz, 120, hit, true) ? hit.t : 120; if (open || far > 0.9) MO.fx.tracer(mx, my, mz, ox + dx * far, my + dy * far, oz + dz * far, false);
         if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); }
         if (far > l - 1) A && A.play('whiz', { x: hx, y: hy, z: hz, vol: 0.8 }); }
@@ -673,10 +675,10 @@
     s.pitch = MO.damp(s.pitch, pitch || 0, 8, dt); s.flinch = Math.max(0, s.flinch - dt * 4); s.pose(dt, sp, 0);
   };
   EN.gaveUp = 0;      // times a soldier stopped trying to walk somewhere (the tests read it: more than a few means a map has a way the path grid believes in and the world does not allow)
-  EN.clear = () => { if (MO.wounds) MO.wounds.clear(); EN.list.forEach((s) => s.remove()); EN.list.length = 0; EN.extra.forEach((s) => s.remove()); EN.extra.length = 0; EN.tokens = 0; EN.queue.length = 0; EN.kills = 0; EN.alerted = false; EN.nadeAt = 0; if (MO.jobs) MO.jobs.reset(); drops.forEach((d) => { d.mesh.visible = false; d.on = false; }); };
+  EN.clear = () => { if (MO.wounds) MO.wounds.clear(); EN.list.forEach((s) => s.remove()); EN.list.length = 0; EN.extra.forEach((s) => s.remove()); EN.extra.length = 0; EN.tokens = 0; EN.queue.length = 0; EN.kills = 0; EN.alerted = false; EN.nadeAt = 0; EN.glareT = 0; if (MO.jobs) MO.jobs.reset(); drops.forEach((d) => { d.mesh.visible = false; d.on = false; }); };
   EN.alive = () => { let n = 0; for (const s of EN.list) if (s.alive) n++; return n; };
   /* a shout: soldiers within r of x,z learn where the player was */
-  EN.shout = (x, z, r, px, pz) => { for (const s of EN.list) if (s.alive && s.state !== 'combat' && !(s.focus && s.focus.live) && Math.hypot(s.x - x, s.z - z) < r) { s.seen.x = px; s.seen.z = pz; s.seen.t = MO.time; s.think = 0.3 + Math.random() * 0.9; s.state = 'combat'; s.first = true; s.fireT = T.reactTold[0] + Math.random() * T.reactTold[1]; s.path = null; } EN.alerted = true; };
+  EN.shout = (x, z, r, px, pz) => { for (const s of EN.list) if (s.alive && s.state !== 'combat' && !(s.focus && s.focus.live) && Math.hypot(s.x - x, s.z - z) < r) { s.seen.x = px; s.seen.z = pz; s.seen.t = MO.time; s.think = 0.3 + Math.random() * 0.9; s.state = 'combat'; s.first = true; s.fireT = (T.reactTold[0] + Math.random() * T.reactTold[1]) * (s.sharp ? 0.6 : 1); s.path = null; } EN.alerted = true; };
   MO.on('shot', (x, z) => { for (const s of EN.list) if (s.alive && s.state !== 'combat') { const d = Math.hypot(s.x - x, s.z - z); if (s.focus && s.focus.live && d > 8) continue; if (d < 55) s.alert(x + (Math.random() - 0.5) * 6, z + (Math.random() - 0.5) * 6, d < 22); } });
   /* reinforcements: come in from the gates that are far from the player and out of sight. A wave may name its own
      gates (a counter-attack from one side); otherwise the level's gates are used. */
