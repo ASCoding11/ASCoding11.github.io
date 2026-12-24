@@ -574,9 +574,12 @@ into view); each preset also says how often the shadow map is redrawn, `shadowEv
 still casts a shadow, `figShadow`, within how many metres of you a soldier is drawn in full detail, `figFine` (14 on
 High, 9 on Medium, further when you aim), beyond how many he is drawn thinned, `figThin` (25 on Low, 36 on Medium,
 50 on High), and how sharp a texture stays when seen at a slant, `aniso` (the colour, then the relief and roughness:
-4 and 2 on low, 8 on the others; the ground is most of the picture and all of it is at a slant); and the whole HUD
+4 and 1 on Low, 6 and 2 on Medium, 8 and 2 on High; the ground is most of the picture and all of it is at a slant,
+so this is dear: in the software renderer the world took 443 ms to shade with 8 and 8, and 271 with 1 and 1; the
+relief had 8 too until 24 December 2026, and 2 looks the same); and the whole HUD
 is scaled as one, `MO.uiK`, from a 1366 x 768 laptop up, so its text is about 18 px at 1080p (a browser without CSS
-`zoom` keeps it at its own size). **What costs a frame is pixels, not geometry**: timed in the same page, hiding the
+`zoom` keeps it at its own size). **What costs a frame is pixels, not geometry**
+(see "Speed" below): timed in the same page, hiding the
 shadow copy of the world, the grass or the figures' shadows changes nothing that can be measured, while halving the
 pixels cuts the frame by over a third and texture reads are most of the rest, so speed work belongs in the materials
 and the resolution), `sky.js` (the sky shader, the moon or sun light and its shadow, the environment map; **moods**:
@@ -927,6 +930,32 @@ every target, checkpoint, gate and way out that cannot be walked to by the path 
 in every mission, and is worth running after any change to a map, because a test that teleports to its targets will
 not notice an objective walled off or a checkpoint inside something added later).
 
+**Speed (24 December 2026):** "insane lag". The script takes about 6 ms of a frame in the cloud workspace; the rest is
+the graphics card's, and half of that is the ground's and walls' shading. The picture is the same as before (compared
+shot by shot on six maps: at most 0.33 of 255 apart, but for a flickering fire) and a frame takes about a third less to draw in the software renderer (High,
+four views of Night Drop and The Clocktower: 935 to 628 ms, 590 to 366, 690 to 422, 856 to 576; a real graphics card
+was not measured):
+
+- **What hides the most is drawn first** (`R.render`). The gun and hands cover up to a quarter of the screen, so their
+  solid parts go first, into the nearest fifth of the depth range (`gl.depthRange`), then the world into the rest,
+  then what you can see through (the flash, the smoke off the barrel, the scope). Anything new on the gun's camera
+  (layer 1) must hang under `R.camera` to be found, and be `transparent` if it is not solid. The shadow map is redrawn
+  in the middle of the world's drawing and needs the whole depth range, so `shadowMap.render` is wrapped (`R.init`).
+  In the world, walls go first, then the ground (`renderOrder` 0.5), then the sky (0.9, at the far end of the depth
+  range): it was drawn first and then mostly painted over, 2.1 pixels worked out for every one seen, now 1.3.
+- **The puddles' mirror** (`ground.js`), a second drawing of the whole scene, is drawn every second frame, on the one
+  that does not redraw the shadows, or at once when the view jumps. It is 8% wider than the screen, so a turn does not
+  run off its edge, and leaves out what cannot be told there: the short grass (not a river's reeds), the fine figures
+  and the walls' small wear (`uLite`, `tex.js`). `G.mirrored` counts its drawings.
+- **Auto steps down by itself** (`R.watch`, `render.js`). `autores.js` lowers the resolution first; if frames still take
+  over 36 ms with it at 0.6 or less, or over 60 ms at any resolution, for two and a half seconds, it gives up the
+  mirror, then the smoothed edges, then the small wear, the fine figures and some shadow updates (`EASE`), one at a
+  time, without a reload. A steady 30 frames a second is left alone: a browser saving power gives every page that. What
+  it came to is kept for a week (`localStorage` `ironveil:auto` = `{q, n, t}`), and if every step was not enough the
+  next visit starts on Low. A quality chosen in Settings is never touched, and picking Auto again forgets it.
+- **No graphics card:** if the browser draws in software (graphics acceleration switched off, or no driver), the title
+  says so and where to turn it on (`R.noCard`).
+
 **The worn world, winter and wrecks (December 2026):** the world looked new, wet and glossy, so every world material
 now carries one weathering layer (`patchStd` in `tex.js`): colour faded by the sun, grime rising from the ground and
 dirty runs down the walls, soot round burnt places (`MO.props.scorch`, the first eight on a map), dry dust on what
@@ -1137,6 +1166,8 @@ so a return visit opens on a mission being replayed, or else on the first one no
 was saved but never read back, so the game always opened on the first one not yet beaten); a `v: 1` save from the
 old game keeps only its look speed and blood setting (old mission progress does not carry over, because those
 missions no longer exist). The language is the Back Room's `lang:v1`.
+What Auto graphics came down to on this computer is kept apart, in `ironveil:auto` (see "Speed"); losing it costs
+nothing.
 
 **Controls:** two key layouts, chosen in Settings (`settings.keys`): **Mac** (the default on Macs, for trackpads):
 hold Left Shift to aim (right click works too), hold Left Control to sprint (Control+click on a Mac arrives as a
