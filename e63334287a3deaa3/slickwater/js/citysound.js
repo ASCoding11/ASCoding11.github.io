@@ -19,6 +19,7 @@
   var DAY = [[0, 0.3, 0.45], [2, 0.12, 0.25], [4, 0.04, 0.15], [6, 0.2, 0.45], [8, 0.8, 1], [10, 0.8, 0.9], [13, 1, 0.9], [17, 1, 1], [19, 0.95, 0.95], [21, 0.75, 0.75], [24, 0.3, 0.45]];
   function day(h, k) { for (var i = 1; i < DAY.length; i++) if (h <= DAY[i][0]) { var a = DAY[i - 1], b = DAY[i], u = (h - a[0]) / (b[0] - a[0]); return a[k] + (b[k] - a[k]) * u; } return 0.3; }
   // what is round a point: worked out for the ears of whoever stands there
+  var _dk = { x: 0, y: 0, z: 0, yaw: 0 };
   S.scene = function (x, y, z, o) {
     o = o || o; F = F || {}; var C = RP.City, h = RP.Clock ? RP.Clock.h : 14, W = RP.Weather || {}, i, k, g = 0, w = 0, r = 0, e, C_ = C && C.kind;
     if (C_) for (i = 0; i < 17; i++) { var a = i * 2.4, d = i * 5.2; k = C.kind(x + Math.cos(a) * d, z + Math.sin(a) * d); if (k === 0 || k === 8) r++; else if (k === 4 || k === 5 || k === 11 || k === 12) g++; else if (k === 15) w++; }
@@ -27,7 +28,7 @@
     var R = RP.Roads, L = R && R.near ? R.near(x, z, 26) : null, wide = 0; if (L) for (i = 0; i < L.length; i++) if (L[i].e.w > wide) wide = L[i].e.w; F.ave = L ? sm(9, 17, wide) : 0.6;                // an avenue, or a side street between two of them
     // whose streets these are: AIR, by the names of js/gps.js; the day of the week; and what follows from both
     var zn = RP.Gps && RP.Gps.zone ? RP.Gps.zone(x, z) : '', B = AIR[zn], rest = RP.Traffic && RP.Traffic.rest ? RP.Traffic.rest() : 0, deck = null; F.zone = zn; F.air = B ? B[0] : null; F.rest = rest;
-    if (L) for (i = 0; i < L.length; i++) if (L[i].e.deck && /brooklyn/i.test(L[i].e.deck.style || L[i].e.deck.name || '')) deck = L[i]; F.cables = deck && y > 12 ? 1 : 0;
+    if (L) for (i = 0; i < L.length; i++) if (L[i].e.deck && /brooklyn/i.test(L[i].e.deck.style || L[i].e.deck.name || '')) deck = L[i]; F.cables = 0; if (deck) { R.at(deck.e, deck.s, 0, _dk); if (y > _dk.y) F.cables = sm(434, 500, deck.s) * (1 - sm(1497, 1563, deck.s)); }      // (over the deck, and where the cables are: from one anchorage to the other)
     var work = rest ? 0 : hump(h, 8.4, 1.5) + hump(h, 12.9, 1.3) * 0.7 + hump(h, 17.6, 1.5); F.shoes = F.air === 'bankers' ? Math.min(1, work) : F.air === 'office' ? Math.min(1, work) * 0.7 : 0; F.lunch = F.air === 'office' && !rest ? hump(h, 13, 1.7) : 0;
     F.market = F.air === 'china' ? B[1] * (h > 6 && h < 19.5 ? sm(6, 7.6, h) * (1 - sm(17.5, 19.5, h)) * (h < 13 ? 1 : 0.75) : 0) : 0; F.kitchen = F.air === 'china' ? sm(10.5, 12, h) * (1 - sm(22, 23.8, h)) * (h > 17 ? 1 : 0.55) : 0;
     if (F.air === 'bankers') { var idle = rest === 2 ? 0.1 : rest ? 0.25 : h > 20 || h < 6 ? 0.45 : 1; P *= idle; T *= rest ? 0.3 : h > 21 || h < 5 ? 0.6 : 1; } else if (F.air === 'office' && rest) P *= 0.6;

@@ -2,6 +2,7 @@
  * People on a way of their own (RP.Outings), whom the sidewalks alone would not give you:
  *   trains   commuters who come out of Penn Station and Grand Central in the morning and go back in after work
  *   river    runners and bicycles on the path along the Hudson, beside West Street and the Henry Hudson
+ *   line     people who stroll along the High Line, up on its deck, singly and in twos; some stop to look or take a picture
  *   ice      the ice-cream truck at a park's corner on warm hours, with its line (the line itself is one of js/spots.js's)
  *   carts    a line at the food carts (js/city/props.js puts them), longest at noon where the offices are, and somebody behind the open ones
  * All of them count as part of the crowd (js/peds.js): one more here is one less where nobody looks. Frightened or hit, they are
@@ -134,13 +135,50 @@
   }
   function set(t, a) { t.a = a; t.side = null; t.line.x = t.man.x = a ? a.x : 0; t.line.z = t.man.z = a ? a.z : 1e6; if (!a) t.line.m.concat(t.man.m).forEach(function (m) { m.spot.left = 0; }); }
 
+  // ------------------------------------------------------------------ up on the High Line. The middle of its walk every metre or two, [x, z, height]: js/city/parks/highline.js and railyard.js
+  var LINE = null, on = -1;
+  X.strollers = function (h, r) { return Math.round((hump(h, 7, 22.5) * 6 + hump(h, 10.5, 20.5) * (r ? 28 : 19)) * (wet() ? 0.25 : 1) * less()); };
+  function deck() { if (!LINE && RP.Parks && RP.Parks.lineWalk) LINE = RP.Parks.lineWalk(); return LINE; }
+  function side(k, d, off, out) {   // everybody keeps to the right
+    var a = LINE[k], n = LINE[Math.min(LINE.length - 1, k + 1)], p = LINE[Math.max(0, k - 1)], tx = n[0] - p[0], tz = n[1] - p[1], l = Math.hypot(tx, tz) || 1; out.x = a[0] - tz / l * off * d; out.z = a[1] + tx / l * off * d; out.y = a[2]; return out;
+  }
+  function room(p) { return RP.Collide.ready(p.x, p.z) && !W.blocked(p.x, p.y + 0.4, p.z, 0.3, 1.1); }
+  function onward(m) {   // the next point at least two metres on
+    var o = m.outing, k = o.k, p = null; for (var i = 0; i < 8; i++) { k += o.d; if (k < 0 || k >= LINE.length) return false; p = side(k, o.d, o.off, {}); if (Math.hypot(p.x - m.pos.x, p.z - m.pos.z) > 2) break; }
+    if (Math.hypot(p.x - m.pos.x, p.z - m.pos.z) > 9 || !room(p)) return false; o.k = k; o.y0 = m.y; o.y1 = p.y; o.l = Math.hypot(p.x - m.pos.x, p.z - m.pos.z); m.gx = p.x; m.gz = p.z; m.t = 0; return true;
+  }
+  function pace(m) { RP.Peds.go(m, m.pos.x, m.pos.z, m.outing.sp, function (k) { if (men.indexOf(k) >= 0) resume(k); }); }
+  function resume(m) { var o = m.outing; if (!o || !o.line) return; var y = m.fy; pace(m); m.fy = y; if (onward(m)) return; o.d = -o.d; if (!onward(m)) free(men.indexOf(m), true); }
+  function place(k, d, off, sp, body) {
+    var p = side(k, d, off, {}), m; if (!room(p) || !RP.Spots.swap()) return null; m = RP.Peds.add({ x: p.x, y: p.y, z: p.z, yaw: Math.atan2(LINE[k][0] - LINE[k - d][0], LINE[k][1] - LINE[k - d][1]) }, { keep: true, mood: 'stand', body: body || null }); if (!m) return null;
+    m.fy = p.y; hold(m, { line: true, k: k, d: d, off: off, sp: sp }); resume(m); return m.gone ? null : m;
+  }
+  function stroll(fresh) {
+    var k = on + Math.round((Math.random() - 0.5) * 100), d = Math.random() < 0.5 ? 1 : -1, sp = 0.85 + Math.random() * 0.4, a = LINE[k]; if (!a || !LINE[k - d] || !LINE[k + d] || far(a[0], a[1]) > 100 || !fresh && far(a[0], a[1]) < 80 && RP.Traffic.sees(a[0], a[2] + 1.3, a[1])) return;
+    if (place(k, d, 0.35, sp) && Math.random() < 0.55) place(k, d, 1, sp);      // (two side by side go at one pace)
+  }
+  function highLine(fresh) {
+    var L = deck(), i, n = 0, b = 75, d; if (!L) return; on = -1; for (i = 0; i < L.length; i += 3) if ((d = far(L[i][0], L[i][1])) < b) { b = d; on = i; } if (on < 0 || X.off) return;
+    for (i = men.length - 1; i >= 0; i--) if (men[i].outing.line) n++; var w = X.strollers(hour(), rest()) * (G.player && G.player.pos.y < 5 ? 0.4 : 1); for (i = 0; i < (fresh ? 30 : 1); i++) if (n < w) { stroll(fresh); n = 0; men.forEach(function (m) { if (m.outing.line) n++; }); }
+  }
+  function lineStep(i, m, o, dt) {
+    var st = m.state; if (far(m.pos.x, m.pos.z) > 125) { free(i, true); return; } if (st === 'down' || st === 'getup' || st === 'dive' || st === 'cower' || st === 'film') return;
+    if (st === 'act') { if (!m.after) resume(m); return; }
+    if (st !== 'to') {   // frightened, they hurry on along the walk, away from it: there is no other way than along it
+      var P = G.player, a = LINE[o.k]; o.sp = 3.2 + Math.random() * 0.8; o.fast = 14; if (P) { var u = side(o.k, 1, 0, {}), v = LINE[Math.min(LINE.length - 1, o.k + 1)]; o.d = (v[0] - u.x) * (a[0] - P.pos.x) + (v[1] - u.z) * (a[1] - P.pos.z) >= 0 ? 1 : -1; } m.fear = 0; resume(m); return;
+    }
+    if (o.fast && (o.fast -= dt) <= 0) { o.fast = 0; o.sp = m.gs = 1 + Math.random() * 0.3; }
+    var d = Math.hypot(m.gx - m.pos.x, m.gz - m.pos.z); m.fy = M.lerp(o.y1, o.y0, M.clamp(d / (o.l || 1), 0, 1)); if ((o.slow = m.speed < 0.3 ? (o.slow || 0) + dt : 0) > 4) { o.slow = 0; o.d = -o.d; resume(m); return; }
+    if (d < 0.9) { if (!o.fast && m.near < 60 && Math.random() < 0.035) { var c = side(o.k, o.d, 9, {}), q = Math.random(); RP.Peds.act(m, q < 0.45 ? 'film' : q < 0.7 ? 'text' : 'idle', 5 + Math.random() * 9, { x: c.x, z: c.z }); m.after = resume; } else if (!onward(m)) { if (m.seen && m.near < 80) resume(m); else free(i, true); } }
+  }
+
   var lx = 1e9, lz = 1e9, came = 0;
   RP.sys.add('outings', { order: 44,
     start: function () { lx = 1e9; X.off = false; if (!edge) roads(); },
     clear: function () { X.DOORS.forEach(function (s) { s.ways = null; }); while (men.length) free(0, true); bikes.splice(0).forEach(function (b) { RP.Vehicles.remove(b.v); }); X.TRUCKS.forEach(function (t) { if (t.v && !t.v.driver) RP.Vehicles.remove(t.v); t.v = null; t.gone = 0; }); X.CARTS.forEach(function (t) { set(t, null); }); X.off = false; X.byRiver = null; },
     step: function (dt) {
       if (!RP.Peds || !RP.Peds.list || !edge) return; var F = G.focus; if (Math.hypot(F.x - lx, F.z - lz) > 60) came = G.time; lx = F.x; lz = F.z; if (bikes.length) ride(dt);
-      for (var i = men.length - 1; i >= 0; i--) { var m = men[i], o = m.outing; if (m.gone) { free(i); continue; } if (!o.run && (o.t = (o.t || 0) + dt) < 75 && m.t > 5 && m.speed > 0.3) m.t = 5; if (m.state !== 'to' && m.state !== 'act') { free(i); continue; } if (far(m.pos.x, m.pos.z) > 125) { free(i, true); continue; } if (o.run && (m.state === 'act' || (o.slow = m.speed < 0.8 ? (o.slow || 0) + dt : 0) > 4)) { o.slow = 0; if (m.state === 'to') o.d = -o.d; again(m); continue; } if (o.run && m.state === 'to' && Math.hypot(m.gx - m.pos.x, m.gz - m.pos.z) < 3.2 && !next(m)) { if (m.seen && m.near < 80) { o.d = -o.d; if (!next(m)) free(i); } else free(i, true); } }
-      if ((T += dt) < 0.25) return; var q = T; T = 0; busy = (busy + 1) % 4; if (!X.off) trains(q); if (busy === 1) river(G.time - came < 1.5); if (busy === 3) trucks(); if (busy === 2 && !X.off) carts();
+      for (var i = men.length - 1; i >= 0; i--) { var m = men[i], o = m.outing; if (m.gone) { free(i); continue; } if (o.line) { lineStep(i, m, o, dt); continue; } if (!o.run && (o.t = (o.t || 0) + dt) < 75 && m.t > 5 && m.speed > 0.3) m.t = 5; if (m.state !== 'to' && m.state !== 'act') { free(i); continue; } if (far(m.pos.x, m.pos.z) > 125) { free(i, true); continue; } if (o.run && (m.state === 'act' || (o.slow = m.speed < 0.8 ? (o.slow || 0) + dt : 0) > 4)) { o.slow = 0; if (m.state === 'to') o.d = -o.d; again(m); continue; } if (o.run && m.state === 'to' && Math.hypot(m.gx - m.pos.x, m.gz - m.pos.z) < 3.2 && !next(m)) { if (m.seen && m.near < 80) { o.d = -o.d; if (!next(m)) free(i); } else free(i, true); } }
+      if ((T += dt) < 0.25) return; var q = T; T = 0; busy = (busy + 1) % 4; if (!X.off) trains(q); if (busy === 1) { river(G.time - came < 1.5); highLine(G.time - came < 1.5); } if (busy === 3) trucks(); if (busy === 2 && !X.off) carts();
     } });
 })();

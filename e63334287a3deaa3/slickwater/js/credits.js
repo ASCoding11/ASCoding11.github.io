@@ -9,7 +9,7 @@
   var SA4 = ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], BY3 = ['CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/'], BY4 = ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'], CC0 = ['CC0 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/'], MIT = ['MIT', ''], OFL = ['SIL OFL 1.1', ''], FREE = ['', ''], PD = ['Public Domain', ''], AP2 = ['Apache 2.0', 'https://www.apache.org/licenses/LICENSE-2.0'];
   var C = RP.Credits = { LIST: [
     ['The city', 'New York\u2019s own public records. The city and the state did not make this game and do not endorse it.', [
-      ['Buildings, streets, trees, parks', 'NYC Open Data: 3D Building Model, Building Footprints, Planimetric Database, Street Centerline, Street Tree Census, Parks Properties', FREE, 'https://opendata.cityofnewyork.us/'],
+      ['Buildings, streets, trees, parks', 'NYC Open Data: 3D Building Model, Building Footprints, Planimetric Database, Street Centerline, Street Tree Census, Parks Properties, GreenThumb Garden Info', FREE, 'https://opendata.cityofnewyork.us/'],
       ['What each house is, how old and how high', 'NYC Open Data: Primary Land Use Tax Lot Output (Department of City Planning), Department of Buildings permits and facade inspections', FREE, 'https://opendata.cityofnewyork.us/'],
       ['Who drew the old buildings', 'New York City Landmarks Preservation Commission: Individual Landmarks and Historic District Building Database', FREE, 'https://data.cityofnewyork.us/d/gpmc-yuvp'],
       ['Roofs and yards, seen from the air', 'New York State GIS Program Office, orthoimagery', FREE, 'https://gis.ny.gov/'],

@@ -53,8 +53,9 @@
   function work(t, a, b) { return st(b, 0.93) * Math.max(st(t, 5.2 + 8.5 * a * a * a) + st(19.0 + 1.6 * a, t), st(0.86, a)); }
   var rnd = [], i; for (i = 0; i < 900; i++) rnd.push(((i * 0.7548776662) + 0.31) % 1, ((i * 0.5698402909) + 0.77) % 1, ((i * 0.4301597090) + 0.12) % 1);
 
-  // light that is added to what is there: Low's tone curve lifts black a little, and every quad would add that lift again
-  var ADDED = '#if defined( TONE_MAPPING )\ngl_FragColor.rgb = max(toneMapping(gl_FragColor.rgb) - toneMapping(vec3(0.0)), 0.0);\n#endif\n#include <colorspace_fragment>\n';
+  // light that is added to what is there: Low's tone curve lifts black a little, and every quad would add that lift again (from a dark grey, not from
+  // black: down there the curve lets green through before red, and the many faint streaks on the river added up to a teal cloud)
+  var ADDED = '#if defined( TONE_MAPPING )\ngl_FragColor.rgb = max(toneMapping(gl_FragColor.rgb + vec3(0.03)) - toneMapping(vec3(0.03)), 0.0);\n#endif\n#include <colorspace_fragment>\n';
   // ------------------------------------------------------------------ the picture
   var NS, ND, SP, DP = 176, STRIPS = 20, back, front, sc, cam, lampM, shopM, lampG, shopG, lampO, shopO, copyM, quad, qs, dynS, dynO, dynG, dynB, nDyn = 0, MAXD = 96, step = -1, dirty = true, cx = 1e9, cz = 1e9, doneT = -9, pend = [0, 0], H, quadG, add, glow, glowG, wet, wetW, seaG, sea, movSea, mov, movWet, movG, movB, nMov = 0, MAXG = 256, tilesN = 0, glowDirty = true;
   N.init = function () {
@@ -85,11 +86,11 @@
       'varying vec2 vP; flat varying vec4 vA; flat varying vec4 vB; flat varying vec3 vC; void main(){ vec2 d = vP - vA.xy; float k; if (dot(vA.zw, vA.zw) > 0.25) { float l = dot(d, vA.zw), x = dot(d, vec2(vA.w, -vA.z)) / (max(l, 0.0) * vB.y + 0.75), f = l / vB.x; k = smoothstep(0.0, 2.5, l) * exp(-x * x * 1.4) * (1.0 - smoothstep(0.35, 1.0, f)) / (1.0 + f * f * 5.0); } else { float f = length(d) / vB.x; k = max(0.0, 1.0 - f * f); k = k * k / (1.0 + f * f * 9.0); }' +
       ' if (k < 0.002) discard; for (int i = 1; i < 7; i++) if (roof(mix(vP, vA.xy, float(i) / 7.0)) > vB.z + 1.0) discard; vec3 E = vC * k; gl_FragColor = vec4(E, (E.r + E.g + E.b) * max(vB.z - 0.7, 0.0)); }'));
     dynO.frustumCulled = false; dynS = new T.Scene(); dynS.add(dynO);
-    // the glow at every lamp's head: a small bright heart and a wide faint ring of lit haze
+    // the glow at every lamp's head: a small bright heart and a wide faint ring of lit haze. Far off it is never smaller than a few dots (it would flicker), but then paler: a lamp two kilometres away is a spark
     glowG = quadG(); glow = new T.Mesh(glowG, new T.ShaderMaterial({
       uniforms: Object.assign({ uK: { value: new T.Vector3() }, uPx: { value: 0.002 } }, RP.Sky.share()), transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false,
-      vertexShader: 'attribute vec4 aA; attribute vec4 aB; uniform vec3 uK; uniform float uPx; varying vec2 vQ; varying vec4 vC; varying vec3 vW; void main(){ vQ = position.xy * 2.0 - 1.0; vec4 m = viewMatrix * vec4(aA.xyz, 1.0); float d = max(length(m.xyz), 0.1), s = uK.z * aB.w, big = max(1.0, d * uPx * 5.0 / s); float on = step(aA.w, uK.y); vC = vec4(aB.rgb * uK.x * on, big); vW = aA.xyz - cameraPosition; m.xyz *= max(0.2, 1.0 - 0.45 / d); m.xy += vQ * s * big; gl_Position = on > 0.5 ? projectionMatrix * m : vec4(2.0, 2.0, 2.0, 1.0); }',
-      fragmentShader: RP.Sky.HAZE_GLSL + '\nuniform vec3 uK; varying vec2 vQ; varying vec4 vC; varying vec3 vW; void main(){ float r = length(vQ), h = max(0.0, 1.0 - r); float core = exp(-r * r * 160.0 / (vC.w * vC.w) ) * 7.0 / pow(vC.w, 1.6), halo = h * h * h * 0.10 / vC.w; vec3 c = vC.rgb * (core * h + halo) * (1.0 - hazeOver(vW)); gl_FragColor = vec4(c, 1.0);\n' + ADDED + '}' }));
+      vertexShader: 'attribute vec4 aA; attribute vec4 aB; uniform vec3 uK; uniform float uPx; varying vec2 vQ; varying vec4 vC; varying vec3 vW; void main(){ vQ = position.xy * 2.0 - 1.0; vec4 m = viewMatrix * vec4(aA.xyz, 1.0); float d = max(length(m.xyz), 0.1), s = uK.z * aB.w, big = max(1.0, d * uPx * 3.4 / s); float on = step(aA.w, uK.y); vC = vec4(aB.rgb * uK.x * on, big); vW = aA.xyz - cameraPosition; m.xyz *= max(0.2, 1.0 - 0.45 / d); m.xy += vQ * s * big; gl_Position = on > 0.5 ? projectionMatrix * m : vec4(2.0, 2.0, 2.0, 1.0); }',
+      fragmentShader: RP.Sky.HAZE_GLSL + '\nuniform vec3 uK; varying vec2 vQ; varying vec4 vC; varying vec3 vW; void main(){ float r = length(vQ), h = max(0.0, 1.0 - r); float core = exp(-r * r * 160.0 / (vC.w * vC.w) ) * 7.0 / pow(vC.w, 1.9), halo = h * h * h * 0.10 / pow(vC.w, 1.4); vec3 c = vC.rgb * (core * h + halo) * (1.0 - hazeOver(vW)); gl_FragColor = vec4(c, 1.0);\n' + ADDED + '}' }));
     glow.material.customProgramCacheKey = function () { return 'gb-glow'; }; glow.frustumCulled = false; glow.renderOrder = 8; glow.visible = false; R.scene.add(glow);
     // what a wet street mirrors of a lamp: a strip on the ground between you and it, where the shine is worked out for every pixel. Rough
     // asphalt draws it out into a streak, a puddle shows the lamp itself
@@ -122,6 +123,8 @@
       fragmentShader: RP.Sky.HAZE_GLSL + '\nuniform float uTime; uniform sampler2D tWave; flat varying vec3 vL; flat varying vec3 vC; varying vec3 vP; varying vec2 vQ; void main(){ vec3 V = normalize(cameraPosition - vP), Q = vL - vP; float d2 = dot(Q, Q); vec3 h = normalize(V + Q / sqrt(d2)); vec2 p = vP.xz;\n' + RP.Sea.SLOPE +
         '\n vec2 hs = -h.xz / max(h.y, 0.02) - sl; float s2 = spread * 0.5 + 0.0009, F = 0.02 + 0.98 * pow(1.0 - max(dot(h, V), 0.0), 5.0);' +
         ' float k = exp(-0.5 * dot(hs, hs) / s2) / (6.2832 * s2) * F / (4.0 * max(V.y, 0.03)); vec3 c = min(vC * 110.0 / d2 * k, vec3(1.7) * vC) * smoothstep(1.0, 0.6, abs(vQ.x)) * (1.0 - hazeOver(vP - cameraPosition)); gl_FragColor = vec4(c, 1.0);\n' + ADDED + '}' }));
+    // (Low has no picture with room above white: a row of lamps along a highway added up to one white sheet. There each streak only takes part of the way that is left to white)
+    if (RP.R.qname === 'low') { var sm = sea.material; sm.blending = T.CustomBlending; sm.blendEquation = T.AddEquation; sm.blendSrc = T.OneMinusDstColorFactor; sm.blendDst = T.OneFactor; sm.fragmentShader = sm.fragmentShader.replace('vec3(1.7) * vC)', 'vec3(1.7) * vC) * 0.4'); }
     sea.material.customProgramCacheKey = function () { return 'gb-seashine'; }; sea.frustumCulled = false; sea.renderOrder = 4; sea.visible = false; sea.name = 'river shine'; R.scene.add(sea);
     movSea = new T.Mesh(movG, sea.material); movSea.frustumCulled = false; movSea.visible = false; movSea.renderOrder = 4; R.scene.add(movSea);
   }
@@ -161,7 +164,7 @@
   function redInit() {
     var g = quadG(), m = glow.material, a = 'vC = vec4(aB.rgb * uK.x * on, big);'; if (m.vertexShader.indexOf(a) < 0) console.warn('red lights');
     redM = new T.ShaderMaterial({ uniforms: Object.assign({}, m.uniforms, { uPx: { value: 0.002 }, uK: { value: new T.Vector3(1, 2, 1.5) }, uT: RP.windU }), transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false, fragmentShader: m.fragmentShader,
-      vertexShader: 'uniform float uT;\n' + m.vertexShader.replace('d * uPx * 5.0 / s', 'd * uPx * 2.8 / s').replace(a, 'vC = vec4(aB.rgb * uK.x * exp(-d / 9000.0) * (aA.w < 0.0 ? 0.8 : 0.12 + 1.3 * smoothstep(0.25, 0.75, 0.5 + 0.5 * sin(uT * 3.1 + aA.w * 40.0))), big);') });
+      vertexShader: 'uniform float uT;\n' + m.vertexShader.replace('d * uPx * 3.4 / s', 'd * uPx * 2.8 / s').replace(a, 'vC = vec4(aB.rgb * uK.x * exp(-d / 9000.0) * (aA.w < 0.0 ? 0.8 : 0.12 + 1.3 * smoothstep(0.25, 0.75, 0.5 + 0.5 * sin(uT * 3.1 + aA.w * 40.0))), big);') });
     redM.customProgramCacheKey = function () { return 'gb-red'; }; red = new T.Mesh(g, redM); red.frustumCulled = false; red.renderOrder = 8; red.visible = false; red.name = 'red lights'; R.scene.add(red);
   }
   function redFind() {
@@ -195,8 +198,8 @@
   function shore(x, z) { for (var r = 24; r < 100; r += 24) for (var i = 0; i < 8; i++) if (!RP.Sea.land(x + Math.cos(i * 0.785) * r, z + Math.sin(i * 0.785) * r)) return true; return false; }   // a river within 100 m
   function lampHeads() {   // of every tile that is in
     var C = RP.City.tiles, k, i, v = [], w = []; glowDirty = false;
-    var all = []; for (k in C) all.push(of(C[k]).lamps); if (bridges()) all.push(over.lamps);
-    for (k = 0; k < all.length; k++) { var a = all[k]; for (i = 0; i < a.length; i += 12) if (a[i + 8] > 0) { v.push(a[i] + a[i + 2] * a[i + 4], a[i + 7] + a[i + 5] - 0.12, a[i + 1] + a[i + 3] * a[i + 4], a[i + 11] % 1, a[i + 8], a[i + 9], a[i + 10], 1); if (sea && shore(a[i], a[i + 1])) w.push.apply(w, v.slice(-8)); } }
+    var all = []; for (k in C) all.push(of(C[k])); if (bridges()) all.push(over);
+    for (k = 0; k < all.length; k++) { var o = all[k], a = o.lamps, by = o.shore; if (sea && !by) { by = o.shore = new Uint8Array(a.length / 12); for (i = 0; i < a.length; i += 12) by[i / 12] = shore(a[i], a[i + 1]) ? 1 : 0; } for (i = 0; i < a.length; i += 12) if (a[i + 8] > 0) { v.push(a[i] + a[i + 2] * a[i + 4], a[i + 7] + a[i + 5] - 0.12, a[i + 1] + a[i + 3] * a[i + 4], a[i + 11] % 1, a[i + 8], a[i + 9], a[i + 10], 1); if (sea && by[i / 12]) w.push.apply(w, v.slice(-8)); } }
     var b = new T.InstancedInterleavedBuffer(new Float32Array(v), 8); glowG.dispose(); glowG.setAttribute('aA', new T.InterleavedBufferAttribute(b, 4, 0)); glowG.setAttribute('aB', new T.InterleavedBufferAttribute(b, 4, 4)); glowG.instanceCount = v.length / 8;
     if (sea) { b = new T.InstancedInterleavedBuffer(new Float32Array(w), 8); seaG.dispose(); seaG.setAttribute('aA', new T.InterleavedBufferAttribute(b, 4, 0)); seaG.setAttribute('aB', new T.InterleavedBufferAttribute(b, 4, 4)); seaG.instanceCount = w.length / 8; }
   }
@@ -217,6 +220,14 @@
 
   N.glow = function (x, y, z, size, r, g, b) { if (nMov >= MAXG) return; var a = movB.array, o = nMov++ * 8; a[o] = x; a[o + 1] = y; a[o + 2] = z; a[o + 3] = -1; a[o + 4] = r; a[o + 5] = g; a[o + 6] = b; a[o + 7] = size; };
 
+  // (R.warm, behind the loading screen: one dot of each picture drawn for good, for the card builds a shader only at its first real drawing: at dusk that was a long hitch)
+  N.warm = function () {
+    if (step >= 0 || U.uNW.value[3] || !RP.City || !RP.City.count) return; var r = R.renderer, old = r.getRenderTarget(), ac = r.autoClear, p = RP.G.focus || R.camera.position, n = dynG.instanceCount;
+    try {
+      cx = Math.round((p.x - SP / 2) / 32) * 32; cz = Math.round((p.z - SP / 2) / 32) * 32; gather(); dirty = true; r.autoClear = false; back.scissorTest = true; back.scissor.set(0, 0, 1, 1); r.setRenderTarget(back); r.render(sc, cam); dynG.instanceCount = 1; r.render(dynS, cam);
+    } catch (e) { console.warn(e); }
+    dynG.instanceCount = n; r.setRenderTarget(old); r.autoClear = ac;
+  };
   N.frame = function () {
     var S = RP.Sky, t = (RP.Clock.h + 12) % 24, H = U.uHr.value, c = R.camera, p = RP.G.focus || c.position, i, a = 0, b = 0; if (!RP.City) return;
     H[0] = t; H[1] = S.lampK; for (i = 0; i < rnd.length; i += 3) { a += home(t, rnd[i], rnd[i + 1], rnd[i + 2]); b += work(t, rnd[i], rnd[i + 1]); } H[2] = a * 3 / rnd.length; H[3] = b * 3 / rnd.length; RP.Facade.U.uNight.value = S.lampK; RP.Facade.U.uLitWin.value = (0.3 * H[2] + 0.7 * H[3]) * Math.min(1, S.lampK * 3);
@@ -226,7 +237,7 @@
       if (Math.abs(p.x - cx - SP / 2) > SP * 0.12 || Math.abs(p.z - cz - SP / 2) > SP * 0.12) { if (step < 0) { cx = Math.round((p.x - SP / 2) / 32) * 32; cz = Math.round((p.z - SP / 2) / 32) * 32; dirty = true; } }
       if (step < 0 && Math.abs(t - doneT) > 0.2) dirty = true;
       if (dirty && step < 0 && !(L.now ? RP.City.missing : !U.uNW.value[3] && RP.City.nearMissing) && L.passes) { dirty = false; step = 0; gather(); }
-      if (step >= 0) paint(L.now || !U.uNW.value[3] && S.lampK > 0.3 ? 99 : 1);
+      if (step >= 0) paint(L.now ? 99 : !U.uNW.value[3] && S.lampK > 0.3 ? 4 : 1);   // (the first picture of an evening in five frames, not in one: that was a hitch just as the lamps came on)
       if (glowDirty && (L.now || R.frame % 30 === 0)) lampHeads();
     }
     glow.visible = N.k > 0.02 && glowG.instanceCount > 0; wet.visible = wetW.visible = glow.visible && RP.wetU.value > 0.03; mov.visible = nMov > 0; movWet.visible = nMov > 0 && RP.wetU.value > 0.03 && S.lampK > 0.02;

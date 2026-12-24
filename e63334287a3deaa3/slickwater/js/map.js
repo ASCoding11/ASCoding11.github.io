@@ -136,7 +136,7 @@
   Mp.zoom = zoom; Mp.view = view; Mp.picked = function () { return pick; };
   Mp.go = function (x, z, s) { to = slide = null; view.x = x - (w > 760 ? 165 * ui() : 0) / (s || view.s); view.z = z; if (s) view.s = s; limits(); ask(); };
   Mp.open = function (id) {
-    cv = $('mapView'); c = cv.getContext('2d'); size(); pick = null; clearFind(); At.load().then(function () { ask(); say(); }, function () {}); Mp.centre(); help(); list(); say(); $('map').style.setProperty('--top', $('mapTop').offsetHeight + 'px'); if (document.activeElement === $('mapFind')) $('mapBack').focus({ focusVisible: false }); if (id && K.all[id]) choose(K.all[id], true);
+    cv = $('mapView'); c = cv.getContext('2d'); size(); pick = null; clearFind(); At.load().then(function () { ask(); say(); }, function () {}); Mp.centre(); help(); At.only = null; chips(); list(); say(); $('map').style.setProperty('--top', $('mapTop').offsetHeight + 'px'); if (document.activeElement === $('mapFind')) $('mapBack').focus({ focusVisible: false }); if (id && K.all[id]) choose(K.all[id], true);
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 13px "Hanken Grotesk"'), document.fonts.load('600 20px Jost')]).then(ask, function () {});
   };
   function size() { var k = Math.min(2, window.devicePixelRatio || 1); w = window.innerWidth; h = window.innerHeight; cv.width = Math.round(w * k); cv.height = Math.round(h * k); cv.k = k; }
@@ -147,9 +147,19 @@
   // ---- what is on it: jobs first, then your mark, then places, nearest first
   var RANK = { goal: 0, heist: 1, job: 1, side: 3, pin: 2, crew: 2 };
   function marks() { return Object.keys(K.all).map(function (k) { return K.all[k]; }).filter(function (o) { return o.map !== false && K.where(o); }); }
+  // the buttons that show one kind of place alone; the nearest few come into the picture, and on a wide screen they are listed
+  function chips() {
+    var b = $('mapShow'), p; if (!b.firstChild) At.SHOW.forEach(function (q) { var e = document.createElement('button'); e.onclick = function () { At.load().then(function () { At.only = At.only === q ? null : q; RP.Audio.ui('tick'); pick = null; say(); chips(); list(); if (At.only) glide(7, near); ask(); }, function () {}); }; b.appendChild(e); });
+    At.SHOW.forEach(function (q, i) { var e = b.children[i]; e.innerHTML = RP.Icons.svg(q[1]) + '<span></span>'; e.lastChild.textContent = t(q[0]); e.setAttribute('aria-pressed', At.only === q); });
+  }
+  function near() {
+    var p = you(), L = At.shown(p.x, p.z).slice(0, 4), side = w > 760 ? 330 * ui() : 0, top = side ? 0 : $('mapShow').getBoundingClientRect().bottom, dx = 60, dz = 60; if (h <= 480) { side = 0; top = $('mapShow').getBoundingClientRect().bottom; } if (!L.length) return; L.forEach(function (o) { dx = Math.max(dx, Math.abs(o.x - p.x)); dz = Math.max(dz, Math.abs(o.z - p.z)); });
+    view.x = p.x; view.z = p.z; view.s = Math.min(1.6, (w - side - 90) / 2 / dx, (h - top - 90) / 2 / dz); limits(); view.x = p.x - side / 2 / view.s; view.z = p.z - top / 2 / view.s; limits();
+  }
   function away(o) { var a = K.where(o), p = you(); return Math.hypot(a.x - p.x, a.z - p.z); }
   function list() {
     var L = marks().sort(function (a, b) { return (RANK[a.icon] == null ? 4 : RANK[a.icon]) - (RANK[b.icon] == null ? 4 : RANK[b.icon]) || away(a) - away(b); }), box = $('mapList'), had = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-id'); box.textContent = '';
+    if (At.only) { var me = you(); At.shown(me.x, me.z).slice(0, 14).forEach(function (o) { var b = document.createElement('button'), a = At.words(o); b.className = 'pl own'; b.innerHTML = '<i>' + RP.Icons.svg(At.only[1]) + '</i><b></b><span></span>'; b.children[1].textContent = a[0]; b.children[2].textContent = RP.HUD.dist(Math.hypot(o.x - me.x, o.z - me.z)); b.setAttribute('aria-pressed', !!pick && pick.key === o.key); b.onclick = function () { choose(o, true, Math.max(view.s, 1.2)); }; box.appendChild(b); }); box.hidden = false; return; }
     L.forEach(function (o) {
       var b = document.createElement('button'), q = Mp.look(o); b.className = 'pl'; b.setAttribute('data-id', o.id); b.innerHTML = '<i style="background:' + q.back + ';color:' + q.ink + '">' + RP.Icons.svg(o.icon) + '</i><b></b><span></span>'; b.children[1].textContent = called(o); b.children[2].textContent = RP.HUD.dist(away(o)); b.setAttribute('aria-pressed', !!pick && pick.key === 'm' + o.id); b.onclick = function () { choose(o, true); }; box.appendChild(b); if (had === o.id) b.focus();
     });
@@ -220,7 +230,7 @@
     var x0 = view.x - w / 2 / s, x1 = view.x + w / 2 / s, z0 = view.z - h / 2 / s, z1 = view.z + h / 2 / s, V = { c: c, X: X, Y: Y, x0: x0, z0: z0, x1: x1, z1: z1, s: s, w: w, h: h, U: U, on: pick }; if (s > 0.4) At.near();
     if (At.ready) At.draw(V); else P.draw(c, x0, z0, x1, z1, s * k); P.way(c, s, (s > 0.4 ? 5 : 3.5) * U); c.setTransform(k, 0, 0, k, 0, 0);
     var area = RP.HUD.search && RP.HUD.search(); if (area) { c.beginPath(); c.arc(X(area.x), Y(area.z), area.r * s, 0, 6.2832); c.fillStyle = 'rgba(111,182,255,.16)'; c.fill(); c.strokeStyle = 'rgba(111,182,255,.8)'; c.lineWidth = 1.5; c.stroke(); }
-    ['mapTop', 'mapZoom', 'mapPick', 'mapBack', 'mapSide'].forEach(function (id) { var e = $(id), r = e && !e.hidden && e.getBoundingClientRect(); if (r && r.width) taken.push([r.left, r.top, r.right, r.bottom]); });
+    ['mapTop', 'mapShow', 'mapZoom', 'mapPick', 'mapBack', 'mapSide'].forEach(function (id) { var e = $(id), r = e && !e.hidden && e.getBoundingClientRect(); if (r && r.width) taken.push([r.left, r.top, r.right, r.bottom]); });
     if (wide) taken.push([w - 190, h - 56, w, h]);
     var L = marks(), px = X(at.x), py = Y(at.z); taken.push([px - 13, py - 13, px + 13, py + 13]); L.forEach(function (o) { var a = K.where(o), x = X(a.x), y = Y(a.z); taken.push([x - 13, y - 13, x + 13, y + 13]); });
     // is there room? One box, or several that belong together (all: some of it may hang over the edge of the screen)

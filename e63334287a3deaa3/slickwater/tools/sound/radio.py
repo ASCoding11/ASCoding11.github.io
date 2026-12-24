@@ -23,7 +23,7 @@ def desk(y, lufs=-18.5):
 def index(out, **new):
     ix = out + '/index.json'
     with open('/tmp/sound-index.lock', 'w') as l: fcntl.flock(l, fcntl.LOCK_EX); X = json.load(open(ix)); [X.setdefault(k, {}).update(v) if k == 'songs' else X.__setitem__(k, v) for k, v in new.items()]; open(ix + '.new', 'w').write(json.dumps(X, separators=(',', ':'))); os.replace(ix + '.new', ix)
-LEAN = {'blue2': '56k'}   # 72k is written as 64k, the nearest there is (piano, bass and brushes ask for the least: this made room for the shouts from the roofs)
+LEAN = {'blue1': '56k', 'blue2': '56k'}   # 72k is written as 64k, the nearest there is (piano, bass and brushes ask for the least: this made room for the shouts from the roofs)
 def crc(p): return zlib.crc32(open(p, 'rb').read()) % 100000
 if __name__ == '__main__':
     out, what, names = sys.argv[1], sys.argv[2], sys.argv[3:]

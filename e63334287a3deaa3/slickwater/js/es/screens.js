@@ -212,10 +212,15 @@
     'Little safes in gray boxes that say OUT OF ORDER': 'Pequeñas cajas fuertes en gabinetes grises que dicen OUT OF ORDER', 'He hid twelve of them, on the sidewalk at famous places. A dot on the map shows one when you are near. Every lock is different.': 'Escondió doce, en la acera de lugares famosos. Un punto en el mapa te muestra una cuando estás cerca. Cada cerradura es distinta.',
     'Walter’s postcards': 'Las postales de Walter', 'Nell has them all': 'Nell ya las tiene todas', 'Find where he stood and take the same picture': 'Encuentra dónde se paró y toma la misma foto', 'Nell is looking for the next one': 'Nell está buscando la siguiente', 'Stand where he stood and take the same picture with your phone. If it is nearly right, the camera says which way to go.': 'Párate donde él se paró y toma la misma foto con tu teléfono. Si casi está bien, la cámara te dice hacia dónde moverte.',
     // where the bridges end; a slow computer
+    'The middle of the river': 'La mitad del río', 'The current turns everybody back here. Manhattan is behind you.': 'Aquí la corriente hace volver a todos. Manhattan está a tu espalda.',
     'The bridge is closed here': 'El puente está cerrado aquí', 'Turn around: Manhattan is behind you.': 'Da la vuelta: Manhattan está a tu espalda.', 'Closed halfway across. Go up for the view, then turn around.': 'Cerrado a la mitad. Sube por la vista y luego da la vuelta.',
     'Brooklyn Bridge': 'Puente de Brooklyn', 'Manhattan Bridge': 'Puente de Manhattan', 'Williamsburg Bridge': 'Puente de Williamsburg', 'Queensboro Bridge': 'Puente de Queensboro',
     'Bridge is closed. Best view in town, though. Then back the way you came.': 'El puente está cerrado. Eso sí, es la mejor vista de la ciudad. Luego, de vuelta por donde viniste.', 'Sorry, nobody gets across. You can turn around right here.': 'Lo siento, no cruza nadie. Puedes dar la vuelta aquí mismo.', 'Closed until the engineers are happy. They are never happy. Turn around, please.': 'Cerrado hasta que los ingenieros estén contentos. Nunca están contentos. Da la vuelta, por favor.',
-    'Running slowly? There is a smoother setting in the pause menu': '¿Va lento? En el menú de pausa hay un ajuste más fluido', 'Running slowly? Pause: there is a smoother setting': '¿Va lento? Pausa: hay un ajuste más fluido', 'Smoother, simpler picture': 'Imagen más simple y fluida',
+    'Running slowly? Low graphics are smoother: see the pause menu': '¿Va lento? Con gráficos bajos va más fluido: mira el menú de pausa', 'Running slowly? Pause, and try low graphics': '¿Va lento? Pausa y prueba los gráficos bajos', 'Low graphics: smoother': 'Gráficos bajos: más fluido',
+    // the phone's long lists
+    '{n} more': '{n} más',
+    // the big map's own buttons
+    'closed': 'cerrado', 'Food': 'Comida', 'Pharmacy': 'Farmacia', 'Shops': 'Tiendas', 'Gardens': 'Jardines',
     // photo mode
     'Take a photo': 'Tomar una foto', 'Time of day': 'Hora del día', 'Save picture': 'Guardar la foto', 'Walk': 'Caminar', 'Turn': 'Girar', 'Down, up': 'Bajar, subir', 'Hour': 'Hora', 'Save': 'Guardar', 'Hide': 'Ocultar', 'Drag': 'Arrastra', 'Up': 'Subir', 'Down': 'Bajar', 'Saved to your downloads': 'Guardada en tus descargas', 'That didn’t work. Try once more': 'No funcionó. Prueba otra vez'
   });
