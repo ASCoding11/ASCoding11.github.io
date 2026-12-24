@@ -12,7 +12,7 @@
     es40e235: 'k rust WSW | Gran 4 | f=42', esThird630: 'b #c4c2ba #8a8f90 | Black 5 |', es41e222: 'g #8ea6a6 #a9bcbd #c6e4e4 #5d7f80 | Glass 5 | office', esSecond747: 'k beige WSW | Gran 7.3 | bal=es:.15,.85 f=36',
     es40e301: 'k beige WSWS | Gran 4.4 |', esMadison285: 'k beige D | Arch 13 | crown=1.1 belt=3,-3 tank', esLexington355: 'b #a9c0bd #787f80 | Black 5 |', esLexington354: 'b #97a3a3 #707b7d | Black 5 |',
     esMadison284: 'p lime S | Arch 9 | crown belt=3,-4', es40e7: 'p pale S | Arch 9 | crown=1.3 belt=2,-3 tank', esMadison278: 'k buff W | Lime 8 | belt=-3 tank old', es40e30: 'k tan W | Lime 8 | belt=2,-2 old',
-    es40e118: 'k red SDS | Lime 5 | crown belt=2,-3', es40e250: 'k salmon WNW | Gran 5 | bal=n:.12,.88;e:.5', es40e222: 'k white WSW | Black 5 |', esMadison274: 'k sand W | Lime 8 | crown belt=-4',
+    es40e118: 'k #5d4b41 SDS | Rust 5 | crown belt=2,-3 noshops', es40e250: 'k salmon WNW | Gran 5 | bal=n:.12,.88;e:.5', es40e222: 'k white WSW | Black 5 |', esMadison274: 'k sand W | Lime 8 | crown belt=-4',
     es40e16: 'p lime W | Lime 8 | crown=1.2 belt=-3', es39e341: 'b #8c8a84 #5a5d5e | Grey 4 |', es40e300: 'k white WSW | Gran 5.5 | bal=w:.12,.5,.88', esMadison271: 'k buff S | Lime 9 | crown belt=4,-5',
     esMadison270: 'k buff D | Arch 12 | crown=1.2 belt=3,-3', esSecond729: 'k grey N | Glass 5 |', es39e149: 'k salmon WS | Grey 4.4 | flats', esThird593: 'g #9fa7a8 #6b7476 #d8e6ea #808b8e | Glass 5 | flats',
     es39e150: 'k tan SDS | Lime 5 | crown belt=2,-3', es39e210: 'p terra N | Glass 5 | fresh flats above=46.7', esPark77: 'k sand DSSD | Lime 9 | crown belt=5,-2', es39e120: 'k tan SDS | Lime 5 | crown belt=2,-3 tank',
@@ -67,7 +67,7 @@
     esSecond444b: 'k pink WSWN | Grey 5 |',
     // 26th to 20th Street
     es25e339: 'b #b5aea0 #596064 | Grey 6 | office', es26e220: 'k pink WSW | Grey 4 |', es26e334: 'k brown NWN | Gran 5 |', es25e141: 'k rust D | Arch 9 | crown belt=2',
-    esThird344: 'k pink WSW | Gran 5 | belt=2,-2', es25e201: 'k salmon WSW | Black 4.2 | f=16', esSecond441: 'k beige WSW | Black 4.4 |', esFdrdrive24: 'd #b9b2a2 #575b5c | Grey 5 |',
+    esThird344: 'k pink WSW | Gran 5 | belt=2,-2', es25e201: 'k salmon WSW | Black 4.2 | f=16', esSecond441: 'k beige WSW | Black 4.4 |', esFdrdrive24: 'b #9d8b74 #56524c | Grey 5 |',
     es24e319: 'k brown W | Grey 5 | bal=n:.5b', esFirst421: 'k beige S | Lime 5 | crown office', esSecond422: 'k beige WSW | Black 4.6 |', es24e345: 'v #b09484 #4a4846 | Grey 5 | flats',
     esThird330: 'k red WSW | Black 4.6 |', es24e319b: 'k tan WNW | Grey 5 |', esSecond421: 'k pink WSW | Black 4.4 |', es24e205: 'k brown WD | Gran 4 |',
     es23e403: 'k beige W | Grey 5 | office', es23e403b: 'k tan W | Grey 5 | office', es24e220: 'k red WS | Grey 4.4 |', es24e340: 'b #a8a59b #6c7070 | Grey 5 | flats',

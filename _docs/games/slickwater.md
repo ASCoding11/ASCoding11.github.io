@@ -16,7 +16,7 @@ check your work) **and `MANHATTAN.md`** (the plan for the map and how true each 
 **The map:** Manhattan from the Battery to 110th Street in metres, with the East River waterfront across the water
 to look at. `assets/city/` holds 1,100 tiles of 256 m made from the City's records: 58,872 buildings with their true
 place, height, shape and roof and a material and colour from the records, sidewalks, curbs, lane paint, trees and
-street things; `far.bin` draws every building beyond the tiles near you. South of 59th Street about 7,200 buildings
+street things; `far.bin` draws every building beyond the tiles near you. South of 59th Street more than 20,000 buildings
 are made one by one instead (`js/city/landmarks/`: some 1,200 landmarks by hand, the rest old houses, shops and
 lofts as rows in a list), checked against street photos, landmark reports and the City's laser scan; the parks and
 squares are laid out one by one (`js/city/parks/`, `assets/parks/`); shops get goods, names and awnings that suit
@@ -24,7 +24,8 @@ their street (`js/city/shops.js`, `assets/city/shops.bin`). Below 59th Street ev
 from there up to 110th it is the City's own shapes with general fronts, plainly less.
 
 **Never export all tiles again** (40 MB in the repo's history each time): single buildings are put right with
-`tools/city/fixes/*.json` and `fixes.py`. **Where it ends:** Manhattan is all there is. The four East River bridges
+`tools/city/fixes/*.json` and `fixes.py`, and `tools/photos/byaddress.py` puts 1,866 of them beside a street photograph
+(looked at only, never in the repo). **Where it ends:** Manhattan is all there is. The four East River bridges
 can be driven up to the middle, where City Patrol has shut them (`js/sets/bridges.js`; `js/here.js` says so on the
 way up, at the fence and on the water), the four road tunnels are shut at their mouths (`js/sets/tunnels.js`),
 streets that leave the map are closed off (`js/city/edges.js`), and a current brings swimmers and boats back.

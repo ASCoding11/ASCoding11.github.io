@@ -460,3 +460,5 @@ body.touch #touch :is(#tAim,#tFire,#tUse){transition:opacity .35s} body.touch.cr
 @media (max-width:760px) and (min-height:481px){ #mapPick{padding:14px 16px 16px} #mpPic{width:calc(100% + 32px);margin:-14px -16px 8px} }
 /* on a phone the station's card belongs to the seat: whoever gets out at once takes nothing of it along */
 body.touch:not(.driving) #radioTag{opacity:0!important}
+/* a small upright phone: the city's names stand higher and wider, clear of the radio, the dial and the way out of the car */
+@media (orientation:portrait) and (max-height:760px){ body.touch #place{top:calc(var(--t) + 196px);max-width:calc(100vw - 20px)} body.touch:has(#subs div) #place{top:calc(var(--t) + 252px)} body.touch:has(#subs div):has(#place.on) #radioBtn{opacity:0;pointer-events:none} body.touch #place{margin-top:-7px} }

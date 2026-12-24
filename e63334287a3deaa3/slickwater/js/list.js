@@ -53,7 +53,9 @@
       city/paint
       city/props
       city/dining
+      city/carts
       city/busstops
+      city/highway
       city/posts
       city/curbside
       city/fronts
@@ -86,9 +88,12 @@
       city/parks/piers
       city/parks/eastriver
       city/parks/eastwalk
+      city/parks/riverpark
+      city/parks/minuit
       city/parks/hills
       city/parks/upper
-      city/greenway`,
+      city/greenway
+      city/bikeway`,
 
     landmarks: `
       city/landmarks
@@ -150,6 +155,7 @@
       city/landmarks/villageplainwest
       city/landmarks/villagesseendata
       city/landmarks/villagesseen
+      city/landmarks/villagesaddress
       city/landmarks/eastsiderows
       city/landmarks/eastsiderows2
       city/landmarks/eastsiderows3
@@ -215,6 +221,9 @@
       city/landmarks/villagesphoto
       city/landmarks/villagesbway
       city/landmarks/villagesspot
+      city/landmarks/villagesdoors
+      city/landmarks/villagessheridan
+      city/landmarks/villagesseventh
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
       city/landmarks/villagebig
@@ -223,6 +232,8 @@
       city/landmarks/chelsea-gallery
       city/landmarks/chelsea-four
       city/landmarks/chelsea-photo
+      city/landmarks/chelsea-photo2
+      city/landmarks/chelsea-photo3
       city/landmarks/chelsea-tall
       city/landmarks/chelsea-found
       city/landmarks/chelsea-churches
@@ -282,6 +293,14 @@
       city/landmarks/lowereastown
       city/landmarks/lowereastbank
       city/landmarks/lowereastdispensary
+      city/landmarks/lowereastfield
+      city/landmarks/lowereastschool
+      city/landmarks/lowereaststorage
+      city/landmarks/lowereastdelancey
+      city/landmarks/lowereastnorfolk
+      city/landmarks/lowereastbroadway
+      city/landmarks/lowereasteighteenth
+      city/landmarks/lowereastseward
       city/landmarks/lowereastneon
       city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch
@@ -322,10 +341,16 @@
       city/landmarks/eastsidephoto3
       city/landmarks/eastsidephoto4
       city/landmarks/eastsidephoto5
+      city/landmarks/eastsideriver
+      city/landmarks/eastsidephoto6
       city/landmarks/eastsidedoors
       city/landmarks/eastsidehospital
       city/landmarks/mideast-corners
       city/landmarks/mideast-corners2
+      city/landmarks/mideast-streets
+      city/landmarks/mideast-river
+      city/landmarks/mideast-beekman
+      city/landmarks/mideast-lexpark
       city/landmarks/mideast-faith
       city/landmarks/walls`,
 
@@ -405,6 +430,7 @@
     rooms: `
       rooms
       rooms/rob
+      rooms/sit
       rooms/lift
       rooms/garage
       rooms/diner
@@ -442,6 +468,7 @@
       rooms/subway
       rooms/cellar
       rooms/monarch
+      rooms/concourse
       es/rooms`,
 
     yards: `
@@ -460,6 +487,8 @@
       sets/marina
       sets/landings
       sets/westpads
+      sets/pads34
+      sets/switchyard
       sets/sights
       sets/terminal
       sets/slips
