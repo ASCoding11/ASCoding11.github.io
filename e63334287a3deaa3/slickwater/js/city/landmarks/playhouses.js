@@ -315,6 +315,8 @@
     },
     detail: function (k) { var b = bx(k); k.at(70.6, -95.8, 0); H.doors(k, -1.9, 1.9, 0.72, 2.9); k.at(); } });
 
+  H.fold(['wedge165']);
+
   // ------------------------------------------------------------------ 33 West 46th Street: loft floors in a frame of white glazed clay like a cathedral's, two broad bays, pointed windows on top, pinnacles on the three piers.
   // It stands before the house siderows.js builds; the shops below stay as they are there
   S('tfLoft', { kind: 1, bay: 5, fh: 3.95, w: 4.95, h: 3.9, sill: 0.02, n: 3, mw: 0.14, dep: 0.04, px: 1, py: 2, fr: 0.06, tex: 'stucco', wall: '#2b2723', mu: '#2f2a25', bl: 0.35, e: 0, lit: 1.4 });

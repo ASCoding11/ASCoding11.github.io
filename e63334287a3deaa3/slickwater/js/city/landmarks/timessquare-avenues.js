@@ -95,7 +95,6 @@
     ax1412: { z: [[13, 'avLoft'], [99, 'avPair']], b: [5, 'avStone'], belt: [13], lip: 'avCorn', tank: 1,   // the hotel whose first floors are a hedge
       more: function (k, d) { var P = L.wound(d.l[0][2]), n = P.length / 2, i, j, s = 7, r = function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (i = 0; i < n; i++) { j = (i + 1) % n; var x0 = P[i * 2], z0 = P[i * 2 + 1], x1 = P[j * 2], z1 = P[j * 2 + 1], l = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / l, uz = (z1 - z0) / l, nx = uz, nz = -ux, u; if (nx > -0.7 && Math.abs(nz) < 0.7 || l < 6 || nx > 0.7) continue;
         for (u = 0.4; u < l - 0.8; u += 0.42) [5.4, 8.9, 12.4].forEach(function (y, f) { var top = y + 0.1 + r() * r() * 1.3, w = 0.35 + r() * 0.35, o = 0.1 + r() * 0.4, x = x0 + ux * (u + w / 2) + nx * o / 2, z = z0 + uz * (u + w / 2) + nz * o / 2; k.box(x, z, Math.abs(ux) > 0.7 ? w : o, Math.abs(ux) > 0.7 ? o : w, y - 0.2 - r() * r() * (f ? 1.5 : 0.7), top, ['avIvy', 'avIvyD', 'avIvyL'][r() * 3 | 0], { plain: true, under: true }); }); } } },
-    ax1285: { z: [[999, 'av1285']], b: [6.5, 'avGran'], lip: 'avAlu' },
     ax1290: { z: [[999, 'av1290']], b: [8, 'avStone'], lip: 'avStone' },
     ax1350: { z: [[999, 'av1350']], b: [8.3, 'avStone'], lip: 'avStone' },
     ax1100: { z: [[999, 'av1100']], b: [8.4, 'avGran'], lip: 'avAlu' },
@@ -175,6 +174,31 @@
   Object.keys(AVE).forEach(house);
   L.avenueHouse = function (id, o) { AVE[id] = o; house(id); };   // the same for the side streets (sidestreets.js)
 
+  // 1285 Sixth Avenue (1960), after photographs: a net of pale aluminium, a pale band and a black one at every floor, one dark row of louvres three fifths of the way up and a dark strip under the roof. It stands on square
+  // grey pillars, the lit lobby behind them; the ends of its side walls, away from the avenue, are blank
+  W('av85', { bay: 1.45, fh: 3.8, w: 1.33, h: 2.25, sill: 1.5, span: 1, dep: 0.16, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#b9bcba', sp: '#15171a', mu: '#c3c6c4', gl: '#e4efe9', f0: 0.3, bl: 0.35, e: 0, lit: 1.1, rough: 0.4, metal: 0.45, grit: 0.2 }); W('av85L', { bay: 1.45, fh: 3.8, w: 1.33, h: 3.7, sill: 0.05, span: 1, dep: 0.2, px: 1, py: 1, fr: 0, tex: 'stucco', wall: '#8d908f', sp: '#101113', mu: '#8d908f', gl: '#101113', f0: 0.05, bl: 0, lit: 0, e: 0, rough: 0.7 });
+  P0('av85P', '#a9acaa', { rough: 0.45, metal: 0.4 }); P0('av85C', '#85888b', { jw: 1.2, jh: 2.8 }); P0('av85S', '#d3d3cf');
+  L.add('ax1285', { x: 226, z: -523.7, near: 140, high: 165, cut: [[198.5, -523.9, 3]], shell: function (k) {
+    var R = function (a, b, c, d) { return [a, b, c, b, c, d, a, d]; }, x0 = 200.1, x1 = 252, z0 = -545.7, z1 = -501.7, w = 3.2, i, H = L.ts, T = R(x0, z0, x1, z1);
+    var up = function (y0, y1, st, n) { k.wall(x1, z1, x0 + w, z1, y0, y1, st, { fl: n }); k.wall(x1, z0, x1, z1, y0, y1, st, { fl: n }); k.wall(x0 + w, z0, x1, z0, y0, y1, st, { fl: n }); };
+    up(6.6, 97.8, 'av85', 24); up(97.8, 101.6, 'av85L', 1); up(101.6, 156.6, 'av85', 15); up(156.6, 160.3, 'av85L', 1);
+    // the pale band at the foot of every floor, a hand's breadth before the glass
+    [[6.6, 24, 3.8], [101.6, 15, 55 / 15]].forEach(function (q) { for (var n = 0; n <= q[1]; n++) { var y = q[0] + n * q[2] - (n === q[1] ? 0.5 : 0); k.wall(x1, z1 + 0.06, x0 + w, z1 + 0.06, y, y + 0.5, 'av85P', { plain: true }); k.wall(x1 + 0.06, z0, x1 + 0.06, z1, y, y + 0.5, 'av85P', { plain: true }); k.wall(x0 + w, z0 - 0.06, x1, z0 - 0.06, y, y + 0.5, 'av85P', { plain: true }); } });
+    k.wall(x0 + w, z1, x0, z1, 0, 160.3, 'av85P', { plain: true }); k.wall(x0, z0, x0 + w, z0, 0, 160.3, 'av85P', { plain: true }); k.wall(x0, z1, x0, z0, 0, 160.3, 'av85P', { plain: true }); k.cap(T, 160.3, 'tar'); k.parapet(T, 160.3, 0.9, 'av85P', 0.35); k.prism(R(206, -542, 249, -505), 160.3, 164.5, 'av85L', { top: 'tar' });
+    // the long low part behind it, to 43 and to 63 m
+    k.prism(R(134.9, -550.4, 195, -496), 0, 5.4, 'avFootD'); k.prism(R(134.9, -550.4, 195, -496), 5.4, 43.3, 'av85', { top: 'tar' }); k.parapet(R(134.9, -550.4, 195, -496), 43.3, 0.9, 'av85P', 0.35); k.prism(R(134.9, -541.8, 200.2, -504.7), 43.3, 62.7, 'av85', { top: 'tar' }); k.parapet(R(134.9, -541.8, 200.2, -504.7), 62.7, 0.9, 'av85P', 0.35); k.prism(R(143.7, -532, 190.6, -514.2), 62.7, 71, 'av85L', { top: 'tar' }); k.wall(200.2, -505.3, 195, -505.3, 0, 43.3, 'av85P', { plain: true }); k.wall(195, -541.5, 200.2, -541.5, 0, 43.3, 'av85P', { plain: true });
+    for (i = 0; i < 10; i++) { var yy = 5.4 + i * 3.79; k.wall(195, -495.94, 134.9, -495.94, yy, yy + 0.5, 'av85P', { plain: true }); k.wall(134.9, -550.46, 195, -550.46, yy, yy + 0.5, 'av85P', { plain: true }); }
+    // the pale edge over the walk, its underside, the pillars, the lobby
+    k.flood = WARM; k.box((x0 + w + x1) / 2, (z0 + z1) / 2, x1 - x0 - w + 0.3, z1 - z0 + 0.3, 5.5, 6.6, 'av85S', { plain: true, under: true });
+    for (i = 0; i < 7; i++) k.box(x1 - 0.7, z0 + 0.7 + i * (z1 - z0 - 1.4) / 6, 1.15, 1.15, 0, 5.5, 'av85C', { plain: true }); for (i = 1; i < 7; i++) [z0 + 0.7, z1 - 0.7].forEach(function (z) { k.box(x1 - 0.7 - i * 7.2, z, 1.15, 1.15, 0, 5.5, 'av85C', { plain: true }); });
+    k.prism(R(x0, z0 + 4, x1 - 5.5, z1 - 4), 0, 5.5, 'avFootD'); k.hull(R(x0, z0 + 4, x1 - 5.5, z1 - 4), 0, 5.5); k.hull(R(134.9, -550.4, 200, -496), 0, 6); k.flood = null; for (i = 0; i < 7; i++) k.solid(x1 - 0.7, z0 + 0.7 + i * (z1 - z0 - 1.4) / 6, 0.6, 0.6, 0, 5.5);
+    H.scr([x1 - 5.5, z1 - 4.3, x1 - 5.5, z0 + 4.3], 0.12, 5.4, { kind: 'shops', ads: ['lobby'], b: 7, off: 0.1, rim: 0 }); H.scr([x0 + 8, z1 - 4, x1 - 5.8, z1 - 4], 0.12, 5.4, { kind: 'shops', ads: ['lobby'], b: 7, off: 0.1, rim: 0 }); H.scr([x1 - 5.8, z0 + 4, x0 + 8, z0 + 4], 0.12, 5.4, { kind: 'shops', ads: ['lobby'], b: 7, off: 0.1, rim: 0 });
+    k.at(x1 + 0.15, -523.7, Math.PI / 2); k.letters('HOLLIS', 0, 5.75, 0.05, 0.62, 'avHotel', { r: 0.6 }); k.at();
+  }, detail: function (k) { var x1 = 252, z, y, i;
+    // fins in front of the first floors, spots in the ceiling, golden doors
+    for (z = -545.7 + 1.45; z < -502; z += 1.45) k.box(x1 + 0.09, z, 0.18, 0.09, 6.5, 40, 'av85P', { plain: true }); for (z = -544; z < -503; z += 2.4) [250, 247.6].forEach(function (x) { k.box(x, z, 0.22, 0.22, 5.46, 5.49, 'tsWarm', { plain: true, under: true }); });
+    k.at(x1 - 5.5, -523.7, Math.PI / 2); L.ts.doors(k, -12, -7, 0.3, 3); L.ts.doors(k, 7, 12, 0.3, 3); k.at(); } });
+
   // the tall glass flats of 2018 where the old dance hall stood, 53rd between Broadway and Eighth: boxes pushed a little out of line with each other, 226 m. The City's model has them as one block
   // over the whole lot; the laser scan of 2017 met the tower half built, at 171 m, and that is where it stands and how big it is
   W('avAro', { bay: 1.75, fh: 3.35, w: 1.6, h: 2.75, sill: 0.35, span: 1, dep: 0.1, px: 1, py: 1, fr: 0.04, tex: 'stucco', wall: '#c9d0d3', sp: '#8fa3ad', mu: '#aab6bb', gl: '#b9d2de', f0: 0.4, bl: 0.35, e: 0.3, lit: 1.1, rough: 0.3, metal: 0.4, grit: 0.15 }); P0('avAroP', '#d9dddd', { jw: 3, jh: 1.1 });
@@ -200,4 +224,16 @@
       k.box(-0.8, 0.2, 1.2, 0.8, 1.25, 1.33, 'tsDark', { plain: true }); [0.3, 0.42, 0.54, 0.7, 0.82].forEach(function (x, i) { k.lathe(x, 0.98, [[0.04, 1.26], [0.04, 1.44], [0.012, 1.5], [0, 1.52]], 6, i < 3 ? 'cartL' : 'cartR'); }); k.lathe(1.3, 0.95, [[0.11, 1.26], [0.13, 1.6], [0, 1.6]], 8, 'cartS');
       [-2.75, 2.75].forEach(function (x) { k.tube([[x, 0, 0.2], [x, 2.9, 0.2]], 0.025, 5, 'cartS'); k.lathe(x, 0.2, [[1.2, 2.2], [1.15, 2.4], [0, 2.9]], 8, 'cartY', { flat: true }); k.lathe(x, 0.2, [[0, 2.86], [1.15, 2.36], [1.18, 2.2]], 8, 'cartY', { flat: true }); }); k.at();
       if (RP.Spots && !RP.Spots.LIST.some(function (o) { return o.id === 'ricecart'; })) RP.Spots.LIST.push({ id: 'ricecart', m: [], x: CART[0], z: CART[1], line: true, n: function (h) { return h >= 19 || h < 3 ? 13 : h >= 11 ? 8 : h >= 10 ? 2 : 0; }, at: function (i) { return i > 14 ? null : { x: CART[0] + 1.75 + (i ? 0.2 : 0), z: CART[1] + i * 0.95 - 0.6, yaw: i ? Math.PI : -Math.PI / 2, pose: ['idle', 'text', 'talk', 'idle', 'text'][i % 5] }; } }); } });
+
+  // Two houses of the general list whose long side had a bare wall along the walk: a street floor of stone for each, in front of it (162 West 56th, flats of 1926, whose door is on this side; 501 West 49th: general, not after a photograph)
+  // x0, x1, z: the wall; f: 1 it looks downtown, -1 uptown; h, fl: its height and floors; doors: where, from its middle
+  function footing(id, x0, x1, z, f, h, fl, doors, s) {
+    L.add(id, { local: true, x: (x0 + x1) / 2, z: z - f * 0.5, near: 70, high: 6, cut: [], shell: function (k) {
+      var w = (x1 - x0) / 2, n = Math.round(w / 1.7); k.at((x0 + x1) / 2, z, f > 0 ? 0 : Math.PI); k.flood = WARM; k.wall(w, 0.22, -w, 0.22, 0.75, h, 'avBase2', { n: n, fl: fl, e: 0.5, t: 0.3 }); [-w, w].forEach(function (u) { k.box(u - Math.sign(u) * 0.12, 0.12, 0.24, 0.24, 0, h, 'avStone', { plain: true }); }); k.box(0, 0.16, 2 * w, 0.32, 0, 0.78, 'avGran', { plain: true }); k.box(0, 0.22, 2 * w, 0.5, h, h + 0.35, 'avStone', { plain: true, under: true });
+      doors.forEach(function (u) { k.box(u, 0.3, 3.6, 0.5, 0, 3.75, 'avStone', { plain: true }); k.quad([u - 1.15, 0.05, 0.57], [u + 1.15, 0.05, 0.57], [u + 1.15, 2.9, 0.57], [u - 1.15, 2.9, 0.57], 'avFootD', { plain: false }); k.box(u, 0.55, 4.1, 0.9, 3.55, 3.85, 'avStone', { plain: true, under: true }); }); k.flood = null; k.at();
+    }, detail: function (k) { k.at((x0 + x1) / 2, z, f > 0 ? 0 : Math.PI);
+      doors.forEach(function (u) { L.ts.doors(k, u - 1.15, u + 1.15, 0.62, 2.7); k.letters(s, u, 3.02, 0.6, 0.34, 'avBlk', { r: 0.6 }); [-1.45, 1.45].forEach(function (e) { k.lathe(u + e, 0.72, [[0.04, 2], [0.14, 2.1], [0.14, 2.5], [0, 2.62]], 6, 'tsWarm', { flat: true }); }); }); k.at(); } });
+  }
+  W('avBase2', { bay: 3.4, fh: 4.2, w: 1.5, h: 2.3, sill: 0.75, dep: 0.25, px: 1, py: 2, tex: 'stone', wall: '#b9ae99', jw: 1.5, jh: 0.6, mu: '#3b3a37', bl: 0.5, e: 0.5 });
+  footing('foot56w162', 13.1, 41.8, -871.7, -1, 4.95, 1, [0.6], '162'); footing('foot49w501', -916.5, -877.6, -338.4, 1, 8.9, 2, [-9.5, 11], '501'); L.ts.fold(['foot56w162', 'foot49w501']);
 })();

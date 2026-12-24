@@ -5,6 +5,8 @@
  */
 (function () {
   'use strict';
+  // the City's list has two houses as 23 Canal Street: the red one is 29 (its sign says so); a curtain of mirror glass hangs before 59 East Broadway (lowereastnew.js)
+  RP.LowerEast.ROWS.forEach(function (G) { G.forEach(function (r) { if (r[0] === '23 Canal' && r[1] < 1960) r[0] = '29 Canal'; }); }); RP.LowerEast.OUT['59 East Broadway'] = 1;
   var E = RP.LowerEast, F = E.FIX;
   [
     // Bayard Street, north side from the Bowery, and south
@@ -20,6 +22,19 @@
     ['102 Mulberry', 'cream', 'flat', 'gone', 'e', 'cream'], ['106 Mulberry', 'cream', 'flat', 'gone', 'bpe', 'lime', { es: 'red' }], ['110 Mulberry', 'white', 'flat', 'gone', 'e', 'stone'], ['119 Mulberry', 'mint', 'cap', 'ped', 'e', 'stone'],
     ['121 Mulberry', 'pink', 'flat', 'arch', 'e', 'cream', { tin: 'cream' }], ['123 Mulberry', 'red', 'flat', 'gone', 'e', 'cream'], ['131 Mulberry', 'deep', 'flat', 'brac', 'e', 'brown', { tin: 'brown' }], ['133 Mulberry', '', '', '', null, '', { es: 'red' }],
     ['132 Mulberry', 'yellow', 'jack', 'deep', 'e', 'cream', { tin: 'cream' }], ['140 Mulberry', 'orange', '', 'ped', null, '', { es: 'cream' }], ['142 Mulberry', 'red', '', 'step'], ['167 Mulberry', 'red', 'jack', '', 'qe', 'cream'],
+    // Canal Street beside the old cinema
+    ['33 Canal', 'phil', 'cap', 'ped', 'e', 'brown', { tin: 'green', es: 'green' }], ['35 Canal', 'red', 'flat', 'gone', '', 'brown'], ['37 Canal', 'brown', 'flat', 'gone', 'e', 'brown', { es: 'red' }], ['29 Canal', 'phil', 'cap', 'ped', 'e', 'brown', { tin: 'black', es: 'black', st: 5 }], ['23 Canal', 'tan', 'cap', 'gone', '', 'brown'],
+    // East Broadway: the south side by Straus Square, the south side before the bridge, the north side from Catherine Street
+    ['165 East Broadway', 'buff', 'flat', 'peak', '', 'stone'], ['167 East Broadway', 'phil', 'flat', 'ped', 'e', 'red', { tin: 'red', es: 'black' }], ['169 East Broadway', 'barn', 'cap', 'brac', 'e', 'brown', { tin: 'black', es: 'black' }], ['171 East Broadway', 'grey', 'seg', 'gone', '', 'stone'],
+    ['57 East Broadway', 'barn', 'flat', 'simp', '', 'red', { tin: 'red', n: 3, t: 'pre' }], ['53 East Broadway', 'greybrick', 'flat', 'arch', 'e', 'stone', { es: 'green', n: 3, t: 'pre' }], ['51 East Broadway', 'barn', 'flat', 'brac', 'e', 'green', { tin: 'green' }], ['49 East Broadway', 'white', 'flat', 'ped', '', 'stone', { tin: 'white' }],
+    ['47 East Broadway', 'brown', 'cap', 'brac', '', 'green', { tin: 'green', n: 3, t: 'pre' }], ['45 East Broadway', 'grey', 'flat', 'brac', '', 'stone', { tin: 'grey', side: 'le_philP' }], ['43 East Broadway', 'grey', 'cap', 'brac', 'e', 'green', { tin: 'green' }],
+    ['22 East Broadway', 'barn', 'cap', 'simp', 'e', 'brown', { tin: 'brown', es: 'red', n: 3, t: 'pre' }], ['24 East Broadway', 'red', 'cap', 'brac', 'e', 'green', { tin: 'green', es: 'green' }], ['26 East Broadway', 'greybrick', 'seg', 'brac', 'b', 'stone', { tin: 'grey' }], ['30 East Broadway', 'white', 'flat', 'ped', 'e', 'stone', { tin: 'white', es: 'cream', n: 3 }],
+    ['32 East Broadway', 'phil', 'round', 'brac', 'be', 'cream', { tin: 'red', es: 'red' }], ['34 East Broadway', 'deep', 'cap', 'simp', 'e', 'brown', { tin: 'black', es: 'black' }], ['36 East Broadway', 'barn', 'flat', 'gone', 'e', 'stone', { es: 'red' }], ['38 East Broadway', 'deep', 'cap', 'brac', 'e', 'green', { tin: 'green', es: 'green' }],
+    // Orchard Street, and the corners of Rivington
+    ['96 Orchard', 'red', 'cap', 'ped', 'e', 'green', { tin: 'green', es: 'green' }], ['98 Orchard', 'red', 'cap', 'ped', 'e', 'green', { tin: 'green', es: 'green' }], ['256 Broome', 'cream', 'round', 'brac', 'pe', 'brown', { tin: 'brown', es: 'brown' }], ['254 Broome', 'cream', 'round', 'brac', 'pe', 'brown', { tin: 'brown' }],
+    ['86 Rivington', 'phil', 'round', 'brac', 'qe', 'brown', { tin: 'black', es: 'black' }], ['78 Rivington', 'buff', 'hood', 'dent', 'e', 'cream', { tin: 'cream', es: 'black' }], ['52 Rivington', 'phil', 'seg', 'gone', '', 'red'], ['46 Rivington', 'pink', 'flat', 'gone', 'e', 'none', { es: 'black' }],
+    ['56 Ludlow', 'orange', 'ped', 'brac', 'be', 'cream', { tin: 'red', es: 'black' }], ['106 Ridge', 'red', 'jack', 'gone', 'qe', 'cream', { es: 'black' }],
+    ['148 Orchard', 'orange', 'cap', 'brac', 'e', 'black', { tin: 'black', es: 'black' }], ['150 Orchard', 'orange', 'cap', 'arch', 'e', 'black', { tin: 'black', es: 'black' }],
     // Tenth Avenue at 18th Street
     ['136 10 Av', 'phil', 'flat', 'simp', 'e', 'stone', { tin: 'black', es: 'black' }],
     // Grand Street
