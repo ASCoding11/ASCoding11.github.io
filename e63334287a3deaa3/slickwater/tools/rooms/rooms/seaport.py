@@ -147,15 +147,29 @@ def tables(R):   # long tables and benches in the corner by the chowder; where D
         z = 10.6; R.box(x, .72, z, .8, .05, 3.4, 'oldplanks', '#b08a56', bevel=.008); [(R.box(x + a * .3, 0, z + b * 1.4, .07, .72, .07, 'oldplanks', '#8a6a42', bevel=.004)) for a in (-1, 1) for b in (-1, 1)]; [R.box(x, .3, z + b * 1.4, .6, .06, .05, 'oldplanks', '#8a6a42', bevel=.004) for b in (-1, 1)]; R.solid(x, 0, z, .8, .78, 3.4, 0, 'wood', cover=True)
         for s in (-1, 1): R.box(x + s * .68, .42, z, .3, .045, 3.3, 'oldplanks', '#a8814e', bevel=.008); [R.box(x + s * .68, 0, z + b * 1.4, .24, .42, .05, 'oldplanks', '#8a6a42', bevel=.004) for b in (-1, 1)]; R.solid(x + s * .68, 0, z, .3, .46, 3.3, 0, 'wood')
         caddy(R, x, z, 0, .773, 'menu'); mug(R, x + .2, .77, z + .9); plate(R, x - .2, .77, z - .8); R.box(x + .15, .772, z - 1.2, .3, .004, .22, 'paper', '#e4ddc8', yaw=.3, bevel=0)
+CRUST = ('#9a6230', '#7c4a22', '#b07a40'); CUT = '#dcb87c'
+def loaf(R, x, y, z, yaw, L=.27, r=.07, c=0, n=3):   # its belly in the board, the slashes opened pale, flour in them
+    with R.frame(x, y, z, yaw):
+        ovoid(R, (-L / 2, r * .72, 0), (L / 2, r * .72, 0), r, 'plaster', CRUST[c % 3], 9, 6)
+        for i in range(n): u = (i - (n - 1) / 2) * L * .62 / n; ovoid(R, (u - .028, r * 1.66, -.022), (u + .028, r * 1.66, .022), .012, 'plaster', CUT, 6, 4)
+def boule(R, x, y, z, yaw, r=.115, c=1):
+    with R.frame(x, y, z, yaw): R.lathe([(r * .8, 0), (r * .98, r * .22), (r, r * .42), (r * .86, r * .72), (r * .5, r * .95), (0, r * 1.02)], 0, 0, 0, 'plaster', CRUST[c % 3], 16); [ovoid(R, (-r * .55 * math.cos(q), r * .93, -r * .55 * math.sin(q)), (r * .55 * math.cos(q), r * .93, r * .55 * math.sin(q)), .014, 'plaster', CUT, 6, 5) for q in (.0, PI / 2)]
+def wheel(R, x, y, z, r, h, rind, paste, a0=0, cut=.9):   # a cheese with a piece sold out of it; cut: how much of it, in radians
+    if not cut: R.lathe([(r, 0), (r, 0), (r * 1.02, h * .5), (r, h), (r, h), (0, h)], x, y, z, 'plastic', rind, 16); return
+    n = 12; A = [a0 + cut / 2 + (2 * PI - cut) * i / n for i in range(n + 1)]; P = [(x + r * math.cos(t), z + r * math.sin(t)) for t in A]
+    for (ax, az), (bx, bz) in zip(P, P[1:]): R.quad((bx, y, bz), (ax, y, az), (ax, y + h, az), (bx, y + h, bz), 'plastic', rind)
+    R.poly(P + [(x, z)], y + h, 'plastic', rind); (ax, az), (bx, bz) = P[0], P[-1]; R.quad((ax, y, az), (x, y, z), (x, y + h, z), (ax, y + h, az), 'plastic', paste); R.quad((x, y, z), (bx, y, bz), (bx, y + h, bz), (x, y + h, z), 'plastic', paste)
 def bread(R):   # loaves and cheeses on a table with a cloth to the floor
     x, z = 9.3, 5.4; R.box(x, 0, z, 1.9, .8, 2.3, 'denim', '#8a2a1e', bevel=.03); R.box(x, .8, z, 2.0, .03, 2.4, 'oak', '#d9b98a', bevel=.01); R.solid(x, 0, z, 1.9, .95, 2.3, 0, 'wood', cover=True); r = np.random.default_rng(3)
-    for i in range(4):
-        for j in range(3): a, b = x - .72 + i * .3, z - .85 + j * .2; ovoid(R, (a, .89, b - .06), (a, .9, b + .06), .075, 'plaster', ('#a8703a', '#8a5426', '#c08a4a')[(i + j) % 3], 9, 5)
-    crate(R, x + .6, z - .65, .1, y=.83); [R.tube([(x + .42 + i * .07, .9, z - .65), (x + .40 + i * .075, 1.5 + .06 * (i % 3), z - .62 + .03 * (i % 2))], .032, 'plaster', '#b9803f', n=6) for i in range(6)]
-    for i, (dx, dz, rr, h, c) in enumerate(((-.6, .3, .2, .13, '#e2b44a'), (-.1, .35, .17, .1, '#b8281f'), (.35, .28, .2, .09, '#ece3cc'), (-.58, .8, .16, .16, '#d99a3a'), (-.12, .85, .2, .08, '#e9dcc0'), (.4, .8, .15, .14, '#4a4238'))): R.lathe([(0, 0), (rr, 0), (rr, 0), (rr * 1.02, h * .5), (rr, h), (rr, h), (0, h)], x + dx, .83, z + dz, 'plastic', c, 18)
-    [R.lathe([(0, 0), (.2, 0), (.2, 0), (.2, .1), (.2, .1), (0, .1)], x + .72, .83 + i * .1, z + .3 + .0 * i, 'plastic', c, 18) for i, c in enumerate(('#e2b44a', '#d99a3a', '#e2b44a'))]
+    for i in range(3):
+        for j in range(3): loaf(R, x - .72 + i * .3, .83, z - .92 + j * .15, r.uniform(-.15, .15), c=i + j)
+    [loaf(R, x - .57 + i * .3, .91, z - .84 + r.uniform(-.02, .02), r.uniform(-.2, .2), c=i + 1) for i in range(2)]; [boule(R, x - .74 + i * .27, .83, z - .36 + .02 * (i % 2), i * .7, c=i) for i in range(4)]; boule(R, x - .6, .935, z - .36, .4, c=2)
+    crate(R, x + .6, z - .65, .1, y=.83)
+    for i in range(6): p0 = np.array((x + .42 + i * .07, .9, z - .65)); p1 = np.array((x + .40 + i * .075, 1.5 + .06 * (i % 3), z - .62 + .03 * (i % 2))); R.tube([p0, p0 + (p1 - p0) * .5, p0 + (p1 - p0) * .93, p0 + (p1 - p0) * .975, p1], [.03, .036, .034, .026, .01], 'plaster', CRUST[i % 3], n=8)
+    for dx, dz, rr, h, c, q, a, k in ((-.6, .3, .2, .13, '#a5854a', '#d9c48c', 1.2, .9), (-.1, .35, .17, .1, '#75302a', '#d9bf84', .4, 0), (.35, .28, .2, .09, '#d3c6a6', '#efe6cc', 2.0, 1.3), (-.58, .8, .16, .16, '#a06f3a', '#cfa765', 1.8, .7), (-.12, .85, .2, .08, '#ddd2b8', '#f1ead6', .8, 0), (.4, .8, .15, .14, '#3f382f', '#e6d49c', 1.3, 1.6)): wheel(R, x + dx, .83, z + dz, rr, h, c, q, a, k)
+    [wheel(R, x + .72, .83 + i * .1, z + .3, .2, .098, c, '#d9c48c', PI, 0) for i, c in enumerate(('#a5854a', '#a06f3a', '#a5854a'))]
     for t, p, dx in (('BREAD', '5', -.5), ('CHEESE', '8.50', .3)):
-        with R.frame(x, 0, z, PI): card(R, t, p, dx, .83, 1.12)
+        with R.frame(x, 0, z, PI): card(R, t, p, -dx, .83, 1.12)
         card(R, t, p, dx, .83, 1.12)
     im = namesign('BREAD  +  CHEESE', 900, 150, CREAM, '#8a2a1e', 'AlfaSlabOne', .7); [wallpic(R, im, x, .5, z + s * 1.16, 1.6, .27, 0 if s > 0 else PI, size=(220, 37), key='bread') for s in (-1, 1)]
 def wallthings(R):   # what boats leave behind, on the brick by the tables
