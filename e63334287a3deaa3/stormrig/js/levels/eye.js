@@ -346,7 +346,7 @@
       strikes.step(dt); if (tube) tubeStep(dt); towers.forEach(function (t) { t.step(dt); }); fleet.forEach(function (h) { if (h.g.visible) h.move(dt); }); if (boat && boat.move) boat.move(dt); if (hang) { P.pos.set(hang.p.x, sea(hang.p.x, hang.p.z) + hang.up, hang.p.z); P.vel.set(0, 0, 0); }
       if (!P || P.dead || G.cine || L.calm) return;
       // the sky picks on them: ahead of them at sea, and once the masts start to go
-      if (where === 'sea' || where === 'eye' && up().length < 3) { call -= dt; if (call <= 0 && (where === 'eye' || wall.at(P.cpos) > 560)) { call = where === 'sea' ? M.rnd(.85, 1.3) : M.rnd(2.2, 3.8) * (1 + .5 * (up().length - 1)); var l = where === 'sea' ? 1.0 : .9; for (var i = 0, n = where === 'sea' ? 2 : 3 - up().length; i < n; i++) strikes.call(P.cpos.x + P.v.x * l + (i ? M.rnd(-50, 50) : M.rnd(-20, 20)), P.cpos.z + P.v.z * l + (i ? M.rnd(-50, 50) : M.rnd(-20, 20)), { t: 1.25, dmg: 20, after: i * .25 }); } }
+      if (where === 'sea' || where === 'eye' && up().length < 3) { if (where !== 'sea' || P.mode === 'fly' || G.time - stat.t0 > 6) call -= dt; if (call <= 0 && (where === 'eye' || wall.at(P.cpos) > 560)) { call = where === 'sea' ? M.rnd(.85, 1.3) : M.rnd(2.2, 3.8) * (1 + .5 * (up().length - 1)); var l = where === 'sea' ? 1.0 : .9; for (var i = 0, n = where === 'sea' ? 2 : 3 - up().length; i < n; i++) strikes.call(P.cpos.x + P.v.x * l + (i ? M.rnd(-50, 50) : M.rnd(-20, 20)), P.cpos.z + P.v.z * l + (i ? M.rnd(-50, 50) : M.rnd(-20, 20)), { t: 1.25, dmg: 20, after: i * .25 }); } }
     }
     var puffT = 0;
     function draw(L_, dt, real, al) {
