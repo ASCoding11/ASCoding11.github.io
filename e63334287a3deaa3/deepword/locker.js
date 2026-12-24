@@ -317,7 +317,7 @@
   var L = K.create({
     game: 'deepword', desc: DESC, es: ES, draw: DRAW, button: button, wrap: true, also: function (w) { if (kit) dress(w); },
     slots: [{ id: 'fish', key: 'f', label: 'Blowfish', plain: 'Your own colour', plainDesc: 'It goes with your name.' }, { id: 'tile', key: 't', label: 'Tiles', plain: 'Plain letters', plainDesc: 'Your answer, as it comes.' }, { id: 'trail', key: 'r', label: 'Trails', plain: 'Plain bubbles', plainDesc: 'One or two at a time.' }, { id: 'pop', key: 'p', label: 'Pops', plain: 'No effect', plainDesc: 'The bubble still bursts.' }, { id: 'emote', key: 'e', label: 'Emotes', plain: 'No emote', plainDesc: 'Your blowfish keeps a straight face.' }],
-    theme: { title: "'Jersey 15',system-ui,sans-serif", font: "'Jersey 15',system-ui,sans-serif", panel: '#0b1d3a', tile: '#14294d', line: '#2b4a78', acc: '#4fe3c1', r: '3px' }
+    theme: { title: "'VT323',ui-monospace,monospace", font: "'VT323',ui-monospace,monospace", panel: '#0a1326', tile: '#101c37', line: '#2b3f68', acc: '#52dcf2', r: '0px' }
   });
   kit = L.kit; HOST.attach(ON); dress(kit.worn());
   if (navigator.webdriver) window.__dwl = { fishGrid: fishGrid, emote: emote, tiles: tiles, POPS: POPS, ON: ON, bangs: function () { return BANGS.length; }, acts: function () { return Object.keys(ACTS).length; } };
