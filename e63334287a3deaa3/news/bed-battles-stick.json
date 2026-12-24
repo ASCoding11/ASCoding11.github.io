@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Bed Battles: the walking stick works on phones",
+  "tags": [
+    "Bed Battles"
+  ],
+  "items": [
+    "Push the stick and keep walking. It used to let go after one step."
+  ],
+  "es": {
+    "Bed Battles: the walking stick works on phones": "Bed Battles: la palanca para caminar funciona en el móvil",
+    "Bed Battles": "Bed Battles",
+    "Push the stick and keep walking. It used to let go after one step.": "Empuja la palanca y sigue caminando. Antes se soltaba al primer paso."
+  }
+}

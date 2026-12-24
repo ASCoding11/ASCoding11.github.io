@@ -188,3 +188,6 @@ own island (`stageAt` finds a clear spot), then the results; any key or tap skip
 lobby and, when something is worn, with each update). `locker.js` paints on a picture sheet of its own (`LP()`, a
 second `BBPix`), so the game's sheet never fills up; `isles.js`'s block sheet gets a taller copy the first time an
 island is worn.
+
+**Touch controls** need `touch-action:none` (`#touch *`): without it the browser takes a moving thumb as a scroll, sends
+`pointercancel`, and the stick lets go after a fifth of a block.
