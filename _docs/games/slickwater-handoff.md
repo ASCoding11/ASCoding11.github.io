@@ -95,6 +95,17 @@ Tests: `node tests/traffic-check.js 2880,3360`, cars-lanes, fdr-check, joints, a
 9. Before `main`: Spanish, desktop and phone, credits, renew the pull request's text, delete `old/`, `tools/letters.txt` and
    `tools/lead/`, run `/code-review` (the game has saved progress).
 
+## Reported in the last minutes, not followed up
+
+- Lower East Side: about 75 landmark style names (`S('name', ...)`) are used in two files, and the later one silently wins, so
+  some houses may have wrong colours (stP, elG, chP, sgP, weP, fmW, brown, neonR ...). A rule in `tests/list-check.js` would find
+  them all.
+- Lower East Side: on its branch the test "shells within budget" fails (limit 560,000 triangles). Landmarks pushed a cure
+  (704c4b3b0, 555,938): merge that one first, then test again.
+- `tools/landmarks/lowereastwhere.py` (Lower East Side's branch) lists street photos by the place they were taken from; useful for
+  houses `byaddress.py` has no photograph of.
+- Yards: the new ball field at East 15th Street has no floodlights, and its clay is buff where the real one is orange.
+
 ## Not tested on this state
 
 Tested on f769da1c2: smoke, cars-lanes, streets, shops, list-check, cars-rows, traffic at two places. On f090f9660, one commit
