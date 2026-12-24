@@ -8,6 +8,7 @@ basin, the people and the story are invented.
 |---|---|---|
 | How people stand, walk, run, creep, flinch and fall | The site's MotionKit (`../motionkit/`), whose moves were cut from motion capture. Longspur uses moves from all four of its sources: **the 100STYLE Dataset** by Ian Mason (https://ianxmason.github.io/100style/), the **CMU Graphics Lab Motion Capture Database** (https://mocap.cs.cmu.edu/, created with funding from NSF EIA-0196217), the **Universal Animation Library** by Quaternius (https://quaternius.com/) and the **Microsoft Rocketbox Avatar Library** (https://github.com/microsoft/microsoft-rocketbox) | CC BY 4.0; free to use inside a product; CC0; MIT. The full list of clips and the licence notices are in `../motionkit/CREDITS.md`, which stays with the moves |
 | The people: their bodies, faces, hair and hands, and the cloth they wear (`assets/people/`) | Avatars from the **Microsoft Rocketbox Avatar Library** (https://github.com/microsoft/microsoft-rocketbox), changed for this game by `tools/people/` (the table and the notice are below) | MIT, Copyright (c) 2020 Microsoft |
+| The horse: its body, and the coat, skin and muscle pictures on it (`assets/horse/`) | **"HORSE [DRAFT HORSE]"** by **BlueMesh** (https://sketchfab.com/3d-models/horse-draft-horse-725065392aad4b04b7a172f8cd965497), changed for this game by `tools/horse/` (what was changed is below) | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) |
 | Unpacking those files | **meshoptimizer** decoder by Arseny Kapoulkine (`../motionkit/meshopt_decoder.js`) | MIT, notice in the file |
 | Lettering | Rye and Zilla Slab, from Google Fonts | SIL Open Font License 1.1 |
 | Drawing | three.js r187 (`/lib/three/r187/`) | MIT |
@@ -15,6 +16,19 @@ basin, the people and the story are invented.
 The 100STYLE and CMU licences ask that players can find these names: they are at the bottom of the Settings screen, in
 English and Spanish (`js/hud.js`, `es.js`). Which move each kind of person uses is in `js/motion.js` (`motion.TEXT` and
 `FALLS`); each clip's own source is its `src` in `../motionkit/clips/clips.json`.
+
+## The horse (`assets/horse/`)
+
+This work is based on "HORSE [DRAFT HORSE]" (https://sketchfab.com/3d-models/horse-draft-horse-725065392aad4b04b7a172f8cd965497)
+by BlueMesh (https://sketchfab.com/VapTor) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+What was changed, all by `tools/horse/` (its README says how to run it): only the body was kept (not the model's
+strand hair or its eye spheres); the heavy draft horse was reshaped into a lighter riding horse (finer legs, smaller
+hooves and head, a lighter neck, the leg feathers trimmed, the hanging lower lip closed) and scaled to 1.66 m at the
+withers; it was given this game's own skeleton of 38 joints and new skin weights; its colour picture was turned into a
+picture of how light the hair is, so the game can colour five coats and their markings itself; eyes, a tail dock, and a
+mane, forelock and tail made of hair cards were added; two lower-detail copies and a half-size copy of the pictures were
+made. The saddle, bridle and the way the horse moves are made in code for this game.
 
 ## The people (`assets/people/`)
 
