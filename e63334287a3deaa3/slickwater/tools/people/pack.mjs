@@ -74,12 +74,22 @@ function nose(n, pos, nrm, mat, fem) {
   for (const a of near) { const w = 1 - S3(0.007, 0.017, a.d); if (w <= 0) continue; let q = 0; const P = [0, 0, 0], M = [0, 0, 0]; for (const b of near) { const e = b.q * Math.exp(-((a.p[0] - b.p[0]) ** 2 / (2 * 0.003 ** 2) + (a.p[1] - b.p[1]) ** 2 / (2 * 0.0048 ** 2) + (a.p[2] - b.p[2]) ** 2 / (2 * 0.006 ** 2))); q += e; for (let j = 0; j < 3; j++) { P[j] += b.p[j] * e; M[j] += b.m[j] * e; } }
     const l = Math.hypot(...M) || 1; for (let j = 1; j < 3; j++) pos[a.i * 3 + j] += (P[j] / q - a.p[j]) * w; const v = [0, 1, 2].map(j => a.m[j] * (1 - w) + M[j] / l * w), g = Math.hypot(...v) || 1; for (let j = 0; j < 3; j++) nrm[a.i * 3 + j] = v[j] / g; }
 }
+// For the lighter shapes: what lies wholly under other cloth (trousers under a jacket) is left out, or it comes through once both have fewer corners
+function bare(n, pos, mat, idx) {
+  const nt = idx.length / 3, V = i => [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], T = [], G = new Map(), c = 0.05, FAR = 0.04;
+  for (let t = 0; t < nt; t++) { const A = V(idx[t * 3]), e1 = sub(V(idx[t * 3 + 1]), A), e2 = sub(V(idx[t * 3 + 2]), A), N = X(e1, e2), l = Math.hypot(...N) || 1, P = [A, V(idx[t * 3 + 1]), V(idx[t * 3 + 2])]; T.push({ A, e1, e2, N: N.map(x => x / l), P }); if (l < 1e-9) continue;
+    const lo = [0, 1, 2].map(j => Math.floor(Math.min(P[0][j], P[1][j], P[2][j]) / c)), hi = [0, 1, 2].map(j => Math.floor(Math.max(P[0][j], P[1][j], P[2][j]) / c)); for (let x = lo[0]; x <= hi[0]; x++) for (let y = lo[1]; y <= hi[1]; y++) for (let z = lo[2]; z <= hi[2]; z++) { const k = x + ',' + y + ',' + z; if (!G.has(k)) G.set(k, []); G.get(k).push(t); } }
+  const covered = (p, d, me) => { const seen = new Set(); for (const s of [0, 0.5, 1]) { const k = p.map((v, j) => Math.floor((v + d[j] * FAR * s) / c)).join(','); if (seen.has(k)) continue; seen.add(k); for (const t of G.get(k) || []) { if (t === me) continue; const q = T[t]; if (dot(q.N, d) < 0.35) continue; const h = X(d, q.e2), a = dot(q.e1, h); if (Math.abs(a) < 1e-12) continue; const f = 1 / a, o = sub(p, q.A), u = f * dot(o, h); if (u < 0 || u > 1) continue; const r = X(o, q.e1), v = f * dot(d, r); if (v < 0 || u + v > 1) continue; const w = f * dot(q.e2, r); if (w > 0.0008 && w < FAR) return true; } } return false; };
+  const out = []; let gone = 0; for (let t = 0; t < nt; t++) { const q = T[t], y = q.A[1], W = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [.5, .5, 0], [0, .5, .5], [.5, 0, .5], [1 / 3, 1 / 3, 1 / 3]]; const hid = y > 0.25 && y < man.height - 0.33 && W.every(w => covered([0, 1, 2].map(j => q.P[0][j] * w[0] + q.P[1][j] * w[1] + q.P[2][j] * w[2]), q.N, t)); if (hid) { gone++; continue; } out.push(idx[t * 3], idx[t * 3 + 1], idx[t * 3 + 2]); }
+  console.log('under other cloth, left out', gone, 'of', nt); return new Uint32Array(out);
+}
 const u8 = a => new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
 const meshes = [], nodes = [], info = [];
 for (const m of man.meshes) {
-  const n = m.n, pos = at(m.at.pos, n * 3, Float32Array), nrm = at(m.at.nrm, n * 3, Float32Array), uv = at(m.at.uv, n * 2, Float32Array), mat = at(m.at.mat, n * 4, Float32Array), jnt = at(m.at.jnt, n * 4, Uint32Array), wgt = at(m.at.wgt, n * 4, Float32Array), idx = at(m.at.idx, m.tris * 3, Uint32Array);
+  const n = m.n, pos = at(m.at.pos, n * 3, Float32Array), nrm = at(m.at.nrm, n * 3, Float32Array), uv = at(m.at.uv, n * 2, Float32Array), mat = at(m.at.mat, n * 4, Float32Array), jnt = at(m.at.jnt, n * 4, Uint32Array), wgt = at(m.at.wgt, n * 4, Float32Array); let idx = at(m.at.idx, m.tris * 3, Uint32Array);
   if (m.name === 'Far' || m.name === 'Face') { neck(n, pos, nrm, mat); meet(n, pos, nrm, mat); nose(n, pos, nrm, mat, man.height < 1.76); /* (the women are 1.72 m here, the men 1.80) */ brow(n, pos, nrm, mat); }
   if (m.name === 'Body') meet(n, pos, nrm, mat);
+  if (m.name === 'Far') idx = bare(n, pos, mat, idx);
   const lists = [idx];
   if (m.name === 'Far') {
     // simplify on position, normal and texture position together, so seams and lapels hold
