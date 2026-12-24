@@ -853,5 +853,16 @@
 {"area": "lowereast", "name": "218 Grand Street, grey-blue and red", "at": [1332.4, 2.2, 4221, 20, 26]},
 {"area": "lowereast", "name": "The stepped glass hotel on Mulberry Street", "at": [1255, 2.2, 4733, 49, 26]},
 {"area": "lowereast", "name": "The old dispensary at 75 Essex Street", "at": [1948, 2.2, 4042, 315, 20]},
+{"area": "villages", "name": "The white Boys' Club, Avenue A at 10th Street", "at": [1880, 1.7, 2795, 320, 18]},
+{"area": "villages", "name": "Trinity Lower East Side, Avenue B at 9th Street", "at": [2088, 1.7, 2864, 120, 8]},
+{"area": "villages", "name": "White corner, Avenue B at 11th Street", "at": [2076, 1.7, 2712, 45, 20]},
+{"area": "villages", "name": "Orange corner, Avenue B at 5th Street", "at": [2100, 1.7, 3166, 310, 20]},
+{"area": "villages", "name": "Buff row with black trim, Avenue B at 3rd Street", "at": [2084, 1.7, 3262, 95, 8]},
+{"area": "villages", "name": "Maroon corner, Avenue C at 11th Street", "at": [2332, 1.7, 2715, 310, 20]},
+{"area": "villages", "name": "Round corner of glass bands, Hudson and Houston Streets", "at": [-8, 1.7, 3712, 215, 18]},
+{"area": "villages", "name": "Varick Street, green windows and red bands, looking downtown", "at": [160, 1.7, 3735, 200, 16]},
+{"area": "villages", "name": "330 Hudson Street at Charlton Street", "at": [30, 1.7, 3868, 120, 20]},
+{"area": "villages", "name": "Gothic crown and arches, Varick at Dominick Street", "at": [282, 1.7, 4010, 240, 20]},
+{"area": "villages", "name": "Varick Street from Charlton Street, looking uptown", "at": [180, 1.7, 3812, 320, 18]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
