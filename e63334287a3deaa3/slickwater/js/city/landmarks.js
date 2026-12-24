@@ -41,10 +41,10 @@
   // bay fh: metres from bay to bay and floor to floor (walls are stretched a little so whole ones fit) · w h sill: the opening, and how
   // high it sits · n: windows side by side in it, mw: the mullions between them · dep: how deep · px py fr: panes, frame · kind: 0 plain,
   // 1 windows, 2 louvres, 4 glows at night (sp: its colour by day), 5 round-headed windows, 6 fluted · span: between floors 0 wall, 1 a dark panel, so that piers run up ·
-  // tex: scan · jw jh: stone joints · bl: share of blinds · f0: how much the glass mirrors · lit: share of the city's lit rooms ·
+  // tex: scan · jw jh: stone joints · cast: 1 the joints run straight through, 2 cast concrete too: the four holes of its formwork in every panel · bl: share of blinds · f0: how much the glass mirrors · lit: share of the city's lit rooms ·
   // bn bh: a band every bn floors · e: blank at corners · wall, sp, mu, gl: colours of wall, panel, mullions and frames, glass
   var D = { bay: 3, fh: 3.6, w: 1.4, h: 1.8, sill: 0.8, n: 1, mw: 0.12, dep: 0.2, px: 1, py: 2, fr: 0.06, kind: 1, span: 0, tex: 'stone', rough: 0.8, metal: 0, jw: 0, jh: 0, bl: 0.4, f0: 0.08, lit: 0.8, bn: 0, bh: 0.3, e: 0.8, grit: 0.85,
-    wall: '#c4baa7', sp: '#6d6c69', mu: '#8b8c8c', gl: '#ffffff', glow: 1, tiny: 0 };
+    wall: '#c4baa7', sp: '#6d6c69', mu: '#8b8c8c', gl: '#ffffff', glow: 1, tiny: 0, cast: 0 };
   // top: 1 = a plain roof covering: a flat roof in it (k.cap) shows what the photographs from the air show there instead, cover and colour (kind 7; topAt below)
   // A style belongs to the file it stands in: a name that another file uses already is kept beside it, seen by this file's landmarks (and by those of the
   // files that share its first word: chelsea, chelsea-mile). So nobody repaints anybody else's buildings; the same name twice in one file is a mistake (made from itself, S('a', { ... }, 'a'), it is a change)
@@ -64,7 +64,7 @@
     var W = 16 * Math.max(1, Math.ceil(rows.length / 1024)), H = 1024, A = new Float32Array(W * H * 4), S = RP.Scans;
     rows.forEach(function (s, j) {
       if (S.id[s.tex] == null) { console.error('landmarks: ' + s.file + ' asks for a surface that is not there: ' + s.tex); s.tex = 'stucco'; } var q = S.id[s.tex], l = S.L[q], put = function (i, a, b, c, d) { var o = ((j & 1023) * W + (j >> 10) * 16 + i) * 4; A[o] = a; A[o + 1] = b; A[o + 2] = c; A[o + 3] = d || 0; }, col = function (i, h, a) { var c = RP.col(h); put(i, c.r, c.g, c.b, a); };
-      put(0, s.bay, s.fh, s.w, s.h); put(1, s.sill, s.dep, s.kind, s.span); put(2, s.px, s.py, s.fr, s.n); put(3, q, 1 / l[1], s.rough, s.metal); put(4, s.f0, s.bl, s.lit, s.mw); put(5, s.jw, s.jh, s.grit, s.glow); put(6, 1 / l[2], 1 / l[3], 1 / l[4], 1 / l[5]); put(7, s.bn, s.bh, s.tiny, 0);
+      put(0, s.bay, s.fh, s.w, s.h); put(1, s.sill, s.dep, s.kind, s.span); put(2, s.px, s.py, s.fr, s.n); put(3, q, 1 / l[1], s.rough, s.metal); put(4, s.f0, s.bl, s.lit, s.mw); put(5, s.jw, s.jh, s.grit, s.glow); put(6, 1 / l[2], 1 / l[3], 1 / l[4], 1 / l[5]); put(7, s.bn, s.bh, s.tiny, s.cast);
       col(8, s.wall); col(9, s.sp); col(10, s.mu); col(11, s.gl);
     });
     var t = tS.value = new T.DataTexture(A, W, H, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
@@ -370,7 +370,8 @@
     '  vec2 uv = vec2(u, y) * A3.y; uv.x += seed * 0.37; vec3 tex = mix(vec3(1.0), scan(uv, A3.x, A6.xyz), A5.z); float big = stain(vec2(u, y) * 0.031 + seed, max(w.x, w.y) * 0.031), streak = stain(vec2(u * 0.23 + seed, y * 0.021), max(w.x * 0.23, w.y * 0.021));',
     '  float grime = mix(1.0, (0.76 + 0.24 * big) * (0.82 + 0.18 * streak), A5.z); vec3 wall = cW * tex * grime; fRough = A3.z; vec2 nt = vec2(0.0);',
     '#ifdef RELIEF', '  { vec4 nb = texture(uSB, vec3(uv, A3.x)); nt = (nb.rg * 2.0 - 1.0) * A5.z * 0.9; fRough = mix(A3.z, clamp(A3.z * nb.b * A6.w, 0.05, 1.0), A5.z); }', '#endif',
-    '  if (A5.y > 0.0) { float row = floor(y / A5.y), ux = u + (A5.x > 0.0 ? fract(row * 0.5) * A5.x : 0.0), j = grid(y, A5.y, 0.016, w.y); if (A5.x > 0.0) j = max(j, grid(ux, A5.x, 0.016, w.x)); wall *= (1.0 - 0.42 * j) * mix(1.0, 0.93 + 0.14 * h21(vec2(A5.x > 0.0 ? floor(ux / A5.x) : 0.0, row) + seed), smoothstep(0.6, 0.15, w.y)); }',
+    '  if (A5.y > 0.0) { bool form = A7.w > 0.5; float vy = form ? y + A5.y * 0.5 : y, row = floor(vy / A5.y), ux = u + (A5.x > 0.0 ? form ? A5.x * 0.5 : fract(row * 0.5) * A5.x : 0.0), j = grid(vy, A5.y, 0.016, w.y); if (A5.x > 0.0) j = max(j, grid(ux, A5.x, 0.016, w.x)); wall *= (1.0 - 0.42 * j) * mix(1.0, 1.0 + (form ? 0.05 : 0.14) * (h21(vec2(A5.x > 0.0 ? floor(ux / A5.x) : 0.0, row) + seed) - 0.5), smoothstep(0.6, 0.15, w.y));',
+    '    if (A7.w > 1.5 && w.y < 0.12) { vec2 h = (abs(fract(vec2(ux, vy) / A5.xy) - 0.5) - 0.27) * A5.xy; wall *= 1.0 - 0.6 * (1.0 - smoothstep(0.024, 0.036 + w.y, length(h))) * smoothstep(0.12, 0.03, w.y); } }',
     '  bool open = (fg & 1) == 0 && gl_FrontFacing; float wGlass = 0.0; vec3 cGlass = vec3(0.0), cBl = vec3(0.0), nG = N, gT = vec3(1.0), gLean = vec3(0.0); fN = N;',
     '  if (kind == 6.0) { float a = u * 6.2832, k = smoothstep(0.6, 0.2, w.x); nt.x += cos(a) * 0.55 * k; wall *= 1.0 - 0.28 * (0.5 - 0.5 * sin(a)) * k - 0.14 * (1.0 - k); }',
     '  if (kind == 2.0 && open) { float g = grid(y, A0.y, A0.w, w.y); wall = mix(wall, cS * tex, g); nt.y += (cov(mod(y, A0.y), 0.0, A0.w * 0.5, w.y) - 0.3) * 0.5; if (A0.x > 0.0) wall = mix(wall, cM, grid(u, A0.x, A4.w, w.x)); }',

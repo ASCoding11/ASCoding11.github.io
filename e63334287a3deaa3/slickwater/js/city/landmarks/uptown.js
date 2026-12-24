@@ -91,18 +91,6 @@
     detail: function (k) { k.at(-304.9, -2748.8, PI / 2); k.flood = ['#ffeccc', 0.65, 0.35, 0, 34]; k.row([-15.4, -9.4, 9.4, 15.4], 1.7, 0.95, 3.6, 23.6, 'limeP', { order: 2, fluted: 'limeF', n: 16 }); }
   });
 
-  // ------------------------------------------------------------------ Madison Square Garden (1968)
-  S('drum', { kind: 2, bay: 4.35, fh: 40, h: 0.01, w: 1, mw: 0.45, tex: 'concrete', wall: '#a99f90', sp: '#a99f90', mu: '#6f675c', rough: 0.85, e: 0 }); S('drumP', { kind: 0 }, 'drum'); S('drumGlass', { kind: 1, bay: 3, fh: 6, w: 2.8, h: 5.4, sill: 0.2, n: 1, px: 1, py: 2, fr: 0.08, dep: 0.1, wall: '#3a3835', mu: '#3a3835', bl: 0, lit: 5, e: 0, tex: 'stucco' });
-  L.add('garden', {   // (not local: from afar a red brick block stood in for it)
-    x: -184, z: 1041, near: 200, high: 40, cut: [[-182.6, 1040.2, 3]],
-    shell: function (k) {
-      k.prism([-258.5, 1000, -240, 982, -130, 982, -112, 1000, -83.4, 1000, -83.4, 1090, -258.5, 1100], 0, 7.4, 'drumGlass', { fl: 1, t: 1 }); k.cap([-258.5, 1000, -240, 982, -130, 982, -112, 1000, -83.4, 1000, -83.4, 1090, -258.5, 1100], 7.4, 'gravel');
-      k.at(-185.5, 1041, 0); k.flood = ['#cfe0ff', 0.35, 0.5, 6, 46]; k.lathe(0, 0, [[62, 7.4], [62, 12]], 64, 'drumGlass', { win: 390 }); k.lathe(0, 0, [[62, 12], [66.5, 12], [66.5, 13]], 64, 'drumP'); k.lathe(0, 0, [[66.5, 13], [66.5, 41]], 64, 'drum', { win: 4.35 * 96 }); k.lathe(0, 0, [[66.5, 41], [67.3, 41], [67.3, 45.6], [64, 45.6], [64, 44.4]], 64, 'drumP'); k.lathe(0, 0, [[64, 44.4], [30, 42.4], [0, 42]], 48, 'gravel'); for (var i = 0; i < 48; i++) { var a = i / 48 * PI * 2; k.box(Math.sin(a) * 64.6, Math.cos(a) * 64.6, 1.1, 1.3, 7.4, 13, 'drumP', { yaw: a, plain: true }); }
-      k.flood = null; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { var x = c[0] * 49.6, z = c[1] * 48.6, yaw = c[0] * c[1] > 0 ? PI / 4 : -PI / 4; k.box(x, z, 23, 15, 0, 40.2, 'drumP', { yaw: yaw, top: 'gravel' }); k.solid(-185.5 + x, 1041 + z, 11.5, 7.5, 0, 40.2, yaw); });   // the four corners with the stairs in them, seen in the laser scan
-      for (i = 0; i < 6; i++) k.solid(-185.5, 1041, 64.5 * Math.cos(PI / 12), 64.5 * Math.sin(PI / 12), 0, 44, i * PI / 6); k.solid(-172, 1041, 86, 40, 0, 7.4);
-    }
-  });
-
   // ------------------------------------------------------------------ the lantern at Hudson Yards: ours, a twist of bronze bars with a stair round its heart
   S('bronzeL', { kind: 0, tex: 'stucco', wall: '#9a6a43', metal: 0.7, rough: 0.35, grit: 0.4 });
   // A honeycomb of stairs, open to the sky: every landing sends a flight up to either side, and the next ring takes them half a step on. Copper outside and

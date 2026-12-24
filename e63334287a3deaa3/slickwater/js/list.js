@@ -150,6 +150,8 @@
       city/landmarks/midwest-public
       city/landmarks/midwest11
       city/landmarks/midwest12
+      city/landmarks/arena
+      city/landmarks/mideast-mission
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
       city/landmarks/chelsea-soho2

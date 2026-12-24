@@ -32,3 +32,9 @@
 - Fifth Avenue Presbyterian Church: outline and heights from the same scan; doors, windows and stonework are drawn from general knowledge, not from a photo or report.
 - That the same church is of red New Jersey sandstone, has a clock in its tower and a door on each street; that Sacred Heart (51st Street) is red brick with terracotta, Sts. Cyril and Methodius (41st Street) grey schist with limestone and a statue in its gable, St. Clement's (46th Street) patterned brick with scale slates: facts from encyclopaedia articles and local history pages. How the openings are laid out is our own guess.
 - 55 and 70 Hudson Yards, 989 Sixth Avenue, Hudson Commons and the hotel in 33rd Street: outlines and heights from the City's 3D model; what the fronts are made of, and that 70 Hudson Yards is about half its height at the end of 2026, was read as facts in public descriptions and construction news. No photo or drawing was copied, no company's name is shown.
+
+## Madison Square Garden (arena.js)
+
+- Its round wall, roof, glass escalator towers, the wing toward Seventh Avenue and the block on Eighth Avenue: outlines and heights read off the public laser scan of 2017 (NOAA data set 9306, public domain); colours of roof and walls from the State's aerial photographs.
+- The 48 dark slabs with a light behind every gap, the glowing ring under the rim, the boards, doors and what the walls are made of: looked up in three open street photographs of 11 September 2018 on [Panoramax](https://panoramax.ign.fr/) (IGN, Licence Ouverte / etalab-2.0; pictures 666e8d34, d3c04d8a and 78e789b0). Facts only: no picture is in the game, and the boards carry our own adverts.
+- What stands on the roof in detail, the lobby and the sides toward 31st and 33rd Street that no photo shows are our guess.

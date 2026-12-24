@@ -159,7 +159,7 @@
   });
 
   // ------------------------------------------------------------------ 53 West 53rd (2019), over the museum: steel-grey bones on the slant, three slabs shaved to points, 320 m
-  S('t53', { bay: 1.6, fh: 3.8, w: 1.5, h: 3.1, wall: '#2f3539', sp: '#3a4349', mu: '#43494d', gl: '#a9bccb', f0: 0.28, lit: 0.6 }, 'mwGlass'); S('t53B', { kind: 0, tex: 'stucco', wall: '#a3a9ac', rough: 0.45, metal: 0.4, grit: 0.3 }); S('t53C', { kind: 0, tex: 'stucco', wall: '#e4e4df', rough: 0.5, grit: 0.2 });
+  S('t53', { bay: 1.6, fh: 3.8, w: 1.5, h: 3.1, wall: '#2a2e31', sp: '#2f3538', mu: '#3a3f42', gl: '#87939b', f0: 0.24, lit: 0.6 }, 'mwGlass'); S('t53B', { kind: 0, tex: 'stucco', wall: '#b4b8b7', rough: 0.45, metal: 0.4, grit: 0.3 }); S('t53C', { kind: 0, tex: 'stucco', wall: '#e4e4df', rough: 0.5, grit: 0.2 });
   L.add('west53_53', {
     x: 338, z: -684, near: 190, high: 60, cut: [[338.7, -685.7, 3]],
     shell: function (k) {
@@ -170,7 +170,7 @@
         crystal(k, P.map(function (p) { return [p[0], p[1], y]; }), Q, 't53', { top: 't53B', sunk: 6 });
         // its bones: on each of the four faces, zigzags that never quite repeat
         for (var f = 0; f < 4; f++) { var g = (f + 1) % 4, at = function (u, v) { var a = P[f], b = P[g], c = Q[g], d = Q[f], x = (a[0] + (b[0] - a[0]) * u) * (1 - v) + (d[0] + (c[0] - d[0]) * u) * v, z = (a[1] + (b[1] - a[1]) * u) * (1 - v) + (d[1] + (c[1] - d[1]) * u) * v, t = y * (1 - v) + (d[2] + (c[2] - d[2]) * u) * v; return [x, t, z]; }, N = up(at(0, 0), at(1, 0), at(0, 1)), mx = at(0.5, 0.5); if (N[0] * (mx[0] - (s[0] + s[1]) / 2) + N[2] * (mx[2] - (s[2] + s[3]) / 2) < 0) N = [-N[0], -N[1], -N[2]];
-          [[0, 0, 0, 1], [1, 0, 1, 1]].forEach(function (e) { bar(k, at(e[0], e[1]), at(e[2], e[3]), N, 0.9, 't53B'); }); var c = f & 1 ? 6 : 9, w = f & 1 ? [0, 0.62, 0.2, 1, 0.45, 0.9, 0.1, 0.7] : [0, 1, 0.15, 0.85, 0, 1, 0.3, 1, 0, 0.8]; for (var i = 0; i < c; i++) bar(k, at(w[(i + n) % w.length], i / c), at(w[(i + n + 1) % w.length], (i + 1) / c), N, 0.75, 't53B'); if (!(f & 1)) continue; for (i = 0; i < 5; i++) bar(k, at(1 - w[(i + n) % w.length], i / 5), at(1 - w[(i + n + 1) % w.length], (i + 1) / 5), N, 0.75, 't53B'); }
+          [[0, 0, 0, 1], [1, 0, 1, 1]].forEach(function (e) { bar(k, at(e[0], e[1]), at(e[2], e[3]), N, 1.25, 't53B'); }); var c = f & 1 ? 6 : 9, w = f & 1 ? [0, 0.62, 0.2, 1, 0.45, 0.9, 0.1, 0.7] : [0, 1, 0.15, 0.85, 0, 1, 0.3, 1, 0, 0.8]; for (var i = 0; i < c; i++) bar(k, at(w[(i + n) % w.length], i / c), at(w[(i + n + 1) % w.length], (i + 1) / c), N, 1.45, 't53B'); if (!(f & 1)) continue; for (i = 0; i < 5; i++) bar(k, at(1 - w[(i + n) % w.length], i / 5), at(1 - w[(i + n + 1) % w.length], (i + 1) / 5), N, 1.45, 't53B'); }
       });
       ground(k, A, 40);
     },
