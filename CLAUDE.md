@@ -1,6 +1,6 @@
 # Working on this repo
 
-This site (ascoding11.github.io, also served at ascoding11.com) is co-owned by Arjun and ngcoding10, who have equal say. Either owner can decide on changes and merge pull requests on their own; don't ask one owner for the other's approval. When an owner asks Claude to merge, or has said Claude may merge automatically, Claude merges once the change is tested. Standing instruction from an owner: for every change they ask for, Claude tests it, opens the pull request and merges it automatically, without asking whether to merge; ask first only when that owner says so for a specific change. Other contributors work in a fork and send pull requests for an owner to review. Read `README.md` first: it describes every page and game, and how each one stores its data.
+This site (ascoding11.github.io, also served at ascoding11.com) is co-owned by Arjun and ngcoding10, who have equal say. Either owner can decide on changes and merge pull requests on their own; don't ask one owner for the other's approval. When an owner asks Claude to merge, or has said Claude may merge automatically, Claude merges once the change is tested. Standing instruction from an owner: for every change they ask for, Claude tests it, opens the pull request and merges it automatically, without asking whether to merge; ask first only when that owner says so for a specific change, or when it is a risky change: one that alters how online play, sign-in and accounts, or saved progress works. For those (owner decision, December 2026), run `/code-review`, fix what it finds, then show the owner the result and wait for their go-ahead before merging. Looks, levels, text and small fixes still merge automatically. Other contributors work in a fork and send pull requests for an owner to review. Read `README.md` first: it describes every page and game, and how each one stores its data.
 
 ## How the site is built
 
@@ -21,7 +21,7 @@ When editing a game, read its section in `README.md` first and keep its existing
 Two owner rules for how every game is made (December 2026):
 
 - **Graphics match what the game is based on.** A Roblox-style game is blocky; a game about something real and realistic (a war, a sport, a real place) looks as close to real life as the browser can manage.
-- **Everything is built from scratch in code**: models, textures, scenery, effects and sounds. Online models and photos are for looking at only; never download, import, convert or trace one into a game. Art already in the repo stays until an owner asks for it to be replaced.
+- **Everything is built from scratch in code**: models, textures, scenery, effects and sounds. Online models and photos are for looking at only; never download, import, convert or trace one into a game. Art already in the repo stays until an owner asks for it to be replaced. A git hook (`.githooks/pre-commit`) stops commits that add 3D model files; never skip it with `--no-verify`.
 
 When adding a game, or restyling one, use the `new-game` skill (`.claude/skills/new-game/SKILL.md`): it explains both rules and has the full checklist (folder and pictures, room prefix, loading screen, typed address, shop, README, What's new, phone page). Don't call a new game finished until every line that applies is done.
 
