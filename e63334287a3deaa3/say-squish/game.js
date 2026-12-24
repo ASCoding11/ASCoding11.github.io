@@ -37,8 +37,8 @@
     var w = innerWidth, h = innerHeight, d = Math.min(2, devicePixelRatio || 1), k = V ? V.kind : 'crowd', n = V ? V.n : 5, half = V ? V.half : 2, flat = h < 520 && w > h, wide = k === 'crowd' ? half * 2 + 0.6 : k === 'class' ? 1.1 + 0.16 * n + 1.5 : k === 'selfie' ? 1.65 + 0.07 * n + 1.5 : half * 2 + 1.2;
     if (view.W !== w || view.H !== h || view.dpr !== d || cv.width !== Math.round(w * d)) { view.W = w; view.H = h; view.dpr = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
     if (k === 'crowd') { var low = page === 'lobby' || page === 'menu', sh = low && !flat ? $(page).querySelector('.sheet').offsetHeight + 26 : h * 0.3, top = page === 'menu' ? Math.min(210, h * 0.27) : 60; view.U = Math.max(24, Math.min(w * (low && flat ? 0.5 : 1) / wide, (h - sh - top) / 2.5)); view.y = h - sh - view.U * 0.25; view.cx = low && flat ? w * 0.27 : w / 2; return; }
-    view.cx = w / 2; if (flat) { view.U = Math.min((w - 230) / wide, (h - 66) / 3.75); view.y = h - 24; $('me').style.top = 'auto'; $('me').style.bottom = '6px'; $('count').style.top = '26%'; return; }
-    view.U = Math.min(w / wide, (h - 290) / 3.9); view.y = Math.round(h - Math.max(170, (h - 120 - view.U * 3.9) * 0.62 + 60)); $('me').style.bottom = 'auto'; $('me').style.top = view.y + (h < 720 ? 14 : 26) + 'px'; $('count').style.top = Math.max(150, view.y - view.U * 4.3) + 'px';
+    view.cx = w / 2; if (flat) { view.U = Math.min((w - 230) / wide, (h - 66) / 3.75); view.y = h - 24; $('me').style.top = 'auto'; $('me').style.bottom = '6px'; $('count').style.top = '34%'; $('count').style.right = '70%'; return; }
+    view.U = Math.min(w / wide, (h - 290) / 3.9); view.y = Math.round(h - Math.max(170, (h - 120 - view.U * 3.9) * 0.62 + 60)); $('me').style.bottom = 'auto'; $('me').style.top = view.y + (h < 720 ? 14 : 26) + 'px'; $('count').style.right = '0'; $('count').style.top = Math.max(150, view.y - view.U * 4.3) + 'px';
   }
   addEventListener('resize', function () { size(); });
 
