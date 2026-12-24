@@ -410,6 +410,8 @@
     '      vec3 ins = vec3(0.012, 0.013, 0.014) * uSkyC * 2.0; float occ = home ? step(pk, lit) : step(h21(vec2(fl * 1.9, seed + 11.0)) < 0.55 ? h21(vec2(fl, seed + 19.0)) : h21(ro * 1.7 + seed + 31.0), lit) * step(pk, 0.95); occ = mix(occ, min(lit, 1.0), wee);',
     // (from far off groups of windows two dots wide go on and off instead, an office's groups along its floors: a skyline glitters, where the average of all is only a grey; each size of group goes over into the next)
     '      if (wee > 0.0 && lit > 0.0 && uNight > 0.0) { float z = log2(max(max(w.x / cw, w.y / fh) * 2.0, 1.0)), z0 = floor(z), g0 = exp2(z0); vec2 wd = vec2(home ? 1.0 : 4.0, 1.0); float a = step(h21(floor(id / (wd * g0)) + seed * 0.37 + z0 * 3.0), lit), b = step(h21(floor(id / (wd * g0 * 2.0)) + seed * 0.37 + z0 * 3.0 + 3.0), lit); occ = mix(occ, mix(min(lit, 1.0), mix(a, b, z - z0), 0.8) * 1.4, wee * uNight); }',
+    // (by day the lamps behind a window are lost against what the pane mirrors: photographs of towers in the sun show none. A style with lit 2 or more, a lobby, keeps its light)
+    '      if (A4.z < 1.9) occ *= mix(0.14, 1.0, smoothstep(0.03, 0.40, uNight));',
     '#ifdef ROOMS',
     '      if (w.x < 0.14 && far < 0.5) { float rw = max(bay, 3.0); ins = room(vec2(clamp(q.x + rw * 0.5, 0.01, rw - 0.01), clamp(oy, 0.01, fh - 0.01)), vec3(-v.x, -v.y, v.z), vec3(rw, fh, 4.5), bi * 3.1 + fl * 17.0 + seed, home ? step(h21(vec2(bi, fl) * 1.3 + seed + 4.0), lit) : occ); } else',
     '#endif',
