@@ -117,6 +117,7 @@
       city/landmarks/chelsea-more
       city/landmarks/villagekit
       city/landmarks/villagehouse
+      city/landmarks/villagestoops
       city/landmarks/villageparts
       city/landmarks/villagedata
       city/landmarks/villageironfloors
