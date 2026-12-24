@@ -107,6 +107,7 @@
       city/landmarks/roofs
       city/screens-map
       city/landmarks/timessquare
+      city/landmarks/fortysecond
       city/screens
       city/landmarks/mideast-data
       es/timessquare
