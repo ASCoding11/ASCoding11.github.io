@@ -502,7 +502,7 @@
   X.busy = function () { return X.list.some(function (r) { return r.st === 'coming'; }) || jobs.length > 0; };
 
   // in a room with no window or door on the street (noWall, and not view: true, a flat high up that looks out over the roofs) the whole city is put away while the eye is in it: nobody can see it, and it is most of what is drawn
-  var OUT = /^(city|landmarks|beyond|screens|transit|crowd|cars|cars glass|cars shade|under shade|shop signs|iron glass|grass|yard-.*|river|streets-.*)$/, away = null;
+  var OUT = /^(city|landmarks|beyond|screens|transit|cars|cars glass|cars shade|under shade|shop signs|iron glass|grass|yard-.*|river|streets-.*)$/, away = null;   // (the crowd stays: a band, an audience, people on a platform are part of it)
   // from a flat with a view the backs of the city's walls aren't drawn, or its own house front would stand before the windows (only what the card leaves out changes: nothing is compiled again)
   // (view: 'city': behind a landmark's own face; the landmarks are put away, the streets stay)
   var open_ = false, OWN = /^landmarks/, SMALL = /^(crowd|cars glass|cars shade|under shade|shop signs|iron glass|grass|yard-.*|streets-.*)$/;   // (SMALL: what nobody makes out from nine floors up)

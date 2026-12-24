@@ -84,7 +84,7 @@
     frame: function (r, dt) {
       var d = !(RP.night > 0.5), i, to = on() && t > 1.2 && t < LONG - 2.5 ? 1 : 0; if (d !== day) { day = d; for (i = 0; i < 3; i++) { r.parts['daym' + i].show(d); r.parts['darkm' + i].show(!d); } }
       if (on() && calm()) dance(r); if (lift !== to) { lift = to > lift ? Math.min(to, lift + dt / 2.6) : Math.max(to, lift - dt / 2.2); r.parts.drape.move(0, UP * smooth(lift), 0); }
-      r.ta = on() ? 0.16 : 1; r.tb = on() ? 1.25 : 0.12;
+      r.ta = on() ? 0.2 : 1; r.tb = on() ? 1.25 : 0.12;
     }
   });
   function seat(r) {

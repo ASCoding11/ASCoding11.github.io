@@ -2,7 +2,7 @@
 await ev(async () => { await __RP__.start('new'); RP.Rooms.now = true; if (RP.Run.cur) RP.Run.quit(); });
 for (const id of process.env.ONLY ? process.env.ONLY.split(' ') : await ev(() => RP.Rooms.list.filter(r => r.def.stairs).map(r => r.id))) {
   const q = await ev(async id => {
-    const r = RP.Rooms.all[id], R = __RP__, G = RP.G; await R.go(r.at(0, 0, -3).x, r.at(0, 0, -3).z, r.yaw, { fresh: true }); for (let i = 0; i < 300 && r.st !== 'in'; i++) { R.step(1); await new Promise(k => setTimeout(k, 40)); }
+    const r = RP.Rooms.all[id], R = __RP__, G = RP.G; await R.go(r.at(0, 0, -3).x, r.at(0, 0, -3).z, r.yaw, { fresh: true }); for (let i = 0; i < 1500 && r.st !== 'in'; i++) { R.step(1); await new Promise(k => setTimeout(k, 40)); } if (r.st !== 'in') return ['never came in: ' + r.st];
     r.partL.forEach(p => { if (p.kind === 'door') { p.locked = false; } }); const out = [];
     for (const down of [false, true]) {
       const L = r.stairs(down), p = G.player; if (!down) { p.pos.set(L[0].x, 0.15, L[0].z); p.vel.set(0, 0, 0); }
