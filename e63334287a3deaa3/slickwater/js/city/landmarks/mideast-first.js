@@ -251,5 +251,47 @@
       if (n === 0 || n === 2) { k.box(n ? 0 : -9.5, 1.75, n ? 8.4 : 9.4, 0.2, 3.55, 4.95, 'fiRed', { plain: true, under: true }); k.letters('DEALWELL', n ? 0 : -9.5, 3.86, 1.87, 0.78, 'fiWht'); k.at(f[1], f[2], n ? -PI / 2 : 0, TY); E.doors(k, n ? 0 : -9.5, 2.2, 2.45, 'glassDoor', 0.13); }
     }); k.at();
   }
+  // ------------------------------------------------------------------ Second Avenue: where the bridge begins
+  // Measured in the State's aerial photographs (2022, 2023): the lanes fan out behind a wall on 60th Street, the road from 59th curves up to them, and
+  // between the two lies a wedge of brown hexagons with black rails round it and the little terracotta house of the trolleys under the bridge (1909)
+  S('qpRoad', { kind: 0, tex: 'asphalt', wall: '#5b5c5d', rough: 0.95, grit: 1 }); S('qpHex', { kind: 0, tex: 'stone', wall: '#857767', jw: 0.42, jh: 0.36, rough: 0.9, grit: 1 }); S('qpWall', { kind: 0, tex: 'stone', wall: '#8c7a65', jw: 1.6, jh: 0.8, rough: 0.9 }); S('qpLine', { kind: 0, tex: 'stucco', wall: '#d5d5d0', rough: 0.8, jw: 0, jh: 0 }); S('qpLane', { wall: '#3f7f5c' }, 'qpLine'); S('qpSign', { wall: '#0d5c3f', rough: 0.45, grit: 0.1 }, 'qpLine'); S('qpWht', { wall: '#eceeea', rough: 0.4, grit: 0 }, 'qpLine');
+  S('qpTile', { kind: 0, tex: 'stone', wall: '#b9ab90', jw: 0.6, jh: 0.35, rough: 0.6 }); S('qpCop', { kind: 0, tex: 'stucco', wall: '#5f8f7c', rough: 0.7, jw: 0.5, jh: 0 }); S('tbub', { kind: 0, tex: 'stucco', wall: '#b4b9b7', rough: 0.55, grit: 0.25, jw: 4.7, jh: 0 });
+  var SIGN = [[1453.4, -1149.6], [1446.4, -1164.4]], SYAW = Math.atan2(-14.8, -7), QY = 0.185, WEDGE = [[1434.6, -1182.6], [1499, -1181.8], [1483, -1178.4], [1462, -1169.4], [1447, -1163.6], [1437.5, -1163.8], [1433.8, -1170]];
+  L.add('bridgePlaza', { x: 1466, z: -1176, near: 200, local: true,
+    shell: function (k) {
+      function flat(P, y, s) { k.poly(P.map(function (p) { return [p[0], y, p[1]]; }), s, { n: [0, 1, 0] }); }
+      function line(a, b, w, s) { var d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(d[0], d[1]), n = [-d[1] / l * w / 2, d[0] / l * w / 2]; flat([[a[0] + n[0], a[1] + n[1]], [b[0] + n[0], b[1] + n[1]], [b[0] - n[0], b[1] - n[1]], [a[0] - n[0], a[1] - n[1]]], QY + 0.02, s || 'qpLine'); }
+      flat([[1427.4, -1202.4], [1505.6, -1202.4], [1505.6, -1182.6], [1427.4, -1182.6]], QY, 'qpRoad');
+      flat([[1433.2, -1160], [1437.5, -1163.8], [1447, -1163.6], [1462, -1169.4], [1483, -1178.4], [1499, -1181.8], [1505.6, -1182.6], [1505.6, -1173.2], [1499, -1172.2], [1476, -1165], [1456.7, -1151.9], [1440.4, -1138.8], [1433.2, -1139.4]], QY, 'qpRoad');
+      [[1424.4, 1427.4, -1202.4, -1182.6], [1430.6, 1433.2, -1160, -1139.4]].forEach(function (q) { k.poly([[q[0], 0.02, q[2]], [q[1], QY, q[2]], [q[1], QY, q[3]], [q[0], 0.02, q[3]]], 'qpRoad', { n: [-0.06, 1, 0] }); });
+      flat(WEDGE, QY + 0.02, 'qpHex'); flat([[1434.6, -1178.5], [1437.2, -1179.5], [1438.4, -1172], [1437, -1166], [1434.6, -1168]], QY + 0.04, 'qpLane');
+      var i, j, x, z; for (i = 1; i < 6; i++) for (x = 1438; x < 1500; x += 7.6) { z = -1202 + i * 3.25; line([x, z], [x + 3, z], 0.14); } line([1435.4, -1202], [1435.4, -1183], 0.45); line([1434, -1202.1], [1504, -1202.1], 0.14); for (i = 0; i < 6; i++) { z = -1200.4 + i * 3.25; [1441, 1462].forEach(function (x) { line([x + 2.6, z], [x, z], 0.16); flat([[x - 1.1, z], [x + 0.3, z - 0.55], [x + 0.3, z + 0.55]], QY + 0.02, 'qpLine'); }); }
+      var C = [[1437, -1150.6], [1448, -1156], [1459, -1162.2], [1471, -1169.2], [1484, -1174.4], [1499, -1177.4]]; for (i = 0; i + 1 < C.length; i++) for (j = 0; j < 2; j++) { var t = 0.1 + j * 0.5, f = function (t) { return [C[i][0] + (C[i + 1][0] - C[i][0]) * t, C[i][1] + (C[i + 1][1] - C[i][1]) * t]; }; line(f(t), f(t + 0.24), 0.14); }
+      // the wall along 60th Street
+      k.box(1470, -1203.6, 58, 0.7, 0, 1.35, 'qpWall', { plain: true }); k.box(1470, -1203.6, 58.2, 0.95, 1.35, 1.55, 'qmPale', { plain: true, under: true }); k.solid(1470, -1203.6, 29, 0.4, 0, 1.55);
+      // the house of the trolleys: terracotta piers, dark panes, a copper roof that stands out
+      var X = 1453, Z = -1175.4; k.box(X, Z, 7.4, 5.6, 0, 0.9, 'qpTile', { plain: true }); k.box(X, Z, 6.7, 4.9, 0.9, 3.5, 'winBig', { plain: false }); k.box(X, Z, 7.4, 5.6, 3.5, 4.3, 'qpTile', { plain: true, under: true }); [[-3.35, -2.45], [-1.1, -2.45], [1.1, -2.45], [3.35, -2.45], [-3.35, 0], [3.35, 0]].forEach(function (p) { [-1, 1].forEach(function (m) { if (p[1] || m > 0) k.box(X + p[0], Z + p[1] * m, 0.55, 0.55, 0.9, 3.5, 'qpTile', { plain: true }); }); });
+      k.box(X, Z, 9, 7.2, 4.3, 4.6, 'qpCop', { plain: true, under: true }); [[[-4.5, 3.6], [4.5, 3.6], [1.6, 0.4], [-1.6, 0.4]], [[4.5, -3.6], [-4.5, -3.6], [-1.6, -0.4], [1.6, -0.4]], [[4.5, 3.6], [4.5, -3.6], [1.6, -0.4], [1.6, 0.4]], [[-4.5, -3.6], [-4.5, 3.6], [-1.6, 0.4], [-1.6, -0.4]]].forEach(function (q) { k.poly(q.map(function (p, i) { return [X + p[0], i < 2 ? 4.6 : 6.1, Z + p[1]]; }), 'qpCop', { up: true }); }); k.poly([[X - 1.6, 6.1, Z + 0.4], [X + 1.6, 6.1, Z + 0.4], [X + 1.6, 6.1, Z - 0.4], [X - 1.6, 6.1, Z - 0.4]], 'qpCop', { n: [0, 1, 0] }); k.solid(X, Z, 3.7, 2.8, 0, 4.6);
+      // the green sign over the road up from 59th Street, for those who drive onto the bridge
+      [SIGN[0], SIGN[1]].forEach(function (p) { k.box(p[0], p[1], 0.42, 0.42, 0, 7.8, 'steel', { plain: true }); k.box(p[0], p[1], 0.9, 0.9, 0.1, 0.5, 'qmPale', { plain: true }); k.solid(p[0], p[1], 0.24, 0.24, 0, 7.8); }); k.at((SIGN[0][0] + SIGN[1][0]) / 2, (SIGN[0][1] + SIGN[1][1]) / 2, SYAW); [6.1, 7.4].forEach(function (y) { k.box(0, 0, 16, 0.22, y, y + 0.2, 'steel', { plain: true, under: true }); }); k.box(0, 0.24, 10.4, 0.14, 5.4, 8.2, 'qpSign', { plain: true, under: true }); k.at();
+    },
+    detail: function (k) {
+      k.at((SIGN[0][0] + SIGN[1][0]) / 2, (SIGN[0][1] + SIGN[1][1]) / 2, SYAW); E.text(k, 'QUEENSBORO', 0, 7.2, 0.33, 0.72, 'qpWht'); E.text(k, 'BRIDGE', 0, 6.2, 0.33, 0.72, 'qpWht'); [-3.9, 3.9].forEach(function (x) { k.poly([[x - 0.5, 6.5, 0.33], [x, 5.8, 0.33], [x + 0.5, 6.5, 0.33]], 'qpWht', { n: [0, 0, 1] }); }); k.at();
+      // black rails of bent tube round the wedge
+      for (var i = 0; i < WEDGE.length; i++) { var a = WEDGE[i], b = WEDGE[(i + 1) % WEDGE.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.floor(l / 2.3), j; for (j = 0; j < n; j++) { var p = [0.2, 0.8].map(function (t) { t = (j + t) / n; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }), cx = 1455, cz = -1175, q = p.map(function (c) { var d = Math.hypot(cx - c[0], cz - c[1]); return [c[0] + (cx - c[0]) / d * 0.5, c[1] + (cz - c[1]) / d * 0.5]; }); k.tube([[q[0][0], 0.15, q[0][1]], [q[0][0], 0.95, q[0][1]], [q[1][0], 0.95, q[1][1]], [q[1][0], 0.15, q[1][1]]], 0.045, 6, 'fiBlk'); k.solid((q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2, 0.12, 0.12, 0, 0.95); } }
+    } });
+
+  // the white bubble over the tennis courts, from 59th to 60th Street under the bridge (there in every aerial photograph from 2015 to 2025)
+  L.add('tennisBubble', { x: 1813.5, z: -1173, near: 170, local: true,
+    shell: function (k) {
+      var X = 1813.5, Z = -1173, A = 37.5, B = 29.5, H = 10.5, N = 20, M = 16, i, j, b = k.n; function y(u, v) { return H * Math.pow(Math.max(0, (1 - Math.pow(Math.abs(u), 3.2)) * (1 - Math.pow(Math.abs(v), 3.2))), 0.55); } function c(t) { return Math.sin(t * PI / 2); }
+      for (j = 0; j <= M; j++) for (i = 0; i <= N; i++) { var u = c(i / N * 2 - 1), v = c(j / M * 2 - 1), e = 0.02, u0 = Math.max(-1, u - e), u1 = Math.min(1, u + e), v0 = Math.max(-1, v - e), v1 = Math.min(1, v + e), dx = -(y(u1, v) - y(u0, v)) / ((u1 - u0) * A), dz = -(y(u, v1) - y(u, v0)) / ((v1 - v0) * B); if (Math.abs(u) > 0.999) { dx = u * 6; dz = 0; } if (Math.abs(v) > 0.999) { dz = v * 6; if (Math.abs(u) <= 0.999) dx = 0; } var l = Math.hypot(dx, 1, dz); k.v(X + u * A, y(u, v) + 0.15, Z + v * B, dx / l, 1 / l, dz / l, u * A, v * B, 'tbub', 1); }
+      for (j = 0; j < M; j++) for (i = 0; i < N; i++) { var q = b + j * (N + 1) + i; k.t(q, q + N + 1, q + 1); k.t(q + 1, q + N + 1, q + N + 2); }
+      k.box(X, Z, A * 2 + 0.8, B * 2 + 0.8, 0, 0.4, 'qmPale', { plain: true }); k.solid(X, Z, A - 0.6, B - 0.6, 0, 5); k.solid(X, Z, A - 5, B - 5, 5, 9); k.solid(X, Z, A - 12, B - 10, 9, 10.4);
+      // the way in, facing the turrets, and the warm air's box
+      k.box(X - A - 1.6, Z + 12, 4.6, 5, 0, 3, 'qpSign', { plain: true, top: 'gravel' }); k.solid(X - A - 1.6, Z + 12, 2.3, 2.5, 0, 3); k.box(X + A + 2.6, Z + 14, 3, 5.6, 0.1, 2.5, 'steel', { plain: true }); k.solid(X + A + 2.6, Z + 14, 1.5, 2.8, 0, 2.5);
+    },
+    detail: function (k) { E.front(k, 'w', 1813.5 - 37.5 - 3.92, -1161); E.doors(k, 0, 1.9, 2.3, 'glassDoor'); for (var i = -6; i < 7; i++) { var R = [], u = i / 7; for (var j = 0; j <= 14; j++) { var v = Math.sin((j / 7 - 1) * PI / 2); R.push([(u * 37.5), 0.2 + 10.5 * Math.pow(Math.max(0, (1 - Math.pow(Math.abs(u), 3.2)) * (1 - Math.pow(Math.abs(v), 3.2))), 0.55), v * 29.5]); } k.at(1813.5, -1173, 0); k.tube(R, 0.035, 4, 'steel'); } E.front(k, 'w', 1813.5 - 37.5 - 3.92, -1161); E.text(k, 'TENNIS', 0, 2.45, 0.05, 0.42, 'qpWht'); } });
+  if (RP.Flora && RP.Flora.NOT) for (var bx = 1773; bx < 1856; bx++) for (var bz = -1205; bz < -1141; bz++) RP.Flora.NOT[bx + ',' + bz] = 1;
   L.before = (L.before || []).concat(hall);
 })();

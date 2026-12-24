@@ -29,6 +29,35 @@
   K.arches = arches;
   // ------------------------------------------------------------------ Bethesda Terrace. The fountain's middle is the frame's
   var FX = 203.4, FZ = -2197, B = fr(FX, FZ), HT = 5.9, HM = 2.9, LS = 3.1, HC = 5.0, st = 'pkSand';   // the drop and the landing: the laser scan (lower floor 4.9 m under the drive's edge, the balcony 1.0 over it)
+  // the hall's inside: a ceiling of glazed tiles in panels between gilded beams, painted panels in frames along the back wall (patterns of our own)
+  function hall(k) {
+    var x0 = -13.2, x1 = 10.4, z0 = 51.9, z1 = 60.5, nx = 9, nz = 3, w = (x1 - x0) / nx, d = (z1 - z0) / nz, i, j, C = [['beOchre', 'beBlue', 'beRust'], ['beOchre', 'beRust', 'beBlue'], ['beBuff', 'beBlue', 'beRust']];
+    function flat(cx, cz, q, y, st2) { K.face(k, q.map(function (p) { return [cx + p[0], y, cz + p[1]]; }), st2, [0, -1, 0]); }
+    function rect(a, b) { return [[-a, -b], [a, -b], [a, b], [-a, b]]; }
+    for (i = 0; i < nx; i++) for (j = 0; j < nz; j++) { var cx = x0 + (i + 0.5) * w, cz = z0 + (j + 0.5) * d, c = C[(i + j) % 3], a = w / 2 - 0.1, b = d / 2 - 0.1, n;
+      flat(cx, cz, rect(w / 2, d / 2), HC, c[0]); flat(cx, cz, rect(a - 0.1, b - 0.1), HC - 0.006, c[1]); flat(cx, cz, rect(a - 0.2, b - 0.2), HC - 0.012, 'beBuff'); flat(cx, cz, rect(a - 0.25, b - 0.25), HC - 0.018, c[0]);
+      flat(cx, cz, [[0, -b + 0.28], [a - 0.28, 0], [0, b - 0.28], [-a + 0.28, 0]], HC - 0.024, 'beBuff'); flat(cx, cz, [[0, -b + 0.38], [a - 0.36, 0], [0, b - 0.38], [-a + 0.36, 0]], HC - 0.03, c[2]);
+      for (n = 0; n < 8; n++) { var t = n / 8 * TAU, u = 0.4, v = 0.17; flat(cx, cz, [[Math.sin(t) * 0.12, Math.cos(t) * 0.12], [Math.sin(t + v) * u * 0.75, Math.cos(t + v) * u * 0.75], [Math.sin(t) * u, Math.cos(t) * u], [Math.sin(t - v) * u * 0.75, Math.cos(t - v) * u * 0.75]], HC - 0.036, n & 1 ? 'beBuff' : c[1]); }
+      [-1, 1].forEach(function (e) { [-1, 1].forEach(function (g) { flat(cx, cz, [[e * (a - 0.32), g * (b - 0.32)], [e * (a - 0.62), g * (b - 0.32)], [e * (a - 0.32), g * (b - 0.8)]], HC - 0.024, c[1]); }); }); }
+    for (i = 0; i <= nx; i++) k.box(x0 + i * w, (z0 + z1) / 2, 0.16, z1 - z0, HC - 0.2, HC, 'beGilt', { plain: true, under: true }); for (j = 0; j <= nz; j++) k.box((x0 + x1) / 2, z0 + j * d, x1 - x0, 0.16, HC - 0.2, HC, 'beGilt', { plain: true, under: true });
+    [[-13.2, -4.6], [1.8, 10.4]].forEach(function (e) { var L = (e[1] - e[0]) / 3, m, z = 60.48; function wall(q, z, s) { K.face(k, q.map(function (p) { return [p[0], p[1], z]; }), s, [0, 0, -1]); }
+      wall([[e[0], 0], [e[1], 0], [e[1], HC], [e[0], HC]], z, st); for (m = 0; m < 3; m++) { var c = e[0] + (m + 0.5) * L, h = L / 2 - 0.24, sp = 3.1, A = function (r, y0) { var q = [[c - r, y0], [c + r, y0]], t; for (t = 0; t <= 10; t++) q.push([c + Math.cos(t / 10 * Math.PI) * r, sp + Math.sin(t / 10 * Math.PI) * r]); return q; };
+        wall(A(h, 0.75), z - 0.01, 'beGilt'); wall(A(h - 0.07, 0.82), z - 0.018, 'beBuff'); wall(A(h - 0.24, 0.99), z - 0.026, 'beGreen'); wall(A(h - 0.29, 1.04), z - 0.034, m === 1 ? 'beRust' : 'beBuff'); wall([[c, 1.3], [c + h - 0.4, 2.35], [c, 3.4], [c - h + 0.4, 2.35]], z - 0.042, m === 1 ? 'beBuff' : 'beGreen'); wall([[c, 1.55], [c + h - 0.56, 2.35], [c, 3.15], [c - h + 0.56, 2.35]], z - 0.05, m === 1 ? 'beGreen' : 'beRust'); }
+      for (m = 0; m <= 3; m++) { var px = Math.max(e[0] + 0.17, Math.min(e[1] - 0.17, e[0] + m * L)); k.box(px, z - 0.07, 0.3, 0.14, 0, 3.0, st, { plain: true }); k.box(px, z - 0.09, 0.4, 0.2, 3.0, 3.16, st, { plain: true, under: true }); } k.box((e[0] + e[1]) / 2, z - 0.08, e[1] - e[0], 0.16, 0, 0.6, st, { plain: true }); });
+    [-9.3, -1.4, 6.5].forEach(function (a) { k.tube([[a, HC - 0.2, 54], [a, HC - 0.75, 54]], 0.02, 4, 'pkIron'); k.lathe(a, 54, [[0.06, HC - 0.72], [0.2, HC - 0.8], [0.17, HC - 1.15], [0, HC - 1.24]], 8, 'pkGlow'); });
+  }
+  // the great stairs' side walls: panels in raised frames, a stem winding up each with leaves, buds and rosettes (carved work of our own, not a copy)
+  function relief(k) {
+    var P = [[37.9, 1.1, 44.1, HM + 0.86], [48.1, HM + 1.3, 56.2, HT + 0.9]]; k.at(FX, FZ, AX, Y);
+    [-1, 1].forEach(function (e) { [-5.4, 5.4].forEach(function (o) { var a = -1.4 + e * 19.2 + o; [-1, 1].forEach(function (w) { P.forEach(function (q, n) {
+      var H = n ? 1.75 : 0.98, N = n ? 7 : 6, i, x = a + w * 0.36, at = function (t, v, out) { return [x + w * (out || 0), q[1] - 0.1 + (q[3] - q[1]) * t - H + H * v, q[0] + (q[2] - q[0]) * t]; }; if (!n) H = 0.86;
+      K.face(k, [at(0, 0, -0.004), at(1, 0, -0.004), at(1, 1, -0.004), at(0, 1, -0.004)], 'beShade', [w, 0, 0]); [[0, 0, 1, 0], [0, 1, 1, 1], [0, 0, 0, 1], [1, 0, 1, 1]].forEach(function (l) { k.tube([at(l[0], l[1]), at(l[2], l[3])], 0.07, 5, st); });
+      var S0 = []; for (i = 0; i <= N * 4; i++) S0.push(at(0.03 + 0.94 * i / (N * 4), 0.5 + 0.26 * Math.sin(i / 4 * Math.PI), 0.01)); k.tube(S0, 0.05, 5, st);
+      for (i = 0; i < N; i++) { var t = 0.03 + 0.94 * (i + 0.5) / N, up = i & 1 ? 1 : -1, c = at(t, 0.5 + up * 0.08, 0.03), j, R = H * 0.27; for (j = 0; j < 8; j++) { var b = j / 8 * TAU, l = R * (j & 1 ? 1 : 0.82), pt = function (g, m, o) { return [c[0] + w * o, c[1] + Math.sin(g) * m, c[2] + Math.cos(g) * m]; }, M0 = pt(b, l * 0.6, 0.11), T0 = pt(b, l, 0.01), O = pt(b, 0.02, 0.03); [-1, 1].forEach(function (y) { var E = pt(b + y * 0.36, l * 0.62, 0), n = [w * 0.7, Math.sin(b + y * 1.4) * 0.7, Math.cos(b + y * 1.4) * 0.7]; K.face(k, [O, M0, E], st, n); K.face(k, [M0, T0, E], st, n); }); }
+        K.face(k, [0, 1, 2, 3, 4, 5].map(function (j) { return [c[0] + w * 0.09, c[1] + Math.sin(j / 6 * TAU) * R * 0.28, c[2] + Math.cos(j / 6 * TAU) * R * 0.28]; }), st, [w, 0, 0]); }
+    }); }); }); }); k.at();
+  }
+  var styles0 = K.styles; K.styles = function () { styles0(); [['beOchre', '#a8762f'], ['beBlue', '#36536b'], ['beRust', '#83402b'], ['beBuff', '#d3bd8c'], ['beGreen', '#56705a'], ['beShade', '#75603d']].forEach(function (q) { RP.Landmarks.style(q[0], { kind: 0, tex: 'stucco', wall: q[1], rough: 0.4, grit: 0.25 }); }); RP.Landmarks.style('beGilt', { kind: 0, tex: 'stucco', wall: '#9c7430', rough: 0.45, metal: 0.5, grit: 0.4 }); };
   put('bethesda', [150, -2235, 262, -2105], { near: 240, cut: [[214.5, -2145.5, 5], [223, -2107, 5]], stone: st,
     ground: [['brick', 0.012, poly(B, [-27, -26, -12, -29, 10, -29, 25, -26, 25, 39, 17, 39, 17, 51, -20, 51, -20, 39, -27, 39])], ['brick', 0.012, poly(B, [-13.2, 51, 10.4, 51, 10.4, 60.5, 1.3, 60.5, 1.3, 72, -4.1, 72, -4.1, 60.5, -13.2, 60.5])]].concat([-20.5, 17.5].map(function (a) { return ['pale', 0.02, poly(B, [a - 0.35, 14, a + 0.35, 14, a + 0.35, 51, a - 0.35, 51]), true]; }), [-15, 22].map(function (b) { return ['pale', 0.021, poly(B, [-26, b, 24.5, b, 24.5, b + 0.6, -26, b + 0.6]), true]; }), [['pale', 0.022, K.disc(FX, FZ, 17.2, 48), true], ['water', 0.62, K.disc(FX, FZ, 13.9, 48), true]]),
     build: [function (k) {   // the pool and the angel
@@ -41,12 +70,12 @@
       }); k.at();
     }, function (k) {   // the arcade under the drive's edge, its hall, and the terrace on top
       k.at(FX, FZ, AX, Y); arches(k, -13.2, 10.4, 51.3, 1.2, 0, LS, HC, 7, 0.75, st); k.box(-1.4, 51.3, 24.4, 1.5, HC - 0.05, HC + 0.2, st, { plain: true, under: true }); k.balustrade(-13.2, 10.4, 50.9, HT, 1.0, st);
-      [-13.9, 11.1].forEach(function (a) { k.box(a, 56, 1.4, 10.6, 0, HT, st, { plain: true }); }); [-9.25, 6.45].forEach(function (a) { k.box(a, 60.8, 10.3, 0.6, 0, HT, st, { plain: true }); }); arches(k, -4.1, 1.3, 60.8, 0.6, 0, 2.6, HT, 1, 0.9, st); k.balustrade(-4.1, 1.3, 60.8, HT, 1.0, st); K.face(k, [[-13.2, HC, 51.9], [10.4, HC, 51.9], [10.4, HC, 60.5], [-13.2, HC, 60.5]], 'pkTile', [0, -1, 0]); [[-13.2, -4.6], [1.8, 10.4]].forEach(function (a) { K.face(k, [[a[0], 0, 60.48], [a[1], 0, 60.48], [a[1], HC, 60.48], [a[0], HC, 60.48]], 'pkTile2', [0, 0, -1]); });
+      [-13.9, 11.1].forEach(function (a) { k.box(a, 56, 1.4, 10.6, 0, HT, st, { plain: true }); }); [-9.25, 6.45].forEach(function (a) { k.box(a, 60.8, 10.3, 0.6, 0, HT, st, { plain: true }); }); arches(k, -4.1, 1.3, 60.8, 0.6, 0, 2.6, HT, 1, 0.9, st); k.balustrade(-4.1, 1.3, 60.8, HT, 1.0, st); hall(k);
       for (var i = 0; i < 6; i++) { k.at(FX, FZ, AX, Y); k.column(-9.8 + i * 3.37, 56, 0.24, 0, HC, st, { order: 1 }); }
       k.box(-1.4, 55.9, 26.4, 10.4, HC + 0.05, HT, st, { plain: true, under: true }); [-1, 1].forEach(function (e) { k.box(-1.4 + e * 19.2, 58.9, 12, 4.4, 0, HT, st, { plain: true }); }); k.at();
       // solid: the roof, the piers, the walls; down to the drive at the back
       var q = B(-1.4, 55.9), y; k.solid(q[0], q[1], 13.2, 5.2, Y + HC, Y + HT, AX); [-9.05, 6.25].forEach(function (a) { q = B(a, 60.8); k.solid(q[0], q[1], 5.35, 0.3, 0, Y + HT, AX); }); q = B(-1.4, 60.8); k.solid(q[0], q[1], 2.7, 0.2, Y + HC - 0.05, Y + HT + 1, AX); [-13.9, 11.1].forEach(function (a) { q = B(a, 56); k.solid(q[0], q[1], 0.7, 5.3, 0, Y + HT, AX); }); for (i = 0; i <= 7; i++) { q = B(-13.2 + i * 23.6 / 7, 51.3); k.solid(q[0], q[1], 0.38, 0.6, 0, Y + LS + 0.05, AX); } [-1, 1].forEach(function (e) { q = B(-1.4 + e * 19.2, 58.9); k.solid(q[0], q[1], 6, 2.2, 0, Y + HT, AX); }); q = B(-1.4, 50.9); k.solid(q[0], q[1], 11.8, 0.2, Y + HT, Y + HT + 1, AX)
-    }, function (k) {   // the two great stairs, and the broad steps at the back
+    }, relief, function (k) {   // the two great stairs, and the broad steps at the back
       function flight(a0, a1, b0, b1, y0, y1, n, up) {   // from b0 (low) to b1 (high)
         var i, p, q, r = (b1 - b0) / n, g = (y1 - y0) / n; k.at(FX, FZ, AX, Y); for (i = 0; i < n; i++) { var z0 = b0 + r * i, z1 = b0 + r * (i + 1), h = y0 + g * (i + 1); K.face(k, [[a0, h - g, z0], [a1, h - g, z0], [a1, h, z0], [a0, h, z0]], st, [0, 0, up]); K.face(k, [[a0, h, z0], [a1, h, z0], [a1, h, z1], [a0, h, z1]], 'pkGraniteP', [0, 1, 0]); } k.at();
         p = B((a0 + a1) / 2, (b0 + b1) / 2); k.solids.push({ x: p[0], z: p[1], hx: (a1 - a0) / 2, hz: Math.abs(b1 - b0) / 2, y0: -0.5, y1: Y + y1, ramp: b1 > b0 ? [Y + y0, Y + y1] : [Y + y1, Y + y0], yaw: AX, mat: 'stone' });

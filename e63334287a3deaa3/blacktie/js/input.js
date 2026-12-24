@@ -173,6 +173,25 @@
     }
     tl.addEventListener('touchend', end); tl.addEventListener('touchcancel', end);
     document.addEventListener('visibilitychange', function () { if (document.hidden) dropTouches(); });
+    secondFinger();
+  }
+  // Browsers make a click only of a finger that is alone on the screen. With another one down (the stick, say) a tap on any
+  // button that listens for a click presses it here instead, and the touch is used up, so no click of the browser's follows it.
+  function secondFinger() {
+    var on = {}, used = 0;
+    var press = function (e) { return e.target.closest && e.target.closest('button:not([data-act]), a.btn'); };
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'touch') return; var many = false; for (var k in on) many = on[k].many = true;
+      on[e.pointerId] = { b: press(e), many: many, x: e.clientX, y: e.clientY };
+    }, true);
+    document.addEventListener('pointercancel', function (e) { delete on[e.pointerId]; }, true);
+    document.addEventListener('pointerup', function (e) {
+      var o = on[e.pointerId]; delete on[e.pointerId]; if (!o || !o.b || !o.many || o.b.disabled) return;
+      var at = document.elementFromPoint(e.clientX, e.clientY); if (!at || !o.b.contains(at) || Math.hypot(e.clientX - o.x, e.clientY - o.y) > 24) return;
+      used = performance.now(); o.b.click();
+    }, true);
+    document.addEventListener('touchend', function (e) { if (performance.now() - used < 60 && e.cancelable) e.preventDefault(); }, { capture: true, passive: false });
+    document.addEventListener('click', function (e) { if (e.isTrusted && performance.now() - used < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
   }
   // a mission starts: nothing is still held from the last one
   I.reset = function () { keys = {}; fresh = {}; again = {}; kbSprint = padSprint = false; letGoOfAim(); dropTouches(); I.clearEdges(); };

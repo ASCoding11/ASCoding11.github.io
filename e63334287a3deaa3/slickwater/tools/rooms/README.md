@@ -52,3 +52,9 @@ Pizza, grocery, laundromat, coffee, barber, second-hand books, pharmacy, bar, an
 **A new kind:** the Python file, a line in `PACKS` in `sites.js`, one in `KIND` and one in `MAP` in `corner.js`, the Spanish in `js/es/rooms.js`. Then `bake.py`, `sites.js`, `spots.py`, `node tools/story/points.js`, `credits.py`.
 
 **Check:** `tests/rooms-corner.js` walks from the street to the counter and the back room and out (`ONLY=slice3,cafe2`, `PART=0/2`), and says 'a hand-made house stands there' where one clears its ground only when you come near: put that place in `NEAR` in `sites.js`. `tests/rooms-counter.js` buys, steals and robs. `tests/rooms-map.js` finds them on the map.
+
+**Rooms you go into by a prompt** (`noWall: true`: the Clock Hotel, Daisy's, the subway). They have no hole in a wall; the prompt in the street and the one inside call `RP.HUD.fade`. `lift` holds such a room in the air and **must be above the roof it stands in**, or the building's own solid block fills it. A room with a `lift` also needs a floor to stand on: `R.solid(0, -.3, …)` under the whole of it, or you drop through on to the roof.
+
+**A small house that stands by itself** (the Chrome Diner): `landmark: 'id', whole: [x0, x1, z0, z1, y1]` in `RP.Rooms.add`. All of the landmark inside that box gives way while the room is in, and the room brings its own outside.
+
+**The subway** (`rooms/subway.py`, `js/rooms/subway.js`) is one room for every way down in the city: `RP.Rooms.move(id, x, z, yaw)` puts it at the entrance you take, and the signs are drawn then, with that stop's name and lines. The trains are copies of the car that stands in the dark under the mezzanine, which is also the one you ride in, so its outside is baked with lamps of its own.

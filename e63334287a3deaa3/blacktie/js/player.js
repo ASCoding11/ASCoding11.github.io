@@ -318,8 +318,9 @@
       var over = p.pos.clone().addScaledVector(n, ob.dist + 1.4);
       var gOver = W.ground(over.x, over.z, topY + 0.1, 0.1);
       var onTop = p.pos.clone().addScaledVector(n, ob.dist + 0.45);
-      if (ob.top <= TU.vaultMax && gOver.y < topY - 0.3 && !W.blocked(over.x, gOver.y, over.z, 0.3, 1.6)) {
-        startTraverse(p, 'vault', n, over, gOver.y, 1.0, topY, ob.dist); return true;
+      var deep = gOver.water || p.pos.y - gOver.y > 1.5, downY = deep ? p.pos.y - 0.3 : gOver.y;   // (a drop behind it, or water: over the wall, then a fall like any other)
+      if (ob.top <= TU.vaultMax && gOver.y < topY - 0.3 && !W.blocked(over.x, downY, over.z, 0.3, 1.6)) {
+        startTraverse(p, 'vault', n, over, downY, 1.0, topY, ob.dist); p.trav.drop = deep; return true;
       }
       if (!W.blocked(onTop.x, topY, onTop.z, 0.28, 1.6)) { startTraverse(p, ob.top <= TU.vaultMax ? 'climbLow' : 'climb', n, onTop, topY, ob.top <= TU.vaultMax ? 0.6 : 0.95, null, ob.dist); return true; }
     }
@@ -375,7 +376,9 @@
     }
     p.speed = 0;
     if (u >= 1) {
-      p.pos.copy(t.to); setState(p, 'move'); p.speed = t.kind === 'vault' ? 2.5 : 0;
+      p.pos.copy(t.to);
+      if (t.drop) { setState(p, 'air'); p.fallStart = Math.max(t.from.y, t.to.y); p.vel.set(t.n.x * 2.5, 0, t.n.z * 2.5); p.actor.move('jump', { w: 0.6 }); return; }
+      setState(p, 'move'); p.speed = t.kind === 'vault' ? 2.5 : 0;
       RP.Audio.step(p.gmat, p.pos, 1.2);
     }
   }
@@ -415,7 +418,7 @@
     // a quay or a boat side in front: climb out (Space), as on land
     if (I.pressed('jump')) traverseOrJump(p, mag > 0.2 ? wish : fwdOf(p.yaw));
     // get into a boat alongside
-    if (I.pressed('enter') || I.pressed('interact')) { var bt = RP.Vehicles.near(p); if (bt) { p.state = 'move'; p.st = 1; if (!RP.Vehicles.enter(p, bt)) setState(p, 'swim'); } }
+    if (I.pressed('enter') || I.pressed('interact')) { var bt = RP.Vehicles.near(p); if (bt && bt.ty.water) { p.state = 'move'; p.st = 1; if (!RP.Vehicles.enter(p, bt)) setState(p, 'swim'); } }
   }
 
   // ---- in the air: gravity, keep momentum, land by height

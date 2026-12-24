@@ -52,3 +52,12 @@ What the Chelsea files had left as ordinary walls: 155 private houses, about 446
 - The years in the City's lots are round guesses for most of these houses (1900, 1910, 1920), so whether a front is Greek Revival or Italianate follows from its height and stoop, and is often a guess. Shops, colours not seen from the air, cornices and window heads: worked out, as on the Lower East Side.
 - **The seminary's hall on Tenth Avenue** (1895, Charles C. Haight, red brick, Collegiate Gothic; Wikipedia's article on the hotel in it). Wings and roof from the City's model and the scan; gable window, dormers and doorway are ours.
 - Names of schools and the police station: the City's register of facilities and its lots.
+
+## Fronts put right from photographs (December 2026)
+
+About eighty houses in `js/city/landmarks/lowereastphotos.js` (wall colour, window heads, cornice, fire stairs) and the hall at 62 Mott Street were compared with these pictures on Wikimedia Commons. They were only looked at; none is in the game, and shop names and signs are ours.
+
+- Categories "Mott Street (Manhattan)", "Mulberry Street (Manhattan)", "Bayard Street (Manhattan)", "Grand Street (Manhattan)", "Orchard Street (Manhattan)", "Ludlow Street (Manhattan)", "Essex Street (Manhattan)", "East Broadway (Manhattan)", "Canal Street (Manhattan)", "Bowery".
+- Most used: "Chinatown Manhattan October 2021 026 / 030 / 121 / 124 / 127 / 131 / 133", "Chinatown-manhattan-2004" (62 Mott's lattice), "Mott Street Chinatown Manhattan at night 2", "Chinatown - panoramio (1)" (Canal at Baxter), "Chinatown, July 2019 (48612688146)" (Canal at Eldridge), "Chinatown-little-italy-manhattan-2004" (Canal at Mulberry), "Forsyth St Chinatown", "85, 83, 81 Bowery today", "Bowery Lodge 81 Bowery", "101 Bowery", "345 Grand Street", "218 Grand Street", "186 Grand St sun jeh", "Fukien Benevolent Association of America (55380818666)".
+- Not certain: some pictures are fifteen or twenty years old and houses get painted. Where two disagreed, the later one was taken if its date was known. Fire stairs, window counts and cornices of houses no picture shows are still worked out from the year and width.
+- About fifty shops on the main streets that the City's register of businesses leaves out are filled with names of ours, by street and house number.
