@@ -463,9 +463,9 @@
     // scan (rgb), its roughness multiplier
     var defs = new Float32Array(IDS * 4 * 4);
     function row(d, r, a, b, c, e) { var o = (r * IDS + d.id) * 4; defs[o] = a; defs[o + 1] = b; defs[o + 2] = c; defs[o + 3] = e; }
-    for (k in DEF) {
+    for (k in DEF) {   // (Low mirrors nothing: there bare gold and looking-glass would be black)
       d = DEF[k];
-      row(d, 0, d.layer, d.rough, d.metal, d.emis); row(d, 1, d.flags + (d.thin ? 4 : 0), d.ns, d.macro, d.dirt);
+      row(d, 0, d.layer, d.rough, ndata || d.metal < 1 ? d.metal : 0.2, d.emis); row(d, 1, d.flags + (d.thin ? 4 : 0), d.ns, d.macro, d.dirt);
       row(d, 2, d.scan, d.suv, d.sn, d.wear); row(d, 3, d.gain[0], d.gain[1], d.gain[2], d.rk);
     }
     var tDef = new T.DataTexture(defs, IDS, 4, T.RGBAFormat, T.FloatType);

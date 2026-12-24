@@ -62,7 +62,8 @@
   // here, walk(x, z) do people get to this place, skip(x, z, h) leave this place alone, green(x, z, h, slope) how much grows here (0..1), wild(x, z) boulders
   // allowed at this shore; clear(x, z, r) nothing comes up within r metres of here (a garden); anew(x, z, r) neither here:
   // a place whose own ground (ground(x, z)) is not the one the rocks are being given out on. It gets its own in a second
-  // pass, which is told what already stands beside it (among: the first pass's list, `beside`) and lays no boulders (bare)
+  // pass, which is told what already stands beside it (among: the first pass's list, `beside`) and lays no boulders (bare).
+  // not(x, z): the piece whose middle is there isn't put up (a face wider than the spur it hangs on); all others stay as they are
   Rk.clothe = function (o) {
     var r = M.rng(o.seed || 4211), b = o.bounds, low = RP.R.qname === 'low', done = {}, beside = [], faces = 0, stones = 0, moved = 0, i, j, x, z, h;
     function near(x, z, s, far) {
@@ -145,7 +146,7 @@
           if (!fits(name, cx, cy, cz, s)) continue;
           // one that comes up through a road is let down until it doesn't, or left out where that would bury it
           var over = pokes(name, cx, cy, cz, s), dn = 0, col = tint(cx, cy, cz, r, big ? 0.13 : 0.26); while (over > 0 && dn < 1.6 * s) { dn += over + 0.15; over = pokes(name, cx, cy - dn, cz, s); }
-          var no = over || into(name, cx, cy - dn, cz, s); if (!no) F.set(name, cx, cy - dn, cz, _x, _y, _z, s, col); if (!no && o.anew && o.anew(px, pz, 24)) beside.push([px, h, pz, s]); ledges(name, cx, cy, cz, s, o.green(px, pz, h), dn > 0 || no); if (dn) moved++;
+          var no = over || into(name, cx, cy - dn, cz, s) || (o.not && o.not(cx, cz)); if (!no) F.set(name, cx, cy - dn, cz, _x, _y, _z, s, col); if (!no && o.anew && o.anew(px, pz, 24)) beside.push([px, h, pz, s]); ledges(name, cx, cy, cz, s, o.green(px, pz, h), dn > 0 || no); if (dn) moved++;
           mark(px, h, pz, s); faces++; return true;
         }
       }
