@@ -18,7 +18,7 @@
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
-    return Promise.all([fetch('assets/streets/paint.json?v=21').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
+    return Promise.all([fetch('assets/streets/paint.json?v=22').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
   };
   A.of = function (e) { return sec[e.i]; };
   // crossings of wide streets are painted 5 to 6 m deep, not the 3.3 m of a side street (measured on aerial photos): 1.4 m of it away from the junction, 1 m toward it. e.xa, e.xb: by how much an end was moved out
@@ -46,6 +46,7 @@
       D.X.forEach(function (q) {
         var x = (q[0] + q[2]) / 20, z = (q[1] + q[3]) / 20, hl = Math.hypot(q[2] - q[0], q[3] - q[1]) || 1, hx = (q[2] - q[0]) / hl, hz = (q[3] - q[1]) / hl, a = Math.floor(x / 32), b = Math.floor(z / 32), best = hl / 20, E = null, W = 0, at = 0;
         for (var i = -1; i < 2; i++) for (var j = -1; j < 2; j++) (near.get((a + i) + '_' + (b + j)) || []).forEach(function (c) { var e = c[0]; if (!on(e, x, z) || _p.s < 0 || _p.s > e.L) return; var s = c[1] ? e.L - _p.s : _p.s, o = Math.abs(_p.o); if (s > (q[5] ? 40 : 24) || s > e.L * 0.5 || o > best) return; R.at(e, Math.max(0.5, Math.min(e.L - 0.5, _p.s)), 0, _a); var m = R.at(e, Math.min(e.L, Math.max(0.5, _p.s) + 0.5), 0, _b), dx = m.x - _a.x, dz = m.z - _a.z, l = Math.hypot(dx, dz) || 1; if (Math.abs(dx * hx + dz * hz) / l > 0.6) return; best = o; E = e; W = c[1]; at = s; });
+        if (E && q[4] && E.f.length && E.r.length && on(E, x, z)) { var c = (Math.min.apply(null, E.f) + Math.max.apply(null, E.r)) / 2; R.at(E, Math.max(0.5, Math.min(E.L - 0.5, _p.s)), c, _a); q.half = Math.max(2, Math.min(hl / 10, (_a.x - q[0] / 10) * hx + (_a.z - q[1] / 10) * hz)); }   // (on a two-way street only the half that comes up to it stops: from the curb on their right to the middle)
         if (!E) return; var v = at + (q[5] ? q[5] / 20 : 1.7); if (q[5]) E[W ? 'xb' : 'xa'] = 0; if (W) { if (v > (E.sb || E.db)) { E.sb = v; A.moved++; } } else if (v > (E.sa || E.da)) { E.sa = v; A.moved++; } }); }
     R.E.forEach(function (e) { if (!deep(e)) return; if (e.sa > 0 && e.xa !== 0) { e.xa = OUT; e.sa += OUT; } if (e.sb > 0 && e.xb !== 0) { e.xb = OUT; e.sb += OUT; } });
     if (tex.value && RP.Ground.markMat) material();
@@ -91,9 +92,14 @@
   A.free = function (t) {
     var C = t.props && t.props[3], H = t.props && t.props[1] || [], W = t.props && t.props[6] || [], out = [], i, j; if (!C || !C.length) return;
     function rel(Q, i, x, z, along) { var dx = x - Q[i], dz = z - Q[i + 2], s = Math.sin(Q[i + 3]), c = Math.cos(Q[i + 3]), f = dx * s + dz * c, a = dx * c - dz * s; return f > 0 && f < 5 && Math.abs(a) < along; }
-    for (j = 0; j < C.length; j += 6) { var x = C[j], z = C[j + 2], g = RP.City.kind(x, z), no = g === 1 || g === 2 || g === 4 || g === 5 || g === 6 || g === 8; for (i = 0; i < H.length && !no; i += 6) no = Math.hypot(H[i] - x, H[i + 2] - z) < 4.6; for (i = 0; i < W.length && !no; i += 6) no = rel(W, i, x, z, 15); if (!no) for (i = 0; i < 6; i++) out.push(C[j + i]); }
+    for (j = 0; j < C.length; j += 6) { var x = C[j], z = C[j + 2], g = RP.City.kind(x, z), no = g === 1 || g === 2 || g === 4 || g === 5 || g === 6 || g === 8; for (i = 0; i < H.length && !no; i += 6) no = Math.hypot(H[i] - x, H[i + 2] - z) < 4.6; for (i = 0; i < W.length && !no; i += 6) no = rel(W, i, x, z, 15); if (!no) no = onCross(x, z); if (!no) for (i = 0; i < 6; i++) out.push(C[j + i]); }
     if (out.length < C.length) t.props[3] = new Float32Array(out);
   };
+  // the middle of a car within 4.6 m of a crossing painted by us (half of the car, half of the stripes, a step)
+  function onCross(x, z) {
+    for (var a = -1; a < 2; a++) for (var b = -1; b < 2; b++) { var l = cross.get((Math.floor(x / TILE) + a) + '_' + (Math.floor(z / TILE) + b)); if (l) for (var i = 0; i < l.length; i++) { var q = l[i], hx = q[2] / 10 - q[0] / 10, hz = q[3] / 10 - q[1] / 10, hl = Math.hypot(hx, hz) || 1, dx = x - q[0] / 10, dz = z - q[1] / 10, u = (dx * hx + dz * hz) / hl; if (u > -1 && u < hl + 1 && Math.abs(dx * hz - dz * hx) / hl < 4.6) return true; } }
+    return false;
+  }
   // how much of the four-cornered a lies in b (0 to 1)
   A.over = over;
   function over(a, b) {
@@ -184,7 +190,7 @@
     if (more) more.forEach(function (q, i) {
       var W = (q[5] || 34) / 10, hx = (q[2] - q[0]) / 10, hz = (q[3] - q[1]) / 10, hl = Math.hypot(hx, hz) || 1, wx = -hz / hl, wz = hx / hl, a = q[0] / 10, b = q[1] / 10, v = W / 2, m = [a + wx * v, b + wz * v, a + hx + wx * v, b + hz + wz * v, a + hx - wx * v, b + hz - wz * v, a - wx * v, b - wz * v]; if (laid.some(function (o) { return over(m, o.p) > 0.12 || over(o.p, m) > 0.12; })) return;
       var o = { p: m }, d = q[5] ? null : deeper([a, b, a + hx, b + hz, W], o), c = d || [a, b, a + hx, b + hz, W]; laid.push(o); top.push(4, c[0], c[1], c[2], c[3], c[4], 0, i);
-      if (q[4]) { var u = v + 1.5, y = d ? outward(a + hx / 2, b + hz / 2, hx / hl, hz / hl, -1.65, 1.6) : null; a += y ? y[0] * OUT : 0; b += y ? y[1] * OUT : 0; if (q[5]) { wx = Math.abs(wx); } top.push(5, a - wx * u, b - wz * u, a + hx - wx * u, b + hz - wz * u, 0.5, 0, i); } });
+      if (q[4]) { var u = v + 1.5, y = d ? outward(a + hx / 2, b + hz / 2, hx / hl, hz / hl, -1.65, 1.6) : null; a += y ? y[0] * OUT : 0; b += y ? y[1] * OUT : 0; if (q[5]) { wx = Math.abs(wx); } var hf = q.half ? q.half / hl : 1; top.push(5, a - wx * u, b - wz * u, a + hx * hf - wx * u, b + hz * hf - wz * u, 0.5, 0, i); } });
     // the outlines and stripes of the islands that are only paint (flat.js, worker.js)
     var F = t.painted; if (F) { for (i = 0; i < F.length; i += 6) top.push(F[i + 5], F[i], F[i + 1], F[i + 2], F[i + 3], F[i + 4], 0, -1 - i / 6); t.painted = null; }
     top = top.concat(open, bay); var N = low.length / 8 + keep.length + top.length / 8, buf = new ArrayBuffer(N * 64), V = new Int16Array(buf), B = new Uint8Array(buf), X = new Uint16Array(N * 6), at = 0;
