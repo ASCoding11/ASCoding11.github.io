@@ -77,3 +77,5 @@ The corner of Vesey and Church Street (downtownvesey.js, 30 Vesey Street and 10 
 Trinity Church's tower and the corner of the Exchange's annex at Wall and New Street (fidi.js), 90 Church Street's front on Church Street (downtownvesey.js) and St. Peter's on Barclay Street (downtownmarks.js): after open street photos of 25 October 2025 on Panoramax (jg13, Licence Ouverte 2.0), only looked at. The eagles and the seals on 90 Church Street are our own.
 
 South William Street 9 to 23 and the Stone Street side of number 13 (downtownstone.js): after the words and photographs of the Landmarks Preservation Commission's Stone Street Historic District Designation Report (LP-1938, 1996), only looked at, and the City's building heights. The substation at Leonard Street and the brick plaza beside 85 Broad Street: aerial photos of the National Agriculture Imagery Program (USDA, public domain) and the City's tax lots. Shop names are invented.
+
+25, 26 and 29 Broadway beside Bowling Green (fidi.js, downtownbway.js): after open street photos of 25 October 2025 on Panoramax (jg13, Licence Ouverte 2.0), only looked at.

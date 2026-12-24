@@ -689,5 +689,7 @@
 {"area": "midtown east", "name": "821 First Avenue on its pale base", "at": [1665, 1.7, -60, 270, 18]},
 {"area": "midtown east", "name": "Tiled vault under the Queensboro Bridge, First Av", "at": [1649, 1.7, -1170, 350, 12]},
 {"area": "midtown east", "name": "Red church door, E 55th", "at": [1477, 1.7, -808, 0, 14]},
-{"end": "add your views above this line, one a line, each with a comma"}
+{"end": "add your views above this line, one a line, each with a comma"},
+{"area": "downtown", "name": "The bull and the cut stone of 26 Broadway", "at": [757, 1.7, 6232, 25, 22]},
+{"area": "downtown", "name": "25 and 29 Broadway from Bowling Green", "at": [757, 1.7, 6212, 310, 20]}
 ]
