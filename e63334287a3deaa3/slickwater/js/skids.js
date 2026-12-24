@@ -42,5 +42,5 @@
     if (!mesh || hi < 0) return; mesh.visible = true; var g = mesh.geometry, k; [['position', 12], ['color', 16], ['uv', 8]].forEach(function (q) { var a = g.attributes[q[0]]; if (a.clearUpdateRanges) { a.clearUpdateRanges(); a.addUpdateRange(lo * q[1], (hi - lo + 1) * q[1]); } a.needsUpdate = true; }); lo = 1e9; hi = -1;
   };
   X.clear = function () { if (!mesh) return; pos.fill(0); lo = 0; hi = MOST - 1; n = 0; X.frame(); mesh.visible = false; };
-  RP.sys.add('skids', { order: 30.5, step: X.step, frame: X.frame, clear: X.clear });
+  RP.sys.add('skids', { order: 30.5, init: init, step: X.step, frame: X.frame, clear: X.clear });
 })();
