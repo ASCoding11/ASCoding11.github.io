@@ -135,6 +135,8 @@
       city/landmarks/villagesbars
       city/landmarks/villageplain
       city/landmarks/villageplainwest
+      city/landmarks/villagesseendata
+      city/landmarks/villagesseen
       city/landmarks/eastsiderows
       city/landmarks/eastsiderows2
       city/landmarks/eastsiderows3
@@ -153,6 +155,7 @@
       city/landmarks/chelsealofts
       city/landmarks/chelsearest
       city/landmarks/villageblocksdata
+      city/landmarks/villagesturn
       city/landmarks/villagebigdata
       city/landmarks/villagecolours
       city/landmarks/midwest-blocks
@@ -194,6 +197,7 @@
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
       city/landmarks/villagesown
+      city/landmarks/villagesphoto
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
       city/landmarks/villagebig
