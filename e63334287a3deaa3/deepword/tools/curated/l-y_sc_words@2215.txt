@@ -1,0 +1,44 @@
+prompt: 2215 | Name a science word that starts with E
+
+[said]
+energy
+experiment
+electricity
+--- 3
+element
+evolution
+electron
+Earth
+ecosystem
+erosion
+environment
+--- 10
+earthquake
+evaporation
+equation
+ecology
+eclipse
+enzyme
+engineering
+engine
+equator
+endangered
+extinction
+embryo
+evidence
+electric
+endothermic
+exothermic
+eruption
+egg
+ear
+electromagnet
+--- 30
+
+[gem]
+exoskeleton
+echolocation
+entropy
+ectotherm
+epicenter
+electrolysis

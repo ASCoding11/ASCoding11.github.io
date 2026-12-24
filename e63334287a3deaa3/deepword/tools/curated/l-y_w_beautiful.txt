@@ -1,0 +1,47 @@
+list: y_w_beautiful
+# Name a word that means BEAUTIFUL
+
+[said]
+Pretty
+Gorgeous
+Lovely
+--- 3
+Cute
+Stunning
+Attractive
+Handsome
+Elegant
+Amazing
+Good-looking
+--- 10
+Wonderful
+Fabulous
+Charming
+Adorable
+Hot
+Breathtaking
+Dazzling
+Nice
+Radiant
+Glamorous
+Graceful
+Magnificent
+Perfect
+Divine
+Fair
+Exquisite
+Glowing
+Marvelous
+Hunky
+Angelic
+--- 30
+
+[gem]
+Pulchritudinous
+Ravishing
+Statuesque
+Resplendent
+Bonny
+Picturesque
+Comely
+Fetching

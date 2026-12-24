@@ -1,0 +1,47 @@
+list: y_sharpteeth
+# Name an animal with sharp teeth or fangs
+
+[said]
+Shark
+Lion
+Dog
+--- 3
+Tiger
+Wolf
+Crocodile
+Snake
+Bear
+Cat
+Vampire bat
+--- 10
+Piranha
+T. rex
+Spider
+Leopard
+Fox
+Cheetah
+Jaguar
+Coyote
+Cobra
+Monkey
+Rattlesnake
+Panther
+Hyena
+Bobcat
+Rat
+Squirrel
+Lynx
+Walrus
+Komodo dragon
+Hippo
+--- 30
+
+[gem]
+Moray eel
+Barracuda
+Water deer
+Fossa
+Viperfish
+Tasmanian devil
+Musk deer
+Saber-toothed tiger

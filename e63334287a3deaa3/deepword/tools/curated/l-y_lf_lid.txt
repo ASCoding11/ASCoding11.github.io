@@ -1,0 +1,54 @@
+list: y_lf_lid
+# Name something with a lid
+
+[said]
+Jar
+Pot
+Tupperware
+--- 3
+Cup
+Trash can
+Box
+Toilet
+Bottle
+Pan
+Laptop
+--- 10
+Coffee cup
+Jar of pickles
+Shampoo
+Cookie jar
+Cooler
+Peanut butter
+Bin
+Can
+Pickles
+Chest
+Shoebox
+Paint can
+Jam
+Toothpaste
+Piano
+Ketchup
+Teapot
+Soda
+Blender
+Mason jar
+--- 30
+
+[lure]
+Washing machine
+Markers
+Milk
+Sugar bowl
+Candle
+Hamper
+
+[gem]
+Coffin
+Grand piano
+Crockpot
+Butter dish
+Hot tub
+Eye
+Dutch oven

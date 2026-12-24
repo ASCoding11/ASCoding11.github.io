@@ -1,0 +1,35 @@
+list: y_g_mo
+# Name a city or town in Missouri
+
+[said]
+St. Louis
+Kansas City
+Springfield
+--- 3
+Jefferson City
+Branson
+Columbia
+Independence
+Hannibal
+Joplin
+St. Charles
+--- 10
+St. Joseph
+Lee's Summit
+O'Fallon
+Cape Girardeau
+Ferguson
+Rolla
+Florissant
+Chesterfield
+Sedalia
+Blue Springs
+Liberty
+Kirkwood
+
+[gem]
+Tightwad
+Peculiar
+Ste. Genevieve
+Knob Noster
+Marceline

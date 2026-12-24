@@ -1,0 +1,45 @@
+list: y_omnivores
+# Name an animal that eats just about anything
+
+[said]
+Human
+Bear
+Pig
+--- 3
+Raccoon
+Dog
+Rat
+Chicken
+Monkey
+Mouse
+Crow
+--- 10
+Seagull
+Skunk
+Squirrel
+Fox
+Opossum
+Hedgehog
+Coyote
+Chimpanzee
+Ant
+Turtle
+Badger
+Duck
+Raven
+Turkey
+Pigeon
+Cockroach
+Shark
+Ostrich
+Wild boar
+
+[gem]
+Coati
+Honey badger
+Civet
+Warthog
+Peccary
+Bandicoot
+Mandrill
+Emu

@@ -1,0 +1,44 @@
+list: y_sc_usastronauts
+# Name an American astronaut
+
+[said]
+Neil Armstrong
+Buzz Aldrin
+Sally Ride
+--- 3
+John Glenn
+Mae Jemison
+Michael Collins
+Alan Shepard
+Jim Lovell
+Scott Kelly
+Christa McAuliffe
+--- 10
+Mark Kelly
+Buzz Lightyear
+Christina Koch
+Gus Grissom
+Jessica Meir
+Gene Cernan
+Suni Williams
+Peggy Whitson
+Butch Wilmore
+Kalpana Chawla
+Victor Glover
+Guion Bluford
+Bill Nelson
+Ellen Ochoa
+Mike Massimino
+Eileen Collins
+Fred Haise
+Jack Swigert
+
+[gem]
+Harrison Schmitt
+Story Musgrave
+Bruce McCandless
+Franklin Chang-Diaz
+Reid Wiseman
+Ed White
+Deke Slayton
+Charles Duke

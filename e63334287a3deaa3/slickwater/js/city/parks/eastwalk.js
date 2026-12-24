@@ -55,6 +55,8 @@
   function add(id, a, b, o, tail) { var x0 = 1e9, x1 = -1e9; steps(a, b, function (z, e) { x0 = Math.min(x0, W(z), W(e)); x1 = Math.max(x1, V(z), V(e)); }); var B = [Math.floor(x0) - 2, Math.floor(a), Math.ceil(x1) + 1, Math.ceil(b)]; if (o.x0) B[0] = o.x0; K.add(id, { box: B, J: { b: B, g: [], l: [], t: [], e: [], p: {}, s: [], n: [], r: [] }, near: 260, bench: 'bench', touch: o.touch, build: [deck(a, b), pavers(a, b)].concat(o.build || []), things: things(a, b, tail) }); }
 
   // the uptown stretch begins on the land under the bridge; boulders lie between it and the highway
+  // (the river's old edge runs under the deck: nobody else puts a railing or a lamp there)
+  K.claims.push(function (x, z, m) { return z > -1169 - m && z < -643 + m && x > W(z) - m && x < V(z) + m; });
   add('erwalk1', -1167, -1010, { build: [function (k) { for (var i = 0; i < 90; i++) { var z = -1112 + (i >> 1) * 1.3 + h(i, 6) * 0.8, x = 1950.6 + (i & 1) * 1.9 + h(i, 1) * 1.1 + (z + 1112) * 0.03, s = 0.6 + h(i, 2) * 0.55; k.at(x, z, h(i, 3) * 3, 0); var w = s * 0.75, d = s * 0.5, t = s * (0.45 + h(i, 4) * 0.35), l = (h(i, 5) - 0.5) * 0.6; [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (g) { var A = g[0] ? [[g[0] * w, -0.4, -d], [g[0] * w, -0.4, d], [g[0] * w * 0.86, t + l * g[0], d * 0.9], [g[0] * w * 0.86, t + l * g[0], -d * 0.9]] : [[-w, -0.4, g[1] * d], [w, -0.4, g[1] * d], [w * 0.86, t + l, g[1] * d * 0.9], [-w * 0.86, t - l, g[1] * d * 0.9]]; K.face(k, A, 'pkRock', [g[0], 0.1, g[1]]); }); K.face(k, [[-w * 0.86, t - l, -d * 0.9], [w * 0.86, t + l, -d * 0.9], [w * 0.86, t + l, d * 0.9], [-w * 0.86, t - l, d * 0.9]], 'pkRock', [0, 1, 0]); k.at(); k.solid(x, z, s * 0.6, s * 0.4, 0, t, h(i, 3) * 3); } }] });
   add('erwalk2', -1010, -840, {});
 

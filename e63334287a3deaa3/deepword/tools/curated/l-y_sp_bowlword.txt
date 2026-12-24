@@ -1,0 +1,46 @@
+list: y_sp_bowlword
+# Name a bowling word
+
+[said]
+strike
+spare
+gutter
+--- 3
+pin
+ball
+shoes
+lane
+bumpers
+split
+turkey
+--- 10
+frame
+roll
+score
+league
+game
+perfect game
+alley
+arrows
+knock down
+300
+finger holes
+foul line
+pizza
+shoe rental
+nachos
+ramp
+arcade
+tenth frame
+fries
+birthday party
+--- 30
+
+[gem]
+seven-ten split
+hook
+brooklyn
+pocket
+bedposts
+hambone
+baby split

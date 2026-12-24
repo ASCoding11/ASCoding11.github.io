@@ -22,7 +22,8 @@
   let roundId = '', tick = 0, sentAt = 0, seenC = 0, was = [], drawnKey = '', strip = null, rings = null, marks = [];
   const on = H.on = () => { const r = X.round(); return !!(r && r.md === 'hold'); };
   H.held = (t) => H.pts.filter((p) => p.o === t).length;
-  H.reset = (id) => { roundId = id || ''; for (const p of H.pts) { p.o = -1; p.c = 0; p.n = [0, 0]; } was = H.pts.map(() => -1); tick = -1; seenC = 0; H.took = 0; drawnKey = ''; };
+  let heldAt = -1e9, howT = 0; const siege = [0, 0, 0], paid = [0, 0, 0]; H.kept = 0;      // siege: when one of theirs was last in a ring of ours that he stands in; paid: when he was last paid for holding it
+  H.reset = (id) => { roundId = id || ''; for (const p of H.pts) { p.o = -1; p.c = 0; p.n = [0, 0]; } was = H.pts.map(() => -1); tick = -1; seenC = 0; H.took = H.kept = 0; siege.fill(0); paid.fill(-1e9); howT = 0; drawnKey = ''; };
 
   /* the start places of the two ends, so that both walk about as far to the three places: the nearer end goes without its nearest ones. (By the
      other mode's own places one end walked 6 to 14 m less, and bots starting there won 60 to 75 matches in 100.) Worked out once. */
@@ -80,7 +81,13 @@
     const r = X.round(); if (!on() || r.st !== 'play') { H.hide(); return; } if (r.id !== roundId) H.reset(r.id);
     if (live && Net.judge()) judge(Math.min(dt, 0.5)); else tick = -1;
     H.pts.forEach((p, i) => { if (p.o === was[i]) return; const o = p.o, b = was[i]; was[i] = o; if (o < 0) return; const us = o === MP.me.tm, P = MO.player, there = us && P.alive && Math.hypot(P.pos.x - p.x, P.pos.z - p.z) < TH.r;
-      if (there) { H.took++; } MO.hud.msg(T(there ? 'You took {p}' : us ? 'Your side holds {p}' : 'They took {p}', { p: NAMES[i] })); if (MO.audio.ready) MO.audio.play(us ? 'objective' : 'ui_click', { vol: us ? 0.6 : 0.9 }); void b; });
+      if (there) { H.took++; } MO.hud.msg((there ? T('You took {p}', { p: NAMES[i] }) + '  +' + MP.record.PTS.take : '') || T(us ? 'Your side holds {p}' : 'They took {p}', { p: NAMES[i] })); if (MO.audio.ready) MO.audio.play(us ? 'objective' : 'ui_click', { vol: us ? 0.6 : 0.9 }); void b; });
+    { const P = MO.player, now = performance.now(); if (live && P.alive && now - heldAt > 7000 && H.pts.some((p) => p.o !== MP.me.tm && Math.hypot(P.pos.x - p.x, P.pos.z - p.z) < TH.r && MO.enemies.list.some((s) => s.alive && Math.hypot(s.x - p.x, s.z - p.z) < TH.r))) { heldAt = now; MO.hud.msg(T('One of theirs is in the ring')); }
+      // a place of ours he stands in while one of theirs is in it, and it is clear again and still ours a second later: he held it
+      H.pts.forEach((p, i) => { if (!live || !P.alive || p.o !== MP.me.tm || Math.hypot(P.pos.x - p.x, P.pos.z - p.z) >= TH.r) { siege[i] = 0; return; }
+        if (MO.enemies.list.some((s) => s.alive && Math.hypot(s.x - p.x, s.z - p.z) < TH.r)) siege[i] = now; else if (siege[i] && now - siege[i] > 1000) { siege[i] = 0; if (now - paid[i] > 15000) { paid[i] = now; H.kept++; MO.hud.msg(T('You held {p}', { p: NAMES[i] }) + '  +' + MP.record.PTS.held); } } });
+      // the first match of this kind he ever plays: how it goes, in three lines, for ten seconds
+      const how = $('mp-how'); if (how) { if (live && P.alive && !howT && !(MO.save.hintsSeen.hold > 0)) { howT = now; MO.save.hintsSeen.hold = 1; MO.store(); how.textContent = ''; for (const l of [T('Stand in a ring to take it.'), T('One of theirs in it holds you up.'), T('Each place you hold scores. First to {n} wins.', { n: r.lim || TH.goal })]) { const e = document.createElement('div'); e.textContent = l; how.appendChild(e); } } how.classList.toggle('on', howT > 0 && now - howT < 10000); } }
     draw();
   };
 })();

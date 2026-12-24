@@ -1,0 +1,40 @@
+list: y_g_rivuk
+# Name a river in Great Britain or Ireland
+
+[said]
+Thames
+Severn
+Mersey
+--- 3
+Shannon
+Tyne
+Trent
+Avon
+Liffey
+Clyde
+Cam
+--- 10
+Humber
+Ouse
+Dee
+Tay
+Wye
+Tweed
+Boyne
+Exe
+Lagan
+Spey
+Medway
+Forth
+Tees
+Stour
+Aire
+Foyle
+Usk
+
+[gem]
+Fleet
+Isis
+Windrush
+Lea
+Dart

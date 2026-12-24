@@ -1,0 +1,45 @@
+list: y_purplefood
+# Name a purple or blue food or drink
+
+[said]
+grapes
+blueberries
+eggplant
+--- 3
+plums
+blackberries
+blue raspberry
+grape jelly
+grape juice
+purple cabbage
+purple onion
+--- 10
+beets
+cotton candy
+blueberry pie
+grape soda
+blue takis
+gatorade
+taro
+sour patch kids
+nerds
+ube
+blue m&ms
+popsicle
+blue cheese
+skittles
+purple sweet potato
+raisins
+acai
+purple carrots
+blueberry muffins
+blue corn chips
+--- 30
+
+[gem]
+blue corn
+butterfly pea tea
+concord grapes
+radicchio
+huckleberries
+mangosteen

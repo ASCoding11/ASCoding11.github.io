@@ -1,0 +1,45 @@
+list: y_sc_dentist
+# Name something at the dentist
+
+[said]
+chair
+toothbrush
+drill
+--- 3
+dentist
+floss
+teeth
+mirror
+toothpaste
+X-ray
+light
+--- 10
+mask
+fluoride
+gloves
+bib
+mouthwash
+sticker
+suction
+cavity
+toy
+water
+sunglasses
+TV
+braces
+waiting room
+retainer
+hygienist
+magazine
+sink
+plaque
+
+[gem]
+laughing gas
+mold of your teeth
+lead apron
+scraper
+wisdom teeth
+Water Pik
+giant toothbrush
+goodie bag

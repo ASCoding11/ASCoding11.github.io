@@ -1,0 +1,43 @@
+list: y_song_80s
+# Name a hit song from the 1980s
+
+[said]
+Billie Jean
+Thriller
+Never Gonna Give You Up
+--- 3
+Don't Stop Believin'
+Take On Me
+Beat It
+Eye of the Tiger
+Girls Just Want to Have Fun
+Livin' on a Prayer
+I Wanna Dance with Somebody (Who Loves Me)
+--- 10
+Sweet Child o' Mine
+Africa
+Running Up That Hill
+Jump
+Under Pressure
+Every Breath You Take
+Purple Rain
+Sweet Dreams (Are Made of This)
+Like a Prayer
+Material Girl
+Smooth Criminal
+Ghostbusters
+Wake Me Up Before You Go-Go
+Time After Time
+Footloose
+Celebration
+Total Eclipse of the Heart
+Man in the Mirror
+9 to 5
+
+[gem]
+Walk Like an Egyptian
+Kokomo
+Come On Eileen
+99 Luftballons
+Safety Dance
+Karma Chameleon

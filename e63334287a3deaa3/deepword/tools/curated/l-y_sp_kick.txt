@@ -1,0 +1,41 @@
+list: y_sp_kick
+# Name a sport where you kick something
+
+[said]
+soccer
+karate
+kickboxing
+--- 3
+american football
+kickball
+rugby
+taekwondo
+mma
+martial arts
+swimming
+--- 10
+kung fu
+futsal
+muay thai
+hacky sack
+gaelic football
+australian rules football
+cheerleading
+beach soccer
+footgolf
+dance
+capoeira
+water polo
+indoor soccer
+street soccer
+canadian football
+flag football
+krav maga
+savate
+
+[gem]
+sepak takraw
+jianzi
+footvolley
+teqball
+shin kicking

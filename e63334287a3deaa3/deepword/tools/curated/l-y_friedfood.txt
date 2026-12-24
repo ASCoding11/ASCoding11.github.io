@@ -1,0 +1,45 @@
+list: y_friedfood
+# Name a food people deep-fry
+
+[said]
+french fries
+chicken
+oreos
+--- 3
+onion rings
+chicken nuggets
+donuts
+fish
+chicken wings
+mozzarella sticks
+twinkies
+--- 10
+corn dogs
+pickles
+chicken tenders
+tater tots
+funnel cake
+shrimp
+egg rolls
+calamari
+ice cream
+churros
+potatoes
+chips
+hash browns
+turkey
+okra
+butter
+snickers
+tempura
+cheese curds
+hot dogs
+--- 30
+
+[gem]
+scotch eggs
+frog legs
+green tomatoes
+alligator
+tempura ice cream
+arancini

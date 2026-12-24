@@ -1,0 +1,47 @@
+list: y_g_demonym
+# Name what you call someone from a certain city or state (like New Yorker or Texan)
+
+[said]
+New Yorker
+Texan
+Californian
+--- 3
+Floridian
+Bostonian
+Chicagoan
+Londoner
+Parisian
+Hawaiian
+Hoosier
+--- 10
+Alaskan
+New Jerseyan
+Philadelphian
+Virginian
+Angeleno
+Ohioan
+Roman
+Berliner
+Arizonan
+Coloradan
+Pennsylvanian
+Michigander
+Oregonian
+Tennessean
+Minnesotan
+Washingtonian
+New Englander
+Seattleite
+Torontonian
+Brooklynite
+--- 30
+
+[gem]
+Liverpudlian
+Glaswegian
+Mancunian
+Sydneysider
+Granite Stater
+Nutmegger
+Yooper
+Haligonian

@@ -1,0 +1,44 @@
+list: y_w_startfoot
+# Name a word or phrase that starts with FOOT (like FOOTBALL)
+
+[said]
+Football
+Footprint
+Footstep
+--- 3
+Footloose
+Foot Locker
+Footlong
+Footage
+Footwear
+Footnote
+Footstool
+--- 10
+Foot massage
+Football player
+Footman
+Foot fungus
+Foothill
+Foot soldier
+Football field
+Foot race
+Foot cream
+Foot doctor
+Footrest
+Footpath
+Footwork
+Footing
+Football team
+Football game
+Foot spa
+Foot bath
+Football helmet
+
+[gem]
+Footbridge
+Foothold
+Footlights
+Footfall
+Footsie
+Footloose and fancy-free
+Footsore

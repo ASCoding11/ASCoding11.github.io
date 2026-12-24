@@ -8,10 +8,11 @@
 // over 512 KB. Ignored (200, so Stripe doesn't retry): events from a connected account (event.account), and events
 // whose livemode doesn't match the key in Cloudflare (a test-mode event while a live key is set, or the other way
 // round). A paid Checkout that our own /api/checkout didn't make (a Payment Link, or one made in the dashboard) or
-// one from the other mode is written to orders/{session id} as 'unclaimed' and credits nobody.
-import { json, stripeEvent, grant, readBody, SKU_RE } from '../_lib.js';
+// one from the other mode is written to orders/{session id} as 'unclaimed' and credits nobody. So is a test-mode payment
+// by anyone but a captain (mayPay in functions/_wallet.js): test cards are free, and what they bought would be kept.
+import { json, stripeEvent, readBody } from '../_lib.js';
 import { marketPaid } from '../_market.js';
-import { CATALOG, UID_RE, creditEmeralds, recordUnclaimed, reverseEmeralds, testMode } from '../_wallet.js';
+import { CATALOG, creditEmeralds, creditItem, recordUnclaimed, reversePayment, testMode } from '../_wallet.js';
 
 const BODY_MAX = 512 * 1024;
 const PAID = ['checkout.session.completed', 'checkout.session.async_payment_succeeded'];
@@ -30,7 +31,7 @@ export async function onRequestPost({ request, env }) {
 
   if (reverse) {
     if (!modeOk) return json({ ok: true, ignored: 'mode' });
-    try { return json(Object.assign({ ok: true }, await reverseEmeralds(env, ev, at))); }
+    try { return json(Object.assign({ ok: true }, await reversePayment(env, ev, at))); }
     catch (e) { return json({ error: 'could not record the refund' }, 500); }   // Stripe retries
   }
 
@@ -54,18 +55,8 @@ export async function onRequestPost({ request, env }) {
     catch (e) { return json({ error: 'could not record the purchase' }, 500); }   // Stripe retries
     return json(Object.assign({ ok: true }, r));
   }
-  // An item: the player is metadata.uid, set only by our checkout (never client_reference_id, which a Payment Link
-  // takes from its own address).
-  const uid = String((s.metadata && s.metadata.uid) || ''), sku = String((s.metadata && s.metadata.sku) || '');
-  if (!UID_RE.test(uid) || !SKU_RE.test(sku)) {
-    try { return json(Object.assign({ ok: true }, await recordUnclaimed(env, s, at, 'no player or item'))); }
-    catch (e) { return json({ error: 'could not record the payment' }, 500); }
-  }
-  try {
-    await grant(env, { uid, sku, session: s.id, amount: s.amount_total, currency: s.currency,
-      email: (s.customer_details && s.customer_details.email) || s.customer_email || '', at });
-  } catch (e) {
-    return json({ error: 'could not record the purchase' }, 500);   // Stripe retries
-  }
-  return json({ ok: true });
+  // An item (creditItem): the player is metadata.uid, set only by our checkout (never client_reference_id, which a Payment
+  // Link takes from its own address). Given once per Checkout session.
+  try { return json(Object.assign({ ok: true }, await creditItem(env, s, at))); }
+  catch (e) { return json({ error: 'could not record the purchase' }, 500); }   // Stripe retries
 }

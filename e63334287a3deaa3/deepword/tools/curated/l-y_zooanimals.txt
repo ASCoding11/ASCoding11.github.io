@@ -1,0 +1,47 @@
+list: y_zooanimals
+# Name an animal you might see at a zoo
+
+[said]
+Lion
+Tiger
+Elephant
+--- 3
+Giraffe
+Monkey
+Zebra
+Bear
+Penguin
+Gorilla
+Panda
+--- 10
+Snake
+Hippo
+Rhino
+Flamingo
+Kangaroo
+Leopard
+Crocodile
+Cheetah
+Koala
+Seal
+Turtle
+Parrot
+Red panda
+Otter
+Meerkat
+Peacock
+Camel
+Lemur
+Ostrich
+Orangutan
+--- 30
+
+[gem]
+Okapi
+Komodo dragon
+Capybara
+Tapir
+Pygmy hippo
+Snow leopard
+Bongo
+Shoebill

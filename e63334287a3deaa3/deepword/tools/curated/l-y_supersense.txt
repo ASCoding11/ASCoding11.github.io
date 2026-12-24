@@ -1,0 +1,47 @@
+list: y_supersense
+# Name an animal with a super sense: amazing eyes, ears, nose or something stranger
+
+[said]
+Dog
+Eagle
+Owl
+--- 3
+Bat
+Cat
+Hawk
+Shark
+Wolf
+Bear
+Rabbit
+--- 10
+Elephant
+Fox
+Snake
+Dolphin
+Falcon
+Deer
+Pig
+Rat
+Mouse
+Lion
+Tiger
+Bird
+Horse
+Raccoon
+Whale
+Spider
+Fly
+Fish
+Ant
+Mole
+--- 30
+
+[gem]
+Mantis shrimp
+Platypus
+Star-nosed mole
+Tarsier
+Electric eel
+Catfish
+Kiwi
+Hammerhead shark

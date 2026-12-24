@@ -1,0 +1,46 @@
+list: y_vanillafood
+# Name a vanilla food, drink or treat
+
+[said]
+vanilla ice cream
+vanilla latte
+vanilla coke
+--- 3
+vanilla wafers
+vanilla pudding
+vanilla yogurt
+vanilla cake
+vanilla milkshake
+vanilla extract
+vanilla bean
+--- 10
+vanilla frosting
+vanilla cupcake
+golden oreos
+french vanilla
+vanilla bean frappuccino
+vanilla creamer
+vanilla syrup
+vanilla milk
+vanilla almond milk
+vanilla protein shake
+vanilla frosty
+vanilla cookies
+vanilla custard
+vanilla donut
+vanilla soft serve
+vanilla cone
+vanilla cheerios
+vanilla chai
+vanilla sugar
+vanilla cold brew
+--- 30
+
+[gem]
+vanilla bean paste
+creme brulee
+panna cotta
+creme anglaise
+vanilla macaron
+tahitian vanilla
+madagascar vanilla

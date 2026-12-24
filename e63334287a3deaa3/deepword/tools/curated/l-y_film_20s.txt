@@ -1,0 +1,43 @@
+list: y_film_20s
+# Name a movie from the 2020s
+
+[said]
+Barbie
+The Super Mario Bros. Movie
+Inside Out 2
+--- 3
+Wicked
+A Minecraft Movie
+Encanto
+Spider-Man: No Way Home
+Moana 2
+Top Gun: Maverick
+Sonic the Hedgehog 2
+--- 10
+KPop Demon Hunters
+Soul
+Wonka
+Sonic the Hedgehog 3
+Turning Red
+Sonic the Hedgehog
+Luca
+Elemental
+Spider-Man: Across the Spider-Verse
+The Batman
+Despicable Me 4
+Minions: The Rise of Gru
+Lilo & Stitch
+Dune
+Zootopia 2
+Avatar: The Way of Water
+Puss in Boots: The Last Wish
+Lightyear
+Five Nights at Freddy's
+
+[gem]
+Wolfwalkers
+Flow
+Robot Dreams
+Enola Holmes
+Migration
+The Mitchells vs. the Machines

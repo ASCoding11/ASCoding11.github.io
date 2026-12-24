@@ -1,0 +1,45 @@
+list: y_w_rhblue
+# Name a word that rhymes with BLUE
+
+[said]
+New
+Shoe
+You
+--- 3
+Two
+Do
+Glue
+Who
+True
+Zoo
+Flew
+--- 10
+Through
+Moo
+Boo
+Clue
+Crew
+Chew
+Grew
+Stew
+Knew
+View
+Canoe
+Shampoo
+Tattoo
+Kangaroo
+Igloo
+Dew
+Cue
+Few
+Screw
+Drew
+--- 30
+
+[gem]
+Bamboo
+Cashew
+Honeydew
+Didgeridoo
+Debut
+Ballyhoo

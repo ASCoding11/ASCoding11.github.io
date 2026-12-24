@@ -928,23 +928,33 @@
     // as soon as the real one scrolls into view, the menu closes or the panel opens. The observer catches scrolling and menus
     // hidden with `hidden` or display:none; a light check twice a second also catches menus faded out with opacity or
     // visibility (one checkVisibility call, nothing else).
-    function pill() {
+    function pill(row) {
       if (!window.IntersectionObserver) return;
       var p = document.createElement('button'), seen = true, laid = false;
       p.type = 'button'; p.id = 'brlb-pin'; p.setAttribute('aria-haspopup', 'dialog'); p.setAttribute('data-no-ad-refresh', '');
-      p.innerHTML = ICON + '<span>Leaderboard</span>';
+      p.innerHTML = ICON + '<span>Leaderboard</span>'; p.setAttribute('aria-label', 'Leaderboard');
       p.style.cssText = 'display:inline-flex;position:static;' + LOOK + 'padding:9px 16px 9px 13px;min-height:38px';
       // pinned together with a copy of the Ranked | Unranked switch
-      var pw = document.createElement('div');
+      var pw = document.createElement('div'), ps = rankSwitch();
+      // on a phone, either way up, the copy is the round trophy only (with gameshop.js's round shop button above it) and no
+      // switch, so the menu buttons under it can be pressed; the switch itself is in the real row at the end of the menu
+      var nar = window.matchMedia ? matchMedia('(max-width:560px),(max-height:480px)') : null;
+      function slim() {
+        var n = !!(nar && nar.matches); p.lastChild.style.display = n ? 'none' : ''; p.style.padding = n ? '0' : '9px 16px 9px 13px'; p.style.width = n ? '40px' : 'auto'; p.style.minHeight = n ? '40px' : '38px';
+        ps.style.display = n ? 'none' : 'inline-flex'; pw.style.flexDirection = n ? 'column-reverse' : 'row-reverse';
+      }
       pw.style.cssText = 'position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:2147481000;display:none;align-items:center;gap:8px;flex-direction:row-reverse;margin:0;padding:0';
-      pw.appendChild(p); pw.appendChild(rankSwitch());
+      pw.appendChild(p); pw.appendChild(ps);
+      slim(); if (nar && nar.addEventListener) nar.addEventListener('change', slim);
       p.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); b.click(); });
       function shown() {
         if (open || seen || !laid) return false;
-        try { if (b.checkVisibility && !b.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; } catch (e) {}
+        // the menu itself, not the row: the row is hidden while the copy shows (below)
+        try { var m = row.parentNode; if (m && m.checkVisibility && !m.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; } catch (e) {}
         return true;
       }
-      pin = function () { var w = shown(); if ((pw.style.display !== 'none') !== w) pw.style.display = w ? 'inline-flex' : 'none'; };
+      // never both at once: with the real row only peeking in at the bottom edge, the two sat on top of each other
+      pin = function () { var w = shown(); if ((pw.style.display !== 'none') !== w) { pw.style.display = w ? 'inline-flex' : 'none'; row.style.visibility = w ? 'hidden' : ''; } };
       new IntersectionObserver(function (es) {
         var e = es[es.length - 1]; seen = e.intersectionRatio >= 0.6; laid = e.boundingClientRect.width > 0; pin();
       }, { threshold: [0, 0.6] }).observe(b);
@@ -973,7 +983,7 @@
         b.innerHTML = ICON + '<span>Leaderboard</span>';
         b.style.cssText = 'display:inline-flex;position:static;' + LOOK + 'padding:9px 16px 9px 13px;min-height:38px';
         row.appendChild(b); row.appendChild(sw); host.appendChild(row);
-        if (!tail) pill();
+        if (!tail) pill(row);
       } else {
         var v = where.charAt(0) === 't' ? 'top' : 'bottom', h = where.charAt(1) === 'r' ? 'right' : 'left';
         var pos = 'position:fixed;' + v + ':calc(10px + env(safe-area-inset-' + v + ',0px));' + h + ':calc(10px + env(safe-area-inset-' + h + ',0px));z-index:2147481000;display:none;';

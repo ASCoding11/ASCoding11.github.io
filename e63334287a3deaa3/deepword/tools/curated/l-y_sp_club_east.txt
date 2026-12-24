@@ -1,0 +1,41 @@
+list: y_sp_club_east
+# Name a soccer club from Turkey, Greece, Poland, Croatia, Ukraine or another country in eastern Europe
+
+[said]
+Galatasaray
+Fenerbahçe
+Beşiktaş
+--- 3
+Shakhtar Donetsk
+Olympiacos
+Dynamo Kyiv
+Red Star Belgrade
+Dinamo Zagreb
+Trabzonspor
+Panathinaikos
+--- 10
+AEK Athens
+Partizan
+Legia Warsaw
+Ferencváros
+Slavia Prague
+Sparta Prague
+PAOK
+Hajduk Split
+Lech Poznań
+Steaua București
+Slovan Bratislava
+Viktoria Plzeň
+Başakşehir
+Ludogorets
+Jagiellonia Białystok
+
+[gem]
+CFR Cluj
+Widzew Łódź
+Bohemians 1905
+Raków Częstochowa
+Rapid București
+Rijeka
+Levski Sofia
+Aris

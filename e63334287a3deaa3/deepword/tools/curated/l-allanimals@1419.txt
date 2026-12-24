@@ -1,0 +1,40 @@
+prompt: 1419 | Name an animal with something from the sky or the weather in its name (like snow leopard or sunfish)
+
+[said]
+Snow leopard
+Starfish
+Snow owl
+--- 3
+Sunfish
+Snowshoe hare
+Luna moth
+Snow crab
+Star-nosed mole
+Rainbow trout
+Snow goose
+--- 10
+Sun bear
+Snow monkey
+Moon jellyfish
+Rainbow boa
+Clouded leopard
+Snowy egret
+Starling
+Rain frog
+Skylark
+Moon bear
+Sun conure
+Snow fox
+Rainbow lorikeet
+Storm petrel
+Ice bear
+Ice worm
+
+[gem]
+Sunbird
+Comet moth
+Moonfish
+Sun spider
+Moon snail
+Clouded salamander
+Starry flounder

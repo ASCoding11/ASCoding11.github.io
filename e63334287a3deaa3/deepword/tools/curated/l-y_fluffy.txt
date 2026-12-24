@@ -1,0 +1,47 @@
+list: y_fluffy
+# Name a fluffy animal
+
+[said]
+Cat
+Dog
+Rabbit
+--- 3
+Sheep
+Bear
+Panda
+Alpaca
+Fox
+Llama
+Koala
+--- 10
+Chinchilla
+Hamster
+Polar bear
+Red panda
+Poodle
+Squirrel
+Duck
+Wolf
+Pomeranian
+Lamb
+Kitten
+Chick
+Raccoon
+Husky
+Guinea pig
+Goat
+Lion
+Samoyed
+Snow leopard
+Arctic fox
+--- 30
+
+[gem]
+Musk ox
+Angora rabbit
+Silkie chicken
+Highland cow
+Maine Coon
+Persian cat
+Pallas's cat
+Chow Chow

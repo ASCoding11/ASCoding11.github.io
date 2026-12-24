@@ -1,0 +1,47 @@
+list: y_sc_emergency
+# Name something people do or use to get ready for a storm, a blackout or an earthquake
+
+[said]
+flashlight
+water
+food
+--- 3
+candles
+batteries
+go to the basement
+blankets
+generator
+radio
+first-aid kit
+--- 10
+charge your phone
+board up windows
+go under a table
+sandbags
+stay inside
+shelter
+evacuate
+close the windows
+matches
+buy groceries
+stay away from windows
+fill the bathtub
+snacks
+emergency kit
+bring in outdoor furniture
+watch the news
+gas
+raincoat
+shovel
+medicine
+--- 30
+
+[gem]
+strap down the TV
+bread and milk
+manual can opener
+cash
+whistle
+freeze water bottles
+unplug everything
+board games

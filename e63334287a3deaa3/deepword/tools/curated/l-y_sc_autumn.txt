@@ -1,0 +1,44 @@
+list: y_sc_autumn
+# Name a sign of fall in nature: something that changes, falls, grows or happens in autumn
+
+[said]
+leaves changing color
+leaves falling
+pumpkins
+--- 3
+cold weather
+leaves
+acorns
+apples
+red leaves
+orange leaves
+wind
+--- 10
+birds flying south
+yellow leaves
+brown leaves
+squirrels gathering nuts
+harvest
+trees
+pine cones
+corn
+shorter days
+bears hibernating
+earlier sunsets
+rain
+frost
+sweater weather
+crisp air
+hay
+mushrooms
+migration
+
+[gem]
+harvest moon
+autumnal equinox
+monarch butterfly migration
+woolly bear caterpillar
+chrysanthemums
+salmon run
+deer antlers
+spider webs

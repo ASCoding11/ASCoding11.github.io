@@ -1,0 +1,46 @@
+list: y_hotdogkind
+# Name a kind of hot dog, or a way to serve sausages
+
+[said]
+chili dog
+corn dog
+chicago dog
+--- 3
+beef
+turkey
+plain
+cheese
+bacon wrapped
+new york
+foot long
+--- 10
+bratwurst
+coney
+veggie dog
+costco
+pigs in a blanket
+ball park
+ketchup and mustard
+oscar mayer
+grilled
+pretzel dog
+hebrew national
+nathan's
+pork
+chicken
+kraut
+sausage
+polish
+korean
+mini
+boiled
+--- 30
+
+[gem]
+sonoran
+half-smoke
+seattle
+white hot
+choripan
+glizzy
+michigan

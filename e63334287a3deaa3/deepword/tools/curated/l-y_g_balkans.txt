@@ -1,0 +1,47 @@
+list: y_g_balkans
+# Name a city in the Balkans (Croatia, Serbia, Bulgaria, Greece, Romania and their neighbors)
+
+[said]
+Athens
+Zagreb
+Belgrade
+--- 3
+Dubrovnik
+Sarajevo
+Bucharest
+Sofia
+Split
+Thessaloniki
+Ljubljana
+--- 10
+Skopje
+Tirana
+Podgorica
+Sparta
+Pristina
+Mostar
+Zadar
+Varna
+Novi Sad
+Brasov
+Cluj-Napoca
+Kotor
+Plovdiv
+Pula
+Corinth
+Maribor
+Rijeka
+Banja Luka
+Heraklion
+Nis
+--- 30
+
+[gem]
+Ohrid
+Budva
+Bled
+Timisoara
+Veliko Tarnovo
+Rovinj
+Shkoder
+Prizren

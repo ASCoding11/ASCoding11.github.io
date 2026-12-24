@@ -1,0 +1,46 @@
+list: y_sc_symbols
+# Name a chemical symbol from the periodic table (like Au)
+
+[said]
+H
+O
+He
+--- 3
+C
+N
+Fe
+Na
+K
+Ag
+Cu
+--- 10
+Ca
+Cl
+Mg
+Li
+Be
+Ne
+B
+F
+Al
+Pb
+Zn
+Ni
+S
+P
+Si
+Hg
+Ar
+U
+Ti
+Sn
+--- 30
+
+[gem]
+W
+Sb
+Es
+Fm
+Og
+Kr
+Bk

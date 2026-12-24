@@ -5,6 +5,7 @@
  *   stop      every kind of gun, stopped at any moment: hands, magazine, sounds, HUD and rounds as they should be
  *   hold      reload pressed with sprint held: it loads, at a jog, then the sprint goes on; stealth jogging never stops one
  *   auto      the reload after the last round: waits for a sprint to end, and nothing else about it has changed
+ *   spent     a gun with nothing left clicks and brings up a loaded one, which waits for a new pull; X never goes back to it
  *   cover     reloading in cover works, and sprinting out of it stops one
  *   keys, pad, touch   the same through the real devices
  */
@@ -20,6 +21,25 @@ const SETUP = () => {
 };
 const open = async (b, o) => { const p = await page(b, o); await p.evaluate(SETUP); return p; };
 run({
+  async spent(b) {
+    const p = await open(b);
+    for (const fps of [60, 30, 15]) {
+      const r = await p.evaluate(dt => {
+        const t = __RP__, s = n => t.step(Math.ceil(n / dt), dt), o = {}, set = inv => { for (const k in P.inv) if (k !== 'fists') delete P.inv[k]; for (const k in inv) P.inv[k] = { mag: inv[k][0], reserve: inv[k][1] }; t.press('fire', false); RP.Player.equip(P, Object.keys(inv)[0], true); P.prevW = Object.keys(inv)[1] || 'fists'; s(0.6); }, tapS = a => { t.press(a, true); t.step(1, dt); t.press(a, false); s(1.6); };
+        window.said = []; if (!window.hears) { window.hears = 1; RP.on('callout', x => said.push(x)); }
+        // the trigger held through the last rounds of an automatic: the pistol comes up and does not fire until it is pulled again
+        set({ vespa: [3, 0], corsa: [15, 0] }); t.press('fire', true); s(3); o.held = [P.cur, P.inv.vespa.mag, P.inv.corsa.mag]; t.press('fire', false); s(0.2); tapS('fire'); o.again = [P.cur, P.inv.corsa.mag];
+        set({ corsa: [0, 0], vespa: [32, 0] }); t.press('fire', true); s(3); o.auto = [P.cur, P.inv.vespa.mag]; t.press('fire', false);
+        // a pull let go while the other gun is coming up leaves the next one free to fire
+        set({ corsa: [0, 0], vespa: [32, 0] }); t.press('fire', true); t.step(1, dt); t.press('fire', false); t.step(2, dt); t.press('fire', true); s(2); o.quick = P.inv.vespa.mag; t.press('fire', false);
+        set({ corsa: [0, 9], vespa: [32, 0] }); tapS('fire'); o.loads = [P.cur, P.inv.corsa.mag]; set({ corsa: [0, 0], vespa: [0, 0], hornet: [1, 0] }); said.length = 0; tapS('fire'); o.none = [P.cur, said.slice()];
+        set({ tern: [30, 9], vespa: [0, 0], corsa: [5, 0] }); tapS('prev'); o.x = P.cur; tapS('prev'); o.x2 = P.cur; set({ tern: [30, 9], vespa: [0, 0] }); tapS('prev'); o.x3 = P.cur; set({ tern: [30, 9], vespa: [0, 5] }); tapS('prev'); o.x4 = P.cur; return o; }, 1 / fps);
+      console.log('spent', fps, JSON.stringify(r));
+      ok(r.held.join() === 'corsa,0,15' && r.auto.join() === 'vespa,32', 'an empty gun brings up a loaded one, which waits for a new pull at ' + fps, r); ok(r.again[1] === 14 && r.quick < 32, 'and then fires at ' + fps, r);
+      ok(r.loads.join() === 'corsa,9', 'one with rounds to spare is loaded as before at ' + fps, r); ok(r.none[0] === 'fists' && r.none[1].includes('Out of ammo'), 'none left: fists, and why at ' + fps, r);
+      ok(r.x === 'corsa' && r.x2 === 'tern' && r.x3 === 'fists' && r.x4 === 'vespa', 'X skips an empty gun at ' + fps, r);
+    }
+  },
   async stop(b) {
     const p = await open(b), r = await p.evaluate(() => {
       const t = __RP__, bad = [], say = (...a) => bad.push(a.join(' ')); let n = 0, shells = 0;
@@ -28,12 +48,12 @@ run({
           const d = gun(id, d0(D, left)), full = d.mag, was = rounds(); if (was[0] >= full) continue; n++;
           t.move(0, 1); tap('reload'); if (!P.reload) { say(id, u, 'did not start'); continue; }
           const all = d.rtype === 'shell' ? d.reload * Math.min(3, full - was[0]) : d.reload; t.step(Math.round(all * u * 60)); const mid = rounds(), k = id + ' at ' + u + ', ' + left + ' in it: '; if (mid[0] > was[0]) shells++;
-          if (d.rtype !== 'shell' && mid.join() !== was.join()) say(k, 'rounds before the end', mid);
+          if (d.rtype !== 'shell') { const now = u < 0.62 ? was : [full, was[1] - full + was[0]]; if (mid.join() !== now.join()) say(k, u < 0.62 ? 'rounds before the magazine is in' : 'the magazine is in and the rounds are not', mid); }
           heard.length = 0; t.press('sprint', true); t.step(2);
           if (P.reload || !P.sprinting) say(k, 'still reloading'); if (rounds().join() !== mid.join()) say(k, 'rounds changed', mid, rounds());
           t.step(40); const a = P.actor, m = P.model.userData.mag;
-          if (a.reloadU !== -1 || a._we.reload > 0.02) say(k, 'hands still at it', a._we.reload); if (a.moveOf('shellLoad')) say(k, 'still pushing shells in');
-          if (m && (m.userData.out || !m.visible || m.position.length() > 1e-6)) say(k, 'magazine not in the gun'); const noise = heard.filter(s => d.rtype === 'shell' || s !== 'shell'); if (noise.length) say(k, 'sounds', noise); if (document.getElementById('wLoad').style.transform !== 'scaleX(0)') say(k, 'the HUD still counts', document.getElementById('wLoad').style.transform);   // (shell: also the dropped magazine landing)
+          if (a.reloadU !== -1 || a._we.reload > 0.02) say(k, 'hands still at it', a._we.reload); const r = P.model.userData.rnd; if (r && r.visible) say(k, 'a round still in the hand');
+          if (m && (m.userData.out || m.visible !== (id !== 'hornet' || mid[0] > 0) || m.position.length() > 1e-6)) say(k, 'magazine not in the gun'); const noise = heard.filter(s => s !== 'clink' && s !== 'brass'); if (noise.length) say(k, 'sounds', noise); if (document.getElementById('wLoad').style.transform !== 'scaleX(0)') say(k, 'the HUD still counts', document.getElementById('wLoad').style.transform);   // (clink, brass: the magazine and the cases already dropped, landing. The launcher's rocket shows only while there is one)
           if (rounds().join() !== mid.join()) say(k, 'rounds changed later');
           // the sprint ends: an empty gun loads itself, one with rounds in it fires, and can be reloaded
           t.press('sprint', false); t.step(3);

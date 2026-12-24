@@ -1,0 +1,47 @@
+list: y_sp_pool
+# Name something you would see or use at a swimming pool
+
+[said]
+water
+diving board
+goggles
+--- 3
+swimsuit
+towel
+slide
+ladder
+lifeguard
+floaties
+pool noodle
+--- 10
+chlorine
+sunscreen
+beach ball
+chairs
+kids
+swim cap
+lifeguard chair
+whistle
+inner tube
+flip-flops
+deep end
+life jacket
+showers
+snack bar
+umbrella
+swimmers
+kickboard
+lane ropes
+splash
+steps
+--- 30
+
+[gem]
+skimmer net
+pace clock
+life ring
+pull buoy
+starting block
+hot tub
+no running sign
+verruca sock

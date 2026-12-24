@@ -1,0 +1,43 @@
+list: y_noboneseas
+# Name a sea creature that has no bones
+
+[said]
+Jellyfish
+Octopus
+Squid
+--- 3
+Starfish
+Crab
+Lobster
+Shrimp
+Shark
+Sea cucumber
+Sea urchin
+--- 10
+Clam
+Stingray
+Coral
+Sea sponge
+Sea anemone
+Oyster
+Sea slug
+Cuttlefish
+Box jellyfish
+Giant squid
+Mussel
+Sand dollar
+Scallop
+Barnacle
+Portuguese man o' war
+Krill
+Snail
+
+[gem]
+Nudibranch
+Christmas tree worm
+Sea squirt
+Vampire squid
+Comb jelly
+Sea pen
+Feather star
+Blue dragon

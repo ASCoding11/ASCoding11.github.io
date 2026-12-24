@@ -1,0 +1,43 @@
+list: y_sc_timers
+# Name something that uses a timer or has a clock in it
+
+[said]
+phone
+oven
+microwave
+--- 3
+computer
+car
+stove
+kitchen
+alarm clock
+watch
+basketball game
+--- 10
+classroom
+iPad
+washing machine
+football game
+dryer
+TV
+dishwasher
+coffee maker
+game show
+chess
+Alexa
+test
+track meet
+escape room
+swim meet
+toaster
+gym
+
+[gem]
+Cinderella's castle
+Big Ben
+hockey game
+traffic light
+parking meter
+sprinkler system
+Jeopardy!
+New Year's Eve ball drop

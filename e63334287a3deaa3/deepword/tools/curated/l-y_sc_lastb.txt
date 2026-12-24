@@ -1,0 +1,47 @@
+list: y_sc_lastb
+# Name a scientist or inventor whose last name starts with B
+
+[said]
+Alexander Graham Bell
+Niels Bohr
+Benjamin Banneker
+--- 3
+Karl Benz
+Charles Babbage
+Louis Braille
+Tim Berners-Lee
+Robert Boyle
+Tycho Brahe
+Jeff Bezos
+--- 10
+Henri Becquerel
+Elizabeth Blackwell
+Clara Barton
+Robert Bunsen
+Max Born
+Francis Bacon
+Joseph Banks
+Luther Burbank
+Patricia Bath
+Sergey Brin
+George Boole
+Robert Brown
+Milton Bradley
+Clarence Birdseye
+Alice Ball
+Robert Bosch
+John Logie Baird
+Satyendra Nath Bose
+Jöns Jacob Berzelius
+Daniel Bernoulli
+--- 30
+
+[gem]
+Jocelyn Bell Burnell
+Christiaan Barnard
+Joy Buolamwini
+Bill Bowerman
+Nils Bohlin
+Vannevar Bush
+Nolan Bushnell
+László Bíró

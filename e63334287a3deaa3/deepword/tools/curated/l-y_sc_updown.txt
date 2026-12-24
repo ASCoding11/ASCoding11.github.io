@@ -1,0 +1,47 @@
+list: y_sc_updown
+# Name something that goes up and down
+
+[said]
+elevator
+yo-yo
+roller coaster
+--- 3
+seesaw
+stairs
+ball
+airplane
+swing
+trampoline
+hill
+--- 10
+sun
+ladder
+bird
+balloon
+person jumping
+jump rope
+mountain
+helicopter
+waves
+rocket
+temperature
+window
+kite
+boat
+zipper
+garage door
+pogo stick
+prices
+blinds
+eyelids
+--- 30
+
+[gem]
+thermometer
+tide
+barber chair
+drawbridge
+piston
+mood
+volume
+flag

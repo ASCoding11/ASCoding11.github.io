@@ -58,6 +58,7 @@
     got: function () { [262, 330, 392, 523].forEach(function (f, i) { brass(f, i * 0.1, i > 2 ? 0.5 : 0.12, 0.13); }); },
     oops: function () { brass(196, 0, 0.2, 0.18); brass(185, 0.22, 0.5, 0.18, 139); for (var i = 0; i < 9; i++) { note(620 + Math.random() * 500, 0.3 + Math.random() * 0.5, 0.18, 0.05, 'triangle', 900 + Math.random() * 500); hush(0.4 + i * 0.12, 0.06, 0.08, 320, 200); } },
     swap: function () { hush(0, 0.26, 0.2, 2600, 900); [392, 523, 659].forEach(function (f, i) { pluck(f, 0.05 + i * 0.075, 0.26); }); },
+    near: function () { [0, 0.2, 0.55, 0.75].forEach(function (t) { note(165, t, 0.1, 0.3, 'sine', 90); hush(t + 0.01, 0.05, 0.22, 1500, 900); }); },
     look: function () { pluck(330, 0, 0.24); pluck(440, 0.11, 0.24); },
     seen: function () { brass(147, 0, 0.42, 0.2); brass(156, 0, 0.42, 0.16); note(988, 0, 0.16, 0.1, 'square', 1175); },
     found: function () { for (var i = 0; i < 6; i++) { note(i % 2 ? 988 : 1319, i * 0.13, 0.16, 0.13, 'triangle'); } },

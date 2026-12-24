@@ -1,0 +1,38 @@
+list: y_withcorn
+# Name a food made with corn
+
+[said]
+popcorn
+corn on the cob
+cornbread
+--- 3
+tortilla chips
+corn dog
+tacos
+creamed corn
+corn chips
+tortilla
+nachos
+--- 10
+doritos
+corn chowder
+grits
+tamales
+elote
+corn flakes
+corn salad
+popcorn balls
+corn muffins
+cereal
+corn syrup
+corn casserole
+hush puppies
+corn nuts
+polenta
+
+[gem]
+huitlacoche
+succotash
+arepa
+hominy
+johnnycake

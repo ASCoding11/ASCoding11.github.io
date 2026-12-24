@@ -1,0 +1,47 @@
+list: y_g_waterword
+# Name a place with "River", "Creek", "Bay" or "Falls" in its name (like Green Bay)
+
+[said]
+Tampa Bay
+Niagara Falls
+Battle Creek
+--- 3
+Montego Bay
+Idaho Falls
+Sioux Falls
+Great Falls
+Fall River
+Walnut Creek
+Wichita Falls
+--- 10
+Thunder Bay
+Green Bay
+Hudson Bay
+Johnson Creek
+Cedar Falls
+River Falls
+Coos Bay
+Morro Bay
+Bodega Bay
+Half Moon Bay
+Glens Falls
+Cuyahoga Falls
+Klamath Falls
+Twin Falls
+Seneca Falls
+Toms River
+Hood River
+Oyster Bay
+Palm Bay
+Guantanamo Bay
+--- 30
+
+[gem]
+Fergus Falls
+Menomonee Falls
+Two Rivers
+Three Rivers
+Byron Bay
+Cutler Bay
+Glacier Bay
+Goose Creek

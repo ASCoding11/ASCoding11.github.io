@@ -1,0 +1,52 @@
+list: y_lifen_airjobs
+# Name a job at an airport or on an airplane (like pilot)
+
+[said]
+Pilot
+Flight attendant
+TSA agent
+--- 3
+Security guard
+Copilot
+Baggage handler
+Air traffic controller
+Janitor
+Mechanic
+Ticket agent
+--- 10
+Gate agent
+Customs officer
+Baggage claim
+Check-in agent
+Cashier
+Ticket taker
+Captain
+Marshaller
+Police officer
+Cook
+Fueler
+Engineer
+Receptionist
+Bus driver
+Cleaner
+Waiter
+Air marshal
+Taxi driver
+Restaurant worker
+First officer
+--- 30
+
+[lure]
+Luggage inspector
+X-ray operator
+Barista
+Passport checker
+
+[gem]
+Ramp agent
+Aircraft marshaller
+Flight engineer
+Skycap
+Immigration officer
+Dispatcher
+De-icer

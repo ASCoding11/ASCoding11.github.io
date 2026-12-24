@@ -1,0 +1,52 @@
+list: y_lf_close
+# Name something you shut or close
+
+[said]
+Door
+Book
+Window
+--- 3
+Eyes
+Mouth
+Box
+Car door
+Fridge
+Laptop
+Drawer
+--- 10
+Bag
+Jar
+Store
+Curtains
+Gate
+Bottle
+Backpack
+Cabinet
+Closet
+App
+Suitcase
+Umbrella
+Locker
+Garage
+Trunk
+Toilet lid
+Container
+Oven
+Purse
+School
+--- 30
+
+[lure]
+Lunchbox
+Notebook
+Account
+Sunroof
+Microwave
+
+[gem]
+Drawbridge
+Coffin
+Venus flytrap
+Deal
+Piano lid
+Mind

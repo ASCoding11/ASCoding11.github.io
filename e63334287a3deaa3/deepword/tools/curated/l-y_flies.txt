@@ -1,0 +1,40 @@
+list: y_flies
+# Name a kind of fly, mosquito or gnat
+
+[said]
+Housefly
+Fruit fly
+Horsefly
+--- 3
+Mosquito
+Gnat
+Deer fly
+Black fly
+Crane fly
+Bottle fly
+Midge
+--- 10
+Blowfly
+Botfly
+Tsetse fly
+Sand fly
+Hoverfly
+Stable fly
+Robber fly
+Fungus gnat
+Tiger mosquito
+Bluebottle
+Flesh fly
+Drain fly
+Cluster fly
+Drone fly
+Horn fly
+
+[gem]
+Stalk-eyed fly
+Bee fly
+Phorid fly
+Yellow fever mosquito
+Snipe fly
+Warble fly
+Soldier fly

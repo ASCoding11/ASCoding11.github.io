@@ -34,7 +34,7 @@
       chart({ from: 'atoll', to: 'tern', done: ['atoll'], kicker: 'Day six · the Herons', title: 'Long Reach', names: { skarn: '', anchorage: '', lane: '' }, mark: ['tern', 0.97, 'Fuel and bombs'] },
         [[0.7, 'The raids on the field were armed and fuelled from Tern Rock.'], [3.8, 'Four Herons can reach it now, if somebody keeps the fighters off them.']]),
       { t: 5.5, at: 'heron', slug: 'Over Kestrel Field', cam: [-44, 7, 70, -34, 4, 52], look: [0, 0, 0], fov: 34, fadeIn: 0.5,
-        cap: 'All the way there, and all the way back.' },
+        cap: 'All the way there, and until they are clear.' },
       hand([-16, 3.5, 8], 'They are circling the field, waiting for you.')
     ] },
     fleetshield: { shots: [

@@ -1,0 +1,45 @@
+list: y_slowanimals
+# Name a slow animal
+
+[said]
+Sloth
+Snail
+Turtle
+--- 3
+Tortoise
+Slug
+Koala
+Worm
+Starfish
+Caterpillar
+Panda
+--- 10
+Elephant
+Manatee
+Pig
+Cow
+Crab
+Penguin
+Snake
+Whale
+Slow loris
+Hedgehog
+Jellyfish
+Duck
+Lizard
+Chameleon
+Sheep
+Seahorse
+Camel
+Porcupine
+Ant
+
+[gem]
+Three-toed sloth
+Sea cucumber
+Gila monster
+Banana slug
+Greenland shark
+Sea anemone
+Potto
+Limpet

@@ -1,0 +1,52 @@
+list: y_lf_construction
+# Name something you'd see at a construction site
+
+[said]
+Crane
+Hard hats
+Workers
+--- 3
+Bulldozer
+Bricks
+Wood
+Hammer
+Excavator
+Cement
+Nails
+--- 10
+Tools
+Trucks
+Dump truck
+Cones
+Dirt
+Ladder
+Drill
+Saw
+Cement mixer
+Metal
+Building
+Vests
+Porta potty
+Screws
+Forklift
+Jackhammer
+Dust
+Caution tape
+Signs
+Shovel
+--- 30
+
+[lure]
+Gloves
+Goggles
+Tape measure
+Backhoe
+Nail gun
+
+[gem]
+Rebar
+Blueprints
+Scaffolding
+Wrecking ball
+Steamroller
+Cherry picker

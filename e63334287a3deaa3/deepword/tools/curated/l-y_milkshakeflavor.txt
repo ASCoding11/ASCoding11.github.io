@@ -1,0 +1,39 @@
+list: y_milkshakeflavor
+# Name a milkshake or frozen yogurt flavor
+
+[said]
+chocolate
+vanilla
+strawberry
+--- 3
+oreo
+banana
+peanut butter
+mint chocolate chip
+cookie dough
+caramel
+coffee
+--- 10
+reese's
+cherry
+mango
+birthday cake
+blueberry
+pistachio
+nutella
+m&m
+pineapple
+raspberry
+cotton candy
+orange creamsicle
+root beer
+shamrock
+tart
+peach
+
+[gem]
+malted
+date shake
+taro
+black and white
+butterscotch

@@ -1,0 +1,36 @@
+list: y_g_pa
+# Name a city or town in Pennsylvania
+
+[said]
+Philadelphia
+Pittsburgh
+Harrisburg
+--- 3
+Hershey
+Scranton
+Gettysburg
+Allentown
+Erie
+Lancaster
+Bethlehem
+--- 10
+Reading
+York
+State College
+King of Prussia
+Easton
+Altoona
+Wilkes-Barre
+Johnstown
+Williamsport
+Valley Forge
+West Chester
+Punxsutawney
+Doylestown
+Pottstown
+
+[gem]
+Jim Thorpe
+Centralia
+New Hope
+Slippery Rock

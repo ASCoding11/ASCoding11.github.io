@@ -1,0 +1,46 @@
+list: y_g_puertorico
+# Name a city or town in Puerto Rico
+
+[said]
+San Juan
+Ponce
+Mayaguez
+--- 3
+Bayamon
+Carolina
+Rincon
+Fajardo
+Caguas
+Arecibo
+Dorado
+--- 10
+Culebra
+Vieques
+Aguadilla
+Guaynabo
+Humacao
+Isabela
+Luquillo
+Cabo Rojo
+Santurce
+Guanica
+Aguada
+Utuado
+Rio Grande
+Cayey
+Coamo
+Old San Juan
+Loiza
+Manati
+Vega Baja
+Yauco
+--- 30
+
+[gem]
+Jayuya
+Adjuntas
+Maricao
+Orocovis
+Hormigueros
+San German
+Barranquitas

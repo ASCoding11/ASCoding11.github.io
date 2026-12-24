@@ -1,0 +1,47 @@
+list: y_sc_shrinks
+# Name something that gets smaller or runs out as you use it
+
+[said]
+pencil
+eraser
+soap
+--- 3
+candle
+toilet paper
+gas
+toothpaste
+crayon
+chalk
+battery
+--- 10
+food
+pen
+paper
+shampoo
+water
+money
+time
+paper towels
+glue stick
+marker
+tape
+ice
+ChapStick
+ink
+lipstick
+lollipop
+gum
+tissues
+ice cream
+notebook
+--- 30
+
+[gem]
+Post-it Notes
+sandpaper
+sidewalk chalk
+matches
+data plan
+brake pads
+jawbreaker
+propane tank

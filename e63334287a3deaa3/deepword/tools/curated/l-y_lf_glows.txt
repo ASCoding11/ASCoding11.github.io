@@ -1,0 +1,52 @@
+list: y_lf_glows
+# Name something that glows or lights up
+
+[said]
+Light bulb
+Glow stick
+Sun
+--- 3
+Fire
+Stars
+Moon
+Lamp
+Candle
+Phone
+Firefly
+--- 10
+Flashlight
+Lightsaber
+TV
+Christmas lights
+Jellyfish
+Lava
+Lightning
+Computer
+Neon sign
+Glow in the dark stars
+Fireworks
+Traffic light
+Headlights
+Anglerfish
+Sparkler
+Lava lamp
+Night light
+LED lights
+Streetlight
+Lantern
+--- 30
+
+[lure]
+Disco ball
+Lighthouse
+Light-up shoes
+Embers
+Watch
+
+[gem]
+Aurora
+Radium
+Foxfire
+Glowworm
+The Eye of a jack-o'-lantern
+Radium watch dial

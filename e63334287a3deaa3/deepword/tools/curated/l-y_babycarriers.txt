@@ -1,0 +1,43 @@
+list: y_babycarriers
+# Name an animal that carries its babies around
+
+[said]
+Kangaroo
+Koala
+Monkey
+--- 3
+Opossum
+Cat
+Human
+Gorilla
+Sloth
+Lion
+Otter
+--- 10
+Penguin
+Wallaby
+Bear
+Dog
+Wombat
+Tiger
+Seahorse
+Chimpanzee
+Alligator
+Spider
+Scorpion
+Bat
+Panda
+Orangutan
+Fish
+Whale
+Swan
+
+[gem]
+Giant anteater
+Emperor penguin
+Marsupial frog
+Poison dart frog
+Pangolin
+Surinam toad
+Midwife toad
+Loon

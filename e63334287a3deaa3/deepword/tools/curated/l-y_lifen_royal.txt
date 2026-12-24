@@ -1,0 +1,54 @@
+list: y_lifen_royal
+# Name the first name of a real king, queen or other ruler (like Elizabeth)
+
+[said]
+Elizabeth
+Charles
+Henry
+--- 3
+George
+Victoria
+Louis
+William
+James
+Edward
+Richard
+--- 10
+Mary
+Arthur
+Catherine
+Alexander
+John
+Diana
+Philip
+Anne
+Marie
+Harry
+Cleopatra
+Julius
+Napoleon
+Isabella
+Camilla
+Andrew
+Ferdinand
+Caesar
+Tut
+David
+--- 30
+
+[lure]
+Peter
+Alfred
+Nicholas
+Ivan
+Frederick
+
+[gem]
+Ethelred
+Boudica
+Zog
+Wilhelmina
+Liliuokalani
+Canute
+Suleiman
+Margrethe

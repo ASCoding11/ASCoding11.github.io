@@ -1,0 +1,56 @@
+list: y_lf_afterschool
+# Name something kids do after school
+
+[said]
+Homework
+Play
+Eat a snack
+--- 3
+Watch TV
+Play video games
+Nap
+Soccer practice
+Ride a bike
+Go home
+Basketball practice
+--- 10
+Sports
+Hang out with friends
+Go to the park
+Study
+Read
+Go on their phone
+Dance
+Piano lessons
+Football practice
+Chores
+Swim
+Karate
+Clubs
+Tutoring
+Gymnastics
+Ride the bus
+Walk home
+Watch YouTube
+Go to daycare
+Draw
+--- 30
+
+[lure]
+Change clothes
+Sleep
+Go to the library
+Play tag
+Baseball practice
+Art class
+Skateboard
+Band practice
+
+[gem]
+Detention
+Girl Scouts
+Babysit
+Robotics club
+Orthodontist appointment
+Choir
+Walk the dog

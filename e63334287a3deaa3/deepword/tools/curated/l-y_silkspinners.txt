@@ -1,0 +1,45 @@
+list: y_silkspinners
+# Name an animal that spins silk or webs, or something made of silk or web
+
+[said]
+Spider
+Silkworm
+Black widow
+--- 3
+Caterpillar
+Spider web
+Tarantula
+Moth
+Cocoon
+Scarf
+Jumping spider
+--- 10
+Shirt
+Dress
+Wolf spider
+Tie
+Sheets
+Pajamas
+Orb-weaver
+Robe
+Pillowcase
+Banana spider
+Garden spider
+Brown recluse
+Garden orb weaver
+Egg sac
+Kimono
+Thread
+Trapdoor spider
+Parachute
+Blouse
+
+[gem]
+Webspinner
+Caddisfly
+Weaver ant
+Golden orb-weaver
+Bagworm
+Funnel-web spider
+Ogre-faced spider
+Sari

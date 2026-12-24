@@ -1,0 +1,8 @@
+prompt: 1781 | Name a word that ends in -ate (like CREATE)
+
+[gem]
+percolate
+levitate
+hibernate
+repatriate
+tinplate

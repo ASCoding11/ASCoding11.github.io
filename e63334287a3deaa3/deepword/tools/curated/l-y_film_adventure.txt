@@ -1,0 +1,45 @@
+list: y_film_adventure
+# Name an adventure movie (treasure, jungles, quests)
+
+[said]
+Raiders of the Lost Ark
+Jumanji
+Pirates of the Caribbean: The Curse of the Black Pearl
+--- 3
+The Goonies
+National Treasure
+Jurassic Park
+Jungle Cruise
+Moana
+Up
+The Lord of the Rings: The Fellowship of the Ring
+--- 10
+Star Wars
+Uncharted
+The Mummy
+The Hobbit: An Unexpected Journey
+Percy Jackson & the Olympians: The Lightning Thief
+Journey to the Center of the Earth
+Harry Potter and the Goblet of Fire
+Avatar
+Tomb Raider
+King Kong
+The Adventures of Tintin
+Treasure Planet
+Dora and the Lost City of Gold
+Back to the Future
+How to Train Your Dragon
+The Jungle Book
+Finding Nemo
+Swiss Family Robinson
+Treasure Island
+Jumanji: The Next Level
+--- 30
+
+[gem]
+Romancing the Stone
+Hidalgo
+Atlantis: The Lost Empire
+The Road to El Dorado
+The Man Who Would Be King
+Nim's Island

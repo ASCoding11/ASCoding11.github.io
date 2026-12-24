@@ -1,0 +1,40 @@
+list: y_dippable
+# Name something you dip in ketchup, ranch or another sauce
+
+[said]
+french fries
+chicken nuggets
+chips
+--- 3
+chicken tenders
+carrots
+hot dogs
+mozzarella sticks
+pizza
+onion rings
+chicken wings
+--- 10
+tater tots
+celery
+corn dogs
+burger
+fish sticks
+pretzels
+broccoli
+fried pickles
+egg rolls
+bread
+pigs in a blanket
+crackers
+grilled cheese
+cucumbers
+popcorn chicken
+steak
+shrimp
+
+[gem]
+jalapeno poppers
+fried okra
+toasted ravioli
+crudites
+cheese curds

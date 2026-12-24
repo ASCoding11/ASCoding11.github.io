@@ -1,0 +1,45 @@
+list: y_gamefish
+# Name a fish people go fishing for
+
+[said]
+Bass
+Trout
+Salmon
+--- 3
+Catfish
+Tuna
+Rainbow trout
+Cod
+Smallmouth bass
+Carp
+Perch
+--- 10
+Sunfish
+Bluegill
+Pike
+Marlin
+Swordfish
+Crappie
+Walleye
+Snapper
+Tilapia
+Halibut
+Mahi-mahi
+Flounder
+Striped bass
+Shark
+Grouper
+Brown trout
+Muskie
+Mackerel
+Redfish
+
+[gem]
+Tarpon
+Arctic char
+Snook
+Bonefish
+Wahoo
+Sheepshead
+Barramundi
+Golden trout

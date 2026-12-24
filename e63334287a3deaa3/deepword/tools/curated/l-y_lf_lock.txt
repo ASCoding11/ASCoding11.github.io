@@ -1,0 +1,53 @@
+list: y_lf_lock
+# Name something people lock
+
+[said]
+Door
+Car
+House
+--- 3
+Phone
+Safe
+Bike
+Locker
+Diary
+Box
+Window
+--- 10
+Gate
+Computer
+Bathroom
+Treasure chest
+Suitcase
+Drawer
+Cabinet
+Shed
+Front door
+Jail cell
+Cage
+Garage
+Room
+Bank vault
+Store
+Closet
+School
+Trunk
+Gun safe
+Mailbox
+--- 30
+
+[lure]
+Apps
+Backpack
+Desk
+Filing cabinet
+Truck
+
+[gem]
+Jewelry box
+Piano
+Wheels on a wheelchair
+Handcuffs
+Caps
+Elbows
+Steering wheel

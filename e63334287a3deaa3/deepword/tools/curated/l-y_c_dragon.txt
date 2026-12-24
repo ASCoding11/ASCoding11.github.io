@@ -1,0 +1,43 @@
+list: y_c_dragon
+# Name a dragon from a book, movie, show or game
+
+[said]
+Toothless
+Smaug
+Spyro
+--- 3
+Mushu
+Puff the Magic Dragon
+Charizard
+Elliot
+Haku
+Maleficent
+Norbert
+--- 10
+Drogon
+Falkor
+Saphira
+Stormfly
+Hookfang
+Meatlug
+Light Fury
+Night Fury
+Dragon from Shrek
+King Ghidorah
+Barf and Belch
+Shenron
+Cynder
+Rayquaza
+Dragonite
+Ender Dragon
+Clay
+Tsunami
+Glory
+
+[gem]
+The Reluctant Dragon
+Ord
+Figment
+Cassie
+Kazul
+Tiamat

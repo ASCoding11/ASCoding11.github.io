@@ -1,0 +1,45 @@
+list: y_p_ukactor
+# Name a British actor or actress
+
+[said]
+Tom Holland
+Emma Watson
+Daniel Radcliffe
+--- 3
+Benedict Cumberbatch
+Tom Hiddleston
+Rupert Grint
+Daniel Craig
+Hugh Grant
+Emma Thompson
+Helen Mirren
+--- 10
+Judi Dench
+Maggie Smith
+Patrick Stewart
+Ian McKellen
+Millie Bobby Brown
+Kate Winslet
+Idris Elba
+Keira Knightley
+Orlando Bloom
+Robert Pattinson
+Emily Blunt
+Hugh Laurie
+Christian Bale
+Andrew Garfield
+Alan Rickman
+Sean Connery
+Rowan Atkinson
+Julie Andrews
+Henry Cavill
+Helena Bonham Carter
+--- 30
+
+[gem]
+Charlie Chaplin
+Michael Caine
+Warwick Davis
+Dev Patel
+Audrey Hepburn
+Alec Guinness

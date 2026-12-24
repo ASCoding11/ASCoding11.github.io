@@ -1,0 +1,43 @@
+list: y_p_jazz
+# Name a jazz or blues musician
+
+[said]
+Louis Armstrong
+Duke Ellington
+Miles Davis
+--- 3
+Ella Fitzgerald
+John Coltrane
+Billie Holiday
+Frank Sinatra
+Charlie Parker
+B.B. King
+Ray Charles
+--- 10
+Dizzy Gillespie
+Nina Simone
+Count Basie
+Kenny G
+Benny Goodman
+Thelonious Monk
+Nat King Cole
+Herbie Hancock
+Norah Jones
+Muddy Waters
+Etta James
+Michael Bublé
+Harry Connick Jr.
+Wynton Marsalis
+Dave Brubeck
+Laufey
+Robert Johnson
+Buddy Guy
+Bessie Smith
+
+[gem]
+Django Reinhardt
+Jelly Roll Morton
+Fats Waller
+Glenn Miller
+Esperanza Spalding
+Cab Calloway

@@ -1,0 +1,54 @@
+list: y_lifen_s_zh
+# Name a Chinese, Korean or Vietnamese last name (like Kim)
+
+[said]
+Lee
+Kim
+Nguyen
+--- 3
+Chen
+Wang
+Park
+Zhang
+Liu
+Tran
+Pham
+--- 10
+Lin
+Yang
+Wu
+Huang
+Choi
+Zhao
+Le
+Yu
+Ho
+Zhou
+Ng
+Jung
+Lu
+Cho
+Han
+Xu
+Jin
+Song
+Kang
+Vu
+--- 30
+
+[lure]
+Ming
+Cheng
+Xi
+Bui
+Do
+
+[gem]
+Ouyang
+Dang
+Zheng
+Seo
+Nam
+Situ
+Gwon
+Phan

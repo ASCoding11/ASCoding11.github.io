@@ -1,0 +1,46 @@
+list: y_potspans
+# Name a pot, pan or dish you cook or bake in
+
+[said]
+frying pan
+pot
+pan
+--- 3
+cookie sheet
+skillet
+cast iron skillet
+muffin tin
+cake pan
+wok
+casserole dish
+--- 10
+pie pan
+bread pan
+saucepan
+crock pot
+dutch oven
+baking dish
+griddle
+pizza pan
+roasting pan
+pressure cooker
+brownie pan
+bundt pan
+stock pot
+tea kettle
+bowl
+rice cooker
+nonstick pan
+air fryer
+glass dish
+aluminum pan
+--- 30
+
+[gem]
+tagine
+ramekin
+double boiler
+springform pan
+paella pan
+comal
+clay pot

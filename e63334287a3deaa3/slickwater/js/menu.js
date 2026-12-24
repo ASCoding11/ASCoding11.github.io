@@ -32,9 +32,10 @@
     if (el.tagName === 'SELECT') { var n = M.clamp(el.selectedIndex + d, 0, el.options.length - 1); if (n !== el.selectedIndex) { el.selectedIndex = n; el.dispatchEvent(new Event('change', { bubbles: true })); } return true; }
     if (el.type === 'range') { if (d > 0) el.stepUp(); else el.stepDown(); el.dispatchEvent(new Event('change', { bubbles: true })); return true; } return false;
   }
-  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#wearDone, #carDone, #missionsBack, #credBack, #setBack, #ctlBack, #mapBack, #pResume, #noteOk'); if (b) b.click(); }
+  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#wearDone, #carDone, #photoDone, #missionsBack, #credBack, #setBack, #ctlBack, #mapBack, #pResume, #noteOk'); if (b) b.click(); }
   var mp = { dir: '', t: 0, a: false, b: false, x: false, y: false };
   function menuPad(dt) {
+    if (RP.Photo && RP.Photo.on) { mp.b = true; return; }   // (js/photo.js reads the controller itself)
     if (window.GameShop && window.GameShop.isOpen()) { var sp = RP.In.firstPad(); if (sp && sp.buttons[1] && sp.buttons[1].pressed) { mp.b = true; window.GameShop.close(); } return; }   // (the shop lies over everything: B closes it)
     if (!curScreen() || !navigator.getGamepads) return; var pads = navigator.getGamepads(), gp = null, i; for (i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected) { gp = pads[i]; break; } if (!gp) return;
     var B = function (n) { return !!(gp.buttons[n] && gp.buttons[n].pressed); }, map = RP.Map && RP.Map.shown() && RP.Map.pad, ax = map ? 0 : gp.axes[0] || 0, ay = map ? 0 : gp.axes[1] || 0, dir = B(12) || ay < -0.6 ? 'u' : B(13) || ay > 0.6 ? 'd' : B(14) || ax < -0.6 ? 'l' : B(15) || ax > 0.6 ? 'r' : '', go = false;

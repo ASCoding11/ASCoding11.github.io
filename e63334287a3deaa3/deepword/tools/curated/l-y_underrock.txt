@@ -1,0 +1,45 @@
+list: y_underrock
+# Name a creature you might find under a rock or a log
+
+[said]
+Worm
+Spider
+Ant
+--- 3
+Snake
+Beetle
+Pill bug
+Centipede
+Snail
+Slug
+Lizard
+--- 10
+Scorpion
+Salamander
+Millipede
+Frog
+Cricket
+Crab
+Toad
+Earwig
+Mouse
+Cockroach
+Termite
+Larva
+Newt
+Gecko
+Bug
+Tick
+Crayfish
+Mole
+Octopus
+
+[gem]
+Woodlouse
+Ground beetle
+Silverfish
+Harvestman
+Wolf spider
+Ringneck snake
+Springtail
+Skink

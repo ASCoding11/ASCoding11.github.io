@@ -98,15 +98,15 @@
   I.clearEdges = function () { edgeP = {}; edgeR = {}; };
   I.tap = function (a) { edgeP[a] = true; };
   I.edges = function () {
-    for (var k in now) if (now[k] && !prev[k]) { edgeP[k] = true; if (k in ONCE) ONCE[k] = true; }
+    for (var k in now) if (now[k] && (!prev[k] || fresh[k])) { edgeP[k] = true; if (k in ONCE) ONCE[k] = true; }
     for (k in prev) if (prev[k] && !now[k]) edgeR[k] = true;
     if (RP.settings.holdSneak && prev.stealth && !now.stealth && RP.G.player && RP.G.player.stealth) edgeP.stealth = true;   // sneak only while held
   };
   I.assist = function () { return I.lastDevice !== 'kbm' || RP.settings.targeting !== 'free'; };
 
   // keys and mouse buttons by the code of the key itself, so two keys on one action don't let go of each other
-  var heldC = {};
-  function press(code) { var a = KEYS[code]; if (!a) return; heldC[code] = a; if (a === 'aim' && /^Mouse/.test(code)) rmbDown(); else keys[a] = true; }
+  var heldC = {}, tapped = {}, fresh = {};   // (tapped: down since the last picture. On a slow laptop a quick tap can be over before the next one, and Esc or E did nothing)
+  function press(code) { var a = KEYS[code]; if (!a) return; heldC[code] = a; if (a === 'aim' && /^Mouse/.test(code)) rmbDown(); else keys[a] = tapped[a] = true; }
   function letGo(code) { var a = heldC[code], c; if (!a) return; delete heldC[code]; if (a === 'aim' && /^Mouse/.test(code)) { rmbUp(); return; } for (c in heldC) if (heldC[c] === a && !(a === 'aim' && /^Mouse/.test(c))) return; keys[a] = false; }
   I.init = function (canvas) {
     I.canvas = canvas; readBinds();
@@ -120,7 +120,7 @@
       press(code);
     });
     window.addEventListener('keyup', function (e) { var code = twin(e.code), was = keys.up; letGo(code); if (was && !keys.up) wUp(); });
-    window.addEventListener('blur', function () { keys = {}; heldC = {}; kbSprint = false; letGoOfAim(); });
+    window.addEventListener('blur', function () { keys = {}; heldC = {}; tapped = {}; kbSprint = false; letGoOfAim(); });
     canvas.addEventListener('mousedown', function (e) {
       if (RP.touch && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
       if (!I.locked && !RP.G.paused && !RP.test && canvas.requestPointerLock) canvas.requestPointerLock();
@@ -159,7 +159,7 @@
         if (b) {
           var act = b.getAttribute('data-act');
           if (act === 'aim') { setTouchAim(!touch.aim); look = true; }
-          else { touch.held[t.identifier] = { act: act, el: b }; b.classList.add('on'); look = act === 'fire'; }
+          else { touch.held[t.identifier] = { act: act, el: b }; tapped[act] = true; b.classList.add('on'); look = act === 'fire'; }
           if (RP.haptic) RP.haptic('tick');
         } else if (t.clientX < window.innerWidth * 0.42 && !touch.stick) {
           touch.stick = { id: t.identifier, x0: t.clientX, y0: t.clientY, x: t.clientX, y: t.clientY }; look = false;
@@ -197,7 +197,7 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden) dropTouches(); });
   }
   // a mission starts: nothing is still held from the last one
-  I.reset = function () { keys = {}; heldC = {}; kbSprint = padSprint = false; letGoOfAim(); dropTouches(); I.clearEdges(); ONCE.phone = ONCE.horn = ONCE.radio = false; };
+  I.reset = function () { keys = {}; heldC = {}; tapped = {}; kbSprint = padSprint = false; letGoOfAim(); dropTouches(); I.clearEdges(); ONCE.phone = ONCE.horn = ONCE.radio = false; };
 
   // the pad as a menu sees it, while a screen of the game's own (the phone) is up: held directions repeat
   var pn = { d: '', t: 0, a: true, b: true };
@@ -219,10 +219,12 @@
   // in a car these are the same for everyone: LB aims and fires, RB the handbrake, B the weapons, a click of the left stick the horn, d-pad down the next station; the triggers drive
   var CAR = { 1: ['wheel'], 4: ['aim', 'fire'], 5: ['jump'], 6: [], 7: [], 10: ['horn'], 13: ['radio'] };
   I.update = function (dt) {
-    prev = now; now = I.now = {}; if (I.capture) { I.mouseDX = I.mouseDY = wheelAcc = 0; I.move.x = I.move.y = I.look.x = I.look.y = I.wheel = 0; return; }
+    prev = now; now = I.now = {}; if (I.capture) { tapped = {}; fresh = {}; I.mouseDX = I.mouseDY = wheelAcc = 0; I.move.x = I.move.y = I.look.x = I.look.y = I.wheel = 0; return; }
     var k;
     for (k in keys) if (keys[k]) now[k] = true;
+    for (k in tapped) now[k] = true;
     for (k in touch.held) now[touch.held[k].act] = true;
+    fresh = tapped; tapped = {};
     if (touch.aim) now.aim = true;
     if (mouseAim) now.aim = true;
     if (kbSprint && now.up) now.sprint = true;

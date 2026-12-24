@@ -96,6 +96,31 @@ def weights(me, n):
     top = np.argsort(-ji, 1)[:, :4]; w = np.take_along_axis(ji, top, 1); w[w < 0.004] = 0; w /= w.sum(1, keepdims=True)
     return np.where(w > 0, top, 0), w
 
+def taper(V, me, P, jid, wgt, elbow, wrist, cuff, back, hands, shirt):
+    """Sleeves cut to the arm: the cloth drawn in towards the bone wherever it stands further out than `elbow` m at the
+    elbow, narrowing to `wrist` m at its end, and the end drawn `back` m up the arm so the shirt's cuff shows, itself no
+    wider than `cuff` m. (As modelled they are straight tubes, wide enough at the end to hide a hand and the gun in it
+    from behind.) Sleeve and cuff hang on the forearm alone: tied to the hand as well, their edge stood up whenever the
+    wrist bent. The hands stay as they are. hands, shirt: where they lie in the body's picture."""
+    V = V.copy(); uv = me['UV']
+    def lying(boxes):
+        on = np.zeros(len(V), bool)
+        for x0, y0, x1, y1 in boxes: on[me['vert'][(uv[:, 0] > x0) & (uv[:, 0] < x1) & (1 - uv[:, 1] > y0) & (1 - uv[:, 1] < y1)]] = True
+        return on
+    skin, white = lying(hands), lying(shirt)
+    for s in 'lr':
+        A, E, H = (P[IDX[b + s]] for b in ('upperarm_', 'lowerarm_', 'hand_')); on = np.zeros(len(V))
+        for j, n in enumerate(NAMES):
+            if n in ('upperarm_' + s, 'lowerarm_' + s, 'hand_' + s): on += ((jid == j) * wgt).sum(1)
+        fore = ((V - E) @ unit(H - E)) > 0; cloth = (on > .5) & ~skin
+        n = (((jid == IDX['hand_' + s]) & (wgt > 0)).any(1) & cloth).sum(); jid[(jid == IDX['hand_' + s]) & cloth[:, None]] = IDX['lowerarm_' + s]; print('  sleeve', s, 'points tied to the hand:', n)
+        for a, b, r0, r1 in ((A, E, elbow + .03, elbow), (E, H, elbow, wrist)):
+            ix = np.where((fore if a is E else ~fore) & (on > .5) & ~skin)[0]; ax = unit(b - a); t = (V[ix] - a) @ ax; d = V[ix] - a - t[:, None] * ax; r = np.linalg.norm(d, axis=1)
+            u = np.clip(t / np.linalg.norm(b - a), 0, 1); w = white[ix]; R = np.where(w, cuff, r0 + (r1 - r0) * u); k = .72 * R; q = np.where(r > k, k + (R - k) * np.tanh((r - k) / (R - k)), r)
+            if a is A: q = r + (q - r) * np.clip((u - .15) / .35, 0, 1)        # nothing at the shoulder seam
+            else: x = np.clip((u - .55) / .4, 0, 1); t = t - back * x * x * (3 - 2 * x) * ~w
+            V[ix] = a + t[:, None] * ax + d * (q / np.maximum(r, 1e-6))[:, None]
+    return V
 def bleed(im):
     """the nearest opaque texel's colour under every transparent one, so filtered card edges do not fringe"""
     a = np.asarray(im).copy(); ix = ndimage.distance_transform_edt(a[..., 3] < 128, return_distances=False, return_indices=True)
@@ -125,6 +150,7 @@ def build(kind, root, outdir, over=None):
     sc = fbx.Scene(os.path.join(folder, 'Export', name + '.fbx'))
     hi = [i for i in sc.models() if sc.obj[i].props[2] == 'Mesh' and 'hipoly' in sc.name(i)][0]; me = sc.mesh(hi)
     V, NM, W, P, turn = bind(sc, me); jid, wgt = weights(me, len(V)); P, W = finish(P, W, V, jid, wgt)
+    if spec.get('sleeves'): V = taper(V, me, P, jid, wgt, *spec['sleeves'])
     N = (NM @ me['N'].T).T; N /= np.linalg.norm(N, axis=1, keepdims=True)
     eye = np.zeros(len(V))
     for b, w in me['W'].items():
@@ -146,6 +172,7 @@ def build(kind, root, outdir, over=None):
     atlas = np.zeros((AH, AW, 4), np.uint8); atlas[..., 3] = 255; nrm = np.zeros((AH // 2, AW // 2, 3), np.uint8); nrm[...] = (128, 128, 255); full = {}
     for i, m, p in mats:
         x, y, w, h = rects[p]; im = Image.open(find(m, 'color')); a = np.asarray(im.convert('RGBA')).astype(np.float32)
+        if p == 'head' and spec.get('hair'): painted = spec['hair'](a)          # brown hair is near enough to skin to be taken for it below
         for op in spec.get('ops', {}).get(p, []): a = op(a)
         im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); full[p] = np.asarray(im); uv = me['UV'][me['tris'][me['tmat'] == i]]
         if p == 'opacity': im = bleed(im).resize((w, h), Image.LANCZOS); atlas[y:y + h, x:x + w] = np.asarray(im)
@@ -176,6 +203,7 @@ def build(kind, root, outdir, over=None):
                 for j, n in enumerate(NAMES):
                     if n.startswith(b): hw += ((jid[vv] == j) * wgt[vv]).sum(1)
             skin = skin * (hw > 0.4) if p in ('body', 'head') else skin * 0
+            if p == 'head' and spec.get('hair'): skin = skin * (1 - painted[py, px])
             f = find(m, 'specular'); gl = np.zeros(len(vv))
             if f: sp = lum(np.asarray(Image.open(f).convert('RGB').resize((256, 256), Image.BOX)).astype(np.float32)); gl = sp[np.clip((uv[:, 1] * 256).astype(int), 0, 255), np.clip((uv[:, 0] * 256).astype(int), 0, 255)] / 255
             cols.append((vv, au, np.c_[skin, np.clip(gl * 1.6, 0, 1), (eye[vv] > 0.5) * 1.0, (skin < 0.5) * (p == 'body')], N[c]))

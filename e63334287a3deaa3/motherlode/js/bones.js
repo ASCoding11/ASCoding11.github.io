@@ -83,7 +83,7 @@
     // ------------------------------------------------ Stegosaurus: tail spikes, back legs, ribs, front legs, back plates, backbone, skull
     [
       [1, function (c) { leg(c, [112, 66, 112, 104, 120, 146], 13, true); }], [3, function (c) { leg(c, [196, 98, 200, 124, 204, 148], 10, true); }],
-      [0, function (c) { [[14, 88, -18, -26], [26, 82, -14, -30], [24, 96, -26, 4]].forEach(function (s) { poly(c, [s[0] - 4, s[1] + 5, s[0] + s[2], s[1] + s[3], s[0] + 7, s[1] - 2]); }); chain(c, [92, 58, 54, 62, 16, 92], 9, 13, 6); }, 'tail'],
+      [0, function (c) { [[14, 88, -12, -17], [27, 82, -13, -36], [24, 96, -26, 4]].forEach(function (s) { poly(c, [s[0] - 4, s[1] + 5, s[0] + s[2], s[1] + s[3], s[0] + 7, s[1] - 2]); }); chain(c, [92, 58, 54, 62, 16, 92], 9, 13, 6); }, 'tail'],
       [2, function (c) { ribs(c, [106, 50, 146, 40, 196, 80], 8, function (u) { return 40 + 20 * Math.sin(u * Math.PI * 0.9); }, 0.5); }, 'chest'],
       [4, function (c) { [[62, 52, 15], [84, 36, 19], [110, 22, 24], [138, 17, 27], [166, 27, 24], [190, 46, 18], [208, 66, 13]].forEach(function (p, i) { c.save(); c.translate(p[0], p[1]); c.rotate((i - 3) * 0.17); var s = p[2]; poly(c, [-s * 0.42, s * 0.9, -s * 0.78, s * 0.1, 0, -s, s * 0.78, s * 0.1, s * 0.42, s * 0.9]); if (!st.ghost) { c.beginPath(); c.moveTo(0, -s * 0.55); c.lineTo(0, s * 0.6); c.lineWidth = 2; c.strokeStyle = st.dark; c.stroke(); } c.restore(); }); }, 'plates'],
       [5, function (c) { chain(c, [92, 54, 148, 26, 204, 80], 12, 13, 12); chain(c, [210, 88, 224, 102, 244, 108], 5, 11, 9); }],
@@ -93,7 +93,7 @@
     // ------------------------------------------------ Mammoth: back legs, ribs, front legs, backbone, tail, skull, tusks
     [
       [0, function (c) { leg(c, [96, 76, 98, 112, 102, 146], 14, true, 3); }], [2, function (c) { leg(c, [190, 74, 194, 110, 196, 146], 14, true, 3); }],
-      [4, function (c) { chain(c, [72, 62, 52, 68, 48, 110], 7, 10, 7); }, 'tail'],
+      [4, function (c) { poly(c, [43, 104, 51, 104, 45, 122]); chain(c, [72, 62, 50, 78, 47, 104], 8, 11, 7, 0.9); }, 'tail'],
       [1, function (c) { ribs(c, [88, 48, 134, 32, 186, 40], 9, function (u) { return 58 + 14 * Math.sin(u * Math.PI); }, 0.46); }, 'chest'],
       [3, function (c) { chain(c, [78, 54, 126, 34, 196, 36], 11, 14, 15, 1.2); }],
       [0, function (c) { blob(c, [68, 54, 90, 42, 108, 60, 98, 84, 76, 82]); leg(c, [84, 74, 78, 112, 82, 146], 17, false, 3); }], [2, function (c) { blob(c, [164, 40, 188, 36, 186, 76, 170, 82]); leg(c, [176, 74, 170, 110, 174, 146], 17, false, 3); }],
@@ -108,7 +108,7 @@
       [2, function (c) { ribs(c, [66, 96, 106, 82, 148, 92], 8, function (u) { return 26 + 14 * Math.sin(u * Math.PI); }, 0.5); }, 'chest'],
       [4, function (c) { chain(c, [60, 98, 106, 78, 158, 92], 10, 12, 13, 1); }],
       [1, function (c) { flipper(c, 66, 112, 2.0, 46); }, 'flap'], [3, function (c) { flipper(c, 142, 114, 1.9, 54); }, 'flap'],
-      [5, function (c) { chain(c, [166, 90, 214, 78, 206, 40], 9, 11, 8); chain(c, [204, 34, 206, 10, 236, 16], 5, 8, 7); }, 'neck'],
+      [5, function (c) { chain(c, [166, 90, 214, 78, 206, 40], 10, 11, 8); chain(c, [204, 33, 206, 10, 236, 16], 7, 8, 7); }, 'neck'],
       [6, function (c) { blob(c, [234, 10, 250, 4, 274, 12, 292, 22, 288, 28, 262, 28, 238, 26]); teeth(c, 256, 27, 288, 27, 5, 7); blob(c, [240, 28, 262, 34, 286, 36, 274, 42, 246, 38]); eye(c, 252, 15, 4.5); }, 'neck']
     ],
     // ------------------------------------------------ T. rex: tail, legs, ribs, backbone, tiny arms, jaw, skull

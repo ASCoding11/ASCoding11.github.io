@@ -1,0 +1,47 @@
+list: y_fisheaters
+# Name an animal that eats fish
+
+[said]
+Bear
+Shark
+Penguin
+--- 3
+Cat
+Human
+Seal
+Dolphin
+Eagle
+Pelican
+Otter
+--- 10
+Seagull
+Whale
+Bird
+Polar bear
+Sea lion
+Alligator
+Crocodile
+Heron
+Fish
+Kingfisher
+Osprey
+Duck
+Raccoon
+Barracuda
+Snake
+Octopus
+Turtle
+Squid
+Stork
+Tuna
+--- 30
+
+[gem]
+Gharial
+Fishing cat
+Puffin
+Loon
+Merganser
+Anhinga
+Cormorant
+Fishing bat

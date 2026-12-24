@@ -1,0 +1,52 @@
+list: y_lifen_brown
+# Name a shade of brown (like chocolate)
+
+[said]
+Tan
+Dark brown
+Light brown
+--- 3
+Chocolate
+Beige
+Coffee
+Chestnut
+Caramel
+Mahogany
+Mocha
+--- 10
+Khaki
+Bronze
+Hazel
+Wood
+Maroon
+Auburn
+Copper
+Cinnamon
+Sand
+Taupe
+Dirt
+Red brown
+Mud brown
+Cocoa
+Hickory
+Walnut
+Brunette
+Golden brown
+Espresso
+Sienna
+--- 30
+
+[lure]
+Latte
+Milk chocolate
+Rust
+
+[gem]
+Burnt umber
+Sepia
+Russet
+Fawn
+Fallow
+Bistre
+Tawny
+Kobicha

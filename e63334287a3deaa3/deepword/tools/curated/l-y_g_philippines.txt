@@ -1,0 +1,34 @@
+list: y_g_philippines
+# Name a city or town in the Philippines
+
+[said]
+Manila
+Quezon City
+Cebu
+--- 3
+Davao
+Makati
+Baguio
+Boracay
+Palawan
+Iloilo
+Angeles City
+--- 10
+Pasig
+Taguig
+Caloocan
+Zamboanga
+Bacolod
+Tagaytay
+Batangas
+Cagayan de Oro
+Pasay
+Olongapo
+General Santos
+
+[gem]
+Vigan
+Dumaguete
+El Nido
+Tacloban
+Sagada

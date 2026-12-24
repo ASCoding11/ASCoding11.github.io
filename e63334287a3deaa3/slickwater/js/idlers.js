@@ -113,32 +113,56 @@
       if (theirs(s) || claimed(s)) continue;
       if (!fill && s.d < q[1] * 0.75 && sees(s)) continue; if (s.d < 3) continue; if (!add(s)) break; has[s.kind] = (has[s.kind] || 0) + 1;
     }
-    X.seen.chess = L.some(function (i) { return i.kind === 'chess'; }) || !!(men && men.count); X.seen.bus = L.some(function (i) { return i.kind === 'bus'; }); if (RP.PlaceSound && RP.PlaceSound.seen) RP.PlaceSound.seen.chess = X.seen.chess;
+    X.seen.chess = L.some(function (i) { return i.kind === 'chess'; }) || !!(men && men.n); X.seen.bus = L.some(function (i) { return i.kind === 'bus'; }); if (RP.PlaceSound && RP.PlaceSound.seen) RP.PlaceSound.seen.chess = X.seen.chess;
   }
   // ------------------------------------------------------------------ those who are there together: talk, a game of chess, cups on the table
-  var T = THREE, sets = {}, cups = null, men = null, _m = new T.Matrix4(), _q = new T.Quaternion(), _p = new T.Vector3(), _s = new T.Vector3(), _c = new T.Color(), UP = new T.Vector3(0, 1, 0), PIECES = 96, CUPS = 24, TABLES = { low: 1, medium: 3, high: 3 };
+  var T = THREE, sets = {}, cups = null, men = null, _m = new T.Matrix4(), _q = new T.Quaternion(), _q2 = new T.Quaternion(), _p = new T.Vector3(), _s = new T.Vector3(), _c = new T.Color(), UP = new T.Vector3(0, 1, 0), PIECES = 96, CUPS = 24, TABLES = { low: 1, medium: 3, high: 3 };
   function head(i) { var v = i.eye || (i.eye = new T.Vector3()), b = i.h.actor && i.h.actor.bones.Head; if (b) b.getWorldPosition(v); else v.set(i.x, i.y + (i.sit ? 1.2 : 1.6), i.z); return v; }
   // one talks, the others look at them; then somebody else does
   function chat(g, dt) {
     var A = g.who.filter(function (i) { return i.h.actor; }), i, a; if (A.length < 2) return; if ((g.t -= dt) > 0) return; if (Math.random() < 0.25 && g.by) { g.by = null; g.t = 1 + Math.random() * 3; return; }
     var by = A[Math.floor(Math.random() * A.length)]; if (by === g.by) by = A[(A.indexOf(by) + 1) % A.length]; g.by = by; g.t = 2.2 + Math.random() * 4.5; for (i = 0; i < A.length; i++) { a = A[i].h.actor; if (!a.speak) continue; a.speak(A[i] === by ? g.t - 0.4 : 0); if (a.lookAt) a.lookAt(head(A[i] === by ? A[(i + 1) % A.length] : by)); }
   }
-  // a quiet opening, played by the book, and then they sit and think. from, to: file 0..7, rank 1..8
-  var GAME = 'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d3 d7d6 b1d2 a7a6 c4b3 c5a7 h2h3 h7h6 d2f1 c8e6 f1g3 d8d7 b3e6 d7e6 c1e3 a7e3 f2e3 e6d7 d1e2'.split(' '), TALL = { p: 1, r: 1.15, n: 1.3, b: 1.45, q: 1.75, k: 1.95 };
+  // openings by the book (Italian, Spanish, Queen's Gambit, Sicilian, King's Indian, French), and then they sit and think. from, to: file 0..7, rank 1..8
+  var GAMES = [
+    'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d3 d7d6 b1d2 a7a6 c4b3 c5a7 h2h3 h7h6 d2f1 c8e6 f1g3 d8d7 b3e6 d7e6 c1e3 a7e3 f2e3 e6d7 d1e2',
+    'e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 d7d6 c2c3 e8g8 h2h3 c6a5 b3c2 c7c5 d2d4 d8c7',
+    'd2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 h7h6 g5h4 b7b6 c4d5 f6d5 h4e7 d8e7 c3d5 e6d5 a1c1 c8e6',
+    'e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6 c1e3 e7e5 d4b3 c8e6 f2f3 f8e7 d1d2 e8g8 e1c1 b8d7 g2g4 b7b5',
+    'd2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5 c6e7 f3e1 f6d7 e1d3 f7f5',
+    'e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 e4e5 f6d7 f2f4 c7c5 g1f3 b8c6 c1e3 c5d4 f3d4 f8c5 d1d2 e8g8'
+  ].map(function (s) { return s.split(' '); });
   function sq(s) { return (s.charCodeAt(0) - 97) + (s.charCodeAt(1) - 49) * 8; }
-  function setUp(g) { g.board = {}; for (var f = 0; f < 8; f++) { var k = 'rnbqkbnr'[f]; g.board[f] = [k, 0]; g.board[8 + f] = ['p', 0]; g.board[48 + f] = ['p', 1]; g.board[56 + f] = [k, 1]; } g.turn = 0; }
-  function apply(g, m) { var a = sq(m), b = sq(m.slice(2)); g.board[b] = g.board[a]; delete g.board[a]; }
+  function setUp(g) { g.board = {}; for (var f = 0; f < 8; f++) { var k = 'rnbqkbnr'[f]; g.board[f] = [k, 0]; g.board[8 + f] = ['p', 0]; g.board[48 + f] = ['p', 1]; g.board[56 + f] = [k, 1]; } g.turn = 0; g.no = g.no == null ? Math.floor(hash(g.s.tx, g.s.tz, 23) * GAMES.length) : (g.no + 1) % GAMES.length; g.game = GAMES[g.no]; }
+  function apply(g, m) { var a = sq(m), b = sq(m.slice(2)); var k = g.board[a][0] === 'k' && Math.abs(b - a) === 2, r = k && (b > a ? [a + 3, a + 1] : [a - 4, a - 1]); g.board[b] = g.board[a]; delete g.board[a]; if (r) { g.board[r[1]] = g.board[r[0]]; delete g.board[r[0]]; } }
   function place(g, q, out) { var x = (3.5 - q % 8) * -0.055, z = (3.5 - Math.floor(q / 8)) * 0.055, s = g.s, c = Math.cos(s.tyaw), n = Math.sin(s.tyaw); return out.set(s.tx + c * x + n * z, s.ty + 0.753, s.tz - n * x + c * z); }
   function chess(g, dt) {
-    if (!g.board) { setUp(g); for (var i = Math.floor(hash(g.s.tx, g.s.tz, 21) * 20); i > 0; i--) apply(g, GAME[g.turn++]); g.t = 2 + Math.random() * 6; }
-    if (!g.mv) { if ((g.t -= dt) > 0 || g.who.filter(function (i) { return i.s.n < 2; }).length < 2) return; if (g.turn >= GAME.length) { if (!g.end) { g.end = true; g.t = 45; return; } g.end = false; setUp(g); g.t = 3; return; } g.mv = { m: GAME[g.turn], t: 0, at: new T.Vector3() }; }
+    if (!g.board) { setUp(g); for (var i = Math.floor(hash(g.s.tx, g.s.tz, 21) * 17); i > 0; i--) apply(g, g.game[g.turn++]); g.t = 2 + Math.random() * 6; }
+    if (!g.mv) { if ((g.t -= dt) > 0 || g.who.filter(function (i) { return i.s.n < 2; }).length < 2) return; if (g.turn >= g.game.length) { if (!g.end) { g.end = true; g.t = 45; return; } g.end = false; setUp(g); g.t = 3; return; } g.mv = { m: g.game[g.turn], t: 0, at: new T.Vector3() }; }
     var v = g.mv, w = g.who.filter(function (i) { return i.s.n === g.turn % 2; })[0], a = w && w.h.actor, u; v.t += dt; place(g, sq(v.m), _p); u = M.clamp((v.t - 0.9) / 0.8, 0, 1); if (u > 0) { _p.lerp(place(g, sq(v.m.slice(2)), _s), M.smooth(u)); _p.y += Math.sin(u * Math.PI) * 0.06; } v.at.copy(_p);
     if (a && a.reach) { _s.copy(_p); _s.y += 0.045; a.reach(_s, v.t < 0.8 ? v.t / 0.8 : v.t < 1.8 ? 1 : 1 - (v.t - 1.8) / 0.8); if (a.lookAt) a.lookAt(v.at); }
     if (v.t > 2.6) { if (a && a.reach) a.reach(null); apply(g, v.m); g.turn++; g.mv = null; g.t = 5 + Math.random() * 14; g.who.forEach(function (i) { if (i.h.actor && i.h.actor.lookAt) i.h.actor.lookAt(g.mid || (g.mid = new T.Vector3(g.s.tx, g.s.ty + 0.76, g.s.tz))); }); }
   }
+  // the six pieces as they are turned and carved for parks: a foot, a stem, a collar and what tells them apart. They look along -z (the horse)
+  function pieces() {
+    function turned(P, n) { return new T.LatheGeometry(P.map(function (p) { return new T.Vector2(p[0], p[1]); }), n || 10); }
+    function join(L) { var P = [], N = [], I = []; L.forEach(function (g) { var b = P.length / 3, p = g.attributes.position, n = g.attributes.normal, i; for (i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(n.getX(i), n.getY(i), n.getZ(i)); } if (g.index) for (i = 0; i < g.index.count; i++) I.push(b + g.index.getX(i)); else for (i = 0; i < p.count; i++) I.push(b + i); }); var o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(P, 3)); o.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); o.setIndex(I); return o; }
+    function box(x, y, z, w, h, d) { var g = new T.BoxGeometry(w, h, d); g.translate(x, y, z); return g; }
+    var foot = [[0.0185, 0], [0.0185, 0.006], [0.0135, 0.0095], [0.0135, 0.012]], out = {}, i, L;
+    out.p = join([turned([[0.0165, 0], [0.0165, 0.006], [0.009, 0.012], [0.0062, 0.027], [0.0112, 0.0295], [0.006, 0.0315], [0.0098, 0.037], [0.0085, 0.043], [0.0001, 0.047]], 9)]);
+    L = [turned(foot.concat([[0.0098, 0.018], [0.0088, 0.036], [0.0135, 0.040], [0.0135, 0.047], [0.0095, 0.047], [0.0095, 0.045], [0.0001, 0.045]]))]; for (i = 0; i < 5; i++) { var a = i / 5 * Math.PI * 2, b = box(0, 0.049, 0.0113, 0.0072, 0.0062, 0.0042); b.rotateY(a); L.push(b); } out.r = join(L);
+    out.b = join([turned(foot.concat([[0.0082, 0.020], [0.0058, 0.040], [0.0118, 0.0425], [0.0062, 0.0455], [0.0098, 0.053], [0.0085, 0.060], [0.0035, 0.067], [0.0036, 0.0695], [0.0001, 0.072]]))]);
+    out.q = join([turned(foot.concat([[0.0088, 0.022], [0.0062, 0.048], [0.0128, 0.0505], [0.0070, 0.0535], [0.0090, 0.066], [0.0135, 0.0755], [0.0095, 0.0755], [0.0040, 0.079], [0.0042, 0.0825], [0.0001, 0.085]]))]);
+    out.k = join([turned(foot.concat([[0.0092, 0.022], [0.0066, 0.052], [0.0134, 0.0545], [0.0074, 0.0575], [0.0092, 0.070], [0.0122, 0.0785], [0.0060, 0.0825], [0.0001, 0.083]])), box(0, 0.089, 0, 0.0034, 0.014, 0.0034), box(0, 0.0905, 0, 0.0105, 0.0034, 0.0034)]);
+    // the horse: its outline from the side (x is ahead), cut from a board and rounded, on a turned foot
+    var H = [[-0.0105, 0.012], [-0.0125, 0.024], [-0.0115, 0.037], [-0.0070, 0.048], [-0.0015, 0.0535], [0.0005, 0.0595], [0.0030, 0.0535], [0.0080, 0.0490], [0.0135, 0.0420], [0.0172, 0.0368], [0.0165, 0.0322], [0.0125, 0.0305], [0.0080, 0.0345], [0.0035, 0.0345], [0.0070, 0.0270], [0.0098, 0.0190], [0.0100, 0.012]], S = new T.Shape(); H.forEach(function (p, i) { if (i) S.lineTo(p[0], p[1]); else S.moveTo(p[0], p[1]); });
+    var h = new T.ExtrudeGeometry(S, { depth: 0.0062, bevelEnabled: true, bevelThickness: 0.0028, bevelSize: 0.0016, bevelOffset: -0.0012, bevelSegments: 2, curveSegments: 1 }); h.translate(0, 0, -0.0031); h.rotateY(Math.PI / 2); out.n = join([turned(foot.concat([[0.0125, 0.0135], [0.0001, 0.0135]])), h]); return out;
+  }
   function build() {
     var low = !RP.R.q.shadow, one = function (geo, mat, n, name) { var o = new T.InstancedMesh(geo, mat, n); o.setColorAt(0, new T.Color(1, 1, 1)); o.count = 0; o.visible = false; o.frustumCulled = false; o.castShadow = !low; o.name = name; RP.R.scene.add(o); return o; };
-    men = one(new T.LatheGeometry([[0.0165, 0], [0.0165, 0.006], [0.008, 0.013], [0.0062, 0.028], [0.0115, 0.031], [0.0098, 0.04], [0.0001, 0.046]].map(function (p) { return new T.Vector2(p[0], p[1]); }), 9), new T.MeshStandardMaterial({ roughness: 0.45 }), PIECES, 'chessmen');
+    var set = pieces(), nv = 0, ni = 0; for (var k in set) { nv += set[k].attributes.position.count; ni += set[k].index.count; }
+    men = new T.BatchedMesh(PIECES, nv, ni, new T.MeshStandardMaterial({ roughness: 0.42 })); men.name = 'chessmen'; men.frustumCulled = false; men.perObjectFrustumCulled = false; men.sortObjects = false; men.castShadow = !low; men.visible = false; men.kinds = {}; men.n = 0; RP.R.scene.add(men);
+    for (k in set) men.kinds[k] = men.addGeometry(set[k]); for (k = 0; k < PIECES; k++) { men.addInstance(men.kinds.p); men.setColorAt(k, _c.setRGB(1, 1, 1)); men.setVisibleAt(k, false); }
     cups = one(RP.Motion.geo('coffee', '#c9b79a'), new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 }), CUPS, 'cups');
   }
   X.sets = function () { return sets; };
@@ -148,9 +172,10 @@
     var P = RP.Peds && RP.Peds.list; if (P) spots.forEach(function (s) { if (s.kind !== 'chess' || s.n > 1 || far(s) > 16) return; var g = sets[s.set]; if (g && g.who.some(function (w) { return w.s === s; })) return; for (var i = 0, m; i < P.length; i++) { m = P[i]; if (!m.spot || m.state !== 'act' || m.pose !== 'seat' || Math.hypot(m.pos.x - s.x, m.pos.z - s.z) > 0.3) continue; if (!g) g = sets[s.set] = { kind: 'chess', s: s, who: [], t: 2 }; g.d = far(s); g.who.push({ h: m, s: s, kind: 'chess', x: s.x, y: s.y, z: s.z, sit: true }); break; } });
     var tables = [], nc = 0, np = 0; for (k in sets) { g = sets[k]; if (!g.who.length) { delete sets[k]; continue; } if (g.kind === 'chess') { if (g.d < 16 && g.s.tx != null) tables.push(g); } else if (g.kind === 'stoop' || g.kind === 'cafe' || g.kind === 'bench') chat(g, dt); }
     tables.sort(function (a, b) { return a.d - b.d; }); tables.length = Math.min(tables.length, TABLES[RP.R.qname] || 3);
-    tables.forEach(function (g) { chess(g, dt); _q.setFromAxisAngle(UP, g.s.tyaw); for (var q in g.board) { if (np >= PIECES) return; var e = g.board[q]; if (g.mv && sq(g.mv.m) === +q) _p.copy(g.mv.at); else place(g, +q, _p); men.setMatrixAt(np, _m.compose(_p, _q, _s.set(TALL[e[0]] > 1 ? 1.12 : 1, TALL[e[0]], TALL[e[0]] > 1 ? 1.12 : 1))); men.setColorAt(np++, e[1] ? _c.setRGB(0.035, 0.03, 0.028) : _c.setRGB(0.62, 0.53, 0.38)); } });
+    tables.forEach(function (g) { chess(g, dt); _q.setFromAxisAngle(UP, g.s.tyaw); _q2.setFromAxisAngle(UP, g.s.tyaw + Math.PI); for (var q in g.board) { if (np >= PIECES) return; var e = g.board[q]; if (g.mv && sq(g.mv.m) === +q) _p.copy(g.mv.at); else place(g, +q, _p); men.setGeometryIdAt(np, men.kinds[e[0]]); men.setMatrixAt(np, _m.compose(_p, e[1] ? _q2 : _q, _s.setScalar(1))); men.setVisibleAt(np, true); men.setColorAt(np++, e[1] ? _c.setRGB(0.035, 0.03, 0.028) : _c.setRGB(0.62, 0.53, 0.38)); } });
     for (i = 0; i < L.length && nc < CUPS; i++) { s = L[i].s; if (L[i].kind !== 'cafe' || s.d > 45 && far(s) > 45 || hash(s.x, s.z, 31) > 0.75) continue; var dx = s.x - Math.sin(s.yaw) * 0.42 - s.tx, dz = s.z - Math.cos(s.yaw) * 0.42 - s.tz, l = Math.hypot(dx, dz) || 1; _p.set(s.tx + dx / l * 0.2 + dz / l * 0.09, s.ty + 0.782, s.tz + dz / l * 0.2 - dx / l * 0.09); cups.setMatrixAt(nc, _m.compose(_p, _q.setFromAxisAngle(UP, s.r * 6), _s.setScalar(1))); cups.setColorAt(nc++, _c.setRGB(1, 1, 1)); }
-    [[men, np], [cups, nc]].forEach(function (p) { p[0].count = p[1]; p[0].visible = p[1] > 0; if (p[1]) p[0].instanceMatrix.needsUpdate = p[0].instanceColor.needsUpdate = true; });
+    for (i = np; i < men.n; i++) men.setVisibleAt(i, false); men.n = np; men.visible = np > 0;
+    [[cups, nc]].forEach(function (p) { p[0].count = p[1]; p[0].visible = p[1] > 0; if (p[1]) p[0].instanceMatrix.needsUpdate = p[0].instanceColor.needsUpdate = true; });
   }
   var wait = 0, begun = 0;
   RP.sys.add('idlers', { order: 41.5, init: build, frame: function (dt, sdt) { if (men) together(sdt == null ? dt : sdt); },
