@@ -177,7 +177,7 @@
     v.hp -= amount; var was = v.hp + amount, t = v.ty, c = Math.cos(v.yaw), s = Math.sin(v.yaw);
     if (x != null && v.h) {
       var dx = x - v.pos.x, dz = z - v.pos.z, lx = dx * c - dz * s, lz = dx * s + dz * c, mx = nx * c - nz * s, mz = nx * s + nz * c, ly = M.clamp(y - v.pos.y, 0.3, t.h), dir = Math.abs(mz) > Math.abs(mx) ? (mz < 0 ? 0 : 1) : mx < 0 ? 2 : 3, dep = M.clamp(((dv || amount * 0.4) - 1.2) * 0.021, 0, 0.32);
-      if (dep > 0.008) C.dent(v.h, lx, ly, lz, dep, dir); var bits = v.bits, z1 = t.len / 2 + t.oz, z0 = -t.len / 2 + t.oz; dv = dv || 0;
+      if (dep > 0.008) C.dent(v.h, lx, ly, lz, dep, dir); if (RP.Loose && dv > 5) RP.Loose.hit(v, lx, lz, dir, dv); var bits = v.bits, z1 = t.len / 2 + t.oz, z0 = -t.len / 2 + t.oz; dv = dv || 0;
       if (dv > 4.5 && lz > z1 - 0.7 && (dir === 0 || dv > 7)) { if (lx > -0.35) bits |= 1 << 5; if (lx < 0.35) bits |= 1 << 6; } if (dv > 4.5 && lz < z0 + 0.7 && (dir === 1 || dv > 7)) { if (lx > -0.35) bits |= 1 << 7; if (lx < 0.35) bits |= 1 << 8; }
       if (dv > 9 && dir === 0) bits |= 2; if (dv > 9 && dir === 1) bits |= 4; if (dv > 6 && dir > 1) bits |= 1 << (dir === 2 ? 3 : 4); if (dv > 12 && dir < 2 && Math.abs(lx) > t.wid * 0.25) v.tyres[(dir === 0 ? 0 : 2) + (lx > 0 ? 0 : 1)] = 0;
       // a hard knock at a front corner bends its wheel: from then on it pulls to that side and rubs, until it is mended
@@ -187,7 +187,7 @@
     if (v.hp <= 0 && was > 0) { v.hp = 0; v.dead = true; v.deadT = 0; v.willBurn = (dv || 0) > 11 || Math.random() < 0.35; RP.emit('wreck', v); if (v.driver && v.driver === RP.G.player) RP.emit('callout', RP.t('The {v} is finished', { v: RP.t(t.name) })); }
     if (v.hp < 0) v.hp = 0;
   };
-  V.mend = function (v) { v.hp = 100; v.dead = v.burning = v.burnt = false; v.willBurn = false; v.bits = v.bend = 0; v.tyres = [1, 1, 1, 1]; if (v.h) { C.mend(v.h); C.color(v.h, v.hex); C.dirt(v.h, v.dirt = 0); } v.asleep = false; };
+  V.mend = function (v) { v.hp = 100; v.dead = v.burning = v.burnt = false; v.willBurn = false; v.bits = v.bend = 0; v.tyres = [1, 1, 1, 1]; if (RP.Loose) RP.Loose.mend(v); if (v.h) { C.mend(v.h); C.color(v.h, v.hex); C.dirt(v.h, v.dirt = 0); } v.asleep = false; };
   function shot(v, hit, dir, def) {
     var dmg = def && def.dmg || 10; if (!hit) return; var t = v.ty, c = Math.cos(v.yaw), s = Math.sin(v.yaw), dx = hit.x - v.pos.x, dz = hit.z - v.pos.z, lx = dx * c - dz * s, lz = dx * s + dz * c, ly = hit.y - v.pos.y, i, z1 = t.len / 2 + t.oz;
     for (i = 0; i < 4; i++) if (Math.abs(lz - (i < 2 ? t.wb / 2 : -t.wb / 2)) < t.wheelR && ly < t.wheelR * 1.7 && (lx > 0) === !(i & 1) && Math.abs(lx) > t.wid * 0.3) { if (v.tyres[i]) { v.tyres[i] = 0; v.asleep = false; v.still = 0; if (RP.Audio && RP.Audio.impact) RP.Audio.impact('car', v.pos, 1); } return; }
@@ -199,7 +199,7 @@
   function ail(v, dt) {
     var t = v.ty, c = Math.cos(v.yaw), s = Math.sin(v.yaw), z = t.len / 2 + t.oz - 0.7, F = RP.FX, near = RP.G.focus ? Math.hypot(RP.G.focus.x - v.pos.x, RP.G.focus.z - v.pos.z) < 120 : true; if (v.dead) v.deadT += dt;
     if (v.dead && v.willBurn && !v.burning && !v.burnt && v.deadT > 3.5) { v.burning = 20; RP.emit('fire', { v: v, pos: v.pos }); if (v.driver && v.driver === RP.G.player) RP.emit('callout', RP.t('It’s on fire. Get out!')); }
-    if (v.burning) { v.burning -= dt; if (v.burning <= 0) { v.burning = 0; v.burnt = true; v.bits = 1023; v.tyres = [0, 0, 0, 0]; v.asleep = false; v.still = 0; if (v.h) { C.broken(v.h, 1023); C.color(v.h, '#1d1814'); C.dirt(v.h, 1); } } if (v.driver && v.driver.takeDamage) v.driver.takeDamage(9 * dt, { fire: true }); }
+    if (v.burning) { v.burning -= dt; if (v.burning <= 0) { v.burning = 0; v.burnt = true; v.bits |= 1023; v.tyres = [0, 0, 0, 0]; v.asleep = false; v.still = 0; if (v.h) { C.broken(v.h, v.bits); C.color(v.h, '#1d1814'); C.dirt(v.h, 1); } } if (v.driver && v.driver.takeDamage) v.driver.takeDamage(9 * dt, { fire: true }); }
     v.puff = (v.puff || 0) - dt; if (v.puff > 0 || !near || !F || !F.dust || v.burnt && v.deadT > 60) return; v.puff = v.burning ? 0.05 : v.dead ? 0.12 : 0.1 + v.hp * 0.008; var x = v.pos.x + s * z + (Math.random() - 0.5) * 0.7 * c, zz = v.pos.z + c * z - (Math.random() - 0.5) * 0.7 * s, y = v.pos.y + t.h * 0.62;
     if (v.burning) { if (F.fire) F.fire(x, y, zz, 1); else { F.dust(x, y, zz, 0, 1, 0, '#ff8a2a', 1, 0.7, 1.4); F.dust(x, y + 0.5, zz, 0, 1, 0, '#191615', 1, 1.3, 1.6); } } else F.dust(x, y, zz, 0, 1, 0, v.dead ? '#262423' : v.hp < 16 ? '#4a4846' : '#a8a6a2', 1, 0.9, 0.7);
   }
