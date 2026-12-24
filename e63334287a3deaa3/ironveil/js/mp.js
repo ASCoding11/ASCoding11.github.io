@@ -41,6 +41,7 @@
   const TV = (MO.TUNE = MO.TUNE || {}).versus = {
     perTeam: 4,                 // players a side, at most (the host picks 1 to this in the room: size below)
     limits: [0, 15, 20, 25, 30],      // kills that win it, by the players on the fuller side at the start (goal(); `limit` is the fallback)
+    apart: 36,                  // you come back in at least this far from the nearest of them (m), and never in their sight
     close: 20,                  // a match to this many or fewer (two a side at most) comes in closer together: the ends are 130 m apart, a long walk to look for one man
     limit: 30,                  // kills that win
     time: 480,                  // seconds a match lasts
@@ -67,7 +68,7 @@
     take: 7, more: 0.4,         // seconds for one man to take a place that is nobody's (twice that if the other side has it), and how much faster each of the next two makes it
     none: 1.6,                  // a side that holds nothing takes its first place this much faster, so nobody is shut out
     back: 14,                   // seconds for a place left half taken to go back
-    fair: { crossroads: 0, hamlet: 0 },      // metres more that the second end walks to the places, on average (the ground is not alike on both sides)
+    fair: { crossroads: 2, hamlet: 2.6 },      // metres more that the second end walks to the places, on average (the ground is not alike on both sides)
     send: 500                   // milliseconds between the judge's words on the places
   };
   /* QUICK MATCH (open rooms with strangers): its button shows only when this is true. The owners decide at the opening, because a
@@ -147,7 +148,11 @@
   function spawnAt(side, vs) { const team = endOf(side);
     const foes = vs || MO.enemies.list.filter((s) => s.alive && s.net), small = round && round.lim <= TV.close && NEAR[0].length && NEAR[1].length;
     const seen = (p) => foes.some((s) => MO.phys.los(p.x, 1.6, p.z, s.x, 1.5, s.z));      // (a small match: the near places first, unless one of them is close to it or looking at it)
-    if (small) { const ok = NEAR[team].filter((p) => foes.every((s) => Math.hypot(s.x - p.x, s.z - p.z) > 40) && !seen(p)); if (ok.length) return place(ok[Math.floor(Math.random() * ok.length)]); }
+    if (small) { const ok = NEAR[team].filter((p) => foes.every((s) => Math.hypot(s.x - p.x, s.z - p.z) > TV.apart) && !seen(p)); if (ok.length) { const near = (p) => Math.min(...foes.map((s) => Math.hypot(s.x - p.x, s.z - p.z))); if (foes.length) ok.sort((p, q) => near(p) - near(q)); return place(ok[Math.floor(Math.random() * (foes.length ? Math.ceil(ok.length / 2) : ok.length))]); } }
+    /* back into a match that is on: of all the places at your end, one that is out of everybody's sight and at least TV.apart from the nearest of them, but no
+       further than it must be (23 December 2026: it was always the far end, 60 to 80 m and 10 to 15 s of empty field from anybody) */
+    if (foes.length && !(round && round.md)) { const ok = SP[team].concat(NEAR[team]).map((p) => { let d = 1e9; for (const s of foes) d = Math.min(d, Math.hypot(s.x - p.x, s.z - p.z)); return { p: p, d: d }; }).filter((c) => c.d > TV.apart && !seen(c.p)).sort((a, b) => a.d - b.d);
+      if (ok.length) return place(ok[Math.floor(Math.random() * Math.min(4, ok.length))].p); }
     const Q = round && round.md ? MP.hold.starts() : SP, hid = Q[team].filter((p) => !seen(p)), c = (hid.length ? hid : Q[team]).map((p) => { let d = 60; for (const s of foes) d = Math.min(d, Math.hypot(s.x - p.x, s.z - p.z)); return { p: p, d: d + Math.random() * 6 }; }).sort((a, b) => b.d - a.d);
     return place(c[Math.floor(Math.random() * Math.min(3, c.length))].p);
   }
@@ -382,7 +387,7 @@
   function fromWhere(by) {
     const P = MO.player, gun = T(HOW[by.how] || 'rifle'); if (by.how === 'grenade' || by.how === 'melee' || !isFinite(by.x) || !isFinite(by.z)) return gun;
     const dx = by.x - P.pos.x, dz = by.z - P.pos.z, rel = MO.angDiff(P.yaw + Math.PI, Math.atan2(dx, dz)), a = Math.abs(rel);
-    return T('{g}, {d} m, {w}', { g: gun, d: Math.max(1, Math.round(Math.hypot(dx, dz))), w: T(a < 0.6 ? 'in front of you' : a > 2.4 ? 'behind you' : rel > 0 ? 'on your left' : 'on your right') });
+    return T('{g}, {d} m, {w}', { g: gun[0].toUpperCase() + gun.slice(1), d: Math.max(1, Math.round(Math.hypot(dx, dz))), w: T(a < 0.6 ? 'in front of you' : a > 2.4 ? 'behind you' : rel > 0 ? 'on your left' : 'on your right') });
   }
   /* what bots.js may use, and how it tells the room (its page is the judge's) */
   MP.forBots = { map: MAP, SP: SP, points: (d) => { if (!d[0] && !d[1]) return; for (const t of [0, 1]) sc[t] = Math.min(round.lim, sc[t] + d[t]); Net.refs.rounds.hold.child('sc').set(sc.slice()).catch(() => {}); }, TV: TV, round: () => round, inMatch: inMatch, bots: bots, safe: () => protectT > 0, spawnAt: spawnAt, teamOf: teamOf, take: take,
@@ -397,7 +402,7 @@
   /* someone went down (you tell the room when it is you; everyone counts it the same way) */
   function killed(v, by, how, w) {
     if (!by || by === v || teamOf(by) === teamOf(v)) by = '';      // his own grenade, or nobody's doing: no score
-    if (by) { const t = teamOf(by); if (!round.md && (t === 0 || t === 1)) sc[t]++; if (by === Net.uid) { me.k++; MP.record.down(how); if (isBot(v)) me.bk++; else if (how === 'head') me.hk++; MO.emit('hit', how === 'head', true); MO.hud.msg(T('You got {n}', { n: nameOf(v) })); } }
+    if (by) { const t = teamOf(by); if (!round.md && (t === 0 || t === 1)) sc[t]++; if (by === Net.uid) { me.k++; MP.record.down(how); if (isBot(v)) me.bk++; MO.emit('hit', how === 'head', true); MO.hud.msg(T('You got {n}', { n: nameOf(v) })); } }
     feed.push({ a: by, b: v, how: how, t: MO.time + 6 }); if (feed.length > 4) feed.shift(); hudKey = '';
     if (isBot(by) && round && round.bt) MP.bots.scored(by);
     const o = who(v); if (o && o.pup && o.pup.alive) fall(o, by, how, w);
@@ -484,7 +489,7 @@
     if (MP.state === 'match' || !round) return; note(''); actT = performance.now(); doneAt = 0; if (MO.locker && MO.screen === 'locker') MO.locker.close(); const M = MO.mission, A = MO.audio; MP.state = 'match'; MP.menu = false; endSent = false;
     A.init(); A.setVolume(MO.settings.vol); A.play('ui_click'); $('fade').classList.add('on');
     setTimeout(() => { if (MP.state !== 'match') { $('fade').classList.remove('on'); return; }
-      UI.show(''); clearPups(); MO.enemies.clear(); MO.squad.clear(); MO.actions.reset(); me.k = me.d = me.hk = me.bk = 0; MP.record.start(); falls = []; thrown = 0; feed.length = 0; hudKey = boardKey = '';
+      UI.show(''); clearPups(); MO.enemies.clear(); MO.squad.clear(); MO.actions.reset(); me.k = me.d = me.bk = 0; MP.record.start(); falls = []; thrown = 0; feed.length = 0; hudKey = boardKey = '';
       comeIn(); M.state = 'play'; M.time = 0; MO.R.warm();
       MO.hud.show(true); MO.hud.setMarks(MP.hold ? MP.hold.marks() : []); MO.hud.objective('', T(round.md ? 'Strongpoints' : 'Team Deathmatch'), 0, 0, ''); MO.hud.escort(''); MO.input.active = true; MO.input.lock();
       A.pause(false); A.setRain(1); A.setMusic(true); A.setIntensity(0.45); A.play('mission_start', { vol: 0.8 });
@@ -519,19 +524,14 @@
   }
   const present = () => { const all = [{ uid: Net.uid, tm: me.tm, j: Net.j }]; for (const [uid, o] of others) if (Net.here(o) && !(o.old && MAP !== 'hamlet') && !(mode && !o.hv)) all.push({ uid: uid, tm: o.tm, j: o.j }); return all; };
   /* it is over: the scores, then back to the lobby */
-  /* what the earned looks count: a match played to its end against somebody. Kept only for a player who has the Locker. */
-  function tally() { if (!MO.locker || !MO.locker.may() || ![...others.values()].some((o) => inMatch(o) && Net.here(o) && o.tm !== me.tm)) return;
-    let t; try { t = JSON.parse(localStorage.getItem('ironveil:mptally') || '{}'); } catch (e) {} if (!t || typeof t !== 'object' || Array.isArray(t)) t = {};
-    const up = (k, n) => { t[k] = Math.min(1e6, Math.max(0, t[k] | 0) + n); }, won = sc[me.tm] > sc[1 - me.tm]; up('m', 1); up('k', me.k - me.bk); up('h', me.hk | 0); if (won) { up('w', 1); up(me.tm ? 'b' : 'a', 1); }
-    try { localStorage.setItem('ironveil:mptally', JSON.stringify(t)); } catch (e) {} }
   function over() {
-    if (MP.state !== 'match') return; if (MP.bots) MP.bots.clear(); const lone = prac.on; stopPrac(); tally(); MP.record.finish({ k: me.k, d: me.d, won: sc[me.tm] > sc[1 - me.tm], map: MAP, took: round && round.md && !lone ? MP.hold.took : 0, held: round && round.md && !lone ? MP.hold.kept : 0, real: !lone }); send(true); MP.state = 'over'; overAt = performance.now(); MP.menu = false; const M = MO.mission; M.state = 'done'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); $('intro').classList.remove('on');
+    if (MP.state !== 'match') return; if (MP.bots) MP.bots.clear(); const lone = prac.on; stopPrac(); MP.record.finish({ k: me.k, d: me.d, won: sc[me.tm] > sc[1 - me.tm], map: MAP, took: round && round.md && !lone ? MP.hold.took : 0, held: round && round.md && !lone ? MP.hold.kept : 0, real: !lone }); send(true); MP.state = 'over'; overAt = performance.now(); MP.menu = false; const M = MO.mission; M.state = 'done'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); $('intro').classList.remove('on');
     const mine = sc[me.tm], theirs = sc[1 - me.tm]; $('mp-oh').textContent = T(lone && !mine && !theirs ? 'Practice over' : mine > theirs ? 'Victory' : mine < theirs ? 'Defeat' : 'Draw');
     const tk = round && round.md && !lone && MP.hold ? MP.hold.took : 0, took = tk ? '. ' + (tk > 1 ? T('You took {n} places.', { n: tk }) : T('You took one place.')) : '';      // (each is worth points in the service record, as a man down is)
     const table = () => { $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }) + took; board($('mp-ob'), true); }; table(); setTimeout(() => { if (MP.state === 'over') table(); }, 300);      // (again in a moment: the last kill's row is still on its way)
     lopsided(); const tp = mine < theirs ? tip() : ''; $('mp-tip').textContent = tp; $('mp-tip').hidden = !tp;
     { mineRk = -1; if (Net.refs && !Net.noRk) Net.upd({ rk: myRank() }); }      // (he may have gone up)
-    MP.record.results($('mp-rc2'));
+    MP.record.results($('mp-rc2'), !lone && !me.k && !me.d ? 'This match does not count in your record: you brought nobody down and never went down yourself.' : '');
     const again = Net.host() && !Net.pub; $('mp-again').hidden = !again; $('mp-back').classList.toggle('go', !again);
     if (MO.locker) MO.locker.line($('mp-over').querySelector('.card'), () => UI.toTitle());
     MO.audio.play(mine >= theirs ? 'mission_done' : 'mission_fail', { vol: 0.9 }); MO.audio.setIntensity(0); UI.show(''); show('mp-over');
@@ -574,7 +574,7 @@
     if (!doneAt) doneAt = now; if (!endSent && Net.judge()) { endSent = true; Net.setRound(Object.assign(asSent(), { st: 'over' })); } else if (now - doneAt > 4000) over();
   }
   /* PRACTICE: alone in a match, a few of the campaign's soldiers to fight at the other end, on this page only, until somebody comes in.
-     Nothing in it counts: not the score, the table, or what the earned looks count (tally). */
+     Nothing in it counts: not the score or the table. */
   const prac = MP.prac = { on: false, t: 0, k: 0, men: [] };
   function stopPrac() { for (const p of prac.men) if (p.s) { if (p.s.tok) { p.s.tok = false; MO.enemies.tokens--; } unlist(p.s); p.s.remove(); } prac.men = []; prac.on = false; prac.t = 0; prac.k = 0; $('mp-prac').classList.remove('on'); }
   function practice(dt) {
@@ -617,13 +617,14 @@
   const mine = ['mp-lobby', 'mp-over'];
   function show(id) { mine.forEach((s) => $(s).classList.toggle('on', s === id)); }
   /* main.js tells us which of its screens is up; 'lobby' is ours (it stands where the campaign has its title) */
-  let came = false;
+  let came = false, aloneNote = false;
   MP.screen = (name) => { if (name === 'lobby') { if (!came) { came = true; setTimeout(comeBack, 0); } if (MP.state === 'boot') MP.state = 'join'; if (MP.state === 'match' || MP.state === 'over') MP.state = Net.refs ? 'lobby' : 'join'; show('mp-lobby'); lobby(); } else if (name || MP.state !== 'over') show(''); };
   MP.ui = (u) => { UI = u; firstLv(); build(); findSpawns(); };
   const link = () => location.origin + PATH + '?map=' + MAP + '#' + Net.room;
   function lobby() {
     MP.drawn = performance.now(); const inRoom = MP.state === 'lobby' && !!Net.refs; $('mp-join').hidden = inRoom; $('mp-room').hidden = !inRoom; if (!inRoom) { MP.record.draw($('mp-rc')); return; }
     const host = Net.hostId(), list = [{ uid: Net.uid, n: me.name, tm: me.tm, j: Net.j, me: true }]; for (const [uid, o] of others) if (Net.here(o)) list.push({ uid: uid, n: o.n, tm: o.tm, j: o.j, in: inMatch(o) && round && round.st === 'play' });
+    if (aloneNote && list.length > 1) { aloneNote = false; note(''); }      // (the friend has come: 'nobody is in the room yet' is no longer so)
     const isHost = host === Net.uid, ho = others.get(host), on0 = MP.leaving;
     if (!isHost && ho && !Net.pub && ho.mp !== '?' && !ho.old && ho.mp !== MAP && !on0 && performance.now() > backT) { reopen(ho.mp, { c: Net.code, j: Net.j, tm: me.tm }); return; }
     if (!isHost && ho && !Net.pub && ho.mp !== '?' && ho.md !== mode) { mode = ho.md; Net.upd({ mp: tag(MAP) }); }
@@ -681,7 +682,7 @@
     try { MO.audio.init(); MO.audio.setVolume(MO.settings.vol); MO.audio.play('ui_click'); } catch (e) {}
     try { if (q) await quick(); else { await Net.init(); if (!typed) for (let i = 0; i < 6; i++) { code = String(Math.floor(1000 + Math.random() * 9000)); if (!await Net.count(code)) break; }      // (a new room: one with nobody in it)
         if (!await Net.join(code, false, res && res.c === code ? res : null)) { MP.busy = false; return; } }
-      actT = performance.now(); MP.state = 'lobby'; MP.lk = ''; err(''); note(typed && !q && !res && Net.alone ? T('Nobody is in room {c} yet. If a friend gave you this code, check it with them.', { c: code }) : ''); lobby(); if (q) setTimeout(() => { if (MP.state === 'lobby' && Net.pub && going()) enter(); }, 600); }
+      actT = performance.now(); MP.state = 'lobby'; MP.lk = ''; err(''); aloneNote = typed && !q && !res && !!Net.alone; note(aloneNote ? T('Nobody is in room {c} yet. If a friend gave you this code, check it with them.', { c: code }) : ''); lobby(); if (q) setTimeout(() => { if (MP.state === 'lobby' && Net.pub && going()) enter(); }, 600); }
     catch (e) { Net.leave(); err(T(e && e.message || String(e))); }
     MP.busy = false; $('mp-go').disabled = $('mp-quick').disabled = false;
   }
@@ -736,9 +737,9 @@ body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touc
 body.touch:has(#mp-board.on) #touch{opacity:.15}
 @media (max-width:560px){.mp-teams{grid-template-columns:1fr}#mp-lobby .card>h2:has(~ #mp-room:not([hidden]))+p,#mp-lobby .mp-r.open~.mp-r.open{display:none}#mp-lobby .mp-r.open[data-n]::after{content:attr(data-n);margin-left:6px}
 body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;top:calc(var(--gt) + 28px);font-size:20px;text-align:left}
-#mp-score,body.touch #mp-score{font-size:20px;gap:7px}#mp-feed,body.touch #mp-feed{right:var(--gr);top:calc(var(--gt) + 134px)}#mp-feed div{font-size:13px}#mp-feed div:nth-last-child(n+3){display:none}
-#mp-prac{left:auto;right:var(--gr);transform:none;top:calc(var(--gt) + 112px);font-size:11px;letter-spacing:.08em}#mp-safe{top:calc(var(--gt) + 98px)}#mp-net{font-size:12px;top:calc(env(safe-area-inset-top) + 200px)}}
-#mp-how{position:absolute;left:50%;top:calc(var(--gt) + 118px);transform:translateX(-50%);width:max-content;max-width:min(340px,80vw);margin:0;padding:10px 14px;background:rgba(8,10,12,.82);border-left:3px solid var(--brass);font-size:15px;line-height:22px;pointer-events:none;opacity:0;transition:opacity .3s}#mp-how.on{opacity:1}#mp-how div+div{margin-top:3px}@media (max-width:599px){#mp-how{top:calc(var(--gt) + 140px)}}@media (max-height:460px){#mp-how{top:calc(var(--gt) + 56px);font-size:13px;line-height:17px;padding:6px 10px}}
+#mp-score,body.touch #mp-score{font-size:20px;gap:7px}#mp-feed,body.touch #mp-feed{right:var(--gr);top:calc(var(--gt) + 162px)}body.touch.mp #h-hint{top:calc(var(--gt) + 214px);left:var(--gl);transform:none;width:calc(100vw - 92px)}#mp-feed div{font-size:13px}#mp-feed div:nth-last-child(n+3){display:none}
+#mp-prac{left:auto;right:var(--gr);transform:none;top:calc(var(--gt) + 112px);font-size:11px;letter-spacing:.08em}#mp-safe{left:auto;right:var(--gr);transform:none;top:calc(var(--gt) + 134px);letter-spacing:.12em}#mp-net{font-size:12px;top:calc(env(safe-area-inset-top) + 200px)}}
+#mp-how{position:absolute;left:50%;top:calc(var(--gt) + 118px);transform:translateX(-50%);width:max-content;max-width:min(340px,80vw);margin:0;padding:10px 14px;background:rgba(8,10,12,.82);border-left:3px solid var(--brass);font-size:15px;line-height:22px;pointer-events:none;opacity:0;transition:opacity .3s}#mp-how.on{opacity:1}#mp-how div+div{margin-top:3px}@media (max-width:599px){#mp-how{top:calc(var(--gt) + 162px)}}@media (max-height:460px){body.touch #mp-feed{left:var(--gl);right:auto;top:calc(var(--gt) + 150px);align-items:flex-start}#mp-feed div:nth-last-child(n+4){display:none}body.touch.mp #h-hint{width:min(410px,48vw)}#mp-how{top:calc(var(--gt) + 56px);font-size:13px;line-height:17px;padding:6px 10px}}
 #mp-lobby .card #mp-rule{display:block;margin:0 0 8px;font-size:14px;line-height:19px;color:var(--dim)}#mp-lobby .card #mp-rule[hidden]{display:none}
 /* a short window (a 1366 x 768 laptop leaves about 625 inside a browser): one row for the empty places, so Start stays on the screen */
 @media (min-height:461px) and (max-height:740px),(max-width:599px){#mp-lobby .mp-r.open~.mp-r.open{display:none}#mp-lobby .mp-r.open[data-n]::after{content:attr(data-n);margin-left:6px}}
@@ -753,6 +754,11 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
 @media (max-height:460px){#mp-room .t-btns{bottom:-10px;margin:4px -4px -10px;padding:4px 4px 8px}#mp-lobby #mp-room .t-btns .btn{min-height:34px;padding:0 9px}}
 @media (max-height:299px),(max-width:329px){#mp-room .t-btns{position:static;box-shadow:none}}
 @media (max-width:480px){#mp-bots span,#mp-room .mp-size:has(#mp-sz1) span{flex-basis:100%}#mp-bots .btn,#mp-room .mp-size:has(#mp-sz1) .btn{flex:1 1 auto;padding:0 6px}}
+/* the tables: a name is shown whole, and the words of the rank give way first */
+@media (min-width:800px){#mp-over .card{width:min(780px,100%)}#mp-board{width:min(760px,86vw)}}
+@media (max-width:460px){#mp-over .mp-r,#mp-board .mp-r{gap:6px}#mp-over .mp-r:not(.hd) em,#mp-board .mp-r:not(.hd) em{min-width:44px}}
+@media (max-height:460px){#mp-over .t-btns{position:sticky;bottom:-24px;margin:8px -4px -22px;padding:8px 4px 14px;background:#0b0d0f;box-shadow:0 24px 0 #0b0d0f;z-index:1}#mp-over .t-btns .btn{min-height:32px;height:32px;font-size:12px;padding:0 14px}#mp-over .card{padding-top:10px}#mp-over .card h2{float:left;font-size:21px;line-height:26px;margin:0 16px 0 0}#mp-over #mp-ol{font-size:17px;line-height:26px;margin:0 0 4px}#mp-over .mp-teams{clear:both;margin-top:4px}#mp-over .mp-r{min-height:21px;margin-top:1px}#mp-over .mp-r.hd{min-height:17px}#mp-over .mp-col h3{margin:0 0 2px;font-size:14px;line-height:18px}#mp-over .rc{margin-top:5px;padding-top:4px;font-size:13px;line-height:17px}#mp-over .rc-bar{margin:3px 0}#mp-over #mp-tip{margin:4px 0 0;font-size:13px;line-height:17px}}
+#mp-over .mp-r:not(.hd) span,#mp-board .mp-r:not(.hd) span{flex:0 1 auto;margin-right:auto}.mp-r .rk-t{flex:0 1000 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){#mp-feed div{animation:none}}`;
     document.head.appendChild(css); document.body.classList.add('mp'); document.body.classList.toggle('mp-day', MAPS[MAP].mood === 'day');
     const app = $('app'), h = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };

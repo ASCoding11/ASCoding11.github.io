@@ -6,13 +6,16 @@ lines of its own list OWN: a lit window with goods, a door, a board with a name.
 The trade of each comes from the place the lists know nearest to it. On the side streets the first 16 m from the corner get shops too. The middle of a front stays free: that is where the house's own doors are."""
 import sys, os, json, math, re, statistics
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import build as B
-ENDS = []; STREETS = {'5 Av', 'Broadway', 'E 42 St', 'W 42 St', 'Fulton St'}
+ENDS = []; STREETS = {'5 Av', 'Broadway', '7 Av', '8 Av', 'E 42 St', 'W 42 St', 'Fulton St'}
 # never: public buildings, clubs, churches, the station and halls, whose street floor people know
-NOT = set('gdBn1372b mcgraw slabs605 grandCentral unLibrary library internationalBuilding universityClub marbleChurch flatiron rooseveltBuilding dailyNews substation42 saks theatreRow manhattanPlaza bandHotel demarest usrubber columbus10 graceBuilding fultonHall federalPlaza trinityTwin1 trinityTwin2 broadway195 bigStore greenwich martinique toyTower rows2666 enX453 fifth727 aeolian winterGardenTheatre lofts586 vblock276 bway817 vblock913 vbig37 vbig33 vbig67 prospectTower tudorTower fifth521 oculus wtc2low ftann26 vblock935 vblock74 west42'.split())
+NOT = set('seventh787 seventh745 elevenTimes vblock1260 vblock1204 lenew-3_14_0 lestoop50 seventhS174 rows323 rows735 vblock994 rows614 seventhS48 bway750 carmineBaths joyce broadway1515 vanguard bway670 bway700 carnegie redSteps recruiting patrolBooth garden savingsBank bank14West rows3041 pennSouth pennSouth1 pennStation gdBn1372b mcgraw slabs605 grandCentral unLibrary library internationalBuilding universityClub marbleChurch flatiron rooseveltBuilding dailyNews substation42 saks theatreRow manhattanPlaza bandHotel demarest usrubber columbus10 graceBuilding fultonHall federalPlaza trinityTwin1 trinityTwin2 broadway195 bigStore greenwich martinique toyTower rows2666 enX453 fifth727 aeolian winterGardenTheatre lofts586 vblock276 bway817 vblock913 vbig37 vbig33 vbig67 prospectTower tudorTower fifth521 oculus wtc2low ftann26 vblock935 vblock74 west42'.split())
 ROUND = {'theatreRow'}   # of these only what lies round the corner
-NO = [[956.6, 3287], [1090.2, 222.1], [1095.7, 222.7], [899.4, 2604.5], [922.6, 3394.8], [946.6, 3398], [957.7, 3239]]   # looked at and refused: [x, z] of the middle of a line
+NO = [[0, 2913.5], [26, -1043], [956.6, 3287], [1090.2, 222.1], [1095.7, 222.7], [899.4, 2604.5], [922.6, 3394.8], [946.6, 3398], [957.7, 3239]]   # looked at and refused: [x, z] of the middle of a line
 src = open(B.ROOT + '/js/city/shops.js').read(); TIERS = set(re.findall(r"(\w+): '", re.search(r'var TIERS = \{(.*?)\};', src, re.S)[1]))
 OWN = [list(map(float, m)) for m in re.findall(r'\[(-?[\d.]+), (-?[\d.]+), (-?[\d.]+), (-?[\d.]+), \d+, ', src)]
+# rows of shops with their own names, their rooms lit by shops.js (V.bigShops, chelsea-big.js): nothing goes over them
+import glob
+OWN += [list(map(float, m)) for p in glob.glob(B.ROOT + '/js/city/landmarks/chelsea-*.js') for m in re.findall(r'hops\(k, \[(-?[\d.]+), (-?[\d.]+)\], \[(-?[\d.]+), (-?[\d.]+)\], \[', open(p).read())]
 FL = json.load(open(HERE + '/floors.json')); mid = lambda q: ((q[0] + q[2]) / 2, (q[1] + q[3]) / 2)
 def on(x, z, q): l = math.hypot(q[2] - q[0], q[3] - q[1]) or 1; dx, dz = (q[2] - q[0]) / l, (q[3] - q[1]) / l; u = (x - q[0]) * dx + (z - q[1]) * dz; return -1 < u < l + 1 and abs((x - q[0]) * dz - (z - q[1]) * dx) < 2.5
 def runs(f):   # the flat pieces: [from, to, how far out], in metres from (x0, z0)
@@ -45,7 +48,7 @@ def free(R, L):   # without the house's own doors
     return [r for r in out if r[1] - r[0] > 2.6]
 def main():
     out = []; U = json.load(open(sys.argv[1] + '/undrawn.json'))
-    ENDS.extend(e for q in B.FR if q.name in ('5av', 'broadway', 'w42st', 'e42st') for e in ((q.x0, q.z0), (q.x1, q.z1)))
+    ENDS.extend(e for q in B.FR if q.name in ('5av', 'broadway', '7av', '8av', 'w42st', 'e42st') for e in ((q.x0, q.z0), (q.x1, q.z1)))
     for f in U:
         main = f['st'] in STREETS and f['lm' if 'lm' in f else 'st'] not in ROUND; c = None if main else corner(f)
         if not main and c is None or 'o' not in f or main and not f['known'] or not f['lm'] or f['lm'] in NOT or re.sub(r'\d$', '', f['lm']) in TIERS or f['lm'] in TIERS: continue

@@ -385,7 +385,7 @@
     'oSunL = directionalLights[0].color * 0.3183; oRd = normalize(vRay); oSd = vec3(dot(uSunW, vec3(vF.y, 0.0, -vF.x)), uSunW.y, dot(uSunW, vec3(vF.x, 0.0, vF.y))); oPx = abs(dFdx(vQ)) + abs(dFdy(vQ));',
     'oHw = vS.x * 0.5; oH = vS.y; oKd = vK.x; oRr = vS.w > 0.0 ? (oHw * oHw + vS.w * vS.w) / (2.0 * vS.w) : vS.w < 0.0 ? oHw : 0.0; oHs = vS.w < 0.0 ? -1.0 : oH - vS.w; oCc = vec2(0.0, oH - oRr);',
     'if (vS.w > oHw) { oPt = (vS.w * vS.w - oHw * oHw) / (2.0 * oHw); oRr = oHw + oPt; oCc.y = oHs; }',
-    '#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0', 'if (receiveShadow) oShade = sunShade();', '#endif',
+    'oShade = sunShade(0.0, oSd.z);',
     'float oD = oOut(vQ), oE = max(oPx.x, oPx.y) * 0.5; OS oA;',
     'if (oD > oE) oA = oOuter(vQ, oD);',
     'else {',

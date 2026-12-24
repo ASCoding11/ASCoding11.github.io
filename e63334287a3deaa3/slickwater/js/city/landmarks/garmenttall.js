@@ -52,8 +52,8 @@
     gd35w3: 'l cream W | Show 5.4 | beaux', gd35w29: 'l lime V | Iron 5.4 | beaux', gd35w147: 'l buff N | Show 5.4 | gothic',
     gdAv6n960: 'b white #596064 | Grey 4.6 |', gd35w36: 'k buff SDS | Lime 5 | crown=.8 belt=1', gdAv5n366: 'l ash W | Show 5.4 | beaux',
     gd35w40: 'l tan W | Iron 5.4 | beaux', gd34w31: 'l tan V | Iron 5.4 | round', gd34w31b: 'l cream V | Iron 5.4 | beaux',
-    gd34w7: 'l cream S | Iron 5.4 | beaux', gd34w17: 'l tan S | Iron 5.4 | round', gdBn1328: 'l cream S | Show 5.4 | beaux flats',
-    gd34w15: 'k lime SDS | Lime 5 | crown=.8 belt=1', gd34w43: 'l ash V | Iron 5.4 | beaux', gd34w31c: 'l lime V | Iron 5.4 | beaux f=5',
+    gd34w7: 'l cream S | Iron 5.4 | beaux', gdBn1328: 'l cream S | Show 5.4 | beaux flats',
+    gd34w43: 'l ash V | Iron 5.4 | beaux', gd34w31c: 'l lime V | Iron 5.4 | beaux f=5',
     gd34w1: 'l cream S | Iron 5.4 | beaux', gdAv5n358: 'l cream V | Lime 5.4 | beaux'
   });
 })();

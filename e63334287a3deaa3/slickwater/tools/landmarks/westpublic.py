@@ -10,7 +10,7 @@ MAT = [[f.strip() for f in l.split('|')] for l in re.findall(r"^    '([a-z]+: .*
 # kind: g pointed church, r round-arched church, s school, f firehouse, p precinct, t theatre, o studio, c club or house, h hall; then a name (public and historic ones keep theirs, the others are ours)
 KIND = {'423 WEST 46': ('g', "ST. CLEMENT'S"), '308 WEST 46': ('g', "ST. LUKE'S"), '451 WEST 51': ('r', 'SACRED HEART OF JESUS'), '503 WEST 40': ('g2', 'STS. CYRIL AND METHODIUS'), '342 WEST 53': ('r', 'ST. BENEDICT THE MOOR'), '525 WEST 44': ('s', 'P.S. 51'), '770 10': ('s', 'P.S. 111'),
         '357 WEST 35': ('p', ''), '306 WEST 54': ('p', ''), '413 WEST 46': ('c', 'HARTLEY HOUSE'), '315 WEST 34': ('h', 'MANHATTAN OPERA HOUSE'), '786 JOE': None, '800 JOE': None, '608 WEST 40': None, '549 WEST 52': None, '408 WEST 40': ('r', ''), '406 WEST 40': ('c', ''), '441 WEST 53': ('o', ''), '407 WEST 43': ('t', 'THE LAST ROW'),
-        '420 WEST 41': ('t', 'SMALL HOUSE, BIG FEELINGS'), '422 WEST 44': ('t', 'THE METHOD'), '511 WEST 54': ('t', 'THE UNDERSTUDY'), '681 8': ('t', 'THE STUB'), '446 WEST 36': ('t', 'THE HOLDOVER')}
+        '420 WEST 41': ('t', 'SMALL HOUSE, BIG FEELINGS'), '422 WEST 44': ('t', 'THE METHOD'), '511 WEST 54': ('t', 'THE UNDERSTUDY'), '681 8': None, '446 WEST 36': ('t', 'THE HOLDOVER')}
 R = json.load(open(os.path.join(here, '..', '..', 'assets', 'city', 'roads.json'))); N = np.array(R['N']).reshape(-1, 4) / 10
 RT = STRtree([sg.LineString([N[q[0]][:2], N[q[1]][:2]]) for q in R['E'] if isinstance(q[2], int) and 0 <= q[2] < len(R['names']) and q[15] < 0 and -1500 < N[q[0]][0] < 150 and -1300 < N[q[0]][1] < 1000])
 ring = lambda r: np.array(sg.polygon.orient(sg.Polygon(r), 1).exterior.coords)[:-1]; out = []; seen = set()
