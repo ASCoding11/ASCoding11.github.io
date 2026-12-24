@@ -69,7 +69,7 @@
     if (Array.isArray(o.w)) M.aw = o.w.filter(function (a) { return Array.isArray(a) && AW[a[0]] && a[1] >= 0 && a[1] < M.seats.length; }).map(function (a) { return [a[0], a[1] | 0]; }); return M;
   }
   function n36(v) { return Math.round(v).toString(36); }
-  function f36(s) { var v = parseInt(s, 36); return isFinite(v) ? v : 0; }
+  function f36(s) { var v = parseInt(s, 36); return v > -1e10 && v < 1e10 ? v : 0; }
   function packPic(p) {
     var f = p.frame, s = p.star || { x: 0, z: -1 };
     return [[SQ.NAMES.indexOf(p.kind), p.r, p.s, p.shots, SQ.ORDERS.indexOf(p.order), p.hold, f.x * 100, f.y * 100, f.w * 100, f.h * 100, s.x * 100, s.z * 100, SQ.TWISTS.indexOf(p.tw), p.half * 100].map(n36).join(','),

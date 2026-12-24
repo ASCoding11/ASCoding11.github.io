@@ -208,9 +208,9 @@
     if (A.shot !== S.shot) { A.shot = S.shot; A.dream = S.rand() < 0.62 - 0.75 * skill ? S.rand() * 2.6 - 0.6 : 9; A.wx = (S.rand() * 2 - 1) * (S.half - 0.6); A.wz = 0.4 + S.rand() * (DEEP - 0.8); }
     if (left > A.dream) return Math.hypot(A.wx - p.x, A.wz - p.z) > 0.25 && S.tick % 90 < 55 ? go(p, A.wx, A.wz) : STAY;
     if (S.kind === 'selfie') return selfie(S, p, skill, A, left);
-    if (A.t <= 0) { A.t = 0.6 - 0.35 * skill + S.rand() * 0.25; pick(S, p, A, skill, left); }
+    if (A.t <= 0) { A.t = (0.6 - 0.35 * skill + S.rand() * 0.25) * (S.kind === 'hide' && left < 2 ? 0.45 : 1); pick(S, p, A, skill, left); }
     var d = Math.hypot(A.x - p.x, A.z - p.z), hide = S.kind === 'hide';
-    if (left < A.late && d < 0.7 || d < 0.13) { if (!hide && p.held > F.tired * 0.8 && left > 1.2) return { mx: S.rand() < 0.5 ? 1 : -1, mz: 0, hop: false }; return STAY; }      // rest the cheeks
+    if (left < A.late && d < 0.7 && (!hide || skill < 0.35) || d < (hide ? 0.06 : 0.13)) { if (!hide && p.held > F.tired * 0.8 && left > 1.2) return { mx: S.rand() < 0.5 ? 1 : -1, mz: 0, hop: false }; return STAY; }      // rest the cheeks
     // somebody else has the good place: hop at them, if there is time to get up and smile again. From close it's a barge, from further off you land on their head
     if (left < 3.6 && left > (hide ? 0.4 : 0.9) && !A.hop && !p.air && p.down <= 0 && !p.cd) {
       if (!S.now || S.tick - S.now.at > 8) { S.now = judge(S.ps, S.to, S.props); S.now.at = S.tick; }
@@ -259,7 +259,7 @@
 
   // ------------------------------------------------------------------ one line of text for the others
   function n36(v) { return Math.round(v).toString(36); }
-  function f36(s) { var v = parseInt(s, 36); return isFinite(v) ? v : 0; }
+  function f36(s) { var v = parseInt(s, 36); return v > -1e10 && v < 1e10 ? v : 0; }
   function pack(S) {
     var f = S.frame, t = S.to, st = S.star || { x: 0, z: -1 }, ph = S.phone || { x: 0, z: -1 };
     return [[NAMES.indexOf(S.kind), S.seed, S.tick, PHASES.indexOf(S.ph), S.t * 100, S.len * 100, S.shot, S.shots, S.n, TWISTS.indexOf(S.tw), S.dbl, f.x * 100, f.y * 100, f.w * 100, f.h * 100, t.x * 100, t.y * 100, t.w * 100, t.h * 100, st.x * 100, st.z * 100, ORDERS.indexOf(S.order), S.hold, ph.x * 100, ph.z * 100].map(n36).join(','),
@@ -270,9 +270,9 @@
   function unpack(s) {
     var a = String(s || '').split('|'); if (a.length !== 3) return null; var h = a[0].split(',').map(f36), l = a[1].split(';'); if (h.length !== 25 || !NAMES[h[0]] || !PHASES[h[3]] || h[8] < 2 || h[8] > 8 || l.length !== h[8]) return null;
     function lim(v, m) { return clamp(v, -m, m) / 100; } function box(i) { return { x: lim(h[i], 900), y: lim(h[i + 1], 900), w: clamp(h[i + 2] / 100, 0.5, 9), h: clamp(h[i + 3] / 100, 0.5, 9) }; }
-    var S = { kind: NAMES[h[0]], seed: h[1] >>> 0, tick: h[2], ph: PHASES[h[3]], t: h[4] / 100, len: h[5] / 100, shot: clamp(h[6], 0, 20), shots: clamp(h[7], 1, 20), n: h[8], tw: TWISTS[h[9]] || '', dbl: h[10] === 2 ? 2 : 1, frame: box(11), to: box(15), star: h[20] < 0 ? null : { x: lim(h[19], 900), z: lim(h[20], 900) }, order: ORDERS[h[21]] || '', hold: h[22] >= 0 && h[22] < h[8] ? h[22] : -1, phone: h[24] < 0 ? null : { x: lim(h[23], 900), z: lim(h[24], 900) }, ps: [], ev: [], pics: [], bots: [], half: halfFor(h[8]), said: [], held: 0, props: [] };
+    var S = { kind: NAMES[h[0]], seed: h[1] >>> 0, tick: h[2], ph: PHASES[h[3]], t: clamp(h[4] / 100, -1, 30), len: clamp(h[5] / 100, 0, 30), shot: clamp(h[6], 0, 20), shots: clamp(h[7], 1, 20), n: h[8], tw: TWISTS[h[9]] || '', dbl: h[10] === 2 ? 2 : 1, frame: box(11), to: box(15), star: h[20] < 0 ? null : { x: lim(h[19], 900), z: lim(h[20], 900) }, order: ORDERS[h[21]] || '', hold: h[22] >= 0 && h[22] < h[8] ? h[22] : -1, phone: h[24] < 0 ? null : { x: lim(h[23], 900), z: lim(h[24], 900) }, ps: [], ev: [], pics: [], bots: [], half: halfFor(h[8]), said: [], held: 0, props: [] };
     S.f = feel(S.tw); S.rand = rng(S.seed + S.tick);
-    l.forEach(function (q, i) { var v = q.split(',').map(f36), p = body(i, lim(v[0], 900), lim(v[2], 900)), b = v[13] | 0; p.y = clamp(v[1] / 100, 0, 9); p.vx = v[3] / 20; p.vy = v[4] / 20; p.vz = v[5] / 20; p.flat = v[6] / 100; p.down = v[7] / 100; p.side = v[8] < 0 ? -1 : 1; p.off = v[9] / 100; p.smile = clamp(v[10] / 50, 0, 1); p.held = v[11] / 20; p.ouch = v[12] / 50; p.air = !!(b & 1); p.used = !!(b & 2); p.mx = b & 4 ? 0 : 1; p.face = b & 8 ? 1 : -1; p.cd = v[14] / 50; p.safe = v[15] / 20; p.sum = v[16] | 0; p.calm = (v[17] | 0) / 20; S.ps.push(p); });
+    l.forEach(function (q, i) { var v = q.split(',').map(f36), p = body(i, lim(v[0], 900), lim(v[2], 900)), b = v[13] | 0; p.y = clamp(v[1] / 100, 0, 9); p.vx = clamp(v[3] / 20, -20, 20); p.vy = clamp(v[4] / 20, -20, 20); p.vz = clamp(v[5] / 20, -20, 20); p.flat = clamp(v[6] / 100, 0, 9); p.down = clamp(v[7] / 100, 0, 9); p.side = v[8] < 0 ? -1 : 1; p.off = clamp(v[9] / 100, 0, 9); p.smile = clamp(v[10] / 50, 0, 1); p.held = clamp(v[11] / 20, 0, 99); p.ouch = clamp(v[12] / 50, 0, 9); p.air = !!(b & 1); p.used = !!(b & 2); p.mx = b & 4 ? 0 : 1; p.face = b & 8 ? 1 : -1; p.cd = clamp(v[14] / 50, 0, 9); p.safe = clamp(v[15] / 20, 0, 9); p.sum = v[16] | 0; p.calm = (v[17] | 0) / 20; S.ps.push(p); });
     if (a[2]) a[2].split(';').slice(0, 6).forEach(function (q) { var v = q.split(',').map(f36); S.props.push({ x: lim(v[0], 900), z: lim(v[1], 900), k: clamp(v[2], 0, 2), down: clamp(v[3], -1, 1) }); }); return S;
   }
   // one person's own thumb, on their own phone, among the others as this phone draws them. Nobody else is changed: what happens to them is for the phone running the match to say

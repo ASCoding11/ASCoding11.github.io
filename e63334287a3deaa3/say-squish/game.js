@@ -38,7 +38,7 @@
     if (view.W !== w || view.H !== h || view.dpr !== d || cv.width !== Math.round(w * d)) { view.W = w; view.H = h; view.dpr = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
     if (k === 'crowd') { var low = page === 'lobby' || page === 'menu', sh = low && !flat ? $(page).querySelector('.sheet').offsetHeight + 26 : h * 0.3, top = page === 'menu' ? Math.min(210, h * 0.27) : 60; view.U = Math.max(24, Math.min(w * (low && flat ? 0.5 : 1) / wide, (h - sh - top) / 2.5)); view.y = h - sh - view.U * 0.25; view.cx = low && flat ? w * 0.27 : w / 2; return; }
     view.cx = w / 2; if (flat) { view.U = Math.min((w - 230) / wide, (h - 66) / 3.75); view.y = h - 24; $('me').style.top = 'auto'; $('me').style.bottom = '6px'; $('count').style.top = '26%'; return; }
-    view.U = Math.min(w / wide, (h - 290) / 3.9); view.y = Math.round(h - Math.max(170, (h - 120 - view.U * 3.9) * 0.62 + 60)); $('me').style.bottom = 'auto'; $('me').style.top = view.y + 26 + 'px'; $('count').style.top = Math.max(150, view.y - view.U * 4.3) + 'px';
+    view.U = Math.min(w / wide, (h - 290) / 3.9); view.y = Math.round(h - Math.max(170, (h - 120 - view.U * 3.9) * 0.62 + 60)); $('me').style.bottom = 'auto'; $('me').style.top = view.y + (h < 720 ? 14 : 26) + 'px'; $('count').style.top = Math.max(150, view.y - view.U * 4.3) + 'px';
   }
   addEventListener('resize', function () { size(); });
 
@@ -46,7 +46,7 @@
   var PAGES = ['menu', 'lobby', 'solo', 'intro', 'marks', 'end', 'pause', 'bye'];
   function go(p) { if (page !== p) letGo(); page = p; PAGES.forEach(function (q) { $(q).hidden = q !== p; }); if (p) $(p).scrollTop = 0; $('hud').hidden = !(M && M.ph === 'play'); if (p === 'pause') $('hud').hidden = true; $('menuBtn').hidden = !(M && M.ph !== 'end' && p !== 'pause' || p === 'lobby'); size(); }
   function msg(t, bad) { $('msg').textContent = t || ''; $('msg').classList.toggle('err', !!bad); size(); }
-  function crowd(list) { var n = list.length; V = { kind: 'crowd', n: n, half: Math.max(1.7, 0.75 + n * 0.3), looks: list.map(function (q) { return q.look; }), names: list.map(function (q) { return q.name || ''; }), star: null, props: [], hold: -1, tw: '', set: 'class' }; V.ps = list.map(function (q, i) { var x = n < 2 ? 0 : (i / (n - 1) * 2 - 1) * (V.half - 0.65); return { i: i, x: x, y: 0, z: i % 2 ? 1.5 : 0.5, vx: 0, vz: 0, flat: 0, down: 0, side: 1, off: 0, smile: 0.4, held: 0, ouch: 0, air: false, step: 0, jig: 0, vj: 0, vy: 0, t: 0.6 + i * 0.37 }; }); view.x = 0; fx = []; size(); }
+  function crowd(list) { var n = list.length; V = { kind: 'crowd', n: n, half: Math.max(1.7, 0.75 + n * 0.3), looks: list.map(function (q) { return q.look; }), names: list.map(function (q) { return q.name || ''; }), star: null, props: [], hold: -1, tw: '', set: 'class' }; V.ps = list.map(function (q, i) { var x = n < 2 ? 0 : (i / (n - 1) * 2 - 1) * (V.half - 0.65); return { i: i, x: x, y: 0, z: i % 2 ? 1.5 : 0.5, vx: 0, vz: 0, flat: 0, down: 0, side: 1, off: 0, smile: 0.4, held: 0, ouch: 0, air: false, step: 0, jig: 0, vj: 0, vy: 0, want: i % 4 ? 1 : 0, t: 0.6 + i * 0.37 }; }); view.x = 0; fx = []; size(); }
   // the people waiting on the menu and in the lobby hop about, smile and now and then get squashed
   function fidget(dt) { V.ps.forEach(function (p, i) { p.t -= dt; p.flat = Math.max(0, p.flat - dt); if (p.air) { p.vy -= 20 * dt; p.y += p.vy * dt; if (p.y <= 0) { p.y = 0; p.air = false; p.vj += 9; } } if (p.t <= 0) { var r = Math.random(); p.t = 0.8 + Math.random() * 2.2; if (r < 0.4) p.want = p.want ? 0 : 1; else if (r < 0.75 && !calm) { p.air = true; p.vy = 5.2; } else if (r < 0.82 && V.n > 2) p.flat = 1; else p.vj += 6; } p.smile += ((p.want ? 1 : 0.05) - p.smile) * Math.min(1, dt * 7); spring(p, dt); }); }
   function spring(p, dt) { p.vj += (-160 * p.jig - 9 * p.vj) * dt; p.jig = clamp(p.jig + p.vj * dt, -1, 1); }
@@ -72,6 +72,7 @@
   function guestMenu() { ['goSolo', 'goCode', 'codeRow'].forEach(function (i) { $(i).hidden = true; }); $('goFriends').textContent = 'Join the room'; $('goFriends').onclick = function () { enter(HASH.replace(/^sq-/, '')); }; }
   function link() { return location.origin + location.pathname.replace(/index\.html$/, '') + '#sq-' + Net.room; }
   function lobby() { over = false; if (V && V.kind !== 'crowd') V = null; Al.stop(); M = null; me = -1; seen = ''; $('lobCode').textContent = Net.room.replace('-', ' '); window.SQQr.draw($('qr'), link(), C.ink, '#fffdf7'); go('lobby'); people(); Snd.music(''); }
+  $('qr').onclick = function () { $('qr').parentNode.classList.toggle('big'); size(); };
   var RS = [[1, '1'], [3, '3'], [5, '5']], FS = [[0, 'Off'], [4, '4'], [6, '6'], [8, '8']];
   function seg(id, l, k) { $(id).replaceChildren.apply($(id), l.map(function (q) { var b = el('button', '', q[1]); b.type = 'button'; b.setAttribute('aria-pressed', Net.set[k] === q[0]); b.disabled = !Net.host; b.onclick = function () { Net.set[k] = q[0]; Snd.play('tap'); people(); }; return b; })); }
   var count = 0;
@@ -94,7 +95,7 @@
   function aims(j) { return ['Finish in the top ' + Math.ceil(j.seats / 2), j.own, 'Come first']; }
   function doJob(i) { var j = Sh.JOBS[i]; mode = 'solo'; job = i; begin(Sh.make({ seed: seed(), seats: cast([{ name: myName(), look: look }], j.seats), skill: j.skill, plan: [{ kind: j.kind, tw: j.tw || '', dbl: false }] })); }
   $('quick').onclick = function () { Snd.play('card'); mode = 'solo'; job = null; begin(Sh.make({ seed: seed(), seats: cast([{ name: myName(), look: look }], 6), rounds: 3, skill: 0.4 })); };
-  function begin(m) { M = m; used = {}; seen = ''; over = false; me = mode === 'solo' ? 0 : M.seats.findIndex(function (s) { return s.uid === Net.uid; }); $('endAims').hidden = true; }
+  function begin(m) { M = m; used = {}; seen = ''; over = tapped = false; me = mode === 'solo' ? 0 : M.seats.findIndex(function (s) { return s.uid === Net.uid; }); $('endAims').hidden = true; }
 
   // ------------------------------------------------------------------ the cards follow the show
   var seen = '';
@@ -146,7 +147,7 @@
   // ------------------------------------------------------------------ the photo
   function words(p) { if (p.text) return; var q = W.caption(p, M.seed % 97 + p.s, used); p.text = q.t.replace(/\{a\}/g, (M.seats[q.a] || {}).name || '').replace(/\{b\}/g, (M.seats[q.b] || {}).name || ''); p.fun = q.v; }
   function snapped(pic) {
-    var S = M.S; pic = pic || M.pics[M.pics.length - 1]; if (!pic) return; var shot = D.photo(pic, V.looks, 720), box = $('pic'), snap = box.parentNode; pic.canvas = shot; words(pic); box.replaceChildren(shot); Snd.play('snap'); if (stick.id !== null) { stick.mx = stick.my = 0; }
+    var S = M.S; pic = pic || M.pics[M.pics.length - 1]; if (!pic) return; var shot = D.photo(pic, V.looks, 640), box = $('pic'), snap = box.parentNode; pic.canvas = shot; words(pic); box.replaceChildren(shot); Snd.play('snap'); if (stick.id !== null) { stick.mx = stick.my = 0; }
     if (!calm) { $('flash').style.transition = 'none'; $('flash').style.opacity = 0.95; requestAnimationFrame(function () { requestAnimationFrame(function () { $('flash').style.transition = 'opacity .45s'; $('flash').style.opacity = 0; }); }); }
     $('cap').textContent = pic.text; $('card').hidden = true; void $('card').offsetWidth; $('card').hidden = false; put($('count'), ''); snap.querySelectorAll('.pt').forEach(function (q) { q.remove(); }); $('say').hidden = true;
     var r = pic.rows[me]; if (r) { var e = el('div', 'pt' + (r.star && r.pts ? ' star' : !r.pts ? ' zero' : ''), r.pts ? '+' + r.pts : '0'); e.append(el('small', '', W.tag(pic.at[me], r, pic))); snap.append(e); setTimeout(function () { Snd.play(r.star && r.pts ? 'star' : r.pts > 40 ? 'good' : r.pts ? 'join' : 'bad', 0.9); }, 760); }
@@ -176,7 +177,7 @@
   function draw(dt) {
     var U = view.U, i, play = V.kind !== 'crowd', S = play ? M && M.S : null, f = S ? S.frame : null, want = f && (V.kind === 'class' || V.kind === 'selfie') ? f.x : 0; view.x += (want - view.x) * Math.min(1, dt * 7); shake = Math.max(0, shake - dt * 4); var sx = calm ? 0 : Math.sin(now * 61) * shake * shake * 5;
     c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0); c.fillStyle = C.wall; c.fillRect(0, 0, view.W, view.y - U * 1.4); c.fillStyle = V.set === 'ice' ? '#eaf8fd' : V.set === 'moon' ? '#d8d5e2' : C.floorL; c.fillRect(0, view.y - U * 1.4, view.W, view.H);
-    var o = { x: view.x + sx / U, y: view.y, U: U, W: view.cx * 2, H: view.H, t: now }, vv = Object.assign({}, V, play ? {} : { kind: V.set, tw: '' }), m = D.scene(c, vv, o); if (view.cx * 2 < view.W - 2) { c.fillStyle = C.wall; }
+    var o = { x: view.x + sx / U, y: view.y, U: U, W: view.cx * 2, all: view.W, H: view.H, t: now }, vv = Object.assign({}, V, play ? {} : { kind: V.set, tw: '' }), m = D.scene(c, vv, o);
     fx = fx.filter(function (q) { q.a += dt; if (q.a > q.life) return false; if (q.k === 'p') { q.x += q.vx * dt; q.z += q.vz * dt; q.y = Math.max(0.03, q.y + q.vy * dt); q.vy -= 5 * dt; } else q.y += dt * 1.1; var s = SQ.project(q.x, q.y, q.z), k = 1 - q.a / q.life; c.save(); c.translate(m.X(s.x), m.Y(s.y)); if (q.k === 'p') { c.globalAlpha = k * 0.8; c.fillStyle = q.c; D.ell(c, 0, 0, q.r * U * (1.4 - k * 0.4), q.r * U * (1.4 - k * 0.4)); c.fill(); } else { c.rotate(q.r); var g = Math.min(1, q.a * 9) * (0.9 + 0.1 * k); c.scale(g, g); c.globalAlpha = Math.min(1, k * 3); c.font = '400 ' + Math.round(U * 0.36) + 'px "Titan One",sans-serif'; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = U * 0.12; c.strokeStyle = C.ink; c.strokeText(q.t, 0, 0); c.fillStyle = q.c; c.fillText(q.t, 0, 0); } c.restore(); return true; });
     if (!play) { if (page === 'lobby') V.ps.forEach(function (p, i) { var q = SQ.project(p.x, p.y + (p.flat > 0 ? 0.75 : 1.62), p.z); tag(m.X(q.x), m.Y(q.y), V.names[i], i === V.names.length ? C.star : C.paper); }); return; }
     if (S && S.ph !== 'show' && S.ph !== 'over') {

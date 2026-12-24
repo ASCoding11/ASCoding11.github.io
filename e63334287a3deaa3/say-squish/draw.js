@@ -144,7 +144,8 @@
     return { c: c, U: U, half: half, kind: kind, mid: mid, base: base };
   }
   var rooms = [];
-  function roomFor(U, half, kind) { for (var i = 0; i < rooms.length; i++) if (Math.abs(rooms[i].U - U) < 0.01 && rooms[i].half === half && rooms[i].kind === kind) return rooms[i]; var r = room(U, half, kind); rooms.push(r); if (rooms.length > 4) rooms.shift(); return r; }
+  // soft: for a photo any size will do, so a photo never has to paint a new room (at a photo's scale one would be 4000 pixels wide)
+  function roomFor(U, half, kind, soft) { if (soft) { for (var j = 0; j < rooms.length; j++) if (rooms[j].half === half && rooms[j].kind === kind && rooms[j].U > 44) return rooms[j]; U = clamp(U, 45, 100); } for (var i = 0; i < rooms.length; i++) if (Math.abs(rooms[i].U - U) < 0.01 && rooms[i].half === half && rooms[i].kind === kind) return rooms[i]; var r = room(U, half, kind); rooms.push(r); if (rooms.length > 4) rooms.shift(); return r; }
 
   // the part of the floor an order talks about
   function zone(c, V, X, Y, U, t) {
@@ -153,7 +154,9 @@
   }
   // V: { ps, looks, half, kind, tw, star: {x, z} or null, order (while it counts), props, hold, phone, photo }. o: { x: what the middle looks at (units), y: screen y of the front edge, U, W, H, t }
   function scene(c, V, o) {
-    var U = o.U, r = roomFor(U, V.half, V.tw || V.kind || 'class'), cx = o.W / 2, X = function (v) { return cx + (v - o.x) * U; }, Y = function (v) { return o.y - v * U; }, p, q, k; c.drawImage(r.c, Math.round(X(0) - r.mid), Math.round(o.y - r.base));
+    var U = o.U, r = roomFor(U, V.half, V.tw || V.kind || 'class', V.photo || o.soft), rs = U / r.U, cx = o.W / 2, X = function (v) { return cx + (v - o.x) * U; }, Y = function (v) { return o.y - v * U; }, p, q, k; if (Math.abs(rs - 1) < 0.001) c.drawImage(r.c, Math.round(X(0) - r.mid), Math.round(o.y - r.base)); else c.drawImage(r.c, X(0) - r.mid * rs, o.y - r.base * rs, r.c.width * rs, r.c.height * rs);
+    // a wide screen shows more than the painting: its outermost bit goes on to the edge
+    k = X(0) - r.mid * rs; q = k + r.c.width * rs; if (k > 0) c.drawImage(r.c, 0, 0, 2, r.c.height, 0, o.y - r.base * rs, k + 1, r.c.height * rs); if (q < (o.all || o.W)) c.drawImage(r.c, r.c.width - 2, 0, 2, r.c.height, q - 1, o.y - r.base * rs, (o.all || o.W) - q + 2, r.c.height * rs);
     if (V.order) zone(c, V, X, Y, U, o.t);
     if (V.star) { q = SQ.project(V.star.x, 0, V.star.z); k = V.order === 'star' ? 1.45 : 1; c.save(); c.translate(X(q.x), Y(q.y)); c.scale(1, 0.46); c.rotate(o.t * 0.5); star(c, 0, 0, U * 0.62 * k * q.s, 0); c.fillStyle = C.star; c.fill(); c.lineWidth = U * 0.05; c.strokeStyle = C.starD; c.stroke(); c.restore(); }
     var order = V.ps.map(function (p, i) { return [p.z, i, p.off]; }).filter(function (q) { return !q[2]; }).concat((V.props || []).map(function (b, i) { return [b.down ? 99 : b.z - 0.001, 100 + i]; })).sort(function (a, b) { return b[0] - a[0]; });
@@ -187,7 +190,7 @@
 
   // the last picture of a show: everybody on the podium, the winner on top, last place under everything
   function podium(c, W, H, list, t, still) {
-    var n = list.length, U = Math.min(W / 5.4, H / 4.35), y0 = H - U * 0.62, i, sc = SQ.scaleAt(1.5); scene(c, { ps: [], looks: [], half: 2.4, kind: 'class' }, { x: 0, y: y0 + U * 0.35, U: U, W: W, H: H, t: t });
+    var n = list.length, U = Math.min(W / 5.4, H / 4.35), y0 = H - U * 0.62, i, sc = SQ.scaleAt(1.5); scene(c, { ps: [], looks: [], half: 2.4, kind: 'class' }, { x: 0, y: y0 + U * 0.35, U: U, W: W, H: H, t: t, soft: true });
     function block(x, h, w, tx, col) { c.fillStyle = C.shade; ell(c, W / 2 + x * U, y0 - U * 0.02, w * U * 0.62, U * 0.14); c.fill(); rr(c, W / 2 + (x - w / 2) * U, y0 - h * U, w * U, h * U, U * 0.09); c.fillStyle = col; c.fill(); c.strokeStyle = C.ink; c.lineWidth = U * 0.05; c.stroke(); c.fillStyle = C.ink; c.font = '400 ' + Math.round(U * 0.46) + 'px "Titan One",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(tx, W / 2 + x * U, y0 - h * U * 0.48); c.textBaseline = 'alphabetic'; }
     function who(q, x, y, mood, k) { var p = { x: 0, y: 0, z: 0, flat: 0, down: 0, side: 1, smile: 1, i: q.i, vx: 0, held: 0, still: still, step: 0 }; for (var m in mood) p[m] = mood[m]; var o = SQ.outline(p), u = U * (k || 1), hop = p.hopUp || 0; c.fillStyle = C.shade; ell(c, W / 2 + x * U, y0 - y * U, u * 0.5, u * 0.13); c.fill(); person(c, LOOKS[q.look % LOOKS.length], p, o, W / 2 + x * U, y0 - (y + hop) * U - o.y * u, u, t + q.i); }
     var up = function (k) { return still ? 0 : Math.abs(Math.sin(t * 4 + k)) * 0.22; }, rest = list.slice(3), last = n > 3 ? rest.pop() : null;
