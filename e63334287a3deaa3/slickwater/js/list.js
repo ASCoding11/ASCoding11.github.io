@@ -44,6 +44,7 @@
       city/shapes
       city/trees
       city/notrees
+      city/flat
       city/furniture
       city/subway
       city/records
