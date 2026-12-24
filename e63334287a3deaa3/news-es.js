@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Every game has its own web address": "Cada juego tiene su propia dirección web",
+    "Site": "Sitio",
+    "Open a game and the address bar shows its own address, like ascoding11.com/slipstream. Send it to a friend and the game opens straight away.": "Abre un juego y la barra de direcciones muestra su propia dirección, como ascoding11.com/slipstream. Mándasela a un amigo y el juego se abre al instante.",
+    "Reload the page and you're back in the same game, and bookmarks open the game you saved.": "Recarga la página y vuelves al mismo juego, y los marcadores abren el juego que guardaste.",
+    "Archived games have their own addresses too.": "Los juegos archivados también tienen su propia dirección.",
+    "Games run smoother from the Back Room": "Los juegos van más fluidos desde la Back Room",
+    "Back Room": "Back Room",
+    "The Back Room now rests while a game is open, so your computer only has to run the game.": "La Back Room ahora descansa mientras hay un juego abierto, así tu computadora solo tiene que mover el juego.",
+    "3D games now help very slow computers too: if one is really choppy, it draws a softer picture to catch up.": "Los juegos en 3D ahora también ayudan a las computadoras muy lentas: si uno va a tirones, dibuja una imagen más suave para ponerse al día.",
+    "The snow behind the games goes easier on computers that struggle with it.": "La nieve detrás de los juegos exige menos a las computadoras a las que les cuesta.",
     "Battle Royale: hear where the shots come from": "Battle Royale: oye de dónde vienen los disparos",
     "Battle Royale": "Battle Royale",
     "Shots, building and reloads now come from the left or right, so you can tell where a fight is.": "Los disparos, las construcciones y las recargas ahora suenan a la izquierda o a la derecha, así sabes dónde hay pelea.",

@@ -57,9 +57,9 @@
   // on the quay with him: each like him but for one thing you can see the shape of, and what the radio says about it
   var ALIKE = [
     { x: 25.5, z: 30.6, yaw: 2.6, body: 'civm2', tint: RED, hat: true, no: 'Radio: Hat and trousers, but empty hands. Ours never puts his case down.' },
-    { x: 33.4, z: 29.6, yaw: -2, body: 'civm3', tint: '#c9d6e8', hat: true, bag: true, no: 'Radio: Short trousers. Our man is at work.' },
+    { x: 33.4, z: 29.6, yaw: -2, body: 'civm1', tint: '#c9d6e8', hat: true, bag: true, no: 'Radio: Short trousers. Our man is at work.' },
     { x: 20.6, z: 26.8, yaw: 0.4, body: 'civm2', tint: '#b9c6d2', bag: true, no: 'Radio: A case, but no hat. Ours burns easily.' },
-    { x: 27.6, z: 26.4, yaw: 1.2, body: 'civm1', tint: '#a9b79a', hat: true, no: 'Radio: A hat and nothing to carry. That is a holiday.' }];
+    { x: 27.6, z: 26.4, yaw: 1.2, body: 'civm3', tint: '#a9b79a', hat: true, no: 'Radio: A hat and nothing to carry. That is a holiday.' }];
   var TALK = ['Courier: One page from the ledger. One from the accounts office. The same green ink.', 'Auditor: So our leak is not a thief in a dinner suit. It is somebody with a pen.', 'Courier: There are four people in that office.',
     'Auditor: Three of them cannot add. That leaves the accountant.', 'Courier: Shall I see to it?', 'Auditor: Not today. She is doing the wages. Tomorrow.', 'Auditor: Wait here five minutes. We were never seen together.'];
 
