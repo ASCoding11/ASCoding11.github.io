@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Backrooms 1v1–4v4: menus fit a sideways phone",
+  "tags": [
+    "Backrooms 1v1–4v4"
+  ],
+  "items": [
+    "Quick match and Practice are on the first screen when you hold your phone sideways.",
+    "Rematch and Menu are in view as soon as a match ends."
+  ],
+  "es": {
+    "Backrooms 1v1–4v4: menus fit a sideways phone": "Backrooms 1v1–4v4: los menús caben con el móvil en horizontal",
+    "Backrooms 1v1–4v4": "Backrooms 1v1–4v4",
+    "Quick match and Practice are on the first screen when you hold your phone sideways.": "Partida rápida y Práctica están en la primera pantalla con el móvil en horizontal.",
+    "Rematch and Menu are in view as soon as a match ends.": "Revancha y Menú quedan a la vista en cuanto termina la partida."
+  }
+}
