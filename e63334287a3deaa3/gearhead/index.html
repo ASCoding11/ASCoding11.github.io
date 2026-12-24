@@ -322,7 +322,8 @@ b.red,.ds b.red{color:#e8455b}
 #prompt .pbtns:not(:has(button:not([hidden]))){display:none}
 #prompt .getcash.adc{background:linear-gradient(180deg,#7a5cff,#d13fb5)}
 .wbacts{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px}.wbacts .big{font-size:20px;min-height:54px;padding:12px 48px;min-width:min(260px,100%)}
-@media (max-height:500px){.wbacts{flex-direction:row;justify-content:center}.wbacts .big{min-height:48px;min-width:0;flex:1}}
+#wbAd[hidden]{display:block!important;visibility:hidden}   /* its room stays: an ad that comes late must not move Collect */
+@media (max-height:500px){.wbacts{flex-direction:row;justify-content:center;position:sticky;bottom:0;background:var(--card);padding:6px 0;margin-bottom:-6px}.wbacts .big{min-height:48px;min-width:0;flex:1}}
 /* the car collection: what it is worth, and the next car for it */
 .cc .btn{white-space:normal;max-width:100%}
 .carb{border:2px solid rgba(255,176,46,.55);background:linear-gradient(90deg,#fff8e3,#fff);border-radius:14px;padding:10px 12px;margin:0 0 10px;display:flex;flex-direction:column;gap:7px}

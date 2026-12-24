@@ -963,6 +963,8 @@
   }
   $('play').addEventListener('click', function () { startGame(); });
   var welcomeR = null, adPaid = false;
+  function welcomeAd() { $('wAd').hidden = adPaid || !(welcomeR && welcomeR.paid > 0 && window.TycoonAds && TycoonAds.ready && TycoonAds.ready('away')); }
+  document.addEventListener('tycoon:adstate', welcomeAd);   // the ad can be ready later than the card
   function showWelcome(r) {
     var real = r.real != null ? r.real : r.away, capH = Math.round((r.cap || core.offlineCap()) / 3600);
     welcomeR = r; adPaid = false;
@@ -970,7 +972,7 @@
       '<div class="bigm">+' + esc(money(r.paid)) + '</div>' +
       '<p>' + esc(t('Your helpers kept the camp going at {p}%.', { p: Math.round(r.eff * 100) })) + '</p>' +
       '<p class="note">' + esc(t('Counted: {t} ({h} h max).', { t: T.time(r.away), h: capH })) + '</p>';
-    $('wAd').hidden = !(window.TycoonAds && TycoonAds.ready && TycoonAds.ready('away') && r.paid > 0);
+    welcomeAd();
     $('welcome').hidden = false; $('wOk').focus();
   }
   $('wAd').addEventListener('click', function () {
@@ -978,11 +980,11 @@
     TycoonAds.watch('away', function () {
       if (adPaid) return; adPaid = true;
       core.grant(r.paid * TycoonAds.AWAY, 'ad'); save();
-      $('wAd').hidden = true;
+      welcomeAd();
       $('wBody').querySelector('.bigm').textContent = '+' + money(r.paid * (1 + TycoonAds.AWAY));
     });
   });
-  $('wOk').addEventListener('click', function () { A.init(); $('welcome').hidden = true; $('wAd').hidden = true; if (offlineResult) coinShower(offlineResult.paid); offlineResult = null; welcomeR = null; A.tada(); });
+  $('wOk').addEventListener('click', function () { A.init(); $('welcome').hidden = true; if (offlineResult) coinShower(offlineResult.paid); offlineResult = null; welcomeR = null; welcomeAd(); A.tada(); });
   // THE LEGACY CARD: the offer of a new camp on top (or how far the first one is), the upgrades seeds buy under it.
   // It opens from the button under your cash, or by stopping on the star spot next to the Legacy tree.
   var lgKey = '', lgBox = T.menu($('legacy')), lgM = T.menu($('lgUps'));

@@ -133,7 +133,7 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:700}
 /* Welcome back: Collect first and big, the ad under it and quiet */
 #wGo{width:100%;min-height:58px;font-size:22px;margin-top:8px}
 .adw{width:auto;min-height:44px;margin:14px auto 0;padding:5px 12px;font-size:14px;display:flex}
-.adw[hidden]{display:none!important}
+.adw[hidden]{display:flex!important;visibility:hidden}   /* its room stays: an ad that comes late must not move Collect */
 body.panel #ads{display:none}
 /* on a computer the buttons stand in the corner beside the mine, not on it */
 @media (min-width:900px) and (min-height:501px){#dock{left:calc(10px + var(--sl));transform:none;bottom:calc(14px + var(--sb))}}
