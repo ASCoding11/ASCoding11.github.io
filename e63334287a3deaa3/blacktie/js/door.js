@@ -63,7 +63,7 @@
   // would somebody who is calm see a person standing there, the way he looks now? (all: whichever way he may turn)
   function eyed(x, y, z, all) {
     for (var i = 0; i < G.guards.length; i++) {
-      var g = G.guards[i]; if (!calm(g) || g.mode === 'chase' || g.mode === 'hold') continue;
+      var g = G.guards[i]; if (!calm(g) || g.mode === 'chase' || g.mode === 'hold' || g.mode === 'lamp') continue;
       var dx = x - g.pos.x, dz = z - g.pos.z, d = Math.hypot(dx, dz), r = Math.min(20, g.ty.sight); if (d > r || Math.abs(y - g.pos.y) > 6) continue;
       var a = Math.atan2(dx, dz), f = g.ty.fov * Math.PI / 360 + 0.12, on = Math.abs(M.wrap(a - g.yaw - (g.gaze || 0))) < f || d < 1.6;
       if (!on && all) on = (g.looks || []).some(function (l) { return Math.abs(M.wrap(a - l)) < f; }) || !!g.beat && d < 9;
@@ -357,7 +357,7 @@
     if (g.lit && (tl.sig -= dt) <= 0) { tl.sig = 0; tl.called = (tl.called || 0) + 1; m.tip = 'Tip: stop the man with the lamp before he is done. Every signal brings more of them.'; g.mode = 'post'; g.lit = false; tl.lampMan = null; tl.lamp.visible = false; unmark(g); tl.ashore = (tl.ashore || []).slice(tl.ashore && tl.ashore.length % 2).concat(LANDED.map(function (t) { return G.time + t; })); RP.Audio.ui('alert'); RP.emit('callout', 'He has signalled: more of them are coming'); RP.emit('sub', tl.did.lamp2 ? 'Radio: Another signal, and more of them.' : 'Radio: Their boat has seen the lamp and put men ashore, some for you and one for Nora. Next time, stop him before he is done.', 5.5, true); tl.did.lamp2 = 1; }
   }
   // the first from the boat (two of them, one on Easy, and one more after a second signal) have no eyes for her: they come for you, shooting, so that the last can take her
-  function gunmen(m) { var c = m.tl.nora; for (var i = (RP.settings.difficulty === 'easy' ? 0 : 1) + Math.min(2, m.tl.called); i > 0; i--) { var g = RP.AI.arrive({ easy: 'sentry', hard: 'elite' }[RP.settings.difficulty] || 'enforcer', { x: c.pos.x, z: c.pos.z, y: c.pos.y }); g.no = null; if (RP.Warm) RP.Warm(g); } return true; }
+  function gunmen(m) { var c = m.tl.nora, L = { easy: ['sentry', 'sentry'], hard: ['shotgunner', 'elite', 'elite'] }[RP.settings.difficulty] || ['shotgunner', 'enforcer', 'enforcer']; for (var i = 0; i < L.length - (m.tl.called > 1 ? 0 : 1); i++) { var g = RP.AI.arrive(L[i], { x: c.pos.x, z: c.pos.z, y: c.pos.y }); g.no = null; if (RP.Warm) RP.Warm(g); } return true; }
   // somebody comes straight for her, from out of sight
   function send(m, close) {   // (close: off their boat, so from nearer by)
     var c = m.tl.nora, at = close && nook(c.pos.x, c.pos.z, c.pos.y, 13, 20, { unseen: true, near: 0, rise: 4, walk: 30 }) || RP.AI.wayIn({ x: c.pos.x, z: c.pos.z, y: c.pos.y }, G.player) || nook(c.pos.x, c.pos.z, c.pos.y, 20, 40, { unseen: true, near: -0.05, rise: 4 }); if (!at) return false;
