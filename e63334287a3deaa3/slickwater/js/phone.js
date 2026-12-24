@@ -177,7 +177,7 @@
     jobs: function () {
       var c = RP.Run.cur, o = RP.HUD.obj || {}, L = [], p = G.player.pos, D = (RP.save.story || {}).done || {}, had = [], all = P.all;
       function more(k, n) { L.push({ icon: 'plus', t: t('{n} more', { n: n }), fn: function () { all[k] = 1; dirty = true; RP.Audio.ui('tick'); } }); }
-      if (c) L.push({ icon: 'goal', t: t(c.def.title), s: t(o.text || '') + (o.sub ? '. ' + t(o.sub) : ''), sel: true, fn: function () { go('job', c.id); } });
+      if (c) L.push({ icon: 'goal', t: t(c.def.title), s: t(o.text || '') + (o.sub ? '. ' + RP.HUD.keyed(o.sub) : ''), sel: true, fn: function () { go('job', c.id); } });
       else {
         // the story first, then what is nearest; a long list keeps its end behind one row
         var far = function (q) { return Math.hypot(q.x - p.x, q.z - p.z); }, wait = RP.Run.offers().slice().sort(function (a, b) { return (b.def.num > 0) - (a.def.num > 0) || (RP.Marks.route === 'job.' + b.id) - (RP.Marks.route === 'job.' + a.id) || far(a) - far(b); });

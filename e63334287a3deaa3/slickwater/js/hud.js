@@ -124,7 +124,7 @@
   // the HUD is data-noi18n (much of it is written every frame), so it says its own words again when the language changes
   function words() {
     var e = H.el, o = H.obj, p = RP.G.player;
-    txt(e.stealthTag, t('Sneaking')); txt(e.objective.children[0], t(H.obj && H.obj.lead ? 'Next job' : 'New objective')); txt(e.objective.children[1], again(o.text)); txt(e.objective.children[2], again(o.sub)); H._rects = null;
+    txt(e.stealthTag, t('Sneaking')); txt(e.objective.children[0], t(H.obj && H.obj.lead ? 'Next job' : 'New objective')); txt(e.objective.children[1], again(o.text)); txt(e.objective.children[2], H.keyed(o.sub)); snug(); H._rects = null;
     (H.cardWas || []).forEach(function (w, i) { txt(e.card.children[i], again(w)); });
     renderSubs(); if (H.callWas) txt(e.callout, again(H.callWas)); Array.prototype.forEach.call(e.feed.children, function (d) { d.textContent = again(d._k) + (d._n > 1 ? '  x' + d._n : ''); });
     if (H.interact) H.interact = again(H.interact); here(); H._pr = null; H._cl = null; H._spd = null; H._way = null; Object.keys(H.metre || {}).forEach(function (k) { H.metre[k].el.firstChild.textContent = again(k); });
@@ -135,7 +135,7 @@
   function prefs() { var S = RP.settings, b = document.body; b.setAttribute('data-hud', S.hud || 'full'); b.setAttribute('data-sub', S.subSize || 'm'); b.classList.toggle('bare', S.subBack === false); H._way = H._spd = null; if (H.el.objective) H._rects = null; }
   // the canvases' own pixels, and the corners the goal's marker steps round
   function fit(cv) { var w = parseFloat(getComputedStyle(cv).width) || 160, h = parseFloat(getComputedStyle(cv).height) || 120, k = (RP.uiScale || 1) * Math.min(2, window.devicePixelRatio || 1); w = Math.round(w * k); h = Math.round(h * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return k; }
-  function measure() { H._rects = null; H.mmK = fit(H.el.minimap); H.spK = fit(H.el.speed); H._spd = null; patch.s = 0; }
+  function measure() { H._rects = null; snug(); H.mmK = fit(H.el.minimap); H.spK = fit(H.el.speed); H._spd = null; patch.s = 0; }
   // a mission starts (or starts again): nothing of the last one stays on screen
   H.reset = function () { H.countT = 0; if (H.el.count) H.el.count.classList.remove('on');
     var e = H.el;
@@ -150,16 +150,24 @@
   // ------------------------------------------------------------------ words
   // A hint can be written once for everyone, or as { keys, pad, touch } when what you press is part of it
   H.say = function (s) { if (!s || typeof s === 'string') return s || ''; return (RP.In.lastDevice === 'touch' || RP.touch && RP.In.lastDevice !== 'pad' ? s.touch : RP.In.lastDevice === 'pad' ? s.pad : s.keys) || s.keys || ''; };
+  // the job's words in lines of about one length, and their plate no wider than the longest: once, when the words change or the window does
+  var range = document.createRange();
+  function snug() {
+    var e = H.el.objective, i, j, b, w, L, k; if (!e) return; for (i = 1; i < 3; i++) e.children[i].style.width = '';
+    for (i = 1; i < 3; i++) { b = e.children[i]; if (!b.offsetWidth || !b.firstChild) continue; range.selectNodeContents(b); L = range.getClientRects(); k = b.getBoundingClientRect().width / b.offsetWidth || 1; w = 0; for (j = 0; j < L.length; j++) w = Math.max(w, L[j].width); if (L.length > 1) b.style.width = Math.ceil(w / k + 0.5) + 'px'; }
+  }
+  // '{switch}' in the words under a job is the key or button that does it here, whatever the player has put it on
+  H.keyed = function (s) { var pad = RP.In.lastDevice === 'pad'; return again(s || '').replace(/\{(\w+)\}/g, function (m, a) { return pad && a === 'horn' ? RP.In.padName(10) : t(RP.In.label(a, pad)) || m; }); };
   function setObjective(text, sub, lead) {
     var o = H.obj, e = H.el.objective, raw = sub; sub = H.say(raw); o.lead = !!lead; if (text) txt(e.children[0], t(lead ? 'Next job' : 'New objective'));
     o.text = text; o.raw = raw; o.sub = sub; o.next = null; o.hintT = 9;
-    if (text) { txt(e.children[1], again(text)); txt(e.children[2], again(sub)); }   // (nothing next: the last words fade away as they stand)
-    cls(e, 'done', false); if (text) cls(e, 'calm', false); cls(e, 'on', !!text); cls(e, 'new', !!text); H._rects = null;
+    if (text) { txt(e.children[1], again(text)); txt(e.children[2], H.keyed(sub)); }   // (nothing next: the last words fade away as they stand)
+    cls(e, 'done', false); if (text) cls(e, 'calm', false); cls(e, 'on', !!text); cls(e, 'new', !!text); if (text) snug(); H._rects = null;
   }
   H.objective = function (text, sub) {
     var o = H.obj, e = H.el.objective, raw = sub; text = text || ''; sub = H.say(raw);
     if (text === (o.next ? o.next.text : o.text)) {   // the same job, a new count: show the line under it again for a moment
-      if (o.next) o.next.sub = raw; else if (sub !== o.sub) { o.raw = raw; o.sub = sub; txt(e.children[2], again(sub)); o.hintT = Math.max(o.hintT, 5); cls(e, 'calm', false); }
+      if (o.next) o.next.sub = raw; else if (sub !== o.sub) { o.raw = raw; o.sub = sub; txt(e.children[2], H.keyed(sub)); o.hintT = Math.max(o.hintT, 5); cls(e, 'calm', false); snug(); }
       return;
     }
     if (o.text && text && !o.lead) { o.next = { text: text, sub: raw }; o.swapT = 1; cls(e, 'done', true); cls(e, 'new', false); cls(e, 'calm', true); }   // tick the old one first
@@ -175,7 +183,7 @@
   // the keyboard put down for a gamepad (or back): a hint that names a button names the new one
   function newDevice() {
     H._dev = RP.In.lastDevice; var o = H.obj; if (!o.raw || typeof o.raw === 'string') return;
-    o.sub = H.say(o.raw); txt(H.el.objective.children[2], again(o.sub)); o.hintT = Math.max(o.hintT, 6); cls(H.el.objective, 'calm', false);
+    o.sub = H.say(o.raw); txt(H.el.objective.children[2], H.keyed(o.sub)); o.hintT = Math.max(o.hintT, 6); cls(H.el.objective, 'calm', false); snug();
   }
   var ended = ''; RP.on('mission', function (id, what) { ended = what === 'done' ? id : ''; if (what === 'done' || what === 'quit') H.leadT = 11; });
   H.card = function (kicker, title, place, secs) {

@@ -21,7 +21,7 @@ BackRoomLang.add({
   'Rude.': 'Qué grosería.',
   'Pardon me, I guess.': 'Perdona tú, supongo.',
   // City Patrol (js/police.js)
-  'Patrol radio: ': 'Radio de la patrulla: ',
+  'Patrol radio: ': 'Radio de la Patrulla: ',
   'Officer: ': 'Agente: ',
   'We have nothing left to go on out here.': 'Por aquí ya no tenemos ninguna pista.',
   'All cars to {p}. They’re dangerous.': 'Todos los autos a {p}. Es gente peligrosa.',

@@ -18,6 +18,12 @@
     K.put(v, { x: x, z: z, yaw: Math.atan2(d.P[i + 2] - x, d.P[i + 3] - z) }); mm.nose = null; mm.noseT = 0;
   }
 
+  // the way leads to the ear that is nearest, and stays with it until it has heard enough (nowhere while Pete is lost: he has his own mark)
+  function near() {
+    var mm = K.now, b = 1e9; if (!mm || !mm.heard || mm.lost) return null; if (mm.ear && mm.heard[mm.ear.i] < NEED) return mm.ear; mm.ear = null;
+    SPOTS.forEach(function (s, i) { if (mm.heard[i] >= NEED || K.to(s) >= b) return; b = K.to(s); var c = K.curb(s); mm.ear = { i: i, x: c.x, y: c.y, z: c.z, r: 6 }; }); return mm.ear;
+  }
+
   K.mission({
     id: 'slow-tail', num: 4, title: 'Slow Tail', kind: 'story', who: 'jonah', giver: 'odell', at: 'diner', needs: ['wedding-cake'], pay: 1200,
     people: ['fenn', 'nell', 'nym22', 'sentry'],
@@ -28,7 +34,7 @@
         enter: function (mm) { pete(mm); K.car(mm, 'mine', 'hatch', K.curb('diner'), '#3d6b8f'); K.say(mm, 'open'); },
         check: function (mm) { return !!K.car0() && mm.said.open; } },
 
-      { id: 'tail', text: 'Lead the van past Fenn’s three ears', sub: 'A quarter of a minute near each. Do not lose him. He is not good at this.', at: null, checkpoint: true,
+      { id: 'tail', text: 'Lead the van past Fenn’s three ears', sub: 'A quarter of a minute near each. Do not lose him. He is not good at this.', at: near, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { K.sit(K.car(mm, 'mine', 'hatch', K.curb('diner'), '#3d6b8f')); } pete(mm); follow(mm); mm.stall = mm.t + 32; mm.lost = false; K.patrol(false); K.say(mm, 'fenn');   // (you have to stop and wait for Pete: a dent may not end that in handcuffs)
           SPOTS.forEach(function (s, i) { if (mm.heard[i] < NEED) K.mark(mm, 'ear' + i, K.curb(s), s.n, 'ear'); });
