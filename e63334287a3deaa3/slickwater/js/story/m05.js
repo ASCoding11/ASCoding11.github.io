@@ -14,6 +14,7 @@
   // who has come to bid: [row from the front, chair from the left, who]. The chairs are the room's own (tools/rooms/rooms/auction.py)
   var BIDS = [[2, 2, 'nym18'], [0, 6, 'nyf15'], [1, 3, 'nyf07'], [0, 1, 'nym14'], [1, 7, 'nym16'], [2, 7, 'nyf14'], [0, 3, 'nyf13'], [1, 0, 'nym20'], [3, 1, 'nym10']], ROOMY = { low: 5, medium: 7, high: 9 };
   BIDS.forEach(function (b, i) { (K.more.auction || (K.more.auction = {}))['bid' + i] = [-5.7 + b[1] * 0.62, 0, 11.55 + b[0] * 1.25, Math.PI]; });
+  K.more.auction.liftout = [5, 4.6, 8.4, Math.PI];   // out of the elevator, looking down the gallery
   function park() { return K.curb({ x: K.at(A).x - 70, z: K.at(A).z + 30 }); }
   function bay() { return K.curb({ x: K.at(A).x + 20, z: K.at(A).z + 45 }); }
   function van(mm, at) { var v = K.car(mm, 'van', 'bastionVan', at || park(), VAN); return v; }
@@ -88,7 +89,7 @@
         },
         check: function (mm, dt) { if (!mm.have) { mm.left -= dt; K.meter('Paperwork', Math.max(0, mm.left / mm.most), mm.left < 12); if (mm.left < 0) mm.alarm = true; } else K.meter(null); return mm.swapped; } },
       { id: 'walk', plan: 'clever', text: 'Walk out with it', sub: 'Walk.', at: function () { return K.now && K.now.cars.van ? { x: K.now.cars.van.pos.x, z: K.now.cars.van.pos.z, r: 5 } : park(); }, checkpoint: true,
-        enter: function (mm) { drop(mm); if (K.tries()) mm.alarm = mm.told = false; van(mm); K.put(mm.cars.van, park()); K.be('mara', sp('lift', 0, 5)); hands(mm); K.vest(); crew(mm, Math.max(1, 3 - K.tries()), { calm: true, passive: !mm.alarm }); K.say(mm, mm.alarm ? 'noticed' : K.tries() === 1 ? 'walktip' : 'walk'); },
+        enter: function (mm) { drop(mm); if (K.tries()) mm.alarm = mm.told = false; van(mm); K.put(mm.cars.van, park()); K.be('mara', sp('liftout', 0, 5)); hands(mm); K.vest(); crew(mm, Math.max(1, 3 - K.tries()), { calm: true, passive: !mm.alarm }); K.say(mm, mm.alarm ? 'noticed' : K.tries() === 1 ? 'walktip' : 'walk'); },
         check: function (mm) {
           if (!mm.alarm && K.speed() > WALK && !K.car0()) for (var k in mm.men) if (Math.hypot(mm.men[k].pos.x - RP.G.player.pos.x, mm.men[k].pos.z - RP.G.player.pos.z) < 9) { mm.alarm = true; K.say(mm, 'noticed'); break; }
           if (mm.alarm && !mm.told) { mm.told = true; for (var j in mm.men) { mm.men[j].passive = false; if (RP.AI.alertGuard) RP.AI.alertGuard(mm.men[j], RP.G.player.pos, false); } } return K.off(mm.cars.van) < 5;
