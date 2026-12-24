@@ -151,7 +151,7 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function say(text) {
     if (text === said) return; said = text; if (!text || RP.settings.subtitles === false) { el.say.classList.remove('on'); return; }
-    var i = text.indexOf(': '), who = i > 0 && i < 18 ? text.slice(0, i) : ''; el.say.innerHTML = '<div>' + (who ? '<b>' + esc(RP.t(who)) + '</b>' : '') + esc(RP.t(who ? text.slice(i + 2) : text)) + '</div>';
+    var i = text.indexOf(': '), who = i > 0 && i < 18 ? text.slice(0, i) : ''; el.say.innerHTML = '<div>' + (who ? '<b>' + esc(RP.t(who)) + '</b>' : '') + esc(RP.t(who ? text.slice(i + 2) : text)) + '</div>'; RP.HUD.hug(el.say.firstChild);
     el.say.classList.add('on'); if (/^Radio/.test(text)) RP.Audio.radio();
   }
   function title(on) {
