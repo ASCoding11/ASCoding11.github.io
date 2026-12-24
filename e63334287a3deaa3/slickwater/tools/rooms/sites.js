@@ -8,8 +8,9 @@ const CUT = JSON.parse(fs.readFileSync(process.argv[2])), CG = {}, CB = {}; for 
 function handmade(k, b, x, z) { if (CB[k + ':' + b]) return true; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const c of CG[(Math.floor(x / 64) + i) + '_' + (Math.floor(z / 64) + j)] || []) if (Math.hypot(c.x - x, c.z - z) < c.r) return true; return false; }
 // pack: the shops it may stand for, the width of its front (m), how deep it goes, how high its front is, how many
 const PACKS = { slice: [['pizza'], 5.0, 9.5, 3.9, 26], grocer: [['deli', 'produce'], 5.6, 11, 3.9, 26], laundry: [['laundry'], 5.0, 11, 3.9, 20], cafe: [['cafe', 'bakery'], 5.0, 10, 3.9, 26],
-  barber: [['hair', 'barber'], 5.0, 9.5, 3.9, 18], books: [['books'], 5.0, 10, 3.9, 14] };
-const APART = 215, OUT = {};
+  barber: [['hair', 'barber'], 5.0, 9.5, 3.9, 18], books: [['books'], 5.0, 10, 3.9, 14],
+  pharmacy: [['pharmacy', 'herbs'], 5.6, 11.2, 3.9, 20], tavern: [['bar'], 5.0, 10.7, 3.9, 22] };
+const APART = 215, SHOPS = 180, SAME = 480, OUT = {};   // metres to a big room, to another of these shops, to another of its kind
 const KINDS = fs.readFileSync(D + 'js/city/shopfront.js', 'utf8').match(/S\.KINDS = \[([\s\S]*?)\n  \]/)[1].match(/'[^']+'/g).map(s => s.slice(1).split(' ')[0]);
 const buf = fs.readFileSync(D + 'assets/city/shops.bin'), raw = buf[0] === 0x1f && buf[1] === 0x8b ? zlib.gunzipSync(buf) : buf, V = new DataView(raw.buffer, raw.byteOffset, raw.length);
 let n = V.getUint32(0, true), o = 4 + n; o += -o & 3; const count = V.getUint32(o, true); o += 4; const L = [], tiles = {};
@@ -17,9 +18,13 @@ function tile(k) { if (k in tiles) return tiles[k]; let b; try { b = zlib.gunzip
 const near = (x, z) => { const l = [], tx = Math.floor(x / 256), tz = Math.floor(z / 256); for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const t = tile((tx + a) + '_' + (tz + b)); if (t) l.push(t); } return l; };
 for (let i = 0; i < count; i++) { const tx = V.getInt8(o), tz = V.getInt8(o + 1), nf = V.getUint16(o + 2, true); o += 4; for (let q = 0; q < nf; q++) { const x = V.getInt16(o, true) / 8, z = V.getInt16(o + 2, true) / 8, len = V.getUint16(o + 4, true) / 8, m = V.getUint8(o + 8), k = V.getUint8(o + 9); o += 10; let at = 0; const s = []; for (let j = 0; j < m; j++, o += 4) { const c = V.getUint8(o + 1); s.push([V.getUint8(o), at, c]); at += c; } o += k; for (const [kind, a, c] of s) for (const p in PACKS) if (PACKS[p][0].includes(KINDS[kind])) L.push({ p, k: tx + '_' + tz, x: x + tx * 256 + 128, z: z + tz * 256 + 128, len, u: (a + c / 2) / at * len, w: c / at * len }); } }
 console.log(L.length, 'shops of these kinds'); const good = [], why = {};
+// the bridges are shut: a shop past the line in the river would never have a customer (R.over in js/city/roads.js)
+const EDGE = JSON.parse('[' + fs.readFileSync(D + 'js/city/roads.js', 'utf8').match(/var EDGE = \[([\s\S]*?)\]/)[1] + ']'), over = (x, z) => { let i = 0; const n = EDGE.length - 4; while (i < n && z > EDGE[i + 2]) i += 2; const t = Math.max(0, Math.min(1, (z - EDGE[i]) / (EDGE[i + 2] - EDGE[i]))); return x - EDGE[i + 1] - (EDGE[i + 3] - EDGE[i + 1]) * t; };
+// hand-made houses that only clear their ground when you come near, so that cuts.json doesn't know them (tests/rooms-corner.js finds them: 'a hand-made house stands there')
+const NEAR = [[1877.26, 4187.1]];
 const no = (w) => { why[w] = (why[w] || 0) + 1; return false; };
 function fits(s) {
-  const [, W, deep, H] = PACKS[s.p]; if (s.w < W + .05 || s.w > W + 1.9) return no('width'); const t = tile(s.k); if (!t) return no('tile');
+  const [, W, deep, H] = PACKS[s.p]; if (s.w < W + .05 || s.w > W + 1.9) return no('width'); const t = tile(s.k); if (!t) return no('tile'); if (over(s.x, s.z) > -20) return no('across'); if (NEAR.some(q => Math.hypot(q[0] - s.x, q[1] - s.z) < 12)) return no('near');
   // the wall it's in: the front's middle lies on its line
   let best = null, bd = 1; for (const w of t.w) { if (w.y0 > .1 || (w.f & 3) !== 1) continue; const l = Math.hypot(w.x1 - w.x0, w.z1 - w.z0); if (l < W + .3) continue; const dx = (w.x0 - w.x1) / l, dz = (w.z0 - w.z1) / l, a = (s.x - w.x1) * dx + (s.z - w.z1) * dz, d = Math.abs((s.x - w.x1) * -dz + (s.z - w.z1) * dx); if (d > .4) continue; const u = a - s.len / 2 + s.u; if (u < W / 2 + .05 || u > l - W / 2 - .05) continue; if (d < bd) { bd = d; best = { w, l, dx, dz, u }; } }
   if (!best) return no('wall'); const { w, dx, dz, u } = best, nx = -dz, nz = dx; if (t.gh(w.b) < H - .05 || w.y1 < H + 2) return no('low');
@@ -36,10 +41,10 @@ const r = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.char
 const n0 = {}, names = Object.keys(PACKS); let turn = 0, idle = 0;
 // the ones that stood there last time and still fit stay (they have been walked through one by one: tests/rooms-corner.js); `new` after cuts.json: start afresh
 if (process.argv[3] !== 'new' && fs.existsSync(D + 'js/rooms/corners.js')) { const W = {}; new Function('RP', fs.readFileSync(D + 'js/rooms/corners.js', 'utf8'))(W); for (const p in W.CORNERS) if (PACKS[p]) for (const q of W.CORNERS[p]) {
-  const s = good.find(s => s.p === p && Math.hypot(s.X - q[0], s.Z - q[1]) < .02); if (!s || taken.some(t => Math.hypot(t.X - s.X, t.Z - s.Z) < APART)) { console.log('gone', p, W.CORNERS[p].indexOf(q), q.join(' '), s ? 'too near a room' : ''); continue; } taken.push(s); n0[p] = (n0[p] || 0) + 1; (OUT[p] = OUT[p] || []).push(q); } }
+  const s = good.find(s => s.p === p && Math.hypot(s.X - q[0], s.Z - q[1]) < .02); if (!s || taken.some(t => Math.hypot(t.X - s.X, t.Z - s.Z) < (t.p ? SHOPS : APART))) { console.log('gone', p, W.CORNERS[p].indexOf(q), q.join(' '), s ? 'too near a room' : ''); continue; } taken.push(s); n0[p] = (n0[p] || 0) + 1; (OUT[p] = OUT[p] || []).push(q); } }
 while (idle < names.length) {
   const p = names[turn++ % names.length]; if ((n0[p] || 0) >= PACKS[p][4]) { idle++; continue; } let best = null, bd = 0;
-  for (const s of good) { if (s.p !== p) continue; let d = 1e9, same = 1e9; for (const t of taken) { const e = Math.hypot(t.X - s.X, t.Z - s.Z); d = Math.min(d, e); if (t.p === p) same = Math.min(same, e); } if (d < APART || same < 700) continue; const v = (1 + r(s.X + ',' + s.Z) * .15) / (d + 150); if (v > bd) { bd = v; best = s; } }
+  for (const s of good) { if (s.p !== p) continue; let d = 1e9, same = 1e9, big = 1e9; for (const t of taken) { const e = Math.hypot(t.X - s.X, t.Z - s.Z); d = Math.min(d, e); if (!t.p) big = Math.min(big, e); if (t.p === p) same = Math.min(same, e); } if (d < SHOPS || big < APART || same < SAME) continue; const v = (1 + r(s.X + ',' + s.Z) * .15) / (d + 150); if (v > bd) { bd = v; best = s; } }
   if (!best) { idle++; n0[p] = 999; continue; } idle = 0; taken.push(best); n0[p] = (n0[p] || 0) + 1; (OUT[p] = OUT[p] || []).push([+best.X.toFixed(2), +best.Z.toFixed(2), +best.yaw.toFixed(4)]);
 }
 for (const p in OUT) console.log(p, OUT[p].length); 
