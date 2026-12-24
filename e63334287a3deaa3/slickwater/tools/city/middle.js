@@ -1,0 +1,36 @@
+/*
+ * The City's centre line of the FDR Drive wanders over its roadway by the United Nations (from its left third to the walk by the river). This lays the line of a piece of road in the middle
+ * of its asphalt and divides that into lanes: node tools/city/middle.js [write]    (from the game's folder; needs assets/city/t, writes assets/city/roads.json and what assets/streets/paint.json says of the same pieces; can run twice)
+ * [piece, its two ends' places (so that a list made anew is noticed), lanes from left to right, metres from the middle]
+ */
+// NARROW: alleys whose lanes brushed the houses on one side: [piece, its name, lanes one way, lanes the other], in the middle of what the walls leave (Shinbone Alley has room for one)
+// SHUT: where a house really stands across the street: [piece, name] (29th Street under the mail sorting hall between Ninth and Tenth Avenue; the garage
+// south of Rector Street, whose passage our own building of it hasn't got; an alley narrower than a car between two of our houses)
+const NARROW = [[156, 'Fletcher St', [2.4], []], [2101, 'Shinbone Alley', [-0.5], []], [7854, 'Great Jones Alley', [0.6], [-1.7]], [1054, 'Jones Alley', [0.9], [-1.7]], [158, 'Henderson Pl', [5.8], [3.2]], [5515, 'Patchin Pl', [0.3], [-2.1]], [9842, 'Morris St', [-1.2, 1.3], []], [1098, 'Jane St', [-1], []], [1529, 'Greenwich St', [], [4.9, 1.7]], [9874, 'FDR Drive', [], [5.2, 2.2, -0.8]], [9657, 'FDR Drive', [], [6.6, 3.4, 0.2]]], SHUT = [[10623, 'W 29 St'], [4001, 'Washington St'], [6144, 'Joseph P Ward St'], [7186, 'Exchange Alley']];
+const fs = require('fs'), zlib = require('zlib'), WRITE = process.argv[2] === 'write', JOBS = [[9524, [1807, 484, 1885, -483], [-1.75, 1.75]], [9810, [1816, 246, 1842, -250], [-2.8, 0.1, 3]]];
+global.self = global.window = global; global.importScripts = () => {}; global.document = { addEventListener() {} }; global.location = { search: '' }; global.localStorage = { getItem() { return null; } }; global.THREE = {};
+global.fetch = f => Promise.resolve({ json: () => JSON.parse(fs.readFileSync(f.split('?')[0])) });
+(0, eval)(fs.readFileSync('js/city/worker.js', 'utf8').replace("'use strict';", '')); ['core', 'sys', 'places', 'city/roads'].forEach(f => (0, eval)(fs.readFileSync('js/' + f + '.js', 'utf8')));
+const T = {}; function road(x, z) { const n = Math.floor(x / 256) + '_' + Math.floor(z / 256); if (!T[n]) { const b = zlib.gunzipSync(fs.readFileSync('assets/city/t/' + n + '.bin')), t = unpack(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); t.rim = []; t.flat = {}; T[n] = kinds(t); } return T[n][(Math.floor(z * 2) & 511) * 512 + (Math.floor(x * 2) & 511)] === 0; }
+RP.Roads.load().then(() => {
+  const D = JSON.parse(fs.readFileSync('assets/city/roads.json')), PA = JSON.parse(fs.readFileSync('assets/streets/paint.json'));
+  // (paint.json has the last word on lanes in the game, and knows a piece by its middle)
+  const painted = (i, B) => { const q = PA.R.find(r => r[0] === i); if (!q) return; const E = D.E[i], P = [[D.N[E[0] * 4], D.N[E[0] * 4 + 1]]]; for (let k = 0; k < E[18].length; k += 2) P.push([P[P.length - 1][0] + E[18][k], P[P.length - 1][1] + E[18][k + 1]]); P.push([D.N[E[1] * 4], D.N[E[1] * 4 + 1]]);
+    let L = 0, h; for (let k = 1; k < P.length; k++) L += Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]); h = L / 2; for (let k = 1; k < P.length; k++) { const l = Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]); if (h <= l) { q[1] = Math.round(P[k - 1][0] + (P[k][0] - P[k - 1][0]) * h / l); q[2] = Math.round(P[k - 1][1] + (P[k][1] - P[k - 1][1]) * h / l); break; } h -= l; }
+    q[3] = E[16]; q[4] = E[17]; if (B) q[7] = B; };
+  for (const [i, ends, lanes] of JOBS) {
+    const e = RP.Roads.E[i], a = RP.Roads.N[e.a], b = RP.Roads.N[e.b]; if (Math.hypot(a.x - ends[0], a.z - ends[1]) > 3 || Math.hypot(b.x - ends[2], b.z - ends[3]) > 3) { console.error(i, 'is another road now'); continue; }
+    const H = Math.max(...lanes) + 1.1, m0 = [...e.f, ...e.r].reduce((u, v) => u + v, 0) / (e.f.length + e.r.length), M = [], half = []; let last = m0;
+    for (let s = 0; s <= e.L; s += 3) { const on = o => { const q = RP.Roads.at(e, s, o, {}); return road(q.x, q.z); }; let l = last, r = last; if (!on(last)) { M.push(null); continue; } while (l > last - 6.5 && on(l - 0.25)) l -= 0.25; while (r < last + 6.5 && on(r + 0.25)) r += 0.25; if (r - l > 12) { M.push(null); continue; } M.push((l + r) / 2); half.push((r - l) / 2); last = (l + r) / 2; }   // (null: a junction, wider than the road)
+    for (let k = 0; k < M.length; k++) if (M[k] === null) { let u = k, v = k; while (u >= 0 && M[u] === null) u--; while (v < M.length && M[v] == null) v++; M[k] = u < 0 ? M[v] : v >= M.length ? M[u] : M[u] + (M[v] - M[u]) * (k - u) / (v - u); }
+    const P = [], n = M.length; for (let k = 3; k < n - 3; k += 3) { let q = 0; for (let j = -2; j <= 2; j++) q += M[Math.max(0, Math.min(n - 1, k + j))] / 5; const s = k * 3, t = Math.min(1, s / 40, (e.L - s) / 40), p = RP.Roads.at(e, s, q * t, {}); P.push([Math.round(p.x * 10), Math.round(p.z * 10)]); }
+    half.sort((u, v) => u - v); console.log(i, e.name, 'half the asphalt: least', half[0], 'middle', half[half.length >> 1], '| the lanes need', H, '| moved by up to', Math.max(...M.map(Math.abs)).toFixed(1));
+    let x = Math.round(a.x * 10), z = Math.round(a.z * 10); const inner = []; for (const p of P) { inner.push(p[0] - x, p[1] - z); x = p[0]; z = p[1]; }
+    const c = lanes.map(v => Math.round(v * 100)); D.E[i][18] = inner; if (e.f.length) D.E[i][16] = c; else D.E[i][17] = c.slice().reverse(); D.E[i][5] = D.E[i][6] = Math.round(half[half.length >> 1] * 100);
+    // (its paint: a broken line between two lanes, a white one along each side, the darker track of the wheels in each)
+    painted(i, lanes.slice(1).map((v, k) => [1, Math.round((v + lanes[k]) * 50), 13, 0]).concat([-1, 1].map(d => [0, d * Math.round((Math.max(...lanes) + 1.8) * 100), 12, 0]), c.map(v => [17, v, 192, 0])));
+  }
+  const same = (q, n) => { if (D.names[D.E[q][2]] === n) return true; console.error(q, 'is no longer', n); return false; }, cm = a => a.map(v => Math.round(v * 100));
+  NARROW.forEach(q => { if (same(q[0], q[1])) { D.E[q[0]][16] = cm(q[2]); D.E[q[0]][17] = cm(q[3]); painted(q[0]); } }); SHUT.forEach(q => { if (same(q[0], q[1])) D.E[q[0]][4] = 0; });
+  if (WRITE) { fs.writeFileSync('assets/city/roads.json', JSON.stringify(D)); fs.writeFileSync('assets/streets/paint.json', JSON.stringify(PA)); }
+});
