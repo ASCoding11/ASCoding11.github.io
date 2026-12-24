@@ -8,8 +8,8 @@
     'Idle Woodshop Tycoon': 'Idle Woodshop Tycoon', 'The lumber camp': 'El aserradero del bosque', 'Chop. Carry. Cash in.': 'Tala. Carga. Cobra.',
     'Walk up to a tree': 'Acércate a un árbol', 'Take logs to the sawmill': 'Lleva los troncos al aserradero',
     'Sell the planks': 'Vende los tablones', 'Build your camp': 'Arma tu campamento',
-    "Your axe swings by itself. Stand on the yellow pads to build things and hire helpers who keep the camp going, even while you're away.":
-      'Tu hacha golpea sola. Párate en las placas amarillas para construir y contratar ayudantes que mantienen el campamento andando, incluso cuando no estás.',
+    "Your axe swings by itself. Build things and hire helpers on the yellow pads. They keep the camp going, even while you're away.":
+      'Tu hacha golpea sola. En las placas amarillas construyes cosas y contratas ayudantes. Ellos mantienen el campamento andando, incluso cuando no estás.',
     'or the arrow keys to walk': 'o las flechas para caminar', 'Drag anywhere to walk': 'Arrastra en cualquier lado para caminar',
     'Play': 'Jugar',
 
@@ -20,9 +20,18 @@
     // the goal pill and the tutorial
     'Bring the logs to the sawmill': 'Lleva los troncos al aserradero', 'Pick up the planks': 'Recoge los tablones', 'Chop until your arms are full': 'Tala hasta llenarte los brazos',
     'Sell the planks at the market': 'Vende los tablones en el mercado', 'Collect your money': 'Recoge tu dinero',
-    'Stand on a yellow pad to build': 'Párate en una placa amarilla para construir',
-    'Next: {n}': 'Siguiente: {n}', 'Then: {n}': 'Después: {n}', 'Ready! Stand still on its pad': '¡Listo! Quédate quieto en su placa', 'Step off, then back on': 'Sal de la placa y vuelve a pisarla', '{m} to go': 'Faltan {m}',
+    'Go to the yellow pad': 'Ve a la placa amarilla',
+    'Next: {n}': 'Siguiente: {n}', 'Then: {n}': 'Después: {n}', 'Ready! Go to its pad': '¡Listo! Ve a su placa', 'Ready! Stand still on its pad': '¡Listo! Quédate quieto en su placa', 'Tap the button to buy it': 'Toca el botón para comprarlo', 'Press E to buy it': 'Pulsa E para comprarlo', '{m} to go': 'Faltan {m}',
+    // the button of the pad you stand on
+    'Buy · {m}': 'Comprar · {m}', 'Put in {m} ({p}%)': 'Poner {m} ({p}%)', 'All your cash. Then {m} to go': 'Todo tu dinero. Después faltan {m}',
+    'New: pads wait for you': 'Nuevo: las placas te esperan',
+    'Standing on a pad no longer takes your money. Press E when you want to buy. What you already put in is still there': 'Pisar una placa ya no se lleva tu dinero. Pulsa E cuando quieras comprar. Lo que ya pusiste sigue ahí',
+    'Standing on a pad no longer takes your money. Tap the button when you want to buy. What you already put in is still there': 'Pisar una placa ya no se lleva tu dinero. Toca el botón cuando quieras comprar. Lo que ya pusiste sigue ahí',
     'Order for {w}': 'Pedido para {w}', 'Order for {w} done: +{m}': 'Pedido para {w} listo: +{m}',
+    'Order for {w} done, a bit late: +{m}': 'Pedido para {w} listo, un poco tarde: +{m}',
+    // choosing the next big order
+    'Who is next? The more you help a shop, the more it pays': '¿Quién sigue? Cuanto más le ayudas, más paga', '{n} chairs': '{n} sillas', '{n} planks': '{n} tablones', '{n} of anything': '{n} de lo que sea', '{n} pieces in {t}': '{n} piezas en {t}', 'late: {m}': 'tarde: {m}',
+    '{w} put up a sign for you by the bridge!': '¡{w} te puso un letrero junto al puente!', '{w} made your sign by the bridge even better!': '¡{w} mejoró tu letrero junto al puente!',
     'the school': 'la escuela', 'the bakery': 'la panadería', 'the boat yard': 'el astillero', 'the farm': 'la granja', 'the hotel': 'el hotel', 'the fire station': 'los bomberos', 'the library': 'la biblioteca', 'the music shop': 'la tienda de música',
     'Keep the camp growing': 'Sigue haciendo crecer el campamento',
 
@@ -86,7 +95,7 @@
     'Start a new camp now?': '¿Empezar un campamento nuevo ahora?', 'Not yet': 'Todavía no', 'You keep': 'Te quedas con', 'You start over': 'Empiezas de cero',
     'Legacy, seeds and their upgrades': 'El Legado, las semillas y sus mejoras', 'Your treehouse: +{p}% on every sale': 'Tu casa del árbol: +{p}% en cada venta', 'Your Great Lodge: +{p}% on every sale': 'Tu Gran Refugio: +{p}% en cada venta',
     "Today's jobs and boosts": 'Las tareas de hoy y los potenciadores', 'Your boosts': 'Tus potenciadores', 'What you bought in the shop': 'Lo que compraste en la tienda',
-    'Your cash: {m}': 'Tu dinero: {m}', 'Every pad and building': 'Todas las placas y los edificios', 'Every helper and their training': 'Todos los ayudantes y su entrenamiento',
+    'Your cash: {m}': 'Tu dinero: {m}', 'Every other pad and building': 'Todas las demás placas y edificios', 'Every helper and their training': 'Todos los ayudantes y su entrenamiento',
     'Logs, planks and furniture': 'Troncos, tablones y muebles', "The Makers' House and who lives in it": 'La Casa de los Artesanos y quienes viven en ella',
     'Tip: the longer this camp runs, the more Legacy it gives.': 'Consejo: mientras más dure este campamento, más Legado da.',
     'Earn {m} in one camp and you can start a new one with Legacy: every sale pays more, for good.':
@@ -106,6 +115,21 @@
     'Deep roots': 'Raíces hondas', 'Trees grow back 20% faster': 'Los árboles vuelven a crecer 20% más rápido',
     'Word of mouth': 'De boca en boca', 'Customers arrive 20% sooner': 'Los clientes llegan 20% antes',
     'Good name': 'Buena fama', 'Everything sells for 25% more': 'Todo se vende 25% más caro',
+
+    // over the river: the giant trees and the log run (js/river.js, js/bank.js)
+    'Bridge over the river': 'Puente sobre el río', 'Log run': 'Bajada de troncos', 'Cross the river and grow giant trees': 'Cruza el río y cultiva árboles gigantes', 'Ring the bell, then catch the logs from the bridge': 'Toca la campana y atrapa los troncos desde el puente',
+    'The bridge is open!': '¡El puente está abierto!', 'Cross the river and plant a giant tree. It grows even while you are away': 'Cruza el río y planta un árbol gigante. Crece incluso cuando no estás', 'The log run is ready!': '¡La bajada de troncos está lista!',
+    'The bridge, the giant trees and the log run': 'El puente, los árboles gigantes y la bajada de troncos', 'The bridge and the giant trees': 'El puente y los árboles gigantes', 'The signs from the shops you helped': 'Los letreros de los negocios que ayudaste',
+    '{n} giant trees are ready to cut': 'Hay {n} árboles gigantes listos para talar', 'A giant tree is ready to cut': 'Hay un árbol gigante listo para talar', 'Log run: ring the bell over the river': 'Bajada de troncos: toca la campana al otro lado del río', 'Room to plant a giant tree': 'Hay sitio para plantar un árbol gigante',
+    'Plant a giant tree': 'Planta un árbol gigante', 'Plant a giant tree. Which seed?': 'Planta un árbol gigante. ¿Qué semilla?', 'Chop it!': '¡Tálalo!', '{n} min': '{n} min', 'Quick seed': 'Semilla rápida', 'Big seed': 'Semilla grande', 'Sleepy seed': 'Semilla dormilona', 'A new kind!': '¡Uno nuevo!', 'Kinds: {a}/{b}': 'Tipos: {a}/{b}',
+    'New: {n}!': 'Nuevo: ¡{n}!', 'You have seen {a} of {b} giant trees': 'Has visto {a} de {b} árboles gigantes', 'That was the last one: you have seen all {n} giant trees!': '¡Ese era el último: ya viste los {n} árboles gigantes!',
+    'Apple tree': 'Manzano', 'Lemon tree': 'Limonero', 'Pom-pom tree': 'Árbol de pompones', 'Umbrella tree': 'Árbol paraguas', 'Beach palm': 'Palmera de playa', 'Lollipop tree': 'Árbol de paletas', 'Cloud tree': 'Árbol nube', 'Rainbow tree': 'Árbol arcoíris',
+    'Lantern fir': 'Abeto de farolillos', 'Weeping willow': 'Sauce llorón', 'Mushroom tree': 'Árbol seta', 'Balloon tree': 'Árbol de globos', 'Zigzag tree': 'Árbol en zigzag', 'Flower cactus': 'Cactus florido', 'Donut tree': 'Árbol de donas', 'Snowflake tree': 'Árbol copo de nieve',
+    'Moon tree': 'Árbol luna', 'Lava tree': 'Árbol de lava', 'Candy cane tree': 'Árbol de bastones de caramelo', 'Coin tree': 'Árbol de monedas', 'Crystal tree': 'Árbol de cristal', 'Firework tree': 'Árbol de fuegos artificiales', 'Peacock tree': 'Árbol pavo real', 'Royal tree': 'Árbol real',
+    'Next log run in {t}': 'Próxima bajada en {t}', 'Ring the bell': 'Toca la campana', 'Catch the logs: up to {m}': 'Atrapa los troncos: hasta {m}', 'Log run: {a} of {b} caught, +{m}': 'Bajada de troncos: {a} de {b}, +{m}',
+    'Well done! Next time something new comes down the river': '¡Bien hecho! La próxima vez bajará algo nuevo por el río', 'Stand on the ring that lights up': 'Ponte en el círculo que se ilumina',
+    'Catch the logs': 'Atrapa los troncos', 'New: faster logs': 'Nuevo: troncos más rápidos', 'New: golden logs count as three': 'Nuevo: los troncos dorados valen por tres', 'New: two at once. Stand between them': 'Nuevo: dos a la vez. Ponte entre los dos', 'New: ducks. Let them swim by': 'Nuevo: patos. Déjalos pasar',
+    'New: logs that change lanes': 'Nuevo: troncos que cambian de carril', 'New: white water, very fast': 'Nuevo: aguas bravas, muy rápidas', 'New: everything at once': 'Nuevo: todo a la vez',
 
     // the Makers' House (js/data.js MAKERS)
     "Makers' House": 'Casa de los Artesanos', 'One more floor: you choose who moves in and what they are good at': 'Un piso más: tú eliges quién se muda y qué se le da bien',
@@ -145,7 +169,7 @@
     'Full screen': 'Pantalla completa',
 
     // what a pad does (game.js DOES)
-    '{n} more trees to cut': '{n} árboles más para talar', 'You carry {n} more': 'Cargas {n} más', 'Your axe hits {n}% harder': 'Tu hacha pega un {n}% más fuerte',
+    'Plants {n} new trees': 'Planta {n} árboles nuevos', 'You carry {n} more': 'Cargas {n} más', 'Your axe hits {n}% harder': 'Tu hacha pega un {n}% más fuerte',
     'You walk {n}% faster': 'Caminas un {n}% más rápido', 'Planks come out {n}% faster': 'Los tablones salen un {n}% más rápido', 'Furniture comes out {n}% faster': 'Los muebles salen un {n}% más rápido',
     'Customers are served {n}% faster': 'Se atiende un {n}% más rápido', '{n}% more customers and a longer line': '{n}% más clientes y una fila más larga', '{n}% more customers and bigger orders': '{n}% más clientes y pedidos más grandes',
     'Every sale pays {n}% more': 'Cada venta paga un {n}% más', 'Furniture sells for {n}% more': 'Los muebles se venden un {n}% más caros', 'Trees grow back {n}% faster': 'Los árboles vuelven a crecer un {n}% más rápido',

@@ -250,7 +250,7 @@
      m.redraw(fn), where fn fills the box again: it keeps the place scrolled to and the button the keyboard was on.
      m.held() is true while a finger or a mouse button is down in the box, and for a moment after that or after scrolling: wait. */
   T.menu = function (box) {
-    var doc = box.ownerDocument, win = doc.defaultView, IDS = ['data-do', 'data-a', 'data-b', 'data-tj', 'id'], GO = ['disabled', 'hidden', 'title', 'aria-pressed', 'aria-disabled'];
+    var doc = box.ownerDocument, win = doc.defaultView, IDS = ['data-do', 'data-a', 'data-b', 'data-tj', 'data-buy', 'data-more', 'data-lup', 'data-mk', 'data-pick', 'id'], GO = ['disabled', 'hidden', 'title', 'aria-pressed', 'aria-disabled'];
     var down = false, at = -1e9, lost = null, now = function () { return win.performance.now(); };
     box.addEventListener('pointerdown', function () { down = true; at = now(); }, true);
     ['pointerup', 'pointercancel', 'blur'].forEach(function (k) { win.addEventListener(k, function () { if (down) { down = false; at = now(); } }, true); });
