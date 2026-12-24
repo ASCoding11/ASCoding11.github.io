@@ -30,19 +30,7 @@
   });
   S('woolRoof', { kind: 0, tex: 'stucco', wall: '#6d8c7c', rough: 0.65, jh: 1.2 });
 
-  // ------------------------------------------------------------------ City Hall (1812)
-  S('chall', { kind: 5, bay: 3.9, fh: 7.6, w: 1.9, h: 4.9, sill: 1.1, n: 1, dep: 0.35, px: 2, py: 4, tex: 'stucco', wall: '#c9c2b2', mu: '#d8d4c8', jw: 1.5, jh: 0.6, bl: 0.3, e: 0.9, rough: 0.65 }); S('challP', { kind: 0, jw: 0, jh: 0 }, 'chall');
-  L.add('cityHall', { local: true,
-    x: 922, z: 5224, near: 200, cut: [[922.5, 5224.5, 3]],
-    shell: function (k) {
-      k.at(921.6, 5238, -0.081); k.flood = ['#ffefd0', 0.5, 0.7, 0, 38]; var B = [-31, -32, 31, -32, 31, 3, 20.5, 3, 20.5, -4, -20.5, -4, -20.5, 3, -31, 3], i; k.prism(B, 1.4, 16.8, 'chall', { fl: 2 }); k.prism(L.grow(B, 0.15), 0, 1.4, 'granite'); k.cap(B, 16.8, 'gravel');
-      k.cornice(B, 8.6, [[0, 0], [0.3, 0.15], [0.3, 0.5], [0, 0.6]], 'challP'); k.cornice(B, 15.8, [[0, 0], [0.2, 0.1], [0.8, 0.6], [0.8, 1], [0, 1.1], [0, 2.1], [-0.4, 2.1], [-0.4, 1]], 'challP');
-      k.box(0, -14, 26, 17, 16.8, 19.6, 'challP'); k.box(0, -10, 9, 9, 19.6, 24, 'challP'); k.cornice([-4.5, -14.5, 4.5, -14.5, 4.5, -5.5, -4.5, -5.5], 23.4, [[0, 0], [0.5, 0.3], [0.5, 0.7], [0, 0.8]], 'challP');
-      k.lathe(0, -10, [[3.4, 24], [3.4, 25], [2.5, 25], [2.5, 30.6], [3.2, 30.8], [3.2, 31.4]], 16, 'challP'); for (i = 0; i < 8; i++) { var a = PI / 8 + i * PI / 4; k.lathe(Math.sin(a) * 3, -10 + Math.cos(a) * 3, [[0.28, 25], [0.24, 30.6]], 8, 'challP'); k.at(921.6, 5238, -0.081); } k.dome(0, -10, 2.8, 31.4, 2.6, 16, 'copper'); k.lathe(0, -10, [[0.7, 33.6], [0.7, 35], [0, 35.2]], 8, 'challP'); k.figure(0, 35, -10, 3.2, 'challP', { arm: [1.1, 0.4], w: 1.2 });
-      k.far(true); k.box(0, -2.4, 21, 3.4, 0, 7.6, 'challP'); k.far(false); k.solid(921.6 - 1.2, 5223.5, 31, 16, 0, 16.8, -0.081);
-    },
-    detail: function (k) { k.at(921.6, 5238, -0.081); k.flood = ['#ffefd0', 0.5, 0.7, 0, 38]; k.row([-9.6, -6.2, -2.8, 2.8, 6.2, 9.6], 0, 0.42, 2.2, 7.4, 'challP', { order: 2, n: 12 }); k.beam(-10.6, 10.6, 0.6, 4.4, 7.4, 1.3, 'challP'); k.balustrade(-10.4, 10.4, 0.2, 8.7, 1.1, 'challP'); k.box(0, -1.6, 22, 4.6, 0, 2.2, 'granite'); k.steps(0, 0.7, 19, 2.2, 13, 'granite', 0.34); }
-  });
+  // (City Hall: cityhall.js)
 
   // ------------------------------------------------------------------ the Stock Exchange (1903), its front on Broad Street
   L.add('stockExchange', { local: true,

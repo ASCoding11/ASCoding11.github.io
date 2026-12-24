@@ -88,6 +88,7 @@
       city/landmarks/towers
       city/landmarks/midtown
       city/landmarks/downtown
+      city/landmarks/cityhall
       city/landmarks/uptown
       city/bridges
       city/landmarks/midwest
