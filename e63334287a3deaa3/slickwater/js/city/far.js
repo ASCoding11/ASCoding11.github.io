@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, R = RP.R, C = RP.City, X = RP.Far = { list: [], ready: false, walls: 0 }, SQ = 1024, VERSION = 8, asked = false, alone = 0, LOW, high = 0;
+  var T = THREE, R = RP.R, C = RP.City, X = RP.Far = { list: [], ready: false, walls: 0 }, SQ = 1024, VERSION = 9, asked = false, alone = 0, LOW, high = 0;
   // the lowest building still drawn (m) in a square that begins so far away (m)
   var LOWS = { low: [[1100, 15], [2200, 28], [4500, 45], [1e9, 62]], medium: [[1700, 8], [3200, 18], [5500, 32], [1e9, 46]], high: [[2600, 0], [5000, 14], [1e9, 28]] };
   function lowest(d) { for (var i = 0; ; i++) if (d < LOW[i][0]) return Math.round(LOW[i][1] * (1 - 0.7 * high)); }

@@ -51,7 +51,7 @@ for tx, tz in sorted(tuple(map(int, os.path.basename(f)[:-4].split('_'))) for f 
                 used.add(w); q = fix[w]
                 if 'mat' in q: t2 = MATS.index(q['mat']) + 8
                 if 'form' in q: f2 = FORMS.index(q['form'])
-                g2 = g2 & ~15 | q.get('trim', g2) & 3 | (q.get('dark', g2 >> 2) & 3) << 2
+                g2 = (q['dice'] << 4 if 'dice' in q else g2 & 240) | q.get('trim', g2) & 3 | (q.get('dark', g2 >> 2) & 3) << 2       # (dice, 0 to 15: which bays have balconies, and of what)
             if not any_ and new.query(c)[0] > .15 and (sure > .85 or sure > .5 and abs(A[i]['hm'] - t['bH'][b][0] / 64.) < 12) and A[i]['id'] in L:
                 l = L[A[i]['id']]
                 if tint - 8 == L0[A[i]['id']]['mat'] and (l['mat'] != tint - 8 or form == 14 and l['form'] != 14):        # (the building of this record, and something new)
