@@ -73,7 +73,7 @@
     roll = hold ? 0 : M.damp(roll, (P.bank || 0) * .2, 5, dt); eul.set(-C.pitch - kp.x + (nx * .11 * s + nx * .006 * fast), C.yaw + Math.PI + ky.x + ny * .11 * s + ny * .006 * fast, roll + kz.x + nz * .12 * s); eul.x = C.pitch + kp.x + nx * .11 * s + nx * .006 * fast; camQ.setFromEuler(eul);
     var fov = cur.fov + kf.x + (C.zoom || 0);
     if (C.cine) {
-      var c = C.cine, cp = typeof c.pos === 'function' ? c.pos(c) : c.pos, ca = typeof c.at === 'function' ? c.at(c) : c.at; if (SR.Water.on && !SR.W.cave) { var wy = SR.Water.height(cp.x, cp.z) + .42, wd = cp.y - wy; if (wd < 3) cp = low.copy(cp).setY(wy + (wd + Math.sqrt(wd * wd + .12)) / 2); }   // (on a low shot the eye rides up over a wave, and never goes under it)
+      var c = C.cine, cp = typeof c.pos === 'function' ? c.pos(c) : c.pos, ca = typeof c.at === 'function' ? c.at(c) : c.at; if (SR.Water.on && !SR.W.cave) { var wy = SR.Water.height(cp.x, cp.z) + .42 + SR.Water.over(cp.x, cp.z), wd = cp.y - wy; if (wd < 3) cp = low.copy(cp).setY(wy + (wd + Math.sqrt(wd * wd + .12)) / 2); }   // (on a low shot the eye rides up over a wave, and never goes under it)
       m4.lookAt(cp, ca, UP); q.setFromRotationMatrix(m4); if (c.roll) q.multiply(cinQ.setFromAxisAngle(tmp.set(0, 0, 1), c.roll)); if (s > 0) q.multiply(cinQ.setFromEuler(new T.Euler(nx * .06 * s, ny * .06 * s, nz * .06 * s)));
       cinK = c.cut || hold ? 1 : Math.min(1, cinK + dt / (c.ease || .8)); var u = M.smooth(cinK); cam.position.lerpVectors(C.pos, cp, u); cam.quaternion.slerpQuaternions(camQ, q, u); fov = M.lerp(fov, c.fov || 50, u); cinP.copy(cp); C._cq = q.clone(); C._cf = c.fov || 50; C.cut = !!c.cutOut;
     } else {

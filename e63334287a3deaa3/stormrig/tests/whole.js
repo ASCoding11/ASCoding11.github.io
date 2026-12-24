@@ -5,6 +5,7 @@
 //   KILL=1 knocks the player out three seconds after every new goal: does every one of them bring the player back?
 //   HOOK=file.js loads a script of your own into the page first (to count or to log something)
 //   OPEN=1 with the flight that opens a new game, before chapter 1
+//   LATE=4 skips every scene after four seconds of it instead of at once, LATE=any1 each at a moment of its own (any2, any3 ... others): does what a scene set going get to its end?
 //   DIFF=easy|hard, FLASH=0 (no flashes) and, with 'patrol' for the chapters, NIGHT=3 (every third night the Breakwater is out again)
 // 1 to 5 takes two or three minutes for about half an hour of play. It prints a line whenever the goal or the save point changes, STUCK
 // (and stops) when nothing has changed for a few minutes of play, SHOWS when something that is meant to be hidden can be seen, and at each end card its text and what is held in memory: the texture
@@ -18,9 +19,13 @@ const src = f => fs.readFileSync(path.join(__dirname, f), 'utf8'), say = (...a) 
 const clock = () => {
   const R = SR.R, draw = R.draw; window.__downs = 0; SR.on('playerDown', () => window.__downs++);
   const quiet = dt => { SR.emit('drawn', dt); R.flash.multiplyScalar(Math.exp(-dt * 9)); for (let i = R.bolts.length; i--;) if ((R.bolts[i].t += dt) > .9) R.bolts.splice(i, 1); };
+  let sc = null, since = 0, wait = 0, seed = 1; const late = () => {   // whoever skips lets go of the button until a scene has run for a while
+    const any = /^any/.test(window.__late); if (SR.scene !== sc) { sc = SR.scene; since = 0; if (any) { if (seed === 1) seed = 7 + 31 * +window.__late.slice(3); seed = seed * 16807 % 2147483647; } wait = any ? seed / 2147483647 * 18 : +window.__late; }
+    since += 1 / 60; if (sc && since < wait && SR.In.fake) SR.In.fake.jump = 0;
+  };
   window.__play = t => {
     let i, n = t * 60 | 0; R.draw = quiet;
-    for (i = 0; i < n && !SR.Menu.at && SR.G.running; i++) { if (window.__bot) __bot(1 / 60); if (window.__kill) __kill(1 / 60); SR.In.update(1 / 60); SR.Main.tick(1 / 60); }
+    for (i = 0; i < n && !SR.Menu.at && SR.G.running; i++) { if (window.__bot) __bot(1 / 60); if (window.__late) late(); if (window.__kill) __kill(1 / 60); SR.In.update(1 / 60); SR.Main.tick(1 / 60); }
     R.draw = draw; const out = new Set(); R.scene.traverseVisible(o => { if (o.isMesh && o.userData.off) out.add(o.name || o.type); }); if (out.size) console.warn('SHOWS, and should be hidden: ' + [...out].slice(0, 6).join(', '));
     return i / 60;
   };
@@ -62,7 +67,7 @@ const state = () => {
   await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await page.goto(ORIGIN + '/e63334287a3deaa3/stormrig/?test&q=' + Q + '&ch=' + A + (PHONE ? '&touch' : ''), { waitUntil: 'load' });
   const running = () => page.waitForFunction('window.SR && SR.G && SR.G.running && !SR.Menu.at || window.__sr && __sr.err', null, { timeout: 180000, polling: 100 }); await running();
-  await page.evaluate(clock); if (process.env.KILL) await page.evaluate(killer);
+  await page.evaluate(clock); if (process.env.LATE) await page.evaluate(`window.__late = '${process.env.LATE}'; 1`); if (process.env.KILL) await page.evaluate(killer);
   for (const f of ['bot.js', 'war.js']) await page.evaluate(src(f)); await page.evaluate('Bot.skip = ' + SKIP + '; window.__p = {}; window.__b = { foot: window.__bot }; 1'); await page.evaluate(src('pilots/ace.js'));
   for (const k of ['ch3', 'ch4', 'ch5', 'patrol']) { await page.evaluate(src('pilots/' + k + '.js')); await page.evaluate(`Pil.skip = ${SKIP}; __p.${k} = window.Pil; __b.${k} = window.__bot; 1`); }
   await page.evaluate(player); if (process.env.HOOK) await page.evaluate(fs.readFileSync(process.env.HOOK, 'utf8')); say('running');

@@ -38,6 +38,8 @@
   var SEE = 'uniform highp sampler2D tDep; uniform vec4 uDep; float solid(){ return uDep.y < 0.5 ? 1e5 : uDep.x * uDep.y / (uDep.y - texture2D(tDep, gl_FragCoord.xy * uDep.zw).r * (uDep.y - uDep.x)); }';
   function blend(m) { m.fragmentShader = 'uniform float uBg;\n' + m.fragmentShader; m.uniforms.uBg = BG; m.transparent = true; m.depthWrite = false; m.blending = T.CustomBlending; m.blendSrc = T.OneFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendEquation = T.AddEquation; m.blendSrcAlpha = T.ZeroFactor; m.blendDstAlpha = T.OneFactor; m.premultipliedAlpha = true; return m; }
 
+  F.kit = { uni: uni, blend: blend, OUT: OUT, SEE: SEE };   // for an effect with a file of its own (pour.js); and sun, amb: the light on whatever hangs in the air
+
   // smoke, steam and dust stand in the same light as the rock: the room's baked lamps, the four strongest moving lights, the headlamp
   var NL = 4, PL = { value: [] }, PC = { value: [] }, HL = { value: new T.Vector4(0, 0, 0, 0) }, HD = { value: new T.Vector4(0, 0, 1, .9) }; for (var li_ = 0; li_ < NL; li_++) { PL.value.push(new T.Vector4(0, -500, 0, 1)); PC.value.push(V()); }
   var ROOM = ['uniform highp sampler3D tVolA; uniform vec4 uVolO; uniform vec3 uVolS; uniform float uVolK; uniform vec4 uPL[' + NL + ']; uniform vec3 uPC[' + NL + ']; uniform vec4 uHL; uniform vec4 uHD;',
@@ -90,7 +92,7 @@
         '  else if (vK.x < 2.5) { float h = clamp(body * 1.18 - vK.y * vK.z * 0.92 + n2.y * 0.10, 0.0, 1.0); vec3 fire = (vec3(1.5, 0.22, 0.02) * smoothstep(0.03, 0.40, h) + vec3(2.7, 0.98, 0.10) * smoothstep(0.32, 0.86, h) + vec3(3.4, 2.7, 1.5) * smoothstep(0.55, 0.95, h) * smoothstep(0.15, 0.0, vK.y)) * uFire; float sm = 1.0 - smoothstep(0.03, 0.45, h); rgb = fire * (1.0 - f) + vC.rgb * lit * sm; a = mix(0.6, 1.0, sm); rgb *= d; rgb = mix(rgb, hazeC(vD) * a * d, f * sm); gl_FragColor = vec4(rgb, a * d);', OUT, ' return; }',
         '  else { rgb = vC.rgb * (lit + uSun * li * 0.3); a = smoothstep(0.3, 0.6, tx.r) * step(0.01, vC.a); } rgb = mix(rgb, hazeC(vD), f) * a; }',
         ' gl_FragColor = vec4(rgb, a);', OUT, '}'].join('\n') }));
-    PM = new T.Mesh(g, m); PM.frustumCulled = false; PM.renderOrder = 20; R.scene.add(PM);
+    PM = new T.Mesh(g, m); PM.frustumCulled = false; PM.renderOrder = 20; R.scene.add(PM); F.kit.sun = m.uniforms.uSun; F.kit.amb = m.uniforms.uAmb;
   }
   // p({ x, y, z, vx, vy, vz, life, s0, s1, r, g, b, a, drag, grav, tile, mode, look, rot, spin, stretch, fade, floor, wind, cool })
   // (a throw of water has a foot and a top: unless told otherwise it stands on the screen the way it flies)
@@ -195,8 +197,8 @@
       fragmentShader: ['varying vec3 vP; varying vec3 vN; varying vec3 vO; varying vec3 vC; varying vec3 vW; varying vec3 vA; varying vec2 vS; uniform sampler2D tNoise; uniform float uT;', HAZE, SEE,
         'void main(){ vec3 d = normalize(vP), n = normalize(vA); if (dot(d, vN) > 0.0) discard; float K = 1.0 + vS.x * vS.x, dn = dot(d, n), on = dot(vO, n), A = 1.0 - K * dn * dn, B = dot(vO, d) - K * on * dn;',   // everything in lengths of the beam
         ' float s = A > 1e-4 ? max(0.0, -2.0 * B / A) : 9.0; if (dn > 1e-3) s = min(s, (1.0 - on) / dn); s = min(s, 2.0); s = min(s, max(0.0, solid() / max(-(viewMatrix * vec4(d, 0.0)).z, 0.05) - length(vP)) / vS.y); float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5), sum = 0.0;',
-        ' for (int i = 0; i < 8; i++) { vec3 q = vO + d * s * (float(i) + 0.15 + 0.7 * j) / 8.0; float a = clamp(dot(q, n), 0.001, 1.0), r2 = max(0.0, dot(q, q) - a * a) / (vS.x * vS.x * a * a); float e = max(0.0, 1.0 - r2); sum += e * sqrt(e) * (1.0 - a) * (1.0 - a) / (a * a + 0.05 * a + 0.004); }',
-        ' float wd = smoothstep(0.10, 0.24, vS.x), k = sum / 8.0 * s / vS.x * 0.17 * (1.0 - (dn > 0.0 ? mix(0.93, 0.80, wd) * smoothstep(0.60, 0.98, dn) : 0.60 * (1.0 - wd) * smoothstep(0.70, 0.99, -dn))); k = k / (1.0 + k * 0.95); float w = texture2D(tNoise, vW.xz * 0.021 + vec2(uT * 0.013, vW.y * 0.03)).r; vec3 c = vC * k * (0.55 + 0.9 * w) * (1.0 - hazeF(vP) * 0.5); float m = max(c.r, max(c.g, c.b)); if (m > 0.34) c *= (0.34 + (m - 0.34) / (1.0 + (m - 0.34) * 3.6)) / m; gl_FragColor = vec4(c, 0.0);', OUT, '}'].join('\n') }));   // (however strong the lamp, you can see through its light: past a third it grows slowly, and never to white)
+        ' for (int i = 0; i < 8; i++) { vec3 q = vO + d * s * (float(i) + 0.15 + 0.7 * j) / 8.0; float a = clamp(dot(q, n), 0.001, 1.0), r2 = max(0.0, dot(q, q) - a * a) / (vS.x * vS.x * a * a); float e = max(0.0, 1.0 - r2); float o = 1.0 - a; sum += e * sqrt(e) * o * o * smoothstep(0.0, 0.75, o) / (a * a + 0.05 * a + 0.004); }',
+        ' float wd = smoothstep(0.10, 0.24, vS.x), k = sum / 8.0 * s / vS.x * 0.17 * (1.0 - (dn > 0.0 ? mix(0.93, 0.80, wd) * smoothstep(0.60, 0.98, dn) : 0.60 * (1.0 - wd) * smoothstep(0.70, 0.99, -dn))); k *= 1.0 - 0.97 * (1.0 - wd) * smoothstep(0.950, 0.9990, dn); k = k / (1.0 + k * 0.95); float w = texture2D(tNoise, vW.xz * 0.021 + vec2(uT * 0.013, vW.y * 0.03)).r; vec3 c = vC * k * (0.55 + 0.9 * w) * (1.0 - hazeF(vP) * 0.5); float m = max(c.r, max(c.g, c.b)); if (m > 0.34) c *= (0.34 + (m - 0.34) / (1.0 + (m - 0.34) * 3.6)) / m; gl_FragColor = vec4(c, 0.0);', OUT, '}'].join('\n') }));   // (whoever looks along a long beam from beside its lamp sees it run out, not end in a ball; and however strong the lamp, you can see through its light: past a third it grows slowly, and never to white)
     CMX = new T.Mesh(g, m); CMX.frustumCulled = false; CMX.renderOrder = 19; R.scene.add(CMX);
   }
   // c = F.cone({ pos, dir (Vector3s, kept by reference), len, spread (radius per metre), col [r,g,b], k }); c.k = 0 hides it; F.drop(c)

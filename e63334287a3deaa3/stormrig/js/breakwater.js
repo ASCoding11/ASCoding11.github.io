@@ -303,6 +303,13 @@
   BW.buckets = function (run) {
     var X = this.proto.extra.chain; if (!X) return; var c = this.cx || (this.cx = { o: V().fromArray(X.o), d: V().fromArray(X.d), n: V().fromArray(X.n), z: V() }); c.z.crossVectors(c.d, c.n); var per = 2 * X.len + 2 * Math.PI * X.r, r = X.r; for (var i = 0; i < X.count; i++) { var s = ((i / X.count * per + run) % per + per) % per, b = this.by['bucket' + (i || '')]; if (!b.on) continue; if (s < X.len) { a0.copy(c.o).addScaledVector(c.d, s).addScaledVector(c.n, r); a1.copy(c.d); a2.copy(c.n); } else if (s < X.len + Math.PI * r) { var a = (s - X.len) / r; a2.copy(c.n).multiplyScalar(Math.cos(a)).addScaledVector(c.d, Math.sin(a)); a1.copy(c.d).multiplyScalar(Math.cos(a)).addScaledVector(c.n, -Math.sin(a)); a0.copy(c.o).addScaledVector(c.d, X.len).addScaledVector(a2, r); } else if (s < 2 * X.len + Math.PI * r) { a0.copy(c.o).addScaledVector(c.d, X.len - (s - X.len - Math.PI * r)).addScaledVector(c.n, -r); a1.copy(c.d).negate(); a2.copy(c.n).negate(); } else { var e = (s - 2 * X.len - Math.PI * r) / r; a2.copy(c.n).multiplyScalar(-Math.cos(e)).addScaledVector(c.d, -Math.sin(e)); a1.copy(c.d).multiplyScalar(-Math.cos(e)).addScaledVector(c.n, Math.sin(e)); a0.copy(c.o).addScaledVector(a2, r); } b.pos.copy(a0); a3.crossVectors(a1, a2); b.rot.setFromRotationMatrix(m4.makeBasis(a1, a2, a3)); }
   };
+  // the edges the sea runs off when it has come up: over the rail to both sides, along the keel, off the platform it stands on and the arms
+  var EDGES = []; [-1, 1].forEach(function (s) {
+    var rail = [[-6.6, 3.1], [-4.4, 3.6], [-1.8, 3.9], [.8, 3.9], [3.2, 3.5], [5.4, 2.6], [7.8, 1.6], [9.6, .7]]; for (var i = 0; i < 7; i++) { var p = rail[i], q = rail[i + 1]; EDGES.push({ plate: 'hull', a: V(s * p[1], i < 5 ? 16.5 : 16.9, p[0] - .15), b: V(s * q[1], i < 4 ? 16.5 : 16.9, q[0] + .15), out: V(s * (2.2 + (i % 3) * .5), 0, i > 4 ? .8 : 0), dry: 3.4 + (i * 7 % 4) }); }
+    EDGES.push({ plate: 'hips', a: V(s * 3.6, 9.5, -2.8), b: V(s * 3.6, 9.5, 2.0), out: V(s * .7, 0, 0), dry: 6 });
+    var arm = s > 0 ? 'arm_l' : 'arm_r', fore = s > 0 ? 'fore_l' : 'fore_r'; EDGES.push({ plate: arm, a: V(s * 5.6, 14.4, -.4), b: V(s * 7.6, 11.2, .6), out: V(s * .3, 0, .5), dry: 4 }, { plate: fore, a: V(s * 7.4, 9.6, 2.0), b: V(s * 7.0, 8.0, 6.4), out: V(s * .5, 0, .2), dry: 5 });
+  });
+  EDGES.push({ plate: 'hull', a: V(0, 11.6, -6.4), b: V(0, 11.6, -.6), out: V(0, 0, -.3), dry: 8 }, { plate: 'hull', a: V(0, 11.6, -.4), b: V(0, 11.9, 6.6), out: V(0, 0, .3), dry: 7 }, { plate: 'hips', a: V(-3.4, 9.4, 2.1), b: V(3.4, 9.4, 2.1), out: V(0, 0, .7), dry: 5 });
   function bowOnly(p) { return p.name === 'bow' || p.name === 'hull'; }
   BW.glowing = function (dt) {
     var L = this.L, U = this.U.uGlow.value, me = this, on = L.on == null ? 1 : L.on, tell = L.m === 'tell' ? M.sat(L.t / 1.1) : 0, burn = L.m === 'burn' ? 1 : 0, sp = this.spark || 0, i; if (this.by.light.on) this.pt('light', LAMP, L.p); L.k = burn; U[0].w = (1.5 + 2.2 * tell + 6 * burn + 1.4 * (L.hot || 0)) * on; U[0].y = .74 - .3 * M.sat(L.hot || 0); U[1].w = (1.4 + 3.4 * sp + .5 * Math.sin(this.t * 13)) * (this.mode === 'dead' ? .2 : 1);
@@ -311,7 +318,7 @@
     ['l', 'r'].forEach(function (k, j) { var a = me.arms[k], h = me.eyes[j]; h.k = a.alive && me.awake ? .5 + .5 * Math.sin(me.t * 4.2 + j) + M.sat(1 - (a.weak.hurtT || 9) * 3) : 0; if (a.alive) h.pos.copy(a.weak.c).addScaledVector(a0.set(a.side, .2, .5).transformDirection(me.group.matrixWorld), 2.9); a.weak.hurtT = (a.weak.hurtT || 9) + dt; });
     // smoke from what is hurt, and the sea still running off it
     if (dt > 0) this.weak.forEach(function (w, j) { var k = w.tag === 'arm' && !w.alive ? 1 : w.alive ? M.sat(1 - w.hp / w.max * 1.7) : 0; if (k && w.tag !== 'mast' && Math.random() < dt * 9 * k) { F.puff(w.c.x, w.c.y + 1, w.c.z, 1, { s0: 1.2, s1: 7, speed: 1.6, col: [.11, .105, .1], a: .7 * k, life: 2.2 }); if (Math.random() < .4) F.sparks(w.c.x, w.c.y, w.c.z, 0, 1, 0, 6, { speed: 9 }); } });
-    if (this.wet > 0 && dt > 0) for (i = 0; i < 6; i++) if (Math.random() < this.wet * (i < 3 || this.mode === 'rise' ? 1 : .3)) { this.at(b0.set(M.rnd(-3.8, 3.8), M.rnd(12.5, 17), M.rnd(-6.5, 8.5)), b1); if (b1.y > 1) F.p({ x: b1.x, y: b1.y, z: b1.z, vx: 0, vy: -4, vz: 0, life: 1.1, s0: .3, s1: 1.4, r: .75, g: .82, b: .85, a: .5 * this.wet, grav: 13, drag: .3, tile: F.TILE.SPLASH, look: 1, mode: 1, stretch: .05 }); }
+    if (!this.run) { this.run = SR.Pour(EDGES, function (e, v, out) { return me.pt(e.plate, v, out); }); if (this.wet > .5) this.run.soak(); } this.run.draw(dt);
   };
   // spray torn off the crest, most of it where the eye is
   function torn(w, h) {
@@ -334,5 +341,5 @@
         F.strip(tw, n, function (i) { var u = 1 - i / (n - 1); return (j ? 2.4 : .8) * (.5 + k) * (.06 + .94 * Math.min(1, u * u * 4)); }, j ? [.35, .7, 1.9] : [2, 3, 5.6], function (i) { return (j ? .5 : .9) * (.35 + .65 * Math.min(1, (1 - i / (n - 1)) * 5)); }, j ? 0 : 3); }
       F.glow(f.x, f.y, f.z, .55 + .55 * k, [1.2, 1.9, 3.6], .035, .8); }
   };
-  BW.bye = function () { if (this.off) this.off(); [this.cone, this.halo].concat(this.tips, this.eyes).forEach(function (h) { F.drop(h); }); R.scene.remove(this.lk); this.lk.dispose(); if (this.lump && this.lump.parent) this.lump.parent.remove(this.lump); var P = G.player; if (P && this.mode === 'held') { P.frozen = P.grip = false; P.auto = null; } };
+  BW.bye = function () { if (this.off) this.off(); if (this.run) this.run.end(); [this.cone, this.halo].concat(this.tips, this.eyes).forEach(function (h) { F.drop(h); }); R.scene.remove(this.lk); this.lk.dispose(); if (this.lump && this.lump.parent) this.lump.parent.remove(this.lump); var P = G.player; if (P && this.mode === 'held') { P.frozen = P.grip = false; P.auto = null; } };
 })();

@@ -10,7 +10,8 @@ triangles, and what it looks like. What they cannot: frame rate on a real laptop
 * `war.js` fists for it: `Bot.war = 1` fights whoever is near, `Bot.march = 1` walks to the goal marker. `Bot.ev` is a log.
 * `whole.js` plays whole chapters one after another, from the title to the end cards, and says where it got stuck:
   `PORT=8080 node tests/whole.js 1 5 low` (first chapter, last chapter, quality; then `1` to skip scenes, and a folder for
-  pictures). `KILL=1` knocks the player out at every goal, `PHONE=1` plays on a phone held sideways, `PHONE=390x844` upright.
+  pictures). `KILL=1` knocks the player out at every goal, `LATE=4` skips every scene after four seconds of it and `LATE=any1` (`any2` ...) each at some other moment (run a few of them after
+  changing a scene: what it had set going may meet things that are gone), `PHONE=1` plays on a phone held sideways, `PHONE=390x844` upright.
   `DIFF=hard` sets the difficulty, `FLASH=0` turns flashes off, `NIGHT=3 … patrol patrol` plays that night of Patrol, `OPEN=1 … 1 1` begins with the flight that
   opens a new game, `HOOK=file.js` loads a script of your own into the page (to count or log something for a whole chapter). Run it before every change that touches the game itself.
 * `camera.js` counts how often the camera jumps or sticks to the player's back, goal by goal: `HOOK=tests/camera.js PORT=8080 node tests/whole.js 2 2 low`.
