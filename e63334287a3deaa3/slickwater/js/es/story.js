@@ -16,7 +16,7 @@
     'Drive the way Walter wrote down': 'Haz el recorrido que dejó escrito Walter',
     'First past City Hall. It says to honk: H.': 'Primero frente al Ayuntamiento. Dice que toques la bocina: H.',
     'First past City Hall. It says to honk.': 'Primero frente al Ayuntamiento. Dice que toques la bocina.',
-    'Down Broadway, then left to the Seaport': 'Baja por Broadway y ve al Seaport',
+    'Down Broadway, then left to the Seaport': 'Baja por Broadway, al Seaport',
     'Past the Woolworth Building. Hats off. Not too fast: you are being followed, nicely.': 'Frente al Woolworth, sin sombrero. No corras.',
     'Up South Street': 'Sube por South Street',
     'Under the raised road, with the windows down.': 'Debajo de la autopista elevada, con las ventanas abajo.',
