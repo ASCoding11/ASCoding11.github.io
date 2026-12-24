@@ -1,0 +1,50 @@
+list: y_lf_fold
+# Name something you fold
+
+[said]
+Paper
+Clothes
+Shirt
+--- 3
+Blanket
+Towel
+Pants
+Napkin
+Socks
+Sheets
+Chair
+--- 10
+Origami
+Paper airplane
+Letter
+Arms
+Jeans
+Card
+Money
+Tortilla
+Underwear
+Map
+Pizza
+Hands
+Sweater
+Newspaper
+Tablecloth
+Box
+Note
+Phone
+Poker hand
+
+[lure]
+Washcloth
+Quilt
+Umbrella
+Lawn chair
+Wrapping paper
+
+[gem]
+Fitted sheet
+Omelet
+Dumpling
+American flag
+Egg whites
+Paper crane

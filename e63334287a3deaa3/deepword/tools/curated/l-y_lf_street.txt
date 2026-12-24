@@ -1,0 +1,52 @@
+list: y_lf_street
+# Name something you'd see on a city street
+
+[said]
+Cars
+People
+Buildings
+--- 3
+Buses
+Traffic lights
+Taxis
+Stop sign
+Signs
+Trash
+Bikes
+--- 10
+Stores
+Sidewalk
+Dogs
+Street lights
+Trash can
+Pigeons
+Trees
+Crosswalk
+Fire hydrant
+Skyscrapers
+Homeless people
+Restaurants
+Trucks
+Food trucks
+Police
+Rats
+Motorcycle
+Parking meters
+Hot dog stand
+Lights
+--- 30
+
+[lure]
+Potholes
+Ambulance
+Billboard
+Crossing guard
+Graffiti
+
+[gem]
+Manhole cover
+Street performer
+Mailbox
+Scaffolding
+Parking ticket
+Newspaper box

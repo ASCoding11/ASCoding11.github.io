@@ -1,0 +1,52 @@
+list: y_lf_firestation
+# Name something you'd find at a fire station
+
+[said]
+Fire truck
+Firefighters
+Hose
+--- 3
+Pole
+Dog
+Helmets
+Axe
+Ladder
+Water
+Boots
+--- 10
+Fire extinguisher
+Uniforms
+Alarm
+Beds
+Oxygen tanks
+Masks
+Ambulance
+Gloves
+Kitchen
+Phone
+Fire hydrant
+TV
+Couch
+Food
+Lockers
+Radio
+Tools
+Garage
+People
+Coats
+--- 30
+
+[lure]
+Flashlight
+Crowbar
+Gym
+American flag
+Map
+
+[gem]
+Jaws of Life
+Brass pole
+Turnout gear
+Thermal camera
+Halligan bar
+Dispatcher

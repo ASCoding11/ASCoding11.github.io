@@ -1,0 +1,47 @@
+list: y_sc_devicemodels
+# Name a model of phone, tablet or computer (like the iPhone 15)
+
+[said]
+iPhone 15
+iPhone 16
+iPhone 14
+--- 3
+iPhone 13
+iPhone 11
+iPhone 12
+iPhone X
+iPhone 17
+iPad
+MacBook Pro
+--- 10
+MacBook Air
+Samsung Galaxy
+iPhone 8
+iPhone 16 Pro Max
+iPhone SE
+iPhone 7
+Chromebook
+Google Pixel
+iPhone 6
+iPad Pro
+iMac
+Samsung Galaxy S24
+iPad Air
+iPad mini
+Motorola Razr
+Nokia 3310
+BlackBerry
+iPhone 15 Pro Max
+Microsoft Surface
+Samsung Galaxy Z Flip
+--- 30
+
+[gem]
+Commodore 64
+Apple II
+ENIAC
+Raspberry Pi
+Palm Pilot
+ZX Spectrum
+Macintosh
+Sidekick

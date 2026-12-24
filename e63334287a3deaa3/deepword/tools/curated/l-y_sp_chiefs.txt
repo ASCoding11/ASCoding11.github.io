@@ -1,0 +1,43 @@
+list: y_sp_chiefs
+# Name a player who has played for the Kansas City Chiefs
+
+[said]
+Patrick Mahomes
+Travis Kelce
+Chris Jones
+--- 3
+Isiah Pacheco
+Harrison Butker
+Xavier Worthy
+Alex Smith
+Jamaal Charles
+Clyde Edwards-Helaire
+Joe Montana
+--- 10
+JuJu Smith-Schuster
+Tyrann Mathieu
+Hollywood Brown
+Skyy Moore
+Trent McDuffie
+Tony Gonzalez
+Eric Berry
+Derrick Thomas
+Mecole Hardman
+Creed Humphrey
+Nick Bolton
+George Karlaftis
+Priest Holmes
+Sammy Watkins
+DeAndre Hopkins
+Frank Clark
+Marcus Allen
+Justin Houston
+
+[gem]
+Len Dawson
+Christian Okoye
+Willie Lanier
+Bobby Bell
+Buck Buchanan
+Chad Henne
+Dante Hall

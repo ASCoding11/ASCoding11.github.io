@@ -1,0 +1,46 @@
+list: y_ricekind
+# Name a kind of rice
+
+[said]
+white
+brown
+fried
+--- 3
+jasmine
+wild
+yellow
+spanish
+basmati
+sticky
+sushi
+--- 10
+long grain
+short grain
+black
+coconut
+cilantro lime
+rice pudding
+minute
+dirty
+chicken fried rice
+rice krispies
+rice-a-roni
+red
+uncle ben's
+steamed
+jollof
+shrimp fried rice
+pilaf
+purple
+puffed
+medium grain
+--- 30
+
+[gem]
+arborio
+forbidden
+carolina gold
+bomba
+calrose
+glutinous
+carnaroli

@@ -1,0 +1,47 @@
+list: y_unwrapfood
+# Name a food you unwrap before you eat it
+
+[said]
+candy
+burrito
+burger
+--- 3
+chocolate
+starburst
+granola bar
+gum
+popsicle
+lollipop
+sandwich
+--- 10
+hershey's kiss
+reese's
+string cheese
+jolly rancher
+ice cream sandwich
+snickers
+taco
+pop tart
+protein bar
+kit kat
+laffy taffy
+tootsie roll
+twix
+fruit roll up
+cupcake
+twinkie
+muffin
+hot dog
+wrap
+tamale
+--- 30
+
+[gem]
+ferrero rocher
+chocolate coins
+zongzi
+pasteles
+laughing cow
+onigiri
+baked potato
+andes mint

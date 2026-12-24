@@ -1,0 +1,46 @@
+list: y_w_rhbell
+# Name a word that rhymes with BELL
+
+[said]
+Shell
+Tell
+Smell
+--- 3
+Yell
+Well
+Sell
+Fell
+Spell
+Hotel
+Swell
+--- 10
+Farewell
+Gel
+Dwell
+Doorbell
+Seashell
+Motel
+Jail cell
+Retell
+Misspell
+Excel
+Taco Bell
+Nutshell
+Eggshell
+Unwell
+Oh well
+Quell
+Knell
+Rebel
+Expel
+Ne'er-do-well
+--- 30
+
+[gem]
+Carousel
+Caramel
+Gazelle
+Bombshell
+Pell-mell
+Clientele
+Oil well

@@ -1,0 +1,42 @@
+list: y_bigbirds
+# Name a really big bird
+
+[said]
+Ostrich
+Emu
+Eagle
+--- 3
+Condor
+Vulture
+Albatross
+Pelican
+Flamingo
+Penguin
+Cassowary
+--- 10
+Swan
+Turkey
+Goose
+Heron
+Crane
+Peacock
+Stork
+Hawk
+Harpy eagle
+Golden eagle
+Owl
+Rhea
+Big Bird
+Shoebill
+Toucan
+Macaw
+
+[gem]
+Kori bustard
+Marabou stork
+Steller's sea eagle
+Elephant bird
+Dalmatian pelican
+Great bustard
+Terror bird
+Southern ground hornbill

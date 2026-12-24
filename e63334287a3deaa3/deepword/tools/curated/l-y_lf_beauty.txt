@@ -1,0 +1,57 @@
+list: y_lf_beauty
+# Name something people use to look their best: makeup, hair or skin products
+
+[said]
+Lipstick
+Mascara
+Makeup
+--- 3
+Lotion
+Eyeliner
+Shampoo
+Perfume
+Foundation
+Eyeshadow
+Hair gel
+--- 10
+Lip gloss
+Blush
+Face wash
+Hairspray
+Brush
+Conditioner
+Concealer
+Nail polish
+Comb
+Deodorant
+Sunscreen
+Moisturizer
+Face mask
+Toner
+Hair dye
+Soap
+Powder
+Straightener
+Curling iron
+Chapstick
+--- 30
+
+[lure]
+Mirror
+Primer
+Bronzer
+Contour
+Hair oil
+Serum
+Highlighter
+Tweezers
+
+[gem]
+False eyelashes
+Beauty blender
+Setting spray
+Eyelash curler
+Edge control
+Pimple patches
+Press-on nails
+Self-tanner

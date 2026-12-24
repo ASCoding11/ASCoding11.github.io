@@ -1,0 +1,55 @@
+list: y_lifen_s_son
+# Name a last name that ends in -SON (like Johnson)
+
+[said]
+Johnson
+Jackson
+Wilson
+--- 3
+Anderson
+Thompson
+Robinson
+Peterson
+Harrison
+Watson
+Richardson
+--- 10
+Stevenson
+Nelson
+Jefferson
+Carson
+Henderson
+Simpson
+Gibson
+Ericson
+Williamson
+Emerson
+Davidson
+Madison
+Dawson
+Harrelson
+Ferguson
+Swanson
+Hanson
+Olson
+Tyson
+Edison
+--- 30
+
+[lure]
+Lawson
+Benson
+Mason
+Hudson
+Grayson
+Dodson
+
+[gem]
+Atkinson
+Patterson
+Hutchinson
+Dickinson
+Donaldson
+Branson
+Tennyson
+Nicholson

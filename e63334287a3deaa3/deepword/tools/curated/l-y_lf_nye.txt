@@ -1,0 +1,48 @@
+list: y_lf_nye
+# Name something you'd see or hear at a New Year's Eve party
+
+[said]
+Fireworks
+Balloons
+Confetti
+--- 3
+Music
+Noisemakers
+Food
+Party hats
+Countdown
+Dancing
+Friends
+--- 10
+Drinks
+Family
+Clock
+Ball drop
+TV
+Streamers
+Glitter
+Lights
+Kiss
+People
+Games
+Cake
+Horns
+Snacks
+Disco ball
+Sparklers
+Toast
+Glasses
+Pizza
+Singing
+--- 30
+
+[lure]
+Party poppers
+Sparkling cider
+Tiara
+Photo booth
+
+[gem]
+Twelve grapes
+Resolutions
+Black-eyed peas

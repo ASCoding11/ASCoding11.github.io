@@ -1,0 +1,42 @@
+list: y_c_heroine
+# Name a girl or woman superhero, or a female comic book character
+
+[said]
+Wonder Woman
+Black Widow
+Supergirl
+--- 3
+Captain Marvel
+Scarlet Witch
+Batgirl
+Catwoman
+Storm
+Harley Quinn
+Violet Parr
+--- 10
+Elastigirl
+Starfire
+Raven
+Gamora
+Invisible Woman
+She-Hulk
+Ms. Marvel
+Jean Grey
+Gwen Stacy
+Rogue
+Hawkgirl
+Wasp
+Shuri
+Mystique
+Poison Ivy
+Ladybug
+Blossom
+Buttercup
+Bubbles
+
+[gem]
+Squirrel Girl
+Valkyrie
+Black Canary
+She-Ra
+Batwoman

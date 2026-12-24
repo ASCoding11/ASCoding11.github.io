@@ -1,0 +1,40 @@
+list: y_malefemale
+# Name an animal where the male and the female look different
+
+[said]
+Lion
+Peacock
+Chicken
+--- 3
+Deer
+Duck
+Cow
+Cardinal
+Moose
+Turkey
+Sheep
+--- 10
+Elk
+Gorilla
+Seal
+Spider
+Goat
+Human
+Elephant
+Pheasant
+Ant
+Bee
+Orangutan
+Mandrill
+Frog
+Kangaroo
+
+[gem]
+Anglerfish
+Guppy
+Betta fish
+Eclectus parrot
+Bird of paradise
+Stag beetle
+Proboscis monkey
+Kudu

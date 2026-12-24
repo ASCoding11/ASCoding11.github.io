@@ -1,0 +1,44 @@
+prompt: 2213 | Name a science word that starts with B
+
+[said]
+biology
+bacteria
+beaker
+--- 3
+brain
+blood
+bone
+battery
+black hole
+boiling point
+Bunsen burner
+--- 10
+botany
+balance
+biome
+base
+Big Bang
+barometer
+bond
+boron
+bromine
+body
+bladder
+biodiversity
+bicep
+buoyancy
+blizzard
+basalt
+breathing
+biotic
+boil
+burner
+--- 30
+
+[gem]
+bioluminescence
+brachiosaurus
+bismuth
+brainstem
+Bernoulli's principle
+biosphere

@@ -1,0 +1,42 @@
+list: y_sc_tiny
+# Name something smaller than a grain of rice
+
+[said]
+atom
+ant
+sand
+--- 3
+cell
+germ
+bacteria
+dust
+salt
+virus
+molecule
+--- 10
+sugar
+flea
+seed
+electron
+crumb
+proton
+microbe
+pixel
+sesame seed
+tick
+freckle
+pepper
+glitter
+gnat
+pinhead
+neutron
+
+[gem]
+tardigrade
+dust mite
+quark
+pollen
+red blood cell
+plankton
+head lice
+nanobot

@@ -17,7 +17,8 @@
  *                   mangos credited, and status 'mismatch' when the amount paid didn't match the pack (nothing credited),
  *                   'unclaimed' (paid, but not through our own checkout, e.g. a Payment Link, or in the other Stripe
  *                   mode: nothing credited, the owners decide by hand), 'refunded' / 'partly-refunded' / 'disputed'
- *                   (refunded = cents refunded, dispute = Stripe's dispute status, clawed = mangos taken back)
+ *                   (refunded = cents refunded, dispute = Stripe's dispute status, clawed = mangos taken back); an item's
+ *                   (kind 'item') says 'credited', 'duplicate' or the same refund words, and taken while it is taken away
  *
  * Every change is one Firestore transaction (read the wallet, check, debit, grant, write the ledger), retried when
  * Firestore says another request changed the same wallet first, so double clicks and concurrent requests can't
@@ -32,10 +33,12 @@
  * Prices an owner has changed on the admin page's Pricing tab (live prices, functions/_prices.js) are charged instead of
  * the catalogue's, and sent with every wallet state (prices) so the pages show them. A buy or gift may say the price the
  * page showed (expect, whole mangos): if the price has gone up since, nothing is charged (409 price, with the new prices).
+ * While Cloudflare holds a Stripe TEST key, only captains can start a Checkout or be credited (mayPay): test cards are
+ * free, and what they buy would still be there once the live key is set.
  * Captains are never charged, own everything and are never paid refunds or rewards. While wallet.js's
  * PAYMENTS.enabled is false (CATALOG.PUBLIC), only captains may use any of this: the live captains' preview.
  */
-import { DOCS, FS, googleToken, googleUser, json, cors, readBody, underLimit, stripe } from './_lib.js';
+import { DOCS, FS, SKU_RE, googleToken, googleUser, json, cors, readBody, underLimit, stripe } from './_lib.js';
 import { CATALOG } from './_catalog.js';
 import { OWNERS } from './_captains.js';
 import { NAMEFILTER } from './_namefilter.js';
@@ -62,6 +65,9 @@ export function isCaptain(uid) { return OWNERS.indexOf(uid) >= 0; }
 export function allowed(uid) { return !!CATALOG.PUBLIC || isCaptain(uid); }
 // True while Cloudflare holds a Stripe test key (sandbox: no real money). The key itself never leaves the server.
 export function testMode(env) { return /^(sk|rk)_test_/.test(String((env && env.STRIPE_SECRET_KEY) || '')); }
+// Who may pay (start a Checkout) and be credited for it: with a test key only captains, whatever PAYMENTS.enabled says.
+// Anyone can type Stripe's test card, and emeralds or items got with it would be kept when the live key goes in.
+export function mayPay(env, uid) { return isCaptain(uid) || !testMode(env); }
 
 // ---------- Firestore values ----------
 export function enc(v) {
@@ -177,7 +183,7 @@ function int(v) { return typeof v === 'number' && Number.isSafeInteger(v); }
 function clean(d, now) {
   if (!d) return null;
   const w = blank(now);
-  // The balance can be below zero after a refund or chargeback took mangos back (see reverseEmeralds).
+  // The balance can be below zero after a refund or chargeback took mangos back (see reversePayment).
   if (int(d.balance) && d.balance >= -MAX_BAL) w.balance = d.balance;
   // Items the catalogue no longer lists are kept (a renamed or removed item must not silently vanish from a wallet).
   if (d.owned && typeof d.owned === 'object') for (const k of Object.keys(d.owned)) if (k.length <= 80) w.owned[k] = int(d.owned[k]) ? d.owned[k] : now;
@@ -434,6 +440,7 @@ export async function creditEmeralds(env, s, at) {
   const uid = String(md.uid || '');
   if (!E || !/^[A-Za-z0-9_]{1,200}$/.test(String(s.id || ''))) return { skipped: 'not an emerald pack' };
   if (md.kind !== 'emeralds' || !UID_RE.test(uid)) return recordUnclaimed(env, s, at, 'not from our checkout');
+  if (!mayPay(env, uid)) return recordUnclaimed(env, s, at, 'test payment');
   // Exactly the pack's price must have been paid, in its own currency (dollars). With Stripe's Adaptive Pricing a player
   // abroad pays in their own currency: a session made since 30 March 2025 still has our amount and currency at the top
   // (theirs is in presentment_details), but an older Stripe API version shows theirs at the top and ours in
@@ -446,13 +453,41 @@ export async function creditEmeralds(env, s, at) {
     if (await get(op)) return { writes: [], result: { already: true } };
     const order = { uid, sku, amount: int(s.amount_total) ? s.amount_total : 0, currency: String(s.currency || ''),
       email: (s.customer_details && s.customer_details.email) || s.customer_email || '', created: at, kind: 'emeralds',
-      pi: typeof s.payment_intent === 'string' ? s.payment_intent : '' };
+      pi: typeof s.payment_intent === 'string' ? s.payment_intent : '', livemode: !!s.livemode };
     if (!paidOk) return { writes: [put(op, Object.assign(order, { status: 'mismatch', mangos: 0 }), true)], result: { refused: 'amount' } };
     const w = clean(await get(docPath('wallets', uid)), at) || blank(at), m = E.emeralds * MPE, writes = [];
     w.balance = Math.min(MAX_BAL, w.balance + m); w.updated = at;
     line(w, uid, at, m, 'Bought ' + E.name + ' (' + E.emeralds.toLocaleString('en-US') + ' emeralds)', s.id, 'emeralds', writes, 'stripe_' + s.id);
     writes.unshift(put(docPath('wallets', uid), w), put(op, Object.assign(order, { status: 'credited', mangos: m }), true));
     return { writes, result: { credited: m } };
+  });
+}
+
+// ---------- Item-shop purchases (a sku that isn't an emerald pack) ----------
+// The whole entitlements document is never rewritten: only this sku's field is set, or (no value) removed.
+function setItem(uid, sku, at) {
+  const items = at === null ? {} : { [sku]: enc(at) };
+  return { update: { name: DOCS + '/entitlements/' + encodeURIComponent(uid), fields: { items: { mapValue: { fields: items } } } }, updateMask: { fieldPaths: ['items.' + sku] } };
+}
+// A paid Checkout for an item: gives it once per Checkout session. The order is read and written in the same transaction,
+// so a repeated webhook (Stripe can resend one for weeks) finds it and does nothing: it can't hand back an item that a
+// refund or chargeback has since taken away. Paid for twice (two tabs): the second order is marked 'duplicate' and gives
+// nothing, for the owners to refund; refunding it leaves the item alone.
+export async function creditItem(env, s, at) {
+  const md = s.metadata || {}, uid = String(md.uid || ''), sku = String(md.sku || '');
+  if (!/^[A-Za-z0-9_]{1,200}$/.test(String(s.id || ''))) return { skipped: 'no session id' };
+  if (!UID_RE.test(uid) || !SKU_RE.test(sku)) return recordUnclaimed(env, s, at, 'no player or item');
+  if (!mayPay(env, uid)) return recordUnclaimed(env, s, at, 'test payment');
+  return transact(env, async get => {
+    const op = docPath('orders', s.id);
+    if (await get(op)) return { writes: [], result: { already: true } };
+    const items = ((await get(docPath('entitlements', uid))) || {}).items, dup = !!items && has(items, sku);
+    const order = { uid, sku, kind: 'item', status: dup ? 'duplicate' : 'credited', amount: int(s.amount_total) ? s.amount_total : 0, currency: String(s.currency || ''),
+      email: (s.customer_details && s.customer_details.email) || s.customer_email || '', created: at,
+      pi: typeof s.payment_intent === 'string' ? s.payment_intent : '', livemode: !!s.livemode };
+    const writes = [put(op, order, true)];
+    if (!dup) writes.push(setItem(uid, sku, at));
+    return { writes, result: dup ? { duplicate: sku } : { granted: sku } };
   });
 }
 
@@ -480,31 +515,55 @@ export async function recordUnclaimed(env, s, at, reason) {
 // late or out-of-order event changes nothing twice, a won dispute gives the mangos back, and the balance may go
 // below zero (the wallet then can't buy, open chests or send gifts until topped up). A refund that arrives before
 // the purchase was credited writes the order first, so the purchase is never credited afterwards.
+// An item (creditItem) is taken away while a dispute is open or lost, or once all of its price is refunded, and comes back
+// when the dispute is won. A partial refund leaves it.
 const DISPUTE_FREE = ['won', 'warning_closed'];
-export async function reverseEmeralds(env, ev, at, fetchFn) {
+// Puts a refund or dispute event into the order: refunded (the most seen, so late events change nothing), charged (the
+// charge's own total, in the currency of amount_refunded: a player abroad may have paid in theirs, see creditEmeralds), and
+// the newest dispute status. -> { disputed, amt (what was charged; 0: not known), refunded (at most amt) }
+function noteReversal(order, o, isDispute, evAt) {
+  if (!isDispute) {
+    order.refunded = Math.max(int(order.refunded) ? order.refunded : 0, int(o.amount_refunded) ? o.amount_refunded : 0);
+    if (int(o.amount) && o.amount > 0) order.charged = o.amount;
+  }
+  else if (!int(order.disputeAt) || evAt >= order.disputeAt) { order.dispute = String(o.status || 'needs_response').slice(0, 30); order.disputeAt = evAt; }
+  const amt = int(order.charged) && order.charged > 0 ? order.charged : int(order.amount) && order.amount > 0 ? order.amount : 0;
+  return { disputed: !!order.dispute && DISPUTE_FREE.indexOf(order.dispute) < 0, amt, refunded: Math.min(order.refunded || 0, amt) };
+}
+function reverseItem(env, s, o, isDispute, evAt, at, pi) {
+  const uid = String(s.metadata.uid), sku = String(s.metadata.sku);
+  return transact(env, async get => {
+    const op = docPath('orders', s.id), found = await get(op), writes = [];
+    // Never credited to this player (unclaimed, or paid twice): there is nothing to take away.
+    if (found && (found.status === 'unclaimed' || found.status === 'duplicate')) return { writes, result: { skipped: found.status } };
+    const order = found || { uid, sku, kind: 'item', status: 'reversed', amount: int(s.amount_total) ? s.amount_total : 0, currency: String(s.currency || ''), created: at, pi };
+    const r = noteReversal(order, o, isDispute, evAt), gone = r.disputed || (r.amt > 0 && r.refunded >= r.amt);
+    // Nothing given yet and nothing to take: leave no order behind, or the purchase could never be given.
+    if (!found && !gone) return { writes, result: { taken: false } };
+    if (gone && !order.taken) { if (found) writes.push(setItem(uid, sku, null)); order.taken = true; }
+    else if (!gone && order.taken) { writes.push(setItem(uid, sku, int(order.created) ? order.created : at)); order.taken = false; }
+    order.status = r.disputed ? 'disputed' : gone ? 'refunded' : order.refunded > 0 ? 'partly-refunded' : 'credited';
+    writes.unshift(put(op, order));
+    return { writes, result: { taken: !!order.taken } };
+  });
+}
+export async function reversePayment(env, ev, at, fetchFn) {
   const o = (ev.data && ev.data.object) || {}, isDispute = /^charge\.dispute\./.test(ev.type);
   const pi = typeof o.payment_intent === 'string' ? o.payment_intent : (o.payment_intent && o.payment_intent.id) || '';
   if (!/^pi_[A-Za-z0-9_]{1,200}$/.test(pi)) return { skipped: 'no payment intent' };
   const list = await stripe(env, 'GET', 'checkout/sessions', { payment_intent: pi, limit: 1 }, fetchFn);
   const s = list && list.data && list.data[0], md = (s && s.metadata) || {};
   const sku = String(md.sku || ''), E = has(CATALOG.EMERALDS, sku) ? CATALOG.EMERALDS[sku] : null, uid = String(md.uid || '');
-  if (!s || !E || md.kind !== 'emeralds' || !UID_RE.test(uid) || !/^[A-Za-z0-9_]{1,200}$/.test(String(s.id || ''))) return { skipped: 'not an emerald pack' };
   const evAt = int(ev.created) ? ev.created * 1000 : at;
+  if (s && !E && !md.kind && !s.payment_link && UID_RE.test(uid) && SKU_RE.test(sku) && /^[A-Za-z0-9_]{1,200}$/.test(String(s.id || ''))) return reverseItem(env, s, o, isDispute, evAt, at, pi);
+  if (!s || !E || md.kind !== 'emeralds' || !UID_RE.test(uid) || !/^[A-Za-z0-9_]{1,200}$/.test(String(s.id || ''))) return { skipped: 'not an emerald pack' };
   return transact(env, async get => {
     const op = docPath('orders', s.id), writes = [];
     const order = (await get(op)) || { uid, sku, kind: 'emeralds', status: 'reversed', mangos: 0, created: at, pi,
       amount: int(s.amount_total) ? s.amount_total : 0, currency: String(s.currency || '') };
     order.clawed = int(order.clawed) ? order.clawed : 0;
-    if (!isDispute) {
-      order.refunded = Math.max(int(order.refunded) ? order.refunded : 0, int(o.amount_refunded) ? o.amount_refunded : 0);
-      // The share is worked out against the charge's own total, which is in the same currency as amount_refunded (a player
-      // abroad may have paid in their own currency; see creditEmeralds). The session's amount is the fallback.
-      if (int(o.amount) && o.amount > 0) order.charged = o.amount;
-    }
-    else if (!int(order.disputeAt) || evAt >= order.disputeAt) { order.dispute = String(o.status || 'needs_response').slice(0, 30); order.disputeAt = evAt; }
-    const m = int(order.mangos) && order.mangos > 0 ? order.mangos : 0, amt = int(order.charged) && order.charged > 0 ? order.charged : int(order.amount) && order.amount > 0 ? order.amount : 0;
-    const disputed = !!order.dispute && DISPUTE_FREE.indexOf(order.dispute) < 0;
-    const share = disputed ? m : amt ? Math.min(m, Math.ceil(m * Math.min(order.refunded || 0, amt) / amt)) : 0;
+    const { disputed, amt, refunded } = noteReversal(order, o, isDispute, evAt), m = int(order.mangos) && order.mangos > 0 ? order.mangos : 0;
+    const share = disputed ? m : amt ? Math.min(m, Math.ceil(m * refunded / amt)) : 0;
     const delta = share - order.clawed;
     if (delta && order.uid) {
       const w = clean(await get(docPath('wallets', order.uid)), at) || blank(at);

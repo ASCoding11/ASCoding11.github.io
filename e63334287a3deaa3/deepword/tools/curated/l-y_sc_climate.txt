@@ -1,0 +1,47 @@
+list: y_sc_climate
+# Name a word about climate, the environment or saving nature
+
+[said]
+global warming
+climate change
+recycling
+--- 3
+pollution
+carbon dioxide
+trees
+ocean
+greenhouse gas
+rainforest
+solar power
+--- 10
+ozone layer
+endangered species
+animals
+plants
+trash
+ice caps
+deforestation
+weather
+oil
+plastic
+fossil fuels
+temperature
+earth
+water
+compost
+ecosystem
+habitat
+polar bears
+litter
+wind power
+--- 30
+
+[gem]
+carbon footprint
+biodiversity
+permafrost
+El Niño
+sustainability
+conservation
+coral bleaching
+wetlands

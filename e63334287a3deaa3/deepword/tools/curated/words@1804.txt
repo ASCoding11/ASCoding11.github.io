@@ -1,0 +1,8 @@
+prompt: 1804 | Name a four-letter word that ends in K (like DUCK)
+
+[gem]
+wonk
+bask
+perk
+sulk
+lurk

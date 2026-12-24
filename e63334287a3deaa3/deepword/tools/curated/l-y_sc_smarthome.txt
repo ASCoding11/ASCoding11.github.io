@@ -1,0 +1,47 @@
+list: y_sc_smarthome
+# Name something in a house that can be "smart" (run by an app or by your voice)
+
+[said]
+TV
+lights
+thermostat
+--- 3
+doorbell
+speaker
+refrigerator
+Alexa
+vacuum
+phone
+door lock
+--- 10
+security camera
+oven
+garage door
+washing machine
+alarm
+computer
+microwave
+watch
+dryer
+plug
+fan
+blinds
+coffee maker
+heater
+air conditioner
+dishwasher
+toilet
+tablet
+Google Home
+Christmas lights
+--- 30
+
+[gem]
+sprinklers
+pet feeder
+mattress
+litter box
+baby monitor
+air purifier
+bird feeder
+scale

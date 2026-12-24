@@ -1,0 +1,47 @@
+list: y_sp_stadsong
+# Name a song or chant you hear at a sports game
+
+[said]
+We Will Rock You
+Sweet Caroline
+Seven Nation Army
+--- 3
+We Are the Champions
+Take Me Out to the Ball Game
+The Star-Spangled Banner
+Eye of the Tiger
+Thunderstruck
+Let's go chant
+Defense chant
+--- 10
+YMCA
+Crazy Train
+Cotton Eye Joe
+Waka Waka
+Don't Stop Believin'
+Enter Sandman
+Chicken Dance
+Ole Ole Ole
+Charge
+Jump Around
+Sirius
+Baby Shark
+Cha Cha Slide
+Turn Down for What
+Who Let the Dogs Out
+Macarena
+Lose Yourself
+Space Jam
+Welcome to the Jungle
+USA chant
+--- 30
+
+[gem]
+Zombie Nation
+You'll Never Walk Alone
+Mr. Brightside
+Song 2
+Jump
+Rock and Roll All Nite
+Mexican Hat Dance
+Get Ready for This

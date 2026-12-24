@@ -43,7 +43,9 @@
     10: { jacket: '#c08a22', trousers: '#15110c', lapel: '#15110c', bow: '#15110c', shirt: '#fffaf0', pat: 5, pc: '#ffe08a', lap: 0.9, metal: 1 },
     // earned
     61: { jacket: '#aeb6bf', trousers: '#969faa', lapel: '#c9d0d7', tie: '#e9edf1', shirt: '#59626d', pat: 1, pc: '#dfe5eb', shoe: '#6d747c' },
-    62: { jacket: '#16171b', trousers: '#121317', lapel: '#7a1420', tie: '#a01c2a', shirt: '#1e1f24', pat: 5, pc: '#4a1018', lap: 0.9, sheen: '#7a1420' }
+    62: { jacket: '#16171b', trousers: '#121317', lapel: '#7a1420', tie: '#a01c2a', shirt: '#1e1f24', pat: 5, pc: '#4a1018', lap: 0.9, sheen: '#7a1420' },
+    63: { jacket: '#59613a', trousers: '#4a5132', tie: '#e9cf3f', shirt: '#fbf8ea', shoe: '#4a3018' },
+    64: { jacket: '#87402a', trousers: '#e9e4d8', lapel: '#763622', tie: '#20304a', shirt: '#fdfaf2', shoe: '#3a2416' }
   };
   // where the parts are on the agent's picture, as boxes [u0, v0, u1, v1] (v down); see the header
   var REGIONS = { tie: [0.236, 0.858, 0.41, 1], trousersL: [-0.1, -0.1, 0.192, 0.443], trousersR: [0.47, -0.1, 0.67, 0.443], lapelL: [0.228, 0.175, 0.2585, 0.492], lapelR: [0.4085, 0.175, 0.439, 0.492] };
@@ -145,7 +147,8 @@
     6: { shape: 'way', frame: ['#16171b', 0.3, 0.2], lens: ['#c81f8e', '#ffb02e'], mirror: 1 },
     7: { shape: 'way', frame: ['#f2b632', 0.2, 1], thick: 1.35, lens: ['#120a06', '#7a4a1c'], mirror: 0.4 },
     61: { shape: 'avi', frame: ['#1b1c20', 0.35, 0.8], lens: ['#e07a08', '#ffd25a'], mirror: 0.5 },
-    62: { shape: 'round', frame: ['#f4f6f8', 0.25, 0.1], thick: 2.4, lens: ['#b9c4cf', '#f2f7fb'], mirror: 0.8 }
+    62: { shape: 'round', frame: ['#f4f6f8', 0.25, 0.1], thick: 2.4, lens: ['#b9c4cf', '#f2f7fb'], mirror: 0.8 },
+    63: { shape: 'round', frame: ['#c01f2b', 0.22, 0.05], thick: 2.2, lens: ['#1c2a33', '#6f8b96'] }
   };
   var glassGeo = {}, glassMat = {}, HEAD = 0;
   function rimPts(S, sx, grow) {
@@ -200,34 +203,35 @@
   var FIN = {
     1: { metal: ['#c3c8cd', 0.34, 0.95], brush: 1 },
     2: { metal: ['#24457f', 0.4, 0.55], wood: ['#132340', 0.6, 0.1] },
-    3: { metal: ['#24272b', 0.5, 0.85], wood: ['#8a5228', 0.38, 0], grain: '#3a1c0b' },
+    3: { metal: ['#24272b', 0.5, 0.85], wood: ['#5f3b22', 0.38, 0], grain: '#24110a' },
     4: { metal: ['#c9cdd2', 0.3, 0.95], cut: '#25282c', wood: ['#1a1b1e', 0.5, 0.1] },
     5: { metal: ['#30343a', 0.22, 0.95], wood: ['#efe7dc', 0.16, 0.1], pearl: 1 },
     6: { metal: ['#24366e', 0.1, 1], wood: ['#0b0f1e', 0.22, 0.5], flip: '#a8d4ff' },
     7: { metal: ['#f0b02e', 0.22, 1], cut: '#4a2604', wood: ['#f3e8d0', 0.25, 0], pearl: 0.4, flip: '#fff0b8' },
     61: { metal: ['#8a5a30', 0.45, 0.9], wood: ['#3a3d2c', 0.75, 0], brush: 0.6 },
-    62: { metal: ['#0e0f12', 0.42, 0.6], cut: '#c9d3de', wood: ['#0b0c0e', 0.7, 0.1] }
+    62: { metal: ['#0e0f12', 0.42, 0.6], cut: '#c9d3de', wood: ['#0b0c0e', 0.7, 0.1] },
+    63: { metal: ['#3d7466', 0.72, 0.3], brush: 1.8, wood: ['#4a2c1a', 0.6, 0] }
   };
   var finMat = {}, METAL = /^gun-#(24272b|3a3d41)$/, WOOD = /^gun-(#1b1c1e|#6e6049|#3b4334|wood|#2d2017)$/;
   function finishMat(no, part) {
     var k = no + part; if (finMat[k]) return finMat[k];
     var d = FIN[no], c = d[part]; if (!c) return (finMat[k] = null);
-    var m = new T.MeshStandardMaterial({ color: col(c[0]), roughness: c[1], metalness: c[2] }), metal = part === 'metal';
+    var m = new T.MeshStandardMaterial({ color: col(c[0]), roughness: c[1], metalness: c[2], vertexColors: true }), metal = part === 'metal';
     var K = new T.Vector4(metal && d.cut ? 1 : 0, metal ? d.brush || 0 : 0, !metal && d.grain ? 1 : 0, !metal ? d.pearl || 0 : 0), A = col(metal ? d.cut || '#000000' : d.grain || '#000000'), F = metal && d.flip ? col(d.flip) : new T.Color(0, 0, 0);
     m.onBeforeCompile = function (sh) {
       sh.uniforms.ljK = { value: K }; sh.uniforms.ljA = { value: A }; sh.uniforms.ljF = { value: F }; sh.uniforms.ljTex = { value: scrollTex() };
-      sh.vertexShader = 'varying vec3 ljO, ljN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n ljO = position; ljN = normal;');
+      sh.vertexShader = 'varying vec3 ljO, ljN;\n' + sh.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = min(vColor.rgb, vec3(1.3));').replace('#include <begin_vertex>', '#include <begin_vertex>\n ljO = position; ljN = normal;');   // (vents and bores stay dark, edges a little paler)
       sh.fragmentShader = 'uniform vec4 ljK; uniform vec3 ljA, ljF; uniform sampler2D ljTex; varying vec3 ljO, ljN; float ljCut = 0.0;\n' + sh.fragmentShader
         .replace('#include <color_fragment>', [
           '{ vec2 q = abs(ljN.x) > 0.5 ? ljO.zy : ljO.zx;',
           '  if (ljK.x > 0.0) { ljCut = texture2D(ljTex, q * 17.0).r; diffuseColor.rgb = mix(diffuseColor.rgb, ljA, ljCut * 0.92); }',
           '  if (ljK.y > 0.0) diffuseColor.rgb *= 1.0 - ljK.y * 0.22 * fract(sin(floor(q.y * 2600.0) * 78.233) * 43758.5453) * (1.0 - smoothstep(0.0002, 0.0008, fwidth(q.y)));',
-          '  if (ljK.z > 0.0) { float w = q.y * 330.0 + 2.6 * sin(q.x * 38.0) + 1.4 * sin(q.x * 91.0 + q.y * 120.0); diffuseColor.rgb = mix(diffuseColor.rgb, ljA, (0.5 + 0.5 * sin(w)) * 0.6 + 0.15 * sin(w * 3.7)); }',
+          '  if (ljK.z > 0.0) { float w = q.y * 620.0 + 2.2 * sin(q.x * 13.0) + 1.1 * sin(q.x * 31.0 + q.y * 90.0), f = sin(q.y * 170.0 + 1.7 * sin(q.x * 9.0)); diffuseColor.rgb = mix(diffuseColor.rgb, ljA, clamp((0.5 + 0.5 * sin(w)) * 0.34 + 0.08 * sin(w * 2.7) + 0.16 * f, 0.0, 1.0)); }',
           '  if (ljK.w > 0.0) { float w = sin(q.x * 160.0 + 3.0 * sin(q.y * 110.0)) + sin(q.y * 190.0 + 2.0 * sin(q.x * 70.0)); vec3 e = 0.5 + 0.5 * cos(6.283 * (w * 0.22 + dot(normalize(vViewPosition), normalize(vNormal)) * 0.9 + vec3(0.0, 0.33, 0.67))); diffuseColor.rgb *= mix(vec3(1.0), 0.72 + 0.42 * e, ljK.w); } }',
           '#include <color_fragment>'].join('\n'))
         .replace('#include <lights_physical_fragment>', 'roughnessFactor = mix(roughnessFactor, 0.6, ljCut); metalnessFactor *= 1.0 - 0.6 * ljCut; diffuseColor.rgb = mix(diffuseColor.rgb, ljF, step(0.0001, ljF.r) * (1.0 - ljCut) * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 1.6));\n#include <lights_physical_fragment>');
     };
-    m.customProgramCacheKey = function () { return 'rp-finish'; }; m.name = 'finish'; return (finMat[k] = m);
+    m.customProgramCacheKey = function () { return 'rp-finish3'; }; m.name = 'finish'; return (finMat[k] = m);
   }
   function dressGun(id, g, no) {
     var D = RP.Weapons.DEFS[id]; if (!g || !D || D.melee || D.cat === 'throw' || !FIN[no]) return g;
@@ -237,7 +241,8 @@
 
   // ------------------------------------------------------------------ the Spider's paints
   // paint [colour, roughness, metalness], b: the second colour, seat: the leather; how: 1 two-tone (b above the crease, a bright
-  // line between), 2 two stripes nose to tail, 3 stripes and a round number plate on the doors, 4 checks low on the sides; flip
+  // line between), 2 two stripes nose to tail, 3 stripes and a round number plate on the doors, 4 checks low on the sides; flip;
+  // coat: how much clear lacquer (0.01: matt; not 0, the paint's shader needs some)
   var CARS = {
     1: { paint: ['#eadcb6', 0.45, 0.05], seat: '#7a4022' },
     2: { paint: ['#1f5589', 0.42, 0.15], seat: '#e2d8c2' },
@@ -246,12 +251,14 @@
     5: { paint: ['#cdd5de', 0.24, 0.85], b: '#c8d6ff', how: 2, flip: '#26348c', stripe: '#1b2450', seat: '#1d2550' },
     6: { paint: ['#e6a21e', 0.2, 0.9], b: '#fff4dc', how: 1, flip: '#fff0b0', seat: '#f1e6cf' },
     61: { paint: ['#f3f1ea', 0.4, 0.05], b: '#c8202a', how: 3, seat: '#c8202a' },
-    62: { paint: ['#8c0f18', 0.35, 0.15], b: '#ffffff', how: 4, seat: '#17181b' }
+    62: { paint: ['#8c0f18', 0.35, 0.15], b: '#ffffff', how: 4, seat: '#17181b' },
+    63: { paint: ['#4b4f52', 0.95, 0], seat: '#1d1e20', coat: 0.01 },
+    64: { paint: ['#ef7f6b', 0.4, 0.05], seat: '#f4efe4' }
   };
   var carMat = {}, farGeo = {};
   function paintMat(no) {
     if (carMat[no]) return carMat[no]; var d = CARS[no];
-    var m = new T.MeshPhysicalMaterial({ color: col(d.paint[0]), roughness: d.paint[1], metalness: d.paint[2], clearcoat: 0.7, clearcoatRoughness: 0.12, envMapIntensity: 0.75, vertexColors: true });
+    var m = new T.MeshPhysicalMaterial({ color: col(d.paint[0]), roughness: d.paint[1], metalness: d.paint[2], clearcoat: d.coat == null ? 0.7 : d.coat, clearcoatRoughness: 0.12, envMapIntensity: 0.75, vertexColors: true });
     var B = col(d.stripe || d.b || '#000000'), F = d.flip ? col(d.flip) : new T.Color(0, 0, 0), how = d.how || 0;
     m.onBeforeCompile = function (sh) {
       sh.uniforms.ljB = { value: B }; sh.uniforms.ljF = { value: F }; sh.uniforms.ljHow = { value: how }; RP.Cars.paintwork(sh);   // (the gaps between panels, dust low down)
@@ -318,16 +325,23 @@
   };
 
   // ------------------------------------------------------------------ earning, from what the game already counts
-  var done = function (id) { return (RP.save.done[id] || {}).done ? 1 : 0; };
+  var gold = function (id) { var b = (RP.save.done[id] || {}).best; return b > 0 && RP.Jobs.medal(RP.missions.list[id], b) === 'Gold'; };
   var EARNED = [
     { slot: 'suit', no: 61, name: 'Ghost Grey', rarity: 'epic', desc: 'Pale grey pinstripe, a slate shirt and a white tie. For agents nobody saw.', how: 'Finish Lemon Light from the start without being seen once, with no checkpoint restart.', at: function () { return KIT.counter('ghost'); } },
-    { slot: 'suit', no: 62, name: 'Bureau Black', rarity: 'legendary', desc: 'Black on black, with crimson silk lapels and a crimson thread in the cloth.', how: 'Finish all three missions on Hard.', of: 3, at: function () { return KIT.counter('hard:villa') + KIT.counter('hard:piazza') + KIT.counter('hard:chase'); } },
+    { slot: 'suit', no: 62, name: 'Bureau Black', rarity: 'legendary', desc: 'Black on black, with crimson silk lapels and a crimson thread in the cloth.', how: 'Finish Lemon Light, Saint\'s Square and Coast Road on Hard.', of: 3, at: function () { return KIT.counter('hard:villa') + KIT.counter('hard:piazza') + KIT.counter('hard:chase'); } },
     { slot: 'finish', no: 61, name: 'Field Bronze', rarity: 'uncommon', desc: 'Warm brushed bronze with olive grips.', how: 'Defeat 100 guards.', of: 100, at: function () { return KIT.counter('guards'); } },
     { slot: 'finish', no: 62, name: 'Quiet Work', rarity: 'rare', desc: 'Dull black, cut with fine silver scrolls.', how: 'Take down 25 guards from behind.', of: 25, at: function () { return KIT.counter('takedowns'); } },
     { slot: 'shades', no: 61, name: 'Marksman Amber', rarity: 'rare', desc: 'Black wire aviators with bright amber lenses.', how: 'Finish Saint’s Square from the start with 50% accuracy or better, with no checkpoint restart.', at: function () { return KIT.counter('aim'); } },
     { slot: 'shades', no: 62, name: 'Clean Hands', rarity: 'epic', desc: 'Thick white round frames with frosted mirror lenses.', how: 'Finish Lemon Light from the start without defeating a single guard, with no checkpoint restart.', at: function () { return KIT.counter('clean'); } },
     { slot: 'car', no: 61, name: 'Coast Road Rally', rarity: 'rare', desc: 'White with red stripes nose to tail, and a number 1 on each door.', how: 'Finish Coast Road three times.', of: 3, at: function () { return KIT.counter('chase'); } },
-    { slot: 'car', no: 62, name: 'Chequered Flag', rarity: 'epic', desc: 'Deep red with black and white checks along both sides.', how: 'Clear every Halcyon guard out of Amalfi in Free Roam.', at: function () { return KIT.counter('cleared'); } }
+    { slot: 'car', no: 62, name: 'Chequered Flag', rarity: 'epic', desc: 'Deep red with black and white checks along both sides.', how: 'Clear every Halcyon guard out of Amalfi in Free Roam.', at: function () { return KIT.counter('cleared'); } },
+    // for the extra goals (js/goals.js) and the jobs' medals
+    { slot: 'suit', no: 63, name: 'Lemon Grove', rarity: 'epic', desc: 'Olive green, a cream shirt and a lemon yellow tie.', how: 'Earn all three extra goals of Lemon Light.', of: 3, at: function () { return RP.Goals.count('villa'); } },
+    { slot: 'suit', no: 64, name: 'Terracotta', rarity: 'epic', desc: 'A jacket the colour of roof tiles, pale trousers and a navy tie.', how: 'Win gold in Harbour Sprint, The High Road and Launch Circuit.', of: 3, at: function () { return ['job-sprint', 'job-high', 'job-launch'].filter(gold).length; } },
+    { slot: 'finish', no: 63, name: 'Verdigris', rarity: 'rare', desc: 'Old green copper with dark brown grips.', how: 'Earn all three extra goals of Saint’s Square.', of: 3, at: function () { return RP.Goals.count('piazza'); } },
+    { slot: 'shades', no: 63, name: 'Harbour Red', rarity: 'rare', desc: 'Thick round frames in bright red, with smoky lenses.', how: 'Earn both extra goals of Free Roam.', of: 2, at: function () { return RP.Goals.count('free'); } },
+    { slot: 'car', no: 63, name: 'Unmarked', rarity: 'uncommon', desc: 'Flat grey with no shine at all. Nobody looks twice.', how: 'Finish Coast Road without firing a shot.', at: function () { return RP.Goals.has('chase', 'hush') ? 1 : 0; } },
+    { slot: 'car', no: 64, name: 'Coral Coast', rarity: 'rare', desc: 'Bright coral paint with white leather seats.', how: 'Finish The High Road without a dent in the car.', at: function () { return RP.Goals.has('job-high', 'dent') ? 1 : 0; } }
   ];
   var DESC = {
     suit: ['A slate blue two-piece with a dark red tie.', 'Sand-coloured linen, a sea blue tie and brown shoes.', 'Navy with fine pale stripes and a claret tie.', 'Brown herringbone tweed, a cream shirt and brown shoes.', 'Mid grey with a pale windowpane check.',
@@ -342,6 +356,7 @@
     'Brushed Silver': 'Plata cepillada', 'Navy Blue Coat': 'Azul marino', 'Walnut Grip': 'Empuñadura de nogal', 'Engraved Scrollwork': 'Volutas grabadas', 'Pearl Inlay': 'Incrustación de nácar', 'Midnight Chrome': 'Cromo de medianoche', 'Golden Filigree': 'Filigrana dorada', 'Field Bronze': 'Bronce de campo', 'Quiet Work': 'Trabajo silencioso',
     'Classic Black': 'Negro clásico', 'Tortoiseshell': 'Carey', 'Silver Aviators': 'Aviador plateadas', 'Round Wire': 'Redondas de alambre', 'Sky Mirror': 'Espejo cielo', 'Sunset Mirror': 'Espejo atardecer', 'Golden Rims': 'Montura dorada', 'Marksman Amber': 'Ámbar de tirador', 'Clean Hands': 'Manos limpias',
     'Cream Roadster': 'Roadster crema', 'Harbour Blue': 'Azul puerto', 'Racing Green': 'Verde de carreras', 'Two-Tone Regatta': 'Regata bicolor', 'Midnight Silver': 'Plata de medianoche', 'Golden Riviera Cruiser': 'Riviera dorado', 'Coast Road Rally': 'Rally de la costa', 'Chequered Flag': 'Bandera a cuadros',
+    'Lemon Grove': 'Limonar', 'Terracotta': 'Terracota', 'Verdigris': 'Cobre viejo', 'Harbour Red': 'Rojo puerto', 'Unmarked': 'Sin distintivos', 'Coral Coast': 'Costa de coral',
     'The near-black suit and tie you start with.': 'El traje casi negro y la corbata con los que empiezas.', 'Every gun as it left the armoury.': 'Cada arma tal como salió de la armería.', 'Nothing between you and the sun.': 'Nada entre tú y el sol.', 'The Brezza Spider in whichever colour is waiting.': 'El Brezza Spider en el color que toque.',
     'A slate blue two-piece with a dark red tie.': 'Un dos piezas azul pizarra con corbata granate.', 'Sand-coloured linen, a sea blue tie and brown shoes.': 'Lino color arena, corbata azul mar y zapatos marrones.', 'Navy with fine pale stripes and a claret tie.': 'Azul marino con finas rayas claras y corbata burdeos.', 'Brown herringbone tweed, a cream shirt and brown shoes.': 'Tweed marrón de espiga, camisa crema y zapatos marrones.', 'Mid grey with a pale windowpane check.': 'Gris medio con cuadros claros.',
     'Blue velvet that catches the light, with black silk lapels.': 'Terciopelo azul que atrapa la luz, con solapas de seda negra.', 'A cream jacket, black trousers and a black bow tie.': 'Chaqueta crema, pantalón negro y corbatín negro.', 'Deep emerald with satin lapels and a bow tie to match.': 'Esmeralda intenso con solapas de satén y corbatín a juego.', 'Midnight blue scattered with points of light, black satin lapels and a bow tie.': 'Azul medianoche salpicado de puntos de luz, solapas de satén negro y corbatín.', 'Woven gold scrolls that shine, black satin lapels and a bow tie.': 'Volutas doradas que brillan, solapas de satén negro y corbatín.',
@@ -349,7 +364,9 @@
     'Black frames, black lenses.': 'Montura negra, cristales negros.', 'Mottled brown frames with warm brown lenses.': 'Montura marrón moteada con cristales marrones.', 'Thin silver aviators with grey lenses.': 'Aviador finas y plateadas con cristales grises.', 'Small round lenses in thin gold wire.': 'Pequeños cristales redondos en fino alambre dorado.', 'Silver aviators with blue mirror lenses.': 'Aviador plateadas con cristales de espejo azul.', 'Black frames with mirror lenses that run from pink to orange.': 'Montura negra con cristales de espejo, del rosa al naranja.', 'Thick polished gold frames with dark bronze lenses.': 'Montura gruesa de oro pulido con cristales bronce oscuro.',
     'Cream paint with tan leather seats.': 'Pintura crema con asientos de cuero marrón.', 'Harbour blue with pale leather seats.': 'Azul puerto con asientos de cuero claro.', 'Dark racing green with two cream stripes nose to tail.': 'Verde oscuro con dos franjas crema de punta a punta.', 'Navy below, ivory above, with a bright line between and red seats.': 'Azul marino abajo, marfil arriba, una línea brillante en medio y asientos rojos.', 'Polished silver that turns midnight blue at the edges, with dark twin stripes.': 'Plata pulida que se vuelve azul medianoche en los bordes, con dos franjas oscuras.', 'Polished gold below, pearl white above, and cream leather.': 'Oro pulido abajo, blanco perla arriba y cuero crema.',
     'Pale grey pinstripe, a slate shirt and a white tie. For agents nobody saw.': 'Gris claro de raya diplomática, camisa pizarra y corbata blanca. Para agentes a quienes nadie vio.', 'Black on black, with crimson silk lapels and a crimson thread in the cloth.': 'Negro sobre negro, con solapas de seda carmesí e hilo carmesí en la tela.', 'Warm brushed bronze with olive grips.': 'Bronce cálido cepillado con empuñaduras oliva.', 'Dull black, cut with fine silver scrolls.': 'Negro mate con finas volutas plateadas.', 'Black wire aviators with bright amber lenses.': 'Aviador de alambre negro con cristales ámbar.', 'Thick white round frames with frosted mirror lenses.': 'Montura blanca, gruesa y redonda, con cristales de espejo escarchado.', 'White with red stripes nose to tail, and a number 1 on each door.': 'Blanco con franjas rojas de punta a punta y un número 1 en cada puerta.', 'Deep red with black and white checks along both sides.': 'Rojo intenso con cuadros blancos y negros en ambos lados.',
-    'Finish Lemon Light from the start without being seen once, with no checkpoint restart.': 'Termina Luz de limón desde el principio sin que te vean ni una vez y sin reiniciar desde un punto de control.', 'Finish all three missions on Hard.': 'Termina las tres misiones en Difícil.', 'Defeat 100 guards.': 'Derrota a 100 guardias.', 'Take down 25 guards from behind.': 'Noquea a 25 guardias por la espalda.', 'Finish Saint’s Square from the start with 50% accuracy or better, with no checkpoint restart.': 'Termina La plaza del santo desde el principio con un 50 % de puntería o más y sin reiniciar desde un punto de control.', 'Finish Lemon Light from the start without defeating a single guard, with no checkpoint restart.': 'Termina Luz de limón desde el principio sin derrotar a ningún guardia y sin reiniciar desde un punto de control.', 'Finish Coast Road three times.': 'Termina Ruta de la costa tres veces.', 'Clear every Halcyon guard out of Amalfi in Free Roam.': 'Echa a todos los guardias de Halcyon de Amalfi en el modo libre.'
+    'Finish Lemon Light from the start without being seen once, with no checkpoint restart.': 'Termina Luz de limón desde el principio sin que te vean ni una vez y sin reiniciar desde un punto de control.', 'Finish Lemon Light, Saint\'s Square and Coast Road on Hard.': 'Termina Luz de limón, La plaza del santo y Ruta de la costa en Difícil.', 'Defeat 100 guards.': 'Derrota a 100 guardias.', 'Take down 25 guards from behind.': 'Noquea a 25 guardias por la espalda.', 'Finish Saint’s Square from the start with 50% accuracy or better, with no checkpoint restart.': 'Termina La plaza del santo desde el principio con un 50 % de puntería o más y sin reiniciar desde un punto de control.', 'Finish Lemon Light from the start without defeating a single guard, with no checkpoint restart.': 'Termina Luz de limón desde el principio sin derrotar a ningún guardia y sin reiniciar desde un punto de control.', 'Finish Coast Road three times.': 'Termina Ruta de la costa tres veces.', 'Clear every Halcyon guard out of Amalfi in Free Roam.': 'Echa a todos los guardias de Halcyon de Amalfi en el modo libre.',
+    'Olive green, a cream shirt and a lemon yellow tie.': 'Verde oliva, camisa crema y corbata amarillo limón.', 'A jacket the colour of roof tiles, pale trousers and a navy tie.': 'Chaqueta del color de las tejas, pantalón claro y corbata azul marino.', 'Old green copper with dark brown grips.': 'Cobre viejo y verdoso con empuñaduras marrón oscuro.', 'Thick round frames in bright red, with smoky lenses.': 'Montura redonda y gruesa de color rojo vivo, con cristales ahumados.', 'Flat grey with no shine at all. Nobody looks twice.': 'Gris mate, sin nada de brillo. Nadie lo mira dos veces.', 'Bright coral paint with white leather seats.': 'Pintura coral intenso con asientos de cuero blanco.',
+    'Earn all three extra goals of Lemon Light.': 'Cumple las tres metas extra de Luz de limón.', 'Win gold in Harbour Sprint, The High Road and Launch Circuit.': 'Gana el oro en Sprint del puerto, La ruta alta y Circuito en lancha.', 'Earn all three extra goals of Saint’s Square.': 'Cumple las tres metas extra de La plaza del santo.', 'Earn both extra goals of Free Roam.': 'Cumple las dos metas extra del modo libre.', 'Finish Coast Road without firing a shot.': 'Termina Ruta de la costa sin disparar ni un tiro.', 'Finish The High Road without a dent in the car.': 'Termina La ruta alta sin una sola abolladura.'
   };
 
   // the run in play was not on Hard the whole way (a retry from a checkpoint is still the same run)

@@ -1,0 +1,44 @@
+list: y_sp_oldteam
+# Name a pro sports team that has moved cities, changed its name or no longer exists
+
+[said]
+Seattle SuperSonics
+Montreal Expos
+Oakland Raiders
+--- 3
+San Diego Chargers
+St. Louis Rams
+Oakland Athletics
+Cleveland Indians
+New Jersey Nets
+Brooklyn Dodgers
+Hartford Whalers
+--- 10
+Houston Oilers
+Charlotte Bobcats
+Arizona Coyotes
+Vancouver Grizzlies
+Washington Bullets
+Atlanta Thrashers
+Baltimore Colts
+Quebec Nordiques
+Tampa Bay Devil Rays
+Washington Football Team
+Minneapolis Lakers
+New Orleans Hornets
+Florida Marlins
+San Diego Clippers
+Washington Senators
+Milwaukee Braves
+Kansas City Athletics
+Minnesota North Stars
+
+[gem]
+Decatur Staleys
+Fort Wayne Pistons
+Seattle Pilots
+Kansas City Scouts
+St. Louis Browns
+Syracuse Nationals
+California Golden Seals
+Buffalo Braves

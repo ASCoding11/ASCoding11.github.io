@@ -1,0 +1,8 @@
+prompt: 1789 | Name a word that starts with BIO (like BIOLOGY)
+
+[gem]
+biopic
+bionic
+biodiesel
+biologic
+biome

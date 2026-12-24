@@ -1,0 +1,38 @@
+list: y_dimsum
+# Name something you would order at a dim sum restaurant
+
+[said]
+dumplings
+soup dumplings
+egg rolls
+--- 3
+shumai
+bao
+shrimp dumplings
+spring rolls
+egg tarts
+potstickers
+barbecue pork buns
+--- 10
+chicken feet
+rice noodle rolls
+sticky rice
+sesame balls
+tea
+fried rice
+wontons
+noodles
+turnip cake
+pork dumplings
+custard buns
+spare ribs
+scallion pancakes
+congee
+tofu
+
+[gem]
+phoenix claws
+lo mai gai
+taro puff
+liu sha bao
+ma lai go

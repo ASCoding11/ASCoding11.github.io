@@ -1,0 +1,47 @@
+list: y_sp_racer
+# Name a race car driver
+
+[said]
+Dale Earnhardt
+Dale Earnhardt Jr
+Jeff Gordon
+--- 3
+Lewis Hamilton
+Jimmie Johnson
+Danica Patrick
+Max Verstappen
+Richard Petty
+Mario Andretti
+Kyle Busch
+--- 10
+Tony Stewart
+Bubba Wallace
+Chase Elliott
+Michael Schumacher
+Ayrton Senna
+Joey Logano
+Kyle Larson
+Denny Hamlin
+Charles Leclerc
+Lando Norris
+Kevin Harvick
+Brad Keselowski
+Ryan Blaney
+Travis Pastrana
+Ken Block
+Hélio Castroneves
+Martin Truex Jr
+A. J. Foyt
+Daniel Ricciardo
+Ross Chastain
+--- 30
+
+[gem]
+Rusty Wallace
+Janet Guthrie
+Wendell Scott
+Colin McRae
+Paul Newman
+Carroll Shelby
+Shirley Muldowney
+Sébastien Loeb

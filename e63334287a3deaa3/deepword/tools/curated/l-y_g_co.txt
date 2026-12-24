@@ -1,0 +1,36 @@
+list: y_g_co
+# Name a city or town in Colorado
+
+[said]
+Denver
+Colorado Springs
+Boulder
+--- 3
+Aspen
+Vail
+Fort Collins
+Aurora
+Pueblo
+Breckenridge
+Littleton
+--- 10
+Grand Junction
+Durango
+Golden
+Telluride
+Steamboat Springs
+Greeley
+Lakewood
+Estes Park
+Castle Rock
+Longmont
+Parker
+Centennial
+Broomfield
+Loveland
+
+[gem]
+Leadville
+Ouray
+Dinosaur
+Crested Butte

@@ -1,0 +1,57 @@
+list: y_lf_free
+# Name something free that is fun to do
+
+[said]
+Go to the park
+Walk
+Play outside
+--- 3
+Hike
+Read
+Go to the beach
+Ride a bike
+Swim
+Play tag
+Play basketball
+--- 10
+Run
+Sleep
+Play games
+Hide and seek
+Draw
+Watch TV
+Play soccer
+Sing
+Dance
+Hang out with friends
+Go to the library
+Play with your dog
+Picnic
+Listen to music
+Talk to friends
+Write
+Stargaze
+Play sports
+Climb trees
+Watch the sunset
+--- 30
+
+[lure]
+Jump rope
+Window shopping
+Volunteer
+Feed the ducks
+Roll down a hill
+Hopscotch
+Go to a parade
+Build a fort
+
+[gem]
+People watching
+Skip stones
+Catch fireflies
+Cloud watching
+Visit an open house
+Geocaching
+Taste free samples
+Test drive a car

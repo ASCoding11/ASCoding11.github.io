@@ -1,0 +1,45 @@
+list: y_charcuterie
+# Name something you would put on a cheese, meat and cracker board
+
+[said]
+cheese
+crackers
+salami
+--- 3
+ham
+grapes
+pepperoni
+prosciutto
+olives
+brie
+turkey
+--- 10
+nuts
+strawberries
+swiss cheese
+gouda
+mozzarella
+pickles
+bread
+apples
+sausage
+ritz crackers
+jam
+honey
+blueberries
+pretzels
+chocolate
+raspberries
+hummus
+figs
+cashews
+pepper jack
+--- 30
+
+[gem]
+cornichons
+fig jam
+quince paste
+honeycomb
+manchego
+marcona almonds

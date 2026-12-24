@@ -1,0 +1,53 @@
+list: y_lf_costume
+# Name a Halloween costume
+
+[said]
+Witch
+Ghost
+Vampire
+--- 3
+Pumpkin
+Zombie
+Skeleton
+Princess
+Superhero
+Cat
+Batman
+--- 10
+Pirate
+Werewolf
+Spider-Man
+Clown
+Mummy
+Superman
+Ninja
+Devil
+Angel
+Fairy
+Police officer
+Cowboy
+Doctor
+Harry Potter
+Elsa
+Frankenstein
+Barbie
+Unicorn
+Dinosaur
+Nurse
+--- 30
+
+[lure]
+Bunny
+Wednesday Addams
+Mermaid
+Mario
+Astronaut
+Banana
+
+[gem]
+Scarecrow
+Deviled egg
+Grapes
+Where's Waldo
+Headless horseman
+Plague doctor

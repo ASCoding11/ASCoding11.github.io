@@ -1,0 +1,33 @@
+list: y_film_feelings
+# Name a movie with "love" or a feelings word (happy, sad, scared) in its title
+
+[said]
+Happy Gilmore
+Happy Feet
+Brave
+--- 3
+It's a Wonderful Life
+To All the Boys I've Loved Before
+The Love Bug
+Crazy Rich Asians
+Love, Simon
+The Pursuit of Happyness
+Pride & Prejudice
+--- 10
+Wonder
+Thor: Love and Thunder
+Fast & Furious
+Crazy, Stupid, Love
+Love Story
+Sweet Home Alabama
+From Russia with Love
+Wonder Woman
+Enchanted
+Grumpy Old Men
+The Fast and the Furious
+
+[gem]
+Sense and Sensibility
+Kind Hearts and Coronets
+Mad Hot Ballroom
+Curious George

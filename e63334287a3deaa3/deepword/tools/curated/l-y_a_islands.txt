@@ -1,0 +1,47 @@
+list: y_a_islands
+# Name an animal that lives in or around Hawaii, the Caribbean or another tropical island
+
+[said]
+Sea turtle
+Shark
+Dolphin
+--- 3
+Parrot
+Fish
+Gecko
+Iguana
+Monk seal
+Crab
+Monkey
+--- 10
+Pig
+Bird
+Whale
+Flamingo
+Clownfish
+Chicken
+Snake
+Mongoose
+Nene
+Stingray
+Frog
+Seagull
+Octopus
+Manta ray
+Komodo dragon
+Pelican
+Mosquito
+Cat
+Jellyfish
+Giant tortoise
+--- 30
+
+[gem]
+Solenodon
+Blue-footed booby
+Marine iguana
+Coqui
+Tarsier
+Coconut crab
+Hawaiian honeycreeper
+Hutia

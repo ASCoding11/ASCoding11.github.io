@@ -1,0 +1,47 @@
+list: y_sp_firstlast
+# Name an athlete whose last name is also a first name, like Michael Jordan
+
+[said]
+LeBron James
+Michael Jordan
+Chris Paul
+--- 3
+Paul George
+Isiah Thomas
+Tim Duncan
+Kyrie Irving
+Carmelo Anthony
+Dwight Howard
+Ray Allen
+--- 10
+DeAndre Jordan
+Carl Lewis
+Lennox Lewis
+Bill Russell
+Russell Wilson
+Derrick Henry
+Thierry Henry
+Suni Lee
+Aaron Gordon
+Grayson Allen
+Josh Allen
+Jayson Tatum
+Dwyane Wade
+Kawhi Leonard
+Justin Thomas
+Derrick Rose
+Blake Griffin
+Robert Griffin III
+Sugar Ray Leonard
+Donovan Mitchell
+--- 30
+
+[gem]
+Mark Martin
+Bubba Wallace
+Andre Russell
+Rusty Wallace
+Thurman Thomas
+Debi Thomas
+Frank Thomas
+Lorenzo Neal

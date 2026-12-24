@@ -1,0 +1,47 @@
+list: y_startss
+# Name a food that starts with S
+
+[said]
+spaghetti
+strawberry
+steak
+--- 3
+sushi
+sandwich
+salad
+soup
+sausage
+salmon
+shrimp
+--- 10
+squash
+spinach
+salsa
+sub
+s'mores
+sour cream
+snickers
+skittles
+sprite
+sweet potato
+smoothie
+syrup
+swiss cheese
+sugar
+sunflower seeds
+starburst
+salt
+soda
+scallops
+string cheese
+--- 30
+
+[gem]
+scallions
+shallots
+succotash
+schnitzel
+spanakopita
+souffle
+samosa
+stromboli

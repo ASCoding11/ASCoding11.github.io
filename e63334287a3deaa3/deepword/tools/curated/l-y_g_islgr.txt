@@ -1,0 +1,41 @@
+list: y_g_islgr
+# Name a Greek island
+
+[said]
+Santorini
+Crete
+Mykonos
+--- 3
+Rhodes
+Corfu
+Zakynthos
+Kos
+Ithaca
+Naxos
+Paros
+--- 10
+Delos
+Lesbos
+Cephalonia
+Milos
+Skiathos
+Skopelos
+Samos
+Chios
+Hydra
+Patmos
+Lemnos
+Ios
+Karpathos
+Euboea
+Aegina
+Lefkada
+Salamis
+
+[gem]
+Spinalonga
+Symi
+Antikythera
+Folegandros
+Ikaria
+Kastellorizo

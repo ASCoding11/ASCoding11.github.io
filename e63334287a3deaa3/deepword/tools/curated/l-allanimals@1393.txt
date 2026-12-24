@@ -1,0 +1,41 @@
+prompt: 1393 | Name an animal whose name ends in E
+
+[said]
+Snake
+Giraffe
+Eagle
+--- 3
+Mouse
+Horse
+Antelope
+Turtle
+Whale
+Goose
+Coyote
+--- 10
+Moose
+Beetle
+Rattlesnake
+Bald eagle
+Blue whale
+Killer whale
+Mole
+Gazelle
+Porcupine
+Centipede
+Ape
+Tortoise
+Porpoise
+Manatee
+Mongoose
+Dove
+Crane
+Millipede
+Chimpanzee
+
+[gem]
+Dhole
+american crocodile
+dwarf sperm whale
+white tailed eagle
+ridley turtle

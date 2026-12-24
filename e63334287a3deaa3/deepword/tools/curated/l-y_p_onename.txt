@@ -1,0 +1,42 @@
+list: y_p_onename
+# Name a singer or star who goes by just one name
+
+[said]
+Beyoncé
+Adele
+Rihanna
+--- 3
+Drake
+Zendaya
+Cher
+Madonna
+Prince
+Shakira
+Eminem
+--- 10
+Lizzo
+Usher
+Pink
+Sia
+Lorde
+Pitbull
+Bono
+SZA
+Halsey
+Kesha
+Khalid
+Rosé
+Lisa
+Jennie
+Jungkook
+Anitta
+Tyla
+Selena
+
+[gem]
+Björk
+Enya
+Seal
+Sting
+Moby
+Fergie

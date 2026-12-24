@@ -1,0 +1,45 @@
+list: y_film_fantasy
+# Name a fantasy movie (magic, dragons, other worlds)
+
+[said]
+Harry Potter and the Sorcerer's Stone
+The Lord of the Rings: The Fellowship of the Ring
+How to Train Your Dragon
+--- 3
+Wicked
+The Hobbit: An Unexpected Journey
+The Chronicles of Narnia: The Lion, the Witch and the Wardrobe
+The Wizard of Oz
+Maleficent
+Frozen
+Percy Jackson & the Olympians: The Lightning Thief
+--- 10
+Shrek
+Alice in Wonderland
+Twilight
+The Princess Bride
+Spirited Away
+Beauty and the Beast
+Peter Pan
+Avatar
+Fantastic Beasts and Where to Find Them
+Raya and the Last Dragon
+The NeverEnding Story
+Labyrinth
+Aladdin
+Eragon
+Cinderella
+Onward
+Enchanted
+Mary Poppins
+Encanto
+Pete's Dragon
+--- 30
+
+[gem]
+The Dark Crystal
+Stardust
+Willow
+Ladyhawke
+The Last Unicorn
+The Secret of Roan Inish

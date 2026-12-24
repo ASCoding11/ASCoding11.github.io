@@ -1,0 +1,44 @@
+list: y_birthdayfood
+# Name something people eat or drink at a birthday party
+
+[said]
+cake
+ice cream
+pizza
+--- 3
+cupcakes
+chips
+soda
+candy
+juice
+cookies
+hot dogs
+--- 10
+water
+popcorn
+chicken nuggets
+burgers
+brownies
+donuts
+chocolate
+punch
+fruit
+lollipops
+chicken wings
+ice cream cake
+pretzels
+lemonade
+french fries
+cheese puffs
+sandwiches
+tacos
+gummy bears
+mac and cheese
+--- 30
+
+[gem]
+cookie cake
+pinata candy
+pigs in a blanket
+fairy bread
+dirt cups

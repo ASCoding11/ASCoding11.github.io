@@ -1,0 +1,47 @@
+list: y_w_bodyidiom
+# Name a phrase or idiom with a body part in it (like "break a leg")
+
+[said]
+Break a leg
+Cold feet
+Costs an arm and a leg
+--- 3
+Pulling my leg
+Cat got your tongue
+Head over heels
+Keep an eye out
+I'm all ears
+Heart of gold
+Turn a blind eye
+--- 10
+Give me a hand
+See eye to eye
+Off the top of my head
+Put your foot down
+Eyes in the back of your head
+Butterflies in your stomach
+Butterfingers
+Bite your tongue
+Cross your fingers
+An eye for an eye
+Keep your chin up
+By the skin of your teeth
+Follow your heart
+Sweet tooth
+Neck and neck
+Pain in the neck
+Head in the clouds
+Broken heart
+Get off my back
+Tip of my tongue
+--- 30
+
+[gem]
+Achilles' heel
+Cold shoulder
+Long in the tooth
+Rule of thumb
+Keep a stiff upper lip
+Wet behind the ears
+Elbow grease
+All thumbs

@@ -25,15 +25,17 @@
   // panels in the corners (the card and its pictures, the room's name, the map, the clock): below the panel, or beside it if that
   // is nearer and `slide` is on. Marks at the edge of the screen stay at the edge. js/heist.js uses it for its marks over heads, too.
   // `also` is one more box to miss: they keep off the yellow marker (WP.keep.pin), which is placed first.
-  var PANELS = ['.goal', '.chips3', '#plate', '#mini', '#mini span', '#shutsIn'], boxes = [], read = -1e9, AIR = 6;
+  var PANELS = ['.goal', '.chips3', '#plate', '#mini', '#mini span', '#shutsIn'], boxes = [], button = null, read = -1e9, AIR = 6;
   WP.keep = function (q, l, t, r, b, slide, also) {
-    var all, now = performance.now(), i, n, p, dx, dy; if (now - read > 250 || now < read) { read = now; boxes = PANELS.concat(innerHeight > 520 ? '#toast.on' : []).map(function (s) { var e = document.querySelector(s); return e && e.getBoundingClientRect(); }).filter(function (k) { return k && k.width; }); }
+    var all, now = performance.now(), i, n, p, dx, dy; if (now - read > 250 || now < read) { read = now; boxes = PANELS.concat(innerHeight > 520 ? '#toast.on' : []).map(function (s) { var e = document.querySelector(s); return e && e.getBoundingClientRect(); }).filter(function (k) { return k && k.width; }); button = document.body.classList.contains('touch') && document.getElementById('doBtn').getBoundingClientRect(); }
     all = also ? boxes.concat(also) : boxes;
     for (n = 0; n < 9; n++) {
       for (i = 0; i < all.length; i++) { p = all[i]; if (q.x + r > p.left - AIR + 1 && q.x - l < p.right + AIR - 1 && q.y + b > p.top - AIR + 1 && q.y - t < p.bottom + AIR - 1) break; } if (i === all.length) break;
       // sideways only at first: after that always down, or two panels could pass it back and forth
       dy = p.bottom + AIR + t - q.y; dx = p.left + p.right < innerWidth ? p.right + AIR + l - q.x : p.left - AIR - r - q.x; if (slide && !n && Math.abs(dx) < dy) q.x += dx; else q.y += dy;
     }
+    // the round button on a touch screen is at the bottom, so there it is up
+    if (button && button.width && q.x + r > button.left - AIR && q.x - l < button.right + AIR && q.y + b > button.top - AIR && q.y - t < button.bottom + AIR) q.y = button.top - AIR - b;
     return q;
   };
   WP.guide = function (o) {

@@ -1,0 +1,45 @@
+list: y_sp_surfword
+# Name a surfing word
+
+[said]
+wave
+surfboard
+ocean
+--- 3
+beach
+wipeout
+wax
+barrel
+wetsuit
+hang ten
+paddle
+--- 10
+ride
+dude
+gnarly
+swell
+leash
+surfer
+stand up
+big wave
+shark
+curl
+tide
+sand
+longboard
+shortboard
+boogie board
+fin
+rip tide
+balance
+surf's up
+cowabunga
+--- 30
+
+[gem]
+goofy foot
+kook
+grommet
+duck dive
+a-frame
+party wave

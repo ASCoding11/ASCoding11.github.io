@@ -1,0 +1,42 @@
+list: y_n_john
+# Name a famous person called John, Johnny or Jack
+
+[said]
+John Cena
+Jack Black
+John F. Kennedy
+--- 3
+Johnny Cash
+John Lennon
+Jackie Chan
+John Adams
+Jack Harlow
+Jackie Robinson
+John Legend
+--- 10
+John Travolta
+John Krasinski
+Jack Nicholson
+John Wayne
+John Mayer
+John Quincy Adams
+Johnny Appleseed
+John Williams
+John Stamos
+Johnny Knoxville
+Jon Bon Jovi
+John Elway
+Jon Stewart
+Johnny Carson
+John Goodman
+John Candy
+Jack Nicklaus
+John Oliver
+John Hancock
+
+[gem]
+John Philip Sousa
+Jack London
+John Muir
+John Keats
+John James Audubon

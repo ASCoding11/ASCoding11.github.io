@@ -1,0 +1,41 @@
+list: y_film_sky
+# Name a movie with something from the sky or space in its title (sun, moon, star, planet)
+
+[said]
+Star Wars
+Star Trek
+Space Jam
+--- 3
+Planet of the Apes
+Guardians of the Galaxy
+Treasure Planet
+Skyfall
+A Star Is Born
+Interstellar
+The Martian
+--- 10
+Sky High
+Cloudy with a Chance of Meatballs
+2001: A Space Odyssey
+Lost in Space
+Journey to the Center of the Earth
+October Sky
+Stardust
+The Day the Earth Stood Still
+Galaxy Quest
+The Fault in Our Stars
+Mars Attacks!
+Mars Needs Moms
+Percy Jackson & the Olympians: The Lightning Thief
+The Twilight Saga: Eclipse
+Escape from Planet Earth
+Castle in the Sky
+Jupiter Ascending
+Over the Moon
+
+[gem]
+The Last Starfighter
+Paper Moon
+Muppets from Space
+Moonstruck
+Heaven Can Wait

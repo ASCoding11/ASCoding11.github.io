@@ -1,0 +1,47 @@
+list: y_sp_boardrider
+# Name a famous snowboarder, skateboarder or surfer
+
+[said]
+Tony Hawk
+Shaun White
+Chloe Kim
+--- 3
+Kelly Slater
+Bethany Hamilton
+Rodney Mullen
+Nyjah Huston
+Rob Dyrdek
+Sky Brown
+Bam Margera
+--- 10
+Jamie Anderson
+Red Gerard
+Laird Hamilton
+Leticia Bufoni
+Yuto Horigome
+Ryan Sheckler
+Lindsey Jacobellis
+Carissa Moore
+Hannah Teter
+Kelly Clark
+Travis Rice
+Rayssa Leal
+Bob Burnquist
+Caroline Marks
+Gabriel Medina
+Duke Kahanamoku
+Stacy Peralta
+Lizzie Armanto
+Danny Way
+Mark McMorris
+--- 30
+
+[gem]
+Tony Alva
+Jake Burton Carpenter
+Elissa Steamer
+Eddie Aikau
+Gerry Lopez
+Steve Caballero
+Ayumu Hirano
+Anna Gasser

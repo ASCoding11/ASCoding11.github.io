@@ -1,0 +1,42 @@
+list: y_g_land
+# Name a place that ends in "land", but not in "island" (like Poland)
+
+[said]
+England
+Ireland
+Poland
+--- 3
+Finland
+Iceland
+Greenland
+Scotland
+Maryland
+Switzerland
+Thailand
+--- 10
+New Zealand
+Cleveland
+Portland
+Oakland
+Holland
+Disneyland
+Queensland
+Auckland
+Swaziland
+Northern Ireland
+Newfoundland
+Ashland
+Lakeland
+Midland
+Richland
+Kirkland
+Zululand
+Overland
+
+[gem]
+Jutland
+Marie Byrd Land
+Zeeland
+Nordaustland
+Sunderland
+Somaliland

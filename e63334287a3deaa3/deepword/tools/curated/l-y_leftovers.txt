@@ -1,0 +1,47 @@
+list: y_leftovers
+# Name something people make from leftovers, or love to eat cold or reheated the next day
+
+[said]
+pizza
+pasta
+chinese food
+--- 3
+turkey sandwich
+fried rice
+lasagna
+chicken
+mac and cheese
+soup
+rice
+--- 10
+tacos
+chili
+wings
+steak
+mashed potatoes
+casserole
+burrito
+stir fry
+noodles
+ham
+meatloaf
+ribs
+stew
+stuffing
+sandwich
+cake
+quesadilla
+chicken noodle soup
+pie
+salad
+--- 30
+
+[gem]
+bubble and squeak
+ribollita
+shepherd's pie
+bread pudding
+turkey tetrazzini
+potato pancakes
+croutons
+frittata

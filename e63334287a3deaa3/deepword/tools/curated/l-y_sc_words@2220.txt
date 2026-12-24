@@ -1,0 +1,46 @@
+prompt: 2220 | Name a science word that starts with S
+
+[said]
+science
+space
+star
+--- 3
+Sun
+solid
+species
+solar system
+scientist
+skeleton
+stem
+--- 10
+solution
+seed
+sodium
+silver
+sound
+speed
+Saturn
+sulfur
+stomach
+skin
+soil
+spine
+solvent
+symbiosis
+satellite
+storm
+static electricity
+scientific method
+skull
+spectrum
+--- 30
+
+[gem]
+supernova
+seismograph
+stalactite
+solstice
+synapse
+spectroscope
+sublimation
+stratosphere

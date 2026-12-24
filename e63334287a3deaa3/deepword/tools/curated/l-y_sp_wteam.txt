@@ -1,0 +1,47 @@
+list: y_sp_wteam
+# Name a pro women's sports team
+
+[said]
+Las Vegas Aces
+Indiana Fever
+Chicago Sky
+--- 3
+New York Liberty
+Phoenix Mercury
+Los Angeles Sparks
+Seattle Storm
+Dallas Wings
+Minnesota Lynx
+Atlanta Dream
+--- 10
+Connecticut Sun
+Washington Mystics
+Portland Thorns
+Angel City FC
+Golden State Valkyries
+Orlando Pride
+Washington Spirit
+Gotham FC
+San Diego Wave
+Kansas City Current
+North Carolina Courage
+Houston Dash
+Chicago Stars
+Racing Louisville
+Barcelona Femení
+Chelsea Women
+Arsenal Women
+Seattle Reign
+Bay FC
+Utah Royals
+--- 30
+
+[gem]
+PWHL Montreal
+Boston Fleet
+Toronto Sceptres
+Minnesota Frost
+Houston Comets
+Utah Starzz
+Rosengård
+Lyon

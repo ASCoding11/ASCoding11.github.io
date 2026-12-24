@@ -1,0 +1,43 @@
+list: y_squirters
+# Name an animal that spits, squirts or sprays something
+
+[said]
+Llama
+Camel
+Skunk
+--- 3
+Snake
+Octopus
+Squid
+Whale
+Elephant
+Alpaca
+Cat
+--- 10
+Dolphin
+Lizard
+Human
+Spider
+Fish
+Beetle
+Dilophosaurus
+Frog
+Stink bug
+Cuttlefish
+Clam
+Dog
+Monkey
+Horse
+Ant
+Tiger
+Crab
+
+[gem]
+Sea cucumber
+Velvet worm
+Hagfish
+Vinegaroon
+Fulmar
+Sea hare
+Zorilla
+Guanaco

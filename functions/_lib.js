@@ -11,7 +11,8 @@
  * Who bought what lives in Firestore, written only here (server access skips the security rules, and the site's
  * pages can't write there):
  *   entitlements/{uid}   items: { <sku>: <time bought, ms> }   what each Google account owns
- *   orders/{sessionId}   uid, sku, amount, currency, email, created                         one row per paid Checkout
+ *   orders/{sessionId}   uid, sku, amount, currency, email, created, status, …              one row per paid Checkout
+ * (functions/_wallet.js: creditItem, creditEmeralds and reversePayment write them)
  */
 export const PROJECT = 'rumblekarts';
 const ORIGINS = ['https://ascoding11.github.io', 'https://ascoding11.com', 'https://www.ascoding11.com'];
@@ -164,18 +165,4 @@ export async function ownedItems(env, uid, fetchFn) {
   const out = {};
   for (const [k, v] of Object.entries((f && f.mapValue && f.mapValue.fields) || {})) out[k] = Number(v.integerValue || 0);
   return out;
-}
-// Records a paid Checkout: adds the item to the player's entitlements and writes the order. Safe to run twice
-// (Stripe resends webhooks): both writes set the same values.
-export async function grant(env, o, fetchFn) {
-  fetchFn = fetchFn || fetch;
-  const r = await fetchFn(FS + ':commit', { method: 'POST', headers: { Authorization: 'Bearer ' + await googleToken(env, fetchFn), 'Content-Type': 'application/json' },
-    body: JSON.stringify({ writes: [
-      { update: { name: DOCS + '/entitlements/' + o.uid, fields: { items: { mapValue: { fields: { [o.sku]: { integerValue: String(o.at) } } } } } },
-        updateMask: { fieldPaths: ['items.' + o.sku] } },
-      { update: { name: DOCS + '/orders/' + o.session, fields: {
-        uid: { stringValue: o.uid }, sku: { stringValue: o.sku }, amount: { integerValue: String(o.amount || 0) },
-        currency: { stringValue: o.currency || '' }, email: { stringValue: o.email || '' }, created: { integerValue: String(o.at) } } } }
-    ] }) });
-  if (!r.ok) throw new Error('Firestore error ' + r.status + ' ' + (await r.text()).slice(0, 200));
 }

@@ -1,0 +1,47 @@
+list: y_g_temple
+# Name a famous temple, mosque, synagogue or shrine
+
+[said]
+Taj Mahal
+Parthenon
+Angkor Wat
+--- 3
+Hagia Sophia
+Blue Mosque
+Golden Temple
+Pantheon
+Great Mosque of Mecca
+Temple of Zeus
+Salt Lake Temple
+--- 10
+Temple of Artemis
+Dome of the Rock
+Al-Aqsa Mosque
+Solomon's Temple
+Lotus Temple
+Borobudur
+Shaolin Temple
+Western Wall
+Karnak
+Luxor Temple
+Temple of Heaven
+Abu Simbel
+Fushimi Inari Shrine
+Meiji Shrine
+Golden Pavilion
+Senso-ji
+Sheikh Zayed Mosque
+Potala Palace
+Temple of Apollo
+Kaaba
+--- 30
+
+[gem]
+Shwedagon Pagoda
+Great Mosque of Djenne
+Tiger's Nest
+Wat Arun
+Wat Rong Khun
+Prambanan
+Dohany Street Synagogue
+Nasir al-Mulk Mosque

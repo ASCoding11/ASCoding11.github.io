@@ -1,0 +1,46 @@
+list: y_g_china_s
+# Name a famous sight or place to visit in China
+
+[said]
+Great Wall
+Forbidden City
+Terracotta Army
+--- 3
+Beijing
+Shanghai
+Hong Kong
+Tiananmen Square
+Yangtze River
+Mount Everest
+Shanghai Tower
+--- 10
+Summer Palace
+Disneyland Shanghai
+Three Gorges Dam
+Hong Kong Disneyland
+Macau
+Temple of Heaven
+Yellow River
+The Bund
+Xi'an
+Potala Palace
+Oriental Pearl Tower
+Gobi Desert
+Bird's Nest
+Victoria Harbour
+Victoria Peak
+Shaolin Temple
+Yellow Mountain
+Tibet
+Guilin
+Zhangjiajie
+--- 30
+
+[gem]
+Leshan Giant Buddha
+Longmen Grottoes
+Mogao Caves
+Jiuzhaigou
+Hanging Temple
+Li River
+Rainbow Mountains

@@ -1,0 +1,43 @@
+list: y_film_true
+# Name a movie based on a true story or a real person
+
+[said]
+Hidden Figures
+Titanic
+Remember the Titans
+--- 3
+The Greatest Showman
+The Blind Side
+Apollo 13
+Soul Surfer
+Bohemian Rhapsody
+Cool Runnings
+42
+--- 10
+The Pursuit of Happyness
+Elvis
+Rocketman
+Lincoln
+Miracle
+The Social Network
+Selena
+Hamilton
+King Richard
+Catch Me If You Can
+The Sound of Music
+Pocahontas
+Sully
+Rudy
+Dolphin Tale
+A Beautiful Day in the Neighborhood
+Moneyball
+Harriet
+Ford v Ferrari
+
+[gem]
+October Sky
+Chariots of Fire
+Eddie the Eagle
+The Miracle Worker
+Finding Neverland
+Saving Mr. Banks

@@ -89,6 +89,7 @@
     for (i = 0; i <= n; i++) { var u = u0 + 0.8 + (u1 - u0 - 1.6) * i / n, c = f11(u, m + 0.6); k.tube([[u, G, m + 0.6], [u, y, m + 0.6]], 0.11, 8, FR); k.box(u, m, 0.12, v1 - v0 - 0.4, y, y + 0.26, FR, { plain: true, under: true }); k.tube([[u, 2.9, m + 0.6], [u, y + 0.05, v1 - 0.5]], 0.05, 5, FR); k.tube([[u, 2.9, m + 0.6], [u, y + 0.05, v0 + 1]], 0.05, 5, FR); k.solid(c[0], c[1], 0.12, 0.12, 0, y); }
     k.box((u0 + u1) / 2, m, u1 - u0, v1 - v0, y + 0.26, y + 0.36, 'pkSteel', { plain: true, under: true }); [v0, v1].forEach(function (v) { k.box((u0 + u1) / 2, v, u1 - u0 + 0.1, 0.12, y + 0.16, y + 0.46, FR, { plain: true, under: true }); });
   }
+  K.claims.push(function (x, z, m) { var u = (x - FX) * UX + (z - FZ) * UZ, v = (z - FZ) * UX - (x - FX) * UZ; return u > 0 - m && u < 142 + m && v > -14.5 - m && v < 9 + m; });   // (all of the pier: its lamps, benches and railings are these, the hall is no place for a planter)
   K.add('pier11', { box: [1340, 6100, 1530, 6215], J: { b: [1340, 6100, 1530, 6215], g: [], l: [], t: [], e: [], p: {}, s: [], n: [], r: [] }, near: 280, bench: 'bench',
     build: [function (k) { k.at(FX, FZ, YAW, 0); shelter(k, 2, 44, -13.4, -7.8); shelter(k, 70, 83, -13.4, -8.4); k.at(); },
     function (k) {   // the hall: posts, glass to two thirds of its height, a roof that rises towards the river

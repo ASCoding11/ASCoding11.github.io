@@ -1,0 +1,46 @@
+list: y_g_mexico_s
+# Name a place to visit in Mexico (a beach, a ruin, a city, an island…)
+
+[said]
+Cancun
+Mexico City
+Cabo
+--- 3
+Tijuana
+Chichen Itza
+Acapulco
+Puerto Vallarta
+Cozumel
+Playa del Carmen
+Tulum
+--- 10
+Guadalajara
+Oaxaca
+Teotihuacan
+Monterrey
+Yucatan
+Puebla
+Rosarito
+Ensenada
+Isla Mujeres
+Juarez
+Mazatlan
+Baja California
+Veracruz
+Popocatepetl
+Copper Canyon
+Pyramid of the Sun
+Tequila
+Guanajuato
+Merida
+Zocalo
+--- 30
+
+[gem]
+Palenque
+Paricutin
+Uxmal
+Bacalar
+Xochimilco
+Monte Alban
+Chapultepec Castle

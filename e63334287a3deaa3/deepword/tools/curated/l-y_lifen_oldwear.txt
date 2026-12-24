@@ -1,0 +1,54 @@
+list: y_lifen_oldwear
+# Name something people wore long ago but hardly ever wear now (like a corset)
+
+[said]
+Corset
+Top hat
+Bell bottoms
+--- 3
+Bonnet
+Toga
+Armor
+Hoop skirt
+Poodle skirt
+Petticoat
+Wig
+--- 10
+Monocle
+Bowler hat
+Tunic
+Cloak
+Suspenders
+Loincloth
+Leg warmers
+Shoulder pads
+Parachute pants
+Gown
+Fedora
+Bloomers
+Robe
+Tailcoat
+Fur coat
+Bow tie
+Pocket watch
+Headdress
+Go-go boots
+Helmet
+--- 30
+
+[lure]
+Tricorn hat
+Knickerbockers
+Saddle shoes
+Wooden shoes
+Crown
+
+[gem]
+Bustle
+Ruff
+Spats
+Pantaloons
+Doublet
+Crinoline
+Chain mail
+Cravat

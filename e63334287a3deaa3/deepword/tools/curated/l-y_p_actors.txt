@@ -1,0 +1,45 @@
+list: y_p_actors
+# Name an actor or actress
+
+[said]
+Tom Holland
+Zendaya
+Leonardo DiCaprio
+--- 3
+Dwayne Johnson
+Tom Cruise
+Brad Pitt
+Tom Hanks
+Robert Downey Jr.
+Ryan Reynolds
+Emma Watson
+--- 10
+Jennifer Lawrence
+Millie Bobby Brown
+Jenna Ortega
+Will Smith
+Timothée Chalamet
+Margot Robbie
+Adam Sandler
+Scarlett Johansson
+Chris Hemsworth
+Emma Stone
+Johnny Depp
+Sydney Sweeney
+Angelina Jolie
+Jack Black
+Morgan Freeman
+Anne Hathaway
+Kevin Hart
+Selena Gomez
+Jennifer Aniston
+Chris Evans
+--- 30
+
+[gem]
+Audrey Hepburn
+Charlie Chaplin
+Sidney Poitier
+Katharine Hepburn
+Buster Keaton
+Rita Moreno

@@ -1,0 +1,53 @@
+list: y_lifen_yellow
+# Name a shade of yellow or gold
+
+[said]
+Gold
+Lemon
+Mustard
+--- 3
+Light yellow
+Neon yellow
+Dark yellow
+Bright yellow
+Banana
+Pastel yellow
+Canary
+--- 10
+Sunflower
+Sunshine
+Honey
+Amber
+Yellow orange
+Dandelion
+Baby yellow
+Golden yellow
+Cream
+Butter
+Pale yellow
+Marigold
+Highlighter yellow
+Blonde
+Rose gold
+Corn
+Buttercup
+Yellow green
+Pineapple
+Sun yellow
+--- 30
+
+[lure]
+Macaroni and cheese
+Champagne
+Daffodil
+School bus yellow
+
+[gem]
+Saffron
+Gamboge
+Citrine
+Goldenrod
+Xanthic
+Maize
+Naples yellow
+Jonquil

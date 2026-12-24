@@ -1,0 +1,44 @@
+list: y_sp_exercise
+# Name a way to get exercise without going to a gym
+
+[said]
+running
+walking
+swimming
+--- 3
+push-ups
+biking
+dancing
+jumping jacks
+soccer
+sit-ups
+jump rope
+--- 10
+basketball
+hiking
+yoga
+tennis
+squats
+playing tag
+stretching
+planks
+football
+walking the dog
+climbing stairs
+burpees
+skateboarding
+baseball
+volleyball
+gymnastics
+trampoline
+lunges
+hula hooping
+mowing the lawn
+--- 30
+
+[gem]
+raking leaves
+shoveling snow
+tai chi
+geocaching
+litter picking

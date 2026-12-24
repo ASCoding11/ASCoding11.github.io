@@ -1,0 +1,47 @@
+list: y_sp_soctrick
+# Name a soccer skill, trick or move
+
+[said]
+dribble
+bicycle kick
+pass
+--- 3
+rainbow flick
+header
+nutmeg
+slide tackle
+juggling
+shoot
+step over
+--- 10
+scissors
+rabona
+penalty kick
+volley
+free kick
+maradona
+elastico
+chip
+corner kick
+throw-in
+trap
+cross
+panenka
+fake shot
+scissor kick
+cutback
+toe poke
+save
+curve
+diving header
+--- 30
+
+[gem]
+cruyff turn
+trivela
+seal dribble
+scorpion kick
+olimpico
+la croqueta
+around the world
+knuckleball

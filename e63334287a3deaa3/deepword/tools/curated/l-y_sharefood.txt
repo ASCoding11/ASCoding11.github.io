@@ -1,0 +1,47 @@
+list: y_sharefood
+# Name a food people share, or order for the whole table
+
+[said]
+pizza
+chips
+nachos
+--- 3
+french fries
+wings
+popcorn
+cake
+mozzarella sticks
+bread
+ice cream
+--- 10
+cookies
+candy
+appetizers
+onion rings
+dip
+sushi
+queso
+tacos
+cookie cake
+pie
+salad
+chicken nuggets
+turkey
+pasta
+fruit
+charcuterie
+hot pot
+guacamole
+gum
+calamari
+--- 30
+
+[gem]
+fondue
+paella
+dim sum
+tapas
+fajitas
+injera
+blooming onion
+peking duck

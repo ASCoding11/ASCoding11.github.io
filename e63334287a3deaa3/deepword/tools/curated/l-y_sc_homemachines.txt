@@ -1,0 +1,47 @@
+list: y_sc_homemachines
+# Name a machine or appliance in your home
+
+[said]
+washing machine
+refrigerator
+microwave
+--- 3
+dishwasher
+oven
+dryer
+toaster
+stove
+vacuum
+blender
+--- 10
+TV
+computer
+coffee maker
+air fryer
+air conditioner
+heater
+freezer
+fan
+printer
+hair dryer
+lawn mower
+sewing machine
+iron
+mixer
+Roomba
+garbage disposal
+treadmill
+furnace
+waffle maker
+laptop
+--- 30
+
+[gem]
+ice cream maker
+dehumidifier
+paper shredder
+sump pump
+bread machine
+trash compactor
+garage door opener
+carpet cleaner

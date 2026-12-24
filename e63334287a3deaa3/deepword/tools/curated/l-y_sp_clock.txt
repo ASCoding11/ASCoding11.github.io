@@ -1,0 +1,44 @@
+list: y_sp_clock
+# Name a sport that has a clock or timer
+
+[said]
+basketball
+football
+soccer
+--- 3
+hockey
+swimming
+track
+lacrosse
+rugby
+wrestling
+boxing
+--- 10
+water polo
+running
+cross country
+skiing
+speed skating
+cycling
+handball
+field hockey
+bobsled
+NASCAR
+Formula 1
+triathlon
+marathon
+mma
+rowing
+chess
+luge
+judo
+roller derby
+futsal
+--- 30
+
+[gem]
+goalball
+speedcubing
+korfball
+kabaddi
+orienteering

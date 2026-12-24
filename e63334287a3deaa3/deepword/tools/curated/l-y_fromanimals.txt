@@ -1,0 +1,47 @@
+list: y_fromanimals
+# Name something we get from animals
+
+[said]
+Milk
+Eggs
+Meat
+--- 3
+Wool
+Leather
+Honey
+Fur
+Cheese
+Beef
+Bacon
+--- 10
+Pork
+Chicken
+Feathers
+Butter
+Fish
+Silk
+Love
+Manure
+Yogurt
+Bones
+Ivory
+Jerky
+Cream
+Skin
+Burgers
+Companionship
+Turkey
+Gelatin
+Pearls
+Beeswax
+--- 30
+
+[gem]
+Lanolin
+Down
+Cashmere
+Mohair
+Glue
+Caviar
+Whale oil
+Royal jelly

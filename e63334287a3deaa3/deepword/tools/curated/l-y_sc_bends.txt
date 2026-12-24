@@ -1,0 +1,44 @@
+list: y_sc_bends
+# Name something that bends
+
+[said]
+paper
+knee
+elbow
+--- 3
+arm
+leg
+straw
+wire
+rubber
+paper clip
+plastic
+--- 10
+finger
+pipe cleaner
+back
+metal
+Gumby
+light
+ruler
+tree
+cardboard
+hose
+book
+rope
+gymnast
+snake
+phone
+spine
+toes
+neck
+
+[gem]
+palm tree in a hurricane
+river
+diving board
+crowbar
+pole vault pole
+hockey stick
+bow
+elephant's trunk

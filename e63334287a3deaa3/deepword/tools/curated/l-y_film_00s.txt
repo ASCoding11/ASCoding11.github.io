@@ -1,0 +1,45 @@
+list: y_film_00s
+# Name a movie from the 2000s (2000 to 2009)
+
+[said]
+Shrek
+Finding Nemo
+Avatar
+--- 3
+Spider-Man
+Harry Potter and the Sorcerer's Stone
+Monsters, Inc.
+The Incredibles
+Cars
+Up
+Twilight
+--- 10
+The Dark Knight
+High School Musical
+Mean Girls
+Iron Man
+Pirates of the Caribbean: The Curse of the Black Pearl
+Ratatouille
+Kung Fu Panda
+WALL-E
+Elf
+Lilo & Stitch
+Ice Age
+Madagascar
+The Lord of the Rings: The Fellowship of the Ring
+Transformers
+Night at the Museum
+School of Rock
+The Princess Diaries
+The Polar Express
+Bee Movie
+Coraline
+--- 30
+
+[gem]
+Holes
+Spirited Away
+Hoot
+Sky High
+Millions
+Robots

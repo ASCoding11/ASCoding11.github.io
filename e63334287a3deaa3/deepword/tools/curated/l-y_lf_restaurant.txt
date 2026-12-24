@@ -1,0 +1,54 @@
+list: y_lf_restaurant
+# Name something you'd find in a restaurant
+
+[said]
+Food
+Tables
+Waiter
+--- 3
+Chairs
+Menu
+People
+Chef
+Plates
+Forks
+Napkins
+--- 10
+Drinks
+Cups
+Kitchen
+Spoons
+Knives
+Water
+Salt and pepper
+Ketchup
+Bathroom
+Cash register
+Booth
+Stove
+Money
+Bread
+Lights
+Candles
+Host
+Bar
+Pizza
+TV
+--- 30
+
+[lure]
+Tablecloth
+Bill
+Salad bar
+Fortune cookies
+Mints
+Hand soap
+
+[gem]
+Specials board
+Breadsticks
+Kids' menu
+Maitre d'
+Reservation book
+Lobster tank
+Sneeze guard

@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import os from 'node:os'; import path from 'node:path'; import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { makeKeys, fakeFirestore, fakeFetch, plain } from './fakes.mjs';
+import { OWNERS } from '../../../functions/_captains.js';
 import { CATALOG, pack as svPack, tycoonItem } from '../../../functions/_wallet.js';
 import { resetLimits } from '../../../functions/_lib.js';
 import * as prices from '../../../functions/api/prices.js';
@@ -57,7 +58,7 @@ async function open(viewport) {
   page.on('dialog', d => d.accept());
   await page.goto(ADMIN);
   await page.waitForFunction(() => !!window.__admin);
-  await page.evaluate(() => window.__admin.stub({}));
+  await page.evaluate((t) => { window.__testToken = t; window.__admin.stub({}); }, await keys.token(OWNERS[0]));
   await page.fill('#pw', 'test');
   await page.click('#go');
   await page.waitForFunction(() => window.__pricing && window.__pricing.ready, null, { timeout: 30000 });
@@ -206,7 +207,7 @@ await test('Save signs the changes, the server checks and keeps them, and the ta
 await test('another save made meanwhile is never quietly undone: the tab is told to reload first', async () => {
   resetLimits();
   const other = { k: 'prices', v: 1, t: Date.now(), scale: 0.9 };
-  const r = await prices.onRequestPost({ request: new Request('https://ascoding11.com/api/prices', { method: 'POST', headers: { Origin: BASE, 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign(await sign(page, other), { base: saved1.t })) }), env });
+  const r = await prices.onRequestPost({ request: new Request('https://ascoding11.com/api/prices', { method: 'POST', headers: { Origin: BASE, 'Content-Type': 'application/json', Authorization: 'Bearer ' + await keys.token(OWNERS[0]) }, body: JSON.stringify(Object.assign(await sign(page, other), { base: saved1.t })) }), env });
   assert.equal(r.status, 200, await r.text());
   await page.fill('#pzScale', '1.3');
   await page.click('#pzSave');
@@ -267,7 +268,17 @@ await test('a save the server refuses says why and keeps the changes', async () 
   await page.click('#pzDiscard');
 });
 
-await D.browser.close();
+await test('a save from a Google account that isn\'t a captain\'s is refused, says so, and keeps the changes', async () => {
+  resetLimits(); await D.browser.close();
+  const X = await open({ width: 1280, height: 800 }), t0 = doc('prices/live').t;
+  try {
+    await X.page.evaluate((t) => { window.__testToken = t; }, await keys.token('somebodyElseAAAAAAAAAAAAAAA1'));
+    await X.page.fill('#pzScale', '1.1'); await X.page.click('#pzSave');
+    await X.page.waitForFunction(() => /Couldn’t save/.test(document.querySelector('#p-prices .status').textContent));
+    assert.match(await X.page.textContent('#p-prices .status'), /captain/);
+    assert.equal(doc('prices/live').t, t0); assert.deepEqual(await P(X.page, () => window.__pricing.unsaved), ['scale']);
+  } finally { await X.browser.close(); }
+});
 
 await test('on a phone: everything fits the width, rows wrap to two columns, and editing works by touch', async () => {
   const M = await open({ width: 390, height: 844 });

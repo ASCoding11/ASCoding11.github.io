@@ -1,0 +1,47 @@
+list: y_sp_mononym
+# Name a soccer star known by just one name
+
+[said]
+Pelé
+Neymar
+Ronaldinho
+--- 3
+Ronaldo
+Marta
+Kaká
+Rivaldo
+Cafu
+Marcelo
+Casemiro
+--- 10
+Rodri
+Pedri
+Gavi
+Raphinha
+Richarlison
+Fred
+Ederson
+Fabinho
+Hulk
+Xavi
+Isco
+Deco
+Pepe
+Nani
+Antony
+Endrick
+Rodrygo
+Alisson
+Vitinha
+Jorginho
+--- 30
+
+[gem]
+Garrincha
+Socrates
+Zico
+Bebeto
+Tostão
+Formiga
+Romário
+Dunga

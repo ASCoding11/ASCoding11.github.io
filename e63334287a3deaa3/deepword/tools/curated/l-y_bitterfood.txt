@@ -1,0 +1,46 @@
+list: y_bitterfood
+# Name something bitter to eat or drink
+
+[said]
+coffee
+dark chocolate
+lemon
+--- 3
+grapefruit
+kale
+tea
+brussels sprouts
+lime
+broccoli
+arugula
+--- 10
+medicine
+spinach
+cocoa powder
+olives
+bitter melon
+radish
+cranberries
+espresso
+cabbage
+black tea
+vinegar
+eggplant
+baking chocolate
+lettuce
+pickles
+orange peel
+pomegranate
+onion
+vanilla extract
+asparagus
+--- 30
+
+[gem]
+radicchio
+endive
+tonic water
+dandelion greens
+broccoli rabe
+chicory
+orange marmalade

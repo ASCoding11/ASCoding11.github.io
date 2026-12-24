@@ -1,0 +1,35 @@
+prompt: 1411 | Name an animal with a double P or a double R in its name
+
+[said]
+Hippo
+Parrot
+Ferret
+--- 3
+Guppy
+Sparrow
+Squirrel
+Grasshopper
+Copperhead
+Snapping turtle
+Terrier
+--- 10
+Red snapper
+African grey parrot
+Barracuda
+Gray squirrel
+Flying squirrel
+Whippet
+Yorkshire terrier
+Boston terrier
+Barred owl
+Skipper
+Carrion beetle
+Crappie
+Pygmy hippo
+Scottish terrier
+
+[gem]
+Mudskipper
+Dipper
+Whippoorwill
+Barrelfish

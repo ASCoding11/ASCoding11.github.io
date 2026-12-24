@@ -1,0 +1,45 @@
+list: y_g_amongus
+# Name something in Among Us
+
+[said]
+crewmate
+impostor
+vent
+--- 3
+emergency meeting
+task
+Red
+sus
+Electrical
+Cafeteria
+Medbay
+--- 10
+ghost
+hat
+Cyan
+Reactor
+Admin
+Navigation
+Oxygen
+security camera
+Skeld
+Weapons
+Storage
+Shields
+pet
+wires
+Black
+White
+Lime
+lights out
+spaceship
+report button
+--- 30
+
+[gem]
+Polus
+Mira HQ
+Shapeshifter
+swipe card
+Lower Engine
+Specimen Room

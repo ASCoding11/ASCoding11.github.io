@@ -1,0 +1,8 @@
+prompt: 1757 | Name a word with CUP hiding inside it (like hicCUP)
+
+[gem]
+cupidity
+cupping
+cupped
+reoccupied
+teacup

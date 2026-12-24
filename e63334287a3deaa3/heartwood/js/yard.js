@@ -1,6 +1,6 @@
 /*
  * Idle Woodshop Tycoon's camp, made with craft.js: the sawmill, the workshop, the market truck and its counter, the coffee stand,
- * the greenhouse, the kiln, the carving shed, the Great Lodge, the Legacy tree, the forklift, the fences and the bridge,
+ * the greenhouse, the kiln, the carving shed, the Great Lodge, the Makers' House, the Legacy tree, the forklift, the fences and the bridge,
  * and the things you carry: logs, planks, chairs and money. Boarded walls, shingled roofs, real windows and tools.
  *
  * Every model keeps what world.js moves in userData (the saw, the hammer, the belt's texture, the truck, the register,
@@ -387,6 +387,40 @@
     return g;
   }
 
+  // THE MAKERS' HOUSE (data.js D.MAKERS): a floor for each of them, in their colour with their sign on it. A floor that is
+  // still waiting for somebody is bare boards with a question mark. rooms: their ids from the ground up, '' for nobody yet.
+  var TRADE = {
+    carver: ['#ff9f1c', function (b) { b.box(0.34, 0.4, 0.06, { y: 0.14, z: 0.02, c: '#8b5530', r: 0.02 }).box(0.38, 0.08, 0.16, { y: -0.08, z: 0.06, c: '#c98b4b', r: 0.02 }); [-0.14, 0.14].forEach(function (x) { b.box(0.06, 0.24, 0.06, { x: x, y: -0.22, z: 0.05, c: '#8b5530', r: 0.01 }); }); }],
+    fiddler: ['#ff5d8f', function (b) { b.put({ rz: -0.6 }, function () { b.ball(0.17, 0.15, 0.06, { y: -0.18, z: 0.03, seg: 10, rows: 5, c: '#a8532a' }).ball(0.13, 0.12, 0.06, { y: 0.02, z: 0.03, seg: 10, rows: 5, c: '#a8532a' }).box(0.05, 0.36, 0.05, { y: 0.24, z: 0.06, c: '#3b2a1a', r: 0.01 }).box(0.09, 0.06, 0.05, { y: 0.42, z: 0.06, c: '#3b2a1a', r: 0.01 }); }); b.put({ rz: 0.85, z: 0.05 }, function () { b.box(0.025, 0.72, 0.025, { c: '#fff3d6', r: 0 }); }); }],
+    guard: ['#4a63c8', function (b) { b.box(0.3, 0.36, 0.12, { y: -0.06, z: 0.04, c: '#ffe066', r: 0.03 }).box(0.38, 0.07, 0.16, { y: 0.15, z: 0.04, c: '#2b2d42', r: 0.02 }).box(0.38, 0.07, 0.16, { y: -0.26, z: 0.04, c: '#2b2d42', r: 0.02 }).box(0.04, 0.36, 0.14, { y: -0.06, z: 0.05, c: '#2b2d42', r: 0 }).tube([[-0.1, 0.18, 0.04, 0.02], [0, 0.34, 0.04, 0.02], [0.1, 0.18, 0.04, 0.02]], 5, { c: '#2b2d42' }); }],
+    garden: ['#36c46b', function (b) { b.tube([[0, -0.34, 0.03, 0.03], [0.03, -0.1, 0.03, 0.03], [0, 0.1, 0.03, 0.03]], 5, { c: '#1f7a3c' }).ball(0.12, 0.05, 0.03, { x: 0.12, y: -0.18, z: 0.03, rz: 0.5, seg: 7, rows: 4, c: '#2fb64c' }); for (var i = 0; i < 5; i++) b.ball(0.1, 0.1, 0.04, { x: Math.cos(i * 1.257 + 0.3) * 0.14, y: 0.14 + Math.sin(i * 1.257 + 0.3) * 0.14, z: 0.03, seg: 7, rows: 4, c: '#ff5d8f' }); b.ball(0.08, 0.08, 0.05, { y: 0.14, z: 0.06, seg: 7, rows: 4, c: '#ffd23f' }); }],
+    clerk: ['#9b7bff', function (b) { b.box(0.42, 0.56, 0.04, { z: 0.02, rz: 0.06, c: '#c9d6ea', r: 0.02 }); for (var i = 0; i < 4; i++) b.box(0.28 - 0.08 * (i % 2), 0.04, 0.02, { x: -0.02, y: 0.17 - i * 0.12, z: 0.045, c: i ? '#4b5675' : '#ff5d8f', r: 0 }); b.put({ x: 0.2, y: -0.14, z: 0.07, rz: -0.5 }, function () { b.cyl(0.035, 0.4, 6, { c: '#ff9f1c', r: 0 }); }); }]
+  };
+  // what is on their sign, for them to hold as well
+  function trade(id) { var b = C(); TRADE[id][1](b); return group(b); }
+  function makers(w, d, rooms) {
+    var b = C(), gl = C(), y = 0, H = 1.62;
+    rooms.forEach(function (id, i) {
+      var q = TRADE[id], c = q ? q[0] : '#d9bd8c', h = i ? H : H + 0.24, z = d / 2;
+      if (!i) walls(b, w, d, h, c, '#ffffff', 90);
+      else {
+        [[0, d / 2, 0, w], [w / 2, 0, PI / 2, d], [0, -d / 2, PI, w], [-w / 2, 0, -PI / 2, d]].forEach(function (e, j) { b.put({ x: e[0], y: y + h / 2, z: e[1], ry: e[2] }, function () { b.boards(e[3] - 0.1, h, Math.round((lite() ? 7 : 11) * e[3] / 3.6), { c: c, seed: 91 + i * 4 + j, d: 0.04, kb: 0.74 }); }); });
+        b.box(w - 0.06, h, d - 0.06, { y: y + h / 2, c: c, k: 0.55, r: 0 }); [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (e) { b.box(0.17, h, 0.17, { x: e[0] * w / 2, y: y + h / 2, z: e[1] * d / 2, c: '#ffffff', kb: 0.84, r: 0.025 }); });
+      }
+      var my = y + h - 0.76;
+      // their sign on the left, a lit window on the right, the door or a window with flowers between them
+      b.box(0.94, 0.94, 0.07, { x: -1.4, y: my, z: z + 0.07, c: '#8b5530', r: 0.03 }).box(0.82, 0.82, 0.05, { x: -1.4, y: my, z: z + 0.1, c: '#fffaf0', r: 0.02 });
+      b.put({ x: -1.4, y: my, z: z + 0.14 }, function () { if (q) q[1](b); else { b.tube([[-0.14, 0.12, 0.02, 0.045], [-0.08, 0.26, 0.02, 0.045], [0.08, 0.26, 0.02, 0.045], [0.14, 0.12, 0.02, 0.045], [0.02, -0.02, 0.02, 0.045], [0, -0.13, 0.02, 0.045]], 6, { c: '#9b7bff' }).ball(0.055, 0.055, 0.04, { y: -0.27, z: 0.02, seg: 7, rows: 5, c: '#9b7bff' }); } });
+      pane(b, gl, 0.6, 0.58, { x: 1.4, y: my, z: z + 0.06, glass: q ? '#ffe28a' : '#7f8aa3', shut: lite() ? null : '#ffffff' });
+      if (i) pane(b, gl, 0.74, 0.62, { x: 0, y: my, z: z + 0.06, glass: q ? '#ffe28a' : '#7f8aa3', flowers: !!q });
+      else { door(b, 0.8, 1.3, { x: 0, y: 0.72, z: z + 0.04, c: '#3c4b6b', trim: '#ffffff' }); b.box(1.1, 0.12, 0.13, { y: 1.42, z: z + 0.07, c: '#ffffff', r: 0.02 }).box(1.3, 0.12, 0.42, { y: 0.06, z: z + 0.26, c: '#aab4c8', r: 0.03 }); }
+      [-1, 1].forEach(function (s) { pane(b, gl, 0.6, 0.58, { x: s * (w / 2 + 0.05), y: my, z: 0, ry: s * PI / 2, glass: q ? '#ffe28a' : '#7f8aa3' }); });
+      y += h; b.box(w + 0.26, 0.13, d + 0.26, { y: y, c: '#ffffff', r: 0.03 });
+    });
+    b.hip(w + 0.75, d + 0.75, y + 0.05, 1.3, { c: '#ff7a45', rows: lite() ? 5 : 7, sw: lite() ? 0.6 : 0.42, seed: 14 }); chimney(b, w * 0.28, y + 0.5, -d * 0.12, 1.1, '#aab4c8');
+    var g = group(b); lit(g, gl); return g;
+  }
+
   // ---------------------------------------------------------------- things you carry
   var GLOW = { golden: '#6b4a00', frost: '#0e3a52', ember: '#7a2200', star: '#3b1f8a' }, ITEMS = {};
   // an item in the wood it's made of (sp: a key of HW.DATA.SPECIES). Copies share one shape and are one draw call each.
@@ -498,9 +532,16 @@
     g.userData = { body: body, head: head, tail: tail, legs: legs, ph: 0 };
     return g;
   }
+  // a pot of paint for the treehouse: the colour is on its rim, running down its side and in it
+  function paintPot(c) {
+    var b = C(); b.lathe([[0, 0, 0.8], [0.34, 0, 0.85], [0.36, 0.5], [0.39, 0.52, 1.1], [0.39, 0.57, 1.1], [0.33, 0.57]], 16, { c: '#e9eef5' }).lathe([[0.335, 0.5, 1.05], [0.2, 0.515, 1.1], [0, 0.515, 1.1]], 16, { c: c }).lathe([[0.368, 0.14, 0.92], [0.375, 0.4]], 16, { c: c });
+    [[0.3, 0.2], [1.5, 0.28], [2.6, 0.16]].forEach(function (q) { b.ball(0.06, q[1], 0.03, { x: Math.sin(q[0] - 1.4) * 0.385, y: 0.55 - q[1] * 0.5, z: Math.cos(q[0] - 1.4) * 0.385, ry: q[0] - 1.4, seg: 7, rows: 5, c: c }); });
+    b.tube([[-0.38, 0.5, 0, 0.018], [-0.3, 0.78, 0, 0.018], [0, 0.9, 0, 0.018], [0.3, 0.78, 0, 0.018], [0.38, 0.5, 0, 0.018]], 5, { c: '#5d6b82' });
+    var g = group(b); g.scale.setScalar(1.5); return g;
+  }
   // frees a model that was made for one place (a building in old colours, a pet): its shapes leave the graphics card
   function drop(g) { g.traverse(function (o) { if (!o.isMesh) return; if (o.userData.once) { o.material.map.dispose(); o.material.dispose(); } if (o.userData.once || o.geometry.userData.shape) o.geometry.dispose(); }); }
 
-  var put = { sawmill: sawmill, workshop: workshop, market: market, counter: counter, forklift: forklift, coffeeStand: coffeeStand, bench: bench, greenhouse: greenhouse, kiln: kiln, carving: carving, lodge: lodge, item: item, pallet: pallet, coin: coin, bills: bills, fence: fence, bridge: bridge, stone: stone, pet: pet, drop: drop, pane: pane, door: door };
+  var put = { sawmill: sawmill, workshop: workshop, market: market, counter: counter, forklift: forklift, coffeeStand: coffeeStand, bench: bench, greenhouse: greenhouse, kiln: kiln, carving: carving, lodge: lodge, makers: makers, trade: trade, paintPot: paintPot, item: item, pallet: pallet, coin: coin, bills: bills, fence: fence, bridge: bridge, stone: stone, pet: pet, drop: drop, pane: pane, door: door };
   for (var k in put) M[k] = put[k];
 })();

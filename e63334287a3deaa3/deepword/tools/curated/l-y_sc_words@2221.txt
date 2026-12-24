@@ -1,0 +1,46 @@
+prompt: 2221 | Name a science word that starts with T
+
+[said]
+temperature
+test tube
+telescope
+--- 3
+thermometer
+theory
+tornado
+tissue
+trait
+tectonic plates
+tsunami
+--- 10
+thermal energy
+titanium
+technology
+tin
+tree
+tide
+triceps
+tendon
+tundra
+transpiration
+thunder
+tongs
+taste
+tibia
+thorax
+toxic
+toxin
+tungsten
+T. rex
+tropical
+--- 30
+
+[gem]
+tardigrade
+thermodynamics
+taxonomy
+topography
+troposphere
+thyroid
+trilobite
+tessellation

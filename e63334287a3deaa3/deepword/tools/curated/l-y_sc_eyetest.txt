@@ -1,0 +1,45 @@
+list: y_sc_eyetest
+# Name something you'd find or see at an eye doctor or in an eye test
+
+[said]
+glasses
+letters
+eye chart
+--- 3
+eye drops
+contacts
+E
+eye doctor
+light
+chair
+air puff
+--- 10
+machine
+lenses
+frames
+eyes
+mirror
+hot air balloon
+colorblind test
+numbers
+cover your eye
+sunglasses
+blurry letters
+doctor
+microscope
+F
+computer
+ophthalmologist
+waiting room
+picture
+prescription
+
+[gem]
+house at the end of a road
+phoropter
+pinhole
+retina photo
+20/20
+Ishihara plate
+glasses case
+red and green lights

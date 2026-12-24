@@ -51,6 +51,15 @@ run({
     ok(JSON.stringify(r.kept) === '[100,3,10,4,2,false]', 'a retry keeps time, kills, shots, hits, takedowns and seen', r.kept);
     ok(r.over && r.rec && r.rec.best >= 100 && !r.rec.ghost, 'no false best time or Ghost after a retry', [r.over, r.rec]); ok(JSON.stringify(r.again) === '[0,0,true,0]', 'a fresh start is fresh', r.again);
   },
+  async told(b) {
+    // the radio's smoke is what the throw key throws; a tip that fits how you fell; the goal's marker keeps off the title
+    const p = await page(b, { w: 844, h: 390, touch: true }), r = await p.evaluate(() => {
+      const t = window.__RP__, o = {}, G = RP.G, mark = () => document.getElementById('objMark').classList.contains('on'); t.start('villa'); t.step(20); o.card = [document.getElementById('card').classList.contains('on'), mark()]; t.sim(400); o.after = [document.getElementById('card').classList.contains('on'), mark()];
+      const n = k => G.player.inv[k].reserve; o.was = [n('smoke'), n('frag')]; window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyG', bubbles: true })); t.step(5); window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyG', bubbles: true })); t.step(40); o.now = [n('smoke'), n('frag')];
+      o.tips = []; for (let i = 0; i < 4; i++) { t.start('chase'); t.step(5); G.player.godT = 0; G.player.graceT = 0; G.player.takeDamage(1e5, {}); t.step(200); o.tips.push(document.getElementById('resRows').innerText); } return o;
+    });
+    ok(r.card[0] && !r.card[1] && !r.after[0] && r.after[1], 'the marker waits for the title to go', r); ok(r.was[0] - r.now[0] === 1 && r.was[1] === r.now[1], 'smoke first in Lemon Light', r); ok(r.tips.every(s => s && !/bends|from the car/.test(s)), 'fell on foot: no driving tip', r.tips);
+  },
   async road(b) {
     const p = await page(b), r = await p.evaluate(() => {
       const t = window.__RP__, W = RP.W, o = { hills: [] }; t.start('chase');
@@ -85,7 +94,7 @@ run({
     ok(r.playing !== 'suspended' && r.paused[0] === 'suspended' && r.paused[1] === 'pause', 'paused is silent', [r.playing, r.paused]); ok(r.esc[0] === 'pause' && r.esc[1], 'Esc in Settings goes back to the pause menu', r.esc); ok(r.esc2[0] === '' && !r.esc2[1] && r.esc2[2] === 'running', 'and again goes on, with sound', r.esc2);
     ok(r.early === 0 && r.spare.length === 1 && r.spare[0][0] < 70 && r.spare[0][1] < 6 && r.mark && r.one === 1, 'no car near in the chase: one comes, marked, and only one', [r.early, r.spare, r.mark, r.one]);
     await p.reload(); await p.waitForFunction('window.__ready', null, { timeout: 90000 });
-    r = await p.evaluate(() => { const b = document.getElementById('btnGoOn'), o = { text: b.hidden ? '' : b.textContent, focus: document.activeElement === b }; b.click(); window.__RP__.step(2); const P = RP.G.player; o.at = [RP.G.mission.id, RP.G.mission.step, Math.round(P.pos.x), Math.round(P.pos.z), Math.round(RP.G.time), P.kills]; document.getElementById('pQuit').click(); o.gone = b.hidden; sessionStorage.setItem('blacktie:run', '{"v":1,"id":"villa","cp":9,"pos":"x"}'); return o; });
+    r = await p.evaluate(() => { const b = document.getElementById('btnGoOn'), o = { text: b.hidden ? '' : b.textContent, focus: document.activeElement === b }; b.click(); window.__RP__.step(2); const P = RP.G.player; o.at = [RP.G.mission.id, RP.G.mission.step, Math.round(P.pos.x), Math.round(P.pos.z), Math.round(RP.G.time), P.kills]; document.getElementById('pQuit').click(); document.getElementById('pYes').click(); o.gone = b.hidden; sessionStorage.setItem('blacktie:run', '{"v":1,"id":"villa","cp":9,"pos":"x"}'); return o; });
     ok(/Continue: Lemon Light/.test(r.text) && r.focus && JSON.stringify(r.at) === '["villa",1,-171,8,80,2]', 'after a reload, Continue goes on from the checkpoint', r); ok(r.gone, 'quitting forgets it');
     await p.reload(); await p.waitForFunction('window.__ready', null, { timeout: 90000 }); ok(await p.evaluate(() => { document.getElementById('btnGoOn').click(); return RP.G.mission.step === 0 && RP.G.mission.id === 'villa'; }), 'a broken note starts the mission from the beginning');
   },
@@ -94,7 +103,7 @@ run({
       const t = window.__RP__, go = (sneak, i, front) => {
         if (!i) { t.start('piazza'); } RP.G.guards.forEach(g => { g.alive = false; g.ghost = true; g.actor.root.visible = false; }); t.step(130); const P = RP.G.player, a = i * 0.785;
         const g = RP.AI.spawnGuard('sentry', { x: -8, z: 18, yaw: a }); g.yaw = a; const f = front ? -1 : 1; P.pos.set(-8 - Math.sin(a) * 4 * f, 2.6, 18 - Math.cos(a) * 4 * f); P.yaw = a; P.stealth = sneak; RP.Cam.reset(P); RP.Cam.yaw = a; let seen = 0, td = false;
-        for (let n = 0, ready = -1; n < 420 && !td; n++) { RP.Cam.yaw = P.yaw = Math.atan2(g.pos.x - P.pos.x, g.pos.z - P.pos.z); g.yaw = a; t.move(0, g.pos.distanceTo(P.pos) > 1.25 ? 1 : 0); t.step(1); if (RP.Player.takedownTarget(P)) { if (ready < 0) ready = n; } if (ready >= 0 && n - ready >= 15) t.press('fire', true); if (P.state === 'takedown') td = true; if (g.aware > 0.7) { seen = 1; if (!sneak) break; } }
+        for (let n = 0, ready = -1; n < 420 && !td; n++) { P.hp = 100; RP.Cam.yaw = P.yaw = Math.atan2(g.pos.x - P.pos.x, g.pos.z - P.pos.z); g.yaw = a; t.move(0, g.pos.distanceTo(P.pos) > 1.25 ? 1 : 0); t.step(1); if (RP.Player.takedownTarget(P)) { if (ready < 0) ready = n; } if (ready >= 0 && n - ready >= 15) t.press('fire', true); if (P.state === 'takedown') td = true; if (g.aware > 0.7) { seen = 1; if (!sneak) break; } }
         t.press('fire', false); t.move(0, 0); return [td, seen, +g.pos.distanceTo(P.pos).toFixed(2)]; };
       const o = { sneak: [], walk: [], front: [] }; RP._noDraw = true; for (let i = 0; i < 8; i++) o.sneak.push(go(true, i)); for (let i = 0; i < 4; i++) o.walk.push(go(false, i)); for (let i = 0; i < 4; i++) o.front.push(go(true, i, true)); return o;
     });

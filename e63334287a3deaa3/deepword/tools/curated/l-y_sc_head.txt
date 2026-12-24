@@ -1,0 +1,47 @@
+list: y_sc_head
+# Name something on your face or head
+
+[said]
+nose
+eyes
+mouth
+--- 3
+ears
+hair
+lips
+eyebrows
+eyelashes
+teeth
+cheeks
+--- 10
+chin
+forehead
+tongue
+freckles
+beard
+mustache
+glasses
+skin
+jaw
+scalp
+skull
+nostrils
+hat
+brain
+dimples
+pimple
+makeup
+earrings
+bangs
+eyelids
+--- 30
+
+[gem]
+philtrum
+cowlick
+widow's peak
+temple
+double chin
+crow's feet
+bridge of the nose
+uvula

@@ -1,0 +1,53 @@
+list: y_lifen_orange
+# Name a shade of orange (like tangerine)
+
+[said]
+Tangerine
+Peach
+Dark orange
+--- 3
+Neon orange
+Light orange
+Burnt orange
+Bright orange
+Coral
+Pumpkin
+Red orange
+--- 10
+Yellow orange
+Amber
+Carrot
+Apricot
+Rust
+Mango
+Pastel orange
+Salmon
+Sunset
+Cantaloupe
+Marigold
+Terracotta
+Copper
+Traffic cone orange
+Hunter orange
+Melon
+Fire orange
+Creamsicle
+Orange juice
+Clementine
+--- 30
+
+[lure]
+Cheeto orange
+Ginger
+Basketball orange
+Mandarin
+
+[gem]
+Vermilion
+Persimmon
+Safety orange
+Tiger lily
+Macaroni and cheese
+Atomic tangerine
+Papaya
+Butternut

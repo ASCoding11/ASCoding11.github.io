@@ -1,0 +1,39 @@
+list: y_weasels
+# Name an animal from the weasel or skunk family
+
+[said]
+Weasel
+Otter
+Skunk
+--- 3
+Ferret
+Badger
+Honey badger
+Mink
+Wolverine
+Sea otter
+River otter
+--- 10
+Stoat
+Polecat
+Marten
+Fisher
+Striped skunk
+American badger
+Giant otter
+Spotted skunk
+Black-footed ferret
+European badger
+Least weasel
+Sable
+Asian small-clawed otter
+
+[gem]
+Tayra
+Grison
+Zorilla
+Hog badger
+Marbled polecat
+Yellow-throated marten
+Hog-nosed skunk
+Stink badger

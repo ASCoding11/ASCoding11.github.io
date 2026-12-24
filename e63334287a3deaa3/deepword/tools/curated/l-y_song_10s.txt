@@ -1,0 +1,44 @@
+list: y_song_10s
+# Name a hit song from the 2010s (2010 to 2019)
+
+[said]
+Shake It Off
+Old Town Road
+Uptown Funk
+--- 3
+Despacito
+Bad Guy
+Call Me Maybe
+Happy
+Let It Go
+Shape of You
+Firework
+--- 10
+Blank Space
+Royals
+Roar
+Rolling in the Deep
+Thank U, Next
+Believer
+Dynamite
+Someone Like You
+Baby
+Can't Stop the Feeling!
+Sunflower
+Havana
+Hello
+Gangnam Style
+All of Me
+Sucker
+What Makes You Beautiful
+Watermelon Sugar
+Closer
+Perfect
+--- 30
+
+[gem]
+The Fox (What Does the Fox Say?)
+Budapest
+Riptide
+Baby Shark
+Best Day of My Life

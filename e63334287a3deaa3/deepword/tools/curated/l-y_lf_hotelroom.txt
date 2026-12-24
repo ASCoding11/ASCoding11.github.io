@@ -1,0 +1,53 @@
+list: y_lf_hotelroom
+# Name something you'd find in a hotel room
+
+[said]
+Bed
+TV
+Towel
+--- 3
+Pillow
+Soap
+Shower
+Shampoo
+Bathroom
+Toilet
+Phone
+--- 10
+Blanket
+Bible
+Lamp
+Desk
+Remote
+Fridge
+Coffee maker
+Sheets
+Toilet paper
+Chair
+Closet
+Mirror
+Clock
+Window
+Nightstand
+Key
+Air conditioner
+Hangers
+Iron
+Microwave
+--- 30
+
+[lure]
+Safe
+Bathrobe
+Notepad
+Bathtub
+Bed bugs
+Balcony
+
+[gem]
+Do not disturb sign
+Room service menu
+Mini bar
+Peephole
+Luggage rack
+Chocolate on the pillow

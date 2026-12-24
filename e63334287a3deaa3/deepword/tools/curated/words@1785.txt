@@ -1,0 +1,7 @@
+prompt: 1785 | Name a word that starts with TRI (like TRIANGLE)
+
+[gem]
+triceratops
+trilobite
+triathlon
+triage

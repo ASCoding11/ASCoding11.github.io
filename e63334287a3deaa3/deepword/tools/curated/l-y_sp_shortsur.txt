@@ -1,0 +1,47 @@
+list: y_sp_shortsur
+# Name an athlete whose last name has four letters or fewer, like Babe Ruth
+
+[said]
+Babe Ruth
+Usain Bolt
+Larry Bird
+--- 3
+Steve Nash
+Sue Bird
+Sam Kerr
+Mia Hamm
+Ty Cobb
+Muhammad Ali
+Laila Ali
+--- 10
+Jared Goff
+Derek Carr
+Tony Hawk
+Chloe Kim
+Michelle Kwan
+Grant Hill
+Damon Hill
+Harry Kane
+Patrick Kane
+Willie Mays
+Luke Shaw
+Bruce Lee
+Suni Lee
+Bobby Orr
+Tyson Fury
+Kevin Love
+Brett Hull
+Jason Kidd
+Derrick Rose
+Rory Best
+--- 30
+
+[gem]
+Eileen Gu
+John Cena
+Randy Moss
+Mel Ott
+Ernie Els
+Bo Nix
+Se Ri Pak
+Lydia Ko

@@ -1,0 +1,8 @@
+prompt: 1809 | Name a six-letter word that starts with P (like PENCIL)
+
+[gem]
+possum
+pewter
+pimple
+peptic
+punter

@@ -1,0 +1,45 @@
+list: y_sc_contagious
+# Name an illness or infection you can catch (like the flu)
+
+[said]
+flu
+COVID
+cold
+--- 3
+chicken pox
+measles
+rabies
+polio
+strep throat
+pink eye
+mumps
+--- 10
+tetanus
+pneumonia
+mono
+stomach bug
+whooping cough
+lice
+hepatitis B
+tuberculosis
+smallpox
+hand foot and mouth disease
+meningitis
+bronchitis
+malaria
+fever
+rubella
+Ebola
+parvo
+RSV
+distemper
+
+[gem]
+ringworm
+kennel cough
+diphtheria
+fifth disease
+scarlet fever
+shingles
+tapeworm
+feline leukemia

@@ -6,6 +6,7 @@
   'use strict';
   var K = RP.Parks, TAU = Math.PI * 2, FX = 319.5, FZ = 319.9, W = -Math.PI / 2, KEEP = [[FX, FZ, 6.6], [311, 296, 4], [311, 345, 4], [365.5, 366, 6.5], [332, 378, 4.5], [366, 372, 4]];
   K.add('bryant', {
+    noTree: function (x, z) { return Math.hypot(x - 448.6, z - 317) < 6 || Math.hypot(x - 446, z - 301) < 6 || Math.hypot(x - 449.5, z - 288) < 7; },   // (the terrace's monument and the two kiosks)
     near: 200, stone: 'pkGranite', cut: [[289.5, 387.5, 3], [292, 264, 3], [299, 256.5, 3], [311, 296, 3], [311, 345, 3], [317.5, 320.5, 4], [332, 378, 3], [365.5, 366, 4], [423, 255, 4], [423, 386.5, 4], [446.5, 350, 6], [448, 301, 5], [449.5, 288, 5]], grass: 1.0,
     ground: [['water', 2.02, K.disc(FX, FZ, 4.3, 40), true], ['pale', 1.515, K.disc(FX, FZ, 7.4, 40), true]],
     things: function (S, p, L) {
