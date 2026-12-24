@@ -66,7 +66,8 @@
     if (def.intro) def.intro(M); };
 
   /* a checkpoint: what is done so far, where to come back in, and the mission's own state */
-  M.checkpoint = (pos) => { cp = { ids: MO.level.targets.filter((q) => q.planted && q.destroyed).map((q) => q.id), pos: pos, st: Object.assign({}, st) }; cpT = 1.8; if (!MO.mp) MO.player.mend(); keep(); };      // (a moment later the HUD says so)
+  let fell = 0;      // how often you have fallen since the last checkpoint (a mission's cpHint: what it tells somebody who keeps falling at the same place)
+  M.checkpoint = (pos) => { fell = 0; cp = { ids: MO.level.targets.filter((q) => q.planted && q.destroyed).map((q) => q.id), pos: pos, st: Object.assign({}, st) }; cpT = 1.8; if (!MO.mp) MO.player.mend(); keep(); };      // (a moment later the HUD says so)
   /* the last checkpoint is also kept in the save (`cp`), so a reload, a closed lid or Quit does not lose the mission: the
      title then offers Continue. One is kept, whichever mission it is from; the next one made replaces it, and finishing
      that mission or resetting the story clears it. saved(): it, if it is for this mission and in one piece; resume():
@@ -140,6 +141,6 @@
     M.state = 'dead'; MO.audio.play('mission_fail', { vol: 0.8 }); MO.audio.setIntensity(0);
     document.getElementById('d-head').textContent = T(failLine ? 'Mission failed' : 'Killed in action');      // (Marcel shot, or the clock run out: nobody killed you)
     const def = D(); document.getElementById('d-line').textContent = failLine ? T(failLine) + ' ' : killer();
-    document.getElementById('d-line').textContent += cp ? T(def.cpLine) : T(def.startLine); setTimeout(() => { if (M.state === 'dead') MO.emit('state', 'dead'); }, 1500); });      // (only if you are still down: never put the death screen over a mission that has started again)
+    fell = cp && !failLine ? fell + 1 : 0; const tip = fell >= 2 && def.cpHint; document.getElementById('d-line').textContent += (tip ? T(tip) + ' ' : '') + (cp ? T(def.cpLine) : T(def.startLine)); setTimeout(() => { if (M.state === 'dead') MO.emit('state', 'dead'); }, 1500); });      // (only if you are still down: never put the death screen over a mission that has started again)
   M.hasCp = () => !!cp;
 })();
