@@ -418,3 +418,7 @@ body:not(.touch) #tel{height:min(606px,calc(100vh/var(--ui,1) - 40px));bottom:mi
 @media (min-width:761px) and (min-height:481px) and (max-height:600px){ .title p{display:none} }
 @media (max-height:640px){ body:not(.touch):has(#card.on) :is(#here,#place){opacity:0!important} }
 @media (min-width:761px) and (min-height:481px) and (max-height:700px){ #mapPick:has(#mpTurns:not(:empty):not([hidden])) #mpPic{display:none} body:not(.touch) #card{top:calc(var(--t) + min(212px,34vh))} }
+/* the phone in hand on a narrow screen: what would peep out half from behind it goes */
+@media (max-width:760px) and (orientation:portrait){ body.touch.phone :is(#speed,#radioBtn,#way){opacity:0;pointer-events:none} }
+/* the smallest phones: the title keeps its foot on the screen in Spanish as well */
+@media (max-width:375px) and (orientation:portrait){ .title .menu a.btn{font-size:16px} .title .menu .btn,.title .menu a.btn{min-height:44px} .title p{margin-top:10px;font-size:15px} .title{gap:1.8vh;left:28px;right:18px} }
