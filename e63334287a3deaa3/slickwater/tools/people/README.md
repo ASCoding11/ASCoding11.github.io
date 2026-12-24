@@ -83,3 +83,7 @@ The walk (version 14). `js/chars.js` `_legs`: a foot counts as planted by its sp
 one 7 % slower, the stride makes up for it). Old people take shorter, quicker steps (`quick` in `js/motion.js` `take`). `pack.mjs` puts the root bone on the ground and stops if the hips are not at 0.85 to 0.98 m: nyf10 had its root 1.19 m
 under the pavement, so the engine took it for a giant and it skated. `tests/walk-check.js` measures the street (at least one foot still in every moment, nobody in step for long, how often somebody moves another way than they face),
 `tests/arms-check.js` forearms inside coats, in six ways of walking. **Read people near you from `RP.Peds.list`:** the position in `RP.Crowd.list` stands still while somebody has a full body.
+
+**Lamplight on people.** Every material of a person, and of what they carry, goes through `RP.Chars.lit(material, crowd, held)`: it adds the see-through (`RP.Through.on`, not for held things) and a ceiling on the light of lamps, shops and headlights (`RP.Chars.LAMPS`: from where it is pressed together, and what it never passes). Without it a face two metres before a car was a white patch.
+
+**Brows.** Seven faces had eyebrows that met over the nose in one dark bar (it is in their pictures). `C.BROWS` in `js/chars.js` says how much skin comes back between them; the shader does it, the models are as they were. Measured from the ground: `u.h - 0.112` is the height of the eyes (`userData.eyes` counts from the head bone).

@@ -128,7 +128,7 @@
         .replace('#include <map_fragment>', 'diffuseColor.rgb *= vC.x > 1.0 ? vHair * (0.72 + 0.62 * vC.y) : dye(texture(uAtlas, vec3(vC.xy, vWho.x)).rgb, vDye, vCoat, vC.z, vC.w);')
         .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n if (!(dot(normal, normal) > 0.5)) normal = normalize(vViewPosition);');
     };
-    m.customProgramCacheKey = function () { return key; }; if (lit) RP.Through.on(m, true); return m;
+    m.customProgramCacheKey = function () { return key; }; if (lit) RP.Chars.lit(m, true); return m;
   }
   function build() {
     var B = RP.Chars.BODIES, kinds = Object.keys(B).filter(function (n) { return B[n].ny || B[n].job || /^patrol/.test(n); }), low = !RP.R.q.shadow, nb = Math.min(kinds.length, 64), i;
@@ -140,8 +140,8 @@
     C.TINTS = [null].concat(RP.Chars.CLOTH || []);
     cv = document.createElement('canvas'); cv.width = cv.height = W; cx = cv.getContext('2d', { willReadFrequently: true });
     var mat = patch(new T.MeshStandardMaterial({ roughness: 0.92, metalness: 0 }), 'gb-crowd', true); mesh = new T.BatchedMesh(C.MAX, nb * 4100, nb * 15500, mat); mesh.name = 'crowd'; mesh.sortObjects = false; mesh.frustumCulled = false; mesh.receiveShadow = true; RP.R.scene.add(mesh);
-    brollies = new T.InstancedMesh(RP.Motion.farUmbrella(), new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, side: T.DoubleSide }), C.MAX); brollies.setColorAt(0, new T.Color(1, 1, 1)); brollies.count = 0; brollies.visible = false; brollies.frustumCulled = false; brollies.castShadow = !low; RP.R.scene.add(brollies);
-    var many = function (g, n, name) { var o = new T.InstancedMesh(g, new T.MeshStandardMaterial({ vertexColors: !!g.attributes.color, roughness: 0.75, side: name === 'prams' ? T.DoubleSide : T.FrontSide }), n); o.setColorAt(0, new T.Color(1, 1, 1)); o.count = 0; o.visible = false; o.frustumCulled = false; o.castShadow = !low; o.name = name; RP.R.scene.add(o); return o; }; sacks = many(sack(), C.MAX, 'sacks'); sacks.material.side = T.DoubleSide; things = many(RP.Motion.farThing(), C.MAX, 'things'); prams = many(RP.Motion.farStroller(), 24, 'prams');
+    brollies = new T.InstancedMesh(RP.Motion.farUmbrella(), RP.Chars.lit(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, side: T.DoubleSide }), false, true), C.MAX); brollies.setColorAt(0, new T.Color(1, 1, 1)); brollies.count = 0; brollies.visible = false; brollies.frustumCulled = false; brollies.castShadow = !low; RP.R.scene.add(brollies);
+    var many = function (g, n, name) { var o = new T.InstancedMesh(g, RP.Chars.lit(new T.MeshStandardMaterial({ vertexColors: !!g.attributes.color, roughness: 0.75, side: name === 'prams' ? T.DoubleSide : T.FrontSide }), false, true), n); o.setColorAt(0, new T.Color(1, 1, 1)); o.count = 0; o.visible = false; o.frustumCulled = false; o.castShadow = !low; o.name = name; RP.R.scene.add(o); return o; }; sacks = many(sack(), C.MAX, 'sacks'); sacks.material.side = T.DoubleSide; things = many(RP.Motion.farThing(), C.MAX, 'things'); prams = many(RP.Motion.farStroller(), 24, 'prams');
     if (!low) { mesh.castShadow = true; mesh.customDepthMaterial = patch(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), 'gb-crowd-shade', false);
       // (a shadow does not show how many corners a person has: for its picture everybody is one of the simple shapes)
       var was = [], draw = mesh.onBeforeShadow; mesh.onBeforeShadow = function () { was.length = 0; C.list.forEach(function (h) { var l = h.d < 12 ? 2 : h.d < 25 ? 3 : 4; if (h.seen && h.lod < l) { was.push(h); mesh.setGeometryIdAt(h.id, SHAPE[h.body].id[l]); } }); draw.apply(this, arguments); };

@@ -194,7 +194,7 @@
   function template(name, g) {
     var root = g.scene, u = root.userData, low = RP.R.q && !RP.R.q.shadow, jobs = [], done = [];
     root.traverse(function (o) {
-      if (o.name === 'Armature') { u.h = o.userData.h; u.eyes = o.userData.eyes; u.coat = o.userData.coat; u.tones = o.userData.tones; }
+      if (o.name === 'Armature') { u.h = o.userData.h; u.eyes = o.userData.eyes; u.coat = o.userData.coat; u.tones = o.userData.tones; if (BROWS[name]) u.brow = new T.Vector3(0, u.h - 0.112 + 0.021, BROWS[name]); }
       if (o.isBone && o.name === 'pelvis') u.sc = o.position.z / REF_PELVIS;
       if (!o.isMesh) return;
       var hair = /^Hair/.test(o.name), L = /^LOD(\d)/.exec(o.name);
@@ -225,6 +225,19 @@
   }
   C.readyLooks = function () { open = true; WAITING.splice(0).forEach(ready); };     // (once all lights are there: a program is made for their number)
 
+  // Every material a person wears or is made of goes through here: see-through in front of the camera (js/through.js), and an end to how much lamplight a
+  // person takes. Lamps, shops and headlights add up without one (js/night.js), and two metres before a car a face was a white patch without eyes. Up to
+  // `x` the light stays as it is, what is over that is pressed together and never passes `y`. By day this does nothing: the lamps' light is on its own here
+  C.LAMPS = { value: new T.Vector2(2.2, 4.4) };
+  C.lit = function (m, crowd, held) {      // (held: a thing in a hand, whose place says nothing about where its owner stands, so never see-through)
+    var was = m.onBeforeCompile, key = m.customProgramCacheKey;
+    m.onBeforeCompile = function (sh, r) {
+      was.call(this, sh, r); sh.uniforms.uLampMax = C.LAMPS;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_maps>', T.ShaderChunk.lights_fragment_maps.split('cityLamps(').join('manLamps('))
+        .replace('void main() {', '#ifdef USE_FOG\nuniform vec2 uLampMax; vec3 manLamps(vec3 p, vec3 n) { vec3 c = cityLamps(p, n); float l = max(c.r, max(c.g, c.b)), w = uLampMax.y - uLampMax.x; return l > uLampMax.x ? c * ((uLampMax.x + w * (1.0 - exp((uLampMax.x - l) / w))) / l) : c; }\n#endif\nvoid main() {');
+    };
+    m.customProgramCacheKey = function () { return key.call(this) + '-l'; }; return held ? m : RP.Through.on(m, crowd);
+  };
   // How a person is shaded. The mesh carries what each part is made of (`_mat`: skin, gloss, eyeball, cloth that takes a
   // tint). Skin gets a little sheen and a warm edge where the light falls off, so a face does not look like painted
   // plastic; cloth a soft sheen in the sky's colour where it turns away from the eye, so a black suit keeps its shape
@@ -248,7 +261,7 @@
           '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55; }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, vMat.z), vMat.y));');
     };
-    m.customProgramCacheKey = function () { return 'rp-person'; }; RP.Through.on(m);
+    m.customProgramCacheKey = function () { return 'rp-person'; }; C.lit(m);
   }
   // Our own people. `_mat` is skin, gloss, wet (an eyeball), and the last number means `thin` on skin (ears, nostrils) and
   // `takes a tint` on cloth. Skin: light goes in and comes out a little further on, the red furthest, so the edge between
@@ -277,17 +290,19 @@
   // the scalp painted on the head, where long hair lies over it: the hair's own colour without a shine, or the coarser heads show it as a pale cap with corners
   function scalpOf(root, hex) { var c = RP.col(hex); return new T.Vector4(c.r * 0.7, c.g * 0.7, c.b * 0.7, under(root) ? 1 : 0); }
   // (how far a point is painted: where its colour lies between this one's skin and the paint, build.py's tones. The picture's fourth number can't say it, squeeze.js drops that)
+  // Eyebrows that met over the nose in one dark bar (it is in the faces' own pictures): how much of the skin comes back between them, from 0 to 1
+  var BROWS = C.BROWS = { nym23: 1, nym15: 1, nym09: 1, nym04: 0.85, nyf17: 0.85, nym10: 0.8, nym25: 0.8 };
   function shadeOwn(m, hair, u) {
     var to = u.tones || [1, 1, 1, 0, 0, 0], skinC = new T.Vector3(to[0], to[1], to[2]), paintC = new T.Vector3(to[3], to[4], to[5]);
     m.metalness = 0; m.roughness = 1; m.defines = Object.assign(m.defines || {}, { OWN_SKIN: 1 }); if (!m.userData.tint || !m.userData.tint.value.isColor) m.userData.tint = { value: new T.Color(1, 1, 1) };
     m.onBeforeCompile = function (sh) {
-      sh.uniforms.uRim = RP.R.rimU; sh.uniforms.uTint = m.userData.tint; sh.uniforms.uPore = { value: pores() }; sh.uniforms.uSkinC = { value: skinC }; sh.uniforms.uPaintC = { value: paintC }; sh.uniforms.uEyes = { value: (u.h || 9) - 0.112 }; sh.uniforms.uScalp = { value: m.userData.scalp && m.userData.scalp.isVector4 ? m.userData.scalp : new T.Vector4() };
-      sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat; varying float vRestY;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat; vRestY = position.y;');
-      sh.uniforms.uCoat = { value: u.coatV || (u.coatV = new T.Vector4().fromArray(u.coat || [0.5, 0.5, 0.5, 0])) }; sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform vec4 uCoat; uniform vec4 uScalp; uniform vec3 uSkinC; uniform vec3 uPaintC; uniform float uEyes; uniform sampler2D uPore; varying vec4 vMat; varying float vRestY;\n' + C.DYE + sh.fragmentShader
+      sh.uniforms.uRim = RP.R.rimU; sh.uniforms.uTint = m.userData.tint; sh.uniforms.uPore = { value: pores() }; sh.uniforms.uSkinC = { value: skinC }; sh.uniforms.uPaintC = { value: paintC }; sh.uniforms.uEyes = { value: (u.h || 9) - 0.112 }; sh.uniforms.uBrow = { value: u.brow || new T.Vector3() }; sh.uniforms.uScalp = { value: m.userData.scalp && m.userData.scalp.isVector4 ? m.userData.scalp : new T.Vector4() };
+      sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat; varying float vRestY; varying float vRestX;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat; vRestY = position.y; vRestX = position.x;');
+      sh.uniforms.uCoat = { value: u.coatV || (u.coatV = new T.Vector4().fromArray(u.coat || [0.5, 0.5, 0.5, 0])) }; sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform vec4 uCoat; uniform vec4 uScalp; uniform vec3 uSkinC; uniform vec3 uPaintC; uniform float uEyes; uniform vec3 uBrow; uniform sampler2D uPore; varying vec4 vMat; varying float vRestY; varying float vRestX;\n' + C.DYE + sh.fragmentShader
         // (a shadow's soft edge is drawn with noise: on asphalt nobody sees it, on a chest under a chin it is a net of dots)
         .replace('#include <shadowmap_pars_fragment>', T.ShaderChunk.shadowmap_pars_fragment.split('interleavedGradientNoise( gl_FragCoord.xy ) * PI2').join('0.7'))
         .replace('#include <lights_physical_pars_fragment>', OWNLIT)
-        .replace('#include <map_fragment>', '#include <map_fragment>\n float skinK = smoothstep(0.35, 0.65, vMat.x), eyeK = vMat.z, clothK = (1.0 - skinK) * (1.0 - eyeK); vec3 toP = uPaintC - uSkinC; float cov = smoothstep(0.25, 0.90, dot(diffuseColor.rgb - uSkinC, toP) / max(dot(toP, toP), 0.002)); vec3 pore = texture2D(uPore, vMapUv * 34.0).xyz; float poreK = skinK * (1.0 - eyeK) * clamp(1.6 - length(vViewPosition) * 0.75, 0.0, 1.0);\n diffuseColor.rgb = dye(diffuseColor.rgb, uTint, uCoat, vMat.w * clothK, vRestY); diffuseColor.rgb *= (1.0 + (pore.z - 0.45) * 0.10 * poreK); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.35, 0.5, 0.15))), 0.24 * skinK); float scalpK = uScalp.w * skinK * (1.0 - eyeK) * cov * max(1.0 - smoothstep(0.02, 0.15, vMat.y), smoothstep(0.055, 0.065, vRestY - uEyes)); diffuseColor.rgb = mix(diffuseColor.rgb, uScalp.rgb, scalpK);')
+        .replace('#include <map_fragment>', '#include <map_fragment>\n float skinK = smoothstep(0.35, 0.65, vMat.x), eyeK = vMat.z, clothK = (1.0 - skinK) * (1.0 - eyeK); vec3 toP = uPaintC - uSkinC; float cov = smoothstep(0.25, 0.90, dot(diffuseColor.rgb - uSkinC, toP) / max(dot(toP, toP), 0.002)); vec3 pore = texture2D(uPore, vMapUv * 34.0).xyz; float poreK = skinK * (1.0 - eyeK) * clamp(1.6 - length(vViewPosition) * 0.75, 0.0, 1.0);\n diffuseColor.rgb = dye(diffuseColor.rgb, uTint, uCoat, vMat.w * clothK, vRestY); if (uBrow.z > 0.0) { float bk = uBrow.z * skinK * (1.0 - eyeK) * smoothstep(0.018, 0.0085, abs(vRestX - uBrow.x)) * smoothstep(0.022, 0.011, abs(vRestY - uBrow.y)); diffuseColor.rgb = mix(diffuseColor.rgb, max(diffuseColor.rgb, uSkinC), bk); } diffuseColor.rgb *= (1.0 + (pore.z - 0.45) * 0.10 * poreK); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.35, 0.5, 0.15))), 0.24 * skinK); float scalpK = uScalp.w * skinK * (1.0 - eyeK) * cov * max(1.0 - smoothstep(0.02, 0.15, vMat.y), smoothstep(0.055, 0.065, vRestY - uEyes)); diffuseColor.rgb = mix(diffuseColor.rgb, uScalp.rgb, scalpK);')
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y), mix(0.62, 0.36, vMat.y), skinK); float hairK = skinK * step(vMat.y, 0.02) * (1.0 - eyeK); roughnessFactor = mix(roughnessFactor, 0.9, hairK); \n#ifdef ROUND_EYE\n roughnessFactor = mix(roughnessFactor, 0.07, eyeK);\n#else\n roughnessFactor = mix(roughnessFactor, 0.34, eyeK); /* (the eyes of the lighter shapes are a few flat triangles: full gloss made white streaks of them) */\n#endif')
         // (the photographs' relief, taken as it is, turns cheeks to leather in a low light: on skin only its broader forms count, and steep ones less)
         .replace('#include <normal_fragment_maps>', T.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;', 'mapN.xy *= normalScale; if (skinK > 0.0) { vec2 sn = texture2D(normalMap, vNormalMapUv, 1.6).xy * 2.0 - 1.0; sn = mix(sn, mapN.xy, 0.22); mapN.xy = mix(mapN.xy, sn * 0.62 / (1.0 + 1.1 * length(sn)), skinK); }') + '\n#ifdef USE_NORMALMAP_TANGENTSPACE\n if (poreK > 0.0) normal = normalize(normal + tbn * vec3((pore.xy - 0.5) * 0.55 * poreK, 0.0));\n#endif')
@@ -301,7 +316,7 @@
           '  reflectedLight.indirectDiffuse += material.diffuseColor * uRim * mix(vec3(0.86, 0.80, 0.76), vec3(1.0, 0.76, 0.62), coolK) * (0.10 + 0.62 * downK * downK) * skinS; }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= mix(1.0, 0.72, skinK) * (1.0 - 0.9 * scalpK); \n#ifdef ROUND_EYE\n material.specularF90 = mix(0.35, 1.0, max(eyeK, vMat.y));\n#else\n material.specularF90 = mix(0.35, 1.0, vMat.y * (1.0 - eyeK));\n#endif');
     };
-    m.customProgramCacheKey = function () { return 'gb-person'; }; RP.Through.on(m);
+    m.customProgramCacheKey = function () { return 'gb-person'; }; C.lit(m);
   }
   // Hair: cards cut from one grey picture of strands (assets/people/strands.webp), in the person's own colour. `_mat` is how deep in
   // the hair (0 dark to 1 on top), a number of the card's own, and how far along it. The light on hair is a band across the strands,
@@ -357,7 +372,7 @@
         .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = -dFdx(vViewPosition), py = -dFdy(vViewPosition); vec2 ux = dFdx(vUv), uy = dFdy(vUv); float dt = ux.x * uy.y - ux.y * uy.x; dt = abs(dt) < 1e-14 ? 1e-14 : dt; vec3 pu = (px * uy.y - py * ux.y) / dt, pv = (py * ux.x - px * uy.x) / dt; hairT = normalize(pu * furD.x + pv * furD.y + vec3(1e-7)); vec3 dn = (viewMatrix * vec4(0.0, -1.0, 0.0, 0.0)).xyz; dn -= normal * dot(dn, normal); hairT = normalize(mix(hairT, dn / max(length(dn), 0.2), 0.85 * furS));\n#ifdef UNDER\n hairT = normalize(dn + normal * 0.02);\n#endif\n hairT = normalize(hairT + normal * (0.35 + (furR - 0.5) * 0.4)); normal = normalize(normal + hairT * (furR - 0.5) * 0.5); }')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
     };
-    m.customProgramCacheKey = function () { return 'gb-fur' + curl; }; RP.Through.on(m); return (STRANDM[k] = m);
+    m.customProgramCacheKey = function () { return 'gb-fur' + curl; }; C.lit(m); return (STRANDM[k] = m);
   }
   function strandsOf(hex, fur) {
     if (fur) return furOf(hex, fur);
@@ -378,7 +393,7 @@
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
     };
     // (each flat piece of a card would catch the light as a block of its own: loose hair runs downhill over the head, and that is one smooth direction for all of them)
-    m.customProgramCacheKey = function () { return 'gb-strands'; }; RP.Through.on(m);
+    m.customProgramCacheKey = function () { return 'gb-strands'; }; C.lit(m);
     return (STRANDM[hex] = m);
   }
   // Hair is a few layers of cut-out cards. They are lit as one round head of hair: the mesh carries normals pointing out
@@ -390,7 +405,7 @@
       sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35; material.specularF90 = 0.12;');   // (a flat card's glancing sheen is what turned dark hair grey)
     };
-    m.customProgramCacheKey = function () { return 'rp-hair'; }; RP.Through.on(m);
+    m.customProgramCacheKey = function () { return 'rp-hair'; }; C.lit(m);
   }
   // the same body with its clothes in another colour (one material per body and tint, shared by everyone wearing it)
   var TINTED = {};
