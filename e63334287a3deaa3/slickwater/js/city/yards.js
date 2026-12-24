@@ -81,6 +81,12 @@
     f.slab('asphalt', 0, 0, f.w, f.d, 0, { c: '#888d93' }); f.paint('cracks', 0, 0, f.w * 0.9, f.d * 0.9, 0, { p: 0.5 }); f.around({ h: 3.05, top: 'barb' }, 9, 0);
     rows.forEach(function (r, k) { for (var i = 0; i < n; i++) { var u = -A / 2 + 1 + (i + 0.5) * (A - 2) / n, p = along ? [u, r[0]] : [r[0], u], e = along ? [0, 1] : [1, 0], yaw = (along ? 0 : HP) + r[1]; if (f1.rnd() > (k === 1 && rows.length > 2 ? full * 0.6 : full) || [-5.4, 0, 5.4].some(function (m) { return !f1.free(p[0] + e[0] * m, p[1] + e[1] * m, 1.5); })) { f1.paint('oil', p[0], p[1], 1.6, 2.4, 0, { p: 0.6 }); continue; } f1.prop(3, p[0], p[1], yaw, 0, 0); f1.K.push(['low', p[0], p[1], 'bus']); } });
   };
+  // the bus lot beside the Lincoln Tunnel's third tube: nose to tail along the street, and two rows along the ramp's wall (x, z, turn, in the city's metres)
+  USE.coaches = function (f) {
+    var P = [], i, W = PI - 1.134; for (i = 0; i < 5; i++) P.push([-1075.5, 421.8 + i * 3.2, HP]); for (i = 0; i < 4; i++) P.push([-1049 + i * 14.4, 421.8, HP], [-1049 + i * 14.4, 425.2, HP]); P.push([-1049, 428.6, HP], [-1034.6, 428.6, HP]);
+    for (i = 0; i < 4; i++) P.push([-1053 + i * 12.6 - 1.5, 456.3 - i * 5.88 - 3.3, W]); for (i = 0; i < 2; i++) P.push([-1036 + i * 12.6 - 2.9, 448.4 - i * 5.88 - 6.4, W]);
+    P.forEach(function (p) { if (f.prop(3, p[0] - f.x, p[1] - f.z, p[2], 0, 0)) f.K.push(['low', p[0] - f.x, p[1] - f.z, 'bus']); });
+  };
   USE.parking = function (f) {   // (few: the yard beside the Arsenal in Central Park, for a handful of official cars: no booth, no signs)
     if (f.full && f.full[2] === 2) return USE.buses(f);
     var know = f.full, along = (f.w >= f.d) !== !!(know && know[1] && Math.min(f.w, f.d) > 8), A = along ? f.w : f.d, V = along ? f.d : f.w, T = along ? 0 : HP, few = Math.hypot(f.x - 474.5, f.z + 1432.5) < 12, full = few ? 0.2 : know ? know[0] / 100 : 0.35 + 0.55 * f.seed, rows = [], i, j, m, self = f, PB = 2.65;
@@ -303,6 +309,11 @@
   function spoken(x, z) { var P = RP.Parks; return !!(P && P.at && P.at(x, z)) || !!(P && P.claims && P.claims.some(function (f) { return f(x, z, 0.5); })) || KEEP.some(function (v, i) { return !(i & 1) && Math.abs(v - x) < 3 && Math.abs(KEEP[i + 1] - z) < 3; }); }
   // (a lot that reaches over a ramp to a tunnel, js/city/ramps.js: no yard on it)
   function gone(f) { var K = RP.Cuts, n = Math.ceil(f.w / 3), m = Math.ceil(f.d / 3), i, j, c; if (!K) return false; for (i = 0; i <= n; i++) for (j = 0; j <= m; j++) { var u = (i / n - 0.5) * f.w, v = (j / m - 0.5) * f.d; if ((c = K.at(f.wx(u, v), f.wz(u, v))) && c.R) return true; } return false; }
+  // (what is left of it beside the ramp: the largest piece with one side cut back)
+  function beside(f) {
+    var x0 = f.x, z0 = f.z, w0 = f.w, d0 = f.d, b = null; for (var k = 0; k < 4; k++) { var side = k & 1 ? -1 : 1, deep = k > 1, full = deep ? d0 : w0; for (var c = 2; c < full - 9; c += 2) { var u = deep ? 0 : side * c / 2, v = deep ? side * c / 2 : 0; f.w = deep ? w0 : w0 - c; f.d = deep ? d0 - c : d0; f.x = x0 + u * f.c + v * f.s; f.z = z0 - u * f.s + v * f.c; if (b && f.w * f.d <= b[4]) break; if (!gone(f)) { b = [f.x, f.z, f.w, f.d, f.w * f.d]; break; } } }
+    if (!b || b[4] < 200) return null; f.x = b[0]; f.z = b[1]; f.w = b[2]; f.d = b[3]; f.area = Math.min(f.area, b[4]); f.full = null; return f;
+  }
   // where a paved yard meets a sidewalk: the chain link on its posts, with a way in
   function school(t, p) {
     var f = new Plan(t, [10, t.x0 + 128, t.z0 + 128, 0, 1, 1, 0]), i, j, gap = 0; f.yaw = 0; f.c = 1; f.s = 0; f.kind = 'schoolfence'; if (p[0] !== 7) return null;
@@ -435,6 +446,7 @@
   function tileIn(t) {
     var A = DATA && (DATA[t.k] || []), t0 = performance.now(); if (!A || U.tiles[t.k]) return; var o = U.tiles[t.k] = { t: t, plans: [], at: 0, cmd: 0, L: Y.lot('open ' + t.k, { x: 0, z: 0, passing: true }) }, i, j, k, f; t.more = {};
     for (k in SCHOOLS) { var sc = SCHOOLS[k]; if (sc[0] < t.x0 || sc[1] < t.z0 || sc[0] >= t.x0 + 256 || sc[1] >= t.z0 + 256) continue; f = new Plan(t, [10, sc[0], sc[1], 0, 14, 14, 0]); f.yaw = 0; f.c = 1; f.s = 0; f.kind = 'schoolyard'; f.items = sc[2]; USE.schoolyard(f); o.plans.push(f); }
+    if (t.k === '-5_1' || t.k === '-4_1') { f = new Plan(t, [7, -1040, 425, 0, 43, 5, 0]); f.yaw = 0; f.c = 1; f.s = 0; f.w = 86; f.d = 10; f.kind = 'coaches'; USE.coaches(f); o.plans.push(f); }
     (REAL[t.k] || []).forEach(function (c) {
       f = new Plan(t, [10, c[1], c[2], c[3], c[5] / 2, c[4] / 2, 0]); f.yaw = c[3]; f.c = Math.cos(f.yaw); f.s = sin(f.yaw); f.w = c[5]; f.d = c[4]; f.green = -1; f.court = c; f.kind = 'ballcourt'; if (spoken(f.x, f.z, 6, null, true)) return;
       for (var j = 0, ok = 0; j < 9; j++) if (FLAT[kindAt(t, f.wx((j % 3 - 1) * f.w * 0.4, ((j / 3 | 0) - 1) * f.d * 0.4), f.wz((j % 3 - 1) * f.w * 0.4, ((j / 3 | 0) - 1) * f.d * 0.4))]) ok++; if (ok < 7) { (U.nocourt = U.nocourt || []).push([c[0], Math.round(c[1]), Math.round(c[2]), ok]); return; } f.O = []; USE.ballcourt(f); o.plans.push(f);
@@ -442,7 +454,8 @@
     (ASPH[t.k] || []).forEach(function (p) { if (p.length > 8) { var q = school(t, p); if (q) o.plans.push(q); } });
     for (i = 0; i < A.length; i += 7) {
       f = new Plan(t, [A[i], t.x0 + A[i + 1] / 4, t.z0 + A[i + 2] / 4, A[i + 3] / 500, A[i + 4] / 4, A[i + 5] / 4, A[i + 6]]); f.green = GREEN[t.k] ? GREEN[t.k][i / 7] : -1; f.full = FULL[t.k] && FULL[t.k][i / 7]; var over = BUILT[t.k] && BUILT[t.k][i / 7]; if (over === 1) continue; if (over) f.O = over.slice();   // (a house of Landmarks' stands on it)
-      if (gone(f)) continue;
+      if (gone(f) && !(f = beside(f))) continue;
+      if (Math.abs(f.x + 1042) < 45 && Math.abs(f.z - 440) < 19) continue;   // (the coaches' own lot)
       var RC = near(t, f.x, f.z, Math.hypot(f.w, f.d) / 2), cov = 0; if (RC.length) for (j = 0; j < 100; j++) { var gx = f.wx(((j % 10) / 9 - 0.5) * f.w, ((j / 10 | 0) / 9 - 0.5) * f.d), gz = f.wz(((j % 10) / 9 - 0.5) * f.w, ((j / 10 | 0) / 9 - 0.5) * f.d); if (RC.some(function (c) { return on(c, gx, gz, 0); })) cov++; } if (!dug(f) && spoken(f.x, f.z, Math.min(f.w, f.d) / 2, null, f.cls === 3 && (f.area > 250 || f.F !== 1)) || RP.Play && RP.Play.on(f.x, f.z, f.c, f.s, f.w, f.d)) continue; k = dug(f) ? 'site' : use(f); if (cov > (k === 'playground' ? 30 : 8) || cov && k === 'court10') { f.real = RC; k = f.cls === 10 || /playground|field|diamond|dogrun/.test(k || '') ? 'court10' : k && 'court'; } else if (cov) f.real = RC; if (!k) continue; for (j = 0; j < WALLED.length; j += 4) if (Math.abs(WALLED[j] - f.x) < WALLED[j + 2] && Math.abs(WALLED[j + 1] - f.z) < WALLED[j + 3]) break; if (j < WALLED.length) continue;
       // a place a mission needs is in it, or at its edge: nothing that shuts it off
       for (j = 0; j < KEEP.length; j += 2) { var kx = KEEP[j] - f.x, kz = KEEP[j + 1] - f.z; if (Math.abs(kx * f.c - kz * f.s) < f.w / 2 + 3 && Math.abs(kx * f.s + kz * f.c) < f.d / 2 + 3) { f.kept = true; if (/site|vacant|boarded|works|garden|estate|backyards|front/.test(k)) k = 'court'; break; } } f.kind = k;
