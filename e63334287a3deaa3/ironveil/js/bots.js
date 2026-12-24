@@ -81,10 +81,10 @@
     return best;
   }
   /* where to go when nobody is in sight: where he last saw one, or towards the nearest of the others (not straight to him: a little to one side) */
-  /* A PLAYER NOBODY HAS MET for TB.lonely seconds (no bot of the other side has had him in sight): the two of them nearest to him go and look for him,
+  /* A PLAYER NOBODY HAS MET for TB.lonely seconds (no bot of the other side has had him in sight): the two of them nearest to him and not in a fight go and look for him,
      so a quiet corner does not stay quiet for ever. (In Strongpoints one goes: the others have places to hold.) */
   const met = new Map(); const lone = (b, L) => { if (!mans[1 - b.tm]) return null; for (const m of L) { if (m.bot || m.tm === b.tm || !m.up || MO.time - (met.has(m.uid) ? met.get(m.uid) : MO.time) < TB.lonely) continue;
-    const d = Math.hypot(m.x - b.x, m.z - b.z); let nearer = 0; for (const q of B.list) if (q !== b && q.up && q.tm === b.tm && Math.hypot(m.x - q.x, m.z - q.z) < d) nearer++; if (nearer < (MP.hold && MP.hold.on() ? 1 : 2)) return m; } return null; };
+    const d = Math.hypot(m.x - b.x, m.z - b.z); let nearer = 0; for (const q of B.list) if (q !== b && q.up && !q.foe && q.tm === b.tm && Math.hypot(m.x - q.x, m.z - q.z) < d) nearer++; if (nearer < (MP.hold && MP.hold.on() ? 1 : 2)) return m; } return null; };
   function meet(L) { for (const m of L) if (!m.bot && (!m.up || !met.has(m.uid) || met.get(m.uid) > MO.time || B.list.some((b) => b.foe === m.uid))) met.set(m.uid, MO.time); }
   let searched = false; function plan(b, L) {
     if (searched) return; searched = true; let x, z; const H = MP.hold && MP.hold.on() ? MP.hold : null, al = lone(b, L), g = H && !al && (MO.time - b.seenT > 6 || H.empty() || R() < 0.65) ? H.goal(b, B.list) : null; if (!g) b.goal = -1; if (g) { x = g.x; z = g.z; } else if (al) { x = al.x + (R() - 0.5) * 8; z = al.z + (R() - 0.5) * 8; } else if (MO.time - b.seenT < 6) { x = b.seenX; z = b.seenZ; b.seenT = -99; } else { let m = null, bd = 1e9; for (const q of L) if (q.up && q.tm !== b.tm) { const d = Math.hypot(q.x - b.x, q.z - b.z) * (0.8 + R() * 0.5); if (d < bd) { bd = d; m = q; } }
@@ -119,7 +119,7 @@
     if (b.hideT > 0) { b.hideT -= dt; if (m && Math.hypot(m.x - b.x, m.z - b.z) < 7 || b.hideT <= 0 || m && !(b.path && b.path.length) && clear(b, m)) { b.hideT = 0; b.path = null; b.seenT = MO.time; } else { m = null; b.foe = ''; } }
     if (m) { const dx = m.x - b.x, dz = m.z - b.z, d = Math.hypot(dx, dz) || 1, off = turn(b, Math.atan2(-dx, -dz), dt), G = b.gun ? TB.rifle : TB.smg; b.pitch = clamp(Math.atan2(m.y + 1.2 - eye(b), d), -1, 1);
       b.low = d > 24 && d < TB.far[0] && (b.i & 1) === 1 && b.hurtT > 1; if (b.sideT <= 0) { b.side = R() < 0.4 ? 0 : R() < 0.5 ? -1 : 1; b.sideT = 0.7 + R() * 1.1; }      // it fights on the move: to one side, closer with the Thompson when far
-      const f = !b.gun && d > 22 || d > TB.far[0] ? 0.7 : d < 6 ? -0.6 : 0; const E = d > 16 && MP.hold && MP.hold.on() ? MP.hold.pull(b) : null; if (E) { b.low = false; if (!step(b, E.x + E.z * b.side * 0.5, E.z - E.x * b.side * 0.5, TB.walk * 0.85, dt)) b.side = b.side ? -b.side : 1; }      // (bound for a place that stands empty: he goes on towards it as he shoots)
+      const f = !b.gun && d > 22 || d > TB.far[0] ? 0.7 : d < 6 ? -0.6 : 0; const E = d > 16 && MP.hold && MP.hold.on() ? MP.hold.pull(b) : null; if (E) { b.low = false; if (!step(b, E.x + E.z * b.side * E.side, E.z - E.x * b.side * E.side, TB.walk * 0.85, dt)) b.side = b.side ? -b.side : 1; }      // (bound for a place that stands empty: he goes on towards it as he shoots)
       else if (!b.low && (b.side || f)) { if (!step(b, dx / d * f - dz / d * b.side * 0.8, dz / d * f + dx / d * b.side * 0.8, TB.walk * 0.7, dt)) b.side = -b.side; }
       if (b.wait <= 0 && off < 0.16) { if (b.shots <= 0) b.shots = Math.round(range(G.burst)); if (b.fireT <= 0) { if (clear(b, m)) shoot(b, m, d); b.fireT = G.gap; if (--b.shots <= 0) b.wait = range(G.rest); } } if (b.fresh) b.safeT = 0; b.path = null; b.pathT = 0; }
     else if (b.hideT > 0 && !(b.path && b.path.length)) { b.low = true; turn(b, Math.atan2(-(b.seenX - b.x), -(b.seenZ - b.z)), dt, 0.6); }
