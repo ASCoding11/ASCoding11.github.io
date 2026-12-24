@@ -1,0 +1,47 @@
+list: y_sp_uscoach
+# Name a famous coach or manager in American sports
+
+[said]
+Andy Reid
+Vince Lombardi
+Steve Kerr
+--- 3
+Nick Saban
+Phil Jackson
+Gregg Popovich
+Mike Tomlin
+Sean McVay
+Mike Krzyzewski
+Deion Sanders
+--- 10
+Pat Summitt
+Erik Spoelstra
+Dan Campbell
+Pete Carroll
+Doc Rivers
+Kyle Shanahan
+Dabo Swinney
+John Madden
+Geno Auriemma
+John Wooden
+Mike Ditka
+Aaron Boone
+John Harbaugh
+Jim Harbaugh
+Dave Roberts
+Kirby Smart
+Bill Belichick
+Dawn Staley
+Joe Torre
+Tom Landry
+--- 30
+
+[gem]
+Don Shula
+Red Auerbach
+Casey Stengel
+Paul Brown
+Tommy Lasorda
+Bear Bryant
+Knute Rockne
+Connie Mack

@@ -1,0 +1,47 @@
+list: y_sc_getsbigger
+# Name something that gets bigger over time, or when you add something to it
+
+[said]
+balloon
+baby
+tree
+--- 3
+plants
+kids
+hair
+puppy
+universe
+bubble
+dough
+--- 10
+snowball
+belly
+fingernails
+feet
+muscles
+sponge
+cat
+grass
+pumpkin
+watermelon
+city
+money
+family
+house
+fire
+collection
+pile
+hole
+popcorn
+fruit
+--- 30
+
+[gem]
+black hole
+stalactite
+Pinocchio's nose
+lie
+snowman
+crystal
+coral reef
+population

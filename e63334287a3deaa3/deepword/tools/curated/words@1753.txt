@@ -1,0 +1,6 @@
+prompt: 1753 | Name a word with TEN hiding inside it (like kitTEN)
+
+[gem]
+tentacle
+stent
+tenrec

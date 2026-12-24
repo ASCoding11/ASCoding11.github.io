@@ -1,0 +1,41 @@
+list: y_sc_cactus
+# Name a cactus, or another plant that grows in the desert
+
+[said]
+cactus
+saguaro
+prickly pear
+--- 3
+aloe vera
+barrel cactus
+succulent
+tumbleweed
+Joshua tree
+palm tree
+sagebrush
+--- 10
+yucca
+agave
+Christmas cactus
+mesquite
+cholla
+ocotillo
+bunny ear cactus
+hedgehog cactus
+creosote bush
+jumping cholla
+desert marigold
+golden barrel cactus
+organ pipe cactus
+dragon fruit
+desert rose
+
+[gem]
+old man cactus
+welwitschia
+baobab
+living stone
+brittlebush
+pincushion cactus
+rose of Jericho
+palo verde

@@ -1,0 +1,41 @@
+prompt: 2223 | Name a part of the body that starts with T
+
+[said]
+toe
+tongue
+tooth
+--- 3
+thumb
+thigh
+throat
+tailbone
+toenail
+triceps
+temple
+--- 10
+tonsils
+tummy
+torso
+tendon
+tibia
+trachea
+thyroid
+taste buds
+trunk
+tear duct
+thorax
+top of your head
+tissue
+thighbone
+trapezius
+
+[gem]
+tarsals
+turbinates
+tympanic membrane
+tragus
+triquetrum
+talus
+
+[add]
+top of your head

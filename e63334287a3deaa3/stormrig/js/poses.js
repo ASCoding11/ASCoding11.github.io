@@ -1,0 +1,112 @@
+/*
+ * Authored poses (SR.Poses): how a person in a suit hangs, flies, brakes, lands and fires, which no motion capture has.
+ *
+ * Each is written down as directions in the character's own upright frame (+X their left, +Y up, +Z ahead): where the upper
+ * arm points, where the forearm points, where the knees face. bake() puts them on a skeleton once and stores them as ordinary
+ * library poses, so they blend with the captured clips. The body's pitch and roll in the air is not here (actor.tilt).
+ *
+ *   arm: { ua upper arm, fa forearm, fd fingers, pm palm faces, cl shoulder raised (deg) }   leg: { th thigh, sh shin, kn knee faces, ft toes }
+ *   (ft runs from the ankle to the ball of the foot: a foot flat on the floor is [.16, -.58, .80], not level)
+ *   back: [pitch, yaw, roll] over the spine (deg; + forward, + left, + right shoulder down), head: the same over neck and head, p: the hips moved
+ */
+(function () {
+  'use strict';
+  var T = THREE, M = SR.M, D = Math.PI / 180, S = SR.Poses = { ready: false, P: {} };
+  var arm = function (ua, fa, fd, pm, cl) { return { ua: ua, fa: fa, fd: fd || fa, pm: pm, cl: cl || 0 }; }, leg = function (th, sh, ft, kn) { return { th: th, sh: sh, ft: ft, kn: kn }; };
+  // one side written down stands for both unless l and r differ (x is mirrored)
+  var DEF = {
+    // hanging on the jets: arms a little out as if leaning on the air, palms down, one knee softer than the other
+    hover: { back: [3, 0, 0], head: [-2, 0, 0], arm: arm([.52, -.82, -.04], [.34, -.86, .38], [.30, -.42, .86], [.05, -.93, -.36], 3), l: leg([.10, -.985, .13], [.02, -.96, -.28], [.10, -.80, .58]), r: leg([-.12, -.93, .34], [-.03, -.90, -.43], [-.10, -.84, .52]) },
+    hoverB: { back: [1, 0, 0], head: [-1, 0, 0], arm: arm([.60, -.78, .02], [.42, -.80, .42], [.34, -.34, .88], [.05, -.94, -.34], 4), l: leg([.13, -.95, .28], [.03, -.92, -.38], [.10, -.80, .58]), r: leg([-.10, -.985, .10], [-.02, -.965, -.26], [-.10, -.84, .52]) },
+    // thrown about by the acceleration: legs and hands trail the way the body came from
+    lagF: { back: [9, 0, 0], head: [-9, 0, 0], arm: arm([.42, -.78, -.46], [.30, -.88, -.36], [.24, -.72, -.10], [.02, -.60, -.80], 2), l: leg([.08, -.93, -.36], [.02, -.80, -.60], [.06, -.92, -.35]), r: leg([-.10, -.97, -.18], [-.02, -.82, -.57], [-.06, -.92, -.35]) },
+    lagB: { back: [-6, 0, 0], head: [6, 0, 0], arm: arm([.55, -.66, .50], [.40, -.50, .77], [.20, .30, .93], [-.05, -.55, .83], 6), l: leg([.12, -.84, .53], [.03, -.94, .02], [.08, -.55, .83]), r: leg([-.14, -.74, .66], [-.03, -.93, -.10], [-.08, -.55, .83]) },
+    lagL: { back: [2, 0, -9], head: [0, 0, 5], armL: arm([.30, -.94, .06], [.22, -.90, .36], [.2, -.5, .84], [.1, -.92, -.36], 2), armR: arm([-.86, -.46, .02], [-.72, -.58, .38], [-.62, -.30, .72], [-.35, -.90, -.24], 8), l: leg([-.20, -.96, .16], [-.22, -.92, -.30], [-.10, -.82, .55]), r: leg([-.36, -.90, .22], [-.30, -.88, -.36], [-.2, -.82, .53]) },
+    lagR: { back: [2, 0, 9], head: [0, 0, -5], armL: arm([.86, -.46, .02], [.72, -.58, .38], [.62, -.30, .72], [.35, -.90, -.24], 8), armR: arm([-.30, -.94, .06], [-.22, -.90, .36], [-.2, -.5, .84], [-.1, -.92, -.36], 2), l: leg([.36, -.90, .22], [.30, -.88, -.36], [.2, -.82, .53]), r: leg([.20, -.96, .16], [.22, -.92, -.30], [.10, -.82, .55]) },
+    // straight up: arms in, palms down, toes down
+    rise: { back: [-2, 0, 0], head: [-10, 0, 0], arm: arm([.34, -.94, -.03], [.16, -.97, .16], [.18, -.62, .76], [.02, -.80, -.60], 0), l: leg([.05, -.99, .02], [.01, -.985, -.16], [.04, -.95, .30]), r: leg([-.06, -.985, .12], [-.01, -.97, -.24], [-.04, -.95, .30]) },
+    // flying: the body one long line from the brow to the toes, arms swept back like a diving seabird's wings, palms to the wake
+    cruise: { back: [-7, 0, 0], head: [-36, 0, 0], arm: arm([.46, -.80, -.38], [.24, -.95, -.18], [.30, -.86, -.42], [.18, -.36, -.90], 0), l: leg([.05, -.995, -.03], [.01, -.985, -.17], [.02, -.975, -.20]), r: leg([-.06, -.99, .10], [-.01, -.97, -.24], [-.02, -.975, -.20]) },
+    // flat out: everything tucked in, chin up, fists by the hips
+    boost: { back: [-5, 0, 0], head: [-42, 0, 0], arm: arm([.30, -.92, -.25], [.02, -.985, -.16], [0, -.985, -.16], [-.95, 0, -.3], -3), l: leg([.035, -.999, -.02], [0, -.99, -.12], [.01, -.99, -.12]), r: leg([-.035, -.999, 0], [0, -.99, -.14], [-.01, -.99, -.12]) },
+    // stopping: feet swung ahead, palms thrown out at whatever is coming
+    brake: { back: [14, 0, 0], head: [-14, 0, 0], arm: arm([.62, -.34, .71], [.36, .02, .93], [.18, .80, .57], [-.05, -.45, .89], 12), l: leg([.16, -.66, .73], [.04, -.99, .10], [.06, -.35, .93]), r: leg([-.18, -.50, .85], [-.05, -.99, -.05], [-.06, -.35, .93]) },
+    // the landing everyone does in front of a mirror: a fist, a knee and a boot on the ground, the other arm flung up behind. The
+    // hips are low; the fist and boots are put on the real ground by the player's code
+    land3: { back: [62, 16, 20], head: [-52, -10, -8], p: [.02, -.43, -.05], armR: arm([-.20, -.95, .24], [.12, -.985, .10], [.05, -.99, .05], [.9, 0, -.4], -8), armL: arm([.74, .30, -.60], [.60, .52, -.61], [.5, .4, -.76], [.2, -.9, -.4], 12), l: leg([.30, .02, .95], [.02, -.995, -.06], [.13, -.58, .80]), r: leg([-.16, -.965, .20], [-.05, -.16, -.985], [-.04, -.88, .30], [-.1, -.2, .97]) },
+    // and the way up out of it
+    crouchUp: { back: [22, 6, 4], head: [-18, 0, 0], p: [.01, -.24, -.02], arm: arm([.50, -.80, .30], [.22, -.86, .46], [.1, -.90, .42], [-.9, -.1, .1], 2), l: leg([.24, -.60, .76], [.04, -.93, -.36], [.11, -.58, .81]), r: leg([-.24, -.72, .65], [-.06, -.84, -.54], [-.10, -.58, .81]) },
+    // the Big Light winding up: chest offered to the sky's worth of light about to come out of it, elbows back, fists shut
+    wind: { back: [-13, 0, 0], head: [8, 0, 0], arm: arm([.62, -.62, -.48], [.30, -.42, .86], [.18, -.40, .90], [-.9, .1, .3], 5), l: leg([.17, -.95, .24], [.04, -.93, -.36], [.12, -.70, .70]), r: leg([-.17, -.97, -.10], [-.04, -.86, -.50], [-.12, -.85, .50]) },
+    // and going off: arms flung wide and back, the whole body braced against it
+    beam: { back: [-20, 0, 0], head: [17, 0, 0], arm: arm([.78, -.44, -.44], [.72, -.42, -.55], [.6, -.2, -.77], [.2, -.7, .68], 8), l: leg([.24, -.88, .40], [.06, -.93, -.35], [.14, -.55, .82]), r: leg([-.24, -.96, -.14], [-.06, -.84, -.54], [-.14, -.80, .58]) },
+    // on the ground the feet stay down and only the top of it plays
+    // a fist raised under the storm, the other arm held low and away
+    storm: { back: [-12, 10, -4], head: [-22, -4, 0], armR: arm([-.22, .95, .20], [-.04, .995, .05], [0, 1, 0], [.95, 0, .3], 26), armL: arm([.66, -.72, -.20], [.60, -.78, .16], [.5, -.80, .33], [-.2, -.5, -.84], 0), l: leg([.20, -.96, .18], [.05, -.96, -.26], [.14, -.72, .68]), r: leg([-.18, -.98, -.08], [-.04, -.90, -.42], [-.12, -.86, .5]) },
+    // drinking the bolt: arched, arms wide
+    drink: { back: [-26, 0, 0], head: [-26, 0, 0], arm: arm([.93, -.05, -.36], [.94, .24, -.25], [.86, .42, -.28], [.1, -.4, .9], 12), l: leg([.18, -.97, .10], [.05, -.84, -.54], [.1, -.92, .36]), r: leg([-.15, -.98, -.12], [-.04, -.72, -.69], [-.1, -.95, .28]) },
+    // painting targets for the sprats: the left hand held up and out, the right on the shoulder of the launcher
+    paint: { back: [0, -10, 0], head: [2, 0, 0], armL: arm([.44, -.30, .84], [.10, .36, .93], [.06, .62, .78], [-.2, -.75, .62], 8), armR: arm([-.56, -.70, .44], [-.05, .20, .98], [.3, .5, .8], [.5, -.8, .3], 4), l: leg([.12, -.96, .24], [.03, -.94, -.33], [.1, -.8, .58]), r: leg([-.13, -.98, .10], [-.03, -.95, -.30], [-.1, -.84, .52]) },
+    // the sprats go: shoulders dropped, chin down, arms back out of their way
+    volley: { back: [16, 0, 0], head: [-13, 0, 0], arm: arm([.68, -.60, -.42], [.58, -.72, -.38], [.5, -.7, -.5], [.1, -.6, .8], -2), l: leg([.16, -.88, .44], [.04, -.90, -.42], [.1, -.70, .70]), r: leg([-.16, -.96, .20], [-.04, -.88, -.47], [-.1, -.80, .6]) },
+    // the dive strike: one fist first, the body behind it like an arrow
+    dive: { back: [-2, 10, 0], head: [-24, -6, 0], armR: arm([-.14, .965, .22], [.02, .995, .08], [0, .99, .1], [.9, 0, -.4], 28), armL: arm([.36, -.90, -.24], [.10, -.98, -.16], [.05, -.98, -.2], [-.9, 0, -.4], 0), l: leg([.05, -.98, -.18], [.01, -.90, -.44], [.02, -.95, -.3]), r: leg([-.06, -.96, .26], [-.02, -.82, -.57], [-.02, -.95, -.3]) },
+    // both palms out: the heavy blast (the arms themselves are aimed by the player's code)
+    brace: { back: [-3, 0, 0], head: [0, 0, 0], arm: arm([.34, -.30, .89], [-.02, .02, .999], [0, .55, .83], [0, -.5, .86], 10), l: leg([.18, -.90, .40], [.04, -.93, -.36], [.12, -.6, .79]), r: leg([-.18, -.97, -.16], [-.05, -.84, -.53], [-.14, -.80, .58]) },
+    // shoving at something forty times your size: flat out behind both palms, chin up, one knee driving
+    push: { back: [-9, 0, 0], head: [-42, 0, 0], arm: arm([.52, .56, .64], [-.12, .93, .34], [.02, .45, -.89], [0, .89, .46], 14), l: leg([.10, -.985, .14], [.03, -.94, -.34], [.04, -.30, .95]), r: leg([-.14, -.78, .61], [-.05, -.97, -.24], [-.04, -.24, .97]) },
+    // standing inside the frame while the suit goes on: arms out from the sides, feet apart, chin level
+    stand: { back: [0, 0, 0], head: [0, 0, 0], arm: arm([.74, -.67, 0], [.66, -.74, .10], [.62, -.77, .14], [-.1, -.3, -.95], 0), l: leg([.15, -.989, 0], [.10, -.99, -.06], [.16, -.58, .80]), r: leg([-.15, -.989, 0], [-.10, -.99, -.06], [-.16, -.58, .80]) },
+    // Kettle: how a tonne and a half of boiler makes you stand. Mixed in lightly over the captured walks (arms and spine)
+    heavy: { back: [9, 0, 0], head: [-8, 0, 0], arm: arm([.50, -.85, .14], [.24, -.85, .47], [.16, -.90, .40], [-.9, .1, -.2], 5), l: leg([.24, -.95, .20], [.08, -.96, -.26], [.20, -.58, .79]), r: leg([-.24, -.95, .20], [-.08, -.96, -.26], [-.20, -.58, .79]) },
+    // its charge: head down, shoulder first, ram arm cocked
+    charge: { back: [36, 16, 0], head: [-30, -12, 0], armL: arm([.46, -.50, .73], [-.45, .10, .89], [-.5, .1, .86], [-.4, -.8, -.4], 10), armR: arm([-.55, -.60, -.58], [-.22, -.40, .89], [-.1, -.4, .9], [.9, .1, .2], 4), l: leg([.24, -.95, .20], [.08, -.96, -.26], [.20, -.58, .79]), r: leg([-.24, -.95, .20], [-.08, -.96, -.26], [-.20, -.58, .79]) },
+    // Boil Over: hunched round the boiler, then thrown open
+    clench: { back: [30, 0, 0], head: [16, 0, 0], p: [0, -.10, 0], arm: arm([.46, -.80, .38], [-.52, -.02, .85], [-.7, .1, .7], [0, -.3, -1], 6), l: leg([.28, -.84, .46], [.10, -.90, -.42], [.20, -.58, .79]), r: leg([-.28, -.84, .46], [-.10, -.90, -.42], [-.20, -.58, .79]) },
+    burst: { back: [-16, 0, 0], head: [-14, 0, 0], arm: arm([.95, -.05, -.28], [.93, .34, .05], [.86, .5, .1], [0, -.3, .95], 14), l: leg([.30, -.93, .18], [.10, -.96, -.24], [.20, -.58, .79]), r: leg([-.30, -.93, .18], [-.10, -.96, -.24], [-.20, -.58, .79]) },
+    // both fists overhead, and down
+    slamUp: { back: [-20, 0, 0], head: [-6, 0, 0], arm: arm([.26, .90, .30], [-.32, .82, -.42], [-.3, .8, -.5], [-.9, 0, .1], 26), l: leg([.24, -.95, .20], [.08, -.96, -.26], [.20, -.58, .79]), r: leg([-.24, -.95, .20], [-.08, -.96, -.26], [-.20, -.58, .79]) },
+    slamDown: { back: [58, 0, 0], head: [-32, 0, 0], p: [0, -.22, .02], arm: arm([.10, -.72, .69], [-.08, -.93, .36], [-.05, -.98, .2], [-.9, 0, -.2], 2), l: leg([.32, -.66, .68], [.10, -.92, -.38], [.20, -.58, .79]), r: leg([-.32, -.66, .68], [-.10, -.92, -.38], [-.20, -.58, .79]) },
+    // at the bench: leaning over the work, hands wherever the job puts them (actor.handAt)
+    bench: { back: [20, 0, 0], head: [16, 0, 0], p: [0, -.03, -.03], arm: arm([.36, -.80, .48], [-.10, -.30, .95], [-.1, -.3, .95], [0, -1, -.2], 3), l: leg([.10, -.99, .08], [.03, -.99, -.10], [.16, -.58, .80]), r: leg([-.12, -.98, -.10], [-.03, -.985, -.16], [-.16, -.58, .80]) },
+    // sat on the floor against a wall
+    slump: { back: [8, 0, 0], head: [22, 8, 0], p: [0, -.80, 0], arm: arm([.30, -.85, .43], [-.20, -.30, .93], [-.3, -.4, .86], [0, -.9, .3], 0), l: leg([.22, .30, .93], [.02, -.90, .43], [.2, .1, .97]), r: leg([-.20, .02, .98], [-.04, -.30, .95], [-.2, .8, .55]) }
+  };
+  var FING = /^(thumb|index|middle|ring|pinky)_/, V = function (a) { return new T.Vector3(a[0], a[1], a[2]).normalize(); };
+
+  S.bake = function (tpl) {
+    var A = SR.Anim, C = SR.Chars, root = T.SkeletonUtils.clone(tpl), b = {}; root.traverse(function (o) { if (o.isBone) b[o.name] = o; }); root.position.set(0, 0, 0); root.updateMatrixWorld(true);
+    var sc = tpl.userData.sc || 1, names = A.bones, rest = {}, wq = {}, wp = {}, idle = A.sample(A.clips.idle, 0, A.pose());
+    names.forEach(function (n) { if (!b[n]) return; rest[n] = b[n].quaternion.clone(); wq[n] = b[n].getWorldQuaternion(new T.Quaternion()); wp[n] = b[n].getWorldPosition(new T.Vector3()); }); var pel0 = b.pelvis.position.clone();
+    var hand = { l: C.palmOf(tpl.userData.kind || 'kitsuit', 'l'), r: C.palmOf(tpl.userData.kind || 'kitsuit', 'r') };
+    var m1 = new T.Matrix4(), m2 = new T.Matrix4(), x = new T.Vector3(), y = new T.Vector3(), q1 = new T.Quaternion(), q2 = new T.Quaternion();
+    function basis(out, a, h) { x.crossVectors(h, a); if (x.lengthSq() < 1e-8) x.set(0, 0, 1); x.normalize(); y.crossVectors(x, a); return out.makeBasis(a, y.normalize(), x); }
+    // turn a bone from its rest (pointing a0, hinge h0) so that it points a1 with its hinge along h1
+    function orient(n, a0, h0, a1, h1) { q1.setFromRotationMatrix(basis(m1, a1, h1)); q2.setFromRotationMatrix(basis(m2, a0, h0)); C.setWorldQ(b[n], q1.multiply(q2.invert()).multiply(wq[n])); }
+    function dir(p, q) { return new T.Vector3().subVectors(wp[q], wp[p]).normalize(); }
+    function hinge(a, c, fall) { var h = new T.Vector3().crossVectors(a, c); return h.length() < 0.12 ? fall.clone().addScaledVector(a, -fall.dot(a)).normalize() : h.normalize(); }
+    var AX = new T.Vector3(1, 0, 0), UPV = new T.Vector3(0, 1, 0), AZ = new T.Vector3(0, 0, 1);
+    function chain(list, pyr) { list.forEach(function (e) { var k = e[1] * D; if (pyr[1]) C.rotWorld(b[e[0]], q1.setFromAxisAngle(UPV, pyr[1] * k)); if (pyr[2]) C.rotWorld(b[e[0]], q1.setFromAxisAngle(AZ, -pyr[2] * k)); if (pyr[0]) C.rotWorld(b[e[0]], q1.setFromAxisAngle(AX, pyr[0] * k)); }); }
+    function mir(o) { var r = {}; for (var k in o) r[k] = Array.isArray(o[k]) ? [-o[k][0], o[k][1], o[k][2]] : o[k]; return r; }
+    Object.keys(DEF).forEach(function (name) {
+      var d = DEF[name]; names.forEach(function (n) { if (b[n]) { if (FING.test(n)) { var i = A.idx[n] * 4; b[n].quaternion.set(idle.q[i], idle.q[i + 1], idle.q[i + 2], idle.q[i + 3]); } else b[n].quaternion.copy(rest[n]); } });
+      b.pelvis.position.copy(pel0); if (d.p) { b.pelvis.position.x += d.p[0]; b.pelvis.position.z += d.p[1]; b.pelvis.position.y -= d.p[2]; } root.updateMatrixWorld(true);      // (the armature is Z up)
+      if (d.back) chain([['spine_01', .28], ['spine_02', .34], ['spine_03', .38]], d.back); if (d.head) chain([['neck_01', .42], ['Head', .58]], d.head);
+      ['l', 'r'].forEach(function (s) {
+        var a = s === 'l' ? d.armL || d.arm : d.armR || (d.arm && mir(d.arm)), g = d[s], sx = s === 'l' ? 1 : -1;
+        if (a) {
+          if (a.cl) C.rotWorld(b['clavicle_' + s], q1.setFromAxisAngle(AZ, a.cl * D * sx));
+          var u0 = dir('upperarm_' + s, 'lowerarm_' + s), f0 = dir('lowerarm_' + s, 'hand_' + s), h0 = hinge(u0, f0, AX), u1 = V(a.ua), f1 = V(a.fa), h1 = hinge(u1, f1, new T.Vector3().crossVectors(u1, AZ));
+          orient('upperarm_' + s, u0, h0, u1, h1); orient('lowerarm_' + s, f0, h0, f1, h1);
+          var H = hand[s], fd = V(a.fd), pm = a.pm ? V(a.pm) : new T.Vector3(0, -1, 0); basis(m1, fd, pm); q1.setFromRotationMatrix(m1); basis(m2, H.fd, H.palm); q2.setFromRotationMatrix(m2); C.setHandWorld(b['lowerarm_' + s], b['hand_' + s], q1.multiply(q2.invert()).clone(), 1, 0.5);
+        }
+        if (g) {
+          var t0 = dir('thigh_' + s, 'calf_' + s), c0 = dir('calf_' + s, 'foot_' + s), th = V(g.th), sh = V(g.sh), kf = g.kn ? V(g.kn) : AZ, fall = new T.Vector3().crossVectors(th, kf).negate(); var k1 = hinge(th, sh, fall); if (k1.x < 0) k1.negate();
+          orient('thigh_' + s, t0, AX, th, k1); orient('calf_' + s, c0, AX, sh, k1); if (g.ft) { var o0 = dir('foot_' + s, 'ball_' + s), o1 = V(g.ft); orient('foot_' + s, o0, AX, o1, k1); }
+        }
+      });
+      var P = S.P[name] = A.pose(); names.forEach(function (n, i) { if (!b[n]) return; var q = b[n].quaternion; P.q[i * 4] = q.x; P.q[i * 4 + 1] = q.y; P.q[i * 4 + 2] = q.z; P.q[i * 4 + 3] = q.w; }); P.p[0] = b.pelvis.position.x / sc; P.p[1] = b.pelvis.position.y / sc; P.p[2] = b.pelvis.position.z / sc; P.w = 1;
+    });
+    S.ready = true;
+  };
+})();

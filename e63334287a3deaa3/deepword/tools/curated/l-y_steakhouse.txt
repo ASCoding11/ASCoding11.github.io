@@ -1,0 +1,44 @@
+list: y_steakhouse
+# Name something you could order at a steakhouse
+
+[said]
+steak
+ribeye
+baked potato
+--- 3
+salad
+mashed potatoes
+new york strip
+filet mignon
+french fries
+burger
+sirloin
+--- 10
+bread
+t-bone
+ribs
+chicken
+shrimp
+lobster
+prime rib
+mac and cheese
+porterhouse
+broccoli
+salmon
+asparagus
+soup
+caesar salad
+blooming onion
+tomahawk
+soda
+green beans
+wagyu
+pork chop
+--- 30
+
+[gem]
+chateaubriand
+creamed spinach
+wedge salad
+oysters rockefeller
+hanger steak

@@ -1,0 +1,39 @@
+list: y_sc_british
+# Name a British scientist or inventor
+
+[said]
+Isaac Newton
+Charles Darwin
+Stephen Hawking
+--- 3
+Alexander Graham Bell
+Alexander Fleming
+Alan Turing
+Rosalind Franklin
+Jane Goodall
+Michael Faraday
+Ada Lovelace
+--- 10
+James Watt
+Francis Crick
+Tim Berners-Lee
+Robert Hooke
+Ernest Rutherford
+David Attenborough
+Edward Jenner
+James Clerk Maxwell
+Edmond Halley
+John Dalton
+Brian Cox
+Charles Babbage
+Peter Higgs
+Robert Boyle
+
+[gem]
+Mary Anning
+Humphry Davy
+Beatrix Potter
+John Venn
+Henry Bessemer
+Joseph Swan
+Percy Shaw

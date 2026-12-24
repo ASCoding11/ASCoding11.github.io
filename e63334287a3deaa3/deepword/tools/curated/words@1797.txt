@@ -1,0 +1,8 @@
+prompt: 1797 | Name a three-letter word with I in the middle (like SIT)
+
+[gem]
+vim
+nix
+fib
+jib
+pip

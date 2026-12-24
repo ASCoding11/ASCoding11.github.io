@@ -1,0 +1,44 @@
+list: y_sp_contact
+# Name a sport where you could be tackled or knocked over
+
+[said]
+football
+rugby
+hockey
+--- 3
+wrestling
+boxing
+mma
+lacrosse
+soccer
+basketball
+karate
+--- 10
+judo
+roller derby
+sumo
+australian rules football
+kickboxing
+jiu jitsu
+water polo
+martial arts
+taekwondo
+field hockey
+muay thai
+flag football
+gaelic football
+hurling
+rugby league
+handball
+cheerleading
+quidditch
+kabaddi
+rodeo
+--- 30
+
+[gem]
+slamball
+calcio storico
+jousting
+ice cross downhill
+shinty

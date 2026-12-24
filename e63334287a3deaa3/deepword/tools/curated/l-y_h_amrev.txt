@@ -1,0 +1,42 @@
+list: y_h_amrev
+# Name something or someone from the American Revolution
+
+[said]
+George Washington
+Boston Tea Party
+Declaration of Independence
+--- 3
+Paul Revere
+Benjamin Franklin
+Thomas Jefferson
+Alexander Hamilton
+Betsy Ross
+tea
+redcoat
+--- 10
+King George III
+John Adams
+Samuel Adams
+Boston Massacre
+Minuteman
+Stamp Act
+John Hancock
+Valley Forge
+taxes
+Battle of Yorktown
+Battle of Lexington and Concord
+Liberty Bell
+Bunker Hill
+Molly Pitcher
+Thirteen Colonies
+Fourth of July
+Nathan Hale
+Philadelphia
+Marquis de Lafayette
+
+[gem]
+Common Sense
+Crispus Attucks
+Deborah Sampson
+Old North Church
+Baron von Steuben

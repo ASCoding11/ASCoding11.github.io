@@ -111,7 +111,7 @@
     g.strokeStyle = 'rgba(120,160,185,.75)'; g.lineWidth = 1.6 * u; g.beginPath(); g.moveTo(X(0.555), Y(0.215)); g.quadraticCurveTo(X(0.548), Y(0.17), X(0.566), Y(0.125)); g.stroke();
     g.restore();
     g.textAlign = 'center'; g.fillStyle = 'rgba(' + INK + ',.2)'; g.font = '600 ' + px(15, 11) + 'px "Barlow Condensed", "Arial Narrow", sans-serif';
-    if (wy + win > 0.999) g.fillText('T H E   K A L D E R   S E A', X(0.5), T1 - 0.015 * s * AR - 4 * u);      // (the sea's name is on the sheet's lower edge)
+    if (wy + win > 0.999) g.fillText(IW.t('The Kalder Sea').toUpperCase().split(' ').map(w => [...w].join(' ')).join('   '), X(0.5), T1 - 0.015 * s * AR - 4 * u);      // (the sea's name is on the sheet's lower edge)
     // north
     { const x = X(0.045), y = T0 + 0.16 * s * AR, r = 15 * u; g.strokeStyle = 'rgba(' + INK + ',.45)'; g.lineWidth = 1.2 * u; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.moveTo(x, y + r * 1.2); g.lineTo(x, y - r * 1.5); g.moveTo(x - r * 0.35, y - r * 0.9); g.lineTo(x, y - r * 1.5); g.lineTo(x + r * 0.35, y - r * 0.9); g.stroke(); g.fillStyle = 'rgba(' + INK + ',.6)'; g.font = '600 ' + px(12, 10) + 'px "Barlow Condensed", "Arial Narrow", sans-serif'; g.fillText('N', x, y - r * 1.75); }
     // the places: a diamond each, filled if it is behind you (in a window on the sheet, only those wholly inside it)

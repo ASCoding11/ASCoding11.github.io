@@ -1,0 +1,43 @@
+list: y_sc_planetreal
+# Name a planet that is real or made up (from space, movies, books, TV or games)
+
+[said]
+Earth
+Mars
+Jupiter
+--- 3
+Saturn
+Venus
+Mercury
+Neptune
+Uranus
+Pluto
+Tatooine
+--- 10
+Krypton
+Pandora
+Hoth
+Vulcan
+Endor
+Naboo
+Coruscant
+Dagobah
+Mustafar
+Alderaan
+Cybertron
+Arrakis
+Namek
+Xandar
+Ego
+Asgard
+Gallifrey
+
+[gem]
+Kepler-22b
+Planet Nine
+TRAPPIST-1e
+Proxima Centauri b
+Magrathea
+Camazotz
+Eternia
+Kepler-452b

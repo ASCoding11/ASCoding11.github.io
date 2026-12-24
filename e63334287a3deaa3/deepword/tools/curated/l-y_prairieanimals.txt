@@ -1,0 +1,47 @@
+list: y_prairieanimals
+# Name an animal that lives in the grasslands or on the prairie
+
+[said]
+Prairie dog
+Bison
+Lion
+--- 3
+Horse
+Zebra
+Rabbit
+Elephant
+Snake
+Giraffe
+Coyote
+--- 10
+Cow
+Cheetah
+Deer
+Grasshopper
+Fox
+Antelope
+Gazelle
+Kangaroo
+Mouse
+Hawk
+Wolf
+Gopher
+Badger
+Ostrich
+Rhino
+Hyena
+Wildebeest
+Rattlesnake
+Emu
+Sheep
+--- 30
+
+[gem]
+Greater prairie chicken
+Black-footed ferret
+Burrowing owl
+Swift fox
+Meadowlark
+Saiga antelope
+Maned wolf
+Giant anteater

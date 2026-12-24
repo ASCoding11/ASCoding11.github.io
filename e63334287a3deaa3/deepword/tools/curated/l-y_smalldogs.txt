@@ -1,0 +1,47 @@
+list: y_smalldogs
+# Name a small dog breed
+
+[said]
+Chihuahua
+Pug
+Dachshund
+--- 3
+Pomeranian
+Yorkshire terrier
+Shih Tzu
+Corgi
+Beagle
+French bulldog
+Maltese
+--- 10
+Jack Russell terrier
+Poodle
+Boston terrier
+Terrier
+Bichon Frise
+Cavalier King Charles spaniel
+Havanese
+Westie
+Scottish terrier
+Cocker spaniel
+Pekingese
+Papillon
+Miniature schnauzer
+Shiba Inu
+Rat terrier
+Italian greyhound
+Cavapoo
+Maltipoo
+Lhasa Apso
+Cairn terrier
+--- 30
+
+[gem]
+Affenpinscher
+Japanese Chin
+Schipperke
+Coton de Tulear
+Löwchen
+Brussels Griffon
+Chinese crested
+Dandie Dinmont terrier

@@ -1,0 +1,47 @@
+list: y_scavengers
+# Name an animal that hunts or feeds on dead things and leftovers (a scavenger)
+
+[said]
+Vulture
+Hyena
+Raccoon
+--- 3
+Crow
+Rat
+Coyote
+Seagull
+Maggot
+Fly
+Fox
+--- 10
+Raven
+Opossum
+Bear
+Dog
+Jackal
+Wolf
+Lion
+Shark
+Crab
+Eagle
+Condor
+Ant
+Pigeon
+Beetle
+Skunk
+Catfish
+Cockroach
+Lobster
+Pig
+Worm
+--- 30
+
+[gem]
+Hagfish
+Marabou stork
+Burying beetle
+Tasmanian devil
+Wolverine
+Bearded vulture
+Caracara
+Greenland shark

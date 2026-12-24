@@ -1,0 +1,44 @@
+list: y_famousreptiles
+# Name a famous turtle, frog, snake or other reptile, real or made up
+
+[said]
+Kermit
+Leonardo
+Raphael
+--- 3
+Donatello
+Michelangelo
+Squirt
+Crush
+Nagini
+Franklin
+Kaa
+--- 10
+Rango
+Yertle the Turtle
+Master Oogway
+Squirtle
+Pascal
+Koopa Troopa
+GEICO Gecko
+Bowser
+Frog
+Michigan J. Frog
+Godzilla
+Sir Hiss
+Wally Gator
+Louis
+Frogger
+Crazy Frog
+Lyle, Lyle, Crocodile
+Slippy Toad
+
+[gem]
+Lonesome George
+Touché Turtle
+Basilisk
+Jeremy Fisher
+Naveen
+Gustave
+Mr. Toad
+Rattlesnake Jake

@@ -1,0 +1,43 @@
+list: y_p_ukmusic
+# Name a singer or band from Britain
+
+[said]
+The Beatles
+Ed Sheeran
+Harry Styles
+--- 3
+Adele
+Queen
+One Direction
+Dua Lipa
+Elton John
+Coldplay
+The Rolling Stones
+--- 10
+Spice Girls
+Sam Smith
+David Bowie
+Oasis
+Amy Winehouse
+Lewis Capaldi
+Paul McCartney
+Led Zeppelin
+Pink Floyd
+Little Mix
+Freddie Mercury
+Gorillaz
+Ellie Goulding
+Phil Collins
+Arctic Monkeys
+Charli XCX
+Radiohead
+John Lennon
+Rick Astley
+
+[gem]
+Kate Bush
+Duran Duran
+Bastille
+Dusty Springfield
+Eurythmics
+Madness

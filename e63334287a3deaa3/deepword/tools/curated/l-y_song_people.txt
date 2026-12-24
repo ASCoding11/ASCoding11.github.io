@@ -1,0 +1,37 @@
+list: y_song_people
+# Name a song with "girl", "boy", "baby" or another people word in its title
+
+[said]
+...Baby One More Time
+Barbie Girl
+Dancing Queen
+--- 3
+Uptown Girl
+Baby
+Single Ladies (Put a Ring on It)
+Girls Just Want to Have Fun
+Baby Shark
+My Girl
+Man in the Mirror
+--- 10
+California Gurls
+Brown Eyed Girl
+Mr. Brightside
+Rocket Man
+You've Got a Friend in Me
+Material Girl
+Run the World (Girls)
+Ice Ice Baby
+Girl on Fire
+Oh, Pretty Woman
+Everybody (Backstreet's Back)
+Piano Man
+Mr. Sandman
+Stacy's Mom
+
+[gem]
+The Boy from New York City
+Big Girls Don't Cry
+Mr. Tambourine Man
+Little Drummer Boy
+Danny Boy

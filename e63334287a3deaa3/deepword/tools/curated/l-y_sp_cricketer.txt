@@ -1,0 +1,47 @@
+list: y_sp_cricketer
+# Name a famous cricketer
+
+[said]
+Virat Kohli
+Sachin Tendulkar
+MS Dhoni
+--- 3
+Rohit Sharma
+Ben Stokes
+Joe Root
+Steve Smith
+Don Bradman
+Babar Azam
+Shane Warne
+--- 10
+Jasprit Bumrah
+Pat Cummins
+Brian Lara
+Chris Gayle
+AB de Villiers
+David Warner
+Jofra Archer
+Kane Williamson
+Hardik Pandya
+Ravindra Jadeja
+Rishabh Pant
+Andrew Flintoff
+Ian Botham
+Smriti Mandhana
+Ellyse Perry
+Shubman Gill
+Wasim Akram
+Shahid Afridi
+James Anderson
+Yuvraj Singh
+--- 30
+
+[gem]
+W. G. Grace
+Garfield Sobers
+Viv Richards
+Muttiah Muralitharan
+Kapil Dev
+Rashid Khan
+Harmanpreet Kaur
+Jack Hobbs

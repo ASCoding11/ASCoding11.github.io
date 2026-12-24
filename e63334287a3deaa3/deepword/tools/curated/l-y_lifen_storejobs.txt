@@ -1,0 +1,53 @@
+list: y_lifen_storejobs
+# Name a job in a store or shopping mall (like cashier)
+
+[said]
+Cashier
+Manager
+Janitor
+--- 3
+Security guard
+Stocker
+Greeter
+Bagger
+Clerk
+Salesperson
+Santa
+--- 10
+Customer service
+Barista
+Cook
+Baker
+Assistant manager
+Employee
+Food court worker
+Butcher
+Store owner
+Pharmacist
+Waiter
+Hairdresser
+Cart collector
+Makeup artist
+Ice cream scooper
+Mannequin dresser
+Personal shopper
+Shoe salesman
+Pretzel maker
+Movie theater worker
+--- 30
+
+[lure]
+Florist
+Free sample person
+Kiosk worker
+Model
+
+[gem]
+Window dresser
+Loss prevention officer
+Fitting room attendant
+Ear piercer
+Merchandiser
+Visual merchandiser
+Deli clerk
+Jeweler

@@ -1,0 +1,35 @@
+list: y_personanimals
+# Name an animal with a person's name in it (like Thomson's gazelle)
+
+[said]
+Steller's jay
+Harris's hawk
+Père David's deer
+--- 3
+Cooper's hawk
+Swainson's hawk
+Anna's hummingbird
+Przewalski's horse
+Grevy's zebra
+Rothschild's giraffe
+Clark's nutcracker
+--- 10
+Brandt's bat
+Woodhouse's toad
+Grant's gazelle
+Goffin's cockatoo
+Baird's tapir
+Thomson's gazelle
+Hoffmann's two-toed sloth
+Steller's sea lion
+Blanding's turtle
+
+[gem]
+Attwater's prairie chicken
+Spix's macaw
+Kemp's ridley
+Queen Alexandra's birdwing
+Commerson's dolphin
+Bewick's wren
+Coquerel's sifaka
+Darwin's frog

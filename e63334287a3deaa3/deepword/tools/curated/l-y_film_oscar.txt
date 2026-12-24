@@ -1,0 +1,43 @@
+list: y_film_oscar
+# Name a movie that won an Oscar
+
+[said]
+Titanic
+Frozen
+Toy Story 3
+--- 3
+Black Panther
+Forrest Gump
+The Lord of the Rings: The Return of the King
+Coco
+Up
+Encanto
+Star Wars
+--- 10
+The Lion King
+Finding Nemo
+La La Land
+Inside Out
+Avatar
+E.T. the Extra-Terrestrial
+Jurassic Park
+The Wizard of Oz
+Rocky
+Spider-Man: Into the Spider-Verse
+Soul
+The Little Mermaid
+Beauty and the Beast
+The Incredibles
+Aladdin
+Wicked
+Mary Poppins
+The Sound of Music
+Shrek
+
+[gem]
+Babe
+Wallace & Gromit: The Curse of the Were-Rabbit
+Happy Feet
+The Red Balloon
+Chariots of Fire
+Who Framed Roger Rabbit

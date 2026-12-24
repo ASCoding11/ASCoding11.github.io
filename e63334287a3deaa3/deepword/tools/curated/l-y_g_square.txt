@@ -1,0 +1,47 @@
+list: y_g_square
+# Name a famous square or plaza
+
+[said]
+Times Square
+Trafalgar Square
+Red Square
+--- 3
+Tiananmen Square
+St. Peter's Square
+Union Square
+Washington Square
+Herald Square
+St. Mark's Square
+Rockefeller Plaza
+--- 10
+Harvard Square
+Madison Square
+Piccadilly Circus
+Copley Square
+Tahrir Square
+Leicester Square
+Columbus Circle
+Pioneer Square
+Jackson Square
+Ghirardelli Square
+Spanish Steps
+Plaza Mayor
+Plaza de Espana
+Zocalo
+Place de la Concorde
+Dam Square
+Old Town Square
+Piazza Navona
+Alexanderplatz
+Taksim Square
+--- 30
+
+[gem]
+Jemaa el-Fnaa
+Naqsh-e Jahan Square
+Grand Place
+Registan
+Piazza del Campo
+Place des Vosges
+Dealey Plaza
+Marienplatz

@@ -1,0 +1,47 @@
+list: y_w_startsun
+# Name a word or phrase that starts with SUN (like SUNFLOWER)
+
+[said]
+Sunflower
+Sunshine
+Sunset
+--- 3
+Sunrise
+Sunscreen
+Sunglasses
+Sunny
+Sunday
+Sunlight
+Sunburn
+--- 10
+Sun
+Sun tan
+Sunblock
+Sundae
+Sundress
+Sunbathe
+Sun hat
+Sunroof
+Sunken
+Sunbeam
+Sundown
+Sung
+Sunk
+Sunfish
+Sunroom
+SunChips
+Sundial
+Sunny side up
+Sunday school
+Sun visor
+--- 30
+
+[gem]
+Sunder
+Sundries
+Sunbird
+Sun-dried tomato
+Sunstroke
+Sunspot
+Sunbonnet
+Sun bear

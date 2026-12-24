@@ -1,0 +1,45 @@
+list: y_longfood
+# Name a food that is long and thin
+
+[said]
+spaghetti
+noodles
+hot dog
+--- 3
+carrots
+french fries
+banana
+celery
+string cheese
+asparagus
+cucumber
+--- 10
+licorice
+breadsticks
+corn
+green beans
+pretzel rod
+corn dog
+churro
+sausage
+mozzarella sticks
+sub
+pasta
+baguette
+gummy worms
+burrito
+egg roll
+zucchini
+slim jim
+ramen
+bacon
+popsicle
+--- 30
+
+[gem]
+eel
+biscotti
+taquitos
+pocky
+hearts of palm
+vanilla bean

@@ -1,0 +1,45 @@
+list: y_c_startb
+# Name a made-up character whose name starts with B (not counting The)
+
+[said]
+Batman
+Bugs Bunny
+Bart Simpson
+--- 3
+Barbie
+Bluey
+Buzz Lightyear
+Bowser
+Belle
+Black Panther
+Bambi
+--- 10
+Big Bird
+Barney
+Bilbo Baggins
+Boots
+Buttercup
+Baymax
+Black Widow
+Bumblebee
+Baloo
+Bingo
+Batgirl
+Bert
+Bane
+Bulbasaur
+Beetlejuice
+Boo
+Boba Fett
+Bubbles
+Blossom
+Ben 10
+--- 30
+
+[gem]
+Bullwinkle
+Bigfoot
+Br'er Rabbit
+Betty Boop
+Beowulf
+Bill Cipher

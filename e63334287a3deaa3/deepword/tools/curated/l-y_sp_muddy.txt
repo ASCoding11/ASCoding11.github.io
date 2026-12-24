@@ -1,0 +1,44 @@
+list: y_sp_muddy
+# Name a sport where you would get muddy
+
+[said]
+football
+soccer
+rugby
+--- 3
+motocross
+mountain biking
+cross country
+mud run
+baseball
+lacrosse
+cyclocross
+--- 10
+horse riding
+running
+hiking
+softball
+golf
+obstacle course racing
+wrestling
+field hockey
+cricket
+paintball
+monster trucks
+rally
+polo
+fishing
+off-roading
+bmx
+horse racing
+rodeo
+kickball
+airsoft
+--- 30
+
+[gem]
+swamp football
+fell running
+bog snorkelling
+caving
+mud bogging

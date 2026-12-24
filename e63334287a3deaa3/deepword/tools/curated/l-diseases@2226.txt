@@ -1,0 +1,46 @@
+prompt: 2226 | Name a disease or illness that starts with C, D or M
+
+[said]
+cancer
+cold
+COVID
+--- 3
+diabetes
+measles
+chickenpox
+malaria
+mono
+diarrhea
+depression
+--- 10
+dementia
+mumps
+migraine
+cough
+cholera
+meningitis
+croup
+Down syndrome
+concussion
+cystic fibrosis
+celiac disease
+cavities
+Crohn's disease
+multiple sclerosis
+dehydration
+dengue
+muscular dystrophy
+cerebral palsy
+conjunctivitis
+colitis
+--- 30
+
+[gem]
+color blindness
+carpal tunnel syndrome
+decompression sickness
+cradle cap
+
+[add]
+cough
+dehydration

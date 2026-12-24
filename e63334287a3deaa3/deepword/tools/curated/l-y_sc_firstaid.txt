@@ -1,0 +1,43 @@
+list: y_sc_firstaid
+# Name something in a first-aid kit
+
+[said]
+Band-Aid
+gauze
+Neosporin
+--- 3
+scissors
+tweezers
+medicine
+alcohol wipes
+tape
+ice pack
+gloves
+--- 10
+cotton balls
+ace bandage
+antiseptic
+peroxide
+thermometer
+pain killers
+aspirin
+splint
+EpiPen
+hand sanitizer
+stitches
+flashlight
+sling
+burn cream
+safety pins
+itch cream
+cotton swabs
+
+[gem]
+triangular bandage
+CPR mask
+tourniquet
+moleskin
+instruction booklet
+emergency blanket
+calamine lotion
+eyewash

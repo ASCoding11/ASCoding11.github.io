@@ -1,0 +1,54 @@
+list: y_lifen_s_ja
+# Name a Japanese last name (like Tanaka)
+
+[said]
+Tanaka
+Suzuki
+Yamamoto
+--- 3
+Sato
+Nakamura
+Takahashi
+Watanabe
+Kobayashi
+Ito
+Honda
+--- 10
+Uzumaki
+Uchiha
+Yamada
+Kato
+Yoshida
+Nakajima
+Toyota
+Fujimoto
+Kawasaki
+Ohtani
+Miyamoto
+Kimura
+Saito
+Hayashi
+Mori
+Matsumoto
+Hashimoto
+Osaka
+Ishikawa
+Yamaguchi
+--- 30
+
+[lure]
+Midoriya
+Ono
+Matsui
+Takeda
+Sasaki
+
+[gem]
+Kurosawa
+Tokugawa
+Kamado
+Toriyama
+Hasegawa
+Yamashita
+Shimizu
+Fujiwara

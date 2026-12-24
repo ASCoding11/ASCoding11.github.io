@@ -1,0 +1,47 @@
+list: y_sp_bowlgame
+# Name a college football bowl game
+
+[said]
+Rose Bowl
+Sugar Bowl
+Orange Bowl
+--- 3
+Cotton Bowl
+Fiesta Bowl
+Peach Bowl
+Pop-Tarts Bowl
+Citrus Bowl
+Gator Bowl
+Alamo Bowl
+--- 10
+Las Vegas Bowl
+Holiday Bowl
+Duke's Mayo Bowl
+Sun Bowl
+Liberty Bowl
+Music City Bowl
+Hawaii Bowl
+Pinstripe Bowl
+Texas Bowl
+Famous Idaho Potato Bowl
+Independence Bowl
+Boca Raton Bowl
+New Orleans Bowl
+Military Bowl
+Birmingham Bowl
+Armed Forces Bowl
+Senior Bowl
+Cheez-It Bowl
+Outback Bowl
+New Mexico Bowl
+--- 30
+
+[gem]
+Bluebonnet Bowl
+Snoop Dogg Arizona Bowl
+Salad Bowl
+Raisin Bowl
+Bad Boy Mowers Bowl
+Quick Lane Bowl
+Oil Bowl
+Celebration Bowl

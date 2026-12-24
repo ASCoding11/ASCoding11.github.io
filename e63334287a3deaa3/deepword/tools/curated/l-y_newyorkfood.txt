@@ -1,0 +1,38 @@
+list: y_newyorkfood
+# Name a food New York is famous for
+
+[said]
+pizza
+bagels
+hot dogs
+--- 3
+cheesecake
+pretzels
+pastrami
+chopped cheese
+bacon egg and cheese
+buffalo wings
+halal food
+--- 10
+lox
+cannoli
+steak
+street food
+apples
+bagel with cream cheese
+reuben
+black and white cookie
+dumplings
+sandwiches
+corned beef
+ice cream
+pickles
+cronut
+roasted nuts
+
+[gem]
+egg cream
+garbage plate
+manhattan clam chowder
+knish
+cel-ray

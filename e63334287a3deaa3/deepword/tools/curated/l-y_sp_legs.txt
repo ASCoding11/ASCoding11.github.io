@@ -1,0 +1,45 @@
+list: y_sp_legs
+# Name an exercise that works your legs
+
+[said]
+squats
+lunges
+running
+--- 3
+leg press
+calf raises
+jumping jacks
+box jumps
+deadlift
+wall sit
+high knees
+--- 10
+biking
+jump rope
+step-ups
+burpees
+leg extensions
+leg curls
+stair climbing
+jump squats
+sprints
+glute bridge
+mountain climbers
+leg raises
+walking
+bulgarian split squat
+swimming
+kicks
+hiking
+butt kicks
+frog jumps
+side lunges
+--- 30
+
+[gem]
+pistol squat
+goblet squat
+nordic curl
+clamshells
+donkey kicks
+sumo squat

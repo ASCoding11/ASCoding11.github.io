@@ -1,0 +1,44 @@
+list: y_iceage
+# Name an animal that lived during the Ice Age
+
+[said]
+Woolly mammoth
+Saber-toothed tiger
+Giant sloth
+--- 3
+Mastodon
+Wolf
+Bear
+Polar bear
+Woolly rhinoceros
+Deer
+Squirrel
+--- 10
+Penguin
+Bison
+Horse
+Fox
+Musk ox
+Elk
+Moose
+Giant beaver
+Rabbit
+Lion
+Seal
+Reindeer
+Owl
+Bird
+Fish
+Walrus
+Opossum
+Yak
+
+[gem]
+Glyptodon
+Megatherium
+Short-faced bear
+Megaloceros
+Cave hyena
+American lion
+Saiga
+Woodland musk ox

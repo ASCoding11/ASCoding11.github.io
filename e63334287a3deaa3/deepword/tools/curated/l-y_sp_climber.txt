@@ -1,0 +1,47 @@
+list: y_sp_climber
+# Name a famous rock climber or mountaineer
+
+[said]
+Alex Honnold
+Edmund Hillary
+Tenzing Norgay
+--- 3
+Tommy Caldwell
+George Mallory
+Magnus Midtbø
+Adam Ondra
+Janja Garnbret
+Chris Sharma
+Lynn Hill
+--- 10
+Reinhold Messner
+Bear Grylls
+Emily Harrington
+Ashima Shiraishi
+Conrad Anker
+Jimmy Chin
+Kilian Jornet
+Toby Roberts
+Nirmal Purja
+Brooke Raboutou
+Aron Ralston
+Colin Duffy
+Sam Watson
+Junko Tabei
+Royal Robbins
+Warren Harding
+Natalia Grossman
+Erik Weihenmayer
+Marc-André Leclerc
+Dean Potter
+--- 30
+
+[gem]
+Aleksandra Mirosław
+Beth Rodden
+Jerzy Kukuczka
+Gerlinde Kaltenbrunner
+Ueli Steck
+Chris Bonington
+Walter Bonatti
+Fanny Bullock Workman

@@ -1,0 +1,46 @@
+list: y_peelfood
+# Name a food you have to peel or crack open
+
+[said]
+banana
+oranges
+eggs
+--- 3
+peanuts
+potatoes
+pistachios
+crab
+mango
+coconut
+clementines
+--- 10
+lobster
+carrots
+nuts
+walnuts
+kiwi
+shrimp
+onions
+garlic
+string cheese
+avocado
+pineapple
+watermelon
+grapefruit
+sunflower seeds
+corn
+apples
+cucumber
+fortune cookies
+clams
+pomegranate
+--- 30
+
+[gem]
+lychee
+rambutan
+tamales
+chestnuts
+pomelo
+pull and peel twizzlers
+mangosteen

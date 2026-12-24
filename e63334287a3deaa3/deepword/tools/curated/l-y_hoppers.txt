@@ -1,0 +1,47 @@
+list: y_hoppers
+# Name an animal that hops or jumps
+
+[said]
+Rabbit
+Frog
+Kangaroo
+--- 3
+Grasshopper
+Toad
+Cricket
+Flea
+Cat
+Hare
+Wallaby
+--- 10
+Deer
+Monkey
+Dolphin
+Bird
+Dog
+Horse
+Goat
+Spider
+Lion
+Squirrel
+Fish
+Mouse
+Tiger
+Jackrabbit
+Lamb
+Whale
+Cheetah
+Fox
+Antelope
+Kangaroo rat
+--- 30
+
+[gem]
+Jerboa
+Springbok
+Quokka
+Mudskipper
+Springtail
+Klipspringer
+Bush baby
+Potoroo

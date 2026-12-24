@@ -1,0 +1,43 @@
+list: y_h_monarch
+# Name a king, queen, emperor or empress from history
+
+[said]
+Queen Elizabeth II
+King Charles III
+Henry VIII
+--- 3
+Queen Victoria
+Cleopatra
+Tutankhamun
+Napoleon
+King George III
+Marie Antoinette
+Louis XVI
+--- 10
+Mary, Queen of Scots
+Elizabeth I
+Alexander the Great
+Louis XIV
+King George VI
+Catherine the Great
+Augustus
+Genghis Khan
+Nero
+William the Conqueror
+Charlemagne
+King John
+Nebuchadnezzar II
+Xerxes I
+Kamehameha I
+Nicholas II
+Anne Boleyn
+Ramesses II
+King David
+
+[gem]
+Liliʻuokalani
+Montezuma
+Mansa Musa
+Suleiman the Magnificent
+Peter the Great
+Isabella I of Castile

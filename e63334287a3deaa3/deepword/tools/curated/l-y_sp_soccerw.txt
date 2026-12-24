@@ -1,0 +1,46 @@
+list: y_sp_soccerw
+# Name a woman who plays, or played, soccer
+
+[said]
+Alex Morgan
+Megan Rapinoe
+Mia Hamm
+--- 3
+Trinity Rodman
+Sophia Smith
+Hope Solo
+Marta
+Rose Lavelle
+Carli Lloyd
+Aitana Bonmatí
+--- 10
+Alexia Putellas
+Mallory Swanson
+Abby Wambach
+Christen Press
+Lindsey Horan
+Julie Ertz
+Sam Kerr
+Crystal Dunn
+Brandi Chastain
+Naomi Girma
+Alyssa Naeher
+Tobin Heath
+Leah Williamson
+Lauren James
+Alyssa Thompson
+Kelley O'Hara
+Christine Sinclair
+Lucy Bronze
+Mary Earps
+Chloe Kelly
+--- 30
+
+[gem]
+Birgit Prinz
+Ada Hegerberg
+Nadia Nadim
+Homare Sawa
+Sun Wen
+Asisat Oshoala
+Michelle Akers

@@ -1,0 +1,46 @@
+list: y_sp_soc_germany
+# Name a soccer player from Germany
+
+[said]
+Manuel Neuer
+Thomas Müller
+Toni Kroos
+--- 3
+Jamal Musiala
+Kai Havertz
+Mesut Özil
+Florian Wirtz
+Joshua Kimmich
+Antonio Rüdiger
+Marco Reus
+--- 10
+Leroy Sané
+Mario Götze
+Timo Werner
+Serge Gnabry
+İlkay Gündoğan
+Miroslav Klose
+Bastian Schweinsteiger
+Marc-André ter Stegen
+Philipp Lahm
+Franz Beckenbauer
+Jürgen Klinsmann
+Niclas Füllkrug
+Lukas Podolski
+Oliver Kahn
+Mats Hummels
+Michael Ballack
+Gerd Müller
+Leon Goretzka
+Nick Woltemade
+Per Mertesacker
+--- 30
+
+[gem]
+Lothar Matthäus
+Uwe Seeler
+Birgit Prinz
+Rudi Völler
+Oliver Bierhoff
+Sepp Maier
+Fritz Walter

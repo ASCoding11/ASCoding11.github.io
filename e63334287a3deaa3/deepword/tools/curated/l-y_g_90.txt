@@ -1,0 +1,43 @@
+list: y_g_90
+# Name a video game from the 1990s
+
+[said]
+Pokémon Red
+Super Mario 64
+Mario Kart 64
+--- 3
+Sonic the Hedgehog
+Crash Bandicoot
+Super Mario World
+The Legend of Zelda: Ocarina of Time
+Super Smash Bros.
+Donkey Kong Country
+Street Fighter II
+--- 10
+Pokémon Yellow
+Super Mario Kart
+Tomb Raider
+Final Fantasy VII
+Mario Party
+Banjo-Kazooie
+Spyro the Dragon
+Star Fox 64
+Tekken
+GoldenEye 007
+Kirby's Dream Land
+Tony Hawk's Pro Skater
+Gran Turismo
+RollerCoaster Tycoon
+Pokémon Blue
+Pokémon Gold
+Diddy Kong Racing
+Sonic the Hedgehog 2
+Dance Dance Revolution
+
+[gem]
+PaRappa the Rapper
+EarthBound
+Lemmings
+Myst
+Chrono Trigger
+Pokémon Snap

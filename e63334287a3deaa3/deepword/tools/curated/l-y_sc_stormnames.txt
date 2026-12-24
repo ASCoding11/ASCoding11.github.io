@@ -1,0 +1,47 @@
+list: y_sc_stormnames
+# Name a name that has been given to a hurricane or a big storm (like Katrina)
+
+[said]
+Katrina
+Sandy
+Harvey
+--- 3
+Maria
+Irma
+Ian
+Andrew
+Ida
+Hugo
+Rita
+--- 10
+Helene
+Milton
+Michael
+Matthew
+Florence
+Ivan
+Dorian
+Charley
+Laura
+Wilma
+Ike
+Beryl
+Camille
+Irene
+Isabel
+Frances
+Isaac
+Idalia
+Nicole
+Gloria
+--- 30
+
+[gem]
+Haiyan
+Fay
+Humberto
+Mitch
+Gilbert
+Iniki
+Agnes
+Hazel

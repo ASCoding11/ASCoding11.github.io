@@ -1,0 +1,45 @@
+list: y_sp_bodyweight
+# Name an exercise you can do with no equipment at all
+
+[said]
+push-ups
+sit-ups
+jumping jacks
+--- 3
+running
+squats
+planks
+burpees
+lunges
+crunches
+mountain climbers
+--- 10
+high knees
+walking
+stretching
+wall sit
+leg raises
+star jumps
+bicycle crunches
+jumping
+butt kicks
+toe touches
+arm circles
+dancing
+bear crawls
+yoga
+handstands
+calf raises
+side planks
+jump squats
+running in place
+superman
+--- 30
+
+[gem]
+inchworm
+pistol squat
+hollow hold
+plank jacks
+donkey kicks
+fire hydrants

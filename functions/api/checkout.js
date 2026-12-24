@@ -5,8 +5,10 @@
 // wanted, only while the wallet is open to this player (functions/_wallet.js allowed()), and only when the Stripe
 // price's amount and currency match the pack exactly. The webhook credits them; the return address also carries
 // the Checkout session id (session=cs_…) so the shop can tell when the emeralds have arrived.
-import { cors, json, allowedOrigin, googleUser, stripe, ownedItems, SKU_RE } from '../_lib.js';
-import { CATALOG, allowed } from '../_wallet.js';
+// Nothing at all is sold while the shop is closed (allowed()) or, with a Stripe test key, to anyone but a captain
+// (mayPay()): a test card is free, and what it bought would still be there when real payments open.
+import { cors, json, allowedOrigin, googleUser, stripe, ownedItems, readBody, underLimit, SKU_RE } from '../_lib.js';
+import { CATALOG, allowed, mayPay } from '../_wallet.js';
 
 // Shown on Stripe's page above the Pay button (custom_text.submit, plain text, Stripe allows up to 1,200 characters).
 // All sales are final: the site never offers a refund; a refund the owners make by hand in Stripe, or a chargeback,
@@ -19,8 +21,13 @@ export async function onRequestPost({ request, env }) {
   const h = cors(request, env);
   const user = await googleUser(request);
   if (!user) return json({ error: 'Sign in with Google to buy items.' }, 401, h);
+  if (!allowed(user.uid) || !mayPay(env, user.uid)) return json({ error: 'The shop isn’t open yet.', reason: 'closed' }, 403, h);
+  if (!underLimit('c:' + user.uid, 15)) return json({ error: 'That’s a lot of clicks. Wait a minute and try again.', reason: 'slow' }, 429, h);
+  const raw = await readBody(request, 4096);
+  if (raw === null) return json({ error: 'Bad request.' }, 413, h);
   let body;
-  try { body = await request.json(); } catch (e) { return json({ error: 'Bad request.' }, 400, h); }
+  try { body = JSON.parse(raw); } catch (e) { return json({ error: 'Bad request.' }, 400, h); }
+  if (!body || typeof body !== 'object') return json({ error: 'Bad request.' }, 400, h);
   const sku = String(body.sku || '');
   if (!SKU_RE.test(sku)) return json({ error: 'Unknown item.' }, 400, h);
   let back;
@@ -30,7 +37,6 @@ export async function onRequestPost({ request, env }) {
 
   const E = Object.prototype.hasOwnProperty.call(CATALOG.EMERALDS, sku) ? CATALOG.EMERALDS[sku] : null;
   if (E) {
-    if (!allowed(user.uid)) return json({ error: 'The shop isn’t open yet.', reason: 'closed' }, 403, h);
     try {
       const prices = await stripe(env, 'GET', 'prices', { lookup_keys: [sku], active: 'true' });
       const price = prices.data && prices.data[0];

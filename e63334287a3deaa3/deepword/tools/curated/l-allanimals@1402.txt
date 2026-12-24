@@ -1,0 +1,29 @@
+prompt: 1402 | Name an animal whose name ends in S
+
+[said]
+Octopus
+Walrus
+Bass
+--- 3
+Hippopotamus
+Platypus
+Rhinoceros
+Mantis
+Albatross
+Tyrannosaurus
+Stegosaurus
+--- 10
+Largemouth bass
+Brontosaurus
+Colobus
+Ibis
+Sea bass
+Brachiosaurus
+Spinosaurus
+Ankylosaurus
+
+[gem]
+Allosaurus
+Mimic octopus
+Diplodocus
+Smallmouth bass

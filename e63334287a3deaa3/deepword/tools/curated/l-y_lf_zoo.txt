@@ -1,0 +1,54 @@
+list: y_lf_zoo
+# Name something you'd see at a zoo
+
+[said]
+Lion
+Tiger
+Elephant
+--- 3
+Monkey
+Giraffe
+Bears
+Zebra
+Gorilla
+Animals
+Snakes
+--- 10
+Penguins
+Birds
+People
+Cages
+Zookeeper
+Flamingos
+Panda
+Kangaroo
+Alligator
+Polar bear
+Hippo
+Rhino
+Fish
+Sloth
+Cheetah
+Otters
+Peacock
+Gift shop
+Camel
+Food
+--- 30
+
+[lure]
+Carousel
+Lemur
+Parrot
+Llama
+Petting zoo
+Goats
+
+[gem]
+Okapi
+Capybara
+Aviary
+Red panda
+Meerkat
+Komodo dragon
+Tapir

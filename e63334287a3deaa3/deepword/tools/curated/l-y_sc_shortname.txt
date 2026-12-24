@@ -1,0 +1,47 @@
+list: y_sc_shortname
+# Name a scientist or inventor with a last name of five letters or fewer (like Tesla)
+
+[said]
+Marie Curie
+Alexander Graham Bell
+Bill Nye
+--- 3
+Alfred Nobel
+Henry Ford
+Niels Bohr
+Steve Jobs
+Bill Gates
+Elon Musk
+Carl Sagan
+--- 10
+Jonas Salk
+James Watt
+Samuel Morse
+Alessandro Volta
+Pierre Curie
+Enrico Fermi
+Francis Crick
+Sally Ride
+John Deere
+Robert Boyle
+Robert Hooke
+Leonhard Euler
+Karl Benz
+George Boole
+Georg Ohm
+Heinrich Hertz
+Carl Friedrich Gauss
+James Joule
+Leonardo da Vinci
+Nikola Tesla
+--- 30
+
+[gem]
+Charles Drew
+Robert Koch
+James Dyson
+Brian May
+Ernő Rubik
+Robert Moog
+Alice Ball
+Max Born

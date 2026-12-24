@@ -1,0 +1,47 @@
+list: y_g_unesco
+# Name a UNESCO World Heritage Site
+
+[said]
+Great Wall of China
+Taj Mahal
+Stonehenge
+--- 3
+Machu Picchu
+Statue of Liberty
+Pyramids of Giza
+Grand Canyon
+Yellowstone
+Great Barrier Reef
+Colosseum
+--- 10
+Venice
+Petra
+Yosemite
+Galapagos Islands
+Acropolis
+Versailles
+Vatican City
+Pompeii
+Angkor Wat
+Chichen Itza
+Easter Island
+Sydney Opera House
+Leaning Tower of Pisa
+Independence Hall
+Mesa Verde
+Hawaii Volcanoes
+Mount Kilimanjaro
+Everglades
+Tower of London
+Victoria Falls
+--- 30
+
+[gem]
+Cahokia
+Meteora
+Skellig Michael
+Plitvice Lakes
+Goreme
+Cinque Terre
+Lalibela
+Ha Long Bay

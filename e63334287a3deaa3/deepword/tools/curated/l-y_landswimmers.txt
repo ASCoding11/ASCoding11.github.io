@@ -1,0 +1,47 @@
+list: y_landswimmers
+# Name a land animal that is a great swimmer
+
+[said]
+Dog
+Polar bear
+Otter
+--- 3
+Beaver
+Bear
+Frog
+Tiger
+Human
+Hippo
+Duck
+--- 10
+Alligator
+Crocodile
+Elephant
+Penguin
+Horse
+Snake
+Capybara
+Moose
+Deer
+Turtle
+Labrador retriever
+Rat
+Pig
+Raccoon
+Newfoundland
+Jaguar
+Water buffalo
+Platypus
+Muskrat
+Lizard
+--- 30
+
+[gem]
+Tapir
+Water vole
+Proboscis monkey
+Fishing cat
+Sloth
+Nutria
+Anaconda
+Swamp rabbit

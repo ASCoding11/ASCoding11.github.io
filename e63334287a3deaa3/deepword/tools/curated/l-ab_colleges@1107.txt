@@ -1,0 +1,45 @@
+prompt: 1107 | Name a US college or university with "State" in its name
+
+[said]
+Ohio State
+Penn State
+Michigan State
+--- 3
+Florida State
+Arizona State
+San Diego State
+LSU
+Iowa State
+Kansas State
+Oklahoma State
+--- 10
+Mississippi State
+Oregon State
+NC State
+Washington State
+Colorado State
+Utah State
+Boise State
+Fresno State
+Georgia State
+San Jose State
+Kent State
+Texas State
+Ball State
+Wichita State
+Appalachian State
+Montana State
+Jackson State
+Morgan State
+
+[gem]
+Coppin State
+Chico State
+Minot State
+Valdosta State
+Delta State
+Weber State
+Alcorn State
+
+[add]
+LSU

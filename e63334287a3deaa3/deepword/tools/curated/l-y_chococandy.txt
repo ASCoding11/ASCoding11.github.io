@@ -1,0 +1,47 @@
+list: y_chococandy
+# Name a chocolate candy
+
+[said]
+reese's
+snickers
+twix
+--- 3
+m&ms
+kit kat
+hershey bar
+milky way
+hershey's kisses
+butterfinger
+crunch
+--- 10
+3 musketeers
+almond joy
+reese's pieces
+tootsie roll
+whoppers
+york peppermint patty
+baby ruth
+milk duds
+rolo
+hershey's cookies and cream
+100 grand
+junior mints
+take 5
+dove
+ferrero rocher
+mounds
+mr. goodbar
+heath
+lindt truffles
+raisinets
+--- 30
+
+[gem]
+whatchamacallit
+skor
+zagnut
+5th avenue
+clark bar
+charleston chew
+sno-caps
+symphony

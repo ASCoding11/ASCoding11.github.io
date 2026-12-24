@@ -10,7 +10,8 @@ node build.js         # writes ../bank/ (heads, tails, index.js) and puts the cu
 node curate.js check  # the curated files (curated/): init, show, check, apply, daily (see the top of curate.js)
 node curate.js apply  # only the curated part again (each list's DW_EXT.rank line, the counts, curated/SNAPSHOT.txt);
                       # needs no cache, so a curation change does not need a rebuild
-node check-safe.js    # nothing in prompts.js or bank/ (answers, spellings, adds, shown names) matches the blocklist
+node plan.js          # the year plan: calendar.txt -> ../plan.js (check, fill: see the top of plan.js)
+node check-safe.js    # nothing in prompts.js, prompts-2.js or bank/ (answers, spellings, adds, shown names) matches the blocklist
 node check-scores.js  # the scoring and matching checks (six values, curated lines, Daily rules, past picks, typos,
                       # tiers, plural pairs); run it after any change to the scoring code, curated/ or bank/
 ```
@@ -47,7 +48,46 @@ Then run `node check.js` in `../../mainstream/` (it reads `prompts.js`, not `ban
 | Abyssal (archived, this repo) | its hand-written prompts and answers, tiers turned into weights 5 to 1 | ours |
 | [ENABLE](https://github.com/dolph/dictionary) word list (`enable1.txt`, the Enhanced North American Benchmark Lexicon) | every plain word the word prompts did not already have, after the school-safe filter; names only, no familiarity (such a word scores as a deep one) | public domain |
 | [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) (`cmudict.dict`, the `cmudict` job in `sources-words.js`) | how words are said, only to work out which words rhyme (the rhyme lists); no pronunciations are shipped | BSD-style (Carnegie Mellon University) |
+| [Princeton WordNet 3.1](https://wordnet.princeton.edu/) (some of the `bank/l-y_*.js` lists) | names of kinds of things (plants, tools, vehicles, foods, sports and so on), by category; no definitions | WordNet licence (free for any use with its notice, below) |
+| [Datamuse API](https://www.datamuse.com/api/) | suggestions of words with a similar meaning, for the "a word that means …" lists, checked by hand | free to use, credit asked for |
+| Unicode emoji names (`unicode-emoji-json`) | the names of emoji, for "something that has its own emoji" | Unicode licence / MIT |
 | The curated lists (`curated/*.txt`) | what people actually say for each list, most said first; the lures, gems and deep answers; answers and spellings added by hand; wrong data answers dropped; which prompts suit the Daily | ours: written for this game with model help and checked line by line against the lists (`curate.js check`); nothing taken from any other game |
+
+The year's questions (`../prompts-2.js`, December 2026): their lists were not built by `build.js`. A one-off script read Wikidata (CC0; names, English aliases, sitelinks), GeoNames `cities1000` (CC BY 4.0, credited in the page footer) and WordNet, left out what the safety rules below leave out (the same blocklist, criminal convictions, adult occupations and genres, R/NC-17 films, M/AO/PEGI 18 games), and wrote the names into `bank/l-y_*.js` under the hand-written ones, best known first. For some surname, brand and word-origin lists it also looked at which Wikipedia or Wiktionary category a name is in, only to decide what belongs; no text was copied from either. Those files are the only copy: `build.js` carries them over as they are, and corrections go in `curated/l-y_*.txt` (`[add]`, `[drop]`), then `node curate.js apply`.
+
+WordNet's licence notice:
+
+```
+This software and database is being provided to you, the LICENSEE, by
+Princeton University under the following license.  By obtaining, using
+and/or copying this software and database, you agree that you have
+read, understood, and will comply with these terms and conditions.:
+
+Permission to use, copy, modify and distribute this software and
+database and its documentation for any purpose and without fee or
+royalty is hereby granted, provided that you agree to comply with
+the following copyright notice and statements, including the disclaimer,
+and that the same appear on ALL copies of the software, database and
+documentation, including modifications that you make for internal
+use or for distribution.
+
+WordNet 3.1 Copyright 2011 by Princeton University.  All rights reserved.
+
+THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON
+UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
+IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON
+UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES OF MERCHANT-
+ABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE
+OF THE LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT
+INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR
+OTHER RIGHTS.
+
+The name of Princeton University or Princeton may not be used in
+advertising or publicity pertaining to distribution of the software
+and/or database.  Title to copyright in this software, database and
+any associated documentation shall at all times remain with
+Princeton University and LICENSEE agrees to preserve same.
+```
 
 Not used: IMDb (non-commercial only), wordfreq data (CC BY-SA), any other game's prompt, answer or ranking lists, Wikipedia article text.
 

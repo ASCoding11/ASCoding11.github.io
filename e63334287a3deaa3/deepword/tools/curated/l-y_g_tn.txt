@@ -1,0 +1,37 @@
+list: y_g_tn
+# Name a city or town in Tennessee
+
+[said]
+Nashville
+Memphis
+Knoxville
+--- 3
+Chattanooga
+Gatlinburg
+Pigeon Forge
+Clarksville
+Murfreesboro
+Franklin
+Jackson
+--- 10
+Johnson City
+Kingsport
+Bristol
+Brentwood
+Lynchburg
+Oak Ridge
+Hendersonville
+Cookeville
+Lebanon
+Germantown
+Sevierville
+Cleveland
+Gallatin
+Smyrna
+
+[gem]
+Bell Buckle
+Bucksnort
+Sweetwater
+Soddy-Daisy
+Tullahoma

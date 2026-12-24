@@ -1,0 +1,44 @@
+list: y_sp_shoes
+# Name a sport with its own special shoes or boots
+
+[said]
+soccer
+football
+basketball
+--- 3
+baseball
+ballet
+ice skating
+hockey
+skiing
+bowling
+golf
+--- 10
+running
+tap dancing
+tennis
+snowboarding
+softball
+cycling
+rock climbing
+cross country
+wrestling
+boxing
+roller skating
+lacrosse
+rugby
+volleyball
+horse riding
+cricket
+skateboarding
+cheerleading
+weightlifting
+hiking
+--- 30
+
+[gem]
+curling
+fencing
+triathlon
+long jump
+sepak takraw

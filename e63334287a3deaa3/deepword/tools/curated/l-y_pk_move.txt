@@ -1,0 +1,43 @@
+list: y_pk_move
+# Name a move a Pokémon can use in battle
+
+[said]
+Thunderbolt
+Tackle
+Hydro Pump
+--- 3
+Flamethrower
+Quick Attack
+Ember
+Water Gun
+Hyper Beam
+Fire Blast
+Solar Beam
+--- 10
+Thunder Shock
+Scratch
+Earthquake
+Vine Whip
+Splash
+Volt Tackle
+Iron Tail
+Thunder
+Razor Leaf
+Bubble
+Surf
+Growl
+Shadow Ball
+Dragon Breath
+Protect
+Ice Beam
+Tail Whip
+Psychic
+Rock Throw
+
+[gem]
+Metronome
+Pay Day
+Leech Seed
+Baton Pass
+Sing
+Trick Room

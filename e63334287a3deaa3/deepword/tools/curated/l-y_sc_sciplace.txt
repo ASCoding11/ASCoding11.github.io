@@ -1,0 +1,47 @@
+list: y_sc_sciplace
+# Name a place where a scientist might work
+
+[said]
+lab
+hospital
+NASA
+--- 3
+school
+college
+ocean
+space
+museum
+forest
+rainforest
+--- 10
+Antarctica
+zoo
+volcano
+observatory
+office
+desert
+doctor's office
+boat
+aquarium
+outside
+factory
+farm
+cave
+computer lab
+submarine
+beach
+library
+Area 51
+crime scene
+mountain
+--- 30
+
+[gem]
+weather station
+coral reef
+CERN
+dig site
+power plant
+wind tunnel
+planetarium
+pharmacy

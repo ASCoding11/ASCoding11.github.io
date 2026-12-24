@@ -21,7 +21,7 @@ nothing to choose. What MotionKit adds is sliders, feet put back on the ground, 
 | Out of breath after a sprint | MotionKit `idleBreathe` | we had none; quieter than it should be |
 | Pick up | ours | reaches the ground |
 | Cover, lean out, aim, fire, reload, sit, talk, phone | ours | MotionKit has none, or the same |
-| Getting into and out of a car | nobody | no capture in either |
+| Getting into and out of a car | ours, posed (`js/board.js`) | no capture in either |
 | Dive out of the way | nobody | `diveRoll` is an acrobat's somersault |
 | Acted walks (old, sad, angry, march) | none used | caricatures: natural walks with sliders instead |
 

@@ -1,0 +1,40 @@
+list: y_c_team
+# Name a team or group from a comic, cartoon, movie or game
+
+[said]
+The Avengers
+Justice League
+X-Men
+--- 3
+Teen Titans
+Fantastic Four
+Guardians of the Galaxy
+Teenage Mutant Ninja Turtles
+Power Rangers
+The Incredibles
+Powerpuff Girls
+--- 10
+PAW Patrol
+Ghostbusters
+Autobots
+The Eternals
+Big Hero 6
+Totally Spies
+PJ Masks
+S.H.I.E.L.D.
+Wonder Pets
+Thunderbolts
+Birds of Prey
+Three Musketeers
+Winx Club
+Inhumans
+Captain Planet and the Planeteers
+Justice Society of America
+Defenders
+
+[gem]
+Thundercats
+Super Friends
+Voltron Force
+Kids Next Door
+Sailor Scouts

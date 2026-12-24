@@ -1,0 +1,50 @@
+list: y_lf_mom
+# Name a good gift for a mom
+
+[said]
+Flowers
+Chocolate
+Jewelry
+--- 3
+Card
+Necklace
+Perfume
+Candle
+Breakfast in bed
+Ring
+Money
+--- 10
+Clothes
+Earrings
+Roses
+Hug
+Bracelet
+Purse
+Spa day
+Mug
+Massage
+Picture
+Shoes
+Makeup
+Book
+Love
+Lotion
+Robe
+Dinner
+A day off
+A clean house
+Blanket
+--- 30
+
+[lure]
+Tulips
+Bath bombs
+Tea
+Drawing
+
+[gem]
+Locket
+Orchid
+Handprint art
+Birthstone ring
+Coupon book

@@ -1,0 +1,51 @@
+list: y_lf_photos
+# Name something people love to take photos of
+
+[said]
+Themselves
+People
+Food
+--- 3
+Dogs
+Animals
+Flowers
+Sunset
+Family
+Friends
+Nature
+--- 10
+Babies
+Pets
+Cats
+Beach
+Trees
+Mountains
+Sky
+Buildings
+Ocean
+Landscapes
+Sunrise
+Birds
+Cars
+Moon
+Celebrities
+Weddings
+Landmarks
+Rainbow
+Clouds
+Stars
+--- 30
+
+[lure]
+Waterfall
+Eiffel Tower
+Butterflies
+Snow
+Fireworks
+
+[gem]
+Solar eclipse
+Northern lights
+Street art
+Latte art
+First day of school

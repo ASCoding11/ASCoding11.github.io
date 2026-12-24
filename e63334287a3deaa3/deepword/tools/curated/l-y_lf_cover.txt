@@ -1,0 +1,54 @@
+list: y_lf_cover
+# Name something with a cover
+
+[said]
+Book
+Bed
+Couch
+--- 3
+Pillow
+Phone
+Magazine
+Pool
+Pot
+Notebook
+Album
+--- 10
+Car
+Grill
+Blanket
+Mattress
+Toilet
+Laptop
+Hot tub
+Tablet
+Table
+Trash can
+Binder
+Boat
+Steering wheel
+Outlet
+Comic book
+Textbook
+Light
+DVD
+Seat
+Duvet
+--- 30
+
+[lure]
+Umbrella
+Jar
+Dictionary
+Motorcycle
+Camera
+
+[gem]
+Manhole
+Wagon
+Ironing board
+Song
+Sandbox
+Golf club
+Band
+Spare tire

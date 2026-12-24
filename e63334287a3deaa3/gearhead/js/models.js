@@ -55,6 +55,15 @@
     super: { L: 4.5, W: 2.02, clr: 0.2, nose: 0.8, noseH: 0.36, hood: 0.66, belt: 0.72, deck: 0.92, tail: 0.15, tailH: 0.62, roof: 1.15, cab: [0.75, 0.0, -0.9, -1.95], wr: 0.35, wb: [1.45, -1.4], wing: true, intakes: true },
     hyper: { L: 4.75, W: 2.06, clr: 0.18, nose: 0.95, noseH: 0.32, hood: 0.6, belt: 0.66, deck: 0.86, tail: 0.1, tailH: 0.7, roof: 1.1, cab: [0.85, 0.15, -0.65, -1.9], wr: 0.36, wb: [1.55, -1.45], wing: 2, fin: true, intakes: true },
     concept: { L: 4.9, W: 2.0, clr: 0.22, nose: 1.1, noseH: 0.3, hood: 0.55, belt: 0.6, deck: 0.7, tail: 0.6, tailH: 0.55, roof: 1.05, cab: [1.1, 0.3, -0.7, -1.95], wr: 0.36, wb: [1.6, -1.5], glow: true, covers: true },
+    // the collectors' cars (late in data.js). rim: the wheels it comes with; lift: how far the body stands above its axles' usual place
+    duchess: { L: 4.7, W: 1.8, clr: 0.3, nose: 0.25, noseH: 0.72, hood: 0.98, belt: 1.02, deck: 0.98, tail: 0.35, tailH: 0.6, roof: 1.56, cab: [0.85, 0.35, -0.85, -1.5], wr: 0.38, wb: [1.46, -1.33], rim: 4 },
+    limo: { L: 6.2, W: 1.95, clr: 0.3, nose: 0.35, noseH: 0.62, hood: 0.96, belt: 1.02, deck: 1.02, tail: 0.3, tailH: 0.6, roof: 1.5, cab: [1.5, 0.75, -1.75, -2.3], wr: 0.36, wb: [2.0, -1.88], rim: 2 },
+    boatcar: { L: 4.7, W: 1.95, clr: 0.3, nose: 0.7, noseH: 0.6, hood: 0.92, belt: 0.95, deck: 0.96, tail: 0.1, tailH: 0.7, roof: 1.3, cab: [0.45, 0.2, -0.6, -0.9], wr: 0.35, wb: [1.42, -1.36], open: true, rim: 1 },
+    monster: { L: 5.2, W: 2.7, clr: 1.3, nose: 0.2, noseH: 1.75, hood: 2.05, belt: 2.1, deck: 2.05, tail: 0.02, tailH: 1.7, roof: 2.75, cab: [1.05, 0.5, -0.45, -0.6], wr: 0.82, wb: [1.66, -1.56], lift: 0.8, rim: 1, knob: true },
+    hotrod: { L: 4.3, W: 1.86, clr: 0.2, nose: 0.1, noseH: 0.72, hood: 0.86, belt: 0.9, deck: 0.86, tail: 0.3, tailH: 0.5, roof: 1.28, cab: [0.25, -0.1, -1.1, -1.5], wr: 0.4, wb: [1.4, -1.2], rim: 1 },
+    rocket: { L: 5.4, W: 1.96, clr: 0.18, nose: 1.4, noseH: 0.35, hood: 0.58, belt: 0.62, deck: 0.8, tail: 0.1, tailH: 0.6, roof: 1.08, cab: [1.1, 0.3, -0.7, -1.95], wr: 0.36, wb: [1.75, -1.5], covers: true },
+    racer: { L: 5.3, W: 1.82, clr: 0.1, nose: 1.5, noseH: 0.2, hood: 0.5, belt: 0.56, deck: 0.62, tail: 0.15, tailH: 0.98, roof: 0.96, cab: [0.45, -0.1, -0.35, -1.6], wr: 0.33, wb: [1.59, -1.48], rim: 2 },
+    goldhatch: { L: 3.7, W: 1.68, clr: 0.32, nose: 0.25, noseH: 0.62, hood: 0.92, belt: 0.98, deck: 1.0, tail: 0.05, tailH: 0.55, roof: 1.58, cab: [0.75, 0.15, -1.55, -1.78], wr: 0.3, wb: [1.22, -1.22], rim: 4 },
     founder: { L: 4.8, W: 2.04, clr: 0.22, nose: 0.85, noseH: 0.38, hood: 0.7, belt: 0.74, deck: 0.88, tail: 0.2, tailH: 0.66, roof: 1.18, cab: [0.6, -0.1, -0.85, -1.9], wr: 0.36, wb: [1.55, -1.45], wing: true }
   };
   if (GH.Wrecks) for (var wk in GH.Wrecks.CARS) B[wk] = GH.Wrecks.CARS[wk].size;   // the barn finds (wrecks.js) bring their own
@@ -122,7 +131,64 @@
   var SHAPE = {
     hatch: { kind: 'hatch', chrome: true, lamp: 'round', lip: false }, compact: { kind: 'compact' }, pickup: { kind: 'pickup' }, sedan: { kind: 'sedan' }, hothatch: { kind: 'hatch', lamp: 'slim', rear: 'round', lip: true, H: 1.42 },
     suv: { kind: 'suv', roofWing: true }, coupe: { kind: 'coupe', lip: false }, muscle: { kind: 'muscle' }, offroad: { kind: 'offroad', roofWing: true }, exec: { kind: 'exec' }, gt: { kind: 'gt' }, convertible: { kind: 'convertible' },
-    super: { kind: 'super' }, hyper: { kind: 'hyper' }, concept: { kind: 'concept', glow: true }, founder: { kind: 'hyper', founder: true }
+    super: { kind: 'super' }, hyper: { kind: 'hyper' }, concept: { kind: 'concept', glow: true }, founder: { kind: 'hyper', founder: true },
+    duchess: { kind: 'classic', H: 1.56, lower: '#f6e6c8', own: 'duchess' }, limo: { kind: 'exec', cab: { z: [1.5, 0.75, -1.75, -2.35], w: [0.88, 0.70], b: [0.1, -0.6, -1.2] }, own: 'limo' }, boatcar: { kind: 'convertible', H: 1.3, lower: '#ffffff', own: 'boatcar' },
+    monster: { kind: 'pickup', W: 1.98, wr: 0.42, own: 'monster' }, hotrod: { kind: 'classic', H: 1.26, chrome: true, own: 'hotrod' }, rocket: { kind: 'concept', own: 'rocket' },
+    goldhatch: { kind: 'hatch', chrome: true, lamp: 'round', lip: false, shine: { r: 0.16, m: 0.62, e: 0.42 }, own: 'goldhatch' }
+  };
+  // What makes a collector's car its own: parts put on the ready body (put(shape, colour, finish); c measures the body, see MK.car).
+  var CHR = { r: 0.16, m: 0.9 }, MATT = { r: 0.75 }, GLOW = { r: 0.4, e: 1 };
+  function rod(put, a, b, r, col, m) { put(MK.tube([a, b], r, 8, { straight: true }), col, m); }
+  function ring(put, x, y, z, R, r, col, m, flat) { var p = [], i; for (i = 0; i <= 16; i++) { var a = i / 16 * Math.PI * 2; p.push(flat ? [x + Math.cos(a) * R, y, z + Math.sin(a) * R] : [x, y + Math.cos(a) * R, z + Math.sin(a) * R]); } put(MK.tube(p, r, 7, { straight: true }), col, m); }
+  var EXTRA = {
+    duchess: function (put, c) {   // two suitcases on the back, a chrome line down each side
+      var z = c.zR + 0.42, y = c.topC(z);
+      put(MK.at(MK.box(1.0, 0.24, 0.42, 0.03), 0, y + 0.1, z), '#8a5a32', MATT); put(MK.at(MK.box(0.7, 0.18, 0.34, 0.03), -0.08, y + 0.31, z), '#c98f4e', MATT);
+      [-0.28, 0.2].forEach(function (x) { put(MK.at(MK.box(0.05, 0.45, 0.45, 0.01), x, y + 0.18, z), '#4b2e18', MATT); });
+    },
+    limo: function (put, c) {   // a flag on each front wing, a bar of light along the sills
+      [-1, 1].forEach(function (s) {
+        var x = s * c.hw * 0.72, z = c.zF - 0.5, y = c.over(z, x, 0)[1]; rod(put, [x, y, z], [x, y + 0.34, z], 0.012, '#eef2f8', CHR); put(MK.at(MK.box(0.012, 0.15, 0.26, 0.004), x, y + 0.26, z - 0.14), '#ff2f5b', MATT);
+        put(MK.at(MK.box(0.025, 0.035, c.zF - c.zR - 3.1, 0.01), s * (c.hw - 0.015), 0.27, 0.05), '#ffe9a8', GLOW);
+      });
+    },
+    boatcar: function (put, c) {   // life rings on its sides, an outboard motor and a flag at the back
+      [-1, 1].forEach(function (s) { ring(put, s * (c.hw + 0.03), 0.66, -0.2, 0.2, 0.055, '#ff5a2b', MATT); [0, 1, 2, 3].forEach(function (i) { var a = i * Math.PI / 2 + 0.8; put(MK.at(MK.box(0.12, 0.13, 0.1, 0.02), s * (c.hw + 0.03), 0.66 + Math.cos(a) * 0.2, -0.2 + Math.sin(a) * 0.2, a), '#ffffff', MATT); }); });
+      var z = c.zR - 0.2; put(MK.at(MK.box(0.34, 0.36, 0.4, 0.08), 0, 1.02, z), '#20283a', { r: 0.3 }); put(MK.at(MK.box(0.35, 0.07, 0.41, 0.02), 0, 0.96, z), '#ffcf2e', { r: 0.4 }); put(MK.at(MK.box(0.13, 0.62, 0.2, 0.04), 0, 0.6, z), '#20283a', { r: 0.4 });
+      [0, 1, 2].forEach(function (i) { put(MK.at(MK.at(MK.box(0.09, 0.22, 0.025, 0.01), 0, 0.12, 0), 0, 0.34, z - 0.14, 0, 0, i * 2.094), '#ffcf2e', { r: 0.4 }); });
+      rod(put, [0.62, 0.9, c.zR + 0.15], [0.62, 1.75, c.zR + 0.02], 0.014, '#eef2f8', CHR); put(MK.at(MK.box(0.012, 0.24, 0.4, 0.004), 0.62, 1.6, c.zR - 0.18), '#ff2f5b', MATT);
+    },
+    monster: function (put, c, b) {   // axles and springs down to its giant wheels, a roll bar with four lamps
+      b.wb.forEach(function (z) {
+        rod(put, [-1.1, b.wr - b.lift, z], [1.1, b.wr - b.lift, z], 0.11, '#ffcf2e', { r: 0.5 });
+        [-1, 1].forEach(function (s) { rod(put, [s * 0.62, b.wr - b.lift, z], [s * 0.5, 0.62, z], 0.085, '#ff3d3d', { r: 0.45 }); for (var i = 0; i < 4; i++) ring(put, s * (0.6 - i * 0.03), 0.14 + i * 0.12, z, 0.12, 0.022, '#f3f5fa', { r: 0.4 }, true); });
+      });
+      var y = 1.98, z = -0.62; [-1, 1].forEach(function (s) { rod(put, [s * 0.76, 1.12, z], [s * 0.72, y, z], 0.05, '#1d2130', { r: 0.4 }); }); rod(put, [-0.72, y, z], [0.72, y, z], 0.05, '#1d2130', { r: 0.4 });
+      [-0.54, -0.18, 0.18, 0.54].forEach(function (x) { put(MK.at(MK.ball(0.13, 0.13, 0.08, 10), x, y + 0.14, z + 0.02), '#fff3c4', GLOW); });
+    },
+    hotrod: function (put, c) {   // the engine stands out of the hood, pipes down both sides, flames up the front wings
+      var y = c.topC(1.0);
+      put(MK.at(MK.box(0.5, 0.3, 0.74, 0.04), 0, y + 0.08, 1.0), '#aab4c4', CHR); put(MK.at(MK.box(0.3, 0.2, 0.5, 0.04), 0, y + 0.32, 1.0), '#eef2f8', CHR); put(MK.at(MK.box(0.42, 0.16, 0.34, 0.05), 0, y + 0.48, 1.05), '#1d2130', { r: 0.3 });
+      [-1, 1].forEach(function (s) {
+        [0, 1, 2, 3].forEach(function (i) { rod(put, [s * 0.24, y + 0.1, 1.27 - i * 0.18], [s * 0.42, y - 0.02, 1.2 - i * 0.18], 0.035, '#eef2f8', CHR); });
+        put(MK.tube([[s * (c.hw - 0.02), 0.36, 0.72], [s * (c.hw + 0.05), 0.27, 0.4], [s * (c.hw + 0.05), 0.27, -0.55]], 0.055, 8), '#eef2f8', CHR);
+        [[1.95, 0.15, 0.5], [1.9, 0.36, 0.85], [1.95, 0.6, 0.7]].forEach(function (f) { var p = []; for (var i = 0; i <= 6; i++) { var k = i / 6; p.push(c.side(f[0] - f[2] * k * 1.35, Math.min(0.94, f[1] + 0.3 + 0.12 * Math.sin(k * 5)), s, 0.006)); } put(MK.tube(p, [0.055, 0.05, 0.045, 0.036, 0.026, 0.016, 0.004], 6, { straight: true }), '#ffc21f', { r: 0.4, e: 0.35 }); });
+      });
+    },
+    rocket: function (put, c) {   // three nozzles with fire in them, three fins, a needle on the nose
+      [[0, 0.62, 0.2], [-0.52, 0.5, 0.14], [0.52, 0.5, 0.14]].forEach(function (n) {
+        put(MK.tube([[n[0], n[1], c.zR + 0.35], [n[0], n[1], c.zR - 0.1], [n[0], n[1], c.zR - 0.3]], [n[2] * 0.8, n[2] * 0.85, n[2] * 1.15], 14, { straight: true }), '#c9d2e0', CHR);
+        put(MK.tube([[n[0], n[1], c.zR - 0.301], [n[0], n[1], c.zR - 0.45], [n[0], n[1], c.zR - 0.72]], [n[2] * 0.95, n[2] * 0.7, 0.01], 12, { straight: true }), '#ffb52e', GLOW);
+      });
+      var fin = [[-0.1, 0], [0.75, 0], [0.12, 0.62], [-0.3, 0.62]];
+      put(MK.at(MK.slab(fin, 0.05, 0.012), 0, c.topC(c.zR + 0.4) - 0.04, c.zR + 0.3, 0, -Math.PI / 2), '#f6f8ff', { r: 0.3 });
+      [-1, 1].forEach(function (s) { put(MK.at(MK.slab(fin, 0.05, 0.012), s * c.hw * 0.86, c.topC(c.zR + 0.4) - 0.12, c.zR + 0.3, 0, -Math.PI / 2, 0), '#f6f8ff', { r: 0.3 }); });
+      rod(put, [0, 0.42, c.zF - 0.1], [0, 0.42, c.zF + 0.32], 0.02, '#eef2f8', CHR);
+    },
+    goldhatch: function (put, c) {   // a crown on the roof
+      var y = 1.55, z = -0.6, p = [], i; ring(put, 0, y, z, 0.2, 0.032, '#ffd94a', { r: 0.2, m: 0.6, e: 0.45 }, true); ring(put, 0, y + 0.07, z, 0.2, 0.03, '#ffd94a', { r: 0.2, m: 0.6, e: 0.45 }, true);
+      for (i = 0; i < 6; i++) { var a = i / 6 * Math.PI * 2, x1 = Math.cos(a) * 0.2, z1 = Math.sin(a) * 0.2; put(MK.tube([[x1, y + 0.06, z + z1], [x1 * 1.15, y + 0.26, z + z1 * 1.15]], [0.05, 0.012], 6, { straight: true }), '#ffd94a', { r: 0.2, m: 0.6, e: 0.45 }); put(MK.at(MK.ball(0.036, 0.036, 0.036, 7), x1 * 1.15, y + 0.28, z + z1 * 1.15), i % 2 ? '#ff2f5b' : '#2f8bff', { r: 0.2, e: 0.3 }); }
+    }
   };
   var SHINE = [{ r: 0.24, m: 0.12 }, { r: 0.34, m: 0.45, e: 0.3 }, { r: 0.85, m: 0.0 }, { r: 0.12, m: 0.3, e: 0.12 }];   // gloss, metallic, matte, pearl (e lifts the colour: metal reflects the sky instead of showing its own)
   var RIM = ['steel', 'five', 'multi', 'turbine', 'wire', 'dish'], TINT = ['#2b6f9e', '#1d4066', '#0c1424'];
@@ -144,6 +210,10 @@
   function carShape(car, b, looks, col, detail) {
     var k = [car.id, col, looks.finish || 0, looks.tint || 0, looks.stripe || 0, looks.spoiler || 0, looks.seat || 0, detail].join('|'); if (carGeo[k]) return carGeo[k];
     if (car.barn) return (carGeo[k] = GH.Wrecks.shape(car.id, { paint: col, seat: D.BARN.seats[looks.seat || 0], detail: detail, shine: SHINE[looks.finish || 0], glass: TINT[looks.tint || 0] }));
+    if (car.body === 'racer') {   // a racing car is made in one piece; the light at its back brightens like the others'
+      var rk = 0.86, rg = MK.racer({ body: col, second: '#ffd21f', team: '#f3f6ff', detail: detail }).geo; rg.scale(rk, rk, rk);
+      return (carGeo[k] = { geo: rg, tail: MK.join([MK.paint(MK.at(MK.box(0.12, 0.09, 0.05, 0.01), 0, 0.46, -2.52), '#ff2020', { r: 0.4 })]) });
+    }
     var light = looks.paint === 7 || col === '#f3efe6' || col === '#fff4e0' || col === '#f0f6ff', sc = car.id === 'founder' ? '#111318' : light ? '#2b2f3a' : '#f3efe6';
     var o = Object.assign({ L: b.L, W: b.W, wb: b.wb, wr: b.wr, detail: detail, paint: col, glass: TINT[looks.tint || 0], shine: SHINE[looks.finish || 0] }, SHAPE[car.body] || SHAPE.sedan);
     if (looks.stripe === 1) o.stripe = { c: sc, x: [-0.21, 0.21], w: 0.28 };
@@ -153,14 +223,15 @@
     if (looks.spoiler === 1) { o.lip = true; o.wing = 0; } if (looks.spoiler === 2 && !roofWing && !MK.CARS[o.kind].wing) o.wing = 1;
     o.extra = function (put, c) {
       if (roofWing) { var K = MK.CARS[o.kind], ry = K.H, rz = K.cab.z[2] * b.L / K.L; put(MK.at(MK.box(b.W * 0.72, 0.035, 0.42, 0.014), 0, ry + 0.09, rz - 0.12, 0.1), col, o.shine); [-1, 1].forEach(function (s) { put(MK.at(MK.box(0.05, 0.12, 0.2, 0.012), s * b.W * 0.26, ry + 0.03, rz - 0.02), '#15171d', { r: 0.5 }); }); }
-      if (o.founder) founderTrim(put, c, b);
+      if (o.founder) founderTrim(put, c, b); if (EXTRA[o.own]) EXTRA[o.own](put, c, b);
       if (o.glow) { [-1, 1].forEach(function (s) { put(MK.at(MK.box(0.03, 0.035, b.L * 0.5, 0.012), s * (c.hw - 0.012), 0.24, 0.05), '#5ff6ff', { r: 0.4, e: 1 }); }); put(MK.at(MK.box(b.W * 0.62, 0.03, 0.04, 0.012), 0, c.topC(c.zR) - 0.05, c.zR - 0.02), '#5ff6ff', { r: 0.4, e: 1 }); }
     };
-    return (carGeo[k] = MK.car(o));
+    var made = MK.car(o); if (b.lift) { made.geo.translate(0, b.lift, 0); made.tail.translate(0, b.lift, 0); }
+    return (carGeo[k] = made);
   }
   function wheelShape(b, car, style, col, detail) {
     if (car.barn && !style) return wheelC[car.id + detail] || (wheelC[car.id + detail] = GH.Wrecks.wheel(car.id, detail));   // the wheels it came with
-    var knob = car.body === 'offroad', k = [b.wr, style, style === 5 ? col : '', car.id === 'founder', knob, detail].join('|');
+    var knob = car.body === 'offroad' || !!b.knob, k = [b.wr, style, style === 5 ? col : '', car.id === 'founder', knob, detail].join('|');
     return wheelC[k] || (wheelC[k] = MK.wheel({ r: b.wr, w: car.tier >= 5 ? 0.3 : 0.26, rim: RIM[style] || 'five', c: style === 5 ? col : car.id === 'founder' ? '#ffc828' : style === 0 ? '#aeb8c4' : '#e3e9f2', knob: knob, detail: detail, sides: 1 }));
   }
 
@@ -200,7 +271,7 @@
     var bm = mesh(S.geo, main, 0, 0, 0, !ghostM); bm.receiveShadow = !ghostM; body.add(bm);
     if (!ghostM) { var tail = M.tailMat(); root.userData.tail = tail; body.add(mesh(S.tail, tail, 0, 0, 0, false)); }
     // wheels: [fl, fr, rl, rr]; front ones sit in a steering pivot
-    var wheels = [], wstyle = looks.wheels || (car.barn ? 0 : b.covers ? 5 : car.tier >= 5 ? 3 : car.tier >= 3 ? 1 : 0), wg = wheelShape(b, car, wstyle, col, detail);
+    var wheels = [], wstyle = looks.wheels || (car.barn ? 0 : b.covers ? 5 : b.rim != null ? b.rim : car.tier >= 5 ? 3 : car.tier >= 3 ? 1 : 0), wg = wheelShape(b, car, wstyle, col, detail);
     [[b.wb[0], 1], [b.wb[0], -1], [b.wb[1], 1], [b.wb[1], -1]].forEach(function (p, i) {
       var piv = new THREE.Group(), spin = new THREE.Group(); piv.position.set(p[1] * (b.W / 2 - 0.15), b.wr, p[0]);
       var wm = mesh(wg, main, 0, 0, 0, !ghostM && detail > 0); if (p[1] < 0) wm.rotation.y = Math.PI; spin.add(wm); piv.add(spin); root.add(piv); wheels.push({ piv: piv, spin: spin, front: i < 2 });

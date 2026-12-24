@@ -1,0 +1,47 @@
+list: y_sp_soc_nordic
+# Name a soccer player from Norway, Sweden, Denmark, Finland or Iceland
+
+[said]
+Erling Haaland
+Zlatan Ibrahimović
+Martin Ødegaard
+--- 3
+Christian Eriksen
+Alexander Isak
+Viktor Gyökeres
+Kasper Schmeichel
+Peter Schmeichel
+Dejan Kulusevski
+Rasmus Højlund
+--- 10
+Victor Lindelöf
+Ada Hegerberg
+Henrik Larsson
+Freddie Ljungberg
+Emil Forsberg
+Andreas Christensen
+Alexander Sørloth
+Pierre-Emile Højbjerg
+Michael Laudrup
+Eidur Gudjohnsen
+Ole Gunnar Solskjær
+Simon Kjær
+Martin Braithwaite
+Caroline Graham Hansen
+Teemu Pukki
+Yussuf Poulsen
+Pernille Harder
+John Arne Riise
+Jari Litmanen
+Fridolina Rolfö
+--- 30
+
+[gem]
+Brian Laudrup
+Sami Hyypiä
+Tomas Brolin
+Tore André Flo
+Aron Gunnarsson
+Kosovare Asllani
+Nadia Nadim
+Gunnar Nordahl

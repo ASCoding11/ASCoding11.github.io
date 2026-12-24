@@ -1,0 +1,35 @@
+list: y_g_rivasia
+# Name a river in Asia
+
+[said]
+Ganges
+Yangtze
+Yellow River
+--- 3
+Mekong
+Indus
+Tigris
+Euphrates
+Jordan
+Brahmaputra
+Irrawaddy
+--- 10
+Amur
+Ob
+Lena
+Yenisei
+Chao Phraya
+Red River
+Han River
+Pearl River
+Salween
+Yamuna
+Sumida
+Kwai
+
+[gem]
+Syr Darya
+Amu Darya
+Kinabatangan
+Shinano
+Godavari

@@ -1,0 +1,39 @@
+list: y_withnuts
+# Name something made with almonds, hazelnuts, pecans or other nuts
+
+[said]
+nutella
+pecan pie
+almond joy
+--- 3
+trail mix
+almond milk
+granola bars
+banana nut bread
+brownies
+almond butter
+pistachio ice cream
+--- 10
+butter pecan ice cream
+ferrero rocher
+pralines
+macadamia nut cookies
+baklava
+hershey's with almonds
+almond cookies
+mixed nuts
+cashew chicken
+carrot cake
+candied pecans
+marzipan
+pesto
+almond croissant
+honey walnut shrimp
+macarons
+
+[gem]
+frangipane
+bakewell tart
+amaretti
+mont blanc
+turron

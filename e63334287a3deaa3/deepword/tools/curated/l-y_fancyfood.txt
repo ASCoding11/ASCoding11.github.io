@@ -1,0 +1,47 @@
+list: y_fancyfood
+# Name something to eat at a fancy restaurant or a wedding
+
+[said]
+steak
+lobster
+cake
+--- 3
+caviar
+salmon
+chicken
+shrimp
+pasta
+salad
+oysters
+--- 10
+soup
+escargot
+crab
+sushi
+bread
+wagyu
+duck
+lamb
+mashed potatoes
+scallops
+cheesecake
+asparagus
+truffle
+cupcakes
+prime rib
+fish
+risotto
+creme brulee
+octopus
+cheese
+--- 30
+
+[gem]
+foie gras
+beef wellington
+steak tartare
+souffle
+croquembouche
+jordan almonds
+coq au vin
+amuse-bouche

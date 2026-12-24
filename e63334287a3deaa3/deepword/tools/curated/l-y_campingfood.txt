@@ -1,0 +1,45 @@
+list: y_campingfood
+# Name something people eat when they go camping
+
+[said]
+s'mores
+hot dogs
+marshmallows
+--- 3
+burgers
+chips
+beans
+sandwiches
+fish
+trail mix
+granola bars
+--- 10
+bacon
+beef jerky
+chocolate
+graham crackers
+eggs
+pancakes
+steak
+sausage
+corn
+chili
+water
+fruit
+hot chocolate
+popcorn
+chicken
+apples
+kebabs
+potatoes
+cookies
+ramen
+--- 30
+
+[gem]
+hobo packets
+bannock
+dutch oven cobbler
+banana boats
+damper
+mountain pies

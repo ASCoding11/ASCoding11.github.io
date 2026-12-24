@@ -14,6 +14,7 @@ const PLACES = process.argv.length > 3 ? process.argv.slice(3) : ['Mott St & Bay
   p.on('console', m => { if ((m.type() === 'error' || m.type() === 'warning') && !/GL Driver Message|GPU stall/.test(m.text())) bad.push(m.text().slice(0, 600)); }); p.on('pageerror', e => bad.push('PAGE ' + String(e.stack || e).slice(0, 600)));
   await p.goto(`http://127.0.0.1:${process.env.PORT || 8971}/e63334287a3deaa3/slickwater/tests/fly.html?test=1&q=${Q}&reach=160&h=15&at=${encodeURIComponent(PLACES[0])}`);
   await p.waitForFunction(() => window.RP && RP.Shops && RP.Shops.frame && RP.sys, null, { timeout: 60000 });
+  const odd = await p.evaluate(() => RP.Shops.OWN.map(o => o[12].split(' ').filter(k => !RP.Shopfront.KINDS.some(q => q.name === k))).flat()); if (odd.length) bad.push('no such trade in OWN (shops.js): ' + odd);
   for (const at of PLACES) {
     await p.waitForFunction(() => window.__go && RP.Roads && RP.Roads.N && RP.Roads.N.length, null, { timeout: 60000 }); await p.evaluate(a => window.__go({ at: a }), at);
     try { await p.waitForFunction(() => window.__ready && !RP.Shops.busy() && RP.Shopfront.U.tWin.value, null, { timeout: 90000, polling: 300 }); } catch (e) { bad.push(at + ': not ready'); }

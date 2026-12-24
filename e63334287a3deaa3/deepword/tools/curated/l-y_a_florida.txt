@@ -1,0 +1,47 @@
+list: y_a_florida
+# Name an animal that lives in Florida
+
+[said]
+Alligator
+Manatee
+Flamingo
+--- 3
+Crocodile
+Panther
+Snake
+Lizard
+Iguana
+Dolphin
+Turtle
+--- 10
+Shark
+Bird
+Armadillo
+Pelican
+Burmese python
+Deer
+Raccoon
+Sea turtle
+Squirrel
+Bald eagle
+Heron
+Frog
+Bear
+Opossum
+Gecko
+Seagull
+Duck
+Mosquito
+Bobcat
+Egret
+--- 30
+
+[gem]
+Gopher tortoise
+Roseate spoonbill
+Anhinga
+Sandhill crane
+Limpkin
+Lovebug
+Indigo snake
+Snail kite

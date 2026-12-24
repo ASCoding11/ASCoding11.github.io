@@ -1,0 +1,47 @@
+list: y_animalbrands
+# Name a company, a brand or an app with an animal in its name or its logo
+
+[said]
+Puma
+Twitter
+Jaguar
+--- 3
+Lacoste
+Red Bull
+Ferrari
+Duolingo
+Target
+Geico
+Aflac
+--- 10
+Hollister
+American Eagle
+Penguin
+Firefox
+Dove
+Lamborghini
+Chick-fil-A
+Mustang
+Polo
+WWF
+Goldfish
+Panda Express
+Peacock
+Snapchat
+Tony the Tiger
+Red Lobster
+Mailchimp
+Linux
+Hootsuite
+Ram
+--- 30
+
+[gem]
+Hush Puppies
+Evernote
+Le Coq Sportif
+Fjällräven
+Penguin Books
+Puffin Books
+Tusker
+Greyhound

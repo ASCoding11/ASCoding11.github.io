@@ -1,0 +1,46 @@
+list: y_sp_sailword
+# Name a sailing or boating word
+
+[said]
+boat
+sail
+anchor
+--- 3
+wind
+mast
+port
+starboard
+captain
+ship
+rope
+--- 10
+deck
+crew
+hull
+bow
+stern
+rudder
+life jacket
+knots
+waves
+yacht
+water
+sailor
+dock
+tack
+paddle
+steer
+helm
+ocean
+boom
+regatta
+--- 30
+
+[gem]
+spinnaker
+jibe
+catamaran
+tiller
+halyard
+galley
+boom vang

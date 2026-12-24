@@ -1,0 +1,38 @@
+list: y_africa
+# Name a food from Africa
+
+[said]
+fufu
+jollof rice
+rice
+--- 3
+couscous
+injera
+plantains
+peanut stew
+yams
+curry
+tagine
+--- 10
+cassava
+beans
+goat
+chicken
+corn
+doro wat
+coffee
+falafel
+samosas
+okra
+biltong
+bananas
+hummus
+coconut rice
+ugali
+
+[gem]
+bunny chow
+koshari
+bobotie
+chin chin
+puff puff

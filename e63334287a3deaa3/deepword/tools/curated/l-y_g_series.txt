@@ -1,0 +1,43 @@
+list: y_g_series
+# Name a video game series, one with at least two games
+
+[said]
+Super Mario
+Pokémon
+The Legend of Zelda
+--- 3
+Mario Kart
+Sonic the Hedgehog
+Madden NFL
+NBA 2K
+EA Sports FC
+Animal Crossing
+The Sims
+--- 10
+Minecraft
+Just Dance
+Kirby
+Super Smash Bros.
+Donkey Kong
+Splatoon
+Lego Star Wars
+Final Fantasy
+Pac-Man
+Street Fighter
+Crash Bandicoot
+Plants vs. Zombies
+Angry Birds
+Need for Speed
+Forza
+Star Wars Battlefront
+Mega Man
+Geometry Dash
+Gran Turismo
+
+[gem]
+EarthBound
+Katamari
+Lemmings
+Spyro
+Civilization
+Myst

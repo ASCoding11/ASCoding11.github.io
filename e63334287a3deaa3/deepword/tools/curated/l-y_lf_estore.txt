@@ -1,0 +1,52 @@
+list: y_lf_estore
+# Name something you'd buy at an electronics store
+
+[said]
+Phone
+TV
+Laptop
+--- 3
+Computer
+Headphones
+Charger
+Tablet
+Video games
+AirPods
+Xbox
+--- 10
+PlayStation
+Camera
+Nintendo Switch
+Speaker
+Watch
+Batteries
+Keyboard
+Phone case
+Mouse
+Printer
+Controller
+Monitor
+Cord
+Radio
+Microphone
+Drone
+Microwave
+Refrigerator
+DVD player
+Vacuum
+--- 30
+
+[lure]
+Projector
+Screen protector
+Kindle
+Robot vacuum
+Flash drive
+
+[gem]
+Surge protector
+Graphics card
+Dash cam
+Ring light
+Record player
+Walkie-talkies

@@ -1,0 +1,45 @@
+list: y_a_doll
+# Name a doll, stuffed animal or action figure (or a brand of them)
+
+[said]
+Barbie
+Teddy bear
+American Girl
+--- 3
+Squishmallow
+G.I. Joe
+Ken
+Beanie Baby
+Build-A-Bear
+L.O.L. Surprise!
+Baby Alive
+--- 10
+Cabbage Patch Kid
+Monster High
+Bratz
+Funko Pop!
+My Little Pony
+Transformers
+Labubu
+Spider-Man
+Batman
+Elsa doll
+Furby
+Buzz Lightyear
+Woody
+Power Rangers
+Star Wars figure
+Jellycat
+Webkinz
+Polly Pocket
+Tickle Me Elmo
+Raggedy Ann
+--- 30
+
+[gem]
+Care Bear
+Mr. Potato Head
+Stretch Armstrong
+Matryoshka
+Rag doll
+Pillow Pet

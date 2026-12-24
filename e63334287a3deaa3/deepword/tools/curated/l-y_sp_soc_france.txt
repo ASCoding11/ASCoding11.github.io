@@ -1,0 +1,46 @@
+list: y_sp_soc_france
+# Name a soccer player from France
+
+[said]
+Kylian Mbappé
+Antoine Griezmann
+Paul Pogba
+--- 3
+Zinedine Zidane
+Olivier Giroud
+Karim Benzema
+Thierry Henry
+N'Golo Kanté
+Ousmane Dembélé
+Hugo Lloris
+--- 10
+Raphaël Varane
+Eduardo Camavinga
+Aurélien Tchouaméni
+William Saliba
+Michael Olise
+Désiré Doué
+Bradley Barcola
+Kingsley Coman
+Marcus Thuram
+Theo Hernández
+Franck Ribéry
+Mike Maignan
+Patrick Vieira
+Christopher Nkunku
+Randal Kolo Muani
+Eric Cantona
+Jules Koundé
+Dayot Upamecano
+Benjamin Pavard
+Wendie Renard
+--- 30
+
+[gem]
+Michel Platini
+Just Fontaine
+Lilian Thuram
+Didier Deschamps
+Raymond Kopa
+Robert Pires
+David Trezeguet

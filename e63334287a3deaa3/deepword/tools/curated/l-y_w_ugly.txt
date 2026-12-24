@@ -1,0 +1,44 @@
+list: y_w_ugly
+# Name a word that means UGLY
+
+[said]
+Hideous
+Gross
+Unattractive
+--- 3
+Nasty
+Disgusting
+Grotesque
+Horrible
+Unpleasant
+Unsightly
+Repulsive
+--- 10
+Mean
+Bad
+Revolting
+Homely
+Awful
+Plain
+Horrid
+Foul
+Vile
+Scary
+Not pretty
+Beastly
+Monstrous
+Yucky
+Deformed
+Terrible
+Dirty
+Messy
+Hag-like
+
+[gem]
+Unprepossessing
+Grody
+Ghastly
+Unlovely
+Ill-favored
+Bedraggled
+Misshapen

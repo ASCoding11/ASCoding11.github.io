@@ -1,0 +1,47 @@
+list: y_sc_fromtree
+# Name a tree, or something that comes from a tree
+
+[said]
+apple
+paper
+oak
+--- 3
+wood
+leaf
+maple syrup
+pine tree
+orange
+acorn
+palm tree
+--- 10
+cherry
+coconut
+bark
+pine cone
+branch
+maple tree
+sap
+lemon
+oxygen
+banana
+pencil
+book
+nuts
+chocolate
+flowers
+peach
+birch
+willow
+table
+mango
+--- 30
+
+[gem]
+rubber
+cinnamon
+cork
+amber
+chewing gum
+aspirin
+frankincense
+nutmeg

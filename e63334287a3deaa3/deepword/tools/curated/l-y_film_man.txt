@@ -1,0 +1,34 @@
+list: y_film_man
+# Name a movie with "man", "men", "woman" or "women" in its title
+
+[said]
+Spider-Man
+Iron Man
+Batman
+--- 3
+Wonder Woman
+Superman
+Men in Black
+Ant-Man
+Aquaman
+X-Men
+Little Women
+--- 10
+Dog Man
+The Greatest Showman
+First Man
+Yes Man
+The Invisible Man
+Catwoman
+Batman Returns
+Cinderella Man
+Pretty Woman
+Three Men and a Baby
+Encino Man
+The Music Man
+
+[gem]
+12 Angry Men
+The Man Who Knew Too Much
+The Man from Snowy River
+Condorman

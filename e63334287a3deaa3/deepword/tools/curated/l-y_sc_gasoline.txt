@@ -1,0 +1,43 @@
+list: y_sc_gasoline
+# Name something that runs on gasoline or another fuel
+
+[said]
+car
+truck
+lawn mower
+--- 3
+motorcycle
+boat
+airplane
+bus
+generator
+chainsaw
+jet ski
+--- 10
+go-kart
+tractor
+leaf blower
+helicopter
+van
+race car
+scooter
+dirt bike
+ATV
+snowmobile
+rocket
+grill
+school bus
+RV
+train
+snow blower
+taxi
+
+[gem]
+Zamboni
+hot air balloon
+lantern
+parade float
+pressure washer
+power auger
+Goodyear Blimp
+space shuttle

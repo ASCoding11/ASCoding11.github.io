@@ -1,0 +1,46 @@
+list: y_lf_recycle
+# Name something you can recycle or reuse
+
+[said]
+Plastic bottles
+Paper
+Cardboard
+--- 3
+Cans
+Plastic
+Glass
+Cardboard boxes
+Newspaper
+Bags
+Aluminum cans
+--- 10
+Milk jugs
+Batteries
+Clothes
+Milk cartons
+Metal
+Magazines
+Jars
+Tin cans
+Cups
+Books
+Phones
+Tires
+Electronics
+Egg cartons
+Water
+
+[lure]
+Cereal boxes
+Pizza box
+Wrapping paper
+Junk mail
+Aluminum foil
+
+[gem]
+Compost
+Ink cartridges
+Motor oil
+Eyeglasses
+Crayons
+Car batteries

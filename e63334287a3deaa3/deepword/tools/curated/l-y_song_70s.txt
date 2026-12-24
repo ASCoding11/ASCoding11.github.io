@@ -1,0 +1,44 @@
+list: y_song_70s
+# Name a hit song from the 1970s
+
+[said]
+Bohemian Rhapsody
+Dancing Queen
+Stayin' Alive
+--- 3
+We Will Rock You
+September
+Hotel California
+Don't Stop Me Now
+We Are the Champions
+Mamma Mia
+Y.M.C.A.
+--- 10
+I Will Survive
+Imagine
+Tiny Dancer
+Sweet Home Alabama
+Stairway to Heaven
+Rocket Man
+ABC
+Dreams
+Lean on Me
+Jolene
+Take Me Home, Country Roads
+Superstition
+Bridge over Troubled Water
+Piano Man
+Carry On Wayward Son
+Go Your Own Way
+Let It Be
+American Pie
+Free Bird
+Your Song
+--- 30
+
+[gem]
+Kung Fu Fighting
+Crocodile Rock
+Joy to the World
+Play That Funky Music
+Rubber Duckie

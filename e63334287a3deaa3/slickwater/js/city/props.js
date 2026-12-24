@@ -71,8 +71,13 @@
   var TX = [''], txId = {}; function word(s) { if (txId[s] == null) { txId[s] = TX.length; TX.push(s); } return txId[s]; }
   var SOLID = { deckrail: [1.5, 0.16, 0.95, 'wood'], deckend: [0.16, 1.27, 0.95, 'wood'], bistro0: [0.33, 0.33, 0.74, 'metal'], bistro1: [0.33, 0.33, 0.74, 'metal'], bistro2: [0.33, 0.33, 0.74, 'metal'], bistro3: [0.33, 0.33, 0.74, 'metal'], granite: [0.6, 0.3, 0.5, 'stone'], dock: [0.4, 0.2, 0.75, 'metal'], dockpost: [0.4, 0.22, 2.1, 'metal'], hydrant: [0.17, 0.17, 0.9, 'metal'], lamp: [0.13, 0.13, 8.5, 'metal'], crook: [0.18, 0.18, 6, 'metal'], basket: [0.3, 0.3, 0.86, 'metal'], mailbox: [0.31, 0.31, 1.27, 'metal'], cabinet: [0.42, 0.26, 1.48, 'metal'], meter: [0.15, 0.12, 1.55, 'metal'], news0: [0.45, 0.2, 1.14, 'metal'], news1: [0.7, 0.2, 1.14, 'metal'], news2: [0.93, 0.2, 1.14, 'metal'],
     bench: [1.05, 0.26, 0.46, 'metal'], parkbench: [1.15, 0.28, 0.46, 'wood'], planter0: [0.45, 0.45, 0.6, 'stone'], planter1: [0.55, 0.25, 0.63, 'metal'], planter2: [0.45, 0.45, 0.6, 'stone'], link: [0.14, 0.43, 2.9, 'metal'], newsstand: [1.85, 0.9, 2.7, 'metal'], sigpost0: [0.17, 0.17, 5.8, 'metal'], sigpost1: [0.17, 0.17, 5.8, 'metal'], shortpost: [0.1, 0.1, 3.2, 'metal'], cart0: [0.95, 0.43, 1, 'metal'], cart1: [1.5, 0.8, 2.6, 'metal'], steamstack: [0.35, 0.35, 2.9, 'metal'], tank: [1.75, 1.75, 6, 'wood'], hvac: [1.05, 0.65, 1.3, 'metal'], stack: [0.48, 0.3, 1.8, 'stone'], cool: [0.5, 0.5, 0.9, 'metal'] };
+  // is there a house on this side of the road within a few steps? (garbage bags are put out in front of one, not on a median or a verge)
+  function house(x, z) {
+    var C = RP.City, k = C.kind(x, z), i, d; if (k !== 1 && k !== 3 && k !== 5 && k !== 6) return false;
+    for (i = 0; i < 12; i++) for (d = 1; d < 10; d++) { var X = x + Math.sin(i * TAU / 12) * d, Z = z + Math.cos(i * TAU / 12) * d; k = C.kind(X, Z); if (k === 0) break; if (k === 3 || k === 255 || C.height(X, Z) > 2) return true; } return false;
+  }
   function tile(t) {
-    var S = P.set(), T = t.props, R = M.rng((t.tx * 7919 + t.tz * 104729) & 0xffffff), C = RP.City, i, j, a; hh = RP.Flora.hash; RP.Subway.tile(t); if (RP.Records) RP.Records.tile(t, free); t.stLamps = []; var lamps = [], busy = [];
+    var S = P.set(), T = t.props, R = M.rng((t.tx * 7919 + t.tz * 104729) & 0xffffff), C = RP.City, i, j, a; hh = RP.Flora.hash; RP.Subway.tile(t); if (RP.Records) { RP.Records.tile(t, free); RP.Paint.free(t); } t.stLamps = []; var lamps = [], busy = [];
     function each(k, fn) { var A = T[k]; if (A) for (var i = 0; i < A.length; i += 6) { if (k > 16 && A[i + 1] > 3 && C.height(A[i], A[i + 2]) < A[i + 1] - 3) continue; if (k > 4 && k < 16 && k !== 7 && k !== 13 && C.kind(A[i], A[i + 2]) === 4 && !taken(A[i], A[i + 2])) continue; if (k > 3 && k < 11 && k !== 7 && RP.Rooms && RP.Rooms.front && RP.Rooms.front(A[i], A[i + 2], 6)) continue; fn(A[i], A[i + 1], A[i + 2], A[i + 3], A[i + 4], A[i + 5]); } }   // (17 and up stand on roofs: gone with a building that a landmark took out)
     function add(m, x, y, z, yaw, s, sy, tint, slot, way) { return S.add(m, x, y, z, yaw, s, sy, tint, slot, way); }
     // the junctions first: their posts carry the lamps that would stand next to them
@@ -88,7 +93,7 @@
     each(6, function (x, y, z, yaw) { add('shelter', x, y, z, yaw, 1, 1, null, Math.floor(hh(x, z, 1) * 8)); });
     RP.Subway.put(t, add, word);
     each(8, function (x, y, z, yaw) { add('mailbox', x, y, z, yaw); });
-    each(9, function (x, y, z, yaw, v) { add('bags' + v % 3, x, y, z, yaw, 0.92 + hh(x, z, 1) * 0.2); });
+    each(9, function (x, y, z, yaw, v) { if (!house(x, z)) return; add('bags' + v % 3, x, y, z, yaw, 0.92 + hh(x, z, 1) * 0.2); });
     each(10, function (x, y, z, yaw, v) { add('news' + v % 3, x, y, z, yaw); });
     each(11, function (x, y, z, yaw) { add('meter', x, y, z, yaw); });
     each(12, function (x, y, z, yaw) { add('rack', x, y, z, yaw); var q = hh(x, z, 1); [[0.16, q < 0.62], [-0.18, q < 0.24]].forEach(function (e, i) { if (!e[1]) return; var c = [[0.03, 0.03, 0.035], [0.35, 0.03, 0.03], [0.03, 0.10, 0.28], [0.45, 0.45, 0.43], [0.02, 0.18, 0.12], [0.55, 0.28, 0.02], [0.03, 0.03, 0.035]][Math.floor(hh(x, z, 5 + i) * 7)]; bike(S, x + Math.cos(yaw) * e[0], y, z - Math.sin(yaw) * e[0], yaw + Math.PI / 2 + (i ? Math.PI : 0), c, i ? -0.06 : 0.05); }); });
@@ -176,7 +181,7 @@
   function boxes(t, near, S, add) {
     var t0 = performance.now(), C = RP.City, i, w, n0 = 0, G = {}, k0; for (i = 0; i < S.n; i++) { w = i * N; if (S.l[w + 4] > 0) { k0 = Math.floor(S.l[w] / 13) * 4096 + Math.floor(S.l[w + 2] / 13); (G[k0] = G[k0] || []).push(w); } }
     near.forEach(function (n) {
-      var J = RP.Roads.N[n], K = B.corners(n), cab = false; if (!J.sig || !J.arms || J.x < -1500 || J.x > 2600 || J.z > 6700 || J.z < -3900) return; if (J.x > 300 && J.x < 600 && J.z > 5480 && J.z < 5790) return;   // (the memorial stays as it is)
+      var J = RP.Roads.N[n], K = B.corners(n), cab = false; if (!J.sig || !J.arms || J.x < -1500 || J.x > (J.z < 4600 ? 3200 : 2600) || J.z > 6700 || J.z < -3900) return; if (J.x > 300 && J.x < 600 && J.z > 5480 && J.z < 5790) return;   // (the memorial stays as it is)
       K.forEach(function (c, ci) {
         var L = [], gx = Math.floor(c.x / 13), gz = Math.floor(c.z / 13), a, b; for (a = -1; a < 2; a++) for (b = -1; b < 2; b++) if (G[k0 = (gx + a) * 4096 + gz + b]) L = L.concat(G[k0]);
         if (L.some(function (w) { return TALL.test(P.models[S.l[w + 7]].name) && Math.hypot(S.l[w] - c.x, S.l[w + 2] - c.z) < 8; })) return;

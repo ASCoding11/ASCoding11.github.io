@@ -1,0 +1,57 @@
+list: y_lf_pay
+# Name something you can use to pay for something
+
+[said]
+Cash
+Credit card
+Debit card
+--- 3
+Coins
+Check
+Gift card
+Dollar
+Apple Pay
+Quarters
+Venmo
+--- 10
+PayPal
+Penny
+Phone
+Cash App
+Bitcoin
+Gold
+Dimes
+Nickels
+Zelle
+Card
+Euro
+Coupon
+Visa
+Trade
+Peso
+American Express
+Hundred dollar bill
+MasterCard
+Silver
+Yen
+--- 30
+
+[lure]
+Google Pay
+Loan
+Layaway
+Money order
+Pound
+Store credit
+Discover card
+Klarna
+
+[gem]
+Monopoly money in Monopoly
+Robux
+Arcade tokens
+Tickets at an arcade
+IOU
+Favor
+Wampum
+Traveler's check

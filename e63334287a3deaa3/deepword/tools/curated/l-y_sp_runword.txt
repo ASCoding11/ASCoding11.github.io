@@ -1,0 +1,45 @@
+list: y_sp_runword
+# Name a word runners use
+
+[said]
+sprint
+marathon
+race
+--- 3
+pace
+finish line
+shoes
+jog
+stretch
+stride
+start line
+--- 10
+track
+lap
+mile
+cramp
+5k
+personal best
+endurance
+breath
+warm-up
+relay
+stamina
+run
+cooldown
+half marathon
+water
+hurdles
+sweat
+baton
+tired
+cross country
+--- 30
+
+[gem]
+fartlek
+negative split
+bonk
+carb loading
+bib
+runner's high

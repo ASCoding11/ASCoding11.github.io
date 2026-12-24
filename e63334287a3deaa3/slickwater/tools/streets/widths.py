@@ -39,6 +39,9 @@ for i, e in enumerate(E):
     e[5], e[6], e[7], e[16], e[17] = int(round(-100 * l)), int(round(100 * r)), pl | pr * 2, new[3], new[4]
     if q: q[:] = new
     else: PA['R'].append(new)
+# Eleventh into Twelfth Avenue by West 22nd Street: two pieces of the northbound side with six lanes where the street before and after has three; they lay across the southbound one
+for i, lanes, wl, wr in ((6459, [-360, 0, 360], 560, 531), (10748, [-247, 104, 454], 456, 640)):
+    if E[i][16] != lanes: print('%5d %-20s %s -> %s' % (i, nm[E[i][2]], E[i][16], lanes)); E[i][5], E[i][6], E[i][16] = wl, wr, lanes; n += 1
 print(n, 'pieces')
 if WR:
     PA['R'].sort(key=lambda q: q[0]); open(A + 'city/roads.json', 'w').write(json.dumps(D, separators=(',', ':'), ensure_ascii=False)); open(A + 'streets/paint.json', 'w').write(json.dumps(PA, separators=(',', ':'), ensure_ascii=False)); print('written')

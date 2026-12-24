@@ -1,0 +1,47 @@
+list: y_sc_acidic
+# Name something with acid in it
+
+[said]
+lemon
+orange
+stomach
+--- 3
+battery
+orange juice
+lime
+vinegar
+soda
+tomato
+Sour Patch Kids
+--- 10
+pineapple
+grapefruit
+lemonade
+Coke
+apple
+strawberry
+coffee
+hydrochloric acid
+pickles
+salsa
+hot sauce
+sour candy
+kiwi
+vomit
+Warheads
+citrus fruit
+rain
+tomato sauce
+salad dressing
+limeade
+--- 30
+
+[gem]
+ant bite
+rhubarb
+bee sting
+vitamin C
+yogurt
+Venus flytrap
+aspirin
+DNA

@@ -1,0 +1,45 @@
+list: y_sc_soft
+# Name something soft
+
+[said]
+pillow
+blanket
+teddy bear
+--- 3
+bed
+cat
+bunny
+dog
+marshmallow
+cotton
+fur
+--- 10
+feather
+cloud
+sweater
+cotton candy
+carpet
+hair
+sheep
+couch
+socks
+skin
+cotton ball
+hoodie
+bread
+butter
+robe
+slippers
+tissue
+silk
+towel
+
+[gem]
+chinchilla
+dandelion fluff
+baby's cheek
+memory foam
+moss
+lamb's ear
+velvet
+Squishmallow

@@ -44,16 +44,49 @@
   var K5 = { c: 5, t: 6, n: 7, st: 8, hd: 13, cn: 14, fx: 15, tr: 16, y: 17 };
 
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 99991; return h; }
-  // the Bowery between Rivington and Grand Street, where the city's list has no shop: steel shelves and stools above Delancey, windows full of lit lamps below it
-  function wares(r, h) {
-    var lamp = r[2] > 3935, e = V.side(r[3], r[12][0]), n = Math.max(1, Math.round(Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]) / 6.5)), A = lamp ? V.LAMPS : V.KITCHENS, at = Math.round(r[2] / 7), Q = [], i;
-    for (i = 0; i < n; i++) Q.push({ c: ['yellow', 'red', 'white', 'blue', 'black', 'white', 'green'][(at + i * 3) % 7], name: A[(at + i * 2) % A.length], aw: (h + i) % 4 === 0 ? ['Red', 'Yellow', 'Navy', 'Green'][at % 4] : null, blade: (at + i) % 3 === 0 ? lamp ? 'LAMPS' : 'STOOLS' : null, lamps: lamp, pots: !lamp }); return Q;
-  }
+  // The Bowery's two trades, which the city's register has nearly lost among bars and galleries: kitchen supply from Houston down to Delancey Street, lamps from there to Grand. One front each
+  // (their own names; the houses between keep what the register says). They are in V.NAMED, so that V.realShops leaves them alone.
+  var TRADE = { '267': ['BIG LADLE SUPPLY', 'red'], '255': ['HOTEL & BAR CHINA', 'blue'], '244': ['SECOND HAND OVENS', 'yellow', 'Yellow'], '221': ['MIXERS & SLICERS', 'white', 'Red'], '216': ['STEEL SINKS CUT TO SIZE', 'white'], '214': ['STOOLS TABLES BOOTHS', 'green', 'Green'],
+    '212': ['POT RACK KITCHENS', 'yellow'], '210': ['WOK & CLEAVER SUPPLY', 'red', 'Red'], '206': ['CHEFS WHITES & KNIVES', 'black'], '209': ['PIZZA PAN DEPOT', 'blue', 'Navy'], '197': ['COUNTER & COOLER CO', 'white'], '186': ['SHEET METAL KITCHENS', 'green'],
+    '169': ['HALF MOON LIGHTING', 'black', null, 1], '161': ['CHANDELIER ROW', 'white', null, 1], '157 1/2': ['BULBS & SHADES', 'yellow', null, 1], '136': ['BRASS LAMP EXCHANGE', 'green', null, 1], '135': ['CRYSTAL LIGHTING HOUSE', 'blue', null, 1], '131': ['LAST LAMP ON THE BOWERY', 'black', null, 1] };
+  Object.keys(TRADE).forEach(function (n) {
+    var q = TRADE[n], a = n + ' Bowery', o = { c: q[1], name: q[0], aw: q[2] || null, lamps: !!q[3], pots: !q[3] }; V.NAMED[a] = o; (E.FIX[a] = E.FIX[a] || {}).shops = [o];
+  });
+  // Temple houses: old tenements whose street floor is a hall of worship. Which houses: the owners' names in the City's lots (PLUTO). The names on them are ours. [name, kind: 0 red columns under a tiled roof, 1 a shop made over; colours of a 1]
+  E.TEMPLES = { '214 Centre': ['STILL WATER BUDDHIST HALL', 0], '158 Henry': ['CLEAR MOON TEMPLE', 0], '99 Madison': ['GOOD SEED BUDDHIST HALL', 1, 'yellow'], '7 East Broadway': ['OCEAN OF KINDNESS TEMPLE', 1, 'red'],
+    '48 East Broadway': ['HALL OF THANKS', 0], '54 East Broadway': ['QUIET BELL TEMPLE', 1, 'red'], '56 East Broadway': ['QUIET BELL TEMPLE', 0], '83 Division': ['EAST GATE BUDDHIST HALL', 0], '20 Eldridge': ['THOUSAND LAMPS TEMPLE', 0], '9 Allen': ['JADE CLOUD TEMPLE', 1, 'yellow'],
+    '61 Canal': ['ROUND MIRROR BUDDHIST TEMPLE', 1, 'red'], '59 Hester': ['HALL OF THE QUIET WAY', 1, 'yellow', 1] };
+  Object.keys(E.TEMPLES).forEach(function (a) { V.NAMED[a] = {}; (E.FIX[a] = E.FIX[a] || {}).temple = E.TEMPLES[a]; });
+  // two characters stroke by stroke, "Buddha" and "temple", in a square of one
+  var BUDDHA = [[0.28, 0.95, 0.05, 0.55], [0.17, 0.72, 0.17, 0.03], [0.35, 0.82, 0.88, 0.82], [0.88, 0.82, 0.88, 0.6], [0.36, 0.6, 0.88, 0.6], [0.36, 0.6, 0.34, 0.38], [0.34, 0.38, 0.95, 0.38], [0.95, 0.38, 0.9, 0.12], [0.9, 0.12, 0.8, 0.16], [0.53, 0.97, 0.53, 0.35], [0.53, 0.35, 0.34, 0.02], [0.73, 0.97, 0.73, 0.02]],
+    TEMPLE = [[0.2, 0.82, 0.8, 0.82], [0.5, 0.98, 0.5, 0.62], [0.05, 0.62, 0.95, 0.62], [0.08, 0.4, 0.92, 0.4], [0.67, 0.55, 0.67, 0.04], [0.67, 0.04, 0.52, 0.11], [0.28, 0.3, 0.4, 0.16]];
+  function glyph(k, G, x, y, h, z, s) { G.forEach(function (q) { V.stroke(k, x + (q[0] - 0.5) * h, y + q[1] * h, x + (q[2] - 0.5) * h, y + q[3] * h, h * 0.085, z, s); }); }
+  E.temple = function (k, l, g, q, near) {
+    var m = l / 2, w = Math.min(l - 0.5, 7.6), a = m - w / 2, b = m + w / 2, i, x, wall = q[2] === 'yellow' ? 'awYellow' : 'leCinna', ink = q[2] === 'yellow' ? 'leCinna' : 'leGilt', big = !q[1], y1 = g - (big ? 1.15 : 1.05), d = 0.8;
+    if (!near) {
+      k.wall(l, 0, 0, 0, 0, g, 'leBase', { plain: true }); V.slab(k, a, b, y1, g - 0.12, 0.14, wall, { under: true }); if (big) E.tiles(k, a, b, g - 0.05, 1.05, 0.7, { up: 0.3 }); k.quad([a, 0.15, 0.03], [b, 0.15, 0.03], [b, y1, 0.03], [a, y1, 0.03], big ? 'leCinna' : 'awBlack', P0);
+      return; }
+    // the board over the door: gold with the two characters, the name in our letters under it or beside
+    var hh = big ? 0.56 : 0.62, bw = q[3] ? 0 : hh * 2 + 0.5; if (bw) { V.slab(k, m - bw / 2 - 0.06, m + bw / 2 + 0.06, g - 0.92, g - 0.14, 0.2, big ? 'awBlack' : wall, { under: true }); glyph(k, TEMPLE, m + hh * 0.56, g - 0.86, hh, 0.215, ink); glyph(k, BUDDHA, m - hh * 0.56, g - 0.86, hh, 0.215, ink); }
+    if (big || q[3]) { var h = Math.min(q[3] ? 0.34 : 0.2, (q[3] ? 0.7 : 0.62) * w / V.width(q[0], 1)); V.text(k, q[0], m, q[3] ? g - 0.72 : y1 + 0.02, h * (big ? 0.95 : 1), 0.155, ink); }
+    else { var cut = q[0].lastIndexOf(' ', q[0].length / 2 + 4), t = [q[0].slice(0, cut), q[0].slice(cut + 1)], u = (w - bw) / 2; t.forEach(function (s, j) { V.text(k, s, j ? b - u / 2 : a + u / 2, g - 0.7, Math.min(0.24, 0.84 * u / V.width(s, 1)), 0.155, ink); }); }
+    // double doors, red with rows of gilt studs
+    [-1, 1].forEach(function (e) { V.slab(k, m + (e < 0 ? -d : 0.02), m + (e < 0 ? -0.02 : d), 0.16, 2.45, 0.09, 'leCinna'); for (var r = 0; r < 4; r++) for (var c = 0; c < 3; c++) k.box(m + e * (0.17 + c * 0.23), 0.1, 0.07, 0.05, 0.5 + r * 0.5, 0.57 + r * 0.5, 'leGilt'); V.disc(k, m + e * 0.12, 1.2, 0.07, 0.13, 'leGilt', 8); });
+    V.slab(k, m - d - 0.1, m + d + 0.1, 2.45, y1, 0.12, 'leJade'); V.slab(k, m - d - 0.35, m + d + 0.35, 0, 0.16, 0.55, 'leStone');
+    if (big) {   // four round red columns on stone drums, lattice windows between them
+      [a + 0.2, m - d - 0.32, m + d + 0.32, b - 0.2].forEach(function (X) { k.lathe(X, 0.24, [[0.24, 0], [0.24, 0.24], [0.17, 0.3]], 10, 'leStone'); k.lathe(X, 0.24, [[0.155, 0.28], [0.145, y1]], 10, 'awRed'); k.lathe(X, 0.24, [[0.175, y1 - 0.3], [0.175, y1 - 0.18]], 10, 'leGilt'); });
+      [[a + 0.42, m - d - 0.52], [m + d + 0.52, b - 0.42]].forEach(function (s) { var W = s[1] - s[0], n = Math.max(2, Math.round(W / 0.22)); if (W < 0.4) return; V.slab(k, s[0], s[1], 0, 0.8, 0.12, 'leStone'); k.quad([s[0], 0.8, 0.045], [s[1], 0.8, 0.045], [s[1], y1, 0.045], [s[0], y1, 0.045], 'neonWarm', P0); for (i = 0; i <= n; i++) V.stroke(k, s[0] + i * W / n, 0.8, s[0] + i * W / n, y1, 0.045, 0.07, 'leJade'); for (i = 0; i < 7; i++) V.stroke(k, s[0], 0.9 + i * (y1 - 1) / 6, s[1], 0.9 + i * (y1 - 1) / 6, 0.045, 0.075, 'leJade'); });
+    } else [[a, m - d - 0.1], [m + d + 0.1, b]].forEach(function (s, j) {   // the shop's window: a gold figure seated on a lotus before a red cloth, oranges and candles
+      var W = s[1] - s[0], c = (s[0] + s[1]) / 2, z = 0.06; V.slab(k, s[0], s[1], 0, 0.7, 0.13, wall); k.quad([s[0], 0.7, 0.045], [s[1], 0.7, 0.045], [s[1], y1, 0.045], [s[0], y1, 0.045], 'awRed', P0); [s[0], s[1] - 0.07].forEach(function (X) { V.slab(k, X, X + 0.07, 0.7, y1, 0.12, wall); }); if (W < 0.7) return;
+      if (!q[3]) { V.disc(k, c, 1.78, 0.33, z, 'awYellow', 18); k.poly([[c - 0.34, 1, z + 0.01], [c + 0.34, 1, z + 0.01], [c + 0.3, 1.14, z + 0.01], [c + 0.17, 1.24, z + 0.01], [c + 0.19, 1.5, z + 0.01], [c + 0.08, 1.62, z + 0.01], [c - 0.08, 1.62, z + 0.01], [c - 0.19, 1.5, z + 0.01], [c - 0.17, 1.24, z + 0.01], [c - 0.3, 1.14, z + 0.01]], 'leGilt', { n: [0, 0, 1] }); V.disc(k, c, 1.74, 0.115, z + 0.015, 'leGilt', 12); V.disc(k, c, 1.87, 0.045, z + 0.015, 'leGilt', 8); }
+      k.quad([s[0] + 0.1, 0.78, z], [s[1] - 0.1, 0.78, z], [s[1] - 0.1, 0.98, z], [s[0] + 0.1, 0.98, z], 'awYellow', P0); [-1, 1].forEach(function (e) { if (W < 1.2) return; for (var o = 0; o < 3; o++) V.disc(k, c + e * W * 0.33 + (o - 1) * 0.1 * (o < 2 ? 1 : 0) + (o === 2 ? 0 : 0), o === 2 ? 1.13 : 1.04, 0.055, z + 0.01, 'awOrange', 8); k.quad([c + e * W * 0.22 - 0.02, 0.98, z], [c + e * W * 0.22 + 0.02, 0.98, z], [c + e * W * 0.22 + 0.02, 1.2, z], [c + e * W * 0.22 - 0.02, 1.2, z], 'neonWarm', P0); });
+    });
+    [a + 0.3, b - 0.3].forEach(function (X) { k.lathe(X, 0.62, [[0.06, 2.42], [0.2, 2.5], [0.23, 2.62], [0.2, 2.74], [0.06, 2.82]], 10, 'awRed'); k.box(X, 0.62, 0.1, 0.1, 2.38, 2.43, 'leGilt'); k.box(X, 0.62, 0.1, 0.1, 2.82, 2.87, 'leGilt'); V.stroke(k, X, 2.18, X, 2.38, 0.03, 0.62, 'leGilt'); k.tube([[X, 2.86, 0.62], [X, y1 + 0.02, 0.1]], 0.012, 4, 'vIron'); });
+  };
   function pick(a, h) { return a[h % a.length]; }
   function facts(r) {
     if (r._f) return r._f; var X = r[19] || {}, F = E.FIX[r[0]], k; if (F) for (k in F) if (K5[k] != null) r[K5[k]] = F[k]; else X[k] = F[k];
     var h = hash(r[0] + Math.round(r[1])), t = r[6], cn = r[14], fx = r[15], H = r[4], real = r.real || {}, R = V.realShops() && r.real || {}, st = r[8];
-    if (!R[r[12][0]] && !X.shops && / Bowery$/.test(r[0]) && r[2] > 3800 && r[2] < 4215 && H > 7) X.shops = wares(r, h);
     var hc = { gone: 0.55, simp: 0.7, dent: 0.75, brac: 1.05, trip: 1.5, deep: 1.25, corb: 0.95, step: 0.5, peak: 0.5, arch: 1.15, ped: 1.15, sun: 1.3 }[cn] || 0.8; if (H < 9.5) hc = Math.min(hc, 0.8);
     var tin = X.tin || pick(t === 'law' ? ['green', 'cream', 'verdi', 'grey', 'brown', 'white'] : ['brown', 'green', 'black', 'cream', 'red', 'grey', 'green', 'white', 'brown', 'blue'], h >> 2), c = 'le_' + r[5];
     var o = { X: X, h: h, t: t, c: c, P: c + 'P', H: H, hc: hc, top: H - hc, cn: cn, hd: r[13], fx: fx, has: function (q) { return fx.indexOf(q) >= 0; }, tr: TRIM[r[16]] || (/white|cream|grey|pink|blue|green|yellow|barn|dark/.test(r[5]) ? c + 'P' : 'leStone'), tin: 'leTin' + tin, st: st, y: r[17],
@@ -149,7 +182,8 @@
   }
   function ground(k, r, o, f, near) {   // a house without a shop: a step or two up to the door, windows behind bars
     var l = f.len, g = o.g, n = Math.max(1, Math.min(f.n, Math.round(l / 1.9))), e = f.e, bw = (l - 2 * e) / n, di = f.main ? (o.t === 'town' ? n - 1 : n >> 1) : -1, s = o.h % 3 ? 'leBase' : 'leBaseB', x = e + (di + 0.5) * bw, up = f.main ? 0.5 : 0; if (o.t === 'loft' || o.t === 'town') s = o.c + 'W'; var P = s === o.c + 'W' ? o.P : s + 'P';
-    if (o.X.shops && f.main) { var Q = o.X.shops; Q.forEach(function (q, i) { V.shop(k, l * i / Q.length + 0.12, l * (i + 1) / Q.length - 0.12, g, q, near); if (!near) k.wall(l * i / Q.length + 0.12, 0, l * i / Q.length - (i ? 0.12 : 0), 0, 0, g, o.P); }); if (!near) k.wall(l, 0, l - 0.12, 0, 0, g, o.P); return; }
+    if (o.X.temple && f.main) { E.temple(k, l, g, o.X.temple, near); return; }
+    if (o.X.shops && f.main) { var Q = o.X.shops; Q.forEach(function (q, i) { V.shop(k, l * i / Q.length + 0.12, l * (i + 1) / Q.length - 0.12, g, q, near); if (q.lamps || q.pots) V.wares(k, l * i / Q.length + 0.12, l * (i + 1) / Q.length - 0.12, g, q, near); if (!near) k.wall(l * i / Q.length + 0.12, 0, l * i / Q.length - (i ? 0.12 : 0), 0, 0, g, o.P); }); if (!near) k.wall(l, 0, l - 0.12, 0, 0, g, o.P); return; }
     if (!near) {
       if (di < 0) { k.wall(l, 0, 0, 0, 0, g, s, { n: n, e: e, fl: 1 }); return; } k.wall(e, 0, 0, 0, 0, g, P); k.wall(l, 0, l - e, 0, 0, g, P); if (di) k.wall(e + di * bw, 0, e, 0, 0, g, s, { n: di, e: 0, fl: 1 }); if (di < n - 1) k.wall(l - e, 0, e + (di + 1) * bw, 0, 0, g, s, { n: n - 1 - di, e: 0, fl: 1 }); k.wall(x + bw / 2, 0, x - bw / 2, 0, 0, g, P);
       k.quad([x - 0.55, up, 0.03], [x + 0.55, up, 0.03], [x + 0.55, up + 2.3, 0.03], [x - 0.55, up + 2.3, 0.03], 'vDoor'); for (var i = 0; i < 3; i++) { V.slab(k, x - 0.9, x + 0.9, 0.15, 0.15 + up * (3 - i) / 3 * 0.72, 0.3 + i * 0.3, 'leStone'); } return;
@@ -159,10 +193,10 @@
     for (var j = 0; j < n; j++) if (j !== di) { var c = e + (j + 0.5) * bw, w = bw * 0.475, y0 = 1.1 / 3.5 * g, y1 = 2.7 / 3.5 * g; V.slab(k, c - w / 2 - 0.08, c + w / 2 + 0.08, y0 - 0.12, y0, 0.1, o.tr); for (var b = 0; b < 5; b++) V.stroke(k, c - w / 2 + (b + 0.5) * w / 5, y0, c - w / 2 + (b + 0.5) * w / 5, y1, 0.022, 0.05, 'vIron'); }
   }
   function detail(k, r, o, f) {
-    var l = V.front(k, f.a, f.b), i, j, g = o.g, m = f.main, fine = m || f.n * o.fl < 40, s = o.tr;
+    var low = !!RP.R && RP.R.qname === 'low', l = V.front(k, f.a, f.b), i, j, g = o.g, m = f.main, fine = m || !low && f.n * o.fl < 40, s = o.tr;   // (on Low: fewer bars on the fire stairs, no trims high up on a side wall)
     if (f.shop) V.run(k, 0, l, g - 0.04, [[0, 0], [0.18, 0.06], [0.18, 0.2], [0, 0.24]], o.t === 'pre' || o.t === 'town' ? o.tin : s); else ground(k, r, o, f, true);
     for (i = 0; i < o.fl; i++) {
-      var y = g + i * o.f, Y0 = 0, Y1 = 0; if (fine || i < 3) holes(o, f, i, function (x, w, y0, y1, j, arch) { Y0 = y0; Y1 = y1; head(k, o, x, w, y0, y1, arch && m, i, m); if ((j * 37 + i * 53 + o.h) % 9 === 0 && o.t !== 'loft') { k.box(x, 0.17, w * 0.72, 0.44, y0 + 0.01, y0 + 0.4, 'leAC', P0); } });
+      var y = g + i * o.f, Y0 = 0, Y1 = 0; if (fine || i < (low ? 1 : 3)) holes(o, f, i, function (x, w, y0, y1, j, arch) { Y0 = y0; Y1 = y1; head(k, o, x, w, y0, y1, arch && m, i, m); if ((j * 37 + i * 53 + o.h) % 9 === 0 && o.t !== 'loft') { k.box(x, 0.17, w * 0.72, 0.44, y0 + 0.01, y0 + 0.4, 'leAC', P0); } });
       if (o.hd === 'band' && Y1) { V.slab(k, 0, l, Y0 - 0.16, Y0, 0.08, s, { noEnds: true }); if (kindOf(o, i) !== 'A') V.slab(k, 0, l, Y1, Y1 + 0.24, 0.07, s, { noEnds: true, under: true }); } else if (o.has('b') && (i === 0 || i === o.fl - 1 || o.h % 2)) V.slab(k, 0, l, y - 0.06, y + 0.2, 0.08, s, { noEnds: true, under: true });
       if (!m) continue;
       if (o.has('r') && i < 2) for (j = 0; j < 7; j++) { var yy = y + (j + 0.2) * o.f / 7; if (yy + 0.14 > Y0 - 0.2 && yy < Y1 + 0.4) { for (var a = 0; a <= f.n; a++) { var c0 = a ? f.e + (a - 0.5) * f.bw + f.bw * 0.3 : 0, c1 = a < f.n ? f.e + (a + 0.5) * f.bw - f.bw * 0.3 : l; if (c1 - c0 > 0.1) k.quad([c0, yy, 0.035], [c1, yy, 0.035], [c1, yy + 0.26, 0.035], [c0, yy + 0.26, 0.035], o.P, P0); } } else V.slab(k, 0, l, yy, yy + 0.26, 0.035, o.P, { noEnds: true }); }
@@ -174,13 +208,16 @@
     if (o.has('c')) chinese(k, o, f, true);
     if (o.esc) {
       var ys = []; for (i = 0; i < o.fl; i++) ys.push(g + i * o.f + 0.45);
-      o.esc.at.forEach(function (x, n) { thin(k, function () { V.escape(k, x, o.esc.w, ys, { s: o.es, bars: o.has('w') ? 0.3 : 0.42, cor: o.top }); }); if (o.has('w')) ys.forEach(function (y) { for (var b = 0; b < 4; b++) { var c = x - o.esc.w / 2 + (b + 0.5) * o.esc.w / 4; V.stroke(k, c - 0.3, y + 0.1, c, y + 0.4, 0.03, 1.07 * o.esc.w / 3.9 + 0.02, o.es); V.stroke(k, c + 0.3, y + 0.1, c, y + 0.4, 0.03, 1.07 * o.esc.w / 3.9 + 0.02, o.es); } }); });
-      if (o.has('f')) ys.forEach(function (y) { [[0.15, o.esc.at[0] - o.esc.w / 2], [o.esc.at[0] + o.esc.w / 2, l - 0.15]].forEach(function (q) { if (q[1] - q[0] < 0.4) return; V.slab(k, q[0], q[1], y - 0.06, y, 1.0, 'vGrate', { under: true }); V.fence(k, q[0], 0.98, q[1], 0.98, y, 0.9, { s: o.es, gap: 0.42 }); }); });
+      o.esc.at.forEach(function (x, n) { thin(k, function () { V.escape(k, x, o.esc.w, ys, { s: o.es, bars: o.has('w') ? 0.3 : 0.42, cor: o.top }); }, low); if (o.has('w') && !low) ys.forEach(function (y) { for (var b = 0; b < 4; b++) { var c = x - o.esc.w / 2 + (b + 0.5) * o.esc.w / 4; V.stroke(k, c - 0.3, y + 0.1, c, y + 0.4, 0.03, 1.07 * o.esc.w / 3.9 + 0.02, o.es); V.stroke(k, c + 0.3, y + 0.1, c, y + 0.4, 0.03, 1.07 * o.esc.w / 3.9 + 0.02, o.es); } }); });
+      if (o.has('f')) ys.forEach(function (y) { [[0.15, o.esc.at[0] - o.esc.w / 2], [o.esc.at[0] + o.esc.w / 2, l - 0.15]].forEach(function (q) { if (q[1] - q[0] < 0.4) return; V.slab(k, q[0], q[1], y - 0.06, y, 1.0, 'vGrate', { under: true }); V.fence(k, q[0], 0.98, q[1], 0.98, y, 0.9, { s: o.es, gap: low ? 0.85 : 0.42 }); }); });
     }
   }
   // the bars of railings and rungs as flat strips instead of three-sided rods: a third of the triangles of a fire escape, and there is one on every house
-  function thin(k, fn) {
-    var t = k.tube; k.tube = function (p, r, n, s) { if (p.length !== 2 || r > 0.015) return t.apply(this, arguments); var a = p[0], b = p[1], q = r * 1.25; if (Math.abs(a[0] - b[0]) < 1e-4) return this.quad([a[0] - q, a[1], a[2]], [a[0] + q, a[1], a[2]], [b[0] + q, b[1], b[2]], [b[0] - q, b[1], b[2]], s, P0); return this.quad([a[0], a[1] - q, a[2]], [b[0], b[1] - q, b[2]], [b[0], b[1] + q, b[2]], [a[0], a[1] + q, a[2]], s, { plain: true, n: [0, 0, 1] }); };
+  function thin(k, fn, half) {   // half: every second rod only, the rails flat, no struts (Low)
+    var t = k.tube, c = 0; k.tube = function (p, r, n, s) {
+      if (half && p.length > 2 && r === 0.02) { for (var i = 0; i + 1 < p.length; i++) { var A = p[i], B = p[i + 1]; this.quad([A[0], A[1] - 0.025, A[2]], [B[0], B[1] - 0.025, B[2]], [B[0], B[1] + 0.025, B[2]], [A[0], A[1] + 0.025, A[2]], s, P0); } return this; }
+      if (half && r === 0.022) return this;
+      if (p.length !== 2 || r > 0.015 && !(half && r === 0.016)) return t.apply(this, arguments); if (half && c++ % 2) return this; var a = p[0], b = p[1], q = r * 1.25; if (Math.abs(a[0] - b[0]) < 1e-4) return this.quad([a[0] - q, a[1], a[2]], [a[0] + q, a[1], a[2]], [b[0] + q, b[1], b[2]], [b[0] - q, b[1], b[2]], s, P0); return this.quad([a[0], a[1] - q, a[2]], [b[0], b[1] - q, b[2]], [b[0], b[1] + q, b[2]], [a[0], a[1] + q, a[2]], s, { plain: true, n: [0, 0, 1] }); };
     try { fn(); } finally { delete k.tube; if (k.tube !== t) k.tube = t; }
   }
   function wings(k, o) {   // the lower parts at the back and what stands on the roof, as the laser scan measured them: [from, to, outline, sides one can see]

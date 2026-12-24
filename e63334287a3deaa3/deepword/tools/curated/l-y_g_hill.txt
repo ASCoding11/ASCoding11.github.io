@@ -1,0 +1,37 @@
+list: y_g_hill
+# Name a town or city with "Hill" or "Hills" in its name
+
+[said]
+Beverly Hills
+Chapel Hill
+Cherry Hill
+--- 3
+Agoura Hills
+Rolling Hills
+Forest Hills
+Spring Hill
+Rock Hill
+Hillsboro
+Morgan Hill
+--- 10
+Auburn Hills
+Farmington Hills
+Rochester Hills
+Vestavia Hills
+Mission Hills
+Chino Hills
+Laguna Hills
+Bloomfield Hills
+Hillside
+Hillsborough
+Sugar Hill
+Oak Hill
+Druid Hills
+
+[gem]
+Kill Devil Hills
+Signal Hill
+Broken Hill
+Snow Hill
+Haverhill
+Box Hill

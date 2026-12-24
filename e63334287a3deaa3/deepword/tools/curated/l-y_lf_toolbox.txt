@@ -1,0 +1,52 @@
+list: y_lf_toolbox
+# Name something you'd find in a toolbox
+
+[said]
+Hammer
+Screwdriver
+Wrench
+--- 3
+Nails
+Screws
+Pliers
+Tape measure
+Saw
+Drill
+Level
+--- 10
+Tape
+Drill bits
+Bolts
+Nuts
+Ruler
+Pencil
+Ratchet
+Allen wrench
+Flashlight
+Utility knife
+Chisel
+Glue
+Gloves
+Sandpaper
+Wire cutters
+Wire
+Scissors
+Washers
+Safety glasses
+Crowbar
+--- 30
+
+[lure]
+Needle-nose pliers
+WD-40
+Zip ties
+Staple gun
+String
+
+[gem]
+Spirit level
+Stud finder
+Tin snips
+Plumb bob
+Vise grips
+Wood screws

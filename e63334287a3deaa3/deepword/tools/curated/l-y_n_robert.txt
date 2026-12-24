@@ -1,0 +1,42 @@
+list: y_n_robert
+# Name a famous person called Robert, Rob, Bob or Bobby
+
+[said]
+Robert Downey Jr.
+Bob Marley
+Robert Pattinson
+--- 3
+Robert De Niro
+Robert Irwin
+Bob Dylan
+Robert Frost
+Robert E. Lee
+Bobby Flay
+Bob Ross
+--- 10
+Rob Lowe
+Bob Hope
+Robert Redford
+Rob Gronkowski
+Bob Barker
+Bobby Orr
+Robert F. Kennedy
+Rob Schneider
+Bob Saget
+Robert Griffin III
+Robert Louis Stevenson
+Bob Iger
+Robert Plant
+Bobby Bones
+Bobby Darin
+Bob Newhart
+Bobby Fischer
+Robert Lewandowski
+
+[gem]
+Robert Fulton
+Robert the Bruce
+Robert Burns
+Robert Schumann
+Robert Goddard
+Robert Boyle
