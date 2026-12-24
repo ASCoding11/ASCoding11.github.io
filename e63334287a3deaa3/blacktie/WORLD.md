@@ -50,7 +50,8 @@ and plant after it moves. So:
   every house after it move.
 
 **Colours.** `K.C('#hex')` hands back a shared colour: `clone()` it before changing it. Vertex colours in `build.js` stop at 1; a
-surface that must be brighter needs a `def` with a higher `mean`. The table in `maptex.js` has a fixed number of slots
+surface that must be brighter needs a `def` with a higher `mean`. Planks: `wood` has its boards standing upright on a wall, `board` (and `timber`, darker) lying down,
+  for slats, rails and beams; the wrong one shows a joint every few centimetres. `water` is for basins only: it ripples and mirrors walls, not the low sky. The table in `maptex.js` has a fixed number of slots
 (`IDS`); `def` throws when it is full or a name comes twice.
 
 **Low draws the same town more cheaply.** All of one kind of scenery (walls, small things, cloth, the shade under things, land) is one mesh for the
@@ -179,7 +180,8 @@ its builder (`LP.KINDS` lists the kinds). What to know:
 - **The court behind the cathedral** (`js/court.js`; x 33..66, z -46..-6, floor 13) is mission 4's last scene, and an open one on purpose: nothing in it
   is tall enough to hide behind. Keep z -45..-37 free from x 33 to 66 (the courier, the couple out walking and the player go along it), and east of x 59 anything that isn't tight against
   a wall: the player listens at (61.4, -32.2), the two meet at (64.4, -20.6), and the woman leaves down the alley and west along z -7.6. The shrine
-  hangs right in front of where the courier stands, at z -21.6. A niche that holds something is built from real faces (`niche`): the blind arches
+  hangs right in front of where the courier stands, at z -21.6. The walk begins as far east as x 46 for a reason: from the top of the lane (x 22..32, z -55..-47) the player
+  has to see him all the way along it, so nothing in the corner before it (x 39..46, z -51..-45) may stand higher than 1.4 m, but for what is tight against the walls. A niche that holds something is built from real faces (`niche`): the blind arches
   of `RP.Open` are a picture of depth on a flat wall. A cached shape (`K.mason.lathe`) is known by its name alone, so give a new one a new name.
 - **The harbour and the far pier:** the launch lies at (30.2, 52) and (1361.9, 40), beside a gap in the railing; `V.near` boards a boat
   from up to 2.6 m above it.

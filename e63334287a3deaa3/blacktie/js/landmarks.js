@@ -559,7 +559,7 @@
     var F = frame(x, z, -0.44, 0, -1, 0), wd = C('#8a5d3c'), dk = C('#5f3f2a'), brass = C('#b08a3e'), n = 6, s = len / n, i, k, r = RP.M.rng(77), top = y + 1.2;
     B.box('wood', x, y, z, 0.88, 1.12, len - 0.12, 0, { col: dk, uvs: 0.9, cls: 'shell', ao: 0.35 });
     for (i = 0; i <= n; i++) fbox('wood', F, -len / 2 + 0.12 + i * (len - 0.24) / n, y, 0.16, 1.12, 0.06, wd, 'detail', 0, { uvs: 0.8, ao: 0.2 });
-    fbox('wood', F, 0, y, len - 0.12, 0.16, 0.05, wd, 'detail', 0, { uvs: 0.8 }); fbox('wood', F, 0, y + 0.96, len - 0.12, 0.16, 0.08, wd, 'detail', 0, { uvs: 0.8, bottom: true });
+    fbox('board', F, 0, y, len - 0.12, 0.16, 0.05, wd, 'detail', 0, { uvs: 0.8 }); fbox('board', F, 0, y + 0.96, len - 0.12, 0.16, 0.08, wd, 'detail', 0, { uvs: 0.8, bottom: true });
     for (i = 0; i < n; i++) fbox('wood', F, (i + 0.5 - n / 2) * s, y + 0.27, s - 0.42, 0.58, 0.025, wd, 'detail', 0, { uvs: 0.8, bottom: true });
     K.run('dressed', K.rect(x, z, 0.98, len + 0.04), y + 1.1, [[0, 0], [0.03, 0.02], [0.05, 0.06], [0.08, 0.075], [0.08, 0.115], [0.065, 0.125], [-0.6, 0.125]], C('#f4f0ea'), { cls: 'shell' }); B.quad(B.bucket('dressed', x, z, 'shell'), V3(x - 0.5, top + 0.026, z + len / 2), V3(x + 0.5, top + 0.026, z + len / 2), V3(x + 0.5, top + 0.026, z - len / 2), V3(x - 0.5, top + 0.026, z - len / 2), [0, 0, 1, 0, 1, 4, 0, 4], C('#f4f0ea'));
     B.geo('metal', B.geos.beam, x - 0.66, y + 0.17, z - len / 2 + 0.1, 0, 0.045, 0.045, len - 0.2, brass, { cls: 'detail' }); for (i = 0; i < 4; i++) B.box('metal', x - 0.56, y + 0.15, z - len / 2 + 0.4 + i * (len - 0.8) / 3, 0.2, 0.04, 0.04, 0, { col: brass, ao: 0, cls: 'detail' });

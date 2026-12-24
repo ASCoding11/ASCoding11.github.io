@@ -4,6 +4,7 @@
  * Its floor is the terrace the church stands on (maps/amalfi.js); this file builds what stands round it, on ground that
  * the map shaped for it alone (the pads marked `anew`):
  *   the walk     along its north side a stone bench under an arcade: slim shafts, pointed arches that cross
+ *   the corner   before the walk's west end, where the lane comes in: the side door of the house there, a bench, pots
  *   the garden   two beds with a palm each against the church's flank, a low basin between them
  *   the fountain at the end of the walk, in the wall that holds back the cliff to the east
  *   the alley    between that wall and the church's east end, two arches bracing it, and the sailors' shrine at which the
@@ -58,8 +59,10 @@
   // ------------------------------------------------------------------ the walk
   // Along x from x0 to x1, the wall's face at z. The shafts stand on the seat; each arch reaches over two of the spaces
   // between them, so every space ends in a point where two arches cross.
-  function arcade(x0, x1, z, y) {
-    var F = frame((x0 + x1) / 2, z, 0, 0, 0, 1), hl = (x1 - x0) / 2, D = 0.5, n = 16, end = 0.7, bay = (2 * hl - 2 * end) / n, gap = 0.22, R = 1.9, w = bay - gap, bw = 2 * bay - gap, rise = Math.sqrt(R * w - w * w / 4), rb = Math.sqrt(R * bw - bw * bw / 4);
+  // Its west end stands well back from the lane (x0): who comes up behind the courier sees him all along it from the
+  // lane's top. There the wall turns the corner, back to the house behind (zb).
+  function arcade(x0, x1, z, y, zb) {
+    var F = frame((x0 + x1) / 2, z, 0, 0, 0, 1), hl = (x1 - x0) / 2, D = 0.5, n = 12, end = 0.7, bay = (2 * hl - 2 * end) / n, gap = 0.22, R = 1.9, w = bay - gap, bw = 2 * bay - gap, rise = Math.sqrt(R * w - w * w / 4), rb = Math.sqrt(R * bw - bw * bw / 4);
     var seat = y + 0.5, sp = y + 2.4, up = y + 4.5, top = y + TOP, hue = '#e0ae82', lime = C('#f3ede1'), dim = tone('#f3ede1', 0.6), i, u, k;
     // the painted plaster behind, in the shade of the arches
     [[y + 0.3, y + 1.2, 0.7, 0.96], [y + 1.2, sp, 0.96, 0.88], [sp, up - 0.4, 0.88, 0.56]].forEach(function (q) { for (k = 0; k < 2; k++) shaded('aged', F, k ? 0 : -hl, k ? hl : 0, q[0], q[1], 0, 3, tone(hue, q[2]), tone(hue, q[3])); });
@@ -73,19 +76,34 @@
     [-1, 1].forEach(function (e) { Q.pilaster('stone', F, e * (hl - end / 2), y, up - y, end - 0.02, D + 0.1, lime, { s: 0.85, cls: 'shell' }); solid(F, e * (hl - end / 2), y, up, end, D + 0.1, { kind: 'pillar' }); });
     // over the arches: a string course, a row of painted tiles, a cornice
     B.box('aged', F.x, up, z + D / 2 - 0.25, 2 * hl, top - up - 0.05, D + 0.5, 0, { col: lime, uvs: 3, ao: 0, cls: 'shell', noTop: true });
-    K.run('dressed', [[x0, z + D], [x1, z + D]], up, Q.STRING, TRIM, { open: true, cls: 'shell' }); glazed(F, -hl, 0, up + 0.3, 0.38, D + 0.012); glazed(F, 0, hl, up + 0.3, 0.38, D + 0.012);
-    K.run('dressed', [[x0, z + D], [x1, z + D]], top - 0.43, fit(Q.CORNICE, 0.6), TRIM, { open: true, cls: 'shell' }); B.box('dressed', F.x, top - 0.06, z + 0.05, 2 * hl, 0.06, D + 0.6, 0, { col: TRIM, uvs: 2, ao: 0, cls: 'shell' });
+    K.run('dressed', [[x0, zb], [x0, z + D], [x1, z + D]], up, Q.STRING, TRIM, { open: true, cls: 'shell' }); glazed(F, -hl, 0, up + 0.3, 0.38, D + 0.012); glazed(F, 0, hl, up + 0.3, 0.38, D + 0.012);
+    K.run('dressed', [[x0, zb], [x0, z + D], [x1, z + D]], top - 0.43, fit(Q.CORNICE, 0.6), TRIM, { open: true, cls: 'shell' }); B.box('dressed', F.x, top - 0.06, z + 0.05, 2 * hl, 0.06, D + 0.6, 0, { col: TRIM, uvs: 2, ao: 0, cls: 'shell' });
     // the seat, its front laid with tiles
     B.box('stone', F.x, y - 0.05, z + 0.27, 2 * (hl - end), 0.48, 0.54, 0, { col: tone(WALL, 1), uvs: 1.5, cls: 'shell', noTop: true, noEnds: true }); B.box('dressed', F.x, y + 0.42, z + 0.3, 2 * (hl - end), 0.08, 0.62, 0, { col: TRIM, uvs: 2, ao: 0, cls: 'shell', bottom: true, noEnds: true });
     glazed(F, end - hl, 0, y + 0.05, 0.36, 0.546); glazed(F, 0, hl - end, y + 0.05, 0.36, 0.546);
     // old carved pieces let into the plaster, pots on the seat
-    [[2.5, 0.62, 0.86, 0], [7.5, 0.8, 0.8, 1], [12.5, 0.52, 1.0, 0]].forEach(function (q) {
+    [[1.5, 0.62, 0.86, 0], [5.5, 0.8, 0.8, 1], [9.5, 0.52, 1.0, 0]].forEach(function (q) {
       u = -hl + end + bay * q[0]; fbox('marble', F, u, seat + 0.42, q[1], q[2], 0.06, C('#e9e2d4'), 'detail', 0, { uvs: 1.5, bottom: true }); fbox('dressed', F, u, seat + 0.34, q[1] + 0.12, 0.08, 0.14, TRIM, 'detail', 0, { uvs: 2, bottom: true });
       if (q[3]) { Q.ring('dressed', fronted(F, 0.06), u, seat + 0.42 + q[2] / 2, 0.2, 0.1, 0.05, C('#cfc6b4')); Q.ring('dressed', fronted(F, 0.06), u, seat + 0.42 + q[2] / 2, 0.05, 0.07, 0.05, C('#cfc6b4')); }
       else { hoop(fronted(F, 0.06), u, seat + 0.42 + q[2] * 0.56, q[1] * 0.56, q[1] * 0.28, 0.05, 0, 0.03, C('#cfc6b4'), 0, 8); [-1, 1].forEach(function (e) { fbox('dressed', F, u + e * (q[1] * 0.28 + 0.025), seat + 0.52, 0.05, q[2] * 0.56 - 0.1, 0.03, C('#cfc6b4'), 'detail', 0.06, { uvs: 1 }); }); }
     });
-    [1.5, 5.5, 10.5, 14.5].forEach(function (q, k) { var p = fp(F, -hl + end + bay * q, seat, 0.3); K.planter(p.x, seat, p.z, 0, { pot: true, far: true, green: k === 2 }); });
+    [0.5, 3.5, 7.5, 11.5].forEach(function (q, k) { var p = fp(F, -hl + end + bay * q, seat, 0.3); K.planter(p.x, seat, p.z, 0, { pot: true, far: true, green: k === 2 }); });
     solid(F, 0, y - 1, top, 2 * hl, 0.7, { out: -0.7 }); solid(F, 0, sp + rise, top, 2 * hl, D, {}); solid(F, 0, y, seat, 2 * (hl - end), 0.6, { kind: 'bench' });
+    // round the corner the same arches go on as a pattern on the wall, over the end of the seat
+    var G = frame(x0, (z + zb) / 2, 0, 0, -1, 0), L = z - zb, nb = 3, b = (L - 0.42) / nb, rg; bw = 2 * b - gap; rg = Math.sqrt(R * bw - bw * bw / 4);
+    face('aged', G, -L / 2, L / 2, y, top, 0, 3, hue); B.box('dressed', x0 + 0.24, top - 0.06, (z + zb) / 2 - 0.1, 0.6, 0.06, L, 0, { col: TRIM, uvs: 2, ao: 0, cls: 'shell' });
+    for (i = 0; i <= nb; i++) { u = b * i - L / 2 + 0.21; K.post(G, u, seat, sp - seat, 0.075, 0.09, TRIM); hoop(G, u, sp, bw, rg, 0.13, 0, i % 2 ? 0.06 : 0.1, i % 2 ? TRIM : C('#d8cdb8'), i ? i === nb ? -1 : 0 : 1, B.lite ? 10 : 16); }
+    fbox('stone', G, 0, y - 0.15, L, 0.58, 0.46, tone(WALL, 1), 'shell', 0, { uvs: 1.5 }); fbox('dressed', G, 0, y + 0.42, L, 0.08, 0.52, TRIM, 'shell', 0, { uvs: 2, ao: 0, bottom: true });
+    solid(G, 0, y - 1, top, L, 0.5, { out: -0.5 }); solid(G, 0, y - 0.2, seat, L, 0.5, { kind: 'bench' });
+  }
+  // The corner that leaves, between the walk's end and the house that stands askew to it: the house's side door, a bench
+  // in the sun, what grows there. Nothing in it stands higher than the eye, or it hides the way behind the cathedral
+  function corner(y) {
+    var F = frame(42.84, -49.565, 0, 0, 0.3826, 0.9239), r = M.rng(97), a = Math.atan2(F.nx, F.nz), p; y -= 0.1;
+    K.stoneArch(F, -1.85, y, 1.15, 2.45, 'gate', { col: C('#3f5f52') }); K.wallLamp(F, -0.75, y + 2.35); p = fp(F, -1.85, 0, 0.2); B.box('dressed', p.x, y - 0.05, p.z, 1.6, 0.13, 0.46, a, { col: TRIM, uvs: 2, ao: 0.1, cls: 'detail' });
+    p = fp(F, 1.15, 0, 0.46); K.bench(p.x, p.z, y, a);
+    [[-3.0, 0.42, 'oleander'], [-0.55, 0.4, 'agave'], [2.55, 0.5, 'lemon']].forEach(function (q) { p = fp(F, q[0], 0, q[1]); K.pot(p.x, y, p.z, r, q[2]); });
+    K.climbers(frame(46, -49.5, 0, 0, -1, 0), 2.6, y, y + TOP - 0.5, 'boug');
   }
   function fronted(F, o) { return Object.assign({}, F, { lx: F.lx + F.nx * o, lz: F.lz + F.nz * o }); }   // the same face, o further out
 
@@ -263,7 +281,7 @@
   // ------------------------------------------------------------------ all of it; y: the terrace's level
   K.court = function (y) {
     var i, bs = { col: C('#f2eee6'), ao: 0, uvs: 2.4, cls: 'shell', noSides: true };
-    arcade(39, 66, -46, y); eastWall(66, y); strainer(62.2, 66, -25.5, y); strainer(62.2, 66, -14.5, y); southEnd(y, y + 3.5);
+    arcade(46, 66, -46, y, -50.95); corner(y); eastWall(66, y); strainer(62.2, 66, -25.5, y); strainer(62.2, 66, -14.5, y); southEnd(y, y + 3.5);
     bed(40, -36.9, 45.6, -31.2, y, 401); bed(53.4, -36.9, 59, -31.2, y, 402); basin(49.5, -34.4, y);
     K.bench(37.6, -32.1, y, PI); K.pot(35.6, y, -31.9, M.rng(91), 'oleander'); K.pot(47.3, y, -31.9, M.rng(92), 'lemon'); K.pot(51.7, y, -31.9, M.rng(93), 'lemon');
     // bands of dark stone divide the slabs as they do in the square
@@ -271,12 +289,11 @@
     [[37, -31.2], [42, -37.4], [47, -31.2], [52, -31.2], [57, -37.4], [62.1, -6.1]].forEach(function (q) { B.box('basalt', q[0], y - 0.137, (q[1] - 45.4) / 2, 0.38, 0.15, q[1] + 45.4, 0, bs); });
     [-31, -20, -9].forEach(function (z) { B.box('basalt', 64.1, y - 0.139, z, 3.7, 0.15, 0.38, 0, bs); });
     // earth on top of the walls, up to the foot of the cliffs, and what grows on it
-    var e = y + TOP - 0.16, eo = { uvs: 1.7, ao: 0, cls: 'shell', noSides: true }; B.box('earth', 53.6, e - 0.3, -48.3, 29, 0.3, 3.7, 0, eo); B.box('earth', 67.8, e - 0.3, -22, 3, 0.3, 49, 0, eo);
-    W.addBox({ x: 53.6, z: -48, y0: y - 1, y1: e, hx: 14.4, hz: 1.35, mat: 'stone', kind: 'wall' });
-    [[43.6, -47.9], [47.2, -48.2], [57.6, -48.4], [60.4, -47.8]].forEach(function (p) { K.tree('cypress', p[0], p[1], e); });
+    var e = y + TOP - 0.16, eo = { uvs: 1.7, ao: 0, cls: 'shell', noSides: true }; B.box('earth', 57.2, e - 0.3, -48.6, 21.8, 0.3, 4.4, 0, eo); B.box('earth', 67.8, e - 0.3, -22, 3, 0.3, 49, 0, eo);
+    W.addBox({ x: 57.2, z: -48, y0: y - 1, y1: e, hx: 10.8, hz: 1.35, mat: 'stone', kind: 'wall' });
+    [[47.8, -48.3], [50.6, -47.7], [57.6, -48.4], [60.4, -47.8]].forEach(function (p) { K.tree('cypress', p[0], p[1], e); });
     K.overWall(48.6, -46, 55.8, -46, y + TOP + 0.02, 0, 1, 'boug'); K.overWall(61, -46, 65.4, -46, y + TOP + 0.02, 0, 1, 'ivy');
-    // the corner by the lane: the end of the walk's wall, and a low wall where the two houses don't meet
-    var F = frame(39.35, -47.15, 0, 0, -0.957, -0.291); face('aged', F, -1.25, 1.25, y, y + TOP, 0, 3, '#e8dcc6'); fbox('dressed', F, 0, y + TOP - 0.06, 2.6, 0.12, 0.66, TRIM, 'shell', -0.56, { uvs: 2, ao: 0, bottom: true }); solid(F, 0, y - 1, y + TOP, 2.5, 0.5, { out: -0.5 });
+    // the lane's other side: a low wall where the two houses don't meet
     K.wall(34.1, -56.9, 35.9, -58.8, y - 0.1, 2.5, 0.35, '#e6dccb', { cap: true, uvs: 2.6 });
   };
 })();

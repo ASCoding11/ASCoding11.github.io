@@ -933,8 +933,8 @@
     var c = Math.cos(yaw), s = Math.sin(yaw), wd = C('#8a6a48'), ir = C('#2a2725'), i;
     _slat = _slat || new T.BoxGeometry(1, 1, 1);
     function P(lx, lz) { return { x: x + lx * c + lz * s, z: z - lx * s + lz * c }; }
-    for (i = 0; i < 3; i++) { var q = P(0, -0.13 + i * 0.145); B.geo('wood', _slat, q.x, y + 0.44, q.z, yaw, 1.7, 0.035, 0.12, wd, { cls: 'detail', uvs: 0.6 }); }
-    for (i = 0; i < 2; i++) { q = P(0, -0.25 - i * 0.045); B.geo('wood', _slat, q.x, y + 0.62 + i * 0.17, q.z, yaw, 1.7, 0.13, 0.03, wd, { cls: 'detail', pitch: -0.22, uvs: 0.6 }); }
+    for (i = 0; i < 3; i++) { var q = P(0, -0.13 + i * 0.145); B.geo('board', _slat, q.x, y + 0.44, q.z, yaw, 1.7, 0.035, 0.12, wd, { cls: 'detail', uvs: 0.6 }); }
+    for (i = 0; i < 2; i++) { q = P(0, -0.25 - i * 0.045); B.geo('board', _slat, q.x, y + 0.62 + i * 0.17, q.z, yaw, 1.7, 0.13, 0.03, wd, { cls: 'detail', pitch: -0.22, uvs: 0.6 }); }
     [-0.8, 0.8].forEach(function (o) {
       var f = P(o, 0.19), k = P(o, -0.22), m = P(o, -0.02);
       B.box('metal', f.x, y, f.z, 0.05, 0.62, 0.05, yaw, { col: ir, cls: 'detail', ao: 0 });

@@ -516,6 +516,7 @@
           '  #ifdef PLANT_N', '  pT = (textureGrad(tLeafN, vPuv, pX, pY).xy * 2.0 - 1.0) * 0.8;', '  #endif',
           '} else if (pK < 3.5 || pK > 4.5) {',
           '  vec3 bu = vec3(vPuv, pK < 2.5 ? SCAN_bark : pK < 3.5 ? SCAN_palmbark : SCAN_pinebark); vec4 bk = textureGrad(uSA, bu, pX, pY);',
+          '  if (pK > 2.5 && pK < 3.5) bk.rgb = max(bk.rgb, ' + v3(mp) + ' * 0.5);',   // (one black crack in the palm bark's picture gave away how often it repeats up the trunk)
           '  diffuseColor.rgb *= vPcol * bk.rgb / (pK < 2.5 ? ' + v3(mb) + ' : pK < 3.5 ? ' + v3(mp) + ' : ' + v3(mn) + ');',
           '  #ifdef PLANT_N', '  pT = (textureGrad(uSB, bu, pX, pY).xy * 2.0 - 1.0) * (pK < 2.5 || pK > 4.5 ? 1.5 : 4.0); pT *= min(1.0, 0.9 / max(length(pT), 1e-3));', '  #endif',
           '} else diffuseColor.rgb *= vPcol;',
@@ -540,7 +541,7 @@
           '#endif'
         ].join('\n'));
     };
-    m.customProgramCacheKey = function () { return 'plant6' + (low ? 'L' : ''); };
+    m.customProgramCacheKey = function () { return 'plant7' + (low ? 'L' : ''); };
     var d = F.depth = new T.MeshDepthMaterial({ side: T.DoubleSide });
     d.onBeforeCompile = function (sh) {
       sh.uniforms.uWind = RP.windU; sh.uniforms.tLeaf = uA;

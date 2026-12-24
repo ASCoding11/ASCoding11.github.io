@@ -147,7 +147,7 @@
   // where that is: the pieces of ground whose rocks and plants are given out apart (r: that much wider)
   // (LEDGES: and the foot of the cliffs behind its walls, north and east of it, [x0, z0, x1, z1, height]: cut
   // once the houses stand, for those further up are to stay where they are)
-  var LEDGES = [[42, -50, 66, -48, 18.3], [42, -52, 50, -50, 18.3], [68, -48, 68, -6, 12.7], [68, -4, 68, 2, 18.3]];
+  var LEDGES = [[40, -48, 48, -48, 12.9], [42, -52, 48, -50, 12.9], [50, -50, 66, -48, 18.3], [50, -52, 50, -50, 18.3], [68, -48, 68, -6, 12.7], [68, -4, 68, 2, 18.3]];
   var COURT = [[26.4, -47, 70, -5.8], [50.5, -6, 70, 3], [28, -60, 42, -46], [41, -54, 70, -46]];
   function inCourt(x, z, r) { r = r || 0; return COURT.some(function (q) { return x + r > q[0] && x - r < q[2] && z + r > q[1] && z - r < q[3]; }); }
   var ROADS = [
@@ -325,7 +325,7 @@
     if (!villa && h > 2.4 && ((x > -75 && x < 105 && z < 24 && Math.abs(x - valleyX(z)) < 80) || (Math.abs(x - 1420) < 125 && z < 2))) {
       var nearby = 0, i, j; for (j = -2; j < 3; j++) for (i = -2; i < 3; i++) if (K.occAt(x + i * 2, z + j * 2)) nearby += 3 - Math.max(Math.abs(i), Math.abs(j));
       var pv = nearby / 35, wall = 1;
-      if (paint) {   // nobody walls up a cliff: where the ground drops more than six metres in four it is the hill's own rock. (For the ground's picture only: what grows where goes by this function too, and must not move)
+      if (paint && !(x > 37 && x < 47 && z > -52 && z < -44)) {   // nobody walls up a cliff: where the ground drops more than six metres in four it is the hill's own rock. (For the ground's picture only: what grows where goes by this function too, and must not move. The corner by the court's walk is paved right up to the house, with the cliff behind that)
         for (i = 0; i < 4; i++) wall = Math.min(wall, 1 - M.smooth((Math.abs(W.terrainH(x + [4, -4, 0, 0][i], z + [0, 0, 4, -4][i]) - h) - 6) / 3));
       }
       if (pv > 0.12) { out[8] = M.clamp(0.36 + pv * 0.55, 0, 0.86) * wall; dry = Math.max(dry, M.smooth((pv - 0.1) / 0.2) * wall); veg *= 1 - 0.4 * wall; }
