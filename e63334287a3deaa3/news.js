@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.5', title: 'A tidier menu, with Games on every page', kind: 'fix',
+     items: [
+      'Games is now in the menu on every main page, so you can get back to playing from anywhere.',
+      'With your phone sideways or on a tablet, the menu sits neatly in two rows instead of breaking apart.']},
     {date: '2026-12-24', version: '2.188.4', title: 'Prompted and Docket are easier to use on a phone', kind: 'fix',
      link: {text: 'Open Prompted', href: '/prompted/'}, items: [
       'Prompted: adding schools works with your phone sideways. The search box used to cover the whole list.',

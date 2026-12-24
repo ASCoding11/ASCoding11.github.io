@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "A tidier menu, with Games on every page": "Un menú más ordenado, con Juegos en cada página",
+    "Games is now in the menu on every main page, so you can get back to playing from anywhere.": "Juegos ahora está en el menú de todas las páginas principales, así puedes volver a jugar desde cualquier lugar.",
+    "With your phone sideways or on a tablet, the menu sits neatly in two rows instead of breaking apart.": "Con el teléfono en horizontal o en una tableta, el menú queda ordenado en dos filas en vez de desarmarse.",
     "Prompted and Docket are easier to use on a phone": "Prompted y Docket son más fáciles de usar en el teléfono",
     "Prompted: adding schools works with your phone sideways. The search box used to cover the whole list.": "Prompted: ya puedes agregar universidades con el teléfono en horizontal. Antes, el buscador tapaba toda la lista.",
     "Tapping into a box to type no longer zooms the page in on iPhones, in Prompted, Docket, Your school and the Online list.": "En el iPhone, la página ya no hace zoom al tocar un cuadro para escribir en Prompted, Docket, Tu escuela y la lista En línea.",
