@@ -44,3 +44,4 @@ Islands that are only paint: "NYC Planimetric Database: Median" (City of New Yor
 
 The deck over the FDR Drive at Sutton Place (`js/city/landmarks/fdr.js`): its outline, that it is level, and where the houses stand on it were measured on "2017 NYC Topobathy Lidar" (NOAA, public domain). Columns, wall, stair and planting are our own.
 - Where cars stand on 50 blocks of side street (`G` in `assets/streets/paint.json`, made by `tools/streets/curbs.py`): City of New York, Department of Transportation, "Parking Regulation Locations and Signs", NYC Open Data, https://data.cityofnewyork.us/d/nfid-uabd . The aerial photo of 2023 of West 35th Street was looked at only.
+- The missing pieces of the Hudson River path (`js/city/greenway.js`): their ends are where `assets/parks/hud*.json` (OpenStreetMap, ODbL) leaves off; the bends and the lines were looked up on New Jersey's public air photograph of 2023. YIELD TO PEDS is our own lettering.

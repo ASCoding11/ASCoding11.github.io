@@ -83,7 +83,8 @@
       city/parks/eastriver
       city/parks/eastwalk
       city/parks/hills
-      city/parks/upper`,
+      city/parks/upper
+      city/greenway`,
 
     landmarks: `
       city/landmarks
