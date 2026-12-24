@@ -226,6 +226,7 @@
       city/landmarks/downtownwest
       city/landmarks/downtownoffice
       city/landmarks/downtownvesey
+      city/landmarks/downtownstone
       city/landmarks/libertyplaza
       city/landmarks/bridgefoot
       city/beyond

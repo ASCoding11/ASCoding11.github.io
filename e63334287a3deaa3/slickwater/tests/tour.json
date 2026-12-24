@@ -696,5 +696,13 @@
 {"area": "chelsea", "name": "The hat makers' synagogue on Sixth Avenue", "at": [272, 1.7, 533, 270, 8]},
 {"area": "chelsea", "name": "The Garment District from the air", "at": [200, 260, 900, 10, -25]},
 {"area": "chelsea", "name": "West 38th Street from Broadway", "at": [200, 1.7, 558, 60, 16]},
+{"area": "downtown", "name": "Trinity Church, the tower", "at": [778, 1.7, 5915, 235, 28]},
+{"area": "downtown", "name": "The Exchange's corner door, Wall and New Street", "at": [816, 1.7, 5938, 155, 16]},
+{"area": "downtown", "name": "The post office from Barclay Street", "at": [676, 1.7, 5370, 225, 22]},
+{"area": "downtown", "name": "The stepped gables of South William Street", "at": [1012, 1.7, 6212, 75, 20]},
+{"area": "downtown", "name": "The half-timbered club, South William Street", "at": [1006, 1.7, 6222, 75, 18]},
+{"area": "downtown", "name": "The walled substation, West Broadway and Leonard Street", "at": [552, 1.7, 4735, 30, 6]},
+{"area": "downtown", "name": "The bull and the cut stone of 26 Broadway", "at": [757, 1.7, 6232, 25, 22]},
+{"area": "downtown", "name": "25 and 29 Broadway from Bowling Green", "at": [757, 1.7, 6212, 310, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
