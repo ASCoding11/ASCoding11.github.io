@@ -68,6 +68,8 @@ Mended:
 - Keys: W with A or D gave 71 % of the engine and 62 % of the wheel (the walking code shortens two keys at once). Now all of both.
 - The camera trailed a corner by 25 degrees, so the street you turn into was off the screen. Now 7 to 12 (nine in ten moments of a corner). It no longer swings round for a short reverse.
 - The horn only made a noise. Now who is in front moves over or gets going (13 to 17 of 20; `X.hoot` in `js/traffic.js`); one in four hoots back. People on foot don't mind it yet.
+- The tail swung on after you let go of the wheel: a quarter of a second of A at 100 km/h put a saloon 8 degrees sideways for 1.35 s, 2 to 3.5 s at 140. `firm` in `drive`
+  (`js/vehicles.js`) turns the car no more than the wheel asks: 0.6 s now. It lets go for the handbrake and beyond 9 to 18 degrees of slide, so drifts are as they were.
 - Kerbs: a knock in the picture, the pad and the ear, and up to 3.5 % of the speed.
 
 Still missing, worst first:

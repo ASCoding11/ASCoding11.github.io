@@ -134,6 +134,8 @@
     if (t.two) {   // a two-wheeler goes where it is pointed, as far as its tyres hold; the back wheel can be locked, but it never falls over
       var cap = mu * G9 * 0.86 / Math.max(2.5, Math.abs(vf)), go = M.clamp(vf * Math.tan(v.steer) / t.wb, -cap, cap); tq = (go * (hand ? 1.35 : 1) - v.w) * t.kz2 * (v.air ? 0 : 9); Fl = v.air ? 0 : M.clamp(-vl * (hand ? 2.4 : 9), -mu * G9, mu * G9);
     }
+    // it goes where the wheel points and no further: the tail settles at once when you let go of a key at speed. It lets go of you for the handbrake, for a real slide and for a bootful of throttle
+    if (!hand && !t.two && !v.air && vf > 6) { var most = mu * G9 * 0.95 / vf, wr = M.clamp(vf * Math.tan(st * lock) / t.wb, -most, most), firm = 6 * M.smooth((vf - 6) / 14) * (1 - M.smooth((Math.abs(beta) - 0.16) / 0.16)); v.w += (wr - v.w) * Math.min(1, firm * dt); }
     v.w += tq / t.kz2 * dt; v.w *= 1 - (0.5 + 2.6 * M.clamp((Math.abs(beta) - 0.55) * 2.5, 0, 1)) * dt; if (v.air) v.w *= 1 - 0.3 * dt; if (sp < 0.4 && !thr) v.w *= 0.8;
     if (sp < 0.25 && !thr && !v.air) { v.vx *= 0.7; v.vz *= 0.7; Ff = Fl = 0; }
     v.vx += (Ff * s + Fl * c) * dt; v.vz += (Ff * c - Fl * s) * dt; v.ax += (Ff - v.ax) * Math.min(1, 14 * dt); v.ay += (Fl - v.ay) * Math.min(1, 14 * dt);
