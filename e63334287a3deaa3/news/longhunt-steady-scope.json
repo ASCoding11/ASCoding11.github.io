@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Long Hunt: the scope settles after every shot",
+  "tags": [
+    "Long Hunt"
+  ],
+  "items": [
+    "On slower phones the scope could swing off into the sky after you fired. Now it settles.",
+    "Next hunt is in view as soon as you win with your phone held sideways."
+  ],
+  "es": {
+    "Long Hunt: the scope settles after every shot": "Long Hunt: la mira se calma tras cada disparo",
+    "Long Hunt": "Long Hunt",
+    "On slower phones the scope could swing off into the sky after you fired. Now it settles.": "En móviles lentos la mira podía irse al cielo tras disparar. Ahora se estabiliza.",
+    "Next hunt is in view as soon as you win with your phone held sideways.": "Siguiente cacería queda a la vista al ganar con el móvil en horizontal."
+  }
+}
