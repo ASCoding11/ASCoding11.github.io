@@ -15,7 +15,7 @@
  */
 (function () {
   'use strict';
-  var Y = RP.Yard, P = RP.Pool, C = RP.City, U = RP.Yards = { tiles: {} }, DATA = null, GREEN = {}, KEEP = [], PI = Math.PI, HP = PI / 2;
+  var Y = RP.Yard, P = RP.Pool, C = RP.City, U = RP.Yards = { tiles: {} }, DATA = null, GREEN = {}, KEEP = [], REAL = {}, PI = Math.PI, HP = PI / 2;
   var FLAT = { 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 9: 1, 10: 1, 11: 1, 12: 1, 13: 1, 16: 1, 17: 1 };
   function sin(a) { return Math.sin(a); } function hash(a, b) { var s = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return s - Math.floor(s); }
 
@@ -231,13 +231,38 @@
   // courts for basketball, tennis and handball; side by side where there's room
   USE.court10 = function (f) {
     var along = f.w >= f.d, A = along ? f.w : f.d, V = along ? f.d : f.w, T = along ? HP : 0, k = f.rnd(), i; function at(u, v) { return along ? [u, v] : [v, u]; }
-    var C1 = ['#3f6b57', '#4a6f8c', '#8c4a3a', '#5b7a52', '#6b6f73'], C2 = ['#2f5548', '#2f4f6b', '#a86a42', '#7c4038', '#55585c'], base = f.pick(C1), key = f.pick(C2); f.slab('asphalt', 0, 0, f.w, f.d, 0, { c: base }); f.paint('cracks', 0, 0, f.w * 0.9, f.d * 0.9, 0, { p: 0.4 });
-    var tennis = A >= 27 && V >= 13 && k < 0.42, n, p;
-    if (tennis) { n = Math.max(1, Math.floor(A / 17)); var side = A / n >= 13 && V >= 27; if (!side) n = Math.max(1, Math.floor(V / 14)); for (i = 0; i < n; i++) { var o = side ? at(-A / 2 + (i + 0.5) * A / n, 0) : at(0, -V / 2 + (i + 0.5) * V / n), y = side ? T - HP : T; f.paint('tennis', o[0], o[1], 13, 26, y, { c: '#3f7a5e' }); var cx = Math.cos(y), sx = Math.sin(y); f.net('tennis', o[0] - cx * 6.4, 0, o[1] + sx * 6.4, y, 12.8, 1.0, { bulge: 1 }); f.solid({ x: o[0], z: o[1], hx: 6.4, hz: 0.04, y1: 0.95, yaw: y, mat: 'cloth', see: true, thru: true }); [-1, 1].forEach(function (s) { f.K.push(['add', 'netpost', o[0] + s * cx * 6.4, o[1] - s * sx * 6.4, 0]); }); } }
+    if (f.real) { gray(f); } var C1 = f.real ? ['#77797a'] : ['#3f6b57', '#4a6f8c', '#8c4a3a', '#5b7a52', '#6b6f73'], C2 = ['#2f5548', '#2f4f6b', '#a86a42', '#7c4038', '#55585c'], base = f.pick(C1), key = f.pick(C2); f.slab('asphalt', 0, 0, f.w, f.d, 0, { c: base }); f.paint('cracks', 0, 0, f.w * 0.9, f.d * 0.9, 0, { p: 0.4 });
+    var tennis = A >= 27 && V >= 13 && k < 0.42, n, p, real = f.real; if (real) tennis = false;
+    if (real) ; else if (tennis) { n = Math.max(1, Math.floor(A / 17)); var side = A / n >= 13 && V >= 27; if (!side) n = Math.max(1, Math.floor(V / 14)); for (i = 0; i < n; i++) { var o = side ? at(-A / 2 + (i + 0.5) * A / n, 0) : at(0, -V / 2 + (i + 0.5) * V / n), y = side ? T - HP : T; f.paint('tennis', o[0], o[1], 13, 26, y, { c: '#3f7a5e' }); var cx = Math.cos(y), sx = Math.sin(y); f.net('tennis', o[0] - cx * 6.4, 0, o[1] + sx * 6.4, y, 12.8, 1.0, { bulge: 1 }); f.solid({ x: o[0], z: o[1], hx: 6.4, hz: 0.04, y1: 0.95, yaw: y, mat: 'cloth', see: true, thru: true }); [-1, 1].forEach(function (s) { f.K.push(['add', 'netpost', o[0] + s * cx * 6.4, o[1] - s * sx * 6.4, 0]); }); } }
     else if (A >= 16 && V >= 8.5) { n = Math.max(1, Math.floor(A / 16) >= 2 && V >= 24 ? Math.floor(A / 16.5) : 1); var cross = n > 1, wv = cross ? A / n : V; for (i = 0; i < n; i++) { p = cross ? at(-A / 2 + (i + 0.5) * wv, 0) : [0, 0]; var len = Math.min(28.6, (cross ? V : A) - 0.8), wid = Math.min(15.2, wv - 0.8), ya = cross ? T - HP : T; f.paint('hoops', p[0], p[1], wid, len, ya, { c: key, p: 1 + Math.floor(f.rnd() * 3) }); [-1, 1].forEach(function (s) { var z = s * (len / 2 - 0.65); f.put('hoop', p[0] + sin(ya) * z, p[1] + Math.cos(ya) * z, ya + (s > 0 ? PI : 0), 0.15); }); } }
     else { p = at(-A / 2 + 0.8, 0); f.put('handwall', p[0], p[1], T, 0.2); var q = at(-A / 2 + 1 + 5.4, 0); f.paint('handball', q[0], q[1], 6.6, 10.8, T + PI, {}); }
-    var gw = Math.min(2.4, f.w * 0.3); if (!f.kept) f.K.push(['fence', [[-f.w / 2 - 0.4, f.d / 2 + 0.4], [f.w / 2 + 0.4, f.d / 2 + 0.4], [f.w / 2 + 0.4, -f.d / 2 - 0.4], [-f.w / 2 - 0.4, -f.d / 2 - 0.4], [-f.w / 2 - 0.4, f.d / 2 + 0.4]], { h: 3.4, tint: '#6f7a74', gaps: [[2, 2 + gw + 1.4], [f.w + f.d + 2, f.w + f.d + 5]] }]);
+    var gw = Math.min(2.4, f.w * 0.3); if (real) pen(f, gw); else if (!f.kept) f.K.push(['fence', [[-f.w / 2 - 0.4, f.d / 2 + 0.4], [f.w / 2 + 0.4, f.d / 2 + 0.4], [f.w / 2 + 0.4, -f.d / 2 - 0.4], [-f.w / 2 - 0.4, -f.d / 2 - 0.4], [-f.w / 2 - 0.4, f.d / 2 + 0.4]], { h: 3.4, tint: '#6f7a74', gaps: [[2, 2 + gw + 1.4], [f.w + f.d + 2, f.w + f.d + 5]] }]);
     f.sign('court', f.w / 2 - 2.2, 1.2, f.d / 2 + 0.46, 1.1, 0.92, 0); for (i = 0; i < 2; i++) { p = at((i ? 1 : -1) * A * 0.2, V / 2 - 0.45); if (V > 14.6 || !tennis) f.put('ybench', p[0], p[1], along ? PI : -HP, 0.5); } if (f.area > 300) { p = at(0, V / 2 + 1.3); f.streetlamp(p[0], p[1], along ? PI : -HP); }
+  };
+
+  // The city's real courts, each where it lies, as big as it is and in its own paint (assets/yards/courts.json, tools/yards/courts.py). They are planned before the lots of their tile;
+  // a lot one of them lies in keeps its fence, benches and lamps but gets no court of its own
+  function gray(f) { f.real.forEach(function (c) { if (c[9] > 0) f.around = c[9]; }); if (f.around && f.around !== 6) f.slab('asphalt', 0, 0, f.w, f.d, 0, { c: Y.COURT[f.around], y: 0.014 }); }
+  function on(c, X, Z, m) { var dx = X - c[1], dz = Z - c[2], s = sin(c[3]), o = Math.cos(c[3]); return Math.abs(dx * s + dz * o) < c[4] / 2 + m && Math.abs(dx * o - dz * s) < c[5] / 2 + m; }
+  function near(t, x, z, r) { var out = [], i = t.x0 / 256, j = t.z0 / 256, a, b; for (a = -1; a < 2; a++) for (b = -1; b < 2; b++) (REAL[(i + a) + '_' + (j + b)] || []).forEach(function (c) { if (Math.hypot(c[1] - x, c[2] - z) < r + c[4] / 2) out.push(c); }); return out; }
+  // its fence, side by side: none where a court runs on over the lot's edge
+  function pen(f, gw) {
+    if (f.kept) return; var w = f.w / 2 + 0.4, d = f.d / 2 + 0.4, P = [[-w, d], [w, d], [w, -d], [-w, -d]], i, j; for (i = 0; i < 4; i++) { var a = P[i], b = P[(i + 1) % 4], hit = 0; for (j = 0; j <= 24; j++) { var X = f.wx(a[0] + (b[0] - a[0]) * j / 24, a[1] + (b[1] - a[1]) * j / 24), Z = f.wz(a[0] + (b[0] - a[0]) * j / 24, a[1] + (b[1] - a[1]) * j / 24); if (f.real.some(function (c) { return on(c, X, Z, -0.5); })) hit++; } if (!hit) f.K.push(['fence', [a, b], { h: 3.4, tint: '#6f7a74', gaps: i % 2 ? [] : [[2, 3.4 + gw]] }]); }
+  }
+  USE.ballcourt = function (f) {
+    var c = f.court, k = c[0], L = c[4], W = c[5], q = c[6] < 0 ? f.pick(k === 't' ? [1, 1, 2, 0] : k === 'h' ? [6, 0, 6] : [0, 0, 0, 1, 2, 3]) : c[6], key = c[7], how = c[8], one = c[10] === 1, s, e, i;
+    if (c[6] < 0 && q && k === 'b') { key = f.pick([3, 2, 0, 4]); how = 2; } if (key === q) how = 0;
+    if (k === 'b') {
+      f.paint('hoops', 0, 0, W, L, 0, { c: Y.COURT[q], p: 100 * (Math.max(0, key) + 1) + (one ? 10 : 0) + (how || 1), wear: q || how ? 0.2 : 0.35 });
+      for (s = one ? 1 : -1; s < 2; s += 2) f.put('hoop', 0, -s * (L / 2 - 0.65), s > 0 ? 0 : PI, 0.1);
+    } else if (k === 't') {
+      f.paint('tennis', 0, 0, Math.max(W, 11.2), Math.max(L, 24), 0, { c: Y.COURT[q || 1] }); f.net('tennis', -6.1, 0, 0, 0, 12.2, 1.0, { bulge: 1 }); f.solid({ x: 0, z: 0, hx: 6.1, hz: 0.04, y1: 0.95, yaw: 0, mat: 'cloth', see: true, thru: true }); f.put('netpost', -6.1, 0, 0, 0.1); f.put('netpost', 6.1, 0, 0, 0.1);
+    } else if (k === 'h') {   // a wall between two courts that stand back to back is one wall
+      f.slab('concrete', 0, 0, W, L, 0, { c: q === 6 || !q ? '#b9b6ad' : Y.COURT[q], y: 0.02 }); f.paint('handball', 0, -L / 2 + 5.6, 6.6, 10.8, PI, {});
+      var x = f.wx(0, -L / 2), z = f.wz(0, -L / 2); if (!(f.t._hw = f.t._hw || []).some(function (p) { return Math.hypot(p[0] - x, p[1] - z) < 2.6; })) { f.t._hw.push([x, z]); f.put('handwall', 0, -L / 2 + 0.2, 0, 0.1); }
+    } else {
+      f.slab('asphalt', 0, 0, W, L, 0, { c: Y.COURT[q], y: 0.02 }); e = Math.min(9, L / 2 - 0.4); i = Math.min(4.5, W / 2 - 0.3); var o = { c: '#e4e2d8', wear: 0.2 }; f.line(-i, -e, i, -e, 0.06, o); f.line(-i, e, i, e, 0.06, o); f.line(-i, -e, -i, e, 0.06, o); f.line(i, -e, i, e, 0.06, o); f.line(-i, 0, i, 0, 0.06, o); f.line(-i, -3, i, -3, 0.06, o); f.line(-i, 3, i, 3, 0.06, o); f.put('netpost', -i - 0.5, 0, 0, 0.1, { sy: 2.1 }); f.put('netpost', i + 0.5, 0, 0, 0.1, { sy: 2.1 });
+    }
   };
 
   // a strip too narrow for a game: the dogs have it
@@ -345,12 +370,17 @@
   }
   function tileIn(t) {
     var A = DATA && (DATA[t.k] || []), t0 = performance.now(); if (!A || U.tiles[t.k]) return; var o = U.tiles[t.k] = { t: t, plans: [], at: 0, cmd: 0, L: Y.lot('open ' + t.k, { x: 0, z: 0, passing: true }) }, i, j, k, f; t.more = {};
+    (REAL[t.k] || []).forEach(function (c) {
+      f = new Plan(t, [10, c[1], c[2], c[3], c[5] / 2, c[4] / 2, 0]); f.yaw = c[3]; f.c = Math.cos(f.yaw); f.s = sin(f.yaw); f.w = c[5]; f.d = c[4]; f.green = -1; f.court = c; f.kind = 'ballcourt'; if (spoken(f.x, f.z, 6)) return;
+      for (var j = 0, ok = 0; j < 9; j++) if (FLAT[kindAt(t, f.wx((j % 3 - 1) * f.w * 0.4, ((j / 3 | 0) - 1) * f.d * 0.4), f.wz((j % 3 - 1) * f.w * 0.4, ((j / 3 | 0) - 1) * f.d * 0.4))]) ok++; if (ok < 7) { (U.nocourt = U.nocourt || []).push([c[0], Math.round(c[1]), Math.round(c[2]), ok]); return; } f.O = []; USE.ballcourt(f); o.plans.push(f);
+    });
     for (i = 0; i < A.length; i += 7) {
-      f = new Plan(t, [A[i], t.x0 + A[i + 1] / 4, t.z0 + A[i + 2] / 4, A[i + 3] / 500, A[i + 4] / 4, A[i + 5] / 4, A[i + 6]]); f.green = GREEN[t.k] ? GREEN[t.k][i / 7] : -1; if (!dug(f) && spoken(f.x, f.z, Math.min(f.w, f.d) / 2, null, f.cls === 3 && (f.area > 250 || f.F !== 1)) || RP.Play && RP.Play.on(f.x, f.z, f.c, f.s, f.w, f.d)) continue; k = dug(f) ? 'site' : use(f); if (!k) continue; for (j = 0; j < WALLED.length; j += 4) if (Math.abs(WALLED[j] - f.x) < WALLED[j + 2] && Math.abs(WALLED[j + 1] - f.z) < WALLED[j + 3]) break; if (j < WALLED.length) continue;
+      f = new Plan(t, [A[i], t.x0 + A[i + 1] / 4, t.z0 + A[i + 2] / 4, A[i + 3] / 500, A[i + 4] / 4, A[i + 5] / 4, A[i + 6]]); f.green = GREEN[t.k] ? GREEN[t.k][i / 7] : -1; var RC = near(t, f.x, f.z, Math.hypot(f.w, f.d) / 2), cov = 0; if (RC.length) for (j = 0; j < 100; j++) { var gx = f.wx(((j % 10) / 9 - 0.5) * f.w, ((j / 10 | 0) / 9 - 0.5) * f.d), gz = f.wz(((j % 10) / 9 - 0.5) * f.w, ((j / 10 | 0) / 9 - 0.5) * f.d); if (RC.some(function (c) { return on(c, gx, gz, 0); })) cov++; } if (!dug(f) && spoken(f.x, f.z, Math.min(f.w, f.d) / 2, null, f.cls === 3 && (f.area > 250 || f.F !== 1)) || RP.Play && RP.Play.on(f.x, f.z, f.c, f.s, f.w, f.d)) continue; k = dug(f) ? 'site' : use(f); if (cov > (k === 'playground' ? 30 : 8) || cov && k === 'court10') { f.real = RC; k = f.cls === 10 || /playground|field|diamond|dogrun/.test(k || '') ? 'court10' : k && 'court'; } else if (cov) f.real = RC; if (!k) continue; for (j = 0; j < WALLED.length; j += 4) if (Math.abs(WALLED[j] - f.x) < WALLED[j + 2] && Math.abs(WALLED[j + 1] - f.z) < WALLED[j + 3]) break; if (j < WALLED.length) continue;
       // a place a mission needs is in it, or at its edge: nothing that shuts it off
       for (j = 0; j < KEEP.length; j += 2) { var kx = KEEP[j] - f.x, kz = KEEP[j + 1] - f.z; if (Math.abs(kx * f.c - kz * f.s) < f.w / 2 + 3 && Math.abs(kx * f.s + kz * f.c) < f.d / 2 + 3) { f.kept = true; if (/site|vacant|boarded|works|garden|estate|backyards|front/.test(k)) k = 'court'; break; } } f.kind = k;
       // what the city has put there already
       var R = Math.hypot(f.w, f.d) / 2 + 2; for (j in t.props) { var B = t.props[j]; if (+j === 17 || +j > 17 && +j < 23) continue; if (+j === 3 && (k === 'parking')) { for (var q = 0, m = []; q < B.length; q += 6) { var dx = B[q] - f.x, dz = B[q + 2] - f.z, lx = dx * f.c - dz * f.s, lz = dx * f.s + dz * f.c; if (Math.abs(lx) < f.w / 2 + 0.5 && Math.abs(lz) < f.d / 2 + 0.5) continue; for (var e = 0; e < 6; e++) m.push(B[q + e]); } if (m.length < B.length) t.props[j] = B = new Float32Array(m); } for (q = 0; q < B.length; q += 6) if (Math.abs(B[q] - f.x) < R && Math.abs(B[q + 2] - f.z) < R) f.O.push(B[q], B[q + 2], +j === 3 ? 2.2 : 0.7); }
+      if (f.real) f.real.forEach(function (c) { var n = Math.max(1, Math.round(c[4] / c[5] * 2)), i; for (i = 0; i < n; i++) { var u = ((i + 0.5) / n - 0.5) * c[4]; f.O.push(c[1] + sin(c[3]) * u, c[2] + Math.cos(c[3]) * u, c[5] / 2 - 0.4); } });   // (the real courts in it stay clear)
       try { USE[k](f); } catch (e2) { console.error('yard ' + k, e2); continue; } o.plans.push(f);
     }
     try { stilts(t, o); } catch (e3) { console.error('yard under', e3); }
@@ -434,7 +464,7 @@
   U.at = function (x, z) { var t = C.at(x, z), o = t && U.tiles[t.k]; if (o) for (var i = 0; i < o.plans.length; i++) { var f = o.plans[i], dx = x - f.x, dz = z - f.z; if (Math.abs(dx * f.c - dz * f.s) < f.w / 2 && Math.abs(dx * f.s + dz * f.c) < f.d / 2) return f; } return null; };
   RP.sys.add('yards', {
     order: 5,   // (its list has to be there before the first tile is)
-    load: function () { var g = fetch('assets/yards/green.json').then(function (r) { return r.json(); }).then(function (d) { GREEN = d; }).catch(function () { }); return fetch('assets/yards/lots.json?v=2').then(function (r) { return r.json(); }).then(function (d) { return g.then(function () { return d; }); }).then(function (d) { DATA = d; KEEP = U.keep = d.keep || []; delete d.keep; }); },
+    load: function () { var g = fetch('assets/yards/green.json').then(function (r) { return r.json(); }).then(function (d) { GREEN = d; }).catch(function () { }); var h = fetch('assets/yards/courts.json').then(function (r) { return r.json(); }).then(function (d) { REAL = U.real = d; }).catch(function () { }); return fetch('assets/yards/lots.json?v=3').then(function (r) { return r.json(); }).then(function (d) { return g.then(function () { return h; }).then(function () { return d; }); }).then(function (d) { DATA = d; KEEP = U.keep = d.keep || []; delete d.keep; }); },
     start: function () { for (var k in U.tiles) if (U.tiles[k].done) U.tiles[k].L.reset(); },
     frame: frame
   });
