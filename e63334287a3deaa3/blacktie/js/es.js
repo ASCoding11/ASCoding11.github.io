@@ -412,6 +412,7 @@
     'Control: we have lost them. Search the area.': 'Control: los perdimos. Registren la zona.', 'Control: sweep the area, stay sharp.': 'Control: registren la zona, ojos abiertos.', 'Control: all clear, back to posts.': 'Control: todo despejado, a sus puestos.',
     'Team in position.': 'Equipo en posición.', 'Response team arriving.': 'Llega el equipo de respuesta.', 'Second squad on site.': 'Segunda escuadra en el lugar.', 'Elite squad deployed.': 'Escuadra de élite desplegada.',
     'Air unit inbound. Keep them pinned.': 'Unidad aérea en camino. No lo dejen moverse.', 'Air unit in position. They are in the tunnel now.': 'Unidad aérea en posición. Ya entró al túnel.', 'Air unit, lining up on the road. Stand clear!': 'Unidad aérea, en línea con la ruta. ¡Despejen!',
+    'Air unit has them in the light.': 'La unidad aérea ya lo tiene en la luz.', 'Air unit has lost them. Searching.': 'La unidad aérea lo perdió. Sigue buscando.',
     'Our gunner is hit! He has gone out of the door!': '¡Le dieron a nuestro artillero! ¡Cayó por la puerta!', 'We have lost the air unit!': '¡Perdimos la unidad aérea!', 'Air unit breaking off.': 'La unidad aérea se retira.',
     // the places they name (each comes after "hacia")
     // the full map

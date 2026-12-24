@@ -75,6 +75,7 @@
   def('rail', 'rail', 0.5, 0.5, { flags: 1, ns: 0, cls: 'veil', dbl: true, thin: true });
   def('sign', 'signs', 0.6, 0, { ns: 0, cls: 'flat' });
   def('awning', 'awning', 0.9, 0, { ns: 0, dbl: true, flags: 64 });
+  def('hedge', 'white', 0.95, 0, { ns: 0, flags: 64 });   // the dark inside of a hedge: gone where its leaves are
   def('rock', 'white', 0.95, 0, { scan: 'rock', um: 2, mean: [0.36, 0.335, 0.29], macro: 1, ns: 0, sn: 1.2, dirt: 0.3 });
   def('concrete', 'white', 0.9, 0, { scan: 'concrete', um: 3, mean: [0.36, 0.345, 0.315], macro: 1, ns: 0, sn: 2.2, dirt: 0.3 });
   def('duomo', 'duomo', 0.4, 0.3, { ns: 0.5, dirt: 0.14 });

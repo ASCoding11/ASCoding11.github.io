@@ -85,6 +85,7 @@
     var a = Math.random() * 6.283, r = err ? err * Math.sqrt(Math.random()) : 0;
     SQ.pos.set(pos.x + Math.cos(a) * r, pos.y, pos.z + Math.sin(a) * r); SQ.t = RP.G.time;
   }
+  SQ.know = know;
   // (a guess never replaces what somebody can see)
   function guess(pos, err) { if (RP.G.time - SQ.t > 0.5) know(pos, err); }
 
@@ -105,6 +106,7 @@
     }
     return false;
   }
+  AI.smoky = smoky;
   function eyeY(g) { return g.pos.y + (g.crouch ? 0.98 : 1.6); }
   // how plainly he can see the player at this moment: 0 not at all .. about 1 close by in the open. g.seesHead / g.seesChest: what shows
   function sight(g, p) {

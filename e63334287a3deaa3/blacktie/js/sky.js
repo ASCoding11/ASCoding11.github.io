@@ -84,10 +84,10 @@
     var SC = T.ShaderChunk;
     SC.fog_pars_vertex = '#ifdef USE_FOG\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n#endif\n#define fogDepth vFogDepth\n';
     SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
-    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
+    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n' + RP.Searchlight.GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
     SC.lights_fragment_maps += [
       '', '#ifdef USE_FOG', '\tfloat roomK = roomLight( cameraPosition + vFogDir );',
-      '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif'].join('\n');
+      '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif', RP.Searchlight.LIT].join('\n');
     SC.fog_fragment = [
       '#ifdef USE_FOG',
       '\tvec3 fCol = hazeAt( normalize( vFogDir ) );',
@@ -98,8 +98,8 @@
       '\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fCol, hazeOver( vFogDir ) );',
       '#endif'
     ].join('\n');
-    for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) { T.ShaderLib[k].uniforms.uHazeRing = S.fogU; T.ShaderLib[k].uniforms.uRooms = S.roomU; }
-    T.UniformsLib.fog.uHazeRing = S.fogU; T.UniformsLib.fog.uRooms = S.roomU;
+    for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) { T.ShaderLib[k].uniforms.uHazeRing = S.fogU; T.ShaderLib[k].uniforms.uRooms = S.roomU; T.ShaderLib[k].uniforms.uBeam = RP.Searchlight.U; }
+    T.UniformsLib.fog.uHazeRing = S.fogU; T.UniformsLib.fog.uRooms = S.roomU; T.UniformsLib.fog.uBeam = RP.Searchlight.U;
     // a material lit by the reflection map takes all its shade light from there: the hemisphere light is for the rest
     var lf = SC.lights_fragment_begin, key = '#if ( NUM_HEMI_LIGHTS > 0 )';
     if (lf.indexOf(key) >= 0) SC.lights_fragment_begin = lf.replace(key, '#if ( NUM_HEMI_LIGHTS > 0 ) && ! ( defined( STANDARD ) && defined( USE_ENVMAP ) )');

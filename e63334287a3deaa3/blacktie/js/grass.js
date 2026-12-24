@@ -17,7 +17,7 @@
   var T = THREE, M = RP.M, GR = RP.Grass = {}, W = RP.W;
   // n: blades to the square metre close by; d: metres up to which all of them are drawn, a third, a twelfth, none; w: half a blade's width in metres
   // (meadow, lawn); plain: one triangle each, never bent
-  var SIZE = { low: { n: 200, d: [2.6, 5, 9, 16], w: [0.016, 0.0085], plain: true }, medium: { n: 520, d: [3.2, 6.4, 14, 27], w: [0.0075, 0.0068] }, high: { n: 900, d: [4.2, 9, 20, 40], w: [0.0072, 0.006] } };
+  var SIZE = { low: { n: 240, d: [2.6, 5, 9, 16], w: [0.011, 0.0085], plain: true }, medium: { n: 520, d: [3.2, 6.4, 14, 27], w: [0.0075, 0.0068] }, high: { n: 900, d: [4.2, 9, 20, 40], w: [0.0072, 0.006] } };
   var TILE = 2, DOT = 0.5, FEET = 8, MEADOW = 0.45,   // (MEADOW: how thick a meadow stands next to a lawn)
     q = null, hf = null, grow = null, lo = null, hi = null, mesh = [], U = null;
 
@@ -150,7 +150,7 @@
         '  gP = vec3(p.x, y - 0.012, p.y) + vec3(bend.x, 0.0, bend.y) * (H * h * h) + vec3(sd.x, 0.0, sd.y) * (aB.x * w * (1.0 - 0.35 * h)); gP.y += H * h * (1.0 - 0.32 * bl * h);',
         '  gN = normalize(ln + vec3(sd.x, 0.0, sd.y) * (aB.x * 0.4) + vec3(bend.x, 0.0, bend.y) * (0.35 * h));',
         '  float odd = fract(rank * 91.7 + aB.z * 13.0); if (odd < 0.04) col = mix(col, ' + v3(TN.STRAW) + ', 0.25);',   // (a dead one here and there)
-        '  vGc = col * lc.rgb * 2.0 * mix(vec3(0.82, 0.88, 0.94), vec3(1.26, 1.15, 0.94), aB.w * aB.w) * mix(vec3(1.18), mix(vec3(0.38, 0.4, 0.44), vec3(2.2, 2.1, 1.75), h), mix(1.0, 0.3, lawn * smoothstep(4.0, 12.0, d))); vGh = h;',
+        '  vGc = col * lc.rgb * 2.0 * mix(vec3(0.82, 0.88, 0.94), vec3(1.26, 1.15, 0.94), aB.w * aB.w) * mix(vec3(1.18), mix(vec3(0.38, 0.4, 0.44), vec3(2.2, 2.1, 1.75), h), ' + (q.plain ? '0.62' : 'mix(1.0, 0.3, lawn * smoothstep(4.0, 12.0, d))') + '); vGh = h;',
         '}'
       ].join('\n') + '\n' + sh.vertexShader
         .replace('#include <beginnormal_vertex>', 'blade(); vec3 objectNormal = gN;')

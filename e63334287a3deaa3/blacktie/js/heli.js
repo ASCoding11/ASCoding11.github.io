@@ -1,6 +1,7 @@
 /*
  * The alert helicopter (RP.Heli). At alert level 4 and above Halcyon sends one: it comes in low from the sea.
- *   orbit  while you are on foot: it circles about 34 m out, its open left door towards you
+ *   orbit  while you are on foot: about 28 m out and 26 m up it swings from one place to the next where there is air to fly
+ *          in and its crew can see you, holds there a moment, and never goes round where a cliff is; its open left door towards you
  *   pace   while you drive the coast road: it keeps level with the car, out over the sea; through a tunnel it goes
  *          round and waits at the far end
  *   meet   the chase's first sight of it: over the road beyond a tunnel, nose to its mouth, and it opens up as you come out
@@ -20,7 +21,7 @@
     pace: { ahead: [29, 47], out: [18, 25], up: [2.5, 6.5], time: [5.5, 8.5] },   // metres ahead of the car, out from the road, above it; seconds between gun runs
     run: { from: 48, fast: 19, slow: 8.5, follow: 1.5, hold: 14, gap: 0.075, room: 7.5 },   // where the line of fire starts, how fast it comes and (near you) goes past, how fast it moves across after you (m/s) and from where on it no longer does; seconds between rounds; seconds of open road it wants ahead
     meet: 62,   // metres beyond the tunnel's mouth
-    orbit: { r: 34, up: 24, turn: 0.24 }
+    orbit: { rings: [[28, 26], [17, 31]], turn: 0.32, hold: [1.2, 3.4], air: 10 }   // metres out from you and above you (the second where the first sees nothing); radians a second; seconds it stays in one place; metres of air it wants below it
   };
   var GUN = { name: 'Door gun', dmg: 9, range: [90, 220], minFrac: 0.6, snd: 'mg', cat: 'rifle' }, NOSE = { name: 'Nose gun', dmg: 8, range: [120, 260], minFrac: 0.7, snd: 'mg', cat: 'rifle' };
   function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -101,14 +102,12 @@
     Object.keys(P.k).forEach(function (k) { var g = G[k] = new T.BufferGeometry(), q = P.k[k]; g.setAttribute('position', new T.Float32BufferAttribute(q.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(q.n, 3)); g.computeBoundingSphere(); });
     var B = new Parts(); for (i = 0; i < 3; i++) { var a = i * 2.0944; B.box('b', 0.26, 0.028, 4.75, Math.sin(a) * 2.75, 0, Math.cos(a) * 2.75, 0, a).box('b', 0.09, 0.07, 0.75, Math.sin(a) * 0.36, 0, Math.cos(a) * 0.36, 0, a); }
     var bl = new T.BufferGeometry(); bl.setAttribute('position', new T.Float32BufferAttribute(B.k.b.p, 3)); bl.setAttribute('normal', new T.Float32BufferAttribute(B.k.b.n, 3));
-    var cone = new T.ConeGeometry(1, 1, 16, 1, true); cone.translate(0, -0.5, 0); cone.rotateX(-Math.PI / 2);
-    KIT = { G: G, blades: bl, disc: new T.CircleGeometry(5.15, 40), tail: new T.CircleGeometry(0.8, 20), cone: cone, bulb: new T.SphereGeometry(0.05, 6, 5), lens: new T.CircleGeometry(0.14, 14),
+    KIT = { G: G, blades: bl, disc: new T.CircleGeometry(5.15, 40), tail: new T.CircleGeometry(0.8, 20), bulb: new T.SphereGeometry(0.05, 6, 5), lens: new T.CircleGeometry(0.14, 14),
       M: { hull: std('#34404f', 0.34, 0.3), belly: std('#7f8482', 0.5, 0.15), pale: std('#c9b98a', 0.45, 0.1), dark: std('#15171a', 0.75, 0.1), seat: std('#2f2a25', 0.85, 0), metal: std('#5a5d60', 0.42, 0.7),
         glass: new T.MeshStandardMaterial({ color: RP.col('#1a262b'), roughness: 0.06, metalness: 0.2, transparent: true, opacity: 0.46, depthWrite: false }),
         blades: new T.MeshStandardMaterial({ color: RP.col('#1c1e21'), roughness: 0.6, transparent: true, opacity: 0.4 }),
         disc: new T.MeshBasicMaterial({ map: blur(3), transparent: true, side: T.DoubleSide, depthWrite: false }), tail: new T.MeshBasicMaterial({ map: blur(2), transparent: true, side: T.DoubleSide, depthWrite: false }),
-        red: new T.MeshBasicMaterial({ color: RP.col('#ff3a26').clone().multiplyScalar(3) }), green: new T.MeshBasicMaterial({ color: RP.col('#38ff7a').clone().multiplyScalar(2) }), white: new T.MeshBasicMaterial({ color: RP.col('#fff6e4').clone().multiplyScalar(4) }),
-        cone: new T.MeshBasicMaterial({ color: RP.col('#fff1c4'), transparent: true, opacity: 0.07, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending }) } };
+        red: new T.MeshBasicMaterial({ color: RP.col('#ff3a26').clone().multiplyScalar(3) }), green: new T.MeshBasicMaterial({ color: RP.col('#38ff7a').clone().multiplyScalar(2) }), white: new T.MeshBasicMaterial({ color: RP.col('#fff6e4').clone().multiplyScalar(4) }) } };
     return KIT;
   }
   function build() {
@@ -126,7 +125,7 @@
   // ==================================================================================== coming and going
   function remove(a) { if (a) a.dispose(); }
   H.clear = function (all) {
-    var h = H.h; if (h) { if (h.g.parent) h.g.parent.remove(h.g); if (h.cone.parent) h.cone.parent.remove(h.cone); remove(h.pilot); remove(h.man); var i = RP.G.ents.indexOf(h.ent); if (i >= 0) RP.G.ents.splice(i, 1); }
+    var h = H.h; if (h) { if (h.g.parent) h.g.parent.remove(h.g); RP.Searchlight.off(); remove(h.pilot); remove(h.man); var i = RP.G.ents.indexOf(h.ent); if (i >= 0) RP.G.ents.splice(i, 1); }
     H.h = null; H.wait = 0; if (all !== false) { fallen.forEach(function (f) { remove(f.a); }); fallen = []; }
   };
   var fallen = [];   // a gunner who was shot out of the door
@@ -135,11 +134,11 @@
   var TUNNELS = [[292, 350], [1144, 1196]];
   function under(s) { for (var i = 0; i < 2; i++) if (s > TUNNELS[i][0] && s < TUNNELS[i][1]) return TUNNELS[i]; return null; }
   function spawn(p, at) {
-    var g = build(), K = kit(), u = road(p), o = {}, pos;
+    var g = build(), u = road(p), o = {}, pos;
     if (at != null) { RP.Pursuit.road().at(at, 30, o); pos = new T.Vector3(o.x, o.y + 7, o.z); } else if (u) { RP.Pursuit.road().at(u.s + u.dir * 170, 200, o); pos = new T.Vector3(o.x, o.y + 26, o.z); } else pos = new T.Vector3(p.pos.x + 40, p.pos.y + 60, p.pos.z + 220);   // from over the sea
-    var h = H.h = { g: g, cone: new T.Mesh(K.cone, K.M.cone), pos: pos, vel: new T.Vector3(p.pos.x - pos.x, 0, p.pos.z - pos.z).setLength(30), ac: new T.Vector3(), up: new T.Vector3(0, 1, 0), yaw: 0, yr: 0, q: new T.Quaternion(), pq: new T.Quaternion(), ppos: pos.clone(), ang: Math.random() * 6.28, dirn: Math.random() < 0.5 ? 1 : -1,
-      hp: TN.hp, maxHp: TN.hp, state: 'in', t: 0, T: rnd(0, 9), fireT: 3.4, burst: 0, tell: 0, flipT: 6, runT: 0.3, rot: 0, rev: 42, kick: 0 };
-    h.yaw = Math.atan2(h.vel.x, h.vel.z); attitude(h); h.pq.copy(h.q); g.position.copy(pos); g.quaternion.copy(h.q); RP.R.scene.add(g); RP.R.scene.add(h.cone); h.cone.visible = false;
+    var h = H.h = { g: g, pos: pos, vel: new T.Vector3(p.pos.x - pos.x, 0, p.pos.z - pos.z).setLength(30), ac: new T.Vector3(), up: new T.Vector3(0, 1, 0), yaw: 0, yr: 0, q: new T.Quaternion(), pq: new T.Quaternion(), ppos: pos.clone(), 
+      hp: TN.hp, maxHp: TN.hp, state: 'in', t: 0, T: rnd(0, 9), fireT: 3.4, burst: 0, tell: 0, runT: 0.3, rot: 0, rev: 42, kick: 0 };
+    h.yaw = Math.atan2(h.vel.x, h.vel.z); attitude(h); h.pq.copy(h.q); g.position.copy(pos); g.quaternion.copy(h.q); RP.R.scene.add(g);
     h.pilot = RP.Chars.spawn('marksman'); h.man = RP.Chars.spawn('elite'); h.gun = RP.Weapons.model('mauler'); h.man.hold(h.gun); h.manHp = TN.gunner * RP.diff().hp;
     [h.pilot, h.man].forEach(function (a) { RP.R.scene.add(a.root); a.root.rotation.order = 'YXZ'; a.playFull('sitIdle', { fade: 0, loop: true, hold: true }); a.airborne = true; });
     h.ent = { heli: true, pos: pos, team: 'guard', alive: true, radius: 3, actor: null, hitMat: 'metal', hitSphere: { c: pos, r: 2.4 }, takeDamage: function (amt, info) { hurt(h, amt, info || {}); } };
@@ -177,8 +176,8 @@
   function floorAt(x, z) { return Math.max(W.ground(x, z, 500).y, W.water); }
   // to _to, which itself moves at _tv. k: how keenly; most: the hardest it leans (m/s²)
   // low: down over the road itself, whose cliffs stand clear of it (no looking ahead for ground to climb over)
-  function fly(h, dt, k, most, over, low) {
-    var here = floorAt(h.pos.x, h.pos.z), f = low ? floorAt(_to.x, _to.z) : Math.max(here, floorAt(_to.x, _to.z)); for (var i = 1; i < 5 && !low; i++) f = Math.max(f, floorAt(h.pos.x + h.vel.x * i * 0.6, h.pos.z + h.vel.z * i * 0.6)); f += over; if (_to.y < f) _to.y = f;
+  function fly(h, dt, k, most, over, low, ahead) {
+    var here = floorAt(h.pos.x, h.pos.z), f = low ? floorAt(_to.x, _to.z) : Math.max(here, floorAt(_to.x, _to.z)); for (var i = 1; i < (ahead || 5) && !low; i++) f = Math.max(f, floorAt(h.pos.x + h.vel.x * i * 0.6, h.pos.z + h.vel.z * i * 0.6)); f += over; if (_to.y < f) _to.y = f;
     // (as fast towards it as it can still stop in time, so it never sails past)
     var ex = _to.x - h.pos.x, ez = _to.z - h.pos.z, d = Math.hypot(ex, ez) || 0.01, go = Math.min(k * d, Math.sqrt(1.3 * most * d), 46) / d;
     _ac.set((_tv.x + ex * go - h.vel.x) * k * 4, 0, (_tv.z + ez * go - h.vel.z) * k * 4); var l = Math.hypot(_ac.x, _ac.z); if (l > most) { _ac.x *= most / l; _ac.z *= most / l; }
@@ -224,10 +223,29 @@
       RP.Combat.fire(h.ent, _mz.clone(), _d.clone(), NOSE, { spread: 0.25 * hard(), muzzle: _mz.clone() }); RP.FX.muzzle(_mz, _d, 2); RP.FX.strafe(_o.x, _o.y, _o.z); if (!(h.sndT > RP.G.time)) { h.sndT = RP.G.time + 0.07; RP.Audio.shot('mg', _mz.clone(), { by: h }); }
     }
   }
+  // the twenty-four sides of you it could be on. h.arc: 0 no room, 1 room, 2 room and it sees you
+  var SEC = 24, TURN = Math.PI * 2;
+  function side(a) { return ((Math.round(a / TURN * SEC) % SEC) + SEC) % SEC; }
+  function look(h, p, i) { var R = TN.orbit.rings[h.ring], a = i / SEC * TURN, x = p.pos.x + Math.cos(a) * R[0], z = p.pos.z + Math.sin(a) * R[0], y = p.pos.y + R[1]; h.arc[i] = y - floorAt(x, z) < TN.orbit.air ? 0 : W.los(x, y - 1.5, z, p.pos.x, p.pos.y + 1.1, p.pos.z) ? 2 : 1; }
+  function survey(h, p) { for (var i = 0; i < SEC; i++) look(h, p, i); }
+  // where to next: a side it can reach without crossing one that has no room, thirty to ninety degrees on if possible
+  function next(h, p) {
+    for (var ring = 0; ring < 2; ring++) {
+      if (ring !== h.ring) { h.ring = ring; survey(h, p); } var at = side(h.ang), best = null, top = -1, s, d, i;
+      for (s = -1; s <= 1; s += 2) for (d = 0; d < SEC / 2; d++) { i = (at + s * d + SEC) % SEC; if (d && !h.arc[i]) break; if (h.arc[i] !== 2) continue; var k = Math.random() + (d >= 2 && d <= 6 ? 1.5 : d ? 0.8 : 0) + (h.arc[(i + 1) % SEC] && h.arc[(i + SEC - 1) % SEC] ? 0.6 : 0); if (k > top) { top = k; best = s * d; } }
+      if (best != null) break;
+    }
+    if (best == null) { h.ring = 0; survey(h, p); for (var want = 2; want && best == null; want--) for (d = 0; d <= SEC / 2 && best == null; d++) for (s = -1; s <= 1; s += 2) if (h.arc[(at + s * d + SEC) % SEC] === want) { best = s * d; break; } }   // (hidden from every side, or it has to go over the top)
+    h.goal = (Math.round(h.ang / TURN * SEC) + (best || 0)) / SEC * TURN; h.stay = rnd(TN.orbit.hold[0], TN.orbit.hold[1]);
+  }
   function orbit(h, p, dt) {
-    var O = TN.orbit; h.flipT -= dt; if (h.flipT <= 0) { h.flipT = rnd(8, 15); h.dirn *= -1; } h.ang += h.dirn * O.turn * dt;
-    var vx = p.vel ? p.vel.x : 0, vz = p.vel ? p.vel.z : 0, lead = p.vehicle ? 1.1 : 0.4, w = h.dirn * O.turn * O.r;
-    _to.set(p.pos.x + vx * lead + Math.cos(h.ang) * O.r, p.pos.y + O.up, p.pos.z + vz * lead + Math.sin(h.ang) * O.r); _tv.set(vx - Math.sin(h.ang) * w, 0, vz + Math.cos(h.ang) * w); fly(h, dt, 0.7, 7, 14); turn(h, toYou(h, p) - Math.PI / 2, dt);
+    var O = TN.orbit, i, at; if (!h.arc) { h.arc = []; h.ring = 0; h.eye = 0; h.eyeT2 = 0; h.dark = 0; h.ang = Math.atan2(h.pos.z - p.pos.z, h.pos.x - p.pos.x); survey(h, p); next(h, p); }
+    // (one side looked at every tenth of a second, and the one it is on)
+    at = side(h.ang); if ((h.eyeT2 -= dt) <= 0) { h.eyeT2 = 0.1; h.eye = (h.eye + 1) % SEC; look(h, p, h.eye); look(h, p, at); } h.dark = h.arc[at] === 2 ? 0 : h.dark + dt;
+    var go = M.clamp(h.goal - h.ang, -O.turn * dt, O.turn * dt); if (!h.arc[side(h.ang + Math.sign(go) * 0.3)] && h.arc[at]) { go = 0; h.goal = h.ang; h.stay = 0; } h.ang += go;
+    if (h.goal === h.ang || h.dark > 1.6) { h.stay -= dt; if (h.stay <= 0 || h.dark > 1.6) { h.dark = 0; next(h, p); } }
+    var vx = p.vel ? p.vel.x : 0, vz = p.vel ? p.vel.z : 0, lead = p.vehicle ? 1.1 : 0.4, R = O.rings[h.ring], w = go / Math.max(dt, 1e-3) * R[0];
+    _to.set(p.pos.x + vx * lead + Math.cos(h.ang) * R[0], p.pos.y + R[1], p.pos.z + vz * lead + Math.sin(h.ang) * R[0]); _tv.set(vx - Math.sin(h.ang) * w, 0, vz + Math.cos(h.ang) * w); fly(h, dt, 0.7, 7, O.air - 1, false, 3); turn(h, toYou(h, p) - Math.PI / 2, dt);
   }
 
   H.update = function (dt) {
@@ -247,7 +265,7 @@
       if (h.state === 'in' ? h.pos.distanceTo(_to) < 25 : h.state !== 'run') h.state = u ? 'pace' : 'orbit';
       if (h.state === 'orbit' || h.state === 'pace') gunner(h, p, dt);
     }
-    attitude(h);
+    attitude(h); RP.Searchlight.step(h, p, dt);
   };
   // its tail rotor gone: round and round, down, and up in flames
   function fall(h, dt) {
@@ -276,7 +294,7 @@
       if (h.burst === 0 || !arc) { h.burst = 0; h.fireT = 2.6 + Math.random() * 1.8; }
     } else if (h.tell > 0) {
       h.tell -= dt; if (h.tell <= 0) { if (los) { h.burst = 6 + Math.floor(Math.random() * 3); h.shotT = 0; } else h.fireT = 1; }
-    } else if (h.fireT <= 0 && los && p.alive) { h.tell = 0.55; RP.Audio.ui('tick'); if (RP.Alert.seen) RP.Alert.seen(p.pos); }
+    } else if (h.fireT <= 0 && los && p.alive && RP.Searchlight.held) { h.tell = 0.55; RP.Audio.ui('tick'); if (RP.Alert.seen) RP.Alert.seen(p.pos); }
   }
 
   // ==================================================================================== every frame
@@ -305,8 +323,6 @@
         h.ay = M.damp(h.ay || 0, hot ? yw : 0, 7, dt); h.ap = M.damp(h.ap || 0, hot ? pt : -0.3, 7, dt); a.setUpper('aimIdle', 0.2); a.weaponAim = 1; a.weaponPitch = h.ap; a.setAim(h.ap, h.ay); a.update(dt);
       }
     }
-    // the searchlight's cone, at dusk
-    var c = h.cone; c.visible = !!RP.G.night && !dn && h.state !== 'out';
-    if (c.visible) { u.lamp.getWorldPosition(_mz); _d.set(p.pos.x, p.pos.y + 1, p.pos.z).sub(_mz); var L = _d.length(), wd = h.tell > 0 ? 2.2 : 4.5; c.position.copy(_mz); c.quaternion.setFromUnitVectors(_c.set(0, 0, 1), _d.normalize()); c.scale.set(wd, wd, L); KIT.M.cone.opacity = h.tell > 0 ? 0.16 : 0.06; }
+    RP.Searchlight.frame(h, p, dt, u.lamp.getWorldPosition(_mz));
   };
 })();
