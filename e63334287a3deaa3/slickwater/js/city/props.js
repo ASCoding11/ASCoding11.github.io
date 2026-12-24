@@ -95,7 +95,7 @@
     var near = RP.Roads.N.length ? junctions(t) : [], posts = [];
     near.forEach(function (n) { posts = posts.concat(corner(n, add)); });
     each(2, function (x, y, z, yaw, v) {
-      var dk = RP.Roads.deck(x, z, 9); if (dk != null && dk > 2.5) { t.stLamps.push(x, dk - 1.2, z, v > 0.5 ? 3 : 0); return; }   // (under a raised road the light hangs from it: a post would come up through its lanes, as it did on the FDR Drive at 23rd Street)
+      var dk = RP.Roads.deck(x, z, 13); if (dk != null && dk > 2.5) { t.stLamps.push(x, dk - 1.2, z, v > 0.5 ? 3 : 0); return; }   // (under a raised road the light hangs from it: a post would come up through its lanes, as it did on the FDR Drive at 23rd Street)
       for (var i = 0; i < posts.length; i++) { var p = posts[i], d = Math.hypot(p.x - x, p.z - z); if (d < 7) { if (p.big && !p.lamp) { p.lamp = true; add('lampTop', p.x, 0.15, p.z, yaw); t.stLamps.push(p.x + Math.sin(yaw) * 2.28, 9.2, p.z + Math.cos(yaw) * 2.28, v > 0.5 ? 3 : 0); } if (d < 4.5 || p.big) return; } }
       var at = B.beside(x, z); if (!at) { t.stLamps.push(x, 9.2, z, v > 0.5 ? 3 : 0); return; } x = at[0]; z = at[1]; var old = !v && B.old(x, z) || IRONS.some(function (r) { return x > r[0] && z > r[1] && x < r[2] && z < r[3]; }); add(old ? 'crook' : 'lamp', x, y, z, yaw); t.stLamps.push(x + Math.sin(yaw) * (old ? 1.05 : 2.28), old ? 6.55 : 9.2, z + Math.cos(yaw) * (old ? 1.05 : 2.28), old ? 1 : v > 0.5 ? 3 : 0); busy.push([x, z]);
     });

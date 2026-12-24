@@ -96,6 +96,7 @@
       city/lace
       city/bridges
       city/eastriver
+      city/fdrdrive
       city/landmarks/midwest
       city/landmarks/midwest2
       city/landmarks/midwest3
