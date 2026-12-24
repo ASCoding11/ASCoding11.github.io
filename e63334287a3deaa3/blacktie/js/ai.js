@@ -43,6 +43,7 @@
     reload: ['Reloading!', 'Changing mag!', 'I\'m empty, cover me!'],
     nade: ['Grenade out!', 'Flush them!', 'Frag going over!'],
     nadeIn: ['Grenade! Move!', 'Get away from it!'],
+    hot: ['It\'s going to blow! Get clear!', 'Away from the car, now!'],
     cover: ['Get to cover!', 'Stay behind something!'],
     flank: ['Moving round the side.', 'I\'ll go wide.', 'Keep them busy, I\'m going round.'],
     push: ['Moving up!', 'Pushing in!', 'Cover me, I\'m going in!'],
@@ -164,7 +165,7 @@
 
   // ------------------------------------------------------------------ speaking (subtitle + sound)
   // one voice at a time as far as it can be: the calls you can act on are always heard, the rest only when it is quiet
-  var MAIN = { spot: 1, again: 1, body: 1, callin: 1, nade: 1, nadeIn: 1, lost: 1, flank: 1, push: 1, hunt: 1, brawl: 1, won: 1, side: 1, ram: 1, front: 1, out: 1 }, lastT = -9, lastLine = '';
+  var MAIN = { spot: 1, again: 1, body: 1, callin: 1, nade: 1, nadeIn: 1, hot: 1, lost: 1, flank: 1, push: 1, hunt: 1, brawl: 1, won: 1, side: 1, ram: 1, front: 1, out: 1 }, lastT = -9, lastLine = '';
   function say(g, key) {
     var now = RP.G.time, main = MAIN[key]; if (lastT > now) lastT = -9;   // (a new run starts the clock again)
     if (now - g.barkT < (main ? 1.2 : 3) || (!main && now - lastT < 2.4)) return;

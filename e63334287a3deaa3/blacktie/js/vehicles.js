@@ -266,7 +266,7 @@
     }
     if (up) { var nx = side * c, nz = -side * s, lz0 = v.ty.doorZ; at = { x: v.pos.x + side * (w - 0.2) * c + lz0 * s, y: v.pos.y + DECK, z: v.pos.z - side * (w - 0.2) * s + lz0 * c }; }
     p.pos.set(at.x, at.y, at.z); v.driver = null; p.vehicle = null; p.yaw = v.yaw; v.box.see = false;
-    RP.Player.setState(p, 'move'); p.actor.way = null; p.busyT = 0; p.wheelW = 1;
+    RP.Player.setState(p, 'move'); p.actor.way = null; p.busyT = 0; p.wheelW = 1; if (p.actor.held) p.actor.held.visible = true;   // (still on his way in: the gun was put away)
     if (slow && side) {
       p.vel.set(0, 0, 0); if (up) p.yaw = Math.atan2(nx, nz); p.busyT = RP.G.time + AB.leave(p.actor, v, side, p);
       if (up) p.then = function () { RP.Player.climb(p, new T.Vector3(nx, 0, nz), up.q.y, up.d + 0.15); };

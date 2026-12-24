@@ -5,6 +5,8 @@
  *   hurt    every round that strikes a car counts; a grenade harms one; with its driver shot nobody steers it; shoved hard it goes over the parapet
  *   blocks  both road blocks: through the barrier or into the two cars, and out on the other side; a round in the bottles clears the way
  *   heli    it waits beyond the tunnel and fires down the road; its gunner can be shot out of the door; it comes down in the end
+ *   aboard  in and out of every kind of car from both doors and from behind, and of a launch from a pier and out of the water: nobody
+ *           jumps, everybody ends in the seat or on their feet, doors shut; and killed, blown up or started over halfway through
  *   foot    the last leg: a retry leaves the men you dropped on the ground; every stair lane can be walked both ways; nobody gets stuck
  *   town    a bumped driver pulls over to the edge of the road; people jump out of your way; nobody strolls in the road
  *   touch   a thumb that leaves Go for the trigger, or to look round, keeps the car going; Brake ends it
@@ -98,6 +100,42 @@ run({
       let fell = 0; RP.on('heliDown', () => fell++); for (let i = 0; i < 40 && h.state !== 'down'; i++) hit(h.pos.clone(), 25); o.down = h.state; for (let i = 0; i < 900 && RP.Heli.h === h; i++) { P.hp = 100; __RP__.step(1); } o.over = RP.Heli.h !== h; o.fell = fell; return o; });
     ok(r.states.meet > 0 && r.states.run > 30, 'it waits beyond the tunnel, then opens fire', r.states); ok(r.dust.length > 8 && Math.max(...r.dust.slice(0, 3)) > 28, 'its line of dust starts well ahead of you', r.dust.slice(0, 12));
     ok(r.circles, 'on foot it circles you', r); ok(r.man && r.gone && r.flies, 'the gunner can be shot out of the door, and it flies on', [r.man, r.gone, r.flies]); ok(r.down === 'down' && r.over && r.fell === 1, 'enough rounds bring it down', [r.down, r.over, r.fell]);
+  },
+
+  async aboard(b) {
+    const p = await chase(b);
+    await p.evaluate(() => {
+      const t = __RP__, V = RP.Vehicles, AB = RP.Aboard, v3 = () => new THREE.Vector3();
+      window.empty = seed => { fresh(seed); calm(); RP.Traffic.clear(); RP.Traffic.on = false; RP.G.guards.forEach(g => { g.alive = false; g.ghost = true; g.actor.setVisible(false); }); RP.G.player.godT = 1e9; return RP.G.player; };
+      window.beside = (v, side) => { const P = RP.G.player, c = Math.cos(v.yaw), s = Math.sin(v.yaw), lx = side === 2 ? 0.3 : side * 1.9, lz = side === 2 ? -3 : -0.9; P.pos.set(v.pos.x + lx * c + lz * s, v.pos.y, v.pos.z - lx * s + lz * c); P.yaw = v.yaw; t.step(40); P.state = 'move'; P.st = 1; };
+      // from now until his hands are free: how long that took, the widest step of his hips in one frame, against the car
+      window.follow = (v, most) => { const P = RP.G.player, a = P.actor, o = { n: 0, step: 0 }, q = v3(), w = v3(); a.root.updateMatrixWorld(true); a.pelvis(w); for (; o.n < most && (a.way || P.busyT > RP.G.time); o.n++) { t.step(1); a.root.updateMatrixWorld(true); a.pelvis(q); o.step = Math.max(o.step, q.distanceTo(w)); w.copy(q); } o.way = !!a.way; return o; };
+      window.hips = () => { const a = RP.G.player.actor, q = v3(); a.root.updateMatrixWorld(true); return a.pelvis(q); };
+      window.up = () => { const a = RP.G.player.actor, h = v3(); a.root.updateMatrixWorld(true); a.head(h); return h.y - RP.G.player.pos.y; };
+    });
+    for (const [type, sides] of [['spider', [1, -1, 2]], ['city', [1, -1]], ['berlina', [1, -1]]]) for (const side of sides) {
+      const r = await p.evaluate(([type, side]) => {
+        const P = empty(9), t = __RP__, V = RP.Vehicles, AB = RP.Aboard, v = V.spawn(type, 455, 27, 1.35, '#556677', 34), o = {}; beside(v, side); const ok = V.enter(P, v), a = P.actor, sd = a.way ? a.way.side : 0; o.in = follow(v, 150); const q = hips().clone(); t.step(60); o.in.settle = q.distanceTo(hips()); o.sat = ok && P.vehicle === v && a.fullName === 'sitIdle'; o.shutIn = AB.openness(v, 1) + AB.openness(v, -1);
+        V.exit(P, true); o.out = follow(v, 150); t.step(70); o.y = Math.abs(P.pos.y - RP.W.ground(P.pos.x, P.pos.z, P.pos.y + 0.5, 0.4).y); o.head = up(); o.shutOut = AB.openness(v, 1) + AB.openness(v, -1); o.state = P.state; o.gun = !a.held || a.held.visible; o.d = Math.hypot(P.pos.x - v.pos.x, P.pos.z - v.pos.z); V.remove(v); return Object.assign(o, { sd }); }, [type, side]);
+      ok(r.sat && !r.in.way && r.in.n > 20 && r.in.n < 100 && r.in.step < 0.2 && r.in.settle < 0.12 && !r.shutIn, type + ', from ' + (side === 2 ? 'behind' : side > 0 ? 'the left' : 'the right') + ': in', r);
+      ok(r.state === 'move' && !r.out.way && r.out.n < 100 && r.out.step < 0.2 && r.y < 0.1 && r.head > 1.4 && !r.shutOut && r.gun && r.d > 0.9 && r.d < 3.5, '... and out again', r);
+    }
+    const w = await p.evaluate(() => {   // the launch at the second town's pier: down into it, up onto the pier again; then out of the water
+      const P = empty(9), t = __RP__, V = RP.Vehicles, v = V.list.filter(c => c.ty.water).sort((a, b) => Math.abs(a.pos.x - 1361) - Math.abs(b.pos.x - 1361))[0], c = Math.cos(v.yaw), s = Math.sin(v.yaw), at = (lx, lz) => { P.pos.x = v.pos.x + lx * c + lz * s; P.pos.z = v.pos.z - lx * s + lz * c; }, o = {};
+      at(1.75, -0.2); P.pos.y = RP.W.ground(P.pos.x, P.pos.z, 4, 0.3).y; o.pier = P.pos.y; P.yaw = v.yaw; t.step(40); P.state = 'move'; P.st = 1; o.ok = V.enter(P, v); o.how = P.actor.way && P.actor.way.how; o.in = follow(v, 200); t.step(30); o.sat = P.vehicle === v; V.exit(P, false); o.out = follow(v, 200); for (let i = 0; i < 160 && (i < 20 || P.state !== 'move'); i++) t.step(1); t.step(30); o.up = P.pos.y; o.state = P.state;
+      at(-1.6, -0.3); P.pos.y = -1.32; P.state = 'swim'; P.st = 0; t.step(60); P.state = 'move'; P.st = 1; o.ok2 = V.enter(P, v); o.how2 = P.actor.way && P.actor.way.how; o.in2 = follow(v, 200); t.step(30); o.sat2 = P.vehicle === v && P.actor.fullName === 'sitIdle'; return o; });
+    ok(w.ok && w.how === 'leap' && w.sat && !w.in.way && w.in.step < 0.25, 'from the pier down into the launch', w); ok(w.state === 'move' && Math.abs(w.up - w.pier) < 0.15, '... and up onto the pier again', w); ok(w.ok2 && w.how2 === 'haul' && w.sat2 && !w.in2.way, 'out of the water into the launch', w);
+    // cut short: n steps into it
+    for (const [what, n] of [['killed', 14], ['blast', 20], ['blown', 24], ['again', 16], ['out', 12], ['floored', 10]]) {
+      const r = await p.evaluate(([what, n]) => {
+        let P = empty(9); const t = __RP__, V = RP.Vehicles, v = V.spawn('berlina', 455, 27, 1.35, '#556677', 34), o = {}; beside(v, 1); V.enter(P, v); if (what === 'out' || what === 'floored') { t.step(90); V.exit(P, false); } t.step(n); o.mid = !!P.actor.way; P.godT = 0; P.graceT = 0; const at = v.pos.clone(); at.x += 2.6; at.y += 0.4;
+        if (what === 'killed') P.takeDamage(1e4, { from: null, region: 'torso', dir: at.clone().sub(P.pos).normalize() }); else if (what === 'blast') { P.hp = P.maxHp = 1e3; RP.Combat.explode(at, 6, 60, null); } else if (what === 'blown') { P.hp = P.maxHp = 1e4; V.blow(v); } else if (what === 'again') { t.start('chase', 0); RP._noDraw = true; calm(); P = RP.G.player; } else { P.hp = P.maxHp = 1e4; RP.Combat.explode(at, 6, 60, null); }
+        t.step(what === 'killed' ? 100 : 420); o.way = !!P.actor.way; o.state = P.state; o.head = up(); o.alive = P.alive; o.in = P.vehicle === v; o.busy = P.busyT > RP.G.time; o.gun = P.actor.held ? P.actor.held.visible : null; o.seen = P.actor.root.visible; o.name = P.actor.fullName; return o; }, [what, n]);
+      ok(r.mid && !r.way && r.seen && !r.busy && (what === 'killed' ? !r.alive : what === 'blast' ? r.alive && r.in && r.name === 'sitIdle' : r.alive && !r.in && r.state === 'move' && r.head > 1.4 && r.gun !== false && !r.name), { killed: 'killed while getting in', blast: 'a grenade beside the car meanwhile: they are in it all the same', blown: 'the car goes up meanwhile: thrown out, and up again', again: 'started over meanwhile', out: 'a blast while getting out: up again', floored: 'the same a moment earlier' }[what], r);
+    }
+    const c = await p.evaluate(() => {   // a crew gets out where you have stopped; a door left open slams once the car drives off
+      const P = empty(9), t = __RP__, V = RP.Vehicles, AB = RP.Aboard, o = {}; RP.G.mission.vehicles = null; const m = getIn(); put(m, 430, 1.2, 0); P.godT = 1e9; const v = RP.Pursuit.send(30), men = v.crew.slice(); put(v, 412, 1.2, 0); for (let i = 0; i < 900 && men.some(g => g.seat || g.outT > 0); i++) { m.v = 0; m.hp = 100; t.step(1); } t.step(20); o.t = men.map(g => +(g.outT || 0).toFixed(2)); o.on = men.map(g => +(g.pos.y - RP.W.ground(g.pos.x, g.pos.z, g.pos.y + 0.5, 0.4).y).toFixed(2)); o.men = men.map(g => g.alive && !g.actor.way && g.actor.root.visible && (!g.model || g.model.visible)); o.doors = AB.openness(v, 1) + AB.openness(v, -1); v.v = 9; for (let i = 0; i < 60; i++) { v.v = 9; t.step(1); } o.shut = AB.openness(v, 1) + AB.openness(v, -1); return o; });
+    ok(c.men.length === 2 && c.men.every(Boolean) && c.on.every(y => Math.abs(y) < 0.12), 'a crew gets out and stands in the road', c); ok(c.doors > 0.5 && !c.shut, 'their doors stay open, and fall shut when the car moves off', c);
   },
 
   async foot(b) {

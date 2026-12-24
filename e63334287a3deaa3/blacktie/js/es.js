@@ -352,7 +352,7 @@
     'Control, we have an intruder!': '¡Control, tenemos un intruso!', 'Control, we need people here!': '¡Control, manden gente aquí!',
     'Man down!': '¡Hombre caído!', 'We lost one!': '¡Perdimos a uno!',
     'Reloading!': '¡Recargando!', 'Changing mag!': '¡Cambio cargador!', 'I\'m empty, cover me!': '¡Sin balas, cúbranme!',
-    'Grenade out!': '¡Va granada!', 'Flush them!': '¡Háganlo salir!', 'Frag going over!': '¡Granada por arriba!', 'Grenade! Move!': '¡Granada! ¡Muévanse!', 'Get away from it!': '¡Aléjense de ahí!',
+    'Grenade out!': '¡Va granada!', 'Flush them!': '¡Háganlo salir!', 'Frag going over!': '¡Granada por arriba!', 'Grenade! Move!': '¡Granada! ¡Muévanse!', 'Get away from it!': '¡Aléjense de ahí!', 'It\'s going to blow! Get clear!': '¡Va a explotar! ¡Aléjense!', 'Away from the car, now!': '¡Lejos del auto, ya!',
     'Get to cover!': '¡A cubierto!', 'Stay behind something!': '¡No se queden al descubierto!',
     'Moving round the side.': 'Voy por el costado.', 'I\'ll go wide.': 'Doy un rodeo.', 'Keep them busy, I\'m going round.': 'Distráiganlo, yo doy la vuelta.',
     'Moving up!': '¡Avanzo!', 'Pushing in!': '¡Voy por él!', 'Cover me, I\'m going in!': '¡Cúbranme, voy a entrar!', 'They\'re hiding. Go in and get them.': 'Está escondido. Vayan por él.', 'Moving in. Watch the corners.': 'Avanzamos. Cuidado con las esquinas.',

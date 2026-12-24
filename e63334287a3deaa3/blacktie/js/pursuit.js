@@ -94,22 +94,25 @@
 
   // ==================================================================================== who is where, once a step
   // PL: you, along the road (dir: 1 going east, -1 west; still: seconds you have hardly moved). D: whose go it is, when the next car comes
-  var PL, D, _w = {}, _p = {}, _last = -1, _a = new T.Vector3(), _b = new T.Vector3(), _c = new T.Vector3();
-  PU.clear = function () { PL = { i: null, s: 0, n: 0, h: 0, v: 0, dir: 1, still: 0, off: 0, rode: 0 }; D = { turn: null, t0: 0, next: 2.2, rest: 3.5, sent: 0, lost: 0, guns: 0, tidy: 2, calm: 0, line: -9 }; _last = -1; };
+  var PL, D, _w = {}, _p = {}, _last = -1, _ran = -1, _a = new T.Vector3(), _b = new T.Vector3(), _c = new T.Vector3();
+  PU.clear = function () { PL = { i: null, s: 0, n: 0, h: 0, v: 0, dir: 1, still: 0, off: 0, rode: 0 }; D = { turn: null, t0: 0, next: 2.2, rest: 3.5, sent: 0, lost: 0, guns: 0, tidy: 2, calm: 0, line: -9 }; _last = _ran = -1; };
   PU.clear();
   function along(v, h) { var a = v.yaw - v.slip - h; return Math.cos(a) * v.v + v.kx * Math.sin(h) + v.kz * Math.cos(h); }
   function survey(dt) {
-    var now = RP.G.time, p = RP.G.player; if (_last === now) return; _last = now;
-    var car = p.vehicle, o = car || p; where(o.pos, PL.i, _w); PL.i = _w.i; PL.s = _w.s; PL.n = _w.n; PL.h = _w.h; PL.off = Math.max(Math.abs(_w.n), Math.abs(_w.dy) * 2);
+    var now = RP.G.time, p = RP.G.player, car = p.vehicle, o = car || p;
+    if (dt && _ran !== now) {   // (the clocks by themselves: whoever only asks where you are, PU.you, may well come first in a step)
+      _ran = now; PL.still = car && !car.dead && Math.abs(car.v) > 2.2 ? 0 : PL.still + dt; if (car && Math.abs(car.v) > 4) PL.rode += dt; D.rest -= dt;
+    }
+    if (_last === now) return; _last = now;
+    where(o.pos, PL.i, _w); PL.i = _w.i; PL.s = _w.s; PL.n = _w.n; PL.h = _w.h; PL.off = Math.max(Math.abs(_w.n), Math.abs(_w.dy) * 2);
     PL.v = car ? along(car, _w.h) : 0; if (PL.v > 4) PL.dir = 1; else if (PL.v < -4) PL.dir = -1;
-    PL.still = car && !car.dead && Math.abs(car.v) > 2.2 ? 0 : PL.still + (dt || 0); if (car && Math.abs(car.v) > 4) PL.rode += dt || 0;
     var g = 0; V.list.forEach(function (c) {
       if (c.gone || c.fly || c.ty.water) return;
       if (!(Math.abs(c.v) < 0.01 && !c.crew && c._rt <= now && c._rt > now - 1)) { where(c.pos, c._ri, _w); c._ri = _w.i; c._rs = _w.s; c._rn = _w.n; c._rh = _w.h; c._rt = now; }
       c._rv = along(c, c._rh); var h = c.yaw - c.slip; c._ox = c._vx || 0; c._oz = c._vz || 0; c._vx = Math.sin(h) * c.v + c.kx; c._vz = Math.cos(h) * c.v + c.kz;
       if (c.men) c.men.forEach(function (m) { if (m.alive && m.seat.burst > 0) g++; });
     });
-    D.guns = g; D.rest -= dt || 0; if (D.turn && (!D.turn.crew || D.turn.dead || D.turn.ai.role === 'tail' || D.turn.ai.role === 'halt')) endTurn();
+    D.guns = g; if (D.turn && (!D.turn.crew || D.turn.dead || D.turn.ai.role === 'tail' || D.turn.ai.role === 'halt')) endTurn();
     D.rank = PU.cars().sort(function (a, b) { return Math.abs(PL.s - a._rs) - Math.abs(PL.s - b._rs); });
   }
   PU.you = function () { if (road()) survey(0); return PL; };   // (where you are along the road: s, n, h, v, dir, off)

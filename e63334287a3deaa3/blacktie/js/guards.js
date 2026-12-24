@@ -49,7 +49,8 @@
     cover: { far: 24, flank: 30, keep: [9, 17], hide: [1, 2.4], out: [1.7, 2.9], near: 5, apart: 5, bold: { after: 2.5, hide: 0.4, out: 1.5, bursts: 1 } },
     run: 4.4, rush: 5.3, push: 2.9, step: 2.5,
     supp: { near: 1.2, add: 0.35, fall: 0.5, duck: 0.6 },
-    nade: { range: [8, 26], camp: 5, wait: [16, 26], flee: 6, see: [0.4, 1.2] },
+    nade: { range: [8, 26], camp: 5, wait: [16, 26], flee: 6, see: [0.5, 1.35] },
+    hot: { near: 7.5, far: 11, see: [0.3, 0.9] },   // a car on fire: nobody stays within `near` metres of one, they get `far` away
     fist: {
       start: 3.4, end: 6, ring: 2.9, solo: 2.1, rest: { sentry: [0.7, 1.3], enforcer: [0.55, 1], elite: [0.4, 0.8] }, gap: [0.15, 0.45], pace: { easy: 1.35, normal: 1, hard: 0.8 },
       block: { sentry: 0.12, enforcer: 0.24, elite: 0.28, marksman: 0 }, wise: 0.18,   // (and so much more for each blow he has just taken)
@@ -400,10 +401,10 @@
   // stands up; at the end of something high he keeps half a metre in from the corner and steps out past it
   var _cl = [], _top = [], picks = 0;
   function pickSpot(g) {
-    var K = SQ.pos, D = gunOf(g).d, now = RP.G.time, flanker = g.role === 'flank', hurt = g.hurtT > now, i, k;
+    var K = SQ.pos, D = gunOf(g).d, now = RP.G.time, flanker = g.role === 'flank', hurt = g.hurtT > now, i, k, fire = burning(g.pos.x, g.pos.y, g.pos.z, 40);   // (never behind a car that is about to go up)
     var pts = W.coverNear(g.pos.x, g.pos.z, flanker ? TN.cover.flank : TN.cover.far, _cl); _top.length = 0;
     for (i = 0; i < pts.length; i++) {
-      var c = pts[i]; if (c.bad > now || (!c.low && !c.edge) || Math.abs(c.y - g.pos.y) > 6 || c.box.off) continue;
+      var c = pts[i]; if (c.bad > now || (!c.low && !c.edge) || Math.abs(c.y - g.pos.y) > 6 || c.box.off || (fire && burning(c.x, c.y, c.z, TN.hot.near))) continue;
       if (c.taken && c.taken !== g && c.taken.alive && c.taken.spot && c.taken.spot.pt === c) continue;
       var vx = K.x - c.x, vz = K.z - c.z, d = Math.hypot(vx, vz); if (d < TN.cover.near) continue;
       var prot = (vx * c.dx + vz * c.dz) / d; if (prot < 0.5) continue;
@@ -698,19 +699,38 @@
       return;
     }
   }
-  // a live grenade at his feet, or a car coming at him: he runs from it
+  // a car on fire near here whose tank will not last (vehicles.js: v.fuse), or null
+  function burning(x, y, z, r) {
+    for (var i = 0, L = RP.Vehicles.list; i < L.length; i++) { var v = L[i]; if (v.fuse != null && !v.burnt && !v.gone && Math.abs(v.pos.y - y) < 3 && Math.hypot(v.pos.x - x, v.pos.z - z) < r) return v; }
+    return null;
+  }
+  // He runs from (x, z): straight off if there is a way, else as near to that as there is one (on the coast road that is along
+  // the road, and not at the wall). far: how many metres, sec: for how long at most
+  function runFrom(g, x, z, far, sec) {
+    var a0 = Math.atan2(g.pos.z - z, g.pos.x - x), i, j, a, tx, tz, way, len;
+    for (i = 0; i < 11; i++) {
+      a = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.4; tx = g.pos.x + Math.cos(a) * far; tz = g.pos.z + Math.sin(a) * far;
+      if (!W.navOk(tx, tz) || !(way = W.path(g.pos.x, g.pos.z, tx, tz, 400, g.pos.y))) continue;
+      for (len = 0, j = 1; j < way.length; j++) len += flat(way[j], way[j - 1]); if (len > far * 1.4 + 1) continue;
+      release(g); g.fleeT = sec; g.fleeX = tx; g.fleeZ = tz; g.path = null; g.act = null; g.throwT = 0; g.blow = null; return true;
+    }
+    return false;
+  }
+  // a live grenade at his feet, a car about to go up, or one coming at him: he runs from it
   function danger(g, p) {
     var L = RP.Combat.projs, i, best = null;
     for (i = 0; i < L.length; i++) { var q = L[i]; if (q === g.fled || q.owner === g || (q.kind !== 'frag' && !(q.kind === 'sticky' && q.stuck)) || q.t < 0.45) continue; if (Math.hypot(q.p.x - g.pos.x, q.p.z - g.pos.z) < TN.nade.flee && Math.abs(q.p.y - g.pos.y) < 2.5 && (g.state === 'combat' || W.los(g.pos.x, g.pos.y + 1.5, g.pos.z, q.p.x, q.p.y + 0.1, q.p.z))) { best = q; break; } }
     // (it takes him a moment to see what has landed there)
     if (best && g.nadeQ !== best) { g.nadeQ = best; g.nadeSee = RP.G.time + rng(TN.nade.see); } if (best && RP.G.time < g.nadeSee) best = null;
     if (best) {
-      g.fled = best; release(g); var a0 = Math.atan2(g.pos.z - best.p.z, g.pos.x - best.p.x);
-      for (i = 0; i < 9; i++) { var a = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.45, x = g.pos.x + Math.cos(a) * 6.5, z = g.pos.z + Math.sin(a) * 6.5; if (W.navOk(x, z)) { g.fleeT = rnd(1.5, 2.1); g.fleeX = x; g.fleeZ = z; g.path = null; g.act = null; g.throwT = 0; g.blow = null; if (Math.random() < 0.7) say(g, 'nadeIn'); break; } }
+      g.fled = best; if (runFrom(g, best.p.x, best.p.z, 6.5, rnd(1.5, 2.1)) && Math.random() < 0.7) say(g, 'nadeIn');
       if (g.state !== 'combat' && best.owner === p) { guess(p.pos, 5); rouse(g, 0.3); alarm(g, TN.call); }
       return;
     }
-    var v = p.vehicle; if (!v || Math.abs(v.v) < 6 || g.fleeT > 0) return;
+    if (g.fleeT > 0) return; var v = burning(g.pos.x, g.pos.y, g.pos.z, TN.hot.near), now = RP.G.time, x, z;
+    if (v && g.hotCar !== v) { g.hotCar = v; g.hotT = now + rng(TN.hot.see); }
+    if (v && now > g.hotT) { g.hotT = now + 1.5; if (runFrom(g, v.pos.x, v.pos.z, Math.max(3, TN.hot.far - Math.hypot(v.pos.x - g.pos.x, v.pos.z - g.pos.z)), 3)) { if (Math.random() < 0.6) say(g, 'hot'); return; } }
+    v = p.vehicle; if (!v || Math.abs(v.v) < 6) return;
     var fx = Math.sin(v.yaw) * Math.sign(v.v), fz = Math.cos(v.yaw) * Math.sign(v.v), dx = g.pos.x - v.pos.x, dz = g.pos.z - v.pos.z, t = dx * fx + dz * fz, off = dx * fz - dz * fx;
     if (t > 0 && t < Math.abs(v.v) * 1.1 + 3 && Math.abs(off) < 1.9 && Math.abs(g.pos.y - v.pos.y) < 2) { var sd = off >= 0 ? 1 : -1; for (i = 0; i < 2; i++, sd = -sd) { x = g.pos.x + fz * sd * 3; z = g.pos.z - fx * sd * 3; if (W.navOk(x, z)) { release(g); g.act = null; g.fleeT = 0.8; g.fleeX = x; g.fleeZ = z; g.path = null; break; } } }
   }
