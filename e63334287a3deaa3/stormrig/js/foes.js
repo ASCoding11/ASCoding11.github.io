@@ -183,7 +183,8 @@
     } return best;
   }
   E.FIGHT = function (m, dt) {
-    var P = G.player, D = m.D, df = SR.diff(); if (!P || P.dead || G.cine || m.o.hush) { m.aimT = 0; m.burst = 0; m.strafe = false; drop(tokens, m); return; }
+    var P = G.player, D = m.D, df = SR.diff(); if (!P || P.dead || G.cine || m.o.hush) { m.aimT = 0; m.burst = 0; m.strafe = false; drop(tokens, m); if (m.watch) E.IDLE(m, dt); return; }   // (told to look at something, he does, fight or no fight)
+    if (m.a.attend > .01) m.a.attend = M.damp(m.a.attend, 0, 4, dt);
     m.armed = 1; var dx = P.pos.x - m.pos.x, dz = P.pos.z - m.pos.z, d = Math.hypot(dx, dz), up = P.cpos.y - (m.pos.y + 1.4), see; m.seeT = (m.seeT || 0) - dt; if (m.seeT <= 0) { m.seeT = .18 + m.id * .1; m.sees = d < 190 && sees(m, P); } see = m.sees;
     m.aimYaw = 0; m.aimP = M.damp(m.aimP, Math.atan2(up, Math.max(1, d)), 8, dt); var busy = P.mode === 'dive' || P.v.length() > 45 && d < 14 && Math.abs(up) < 12;
     // something that size coming straight at you: duck

@@ -55,7 +55,8 @@
         .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = lay > 15.5 && lay < 18.5 ? 0.35 * ( 1.0 - grime ) : 0.0;')
         .replace('#include <normal_fragment_maps>', 'normal = bumped( normal, - vViewPosition, vTile, ( nr.rg * 2.0 - 1.0 ) * ( 1.0 - pud ) * 1.1 );')
         .replace('#include <emissivemap_fragment>', 'float gl = vMat.z / 255.0; totalEmissiveRadiance += tn * gl * gl * 9.0 * uGlowK;')
-        .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= wAO; reflectedLight.indirectSpecular *= wAO; reflectedLight.directDiffuse *= 0.35 + 0.65 * wAO; reflectedLight.directSpecular *= wAO;');
+        .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= wAO; reflectedLight.indirectSpecular *= wAO; reflectedLight.directDiffuse *= 0.35 + 0.65 * wAO; reflectedLight.directSpecular *= wAO;' + (!o.coast ? '' :
+          '\n { float q = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) ); if ( q > 0.5 ) reflectedLight.directSpecular *= mix( 1.0, ( 0.5 + 0.5 * ( 1.0 - exp( ( 0.5 - q ) * 2.0 ) ) ) / q, smoothstep( 0.8, 0.95, vNw.y ) ); }'   /* a low sun on wet paving is bright, not a hole burnt in the picture */));
     });
   };
 

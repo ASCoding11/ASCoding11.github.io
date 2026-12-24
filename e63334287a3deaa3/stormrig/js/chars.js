@@ -88,7 +88,7 @@
   // tint). Skin gets a little sheen and a warm edge where the light falls off, so a face does not look like painted
   // plastic; cloth a soft sheen in the sky's colour where it turns away from the eye, so a black suit keeps its shape
   // (lapels, sleeves, the line of the back) instead of being one dark cut-out; shoes, belts and visors their shine.
-  // Wet through (a.soak(k), k 0..1: out of the sea) cloth goes dark and shines, skin shines, hair does both; rain alone only puts a shine on things.
+  // Wet through (a.soak(k), k 0..1: out of the sea) cloth goes dark and shines, skin shines, hair does both (and so does hair painted on the skull: known by its colour, skin is redder); rain alone only puts a shine on things.
   function shade(m) {
     m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) }; m.userData.soak = { value: 0 }; m.userData.edge = { value: new T.Vector4(0, 0, 1, 0) }; m.userData.edgeC = { value: new T.Color(0, 0, 0) };
     m.onBeforeCompile = function (sh) {
@@ -97,8 +97,8 @@
       sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform float uFar; uniform vec4 uFoe; uniform vec4 uEdge; uniform vec3 uEdgeC; uniform float uSoak; uniform float uRainK; varying vec4 vMat;\n' + SR.R.keep('vMat', 1) + sh.fragmentShader
         // a lamp behind somebody edges them in its light (the mine's lamps are baked: this is their share of it)
         .replace(' RE_Direct( vll,', ' if ( uEdge.w <= 0.0 ) { float en = saturate( dot( normal, geometryViewDir ) ); reflectedLight.indirectSpecular += min( vlc, vec3( 1.6 ) ) * vlk * pow( 1.0 - en, 3.0 ) * smoothstep( 0.0, 0.25, en ) * saturate( dot( normal, vll.direction ) * 1.5 ) * ( 0.25 + 0.75 * saturate( - dot( geometryViewDir, vll.direction ) * 1.4 ) ) * ( 1.0 - vMat.z ) * 0.8; }\n RE_Direct( vll,')
-        .replace('#include <map_fragment>', '#include <map_fragment>\n float inMouth = clamp(2.0 - abs(vMat.z * 4.0 - 2.0), 0.0, 1.0), eyeK = vMat.z * (1.0 - inMouth);\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);\n float dry = max(inMouth, eyeK), soakK = uSoak * (1.0 - dry), wetK = max(soakK, uRainK * 0.42 * (1.0 - dry)); diffuseColor.rgb *= 1.0 - soakK * mix(0.52, 0.10, vMat.x);')
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(mix(roughnessFactor, mix(0.50, 0.37, vMat.x) + 0.10 * diffuseColor.g, wetK), 0.1, eyeK);')
+        .replace('#include <map_fragment>', '#include <map_fragment>\n float inMouth = clamp(2.0 - abs(vMat.z * 4.0 - 2.0), 0.0, 1.0), eyeK = vMat.z * (1.0 - inMouth);\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);\n float dry = max(inMouth, eyeK), soakK = uSoak * (1.0 - dry), wetK = max(soakK, uRainK * 0.42 * (1.0 - dry)); float hairK = smoothstep(1.80, 1.50, diffuseColor.r / max(diffuseColor.g, 0.001)); diffuseColor.rgb *= 1.0 - soakK * mix(mix(mix(0.25, 0.88, hairK), 0.62, vMat.w), mix(0.10, 0.88, hairK), vMat.x);')
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(mix(roughnessFactor, mix(0.50 - 0.12 * soakK, 0.37 - 0.07 * soakK, vMat.x) + 0.10 * diffuseColor.g, wetK), 0.1, eyeK);')
         .replace('#include <lights_fragment_end>', [
           '#include <lights_fragment_end>',
           '{ float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), cloth = (1.0 - vMat.x) * (1.0 - eyeK);',
@@ -125,9 +125,9 @@
   function shadeHair(m) {
     m.alphaTest = 0.36; m.roughness = 0.7; m.envMapIntensity = 0.3; m.alphaToCoverage = !!(SR.R.q && SR.R.q.msaa); m.userData.soak = { value: 0 };
     m.onBeforeCompile = function (sh) {
-      sh.uniforms.uSoak = m.userData.soak; SR.R.light(sh); SR.R.lens(sh, .66, 1.1); sh.fragmentShader = 'uniform float uSoak;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), vec3(0.42, 0.38, 0.36), uSoak);')
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, 0.36, uSoak);').replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35 + 0.65 * uSoak; material.specularF90 = 0.12 + 0.5 * uSoak;');   // (a flat card's glancing sheen is what turned dark hair grey)
+      sh.uniforms.uSoak = m.userData.soak; SR.R.light(sh); SR.R.lens(sh, .66, 1.1); sh.fragmentShader = 'uniform float uSoak;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), vec3(0.17, 0.14, 0.125), uSoak);')
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, 0.42, uSoak);').replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35 + 0.25 * uSoak; material.specularF90 = 0.12 + 0.16 * uSoak;');   // (a flat card's glancing sheen is what turned dark hair grey)
     };
     m.customProgramCacheKey = function () { return 'sr-hair'; };
   }
@@ -1429,6 +1429,7 @@
   var GRIP_GUN = { index: [0.3, 0.4, 0.25], middle: [1.05, 1.2, 0.8], ring: [1.1, 1.2, 0.8], pinky: [1.15, 1.15, 0.8], thumb: [0.3, 0.45, 0.35] };
   var GRIP_FIST = { index: [1.0, 1.2, 0.8], middle: [1.05, 1.2, 0.8], ring: [1.1, 1.2, 0.8], pinky: [1.15, 1.15, 0.8], thumb: [0.35, 0.55, 0.45] };
   var GRIP_PHONE = { index: [0.45, 0.4, 0.3], middle: [0.5, 0.45, 0.35], ring: [0.55, 0.5, 0.4], pinky: [0.6, 0.55, 0.4], thumb: [0.3, 0.35, 0.2] };
+  var GRIP_POINT = { index: [0.05, 0.06, 0.04], middle: [0.8, 1.05, 0.7], ring: [0.95, 1.1, 0.75], pinky: [1.0, 1.1, 0.75], thumb: [0.3, 0.5, 0.35] };   // (a.points: that is a finger pointing at something)
   var GRIP_FORE = { index: [0.75, 0.9, 0.6], middle: [0.9, 1.0, 0.7], ring: [0.95, 1.0, 0.7], pinky: [1.0, 1.0, 0.7], thumb: [0.3, 0.5, 0.35] };
   var HANDS = {}, _hq2 = new T.Quaternion(), _hv2 = new T.Vector3(), _hw2 = new T.Vector3();
   var GAX = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map(function (a) { return new T.Vector3().fromArray(a); });
@@ -1475,6 +1476,7 @@
   }
   AP._fingers = function (dt) {
     var held = this.held, melee = held && held.userData.oneHandMelee, snap = this._snap;
+    if (this.points) { var pr = handRig(this.body); curl(this.bones, pr[this.points.side], GRIP_POINT, this.points.w); this.bones['hand_' + this.points.side].updateMatrixWorld(true); }
     if (this.fists) { var fr = handRig(this.body); if (this.fists.r > 0.01) curl(this.bones, fr.r, GRIP_FIST, this.fists.r); if (this.fists.l > 0.01) curl(this.bones, fr.l, GRIP_FIST, this.fists.l); this.bones.hand_r.updateMatrixWorld(true); this.bones.hand_l.updateMatrixWorld(true); }
     var wr = held && !this.dead ? 1 : 0, wl = held && !melee && !this.dead ? (this.lhW || 0) : 0;
     this._gripR = snap ? wr : M.approach(this._gripR || 0, wr, 8, dt);

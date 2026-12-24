@@ -13,9 +13,9 @@ A.step=function(dt){var P=SR.G.player,f={};if(!P||P.dead||SR.G.cine||P.kind!=='b
  if(!tg)return f;orbT-=dt;if(orbT<=0){orbT=M.rnd(3,7);orb=-orb;}
  v.subVectors(tg.c,P.cpos);var L=v.length(),yaw=Math.atan2(v.x,v.z),pit=Math.asin(M.clamp(v.y/L,-1,1));
  // where to be: for a mast, behind; otherwise wherever we are, at arm's length from it, going round
- var want=A.dist,out=w.set(-v.x,0,-v.z).normalize();if(tg.part&&tg.part.tag==='mast'){var y=B.yaw+Math.PI,cur=Math.atan2(P.cpos.x-B.pos.x,P.cpos.z-B.pos.z),off=M.wrap(cur-y);if(Math.abs(off)>1.0){orb=off>0?-1:1;orbT=2;A.round=1;}else A.round=0;}else A.round=0;
+ var Zz=tg.boss&&B&&B.z||1,want=A.dist*Zz,out=w.set(-v.x,0,-v.z).normalize();if(tg.part&&tg.part.tag==='mast'){var y=B.yaw+Math.PI,cur=Math.atan2(P.cpos.x-B.pos.x,P.cpos.z-B.pos.z),off=M.wrap(cur-y);if(Math.abs(off)>1.0){orb=off>0?-1:1;orbT=2;A.round=1;}else A.round=0;}else A.round=0;
  if(A.round&&B){ // go round her flat out: aim for a place on the circle ahead of us
-  var cu=Math.atan2(P.cpos.x-B.pos.x,P.cpos.z-B.pos.z)+orb*.9,rr=62;d.set(B.pos.x+Math.sin(cu)*rr,30,B.pos.z+Math.cos(cu)*rr);goTo(P,f,d,3);A.st='round';}
+  var cu=Math.atan2(P.cpos.x-B.pos.x,P.cpos.z-B.pos.z)+orb*.9,rr=62*Zz;d.set(B.pos.x+Math.sin(cu)*rr,30*Zz,B.pos.z+Math.cos(cu)*rr);goTo(P,f,d,3);A.st='round';}
  else if(L>want*1.9){A.st='close';goTo(P,f,tg.c,want*1.4);}
  else{A.st='fight';SR.Cam.yaw=M.dampAngle(SR.Cam.yaw,yaw,6.5,dt);SR.Cam.pitch=M.damp(SR.Cam.pitch,pit,6.5,dt);var e=Math.abs(M.wrap(yaw-SR.Cam.yaw))+Math.abs(pit-SR.Cam.pitch),mv=M.clamp((L-want)/12,-1,1);f.stick=[orb*.8,Math.abs(mv)>.25?mv:0];
   if(P.cpos.y<tg.c.y-6)f.jump=1;else if(P.cpos.y>tg.c.y+10)f.crouch=1;
@@ -28,7 +28,7 @@ A.step=function(dt){var P=SR.G.player,f={};if(!P||P.dead||SR.G.cine||P.kind!=='b
   if(P.charge<.8&&P.stormT<=0&&P.S.storm<=0&&A.storm!==0&&!A.plain&&(!B||B.mode==='stalk'||B.mode==='stagger'))st=.9;if(st>0){st-=dt;f.storm=1;f.beam=0;}if(P.S.storm>0)f.storm=1;
   if(A.punchy&&L<16)f.melee=(pn+=dt)%.5<.1?1:0;}
  // what is coming. skill = how often it is seen in time
- if(B){var m=B.mode,k=m+(B.mt<.1?1:0);if(m!==re.k){re={k:m,go:Math.random()<A.skill,t:0};}re.t+=dt;var ds=function(x,y){f.stick=[x,y];f.sprint=df>0?0:1;df=.25;f.fire=f.aim=0;};df-=dt;var dd=B.d;
+ if(B){var m=B.mode,k=m+(B.mt<.1?1:0);if(m!==re.k){re={k:m,go:Math.random()<A.skill,t:0};}re.t+=dt;var ds=function(x,y){f.stick=[x,y];f.sprint=df>0?0:1;df=.25;f.fire=f.aim=0;};df-=dt;var dd=B.d/(B.z||1);
   if(re.go&&P.dashCool<=0&&df<=0){if(m==='swipe'&&B.mt>1.0/B.quick()&&dd<40)ds(0,-1);else if(m==='slam'&&B.mt>1.2/B.quick()&&B.mt<1.7&&dd<44)ds(orb,0);else if(m==='ram'&&B.mt>1.2/B.quick()&&B.mt<2.2)ds(orb,0);else if(m==='grab'&&B.mt>1.15/B.quick()&&dd<40)ds(0,-1);else if(m==='slag'&&B.mt>1&&Math.random()<dt*3)ds(orb,0);else if(m==='lamp'&&B.L.m==='burn'&&B.L.t<1.6)ds(orb,0);}
   if(re.go){if(m==='slam'||m==='stomp')f.jump=1;if(m==='pulse'&&dd<34){f.stick=[0,-1];}if(m==='lamp')f.stick=[orb,0];}
   B.strikes&&B.strikes.forEach(function(s){if(s.t>.35&&Math.hypot(s.x-P.cpos.x,s.z-P.cpos.z)<s.r+3&&re.go&&P.dashCool<=0&&df<=0){ds(orb,0);}});

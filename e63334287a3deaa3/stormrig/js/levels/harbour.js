@@ -29,8 +29,8 @@
     h.put = function (x, z, w) { h.p.set(x, sea(x, z), z); if (w != null) h.yaw = w; h.step(1); h.pp.copy(h.p); h.pq.copy(h.q); h.D.copy(h.M); h.crew.forEach(function (f) { f(); }); };
     h.end = function () { g.removeFromParent(); if (h.wake) h.wake.end(); }; h.put(x, z); return h;
   }
-  // somebody standing on a deck: carried by it, in the same step as it, still able to look about and talk
-  function aboard(m, h, x, y, z, yaw) { var n = -1; h.crew.push(function () { m.pp.copy(m.pos); h.at(x, y, z, m.pos); }); m.step = function (dt) { m.t += dt; if (n === h.n) m.pp.copy(m.pos); n = h.n; m.brain(m, dt); m.path = null; m.yaw = m.want = h.yaw + yaw; m.speed = 0; m.vel.set(0, 0, 0); m.c.copy(m.pos).setY(m.pos.y + .95); m.aim.copy(m.pos).setY(m.pos.y + 1.3); }; h.at(x, y, z, m.pos); m.step(1 / 60); m.pp.copy(m.pos); m.a._fresh = 3; return m; }
+  // somebody standing on a deck (its planks are at y: the feet must not go looking for the sea bed under it): carried by it, in the same step as it, still able to look about and talk
+  function aboard(m, h, x, y, z, yaw) { var n = -1; m.a.noFootIK = true; h.crew.push(function () { m.pp.copy(m.pos); h.at(x, y, z, m.pos); }); m.step = function (dt) { m.t += dt; if (n === h.n) m.pp.copy(m.pos); n = h.n; m.brain(m, dt); m.path = null; m.yaw = m.want = h.yaw + yaw; m.speed = 0; m.vel.set(0, 0, 0); m.c.copy(m.pos).setY(m.pos.y + .95); m.aim.copy(m.pos).setY(m.pos.y + 1.3); }; h.at(x, y, z, m.pos); m.step(1 / 60); m.pp.copy(m.pos); m.a._fresh = 3; return m; }
 
   // ================================================================== made here, in the machines' own paint
   var WOOD = { 0: { c: 0x6e4c2d, r: .82, k: 0, w: .7, u: 0x94744c }, 1: { c: 0x8d7852, r: .96, k: 0, w: .2, u: 0xa8946c, p: 2 }, 9: { c: 0x33373b, r: .6 }, 10: { c: 0x74382a, r: .7, k: 0 } }, bar = SR.Rig.bar, box = function (w, h, d, z, x, y, l, a, b, c) { return [new T.BoxGeometry(w, h, d), z, x, y, l, a, b, c, .5]; };
@@ -60,15 +60,15 @@
       else if (o.mode === 'fall') { o.v.y -= 9.8 * dt; o.p.addScaledVector(o.v, dt); o.tx = M.damp(o.tx, .20, 1.1, dt); o.tz = M.damp(o.tz, -.16, 1.1, dt); }
       else if (o.mode === 'held') { o.v.y = M.damp(o.v.y, M.clamp((o.to.y - o.p.y) * 3, -9, 6), 6, dt); o.p.y += o.v.y * dt; o.p.x = M.damp(o.p.x, o.to.x, 1.6, dt); o.p.z = M.damp(o.p.z, o.to.z, 1.6, dt); o.tx = M.damp(o.tx, .03 * Math.sin(t * 5), 5, dt); o.tz = M.damp(o.tz, .03 * Math.sin(t * 4.1), 5, dt); }
       else { o.tx = M.damp(o.tx, 0, 12, dt); o.tz = M.damp(o.tz, 0, 12, dt); }
-      o.q.setFromEuler(eu.set(o.tx, o.yaw, o.tz)); o.M.compose(o.p, o.q, ONE); o.at(.9, 2.0, .7, o.light.pos); o.halo.pos.copy(o.light.pos); };
+      o.q.setFromEuler(eu.set(o.tx, o.yaw, o.tz)); o.M.compose(o.p, o.q, ONE); o.at(.49, 2.02, -.84, o.light.pos); o.halo.pos.copy(o.light.pos); };
     o.draw = function (al, dt) { cg.position.lerpVectors(o.pp, o.p, al); cg.quaternion.slerpQuaternions(o.pq, o.q, al); hinge.rotation.y = M.damp(hinge.rotation.y, -o.open * 2.0, 4, dt); if (o.mode === 'hang' || o.mode === 'strand') { lay(rope, P2.set(0, 3.3, 0).applyQuaternion(cg.quaternion).add(cg.position).clone(), head); if (o.mode === 'strand') rope.scale.x = rope.scale.z = .4; rope.visible = rope2.visible = true; } else { rope2.visible = false; rope.visible = o.mode === 'fall'; if (rope.visible) { P2.set(0, 3.3, 0).applyQuaternion(cg.quaternion).add(cg.position); lay(rope, P2.clone(), P3.set(P2.x + Math.sin(o.t * 9) * 1.4, P2.y + 9, P2.z + Math.cos(o.t * 7) * 1.4).clone()); } } };
     // the strand gives a little more
     o.jerk = function (k) { o.y1 -= .3 * k; o.v.y -= 2.4 * k; F.sparks(head.x, head.y, head.z, 0, -1, 0, 7, { speed: 5 }); snd('woodCreak', { rate: M.rnd(1.3, 1.7), vol: .8 }); snd('ratchet', { rate: .7, vol: .7 }); };
     o.end = function () { lamps.forEach(F.drop); F.drop(o.light); F.drop(o.halo); }; return o;
   }
   // somebody standing in the cage, holding on
-  function inside(m, o, x, z, yaw, hx, hz) { var h = m.a.handAt = { l: { p: vec(0, 0, 0), w: 1, pole: null, q: null }, r: { p: vec(0, 0, 0), w: 1, pole: null, q: null } }; m.step = function (dt) { m.t += dt; m.pp.copy(m.pos); o.at(x, .07, z, m.pos); m.brain(m, dt); m.path = null; m.yaw = m.want = o.yaw + yaw; m.speed = 0; m.vel.set(0, 0, 0); m.c.copy(m.pos).setY(m.pos.y + .95); m.aim.copy(m.pos).setY(m.pos.y + 1.3); o.at(hx[0], 1.30, hz[0], h.l.p); o.at(hx[1], 1.24, hz[1], h.r.p); }; m.step(1 / 60); m.pp.copy(m.pos); m.a._fresh = 3; }
-  function outside(m, x, z, yaw) { delete m.step; m.a.handAt = null; m.pos.set(x, 3.2, z); m.pp.copy(m.pos); m.yaw = m.want = yaw; m.a._fresh = 3; }
+  function inside(m, o, x, z, yaw, hx, hz) { var h = m.a.handAt = { l: { p: vec(0, 0, 0), w: 1, pole: null, q: null }, r: { p: vec(0, 0, 0), w: 1, pole: null, q: null } }; m.step = function (dt) { m.t += dt; m.pp.copy(m.pos); o.at(x, .07, z, m.pos); m.brain(m, dt); m.path = null; m.yaw = m.want = o.yaw + yaw; m.speed = 0; m.vel.set(0, 0, 0); m.c.copy(m.pos).setY(m.pos.y + .95); m.aim.copy(m.pos).setY(m.pos.y + 1.3); o.at(hx[0], 1.30, hz[0], h.l.p); o.at(hx[1], 1.24, hz[1], h.r.p); }; m.a.noFootIK = true; m.step(1 / 60); m.pp.copy(m.pos); m.a._fresh = 3; }
+  function outside(m, x, z, yaw) { delete m.step; m.a.handAt = null; m.a.noFootIK = false; m.pos.set(x, 3.2, z); m.pp.copy(m.pos); m.yaw = m.want = yaw; m.a._fresh = 3; }
 
   // Vane's launch, with the false light at her masthead. She runs along a line through the stacks and never quite lets you catch her
   function Launch(L) {
@@ -120,25 +120,26 @@
     // ================================================================ 0  the fish cage
     // three of the harbour crew, sixty feet over the water, and six men who think that settles it
     function strung() {
-      var RIDE = [['denzil', 'den', -.78, .1, PI, [-.95, -.45], [-.92, -.92]], ['tamsin', 'tam', .04, -.35, PI - .2, [.32, -.32], [-.92, -.92]], ['jago', 'jago', .80, .15, HPI, [1.22, 1.22], [-.33, .33]]];
+      var RIDE = [['denzil', 'den', -.80, -.42, PI + .1, [-.65, -.975], [-.92, -.92]], ['tamsin', 'tam', .16, -.44, PI, [.325, 0], [-.92, -.92]], ['jago', 'jago', .81, -.36, PI - .2, [.975, .65], [-.92, -.92]]];   // (between the bars, not behind them)
       crew = RIDE.map(function (r) { var m = SR.Foes.friend(r[0], 420, 20, 691, { say: r[1] }); m.idle = 'look'; m.a.setIdle('look', 0); inside(m, sheers, r[2], r[3], r[4], r[5], r[6]); m.watch = function () { return P ? P.pos : null; }; return m; });
       return [['foreman', 421.2, 709.9, PI, 'wrench'], ['lampman', 416.4, 705.4, 2.9], ['lampman', 424.6, 705.2, -2.9], ['hand', 427.6, 709.0, -2.2], ['lampman', 412.8, 708.6, 2.4], ['hand', 417.6, 711.6, 2.8]].map(function (g) { var m = man(g[0], [g[1], 3.2, g[2], g[3]], { hush: true, weapon: g[4], lampLen: 9, hp: 18 }); m.ghost = true; m.lockMax = 1; m.watch = P.pos; return m; });
     }
     function* quay() {
       town(); var six = strung(), c = sheers, cage = function () { return P4.copy(c.p).setY(c.p.y + 1.2); };
       yield* scene(function* () {
-        P.god = true; P.frozen = true; SR.fade(0, .5); drift(vec(441, 2.6, 668), vec(436, 8, 672), vec(420, 13, 694), vec(420, 19.5, 691), 6.5, 44); SR.Hud.card('Chapter 4', 'False Light', 5); yield 1.2; yield say('c4_01'); yield .2; shot(vec(424.6, 20.6, 684.6), function () { return c.at(0, 1.35, 0, P1).clone(); }, 34); yield say('c4_02'); yield .2;
+        P.god = true; P.frozen = true; SR.fade(0, .5); drift(vec(441, 2.6, 668), vec(436, 8, 672), vec(420, 13, 694), vec(420, 19.5, 691), 6.5, 44); SR.Hud.card('Chapter 4', 'False Light', 5); yield 1.2; yield say('c4_01'); yield .2; shot(c.at(.34, 1.62, -5.0), function () { return c.at(.05, 1.42, 0, P1).clone(); }, 33, { ease: 0 }); yield say('c4_02'); yield .2;
         P.frozen = false; P.place(150, 78, 20, .335); Cam.snap(.335, -.08); P.auto = { x: 0, y: 1, sprint: 1 }; P.S.liftT = 0; shot(function () { return P0.set(P.cpos.x + 3.4, P.cpos.y - .5, P.cpos.z + 5.2); }, function () { return P1.set(P.cpos.x, P.cpos.y + .1, P.cpos.z); }, 46); yield 1.4;
       });
-      if (P.pos.z > 330 || P.pos.z < 10) P.place(255, 66, 318, .416); P.auto = null; P.god = false; P.frozen = false; Cam.snap(.416, -.08); goal('Get to the harbour crew', cage, { label: 'The harbour crew', near: 0 }); SR.Hud.tip('Hold {sprint} to fly', 6, function () { return P.mode === 'fly'; });
+      P.place(255, 66, 318, .416); P.auto = null; P.god = false; P.frozen = false; Cam.snap(.416, -.08); goal('Get to the harbour crew', cage, { label: 'The harbour crew', near: 0 }); SR.Hud.tip('Hold {sprint} to fly', 6, function () { return P.mode === 'fly'; });
       yield function () { return P.cpos.distanceTo(c.p) < 104 || P.pos.z > 650; };
-      // they have seen you. So have the men on the winch
+      // they have seen you. So have the men on the winch. (The light is made out here: a scene that is skipped would leave it burning)
+      var key = F.hold({ pos: vec(415.9, 5.5, 709.9), k: 1.5, col: [1, .76, .48], r: 4.5, first: true });
       yield* scene(function* () {
-        P.god = true; P.frozen = true; P.place(392, 22, 627, .416); Cam.snap(.416, 0); var f = six[0]; var w = six[5]; face(w, { to: P.cpos, side: .45, d: 1.9, fov: 32, h: -.12, up: -.02 }); yield .45; yield say('c4_03', { by: w }); snd('jetKick', { vol: .5 }); shot(function () { return P0.set(P.cpos.x + 1.2, P.cpos.y - 1.7, P.cpos.z + 6.0); }, function () { return P1.set(P.cpos.x, P.cpos.y + .25, P.cpos.z); }, 40, { ease: 0 }); yield 1.15; shot(vec(424.1, 4.7, 707.9), head(f, -.05), 29); yield say('c4_04'); f.a.move && f.a.move('chop', { speed: .55 }); shot(vec(422.9, 4.5, 707.2), function () { return P1.set(420.6, 4.5, 709.0); }, 40); say('c4_09'); yield 1.5;
-        for (var i = 0; i < 3; i++) F.sparks(c.drum.x, c.drum.y - .1, c.drum.z, 0, 1, -.4, 9, { speed: 7 }); F.chips(c.drum.x, c.drum.y, c.drum.z, 0, 1, -.3, 10, [.4, .33, .22], { speed: 6 }); snd('ratchet'); snd('bwChain', { rate: 1.4, vol: .8 }); Cam.shake(.25); yield .35; c.mode = 'fall'; c.v.set(0, -1, 0); SR.slow(.4, .7); shot(vec(427.6, 9.5, 683.2), function () { return P1.copy(c.p).setY(c.p.y + 1.4).clone(); }, 50); yield .45;
+        P.god = true; P.frozen = true; P.place(392, 22, 627, .416); Cam.snap(.416, 0); var f = six[0]; var w = six[5]; face(w, { to: P.cpos, side: .24, d: 1.9, fov: 32, h: -.12, up: -.02 }); yield .35; Tl.point(w, P.cpos, 2.4); yield say('c4_03', { by: w }); snd('jetKick', { vol: .5 }); shot(function () { return P0.set(P.cpos.x + 1.2, P.cpos.y - 1.7, P.cpos.z + 6.0); }, function () { return P1.set(P.cpos.x, P.cpos.y + .25, P.cpos.z); }, 40, { ease: 0 }); yield 1.15; key.pos.set(419.6, 5.5, 708.2); shot(vec(419.0, 5.2, 708.2), head(f, -.10), 30); yield .15; Tl.point(f, c.p, 2.2); yield say('c4_04'); f.a.move && f.a.move('chop', { speed: .55 }); shot(vec(422.9, 4.5, 707.2), function () { return P1.set(420.6, 4.5, 709.0); }, 40); say('c4_09'); yield 1.5;
+        for (var i = 0; i < 3; i++) F.sparks(c.drum.x, c.drum.y - .1, c.drum.z, 0, 1, -.4, 9, { speed: 7 }); F.chips(c.drum.x, c.drum.y, c.drum.z, 0, 1, -.3, 10, [.4, .33, .22], { speed: 6 }); key.k = 0; snd('ratchet'); snd('bwChain', { rate: 1.4, vol: .8 }); Cam.shake(.25); yield .35; c.mode = 'fall'; c.v.set(0, -1, 0); SR.slow(.4, .7); shot(vec(427.6, 9.5, 683.2), function () { return P1.copy(c.p).setY(c.p.y + 1.4).clone(); }, 50); yield .45;
         c.y1 = 16.4; c.mode = 'strand'; c.jerk(1); snd('bwChain', { rate: .8 }); Cam.shake(.45); yield .6;
       });
-      yield* catching(c); yield* down(c, six);
+      F.drop(key); yield* catching(c); yield* down(c, six);
     }
     // One strand is left. It holds until the player goes, or gives by itself; then time runs slower the less of it there is. Whoever misses is back
     // before it broke at once, and it holds a little longer
@@ -313,7 +314,7 @@
 
     // ---------------------------------------------------------------- whose light it is
     function* meet() {
-      var bx = boat.p.x, bz = boat.p.z, y0 = 1.95; boat.yaw = y0; boat.light.wide = .12; boat.light.a = y0; P.locks.length = 0; C.clear(); strikes.list.length = 0; vane = SR.Foes.friend('vane', bx, 1, bz, { yaw: 0, say: 'vane' }); aboard(vane, boat, .45, .94, 4.88, 0); vane.watch = P; var lift = 0, hand = { p: vec(0, 0, 0), w: 1, pole: null, q: null }, key = F.hold({ pos: vec(0, 0, 0), k: 1.7, col: [.74, .86, 1], r: 8 }); vane.a.handAt = { r: hand }; vane.show = function () { boat.g.localToWorld(hand.p.set(.05, 1.74 + .17 * lift, 5.02)); boat.g.localToWorld(key.pos.set(1.7, 2.7, 7.4)); }; vane.a.soak(.6); music('home', 2);
+      var bx = boat.p.x, bz = boat.p.z, y0 = 1.95; boat.yaw = y0; boat.light.wide = .12; boat.light.a = y0; P.locks.length = 0; C.clear(); strikes.list.length = 0; vane = SR.Foes.friend('vane', bx, 1, bz, { yaw: 0, say: 'vane' }); aboard(vane, boat, .42, .95, 4.88, 0); vane.watch = P; var lift = 0, hand = { p: vec(0, 0, 0), w: 1, pole: null, q: null }, key = F.hold({ pos: vec(0, 0, 0), k: 2.9, col: [.80, .88, 1], r: 8 }); vane.a.handAt = { r: hand }; vane.show = function () { boat.g.localToWorld(hand.p.set(.05, 1.96 + .17 * lift, 5.02)); boat.g.localToWorld(key.pos.set(1.7, 2.7, 7.4)); }; vane.a.soak(.6); music('home', 2);
       var f = vec(Math.sin(y0), 0, Math.cos(y0)), l = vec(f.z, 0, -f.x), kx = bx + f.x * 13.5, kz = bz + f.z * 13.5, by = function (a, b, y) { return vec(bx + f.x * a + l.x * b, y, bz + f.z * a + l.z * b); };
       // a view from beside her: it goes up and down with the launch, less a fifth, and never leans
       var rd = function (p0, p1, sec) { var t0 = G.time; return function () { return P0.lerpVectors(p0, p1 || p0, M.smooth((G.time - t0) / (sec || 5))).setY(P0.y + (vane.a.root.position.y - .94) * .82); }; }, crackle = function (dt) { if (Math.random() < dt * 34) { boat.at(0, 9.7, 3.7, P0); boat.at(M.rnd(-1.7, 1.7), M.rnd(4.5, 9), M.rnd(2.4, 5.4), P1); F.bolt(P0, P1, { w: .06, life: .1, k: .9 }); if (Math.random() < .5) F.light(P0, 20, .08, [.7, .78, 1], 26); } boat.light.k = .3 + .7 * Math.random(); };
@@ -325,7 +326,7 @@
         shot(rd(by(8.5, 2.5, 2.0), by(7.7, 1.9, 2.15), 5), head(vane, -.15), 33); say('c4_23'); yield 4.0; face(P, { to: vane, side: .44, d: 1.7, fov: 30, ride: .6 }); P.actor.face.mood = 'worry'; P.actor.face.k = .8; yield 1.35; face(vane, { to: P, side: -.32, d: 1.5, fov: 28, ride: .86 }); if (SR.talking) yield function () { return !SR.talking; }; yield .35;
         P.actor.face.mood = null; face(P, { to: vane, side: .30, d: 1.5, fov: 29, ride: .6, push: .13 }); yield .35; yield say('c4_24'); yield .3; face(vane, { to: P, side: -.26, d: 1.35, fov: 26, ride: .9, push: .12 }); yield .1; yield say('c4_25'); yield .4;
         // and she gives the storm somewhere to go
-        var t = 0, top = vec(0, 0, 0); shot(function () { return boat.at(-.62, 2.02, 6.0, P0); }, function () { return boat.at(.10, 1.70, 4.98, P1); }, 36); yield .2; yield tween(.26, function (k) { lift = k; }); yield tween(.11, function (k) { lift = 1 - k; }, function (x) { return x * x; }); snd('clank', { rate: 1.6 }); snd('mastHum'); snd('stormCall', { rate: 1.3 }); yield .3;
+        var t = 0, top = vec(0, 0, 0); shot(function () { return boat.at(-.66, 2.30, 6.05, P0); }, function () { return boat.at(.12, 1.98, 4.96, P1); }, 36); yield .2; yield tween(.26, function (k) { lift = k; }); yield tween(.11, function (k) { lift = 1 - k; }, function (x) { return x * x; }); snd('clank', { rate: 1.6 }); snd('mastHum'); snd('stormCall', { rate: 1.3 }); yield .3;
         P.watch = function () { return boat.at(0, 9.7, 3.7, top); }; shot(function () { return boat.at(2.1, 2.5, 8.4, P0); }, function () { return boat.at(0, 7.6, 3.8, P1); }, 48); yield function (dt) { t += dt; crackle(dt); return t > .75; }; t = 0; face(P, { to: vane, side: .5, d: 1.9, h: -.28, up: .0, fov: 33, ride: .6 }); P.actor.face.mood = 'awe'; yield function (dt) { t += dt; crackle(dt); return t > .65; };
         // past her shoulder: all of it, into one lamp
         shot(rd(by(2.35, 1.50, 2.52)), function () { return P1.copy(P.cpos).setY(P.cpos.y + .45).addScaledVector(l, -.7); }, 32); yield .25;

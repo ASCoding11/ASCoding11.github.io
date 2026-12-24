@@ -85,7 +85,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   a bare position means exactly that place (give it `kit.pos` and everybody studies Kit's boots). Head, neck and eyes turn together, within what a neck can do.
 * **Films of people are made with three helpers** (`Lv.tools`, mine.js), so nobody has to be framed by hand: `face(m, {to, side, d, fov})` is the speaker from in
   front, a little to one side of whoever they look at, coming slowly nearer; it goes to the other side or closer when a wall is in the way, and with `ride` it takes
-  part in most of a boat's or a hover's up and down. `over(a, b)` looks over a's shoulder at b. `pair(a, b)` has both from the side. Keep one side of the line
+  part in most of a boat's or a hover's up and down. `point(m, to, sec, side)` stretches an arm out at something. `over(a, b)` looks over a's shoulder at b. `pair(a, b)` has both from the side. Keep one side of the line
   between two people through a whole conversation (`side` + for one means − for the other). The speaker's face is in the picture while they speak: `tests` cannot
   see that, so after changing a scene take a picture in the middle of every line and look at them all.
 * **A `tween` begun in a scene ends with it**: when the scene is skipped every one of them jumps to its end first, so nothing it moves may be thrown away before that.
@@ -95,6 +95,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   A mark on the display: give it the foe's own vector or `SR.Hud.seen(foe)`, never a copy. `tests/steps.js` finds whatever was forgotten: run it after adding something that moves.
 * **A scene's camera never goes under water** (cam.js): on a low shot it rides up over a passing wave. On a boat, place people by its real deck: the lifeboat's
   raised foredeck is at 2.1 m, its bow at 1.5 m, its side decks at 1.1 m.
+  Whoever stands on something that moves has `a.noFootIK = true` (`K.aboard` and the cage do it): their feet would look for ground far below, and they sank to the thighs.
 * **Kit's body in scenes** has poses of its own: `P.pose = 'ease'` (standing easy, feet apart), `'fall'` and `'jolt'`; `P.back` with `P.adrift` lays the body on its back in the
   air; `P.reach = {l, r: {p, w, fd, pm}}` puts a hand somewhere, fingers along `fd`, palm facing `pm` (`SR.Chars.handQ`); `P.tuck` folds the wings away and dims the lamp for
   somebody held in front of it. Whatever a scene sets beside `P.watch`, `P.gab` and `'ease'` it also has to put back.
@@ -144,9 +145,12 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   move the body pushes those springs (`FX`); it does not get another animation.
 * **A blow comes from somewhere** (`react` in bird.js): eight points of damage and more bend the body away from it, by one of four poses, for about .4 s.
   Thrown at more than 15 m/s it goes head over heels once (twice above 38 m/s) until the jets catch it. In the claw it struggles (`P.grip`), and a dead suit drags its feet.
-* **Weapons are made to be seen from behind.** The arm that fires is out to the side, clear of the helmet, and the flash at the hand is a small star with
-  needles, not a ball of light. The Big Light's camera stands well to the side (`beam` in cam.js); the beam widens on its way, lights the sea it
-  runs over (`along`) and boils it where it goes in. The last blow against the Breakwater is seen from beside the hero (`BW.fromSide`): the beam is locked on the lamp by then.
+* **Weapons are made to be seen from behind.** The arm that fires is out to the side, clear of the helmet, and the flash at the hand is a small star that is gone after
+  two or three frames, not a ball of light. A charged blast pushes a front of air ahead of it (`front` in bird.js). The Big Light's camera stands well to the side (`beam` in cam.js); the beam
+  leaves the lens thin and only widens some metres on (`beamShape`, `ramp`), has two bright threads wound round it (`threads`), and lights the sea it runs over with the sea's own
+  lamps (`along`; `unlit` takes them out again). The last blow against the Breakwater is seen from beside the hero (`BW.fromSide`): the beam is locked on the lamp by then.
+* **Light has a small hot heart and a wide faint shine.** A glow drawn as one disc is a solid ball that hides who stands in it; so is a halo. Both are drawn that way in fx.js (look 0, `F.halo`):
+  make them bigger or stronger only after looking at what is behind them. A shock front (look 4) is thin, torn and uneven: an even ring looks like a wire hoop.
 * **A broad beam is not a white bar.** Where one is broad in the picture (ribbon look 1 in fx.js: from the side in the last blow, near the eye) its light runs in
   streaks from its own deep colour to white-hot, two strands wind round it, and it covers the glow drawn under it, because added up it was flat white again.
   Far off it stays a white-hot line. It swells out of the lens over the first hand's breadth (`LENS`, `nr`, `out` in bird.js). The Breakwater's burning beam runs
@@ -156,6 +160,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   picture turns into the same even net. Close up the fine one tears holes into the others. No milky film over clean water, or it reads as plastic.
 * **A wave the giant sends out is the sea itself**: `SR.Water.rings([{x, z, r, h}])`, once a drawn frame, draws up to three rings with the sea's own surface, lace and light,
   standing up out of it. What it hits is decided elsewhere (breakwater.js); never lay a flat band over the water for a wave.
+* **Whoever is in the water is in the sea's own drawing.** `SR.Water.hug(list, figs, k)`, every drawn frame: up to eight round pieces of them where they come out of it (rings run out from
+  those, foam clings to them), and up to two people as the water mirrors them. `SR.Water.under(pos, colour, k)` is one light under the surface. Flat pictures of foam and rings laid on the sea stay at
+  the height they were born at: the next trough leaves them standing in the air, as a veil across a face. Both have to be put out again (`hug(null)`, `under(null)`; a new level does it too).
+* **Wet people are darker, not shinier**: `a.soak(k)`. Hair goes nearly black, and so does the hair that is painted on the skull (chars.js knows it by its colour).
 * **Every cloud is one picture** (`assets/fx/cloud.webp`, made by `tools/fx/cloud.py`): a square of cloud grown in three dimensions and lit from the right, the left, above, below
   and behind, one picture for each. `clLit` (`R.CLOUD_LIT` in render.js) mixes the five by where the light is, so the same picture is a fair-weather sky at home, the ceiling
   of the storm, the storm wall, the way through it and the eye, and lightning inside it shows its folds. The sky's own (`skyClouds`), the wall (`K.wall`, coast.js) and the
@@ -354,6 +362,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **The iron door takes blows from the first moment**, also while somebody is still talking about it.
 * **The Breakwater has a blind side.** It turns nearly as fast as anybody can fly round it, so whoever gets past its shoulder it loses for about
   five seconds (its masts are on its back); then it groans and swings round hard (`aimYaw`, `lost` and `swing` in breakwater.js).
+* **How big the Breakwater is, is one number**: `scale` in its constructor (2.3 in the fights, 2.1 in chapter 4's scenes; its lamp is 45 m above the sea). `this.z` is that size against the one
+  its distances were tuned for (1.7): every distance in metres is multiplied by it, and it takes its time by the square root of it (`quick`), turns and swings its beam slower by it. Bigger
+  without that is not bigger, only harder: its beam outran whoever kept a third further off.
 * **People are knocked out, never killed**: they slump, and the ones thrown into a wall slam into it, take more and slide down it
   (`rag.js`, `splat` in foes.js). Men out cold are cleared away once nobody is looking. They change to simpler or finer bodies with distance like
   everybody else.
