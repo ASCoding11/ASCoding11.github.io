@@ -675,5 +675,9 @@
 {"area": "downtown", "name": "The old post office over the painted lot, Vesey Street", "at": [512, 1.7, 5512, 30, 12]},
 {"area": "downtown", "name": "The footbridge over Trinity Place", "at": [668, 1.7, 5948, 20, 10]},
 {"area": "eastside", "name": "48th Street east of Third, stoops and trees", "at": [1290, 1.8, -248, 90, 10]},
+{"area": "downtown", "name": "Governors Island from the end of the world", "at": [1150, 8, 7160, 170, 0]},
+{"area": "midtown east", "name": "Roosevelt Island, the memorial park", "at": [2210, 40, -90, 8, -10]},
+{"area": "midtown east", "name": "Midtown over U Thant Island", "at": [2215, 12, 250, 300, -4]},
+{"area": "midtown east", "name": "Midtown from Gantry Park", "at": [2560, 4, -33, 270, 5]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
