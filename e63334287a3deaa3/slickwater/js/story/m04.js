@@ -54,7 +54,7 @@
         enter: function (mm) { K.patrol(true); K.meter(null); T.hush(); K.halt(mm.cars.tail); K.say(mm, 'guns', { do: { gun: function () { mm.gun = true; if (RP.Player && RP.Player.give) RP.Player.give(RP.G.player, 'corsa', 30); } } }); },
         check: function (mm) { return K.near(ROOF, 18) && (mm.gun || mm.said.guns); } },
 
-      { id: 'roof', text: 'Get Fenn off the roof', sub: 'Two guards on the stairs, two further up. The fuse box is by the trash cans.', at: function () { return K.spot('noodle.roof', ROOF, 12, 6); }, checkpoint: true,
+      { id: 'roof', text: 'Get Fenn off the roof', sub: 'Two guards on the stairs, more further up. The fuse box is by the trash cans.', at: function () { return K.spot('noodle.roof', ROOF, 12, 6); }, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { K.be('jonah', K.spot('noodle.door', ROOF, -14, 4)); if (RP.Player && RP.Player.give) RP.Player.give(RP.G.player, 'corsa', 30); } mm.shots = mm.shots || 0; mm.fenn = false; K.say(mm, 'stairs');
           mm.more = false; for (var i = 0; i < 2; i++) stair(mm, i); K.tank.on(mm); K.gone(mm, 'fenn'); K.halt(mm.cars.tail); K.gone(mm, 'pete');
@@ -75,7 +75,7 @@
         },
         check: function (mm, dt) {
           for (var k in mm.men) { var g = mm.men[k]; if (/^stair/.test(k) && !g.alive && !g.said) { g.said = true; K.bark('hurt'); } if (g.blind > 0) g.blind -= dt; }
-          if (!mm.more && !mm.fenn && K.up(mm, 'stair') === 0) { mm.more = true; T.hush(); K.bark('more'); [2, 3].forEach(function (i) { var g = stair(mm, i); if (g && RP.AI.alertGuard) RP.AI.alertGuard(g, RP.G.player.pos, false); }); }   // (two at a time: the others were eating)
+          if (!mm.more && !mm.fenn && K.up(mm, 'stair') === 0) { mm.more = true; T.hush(); K.bark('more'); (T.flag('named') ? [2, 3, 4] : [2, 3]).forEach(function (i) { var g = stair(mm, i); if (g && RP.AI.alertGuard) RP.AI.alertGuard(g, RP.G.player.pos, false); }); }   // (two at a time: the others were eating)
           return mm.fenn;
         } },
 

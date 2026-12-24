@@ -65,7 +65,7 @@
   function bye(mm) { var v = mm.cars.pete; if (!v || mm.bye) return; mm.bye = true; if (!v.dead) { K.once(mm, 'bye'); K.drive(mm, v, { to: 'pier36', speed: 13, wild: 0.2 }); } }
 
   K.mission({
-    id: 'borrowed-time', num: 1, title: 'Borrowed Time', kind: 'story', who: 'jonah', giver: 'odell', at: 'pier36', needs: [], pay: 400,
+    id: 'borrowed-time', num: 1, title: 'Borrowed Time', kind: 'story', who: 'jonah', giver: 'odell', at: 'pier36', needs: [], pay: 400, reward: function () { return T.flag('blamed') ? 300 : 400; },
     people: ['nell', 'nym22', 'odell'],
     blurb: "It is Walter's funeral, and he wanted one last ride in his own car. His car is in the tow pound.",
     clear: function (mm) { if (mm.tin) { RP.R.scene.remove(mm.tin); mm.tin = null; } },
@@ -89,12 +89,17 @@
 
       { id: 'patrol', text: 'Get away from City Patrol', sub: 'They are looking for a gray coupe. Get out of sight, or wash her on Allen Street.', at: null, checkpoint: true,
         enter: function (mm) {
-          back(mm, GATE); mm.washing = false; mm.hint = mm.t + 40; K.wanted({ level: 1, easy: true, car: { kind: 'coupe', color: DUST } }); K.say(mm, 'patrol'); K.mark(mm, 'wash', WASH, 'Car wash', 'wash');
+          back(mm, GATE); mm.washing = false; mm.hint = mm.t + 40; var to = T.flag('named') ? RP.PLACES.tompkins : T.flag('blamed') ? K.curb('garage') : {};   // (where Pete sent them)
+          mm.tells = to.x == null ? 25 : 0; mm.tellT = 5; K.wanted({ level: 1, easy: true, x: to.x, z: to.z, wait: to.x == null ? 0 : 20, car: { kind: 'coupe', color: DUST } }); K.say(mm, 'patrol'); K.mark(mm, 'wash', WASH, 'Car wash', 'wash');
         },
         check: function (mm, dt) {
           mind(mm, dt); var d = mm.cars.duchess; if (K.seen()) { mm.touched = true; K.bark('seen'); } if (mm.t > mm.hint) { mm.hint = mm.t + 35; K.bark('nag'); }
           if (!mm.washed && !mm.washing && K.in(d) && K.near(WASH, 7) && K.speed() < 5) {
             mm.washing = true; K.lock(true); K.say(mm, 'wash', { do: { wash: function () { mm.washed = true; K.paint(d, GREEN); K.forget('car'); RP.emit('scene', 'wash'); } }, then: function () { mm.washing = false; K.lock(false); } });
+          }
+          // nobody gave him a name, so he makes himself useful: he reads out where you are
+          if (mm.tells > 0 && !mm.washing && !mm.washed && K.heat() > 0) {
+            mm.tells -= dt; var P = RP.Police, h = RP.G.player.pos; if (P && P.where) { P.hid = 0; if ((mm.tellT -= dt) <= 0) { mm.tellT = 5; P.where.x = h.x; P.where.z = h.z; P.where.t = RP.G.time; } } K.bark('tells');
           }
           if (mm.washing || K.heat() > 0) return false; K.unmark(mm, 'wash'); if (!mm.washed) K.say(mm, 'lost'); return true;
         }, fail: wreck },
