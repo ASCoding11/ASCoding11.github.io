@@ -127,7 +127,7 @@
 }
 :root[data-theme="light"]:has(.hero){
   color-scheme:light;
-  --ground:#F4F4F1; --panel:#FFFFFF; --panel-2:#ECECE8; --ink:#101214; --ink-2:#565B62; --ink-3:#8A8F95; --line:#DEDED9;
+  --ground:#F4F4F1; --panel:#FFFFFF; --panel-2:#ECECE8; --ink:#101214; --ink-2:#565B62; --ink-3:#6A6F76; --line:#DEDED9;
   --red:#A3121B; --orange-hi:#D96C00;
   --accent:#B45309; --accent-ink:#FFFFFF;
   --wind:#60666F; --wind-slow:#8E0B12; --wind-fast:#E77500; --wind-a:.62; --wind-w:1.1;
@@ -166,6 +166,8 @@ body:has(.hero) footer{border-top:1px solid var(--line);margin-top:64px;padding-
 .hm-btn svg{width:17px;height:17px;flex:none}
 .hm-link{font:600 14px/1 var(--body);color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;border-bottom:1px solid var(--ink-3);padding-bottom:4px;transition:border-color .16s}
 .hm-link:hover{border-color:var(--ink)}
+/* touch: the logo and these links are one line tall, so their tap area reaches past them (nothing moves) */
+@media (pointer:coarse){.hm-link,.wordmark{position:relative}.hm-link::after,.wordmark::after{content:"";position:absolute;inset:-12px -6px}}
 :is(.hm-btn,.hm-link,.tabs button,.apps a,.bento a,.aero-ctl button):focus-visible{outline:2px solid var(--orange-hi);outline-offset:3px}
 
 /* ---------- hero: the whole first screen ----------

@@ -89,7 +89,8 @@ button.full{background:none;cursor:pointer}
 .full.go,.full.go:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .tip{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:18px;font-size:14px;line-height:1.45;color:var(--ink-2)}
 .tip b{color:var(--ink)}
-.tip button{margin-left:auto;flex:0 0 auto;background:none;border:0;color:var(--ink-2);font-size:20px;line-height:1;padding:0 2px;cursor:pointer}
+.tip button{margin-left:auto;flex:0 0 auto;background:none;border:0;color:var(--ink-2);font-size:20px;line-height:1;padding:0 2px;cursor:pointer;position:relative}
+.tip button::after{content:"";position:absolute;inset:-12px -14px}   /* a thumb-sized tap area round the × */
 /* Keep playing: the last game played, a tap away */
 .cont{display:flex;align-items:center;gap:12px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px;margin-bottom:22px;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .16s,transform .15s}
 .cont:hover{border-color:var(--ink-3)}
