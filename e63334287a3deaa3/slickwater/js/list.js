@@ -134,6 +134,7 @@
       city/landmarks/eastsiderows
       city/landmarks/eastsiderows2
       city/landmarks/chelseaplain
+      city/landmarks/mideast-plain
       city/landmarks/mideast-rows
       city/landmarks/midwest-rows
       city/landmarks/villages
@@ -245,6 +246,8 @@
       city/landmarks/eastsidefifth
       city/landmarks/chelseatalldata
       city/landmarks/chelseatall
+      city/landmarks/mideast-talldata
+      city/landmarks/mideast-tall
       city/landmarks/eastside-own
       city/landmarks/eastsidedoors
       city/landmarks/eastsidehospital
