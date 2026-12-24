@@ -42,7 +42,7 @@
     return { el: b, d: d, o: o, top: top, on: false, ring: b.querySelector('.rg circle'), text: b.querySelector('span'), k: -1, lab: d[2], hot: false };
   }
   function place() {
-    var w = innerWidth, h = innerHeight, k = M.clamp(Math.min(w, h) / 390, .84, 1.28); if (h < 340) k = Math.min(k, h / 360); N.k = k;
+    var w = innerWidth, h = innerHeight, k = M.clamp(Math.min(w, h) / 390, .84, 1.28); if (w < 2 || h < 2) return; if (h < 340) k = Math.min(k, h / 360); N.k = k;
     for (var s in sets) sets[s].forEach(function (b) { var d = b.d, z = Math.round(d[5] * k), e = b.el.style, edge = b.top ? 'top' : 'bottom'; e.width = e.height = z + 'px'; e.right = 'calc(env(safe-area-inset-right,0px) + ' + Math.round(d[3] * k - z / 2) + 'px)'; e[edge] = 'calc(env(safe-area-inset-' + edge + ',0px) + ' + Math.round(d[4] * k - z / 2) + 'px)'; e.fontSize = Math.max(11, 12.5 * k * (d[5] > 80 ? 1.1 : 1)).toFixed(1) + 'px'; });
     for (s in sets) sets[s].forEach(function (b) { var c = getComputedStyle(b.el), z = parseFloat(b.el.style.width) || 0; b.r = z / 2; b.x = w - (parseFloat(c.right) || 0) - b.r; b.y = b.top ? (parseFloat(c.top) || 0) + b.r : h - (parseFloat(c.bottom) || 0) - b.r; });   // (for over)
     // where the flier's buttons begin, for the gauges: from the left, and from the bottom (the browser knows how much a notch takes)

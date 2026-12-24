@@ -48,5 +48,7 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
   Poly Haven and others), taken in before the site's rule of 24 December 2026 that everything is built in code. By
   that rule they stay until an owner asks for a replacement, and no more are added.
 - **Tests** (`tests/README.md`): `tests/whole.js` plays the whole story from title to last end card by itself, on a
-  phone's screen too. Measured at Medium: up to about 60 draw calls and 390,000 triangles a frame. Not yet checked on
-  a real graphics card, on loudspeakers, on a real phone, or in Safari or Firefox.
+  phone's screen too; `tests/masher.js` presses anything at any time to find what stops it. Measured at Medium over
+  all five chapters: mostly about 50 draw calls and 250,000 triangles a frame, at most 144 (holding the lift) and
+  448,000 (chapter 4's square). Not yet checked on a real graphics card, on loudspeakers, on a real phone, or in
+  Safari or Firefox.

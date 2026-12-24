@@ -55,7 +55,7 @@
   };
   R.setQuality = function (name) { SR.settings.quality = name; SR.saveSettings(); location.reload(); };
   R.resize = function () {
-    var w = window.innerWidth, h = window.innerHeight; if (w === R.vw && h === R.vh) return;
+    var w = window.innerWidth, h = window.innerHeight; if (w < 2 || h < 2 || w === R.vw && h === R.vh) return;   // (a window that is put away can have no size at all: 0 divided by 0 would end up in everything)
     R.vw = w; R.vh = h; R.renderer.setSize(w, h, false); R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); SR.emit('resize', w, h);
   };
 

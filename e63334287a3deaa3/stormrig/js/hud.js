@@ -70,7 +70,7 @@
   H.bars = function (on) { if (root) root.classList.toggle('cine', !!on); };
 
   // ---------------------------------------------------------------- drawing
-  function size() { var w = window.innerWidth, h = window.innerHeight, s = Math.min(window.devicePixelRatio || 1, SR.R.q && SR.R.q.small ? 1.5 : 2); if (w === W && h === HH && s === S) return; W = w; HH = h; S = s; cv.width = Math.round(w * s); cv.height = Math.round(h * s); cv.style.width = w + 'px'; cv.style.height = h + 'px'; U = M.clamp(Math.min(w / 1280, h / 720), .62, 1.5); }
+  function size() { var w = window.innerWidth, h = window.innerHeight, s = Math.min(window.devicePixelRatio || 1, SR.R.q && SR.R.q.small ? 1.5 : 2); if (w < 2 || h < 2 || w === W && h === HH && s === S) return; W = w; HH = h; S = s; cv.width = Math.round(w * s); cv.height = Math.round(h * s); cv.style.width = w + 'px'; cv.style.height = h + 'px'; U = M.clamp(Math.min(w / 1280, h / 720), .62, 1.5); }
   function sub(d) { return Math.max(d * U, SR.touch ? 14 : 0); }   // how far under a figure its name stands
   function tall() { return HH > W * 1.2; }   // a phone held upright
   function col(c, a) { g.globalAlpha = Math.max(0, Math.min(1, a)); g.strokeStyle = g.fillStyle = c; }
