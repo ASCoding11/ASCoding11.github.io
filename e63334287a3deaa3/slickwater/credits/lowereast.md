@@ -42,3 +42,14 @@ Tried and dropped: storeys counted by the laser scan of 2017. Where a nomination
 - **The New Museum's second building** (opened March 2026): 174 feet, seven floors, folded laminated glass with a metal mesh in it, a stair where the two meet, a three-cornered forecourt (dezeen, New York YIMBY, metalocus, Architectural Record; read only). The ground it stands on follows from its neighbours' outlines. Where the folds lie is our estimate.
 - **Building sites** at 156 to 166 Bowery and 188 Grand Street: the laser scan (2017) and the aerial photo of 2024 (at the Bowery) still show houses, the City's lots call them vacant and its footprints have none. So a fence stands there. If the houses turn out to stand, this is the place to correct.
 - Searched with `tools/landmarks/chelsea-holes.py` over the whole part: 40 gaps over 45 m2. At 35 of them the City has no footprint within reach, at the other five the building is in the game already. Six were also looked at in the 2024 aerial photo; the rest were judged by the footprints alone.
+
+## West 14th to 23rd Street, Seventh Avenue to the river (`lowereastwest*.js`, `lowereaststoops*.js`)
+
+What the Chelsea files had left as ordinary walls: 223 private houses, about 380 tenements and lofts, 150 newer, larger or public buildings. Same method as above (`PART=west`), City lots 685 to 773.
+
+- **The stoops are measured**, not guessed (`tools/landmarks/lowereaststoops.py`): the laser scan of 2017 has about 40 points on a square metre, enough to see the steps climb to the door. Height, side and reach of each stoop come from it. Checked by eye on the numbers for a dozen houses; the seven houses of Cushman Row, which have stoops, were all found. A house where nothing was seen gets a door at the street: a stoop hidden by scaffolding, a hedge or a parked truck in 2017 would be missed. What was built or removed since is not in it.
+- The years in the City's lots are round guesses for most of these houses (1900, 1910, 1920), so whether a front is Greek Revival or Italianate follows from its height and stoop, and is often a guess. Shops, colours not seen from the air, cornices and window heads: worked out, as on the Lower East Side.
+- **Our Lady of Guadalupe**, 229 to 231 West 14th Street: row houses with a Spanish Baroque front of 1921 by Gustave Steinback (Wikipedia; Municipal Art Society). Its ornament is our own reading.
+- **The synagogue at 236 West 23rd Street**: a brick church, a synagogue since 1920 (Center for Jewish History's map of synagogues). No description of the front was found: gable, windows and doors are ours.
+- **The seminary's hall on Tenth Avenue** (1895, Charles C. Haight, red brick, Collegiate Gothic; Wikipedia's article on the hotel in it). Wings and roof from the City's model and the scan; gable window, dormers and doorway are ours.
+- Names of schools and the police station: the City's register of facilities and its lots.
