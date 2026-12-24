@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var T = THREE, M = RP.M, C = RP.Cars, X = RP.Doors = { v: null, open: 0, most: 1.08 }, U = null, kit = null, inner = {}, last = null, was = 0, side = 1, out = false;
-  X.can = function (v) { return !!(v && v.h && v.h.K && v.h.K.door && RP.Board); };
+  X.can = function (v) { return !!(v && !(v.bits >> 14 & 3) && v.h && v.h.K && v.h.K.door && RP.Board); };
 
   function inside(P, z, y) { var k = false; for (var i = 0, j = P.length - 1; i < P.length; j = i++) if (P[i][1] > y !== P[j][1] > y && z < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) k = !k; return k; }
   // how far out the car's skin is at (z, y) on its left, from the shape itself; 0: nothing there

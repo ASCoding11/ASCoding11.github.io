@@ -88,7 +88,7 @@
   (function () {
     var B = RP.Bridges, C = ['leCinna', 'leJade', 'lepBlue', 'leGilt'], N = ['LUCKY BAKERY', 'TELEPHONE CARDS', 'HERBS & TEA', 'GOOD LUCK GIFTS', 'NOODLES', 'BUS TICKETS', 'DRIED SEAFOOD', 'JADE & GOLD'];
     function vaults(fn) {
-      if (!B || !B.list) return; var W = B.list.filter(function (w) { var p = w.at(300); return Math.hypot(p.x - 1711, p.z - 4625) < 160; })[0]; if (!W) return; var P = B.posts(W, 90, 577, 17, 4.6), i, n = 0;
+      if (!B || !B.list) return; var W = B.list.filter(function (w) { var p = w.at(300); return Math.hypot(p.x - 1711, p.z - 4625) < 160; })[0]; if (!W) return; var P = B.posts(W, 197, 588, 17, 4.6), i, n = 0;   // (the arches js/city/eastriver.js draws)
       for (i = 1; i < P.length; i++) { var l = P[i] - P[i - 1], q = W.at((P[i] + P[i - 1]) / 2); if (l > 21 || Math.hypot(q.x - 1711, q.z - 4625) > 34) continue; var A = W.at(P[i - 1]), Z = W.at(P[i]); [-1, 1].forEach(function (m) { var u = W.p(m > 0 ? A : Z, m * (W.hw - 1.5)), v = W.p(m > 0 ? Z : A, m * (W.hw - 1.5)); fn([u[0], u[2]], [v[0], v[2]], Math.min(A.y, Z.y) - 1.2, n++); }); }
     }
     add('leVaults', 1711, 4625, 110, [], function (k) {

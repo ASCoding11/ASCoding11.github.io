@@ -469,7 +469,7 @@
     };
     gmesh = O.glass = new T.Mesh(g, m); gmesh.name = 'iron glass'; gmesh.frustumCulled = false; gmesh.receiveShadow = true; RP.R.scene.add(gmesh);
   }
-  var GLASS = [[S.HOURS, S.DYE, 'uniform mediump sampler2DArray tWin; flat varying vec4 gD; flat varying vec4 gE; flat varying vec4 gC; flat varying vec3 gN; varying vec3 gW; vec3 gEm;',
+  var GLASS = [[S.HOURS, S.DYE, S.GONE, 'uniform mediump sampler2DArray tWin; flat varying vec4 gD; flat varying vec4 gE; flat varying vec4 gC; flat varying vec3 gN; varying vec3 gW; vec3 gEm;',
     'float h11(float p){ p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }',
     'float cov(float x, float a, float b, float w){ return clamp((min(x + w * 0.5, b) - max(x - w * 0.5, a)) / w, 0.0, 1.0); }'].join('\n'),
     ['{ vec3 N = gN, Tn = vec3(N.z, 0.0, -N.x), P = cameraPosition + vFogDir, V = -vFogDir; V /= length(V); vec3 v = vec3(dot(V, Tn), V.y, max(dot(V, N), 0.02));',
@@ -479,10 +479,10 @@
       '  float leaf = min(0.92, hw * 0.55), ax = abs(e.x), post = way * max(cov(ax, leaf, leaf + 0.09, w.x), cov(e.y, 2.42, 2.52, w.y) * step(ax, leaf)), low = way * step(leaf + 0.05, ax) * cov(e.y, -1.0, 0.42, w.y), knob = way * cov(ax, 0.10, 0.13, w.x) * cov(e.y, 0.85, 1.45, w.y); pane *= 1.0 - low; if (way > 0.5) gl *= (1.0 - post) * (1.0 - step(ax, leaf) * step(e.y, 2.45) * max(cov(ax, -0.04, 0.04, w.x), cov(e.y, -1.0, 0.24, w.y))) * (1.0 - knob);',
       '  vec3 lc = mix(vec3(1.0, 0.82, 0.58), vec3(0.96, 0.97, 1.0), step(0.45, gE.z)), lit = lc * (0.20 * open + uHr.y * mix(0.08, 1.25, open)), sz = vec3(gD.w, 4.9, 8.0);',
       '  vec3 c = photo(vec2(clamp(q.x + hw + gD.z, 0.02, sz.x - 0.02), clamp(q.y + 0.5, 0.02, 4.8)), vec3(-v.x, -v.y, v.z), sz, gE.x, gE.z < 0.5 ? 1.0 : -1.0, lit);',
-      '  if (gE.w > 0.5 && gE.w < 1.5) c = mix(vec3(0.40, 0.27, 0.15), vec3(0.62, 0.62, 0.58), step(0.5, gE.z)) * (uSkyC * 0.30 + 0.02);',
+      '  float gone = uGoneN > 0 ? goneAt(P - V / v.z * 0.16) : 0.0; if (gE.w > 0.5 && gE.w < 1.5) c = gone > 0.5 ? vec3(0.02) * uSkyC : mix(vec3(0.40, 0.27, 0.15), vec3(0.62, 0.62, 0.58), step(0.5, gE.z)) * (uSkyC * 0.30 + 0.02);',
       '  else if (dsp > 0.5 && way * step(ax, leaf + 0.09) < 0.5) { vec2 g2 = q - v.xy / v.z * 0.42; g2.y -= way * 0.4; float s = (g2.x + hw + gD.z) / 3.0 + floor(gC.w * 7.0) * 0.37, fl = gC.w < 0.5 || dsp < 22.5 || dsp > 25.5 ? 1.0 : -1.0, y = (g2.y - 0.14) / 1.5; vec2 k = vec2(0.33333, -0.66667), dx = dFdx(gW.xy) * k, dy = dFdy(gW.xy) * k; vec3 l2 = uSkyC * 0.42 + 0.02 + lc * mix(0.05, mix(0.30, 1.05, uHr.y), open);',
       '    if (y < 0.0) c = vec3(0.60, 0.58, 0.54) * l2 * 0.8; else if (y < 1.0 && h11(floor(s) * 3.7 + gE.z * 91.0) > 0.25 && !(dsp == 26.0 && open < 0.5)) { float wd = altOf(dsp, gE.z, floor(s)); vec4 t = textureGrad(tWin, vec3(clamp(fract(s * fl), 0.002, 0.998), 1.0 - y, wd - 1.0), dx * vec2(fl, 1.0), dy * vec2(fl, 1.0)); c = mix(c, dye(t.rgb, vec2(clamp(fract(s * fl), 0.0, 1.0), y), wd, gE.z + 0.31 * floor(s)) * l2, t.a); } }',
-      '  float Fr = 0.05 + 0.95 * pow(1.0 - clamp(v.z, 0.0, 1.0), 5.0); vec3 m = cityMirror(P, reflect(-V, N), 0.0); gEm = pane * gl * mix(c, m, Fr); diffuseColor.rgb = mix(mix(ci * 0.5, vec3(0.035), pane), vec3(0.42, 0.33, 0.16), knob) * (1.0 - pane * gl); }'].join('\n')];
+      '  float Fr = 0.05 + 0.95 * pow(1.0 - clamp(v.z, 0.0, 1.0), 5.0); vec3 m = cityMirror(P, reflect(-V, N), 0.0); gEm = pane * gl * mix(c, m, Fr * (1.0 - gone)); diffuseColor.rgb = mix(mix(ci * 0.5, vec3(0.035), pane), vec3(0.42, 0.33, 0.16), knob) * (1.0 - pane * gl); }'].join('\n')];
 
   // ------------------------------------------------------------------ tile by tile, and by the hour
   var sets = O.sets = {}, jobs = [], slot = -1;

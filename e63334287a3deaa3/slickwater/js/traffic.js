@@ -404,6 +404,7 @@
     c.sp = Math.max(0, c.sp + c.a * dt); var ds = c.sp * dt; c.gap += (c.lead - c.sp) * dt; if (c.before && c.gap < 0.6 && ds > 0) { ds = Math.min(ds, Math.max(0, c.gap - 0.25)); if (c.gap < 0.35) c.sp = Math.min(c.sp, c.lead); }
     c.s += ds; c.went += ds;
     while (c.s > c.p.L && c.q.length > 1) { gone(c.p, c); c.s -= c.p.L; c.q.shift(); c.last = c.p; c.p = c.q[0]; c.p.cars.push(c); if (c.p.jump) { c.ox += c.p.jump.x; c.oz += c.p.jump.z; } if (c.p.kind !== 1) { c.halted = null; c.lineT = 1e9; } if (c.task && c.task.p !== c.p) { c.task = null; c.lt = 0; } }
+    if (c.s > c.p.L - 0.5 && c.q.length < 2 && !ways(c.p).length) c.out = true;   // (the edge of the map: it drives off it)
     if (c.s > c.p.L) { c.s = c.p.L; c.sp = 0; }
     if (c.holds.length && c.s > c.hl + 0.3) { for (var i = c.holds.length - 1; i >= 0; i--) if (c.q.indexOf(c.holds[i]) < 0) free(c, c.holds[i]); }
     var r = (0.05 + (c.lock || 0.3) * ds / Math.max(dt, 1e-3)) * dt, l0 = c.lat; if (c.p.kind === 1) c.lt = home(c); if (c.sp > 0.15 && !c.held) c.lat += M.clamp(c.lt - c.lat, -Math.min(r, 1.9 * dt), Math.min(r, 1.9 * dt)); place(c, dt, ds, ds > 1e-4 ? (c.lat - l0) / ds : 0);
@@ -459,7 +460,7 @@
   };
   X.fright = function (x, z, r) { for (var i = 0; i < cars.length; i++) { var c = cars[i], d = Math.hypot(c.x - x, c.z - z); if (d < r && !c.v.siren && c.fear <= 0) { c.fear = rnd(6, 14); if (c.task) { c.task = null; c.lt = 0; } c.from = { x: x, y: 0, z: z }; if (d < 14 && c.sp < 1 && Math.random() < 0.35) c.flee = rnd(0.3, 1.2); } } };
   X.hail = function (pos) {
-    var b = null, bd = 70; cars.forEach(function (c) { if (!c.cab || c.task || c.p.kind === 1 || c.st) return; var dx = pos.x - c.x, dz = pos.z - c.z, f = dx * c.fx + dz * c.fz, d = Math.hypot(dx, dz); if (f < 14 || d > bd || Math.abs(dx * c.fz - dz * c.fx) > 12 || c.s + f > c.p.stop - 4) return; bd = d; b = c; b.hs = c.s + f - 3; });
+    var b = null, bd = 70; cars.forEach(function (c) { if (!c.cab || c.task || c.p.kind === 1 || c.st) return; var dx = pos.x - c.x, dz = pos.z - c.z, f = dx * c.fx + dz * c.fz, d = Math.hypot(dx, dz); if (f < 14 || d > bd || Math.abs(dx * c.fz - dz * c.fx) > 16 || c.s + f > c.p.stop - 4) return; bd = d; b = c; b.hs = c.s + f - 3; });
     if (b) { if (b.p.rank !== b.p.of - 1) { shift(b, 1); } pullover(b, b.hs, 14, null, false); } return b && b.v;
   };
   var calms = {}; X.calm = function (id, x, z, r) { if (x == null) delete calms[id]; else calms[id] = { x: x, z: z, r: r }; };
@@ -546,7 +547,7 @@
   function leave(c) { drop(c); RP.Vehicles.remove(c.v); X.removed++; if (X.onRemove) X.onRemove(c); }
   function going(c, dt) {
     var v = c.v, f = G.focus, d = Math.hypot(c.x - f.x, c.z - f.z); c.near = d; v.ind = v.blink === 2 ? 2 : -(v.blink || 0); if (v.keep || v.mission) return; var seen = d < A.gone && X.sees(c.x, c.y + 1, c.z); c.off = seen ? 0 : c.off + dt;
-    if (d > A.gone || c.off > 5 && d > A.unseen || c.off > 2.5 && d > 25 && c.still > 14 || c.off > 6 && d > 60 && X.over > 0) { leave(c); if (X.over > 0) X.over--; }
+    if (d > A.gone || c.out && (d > 45 || !seen) || c.off > 5 && d > A.unseen || c.off > 2.5 && d > 25 && c.still > 14 || c.off > 6 && d > 60 && X.over > 0) { leave(c); if (X.over > 0) X.over--; }
   }
 
   // ------------------------------------------------------------------ the system

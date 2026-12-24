@@ -1,6 +1,6 @@
-// What stays behind (node tests/play.js tests/scars-check.js; PART=wall,glass,car,cost): holes by material, panes that crack and go, holes that ride with a car, tyres, cases, cost
+// What stays behind (node tests/play.js tests/scars-check.js; PART=wall,glass,iron,car,cost): holes by material, panes that crack and go, holes that ride with a car, tyres, cases, cost
 // (PART=cost on its own, with nothing else running: beside another check it shows spikes that are the machine's)
-const PART = (process.env.PART || 'wall,glass,car,cost').split(','), has = k => PART.includes(k);
+const PART = (process.env.PART || 'wall,glass,iron,car,cost').split(','), has = k => PART.includes(k);
 await ev(async () => { const R = __RP__; await R.start('new'); if (RP.Run.cur) RP.Run.quit(); await R.go(-883, 1912, -1.57); R.sim(30);
   window.X = { V: THREE.Vector3, run(n) { for (let i = 0; i < n; i++) { RP._noDraw = true; R.step(1); RP._noDraw = false; } }, live: () => { let n = 0; const m = new THREE.Matrix4(), I = RP.Scars.mesh; for (let i = 0; i < I.count; i++) { I.getMatrixAt(i, m); if (Math.abs(m.elements[0]) + Math.abs(m.elements[1]) + Math.abs(m.elements[2]) > 1e-6) n++; } return n; },
     fire(from, to, id) { const d = to.clone().sub(from).normalize(); RP.Combat.fire(RP.G.player, from, d, RP.Weapons.DEFS[id || 'corsa'], {}); },
@@ -20,6 +20,15 @@ if (has('glass')) for (const kind of ['shop', 'window']) {
   const q = await ev(kind => { const o = {}, h = X.h; X.fire(X.from, new X.V(h.x, h.y, h.z)); X.fire(X.from, new X.V(h.x, h.y, h.z)); sideV(X.eye, new X.V(h.x, h.y - 0.4, h.z), 14); o.broke = X.broke(); const n = X.live(); X.fire(X.from, new X.V(h.x, h.y, h.z)); o.through = X.live() === n; o.shards = RP.Scars.bits.count; return o; }, kind); await shot('mk-' + kind + '2');
   await ev(() => { X.run(110); sideV(X.eye, new X.V(X.h.x, Math.max(0.6, X.h.y - 0.9), X.h.z)); }); await shot('mk-' + kind + '3');
   log(JSON.stringify(q)); ok(kind + ': cracks, then goes, and shots pass through', q.broke >= 1 && q.through && q.shards > 4);
+  if (kind === 'shop') { const g = await ev(() => { const U = RP.Shopfront.U, F = RP.Facade.U, o = { n: U.uGoneN.value, linked: F.uGone === U.uGone, over: 0, seen: 0 }, p = RP.G.player.pos, q = {};
+    for (let r = -40; r < 40; r += 0.5) for (const yaw of [0, Math.PI]) { const h = RP.W.ray(p.x + r, 1.6, p.z, Math.sin(yaw), 0, Math.cos(yaw), 25); if (!h || !h.box || h.box.kind !== 'building') continue; const k = RP.Scars.pane(h.x, h.y, h.z, Math.sin(yaw), 0, Math.cos(yaw)); if (!k || !k.shop) continue; o.seen++; if (k.u < k.u0 || k.u > k.u1 || k.u1 - k.u0 < 0.15) o.over++; } return o; });
+    log(JSON.stringify(g)); ok('shop: papers, letters and tubes go with the pane', g.n >= 1 && g.linked); ok('shop: a pane ends at the door', !g.over && g.seen > 3); }
+}
+// SoHo: the glass between the iron columns (js/city/shops.js) is a mesh of its own
+if (has('iron')) {
+  const r = await ev(async () => { const R = __RP__, V = THREE.Vector3; RP.Clock.set(15.5); await R.go(747.8, 3837.8, 3.08); R.sim(40); const G = RP.Shops.glass.geometry, a = G.attributes.aP.data.array, p = RP.G.player.pos, o = { n: G.instanceCount, tried: 0, found: 0, far: 0, broke: 0, stay: 0 }, at = new V(); RP.on('broke', () => o.broke++);
+    for (let i = 0; i < G.instanceCount * 16; i += 16) { const nx = Math.sin(a[i + 3]), nz = Math.cos(a[i + 3]), x = a[i] + nz * a[i + 4] * 0.32, z = a[i + 2] - nx * a[i + 4] * 0.32, y = a[i + 1] + 1.3; if (Math.hypot(x - p.x, z - p.z) > 45) continue; const h = RP.W.ray(x + nx * 2, y, z + nz * 2, -nx, 0, -nz, 6); if (!h || !h.box || h.box.kind !== 'building') continue; o.tried++; const q = RP.Scars.pane(h.x, h.y, h.z, -nx, 0, -nz); if (!q || !q.shop) continue; o.found++; if (o.found > 8) continue; const b = o.broke; for (let k = 0; k < 3; k++) X.fire(new V(x + nx * 1.6, y, z + nz * 1.6), new V(x, y, z)); if (o.broke === b) o.stay++; const L = RP.Scars.last; } return o; });
+  log(JSON.stringify(r)); ok('SoHo: every shop window between the columns is glass', r.tried > 20 && r.found === r.tried); ok('SoHo: and goes at the third round', r.broke >= 8 && r.stay === 0);
 }
 if (has('car')) {
   const r = await ev(async () => { const o = {}, R = __RP__; await R.go(1010, 1700, 0); X.run(20); const p = RP.G.player, at = RP.Roads.snap(p.pos.x, p.pos.z), ty = Object.keys(RP.Vehicles.TYPES)[0], v = RP.Vehicles.spawn(ty, at.x, at.z, at.yaw, '#8a2f2b'); p.pos.set(v.pos.x + 12, v.pos.y, v.pos.z); X.run(30); const c = Math.cos(v.yaw), s = Math.sin(v.yaw), P = (x, y, z) => new X.V(v.pos.x + x * c + z * s, v.pos.y + y, v.pos.z - x * s + z * c), w = v.ty.wid / 2; X.P = P; X.v = v; const n0 = X.live(); let ms = 0;
