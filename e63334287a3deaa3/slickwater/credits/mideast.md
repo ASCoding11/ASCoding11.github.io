@@ -140,7 +140,7 @@ Ninth round: **whole bodies from the laser scan**, not only heights. 183 table t
 - **575 Madison** was missing: it had been taken for 432 Park's shops. Stepped, 25 floors, 1950 ([Skyscraper Center](https://www.skyscrapercenter.com/building/575-madison-avenue/11676), [PropertyShark](https://www.propertyshark.com/mason/Property/933287/575-Madison-Ave-New-York-NY-10022/), [Columbia University Libraries](https://dlc.library.columbia.edu/catalog/cul:9kd51c5cbc)). Its mass is measured; pale stone was seen in the photographs; window sizes and shop fronts are ours.
 - By hand from the scan: 432 Park's part on 57th Street, 550 Madison's lower back, the market under the slanted-roof tower on Lexington, the GM Building's base, 345 Park's low wing, the tower at 305 East 51st, 1 UN Plaza's low part, the Palace tower's crown, 500 Park Tower's east side, the store at Fifth and 50th; and, in other files, the United Nations' assembly hall and conference building, St Patrick's Cathedral (its roof stood 10 m too low; the rose window's and gallery's new heights are an estimate), the University Club, the store on Fifth at 58th, and the rooftop floors beside the tower over Grand Central.
 - 550 Madison's garden is narrower than before to make room for the tower's back; its width is an estimate, since the scan shows what stood there before it.
-- Still wrong: Grand Central's roof (its rim about 5 m too low, its middle 6 to 9 m too high), St Bartholomew's crossing (about 5 m too low), the United Nations library (seems about 6 m too high; the ground under it is uncertain). Row houses on the side streets are up to 3 m off, a few up to 6 m.
+- Row houses on the side streets are up to 3 m off, a few up to 6 m.
 
 Tenth round, after the City's rebuilt houses had been put half a metre further east and three quarters of a metre further downtown:
 
@@ -156,3 +156,25 @@ Tenth round, after the City's rebuilt houses had been put half a metre further e
 - New from the same sources: 52 Vanderbilt Avenue, 5 East 42nd, 485 Park. No photograph shows 5 East 42nd's street front well: its look is a guess from its year (1968).
 - About 115 towers have new outlines from the City's repaired model (roofs with a hole had lost a piece), each taken only where the laser scan agrees better with it than with the old one.
 - 2 Park Avenue's colours (muted brown brick, sand-coloured base on a dark granite foot, softer terracotta) after an open street photograph of March 2026 by jmapb on Panoramax (CC BY-SA 4.0), looked at only; no picture is in the game.
+
+## Thirteenth round: the American mission on First Avenue (mideast-mission.js)
+
+- 799 First Avenue used to stand here as a second glass tower. Its outline and heights now come from the laser scan of 2017 (NOAA data set 9306, public domain).
+- Rows, spacing and size of its windows, the joints and holes of the concrete, the round bay of steel shingles and the slope of the stone wall were measured in an open street photograph of 31 May 2024 by iragersh1 on [Panoramax](https://panoramax.openstreetmap.fr/) (CC BY-SA 4.0), after working out where it was taken from (`tools/photos/pairs.json`, number 14). No picture is in the game.
+- The same photo shows the grey metal and the white roof at the foot of One UN Plaza; the glass that hangs over the sidewalk of 44th Street follows the scan.
+- The sides the photo does not show (45th Street, the back) and the entrance are our guess: the scan only gives their shape.
+
+## Twelfth round
+
+- **625 Madison Avenue** (at 59th Street) came down in 2025, so the game shows a fenced, dug-up building site there instead of an empty plaza ([New York YIMBY](https://newyorkyimby.com/2025/12/demolition-complete-for-1264-foot-supertall-at-625-madison-avenue-in-midtown-east-manhattan.html), [Hush Street](https://hushstreet.com/625-madison-avenue/), and the public aerial photographs of 2024 and 2025). The hoarding and the crane are ours.
+- St Bartholomew's roofs, crossing and community house, and the United Nations library, by the City's model and the laser scan of 2017.
+- **Churches of the side streets**, which had been blank walls with pointed windows and no door (`mideast-faith.js`; bodies from the City's 3D model):
+  - St Agnes, 143 East 43rd: rebuilt in 1998 after the Gesù in Rome, with the brick towers of the older church beside it ([Wikipedia](https://en.wikipedia.org/wiki/St._Agnes_Church_(New_York_City))). The number and place of pilasters, niches and doors is ours.
+  - Holy Family, 315 East 47th: a windowless front of granite panels with crosses and a 43 m bell tower of aluminium ([Wikipedia](https://en.wikipedia.org/wiki/Church_of_the_Holy_Family_(Manhattan))), a garden beside it behind a fence ([a parish-by-parish blog of 2009](https://catholicmanhattan.blogspot.com/2009/09/72-church-of-holy-family.html)). The size of the panels, the entrance and the tower's open top are ours.
+  - The Swedish church, 5 East 48th: limestone, three bays between turrets, tall Gothic arches, a small balcony ([Daytonian in Manhattan](https://daytoninmanhattan.blogspot.com/2019/10/the-new-york-bible-society-svensky.html)); its bronze bow after a photograph by Kathleen Conklin (CC BY 2.0, Wikimedia Commons), looked at only. The street floor is ours.
+- An audit of the 808 houses still drawn by the City's tables, against the lot records (MapPLUTO): most agree; ten were wrong and are put right in `tools/city/fixes/mideast.json`. The fronts of 122 East 58th, 225 East 51st, 213 East 52nd and 153 East 48th are guesses: no open photograph shows them. 219 East 42nd's green glass front of 1963 is from an encyclopedia article only.
+
+## Fourteenth round: beside real street photographs
+
+- First Avenue from 54th to 60th Street, the arcade and vault of the Queensboro Bridge, the corner garden at 55th Street and the shop floors were compared with 29 open street photographs of 6 June 2015 by cquest; the houses along Sutton Place South with photographs of 31 May 2024 by motocultrice. All on [Panoramax](https://panoramax.openstreetmap.fr/) (CC BY-SA 4.0), looked at only: no picture is in the game. The garden's exact planting is ours.
+- 124 houses in the rows above 42nd Street have the back wings, courts and steps the laser scan of 2017 measured (`tools/landmarks/mideastshapes.py`).

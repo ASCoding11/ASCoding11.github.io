@@ -20,7 +20,7 @@ our own shape on the old shed's place, not the artwork that stands there; so is 
 
 The Reservoir's shore is the city map's own; its railing, stone edge and track are laid along it by our own script.
 
-Union Square's steps stand where the map has them; how high they rise is our guess.
+Union Square's steps stand where the map has them; the whole square's ground (`tools/parks/heights.py`), its terrace, walls and how high the steps rise are measured in NOAA's laser scan of New York of 2017 (data set 9306, public domain).
 
 The zoo's pool and colonnade stand on their true outlines; posts, trellis, rocks and sea lions are ours.
 
@@ -30,8 +30,14 @@ The beds under planes along the sides of Sara Roosevelt Park, its halls, the san
 
 The ferry terminal on Pier 11 is our own steel and glass shed on the place of the real one.
 
+The tilted field in Battery Park City: its ground, base and walls stand as measured in the same laser scan; cottage, stripes and planting are ours. The white canopy on Greenwich Avenue, the black steel on
+Maiden Lane, the ship at Coenties Slip, the globe and the rider in Liberty Park and everything on the lawns of the United Nations are our own shapes, of about the size the scan shows on
+each spot; none of the works that stand there is copied. Liberty Park's stairs to Greenwich Street are simpler and wider than the real ones.
+
 No picture, map or 3D data of Google was used.
 
 Heights and places of Belvedere Castle's terrace, hall, block, towers and pavilion: measured in NOAA's laser scan of New York of 2017 (data set 9306, public domain). The East River walk at 53rd to 60th Street was compared with open photos by motocultrice on Panoramax (CC BY-SA 4.0), looked at only; none is in the game.
 
 The East River walk's edges, its square and the bridge at 54th Street were read off New York's public air photographs of 2025. The Hudson greenway between 46th and 55th Street (its lines, its strip of granite blocks, the planted wall) was compared with open photos by motocultrice on Panoramax (May 2024, CC BY-SA 4.0), looked at only. The signs painted on the bicycle path are our own drawing.
+
+Bethesda Terrace's height, and the size, place and depth of the Memorial's two pools: measured in the same laser scan (NOAA, data set 9306, public domain).

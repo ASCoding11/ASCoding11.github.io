@@ -256,7 +256,9 @@ body.touch #speed{right:auto;left:calc(var(--l) - 8px);bottom:auto;top:calc(var(
 
 /* ---------- between places: the picture goes dark while the streets there come in */
 #fade{position:fixed;inset:0;z-index:25;background:#0a0d11;opacity:0;pointer-events:none;transition:opacity .35s} #fade.on{opacity:1;pointer-events:auto}
-#fade p{position:absolute;left:0;right:0;bottom:12vh;margin:0;text-align:center;font:600 15px/1.4 var(--f);color:var(--dim);opacity:0;transition:opacity .5s} #fade.slow p{opacity:1}
+#fade::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,13,17,.94),rgba(10,13,17,.35) 45%,rgba(10,13,17,.12)),url(load.webp) 80% 60%/cover;opacity:0;transition:opacity .5s} #fade>*{position:absolute;left:max(6vw,env(safe-area-inset-left));right:max(6vw,env(safe-area-inset-right));margin:0;opacity:0;transition:opacity .5s} #fade.slow::before,#fade.slow>*{opacity:1}
+#fade h2{bottom:calc(9vh + 58px);font:600 clamp(34px,5.4vw,84px)/1 Jost,sans-serif;color:#eef0ec} #fade p{bottom:calc(9vh + 18px);font:600 16px/1.4 var(--f);color:rgba(238,240,236,.86);font-variant-numeric:tabular-nums} #fade i{bottom:9vh;height:4px;right:auto;width:min(420px,88vw);background:rgba(238,240,236,.24);overflow:hidden} #fade b{display:block;height:100%;background:var(--hot,#ff9a3c);transform:scaleX(0);transform-origin:0 0;transition:transform .3s}
+@media (orientation:portrait){#fade::before{background:linear-gradient(0deg,rgba(10,13,17,.94),rgba(10,13,17,.35) 45%,rgba(10,13,17,.12)),url(load-up.webp) 50% 35%/cover}}
 
 /* ---------- the menus on phones */
 @media (max-width:760px) and (orientation:portrait){
@@ -416,3 +418,18 @@ body:not(.touch) #tel{height:min(606px,calc(100vh/var(--ui,1) - 40px));bottom:mi
 @media (min-width:761px) and (min-height:481px) and (max-height:600px){ .title p{display:none} }
 @media (max-height:640px){ body:not(.touch):has(#card.on) :is(#here,#place){opacity:0!important} }
 @media (min-width:761px) and (min-height:481px) and (max-height:700px){ #mapPick:has(#mpTurns:not(:empty):not([hidden])) #mpPic{display:none} body:not(.touch) #card{top:calc(var(--t) + min(212px,34vh))} }
+/* the phone in hand on a narrow screen: what would peep out half from behind it goes */
+@media (max-width:760px) and (orientation:portrait){ body.touch.phone :is(#speed,#radioBtn,#way){opacity:0;pointer-events:none} }
+/* the smallest phones: the title keeps its foot on the screen in Spanish as well */
+@media (max-width:375px) and (orientation:portrait){ .title .menu a.btn{font-size:16px} .title .menu .btn,.title .menu a.btn{min-height:44px} .title p{margin-top:10px;font-size:15px} .title{gap:1.8vh;left:28px;right:18px} }
+/* a phone on its side: Back and Done stand beside the title, so the list has the whole height. (Not while "Undo all changes" is there: too long) */
+@media (max-height:480px) and (min-width:700px){
+  body.touch .sheet.tall:not(:has(#ctlUsual:not([hidden]))){grid-template:auto minmax(0,1fr)/auto minmax(0,1fr) auto;column-gap:26px}
+  body.touch .sheet.tall:not(:has(#ctlUsual:not([hidden])))>.row{grid-area:1/3;margin:0 0 8px;flex-wrap:nowrap;align-self:center} body.touch .sheet.tall:not(:has(#ctlUsual:not([hidden])))>.row p:empty{display:none}
+  body.touch .sheet.tall:not(:has(#ctlUsual:not([hidden])))>.body{grid-area:2/1/3/-1;padding-top:4px}
+}
+/* somebody waits for an answer on a low screen: the goal, the street and the way make room for the answers until it is given */
+@media (max-height:520px){ body:has(#choice.on) :is(#objective,#meters,#way,#here,#place){opacity:0!important;transition-duration:.1s} }
+/* a small window with mouse and keys: answers and lines keep between the radar and the gauge */
+@media (max-width:1100px){ body:not(.touch):not(.phone) #choice{width:max(270px,min(520px,100vw - 520px))} body:not(.touch):not(.phone) #subs{width:max(270px,min(600px,100vw - 520px))} body:not(.touch) #choice button{font-size:17px} }
+body:has(#choice.on) #radioBtn{visibility:hidden}

@@ -375,7 +375,7 @@ function makeHide(G, p, tm) {
   const m = plain({ map: texGrain() }), me = new T.Mesh(MK.join(L), m); g.add(me); dead.push(m); me.castShadow = me.receiveShadow = cm.receiveShadow = true;
   if (roof) { // branches laid along the roof edge to break up its outline, dark against the sky
     const lt = texLeaf([p.bush, shadeHex(p.bush, -.05), shadeHex(p.ground.low, 0)], true), lm = foliage(lt, { cut: .45 }), C = new Cards(), r = MK.rand(3); lm.color.setRGB(.42, .42, .42); dead.push(lt, lm); for (let i = 0; i < 150; i++) { const a = (r() - .5) * 2 * A, [x, z] = at(a, rd + r() * .16), s = .05 + r() * .05, t = (r() - .5) * 1.4, dr = Math.pow(.5 + .5 * Math.sin(a * 5 + 1) * Math.sin(a * 11), 2) * .15; C.add([x, .71 + r() * .04 - r() * dr, z], [Math.cos(a) * s, t * .05, Math.sin(a) * s], [(r() - .5) * .08, -s * (1.4 + r()), (r() - .5) * .05], [.05, .05, .95, .95], [0, -1, 0, 2], .8, .012); } g.add(new T.Mesh(C.geo(), lm)); }
-  G.add(g); W.hide = g;
+  G.add(g); W.hide = g; W.roll = cm; if (LH.look) LH.look.hide(W);
 }
 W.update = function (dt) { FU.uTime.value += dt; };
 return W;

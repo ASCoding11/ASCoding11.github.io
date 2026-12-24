@@ -279,28 +279,6 @@
       k.solid(1708, 209.2, 32.8, 12.2, 0, 14); k.solid(1708.5, 209.2, 19, 5.6, 14, 17.8);
     }
   });
-  // the United States' mission across the avenue (2011), by the laser scan and open photos of 2024: a tower of bare pale concrete with the holes of its forms showing, blank to a
-  // third of its height, small square windows above; in its corner a round shaft of dark glass; along the street a wall of rough slate, and beside it a hall of curved glass under a long canopy
-  S('usmB', { kind: 0, tex: 'concrete', wall: '#c9c4b4', rough: 0.8, jw: 3.4, jh: 1.86, grit: 0.45 }); S('usmW', { kind: 1, bay: 2.88, fh: 3.72, w: 0.86, h: 0.98, sill: 1.35, n: 1, dep: 0.3, px: 1, py: 1, fr: 0.04, span: 0, tex: 'concrete', wall: '#c9c4b4', mu: '#5a6166', gl: '#6f8296', jw: 3.4, jh: 1.86, bl: 0.25, lit: 0.7, e: 0.2, grit: 0.45 });
-  S('usmS', { kind: 2, bay: 0.8, fh: 3.72, h: 0.8, w: 0.7, mw: 0.06, wall: '#50565f', sp: '#262c36', mu: '#60666e', tex: 'stucco', e: 0, grit: 0.2 }); S('usmR', { kind: 0, tex: 'stone', wall: '#8d9390', rough: 0.9, jw: 1.5, jh: 0.8, grit: 0.9 }); S('usmA', { kind: 0, tex: 'stucco', wall: '#aab0b4', rough: 0.4, metal: 0.4, jw: 0, jh: 0, grit: 0.15 });
-  S('usmG', { kind: 1, bay: 1.3, fh: 2.6, w: 1.26, h: 2.56, sill: 0.02, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.02, span: 0, tex: 'stucco', wall: '#98a1a4', mu: '#98a1a4', gl: '#8fa8ad', f0: 0.2, bl: 0, e: 0, metal: 0.3, rough: 0.3, lit: 1.3 });
-  L.add('usMission', {
-    x: 1616.9, z: 21, near: 160, high: 40, local: true, cut: [[1616.9, 21, 3]],
-    shell: function (k) {
-      var M = [1602.8, 9.6, 1628.8, 9.6, 1628.8, 24.2, 1620.9, 24.2, 1620.9, 32.4, 1604.3, 32.4, 1604.3, 25, 1602.8, 25], SH = [], WS = [], i, a, blank = function (i, x0, z0, x1, z1) { return Math.hypot(x1 - x0, z1 - z0) < 9 ? { s: 'usmB', plain: true } : null; };
-      for (i = 0; i <= 8; i++) { a = PI / 2 * i / 8; SH.push(1620.6 + Math.sin(PI / 2 - a) * 4.4, 23.9 + Math.sin(a) * 4.4); } SH.push(1620.6, 23.9); for (i = 0; i <= 8; i++) { a = PI * i / 8; WS.push(1603 - Math.sin(a) * 4, 25 - 15 * i / 8 + 0.0); }
-      k.prism(M, 0, 40.2, 'usmB', { plain: true }); k.prism(M, 40.2, 111, 'usmW', { fl: 19, each: blank }); k.cap(M, 111, 'gravel'); k.parapet(M, 111, 2.4, 'usmB'); k.prism(L.wound(SH), 9, 112.4, 'usmS', { top: 'usmA', sides: null }); k.prism(L.wound(WS), 9, 112.4, 'usmS', { top: 'usmA' }); k.prism([1610, 14.4, 1624.6, 14.4, 1624.6, 28.6, 1610, 28.6], 111, 119.4, 'usmA', { plain: true, top: 'gravel' });
-      var W = [1599.4, 1.6, 1634.4, 1.6, 1634.4, 23, 1599.4, 23]; k.prism(W, 0, 9.4, 'usmR', { plain: true, top: 'gravel' }); k.prism([1599.4, 23, 1621, 23, 1621, 36.4, 1599.4, 36.4], 0, 9.4, 'usmR', { plain: true, top: 'gravel' });
-      var G = [1621, 23, 1634.4, 23], n = 10; for (i = 0; i <= n; i++) { a = i / n; G.push(1634.4 + Math.sin(a * PI) * 2.6, 23 + 13.4 * a); } G.push(1621, 36.4); k.prism(G, 0, 9.4, 'usmG', { t: 0.4 }); k.prism(L.grow(G, 0.18), 9.4, 10.6, 'usmA', { plain: true, top: 'usmA' });
-      k.solid(1615.8, 17, 13, 7.4, 0, 113); k.solid(1612.6, 28.3, 8.3, 4.2, 0, 113); k.solid(1622.6, 26, 2, 1.9, 0, 112); k.solid(1601, 17.5, 1.8, 7, 0, 112); k.solid(1616.9, 12.3, 17.5, 10.7, 0, 9.4); k.solid(1617.7, 29.7, 18.3, 6.7, 0, 10.4);
-    },
-    detail: function (k) {
-      // the canopy with its name, the mast in front, the round porch below
-      k.box(1637.2, 29.7, 6.4, 16, 4.3, 5.3, 'usmA', { plain: true, top: 'usmA', under: true }); k.at(1640.4, 29.7, PI / 2); k.letters('UNITED STATES MISSION', 0, 4.86, 0.05, 0.4, 'usmS', { r: 0.5 }); k.letters('TO THE UNITED NATIONS', 0, 4.4, 0.05, 0.32, 'usmS', { r: 0.5 }); k.at();
-      k.lathe(1639.2, 22.6, [[0.34, 0], [0.32, 6], [0.2, 16], [0.08, 22], [0, 22.1]], 10, 'usmA'); k.solid(1639.2, 22.6, 0.3, 0.3, 0, 8); flag(k, 1639.3, 19.4, 22.6, 4); k.lathe(1637.2, 27.4, [[1.5, 0.15], [1.5, 3.4], [0, 3.4]], 16, 'marbleP'); k.solid(1637.2, 27.4, 1.3, 1.3, 0, 3.4);
-      k.at(1638.72, 27.4, PI / 2); k.quad([-0.6, 0.15, 0.02], [0.6, 0.15, 0.02], [0.6, 2.4, 0.02], [-0.6, 2.4, 0.02], 'usmS'); k.at();
-    }
-  });
   S('unGrand', { kind: 1, bay: 3.2, fh: 20, w: 2.6, h: 18, sill: 0.6, n: 1, dep: 0.5, px: 1, py: 8, fr: 0.08, span: 0, tex: 'stucco', wall: '#dcd7cb', mu: '#8d9690', bl: 0, lit: 2, e: 0.8, gl: '#cfe6dd' });
 
   // ------------------------------------------------------------------ Hale Meridian, 57th Street: ours by name; it stands for 111 West 57th (2021), 435 m on a foot 19 m wide.

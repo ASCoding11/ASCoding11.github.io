@@ -42,3 +42,13 @@ Look at it: `PAGE=rooms.html node tests/shot.js "room=garage&q=medium&reach=60" 
 **Doors that aren't on hinges.** A part of kind `slide` moves `dx` metres along the room's x when its `want` is 1 (lift doors). Any part may have a `rate`: how much of its way it goes in a second (a vault door: .45).
 
 **Several openings in one wall.** A room may have a second front (`R.side`), in the same wall or another; rooms beside each other in one wall share its cut. `RP.Rooms.front(x, z)` says whether a stretch of wall belongs to a room: the city hangs no awning or canopy of its own there, and a shop front shouldn't be put there either.
+
+## The everyday shops
+
+Pizza, grocery, laundromat, coffee, barber, second-hand books, pharmacy, bar, and one kind each for Chinatown (bakery), the Village (records) and the Garment District (buttons): 150-odd places from eleven packs. Each kind is one file in `rooms/` on the shell in `corner.py` (a front with four signs, a back room with a door, the cash box); `js/rooms/corner.js` says what each sells, who stands there, and puts them all on the map (`MAP`: the signs in the same order as in the Python file).
+
+**Where they stand** is worked out, not typed: `node tools/rooms/sites.js cuts.json` writes `js/rooms/corners.js`. Each takes the place of a shop of its kind that the city has there anyway. `cuts.json` is `Object.values(RP.City.cuts)` of a running game, so take a fresh one after new hand-made houses come in. A place that still fits stays where it was; `new` as a last word starts afresh. A kind with a box of ground as the last entry of its line in `PACKS` stays in that neighbourhood, takes over any shop named there and may stand nearer to other rooms (`OWN`). Nothing is put past the middle of the East River: the bridges are shut.
+
+**A new kind:** the Python file, a line in `PACKS` in `sites.js`, one in `KIND` and one in `MAP` in `corner.js`, the Spanish in `js/es/rooms.js`. Then `bake.py`, `sites.js`, `spots.py`, `node tools/story/points.js`, `credits.py`.
+
+**Check:** `tests/rooms-corner.js` walks from the street to the counter and the back room and out (`ONLY=slice3,cafe2`, `PART=0/2`), and says 'a hand-made house stands there' where one clears its ground only when you come near: put that place in `NEAR` in `sites.js`. `tests/rooms-counter.js` buys, steals and robs. `tests/rooms-map.js` finds them on the map.

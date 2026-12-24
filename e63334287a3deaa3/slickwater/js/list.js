@@ -44,6 +44,7 @@
       city/shapes
       city/trees
       city/notrees
+      city/flat
       city/furniture
       city/subway
       city/records
@@ -66,6 +67,7 @@
       city/parks/corners
       city/parks/downtown
       city/parks/village
+      city/parks/pieces
       city/parks/pocket
       city/parks/little
       city/parks/highline
@@ -118,6 +120,7 @@
       city/landmarks/chelsea-more
       city/landmarks/villagekit
       city/landmarks/villagehouse
+      city/landmarks/villagestoops
       city/landmarks/villageparts
       city/landmarks/villagedata
       city/landmarks/villageironfloors
@@ -129,16 +132,19 @@
       city/landmarks/villageplain
       city/landmarks/villageplainwest
       city/landmarks/eastsiderows
+      city/landmarks/chelseaplain
       city/landmarks/mideast-rows
       city/landmarks/midwest-rows
       city/landmarks/villages
       city/landmarks/villageswest
+      city/landmarks/fdr
       city/landmarks/villageseast
       city/landmarks/chelsearows
       city/landmarks/chelsea-houses
       city/landmarks/chelsealofts
       city/landmarks/chelsearest
       city/landmarks/villageblocksdata
+      city/landmarks/villagebigdata
       city/landmarks/villagecolours
       city/landmarks/midwest-blocks
       city/landmarks/midwest13
@@ -155,6 +161,8 @@
       city/landmarks/midwest-public
       city/landmarks/midwest11
       city/landmarks/midwest12
+      city/landmarks/arena
+      city/landmarks/mideast-mission
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
       city/landmarks/chelsea-soho2
@@ -170,9 +178,14 @@
       city/landmarks/villagesown
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
+      city/landmarks/villagebig
+      city/landmarks/villagesfinish
       city/landmarks/chelsea-own
       city/landmarks/chelsea-tall
       city/landmarks/chelsea-found
+      city/landmarks/chelsea-churches
+      city/landmarks/chelsea-schools
+      city/landmarks/chelseapublic
       city/landmarks/chelsearoofs
       city/landmarks/chelsea-roofs
       city/landmarks/villagesmarks
@@ -183,17 +196,22 @@
       city/landmarks/civic
       city/landmarks/downtownrows
       city/landmarks/sohorows
+      city/landmarks/downtownside
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
       city/landmarks/downtownmore
       city/landmarks/downtowntowers
       city/landmarks/timessquare-avenues
       city/landmarks/sixthavenue
+      city/landmarks/sidestreets
+      city/landmarks/garment
       city/landmarks/fultonstreet
       city/landmarks/downtownplaces
       city/landmarks/downtownbway
       city/landmarks/downtowncourts
       city/landmarks/downtownwest
+      city/landmarks/downtownoffice
+      city/landmarks/libertyplaza
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
@@ -207,17 +225,30 @@
       city/landmarks/mideast-first
       city/landmarks/mideast-lex2
       city/landmarks/lowereastdata
+      city/landmarks/lowereastwest
       city/landmarks/lowereast
       city/landmarks/lowereastown
       city/landmarks/lowereastchurch
+      city/landmarks/lowereastnewdata
+      city/landmarks/lowereastwestnew
+      city/landmarks/lowereastnew
+      city/landmarks/lowereaststoopsdata
+      city/landmarks/lowereaststoops
+      city/landmarks/lowereastwesthand
+      city/landmarks/lowereastsite
       city/landmarks/eastsidedata
       city/landmarks/eastsidedata2
       city/landmarks/eastsidebays
       city/landmarks/eastside
+      city/landmarks/eastsideshapes
       city/landmarks/eastsidetowers
       city/landmarks/eastsidelofts
+      city/landmarks/chelseatalldata
+      city/landmarks/chelseatall
       city/landmarks/eastside-own
+      city/landmarks/eastsidedoors
       city/landmarks/mideast-corners
+      city/landmarks/mideast-faith
       city/landmarks/walls`,
 
     sound: `
@@ -225,6 +256,8 @@
       audio
       citysound
       placesound
+      nearsound
+      signature
       passers
       motor
       music
@@ -250,6 +283,7 @@
       vehicles
       parked
       doors
+      loose
       boats
       helis
       tops
@@ -350,6 +384,7 @@
       city/riverside
       city/edges
       city/play
+      city/wayout
       es/yards`,
 
     story: `
@@ -382,6 +417,7 @@
       story/lines/bounties
       story/lines/favours
       story/lines/strangers
+      story/lines/papers
       story/kit
       story/points
       story/tower
@@ -414,6 +450,7 @@
       story/bounties
       story/favours
       story/strangers
+      story/papers
       story/street
       story/recap
       es/story`,

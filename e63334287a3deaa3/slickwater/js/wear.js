@@ -92,6 +92,9 @@
     c.customProgramCacheKey = function () { return m.customProgramCacheKey() + '-hat'; }; return (HAIRS[k] = c);
   }
 
+  // looks nobody is born with (C.readyLooks in chars.js has them built before they are seen)
+  C.also = function (o) { return /^Hair/.test(o.name) ? [hairOf(o.material, { at: { y: 9 }, line: 0 }, 'hat')] : o.name === 'LOD1' ? [cloth('#223344')] : []; };
+
   // ------------------------------------------------------------------ glasses you can see through
   function glasses(a) {
     var f = fit(a.body), k = a.body + 'glasses'; if (!GEO[k]) {
@@ -143,9 +146,10 @@
     }
     g.setAttribute('skinIndex', new T.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new T.BufferAttribute(sw, 4)); return (GEO[k] = g);
   }
+  function cloth(hex) { var m = new T.MeshStandardMaterial({ color: RP.col(hex), vertexColors: true, roughness: 0.86, metalness: 0, side: T.DoubleSide }); m.onBeforeCompile = function () {}; m.customProgramCacheKey = function () { return 'gb-pack'; }; return RP.Through.on(m); }
   AP.backpack = function (hex) {
     if ((this._packHex || null) === (hex || null)) return; this._packHex = hex || null; if (this._pack) { this._pack.parent && this._pack.parent.remove(this._pack); this._pack = null; } if (!hex || !C.template(this.body) || !this.bones.spine_03) return; var on = null; this.model.traverse(function (q) { if (!on && q.isSkinnedMesh && !/^(Hair|Face|Eye|Mask|Pack)/.test(q.name)) on = q; }); if (!on) return;
-    packMat = packMat || {}; var g = packGeo(this.body), m = this._pack = new T.SkinnedMesh(g, packMat[hex] || (packMat[hex] = new T.MeshStandardMaterial({ color: RP.col(hex), vertexColors: true, roughness: 0.86, metalness: 0, side: T.DoubleSide }))); m.name = 'Pack'; m.bind(on.skeleton, on.bindMatrix); m.frustumCulled = false; m.position.copy(on.position); m.quaternion.copy(on.quaternion); m.scale.copy(on.scale); m.castShadow = m.receiveShadow = true; on.parent.add(m);
+    packMat = packMat || {}; var g = packGeo(this.body), m = this._pack = new T.SkinnedMesh(g, packMat[hex] || (packMat[hex] = cloth(hex))); m.name = 'Pack'; m.bind(on.skeleton, on.bindMatrix); m.frustumCulled = false; m.position.copy(on.position); m.quaternion.copy(on.quaternion); m.scale.copy(on.scale); m.castShadow = m.receiveShadow = true; on.parent.add(m);
   };
 
   // ------------------------------------------------------------------ on and off

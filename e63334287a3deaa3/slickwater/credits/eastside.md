@@ -50,6 +50,25 @@ What was still ordinary there: 244 bigger buildings (`eastsidelofts.js`, outline
 - The landmark report on Madison Square North (LP-2094) was read; none of the houses still missing here stands in it.
 - About 38 schools, churches and other public buildings among the low ones were left out and are still ordinary.
 
+## Gaps in the City's outlines (`tools/landmarks/chelsea-holes.py`, December 2026)
+
+- The scan of 2017 shows 95 patches between 14th and 42nd Street, Fifth Avenue and the river, where the game has no house. Most are ramps of the F.D.R. Drive, sheds and sidewalk bridges. The bigger ones were looked at in the aerial photos up to 2024 and in the City's tax lots of 2026.
+- **Cleared lots:** 329 E 22, 205-213 E 38 with 579 Third, 335 Fifth and 120-124 Lexington had houses in the scan. The tax lots now call them vacant (120 Lexington: a new house, to be finished 2027 or 2028). A green construction fence stands there; that it is a fence, and green, is a guess.
+- **38 Gramercy Park East** (`esGramercy38`): topped out in 2026, 12 floors on the park and about 20 on Third Avenue, limestone and warm gray brick, from search summaries of 6sqft.com, traded.co and credaily.com. Where the two parts meet and the heights in metres are reckoned.
+- **585 Third** (`esThird585`): outline and height from the scan; the face is a guess.
+- 45 E 33, 160 Madison and 10 E 15 had feet too high or a front too far back in the City's model; corrected to the scan.
+
+## Towers corrected in December 2026
+
+- **501 and 511 Third** follow the aerial photo of 2024 (NAIP, USDA, public domain): the white walls, the strips of windows, the terrace at about 25 m and the east wing's steps. The hanging glass rooms of 501 on Third Avenue show in the photo and eastlight.com describes them; how high each starts and ends is estimated. The avenue fronts can't be seen in any flight and are judged.
+- **34 E 35:** 191 feet, fieldcondition.com. **201 E 23** (brick, loggias: fieldcondition.com, profilenewyork.com), **350 E 18** (pale brick, bronze, curved glass corner, balconies above: nyrej.com, commercialobserver.com), **38 Gramercy Park East** (two parts, stepped toward the park: 6sqft.com): which floors and where is judged. No description was found of 538 Third.
+- **Tudor City, Washington Irving school, 332 E 20, 242 E 25, 152 E 34, 299 Madison:** heights and steps from the laser scan of 2017.
+- **512 low houses** in `mideast-rows.js` and `eastsiderows.js` got their measured back wings and steps from `tools/landmarks/eastside/shapes.py`.
+
+## Hospitals and the cinema (`eastsidedoors.js`)
+
+The names of Bellevue and the veterans' hospital are the real ones; the private hospital and the cinema on Kips Bay Plaza have names of ours. The canopies, the lettering, the ambulances and exactly where each door is are judged, not taken from photos: none with an open licence was found.
+
 ## How sure the looks are
 
 (This is about character; for colour and balconies the two measurements above come first.)
@@ -58,10 +77,15 @@ What was still ordinary there: 244 bigger buildings (`eastsidelofts.js`, outline
   560 Third, 45, 64 and 77 Park, 630 First, 415 E 37, 155 E 34, 200 Madison, 10 Park, 604 Second, 400 E 35, 151 E 31, 200 E 32, the N.Y.U. hospital blocks, 516 and 520 First, 430 E 29,
   Kips Bay Court, the Phipps houses, East Midtown Plaza, the V.A. hospital, 141 E 25, 149 E 23, 340 and 300 E 23, 381 Second, 205 E 20, 305 Second, Beth Israel, 38 Irving Place, 17 Lexington.
 - **A fair guess from age, use and height (white, red or beige brick for the houses of 1950 to 1975, brown for the seventies, stone and brick for the twenties):** all the others in `eastsidetowers.js`.
-- **Newest houses (729 Second, 34th at Second, 350 E 18, 250 E 25, 397 Third, 150 E 23, 234 E 23, 16 and 23 E 39, 210 E 39):** no description found or looked for; a plain modern front stands there.
-- **From published descriptions, no picture used:** 200 E 20 (bronze-coloured front; its curved glass corner is NOT made, ours is square), 200 E 21 (grey masonry grid, steps back above the 14th and 17th floor; how far is a guess),
-  591 Third (tan brick, big casement windows; it was dark metal here before, which was wrong), 201 E 23 (red brick; its arched windows, terraces and loggias are NOT made), 538 Third (grey glazed brick; its stacked balconies are
-  not made), 250 E 21 (limestone; the mansard roofs are not made), 766 Second (light stone, recessed windows), 511 Third (glass, white panels, upright fins; its balconies and eight-storey foot are not made), 165 Lexington (pale
+- **Newest houses:** nothing describing the outside was found for 729 Second, 397 Third, 23 E 39 and the one on Second at 34th: a plain modern front stands there.
+- **Newest houses after published descriptions, no picture used** (`eastsideshapes.js`, `eastsidetowers.js`): 150 E 23 (pale stone and glass, the upper floors lean back in facets; from which floor and how is a guess), 234 E 23 (red brick, grid of metal
+  casements), 250 E 25 (brick and bronze, round corner, banded; the red of the brick and the radius are guesses), 350 E 18 (pale long brick, bronze windows, round corner, top set back; the City measured it half built, so 41 m for 13 floors is reckoned; its arched
+  windows and bronze lattice are NOT made), 210 E 39 (terracotta and cement panels, all glass above the 14th floor; the colour is a guess), 16 E 39 (glass and white metal panels), 201 E 23 (hand-laid red brick, cast stone, arches, uneven setbacks: at which floors is
+  a guess, its loggias are not made), 200 E 20 (its round glass corner is made now, the radius a guess), 250 E 21 (a slate mansard over the top two floors, dormers guessed). From search summaries of fieldcondition.com, 6sqft.com, naftaligroup.com, profilenewyork.com,
+  theroeblingteam.com, nyrej.com, commercialobserver.com and newempire.com; three of the pages were read, the others only in the search's summary.
+- **From published descriptions, no picture used:** 200 E 20 (bronze-coloured front), 200 E 21 (grey masonry grid, steps back above the 14th and 17th floor; how far is a guess),
+  591 Third (tan brick, big casement windows; it was dark metal here before, which was wrong), 538 Third (grey glazed brick; its stacked balconies are
+  not made), 250 E 21 (limestone), 766 Second (light stone, recessed windows), 511 Third (glass, white panels, upright fins; its balconies and eight-storey foot are not made), 165 Lexington (pale
   cast masonry), 181 E 28 (pale limestone, narrow balconies: where they hang is a guess), 34-38 E 35 (bronze-coloured metal; the City measured it half built, so 64 m for its 18 floors is reckoned, and its setbacks are missing),
   501 Third (all glass; its overhanging parts are not made), 368 Third (glass, pale metal grid, bronze accents). From search summaries of cityrealty.com, newyorkyimby.com, bkskarch.com, fieldcondition.com, profilenewyork.com and bldup.com; the pages themselves were not opened.
 - **The 150 middling houses and the ten small ones at the end of the table:** a fair guess, one and all, except the inn at 56 Irving Place (two plain fronts of 1834, steps, no sign) and 167 Third (the City's

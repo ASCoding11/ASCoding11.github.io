@@ -25,3 +25,31 @@ Tried and dropped: storeys counted by the laser scan of 2017. Where a nomination
 - **Kitchen supply and lamp shops on the Bowery**: that the trades stood there, supply from Houston down and lamps from Delancey to Grand, is common knowledge; which house has which shop today isn't in the City's register, so the 18 houses and all names are ours.
 - **Temple houses**: which old houses belong to Buddhist or Taoist congregations is read from the owners' names in the City's tax lots (PLUTO, NYC Open Data, `ownername`). The names on the signs are ours, the fronts are our own design and not those of the real halls. The two characters say "Buddhist temple". Left as plain buildings: 245 Canal, 152 Henry and 22 Chatham Square, which the house builder can't draw well.
 - **River estates** (`tools/city/fixes/lowereast.json`): one brick for each estate, the one most like the walls in the government's aerial photographs (USDA NAIP, public domain, `tools/looks/seen.txt`); floors worked out from the scanned height at 2.67 m each. Riis (pale pinkish tan) is clear in all 19 buildings, Vladeck, Wald and LaGuardia in most; Baruch, Smith and Rutgers lean one way; Gompers rests on one reading. No balconies: from memory, not from a source.
+
+## What stands between the tenements (`lowereastnew.js`)
+
+515 parts of newer, larger or public buildings: schools, firehouses, flats from the fifties on, condominiums, glass houses, hotels, low shops, garages, big lofts, and the smaller churches and synagogues.
+
+- **Measured**: outline, setbacks and height (the City's model as corrected by NOAA's laser scan of 2017), the wall's colour and material (aerial photographs of the USDA), kind of building, year and floors (MapPLUTO).
+- **Real names** of public schools, firehouses, the police station and the museums: the City's *Facilities Database* (NYC Open Data ji82-xba5), by lot.
+- **Guessed**: everything a photograph of the front would tell: how the windows are grouped, lobbies, canopies, doors, fire stairs, flags, hedges. They follow the kind and the year only. No street photograph was used. All hotel names are ours, and no real hotel's.
+- **Houses of worship** (same file, the table `PRAY`): the Allen Street church was a public bath of 1905 by York & Sawyer with a limestone front and shells on it (6tocelebrate.org, the Tenement Museum's blog, read only); St Joseph's two towers stand where the laser scan has them, that they are domed is from its history on Wikipedia.
+  Names of the congregations: the owners in MapPLUTO. All other doors, windows, gables and signs are our reading of year, size and shape; nobody has compared them with a photograph.
+
+## Old trades, and what was missing (`lowereast.js`, `lowereastsite.js`)
+
+- **Old trades**: pickles from the barrel at 49 Essex Street (an NBC News walk through the quarter), underwear at 73 Orchard Street (JTA, 2023), candy at 108 Rivington, knishes at 137 East Houston (general knowledge). The leather, suit, tailor, hat, linen, bialy and prayer-book shops are right for their street only; the house is our choice. All names are ours.
+- **The New Museum's second building** (opened March 2026): 174 feet, seven floors, folded laminated glass with a metal mesh in it, a stair where the two meet, a three-cornered forecourt (dezeen, New York YIMBY, metalocus, Architectural Record; read only). The ground it stands on follows from its neighbours' outlines. Where the folds lie is our estimate.
+- **Building sites** at 156 to 166 Bowery and 188 Grand Street: the laser scan (2017) and the aerial photo of 2024 (at the Bowery) still show houses, the City's lots call them vacant and its footprints have none. So a fence stands there. If the houses turn out to stand, this is the place to correct.
+- Searched with `tools/landmarks/chelsea-holes.py` over the whole part: 40 gaps over 45 m2. At 35 of them the City has no footprint within reach, at the other five the building is in the game already. Six were also looked at in the 2024 aerial photo; the rest were judged by the footprints alone.
+
+## West 14th to 23rd Street, Seventh Avenue to the river (`lowereastwest*.js`, `lowereaststoops*.js`)
+
+What the Chelsea files had left as ordinary walls: 223 private houses, about 380 tenements and lofts, 150 newer, larger or public buildings. Same method as above (`PART=west`), City lots 685 to 773.
+
+- **The stoops are measured**, not guessed (`tools/landmarks/lowereaststoops.py`): the laser scan of 2017 has about 40 points on a square metre, enough to see the steps climb to the door. Height, side and reach of each stoop come from it. Checked by eye on the numbers for a dozen houses; the seven houses of Cushman Row, which have stoops, were all found. A house where nothing was seen gets a door at the street: a stoop hidden by scaffolding, a hedge or a parked truck in 2017 would be missed. What was built or removed since is not in it.
+- The years in the City's lots are round guesses for most of these houses (1900, 1910, 1920), so whether a front is Greek Revival or Italianate follows from its height and stoop, and is often a guess. Shops, colours not seen from the air, cornices and window heads: worked out, as on the Lower East Side.
+- **Our Lady of Guadalupe**, 229 to 231 West 14th Street: row houses with a Spanish Baroque front of 1921 by Gustave Steinback (Wikipedia; Municipal Art Society). Its ornament is our own reading.
+- **The synagogue at 236 West 23rd Street**: a brick church, a synagogue since 1920 (Center for Jewish History's map of synagogues). No description of the front was found: gable, windows and doors are ours.
+- **The seminary's hall on Tenth Avenue** (1895, Charles C. Haight, red brick, Collegiate Gothic; Wikipedia's article on the hotel in it). Wings and roof from the City's model and the scan; gable window, dormers and doorway are ours.
+- Names of schools and the police station: the City's register of facilities and its lots.

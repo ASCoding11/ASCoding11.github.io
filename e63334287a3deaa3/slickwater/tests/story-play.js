@@ -4,14 +4,15 @@
  *   node tests/story-play.js borrowed-time            from the start     node tests/story-play.js borrowed-time 3   from step 3
  *   node tests/story-play.js borrowed-time all        each checkpoint, `MAX` s of the game each (default 60), four pages at once
  *   WRECK=20 the car you are in is finished after 20 s: does the mission still go on?
+ *   W=844 H=390 TOUCH=1 a phone, EVERY=20 a picture every 20 s of the game,
  *   Q=medium (it plays on Low otherwise), ES=1 in Spanish,
- *   OUT=/tmp/shots/ (pictures, one a step), MAX=600 s of the game, V=1 prints what is said, TRIES=0 stops at the first loss (3: it tries again from the checkpoint, like a player), PICK=1,0 the answers to give, PLAN=quiet the way chosen before, TRACE=tail how that car is driving, every 5 s
+ *   OUT=/tmp/shots/ (pictures, one a step), MAX=600 s of the game, V=1 prints what is said, TRIES=0 stops at the first loss (3: it tries again from the checkpoint, like a player), PICK=1,0 the answers to give, FLAGS=bestcards,decoyvan what earlier missions left behind, PLAN=quiet the way chosen before, TRACE=tail how that car is driving, every 5 s
  */
 const { chromium } = require('playwright'), path = require('path'), E = process.env, [id, from] = process.argv.slice(2), OUT = E.OUT || '/tmp/story_';
 async function run(b, at, max) {
-  let wrecked = false; const out = [], errs = [], c = await b.newContext({ viewport: { width: +(E.W || 960), height: +(E.H || 540) } }), p = await c.newPage(); if (E.ES) await p.addInitScript(() => localStorage.setItem('lang:v1', 'es')); p.on('pageerror', e => errs.push(e.stack.slice(0, 500))); p.on('console', m => { if (m.type() === 'error' && !/en\.json|404/.test(m.text())) errs.push(m.text().slice(0, 400)); });
+  let wrecked = false; const out = [], errs = [], c = await b.newContext({ viewport: { width: +(E.W || 960), height: +(E.H || 540) }, ...(E.TOUCH ? { hasTouch: true, isMobile: true } : {}) }), p = await c.newPage(); if (E.ES) await p.addInitScript(() => localStorage.setItem('lang:v1', 'es')); p.on('pageerror', e => errs.push(e.stack.slice(0, 500))); p.on('console', m => { if (m.type() === 'error' && !/en\.json|404/.test(m.text())) errs.push(m.text().slice(0, 400)); });
   await p.goto(`http://localhost:${E.PORT || 8971}/e63334287a3deaa3/slickwater/?test&q=${E.Q || 'low'}`); await p.waitForFunction('window.__ready', null, { timeout: 400000 }); await p.addScriptTag({ path: path.join(__dirname, 'story-bot.js') });
-  await p.evaluate(async ([id, at, pick, plan]) => {
+  await p.evaluate(async ([id, at, pick, plan, flags]) => {
     const R = __RP__, G = RP.G, K = RP.Story, T = RP.Talk; document.getElementById('fade').style.transition = 'none'; await R.start('new'); if (RP.Rooms) RP.Rooms.now = true; if (RP.Run.cur) RP.Run.quit(); const L = window.LOG = []; window.SAID = []; RP.on('waited', (who, key, t) => L.push('WAITED ' + t.toFixed(0) + ' s for ' + who + ' in ' + key)); RP.on('line', l => { if (l) SAID.push([Math.round(G.time - W.t0), l.name, l.text]); });
     RP.In.keys = {}; const key = (n, on) => { R.press(n, on); }, W = window.WATCH = { x: 0, z: 0, t: 0, t0: 0, jumps: 0 };
     const real = () => {
@@ -52,11 +53,11 @@ async function run(b, at, max) {
         if (RP.Run.cur && RP.Run.cur.step !== mm.shownStep) { mm.shownStep = RP.Run.cur.step; return 'step'; }
       } return true;
     };
-    let a = RP.missions.list[id].at; a = typeof a === 'function' ? a() : RP.PLACES[a] || a; const s0 = RP.Roads.snap(a.x, a.z); await R.go(s0 ? s0.x : a.x, s0 ? s0.z : a.z, 0); R.sim(5); const pl = plan || (RP.missions.list[id].steps[at] || {}).plan, mem = { 'golden-gull': 'gull', 'forty-seven': 'stones' }[id]; if (pl && mem) { const q = RP.part('story'); q[mem] = Object.assign({ pics: { lift: true, sky: true, list: true, gull: true } }, q[mem], { plan: pl }); } W.t0 = G.time; W.t = G.time; RP.Run.start(id, at);
-  }, [id, at, E.PICK || '', E.PLAN || '']);
+    let a = RP.missions.list[id].at; a = typeof a === 'function' ? a() : RP.PLACES[a] || a; const s0 = RP.Roads.snap(a.x, a.z); await R.go(s0 ? s0.x : a.x, s0 ? s0.z : a.z, 0); R.sim(5); const pl = plan || (RP.missions.list[id].steps[at] || {}).plan, mem = { 'golden-gull': 'gull', 'forty-seven': 'stones' }[id]; if (pl && mem) { const q = RP.part('story'); q[mem] = Object.assign({ pics: { lift: true, sky: true, list: true, gull: true } }, q[mem], { plan: pl }); } W.t0 = G.time; W.t = G.time; const fl = RP.part('story', { flags: {} }); fl.flags = fl.flags || {}; flags.split(',').filter(Boolean).forEach(n => { fl.flags[n] = true; }); RP.Run.start(id, at);
+  }, [id, at, E.PICK || '', E.PLAN || '', E.FLAGS || '']);
   p.on('framenavigated', f => { if (f === p.mainFrame()) { console.log('PAGE WENT TO ' + f.url()); } }); p.on('crash', () => { console.log('PAGE CRASHED'); process.exit(3); });
   const cdp = await c.newCDPSession(p); await cdp.send('Debugger.enable');
-  let step = '', tries = 0, shots = 0, t = 0, last = 0, said = 0, how = 'time up'; const t0 = Date.now();
+  let next = 2, step = '', tries = 0, shots = 0, t = 0, last = 0, said = 0, how = 'time up'; const t0 = Date.now();
   while (t < max) {
     // (a page that does not come back: where it is going round)
     if (E.PROF) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.start'); } const e0 = Date.now();
@@ -68,6 +69,8 @@ async function run(b, at, max) {
     if (E.TRACE && E.TRACE !== 'me' && Math.floor(s.t / 3) !== Math.floor(t / 3)) out.push('   ' + Math.round(s.t) + ' ' + await p.evaluate(n => { const v = RP.Run.cur && RP.Run.cur.cars[n], p = RP.G.player, d = v && v.driven, c = v && v.ctl || {}; return v ? `${n} ${v.pos.x.toFixed(0)},${v.pos.z.toFixed(0)} v${v.v.toFixed(1)} yaw ${v.yaw.toFixed(2)} thr ${(c.throttle || 0).toFixed(1)} br ${(c.brake || 0).toFixed(1)} st ${(c.steer || 0).toFixed(1)} me ${p.pos.x.toFixed(0)},${p.pos.z.toFixed(0)} ${d ? 'i' + d.i + '/' + (d.P || []).length + ' to ' + (d.P || []).slice(d.i, d.i + 4).map(Math.round) + ' end ' + (d.P || []).slice(-2).map(Math.round) + ' stuck ' + d.stuck.toFixed(1) + ' back ' + d.back.toFixed(1) + ' pause ' + (d.o.pause || 0).toFixed(1) : 'halted'}` : 'none'; }, E.TRACE));
     if (E.WRECK && !wrecked && s.t > +E.WRECK && s.car) { wrecked = true; out.push('   WRECKED: ' + await p.evaluate(() => { const v = RP.G.player.vehicle || RP.G.player.car; if (!v) return 'no car'; v.hp = 0; v.dead = true; v.deadT = 0; v.willBurn = false; RP.on('toast', x => LOG.push('TOAST ' + x)); return v.type; })); }
     s.L.forEach(l => out.push('   ' + l)); s.e.forEach(l => errs.push(String(l).slice(0, 500))); if (E.V) s.S.forEach(l => out.push('   ' + l.join('  '))); t = s.t;
+    // EVERY=20: a picture every 20 s of the game, whatever is on
+    if (E.EVERY && s.step && t > next) { const f = `${OUT}${String(Math.round(t)).padStart(4, '0')}-${step || s.step}.jpg`; next += +E.EVERY; await p.evaluate(() => { for (let i = 0; i < 6; i++) TICK(1); __RP__.step(1); }); await p.screenshot({ path: f, type: 'jpeg', quality: 80, timeout: 25000 }).catch(() => {}); }
     // a picture of every step, a few seconds in (when its fade is over), SHOTS=n takes that many more, 6 s apart
     if (s.step !== step) { if (step) out.push(`${step} ${Math.round(t - last)} s, at ${s.pos} ${s.car || ''}`); step = s.step; last = t; shots = 0; }
     if (step && t - last > 3.5 + shots * 6 && shots <= (+E.SHOTS || 0)) { const f = `${OUT}${id}-${at}-${step}${shots ? '-' + shots : ''}.jpg`; shots++; await p.evaluate(() => { for (let i = 0; i < 12; i++) TICK(1); __RP__.step(1); }); await p.screenshot({ path: f, type: 'jpeg', quality: 80, timeout: 25000 }).catch(() => out.push('   no picture of ' + step)); }

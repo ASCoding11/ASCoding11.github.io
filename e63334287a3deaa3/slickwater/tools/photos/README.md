@@ -7,6 +7,8 @@
 | `compare.py` | **What is wrong with our New York**: every house of the game laid over that scan from above, worst first; for one neighbourhood, for what is missing or too high only (how to at its top) | the scan |
 | `shape/` | **The true shape of every building** south of 59th Street, in flat blocks: setbacks, wings, penthouses, light courts, and the water tanks (below) | the scan |
 | `trees/` | Every tree south of 59th Street: where it stands, how high it is, how wide its crown (below) | the scan and the flights |
+| `solve.py` | **Where a photograph was taken**, from a few corners whose place is known, and then where everything else in it lies: heights, window rows, doors (how to at its top) | any street photo we may look at |
+| `airbox.py` | The State's newest aerial photo of a block or a square, with a grid of the game's metres | New York State, 2024 |
 | `near.py` | Street photographs near a point, with who took them and under which licence | Panoramax, CC BY-SA 4.0 or etalab 2.0; name the photographer in `credits/` when a building follows one |
 | `colour/` | The colour of 11,600 buildings' walls, measured in the eight flights | as `air.py` |
 

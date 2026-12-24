@@ -38,6 +38,7 @@
   RP.on('mission', function (id, what) { var mm = K.now; if (what !== 'fail' || !mm || mm.id !== id) return; lost = { id: id, step: mm.step, n: lost.id === id && lost.step === mm.step ? Math.min(4, lost.n + 1) : 1 }; });
   RP.on('mission', function (id, what) { var d = RP.missions.list[id]; if (what === 'done' && d && K.wantedOff) { K.wantedOff(); if (RP.Alert && RP.Alert.reset) RP.Alert.reset(); } });      // a job that's done is done: nobody goes on searching over its ending
   K.tries = function () { return lost.n; };
+  K.vest = function () { var p = G.player; if (K.tries() && p) p.armour = Math.max(p.armour || 0, 35 * Math.min(2, K.tries())); };      // (lost it here once already: something under the coat)
   K.mission = function (o) {
     var set = o.setup, clr = o.clear;
     o.setup = function (mm) { mm.said = {}; mm.cars = {}; mm.men = {}; mm.uses = []; mm.marks = []; mm.t = 0; K.now = mm; T.ready(o.id); if (!mm.step && G.player && G.player.cur && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); if (set) set(mm); };   // (nobody delivers soup with a pistol out)

@@ -96,6 +96,8 @@
   function calm(c) { if (c.r <= c.g || c.g < c.b * 0.95) return c; var s = 1 - c.b / c.r, k, l; if (s < 0.56) return c; k = (0.56 + (s - 0.56) * 0.4) / s; l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return { r: l + (c.r - l) * k, g: l + (c.g - l) * k, b: l + (c.b - l) * k }; }
   // the table the shader reads (tSt): a row a form · from COMP on what a form is put together from · TRADES: the rooms behind the shop signs · MATS: the materials
   var W = 32, H = 256, COMP = F.COMP = 64, TRADES = F.TRADES = 128, MATS = F.MATS = 140;
+  // whose brick the back of a tower with such a front takes: its own, or the brick (its scan, not its colour) that goes with its stone
+  function backOf(m, j) { if (/^brick/.test(m.tex) || m.f0) return j; var c = RP.col(m.wall); return RP.Walls.id[c.r > c.b * 2.4 ? 'brownred' : 'buff']; }
   function table() {
     var A = new Float32Array(W * H * 4), S = RP.Scans, M = RP.Walls, c, k;
     function put(row, i, v) { for (var k = 0; k < 4; k++) A[(row * W + i) * 4 + k] = v[k] || 0; }
@@ -108,7 +110,7 @@
       if (s.back) s.back.split(' ').forEach(function (n, k) { put(COMP + j, 8 + k, [M.id[n]]); });
     });
     M.list.forEach(function (m, j) {
-      var L = S.id[m.tex], r = MATS + j; put(r, 0, [L, 1 / S.L[L][1], m.jw, m.jh]); put(r, 1, [1 / S.L[L][2], 1 / S.L[L][3], 1 / S.L[L][4], 1 / S.L[L][5]]); put(r, 2, [m.rough, m.metal, m.f0, 0]);
+      var L = S.id[m.tex], r = MATS + j; put(r, 0, [L, 1 / S.L[L][1], m.jw, m.jh]); put(r, 1, [1 / S.L[L][2], 1 / S.L[L][3], 1 / S.L[L][4], 1 / S.L[L][5]]); put(r, 2, [m.rough, m.metal, m.f0, backOf(m, j)]);
       c = RP.col(m.wall); if (!m.f0) { c.b *= 0.90; c = calm(c); } put(r, 3, [c.r, c.g, c.b]);   // (the sky puts that blue back on brick and stone)
       for (k = 0; k < 4; k++) { c = RP.col(m.trim[k % m.trim.length]); put(r, 4 + k, [c.r, c.g, c.b]); c = RP.col(m.dark[k % m.dark.length]); put(r, 8 + k, [c.r, c.g, c.b]); }
     });
@@ -144,6 +146,8 @@
     q.n = Math.max(1, Math.floor((L - 2 * ed) / gb + 0.5)); q.sw = (L - 2 * ed) / q.n; q.dk = main && L > 3.5 && b !== 5 ? Math.floor(q.n * (b === 1 && ends ? (h(seed + 1) < 0.5 ? 0.02 : 0.98) : 0.5)) : -1; q.du = ed + (q.dk + 0.5) * q.sw;
     q.rise = F.rise(si, bf, wf); q.dw = b === 1 ? 1.25 : b === 4 ? Math.min(3.4, q.sw - 0.8) : Math.min(2.4, q.sw - 0.5); q.dh = Math.min(b === 1 ? 2.75 : 2.9, o.gh - q.rise - 0.35); return q;
   };
+  // where a church's door stands, in metres along its wall (cDoor in the shader below), or -1: there is none in this one
+  F.church = function (o, L, H, bf, wf) { return wf & 128 && L > 5 && H > 5 && (wf & 12 || (wf & 3) === 1) ? o.edge + (Math.floor(o.nb * 0.5) + 0.5) * o.bw : -1; };
   // how wide the windows of column b are (times ww): the same from floor to floor, most houses alike to the left and the right of their middle. Under 1: one small one (of a pair too), shorter as well (its head level with the others)
   F.col = function (si, o, seed, b, bf) {
     var m = F.STYLES[si].mix, h = RP.Fronts.h11, q = b, r; if (!m || o.nb < 4 || bf & 4) return 1; if (h(seed + 71) < 0.65) q = Math.min(b, o.nb - 1 - b);
@@ -242,9 +246,11 @@
     '  vec3 cW, cT, cD;',
     '  if (ti < 8 && !plain) { cW = texelFetch(tSt, ivec2(8 + ti, si), 0).rgb; cT = texelFetch(tSt, ivec2(16 + ((ti + (sd & 1)) & 7), si), 0).rgb; cD = texelFetch(tSt, ivec2(24 + ((sd >> 2) & 7), si), 0).rgb; }',
     '  else {',
-    '    int r = MATS + (plain ? int(texelFetch(tSt, ivec2(8 + ((sd >> 4) & 7), COMP + si), 0).x + 0.5) : ti - 8); vec4 M0 = texelFetch(tSt, ivec2(0, r), 0), M1 = texelFetch(tSt, ivec2(1, r), 0), M2 = texelFetch(tSt, ivec2(2, r), 0);',
+    // (from 17 floors on the back is no longer any old brick: a tower is one brick all round, and brick of the same colour behind its stone: M2.w, the brick to take, see backOf)
+    '    int r = MATS + (plain ? int(texelFetch(tSt, ivec2(8 + ((sd >> 4) & 7), COMP + si), 0).x + 0.5) : ti - 8), rc = r; if (plain && ti >= 8 && vB.z > 16.5) { rc = MATS + ti - 8; r = MATS + int(texelFetch(tSt, ivec2(2, rc), 0).w + 0.5); }',
+    '    vec4 M0 = texelFetch(tSt, ivec2(0, r), 0), M1 = texelFetch(tSt, ivec2(1, r), 0), M2 = texelFetch(tSt, ivec2(2, r), 0);',
     '    P3.xy = M0.xy; P5.xy = M0.zw; P7.xyz = M1.xyz; P6.w = M1.w; P5.w = M2.x; P6.z = M2.y; if (M2.z > 0.0) P4.x = M2.z;',
-    '    cW = texelFetch(tSt, ivec2(3, r), 0).rgb; cT = texelFetch(tSt, ivec2(4 + (sd & 3), r), 0).rgb; cD = texelFetch(tSt, ivec2(8 + ((sd >> 2) & 3), r), 0).rgb;',
+    '    cW = texelFetch(tSt, ivec2(3, rc), 0).rgb; cT = texelFetch(tSt, ivec2(4 + (sd & 3), r), 0).rgb; cD = texelFetch(tSt, ivec2(8 + ((sd >> 2) & 3), r), 0).rgb; if (rc != r) cW *= vec3(0.94, 0.93, 0.92);',
     '  }',
     '  if (plain) { P0 = REAR; P1 = vec4(0.12, 1.0, 1.0, 2.0); P2 = vec4(1.0, 0.18, 1.0, 0.0); P3.z = 0.0; K0 = vec4(1.0, 0.0, 0.0, 0.0); K1 = vec4(0.0); }',
     '  float seed = vA.z + vA.x * 7.0 + float((bf >> 4) & 7) * 37.0, u = vU.x, y = vU.y, L = vD.x, fh = vB.x, gh = vB.y, top = vC.y;',
@@ -294,6 +300,8 @@
     '  float x = xb, bi = bb; if (G > 1.5) { float st = ww + gap, x0 = xb + gw * 0.5, j = clamp(floor((x0 + gap * 0.5) / st), 0.0, G - 1.0); x = x0 - j * st - ww * 0.5; bi = bb * G + j; }',
     '  if (face == 0 && K2.w < 0.5) { float r = h11(vD.y + seed); if (K2.y > 0.5 && H > 40.0) r = 1.0; if (r < 0.5) open = false; else if (r < 0.85 && h21(vec2(bi * 1.7 + 3.0, seed)) < 0.55) blank = 1.0; }',   // a wall on the line to the neighbour's lot: often blank, or with a few columns of windows
     '  if (P1.y == 7.0) { fl = 0.0; fy = y; wh = min(clamp(H * 0.52, 2.0, 11.0), H - ws - 1.6); ww = min(ww * max(1.0, wh / 6.5), bw * 0.62); if (H < 7.0) open = false; room4 = 99.0; ground = false; }',
+    // a church's door, in the middle bay of the wall on its street (F.church): the window there starts higher up
+    '  bool cDoor = P1.y == 7.0 && front && foot && L > 5.0 && H > 5.0 && ((wf & 12) != 0 || face == 1) && bb == floor(nb * 0.5); if (cDoor) { ws += 3.0; wh -= 3.0; if (wh < 1.6) open = false; }',
     '  if (P1.y != 7.0 && room4 < ws + wh + 0.1) { wh = room4 - ws - 0.1; if (wh < 0.85) open = false; }',
     '  if (ground) open = false;',
     // ---- band courses, the bands over the base and under the crown, corner stones, what is between the floors
@@ -367,6 +375,11 @@
     '      wall *= mix(1.0, 0.66, up * (1.0 - on) * cov(px, -pw * 0.5, pw * 0.5, w.x)); wall = mix(wall, cT * tS, on); wall *= 1.0 - on * 0.45 * max(line(fy, ws + 0.30, 0.03, w.y), max(line(fy, ye - 0.24, 0.03, w.y), line(fy, ye - 0.12, 0.02, w.y))); nt.x = mix(nt.x, nr * t / sqrt(max(1.0 - t * t, 0.10)), body); nt.y -= cap * on * 0.35; }',
     '    if ((si == 7 || si == 21 || si == 43) && cs >= 1.0) { float a = step(ph, P4.z) * cov(x, -0.33, 0.33, w.x) * cov(fy, y0 - 0.62, y0 - 0.22, w.y) * (1.0 - far) * (1.0 - balc); wall = mix(wall, vec3(0.34, 0.33, 0.31) * (0.7 + 0.3 * step(0.5, fract(fy * 22.0))), a); }',
     '  } else fN = N;',
+    // the church's door: two leaves of boards with iron bands, a pointed head, moulded stone round it
+    '  if (cDoor) { float dw = min(1.25, bw * 0.36), rw = dw + 0.34, x = xf, ax = abs(x); vec2 q = vec2(x, y) - v.xy / v.z * 0.4; float to = 2.35 + 1.55 * (1.0 - pow(min(ax / rw, 1.0), 1.5)) + 0.34, ti2 = 2.35 + 1.55 * (1.0 - pow(min(ax / dw, 1.0), 1.5)), tq = 2.35 + 1.55 * (1.0 - pow(min(abs(q.x) / dw, 1.0), 1.5));',
+    '    float so = cov(ax, -1.0, rw, w.x) * cov(y, 0.0, to, w.y), oo = cov(ax, -1.0, dw, w.x) * cov(y, 0.0, ti2, w.y), lf = cov(abs(q.x), -1.0, dw, w.x) * cov(q.y, 0.0, tq, w.y), mould = cov(ax, dw + 0.13, dw + 0.19, w.x) * step(y, 2.35);',
+    '    vec3 cL = mix(cD, vec3(0.17, 0.075, 0.04), 0.6) * (1.0 - 0.35 * grid(q.x, 0.19, 0.014, w.x)); cL *= 1.0 - 0.75 * max(line(q.x, 0.0, 0.035, w.x), max(line(q.y, 0.75, 0.07, w.y), line(q.y, 2.05, 0.07, w.y))); if (q.y > 2.42) cL = cT * tS * 0.75; cL *= 1.0 - 0.5 * line(q.y, 2.42, 0.09, w.y);',
+    '    wall = mix(wall, cT * tS * (1.0 - 0.45 * mould), so); nt *= 1.0 - so; wall = mix(wall, mix(cZ * 0.5 * tex, cL, lf), oo); fRough = mix(fRough, 0.65, oo); fOcc *= 1.0 - 0.4 * oo; fSun = mix(fSun, sk > 0.0 ? cov(q.x + sn.x * sk * 0.4, -dw, dw, 0.05) * cov(q.y + sn.y * sk * 0.4, 0.0, tq, 0.05) : 0.0, oo); wGlass *= 1.0 - so; }',
     // the piers: their flanks, and the shadow they throw into the bays
     '  if (pd > 0.0) { float s = sk > 0.0 ? cov(xb + sn.x * sk * pd, -hw, hw, w.x + 0.02) : 0.0; fSun = mix(fSun, fSun * mix(s, clamp(1.0 - abs(sn.x) * sk * pd / (2.0 * hw), 0.0, 1.0), farB), inR); fOcc *= 1.0 - 0.18 * inR * (1.0 - farB) * exp(-max(hw - abs(xb), 0.0) * 6.0);',
     '    wall = mix(wall, cW * (0.45 + 0.45 * tex) * 0.95, flank); wGlass *= 1.0 - flank; fSun = mix(fSun, step(0.0, sn.x * lean), flank); fN = normalize(mix(fN, Tn * sign(lean), flank * (1.0 - farB))); }',
@@ -394,7 +407,7 @@
     // ---- put it together
     '  if (uWet > 0.0 && !inner) { float st = h21(vec2(floor(u * 2.3), seed)), run = st * smoothstep(0.0, 12.0, y) * smoothstep(0.5, 0.1, w.x); wall *= 1.0 - uWet * (0.24 + 0.10 * run); fRough = mix(fRough, 0.42, uWet * 0.6 * (1.0 - fMetal)); }',   // rain soaks in, more in some stretches than others
     '  fN = normalize(fN + (Tn * nt.x + vec3(0.0, nt.y, 0.0)) * (inner ? 0.0 : 0.9)); fCol = wall * (1.0 - wGlass);',
-    '  if (wGlass > 0.002) { float c = 1.0 - clamp(dot(V, nG), 0.0, 1.0); c *= c; float Fr = f0 + (1.0 - f0) * c * c; fCol += wGlass * (1.0 - Fr) * cBl * mix(vec3(1.0), gTint, 0.5); vec3 r = reflect(-V, nG); vec3 m = cityMirror(P, r, 0.0); fEmi += wGlass * (Fr * m * gTint + (1.0 - Fr) * cGlass * mix(vec3(1.0), gTint, 0.5));',
+    '  if (wGlass > 0.002) { float c = 1.0 - clamp(dot(V, nG), 0.0, 1.0); c *= c; float Fr = f0 + (1.0 - f0) * c * c; fCol += wGlass * (1.0 - Fr) * cBl * mix(vec3(1.0), gTint, 0.5); vec3 r = reflect(-V, nG); vec3 m = paneMirror(cityMirror(P, r, 0.0), c * c); fEmi += wGlass * (Fr * m * gTint + (1.0 - Fr) * cGlass * mix(vec3(1.0), gTint, 0.5));',
     // the low sun in the glass: every pane hangs a little differently, so a few flash at a time and others as you move; panes smaller than a pixel share one faint gleam
     '    if (uSunDir.y > 0.0 && uSunDir.y < 0.36) { vec3 r2 = reflect(-V, normalize(N + Tn * gLean.x + vec3(0.0, gLean.y, 0.0))); float s1 = smoothstep(5.0e-4, 1.2e-4, 1.0 - dot(r2, uSunDir)), s2 = 0.12 * exp((dot(reflect(-V, N), uSunDir) - 1.0) * 900.0), s = mix(s1, s2, gLean.z) * smoothstep(0.36, 0.20, uSunDir.y);',
     '      if (s > 0.002) fEmi += wGlass * (Fr + 0.08) * uSunC * s * 70.0 * citySun(P, N); } }',

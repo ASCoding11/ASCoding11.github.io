@@ -19,11 +19,14 @@ S = sys.argv[1].rstrip('/') + '/'; J = lambda f: json.load(open(S + f))
 CX = [836.21795, 738.47431, -538.74791, -0.02339, -0.11085, -0.00038]; CZ = [539.17812, -409.71512, -971.04418, -0.04215, 0.0615, -0.00069]
 poly = lambda c, u, v: c[0] + c[1] * u + c[2] * v + c[3] * u * u + c[4] * u * v + c[5] * v * v
 world = lambda lo, la: (poly(CX, (lo + 73.98) * 100, (la - 40.75) * 100), poly(CZ, (lo + 73.98) * 100, (la - 40.75) * 100))
+WEST = os.environ.get('PART') == 'west'      # the second area: West 14th to West 23rd Street, Seventh Avenue to the river (its own folder of the same files: blocks 685 to 773)
 hsh = lambda s: int.from_bytes(hashlib.md5(s.encode()).digest()[:4], 'big')
 
 # ---- the lots
 LOT = {}
-for p in J('pluto.json'): LOT['%s %s' % (p['block'], p['lot'])] = p
+for p in J('pluto.json'):
+    if WEST and 'address' in p: p['address'] = re.sub(r'(\d)(ST|ND|RD|TH)\b', r'\1', p['address'])
+    LOT['%s %s' % (p['block'], p['lot'])] = p
 TXT = {}
 for k, v in J('ct.json').items():
     b, l = k.split(' ', 1)
@@ -40,15 +43,18 @@ FT = shapely.STRtree(FG)
 # ---- the streets
 R = json.load(open(G + 'assets/city/roads.json')); N = np.array(R['N']).reshape(-1, 4) / 10
 AREA = sg.Polygon([(1075, 3480), (1480, 3520), (2700, 3640), (2700, 5000), (1900, 5250), (1330, 5130), (1180, 4960), (1130, 4700), (1090, 4300), (1010, 4040)])
+if WEST: AREA = sg.box(-1260, 1764, -8, 2452)
+OUT = ('lowereastwest.js', 'lowereastwestnew.js') if WEST else ('lowereastdata.js', 'lowereastnewdata.js')
+rd = lambda a: re.sub(r'^[\d\-/]+[A-Z]? ' if WEST else r'^[\d\- /]+', '', a)      # the street of an address
 key = lambda s: re.sub(r'^(west|east|w|e|north|south) (?=[a-z])', '', re.sub(r'\b(street|st|avenue|av|place|pl|square|sq)\b\.?', '', s.lower())).split(',')[0].strip()
 L, LK = [], []
 for q in R['E']:
     a, b = N[q[0]], N[q[1]]
-    if not (900 < a[0] < 2900 and 3300 < a[1] < 5500) or q[3] not in (0, 4) or q[15] >= 0: continue
+    if not (-1400 < a[0] < 100 and 1700 < a[1] < 2520 if WEST else 900 < a[0] < 2900 and 3300 < a[1] < 5500) or q[3] not in (0, 4) or q[15] >= 0: continue
     L.append(sg.LineString([a[:2], *(a[:2] + np.cumsum(np.array(q[18]).reshape(-1, 2) / 10, axis=0) if q[18] else []), b[:2]])); LK.append(key(R['names'][q[2]]))
-L.append(sg.LineString([(1399.8, 4699), (1405.5, 4722), (1413.5, 4737), (1426, 4737), (1440, 4738.3), (1452, 4745), (1463, 4749)])); LK.append('doyers')      # paved over: no road any more, but its houses still look at it
+if not WEST: L.append(sg.LineString([(1399.8, 4699), (1405.5, 4722), (1413.5, 4737), (1426, 4737), (1440, 4738.3), (1452, 4745), (1463, 4749)])); WEST or LK.append('doyers')      # paved over: no road any more, but its houses still look at it
 RT = shapely.STRtree(L)
-B = [q for q in bld(1850, 4400, 1250) if AREA.contains(sg.Point(q[1]))]
+B = [q for q in (bld(-630, 2110, 800) if WEST else bld(1850, 4400, 1250)) if AREA.contains(sg.Point(q[1]))]
 U = [shapely.union_all([sg.Polygon(p).buffer(.06) for y, p in q[4] if len(p) > 2]).buffer(-.05) if q[4] else sg.Polygon() for q in B]; T = shapely.STRtree(U)
 big = lambda g: max(getattr(g, 'geoms', [g]), key=lambda p: p.area)
 def street(m, n, w):
@@ -69,9 +75,10 @@ ring = lambda p: np.array(sg.polygon.orient(p, 1).exterior.coords)[:-1]
 CUT = [c for c in J('cuts.json') if not c[3].startswith('le') and AREA.contains(sg.Point(c[0], c[1]))]
 # houses of the Villages' older rows down here whose roofs are far from the laser scan, further than the City's own model: ours take their place (lowereast.js, TAKE)
 ROOFS = json.load(open(G + 'tools/photos/heights.json'))
-TAKE = [(o['x'], o['z']) for o in ROOFS if re.match(r'rows\d', o['id'] or '') and o['share'] > .3 and o['share'] > o['city'] + .1 and o['z'] > 3440 and AREA.contains(sg.Point(o['x'], o['z']))]
+TAKE = [(o['x'], o['z']) for o in ROOFS if re.match(r'rows\d', o['id'] or '') and o['share'] > .3 and o['share'] > o['city'] + .1 and not WEST and o['z'] > 3440 and AREA.contains(sg.Point(o['x'], o['z']))]
 if os.path.exists(S + 'take.json'): TAKE = [tuple(v) for v in J('take.json')]
 json.dump(TAKE, open(S + 'take.json', 'w')); taken = lambda c: any(math.hypot(c[0] - x, c[1] - z) < 1.2 for x, z in TAKE); CUT = [c for c in CUT if not (re.match(r'rows\d', c[3]) and taken(c))]
+BYHAND = {'764 22', '764 23', '772 66', '718 7502'} if WEST else set()      # lots of lowereastwesthand.js
 own = lambda c: any(math.hypot(q[0] - c[0], q[1] - c[1]) < max(q[2], 1.0) for q in CUT)
 FORMS = 'tenement,brownstone,cast iron,loft,prewar,limestone,deco,postwar,project,intl,punched,glass,condo,civic,church,industrial,school,theatre,taxpayer,ribbon,concrete,hotel,rowhouse,grid,esb,chrysler,wtc,new law,arched,stores,round arch,three-part,garment,daylight,stripe,slabs,bands,panels,firehouse,decks,deco brick,grand,new loft,bay fronts'.split(',')
 MATS = re.findall(r"^    '([a-z]+):", open(G + 'js/city/walls.js').read(), re.M)
@@ -157,26 +164,29 @@ def steps(tier, whole, a, b):
             if y > hf + 9 and g.area > 60: return None         # (a tower that stands back: not one of these houses)
             rest.append([hf if y > hf else 0, y, g])
     return hf, M, rest
+HOUSE = []; WALLS = []; STOOP = J('stoops.json') if WEST and os.path.exists(S + 'stoops.json') else {}
+SK = []      # what this leaves over goes to the second half, at the end: what is newer, larger or public
 out = []; why = collections.Counter(); used = set()
 for i, q in enumerate(B):
-    if U[i].is_empty or U[i].area < 22: why['tiny'] += 1; continue
-    if own(q[1]): why['made'] += 1; continue
+    if U[i].is_empty or U[i].area < 22: why['tiny'] += 1; SK.append((i, 'tiny')); continue
+    if own(q[1]): why['made'] += 1; SK.append((i, 'made')); continue
     c = U[i].representative_point(); hit = [k for k in FT.query(U[i]) if FG[k].intersection(U[i]).area > .45 * U[i].area]
     lot = FB[max(hit, key=lambda k: FG[k].intersection(U[i]).area)] if hit else None; p = LOT.get(lot) or {}; I = q[5]; form = FORMS[int(I[0])]; mat = MATS[int(I[1]) - 8] if I[1] >= 8 else ''
+    if lot in BYHAND: why['by hand'] += 1; continue
     f = read(TXT[lot]) if lot in TXT else None; hm = float(q[6][0]); year = int(p.get('yearbuilt') or 0)
-    if f and f['new']: why['new, by the nomination'] += 1; continue
+    if f and f['new']: why['new, by the nomination'] += 1; SK.append((i, 'new, by the nomination')); continue
     # a tenement with a temple or a synagogue in it is a church to the City's list, and would be drawn as one tall blind window
     pray = lot in TEMPLE or form == 'church' and float(p.get('numfloors') or 0) >= 3 and U[i].area < 420 and hm > 12 and lot not in CHURCH
     if pray: form = 'tenement'
-    if form not in OLD and not (f and form not in ('church', 'school', 'theatre', 'civic', 'firehouse')) or re.search('glass|metal|panel', mat): why['form ' + form] += 1; continue
-    if not pray and not f and (year > 1945 or p.get('bldgclass', 'C')[0] in 'MWYPQEGU'): why['late or public'] += 1; continue
-    addr = (p.get('address') or 'house %d' % c.x).title().replace(' Street', '').replace(' Avenue', ' Av'); sk = key(re.sub(r'^[\d\- /]+', '', p.get('address') or ''))
+    if form not in OLD and not (f and form not in ('church', 'school', 'theatre', 'civic', 'firehouse')) or re.search('glass|metal|panel', mat): why['form ' + form] += 1; SK.append((i, 'form ' + form)); continue
+    if not pray and not f and (year > 1945 or p.get('bldgclass', 'C')[0] in 'MWYPQEGU'): why['late or public'] += 1; SK.append((i, 'late or public')); continue
+    addr = (p.get('address') or 'house %d' % c.x).title().replace(' Street', '').replace(' Avenue', ' Av'); sk = key(rd(p.get('address') or ''))
     full = big(U[i]); P = ring(full.simplify(.5)); F = fronts(P, sk)
     if (not F or F[0][0]) or len(P) > 24:
         r = full.minimum_rotated_rectangle
         if full.area > .8 * r.area: P2 = ring(r); F2 = fronts(P2, sk); P, F = (P2, F2) if F2 else (P, F)
-    if not F: why['no front'] += 1; continue
-    if len(P) > 24: why['shape'] += 1; continue
+    if not F: why['no front'] += 1; SK.append((i, 'no front')); continue
+    if len(P) > 24: why['shape'] += 1; SK.append((i, 'shape')); continue
     more = []; k0 = steps(TIER[i], U[i], P[F[0][1]], P[(F[0][1] + 1) % len(P)])
     if k0:
         P1 = plain(k0[1], 20); m0 = (P[F[0][1]] + P[(F[0][1] + 1) % len(P)]) / 2; F1 = fronts(P1, sk); F1 = [v for v in F1 if v[3] == F[0][3]] and F1
@@ -190,9 +200,9 @@ for i, q in enumerate(B):
                 if F1 and np.hypot(*((P1[F1[0][1]] + P1[(F1[0][1] + 1) % len(P1)]) / 2 - m0)) < .5: hm, P, F, more = k0[0], P1, F1[:1] + [v for v in fronts(P1, sk) if v[1] != F1[0][1]], [[y0, y1, q] for y0, y1, g in k0[2] for q in pieces(g.intersection(R) if y0 else g.difference(R))]; seenC['squared off'] += 1
                 else: hm = k0[0] if abs(k0[0] - hm) > 1.5 else hm; seenC['front lost'] += 1
             else: hm = k0[0] if abs(k0[0] - hm) > 1.5 else hm; seenC['front lost'] += 1
-    if not 6.5 < hm < 34: why['height'] += 1; continue
+    if not 6.5 < hm < 34: why['height'] += 1; SK.append((i, 'height')); continue
     w = F[0][2]
-    if w > 46 or w < 3.2: why['wide' if w > 46 else 'narrow'] += 1; continue
+    if w > 46 or w < 3.2: why['wide' if w > 46 else 'narrow'] += 1; SK.append((i, 'wide' if w > 46 else 'narrow')); continue
     h = hsh(addr + str(int(c.x))); D = lambda *a: a[(h >> 4) % len(a)]; g = 3.7; e = {}
     fl = int(f['st']) if f and f['st'] else int(I[6]) if 1 <= I[6] < 12 else int(float(p.get('numfloors') or 0)) or 5
     fhs = (hm - 1.0 - g) / max(1, fl - 1)
@@ -225,6 +235,19 @@ for i, q in enumerate(B):
     if town and 'd' in fx and (hm > 12.5 or w > 8.6): fx = fx.replace('d', '')
     if 'd' in fx and hm > 13: fx = fx.replace('d', '')
     if f['chin']: fx += 'c'
+    if WEST and not loft and w < 9.6 and fl <= 6 and p.get('bldgclass', 'C')[0] in 'ABCSR':      # Chelsea's private houses: with their stoops, as the laser scan found them (lowereaststoops.py)
+        a, b = P[F[0][1]], P[(F[0][1] + 1) % len(P)]; WALLS.append(['%s|%d' % (addr, c.x), *[round(float(v), 2) for v in (*b, *a)]]); q1 = STOOP.get(WALLS[-1][0]); real = 1800 < year < 1899
+        bh = q1[0] if q1 else 0; shop = float(p.get('retailarea') or 0) > 0 and bh < .9
+        if (town or bh >= .9 or real and year < 1888 and fl <= 5) and not (fl >= 5 and w > 8.7) and not (shop and fl > 4):
+            t = ('fed' if year < 1833 else 'greek' if year < 1851 else 'ital' if year < 1872 else 'neo' if year < 1885 else 'queen') if real else 'ital' if bh > 2.05 or mat.startswith('brownstone') else D('greek', 'greek', 'ital') if hm < 14 else D('ital', 'neo', 'ital')
+            c1 = cc if cc not in ('phil', 'barn', 'ochre', 'greybrick') else {'phil': 'red', 'barn': 'deep', 'ochre': 'tan', 'greybrick': 'grey'}[cc]; bh = 0 if shop else round(min(bh, 2.9), 2) if bh >= .5 else .3
+            hc = {'fed': .4, 'greek': .75, 'ital': 1, 'neo': 1, 'queen': 1.1}[t]; n1 = 2 if w < 5.2 else 3 if w < 8.4 else 4; s1 = max(1, round((hm - hc - (3.7 if shop else bh)) / 3.15)) + (1 if shop else 0)
+            side = (q1[1] > .5) if q1 and q1[0] >= .5 else hsh(F[0][3] + str(lot and lot.split()[0])) % 2; di = n1 // 2 if q1 and q1[0] >= .5 and .4 < q1[1] < .6 else n1 - 1 if side else 0
+            sd = []
+            for v in F[1:3]:
+                if v[2] < 26: sd += [v[1], max(1, round((v[2] - .5) / 3))]
+            HOUSE.append(dict(c=(c.x, c.y), s=F[0][3], blk=lot and lot.split()[0], w=n1 * s1, r=[addr, round(float(q[1][0]), 1), round(float(q[1][1]), 1), [round(float(v), 1) for a in P for v in a], round(hm, 1), c1, t, n1, s1, bh, di, int(shop) + (4 if s1 >= 5 and bh < .9 else 0) + (16 if t == 'greek' and h % 4 == 0 and not shop else 0), [F[0][1], *sd], round(q1[3], 1) if q1 and bh >= .5 and q1[3] >= 2.6 else 0]))
+            seenC['private house, ' + ('stoop' if bh >= .9 else 'low step' if bh >= .5 else 'shop' if shop else 'no stoop seen' if q1 else 'not looked at')] += 1; continue
     if fl >= 3 and not (loft and h % 2) and not ('d' in fx): fx += 'e'          # fire stairs on the front
     nm = f.get('nm')
     trim = D('stone', 'cream', 'brown', 'stone', 'paint') if fam in ('pre', 'town') else D('terra', 'cream', 'stone', 'brown') if fam == 'old' else D('stone', 'cream', 'lime', 'terra')
@@ -259,9 +282,16 @@ for g in GR.values():
         if cur and (len(cur) == 7 or w + o['w'] > 165 or abs(o['c'][0] - cur[-1]['c'][0]) + abs(o['c'][1] - cur[-1]['c'][1]) > 40): Q.append(cur); cur = []; w = 0
         cur.append(o); w += o['w']
     if cur: Q.append(cur)
+if WEST:
+    json.dump(WALLS, open(S + 'walls.json', 'w')); GH = collections.defaultdict(list); QH = []
+    for o in HOUSE: GH[(int(o['r'][1] // 256), int(o['r'][2] // 256), o['s'], o['blk'], int(o['c'][0] // 64), int(o['c'][1] // 64))].append(o)
+    for g in GH.values():
+        v = np.array([o['c'] for o in g]); d = np.ptp(v, axis=0); g.sort(key=lambda o: o['c'][0 if d[0] > d[1] else 1]); QH += [g[i:i + 6] for i in range(0, len(g), 6)]
+    f = open(G + 'js/city/landmarks/lowereaststoopsdata.js', 'w'); f.write("/* Made by tools/landmarks/lowereast.py (PART=west) from the City's lots and 3D model; the stoops from the laser scan of 2017 (lowereaststoops.py). Don't edit. */\n(function () {\n  'use strict';\n  // [address, x, z of its cut, outline, height, wall, kind, windows, storeys, stoop, door, flags (1 shop, 4 fire stairs, 16 shutters), [front side, another side, its windows ..], how far out a deep stoop reaches]\n  RP.LowerEast.HOUSES = [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in QH) + '\n  ];\n})();\n'); f.close(); print(len(HOUSE), 'private houses in', len(QH), 'groups; walls to look at:', len(WALLS))
 got = [[o['r'][1], o['r'][2]] for o in out if taken(o['r'][1:3])]; print('taken over from the older rows:', len(got), 'of', len(TAKE), [o['r'][0] for o in out if taken(o['r'][1:3])])
-f = open(G + 'js/city/landmarks/lowereastdata.js', 'w')
-f.write("/* Made by tools/landmarks/lowereast.py from the City's lots and 3D model and the National Register's nominations. Don't edit: hand corrections stand in lowereast.js (LE.FIX). */\n(function () {\n  'use strict';\n  // [address, x, z of its cut, outline, height, wall, family, windows, storeys, 0, 0, 1, [front side, another side, its windows ..], window heads, cornice, extras, trim, year, sides on the yard, { nm: name in the cornice, yr: year in it }]\n  RP.LowerEast = { ROWS: [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ], TAKE: ' + json.dumps(got) + ' };      // TAKE: houses taken over from the older rows\n})();\n'); f.close()
+f = open(G + 'js/city/landmarks/' + OUT[0], 'w')
+HEAD = '\n  RP.LowerEast.ROWS.push(\n' if WEST else '\n  RP.LowerEast = { ROWS: [\n'; TAIL = '\n  );\n})();\n' if WEST else '\n  ], TAKE: ' + json.dumps(got) + ' };      // TAKE: houses taken over from the older rows\n})();\n'
+f.write("/* Made by tools/landmarks/lowereast.py from the City's lots and 3D model and the National Register's nominations. Don't edit: hand corrections stand in lowereast.js (LE.FIX). */\n(function () {\n  'use strict';\n  // [address, x, z of its cut, outline, height, wall, family, windows, storeys, 0, 0, 1, [front side, another side, its windows ..], window heads, cornice, extras, trim, year, sides on the yard, { nm: name in the cornice, yr: year in it }]" + HEAD + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + TAIL); f.close()
 for k in (5, 6, 13, 14, 16): print(collections.Counter(o['r'][k] for o in out).most_common())
 
 shape = lambda a: sg.Polygon(np.array(a).reshape(-1, 2)).buffer(0)
@@ -275,4 +305,40 @@ def miss():      # how much of each house's ground is more than 2 m off the scan
         r.append(1 - good / max(tot, 1))
     return np.array(r)
 k = miss(); print('of the houses\' ground', round(100 * k.mean()), '% is over 2 m off the scan; houses with more than a third off:', int((k > .33).sum())); print('worst:', [(o['r'][0], round(float(v), 2), o['r'][4], [(round(y, 1), round(g.area)) for y, g in TIER[o['i']]]) for v, o in sorted(zip(k, out), key=lambda q: -q[0])[:12]])
-print(dict(seenC)); print(len(Q), 'groups', os.path.getsize(G + 'js/city/landmarks/lowereastdata.js') // 1024, 'KB'); 
+print(dict(seenC)); print(len(Q), 'groups', os.path.getsize(G + 'js/city/landmarks/' + OUT[0]) // 1024, 'KB');
+
+# ---------------------------------------------------------------- what is newer, larger or public -> lowereastnewdata.js (drawn by lowereastnew.js)
+# Outline, setbacks, storeys and wall: our tiles (laser scan of 2017, material as photographed). Kind and year: the City's lots. Names of schools, firehouses, the police station and the museums:
+# the City's register of its facilities (NYC Open Data ji82-xba5), by lot.
+import plans
+ESTATE = {'323 1', '111 100', '356 1', '253 1', '260 1', '260 75', '255 1', '338 1', '256 1', '258 1', '357 1'}      # the City's estates and Knickerbocker Village: ordinary walls suit them (tools/city/fixes/lowereast.json)
+PUBLIC = {'309 1': 'PUBLIC SCHOOL 42', '301 3': 'M.S. 131', '273 1': 'PUBLIC SCHOOL 2', '408 30': 'SEWARD PARK CAMPUS', '289 1': 'PUBLIC SCHOOL 124', '269 41': 'UNIVERSITY NEIGHBORHOOD', '279 40': 'PUBLIC SCHOOL 1', '245 7': 'PUBLIC SCHOOL 184', '111 160': 'PUBLIC SCHOOL 126', '236 38': 'PUBLIC SCHOOL 130',
+          '259 44': 'UNIVERSITY NEIGHBORHOOD HIGH SCHOOL', '343 1': 'PUBLIC SCHOOL 142', '354 80': '145 STANTON STREET', '288 15': 'PUBLIC SCHOOL 134', '422 72': 'CASCADES HIGH SCHOOL', '344 1': 'PUBLIC SCHOOL 140', '355 1': 'PUBLIC SCHOOL 20', '300 30': 'ENGINE 9  LADDER 6', '342 60': 'ENGINE 15  LADDER 18',
+          '495 7': 'LADDER 20', '201 20': '5TH PRECINCT', '270 32': 'GOUVERNEUR HEALTH', '414 51': 'TENEMENT MUSEUM', '200 1': '70 MULBERRY STREET', '236 7504': 'ITALIAN AMERICAN MUSEUM',
+          '744 24': 'PUBLIC SCHOOL 11', '742 7': 'BAYARD RUSTIN CAMPUS', '741 10': 'N.Y.C. LAB SCHOOL', '767 68': 'LIBERTY HIGH SCHOOL', '769 55': '10TH PRECINCT'}
+WALL = {m[0]: m[1:] for m in re.findall(r"^    '(\w+): (\w+) \| (#\w+) \| (#\w+)", open(G + 'js/city/walls.js').read(), re.M)}
+SHINY = set('bronze bronzelight blackglass blackmetal greyglass aluminium steel whitemetal champagne greenglass seagreen blueglass deepblue paleglass clearglass silvermirror bluemirror goldglass copperglass paneldark panelgrey panelwhite zinc'.split())
+flat = lambda P: [round(float(v), 1) for p in P for v in p]; CUTS = J('cuts.json'); new = []; no = collections.Counter()
+for i, w in SK:
+    if w in ('made', 'tiny'): continue
+    q = B[i]; hit = [k for k in FT.query(U[i]) if FG[k].intersection(U[i]).area > .45 * U[i].area]; lot = FB[max(hit, key=lambda k: FG[k].intersection(U[i]).area)] if hit else None
+    p = LOT.get(lot) or {}; I = q[5]; form = FORMS[int(I[0])]; mat = MATS[int(I[1]) - 8] if I[1] >= 8 else 'red'; year = int(p.get('yearbuilt') or 0); cl = p.get('bldgclass') or ' '; hm = float(q[6][0])
+    if any(U[i].distance(sg.Point(c[0], c[1])) < 1 and not re.match(r'lenew|le\d|rows', c[3]) for c in CUTS): no['made by hand'] += 1; continue
+    if lot in ESTATE: no['estate'] += 1; continue
+    holy = form == 'church' or cl[0] == 'M' and lot not in TEMPLE
+    if holy and (any(math.hypot(c[0] - q[1][0], c[1] - q[1][1]) < 2.5 for c in J('cuts.json') if not re.match(r'lenew|le\d', c[3])) or lot in ('164 37', '164 44')): no['a church made by hand, or Downtown\'s'] += 1; continue
+    if hm < 3.2 or hm > 99: no['too low or a tower'] += 1; continue
+    lv = plans.plan(dict(roofs=[(float(y), r) for y, r in q[4]]), .9, 3.0, 20); TI = [[round(y0, 1), round(y1, 1), ring(r)] for y0, y1, P in lv for r in P if len(r.exterior.coords) < 60]
+    T0 = [t for t in TI if t[0] == 0]
+    if not T0: no['no outline'] += 1; continue
+    T0 = max(T0, key=lambda t: sg.Polygon(t[2]).area); TI = [T0] + [t for t in TI if t is not T0]; sk = key(rd(p.get('address') or '')); F = [v for v in fronts(T0[2], sk) if v[2] > 3.4][:16]
+    if not F: no['no street'] += 1; continue
+    top = max(t[1] for t in TI); fl = int(I[6]) or 1; g = float(I[5]) / 10 or 3.8; st = float(I[4]) / 50 + 2
+    kind = 'pray' if holy else 'fire' if lot in ('300 30', '342 60', '495 7') else 'school' if cl[0] == 'W' and hm > 6 else 'shop' if fl <= 2 and hm < 10.5 and cl[0] in 'KOSVCD YTQ' else 'garage' if cl[0] in 'GE' and hm < 15 or cl[0] == 'U' else 'hotel' if cl[0] == 'H' and year > 1960 else \
+        'glass' if mat in SHINY and year > 1945 else 'pre' if 0 < year < 1946 or form in ('grand', 'new law', 'three-part', 'prewar', 'garment', 'loft') else 'post' if year < 1984 or cl[:2] in ('D3', 'D4') and year < 1980 else 'bay' if year < 2003 else 'new'
+    if kind == 'shop' and hm > 8.5 and fl > 1 and year < 1946 and cl[0] in 'CD': kind = 'pre'
+    new.append([(p.get('address') or 'house %d' % q[1][0]).title().replace(' Street', '').replace(' Avenue', ' Av'), round(float(q[1][0]), 1), round(float(q[1][1]), 1), flat(T0[2]), T0[1], mat, kind, fl, [v[1] for v in F], round(st, 2), round(g, 1), year, [[t[0], t[1], flat(t[2])] for t in TI[1:]], PUBLIC.get(lot, '')])
+new.sort(key=lambda o: (o[1] // 128, o[2] // 128)); used = sorted({o[5] for o in new}); f = open(G + 'js/city/landmarks/' + OUT[1], 'w')
+f.write("/* Made by tools/landmarks/lowereast.py (its second half) from the City's 3D model, lots and register of facilities, the laser scan and the aerial photos. Don't edit. */\n(function () {\n  'use strict';\n  // [address, x, z of its cut, outline at the street, its height, wall, kind, storeys, street sides (the main one first), storey, street floor, year, [[from, to, outline] ...] above and beside, public name]\n"
+        + ("  Object.assign(RP.LowerEast.WALLS, " if WEST else "  RP.LowerEast.WALLS = ") + json.dumps({m: [re.search('brick|stucco|stone', WALL[m][0] + 'stone')[0], WALL[m][1], WALL[m][2]] for m in used}, separators=(',', ':')) + (");\n  RP.LowerEast.NEW.push(\n" if WEST else ";\n  RP.LowerEast.NEW = [\n") + ',\n'.join('    ' + json.dumps(o, separators=(',', ':')) for o in new) + ("\n  );\n})();\n" if WEST else "\n  ];\n})();\n")); f.close()
+print('newer, larger, public:', len(new), collections.Counter(o[6] for o in new), 'left:', dict(no), os.path.getsize(G + 'js/city/landmarks/' + OUT[1]) // 1024, 'KB')

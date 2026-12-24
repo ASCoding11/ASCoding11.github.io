@@ -100,13 +100,13 @@
   function lowToneMapping() {
     var tm = [
       'vec3 CustomToneMapping( vec3 color ) {',
-      '\tvec3 x = color * toneMappingExposure; float l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );',
-      '\tx *= mix( 1.35, 1.0, smoothstep( 0.012, 0.09, l0 ) ); x = max( mix( vec3( l0 ), x, 1.08 ), 0.0 );',
+      '\tfloat pk = floor( toneMappingExposure / 8.0 ); vec3 x = color * ( toneMappingExposure - pk * 8.0 ); pk /= 63.0; float l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );',
+      '\tx *= mix( mix( 1.35, 1.05, pk ), 1.0, smoothstep( 0.012, 0.09, l0 ) ); x = max( mix( vec3( l0 ), x, 1.08 ), 0.0 );',
       '\tfloat m = max( x.r, max( x.g, x.b ) ); vec4 y = vec4( x, m ), k = clamp( ( y * ( 2.51 * y + 0.03 ) ) / ( y * ( 2.43 * y + 0.59 ) + 0.14 ), 0.0, 1.0 );',
       '\tvec3 c = mix( k.rgb, x / max( m, 1e-5 ) * k.a, 0.4 ); float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );',
-      '\tc = mix( vec3( l ), c, 1.0 - 0.22 * smoothstep( 0.6, 1.0, l ) ); c += vec3( -0.003, 0.002, 0.008 ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) );',
-      '\tc *= mix( vec3( 1.0 ), vec3( 1.04, 1.0, 0.95 ), smoothstep( 0.45, 1.0, l ) );',
-      '\tc = clamp( ( sqrt( max( c, 0.0 ) ) - 0.5 ) * 1.05 + 0.5, 0.0, 1.0 ); c *= c;',   // (the contrast, on the picture as seen: a square root stands in for the screen's curve)
+      '\tc = mix( vec3( l ), c, 1.0 - 0.22 * smoothstep( 0.6, 1.0, l ) ); c += vec3( -0.003, 0.002, 0.008 ) * ( 1.0 - pk ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) );',
+      '\tc *= mix( vec3( 1.0 ), mix( vec3( 1.04, 1.0, 0.95 ), vec3( 1.0 ), pk ), smoothstep( 0.45, 1.0, l ) );',
+      '\tc = sqrt( max( c, 0.0 ) ); vec3 f = c * 0.5; c = ( c - 0.5 ) * mix( 1.05, 1.18, pk ) + 0.5; c = clamp( mix( c, 0.5 * ( c + f + sqrt( ( c - f ) * ( c - f ) + 0.0006 ) ), pk ), 0.0, 1.0 ); c *= c;',   // (the contrast, on the picture as seen: a square root stands in for the screen's curve)
       '\treturn clamp( c, 0.0, 1.0 );',
       '}'].join('\n');
     var tp = T.ShaderChunk.tonemapping_pars_fragment, ti = tp.indexOf('vec3 CustomToneMapping'), te = ti >= 0 ? tp.indexOf('}', ti) : -1;
@@ -175,16 +175,19 @@
     [-4, { exp: 1.18, lift: 1.15, sat: 1.08, cool: [-0.004, 0.001, 0.014], warm: [1.04, 1.0, 0.95], con: 1.08, vig: 0.26, bloom: 0.18, glow: 1.1, hue: 0.45 }],
     [1, { exp: 1.08, lift: 1.15, sat: 1.08, cool: [-0.004, 0.002, 0.012], warm: [1.05, 1.0, 0.93], con: 1.08, vig: 0.24, bloom: 0.14, glow: 1.4, hue: 0.45 }],
     [12, { exp: 0.92, lift: 1.3, sat: 1.08, cool: [-0.004, 0.002, 0.010], warm: [1.04, 1.0, 0.95], con: 1.05, vig: 0.22, bloom: 0.12, glow: 1.5, hue: 0.4 }],
-    [35, { exp: 0.86, lift: 1.4, sat: 1.08, cool: [-0.002, 0.002, 0.006], warm: [1.03, 1.0, 0.96], con: 1.035, vig: 0.2, bloom: 0.1, glow: 1.6, hue: 0.35 }]
+    [35, { exp: 0.86, lift: 1.4, sat: 1.08, cool: [-0.002, 0.002, 0.006], warm: [1.0, 1.0, 1.0], con: 1.035, vig: 0.2, bloom: 0.1, glow: 1.6, hue: 0.35 }]
   ];
   var _look = { cool: [0, 0, 0], warm: [1, 1, 1] };
   R.look = _look;
+  // Daylight out of doors has more punch than the table says: beside photographs of the same corners (tools/photos/pairs.py tone) ours was milky, its darkest tenth
+  // at .41 where theirs is at .32. So by day the lift goes and the contrast grows, but not under rain clouds, not indoors and not in the evening. [lift, contrast]
+  R.PUNCH = [0.88, 1.225]; R.punch = 0;
   R.grade = function (el, W) {   // (called by RP.Sky.update)
     var L = R.LOOK, i = 1, j, a, b, k; while (i < L.length - 1 && el > L[i][0]) i++;
     k = Math.max(0, Math.min(1, (el - L[i - 1][0]) / (L[i][0] - L[i - 1][0]))); a = L[i - 1][1]; b = L[i][1];
     for (j = 0; j < K.length; j++) _look[K[j]] = a[K[j]] + (b[K[j]] - a[K[j]]) * k;
     for (j = 0; j < 3; j++) { _look.cool[j] = a.cool[j] + (b.cool[j] - a.cool[j]) * k; _look.warm[j] = a.warm[j] + (b.warm[j] - a.warm[j]) * k; }
-    if (W && W.grade) W.grade(_look);
+    if (W && W.grade) W.grade(_look); k = Math.max(0, Math.min(1, (el - 2) / 12)); R.punch = k * k * (3 - 2 * k) * (1 - Math.min(1, 1.45 * RP.Sky.cloud.gloom)); for (j = 0; j < 3; j++) _look.cool[j] *= 1 - R.punch;
     if (R.post) R.post.look(_look);
   };
   // the old names for a time of day, for scenes that ask for one: they set the clock
@@ -360,7 +363,8 @@
       '  t *= 1.0 - uHurt * 0.45 * smoothstep(0.2, 0.6, r2 * 1.6);',
       '  t = mix(t, t * vec3(1.0, 0.3, 0.25), max(uHurt, uLow * 0.7) * 0.75 * smoothstep(0.15, 0.55, r2 * 1.6));',
       '  t = pow(max(t, 0.0), vec3(1.0 / 2.2));',
-      '  t = clamp((t - 0.5) * uCon + 0.5, 0.0, 1.0); t = mix(t, t * t * (3.0 - 2.0 * t), 0.15);',
+      // (the day's strong contrast would cut everything under .09 to black, dark bronze and wet stone with it: a soft foot keeps half of what they had)
+      '  { vec3 a = (t - 0.5) * uCon + 0.5, b = t * 0.5; t = clamp(mix(a, 0.5 * (a + b + sqrt((a - b) * (a - b) + 0.0006)), smoothstep(1.06, 1.2, uCon)), 0.0, 1.0); } t = mix(t, t * t * (3.0 - 2.0 * t), 0.15);',
       '  t *= mix(1.0 - uVig, 1.0, smoothstep(0.95, 0.25, sqrt(r2) * 1.2));',
       '  float g = hash(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 91.7) - 0.5; t += g * (0.016 * (1.0 - luma(t)) + 0.008);',   // grain, mostly in the darks; also dithers
       '  gl_FragColor = vec4(t, 1.0);',
@@ -399,7 +403,8 @@
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
     RP.Sky.rooms(R.camera.position, dt);
-    var eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside); if (P) P.fin.uniforms.uExp.value = eye; else r.toneMappingExposure = eye * 0.9;
+    var ce = R.camera.matrixWorld.elements, eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside); if (RP.CityLight && RP.CityLight.eye) eye *= 1 + (RP.CityLight.eye(R.camera.position, -ce[8], -ce[10], dt) - 1) * (1 - RP.Sky.inside); var pk = R.punch * (1 - RP.Sky.inside);
+    if (P) { var fu = P.fin.uniforms; fu.uExp.value = eye; fu.uLift.value = _look.lift + (R.PUNCH[0] - _look.lift) * pk; fu.uCon.value = _look.con + (R.PUNCH[1] - _look.con) * pk; } else r.toneMappingExposure = eye * 0.9 + 8 * Math.round(pk * 63);   // (Low has no final pass: the punch rides along in whole eights)
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
       // ../autores.js changes the drawing size by itself when frames drop: the targets follow it
@@ -425,10 +430,26 @@
   };
 
   // one frame with every hidden thing shown, so shaders compile behind the loading screen and not mid-fight
-  R.warm = function () {
-    var hidden = [];
-    R.scene.traverse(function (o) { if (!o.visible) { hidden.push(o); o.visible = true; } });
-    try { R.renderer.compile(R.scene, R.camera); R.draw(0); RP.CityLight.leafCheck(true); } catch (e) { console.warn(e); }
-    hidden.forEach(function (o) { o.visible = false; });
+  // Everything there is to draw is made ready for the card while the picture is dark: a few materials at a time, so that the page goes on living meanwhile
+  // (all in one go it stood still for 3 to 10 s). tell(done, all): how far it is. A promise
+  R.warm = function (tell) {
+    var r = R.renderer, gl = r.getContext(), hidden = [], groups = new Map(), all = [], px = new Uint8Array(4), H = R.post && R.post.hdr || null;
+    R.scene.traverse(function (o) {
+      if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite) || !o.material) return;
+      var k = [].concat(o.material).map(function (m) { return m.uuid; }).join() + (o.isSkinnedMesh ? 's' : '') + (o.isInstancedMesh ? 'i' : '') + (o.isBatchedMesh ? 'b' : ''), g = groups.get(k); if (!g) groups.set(k, g = []); g.push(o); all.push([o, o.layers.mask]);
+    });
+    var L = Array.from(groups.values()), n = L.length, i = 0, size = 6;
+    function some() {   // these few alone, drawn for good (the one pixel read back waits until the card is done with them)
+      var part = L.slice(i, i += size), t0 = performance.now(); hidden = []; R.scene.traverse(function (o) { if (!o.visible) { hidden.push(o); o.visible = true; } }); all.forEach(function (q) { q[1] = q[0].layers.mask; q[0].layers.mask = 0; });
+      part.forEach(function (g) { g.forEach(function (o) { o._warm = true; }); g.cull = g[0].frustumCulled; g[0].frustumCulled = false; });   // (one of each also when it lies outside the picture: else it would be made ready at the first turn of the head)
+      all.forEach(function (q) { if (q[0]._warm) { q[0].layers.mask = q[1]; q[0]._warm = undefined; } });
+      var was = r.getRenderTarget(); try { r.setRenderTarget(H); r.render(R.scene, R.camera); r.setRenderTarget(null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } catch (e) { console.warn(e); } r.setRenderTarget(was);
+      all.forEach(function (q) { q[0].layers.mask = q[1]; }); part.forEach(function (g) { g[0].frustumCulled = g.cull; }); hidden.forEach(function (o) { o.visible = false; });
+      var ms = performance.now() - t0; size = ms > 700 ? Math.max(2, size >> 1) : ms < 200 ? Math.min(24, size * 2) : size;
+    }
+    return new Promise(function (ok) { (function on() {
+      if (i < n) { some(); if (tell) tell(Math.min(i, n), n); return setTimeout(on, 0); }
+      hidden = []; R.scene.traverse(function (o) { if (!o.visible) { hidden.push(o); o.visible = true; } }); try { R.draw(0); RP.CityLight.leafCheck(true); } catch (e) { console.warn(e); } hidden.forEach(function (o) { o.visible = false; }); ok();
+    })(); });
   };
 })();

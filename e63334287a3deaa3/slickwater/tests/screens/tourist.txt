@@ -88,3 +88,68 @@ noodle | Number Nine Noodle | 5
 clock loft | The clock loft | 5
 ps 51 | P.S. 51 | 5
 hess triangle | 110 7th Ave S | 40
+canal and mott | Canal St & Mott St | 5
+34th & 7th | W 34th St & 7th Ave | 5
+42 & lex | E 42nd St & Lexington Ave | 5
+broadway and houston | Broadway & E Houston St | 30
+Bleecker & MacDougal | Bleecker St & MacDougal St | 5
+86th & lex | E 86th St & Lexington Ave | 5
+14th street union square | E 14th St & Broadway | 150
+55 water street | 55 Water St | 5
+strawberry fields | W 72nd St & Central Park W | 140
+the ramble | Belvedere Castle | 260
+bethesda fountain | Bethesda Terrace | 5
+central park zoo | 830 5th Ave | 200
+jackie o reservoir | 1071 5th Ave | 500
+delacorte theater | Belvedere Castle | 120
+wollman rink | 800 5th Ave | 400
+harlem meer | 5th Ave & E 105th St | 700
+tavern on the green | W 67th St & Central Park W | 120
+cleopatra's needle | 1000 5th Ave | 260
+conservatory garden | E 105th St & 5th Ave | 150
+zoo | Central Park Zoo | 5
+gracie mansion | E 88th St & East End Ave | 180
+pier 17 | 19 Fulton St | 280
+chelsea piers | W 21st St & 11th Ave | 260
+intrepid | W 46th St & 12th Ave | 190
+javits center | W 37th St & 11th Ave | 200
+seagram building | 375 Park Ave | 5
+citicorp center | 601 Lexington Ave | 5
+59th street bridge | Queensboro Bridge | 5 | shut
+holland tunnel | Canal St & Varick St | 700 | shut
+queens midtown tunnel | Midtown Tunnel | 5 | shut
+st marks place | St Mark's Pl & 2nd Ave | 220
+cooper union | 7 E 7th St | 60
+jefferson market library | 425 6th Ave | 60
+sheridan square | W 4th St & Washington Pl | 130
+fidi | 11 Wall St | 600
+soho | Broadway & Prince St | 330
+dewitt clinton park | W 53rd St & 11th Ave | 170
+confucius plaza | 33 Bowery | 120
+five points | Worth St & Baxter St | 110
+foley square | 40 Centre St | 160
+federal hall | 26 Wall St | 60
+castle clinton | 1 Battery Pl | 420
+fraunces tavern | 54 Pearl St | 60
+zuccotti park | Broadway & Liberty St | 110
+irish hunger memorial | Vesey St & North End Ave | 130
+brookfield place | 200 Vesey St | 220
+whitehall terminal | 4 South St | 220
+moynihan train hall | 421 8th Ave | 60
+fit | 227 W 27th St | 60
+diamond district | W 47th St & 5th Ave | 150
+tkts | W 47th St & Broadway | 90
+paley park | 3 E 53rd St | 50
+trump tower | 725 5th Ave | 60
+time warner center | 10 Columbus Cir | 60
+the pierre | 2 E 61st St | 60
+met life tower | 1 Madison Ave | 60
+the standard hotel | 848 Washington St | 60
+minetta tavern | 113 MacDougal St | 5
+cafe wha | 115 MacDougal St | 5
+the ear inn | 326 Spring St | 20
+puck building | 295 Lafayette St | 60
+the tombs | 125 White St | 5
+african burial ground | 290 Broadway | 110
+skyscraper museum | 39 Battery Pl | 130
+west side highway | 12th Ave | 12000

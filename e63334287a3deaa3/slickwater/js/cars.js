@@ -45,7 +45,7 @@
   C.stand = function (k) { if (GEO[k]) return k; var s = LIKE[k] == null ? (GEO.van ? 'van' : 'crossover') : LIKE[k]; return s && GEO[s] ? s : null; };
   C.load = function (all) {
     var v = 'v=' + (C.version || 2);
-    return fetch(DIR + 'fleet.json?' + v).then(function (r) { return r.json(); }).then(function (F) {
+    return fetch(DIR + 'fleet.json?' + v + '.3').then(function (r) { return r.json(); }).then(function (F) {
       C.kinds = F.kinds; C.mats = F.mats;
       function get(k) { return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) { F.kinds[k].raw = b; }); }
       return Promise.all(Object.keys(F.kinds).filter(function (k) {
@@ -193,14 +193,18 @@
     '  return o; }'].join('\n');
   // the same hollow as a height for the light, pixel by pixel: a flat door has too few corners to show it by its shape alone
   var HOLLOW = DENT.split('\n')[0] + '\nfloat hollow(vec3 p, int row, int n){ float h = 0.0; for (int i = 0; i < 8; i++) { if (i >= n) break; vec4 q = texelFetch(tCar, ivec2(4 + i, row), 0); float dirn = floor(q.w), dep = fract(q.w), r = 0.28 + dep * 1.5; vec3 e = p - q.xyz; if (dirn < 1.5) { e.x *= 0.62; e.z = max(0.0, abs(e.z) - 0.35) * 0.6; } else if (dirn < 3.5) { e.z *= 0.62; e.x = max(0.0, abs(e.x) - 0.25) * 0.8; } else e.y = max(0.0, abs(e.y) - 0.2) * 0.8; float k = clamp(1.0 - dot(e, e) / (r * r), 0.0, 1.0); k = k * k * (3.0 - 2.0 * k); h -= k * (dep * 1.15 + min(dep * 0.6, 0.12) * crumple(p, dirn)); } return h; }';
+  // what came off in a crash (js/loose.js): 1 front bumper, 2 rear bumper, 4 bonnet. A car keeps its cuts in its last two dents' places. The body shows what was behind
+  // them, sunk in and dark; the part itself is the same shape once more, only that part of it, and a third time mirrored, for its inside
+  var OFF = ['int offAt(vec3 p, vec4 a, vec4 b){ if (p.z > a.x && p.y < a.y) return 1; if (p.z < a.z && p.y < a.w) return 2; float x = abs(p.x) / max(b.z, 0.1); if (x < 1.0 && p.z > b.x && p.z < b.y - 0.13 * x * x * x && p.y > b.w) return 4; return 0; }'].join('\n');
   function vert(sh, clear) {
-    sh.vertexShader = '#define FARG ' + C.mats.findIndex(function (m) { return m[0] === 'farglass'; }) + '\n' + HEAD + '\n' + GLOW + '\n' + DENT + '\n' + sh.vertexShader
+    sh.vertexShader = '#define FARG ' + C.mats.findIndex(function (m) { return m[0] === 'farglass'; }) + '\n' + HEAD + '\n' + GLOW + '\n' + DENT + '\n' + OFF + '\n' + sh.vertexShader
       .replace('#include <begin_vertex>', ['#include <begin_vertex>',
         '  int row = int(getIndirectIndex(gl_DrawID)), mi = int(aux.x + 0.5); ivec2 mr = ivec2(0, mi); vec4 m0 = texelFetch(tMat, mr, 0), m1 = texelFetch(tMat, mr + ivec2(1, 0), 0), c0 = carAt(row, 0), c3 = carAt(row, 3);',
-        '  vec3 lp = position * ' + SC.toFixed(6) + '; float dam = 0.0; int nd = int(c3.w + 0.5); if (nd > 0) { bool pl = m1.z > 12.5 && m1.z < 16.5; vec3 at = pl ? vec3(0.0, lp.yz) : lp, dp = lp + dented(at, row, nd, dam) - at; if (pl) dp.z += sign(lp.z) * 0.035 * dam; transformed = dp / ' + SC.toFixed(6) + '; }',
+        '  vec3 lp = position * ' + SC.toFixed(6) + '; float dam = 0.0; int nd = int(c3.w + 0.5); if (nd > 0) { bool pl = m1.z > 12.5 && m1.z < 16.5; vec3 at = pl ? vec3(0.0, lp.yz) : lp; float mx = int(c3.z + 0.5) >> 14 == 1 ? -1.0 : 1.0; at.x *= mx; vec3 dd = dented(at, row, nd, dam) - at, dp = lp + vec3(dd.x * mx, dd.yz); if (pl) dp.z += sign(lp.z) * 0.035 * dam; transformed = dp / ' + SC.toFixed(6) + '; }',
+        '  int bits = int(c3.z + 0.5), off = bits >> 10; if (off > 0 && off < 8) { vec4 ca = carAt(row, 11), cb = carAt(row, 10); int w = offAt(lp, ca, cb); if ((w & off) > 0) { vec3 dq = w == 1 ? vec3(-0.05 * lp.x, 0.0, -0.10 * smoothstep(0.0, 0.25, lp.z - ca.x)) : w == 2 ? vec3(-0.05 * lp.x, 0.0, 0.10 * smoothstep(0.0, 0.25, ca.z - lp.z)) : vec3(0.0, -0.11, 0.0); transformed += dq / ' + SC.toFixed(6) + '; } }',
         '  int part = int(aux.w + 0.5); bool gone = part > 0 && ((int(c3.z + 0.5) >> part) & 1) == 1;',
-        '  vCol = vec4(mi == 0 ? c0.rgb : m0.rgb, mi == 0 ? m1.z - 1.0 : m1.z); vON = normal; vSurf = vec4(m0.a, m1.x, m1.y, aux.y / 255.0); vPos = vec4(lp, aux.z / 255.0); vDent = vec2(dam, fract(c0.a)); vNum = floor(c0.a); vHit = ivec2(row, nd);',
-        '  bool burnt = c3.z > 511.5; if (burnt) { vDent.y = -1.0; vSurf.yz = vec2(0.0); if (vCol.a > 12.5 && vCol.a < 15.5) { vCol.a = 0.0; vSurf.w = 1.0; } }',
+        '  vCol = vec4(mi == 0 ? c0.rgb : m0.rgb, mi == 0 ? m1.z - 1.0 : m1.z); vON = normal; vSurf = vec4(m0.a, m1.x, m1.y, aux.y / 255.0); vPos = vec4(lp, aux.z / 255.0); vDent = vec2(dam, fract(c0.a)); vNum = floor(c0.a); vHit = ivec2(row, nd + off * 16);',
+        '  bool burnt = ((bits >> 9) & 1) == 1; if (burnt) { vDent.y = -1.0; vSurf.yz = vec2(0.0); if (vCol.a > 12.5 && vCol.a < 15.5) { vCol.a = 0.0; vSurf.w = 1.0; } }',
         clear ? '  vGlow = vec3(0.0); if (gone) transformed = vec3(0.0);' : '  vGlow = gone ? vec3(0.0) : glowOf(int(m1.z + 0.5), row, m0.rgb); if (carAt(row, 2).z > 1.5 && !gone) { if (mi == FARG) { if (lp.y > 0.5 && lp.y < 3.1) vGlow += vec3(1.0, 0.93, 0.80) * (abs(lp.x) > 1.0 ? 0.30 : 0.10); } else if (abs(lp.x) < 1.2 && lp.y > 0.42 && lp.y < 3.0 && lp.z > -5.7 && lp.z < 5.0 && !(lp.y > 2.5 && normal.y > 0.05)) vGlow += (m0.rgb + 0.07) * vec3(1.0, 0.95, 0.86) * mix(1.0, 2.2, smoothstep(0.6, 2.6, lp.y)); }   /* a bus with its lights on inside */ if (gone) { vCol.rgb *= 0.25; vSurf.x = 0.7; vSurf.z = 0.0; }'].join('\n'));
   }
   var FHEAD = [
@@ -218,7 +222,7 @@
   var OWN = { uOwn: { value: -1 }, tOwn: { value: null } }; ['A', 'B', 'C', 'D', 'K', 'F', 'S', 'U', 'L'].forEach(function (k) { OWN['uO' + k] = { value: new T.Vector4() }; });
   var WEAR0 = ['varying vec3 vON; uniform int uOwn; uniform sampler2D tOwn; uniform vec4 uOA, uOB, uOC, uOD, uOK, uOF, uOS, uOU, uOL; uniform float uOwnT;',
     'float oh(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }'].join('\n');
-  var WEAR = ['if (vHit.x == uOwn && vCol.a < -0.5 && vDent.y >= 0.0) {',
+  var WEAR = ['if (vHit.x == uOwn && gOff == 0 && vCol.a < -0.5 && vDent.y >= 0.0) {',
     '  vec3 p = vPos.xyz, n = abs(vON), c = uOA.rgb, l3; float f = 1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), z = p.z / uOD.x + 0.5, y = clamp((p.y - uOD.z) / (uOD.y - uOD.z), 0.0, 1.0), far = 1.0 - smoothstep(12.0, 34.0, length(vViewPosition)), e2 = 0.0;',
     '  vec2 q = n.x > max(n.y, n.z) ? p.zy : n.y > n.z ? p.zx : p.xy; c = mix(c, uOB.rgb, uOK.x * smoothstep(0.12, 0.85, f + uOK.y * sin(z * 6.2 + y * 2.2)));',
     '  if (uOF.z > 0.5) { float h = 0.7 + 0.045 * sin(p.z * 5.0 + uOwnT * 0.9) + 0.025 * sin(p.z * 11.0 - uOwnT * 0.7), hy = p.y / uOD.w, l = n.y > max(n.x, n.z) ? 1.0 : hy - h, w = fwidth(hy) + 0.01; c = mix(uOC.rgb * (0.75 + 0.5 * hy), c, smoothstep(-w, w, l)); c = mix(c, vec3(0.85), smoothstep(0.065 + w, 0.065 - w, abs(l - 0.03))); }',
@@ -239,21 +243,26 @@
   var BUMP = 'vec3 bumped(vec3 n, vec3 vp, float h){ vec3 sx = dFdx(vp), sy = dFdy(vp), r1 = cross(sy, n), r2 = cross(n, sx); float d = dot(sx, r1); vec3 g = sign(d) * (dFdx(h) * r1 + dFdy(h) * r2); return normalize(abs(d) * n - g); }';
   function frag(sh, clear) {
     var q = RP.R.qname, mirror = q !== 'low' && RP.CityLight.MIRROR;
-    sh.fragmentShader = FHEAD + '\n' + (clear ? '' : WEAR0 + '\n') + HOLLOW + '\n' + BUMP + '\n' + sh.fragmentShader
+    sh.fragmentShader = FHEAD + '\n' + (clear ? '' : WEAR0 + '\nint gOff = 0;\n' + OFF + '\n') + HOLLOW + '\n' + BUMP + '\n' + sh.fragmentShader
+      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>' + (clear ? '' : '\n int nDent = vHit.y & 15; { int off = vHit.y >> 4; if (off > 0) { int w = offAt(vPos.xyz, texelFetch(tCar, ivec2(11, vHit.x), 0), texelFetch(tCar, ivec2(10, vHit.x), 0)); if (off > 7) { if ((off & 7) != w) discard; if (off > 15) gOff = 8; } else gOff = w & off; } }'))
       .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + (mirror ? RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR : ''))
       .replace('#include <color_fragment>', clear ? '#include <color_fragment>\n diffuseColor.rgb = vCol.rgb;' : ['#include <color_fragment>',
         '  { float w = max(fwidth(vSurf.w), 1e-4), g = vSurf.w * 0.012; cGap = clamp((0.17 - vSurf.w) / w + 0.5, 0.0, 1.0) * min(1.0, 0.7 / w); float soft = 1.0 - smoothstep(0.1, 0.9, vSurf.w);',
         '    vec3 lp = vPos.xyz; bool burnt = vDent.y < 0.0; float low = smoothstep(0.62, 0.12, lp.y), spat = cn(lp * vec3(9.0, 14.0, 9.0)) * 0.6 + cn(lp * 37.0) * 0.4; cDirt = vDent.y * clamp(low * 1.3 * (0.35 + spat) + 0.10 * spat * (1.0 - low) + (1.0 - vPos.w) * 0.35, 0.0, 1.0);',
         '    diffuseColor.rgb = vCol.rgb; if (vCol.a > 12.5 && vCol.a < 15.5) { cGap = 0.0; soft = 0.0; cDirt = vDent.y * 0.3 * spat; diffuseColor.rgb = mix(plateAt(vec2(vSurf.w, vPos.w), vCol.a, vCol.rgb), vec3(0.125, 0.112, 0.094), cDirt); } else if (vCol.a < 0.5 || vCol.a > 20.0) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.125, 0.112, 0.094), cDirt * 0.72); diffuseColor.rgb *= mix(1.0, 0.80, soft) * (1.0 - 0.94 * cGap);',
         // burnt out: bare metal, rusting in patches, soot above the windows and the wheels
-        '    if (burnt) { float a = cn(lp * 5.0) * 0.65 + cn(lp * 19.0) * 0.35, b = cn(lp * 41.0); cDirt = 1.0; diffuseColor.rgb = mix(vec3(0.022, 0.019, 0.017), mix(vec3(0.062, 0.036, 0.024), vec3(0.085, 0.078, 0.072), smoothstep(0.35, 0.8, cn(lp * 3.1 + 7.0))), smoothstep(0.30, 0.85, a + (lp.y - 0.9) * 0.22)) * (0.8 + 0.4 * b) * (1.0 - 0.85 * cGap); } }'].join('\n'))
+        '    if (burnt) { float a = cn(lp * 5.0) * 0.65 + cn(lp * 19.0) * 0.35, b = cn(lp * 41.0); cDirt = 1.0; diffuseColor.rgb = mix(vec3(0.022, 0.019, 0.017), mix(vec3(0.062, 0.036, 0.024), vec3(0.085, 0.078, 0.072), smoothstep(0.35, 0.8, cn(lp * 3.1 + 7.0))), smoothstep(0.30, 0.85, a + (lp.y - 0.9) * 0.22)) * (0.8 + 0.4 * b) * (1.0 - 0.85 * cGap); }',
+        // behind a bumper: a steel beam, foam and dark plastic; under the bonnet: the lid of an engine, hoses, a battery; the inside of a part is bare plastic or primer
+        '    if (gOff > 0) { cDirt = 0.35; cGap = 0.0; float n = cn(lp * 9.0), m = cn(lp * 31.0); vec3 c = vec3(0.016, 0.017, 0.018) * (0.6 + 0.8 * m); if (gOff == 8) c = vec3(0.030, 0.031, 0.033) * (0.7 + 0.6 * m) * (0.75 + 0.25 * step(0.12, abs(fract(lp.x * 2.6) - 0.5))); else if (gOff < 3) { vec4 ca = texelFetch(tCar, ivec2(11, vHit.x), 0); float y0 = (gOff == 1 ? ca.y : ca.w) - 0.13, b = smoothstep(0.065, 0.055, abs(lp.y - y0)); c = mix(c, vec3(0.16, 0.165, 0.17) * (0.75 + 0.35 * m), b * step(abs(lp.x), 0.72)); }',
+        '      else { vec4 cb = texelFetch(tCar, ivec2(10, vHit.x), 0); vec2 q = vec2(lp.x / cb.z, (lp.z - cb.x) / (cb.y - cb.x)); float e = step(abs(q.x), 0.52) * step(abs(q.y - 0.50), 0.26), r = step(0.18, abs(fract(q.x * 5.0) - 0.5)); c *= 0.5 + n; c = mix(c, vec3(0.045, 0.047, 0.050) * (0.55 + 0.6 * r), e); c = mix(c, vec3(0.10, 0.012, 0.010), step(abs(q.x - 0.78), 0.05) * step(abs(q.y - 0.30), 0.05)); c = mix(c, vec3(0.022, 0.024, 0.03), step(abs(q.x - 0.74), 0.17) * step(abs(q.y - 0.58), 0.13)); c = mix(c, vec3(0.14), step(abs(q.y - 0.93), 0.035) * step(abs(q.x), 0.9)); }',
+        '      diffuseColor.rgb = c; } }'].join('\n'))
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(vSurf.x, 0.92, ' + (clear ? '0.0' : 'max(cGap, cDirt * 0.8)') + ');')
-      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vSurf.y' + (clear ? '' : ' * (1.0 - 0.8 * cDirt)') + ';')
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (clear ? '' : '  { float s = vCol.a > 12.5 && vCol.a < 15.5 ? 1.0 : clamp(vSurf.w, 0.0, 1.0); float h = -0.0016 * (1.0 - s) * (1.0 - s) * (1.0 - s); if (vHit.y > 0 && s > 0.0) h += hollow(vPos.xyz, vHit.x, vHit.y) + 0.006 * vDent.x * (cn(vPos.xyz * 21.0) + 0.5 * cn(vPos.xyz * 47.0)); if (s < 1.0 || vHit.y > 0) normal = bumped(normal, -vViewPosition, h); }'))
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vSurf.y' + (clear ? '' : ' * (1.0 - 0.8 * cDirt)') + ';' + (clear ? '' : ' if (gOff > 0) { metalnessFactor = 0.0; roughnessFactor = 0.78; }'))
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (clear ? '' : '  { float s = vCol.a > 12.5 && vCol.a < 15.5 ? 1.0 : clamp(vSurf.w, 0.0, 1.0); float h = -0.0016 * (1.0 - s) * (1.0 - s) * (1.0 - s); if (nDent > 0 && s > 0.0) h += hollow(vPos.xyz, vHit.x, nDent) + 0.006 * vDent.x * (cn(vPos.xyz * 21.0) + 0.5 * cn(vPos.xyz * 47.0)); if (s < 1.0 || nDent > 0) normal = bumped(normal, -vViewPosition, h); }'))
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + (clear ? '' : '\n' + WEAR))
       .replace('#include <clearcoat_normal_fragment_begin>', '#include <clearcoat_normal_fragment_begin>\n#ifdef USE_CLEARCOAT\n clearcoatNormal = normal;\n#endif')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vGlow;')
-      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>' + (clear ? '' : '\n material.clearcoat = vSurf.z * (1.0 - cGap) * (1.0 - 0.85 * cDirt) * (1.0 - 0.5 * vDent.x);'))
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += ' + (clear ? 'vGlow' : 'gOff > 0 ? vec3(0.0) : vGlow') + ';')
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>' + (clear ? '' : '\n material.clearcoat = vSurf.z * (1.0 - cGap) * (1.0 - 0.85 * cDirt) * (1.0 - 0.5 * vDent.x); if (gOff > 0) material.clearcoat = 0.0;'))
       .replace('#include <lights_fragment_maps>', ['#include <lights_fragment_maps>',
         '  { float ao = vCol.a > 12.5 && vCol.a < 15.5 ? 0.8 : vPos.w; vec3 wr = inverseTransformDirection(reflect(-geometryViewDir, geometryNormal), viewMatrix), wp = cameraPosition + vFogDir;',
         mirror ? '    if (vSurf.x < 0.2 || vSurf.z > 0.05) { vec3 mc = cityMirror(wp, wr, 0.0) * 0.92; ' + (clear ? '' : 'if (vSurf.z > 0.05) clearcoatRadiance = mc * 1.5;') + ' if (vSurf.x < 0.2) radiance = mix(mc, radiance, vSurf.x * 4.0); }' : '',
@@ -361,10 +370,20 @@
   C.wheels = function (h, steer, turn, lift) { h.steer = steer; h.turn = turn; if (lift) for (var i = 0; i < lift.length; i++) h.lift[i] = lift[i]; };   // (before put)
   var LN = { head: 0, tail: 1, brake: 2, reverse: 3, left: 4, right: 5, inside: 6 /* 2: a bus lit inside at night */, sign: 7, red: 8, blue: 9 };
   C.lamps = function (h, o) { var ch = false; for (var k in o) { var i = LN[k]; if (i != null && h.l[i] !== o[k]) { h.l[i] = o[k]; ch = true; } } if (!ch) return; var l = h.l; row(h.i, 1, l[0], l[1], l[2], l[3]); row(h.i, 2, l[4], l[5], l[6], l[7]); if (h.r >= 0) row(h.r, 2, 0, 0, l[6], 0); row(h.i, 3, l[8], l[9], h.bits, h.dents); };
-  C.broken = function (h, bits) { h.bits = bits; row(h.i, 3, h.l[8], h.l[9], bits, h.dents); };
+  // parts come off (js/loose.js): which are gone is in the broken bits from 1 << 10 on (4: the cuts are there too). piece: the part w itself, two places in the pool
+  function cuts(i, L) { var b = L.b || [9, 9, 0.1, 9]; row(i, 11, L.f[0], L.f[1], L.r[0], L.r[1]); row(i, 10, b[0], b[1], b[2], b[3]); }
+  C.OFF = 10; C.pieceOf = function (h, w) {
+    if (!h || h.i < 0 || !h.K.loose || free.length < C.KEPT) return null; var P = { i: free.pop(), j: free.pop(), kind: h.kind, w: w, lvl: -1 }; [P.i, P.j].forEach(function (i, n) { for (var k = 0; k < 10; k++) { var o = (h.i * ROW + k) * 4; row(i, k, car[o], car[o + 1], car[o + 2], car[o + 3]); } row(i, 1, 0, 0, 0, 0); row(i, 2, 0, 0, 0, 0); cuts(i, h.K.loose); row(i, 3, 0, 0, (w | 8 | (n ? 16 : 0)) << 10 | h.bits & 1023, Math.min(6, h.dents)); O.setMatrixAt(i, _m.makeScale(0, 0, 0)); }); return P;
+  };
+  C.piecePut = function (P, m, d) {   // m: where the whole car would stand for the part to be there
+    var l = d < 12 ? 1 : d < 40 ? 2 : d < 90 ? 3 : 4; if (l !== P.lvl) { P.lvl = l; var D = GEO[P.kind]; [P.i, P.j].forEach(function (i, n) { if (l < 4) O.setGeometryIdAt(i, D.o[l]); O.setVisibleAt(i, l < (n ? 3 : 4)); }); } if (l > 3) return;
+    _m.copy(m).scale(_s); O.setMatrixAt(P.i, _m); _s.x = -SC; _m.copy(m).scale(_s); _s.x = SC; O.setMatrixAt(P.j, _m); O._matricesTexture.needsUpdate = true;
+  };
+  C.pieceFree = function (P) { [P.i, P.j].forEach(function (i) { O.setVisibleAt(i, false); free.push(i); }); P.i = -1; };
+  C.broken = function (h, bits) { if (bits >> 10 && !(h.bits >> 10) && h.K.loose) { if (h.dent && h.dent.length > 6) { h.dent.length = 6; h.dents = 6; } cuts(h.i, h.K.loose); } h.bits = bits; row(h.i, 3, h.l[8], h.l[9], bits, h.dents); };
   C.dent = function (h, x, y, z, depth, dir) {
     var D = h.dent = h.dent || [], i, best = -1, bd = 0.35; for (i = 0; i < D.length; i++) { var d = Math.hypot(D[i][0] - x, D[i][1] - y, D[i][2] - z); if (d < bd && D[i][4] === dir) { bd = d; best = i; } }
-    if (best >= 0) D[best][3] = Math.min(0.34, D[best][3] + depth * 0.6); else if (D.length < 8) { D.push([x, y, z, Math.min(0.34, depth), dir]); best = D.length - 1; } else { best = 0; for (i = 1; i < 8; i++) if (D[i][3] < D[best][3]) best = i; if (depth <= D[best][3]) return; D[best] = [x, y, z, Math.min(0.34, depth), dir]; }
+    if (best >= 0) D[best][3] = Math.min(0.34, D[best][3] + depth * 0.6); else if (D.length < (h.bits >> 10 ? 6 : 8)) { D.push([x, y, z, Math.min(0.34, depth), dir]); best = D.length - 1; } else { best = 0; for (i = 1; i < D.length; i++) if (D[i][3] < D[best][3]) best = i; if (depth <= D[best][3]) return; D[best] = [x, y, z, Math.min(0.34, depth), dir]; }
     h.dents = D.length; var q = D[best]; row(h.i, 4 + best, q[0], q[1], q[2], q[4] + q[3]); row(h.i, 3, h.l[8], h.l[9], h.bits, h.dents);
   };
   C.mend = function (h) { h.dent = []; h.dents = 0; h.bits = 0; row(h.i, 3, h.l[8], h.l[9], 0, 0); };

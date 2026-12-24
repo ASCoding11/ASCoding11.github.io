@@ -72,7 +72,9 @@
     '  if (r.y < 0.0) { vec3 g = vec3(0.09) * (uSkyC * 0.6 * citySky(vec3(p.x, 0.0, p.z) + vec3(r.x, 0.0, r.z) * 8.0, vec3(0.0)) + uSunC * 0.3 * citySun(vec3(p.x + r.x / -r.y * p.y, 0.2, p.z + r.z / -r.y * p.y), vec3(0.0)));',
     '    float gd = p.y / max(-r.y, 0.001); float seen = hit > 0.5 ? step(gd, length(q - p)) : 1.0; b = mix(b, g, seen); hit = max(hit, 1.0 - exp(r.y * 60.0)); }',
     '  return mix(sky, b, hit);',
-    '}'
+    '}',
+    // what a window pane sends back of it by day: photographs of towers are grey-blue, so most of the sky's blue goes and the evening's gold stays; straight on it is darker, at a flat angle the full sky
+    'vec3 paneMirror(vec3 m, float flat1){ float day = 1.0 - min(1.0, uHr.y * 3.0), blue = clamp((m.b - m.r) / max(m.b, 1e-4) * 2.0, 0.0, 1.0) * day; return mix(m, dot(m, vec3(0.2126, 0.7152, 0.0722)) * vec3(0.95, 1.0, 1.07) * mix(0.80, 1.0, flat1), 0.62 * blue); }'
   ].join('\n');
 
   var own = [], dirty = true, step = -1, cx = 1e9, cz = 1e9, N = 2048, M = 1, NS = 1536, ROWS = 40, HT, A, B, front, quad, scene, cam, march, copy, keep, dir = new T.Vector3(), fade = 1, tall = 60;
@@ -135,6 +137,24 @@
     if (dirty && step < 0 && !((L.now ? RP.City.missing : !L.passes && RP.City.nearMissing))) { step = 0; dirty = false; }   // (the first one waits until the streets round you are in)
     if (step >= 0) run(L.now || !L.passes ? 999 : 1);
   };
+  // How far the eye opens in the shade of the houses, as every camera does: 1 on an open square in the sun, more in a street that gets none. The light on the ground
+  // at the player and at two places ahead, from the same heights as the shader's citySun and citySky; one of the three a frame
+  L.open = 1; var amt = [1, 1, 1], look = 0, seen = 0, RING = [8, 24, 64], RINGK = [0.022, 0.012, 0.006];
+  function tall1(x, z) { var t = RP.City.heights(Math.floor(x / TILE), Math.floor(z / TILE)); return t ? T.DataUtils.fromHalfFloat(t[(Math.floor(z) & 255) * 256 + (Math.floor(x) & 255)]) : 0; }
+  function light1(x, y, z) {
+    var s = 0, i, j, a, h, D = R.sunDir, n = Math.hypot(D.x, D.z) || 1e-3, sun = 1, t; if (D.y < 0.02) sun = 0;
+    for (i = 0; i < 3; i++) { for (h = 0, j = 0; j < 8; j++) { a = (j + i * 0.33) * 0.7854; h += Math.max(0, tall1(x + Math.cos(a) * RING[i], z + Math.sin(a) * RING[i]) - y); } s += h / 8 * RINGK[i]; }
+    for (t = 3; t < 420 && sun; t *= 1.12) { h = y + t * D.y / n; if (h > tall) break; if (tall1(x + D.x / n * t, z + D.z / n * t) > h) sun = 0; }
+    a = L.U.uSkyC.value; h = L.U.uSunC.value; var sky = a[0] * 0.21 + a[1] * 0.72 + a[2] * 0.07, bm = (h[0] * 0.21 + h[1] * 0.72 + h[2] * 0.07) * Math.max(0, D.y); s = 1 / (1 + s);
+    return (sky * s + bm * sun + (1 - s) * (bm * 0.46 + sky * 0.16) * 0.6) / Math.max(1e-5, sky + bm);
+  }
+  L.eye = function (c, fx, fz, dt) {
+    var n = L.now ? 3 : 1, k, d; if (!L.on || !L.passes) return L.open = 1;
+    for (; n > 0; n--) { look = (look + 1) % 3; d = look * 14; amt[look] = light1(c.x + fx * d, Math.max(1, Math.min(c.y, 60)), c.z + fz * d); }
+    k = Math.pow(Math.max(0.08, (amt[0] + amt[1] + amt[2]) / 3), -L.EYE); k = 1 + (Math.min(k, 2.4) - 1) * Math.max(0, 1 - 1.5 * (RP.Sky.lampK || 0));
+    return L.open = L.now || !seen++ ? k : L.open + (k - L.open) * (1 - Math.exp(-(dt || 0.016) * 1.6));
+  };
+  L.EYE = 0.58;
   var sx = 0, sz = 0;
   function run(k) {   // k strips a frame, so a new shadow picture never costs a hitch; the old one stays up until it is ready
     var r = R.renderer, D = step ? dir : dir.copy(R.sunDir), h = Math.hypot(D.x, D.z) || 1e-3, old = r.getRenderTarget(), ac = r.autoClear, n = NS / ROWS, u = march.uniforms; r.autoClear = false;
