@@ -517,6 +517,6 @@ the pay and `tests/finds-check.js` go through the rows.
 
 From the repo root with `python3 -m http.server 8801` running: `BASE=http://localhost:8801 node
 e63334287a3deaa3/slickwater/tests/<name>-check.js` for `stream`, `vehicle`, `player`, `traffic`, `peds`, `heat`,
-`mission`, `finds`, `hud`, `audio`, `music`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). `medals` holds the medal times and that a prize is paid once; `again` holds what replays pay, "Try again" and jobs left unfinished. Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
+`mission`, `finds`, `hud`, `audio`, `music`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage kept shop screen`). `medals` holds the medal times and that a prize is paid once; `again` holds what replays pay, "Try again" and jobs left unfinished. Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
 drives a fixed 864 m loop and reports lap time, wall hits and spin-outs for every vehicle type; run it before and
 after any handling change and keep the numbers in that file's header. The sound mix has been measured, not heard.

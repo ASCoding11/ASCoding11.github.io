@@ -11,10 +11,12 @@
    - a tracer changes the colour of the one round in three of yours that already showed;
    Warzone's own looks (outfits, calling cards, emblems: the ones other players see) are in looks-mp.js.
 
-   THE LIST. L.ITEMS holds every item. The sold ones must match shop/catalog/ironveil.js (and warzone.js) exactly (the same
-   names, order and rarity: their `no` counts from 1 in catalogue order); the earned ones are never sold, are not in the
-   catalogue, and count from 20. tests/locker.js fails if the two lists differ. To add a look: add it at the END of its slot
-   here and in the catalogue (numbers and ids never move once a game's shop is open), and draw it below. */
+   THE LIST. L.ITEMS holds every item, and must match shop/catalog/ironveil.js (and warzone.js) exactly (the same names, order,
+   numbers and rarity): every look comes out of the game's drops, and none is earned by playing. Each slot has two runs, from 1
+   and from 20: until 24 December 2026 those from 20 were earned (locker.js keeps them for whoever had one). A look marked `hid`
+   says "you did this", so no drop can hold it: it is not in the catalogue, and only someone who had earned it still sees it.
+   tests/locker.js fails if the two lists differ. To add a look: add it at the END of its slot here and in the catalogue
+   (numbers and ids never move), and draw it below. */
 (function () {
   'use strict';
   const MO = window.MO, PI = Math.PI, L = MO.looks = { tracer: null, worn: {} };
@@ -24,15 +26,9 @@
   const I = L.ITEMS = [], BY = L.byId = {}, slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const PRE = { ironveil: 'iv', warzone: 'wz' };
   const add = (game, slot, rows, from) => rows.forEach((r, i) => { const it = { game: game, slot: slot, no: from + i, id: PRE[game] + '-' + slot + '-' + slug(r[0]), name: r[0], rarity: r[1], desc: r[2] };
-    if (r.length > 4) { it.earn = r[3]; it.how = r[4]; } it.look = r[r.length - 1]; I.push(it); BY[it.id] = it; });
-  const C = 'common', U = 'uncommon', R = 'rare', E = 'epic', G = 'legendary', EN = 'earned';
+    it.look = r[3]; if (r[4]) it.hid = true; I.push(it); BY[it.id] = it; });
+  const C = 'common', U = 'uncommon', R = 'rare', E = 'epic', G = 'legendary';
   L.SLOTS = [['camo', 'Camos'], ['charm', 'Charms'], ['sleeve', 'Sleeves'], ['tracer', 'Tracers']];
-
-  /* what the save says you have done (an earned item asks one of these: [how far, out of]) */
-  const recs = () => { const M = MO.save.missions || {}; return MO.missions.list.map((d) => M[d.id] || {}); };
-  const count = (f, n) => [Math.min(n, recs().filter(f).length), n];
-  L.progress = (it) => (it.earn ? it.earn() : null);
-  L.earned = (it) => { const p = L.progress(it); return !!p && p[0] >= p[1]; };
 
   /* ------------------------------------------------------------------ patterns: small tiling paintings, made the first time one is seen */
   const hex = (h) => '#' + (h >>> 0).toString(16).padStart(6, '0');
@@ -129,7 +125,7 @@
      put(body, tor(0.0026, 0.0007), SI(), 0, -0.0005, 0, 0, PI / 2); g.add(body);
     g.traverse((o) => { if (o.isMesh) { o.layers.set(1); o.frustumCulled = false; } }); return g; };
 
-  /* ------------------------------------------------------------------ the rows: name, rarity, what it is, (earned: how far, how to), the key of its drawing above */
+  /* ------------------------------------------------------------------ the rows: name, rarity, what it is, the key of its drawing above */
   add('ironveil', 'camo', [
     ['Olive Drab', C, 'Flat olive paint over steel and wood, rubbed bright at the edges.', 'olive'],
     ['Sand Dune', C, 'Sprayed bands of tan and brown, end to end.', 'dune'],
@@ -142,9 +138,9 @@
     ['Gilded Parade', G, 'Blued steel inlaid with gold scrollwork, gold fittings and red-brown wood.', 'parade'],
     ['Sunburst Gold', G, 'Gold all over, engraved with rising suns.', 'gold']], 1);
   add('ironveil', 'camo', [
-    ['Long March', EN, 'Bluing worn away to bare steel, and a tally cut into pale wood.', () => count((r) => r.done, 8), 'Finish all eight missions.', 'march'],
-    ['Case Hardened', EN, 'Steel in swirls of blue, straw and purple, on honey-coloured wood.', () => count((r) => (r.best | 0) >= 4, 5), 'Reach grade Sharp or better on five missions.', 'casehard'],
-    ['Veteran Black', EN, 'Black lacquer on steel, deep red wood.', () => count((r) => r.vet, 8), 'Finish all eight missions on Veteran.', 'veteran']], 20);
+    ['Long March', U, 'Bluing worn away to bare steel, and a tally cut into pale wood.', 'march'],
+    ['Case Hardened', R, 'Steel in swirls of blue, straw and purple, on honey-coloured wood.', 'casehard'],
+    ['Veteran Black', E, 'Black lacquer on steel, deep red wood.', 'veteran']], 20);
   add('ironveil', 'charm', [
     ['Brass Button', C, 'A tunic button with a star.', 'button'],
     ['Wooden Whistle', C, 'A carved whistle with brass bands.', 'whistle'],
@@ -154,22 +150,22 @@
     ['Brass Lantern', E, 'A tiny storm lantern that glows.', 'lantern'],
     ['Golden Horseshoe', G, 'For luck, in gold.', 'horseshoe']], 1);
   add('ironveil', 'charm', [
-    ['Clover Leaf', EN, 'Four green leaves with a gold heart.', () => count((r) => r.done, 4), 'Finish four missions.', 'clover'],
-    ['Silver Dove', EN, 'A silver dove with a gold beak.', () => count((r) => (r.best | 0) >= 5, 1), 'Reach grade Textbook on any mission.', 'dove']], 20);
+    ['Clover Leaf', U, 'Four green leaves with a gold heart.', 'clover'],
+    ['Silver Dove', E, 'A silver dove with a gold beak.', 'dove']], 20);
   add('ironveil', 'sleeve', [
     ['Khaki Drill', C, 'Pale khaki sleeves and tan leather gloves.', 'khaki'],
     ['Red Flannel', U, 'A red checked shirt and dark brown gloves.', 'flannel'],
     ['Navy Wool', U, 'Deep blue sleeves and cream gloves.', 'navy'],
     ['Cable Knit', R, 'A cream cable-knit jumper and russet gloves.', 'aran']], 1);
   add('ironveil', 'sleeve', [
-    ['Snow Smock', EN, 'A white smock and grey gloves.', () => { const m = (MO.save.missions || {}).radiomast || {}; return [m.done && (m.best | 0) >= 3 ? 1 : 0, 1]; }, 'Finish The Radio Mast at grade Clean or better.', 'snow'],
-    ['Airborne Camouflage', EN, 'A blotched jump smock and dark gloves.', () => count((r) => (r.best | 0) >= 3, 6), 'Reach grade Clean or better on six missions.', 'airborne']], 20);
+    ['Snow Smock', R, 'A white smock and grey gloves.', 'snow'],
+    ['Airborne Camouflage', E, 'A blotched jump smock and dark gloves.', 'airborne']], 20);
   add('ironveil', 'tracer', [
     ['Green Line', C, 'Your tracer rounds burn green.', 'green'],
     ['Red Line', U, 'Your tracer rounds burn red.', 'red'],
     ['Ice Blue', R, 'Your tracer rounds burn pale blue.', 'blue'],
     ['Golden Comet', E, 'Your tracer rounds burn gold, bigger and brighter.', 'comet']], 1);
-  add('ironveil', 'tracer', [['Violet Line', EN, 'Your tracer rounds burn violet.', () => count((r) => r.vet, 3), 'Finish three missions on Veteran.', 'violet']], 20);
+  add('ironveil', 'tracer', [['Violet Line', R, 'Your tracer rounds burn violet.', 'violet']], 20);
   L.add = add; L.star = star;
   L.of = (slot) => I.filter((i) => i.slot === slot);
   L.byNo = (slot, no) => I.find((i) => i.slot === slot && i.no === no) || null;
