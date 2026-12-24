@@ -328,6 +328,8 @@
     'Quit to the title? Your progress in this mission will be lost.': '¿Salir al inicio? Perderás tu progreso en esta misión.', 'Start again from the beginning? Your progress in this mission will be lost.': '¿Empezar otra vez desde el principio? Perderás tu progreso en esta misión.', 'Checkpoint': 'Punto de control',
 
     // ---------------- settings ----------------
+    'The game is slow on this computer. At the next start or retry the graphics go to Low. You can change that in Settings.': 'El juego va lento en esta computadora. Al empezar o reintentar, los gráficos pasarán a Bajos. Puedes cambiarlo en Ajustes.',
+    'The graphics are now on Low, because the game was slow on this computer. You can change that in Settings.': 'Los gráficos ahora están en Bajos, porque el juego iba lento en esta computadora. Puedes cambiarlo en Ajustes.',
     'Language': 'Idioma', 'Graphics': 'Gráficos', 'Low (Chromebooks, phones)': 'Bajos (Chromebook, móvil)', 'Medium': 'Medios', 'High': 'Altos', 'The new graphics setting is applied when you press Done: the page reloads.': 'Los gráficos nuevos se aplican al pulsar Listo: la página se recarga.',
     'Difficulty': 'Dificultad', 'Easy': 'Fácil', 'Normal': 'Normal', 'Hard': 'Difícil',
     'Aim assist': 'Ayuda al apuntar', 'Full': 'Completa', 'Partial': 'Parcial', 'Light': 'Ligera', 'Off': 'Apagada',

@@ -36,7 +36,7 @@
   }
   // back: free roam's spot to get up at, with the run as it was (see again below)
   Run.start = function (id, fromStep, back) {
-    var m = RP.missions.list[id]; if (!m) return;
+    var m = RP.missions.list[id]; if (!m || !back && Run.swap(id, fromStep)) return;
     clearWorld(); RP.HUD.reset(); RP.In.reset();
     G.mission = { def: m, id: id, step: fromStep || 0, reinforce: m.reinforce, spawns: m.spawns, from: fromStep || 0 };
     var mm = G.mission;
@@ -116,7 +116,20 @@
   // A reload (or new graphics, which need one) in the middle of a mission: its last checkpoint waits in this tab, and the
   // title offers to go on from it. Quitting or finishing forgets it.
   var KEEP = 'blacktie:run';
-  function keep() { var c = Run.cpPos; try { sessionStorage.setItem(KEEP, JSON.stringify({ v: 1, id: G.mission.id, cp: Run.cp || 0, pos: c ? [c.x, c.y, c.z] : null, yaw: Run.cpYaw || 0, s: Run.cpS })); } catch (e) {} }
+  function keep(id, cp) {
+    var c = Run.cpPos; if (cp == null) cp = Run.cp || 0;
+    try { sessionStorage.setItem(KEEP, JSON.stringify({ v: 1, id: id || G.mission.id, cp: cp, pos: c ? [c.x, c.y, c.z] : null, yaw: Run.cpYaw || 0, s: Run.cpS, kit: Run.cpKit, falls: Run.falls })); return true; } catch (e) { return false; }
+  }
+  // Graphics found too slow for this computer (RP.R.watch) change here, where a mission starts, starts again or is left:
+  // the page reloads on Low and the title offers to go straight on. If this browser can't keep the run or the setting, nothing changes.
+  var SWAP = 'blacktie:swap';
+  Run.swap = function (id, step) {
+    if (!R.slow() || id && !keep(id, step || 0)) return false;
+    try { if (!JSON.parse(localStorage.getItem('blacktie:settings')).autoLow) return false; sessionStorage.setItem(SWAP, '1'); } catch (e) { return false; }
+    G.running = false; location.reload(); return true;
+  };
+  // the title says so once, after that reload
+  function swapped() { var w = null; try { w = sessionStorage.getItem(SWAP); sessionStorage.removeItem(SWAP); } catch (e) {} $('swapNote').hidden = !w; }
   function forget() { try { sessionStorage.removeItem(KEEP); } catch (e) {} offer(); }
   function kept() {
     var k = null; try { k = JSON.parse(sessionStorage.getItem(KEEP) || 'null'); } catch (e) {}
@@ -128,7 +141,11 @@
   function offer() { var k = kept(), b = $('btnGoOn'); b.hidden = !k; $('btnPlay').classList.toggle('primary', !k); if (k) b.textContent = RP.t('Continue: {title}', { title: RP.t(RP.missions.list[k.id].title) }); }
   function goOn() {
     var k = kept(); if (!k) return offer();
-    if (k.cp) { Run.cp = k.cp; Run.cpPos = new T.Vector3(k.pos[0], k.pos[1], k.pos[2]); Run.cpYaw = +k.yaw || 0; Run.cpS = k.s; }
+    if (k.cp) {
+      Run.cp = k.cp; Run.cpPos = new T.Vector3(k.pos[0], k.pos[1], k.pos[2]); Run.cpYaw = +k.yaw || 0; Run.cpS = k.s;
+      Run.cpKit = k.kit && k.kit.armour >= 0 && k.kit.mods && typeof k.kit.mods === 'object' ? k.kit : null;
+    }
+    if (k.falls && typeof k.falls.at === 'string' && k.falls.n > 0) Run.falls = { at: k.falls.at, n: k.falls.n };
     Run.open(k.id, k.cp);
   }
   function sound() { RP.Audio.hold(document.hidden || !G.running || G.paused); }
@@ -210,7 +227,7 @@
     $('resRetry').onclick = function () { Run.start(mm.id, won ? 0 : (Run.cp || 0)); };
     // after the last mission, a job or free roam there are always the jobs to go on to
     var nx = won && !d.free && !d.job ? nextMission(d.id) : null; $('resNext').hidden = !won && !d.job; $('resNext').textContent = nx ? 'Next mission' : 'Jobs'; $('resNext').classList.toggle('primary', won); $('resRetry').classList.toggle('primary', !won);
-    $('resNext').onclick = function () { if (nx) return Run.open(nx); G.running = false; toTitle(); listMissions(); showScreen('missions'); var j = document.querySelector('#missionList .job'); if (j) { j.scrollIntoView({ block: 'nearest' }); j.focus({ preventScroll: true }); } };
+    $('resNext').onclick = function () { if (nx) return Run.open(nx); G.running = false; toTitle(true); listMissions(); showScreen('missions'); var j = document.querySelector('#missionList .job'); if (j) { j.scrollIntoView({ block: 'nearest' }); j.focus({ preventScroll: true }); } };
     RP.after(won ? 0.9 : 0, function () { G.paused = true; RP.Audio.alarm(false); sound(); showScreen('results'); unlockPointer(); });
   }
   // the best so far: a time (less is better) or, for a job with `more`, a count
@@ -329,7 +346,7 @@
     list.innerHTML = html;
     list.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { RP.Audio.init(); Run.open(b.getAttribute('data-m')); }; });
   }
-  function toTitle() { RP.Audio.alarm(false); sound(); forget(); clearWorld(); menuScene(); showScreen('title'); }
+  function toTitle(on) { RP.Audio.alarm(false); sound(); forget(); if (!on && Run.swap()) return; clearWorld(); menuScene(); showScreen('title'); }   // (on: only passing through)
   function buildMenus() {
     listMissions();
     $('btnGoOn').onclick = function () { RP.Audio.init(); goOn(); }; offer();
@@ -349,7 +366,7 @@
     $('resMenu').onclick = function () { G.running = false; toTitle(); };
     $('noteOk').onclick = function () { try { localStorage.setItem('blacktie:note', '1'); } catch (e) {} showScreen('title'); };
     if (RP.touch) { $('tPause').addEventListener('click', function () { pause(true); }); $('tMap').addEventListener('click', function () { openMap(null); }); }
-    $('setBack').onclick = function () { RP.saveSettings(); if (qWant && qWant !== R.qname) { R.setQuality(qWant); return; } showScreen(setFrom); };
+    $('setBack').onclick = function () { if (qWant && qWant !== R.qname) { R.setQuality(qWant); return; } if (qWant) RP.settings.quality = qWant; RP.saveSettings(); showScreen(setFrom); };
   }
   // the controls of the device in hand first, the others a tab away
   function openControls(from) {
@@ -372,7 +389,7 @@
   function openSettings(from) {
     setFrom = from; qWant = null; showScreen('settings');
     var S = RP.settings, f = $('setForm');
-    f.quality.value = R.qname; f.targeting.value = S.targeting; aaNote(); f.difficulty.value = S.difficulty;
+    f.quality.value = R.slow() ? 'low' : R.qname; f.targeting.value = S.targeting; aaNote(); f.difficulty.value = S.difficulty;
     f.sens.value = S.sens; f.volume.value = S.volume; f.music.value = S.music; f.invertY.checked = S.invertY; f.blood.checked = S.blood; f.camShake.checked = S.camShake; f.vibrate.checked = S.vibrate !== false; f.fov.value = S.fov || 0; f.aimSens.value = S.aimSens || 1; f.subtitles.checked = S.subtitles !== false;
     f.onchange = function (e) {
       var t = e.target;
@@ -400,10 +417,14 @@
   var acc = 0, last = 0, STEP = TU.step;
   function frame(now) {
     requestAnimationFrame(frame);
-    var dt = Math.min(0.1, (now - last) / 1000 || 0.016); last = now;
+    var ms = now - last, dt = Math.min(0.1, ms / 1000 || 0.016); last = now;
+    if (!RP.test) RP.watch(ms);
     if (document.hidden || (RP.test && !RP.live)) return;
     tick(dt);
   }
+  RP.watch = function (ms) {   // (the tests call it with made-up frame times)
+    if (R.watch(ms, G.running && !G.paused && !G.over && !document.hidden && !curScreen())) RP.emit('sub', 'The game is slow on this computer. At the next start or retry the graphics go to Low. You can change that in Settings.', 8, true);
+  };
   function tick(dt) {
     if (Run.due) { var due = Run.due; Run.due = null; due(); }
     RP.In.update(dt);
@@ -525,7 +546,7 @@
       L.step('Setting the scene');
       return L.painted();
     }).then(function () {
-      menuScene();
+      menuScene(); swapped();
       R.warm();
       var seen = false; try { seen = localStorage.getItem('blacktie:note') === '1'; } catch (e) {}
       showScreen(seen || RP.test ? 'title' : 'note');

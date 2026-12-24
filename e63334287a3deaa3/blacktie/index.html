@@ -64,6 +64,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a.btn:focus-visibl
 .title h1 em{display:block;font:600 15px/1 var(--f-cond);letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin:0 0 14px 3px}
 .title h1 span{display:block;font-weight:600;font-size:clamp(30px,5.4vh,50px);line-height:1;letter-spacing:.3em;text-transform:uppercase;margin-left:2px}
 .title h1 b{display:block;font-weight:700;font-size:clamp(84px,17vh,164px);line-height:.86;letter-spacing:-.01em}
+.title:has(#swapNote:not([hidden])) h1+p{display:none} #swapNote{margin:0 0 14px!important}
 .title p{color:rgba(246,241,231,.86);margin:18px 0 24px;font-size:16px;line-height:1.5;max-width:400px;text-shadow:0 1px 8px rgba(10,15,28,.7)}
 .menu{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .btn{background:rgba(12,18,32,.5);border:1px solid var(--line);border-radius:999px;padding:11px 22px;font:600 15px var(--f-ui);letter-spacing:.02em;min-height:44px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
@@ -408,6 +409,7 @@ if (!window.BT_LOCKED) LoadScreen.open({
   <div><h1><em>A Lantern Bureau file</em><span>Agent</span><b>00X</b></h1>
   <p>Amalfi, late summer. A fixer for the Halcyon Group is laundering money through a villa above the sea. Get in, get the ledger, get out.</p></div>
   <div class="menu">
+    <p id="swapNote" hidden>The graphics are now on Low, because the game was slow on this computer. You can change that in Settings.</p>
     <button class="btn primary" id="btnGoOn" hidden></button>
     <button class="btn primary" id="btnPlay">Story missions</button>
     <button class="btn" id="btnFree">Free roam</button>
