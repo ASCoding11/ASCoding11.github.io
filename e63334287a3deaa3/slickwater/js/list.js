@@ -180,6 +180,7 @@
       city/landmarks/chelsea-churches
       city/landmarks/chelsea-schools
       city/landmarks/chelseapublic
+      city/landmarks/chelseawalk
       city/landmarks/chelsearoofs
       city/landmarks/chelsea-roofs
       city/landmarks/villagesmarks
