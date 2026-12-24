@@ -59,7 +59,7 @@
     if (was && was.own) mm.own = JSON.parse(JSON.stringify(was.own));
     m.setup(mm);
     G.guards.forEach(function (g, i) { g.no = i; });   // (the men the mission posts: a checkpoint remembers which of them are down)
-    if (RP.Goals) RP.Goals.start(mm, was);
+    if (RP.Goals) { RP.Goals.start(mm, was); RP.Day.start(mm, was); }
     if (was) { p.kills = was.kills; p.shots = was.shots; p.hits = was.hits; if (was.unseen != null) mm.unseen = was.unseen; }
     // cars and a launch to take (map data: RP.map.vehicles = [[type, x, z, yaw], ...]; a mission can add its own)
     ((RP.map && RP.map.vehicles) || [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, -Math.PI / 2], ['boat', 30, 52, Math.PI / 2]]).concat(m.vehicles || []).forEach(function (v) { RP.Vehicles.spawn(v[0], v[1], v[2], v[3], v[4]); });
@@ -107,7 +107,7 @@
   // what this run has done so far, and what is carried: for a checkpoint, and for getting up again in free roam
   function mark(mm) {
     var lost = losses();
-    Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, down: lost.down, groups: lost.groups, goals: RP.Goals ? RP.Goals.keep() : null, own: mm.own ? JSON.parse(JSON.stringify(mm.own)) : null };
+    Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, down: lost.down, groups: lost.groups, goals: RP.Goals ? RP.Goals.keep() : null, own: mm.own ? JSON.parse(JSON.stringify(mm.own)) : null, day: mm.day ? mm.day.key : null };
     Run.cpKit = { armour: G.player.armour, mods: {} };
     for (var w in G.player.inv) if (G.player.inv[w].mods) Run.cpKit.mods[w] = Object.assign({}, G.player.inv[w].mods);
   }
@@ -164,7 +164,7 @@
     Run.open(k.id, k.cp, k.roam);
   }
   function sound() { RP.Audio.hold(document.hidden || !G.running || G.paused); }
-  document.addEventListener('visibilitychange', sound);
+  document.addEventListener('visibilitychange', function () { sound(); if (!document.hidden && !$('missions').hidden && RP.Day.stale()) listMissions(); });   // (a new day since the list was made)
   function stepMission(dt) {
     var mm = G.mission; if (!mm || G.over) return;
     var s = mm.def.steps[mm.step]; adrift(mm, dt);
@@ -242,7 +242,7 @@
     if (why) $('resRows').innerHTML = '<p class="tip">' + RP.t(why) + '</p>';
     else if (!won && mm.tip) $('resRows').innerHTML = '<p class="tip">' + RP.t(mm.tip) + '</p>';   // (what this very run went wrong by)
     else if (!won && !d.job && d.tips) { var tl = d.footTips && !G.player.vehicle ? d.footTips : d.tips, tp = tl[Run.tip = ((Run.tip == null ? -1 : Run.tip) + 1) % tl.length]; $('resRows').innerHTML = '<p class="tip">' + RP.t(tp) + '</p>'; }
-    if (RP.Goals) RP.Goals.finished(won);
+    if (RP.Goals) { RP.Goals.finished(won); dayRow(RP.Day.finished(won)); }
     if (RP.Locker) RP.Locker.finished(won, $('resRows').parentNode);
     $('resRetry').textContent = won ? 'Play again' : (Run.cp ? 'Retry from checkpoint' : 'Retry');
     $('resRetry').onclick = function () { Run.start(mm.id, won ? 0 : (Run.cp || 0)); };
@@ -253,6 +253,8 @@
     var show = function () { RP.Audio.alarm(false); if (!RP.Cine.on) { G.paused = true; sound(); } showScreen('results'); unlockPointer(); };
     RP.after(won ? 0.9 : 0, function () { if (!(won && !RP.test && RP.Cine.close(d.id, show))) show(); });
   }
+  // the assignment of the day, under the rows of the mission it was given for
+  function dayRow(r) { var e = $('resDay'); e.hidden = !r; if (r) e.innerHTML = '<div class="ghead">Assignment of the day</div><span class="goal ' + (r.ok ? 'on' : 'off') + '"><i>' + (r.ok ? '✓' : '✕') + '</i><span>' + r.text + (r.note ? '<small>' + r.note + '</small>' : '') + '</span><b>' + (r.ok ? 'Done' : 'Not yet') + '</b></span>'; }
   // the best so far: a time (less is better) or, for a job with `more`, a count
   function record(d, v) { var rec = RP.save.done[d.id] || {}, old = rec.best > 0 && rec.best < 1e9 ? rec.best : 0; rec.done = true; rec.best = !old ? v : d.more ? Math.max(old, v) : Math.min(old, v); RP.save.done[d.id] = rec; return rec; }
   Run.record = function (d, v) { record(d, v); RP.writeSave(); };
@@ -274,7 +276,7 @@
   function focusables(scr) { return Array.prototype.filter.call(scr.querySelectorAll('button, a.btn, select, input'), function (el) { return !el.hidden && el.offsetParent !== null; }); }
   function focusFirst(id) {
     var scr = $(id); if (!scr) return;
-    var el = scr.querySelector('.btn.primary:not([hidden]), .mcard') || focusables(scr)[0];   // the main button, or the first mission
+    var el = scr.querySelector('.btn.primary:not([hidden]), .mcard:not(.day)') || focusables(scr)[0];   // the main button, or the first mission
     if (el) try { el.focus({ preventScroll: true }); } catch (e) {}
   }
   function moveFocus(d) {
@@ -358,7 +360,7 @@
 
   // the missions, with what has been done in each (made again whenever the screen opens)
   function listMissions() {
-    var list = $('missionList'), html = '', jobs = false;
+    var list = $('missionList'), html = RP.Day.card(), jobs = false;
     RP.missions.order.forEach(function (id) {
       var m = RP.missions.list[id], rec = RP.save.done[id] || {};
       if (m.job) {
