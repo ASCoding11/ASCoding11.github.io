@@ -23,10 +23,11 @@ The quality lead answers to the director, never to the build lead: whoever makes
 
 ## Size
 
-As few as the work needs, and under ten unless the owner asks for more, since every agent uses up the owner's allowance.
-- **Usual:** build lead, quality lead, and two to four specialists.
-- **New game, or a new look:** add the design lead and up to three more specialists.
-- A lead with only one specialist isn't needed: the director leads that part directly.
+Ten agents for each game or application, not counting the director (Arjun, December 2026): the three leads and seven specialists. A usual
+seven: structure, behaviour or features, measuring, online play, speed and phones, playing it as a beginner, and a fresh reviewer. Change the
+seven to fit the project, and start each one when there is work for it, not before: ten on the team doesn't mean ten at once.
+- Small fixes, text changes and questions still get no team.
+- One team is working at a time on one machine, or two when neither is running browsers.
 
 ## How it runs
 
