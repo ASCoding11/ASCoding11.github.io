@@ -171,7 +171,7 @@
     what = what || null; if ((this._holds || null) === what && !hex && !now) return; this._holds = what;
     // (the arm first comes back from what it held)
     var h = what && HOLD[what], c = this._carry; if (c && c.w > 0.02 && !now) { c.next = [what, hex]; return; } if (c && c.mesh.parent) c.mesh.parent.remove(c.mesh); this._carry = null; if (!h) return;
-    mat = mat || new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, metalness: 0, side: T.DoubleSide });
+    mat = mat || RP.Chars.lit(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, metalness: 0, side: T.DoubleSide }), false, true);
     var m = new T.Mesh(geo(what, hex || h.colors[Math.floor(Math.random() * h.colors.length)]), mat); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.visible = false; this.root.add(m);
     this._carry = { what: what, def: h, mesh: m, w: this._fresh > 0 ? 1 : 0, t: Math.random() * 5, sip: 8 + Math.random() * 16, sw: 0, sv: 0 };
   };

@@ -225,6 +225,19 @@
   }
   C.readyLooks = function () { open = true; WAITING.splice(0).forEach(ready); };     // (once all lights are there: a program is made for their number)
 
+  // Every material a person wears or is made of goes through here: see-through in front of the camera (js/through.js), and an end to how much lamplight a
+  // person takes. Lamps, shops and headlights add up without one (js/night.js), and two metres before a car a face was a white patch without eyes. Up to
+  // `x` the light stays as it is, what is over that is pressed together and never passes `y`. By day this does nothing: the lamps' light is on its own here
+  C.LAMPS = { value: new T.Vector2(2.2, 4.4) };
+  C.lit = function (m, crowd, held) {      // (held: a thing in a hand, whose place says nothing about where its owner stands, so never see-through)
+    var was = m.onBeforeCompile, key = m.customProgramCacheKey;
+    m.onBeforeCompile = function (sh, r) {
+      was.call(this, sh, r); sh.uniforms.uLampMax = C.LAMPS;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_maps>', T.ShaderChunk.lights_fragment_maps.split('cityLamps(').join('manLamps('))
+        .replace('void main() {', '#ifdef USE_FOG\nuniform vec2 uLampMax; vec3 manLamps(vec3 p, vec3 n) { vec3 c = cityLamps(p, n); float l = max(c.r, max(c.g, c.b)), w = uLampMax.y - uLampMax.x; return l > uLampMax.x ? c * ((uLampMax.x + w * (1.0 - exp((uLampMax.x - l) / w))) / l) : c; }\n#endif\nvoid main() {');
+    };
+    m.customProgramCacheKey = function () { return key.call(this) + '-l'; }; return held ? m : RP.Through.on(m, crowd);
+  };
   // How a person is shaded. The mesh carries what each part is made of (`_mat`: skin, gloss, eyeball, cloth that takes a
   // tint). Skin gets a little sheen and a warm edge where the light falls off, so a face does not look like painted
   // plastic; cloth a soft sheen in the sky's colour where it turns away from the eye, so a black suit keeps its shape
@@ -248,7 +261,7 @@
           '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55; }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, vMat.z), vMat.y));');
     };
-    m.customProgramCacheKey = function () { return 'rp-person'; }; RP.Through.on(m);
+    m.customProgramCacheKey = function () { return 'rp-person'; }; C.lit(m);
   }
   // Our own people. `_mat` is skin, gloss, wet (an eyeball), and the last number means `thin` on skin (ears, nostrils) and
   // `takes a tint` on cloth. Skin: light goes in and comes out a little further on, the red furthest, so the edge between
@@ -301,7 +314,7 @@
           '  reflectedLight.indirectDiffuse += material.diffuseColor * uRim * mix(vec3(0.86, 0.80, 0.76), vec3(1.0, 0.76, 0.62), coolK) * (0.10 + 0.62 * downK * downK) * skinS; }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= mix(1.0, 0.72, skinK) * (1.0 - 0.9 * scalpK); \n#ifdef ROUND_EYE\n material.specularF90 = mix(0.35, 1.0, max(eyeK, vMat.y));\n#else\n material.specularF90 = mix(0.35, 1.0, vMat.y * (1.0 - eyeK));\n#endif');
     };
-    m.customProgramCacheKey = function () { return 'gb-person'; }; RP.Through.on(m);
+    m.customProgramCacheKey = function () { return 'gb-person'; }; C.lit(m);
   }
   // Hair: cards cut from one grey picture of strands (assets/people/strands.webp), in the person's own colour. `_mat` is how deep in
   // the hair (0 dark to 1 on top), a number of the card's own, and how far along it. The light on hair is a band across the strands,
@@ -357,7 +370,7 @@
         .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = -dFdx(vViewPosition), py = -dFdy(vViewPosition); vec2 ux = dFdx(vUv), uy = dFdy(vUv); float dt = ux.x * uy.y - ux.y * uy.x; dt = abs(dt) < 1e-14 ? 1e-14 : dt; vec3 pu = (px * uy.y - py * ux.y) / dt, pv = (py * ux.x - px * uy.x) / dt; hairT = normalize(pu * furD.x + pv * furD.y + vec3(1e-7)); vec3 dn = (viewMatrix * vec4(0.0, -1.0, 0.0, 0.0)).xyz; dn -= normal * dot(dn, normal); hairT = normalize(mix(hairT, dn / max(length(dn), 0.2), 0.85 * furS));\n#ifdef UNDER\n hairT = normalize(dn + normal * 0.02);\n#endif\n hairT = normalize(hairT + normal * (0.35 + (furR - 0.5) * 0.4)); normal = normalize(normal + hairT * (furR - 0.5) * 0.5); }')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
     };
-    m.customProgramCacheKey = function () { return 'gb-fur' + curl; }; RP.Through.on(m); return (STRANDM[k] = m);
+    m.customProgramCacheKey = function () { return 'gb-fur' + curl; }; C.lit(m); return (STRANDM[k] = m);
   }
   function strandsOf(hex, fur) {
     if (fur) return furOf(hex, fur);
@@ -378,7 +391,7 @@
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
     };
     // (each flat piece of a card would catch the light as a block of its own: loose hair runs downhill over the head, and that is one smooth direction for all of them)
-    m.customProgramCacheKey = function () { return 'gb-strands'; }; RP.Through.on(m);
+    m.customProgramCacheKey = function () { return 'gb-strands'; }; C.lit(m);
     return (STRANDM[hex] = m);
   }
   // Hair is a few layers of cut-out cards. They are lit as one round head of hair: the mesh carries normals pointing out
@@ -390,7 +403,7 @@
       sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35; material.specularF90 = 0.12;');   // (a flat card's glancing sheen is what turned dark hair grey)
     };
-    m.customProgramCacheKey = function () { return 'rp-hair'; }; RP.Through.on(m);
+    m.customProgramCacheKey = function () { return 'rp-hair'; }; C.lit(m);
   }
   // the same body with its clothes in another colour (one material per body and tint, shared by everyone wearing it)
   var TINTED = {};

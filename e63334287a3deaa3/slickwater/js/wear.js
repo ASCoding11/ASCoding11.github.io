@@ -37,7 +37,7 @@
       sh.vertexShader = 'attribute vec4 _mat; uniform vec3 uAt; varying vec3 vP; varying float vEye;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vP = position - uAt; vEye = _mat.z; transformed += objectNormal * 0.0058;');
       sh.fragmentShader = 'uniform vec3 uE; varying vec3 vP; varying float vEye;\n' + sh.fragmentShader.replace('#include <map_fragment>', 'if (vEye > 0.6 || !(' + CUT[kind] + ')) discard; { float a = atan(vP.x, vP.z) * 90.0, kn = sin(a * 3.0) * 0.5 + 0.5, far = clamp(1.0 - fwidth(a * 3.0) * 0.4, 0.0, 1.0); diffuseColor.rgb *= mix(0.86, 0.62 + 0.48 * kn, far) * (0.94 + 0.06 * sin(vP.y * 2400.0) * far); }');   // (a rib knit)
     };
-    m.customProgramCacheKey = function () { return 'gb-mask-' + kind; }; RP.Through.on(m); return (MASKS[k] = m);
+    m.customProgramCacheKey = function () { return 'gb-mask-' + kind; }; RP.Chars.lit(m); return (MASKS[k] = m);
   }
   function mask(a, kind, hex) {
     var mat = maskMat(kind, hex, a.body), out = [];
@@ -146,7 +146,7 @@
     }
     g.setAttribute('skinIndex', new T.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new T.BufferAttribute(sw, 4)); return (GEO[k] = g);
   }
-  function cloth(hex) { var m = new T.MeshStandardMaterial({ color: RP.col(hex), vertexColors: true, roughness: 0.86, metalness: 0, side: T.DoubleSide }); m.onBeforeCompile = function () {}; m.customProgramCacheKey = function () { return 'gb-pack'; }; return RP.Through.on(m); }
+  function cloth(hex) { var m = new T.MeshStandardMaterial({ color: RP.col(hex), vertexColors: true, roughness: 0.86, metalness: 0, side: T.DoubleSide }); m.onBeforeCompile = function () {}; m.customProgramCacheKey = function () { return 'gb-pack'; }; return RP.Chars.lit(m); }
   AP.backpack = function (hex) {
     if ((this._packHex || null) === (hex || null)) return; this._packHex = hex || null; if (this._pack) { this._pack.parent && this._pack.parent.remove(this._pack); this._pack = null; } if (!hex || !C.template(this.body) || !this.bones.spine_03) return; var on = null; this.model.traverse(function (q) { if (!on && q.isSkinnedMesh && !/^(Hair|Face|Eye|Mask|Pack)/.test(q.name)) on = q; }); if (!on) return;
     packMat = packMat || {}; var g = packGeo(this.body), m = this._pack = new T.SkinnedMesh(g, packMat[hex] || (packMat[hex] = cloth(hex))); m.name = 'Pack'; m.bind(on.skeleton, on.bindMatrix); m.frustumCulled = false; m.position.copy(on.position); m.quaternion.copy(on.quaternion); m.scale.copy(on.scale); m.castShadow = m.receiveShadow = true; on.parent.add(m);
