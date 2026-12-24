@@ -199,7 +199,7 @@ body.touch .kbonly{display:none!important}
 #tGas{right:calc(20px + var(--sr));bottom:calc(26px + var(--sb));width:82px;height:82px;background:rgba(47,138,74,.8)}
 #tBrake{right:calc(112px + var(--sr));bottom:calc(18px + var(--sb));width:66px;height:66px;background:rgba(232,69,91,.75)}
 #tExit{right:calc(24px + var(--sr));bottom:calc(122px + var(--sb));width:54px;height:54px}
-#tReset{right:calc(88px + var(--sr));bottom:calc(112px + var(--sb));width:48px;height:48px;font-size:10px}
+#tReset{right:calc(88px + var(--sr));bottom:calc(112px + var(--sb));width:48px;height:48px;font-size:24px}
 #tHand{right:calc(150px + var(--sr));bottom:calc(92px + var(--sb));width:50px;height:50px;font-size:10px}
 body.drive #tAct,body.drive #tJump{display:none}
 body:not(.drive) #tGas,body:not(.drive) #tBrake,body:not(.drive) #tExit,body:not(.drive) #tReset,body:not(.drive) #tHand{display:none}
@@ -323,6 +323,7 @@ b.red,.ds b.red{color:#e8455b}
 #prompt .getcash.adc{background:linear-gradient(180deg,#7a5cff,#d13fb5)}
 .wbacts{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px}.wbacts .big{font-size:20px;min-height:54px;padding:12px 48px;min-width:min(260px,100%)}
 #wbAd[hidden]{display:block!important;visibility:hidden}   /* its room stays: an ad that comes late must not move Collect */
+@media (max-height:400px){.card:has(.wbacts) h2{font-size:18px;margin:0 0 2px}.card:has(.wbacts) p{font-size:13px;line-height:1.25;margin:0 0 3px}.card:has(.wbacts) .wb-big{font-size:28px;line-height:1.1}.card:has(.wbacts) .note{font-size:11.5px}}   /* a small phone sideways: every line over the buttons */
 @media (max-height:500px){.wbacts{flex-direction:row;justify-content:center;position:sticky;bottom:0;background:var(--card);padding:6px 0;margin-bottom:-6px}.wbacts .big{min-height:48px;min-width:0;flex:1}}
 /* the car collection: what it is worth, and the next car for it */
 .cc .btn{white-space:normal;max-width:100%}
@@ -394,8 +395,6 @@ b.red,.ds b.red{color:#e8455b}
   #raceHud .chip{font-size:16px}
   #count{font-size:80px}
 }
-/* a small phone sideways: the buttons fill the top row, so the goal goes under it, wide enough for two lines */
-@media (max-height:500px) and (max-width:780px){#hObj{top:calc(54px + var(--st));max-width:min(340px,calc(100vw - 340px))}}
 @media (prefers-reduced-motion:reduce){.toast,#cash.pop,#till,.mb.boost2,.mb.gem::after,#banner.in,#combo,#play,#title .hero .burst{animation:none}}
 /* ---- the Founder chip, income shares, the Founder card and the founding ceremony */
 #found{pointer-events:auto;cursor:pointer;border:2px solid #fff;background:linear-gradient(180deg,#ffd84a,#ff9a1f);color:#5a2a00;font:900 13.5px var(--f-b);gap:6px;padding:5px 12px;animation:fpulse 1.6s ease-in-out infinite}
@@ -406,6 +405,26 @@ body.racing #hObj #obj{width:auto;min-width:0;padding:5px 8px}
 body.racing #toasts{top:calc(var(--boxb,90px) + 56px)}   /* under the race clock */
 @media (orientation:portrait) and (max-width:700px){body #toasts,body.racing #toasts{top:36%}}
 body.bn #toasts,body.bn.racing #toasts{top:58%}
+/* a phone sideways: the middle is for you and your car. The goal sits at the right under the buttons, what you can do here at the very
+   bottom between the thumbs, the speed there too while you drive, and one message at a time beside the money */
+@media (orientation:landscape) and (max-height:500px){
+  body:not(.racing) #hObj{left:auto;right:calc(10px + var(--sr));transform:none;top:calc(50px + var(--st));width:min(290px,37vw);max-width:none}
+  #hObj #obj{width:100%}
+  body.racing #hObj #obj{width:auto}
+  /* on a narrow one the words get the whole line, and the way there the one under it */
+  @media (max-width:780px){#objRow,#jRow{flex-wrap:wrap;gap:2px 8px}#objRow #objList,#jRow #jobLn{flex:1 1 100%}#guide{margin-left:auto}}
+  #objRow:not([hidden])~#gNext:not(.can){display:none!important}   /* the next building waits until you can pay for it, or the goal is done */
+  body:not(.racing) #toasts{left:calc(max(176px,24vw) + var(--sl));right:calc(min(290px,37vw) + 18px + var(--sr));top:calc(54px + var(--st));width:auto;transform:none}
+  body.bn:not(.racing) #toasts{top:calc(54px + var(--st))}
+  body.racing #raceHud{left:auto;right:calc(10px + var(--sr));top:calc(50px + var(--st));transform:none}
+  body.racing #toasts,body.bn.racing #toasts{top:auto;bottom:calc(52px + var(--sb));max-width:calc(100vw - 390px)}
+  #toasts .toast:not(:last-child){display:none}
+  #toasts .toast{font-size:12.5px;padding:5px 10px}
+  body.touch #prompt{bottom:calc(10px + var(--sb));max-width:calc(100vw - 316px)}
+  body.touch #prompt .chip{font-size:13px;line-height:1.2;padding:5px 11px}
+  body.touch.drive #prompt{bottom:calc(46px + var(--sb));max-width:calc(100vw - 390px)}
+  body.touch #speedo{top:auto;bottom:calc(8px + var(--sb));right:auto;left:calc(50% - 20px);transform:translateX(-50%);flex-direction:row;align-items:baseline;gap:6px;padding:2px 12px 3px}
+}
 .inc{display:flex;flex-direction:column;gap:5px;background:#fff;border:1px solid var(--line,#e6e9f2);border-radius:14px;padding:10px 12px}
 .inc .ir{display:grid;grid-template-columns:minmax(120px,1.3fr) 2fr auto 46px;gap:10px;align-items:center;font-size:13.5px}
 .inc .ir .n{font-weight:800;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -420,6 +439,7 @@ body.bn #toasts,body.bn.racing #toasts{top:58%}
 .fcard.worth{border-color:#ff9a1f;box-shadow:0 0 0 3px rgba(255,170,40,.25)}
 .fcard .ft{font:900 17px var(--f-d)}
 .fcard .fd{font-size:13.5px;line-height:1.35}
+.fd.first{margin:8px 0;padding:8px 10px;border-radius:10px;background:#e3f7e9;color:#14532d;font-size:13.5px;line-height:1.35}
 .fcard .fd.sm{font-size:12px;color:#6a5a3a}
 .fcard .bar{width:100%;height:10px;border-radius:99px;background:#f0e2b4;overflow:hidden}
 .fcard .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffc928,#ff9a1f)}
@@ -498,9 +518,12 @@ body.barn #hud,body.barn #touch{visibility:hidden}
 /* two cars of the same kind: each with its own color */
 .dotc{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(29,43,68,.35)}
 /* the choice at the end of a restoration stays in sight on a short screen */
-.acts.stick{position:sticky;bottom:-18px;background:var(--card-2);padding:8px 0;z-index:1}
+.acts.stick{position:sticky;bottom:-18px;background:var(--card-2);padding:8px 0;z-index:1}#dlg .acts.stick{background:var(--card)}
 /* the menu's tabs: all of them in sight on a phone too (two rows); where they stay on one row, a sign that there are more */
 @media (max-width:700px),(max-height:500px){#panel:not(.look) #tabs{flex-wrap:wrap;overflow:visible;padding:7px 7px 0;gap:2px 3px}#tabs button{padding:7px 8px;font-size:13px}}
+@media (max-width:700px),(max-height:500px){#pClose{min-width:44px;min-height:40px;justify-content:center}}
+@media (max-width:480px){#panel:not(.look) #tabs{gap:0 1px;padding:6px 4px 0}#tabs button,#tabs button.ico{padding:8px 5px;font-size:12.5px;letter-spacing:-.2px}#tabs button.ico svg{width:18px;height:18px}}   /* two rows, not three */
+@media (max-width:374px){#panel:not(.look) #tabs{padding:6px 2px 0}#tabs button,#tabs button.ico{padding:8px 3.5px;font-size:11.8px;gap:0}}
 @media (max-width:700px) and (orientation:portrait){#panel.look #tabs{flex-wrap:wrap!important;overflow:visible}}
 #tabs.more #pClose::before{content:'›';position:absolute;right:100%;top:0;bottom:0;width:30px;display:flex;align-items:center;justify-content:center;font:900 26px/1 var(--f-d);color:var(--ink);background:linear-gradient(90deg,transparent,#fff 45%);pointer-events:none}
 </style>
@@ -559,7 +582,7 @@ body.barn #hud,body.barn #touch{visibility:hidden}
     <button class="tb" id="tBrake" type="button">Brake</button>
     <button class="tb" id="tHand" type="button">Drift</button>
     <button class="tb" id="tExit" type="button">Exit</button>
-    <button class="tb" id="tReset" type="button">Reset</button>
+    <button class="tb" id="tReset" type="button" aria-label="Reset" title="Reset">↺</button>
   </div>
 
   <div id="barn" hidden data-noi18n data-no-ad-refresh>

@@ -492,3 +492,14 @@ body.touch .legend{display:contents}body.touch .legend .game{order:-1;grid-colum
 /* the painting's label on a phone held sideways: at the bottom, between the stick and the button, clear of the card and the room's name */
 @media (max-width:900px) and (max-height:520px){body.touch #label{top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 290px);padding:5px 14px 6px}}
 @media (max-width:620px) and (max-height:520px){#jobCard.end #go{white-space:nowrap}}
+/* the round of the day, beside the four levels, and the one count under the name */
+#levels .day svg{width:19px;height:19px;flex:none}#levels .day .txt{color:inherit;font-size:15px}#levels .day span+span{font-size:14px}
+#jobCard .mark span{display:block;font-size:13px;letter-spacing:0;text-transform:none;line-height:1.1}#jobCard .mark span:empty{display:none}
+@media (max-width:760px),(max-height:520px){#levels .day{min-width:44px;padding:0 2px;gap:4px}#levels .day .txt{font-size:14px}#jobCard .mark span{font-size:12px}}
+@media (min-width:761px) and (max-height:860px){#jobCard.day.list #cardS{display:none}#jobCard.day.list #cardPics canvas{aspect-ratio:1.9}#jobCard .mark{display:grid;grid-template-columns:auto auto;column-gap:10px;justify-content:start;align-content:start}#jobCard .mark b{grid-column:1/-1}}
+@media (min-width:621px) and (max-height:520px){#levels .day{padding:0 9px}#jobCard.day.list #cardPics canvas{aspect-ratio:3.5!important}}
+@media (max-width:760px) and (max-height:520px),(max-width:350px){#levels .day .txt{display:none}}
+@media (max-width:620px) and (max-height:345px){#jobCard .mark #rowN{display:none}#jobCard.end #cardPics canvas{aspect-ratio:6.4!important}      /* what is asked needs the room more than the heading, which the side's button says too */
+  #jobCard.list #cardT{width:88px;font-size:15px;line-height:1.1;text-align:left;margin:5px 6px 0 0}#jobCard.list .lvl{gap:6px}#jobCard.list #levels{gap:2px}
+  #jobCard.asks.list #cardPics canvas{aspect-ratio:4.8!important}
+  #jobCard.asks #cardT{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
