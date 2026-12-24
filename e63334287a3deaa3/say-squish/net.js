@@ -2,10 +2,11 @@
  * Say Squish!: playing together (window.SQNet). The site's usual way: Firebase anonymous sign-in, a room at rooms/sq-<word>-<number>, and every phone writes only
  * its own node, players/<uid>. Traffic goes over the game relay (netrelay.js) with our own test for the prefix, so no shared file had to change.
  *
- * Whoever has been in the room longest runs the show; everybody else follows it. If the runner's phone goes quiet for 3.5 s, or its page is put away, the next
- * one carries on from the last thing it heard, scores and all.
+ * Whoever has been in the room longest runs the show, and says so (g); everybody else follows it. If the runner's phone goes quiet for 3.5 s, or its page is put
+ * away, the one who has been there longest carries on from the last thing it heard, scores and all. If two say they run it (one had lost the Wi-Fi and is back),
+ * the one who took over last does, because the others have been following that one.
  * A node: n name, c colour, x z h (where you stand; the rules want them), ts, j when you came in, l look, i your thumb "mx,mz,hops,number", k the card you have
- * tapped Ready on, a 1 while your page is put away. The runner's node also has g the room's settings, s the show (SQShow.packShow), b where everybody is
+ * tapped Ready on, a 1 while your page is put away. The runner's node also has g the room's settings and when it took over, s the show (SQShow.packShow), b where everybody is
  * (SQ.pack, then # and the last thumb number it used from each seat), p the last photo. Each update stays far under the relay's 4 KB.
  * Your own person moves on your own phone at once (SQ.solo) and is nudged to where the runner has them; the others are shown a moment in the past (netsmooth.js).
  */
@@ -34,9 +35,11 @@
       try { await within(new Promise(function (ok) { var s = a.onAuthStateChanged(function () { s(); ok(); }); }).then(function () { return a.currentUser || a.signInAnonymously(); }), 25000); } catch (e) { throw new Error(BLOCKED); } N.uid = a.currentUser.uid;
       var db = NetRelay.database(firebase.database(), function (id) { return /^sq-/.test(id); }); await new Promise(function (ok) { setTimeout(ok, 3000); db.ref('.info/serverTimeOffset').once('value', function (s) { N.offset = s.val() || 0; ok(); }); }); db.ref('.info/serverTimeOffset').on('value', function (s) { N.offset = s.val() || 0; }); N.db = db;
     },
-    join: async function (c) {
-      N.leave(); await N.init(); var path = 'rooms/sq-' + c + '/players', s = await within(N.db.ref(path).once('value'), 12000), n = 0; s.forEach(function (q) { var v = q.val(); if (q.key !== N.uid && v && N.now() - (+v.ts || 0) < FRESH) n++; }); if (n >= MAXP) throw new Error('That room is full. Eight is the most.');
-      N.room = c; N.others.clear(); N.host = false; N.hostId = null; N.sent = {}; N.fullT = N.sendT = 0; N.ready = 0; N.away = document.hidden; N.elT = N.now() + (n ? 900 : 150); N.j = Math.round(N.now()); N.G = null; N.sTxt = N.bTxt = N.pTxt = null; N.out = {}; N.newest = null; N.seen = new Map(); N.hist = [];
+    // anything that goes wrong on the way in is said in our own words
+    join: function (c) { return N.enter(c).catch(function (e) { throw e && e.ours ? e : new Error(BLOCKED); }); },
+    enter: async function (c) {
+      N.leave(); await N.init(); var path = 'rooms/sq-' + c + '/players', s = await within(N.db.ref(path).once('value'), 12000), n = 0; s.forEach(function (q) { var v = q.val(); if (q.key !== N.uid && v && N.now() - (+v.ts || 0) < FRESH) n++; }); if (n >= MAXP) throw Object.assign(new Error('That room is full. Eight is the most.'), { ours: true });
+      N.room = c; N.others.clear(); N.host = false; N.hostId = null; N.sent = {}; N.fullT = N.sendT = 0; N.ready = 0; N.away = document.hidden; N.elT = N.now() + (n ? 6000 : 150); N.j = Math.round(N.now()); N.G = null; N.sTxt = N.bTxt = N.pTxt = null; N.out = {}; N.newest = null; N.seen = new Map(); N.hist = [];
       N.ref = N.db.ref(path + '/' + N.uid); N.all = N.db.ref(path); await within(N.ref.set(N.base()), 12000); N.ref.onDisconnect().remove();
       var up = function (s) { if (s.key !== N.uid) N.node(s.key, s.val()); }; N.all.on('child_added', up); N.all.on('child_changed', up); N.all.on('child_removed', function (s) { if (s.key === N.uid) N.again(); else { N.others.delete(s.key); N.elect(); } });
     },
@@ -49,43 +52,44 @@
     // ------------------------------------------------------------------ hearing from the others
     node: function (uid, v) {
       if (!v || typeof v.ts !== 'number') return; var o = N.others.get(uid), i = String(v.i || '').split(',').map(Number), fresh = !o; if (!o) { o = { uid: uid }; N.others.set(uid, o); }
-      if (v.ts !== o.ts) o.at = performance.now(); o.ts = v.ts; o.name = clean(v.n); o.look = Math.abs(v.l | 0) % 8; o.j = +v.j || v.ts; o.k = +v.k || 0; o.a = !!v.a; o.mx = SQ.clamp((i[0] || 0) / 50, -1, 1); o.mz = SQ.clamp((i[1] || 0) / 50, -1, 1); o.hops = i[2] | 0; o.q = i[3] | 0; o.v = v.s || v.g ? v : null;
-      if (uid === N.hostId && !N.host) N.follow(v); if (fresh) Game.people();
+      if (v.ts !== o.ts) o.at = performance.now(); o.ts = v.ts; o.name = clean(v.n); o.look = Math.abs(v.l | 0) % 8; o.j = +v.j || v.ts; o.k = +v.k || 0; o.a = !!v.a; o.mx = SQ.clamp((i[0] || 0) / 50, -1, 1); o.mz = SQ.clamp((i[1] || 0) / 50, -1, 1); o.hops = i[2] | 0; o.q = i[3] | 0; o.v = v.s || v.g ? v : null; o.tk = v.g ? +String(v.g).split(',')[2] || 1 : 0;
+      if (fresh || uid === N.hostId && (!o.tk || o.a) || N.host && o.tk) N.elect(); if (uid === N.hostId && !N.host) N.follow(v); if (fresh) Game.people();
     },
     elect: function () {
-      if (!N.ref) return; var t = N.now(), live = !!(Game.M && Game.M.ph !== 'end'), best = null; N.people().forEach(function (o) { if (!o.me && o.uid === N.hostId && t - o.ts > HOSTFRESH) return; if (live && o.a) return; if (!best) best = o; }); var id = best ? best.uid : N.uid; if (id === N.hostId) return;
-      N.hostId = id; if (id === N.uid) N.take(); else { if (N.host) { N.host = false; N.sent = {}; N.ref.update({ s: null, b: null, p: null, g: null }).catch(function () {}); } N.sTxt = N.bTxt = null; N.newest = null; var o = N.others.get(id); if (o && o.v) N.follow(o.v); } Game.people();
+      if (!N.ref) return; var t = N.now(), live = !!(Game.M && Game.M.ph !== 'end'), best = null, top = 0; N.people().forEach(function (o) { if (!o.me && t - o.ts > HOSTFRESH || live && o.a) return; var k = o.me ? N.host ? N.tk : 0 : o.tk; if (!best || k > top) { best = o; top = k; } }); var id = best ? best.uid : N.uid; if (id === N.hostId) return;
+      N.hostId = id; if (id === N.uid) N.take(); else { if (N.host) { N.host = false; N.sent = {}; N.ref.update({ s: null, b: null, p: null, g: null }).catch(function () {}); } N.sTxt = N.bTxt = null; N.newest = null; N.snaps = []; N.hist = []; N.lag = G.NetSmooth.lag({ start: 110 }); var o = N.others.get(id); if (o && o.v) N.follow(o.v); } Game.people();
     },
     // the show is ours to run now
     take: function () {
-      N.host = true; N.sTxt = null; N.out = {}; N.sent = {}; N.seen = new Map(); N.acc = 0; var M = Game.M; if (!M || M.ph === 'end') return; N.stats.take++;
+      N.host = true; N.tk = Math.round(N.now()); N.sTxt = null; N.out = {}; N.sent = {}; N.seen = new Map(); N.acc = 0; var M = Game.M; if (!M || M.ph === 'end') return; N.stats.take++;
       if (M.ph === 'play' && N.newest) { var S = N.newest.S, D = M.S; S.said = D.said; S.pics = D.pics; S.ps.forEach(function (p, i) { p.step = D.ps[i].step || 0; p.jig = p.vj = 0; p.st = SQ.stats(); }); M.S = S; Game.swap(); } N.newest = null; N.snaps = []; if (N.last) N.out.p = N.last;
     },
     show: function (M) { N.ready = 0; N.out = {}; N.last = null; delete N.sent.s; N.seen = new Map(); N.seats(M); },
+    awake: function (o) { return !!o && !o.a && (o.me || N.now() - o.ts < 4000); },
     // who sits where: a phone that went away leaves its seat to a bot, a new friend takes a bot's
     seats: function (M) {
       var here = new Map(N.people().map(function (o) { return [o.uid, o]; })), free = M.seats.filter(function (s) { return s.bot && (!s.uid || !here.has(s.uid)); }).sort(function (a, b) { return (a.uid ? 1 : 0) - (b.uid ? 1 : 0); });
-      M.seats.forEach(function (s) { if (s.uid) { var o = here.get(s.uid); s.bot = !o || !!o.a; here.delete(s.uid); } }); here.forEach(function (o) { if (o.a) return; var s = free.shift(); if (s) { s.uid = o.uid; s.name = o.name; s.bot = false; } else if (M.ph === 'intro' && M.seats.length < MAXP) Sh.add(M, { uid: o.uid, name: o.name, look: Game.freeLook(M, o.look), bot: false }); });
+      M.seats.forEach(function (s) { if (s.uid) { var o = here.get(s.uid); s.bot = !N.awake(o); here.delete(s.uid); } }); here.forEach(function (o) { if (!N.awake(o)) return; var s = free.shift(); if (s) { s.uid = o.uid; s.name = o.name; s.bot = false; } else if (M.ph === 'intro' && M.seats.length < MAXP) Sh.add(M, { uid: o.uid, name: o.name, look: Game.freeLook(M, o.look), bot: false }); });
     },
     inputs: function (M) { return M.seats.map(function (s) { if (s.bot) return null; if (s.uid === N.uid) return N.thumb; var o = N.others.get(s.uid), h, now = performance.now(); if (!o) return null; h = N.seen.get(s.uid); if (!h) N.seen.set(s.uid, h = { n: o.hops, t: 0 }); if (o.hops !== h.n) { h.n = o.hops; h.t = now + 260; } var hop = now < h.t; if (hop && M.S && M.S.ps[M.seats.indexOf(s)].air) { h.t = 0; hop = false; } return { mx: o.mx, mz: o.mz, hop: hop }; }); },
     token: function (M) { return (M.id % 1e6) * 10 + M.at + 1; },
-    allReady: function (M) { var k = N.token(M), l = N.people().filter(function (o) { return !o.a; }); return l.length > 0 && l.every(function (o) { return o.k === k; }); },
+    allReady: function (M) { var k = N.token(M), l = N.people().filter(N.awake); return l.length > 0 && l.every(function (o) { return o.k === k; }); },
 
     // ------------------------------------------------------------------ following the runner
     follow: function (v) {
-      if (v.g) { var g = String(v.g).split(','); N.set = { r: SQ.clamp(+g[0] || 3, 1, 9), f: SQ.clamp(g[1] | 0, 0, 8) }; } if (!v.s) { if (N.sTxt) { N.sTxt = null; Game.follow(null); } return; }
+      if (v.g) { var g = String(v.g).split(','); N.set = { r: SQ.clamp(+g[0] || 3, 1, 9), f: SQ.clamp(g[1] | 0, 0, 8) }; } if (!v.g) return; if (!v.s) { if (N.sTxt) { N.sTxt = null; Game.follow(null); } return; }
       if (v.s !== N.sTxt) { var M = Sh.unpackShow(v.s, clean); if (!M) return; var was = Game.M, key = M.id + ':' + M.at; if (!was || was.id !== M.id) { M.pics = []; } else { M.pics = was.pics; M.S = was.at === M.at ? was.S : null; ['shown', 'boards', 'stomps', 'bonks'].forEach(function (k) { M[k] = was[k]; }); } if (N.key !== key) { N.key = key; N.newest = null; N.snaps = []; M.S = null; N.lag = G.NetSmooth.lag({ start: 110 }); N.hist = []; } N.sTxt = v.s; Game.follow(M); }
       if (v.p && v.p !== N.pTxt) { N.pTxt = v.p; N.pic(v.p); } if (v.b && v.b !== N.bTxt) { N.bTxt = v.b; N.snapshot(v.b); }
     },
-    pic: function (t) { var M = Game.M, i = t.indexOf('!'), p; if (!M || +t.slice(0, i) !== M.id % 1e6) return; p = Sh.unpackPic(t.slice(i + 1)); if (!p || p.at.length > M.seats.length) return; N.last = t; if (!M.pics.some(function (q) { return q.r === p.r && q.s === p.s; })) M.pics.push(p); },
+    pic: function (t) { var M = Game.M, i = t.indexOf('!'), p; if (!M || +t.slice(0, i) !== M.id % 1e6) return; p = Sh.unpackPic(t.slice(i + 1)); if (!p || p.at.length > M.seats.length) return; N.last = t; i = M.pics.findIndex(function (q) { return q.r === p.r && q.s === p.s; }); if (i < 0) M.pics.push(p); else if (Sh.packPic(M.pics[i]) !== t.slice(t.indexOf('!') + 1)) M.pics[i] = p; },
     snapshot: function (t) {
       var M = Game.M, a = t.split('#'), S = SQ.unpack(a[0]), now = performance.now(); if (!S || !M || M.ph !== 'play' || S.n !== M.seats.length || S.seed !== ((M.seed + M.at * 7919) >>> 0)) return; if (N.newest && S.tick <= N.newest.S.tick) return;
       var ms = S.tick * 1000 / 60, q = (a[1] || '').split(','), i = Game.me, ack = i >= 0 ? parseInt(q[i], 36) : NaN; N.lag.note(ms, now); N.newest = { S: S, t: ms, at: now, ack: ack }; N.snaps.push(N.newest); if (N.snaps.length > 30) N.snaps.shift();
-      if (!M.S) { M.S = SQ.unpack(a[0]); M.S.pics = []; } if (ack >= 0) { var r = (N.seq - ack) / 60; N.rtt += (SQ.clamp(r, 0, 1) - N.rtt) * (N.rtt ? 0.12 : 1); } if (i >= 0) N.mend(M.S, S, i, ack);
+      if (!M.S) { M.S = SQ.unpack(a[0]); M.S.pics = []; Game.swap(true); } if (ack >= 0) { var r = (N.seq - ack) / 60; N.rtt += (SQ.clamp(r, 0, 1) - N.rtt) * (N.rtt ? 0.12 : 1); } if (i >= 0) N.mend(M.S, S, i, ack);
     },
     // where the runner has me against where I was then: close the gap gently, and take a knock at once
     mend: function (D, S, i, ack) {
-      var p = D.ps[i], h = S.ps[i], was = N.hist[ack % 256], hit = h.down > p.down + 0.25 || h.flat > p.flat + 0.25 || h.ouch > p.ouch + 0.25, dx, dz, k; p.sum = h.sum; p.safe = h.safe;
+      var p = D.ps[i], h = S.ps[i], was = N.hist[ack % 256], hit = h.down > p.down + 0.25 || h.flat > p.flat + 0.25 || h.ouch > p.ouch + 0.25, dx, dz, k; D.fx = D.fx || []; p.sum = h.sum; p.safe = h.safe;
       if (h.off > 0 || p.off > 0) { if (!p.off && h.off > 0) { D.fx.push({ k: 'off', p: i, s: h.x < 0 ? -1 : 1 }); } else if (p.off > 0 && !h.off) D.fx.push({ k: 'back', p: i }); p.off = h.off; if (!h.off) { p.x = h.x; p.z = h.z; p.y = p.vx = p.vz = p.vy = 0; p.air = false; N.hist = []; } return; }
       if (!was || was.n !== ack) { dx = h.x - p.x; dz = h.z - p.z; k = 0.5; } else { dx = h.x - was.x; dz = h.z - was.z; k = Math.hypot(dx, dz) > 1.1 ? 1 : hit ? 0.8 : 0.16; } p.x += dx * k; p.z += dz * k; N.hist.forEach(function (q) { q.x += dx * k; q.z += dz * k; });
       if (hit) { p.vx = h.vx; p.vz = h.vz; p.smile = h.smile; D.fx.push(h.flat > p.flat + 0.25 ? { k: 'flat', p: i, by: N.near(S, i) } : { k: 'bonk', p: i, by: N.near(S, i), v: h.down > 0 ? 1 : 0.5 }); if (h.down > p.down + 0.25) D.fx.push({ k: 'fell', p: i }); p.down = h.down; p.flat = h.flat; p.ouch = h.ouch; p.side = h.side; } if (h.smile < p.smile - 0.4) p.smile = h.smile;
@@ -114,19 +118,19 @@
       if (!N.ref) return; var now = N.now(), M = Game.M, S; if (now > N.elT) { N.elT = now + 500; N.elect(); }
       if (N.host && M) {
         if (now > (N.seatT || 0)) { N.seatT = now + 500; if (M.ph !== 'end') N.seats(M); }
-        N.acc = Math.min(0.15, (N.acc || 0) + dt); while (N.acc >= SQ.DT) { N.acc -= SQ.DT; N.seq++; var t = thumb(); N.thumb = { mx: t.mx, mz: t.mz, hop: t.hop }; var go = M.ph === 'intro' && N.allReady(M); Sh.step(M, N.inputs(M), go); S = M.S; if (M.ph === 'play' && S && S.ev.length) { S.ev.slice().forEach(Game.event); if (S.ev.some(function (e) { return e.k === 'snap'; })) N.out.p = N.last = M.id % 1e6 + '!' + Sh.packPic(M.pics[M.pics.length - 1]); } if (M.ev.length) { delete N.sent.s; N.sendT = 0; } }
+        N.acc = Math.min(0.15, (N.acc || 0) + dt); while (N.acc >= SQ.DT) { N.acc -= SQ.DT; N.seq++; var t = thumb(); N.thumb = { mx: t.mx, mz: t.mz, hop: t.hop }; var go = M.ph === 'intro' && N.allReady(M); Sh.step(M, N.inputs(M), go); S = M.S; if (M.ph === 'play' && S && S.ev.length) { S.ev.slice().forEach(Game.event); if (S.ev.some(function (e) { return e.k === 'snap'; })) { Game.words(M.pics[M.pics.length - 1]); N.out.p = N.last = M.id % 1e6 + '!' + Sh.packPic(M.pics[M.pics.length - 1]); } } if (M.ev.length) { delete N.sent.s; N.sendT = 0; } }
       } else { var h = null; if (M && M.ph === 'play') { N.mirror(M, dt, function () { h = thumb(); return h; }); if (M.S && M.S.ev.length) { var l = M.S.ev; M.S.ev = []; l.forEach(Game.event); } } else if (M) M.t = Math.max(0, M.t - dt); h = h || thumb(); N.thumb = { mx: h.mx, mz: h.mz }; }
-      if (now - N.sendT >= (M && M.ph === 'play' ? SEND : 400)) { N.sendT = now; N.send(); }
+      if (now - N.sendT >= (M && M.ph === 'play' ? G.NetRelay.enabled ? SEND : 100 : 400)) { N.sendT = now; N.send(); }
     },
     send: function () {
       if (!N.ref) return; var u = N.base(), now = u.ts, M = Game.M, k, o = N.out || {};
-      if (N.host) { u.g = N.set.r + ',' + N.set.f; if (M) { if (!N.sent.s || now > (N.showT || 0) || M.seats.map(function (s) { return s.uid + s.bot; }).join() !== N.seatTxt) { N.showT = now + 1500; N.seatTxt = M.seats.map(function (s) { return s.uid + s.bot; }).join(); u.s = Sh.packShow(M); } if (M.ph === 'play' && M.S) u.b = SQ.pack(M.S) + '#' + M.seats.map(function (s) { var q = N.others.get(s.uid); return q && !s.bot ? (q.q + Math.min(30, Math.round((performance.now() - q.at) * 0.06))).toString(36) : ''; }).join(','); if (o.p) u.p = o.p; N.out = {}; } else u.s = null; }
+      if (N.host) { u.g = N.set.r + ',' + N.set.f + ',' + N.tk; if (M) { if (!N.sent.s || now > (N.showT || 0) || M.seats.map(function (s) { return s.uid + s.bot; }).join() !== N.seatTxt) { N.showT = now + 1500; N.seatTxt = M.seats.map(function (s) { return s.uid + s.bot; }).join(); u.s = Sh.packShow(M); } if (M.ph === 'play' && M.S) u.b = SQ.pack(M.S) + '#' + M.seats.map(function (s) { var q = N.others.get(s.uid); return q && !s.bot ? (q.q + Math.min(30, Math.round((performance.now() - q.at) * 0.06))).toString(36) : ''; }).join(','); if (o.p) u.p = o.p; N.out = {}; } else u.s = null; }
       // only what changed; everything every 3 s, in case the server dropped us while the Wi-Fi was away
       var keep = {}; for (k in u) keep[k] = u[k]; if (now > N.fullT) { N.fullT = now + 3000; if (N.host && M) { u.s = u.s || N.sent.s || Sh.packShow(M); if (N.last) u.p = N.last; } } else for (k in u) if (k !== 'ts' && N.sent[k] === u[k]) delete u[k]; for (k in keep) N.sent[k] = keep[k]; if (u.s) N.sent.s = u.s;
       var z = JSON.stringify(u).length; N.stats.b++; N.stats.big = Math.max(N.stats.big, z); N.ref.update(u).catch(function () { N.again(); });
     }
   };
-  document.addEventListener('visibilitychange', function () { if (!N.ref) return; N.away = document.hidden; if (!N.away && Game.M && Game.M.ph !== 'end') { N.j = Math.round(N.now()); N.hist = []; } N.sendT = N.fullT = 0; if (N.away && N.host) { delete N.sent.s; } N.send(); N.elT = N.now() + (N.away ? 0 : 700); if (N.away) N.elect(); });
+  document.addEventListener('visibilitychange', function () { if (!N.ref) return; N.away = document.hidden; if (!N.away) N.hist = []; N.sendT = N.fullT = 0; if (N.away && N.host) { delete N.sent.s; } N.send(); N.elT = N.now() + (N.away ? 0 : 700); if (N.away) N.elect(); });
   setInterval(function () { if (N.ref && document.hidden) { N.elect(); N.send(); } }, 1000); addEventListener('pagehide', function () { if (N.ref) try { N.ref.remove(); } catch (e) {} }); addEventListener('pageshow', function (e) { if (e.persisted && N.ref) { N.fullT = 0; N.again(); } });
   G.SQNet = N;
 })(window);

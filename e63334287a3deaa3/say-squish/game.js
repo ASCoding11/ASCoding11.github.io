@@ -67,7 +67,7 @@
   var busy = false;
   async function enter(r) {
     if (busy) return; busy = true; $('name').onchange(); msg('Opening the room…'); ['goFriends', 'goSolo', 'goCode'].forEach(function (i) { $(i).disabled = true; });
-    try { await Net.join(r); mode = 'net'; M = null; store.set('room', r); try { history.replaceState(null, '', '#sq-' + r); } catch (e) {} msg(''); lobby(); Net.elect(); } catch (e) { Net.leave(); mode = ''; go('menu'); msg(e && e.message || 'That did not work.', true); } finally { busy = false; ['goFriends', 'goSolo', 'goCode'].forEach(function (i) { $(i).disabled = false; }); if (GUEST) guestMenu(); }
+    try { await Net.join(r); mode = 'net'; M = null; store.set('room', r); try { history.replaceState(null, '', '#sq-' + r); } catch (e) {} msg(''); lobby(); } catch (e) { Net.leave(); mode = ''; go('menu'); msg(e && e.message || 'That did not work.', true); } finally { busy = false; ['goFriends', 'goSolo', 'goCode'].forEach(function (i) { $(i).disabled = false; }); if (GUEST) guestMenu(); }
   }
   function guestMenu() { ['goSolo', 'goCode', 'codeRow'].forEach(function (i) { $(i).hidden = true; }); $('goFriends').textContent = 'Join the room'; $('goFriends').onclick = function () { enter(HASH.replace(/^sq-/, '')); }; }
   function link() { return location.origin + location.pathname.replace(/index\.html$/, '') + '#sq-' + Net.room; }
@@ -112,7 +112,8 @@
   function ticksList(l, got, had) { return l.map(function (t, i) { var li = el('li', got[i] || had >> i & 1 ? 'on' : ''); li.append(el('i'), el('span', '', t)); return li; }); }
   $('ready').onclick = function () { tapped = true; Snd.play('tap'); if (mode === 'net') { Net.ready = Net.token(M); Net.sendT = 0; $('ready').disabled = true; } };
   $('marks').onclick = function () { if (mode === 'solo') M.t = Math.min(M.t, 0.01); };
-  function swap() { if (V && M && M.S) { V.ps = M.S.ps; V.S = M.S; } }
+  function swap() { if (V && V.S && M && M.S) { V.ps = M.S.ps; V.S = M.S; V.ps.forEach(function (p) { p.step = p.step || 0; p.jig = p.vj = 0; }); } }
+  function seated() { $('me').hidden = $('hop').hidden = me < 0; chips(); }
   function round() {
     var S = M.S; me = mode === 'solo' ? 0 : M.seats.findIndex(function (s) { return s.uid === Net.uid; }); V = { kind: S.kind, set: S.tw || S.kind, tw: S.tw, n: S.n, ps: S.ps, S: S, half: S.half, looks: M.seats.map(function (s) { return s.look; }), names: M.seats.map(function (s) { return s.name; }), star: null, props: [], hold: -1 }; S.ps.forEach(function (p) { p.step = p.jig = p.vj = 0; });
     fx = []; view.x = 0; asked = false; counted = 0; lineAt = -1; acc = 0; chips(); go(''); say('Photographer', me < 0 ? 'You\'re in the next round.' : W.LINES[S.kind][0]); $('me').hidden = $('hop').hidden = me < 0; Snd.quiet = mode === 'net' && !Net.host; Snd.music(S.tw || S.kind);
@@ -145,7 +146,7 @@
     else if (e.k === 'board') { Snd.play('board', mine ? 1 : 0.5); var b = S.props[e.b]; if (b) { b.fall = 0; puff(b, 7, '#e8d2a4'); } if (e.p === 0) M.boards = (M.boards | 0) + 1; } else if (e.k === 'phone') { Snd.play('phone', mine ? 1 : 0.5); if (mine) word('MINE!', p, C.star); }
   }
   // ------------------------------------------------------------------ the photo
-  function words(p) { if (p.text) return; var q = W.caption(p, M.seed % 97 + p.s, used); p.text = q.t.replace(/\{a\}/g, (M.seats[q.a] || {}).name || '').replace(/\{b\}/g, (M.seats[q.b] || {}).name || ''); p.fun = q.v; }
+  function words(p) { if (p.text) return; var t = p.cap && W.line(p.cap), q = t ? p.cap : W.caption(p, M.seed % 97 + p.s, used); p.cap = { k: q.k, i: q.i, a: q.a, b: q.b, v: q.v }; p.text = (t || q.t).replace(/\{a\}/g, (M.seats[q.a] || {}).name || '').replace(/\{b\}/g, (M.seats[q.b] || {}).name || ''); p.fun = q.v; }
   function snapped(pic) {
     var S = M.S; pic = pic || M.pics[M.pics.length - 1]; if (!pic) return; var shot = D.photo(pic, V.looks, 640), box = $('pic'), snap = box.parentNode; pic.canvas = shot; words(pic); box.replaceChildren(shot); Snd.play('snap'); if (stick.id !== null) { stick.mx = stick.my = 0; }
     if (!calm) { $('flash').style.transition = 'none'; $('flash').style.opacity = 0.95; requestAnimationFrame(function () { requestAnimationFrame(function () { $('flash').style.transition = 'opacity .45s'; $('flash').style.opacity = 0; }); }); }
@@ -201,8 +202,8 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) { letGo(); if (mode === 'solo' && playing()) pause(); } });
 
   // ------------------------------------------------------------------ what net.js needs to know
-  Net.start({ get M() { return M; }, get me() { return me; }, get name() { return myName(); }, get look() { return look; }, people: people, event: event, swap: function () { swap(); Snd.quiet = false; }, freeLook: freeLook,
-    follow: function (m) { if (!m) { if (page !== 'end' && (M || page !== 'lobby')) lobby(); return; } if (page === 'end' && M && M.id === m.id || over && !M && m.ph === 'end') return; if (!M || M.id !== m.id) { if (m.ph === 'end') return; begin(m); } else { M = m; me = M.seats.findIndex(function (s) { return s.uid === Net.uid; }); if (V && V.S) { V.S = M.S; V.names = M.seats.map(function (s) { return s.name; }); } } } });
+  Net.start({ get M() { return M; }, get me() { return me; }, get name() { return myName(); }, get look() { return look; }, people: people, event: event, words: words, swap: function (still) { swap(); Snd.quiet = !!still; }, freeLook: freeLook,
+    follow: function (m) { if (!m) { if (page !== 'end' && (M || page !== 'lobby')) lobby(); return; } if (page === 'end' && M && M.id === m.id || over && !M && m.ph === 'end') return; if (!M || M.id !== m.id) { if (m.ph === 'end') return; begin(m); } else { var was = me; M = m; me = M.seats.findIndex(function (s) { return s.uid === Net.uid; }); if (V && V.S) { V.names = M.seats.map(function (s) { return s.name; }); if (M.S) { V.S = M.S; if (me !== was) seated(); } } } } });
   size(); menu(); if (/^sq-[a-z]{3,8}-\d{3}$/.test(HASH)) { if (GUEST) guestMenu(); else { $('goFriends').textContent = 'Join ' + HASH.slice(3).replace('-', ' '); $('goFriends').onclick = function () { var r = HASH.slice(3); $('goFriends').textContent = 'Play with friends'; $('goFriends').onclick = function () { Snd.play('card'); enter(Net.newCode()); }; enter(r); }; } go('menu'); }
   requestAnimationFrame(frame);
   window.__sq = { get M() { return M; }, get S() { return M && M.S; }, get V() { return V; }, get me() { return me; }, get page() { return page; }, get mode() { return mode; }, view: view, input: input, stick: stick, hop: hopNow, net: Net, sound: Snd, begin: function (o) { mode = 'solo'; job = null; begin(Sh.make(o)); }, cast: cast };

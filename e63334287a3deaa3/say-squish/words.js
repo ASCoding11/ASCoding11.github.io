@@ -34,7 +34,7 @@
   // used: { kind: how often it has been said this show, line: true }, so the album doesn't tell one joke six times
   function caption(pic, salt, used) {
     used = used || {}; var best = null, seen = 0, good = 0, n = salt || 0; pic.at.forEach(function (p, i) { n += Math.round(Math.abs(p.x) * 97 + p.z * 31) * (i + 3); });
-    function offer(k, v, a, b) { v -= (used[k] || 0) * 0.7; if (!best || v > best.v) best = { k: k, v: v, a: a, b: b == null ? -1 : b }; }
+    function offer(k, v, a, b) { v -= (used[k] || 0) * 0.7; if (!best || v > best.v) best = { k: k, v: v, a: a, b: b >= 0 && b < 8 ? b : -1 }; }
     var kind = pic.kind, wrong = [];
     pic.at.forEach(function (p, i) {
       var r = pic.rows[i], q = ((n * (i + 7)) % 13) / 26, inn = r.out < 0.7; if (r.see > 0.5) seen++; if (r.see > 0.7 && r.smile > 0.7) good++; if (kind === 'orders' && !r.star) wrong.push(i);
@@ -47,8 +47,10 @@
     });
     if (kind === 'orders') { if (!wrong.length) offer('obey', 3.2, -1); else if (wrong.length === 1 && pic.at.length > 2) offer('rebel', 4.2, wrong[0]); else offer('deaf', 2.6, wrong[n % wrong.length]); }
     if (kind !== 'hide' && !seen) offer('none', 9, -1); else if (kind === 'class' && good === pic.at.length) offer('all', 9, -1); if (!best) best = { k: kind === 'hide' ? 'none' : 'all', a: -1, b: -1, v: 0 };
-    var l = T[best.k]; if (best.b < 0) l = l.filter(function (s) { return s.indexOf('{b}') < 0; }); used[best.k] = (used[best.k] || 0) + 1; for (var i = 0; i < l.length && used[pick(l, n)]; i++) n++; var t = pick(l, n); used[t] = 1; return { t: t, a: best.a, b: best.b, k: best.k, v: best.v };
+    var l = T[best.k]; if (best.b < 0) l = l.filter(function (s) { return s.indexOf('{b}') < 0; }); used[best.k] = (used[best.k] || 0) + 1; for (var i = 0; i < l.length && used[pick(l, n)]; i++) n++; var t = pick(l, n); used[t] = 1; return { t: t, i: T[best.k].indexOf(t), a: best.a, b: best.b, k: best.k, v: best.v };
   }
+  // the words of a caption that came with the photo (cap: k which list, i which line, a and b who); '' if there is no such line
+  function line(cap) { var l = Object.prototype.hasOwnProperty.call(T, cap.k) ? T[cap.k] : [], t = l[cap.i] || ''; return t.indexOf('{a}') >= 0 && cap.a < 0 || t.indexOf('{b}') >= 0 && cap.b < 0 ? '' : t; }
   // one or two words for one person in a photo
   function tag(p, r, pic) {
     var k = pic ? pic.kind : 'class'; if (p.off) return 'Fell off!';
@@ -60,5 +62,5 @@
   // what the photographer shouts, and one line on what counts
   var SAY = { jump: ['JUMP!', 'Be in the air when it flashes'], left: ['LEFT!', 'Everyone to the left'], right: ['RIGHT!', 'Everyone to the right'], front: ['FRONT ROW!', 'Right up to the camera'], back: ['BACK ROW!', 'Up against the cloth'], huddle: ['GROUP HUG!', 'Touch two people'], spread: ['SPREAD OUT!', 'Nobody near you'], nosmile: ['NO SMILING!', 'Keep moving. Still people smile'], grin: ['BIG SMILE!', 'Stop just before the flash'], freeze: ['FREEZE!', 'Not one step'], star: ['ON THE STAR!', 'All of you. Yes, all'] };
   var LINES = { class: ['Everybody squeeze in!', 'Lovely. Now over here!', 'Hmm. Try this side.', 'Wrong lens. There!', 'Closer! Closer than that!'], hide: ['Which one of you did it?', 'I can see feet.', 'Stop moving, cactus.', 'Somebody is breathing.', 'Right. Nobody leave.'], orders: ['Wait for it…', 'Listen carefully…', 'Now then…', 'Are we ready?', 'Eyes on me…'], selfie: ['Whose phone is that?', 'Do the duck face!', 'Get my good side!', 'One for the group chat!', 'Hold it steady!'] };
-  G.SQWords = { T: T, SAY: SAY, LINES: LINES, caption: caption, tag: tag }; if (typeof module === 'object' && module.exports) module.exports = G.SQWords;
+  G.SQWords = { T: T, SAY: SAY, LINES: LINES, caption: caption, line: line, tag: tag }; if (typeof module === 'object' && module.exports) module.exports = G.SQWords;
 })(typeof window === 'object' ? window : globalThis);
