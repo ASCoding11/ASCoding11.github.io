@@ -192,3 +192,7 @@ Corners where nothing gives cover within four steps on three sides or more (`tes
 - From three stars on they try a gap of up to about 2.5 m, in about one of three times. A hit on the ladder makes them fall; they are knocked out as in the street.
 - Not there: a post at the house's street door (nothing in the game says where a door leads to the roof, so they stand along the front); a helicopter before level 5; voices for the three new radio lines (subtitles only until Sound records them).
 - Movement still missing: hands on the rungs come from `E.pose`, but the step from the ladder over the edge borrows `mantle`.
+
+## Stuck with City Patrol behind you (`tests/stuck-check.js`)
+- A driver who hits a house, hesitates 0.8 to 2 s, then goes back and forth: before, 6 of 7 were arrested, some already 15 m away. Now none of 6. Whoever just sits there is still arrested, after 7.6 s.
+- In `js/police.js`: an officer at a car door needs 3 s (`A.door`; on foot still 1.35), and only a third as fast while you are on the pedals. Officers get out after 1.2 s next to a stopped car, not 0.4.

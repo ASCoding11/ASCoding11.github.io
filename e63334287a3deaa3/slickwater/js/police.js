@@ -20,7 +20,7 @@
   'use strict';
   var T = THREE, G = RP.G, M = RP.M, W = RP.W, PI = Math.PI;
   var X = RP.Police = { level: 0, seen: false, where: null, hid: 0, need: 0, off: false, units: [], cops: [], area: null };
-  var A = X.A = { need: [0, 26, 34, 45, 58, 78], ring: [0, 80, 120, 165, 215, 270], units: { low: [0, 1, 2, 2, 3, 3], medium: [0, 1, 2, 3, 4, 5], high: [0, 1, 2, 4, 5, 6] }, first: [6, 9], next: [4, 7], call: 8.5, sight: 46, carSight: 62, run: 5.7, arrest: 1.35, steps: [0, 1, 3, 6, 10, 15] };
+  var A = X.A = { need: [0, 26, 34, 45, 58, 78], ring: [0, 80, 120, 165, 215, 270], units: { low: [0, 1, 2, 2, 3, 3], medium: [0, 1, 2, 3, 4, 5], high: [0, 1, 2, 4, 5, 6] }, first: [6, 9], next: [4, 7], call: 8.5, sight: 46, carSight: 62, run: 5.7, arrest: 1.35, door: 3, steps: [0, 1, 3, 6, 10, 15] };
   // what each thing weighs, and how long before the same thing counts again
   var WEIGHT = { shot: [2, 4], brandish: [0.5, 8], assault: [1, 2], robbery: [3, 5], burglary: [2, 5], carjack: [1.5, 2], theft: [1, 3], hitrun: [1.5, 2], crash: [0.4, 6], damage: [0.4, 5], trespass: [0.6, 12], speeding: [0.4, 14] }, QUIET = { crash: 1, damage: 1, speeding: 1, nearmiss: 1, trespass: 1 };   // (quiet: only if an officer sees it)
   function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -209,7 +209,7 @@
       if (dist(v.pos, w) < 55 && sp < 1 && (!q || ps < 3) && (!K.car || X.seen || !q)) { u.sat = (u.sat || 0) + dt; if (u.sat > 3) { u.sat = 0; u.first = false; getOut(u, qn() === 'low' ? 1 : 2); return; } } else u.sat = 0;   // (stuck in a queue close by: on foot, then)
       if (!on && u.first !== false && K.car && G.time - w.t < 40 && (dist(v.pos, u.goal || w) < 30 || G.time - w.t > 9 && dist(v.pos, w) < 90)) { u.first = false; u.goal = null; }   // (it's a car they look for: they stay in theirs)
       if (!on && u.first !== false && dist(v.pos, w) < 24) { want = 0; if (sp < 1.2) { u.first = false; if (X.units.indexOf(u) % 2 === 0) { getOut(u, qn() === 'low' ? 1 : 2); return; } } }
-      if (on && sp < 1.6 && (!q && d < 24 || q && ps < 1.6 && d < 27)) { u.halt = (u.halt || 0) + dt; if (u.halt > (d < 13 ? 0.4 : 1.6)) { u.halt = 0; getOut(u, qn() === 'low' ? 1 : 2); return; } } else u.halt = 0;
+      if (on && sp < 1.6 && (!q && d < 24 || q && ps < 1.6 && d < 27)) { u.halt = (u.halt || 0) + dt; if (u.halt > (d < 13 ? q ? 1.2 : 0.4 : 1.6)) { u.halt = 0; getOut(u, qn() === 'low' ? 1 : 2); return; } } else u.halt = 0;
       var lose = q && on && ps > 7 && d > 105 && u.t > 6 && ((x - p.pos.x) * q.vx + (z - p.pos.z) * q.vz) < 0;   // (behind a car that drives away: another one, ahead of it, takes over)
       if ((d > 240 || d > 150 && u.t > 14 && X.seen || lose) && !sees(v.pos)) { u.off += dt; if (u.off > (lose ? 1.5 : 3)) { dropUnit(u); sendT = Math.min(sendT, 1); return; } } else u.off = 0;
     }
@@ -397,7 +397,7 @@
   var STATIONS = [[-260, 960], [560, 620], [900, -1300], [-560, -1500], [-260, 2980], [700, 2900], [1150, 4700], [900, 5700], [400, -4200]], hold = 0;
   function arrest(dt) {
     var p = P(), v = p.vehicle, close = false; if (!X.level || !p.alive || G.over || busy) { hold = 0; return; } var still = v ? Math.abs(v.v) < 1.2 || afloat(v) && Math.abs(v.v) < 5 && !(v.ctl && Math.abs(v.ctl.throttle || 0) + (v.ctl.brake || 0) > 0.1) : (p.speed || 0) < 1.6 || p.state === 'ragdoll' || p.state === 'getup'; for (var i = 0; i < X.cops.length; i++) { var c = X.cops[i]; if (c.hp > 0 && c.state === 'chase' && !(c.hold > 0) && !c.lad && c.sees && !c.aim && dist(c.pos, p.pos) < (v ? v.ty.wid / 2 + 1.7 : 1.75) && Math.abs(c.pos.y - p.pos.y) < 1.4) close = true; } for (i = 0; i < craft.length; i++) { var b = craft[i]; if (afloat(v) && b.sees && !b.leave && dist(b.v.pos, v.pos) < 9) close = true; }
-    if (close && still && !(p.melee && !p.melee.done) && !p.locked) { if (hold === 0) RP.emit('callout', RP.t(v ? 'Drive, or they’ve got you!' : 'Move, or they’ve got you!')); hold += dt; if (hold > A.arrest) bust(); } else hold = Math.max(0, hold - dt * 1.5);
+    if (close && still && !(p.melee && !p.melee.done) && !p.locked) { if (hold === 0) RP.emit('callout', RP.t(v ? 'Drive, or they’ve got you!' : 'Move, or they’ve got you!')); var c1 = v && v.ctl; hold += dt * (c1 && Math.abs(c1.throttle || 0) > 0.3 ? 0.35 : 1); if (hold > (v ? A.door : A.arrest)) bust(); } else hold = Math.max(0, hold - dt * (v ? 3 : 1.5));   // (a door takes longer than a sleeve, and far longer while you are on the pedals: a wall in the way is no arrest yet)
   }
   var busy = false;
   function bust() {
