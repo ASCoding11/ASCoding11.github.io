@@ -49,6 +49,10 @@
     return false;
   };
 
+  // the colour of the street signs: black Downtown, dark blue round 34th Street and Grand Central, where the neighbourhood's own association puts them up, brown in the old districts, else green (seen in
+  // photographs at Broadway and Fulton, Broadway and Wall, Broad and Wall; Sixth and 34th, Madison and 42nd, Lexington and 53rd. How far each goes is our guess between those)
+  B.tone = function (x, z) { return z > 5420 && x < 1900 ? '#' : z > 680 && z < 1150 && x > -870 && x < 600 || z > -680 && z < 520 && x > 640 && x < 1300 ? '*' : !(z > 5040 && z < 5150 && x > 200 && x < 1150) && B.old(x, z) ? '~' : ''; };
+
   // ------------------------------------------------------------------ corners
   var _c = {};
   B.corners = function (n) {
@@ -153,7 +157,7 @@
     // names: two blades on two corners across from each other
     var done = 0; K.forEach(function (c, i) {
       if (done > 1 || K.length > 2 && i % 2 !== (K[0].post && K[0].post.big ? 0 : K[1].post && K[1].post.big ? 1 : 0)) return; if (!named(c.i.e) && !named(c.j.e) || c.i.e.name === c.j.e.name) return; done++; var p = post(i, false), h = p.big ? 3.05 : 2.88;
-      [c.i, c.j].forEach(function (a, k) { if (!named(a.e)) return; var old = B.old(c.x, c.z); add('blade', c.x, y + h + k * 0.26, c.z, Math.atan2(-a.uz, a.ux), 1, 1, null, 0, word((old ? '~' : '') + a.e.name)); });
+      [c.i, c.j].forEach(function (a, k) { if (!named(a.e)) return; add('blade', c.x, y + h + k * 0.26, c.z, Math.atan2(-a.uz, a.ux), 1, 1, null, 0, word(B.tone(c.x, c.z) + a.e.name)); });
       if (!J.sig) oneway(c, 2.47, -0.34);
     });
     // one way: along the front of a street that goes one way only; at a signal high on its posts, over the names (or over the light that hangs there)

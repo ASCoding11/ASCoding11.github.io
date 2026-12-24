@@ -15,6 +15,13 @@
 (function () {
   'use strict';
   var A = RP.Paint = { data: null, n: 0 }, sec = [], lots = new Map(), cross = new Map(), mat = null, tex = { value: null }, _a = {}, _b = {}, TILE = 256;
+  // the white lattice that keeps a junction clear, where some of it was still to be seen in the State of New Jersey's aerial pictures of 2023: a middle, then lines from x z to x z in tenths of a metre from there
+  var LATTICE = [
+    [-3, 636, 5, -45, 56, -1, 48, -45, 96, -4, -33, 0, 0, 28, -51, 22, -7, 58, 3, -15, 27, 12, 64, 6, 94, 31, -2, -20, 22, -46, 17, -1, 65, -46, 58, -1, 99, -38, -45, 56, 17, 1, -51, 24, -29, 2, 39, 19, 60, -1, 81, 49, 92, 40],
+    [-3, 557, -47, -46, 6, 5, -10, -46, 10, -33, 8, -33, -49, 20],
+    [271, -405, 40, -66, 98, -20, 40, -38, 103, 5, 42, -13, 92, -49, 74, 1, 98, -16, -90, -49, -40, 19, -54, -52, -15, -20, -90, 9, -19, -45, -86, -16, -51, -45],
+    [271, -967, 19, -13, 64, 26, 68, -8, 98, 21, 26, 23, 44, 41, -70, 44, -27, 84, -11, 60, 9, 84, 39, 7, 59, -13, 62, 26, 85, 1, 44, 41, 62, 26, -68, 80, -31, 42, -24, 78, 9, 44, 7, 80, 18, 69],
+    [894, -1054, -131, -39, -86, 0, -140, -14, -126, 2, 55, -2, 98, 43, 80, -12, 110, 16, 55, 36, 74, 54, -44, 43, -22, 62, -15, 32, 3, 48, -140, -25, -126, -39, -126, -5, -86, -39, -97, 9, -86, -4, 55, 36, 110, -25, 74, 54, 110, 16, -44, 61, -15, 32, -15, 64, 5, 48, 17, 66, 35, 50]];
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
@@ -218,6 +225,7 @@
       var W = (q[5] || 34) / 10, hx = (q[2] - q[0]) / 10, hz = (q[3] - q[1]) / 10, hl = Math.hypot(hx, hz) || 1, wx = -hz / hl, wz = hx / hl, a = q[0] / 10, b = q[1] / 10, v = W / 2, m = [a + wx * v, b + wz * v, a + hx + wx * v, b + hz + wz * v, a + hx - wx * v, b + hz - wz * v, a - wx * v, b - wz * v]; if (laid.some(function (o) { return over(m, o.p) > 0.12 || over(o.p, m) > 0.12; })) return;
       var o = { p: m }, d = q[5] ? null : deeper([a, b, a + hx, b + hz, W], o), c = d || [a, b, a + hx, b + hz, W]; laid.push(o); top.push(4, c[0], c[1], c[2], c[3], c[4], 0, i);
       if (q[4]) { var u = v + 1.5, y = d ? outward(a + hx / 2, b + hz / 2, hx / hl, hz / hl, -1.65, 1.6) : null; a += y ? y[0] * OUT : 0; b += y ? y[1] * OUT : 0; if (q[5]) { wx = Math.abs(wx); } var hf = q.half ? q.half / hl : 1; top.push(5, a - wx * u, b - wz * u, a + hx * hf - wx * u, b + hz * hf - wz * u, 0.5, 0, i); } });
+    LATTICE.forEach(function (q) { if (q[0] < t.x0 || q[1] < t.z0 || q[0] >= t.x0 + TILE || q[1] >= t.z0 + TILE) return; for (i = 2; i < q.length; i += 4) top.push(0, q[0] + q[i] / 10, q[1] + q[i + 1] / 10, q[0] + q[i + 2] / 10, q[1] + q[i + 3] / 10, 0.3, 0, 180 + i); });
     // the outlines and stripes of the islands that are only paint (flat.js, worker.js)
     var F = t.painted; if (F) { for (i = 0; i < F.length; i += 6) top.push(F[i + 5], F[i], F[i + 1], F[i + 2], F[i + 3], F[i + 4], 0, -1 - i / 6); t.painted = null; }
     top = top.concat(open, bay); var N = low.length / 8 + keep.length + top.length / 8, buf = new ArrayBuffer(N * 64), V = new Int16Array(buf), B = new Uint8Array(buf), X = new Uint16Array(N * 6), at = 0;
