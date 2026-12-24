@@ -417,6 +417,7 @@
     collegeHotel: 'supply cafe', steppedHotel: 'books' };
   var OWNDOOR = { dome1414: [0], steppedHotel1: [3] };   // the house's own entrance (its name and which of its walls: the bay from the left)
   function tiers() {
+    if (S.head() && !O.bays0) { O.bays0 = OWN.length; (S.head().bays || []).forEach(function (o) { OWN.push(o); }); }   // (tools/shops/bays.py)
     var V = RP.Villages, B = V && V.tierFloors, k; if (!B) return; tiers = function () {};
     for (k in TIERS) if (B[k]) (function (o, K) {
       var t = o.T[0], c = (t[1] - t[0]) / 5, g = /G$/.test(t[2]) ? [0.8, 0.57 * c, 3.46 * c] : /[LB]$/.test(t[2]) ? [0.74, 0.42, 3.85] : null; if (!g) return;   // (these shop windows: 4.4 m of glass in a bay of 5.4, 3.5 m high on a sill of 0.55, in a floor of 5; under a great arch the lowest 4 m)
