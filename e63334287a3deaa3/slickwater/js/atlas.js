@@ -110,7 +110,7 @@
   // what the map can be asked to show alone (the buttons over it, js/map.js): name, sign, which places
   A.SHOW = [
     ['Food', 'food', /^(shop\.(slice|grocer|cafe|bakery|tavern)\d+|diner|noodle|room\.deli)$/], ['Clothes', 'clothes', /^room\.tailor$/], ['Barber', 'barber', /^(shop\.barber\d+|room\.tailor)$/],
-    ['First aid', 'care', /^shop\.pharmacy\d+$/], ['Shops', 'shop', /^(shop\.(books|vinyl|buttons|laundry)\d+|room\.(hardware|bodyshop))$/], ['Gardens', 'tree', /^(green\d+|elizabethGarden|conservatoryGarden|littleGarden)$/]
+    ['Pharmacy', 'care', /^shop\.pharmacy\d+$/], ['Shops', 'shop', /^(shop\.(books|vinyl|buttons|laundry)\d+|room\.(hardware|bodyshop))$/], ['Gardens', 'tree', /^(green\d+|elizabethGarden|conservatoryGarden|littleGarden)$/]
   ];
   A.only = null;   // the one of them that is on
   A.shown = function (x, z) { var o = A.only; return o ? A.places.filter(function (q) { return o[2].test(q.key) && A.reach(q.x, q.z); }).sort(function (a, b) { return Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z); }) : []; };
