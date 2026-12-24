@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.185.1', title: 'Trailer: the tiger gallops like a real one', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The tiger\'s run in the trailer is rebuilt from a real gallop: four paws landing one after another, a back that folds and stretches, a level head and a trailing tail.',
+      'Its paws now stay put where they land, and its fast legs blur the way they do on film.']},
     {date: '2026-12-23', version: '2.185', title: 'Explore: ivy on Princeton\'s walls', kind: 'feature',
      tags: ['Explore'], link: {text: 'Go to Princeton', href: '/explore/princeton/'}, items: [
       'Nassau Hall, East Pyne and four more Princeton buildings now wear the ivy they have in real life.',

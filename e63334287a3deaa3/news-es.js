@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Trailer: the tiger gallops like a real one": "Tráiler: el tigre galopa como uno de verdad",
+    "The tiger's run in the trailer is rebuilt from a real gallop: four paws landing one after another, a back that folds and stretches, a level head and a trailing tail.": "La carrera del tigre en el tráiler se rehízo a partir de un galope real: cuatro patas que caen una tras otra, un lomo que se pliega y se estira, la cabeza nivelada y la cola al viento.",
+    "Its paws now stay put where they land, and its fast legs blur the way they do on film.": "Ahora sus patas se quedan donde pisan, y sus patas rápidas se ven movidas como en el cine.",
+    "Home page": "Página de inicio",
     "Explore: ivy on Princeton's walls": "Explore: hiedra en los muros de Princeton",
     "Explore": "Explore",
     "Visit East Pyne in autumn: its ivy turns bright red. Switch the season and the leaves change with it.": "Visita East Pyne en otoño: su hiedra se pone de un rojo vivo. Cambia la estación y las hojas cambian con ella.",
