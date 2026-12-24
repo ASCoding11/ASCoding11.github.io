@@ -96,7 +96,7 @@
   });
 
   // ================================================================== 60 Hudson Street
-  var SH = ['#5a3a31', '#634238', '#6d4a3f', '#785447', '#845f51', '#906b5c', '#9c7767', '#a88373'], ST = [0, 22, 34.6, 47.2, 60, 75, 92, 108, 200];
+  var SH = ['#5c3d2d', '#664634', '#714f3a', '#7c5a43', '#87654c', '#926f54', '#9d7a5e', '#a7866a'], ST = [0, 22, 34.6, 47.2, 60, 75, 92, 108, 200];
   SH.forEach(function (c, j) { var m = { kind: 1, bay: 3.05, fh: 4.2, w: 1.35, h: 2.3, sill: 0.95, n: 1, dep: 0.26, px: 2, py: 2, span: 1, fr: 0.05, tex: 'brick', wall: c, sp: c, mu: '#2f2c2a', bl: 0.3, e: 0.4, rough: 0.8 }; S('h60' + j, m); S('h60' + j + 'P', { kind: 0 }, 'h60' + j); });
   S('h60C', { kind: 0, tex: 'stone', wall: '#a8917f', rough: 0.85, jh: 0 }); S('h60G', { kind: 0, tex: 'stone', wall: '#8a5f55', rough: 0.3 });
   S('h60M', { kind: 1, bay: 0.62, fh: 4, w: 0.55, h: 3.9, sill: 0.05, dep: 0.05, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#4d3a26', mu: '#5f4a30', bl: 0, lit: 2, e: 0, rough: 0.5 }); S('h60V', { kind: 0, tex: 'stucco', wall: '#3b3532', jh: 0.2, metal: 0.4, rough: 0.6 });
