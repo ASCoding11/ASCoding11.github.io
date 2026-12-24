@@ -17,7 +17,7 @@
         L.lv.nav = o.nav; SR.Mat.use(L.lv); if (SR.Audio) SR.Audio.space('sea');
         // the boathouse doors: shut until somebody opens them
         L.door = [-302.4, -297.6].map(function (x) { return W.addBox({ x: x, z: 61.6, y0: 3.6, y1: 11.5, hx: 2.5, hz: .16, mat: 'wood' }); }); L.doors(o.doors ? 1 : 0); L.gantry(o.gantry == null ? 0 : o.gantry);
-        L.halos = []; L.lv.data.lamps.forEach(function (l) { if (!l.show) return; L.halos.push(F.halo({ pos: vec(l.p[0], l.p[1], l.p[2]), s: l.big ? 1.6 : .55, col: l.col.map(function (c) { return c * 2.6; }), k: .8, far: .012, max: l.big ? 6 : 3, flick: l.room ? .03 : 0 })); });
+        glass = SR.Fresnel(L.dyn.lantern); L.halos = []; L.lv.data.lamps.forEach(function (l) { if (!l.show) return; L.halos.push(F.halo({ pos: vec(l.p[0], l.p[1], l.p[2]), s: l.big ? 1.6 : .55, col: l.col.map(function (c) { return c * 2.6; }), k: .8, far: .012, max: l.big ? 6 : 3, flick: l.room ? .03 : 0 })); if (l.name === 'penny') flare = L.halos[L.halos.length - 1]; });
         if (SR.Audio) { L.sea = SR.Audio.loop('sea', { bus: 'amb' }); L.wind = SR.Audio.loop('wind', { bus: 'amb' }); L.gale = SR.Audio.loop('storm', { bus: 'amb' }); L.rainS = SR.Audio.loop('rain', { bus: 'amb' }); L.wind.set(0); L.gale.set(0); L.rainS.set(0); }
         if (o.make) o.make(L); },
       // 0 shut .. 1 open
@@ -28,9 +28,11 @@
     }, o.level);
     L.on = function (n, f) { (L.off = L.off || []).push(SR.on(n, f)); };
     // the lighthouse turns, chimneys smoke, it thunders, and the ear is indoors or out
-    var beam = null, th = 0, sm = 0, inside = 0, bang = 3, late = [];
+    var beam = null, glass = null, flare = null, th = 0, sm = 0, inside = 0, bang = 3, late = [];
     function air(dt, real) {
-      var c = SR.R.camera.position, l = L.spots.lantern, A = SR.R.atmos; th += dt * .62; if (!beam) beam = [0, 1].map(function () { return F.cone({ pos: vec(l[0], l[1], l[2]), dir: vec(0, 0, 1), len: 420, spread: .035, col: [2.2, 1.75, .95], k: .5 }); }); beam.forEach(function (b, i) { var a = th + i * PI; b.dir.set(Math.sin(a), -.035, Math.cos(a)); b.k = M.damp(b.k, L.penny ? L.penny === true ? .5 : L.penny : 0, 2, real); }); L.beamAt = th;
+      var c = SR.R.camera.position, l = L.spots.lantern, A = SR.R.atmos; th += dt * .62; if (!beam) beam = [0, 1].map(function () { return F.cone({ pos: vec(l[0], l[1], l[2]), dir: vec(0, 0, 1), len: 420, spread: .035, col: [2.2, 1.75, .95], k: .5 }); }); beam.forEach(function (b, i) { var a = th + i * PI; b.dir.set(Math.sin(a), -.035, Math.cos(a)); b.k = M.damp(b.k, L.penny ? L.penny === true ? .5 : L.penny : 0, 2, real); }); L.beamAt = th; var lit = Math.min(1, beam[0].k * 2); glass.draw(th, lit);
+      // whoever a beam sweeps over sees the lamp flare up
+      P0.set(c.x - l[0], c.y - l[1], c.z - l[2]); var far = M.smooth((P0.length() - 8) / 40); P0.normalize(); var fl = M.smooth((Math.abs(P0.x * Math.sin(th) + P0.z * Math.cos(th)) - .982) / .017) * M.sat(1 - Math.abs(P0.y + .035) * 2.4); flare.k = lit * (.12 + .7 * far + 1.5 * fl * (.35 + .65 * far)); flare.s = 3 + 2 * fl; flare.max = 9 + 14 * fl;
       sm -= dt; if (sm <= 0) { sm = .16; var S = L.X.smoke, i = Math.floor(Math.random() * S.length), s = S[i]; if (s && Math.hypot(s[0] - c.x, s[2] - c.z) < 420) F.p({ x: s[0], y: s[1], z: s[2], vx: .6, vy: 1.1, vz: .9, life: 7, s0: .5, s1: 4.6, r: .32, g: .31, b: .32, a: .22, look: 1, wind: 1, tile: F.TILE.SMOKE }); }
       var r = A.rain || 0, room = W.zoneAt && W.zoneAt(c.x, c.y, c.z); if (room === undefined) { var z = L.lv.data.zones[0]; room = z && c.x > z.x0 && c.x < z.x1 && c.z > z.z0 && c.z < z.z1 && c.y > z.y0 && c.y < z.y1; } var to = room ? 1 : 0; if (to !== L.room) { L.room = to; if (SR.Audio) SR.Audio.space(to ? 'room' : 'sea'); } inside = M.damp(inside, to, 4, real); F.rain = r; F.roof = to; var P = G.player, v = P ? P.vel.length() : 0;
       if (r > .3 && dt > 0) { bang -= dt; if (bang <= 0) { bang = M.rnd(3.5, 10); var a = Math.random() * 6.28, d = M.rnd(300, 900), k = M.lerp(.7, .25, (d - 300) / 600); P1.set(c.x + Math.sin(a) * d, A.ceil[0] * .8, c.z + Math.cos(a) * d); SR.R.strike(P0.subVectors(P1, c), k); if (d < 750) F.bolt(P1, P2.set(P1.x + M.rnd(-60, 60), 0, P1.z + M.rnd(-60, 60)), { w: 1.1, life: .32, fork: 4, k: 1.2, flick: .05 }); late.push({ t: d / 340, k: k }); } }
