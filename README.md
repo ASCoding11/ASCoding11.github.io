@@ -255,6 +255,8 @@ Too short to need a file of their own:
 - `tideline/`: only `preview.jpg` (used by the Engineering cards; the home page shows its WebP copies `preview-1280.webp` and `preview-1920.webp`, see `index.html`) and a redirect page. The Tideline radar-satellite workbench is hosted in the same [Joukowsky-Dynamics](https://github.com/ASCoding11/Joukowsky-Dynamics) repo, at https://ascoding11.github.io/Joukowsky-Dynamics/satellite/, alongside its CAD.
 - `applied-robotics/`: only `preview.jpg` (used by the Engineering cards). The Applied Robotics Workbench (six SVG circuit sheets for a two-wheel rover, bench calculators, an Arduino sketch and a parts list) is hosted on the [applied-robotics](https://github.com/ASCoding11/applied-robotics) repo's own GitHub Pages site, https://ascoding11.github.io/applied-robotics/, and the cards link there. Keep it there rather than copying it into this repo, so there is one copy to update.
 
+**Smart bots** [notes](_docs/site/smart-bots.md): the plan and order for giving every game with computer opponents bots that decide well
+
 ## Rules for the whole site
 
 Touch: every game plays on a phone. Each game draws its own touch controls (a move stick, buttons, and drag-to-look
