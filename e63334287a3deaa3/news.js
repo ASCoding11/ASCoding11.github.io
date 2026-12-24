@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.3', title: 'Canvas Wrapped fits your phone, both ways up', kind: 'fix',
+     link: {text: 'Open Canvas Wrapped', href: '/canvas-wrapped/'}, items: [
+      'Every slide fits on the screen, upright or sideways, and Back and Next no longer sit on top of your numbers.',
+      'Turn your phone sideways and each slide puts the words on the left and the chart on the right.']},
     {date: '2026-12-24', version: '2.188.2', title: 'The games page holds still while it loads', kind: 'fix',
      items: [
       'Buttons and games no longer slide down the screen just as you go to tap them.',
