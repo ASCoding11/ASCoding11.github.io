@@ -244,6 +244,7 @@
       city/landmarks/timessquare-avenues
       city/landmarks/motorrow
       city/landmarks/eighthavenue
+      city/landmarks/playhouses
       city/landmarks/sixthavenue
       city/landmarks/sixthavenue2
       city/landmarks/sidestreets

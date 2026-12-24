@@ -472,17 +472,22 @@
   // t: P outline, h height, f: 1 its front looks downtown (+z), -1 uptown; x0 x1 z: the front; w: wall; trim; top: how it ends;
   // o: the order of the front: arch (n round windows), col (n columns), pil (n pilasters), grid (one great latticed window), flat;
   // s: its name; show, ad: what is on; m: [middle of the marquee as a share of the front, its width]; bl: a sign standing out over the street
+  // some have a front of their own, made after photographs (playhouses.js): then only the street floor, the marquee and the roofs come from here
+  // what is left of an outline on the near side of a line: p u + q d <= c, in the front's own measures
+  function clip(P, U, p, q, c) { var O = [], n = P.length / 2, i, v = []; for (i = 0; i < n; i++) { var w = U(P[2 * i], P[2 * i + 1]); v.push(w[0] * p + w[1] * q - c); } for (i = 0; i < n; i++) { var j = (i + 1) % n, a = v[i], b = v[j], f; if (a <= 0) O.push(P[2 * i], P[2 * i + 1]); if ((a < 0) !== (b < 0) && a !== b) { f = a / (a - b); O.push(P[2 * i] + (P[2 * j] - P[2 * i]) * f, P[2 * i + 1] + (P[2 * j + 1] - P[2 * i + 1]) * f); } } return O; }
+  function frontOf(t) { return L.ts.fronts && t.P && L.ts.fronts[t.s]; }
   function theatre(k, t) {
     if (t.i == null) t.i = thN++; if (!t.show) t.show = SHOW[t.ad];
-    var yaw = t.yaw == null ? t.f > 0 ? 0 : Math.PI : t.yaw, ca = Math.cos(yaw), sa = Math.sin(yaw), W = t.W || t.x1 - t.x0, xc = t.yaw != null ? t.c[0] : (t.x0 + t.x1) / 2, zc = t.yaw != null ? t.c[1] : t.z, f = t.f, w = 'th' + t.w, wp = w + 'P', tr = t.trim ? 'th' + t.trim + 'P' : 'lime', H = t.h, n = t.n || 3, g = 5.6, i, u;
+    var yaw = t.yaw == null ? t.f > 0 ? 0 : Math.PI : t.yaw, ca = Math.cos(yaw), sa = Math.sin(yaw), W = t.W || t.x1 - t.x0, xc = t.yaw != null ? t.c[0] : (t.x0 + t.x1) / 2, zc = t.yaw != null ? t.c[1] : t.z, f = t.f, w = 'th' + t.w, wp = w + 'P', fr = frontOf(t), tr = fr ? fr.base : t.trim ? 'th' + t.trim + 'P' : 'lime', H = t.h, back = fr && fr.back || 1.2, body = t.P, m = fr && fr.m || t.m, bu = fr && fr.bu != null ? fr.bu : t.bu, n = t.n || 3, g = 5.6, i, u;
     // from the front's own measures (u to the right as you face it, d toward you) to the map, for the signs
     var X = function (P) { var Q = []; for (var j = 0; j < P.length; j += 2) Q.push(xc + ca * P[j] + sa * P[j + 1], zc - sa * P[j] + ca * P[j + 1]); return Q; }, sg = function (P, y0, y1, o) { scr(X(P), y0, y1, o); };
-    if (t.P) { solid(k, t.P, H); k.prism(t.P.map(function (v, j) { return j & 1 && (v - t.z) * f > -1.2 ? t.z - f * 1.2 : v; }), 0, t.b || H - 0.6, 'thBack', { top: 'tsRoof' });
+    if (fr && fr.round) { var U = function (x, z) { x -= xc; z -= zc; return [ca * x - sa * z, sa * x + ca * z]; }, R = fr.r, cu = W / 2 - R, cd = 0.45 - R; body = clip(body, U, fr.round, 1, cu + cd + R * 1.25); }
+    if (t.P) { solid(k, body, H); if (fr && fr.round) body = clip(body, U, fr.round, 0, W / 2 - 0.5); k.prism(body.map(function (v, j) { return j & 1 && (v - t.z) * f > -back ? t.z - f * back : v; }), 0, t.b || H - 0.6, 'thBack', { top: 'tsRoof' });
       // the roof as the laser scan has it: the back of the front's parapet, then the stage house and what stands on it (t.up: x0, z0, x1, z1, height, five numbers each)
-      if (t.b && t.b < H - 0.6) k.box((t.x0 + t.x1) / 2, t.z - f * 0.8, t.x1 - t.x0 - 0.1, 0.9, t.b - 0.1, H - 0.5, 'thBack', { top: 'tsRoof' });
+      if (t.b && t.b < H - 0.6) k.box((t.x0 + t.x1) / 2 - (fr && fr.round ? ca * fr.round * 2.6 : 0), t.z - f * (back - 0.4), t.x1 - t.x0 - (fr && fr.round ? 5.3 : 0.1), 0.9, t.b - 0.1, H - (fr && fr.lid || 0.5), 'thBack', { top: 'tsRoof' });
       for (i = 0; t.up && i < t.up.length; i += 5) { u = t.up; k.box((u[i] + u[i + 2]) / 2, (u[i + 1] + u[i + 3]) / 2, u[i + 2] - u[i], u[i + 3] - u[i + 1], t.b - 0.1, u[i + 4], 'thBack', { top: 'tsRoof' }); } }
     k.at(xc, zc, yaw); k.flood = WARM;
-    var F = 0.45, a = -W / 2, b = W / 2, mid = (t.m ? t.m[0] - 0.5 : 0) * W, mw = Math.min(t.m ? t.m[1] : 11, W - 1), lob = Math.min(mw * 0.86, W < 9 ? W - 1.6 : W - 5), y1 = H - 2.6, holes = [];
+    var F = 0.45, a = -W / 2 + (fr && fr.round < 0 ? fr.r : 0), b = W / 2 - (fr && fr.round > 0 ? fr.r : 0), mid = (m ? m[0] - 0.5 : 0) * W, mw = Math.min(m ? m[1] : 11, W - 1), lob = Math.min(mw * 0.86, W < 9 ? W - 1.6 : W - 5), y1 = H - 2.6, holes = [];
     // street floor: a row of glass doors under the marquee, posters in frames to each side
     k.wall(mid - lob / 2, F, a, F, 0, g, tr, { plain: true }); k.wall(b, F, mid + lob / 2, F, 0, g, tr, { plain: true }); doors(k, mid - lob / 2, mid + lob / 2, -0.44, 3.1); sg([mid - lob / 2, -0.5, mid + lob / 2, -0.5], 0.12, 3.97, { kind: 'shops', ads: ['lobby'], b: 7, off: 0, rim: 0 }); k.wall(mid + lob / 2, F, mid - lob / 2, F, 3.1, g, tr, { plain: true }); k.quad([mid - lob / 2, 3.1, -0.5], [mid + lob / 2, 3.1, -0.5], [mid + lob / 2, 3.1, F], [mid - lob / 2, 3.1, F], 'tsWarm', { plain: true, n: [0, -1, 0] });
     k.quad([mid - lob / 2, 0, F], [mid - lob / 2, 0, -0.5], [mid - lob / 2, 3.1, -0.5], [mid - lob / 2, 3.1, F], tr, { plain: true }); k.quad([mid + lob / 2, 0, -0.5], [mid + lob / 2, 0, F], [mid + lob / 2, 3.1, F], [mid + lob / 2, 3.1, -0.5], tr, { plain: true });
@@ -493,8 +498,9 @@
       k.box(sx + sv * 0.15, F + 0.12, 2.1, 0.2, 2.72, 3.16, 'tsDark', { plain: true, under: true }); k.letters('STAGE DOOR', sx + sv * 0.15, 2.84, F + 0.23, 0.19, 'tsWarm', { r: 0.4 }); k.lathe(sx, F + 0.42, [[0.02, 3.62], [0.2, 3.5], [0.15, 3.32], [0.05, 3.24], [0, 3.23]], 7, 'tsWarm'); k.box(sx, F + 0.24, 0.05, 0.4, 3.6, 3.65, 'tsSteel', { plain: true });
       for (i = 0; i < 2; i++) { var bx = sx + sv * (1.4 + i * 2.2); if (Math.abs(bx + sv - mid) < lob / 2) break; [0.25, 1.05].forEach(function (y) { k.box(bx, F + 1.55, 2, 0.04, y, y + 0.04, 'tsSteel', { plain: true, under: true }); }); for (u = -1; u < 1.01; u += 0.25) k.box(bx + u, F + 1.55, 0.03, 0.03, u * u > 0.9 ? 0 : 0.25, 1.05, 'tsSteel', { plain: true }); } }
     side.forEach(function (r) { var c = Math.min(4, Math.floor((r[1] - r[0]) / 1.9)); for (var j = 0; j < c; j++) { var q = r[0] + (r[1] - r[0]) * (j + 0.5) / c; sg([q - 0.72, F, q + 0.72, F], 0.85, 3.0, { kind: 'poster', ads: [j % 3 === 1 ? SHOWS[(t.i + j) % SHOWS.length] : t.ad], off: 0.1, rim: 0.1, k: 0.8 }); } });
-    k.box(0, F / 2, W, F + 0.36, g, g + 0.4, tr, { plain: true, under: true });
+    k.box((a + b) / 2, F / 2, b - a, F + 0.36, g, g + 0.4, tr, { plain: true, under: true });
     // the front over it
+    if (fr) fr.draw(k, { fine: false, W: W, H: H, a: a, b: b, F: F, y0: g + 0.4, mid: mid, round: fr.round, x: xc, z: zc, yaw: yaw, sg: sg }); else {
     var ws = W / n, ord = t.o || 'flat', y0 = g + 0.4;
     if (ord === 'arch' || ord === 'grid') {
       if (ord === 'grid') holes.push([W * 0.2, 1.4, W * 0.8, 1.4, W * 0.8, y1 - y0 - 1.6, W * 0.2, y1 - y0 - 1.6]); else for (i = 0; i < n; i++) { var aw = Math.min(ws * 0.62, 4.6); holes.push(k.arch(ws * (i + 0.5), 1.5, aw, Math.max(1.6, y1 - y0 - 3.4 - aw / 2), 9)); }
@@ -515,6 +521,7 @@
     if (t.top === 'tile') { k.quad([a - 0.3, H - 0.2, F + 1.1], [b + 0.3, H - 0.2, F + 1.1], [b + 0.3, H + 1.7, -2.4], [a - 0.3, H + 1.7, -2.4], 'thTile', { plain: true }); k.quad([a - 0.3, H - 0.3, -0.2], [b + 0.3, H - 0.3, -0.2], [b + 0.3, H - 0.3, F + 1.1], [a - 0.3, H - 0.3, F + 1.1], tr, { plain: true, n: [0, -1, 0] }); }
     else if (t.top === 'mansard') { k.quad([a, H, F], [b, H, F], [b - 0.8, H + 3.6, -1.6], [a + 0.8, H + 3.6, -1.6], 'tsKnG', { plain: true }); for (i = 0; i < n; i++) k.box(a + ws * (i + 0.5), 0, 1.5, 1.6, H + 0.4, H + 2.6, 'thWhiteP'); }
     else if (t.top === 'ped') k.pediment(0, H, F + 0.2, W * 0.5, W * 0.09, 0.5, tr); else k.box(0, (F - 1.3) / 2, W, F + 1.3, H - 0.6, H + 0.35, tr, { plain: true });
+    }
     k.flood = null;
     // the marquee: the show on three sides, the theatre's name standing on it, bulbs under it and round its edge
     var d = t.md || 3.5, m0 = 4.1, m1 = 5.7, l = mid - mw / 2, r2 = mid + mw / 2; k.box(mid, F + d / 2, mw, d, m0, m1, 'tsDark', { top: 'tsRoof', under: true });
@@ -524,17 +531,19 @@
     var nh = Math.min(1.15, mw / 9), nw = nh * 4; sg([mid - nw, F + d - 0.5, mid + nw, F + d - 0.5], m1 + 0.05, m1 + 0.05 + nh, { kind: 'sign', s: t.s, cut: true, off: 0.05, rim: 0, k: 1.4 });
     var pc = function (u, y, q) { return [xc + ca * u + sa * q, y, zc - sa * u + ca * q]; }; if (RP.Screens && !hush) RP.Screens.piece(pc(l + 0.1, m0 - 0.03, F), pc(r2 - 0.1, m0 - 0.03, F), pc(r2 - 0.1, m0 - 0.03, F + d - 0.1), pc(l + 0.1, m0 - 0.03, F + d - 0.1), { kind: 'bulbs', c: '#c08a40', b: 0.55, off: 0, rim: 0, k: 1.1 });
     // the sign over the street
-    if (t.bl) { var q = a + W * (t.bu == null ? 0.5 : t.bu), by = m1 + 1.7, bh = Math.min(10, H - by - 0.4), bw = bh / 8 < 1.1 ? 1.1 : bh / 7; k.box(q, F + 0.5 + bw / 2, 0.42, bw + 0.3, by - 0.15, by + bh + 0.15, 'tsDark', { under: true }); [[q - 0.21, F + 0.5, q - 0.21, F + 0.5 + bw], [q + 0.21, F + 0.5 + bw, q + 0.21, F + 0.5]].forEach(function (e) { sg(e, by, by + bh, { kind: 'sign', s: 't:' + t.bl, off: 0.05, rim: 0, k: 1.3 }); }); sg([q - 0.16, F + 0.65 + bw, q + 0.16, F + 0.65 + bw], by, by + bh, { kind: 'bulbs', c: '#5a3208', b: 0.3, off: 0.03, rim: 0 }); k.box(q, F + 0.25, 0.12, 0.6, by + bh * 0.2, by + bh * 0.2 + 0.12, 'tsSteel', { plain: true }); k.box(q, F + 0.25, 0.12, 0.6, by + bh * 0.8, by + bh * 0.8 + 0.12, 'tsSteel', { plain: true }); }
+    if (t.bl) { var q = -W / 2 + W * (bu == null ? 0.5 : bu), by = m1 + 1.7, bh = Math.min(10, H - by - 0.4), bw = bh / 8 < 1.1 ? 1.1 : bh / 7; k.box(q, F + 0.5 + bw / 2, 0.42, bw + 0.3, by - 0.15, by + bh + 0.15, 'tsDark', { under: true }); [[q - 0.21, F + 0.5, q - 0.21, F + 0.5 + bw], [q + 0.21, F + 0.5 + bw, q + 0.21, F + 0.5]].forEach(function (e) { sg(e, by, by + bh, { kind: 'sign', s: 't:' + t.bl, off: 0.05, rim: 0, k: 1.3 }); }); sg([q - 0.16, F + 0.65 + bw, q + 0.16, F + 0.65 + bw], by, by + bh, { kind: 'bulbs', c: '#5a3208', b: 0.3, off: 0.03, rim: 0 }); k.box(q, F + 0.25, 0.12, 0.6, by + bh * 0.2, by + bh * 0.2 + 0.12, 'tsSteel', { plain: true }); k.box(q, F + 0.25, 0.12, 0.6, by + bh * 0.8, by + bh * 0.8 + 0.12, 'tsSteel', { plain: true }); }
     k.at();
   }
   var SHOWS = ['chowder', 'moose', 'baritone', 'duchess', 'automat', 'knock', 'gold'], SHOW = { chowder: 'CHOWDER!', moose: 'MOOSE', baritone: 'THE MASKED BARITONE', duchess: 'DUCHESS OF DELANCEY', automat: 'MIDNIGHT AT THE AUTOMAT', knock: 'KNOCK KNOCK', gold: 'HAMLET, BUT SHORTER' }, thN = 0;
+  // the close work of a front of its own: rails, brackets
+  function finer(k, t) { var fr = frontOf(t), W = t.x1 - t.x0, m = fr.m || t.m, yaw = t.f > 0 ? 0 : Math.PI, x = (t.x0 + t.x1) / 2; k.at(x, t.z, yaw); fr.draw(k, { fine: true, W: W, H: t.h, a: -W / 2 + (fr.round < 0 ? fr.r : 0), b: W / 2 - (fr.round > 0 ? fr.r : 0), F: 0.45, y0: 6, mid: (m ? m[0] - 0.5 : 0) * W, round: fr.round, x: x, z: t.z, yaw: yaw, sg: function () {} }); k.at(); }
   // one landmark for each street, so that a street costs one thing to draw
   // one landmark for each square of the city (256 m) they stand in: they come and go with it, over the roofs from further off nobody sees them
   function theatres(id, x, z, T, more) {
     var G = {}, at = []; T.forEach(function (t) { t.i = thN++; if (!t.show) t.show = SHOW[t.ad]; var q = Math.floor(t.at[0] / 256) + '_' + Math.floor(t.at[1] / 256); if (!G[q]) { G[q] = []; at.push(q); } G[q].push(t); });
     at.forEach(function (q, n) {
       var T = G[q], cut = [], sx = 0, sz = 0; T.forEach(function (t) { if (t.P && !t.keep) cut.push(t.at.concat([3])); sx += t.at[0] / T.length; sz += t.at[1] / T.length; });
-      L.add(n ? id + '_' + n : id, { local: true, x: sx, z: sz, near: 220, high: 30, cut: cut, shell: function (k) { T.forEach(function (t) { theatre(k, t); }); if (more && !n) more(k); } });
+      L.add(n ? id + '_' + n : id, { local: true, x: sx, z: sz, near: 220, high: 30, cut: cut, shell: function (k) { T.forEach(function (t) { theatre(k, t); }); if (more && !n) more(k); }, detail: function (k) { T.filter(frontOf).forEach(function (t) { finer(k, t); }); } });
     });
   }
   theatres('theatres44', -172, 74, [
