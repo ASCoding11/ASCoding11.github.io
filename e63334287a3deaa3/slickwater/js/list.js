@@ -132,6 +132,7 @@
       city/landmarks/villagesteps
       city/landmarks/villagerows
       city/landmarks/villagesknown
+      city/landmarks/villagesbars
       city/landmarks/villageplain
       city/landmarks/villageplainwest
       city/landmarks/eastsiderows
