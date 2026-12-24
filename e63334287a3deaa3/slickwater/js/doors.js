@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, M = RP.M, C = RP.Cars, X = RP.Doors = { v: null, open: 0, most: 1.08 }, U = null, kit = null, inner = {}, last = null, was = 0;
+  var T = THREE, M = RP.M, C = RP.Cars, X = RP.Doors = { v: null, open: 0, most: 1.08 }, U = null, kit = null, inner = {}, last = null, was = 0, side = 1, out = false;
   X.can = function (v) { return !!(v && v.h && v.h.K && v.h.K.door && RP.Board); };
 
   function inside(P, z, y) { var k = false; for (var i = 0, j = P.length - 1; i < P.length; j = i++) if (P[i][1] > y !== P[j][1] > y && z < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) k = !k; return k; }
@@ -72,9 +72,13 @@
   X.show = show;   // (tests/cars.html?door=0.8,1)
   function hide() { if (X.h) { C.solo(X.h, false); } X.v = X.h = null; X.open = 0; if (kit) kit.g.visible = kit.d.visible = false; }
   function sound(shut, v) { var A = RP.Audio; if (!A) return; if (!A.play || !A.play('door.metal', { pos: v.pos, gain: shut ? 0.5 : 0.22, rate: shut ? 1.15 : 1.7, lp: shut ? 1500 : 2600, ref: 3, vary: 0.06, prio: 2 })) A.mech(shut ? 'close' : 'open', v.pos); }
-  function frame() {
-    var v = last, d = v && v.h && v.h.i >= 0 && v.h.lvl < 2 && X.can(v) && !v.dead ? RP.Board.door(v) : null, o = d ? d.open : 0;
-    if (o > 0.004) { if (was <= 0.004) sound(false, v); show(v, d.side < 0 ? -1 : 1, o); } else { if (was > 0.004 && X.v) sound(true, X.v); if (X.h) hide(); } was = o > 0.004 ? o : 0;
+  // somebody getting out stands where the door has to go: it waits until the player has stepped out of its way (or the car is driven off)
+  function inWay(v, sd) { var p = RP.G.player, o = inner[v.h.kind]; if (!o || !p || p.vehicle) return false; var c = Math.cos(v.yaw), s = Math.sin(v.yaw), dx = p.pos.x - v.pos.x, dz = p.pos.z - v.pos.z, x = (dx * c - dz * s) * sd - o.hinge[0], z = dx * s + dz * c - o.hinge[1]; return x > -0.4 && z < 0.4 && x * x + z * z < 2.4; }
+  function frame(dt) {
+    var v = last, live = v && v.h && v.h.i >= 0 && v.h.lvl < 2 && X.can(v) && !v.dead, d = live ? RP.Board.door(v) : null, o = d ? d.open : 0;
+    if (d) { side = d.side < 0 ? -1 : 1; out = !v.driver; }
+    if (live && out && !v.driver && was > o) { if (o < was && inWay(v, side)) o = was; else o = Math.max(o, was - (dt || 0) * 2.6); }
+    if (o > 0.004) { if (was <= 0.004) sound(false, v); show(v, side, o); } else { if (was > 0.004 && X.v) sound(true, X.v); if (X.h) hide(); } was = o > 0.004 ? o : 0;
   }
   RP.on('enter', function (v) { last = v; }); RP.on('leave', function (v) { last = v; });
   RP.sys.add('doors', { order: 30.6, clear: function () { hide(); last = null; was = 0; }, frame: frame });

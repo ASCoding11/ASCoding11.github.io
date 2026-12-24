@@ -264,8 +264,9 @@
     if (bar && d < 110) { var h = P.y + t.h; if (l[8] > 0) { N.spot(P.x + c * 0.4, h, P.z - s * 0.4, 15, 1.3, 0.05, 0.04); N.glow(P.x + c * 0.4, h, P.z - s * 0.4, 0.7, 1, 0.05, 0.05); } if (l[9] > 0) { N.spot(P.x - c * 0.4, h, P.z + s * 0.4, 15, 0.06, 0.16, 1.5); N.glow(P.x - c * 0.4, h, P.z + s * 0.4, 0.7, 0.08, 0.2, 1); } }
   }
   var _look = new T.Vector3();
+  var put = null;   // what the driver held, out of sight
   V.frame = function (dt, sdt) {
-    var cam = RP.R.camera.position, p = RP.G.player; RP.R.camera.getWorldDirection(_look); clock += sdt == null ? dt : sdt; if (!RP.blend) V.blend(RP.G.alpha == null ? 1 : RP.G.alpha);
+    var cam = RP.R.camera.position, p = RP.G.player; RP.R.camera.getWorldDirection(_look); clock += sdt == null ? dt : sdt; if (!RP.blend) V.blend(RP.G.alpha == null ? 1 : RP.G.alpha); if (put && !(p && p.vehicle)) { put.visible = true; put = null; }
     for (var i = 0; i < V.list.length; i++) {
       var v = V.list[i], P = v.rpos || v.pos, d = Math.hypot(P.x - cam.x, P.y - cam.y, P.z - cam.z);
       // (its own shape has come: changed when you aren't looking, or soon anyway if it matters which car it is)
@@ -315,12 +316,12 @@
   };
   // on two wheels: leaning with the machine, bent to the bars, a foot down when it stands. Where the wrists and ankles go (x is
   // mirrored), how far the back bends, how high the hips sit
-  var RIDE = { motorbike: { hand: [0.32, 1.085, 0.295], foot: [0.175, 0.40, -0.20], bend: 0.36, hip: 0.93 }, ebike: { hand: [0.275, 1.135, 0.175], foot: [0.13, 0.385, -0.10], bend: 0.20, hip: 1.01, pedal: 0.12 }, scooter: { hand: [0.29, 1.055, 0.135], foot: [0.12, 0.40, 0.14], bend: 0.12, hip: 0.87 } }, _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _x = new T.Vector3();
+  var RIDE = { motorbike: { hand: [0.32, 1.085, 0.295], foot: [0.175, 0.40, -0.20], bend: 0.78, hip: 0.93 }, ebike: { hand: [0.275, 1.09, 0.155], foot: [0.13, 0.385, -0.10], bend: 0.42, hip: 1.01, pedal: 0.12 }, scooter: { hand: [0.29, 1.055, 0.135], foot: [0.12, 0.40, 0.14], bend: 0.12, hip: 0.87 } }, _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _x = new T.Vector3();
   function bend(b, k) { b.parent.getWorldQuaternion(_q1); _q2.setFromAxisAngle(_x, k); b.quaternion.premultiply(_q1).premultiply(_q2).premultiply(_q1.invert()); b.updateMatrixWorld(true); }
   function ride(p, v, k) {
     var a = p.actor, b = a.bones, g = v.g, sc = (a.height || 1.8) / 1.8, i, sw = M.clamp(v.steer, -0.5, 0.5); g.updateMatrixWorld(true);
     a.root.quaternion.copy(g.quaternion); a.root.position.set(0, k.hip - 0.655 * sc, v.ty.seat[2]).applyMatrix4(g.matrixWorld); a.root.updateMatrixWorld(true); _x.set(1, 0, 0).applyQuaternion(g.quaternion);
-    bend(b.spine_01, k.bend * 0.45); bend(b.spine_02, k.bend * 0.35); bend(b.spine_03, k.bend * 0.2); bend(b.neck_01, -k.bend * 0.2); bend(b.Head, -k.bend * 0.2);
+    bend(b.spine_01, k.bend * 0.45); bend(b.spine_02, k.bend * 0.35); bend(b.spine_03, k.bend * 0.2); bend(b.neck_01, -k.bend * 0.35); bend(b.Head, -k.bend * 0.35);
     for (i = 0; i < 2; i++) {
       var sd = i ? 'r' : 'l', m = i ? -1 : 1, stand = i === 0 && Math.abs(v.v) < 1.2 && !v.air;
       if (!i || !p.aiming && !(p.hipT > 0)) { _hl.set(m * k.hand[0], k.hand[1], k.hand[2] - m * k.hand[0] * sw).applyMatrix4(g.matrixWorld); b['upperarm_' + sd].getWorldPosition(_pl).add(_a.set(m * 0.7, -0.7, -0.3).applyQuaternion(g.quaternion)); RP.Chars.ikPole(b['upperarm_' + sd], b['lowerarm_' + sd], b['hand_' + sd], _hl, _pl, 1); }
@@ -330,7 +331,8 @@
   }
   // the driver's hands on the wheel, feet to the pedals (after the actor's pose is made)
   V.pose = function (p) {
-    var v = p.vehicle, a = p.actor, b = a.bones, w = v.g.userData.wheel; if (!w || !RP.Chars.ikPole) return; if (RIDE[v.type]) return ride(p, v, RIDE[v.type]); var lean = v.ty.air || v.ty.water;
+    var v = p.vehicle, a = p.actor, b = a.bones, w = v.g.userData.wheel; if (a.held && !(p.actor.isPlayer && (p.aiming || p.hipT > 0 || p.swap))) { a.held.visible = false; put = a.held; } else if (put) { put.visible = true; put = null; }   // (a pistol in the hand only while it is used)
+    if (!w || !RP.Chars.ikPole) return; if (RIDE[v.type]) return ride(p, v, RIDE[v.type]); var lean = v.ty.air || v.ty.water;
     if (lean) { v.g.updateMatrixWorld(true); a.root.quaternion.copy(v.g.quaternion); a.root.position.set(v.ty.seat[0], v.ty.seat[1] - (C.SUNK[v.type] || 0) - 0.655 * ((a.height || 1.8) / 1.8), v.ty.seat[2]).applyMatrix4(v.g.matrixWorld); a.root.updateMatrixWorld(true); }   // (these heel over far enough to leave a level driver behind)
     w.updateMatrixWorld(true); _hl.set(0.16, 0.02, 0).applyMatrix4(w.matrixWorld); _hr.set(-0.16, 0.02, 0).applyMatrix4(w.matrixWorld); var rq = a.root.quaternion;
     b.upperarm_l.getWorldPosition(_pl).add(_a.set(0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_l, b.lowerarm_l, b.hand_l, _hl, _pl, 1);
@@ -340,7 +342,7 @@
   };
 
   V.drive = drive; V.one = one;
-  V.init = function () { for (var k in C.kinds) V.type(k); for (k in V.ALIAS) V.type(k); for (k in STAND) V.type(k); };
+  V.init = function () { if (RP.Saddle) RP.Saddle.down = RP.Saddle.back = 0; /* (the wrists are right in RIDE now) */ for (var k in C.kinds) V.type(k); for (k in V.ALIAS) V.type(k); for (k in STAND) V.type(k); };
   V.paint = function (v, hex) { v.hex = hex; if (v.h) C.color(v.h, hex); };
   RP.sys.add('vehicles', { order: 30, init: V.init, clear: V.clear, step: V.step, frame: V.frame });
 })();
