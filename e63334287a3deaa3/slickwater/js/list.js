@@ -254,6 +254,7 @@
       citysound
       placesound
       nearsound
+      signature
       passers
       motor
       music

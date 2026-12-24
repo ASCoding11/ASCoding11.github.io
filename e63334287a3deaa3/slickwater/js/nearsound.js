@@ -96,6 +96,7 @@
   var seen = null; function shots() { var N = RP.Combat && RP.Combat.noises, i; if (!N || !N.length) { seen = null; return; } for (i = N.length - 1; i >= 0; i--) { var o = N[i]; if (o.ears || o.kind !== 'shot' && o.kind !== 'explosion') continue; o.ears = true; start(o.p, 60); return; } }
   RP.on('crash', function (o) { if (o && o.pos && (o.dv || 0) > 5) start(o.pos, 26); });
 
+  S.restless = function () { barkT = 0; };               // (tests: another bark may come at once)
   S.stop = function () { if (chain) chain.stop(); if (claws) claws.stop(); if (own) own.l.stop(); chain = claws = own = null; going.length = 0; };
   S.tick = function (dt) { now += dt; doors(); S.acc = (S.acc || 0) + dt; if (S.acc < 0.09) return; riders(); dogs(S.acc); room(); shots(); S.acc = 0; };
   RP.sys.add('nearsound', { order: 90.6, clear: S.stop, frame: function (dt, sdt, on) { if (!S.on || !A.ok || !A.ready) return; if (on === false) { if (chain || claws || own) S.stop(); return; } S.tick(dt); } });
