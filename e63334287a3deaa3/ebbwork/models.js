@@ -4,7 +4,7 @@
    EWLook.dyn(...) for what the player has placed, and EWLook.hands(camera). */
 var EWLook=(function(){
 'use strict';
-var CS=EW.CS,KIT=EWKit,K=KIT.K,LAY=KIT.LAY,TH=EWThings,Batch=KIT.Batch,UNIT=KIT.UNIT,rnd=KIT.rnd,shade=KIT.shade,M4=KIT.M4,V=KIT.V,Q=KIT.Q,SC=KIT.SC,E=KIT.E,UP=KIT.UP;
+var CS=EW.CS,KIT=EWKit,K=KIT.K,LK=window.FloodLooks,LAY=KIT.LAY,TH=EWThings,Batch=KIT.Batch,UNIT=KIT.UNIT,rnd=KIT.rnd,shade=KIT.shade,M4=KIT.M4,V=KIT.V,Q=KIT.Q,SC=KIT.SC,E=KIT.E,UP=KIT.UP;
 var house=TH.house,fence=TH.fence,hedge=TH.hedge,shed=TH.shed,thing=TH.thing,deco=TH.deco,KINDS=TH.KINDS;
 
 // a picture drawn once on a canvas (for a story's own signs and glows)
@@ -67,7 +67,7 @@ function tufts(L,w,grp,mat,gc){if(!K.hi||w.thaw||w.def.sky==='cellar')return;var
   L.cutTufts=function(i){var a=at[i];if(!a)return;a.forEach(function(k){M4.makeScale(0.0001,0.0001,0.0001).setPosition(0,-50,0);m.setMatrixAt(k,M4)});m.instanceMatrix.needsUpdate=true;delete at[i]}}
 // A job site. opt: {terrainMat, waterMat, T (translate), shown: which stations exist yet}
 function level(w,opt){
-  var S=w.S,W=w.W,H=w.H,n=S.n,grp=new THREE.Group(),i,x,z,k,MT=mats(opt.clip),L={grp:grp,W:W,H:H,dyn:null,gush:[],mats:MT};
+  var S=w.S,W=w.W,H=w.H,n=S.n,grp=new THREE.Group(),i,x,z,k,MT=mats(opt.clip),L={grp:grp,W:W,H:H,dyn:null,gush:[],mats:MT};LK.clip=opt.clip;
   // ground: a vertex at every cell centre
   var pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(n*3),pat=new Float32Array(n),wet=new Float32Array(n),dg=new Float32Array(n),idx=new Uint32Array((W-1)*(H-1)*6),q=0;
   for(z=0;z<H;z++)for(x=0;x<W;x++){i=z*W+x;pos[i*3]=(x+0.5)*CS;pos[i*3+2]=(z+0.5)*CS}
@@ -81,7 +81,7 @@ function level(w,opt){
   EWSurf.site(w,tc,TYPEPAT.map(function(v,t){return tp&&tp[t]!=null?tp[t]:v}));
   tg.computeBoundingSphere();var tm=new THREE.Mesh(tg,opt.terrainMat);tm.frustumCulled=false;tm.receiveShadow=true;grp.add(tm);
   var cellar=w.def.sky==='cellar',B=TH.batches(),cx=w.def.w/2,cz=w.def.h/2,P=B.plain;
-  w.boxes.forEach(function(b,bi){if(b.kind==='house'&&w.def.depot)b.noDoor=b.noWin=true;if(w.def.id==='street'&&(b.kind==='house'||b.kind==='houseN'))b.shop=true;if(b.kind==='ceil'&&w.def.id==='cellar')b.well=[9.5,0.5,11.5,5];thing(B,b,bi+(w.def.seed||1),cx,cz)});
+  w.boxes.forEach(function(b,bi){if(b.kind==='house'&&w.def.depot)b.noDoor=b.noWin=true;if(w.def.id==='street'&&(b.kind==='house'||b.kind==='houseN'))b.shop=true;if(b.kind==='ceil'&&w.def.id==='cellar')b.well=[9.5,0.5,11.5,5];if(b.kind==='van'&&LK.van)LK.van(grp,b);else thing(B,b,bi+(w.def.seed||1),cx,cz)});
   w.decos.forEach(function(d){deco(B,w,d)});
   // what lies beyond the edge of the map: 'town' (grass and a ring of houses, the default outdoors), 'none' (a cellar),
   // or a function(B,H,w,o) from a story that draws its own (the sea, fells, a city), using H.skirt and H.town if it likes
@@ -128,6 +128,7 @@ function level(w,opt){
     if(s.kind==='board'){b.box(-0.85,-0.55,0.0,0.85,0.55,0.03,0xb58a55,LAY.cloth);[[-0.9,-0.6,0.9,-0.53],[-0.9,0.53,0.9,0.6],[-0.9,-0.53,-0.83,0.53],[0.83,-0.53,0.9,0.53]].forEach(function(q){b.box(q[0],q[1],-0.005,q[2],q[3],0.055,0x7a5632,LAY.timber)});
       var pt=paperTex();for(k=0;k<6;k++){var pp=new THREE.Mesh(new THREE.PlaneGeometry(0.36,0.42),new THREE.MeshLambertMaterial({color:[0xf3efe2,0xf7e9b0,0xe3eef2][k%3],map:pt}));pp.position.set((k%3-1)*0.5,k<3?0.25:-0.25,0.034);pp.rotation.z=(k*37%7-3)*0.02;f.add(pp);b.blob((k%3-1)*0.5,(k<3?0.25:-0.25)+0.18,0.042,0.014,0.014,0.014,[0xd4372b,0x2f79a0,0xe0b21c][k%3])}}
     f.add(b.mesh(MT.plain));grp.add(g);return{s:s,g:g}});
+  if(w.def.depot&&LK.depot)LK.depot(grp,w);
   // debris: leaves, twigs and litter, drawn as instances; a story adds kinds of its own (EWLook.debrisKind) and asks for
   // spare instances (def.debrisSpare: a number for every kind, or {kind: n}) for pieces that arrive while playing
   var nk=3,sp=w.def.debrisSpare;w.debris.forEach(function(p){if(p.k+1>nk)nk=p.k+1});if(sp&&typeof sp==='object')for(var sk in sp)if(+sk+1>nk)nk=+sk+1;
@@ -154,12 +155,12 @@ function dispose(o,keep){o.traverse(function(m){if(m.geometry)m.geometry.dispose
 function tube(pts,r,col){var g=dress(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),Math.max(4,pts.length*3),r,K.hi?9:6,false),LAY.paint),c=new THREE.Color(col),a=g.attributes.color.array;for(var k=0;k<a.length;k+=3){a[k]=c.r;a[k+1]=c.g;a[k+2]=c.b}var m=new THREE.Mesh(g,mats(MSC).plain);m.castShadow=true;return m}
 function linePts(w,ax,az,bx,bz,ay,by,lift){var n=Math.max(2,Math.ceil(Math.hypot(bx-ax,bz-az)/0.6)),out=[];for(var k=0;k<=n;k++){var t=k/n,x=ax+(bx-ax)*t,z=az+(bz-az)*t,i=w.cell(x,z),gy=w.groundAt(x,z)+(i>=0?w.S.bar[i]:0)+lift;if(k===0&&ay!=null)gy=ay;if(k===n&&by!=null)gy=by;out.push(new THREE.Vector3(x,gy,z))}return out}
 function dyn(w,L){
-  var g=new THREE.Group(),B=new Batch(),S=w.S,ends=[];
+  var g=new THREE.Group(),B=new Batch(),S=w.S,ends=[];if(LK.fresh)LK.fresh();
   w.barriers.forEach(function(b,bi){b.cells.forEach(function(i,k){var x=w.cx(i),z=w.cz(i),y=S.g[i],a=b.rot*Math.PI/4;if(L.cutTufts)L.cutTufts(i);for(var lay=0;lay<3;lay++){var o=(lay%2?0.13:-0.13),j=((bi*5+k*3+lay*7)%9)/9-0.5;TH.bag(B,x+Math.cos(a)*o*(lay===2?0:1),y+0.07+lay*0.118,z+Math.sin(a)*o*(lay===2?0:1),-a+(lay===2?0.4:0)+j*0.22,[0xb9a274,0xa98f60,0xc4ad80][(k+lay)%3])}})});
   w.gens.forEach(function(gn){TH.generator(B,gn.x,S.g[gn.i],gn.z)});
-  w.pumps.forEach(function(p){var y=S.g[p.i];TH.pump(B,p.x,y,p.z);
-    if(p.hose){var hy=w.groundAt(p.hose.x,p.hose.z)+0.1;var pts=linePts(w,p.x,p.z+0.2,p.hose.x,p.hose.z,y+0.3,hy,0.055);B.pipe(pts.map(function(v){return[v.x,v.y,v.z]}),0.046,0x2f79a0,LAY.paint,K.hi?10:7);var dx=p.hose.x-p.x,dz=p.hose.z-p.z,dl=Math.hypot(dx,dz)||1,q=pts[pts.length-2],e=pts[pts.length-1];ends.push({p:p,x:p.hose.x,y:hy,z:p.hose.z,dx:dx/dl,dz:dz/dl});
-      var ex=e.x-q.x,ey=e.y-q.y,ez=e.z-q.z,el=Math.sqrt(ex*ex+ey*ey+ez*ez)||1;B.rod(e.x-ex/el*0.1,e.y-ey/el*0.1,e.z-ez/el*0.1,e.x,e.y,e.z,0.058,0xb8bfc4,LAY.metal,true);B.rod(e.x-ex/el*0.002,e.y-ey/el*0.002,e.z-ez/el*0.002,e.x+ex/el*0.004,e.y+ey/el*0.004,e.z+ez/el*0.004,0.043,0x14181a,LAY.paint,true)}
+  w.pumps.forEach(function(p){var y=S.g[p.i];if(LK.pump)LK.pump(g,p,y);else TH.pump(B,p.x,y,p.z);
+    if(p.hose){var hy=w.groundAt(p.hose.x,p.hose.z)+0.1;var pts=linePts(w,p.x,p.z+0.2,p.hose.x,p.hose.z,y+0.3,hy,0.055);if(!LK.hose)B.pipe(pts.map(function(v){return[v.x,v.y,v.z]}),0.046,0x2f79a0,LAY.paint,K.hi?10:7);var dx=p.hose.x-p.x,dz=p.hose.z-p.z,dl=Math.hypot(dx,dz)||1,q=pts[pts.length-2],e=pts[pts.length-1];ends.push({p:p,x:p.hose.x,y:hy,z:p.hose.z,dx:dx/dl,dz:dz/dl});if(LK.hose)LK.hose(g,pts);else{
+      var ex=e.x-q.x,ey=e.y-q.y,ez=e.z-q.z,el=Math.sqrt(ex*ex+ey*ey+ez*ez)||1;B.rod(e.x-ex/el*0.1,e.y-ey/el*0.1,e.z-ez/el*0.1,e.x,e.y,e.z,0.058,0xb8bfc4,LAY.metal,true);B.rod(e.x-ex/el*0.002,e.y-ey/el*0.002,e.z-ez/el*0.002,e.x+ex/el*0.004,e.y+ey/el*0.004,e.z+ez/el*0.004,0.043,0x14181a,LAY.paint,true)}}
     if(p.src){var sy=p.src.gen?S.g[p.src.i]+0.3:w.groundAt(p.src.x,p.src.z)+p.src.y;B.pipe(linePts(w,p.x,p.z,p.src.x,p.src.z,y+0.35,sy,0.025).map(function(v){return[v.x,v.y,v.z]}),0.015,0xd8702a,LAY.paint,6)}});
   var m=B.mesh(L.mats.plain);if(m)g.add(m);return{grp:g,ends:ends};
 }
@@ -172,7 +173,7 @@ function bake(group,side,hand){group.updateMatrixWorld(true);var inv=new THREE.M
     if(own&&g.attributes.aL){var ix=g.index?g.index.array:null,al=g.attributes.aL.array,uv=g.attributes.uv.array;for(var k=a;k<b.l.length;k++){var q=ix?ix[k-a]:k-a;b.l[k]=al[q];b.u[k*2]=uv[q*2];b.u[k*2+1]=uv[q*2+1]}}});
   kept.forEach(function(o){var w=new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld);o.parent.remove(o);w.decompose(o.position,o.quaternion,o.scale)});
   while(group.children.length)group.remove(group.children[0]);
-  var sk=EWSurf.skin({site:!hand,side:side||THREE.FrontSide});sk.userData.keep=false;var bm=b.mesh(sk);bm.castShadow=bm.receiveShadow=false;group.add(bm);kept.forEach(function(o){group.add(o)});return group}
+  var sk=EWSurf.skin({site:!hand,side:side||THREE.FrontSide});sk.userData.keep=false;var bm=b.mesh(sk);if(bm){bm.castShadow=bm.receiveShadow=false;group.add(bm)}kept.forEach(function(o){group.add(o)});return group}
 
 // what a story's look (def.look, def.around and EWLook.kind) can use
 var HELP={Batch:Batch,UNIT:UNIT,LAY:LAY,K:K,shade:shade,rnd:rnd,house:house,fence:fence,hedge:hedge,shed:shed,thing:thing,deco:deco,tree:KIT.tree,signTex:signTex,tex:tex,bake:bake,dress:dress,merge:KIT.merge,car:TH.car,parts:TH,

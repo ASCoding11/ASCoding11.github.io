@@ -6,7 +6,8 @@
  *   GARDEN.build(H, number) -> { group, movers, bumps }    H: a hole from prepHole; number: 1 to 18, or 0 for the daily hole
  *   GARDEN.ball(colour), GARDEN.paint(mesh, colour), GARDEN.roll(mesh, dx, dz)      a golf ball, its colour, and turning as it moves
  *   GARDEN.tick(dt, ball, playing)   the flag, the ducks, the windmill, wheels and the wooden people
- *   GARDEN.cheer(x, y, z) and GARDEN.splash(x, y, z)   confetti (and the people hop), and drops of water
+ *   GARDEN.cheer(x, y, z, plain) and GARDEN.splash(x, y, z)   confetti (and the people hop; plain: only that), and drops of water
+ *   GARDEN.flag()   the flag's cloth on the hole being played, for the Locker (locker.js) to put another in its place
  *   GARDEN.light()          plainer shapes from the next hole on, for a computer that is struggling
  *
  * STYLE  Mood: sunny, tidy, hand-made. Everything is a painted wooden toy: round ends, thick rims, one colour to a piece.
@@ -582,15 +583,15 @@ window.PutterGarden = function (THREE, S, E) {
   const ballG = new THREE.SphereGeometry(R, low ? 24 : 40, low ? 16 : 28), blobG = new THREE.PlaneGeometry(R * 3, R * 3), ax = new THREE.Vector3(), dq = new THREE.Quaternion();
   function makeBall(color) {
     const m = new THREE.Mesh(ballG, std({ map: T.ball, normalMap: T.ballN, roughness: .24 })); m.material.normalScale.set(.75, .75); m.material.envMapIntensity = 1.15; m.material.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.88,.76),smoothstep(.35,.65,texture2D(map,vUv).r));'); };
-    paintBall(m, color); m.castShadow = true; m.rotation.set(.5, .3, .9); const b = new THREE.Mesh(blobG, new THREE.MeshBasicMaterial({ map: T.blob, color: '#000', transparent: true, opacity: .5, depthWrite: false, toneMapped: false })); b.rotation.x = -PI / 2; m.userData.blob = b; return m;
+    m.userData.mat = m.material; paintBall(m, color); m.castShadow = true; m.rotation.set(.5, .3, .9); const b = new THREE.Mesh(blobG, new THREE.MeshBasicMaterial({ map: T.blob, color: '#000', transparent: true, opacity: .5, depthWrite: false, toneMapped: false })); b.rotation.x = -PI / 2; m.userData.blob = b; return m;
   }
-  function paintBall(m, color) { m.material.color.set(color).convertSRGBToLinear(); }
+  function paintBall(m, color) { m.userData.mat.color.set(color).convertSRGBToLinear(); }
   function roll(m, dx, dz) { const d = hypot(dx, dz); if (d < 1e-5 || d > .6) return; ax.set(dz / d, 0, -dx / d); dq.setFromAxisAngle(ax, d / R); m.quaternion.premultiply(dq); }
 
   // ---------- splashes and confetti ----------
   const DN = 46, drops = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), std({ roughness: .3 }), DN), dv = [], dm = new THREE.Matrix4(), dp = new THREE.Vector3(), ds = new THREE.Vector3(), dr = new THREE.Quaternion(), dc = new THREE.Color(); drops.frustumCulled = false; drops.visible = false; for (let i = 0; i < DN; i++) { dv.push({ t: 0, x: 0, y: 0, z: 0, a: 0, b: 0, c: 0, s: 0 }); drops.setColorAt(i, dc.set('#fff')); }
   function burst(x, y, z, n, cols, up, out, size, flat2) { drops.visible = true; for (let i = 0; i < n; i++) { const d = dv[i], a = Math.random() * TAU, q = out * (.35 + Math.random() * .65); d.t = .7 + Math.random() * .5; d.x = x + cos(a) * .06; d.y = y + .03; d.z = z + sin(a) * .06; d.a = cos(a) * q; d.b = up * (.6 + Math.random() * .55); d.c = sin(a) * q; d.s = size * (.6 + Math.random() * .7); d.f = flat2; d.r = Math.random() * 9; drops.setColorAt(i, dc.set(cols[i % cols.length]).convertSRGBToLinear()); } for (let i = n; i < DN; i++) dv[i].t = 0; drops.instanceColor.needsUpdate = true; }
-  const splash = (x, y, z) => burst(x, y, z, 26, ['#bfeaf7', '#ffffff', '#7fd0e8'], 2.1, .9, .017, 0), hooray = (x, y, z) => { cheer = 1; burst(x, y, z, DN, [C.red, C.yellow, C.blue, C.green, C.pink, C.white], 2.9, .95, .02, 1); };
+  const splash = (x, y, z) => burst(x, y, z, 26, ['#bfeaf7', '#ffffff', '#7fd0e8'], 2.1, .9, .017, 0), hooray = (x, y, z, plain) => { cheer = 1; if (!plain) burst(x, y, z, DN, [C.red, C.yellow, C.blue, C.green, C.pink, C.white], 2.9, .95, .02, 1); };
 
   let clock = 0; const lastW = new WeakMap();
   function tick(dt, b, playing) {
@@ -603,5 +604,5 @@ window.PutterGarden = function (THREE, S, E) {
     if (drops.visible) { let any = 0; for (let i = 0; i < DN; i++) { const d = dv[i]; if (d.t > 0) { any = 1; d.t -= dt; d.b -= dt * (d.f ? 4.2 : 9); if (d.f) { d.a *= 1 - dt * .9; d.c *= 1 - dt * .9; d.b = max(d.b, -.9); } d.x += d.a * dt; d.y += d.b * dt; d.z += d.c * dt; } const s = d.t > 0 ? d.s * min(1, d.t * 4) : 0; dp.set(d.x, d.y, d.z); ds.set(s, d.f ? s * .25 : s, d.f ? s * .8 : s); dr.setFromAxisAngle(ax.set(.6, .5, .62), d.r + clock * 7); dm.compose(dp, dr, ds); drops.setMatrixAt(i, dm); } drops.instanceMatrix.needsUpdate = true; if (!any) drops.visible = false; }
   }
   scene.add(world, drops);
-  return { build, drop, light() { low = true; S.hi = false; }, ball: makeBall, paint: paintBall, roll, tick, cheer: hooray, splash, HORIZON, water: T.water, world, MAT, C };
+  return { build, drop, light() { low = true; S.hi = false; }, ball: makeBall, paint: paintBall, roll, tick, cheer: hooray, splash, flag: () => flagM, HORIZON, water: T.water, world, MAT, C };
 };

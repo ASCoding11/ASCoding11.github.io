@@ -403,7 +403,7 @@
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
     RP.Sky.rooms(R.camera.position, dt);
-    var eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside); var pk = R.punch * (1 - RP.Sky.inside);
+    var ce = R.camera.matrixWorld.elements, eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside); if (RP.CityLight && RP.CityLight.eye) eye *= 1 + (RP.CityLight.eye(R.camera.position, -ce[8], -ce[10], dt) - 1) * (1 - RP.Sky.inside); var pk = R.punch * (1 - RP.Sky.inside);
     if (P) { var fu = P.fin.uniforms; fu.uExp.value = eye; fu.uLift.value = _look.lift + (R.PUNCH[0] - _look.lift) * pk; fu.uCon.value = _look.con + (R.PUNCH[1] - _look.con) * pk; } else r.toneMappingExposure = eye * 0.9 + 8 * Math.round(pk * 63);   // (Low has no final pass: the punch rides along in whole eights)
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
@@ -441,9 +441,10 @@
     var L = Array.from(groups.values()), n = L.length, i = 0, size = 6;
     function some() {   // these few alone, drawn for good (the one pixel read back waits until the card is done with them)
       var part = L.slice(i, i += size), t0 = performance.now(); hidden = []; R.scene.traverse(function (o) { if (!o.visible) { hidden.push(o); o.visible = true; } }); all.forEach(function (q) { q[1] = q[0].layers.mask; q[0].layers.mask = 0; });
-      part.forEach(function (g) { g.forEach(function (o) { o._warm = true; }); }); all.forEach(function (q) { if (q[0]._warm) { q[0].layers.mask = q[1]; q[0]._warm = undefined; } });
+      part.forEach(function (g) { g.forEach(function (o) { o._warm = true; }); g.cull = g[0].frustumCulled; g[0].frustumCulled = false; });   // (one of each also when it lies outside the picture: else it would be made ready at the first turn of the head)
+      all.forEach(function (q) { if (q[0]._warm) { q[0].layers.mask = q[1]; q[0]._warm = undefined; } });
       var was = r.getRenderTarget(); try { r.setRenderTarget(H); r.render(R.scene, R.camera); r.setRenderTarget(null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } catch (e) { console.warn(e); } r.setRenderTarget(was);
-      all.forEach(function (q) { q[0].layers.mask = q[1]; }); hidden.forEach(function (o) { o.visible = false; });
+      all.forEach(function (q) { q[0].layers.mask = q[1]; }); part.forEach(function (g) { g[0].frustumCulled = g.cull; }); hidden.forEach(function (o) { o.visible = false; });
       var ms = performance.now() - t0; size = ms > 700 ? Math.max(2, size >> 1) : ms < 200 ? Math.min(24, size * 2) : size;
     }
     return new Promise(function (ok) { (function on() {

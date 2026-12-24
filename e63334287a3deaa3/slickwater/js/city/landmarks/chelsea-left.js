@@ -34,8 +34,8 @@
   S('lnLeaf', { kind: 0, tex: 'stucco', wall: '#4c6336', rough: 1, grit: 1 });
   // Sixth Avenue, the whole block front between 22nd and 23rd: brick over a pale two-floor base of shops, a taller wing along 23rd Street
   newer('sixthBlock', { x: 331.4, z: 1788.2, base: 'lnPale', bay: 9.6, every: 3, name: 'THE CARDIGAN', door: 11.5, shops: ['TILE & ERROR', 'OAT CUISINE', 'LAMP CHOPS', 'SOCK EXCHANGE', 'THE DAILY GRIND', 'PEDAL TO THE METTLE', 'PILLOW TALK', 'WOK THIS WAY'], high: 40, parts: [
-    [[343.4, 1788.6, 343.4, 1828.7, 288.3, 1828.7, 288.3, 1768.4, 311.3, 1768.4, 311.3, 1788.6], 0, 31.9, [north(288.3, 311.3, 1768.4), west(1768.4, 1828.7, 288.3), south(288.3, 343.4, 1828.7)], 'lnBr', 8],
-    [[352.5, 1788.6, 352.5, 1798.1, 343.4, 1798.1, 343.4, 1788.6], 0, 10, [], 'lnBr', 2],
+    [[343.4, 1809, 343.4, 1828.7, 288.3, 1828.7, 288.3, 1768.4, 311.3, 1768.4, 311.3, 1788.6, 305.2, 1788.6, 305.2, 1809], 0, 31.9, [north(288.3, 311.3, 1768.4), west(1768.4, 1828.7, 288.3), south(288.3, 343.4, 1828.7)], 'lnBr', 8],
+    [[352.5, 1788.6, 352.5, 1798.1, 343.4, 1798.1, 343.4, 1809, 305.2, 1809, 305.2, 1788.6], 0, 10, [], 'lnBr', 2],
     [[311.3, 1768.4, 374.9, 1768.4, 374.9, 1788.6, 311.3, 1788.6], 0, 54.4, [north(311.3, 374.9, 1768.4)], 'lnLt', 15],
     [[311.3, 1772.1, 364.8, 1772.1, 364.8, 1784.4, 311.3, 1784.4], 54.4, 60.3, [north(311.3, 364.8, 1772.1)], 'lnLt', 2]], top: [[347.8, 1778.2, 22, 9.8, 60.3, 65.9], [331, 1778.2, 11, 9.8, 60.3, 66.1]] });
   newer('flatironHouse', { x: 431.2, z: 1704.4, base: 'lnDark', bay: 4.4, every: 1, green: true, name: 'NO. THIRTY-NINE AND A BIT', door: 9.5, high: 60, parts: [

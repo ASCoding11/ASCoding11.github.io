@@ -249,5 +249,5 @@
   C.Q = Q; C.shapes = SHAPE;
   // how many bodies there are to choose from. (js/peds.js waits for six: the four that come before the title count as those)
   C.ready = function () { var n = mesh ? Object.keys(SHAPE).length : 0; return n >= 4 ? n + 2 : n; };
-  RP.sys.add('crowdview', { order: 42, init: build, clear: C.clear, frame: function (dt, sdt) { C.update(sdt == null ? dt : sdt); } });
+  RP.sys.add('crowdview', { order: 42, init: function () { build(); setTimeout(RP.Chars.readyLooks, 0); }, clear: C.clear, frame: function (dt, sdt) { C.update(sdt == null ? dt : sdt); } });
 })();

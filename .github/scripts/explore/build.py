@@ -72,7 +72,7 @@ for bi,b in enumerate(B):
     if ov.get('drop'): continue
     base=b['g0']; ang=main_angle(g); fl=ov.get('fl',3.7)
     e=dict(s=ov['s'],p=[ring(g.exterior.coords[:-1])]+[ring(h.coords[:-1]) for h in g.interiors if Polygon(h).area>6],g=R2(base-Z0))
-    if name: e['n']=name
+    if name or ov.get('name'): e['n']=name or ov['name']
     if b['new'] or 'h' in ov:
         eave=ov.get('h') or (b['nf'] or 4)*fl; pitched=ov.get('pitch') is not None; tan=ov.get('pitch') or 0; cap=None
     else:

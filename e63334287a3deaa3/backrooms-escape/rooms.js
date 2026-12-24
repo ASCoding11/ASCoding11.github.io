@@ -24,13 +24,16 @@ const TILE = 2 / 3;                                     // ceiling tiles: six to
 BE.U = {
   tA: { value: null }, tB: { value: null }, tNoise: { value: null }, tSh: { value: null },
   uTorP: { value: new T.Vector3() }, uTorD: { value: new T.Vector3(0, 0, -1) }, uTorR: { value: new T.Vector3(1, 0, 0) }, uTor: { value: new T.Vector2() }, uTorM: { value: new T.Matrix4() },
-  uEye: { value: new T.Vector3() }, uFog: { value: new T.Vector3() }, uT: { value: 0 }, uDim: { value: 1 }
+  uEye: { value: new T.Vector3() }, uFog: { value: new T.Vector3() }, uT: { value: 0 }, uDim: { value: 1 },
+  // for a look from the shop (locker.js): the flashlight's colour, and a camera filter's tint (dark parts, light parts; w: how much)
+  uTorC: { value: new T.Vector3(1, 0.96, 0.86) }, uGL: { value: new T.Vector4(1, 1, 1, 0) }, uGH: { value: new T.Vector3(1, 1, 1) }
 };
 BE.LIGHT = `
 uniform sampler2D tA,tB,tNoise,tSh;
-uniform vec3 uTorP,uTorD,uTorR,uEye,uFog;uniform vec2 uTor;uniform mat4 uTorM;uniform float uT,uDim;
+uniform vec3 uTorP,uTorD,uTorR,uEye,uFog;uniform vec2 uTor;uniform mat4 uTorM;uniform float uT,uDim;uniform vec3 uTorC,uGH;uniform vec4 uGL;
 const float C=4.,H=3.;
-const vec3 LAMP=vec3(1.,.95,.80),BNC=vec3(1.,.88,.58),TORCH=vec3(1.,.96,.86);
+const vec3 LAMP=vec3(1.,.95,.80),BNC=vec3(1.,.88,.58);
+#define TORCH uTorC
 vec4 cellA(ivec2 c){return texelFetch(tA,clamp(c,ivec2(0),ivec2(GRID-1)),0);}
 vec4 cellB(ivec2 c){return texelFetch(tB,clamp(c,ivec2(0),ivec2(GRID-1)),0);}
 ivec4 wallsOf(vec4 b){int i=int(b.r*255.+.5);return ivec4(i&3,(i>>2)&3,(i>>4)&3,(i>>6)&3);} // east, west, south, north: 0 open, 1 wall, 2 doorway
@@ -110,7 +113,9 @@ float corner(vec3 p,vec3 n){
   return a;
 }
 vec3 tone(vec3 c){c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
-vec3 show(vec3 c,vec3 p){float d=-(viewMatrix*vec4(p,1.)).z;return mix(tone(c),uFog,smoothstep(3.5,29.,d));}
+// a camera filter changes the colour and never how bright it is
+vec3 grade(vec3 c){float l=dot(c,vec3(.299,.587,.114));return mix(c,l*mix(uGL.rgb,uGH,smoothstep(.1,.8,l)),uGL.w);}
+vec3 show(vec3 c,vec3 p){float d=-(viewMatrix*vec4(p,1.)).z;return grade(mix(tone(c),uFog,smoothstep(3.5,29.,d)));}
 `;
 const VERT = `invariant gl_Position;varying vec3 vP,vN;
 #ifdef PLAIN
@@ -350,7 +355,7 @@ vec3 d,s;lightAt(vP-vec3(0.,.05,0.),n,v,.45,d,s);
 vec3 off=vec3(.40,.38,.30)*(.55+.45*t*en)*ri*(d+BNC*.02)*.75;off*=mix(vec3(.35,.26,.16),vec3(1.),smoothstep(.0,.2,min(u.x,1.-u.x)+(1.-t)*.3));
 vec2 fu=u*vec2(150.,75.),fc=floor(fu);float fl=step(.991,hash(fc+floor(h*40.)))*step(.42,texture2D(tNoise,u*.3+h).g)*below(.34,.1,length(fract(fu)-.5));
 vec3 c=mix(off+s*.4,on,lv)*(1.-fl*.8);
-float dd=-(viewMatrix*vec4(vP,1.)).z;gl_FragColor=vec4(mix(tone(c),uFog,smoothstep(3.5,29.,dd)*mix(1.,.82,lv)),1.);}`
+float dd=-(viewMatrix*vec4(vP,1.)).z;gl_FragColor=vec4(grade(mix(tone(c),uFog,smoothstep(3.5,29.,dd)*mix(1.,.82,lv))),1.);}`
 };
 
 // ---------- a level ----------

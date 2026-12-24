@@ -95,11 +95,14 @@
   // Sold in every game, after its own six. Extra Hands are cheap, so players top up their crew a little at a time.
   // Their text says which helpers, because it differs by game (crewDesc below; the code: core.js extraOf in heartwood,
   // extraHands in motherlode, freeHands in gearhead).
+  // need: the pass to own first. Each step up gives exactly what the cheaper one below it gives, so sold on its own it would
+  // only be the same thing for more money (Mega Profits without 2x Profits is 2x, for $2.62 more). The shop alone holds to
+  // this: the wallet would still sell a step on its own, and every game counts one that is owned without the one below.
   var SHARED = [
     { id: 'crew1', name: 'Extra Hands I', rbx: 99, ico: 'crew' },
-    { id: 'crew2', name: 'Extra Hands II', rbx: 149, ico: 'crew' },
-    { id: 'crew3', name: 'Extra Hands III', rbx: 199, ico: 'crew' },
-    { id: 'mega', name: 'Mega Profits', rbx: 799, ico: 'x2', desc: 'Another 2x on every sale. With 2x Profits, that is 4x.' }
+    { id: 'crew2', name: 'Extra Hands II', rbx: 149, ico: 'crew', need: 'crew1' },
+    { id: 'crew3', name: 'Extra Hands III', rbx: 199, ico: 'crew', need: 'crew2' },
+    { id: 'mega', name: 'Mega Profits', rbx: 799, ico: 'x2', need: 'x2', desc: 'Another 2x on every sale. With 2x Profits, that is 4x.' }
   ];
   var crewDesc = {
     heartwood: 'One more lumberjack in every area, and one more carrier, forklift driver and foreman, as soon as you have your first. Everything sells for 20% more too.',
@@ -202,6 +205,7 @@
     if (capKnown()) return false;                      // captains.js has answered: not a captain (or signed out)
     return !!(SV.ready && SV.signedIn && !SV.closed && SV.captain) || lsGet().cap === 1;
   }
+  function needs(p) { return p.need && !hasPass(G.game, p.need) ? passOf(G.game, p.need) : null; }   // the pass to buy before this one, or null
   function hasPass(game, id) { return allPasses(game) || SV.owned.indexOf('ty:' + game + ':' + id) >= 0; }
 
   // The passes this browser last saw on the account (localStorage), as core.setPerks() wants them. all: every pass (a
@@ -405,7 +409,7 @@
     '.ts-hl{animation:tsHl 1.6s ease-out}@keyframes tsHl{0%,40%{box-shadow:0 0 0 4px #ffb400,0 0 22px rgba(255,180,0,.8)}100%{box-shadow:0 0 0 0 rgba(255,180,0,0)}}' +
     '.ts-it{display:flex;gap:11px;align-items:stretch;background:var(--ts3);border:var(--tsb);border-radius:16px;box-shadow:var(--tss);padding:11px}.ts-it>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}' +
     '.ts-tile{flex:none;width:44px;height:44px;border-radius:13px;border:var(--tsb);box-sizing:border-box;display:grid;place-items:center;background:var(--c);color:#fff}.ts-tile .ts-i{width:27px;height:27px;stroke-width:2.4}' +
-    '.ts-it b{display:block;font:700 16.5px/1.15 var(--f-d,var(--f-b,system-ui,sans-serif))}.ts-it small{display:block;color:#4d5670;font-weight:700;font-size:13px;line-height:1.3;margin:3px 0 9px}.ts-it em{font-style:normal;font-weight:800;color:#15703a;font-size:13.5px;display:block;margin:-3px 0 8px}' +
+    '.ts-it b{display:block;font:700 16.5px/1.15 var(--f-d,var(--f-b,system-ui,sans-serif))}.ts-it small{display:block;color:#4d5670;font-weight:700;font-size:13px;line-height:1.3;margin:3px 0 9px}.ts-it em{font-style:normal;font-weight:800;color:#15703a;font-size:13.5px;display:block;margin:-3px 0 8px}.ts-it em.ts-need{color:#8a3b00}' +
     '.ts-b{border:var(--tsb);border-radius:13px;padding:6px 14px;font:inherit;font-weight:900;font-size:15px;cursor:pointer;background:linear-gradient(180deg,#7bea93,#3fcf70);box-shadow:var(--tss);color:#0b2914;min-height:40px}.ts-b:active{transform:translateY(2px);box-shadow:none}.ts-it .ts-b{margin-top:auto;min-width:88px}.ts-b[disabled]{opacity:.55;cursor:default}.ts-b.sure{background:linear-gradient(180deg,#ffe569,#ffc526);color:#2b1c00}.ts-b.own,.ts-b.own[disabled]{background:none;box-shadow:none;border:2px solid #15803d;color:#15703a;opacity:1}' +
     'a.ts-b{display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}.ts-b.alt{background:#fff;color:var(--tsi)}' +
     '.ts-msg{position:absolute;left:12px;right:12px;top:calc(100% + 9px);margin:0 auto;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;background:var(--tsi);color:#fff;border-radius:13px;padding:8px 15px;font-weight:800;text-align:center;box-shadow:0 8px 22px rgba(10,10,30,.4);pointer-events:none}.ts-msg.bad{background:#a5142a}.ts-msg:empty{display:none}' +
@@ -499,10 +503,11 @@
       // Signed out: everything is here to look at, at its price; a price asks for a sign-in when it is tapped.
       if (SV.signedIn === false) h += '<div class="ts-sign"><p>' + esc(L('Passes and boosts belong to your Google account, so they work on every device you sign in on.')) + '</p><button type="button" class="ts-b" data-a="signin">' + esc(L('Sign in with Google')) + '</button></div>';
       var passHtml = function (p) {
-        var own = hasPass(game, p.id), k = 'pass:' + p.id;
-        shown[k] = { price: mangosOf(p), cash: 0 };
+        var own = hasPass(game, p.id), k = 'pass:' + p.id, first = own ? null : needs(p);
+        if (first) delete shown[k]; else shown[k] = { price: mangosOf(p), cash: 0 };
         return '<div class="ts-it' + (p.id === 'mega' ? ' ts-big' : '') + '" data-sec="' + p.id + '">' + tile(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(textOf(p, own)) + '</small>' +
           (own ? '<button type="button" class="ts-b own" disabled>' + esc(L('Owned')) + '</button>'
+            : first ? '<em class="ts-need">' + esc(L('Get {n} first', { n: L(first.name) })) + '</em><button type="button" class="ts-b" disabled>' + esc(priceChip(p)) + '</button>'
             : '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? sureStr(priceWords(p)) : priceChip(p)) + '</button>') + '</div></div>';
       };
       var mine = (PASSES[game] || []).filter(function (p) { return !/^crew/.test(p.id); }), crew = (PASSES[game] || []).filter(function (p) { return /^crew/.test(p.id); });
@@ -579,7 +584,7 @@
     if (busy || !G) return;
     var parts = k.split(':'), what = parts[1], isPass = parts[0] === 'pass', item = isPass ? passOf(G.game, what) : prodOf(what);
     var tag = shown[k];                                  // what the button that was tapped says
-    if (!item || !tag) return;
+    if (!item || !tag || isPass && needs(item)) return;
     if (tag.price !== mangosOf(item)) { render(); return; }   // the price moved under it: draw the new one, charge nothing
     if (tag.cash > 0) setDue(what, tag.cash);
     busy = true; render(); msg(L('Buying…'));
@@ -732,7 +737,7 @@
     'Shop': 'Tienda', '{n} mango': '{n} mango', '{n} mangos': '{n} mangos',
     'Prices are in emeralds (7 for $0.99) and mangos (17 make an emerald). Tap a price, then tap again to confirm.': 'Los precios están en esmeraldas (7 por US$0,99) y mangos (17 hacen una esmeralda). Toca un precio y vuelve a tocarlo para confirmar.',
     'More miners, right away': 'Más mineros, al instante', 'Extra Hands I': 'Manos extra I', 'Extra Hands II': 'Manos extra II', 'Extra Hands III': 'Manos extra III',
-    'Mega Profits': 'Megaganancias',
+    'Mega Profits': 'Megaganancias', 'Get {n} first': 'Primero consigue {n}',
     'One more lumberjack in every area, and one more carrier, forklift driver and foreman, as soon as you have your first. Everything sells for 20% more too.': 'Un leñador más en cada zona, y un cargador, un montacarguista y un capataz más en cuanto tengas el primero. Todo se vende además un 20% más caro.',
     'More helpers, right away': 'Más ayudantes, al instante', 'Passes': 'Pases', 'Looks': 'Estilos', 'Cash': 'Dinero', 'Boosts': 'Potenciadores',
     'One more miner in every shaft you have and every one you open, +25% output each. Every sale pays 15% more too.': 'Un minero más en cada pozo que tengas y en cada uno que abras, +25% de producción cada uno. Además, cada venta paga un 15% más.',

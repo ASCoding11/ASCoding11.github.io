@@ -85,6 +85,7 @@ body.touch .touchonly{display:revert!important}
 .logo{margin:2px 0 2px;font:700 46px/1 var(--f-d);letter-spacing:.01em}
 .logo .a{color:var(--sun)}
 .logo .b{color:var(--moon)}
+#menu .panel{position:relative}
 .tag{margin:6px 0 14px;color:var(--ink-2);font-size:15px}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 10px}
 .lv{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px 11px;border-radius:15px;border:1px solid var(--line);
@@ -161,7 +162,7 @@ body.touch .touchonly{display:revert!important}
   --kb-backdrop:rgba(8,9,28,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:460px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="halfsky" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="halfsky" data-name="Halfsky" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="halfsky" data-name="Halfsky" data-looks="../look2d.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 </head>
 <body class="inmenu">
 <div id="app">
@@ -605,7 +606,9 @@ var G = {
 };
 var FX = { parts: [], trail: [[], []], squash: [0, 0], shake: 0, flash: 0, land: [0, 0], padGlow: {} };
 
-function themeFor() { return THEMES[G.lvl >= 0 ? G.lvl : Math.floor((G.S ? G.S.x : 0) / 500) % THEMES.length]; }
+// Looks (locker.js, fetched only for someone who may see its Locker) draw through these. Pictures only: the rules are HS.
+var LOOK = { theme: null, sky: null, runner: null, trail: null, burst: null, over: null };
+function themeFor() { return LOOK.theme || THEMES[G.lvl >= 0 ? G.lvl : Math.floor((G.S ? G.S.x : 0) / 500) % THEMES.length]; }
 
 function startLevel(i, prac) {
   G.lvl = i; G.prac = !!prac;
@@ -730,6 +733,7 @@ function die(li, now) {
 function win(now) {
   G.winAt = now; sfx('win'); musicStop();
   for (var i = 0; i < 60; i++) confetti();
+  if (LOOK.burst) { burst(0); burst(1); }
   if (G.prac) return;
   var first = !save.clr[G.lvl];
   save.best[G.lvl] = 100; save.clr[G.lvl] = 1; store();
@@ -756,6 +760,7 @@ function dust(li, n) {
 }
 function burst(li) {
   var p = G.S.r[li];
+  if (LOOK.burst) { LOOK.burst(li, G.S.x + 0.4, p.y + 0.4); return; }
   for (var i = 0; i < 34; i++) {
     var a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 9;
     FX.parts.push({ li: li, x: G.S.x + 0.4, y: p.y + 0.4, vx: Math.cos(a) * s + 2, vy: Math.sin(a) * s, g: -18, life: 0.5 + Math.random() * 0.5, t: 0, k: 'bit', c: li ? '#dfe5ff' : '#ffd25a' });
@@ -816,6 +821,8 @@ function drawSky(T, cam, time) {
   // night: seam up to the roof (and above it)
   cx.fillStyle = grad('n' + T.n, LAY.seam, LAY.roof, T.n[0], T.n[1]);
   cx.fillRect(0, 0, w, LAY.seam);
+  var i;
+  if (LOOK.sky) LOOK.sky(cx, LAY, cam, time); else {
   // the sun low on the seam, the moon high (upside down) on it: each drawn once, then stamped
   var sx = w * 0.78, r = u * 1.6, sun = sprite('sun', r * 7, r * 3.5, function (c) {
     var m = r * 3.5, sg = c.createRadialGradient(m, 0, r * 0.2, m, 0, m);
@@ -844,7 +851,7 @@ function drawSky(T, cam, time) {
   cx.drawImage(moon, mx - mr * 4, LAY.seam - mr * 4, mr * 8, mr * 4);
   // stars (night), drifting slowly
   var off = cam * 0.04;
-  for (var i = 0; i < 40; i++) {
+  for (i = 0; i < 40; i++) {
     var x0 = (hash(i) * 40 - off) % 40; if (x0 < 0) x0 += 40;
     var px = x0 / 40 * (w + 20) - 10, py = LAY.roof - 30 + hash(i + 99) * (LAY.seam - LAY.roof + 20);
     if (py > LAY.seam - 4) continue;
@@ -863,6 +870,7 @@ function drawSky(T, cam, time) {
     cx.beginPath(); cx.ellipse(px2, py2, cw * 0.5, u * 0.32, 0, 0, Math.PI * 2); cx.ellipse(px2 + cw * 0.18, py2 - u * 0.22, cw * 0.26, u * 0.3, 0, 0, Math.PI * 2); cx.fill();
   }
   cx.globalAlpha = 1;
+  }
   // hills: day ones stand on the floor, night ones hang from the roof
   hills(0, T.h[0], cam * 0.13, 2.25, 0.3, 61);
   hills(1, T.hn[0], cam * 0.13, 2.1, 0.38, 83);
@@ -1018,7 +1026,8 @@ function drawRunner(li, cam, time) {
   var cxp = X(S.x + HS.R / 2, cam), cyp = Y(li, p.y + HS.R / 2), r = HS.R / 2 * u;
   // trail
   var tr = FX.trail[li];
-  for (var i = 0; i < tr.length; i++) {
+  if (LOOK.trail) LOOK.trail(cx, li, cam, S.x + HS.R / 2, p.y + HS.R / 2, time);
+  else for (var i = 0; i < tr.length; i++) {
     var q = tr[i], a = (i + 1) / (tr.length + 1);
     cx.globalAlpha = a * 0.16; cx.fillStyle = li ? '#c8d2ff' : '#ffc86a';
     cx.beginPath(); cx.arc(X(q.x + HS.R / 2, cam), Y(li, q.y + HS.R / 2), r * (0.5 + a * 0.45), 0, Math.PI * 2); cx.fill();
@@ -1042,6 +1051,7 @@ function drawRunner(li, cam, time) {
   // squash and stretch along the lane's up axis
   var sq = FX.squash[li], sy = 1 - sq * 0.16, sx = 1 + sq * 0.12;
   cx.save(); cx.translate(cxp, cyp + (li === 0 ? 1 : -1) * r * (1 - sy)); cx.scale(sx, sy);
+  if (LOOK.runner) { cx.scale(r, li ? r : -r); LOOK.runner(cx, li, p, S.x, time); cx.restore(); return; }   // drawn 2 by 2 about the middle, y away from its floor
   var rot = S.x / (HS.R / 2) * (li ? -1 : 1);
   var body = cx.createRadialGradient(-r * 0.35, (li ? 1 : -1) * r * 0.35, r * 0.1, 0, 0, r);
   if (li) { body.addColorStop(0, '#ffffff'); body.addColorStop(0.6, '#dfe5ff'); body.addColorStop(1, '#93a1e0'); }
@@ -1102,13 +1112,15 @@ function drawHint(time) {
   var m = touch ? TX('Tap up here: the moon jumps') : TX('{k}: the moon jumps', { k: KB.short ? KB.short('moon') : 'W' });
   var s = touch ? TX('Tap down here: the sun jumps') : TX('{k}: the sun jumps', { k: KB.short ? KB.short('sun') : 'S' });
   cx.fillStyle = '#e6eaff'; cx.fillText(m, LAY.w / 2, LAY.roof + (LAY.seam - LAY.roof) * 0.62);
-  cx.fillStyle = '#5a2a20'; cx.fillText(s, LAY.w / 2, LAY.seam + (LAY.floor - LAY.seam) * 0.38);
+  cx.fillStyle = themeFor().t || '#5a2a20'; cx.fillText(s, LAY.w / 2, LAY.seam + (LAY.floor - LAY.seam) * 0.38);
   cx.globalAlpha = 1;
 }
 
 var lastFrame = 0;
 function frame(now) {
-  requestAnimationFrame(frame);
+  requestAnimationFrame(frame); draw(now);
+}
+function draw(now) {
   var dt = Math.min(0.05, (now - (lastFrame || now)) / 1000); lastFrame = now;
   var time = now / 1000;
   if (G.mode === 'play') { simulate(now); afterOver(now); }
@@ -1142,6 +1154,7 @@ function frame(now) {
     }
   }
   drawParts(camX, dt);
+  if (LOOK.over) LOOK.over(cx, camX, dt);
   for (var key in FX.padGlow) { FX.padGlow[key] -= dt * 2.5; if (FX.padGlow[key] <= 0) delete FX.padGlow[key]; }
   cx.restore();
   if (FX.flash > 0) { cx.fillStyle = 'rgba(255,255,255,' + (FX.flash * 0.2) + ')'; cx.fillRect(0, 0, LAY.w, LAY.h); FX.flash = Math.max(0, FX.flash - dt * 4); }
@@ -1238,10 +1251,25 @@ $('againBtn').addEventListener('click', function () { startLevel(G.lvl, G.prac);
 $('dMenu').addEventListener('click', showMenu);
 document.addEventListener('backroom:lang', function () { buildMenu(); hud(true); setMute(muted); });
 
+// what locker.js needs: its hooks, and a way to draw with the game's own brush on another canvas (the Locker's preview)
+window.HalfskyLooks = { LOOK: LOOK, HS: HS, THEMES: THEMES, X: X, Y: Y, lay: function () { return LAY; },
+  onto: function (c, lay, f) {
+    var c0 = cx, l0 = LAY, b0 = bgCache; cx = c; LAY = lay; bgCache = {};
+    try { f({ sky: drawSky, ground: drawGround, block: drawBlock, shard: drawShard, pad: drawPad, X: X, Y: Y }); } finally { cx = c0; LAY = l0; bgCache = b0; }
+  } };
+
 // a test hook for automated screenshots (only under webdriver)
 if (TEST) window.__hs = { G: G, HS: HS, start: startLevel, menu: showMenu, layout: layout, FX: FX,
   jumpTo: function (x) { G.S = HS.newRun(G.L, x); G.t0 = performance.now(); G.steps = 0; },
-  freeze: function () { G.mode = 'paused'; G.pauseAt = performance.now(); } };
+  freeze: function () { G.mode = 'paused'; G.pauseAt = performance.now(); },
+  // play level i from the start on a clock of its own: q = [[seconds, lane, down], ...]; draws every picture (or only the last)
+  run: function (i, q, secs, hz, last) {
+    startLevel(i, false); var t0 = lastFrame = G.t0, a = performance.now;
+    q.forEach(function (k) { G.q.push({ t: t0 + k[0] * 1000, li: k[1], down: !!k[2] }); });
+    for (var n = 1; n <= secs * hz; n++) { var now = t0 + n * 1000 / hz; if (last && n < secs * hz) { simulate(now); if (G.S.over && G.mode === 'play') break; } else { performance.now = function () { return now; }; try { draw(now); } finally { performance.now = a; } } }
+    lastFrame = 0;
+    return [G.S.x, G.S.r[0].y, G.S.r[1].y, G.S.over, G.steps, G.att].join(' ');
+  } };
 
 layout();
 buildMenu();

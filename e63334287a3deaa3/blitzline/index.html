@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="blitzline" data-board-in="#title .tw" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="blitzline" data-name="Blitzline" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="blitzline" data-name="Blitzline" data-looks="../lookfx.js ../sportlooks.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Blitzline style brief
    1. Mood: floodlit, roaring, crisp.
@@ -501,6 +501,8 @@ const ZONES = {
 };
 
 // ---------- renderer and scene ----------
+// Looks to win (locker.js, fetched only for someone who may see the Locker) fill these in. Drawing only: the match never reads them.
+const LKF = window.BlitzLooks = {};
 const canvas = $('view');
 const HIGH = !TOUCH;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: (window.devicePixelRatio || 1) < 2, powerPreference: 'high-performance' });
@@ -549,25 +551,27 @@ function ctex(w, h, draw) {
 // and end lines (out of bounds, like the real six-foot border), then darker turf with the coaching boxes.
 const PAD = 5, FLW = FW * 2 + PAD * 2, FLL = 120 + PAD * 2, TPY = TOUCH ? 12 : 17; // texture pixels a yard
 let fieldMat;
-function drawField(home, away) {
+// L: a stadium look's own paint (locker.js). The lines, numbers and marks are in the same places on every field.
+function drawField(home, away, L) {
   const W = Math.round(FLW * TPY), H = Math.round(FLL * TPY), S = TPY;
   return ctex(W, H, (g) => {
     const py = (z) => (110 + PAD - z) * S; // z in yards -> pixel row (the far end at the top)
     const px = (x) => (x + FW + PAD) * S;
     const font = (w, n) => w + ' ' + Math.round(n * S) + 'px "Saira Condensed", "Arial Narrow", sans-serif';
     // surround and the white border (both out of bounds)
-    g.fillStyle = '#1b4a29'; g.fillRect(0, 0, W, H);
-    g.fillStyle = '#f4f6ee'; g.fillRect(px(-FW - 2), py(112), (FW * 2 + 4) * S, 124 * S);
+    g.fillStyle = L ? L.out : '#1b4a29'; g.fillRect(0, 0, W, H); if (L && L.around) L.around(g, W, H, px, py, S);
+    g.fillStyle = L ? L.border : '#f4f6ee'; g.fillRect(px(-FW - 2), py(112), (FW * 2 + 4) * S, 124 * S);
     // turf: five-yard mowing stripes and faint lengthwise stripes
     const fx = px(-FW), fw = FW * 2 * S;
-    for (let i = 0; i < 24; i++) { g.fillStyle = i % 2 ? PAL.turf : PAL.turf2; g.fillRect(fx, py(-10 + (i + 1) * 5), fw, 5 * S + 1); }
-    for (let j = 1; j < 8; j += 2) { g.fillStyle = 'rgba(255,255,255,.028)'; g.fillRect(px(-FW + j * FW / 4), py(110), FW / 4 * S, 120 * S); }
+    if (L) L.turf(g, W, H, px, py, S);
+    else for (let i = 0; i < 24; i++) { g.fillStyle = i % 2 ? PAL.turf : PAL.turf2; g.fillRect(fx, py(-10 + (i + 1) * 5), fw, 5 * S + 1); }
+    if (!L) for (let j = 1; j < 8; j += 2) { g.fillStyle = 'rgba(255,255,255,.028)'; g.fillRect(px(-FW + j * FW / 4), py(110), FW / 4 * S, 120 * S); }
     // grain
-    const n = Math.round(W * H / 40);
+    const n = L && L.lit ? 0 : Math.round(W * H / 40);
     for (let i = 0; i < n; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.05)'; g.fillRect(Math.random() * W, Math.random() * H, 1.5, 2.5); }
     // end zones: the team colour, diagonal pinstripes and the name
     const ez = (z0, t) => {
-      const top = py(z0 + 10), h = 10 * S;
+      const top = py(z0 + 10), h = 10 * S; if (L && L.lit) return L.lit(g, W, H, px, py, S, z0);
       g.fillStyle = t.c; g.fillRect(fx, top, fw, h);
       g.save(); g.beginPath(); g.rect(fx, top, fw, h); g.clip();
       g.strokeStyle = 'rgba(0,0,0,.16)'; g.lineWidth = 0.55 * S;
@@ -576,10 +580,10 @@ function drawField(home, away) {
       g.save(); g.translate(W / 2, top + h / 2);
       g.font = font('800', 6.6); g.textAlign = 'center'; g.textBaseline = 'middle';
       g.lineWidth = 0.5 * S; g.strokeStyle = 'rgba(0,0,0,.45)'; g.strokeText(t.n.split(' ').pop().toUpperCase(), 0, 0.3 * S);
-      g.fillStyle = t.c2; g.fillText(t.n.split(' ').pop().toUpperCase(), 0, 0.3 * S); g.restore();
+      g.fillStyle = t.c2; g.fillText(t.n.split(' ').pop().toUpperCase(), 0, 0.3 * S); g.restore(); if (L && L.ez) { g.save(); g.beginPath(); g.rect(fx, top, fw, h); g.clip(); L.ez(g, fx, top, fw, h, S, t); g.restore(); }
     };
-    ez(-10, home); ez(100, away);
-    g.strokeStyle = PAL.line; g.fillStyle = PAL.line;
+    ez(-10, home); ez(100, away); if (L && L.mid) L.mid(g, W, H, px, py, S);
+    const LINE = L ? L.line : PAL.line; g.strokeStyle = LINE; g.fillStyle = LINE;
     // yard lines (the goal lines twice as wide), hash marks and the one-yard ticks
     for (let z = 0; z <= 100; z += 5) { const gl = z === 0 || z === 100; g.fillRect(fx, py(z) - (gl ? 0.2 : 0.09) * S, fw, (gl ? 0.4 : 0.18) * S); }
     for (let z = 1; z < 100; z++) {
@@ -594,7 +598,7 @@ function drawField(home, away) {
     for (let z = 10; z <= 90; z += 10) {
       const v = z <= 50 ? z : 100 - z, txt = String(v).split('').join(' ');
       for (const [x, rot] of [[-FW + 9, Math.PI / 2], [FW - 9, -Math.PI / 2]]) {
-        g.save(); g.translate(px(x), py(z)); g.rotate(rot); g.fillStyle = PAL.line; g.fillText(txt, 0, 0);
+        g.save(); g.translate(px(x), py(z)); g.rotate(rot); g.fillStyle = L && L.num || LINE; g.fillText(txt, 0, 0);
         if (v !== 50) { // a small triangle beside the number, toward the goal it counts down to
           const s = (z < 50 ? 1 : -1) * (rot > 0 ? -1 : 1), ax = s * 2.3 * S;
           g.beginPath(); g.moveTo(ax + s * 0.45 * S, -0.55 * S); g.lineTo(ax, -0.85 * S); g.lineTo(ax, -0.25 * S); g.closePath(); g.fill();
@@ -603,12 +607,12 @@ function drawField(home, away) {
       }
     }
     // midfield mark: our own lightning chevron
-    g.save(); g.translate(px(0), py(50)); g.fillStyle = 'rgba(255,255,255,.2)'; const u = S * 0.9;
+    g.save(); g.translate(px(0), py(50)); g.fillStyle = L && L.mark || 'rgba(255,255,255,.2)'; const u = S * 0.9;
     g.beginPath(); g.moveTo(-4 * u, 2.2 * u); g.lineTo(0, -2.2 * u); g.lineTo(4 * u, 2.2 * u); g.lineTo(2.2 * u, 2.2 * u); g.lineTo(0, -0.3 * u); g.lineTo(-2.2 * u, 2.2 * u); g.closePath(); g.fill(); g.restore();
     // coaching boxes on the surround (yellow), between the 25s
-    g.strokeStyle = '#ffd23f'; g.lineWidth = 0.14 * S; g.setLineDash([0.7 * S, 0.5 * S]);
+    g.strokeStyle = L && L.box || '#ffd23f'; g.lineWidth = 0.14 * S; g.setLineDash([0.7 * S, 0.5 * S]);
     for (const x of [-FW - 4, FW + 4]) { g.beginPath(); g.moveTo(px(x), py(25)); g.lineTo(px(x), py(75)); g.stroke(); }
-    g.setLineDash([]);
+    g.setLineDash([]); if (L && L.over) L.over(g, W, H, px, py, S);
   });
 }
 const field = new THREE.Mesh(new THREE.PlaneGeometry(FLW, FLL), new THREE.MeshLambertMaterial({ color: 0xffffff }));
@@ -617,7 +621,7 @@ field.receiveShadow = true;
 scene.add(field);
 fieldMat = field.material;
 // beyond the surround: a dark track all round
-const apron = new THREE.Mesh(new THREE.PlaneGeometry(130, 200), new THREE.MeshLambertMaterial({ map: ctex(256, 256, (g, W, H) => { g.fillStyle = '#1c3326'; g.fillRect(0, 0, W, H); for (let i = 0; i < 3000; i++) { g.fillStyle = Math.random() < .5 ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.05)'; g.fillRect(Math.random() * W, Math.random() * H, 2, 2); } }) }));
+const apron = LKF.apron = new THREE.Mesh(new THREE.PlaneGeometry(130, 200), new THREE.MeshLambertMaterial({ map: ctex(256, 256, (g, W, H) => { g.fillStyle = '#1c3326'; g.fillRect(0, 0, W, H); for (let i = 0; i < 3000; i++) { g.fillStyle = Math.random() < .5 ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.05)'; g.fillRect(Math.random() * W, Math.random() * H, 2, 2); } }) }));
 apron.material.map.wrapS = apron.material.map.wrapT = THREE.RepeatWrapping; apron.material.map.repeat.set(14, 22);
 apron.rotation.x = -Math.PI / 2; apron.position.set(0, -0.03, 50); apron.receiveShadow = true; scene.add(apron);
 // sky: a dome with a gradient and stars, drawn without fog
@@ -628,7 +632,7 @@ apron.rotation.x = -Math.PI / 2; apron.position.set(0, -0.03, 50); apron.receive
     for (let i = 0; i < 420; i++) { g.fillStyle = 'rgba(255,255,255,' + rnd(0.2, 0.9).toFixed(2) + ')'; const s = Math.random() < 0.1 ? 2 : 1; g.fillRect(Math.random() * W, Math.random() * H * 0.6, s, s); }
   });
   const sky = new THREE.Mesh(new THREE.SphereGeometry(420, 24, 12), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false, depthWrite: false }));
-  sky.position.set(0, -40, 50); sky.renderOrder = -1; scene.add(sky);
+  sky.position.set(0, -40, 50); sky.renderOrder = -1; scene.add(sky); LKF.sky = sky;
 }
 // the stadium: one bowl swept round the field with rounded corners: a wall with a light board on it, a lower deck, a
 // lit ribbon, an upper deck and a roof. The steps are one mesh and the fans are little pictures (MK.crowd, far), so
@@ -675,10 +679,10 @@ const seats = [];
   put([[a[0] - 1.6, a[1] + 4.4], [a[0] - 1.1, a[1] + 4.4]], '#3a4676');
   const b = deck(a[0] - 1.1, a[1] + 4.0, 14, 1.05, 0.92, '#1f2748', '#161c38', G2);
   put([[b[0], b[1]], [b[0], b[1] + 5]], '#0b1024'); put([[b[0], b[1] + 5], [b[0] - 13, b[1] + 7.4]], '#0d1328'); put([[b[0] - 13, b[1] + 7.4], [b[0] - 13, b[1] + 8.4]], '#2a3560'); put([[b[0] - 13, b[1] + 8.4], [b[0], b[1] + 6.4]], '#0a0e1e');
-  const steps = new THREE.Mesh(MK.join(parts), MK.mat({ low: true, side: THREE.DoubleSide })); scene.add(steps);
+  const steps = LKF.steps = new THREE.Mesh(MK.join(parts), MK.mat({ low: true, side: THREE.DoubleSide })); scene.add(steps);
   bowl.ribbon = [a[0] - 1.62, a[1] + 1.8, a[1] + 4.2]; bowl.roof = [b[0] - 13.02, b[1] + 7.5, b[1] + 8.3];
 }
-const fans = MK.crowd(seats, { far: true, shirts: ['#e8ebf3', '#c8384a', '#3a68d0', '#e2b84a', '#2bb0a2', '#e07a2a', '#8a5fd0', '#5a5e6a', '#f2f2f2', '#b02a3a', '#2c3350', '#2c3350'], more: { color: 0x8c93b4 } });
+const CROWD = { far: true, shirts: ['#e8ebf3', '#c8384a', '#3a68d0', '#e2b84a', '#2bb0a2', '#e07a2a', '#8a5fd0', '#5a5e6a', '#f2f2f2', '#b02a3a', '#2c3350', '#2c3350'], more: { color: 0x8c93b4 } }, fans = MK.crowd(seats, CROWD);
 scene.add(fans.mesh);
 const ribbonTex = ctex(1024, 64, (g, W, H) => {
   const r = g.createLinearGradient(0, 0, W, 0); r.addColorStop(0, '#160c3c'); r.addColorStop(0.5, '#2c1c78'); r.addColorStop(1, '#160c3c');
@@ -690,8 +694,8 @@ const ribbonTex = ctex(1024, 64, (g, W, H) => {
 ribbonTex.wrapS = THREE.RepeatWrapping;
 {
   const led = new THREE.MeshBasicMaterial({ map: ribbonTex, color: 0xdfe3f2, side: THREE.DoubleSide }), [d, y0, y1] = bowl.ribbon;
-  scene.add(new THREE.Mesh(sweep([[d, y0], [d, y1]], 34), led), new THREE.Mesh(sweep([[-0.06, 0.5], [-0.06, 2.1]], 26), led));
-  const [e, y2, y3] = bowl.roof; scene.add(new THREE.Mesh(sweep([[e, y2], [e, y3]], 40), new THREE.MeshBasicMaterial({ color: 0x9fb4ff, side: THREE.DoubleSide })));
+  scene.add(LKF.high = new THREE.Mesh(sweep([[d, y0], [d, y1]], 34), led), LKF.board = new THREE.Mesh(sweep([[-0.06, 0.5], [-0.06, 2.1]], 26), led)); LKF.led = led;
+  const [e, y2, y3] = bowl.roof; scene.add(LKF.roof = new THREE.Mesh(sweep([[e, y2], [e, y3]], 40), new THREE.MeshBasicMaterial({ color: 0x9fb4ff, side: THREE.DoubleSide })));
 }
 // camera flashes twinkling in the crowd
 const FN = 160, fPos = new Float32Array(FN * 3), fCol = new Float32Array(FN * 3), fLife = new Float32Array(FN);
@@ -709,12 +713,12 @@ function stepFlashes(dt) {
 // light towers: a bank of bulbs and a soft glow each
 const glowTex = ctex(128, 128, (g, W) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,250,230,1)'); r.addColorStop(0.25, 'rgba(255,240,200,.55)'); r.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = r; g.fillRect(0, 0, W, W); });
 const bulbTex = ctex(128, 64, (g, W, H) => { g.fillStyle = '#20263a'; g.fillRect(0, 0, W, H); for (let y = 0; y < 4; y++) for (let x = 0; x < 8; x++) { const r = g.createRadialGradient(8 + x * 16, 8 + y * 16, 0, 8 + x * 16, 8 + y * 16, 8); r.addColorStop(0, '#ffffff'); r.addColorStop(0.6, '#fff1c8'); r.addColorStop(1, '#6a6040'); g.fillStyle = r; g.fillRect(x * 16, y * 16, 16, 16); } });
-const mastMat = new THREE.MeshLambertMaterial({ color: lin('#3a4468') }), panelMat = new THREE.MeshBasicMaterial({ map: bulbTex });
+const mastMat = new THREE.MeshLambertMaterial({ color: lin('#3a4468') }), panelMat = new THREE.MeshBasicMaterial({ map: bulbTex }), towers = LKF.towers = new THREE.Group(); scene.add(towers);
 for (const [x, z] of [[-70, -36], [70, -36], [-70, 136], [70, 136]]) {
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1, 56, 8), mastMat); pole.position.set(x, 28, z); scene.add(pole);
-  const panel = new THREE.Mesh(new THREE.BoxGeometry(14, 7, 0.6), [mastMat, mastMat, mastMat, mastMat, panelMat, mastMat]); panel.position.set(x, 57, z); panel.lookAt(0, 0, 50); scene.add(panel);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1, 56, 8), mastMat); pole.position.set(x, 28, z); towers.add(pole);
+  const panel = new THREE.Mesh(new THREE.BoxGeometry(14, 7, 0.6), [mastMat, mastMat, mastMat, mastMat, panelMat, mastMat]); panel.position.set(x, 57, z); panel.lookAt(0, 0, 50); towers.add(panel);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
-  s.scale.set(44, 44, 1); s.position.set(x * 0.98, 57, z + (z < 50 ? 1 : -1)); scene.add(s);
+  s.scale.set(44, 44, 1); s.position.set(x * 0.98, 57, z + (z < 50 ? 1 : -1)); towers.add(s);
 }
 // the big screen above the far stands: both teams and the score, redrawn when the score changes
 const jumboCv = document.createElement('canvas'); jumboCv.width = 512; jumboCv.height = 224;
@@ -755,12 +759,12 @@ function drawJumbo(msg) {
     put(MK.tube([[-3.08, 3.33, z], [3.08, 3.33, z]], 0.09, w), y); for (const x of [-3.08, 3.08]) { put(MK.tube([[x, 3.28, z], [x, 13.4, z]], 0.065, w), y); put(MK.at(MK.box(0.05, 0.9, 0.16, 0.02), x, 13.6, z + 0.1), '#ff7a1a', { r: 0.8 }); }
   }
   for (const z of [-10, 0, 100, 110]) for (const x of [-FW - 0.11, FW + 0.11]) put(MK.at(MK.box(0.22, 0.6, 0.22, 0.05, 2), x, 0.3, z + (z === 0 || z === 110 ? -0.11 : 0.11)), '#ff6a10', { r: 0.6, e: 0.25 });
-  const m = new THREE.Mesh(MK.join(L), MK.mat({ low: !HIGH })); m.castShadow = HIGH; scene.add(m);
+  const m = LKF.posts = new THREE.Mesh(MK.join(L), MK.mat({ low: !HIGH })); m.castShadow = HIGH; scene.add(m);
 }
 // the two sidelines: benches, drinks tables and each team's players and staff, in the colours of whoever is playing
 let bench = null, benchKey = '';
 function sideline(home, away) {
-  const k = home.ab + away.ab; if (k === benchKey) return; benchKey = k;
+  const k = home.ab + away.ab + (home.k || '') + (away.k || ''); if (k === benchKey) return; benchKey = k;
   if (bench) { scene.remove(bench); bench.traverse((o) => { if (o.geometry) { o.geometry.dispose(); o.material.dispose(); } }); }
   bench = new THREE.Group(); const L = [], put = (g, c, o) => L.push(MK.paint(g, c, o || { r: 0.6 }));
   [[home, 1], [away, -1]].forEach(([t, s]) => {
@@ -852,11 +856,12 @@ const LOGO = [
   (g) => { g.moveTo(58, 0); g.lineTo(30, -22); g.lineTo(26, -8); g.lineTo(-60, -26); g.lineTo(-20, -4); g.lineTo(-62, 6); g.lineTo(-18, 10); g.lineTo(-44, 26); g.lineTo(26, 12); g.lineTo(30, 24); g.closePath(); }
 ];
 const kits = {};
-function kitTex(t, num, far) { // far: men who are never close to the camera get a smaller picture
-  const k = t.ab + num; if (kits[k]) return kits[k];
+function kitTex(t, num, far, D) { // far: men who are never close to the camera get a smaller picture. D: what he wears instead (locker.js)
+  const k = t.ab + num + (D ? D.key : ''); if (kits[k]) return kits[k];
   const ti = TEAMS.indexOf(t);
   return (kits[k] = MK.kit((HIGH ? 1024 : 512) / (far ? 2 : 1), (g, W, H, A) => {
     const S = A.shirt, u = W / 1024, font = (px) => '800 ' + px * u + 'px "Saira Condensed", "Arial Narrow", sans-serif';
+    if (D && D.shirt) D.shirt(g, W, S.h, u, num); else {
     g.fillStyle = t.c; g.fillRect(0, 0, W, S.h);
     // the shoulder yoke, a team pattern across it and piping under it
     g.save(); g.beginPath(); g.rect(0, 0, W, S.h * 0.30); g.clip(); g.globalAlpha = 0.9; g.strokeStyle = g.fillStyle = t.c2; g.lineWidth = 9 * u;
@@ -873,31 +878,33 @@ function kitTex(t, num, far) { // far: men who are never close to the camera get
     // folds
     const f = g.createLinearGradient(0, 0, 0, S.h); f.addColorStop(0, 'rgba(255,255,255,.10)'); f.addColorStop(0.5, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,.30)'); g.fillStyle = f; g.fillRect(0, 0, W, S.h);
     g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 10 * u; for (let q = 0; q < 22; q++) { const x = (q * 397 % 1024) * u, y = S.h * (0.66 + (q * 71 % 26) / 100); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 34 * u, y + 16 * u, x + 78 * u, y + 4 * u); g.stroke(); }
+    }
     // the helmet, unwrapped: the back in the middle, crown at the top
-    const y0 = 0.53 * H, y1 = 0.94 * H; g.fillStyle = t.h; g.fillRect(0, y0 - 6 * u, W, y1 - y0 + 6 * u);
+    const y0 = 0.53 * H, y1 = 0.94 * H; if (D && D.shell) return D.shell(g, W, y0, y1, u); g.fillStyle = t.h; g.fillRect(0, y0 - 6 * u, W, y1 - y0 + 6 * u);
     const st = t.c2 === t.h ? t.c : t.c2;
     for (let y = y0 - 6 * u; y < y1; y += u) { const el = lerp(1.53, -0.86, (y - y0) / (y1 - y0)), w = Math.min(0.5, 0.030 / Math.max(0.03, Math.cos(el))) * W, i = w * 0.42; for (const x of [0, W / 2, W]) { g.fillStyle = st; g.fillRect(x - w, y, w * 2, u + 1); g.fillStyle = t.h; g.fillRect(x - i - w * 0.2, y, w * 0.2, u + 1); g.fillRect(x + i, y, w * 0.2, u + 1); } }
     for (const s of [-1, 1]) { g.save(); g.translate(W * (0.5 + s * 0.235), lerp(y0, y1, 0.53)); g.scale(s * 1.15 * u, 1.5 * u); g.beginPath(); LOGO[ti](g); g.closePath(); g.fillStyle = st; g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = 6; g.lineJoin = 'round'; g.stroke(); g.fill(); g.restore(); }
   }, ANISO));
 }
-function buildMesh(t, num, role) {
-  const ti = TEAMS.indexOf(t), R = MK.rand(ti * 131 + num * 7 + 3), pickR = (a) => a[Math.floor(R() * a.length)], line = isOL(role) || isDL(role), big = isLB(role) || role === 'TE' || role === 'FB', back = /^(CB|NB|FS|SS|WR|SL|K$)/.test(role), far = line || isLB(role) || role === 'K', det = HIGH && !far ? 1 : 0;
+function buildMesh(t, num, role, fine) { // fine: one man close up, for the Locker
+  const t0 = t, D = LKF.dress ? LKF.dress(t, role) : null, W = D && D.helmet; if (D && D.t) t = D.t;
+  const ti = TEAMS.indexOf(t0), R = MK.rand(ti * 131 + num * 7 + 3), pickR = (a) => a[Math.floor(R() * a.length)], line = isOL(role) || isDL(role), big = isLB(role) || role === 'TE' || role === 'FB', back = /^(CB|NB|FS|SS|WR|SL|K$)/.test(role), far = line || isLB(role) || role === 'K', det = fine ? 2 : HIGH && !far ? 1 : 0;
   const h = line ? 2.10 + R() * 0.06 : back ? 1.97 + R() * 0.06 : 2.02 + R() * 0.05, dark = pickR(['#16181d', t.c2, '#f1f3ee']);
   const jx = 0.112, b = line ? { shoulder: 1.17, chest: 1.17, waist: 1.24, hip: 1.12, arm: 1.22, leg: 1.16, neck: 1.2 } : big ? { shoulder: 1.13, chest: 1.08, waist: 1.06, hip: 1.04, arm: 1.14, leg: 1.1, neck: 1.12 } : { shoulder: 1.1, chest: 1.02, waist: 1, hip: 1, arm: 1.04, leg: 1.04 };
   const skin = pickR(SKIN), pad = t.p, stripe = t.c2 === t.p ? t.c : t.c2;
-  const rig = MK.human({
+  const map = kitTex(t0, num, far && !fine, D), o = {
     h, detail: det, build: b, skin, hair: { style: 'bald' }, face: { beard: R() < 0.5 ? 0.6 : 0 },
     // shoulder pads: the chest rings pushed out, up and square
     torso: (r) => { const up = [0, 0, 0, 0, 1.08, 1.26, 1.52, 1.86, 2.0, 1.34], dp = [0, 0, 0, 0, 1.14, 1.30, 1.55, 1.62, 1.5, 1.2]; for (let i = 0; i < 3; i++) { r[i].w *= 0.9; r[i].f *= 0.88; r[i].b *= 0.88; } for (let i = 4; i < 10; i++) { r[i].w *= up[i]; r[i].f *= dp[i]; r[i].b *= dp[i]; } r[6].y += 0.010; r[7].y += 0.014; r[8].y += 0.015; r[9].y += 0.012; r[6].n = 2.7; r[7].n = 2.5; },
-    top: { kind: 'tee', c: t.c, sleeve: t.c, cuff: t.c2, slen: 0.074, tuck: true }, bottom: { kind: 'tights', c: pad, belt: '#1a1c22' }, map: kitTex(t, num, far), joints: { shX: jx * b.shoulder },
+    top: { kind: 'tee', c: t.c, sleeve: t.c, cuff: t.c2, slen: 0.074, tuck: true }, bottom: { kind: 'tights', c: pad, belt: '#1a1c22' }, map, joints: { shX: jx * b.shoulder },
     socks: { c: R() < 0.5 ? t.c2 : t.c, h: 0.72 + R() * 0.2, trim: '#f1f3ee' }, shoes: { c: pickR(['#16181d', '#f1f3ee', t.c]), sole: '#e8eae6', trim: t.c2, high: 0.9 },
     gloves: role === 'QB' ? null : dark, bands: [R() < 0.55 ? '#f1f3ee' : null, R() < 0.55 ? '#f1f3ee' : null], sleeve: R() < 0.4 ? [R() < 0.6 ? dark : null, R() < 0.8 ? dark : null] : null,
-    low: !HIGH, rim: 0.55, rimColor: '#dfe8ff',
+    low: !HIGH && !fine, rim: 0.55, rimColor: '#dfe8ff',
     extra: (add, J) => {
       const H = h, y0 = J.head + 0.006 * H, P = (g, c, o) => MK.paint(MK.at(g, 0, y0, 0.002 * H), c, o), pt = (az, el, r) => [Math.sin(az) * Math.cos(el) * HX * r * H, Math.sin(el) * HYB * r * H, Math.cos(az) * Math.cos(el) * HZF * r * H];
-      add(P(helmetShell(H, det), '#ffffff', { r: 0.17, m: 0.12 }), 'head'); add(P(helmetShell(H * 0.955, 0, true), '#22242b', { r: 0.9 }), 'head');
+      add(P(helmetShell(H, det), '#ffffff', W && W.s || { r: 0.17, m: 0.12 }), 'head'); add(P(helmetShell(H * 0.955, 0, true), '#22242b', { r: 0.9 }), 'head');
       // face mask: bars bowed out in front of the face, held at the sides
-      const bar = (e0, e1, out) => MK.tube([pt(-1.02, e0, 1.0), pt(-0.55, e1, out * 0.98), pt(0, e1, out), pt(0.55, e1, out * 0.98), pt(1.02, e0, 1.0)], 0.0036 * H, det ? 6 : 4, { sub: det ? 2 : 1 }), mk = ti === 1 || ti === 5 ? '#16181d' : t.c2 === '#f4f6ee' || t.c2 === '#f1ead8' ? t.c : '#c9ced6';
+      const bar = (e0, e1, out) => MK.tube([pt(-1.02, e0, 1.0), pt(-0.55, e1, out * 0.98), pt(0, e1, out), pt(0.55, e1, out * 0.98), pt(1.02, e0, 1.0)], 0.0036 * H, det ? 6 : 4, { sub: det ? 2 : 1 }), mk = W ? W.mask : ti === 1 || ti === 5 ? '#16181d' : t0.c2 === '#f4f6ee' || t0.c2 === '#f1ead8' ? t0.c : '#c9ced6';
       for (const [a, c, o] of line ? [[-0.05, -0.04, 1.30], [-0.45, -0.36, 1.40], [-0.72, -0.66, 1.46]] : [[-0.10, -0.12, 1.30], [-0.62, -0.60, 1.44]]) add(P(bar(a, c, o), mk, { r: 0.3, m: 0.4 }), 'head');
       for (const x of line ? [-0.34, 0.34] : [0]) add(P(MK.tube([pt(x, line ? 0.38 : -0.12, line ? 1.02 : 1.30), pt(x, -0.36, 1.40), pt(x, -0.66, 1.45)], 0.0034 * H, det ? 6 : 4, { sub: 1 }), mk, { r: 0.3, m: 0.4 }), 'head');
       if (back && R() < 0.4) { const vis = MK.blob(det ? 14 : 8, 6, (d) => { const a = d[0] * 0.98, e = 0.12 + d[1] * 0.26; const q = pt(a, e, 1.02 + 0.05 * Math.max(0, d[2])); return q; }); add(P(vis, '#10131c', { r: 0.08, m: 0.6 }), 'head'); }
@@ -906,11 +913,14 @@ function buildMesh(t, num, role) {
       for (const s of [1, -1]) {
         const th = s > 0 ? 'thL' : 'thR', lx = s * J.hipX, lg = b.leg * H;
         add(MK.paint(MK.at(MK.ball(0.025 * lg, 0.048 * H, 0.0085 * lg, det ? 9 : 6), lx + s * 0.002 * H, J.hip - 0.125 * H, 0.0455 * lg), pad, { r: 0.85 }), th);
-        add(MK.paint(MK.loft([[0.035, 0.0525], [0.07, 0.0520], [0.12, 0.0475], [0.18, 0.0415], [0.225, 0.036]].map(([d, w]) => ({ y: J.hip - d * H, x: lx + s * (w * lg + 0.0005 * H), z: 0, w: 0.0022 * H, f: 0.0105 * lg })), { seg: 5, sub: 1 }), stripe, { r: 0.8 }), th);
+        add(MK.paint(MK.loft([[0.035, 0.0525], [0.07, 0.0520], [0.12, 0.0475], [0.18, 0.0415], [0.225, 0.036]].map(([d, w]) => ({ y: J.hip - d * H, x: lx + s * (w * lg + 0.0005 * H), z: 0, w: 0.0022 * H, f: 0.0105 * lg })), { seg: 5, sub: 1 }), stripe, D && D.leg || { r: 0.8 }), th);
       }
       if (role === 'QB' || role === 'C') add(MK.paint(MK.at(MK.box(0.036 * H, 0.10 * H, 0.012 * H, 0.004 * H), role === 'QB' ? 0.05 * H : 0, J.hip - 0.02 * H, role === 'QB' ? 0.074 * H : -0.094 * H, role === 'QB' ? -0.1 : 0.16, 0, 0.04), '#f1f3ee', { r: 0.95 }), 'hips');
+      if (W && W.more) W.more(add, P, pt, H, det);
     }
-  });
+  };
+  if (D) D.wear(o, t);
+  const rig = MK.human(o); rig.kit = t0.ab + num + (D ? D.key : ''); if (D) D.done(rig); if (fine) return rig;
   rig.mesh.castShadow = HIGH; rig.mesh.receiveShadow = HIGH; rig.P = {}; rig.line = line;
   // where the ball sits when it is tucked away: along the right forearm, against the ribs
   const sock = new THREE.Object3D(); sock.position.set(0.012 * h, -0.115 * h, 0.040 * h); sock.rotation.x = Math.PI / 2 - 0.12; rig.B.elR.add(sock); rig.sock = sock;
@@ -926,10 +936,10 @@ function getMesh(teamIdx, role) {
   return (meshPool[k] = buildMesh(TEAMS[teamIdx], NUMS[role], role));
 }
 function freeRigs() {
-  for (const k in meshPool) { const [t, r] = k.split(':'); if (G.teams.includes(+t)) continue; const m = meshPool[k], id = TEAMS[t].ab + NUMS[r]; scene.remove(m.g); m.dispose(); if (kits[id]) { kits[id].dispose(); delete kits[id]; } delete meshPool[k]; }
+  for (const k in meshPool) { const [t, r] = k.split(':'); if (G.teams.includes(+t)) continue; const m = meshPool[k], id = m.kit; scene.remove(m.g); m.dispose(); if (kits[id]) { kits[id].dispose(); delete kits[id]; } delete meshPool[k]; }
   rigQ = []; for (const r in NUMS) for (const t of G.teams) if (!meshPool[t + ':' + r]) rigQ.push([t, r]);
 }
-function nextRig() { const [t, r] = rigQ.pop(), k = t + ':' + r; if (meshPool[k] || !G.teams.includes(t)) return; const m = getMesh(t, r); scene.remove(m.g); const tx = kits[TEAMS[t].ab + NUMS[r]]; if (tx && renderer.initTexture) renderer.initTexture(tx); }
+function nextRig() { const [t, r] = rigQ.pop(), k = t + ':' + r; if (meshPool[k] || !G.teams.includes(t)) return; const m = getMesh(t, r); scene.remove(m.g); const tx = kits[m.kit]; if (tx && renderer.initTexture) renderer.initTexture(tx); }
 // blob shadows for phones (the computer version has real shadows)
 const blobTex = ctex(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,.55)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
 const blobs = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.3, 1.3).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }), 24);
@@ -2399,7 +2409,7 @@ function endGame() {
   if (G.auto) return;
   const rec = SAVE.rec[G.diff]; rec[win ? 0 : 1]++; persist();
   if (win && !TEST && window.BackRoomStats) try { BackRoomStats.add('wins', 1); BackRoomStats.max('beat', D().lvl); } catch (e) {}
-  finalScreen(win);
+  finish(win);
 }
 function tick(dt) {
   if (G.mode === 'title' || G.mode === 'over') return;
@@ -2591,6 +2601,8 @@ function halftime(go) {
   $('hGo').onclick = () => { audio(); showScreen(null); $('hud').hidden = false; go(); };
   $('hud').hidden = true; showScreen('half');
 }
+// a look can put on a short show after a win; the card then comes up when it is over
+function finish(win) { if (win && LKF.win) LKF.win(() => { if (G.mode === 'over') finalScreen(win); }); else finalScreen(win); }
 function finalScreen(win) {
   $('oT').textContent = win ? 'YOU WIN' : 'FINAL'; $('oScore').innerHTML = scoreHTML(); $('fStats').innerHTML = boxScore();
   $('hud').hidden = true; $('kick').hidden = true; hideAsk(); hideCaller();
@@ -2756,7 +2768,7 @@ function openTitle() {
 let fieldKey = '';
 function dressField() {
   const h = TM(0), a = TM(1), k = h.ab + a.ab; if (k === fieldKey) return; fieldKey = k;
-  if (field.material.map) field.material.map.dispose(); field.material.map = drawField(h, a); field.material.needsUpdate = true; sideline(h, a);
+  if (field.material.map) field.material.map.dispose(); field.material.map = drawField(h, a, LKF.paint && LKF.paint()); field.material.needsUpdate = true; if (LKF.dressed) LKF.dressed(h, a); sideline(LKF.side ? LKF.side(h) : h, LKF.side ? LKF.side(a) : a);
 }
 function titleScene() {
   G.teams = [SAVE.mine, SAVE.opp]; G.poss = 0; G.los = 35; G.bx = 0; G.down = 1; G.tryFor = false; setFirstDown();
@@ -2831,6 +2843,7 @@ const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const kneelPose = (P) => { P.hx = 0.3; P.sx = 0.45; P.nx = -0.2; P.ny = 0; P.ll = 1.45; P.lk = 1.5; P.rl = -0.2; P.rk = 1.75; P.rf = -0.9; P.la = 0.95; P.le = 0.5; P.ra = 0.75; P.re = 0.4; }; // the holder, down on one knee
 function local(p, x, y, z, out) { const s = Math.sin(p.df), c = Math.cos(p.df); return out.set(p.x + x * c + z * s, y, p.z - x * s + z * c); } // his left, up, ahead
 function animatePlayers(dt) {
+  if (LKF.show && LKF.show(dt)) return;
   let bi = 0; holdOn = false;
   const b = G.ball, now = performance.now() / 1000;
   const set = G.mode !== 'live' && G.mode !== 'dead' && !(G.mode === 'kick' && G.kick && G.kick.phase !== 'aim' && (G.kick.phase !== 'run' || G.kind === 'kickoff' || G.kind === 'onside')), kicks = G.kind !== 'scrim';
@@ -2931,6 +2944,7 @@ function animatePlayers(dt) {
         if (p.i === td.who) { const j = Math.abs(Math.sin(tt * 5)); P.float = 1; lift = j * 0.6; P.ll = 0.35 * j; P.lk = 0.9 * j + 0.1; P.rl = -0.1; P.rk = 0.7 * j + 0.1; P.la = P.ra = 2.95; P.le = P.re = 0.15; P.lo = P.ro = 0.35; P.sx = -0.1; P.nx = -0.25; P.ny = 0; }
         else if (p.team === td.team && p.down <= 0) { if (sp < 1) { const j = Math.max(0, Math.sin(tt * 6 + p.i)); P.ra = 2.85; P.re = 0.25 + j * 0.5; P.la = p.i % 2 ? 2.8 : 0.3; P.le = 0.4; lift = j * 0.3; P.float = 1; P.ll = P.rl = 0.1; P.lk = P.rk = 0.25; } }
         else if (p.down <= 0 && sp < 1.5) { P.la = P.ra = -0.25; P.lo = P.ro = 0.72; P.le = P.re = 1.5; P.lt = P.rt = -1.15; P.nx = 0.5; P.sx = 0.12; P.ny = 0; }
+        if (LKF.pose) { const c = LKF.pose(p, m, P, td); if (c) { lift = 0; fall = c.fall || 0; l = r = 0; le = rr = null; k = Math.min(1, dt * 20); } }
       }
     }
     const R = m.root, kk = p.down > 0 ? Math.min(1, dt * 14) : p.dive > 0 ? Math.min(1, dt * 9) : Math.abs(R.rotation.x) > 0.3 ? Math.min(1, dt * 4) : k;
@@ -3031,7 +3045,7 @@ function frame(now) {
   $('stamI').style.transform = 'scaleX(' + G.stam.toFixed(3) + ')';
   if (G.mode !== 'title' && G.mode !== 'over') updateHUDLight();
   boundaryGlow(now);
-  updateCam(G.paused ? 0 : dt);
+  updateCam(G.paused ? 0 : dt); if (LKF.step) LKF.step(G.paused ? 0 : dt);
   renderer.render(scene, camera);
 }
 
@@ -3051,7 +3065,7 @@ function shotSetup(kind) {
   if (kind === 'call') { openCaller(); return; }
   G.mode = 'call'; choosePlay(PLAYS.find((p) => p.id === (QS.get('p') || (kind === 'run' ? 'toss' : 'cross')))); snap();
 }
-if (TEST) window.__bl = { anim: (dt) => { animatePlayers(dt); drawBall(dt); updateCam(dt); fans.tick(dt); stepParticles(dt); }, fans, ballMesh, G, SAVE, sim, tick, snap, throwTo, throwAway, choosePlay, chooseD, startGame, openCaller, PLAYS, DPLAYS, FORMS, DIFFS, byRole, carrier, input, userAction, userMove, switchPlayer, kickPress, startKick, kickoff, setupKick, afterPlay, setButtons, setHint, kickBar, tryNow, halftime, finalScreen, endGame, caller, choose, setTab, pollPad, throwFlag, fgDist, renderer, camera, scene, camPos, camLook, rigsLeft: () => rigQ.length, info: () => renderer.info.render, frameMs: () => frameMs };
+if (TEST) window.__bl = { anim: (dt) => { animatePlayers(dt); drawBall(dt); updateCam(dt); fans.tick(dt); stepParticles(dt); }, fans, ballMesh, G, SAVE, sim, tick, snap, throwTo, throwAway, choosePlay, chooseD, startGame, titleScene, openTitle, openCaller, PLAYS, DPLAYS, FORMS, DIFFS, byRole, carrier, input, userAction, userMove, switchPlayer, kickPress, startKick, kickoff, setupKick, afterPlay, setButtons, setHint, kickBar, tryNow, halftime, finalScreen, endGame, caller, choose, setTab, pollPad, throwFlag, fgDist, renderer, camera, scene, camPos, camLook, rigsLeft: () => rigQ.length, info: () => renderer.info.render, frameMs: () => frameMs };
 requestAnimationFrame(frame);
 setTimeout(boot, 30);
 </script>
