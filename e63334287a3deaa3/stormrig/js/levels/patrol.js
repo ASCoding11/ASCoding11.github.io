@@ -39,7 +39,7 @@
     function begin() {
       SR.Hud.show(true); SR.Guard.on = false; if (SR.Audio) { SR.Audio.through('mor', 'radio'); SR.Audio.through('den', 'radio'); }
       L.on('ko', function () { stat.ko++; }); L.on('playerDown', function () { SR.run(down, 'down'); });
-      P = G.player = SR.Bird(); all(true); if (L.opts.cp) { P.place(-330, 30, 40, PI); Cam.snap(PI, 0); now = L.opts.cp - 2; } SR.Hud.extra = lamps; SR.run(story, 'story');
+      P = G.player = SR.Bird(); all(true); if (L.opts.cp) { P.place(-330, 30, 40, PI); Cam.snap(PI, 0); now = L.opts.cp - 2; } SR.Hud.extra = lamps; SR.Hud.below(20); SR.run(story, 'story');
     }
     function end() { if (gates) gates.end(); if (tr) tr.end(); if (ferry) ferry.end(); tower.forEach(function (t) { t.end(); }); SR.Hud.extra = null; }
 
@@ -177,7 +177,7 @@
 
     // the night's lamps along the top of the glass: kept, gone out, burning, still to come
     function lamps(g, w, h, U) {
-      var n = night.length, u = Math.max(.8, U), bos = SR.Hud.kl && /bos/.test(SR.Hud.kl), y = (bos ? 72 : 60) * u + (bos && w < 760 ? 14 : 0), i; for (i = 0; i < n; i++) {
+      var n = night.length, u = Math.max(.8, U), bos = SR.Hud.kl && /bos/.test(SR.Hud.kl), y = (bos ? 72 : 60) * u + (w < 760 && h > 480 ? 14 : 0), i; for (i = 0; i < n; i++) {
         var x = w / 2 + (i - (n - 1) / 2) * 30 * u, r = 5.5 * u, on = i === now && lamp, a = kept[i]; g.lineWidth = 1.8 * u; g.beginPath(); g.arc(x, y, r, 0, 6.284); if (a > 0) { g.globalAlpha = 1; g.fillStyle = '#ffc65c'; g.fill(); g.globalAlpha = .25; g.beginPath(); g.arc(x, y, r * 2.1, 0, 6.284); g.fill(); } else { g.globalAlpha = a < 0 ? .30 : on ? .9 : .45; g.strokeStyle = a < 0 ? '#c4543a' : '#f6eddc'; g.stroke(); if (a < 0) { g.beginPath(); g.moveTo(x - r * .6, y + r * .6); g.lineTo(x + r * .6, y - r * .6); g.stroke(); } }
         if (!on) continue; var k = M.sat(lampK), low = lamp.on && k < .28; g.globalAlpha = lamp.k <= 0 ? .2 : .55 + .35 * (low ? Math.abs(Math.sin(G.time * 7)) : .5 + .5 * Math.sin(G.time * 11) * Math.sin(G.time * 4.3)); g.fillStyle = '#ffc65c'; g.beginPath(); g.arc(x, y, r * .62, 0, 6.284); g.fill(); if (k > .003) { g.globalAlpha = 1; g.strokeStyle = low ? '#ff7a45' : '#ffc65c'; g.lineWidth = 3 * u; g.beginPath(); g.arc(x, y, r + 5.5 * u, -HPI, -HPI + 6.283 * k); g.stroke(); }
       } g.globalAlpha = 1;
