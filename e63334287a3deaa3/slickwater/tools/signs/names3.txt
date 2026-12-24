@@ -125,7 +125,7 @@ ship|*|Pack Mule Shipping|MAILBOXES · NOTARY|m|b|brown/yellow/white
 post|*|UNITED POST OFFICE|10001-ISH|o|c|navy/white/red
 stationer|*|Prince & The Paper|STATIONERY · CARDS|y|p|cream/maroon/maroon
 stationer|*|Stationary Stationers|OFFICE SUPPLY|o|p|white/maroon/maroon
-newsagent|*|Glossy Pages|MAGAZINES · NEWS|b|a|white/red/blue
+fabric|*|Material Alibi|FABRICS BY THE YARD|f|p|navy/cream/yellow
 smoke|*|SMOKE SHOP|CIGARS · PIPES · LIGHTERS|a|n|green/yellow/red
 smoke|*|Smoke Signals Cigar Co.|TOBACCONIST|z|g|brown/gold/gold
 smoke|*|Puff The Magic Wagon|SMOKE · GIFTS|k|n|purple/lime/white

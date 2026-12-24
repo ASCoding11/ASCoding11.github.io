@@ -143,11 +143,13 @@ for i, s in enumerate(ST):
 NEAR = collections.defaultdict(list)   # sign: where it hangs already
 LIKE = dict(bodega='deli', bookshop='books', cbakery='bakery', sneakers='shoes', perfume='cosmetics', viet='chinese', ramen='sushi', wine='bar', pub='bar', club='bar', thrift='vintage', stationer='books', hotdog='burger', donut='bagel')
 DEAR = {'soho', 'nolita', 'fifth', 'mad', 'vil', 'trib', 'gram', 'meat'}; PLAIN = {'les', 'eastv', 'stm', 'chelsea', 'mid', 'fidi', 'nomad'}   # their names pass anywhere when the rest are taken
+def fits(s, ar): return 'any' in ar or any(a in ar for a in s['areas']) or '*' in s['areas'] or bool((DEAR if DEAR & set(ar) or 'mid' in ar or 'ues' in ar else PLAIN) & set(s['areas']))
 def sign(k, ar, x, z, seed):
     best, bw = 0, -1e9; seen = BYKIND[k] + (BYKIND[LIKE[k]] if k in LIKE else [])
+    if not any(fits(SF[i], ar) for i in seen): seen = BYKIND[k] or [i for i, s in enumerate(SF) if any(q in K and K[q][0] == K[k][0] for q in s['kinds'])] or [0]; ar = ar + ['any']   # (a trade whose names all belong to other neighbourhoods borrows them)
     for i in seen:
         s = SF[i]; own = any(a in ar for a in s['areas'])
-        if not own and '*' not in s['areas'] and not (DEAR if DEAR & set(ar) or 'mid' in ar or 'ues' in ar else PLAIN) & set(s['areas']): continue
+        if not fits(s, ar): continue
         chain = s['words'] in CHAIN; d = min([math.hypot(x - a, z - b) for a, b in NEAR[i]] or [9e3]); lim = 260 if chain else 420
         w = h(seed, i) * 2.2 + (2.6 if own and '*' not in s['areas'] else 0) + (1.0 if chain and k in ('coffee', 'pharmacy', 'bank', 'phone') and d > 260 else 0) - (9 * (1 - d / lim) if d < lim else 0) - 0.02 * len(NEAR[i]) - (0.8 if i not in BYKIND[k] else 0) - (1.6 if not own and '*' not in s['areas'] else 0) - (30 if d < 60 else 0)
         if w > bw: best, bw = i, w
@@ -172,6 +174,8 @@ def lay(f, i):
     if f.stoop or f.L < 2.6 or f.gh < 2.5 or id(f) in HID: return None
     yr = max([r[0] for r in f.reg] or [0]); rows = [r for r in f.reg if r[0] == yr]; nr = len(rows); vac = sum(r[1] for r in rows); foc = next((FOCUS[a] for a in ar if a in FOCUS), set()); dear = {'soho', 'nolita', 'fifth', 'mad'} & set(ar); row = 'curry' in ar and f.nz < -0.5; c = sorted([tuple(q[:1]) + ('boutique',) + tuple(q[2:]) if dear and q[1] in ('dollar', 'wholesale') or 'mad' in ar and q[1] == 'clothes' else tuple(q[:1]) + ('indian',) + tuple(q[2:]) if row and K[q[1]][0] in ('rest', 'chinese', 'fast', 'sushi') and h(round(q[2]), sd, 41) < 0.75 else q for q in f.cand], key=lambda q: -q[0] - (0.6 if q[1] in foc else 0)); got = []; up = []
     cloth = 'garment' in ar and f.name in CLOTH   # the blocks of fabric, buttons and showrooms
+    trim = f.name in ('w37st', 'w38st', 'w39st') and 'mid' in ar and 300 < f.x < 560   # ribbon, beads and buttons between Fifth and Sixth
+    if trim: typ = 'trims fabric trims deli trims sandwich'.split(); c = sorted([q[:1] + ('trims' if h(seed, j, 31) < 0.6 else 'fabric',) + q[2:] if q[1] in ('clothes', 'boutique', 'gallery', 'souvenir', 'furniture', 'shoes', 'wholesale') else q for j, q in enumerate(c)], key=lambda q: -q[0] - (0.5 if K[q[1]][0] == 'fabric' else 0))
     if cloth: typ = 'fabric trims wholesale fabric trims tailor deli fabric'.split(); c = [q[:1] + (['fabric', 'trims', 'wholesale', 'fabric'][int(h(seed, j, 31) * 4)],) + q[2:] if q[1] in ('clothes', 'boutique', 'gallery', 'souvenir', 'bookshop', 'books', 'furniture', 'shoes', 'sneakers') and h(seed, j, 30) < 0.75 else q for j, q in enumerate(c)]
     if 'ct' in ar: c = [q[:1] + ('chinese',) + q[2:] if q[1] == 'korean' else q for q in c]   # (Chinatown as people know it)
     for q in c:
@@ -247,7 +251,7 @@ def grand(f, q, i):
 GRAND = 'souvenir clothes candy sneakers burger coffee cosmetics toys menswear electronics pharmacy bakery bank souvenir american'.split()
 def before(n):
     """the shops that are in the game now (assets/city/shops.bin), so that they keep their names and trades when the tiles are made again: {30 m square: [front, …]}, a front
-    being [x, z, length, [(look, cells, sign), …] from its left end, trades upstairs, taken, (tile, its place in the tile)]. Empty with --new, or when the looks or the sheet of signs have changed (a few signs renamed in their own places are no change)."""
+    being [x, z, length, [(look, cells, sign), …] from its left end, trades upstairs, taken, (tile, its place in the tile)]. --again=w38st:300:560,14st deals those streets anew (from x to x). Empty with --new, or when the looks or the sheet of signs have changed (a few signs renamed in their own places are no change)."""
     p = ROOT + '/assets/city/shops.bin'; G = collections.defaultdict(list)
     if '--new' in sys.argv or not os.path.exists(p): return G
     b = gzip.open(p).read(); m = struct.unpack_from('<I', b, 0)[0]; J = json.loads(b[4:4 + m]); o = 4 + m; o += -o & 3; t = struct.unpack_from('<I', b, o)[0]; o += 4
@@ -261,16 +265,19 @@ def before(n):
 def round_about(G, x, z, r=1): return [q for i in range(-r, r + 1) for j in range(-r, r + 1) for q in G.get((int(x // 30) + i, int(z // 30) + j), ())]
 def main():
     total = 0; order = sorted(range(len(FR)), key=lambda i: h(i, 77)); res = {}
-    WAS = before(0); lays = {i: grand(FR[i], q, i) if square(FR[i]) else q for i in order for q in [lay(FR[i], i)] if q}; pairs = []; kept = 0; names = 0; SLOT = {}
+    OF = [{look(K[k][0]) for k in s['kinds'] if k in K} for s in SF]; WAS = before(0); lays = {i: grand(FR[i], q, i) if square(FR[i]) else q for i in order for q in [lay(FR[i], i)] if q}; pairs = []; kept = 0; names = 0; SLOT = {}
+    AGAIN = [(a + '::').split(':')[:3] for s in sys.argv if s.startswith('--again=') for a in s[8:].split(',')]; AGAIN = [(a, float(b or -1e9), float(c or 1e9)) for a, b, c in AGAIN]
     for i in lays:   # a front that stands where one stood (the tiles may be made again half a metre further on) keeps everything
         for o in round_about(WAS, FR[i].x, FR[i].z):
             d = math.hypot(o[0] - FR[i].x, o[1] - FR[i].z) + abs(o[2] - FR[i].L)
-            if d < 1.6 and (not square(FR[i]) or [r[1] for r in o[3]] == [r[1] for r in lays[i][0]][::-1]): pairs.append((d, i, o))   # (Times Square's follow `grand`)
+            if d < 1.6 and not any(FR[i].name == a and b < FR[i].x < c for a, b, c in AGAIN) and (not square(FR[i]) or [r[1] for r in o[3]] == [r[1] for r in lays[i][0]][::-1]): pairs.append((d, i, o))   # (Times Square's follow `grand`)
     for d, i, o in sorted(pairs, key=lambda q: q[:2]):
         if o[5] or i in res: continue
         f = FR[i]; o[5] = True; SLOT[i] = o[6]; res[i] = (o[3], o[4]); kept += 1; u = 0; n = sum(r[1] for r in o[3])
-        for lk, w, sg in o[3]:
+        for j, (lk, w, sg) in enumerate(o[3]):
             t = f.L * (1 - (u + w / 2) / n); u += w
+            if sg and lk not in OF[sg - 1]:   # a name that belongs to another trade (the list of names has changed): a right one
+                k2 = [k for k in lays[i][0] if k[0] in K and look(K[k[0]][0]) == lk][:1]; k2 = k2[0][0] if k2 else [k for k in K if look(K[k][0]) == lk and BYKIND[k]][0]; sg = sign(k2, f.ar, f.x0 + f.dx * t, f.z0 + f.dz * t, h(i, j)) + 1; o[3][j] = (lk, w, sg); NEAR[sg - 1].pop(); stat['another trade\'s name, mended'] += 1
             if sg: NEAR[sg - 1].append((f.x0 + f.dx * t, f.z0 + f.dz * t)); total += 1
     def was(f, t, lk):   # the name of the shop of this look that was here, on a front that has been cut or moved
         x, z = f.x0 + f.dx * t, f.z0 + f.dz * t; best = (4.0, 0)
@@ -280,7 +287,7 @@ def main():
             u = 0; n = sum(r[1] for r in o[3]) or 1
             for r in o[3]:
                 at = a * f.dx + c * f.dz + o[2] * (.5 - (u + r[1] / 2) / n); u += r[1]
-                if r[2] and r[0] == lk and abs(at) < best[0]: best = (abs(at), r[2])
+                if r[2] and r[0] == lk and lk in OF[r[2] - 1] and abs(at) < best[0]: best = (abs(at), r[2])
         return best[1]
     for i in order:
         if i not in lays or i in res: continue
@@ -328,7 +335,7 @@ def main():
     p = ROOT + '/assets/city/shops.bin'; open(p, 'wb').write(gzip.compress(bytes(b), 9, mtime=0))
     print(kept, 'fronts as they were,', len(res) - kept, 'dealt anew, where', names, 'shops got their old name back')
     print(total, 'shops on', nf, 'fronts;', len(b) // 1024, 'KB,', os.path.getsize(p) // 1024, 'KB packed'); print(dict(used), dict(lost), dict(stat)); print('flagged fronts that got none:', sum(1 for i, f in enumerate(FR) if f.flag and i not in res), 'of', sum(f.flag for f in FR)); print(kinds.most_common(140)); print('signs never used:', [SF[i]['words'] for i in range(len(SF)) if not NEAR[i]][:40]); print('most used:', sorted(((len(NEAR[i]), SF[i]['words']) for i in range(len(SF))), reverse=True)[:12])
-    if len([a for a in sys.argv if a != '--new']) > 2:
+    if len([a for a in sys.argv if a[:2] != '--']) > 2:
         for i in sorted(res, key=lambda i: FR[i].x + FR[i].z):
             f = FR[i]
             if sys.argv[2] in f.name and inside(LAT[i], LON[i], [(40.76, -74.03), (40.76, -73.93), (40.70, -73.93), (40.70, -74.03)]): print(f.raw, round(f.x), round(f.z), f.L, f.ar, [(LOOKS[r[0]], r[1], SF[r[2] - 1]['words'] if r[2] else '') for r in res[i][0]], res[i][1])
