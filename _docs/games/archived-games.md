@@ -38,7 +38,7 @@ kept). `halfsky/` was archived with them and **brought back on 15 Dec 2026** (Ni
 entry, its Leaderboards row (no `gone`), its What's new links (out of `GONE` in `news.js`) and its place off
 `ARCHIVED` in `feedback.js` were all restored the way described at the end of this paragraph, and its
 `.claude/agents/` note is no longer marked archived. They lost their card or puzzle cover on the Back Room page,
-their row in `GROUPS` on the phone page, their typed address (`GO` in `404.html`, like every archived game), the
+their row in `GROUPS` on the phone page, their typed address (`GO` in `404.html`; every archived game got one again on 24 Dec 2026, by folder: `/fourcast`), the
 Board menu, mini badges and weekly titles (`gone: 1` on their rows in `leaderboard.js`), and their Play buttons, New
 game chips and "All new" covers in What's new (`GONE` in `news.js`; their old entries stay, as text); the four daily
 puzzles also moved from `DAILY_GAMES` to `RETIRED` on the Daily Puzzles page, so their old days still count toward

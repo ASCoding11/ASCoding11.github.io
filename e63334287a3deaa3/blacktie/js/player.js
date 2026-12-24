@@ -652,7 +652,7 @@
   var _td = new T.Vector3();
   function startTakedown(p, g) {
     setState(p, 'takedown');
-    p.takedown = { g: g };
+    p.takedown = { g: g }; p.tdTarget = null;   // (or its button and prompt stay up while it plays)
     p.yaw = g.yaw; p.tdFrom = p.pos.clone(); p.tdFwd = fwdOf(g.yaw);
     // the clip says how far behind him the agent stands as it goes (he steps back to lay him down): less far with a wall there
     p.tdPath = RP.Anim.clips.takedown.path; p.tdBack = 0.6;
