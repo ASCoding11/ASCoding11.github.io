@@ -668,5 +668,7 @@
 {"area": "lowereast", "name": "Our Lady of Guadalupe, West 14th Street", "at": [-125, 1.8, 2450, -28, 12]},
 {"area": "lowereast", "name": "The seminary's hall on Tenth Avenue", "at": [-835, 2, 1945, 82, 14]},
 {"area": "downtown", "name": "Schermerhorn Row's slate roofs", "at": [1440, 30, 5700, 150, -15]},
+{"area": "eastside", "name": "The three glass pyramids beside the Chrysler Building", "at": [1122, 1.8, 240, 45, 12]},
+{"area": "eastside", "name": "The library with the green roof, Fifth Avenue at 40th", "at": [575, 1.8, 427, 90, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

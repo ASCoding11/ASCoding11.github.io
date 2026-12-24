@@ -16,6 +16,7 @@
  *   K.who() 'mara' or 'jonah' · K.be('mara', place) switch · K.both(mm, on) may the player switch by themselves
  *   K.meter('Room', 0..1, warn) or K.meter(null) · K.lock(on) no moving for a moment · K.fade(fn) a cut · K.room('garage', fn) a cut to a room
  *
+ *   K.shot({x,y,z}, {x,y,z} or fn, fov, drift) the story's own camera while K.lock(true) holds the player · K.shot(null)
  *   K.dark(0..1) lamps out, below 0 too bright · K.load(14) the player carries so many kilos · a step with plan: 'loud' is only for mm.plan === 'loud'
  *
  * WHAT IT ASKS OF THE OTHER PARTS (each is used when it's there; the plain stand-in here keeps the mission playable till then):
@@ -54,7 +55,7 @@
     K.list.push(o.id); RP.missions.register(o); return o;
   };
   K.clear = function (mm) { K.wrong = false;
-    if (!mm) return; var dw = mm.doors, d, dr; for (d in dw) { dr = RP.Rooms.all[d.split('.')[0]].parts[d.slice(d.indexOf('.') + 1)]; if (dr && dw[d]) { dr.want = 0; dr.lock(dw[d]); } } mm.doors = null; T.hush(); K.load(0); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); K.patrol(true); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
+    if (!mm) return; var dw = mm.doors, d, dr; for (d in dw) { dr = RP.Rooms.all[d.split('.')[0]].parts[d.slice(d.indexOf('.') + 1)]; if (dr && dw[d]) { dr.want = 0; dr.lock(dw[d]); } } mm.doors = null; T.hush(); K.shot(null); K.load(0); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); K.patrol(true); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
     var me = car(), k; for (k in mm.cars) { var v = mm.cars[k]; if (v === me) v.keep = false; else if (RP.Vehicles.list.indexOf(v) >= 0) RP.Vehicles.remove(v); } mm.cars = {};
     (mm.lots || []).forEach(function (l) { l.drop(); }); mm.lots = []; for (k in mm.heals) { var h = mm.heals[k]; if (h && !h.gone) { h.gone = true; if (h.g && h.g.parent) h.g.parent.remove(h.g); if (h.hl && h.hl.parent) h.hl.parent.remove(h.hl); } } mm.heals = null;
     for (k in mm.men) K.gone(mm, k); T.as = {}; drivers.length = 0; if (K.now === mm) K.now = null;
@@ -309,6 +310,24 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   // the doors of a room as a scene wants them: K.doors('bank', { gate: true (locked) or 'a line why', safe: false (open) }). Again and again, since a room comes and goes
   K.doors = function (id, o) { var r = RP.Rooms && RP.Rooms.all && RP.Rooms.all[id], k, p, w; if (!r || r.st !== 'in') return; for (k in o) { p = r.parts[k]; if (!p) continue; if (K.now) { w = K.now.doors || (K.now.doors = {}); if (!((id + '.' + k) in w)) w[id + '.' + k] = p.locked || false; } if (o[k]) { if (p.want) p.want = 0; p.lock(o[k]); } else if (p.locked) p.unlock(); } };
   K.load = function (kg) { if (G.player) G.player.load = kg || 0; };                                    // what they carry: the action part makes them slower for it
+  // the story's own camera while the player can't move: from one point, looking at another ({x, y, z}, or a function giving one), fov degrees up and down on a wide screen;
+  // drift: metres a second it creeps nearer. K.shot(null) gives the view back. Everything in the corners goes, what is said and the answers stay
+  var shot = null, hooked = false, css = null;
+  K.shot = function (from, to, fov, drift) {
+    if (typeof THREE === 'undefined' || !RP.Cam || !RP.Cam.update || !RP.R || !RP.R.camera || typeof document === 'undefined' || !document.body) return;
+    if (!css) { css = document.createElement('style'); css.textContent = 'body.shot #bl,body.shot #tl,body.shot #tr,body.shot #br,body.shot #speed,body.shot #objMark,body.shot #cross,body.shot #place,body.shot #way,body.shot #hint,body.shot #radioTag,body.shot #touch>:not(#tPause){visibility:hidden!important}'; document.head.appendChild(css); }
+    var c = RP.R.camera; if (!from) { if (shot) { shot = null; document.body.classList.remove('shot'); c.fov = RP.Cam.fov; c.updateProjectionMatrix(); RP.Cam.reset(G.player); } return; }
+    if (!hooked) { hooked = true; var up = RP.Cam.update; RP.Cam.update = function (dt, p) { up(dt, p); if (!shot) return; if (!K.now || !K.locked) return K.shot(null);
+      var a = shot.from, b = typeof shot.to === 'function' ? shot.to() : shot.to, k; shot.t += dt; k = Math.min(0.35, shot.t * shot.drift / Math.max(1, Math.hypot(b.x - a.x, b.z - a.z))); c.position.set(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k); c.lookAt(b.x, b.y, b.z);
+      c.fov = shot.fov; c.updateProjectionMatrix(); c.updateMatrixWorld(); if (p.actor && p.actor.root) p.actor.root.visible = true; }; }
+    shot = { from: from, to: to, fov: fov || 40, drift: drift || 0, t: 0 }; document.body.classList.add('shot');
+  };
+  // somebody you talk to, from the first side with nothing in the way
+  K.look = function (e, far) {
+    if (!e || !e.pos) return; far = far || 2.5; var y = e.yaw || 0, a = [0.35, -0.35, 0.8, -0.8, 1.3, -1.3, 0], i, q, dx, dz, h = { x: e.pos.x, y: e.pos.y + 1.42, z: e.pos.z };
+    for (i = 0; i < a.length; i++) { dx = Math.sin(y + a[i]); dz = Math.cos(y + a[i]); q = { x: h.x + dx * far, y: h.y + 0.2, z: h.z + dz * far }; if (!RP.W || !RP.W.ray || !RP.W.ray(h.x + dx * 0.4, h.y, h.z + dz * 0.4, dx, 0.05, dz, far, {})) break; }
+    K.shot(q, h, 38, 0.05);
+  };
   K.lock = function (on) { K.locked = !!on; if (G.player) G.player.locked = !!on; };
   var el = null; function bar(name, v, warn) {
     if (typeof document === 'undefined' || !document.body) return; if (!name) { if (el) el.style.display = 'none'; return; }

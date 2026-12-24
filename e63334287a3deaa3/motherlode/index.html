@@ -106,6 +106,9 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:700}
 
 /* ---- bottom dock ---- */
 #dock{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sb));display:flex;align-items:flex-end;gap:8px;z-index:5}
+/* only the buttons take a tap: on a phone sideways the bar is as tall as the mine, and what is empty of it belongs to the mine under it */
+#dock{pointer-events:none}
+#dock>*{pointer-events:auto}
 #dock.pop>*{animation:mpop .35s cubic-bezier(.2,1.5,.4,1)}
 #dock .cb{flex-direction:column;gap:0;min-width:64px;min-height:56px;padding:4px 8px;font-size:13px;border-radius:18px}
 #dock .cb i{font-size:23px;line-height:1.1}
@@ -418,6 +421,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   body:not(.panel) #goalB{flex:1 1 auto;width:auto;max-width:100%}
   body:not(.panel) #goal :is(#gTwo,#jobLn){flex:1 1 auto;width:auto;max-width:100%;border-top:0;box-shadow:-2px 0 #d9cdea,0 -2px #d9cdea}
   #dock{left:auto;right:calc(8px + var(--sr));transform:none;flex-direction:column;bottom:calc(6px + var(--sb));top:calc(56px + var(--st));justify-content:flex-end;gap:5px}
+  body.adon #dock{left:auto}
   #dock .cb{min-width:56px;min-height:40px;font-size:11px;padding:2px 6px;flex-direction:row;gap:4px}
   #dock .cb i{font-size:17px}
   #dock #shopBtn{min-width:56px;min-height:46px;font-size:12px}
@@ -491,6 +495,11 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   #cine.sm #cineBox{margin-top:-8vh}
   #ads{right:auto;left:calc(8px + var(--sl));bottom:calc(6px + var(--sb));flex-direction:row;align-items:flex-end}
   .adb{height:34px;font-size:13px;padding:0 8px}
+}
+/* a small phone sideways: the ad button keeps the narrow shape it has upright, its words on two lines and no picture, so they stay inside it */
+@media (max-width:700px) and (max-height:500px){
+  .adb{height:46px;padding:7px 3px 0;font-size:12px;white-space:normal}
+  .adb .tv{display:none}
 }
 /* ---- reduced motion: nothing pulses, wobbles or shines on its own, and cards and banners fade instead of bouncing in ---- */
 @media (prefers-reduced-motion:reduce){
