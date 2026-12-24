@@ -1230,7 +1230,7 @@
       }
       return best;
     }
-    var inFull = '';
+    var inFull = '', woods = false;   // woods: it is the turn of a trip to the trees
     function plan() {
       var P = S.p, cap = stackCap(), n = P.stack.length, free = cap - n, z = zoneAt(P), g;
       // keep doing what you're doing where you stand
@@ -1242,9 +1242,11 @@
           if (room > 0 && inFull !== z.st) return { kind: 'in', st: z.st, x: P.x, z: P.z, here: true };
         }
         if (z.kind === 'out' && free > 0 && (S.sts[z.st].out.length || (S.sts[z.st].inq.length && n < cap))) return { kind: 'out', st: z.st, x: P.x, z: P.z, here: true };
-        // (with nothing of your own left to sell and a pad you can finish, the arrow moves on: with carriers filling the
-        // shelf it would otherwise keep you at the counter for good)
-        if (z.kind === 'sell' && C.length && (topIndex(P.stack, D.MARKET.take) >= 0 || !core.nextPad(true)) && (haveFor(C[0].k, -1, null) || S.mk.stock.length >= 5 || (!C[0].ok && (topIndex(P.stack, D.MARKET.take) >= 0 || S.mk.stock.length)))) return { kind: 'sell', x: P.x, z: P.z, here: true };
+        // (with nothing of your own left to sell the arrow moves on once there is a cashier, or a pad you can finish: with carriers
+        // filling the shelf it would otherwise keep you at the counter for good. It did: ten minutes of a late visit were ten
+        // minutes of standing there. Then it takes turns: an armful from the trees, an armful for the counter)
+        if (z.kind === 'sell' && C.length && (topIndex(P.stack, D.MARKET.take) >= 0 || !padDone('cashier') && !core.nextPad(true)) && (haveFor(C[0].k, -1, null) || S.mk.stock.length >= 5 || (!C[0].ok && (topIndex(P.stack, D.MARKET.take) >= 0 || S.mk.stock.length)))) return { kind: 'sell', x: P.x, z: P.z, here: true };
+        if (z.kind === 'sell' && padDone('cashier')) woods = true;
       }
       var here = padAt(P);
       if (here && (pour || P.paying > 0 || P.padT > 0.3 && core.small(here.id))) return { kind: 'pad', id: here.id, x: here.x, z: here.z, here: true };
@@ -1263,7 +1265,7 @@
       if (best) return { kind: 'pad', id: best.id, x: best.x, z: best.z, here: best === here };
       // a full stack goes where it's wanted
       var dest = n ? deliverDest(P.stack) : null;
-      if (n >= cap && dest) return dest;
+      if (n >= cap) woods = false; if (n >= cap && dest) return dest;
       // piles waiting at the machines
       if (free > 0) {
         var pile = null;
@@ -1273,6 +1275,7 @@
           var cnt = s.out.length;
           if (cnt >= Math.min(free, 3) || (nearO && cnt + s.inq.length > 0)) { if (!pile || cnt > pile.n) pile = { kind: 'out', st: k, x: o[0], z: o[1], n: cnt }; }
         }
+        if (woods) { g = bestTree(P); if (g) return g; woods = false; }
         if (pile) return pile;
         // a line building up at the counter and stock to sell, with no cashier: go and serve
         if (!padDone('cashier') && S.mk.stock.length && C.length >= Math.min(3, lineMax()) && C[0].ok && haveFor(C[0].k, -1, null)) return { kind: 'sell', x: D.MARKET.sell[0], z: D.MARKET.sell[1] };
