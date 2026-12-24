@@ -57,7 +57,7 @@
         var own = r.real && r.real[i], g = Math.min(o.g, y1); if (own) W(V.G, Math.max(V.G, g), o.P); else if (/shop|garage|fire|pray/.test(o.k)) W(0, g, o.foot, { fl: 1 }); else W(0, g, o.foot, { fl: 1 });
         if (y1 > g + 1.6) W(Math.max(g, own ? V.G : 0), y1, o.w, { fl: levels(o, g, y1 - (y1 > o.main - 1 ? 0.8 : 0)), t: y1 > o.main - 1 ? 0.8 : 0 }); else W(Math.max(g, own ? V.G : 0), y1, o.P);
       }
-      k.at(); k.cap(P, y1, A > 60 ? 'gravel' : 'vTar'); if (A > 130 && !small) k.parapet(P, y1, o.look === 'glass' ? 0.7 : 0.95, o.look === 'glass' ? 'lnMetal' : o.P, 0.28);
+      k.at(); k.cap(P, y1, A > 60 ? 'gravel' : 'vTar'); if (A > 130 && !small && E.low()) k.prism(P, y1, y1 + 0.9, o.look === 'glass' ? 'lnMetal' : o.P, P0); else if (A > 130 && !small) k.parapet(P, y1, o.look === 'glass' ? 0.7 : 0.95, o.look === 'glass' ? 'lnMetal' : o.P, 0.28);
     }); k.at();
     if (o.k === 'pray' && holy(r)[0] === 'twin') r[12].forEach(function (t) { var A = Math.abs(L.area(t[2])), x = 0, z = 0, n = t[2].length / 2, i; if (A > 60 || t[1] < o.main) return; for (i = 0; i < n; i++) { x += t[2][i * 2] / n; z += t[2][i * 2 + 1] / n; } dome(k, x, z, t[1], Math.sqrt(A) * 0.46); });
     o.F.forEach(function (f) {   // what one sees from down the street: the line over the shops, a cornice
