@@ -70,7 +70,7 @@
     return Math.max(soft, Math.min(d, 1.3));
   }
   // With a wall behind the right shoulder it looks over the left one instead, from farther out if need be, until there is room again: else it would hang over the head, and nobody would see whom they play. Never while aiming
-  var arm = 1, armK = 1, armT = 0, got = 0, ARM = { kettle: 1, haul: 1, charge: 1, foot: 1, sneak: 1, ground: 1 }, KEEP = { aim: 1, rivet: 1, throw: 1 }; 
+  var over = 0, arm = 1, armK = 1, armT = 0, got = 0, ARM = { kettle: 1, haul: 1, charge: 1, foot: 1, sneak: 1, ground: 1, hover: 1 }, KEEP = { aim: 1, rivet: 1, throw: 1 }; 
   function space(side, up, back) { boom(side, up, back); if (got < .1) return got; ls.copy(want).addScaledVector(tmp, got).sub(at); var n = ls.length(), h = SR.W.ray(at.x, at.y, at.z, ls.x / n, ls.y / n, ls.z / n, n - .2, BACK); return h ? got * M.sat(h.t / n) * .5 : got; }   // (straight from there to the hero nothing may stand in between either)
   function shoulder(side, up, back, dt) {
     var w = side < 1.2 ? 1.6 : 1; armT -= dt; if (hold) { arm = 1; armT = 0; } if (!ARM[C.mode]) { if (!KEEP[C.mode]) arm = 1; else if (arm < -1) arm = -1; } else if (armT <= 0) {   // (while aiming it stays at the shoulder it was at)
@@ -85,7 +85,7 @@
       wd = w * 10 * M.smooth(M.inv(.12, .5, 1 - C.dist / back)); var p = C.pitch, b0 = Math.atan2(at.y - P.cpos.y + cur.up + Math.sin(p) * -back, back * Math.cos(p)) + p, fx = Math.sin(C.yaw), fz = Math.cos(C.yaw), f = Math.max(.35, (P.cpos.x - C.pos.x) * fx + (P.cpos.z - C.pos.z) * fz);
       to = w * M.clamp(Math.atan2(C.pos.y - P.cpos.y, f) + p - Math.max(b0, Math.atan(.36 * Math.tan((cur.fov + wd) * Math.PI / 360))), 0, .9) * M.smooth(M.inv(.5, .08, p));
       var r = Math.atan2((C.pos.x - P.cpos.x) * fz - (C.pos.z - P.cpos.z) * fx, f), lim = Math.atan(.46 * Math.tan((cur.fov + wd) * Math.PI / 360) * Math.max(1, R.camera.aspect)); tp = w * M.clamp(Math.abs(r) - lim, 0, .5) * Math.sign(r); }
-    if (hold) { nodS.x = to; panS.x = tp; nodS.v = panS.v = 0; wide = wd; } else if (dt > 0) { M.spring(nodS, to, to > nodS.x ? 11 : 6, 1, dt); M.spring(panS, tp, 8, 1, dt); wide = M.damp(wide, wd, 5, dt); } nod = nodS.x; pan = panS.x;
+    if (hold) { nodS.x = to; panS.x = tp; nodS.v = panS.v = 0; wide = wd; } else if (dt > 0) { M.spring(nodS, to, to > nodS.x ? 11 : 6, 1, dt); M.spring(panS, tp, 8, 1, dt); wide = M.damp(wide, wd, 5, dt); } nod = nodS.x + over * .085; pan = panS.x;
   }
   // P: { cpos: the body's middle drawn this frame, v: its speed (m/s), bank, fast 0..1, mode }
   C.frame = function (dt, P) {
@@ -99,6 +99,7 @@
     // a giant close by: a step further off, so that both are in the picture
     var gd = 99; for (var gi = 0, GL = SR.G.foes; gi < GL.length; gi++) { var gf = GL[gi]; if (gf.big && gf.gives && gf.alive && !gf.hush) gd = Math.min(gd, gf.c.distanceTo(P.cpos)); } big = hold ? (gd < 12 ? 1 : 0) : M.damp(big, 1 - M.smooth(M.inv(9, 14, gd)), 1.6, dt);
     var side = cur.side * (C.sideK == null ? 1 : C.sideK), up = cur.up + .25 * big, back = cur.back * (C.distK || 1) * (1 + .42 * big), asp = cam.aspect, most = 99;
+    over = hold ? 0 : M.damp(over, P.over || 0, P.over > over ? 11 : 1.8, dt); up += over;   // (what they jump over is not to stand between them and the eye)
     if (asp < 1) { back *= 1 + .16 * M.smooth(M.inv(1, .5, asp)); most = Math.tan(cur.fov * Math.PI / 360) * Math.min(1.45, 1.05 / asp) * asp * .54 * back; side = M.clamp(side, -most, most); }   // an upright phone is narrow: whoever it follows stays in the picture
     if (side > .1) side = M.clamp(shoulder(side, up, back, dt), -most, most); else arm = armK = 1;
     // no room behind: it climbs and slides in behind the head, and looks over whoever it follows instead of at the rivets on their back

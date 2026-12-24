@@ -87,10 +87,10 @@
         .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n { float a = vRg.y; float am = mix( a, 1., .1 ); reflectedLight.indirectDiffuse *= am; reflectedLight.indirectSpecular *= mix( a * a, 1., .08 ); reflectedLight.directDiffuse *= mix( a, 1., .55 ); reflectedLight.directSpecular *= mix( a, 1., .4 ); float hv = saturate( dot( normal, normalize( vViewPosition ) ) ); vec3 hb = normalize( viewMatrix[ 1 ].xyz * .85 - vec3( 0., 0., .6 ) ); float hk = 1. - smoothstep( .22, .8, length( fwidth( normal ) ) ), hu = saturate( dot( normal, hb ) ); reflectedLight.indirectSpecular += uHero * ( ( pow( hu, 1.6 ) * .9 + pow( 1. - hv, 3. ) * .35 ) * smoothstep( 0., .3, hv ) * hk * ( .3 + .7 * a ) + .07 * a * diffuseColor.rgb );\n#ifdef USE_CLEARCOAT\n clearcoatSpecularIndirect *= mix( a * a, 1., .08 ); clearcoatSpecularDirect *= mix( a, 1., .4 );\n#endif\n }');
       // the lamp a suit wears stands inside its own outline and there are no shadows from it: it would light every ledge of the suit from within
       if (opts.fine) s.fragmentShader = s.fragmentShader.replace('#include <lights_pars_begin>', T.ShaderChunk.lights_pars_begin.replace(/light\.color = pointLight\.color([^;]*);/, 'light.color = pointLight.color$1 * ( pointLight.decay > 2.005 ? smoothstep( .5, 1.2, lightDistance ) : 1. );'));
-      Rig.oneBone(s); SR.R.light(s); if (opts.see) SR.R.giveWay(s); if (opts.lens) SR.R.lens(s, .62, 1.1);   // (see: a machine that gives way when it stands between the eye and the hero; lens: what the hero wears)
+      Rig.oneBone(s); SR.R.light(s); if (opts.see) SR.R.giveWay(s, opts.see); if (opts.lens) SR.R.lens(s, .62, 1.1);   // (see: a machine that gives way when it stands between the eye and the hero; lens: what the hero wears)
       if (opts.patch) opts.patch(s);
     };
-    m.customProgramCacheKey = function () { return 'sr-rig-' + (coat ? 'c' : 's') + (opts.key || '') + (opts.facet ? 'f' : '') + (opts.see ? 'w' : '') + (opts.lens ? 'l' : '') + (opts.fine || ''); };
+    m.customProgramCacheKey = function () { return 'sr-rig-' + (coat ? 'c' : 's') + (opts.key || '') + (opts.facet ? 'f' : '') + (opts.see ? 'w' + opts.see : '') + (opts.lens ? 'l' : '') + (opts.fine || ''); };
     return m;
   };
   // something small made here rather than in Blender, in the same paint: parts = [[geometry, zone, x, y, z, turn x, turn y, turn z, edge wear 0..1], ...]
