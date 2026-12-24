@@ -42,8 +42,8 @@
   function up(k, f, x0, x1, s, near) { var c = 's' + s[0], g = 3.45, d = 0.42, w = x1 - x0, n = Math.max(2, Math.round(w / 1.6)), b = (w - 0.2) / n, i;
     if (!near) { on(k, f); k.box((x0 + x1) / 2, d / 2, w, d, BH + 0.02, BH + g, c + 'P', { plain: true, under: true, top: 'vTar' }); on(k, f, d + 0.01, BH); k.wall(x1, 0, x0, 0, 0, g, c + 'G', { n: n, fl: 1 }); if (s[2]) V.awning(k, x0, x1, g - 0.9, 1, 'aw' + s[2], { h: 0.6 }); return; }
     on(k, f, d + 0.02, BH); V.slab(k, x0, x1, g - 0.85, g - 0.2, 0.12, c + 'P', { under: true }); V.run(k, x0 - 0.05, x1 + 0.05, g - 0.22, [[0.12, 0], [0.28, 0.1], [0.28, 0.2], [0, 0.24]], c + 'P'); V.slab(k, x0, x1, 0, 0.5, 0.07, c + 'P', { under: true });
-    for (i = 0; i <= n; i++) V.slab(k, x0 + 0.1 + i * b - 0.05, x0 + 0.1 + i * b + 0.05, 0.5, g - 0.85, 0.07, c + 'P', { top: false }); for (i = 0; i < n; i++) V.goods(k, x0 + 0.17 + i * b, x0 + 0.03 + (i + 1) * b, g - 0.95, s[1], i);
-    var h = Math.min(0.36, 0.88 * w / V.width(s[1], 1)); V.text(k, s[1], (x0 + x1) / 2, g - 0.52 - h / 2, h, 0.14, /white|cream|yellow|pink/.test(s[0]) ? 'vBlack' : 'vCream', { w: 0.95 }); }
+    for (i = 0; i <= n; i++) V.slab(k, x0 + 0.1 + i * b - 0.05, x0 + 0.1 + i * b + 0.05, 0.5, g - 0.85, 0.07, c + 'P', { top: false }); var B = []; for (i = 0; i < n; i++) B.push([x0 + 0.15 + i * b, x0 + 0.05 + (i + 1) * b]); if (!(RP.Shops && RP.Shops.behind && RP.Shops.behind(k, B, 0.5, g - 0.85, s[1]))) for (i = 0; i < n; i++) V.goods(k, x0 + 0.17 + i * b, x0 + 0.03 + (i + 1) * b, g - 0.95, s[1], i);
+    var h = Math.min(0.36, 0.88 * w / V.width(s[1], 1)); V.text(k, s[1], (x0 + x1) / 2, g - 0.52 - h / 2, h, 0.14, /white|cream|yellow|pink/.test(s[0]) ? 'vBlack' : 'vCream', { w: 1.45, lit: true }); }
   var F = H.map(function (h, i) { var z = h[0] ? 2943.4 : 2920.7, o = h[11], m = i % 2, A = h[0] ? [h[2], z] : [h[1], z], B = h[0] ? [h[1], z] : [h[2], z], w = h[2] - h[1];
     var f = { a: A, b: B, H: h[4], n: h[10], st: h[9], c: h[7], t: h[8], seed: i, tr: ['black', 'brown', 'green', 'cream', 'red'][i % 5], esc: !!o.esc, es: i % 4 === 2 ? 'vRed' : 'vIron' };
     if (o.up) { f.bh = BH; f.door = m ? h[10] - 1 : 0; f.st = h[9] - 0; } else f.shop = Object.assign({ half: 0.76 }, o.shop);
@@ -55,7 +55,7 @@
       detail: g.map(function (q) { return function (k) { V.house(k, q.f, true); shops(k, q, true); }; }) }); })(G.slice(i, i + 3), i / 3); });
   // ------------------------------------------------------------------ St Marks Place, Third to Second Avenue: upright signs on every other house, neon in the upstairs windows, racks and stands out on the pavement (the houses are the ordinary ones)
   S('mkP', { kind: 4, tex: 'stucco', wall: '#ff5fa8', sp: '#c7467f', glow: 2.6, grit: 0 }); ['Tee #8a2f33', 'Den #33475f', 'Oli #5b5f3f', 'Sun #b98d34', 'Lil #6f5a80'].forEach(function (c) { c = c.split(' '); S('mk' + c[0], { kind: 0, tex: 'stucco', wall: c[1], rough: 0.95, grit: 0.4 }); });
-  ['Red #c23a2e', 'Yellow #dcae3c', 'White #e6e0d0', 'Navy #35518a', 'Teal #3f938d', 'Green #3a7a58', 'Orange #d5743a'].forEach(function (c) { c = c.split(' '); S('lb' + c[0], { kind: 4, tex: 'stucco', wall: c[1], sp: c[1], glow: 1.5, grit: 0.2 }); });
+  ['Red #c23a2e', 'Yellow #dcae3c', 'White #e6e0d0', 'Navy #35518a', 'Teal #3f938d', 'Green #3a7a58', 'Orange #d5743a'].forEach(function (c) { c = c.split(' '); S('lb' + c[0], { kind: 4, tex: 'stucco', wall: c[1], sp: c[1], glow: 0.75, grit: 0.2 }); });
   (function () {
     // [west end, east end] of each house; the north side's fronts stand at z 2920.6, the south side's at 2943.6
     var N = [1251.4, 1258.5, 1265.5, 1275.7, 1283.7, 1291.5, 1299.5, 1307.3, 1331.2, 1339.2, 1347, 1355.1, 1363, 1370.9], O = [1243.6, 1252, 1259.5, 1268, 1275.8, 1283.3, 1291.4, 1299.3, 1307.2, 1315.3, 1323.2, 1331.1, 1339.1, 1347.1, 1354.4, 1362.7, 1370.5, 1376.8],
@@ -68,6 +68,6 @@
       L.add('stMarks' + G[0].n, { local: true, x: G[Math.floor(G.length / 2)].a[0], z: G[0].a[1], near: 100, shell: function (k) { G.forEach(function (q) { var w = B[q.n % B.length].match(/^(.*) (\S+) (\S+)$/), H = w[1].length * 0.52 + 0.3, l = V.front(k, q.a, q.b), y = (q.up ? 5.9 : 4.5) + q.n % 3 * 0.5; V.slab(k, 0.22, 0.46, y, y + H, 1.3, w[2], { z0: 0.2, under: true }); [y + 0.3, y + H - 0.3].forEach(function (h) { V.slab(k, 0.31, 0.37, h, h + 0.06, 0.22, 'vIron', { under: true }); });
           if (q.up) return; if (q.n % 3 === 0) V.solid(k, 1.2, 3, 0.8, 1.4, 0, 1.7); else if (q.n % 3 === 1) V.solid(k, l - 1.9, l - 1.2, 0.6, 1.3, 0, 1.95); }); },
         detail: G.map(function (q) { return function (k) { var w = B[q.n % B.length].match(/^(.*) (\S+) (\S+)$/), H = w[1].length * 0.52 + 0.3, l = V.front(k, q.a, q.b), y = (q.up ? 5.9 : 4.5) + q.n % 3 * 0.5, u = U[q.n % U.length].match(/^(.*) (\S+)$/); if (q.up) {} else if (q.n % 3 === 0) rack(k, 1.25, 1.1, q.n); else if (q.n % 3 === 1) stand(k, l - 1.9, 0.95, q.n);
-          if (q.n % 2) V.text(k, u[1], l / 2 + 0.4, q.up ? 6.9 : 5.6, 0.36, 0.1, u[2], { neon: 0.022 }); V.blade2(k, 0.47, 0.21, 0.76, y + 0.12, H - 0.2, w[1], w[3], /^(neon|mk)/.test(w[3])); }; }) }); })(Q.slice(i, i + 5));
+          if (q.n % 2) V.text(k, u[1], l / 2 + 0.4, q.up ? 6.9 : 5.6, 0.36, 0.1, u[2], { neon: 0.034 }); V.blade2(k, 0.47, 0.21, 0.76, y + 0.12, H - 0.2, w[1], w[3], /^(neon|mk)/.test(w[3])); }; }) }); })(Q.slice(i, i + 5));
   })();
 })();

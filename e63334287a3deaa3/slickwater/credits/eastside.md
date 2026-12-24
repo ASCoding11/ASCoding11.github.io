@@ -95,7 +95,7 @@ The names of Bellevue and the veterans' hospital are the real ones; the private 
 - **Small churches, libraries and firehouses:** place, size and name are real, the faces are one simple design each (gable, window, door), NOT portraits. Whoever finds an openly licensed picture should start here.
 - **The garage on the pier at 23rd, and 417 E 37:** outline and number of decks from the City; the open decks, orange ramps and lettering are ours, from memory of the place and simplified.
 - **The low rows and ordinary fronts, 14th to 42nd (`eastsiderows2.js`, `eastsidedata3.js`):** outline, height, floors and year from the City; the fronts are fair guesses by year and type, not portraits.
-  No open street photo was found on Fifth between 34th and 42nd or on East 14th: colours there (445 and 487 Fifth, University Hall, Palladium Hall, the glass of 124 E 14, 14th at Second) are judged from the aerial photos or from memory.
+  No open street photo was found on Fifth between 34th and 42nd: colours there (445 and 487 Fifth) are judged from the aerial photos or from memory.
   461 Fifth is from published descriptions (pale precast, green mansard).
 - **The library at 40th and Fifth:** green sloping roof and terrace from published descriptions; the arrangement of the windows, doors and lettering is judged.
 - **The hospital tower at 34th (in `chelsea-street.js`):** heights and setbacks from the scan and the aerial photo of 2024; its height and floors are published; the pattern of the glass is judged.
@@ -103,3 +103,6 @@ The names of Bellevue and the veterans' hospital are the real ones; the private 
 - **The three glass pyramids on 42nd Street:** 17, 21 and 22 m, grey glass on steel, between two low granite blocks, from published descriptions (Wikipedia's article on the Chrysler Building and others, read in a search's summary);
   where they stand is from the scan and the aerial photo of 2023, which way each one leans is judged. The two shops' names are ours.
 - **Buildings since 2016:** checked against the City's list of footprints, 14th to 42nd, Fifth to the river: each one stands with its present outline, and its height within the roof machinery; the parking deck at 241 E 19 is still an ordinary building. Colours of the newest are as described above.
+- **Turtle Bay, 42nd to 49th, Lexington to the river (`eastsideturtle.js`, `eastsidedata4.js`, `eastsiderows3.js`):** outlines, heights, floors and years from the City; stoops, fire stairs and storeys of the low houses from the laser scan of 2017; colours as the map has them, from the aerial photos.
+  The fronts are fair guesses by year and type, none is a portrait. 303 E 44 (35 floors of glass, still being finished in 2026) and the 21-floor residence at 45th from published descriptions; the tower's wavy glass is drawn flat.
+  The church centre at First and 44th: its chapel's wall of coloured glass is our own pattern, its place on the front a guess, its walls judged from memory. The signs on it and at 47th are worded by us.

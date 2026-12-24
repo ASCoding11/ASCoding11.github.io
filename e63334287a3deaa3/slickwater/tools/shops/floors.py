@@ -11,11 +11,12 @@ street floor: ANY are the rows and lofts built by the hundred, ONE the single bu
 import sys, os, json, re, statistics
 HERE = os.path.dirname(os.path.abspath(__file__))
 ANY = re.compile(r'(dlofts|lofts|rows|oldRows|vblock)\d+$')
+NEW = re.compile(r'(ft[a-z]+\d+w?|cwBn\d+|w52_31|green388w|gcS)$')   # downtown's houses from their own measures: as strict as for the single ones. (Most of the Lower East Side's, lenew…, have names and doors of their own: the few that haven't are in ONE)
 ONE = set('''restaurantRow mima west42 penn1 americas1221 s1177 sixth1230 e59_200 eighth700 osborne s1166 park2 hudson675 circleSquare fifth200 lex750 s1095 fifth666 fifth425 zeckendorf lex731 manhattanWest1
  newYorker americas1335 manhattanPlaza w57_140 mall33 s1185 fifth500 chambers273 park425 rodin east45 seventh787 meader154 s1120 siegel stuyTown67 stuyTown68 stuyTown69 bank14West recruiting east48 fifth727 fifth365 park30 third780 atelier columbus2 eighth34 w250_55
  demarest broadway1717 s1345 greenwich310 martinique gemTower fifth510 madison383 madisonOne broadway770 shelton hotelLexington elevenTimes west57_217 w57_130 s1133 greenwich sixth378 homeLife canal54 seventhS115 hudsonSq7 s1155 heraldGlass
  redCorner14 park500 park300 bleecker65 third797 secondAve189 unPlaza845 splitHotel hudson513 greenwich643 cps240 seventhS137 gerard fifth520 fifth2 aeolian fifth600 fifth400 canal254 leonard108 canal241 prospectTower pennSouth2
- seventhS156 seventhS179 seventhS82 threeTimes haleMeridian gilsey harvard fifth70 fifth401 fifth111 leonard56 broadway901 lincolnBuilding bway831 bway827 rooseveltBuilding lex541 pj mott25 bowery130 commodore bowery58 copper herald'''.split())
+ seventhS156 seventhS179 seventhS82 threeTimes haleMeridian gilsey harvard fifth70 fifth401 fifth111 leonard56 broadway901 lincolnBuilding bway831 bway827 rooseveltBuilding lex541 pj lenew10_38_0 lenew11_30_1 lenew13_28_4 lenew13_35_1 lenew14_36_2 lenew14_30_0 mott25 bowery130 commodore bowery58 copper herald'''.split())
 LOW = {'herald': 3.9}   # (its awnings hang from there)
 # measured by eye and from the buildings' own files: long flat glass that bends a little or stands off the City's line [left x, z, right x, z, height of the floor, of the house, [from, to] without shops]; the length must be the front's in the City's list
 HAND = [[956.4, 222.12, 1038.5, 222.12, 4.6, 90, [[25, 31], [36, 46], [51, 57]]],   # 42nd beside the terminal: the glass hotel, its three doors left alone (mideast-towers.js)
@@ -40,7 +41,7 @@ def wings(f, any=False):   # the places along the front, in metres from its left
     return m, [[round(max(0, a - 0.5), 1), round(b + 0.5, 1)] for a, b in G]
 for a in sys.argv[1:]:
     for f in json.load(open(a)):
-        if 'o' not in f or not f['known'] or f['L'] < 3.5 or f['i'] in seen or not f['lm'] or not (ANY.match(f['lm']) or f['lm'] in ONE or f['lm'] in WING): continue
+        if 'o' not in f or not f['known'] or f['L'] < 3.5 or f['i'] in seen or not f['lm'] or not (ANY.match(f['lm']) or NEW.match(f['lm']) or f['lm'] in ONE or f['lm'] in WING): continue
         if f['lm'] in NOT or re.match(r'(rows|oldRows)', f['lm']) and not re.search(r'Av|Broadway', f['st']): continue   # (row houses on side streets have stoops)
         if f['lm'] in WING:
             w = wings(f)
@@ -67,7 +68,7 @@ for a in sys.argv[1:]:
 out += HAND
 # the floors made before stay: undrawn.py lists only what has none yet (start with an empty floors.json to make them all again)
 # looked at and refused: shops at the bottom of a back court, and the triangle's cigar shop, which has its own front
-NO = [[984, 3439], [94, 3493], [796, 2759], [18, 3088]]
+NO = [[984, 3439], [94, 3493], [796, 2759], [18, 3088], [868, 2516]]   # (the last: old names in stone over it)
 mid = lambda q: ((q[0] + q[2]) / 2, (q[1] + q[3]) / 2)
 out += [q for q in json.load(open(HERE + '/floors.json')) if not any(abs(mid(q)[0] - mid(o)[0]) < 4 and abs(mid(q)[1] - mid(o)[1]) < 4 for o in out)]
 out = [q for q in out if not any(abs(mid(q)[0] - x) < 2 and abs(mid(q)[1] - z) < 2 for x, z in NO)]

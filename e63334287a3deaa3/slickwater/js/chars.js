@@ -61,7 +61,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '6', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '7', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -204,7 +204,7 @@
       // then showed a bald head. One sphere that holds any pose does for every mesh.
       o.geometry.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.5); o.boundingSphere = o.geometry.boundingSphere.clone();
       if (o.geometry.morphAttributes.position) sparse(o.geometry);
-      if (o.name === 'Face') o.material = o.material.clone(); if (hair && BODIES[name].own) { o.material = strandsOf(o.userData.hair || rootHair(root), /^HairT/.test(o.name) ? null : rootHair(root, 'fur')); return; }
+      if (o.name === 'Face') { o.material = o.material.clone(); o.material.defines = Object.assign({}, o.material.defines, { ROUND_EYE: 1 }); } if (hair && BODIES[name].own) { o.material = strandsOf(o.userData.hair || rootHair(root), /^HairT/.test(o.name) ? null : rootHair(root, 'fur')); return; }
       var m = o.material; if (done.indexOf(m) >= 0) return; done.push(m);
       if (low) { m.normalMap = null; if (!m.map.userData.packed && jobs.indexOf(m.map) < 0) jobs.push(m.map); }
       m.map.anisotropy = low ? 2 : 6; if (m.normalMap) m.normalScale.set(1, 1);
@@ -280,9 +280,11 @@
       sh.uniforms.uRim = RP.R.rimU; sh.uniforms.uTint = m.userData.tint; sh.uniforms.uPore = { value: pores() };
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat; varying float vRestY;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat; vRestY = position.y;');
       sh.uniforms.uCoat = { value: u.coatV || (u.coatV = new T.Vector4().fromArray(u.coat || [0.5, 0.5, 0.5, 0])) }; sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform vec4 uCoat; uniform sampler2D uPore; varying vec4 vMat; varying float vRestY;\n' + C.DYE + sh.fragmentShader
+        // (a shadow's soft edge is drawn with noise: on asphalt nobody sees it, on a chest under a chin it is a net of dots)
+        .replace('#include <shadowmap_pars_fragment>', T.ShaderChunk.shadowmap_pars_fragment.split('interleavedGradientNoise( gl_FragCoord.xy ) * PI2').join('0.7'))
         .replace('#include <lights_physical_pars_fragment>', OWNLIT)
         .replace('#include <map_fragment>', '#include <map_fragment>\n float skinK = smoothstep(0.35, 0.65, vMat.x), eyeK = vMat.z, clothK = (1.0 - skinK) * (1.0 - eyeK); vec3 pore = texture2D(uPore, vMapUv * 34.0).xyz; float poreK = skinK * (1.0 - eyeK) * clamp(1.6 - length(vViewPosition) * 0.75, 0.0, 1.0);\n diffuseColor.rgb = dye(diffuseColor.rgb, uTint, uCoat, vMat.w * clothK, vRestY); diffuseColor.rgb *= (1.0 + (pore.z - 0.45) * 0.10 * poreK); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.35, 0.5, 0.15))), 0.24 * skinK);')
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y), mix(0.62, 0.36, vMat.y), skinK); float hairK = skinK * step(vMat.y, 0.02) * (1.0 - eyeK); roughnessFactor = mix(roughnessFactor, 0.9, hairK); roughnessFactor = mix(roughnessFactor, 0.07, eyeK);')
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y), mix(0.62, 0.36, vMat.y), skinK); float hairK = skinK * step(vMat.y, 0.02) * (1.0 - eyeK); roughnessFactor = mix(roughnessFactor, 0.9, hairK); \n#ifdef ROUND_EYE\n roughnessFactor = mix(roughnessFactor, 0.07, eyeK);\n#else\n roughnessFactor = mix(roughnessFactor, 0.34, eyeK); /* (the eyes of the lighter shapes are a few flat triangles: full gloss made white streaks of them) */\n#endif')
         // (the photographs' relief, taken as it is, turns cheeks to leather in a low light: on skin only its broader forms count, and steep ones less)
         .replace('#include <normal_fragment_maps>', T.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;', 'mapN.xy *= normalScale; if (skinK > 0.0) { vec2 sn = texture2D(normalMap, vNormalMapUv, 1.6).xy * 2.0 - 1.0; sn = mix(sn, mapN.xy, 0.22); mapN.xy = mix(mapN.xy, sn * 0.62 / (1.0 + 1.1 * length(sn)), skinK); }') + '\n#ifdef USE_NORMALMAP_TANGENTSPACE\n if (poreK > 0.0) normal = normalize(normal + tbn * vec3((pore.xy - 0.5) * 0.55 * poreK, 0.0));\n#endif')
         .replace('#include <lights_fragment_end>', [
@@ -291,9 +293,9 @@
           '  float skyK = 0.45 + 0.55 * clamp(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)) * 0.5 + 0.5, 0.0, 1.0);',
           '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * clothK * 0.5;',
           // (in the shade: what comes back out of skin is warmer than what went in, and chin and throat have the light of the pavement and of their own chest, or they are dead grey)
-          '  float skinS = skinK * (1.0 - eyeK), downK = 1.0 - (skyK - 0.45) / 0.55; float coolK = smoothstep(0.55, 1.0, uRim.b / max(uRim.r, 1e-4)); reflectedLight.indirectDiffuse *= mix(vec3(1.0), vec3(1.12, 0.985, 0.90), skinS * coolK);',
+          '  float skinS = skinK * (1.0 - eyeK), downK = 1.0 - (skyK - 0.45) / 0.55; float coolK = smoothstep(0.55, 1.0, uRim.b / max(uRim.r, 1e-4)); reflectedLight.indirectDiffuse *= mix(vec3(1.0), mix(vec3(0.88, 1.03, 1.30), vec3(1.12, 0.985, 0.90), coolK), skinS); /* (in the warm light of lamps the other way round, or skin is orange) */ reflectedLight.directDiffuse *= mix(vec3(1.0), vec3(0.92, 1.02, 1.18), skinS * (1.0 - coolK)); reflectedLight.directDiffuse *= 1.0 - 0.28 * eyeK; reflectedLight.indirectDiffuse *= 1.0 - 0.22 * eyeK;',
           '  reflectedLight.indirectDiffuse += material.diffuseColor * uRim * mix(vec3(0.86, 0.80, 0.76), vec3(1.0, 0.76, 0.62), coolK) * (0.10 + 0.62 * downK * downK) * skinS; }'].join('\n'))
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= mix(1.0, 0.72, skinK); material.specularF90 = mix(0.35, 1.0, max(eyeK, vMat.y));');
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= mix(1.0, 0.72, skinK); \n#ifdef ROUND_EYE\n material.specularF90 = mix(0.35, 1.0, max(eyeK, vMat.y));\n#else\n material.specularF90 = mix(0.35, 1.0, vMat.y * (1.0 - eyeK));\n#endif');
     };
     m.customProgramCacheKey = function () { return 'gb-person'; }; RP.Through.on(m);
   }
@@ -317,7 +319,12 @@
           '#ifdef CURL',
           '  { vec2 c0 = floor(q / 0.0042), o = h3(c0 + 91.0).xy; float a = f * 7.0 + o.x * 6.28; q += vec2(cos(a), sin(a)) * 0.0011 * smoothstep(0.0, 0.3, f); furD = vec2(-sin(a), cos(a)); run = furD * 0.0016; }',
           '#endif',
-          '  float solid = smoothstep(0.0022, 0.0050, px); /* a hair thinner than a pixel is no hair but part of a mass: gaps, locks and single light hairs would only be specks */ float cell = 0.0008 * exp2(max(0.0, floor(0.5 + log2(max(px, 1e-6) * 1.55 / 0.0008)))); vec2 p = q / cell, sd = vec2(-furD.y, furD.x); float S = min(length(run) / cell * 0.62, 5.0), best = -1.0; furR = 0.5; float rim = (vMat.y - 0.5) * 0.04 + (lock(q / 0.0045 + 31.0) - 0.5) * 0.005 + (lock(q / 0.0017 + 57.0) - 0.5) * 0.0025, inside = 1.02 * smoothstep(-0.0035, mix(0.0085, 0.0, solid), rim), cov = 0.0; if (inside <= 0.0) discard;',
+          '#ifdef CURL',
+          '  float solid = smoothstep(0.0009, 0.0021, px); /* (curls run together sooner: single ones at the outline left pinholes of sky) */',
+          '#else',
+          '  float solid = smoothstep(0.0022, 0.0050, px);',
+          '#endif',
+          '  /* a hair thinner than a pixel is no hair but part of a mass: gaps, locks and single light hairs would only be specks */ float cell = 0.0008 * exp2(max(0.0, floor(0.5 + log2(max(px, 1e-6) * 1.55 / 0.0008)))); vec2 p = q / cell, sd = vec2(-furD.y, furD.x); float S = min(length(run) / cell * 0.62, 5.0), best = -1.0; furR = 0.5; float rim = (vMat.y - 0.5) * 0.04 + (lock(q / 0.0045 + 31.0) - 0.5) * 0.005 + (lock(q / 0.0017 + 57.0) - 0.5) * 0.0025, inside = 1.02 * smoothstep(-0.0035, mix(0.0085, 0.0, solid), rim), cov = 0.0; if (inside <= 0.0) discard;',
           '#ifdef SOFT',
           '  /* (from a metre on the edge thins out by how much of a pixel is hair, not by which pixels are: those looked bitten off) */ float soft = smoothstep(0.0004, 0.0011, px), thin = mix(1.0, smoothstep(-0.0035, 0.0045, rim), soft); inside = mix(inside, 1.02, soft); float k = cell / max(px, 1e-6);',
           '#endif',
@@ -329,12 +336,18 @@
           '      cov = max(cov, clamp(0.5 + (th - abs(dot(d, sd))) * k, 0.0, 1.0));',
           '#endif',
           '      if (len > best) { best = len; furR = fract(r.z * 31.7); } } }',
-          '  if (solid > 0.0) { vec2 lq = q - run * f * 3.0; float lk = lock(lq / 0.0075) * 0.65 + lock(lq / 0.0034 + 7.0) * 0.35; if (f > 1.05 - 0.48 * solid * (1.0 - smoothstep(0.25, 0.6, lk))) discard; furR = mix(furR, clamp(0.5 + (lk - 0.5) * 2.2, 0.0, 1.0), 0.85 * solid); } furS = solid;',
+          '  float tuft = 0.0; if (solid > 0.0) { vec2 lq = q - run * f * 3.0; ',
+          '#ifdef CURL',
+          '    float lk = lock(q / 0.0105) * 0.6 + lock(q / 0.0052 + 7.0) * 0.4; if (f > 1.05 - 0.48 * solid * (1.0 - smoothstep(0.22, 0.42, lk))) discard; tuft = smoothstep(0.30, 0.78, lk) * solid;',
+          '#else',
+          '    float lk = lock(lq / 0.0075) * 0.65 + lock(lq / 0.0034 + 7.0) * 0.35; if (f > 1.05 - 0.48 * solid * (1.0 - smoothstep(0.25, 0.6, lk))) discard;',
+          '#endif',
+          '    furR = mix(furR, clamp(0.5 + (lk - 0.5) * 2.2, 0.0, 1.0), 0.85 * solid); } furS = solid;',
           '  if (best < 0.0) discard;',
           '#ifdef SOFT',
           '  diffuseColor.a = clamp(cov * thin + (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) * 0.3 * step(0.02, 1.0 - cov * thin), 0.0, 1.0); if (diffuseColor.a < 0.12) discard;',
           '#endif',
-          '  float pale = smoothstep(0.12, 0.45, dot(diffuseColor.rgb, vec3(0.333))); diffuseColor.rgb *= mix((0.30 + 0.75 * f) * (0.70 + 0.75 * furR), (0.46 + 0.34 * f) * (0.72 + 0.50 * furR), pale); hairC = diffuseColor.rgb; }'].join('\n'))
+          '  float pale = smoothstep(0.12, 0.45, dot(diffuseColor.rgb, vec3(0.333))); diffuseColor.rgb *= mix((0.30 + 0.75 * f) * (0.70 + 0.75 * furR), (0.46 + 0.34 * f) * (0.72 + 0.50 * furR), pale); diffuseColor.rgb = diffuseColor.rgb * (1.0 - 0.35 * solid * (1.0 - tuft) * float(LEN0 > 0.7)) + vec3(0.020, 0.0165, 0.014) * tuft * (0.4 + 0.6 * f); hairC = diffuseColor.rgb; }'].join('\n'))
         .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = -dFdx(vViewPosition), py = -dFdy(vViewPosition); vec2 ux = dFdx(vUv), uy = dFdy(vUv); float dt = ux.x * uy.y - ux.y * uy.x; dt = abs(dt) < 1e-14 ? 1e-14 : dt; vec3 pu = (px * uy.y - py * ux.y) / dt, pv = (py * ux.x - px * uy.x) / dt; hairT = normalize(pu * furD.x + pv * furD.y + vec3(1e-7)); vec3 dn = (viewMatrix * vec4(0.0, -1.0, 0.0, 0.0)).xyz; dn -= normal * dot(dn, normal); hairT = normalize(mix(hairT, dn / max(length(dn), 0.2), 0.85 * furS)); hairT = normalize(hairT + normal * (0.35 + (furR - 0.5) * 0.4)); normal = normalize(normal + hairT * (furR - 0.5) * 0.5); }')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
     };
