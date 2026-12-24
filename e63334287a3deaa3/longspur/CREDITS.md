@@ -24,10 +24,11 @@ by BlueMesh (https://sketchfab.com/VapTor) licensed under CC-BY-4.0 (http://crea
 
 What was changed, all by `tools/horse/` (its README says how to run it): only the body was kept (not the model's
 strand hair or its eye spheres); the heavy draft horse was reshaped into a lighter riding horse (finer legs, smaller
-hooves and head, a lighter neck, the leg feathers trimmed, the hanging lower lip closed) and scaled to 1.66 m at the
-withers; it was given this game's own skeleton of 38 joints and new skin weights; its colour picture was turned into a
-picture of how light the hair is, so the game can colour five coats and their markings itself; eyes, a tail dock, and a
-mane, forelock and tail made of hair cards were added; two lower-detail copies and a half-size copy of the pictures were
+hooves and head, a lighter neck, the leg feathers trimmed, the hanging lower lip closed), its head was reshaped (a
+shallower muzzle, a rounder jaw with the throat tucked up behind it, a narrower face, longer ears, and the eye sockets
+rebuilt so that the lids lie on the eyes) and it was scaled to 1.66 m at the withers; it was given this game's own skeleton of 38 joints and new skin weights; its colour picture was turned into a
+picture of how light the hair is, so the game can colour five coats and their markings itself; eyes that can shut, a
+tail dock, and a mane, forelock, eyelashes and tail made of hair cards were added; two lower-detail copies and a half-size copy of the pictures were
 made. The saddle, bridle, the dark under its hooves and the way the horse moves are made in code for this game.
 
 The model's files were taken from a public copy on GitHub (github.com/yuhandemian/Web_MID_G-1, `myWebMid/models/horse/`,

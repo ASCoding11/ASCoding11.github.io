@@ -52,26 +52,33 @@ def build(body, seed=5):
     pos, idx, names, J = body['pos'], body['idx'], body['names'], body['joints']; rng = np.random.default_rng(seed); tree = cKDTree(pos); wt = body['wt']
     side = Grid(zbuf(pos, idx, [2, 1], (-0.3, 0.9), (1.2, 2.1), 0.01, 0), (-0.3, 0.9), 0.01)          # how far out the left side is, by (z, y)
     topm = Grid(zbuf(pos, idx, [0, 2], (-0.2, -0.3), (0.2, 1.3), 0.005, 1), (-0.2, -0.3), 0.005)         # how high the top is, by (x, z)
+    # the same for the skull alone. The ears lean in over the forelock, and locks laid on `topm` climbed them: leave the
+    # ear flaps out, and close the hole each leaves in the top of the head
+    ears = wt[:, names.index('earL')] + wt[:, names.index('earR')]; skull = zbuf(pos, idx[(ears[idx] < 0.5).all(1)], [0, 2], (-0.2, -0.3), (0.2, 1.3), 0.005, 1)
+    tops = Grid(ndi.grey_closing(skull, size=(19, 19)), (-0.2, -0.3), 0.005)
     P, N, U, M, Wi = [], [], [], [], []; T = []
-    def card(pts, nrm, sway, kind, col=None, flip=None, shade=None, w_at=None):
-        """pts: rows of (left point, right point) from root to tip. w_at: per row, the body point whose bones the row follows."""
+    def card(pts, nrm, sway, kind, col=None, flip=None, shade=None, w_at=None, v0=0.0, lash=None):
+        """pts: rows of (left point, right point) from root to tip. w_at: per row, the body point whose bones the row follows.
+        v0: how far down the picture the card starts (the top of each lock is painted solid, for a root that shows).
+        lash: for an eyelash, how far its lid turns when the eye shuts, as a share of 1.5 radians, for its left and
+        right edge: it is stored where a lock keeps its own random number, with kind 0.5 to mark it."""
         base = len(P); col = (2 if kind else 0) + rng.integers(0, 2) if col is None else col; fl = rng.random() < 0.5 if flip is None else flip; sh = rng.uniform(0.75, 1.0) if shade is None else shade; r = rng.random(); n = len(pts)
         for j, (a, b) in enumerate(pts):
             v = j / (n - 1)
             for k, q in enumerate((a, b)):
-                u = (col + (k if not fl else 1 - k)) / 4.0; u = u + (0.004 if (k == 0) != fl else -0.004); P.append(q); N.append(nrm[j] if np.ndim(nrm[0]) else nrm); U.append([u, v * 0.985 + 0.008]); M.append([sway[j], r, kind, sh]); Wi.append(w_at[j])
+                u = (col + (k if not fl else 1 - k)) / 4.0; u = u + (0.004 if (k == 0) != fl else -0.004); P.append(q); N.append(nrm[j] if np.ndim(nrm[0]) else nrm); U.append([u, (v0 + (1 - v0) * v) * 0.985 + 0.008]); M.append([sway[j], r, kind, sh] if lash is None else [0.0, lash[k], 0.5, sh]); Wi.append(w_at[j])
             if j: p = base + j * 2; T.extend([[p - 2, p - 1, p + 1], [p - 2, p + 1, p]])
     # ---- the crest: the top of the neck from between the ears to the withers
     ih, ic = names.index('head'), names.index('scapL'); z0, z1 = J[ic][2] - 0.02, J[ih][2] + 0.035; zs = np.arange(z1, z0, -0.004); crest = np.array([[0, topm(0.0, z), z] for z in zs]); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(crest, axis=0), axis=1))]; total = d[-1]
     at = lambda s: np.array([np.interp(s, d, crest[:, k]) for k in range(3)])
     def mane(s, L, w, off, sgn, rows=6, lean=0.0):
-        c = at(s); t = at(min(s + 0.01, total)) - at(max(s - 0.01, 0)); t /= np.linalg.norm(t); pts = []; wa = []; nr = []
+        c = at(s); t = at(min(s + 0.01, total)) - at(max(s - 0.01, 0)); t /= np.linalg.norm(t); pts = []; wa = []; nr = []; jit = rng.uniform(0.0, 0.012)      # where the lock is rooted: a little past the middle of the crest
         for j in range(rows):
             f = j / (rows - 1); dd = L * f; row = []
             for e in (-0.5, 0.5):
                 r = c + t * w * e; y = r[1] - dd + 0.006; z = r[2] - lean * dd; x = side(z, y) + off * (0.5 + f) if j else 0.0; x = max(x, 0.0) if j else 0.0
                 if j == 1: x = min(x, 0.035)                                   # over the top of the crest before it falls
-                row.append(np.array([sgn * x, y + (0.012 if j == 0 else 0), z]))
+                row.append(np.array([sgn * x if j else -sgn * jit, y + (0.003 if j == 0 else 0), z]))
             pts.append(row); mid = (row[0] + row[1]) / 2; wa.append(np.array([sgn * max(side(mid[2], mid[1]), 0.0), mid[1], mid[2]])); nr.append(np.array([sgn * 0.85, 0.5, 0.0]))
         card(pts, nr, [min(1.0, (j / (rows - 1)) ** 1.5) for j in range(rows)], 0, w_at=wa)
     # long layer down the off (right) side, a shorter one over it, and a thin short fall on the near side
@@ -79,16 +86,38 @@ def build(body, seed=5):
         f = s / total; L = (0.19 + 0.09 * np.sin(np.pi * min(f * 1.15, 1.0))) * rng.uniform(0.9, 1.08) * (1 - 0.35 * max(0, f - 0.8) / 0.2)
         mane(s, L, 0.105, 0.012, -1, lean=rng.uniform(-0.08, 0.1)); mane(min(s + 0.021, total - 0.01), L * 0.7, 0.10, 0.022, -1, lean=rng.uniform(-0.1, 0.12))
         if k % 2 == 0: mane(s + 0.01, L * 0.36, 0.11, 0.012, 1, rows=4, lean=rng.uniform(-0.1, 0.1))
-    # ---- the forelock: from the poll forward between the ears and down the forehead
-    a, b = body['bones'][ih]; fwd = (b - a) / np.linalg.norm(b - a); p0 = at(0.0)
-    for ang, L, w in ((0.0, 0.21, 0.06), (0.3, 0.17, 0.05), (-0.3, 0.18, 0.05), (0.12, 0.13, 0.055), (-0.14, 0.14, 0.05)):
-        pts = []; wa = []; rows = 6; dirn = np.array([np.sin(ang), 0, 0]) + np.array([0, 0, 1.0]) * np.cos(ang)
+    # ---- the forelock: a tuft rooted in a short strip down the middle of the poll, between the ears, lying forward down
+    # the forehead to about the eyes and swept a little to the off side. Three layers of narrow locks: the ones rooted
+    # furthest back are the longest and lie over the others, and every lock leans in toward the same tip, so the tuft
+    # narrows to a point instead of spreading like a fringe. The upper two layers are tilted, their inner edge raised off
+    # the skin, so the tuft has a side to it: laid flat, it could not be seen from beside the horse at all
+    a, b = body['bones'][ih]; fwd = (b - a) / np.linalg.norm(b - a); p0 = at(0.0); zr = J[names.index('earL')][2] - 0.035; rows = 9; tipx = -0.014
+    for k in range(22):
+        layer = k % 3; f = ((k * 0.618034 + 0.31) % 1.0) * 2 - 1; x0 = f * 0.023 + rng.uniform(-0.003, 0.003); z0 = zr + (0.030, 0.014, -0.002)[layer] + rng.uniform(-0.006, 0.006)
+        L = rng.uniform(*((0.13, 0.17), (0.19, 0.23), (0.24, 0.285))[layer]) * (1 - 0.25 * abs(f)); w = rng.uniform(0.030, 0.040); xt = tipx * L / 0.26 + f * 0.018 + rng.uniform(-0.007, 0.007); high = rng.uniform(0.7, 1.25)
+        ang = np.arctan2(xt - x0, L * fwd[2]); bend = rng.uniform(-0.12, 0.12); tilt = np.radians(rng.uniform(28, 48)) if layer else 0.0; sgn = 1.0 if f >= 0 else -1.0; pts = []; wa = []; sway = []; c = np.array([x0, 0, z0])
         for j in range(rows):
-            f = j / (rows - 1); row = []
+            t = j / (rows - 1); th = ang + bend * (t * t - 0.33); dirn = np.array([np.sin(th), 0, np.cos(th)]); acr = np.array([np.cos(th), 0, -np.sin(th)])
+            if j: c = c + dirn * (L / (rows - 1) * fwd[2])
+            # lifted where it leaves the poll, close to the skin lower down; the root itself is under the skin
+            ww = w * (1 - 0.68 * t ** 1.4); lift = (0.002, 0.0045, 0.007)[layer] + (0.004 + 0.002 * layer) * high * (1 - 0.5 * f * f) * np.exp(-((t - 0.16) / 0.12) ** 2) + 0.003 * np.sin(np.pi * t) - 0.010 * (j == 0); row = []
             for e in (-0.5, 0.5):
-                q = p0 + np.array([0, 0, -0.02]) + dirn * (L * f) + np.array([np.cos(ang), 0, -np.sin(ang)]) * w * e * (1 - 0.3 * f); q[1] = topm(q[0], q[2], p0[1]) + 0.007 + 0.012 * np.sin(np.pi * f) + (0.008 if j == 0 else 0); row.append(q)
-            pts.append(row); wa.append((row[0] + row[1]) / 2)
-        card(pts, np.array([0, 0.8, 0.6]), [0.6 * (j / (rows - 1)) ** 1.5 for j in range(rows)], 0, w_at=wa)
+                q = c + acr * ww * e * np.cos(tilt); q[1] = tops(q[0], q[2], p0[1]) + lift + ww * np.sin(tilt) * (0.5 - e * sgn) * min(1.0, j / 1.5); row.append(q)
+            pts.append(row); wa.append((row[0] + row[1]) / 2); sway.append(0.5 * t ** 1.5)
+        card(pts, np.array([0, 0.8, 0.6]), sway, 0, shade=rng.uniform(0.7, 0.8) if layer == 0 else rng.uniform(0.82, 0.95), w_at=wa, v0=0.15)
+    # ---- eyelashes: a short thick fringe along each upper lid, pointing out and down over the eye
+    for e in body['balls']:
+        rim, c, n, ea, eb = e['rim'], e['c'], e['n'], e['a'], e['b']; cm = rim.mean(0); ph = np.arctan2((rim - cm) @ eb, (rim - cm) @ ea); o = np.argsort(ph); ph, rim = ph[o], rim[o]
+        edge = lambda t: np.array([np.interp(t, ph, rim[:, k]) for k in range(3)]); ts = np.linspace(np.radians(14), np.radians(168), 9); turn = lambda t: float(np.interp(t, ph, e['rim_up'][o])) / 1.5
+        for k in range(len(ts) - 1):
+            pts = []
+            for j, (out, drop) in enumerate(((0.0, 0.0), (0.55, 0.12), (1.0, 0.42))):
+                row = []
+                for t in (ts[k], ts[k + 1]):
+                    r0 = edge(t); mid = np.sin(np.pi * (t - ts[0]) / (ts[-1] - ts[0])); ln = 0.004 + 0.009 * mid ** 0.7; rad = r0 - cm; rad /= np.linalg.norm(rad)
+                    row.append(r0 + (n * 0.62 + rad * 0.12) * ln * out - eb * ln * (0.55 * out + drop) + n * 0.0006)
+                pts.append(row)
+            card(pts, n * 0.9 + eb * 0.3, [0.0, 0.0, 0.0], 0, shade=0.5, w_at=[(r[0] + r[1]) / 2 for r in pts], lash=(turn(ts[k]), turn(ts[k + 1])))
     n_mane = len(P)
     # ---- the tail: locks hung round the dock
     chain = np.array([J[names.index(n)] for n in ('tail1', 'tail2', 'tail3', 'tail4', 'tail5')] + [body['bones'][names.index('tail5')][1]]); dk = chain[:3]
