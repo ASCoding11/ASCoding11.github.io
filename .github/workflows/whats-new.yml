@@ -1,7 +1,7 @@
 # Every pull request that changes something players can see must add a What's new entry as its own file,
 # e63334287a3deaa3/news/<name>.json (see e63334287a3deaa3/news/README.md and CLAUDE.md). The entry gets its version
 # and date when it is merged (whats-new-publish.yml), so pull requests never edit the same lines of news.js.
-# Changes to only docs (README, CLAUDE.md, .github) pass without one, and a pull request labelled "no-news" skips
+# Changes to only docs (README, CLAUDE.md, _docs, .github) pass without one, and a pull request labelled "no-news" skips
 # the check.
 name: What's new entry
 on:
@@ -19,7 +19,7 @@ jobs:
           base="${{ github.event.pull_request.base.sha }}"
           files="$(git diff --name-only "$base"...HEAD)"
           echo "$files"
-          visible="$(echo "$files" | grep -vE '^(README\.md|CLAUDE\.md|\.github/)' || true)"
+          visible="$(echo "$files" | grep -vE '^(README\.md|CLAUDE\.md|_docs/|\.github/)' || true)"
           if [ -z "$visible" ]; then echo "Docs only: no entry needed."; exit 0; fi
           if git diff "$base"...HEAD -- e63334287a3deaa3/news.js | grep -qE "^\+\s*\{date: '"; then
             echo "::error file=e63334287a3deaa3/news.js::Don't add entries to news.js directly: it makes open pull requests conflict. Put the entry in its own file in e63334287a3deaa3/news/ instead (see the README there); it is added to news.js with its version and date when this is merged."

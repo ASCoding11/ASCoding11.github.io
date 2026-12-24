@@ -48,6 +48,7 @@
     else if (m === 'count' && M.phase !== 'menu' && !document.pointerLockElement) G.relock();
     if (f) f();
   }
+  G.howtoDraw = draw;
   G.howtoOff = () => { after = null; if (mode === 'solo') { mode = ''; hide(); } else close(); };      // (the match it belonged to is gone)
   const press = e => {
     if (!mode) return;

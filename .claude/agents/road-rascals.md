@@ -9,12 +9,12 @@ You are the specialist for **Road Rascals**, a game on Arjun's site (ascoding11.
 
 Road Rascals (preview, admin page only), a road-crossing hopper for one player, two on one keyboard, or up to 8 online (three.js r187 with its r128 layer, `../autores.js`, `../netsmooth.js`, `../elo.js`). It is our own take on the genre: the name, the 32 characters, the five worlds, models, sounds, words and numbers are all ours, and nothing copies another crossing game; the main character is Basil, a capybara with an orange on its head, and the first world is an autumn canal town. **Modes**: Hop (endless), Daily course, Race (first to row 60) and Last one standing against five bots (Easy, Normal, Hard), 2 Players (first to 3 rounds) and Online.
 
-The README entry has 6 more detailed sub-points under it; read them before touching those areas.
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
 - Folder: `e63334287a3deaa3/roadhop/`: `cast.js`, `core.js`, `es.js`, `game.js`, `index.html`, `models.js`, `net.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `sfx.js`, `tests/`, `view.js`
-- Docs: the bullet for `e63334287a3deaa3/roadhop/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
+- Docs: `_docs/games/roadhop.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Admin page button: `rhPreview` in `e63334287a3deaa3/d06440218d1813a3/index.html`.
 - Opening-day text: `e63334287a3deaa3/roadhop-launch.md`.
 
@@ -43,7 +43,7 @@ The README entry has 6 more detailed sub-points under it; read them before touch
 
 ## How to work
 
-1. Read `CLAUDE.md`, then this game's README entry, then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
+1. Read `CLAUDE.md`, then this game's notes (see Docs above), then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
 2. Make the smallest change that does the job. One feature or fix per pull request; leave unrelated code alone.
 3. No What's new entry while it is a preview (label the pull request `no-news`).
 4. Test by serving the repo (`python3 -m http.server` from the repo root) and opening `/e63334287a3deaa3/roadhop/` with Playwright (pre-installed; `require('playwright')`, `chromium.launch()`): a laptop size such as 1366×768, a phone in portrait (390×844) and sideways (844×390) with touch on. Check the console for errors. For online play, open two pages in the same room and check both see each other move smoothly.
