@@ -161,4 +161,30 @@
       // the theatre's long banners
       if (FREE) [[139.6, 1.5], [134.15, 2.4], [128.7, 1.5]].forEach(function (b, i) { H.scr([-291.6, b[0] + b[1] / 2, -291.6, b[0] - b[1] / 2], 8.2, 14.2, { kind: 'poster', ads: [['duchess', 'baritone', 'duchess'][i]], off: 0.12, rim: 0.05, k: 0.8 }); });
     } });
+
+  // ------------------------------------------------------------------ Eighth Avenue, 45th to 46th Street: a whole block of old houses came down here and a tower is to stand here one day. Until then: a fence of
+  // painted plywood full of posters, gates of wire, huts on top of each other, a digger, heaps of earth. The three small houses at the south stayed
+  S('w8Ply', { kind: 0, tex: 'stucco', wall: '#2c4a3a', jw: 1.22, jh: 0, rough: 0.85, grit: 0.6 }); S('w8PlyB', { kind: 0, tex: 'stucco', wall: '#8a7a5c', rough: 0.9 }); S('w8Dig', { kind: 0, tex: 'stucco', wall: '#c98d1e', rough: 0.55 }); S('w8Rub', { kind: 0, tex: 'stucco', wall: '#1c1c1d', rough: 0.9 }); S('w8Hut', { kind: 0, tex: 'stucco', wall: '#8d9296', jw: 0.3, jh: 0, rough: 0.6 }); S('w8Hut2', { kind: 0, tex: 'stucco', wall: '#33567a', jw: 0.3, jh: 0, rough: 0.6 }); S('w8Earth', { kind: 0, tex: 'stucco', wall: '#6b5844', rough: 1, grit: 1 }); S('w8Net', { kind: 0, tex: 'stucco', wall: '#9aa0a2', rough: 0.5, metal: 0.4 });
+  // the fence, from corner to corner; g: a gate of wire instead of boards
+  var FENCE = [[-200.4, -76, -223, -76], [-223, -76, -230.5, -76, 1], [-230.5, -76, -261.4, -76], [-261.4, -76, -261.4, -44.8], [-261.4, -26.6, -261.4, -17.2], [-261.4, -17.2, -221, -17.2], [-221, -17.2, -213.5, -17.2, 1], [-213.5, -17.2, -191.4, -17.2]];
+  L.add('lot46', { local: true, x: -230, z: -50, near: 170, high: 9, cut: [],
+    shell: function (k) {
+      FENCE.forEach(function (f, n) {
+        var dx = f[2] - f[0], dz = f[3] - f[1], l = Math.hypot(dx, dz), a = Math.atan2(-dz, dx), x = (f[0] + f[2]) / 2, z = (f[1] + f[3]) / 2, i, q, m; k.solid(x, z, l / 2, 0.1, 0, 2.5, a); k.at(x, z, a);
+        if (f[4]) { [-l / 2, 0, l / 2].forEach(function (u) { k.box(u, 0, 0.09, 0.09, 0, 2.5, 'w8Net', { plain: true }); }); [0.2, 1.3, 2.4].forEach(function (y) { k.box(0, 0, l, 0.05, y, y + 0.05, 'w8Net', { plain: true, under: true }); }); for (i = 1; i < l / 0.25; i++) k.box(-l / 2 + i * 0.25, 0, 0.015, 0.015, 0.2, 2.4, 'w8Net', { plain: true }); }
+        else { k.box(0, 0, l, 0.08, 0.02, 2.44, 'w8Ply', { plain: true, top: 'w8PlyB' }); k.box(0, 0.02, l, 0.16, 2.44, 2.53, 'w8PlyB', { plain: true, under: true }); }
+        k.at(); if (f[4]) return;
+        // posters in rows, as the men with the glue pot leave them: the same one four times, then the next
+        m = Math.floor((l - 2) / 1.3); for (i = 0; i < m; i++) { if (i % 9 > 6) continue; q = 1.4 + i * 1.3; var ux = dx / l, uz = dz / l, P = [f[0] + ux * q, f[1] + uz * q, f[0] + ux * (q + 1.16), f[1] + uz * (q + 1.16)]; H.scr(P, 0.5, 2.24, { kind: 'poster', ads: [['moose', 'chowder', 'knock', 'gold', 'automat'][(Math.floor(i / 9) + n) % 5]], off: 0.06, rim: 0, k: 0.55 }); }
+      });
+      // huts on top of each other, a stair up
+      [[-212, -40, 0, 'w8Hut'], [-212, -40, 2.7, 'w8Hut2'], [-212, -36.6, 0, 'w8Hut2']].forEach(function (c) { k.box(c[0], c[1], 9, 2.8, c[2] + 0.12, c[2] + 2.7, c[3], { plain: true, under: true }); [-2.6, 0, 2.6].forEach(function (u) { k.box(c[0] + u, c[1] - 1.42, 1.2, 0.05, c[2] + 1.1, c[2] + 2, 'tsDark', { plain: true }); }); }); k.solid(-212, -38.4, 4.5, 3.2, 0, 5.4, 0);
+      // the digger, its arm up
+      k.at(-238, -60, 0.5); [-1.1, 1.1].forEach(function (z) { k.box(0, z, 4, 0.6, 0.1, 0.95, 'w8Rub', { plain: true }); }); k.box(-0.3, 0, 3.2, 2.5, 1.1, 2.1, 'w8Dig', { plain: true, under: true }); k.box(-1.6, 0, 0.9, 2.3, 2.1, 2.5, 'w8Dig', { plain: true }); k.box(0.6, -0.75, 1.5, 1, 2.1, 3.3, 'tsDark', { plain: true, top: 'w8Dig' }); k.tube([[1.1, 1.9, 0.3], [3.4, 5, 0.3], [6, 4.6, 0.3]], 0.24, 6, 'w8Dig'); k.tube([[5.7, 5, 0.3], [6.5, 2, 0.3]], 0.17, 6, 'w8Dig'); k.box(6.4, 0.3, 0.9, 1.1, 1.1, 2, 'w8Rub', { plain: true, under: true }); k.solid(-0.2, 0, 2.1, 1.4, 0, 3.2, 0); k.at();
+      // heaps, pipes, blocks of concrete
+      [[-248, -66, 5, 2.4], [-243, -70, 3.6, 1.6], [-224, -58, 4, 1.7], [-222, -30, 3.4, 1.4]].forEach(function (h, n) { k.lathe(h[0], h[1], [[h[2], 0.02], [h[2] * 0.72, h[3] * 0.4], [h[2] * 0.36, h[3] * 0.85], [0, h[3]]], 9, 'w8Earth', { a0: n, a1: n + 2 * PI }); k.solid(h[0], h[1], h[2] * 0.6, h[2] * 0.6, 0, h[3] * 0.6, 0.4); }); for (var i = 0; i < 5; i++) k.box(-230 + i * 1.7, -24, 1.5, 0.8, 0.05, 0.85, 'tsConcP', { plain: true }); k.solid(-226.6, -24, 4.2, 0.4, 0, 0.85, 0);
+    }
+  });
+  H.late([L.by.lot46]);
+  L.ts.halve(['worldwide'], 2);
 })();

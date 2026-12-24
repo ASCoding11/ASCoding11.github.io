@@ -1,0 +1,3 @@
+// the always-there landmarks by weight (triangles of their shells), with their height and place: node tests/play.js $S/tools/heavy.js
+const r = await ev(() => { const L = RP.Landmarks; return L.list.filter((o) => !o.local).map((o) => { let w; try { w = L.weigh(o); } catch (e) { return [o.id, -1, 0, 0, 0]; } let top = 0; (w.solids || []).forEach((s) => { top = Math.max(top, s.y1 || 0); }); return [o.id, Math.round(w.shell), Math.round(o.x || 0), Math.round(o.z || 0), Math.round(top), o.near || 0]; }); });
+r.sort((a, b) => b[1] - a[1]); let sum = 0; r.forEach((l) => { sum += l[1]; }); log('all ' + r.length + ' ' + sum); let acc = 0; r.slice(0, +(process.env.N || 90)).forEach((l) => { acc += l[1]; log(l.join(' ') + '  ' + Math.round(acc / 1000) + 'k'); });

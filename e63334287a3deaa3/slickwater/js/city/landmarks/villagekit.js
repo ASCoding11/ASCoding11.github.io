@@ -67,10 +67,12 @@
   V.inside = function (P, x, z) { var r = false, n = P.length / 2, i, j; for (i = 0, j = n - 1; i < n; j = i++) { var a = P[i * 2 + 1], b = P[j * 2 + 1]; if (a > z !== b > z && x < (P[j * 2] - P[i * 2]) * (z - a) / (b - a) + P[i * 2]) r = !r; } return r; };
   V.first = L.list.length; V.mine = function (o) { return !!o.hard; };
   V.harden = function () { var l = L.list.slice(V.first); (L.before = L.before || []).push(function () { l.forEach(function (o) { if (!o.shell || !(o.cut && o.cut.length || o.id === 'squareBacks')) return; var f = o.shell; o.hard = true; o.shell = function (k) { var p = k.prism, b = k.box; k.prism = function (P, y0, y1) { if (y1 - y0 > 1.5) V.hard(this, P, y0, y1); return p.apply(this, arguments); }; k.box = function (x, z, w, d, y0, y1, s, q) { if (w > 3 && d > 3 && y1 - y0 > 2) { var c = Math.cos(q && q.yaw || 0), e = Math.sin(q && q.yaw || 0), h = function (i, j) { return [x + i * w / 2 * c + j * d / 2 * e, z - i * w / 2 * e + j * d / 2 * c]; }; V.hard(this, [].concat(h(-1, -1), h(1, -1), h(1, 1), h(-1, 1)), y0, y1); } return b.apply(this, arguments); }; try { return f(k); } finally { o.hit = k.solids; k.prism = p; k.box = b; } }; }); }); };
+  V.parapet = function (k, P, y, h, s, t) { t = t || 0.35; k.cornice(P, y, [[0, 0], [0, h], [-t, h], [-t, 0]], s); };   // (flush with the wall: k.parapet stands 6 cm out with nothing under it, and from the street the sky shows through)
   V.body = function (k, P, H, o) {
     o = o || {}; P = L.wound(P); if (o.hard !== false) V.hard(k, P, 0, H); var n = P.length / 2, i, f = o.fronts || [];
     for (i = 0; i < n; i++) { if (f.indexOf(i) >= 0) continue; var j = (i + 1) % n, back = (o.rear || []).indexOf(i) >= 0; k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], 0, H, back ? o.rearS || 'vRear' : o.s || 'vParty', back ? { b: 4 } : null); }
-    k.cap(P, H, o.roof || 'vTar'); if (o.par !== 0) k.parapet(P, H, o.par || 0.7, o.s || 'vParty', 0.3); (o.top || []).forEach(function (t) { k.box(t[0], t[1], t[2], t[3], H, H + t[4], t[6] || o.s || 'vParty', { yaw: t[5] || 0, plain: true, top: 'vTar' });
+    k.cap(P, H, o.roof || 'vTar'); if (o.par !== 0) V.parapet(k, P, H, o.par || 0.7, o.s || 'vParty', 0.3);
+    (o.top || []).forEach(function (t) { k.box(t[0], t[1], t[2], t[3], H, H + t[4], t[6] || o.s || 'vParty', { yaw: t[5] || 0, plain: true, top: 'vTar' });
       if (o.hard !== false) { var m = k.m || [0, 0, 1, 0, 0]; k.solid(m[0] + t[0] * m[2] + t[1] * m[3], m[1] - t[0] * m[3] + t[1] * m[2], t[2] / 2, t[3] / 2, H + m[4] - 0.3, H + m[4] + t[4], (t[5] || 0) + Math.atan2(m[3], m[2])); }   // (a house on the roof is as solid as the one under it)
     }); return P;
   };

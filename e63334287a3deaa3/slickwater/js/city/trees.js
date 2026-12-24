@@ -227,8 +227,7 @@
       else if (hh(x, z, 7) < 0.4) for (var n = 0; n < 4; n++) S.add('tuft', x + (hh(x, z, 30 + n) - 0.5) * 1.1, y + 0.01, z + (hh(x, z, 40 + n) - 0.5) * 1.1, n * 2.1, 0.45 + 0.4 * hh(x, z, 50 + n));
     }
     if (RP.Park) RP.Park.trees(t, S);
-    if (RP.Medians) RP.Medians.tile(t, S);
-    P.put('tree ' + t.k, S); P.farPut(t.k, S);
+    P.put('tree ' + t.k, S); P.farPut(t.k, S); if (RP.Medians) RP.Medians.put(t);
   }
   // the pit: earth a little below the paving in a rim of steel or stone, and its guard: low iron hoops, or rails with pickets
   function pits() {
@@ -252,5 +251,5 @@
   F.jobs = function (grown) { var l = F.plants(); return (grown ? [function () { grown.forEach(function (m) { m.o.levels = m.o.levels.map(function (a) { return a.map(function (g) { return [P.leaf, g]; }); }); P.model(m.name, m.o); }); }] : l).concat([pits]); };
   F.wideSun = P.wideSun;   // (render.js calls it when the sun's wide shadow map moves)
   F.grow = grow; F.Crown = Crown; F.wood = wood; F.bush = bush; F.hash = hh;
-  F.init = function () { P.farU.uLine.value = LINES[RP.R.qname][3]; RP.City.on('tile', tile); RP.City.on('drop', function (t) { P.drop('tree ' + t.k); P.farDrop(t.k); }); };
+  F.init = function () { P.farU.uLine.value = LINES[RP.R.qname][3]; RP.City.on('tile', tile); RP.City.on('drop', function (t) { P.drop('tree ' + t.k); P.drop('mid ' + t.k); P.farDrop(t.k); }); };
 })();

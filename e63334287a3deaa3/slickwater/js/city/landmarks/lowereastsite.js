@@ -44,7 +44,7 @@
 
   // ------------------------------------------------------------------ 165 Essex Street, beside the car park: a public transit building without a shop or a window to speak of. Steps of the
   // roof from the laser scan, the pale wall and two tall dark openings on Essex Street from the government's aerial photos; what the openings are filled with is a guess
-  S('lsTr', { kind: 0, tex: 'brickbuff', wall: '#989184', grit: 1 }); S('lsTrB', { kind: 0, tex: 'brickbuff', wall: '#7f796d', grit: 1.3 }); S('lsLouv', { kind: 2, bay: 0, fh: 0.22, h: 0.07, mw: 0, tex: 'stucco', wall: '#3d4344', sp: '#24292a', e: 0, rough: 0.6, grit: 0.5 }); S('lsCap', { kind: 0, tex: 'stone', wall: '#a9a294', rough: 0.9 });
+  S('lsEnam', { kind: 0, tex: 'stucco', wall: '#54707c', rough: 0.5 }); S('lsTr', { kind: 0, tex: 'brickbuff', wall: '#989184', grit: 1 }); S('lsTrB', { kind: 0, tex: 'brickbuff', wall: '#7f796d', grit: 1.3 }); S('lsLouv', { kind: 2, bay: 0, fh: 0.22, h: 0.07, mw: 0, tex: 'stucco', wall: '#3d4344', sp: '#24292a', e: 0, rough: 0.6, grit: 0.5 }); S('lsCap', { kind: 0, tex: 'stone', wall: '#a9a294', rough: 0.9 });
   var TL = [1840, 3593.1, 1867.1, 3589.5, 1869.2, 3605.4, 1842.1, 3608.9], TH = [1843.3, 3596.4, 1859.5, 3594.3, 1859.2, 3590.6, 1867.1, 3589.5, 1869.2, 3605.4, 1856.5, 3607, 1855.9, 3603.5, 1851.9, 3604, 1852.3, 3607.6, 1844.9, 3608.5], TA = [1869.2, 3605.4], TB = [1867.1, 3589.5];
   L.add('leEssex165', { local: true, x: 1853.5, z: 3600.7, near: 60, high: 10, cut: [[1853.5, 3600.7, 0.8]], outline: TL, shell: function (k) {
     [[TL, 0, 7], [TH, 6.8, 10.7]].forEach(function (q) { var P = L.wound(q[0]); k.at(); V.hard(k, P, q[1], q[2]); k.prism(P, q[1], q[2], 'lsTrB', { top: 'vTar' }); k.parapet(P, q[2], 0.5, 'lsTrB', 0.3); });
@@ -52,6 +52,10 @@
   }, detail: function (k) {
     var f = V.front(k, TA, TB), i; V.slab(k, -0.05, f + 0.05, 10.95, 11.3, 0.3, 'lsCap', { under: true }); V.slab(k, 0, f, 8.1, 8.35, 0.22, 'lsCap', { under: true });
     [0.27, 0.73].forEach(function (u) { var x = f * u; [-1, 1].forEach(function (e) { V.slab(k, x + e * 1.85 - 0.16, x + e * 1.85 + 0.16, 0, 6.6, 0.24, 'lsCap'); }); V.slab(k, x - 2, x + 2, 6.6, 7, 0.26, 'lsCap', { under: true }); V.slab(k, x - 1.7, x + 1.7, 3.3, 3.55, 0.2, 'lsFrame', { under: true }); V.stroke(k, x, 0.1, x, 3.3, 0.06, 0.18, 'vBlack'); });
+    // the doorway: stepped limestone, its name cut into it, a barred door the blue of old enamel (photograph: Substation 409 NYC a)
+    var c = f / 2; V.slab(k, c - 1.55, c + 1.55, 0, 3.5, 0.22, 'lsCap'); V.slab(k, c - 1.2, c + 1.2, 3.5, 4.3, 0.22, 'lsCap'); V.slab(k, c - 0.42, c + 0.42, 4.3, 5.4, 0.22, 'lsCap'); for (i = 0; i < 5; i++) V.disc(k, c, 4.5 + i * 0.19, 0.12, 0.235, 'lsTrB', 4);
+    V.text(k, 'CITY OF NEW YORK', c, 3.82, 0.15, 0.24, 'lsTrB', { w: 1.3 }); V.text(k, 'STANTON', c, 3.38, 0.24, 0.24, 'lsTrB', { w: 1.3 }); V.text(k, 'SUBSTATION', c, 2.98, 0.24, 0.24, 'lsTrB', { w: 1.3 });
+    k.quad([c - 0.85, 0.1, 0.235], [c + 0.85, 0.1, 0.235], [c + 0.85, 2.75, 0.235], [c - 0.85, 2.75, 0.235], 'lsEnam', P0); for (i = 0; i < 9; i++) V.stroke(k, c - 0.8 + i * 0.2, 0.12, c - 0.8 + i * 0.2, 2.72, 0.025, 0.28, 'lsPost'); V.stroke(k, c - 0.85, 1.4, c + 0.85, 1.4, 0.04, 0.285, 'lsPost');
     V.slab(k, 0, f, 0, 0.6, 0.18, 'lsCap'); for (i = 0; i < 3; i++) V.slab(k, f * (0.02 + i * 0.44), f * (0.02 + i * 0.44) + 1.3, 0.6, 10.95, 0.17, 'lsTr');
   } });
 })();

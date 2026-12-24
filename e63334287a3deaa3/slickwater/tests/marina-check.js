@@ -14,3 +14,13 @@ ok('a helicopter on both pads', r.at.every(p => r.air.some(q => Math.hypot(q[0] 
 // nothing of the river's walk (trees, railing) on the heliport's deck
 const deck = await ev(async () => { const o = RP.Sets.get('heliport'); await RP.Game.go({ x: 1375, y: 0.2, z: 6440, yaw: 0 }); for (let k = 0; k < 400 && (k < 90 || RP.Riverside.busy); k++) { __RP__.sim(0.5); await new Promise(r => setTimeout(r, 12)); } const c = Math.cos(o.yaw), s = Math.sin(o.yaw), l = []; for (const k in RP.Riverside.tiles) RP.Riverside.tiles[k].put.forEach(p => { const x = p[1] - o.x, z = p[2] - o.z, u = x * c - z * s, v = x * s + z * c; if (u > -44 && u < 59 && v > -90 && v < 32 && (v > 3 || u > -4 && u < 27)) l.push([p[0], u | 0, v | 0].join()); }); return l; });
 ok('the heliport is kept clear of the walk\'s things ' + deck.slice(0, 4).join(' '), !deck.length);
+
+// the heliport at East 34th Street: walked in by the gate from the car park, across to the edge and out at its south end; two helicopters on the tarmac; no tree, no bench of the river walk on it
+const p34 = await ev(async () => {
+  const o = RP.Sets.get('pads34'), W = RP.W; await RP.Game.go({ x: 1814, y: 0.2, z: 908, yaw: 0 }); for (let k = 0; k < 160; k++) { __RP__.sim(0.1); await new Promise(r => setTimeout(r, 12)); }
+  const p = new THREE.Vector3(1814, 0.2, 908), left = []; for (const e of [[1814.4, 916], [1820.5, 930], [1825.5, 947], [1833, 968], [1843, 983], [1853.6, 996.5], [1856.4, 1003]]) { let d = 9; for (let i = 0; i < 700 && d > 0.3; i++) { const dx = e[0] - p.x, dz = e[1] - p.z; d = Math.hypot(dx, dz); if (d > 0.3) W.move(p, dx / d * 0.15, dz / d * 0.15, 0.35, 1.8, 0.45); } left.push(+d.toFixed(1)); }
+  const air = RP.Vehicles.list.filter(v => v.ty.air && Math.hypot(v.pos.x - o.x, v.pos.z - o.z) < 60).map(v => [Math.round(v.pos.x), +v.pos.y.toFixed(2), Math.round(v.pos.z)]);
+  const inn = (x, z) => x > 1822 && x < 1839 && z > 918 && z < 952, on = []; for (const k in RP.City.tiles) { const t = RP.City.tiles[k]; for (const j in t.props) { const B = t.props[j]; for (let q = 0; q < B.length; q += 6) if (inn(B[q], B[q + 2])) on.push(j); } } for (const k in RP.Riverside.tiles) RP.Riverside.tiles[k].put.forEach(q => { if (inn(q[1], q[2])) on.push(q[0]); });
+  return { left, air, on, pic: RP.Yard.picId.pads34 != null };
+});
+log(JSON.stringify(p34)); ok('East 34th: in by one gate, along the pads, out by the other', p34.left.every(d => d < 0.4)); ok('East 34th: two helicopters stand there', p34.air.length === 2 && p34.air.every(a => a[1] > 0 && a[1] < 1.6)); ok('East 34th: no tree nor bench on the tarmac ' + p34.on.slice(0, 4), !p34.on.length && p34.pic);

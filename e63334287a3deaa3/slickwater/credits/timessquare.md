@@ -278,3 +278,62 @@ blocks along the kerbs. Guessed: what lies behind the tower's tall doorways, its
 - New Victory Theater (48296064687).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
 - Nomura Holdings - NYC (55283758308).jpg (ajay_suresh, CC BY 4.0)
 - W 42 St Dec 2021 05.jpg, 17.jpg (Epicgenius, CC BY-SA 4.0)
+
+## The theatre streets, 44th to 52nd, compared with photographs (December 2026)
+
+Every playhouse of 44th to 49th and 52nd Street that stands by itself now has a front of its own (`js/city/landmarks/playhouses.js`): wall colour, bays, arches, balconies, cornices, canopy and hanging sign,
+drawn by eye next to these pictures. Names, shows and posters are invented. Heights come from the City's data, everything finer is judged by eye, so a ledge may sit a metre off. The hanging signs are built of raised letters
+and are plainer than the real ones. Still general: the old playhouse of 51st Street, the houses inside newer towers, the row west of Ninth Avenue and the annex on 48th. The cleared block on Eighth Avenue, 45th to 46th, has a
+builders' fence, huts, a digger and earth; what lies behind the fence is made up. Nothing was copied out of a picture.
+
+- 45th St theatres NYC.JPG (Andreas Praefcke, GFDL)
+- AA 1913 pl 961.jpg (Unnamed author, Public domain)
+- About 150 in line for the 20 lotto tickets for The Book of Mormon Musical..jpg (Andrew Hyde, CC BY 2.0)
+- Al Hirschfeld Theatre - Moulin Rouge (48296061427).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- Ambassador Theatre - Chicago (48296059772).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- August Wilson (Virginia) Theatre NYC 2003.jpg (Photo: Andreas Praefcke, GFDL)
+- August Wilson Theatre (52302250226).jpg (ajay_suresh, CC BY 2.0)
+- A great day in Manhattan, NYC. (2954276065).jpg (Jazz Guy from New Jersey, United States, CC BY 2.0)
+- A great day in Manhattan, NYC. (2955177576).jpg (Jazz Guy from New Jersey, United States, CC BY 2.0)
+- Barrymore Theatre (52302264853).jpg (ajay_suresh, CC BY 2.0)
+- Booth Theatre (48295953591).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- Broadhurst Theater - Frankie and Johnny in the Clair de Lune (48193410426).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- Come From Away on Broadway, January 22, 2017 (35119537240).jpg (Steam Pipe Trunk Distribution Venue from Harrisburg, PA, Uni, CC BY 2.0)
+- Hayes Theater (51495253685).jpg (ajay_suresh, CC BY 2.0)
+- Hudson Theatre (52302264678).jpg (ajay_suresh, CC BY 2.0)
+- Imperial Theater - ain't too proud (48193459947).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- James Earl Jones Theater - 2025 (54816369318).jpg (ajay_suresh, CC BY 4.0)
+- John Golden Theatre - Operation Mincemeat (55282653092).jpg (Ajay Suresh, CC BY 4.0)
+- Lunt-Fontanne Theatre - Dave Chappelle (48296060697).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- Lunt Fontanne Theatre, New York City, NY.jpg (Elisa.rolle, CC BY-SA 4.0)
+- Lyceum Theatre (Broadway) 1 2023-05-17.jpeg (FASTILY, CC BY-SA 4.0)
+- Majestic Theatre (Broadway).jpg (Yair-haklai, CC BY-SA 4.0)
+- Majestic Theatre - NYC (52302522949).jpg (ajay_suresh, CC BY 2.0)
+- Music Box Theater - Front (48193460267).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- Neil Simon Theatre (48269598196).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- Rodgers Theater - Hamilton (48193460677).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- Samuel J. Friedman Theatre - The Balusters (55283572741).jpg (Ajay Suresh, CC BY 4.0)
+- St James Theatre - Frozen (48296062327).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- W 48 St Nov 2021 47.jpg (Epicgenius, CC BY-SA 4.0)
+- W 48 St Nov 2021 52.jpg (Epicgenius, CC BY-SA 4.0)
+
+The steel bollards at both ends of every plaza, the Patrol's steel barriers and the flower bed round the songwriter's statue: from the pictures of the square listed above. The rows follow the City's kerb lines; how far
+apart the posts stand, and where the barriers happen to be left, is our guess.
+
+750 Seventh Avenue (the boards over the shops, the number over the door, bright metal slopes on every setback; which setbacks is the City's data, how steep is judged by eye), 165 West 46th, 33 West 46th and the old
+playhouse front on 43rd Street (its name here is invented), compared with:
+
+- 1 Bryant Park Sep 2021 50.jpg (Epicgenius, CC BY-SA 4.0)
+- 33 West 46th Street (4688640248).jpg (Tony Hisgett from Birmingham, UK, CC BY 2.0)
+- 7 Av Feb 2022 04.jpg (Epicgenius, CC BY-SA 4.0)
+- 7 Av Feb 2022 18.jpg (Epicgenius, CC BY-SA 4.0)
+- 7 Av Feb 2022 22.jpg (Epicgenius, CC BY-SA 4.0)
+- Actors Equity Building 165 W46 in 2021 jeh.jpg (Jim.henderson, CC BY 4.0)
+
+1285 Sixth Avenue (pale net, black bands, the dark row three fifths up, pillars and lobby; heights are the City's, floors counted by eye), compared with:
+
+- 1285 Avenue of the Americas.jpg (Kidfly182, CC BY-SA 4.0)
+- 1285 Avenue of the Americas 001.jpg (Kidfly182, CC BY-SA 4.0)
+- 52nd St 6th Av td 11 - 1285 Avenue of the Americas.jpg (Tdorante10, CC BY-SA 4.0)
+
+The street floors of 162 West 56th and 501 West 49th were not compared with a photograph.

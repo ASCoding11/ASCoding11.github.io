@@ -6,12 +6,15 @@ Every room of Grand Burglary is written as a Python script, lit here, once, by f
     export ROOMS=/tmp/rooms                          # a work folder outside the repo: downloads, thinned models, fonts
     python tools/rooms/surfs.py                      # surfaces (Poly Haven, and some made here) -> assets/rooms/tex/s_*, surfs.json
     python tools/rooms/props.py $ROOMS [page ...]    # scanned things listed in props.json -> assets/rooms/tex/p_*, $ROOMS/props/*.npz
+    python tools/rooms/sculpt.py $ROOMS [name ...]   # statues made from formulas (no downloads) -> assets/rooms/tex/p_statues0.*, $ROOMS/props/<name>@<stuff>.npz
+                                                     # new things are made in code like these: nothing more is downloaded (owner rule, December 2026, CLAUDE.md)
     python tools/rooms/bake.py garage --quick        # 15 s, blotchy light, for finding out where things stand
     python tools/rooms/bake.py garage                # 40 s on four processors, the real one
 
 | File | What |
 |---|---|
 | `kit.py` | what a room is built with: walls with holes, boxes, tubes, turned shapes, scanned things, lamps, windows, pictures, parts that move. Its docstring is the manual |
+| `holes.py` | finds where one can stand and there is no floor to see (a doorway between two floors, the foot of a flight): run it on a room after building it; `sill()` in `stuff.py` mends a doorway. Places outside the walls that it names can be left |
 | `stuff.py` | what many rooms have: doors, light fittings, benches, racks, books, pipes, dirt, signs |
 | `rooms/<id>.py` | one room: `make()` returns a `Room` |
 | `bake.py` | light and packing; the format is in its docstring |
@@ -58,3 +61,7 @@ Pizza, grocery, laundromat, coffee, barber, second-hand books, pharmacy, bar, an
 **A small house that stands by itself** (the Chrome Diner): `landmark: 'id', whole: [x0, x1, z0, z1, y1]` in `RP.Rooms.add`. All of the landmark inside that box gives way while the room is in, and the room brings its own outside.
 
 **The subway** (`rooms/subway.py`, `js/rooms/subway.js`) is one room for every way down in the city: `RP.Rooms.move(id, x, z, yaw)` puts it at the entrance you take, and the signs are drawn then, with that stop's name and lines. The trains are copies of the car that stands in the dark under the mezzanine, which is also the one you ride in, so its outside is baked with lamps of its own.
+
+Sitting down: `RP.Sit.down(at, yaw, back, look)` (`js/rooms/sit.js`), used by the theatre, the church, the Cellar, the Chrome Diner and the hotel's shoe-shine chair. The seat must be 0.46 m above the feet: a bar stool is too high.
+
+A hall under a vault (`rooms/concourse.py`): the sun is kept out by an unseen roof made from a room's flat ceilings, and a vault has none, so give it one: `R.roof = [(height, [(x, z), ...])]`. If no street sun may fall in by its front either, `sun: false` in `RP.Rooms.add`. The daylight is then all in the light map.

@@ -3,17 +3,16 @@
  * photographs, only looked at) and the City's heights:
  *   9-11 (1929) limestone in tall bays under a slate roof with dormers · 13 (1903) and 15 (1908) honey-coloured brick with stepped Dutch gables; 13 has a second one on Stone Street ·
  *   17 (1906) red brick striped with limestone under a pointed gable · 19 plain brick · 21-23 (1928) a club with half-timbering, a steep slate roof and a garden behind a fence.
- * Guesses: all colours but the honey brick, what stands in the shop fronts now, the club's back on Stone Street.
+ * Guesses: all colours but the honey brick, what stands in the shop fronts now, the club's street floor on Stone Street.
  * Also the walled electric substation at West Broadway and Leonard Street (tax lot and aerial photos; its height, 6.5 m, is a guess), and the brick plaza at the end of South William Street.
  */
 (function () {
   'use strict';
   var L = RP.Landmarks, V = RP.Villages, S = L.style, D = L.D, PI = Math.PI, P0 = { plain: true }, PU = { plain: true, under: true };
   function F(n, c, o) { S(n, Object.assign({ kind: 0, tex: 'stucco', wall: c, jw: 0, jh: 0, rough: 0.8 }, o)); }
-  F('swHoney', '#8b7a62', { tex: 'brickbuff' }); F('swRed', '#6f4a40', { tex: 'brick' }); F('swClub', '#6f5144', { tex: 'brick' }); F('swLime', '#aca391'); F('swGlass', '#23282c', { rough: 0.25 }); F('swWood', '#4a372a'); F('swIron', '#1d1f20'); F('swStucco', '#b9ab8e'); F('swSlate', '#5d6467', { tex: 'stucco' }); F('swFrame', '#d5ccb6'); F('swLead', '#7e868a');
+  F('swHoney', '#8b7a62', { tex: 'brickbuff' }); F('swRed', '#6f4a40', { tex: 'brick' }); F('swClub', '#5a514a', { tex: 'brickold' }); F('swLime', '#aca391'); F('swGlass', '#23282c', { rough: 0.25 }); F('swWood', '#4a372a'); F('swIron', '#1d1f20'); F('swStucco', '#b9ab8e'); F('swSlate', '#5d6467', { tex: 'stucco' }); F('swFrame', '#d5ccb6'); F('swLead', '#7e868a');
   F('swBrown', '#6a5349', { tex: 'brick' }); F('swBrownC', '#8d7a68'); F('swGrey', '#8c9294', { rough: 0.6 }); F('swGreen', '#2f4a3c'); F('swPave', '#75584d', { tex: 'brick', rough: 0.9 }); F('swAsph', '#4d4d4c', { rough: 0.95 });
   S('swBay', { kind: 1, tex: 'stone', wall: '#aea48f', bay: 4.1, fh: 3.16, w: 3.1, h: 2.35, sill: 0.62, n: 3, dep: 0.3, px: 4, py: 3, mu: '#35322d', fr: 0.05, bl: 0.2, e: 0.2, jw: 1.4, jh: 0.7 }); S('swBay0', { fh: 4.6, h: 3.5, sill: 0.5, lit: 2 }, 'swBay');
-  S('swClubB', { kind: 1, tex: 'brick', wall: '#6f5144', bay: 4.4, fh: 3.75, w: 2.6, h: 2.3, sill: 0.8, n: 3, dep: 0.25, px: 3, py: 4, mu: '#46382c', bl: 0.2, e: 0.4 });
 
   // a window of n lights with a transom at yt: glass, frame, bars; lead: diamonds in the transoms
   function lights(k, x0, x1, y0, y1, z, n, yt, s, lead) {
@@ -67,7 +66,7 @@
   var CA = [1028.4, 6214.0], CB = [1018.7, 6226.0];
   L.add('blockClub', { x: 1030, z: 6225, near: 130, local: true, cut: [[1027.7, 6225.6, 1]], shell: function (k) {
     var P = L.wound([1028.4, 6214.0, 1045.5, 6226.3, 1036.0, 6239.4, 1018.7, 6226.0]); k.hull(P, 0, 21); var b = V.front(k, CA, CB), T = -21, pr = [[0, 0], [T, 0], [T, 26.5], [-8, 31.5], [0, 20.8]], x;
-    k.at(); k.wall(1036.0, 6239.4, 1045.5, 6226.3, 0, 26.5, 'swClubB', { fl: 7 }); V.front(k, CA, CB);
+    k.at(); k.wall(1045.5, 6226.3, 1036.0, 6239.4, 0, 26.9, 'swClub', { plain: true }); V.front(k, CA, CB);
     [[-0.02, -1], [b + 0.02, 1]].forEach(function (q) { k.poly(pr.map(function (p) { return [q[0], p[1] + (p[1] > 20 ? 0.7 : 0), p[0] + (p[1] > 20 && p[0] === 0 ? 0.3 : 0)]; }), 'swClub', { n: [q[1], 0, 0] }); k.poly(pr.slice(2).map(function (p) { return [q[0] - q[1] * 0.45, p[1] + 0.7, p[0]]; }).concat([[q[0] - q[1] * 0.45, 20, 0], [q[0] - q[1] * 0.45, 24, T]]), 'swClub', { n: [-q[1], 0, 0] }); k.box(q[0] - q[1] * 0.24, 0.15, 0.5, 0.7, 0, 21.6, 'swClub', P0); k.poly([[q[0], 21.55, 0.3], [q[0], 32.2, -8], [q[0] - q[1] * 0.45, 32.2, -8], [q[0] - q[1] * 0.45, 21.55, 0.3]], 'swLime', { n: [0, 0.6, 0.8] }); });
     k.poly([[0, 20.6, 0.35], [b, 20.6, 0.35], [b, 31.5, -8], [0, 31.5, -8]], 'swSlate', { n: [0, 0.6, 0.8] }); k.poly([[0, 31.5, -8], [b, 31.5, -8], [b, 26.5, T], [0, 26.5, T]], 'swSlate', { n: [0, 0.93, -0.36] });
     k.face(0, 0, b, 0, 0, [0, 0, b, 0, b, 20.6, 0, 20.6], [rect(0.9, 3.9, 13.8, 16), rect(0.9, 3.9, 9.8, 11.6), rect(5, 9, 5.8, 8.3), rect(10, 14, 5.8, 8.3), rect(5, 9, 2.4, 4)], 'swClub', { deep: 0.25, fill: 'swGlass', rim: false });
@@ -134,4 +133,27 @@
       k.tube([[1.13 * 0.93, 2.97, 0.52], [0.5, 3.86, -0.92]], 0.03, 3, 'kiRoof'); k.tube([[0, 2.97, 0.56], [0, 3.86, -0.86]], 0.02, 3, 'kiRoof'); }
     [[-3.9, 1], [-4.2, -1.6], [3.6, 2.6]].forEach(function (t) { k.at(KX + t[0], KZ + t[1], t[0], 0.17); k.lathe(0, 0, [[0.22, 0], [0.03, 0.05], [0.03, 0.7], [0.35, 0.72], [0, 0.74]], 9, 'kiDark'); [0.7, -0.7].forEach(function (z) { k.box(0, z, 0.38, 0.38, 0.42, 0.46, 'kiDark', PU); k.box(0, z * 1.26, 0.38, 0.03, 0.46, 0.85, 'kiDark', P0); [-0.16, 0.16].forEach(function (x) { k.box(x, z, 0.03, 0.34, 0, 0.42, 'kiDark', P0); }); }); k.solid2(0, 0, 0.35, 0.35, 0, 0.75); }); k.flood = null; k.at();
   } });
+  // ------------------------------------------------------------------ 21 South William Street (1928): dark burnt brick, wine-red casements, a chimney breast and iron balconies over the alley (Commons photos of 2022 and 2009; its other side is blockClub above)
+  (function () {
+    var PL = P0;
+    S('swWine', { kind: 0, tex: 'stucco', wall: '#5e343c', rough: 0.6 }); 
+    function win(k, x, y, w, h, n, far) {   // n lights beside one another
+      if (!far) { k.quad([x - w / 2, y, 0.06], [x + w / 2, y, 0.06], [x + w / 2, y + h, 0.06], [x - w / 2, y + h, 0.06], 'winBig'); k.box(x, 0.08, w + 0.3, 0.18, y - 0.18, y, 'swLime', PL); return; }
+      for (var i = 0; i <= n; i++) k.box(x - w / 2 + i * w / n, 0.06, 0.09, 0.08, y, y + h, 'swWine', PL); [0, h > 2 ? h * 0.68 : h * 0.5, h].forEach(function (t) { k.box(x, 0.06, w + 0.09, 0.08, y + t - 0.045, y + t + 0.045, 'swWine', PL); });
+    }
+    function balcony(k, x, y) { k.box(x, 0.5, 2.2, 0.9, y - 0.1, y, 'swIron', { plain: true, under: true }); [0.95, 0.5].forEach(function (t) { k.box(x, 0.93, 2.2, 0.05, y + t, y + t + 0.05, 'swIron', PL); [-1.08, 1.08].forEach(function (q) { k.box(x + q, 0.5, 0.05, 0.9, y + t, y + t + 0.05, 'swIron', PL); }); }); for (var i = 0; i <= 10; i++) k.box(x - 1.08 + i * 0.216, 0.93, 0.025, 0.025, y, y + 1, 'swIron', PL); }
+    function fronts(k, far) {
+      var w = 16.18, f, y; V.front(k, [1040.75, 6232.85], [1045.5, 6226.3]);   // Stone Street
+      [[-0.22, 3.9], [0.22, 3.9]].forEach(function (a) { win(k, a[0] * w, 5.2, a[1], 2.3, 4, far); win(k, a[0] * w, 8.9, a[1], 2.1, 4, far); });
+      for (f = 0; f < 4; f++) { y = 12.7 + f * 3.35; [-0.32, 0.08, 0.35].forEach(function (u) { win(k, u * w, y, 1.7, 1.75, 2, far); }); win(k, -0.12 * w, y, 0.7, 1.2, 1, far); }
+      if (!far) { k.box(-0.2 * w, 0.2, 2.6, 0.4, 0, 3.3, 'swLime', PL); k.quad([-0.2 * w - 0.7, 0.05, 0.42], [-0.2 * w + 0.7, 0.05, 0.42], [-0.2 * w + 0.7, 2.6, 0.42], [-0.2 * w - 0.7, 2.6, 0.42], 'door'); k.poly([[-0.2 * w - 1.5, 3.3, 0.45], [-0.2 * w + 1.5, 3.3, 0.45], [-0.2 * w, 4.2, 0.45]], 'swLime'); k.box(0.24 * w, 0.1, 5.6, 0.2, 3.35, 3.95, 'swIron', PL); k.letters('THE CLINKER', 0.24 * w, 3.45, 0.22, 0.36, 'swLime', { r: 0.4 }); }
+      [0.1, 0.24, 0.38].forEach(function (u) { win(k, u * w, 0.6, 1.8, 2.5, 2, far); });
+      w = 21; V.front(k, [1026.87, 6232.6], [1035.04, 6239.2]);   // the alley
+      if (!far) { k.box(0.02 * w, 0.35, 1.7, 0.7, 3.4, 28.6, 'swClub'); k.box(0.02 * w, 0.35, 1.9, 0.9, 3.1, 3.4, 'swLime', { plain: true, under: true }); }
+      [1.1, 5.2, 8.9].forEach(function (q) { win(k, 0.37 * w, q, 2.6, 2.1, 3, far); win(k, -0.27 * w, q, 1.5, 1.8, 2, far); win(k, -0.42 * w, q, 0.9, 1.6, 1, far); win(k, 0.16 * w, q, 0.7, 1.2, 1, far); });
+      for (f = 0; f < 4; f++) { y = 12.4 + f * 3.35; [0.33, -0.2].forEach(function (u) { win(k, u * w, y, 1.4, 2.2, 2, far); if (far) balcony(k, u * w, y); }); [0.16, -0.1, -0.4].forEach(function (u) { if (f < 3 || u > -0.3) win(k, u * w, y + 0.5, 0.75, 1.3, 1, far); }); }
+      k.at();
+    }
+L.add('blockClubBack', { x: 1033, z: 6231, near: 110, local: true, shell: function (k) { fronts(k, false); }, detail: [function (k) { fronts(k, true); }] });
+  })();
 })();

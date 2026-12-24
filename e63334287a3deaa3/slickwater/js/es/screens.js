@@ -218,6 +218,7 @@
     'Bridge is closed. Best view in town, though. Then back the way you came.': 'El puente está cerrado. Eso sí, es la mejor vista de la ciudad. Luego, de vuelta por donde viniste.', 'Sorry, nobody gets across. You can turn around right here.': 'Lo siento, no cruza nadie. Puedes dar la vuelta aquí mismo.', 'Closed until the engineers are happy. They are never happy. Turn around, please.': 'Cerrado hasta que los ingenieros estén contentos. Nunca están contentos. Da la vuelta, por favor.',
     'Running slowly? Low graphics are smoother: see the pause menu': '¿Va lento? Con gráficos bajos va más fluido: mira el menú de pausa', 'Running slowly? Pause, and try low graphics': '¿Va lento? Pausa y prueba los gráficos bajos', 'Low graphics: smoother': 'Gráficos bajos: más fluido',
     'Down the stairs, three dollars, and off to any stop on its lines.': 'Baja la escalera, tres dólares, y a cualquier estación de sus líneas.',
+    'Exit {n}': 'Salida {n}', 'To the Brooklyn Bridge': 'Al Puente de Brooklyn', 'To the FDR Drive': 'A la FDR Drive',
     // the phone's long lists
     '{n} more': '{n} más',
     // the big map's own buttons

@@ -136,7 +136,7 @@
   V.LOFTS.forEach(function (G, gi) {
     var fs = function (r) { return r.F || (r.F = fronts(r)); };   // (by the house, not by its number: landmarks.js takes houses out of G that somebody has made by hand)
     L.add('dlofts' + gi, { local: true, rows: G, x: G[0][1], z: G[0][2], near: 78, high: 30, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
-      shell: function (k) { G.forEach(function (o) { [o].concat(wings(o)).forEach(function (r) { k.at(); var F = fs(r), pitched = r[5] === 'h' && F[0] && (F[0].dorm || r.ridge); V.body(k, r[3], r[4], { fronts: F.length ? r[10].filter(function (v, j) { return j % 2 === 0; }) : [], par: pitched ? 0 : 0.45, s: r[5] === 'h' ? 'vParty' : / Laight$/.test(r[0]) && r[7] === 'pale' ? 'vRearL' : 'vRear', top: r[11] }); F.forEach(function (f) { draw(k, r, f, false); }); if (r.ridge && F[0] && !r.wing) steep(k, r, F[0]); k.at(); if (!r.wing) tank(k, r, F[0]); }); }); },
+      shell: function (k) { G.forEach(function (o) { [o].concat(wings(o)).forEach(function (r) { k.at(); var F = fs(r), pitched = r[5] === 'h' && F[0] && (F[0].dorm || r.ridge); V.body(k, r[3], r[4], { fronts: F.length ? r[10].filter(function (v, j) { return j % 2 === 0; }) : [], par: pitched ? 0 : 0.45, s: r[5] === 'h' ? 'vParty' : / Laight$|^163 Front/.test(r[0]) && r[7] === 'pale' ? 'vRearL' : 'vRear', top: r[11] }); F.forEach(function (f) { draw(k, r, f, false); }); if (r.ridge && F[0] && !r.wing) steep(k, r, F[0]); k.at(); if (!r.wing) tank(k, r, F[0]); }); }); },
       detail: G.map(function (r) { return function (k) { [r].concat(wings(r)).forEach(function (q) { fs(q).forEach(function (f) { draw(k, q, f, true); }); }); if (r[12] && r[12].length) { k.at(); ghost(k, r); } }; }) });
   });
 })();
