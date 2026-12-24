@@ -179,17 +179,17 @@
   // ------------------------------------------------------------------ the blue door, which opens for her
   // the painted door stays where it is: over it a dark opening, and a leaf that swings away into it
   var AT = { x: 36.52, y: 3.15, z: 9.64 }, LEAF = null;   // (made once)
-  B.door = function (m, c, t, dt) {   // t: seconds since she got to it; true once she is in and it has shut
+  B.door = function (m, c, t, dt) {   // t: seconds since she got to it; true once she is in and it has shut (no c: only the door, for somebody coming out, door.js)
     var tl = m.tl, k = RP.M.clamp(t / 0.8, 0, 1) - RP.M.clamp((t - 2.5) / 0.7, 0, 1); k = k * k * (3 - 2 * k);
     if (!LEAF) {
-      var g = LEAF = new T.Group(), dark = new T.Mesh(new T.PlaneGeometry(1.22, 2.2), new T.MeshBasicMaterial({ color: 0x0a0c10 })), leaf = new T.Group(), M = function (h) { return new T.MeshLambertMaterial({ color: RP.col(h) }); }, blue = M('#2b4552'), deep = M('#223843');
+      var g = LEAF = new T.Group(), dark = new T.Mesh(new T.PlaneGeometry(1.22, 2.2), new T.MeshBasicMaterial({ color: RP.col('#0a0c10') })), leaf = new T.Group(), M = function (h) { return new T.MeshLambertMaterial({ color: RP.col(h) }); }, blue = M('#2b4552'), deep = M('#223843');
       dark.position.y = 1.1; g.add(dark); leaf.position.set(-0.61, 0, 0.012); g.add(leaf); var s = new T.Mesh(new T.BoxGeometry(1.22, 2.2, 0.02), blue); s.position.set(0.61, 1.1, 0); leaf.add(s);
       [0.33, 0.89].forEach(function (x) { [0.5, 1.5].forEach(function (y) { var q = new T.Mesh(new T.BoxGeometry(0.4, 0.8, 0.03), deep); q.position.set(x, y, 0); leaf.add(q); }); });
       g.position.set(AT.x, AT.y, AT.z); g.userData.is = 'door';
     }
     if (!tl.leaf) { tl.leaf = LEAF; RP.R.scene.add(LEAF); }
     tl.leaf.visible = k > 0.001; tl.leaf.children[1].scale.x = Math.max(0.08, Math.cos(k * 1.5));
-    if (t > 0.7 && c.alive) { c.speed = 1.1; c.yaw = RP.M.approachAngle(c.yaw, Math.PI, 6, dt); c.pos.x = RP.M.approach(c.pos.x, AT.x, 1.2, dt); c.pos.z -= 1.1 * dt; if (c.pos.z < AT.z - 0.45) return 'in'; }
+    if (c && t > 0.7 && c.alive) { c.speed = 1.1; c.yaw = RP.M.approachAngle(c.yaw, Math.PI, 6, dt); c.pos.x = RP.M.approach(c.pos.x, AT.x, 1.2, dt); c.pos.z -= 1.1 * dt; if (c.pos.z < AT.z - 0.45) return 'in'; }
     return t > 3.2;
   };
 })();

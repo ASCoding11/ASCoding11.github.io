@@ -141,27 +141,25 @@
   }
   /* The stick of a touch screen (unless "Full stick control" is on): what the thumb asks for, as a direction for the same
      instructor to fly. Sideways is a turn: a third of the way banks about 40 degrees, all the way is as tight as she goes.
-     Down or up is a climb or a dive at an angle that grows with it; with neither she keeps her height, in a turn too. Let go
+     Down or up is a climb or a dive at an angle that grows with it (nearly straight up is a straight dive, wings level); with neither she keeps her height, in a turn too. Let go
      and she levels on the heading she has reached. On a deck it steers, and she lifts off by herself; coming in to land with
      the thumb off, the direction is the spot to touch down on, as if the mouse held its circle there.
-     turnH: the heading asked for. levelY: the height to keep (null: not level yet). */
-  const askAim = new V3(0, 0, 1); let turnH = 0, turning = false, bankAsk = null, settle = 0, levelY = null, aoaS = 0;
+     turnH: the heading asked for. levelY: the height to keep (null: not level yet). diveE: how far down the nose should be by now, in a dive with a turn in it. */
+  const askAim = new V3(0, 0, 1); let turnH = 0, turning = false, bankAsk = null, diveE = null, settle = 0, levelY = null, aoaS = 0;
   function askTurn(x, y, dt) {
-    const less = (a, b, k) => Math.sign(a) * Math.max(0, Math.abs(a) - k * Math.abs(b)) / (1 - k * Math.abs(b)), x0 = x; x = less(x, y, 0.15); y = less(y, x0, 0.3);      // a thumb is never quite straight: a turn meant level stays level
-    const K = T.touch, f = P.fwd(tF), h = Math.atan2(f.x, f.z), ax = Math.abs(x), dive = -y > ax * 1.2; let e;
+    const less = (a, b, k) => Math.sign(a) * Math.max(0, Math.abs(a) - k * Math.abs(b)) / (1 - k * Math.abs(b)), x0 = x; x = less(x, y, 0.15); y = less(y, x0, 0.3); if (Math.abs(x) < -y * (diveE == null ? 0.11 : 0.07)) x = 0;      // a thumb is never quite straight: a turn meant level stays level
+    const K = T.touch, f = P.fwd(tF), h = Math.atan2(f.x, f.z), ax = Math.abs(x), dive = -y > ax * 1.2, q = dive ? ax / -y : 1, slant = IW.lerp(3, 12, IW.sstep(0, 0.45, q)) * deg; let e;      // (slant: how fast she comes round in a dive with a turn in it, rad/s)
     aoaS = P.grounded ? 0 : IW.damp(aoaS, P.aoa, 5, dt);
     if (P.grounded) { levelY = null; bankAsk = null; if (x) turnH = h - x * 25 * deg; else if (turning) turnH = h; turning = !!x; e = (4 + Math.max(0, y) * 12) * deg; }
     else {
       if (x) {
-        const hard = IW.sstep(0.85, 1, ax), w = IW.lerp(T.g * Math.tan(K.bank * Math.pow(ax, 0.6)) / Math.max(50, P.speed), 70 * deg, hard), lim = (dive ? 3 : IW.lerp(8, 28, hard)) * deg;
+        const hard = IW.sstep(0.85, 1, ax), w = dive ? slant : IW.lerp(T.g * Math.tan(K.bank * Math.pow(ax, 0.6)) / Math.max(50, P.speed), 70 * deg, hard), lim = IW.lerp(8, 28, hard) * deg;
         let d = IW.wrapPi(turnH - h); if (d * x > 0) d = 0;      // (the thumb went over to the other side: the turn starts from the nose)
         turnH = h + IW.clamp(d - Math.sign(x) * w * dt, -lim, lim); turning = true; settle = 0.8;
       } else if (turning) { turnH = h; if (Math.abs(bankAngle()) < 6 * deg) settle -= dt; turning = settle > 0; }      // let go: the wings level first and stay so for a moment, and the heading is the one she has then
       if (!x && y) turnH = h;
-      // the bank: the instructor's in a turn, but none until she is level after one, none in a straight dive or climb, and in a dive with a little
-      // turn in it as much as was asked for, once her nose is down (banked while it is being pushed down she would swing the other way;
-      // left to himself he rolls her right over, to pull down)
-      bankAsk = !x && (turning || y) ? 0 : x && dive ? Math.sign(x) * K.bank * Math.pow(ax, 0.6) * IW.sstep(-7 * deg, -2 * deg, aoaS) : null;
+      // the bank: the instructor's in a turn, but none until she is level after one and none in a straight dive or climb (left to himself he rolls her right over there, to pull down)
+      bankAsk = !x && (turning || y) ? 0 : null;
       const fin = P.finalDeck(), ask = Math.sign(y) * Math.pow(Math.abs(y), 0.8) * (y > 0 ? K.climb : K.dive);
       if (fin) { const l = fin.toLocal(P.pos); e = ask + Math.atan2(fin.y + F.gearH - P.pos.y, Math.max(60, fin.touchdown().z - l.z)); levelY = null; }
       else if (y) { levelY = null; e = ask + aoaS * Math.cos(bankAngle()); }
@@ -176,7 +174,15 @@
         const deep = y < -K.deep, land = Math.max(IW.world.landAt(P.pos.x, P.pos.z), IW.world.landAt(P.pos.x + P.vel.x * 1.5, P.pos.z + P.vel.z * 1.5)), over = P.pos.y - (land > 0 ? land + (deep ? 24 : 40) : deep ? 15 : 25) - 20 * Math.min(1, Math.abs(bankAngle()));
         e = Math.max(e, -Math.asin(IW.clamp(over / (deep ? 1.2 : 1.6) / Math.max(40, P.speed), -0.06, 1)) + (over < 60 ? aoaS * Math.cos(bankAngle()) : 0));
       }
-      const n = Math.asin(IW.clamp(f.y, -1, 1)); e = IW.clamp(e, n - IW.lerp(12, 5, Math.min(1, ax * 3)) * deg, n + 20 * deg);
+      const n = Math.asin(IW.clamp(f.y, -1, 1));
+      /* a dive with a turn in it: she comes round while her nose goes down. The wing can do both at once only when banked right over, a little past upright on
+         her side while the nose is still going down and less once it is there: the bank is the one at which the lift gives that turn and that much drop.
+         (Pushed down with a gentle bank she swung the other way first, and came round only when the dive was reached.) */
+      if (x && dive && !fin) {
+        if (diveE == null) diveE = n; const e0 = diveE, V = Math.max(50, P.speed); diveE = IW.clamp(Math.max(e, diveE - IW.lerp(18, 8, Math.min(1, q / 0.8)) * deg * dt), n - 8 * deg, n + 8 * deg);
+        bankAsk = Math.sign(x) * Math.min(Math.atan2(V * slant, T.g * Math.cos(n) + V * Math.min(0, (diveE - e0) / dt)), IW.lerp(85, 105, IW.sstep(0.07, 0.2, q)) * deg); e = diveE;
+      } else diveE = null;
+      e = IW.clamp(e, n - IW.lerp(12, 5, Math.min(1, ax * 3)) * deg, n + 20 * deg);
     }
     return askAim.set(Math.sin(turnH) * Math.cos(e), Math.sin(e), Math.cos(turnH) * Math.cos(e));
   }
@@ -500,10 +506,11 @@
   let landAsk = 0, asked = 0;
   function nearDeck() { let b = null; for (const d of IW.units.decks()) { const l = d.toLocal(P.pos), m = Math.hypot(l.x, l.z); if (!b || m < b.d) b = { d: m, name: d.name }; } return b; }
   /* out of rounds: said at once, and again every half a minute until you go (not on the way home anyway) */
-  let dryT = 0;
+  let dryT = 0, dryN = 0; P.REARM = REARM;
   function dry(dt) {
-    if (P.ammo > 0 || P.grounded) { dryT = 0; return; } if ((dryT -= dt) > 0) return; dryT = 30;
+    if (P.ammo > 0 || P.grounded) { dryT = dryN = 0; return; } if ((dryT -= dt) > 0) return; dryT = 30;
     if (IW.mission.objs.some(o => o.id === 'land' && o.state === 'active')) return;
+    if (IW.hud.rearms && dryN) { dryT = 1; return; } dryN = 1;      // (after the first time the prompt at the foot of the screen says it, js/hud.js, and this only where that one cannot)
     const n = nearDeck(); IW.hud.toast(!n ? 'Out of ammunition' : n.d < T.autoland.range ? REARM : IW.t('Out of ammunition: fly back to {deck}', { deck: IW.t(n.name || 'the deck') }), 3.5);
   }
   // true: it has begun. false: not yet (a fighter after you, or too far from a deck), so it is asked again a moment later for as long as Land is held
@@ -593,7 +600,7 @@
     mouseStick.x = mouseStick.y = 0; I.mdx = I.mdy = 0; freeLook = false;
     const f = P.fwd(); cy = Math.atan2(f.x, f.z); cp = Math.asin(IW.clamp(f.y, -1, 1)) + (P.grounded ? 4 * deg : 0);
     C.aim.set(Math.sin(cy) * Math.cos(cp), Math.sin(cp), Math.cos(cy) * Math.cos(cp)); handAim.copy(C.aim);
-    turnH = cy; turning = false; bankAsk = null; levelY = null; aoaS = 0; askAim.copy(C.aim);
+    turnH = cy; turning = false; bankAsk = null; diveE = null; levelY = null; aoaS = 0; askAim.copy(C.aim);
     C.look.yaw = C.look.pitch = 0; chaseQ.copy(P.q); C.pos.copy(P.pos).addScaledVector(f, -T.cam.dist);
   };
   // mouse movement: in aim mode it moves the aim; in direct mode it moves the stick (input.js keeps mdx/mdy for that)

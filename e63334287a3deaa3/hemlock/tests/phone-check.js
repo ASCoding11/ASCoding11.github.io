@@ -40,6 +40,11 @@
  *           on no button
  *   kinds   every match has all four kinds of contender and a wild side, the same from the same seed, none when the host is an older
  *           page; a kind is in the logbook once you have met one and not before; both languages
+ *   reach   on phones upright and sideways, short ones too, no button covers any of another, and a finger on it reaches it
+ *   shut    whatever opens on a phone (Pack, Log, Menu, Settings, Your look, the end screen) can be shut again by a tap on what shows
+ *   after   once the match is won nothing hurts anybody; whoever dies asleep sees the match they watch
+ *   hybrid  a laptop that also takes a finger: mouse, keys and clicks as on any computer, touch buttons once a finger is used, and back
+ *   host    online: the host can't end the others' match with Play again, and whoever watches with the pause menu open gets the end screen
  *   won     nothing to pick up and no fog to flee once the match is over
  * SHOTS=<folder> keeps pictures of the screen.
  * CHROME=<path> runs it in that browser. `book` needs the full one: Playwright's small headless one (1243) dies when a list over
@@ -223,6 +228,63 @@ const PARTS = {
       ok(!go.on.length && /:/.test(go.text), say + ': the line under GO lies on no button', go); await p.context().close(); }
     const p = await page(b, 1366, 768, false); await playing(p); await p.keyboard.press('KeyM'); ok(await p.evaluate(() => HK.UI.mapOpen && !document.getElementById('mapShut').offsetWidth), 'on a computer: M opens it, and no cross (the mouse looks round)'); await p.keyboard.press('KeyM'); ok(!await p.evaluate(() => HK.UI.mapOpen), 'and M shuts it'); await p.context().close();
   },
+  async reach(b) {
+    for (const [w, h] of [[360, 640], [375, 667], [375, 740], [390, 844], [667, 375], [568, 320], [375, 553]]) { const p = await page(b, w, h, true); await playing(p); await p.evaluate(() => { __HK__.manual(true); HK.UI.big('', 0); });
+      const r = await p.evaluate(() => { const l = [...document.querySelectorAll('#touch .tb')].filter(e => e.offsetWidth).map(e => [e, e.getBoundingClientRect()]), on = [], lost = [], off = [];
+        l.forEach(([e, q], i) => { for (const [f, o] of l.slice(i + 1)) if (Math.hypot(q.x + q.width / 2 - o.x - o.width / 2, q.y + q.height / 2 - o.y - o.height / 2) < q.width / 2 + o.width / 2) on.push(e.id + ' ' + f.id);
+          if (q.left < 0 || q.top < 0 || q.right > innerWidth || q.bottom > innerHeight) off.push(e.id);
+          for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6, t = document.elementFromPoint(q.x + q.width / 2 + Math.cos(a) * q.width * 0.46, q.y + q.height / 2 + Math.sin(a) * q.height * 0.46); if (t !== e) { lost.push(e.id + ' under ' + (t && (t.id || t.className || t.tagName))); break; } } });
+        return { n: l.length, on, lost, off }; });
+      ok(r.n === 13 && !r.on.length && !r.off.length, w + 'x' + h + ': no button covers any of another', r); ok(!r.lost.length, w + 'x' + h + ': a finger anywhere on a button reaches it', r); await shot(p, 'reach-' + w + 'x' + h); await p.context().close(); }
+  },
+  async shut(b) {      // real taps only
+    for (const [w, h] of [[390, 844], [375, 667], [844, 390], [568, 320]]) { const p = await page(b, w, h, true), say = w + 'x' + h + ': '; await p.evaluate(() => BackRoomLang.set('es')); await playing(p);
+      // (a tap where it is, only if it is on the screen and nothing lies over it)
+      const tap = async q => { const r = await p.evaluate(q => { const e = document.querySelector(q); e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, t = document.elementFromPoint(x, y); return t && (e.contains(t) || t.contains(e)) ? [x, y] : null; }, q); if (r) await p.touchscreen.tap(r[0], r[1]); await wait(p, 450); return !!r; }, is = q => p.evaluate(q);
+      ok(await tap('#tPack') && await is('HK.UI.packOpen') && await tap('#packClose') && !await is('HK.UI.packOpen'), say + 'the Pack'); ok(await tap('#tLog') && await is('HK.UI.logOpen') && await tap('#logShut') && !await is('HK.UI.logOpen'), say + 'the Log');
+      ok(await tap('#tMenu') && await is('HK.UI.screen') === 'pause' && await tap('#pause summary') && await is('document.querySelector("#setBox").open !== false'), say + 'Menu, and its settings'); ok(await tap('#btnResume') && !await is('HK.UI.screen'), say + 'Menu shut again');
+      await p.evaluate(() => { __HK__.manual(true); HK.Match.me.alive = false; HK.UI.end('Fin', 'x', true); }); ok(await tap('#btnWatch') && !await is('HK.UI.screen'), say + 'the end screen, by Watch'); ok(await tap('#tMenu') && await is('HK.UI.screen') === 'pause' && await tap('#btnQuit') && await is('HK.UI.screen') === 'menu', say + 'and from there by Menu to the menu', await is('[HK.UI.screen, document.body.className]'));
+      ok(await tap('#lookBox summary') && await is('HK.UI.lookOpen') && await tap('#btnLookDone') && !await is('HK.UI.lookOpen'), say + 'Your look'); await p.context().close(); }
+  },
+  async after(b) {
+    const p = await page(b, 480, 300, false); await playing(p);
+    const r = await p.evaluate(() => { const K = __HK__, M = HK.Match, me = M.me; K.manual(true); K.nodraw(true); delete me.hurt; const out = {}; me.hp = 50; me.hurt(5, { kind: 'fall' }, true); out.before = me.hp; for (const c of M.chars) if (c !== me) c.alive = false; M.finish(me.id);
+      for (const k of ['hunger', 'cold', 'fall', 'fog', 'fire']) me.hurt(99, { kind: k }, k === 'hunger'); me.hurt(99, { aid: (M.animals[0] || {}).id, w: 'bite' }); out.hp = me.hp; out.alive = me.alive; return out; });
+    ok(r.before === 45, 'before the end a blow still hurts', r); ok(r.hp === 45 && r.alive, 'after you have won nothing hurts you', r); await p.context().close();
+    const q = await page(b, 480, 300, false); await playing(q);
+    const s = await q.evaluate(() => { const K = __HK__, me = HK.Match.me, dark = () => document.getElementById('sleep').classList.contains('on') || document.body.classList.contains('asleep'); K.manual(true); K.nodraw(true); delete me.hurt; me.rest = 20; me.sleep(); const a = dark(); me.hurt(999, { kind: 'fog' }, true); return [a, me.alive, dark()]; });
+    ok(s[0] && !s[1] && !s[2], 'whoever dies asleep: the dark lifts, and they can watch', s); await q.context().close();
+  },
+  async hybrid(b) {
+    const c = await b.newContext({ viewport: { width: 480, height: 300 }, hasTouch: true }), p = await c.newPage(); p.setDefaultTimeout(120000); p.on('pageerror', e => ok(false, 'page error', e.message));
+    await p.addInitScript(() => { localStorage.setItem('hemlock:settings', JSON.stringify({ v: 1, name: 'x', quality: 'low' })); Object.defineProperty(navigator, 'maxTouchPoints', { get: () => 10 }); const m = window.matchMedia.bind(window); window.matchMedia = q => /pointer: fine/.test(q) ? { matches: true } : /pointer: coarse/.test(q) ? { matches: /any/.test(q) } : m(q); });
+    await p.route(u => !u.href.startsWith(base), r => r.abort()); await p.goto(base + G + '?test&solo&seed=3'); await p.waitForFunction('window.__HK__ && HK.Match.phase !== "menu" && !LoadScreen.up'); await p.evaluate(() => __HK__.nodraw(true)); await playing(p);
+    const st = () => p.evaluate(() => ({ touch: HK.isTouch, bar: !document.getElementById('touch').hidden, css: document.body.classList.contains('touch'), yaw: __HK__.cam().yaw, lock: !!document.pointerLockElement, act: HK.Match.me.act.type, x: HK.Match.me.pos.x, z: HK.Match.me.pos.z }));
+    let s = await st(); ok(!s.touch && !s.bar && !s.css, 'it starts as a computer', s);
+    await p.mouse.click(300, 150); await p.waitForFunction('!!document.pointerLockElement', null, { timeout: 15000 }).catch(() => {}); s = await st(); ok(s.lock, 'a click gives the game the mouse', s);
+    await p.evaluate(() => document.getElementById('gl').dispatchEvent(new MouseEvent('mousemove', { bubbles: true, movementX: 130 }))); /* (this browser takes back its own moves while the mouse is held) */ await wait(p, 300); let q = await st(); ok(Math.abs(q.yaw - s.yaw) > 0.1, 'and the mouse looks round', [s.yaw, q.yaw]);
+    await p.keyboard.down('KeyW'); await wait(p, 1500); await p.keyboard.up('KeyW'); s = await st(); ok(Math.hypot(s.x - q.x, s.z - q.z) > 0.5, 'and the keys walk', [q, s]);
+    await p.mouse.down(); await p.waitForFunction('HK.Match.me.act.type === "attack"', null, { timeout: 20000 }).then(() => ok(true, 'and a click swings'), () => ok(false, 'and a click swings')); await p.mouse.up();
+    await p.touchscreen.tap(300, 100); await wait(p, 400); s = await st(); ok(s.touch && s.bar && s.css && !s.lock && await p.evaluate(() => !HK.UI.screen), 'a finger on the screen brings the touch buttons, and no pause', s);
+    const m = await p.evaluate(() => { const r = document.getElementById('tPack').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }); await p.touchscreen.tap(m[0], m[1]); await wait(p, 300); ok(await p.evaluate('HK.UI.packOpen'), 'and they work'); await p.evaluate(() => HK.UI.togglePack(false));
+    await wait(p, 900); await p.mouse.move(200, 150); await p.mouse.move(260, 170, { steps: 4 }); await wait(p, 300); s = await st(); ok(!s.touch && !s.bar && !s.css, 'moving the mouse puts them away', s); await p.mouse.click(300, 150); await p.waitForFunction('!!document.pointerLockElement', null, { timeout: 15000 }).catch(() => {}); ok((await st()).lock, 'and a click has the mouse again');
+    await c.close();
+  },
+  async host(b) {
+    const DB = require('../../ironveil/tests/fakedb.js')(), open = async uid => { const c = await b.newContext({ viewport: { width: 480, height: 300 } }), p = await c.newPage(); p.setDefaultTimeout(120000); p.on('pageerror', e => ok(false, 'page error', String(e.stack).slice(0, 300))); await DB.attach(p);
+      await p.addInitScript(([uid, db]) => { sessionStorage.setItem('hemlock:preview', '1'); localStorage.setItem('hemlock:settings', JSON.stringify({ v: 1, name: uid, quality: 'low' })); const auth = { currentUser: { uid }, onAuthStateChanged: f => { setTimeout(f, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp() {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, DB.script]);
+      await p.route('**/netrelay-config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(u => !u.href.startsWith(base), r => r.abort()); await p.goto(base + G + '?test'); await p.waitForFunction('window.__HK__ && !LoadScreen.up');
+      await p.evaluate(() => { document.getElementById('room').value = 'hst1'; document.getElementById('btnJoin').click(); }); await p.waitForFunction('HK.UI.screen === "lobby"'); return p; };
+    const a = await open('ua'), g = await open('ub'); await wait(a, 1500); await a.evaluate(() => { document.getElementById('sBots').checked = true; document.getElementById('btnStart').click(); });
+    for (const p of [a, g]) { await p.waitForFunction('HK.Match.phase === "play"'); await p.evaluate(() => { HK.Match.me.hurt = () => {}; }); } const see = id => a.evaluate(id => document.getElementById(id).getClientRects().length > 0, id);
+    await a.evaluate(() => { delete HK.Match.me.hurt; for (const c of HK.Match.chars) if (c.isBot) c.step = () => {}; HK.Match.me.hurt(999, { kind: 'fog' }, true); }); await a.waitForFunction('HK.UI.screen === "end"');
+    ok(!await see('btnAgain') && await see('btnWatch') && await see('btnMenu'), 'the host, out while others play: Watch and Menu, no Play again'); await a.evaluate(() => HK.Game.again()); await wait(a, 2500);
+    ok(await a.evaluate('HK.Match.phase') === 'play' && await g.evaluate('HK.Match.phase') === 'play' && !await g.evaluate('HK.UI.screen'), 'and asked for all the same, nobody\'s match ends', [await a.evaluate('HK.Match.phase'), await g.evaluate('HK.UI.screen')]);
+    // the match ends while the host watches with the pause menu open
+    await a.click('#btnWatch'); await a.evaluate(() => { HK.Game.pause(true); for (const c of HK.Match.chars) if (c.isBot) c.hurt(999, { kind: 'fog' }, true); }); await a.waitForFunction('HK.Match.phase === "end"'); await a.waitForFunction('HK.UI.screen === "end"', null, { timeout: 30000 }).catch(() => {});
+    ok(await a.evaluate('HK.UI.screen') === 'end' && !await a.evaluate('HK.Game.paused') && await see('btnAgain'), 'watching with the pause menu open: the end screen comes, now with Play again', await a.evaluate('HK.UI.screen')); await g.waitForFunction('HK.UI.screen === "end"');
+    if (await see('btnAgain')) await a.click('#btnAgain'); else await a.evaluate(() => HK.Game.again()); await g.waitForFunction('HK.UI.screen === "lobby"', null, { timeout: 30000 }).catch(() => {}); ok(await a.evaluate('HK.UI.screen') === 'lobby' && await g.evaluate('HK.UI.screen') === 'lobby', 'Play again then takes everybody to the lobby'); await a.context().close(); await g.context().close();
+  },
   async warn(b) {
     const p = await page(b, 1366, 768, false); await playing(p);
     const r = await p.evaluate(() => { const K = __HK__, M = HK.Match, A = HK.Arena, me = M.me, out = {}, line = () => document.getElementById('hazLine').textContent, big = () => document.getElementById('big').textContent; K.manual(true); A.events.length = 0; for (const c of M.chars) c.step = () => {}; M.t0 = HK.now() - 100000;
@@ -383,6 +445,11 @@ const PARTS = {
     await p.evaluate(() => HK.Game.pause(true)); await p.waitForFunction(() => !document.pointerLockElement);
     const late = await p.evaluate(() => new Promise(r => { let got = 0; window.addEventListener('pointerlockchange', () => { if (document.pointerLockElement) got = 1; else if (got) r(true); }, true); document.getElementById('gl').requestPointerLock().catch(e => r(e.name + ' ' + e.message)); setTimeout(() => r(got ? 'kept' : 'never came'), 15000); })); ok(late === true, 'handed over late, over the pause page: given back', late); ok(await p.evaluate(() => HK.UI.screen) === 'pause', 'and the pause page is still there');
     await click('#btnQuit'); await p.waitForFunction('HK.UI.screen === "menu"'); await start('#btnSolo', 'after leaving: ');
+    // refused once, as Chrome does just after Esc: the next click asks again, and Esc pauses as ever
+    await p.evaluate(() => HK.Game.pause(true)); await p.waitForFunction(() => !document.pointerLockElement); await p.evaluate(() => { const c = document.getElementById('gl'); c.requestPointerLock = () => { delete c.requestPointerLock; return Promise.reject(new Error('too soon')); }; });
+    await click('#btnResume'); await wait(p, 400); ok(!await held() && !await p.evaluate(() => HK.UI.screen), 'refused after Esc: the game goes on'); await p.mouse.click(700, 400, { delay: 60 }); await p.waitForFunction(() => !!document.pointerLockElement, null, { timeout: 15000 }).catch(() => {}); ok(await held(), 'the next click catches the mouse');
+    await p.evaluate(() => document.exitPointerLock()); await wait(p, 600); ok(await p.evaluate(() => HK.UI.screen) === 'pause', 'and letting go of it pauses');
+    if (await p.evaluate(() => HK.UI.screen) === 'pause') await click('#btnResume'); await wait(p, 1500);
     // you fall, and play again
     await p.evaluate(() => { document.exitPointerLock(); HK.UI.show('end'); }); await p.waitForFunction(() => { const e = document.getElementById('btnAgain'); return e.getClientRects().length > 0; }); await start('#btnAgain', 'Play again: ');
     await c.close();

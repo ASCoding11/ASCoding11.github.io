@@ -281,7 +281,10 @@
     Net.lastMS = Object.assign({}, Net.lastMS, { hu: at });
     A.update({ ms: Net.lastMS });
   };
+  // (not for the host while others are still playing: it would end their match. Watch or leave: whoever is next takes over)
+  Net.mustStay = () => Net.isHost && M.net === Net && M.phase !== 'end' && M.phase !== 'menu';
   Net.backToLobby = function () {
+    if (Net.mustStay()) { UI.endButtons(); return; }
     if (Net.isHost && Net.lastMS) { Net.lastMS = Object.assign({}, Net.lastMS, { ph: 'lobby' }); A.update({ ms: Net.lastMS }); }
     toLobby();
   };
@@ -363,6 +366,7 @@
     }
     for (const a of M.animals) { a.owned = true; a.net = null; }
     npSent = {};
+    UI.endButtons();
     if (Net.lastMS) A.update({ ms: Net.lastMS });
     HK.emit('feed', HK.t('The host left. You now run the bots.'), M.aliveCount());
   }
