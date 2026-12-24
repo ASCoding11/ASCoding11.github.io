@@ -1,5 +1,8 @@
 # bridges and viaducts as clean strips: a centre line with heights, a half width and the lanes on it.  -> decks.pkl
+# (The four over the East River have the heights and lanes the laser scan of 2017 shows: bridges.py. Run that after the network is written: it also gives the Manhattan Bridge its line through the arch.)
 from common import *
+from bridges import KNOTS, LANES
+def river(n): return dict(prof=KNOTS[n],lanes=[(o,1) for o in LANES[n][0]]+[(o,-1) for o in LANES[n][1]],rail=1,style=n,frac=False)
 def smooth(a,b,t): t=np.clip((t-a)/(b-a),0,1); return t*t*(3-2*t)
 def resample(p,step):
     p=np.asarray(p,float); s=np.r_[0,np.cumsum(np.hypot(*np.diff(p[:,:2],axis=0).T))]; n=max(2,int(round(s[-1]/step))+1); u=np.linspace(0,s[-1],n)
@@ -20,13 +23,13 @@ def deck(name,p,hw,prof,lanes,rail,style,step=8,**k):
     y[0]=pr[0,1]; y[-1]=pr[-1,1]; g=np.abs(np.diff(y)/np.diff(u)).max()
     D.append(dict(name=name,p=np.column_stack([q,y]),hw=hw,lanes=lanes,rail=rail,style=style,L=L,**{a:b for a,b in k.items() if a!='frac'})); print('%-14s %5d m  top %.1f  steepest %.1f%%  pts %d'%(name,L,y.max(),g*100,len(q)))
 bb=[(1060,5222),(1140,5239),(1220,5264),(1300,5290),(1380,5315),(1460,5340),(1700,5414),(2020,5513),(2340,5613),(2500,5663),(2660,5712),(2820,5755),(2900,5783),(2926,5806)]
-deck('Brooklyn Bridge',bb,13.2,[(0,0),(.09,5.5),(.36,30),(.505,37.5),(.66,30),(.93,4),(1,0)],[(3.4,1),(6.6,1),(9.8,1),(-3.4,-1),(-6.6,-1),(-9.8,-1)],1,'brooklyn')
+deck('Brooklyn Bridge',bb,13.2,**river('brooklyn'))
 mb=[(1512,4492),(1580,4540),(1660,4586),(1740,4644),(2060,4896),(2380,5145),(2700,5395),(3020,5644),(3190,5779)]
-deck('Manhattan Bridge',mb,17.6,[(0,0),(.08,5),(.34,33),(.5,39),(.66,33),(.92,5),(1,0)],[(1.8,1),(5.0,1),(12.2,1),(15.4,1),(-1.8,-1),(-5.0,-1),(-12.2,-1),(-15.4,-1)],1,'manhattan')
+deck('Manhattan Bridge',mb,17.6,**river('manhattan'))
 wb=[(2168,3907),(2260,3896),(2340,3886),(2660,3845),(2820,3824),(3060,3793),(3380,3752),(3700,3712),(3860,3691),(4020,3671),(4340,3630),(4400,3620)]
-deck('Williamsburg Br',wb,17.5,[(0,0),(.07,5),(.33,36),(.44,40.5),(.55,36),(.93,5),(1,0)],[(3.4,1),(6.6,1),(11.4,1),(14.6,1),(-3.4,-1),(-6.6,-1),(-11.4,-1),(-14.6,-1)],1,'williamsburg')
+deck('Williamsburg Br',wb,17.5,**river('williamsburg'))
 qb=[(1500,-1181),(1560,-1181),(1880,-1177),(2520,-1171),(3160,-1163),(3640,-1157),(3697,-1155)]
-deck('Queensboro Br',qb,14.6,[(0,0),(.22,33),(.40,39),(.56,39),(.74,30),(.92,8),(1,0)],[(2.2,1),(5.4,1),(8.6,1),(-2.2,-1),(-5.4,-1),(-8.6,-1)],1,'queensboro')
+deck('Queensboro Br',qb,14.6,**river('queensboro'))
 def oneway(name,p,n,h,ramp0=105,ramp1=105,**k):
     L=sg.LineString(p).length; hw=n*1.65+.75; f=[(0,0),(ramp0/L,h),(1-ramp1/L,h),(1,0)]
     deck(name,p,hw,f,[((i-(n-1)/2)*3.3,1) for i in range(n)],1,'viaduct',**k)

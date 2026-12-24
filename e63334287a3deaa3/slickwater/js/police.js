@@ -188,7 +188,7 @@
     }
     // out on a shut bridge: up behind you on the bridge itself, from Manhattan's side. The streets below are no way to you
     var br = to.y > 6 ? street(to.x, to.z, to.y) : null; if (br && br.e.shut && br.e.Y && br.s > 130) {
-      best = null; var be = br.e, bl = be.f.length ? be.f : be.r; for (k = 0; k < 8 && !best; k++) { R().at(be, br.s - rnd(90, Math.min(210, br.s - 15)), bl[k % bl.length], _p); if (sees(_p) || !RP.Collide.ready(_p.x, _p.z) || Math.abs(W.ground(_p.x, _p.z, _p.y + 1).y - _p.y) > 1 || RP.Vehicles.list.some(function (v) { return Math.hypot(v.pos.x - _p.x, v.pos.z - _p.z) < 8; })) continue; best = { x: _p.x, y: _p.y, z: _p.z, yaw: _p.yaw }; }
+      best = null; var be = br.e, bw = roadway(br, to.y), bl = bw ? bw.lanes : be.f.length ? be.f : be.r, bs; for (k = 0; k < 8 && !best; k++) { bs = br.s - rnd(90, Math.min(210, br.s - 15)); if (bw && bs < bw.from) continue; R().at(be, bs, bl[k % bl.length], _p); if (bw) _p.y += bw.rise(bs); if (sees(_p) || !RP.Collide.ready(_p.x, _p.z) || Math.abs(W.ground(_p.x, _p.z, _p.y + 1).y - _p.y) > 1 || RP.Vehicles.list.some(function (v) { return Math.hypot(v.pos.x - _p.x, v.pos.z - _p.z) < 8; })) continue; best = { x: _p.x, y: _p.y, z: _p.z, yaw: _p.yaw }; }
     }
     if (!best) return false; var n = unit(X.level > 3 && Math.random() < 0.6 || Math.random() < 0.25 ? 'patrolsuv' : 'patrol', best.x, best.z, best.yaw, best.y); if (!n) return false; n.v.siren = 'wail'; n.v.vx = Math.sin(best.yaw) * 8; n.v.vz = Math.cos(best.yaw) * 8; return true;
   }
@@ -219,7 +219,7 @@
   // yaw: how the car stands now, so it only turns round when that pays. → { P: [x, z, …], L }
   var gs = null, gf = null, gm = null, gn = 0, open = [], ok0 = [], _a = { x: 0, y: 0, z: 0, yaw: 0 };
   function way(x0, z0, x1, z1, yaw, y0, y1) {
-    var E = R().E, N = R().N, a = street(x0, z0, y0), b = street(x1, z1, y1), i, n; if (!a || !b) return null; if (!gs) { gs = new Float32Array(N.length); gm = new Int32Array(N.length); gf = new Int32Array(N.length); } gn++; open.length = 0; ok0.length = 0;
+    var E = R().E, N = R().N, a = street(x0, z0, y0), b = street(x1, z1, y1), i, n; if (!a || !b) return null; aim = roadway(b, y1); if (aim) aim.e = b.e; if (!gs) { gs = new Float32Array(N.length); gm = new Int32Array(N.length); gf = new Int32Array(N.length); } gn++; open.length = 0; ok0.length = 0;
     R().at(a.e, a.s, 0, _a); var f = yaw == null ? 0 : Math.cos(yaw - _a.yaw), ea = a.e, eb = b.e; if (ea === eb && (f * (b.s - a.s) > -0.3 * Math.abs(b.s - a.s) || Math.abs(a.s - b.s) < 25)) return { P: line(ea, a.s, b.s, [x0, z0]).concat([x1, z1]), L: Math.abs(a.s - b.s) };
     function push(n, g, from) { if (gm[n] === gn && gs[n] <= g) return; gm[n] = gn; gs[n] = g; gf[n] = from; open.push(n); ok0.push(g + Math.hypot(N[n].x - x1, N[n].z - z1)); }
     push(ea.b, ea.L - a.s + (f < 0 ? 130 : 0), -1); push(ea.a, a.s + (f > 0 ? 130 : 0), -1); var bestL = 1e9, end = -1, cnt = 0;
@@ -236,10 +236,13 @@
     for (var r = 45, low = null; r < 400; r *= 3) { var L = R().near(x, z, r); for (var i = 0; i < L.length; i++) { var h = L[i], e = h.e; if (!may(e)) continue; if (e.shut && h.s > e.shut - 8) h.s = e.shut - 8; if (y != null && r < 50 && Math.abs((e.Y ? R().at(e, h.s, 0, _y).y : 0) - y) > 4) { low = low || h; continue; } return h; } if (low) return low; }
     return null;
   }
+  // the big bridges have several roads side by side and two above one another: the one of them that somebody at height y is on (js/city/eastriver.js; null: one road from side to side)
+  function roadway(h, y) { return h && h.e.shut && RP.Bridges && RP.Bridges.way ? RP.Bridges.way(h.e, h.s, h.side || 0, y == null ? R().at(h.e, h.s, 0, _y).y : y) : null; }
+  var aim = null;   // the roadway the way being worked out ends on, with its edge as .e
   // where a patrol car may go: the streets, a shut bridge as far as the cut, and the ramps up to it that the traffic stays off
   var up = null; function may(e) { if (e.cut || e.far) return false; if (e.ok || e.shut) return true; if (!up) { up = {}; (R().cuts || []).forEach(function (c) { R().N[c.e.a].e.forEach(function (i) { if (R().E[i].kind === 'ramp') up[i] = 1; }); }); } return !!up[e.i]; }
   var _y = { x: 0, y: 0, z: 0, yaw: 0 };
-  function line(e, s0, s1, P) { var d = s1 > s0 ? 1 : -1; if (P.length === 2) s0 += d * Math.min(9, Math.abs(s1 - s0) * 0.5); var off = middle(e, d), lo = Math.min(e.da || 0, e.L * 0.4), hi = e.L - Math.min(e.db || 0, e.L * 0.4), n = Math.max(1, Math.ceil(Math.abs(s1 - s0) / 16)), i, s; for (i = 0; i <= n; i++) { s = M.clamp(s0 + (s1 - s0) * i / n, lo, hi); R().at(e, s, off, _a); var k = P.length; if (Math.hypot(_a.x - P[k - 2], _a.z - P[k - 1]) > 2.5) P.push(_a.x, _a.z); } return P; }
+  function line(e, s0, s1, P) { var d = s1 > s0 ? 1 : -1; if (P.length === 2) s0 += d * Math.min(9, Math.abs(s1 - s0) * 0.5); var off = middle(e, d), lo = Math.min(e.da || 0, e.L * 0.4), hi = e.L - Math.min(e.db || 0, e.L * 0.4), n = Math.max(1, Math.ceil(Math.abs(s1 - s0) / 16)), i, s; for (i = 0; i <= n; i++) { s = M.clamp(s0 + (s1 - s0) * i / n, lo, hi); R().at(e, s, aim && aim.e === e && s >= aim.from ? aim.mid : off, _a); var k = P.length; if (Math.hypot(_a.x - P[k - 2], _a.z - P[k - 1]) > 2.5) P.push(_a.x, _a.z); } return P; }
   X.way = way;
   // along the streets to (tx, tz), or straight at it when they can see it
   function steer(u, tx, tz, want, direct, dt, sp) {
@@ -299,17 +302,17 @@
   var shutT = 8, plan = null;
   function shut() {
     var p = P(), br = p.pos.y > 6 ? street(p.pos.x, p.pos.z, p.pos.y) : null, i, s; if (plan || !br || !br.e.shut || !br.e.Y || br.s < 150 || X.units.some(function (u) { return u.role === 'block' && u.deck === br.e; })) return false;
-    var e = br.e, l = e.f.length ? e.f : e.r, mid = (e.wr - e.wl) / 2, g = Math.random() < 0.5 ? 1 : -1;
-    for (s = Math.max(30, br.s - 240); s < br.s - 95; s += 20) { R().at(e, s, mid, _p); if (RP.Collide.ready(_p.x, _p.z) && !sees(_p) && Math.abs(W.ground(_p.x, _p.z, _p.y + 1).y - _p.y) < 1 && !RP.Vehicles.list.some(function (v) { return Math.hypot(v.pos.x - _p.x, v.pos.z - _p.z) < 12; })) break; } if (s >= br.s - 95 || !l.length) return false;
+    var e = br.e, l = e.f.length ? e.f : e.r, w = roadway(br, p.pos.y), mid = w ? w.mid : (e.wr - e.wl) / 2, g = Math.random() < 0.5 ? 1 : -1; function at(s, f) { R().at(e, s, f, _p); if (w) _p.y += w.rise(s); }
+    for (s = Math.max(30, w ? w.from + 6 : 0, br.s - 240); s < br.s - 95; s += 20) { at(s, mid); if (RP.Collide.ready(_p.x, _p.z) && !sees(_p) && Math.abs(W.ground(_p.x, _p.z, _p.y + 1).y - _p.y) < 1 && !RP.Vehicles.list.some(function (v) { return Math.hypot(v.pos.x - _p.x, v.pos.z - _p.z) < 12; })) break; } if (s >= br.s - 95 || !l.length) return false;
     // a row from one side to the other, too close together for a car to pass between, and the last four metres free: as wide as the deck really is there
-    var a = null, b = 0, f; for (f = -e.wl; f <= e.wr; f += 0.5) { R().at(e, s, f, _p); if (W.blocked(_p.x, _p.y + 0.5, _p.z, 0.3, 1)) { if (a != null && f > mid) break; a = null; continue; } if (a == null) a = f; b = f; } if (a == null || b - a < 9.4) return false; var m = Math.min(5, Math.ceil((b - a - 4.2) / 6.7)), q = Math.min(6.7, (b - a - 4.2) / m);
-    plan = { e: e, s: s, a: a, b: b, g: g, m: m, q: q, i: 0, n: 0, t: 0 }; return true;
+    var a = null, b = 0, f; for (f = w ? w.l : -e.wl; f <= (w ? w.r : e.wr); f += 0.5) { at(s, f); if (W.blocked(_p.x, _p.y + 0.5, _p.z, 0.3, 1)) { if (a != null && f > mid) break; a = null; continue; } if (a == null) a = f; b = f; } if (a == null || b - a < 4.4) return false; var slim = b - a < 9.4, m = slim ? 1 : Math.min(5, Math.ceil((b - a - 4.2) / 6.7)), q = slim ? 1.7 : Math.min(6.7, (b - a - 4.2) / m);   // (a narrow roadway: one car along its side)
+    plan = { e: e, s: s, a: a, b: b, g: g, m: m, q: q, i: 0, n: 0, t: 0, up: w ? w.rise(s) : 0, slim: slim }; return true;
   }
   // one car every quarter of a second, so that no single step has to make them all
   function shutting(dt) {
     var o = plan, e = o.e, i = o.i; if ((o.t -= dt) > 0) return; o.t = 0.25;
-    if (i < o.m) { o.i++; R().at(e, o.s + (i % 2) * 1.2, o.g > 0 ? o.a + (i + 0.5) * o.q : o.b - (i + 0.5) * o.q, _p); if (sees(_p)) return; var u = unit(i % 2 ? 'patrolsuv' : 'patrol', _p.x, _p.z, _p.yaw + PI / 2 + 0.12 * o.g, _p.y); if (!u) return; u.role = 'block'; u.deck = e; u.out = true; o.n++; if (i < 2) getOut(u, 1); return; }
-    plan = null; if (!o.n) return; if (X.level >= 4) { R().at(e, o.s + 9, o.g > 0 ? o.b - 2.3 : o.a + 2.3, _p); strip(_p.x, _p.y, _p.z, _p.yaw); }
+    if (i < o.m) { o.i++; R().at(e, o.s + (i % 2) * 1.2, o.g > 0 ? o.a + (i + 0.5) * o.q : o.b - (i + 0.5) * o.q, _p); _p.y += o.up; if (sees(_p)) return; var u = unit(i % 2 ? 'patrolsuv' : 'patrol', _p.x, _p.z, _p.yaw + (o.slim ? 0.04 * o.g : PI / 2 + 0.12 * o.g), _p.y); if (!u) return; u.role = 'block'; u.deck = e; u.out = true; o.n++; if (i < 2) getOut(u, 1); return; }
+    plan = null; if (!o.n) return; if (X.level >= 4) { R().at(e, o.s + 9, o.g > 0 ? o.b - 2.3 : o.a + 2.3, _p); _p.y += o.up; strip(_p.x, _p.y, _p.z, _p.yaw); }
     R().at(e, o.s, 0, _p); say('{p} is closed at the Manhattan end.', { p: (R().cuts || []).filter(function (c) { return c.e === e; }).map(function (c) { return c.name; })[0] || place(_p) });
   }
   X.shut = shut;

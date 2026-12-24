@@ -46,3 +46,8 @@ Public buildings, churches, streets and historic names are real. Shops, hotels, 
 - **What a neighbour missed on the side streets** (`chelseawalk.js`, 6 places): masses from the laser scan of 2017. 47-55 West 28th (Tin Pan Alley): the city's landmark reports LP-2627 to LP-2630, words and photos. 1181 Broadway: the drawings and
   photos shown to the Landmarks Commission on 23 June 2026. 19 West 31st: photos and text in "Daytonian in Manhattan" (2012). Looked at and measured, nothing copied into the game. A GUESS: the fronts of the old YMCA (only its mass, its year and "brick, terra cotta and
   limestone" are known) and of the theatre at 333 West 23rd; where each stone stands in the cemetery on 21st Street (about 90 of the 250 are drawn). Shop, hotel and theatre names are made up.
+
+## The Garment District (garmentplain.js, garmenttall.js, garmenttalldata.js, garment-own.js)
+
+W 34th to W 42nd Street between Fifth and Eighth Avenue. Outlines, heights and setbacks: the City's 3D model and building footprints (NYC Open Data). Address, year, class and floors: the City's tax lots (PLUTO). Storeys, fire stairs and water tanks: the laser scan of 2017 (NOAA, public domain). WHAT A FRONT LOOKS LIKE between those (its stone, piers, the rhythm of its windows) follows from year, class and wall by a rule and is a judgement, not a record: no photo was looked at for these.
+By hand after photos in *Daytonian in Manhattan* (looked at, nothing copied): the Church of the Holy Innocents, Engine Company 26, the Millinery Center Synagogue. The church's rectory is only roughly like the photo's edge shows it. 42 West 33rd: masses from the City's model, its glass is a guess.

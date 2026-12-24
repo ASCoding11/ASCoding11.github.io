@@ -78,7 +78,7 @@
   K.roleOf = function (kind, body) { return ROLE[kind] || ROLE[body.split('_')[0]] || (/^patrol/.test(body) ? 'patrol' : /^rob\d/.test(body) ? 'robber' : LOOK[body] || null); };
   // how somebody of the crowd walks (js/crowd.js)
   K.suited = function (body) { return LOOK[body] === 'office'; };
-  K.styleOf = function (body) { return LOOK[body] || ANY[Math.floor(Math.random() * ANY.length)]; };
+  K.styleOf = function (body, any) { any = any || ANY; return LOOK[body] || any[Math.floor(Math.random() * any.length)]; };      // (any: the ways to walk to choose from, js/crowd.js has them by district)
   function roleClip(a, n) { var r = a.role + '.' + n; return a.sex === 'f' && A.clips[r + 'F'] ? r + 'F' : A.clips[r] ? r : null; }
   K.take = function (a) { var i = roleClip(a, 'idle'); if (i) a._idleN = i; a.gait('own'); };
   // a blow or a jump of their own instead of the library's: the part of the clip used is moved along with its moment of contact, so the game's own timing stays

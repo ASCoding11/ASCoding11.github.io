@@ -128,7 +128,7 @@
   });
 
   // ------------------------------------------------------------------ St Eleftherios, the Greek church at 359 West 24th: a low brick hall with a round dome and a small belfry at the corner
-  add('eleftherios24', -497.1, 1644, 110, 15, null, function (k, near) {
+  add('eleftherios24', -497.1, 1644, 110, 15, [[-497.1, 1644, 1.5], [-498.1, 1651, 1.5]], function (k, near) {
     var P = box(-504.2, 1630.9, -490, 1656.7), g = { s: 'cbE', t: 'cbW', g: 'owLead', round: true }, i, w = V.front(k, [-504.2, 1656.7], [-490, 1656.7]), m = w / 2;
     if (!near) { k.at(); V.hard(k, P, 0, 10); k.prism(P, 0, 10, 'cbE', { top: 'gravel' }); k.parapet(P, 10, 0.7, 'cbE'); D.band(k, P, 9.7, 'cbW', 0.2); k.lathe(-498, 1641.2, [[4.2, 10], [4.2, 11.2], [4.4, 11.3], [3.9, 12.8], [2.7, 14.2], [1.2, 15], [0, 15.2]], 16, 'cbGT'); cross(k, -498, 15.1, 1.5, 1641.2, 'vGold'); k.box(-488.6, 1655, 3, 3, 0, 14.4, 'cbE', { plain: true, top: 'cbW' }); k.solid(-488.6, 1655, 1.5, 1.5, 0, 14.4); cross(k, -488.6, 14.4, 1.4, 1655, 'vGold'); k.box(-499.1, 1658.3, 3.4, 3.2, 0, 4.6, 'cbE', { plain: true, top: 'cbW' }); k.solid(-499.1, 1658.3, 1.7, 1.6, 0, 4.6); V.front(k, [-500.8, 1659.9], [-497.4, 1659.9]); V.pane(k, V.round(1.7, 0.3, 2, 2.2), 0.03, 'cbDoor'); V.front(k, [-490.1, 1656.5], [-487.1, 1656.5]); V.pane(k, V.round(1.5, 11, 1.4, 1.6), 0.03, 'cbDark'); }
     V.front(k, [-504.2, 1656.7], [-490, 1656.7]); [1.6, 9.6, 12].forEach(function (x) { V.opening(k, near, g, x, 3, 1.2, 3.6, 0); }); [[[-490, 1653], [-490, 1631]], [[-504.2, 1631], [-504.2, 1656.7]]].forEach(function (q) { var l = V.front(k, q[0], q[1]); for (i = 0; i < 5; i++) V.opening(k, near, g, l * (i + 0.5) / 5, 3.4, 1.4, 3.4, 0); }); void m;

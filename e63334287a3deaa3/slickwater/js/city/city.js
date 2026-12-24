@@ -18,7 +18,7 @@
 (function () {
   'use strict';
   var T = THREE, R = RP.R, C = RP.City = { tiles: {}, count: 0, root: null };
-  var DIR = 'assets/city/', TILE = 256, VERSION = 5, WORK = 11, LOOKS = 5, list = {}, asked = {}, nAsk = 0, W = null, subs = { tile: [], drop: [], near: [], far: [] }, ids = 0, wait = {}, OVER = {}, SEEN = C.seen = {}, GROWN = {}, WOOD = 1;   // (SEEN: materials put right after the tiles were made, tools/city/seenbin.py; GROWN: the real trees, tools/city/treesbin.py)
+  var DIR = 'assets/city/', TILE = 256, VERSION = 6, WORK = 14, LOOKS = 6, list = {}, asked = {}, nAsk = 0, W = null, subs = { tile: [], drop: [], near: [], far: [] }, ids = 0, wait = {}, OVER = {}, SEEN = C.seen = {}, GROWN = {}, WOOD = 1;   // (SEEN: materials put right after the tiles were made, tools/city/seenbin.py; GROWN: the real trees, tools/city/treesbin.py)
   // how far whole tiles reach, and how far road paint is drawn (m), by quality
   var REACH = { low: [420, 90], medium: [900, 200], high: [1400, 320] };
   C.TILE = TILE;
@@ -43,7 +43,7 @@
     var f = (n - 32768) * 3, k = (t.tx + t.from[f]) + '_' + (t.tz + t.from[f + 1]), u = C.tiles[k] || null, b = t.from[f + 2]; return { t: u, k: k, b: b, style: u ? u.bI[b * 8] : 0, top: u ? u.bH[b * 2 + 1] / 64 : C.height(x, z) };
   };
   var cuts = C.cuts = {};
-  C.cut = function (id, x, z, r) { cuts[id] = { x: x, z: z, r: r }; again(cuts[id]); };
+  C.cut = function (id, x, z, r, gone) { cuts[id] = { x: x, z: z, r: r, gone: gone }; again(cuts[id]); };   // (gone: nothing stands there now, so it shades nobody)
   C.cutAt = function (id, x, z) { var o = C.building(x, z); if (!o) return false; cuts[id] = { k: o.k, b: o.b }; again(cuts[id]); return true; };
   C.uncut = function (id) { var c = cuts[id]; if (!c) return; delete cuts[id]; again(c); };
   function again(c) { for (var k in C.tiles) if (touches(k, c)) ask(k); }
@@ -58,7 +58,7 @@
   }
   function cutsOf(t) {
     var l = [], ox = t[0] * TILE + TILE / 2, oz = t[1] * TILE + TILE / 2;
-    for (var id in cuts) { var c = cuts[id]; if (c.k) { var q = list[c.k]; if (Math.abs(q[0] - t[0]) < 2 && Math.abs(q[1] - t[1]) < 2) l.push({ x: q[0] - t[0], z: q[1] - t[1], b: c.b }); } else if (Math.abs(c.x - ox) < TILE * 1.5 + c.r && Math.abs(c.z - oz) < TILE * 1.5 + c.r) l.push({ x: c.x - ox, z: c.z - oz, r: c.r, b: null }); }
+    for (var id in cuts) { var c = cuts[id]; if (c.k) { var q = list[c.k]; if (Math.abs(q[0] - t[0]) < 2 && Math.abs(q[1] - t[1]) < 2) l.push({ x: q[0] - t[0], z: q[1] - t[1], b: c.b }); } else if (Math.abs(c.x - ox) < TILE * 1.5 + c.r && Math.abs(c.z - oz) < TILE * 1.5 + c.r) l.push({ x: c.x - ox, z: c.z - oz, r: c.r, b: null, gone: c.gone }); }
     return l;
   }
   C.height = function (x, z) { var t = C.at(x, z); if (!t) return 0; var i = Math.floor(x - t.x0), j = Math.floor(z - t.z0); return t.h[j * 256 + i] / 64; };
