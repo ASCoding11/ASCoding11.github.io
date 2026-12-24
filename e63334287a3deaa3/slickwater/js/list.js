@@ -150,6 +150,7 @@
       city/landmarks/villageplainwest
       city/landmarks/villagesseendata
       city/landmarks/villagesseen
+      city/landmarks/villagesaddress
       city/landmarks/eastsiderows
       city/landmarks/eastsiderows2
       city/landmarks/eastsiderows3
@@ -215,6 +216,8 @@
       city/landmarks/villagesphoto
       city/landmarks/villagesbway
       city/landmarks/villagesspot
+      city/landmarks/villagesdoors
+      city/landmarks/villagessheridan
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
       city/landmarks/villagebig

@@ -62,12 +62,7 @@
 
   // ------------------------------------------------------------------ the club at 61 Christopher Street, on the point where it meets Seventh Avenue South: brick over a street floor of old yellow plaster, fan windows, a red neon over the fire stairs
   look('Dup', 'brick', '#6e4c3f', '#d6d2c6', { h: 2.1 }); S('pOch', { kind: 0, tex: 'stucco', wall: '#94875f', rough: 0.95, grit: 1 }, 'pDupW');
-  own('christopher61', [51.6, 3040.5], [47.7, 3043.8, 45.9, 3025.9, 55.5, 3037.2], { H: 17.3, near: 110, w: 'pDupP', par: 0.4, f: [[57, 3046], [34, 3036]],
-    b: [[0, 6.6, 'pOch'], [6.6, 16.5, 'pDupW', 2.9, 3], [16.5, 17.3, 'pDupP']], m: [[6.4, 0.35, 0.35, 'pOch', 1], [16.2, 0.9, 0.6, 'pPaleP']],
-    fs: function (k, len, i) { var n = Math.round((len - 0.6) / 2.9), a; for (a = 0; a < n; a++) { var x = 0.3 + (a + 0.5) * (len - 0.6) / n; V.pane(k, V.round(x, 0.35, 1.5, 2.1), 0.05, 'vSash'); glass(k, x, 4.45, 1.05, 1.15); } },
-    d: [0, 1].map(function () { return function (k, len, i) { var n = Math.round((len - 0.6) / 2.9); bays(len, n, function (x, a) { V.ring(k, x, 2.45, 1.5, 0.22, 0.12, 'pOch', { n: 8, inner: false }); V.slab(k, x - 0.7, x + 0.7, 4.3, 4.44, 0.14, 'pOch', { under: true }); for (var f = 0; f < 3; f++) { V.slab(k, x - 0.7, x + 0.7, 7.18 + f * 3.3, 7.36 + f * 3.3, 0.12, 'pPaleP', { under: true }); V.slab(k, x - 0.72, x + 0.72, 9.55 + f * 3.3, 9.85 + f * 3.3, 0.07, 'pPaleP', { under: true }); } });
-      if (!i) { V.escape(k, len * 0.72, 3, [6.9, 10.2, 13.5], { bars: 0.4 }); k.box(len * 0.72, 0.75, 2.7, 0.24, 5.2, 6.1, 'vBlack', { plain: true }); V.text(k, 'THE PAIR', len * 0.72, 5.42, 0.44, 0.92, 'neonRed', { neon: 0.03 }); V.awning(k, len * 0.72 - 1, len * 0.72 + 1, 3.2, 1.2, 'awBlack'); }
-      else { V.blade(k, len - 1.2, 5, 0.4, 'CABARET', 0.4, 1, 'vBlack', 'neonRed', 4); V.blade(k, len - 1.2, 5, 0.4, 'CABARET', 0.4, -1, 'vBlack', 'neonRed', 4); door(k, len * 0.5, 0.1, 1.2, 2.5, 'vDoor'); } }; }) });
+// 'christopher61' stands in villagessheridan.js
 
   // ------------------------------------------------------------------ 130-132 MacDougal Street (1852): two brick houses behind one porch of cast-iron lace, a stoop under it, a grey cornice of brackets (the university's tall block stands behind)
   look('Mac', 'brick', '#7c4036', '#d9d6cc', { h: 2.05, w: 1.05, py: 4, px: 3, fr: 0.035 });
@@ -189,7 +184,7 @@
       bays(len, n, function (x, j) { if (j % 4 === 1) door(k, x, 0.15, 2.2, 2.8, 'vPane', 'vBlack'); V.slab(k, x - 1.7, x + 1.7, 3.6, 4, -0.35, 'vBlack', { z0: -0.6 }); }); }; }) });
 
   // 137 Varick Street at Spring Street: tan-grey brick in broad bands, square heads and round ones floor by floor in pairs, a pale stone foot
-  look('Var', 'brickbuff', '#7f7365', '#2b2a29', { bay: 4.7, fh: 4.15, w: 3.1, h: 2.15, sill: 0.95, n: 2, mw: 0.6 }); S('pVarR', { kind: 5, bay: 2.35, w: 1.3, h: 2.5, n: 1, sill: 0.85 }, 'pVarW'); S('pVarS', { kind: 0, tex: 'stone', wall: '#9a9182' }, 'pVarW'); S('pVarB', { tex: 'stone', wall: '#9a9182', w: 3.3, h: 2.4 }, 'pVarW');
+  look('Var', 'brickbuff', '#6b655c', '#2b2a29', { bay: 4.7, fh: 4.15, w: 3.1, h: 2.15, sill: 0.95, n: 2, mw: 0.6 }); S('pVarR', { kind: 5, bay: 2.35, w: 1.3, h: 2.5, n: 1, sill: 0.85 }, 'pVarW'); S('pVarS', { kind: 0, tex: 'stone', wall: '#9a9182' }, 'pVarW'); S('pVarB', { tex: 'stone', wall: '#9a9182', w: 3.3, h: 2.4 }, 'pVarW');
   own('varick137', [226.9, 4011.8], [251.1, 4022.4, 211.4, 4038.1, 202.5, 4015.9, 201.4, 4015.4, 199.7, 4016.1, 189.5, 3990.3, 231.7, 3973.5], { H: 38.5, near: 150, w: 'pVarP', par: 0, f: [[258, 3995], [205, 3970], [235, 4046]],
     b: [[0, 5, 'pVarS'], [5, 9.2, 'pVarB', 4.7], [9.2, 13.4, 'pVarR', 2.35], [13.4, 17.6, 'pVarW', 4.7], [17.6, 21.8, 'pVarR', 2.35], [21.8, 26, 'pVarW', 4.7], [26, 30.2, 'pVarR', 2.35], [30.2, 38.5, 'pVarW', 4.7, 2]], m: [[4.8, 0.4, 0.35, 'pVarS'], [9, 0.35, 0.25, 'pVarS', 1], [30, 0.35, 0.25, 'pVarS', 1], [37.6, 0.9, 0.75, 'pVarS']],
     fs: function (k, len) { k.wall(len - 0.8, 0.03, 0.8, 0.03, 0.2, 4.6, 'sblackG', { n: Math.round(len / 4.7), fl: 1 }); }, sh: function (k) { k.prism([228, 3998.6, 238.5, 3994.5, 246, 4013.5, 235.5, 4017.8], 38.5, 43, 'pVarP'); k.cap([228, 3998.6, 238.5, 3994.5, 246, 4013.5, 235.5, 4017.8], 43, 'cityRoof'); },
