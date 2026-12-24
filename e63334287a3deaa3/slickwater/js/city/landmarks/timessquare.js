@@ -1003,23 +1003,20 @@ L.add('restaurantRow', { local: true, x: -430, z: -87, near: 230, high: 25, cut:
       // the glass hall on the plaza over the stairs down
       k.flood = LIT; k.prism([-114, -434, -114, -424, -101, -424, -101, -434], 0.3, 5.3, 'ppGl', { plain: false }); k.flood = null; k.box(-107.5, -429, 13.8, 10.8, 5.3, 6, 'tsSteel', { top: 'tsRoof', under: true }); [[-114, -434], [-114, -424], [-101, -424], [-101, -434]].forEach(function (c) { k.box(c[0], c[1], 0.7, 0.7, 0, 5.4, 'tsSteel', { plain: true }); }); k.solid(-107.5, -429, 6.5, 5, 0, 6); k.at(-100.9, -429, Math.PI / 2); k.letters('1633', 0, 3.2, 0.1, 1.1, 'tsSilver', { r: 1 }); k.at(); k.box(-159.4, -443.8, 28.8, 16.8, 194, 202.6, 'tsDark', { top: 'tsRoof' });
       k.prism(B, 0, 30, 'thGreyP', { top: 'tsRoof' }); k.prism([-230.8, -462.2, -230.7, -425.5, -216.9, -425.5, -216.9, -462.2], 30, 37, 'thGreyP', { top: 'tsRoof' });
-      theatre(k, { s: 'GRISHAW', bl: 'GRISHAW', bu: 0.93, ad: 'knock', show: 'POSSUMS! THEY PLAY DEAD. YOU CLAP.', f: -1, x0: -230.6, x1: -197.4, z: -474.2, h: 25, w: 'Grey', trim: 'Grey', o: 'flat', n: 7, m: [0.45, 24], md: 4.4, c: '#0a3a22' });
+      theatre(k, { fr: 'GRISHAW', s: 'GRISHAW', ad: 'knock', f: -1, x0: -230.6, x1: -197.4, z: -474.2, h: 30.3, w: 'Grey', trim: 'Grey', o: 'flat', n: 7, m: [0.45, 24], md: 4.4, c: '#0a3a22' });
       theatre(k, { s: 'OVAL', ad: 'gold', show: 'HAMLET, BUT SHORTER', f: 1, x0: -230.6, x1: -197.4, z: -413.3, h: 14, w: 'Grey', trim: 'Grey', o: 'flat', n: 7, m: [0.6, 12], c: '#5a1408' });
-      scr([-222, -474.8, -206, -474.8].reverse(), 13, 21, { ads: ['knock', 'chowder', 'moose'], t: 9, off: 0.3 });
     }
   });
   // the Broadway: a palace for films once, now under a tower of green granite; its door looks at the street it is named after
   L.add('broadway53', { x: -132, z: -604, near: 260, high: 150, cut: [[-135.8, -634.2, 4], [-134.3, -611, 4], [-129.2, -591.4, 5]],
     shell: function (k) {
       var A = [-161.8, -605.5, -161.8, -572.6, -102.2, -572.7, -105.6, -605.6], C = [-162.4, -634.2, -162.4, -616.9, -108.6, -616.9, -110.3, -634.2];
-      solid(k, [-161.8, -616.8, -110.9, -580.5], 138); solid(k, A, 35); solid(k, C, 15.3); shops(k, [-161.8, -605.5, -161.8, -572.6, -102.2, -572.7, -105.6, -605.6, -106.8, -616.8], 6.4, ['lobby', 'coffee', 'lobby', 'stiff', 'tap', 'lobby', 'donut'], { b: 9 });
+      solid(k, [-161.8, -616.8, -110.9, -580.5], 138); solid(k, A, 35); solid(k, C, 15.3); shops(k, [-161.8, -605.5, -161.8, -572.6, -102.2, -572.7, -105.6, -605.6], 6.4, ['lobby', 'coffee', 'lobby', 'stiff', 'tap', 'lobby', 'donut'], { b: 9 });
       k.prism(A, 6.4, 27.2, 'bwG', { top: 'tsRoof' }); k.prism([-161.8, -616.8, -161.8, -605.5, -105.6, -605.5, -106.8, -616.8], 6.4, 27.2, 'bwG', { top: 'tsRoof' });
       // steps up from 52nd Street and from the theatre's side, as the laser scan of 2017 has them [x0, x1, z0, z1, from, to]
       [[-156, -112.5, -612, -573.4, 27.2, 35.4], [-112.5, -105.8, -608, -582, 27.2, 41], [-158, -114.5, -612, -576.2, 35.4, 80], [-161.8, -113, -616.3, -580.2, 35.4, 117.5], [-161.8, -113, -611.8, -580.2, 117.5, 122.4], [-113, -108, -606, -588, 41, 126], [-161.8, -113, -611.8, -584.2, 122.4, 138.4], [-161.8, -111.6, -608, -588.2, 138.4, 149.3]].forEach(function (q) { k.prism([q[0], q[2], q[0], q[3], q[1], q[3], q[1], q[2]], q[4], q[5], 'bwG', { top: 'tsRoof' }); });
-      k.prism(C, 0, 15.3, 'thGreyP', { top: 'tsRoof' });
-      theatre(k, { s: 'BOULEVARD', bl: 'BOULEVARD', bu: 0.1, ad: 'chowder', yaw: Math.PI / 2, W: 16.4, h: 19, w: 'Grey', trim: 'Lime', o: 'flat', n: 5, m: [0.5, 14], md: 4, c: [-108.4, -625.6] });
-      // the long side on 53rd Street: a second marquee and the posters of what has been
-      scr([-114, -634.3, -158, -634.3], 7.6, 12.6, { ads: ['chowder', 'baritone', 'automat', 'duchess'], t: 11 }); for (var i = 0; i < 9; i++) scr([-117 - i * 4.8, -634.3, -118.8 - i * 4.8, -634.3], 1, 3.7, { kind: 'poster', ads: [SHOWS[i % SHOWS.length]], off: 0.1, rim: 0.1, k: 0.8 });
+      k.prism(C, 0, 15.3, 'tfWash', { top: 'tsRoof' });
+      L.ts.boulevard(k);
     }
   });
   // the Gallo, 254 West 54th: an opera house that lasted three weeks, then a dance hall that lasted three years and is still talked about
@@ -1340,5 +1337,5 @@ L.add('restaurantRow', { local: true, x: -430, z: -87, near: 230, high: 25, cut:
   // Close work of a few hundred triangles is not worth a mesh of its own (two or three draw calls each, all at once round the square): it belongs to the building
   fold(['oneTimes', 'shubertAlley', 'passage41', 'hotelsEighth', 'fourTimes', 'sevenTimes', 'recruiting', 'theatres45_2', 'theatres48']);
   late(L.list.filter(function (o) { return /^(theatre(s|Row)|lyceum|merrywick|redSteps|substation42|restaurantRow)/.test(o.id); }));
-  halve(['fiveTimes', 'paramountPlaza'], 2);
+  halve(['fiveTimes', 'paramountPlaza', 'broadway53'], 2);
 })();

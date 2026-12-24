@@ -328,6 +328,59 @@
     }
   } };
 
+  // ------------------------------------------------------------------ 51st Street, upstairs in the back of the dark tower: a wall of milky glass in black steel (new since the granite was covered), a lit ribbon right across, the name standing on it, the way in and the
+  // cars' way under the house in one dark passage full of small lamps
+  P('Milk', 'stucco', '#b9bfbc', { rough: 0.35, grit: 0.15 });
+  FR.GRISHAW = { base: 'tfBlackP', m: [0.45, 25], canopy: function (k, h) {
+    var b = bx(k), F = h.F, W = h.W || 33.2; b(0, F + 1.4, W, 2.8, 4.6, 6.3, 'tfBlackP'); h.sg([-W / 2, F + 2.8, W / 2, F + 2.8], 4.75, 6.15, { kind: 'glow', c: '#46802a', off: 0.03, rim: 0, k: 0.55 }); h.sg([-8, F + 2.8, 8, F + 2.8], 4.8, 6.1, { kind: 'sign', s: 'POSSUMS! THEY PLAY DEAD. YOU CLAP.', off: 0.06, rim: 0, k: 1.2 }); h.bulbs(-W / 2 + 0.4, W / 2 - 0.4, 4.6, 2.7);
+    k.letters('GRISHAW', 2, 6.45, F + 2.5, 1.5, 'tfMint', { r: 0.6 }); }, draw: function (k, h) {
+    if (h.fine) return; var b = bx(k), F = h.F, T = h.H, W = h.W, n = 15, i;
+    k.wall(h.b, F, h.a, F, h.y0, T, 'tfBlackP', { plain: true }); k.quad([h.a, h.y0 + 1.7, F + 0.1], [h.b, h.y0 + 1.7, F + 0.1], [h.b, T, F + 0.1], [h.a, T, F + 0.1], 'tfMilk', { plain: true }); for (i = 0; i <= n; i++) b(h.a + W * i / n, F + 0.18, 0.12, 0.3, h.y0, T, 'tfBlackP'); for (i = 1; i <= 6; i++) b(0, F + 0.16, W, 0.22, 6.3 + 3.95 * i - 0.07, 6.3 + 3.95 * i + 0.07, 'tfBlackP');
+    b(h.a + 3.3, F + 0.6, 2.4, 0.9, 7, 23, 'tfBlackP'); h.sg([h.a + 2.2, F + 1.05, h.a + 4.4, F + 1.05], 14.4, 22.6, { kind: 'poster', ads: ['moose'], off: 0.03, rim: 0 }); k.quad([h.a, 0, -1.3], [h.a, 0, F], [h.a, T, F], [h.a, T, -1.3], 'tfBlackP', { plain: true }); k.quad([h.b, 0, F], [h.b, 0, -1.3], [h.b, T, -1.3], [h.b, T, F], 'tfBlackP', { plain: true });
+    b(h.a - 1.2, F - 1, 2.6, 2.6, 0, T, 'tfBlackP'); 'PARK'.split('').forEach(function (c, j) { k.letters(c, h.a - 1.2, 11.5 - j * 1.5, F + 0.34, 1, 'tfPaint', { r: 0.6 }); });
+  } };
+  // ------------------------------------------------------------------ Broadway at 53rd: the front of 1990 in polished grey granite without a window; a streamlined canopy of silver and brass with round ends, a silver rib that climbs from it up the edge of a tall name on edge,
+  // a corner box in light and dark bands, and round the corner the old side wall of painted brick with its roofed stairs of iron
+  P('Gran', 'stone', '#7a7976', { jw: 1.7, jh: 2.3, rough: 0.4, grit: 0.3 }); P('GranB', 'stone', '#8a857a', { jw: 1.9, jh: 1.9, rough: 0.5, grit: 0.3 }); P('GranD', 'stone', '#5a5a59', { jw: 1.9, jh: 3, rough: 0.3, grit: 0.3 }); P('Wash', 'brickbuff', '#8f897d'); P('Chrome', 'stucco', '#b9b9b4', { metal: 0.2, rough: 0.4 }); P('Slab', 'stucco', '#2a3036', { rough: 0.35 });
+  S('tfTube', { kind: 4, tex: 'stucco', wall: '#dfe8ff', sp: '#c9ced6', glow: 1.7, grit: 0 });
+  H.boulevard = function (k) {
+    var yaw = PI / 2 + 0.163, x0 = -107.25, z0 = -620, c = Math.cos(yaw), n = Math.sin(yaw), b = bx(k), i, m = -4.6, W = function (u, d) { return [x0 + c * u + n * d, z0 - n * u + c * d]; }, sg = function (u0, d0, u1, d1, y0, y1, o) { var p = W(u0, d0), q = W(u1, d1); H.scr([p[0], p[1], q[0], q[1]], y0, y1, o); };
+    k.at(x0, z0, yaw); k.flood = H.WARM; k.box(m, -3.35, 19.8, 8.9, 4.2, 27.4, 'tfGran', { top: 'tsRoof' }); [[-14.5, m - 5], [m + 5, 5.3]].forEach(function (q) { k.box((q[0] + q[1]) / 2, -3.35, q[1] - q[0], 8.9, 0, 4.2, 'tfGran'); b((q[0] + q[1]) / 2, 1.12, q[1] - q[0], 0.1, 0, 0.6, 'tfSlab'); });
+    // the way in: eight doors in brass behind two dark round pillars
+    b(m, 0.5, 10, 0.3, 3.1, 4.4, 'tfSlab'); H.doors(k, m - 5, m + 5, 0.6, 3.1); sg(m - 5, 0.52, m + 5, 0.52, 0.12, 3.97, { kind: 'shops', ads: ['lobby'], b: 7, off: 0, rim: 0 }); [-2.6, 2.6].forEach(function (u) { k.tube([[m + u, 0, 1.6], [m + u, 4.4, 1.6]], 0.36, 10, 'tfSlab'); }); [m - 7, 3.2].forEach(function (u, j) { sg(u - 0.7, 1.1, u + 0.7, 1.1, 0.9, 3, { kind: 'poster', ads: ['chowder'], off: 0.08, rim: 0.1, k: 0.8 }); });
+    // the canopy: one round-ended slab on the other
+    var lay = function (w, d, r, y0, y1, s) { var P = [], j; for (j = 0; j <= 6; j++) P.push(m - w + r - Math.cos(j * PI / 12) * r, 0.6 + d - r + Math.sin(j * PI / 12) * r); for (j = 6; j >= 0; j--) P.push(m + w - r + Math.cos(j * PI / 12) * r, 0.6 + d - r + Math.sin(j * PI / 12) * r); P.push(m + w, 0.5, m - w, 0.5); k.prism(P, y0, y1, s, { top: s, plain: true }); };
+    k.flood = null; lay(6.1, 4.3, 1.9, 4.35, 4.6, 'tfChrome'); lay(6.4, 4.6, 2.1, 4.6, 4.75, 'tfBrass'); lay(6.3, 4.5, 2, 4.75, 4.95, 'tfChrome'); lay(6.2, 4.4, 2, 4.95, 6.05, 'tfSlab'); lay(6.4, 4.6, 2.1, 6.05, 6.2, 'tfBrass'); lay(6.3, 4.5, 2, 6.2, 6.4, 'tfChrome'); lay(5.4, 3.7, 1.7, 6.4, 7.3, 'tfChrome');
+    k.quad([m - 5.9, 4.33, 0.6], [m + 5.9, 4.33, 0.6], [m + 4.6, 4.33, 4.7], [m - 4.6, 4.33, 4.7], 'tfPaint', { plain: true, n: [0, -1, 0] }); for (i = 0; i < 14; i++) b(m - 4.5 + (i % 7) * 1.5, 1.8 + (i > 6 ? 1.8 : 0), 0.24, 0.24, 4.29, 4.33, 'tsWarm');
+    sg(m - 4.3, 5, m - 0.6, 5, 5, 6, { kind: 'sign', s: 'BOULEVARD', off: 0.05, rim: 0, k: 1.2 }); sg(m + 0.6, 5, m + 4.3, 5, 5, 6, { kind: 'sign', s: 'CHOWDER!', off: 0.05, rim: 0, k: 1.2 });
+    // the rib of silver with its tube of white light, the board over the canopy, the name on edge
+    var rib = [[4.95, 5.6], [5.1, 6.7], [4.8, 7.7], [4.1, 8.2], [3.9, 9]], up = [[3.9, 9], [3.9, 15.6], [3.7, 16.1], [2.8, 16.3], [2.8, 25.4], [2.4, 25.9], [0.6, 25.9]], tube = function (P, r, st, o) { k.tube(P.map(function (p) { return [m, p[1], p[0] + o]; }), r, 6, st); };
+    tube(rib, 0.42, 'tfChrome', 0); tube(up, 0.3, 'tfChrome', 0); tube(rib, 0.09, 'tfTube', 0.42); tube(up, 0.09, 'tfTube', 0.28);
+    b(m, 2.3, 0.5, 3.1, 8.6, 15.8, 'tfSlab'); b(m, 1.7, 0.5, 2.1, 15.8, 25.8, 'tfSlab'); [1, -1].forEach(function (e) { var u = m + e * 0.27; if (e > 0) sg(u, 3.55, u, 0.95, 9, 15.4, { kind: 'poster', ads: ['chowder'], off: 0.04, rim: 0.08 }); else sg(u, 0.95, u, 3.55, 9, 15.4, { kind: 'poster', ads: ['chowder'], off: 0.04, rim: 0.08 });
+      var p = W(u, 1.7); k.at(p[0], p[1], yaw + e * PI / 2); 'BOULEVARD'.split('').forEach(function (q, j) { k.letters(q, 0, 24.4 - j * 1.02, 0.04, 0.78, 'tfTube', { r: 0.7 }); }); k.at(x0, z0, yaw); });
+    k.at();
+    H.solid(k, [-115, -625.2, -105.9, -605.6], 27); H.solid(k, [-119.5, -634.9, -107.4, -625.2], 18.6);
+    // the corner box in bands
+    var box4 = function (g, y0, y1, s) { k.prism([-119.5, -634.9 - g, -119.5, -625.2, -106.6 + g, -625.2, -108.2 + g, -634.9 - g], y0, y1, s, { top: s }); }; k.flood = H.WARM; box4(0, 0, 18.6, 'tfGranB'); [[0, 0.6], [7.6, 8], [9.2, 11], [11.7, 12], [12.8, 14.6], [15.3, 15.6], [16.2, 17.7]].forEach(function (y) { box4(0.05, y[0], y[1], 'tfGranD'); }); k.flood = null;
+    H.scr([-107.01, -627.7, -107.98, -633.6], 3.9, 6.3, { kind: 'poster', ads: ['chowder'], off: 0.12, rim: 0.14 }); H.scr([-111.3, -634.9, -118.4, -634.9], 3.9, 6.3, { kind: 'poster', ads: ['chowder'], off: 0.12, rim: 0.14 });
+    k.at(-114.6, -634.9, PI); k.letters('BOULEVARD THEATRE', 0, 3.3, 0.06, 0.34, 'tfPaint', { r: 0.6 }); b(0, 0.03, 6.6, 0.1, 0.6, 3.1, 'tfIron'); H.doors(k, -3.3, 3.3, 0.12, 3.1); k.at(-107.49, -630.6, yaw); k.letters('BOULEVARD', 0, 3.3, 0.1, 0.34, 'tfPaint', { r: 0.6 }); b(0, 0.05, 4.8, 0.14, 0.7, 3.1, 'tfPaint'); [-2.4, -0.8, 0.8, 2.4].forEach(function (u) { b(u, 0.12, 0.09, 0.1, 0.7, 3.1, 'tfBrass'); }); b(0, 0.12, 4.8, 0.1, 1.85, 1.95, 'tfBrass');
+    // 53rd Street: doors and bills in the brick, the stairs over them
+    k.at(-140, -634.2, PI); for (i = 0; i < 8; i++) b(-19 + i * 5, 0.04, 1.3, 0.12, 0, 2.4, 'tfIron'); b(1, 0.05, 42, 0.14, 4, 4.25, 'tfTaupeD'); b(1, 0.05, 42, 0.14, 14.3, 14.6, 'tfTaupeD'); for (i = 0; i < 8; i++) { b(-19 + i * 5, 0.2, 0.2, 0.3, 2.75, 3, 'tsWarm'); }
+    var h = { F: 0, fine: false }, hf = { F: 0, fine: true }, st = function (u0, y0, u1, y1) { [0.25, 1.35].forEach(function (d) { H.strut(k, [u0, y0, d], [u1, y1, d], 0.09, 'tfIron'); H.strut(k, [u0, y0 + 1, d], [u1, y1 + 1, d], 0.05, 'tfIron'); }); for (var j = 1; j < 12; j++) b(u0 + (u1 - u0) * j / 12, 0.8, 0.34, 1.1, y0 + (y1 - y0) * j / 12 - 0.03, y0 + (y1 - y0) * j / 12 + 0.02, 'tfIron'); k.quad([Math.min(u0, u1) - 0.2, (u0 < u1 ? y0 : y1) + 2.3, 1.7], [Math.max(u0, u1), (u0 < u1 ? y1 : y0) + 2.3, 1.7], [Math.max(u0, u1), (u0 < u1 ? y1 : y0) + 2.7, 0], [Math.min(u0, u1) - 0.2, (u0 < u1 ? y0 : y1) + 2.7, 0], 'tfIron', { plain: true }); };
+    [[-19.4, -15.6, 9.4], [-10.6, 13, 5.9]].forEach(function (q) { balcony(k, h, q[0], q[1], q[2], 1.5); balcony(k, hf, q[0], q[1], q[2], 1.5); b((q[0] + q[1]) / 2, 0.9, q[1] - q[0] + 0.3, 1.8, q[2] + 2.3, q[2] + 2.42, 'tfIron'); for (var j = 0, w = Math.round((q[1] - q[0]) / 2.6); j <= w; j++) b(q[0] + (q[1] - q[0]) * j / w, 1.46, 0.08, 0.08, q[2], q[2] + 2.3, 'tfIron'); b(q[0] + 1.6, 0.03, 1.1, 0.1, q[2], q[2] + 2.1, 'tfSlab'); }); st(-15.6, 9.4, -10.6, 5.9); st(13, 5.9, 19, 2.6); k.at();
+    for (i = 0; i < 7; i++) H.scr([-121.95 - i * 5, -634.2, -125.05 - i * 5, -634.2], 0.8, 3.2, { kind: 'poster', ads: [['chowder', 'baritone', 'automat', 'duchess', 'moose', 'knock', 'gold'][i]], off: 0.1, rim: 0.1, k: 0.8 });
+  };
+  // ------------------------------------------------------------------ 42nd Street west of Ninth: slabs of honey-coloured sandstone, a frame of pale metal with five great windows one over the other, leaning back a little, a long orange banner, big yellow letters standing free over the door
+  P('Honey', 'stone', '#9c8259', { jw: 1.9, jh: 0.75, rough: 0.85 }); P('HoneyD', 'stone', '#836a45', { jw: 1.3, jh: 0.75 }); P('Zinc', 'stucco', '#a3a39e', { jw: 1.2, jh: 1.1, metal: 0.15, rough: 0.45 }); P('Tanger', 'stucco', '#d0662a'); P('Yolk', 'stucco', '#d9a21c', { rough: 0.5 });
+  S('tfPane', { kind: 1, bay: 5.2, fh: 2.9, w: 5.1, h: 2.75, sill: 0.06, n: 1, dep: 0.12, px: 4, py: 1, fr: 0.05, tex: 'stucco', wall: '#9fa4a7', mu: '#7c8184', gl: '#aebfc6', bl: 0, e: 0.2, lit: 2.2 });
+  FR["PLAYWRIGHTS' CORNER"] = { base: 'tfHoney', m: [0.36, 9], canopy: function (k, h) { var b = bx(k), F = h.F; b(-2, F + 0.8, 9.4, 1.6, 4.05, 4.25, 'tfZinc'); h.bulbs(-6.4, 2.4, 4.05, 1.5); k.letters('PLAYWRIGHTS', 0.3, 4.75, F + 1.5, 1.18, 'tfYolk', { r: 0.62 }); k.letters('CORNER', 3.2, 3.55, F + 1.7, 0.85, 'tfTanger', { r: 0.62 }); b(0.3, F + 1.35, 12, 0.08, 4.62, 4.72, 'tfIron'); b(3.2, F + 1.55, 6, 0.08, 3.42, 3.5, 'tfIron'); }, draw: function (k, h) {
+    if (h.fine) return; var b = bx(k), F = h.F, T = h.H, i, x = 1.1;
+    k.wall(h.b, F, h.a, F, h.y0, T, 'tfHoney', { plain: true }); b((x + h.b) / 2, F + 0.2, h.b - x, 0.8, 3.7, T + 1.6, 'tfHoney'); b((h.a + x) / 2, F, x - h.a, 0.5, T - 2.2, T, 'tfHoneyD');
+    b(-3.1, F + 0.25, 7.4, 0.6, 5.9, T - 0.2, 'tfZinc'); k.quad([-5.7, 5.9, F + 0.6], [-0.5, 5.9, F + 0.6], [-0.5, 17.5, F + 0.6], [-5.7, 17.5, F + 0.6], 'tfPane'); for (i = 0; i <= 4; i++) b(-3.1, F + 0.65, 5.4, 0.2, 5.9 + i * 2.9 - 0.1, 5.9 + i * 2.9 + 0.1, 'tfZinc'); b(-3.1, F + 0.58, 5.2, 0.1, 17.9, 19.6, 'tfIron');
+    b(4.6, F + 0.75, 2.3, 0.12, 6.6, 14, 'tfTanger'); close(k, h, 'tfHoneyD', T);
+  } };
+  P('Mint', 'stucco', '#3f7a62', { rough: 0.5 });
+
   // ------------------------------------------------------------------ the new wing beside the little palace on 48th (2022): dark panels set back, a pale box pushed out before them, a bay of glass in brass on its corner, a lit board and the name on edge
   P('WingD', 'stucco', '#4b3a40', { jw: 2.4, jh: 0.9, rough: 0.5 }); P('WingP', 'stucco', '#b3a794', { jw: 1.6, jh: 2.2, rough: 0.6 }); S('tfBay', { kind: 1, bay: 2.8, fh: 2.15, w: 2.75, h: 2.05, sill: 0.05, n: 1, dep: 0.1, px: 1, py: 1, fr: 0.02, tex: 'stucco', wall: '#b98a45', mu: '#b98a45', gl: '#d8d2c4', bl: 0, e: 0, lit: 3 });
   L.add('annex48', { local: true, x: 102, z: -235, near: 110, high: 19, cut: [],

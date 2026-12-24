@@ -344,3 +344,16 @@ The playhouse on 51st Street (rebuilt: tower, pillars, panel, copper hood) and t
 - Times Square Church (51494549693).jpg (ajay_suresh, CC BY 2.0)
 - Times Square Church Mar 2022 05.jpg (Epicgenius, CC BY-SA 4.0)
 - Times Square Church Mar 2022 06.jpg (Epicgenius, CC BY-SA 4.0)
+
+The theatre upstairs on 51st Street, the great one on Broadway at 53rd and the playhouse on 42nd west of Ninth, compared with:
+
+- Broadway Theatre Nov 2021 01.jpg (Epicgenius, CC BY-SA 4.0)
+- Broadway Theatre Nov 2021 03.jpg (Epicgenius, CC BY-SA 4.0)
+- Broadway Theatre Nov 2021 07.jpg (Epicgenius, CC BY-SA 4.0)
+- Broadway Theatre Nov 2021 11.jpg (Epicgenius, CC BY-SA 4.0)
+- Gershwin Theatre - Wicked (54077363135).jpg (ajay_suresh, CC BY 2.0)
+- Gershwin Theatre NYC.jpg (Photo: Andreas Praefcke, GFDL)
+- Gershwin Theatre, September 2024 01.jpg (DaHuzyBru, CC BY-SA 4.0)
+- King Kong at the Broadway Theater (48047447453).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- Playwrights-horizons.jpg (Americasroof, CC BY-SA 3.0)
+- Playwrights Horizons (55283801874).jpg (Ajay Suresh, CC BY 4.0)
