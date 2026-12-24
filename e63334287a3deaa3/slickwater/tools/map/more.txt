@@ -705,7 +705,7 @@ l:curryHill|f|1|Curry Hill||Follow your nose down Lexington.|Sigue tu olfato por
 l:flowersNorthWest|s|1|The flower market|El mercado de flores|At six in the morning the pavement is a jungle.|A las seis de la mañana la acera es una selva.||
 l:wholesaleRow|s|2|Wholesale row, Broadway|Los mayoristas de Broadway|Hats, watches and umbrellas, by the dozen only.|Sombreros, relojes y paraguas, solo por docena.||
 l:littleGarden|p|2|The little garden, 29th Street|El jardincito, calle 29|Step in from the street. It gets quiet at once.|Entra desde la calle. De pronto hay silencio.||
-l:taxiGarage|w|2|The taxi garage|El garaje de taxis|Where the yellow cabs sleep, two hours at a time.|Donde duermen los taxis amarillos, de dos en dos horas.||
+l:taxiGarage2|w|2|The taxi garage|El garaje de taxis|Where the yellow cabs sleep, two hours at a time.|Donde duermen los taxis amarillos, de dos en dos horas.||
 l:meatCanopyA|s|2|The meat market sheds|Los cobertizos del mercado de carne|Sides of beef hung from these rails. The hooks are still there.|De estos rieles colgaban reses. Los ganchos siguen ahí.||
 l:essexMarketOld|f|1|The old Essex market|El viejo mercado de Essex|Pushcarts got a roof, by order of the mayor.|Los carritos tuvieron techo, por orden del alcalde.|1940|
 l:chinaMott|f|2|Mott Street|Mott Street|Roast ducks in the windows and lanterns over the street.|Patos asados en las vitrinas y faroles sobre la calle.||

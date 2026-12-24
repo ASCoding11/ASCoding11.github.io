@@ -7,7 +7,10 @@
   var L = RP.Landmarks, S = L.style, V = RP.Villages, P0 = { plain: true };
   S('lkbP', { kind: 0, tex: 'stucco', wall: '#a39c8e', rough: 0.9, grit: 1 }); S('lksP', { kind: 0, tex: 'brickbuff', wall: '#a89b82', grit: 1 }); S('lkfP', { kind: 0, tex: 'stone', wall: '#a89779', jw: 0.9, jh: 0.42, grit: 1 });
   S('lkoW', { kind: 1, bay: 2.9, fh: 3.7, w: 1.15, h: 2.05, sill: 0.95, px: 2, py: 2, dep: 0.22, tex: 'brick', wall: '#7c4238', mu: '#4a3a32', bl: 0.5, lit: 0.7, e: 0.6 }); S('lkoP', { kind: 0 }, 'lkoW'); S('lkPale', { kind: 0, tex: 'stone', wall: '#b9b0a0', rough: 0.9 });
-  function door(k, x, w, h, z) { k.quad([x - w / 2, 0.35, z], [x + w / 2, 0.35, z], [x + w / 2, h, z], [x - w / 2, h, z], 'vDoor', P0); }
+  function door(k, x, w, h, z) {   // two leaves of planks, each with a frame and three rails
+    k.quad([x - w / 2, 0.35, z], [x + w / 2, 0.35, z], [x + w / 2, h, z], [x - w / 2, h, z], 'vWood', P0);
+    [-1, 1].forEach(function (s) { var u = Math.min(x + s * 0.02, x + s * w / 2), v = Math.max(x + s * 0.02, x + s * w / 2), o = { top: false, z0: z }; [[u, u + 0.12], [v - 0.12, v]].forEach(function (q) { V.slab(k, q[0], q[1], 0.35, h, z + 0.05, 'vWood', o); }); [0.35, 1.15, h - 0.2].forEach(function (y) { V.slab(k, u + 0.12, v - 0.12, y, y + 0.2, z + 0.045, 'vWood', { z0: z }); }); V.slab(k, x + s * 0.1 - 0.025, x + s * 0.1 + 0.025, 1.25, 1.6, z + 0.09, 'vGold', { z0: z + 0.05 }); });
+  }
   // the street front: two sides (towers, each T high) and between them a gable; q.s the wall, q.t what is round the openings
   function front(k, near, q) {
     var l = V.front(k, q.a, q.b), w = q.w, m = l / 2, c = l - 2 * w, i, x, sides = [[0, w, q.T[0]], [l - w, l, q.T[1]]];

@@ -15,7 +15,7 @@
     mpSn30: 'k tan DS | Lime 5.6 | crown=1 belt=2,-2', mp58e339: 'k red S | Lime 5 | crown=.8 belt=1', mpSn25: 'k red DS | Lime 5.6 | crown=.8 belt=2,-2',
     mpMn611: 'k red DSD | Rust 4.6 | crown=.8 belt=1', mpSn16: 'k red WSW | Gran 4.6 |', mp58e210: 'k white WSW | Gran 4.6 |',
     mp58e320: 'k white WSW | Gran 4.6 |', mp58e420: 'k tan WNW | Gran 4.8 |', mp58e410: 'k #8a745c WSW | Black 4.6 |',
-    mp57e19: 'g #aeb8bb #c6d0d2 #d8e4e8 | Glass 5 | office', mp57e145: 'l lime W | Lime 5.4 | beaux f=12', mp57e5: 'l red S | Show 5.4 | round',
+    mp57e19: 'g #b9cbca #d3e0df #cfe6e4 | Glass 5 | office', mp57e145: 'l lime W | Lime 5.4 | beaux f=12', mp57e5: 'l red S | Show 5.4 | round',
     mp57e447: 'k salmon SDS | Lime 5.6 | crown=.8 belt=2,-2', mpSn4: 'k buff S | Lime 5.6 | crown=.8 belt=2,-2', mp57e317: 'k red SDS | Lime 5.6 | crown=1 belt=2,-2',
     mp57e419: 'k brown SDDS | Lime 5.6 | crown=1 belt=2,-2', mp57e345: 'k tan S | Lime 5.6 | crown=.8 belt=2,-2', mp57e333: 'k red SDDS | Lime 5.6 | crown=.8 belt=2,-2',
     mp57e441: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats', mp57e227: 'k red DS | Lime 5.6 | crown=.8 belt=2,-2', mp57e207: 'g #a9b4b7 #c3cbcd #cfdde2 | Glass 5.5 | flats',
