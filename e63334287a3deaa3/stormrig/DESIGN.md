@@ -278,7 +278,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (An arrow under a thumb button comes in towards the middle until it is clear of it, `SR.Touch.over`; one on a gauge's label moves up or down past it, `beside`.)
   `text()` never writes smaller than 11 pixels on a touch screen, and `sub()` is how far under a figure its name then has to stand. While Kit's hands are busy at a bench the subtitles stand at
   the top on every screen.
-* **Texts on the display never lie on each other.** While a boss's name and bar are up the compass is away (it lives in the same place). The names and distances at the markers are written
+* **Texts on the display never lie on each other.** Arrows at the edge keep clear of what is being said (`unsaid` in hud.js), and while a title is up on a phone, speech and news go under it (`:has(#card.on)` in game.css). While a boss's name and bar are up the compass is away (it lives in the same place). The names and distances at the markers are written
   in order (places to go before foes, near before far), and one that finds no room is left out; its mark stays. On a phone the goal stands in the middle under a boss's bar;
   `SR.Hud.below(px)` keeps so many pixels free between the two for something of a level's own (Patrol's lamps). `SR.Touch.left` and `.high` say where the flier's buttons begin, and the
   charge gauge gives way to them. Looked at in fights at 360×640, 375×553, 390×844, 667×375, 740×340, 844×340 and 844×390, the last two also with a notch.
