@@ -15,10 +15,16 @@ for q in R['E']:
     if -1500 < a[0] < 150 and -1300 < a[1] < 1000 and isinstance(q[2], int) and 0 <= q[2] < len(R['names']) and q[15] < 0: L.append(sg.LineString([a[:2], *(a[:2] + np.cumsum(np.array(q[18]).reshape(-1, 2) / 10, axis=0) if q[18] and q[3] != 3 else []), b[:2]]))
 from shapely import STRtree; RT = STRtree(L)
 def ring(r): return np.array(sg.polygon.orient(sg.Polygon(r), 1).exterior.coords)[:-1]
+def open_(r, y):   # a court over 60 m2 stays open: the ring is cut in two through its middle, across its long way (the lowest part keeps one outline: its own court is roofed over at the street floors)
+    c = [sg.Polygon(h) for h in r.interiors if sg.Polygon(h).area > 60]
+    if not c or y < 12: return [r]
+    c = max(c, key=lambda q: q.area); o = c.centroid; x0, z0, x1, z1 = r.bounds; g = sg.Polygon(r.exterior, [h for h in r.interiors if sg.Polygon(h).area > 60])
+    H = [sg.box(x0 - 1, z0 - 1, o.x, z1 + 1), sg.box(o.x, z0 - 1, x1 + 1, z1 + 1)] if x1 - x0 > z1 - z0 else [sg.box(x0 - 1, z0 - 1, x1 + 1, o.y), sg.box(x0 - 1, o.y, x1 + 1, z1 + 1)]
+    return [sg.Polygon(q.exterior) for b in H for q in plans.rings(g.intersection(b)) if q.area > 20]
 out = []
 for w, a, cl, y, h, c in sorted(J('left.json'), key=lambda t: t[1]):
-    if y >= 1946 or h < 60 and a not in ('171 West 57', '200 West 58', '636 11 Av') or a in SKIP: continue
-    q = plans.near(c[0], c[1], 40)[0][2]; lv = [(y0, y1, ring(r)) for y0, y1, P in plans.plan(q, 1.3, 4.5, 26) for r in P]
+    if y >= 1946 or h < 60 and a not in ('171 West 57', '200 West 58', '636 11 Av', '335 West 38', '325 West 37') or a in SKIP: continue
+    q = plans.near(c[0], c[1], 40)[0][2]; lv = [(y0, y1, ring(r)) for y0, y1, P in plans.plan(q, 1.3, 4.5, 26) for p in P for r in open_(p, y0)]
     if np.hypot(*(q['c'] - c)) > .6 or not lv: print('not found', a); continue
     B = lv[0][2]; base = [l for l in lv if l[0] == 0]
     if len(base) > 1: print('in pieces', a); continue

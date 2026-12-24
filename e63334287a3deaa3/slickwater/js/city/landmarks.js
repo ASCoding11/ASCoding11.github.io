@@ -458,9 +458,11 @@
     // and none builds over a room you can go into: a room opens the City's own wall (js/rooms.js), or that of the landmark it names (def.landmark)
     var RO = (RP.Rooms && RP.Rooms.list || []).filter(function (r) { return r.def.at && !r.def.landmark && !r.noWall; }).map(function (r) { var a = r.def.at; return [a.x + Math.sin(a.yaw) * 1.5, a.z + Math.cos(a.yaw) * 1.5]; });
     function room(P) { return P && RO.some(function (p) { for (var i = 0, j = P.length - 2, y = false; i < P.length; j = i, i += 2) if ((P[i + 1] > p[1]) !== (P[j + 1] > p[1]) && p[0] < (P[j] - P[i]) * (p[1] - P[i + 1]) / (P[j + 1] - P[i + 1]) + P[i]) y = !y; return y; }); }
+    // (a house and its wings, r.wing, are one house of the City's: a room in one of them has them all left out, or the room would stand without its walls)
+    var full = new Set(); L.list.forEach(function (o) { (o.rows || []).forEach(function (r) { if (room(out(r))) full.add(r.wing || r); }); });
     L.list.forEach(function (o) {
       if (!o.rows) return; var kind = o.id.replace(/\d+$/, '');
-      for (var i = o.rows.length - 1; i >= 0; i--) if (met(H, o.cut[i]) || room(out(o.rows[i])) || met(W, o.cut[i], 0.8, kind, out(o.rows[i]))) { L.spared.push(o.id + ' ' + o.rows[i][0]); o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); }
+      for (var i = o.rows.length - 1; i >= 0; i--) if (met(H, o.cut[i]) || full.has(o.rows[i].wing || o.rows[i]) || met(W, o.cut[i], 0.8, kind, out(o.rows[i]))) { L.spared.push(o.id + ' ' + o.rows[i][0]); o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); }
       o.cut.forEach(function (c, i) { put(W, [c[0], c[1], 1, kind, out(o.rows[i])]); });
     });
     L.list = L.list.filter(function (o) { if (o.outline && room(o.outline)) { L.spared.push(o.id); return false; } return !o.rows || o.rows.length; });   // (o.outline: of a house that isn't in a list, [x, z, ...], so that it can be left out for a room)

@@ -22,6 +22,8 @@
     [['342 West 53 rear', -424, -622.5, R(-429.8, -628.8, -418.2, -616.2), 11.2, 'red', 'flat', 3, [], [], 1900, 0]]
   );
 
+  if (V.split) V.split(V.CHLOFTS, 'lofts');   // the lower wings that tools/landmarks/westshapes.py measured (villagecolours.js has done it for the lists before ours)
+
   // ------------------------------------------------------------------ the two billboards in a V on the roof of 617 Eleventh Avenue, one for each way the traffic comes
   S('bbSteel', { kind: 0, tex: 'stucco', wall: '#3a3d3e', rough: 0.6, metal: 0.4 }); S('bbBlue', { kind: 0, tex: 'stucco', wall: '#1d4f63', rough: 0.5, grit: 0.15 }); S('bbSun', { kind: 0, tex: 'stucco', wall: '#d59a3a', rough: 0.5, grit: 0.15 }); S('bbCream', { kind: 0, tex: 'stucco', wall: '#d9d0b8', rough: 0.5, grit: 0.15 });
   L.add('billboards617', { local: true, x: -1123.5, z: -57.5, near: 120, high: 20, cut: [],
