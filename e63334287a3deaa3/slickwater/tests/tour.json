@@ -575,5 +575,6 @@
 {"area": "lower east side", "name": "The Bowery, the last lamp shops", "at": [1440, 1.7, 4176, 62, 5]},
 {"area": "lower east side", "name": "Eldridge Street, a temple in an old house", "at": [1718.5, 1.7, 4497.9, 83, 8]},
 {"area": "lower east side", "name": "Riis Houses from the air", "at": [2540, 60, 2880, 80, -20]},
+{"area": "villages", "name": "Seventh Avenue South and Christopher Street, the red cigar shop", "at": [28, 1.8, 3079, 232, 8]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
