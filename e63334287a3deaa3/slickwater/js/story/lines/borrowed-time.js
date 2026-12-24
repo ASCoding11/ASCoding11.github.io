@@ -122,6 +122,18 @@ scanner radio: We've lost the coupe. It'll turn up. They always do.
 jonah: Odell? I'm through. Nobody behind me.
   > ¿Odell? Ya pasé. No viene nadie atrás.
 
+== cab story
+sal: Hey! Is that Walter Quill's car?
+  > ¡Oye! ¿Ese es el auto de Walter Quill?
+jonah: It's his funeral!
+  > ¡Es su funeral!
+sal: I know! I'm late for it! I'm behind you!
+  > ¡Ya sé! ¡Voy tarde! ¡Voy detrás de ti!
+jonah: Odell, a taxi's following me. With its lights on.
+  > Odell, me viene siguiendo un taxi. Con las luces prendidas.
+odell phone: That's Sal. Your father taught him to park. It took a winter.
+  > Es Sal. Tu padre le enseñó a estacionarse. Tardó todo un invierno.
+
 == streets story
 jonah: Who's there already?
   > ¿Quiénes llegaron ya?
@@ -144,42 +156,12 @@ odell phone: Your father wrote down the way he wants to go. Drive it once. Warm 
   > Tu padre dejó escrito por dónde quiere ir. Haz el recorrido una vez. Que se caliente.
 jonah: He planned his own traffic?
   > ¿Planeó su propio tráfico?
-odell phone: "One. Broadway, past City Hall. Honk."
+odell phone: "One. City Hall. Honk."
   > «Uno. Broadway, frente al Ayuntamiento. Toca la bocina.»
 jonah: Honk why?
   > ¿Para qué?
 odell phone: It just says honk.
   > Solo dice que la toques.
-
-== napkins chat
-jonah: I opened the glove box. There's forty napkins in here.
-  > Abrí la guantera. Hay cuarenta servilletas.
-odell phone: He used to say you never know.
-  > Él decía que uno nunca sabe.
-jonah: Never know what?
-  > ¿Nunca sabe qué?
-odell phone: He never said.
-  > Eso nunca lo dijo.
-
-== taxi chat
-jonah: A taxi just let me in. On purpose.
-  > Un taxi me acaba de dejar pasar. A propósito.
-odell phone: Nobody cuts off a hearse.
-  > Nadie se le cruza a un auto fúnebre.
-jonah: She's not a hearse.
-  > No es un auto fúnebre.
-odell phone: She is today.
-  > Hoy sí.
-
-== ticket chat
-jonah: There's a parking ticket up in the visor. It's older than I am.
-  > Hay una multa en el parasol. Es más vieja que yo.
-odell phone: He was going to fight that one.
-  > Esa la iba a pelear.
-jonah: Did he have a case?
-  > ¿Tenía razón?
-odell phone: He was parked on a hydrant. He had a hobby.
-  > Estaba parado frente a un hidrante. Lo que tenía era un pasatiempo.
 
 == clock story
 odell phone: How does she sound?
@@ -215,22 +197,65 @@ jonah: What for?
 odell phone: Honking.
   > Por tocar la bocina.
 
-== broadway chat
-odell phone: "Two. Straight on. Don't let anybody in."
-  > «Dos. Todo derecho. No dejes pasar a nadie.»
-jonah: That's not a direction. That's just how he drove.
-  > Esa no es una indicación. Así manejaba.
-
-== church story
-odell phone: "Three. Trinity Church. Take off your hat."
-  > «Tres. La iglesia de la Trinidad. Quítate el sombrero.»
+== hat story
+odell phone: "Two. The Woolworth Building. Take off your hat. It used to be the tallest."
+  > «Dos. El edificio Woolworth. Quítate el sombrero. Antes era el más alto».
 jonah: I don't have a hat.
   > No tengo sombrero.
 odell phone: "If you don't have a hat, borrow one."
-  > «Si no tienes sombrero, toma uno prestado.»
+  > «Si no tienes sombrero, pide uno prestado».
 [wait 1]
 jonah: He knew it'd be me driving.
   > Sabía que iba a manejar yo.
+
+# --- the others, one at a time. The truck's tune never gets to the end: Walter repaired it
+== ice story
+jonah: There's an ice cream truck behind the taxi.
+  > Hay un camión de helados detrás del taxi.
+odell phone: Dolores. Don't lose her. She'll cry, and then she'll give everybody cones.
+  > Es Dolores. No la pierdas. Llora, y luego le regala conos a todo el mundo.
+jonah: Can she turn the music off?
+  > ¿Puede apagar la música?
+odell phone: No. Walter fixed it.
+  > No. La arregló Walter.
+jonah: It stops before the end.
+  > Se para antes del final.
+odell phone: It's always stopped before the end. He said he'd get to it.
+  > Siempre se ha parado antes del final. Él decía que ya lo iba a ver.
+
+== pete story
+pete loud: Attention, car! Pull over! ... Excuse me. Is this a funeral?
+  > ¡Atención, auto! ¡Deténgase! ... Disculpe. ¿Esto es un funeral?
+jonah: My father's.
+  > El de mi papá.
+pete loud: Oh, no. Oh, I'm so sorry. I was going to arrest somebody.
+  > Ay, no. Ay, cuánto lo siento. Yo venía a detener a alguien.
+jonah: Maybe after?
+  > ¿Tal vez después?
+pete loud: No, no. Take your time. I'll put my lights on. Is that respectful? I'm putting them on.
+  > No, no. Con calma. Voy a prender las luces. ¿Es respetuoso? Las prendo.
+odell phone: Who's that now?
+  > ¿Y ese quién es?
+jonah: Security.
+  > Seguridad.
+
+== fish story
+odell phone: "Three. South Street, windows down." He liked the smell of the fish market.
+  > «Tres. South Street, con las ventanas abajo». Le gustaba el olor del mercado de pescado.
+jonah: The market moved, Odell. Twenty years ago.
+  > El mercado se mudó, Odell. Hace veinte años.
+carmine: Hey, Quill! Window down! I brought the smell!
+  > ¡Oye, Quill! ¡Baja la ventana! ¡Traje el olor!
+odell phone: Is that Carmine?
+  > ¿Ese es Carmine?
+jonah: Oh, that's definitely Carmine.
+  > Uf, sí. Definitivamente es Carmine.
+
+== bye chat
+pete loud: I've got to go! Somebody stole a car from the pound! It was lovely! Sorry again!
+  > ¡Me tengo que ir! ¡Alguien se robó un auto del depósito! ¡Estuvo precioso! ¡Lo siento mucho!
+jonah: Good luck, buddy.
+  > Suerte, amigo.
 
 == loan story
 jonah: Why'd they take the car, Odell?
@@ -246,23 +271,15 @@ jonah: To do what?
 odell phone: To be somebody else's parking lot.
   > Para ser el estacionamiento de otro.
 
-== five chat
+== eat chat
 jonah: Is there more on that list?
   > ¿Hay más en esa lista?
-odell phone: There's a five. "Five. No speeches. Eat."
-  > Hay un cinco. «Cinco. Nada de discursos. Coman.»
+odell phone: "Four. No speeches. Eat."
+  > «Cuatro. Nada de discursos. Coman.»
 jonah: Is that the end?
   > ¿Ahí termina?
 odell phone: There's a soup stain, and then it's the end.
   > Hay una mancha de sopa, y ahí termina.
-
-== fish story
-odell phone: "Four. South Street, windows down." He liked the smell of the fish market.
-  > «Cuatro. South Street, ventanas abajo.» Le gustaba el olor del mercado de pescado.
-jonah: It moved. Twenty years ago.
-  > Se mudó. Hace veinte años.
-odell phone: He still put the window down.
-  > Él igual bajaba la ventana.
 
 == shut chat
 jonah: Both the bridges are shut. There's cones all over.
@@ -311,7 +328,7 @@ odell phone: Not with a siren behind you. This is a funeral.
 
 # --- the garage
 == arrive story
-[do people]
+[wait 0.8]
 odell: You brought her back in one piece.
   > La trajiste en una pieza.
 {?dented} odell: Two pieces. We'll say one.
@@ -321,12 +338,22 @@ jonah: She did the work.
 [do mara]
 mara: You're late.
   > Llegas tarde.
-jonah: There was a—
-  > Es que había un...
-mara: Six years.
-  > Seis años.
-[wait 1.8]
-jonah: What's that?
+jonah: Traffic.
+  > El tráfico.
+[do honk]
+[wait 2.6]
+[do her]
+mara: Six years of it?
+  > ¿Seis años de tráfico?
+? 9
+- I'm sorry I'm late -> sorry
+  > Perdón por llegar tarde
+- You brought your own chair -> chair
+  > Trajiste tu propia silla
+* What's that you're holding? -> what
+  > ¿Qué traes en las manos?
+[wait 0.6]
+{?!asked} jonah: What's that?
   > ¿Qué es eso?
 mara: Dad.
   > Papá.
@@ -344,5 +371,34 @@ jonah: Did you just put his seat belt on?
   > ¿Le acabas de poner el cinturón?
 mara: I've seen you drive.
   > Ya te he visto manejar.
+[do pop]
+[wait 2.4]
+[do odell]
+odell: ... Thirty years. It's never finished before.
+  > ... Treinta años. Nunca había llegado al final.
 [do end]
+
+== sorry
+[save sorry]
+mara: For today?
+  > ¿Por lo de hoy?
+jonah: I thought I'd start with today.
+  > Pensé en empezar por hoy.
+mara: ... It's a start.
+  > ... Es un comienzo.
+
+== chair
+mara: I didn't know if there'd be one for me.
+  > No sabía si iba a haber una para mí.
+odell: There's always been one for you.
+  > Siempre ha habido una para ti.
+
+== what
+[set asked]
+mara: You could've asked how I am.
+  > Podrías haber preguntado cómo estoy.
+jonah: How are you?
+  > ¿Cómo estás?
+mara: I'm holding a coffee tin, Jonah.
+  > Tengo una lata de café en las manos, Jonah.
 `);

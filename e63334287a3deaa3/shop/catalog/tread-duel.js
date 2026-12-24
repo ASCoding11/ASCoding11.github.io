@@ -1,7 +1,8 @@
-// Tank Duel: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Tank Duel: every look here is drawn by ../../tread-duel/locker.js, so they are on sale (once payments open): never rename,
+// move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like War Thunder; the price rows are in Golden Eagles (War Thunder).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'tread-duel', name: "Tank Duel", prefix: 'td', like: 'War Thunder', bench: 'eagles',
+  game: 'tread-duel', name: "Tank Duel", prefix: 'td', like: 'War Thunder', bench: 'eagles', live: true,
   prices: {
     camo: [150, 200, 400, 700, 1200],
     decal: [100, 150, 200, 300, 500],

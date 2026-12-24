@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Barlow:wght@500;600;700&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="fairwild" data-board-in="#title .tw" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="fairwild" data-name="Golf Tour" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="fairwild" data-name="Golf Tour" data-looks="locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names for online matches -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- the site's owners play with every upgrade maxed (see captainMax) -->
 <style>
@@ -563,6 +563,7 @@ body.touch #hint{display:none}
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
 <script>
+window.GolfLooks = {};   // what a player has won in this game's drops: locker.js fills it in, only for someone who may see it (gameshop.js)
 /*
  * Golf Tour: full-length golf on five original 18-hole courses (Saltmere Links, Pinecrown, Redrock Canyon,
  * Gullcrest Bluffs, Peachwood Glen).
@@ -3757,6 +3758,7 @@ const dotLife = new Float32Array(DOTS);
 // golferPose(a, kind) poses the whole body and club for swing angle `a`; golferOutfit(shirt, trousers, cap) recolours it.
 const golfer = new THREE.Group();
 {
+  const KX = {};      // what locker.js needs to dress this figure (golfer.userData.kit, at the end)
   const T0 = performance.now(), DEG = Math.PI / 180, PI2 = Math.PI * 2, V = () => new THREE.Vector3();
   const sat = (x) => x < 0 ? 0 : x > 1 ? 1 : x, ease = (x) => (x = sat(x)) * x * (3 - 2 * x), mix = (a, b, t) => a + (b - a) * t;
   const sst = (a, b, x) => ease((x - a) / (b - a)), bell = (x, c, w) => Math.exp(-((x - c) / w) * ((x - c) / w)), spow = (x, e) => Math.sign(x) * Math.abs(x) ** e;
@@ -3946,7 +3948,7 @@ const golfer = new THREE.Group();
       if (k === L - 1 && o.d1 !== false) for (const d of DOME) rings.push(mk([c[0] + T.x * r * d[0], c[1] + T.y * r * d[0], c[2] + T.z * r * d[0]], r * d[1], k)); }
     skin(rings, Object.assign({ cap0: 1, cap1: 1 }, o)); };
   // piece: turn the pile into a mesh. Normals are averaged across corners that share a position on the same smooth surface.
-  const piece = (shared) => {
+  const piece = (shared, loose) => {
     let g = shared;
     if (!g) {
       const n = P.length / 3, pos = new Float32Array(P), nor = new Float32Array(n * 3), sum = new Map(), of = new Array(n);
@@ -3962,7 +3964,7 @@ const golfer = new THREE.Group();
       g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(U), 2)); g.setAttribute('aS', new THREE.BufferAttribute(new Float32Array(Q), 2));
       g.userData.roles = Uint8Array.from(R); g.userData.tint = Float32Array.from(Tn); geos.push(g); P = []; R = []; Tn = []; U = []; Q = []; Gp = []; grp = 0; MX = null;
     }
-    const mesh = new THREE.Mesh(g, mat); mesh.matrixAutoUpdate = false; golfer.add(mesh); return mesh;
+    const mesh = new THREE.Mesh(g, mat); mesh.matrixAutoUpdate = false; if (!loose) golfer.add(mesh); return mesh;
   };
 
   // ---- the body, piece by piece. Each is modelled around its own joint: +Y along the bone, +X forward, +Z the golfer's right ----
@@ -4044,6 +4046,7 @@ const golfer = new THREE.Group();
     use(SHIRT); decal(sfP, (u, v) => [mix(0.3, 0.446, v), (u - 0.5) * 2 * mix(0.02, 0.5, v)], 4, 6, 0.0007, 1);
     use(JTRIM, 0, 0); for (const s of [-1, 1]) decal(sfP, (u, v) => [mix(0.29, 0.446, v), s * (mix(0.02, 0.5, v) + 0.07 * u)], 1, 6, 0.0018, 0.9);
     tops.vest = piece();
+    Object.assign(KX, { E, sf, sfJ, sfP, PR, JR, sh, rib, collar, zip });
   }
   // head: one skin over the skull, jaw and face (brow, eye sockets, nose with its bridge, tip and wings, cheekbones, lips,
   // chin), then eyes with lids and lashes, eyebrows, ears, hair at the sides and nape, and a six-panel cap with a stiff
@@ -4145,6 +4148,7 @@ const golfer = new THREE.Group();
           row.push(q); } g.push(row); }
       use(HAIR); patch(g, (r, c) => streak[c] * (0.74 + 0.26 * sst(0, 2, r)), { from: [-0.01, 0, 0] }); }
     hairTop = piece();
+    Object.assign(KX, { headPt, HX, peak });
   }
   // legs: thigh and shin in trousers (the inside of each leg in shade, a pressed crease down the front, the cuff breaking
   // over the shoe), a sock, and a saddle shoe: a shaped last, laces, a pale midsole and a dark sole
@@ -4388,6 +4392,7 @@ const golfer = new THREE.Group();
     rot(mH, (-10 * e + 82 * hs) * DEG, mix(K.lean + 12, -4, hs) * DEG, tilt * 0.5).setPosition(0, 0, 0);
     put(v1, mH, 0.012, 0.075, 0); mH.setPosition(put(v0, mC, 0.016, 0.55, 0).add(v1));
     for (const [m, src] of FOL) m.matrix.copy(src.matrix);      // hats, hair, tops and sleeves ride on their body part
+    if (golfer.userData.after) golfer.userData.after(kind, a);      // (locker.js: the clubs and clothes it has made)
   };
   // new clothes: shirt (the collar a shade darker), trousers and cap (the under-brim a shade darker)
   golfer.userData.outfit = (shirt, trousers, cap) => {
@@ -4409,6 +4414,9 @@ const golfer = new THREE.Group();
   golfer.userData.wear('cap', 'polo');
   // set each club up once: sink the hips a little until both hands reach the grip with the head behind the ball
   for (const k of ['putter', 'wood', 'iron']) do { KINDS[k].g = null; golfer.userData.pose(0, k); } while (strain > -0.004 && (KINDS[k].py -= 0.004) > 0.85);
+  Object.assign(KX, { use, xf, skin, hoop, smooth, domed, tube, surf, onSurf, patch, sheet, decal, ball, box, tubeP, piece, paint, FOL, follow: (mesh, part) => { FOL.push([mesh, part]); return mesh; }, geos, PAL, DEF, mat, tm, t1, NS, KINDS, hats, tops, hairTop, poloCollar, UARM, THIGH,
+    parts: { pelvis, chest, head, thighL, thighR, shinL, shinR, footL, footR, armL, armR, foreL, foreR, sleeveUL, sleeveUR, sleeveFL, sleeveFR, fistL, fistR } });
+  golfer.userData.kit = KX;
   golfer.userData.buildMs = performance.now() - T0; golfer.userData.texMs = T1 - T0;
 }
 function golferPose(a, kind) { golfer.userData.pose(a, kind); }
@@ -4446,6 +4454,7 @@ function wardLook() {
   return WARD_FITS.find((f) => f.id === WARD.fit) || WARD;
 }
 function dressGolfer(lpCol) {
+  if (GolfLooks.dress && GolfLooks.dress(lpCol)) return;      // an outfit from the Locker
   const o = wardLook(); let shirt = o.shirt, topC = o.topC;
   if (lpCol !== undefined) { if (o.top === 'polo') shirt = lpCol; else topC = lpCol; }
   golferOutfit(shirt, o.trou, o.hatC); golferWear(o.hat, o.top, topC);
@@ -4467,10 +4476,11 @@ function wardUI() {
     if (v !== 'custom' && v !== 'course') Object.assign(WARD, WARD_FITS.find((f) => f.id === v), { fit: v });
     else if (v === 'custom' && WARD.fit !== 'custom') Object.assign(WARD, wardLook(), { fit: 'custom' });
     else WARD.fit = v;
+    if (GolfLooks.plain) GolfLooks.plain();
     delete WARD.id; delete WARD.n; wardUI(); dressGolfer();
   });
   // changing anything makes it the player's own look, starting from the one being worn
-  const set = (k, v) => { if (WARD.fit !== 'custom') Object.assign(WARD, wardLook(), { fit: 'custom' }); delete WARD.id; delete WARD.n; WARD[k] = v; wardUI(); dressGolfer(); };
+  const set = (k, v) => { if (WARD.fit !== 'custom') Object.assign(WARD, wardLook(), { fit: 'custom' }); delete WARD.id; delete WARD.n; WARD[k] = v; if (GolfLooks.plain) GolfLooks.plain(); wardUI(); dressGolfer(); };
   seg($('wHat'), WARD_HATS, o.hat, (v) => set('hat', v));
   seg($('wTop'), WARD_TOPS, o.top, (v) => set('top', v));
   const sw = (el, key, cur) => { el.innerHTML = ''; for (const [c, n] of WARD_COL[key]) { const b = document.createElement('button'); b.style.background = '#' + c.toString(16).padStart(6, '0'); b.title = n; b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', String(c === cur)); b.onclick = () => set(key, c); el.appendChild(b); } };
@@ -4485,11 +4495,12 @@ const clubKind = (c) => c.putter ? 'putter' : c.wood ? 'wood' : 'iron';
 scene.add(golfer);
 // The golfer's shadow: the same shapes laid flat on the ground away from the sun. It is sharp where the shadow map is
 // not (one map covers the whole hole), and it works on Low graphics too. The stencil stops limbs darkening each other.
-const gShadow = [];
+const gShadow = []; let addShadow = null;
 {
   const sm = new THREE.MeshBasicMaterial({ color: 0x0b1712, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4,
     stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp });
-  golfer.traverse((o) => { if (!o.isMesh) return; const m = new THREE.Mesh(o.geometry, sm); m.matrixAutoUpdate = false; m.frustumCulled = false; m.renderOrder = 2; m.userData.src = o; scene.add(m); gShadow.push(m); });
+  addShadow = (o) => { if (!o.isMesh) return; const m = new THREE.Mesh(o.geometry, sm); m.matrixAutoUpdate = false; m.frustumCulled = false; m.renderOrder = 2; m.userData.src = o; scene.add(m); gShadow.push(m); };
+  golfer.traverse(addShadow);
 }
 const _pm = new THREE.Matrix4();
 function updateGolferShadow() {
@@ -6260,6 +6271,7 @@ function frame(now) {
     $('wArrow').setAttribute('transform', `rotate(${(ang * 180 / Math.PI).toFixed(1)} 16 16)`);
   }
   sky.position.copy(camera.position);
+  if (GolfLooks.frame) GolfLooks.frame(dt);
   updateGolferShadow();
   meterUI();
   drawMini();
@@ -6691,6 +6703,8 @@ function shotSetup(kind) {
   }
   snapCam = true;
 }
+// what locker.js draws with
+GolfLooks.game = { golfer, golferPose, golferOutfit, golferWear, dressGolfer, ball, trail, trailGeo, blob, scene, camera, renderer, hazy, skyU, addShadow, gShadow, clubKind, clubObj, aimDir, nearTrunk, GS, touch: TOUCH, low: () => GFX() === 'low', get H() { return H; } };
 if (TEST) window.__fw = { GS, get H() { return H; }, golfer, golferWear, golferOutfit, golferPose, CLUBS, COURSES, genHole, simulateShot, strike, swingPress, prepareShot, newRound, startHole, renderer, camera, scene, setPower, doStrike, store, info: () => renderer.info.render, frameMs: () => frameMs, endFlyover, nextHole, shotResult, flatCarry, speedFor, CAR, UPG_ALL, upCost, buyUpgrade, effCarry, winMul, downSpeed, openShop, Net, MP, startMatch, matchPlayers, onNode, holeOut, CAD, SET, FIELDS, caddieTake, cpuRound, cpuHole, makeField, makeRound, tourRows, matchState, matchTxt, playoffRound, openSetup, openPrac, startPrac, prPick, pick, openRelief, canDrop, showCard, rollPutt, tipPower, launch, tourDone, lpBalls, SURF };
 requestAnimationFrame(frame);
 setTimeout(boot, 30);

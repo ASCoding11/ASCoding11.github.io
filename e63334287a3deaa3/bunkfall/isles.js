@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   window.BBIsles = function (X) {
-    const { THREE, MK, PK, PAL, TEAMS, SL, hi, scene, renderer, sun, atlas, GY, B, get, WX, WZ, gemPix } = X, { box, speck, join, hash } = PK, { lerp, clamp, mix, at } = MK;
+    const LK = window.BedLooks, { THREE, MK, PK, PAL, TEAMS, SL, hi, scene, renderer, sun, atlas, GY, B, get, WX, WZ, gemPix } = X, { box, speck, join, hash } = PK, { lerp, clamp, mix, at } = MK;
     const PI = Math.PI, TAU = PI * 2, CX = WX / 2, CZ = WZ / 2, CREAM = '#fff1dc', INK = '#241d42', C = (h) => new THREE.Color(h);
     const U = { uT: { value: 0 } }, SUN = new THREE.Vector3(-0.5, 0.76, -0.4).normalize();
 
@@ -128,7 +128,8 @@
       for (let z = z0; z < z1; z++) for (let x = x0; x < x1; x++) for (let y = GY - 1; y < GY + 4; y++) {   // plants only grow on the islands' own ground
         const t = get(x, y, z); if ((t !== B.TURF && t !== B.CRYSTAL) || get(x, y + 1, z) !== 0) continue; const h = h2(x * 5 + y, z * 7 - y), h3 = h2(z * 3 + 11, x * 9 + y);
         if (t === B.CRYSTAL) { add(PLANT.shard, x + 0.5, y + 1, z + 0.5, 0); continue; } if (bare.has(x * 1000 + z)) continue;
-        const px = x + 0.5 + (h3 - 0.5) * 0.3, pz = z + 0.5 + (h - 0.5) * 0.3;
+        const px = x + 0.5 + (h3 - 0.5) * 0.3, pz = z + 0.5 + (h - 0.5) * 0.3, own = LK.grow && LK.grow(x, z, h, h3);
+        if (own) { if (own[0]) add(own[0], px, y + 1, pz, own[1]); continue; }   // an island in another look grows its own
         if (h < 0.16) add(PLANT.tuft[(h3 * 3) | 0], px, y + 1, pz, 0.05); else if (h > 0.4 && h < 0.46) add(PLANT.flower[(h3 * 4) | 0], px, y + 1, pz, 0.03); else if (h > 0.985) add(PLANT.shroom, px, y + 1, pz, 0);
       }
       if (!n) return null;
@@ -243,6 +244,6 @@
       for (const [m, L] of spin) { for (let i = 0; i < L.length; i++) { const p = L[i]; m.setMatrixAt(i, _m.makeRotationY(t * 1.1 + p[0]).setPosition(p[0], p[1] + Math.sin(t * 1.5 + p[0]) * 0.09, p[2])); } m.instanceMatrix.needsUpdate = true; }
       keepers.forEach((m, i) => { m.rotation.x = Math.sin(t * 0.9 + i * 1.7) * 0.03 + 0.02; });
     }
-    return { blockMat, kindOf, detail, bed, furniture, coins, clear, relight, tick, ember, seed, arrow };
+    return { uT: U.uT, plant, keepBare, blockMat, kindOf, detail, bed, furniture, coins, clear, relight, tick, ember, seed, arrow };
   };
 })();

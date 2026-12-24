@@ -3,13 +3,13 @@ V.MOREBLOCKS (villageblocks.js) and V.PLAINLOFTS (chelsea-lofts.js) take. After 
 the address, class and year (the City's tax lots); the height of the street floor and the storeys, whether a stoop goes up and at which end, whether fire stairs hang on the front (all from the laser
 scan of 2017: floors.py and fronts.py here); whether it has shops (the game's own shops.bin). What a front looks like between that (its cornice, its lintels) follows from year and class, the same for
 neighbours of the same height and width, which were mostly built together: that is a judgement, not a record.
-    python3 -B tools/landmarks/eastside/low.py /tmp/cuts.json <houses.json>
+    python3 -B tools/landmarks/eastside/low.py /tmp/cuts.json <houses.json> [north | turtle]
 May be run again at any time: its own last output doesn't count as made. What is 27 m high or more stands in eastsidelofts.js."""
-import json, re, sys, os, collections, hashlib, numpy as np, shapely, shapely.geometry as sg
+import json, math, re, sys, os, collections, hashlib, numpy as np, shapely, shapely.geometry as sg
 H = os.path.dirname(os.path.abspath(__file__)); G0 = os.path.join(H, '..', '..', '..'); sys.path[:0] = [os.path.join(H, '..')]; from tile import bld, load, over
-WEST = False; OUT = os.path.join(G0, 'js', 'city', 'landmarks', 'eastsiderows.js')
+TURTLE = 'turtle' in sys.argv; NORTH = 'north' in sys.argv or TURTLE; OUT = os.path.join(G0, 'js', 'city', 'landmarks', 'eastsiderows%s.js' % ('3' if TURTLE else '2' if NORTH else ''))   # (north: Murray Hill, and what was left south of it; turtle: Turtle Bay, 42nd to 49th Street, Lexington Avenue to the river)
 HOUSE = {(h['x'], h['z']): h for h in json.load(open(sys.argv[2]))}   # what is known of each: address, class, year, storeys, stoop ...
-AREA = sg.box(585, 860, 1760, 2456)
+AREA = sg.box(1046, -372, 2060, 232) if TURTLE else sg.box(590, 232, 2050, 2500) if NORTH else sg.box(585, 860, 1760, 2456)
 X0, Z0, X1, Z1 = AREA.bounds
 FORMS = 'tenement,brownstone,cast iron,loft,prewar,limestone,deco,postwar,project,intl,punched,glass,condo,civic,church,industrial,school,theatre,taxpayer,ribbon,concrete,hotel,rowhouse,grid,esb,chrysler,wtc,new law,arched,stores,round arch,three-part,garment,daylight,stripe,slabs,bands,panels,firehouse,decks,deco brick,grand,new loft,bay fronts'.split(',')
 MATS = re.findall(r"^    '([a-z]+):", open(os.path.join(G0, 'js', 'city', 'walls.js')).read(), re.M)
@@ -45,7 +45,7 @@ def higher(q, h):   # what stands above the main roof
     for yy, p in q[4]:
         if len(p) > 2 and yy > h + 1.8 and sg.Polygon(p).area > 12: lv[round(float(yy))].append(sg.Polygon(p).buffer(.06))
     up = sorted(((big(shapely.union_all(v)).area, y0, big(shapely.union_all(v)).simplify(.4)) for y0, v in lv.items()), key=lambda t: -t[0])[:4]; return [[y0, flat(ring(g0))] for ar, y0, g0 in up if len(g0.exterior.coords) < 24]
-AV = re.compile(r'(^| )Av( |$)|14 St|23 St|34 St|Irving Pl|Broadway$')
+AV = re.compile(r'(^| )Av( |$)|14 St|23 St|34 St|42 St|Irving Pl|Broadway$')
 old = set()
 if os.path.exists(OUT): old = {(float(a), float(b)) for a, b in re.findall(r'\["[^"]*",(-?[\d.]+),(-?[\d.]+),\[', open(OUT).read())}
 C = [c for c in json.load(open(sys.argv[1])) if (round(c[0], 1), round(c[1], 1)) not in old]; A = np.array([c[:3] for c in C], float)
@@ -58,10 +58,12 @@ for i, q in enumerate(B):
     I = q[5]; form = FORMS[int(I[0])]; mat = MATS[int(I[1]) - 8] if 8 <= I[1] < 8 + len(MATS) else 'red'
     form = AS.get((round(x, 1), round(z, 1)), form)
     o = HOUSE.get((round(x, 1), round(z, 1)), {})
+    if math.hypot(x - 1672.8, z - 983.8) < 1: continue   # (the yard of the tunnels' shaft, eastsidehospital.js)
     if o.get('addr', '') == '128 MADISON AVENUE': why['gone'] += 1; continue   # (the tower of 15 East 30th stands there, chelsea-herald.js)
     if o.get('H', 0) >= 27 or q[6][0] >= 27: why['for the other list'] += 1; continue
     cl, yr = o.get('cls', ''), o.get('yr', 0)
-    if form in ('school', 'theatre', 'church', 'civic', 'firehouse', 'project', 'decks') or cl[:1] in 'MWYPJTUZ' and cl: why['a public building'] += 1; print('public:', round(x, 1), round(z, 1), o.get('addr'), cl, yr, form); continue
+    if NORTH and form == 'school' and cl[:1] in 'MZNI' and cl != 'M1' and cl: form = 'plain'   # (homes and offices of schools, clubs and orders in ordinary houses)
+    if form in ('school', 'theatre', 'church', 'civic', 'firehouse', 'project', 'decks') or cl[:1] in 'MWYPJTUZ' and cl and not (NORTH and (form in ROW or form in ('industrial', 'plain')) and cl[:1] in 'MZNUI' and cl != 'M1'): why['a public building'] += 1; print('public:', round(x, 1), round(z, 1), o.get('addr'), cl, yr, form); continue
     if form not in ROW and form not in BLOCK: form = 'condo' if yr > 1990 else 'postwar' if yr > 1945 else 'tenement'
     if yr > 1945 and form in ROW and hm_(q) > 14: form = 'condo' if yr > 1990 else 'postwar'
     if U[i].is_empty: continue
@@ -83,6 +85,7 @@ for i, q in enumerate(B):
         if full.area > .82 * m.area: P = ring(m); F = front(P)
     if not F or max(f[3] for f in F) < 3.6 or len(P) > 30: why['no front or shape'] += 1; continue
     if F[0][3] < 3.6: F.sort(key=lambda f: -f[3])
+    if NORTH and z > 2456 and '14 St' not in F[0][4]: continue   # (south of 14th Street is the Villages')
     w, st, av = F[0][3], F[0][4], bool(AV.search(F[0][4])); h = hsh('%.0f %.0f' % (x, z)); name = short(o.get('addr') or '') or '%s %d' % (st, round(z if ' Av' in st else x)); fl = int(I[6]); key = (int(q[7][0]), int(q[7][1]), st, int(x // 64), int(z // 64)); head = [name, round(x, 1), round(z, 1), flat(P)]
     if q[7][2] in over().get(tuple(q[7][:2]), {}) and not re.search('red|orange|maroon|salmon|brown|white', mat): mat = record(*q[7])   # (measured as tan, grey or pale: not to be trusted, see colours.py; what the City's record says)
     pretty = colour(mat) if q[7][2] in over().get(tuple(q[7][:2]), {}) else SEEN.get('%s,%s' % (round(x, 1), round(z, 1)), colour(mat))

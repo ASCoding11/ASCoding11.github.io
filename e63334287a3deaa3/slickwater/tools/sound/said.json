@@ -123,6 +123,20 @@
    "They're round the corner!",
    "By the corner, watch it!"
   ],
+  "up": [
+   "They're on the fire escape!",
+   "I'm going up after them!",
+   "Up there! Why is it always up?"
+  ],
+  "up_crooks": [
+   "They're going up! After them!",
+   "Hey! Come down from there!"
+  ],
+  "toofar": [
+   "No. I'm not jumping that.",
+   "They went over the roofs!",
+   "Forget it. I don't do heights."
+  ],
   "pinned": [
    "I can't move!",
    "I'm stuck here!",
@@ -225,13 +239,18 @@
   "We have nothing left to go on out here.",
   "No sign of them. Back to your beats.",
   "Air unit overhead.",
+  "Harbor unit on the water.",
   "All cars to {p}. They’re dangerous.",
   "Looking for a {c} near {p}.",
   "Disturbance at {p}. Sending a car.",
   "Roadblock at {p}.",
+  "{p} is closed at the Manhattan end.",
   "I see them. {p}.",
   "Caller says it went past {p}, going fast.",
   "Caller just saw it at {p}.",
+  "They’re on a fire escape. {p}. Going up.",
+  "Lost them over the roofs. {p}.",
+  "They’re on the roofs. {p}.",
   "Still on them. Would somebody please get in front of this car?",
   "Control to all units. Somebody's on {p} who shouldn't be.",
   "All units, {p}. That means everybody.",

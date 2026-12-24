@@ -19,10 +19,11 @@ note on its own part; this page is the map of them, the rules that are easy to b
 | `js/cars.js`, `js/craft.js` | the shapes of cars, the launch, small boats, scooters, van, coach, nets |
 | `js/mapkit.js` | the builders the map is written with (`RP.Kit`): land, stairs, lamps, tables, trees, planters |
 | `js/houses.js`, `js/landmarks.js`, `js/rooms.js`, `js/roads.js` | houses; cathedral, church, tower, fountains; the villa inside and out; roads, walls, terraces, tunnels, the bridge |
-| `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), boats' wakes (`S.wake`), pools |
+| `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), boats' wakes (`S.wake`), the rings and froth of a splash (`S.ring`), pools |
 | `js/maps/amalfi.js` | the map itself: heights, roads, pads, and what stands where |
 | `js/far.js` | the coast past either end, the islets and the mountains behind: seen, never reached |
 | `js/fx.js` | smoke, dust, fire and explosions, lit by the sun and the sky like everything else; bullet marks; the dark patch under a car |
+| `js/marks.js` | tyre marks on the road (and dents in cars) |
 
 ## Rules that are easy to break
 
@@ -54,6 +55,12 @@ a hedge (`kind: 'hedge'`) is never a floor. Plants never
 collide; trunks, pots and big boulders have boxes of their own. `K.steps` are laid on the land and walked on as land; where such a flight stands
 clear of it, `K.holdSteps` (run at the end) gives it a sloping box to walk on.
 
+**The path grid** has a cell to the metre. A way goes from cell to cell only where the real mover gets across (`edgeOk`), slantwise only
+round an open corner or where the slant itself has been walked (`slantOk`), and straightened only along such cells (`walkLine`); a walker makes for
+the next point of his way once that is open from where he stands (`W.passed`). It keeps off the brink of a drop where there is room beside
+it (`rim`) and off parked cars (`markCars`). Two things still trip people, so build without them: a gap of more than a few centimetres between a flight and
+its landing (`W.tread` spans a small one), and a hollow beside a flight that one can step into but not out of.
+
 ## The land
 
 `K.makeLand` turns the map's height formula into a grid of heights 2 m apart, then lays **pads** (`{x0, z0, x1, z1, y, blend}` or a
@@ -81,6 +88,11 @@ its own level, `K.holdRoads` builds what carries it (a floor to walk and drive o
 `K.clearRoads` lowers the drawn land wherever it would show through a strip. Where a street or stair lane meets a road, end it at the road's
 edge and at its height, never at its middle; `rows` keeps the line its houses stand along and `was` the heights they were laid out by. `K.bridge`, `K.tunnel`, `K.roadside` (signs, posts, kilometre stones)
 and `K.terraces` (the lemon farm's dry-stone walls, following the hill's own contours) are called from the map.
+
+Stairs: `K.sinkLand` lowers the land under a flight, and the points beside it go down too. Once everything stands, and before the wild scrub is
+sown, `K.verges` closes the slots that leaves between the steps and the houses with a sloping pavement, and `K.landings` lays a slab
+behind a top step that would end in a dip and a tread on the outside of a bend; `K.apron` is the same along a round square. They work from what stands there, so
+a new flight gets them by itself. New floors of any kind belong at that point too: laid earlier, they change the ground the plants are placed by.
 
 A house dug into the hill can have a street on both sides: `back: true` gives its other front shops and a door too, at the level of the
 ground there (the three tall houses over the coast road's start).
@@ -112,8 +124,10 @@ no final pass.
   stands where the three fights were measured; move a piece and measure again.
 - **The harbour and the far pier:** the launch lies at (30.2, 52) and (1361.9, 40), beside a gap in the railing; `V.near` boards a boat
   from up to 2.6 m above it.
-- **Second town:** the last leg of the chase goes on foot from the square (1458, -56) down the stair lane whose head is at (1452.4, -49.8).
-- **The driving line** (`RP.map.driveLine`) is the coast road's own points: traffic, chasers and jobs follow it.
+- **Second town:** the last leg of the chase goes on foot from the square (1458, -56) down the stair lane whose head is at (1452.4, -49.8),
+  across the church square and the beach to the far pier: the stone troughs, the boats hauled out and the freight there are its cover.
+- **The driving line** (`RP.map.driveLine`) is the coast road's own points: traffic, the pursuit and jobs follow it. The chase's road
+  blocks stand at about (599, 21) and (1316, -80), 587 m and 1380 m along it, and its helicopter waits beyond the tunnels.
 
 ## What it costs
 

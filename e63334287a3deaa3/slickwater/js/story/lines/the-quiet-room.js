@@ -488,6 +488,10 @@ jonah: What if we don't?
 stroud loud: ... There isn't a page for that.
   > ... Para eso no hay página.
 
+== lobbytip story
+jonah: Not across the middle this time. Desk first. We let them come to us.
+  > Esta vez no por el centro. Primero el mostrador. Que vengan ellos.
+
 # --- the street, and the bridge
 == street story
 marlow: Hands where I can... what's this?
