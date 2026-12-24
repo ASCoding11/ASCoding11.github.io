@@ -110,6 +110,6 @@
   // ------------------------------------------------------------------ 101 Spring Street (1871): the thinnest iron and the most glass
   V.paint('islate', '#6b7072', '#24282a');
   var SP = [[828.2, 3893.4], [826.8, 3916.8], [834.6, 3917.6], [836.4, 3894]], sp = [{ a: SP[0], b: SP[1], n: 10 }, { a: SP[1], b: SP[2], n: 3 }]; sp.forEach(function (o) { o.H = 24.4; o.st = 5; o.g = 5.1; o.t = 'c'; o.c = 'slate'; o.k = o.n > 3 ? 5 : 0; });
-    L.add('spring101', { local: true, x: 831.4, z: 3905.6, near: 120, cut: V.cut(831.4, 3905.6),
+    L.add('spring101', { local: true, x: 831.4, z: 3905.6, near: 90, cut: V.cut(831.4, 3905.6),
     shell: function (k) { var P = L.wound([].concat.apply([], SP)); V.body(k, P, 24.4, { fronts: [V.facing(P, 815, 3905), V.facing(P, 830, 3930)], par: 0.2 }); sp.forEach(function (o) { V.iron(k, o, false); }); }, detail: sp.map(function (o) { return function (k) { V.iron(k, o, true); }; }) });
 })();
