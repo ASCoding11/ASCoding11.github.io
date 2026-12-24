@@ -67,8 +67,14 @@
   function spot(d) { var m = d.m, s = Math.sin(m.yaw), c = Math.cos(m.yaw), f = 0.55 + 0.25 * d.b[0], x = d.side * 0.5; if (d.at) { x = d.at[0] * d.side; f = d.at[1]; } _s.set(m.pos.x + c * x + s * f, m.y, m.pos.z - s * x + c * f); }
   // (a few of the others push a stroller: js/motion.js has it, here it is only decided who)
   function prams(L) { var n = 0; L.forEach(function (m) { if (m.h && m.h.carry === 'stroller') n++; }); return n; }
+  // by day somebody who walks other people's dogs is always about where people live and by the parks; the next one a minute and a half after the last has gone
+  var packT = 0;
+  function walker(P, h) {
+    if (h < 8 || h > 18.5 || RP.R.qname === 'low' || RP.touch || RP.Weather && RP.Weather.rain > 0.1 || G.time < packT && packT < G.time + 91 || P.list.some(function (o) { return o.pack; })) return; var F = G.focus, k = RP.Traffic ? RP.Traffic.district(F.x, F.z) : ''; if (k === 'finance' || k === 'midtown' && F.x > -450 && F.x < 700 && F.z < 1100) return;
+    for (var i = 0; i < 30; i++) { var m = P.list[Math.floor(Math.random() * P.list.length)]; if (!m || m.dog || m.state !== 'go' || m.keep || m.mate || m.lead || m.waits || m.scene || !m.h || m.h.carry || m.near > 75 || m.seen && fresh <= 0) continue; m.noDog = true; m.top = Math.min(m.top, 1.2); if (X.pack(m, 4 + (Math.random() < 0.5 ? 1 : 0))) packT = G.time + 90; return; }
+  }
   function whose() {
-    var P = RP.Peds; if (!P || !P.list.length) return; var h = RP.Clock ? RP.Clock.h : 12, n = MANY[RP.R.qname] || 4; if (h < 6 || h > 23) n *= 0.3; if (RP.Weather && RP.Weather.rain > 0.1) n *= 0.4; n = Math.round(n * Math.min(1, P.density));
+    var P = RP.Peds; if (!P || !P.list.length) return; var h = RP.Clock ? RP.Clock.h : 12, n = MANY[RP.R.qname] || 4; if (h < 6 || h > 23) n *= 0.3; if (RP.Weather && RP.Weather.rain > 0.1) n *= 0.4; n = Math.round(n * Math.min(1, P.density)); walker(P, h);
     for (var i = 0; i < P.list.length && L.length < n; i++) { var m = P.list[i]; if (m.noDog || m.state !== 'go' || m.keep || m.mate || m.lead || m.waits || m.scene || !m.h || fresh <= 0 && m.seen && m.near < 60) continue; m.noDog = true; var r = Math.random(); if (r < 0.03 && h > 7 && h < 19 && RP.R.qname !== 'low' && !m.h.carry && !P.list.some(function (o) { return o.pack; })) { m.top = Math.min(m.top, 1.2); X.pack(m, 4 + (Math.random() < 0.5 ? 1 : 0)); } else if (r < 0.12) { m.top = Math.min(m.top, 1.35); X.give(m); } else if (r < 0.15 && prams(P.list) < 4) { m.top = Math.min(m.top, 1.25); m.h.carry = 'stroller'; } }
   }
 

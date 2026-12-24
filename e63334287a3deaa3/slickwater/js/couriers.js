@@ -58,7 +58,7 @@
       if (r.on && r.on.none) { top = Math.min(top, Math.sqrt(Math.max(0, 2 * 1.8 * (left - 2)))); why = 'end'; }
     }
     if ((tick + v.uid) % 3 === 0) r.free = ahead(r, v.pos.x, v.pos.z, v.yaw, 0.55); g = r.free == null ? 99 : r.free; if (g < 14) { var o = r.block, sp = o && (o.v != null ? Math.abs(o.v) : o.speed) || 0; top = Math.min(top, Math.sqrt(Math.max(0, 2 * 2.2 * (g - 0.9))) + (o && o.v != null ? sp * 0.8 : 0)); if (g < 2.5) why = why || 'block'; }
-    r.why = why; r.sp += M.clamp(top - r.sp, -4.5 * dt, 1.5 * dt); if (r.sp < 0.05) r.sp = 0;
+    r.why = why; r.sp += M.clamp(top - r.sp, -4.5 * dt, 1.5 * dt); if (r.sp < 0.05 && top < 0.05) r.sp = 0;   // (only who means to stop: one step from a standstill is less than that)
     // something stands in the lane: round it, on the side of the traffic, then back
     r.held = why === 'block' && r.sp < 0.4 ? r.held + dt : Math.max(0, r.held - dt * 0.5); if (r.held > 2.5 && !r.aim && !r.link) { r.aim = r.off * r.dir > 0 ? -1.7 * r.dir : 1.7 * r.dir; r.back = r.s + 13; r.held = 0; } if (r.aim && r.s > r.back) r.aim = 0;
     r.side += M.clamp(r.aim - r.side, -1.1 * dt, 1.1 * dt); r.s += r.sp * dt;

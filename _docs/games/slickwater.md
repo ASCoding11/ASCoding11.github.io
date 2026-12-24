@@ -37,7 +37,8 @@ them big heists) and 19 side jobs (races, bounties, Marlow's favours, strangers,
 postcards. 195 rooms to walk into (`js/rooms/`), 160 of them corner shops of eleven kinds you can shop in or rob
 (`js/rooms/corners.js`), and one of them the subway, which waits under every way down in town and takes you to any
 stop of its lines (`js/rooms/subway.js`), driving, boats, helicopters, trains, traffic and crowds by district and
-hour, City Patrol that works on clues (`js/police.js`), guns and cover, day, night, weather, radio, map, phone. The
+hour, delivery riders in the bike lanes (`js/couriers.js`), some with a parcel trailer (`js/parcels.js`), dog walkers
+(`js/dogs.js`), City Patrol that works on clues (`js/police.js`), guns and cover, day, night, weather, radio, map, phone. The
 big map (`js/map.js`, `js/atlas.js`) finds any address, corner, stop or place and has buttons that show one kind of
 place alone: food, clothes, barbers, pharmacies, shops, gardens (`A.SHOW`; a room or shop added to the city goes on
 it with `RP.Atlas.add`). A computer that runs below 25 pictures a second for a minute is offered Low graphics once,
