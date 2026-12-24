@@ -79,4 +79,4 @@ def fruitbox(R, x, y, z, w, d, kind, seed=1, tilt=0, out=False, lite=False):   #
             for i in range(nx):
                 for j in range(nz):
                     if lay and r.random() < .3: continue
-                    k = .85 + .25 * r.random(); c = '#%02x%02x%02x' % tuple(int(min(255, v * k)) for v in c0); R.lathe([(rr * math.sin(a), rr * (1 - math.cos(a)) * .95) for a in ((1.0, 1.75, 2.55, PI) if lite else (.5, 1.2, 1.9, 2.7, PI))], (i - (nx - 1) / 2) * g + r.random() * .006, .06 + lay * rr * 1.5 + (rr * (.3 + .5 * r.random()) if lite else 0), (j - (nz - 1) / 2) * g + r.random() * .006, o + 'plastic', c, 6 if lite else 7)
+                    k = .85 + .25 * r.random(); c = '#%02x%02x%02x' % tuple(int(min(255, v * k)) for v in c0); R.lathe([(rr * math.sin(a), rr * (1 - math.cos(a)) * .95) for a in ((1.0, 1.75, 2.55, PI) if lite else (.5, 1.2, 1.9, 2.7, PI))], (i - (nx - 1) / 2) * g + r.random() * .006, .06 + lay * rr * 1.5 + (rr * (.3 + .5 * r.random()) if lite else 0), (j - (nz - 1) / 2) * g + r.random() * .006, o + 'plastic', c, (5 if rr < .036 else 6) if lite else 7)

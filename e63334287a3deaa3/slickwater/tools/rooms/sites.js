@@ -7,7 +7,8 @@ const { unpack } = new Function('self', 'fetch', fs.readFileSync(D + 'js/city/wo
 const CUT = JSON.parse(fs.readFileSync(process.argv[2])), CG = {}, CB = {}; for (const c of CUT) if (c.k) CB[c.k + ':' + c.b] = 1; else (CG[Math.floor(c.x / 64) + '_' + Math.floor(c.z / 64)] = CG[Math.floor(c.x / 64) + '_' + Math.floor(c.z / 64)] || []).push(c);
 function handmade(k, b, x, z) { if (CB[k + ':' + b]) return true; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const c of CG[(Math.floor(x / 64) + i) + '_' + (Math.floor(z / 64) + j)] || []) if (Math.hypot(c.x - x, c.z - z) < c.r) return true; return false; }
 // pack: the shops it may stand for, the width of its front (m), how deep it goes, how high its front is, how many
-const PACKS = { slice: [['pizza'], 5.0, 9.5, 3.9, 26], grocer: [['deli', 'produce'], 5.6, 11, 3.9, 26], laundry: [['laundry'], 5.0, 11, 3.9, 20], cafe: [['cafe', 'bakery'], 5.0, 10, 3.9, 26] };
+const PACKS = { slice: [['pizza'], 5.0, 9.5, 3.9, 26], grocer: [['deli', 'produce'], 5.6, 11, 3.9, 26], laundry: [['laundry'], 5.0, 11, 3.9, 20], cafe: [['cafe', 'bakery'], 5.0, 10, 3.9, 26],
+  barber: [['hair', 'barber'], 5.0, 9.5, 3.9, 18], books: [['books'], 5.0, 10, 3.9, 14] };
 const APART = 215, OUT = {};
 const KINDS = fs.readFileSync(D + 'js/city/shopfront.js', 'utf8').match(/S\.KINDS = \[([\s\S]*?)\n  \]/)[1].match(/'[^']+'/g).map(s => s.slice(1).split(' ')[0]);
 const buf = fs.readFileSync(D + 'assets/city/shops.bin'), raw = buf[0] === 0x1f && buf[1] === 0x8b ? zlib.gunzipSync(buf) : buf, V = new DataView(raw.buffer, raw.byteOffset, raw.length);
