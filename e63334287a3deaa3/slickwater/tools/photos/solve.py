@@ -7,7 +7,7 @@
 #             points=[(1628.3, 111.8, 9.6, (1236, 52.8)), ...],   # a corner whose height is known as well (x, y, z)
 #             start=[1652, 30, 283, 42, 0, 1600],        # a guess: x, z, yaw (degrees: 0 uptown, 90 east), pitch, roll, focal length in dots
 #             wide=250)                                  # how far the focal length may lie from the guess; near.py says how wide the lens was: F = long side / 2 / tan(angle / 2)
-#   print(p)                       the camera, for tools/photos/pairs.json (it wants the angle of the picture's long side), and how many degrees each thing is off
+#   print(p)                       the camera, for tools/photos/pairs.json (its `fov` is the angle of the picture's HEIGHT, not of its long side), and how many degrees each thing is off
 #   p.onx((px, py), x)  -> y, z    where that dot lies on a wall that runs up- and downtown at x
 #   p.onz((px, py), z)  -> x, y    on a wall that runs crosstown at z
 #   p.flat((px, py), y) -> x, z    on the ground or a roof at height y
@@ -41,4 +41,4 @@ class Photo:
     def onz(s, p, z): d = s.ray(p); t = (z - s.q[1]) / d[2]; return round(s.q[0] + t * d[0], 1), round(s.eye + t * d[1], 1)
     def flat(s, p, y=0): d = s.ray(p); t = (y - s.eye) / d[1]; return round(s.q[0] + t * d[0], 1), round(s.q[1] + t * d[2], 1)
     def __str__(s):
-        q = s.q; return 'camera x %.1f z %.1f yaw %.1f pitch %.1f roll %.1f, long side %.1f degrees (F %.0f)\noff by (degrees): %s' % (q[0], q[1], np.degrees(q[2]) % 360, np.degrees(q[3]), np.degrees(q[4]), 2 * np.degrees(np.arctan(max(s.W, s.H) / 2 / q[5])), q[5], ' '.join('%.2f' % v for v in s.off))
+        q = s.q; return 'camera x %.1f z %.1f yaw %.1f pitch %.1f roll %.1f, fov %.1f (long side %.1f degrees, F %.0f)\noff by (degrees): %s' % (q[0], q[1], np.degrees(q[2]) % 360, np.degrees(q[3]), np.degrees(q[4]), 2 * np.degrees(np.arctan(s.H / 2 / q[5])), 2 * np.degrees(np.arctan(max(s.W, s.H) / 2 / q[5])), q[5], ' '.join('%.2f' % v for v in s.off))
