@@ -297,7 +297,7 @@
     var give = 0; if (sirens.length && !c.v.siren) give = siren(c); else c.shoo = 0; if (give) { c.give = 2.4; } else c.give -= dt;
     // how fast here, and for the bends that come
     c.top = p.C[Math.min(p.m - 1, (c.s / p.h) | 0)] * limit; d = p.L - c.s; for (i = 1; i < q.length && d < 45; i++) { var w = Math.sqrt(Math.pow(q[i].C[0] * (c.fear > 0 ? 1.3 : c.pace), 2) + 2 * 1.9 * Math.max(0, d)); if (w < c.top) c.top = w; d += q[i].L; }
-    if (c.give > 0 && c.fear <= 0 && !(c.shoo > 0)) c.top *= 0.35; a = A.acc * (c.fear > 0 ? 1.8 : 1) * (1 - Math.pow(v / Math.max(0.5, c.top), 4));
+    if (c.give > 0 && c.fear <= 0 && !(c.shoo > 0)) c.top *= 0.35; if (c.haste > G.time) c.top *= 1.25; a = A.acc * (c.fear > 0 ? 1.8 : 1) * (1 - Math.pow(v / Math.max(0.5, c.top), 4));
     // the junctions ahead
     d = -c.s; for (i = 0; i < q.length && d < 55; i++) {
       var o = q[i]; if (o.kind === 1 || o.plain || !q[i + 1]) { d += o.L; continue; } var g = d + o.stop - c.hl; if (holds(c, q[i + 1])) {
@@ -603,6 +603,17 @@
   // cars left standing (stolen, wrecked) are cleared away once you are gone
   function litter() { var L = RP.Vehicles.list, f = G.focus; for (var i = L.length - 1; i >= 0; i--) { var v = L[i]; if (v.traffic || v.keep || v.mission || v.driver || v.ai || !(v.left || v.stolen || v.was)) continue; var d = Math.hypot(v.pos.x - f.x, v.pos.z - f.z); if (d > 260 || d > 90 && !X.sees(v.pos.x, v.pos.y + 1, v.pos.z)) { RP.Vehicles.remove(v); return; } } }
   RP.sys.add('traffic', { order: 40, start: function () { X.start(); }, clear: function () { X.clear(); }, step: function (dt) { X.run(dt, false); } });
+  // your horn: whoever is right in front of you changes lanes, goes over to the side or gets a move on; one in four hoots back and stays where they are.
+  // Nobody runs a red light for it, and who has already been asked thinks about it for a while
+  X.hoot = function (v) {
+    var s = Math.sin(v.yaw), k = Math.cos(v.yaw), sp = Math.hypot(v.vx, v.vz), n = 0, L = cars.map(function (c) { var dx = c.x - v.pos.x, dz = c.z - v.pos.z; return { c: c, f: dx * s + dz * k - v.ty.len / 2 - c.hl, l: Math.abs(dx * k - dz * s) }; }).filter(function (q) { return q.f > -1 && q.f < 9 + sp * 1.4 && q.l < 2.4 && q.c.fx * s + q.c.fz * k > 0.6; }).sort(function (a, b) { return a.f - b.f; });
+    L.slice(0, 2).forEach(function (q) {
+      var c = q.c; if (c.st || c.v.siren || c.hootT > G.time) return; c.hootT = G.time + 6; if (c.id % 4 === 0) { honk(c, 0.7); return; } n++;
+      if (c.task) { c.task.t = Math.min(c.task.t, 1.2); return; } if (c.p.kind === 1) { c.haste = G.time + 4; return; }
+      if (c.why !== 'light' && !(c.kind === 'bus') && (shift(c, 1, c.sp < 3) || shift(c, -1, c.sp < 3))) { c.haste = G.time + 4; return; } if (edge(c, 1) > 0.7 && c.why !== 'light') c.give = 3; else c.haste = G.time + 5;
+    }); return n;
+  };
+  RP.on('horn', function (v) { if (v && v.pos && v.ty) X.hoot(v); });
   RP.on('crime', function (o) { if (o && o.kind === 'shot' && o.pos) X.fright(o.pos.x, o.pos.z, 45); }); RP.on('crash', function (o) { if (o && o.dv > 9 && o.pos) X.fright(o.pos.x, o.pos.z, 18); });
   X._ = { lane: lane, link: link, ways: ways, at: at, inside: inside, scan: scan, OB: OB, hit: hit, meet: meet };
 })();
