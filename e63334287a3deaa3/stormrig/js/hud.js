@@ -95,7 +95,9 @@
   function prompt() {
     var u = SR.Use && SR.Use.near, e = el.prompt; if (!u || !H.on || G.cine || G.paused || G.player && G.player.frozen) { if (!e.hidden) e.hidden = true; return; } if (e.hidden) e.hidden = false; var lab = SR.T(typeof u.label === 'function' ? u.label() : u.label), k = H.key('use'); if (e._l !== lab + k) { e._l = lab + k; e.children[1].textContent = SR.touch ? '' : k; e.children[2].textContent = lab; e.classList.toggle('hold', !!u.hold); }
     e.querySelector('.a').style.strokeDashoffset = 119.4 * (1 - SR.Use.k); proj(u.pos, v); var x = M.clamp(v.x, W * .2, W * .8), y = M.clamp(v.y, HH * .22, HH * .74); if (v.z < 0) { x = W / 2; y = HH * .66; }
+    if (e._wl !== e._l || e._ww !== W) { e._w = e.offsetWidth; e._wl = e._l; e._ww = W; } x = Math.min(x, W + 14 - e._w);   // (all of it in the picture)
     var s = H.subBox; if (s && el.subs.classList.contains('on')) { var w = 40 + lab.length * 10; if (y > s[0] - 30 && y < s[1] + 28 && x + w > s[2] && x - 24 < s[3]) y = s[0] > HH * .4 ? s[0] - 32 : s[1] + 30; }   // never on top of what is being said
+    if (SR.touch && SR.Touch) for (var i = 0; i < 40; i++) { for (var q = 0, hid = false; q <= e._w && !hid; q += 18) hid = SR.Touch.over(x - 22 + Math.min(q, e._w), y, 12); if (!hid) break; x -= 9; }   // nor under a thumb button
     e.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
   }
 
