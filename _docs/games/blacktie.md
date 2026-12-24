@@ -32,7 +32,7 @@ reason to think about you. `m.own` (way, times caught and lost, book, who is dow
 `tests/door-check.js` plays both ways with the controls only (`tests/door-bot.js`).
 In its last stand, while Nora opens the lock, a man with a lamp comes twice to signal to Halcyon's boat (`LAMPS`,
 `lampMan()`): stop him in time (`SIGNAL`: 8 s on Normal) and nothing comes of it; let him finish and three men land, two
-who shoot at you (one on Easy) and one for Nora, and whoever takes her must be stopped within 20 s
+who shoot at you (one on Easy, one more after a second signal) and one for Nora, and whoever takes her must be stopped within 18 s
 instead of 48 (`SHORT`). Never an instant defeat: whoever stays beside her all the time can still win. A man who has
 given up on her does not call her out again for 20 s, so the lock can't be held up for ever.
 

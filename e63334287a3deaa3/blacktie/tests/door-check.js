@@ -155,7 +155,7 @@ run({
       // shots all the time beside him: he has those to think about
       q = see(); q.g.looks = [1.6]; for (let i = 0; i < 60 * 15; i++) { if (i % 12 === 0) RP.Combat.noise(q.g.pos, 40, 'shot', G.player); t.step(1); } o.loud = n('He has seen Nora'); return o; });
     console.log('lamp', JSON.stringify(r)); ok(r.lit[0] && r.lit[1] === 1, 'he comes, and you are told when he lights it', r.lit); ok(r.stopped[0] === 1 && !r.stopped[1] && !r.stopped[2] && !r.stopped[3] && !r.stopped[4], 'stopped: nobody comes for it', r.stopped);
-    for (const [d, s, k, y] of [['easy', 12, 30, 1], ['normal', 8, 20, 2], ['hard', 7, 15, 2]]) { const v = r.left[d]; ok(Math.abs(v[0] - s) <= 1 && v[1] === y && v[2] >= 1 && v[3] === 1 && !v[4] && v[5] === k, d + ': let him finish, and they come for you, and one for her, with ' + k + ' s to free her; nothing is lost yet', v); } ok(/man with the lamp/.test(r.tip), 'and if that was the end of it, the results say so', r.tip); ok(r.clock > 40, 'no signal, no hurry', r.clock);
+    for (const [d, s, k, y] of [['easy', 12, 30, 1], ['normal', 8, 18, 2], ['hard', 7, 14, 2]]) { const v = r.left[d]; ok(Math.abs(v[0] - s) <= 1 && v[1] === y && v[2] >= 1 && v[3] === 1 && !v[4] && v[5] === k, d + ': let him finish, and they come for you, and one for her, with ' + k + ' s to free her; nothing is lost yet', v); } ok(/man with the lamp/.test(r.tip), 'and if that was the end of it, the results say so', r.tip); ok(r.clock > 40, 'no signal, no hurry', r.clock);
     ok(r.gave && !r.quiet && r.again < 25, 'who gave up on her does not call her out again at once', [r.gave, r.quiet, r.again]); ok(r.loud <= 1, 'nor over and over in a gunfight', r.loud);
   },
   async keep(b) {
