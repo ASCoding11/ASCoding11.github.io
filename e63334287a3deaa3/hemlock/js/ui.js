@@ -323,10 +323,12 @@
     const pl = HK.Match.placed ? HK.Match.placed.p : 0, n = HK.Match.chars.length;
     $('end').className = $('end').className.replace(/ ?\bp[123]\b/g, '') + (pl >= 1 && pl <= 3 && n > 3 ? ' p' + pl : '');      // (the first three: gold, silver, bronze)
     $('endTitle').textContent = title; $('endLine').textContent = line;
-    $('btnWatch').hidden = !canWatch;
+    $('btnWatch').hidden = !canWatch; UI.endButtons();
     $('endSum').innerHTML = summary();
     UI.show('end');
   };
+  // (no Play again for whoever runs a match the others are still in: net.js)
+  UI.endButtons = () => { $('btnAgain').hidden = HK.Match.mode === 'online' && HK.Net.mustStay(); };
   // The end screen's account of the match: your own numbers, then everyone in the order they finished (the last one
   // standing first), each with how they went out, when, and how many they felled. Built from M.log (match.js), which
   // every browser fills from the same deaths, so online it reads the same for everyone.
@@ -516,9 +518,31 @@
       }
     }
   }
+  // Fingers or mouse, whichever was used last (core.js: HK.isTouch)
+  let touchOn = false, touchAt = -1e9;
+  UI.setTouch = function (on) {
+    HK.isTouch = on; document.body.classList.toggle('touch', on);
+    if (on && !touchOn) { touchOn = true; initTouch(); }
+    if (!on) { TC.mx = TC.mz = TC.lx = TC.ly = 0; for (const k in TC) if (typeof TC[k] === 'boolean') TC[k] = false; for (const e of document.querySelectorAll('#touch .tb.on')) e.classList.remove('on'); }
+    $('touch').hidden = !on || !!UI.screen;
+    $('sAssist').checked = HK.settings.assist || on; $('sAssist').disabled = on;
+    drawKeys(); fitTouch(); if (HK.Game.howtoDraw) HK.Game.howtoDraw();
+    if (on && document.pointerLockElement) document.exitPointerLock();
+  };
+  function watchPointer() {
+    if (HK.canTouch) window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { touchAt = performance.now(); if (!HK.isTouch) UI.setTouch(true); } }, true);
+    if (HK.canTouch && HK.hasMouse) for (const t of ['pointermove', 'pointerdown']) window.addEventListener(t, e => {
+      if (HK.isTouch && e.pointerType === 'mouse' && performance.now() - touchAt > 800 && (t === 'pointerdown' || Math.abs(e.movementX) + Math.abs(e.movementY) > 2)) UI.setTouch(false);
+    }, true);
+  }
+  function drawKeys() {
+    const keys = HK.isTouch
+      ? [['Left stick', 'move'], ['Drag the right side', 'look and aim'], ['Hit', 'swing (hold for a heavy cut, or to draw the bow)'], ['Block', 'raise your guard (with a bow: aim)'], ['Use', 'pick up, climb a tree'], ['Belt', 'tap a slot to hold what is in it'], ['Log', 'the logbook: what is safe to eat'], ['Map', 'the forest and the fog wall'], ['Pack', 'your backpack (drop things from here)']]
+      : [['W A S D', 'move'], ['W W', 'tap W twice and keep it held to sprint'], ['Mouse', 'look and aim'], ['Click', 'swing. Hold it through the windup for a heavy cut. With a bow: hold to draw, let go to shoot'], ['F', 'heavy cut'], ['Shift', 'hold to raise your guard (or hold the right button). With a bow: aim'], ['C', 'crouch'], ['Space', 'jump'], ['E', 'pick up, climb a tree'], ['1 2 3 4', 'hold what is in that belt slot (or scroll)'], ['Q / G', 'drop / throw what you hold'], ['R', 'eat'], ['L', 'logbook: what is safe to eat'], ['← → ↑ ↓', 'in the logbook: turn the page, read on'], ['M', 'map'], ['Tab', 'backpack'], ['Z', 'sleep'], ['Esc', 'pause']];
+    $('keysList').innerHTML = keys.map(k => '<b>' + k[0] + '</b><span>' + k[1] + '</span>').join('');
+  }
   function initTouch() {
     if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitTouch);
-    document.body.classList.add('touch');
     const stick = $('stick'), nub = stick.firstElementChild;
     let sid = null;
     const sMove = e => {
@@ -559,7 +583,12 @@
     hold('tSleep', () => { TC.sleep = true; });
     hold('tThrow', () => { TC.throwIt = true; });
     hold('tPack', () => UI.togglePack());
-    hold('tMenu', () => {}, () => HK.Game.pause(true));           // (as the finger lifts, so it isn't still down on the screen that opens)
+    // (the tap that opens the menu ends with a click on whatever lies under the finger by then: Resume, on a short phone with the
+    // settings open, which shut it again at once)
+    let shutUp = 0;
+    window.addEventListener('click', e => { if (performance.now() - shutUp < 400) { shutUp = 0; e.preventDefault(); e.stopPropagation(); } }, true);
+    window.addEventListener('pointerdown', () => { shutUp = 0; }, true);
+    hold('tMenu', () => {}, () => { shutUp = performance.now(); HK.Game.pause(true); });           // (as the finger lifts, so it isn't still down on the screen that opens)
     hold('tLog', () => UI.toggleLog());
     hold('tMap', () => UI.toggleMap());
     // a tap anywhere on the map, or on its cross, shuts it: on an upright phone it lies over the Map button. (Only a tap that
@@ -615,7 +644,7 @@
   }
 
   // the line under Graphics when Auto has moved a slow computer to Fast (main.js: G.watchFrames)
-  UI.qualNote = () => { $('sQualNote').hidden = !(HK.settings.quality === 'auto' && HK.settings.autoFast && !HK.isTouch); };
+  UI.qualNote = () => { $('sQualNote').hidden = !(HK.settings.quality === 'auto' && HK.settings.autoFast && !HK.phone); };
 
   // ------------------------------------------------------------------ set-up
   UI.init = function () {
@@ -638,10 +667,6 @@
       $(id).value = HK.BOT_SKILL[s.bots] ? s.bots : 'normal';
       $(id).addEventListener('change', e => { s.bots = e.target.value; $('sDiff').value = $('sDiff2').value = s.bots; HK.saveSettings(); });
     }
-    const keys = HK.isTouch
-      ? [['Left stick', 'move'], ['Drag the right side', 'look and aim'], ['Hit', 'swing (hold for a heavy cut, or to draw the bow)'], ['Block', 'raise your guard (with a bow: aim)'], ['Use', 'pick up, climb a tree'], ['Belt', 'tap a slot to hold what is in it'], ['Log', 'the logbook: what is safe to eat'], ['Map', 'the forest and the fog wall'], ['Pack', 'your backpack (drop things from here)']]
-      : [['W A S D', 'move'], ['W W', 'tap W twice and keep it held to sprint'], ['Mouse', 'look and aim'], ['Click', 'swing. Hold it through the windup for a heavy cut. With a bow: hold to draw, let go to shoot'], ['F', 'heavy cut'], ['Shift', 'hold to raise your guard (or hold the right button). With a bow: aim'], ['C', 'crouch'], ['Space', 'jump'], ['E', 'pick up, climb a tree'], ['1 2 3 4', 'hold what is in that belt slot (or scroll)'], ['Q / G', 'drop / throw what you hold'], ['R', 'eat'], ['L', 'logbook: what is safe to eat'], ['← → ↑ ↓', 'in the logbook: turn the page, read on'], ['M', 'map'], ['Tab', 'backpack'], ['Z', 'sleep'], ['Esc', 'pause']];
-    $('keysList').innerHTML = keys.map(k => '<b>' + k[0] + '</b><span>' + k[1] + '</span>').join('');
     const click = (id, fn) => $(id).addEventListener('click', () => { HK.Sfx.unlock(); HK.Sfx.play('ui'); fn(); });
     const myName = () => { s.name = $('name').value.trim().slice(0, 14); HK.saveSettings(); return s.name || 'Contender'; };
     click('btnSolo', () => G.startSolo(myName()));
@@ -669,7 +694,7 @@
     $('packBelt').addEventListener('click', packClick); $('packBag').addEventListener('click', packClick);
     $('logbook').addEventListener('click', e => { if (e.target.id === 'logPrev') UI.logFlip(-1); else if (e.target.id === 'logNext') UI.logFlip(1); else if (e.target.id === 'logShut') UI.toggleLog(false); });
     $('belt').addEventListener('pointerdown', e => { const el = e.target.closest('.slot'); const me = HK.Match.me; if (el && me && me.alive) { me.select(+el.dataset.i); e.preventDefault(); } });
-    if (HK.isTouch) initTouch();
+    watchPointer(); UI.setTouch(HK.isTouch);
     // what the game tells us
     $('watch').addEventListener('pointerdown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); HK.Sfx.play('ui'); UI.watchPick(+li.dataset.i); } });
     HK.on('msg', UI.msg);

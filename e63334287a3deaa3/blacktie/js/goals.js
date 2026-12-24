@@ -31,6 +31,10 @@
       { id: 'eye', text: 'Pick out the courier at the first try.' },
       { id: 'stroll', text: 'Follow him to the meeting without breaking into a run.', end: true },
       { id: 'sweep', text: 'Take down three lookouts before the meeting, with nobody the wiser.', say: 'Take down three lookouts, with nobody the wiser.' }],
+    door: [
+      { id: 'safe', text: 'Bring Nora out without letting anybody catch her.', end: true },
+      { id: 'hush', text: 'Get away without anybody raising the alarm.', end: true },
+      { id: 'book', text: 'Let Nora fetch her account book on the way.' }],
     free: [
       { id: 'kinds', text: 'Take down guards with six kinds of weapon.' },
       { id: 'villa', text: 'Clear the villa of guards without an alarm.' }],
@@ -76,13 +80,14 @@
     if (m.id === 'job-hold' && m.held >= 3) earn('bare');
     if (m.id === 'job-cases' && m.got === 3) earn('quiet');
   };
-  G.earn = earn;
+  G.earn = earn; G.lose = lose;   // (door.js: Nora was caught)
   // out of reach for the rest of this run without having been broken: seen before the party, past the town, too few men left
   function gone(id) {
     var m = st.m, step = m.step;
     if (id === 'guests') return !m.unseen || !!m.hasLedger || step > 1;
     if (id === 'saloon') return step > 3;
     if (id === 'eye') return step > 0 || !!m.tl && m.tl.wrong > 0;
+    if (id === 'book') return step > 5 && !(m.own && m.own.book);
     if (id === 'sweep') return !m.unseen || step > 4;
     if (id !== 'nade' && id !== 'close') return false;
     var left = RP.G.guards.filter(function (g) { return g.alive; }).length + (m.late ? m.late.men.length : 0); (m.waves || []).slice((m.waveGuards || []).length).forEach(function (w) { left += w.length; });
@@ -136,7 +141,7 @@
   });
   RP.on('alert', function (l) {
     if (!st || !(l > 0) || st.m !== RP.G.mission) return; st.alarm = true;
-    if (st.m.id === 'job-cases') lose('quiet');
+    if (st.m.id === 'job-cases') lose('quiet'); if (st.m.id === 'door') lose('hush');
     if (st.m.id === 'free' && (st.m.bounty || []).some(function (g) { return !g.alive && atVilla(g); }) && !own('free', 'villa')) lose('villa');
   });
   RP.on('shot', function (p) {

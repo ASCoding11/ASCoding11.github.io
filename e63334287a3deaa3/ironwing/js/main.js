@@ -75,7 +75,7 @@
     // no checkpoint: the briefing of the mission you are on (core.js picks it), or the flight plan once all are flown
     if (IW.missions.list.every(d => (IW.save.missions[d.id] || {}).done)) UI.campaign(); else UI.briefing(IW.missions.pick());
   };
-  app.retry = function (fromCp) { const d = M.def; if (!d) return UI.campaign(); app.start(d.id, fromCp ? M.cp : 0, false, { air: !fromCp && M.failed }); };      // (Restart after a failure begins in the air; Restart in the pause menu begins at the beginning)
+  app.retry = function (fromCp, deck) { const d = M.def; if (!d) return UI.campaign(); app.start(d.id, fromCp ? M.cp : 0, false, { air: !fromCp && !deck && M.failed }); };      // (Restart after a failure begins in the air, or on the deck if you never left it; Restart in the pause menu begins at the beginning)
   function play() {
     UI.hideAll(); IW.hud.reset(); IW.hud.show(true); IW.hud.objectives();
     state = 'play'; document.body.classList.add('playing'); IW.input.clear(); acc = 0; IW.touchUI.reset();

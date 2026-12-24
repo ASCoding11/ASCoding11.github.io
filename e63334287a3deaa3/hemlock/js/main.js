@@ -27,7 +27,7 @@
   // Graphics 'auto' is Balanced on a computer and Fast on a touch screen. A computer that still can't keep up once
   // autores.js has taken the resolution most of the way down is moved to Fast for good (settings.autoFast, see
   // G.watchFrames); picking Auto again in Settings gives Balanced another go.
-  const autoQ = () => HK.isTouch || HK.settings.autoFast ? 'low' : 'medium';
+  const autoQ = () => HK.phone || HK.settings.autoFast ? 'low' : 'medium';
   function quality() {
     let q = HK.settings.quality;
     if (q === 'auto') q = autoQ();
@@ -91,7 +91,7 @@
       else if (M.me && !M.me.alive) {
         // (your own place stays on the screen beside who won)
         const wn = w && w.name, p = M.placed ? M.placed.p : 0, n = M.chars.length;
-        G.endInfo = [fellTitle(p, n), () => (p ? HK.t('You placed {p} of {n}.', { p, n }) + ' ' : '') + (wn ? HK.t('{name} is the last one standing.', { name: wn }) : HK.t('Nobody walked out.')), true]; if (UI.screen === 'end' || !UI.screen) endTimer = Math.max(endTimer, UI.screen ? 0.5 : 3.5); }
+        G.endInfo = [fellTitle(p, n), () => (p ? HK.t('You placed {p} of {n}.', { p, n }) + ' ' : '') + (wn ? HK.t('{name} is the last one standing.', { name: wn }) : HK.t('Nobody walked out.')), true]; if (UI.screen === 'end' || UI.screen === 'pause' || !UI.screen) endTimer = Math.max(endTimer, UI.screen ? 0.5 : 3.5); }
     });
     // Feedback in three sizes, so the whole game stays in proportion: a little shake for small things, shake and a
     // short freeze for a solid hit, more of both for the big moments. Shake is "trauma": hits add to it, it drains away
@@ -220,7 +220,8 @@
     canvas.addEventListener('mousedown', e => {
       HK.Sfx.unlock();
       if (UI.screen || M.phase === 'menu') return;
-      if (!HK.isTouch && !document.pointerLockElement && !lookFree) { G.relock(); return; }
+      // (after a refusal the game goes on with a loose mouse, and every click asks again: Chrome says no for about a second after Esc)
+      if (!HK.isTouch && !document.pointerLockElement) { const loose = lookFree; G.relock(); if (!loose) return; }
       const me = M.me;
       if (e.button === 0) { mouseL = true; edge.attack = true; if (me && !me.alive) cycleSpec(); }
       else if (e.button === 2) mouseR = true;
@@ -240,6 +241,7 @@
       e.preventDefault();
     }, { passive: false });
     document.addEventListener('pointerlockchange', () => {
+      if (document.pointerLockElement) lookFree = false;
       // the browser hands the mouse over a moment after it is asked for: if a page with buttons has opened since, give it back
       if (document.pointerLockElement && UI.screen) { document.exitPointerLock(); return; }
       if (!document.pointerLockElement && !HK.isTouch && !lookFree && !UI.screen && !UI.packOpen && M.phase !== 'menu' && M.me && !G.manual) G.pause(true);
@@ -326,7 +328,7 @@
       if (n === 8) acc = 0;
     }
     if (G.noDraw) return;
-    if (endTimer > 0 && running) { endTimer -= dt; if (endTimer <= 0 && G.endInfo) UI.end(G.endInfo[0](), G.endInfo[1](), G.endInfo[2] && M.phase === 'play'); }
+    if (endTimer > 0 && running) { endTimer -= dt; if (endTimer <= 0 && G.endInfo) { G.paused = false; UI.end(G.endInfo[0](), G.endInfo[1](), G.endInfo[2] && M.phase === 'play'); } }
     render(dt, running && !G.manual ? acc / STEP : 1);
   }
   // Online the match doesn't wait for a page that gets no frames (another tab in front, the window covered): the room's

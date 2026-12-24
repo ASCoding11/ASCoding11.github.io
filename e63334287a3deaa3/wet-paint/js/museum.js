@@ -152,7 +152,8 @@
       return lo < hi && HEAD + (y - HEAD) * lo < sc.h + 0.2;
     });
   }
-  function shut(x, y, z) { for (var j = -1; j < 2; j++) for (var i = -1; i < 2; i++) if (solid(x + i * GAP, z + j * GAP)) return true; return y > world.ceiling(x, z) - 0.14 || y < 0.16; }       // nine points: a wall is one cell thick and four corners can straddle it
+  function low(x, z) { var h = 99, i, j; for (j = -1; j < 2; j++) for (i = -1; i < 2; i++) h = Math.min(h, world.ceiling(x + i * GAP, z + j * GAP)); return h; }          // the ceiling there, or the wall over a doorway beside it
+  function shut(x, y, z) { for (var j = -1; j < 2; j++) for (var i = -1; i < 2; i++) if (solid(x + i * GAP, z + j * GAP)) return true; return y > low(x, z) - 0.14 || y < 0.16; }       // nine points: a wall is one cell thick and four corners can straddle it
   function tall(x, y, z) { var g = 0.14, i, j; for (j = -1; j < 2; j++) for (i = -1; i < 2; i++) if (MAP.high[MAP.cj(z + j * g) * MAP.W + MAP.ci(x + i * g)] > y - 0.12) return true; return false; }
   function lone() { return side === 'guard' && job && !job.net && job.state === 'on'; }
   function boom(dx, dy, dz) {
@@ -173,7 +174,7 @@
     if (dt === undefined) far = b.want; else far += (b.want - far) * (1 - Math.exp(-dt * (b.want < far ? 16 : 5)));
     far = Math.min(far, b.wall); if (far > b.want && tall(cam.x + dx * far, HEAD + dy * far, cam.z + dz * far)) far = b.want;          // easing in must never show the inside of a column
     // squeezed against a wall, it rises to look over the player's head instead of into their back
-    var px = cam.x + dx * far, pz = cam.z + dz * far, squeeze = clamp((1.9 - far) / 1.4, 0, 1), up = Math.min(squeeze * 0.55, Math.max(0, world.ceiling(px, pz) - 0.16 - HEAD - dy * far));
+    var px = cam.x + dx * far, pz = cam.z + dz * far, squeeze = clamp((1.9 - far) / 1.4, 0, 1), up = Math.min(squeeze * 0.55, Math.max(0, low(px, pz) - 0.16 - HEAD - dy * far));
     camera.position.set(px, HEAD + dy * far + up, pz); tgt.set(cam.x - dx * 2.2, HEAD - dy * 2.2 + up - squeeze * 0.85, cam.z - dz * 2.2); camera.lookAt(tgt); camera.updateMatrixWorld();
     var a = clamp((far + up * 0.5 - 0.42) / 0.3, 0, 1), through = lone() ? Math.min(job.hands ? 0.4 : 1, 0.4 + 0.6 * clamp((far - 1.1) / 0.5, 0, 1)) : 1; thin += (through - thin) * (dt === undefined ? 1 : 1 - Math.exp(-dt * 9)); a *= thin;       // and their own back and cap go see-through when they would hide somebody
     me.root.visible = a > 0.02; me.mesh.material.opacity = a; if (me.ink) me.ink.material.opacity = a; ghost.visible = a > 0.9;
@@ -327,7 +328,7 @@
     me.root.position.set(pos.x, 0, pos.z); me.root.rotation.y = yaw; me.update(dt);
     if (job) { WP.gear.put(me, 'tube', job.gear.tube); WP.gear.put(me, 'pad', job.gear.pad); WP.gear.put(me, 'easel', job.gear.easel); WP.gear.follow(me); }
     blob.position.set(pos.x, 0.042, pos.z);
-    var by = crowd.step(dt, pos, RADIUS); if ((by.x || by.z) && !pen) MAP.move(pos, by.x, by.z, RADIUS);                  // people give way a little, and so do you
+    var by = crowd.step(dt, pos, RADIUS, vel); if ((by.x || by.z) && !pen) MAP.move(pos, by.x, by.z, RADIUS);                  // people give way a little, and so do you
     var kc = 1 - Math.exp(-dt * 16); cam.x += (pos.x - cam.x) * kc; cam.z += (pos.z - cam.z) * kc;
     feet(dt); setRoom(MAP.at(pos.x, pos.z)); if (job) job.step(dt); setWork(job && job.near() || nearWork()); drawMini(false);
   }

@@ -1,0 +1,125 @@
+# Blitzline
+
+`e63334287a3deaa3/blitzline/` · [All notes](../../README.md)
+
+Blitzline (Back Room, Arcade section), original eleven-on-eleven American football against the computer, in 3D under
+stadium lights (one file, three.js from `/lib/three/r187/` + `../autores.js` + `../modelkit.js`, Web Audio, no
+Firebase except stats.js). The name, the six teams (Saltmarsh Gulls, Ironvale Forge, Brightwater Otters, Redrock
+Rattlers, Northpine Moose, Volt City Meteors), plays, art, sounds and numbers are ours; no real league, team, player
+or logo. Rebuilt in December 2026 from an arcade game (eight a side, alternating drives, a touchdown worth 7) into a
+football sim.
+
+**Units** are yards: the field runs along z (your goal line z = 0, theirs z = 100, end zones to -10 and 110,
+sidelines x = ±26.67, hashes ±3.08). You (team 0) always attack +z and the camera always sits behind you, so
+screen-up is +z and screen-right is -x (the teams don't change ends at the quarters); the field texture is drawn on
+a canvas and the plane is turned so the canvas top is the far end.
+
+**Match** (`G`, `G.mode`: choice, call, presnap, kick, live, dead, break, half, over; `G.kind`: scrim, kickoff,
+onside, punt, fg, xp): coin toss, kickoffs from the 35 with returns and touchbacks to the 35 (the professional rule
+since 2025), four quarters of 2:00, 2:30 or 6:00 (Quick, Standard, Long). `SAVE.qlen` holds which: 3, 4 or 6,
+numbers that were once the drives a side and then the minutes, and `QMIN` says what they are worth now, so an old
+save keeps the length it picked (one with only `len` gets the same name, and `len` is left as it was), halftime with
+the other side receiving, three timeouts a half, a two-minute warning (Long only: `twoMinute` needs quarters over
+three minutes), and overtime in which each side gets the ball once before the next score wins. The game clock
+(`clockTick`) runs between plays unless the last one was incomplete, went out of bounds (it restarts at the ready
+signal, except late in a half) or changed sides. The play clock is 40 seconds (25 after a stoppage); the
+**accelerated clock** (`skipHuddle`) jumps both clocks forward as soon as a play is called, to 15 on the play clock
+for you and 12 for the computer, except at the end of a half (`hurry`: the last two minutes at most, less in a short
+quarter: the last minute of a 2:30 half, the last 75 seconds of a game a side is not winning).
+
+**Length**: a Standard game is meant to take about as long as the old four-drive one did, about 6½ minutes for a
+player who takes a few seconds over each play, with about 36 plays and 7 drives in all (Quick: 5½ minutes and 31
+plays; Long: 13 minutes and 74). The waits are `G.deadFor` (after a play), `G.snapAt` (the computer's snap),
+`K.wait` (its kicks) and `later` (breaks); Space, A or a tap on the field cuts any of them short (`userAction`). If
+nobody picks a play in time the coach sends one in. Touchdown 6, then a kick for 1 or a play from the 2 for 2; field
+goal 3 (a needle swings across a bar, stop it in the green, which narrows with distance); safety 2 and a free kick.
+Fourth down, tries, onside kicks, kneeling, spiking and timeouts by the computer are in `fourthDown`, `tryNow`,
+`kickoff`, `cpuPlay` and `cpuTimeout`.
+
+**Playbook** (`FORMS`, `PLAYS`, `DPLAYS`, `ZONES`): 21 plays from five formations (Shotgun, Singleback, I-Form,
+Empty, Goal line) with routes in offense coordinates (`rx` across from the ball, + = the offense's right; `d`
+depth), plus Kneel, Spike, Punt and Field goal; eight defenses (Man, Cover 2, Cover 3, Prevent, Blitz, Zone Blitz,
+All-Out Blitz, Goal Line). The play screen shows them as cards with SVG diagrams drawn from the same data; its first
+tab is the coach's pick (`coachOffense`, `coachDefense`), one press of Space or a tap.
+
+**Simulation** (`sim()`, 120 steps a second): every player steers toward a goal (`moveTo`) with an acceleration
+limit; before the snap each blocker is given a man (`assignBlocks`), and rushers get free after their own shed time
+(`shed`, scaled by difficulty); tackles are rolled once per contact (`tackles()`), and each move (`MOVE`: juke,
+spin, stiff arm, truck, dive) is good against a tackler from a different side. Hard hits and trucking can cause a
+fumble, and the ball is then loose until someone falls on it. A tapped throw is a lob, held for 0.17 seconds a
+bullet; the error grows with pressure and movement, and at arrival (`resolveCatch()`) a defender who got there first
+can intercept or knock it away. The computer's quarterback weighs each receiver's chance of a catch against the gain
+(`cpuQB`) and throws it away under pressure.
+
+**Penalties** (`FOUL`, `SAVE.pen`, a switch in setup, on by default): false start, offside, delay of game, holding
+and pass interference, accepted or declined automatically by whoever was fouled (`wantFoul`). Not modelled: blocked
+kicks, intentional grounding, facemask, roughing, kick-catch interference and running back a failed two-point try.
+
+**Controls**: keyboard, touch (`setButtons` swaps the buttons with the moment) and a standard gamepad (`pollPad`);
+`HINTS` holds the wording for each. **Drawing**: 22 players cost about the same as the old 16 because linemen,
+linebackers and the kicker use the low-detail body with half-size kit textures (rigs are built one a frame, `rigQ`).
+
+**Storage**: `localStorage['blitzline:save']` (`mine`, `opp`, `diff`, `len`, `qlen`, `pen`, `rec` wins and losses by
+difficulty, `mute`). **Difficulty** (`DIFFS`: Rookie, Pro, All-Star) scales the computer's speed, tackling,
+coverage, pass rush, reactions and interceptions, and on your side how often your moves work (`juke`), how well your
+team tackles and picks passes off (`userTk`), how fast sprint runs out (`stam`) and how wide the kick meter's green
+is (`fgWin`). In headless games of the computer against itself (`G.auto = true`, Standard length, 100 games each)
+your side wins 58% on Rookie, 29% on Pro and 4% on All-Star. With a modelled average player in charge of your side
+it is about 78%, 47% and 13%, with 13 to 15 points between the two sides and one game in ten (Rookie, All-Star) to
+one in seven (Pro) going to overtime. `intc` is how often the computer picks off a throw it gets to first (about 5%
+of an average player's throws on Pro), and `front` how fast your side gets off its blocks against the run (lower is
+slower; set so the computer gains 3 to 5 yards a carry at every level). A computer side one point down after a
+touchdown in the last 45 seconds usually goes for two. `help` only counts for throws you make: how much your
+receivers win a ball a defender is also near.
+
+**Tuning**: the code between `// ---------- teams (all made up)` and the renderer, and between
+`// ---------- game state` and `// ---------- HUD`, touches no page, so Node can run it with stand-ins for the
+sound, scene and screen functions; set `G.log = []` to collect every play. Two level teams (every scale at 1) came
+out at 63% completions, 7.2 yards an attempt, 3% picked off, 6.4% of dropbacks sacked, 4.6 yards a carry, 42% of
+third downs made, 23.5 points and 3.6 penalties a team per 60 minutes, close to the professional game.
+
+**The look** (December 2026): players are `MK.human` rigs from `../modelkit.js` with football kit on (`buildMesh`):
+shoulder pads are the body's own rings pushed out (`torso`), the helmet is a shell whose paint, stripe and team
+badge (`LOGO`) share the kit texture with the shirt and number (`kitTex`), and the face mask, chin strap, thigh
+pads, trouser stripe and towel are `extra` parts. A player is one skinned mesh and one draw call (it was 13), about
+8,400 triangles on computers and 4,000 on phones, and looks the same every game (seeded by team and number).
+`animatePlayers()` fills in a pose from what the simulation says he is doing and eases to it: a run cycle matched to
+his speed, three-point and two-point stances before the snap, defensive backs backpedalling while facing the
+quarterback, the quarterback dropping back with both hands on the ball (`p.df` is only the way he is drawn facing;
+`p.face` still belongs to the simulation), the throw (`throwT`), receivers' hands going to the ball, blockers' hands
+on the other man's pads (`MK.reach`), dives, falls in the direction of the hit (`fallS`), the kicker's swing
+(`kickT`) and a touchdown celebration (the scorer leaps, the camera closes in, fireworks over the posts, the big
+screen says TOUCHDOWN). `drawBall()` puts the ball in whichever hands have it and eases it across when it changes
+hands. The field texture includes a white out-of-bounds border, end zones in the team colour with pinstripes, a
+double-width goal line, arrows by the numbers and the coaching boxes; orange pylons stand at the end-zone corners,
+orange down markers on the right sideline show the ball, the line to gain and the down, a yellow curtain rises at
+the goal line as the carrier nears it (`boundaryGlow`) and the sideline glows red when he's about to step out. The
+stadium is one bowl with rounded corners swept round the field (`bowl()`, `sweep()`): two stepped decks, light
+boards, a roof, light towers, a sky with stars and a big screen with the score (`drawJumbo`). Its fans (about 14,000
+on computers, 8,000 on phones) are `MK.crowd` with `far: true`, one draw call of little pictures that stand and wave
+when `roar()` plays; each sideline has benches and players in the colours of whoever is playing (`sideline()`).
+About 51 draw calls and 300,000 triangles on computers (it was 387 and 60,000), and 40 and 96,000 on phones.
+
+**Saved in this browser only**: `blitzline:save`
+(`{ v: 1, mine, opp, diff, len, rec: { rookie, pro, allstar: [wins, losses] }, mute }`). **Stats** (stats.js):
+`add('wins')` and `max('beat', 1 to 3)` for a win, `add('tds')` for each of your touchdowns.
+
+**On touch screens** (`body.touch`): a stick at the bottom left and buttons at the bottom right that change with the
+moment (Snap; the four receivers' shapes and Sprint while passing; Juke and Sprint with the ball; Dive, Switch and
+Sprint on defense; Kick); in portrait the camera looks down from higher up so the wide receivers stay on screen.
+
+**Looks** (`blitzline/locker.js`, the shared Locker, fetched only for someone who may see it): 50 uniforms, helmets,
+cleats, stadiums and touchdown celebrations, drawn with `lookfx.js` and `sportlooks.js` through the `LKF` hooks in
+`index.html` (`window.BlitzLooks`, empty for everyone else). Looks only: the simulation never reads them. Your whole
+team wears your uniform (`UNI`, painted by `shirtOf()` with each player's own number), helmet (`HELM`, painted on
+the same picture; three have a visor and one a crown) and cleats (`CLEAT`, on `sportlooks.js`'s `shoe()`); when the
+uniform is close to the other team's colour, `strip()` puts them in a light or dark one. Only the player you control
+leaves a trail, and only with the four rarest cleats. A stadium (`FIELD`) is paint handed to the game's own
+`drawField()`, so every line and number is where it always is and the end zones stay in the teams' colours, plus
+lights and recoloured stands (`stadium()`); four of them stop at the front rows (`cut`) and show a sky from
+`skyMaker()`, and `FXF` is what the light does on the grass. A celebration (`ACT`, a pose, and `extras()`, what
+flies about) moves only the drawing, fits inside the 2.2 seconds the game waits after a touchdown, and has whoever
+stands in front of the scorer drawn a step aside; after a win your team celebrates in front of the camera for about
+three seconds before the results card (a tap or key skips it). `window.__lockers.blitzline` puts looks on in tests.
+A test hook (`window.__bl`) exists only when `navigator.webdriver` is set; `?shot=title|pass|run|call` on localhost
+sets up scenes for pictures.
