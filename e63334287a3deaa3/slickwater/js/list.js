@@ -311,6 +311,7 @@
       city/landmarks/eastside-own
       city/landmarks/eastsidephoto2
       city/landmarks/eastsidephoto3
+      city/landmarks/eastsidephoto4
       city/landmarks/eastsidedoors
       city/landmarks/eastsidehospital
       city/landmarks/mideast-corners
