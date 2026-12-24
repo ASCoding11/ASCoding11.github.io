@@ -37,7 +37,7 @@
   // ------------------------------------------------------------------ the people
   function pewAt(row, x) { return [x, 8.4 + 1.12 * row + 0.36]; }
   // rounds: up the middle, across before the rail and down an aisle
-  var ROUND = [[-0.55, 3.0], [-0.55, 53.4], [-10.4, 53.4], [-11.4, 40], [-12.0, 22.9], [-11.2, 10], [-9.8, 3.0]], TURN = [[0.55, 3.2], [9.8, 3.0], [11.2, 12], [12.0, 30.1], [11.4, 42], [10.4, 53.4], [0.55, 53.2]], LOOK = { 1: 0, 4: -PI / 2 }, LOOK2 = { 3: PI / 2, 6: 0 };
+  var ROUND = [[-0.55, 3.0], [-0.55, 53.4], [-10.4, 53.4], [-11.4, 40], [-12.0, 22.9], [-11.2, 10], [-9.8, 3.0]], TURN = [[0.55, 3.2], [9.8, 3.0], [11.2, 12], [12.0, 30.1], [11.4, 42], [10.4, 55.2], [0.55, 55.2]], LOOK = { 1: 0, 4: -PI / 2 }, LOOK2 = { 3: PI / 2, 6: 0 };
   function add(r, x, z, yaw, o) { var w = r.at(x, 0, z - MID), h = RP.Crowd.add(Object.assign({ x: w.x, y: r.fl, z: w.z, yaw: r.yaw + yaw, act: 'sit', speed: 0, kind: 'guest', brolly: false, carry: null }, o)); if (h) { h.p = [x, z]; h.held = h.wait = 0; folk.push(h); } return h; }
   function people(r) {
     if (!RP.Crowd || RP.Crowd.ready && !RP.Crowd.ready()) return; var k, q, n = RP.Clock.h > 9 && RP.Clock.h < 19 ? 17 : 8, L, at, h;

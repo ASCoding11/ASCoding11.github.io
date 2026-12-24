@@ -62,7 +62,7 @@
   var asideOf = new Map();
   function plainEnd(n) { return n.e.filter(function (i) { return R().E[i].ok; }).length < 3; }
   function shifts(e) {
-    var o = asideOf.get(e.i); if (o !== undefined) return o; var K = RP.City && RP.City.kind; o = null; if (!K || e.kind !== 'street' || e.Y) return null;
+    var o = asideOf.get(e.i); if (o !== undefined) return o; var K = RP.City && RP.City.kind; o = null; if (!K || e.kind !== 'street' || e.deck || e.over) return null;
     var lo = 1e9, hi = -1e9, all = e.f.concat(e.r), n = Math.max(2, Math.ceil(e.L / 3) + 1), i, d, any = false; all.forEach(function (q) { lo = Math.min(lo, q); hi = Math.max(hi, q); }); o = new Float32Array(n);
     for (i = 0; i < n; i++) {
       var s = e.L * i / (n - 1), mid = (lo + hi) / 2, a = 0, b = 0, k; R().at(e, s, mid, _p); k = K(_p.x, _p.z); if (k === 255) return null; if (k !== 0 && k !== 8) continue;

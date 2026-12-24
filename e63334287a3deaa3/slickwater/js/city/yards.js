@@ -443,6 +443,7 @@
   function spoken(x, z, r, but, open) {   // open: a closed-in court or a big lot. Ordinary houses that Landmarks has built one by one (local) leave those to us, only the great ones keep their grounds
       // somebody else's ground: a mission's set, a landmark, a place with a name
     if (Math.hypot(x - 458, z - 5628) < 120) return true;   // the World Trade Center memorial: the map's data calls its two pools playgrounds. Nothing of ours stands there
+    if (Math.hypot(x - 586.6, z - 5562.8) < 80) return true;   // nor on the open plaza round the Oculus: a lawn with a fence round it stood across its door to Church Street
     if (RP.Sets && RP.Sets.has(x, z, r)) return true; var L = RP.Landmarks ? RP.Landmarks.housesBy(x, z, 260 + r) : [], i; for (i = 0; i < L.length; i++) if (Math.hypot(L[i].x - x, L[i].z - z) < (L[i].r || 34) + r * 0.6 && !/Bridge|highLine/.test(L[i].id) && !(open && L[i].local) && !(but && but.test(L[i].id))) return true; return false;
   }
   function tileIn(t) {

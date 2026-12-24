@@ -29,7 +29,7 @@
 (function () {
   'use strict';
   var M = RP.M, R = RP.Roads = { E: [], N: [], decks: [] }, CELL = 64, cells = new Map(), deckCells = new Set();
-  var sE, sX, sZ, sU, sV, sS, sL, KIND = ['street', 'highway', 'ramp', 'deck', 'park'], VERSION = 34;   // the straight bits: piece, start, direction, metres along, length
+  var sE, sX, sZ, sU, sV, sS, sL, KIND = ['street', 'highway', 'ramp', 'deck', 'park'], VERSION = 35;   // the straight bits: piece, start, direction, metres along, length
   R.load = function () { return fetch('assets/city/roads.json?v=' + VERSION).then(function (r) { return r.json(); }).then(read); };
   function read(D) {
     var i, j, k, n = D.N.length / 4, seg = 0; R.names = D.names; R.decks = D.decks;
@@ -40,9 +40,11 @@
       for (j = 1; j < m - 1; j++) { k = (j - 1) * st; x += inner[k]; z += inner[k + 1]; P[j * 2] = x / 10; P[j * 2 + 1] = z / 10; if (dk) { y += inner[k + 2]; Y[j] = y / 10; } }
       P[m * 2 - 2] = b.x; P[m * 2 - 1] = b.z; if (dk) Y[m - 1] = b.y;
       if (q[19]) { P = P.slice(q[19] & 1 ? 2 : 0, m * 2 - (q[19] & 2 ? 2 : 0)); m = P.length / 2; S = new Float32Array(m); }   // (a ramp that begins (1), ends (2) beside its junction, on the lane of the drive it leaves or joins)
+      var up = !dk && q[3] !== 1 && RP.Overpass && RP.Overpass.road(P); if (up) { P = up.P; Y = up.Y; m = Y.length; S = new Float32Array(m); }   // (a street that goes up on its own ground: overpass.js; the drive runs under it)
       for (j = 1; j < m; j++) S[j] = S[j - 1] + Math.hypot(P[j * 2] - P[j * 2 - 2], P[j * 2 + 1] - P[j * 2 - 1]);
       var e = { i: i, a: q[0], b: q[1], name: D.names[q[2]], kind: KIND[q[3]], ok: q[4] === 1, cut: q[4] < 0, wl: q[5] / 100, wr: q[6] / 100, w: (q[5] + q[6]) / 100, park: q[7], v: q[8] * 0.447, ca: q[9], cb: q[10], da: q[11] / 100, db: q[12] / 100, sa: q[13] / 100, sb: q[14] / 100, f: q[16].map(function (v) { return v / 100; }), r: q[17].map(function (v) { return v / 100; }), P: P, Y: Y, S: S, L: S[m - 1], beside: q[19] || 0 };
       if (dk) { var d = e.deck = D.decks[q[15]]; if (!d.es) { d.es = []; d.e = i; d.L = 0; } d.es.push(i); e.ds = d.L; d.L += e.L; }   // (a deck may be cut into pieces where ramps leave it: d.es, in their order; e.ds: metres along the deck where this one begins)
+      if (up) { e.over = RP.Overpass.slab(P[(m >> 1) * 2], P[(m >> 1) * 2 + 1]); a.y = Y[0]; b.y = Y[m - 1]; }
       R.E.push(e); a.e.push(i); if (b !== a) b.e.push(i); seg += m - 1;
     }
     sE = new Int32Array(seg); sX = new Float32Array(seg); sZ = new Float32Array(seg); sU = new Float32Array(seg); sV = new Float32Array(seg); sS = new Float32Array(seg); sL = new Float32Array(seg); seg = 0;

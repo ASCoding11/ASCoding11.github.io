@@ -183,7 +183,7 @@
         'diffuseColor.rgb = c;'].join('\n'), { side: T.DoubleSide });
     // ---- paint, manhole covers, patches
     G.markMat = build('marks', 'attribute vec4 aP; attribute vec4 aK; attribute vec2 aL; varying vec2 vL; flat varying vec4 vK; flat varying float vLen;',
-      'vec3 transformed = vec3(aP.x / 64.0, 0.012, aP.y / 64.0); vL = aP.zw / 64.0; vK = aK; vLen = aL.x / 64.0;', 'vec3 objectNormal = vec3(0.0, 1.0, 0.0);', 'varying vec2 vL; flat varying vec4 vK; flat varying float vLen;',
+      'vec3 transformed = vec3(aP.x / 64.0, 0.012 + aL.y / 64.0, aP.y / 64.0); vL = aP.zw / 64.0; vK = aK; vLen = aL.x / 64.0;', 'vec3 objectNormal = vec3(0.0, 1.0, 0.0);', 'varying vec2 vL; flat varying vec4 vK; flat varying float vLen;',
       [
         'float a = 0.0, l = vL.x, x = vL.y, hw = vK.y / 64.0, L = vLen; int k = int(vK.x + 0.5); vec2 w = vec2(length(vec2(dFdx(l), dFdy(l))), length(vec2(dFdx(x), dFdy(x)))) + 1e-4; vec3 c = vec3(0.70, 0.70, 0.67); gN = vec3(0.0, 1.0, 0.0); gRough = 0.6;',
         'vec4 s = texture(uSA, vec3(P.xz / 4.0, SCAN_patchy)); float wear = 0.55 * smoothstep(0.30, 0.62, vn(P.xz * 1.7) * 0.5 + vn(P.xz * 6.0) * 0.25 + s.a * 0.35 + (vK.w / 255.0 - 0.5) * 0.25);',

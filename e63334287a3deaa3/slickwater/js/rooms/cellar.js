@@ -22,7 +22,8 @@
     if (set || !A || !A.ok || !c || c.state !== 'running' || !I || !I.songs || !A.music) return;
     var el = new Audio(); el.preload = 'auto'; el.crossOrigin = 'anonymous'; set = { el: el, n: c.createMediaElementSource(el), g: c.createGain(), v: 0 }; set.g.gain.value = 0; set.n.connect(set.g); set.g.connect(A.music); el.onended = next; next();
   }
-  function next() { if (!set) return; var id = SONGS[song++ % SONGS.length], v = RP.Audio.index().songs[id]; set.el.src = RP.Audio.base + id + '.mp3?v=' + (v ? v[1] : 0); var p = set.el.play(); if (p && p.catch) p.catch(function () {}); }
+  // (a song that has been played gets the hands of the house: roomsound.js)
+  function next() { if (!set) return; if (set.played && folk.length && calm()) { var m = { x: 0, y: 0, z: 0 }; folk.forEach(function (h) { m.x += h.pos.x / folk.length; m.y += h.pos.y / folk.length; m.z += h.pos.z / folk.length; }); RP.emit('applause', { pos: m, people: folk.length, room: 'cellar' }); } set.played = true; var id = SONGS[song++ % SONGS.length], v = RP.Audio.index().songs[id]; set.el.src = RP.Audio.base + id + '.mp3?v=' + (v ? v[1] : 0); var p = set.el.play(); if (p && p.catch) p.catch(function () {}); }
   function loud(r) { if (!set) return; var p = P(), q = r.points.stage, d = Math.hypot(p.pos.x - q.x, p.pos.y - q.y, p.pos.z - q.z), v = 1.15 / (1 + d / 7) * (calm() ? 1 : 0); if (Math.abs(v - set.v) > 0.01) { set.v = v; set.g.gain.setTargetAtTime(v, RP.Audio.ctx.currentTime, 0.2); } }
 
   RP.Rooms.add({

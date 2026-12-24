@@ -15,54 +15,13 @@ page says only what is half done, what is left and how the pieces were put toget
   `for b in $(git branch -r | grep -oE 'origin/claude/gb-(action|cars|chelsea|downtown|eastside|landmarks|life|light|lowereast|mideast|parks|people|rooms|screens|shops|sound|story|streets|timessquare|villages|yards)$'); do echo "$(git rev-list --count origin/claude/peaceful-cori-5rai6h..$b) $b"; done`
 - Nothing is live for players. The preview opens only from the admin page.
 
-## Half done: Houston Street over the FDR Drive
+## Houston Street over the FDR Drive
 
-In the game the drive still crosses East Houston Street on the ground, with traffic lights. Really the street goes over
-it on a platform with a one-way loop and four ramps. Heights are measured and the design is settled; **no line of it is
-written**. Before starting, copy `assets/city/roads.json`, `assets/streets/paint.json`, `js/city/worker.js` and
-`js/city/drivedata.js`.
-
-Places: x east, z downtown, metres. `s` = metres along the `park` line of `tools/city/drive.py`, `o` = metres to its
-right (river side). Heights are above the sea; the drive itself lies at 1.8 to 2.0 there. The game's ground is flat at 0.
-
-- Platform 6.6 to 6.9, s 1129 to 1179, from the city side to about o +21. Corners about (2869.5,3337) (2890,3329.5)
-  (2907,3373.5) (2887,3382). An oval pale island (x 2877 to 2896, z 3347 to 3366) with the loop round it: north arc from
-  (2898,3345) west to (2868,3350), 5 to 6 m wide; south arc from (2879,3367) to (2898,3357). A tan barrier runs from
-  (2868,3336) by (2876,3350) (2881,3362) (2886,3373) to (2888,3382), between the loop and the city-side road.
-- SW ramp (southbound entrance), edge at o -9.5: 6.5 (s 1125), 5.9 (1110), 5.1 (1090), 4.4 (1070), 3.8 (1050), 3.4
-  (1030), 3.1 (1010). Line (2885,3372) (2908,3455) (2920,3490).
-- NW ramp (southbound exit), edge at o -11 to -11.5: 6.3 (s 1185), 5.8 (1200), 4.9 (1220), 4.2 (1240), 3.7 (1260), 3.3
-  (1280), 3.2 (1300). Line (2830,3270) to (2868,3340).
-- SE ramp (northbound exit), o 13.5 to 23: 6.4 (s 1125), 5.8 (1110), 4.9 (1090), 4.1 (1070), 3.2 (1050), ends about 1045.
-  Line (2965,3500) (2950,3460) (2925,3390) (2912,3372).
-- NE ramp (northbound entrance), o 11.5 to 19.5: 6.3 (s 1185), 5.5 (1200), 4.5 (1220), 3.5 (1240), 2.6 (1260), ends about
-  1275. Line (2895,3332) to about z 3250.
-- Houston Street eastbound: 2.2 at x 2690, 2.7 (2728), 3.3 (2767), 3.7 (2786), 4.2 (2806), 4.7 (2825), 5.3 (2844), 6.0
-  (2864), 6.4 (2874). Mangin Street: 5.4 at z 3374, 5.0 (3394), 4.2 (3414), 3.2 (3434), 2.4 (3453), 1.8 (3473).
-
-Design: the platform's surface at y 5.1 in the game, slab .9 m thick. Houston rises from x 2783 (y 0) to 5.1 at x 2868;
-Mangin Street falls from about 3.75 to 0 at z 3465 to 3475; the ramps reach 0 at s 1040 (SW), 1285 (NW), 1045 (SE), 1275
-(NE). Only the street space is lifted (roads, sidewalks, medians, the green triangle); the lots beside it stay at 0 behind
-tan concrete retaining walls with a dark red pipe rail. Only the slab between the abutments is a real second level (boxes
-with `deck: true`, a mesh from the landmark kit).
-
-- New module `js/city/lift.js` (`RP.Lift`) with a triangulated height surface made by a tool, 2 to 3 cm exact.
-  `js/city/cuts.js` is the model for the grid and for clipping triangles, `js/city/parks/hills.js` for raising things.
-- Hooks: ground triangles of the four tiles (10 and 11, 12 and 13) on `tile`, after the cuts; marks the same way, their
-  height in the unused second value of `aL` (shader line in `js/city/ground.js`, about 186); a wrapper round `C.floor`;
-  `trees.js` 223 to 227, `medians.js`, `gps.js` 133 (constants instead of `C.floor`); `props.js` before
-  `P.put('prop ...')` and `t.stLamps`; parked cars in `js/parked.js` `tileIn` (`y: A[i * 6 + 1]`); inner points every 4 m
-  and heights `e.Y` on the lifted edges.
-- Take care: an edge with `e.Y` counts as a deck elsewhere: `props.js` 90 (`lane()` skips it above 2.5 m), `traffic.js` 65
-  (no parking), `police.js` 191, 237, 305.
-- Road graph: the drive's nodes 6641, 6642, 5438, 6636 become plain ones without signals; 9459 follows the south arc to
-  6643; 9460 and 9468 go (ok -1); 9463, 9448, 5144 follow the north arc from 5869 to 6637 without the drive's nodes; 6635
-  keeps its signal; open 6487. New nodes and edges only through `fdrramps.py`. Then empty `OPEN` in `drive.py`.
-
-After any change to the drive run the whole chain, in this order, from the game's folder:
-`python3 -B tools/city/fdr.py && node tools/city/climb.js write && python3 -B tools/city/fdrramps.py && python3 -B tools/city/drive.py lanes`.
-Then check that edges 8709 and 8733 are still shut, that decks 2 and 10 keep their gaps, 9755 and 2655 their `beside`.
-Tests: `node tests/traffic-check.js 2880,3360`, cars-lanes, fdr-check, joints, and pictures from the drive and the street.
+Built on 24 December 2026: `js/city/overpass.js` (`RP.Overpass`). The street space climbs to a platform 5.1 m up, with the
+loop, its island and four slopes; the ground of the tiles, paint, trees, lamps, lanes and parked cars go up with it, and
+the drive runs through underneath. The roads are laid by `tools/city/houston.py`, the drive's walls and paint by
+`tools/city/drive.py lanes` (run it after). Test: `tests/overpass-check.js`. Simpler than life: no lines are painted on
+the loop itself, and the park paths by the ramps end at the wall.
 
 ## Decided, not yet passed on
 
@@ -78,7 +37,7 @@ Tests: `node tests/traffic-check.js 2880,3360`, cars-lanes, fdr-check, joints, a
 ## Left, most important first
 
 1. Merge the part branches, then test (see below). Yards says 18b1f42a6 is ready.
-2. Houston Street's overpass (above).
+2. ~~Houston Street's overpass~~ (done).
 3. Photo check of fronts by address: `tools/photos/byaddress.py` puts 1,866 buildings beside a street photograph. Take in the
    parts' corrections, then `tools/city/fixes.py`, `node tools/city/over.js`, `tools/landmarks/near.js`,
    `tools/city/seenbin.py`, and raise `LOOKS` in `js/city/city.js`. What was judged

@@ -130,7 +130,7 @@
     var col = new T.Mesh(cg, new T.ShaderMaterial({ name: 'gbColumn', uniforms: u, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, vertexShader: 'varying float h; void main(){ h = position.y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }', fragmentShader: 'uniform vec3 uC; uniform float uK; varying float h; void main(){ gl_FragColor = vec4(uC*uK, pow(1.0 - h, 2.2)*0.26);' + end }));
     ring.renderOrder = 5; col.renderOrder = 7; ring.frustumCulled = col.frustumCulled = false; spot.add(ring, col); spot.ring = ring; spot.col = col; spot.visible = false; spot.u = u; RP.R.scene.add(spot);
   }
-  function deck(x, y, z) { var h = RP.Roads.deck(x, z, y + 2.5); return h == null ? (RP.City.floor(x, z) > 0.1 ? 0.17 : 0.03) : h + 0.05; }
+  function deck(x, y, z) { var h = RP.Roads.deck(x, z, y + 2.5); var up = h == null && RP.Overpass ? RP.Overpass.top(x, z) : 0; return h != null ? h + 0.05 : up > 0.02 && y > up - 2.5 ? up + 0.17 : RP.City.floor(x, z) > 0.1 ? 0.17 : 0.03; }
   function street(dt) {
     var p = G.player, w = S.way, g = S.goal, u = spot.u, mode = RP.settings.wayMarks || 'turns', n = 0, i; u.uT.value += dt; u.uK.value = 1 + RP.night * 0.5;
     if (w && p.vehicle && !p.vehicle.ty.water && !p.vehicle.ty.air && mode !== 'off') {

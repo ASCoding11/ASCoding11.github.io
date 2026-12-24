@@ -447,7 +447,7 @@ def spread(P, d=.5):   # a line as points d metres apart
     P = np.asarray(P, float); P = P[np.r_[True, np.hypot(*np.diff(P, axis=0).T) > .02]]; l = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; s = np.r_[np.arange(0, l[-1] - d / 2, d), l[-1]]; return np.c_[np.interp(s, l, P[:, 0]), np.interp(s, l, P[:, 1])]
 
 
-OPEN = [('park', 1120, 1192)]   # nothing stands along the drive here: Houston Street crosses it on the ground
+OPEN = []   # (name, from, to): nothing stands along the drive there
 LONGER = {('kips', 'con', 0): -13.}   # a line that begins earlier than the scan could tell it from the end of the raised drive beside it
 
 
@@ -456,7 +456,7 @@ def clear(W, lines, E):
     J = Net(); dead = [J.R['names'].index(n) for n in ('E 13 St', 'E 14 St')]   # (streets that end at the wall)
     X = np.vstack([w.at(np.arange(0, w.n, 40.), np.zeros(len(np.arange(0, w.n, 40.)))) for w in W.values()]); T = []; out = []
     for k, e in enumerate(E):
-        if e[4] != 1 or e[3] == 3: continue
+        if e[4] != 1 or e[3] == 3 or k in (9459, 9463): continue   # (those two go over it: East Houston Street, houston.py)
         a, b = np.array(J.node(e[0])), np.array(J.node(e[1]))
         if min(np.hypot(*(X - a).T).min(), np.hypot(*(X - b).T).min()) > 120: continue
         P = np.vstack([a[:2], J.inner(k)[:, :2] / 10, b[:2]]); side = e[19] if len(e) > 19 else 0; P = P[side & 1:len(P) - (side >> 1)]; P = P[np.r_[True, np.hypot(*np.diff(P, axis=0).T) > .05]]

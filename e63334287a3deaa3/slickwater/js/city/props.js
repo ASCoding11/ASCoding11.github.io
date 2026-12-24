@@ -87,7 +87,7 @@
   }
   // A lane whose cars would run into something here: 1.15 m either side of its middle, on the ground. The City's list puts lamps by the kerbs of its own map; where lanes were laid anew (the FDR Drive and its
   // ramps) some stood right in one. m: another width. B.beside moves a place to the nearest free spot up to 4 m to the side, or gives null (tests/cars-posts.js looks for what is left)
-  function lane(x, z, m) { var L = RP.Roads.near(x, z, 16), i, j; for (i = 0; i < L.length; i++) { var h = L[i], e = h.e; if (!e.ok || h.d > Math.abs(h.side) + 0.4 || e.Y && RP.Roads.at(e, h.s, 0, _at).y > 2.5) continue; for (j = 0; j < e.f.length + e.r.length; j++) if (Math.abs(h.side - (j < e.f.length ? e.f[j] : e.r[j - e.f.length])) < (m || 1.15)) return h; } return null; }
+  function lane(x, z, m) { var L = RP.Roads.near(x, z, 16), i, j; for (i = 0; i < L.length; i++) { var h = L[i], e = h.e; if (!e.ok || h.d > Math.abs(h.side) + 0.4 || e.deck && RP.Roads.at(e, h.s, 0, _at).y > 2.5) continue; for (j = 0; j < e.f.length + e.r.length; j++) if (Math.abs(h.side - (j < e.f.length ? e.f[j] : e.r[j - e.f.length])) < (m || 1.15)) return h; } return null; }
   var _at = {}; B.lane = lane; B.beside = function (x, z) {
     var h = lane(x, z), d, s; if (!h) return [x, z]; var a = RP.Roads.at(h.e, h.s, 0, {}).yaw, nx = Math.cos(a), nz = -Math.sin(a); for (d = 0.3; d < 4.1; d += 0.3) for (s = -1; s < 2; s += 2) { var X = x + nx * d * s, Z = z + nz * d * s; if (!lane(X, Z) && RP.City.height(X, Z) < 1) return [X, Z]; } return null;
   };
@@ -130,7 +130,7 @@
     each(22, function (x, y, z, yaw) { add('dish', x, y, z, yaw); });
     extras(t, near, add, R); t.gr = []; plazas(t, add); if (RP.Dining) RP.Dining.put(t, add); near.forEach(function (n) { docks(n, t, S, add); }); CANAL.forEach(function (q) { if (q[1] >= t.x0 && q[1] < t.x0 + 256 && q[2] >= t.z0 && q[2] < t.z0 + 256) add(q[0], q[1], q[4] ? 0.65 : 0.15, q[2], q[3], q[4]); }); if (RP.Paint && RP.Paint.posts) RP.Paint.posts(t, function (x, z) { add('flex', x, 0, z, 0); }); boxes(t, near, S, add);
     B.more.forEach(function (f) { f(t, S); });
-    P.put('prop ' + t.k, S); RP.Carts.dress(S); if (t.near) solids(t, S, P.sets['tree ' + t.k]); t.stLamps = new Float32Array(t.stLamps); nameAt = 0;
+    P.put('prop ' + t.k, S); RP.Carts.dress(S); if (t.near) solids(t, S, P.sets['tree ' + t.k]); t.stLamps = new Float32Array(RP.Overpass ? RP.Overpass.lamps(t.stLamps) : t.stLamps); nameAt = 0;
   }
   function bike(S, x, y, z, yaw, c, lean) { return S.add('bike', x, y, z, yaw, 1, 1, P.tint(c[0], c[1], c[2]), 2000 + lean, yaw); }
   B.lamps = function (t) { return t.stLamps; };
