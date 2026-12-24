@@ -170,7 +170,7 @@ def make():
                     else: R.prop('long_life_food', 11.65, y, zz, r.random())
         with R.frame(8.6, 0, 15.45, PI):   # the walk-in cooler's door
             R.box(0, 0, -.1, 1.5, 2.5, .3, 'steel', bevel=.01, solid='metal'); R.box(0, .1, .08, .95, 2.1, .09, 'steel', bevel=.02); R.box(.38, 1.0, .15, .05, .3, .05, 'chrome', bevel=.012); [R.box(-.47, y, .14, .08, .16, .04, 'chrome', bevel=.01) for y in (.4, 1.8)]
-        R.prop('plastic_crate_02', 7.2, 0, 11.75, .2, solid='wood', cover=True); R.prop('plastic_crate_02', 7.22, .3, 11.77, .35); R.prop('trashbag', 9.6, 0, 11.8, 1.1); R.prop('all_purpose_cleaner', 10.0, 0, 15.5); R.prop('bleach_bottle', 10.15, 0, 15.55); strip(R, 9.4, C, 13.5, 0, 1.2, 8, '#eef0e6'); strip(R, 1.6, C, 13.4, 0, 1.2, 12, '#fff0dc'); strip(R, 5.2, C, 13.4, 0, 1.2, 12, '#fff0dc')
+        R.prop('plastic_crate_02', 7.2, 0, 11.75, .2, solid='wood', cover=True); R.prop('plastic_crate_02', 7.22, .3, 11.77, .35); R.prop('trashbag', 9.6, 0, 11.8, 1.1); R.prop('all_purpose_cleaner', 10.0, 0, 15.5); R.prop('bleach_bottle', 10.15, 0, 15.55); strip(R, 9.4, C, 13.5, 0, 1.2, 20, '#eef0e6'); strip(R, 1.6, C, 13.4, 0, 1.2, 12, '#fff0dc'); strip(R, 5.2, C, 13.4, 0, 1.2, 12, '#fff0dc')
         # what burns when it is shut
         R.spot((8.3, 1.4, 1.0), (-.6, -1, 0), 1.0, '#ffd9a0', 80, .5, .06, 'B'); R.spot((10.2, 3.1, 9.0), (0, -1, 0), 1.6, '#e6ecff', 80, .5, .06, 'B'); R.spot((5.4, 2.9, 11.0), (0, -1, -.6), 1.0, '#ff9a80', 80, .5, .06, 'B')
         # wear

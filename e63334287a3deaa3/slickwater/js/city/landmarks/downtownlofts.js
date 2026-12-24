@@ -27,6 +27,7 @@
    * 'grand' (SoHo): a base, tall arches over several storeys, a crown of small windows · sf iron and glass at the street on every side, filled by shopfront.js · arch: round windows on the top floor and the first · side: not the main front · esc fire stairs · h a number of its own, that shops and paint come from
    */
   // SoHo's sidewalk lights: iron plates with rows of thick glass, let into the flags in front of a store so that daylight falls into its cellar; by night the cellar shines up
+  S('vRearL', { tex: 'brickbuff', wall: '#bdb5a6' }, 'vRear');   // 24 to 28 Laight Street: cream on its long side too
   S('vVault', { kind: 1, bay: 0.15, fh: 0.15, w: 0.105, h: 0.105, sill: 0.022, dep: 0.012, px: 1, py: 1, fr: 0.004, tex: 'stucco', wall: '#3a3d3e', mu: '#2c2f30', bl: 0, lit: 2.4, rough: 0.55, e: 0.02, grit: 0.5 }); S('vVaultP', { kind: 0 }, 'vVault');
   V.vaults = function (k, len, z0, z1, h) {
     var n = Math.max(1, Math.round((len - 1) / 1.65)), w = (len - 1) / n, i, y = 0.163; for (i = 0; i < n; i++) { var a = 0.5 + i * w + 0.05, b = a + w - 0.1; if ((i + h) % 5 === 4) { k.quad([a, y, z1], [b, y, z1], [b, y, z0], [a, y, z0], 'vVaultP', P0); continue; } k.quad([a, y, z1], [b, y, z1], [b, y, z0], [a, y, z0], 'vVault'); }
@@ -127,7 +128,7 @@
   V.LOFTS.forEach(function (G, gi) {
     var fs = function (r) { return r.F || (r.F = fronts(r)); };   // (by the house, not by its number: landmarks.js takes houses out of G that somebody has made by hand)
     L.add('dlofts' + gi, { local: true, rows: G, x: G[0][1], z: G[0][2], near: 78, high: 30, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
-      shell: function (k) { G.forEach(function (o) { [o].concat(wings(o)).forEach(function (r) { k.at(); var F = fs(r), pitched = r[5] === 'h' && F[0] && F[0].dorm; V.body(k, r[3], r[4], { fronts: F.length ? r[10].filter(function (v, j) { return j % 2 === 0; }) : [], par: pitched ? 0 : 0.45, s: r[5] === 'h' ? 'vParty' : 'vRear', top: r[11] }); F.forEach(function (f) { draw(k, r, f, false); }); k.at(); if (!r.wing) tank(k, r, F[0]); }); }); },
+      shell: function (k) { G.forEach(function (o) { [o].concat(wings(o)).forEach(function (r) { k.at(); var F = fs(r), pitched = r[5] === 'h' && F[0] && F[0].dorm; V.body(k, r[3], r[4], { fronts: F.length ? r[10].filter(function (v, j) { return j % 2 === 0; }) : [], par: pitched ? 0 : 0.45, s: r[5] === 'h' ? 'vParty' : / Laight$/.test(r[0]) && r[7] === 'pale' ? 'vRearL' : 'vRear', top: r[11] }); F.forEach(function (f) { draw(k, r, f, false); }); k.at(); if (!r.wing) tank(k, r, F[0]); }); }); },
       detail: G.map(function (r) { return function (k) { [r].concat(wings(r)).forEach(function (q) { fs(q).forEach(function (f) { draw(k, q, f, true); }); }); if (r[12] && r[12].length) { k.at(); ghost(k, r); } }; }) });
   });
 })();

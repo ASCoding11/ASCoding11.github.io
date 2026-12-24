@@ -68,3 +68,11 @@ No picture generator was used. Every brand, film and show is invented; theatres 
 - The church on 42nd Street west of Eighth Avenue is red brick (general knowledge, and the colour measured from the air photos); it was grey-brown before.
 - December 2026, a second round with the scan (roofs and outlines as `tools/photos/compare.py` measures them): 36 small houses of Midtown's side streets, the towers of Broadway, Seventh, Fifth, Sixth and 57th Street that were missing or stood wrong, and the houses behind the theatres of 42nd Street. 51 hand-made Midtown house rows were taken out again because the City's measured house is nearer to the truth. The glass flats at 53rd and Broadway were half built when the scan was flown: their full height (226 m) is general knowledge.
 - The side streets, 44th to 56th: that these theatres have a stage door with barriers before it, and that these hotels have a canopy or a tall sign, is general knowledge; on which side of the front the door is, colours and all names are our own.
+
+## Sixth Avenue, 51st to 55th Street
+
+Compared with 18 open street photos of April 2026 by "spork_in_the_road" on Panoramax (panoramax.xyz), CC BY-SA 4.0. They were only looked at: colours, how wide the
+ribs and fins are, which wall is stone and which is glass, where the squares, pools and beds lie. No picture or part of one is in the game. The sculptures in the game
+(cloaked travellers in green bronze, a blue walker with an umbrella, an egg of steel straps, a pile of turned stones) are our own designs; the works that really stand
+there are other people's and are not copied. The name on the hotel is invented.
+- Sixth Avenue's other corners (50 Central Park South, 60 and 100 West 57th, 65 West 54th, 1180, 1212 and 1370 Sixth): outlines from the City's tiles, year and floors from the City's lot records. The two old hotels after Wikipedia ("Hotel St. Moritz", "Warwick New York Hotel", CC BY-SA 4.0) and Daytonian in Manhattan (brown brick over a stone foot of three floors, red tiles on the towers). For the five modern ones no description of the walls was found: pale brick, white bands, dark stone and all balconies are our own judgement.

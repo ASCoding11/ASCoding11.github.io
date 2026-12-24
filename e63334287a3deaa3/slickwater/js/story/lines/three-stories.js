@@ -420,6 +420,10 @@ odell: I'm sorry, Mara.
 [wait 2.4]
 mara: He's never heard you say that. Neither have I.
   > Él nunca te había oído decir eso. Yo tampoco.
+{?samecut} mara: He kept his hair the same for six years, so I'd know him. Did you know that?
+  > Seis años se cortó el pelo igual para que yo lo reconociera. ¿Lo sabías?
+{?samecut} odell: I drove him there.
+  > Yo lo llevaba.
 [wait 1.4]
 odell: Jonah?
   > ¿Jonah?

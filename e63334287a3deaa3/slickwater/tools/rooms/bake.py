@@ -298,4 +298,5 @@ def run(id, q):
 import spots as _spots
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if x[0] != '-']
-    for i in a: run(i, QUICK if '--quick' in sys.argv else Q)
+    from coarse import coarse
+    for i in a: run(i, QUICK if '--quick' in sys.argv else Q); coarse(f'{OUT}/{i}.bin')   # (what Low draws)
