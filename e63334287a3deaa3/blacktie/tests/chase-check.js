@@ -74,8 +74,9 @@ run({
       // its doors, dented, open and shut; forty more blows
       c.v = c.kx = c.kz = 0; RP.Aboard.swing(c, 1, true); RP.Aboard.swing(c, -1, true); draw(30); o.open = { own: own(c.g), shape: sound(c.g), up: MK.live - m0 }; RP.Aboard.swing(c, 1, false); RP.Aboard.swing(c, -1, false); draw(30); o.shut = MK.live - m0;
       for (let i = 0; i < 40; i++) { MK.hit(c, (i % 3 - 1) * 0.8, 0.5, (i % 7 - 3) * 0.6, i % 3 === 0 ? 1 : i % 3 === 2 ? -1 : 0, 0, i % 3 === 1 ? 1 : 0, { deep: 0.2, wide: 0.8, hurt: 0.8, long: 1 }); t.step(1); } draw(2); o.many = { n: c.dents.length, shape: sound(c.g), up: MK.live - m0 };
-      // blown up, then taken away
-      V.blow(c); draw(20); o.burnt = { shape: sound(c.g) }; const m1 = mem(); V.remove(c); draw(2); o.gone = { own: own(c.g), less: m1 - mem() };
+      // blown up with its doors open (no pane may stay in them, burnt black), then taken away
+      const pane = c.g.userData.glass.material, panes = () => { let n = 0; c.g.traverse(m => { if (m.isMesh && m.material === pane) n++; }); return n; }, parts = () => { let n = 0; c.g.traverse(m => { if (m.isMesh) n++; }); return n; }, k0 = MK.live;
+      RP.Aboard.swing(c, 1, true); RP.Aboard.swing(c, -1, true); draw(30); const pn = panes(), pt = parts(); V.blow(c); draw(20); o.burnt = { shape: sound(c.g), panes: [pn, panes()], parts: pt - parts() }; const m1 = mem(), k1 = MK.live - own(c.g); RP.Aboard.door(c, 1, 0); draw(2); V.remove(c); draw(2); o.gone = { own: own(c.g), less: m1 - mem(), left: MK.live - k1 };
       // a skid: marks on the road, never more than there is room for, gone with the next start
       put(v, 480, 0, 24); t.press('jump', true); for (let i = 0; i < 90; i++) { t.move(i % 60 < 30 ? 1 : -1, 1); t.step(1); } t.press('jump', false); const sk = RP.R.scene.children.find(m => m.name === 'tyres'), q = sk && sk.geometry; o.skid = q ? q.drawRange.count / 6 : 0;
       if (q) { const A = q.attributes.position.array; let off = 0; for (let i = 0; i < o.skid * 12; i += 3) off = Math.max(off, Math.abs(A[i + 1] - RP.W.ground(A[i], A[i + 2], A[i + 1] + 0.4, 0.4).y)); o.lie = +off.toFixed(3); for (let i = 0; i < 1500; i++) { t.move(i % 60 < 30 ? 1 : -1, 1); t.press('jump', i % 90 < 60); t.step(1); if (i % 120 === 0) put(v, 440 + i % 200, 0, 22); } o.room = q.drawRange.count <= q.index.count; }
@@ -83,7 +84,8 @@ run({
     ok(!r.clean && r.met.you && r.met.it && r.met.own[0] >= 2 && r.met.own[1] >= 2 && r.met.seat, 'two cars that meet are both dented, the seats and the wheel are not', r.met);
     ok(r.met.shape.concat(r.open.shape, r.many.shape, r.burnt.shape).every(s => !s.bad && s.far < 0.55), 'no bent shape is broken, or bent too far', r);
     ok(r.open.own > r.met.own[1] && r.shut <= 0 && r.many.n <= 7 && r.many.up <= 0, 'a dented car still opens its doors, and no copies are left over from them or from more blows', r);
-    ok(!r.gone.own && r.gone.less >= 2, 'a car that is taken away gives its own shapes back', r.gone);
+    ok(r.burnt.panes[0] === 3 && r.burnt.panes[1] === 0 && r.burnt.parts === 3, 'a car that burns out with its doors open has no glass left in them either', r.burnt);
+    ok(!r.gone.own && r.gone.less >= 2 && r.gone.left === 0, 'a car that is taken away gives its own shapes back', r.gone);
     ok(r.skid > 12 && r.lie < 0.12 && r.room, 'a skid leaves marks, flat on the road, and never more than there is room for', { skid: r.skid, lie: r.lie, room: r.room });
     ok(r.after.marks === false && r.before > 0 && !r.after.live, 'starting over clears the road and gives every copy back', { before: r.before, after: r.after });
   },

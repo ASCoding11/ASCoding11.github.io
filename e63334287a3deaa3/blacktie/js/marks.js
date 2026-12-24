@@ -151,7 +151,7 @@
   }
   // one piece of road, from a to b: each { x, y, z, sx, sz (half its width across), a (how dark) }
   function lay(a, b) {
-    if (!SK) ribbons(); var P = SK.m.geometry.attributes.position, C = SK.m.geometry.attributes.color, i = SK.i, p = P.array, c = C.array, k = i * 12, q = i * 16; SK.i = (i + 1) % SK.n; SK.used = Math.min(SK.n, SK.used + 1);
+    var P = SK.m.geometry.attributes.position, C = SK.m.geometry.attributes.color, i = SK.i, p = P.array, c = C.array, k = i * 12, q = i * 16; SK.i = (i + 1) % SK.n; SK.used = Math.min(SK.n, SK.used + 1);
     [[a, 1], [a, -1], [b, 1], [b, -1]].forEach(function (e, j) { var o = e[0], s = e[1]; p[k + j * 3] = o.x + o.sx * s; p[k + j * 3 + 1] = o.y; p[k + j * 3 + 2] = o.z + o.sz * s; c[q + j * 4] = c[q + j * 4 + 1] = c[q + j * 4 + 2] = 0.012; c[q + j * 4 + 3] = o.a * 0.62; });
     P.addUpdateRange(k, 12); C.addUpdateRange(q, 16); P.needsUpdate = C.needsUpdate = true; SK.m.geometry.setDrawRange(0, SK.used * 6); SK.m.visible = true;
   }
@@ -175,5 +175,6 @@
     var L = RP.Vehicles.list, cam = RP.R.camera.position, done = false;
     for (var i = 0; i < L.length; i++) { var v = L[i]; if (v.ty.water) continue; if (dt > 0) tyres(v, dt, cam); if (!done && v.dents && v.lod < 2) done = dress(v); }
   };
-  MK.clear = function () { if (SK) { SK.i = SK.used = 0; SK.m.visible = false; SK.m.geometry.setDrawRange(0, 0); } };
+  // (made at the first start, so that R.warm has its shader ready before the first skid)
+  MK.clear = function () { if (!SK) ribbons(); SK.i = SK.used = 0; SK.m.visible = false; SK.m.geometry.setDrawRange(0, 0); };
 })();

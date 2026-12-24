@@ -69,7 +69,7 @@
   };
   // the rest of the car, less the doors that stand open
   function shell(v, D, o) {
-    KIND.forEach(function (s) { var m = v.g.userData[s], q = D.of[s]; if (!q) return; if (D.l) q = split(q, o, 1).rest; if (D.r) q = split(q, o, -1).rest; RP.Marks.wear(v, m, q); });
+    KIND.forEach(function (s) { var m = v.g.userData[s], q = D.of[s]; if (!q || !m) return; if (D.l) q = split(q, o, 1).rest; if (D.r) q = split(q, o, -1).rest; RP.Marks.wear(v, m, q); });
   }
   // doors on the move
   var MOVE = [];

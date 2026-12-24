@@ -112,9 +112,10 @@
   var _burnt = null;
   function char(v) {
     if (!_burnt) { _burnt = new T.MeshStandardMaterial({ color: RP.col('#1b1613'), roughness: 0.95, metalness: 0.1, side: T.DoubleSide }); _burnt.name = 'burnt'; }
-    var u = v.g.userData; if (u.glass) { RP.Marks.free(u.glass); v.g.remove(u.glass); }
-    v.g.traverse(function (o) { if (o.isMesh && o !== u.shade) o.material = _burnt; });
-    u.tail = null;   // (no lamps to switch any more)
+    var u = v.g.userData, gl = u.glass && u.glass.material, panes = [];
+    v.g.traverse(function (o) { if (!o.isMesh || o === u.shade) return; if (o.material === gl) panes.push(o); else o.material = _burnt; });   // (panes: an open door has its own)
+    panes.forEach(function (o) { RP.Marks.free(o); o.parent.remove(o); });
+    u.tail = u.glass = null;   // (no lamps to switch any more)
   }
   // thrown over: the body goes round its long axis (dir 1: to its left) n half turns, sliding on as it goes, and stays as it lands
   V.roll = function (v, dir, n) { if (v.flip || v.fly || v.ty.water) return; v.flip = { dir: dir, n: n, t: 0, T: 0.4 + n * 0.34, a: 0, up: 0 }; v.slip = 0; };
