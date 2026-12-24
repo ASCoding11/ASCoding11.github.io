@@ -212,6 +212,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   Esc a browser only gives the mouse back to a click, so going on from the pause that way asks for one ("Click to go on").
 * **A phone held upright** is a third as wide as it is tall, so in cam.js the eye stands a little farther back there and less to the side, or whoever is played is half out of the picture;
   scenes get a wider lens, and `BW.fromSide` has numbers of its own. On the display `tall()` says so: no compass, and the arrows for what is off the picture keep clear of the texts and the thumbs.
+  (An arrow under a thumb button comes in towards the middle until it is clear of it, `SR.Touch.over`; one on a gauge's label moves up or down past it, `beside`.)
   `text()` never writes smaller than 11 pixels on a touch screen, and `sub()` is how far under a figure its name then has to stand. While Kit's hands are busy at a bench the subtitles stand at
   the top on every screen.
 * **Texts on the display never lie on each other.** While a boss's name and bar are up the compass is away (it lives in the same place). The names and distances at the markers are written

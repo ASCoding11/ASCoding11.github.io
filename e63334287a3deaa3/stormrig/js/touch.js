@@ -44,9 +44,12 @@
   function place() {
     var w = innerWidth, h = innerHeight, k = M.clamp(Math.min(w, h) / 390, .84, 1.28); if (h < 340) k = Math.min(k, h / 360); N.k = k;
     for (var s in sets) sets[s].forEach(function (b) { var d = b.d, z = Math.round(d[5] * k), e = b.el.style, edge = b.top ? 'top' : 'bottom'; e.width = e.height = z + 'px'; e.right = 'calc(env(safe-area-inset-right,0px) + ' + Math.round(d[3] * k - z / 2) + 'px)'; e[edge] = 'calc(env(safe-area-inset-' + edge + ',0px) + ' + Math.round(d[4] * k - z / 2) + 'px)'; e.fontSize = Math.max(11, 12.5 * k * (d[5] > 80 ? 1.1 : 1)).toFixed(1) + 'px'; });
+    for (s in sets) sets[s].forEach(function (b) { var c = getComputedStyle(b.el), z = parseFloat(b.el.style.width) || 0; b.r = z / 2; b.x = w - (parseFloat(c.right) || 0) - b.r; b.y = b.top ? (parseFloat(c.top) || 0) + b.r : h - (parseFloat(c.bottom) || 0) - b.r; });   // (for over)
     // where the flier's buttons begin, for the gauges: from the left, and from the bottom (the browser knows how much a notch takes)
     N.left = w; N.high = 0; sets.bird.forEach(function (b) { if (b.d === SETS.bird[SETS.bird.length - 1]) return; var c = getComputedStyle(b.el), z = Math.round(b.d[5] * k); N.left = Math.min(N.left, w - (parseFloat(c.right) || 0) - z); N.high = Math.max(N.high, (parseFloat(c.bottom) || 0) + z); });
   }
+  // is there a button on screen at this place, or nearer to it than m?
+  N.over = function (x, y, m) { for (var s in sets) for (var i = 0, l = sets[s]; i < l.length; i++) if (l[i].on && Math.hypot(x - l[i].x, y - l[i].y) < l[i].r + m) return true; return false; };
   N.init = function (el) {
     host = el; if (!host || !SR.touch) return; host.innerHTML = '<div id="tStick"><div id="tKnob"></div></div>';
     for (var s in SETS) sets[s] = SETS[s].map(function (d) { return button(d); }); sets.top = TOP.map(function (d) { return button(d, true); }); for (s in sets) sets[s].forEach(function (b) { host.appendChild(b.el); });
