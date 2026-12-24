@@ -81,6 +81,7 @@
   function pad(w, h, d, r, puff) {
     var key = [w, h, d, r, puff || 0].join(); if (RB[key]) return RB[key];
     return (RB[key] = K.quiet(function () {
+      if (B.lite && r < 0.015 && !puff) return new T.BoxGeometry(w, h, d);   // (on Low an edge that fine is a plain one: 12 triangles, not 108)
       var sg = B.lite ? 3 : 5, g = new T.BoxGeometry(w, h, d, sg, sg, sg), p = g.attributes.position, n = g.attributes.normal, H = [w / 2, h / 2, d / 2], v = [0, 0, 0], c = [0, 0, 0], i, j, l;
       for (i = 0; i < p.count; i++) {
         v[0] = p.getX(i); v[1] = p.getY(i); v[2] = p.getZ(i); l = 0;
@@ -211,7 +212,7 @@
     [-1, 1].forEach(function (e) { put('gloss', lathe('telcup', [[0.6, 0], [0.96, 0.08], [1, 0.3], [0.8, 0.8], [0.45, 1]], 14), e * 0.094, 0.1, -0.04, blk, 0, { s: [0.028, 0.038, 0.028] }); });
     var up = Math.cos(s), out = Math.sin(s), cy = 0.0585, cz = 0.0585, tilt = function (r, h) { return { pitch: s, s: [r, h, r] }; };   // (the dial's middle on the sloping front; up and out: the way that front looks)
     put('gloss', lathe('teldial', [[1, 0], [1, 1], [0.96, 1.4], [0, 1.4]], 24), 0, cy, cz, blk, 0, tilt(0.043, 0.005)); put('paint', lathe('teldisc', [[1, 0], [1, 1], [0, 1]], 14), 0, cy + 0.007 * up, cz + 0.007 * out, CREAM, 0, tilt(0.0165, 0.0012));
-    for (i = 0; i < 10; i++) { a = (i + 1.4) / 12 * 2 * PI; var u = Math.sin(a) * 0.0308, v = Math.cos(a) * 0.0308; put('paint', B.geos.cyl6, u, cy + 0.0068 * up + v * out, cz + 0.0068 * out - v * up, C('#d9cfb8'), 0, tilt(0.0112, 0.0008)); }
+    if (!B.lite) for (i = 0; i < 10; i++) { a = (i + 1.4) / 12 * 2 * PI; var u = Math.sin(a) * 0.0308, v = Math.cos(a) * 0.0308; put('paint', B.geos.cyl6, u, cy + 0.0068 * up + v * out, cz + 0.0068 * out - v * up, C('#d9cfb8'), 0, tilt(0.0112, 0.0008)); }
   };
   // Polished wood has no joints: a piece's front lies inside one board of the planks' picture (LAID: where the good ones begin, metres).
   // w along the grain, h across it (a wider piece shows its board a little larger), n: which board
@@ -220,7 +221,7 @@
   // A partners' desk for the study: a leather top on two pedestals of drawers, front and back. The fixer sits at -z and looks at his
   // door; his ledger lies beyond the blotter (it can be taken, so it is the mission's own: RP.Items.book)
   K.fixersDesk = function (x, y, z) {
-    var put = on(x, y, z, 0), W1 = C('#8a5232'), W2 = C('#6d3f27'), LEA = C('#5d2a1c'), GRN = C('#1f4a37'), i, s, k = B.lite, bail = CU.bail || (CU.bail = K.quiet(function () { return new T.TorusGeometry(0.5, 0.085, k ? 3 : 5, k ? 5 : 11, PI); }));
+    var put = on(x, y, z, 0), W1 = C('#8a5232'), W2 = C('#6d3f27'), LEA = C('#5d2a1c'), GRN = C('#1f4a37'), i, s, k = B.lite, bail = CU.bail || (CU.bail = K.quiet(function () { return new T.TorusGeometry(0.5, 0.085, k ? 3 : 5, k ? 3 : 11, PI); }));
     function wood(w, h, d, r, lx, ly, lz, col, n, o) { put('timber', pad(w, h, d, r), lx, ly, lz, col, 0, oneBoard(w, h, n, o)); }
     var PANE = [[0, 0.002], [0.012, 0.014], [0.05, 0.014], [0.056, 0]], big = { cls: 'shell' };
     for (s = -1; s <= 1; s += 2) {
@@ -244,7 +245,7 @@
         if (!k) K.casing('timber', f, [[u - w / 2 + 0.014, yy + 0.014], [u + w / 2 - 0.014, yy + 0.014], [u + w / 2 - 0.014, yy + h - 0.014], [u - w / 2 + 0.014, yy + h - 0.014]], [[0, 0.017], [0.002, 0.0205], [0.006, 0.0205], [0.008, 0.017]], W2, true);
         (w > 0.7 ? [-0.22, 0.22] : [0]).forEach(function (e) {
           m = fp(f, u + e, yy + h * 0.6, 0.026); B.geo('metal', bail, m.x, m.y, m.z, f.fyaw, 0.062, 0.05, 0.05, BRASS, { roll: PI, cls: 'detail' });
-          [-1, 1].forEach(function (d) { var r = fp(f, u + e + d * 0.031, yy + h * 0.6, 0.021); B.geo('metal', B.geos.sphere, r.x, r.y, r.z, 0, 0.016, 0.016, 0.018, BRASS, { cls: 'detail' }); });
+          if (!k) [-1, 1].forEach(function (d) { var r = fp(f, u + e + d * 0.031, yy + h * 0.6, 0.021); B.geo('metal', B.geos.sphere, r.x, r.y, r.z, 0, 0.016, 0.016, 0.018, BRASS, { cls: 'detail' }); });
         });
       });
     }
@@ -254,7 +255,7 @@
     if (!k) for (i = 0; i < 11; i++) { var r0 = i < 4 ? 0 : i < 7 ? 1 : 2, n0 = r0 === 1 ? 3 : 4, c0 = i - [0, 4, 7][r0], hy = 1.0 - r0 * 0.13; ch('paint', B.geos.sphere, (c0 - (n0 - 1) / 2) * 0.125, hy, -0.252 - (hy - 0.86) * 0.131 + 0.071 - Math.pow((c0 - (n0 - 1) / 2) * 0.4, 2) * 0.024, C('#33150e'), 0, { s: [0.022, 0.022, 0.014], pitch: -0.13 }); }
     var arm = CU.armrest || (CU.armrest = K.quiet(function () { return new T.TubeGeometry(new T.CatmullRomCurve3([V3(0, 0.76, -0.3), V3(0, 0.735, -0.18), V3(0, 0.7, 0.06), V3(0, 0.665, 0.17), V3(0, 0.58, 0.19), V3(0, 0.44, 0.12)]), k ? 7 : 18, 0.021, k ? 4 : 7); })); [-1, 1].forEach(function (e) { ch('timber', arm, e * 0.312, 0, 0, DARK, e * 0.03, { uScale: 1, vScale: 0.13, vOff: 0.38 }); ch('paint', pad(0.062, 0.034, 0.24, 0.015), e * 0.315, 0.738, -0.05, LEA, 0, { pitch: 0.14 }); });
     ch('metal', lathe('cpost', [[0.7, 0], [0.72, 0.4], [1, 0.45], [1, 0.62], [0.6, 0.7], [0.55, 0.92], [1.7, 1]], 12), 0, 0.12, 0, C('#6d5326'), 0, { s: [0.045, 0.26, 0.045] });
-    var ft = CU.cfoot || (CU.cfoot = K.quiet(function () { return new T.TubeGeometry(new T.CatmullRomCurve3([V3(0, 0.2, 0), V3(0, 0.19, 0.1), V3(0, 0.13, 0.22), V3(0, 0.075, 0.3)]), k ? 3 : 8, 0.024, k ? 4 : 7); })); for (i = 0; i < 5; i++) { s = i * 1.2566 + 0.3; ch('timber', ft, 0, 0, 0, DARK, s, { uScale: 0.35, vScale: 0.15, vOff: 0.37 }); ch('metal', B.geos.sphere, Math.sin(s) * 0.3, 0.034, Math.cos(s) * 0.3, C('#6d5326'), 0, { s: [0.04, 0.068, 0.05] }); }
+    var ft = CU.cfoot || (CU.cfoot = K.quiet(function () { return new T.TubeGeometry(new T.CatmullRomCurve3([V3(0, 0.2, 0), V3(0, 0.19, 0.1), V3(0, 0.13, 0.22), V3(0, 0.075, 0.3)]), k ? 3 : 8, 0.024, k ? 4 : 7); })); for (i = 0; i < 5; i++) { s = i * 1.2566 + 0.3; ch('timber', ft, 0, 0, 0, DARK, s, { uScale: 0.35, vScale: 0.15, vOff: 0.37 }); if (!k) ch('metal', B.geos.sphere, Math.sin(s) * 0.3, 0.034, Math.cos(s) * 0.3, C('#6d5326'), 0, { s: [0.04, 0.068, 0.05] }); }
     B.shade(x, y, z, 1.25, 0.66); B.shade(x + 0.06, y, z - 1.02, 0.42);
     // what lies on it: his lamp, his telephone, a blotter with a letter begun, a pen, post, two more account books, his keys
     var T0 = y + 0.8, top = on(x, T0, z, 0), cy8 = B.geos.cyl8;
