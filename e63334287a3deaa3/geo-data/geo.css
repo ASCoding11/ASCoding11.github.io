@@ -106,6 +106,17 @@ button.g{cursor:pointer;text-align:left;color:var(--ink)}
   .seg button{padding:4px 11px}
   .end{padding:8px 12px;gap:5px}.end h2{font-size:19px}.end p{font-size:13px}
 }
+/* the phone's own keyboard is on (the abc key): the page's keys go, except the way back to them */
+body.sys .kb div:not(:last-child),body.sys .kb div:last-child button:not(:first-child){display:none}
+body.sys .kb button.w{max-width:none;flex:none;padding:0 14px}
+body.sys #top{top:var(--vt,0px)}
+body.sys #game{top:calc(var(--top) + var(--vt,0px));bottom:var(--vb,0px)}
+body.sys.tiny #game{top:var(--vt,0px)}
+body.sys #toast{top:calc(var(--vt,0px) + 10px)}
+body.low #stage,body.tiny #stage{display:none}
+body.low #panel,body.tiny #panel{flex:1 1 auto;width:auto;border:0}
+body.tiny #top,body.tiny .mode,body.tiny .kb{display:none!important}
+@media (min-aspect-ratio:6/5) and (max-height:320px){#panel{gap:4px;padding:4px 10px}.kb button{height:25px}.kb{gap:3px}.sugg{min-height:26px;max-height:26px}.sugg button{padding:2px 10px}}
 @media (max-aspect-ratio:6/5) and (max-height:700px){#stage{flex:0 0 31%}#panel{gap:6px}.sugg{min-height:28px}.kb button{height:36px}.g{min-height:34px;padding:5px 10px}}
 
 /* end card */
