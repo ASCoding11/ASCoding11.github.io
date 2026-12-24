@@ -55,9 +55,11 @@
       var t = this.mt, W0 = .5, me = this; if (t < dt * 1.5) { this.tell(); snd('hermitScreech', this.c); this.way = this.b > 0 ? 1 : -1; } this.fwd = 0; ['l', 'r'].forEach(function (k) { claw(me.arms[k], 3.1, .75, 1.7, 12, .7); }); this.liftTo = -.25; if (t < W0) { this.rate = -this.way * .35; return; } this.rate = this.way * 4.4; this.free = true; if (this.live.length > 2 && Math.random() < dt * 20) F.puff(this.pos.x + M.rnd(-4, 4), this.pos.y + .1, this.pos.z + M.rnd(-4, 4), 1, { s0: .5, s1: 2.4, speed: 3, a: .4 });
       if (!this.struck && this.d < 6.2 && P.height < 1.15 && Math.abs(this.b) < .9) { this.struck = true; this.whack(P, 20, this.pos, 12, 4); } if (t > W0 + .95) { this.free = false; this.stepTo(); this.end(1.2); }
     },
-    // tucks itself in and comes across the floor like a runaway truck. A wall stops it, and hurts
+    // tucks itself in and comes across the floor like a runaway truck. A wall stops it, and hurts. (Straight after getting up it takes
+    // its run-up first: away from them, and round)
     roll: function (P, dt) {
-      var t = this.mt, W0 = 1.05 / this.quick(); rest(this, 9); this.tuck = 1; if (t < dt * 1.5) { this.tell(); snd('hermitRoar', this.c); snd('whistle', this.c, { rate: .7, vol: .6 }); this.run = 0; } if (t < W0) { this.rate = t < W0 * .82 ? M.clamp(this.b * 3, -1, 1) * 1.8 : 0; this.fwd = -.8; this.liftTo = -.42; this.jit = .03; if (Math.random() < dt * 40) this.steam(M.rnd(-1, 1), 1.0, -3.2, 0, 1, -5, 1); return; }
+      var t = this.mt; if (t < dt * 1.5) { this.offT = this.off ? .6 : 0; this.turnT = this.offT + Math.max(0, Math.abs(this.b) - 1.1) / 3.6; } var ot = this.offT, tt = this.turnT, W0 = 1.05 / this.quick() + tt; rest(this, 9); this.free = t < tt; this.tuck = t < tt ? 0 : 1; if (t >= ot) this.off = 0; if (t < dt * 1.5) { this.tell(); snd('hermitRoar', this.c); snd('whistle', this.c, { rate: .7, vol: .6 }); this.run = 0; SR.emit('hermitRoll', this); } if (t < ot) { this.rate = 0; this.fwd = this.off * 12; this.liftTo = -.1; if (Math.random() < dt * 40) F.puff(this.pos.x + M.rnd(-3, 3), this.pos.y + .1, this.pos.z + M.rnd(-3, 3), 1, { s0: .5, s1: 2.4, speed: 3, a: .4 }); return; }
+      if (t < W0) { this.rate = t < tt ? (this.b > 0 ? 3.6 : -3.6) : t < W0 - .19 ? M.clamp(this.b * 3, -1, 1) * 1.8 : 0; this.fwd = t < tt ? 0 : -.8; this.liftTo = t < tt ? -.1 : -.42; this.jit = .03; if (Math.random() < dt * 40) this.steam(M.rnd(-1, 1), 1.0, -3.2, 0, 1, -5, 1); return; }
       this.rate = M.clamp(this.b, -1, 1) * .28; this.fwd = 8 + 9 * M.sat((t - W0) / .45); this.slide = true; this.run += this.fwd * dt; this.liftTo = -.5; this.jit = .05; a2.set(0, 0, 1.4); this.toWorld(a2); crush(this, a2, 1.9, 'charge'); if (Math.random() < dt * 60) { F.sparks(a2.x + M.rnd(-1.5, 1.5), this.pos.y + .1, a2.z, -Math.sin(this.yaw), .6, -Math.cos(this.yaw), 5, { speed: 9 }); F.puff(a2.x, this.pos.y + .1, a2.z, 1, { s0: .7, s1: 3.4, speed: 2, a: .5 }); } Cam.quake(this.pos, 1.4 * dt * 30 / 30);
       if (!this.struck && this.d < 4.4 && P.height < 2.4) { this.struck = true; this.whack(P, 34, this.pos, 17, 7); } if (this.wall && t > W0 + .2) { this.crash(); return; } if (this.run > 34) { this.slide = false; this.jit = 0; this.stepTo(); this.end(.9); }
     },
@@ -77,7 +79,7 @@
     },
     // up again, in a temper
     rise: function (P, dt) {
-      var t = this.mt; this.fwd = 0; this.rate = 0; this.jit = .03; rest(this, 7); this.liftTo = t < .5 ? -.74 : .1; this.pit = M.damp(this.pit, t < .5 ? .1 : -.12, 6, dt); this.rol = M.damp(this.rol, 0, 5, dt); if (t > .5 && !this.struck) { this.struck = true; this.stepTo(); this.gust(P); } if (t > 1.5) { this.jit = 0; this.end(.7); }
+      var t = this.mt; this.fwd = 0; this.rate = 0; this.jit = .03; rest(this, 7); this.liftTo = t < .5 ? -.74 : .1; this.pit = M.damp(this.pit, t < .5 ? .1 : -.12, 6, dt); this.rol = M.damp(this.rol, 0, 5, dt); if (t > .5 && !this.struck) { this.struck = true; this.stepTo(); this.gust(P); } if (t > 1.5) { this.jit = 0; if (P && !P.dead && !G.cine && this.live.length > 2 && (!this.mad || Math.random() < .4) && this.runUp()) { this.mad = 1; this.go('roll'); } else this.end(.7); }
     }
   };
   // nothing left to stand on. The pressure builds (a rattle, steam from the seams), and the doors go: true when they do
@@ -85,6 +87,8 @@
     this.heat = (this.heat || 0) + dt; var k = M.sat((this.heat - 1.5) / 3); this.openTo = k * (.09 + .07 * Math.sin(this.t * 33)); this.jit = .012 * k; if (Math.random() < dt * 30 * k) this.steam(M.rnd(-1, 1), M.rnd(1.2, 2.8), -3.3, M.rnd(-2, 2), 2, -4, 1);
     if (this.heat < 4.8) return false; this.heat = 0; this.leans = 0; this.fall(7); return true;
   };
+  // is there room for a run-up, away from them? off: which way that is for it, 1 ahead, -1 back
+  HP.runUp = function () { if (this.d > 13) return false; this.off = Math.abs(this.b) > 1.57 ? 1 : -1; if (this.d > 9) { this.off = 0; return true; } for (var i = 1; i < 3; i++) { a1.set(0, 0, this.off * i * 2.4); this.toWorld(a1); if (W.caveD(a1.x, a1.z) < 2.9 * this.scale) { this.off = 0; return false; } } return true; };
   HP.quick = function () { return (1 + .16 * this.phase) * (SR.settings.difficulty === 'easy' ? .82 : SR.settings.difficulty === 'hard' ? 1.15 : 1); };
   HP.end = function (c) { this.go('stalk'); this.cool = M.rnd(.7, 1.3) * c / SR.diff().acc; this.slide = false; this.free = false; this.jit = 0; };
   HP.tell = function () { this.eye = 1.6; };
@@ -131,15 +135,20 @@
   HP.clank = function (h) { var p = h.at || this.c; F.sparks(p.x, p.y, p.z, -h.dir.x, .3, -h.dir.z, h.kind === 'rivet' ? 4 : 14); snd(h.kind === 'rivet' ? 'ricochet' : 'clank', p); SR.emit('armour', this); };
   HP.leg1 = function (L, dmg, h) { L.hp -= dmg; var c = L.lo.c; this.bruise(h.at && h.at.distanceTo(c) < 3 ? h.at : c, Math.min(1, .3 + dmg * .012), .85); if (dmg > 20) { F.sparks(c.x, c.y, c.z, -h.dir.x, .4, -h.dir.z, 12, { speed: 9 }); L.kick = 1; } if (L.hp <= 0) this.snap(L, h); };
   HP.snap = function (L, h) {
-    L.alive = false; L.lo.alive = L.hi.alive = false; this.live.splice(this.live.indexOf(L), 1); this.nb++; var c = L.lo.c; F.boom(c, 1.8, { noMark: true }); F.sparks(c.x, c.y, c.z, 0, 1, 0, 26, { speed: 13 }); snd('boomS', c); snd('hermitScreech', this.c); this.shed('tibia' + L.n, a1.copy(h.dir).multiplyScalar(6).add(a2.set(L.side * 3 * Math.cos(this.yaw), 7, -L.side * 3 * Math.sin(this.yaw))), 30, { ws: 4 }); SR.hitstop(.1); Cam.shake(.4); this.bruise(c, 1, 2.2); SR.emit('partBroken', this, L.lo); SR.emit('hermitLeg', this, this.nb); this.leans = -L.side * .16;
+    L.alive = false; L.lo.alive = L.hi.alive = false; this.live.splice(this.live.indexOf(L), 1); this.nb++; var c = L.lo.c; F.boom(c, 1.8, { noMark: true }); F.sparks(c.x, c.y, c.z, 0, 1, 0, 26, { speed: 13 }); snd('boomS', c); snd('hermitScreech', this.c); this.torn = this.shed('tibia' + L.n, a1.copy(h.dir).multiplyScalar(this.trip ? 13 : 6).add(a2.set(L.side * 3 * Math.cos(this.yaw), 7, -L.side * 3 * Math.sin(this.yaw))), 30, { ws: 4 }); SR.hitstop(.1); Cam.shake(.4); this.bruise(c, 1, 2.2); SR.emit('partBroken', this, L.lo); SR.emit('hermitLeg', this, this.nb); this.leans = -L.side * .16;
     if (this.mode === 'down' || this.mode === 'rise') { this.nbAt = Math.min(this.nbAt, this.nb); return; } if (this.nb - this.nbAt >= 2 || !this.live.length) this.fall(); else { this.tellHurt = 1; this.go('rise'); this.struck = true; this.mt = .4; this.slide = false; this.free = false; }
   };
   HP.core = function (dmg, h) {
     var cap = this.hpMax * (2 - this.phase) / 3; this.hp = Math.max(cap, this.hp - dmg); a1.copy(HEART); this.toWorld(a1); a1.y += this.lift; this.bruise(a1, Math.min(1, .3 + dmg * .01), 1.6); F.sparks(a1.x, a1.y, a1.z, -Math.sin(this.yaw), .5, -Math.cos(this.yaw), dmg > 20 ? 22 : 4, { speed: 12 }); if (dmg > 20) { F.glow(a1.x, a1.y, a1.z, 2.6, [4, 1.4, .3], .1); F.light(a1, 9, .12, [1, .5, .2], 12); }
     if (this.hp <= cap + .5) { this.phase++; if (this.phase >= 3) { this.hp = 0; this.die(h); return; } F.boom(a1, 3.4, { noMark: true }); snd('boom', a1); Cam.shake(.6); SR.hitstop(.12); SR.slow(.3, .5); SR.emit('hermitPhase', this, this.phase); this.rise(); }
   };
-  // the winch in its leg: it trips
-  HP.hooked = function (p, part) { if (part && part.leg && part.leg.alive && (this.mode === 'roll' || this.mode === 'claw' || this.mode === 'stalk')) { if (this.mode === 'roll') { this.leg1(part.leg, 1e4, { dir: a0.set(0, 0, 1), kind: 'hook' }); if (this.mode !== 'down') this.fall(5); } else this.leg1(part.leg, 40, { dir: a0.set(0, 0, 1).clone(), kind: 'hook' }); return true; } return false; };
+  // the winch in its leg. While it winds up to charge or charges, the leg stays on the hook and the rest goes down on its face
+  HP.hooked = function (p, part) {
+    var L = part && part.leg, P = G.player; if (!L || !L.alive || this.mode !== 'roll' && this.mode !== 'claw' && this.mode !== 'stalk') return false; var d = P.cpos.clone().sub(L.lo.c).setY(0).normalize(); if (this.mode !== 'roll') { this.leg1(L, 40, { dir: d, kind: 'hook' }); return true; }
+    this.trip = true; this.torn = null; this.leg1(L, 1e4, { dir: d, kind: 'hook' }); if (this.mode !== 'down') this.fall(5.5); this.trip = false; SR.emit('hermitTrip', this); return this.torn || true;
+  };
+  // which leg a hook thrown from o towards d is meant for
+  HP.hookAt = function (o, d) { var bd = .7, out = null; this.live.forEach(function (L) { var a = a0.subVectors(L.lo.c, o).angleTo(d); if (a < bd) { bd = a; out = L.lo; } }); return out; };
   HP.die = function (h) { this.alive = false; this.go('dead'); this.expo = true; this.openTo = 1; this.heart.ghost = true; this.liftTo = -.74; this.jit = .05; this.leans = 0; this.rate = this.fwd = 0; this.slide = false; if (this.stone) this.dropRock(); SR.hitstop(.2); SR.slow(.2, 1.1); snd('hermitDie', this.c); SR.emit('ko', this, h); if (this.o.onDie) this.o.onDie(this); };
   // the last of it: the shell goes up. to: what it lived in goes that way
   var GONE = ['shell', 'door_l', 'door_r', 'heart', 'arm_l', 'fore_r', 'femur0l', 'femur1r', 'eyes'];

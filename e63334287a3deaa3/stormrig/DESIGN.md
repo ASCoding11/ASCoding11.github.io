@@ -266,6 +266,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   other ropes. A man can be shot off his rope, and the fall counts. `tests/ropes.js` tries a thousand landings; run it after touching the cavern.
 * **The Hermit can always be finished.** Every second leg brings it down with its doors open, and so does a rock sent back or a wall. With no legs left
   the furnace boils over by itself: the doors rattle for three seconds and burst open for seven, over and over (`boils` in hermit.js).
+* **The winch hook trips it.** The hook flies at the living leg nearest to the middle of the view (`HP.hookAt`), past claws and bow, not at the middle of the machine.
+  In a leg while it winds up to charge or charges, it tears that leg off and the machine goes down with its doors open for 5.5 s (`HP.hooked`, event `hermitTrip`); at any
+  other time it only hurts the leg. So that this can happen, it charges after the first leg it loses and now and then after getting up: first it backs or runs off about
+  five metres (`runUp`, only with room behind it), whirls round if they are behind it, tucks in (1 s of warning) and comes. The hint is shown until the first trip.
 * **The Big Light stops in what it hits** if that is as big as the Breakwater (`stops`); men and machines it goes straight through.
 * **Lightning can be caught**: the storm's own, a pillar's in the cloud, and what a storm mast throws. A fist up (`storm`) when a mast hums, and its bolt
   fills the suit instead of hurting it; the first times one takes aim the game says so (`told` in eye.js).
