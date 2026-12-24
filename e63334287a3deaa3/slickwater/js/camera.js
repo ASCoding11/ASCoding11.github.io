@@ -67,7 +67,8 @@
   // aim itself, so the round goes where the cross is. A thumb can't hold a third button, so on a touch screen it drifts much less instead.
   // Half a second in with nothing moved, it has grown to full: a quick shot is not punished
   var br = C.breath = { left: 4, held: false, out: false, k: 0, y: 0, p: 0, t: 0 };
-  RP.sys.add('breath', { order: 95, init: function () { if (RP.Hints) RP.Hints.add('breath', { on: 'foot', keys: ['sprint'], pad: ['sprint'], t: 'Hold your breath: the scope stays still', wait: 0.6, when: function () { return C.scoped; }, done: function () { return br.used; } }); } });   // (hints.js is loaded after this file)
+  var broke = false; RP.on('broke', function (o) { if (o.kind === 'window' && o.by === RP.G.player) broke = true; });
+  RP.sys.add('breath', { order: 95, init: function () { if (RP.Hints) RP.Hints.add('window', { on: 'foot', keys: ['enter'], pad: ['melee'], t: 'Break the window: quick, but loud', touch: 'Hit: break the window. Quick, but loud', wait: 1.2, when: function (p) { return !p.stealth && !!RP.Use.best && RP.Use.best.id === 'kerb'; }, done: function () { return broke; } }); if (RP.Hints) RP.Hints.add('breath', { on: 'foot', keys: ['sprint'], pad: ['sprint'], t: 'Hold your breath: the scope stays still', wait: 0.6, when: function () { return C.scoped; }, done: function () { return br.used; } }); } });   // (hints.js is loaded after this file)
   function breathe(p, dt) {
     var I = RP.In, y = 0, q = 0;
     if (C.scoped && p.alive) {
@@ -330,7 +331,9 @@
       var vs = Math.abs(p.vehicle.v) / p.vehicle.ty.top;
       var vt = p.vehicle.ty; dist = (vt.water ? 9 : 3.3 + vt.len * 0.84) + vs * 1.6 - aim * 2.2; h = vt.water ? 2.45 : Math.max(1.75, vt.h + 0.46); sh = aim * 0.5; fov += vs * 9;
       C._idleLook = Math.abs(I.look.x) + Math.abs(I.look.y) > 1e-4 || p.aiming ? 0 : (C._idleLook || 0) + dt;
-      if (C._idleLook > 1.1 && Math.abs(p.vehicle.v) > 2) { C.yaw = M.dampAngle(C.yaw, p.vehicle.yaw + (p.vehicle.v < -1 ? Math.PI : 0), 2.2, dt); C.pitch = M.damp(C.pitch, -0.16, 1.5, dt); }
+      C.backT = p.vehicle.v < -1 ? (C.backT || 0) + dt : p.vehicle.v > 0.5 ? 0 : C.backT || 0;   // (it only turns round for a real drive backwards, not for a bit of room to get past somebody)
+      if (C._idleLook > 1.1 && Math.abs(p.vehicle.v) > 2) { var cw = p.vehicle.w || 0, go = p.vehicle.yaw + (C.backT > 1.6 ? Math.PI : 0); if (!vt.water && !vt.air && p.vehicle.v > 2) { C.turnK = M.damp(C.turnK || 0, cw, 5, dt); go += M.clamp(C.turnK * 0.3, -0.35, 0.35) + M.clamp(p.vehicle.slip || 0, -0.6, 0.6) * 0.5; } else C.turnK = 0;   // (in a corner it looks into the street you turn into, and in a slide halfway to where you are going)
+        C.yaw = M.dampAngle(C.yaw, go, 2.2 + Math.min(2.6, Math.abs(C.turnK) * 3.4), dt); C.pitch = M.damp(C.pitch, -0.16, 1.5, dt); }
     }
     // shoulder side: in cover, the side the player faces; otherwise the one you chose, or the free one beside a wall
     if (p.state !== 'dead' && !p.vehicle && !cover && !p.aiming) shoulder(dt);

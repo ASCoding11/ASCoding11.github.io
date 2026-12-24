@@ -96,7 +96,7 @@
   var E0 = 5.4, NA = 32, NE = 32, sky = new Float32Array(NA * NE * 3), next = new Float32Array(NA * NE * 3), prev = new Float32Array(NA * NE * 3), row = 0, rowSun = 0.9;
   function elOf(v) { var a = v * 0.9 + 0.55; return (a * a - 0.3025) / 1.8 * PI / 2; }
   function vOf(el) { return (Math.sqrt(0.3025 + 1.8 * Math.max(0, el) / (PI / 2)) - 0.55) / 0.9; }
-  S.ready = false; S.X = 1; S.lampK = 0; S.true = new T.Vector3(0, 1, 0); S.moon = new T.Vector3(0, 1, 0); S.elev = 60;
+  S.neutral = 0.92; S.sunBlue = 1; S.ready = false; S.X = 1; S.lampK = 0; S.true = new T.Vector3(0, 1, 0); S.moon = new T.Vector3(0, 1, 0); S.elev = 60;
   // how bright a clear sky's light on the ground should look, by the sun's height in degrees. Below about -8 the eye can open no further
   S.EYE = [[-9, 0.05], [-7, 0.085], [-5, 0.13], [-3, 0.19], [-1, 0.25], [2, 0.28], [8, 0.30], [20, 0.32], [40, 0.34], [75, 0.36]]; S.XMAX = 5200;
   function curve(K, x) { if (x <= K[0][0]) return K[0][1]; for (var i = 1; i < K.length; i++) if (x < K[i][0]) { var a = (x - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * a; } return K[K.length - 1][1]; }
@@ -380,7 +380,12 @@
         for (c = 0; c < 3; c++) { var v = Math.min(_s[c] * X * WB[c], 6) * (1 - hide) + cl[c] * hide + dark[c] + S.glow[c] * (0.03 + 1.1 * Math.exp(-se * 7)); up[c] += v * se * dw / PI; add(sh, c, x, se, z, v * dw); }
       }
     }
+    // A camera (and an eye) takes the colour of the shade for grey: beside photographs of the same corners our shade was granite blue. So by day the light that falls from
+    // the sky is most of the way to grey, as bright as before; the sky itself, what mirrors it, dusk and night keep their colours. S.neutral: how much of the way
+    var nk = S.neutral * ss(el, 2, 14) * (1 - 0.6 * grey), nl = lum(up), g3 = [1, 1, 1], u0 = up.slice(); if (nk > 0) { for (c = 0; c < 3; c++) g3[c] = Math.pow(nl / Math.max(1e-5, up[c]), nk); k = nl / Math.max(1e-5, lum([up[0] * g3[0], up[1] * g3[1], up[2] * g3[2]])); for (c = 0; c < 3; c++) { g3[c] *= k; up[c] *= g3[c]; } for (i = 0; i < 27; i++) sh[i] *= g3[i % 3]; }
     var lit = useMoon ? moonK : R.sun.intensity, sc3 = R.sun.color;
+    // (what lies in the sun has both lights on it and was right before: the sun takes over the blue that the sky gave up)
+    if (nk > 0 && !useMoon && lit > 0.02) { k = S.sunBlue * ss(lit, 0.1, 0.6) / (lit * 0.6); var sr = [sc3.r + (u0[0] - up[0]) * k, sc3.g + (u0[1] - up[1]) * k, sc3.b + (u0[2] - up[2]) * k], sl = lum([sc3.r, sc3.g, sc3.b]) / Math.max(1e-4, lum(sr)); sc3.setRGB(Math.max(0, sr[0] * sl), Math.max(0, sr[1] * sl), Math.max(0, sr[2] * sl)); }
     for (c = 0; c < 3; c++) { var alb = c === 0 ? 0.20 : c === 1 ? 0.185 : 0.165; gr[c] = alb * (up[c] + (c === 0 ? sc3.r : c === 1 ? sc3.g : sc3.b) * lit * held.y * 0.55); }
     for (j = 0; j < 4; j++) { e2 = -(j + 0.5) / 4 * PI / 2; ce = Math.cos(e2); for (i = 0; i < 6; i++) { az = i / 6 * TAU; for (c = 0; c < 3; c++) add(sh, c, Math.cos(az) * ce, Math.sin(e2), Math.sin(az) * ce, gr[c] * 1.35 * ce * (PI / 8) * (TAU / 6)); } }
     for (i = 0; i < 27; i++) f[102 + i] = sh[i] * amb;

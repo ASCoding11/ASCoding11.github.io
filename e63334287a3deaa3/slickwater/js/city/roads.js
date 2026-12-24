@@ -29,7 +29,7 @@
 (function () {
   'use strict';
   var M = RP.M, R = RP.Roads = { E: [], N: [], decks: [] }, CELL = 64, cells = new Map(), deckCells = new Set();
-  var sE, sX, sZ, sU, sV, sS, sL, KIND = ['street', 'highway', 'ramp', 'deck', 'park'], VERSION = 9;   // the straight bits: piece, start, direction, metres along, length
+  var sE, sX, sZ, sU, sV, sS, sL, KIND = ['street', 'highway', 'ramp', 'deck', 'park'], VERSION = 10;   // the straight bits: piece, start, direction, metres along, length
   R.load = function () { return fetch('assets/city/roads.json?v=' + VERSION).then(function (r) { return r.json(); }).then(read); };
   function read(D) {
     var i, j, k, n = D.N.length / 4, seg = 0; R.names = D.names; R.decks = D.decks;
@@ -56,6 +56,7 @@
         }
       }
     });
+    circle();
     SHUT.forEach(function (q) { R.E.forEach(function (e) { var a = R.N[e.a], b = R.N[e.b]; if (Math.hypot(a.x - q[0], a.z - q[1]) < 3 && Math.hypot(b.x - q[2], b.z - q[3]) < 3) e.ok = false; }); });
     ONE.forEach(function (g) { for (var i = 1; i < g.length; i++) { var q = g[i], b = null, m = 5; R.N.forEach(function (n) { var d = Math.hypot(n.x - q[0], n.z - q[1]); if (n.sig && d < m) { m = d; b = n; } }); if (b) b.off = (g[0] + q[2]) % ROUND; } });
     edge();
@@ -178,6 +179,27 @@
   // corners a car's length apart that are one junction keep one time: [seconds, [x, z, seconds later] ...]. E 96th Street at the FDR Drive: who
   // comes down the drive, and then who comes up it together with 96th Street, whose ways don't cross
   var ONE = [[0, [1722.5, -4141.3, 43], [1723.3, -4128.6, 0], [1735.2, -4128.7, 0], [1734.1, -4141.4, 0], [1741.6, -4134, 0]]];
+  // Columbus Circle. One piece of it, 14 m long, is a park road on the map, so the ring was open there and everything beyond it (the north and west side,
+  // Central Park West, Broadway uptown) had no traffic, while six lanes of 8th Avenue left by two single ones. Its lanes: metres from the middle of the
+  // island, by the corner a piece begins at, as its roadway is on the aerial picture; js/city/paint.js asks again after it has set the lanes
+  var RINGS = { x: -278.4, z: -1139.6, at: [[-276, -1098, 37, 40.5, 44, 47.5], [-251, -1108, 37, 40.5, 44, 47.5], [-241, -1121, 36.6, 40.2, 43.8, 47.3], [-238, -1137, 36.5, 40, 43.5], [-241, -1154, 36, 39.5, 43, 46.4], [-252, -1169, 36, 39.5, 43, 46.4], [-265, -1176, 35.5, 39, 42.5, 46],
+    [-279, -1179, 35, 38.5], [-293, -1173, 36], [-306, -1165, 36], [-313, -1156, 36], [-317, -1147, 36, 39.5], [-318, -1141, 36, 39.5], [-319, -1135, 36.5, 40, 43.5, 47]] };
+  R.ring = function () {
+    R.N.forEach(function (n) { if (Math.hypot(n.x - RINGS.x, n.z - RINGS.z) < 150) n.by = true; });   // (n.circ: on the ring, n.by: near it; js/traffic.js has its own rules there)
+    R.E.forEach(function (e) {
+      if (e.name !== 'Columbus Cir') return; R.N[e.a].circ = R.N[e.b].circ = true; var d = e.r.length ? -1 : 1, n = R.N[d < 0 ? e.b : e.a], b = null, m = 2.5; RINGS.at.forEach(function (q) { var l = Math.hypot(q[0] - n.x, q[1] - n.z); if (l < m) { m = l; b = q; } }); if (!b) return;
+      var c = R.at(e, e.L / 2, 0, {}), r = Math.hypot(c.x - RINGS.x, c.z - RINGS.z), p = R.at(e, e.L / 2, 1, {}), out = Math.hypot(p.x - RINGS.x, p.z - RINGS.z) > r ? 1 : -1, L = b.slice(2).map(function (x) { return (x - r) * out; }); if (d < 0) e.r = L; else e.f = L;
+      e.wr = Math.max(e.wr, Math.max.apply(null, L) + 1.6); e.wl = Math.max(e.wl, 1.6 - Math.min.apply(null, L));   // (and the curbs lie outside of them)
+    });
+  };
+  function circle() {
+    var any = 0; R.E.forEach(function (e) { if (e.name === 'Columbus Cir' && e.kind === 'park') { e.kind = 'street'; any++; } }); if (!any) return; R.ring();
+    // what can be reached from the streets that are in use, and leads back to them
+    var S = [], B = [], a = new Uint8Array(R.N.length), b = new Uint8Array(R.N.length), i, use = function (e) { return e.kind !== 'park' && !e.cut; }; R.E.forEach(function (e) { if (e.ok) [e.a, e.b].forEach(function (n) { if (!a[n]) { a[n] = b[n] = 1; S.push(n); B.push(n); } }); });
+    while (S.length) { i = S.pop(); R.N[i].e.forEach(function (k) { var e = R.E[k], o = e.a === i && e.f.length ? e.b : e.b === i && e.r.length ? e.a : -1; if (o >= 0 && use(e) && !a[o]) { a[o] = 1; S.push(o); } }); }
+    while (B.length) { i = B.pop(); R.N[i].e.forEach(function (k) { var e = R.E[k], o = e.b === i && e.f.length ? e.a : e.a === i && e.r.length ? e.b : -1; if (o >= 0 && use(e) && !b[o]) { b[o] = 1; B.push(o); } }); }
+    R.E.forEach(function (e) { if (!e.ok && use(e) && Math.hypot(R.N[e.a].x - RINGS.x, R.N[e.a].z - RINGS.z) < 160 && a[e.a] && b[e.a] && a[e.b] && b[e.b]) { e.ok = true; R.opened = (R.opened || []).concat(e.i); } });
+  }
   function tau(n, t) { t = (t - n.off) % ROUND; return t < 0 ? t + ROUND : t; }
   function ctl(n, e) { return e.b === n.i ? e.cb : e.ca; }
   R.ends = function (e, dir) { var c = dir > 0 ? e.cb : e.ca; return c === 1 || c === 2 ? 'lights' : c === 3 ? 'stop' : ''; };
