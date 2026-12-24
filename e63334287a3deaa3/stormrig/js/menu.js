@@ -87,6 +87,11 @@
   // tried: back at a save point after a failure. The scenes that were already seen from here (N.seen) pass by at once
   N.retry = function () { N.tried = 1; N.play(N.id, N.cp || 0, N.fresh); };
   function oops(e) { console.error(e && e.stack || e); busy = false; N.back = null; SR.In.unlock(); if (SR.Wait.up()) return SR.Wait.fail('That did not load. Check the connection and try again.'); curtain(0); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('That did not load'))); b.appendChild(h('p', '', txt('Check the connection and try again.'))); b.appendChild(btn('Try again', function () { location.reload(); }, 'go')); show('oops', b); }
+  // the game has broken down and can't go on by itself (main.js counts the faults)
+  N.jammed = function () {
+    if (N.at || busy) return; SR.Main.pause(true); SR.In.unlock(); if (SR.Audio && SR.Audio.hold) SR.Audio.hold(true); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('Something has jammed'))); b.appendChild(h('p', '', txt('A fault in the game, not yours. The last save point still holds.')));
+    b.appendChild(btn('Restart from the last save point', N.retry, 'go')); b.appendChild(btn('Quit to title', function () { N.title(); })); N.back = null; show('jam', b);
+  };
   function curtain(on, n, name) { if (!on) SR.Wait.done(); load.classList.toggle('on', !!on); if (on) { load.querySelector('small').textContent = n ? SR.T('Chapter {n}', { n: n }) : ''; load.querySelector('b').textContent = name ? SR.T(name) : ''; } }
   function bar(k) { SR.Wait.part(k); load.querySelector('i').style.transform = 'scaleX(' + Math.max(.02, Math.min(1, k)) + ')'; } N.bar = bar; N.curtain = curtain;
 
@@ -150,5 +155,5 @@
     if (id === 5 || id === 'patrol') b.appendChild(patrol(id === 5 ? '' : 'Next night')); else b.appendChild(btn('Next chapter', function () { SR.In.lock(); N.play(id + 1); }, 'go', N.CH[id + 1][0])); if (id !== 'patrol') b.appendChild(btn('Play it again', function () { N.play(id); })); b.appendChild(btn('Quit to title', N.title)); b.querySelector('.go').setAttribute('data-first', ''); N.back = null; show('end', b); A('goal');
   };
   // down: a breath of black, then back at the last safe place
-  N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; N.time = (N.time || 0) + G.time; if (SR.Hud) { SR.Hud.lost(true); SR.Hud.card('', line || 'The rig is down', 2.6); } SR.G.noPause = true; SR.stopScripts('story'); var s = SR.fade(1, wait || 2.2); var iv = setInterval(function () { if (!s.done) return; clearInterval(iv); N.failing = false; N.retry(); }, 60); };
+  N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; N.time = (N.time || 0) + G.time; if (SR.Hud) { SR.Hud.lost(true); SR.Hud.card('', line || 'The rig is down', 2.6); } SR.G.noPause = true; SR.stopScripts('story'); var s = SR.fade(1, wait || 2.2); var iv = setInterval(function () { var stuck = N.at === 'jam'; if (!s.done && !stuck) return; clearInterval(iv); N.failing = false; if (!stuck) N.retry(); }, 60); };
 })();

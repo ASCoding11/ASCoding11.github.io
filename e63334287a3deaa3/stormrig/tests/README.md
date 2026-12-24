@@ -27,6 +27,9 @@ triangles, and what it looks like. What they cannot: frame rate on a real laptop
 * `page.js` the real page with its own clock and a real mouse: a new save and its opening, the end card, a knock-out, "Continue", and a
   download that breaks. `PORT=8080 node tests/page.js` (about four minutes). It found what `whole.js` can't: timers that overtake the
   game on a slow computer, and a button nobody could click because the game still held the mouse. Run it after touching `menu.js` or `wait.js`.
+* `masher.js` a player who presses anything at any time, skips scenes, gets knocked out and pushes whatever button a menu has:
+  `PORT=8080 node tests/masher.js 3 0 200 7` (chapter, save point, seconds, dice), or `all` for the chapter: every save point of the game, three at a
+  time, about ten minutes. It should print no `TROUBLE`. Run it after changing what a button does or where, or what a place loads.
 * `pilots/` the test players `whole.js` uses for the flying chapters. `ace.js` fights in the air; the others follow a chapter.
 * `sheet.py <prefix> <columns> <width> <names…>` puts pictures side by side on one sheet (`<prefix>-sheet.png`).
 

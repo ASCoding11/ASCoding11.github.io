@@ -18,15 +18,18 @@
   function stepScripts(dt) {
     for (var i = 0; i < scripts.length; i++) {
       var s = scripts[i], n = 0; if (s.done) continue;
-      while (n++ < 20) { var w = s.w; if (typeof w === 'number') { w -= dt; s.w = w; if (w > 0) break; dt = dt; } else if (typeof w === 'function') { if (!w(dt)) break; } else if (w && w.done === false) break; var r = s.g.next(w); if (r.done) { s.done = true; break; } s.w = r.value == null ? 0 : r.value; if (typeof s.w === 'number' && s.w <= 0) s.w = 1e-6; }
+      while (n++ < 20) { var w = s.w; if (typeof w === 'number') { w -= dt; s.w = w; if (w > 0) break; dt = dt; } else if (typeof w === 'function') { if (!w(dt)) break; } else if (w && w.done === false) break; var r; try { r = s.g.next(w); } catch (e) { s.done = true; if (s.tag && s.tag !== 'after') H.lost = true; throw e; } if (r.done) { s.done = true; break; } s.w = r.value == null ? 0 : r.value; if (typeof s.w === 'number' && s.w <= 0) s.w = 1e-6; }
     }
     scripts = scripts.filter(function (s) { return !s.done; });
   }
 
   // ------------------------------------------------------------------ the loop
-  var last = 0, acc = 0, raf = 0, hudT = 0;
+  // A fault in the code, in the middle of play: mostly the next picture goes well again and nobody notices. If none of them does for a second, or if it was the
+  // story's own script that broke (H.lost), nothing would ever happen again: then a page comes up that leads back to the last save point (SR.Menu.jammed)
+  var last = 0, acc = 0, raf = 0, hudT = 0, jam = 0;
   function frame(now) {
-    raf = requestAnimationFrame(frame); var t0 = performance.now(), real = Math.min(.1, (now - last) / 1000 || 0); last = now; if (document.hidden) return; H.real = real; H.fps = M.damp(H.fps, 1 / Math.max(.001, real), 2, real); SR.In.update(real); tick(real); H.ms = M.damp(H.ms, performance.now() - t0, 3, real);
+    raf = requestAnimationFrame(frame); var t0 = performance.now(), real = Math.min(.1, (now - last) / 1000 || 0), ok = false; last = now; if (document.hidden) return; H.real = real; H.fps = M.damp(H.fps, 1 / Math.max(.001, real), 2, real); try { SR.In.update(real); tick(real); ok = true; } finally { jam = ok && !H.lost ? Math.max(0, jam - real) : jam + real; if (jam > 1.1) SR.Menu.jammed(); }
+    H.ms = M.damp(H.ms, performance.now() - t0, 3, real);
   }
   function tick(real) {
     var L = G.level, In = SR.In; if (In.take('pause')) SR.emit('pauseKey'); if (SR.Menu && SR.Menu.frame) SR.Menu.frame(real); if (SR.touch) SR.Touch.frame(real); if (!L || !G.running) { In.clearEdges(); return; }
@@ -68,7 +71,7 @@
 
   // ------------------------------------------------------------------ levels
   H.clear = function () {
-    var L = G.level; G.running = false; SR.emit('levelClear'); SR.stopScripts(); scripts = []; glides = []; if (L && L.end) L.end(); G.actors.forEach(function (a) { if (a.dispose) a.dispose(); }); if (G.player) G.player.dispose(); G.player = null; G.actors = []; G.foes = []; G.allies = []; if (L && L.root) { R.scene.remove(L.root); var free = function (o) { if (o.isBatchedMesh) ['_matricesTexture', '_indirectTexture', '_colorsTexture'].forEach(function (k) { if (o[k]) o[k].dispose(); }); if (o.isLight) o.dispose(); if (o.isMesh || o.isPoints) { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); var m = o.material; if (m && !m.userData.keep) (Array.isArray(m) ? m : [m]).forEach(function (x) { x.dispose(); }); } }; L.root.traverse(free); for (var t in L.lv && L.lv.tpl) L.lv.tpl[t].traverse(free); }
+    var L = G.level; G.running = false; H.lost = false; jam = 0; SR.emit('levelClear'); SR.stopScripts(); scripts = []; glides = []; if (L && L.end) L.end(); G.actors.forEach(function (a) { if (a.dispose) a.dispose(); }); if (G.player) G.player.dispose(); G.player = null; G.actors = []; G.foes = []; G.allies = []; if (L && L.root) { R.scene.remove(L.root); var free = function (o) { if (o.isBatchedMesh) ['_matricesTexture', '_indirectTexture', '_colorsTexture'].forEach(function (k) { if (o[k]) o[k].dispose(); }); if (o.isLight) o.dispose(); if (o.isMesh || o.isPoints) { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); var m = o.material; if (m && !m.userData.keep) (Array.isArray(m) ? m : [m]).forEach(function (x) { x.dispose(); }); } }; L.root.traverse(free); for (var t in L.lv && L.lv.tpl) L.lv.tpl[t].traverse(free); }
     G.level = null; SR.Combat.clear(); if (SR.Foes) SR.Foes.clearLoose(); SR.FX.clear(); if (SR.Water) SR.Water.clear(); R.setVolume(null); SR.Cam.cine = null; SR.Cam.camMode = null; SR.Cam.trauma = 0; SR.Cam.sideK = null; SR.Cam.distK = 1; R.speed = R.charge = R.low = R.hurt = 0; if (SR.Audio) SR.Audio.clear(); if (R.post) R.post.fin.uniforms.uFade.value = 0; if (SR.Use) SR.Use.clear();
   };
   // start(level, options, progress(0..1)): everything it needs is fetched, it is built, its shaders are made, and it begins

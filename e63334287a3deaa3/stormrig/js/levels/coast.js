@@ -180,7 +180,7 @@
       var cp = L.opts.cp || 0, k = L.spots.kettle; SR.Hud.show(true); SR.Guard.on = false; L.on('ko', function (f) { if (f.kind === 'wisp') stat.ko++; }); K.praise(L); K.downs(L, stat, function () { return [P.pos.x, Math.max(50, P.pos.y + 24), P.pos.z, Cam.yaw]; }); L.on('line', function (id, w) { who = w; });
       ket = SR.Build.statue('kettle', k[0], k[1], k[2], k[3], { whole: true, pose: false }); tern = [0, 1, 2, 3].map(function (i) { return F.halo({ pos: vec(-296.13 - i * .08, 6.10, 82.33), s: .17, col: i === 2 ? [2.6, 1.6, .6] : [.8, 2.0, 2.6], k: .15, far: .004, max: .5 }); }); mor = SR.Foes.friend('morwenna', -297.35, 4.6, 81.35, { yaw: .75, say: 'mor' });
       wreck = [0, 1, 2, 3, 4].map(function (i) { return hulk(L.dyn['wreck' + i], i); });
-      if (cp < 2) { P = G.player = SR.Foot({ body: 'kit' }); st = SR.Build.statue('kittiwake', -300, 4.6, 74.2, PI, {}); if (cp === 1) st.show(both(SHELL.concat(COIL, LENS)), 1); P.place(-298.2, 4.6, 78.2, .4); Cam.snap(.6, -.05); }
+      if (cp < 2) { P = G.player = SR.Foot({ body: 'kit' }); P.canThrow = false; st = SR.Build.statue('kittiwake', -300, 4.6, 74.2, PI, {}); if (cp === 1) st.show(both(SHELL.concat(COIL, LENS)), 1); P.place(-298.2, 4.6, 78.2, .4); Cam.snap(.6, -.05); }
       else { L.doors(1); L.gantry(1); fly(-300, 4.4, 52); mor.dispose(); if (cp === 3) K.pose(P, -290, 28, -264, 1.14); if (cp === 4) { K.pose(P, 60, 40, -330, 3.0); SR.R.setAtmos('storm'); L.storm = true; } }
       if (SR.Audio) SR.Audio.music(cp >= 2 ? 'fly' : 'home'); SR.run(story(cp), 'story');
     }

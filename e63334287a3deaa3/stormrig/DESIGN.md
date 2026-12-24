@@ -268,6 +268,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   and the Kettle remembers two blows on top of the one it is in the middle of, so three quick clicks are the whole combination.
 * **Esc is answered in one place** (`pauseKey` in menu.js), as are P and the pad's Start: play → pause → play, and one page back everywhere else. After an
   Esc a browser only gives the mouse back to a click, so going on from the pause that way asks for one ("Click to go on").
+* **A fault in the code must never leave a picture that stands still.** `frame` in main.js counts: when no picture has come through for about a second, or when the
+  story's own script has thrown (then the pictures go on but the story never would), `SR.Menu.jammed` puts up a page that leads back to the last save point. The
+  fault still reaches the browser's console, and the tests, as before.
+* **Kit throws bolts only where there is somebody to fool** (`P.canThrow`): not in the boathouse, whose chapter does not load the bolts either.
 * **A phone held upright** is a third as wide as it is tall, so in cam.js the eye stands a little farther back there and less to the side, or whoever is played is half out of the picture;
   scenes get a wider lens, and `BW.fromSide` has numbers of its own. On the display `tall()` says so: no compass, and the arrows for what is off the picture keep clear of the texts and the thumbs.
   (An arrow under a thumb button comes in towards the middle until it is clear of it, `SR.Touch.over`; one on a gauge's label moves up or down past it, `beside`.)
