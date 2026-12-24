@@ -141,15 +141,15 @@ fenn phone: Walk with people. It's rush hour. Nobody has ever been looked at in 
   > Fuera. ¿Dónde viven sesenta y dos familias?
 {?!her} jonah: I'm out! I've got the trout! Where do I go?
   > ¡Ya salí! ¡Traigo la trucha! ¿Adónde voy?
-fenn phone: One building, East 24th Street. Marisol looks after it. She's sixty, and I'm told she's loud.
-  > En un edificio, en la calle 24 Este. Lo cuida Marisol. Tiene sesenta años, y me dicen que grita.
+fenn phone: One building, Third Avenue at 24th. Marisol looks after it. She's sixty, and I'm told she's loud.
+  > En un edificio, en la Tercera Avenida y la 24. Lo cuida Marisol. Tiene sesenta años, y me dicen que grita.
 == outseen story
 {?her} mara: They saw me. They didn't keep up.
   > Me vieron. No me siguieron el paso.
 {?!her} jonah: They saw me, and I ran, and I've still got the trout.
   > Me vieron, corrí, y todavía traigo la trucha.
-fenn phone: Then hurry. One building, East 24th Street. Ask for Marisol. She's sixty, and I'm told she's loud.
-  > Entonces apúrate. Un edificio, en la calle 24 Este. Pregunta por Marisol. Tiene sesenta años, y me dicen que grita.
+fenn phone: Then hurry. One building, Third Avenue at 24th. Ask for Marisol. She's sixty, and I'm told she's loud.
+  > Entonces apúrate. Un edificio, en la Tercera Avenida y la 24. Pregunta por Marisol. Tiene sesenta años, y me dicen que grita.
 == ride1 chat
 {?her} mara: "Kindly." He always puts "kindly" where the knife goes.
   > «Le rogamos». Siempre pone «le rogamos» donde va el cuchillo.

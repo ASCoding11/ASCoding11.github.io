@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var K = RP.Story, T = RP.Talk, G = RP.G, B = 'grandCentral', STREET = { x: 888.4, y: 0.15, z: 211 }, HOME = { x: 1330, y: 0, z: 1650 }, LOOK = -1.7;
+  var K = RP.Story, T = RP.Talk, G = RP.G, B = 'grandCentral', STREET = { x: 888.4, y: 0.15, z: 211 }, HOME = { x: 1210, y: 0, z: 1620 }, LOOK = -1.7;
   function room() { return RP.Rooms && RP.Rooms.all && RP.Rooms.all.concourse; }
   function inside() { return !!RP.Rooms && !!RP.Rooms.here && RP.Rooms.here === room(); }
   function sp(n, f) { return K.spot('concourse.' + n, B, f || 0, 6); }
@@ -14,14 +14,14 @@
   K.more.concourse = {
     lyle: [-5.1, 0, 1.9, -2.3], boyd: [-4.2, 0, 3.1, -2.5], edith: [29.9, 0, 6.75, 0], desk: [29.7, 0, 8.7, 3.14],
     ear: [4.5, 0, 1.5, 2.2],
-    a0: [-19, 0, 20, 1.6], a1: [0, 0, 18, 1.6], a2: [20, 0, 15.6, 1.6], a3: [9, 0, 24, 3.1], b0: [20, 0, 35, 0], b1: [20.5, 0, 28.5, 1.6], b2: [19, 0, 21, 3.1], b3: [7, 0, 36, 0]   // (one comes across the hall, one keeps to the stairs up to Vanderbilt Avenue: the near door)
+    a0: [-19, 0, 20, 1.6], a1: [0, 0, 18, 1.6], a2: [20, 0, 15.6, 1.6], a3: [9, 0, 24, 3.1], b0: [20, 0, 35, 0], b1: [20.5, 0, 28.5, 1.6], b3: [7, 0, 36, 0]   // (one comes across the hall to the office and goes back again: that is the moment. One keeps to the stairs up to Vanderbilt Avenue, the near door)
   };
   // your nose in the corner, and over your shoulder the two of them, forty feet away
   function look() { var p = G.player, q = sp('ear', 24), r = room(); p.pos.x = q.x; p.pos.z = q.z; p.yaw = q.yaw || 0; if (r && RP.Cam && RP.Cam.reset) { RP.Cam.reset(p); RP.Cam.yaw = r.yaw + LOOK; } }
   function hide(mm) { ['lyle', 'boyd'].forEach(function (k) { K.gone(mm, k); }); }
   function talkers(mm) { if (inside() || !room()) { if (!mm.men.lyle) K.person(mm, 'lyle', sp('lyle', 30), 'sentry'); if (!mm.men.boyd) K.person(mm, 'boyd', sp('boyd', 31), 'sentry'); } }
   function edith(mm) { if (!mm.men.edith && (inside() || !room())) K.person(mm, 'edith', sp('edith', 14)); }
-  function crowded() { var L = RP.Concourse && RP.Concourse.folk, p = G.player.pos; return !!L && L.some(function (h) { return !h.hid && Math.abs(h.pos.y - p.y) < 1 && Math.hypot(h.pos.x - p.x, h.pos.z - p.z) < 3.2; }); }
+  function crowded() { var L = RP.Concourse && RP.Concourse.folk, p = G.player.pos; return !!L && L.some(function (h) { return !h.hid && Math.abs(h.pos.y - p.y) < 1 && Math.hypot(h.pos.x - p.x, h.pos.z - p.z) < 4; }); }
   function ask(mm) {
     K.use(mm, 'desk', sp('desk', 12), mm.wrong ? 'Try Edith again' : 'Ring the bell', 0, function () {
       T.set('wrong', false); K.lock(true); if (mm.men.edith) K.face(mm.men.edith);
@@ -54,19 +54,19 @@
         enter: function (mm) {
           hide(mm); K.unuse(mm, 'desk'); K.lock(false); if (mm.retry) K.be(K.who(), sp('desk', 12)); K.say(mm, 'coming');
           function beat(L) { return L.map(function (n) { var q = sp(n, 8); return { x: q.x, z: q.z, yaw: q.yaw, wait: 2.5 }; }); }
-          K.guard(mm, 'man0', sp('a0', 9), { calm: true, fists: true, patrol: beat(['a1', 'a2', 'a3', 'a0']) }); K.guard(mm, 'man1', sp('b0', 9), { calm: true, fists: true, patrol: beat(['b1', 'b2', 'b3', 'b0']) });
+          K.guard(mm, 'man0', sp('a0', 9), { calm: true, fists: true, patrol: beat(['a1', 'a2', 'a3', 'a0']) }); K.guard(mm, 'man1', sp('b0', 9), { calm: true, fists: true, patrol: beat(['b1', 'b0', 'b3', 'b0']) });
         },
         check: function (mm) {
           if (crowded() && K.speed() < 3.4) G.player.graceT = Math.max(G.player.graceT || 0, G.time + 0.5);
           if (!mm.seen) for (var k in mm.men) if (/^man/.test(k) && mm.men[k].state === 'combat') { mm.seen = true; K.bark('seen'); }
           return room() ? !inside() : K.near(sp('lex', 2), 3);
         } },
-      { id: 'home', text: 'Take the letters to East 24th Street', sub: 'The office closes at six.', checkpoint: true, at: function () { return mm0() || K.curb(HOME); },
+      { id: 'home', text: 'Take the letters to Third Avenue', sub: 'The office closes at six.', checkpoint: true, at: function () { return mm0() || K.curb(HOME); },
         enter: function (mm) { ['man0', 'man1', 'edith'].forEach(function (k) { K.gone(mm, k); }); mm.n = 0; wheels(mm); K.wantedOff(); K.patrol(false); K.say(mm, mm.seen ? 'outseen' : 'out'); },
         check: function (mm, dt) {
           if (!mm.men.marisol && K.to(K.curb(HOME)) < 60) {
             var c = K.curb(HOME), at = function (f, r) { return { x: c.x + Math.sin(c.yaw) * f - Math.cos(c.yaw) * r, y: c.y, z: c.z + Math.cos(c.yaw) * f + Math.sin(c.yaw) * r, yaw: c.yaw + Math.PI / 2 }; };
-            K.person(mm, 'marisol', at(3, 3.6)); K.person(mm, 'tenant0', at(5.2, 4.2), 'nym09'); K.person(mm, 'tenant1', at(0.8, 4.4), 'nyf06');
+            K.person(mm, 'marisol', at(3, 6.4)); K.person(mm, 'tenant0', at(5.2, 7), 'nym09'); K.person(mm, 'tenant1', at(0.8, 7.2), 'nyf06');
             K.use(mm, 'give', function () { return mm.men.marisol && mm.men.marisol.pos; }, 'Hand over the letters', 0, function () { K.lock(true); K.face(mm.men.marisol); K.say(mm, 'end', { do: SAY, then: function () { mm.over = true; } }); }, function () { return !G.player.vehicle; });
           }
           if (!mm.men.marisol && !T.busy()) { K.fill(mm, dt, mm.n ? 26 : 6, 'ride' + Math.min(3, mm.n + 1)); if (mm.said['ride' + (mm.n + 1)]) mm.n++; }

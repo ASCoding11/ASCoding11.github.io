@@ -73,7 +73,7 @@
           var p = RP.G.player, d = mm.men.dov, o = mm.men.officer; if (d) { var dx = p.pos.x - d.pos.x, dz = p.pos.z - d.pos.z, r = Math.hypot(dx, dz); if (r > 1.6 && !(d.go && d.go(p.pos))) { var s = Math.min(3.4, r - 1.4) * dt; d.pos.x += dx / r * s; d.pos.z += dz / r * s; d.yaw = Math.atan2(dx, dz); } }
           var far = o ? Math.hypot(o.pos.x - p.pos.x, o.pos.z - p.pos.z) : 99; if (far < 14 && mm.said.walk) K.once(mm, 'hum');
           if (!mm.ran && far < 13 && K.speed() > WALK && !K.car0()) { mm.ran = true; T.hush(); K.say(mm, 'spotted'); K.wanted({ level: 1, clothes: 'shirt' }); }
-          return K.near(K.spot('seaport.bench', MARKET, 46, 7), 5) && K.heat() === 0 && !T.busy(1);
+          return K.near(K.spot('seaport.bench', MARKET, 46, 7), 5) && !T.busy(1) && K.calm();
         } },
 
       { id: 'end', text: '', enter: function (mm) { K.gone(mm, 'officer'); K.gone(mm, 'officer2'); var a = K.spot('seaport.bench', MARKET, 46, 7); if (mm.retry) K.be('jonah', a); K.face(K.person(mm, 'dov', K.spot('seaport.bench2', MARKET, 47.5, 7))); K.say(mm, 'end', { then: function () { mm.over = true; T.save('dov'); } }); }, check: function (mm) { return mm.over; } }

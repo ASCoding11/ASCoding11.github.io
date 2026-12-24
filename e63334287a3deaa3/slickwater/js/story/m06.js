@@ -32,7 +32,7 @@
   function loot(k, on) { var r = RP.Rooms && RP.Rooms.all.clock, q = r && r.parts && r.parts['loot.' + k]; if (q) q.show(on); }      // what lies about behind the clock (js/rooms/high.js)
   function stash(id, text, o) {
     return { id: 'hide-' + id, text: text, sub: o.sub, checkpoint: true, at: function () { var c = o.to(); return { x: c.x, z: c.z, r: 8 }; }, enter: o.enter,
-      check: function (mm, dt) { var v = mm.cars[id]; if (o.on) o.on(mm, dt); if (!(K.in(v) && K.near(o.to(), 9) && K.speed() < 3 && K.heat() === 0)) return false; if (o.done && !o.done(mm)) return false; K.fade(function () { hide(mm, id); }); return true; },
+      check: function (mm, dt) { var v = mm.cars[id]; if (o.on) o.on(mm, dt); if (!(K.in(v) && K.near(o.to(), 9) && K.speed() < 3 && K.calm())) return false; if (o.done && !o.done(mm)) return false; K.fade(function () { hide(mm, id); }); return true; },
       fail: function (mm) { return mm.cars[id] && mm.cars[id].dead ? o.lost : null; } };
   }
 

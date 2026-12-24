@@ -308,6 +308,8 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   K.mark = function (mm, id, at, name, icon) { id = mm.id + '.' + id; if (mm.marks.indexOf(id) < 0) mm.marks.push(id); var o = { id: id, name: name, icon: icon || 'dot' }; if (typeof at === 'function') o.at = at; else { at = K.at(at); o.x = at.x; o.z = at.z; } RP.Marks.add(o); };
   K.unmark = function (mm, id) { id = mm.id + '.' + id; RP.Marks.del(id); var i = mm.marks.indexOf(id); if (i >= 0) mm.marks.splice(i, 1); };
   K.tip = function (en) { RP.emit('toast', en); };
+  // you are where you should be: is anybody after you? Ask it last, on arrival. It says so, or a player sits on the goal and wonders why nothing happens
+  K.calm = function () { if (K.heat() === 0) return true; var mm = K.now; if (mm && !(mm.calmT > mm.t)) { mm.calmT = mm.t + 14; K.tip(K.seen() ? 'They can still see you. Lose them first' : 'They are still looking for you. Get away from here first'); } return false; };
   K.meter = function (name, v, warn) { if (name && K.metered && K.metered[0] !== name && RP.HUD && RP.HUD.meter) RP.HUD.meter(K.metered[0], null); K.metered = name ? [name, v, !!warn] : null; if (RP.HUD && RP.HUD.meter) RP.HUD.meter(name, v, warn); else bar(name, v, warn); };
   K.fade = function (fn) {                                                                              // dark, fn, light again (Screens' own once RP.HUD.fade is a function)
     if (RP.HUD && typeof RP.HUD.fade === 'function') return RP.HUD.fade(fn); var f = typeof document !== 'undefined' && document.getElementById && document.getElementById('fade'); if (f && f.classList) { f.classList.add('on'); RP.after(0.5, function () { f.classList.remove('on'); }); } fn();

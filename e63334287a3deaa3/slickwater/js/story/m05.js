@@ -130,7 +130,7 @@
 
       { id: 'tram', text: 'Meet Odell at the tramway', sub: 'Second Avenue. Leave the van.', at: function () { return K.curb('roosevelt'); }, checkpoint: true,
         enter: function (mm) { var v = K.car0() || van(mm); if (mm.retry) { K.put(v, park()); K.be('jonah'); K.sit(v); } T.as.mara = v; v.car = v; K.say(mm, 'totram'); },
-        check: function (mm, dt) { if (mm.said.totram) K.fill(mm, dt, mm.said.chat6 ? 22 : 7, mm.said.chat6 ? 'chat7' : 'chat6'); return K.near(K.curb('roosevelt'), 16) && K.speed() < 2 && K.heat() === 0 && !T.busy(1); } },
+        check: function (mm, dt) { if (mm.said.totram) K.fill(mm, dt, mm.said.chat6 ? 22 : 7, mm.said.chat6 ? 'chat7' : 'chat6'); return K.near(K.curb('roosevelt'), 16) && K.speed() < 2 && !T.busy(1) && K.calm(); } },
 
       // over the river, 220 feet up, in the one place nobody can follow them to (js/story/tram.js)
       { id: 'end', sights: false, text: '',

@@ -76,7 +76,7 @@
           if (!mm.blown && far < 60) for (var k in mm.men) if (/^officer/.test(k) && !mm.men[k].waved && Math.hypot(mm.men[k].pos.x - v.pos.x, mm.men[k].pos.z - v.pos.z) < 9) { mm.men[k].waved = true; RP.emit('wave', mm.men[k]); K.bark('wave'); }
           if (!mm.blown && far < 450 && K.speed() > POLITE) { mm.fast = (mm.fast || 0) + dt; if (mm.fast > 1.5) blow(mm); } else mm.fast = 0;
           if (far > 90) K.once(mm, 'radio', { do: { blown: function () { blow(mm); } } }); if (mm.said.radio && K.heat() === 0 && K.speed() > 3) K.fill(mm, dt, 10, mm.said.out1 ? 'out2' : 'out1');
-          return K.near(K.curb(HK), 13) && K.speed() < 3 && K.heat() === 0 && !!mm.said.radio && !T.busy(1);
+          return K.near(K.curb(HK), 13) && K.speed() < 3 && !!mm.said.radio && !T.busy(1) && K.calm();
         },
         fail: function (mm) { return mm.cars.patrol.dead ? "Ed's going to be asked about that" : null; } },
 
