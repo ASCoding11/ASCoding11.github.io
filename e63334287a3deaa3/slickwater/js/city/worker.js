@@ -238,6 +238,34 @@ function heights(t, D) {
   return { h: H, f: F, cut: cut, own: own, from: from };
 }
 
+// ------------------------------------------------------------------ houses over a road
+// The City's model says how high a house hangs over the road that runs through it (its undersides), but some of its walls came down to the ground all the
+// same, right across the lanes. Such a wall begins where the underside behind it does. DECK: the outline of a hand-made deck that carries houses (landmarks/fdr.js): its underside,
+// then z, x from, x to, uptown first
+var DECK = [[5.4, [-1088, 1931, 1950], [-1046, 1934.4, 1949], [-1004, 1932, 1946], [-940, 1928, 1945], [-892, 1928.5, 1945], [-874, 1929.4, 1946.4], [-852, 1928.4, 1946.4], [-828, 1924.4, 1942], [-804, 1917.8, 1938], [-780, 1909.8, 1933.2], [-756, 1902.2, 1925], [-730, 1896, 1917.5]]];
+function carried(x, z) {
+  for (var d = 0; d < DECK.length; d++) for (var i = 1; i + 1 < DECK[d].length; i++) { var a = DECK[d][i], b = DECK[d][i + 1], t = (z - a[0]) / (b[0] - a[0]); if (t >= 0 && t <= 1) return x > a[1] + (b[1] - a[1]) * t && x < a[2] + (b[2] - a[2]) * t ? DECK[d][0] : 0; }
+  return 0;
+}
+function lift(t, K, x0, z0) {
+  var U = [], rv = 0, ri = 0, i, j, b, w = 0, D = x0 > 1700 && x0 < 1960 && z0 > -1360 && z0 < -500;
+  for (i = 0; i < t.n_sC; i++) { for (j = 0; j < t.sC[i * 2 + 1]; j += 3) U.push([rv + t.sI[ri + j], rv + t.sI[ri + j + 1], rv + t.sI[ri + j + 2], t.sY[i]]); rv += t.sC[i * 2]; ri += t.sC[i * 2 + 1]; }
+  if (!U.length && !D) return 0; var n = 0;
+  function road(x, z) { var X = Math.floor((x + 128) * 2), Z = Math.floor((z + 128) * 2); return X >= 0 && Z >= 0 && X < 512 && Z < 512 && K[Z * 512 + X] === 0; }
+  function over(x, z) {
+    x *= 64; z *= 64; for (var i = 0; i < U.length; i++) { var u = U[i], s = 0, e; for (e = 0; e < 3; e++) { var a = u[e] * 2, b = u[(e + 1) % 3] * 2, c = (t.sX[b] - t.sX[a]) * (z - t.sX[a + 1]) - (t.sX[b + 1] - t.sX[a + 1]) * (x - t.sX[a]); s += c >= 0 ? 1 : -1; } if (Math.abs(s) === 3) return u[3]; }
+    return 0;
+  }
+  for (b = 0; b < t.n_bI; b++) for (j = 0; j < t.bC[b * 2]; j++, w++) {
+    if (t.wY[w * 2] > 64) continue; var a = t.wX[w * 4] / 64, c = t.wX[w * 4 + 1] / 64, dx = t.wX[w * 4 + 2] / 64 - a, dz = t.wX[w * 4 + 3] / 64 - c, l = Math.hypot(dx, dz); if (l < 0.4) continue;
+    var q = Math.max(2, Math.ceil(l * 2)), nx = dz / l, nz = -dx / l, r = 0, y = 0; for (i = 0; i < q; i++) { var x = a + dx * (i + 0.5) / q, z = c + dz * (i + 0.5) / q; if (road(x + nx * 0.8, z + nz * 0.8) && road(x - nx * 0.8, z - nz * 0.8)) { r++; y = y || over(x + nx * 0.8, z + nz * 0.8) || over(x - nx * 0.8, z - nz * 0.8); } }
+    if (r < q * 0.5) y = 0; else if (!y && D) y = 1;
+    if (D && (y === 1 || !y)) { r = 0; for (i = 0; i < q; i++) if (carried(x0 + 128 + a + dx * (i + 0.5) / q, z0 + 128 + c + dz * (i + 0.5) / q)) r++; y = r >= q * 0.5 ? DECK[0][0] * 64 : 0; }
+    if (y && y < t.wY[w * 2 + 1]) { t.wY[w * 2] = y; n++; }
+  }
+  return n;
+}
+
 // ------------------------------------------------------------------ what the ground is: 512 x 512, half a metre a step, the class at each (254: under a building, 255: water)
 // ground the City's map has wrong: the piece that holds a point becomes another kind [x, z, was, is]
 var RELAY = [[-845, -2137.5, 4, 1]];   // the island round 72nd Street's subway house: paved, no lawn
@@ -427,7 +455,7 @@ self.onmessage = function (ev) {
   if (m.file) { fetch(m.file).then(function (r) { if (!r.ok) throw 0; return gunzip(r); }).then(function (b) { self.postMessage({ id: m.id, buf: b }, [b]); }, function () { self.postMessage({ id: m.id, buf: null }); }); return; }
   fetch(m.url).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + m.url); return gunzip(r); }).then(function (buf) {
     var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G, M = marks(t), P = props(t, ox, oz), H, K; relay(t, m); var pnt = painted(t, m); repaint(t, m.seen); if (m.trees) P[0] = grown(m.trees, ox, oz);
-    m.skip = skipped(t, m); W = walls(t, m); R = roofs(t, m); H = heights(t, m); K = solid(kinds(t), H.h, H.cut); G = ground(t, K);
+    m.skip = skipped(t, m); K = kinds(t); if (!m.far) lift(t, K, m.tx * 256, m.tz * 256); W = walls(t, m); R = roofs(t, m); H = heights(t, m); K = solid(K, H.h, H.cut); G = ground(t, K);
     if (t.low) ashore(t, K, P, ox - 128, oz - 128);
     var bld = new Uint8Array(t.bI), msg = { id: m.id, real: !!m.trees, tops: tops(t, m, ox, oz), walls: W, roofs: R, ground: G, marks: M, h: H.h, hf: H.f, own: H.own, from: H.from, kinds: K, low: t.low || null, painted: pnt, props: P, txt: t.txt, nb: t.n_bI, bI: bld, bC: t.bC, bH: t.bH };
     var tr = [W, R.v, R.i.buffer, G.v, G.i.buffer, M.v, M.i.buffer, H.h.buffer, H.f.buffer, H.own.buffer, K.buffer, bld.buffer, t.bC.buffer, t.bH.buffer]; for (var k in P) tr.push(P[k].buffer); if (t.low) tr.push(t.low.buffer); if (pnt) tr.push(pnt.buffer);
