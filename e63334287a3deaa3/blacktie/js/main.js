@@ -58,7 +58,7 @@
     if (was && was.own) mm.own = JSON.parse(JSON.stringify(was.own));
     m.setup(mm);
     G.guards.forEach(function (g, i) { g.no = i; });   // (the men the mission posts: a checkpoint remembers which of them are down)
-    if (RP.Goals) { RP.Goals.start(mm, was); RP.Day.start(mm); }
+    if (RP.Goals) { RP.Goals.start(mm, was); RP.Day.start(mm, was); }
     if (was) { p.kills = was.kills; p.shots = was.shots; p.hits = was.hits; if (was.unseen != null) mm.unseen = was.unseen; }
     // cars and a launch to take (map data: RP.map.vehicles = [[type, x, z, yaw], ...]; a mission can add its own)
     ((RP.map && RP.map.vehicles) || [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, -Math.PI / 2], ['boat', 30, 52, Math.PI / 2]]).concat(m.vehicles || []).forEach(function (v) { RP.Vehicles.spawn(v[0], v[1], v[2], v[3], v[4]); });
@@ -101,7 +101,7 @@
   // what this run has done so far, and what is carried: for a checkpoint, and for getting up again in free roam
   function mark(mm) {
     var lost = losses();
-    Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, down: lost.down, groups: lost.groups, goals: RP.Goals ? RP.Goals.keep() : null, own: mm.own ? JSON.parse(JSON.stringify(mm.own)) : null };
+    Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, down: lost.down, groups: lost.groups, goals: RP.Goals ? RP.Goals.keep() : null, own: mm.own ? JSON.parse(JSON.stringify(mm.own)) : null, day: mm.day ? mm.day.key : null };
     Run.cpKit = { armour: G.player.armour, mods: {} };
     for (var w in G.player.inv) if (G.player.inv[w].mods) Run.cpKit.mods[w] = Object.assign({}, G.player.inv[w].mods);
   }
@@ -158,7 +158,7 @@
     Run.open(k.id, k.cp, k.roam);
   }
   function sound() { RP.Audio.hold(document.hidden || !G.running || G.paused); }
-  document.addEventListener('visibilitychange', sound);
+  document.addEventListener('visibilitychange', function () { sound(); if (!document.hidden && !$('missions').hidden && RP.Day.stale()) listMissions(); });   // (a new day since the list was made)
   function stepMission(dt) {
     var mm = G.mission; if (!mm || G.over) return;
     var s = mm.def.steps[mm.step]; adrift(mm, dt);
@@ -267,7 +267,7 @@
   function focusables(scr) { return Array.prototype.filter.call(scr.querySelectorAll('button, a.btn, select, input'), function (el) { return !el.hidden && el.offsetParent !== null; }); }
   function focusFirst(id) {
     var scr = $(id); if (!scr) return;
-    var el = scr.querySelector('.btn.primary:not([hidden]), .mcard') || focusables(scr)[0];   // the main button, or the first mission
+    var el = scr.querySelector('.btn.primary:not([hidden]), .mcard:not(.day)') || focusables(scr)[0];   // the main button, or the first mission
     if (el) try { el.focus({ preventScroll: true }); } catch (e) {}
   }
   function moveFocus(d) {
