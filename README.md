@@ -257,6 +257,8 @@ Too short to need a file of their own:
 
 **Smart bots** [notes](_docs/site/smart-bots.md): the plan and order for giving every game with computer opponents bots that decide well
 
+**Site upkeep** [notes](_docs/site/upkeep.md): what the agent teams check and fix each night when nobody has given them work, and their limits
+
 ## Rules for the whole site
 
 Touch: every game plays on a phone. Each game draws its own touch controls (a move stick, buttons, and drag-to-look
