@@ -230,3 +230,9 @@ Above the river drive (`mideast-river.js`, River House in `mideast-42.js`, the C
 Tower skins put right after photographs on Wikimedia Commons (looked at only): "666 3rd Avenue.jpg" and "666 3rd Avenue Base (5962340343).jpg" (ours had been a white banded block: it is dark green glass with copper-coloured fins), "919 Third Avenue (55273671443).jpg",
 "56th St 3rd Av td 02 - 919 Third Avenue.jpg", "51st St 3rd Av td 05 - 845 Third Avenue.jpg", "277parkave.jpg", "299 Park Avenue (55284017955).jpg", "399 Park Avenue (55282695042).jpg", "52nd St Lex Av td 05 - 599 Lexington Avenue.jpg". The heights of the louvre bands
 on 919 Third Avenue are read off the photographs, not measured.
+
+Beekman Place and 50th Street (`mideast-beekman.js`), after photographs on Wikimedia Commons (looked at only): "Luxembourg House (55273541121).jpg", "Luxembourg House NYC 2023.jpg", "23 Beekman Place (55273936095).jpg", "23 Beekman Place May 2021 04.jpg" and "10.jpg". Ours: the east
+end of number 17, the lower floor on the long side of number 21 and the ivy on the wall at the end of the street.
+
+Lexington and Park Avenue (`mideast-lexpark.js`, rows in `mideast-towers.js`): "55th St Lex Av td 02 - 661 Lexington.jpg", "52nd St Lex Av td 02 - 600 Lexington.jpg", "54th St Lex Av td 01 - 641 Lexington Avenue.jpg", "57th St Park Av td 02 - 460 Park Avenue.jpg",
+"57th St Park Av td 08 - 450 Park Avenue.jpg" and, for 300, 400, 410 and 430 Park Avenue, the series "Park Avenue from 64th Street to Grand Central Terminal - panoramio" (16, 18, 22, 29, 55), taken about 2012: fronts changed since then would not show in it.

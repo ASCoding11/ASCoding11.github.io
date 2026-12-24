@@ -347,6 +347,8 @@
       city/landmarks/mideast-corners2
       city/landmarks/mideast-streets
       city/landmarks/mideast-river
+      city/landmarks/mideast-beekman
+      city/landmarks/mideast-lexpark
       city/landmarks/mideast-faith
       city/landmarks/walls`,
 
