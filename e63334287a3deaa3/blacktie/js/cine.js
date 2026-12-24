@@ -10,7 +10,8 @@
  *   film: { shots: [...], mid: [x, y, z] the middle of all the places shown (the kept shadow map stays round it, so a cut has
  *           nothing to draw anew), mood: 0 to 2, the music's (js/music.js), results: s, closing films: when the results come up }
  *   shot: { t: seconds,
- *     cam: [[x, y, z], ...]      the camera's way, through those points at an even pace (one point: it stands)
+ *     cam: [[x, y, z], ...]      the camera's way, through those points at an even pace (one point: it stands); or function (S, k, out)
+ *                                for one that travels along with somebody
  *     look: [[x, y, z], ...]     what it looks at, the same way; or function (S, k, out) for somebody who moves
  *     ease: 'in' | 'out' | 'both'   a move that starts, or ends, at rest; otherwise it drifts evenly from cut to cut
  *     fov: degrees or [from, to], as on a wide screen (a narrow one opens the view, as in play)
@@ -22,14 +23,17 @@
  *     dark: [in, out]            seconds from black and to black
  *     me: true                   the player is in the picture (leaves in the way of him thin out as they do in play)
  *     sun: [x, y, z]             round where the sharp shadows are drawn (without: what it looks at)
+ *     mid: [x, y, z]             a shot half a kilometre from the others: the kept shadow map goes there for it
  *     on(S), step(S, dt, t), off(S) }   its own script; step runs 60 times a second
  *
  * The stage (S) has what a film needs and takes it all away when the film ends, is skipped or the mission is left:
  *   S.civ(body, x, z, yaw, o)  a bystander, S.man(type, ...) one of Halcyon's (o.y: the floor he stands on; o.hidden: not until S.show)
  *   S.walk(e, [[x, z], ...], speed, o)    send somebody along (the player too: S.p); o: { face: yaw at the end, start: true from rest }
- *   S.at(e, x, z, yaw, y)      put somebody somewhere at once
+ *   S.at(e, x, z, yaw, y)      put somebody somewhere at once; S.turn(e, yaw) turns them where they stand
+ *   S.hide(e), S.show(e)       not in the picture, and in it again; S.calm() after a fight: the fallen and their guns aren't there
  *   S.lend(e)                  one of the mission's own people: back where they were when the film is over; S.who(body or type) finds them
- *   S.car(type, x, z, yaw, hex, y), S.drive(v, [[x, z], ...], speed), S.crew(v, type, drive)
+ *   S.car(type, x, z, yaw, hex, y), S.drive(v, [[x, z], ...], speed), S.crew(v, type, drive), S.wheel(v) the player at its wheel
+ *   S.road(x, z, seconds)      no traffic comes by there for so long
  *   S.v                        a film's own notes
  *
  * Skip: the button, or Enter, Space, Esc or the pad's A twice (the first press only lights the button, so a stray key doesn't
@@ -69,17 +73,19 @@
   function ease(how, k) { return how === 'in' ? k * k * (2 - k) : how === 'out' ? 1 - (1 - k) * (1 - k) * (1 + k) : how === 'both' ? k * k * k * (k * (k * 6 - 15) + 10) : k; }
 
   // ------------------------------------------------------------------ the stage
-  function Stage() { this.p = G.player; this.own = []; this.cars = []; this.walks = []; this.lent = []; this.things = []; this.v = {}; }
+  function Stage() { this.p = G.player; this.own = []; this.cars = []; this.walks = []; this.lent = []; this.things = []; this.out = []; this.v = {}; }
   var SP = Stage.prototype;
   SP._new = function (e, yaw, o) { this.own.push(e); if (yaw != null) e.yaw = yaw; if (o && o.hidden) this.hide(e); else e.actor.hero = !(o && o.hero === false); return e; };
-  SP.civ = function (body, x, z, yaw, o) { o = o || {}; return this._new(RP.AI.spawnCiv({ x: x, z: z, y: o.y, yaw: yaw }, { kind: o.kind || (/^party/.test(body) ? 'party' : body === 'waiter' ? 'waiter' : 'guest'), body: body, talk: !!o.talk, wander: 0 }), yaw, o); };
+  SP.civ = function (body, x, z, yaw, o) { o = o || {}; return this._new(RP.AI.spawnCiv({ x: x, z: z, y: o.y, yaw: yaw }, { kind: o.kind || (/^party/.test(body) ? 'party' : body === 'waiter' ? 'waiter' : 'guest'), body: body, tint: o.tint, talk: !!o.talk, wander: 0 }), yaw, o); };
   SP.man = function (type, x, z, yaw, o) { return this._new(RP.AI.spawnGuard(type, { x: x, z: z, y: o && o.y, yaw: yaw }, { weapon: o && o.weapon }), yaw, o); };
-  SP.hide = function (e) { e._put = true; e.actor.root.visible = false; };
+  SP.hide = function (e) { e._put = true; if (this.out.indexOf(e) < 0) this.out.push(e); e.actor.root.visible = false; };
   SP.show = function (e) { e._put = false; e.actor.root.visible = true; };
+  SP.calm = function () { var S = this; G.guards.forEach(function (g) { if (!g.alive || g.down) S.hide(g); }); boxes(false, true); };
   SP.lend = function (e) { if (e && !this.lent.some(function (w) { return w.e === e; })) this.lent.push({ e: e, x: e.pos.x, y: e.pos.y, z: e.pos.z, yaw: e.yaw, speed: e.speed, state: e.state, talk: e.talk, away: e.away }); return e; };
   SP.who = function (k) { return G.civilians.concat(G.guards).filter(function (e) { return e.alive !== false && (e.actor.body === k || e.type === k); }); };
   function put(e, x, z, yaw, y) { e.pos.set(x, y == null ? e.pos.y : y, z); if (y == null) e.pos.y = W.ground(x, z, e.pos.y + 0.6, 0.9).y; if (yaw != null) e.yaw = yaw; e.ppos = e.rpos = null; e.ryaw = null; e.speed = 0; }
   SP.at = function (e, x, z, yaw, y) { this.stop(e); put(e, x, z, yaw, y); return e; };
+  SP.turn = function (e, yaw) { return this.walk(e, [[e.pos.x, e.pos.z]], 1, { face: yaw, start: true }); };
   SP.stop = function (e) { this.walks = this.walks.filter(function (w) { return w.e !== e; }); e.speed = 0; };
   SP.walk = function (e, pts, sp, o) {
     o = o || {}; this.stop(e); var w = { e: e, L: new Way([[e.pos.x, e.pos.z]].concat(pts)), s: 0, sp: sp || 1.5, face: o.face, end: o.end !== false, done: false };
@@ -102,9 +108,15 @@
     v.film = function (c, dt) {
       var k, d, bd = 1e9, bs = s; for (k = -1; k < 5; k += 0.5) { L.at(s + k, _w); d = Math.hypot(_w[0] - c.pos.x, _w[1] - c.pos.z); if (d < bd) { bd = d; bs = s + k; } } s = Math.max(s, bs);
       L.at(s + 3.5 + Math.abs(c.v) * 0.5, _u); var err = M.wrap(Math.atan2(_u[0] - c.pos.x, _u[1] - c.pos.z) - c.yaw), end = o.end && L.len - s < c.v * c.v / 9 + 1;
-      RP.Vehicles.drive(c, dt, end ? (c.v > 0.4 ? -0.7 : 0) : M.clamp((sp - c.v) * 0.6, -1, 1), -M.clamp(err * 2.2, -1, 1), end && c.v < 1); c.hit = 0; c.s = s;
+      RP.Vehicles.drive(c, dt, end ? (c.v > 0.4 ? -0.7 : 0) : M.clamp((sp - c.v) * 0.6, -1, 1), M.clamp(err * 2.2, -1, 1), end && c.v < 1); c.hit = 0; c.s = s;
     };
   };
+  // the player in the driver's seat, as in play: nothing in his hands
+  SP.wheel = function (v) {
+    var p = this.p; this.stop(p); if (p.vehicle && p.vehicle !== v) p.vehicle.driver = null; if (p.vehicle !== v) { p.vehicle = v; v.driver = p; v.had = true; v.box.see = true; RP.Player.setState(p, 'drive'); p.actor.playFull('sitIdle', { fade: 0, loop: true, hold: true }); }
+    p.speed = 0; p.cover = null; p.reload = null; p.melee = null; p.stealth = p.sprinting = p.aiming = false; p.busyT = 0; p.wheelW = 1; RP.Player.equip(p, 'fists', true); p.swap = null; RP.Vehicles.sit(p); p.ppos = p.rpos = null; p.ryaw = null;
+  };
+  SP.road = function (x, z, t) { RP.Traffic.keepOff(x, z, t); };
   SP.add = function (o) { R.scene.add(o); this.things.push(o); return o; };
   SP.step = function (dt) { this.walks.forEach(function (w) { stepWalk(w, dt); }); };
   SP.clear = function () {
@@ -112,9 +124,9 @@
     own.forEach(function (e) { if (e.vehicle && e.seat) { e.seat.v.men = e.seat.v.crew = null; } e.actor.dispose(); }); G.ents = G.ents.filter(no); G.guards = G.guards.filter(no); G.civilians = G.civilians.filter(no);
     this.cars.forEach(function (v) { v.film = null; RP.Vehicles.remove(v); });
     this.lent.forEach(function (w) { var e = w.e; e.film = null; e.pos.set(w.x, w.y, w.z); e.yaw = w.yaw; e.ppos = e.rpos = null; e.ryaw = null; if (e.g) { e.v = 0; e.ppitch = e.proll = null; return; } e.speed = w.speed; e.state = w.state; e.talk = w.talk; e.away = w.away; e.pose = null; });
-    this.things.forEach(function (o) { if (o.parent) o.parent.remove(o); });
+    this.things.forEach(function (o) { if (o.parent) o.parent.remove(o); }); this.out.forEach(function (e) { e._put = false; });
     if (p && F && !F.close) { p.pos.copy(F.pos); p.yaw = F.yaw; p.speed = p.accel = p.turnRate = p.moveDir = 0; p.ppos = p.rpos = null; p.ryaw = null; }
-    this.own = []; this.cars = []; this.walks = []; this.lent = []; this.things = [];
+    this.own = []; this.cars = []; this.walks = []; this.lent = []; this.things = []; this.out = [];
   };
 
   // ------------------------------------------------------------------ the page's part
@@ -153,7 +165,7 @@
     CN.on = true; si = -1; st = acc = 0; armT = 0; said = null; CN.lost = false; title(false); el.say.classList.remove('on'); el.box.hidden = false; el.box.className = ''; void el.box.offsetWidth; el.box.className = 'on'; document.body.classList.add('film'); label();
     prime(); next(0); return true;
   }
-  function ways(sh) { sh._c = new Way(sh.home ? sh.cam.concat([[H.pos.x, H.pos.y, H.pos.z]]) : sh.cam); if (typeof sh.look !== 'function') sh._l = new Way(sh.look); }
+  function ways(sh) { if (typeof sh.cam !== 'function') sh._c = new Way(sh.home ? sh.cam.concat([[H.pos.x, H.pos.y, H.pos.z]]) : sh.cam); if (typeof sh.look !== 'function') sh._l = new Way(sh.look); }
   // Where the game's own camera will stand: asked of js/camera.js itself, with the player at the start
   function home() {
     var p = G.player, C = RP.Cam, I = RP.In.look, lx = I.x, ly = I.y, k = { p: p.pos.clone(), r: p.rpos, q: p.ryaw, y: p.yaw, s: p.speed }, cam = R.camera, i;
@@ -163,23 +175,25 @@
   }
   // Every shot's first picture once, unseen, behind the loading screen: shapes and pictures go to the graphics chip there and not at the cut
   function prime() {
-    if (RP._noDraw) return; F.shots.forEach(function (sh) { place(sh, 0, 0); CN.far = !sh.me && !sh.home; settle(); RP.Sea.update(CN.clock(), R.camera); RP.Cars.stream(R.camera.position, CN.clock()); R.draw(0); });
+    if (RP._noDraw || F.shots.length < 2) return; F.shots.forEach(function (sh) { place(sh, 0, 0); CN.far = !sh.me && !sh.home; settle(sh); RP.Sea.update(CN.clock(), R.camera); RP.Cars.stream(R.camera.position, CN.clock()); R.draw(0); });
   }
   // the eye and the shadows are where the camera is, at once
-  function settle() { RP.Sky.rooms(R.camera.position, 9); light(null); }
+  function settle(sh) { RP.Sky.rooms(R.camera.position, 9); light(sh); if (CN.on) RP.Vehicles.update(0); }   // (cars: as many of their parts as they have from here)
   function light(sh) {
     if (sh && sh.sun) _f.set(sh.sun[0], sh.sun[1], sh.sun[2]); else if (sh && sh.home) _f.copy(S.p.rpos || S.p.pos); else { _f.subVectors(_l, R.camera.position); var d = _f.length(); _f.multiplyScalar(Math.min(1, 24 / Math.max(0.1, d))).add(R.camera.position); }
-    R.followSun(_f, F.mid || _f);
+    R.followSun(_f, sh && sh.mid ? _m.set(sh.mid[0], sh.mid[1], sh.mid[2]) : F.mid || _f);
   }
   function next(over) {
     var sh = F.shots[si]; if (sh && sh.off) sh.off(S);
     si++; sh = F.shots[si]; if (!sh) return finish();
-    st = over || 0; CN.far = !sh.me && !sh.home; title(sh.title); say(null); if (sh.on) sh.on(S);
-    place(sh, 0, 0); settle(); return true;
+    st = over || 0; CN.far = !sh.me && !sh.home; title(sh.title); say(null); if (sh.on) sh.on(S); boxes(sh.home);
+    place(sh, 0, 0); settle(sh); return true;
   }
+  // pickups belong to the game: not there until its own camera is on its way (weapons on the ground stay)
+  function boxes(on, guns) { RP.Items.list.forEach(function (it) { if (it.kind !== 'weapon' || guns) it.g.visible = !!on; if (it.hl) it.hl.visible = false; }); }
   function place(sh, k, t) {
     var cam = R.camera, e = ease(sh.ease || (sh.home ? 'out' : ''), k), f = sh.fov == null ? 40 : sh.fov, a = sh.sway == null ? 1 : sh.sway, w = sh.home ? M.smooth(e) : 0, d;
-    way(sh._c, e, _p); if (sh._l) way(sh._l, e, _l); else sh.look(S, e, _l); if (w) _l.lerp(H.look, w);
+    if (sh._c) way(sh._c, e, _p); else sh.cam(S, e, _p); if (sh._l) way(sh._l, e, _l); else sh.look(S, e, _l); if (w) _l.lerp(H.look, w);
     cam.up.set(0, 1, 0); cam.position.copy(_p); cam.lookAt(_l);
     // held in a hand, just enough to see that somebody holds it
     a *= (1 - w) * 0.0016; cam.rotateX(a * (Math.sin(t * 1.27) + 0.6 * Math.sin(t * 2.9 + 1))); cam.rotateY(a * (Math.sin(t * 0.93 + 2) + 0.6 * Math.sin(t * 2.3))); cam.rotateZ(a * 0.7 * Math.sin(t * 0.8 + 4));
@@ -198,9 +212,9 @@
     if (F.out) { F.out += dt; if (F.out > 0.32) return finish(); }   // (skipped: to black first)
     if (cam.aspect !== F.asp && !F.close) { home(); F.shots.forEach(function (q) { if (q.home) ways(q); }); }
     st += dt; F.time += dt; while ((sh = F.shots[si]) && st >= sh.t && !(F.close && si === F.shots.length - 1)) if (!next(st - sh.t)) return false;
-    acc += dt; while (acc >= STEP && n < 6) { RP.keepPrev(); S.step(STEP); if (sh.step) sh.step(S, STEP, st); RP.Vehicles.update(STEP); acc -= STEP; n++; } if (n >= 6) acc = 0; RP.blend(acc / STEP);
+    acc += dt; while (acc >= STEP && n < 6) { RP.keepPrev(); S.step(STEP); if (sh.step) sh.step(S, STEP, st); RP.Vehicles.update(STEP); if (p.vehicle) RP.Vehicles.sit(p); acc -= STEP; n++; } if (n >= 6) acc = 0; RP.blend(acc / STEP);
     place(sh, Math.min(1, st / sh.t), F.time);
-    RP.Player.frame(p, dt); RP.AI.frame(dt); S.own.forEach(function (e) { if (e._put) e.actor.root.visible = false; }); RP.Lamps.frame(); RP.FX.update(dt);
+    RP.Player.frame(p, dt); RP.AI.frame(dt); S.out.forEach(function (e) { if (e._put) e.actor.root.visible = false; }); RP.Lamps.frame(); RP.FX.update(dt);
     ear.pos.copy(cam.position); ear.pos.y -= 1.6; RP.Audio.frame(dt, ear, cam, sh.me || sh.home ? p : null); RP.Music.update(dt); light(sh);
     // what is said, and the dark
     if (sh.cap) for (i = 0; i < sh.cap.length; i++) if (st >= sh.cap[i][0] && st < sh.cap[i][1]) c = sh.cap[i][2]; say(F.out ? null : c);

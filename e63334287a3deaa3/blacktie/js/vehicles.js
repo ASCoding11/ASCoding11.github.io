@@ -432,6 +432,11 @@
     });
   }
 
+  // the player rides in the seat (a film uses it too, js/cine.js)
+  V.sit = function (p) {
+    var v = p.vehicle, c = Math.cos(v.yaw), s = Math.sin(v.yaw), se = v.ty.seat; p.yaw = v.yaw;
+    p.pos.set(v.pos.x + se[0] * c + se[2] * s, v.pos.y + se[1] - 0.63 * (p.actor.height / 1.8) * 1.04, v.pos.z - se[0] * s + se[2] * c);   // seat height is where the hips sit (the sitting clip's hips are 0.63 m above its root)
+  };
   // the driver each frame (called from the player's state machine)
   V.stepDriver = function (p, dt) {
     var v = p.vehicle, I = RP.In;
@@ -439,10 +444,7 @@
     drive(v, dt, thr, st, hb); hitPeople(v);
     if (v.hit > 3) { RP.Cam.shake(Math.min(0.9, v.hit * 0.05)); RP.Audio.crash(v.pos, v.hit * 0.11); if (v.hit > 15) p.takeDamage(Math.min(20, (v.hit - 12) * 1.1), {}); }   // (a big smash hurts; scrapes and knocks don't)
     v.hit = 0;
-    // the player rides in the seat
-    var c = Math.cos(v.yaw), s = Math.sin(v.yaw), se = v.ty.seat;
-    p.pos.set(v.pos.x + se[0] * c + se[2] * s, v.pos.y + se[1] - 0.63 * (p.actor.height / 1.8) * 1.04, v.pos.z - se[0] * s + se[2] * c);   // seat height is where the hips sit (the sitting clip's hips are 0.63 m above its root)
-    p.yaw = v.yaw; p.speed = 0; p.vel.set(Math.sin(v.yaw) * v.v, 0, Math.cos(v.yaw) * v.v); p.onGround = true;
+    V.sit(p); p.speed = 0; p.vel.set(Math.sin(v.yaw) * v.v, 0, Math.cos(v.yaw) * v.v); p.onGround = true;
     p.noise = Math.abs(v.v) > 2 ? 22 : 8;
     if (!busy && (I.pressed('enter') || I.pressed('interact'))) V.exit(p, true);
   };

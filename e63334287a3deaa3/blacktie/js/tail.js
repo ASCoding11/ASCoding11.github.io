@@ -421,5 +421,5 @@
     m.downs = m.looks.filter(function (o) { return !o.alive; }).length; RP.emit('callout', 'Nobody saw that');
     if (m.downs >= 3 && m.unseen && m.step < 5 && RP.Goals) RP.Goals.earn('sweep');
   });
-  RP.Tail = { ROUTE: ROUTE, HERS: HERS, CROWD: CROWD, AT: AT, CORNER: CORNER, feel: feel, chill: function (m) { chill(m, m.tl.mark); } };
+  RP.Tail = { ROUTE: ROUTE, HERS: HERS, CROWD: CROWD, AT: AT, CORNER: CORNER, hat: hat, carry: carry, caseMesh: caseMesh, feel: feel, chill: function (m) { chill(m, m.tl.mark); } };
 })();
