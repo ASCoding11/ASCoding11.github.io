@@ -42,7 +42,7 @@
   K.vest = function () { var p = G.player; if (K.tries() && p) p.armour = Math.max(p.armour || 0, 35 * Math.min(2, K.tries())); };      // (lost it here once already: something under the coat)
   K.mission = function (o) {
     var set = o.setup, clr = o.clear;
-    o.setup = function (mm) { mm.said = {}; mm.cars = {}; mm.men = {}; mm.uses = []; mm.marks = []; mm.t = 0; K.now = mm; T.ready(o.id); if (!mm.step && G.player && G.player.cur && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); if (set) set(mm); };   // (nobody delivers soup with a pistol out)
+    o.setup = function (mm) { mm.said = {}; mm.cars = {}; mm.men = {}; mm.uses = []; mm.marks = []; mm.t = 0; K.now = mm; T.ready(o.id); if (!mm.step && G.player && G.player.cur && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); if (set) set(mm); pack(mm); };   // (nobody delivers soup with a pistol out)
     o.clear = function (mm) { if (clr) clr(mm || K.now); K.clear(mm || K.now); };
     // mm.retry: this step is the first of its run and not the mission's first, so the player comes from a checkpoint
     o.steps.forEach(function (s, i) {
@@ -280,6 +280,8 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     function on(e, who) { var a = e && e.actor, c = w[who] || null, s = JSON.stringify(c); if (!a || !a.wear || a._story === s || !c && !a._story) return; a._story = c ? s : null; put(a, c); }
     on(p, K.who()); for (k in mm.men) if (k === 'mara' || k === 'jonah') on(mm.men[k], k);
   }
+  // their files on the way as soon as the mission begins, so nobody is seen changing
+  function pack(mm) { var d = mm.def || {}; if (!d.wear || !RP.Chars || !RP.Chars.fetchOutfit) return; d.steps.forEach(function (s) { var w = d.wear(mm, s.id) || {}, k; for (k in w) if (w[k] && w[k].outfit) RP.Chars.fetchOutfit(k, w[k].outfit).catch(function () {}); }); }
   function put(a, c) {
     var v = c && c.velvet, w = Object.assign({}, BARE, c), q; delete w.velvet; q = a.wear(w); if (q && q.then) q.then(function () { if (v && !a.gone && /suit/.test(a.body)) a.model.traverse(velvet); }).catch(function (e) { console.error(e); }); if (!c && RP.Locker) RP.Locker.person(a);
   }
