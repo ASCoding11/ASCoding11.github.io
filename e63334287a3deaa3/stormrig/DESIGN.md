@@ -158,9 +158,14 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **A spark is a needle, not a match** (tile STREAK in fx.js): the shader draws it, with a small hot head and a tail that runs out to nothing. It is never thinner than 1.7 dots of the
   picture, only fainter (`uPx`), or a hail of sparks flickers.
 * **Trim a few millimetres wide crawls** when the suit moves: dots and dashes along every edge. So the rims round a plate have a paint zone of their own (`RIM` in tools/rigs/hs.py, 16 in
-  rig.js), and with `opts.fine` whatever is narrower than a dot of the picture runs into the dark of the under-plates. A suit's own lamp stands inside the suit and lit those edges from
+  rig.js). In the vertex shader their outer edge moves out until the rim is a good dot of the picture wide (`Rig.px`, at most 11 mm): the coloured lines are the suit's face, and they stay
+  at every distance. Every other edge narrower than a dot runs into the dark of the under-plates (`opts.fine`). A suit's own lamp stands inside the suit and lit those edges from
   behind: it is marked `own` (`F.hold`), and the paint next to it takes no light from it. What is red-hot lights whoever stands over it (the plate in `games.hammer`, build.js): one held
   light, marked `first` so that it gets a place among the few real ones, and the hot iron itself takes no light back.
+* **The lamp on the light suit's chest is a thing, not a glow.** Four plates (tools/rigs/kittiwake.py): `core`, the ringed glass with its two brass caps; `socket`, the housing with a flat dark
+  back, which stays behind empty when the lamp is torn out; `shade_l` and `shade_r`, two curved shutters that turn opposite ways (suit.js: a hand's breadth open, wide open for the Big Light,
+  shut at -.45). Its halo is faint near by and strongest as a point of light far away (`lensH` in bird.js). At the suit-up it goes in dark and shut, then opens and comes up (coast.js). In
+  chapter 5 the lighthouse's old glass stands in the same place and the four plates come off (`P.wear`).
 * **A broad beam is not a white bar.** Where one is broad in the picture (ribbon look 1 in fx.js: from the side in the last blow, near the eye) its light runs in
   streaks from its own deep colour to white-hot, two strands wind round it, and it covers the glow drawn under it, because added up it was flat white again.
   Far off it stays a white-hot line. It swells out of the lens over the first hand's breadth (`LENS`, `nr`, `out` in bird.js). The Breakwater's burning beam runs

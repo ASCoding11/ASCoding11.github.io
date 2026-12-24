@@ -71,7 +71,7 @@
       set(by, 'vane0' + e, 1.62 * M.clamp(v + steer * v, 0, 1.15) + fl); set(by, 'vane1' + e, 1.12 * M.clamp(v, 0, 1.1) + fl * 1.6);
       set(by, 'pod' + e, (this.podA || 0) * s.pod.x + buzz * .02 * Math.sin(t * 57 + i * 3));
       set(by, 'forka' + e, 2.98 * s.fork.x); set(by, 'forkb' + e, 2.98 * s.fork.x);
-      set(by, 'shade' + e, M.lerp(.4, 1.25, s.shade.x) + Math.sin(t * 1.3) * .02 * (1 - s.shade.x)); set(by, 'sprat' + e, -.95 * s.hatch.x);
+      set(by, 'shade' + e, st * (M.lerp(.4, 1.25, s.shade.x) + Math.sin(t * 1.3) * .02 * (1 - s.shade.x))); set(by, 'sprat' + e, -.95 * s.hatch.x);
       set(by, 'flapin' + e, .62 * s.flap.x); set(by, 'flapout' + e, .62 * s.flap.x);
       for (var f = 0; f < 3; f++) set(by, FEATHERS[f] + e, 0);
     }

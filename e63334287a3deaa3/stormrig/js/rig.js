@@ -29,6 +29,7 @@
     /* 15 white  */ { c: 0xf4f2ec, r: .50, m: 0, k: .3, w: .3, u: 0x77736c },
     /* 16 rim    */ { c: 0xe8541a, r: .42, m: 0, k: .8, w: .5, u: 0x5c4a40 }     // trim (2) that shows for two or three millimetres round a plate
   ];
+  Rig.px = { value: .002 };        // how much of the world one dot of the picture covers, a metre away (fx.js keeps it)
   // the four things that can glow, each with its own colour and strength: 0 lens, 1 spark, 2 charge, 3 visor edge
   Rig.material = function (opts) {
     opts = opts || {}; var coat = opts.coat !== false && T.MeshPhysicalMaterial, m = coat ? new T.MeshPhysicalMaterial({ clearcoat: 1, clearcoatRoughness: .09 }) : new T.MeshStandardMaterial();
@@ -36,13 +37,15 @@
     var A = [], B = [], C = [], n = Z.length;
     Z.forEach(function (z) { var c = lin(z.c), u = lin(z.u); A.push(new T.Vector4(c[0], c[1], c[2], z.r)); B.push(new T.Vector4(u[0], u[1], u[2], z.w)); C.push(new T.Vector4(z.m, z.k, z.p || 0, z.e === undefined ? -1 : z.e)); });
     var U = m.userData.u = { zA: { value: A }, zB: { value: B }, zC: { value: C }, tWear: { value: opts.wear || Rig.wear || null }, uGlow: { value: [new T.Vector4(1, .62, .22, 1), new T.Vector4(.45, .75, 1, 0), new T.Vector4(1, .66, .26, 1), new T.Vector4(.5, .85, 1, .5)] },
-      uDirt: { value: opts.dirt === undefined ? .35 : opts.dirt }, uSoot: { value: 0 }, uWet: { value: 0 }, uCharge: { value: 1 }, uFlash: { value: 0 }, uHit: { value: new T.Vector4(0, 0, -99, 0) }, uHitR: { value: 1 }, uHero: { value: new T.Color(opts.hero || 0) }, uCut: { value: opts.cut || null } };
+      uDirt: { value: opts.dirt === undefined ? .35 : opts.dirt }, uSoot: { value: 0 }, uWet: { value: 0 }, uCharge: { value: 1 }, uFlash: { value: 0 }, uHit: { value: new T.Vector4(0, 0, -99, 0) }, uHitR: { value: 1 }, uHero: { value: new T.Color(opts.hero || 0) }, uCut: { value: opts.cut || null }, uPx: Rig.px };
     m.userData.zones = function (o) { ZONES.forEach(function (z, i) { z = Object.assign({}, z, o && o[i]); var c = lin(z.c), u = lin(z.u); A[i].set(c[0], c[1], c[2], z.r); B[i].set(u[0], u[1], u[2], z.w); }); };   // other colours on plates that are already made
     m.envMapIntensity = opts.env === undefined ? 1 : opts.env; m.metalness = 1; m.roughness = 1;
     m.onBeforeCompile = function (s) {
       Object.keys(U).forEach(function (k) { if (U[k].value !== null) s.uniforms[k] = U[k]; });
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 _mat; varying vec3 vRg; varying vec2 vRu; varying vec3 vRo; flat varying float vRz; flat varying float vRp;')
-        .replace('#include <skinning_vertex>', '#ifdef USE_SKINNING\n transformed = ( bindMatrixInverse * ( boneMatX * ( bindMatrix * vec4( transformed, 1.0 ) ) ) ).xyz;\n#endif')
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uPx; attribute vec4 _mat; varying vec3 vRg; varying vec2 vRu; varying vec3 vRo; flat varying float vRz; flat varying float vRp;')
+        // a rim is two or three millimetres of colour round a plate. From where the hero is played that is a third of a dot, and comes out as dashes that crawl: so its
+        // outer edge moves out until it is a good dot wide (the panel under it is one skin, nothing tears)
+        .replace('#include <skinning_vertex>', '#ifdef USE_SKINNING\n transformed = ( bindMatrixInverse * ( boneMatX * ( bindMatrix * vec4( transformed, 1.0 ) ) ) ).xyz;\n#endif' + (opts.fine ? '\n if ( _mat.x > 15.5 && _mat.y > 128. ) transformed += objectNormal * clamp( - uPx * 1.15 * ( modelViewMatrix * vec4( transformed, 1.0 ) ).z - .0026, 0., .011 );' : ''))
         .replace('#include <skinnormal_vertex>', '#ifdef USE_SKINNING\n objectNormal = mat3( boneMatX ) * objectNormal;\n#endif')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\n vRz = _mat.x; vRp = _mat.w; vRg = vec3( _mat.y / 255., _mat.z / 255., 0. ); vRu = uv * 16.; vRo = position;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', [
@@ -54,9 +57,9 @@
           'int zi = int( vRz + .5 ); rgA = zA[ zi ]; rgB = zB[ zi ]; rgC = zC[ zi ]; rgGlow = vec3( 0. );',
           'rgW = texture2D( tWear, vRu * 2.1 + rgH( vRp ) ); vec4 wB = texture2D( tWear, vRu * .55 + rgH( vRp + 7. ) );',
           'float ao = vRg.y, ed = vRg.x, thin = 0.;',
-          // bevels and rims are two or three millimetres wide. Where that is less than a dot of the picture they come out as dashes that crawl whenever the
-          // hero moves: from there on a rim is as dark as the gap it is in, nothing that narrow glints, and no paint is worn off it (opts.fine: how much wider than the light suit's they are)
-          opts.fine ? 'float px = .5 * ( abs( dFdx( vViewPosition.x ) ) + abs( dFdy( vViewPosition.y ) ) ) / ' + opts.fine.toFixed(2) + '; thin = ( zi == 16 ? 1. : smoothstep( .3, .7, ed ) ) * smoothstep( .0013, .0034, px ); if ( zi == 16 ) rgA.rgb = mix( rgA.rgb, zA[ 1 ].rgb, thin * .92 ); else if ( zi == 3 || zi == 4 || zi == 12 ) rgA.rgb *= 1. - thin * .6;' : '',
+          // bevels are two or three millimetres wide too: where that is less than a dot of the picture nothing that narrow glints, and no paint is worn off it. A rim goes a little
+          // darker with distance, and is as dark as the gap it is in only from very far away (opts.fine: how much wider than the light suit's they are)
+          opts.fine ? 'float px = .5 * ( abs( dFdx( vViewPosition.x ) ) + abs( dFdy( vViewPosition.y ) ) ) / ' + opts.fine.toFixed(2) + '; thin = ( zi == 16 ? 1. : smoothstep( .3, .7, ed ) ) * smoothstep( .0013, .0034, px ); if ( zi == 16 ) { ao = mix( ao, 1., .5 ); rgA.rgb = mix( rgA.rgb, zA[ 1 ].rgb, .25 * smoothstep( .004, .010, px ) + .67 * smoothstep( .010, .024, px ) ); } else if ( zi == 3 || zi == 4 || zi == 12 ) rgA.rgb *= 1. - thin * .6;' : '',
           'vec3 col = rgA.rgb * ( 1. + ( rgH( vRp + 3. ) - .5 ) * .07 ) * ( .93 + .14 * wB.g ); rgRough = rgA.a; rgMetal = rgC.x; rgCoat = rgC.y;',
           // pattern 1: riveted, rusted plate. 2: woven webbing. 3: ribbed hose. 4: riveted plate somebody looks after
           'if ( rgC.z == 1. || rgC.z == 4. ) { float rn = wB.g * .62 + wB.a * .42 + ( rgW.g - .5 ) * .22; float ru = smoothstep( .54, .70, rn + ( .72 - ao ) * .22 - ( rgC.z == 4. ? .13 : 0. ) ) * .9; vec3 rc = mix( vec3( .085, .032, .016 ), vec3( .235, .085, .030 ), smoothstep( .25, .8, rgW.g * .7 + rgW.b * .3 ) ); col = mix( col, rc, ru ); rgRough = mix( rgRough, .9, ru ); rgMetal *= 1. - ru * .92; }',

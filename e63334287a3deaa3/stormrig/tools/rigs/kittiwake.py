@@ -18,9 +18,10 @@ def build(detail):
     lz = .176; lamp = frame((0, 1.325, lz - .012)); brass = frame((0, 1.325 - .076, lz - .012))
     p = R.plate('core', 'spine_03', (0, 1.325, lz)); half = lambda w, h, s=1: [(w * math.sin(a) * (1 if True else 1), (h - w) * (1 if math.cos(a) > 0 else -1) + w * math.cos(a)) for a in np.radians(np.arange(0, 360, 15))]
     F = frame((0, 1.325, lz - .016)); ring = half(.049, .108); hole = half(.036, .094)
-    p.add(prism(ring, .034, F, UNDER, r=.0, b=.003, holes=[hole], back=False), prism(half(.0535, .1125), .020, F, TRIM, r=0, b=.0015, holes=[half(.047, .106)], back=False))
-    # the dark hollow behind it
-    p.add(lathe([(.036, -.094), (.036, .094)], lamp, DARK, 14, 0, arc=(90, 270)).move(frame((0, 0, 0))) if False else tube([(0, 1.235, lz - .026), (0, 1.415, lz - .026)], .037, DARK, seg=16, smooth=False))
+    # what it sits in is a plate of its own: that stays behind, empty, when the lamp is torn out
+    so = R.plate('socket', 'spine_03', (0, 1.325, lz)); so.add(prism(ring, .034, F, UNDER, r=.0, b=.003, holes=[hole], back=False), prism(half(.0535, .1125), .020, F, TRIM, r=0, b=.0015, holes=[half(.047, .106)], back=False))
+    # the dark behind it: a flat plate the front half of the lamp stands out of, and the shell round its back
+    so.add(prism(half(.040, .098), .004, frame((0, 1.325, lz - .0195)), DARK, r=.0, b=.0, back=False), lathe([(0, -.098), (.037, -.096), (.037, .096), (0, .098)], frame((0, 1.325, lz - .0165)), DARK, (14, 8)[detail], .002, arc=(90, 270)))
     n = (8, 4)[detail]; prof = [(0, -.066)]
     for i in range(n): y0 = -.066 + .132 * i / n; d = .132 / n; prof += [(.0185, y0 + d * .06), (.0245, y0 + d * .5), (.0185, y0 + d * .94)]
     p.add(lathe(prof + [(0, .066)], lamp, LENS, (15, 9)[detail], .0004))

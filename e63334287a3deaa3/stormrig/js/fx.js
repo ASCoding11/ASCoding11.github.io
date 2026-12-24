@@ -49,7 +49,7 @@
   F.kit.ROOM = ROOM; F.kit.room = { uPL: PL, uPC: PC, uHL: HL, uHD: HD };   // (and R.vol)
   // eyes used to the dark are blinded by less: how bright fire burns in this air (an atmosphere's fireK)
   var FK = { value: 1 }; SR.on('atmos', function (a) { FK.value = (a.fireK || 1) * (R.post ? 1 : .4); }); F.kit.fire = FK;   // without the glow of the better settings, fire that hot is only white
-  var PX = { value: .002 };        // how much of the world one dot of the picture covers, a metre away
+  var PX = SR.Rig.px;              // how much of the world one dot of the picture covers, a metre away
   var ME = { value: new T.Vector4() }, _me = V();   // the hero as the eye sees them (w 0: nobody to keep clear)
   // the headlamp in use: a SpotLight, or null
   F.spot = null;
