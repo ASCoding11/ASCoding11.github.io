@@ -21,7 +21,7 @@
     h: rise, follow: true,
     near: 200, cut: [[834.5, 2262, 5], [866.5, 2262.5, 4], [875.5, 2376, 3]], stone: 'pkGranite',
     ground: [['water', 0.5, K.disc(JX, JZ, 1.7, 20), true], ['water', 0.62, K.disc(792.6, 2422.4, 1.9, 20), true], ['pale', 0.012, K.disc(FX, FZ, 8.2, 40), true]],
-    noTree: function (x, z) { return x < 787 && z < 2336 || z < 2256 || Math.hypot(x - 813.7, z - 2421.7) < 7 || Math.hypot(x - 869, z - 2388) < 7; },
+    noTree: function (x, z) { return x < 787 && z < 2336 || z < 2256 || Math.hypot(x - FX, z - FZ) < 8.6 || Math.hypot(x - 813.7, z - 2421.7) < 7 || Math.hypot(x - 869, z - 2388) < 7; },
     things: function (S, p, L) {
       var i, j, T = ['pkstall0', 'pkstall1'], H = RP.M.rng(91), tint = RP.Pool.tint, y = Y;
       function stall(x, z, yaw, n) { var s = Math.sin(yaw), c = Math.cos(yaw); S.add('pktent', x, y, z, yaw); S.add(T[n % 2], x + s * 1.0, y, z + c * 1.0, yaw); if (n % 3) S.add(T[(n >> 1) % 2], x + c * 1.35 - s * 0.6, y, z - s * 1.35 - c * 0.6, yaw + Math.PI / 2); K.solid(p, { x: x + s, z: z + c, hx: 1.25, hz: 0.45, yaw: yaw, y0: y, y1: y + 0.95, mat: 'wood' }); }

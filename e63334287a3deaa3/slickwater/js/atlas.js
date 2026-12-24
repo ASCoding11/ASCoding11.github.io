@@ -53,6 +53,7 @@
     ['understudy', 'e', -891, -744, 2, 'The Understudy', 'Tonight, the other one plays.', 'El Suplente', 'Esta noche actúa el otro.'],
     ['theStub', 'e', -307, 132, 2, 'The Stub', 'Keep your ticket. They check.', 'El Talón', 'Guarda tu boleto. Lo revisan.'],
     ['hartley', 'o', -606, -104, 2, 'Hartley House', 'A neighborhood house: classes, music and soup.', 'Hartley House', 'Una casa del barrio: clases, música y sopa.'],
+    ['hessTriangle', 'x', 20.9, 3084.35, 1, 'The Hess triangle', 'Half a meter of mosaic in the sidewalk, 1922. The avenue took the house; this bit was never handed over.', 'El triángulo de Hess', 'Medio metro de mosaico en la acera, de 1922. La avenida se llevó la casa; este pedazo nunca se entregó.'],
     ['ps51', 'k', -938, 51, 3, 'P.S. 51', 'A school. Drive slowly.', 'P.S. 51', 'Una escuela. Conduce despacio.'],
     ['ps111', 'k', -725, -606, 3, 'P.S. 111', 'A school. Drive slowly.', 'P.S. 111', 'Una escuela. Conduce despacio.']
   ];

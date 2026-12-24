@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   RP.Rooms.add({
-    id: 'garage', at: { x: 1886.31, z: 4762.645, yaw: 0.61413 }, low: 3.1,
+    id: 'garage', at: { x: 1886.31, z: 4762.645, yaw: 0.61413 }, low: 3.1, lamps: [[-3.4, 3.6, -1.1, 6.5, 0.9], [0, 3.6, -1.1, 6.5, 0.9], [3.4, 3.6, -1.1, 6.5, 0.9]],
     use: function (r) {
       var p = r.points, roll = r.parts.roll0;
       RP.Use.add({ id: 'garage.roller', at: p.roller, r: 1.8, get label() { return roll.want ? RP.t('Lower the roller door') : RP.t('Raise the roller door'); }, fn: function () { roll.open(roll.want ? 0 : 1); } });

@@ -2,7 +2,7 @@
 stand on the ground beside or behind it. It rewrites the lines of villagerows.js, villageblocksdata.js, villageplain.js, villageplainwest.js and villagedata.js where they are: outline,
 height, storeys, street sides, higher parts, and as a new last field the lower ones (js/city/landmarks/villageshapes.js builds them). Style, colour, address and shops stay. RUN IT AFTER rows.py, blocks.py, plain.py or build.py, or when the
 tiles have changed; again and again does no harm:   python3 -B tools/landmarks/villages/shapes.py [--dry]
-A line changes only if the new shape is clearly nearer to the measured roofs than the old: the share of the ground on which we are off by more than 2 m and 12 %."""
+A line changes only if the new shape is clearly nearer to the measured roofs than the old: the share of the ground on which we are off by more than 1.6 m and 5.5 %."""
 import json, os, re, sys, collections, numpy as np, shapely, shapely.geometry as sg
 from shapely import affinity
 H0 = os.path.dirname(os.path.abspath(__file__)); G0 = os.path.join(H0, '..', '..', '..'); sys.path[:0] = [os.path.join(H0, '..')]; from tile import bld
@@ -13,8 +13,9 @@ geoms = lambda g: [p for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygo
 grow = lambda g, d: g.buffer(d, join_style=2, mitre_limit=2)
 def ring(g, s=.5, most=24):
     for d in (s, .8, 1.2, 1.8, 2.5):
-        p = sg.polygon.orient(sg.Polygon(g.exterior).simplify(d), 1); c = list(p.exterior.coords)[:-1]
-        if len(c) <= most: break
+        p = max(geoms(grow(grow(sg.Polygon(g.exterior).simplify(d), -.25), .25)) or [sg.Polygon(g.exterior)], key=lambda v: v.area)   # (without needles)
+        p = sg.polygon.orient(sg.Polygon([(round(x, 1), round(z, 1)) for x, z in p.exterior.coords]).simplify(.12), 1); c = list(p.exterior.coords)[:-1]
+        if len(c) <= most and p.is_valid: break
     return [round(float(v), 1) for q in c for v in q]
 poly = lambda P: sg.Polygon(list(zip(P[::2], P[1::2]))).buffer(0)
 def edge(P, i): n = len(P) // 2; j = (i + 1) % n; return np.array([P[i * 2], P[i * 2 + 1]]), np.array([P[j * 2], P[j * 2 + 1]])
@@ -28,10 +29,11 @@ def solid(g):   # no holes: a court is opened by cutting the body in two through
         d = d / np.hypot(*d) * 400; e = np.array([-d[1], d[0]]); o = np.array(c.centroid.coords[0]); q = sg.Polygon(p.exterior, [r.exterior.coords for r in h])
         for s in (1, -1): out += solid(q.intersection(sg.Polygon([o - d, o + d, o + d + e * s, o - d + e * s])))
     return out
-def whole(p):   # (a roof round a court is one line, in and out through a slit: buffer(0) loses half of such a one)
-    g = sg.Polygon(p)
-    if g.is_valid: return g
-    a, b = g.buffer(0), shapely.union_all(geoms(shapely.make_valid(g)) or [sg.Polygon()]); return min((a, b), key=lambda v: abs(v.area - g.area))
+def whole(p):   # (tile.py gives a roof with holes its rings: p.outer, p.holes; a hole that turns like the outside is a piece by itself)
+    A = lambda r: float((r[:, 0] * np.roll(r[:, 1], -1) - np.roll(r[:, 0], -1) * r[:, 1]).sum()); o = p.outer; g = shapely.make_valid(sg.Polygon(o))
+    for h in getattr(p, 'holes', ()):
+        if len(h) > 2: v = shapely.make_valid(sg.Polygon(h)); g = g.union(v) if A(h) * A(o) > 0 else g.difference(v)
+    return shapely.union_all(geoms(g)) if geoms(g) else sg.Polygon()
 def levels(q):
     L = [(float(y), whole(p)) for y, p in q[4] if len(p) > 2]; return [(y, g) for y, g in L if g.area > .5]
 def field(parts, X, Z):   # height over each of the points
@@ -97,6 +99,21 @@ def wing(y, P, F, kind, main):   # [height, outline] of a lower part; with a wal
 st = collections.Counter(); before, after, area = 0., 0., 0.
 FILES = 'villagerows', 'villageblocksdata', 'villageplain', 'villageplainwest', 'villagedata'
 TWICE = collections.Counter((float(a), float(b)) for f in FILES for a, b in re.findall(r'^\s*\[?\["(?:[^"\\]|\\.)*",(-?[\d.]+),(-?[\d.]+),\[', open(J + f + '.js').read(), re.M))
+def half(r, q, kind):   # two or more row houses of ours in one of the City's: each keeps its height and its front; where the measured roofs lie far below it (the yard, a kitchen wing), its outline is cut back to them
+    if kind != 'row' or len(r) > 13: st[kind + ": half of one of the City's"] += 1; return r
+    P = poly(r[3]); F = [edge(r[3], i) for i in r[12][:1] + r[12][1::2]]; L = levels(q); high = shapely.union_all([grow(g, .3) for y, g in L if y > .72 * r[4]]) if L else sg.Polygon(); foot = shapely.union_all([grow(g, .3) for y, g in L])
+    g = grow(grow(P.intersection(high), -.8), .8).intersection(P); g = max(geoms(g), key=lambda v: v.area, default=None)
+    if g is None or not .3 * P.area < g.area < .9 * P.area: st["row: half of one of the City's"] += 1; return r
+    R = ring(sg.Polygon(g.exterior), .4, 16); E = fronts(R, F); had = np.hypot(*(F[0][1] - F[0][0])); own = [i for i in E if E[i][0] == 0 and E[i][1] > .85 * had]
+    if not own: st["row: half of one of the City's"] += 1; return r
+    low = []
+    for y, p in sorted(((y, p) for y, p in L if 2.2 < y <= .72 * r[4]), key=lambda a: -a[1].area):
+        for v in geoms(grow(grow(p.intersection(P).difference(poly(R)), -.5), .5)):
+            if v.area > 9: low.append(wing(y, ring(sg.Polygon(v.exterior), .4, 14), F, kind, r[4]))
+    r = json.loads(json.dumps(r)); r[3] = R; w = {j: r[12][2 * j] for j in range(1, len(F))}; r[12] = [own[0]]
+    for i in E:
+        if i != own[0] and E[i][0]: r[12] += [i, max(1, round(w[E[i][0]] * E[i][1] / max(1., float(np.hypot(*(F[E[i][0]][1] - F[E[i][0]][0]))))))]
+    r[13:] = [low[:4], []]; st['row: half, cut back to its roof'] += 1; return r
 def redo(r):
     global before, after, area
     k = r[6] if len(r) > 6 else None; kind = 'row' if k in ROWS and len(r) > 12 else 'block' if k in BLOCKS and len(r) > 11 else 'loft' if k in LOFTS else 'iron' if isinstance(r[5], int) else None
@@ -105,14 +122,14 @@ def redo(r):
     if q is None:
         d = np.hypot(PT[:, 0] - r[1], PT[:, 1] - r[2]); i = int(d.argmin()); q = B[i] if d[i] < .4 else None
     if q is None: st[kind + ': not in the tiles'] += 1; return r
-    if TWICE[round(r[1], 1), round(r[2], 1)] > 1: st[kind + ': half of one of the City\'s'] += 1; return r   # (two houses of ours in one of theirs)
+    if TWICE[round(r[1], 1), round(r[2], 1)] > 1: return half(r, q, kind)
     S = r[12][:1] + r[12][1::2] if kind == 'row' else r[8][::2] if kind == 'iron' else r[8]; P = r[3]; F = [edge(P, i) for i in S]
     if kind in ('block', 'loft'): F.sort(key=lambda e: -np.hypot(*(e[1] - e[0])))   # (the longest is the main one)
     ix = {'row': 13, 'block': 12, 'loft': 11, 'iron': 10}[kind]; lows = r[ix] if len(r) > ix else []; ups = (r[14] if len(r) > 14 else []) if kind == 'row' else r[9] if kind in ('block', 'loft') else (r[11] if len(r) > 11 else [])
     L = levels(q)
     if not L: return r
     foot = shapely.union_all([grow(g, .05) for y, g in L] + [poly(P)]); x0, z0, x1, z1 = foot.bounds; X, Z = map(np.ravel, np.meshgrid(np.arange(x0 + .4, x1, .8), np.arange(z0 + .4, z1, .8))); m = shapely.contains_xy(foot, X, Z); X, Z = X[m], Z[m]
-    T = field(L, X, Z); T[T < 2.2] = 0; off = lambda A: float((np.abs(field(A, X, Z) - T) > np.maximum(2, .12 * T)).mean()) if len(X) else 0
+    T = field(L, X, Z); T[T < 2.2] = 0; off = lambda A: float((np.abs(field(A, X, Z) - T) > np.maximum(1.6, .055 * T)).mean()) if len(X) else 0
     o = off([(r[4], poly(P))] + [(w[0], poly(w[1])) for w in lows] + [(y, poly(p)) for y, p in ups]); before += o * foot.area; area += foot.area; had = float(np.hypot(*(F[0][1] - F[0][0]))); best = None; lost = False
     for turn, reach in ((0, 1.6), (1, 1.6), (2, 1.6), (3, 1.6), (0, 7), (1, 7)):
         N = shape(q, F, turn)
@@ -157,4 +174,4 @@ for f in FILES:
             if s is not r: l = m[1] + m[2] + json.dumps(s, separators=(',', ':'), ensure_ascii=False) + t[i:]
         out.append(l)
     if not DRY: open(J + f + '.js', 'w').write('\n'.join(out))
-print(dict(st)); print('off by more than 2 m and 12 %%: %.1f %% of their ground before, %.1f %% after' % (100 * before / area, 100 * after / area))
+print(dict(st)); print('off by more than 1.6 m and 5.5 %%: %.1f %% of their ground before, %.1f %% after' % (100 * before / area, 100 * after / area))

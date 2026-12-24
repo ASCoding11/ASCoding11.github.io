@@ -167,6 +167,7 @@
       city/landmarks/villagesleft
       city/landmarks/chelsea-own
       city/landmarks/chelsea-tall
+      city/landmarks/chelsea-found
       city/landmarks/chelsearoofs
       city/landmarks/chelsea-roofs
       city/landmarks/villagesmarks
@@ -182,9 +183,11 @@
       city/landmarks/downtownmore
       city/landmarks/downtowntowers
       city/landmarks/timessquare-avenues
+      city/landmarks/sixthavenue
       city/landmarks/fultonstreet
       city/landmarks/downtownplaces
       city/landmarks/downtownbway
+      city/landmarks/downtowncourts
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
@@ -421,6 +424,7 @@
       menu
       locker
       mycars
+      photo
       roofads
       credits
       here

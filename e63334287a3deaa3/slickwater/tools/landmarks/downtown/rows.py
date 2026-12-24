@@ -147,7 +147,8 @@ for g in G.values():
         cur.append(o); w += o['w']
     Q.append(cur)
 # colours the aerial photos of 2019 to 2025 show in the sun, where the record's word (or our guess from it) was another; and 116 Hudson Street, which the join leaves out
-SEEN = {'94-100 Lafayette': 'buff', '1-19 Peck Slip': 'ash', '170-176 John': 'lime', '454-456 Greenwich': 'red', '111-113 Hudson': 'buff', '381-383 Broadway': 'sand', '19 Hudson': 'red'}
+SEEN = {'94-100 Lafayette': 'buff', '1-19 Peck Slip': 'ash', '170-176 John': 'lime', '454-456 Greenwich': 'red', '111-113 Hudson': 'buff', '381-383 Broadway': 'sand', '19 Hudson': 'red', '78-80 Walker': 'ash', '407-409 Broadway': 'white', '236 Front': 'white', '222 Front': 'tan', '240 Front': 'tan', '165-167 Hudson': 'pale', '159-163 Hudson': 'pale', '129-133 Hudson': 'pale', '194-206 Church': 'buff',
+        '24 Laight': 'pale', '26 Laight': 'pale', '28 Laight': 'pale', '81 Hudson': 'pale', '300 Canal': 'white', '391 Broadway': 'lime', '400 Broadway': 'white', '84-85 South': 'white'}
 for o in out:
     if SEEN.get(o['r'][0]) == 'ash': o['r'][5:7] = ['b', 'loft']   # (the houses' kit has no ash brick)
     o['r'][7] = SEEN.get(o['r'][0], o['r'][7])
