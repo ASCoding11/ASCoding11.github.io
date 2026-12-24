@@ -23,3 +23,5 @@ Which lots are green (`assets/yards/green.json`) is measured by tools/yards/gree
 - **The heliport at East 34th Street and the switchyard on 14th Street** (`js/sets/pads34.js`, `js/sets/switchyard.js`): outlines, lines and heights from NOAA's laser scan "2017 NYC Topobathy Lidar" (public domain) and New York State's aerial photograph of 2024, measured only. The power plant beside the yard was looked at in the Wikimedia Commons category "East River Generating Station"; no picture is in the game.
 
 - **Pier 42's park, the steel of its old shed and the ferry landing at Corlears Hook** (`js/sets/pier42.js`, `js/sets/pier42data.js`, `js/sets/landings.js`): paths, beds, places to play and the barge traced by eye from New York State's aerial photograph of 2024 (tools/yards/pier42.py); the shed's height from NOAA's laser scan "2017 NYC Topobathy Lidar" (public domain). The outline of the land and the courts are OpenStreetMap's, as before.
+
+- **The ball field at East 15th Street and Avenue C** (`js/sets/field15.js`): lines, clay and fences traced by eye from New York State's aerial photograph of 2024; no picture is in the game.
