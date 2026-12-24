@@ -6,7 +6,7 @@ const pts = e => { const st = e[3] === 3 ? 3 : 2; let x = J.N[e[0] * 4], z = J.N
 const len = P => { const S = [0]; for (let i = 1; i < P.length; i++) S.push(S[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return S; };
 const at = (P, S, s, o) => { let i = 1; s = Math.max(0, Math.min(S[S.length - 1], s)); while (i < P.length - 1 && S[i] < s) i++; const l = S[i] - S[i - 1] || 1e-6, t = (s - S[i - 1]) / l, dx = (P[i][0] - P[i - 1][0]) / l, dz = (P[i][1] - P[i - 1][1]) / l; return [P[i - 1][0] + dx * l * t - dz * o, P[i - 1][1] + dz * l * t + dx * o, P[i - 1][2] + (P[i][2] - P[i - 1][2]) * t]; };
 // By the Battery the exit of the roadway downtown (2348) crosses the foot of the one uptown, 44 to 58 m from its start, and the two roadways lie side by side there: piece -> [lies on the ground until, its gaps]
-const BY_HAND = { 10792: [62, [[1, 0, 62], [-1, 38, 94]]] }, MORE = { 10793: [[-1, -94, 0], [1, -10, 0]], 10797: [[1, 0, 11]] };   // (MORE: gaps alone; below 0 counts from the far end)
+const BY_HAND = { 10792: [62, [[1, 0, 62], [-1, 38, 108]]] }, MORE = { 10793: [[-1, -94, 0], [1, -10, 0]], 10797: [[1, 0, 11]] };   // (MORE: gaps alone; below 0 counts from the far end)
 let did = 0;
 J.E.forEach((e, k) => {
   if (e[3] !== 3) return; const d = J.decks[e[15]]; if (d.style !== 'viaduct' || !/FDR/.test(d.name)) return; let P = pts(e), S = len(P); const L = S[S.length - 1], gap = [];
@@ -16,7 +16,7 @@ J.E.forEach((e, k) => {
     for (let b = 0, miss = 0; b < 320 && miss < 5; b++) if (on.has(b)) { far = b; side = Math.sign(on.get(b)); miss = 0; } else miss++;   // (only the first unbroken stretch: further on a road may pass below)
     if (far < 8) return; const own = !end && BY_HAND[k], D = own ? own[0] : far + 4; if (own) gap.push(...own[1]); else gap.push(end ? [side, Math.round(L - D), Math.round(L)] : [side, 0, D]); if (H(D) > 0.6) console.log('deck', k, end ? 'end' : 'start', 'is', H(D).toFixed(1), 'm high where its last exit lane leaves it,', D, 'm on'); });
   (MORE[k] || []).forEach(g => gap.push(g[1] < 0 ? [g[0], Math.round(L + g[1]), Math.round(L)] : g)); if (!gap.length) return; const same = d.gap && d.gap.length === gap.length && gap.every((g, i) => g.every((v, j) => Math.abs(v - d.gap[i][j]) <= 2)); if (same) return; d.gap = gap; did++; const near = s => gap.some(g => s > g[1] - 100 && s < g[2] + 100);
-  // a point every 8 m near a gap, as the parapet is solid piece by piece
+  // a point every 8 m near a gap
   const at2 = new Set(S.slice(1, -1).map(s => +s.toFixed(1)));
   for (let s = 8; s < L - 4; s += 8) if (near(s) && ![...at2].some(q => Math.abs(q - s) < 3)) at2.add(s);
   let x = J.N[e[0] * 4], z = J.N[e[0] * 4 + 1], h = J.N[e[0] * 4 + 2]; const out = []; [...at2].sort((a, b) => a - b).forEach(s => { const c = at(P, S, s, 0).map(v => Math.round(v * 100) / 10); out.push(...[c[0] - x, c[1] - z, c[2] - h].map(v => Math.round(v * 10) / 10)); [x, z, h] = c; }); e[18] = out;

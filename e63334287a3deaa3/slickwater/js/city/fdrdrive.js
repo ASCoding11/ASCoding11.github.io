@@ -70,6 +70,8 @@
     W.feet = feet(W, V && V.feet ? V.feet.map(function (f) { var q = V.at(f), b = nearest(W, q.x, q.z); return two(b.s) ? b.s : -1; }) : []);
     // its floor beams, opposite the other roadway's
     W.beams = V && V.beams ? V.beams.map(function (f) { var q = V.at(f), b = nearest(W, q.x, q.z), t = W.at(b.s); return two(b.s) ? b.s + (q.x - t.x) * t.tx + (q.z - t.z) * t.tz : -1; }).filter(function (s) { return s >= 0; }) : []; (function () { var own = W.beams.slice(), s; for (s = BEAM / 2; s < len; s += BEAM) if (!own.some(function (o) { return Math.abs(o - s) < BEAM * 0.8; })) W.beams.push(s); W.beams = W.beams.filter(function (s) { return Y(s) > OPEN; }).sort(function (a, b) { return a - b; }); })();
+    // (the City's map has a shed at Old Slip where the road comes down: that is the closed room under the road itself)
+    if (W.d.e === 10793) RP.City.cut('fdrRoom', 1292, 6266.7, 2, 1);
     // no tree, shed or fence comes up through its low ends
     where(len, function (s) { return Y(s) < 5; }).forEach(function (r) { G.free(W, r[0], r[1], h - 1.4, 5); });
     W.lamps = []; W.more = []; var poles = []; right.forEach(function (r) { for (var s = Math.ceil((r[0] + 4) / 38) * 38; s < r[1] - 4; s += 38) if (Y(s) > 1) { poles.push(s); W.more.push([W.p(W.at(s), h - 2.4), 8.7, 1, 27, 1.1]); } });
