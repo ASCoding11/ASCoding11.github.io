@@ -298,10 +298,10 @@ for i, w in SK:
     holy = form == 'church' or cl[0] == 'M' and lot not in TEMPLE
     if holy and (any(math.hypot(c[0] - q[1][0], c[1] - q[1][1]) < 2.5 for c in J('cuts.json') if not re.match(r'lenew|le\d', c[3])) or lot in ('164 37', '164 44')): no['a church made by hand, or Downtown\'s'] += 1; continue
     if hm < 3.2 or hm > 99: no['too low or a tower'] += 1; continue
-    lv = plans.plan(dict(roofs=[(float(y), r) for y, r in q[4]]), .7, 3.0, 14); TI = [[round(y0, 1), round(y1, 1), ring(r)] for y0, y1, P in lv for r in P if len(r.exterior.coords) < 60]
+    lv = plans.plan(dict(roofs=[(float(y), r) for y, r in q[4]]), .9, 3.0, 20); TI = [[round(y0, 1), round(y1, 1), ring(r)] for y0, y1, P in lv for r in P if len(r.exterior.coords) < 60]
     T0 = [t for t in TI if t[0] == 0]
     if not T0: no['no outline'] += 1; continue
-    T0 = max(T0, key=lambda t: sg.Polygon(t[2]).area); TI = [T0] + [t for t in TI if t is not T0]; sk = key(re.sub(r'^[\d\- /]+', '', p.get('address') or '')); F = [v for v in fronts(T0[2], sk) if v[2] > 3.4][:8]
+    T0 = max(T0, key=lambda t: sg.Polygon(t[2]).area); TI = [T0] + [t for t in TI if t is not T0]; sk = key(re.sub(r'^[\d\- /]+', '', p.get('address') or '')); F = [v for v in fronts(T0[2], sk) if v[2] > 3.4][:16]
     if not F: no['no street'] += 1; continue
     top = max(t[1] for t in TI); fl = int(I[6]) or 1; g = float(I[5]) / 10 or 3.8; st = float(I[4]) / 50 + 2
     kind = 'pray' if holy else 'fire' if lot in ('300 30', '342 60', '495 7') else 'school' if cl[0] == 'W' and hm > 6 else 'shop' if fl <= 2 and hm < 10.5 and cl[0] in 'KOSVCD YTQ' else 'garage' if cl[0] in 'GE' and hm < 15 or cl[0] == 'U' else 'hotel' if cl[0] == 'H' and year > 1960 else \

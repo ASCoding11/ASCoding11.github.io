@@ -644,5 +644,7 @@
 {"area": "downtown", "name": "Broadway's old towers over City Hall Park", "at": [700, 160, 5020, 120, -15]},
 {"area": "eastside", "name": "Third Avenue at 34th, the two white towers", "at": [1160, 60, 960, 50, 0]},
 {"area": "eastside", "name": "The hospital on First Avenue", "at": [1645, 1.7, 1070, 100, 12]},
+{"area": "lowereast", "name": "The New Museum and its second building", "at": [1346, 2, 3776, 78, 30]},
+{"area": "lowereast", "name": "Pickles from the barrel, Essex Street", "at": [1951.7, 1.7, 4176.6, -87, 4]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

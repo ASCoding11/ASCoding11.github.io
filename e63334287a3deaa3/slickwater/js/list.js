@@ -220,6 +220,7 @@
       city/landmarks/lowereastchurch
       city/landmarks/lowereastnewdata
       city/landmarks/lowereastnew
+      city/landmarks/lowereastsite
       city/landmarks/eastsidedata
       city/landmarks/eastsidedata2
       city/landmarks/eastsidebays
