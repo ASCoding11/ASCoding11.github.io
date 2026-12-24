@@ -77,7 +77,7 @@
         if (c === 'b') { w(y0, y1, s.P); continue; } if (y0 < 1 && r.real && r.real[l + '|' + i]) w(V.G, g, s.P + 'T'); else if (y0 < 1) w(0, g, t === 'fins' ? 'vbFinG' : c === 'w' || /proj|post|schn/.test(t) ? s.B : /schl|civ|loft/.test(t) ? s.B : s.B + 'P', { fl: 1 });
         if (t === 'fins') w(g, y1, 'vbFinG'); else if (t === 'chap') w(g, y1, s.P); else { w(g, top, W, { fl: Math.max(1, Math.round((top - g) / q.f)) }); w(top, y1, s.P); }
       }
-      k.cap(P, y1, 'vTar'); if (A > 40 && t !== 'chap') k.parapet(P, y1, /curt|grid|pier/.test(t) ? 1.0 : 0.7, /curt|pier/.test(t) ? s.P + 'T' : s.P, 0.3); if (t === 'proj' && y1 > 15 && A > 90) piperail(k, P, y1 + 0.7, 1);
+      k.cap(P, y1, 'vTar'); if (A > 40 && t !== 'chap') V.parapet(k, P, y1, /curt|grid|pier/.test(t) ? 1.0 : 0.7, /curt|pier/.test(t) ? s.P + 'T' : s.P, 0.3); if (t === 'proj' && y1 > 15 && A > 90) piperail(k, P, y1 + 0.7, 1);
     });
     sides(k, r, 'fsu', function (len, c, y, i, l) {
       if (y[0] < 1) ground(r, q, len, c, l, i).forEach(function (b) { if (b[2] === 'lobby') k.wall(b[1], 0.04, b[0], 0.04, 0.15, Math.min(q.g, y[1]) - 0.45, 'vbGlass', { n: Math.max(1, Math.round((b[1] - b[0]) / 1.7)), fl: 1 }); else if (b[2] === 'shop') k.wall(b[1], 0.05, b[0], 0.05, 0.1, Math.min(4.1, y[1]) - 0.35, 's' + pick(q.H > 28 ? QUIET : PAINT, q.h + Math.round(b[0] / 3)) + 'G', { n: Math.max(2, Math.round((b[1] - b[0]) / 1.75)), fl: 1 }); });
