@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Showdown: every card can be read at the showdown",
+  "tags": [
+    "Showdown"
+  ],
+  "items": [
+    "Cards at the top of the table no longer hide behind the name plates.",
+    "On phones the coach is a slim strip that stays off your cards."
+  ],
+  "es": {
+    "Showdown: every card can be read at the showdown": "Showdown: todas las cartas se leen al mostrarlas",
+    "Showdown": "Showdown",
+    "Cards at the top of the table no longer hide behind the name plates.": "Las cartas de arriba de la mesa ya no quedan detrás de los nombres.",
+    "On phones the coach is a slim strip that stays off your cards.": "En el móvil, el entrenador es una franja fina que no tapa tus cartas."
+  }
+}
