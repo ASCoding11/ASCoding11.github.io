@@ -236,11 +236,17 @@
       var n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n, A = {}; h.a.forEach(function (a) { A[a[0]] = [o + a[1], a[2]]; }); return { head: h, buf: b, A: A };
     }) }; c.n++; return c.p;
   }
+  function lean(p, k) { return R.qname === 'low' && p.A[k + 'l']; }   // Low draws the shorter list of triangles (tools/rooms/coarse.py)
+  // a door, a case, a camera is only drawn while it's in the picture: the ball round it, in its own units
+  function ball(b, g, range) { var P = g.attr.aP.array, S = g.attr.aP.itemSize, I = g.idx.array, x = new T.Box3(), v = new T.Vector3(), i; for (i = range[0]; i < range[0] + range[1]; i++) x.expandByPoint(v.set(P[I[i] * S], P[I[i] * S + 1], P[I[i] * S + 2])); b.boundingBox = x; b.boundingSphere = x.getBoundingSphere(new T.Sphere()); }
+  function far(r) {   // Low: a camera or what lies in a case across a big room is a few dots: left out
+    var c = R.camera.position, q = r.loc(c.x, c.z), y = c.y - r.fl, i, P, d; for (i = 0; i < r.partL.length; i++) { P = r.partL[i]; if (P.kind !== 'camera' && P.kind !== 'loot' && P.kind !== 'dial') continue; d = P.q.at; d = Math.hypot(d[0] - q.x, d[1] - y, d[2] - q.z) < (P.far ? 9 : 10); if (d === !P.far) continue; P.far = !d; P.m.forEach(function (m) { m.visible = d; }); }
+  }
   function geo(p, k, names, fmt, on) {   // corners laid side by side → one array for each attribute (a word each, position two); a job each, so that no picture waits long
     if (!p.A[k][1]) return Promise.resolve(null); var a = p.A[k], stride = names.length + 1, n = a[1] / (stride * 4), src = new Uint32Array(p.buf, a[0], a[1] / 4), g = { attr: {}, idx: null };
     return Promise.all(names.map(function (nm, q) { return job(function () {
       on(); var d = new Uint32Array(q ? n : n * 2), i, j, f = fmt[nm]; if (!q) for (i = 0, j = 0; i < n; i++, j += stride) { d[i * 2] = src[j]; d[i * 2 + 1] = src[j + 1]; } else for (i = 0, j = q + 1; i < n; i++, j += stride) d[i] = src[j];
-      g.attr[nm] = new T.BufferAttribute(new f[0](d.buffer), f[1], f[2]); }, 'geo ' + k + ' ' + nm); }).concat(job(function () { on(); var idx = new Uint32Array(p.buf, p.A[k + 'i'][0], p.A[k + 'i'][1] / 4); g.idx = new T.BufferAttribute(n < 65536 ? new Uint16Array(idx) : new Uint32Array(idx), 1); }, 'geo ' + k + ' index'))).then(function () { return g; });
+      g.attr[nm] = new T.BufferAttribute(new f[0](d.buffer), f[1], f[2]); }, 'geo ' + k + ' ' + nm); }).concat(job(function () { on(); var ia = lean(p, k) ? p.A[k + 'l'] : p.A[k + 'i'], idx = new Uint32Array(p.buf, ia[0], ia[1] / 4); g.idx = new T.BufferAttribute(n < 65536 ? new Uint16Array(idx) : new Uint32Array(idx), 1); }, 'geo ' + k + ' index'))).then(function () { return g; });
   }
   var FS = { aP: [Int16Array, 4, false], aN: [Int8Array, 4, true], aUV: [Int16Array, 2, false], aLm: [Uint16Array, 2, true], aT: [Uint8Array, 4, true] }, FV = { aP: FS.aP, aN: FS.aN, aUV: FS.aLm, aT: FS.aT, aA: FS.aT, aB: FS.aT };
   function mesh(r, g, range, mat, name) {
@@ -275,7 +281,7 @@
     r.parts = {}; r.partL = []; r.meshes = [];
     H.parts.forEach(function (q, i) {
       var P = null, base; if (i) { P = r.parts[q.name] = new Part(r, q, i); r.partL.push(P); base = P.g; G.add(base); } else base = G;
-      for (k in MM) if (q[k]) { var m = mesh(r, r.g[k], q[k], MM[k], k + i); m.matrix.makeScale(1 / 512, 1 / 512, 1 / 512); m.castShadow = k === 'S' || k === 'V'; m.receiveShadow = k !== 'D'; if (k === 'O') m.receiveShadow = true; m.renderOrder = k === 'D' ? 2 : 0; m.kind = k; base.add(m); r.meshes.push(m); if (P) P.m.push(m); }
+      for (k in MM) if (q[k]) { var rg = lean(p, k) && q.lo ? q.lo[k] || [0, 0] : q[k], m = mesh(r, r.g[k], rg, MM[k], k + i); if (i) { ball(m.geometry, r.g[k], rg); m.frustumCulled = true; } m.matrix.makeScale(1 / 512, 1 / 512, 1 / 512); m.castShadow = k === 'S' || k === 'V'; m.receiveShadow = k !== 'D'; if (k === 'O') m.receiveShadow = true; m.renderOrder = k === 'D' ? 2 : 0; m.kind = k; base.add(m); r.meshes.push(m); if (P) P.m.push(m); }
     });
     // glass
     var by = {}; H.glass.forEach(function (g) { (by[g.part] = by[g.part] || []).push(g); }); r.gm = glassMat(); Object.assign(r.gm.uniforms, { tEnvR: uni.tEnvR, uBox: r.boxU, uRmO: pl }); r.mats.push(r.gm);
@@ -284,7 +290,7 @@
         var v = g.p, o = P.length / 3, e1 = new T.Vector3(v[3] - v[0], v[4] - v[1], v[5] - v[2]), e2 = new T.Vector3(v[9] - v[0], v[10] - v[1], v[11] - v[2]), w = e1.length(), h = e2.length(), n = e1.clone().cross(e2).normalize(), kd = g.k === 'mirror' ? 2 : g.k === 'dirty' || g.k === 'wired' ? 1 : 0;
         for (var c = 0; c < 4; c++) { P.push(v[c * 3], v[c * 3 + 1], v[c * 3 + 2]); NN.push(n.x, n.y, n.z); var s = c === 1 || c === 2 ? 1 : 0, t = c > 1 ? 1 : 0; A.push(kd, 1, 1, 1); Q.push(s * w + o, t * h); } I.push(o, o + 1, o + 2, o, o + 2, o + 3); });
       var b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(P, 3)); b.setAttribute('normal', new T.Float32BufferAttribute(NN, 3)); b.setAttribute('aG', new T.Float32BufferAttribute(A, 4)); b.setAttribute('aQ', new T.Float32BufferAttribute(Q, 2)); b.setIndex(I); r.geos.push(b);
-      var gm = new T.Mesh(b, r.gm); gm.renderOrder = 5; gm.kind = 'G'; gm.frustumCulled = false; gm.matrixAutoUpdate = false; if (+k) { r.partL[k - 1].g.add(gm); r.partL[k - 1].m.push(gm); } else G.add(gm); r.meshes.push(gm);
+      var gm = new T.Mesh(b, r.gm); gm.renderOrder = 5; gm.kind = 'G'; gm.frustumCulled = +k > 0; gm.matrixAutoUpdate = false; if (+k) { r.partL[k - 1].g.add(gm); r.partL[k - 1].m.push(gm); } else G.add(gm); r.meshes.push(gm);
     }
     if (H.roof && R.q.shadow) H.roof.p.forEach(function (q) {   // it only casts a shadow: no sun through the seam between wall and ceiling
       var sg = new T.ShapeGeometry(new T.Shape(q.map(function (v) { return new T.Vector2(v[0], v[1]); }))), m = new T.Mesh(sg, new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: T.DoubleSide })); sg.rotateX(Math.PI / 2); m.position.y = H.roof.y; m.castShadow = true; m.kind = 'S'; m.renderOrder = -5; r.geos.push(sg); r.mats.push(m.material); r.meshes.push(m); G.add(m); });
@@ -494,7 +500,8 @@
       for (i = 0; i < X.list.length; i++) {
         r = X.list[i]; if (r.st !== 'in') continue; r.d = Math.hypot(f.x - r.x, f.z - r.z); if (r.d < bd && Math.abs((f.y || 0) - r.fl) < 12) { bd = r.d; best = r; }   // (not the lobby's, 94 floors up)
         if (r.la !== r.ta || r.lb !== r.tb) { var k = (r.lv || 1e9) * dt; r.la = M.clamp(r.ta, r.la - k, r.la + k); r.lb = M.clamp(r.tb, r.lb - k, r.lb + k); }
-        mixLight(r); var sh = r.d < 32; if (r.sh !== sh) { r.sh = sh; r.meshes.forEach(function (m) { m.castShadow = sh && (m.kind === 'S' || m.kind === 'V'); }); } if (r.def.frame) r.def.frame(r, dt);
+        if (R.qname === 'low') far(r); mixLight(r); var sh = r.d < 32; if (r.sh !== sh) { r.sh = sh; r.meshes.forEach(function (m) { m.castShadow = sh && (m.kind === 'S' || m.kind === 'V'); }); } if (r.def.frame) r.def.frame(r, dt);
+        if (r.def.lamps && RP.Night.k > 0.02) r.def.lamps.forEach(function (q) { var a = r.at(q[0], 0, q[2]), v = q[4]; RP.Night.spot(a.x, r.fl + q[1], a.z, q[3], v, v * 0.76, v * 0.5); });   // def.lamps: what the lamps over its sign throw on the wall and the pavement: x, y, z, how far, how much
       }
       if (best) { E.uRmL.value.set(best.la * X.K.lamp, best.lb * X.K.lamp, 1); } useVol(best); under();
     }
