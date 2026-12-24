@@ -118,7 +118,8 @@
         enter: function (m) { nextWave(m, 2); },
         check: function (m, dt) { return waveDone(m, 2, dt); } },
       { text: 'Reach your contact in the cathedral porch', at: V(30, -20, 13),
-        enter: function (m) { m.contact = RP.AI.spawnCiv({ x: 31.2, z: -20, y: 13, yaw: -Math.PI / 2 }, { wander: 0 }); m.contact.scare = function () {}; },
+        enter: function (m) { m.contact = RP.AI.spawnCiv({ x: 31.2, z: -20, y: 13, yaw: -Math.PI / 2 }, { body: 'civm1', tint: '#8fa9bf', wander: 0 });   // (the same person as in the film, story.js)
+          m.contact.scare = function () {}; },
         check: function (m, dt) {
           if (m.met == null) { if (!near(RP.G.player, { x: 30, z: -20, y: 13 }, 3.5)) return false; m.met = 3.2; m.contact.talk = true; RP.G.objPos = null; RP.emit('sub', 'Contact: You took your time. Come on, there is a way out through the crypt.', 3.2); }
           m.met -= dt; return m.met <= 0;
