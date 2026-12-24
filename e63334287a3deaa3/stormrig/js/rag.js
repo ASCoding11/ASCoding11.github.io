@@ -72,8 +72,9 @@
       rag.o[j].addScaledVector(imp, -k / 60);
     });
   };
-  // drawn along by something that has hold of it: every joint goes at v (k: how completely)
-  Rg.drag = function (actor, v, k) { var rag = actor.rag; if (!rag) return; rag.still = 0; rag.t = Math.min(rag.t, 1); J.forEach(function (j) { _a.copy(rag.p[j]).addScaledVector(v, -1 / 60); rag.o[j].lerp(_a, k); }); };
+  // drawn along at v by something that has hold of its chest (k: how completely): the rest trails behind, off its feet. With `all` every joint goes at v
+  var GRIP = { chest: 1, shL: .9, shR: .9, head: .5, pelvis: .5 };
+  Rg.drag = function (actor, v, k, all) { var rag = actor.rag; if (!rag) return; rag.still = 0; rag.t = Math.min(rag.t, 1); J.forEach(function (j) { _a.copy(rag.p[j]).addScaledVector(v, -1 / 60); rag.o[j].lerp(_a, all ? k : k * (GRIP[j] || .08)); }); };
   var _nb = [], slam = { v: 0, x: 0, z: 0, on: false };   // the hardest run into a wall this step (m/s) and the way the wall faces
   function wall(p, o, nx, nz) { if (!slam.on) return; var v = ((o.x - p.x) * nx + (o.z - p.z) * nz) * 60; if (v > slam.v) { slam.v = v; slam.x = nx; slam.z = nz; } }
   function collide(p, o, rad) {

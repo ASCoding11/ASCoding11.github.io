@@ -117,7 +117,7 @@
   };
   function drop(l, x) { var i = l.indexOf(x); if (i >= 0) l.splice(i, 1); }
   // how hard each kind of blow throws people (m/s), and how much of it goes up
-  var THROW = { punch: [17, .30], ram: [19, .28], slam: [11, .55], dive: [15, .7], sprat: [11, .55], blast: [11, .55], heavy: [11, .35], beam: [13, .2], boil: [12, .4], arc: [8, .4], charge: [15, .4], hook: [0, 0], bolt: [5, .22], rivet: [3.4, .1], rocket: [10, .5], debris: [9, .4] };
+  var THROW = { punch: [17, .30], ram: [19, .28], reel: [26, .24], slam: [11, .55], dive: [15, .7], sprat: [11, .55], blast: [11, .55], heavy: [11, .35], beam: [13, .2], boil: [12, .4], arc: [8, .4], charge: [15, .4], hook: [0, 0], bolt: [5, .22], rivet: [3.4, .1], rocket: [10, .5], debris: [9, .4] };
   MP.hurt = function (dmg, h) {
     var th = THROW[h.kind] || [5, .2], d = h.dir, k = th[0] / this.D.mass; if (!this.alive) { if (this.a.rag && !h.tick) SR.Rag.push(this.a, v1.copy(d).multiplyScalar(k * .7).setY(k * th[1] * .8), h.at); else if (h.tick && Math.random() < .2 && this.a.rag) SR.Rag.push(this.a, v1.copy(d).multiplyScalar(3), h.at); return; }
     this.hp -= dmg; this.alarm = 1; if (this.onHurt) this.onHurt(dmg, h); if (this.line && this.hp > 0 && dmg > 4) { v1.copy(d).multiplyScalar(k * .7).setY(1); this.throwBy(v1, h.at); return; } if (h.tick && this.hp > 0) { this.stag = .2; return; }

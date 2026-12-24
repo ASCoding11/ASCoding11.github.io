@@ -11,7 +11,7 @@
   var MODE = C.MODE = {
     foot:   { side: .52, up: .30, back: 2.7, fov: 58, h: 1.42 }, sneak: { side: .56, up: .22, back: 2.35, fov: 56, h: 1.08 }, throw: { side: .60, up: .25, back: 1.7, fov: 50, h: 1.45 },
     bench:  { side: .5, up: .35, back: 1.9, fov: 52, h: 1.45 },
-    kettle: { side: .85, up: .5, back: 3.75, fov: 62, h: 1.6, lift: .62 }, rivet: { side: .95, up: .42, back: 2.9, fov: 52, h: 1.66, lift: .5 }, charge: { side: .35, up: .55, back: 4.4, fov: 78, h: 1.35, lift: .7 },
+    kettle: { side: .85, up: .5, back: 3.75, fov: 62, h: 1.6, lift: .62 }, haul: { side: 2.05, up: .62, back: 3.9, fov: 64, h: 1.5, lift: .62 }, rivet: { side: .95, up: .42, back: 2.9, fov: 52, h: 1.66, lift: .5 }, charge: { side: .35, up: .55, back: 4.4, fov: 78, h: 1.35, lift: .7 },
     ground: { side: .72, up: .42, back: 4.0, fov: 62, h: 1.5 }, hover: { side: .80, up: .55, back: 4.9, fov: 64, h: 1.35 }, aim: { side: .92, up: .38, back: 3.0, fov: 47, h: 1.42 },
     fly:    { side: 0, up: 1.05, back: 4.5, fov: 70, h: .95 }, boost: { side: 0, up: 1.12, back: 4.7, fov: 86, h: .95 },
     beam:   { side: 2.9, up: 1.45, back: 6.3, fov: 72, h: 1.35 }, storm: { side: -.3, up: -.55, back: 6.4, fov: 72, h: 1.7 }, duel: { side: 2.9, up: -.35, back: 6.2, fov: 64, h: 1.5 }, bigbeam: { side: 3.9, up: 1.25, back: 7.8, fov: 76, h: 1.35 }, slam: { side: .45, up: .75, back: 4.7, fov: 74, h: 1.15 },
