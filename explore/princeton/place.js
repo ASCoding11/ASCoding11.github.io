@@ -11,6 +11,21 @@ EX.place = {
   id: 'princeton', name: 'Princeton University', short: 'Princeton', lat: 40.3487, noon: 0.73, hours: 16.25, dir: '/explore/princeton/', sets: ['landmarks.js'],
   start: [-20.5, 81, 160, 3], map: [60, -40, 520], bell: [4, -3],
   seasons: [{ id: 'autumn', name: 'Autumn', decl: -10 }, { id: 'summer', name: 'Summer', decl: 21 }, { id: 'spring', name: 'Spring', decl: 9 }],
+  // What climbs which walls (vines.js), from published descriptions of each building (listed in README.md). How much of a wall it covers is our guess.
+  vines: [
+    { n: 'Nassau Hall', kind: 'english', cover: 0.72, face: [340, 40], clear: [[3.14, 11.86, 2.45, 10.6], [3.14, 11.86, 4.1, 2.3]] },
+    { n: 'Nassau Hall', kind: 'english', cover: 0.55 },
+    { n: 'Morrison Hall', kind: 'english', cover: 0.95, face: [70, 40] },
+    { n: 'Morrison Hall', kind: 'english', cover: 0.62 },
+    { n: 'Stanhope Hall', kind: 'english', cover: 0.92, face: [340, 40] },
+    { n: 'Stanhope Hall', kind: 'english', cover: 0.45 },
+    { n: 'East Pyne Hall', kind: 'boston', cover: 0.62 },
+    { n: '1879 Hall', kind: 'english', cover: 0.68 },
+    { n: 'Whitman College', kind: 'boston', cover: 0.38 },
+    { n: 'Henry Hall', kind: 'hydrangea', cover: 0.5, face: [60, 40] },
+    { n: 'Foulke Hall', kind: 'hydrangea', cover: 0.42 }
+  ],
+  prepare: p => { p.vines = EX.place.vines; },
   opening: [
     { from: [[-20, 164, 23.7], [-21.5, 83.1, 2.8], [-9, 52.2, 4.1]], at: [[6, 6, 9], [4, 4, 11], [5, 0, 13]], secs: 24 },
     { from: [[107.9, -45.6, 3], [131.3, -27.9, 7], [142.2, -12.1, 14.1]], at: [[185, 6, 14], [196, 10, 16], [205, 15, 18]], secs: 20 },
@@ -18,7 +33,7 @@ EX.place = {
   ],
   sights: [
     { id: 'nassau', name: 'Nassau Hall', by: '1756. Robert Smith', x: 3, y: 14, r: 30, go: [-11, 51, 159, 8], fly: { from: [[-40.9, 58.2, 1.8], [-13.2, 50.7, 4.5], [23.4, 56.5, 30]], at: [[0, 4, 8], [5, 2, 11], [8, 0, 13]] },
-      text: 'The oldest building here, and for a while the capitol of the country: Congress met inside from June to November 1783. Fire gutted it in 1802 and again in 1855. The stone walls stood both times. A cannonball from the 1777 battle left a scar on the south side.' },
+      text: 'The oldest building here, and for a while the capitol of the country: Congress met inside from June to November 1783. Fire gutted it in 1802 and again in 1855. The stone walls stood both times. A cannonball from the 1777 battle left a scar on the south side. Classes have planted ivy at its foot since the end of the Civil War, each with a small stone to mark it.' },
     { id: 'gate', name: 'FitzRandolph Gate', short: 'FitzRandolph Gate', by: '1905. McKim, Mead & White', x: -26, y: 95, r: 13, go: [-34.6, 117, 160.7, 3], fly: { from: [[-42.7, 123.2, 7.9], [-33.1, 112.2, 3.1], [-26.4, 97, 2.8]], at: [[-24, 90, 4], [-18, 72, 4], [3, 12, 9]] },
       text: 'It is named for Nathaniel FitzRandolph, who gave the first land. It stayed shut on most days until 1970, when that year’s graduates had it opened for good. Students say that anyone who walks out through the middle before they finish won’t graduate.' },
     { id: 'chapel', name: 'University Chapel', by: '1928. Ralph Adams Cram', x: 176, y: -4, r: 34, go: [139.3, -19.1, 69, 9], fly: { from: [[126.6, -23.7, 5.9], [113.7, -30.3, 23], [196, -38, 40]], at: [[190, 4, 12], [200, 10, 14], [212, 14, 15]] },
@@ -26,7 +41,7 @@ EX.place = {
     { id: 'sundial', name: 'Mather Sundial', by: '1907. A copy of the Turnbull Sundial in Oxford', x: 232, y: -18, r: 15, go: [214, -26, 66, 6], fly: { from: [[203.3, -33.9, 6.2], [216.2, -28, 5.1], [225.9, -28.9, 4]], at: [[232, -18, 5], [232, -18, 5], [232, -18, 5.5]] },
       text: 'The first one has stood in Corpus Christi College, Oxford, since the 1580s. This copy was a gift from Sir William Mather. The pelican on top is that college’s emblem. Only seniors were allowed to sit on the steps.' },
     { id: 'pyne', name: 'East Pyne', by: '1897. William Appleton Potter', x: 58, y: -15, r: 20, go: [40, -14, 87, 11], fly: { from: [[18.2, -31.5, 1.8], [36.2, -22, 5.6], [50, -17.1, 3.4]], at: [[64, -12, 14], [66, -12, 14], [80, -8, 5]] },
-      text: 'It was built as the university library. John Witherspoon and James McCosh, two of the university’s presidents, stand in niches over the west arch. Walk through it to reach the courtyard, then out through the arch on the far side.' },
+      text: 'It was built as the university library. The Boston ivy on its brownstone turns red in autumn. John Witherspoon and James McCosh, two of the university’s presidents, stand in niches over the west arch. Walk through it to reach the courtyard, then out through the arch on the far side.' },
     { id: 'firestone', name: 'Firestone Library', by: '1948. O’Connor and Kilham', x: 156, y: 36, r: 24, go: [150.5, 11.4, 5, 8], fly: { from: [[112, 7.9, 9.2], [138.8, 10, 13.2], [175.9, 6, 29.8]], at: [[160, 60, 14], [164, 70, 16], [168, 80, 14]] },
       text: 'Three of its floors are partly under the lawn, so it looks smaller than it is. The shelves run for more than 70 miles.' },
     { id: 'cannon', name: 'Cannon Green', by: 'Buried in 1840', x: 25.5, y: -50, r: 17, go: [33, -63, 330, -4], fly: { from: [[44.2, -65.8, 11.6], [36.4, -61.8, 5], [29.9, -57, 1.8]], at: [[24, -48, 2], [25.5, -50, 0.4], [25.5, -50, 0.4]] },

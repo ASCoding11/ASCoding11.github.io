@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/e63334287a3deaa3/lang.js"></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="yardstick" data-name="Yardstick" data-after="#statsBtn" data-at="before" data-icon defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="yardstick" data-name="Yardstick" data-after="#statsBtn" data-at="before" data-icon data-looks="../look2d.js ../pagelooks.js locker.js" data-locker="#lockerBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/yardstick/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Yardstick</title>
@@ -329,11 +329,12 @@ function lock() {
   if (st.mode === 'free') { st.sum += s; st.n++; }
   if (st.mode === 'daily' && st.i === ROUNDS - 1) { st.t1 = Date.now(); }
   save(); showResult(); drawPips(); fillLabels(); view.zoom = 1; view.panX = view.panY = 0; dirty = true; kick();
+  if (band(s) === 4 && window.PageWin) PageWin(); // a won win effect (locker.js): a spot-on round, or the end of the day
 }
 function next() {
   if (!st || st.phase !== 'reveal') return;
   st.i++;
-  if (st.mode === 'daily' && st.i >= ROUNDS) { st.phase = 'done'; save(); finishDaily(false); showSummary(); return; }
+  if (st.mode === 'daily' && st.i >= ROUNDS) { st.phase = 'done'; save(); finishDaily(false); showSummary(); if (window.PageWin) PageWin(); return; }
   if (st.mode === 'free') st.rounds = [];
   beginRound();
 }

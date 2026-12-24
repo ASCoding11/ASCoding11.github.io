@@ -182,6 +182,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .set select,.set input[type=range]{width:100%;font:inherit;font-size:17px;background:#111a22;color:var(--ink);border:1px solid var(--line);padding:4px 8px}
 :is(.set,.foot) .lng svg{display:none}:is(.set,.foot) .lng-opts{border-radius:0;background:#111a22}:is(.set,.foot) .lng-opts button{color:var(--ink)}:is(.set,.foot) .lng-opts button[aria-checked="true"]{background:var(--brass);color:#16130b}
 .set .note{grid-column:2;margin-top:-6px;font-size:15px;line-height:1.25;color:var(--brass)}
+.set input[type=range]{accent-color:var(--brass)}
 .set input[type=checkbox]{width:22px;height:22px;justify-self:start;accent-color:var(--brass)}
 body.touch .nt,body:not(.touch) .ot{display:none!important}   /* shown only with keys and a mouse, only by touch */
 .keys{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:16px;margin:0 0 16px}
@@ -213,6 +214,19 @@ body.touch .nt,body:not(.touch) .ot{display:none!important}   /* shown only with
 .tip b{display:block;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:3px}
 #gate .panel{width:min(560px,100%)}
 
+/* the daily sortie's row of days (js/menus.js, days) and what is read out of the date */
+.days{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:stretch;margin:0 0 14px}.days .dr{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}.days p{grid-column:1/-1;margin:2px 0 0;font-size:15px;color:var(--ink-dim)}
+.day,.days .ar{background:rgba(228,224,210,.03);border:1px solid var(--line);color:var(--ink);padding:4px 0 6px;min-height:52px}.days .ar{width:34px;font-size:24px;line-height:1}
+.day{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2px}.day span{font-size:12px;color:var(--ink-dim)}.day b{font-size:17px;line-height:1}.day i{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid rgba(228,224,210,.3)}
+.day:not(:disabled):hover,.days .ar:not(:disabled):hover{border-color:var(--brass)}.day:disabled,.days .ar:disabled{opacity:.3;cursor:default}.day.sel{border-color:var(--brass);background:rgba(216,172,78,.14)}
+.day.done i{background:var(--ink);border-color:var(--ink)}.day.gold i{background:#d8ac4e;border-color:#e7c56a}.day.silver i{background:#b8bec4;border-color:#d6dade}.day.bronze i{background:#a8642e;border-color:#c98a56}.day.lost i{background:linear-gradient(90deg,var(--ink-dim) 50%,transparent 50%)}
+@media (max-width:560px){.days .dr{grid-template-columns:repeat(7,minmax(0,1fr))}.day{min-height:48px}}
+.brief .facts{font-weight:700;letter-spacing:.02em}.brief .twist{border-top:1px solid rgba(38,35,26,.3);padding-top:10px}.brief .twist b{color:#8f2b1d}
+.say{font-size:19px;font-weight:600;margin:0 0 12px}.side{display:none;margin:0 0 10px;font-size:15px;color:var(--brass)}@media (orientation:portrait){body.touch .side{display:block}}
+/* there is more under the edge of a panel's middle (js/menus.js, see) */
+.panel.fx>.below{position:relative;z-index:1;align-self:center;height:28px;margin:-44px 0 16px;padding:0 14px;background:var(--slate-d);border:1px solid var(--brass);color:var(--brass);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}.panel.fx>.below::after{content:" ▾"}
+body.touch .foot a{padding:12px 0;margin:-6px 0}body.touch .set input[type=checkbox]{width:32px;height:32px}body.touch .set input[type=range]{min-height:36px}
+
 /* ---------------- Films (js/cine.js): two black bars, the place and time, the narrator's line, Skip ---------------- */
 #cine{position:absolute;inset:0;z-index:18;display:none;pointer-events:none;--cb:11vh}
 #cine.on{display:block}
@@ -233,14 +247,15 @@ body.touch .nt,body:not(.touch) .ot{display:none!important}   /* shown only with
 body.touch #cSkip kbd{display:none}
 @media (max-height:460px){#cine{--cb:9vh}#cCap{padding:5px 12px 6px;font-size:15px}#cSlug{top:calc(var(--cb) + 10px)}}
 /* with Scramble open the menu has one item more: two columns wherever six rows would not fit */
-@media (min-width:700px) and (min-height:721px) and (max-height:850px){#title .menu.six{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}}
+@media (min-width:700px) and (min-height:721px) and (max-height:940px){#title .menu:is(.six,.more){display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}}
 /* a short window on a computer (a small laptop with the browser's bars): the name on one line and the menu in two columns, so all of it shows */
 @media (min-width:700px) and (min-height:461px) and (max-height:720px){
   #title .col{gap:14px}
   #title .logo{font-size:clamp(56px,13vh,84px);white-space:nowrap}
   #title .menu{margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
-  #title .menu:not(.six) .mi.pri{grid-column:1/-1}
+  #title .menu:is(.six.more,:not(.six,.more)) .mi.pri{grid-column:1/-1}
 }
+@media (min-width:700px) and (min-height:461px) and (max-height:560px){#title .tag{display:none}}
 /* a short screen (a phone held sideways): the title in less height, panels with less padding */
 @media (max-height:460px){
   .screen{padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
@@ -250,7 +265,7 @@ body.touch #cSkip kbd{display:none}
   .now .t{font-size:24px}
   #title .menu{margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
   #title .mi{font-size:19px;padding:7px 12px}
-  #title .menu:not(.six) .mi.pri{grid-column:1/-1}
+  #title .menu:is(.six.more,:not(.six,.more)) .mi.pri{grid-column:1/-1}
   .panel{padding:12px 14px}
   .panel h2{font-size:22px}
   .panel .sub{margin-bottom:8px;font-size:14px}
@@ -400,6 +415,7 @@ if (!window.IW_LOCKED) {
       <div class="menu" id="tMenu">
         <button class="mi pri" id="mContinue"><span id="mContinueLb">Deploy</span> <small id="mContinueTx"></small></button>
         <button class="mi" id="mScramble" hidden>Scramble <small id="mScrambleTx"></small></button>
+        <button class="mi" id="mDaily" hidden>Daily sortie <small id="mDailyTx"></small></button>
         <button class="mi" data-go="campaign">Missions</button>
         <button class="mi" data-go="story">Story</button>
         <button class="mi" data-go="settings">Settings</button>
@@ -412,7 +428,7 @@ if (!window.IW_LOCKED) {
   <div id="campaign" class="screen dimc" hidden>
     <div class="panel fx">
       <h2>Flight plan</h2>
-      <p class="sub">One story, ten missions: each one opens the next. Medals: meet all three goals for gold, two for silver, one for bronze.</p>
+      <p class="sub">One story: training and nine missions, each one opening the next. Medals: meet all three goals for gold, two for silver, one for bronze.</p>
       <div class="missions scroll" id="missionList"></div>
       <div class="diffs" role="group" aria-label="Difficulty"><span class="k">Difficulty</span>
         <button class="btn" data-diff="0"><b>Recruit</b><small>One fighter at a time. Hits hurt least.</small></button><button class="btn" data-diff="1"><b>Regular</b><small>Two at a time, and better shots.</small></button><button class="btn" data-diff="2"><b>Veteran</b><small>Three at a time. Your wingmen pick their own targets.</small></button>
@@ -424,7 +440,9 @@ if (!window.IW_LOCKED) {
     <div class="panel fx">
       <h2 id="bTitle"></h2>
       <p class="sub" id="bLine"></p>
-      <div class="scroll"><div class="brief" id="bText"></div>
+      <div class="scroll"><div class="days" id="bDays" hidden><button class="ar" id="dBack" aria-label="Two weeks back">‹</button><div class="dr" id="dRow" data-noi18n></div><button class="ar" id="dOn" aria-label="Two weeks on">›</button><p id="dSay" data-noi18n></p></div>
+      <p class="side ot">Best played with the phone held sideways.</p>
+      <div class="brief" id="bText"></div>
       <ul class="crit" id="bCrit"></ul></div>
       <div class="row"><button class="btn cta" id="bGo">Launch</button><button class="btn" id="bCp" hidden>From checkpoint</button><button class="btn" id="bFilm" hidden>Watch the film</button><button class="btn ghost" data-go="campaign">Back</button></div>
     </div>
@@ -488,7 +506,7 @@ if (!window.IW_LOCKED) {
         <span><kbd>A</kbd> <kbd>D</kbd></span><span>Roll</span>
         <span><kbd>Q</kbd> <kbd>E</kbd></span><span>Rudder (steers on the deck)</span>
         <span><kbd>↑</kbd> <kbd>↓</kbd></span><span>Nose down / up by hand</span>
-        <span><kbd>G</kbd> <kbd>F</kbd></span><span>Landing gear (and hook) / flaps</span>
+        <span><kbd>G</kbd> <kbd>F</kbd></span><span>Landing gear (and hook) / flaps. You take off with the flaps half down, and they come up by themselves once the gear is up</span>
         <span><kbd>L</kbd> hold</span><span>Auto-land on the nearest friendly deck or runway</span>
         <span><kbd>C</kbd> hold</span><span>Look around freely</span>
         <span><kbd>T</kbd></span><span>Next target marker</span>
@@ -500,11 +518,12 @@ if (!window.IW_LOCKED) {
         <span><b>Fire</b></span><span>Guns: keep it held</span>
         <span><b>Bomb</b></span><span>Drop a bomb (the ring shows where it will land)</span>
         <span><b>Rkt</b></span><span>Fire a rocket</span>
-        <span><b>Gear</b></span><span>Landing gear and hook, up or down</span>
+        <span><b>Gear</b></span><span>Landing gear and hook, up or down. The flaps follow by themselves</span>
         <span><b>Land</b> hold</span><span>Auto-land on the nearest friendly deck or runway</span>
         <span>Drag on the right</span><span>Look around freely</span>
         <span><b>II</b></span><span>Pause</span>
       </div>
+      <p class="sub">Letters on the screen: F fighter, J jet, S scout, B bomber, D dive bomber, T torpedo bomber, DD destroyer, CA cruiser, CV carrier, AO tanker. A gold diamond is your objective, a double one the leader of a raid; a gold bracket is an aircraft your side has crippled and left to you.</p>
       <p class="sub nt">On a phone: stick on the left to fly, throttle bar beside it, drag on the right to look. Hold Land and the aircraft lands by itself; Gear raises and lowers the wheels.</p>
       </div>
       <div class="row"><button class="btn cta" data-go="back">Done</button></div>
@@ -516,7 +535,7 @@ if (!window.IW_LOCKED) {
       <h2 id="rTitle">Mission complete</h2>
       <div class="big-medal"><div class="m" id="rMedal"></div><div><div id="rMedalTx" style="font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase"></div><div id="rDiff" style="color:var(--ink-dim)"></div></div>
         <div class="score"><span class="k">Score</span><b id="rScore"></b><span id="rBest"></span></div></div>
-      <div class="scroll"><p class="opened" id="rOpen" hidden></p><ul class="crit" id="rCrit"></ul>
+      <div class="scroll"><p class="say" id="rSay" data-noi18n hidden></p><p class="opened" id="rOpen" hidden></p><ul class="crit" id="rCrit"></ul>
       <div class="tally" id="rTally"></div>
       <div class="brief" id="rStory" hidden></div>
       <div class="res" id="rStats"></div></div>
@@ -554,7 +573,7 @@ if (!window.IW_LOCKED) {
   var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', '../ironveil/assets/lib/meshopt_decoder.js',
     'js/core.js', 'js/audio.js', 'js/music.js', 'js/input.js', 'js/world.js', 'js/sky.js', 'js/clouds.js', 'js/ocean.js', 'js/terrain.js', 'js/render.js', 'js/art.js', 'js/fx.js', 'js/weather.js', 'js/flight.js', 'js/combat.js', 'js/units.js', 'js/mission.js', 'js/debrief.js',
     'js/missions/school.js', 'js/missions/dawnstrike.js', 'js/missions/atoll.js', 'js/missions/longreach.js', 'js/missions/fleetshield.js', 'js/missions/reefraid.js',
-    'js/missions/blackwater.js', 'js/missions/thunderhead.js', 'js/missions/narrows.js', 'js/missions/lastlight.js', 'js/missions/scramble.js',
+    'js/missions/blackwater.js', 'js/missions/thunderhead.js', 'js/missions/narrows.js', 'js/missions/lastlight.js', 'js/missions/scramble.js', 'js/missions/daily.js',
     'js/story.js', 'js/cine.js', 'js/films.js',
     'js/hud.js', 'js/touch.js', 'js/menus.js', 'js/main.js', '/analytics/tracker.js'];
   if (!window.IW_PREVIEW) L.unshift('/e63334287a3deaa3/stats.js');

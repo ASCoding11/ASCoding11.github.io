@@ -321,7 +321,13 @@ b.red,.ds b.red{color:#e8455b}
 #prompt .pbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 #prompt .pbtns:not(:has(button:not([hidden]))){display:none}
 #prompt .getcash.adc{background:linear-gradient(180deg,#7a5cff,#d13fb5)}
-.btn.adw{background:linear-gradient(180deg,#7a5cff,#d13fb5);color:#fff}
+.wbacts{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px}.wbacts .big{font-size:20px;min-height:54px;padding:12px 48px;min-width:min(260px,100%)}
+@media (max-height:500px){.wbacts{flex-direction:row;justify-content:center}.wbacts .big{min-height:48px;min-width:0;flex:1}}
+/* the car collection: what it is worth, and the next car for it */
+.cc .btn{white-space:normal;max-width:100%}
+.carb{border:2px solid rgba(255,176,46,.55);background:linear-gradient(90deg,#fff8e3,#fff);border-radius:14px;padding:10px 12px;margin:0 0 10px;display:flex;flex-direction:column;gap:7px}
+.cbt{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between;font-weight:800;font-size:14px}.cbt span{color:#17a84f;font-weight:900}
+.cbn{display:flex;align-items:center;gap:10px;font-weight:900;font-size:15px}.cbn .grow{flex:1;min-width:0}.cbn i{font:900 11px var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:#b06a00;margin-right:4px}.cbn small{display:block;font:700 12.5px var(--f-b);color:var(--ink-2)}
 @media (max-width:1000px){.mb.adb .left{display:none}}
 @media (max-width:700px),(max-height:500px){.mb.adb b{font-size:12px}.mb.adb{padding:0 7px;gap:3px}}
 @media (max-height:500px){.mb.adb .tv{display:none}}

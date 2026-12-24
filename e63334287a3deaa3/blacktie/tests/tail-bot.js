@@ -1,7 +1,7 @@
 // Somebody at the controls for tail-check.js (run in the page): turns the camera by the mouse, walks by the stick, presses what the screen offers.
-// BOT.run({ fps, end: 'case'|'door', mode: 'careful'|'rush'|'still'|'away'|'loses', from: step }) plays Forty Paces and says how it went.
+// BOT.run({ fps, end: 'case'|'door', mode: 'careful'|'clumsy' (wrong at every beat)|'rush'|'still'|'away'|'loses', from: step }) plays Forty Paces and says how it went.
 window.BOT = (() => {
-  const t = window.__RP__, G = RP.G, M = RP.M, HER_WAY = [[62.4, -20], [63.6, -12], [63, -7.6], [53, -7.5], [49.5, -8.6], [33, -8.6], [31, -12], [30.4, -20], [24, -20.4], [13.6, -20.4], [13, -10, 1], [24, -4.4, 1], [26.6, 2], [26.8, 8.6], [31, 12]];
+  const t = window.__RP__, G = RP.G, M = RP.M, HER_WAY = [[62.4, -20], [63.6, -12], [63, -7.6], [53, -7.6], [49.5, -8], [33, -8], [30, -8], [30, -12], [30.4, -20], [24, -20.4], [13.6, -20.4], [13, -10, 1], [24, -4.4, 1], [26.6, 2], [26.8, 8.6], [31, 12]];
   const pt = (o, x, z) => Math.hypot(o.x - x, o.z - z), r0 = v => typeof v === 'number' ? Math.round(v) : v;
   function run(o) {
     o = Object.assign({ fps: 60, end: 'case', max: 1100, mode: 'careful', gap: 19 }, o); const dt = 1 / o.fps; RP._noDraw = true; if (!o.cont) t.start('tail', o.from || undefined);
@@ -16,6 +16,24 @@ window.BOT = (() => {
       if (d < 0.35) { still(); if (look != null) turn(look); return d; }
       G.civilians.forEach(c => { if (c.gone) return; const dx = c.pos.x - P.pos.x, dz = c.pos.z - P.pos.z, q = Math.hypot(dx, dz), b = M.wrap(Math.atan2(dx, dz) - a); if (q < 1.6 && Math.abs(b) < 0.9 && d > 1.4) a -= (b >= 0 ? 1 : -1) * (0.95 - Math.abs(b)); });   // (round people in the way)
       turn(look == null ? a : look); if (P.speed < 0.2) stuck += dt; else stuck = 0; if (stuck > 0.7) { a += 1.2; if (stuck > 1.5) { stuck = 0; nav.path = null; } } stick(a, sp == null ? 1 : sp); return d; };
+    // the seven beats (tailbeats.js): what somebody does who reads the line on the screen, or gets every one of them wrong. True if that is all for this step
+    const TB = RP.TailBeats, bad = o.mode === 'clumsy', done = {};
+    const note = () => { const b = tl.bt; for (const id of TB.IDS) { const v = b[id], w = done[id] || (v === null ? null : done[id] = { from: Math.round(G.time - T0) }); if (w && v !== 0 && w.to == null) { w.to = Math.round(G.time - T0); w.v = v; } } st.beats = done; };
+    const beat = (P, him, vis, d) => {
+      const b = tl.bt;
+      const pick = ok => { if (RP.HUD.interact && ok) tap('interact'); };
+      if (b.paper === 0 && !bad) { const q = tl.sheet.position; if (him.mode === 'walk' && !tl.eyes.length || pt(P.pos, q.x, q.z) < 6) { go(q.x, q.z); pick(!m.looks.some(g => g.alive && g.spy > 0) && !tl.eyes.length); return true; } }
+      if (b.twin === 0 && bad && tl.twin.off) { go(tl.twin.pos.x, tl.twin.pos.z); return true; }
+      if (b.shade === 0) { if (bad) { if (d > 14) go(him.pos.x, him.pos.z); else still(); return true; } let k = null, kd = 1e9; RP.Tail.CROWD.forEach(c => { const q = pt(P.pos, c[0], c[1]); if (q < kd) { kd = q; k = c; } }); if (tl.blend) still(); else go(k[0], k[1]); return true; }
+      if (b.door === 0) { const q = bad ? tl.cross ? null : TB.TAKEN : TB.DOOR; if (q) { if (go(q.x, q.z, pt(P.pos, q.x, q.z) < 3 ? 0.6 : 1) < 0.5) still(); return true; } }
+      if (b.cut === 0 && (bad || o.cut)) { const Y = bad ? [[0, -56], [9, -57], [12, -56.6], [20, -51], [31, -47.5]] : [[0, -54.5], [8, -51.6], [20, -51], [31, -47.5]]; tl.leg = tl.leg || 0; t.press('sprint', bad && tl.leg > 0 && P.pos.x < 20); if (tl.leg < Y.length - 1 && pt(P.pos, Y[tl.leg][0], Y[tl.leg][1]) < 1.2) tl.leg++; go(Y[tl.leg][0], Y[tl.leg][1]); return true; }
+      if (bad && b.cut !== 0) t.press('sprint', false);
+      if (b.cut === 0 && !vis) { const q = G.objPos || { x: 14, z: -63 }; go(q.x, q.z); return true; }
+      if (b.hail === 0) { if (bad) { still(); return true; } go(tl.crier.pos.x, tl.crier.pos.z); pick(true); return true; }
+      if (b.walk === 0 && bad) { if (tl.pair.some(e => pt(P.pos, e.pos.x, e.pos.z) < 6)) still(); else go(35, -45); return true; }   // (keeps well away from the two of them)
+      if (b.walk === 0 && !bad) { const e = tl.pair, x = (e[0].pos.x + e[1].pos.x) / 2 - 0.9, z = (e[0].pos.z + e[1].pos.z) / 2, q = pt(P.pos, x, z); if (q < 0.4) still(); else go(x, z, q < 1.5 ? 0.6 : 1); return true; }
+      return false;
+    };
     ['interact', 'sprint', 'fire', 'stealth', 'aim'].forEach(a => t.press(a, false)); still();
     for (let i = 0; !G.over && !m.losing && i < o.max * o.fps && performance.now() - W0 < (o.wall || 1e9); i++) {
       const P = G.player, him = tl.mark, S = m.step, d = pt(P.pos, him.pos.x, him.pos.z), vis = tl.clear, T = () => +(G.time - T0).toFixed(0);
@@ -37,7 +55,9 @@ window.BOT = (() => {
       const to = tl.cold || seenT > 8 && G.objPos ? G.objPos : seen;
       if (tl.cold) { if (!st.gone) st.gone = G.time; go(to.x, to.z); if (RP.HUD.interact) tap('interact'); t.step(1, dt); continue; }
       if (st.gone && !st.back) st.back = Math.round(G.time - st.gone + 22);   // (from the moment he was out of sight)
+      note();
       if (S < 4) {
+        if (beat(P, him, vis, d)) { t.step(1, dt); continue; }
         const yaw = Math.atan2(to.x - P.pos.x, to.z - P.pos.z), warned = him.mode === 'stop' || him.mode === 'hide' || tl.due || tl.eyes.length > 0;
         if (warned && !hold && him.mode !== 'bolt') { let b = null, bd = tl.due ? 12 : 9; RP.Tail.CROWD.forEach(k => { const q = pt(P.pos, k[0], k[1]); if (q < bd && pt(him.pos, k[0], k[1]) > 7) { bd = q; b = k; } }); knot = b; hold = 1; }   // (the nearest people he can be among in time)
         const coming = vis && d < 16 && Math.cos(him.yaw - Math.atan2(P.pos.x - him.pos.x, P.pos.z - him.pos.z)) > 0.3; if (!warned && !coming) hold = 0; else if (coming && !hold) { hold = 1; }
@@ -54,7 +74,7 @@ window.BOT = (() => {
         const b = tl.aud, a = tl.him, L = HER_WAY, db = pt(P.pos, b.pos.x, b.pos.z), turned = !a.gone && P.pos.z < a.pos.z + 1 && (a.warn || Math.cos(a.yaw - Math.atan2(P.pos.x - a.pos.x, P.pos.z - a.pos.z)) > 0.4);
         if (o.slice && !st.leg) { let q = 1e9; st.leg = 1; if (P.pos.z > -19 || P.pos.x < 60) L.forEach((w, n) => { const e = pt(P.pos, w[0], w[1]); if (e < q) { q = e; leg = n; } }); }
         while (leg < L.length - 1 && pt(P.pos, L[leg][0], L[leg][1]) < 0.9) leg++; sneak(leg < 2);
-        if (leg === 0 && turned) { if (P.pos.z > -29) go(RP.Tail.CORNER.x, RP.Tail.CORNER.z); else still(); } else if (leg > 1 && db < 11 || leg > 1 && (b.mode === 'stop' || b.looking) && db < 26 || b.pos.z < -12 && db < 9) { still(); turn(Math.atan2(b.pos.x - P.pos.x, b.pos.z - P.pos.z)); } else go(L[leg][0], L[leg][1], 1, null, !L[leg][2]);
+        if (leg === 0 && turned) { if (P.pos.z > -29) go(RP.Tail.CORNER.x, RP.Tail.CORNER.z); else still(); } else if (leg > 1 && db < 11 && vis || leg > 1 && (b.mode === 'stop' || b.looking) && db < 26 && vis || b.pos.z < -12 && db < 9) { still(); turn(Math.atan2(b.pos.x - P.pos.x, b.pos.z - P.pos.z)); } else go(L[leg][0], L[leg][1], 1, null, !L[leg][2]);
       }
       t.step(1, dt);
     }

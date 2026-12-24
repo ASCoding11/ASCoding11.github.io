@@ -6,6 +6,7 @@
 var EWKit=(function(){
 'use strict';
 var LAY=EWSurf.LAY,K={hi:true};
+window.FloodLooks={};   // looks from the Locker (locker.js) hook in here: arm, held, pump, hose, van, depot, tick. Empty for everyone else
 if(window.MK)MK.linear=false;   // this game's colours are written as they are seen, with no conversion
 function rnd(a){return function(){a=(a*16807)%2147483647;return a/2147483647}}
 function shade(col,f){var r=Math.min(255,((col>>16)&255)*f)|0,g=Math.min(255,((col>>8)&255)*f)|0,b=Math.min(255,(col&255)*f)|0;return r<<16|g<<8|b}

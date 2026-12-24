@@ -7,7 +7,7 @@
    save.missions.scramble = { wave: { d: n }, score: { d: n } } (js/debrief.js). */
 (function () {
   'use strict';
-  const V3 = THREE.Vector3, LULL = 30, JETS = 55, PATIENCE = 100;      // s between waves (less if you have landed: the next one comes as soon as you are rearmed); s the Wraiths stay; s before the next wave comes anyway, if you never went for this one
+  const V3 = THREE.Vector3, LULL = 30, JETS = 55, PATIENCE = 115, COST = 0.13;      // s between waves (less if you have landed: the next one comes as soon as you are rearmed); s the Wraiths stay; s before the next wave comes anyway, if you never went for this one; the share of her hull a wave costs when every bomber of it drops (her crew mends 5% between waves)
   const SKIES = ['morning', 'dawn', 'noon', 'overcast', 'sunset'];
   let G = null, runs = 0, turn = 0;
   IW.on('torpedoHit', s => { const M = IW.mission; if (G && s === G.carrier && M.def && M.def.id === 'scramble') { M.flags.torpHit = 1; M.say('Resolute', 'Torpedo hit! We\'re still making way.'); } });
@@ -55,7 +55,7 @@
         const n = ++F.wave, w = plan(n), skill = 1 + Math.min(0.4, n * 0.03), tag = 'w' + n, hull = cv.hp, R = U.newRaid(), mine = ++turn, a = Math.random() * Math.PI * 2, raid = (kind, count, ang, d, alt, esc) => { const p = at(ang, d, alt); return U.raid({ pos: p, dir: cv.pos.clone().sub(p).setY(0).normalize(), count, kind, role: kind, alt, target: cv, tag, escort: esc, escortTag: tag, wave: n, skill, raid: R }); };
         M.row = better(IW.TUNING.diff[M.diff], n); const t0 = M.time, js = [];
         // the fighters fly in front of the bombers they came with, or by themselves where there are none
-        if (w.d) raid('dive', w.d, a, 7500, 2300, w.t ? 0 : w.f);
+        R.cost = COST; if (w.d) raid('dive', w.d, a, 7500, 1600, w.t ? 0 : w.f);
         if (w.t) raid('torpedo', w.t, a + (w.d ? 2.4 : 0), 7500, 500, w.f);
         if (!w.d && !w.t) M.bandits({ n: w.f, pos: at(a, 6500, 1300), toward: P.pos, tag, skill, raid: R });
         if (w.j) js.push(...M.bandits({ n: w.j, kind: 'ejet', pos: at(a + 1.2, 8500, 1700), toward: P.pos, tag, skill, raid: R }));

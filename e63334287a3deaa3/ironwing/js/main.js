@@ -57,13 +57,13 @@
     let data = null; ending = null;
     if (cp && fromSave && IW.save.cp && IW.save.cp.mission === id) { data = IW.save.cp.data; M.setDiff(IW.save.cp.diff); }
     else if (cp && M.cpData && M.def === def) { data = M.cpData; }
-    else { M.setDiff(IW.save.diff | 0); cp = 0; }
+    else { M.setDiff(IW.save.diff | 0); cp = 0; if (o && o.air) data = { air: true }; }
     if (!cp) { const c = IW.save.cp; if (c && c.mission === id) { IW.save.cp = null; IW.persist(); } }
     M.load(def, cp || 0, data);
     await stage('Starting engines…');
     IW.camera.frame(1 / 60); W.frame(0, P.render); IW.fx.warm(); W.warmShaders();
     await L.done();
-    if (!def.endless) IW.save.last = id; IW.persist();
+    if (!def.endless && !def.daily) IW.save.last = id; IW.persist();
     // the opening film: the first time a mission is started from its beginning, or when asked for (Watch the film)
     const film = !cp && IW.cine.wanted(def, o && o.film);
     if (film) { UI.hideAll(); IW.input.clear(); acc = 0; state = 'film'; IW.cine.play(film, () => play()); }
@@ -75,7 +75,7 @@
     // no checkpoint: the briefing of the mission you are on (core.js picks it), or the flight plan once all are flown
     if (IW.missions.list.every(d => (IW.save.missions[d.id] || {}).done)) UI.campaign(); else UI.briefing(IW.missions.pick());
   };
-  app.retry = function (fromCp) { const d = M.def; if (!d) return UI.campaign(); app.start(d.id, fromCp ? M.cp : 0, false); };
+  app.retry = function (fromCp) { const d = M.def; if (!d) return UI.campaign(); app.start(d.id, fromCp ? M.cp : 0, false, { air: !fromCp && M.failed }); };      // (Restart after a failure begins in the air; Restart in the pause menu begins at the beginning)
   function play() {
     UI.hideAll(); IW.hud.reset(); IW.hud.show(true); IW.hud.objectives();
     state = 'play'; document.body.classList.add('playing'); IW.input.clear(); acc = 0; IW.touchUI.reset();
@@ -187,7 +187,7 @@
       IW, state: () => state,
       pauseLoop(on) { loopPaused = on; },
       step(n) { for (let i = 0; i < (n || 1); i++) { if (state !== 'play') break; simulate(STEP); } alpha = 1; },
-      render() { render(STEP); },
+      render(dt) { render(dt || STEP); },
       press(a, on) { IW.input.sim(a, on); },
       stick(x, y) { IW.input.stick.x = x; IW.input.stick.y = y; IW.input.stick.active = !!(x || y); },
       aim(x, y, z) { IW.camera.aim.set(x, y, z).normalize(); },
