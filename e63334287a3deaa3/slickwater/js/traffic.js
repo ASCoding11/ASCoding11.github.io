@@ -394,7 +394,7 @@
   function idle(c) {   // now and then a driver has something to do here
     if (c.task || c.p.kind === 1 || c.p.rank !== c.p.of - 1 || c.p.e.kind !== 'street' || c.fear > 0 || c.holds.length || c.give > 0) return; var s = c.s + 25 + c.sp * 3; if (s > c.p.stop - 16) return; var wide = c.p.of > 1 || edge(c, 1) + edge(c, -1) > 2.2; if (!wide) return;
     for (var i = 0; i < cars.length; i++) if (cars[i].task && Math.hypot(cars[i].x - c.x, cars[i].z - c.z) < 60) return;
-    if (c.cab && Math.random() < 0.05) pullover(c, s, rnd(6, 13), null, false); else if (c.van && Math.random() < (c.p.of > 1 ? 0.12 : 0.05)) pullover(c, s, c.p.of > 1 ? rnd(35, 80) : rnd(15, 35), null, true);   // (double-parked, hazards on; not for long where nobody gets past)
+    if (c.cab && Math.random() < 0.05) pullover(c, s, rnd(6, 13), null, false); else if (c.van && Math.random() < (c.p.of > 1 ? 0.35 : 0.06)) pullover(c, s, c.p.of > 1 ? rnd(35, 80) : rnd(15, 35), null, true);   // (double-parked, hazards on; not for long where nobody gets past)
   }
 
   // ------------------------------------------------------------------ moving, 60 times a second
