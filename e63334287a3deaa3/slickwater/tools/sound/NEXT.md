@@ -37,8 +37,8 @@ Room left: next to none, 34.95 MB of 35 is used. Something has to shrink before 
 
 - `js/nearsound.js`: what belongs to one thing within a few steps (car doors through `RP.Board`, riders, dogs, gasps) and the one thing in a room that never stops (`own` in `KNOWN`: the clock of Grand Central, the book train, dryers, a clock on the mantel).
 - **A new room** needs a line in `KNOWN` (`js/citysound.js`) by its id: echo, beds, small sounds. `tests/rooms-sound.js` goes through every room and says which has none. `A.indoor` is true whenever `RP.Rooms.here` is: until December 24 it wasn't, and every room sounded like the open street.
-- `js/signature.js`: what tells one place from the next, played in code (guitar, erhu, cleaver, sewing machines, piano, steel plates, crickets, ferry, dancers, fans, grating, cicadas). A new one is a piece in `PIECE`, a line in `HOW` and a line in `S.look`. `tests/signature.js`: in tune, no click, right place and hour.
-- `tests/ear.js` records thirteen places as they come out of the speakers while the game runs; `tools/sound/ear.py` compares two takes: how far one place is from another, against how far it is from itself. Below 1.5: can't be told apart. It says nothing about whether anybody likes it.
+- `js/signature.js`: what tells one place from the next, played in code (guitar, erhu, cleaver, sewing machines, piano, steel plates, crickets, ferry, dancers, fans, grating, cicadas, waves on piles, the Garden on a game night). A new one is a piece in `PIECE`, a line in `HOW` and a line in `S.look`. `tests/signature.js`: in tune, no click, right place and hour.
+- `tests/ear.js` records fifteen places as they come out of the speakers while the game runs; `tools/sound/ear.py` compares two takes: how far one place is from another, against how far it is from itself. Below 1.5: can't be told apart. It says nothing about whether anybody likes it.
 - Horns: `patient()` in `js/audio.js`. The traffic asks for a honk every few seconds for as long as a car is stuck; from one spot it is now heard after 4, 8, 16, 32 seconds.
 
 ## 2. By name, for other parts

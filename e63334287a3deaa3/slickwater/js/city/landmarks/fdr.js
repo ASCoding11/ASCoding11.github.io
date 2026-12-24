@@ -67,7 +67,11 @@
 
   L.add('fdrWall', { x: 1942, z: -1184, near: 0, local: true, shell: function (k) { barrier(k, LINE[0][0], END[0]); } });
   // the last house of Sutton Square stands on the deck: the hand-made one would come down to the road, the ordinary one begins at the deck (lift in worker.js)
-  L.list.forEach(function (o) { if (o.rows) o.rows.forEach(function (r, i) { if (r[0] === '16 Sutton Square') { o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); } }); });
+  // (the same with the bridges between two houses over 14th Street, Avenue D and 17th Street, which the City's list has as houses)
+  var HANG = ['16 Sutton Square', 'E 14 St 2527', 'E 14 St 2538', 'E 17 St 1508'];
+  function hang(o) { if (o.rows) for (var i = o.rows.length - 1; i >= 0; i--) if (HANG.indexOf(o.rows[i][0]) >= 0) { o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); } return !o.rows || o.rows.length > 0; }
+  L.list.forEach(hang); var add = L.add; L.add = function (id, o) { if (hang(o)) return add.apply(this, arguments); };   // (some lists of houses come after this file)
+  RP.City.cut('fdrStump', 1430, 5950, 3);   // a hut in the City's model as high as the elevated road near Old Slip: it stood through its lanes
   // the garden's trees: a tile's worth is planted with the tile
   var TREES = [], z, x, i, h = RP.Flora && RP.Flora.hash, kept = function (z) { return house(z) || house(z - 3) || house(z + 3) || z < -1045 && z > -1058; };
   if (h) for (z = END[0] + 5, i = 0; z < END[1] - 3; z += 8.5, i++) if (!kept(z) && Math.abs(z - STAIR) > 5) TREES.push([['cherry', 'locust', 'pear', 'elm'][Math.floor(h(z, 5, 1) * 4)], W(z) + 2.8 + (E(z) - W(z) - 8.4) * h(z, 3, 1), z + h(z, 4, 1) * 2, h(z, 7, 1) * 6, 4.6 + h(z, 9, 1) * 3.2]);
