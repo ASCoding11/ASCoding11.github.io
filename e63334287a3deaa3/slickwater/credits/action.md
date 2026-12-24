@@ -255,3 +255,12 @@ Frontline has little to gain from us in how it shoots. It is still the better on
 
 ## The first time, once more (`tests/first-check.js`, Medium, December 2026)
 Seven shaders were built in the middle of a fight. Two were the skid marks (made at the first skid; now made at the start: one word in `js/skids.js`), one the ring under a thing on the ground (`js/items.js`, one hidden ring from the start). What is left, two to four a run, are houses and street things that arrive while the test runs. The test now also says which part of the city a shader belongs to.
+
+## Held down, and taken elsewhere (`tests/thumb-fights.js`, `tests/jump-check.js`, December 2026)
+**A guard held down for good.** Every near miss makes a guard duck again, so whoever kept firing at the same van held the last one behind it for ever and nothing came of it. After five seconds held down a guard now breaks out to other cover, closer and never further off; the last one alone comes round your side (`js/ai.js`, `pinT`, `press`). By thumb on Low, 8 fights with three guards at each of four places: before 15 of 32 won, 7 lost, 10 without a winner in 45 s; now 19, 4 and 9. That is a little better and may be chance. On Medium, 5 at each of three places: 11 of 15 won, 3 lost, 1 without a winner.
+
+**Taken elsewhere while aiming from cover.** Whoever was aiming from cover when the game put them down somewhere else (a ride by phone, the other lead, a jump in the story) was pulled back to the old cover a moment later, 3 km across the city. `RP.Player.loose(p)` lets go of everything first; `Game.go` calls it. `tests/jump-check.js` fails without it and passes with it.
+
+**What earlier thumb results are worth.** Until now the test itself had three faults: on the High Line it fought in the street below, it began before the walking grid was ready, and the bug above left the "Washington Square" fights in Times Square. It also never turned round to whoever was hitting it. All four are mended; thumb results from before this section don't count for those places.
+
+**Still open.** On the High Line round -877,1650 there is nothing to hide behind: railings along the sides, benches 40 cm high. Guards stand in the open there because there is nothing else.
