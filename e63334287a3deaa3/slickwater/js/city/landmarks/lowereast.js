@@ -52,6 +52,12 @@
   Object.keys(TRADE).forEach(function (n) {
     var q = TRADE[n], a = n + ' Bowery', o = { c: q[1], name: q[0], aw: q[2] || null, lamps: !!q[3], pots: !q[3] }; V.NAMED[a] = o; (E.FIX[a] = E.FIX[a] || {}).shops = [o];
   });
+  // The old trades east of Allen Street. Known for that very house: pickles from the barrel at 49 Essex, candy at 108 Rivington, knishes at 137 East Houston, underwear and robes at 73 Orchard Street. The others only for the street
+  // (leather and suits on Orchard, linens on Grand, hats, prayer books on Essex): the house and all the names are ours. [name, colour, awning, what stands on the sidewalk]
+  var OLD = { '49 Essex': ['SOUR POWER PICKLES', 'green', 'Green', 'barrels'], '108 Rivington': ['PENNYWEIGHT CANDY', 'red', 'Red'], '137 East Houston': ['HOT KNISHES', 'cream', 'Wine'], '73 Orchard': ['ROBES & UNDERWEAR', 'white', 'Navy'],
+    '155 Orchard': ['LEATHER BY THE POUND', 'black', null, 'rack'], '161 Orchard': ['LEATHER JACKETS', 'red', 'Red', 'rack'], '131 Orchard': ['HALF PRICE SUITS', 'blue', 'Navy', 'rack'], '146 Orchard': ['TAILOR UPSTAIRS & DOWN', 'green'], '99 Orchard': ['TAILOR ALTERATIONS', 'yellow', 'Yellow'], '122 Orchard': ['HATS HATS HATS', 'black'],
+    '295 Grand': ['LINENS & TOWELS', 'blue', 'Navy'], '302 Grand': ['LINEN BARGAINS', 'yellow', 'Yellow'], '325 Grand': ['BIALYS HOT ALL NIGHT', 'cream'], '45 Essex': ['HOLY BOOKS & SCROLLS', 'blue'], '25 Essex': ['CAPS & HATTER', 'green', 'Green'] };
+  Object.keys(OLD).forEach(function (a) { var q = OLD[a], o = { c: q[1], name: q[0], aw: q[2] || null }; if (q[3]) o[q[3]] = true; V.NAMED[a] = o; (E.FIX[a] = E.FIX[a] || {}).shops = [o]; });
   // Temple houses: old tenements whose street floor is a hall of worship. Which houses: the owners' names in the City's lots (PLUTO). The names on them are ours. [name, kind: 0 red columns under a tiled roof, 1 a shop made over; colours of a 1]
   E.TEMPLES = { '214 Centre': ['STILL WATER BUDDHIST HALL', 0], '158 Henry': ['CLEAR MOON TEMPLE', 0], '99 Madison': ['GOOD SEED BUDDHIST HALL', 1, 'yellow'], '7 East Broadway': ['OCEAN OF KINDNESS TEMPLE', 1, 'red'],
     '48 East Broadway': ['HALL OF THANKS', 0], '54 East Broadway': ['QUIET BELL TEMPLE', 1, 'red'], '56 East Broadway': ['QUIET BELL TEMPLE', 0], '83 Division': ['EAST GATE BUDDHIST HALL', 0], '20 Eldridge': ['THOUSAND LAMPS TEMPLE', 0], '9 Allen': ['JADE CLOUD TEMPLE', 1, 'yellow'],
@@ -183,7 +189,7 @@
   function ground(k, r, o, f, near) {   // a house without a shop: a step or two up to the door, windows behind bars
     var l = f.len, g = o.g, n = Math.max(1, Math.min(f.n, Math.round(l / 1.9))), e = f.e, bw = (l - 2 * e) / n, di = f.main ? (o.t === 'town' ? n - 1 : n >> 1) : -1, s = o.h % 3 ? 'leBase' : 'leBaseB', x = e + (di + 0.5) * bw, up = f.main ? 0.5 : 0; if (o.t === 'loft' || o.t === 'town') s = o.c + 'W'; var P = s === o.c + 'W' ? o.P : s + 'P';
     if (o.X.temple && f.main) { E.temple(k, l, g, o.X.temple, near); return; }
-    if (o.X.shops && f.main) { var Q = o.X.shops; Q.forEach(function (q, i) { V.shop(k, l * i / Q.length + 0.12, l * (i + 1) / Q.length - 0.12, g, q, near); if (q.lamps || q.pots) V.wares(k, l * i / Q.length + 0.12, l * (i + 1) / Q.length - 0.12, g, q, near); if (!near) k.wall(l * i / Q.length + 0.12, 0, l * i / Q.length - (i ? 0.12 : 0), 0, 0, g, o.P); }); if (!near) k.wall(l, 0, l - 0.12, 0, 0, g, o.P); return; }
+    if (o.X.shops && f.main) { var Q = o.X.shops; Q.forEach(function (q, i) { V.shop(k, l * i / Q.length + 0.12, l * (i + 1) / Q.length - 0.12, g, q, near); if (q.lamps || q.pots || q.barrels || q.rack) V.wares(k, l * i / Q.length + 0.12, l * (i + 1) / Q.length - 0.12, g, q, near); if (!near) k.wall(l * i / Q.length + 0.12, 0, l * i / Q.length - (i ? 0.12 : 0), 0, 0, g, o.P); }); if (!near) k.wall(l, 0, l - 0.12, 0, 0, g, o.P); return; }
     if (!near) {
       if (di < 0) { k.wall(l, 0, 0, 0, 0, g, s, { n: n, e: e, fl: 1 }); return; } k.wall(e, 0, 0, 0, 0, g, P); k.wall(l, 0, l - e, 0, 0, g, P); if (di) k.wall(e + di * bw, 0, e, 0, 0, g, s, { n: di, e: 0, fl: 1 }); if (di < n - 1) k.wall(l - e, 0, e + (di + 1) * bw, 0, 0, g, s, { n: n - 1 - di, e: 0, fl: 1 }); k.wall(x + bw / 2, 0, x - bw / 2, 0, 0, g, P);
       k.quad([x - 0.55, up, 0.03], [x + 0.55, up, 0.03], [x + 0.55, up + 2.3, 0.03], [x - 0.55, up + 2.3, 0.03], 'vDoor'); for (var i = 0; i < 3; i++) { V.slab(k, x - 0.9, x + 0.9, 0.15, 0.15 + up * (3 - i) / 3 * 0.72, 0.3 + i * 0.3, 'leStone'); } return;
@@ -232,6 +238,8 @@
 
   // houses of the older rows (V.rows) that stood too high or too low for the laser scan: ours are in the list instead, so they come out there
   (function () {
+    // (two corner houses there had a bare wall on their other street: Broome and Prince)
+    V.ROWS.forEach(function (G) { G.forEach(function (r) { if (r[0] === 'Bowery lamps 4111' && r[12].length === 1) r[12] = [1, 0, 15]; else if (r[0] === 'Bowery kitchens 3758' && r[12].length === 3) r[12] = r[12].concat(4, 3); }); });
     var hit = [], drop = function (o) { L.list.splice(L.list.indexOf(o), 1); delete L.by[o.id]; };
     (E.TAKE || []).forEach(function (q) { L.list.some(function (o) { if (!/^rows\d/.test(o.id) || !o.rows) return false; for (var i = 0; i < o.rows.length; i++) if (Math.hypot(o.rows[i][1] - q[0], o.rows[i][2] - q[1]) < 1) { o.rows.splice(i, 1); if (hit.indexOf(o) < 0) hit.push(o); return true; } return false; }); });
     hit.forEach(drop); V.rows(hit.map(function (o) { return o.rows; }).filter(function (G) { return G.length; }), 'rowsb');      // (the rest of each row, made anew)

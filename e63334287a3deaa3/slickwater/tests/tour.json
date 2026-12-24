@@ -603,5 +603,7 @@
 {"area": "eastside", "name": "Park Avenue South from 32nd Street", "at": [887, 1.7, 1048, 165, 10]},
 {"area": "eastside", "name": "Madison Avenue from 27th Street", "at": [731, 1.7, 1440, 15, 10]},
 {"area": "eastside", "name": "29th Street west of Park Avenue South", "at": [870, 1.7, 1277, 275, 8]},
+{"area": "lowereast", "name": "The New Museum and its second building", "at": [1346, 2, 3776, 78, 30]},
+{"area": "lowereast", "name": "Pickles from the barrel, Essex Street", "at": [1951.7, 1.7, 4176.6, -87, 4]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
