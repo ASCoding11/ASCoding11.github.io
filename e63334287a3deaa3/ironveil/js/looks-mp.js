@@ -7,17 +7,12 @@
      only make a player easier to see. Name colours, radar and hits come from the side, never from what is worn.
 
    ONLINE. A player's node carries `ck`, three base-36 characters: outfit, card and emblem, each the item's `no`
-   (0 = none), sent only when something is worn. Older pages ignore it; here anything malformed or unknown is the plain look.
-
-   Earned looks count this browser's finished matches (localStorage 'ironveil:mptally', kept by mp.js's over()): m matches,
-   w wins, k fights won, h of them by a headshot, a and b matches won for Able and for Baker. */
+   (0 = none), sent only when something is worn. Older pages ignore it; here anything malformed or unknown is the plain look. */
 (function () {
   'use strict';
   const MO = window.MO, PI = Math.PI, L = MO.looks; if (!L || !L.ITEMS) return;
   L.SLOTS.unshift(['outfit', 'Outfits'], ['card', 'Calling cards'], ['emblem', 'Emblems']);
-  const add = L.add, star = L.star, C = 'common', U = 'uncommon', R = 'rare', E = 'epic', G = 'legendary', EN = 'earned';
-  const tally = () => { try { const t = JSON.parse(localStorage.getItem('ironveil:mptally') || '{}'); return t && typeof t === 'object' ? t : {}; } catch (e) { return {}; } };
-  const tot = (k, n) => [Math.min(n, Math.max(0, tally()[k] | 0)), n];
+  const add = L.add, star = L.star, C = 'common', U = 'uncommon', R = 'rare', E = 'epic', G = 'legendary';
 
   /* ------------------------------------------------------------------ outfits (Warzone). Laid over a plain kit of the side he is on
      (gear.js: KITS), as [on ours, on theirs]: only colours and what is on the face, never the uniform, the helmet's shape or
@@ -79,7 +74,7 @@
     ['Dawn Courier', R, 'Sand-coloured kit, a yellow scarf and amber goggles.', 'courier'],
     ['Steel Helm Veteran', E, 'A bare steel helmet, grey webbing and a dark red scarf.', 'steel'],
     ['Sunburst Commander', G, 'A gold helmet, cream webbing with gold fittings and a white scarf.', 'sunburst']], 1);
-  add('warzone', 'outfit', [['Hamlet Guard', EN, 'An orange scarf, moss-green helmet cover and tan leather.', () => tot('w', 25), 'Win 25 matches.', 'hamlet']], 20);
+  add('warzone', 'outfit', [['Hamlet Guard', R, 'An orange scarf, moss-green helmet cover and tan leather.', 'hamlet']], 20);
   add('warzone', 'card', [
     ['Paper Map', C, 'A creased map with the way in marked in red.', 'map'],
     ['Canvas Stripe', C, 'Stitched tent canvas with painted stripes.', 'canvas'],
@@ -90,9 +85,9 @@
     ['Silver Wings', E, 'Silver wings round a gold star.', 'wings'],
     ['Golden Laurel', G, 'A gold laurel and star on black.', 'laurel']], 1);
   add('warzone', 'card', [
-    ['Crossroads', EN, 'The signpost in the middle of the hamlet.', () => tot('m', 20), 'Finish 20 matches.', 'crossroads'],
-    ['Long Night', EN, 'Parachutes coming down past the moon.', () => tot('w', 10), 'Win 10 matches.', 'longnight'],
-    ['Iron Ring', EN, 'A hot iron ring on dark plate.', () => tot('k', 250), 'Win 250 fights.', 'ironring']], 20);
+    ['Crossroads', U, 'The signpost in the middle of the hamlet.', 'crossroads'],
+    ['Long Night', R, 'Parachutes coming down past the moon.', 'longnight'],
+    ['Iron Ring', E, 'A hot iron ring on dark plate.', 'ironring']], 20);
   add('warzone', 'emblem', [
     ['Plain Star', C, 'A white star on olive.', 'star'],
     ['Compass', C, 'A compass rose with a red north.', 'compass'],
@@ -102,9 +97,9 @@
     ['Silver Lantern', E, 'A silver lantern, lit.', 'lantern'],
     ['Golden Sunburst', G, 'A gold sun with a star in it.', 'sunburst']], 1);
   add('warzone', 'emblem', [
-    ['Able and Baker', EN, 'Two stars, one for each side.', () => { const t = tally(); return [Math.min(5, t.a | 0) + Math.min(5, t.b | 0), 10]; }, 'Win five matches for Able and five for Baker.', 'pair'],
-    ['Steady Hand', EN, 'A gold target with a red middle.', () => tot('h', 50), 'Win 50 fights with a headshot.', 'marksman'],
-    ['Fifty Wins', EN, 'A laurel round the number 50.', () => tot('w', 50), 'Win 50 matches.', 'fifty']], 20);
+    ['Able and Baker', U, 'Two stars, one for each side.', 'pair'],
+    ['Steady Hand', E, 'A gold target with a red middle.', 'marksman'],
+    ['Fifty Wins', G, 'A laurel round the number 50.', 'fifty', 1]], 20);
 
   /* ------------------------------------------------------------------ the wire (Warzone): outfit, card, emblem */
   const WIRE = ['outfit', 'card', 'emblem'];

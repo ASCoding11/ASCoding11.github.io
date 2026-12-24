@@ -46,7 +46,7 @@
       const a = p.n[0], b = p.n[1], o = p.o; if (a && b) continue;      // (both sides are in it: nothing moves until one is out)
       if (a || b) { const to = a ? -1 : 1, v = dt / TH.take * (1 + TH.more * (Math.min(a + b, 3) - 1)) * (H.held(a ? 0 : 1) ? 1 : TH.none); p.c = clamp(p.c + to * v, -1, 1); }
       else { const home = o < 0 ? 0 : o ? 1 : -1, v = dt / TH.back; p.c += clamp(home - p.c, -v, v); }
-      if (p.o === 0 && p.c >= 0 || p.o === 1 && p.c <= 0) p.o = -1; if (p.c <= -0.999) p.o = 0; else if (p.c >= 0.999) p.o = 1; if (p.o !== o) turned = true; }
+      if (p.o === 0 && p.c >= 0 || p.o === 1 && p.c <= 0) p.o = -1; if (p.c <= -0.999) p.o = 0; else if (p.c >= 0.999) p.o = 1; if (p.o !== o) { turned = true; if (o >= 0) lost[o][p.i] = MO.time; } }
     const r = X.round(), k = Math.floor((Net.now() - r.t0) / 1000 / TH.every); if (tick < 0) tick = k;      // (a judge who has just taken over begins from now)
     if (k > tick) { const n = Math.min(3, k - tick); tick = k; X.points([H.held(0) * n, H.held(1) * n]); }
     const now = performance.now(); if (turned || now - sentAt > TH.send) { sentAt = now; seenC = Math.round(Net.now()); Net.upd({ pl: H.pts.map((p) => [p.o, r2(p.c)]), plc: seenC }); }
@@ -55,10 +55,19 @@
   H.take = (L, t) => { if (!on() || !(t > seenC)) return; seenC = t; H.pts.forEach((p, i) => { const q = L[i]; if (!Array.isArray(q)) return; p.o = q[0] === 0 || q[0] === 1 ? q[0] : -1; p.c = clamp(+q[1] || 0, -1, 1); }); };
 
   /* where a bot goes when nobody is in sight (bots.js plan): to the place its side needs most, not too far; and it stays in one until it is taken */
+  /* a place nobody holds and none of his side is going to is taken by the nearest of them who isn't busy taking one (place A at the hamlet stood empty for up to
+     two minutes). By level (bots.js B.ways), for the side with no people in it: `alone`, never two of them to the same place;
+     `pairs`, two go together; `back`, they come back for one just lost. */
+  H.empty = () => H.pts.some((p) => p.o < 0 && !p.n[0] && !p.n[1]);
+  H.pull = (b) => { const p = b.goal >= 0 && H.pts[b.goal]; if (!p || p.o >= 0 || p.n[0] || p.n[1]) return null; const x = p.x - b.x, z = p.z - b.z, l = Math.hypot(x, z) || 1; return { x: x / l, z: z / l }; };
+  const lost = [[-1e9, -1e9, -1e9], [-1e9, -1e9, -1e9]];
   H.goal = (b, mates) => {
-    const inside = (p) => Math.hypot(b.x - p.x, b.z - p.z) < TH.r, full = (p) => p.o === b.tm && Math.abs(p.c) > 0.98; let best = null, bs = 1e9; const behind = H.held(b.tm) < H.held(1 - b.tm);      // (the side with fewer goes for one of them together, and the other spreads out: one at a time against men who are waiting is how a match runs away)
-    for (const p of H.pts) { if (inside(p) && !full(p)) { best = p; break; }
-      let s = Math.hypot(b.x - p.x, b.z - p.z) + Math.random() * 18; if (full(p)) s += 40; else if (p.o === b.tm) s -= 25; for (const m of mates) if (m !== b && m.up && m.tm === b.tm && m.goal === p.i) s += behind ? -14 : 24; if (s < bs) { bs = s; best = p; } }
+    const inside = (p, m) => Math.hypot((m || b).x - p.x, (m || b).z - p.z) < TH.r, full = (p, t) => p.o === (t === undefined ? b.tm : t) && Math.abs(p.c) > 0.98; let best = null, bs = 1e9; const behind = H.held(b.tm) < H.held(1 - b.tm);      // (the side with fewer goes for one of them together, and the other spreads out: one at a time against men who are waiting is how a match runs away)
+    const Y = MP.bots.ways(b), M = mates.filter((m) => m !== b && m.up && m.tm === b.tm), busy = (m) => m.goal >= 0 && !full(H.pts[m.goal]) || H.pts.some((p) => inside(p, m) && !full(p)), to = (p) => M.filter((m) => m.goal === p.i).length;
+    best = H.pts.find((p) => inside(p) && !full(p)) || null;
+    if (!best) { let d0 = 1e9; for (const p of H.pts) { if (p.o >= 0 || p.n[b.tm]) continue; const d = Math.hypot(b.x - p.x, b.z - p.z), far = (m) => Math.hypot(m.x - p.x, m.z - p.z); if (d < d0 && !M.some((m) => !m.foe && (m.goal === p.i ? far(m) < d + 12 : !busy(m) && far(m) < d))) { d0 = d; best = p; } } }      // (one on his way there counts only while he is nearer and not in a fight)
+    if (!best) { for (const p of H.pts) { const n = to(p); if (Y.alone && n && !full(p) && best && H.held(b.tm)) continue; let s = Math.hypot(b.x - p.x, b.z - p.z) + Math.random() * 18; if (full(p)) s += 40; else if (p.o === b.tm) s -= 25; if (Y.back && !full(p) && MO.time - lost[b.tm][p.i] < Y.back) s -= 30;
+        s += Y.pairs && !full(p) ? (n === 1 ? -30 : n > 1 ? 24 * (n - 1) : 0) : n * (behind ? -14 : 24); if (s < bs) { bs = s; best = p; } } }
     b.goal = best.i; for (let i = 0; i < 8; i++) { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * TH.r * 0.75, x = best.x + Math.cos(a) * r, z = best.z + Math.sin(a) * r; if (MO.phys.walkable(x, z)) return { x: x, z: z }; }
     return { x: best.x, z: best.z };
   };
