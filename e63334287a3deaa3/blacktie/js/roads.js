@@ -561,7 +561,7 @@
       g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(nrm), 3, true));
       g.setAttribute('aCol', new T.BufferAttribute(new Uint8Array(colA), 4, true));
       g.setIndex(idx); g.computeBoundingSphere();
-      var lid = new T.Mesh(g, RP.mat.land); lid.receiveShadow = true; lid.castShadow = true; lid.layers.enable(1); lid.matrixAutoUpdate = false; lid.visible = false;
+      var lid = new T.Mesh(g, RP.mat.land); lid.receiveShadow = true; lid.castShadow = true; lid.matrixAutoUpdate = false; lid.visible = false;
       RP.R.scene.add(lid); var ch = B.chunkAt(cx, cz); (ch.extra = ch.extra || []).push(lid);
       var nb = Math.max(1, Math.round(Ln / 6));
       for (q = 0; q < nb; q++) {

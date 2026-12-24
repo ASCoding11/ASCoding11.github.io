@@ -512,7 +512,7 @@
           '    if (vFx.z < 0.1) { vec2 ce = floor(vPuv * ' + (low ? '1024.0' : '2048.0') + ' * exp2(-ceil(mp))); diffuseColor.a = step(mix(0.4, 0.1 + 0.8 * fract(52.9829189 * fract(dot(ce, vec2(0.06711056, 0.00583715)))), min(1.0, mp * 0.5)), lf.a); } }',
           // a card seen nearly edge on shows nothing: it would be a blade sticking out of the crown
           '  if (pK < 0.5 && vFx.z > 0.2) { vec3 gn = cross(dFdx(vViewPosition), dFdy(vViewPosition)); diffuseColor.a *= smoothstep(0.1, 0.34, abs(dot(gn, vViewPosition)) / max(1e-12, length(gn) * length(vViewPosition))); }',
-          '  diffuseColor.rgb *= lf.rgb * vPcol;',
+          '  diffuseColor.rgb *= lf.rgb * vPcol' + (low ? ' * 0.8' : '') + ';',   // (on Low the leaves of a crown don't shade each other: no sharp shadows, no contact shading)
           '  #ifdef PLANT_N', '  pT = (textureGrad(tLeafN, vPuv, pX, pY).xy * 2.0 - 1.0) * 0.8;', '  #endif',
           '} else if (pK < 3.5 || pK > 4.5) {',
           '  vec3 bu = vec3(vPuv, pK < 2.5 ? SCAN_bark : pK < 3.5 ? SCAN_palmbark : SCAN_pinebark); vec4 bk = textureGrad(uSA, bu, pX, pY);',
@@ -540,7 +540,7 @@
           '#endif'
         ].join('\n'));
     };
-    m.customProgramCacheKey = function () { return 'plant5' + (low ? 'L' : ''); };
+    m.customProgramCacheKey = function () { return 'plant6' + (low ? 'L' : ''); };
     var d = F.depth = new T.MeshDepthMaterial({ side: T.DoubleSide });
     d.onBeforeCompile = function (sh) {
       sh.uniforms.uWind = RP.windU; sh.uniforms.tLeaf = uA;
@@ -600,18 +600,17 @@
       for (j = 0; j < 4; j++) { if (g.T[j] === (j ? g.T[j - 1] : 0)) { g.mesh.push(null); continue; }   // (a level that is never used)
          g.mesh.push(instanced(MODEL[kind](j), false, K[4] && K[4]())); }
       if (shadow && K[3] >= 0) { g.sh = instanced(g.mesh[K[3]].geometry, true, K[4] && K[4]()); g.sh.castShadow = true; }
-      if (R.q.wide && /tree|bush|face|stone/.test(K[0])) { g.wd = instanced(g.mesh[3].geometry, true, K[4] && K[4]()); g.wd.castShadow = true; g.wd.layers.set(1); }   // the sun's wide map
     });
     cells.forEach(function (c) { c.r = Math.sqrt(CS * CS / 2 + (c.y1 - c.y0) * (c.y1 - c.y0) / 4) + 2; c.cx = c.x0 + CS / 2; c.cy = (c.y0 + c.y1) / 2; c.cz = c.z0 + CS / 2; });
     Q = {}; ready = true; S.x = 1e9;
   };
   function nothing(r, s, c, g, m) { this._n = this.count; this.count = 0; }
   function again() { this.count = this._n; }
-  function instanced(geo, shadowOnly, mat) {
+  function instanced(geo, shadowOnly, mat, scene) {
     var m = new T.InstancedMesh(geo, mat || F.mat, 32); m.instanceMatrix.setUsage(T.DynamicDrawUsage); m.instanceColor = new T.InstancedBufferAttribute(new Float32Array(32 * 3), 3); m.instanceColor.setUsage(T.DynamicDrawUsage);
-    m.frustumCulled = false; m.matrixAutoUpdate = false; m.castShadow = false; m.receiveShadow = !shadowOnly && (RP.R.q.shadow > 0 || !!RP.R.q.wide); m.count = 0; m.visible = false; m.userData.cap = 32; if (mat) m.renderOrder = -1; else m.customDepthMaterial = F.depth;   // (rocks hide much of what is behind them: drawn before the plants and the ground's colours, see sent)
+    m.frustumCulled = false; m.matrixAutoUpdate = false; m.castShadow = false; m.receiveShadow = !shadowOnly && RP.R.q.shadow > 0; m.count = 0; m.visible = false; m.userData.cap = 32; if (mat) m.renderOrder = -1; else m.customDepthMaterial = F.depth;   // (rocks hide much of what is behind them: drawn before the plants and the ground's colours, see sent)
     if (shadowOnly) { m.onBeforeRender = nothing; m.onAfterRender = again; }   // drawn into the shadow map only
-    RP.R.scene.add(m); return m;
+    (scene || RP.R.scene).add(m); return m;
   }
   function room(m, n) {
     if (n <= m.userData.cap) return;
@@ -699,17 +698,24 @@
     for (i = 0; i < G.length; i++) { g = G[i]; if (g.sh) { room(g.sh, g.scnt); sent(g.sh, g.scnt); g.scnt = 0; } }
     for (i = 0; i < pn; i += 2) { g = G[pick[i + 1]]; write(g, pick[i], g.sh, g.scnt++); }
   };
-  // the sun's wide shadow map moves (R.followSun): list what stands in it. ax, ay: its axes, a, b its middle along them, X, Y half its sides
-  F.wideSun = function (ax, ay, a, b, X, Y) {
-    if (!ready) return;
-    var i, h, j, c, g, r, n = 0; pn = 0;
+  // What throws shadows into the sun's map (sunmap.js): trees, bushes and rocks in their coarsest shape, rocks in the material `solid`.
+  // F.cast lists those whose shadow touches the square x0..x1, z0..z1 of it (K = kx, kz, m metres to a dot)
+  F.casters = function (scene, solid) {
+    G.forEach(function (g) {
+      var K = KIND[g.kind], m = g.mesh.filter(Boolean).pop(); if (!m || !/tree|bush|face|stone/.test(K[0])) return;
+      g.wd = instanced(m.geometry, false, K[4] ? solid : F.depth, scene);
+    });
+  };
+  F.cast = function (x0, z0, x1, z1, kx, kz, m) {
+    var i, h, j, c, g, r, y, e, sx = Math.sqrt(1 + kx * kx), sz = Math.sqrt(1 + kz * kz), least = Math.max(0.8, m * 1.3); pn = 0;
     for (i = 0; i < G.length; i++) G[i].scnt = 0;
     for (i = 0; i < cells.length; i++) {
-      c = cells[i]; if (Math.abs(c.cx * ax.x + c.cz * ax.z - a) > X + c.r || Math.abs(c.cx * ay.x + c.cy * ay.y + c.cz * ay.z - b) > Y + c.r) continue;
+      c = cells[i]; if (c.x0 - 6 - Math.max(kx * c.y0, kx * c.y1) > x1 || c.x0 + CS + 6 - Math.min(kx * c.y0, kx * c.y1) < x0 || c.z0 - 6 - Math.max(kz * c.y0, kz * c.y1) > z1 || c.z0 + CS + 6 - Math.min(kz * c.y0, kz * c.y1) < z0) continue;
       for (h = 0; h < c.rg.length; h += 3) {
         g = G[c.rg[h]]; if (!g.wd) continue; r = g.r;
         for (j = c.rg[h + 1]; j < c.rg[h + 2]; j++) {
-          if (g.rad * g.k[j] < 0.8) continue;   // too small to throw a shadow it can show
+          e = g.rad * g.k[j]; if (e < least) continue;   // too small to throw a shadow it can show
+          y = r[j * 6 + 1] + g.cy * r[j * 6 + 5]; if (r[j * 6] - kx * y - e * sx > x1 || r[j * 6] - kx * y + e * sx < x0 || r[j * 6 + 2] - kz * y - e * sz > z1 || r[j * 6 + 2] - kz * y + e * sz < z0) continue;
           if (pn + 2 > pick.length) { var np = new Int32Array(pick.length * 2); np.set(pick); pick = np; }
           pick[pn++] = j; pick[pn++] = c.rg[h]; g.scnt++;
         }
@@ -717,7 +723,7 @@
     }
     for (i = 0; i < G.length; i++) { g = G[i]; if (g.wd) { room(g.wd, g.scnt); sent(g.wd, g.scnt); g.scnt = 0; } }
     for (i = 0; i < pn; i += 2) { g = G[pick[i + 1]]; write(g, pick[i], g.wd, g.scnt++); }
-    F.wideN = pn / 2;
+    return pn / 2;
   };
   F.MODEL = MODEL; F.KIND = KIND;
 })();
