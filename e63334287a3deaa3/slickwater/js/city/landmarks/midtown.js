@@ -303,13 +303,13 @@
     }
   });
   // the low annex east of it, over the highway (1980), 8 m high: pale stone with one band of green glass under a flat roof, a lower wing towards the library (outline: the City's; its fronts simplified)
-  S('unAnx', { bay: 2.4, fh: 7.4, w: 2.2, h: 3.4, sill: 2.4, span: 0, n: 1, mw: 0.08, wall: '#c2bdb0' }, 'unGlass'); S('unAnxO', { fh: 2.7, h: 1.5, sill: 0.55 }, 'unAnx');
-  // (from x 1812.5 on it stands on columns: the highway's southbound lanes run through under it, x 1813.4 to 1822.6, and the northbound ones begin at 1828.5)
+  S('unAnx', { bay: 2.4, fh: 7.4, w: 2.2, h: 3.4, sill: 2.4, span: 0, n: 1, mw: 0.08, wall: '#c2bdb0' }, 'unGlass');
   L.add('unAnnex', { x: 1788, z: 207, near: 130, local: true, high: 9, cut: [[1780, 205.1, 2], [1756.5, 221.5, 2]], shell: function (k) {
-    var A = [1758.1, 201.4, 1783.7, 201.4, 1783.7, 190.8, 1812.5, 190.8, 1812.5, 221.5, 1758.1, 221.5], O = [1812.5, 190.8, 1830.1, 190.9, 1828.7, 221.6, 1812.5, 221.5], B = [1740.9, 201.4, 1758.1, 201.4, 1758.1, 221.5, 1740.9, 221.5];
-    k.prism(A, 0, 7.4, 'unAnx', { fl: 1, t: 0.4 }); k.prism(O, 4.7, 7.4, 'unAnxO', { fl: 1, t: 0.4 }); k.prism(O, 4.4, 4.7, 'marbleP', { plain: true, under: true }); [193.5, 206.2, 218.9].forEach(function (z) { k.box(1825.4, z, 0.8, 1.6, 0, 4.4, 'marbleP', { plain: true }); k.solid(1825.4, z, 0.4, 0.8, 0, 4.4); });
-    k.prism(L.grow([1758.1, 201.4, 1783.7, 201.4, 1783.7, 190.8, 1830.1, 190.9, 1828.7, 221.6, 1758.1, 221.5], 0.35), 7.4, 8.1, 'marbleP', { plain: true, top: 'gravel', under: true }); k.prism(B, 0, 4.2, 'marble', { plain: true }); k.prism(L.grow(B, 0.2), 4.2, 4.7, 'marbleP', { plain: true, top: 'gravel', under: true });
-    k.solid(1785.3, 211.5, 27.2, 10.1, 0, 8.1); k.solid(1798.1, 196.1, 14.4, 5.3, 0, 8.1); k.solid(1820.8, 206.2, 8.3, 15.3, 4.4, 8.1); k.solid(1749.5, 211.5, 8.6, 10.1, 0, 4.7); }, detail: function () { } });
+    var A = [1758.1, 201.4, 1783.7, 201.4, 1783.7, 190.8, 1830.1, 190.9, 1828.7, 221.6, 1758.1, 221.5], B = [1740.9, 201.4, 1758.1, 201.4, 1758.1, 221.5, 1740.9, 221.5];
+    // the drive runs through it: the southbound lanes between x 1812 and 1823.5, and the first of the northbound ones under its river end, on a wall between the two
+    k.prism([1758.1, 201.4, 1783.7, 201.4, 1783.7, 190.8, 1810.6, 190.85, 1810.6, 221.55, 1758.1, 221.5], 0, 7.4, 'unAnx', { fl: 1, t: 0.4 }); k.prism([1824.3, 190.9, 1825.3, 190.9, 1825.3, 221.6, 1824.3, 221.6], 0, 4.9, 'marbleP', { plain: true });
+    k.prism([1810.6, 190.85, 1830.1, 190.9, 1828.7, 221.6, 1810.6, 221.55], 4.9, 7.4, 'unAnx', { plain: true, under: true }); k.prism(L.grow(A, 0.35), 7.4, 8.1, 'marbleP', { plain: true, top: 'gravel', under: true }); k.prism(B, 0, 4.2, 'marble', { plain: true }); k.prism(L.grow(B, 0.2), 4.2, 4.7, 'marbleP', { plain: true, top: 'gravel', under: true });
+    k.solid(1784.3, 211.5, 26.2, 10.1, 0, 8.1); k.solid(1797.1, 196.1, 13.4, 5.3, 0, 8.1); k.solid(1824.8, 206.2, 0.5, 15.4, 0, 4.9); k.solid(1820.1, 206.2, 9.5, 15.4, 4.9, 8.1); k.solid(1749.5, 211.5, 8.6, 10.1, 0, 4.7); }, detail: function () { } });
   S('unGrand', { kind: 1, bay: 3.2, fh: 20, w: 2.6, h: 18, sill: 0.6, n: 1, dep: 0.5, px: 1, py: 8, fr: 0.08, span: 0, tex: 'stucco', wall: '#dcd7cb', mu: '#8d9690', bl: 0, lit: 2, e: 0.8, gl: '#cfe6dd' });
 
   // ------------------------------------------------------------------ Hale Meridian, 57th Street: ours by name; it stands for 111 West 57th (2021), 435 m on a foot 19 m wide.
