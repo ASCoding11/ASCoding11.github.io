@@ -57,6 +57,10 @@ direct shot.JPG", "Bryant Park Grill 2025.jpg", "Bryant Park NY.JPG". The carvin
 The High Line's planks and the governor's statue on Stuyvesant Square were compared with photographs on Wikimedia Commons, looked at only: "High Line, New York - High Line (New York City) - Tagzania - 1794500285878.jpg",
 "High Line, New York - High Line (New York City) - Tagzania - 1794500285796.jpg", "Peter Stuyvesant statue of Stuyvesant Square in Manhattan.JPG". Where he stands was read off the State's public air photographs of 2024; the figure is a simple shape of our own.
 
+East River Park: north of z 3490 its paths, courts, diamonds, track and fields were read off New York State's public air photographs of 2018 and 2024 (orthos.its.ny.gov); south of it paths and the field are from OpenStreetMap
+(ODbL, © OpenStreetMap contributors), and where the courts, the lawn and the amphitheater lie was read off the City's plan on a sign, "Public signage showing amenities open late 2025.jpg" on Wikimedia Commons. How they look: "East River Park td (2025-10-25)" 109 to 133 (Riverwalk, Amphitheater),
+"East River Park td (2025-11-21)" 016 to 067 (Delancey Street Basketball Courts), "East River Park td (2019-02-05)" 020 to 028 (Track and Field). Looked at only; no picture is in the game.
+
 No picture, map or 3D data of Google was used.
 
 Heights and places of Belvedere Castle's terrace, hall, block, towers and pavilion: measured in NOAA's laser scan of New York of 2017 (data set 9306, public domain). The East River walk at 53rd to 60th Street was compared with open photos by motocultrice on Panoramax (CC BY-SA 4.0), looked at only; none is in the game.
