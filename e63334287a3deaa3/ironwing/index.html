@@ -481,6 +481,7 @@ if (!window.IW_LOCKED) {
         <label for="sCtl" class="nt">Mouse flying</label><select id="sCtl" class="nt"><option value="aim">Mouse aim (plane follows the camera)</option><option value="direct">Direct (mouse moves the stick)</option></select>
         <label for="sSens" class="nt">Mouse speed</label><input id="sSens" class="nt" type="range" min="0.3" max="2.5" step="0.05">
         <label for="sInv"><span class="nt">Invert pitch (direct)</span><span class="ot">Invert the stick (up and down)</span></label><input id="sInv" type="checkbox">
+        <label for="sFull" class="ot">Full stick control (for loops and rolls)</label><input id="sFull" class="ot" type="checkbox">
         <label for="sAssist">Aim assist</label><input id="sAssist" type="range" min="0" max="1" step="0.05">
         <label for="sBright">Brightness</label><input id="sBright" type="range" min="0.7" max="1.4" step="0.02">
         <label for="sVol">Volume</label><input id="sVol" type="range" min="0" max="1" step="0.02">
@@ -513,7 +514,7 @@ if (!window.IW_LOCKED) {
         <span><kbd>Esc</kbd> <kbd>M</kbd></span><span>Pause / mute</span>
       </div>
       <div class="keys ot">
-        <span><b>Stick</b></span><span>Fly: pull it down to climb, push it up to dive, left and right to bank</span>
+        <span><b>Stick</b></span><span>Fly: left and right turn, down climbs, up dives. Let go and she flies level (Settings can switch to full stick control)</span>
         <span><b>THR</b></span><span>Throttle: slide it up for more power. All the way down on a deck brakes</span>
         <span><b>Fire</b></span><span>Guns: keep it held</span>
         <span><b>Bomb</b></span><span>Drop a bomb (the ring shows where it will land)</span>
@@ -524,7 +525,7 @@ if (!window.IW_LOCKED) {
         <span><b>II</b></span><span>Pause</span>
       </div>
       <p class="sub">Letters on the screen: F fighter, J jet, S scout, B bomber, D dive bomber, T torpedo bomber, DD destroyer, CA cruiser, CV carrier, AO tanker. A gold diamond is your objective, a double one the leader of a raid; a gold bracket is an aircraft your side has crippled and left to you.</p>
-      <p class="sub nt">On a phone: stick on the left to fly, throttle bar beside it, drag on the right to look. Hold Land and the aircraft lands by itself; Gear raises and lowers the wheels.</p>
+      <p class="sub nt">On a phone: stick on the left to turn, climb and dive, throttle bar beside it, drag on the right to look. Hold Land and the aircraft lands by itself; Gear raises and lowers the wheels.</p>
       </div>
       <div class="row"><button class="btn cta" data-go="back">Done</button></div>
     </div>

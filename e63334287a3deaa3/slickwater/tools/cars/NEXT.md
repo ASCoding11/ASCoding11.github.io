@@ -89,7 +89,6 @@ Mended:
 - Tyre marks and smoke in a slide, dust off the road (`js/skids.js`, `tests/cars-skids.js`).
 
 Still missing, worst first:
-- Wheels hardly ever spin at a start, so it leaves no marks; no marks in the rain is meant so.
 - Leaves close to the camera hide half the picture in narrow streets.
 
 ## 4. Wanted from other parts

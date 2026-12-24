@@ -111,16 +111,22 @@
     return (c.isBot ? 1 : 3) * (1 + Math.min(2, Math.max(0, stay - 30) / 45)) * (1 + 0.7 * Math.min(2, n));
   }
   A.lure = lure;
+  // On the wild side of the ring the fog is closing to, or in the middle of it (match.js: wild). Three dangers in four start
+  // there; the fourth goes wherever people are, so nobody can sit out a match on the quiet side.
+  A.isWild = (x, z, zn) => HK.Match.wild == null || Math.sin(HK.Match.wild) * (x - zn.nx) + Math.cos(HK.Match.wild) * (z - zn.nz) > 0;
   function choose(e) {
     if (e.kind === 'drop') return chooseDrop(e);
     const M = HK.Match, d = DEF[e.kind], zn = M.zoneAt(e.te), zs = M.zoneAt(e.ts), t = M.time();
     const R = e.kind === 'pack' ? d.r : Math.round(clamp(zn.r * 0.36, 22, d.r));
     let tot = 0, tg = null;
+    const wild = M.wild != null && Math.random() < 0.75;
     _w.length = 0;
-    for (const c of M.chars) if (c.alive && c.present) { const v = lure(c, t); _w.push(c, v); tot += v; }
+    for (const c of M.chars) if (c.alive && c.present) { const v = lure(c, t) * (wild && !A.isWild(c.pos.x, c.pos.z, zn) ? 0.02 : 1); _w.push(c, v); tot += v; }
     let k = Math.random() * tot;
     for (let i = 0; i < _w.length; i += 2) { k -= _w[i + 1]; if (k <= 0) { tg = _w[i]; break; } }
-    const tx = tg ? tg.pos.x : zn.x, tz = tg ? tg.pos.z : zn.z;
+    let tx = tg ? tg.pos.x : zn.x, tz = tg ? tg.pos.z : zn.z;
+    // (nobody over there just now: somewhere on that side all the same)
+    if (wild && !A.isWild(tx, tz, zn)) { const a = M.wild + (Math.random() - 0.5) * 2, d = zn.nr * (0.3 + Math.random() * 0.5); tx = zn.nx + Math.sin(a) * d; tz = zn.nz + Math.cos(a) * d; }
     if (e.kind === 'flood') return floodNear(tx, tz, zn, M);
     let x = tx, z = tz;
     if (e.kind === 'pack') {
@@ -160,7 +166,7 @@
       if (!dropOK(x, z)) continue;
       let near = 1e9;
       for (const c of M.chars) if (c.alive && c.present) near = Math.min(near, Math.hypot(c.pos.x - x, c.pos.z - z) * (c.isBot ? 1 : 0.8));
-      const sc = -Math.abs(near - 45) + Math.random() * 12;
+      const sc = -Math.abs(near - 45) + Math.random() * 12 - (A.isWild(x, z, zn) ? 0 : 400);      // (on the wild side)
       if (sc > bs) { bs = sc; best = { x, z }; }
     }
     if (!best) best = { x: zn.nx, z: zn.nz };

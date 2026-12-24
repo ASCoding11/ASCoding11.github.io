@@ -147,7 +147,7 @@
     RP.Alert.set(Math.min(4, 1 + Math.ceil(n / 2))); RP.HUD.objective('Hold the square', RP.t('Wave {n}: {m} of them', { n: n, m: m.men.length }));
   }
   job({
-    id: 'job-hold', kind: 'Stand', title: 'Hold the Square', where: 'Piazza Duomo, Amalfi', atmos: 'golden', more: true, lost: 'Overrun',
+    id: 'job-hold', kind: 'Stand', title: 'Hold the Square', where: 'Piazza Duomo, Amalfi', atmos: 'late', more: true, lost: 'Overrun',
     blurb: 'Halcyon wants the piazza back and will keep sending men until it has it. See how many waves you can hold. Armour, health and ammunition come between waves.',
     start: { x: -1, z: -24, y: 5, yaw: Math.PI }, alert: true, armour: 100, medals: [9, 6, 3],
     loadout: { corsa: 60, tern: 150, breaker: 30, frag: 3, smoke: 1, _start: 'tern' },

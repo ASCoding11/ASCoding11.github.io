@@ -494,7 +494,16 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
       <textarea id="sText" hidden spellcheck="false" aria-label="Save text"></textarea>
       <div class="row" id="sImpRow" hidden style="margin-top:6px"><button class="btn" id="sImpGo" type="button">Load this save</button><span class="note" id="sImpMsg" data-noi18n></span></div>
       <p class="sec">Start over</p>
-      <div class="row"><button class="btn red" id="sReset" type="button">Reset everything</button><span class="note" id="sResetMsg" data-noi18n></span></div>
+      <div id="sOld" data-noi18n></div>
+      <div class="row"><button class="btn red" id="sReset" type="button">Reset everything</button></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="wipe" hidden>
+    <div class="card" data-noi18n>
+      <div class="head"><h2 id="wpHead"></h2></div>
+      <div id="wpBody"></div>
+      <div class="row ask stay"><button class="btn" id="wpNo" type="button" data-no-ad-refresh></button><button class="btn red" id="wpYes" type="button" data-no-ad-refresh></button></div>
     </div>
   </div>
 </div>

@@ -5,18 +5,18 @@
  */
 (function () {
   'use strict';
-  var K = RP.Parks, T = THREE, Y = 0.15, D = 9, D2 = 15.5, POOLS = [[396.8, 5549.2, 451.8, 5604.2], [463.3, 5651.4, 519.2, 5707.4]], V = 6.5,   /* measured in the laser scan */  uT = { value: 0 }, mat = null, wat = null, IN = 0.62, TR = 0.86, lid = null, G = [];
+  var K = RP.Parks, T = THREE, Y = 0.15, D = 9, D2 = 15.5, POOLS = [[396.8, 5549.2, 451.8, 5604.2], [463.3, 5651.4, 519.2, 5707.4]], V = 6.5,   /* measured in the laser scan */  uT = { value: 0 }, wat = null, IN = 0.62, TR = 0.86, lid = null, G = [];
   var styles = K.styles; K.styles = function () { styles(); var S = RP.Landmarks.style; S('pkPool', { kind: 0, tex: 'stone', wall: '#1d1e20', rough: 0.4, jw: 1.5, jh: 0.75 }); S('pkVoid', { kind: 0, tex: 'stone', wall: '#060607', rough: 0.6, jw: 1.5, jh: 0.75 }); };
   function mid(q) { return [(q[0] + q[2]) / 2, (q[1] + q[3]) / 2]; }
   function rect(a, b, c, d) { return [a, b, c, b, c, d, a, d]; }
   POOLS.forEach(function (q) { var m = mid(q); G.push(['pit', -D, rect(q[0], q[1], q[2], m[1] - V)], ['pit', -D, rect(q[0], m[1] + V, q[2], q[3])], ['pit', -D, rect(q[0], m[1] - V, m[0] - V, m[1] + V)], ['pit', -D, rect(m[0] + V, m[1] - V, q[2], m[1] + V)]); });
   // falling water: sheets with threads running down them
-  function material() {
-    if (mat) return mat; mat = new T.MeshLambertMaterial({ color: 0xdfe8ec, blending: T.CustomBlending, blendSrc: T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor, depthWrite: false, side: T.DoubleSide }); var old = mat.onBeforeCompile;
+  var mats = {}; function material(gain) {   // gain: how thick the water is (1: the memorial's veil)
+    var mat = mats[gain]; if (mat) return mat; mat = mats[gain] = new T.MeshLambertMaterial({ color: 0xdfe8ec, blending: T.CustomBlending, blendSrc: T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor, depthWrite: false, side: T.DoubleSide }); var old = mat.onBeforeCompile;
     mat.onBeforeCompile = function (s, r) {
-      if (old) old.call(mat, s, r); s.uniforms.uFallT = uT; s.uniforms.uNight = RP.Facade.U.uNight; s.vertexShader = 'varying vec2 vFall;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vFall = uv;');
-      s.fragmentShader = 'uniform float uFallT; uniform float uNight; varying vec2 vFall;\nfloat fh(float n) { return fract(sin(n * 91.7) * 43758.5); }\nfloat fl(float x, float w, float k) { float i = floor(x * w), f = fract(x * w), s = fh(i + k); float y = sqrt(max(vFall.y, 0.0)) * 3.1 - uFallT * (1.5 + 0.5 * s) + s * 9.0; return smoothstep(0.5, 0.12, abs(f - 0.5)) * (0.45 + 0.55 * fh(floor(y * 2.3) + i * 3.7 + k)); }\n' +
-        s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n float fa = smoothstep(0.012, 0.05, fwidth(vFall.x)), ff = mix(max(fl(vFall.x, 5.0, 1.0), 0.75 * fl(vFall.x + 0.13, 11.0, 7.0)), 0.38, fa); diffuseColor.a = ff * mix(0.2, 0.11, clamp(vFall.y / 9.0, 0.0, 1.0)); float fg = uNight * smoothstep(1.0, 9.0, vFall.y); diffuseColor.a = min(1.0, diffuseColor.a * (1.0 + 3.0 * fg));')
+      if (old) old.call(mat, s, r); s.uniforms.uFallT = uT; s.uniforms.uNight = RP.Facade.U.uNight; s.uniforms.uGain = { value: gain }; s.vertexShader = 'varying vec2 vFall;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vFall = uv;');
+      s.fragmentShader = 'uniform float uFallT; uniform float uNight; uniform float uGain; varying vec2 vFall;\nfloat fh(float n) { return fract(sin(n * 91.7) * 43758.5); }\nfloat fl(float x, float w, float k) { float i = floor(x * w), f = fract(x * w), s = fh(i + k); float y = sqrt(max(vFall.y, 0.0)) * 3.1 - uFallT * (1.5 + 0.5 * s) + s * 9.0; return smoothstep(0.5, 0.12, abs(f - 0.5)) * (0.45 + 0.55 * fh(floor(y * 2.3) + i * 3.7 + k)); }\n' +
+        s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n float fa = smoothstep(0.012, 0.05, fwidth(vFall.x)), ff = mix(max(fl(vFall.x, 5.0, 1.0), 0.75 * fl(vFall.x + 0.13, 11.0, 7.0)), 0.38, fa); diffuseColor.a = uGain * ff * mix(0.2, 0.11, clamp(vFall.y / 9.0, 0.0, 1.0)); float fg = uNight * smoothstep(1.0, 9.0, vFall.y); diffuseColor.a = min(1.0, diffuseColor.a * (1.0 + 3.0 * fg));')
           .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(1.0, 0.86, 0.66) * (0.12 * uNight + 0.75 * fg);');
     };
     mat.customProgramCacheKey = function () { return 'pkfall'; }; return mat;
@@ -49,13 +49,21 @@
     var g = new T.BufferGeometry(), f = function (a, s) { return new T.BufferAttribute(new Float32Array(a), s); }; g.setAttribute('position', f(P, 3)); g.setAttribute('normal', f(N, 3)); g.setAttribute('uv', f(U, 2)); g.setIndex(X); g.computeBoundingSphere();
     var o = new T.Mesh(g, water()); o.name = 'park pools'; o.renderOrder = 1.1; o.receiveShadow = true; return o;
   }
-  function falls(p) {
-    var P = [], U = [], N = [], X = [], m = mid([POOLS[0][0], POOLS[0][1], POOLS[1][2], POOLS[1][3]]);
+  // K.sheets(p, [[x0, z0, x1, z1, y0, y1, nx, nz, out] ...], gain): sheets of falling water; K.sheetsOff(p) in own.gone, K.sheetsRun(t) in own.live
+  function sheets(m, L) {
+    var P = [], U = [], N = [], X = [];
     function side(x0, z0, x1, z1, y0, y1, nx, nz, out) { for (var j = 0, S = 4; j <= S; j++) { var t = j / S, y = y0 + (y1 - y0) * t, o = out * Math.sqrt(t); [[x0, z0, 0], [x1, z1, Math.hypot(x1 - x0, z1 - z0)]].forEach(function (e) { P.push(e[0] + nx * o - m[0], y, e[1] + nz * o - m[1]); U.push(e[2], y0 - y); N.push(nx * 0.6, 0.8, nz * 0.6); }); if (j) { var n = P.length / 3; X.push(n - 4, n - 3, n - 2, n - 3, n - 1, n - 2); } } }
+    L.forEach(function (l) { side.apply(null, l); }); var g = new T.BufferGeometry(), f = function (a, s) { return new T.BufferAttribute(new Float32Array(a), s); }; g.setAttribute('position', f(P, 3)); g.setAttribute('normal', f(N, 3)); g.setAttribute('uv', f(U, 2)); g.setIndex(X); g.computeBoundingSphere(); return g;
+  }
+  function hang(p, g, m, gain) { var o = p.fall = new T.Mesh(g, material(gain)); o.name = 'park water'; o.position.set(m[0], 0, m[1]); o.renderOrder = 1.2; o.updateMatrix(); o.matrixAutoUpdate = false; o.receiveShadow = true; RP.City.root.add(o); o.updateMatrixWorld(true); return o; }
+  K.sheets = function (p, L, gain) { var m = [L[0][0], L[0][1]]; hang(p, sheets(m, L), m, gain); };
+  K.sheetsOff = function (p) { if (p.fall) { RP.City.root.remove(p.fall); p.fall.geometry.dispose(); p.fall.children.forEach(function (c) { c.geometry.dispose(); }); p.fall = null; } };
+  K.sheetsRun = function (t) { uT.value = t % 600; };
+  function falls(p) {
+    var P, X, g, L = [], m = mid([POOLS[0][0], POOLS[0][1], POOLS[1][2], POOLS[1][3]]); function side() { L.push([].slice.call(arguments)); }
     function four(a, b, c, d, y0, y1, s, o) { side(a, b, c, b, y0, y1, 0, s, o); side(a, d, c, d, y0, y1, 0, -s, o); side(a, b, a, d, y0, y1, s, 0, o); side(c, b, c, d, y0, y1, -s, 0, o); }
     POOLS.forEach(function (q) { var c = mid(q); four(q[0] + IN + 0.03, q[1] + IN + 0.03, q[2] - IN - 0.03, q[3] - IN - 0.03, Y + TR, Y - D + 0.31, 1, 0.5); four(c[0] - V, c[1] - V, c[0] + V, c[1] + V, Y - D + 0.31, Y - D - 2.2, 1, 0.12); });
-    var g = new T.BufferGeometry(), f = function (a, s) { return new T.BufferAttribute(new Float32Array(a), s); }; g.setAttribute('position', f(P, 3)); g.setAttribute('normal', f(N, 3)); g.setAttribute('uv', f(U, 2)); g.setIndex(X); g.computeBoundingSphere();
-    var o = p.fall = new T.Mesh(g, material()); o.name = 'park water'; o.position.set(m[0], 0, m[1]); o.renderOrder = 1.2; o.updateMatrix(); o.matrixAutoUpdate = false; o.receiveShadow = true; RP.City.root.add(o); o.updateMatrixWorld(true);
+    var o = hang(p, sheets(m, L), m, 1), f = function (a, s) { return new T.BufferAttribute(new Float32Array(a), s); };
     // the river's surface runs on under the whole city: a lid nobody sees, drawn after the pits and before it, keeps it out of them (so the falls are drawn before the lid too)
     P = []; X = []; POOLS.forEach(function (q, i) { P.push(q[0] - m[0], -0.4, q[1] - m[1], q[2] - m[0], -0.4, q[1] - m[1], q[2] - m[0], -0.4, q[3] - m[1], q[0] - m[0], -0.4, q[3] - m[1]); X.push(i * 4, i * 4 + 2, i * 4 + 1, i * 4, i * 4 + 3, i * 4 + 2); }); g = new T.BufferGeometry(); g.setAttribute('position', f(P, 3)); g.setIndex(X); g.computeBoundingSphere();
     var l = new T.Mesh(g, lid = lid || new T.MeshBasicMaterial({ colorWrite: false })); l.name = 'park lid'; l.renderOrder = 1.5; o.add(l); l.updateMatrixWorld(true); l = pools(p, m); o.add(l); l.updateMatrixWorld(true);
@@ -76,5 +84,5 @@
         });
       };
     }),   // (the museum's pavilion is Downtown's: landmarks/fidi.js)
-    here: function (p) { falls(p); }, live: function (p, t) { uT.value = t % 600; }, gone: function (p) { if (p.fall) { RP.City.root.remove(p.fall); p.fall.geometry.dispose(); p.fall.children.forEach(function (c) { c.geometry.dispose(); }); p.fall = null; } } });
+    here: function (p) { falls(p); }, live: function (p, t) { K.sheetsRun(t); }, gone: function (p) { K.sheetsOff(p); } });
 })();

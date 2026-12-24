@@ -165,7 +165,7 @@
     'Paste a save text, then load it.': 'Pega un texto de partida y después cárgalo.', 'Save loaded': 'Partida cargada',
     'Save text copied': 'Texto de la partida copiado', 'That save text could not be read.': 'No se pudo leer ese texto de partida.',
     'Start over': 'Empezar de cero', 'Reset everything': 'Borrar todo',
-    'This deletes your whole camp, Legacy too. Click again to confirm.': 'Esto borra todo tu campamento, también el Legado. Haz clic otra vez para confirmar.',
+    'Your whole camp goes: your cash, every building and helper, your Legacy, the treehouse and your presents.': 'Se borra todo tu campamento: tu dinero, los edificios y ayudantes, tu Legado, la casa del árbol y tus regalos.',
     'Full screen': 'Pantalla completa',
 
     // what a pad does (game.js DOES)
