@@ -704,5 +704,14 @@
 {"area": "downtown", "name": "The walled substation, West Broadway and Leonard Street", "at": [552, 1.7, 4735, 30, 6]},
 {"area": "downtown", "name": "The bull and the cut stone of 26 Broadway", "at": [757, 1.7, 6232, 25, 22]},
 {"area": "downtown", "name": "25 and 29 Broadway from Bowling Green", "at": [757, 1.7, 6212, 310, 20]},
+{"area": "midtown east", "name": "425 Park, side street", "at": [900, 1.7, -803, 65, 14]},
+{"area": "midtown east", "name": "E 52nd toward First, old houses", "at": [1350, 1.7, -567, 60, 14]},
+{"area": "midtown east", "name": "E 58th, shops under tenements", "at": [1330, 1.7, -1050, 60, 14]},
+{"area": "midtown east", "name": "Sutton Place South uptown", "at": [1870, 1.7, -720, 335, 16]},
+{"area": "midtown east", "name": "Under the houses, FDR Drive at 55th", "at": [1935, 1.7, -890, 185, 3]},
+{"area": "midtown east", "name": "1 Sutton Place South, the three arches", "at": [1845, 1.7, -921, 90, 18]},
+{"area": "midtown east", "name": "450 E 52 St, the pointed door", "at": [1851, 1.7, -566, 180, 10]},
+{"area": "midtown east", "name": "322 E 57 St, the tall studio windows", "at": [1500, 1.7, -985, 160, 24]},
+{"area": "midtown east", "name": "The falls on E 51 St", "at": [1291, 1.7, -503, 0, 6]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

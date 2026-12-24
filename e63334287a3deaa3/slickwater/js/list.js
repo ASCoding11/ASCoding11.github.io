@@ -138,6 +138,7 @@
       city/landmarks/eastsiderows2
       city/landmarks/eastsiderows3
       city/landmarks/chelseaplain
+      city/landmarks/mideast-plain
       city/landmarks/garmentplain
       city/landmarks/mideast-rows
       city/landmarks/midwest-rows
@@ -268,6 +269,9 @@
       city/landmarks/eastsidecut
       city/landmarks/chelseatalldata
       city/landmarks/chelseatall
+      city/landmarks/mideast-talldata
+      city/landmarks/mideast-tall
+      city/landmarks/mideast-hand
       city/landmarks/garmenttalldata
       city/landmarks/garmenttall
       city/landmarks/garment-own
