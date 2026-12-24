@@ -8,6 +8,7 @@
   'use strict';
   var L = RP.Landmarks, V = RP.Villages, E = L.E, S = L.style, D = L.D, P0 = { plain: true }, HAVE = {}, FACE = { s: 0, n: Math.PI, e: Math.PI / 2, w: -Math.PI / 2 };
   var NAMES = ['THE UPWARD', 'NO VIEW TERRACE', 'THE DEPOSIT', 'ELEVATOR ARMS', 'THE STUDIO', 'DOORMAN HOUSE', 'THE AMENITY', 'RIVER GLIMPSE', 'THE SUBLET', 'PENTHOUSE POINTE'], INNS = ['HOTEL SMALL HOURS', 'THE NARROW INN', 'HOTEL LATE CHECKOUT', 'THE MINIBAR', 'HOTEL NO VACANCY', 'THE TINY TOWEL', 'HOTEL FERRY', 'THE LOST KEYCARD'];
+  var ALSO = { '334 WEST 39': [[-411.4, 538.1, 0.8]] };   // a second building of the City's that is a piece of this one (tools/landmarks/doubles.py finds them)
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   S('wtRoll', { kind: 2, bay: 0, fh: 0.3, h: 0.1, mw: 0, wall: '#7b7e7e', sp: '#4b4d4d', tex: 'stucco', e: 0 }); S('wtRail', { kind: 0, tex: 'stucco', wall: '#aebcc0', metal: 0.2, rough: 0.2, grit: 0.1 }); S('wtSlab', { kind: 0, tex: 'stucco', wall: '#b9b7b0', rough: 0.8 }); S('wtFoot', { kind: 1, bay: 4.4, fh: 4.8, w: 4, h: 3.6, sill: 0.3, n: 2, mw: 0.08, dep: 0.2, fr: 0.06, tex: 'stone', wall: '#8f8d87', mu: '#3a3d40', bl: 0.3, lit: 1.6, e: 0.4 });
   // the walls: one style for each material, use and look (0 plain rows, 1 dark panels between the windows of a bay, 2 long bands)
@@ -27,7 +28,7 @@
     var lob = F.map(function (f, i) { return i === way ? Math.min(6.5, f[3] * 0.4) : 0; });
     if (F.length) E.shopRow(id, F.map(function (f, i) { return [f[0], f[1], f[2], f[3], i === way ? f[3] * (0.34 + h % 4 * 0.1) : -1, lob[i]]; }), E.nearest(c[6] ? '#2c2d2e' : ['#4a4d4e', '#9c9d9b', '#2c2d2e', '#c9bfa9'][h % 4]), { g: g });
     L.add(id, {
-      local: top < 100, x: c[1], z: c[2], near: 150, high: 70, cut: [[c[1], c[2], 0.8]],
+      local: top < 112, x: c[1], z: c[2], near: 150, high: 70, cut: [[c[1], c[2], 0.8]].concat(ALSO[c[0]] || []),
       shell: function (k) {
         T.forEach(function (t, i) {
           var P = t[2], y0 = t[0], y1 = t[1], A = size(P), cap = i && (A < 130 || y1 - y0 < 5) && y1 > top - 14; V.hard(k, P, y0, y1); V.rim(k, P, y1);

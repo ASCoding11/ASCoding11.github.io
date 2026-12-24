@@ -13,3 +13,7 @@ The Hudson greenway by the cruise terminal, West 46th to 54th Street (js/sets/te
 Which lots are green (`assets/yards/green.json`) is measured by tools/yards/green.py from the National Agriculture Imagery Program's flights over New York and New Jersey, 2019 to 2024 (U.S. Department of Agriculture, public domain). Bigger lots were looked at in the same pictures one by one (tools/yards/seen.json). No picture is in the game.
 
 - **The railway's open cut west of Tenth Avenue** (`js/city/railcut.js`): depths, banks and the service ramp measured in NOAA's laser scan "2017 NYC Topobathy Lidar" (public domain); which blocks are still open today seen in New York State's aerial photograph of 2024. Looked at and measured only, no picture is in the game.
+
+- **Real ball courts and school yards** (`assets/yards/courts.json`, `schools.json`, `paved.json`): where the courts lie and which game they are for comes from the open data set "Athletic Facilities" (NYC Parks, NYC Open Data). Their colors, the painted yards, which yards are paved, and how full the car parks are and which way the cars stand (`full.json`) were read off the aerial photographs of New York State (2021 to 2024) and New Jersey (2023). Looked at and measured only: no picture is in the game, and painted yards are drawn from plain shapes.
+
+- The cruise terminal's lower road and its two ramps (`js/sets/terminal.js`): place and heights from NOAA's laser scan "2017 NYC Topobathy Lidar" (public domain) and New York State's aerial photograph of 2024, measured only.

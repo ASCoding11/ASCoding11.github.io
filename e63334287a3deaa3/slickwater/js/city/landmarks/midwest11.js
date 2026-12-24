@@ -35,7 +35,9 @@
   V.WPUBLIC.forEach(function (c, ci) {
     var fact = FACT[c[0]]; if (fact) c.splice(6, 3, fact[0], fact[1], fact[2]);
     var h = hash(c[0]), kind = c[3], T = c[9], F = c[10], f = F[0], l = f[4], top = Math.max.apply(null, T.map(function (t) { return t[1]; })), low = T[0][1], ch = kind[0] === 'g' || kind === 'r', pt = kind[0] === 'g', w = style(c, ch ? 'g' : kind === 's' ? 's' : kind === 'o' ? 'o' : 'c'), tr = /brown|red|orange/.test(c[6]) ? 'wpTrim' : c[7] === 'brick' ? 'wpTrim' : 'wpGrey'; if (fact) tr = fact[3];
-    var two = kind === 'g2', side = !two && ch && l > 14, tw = two ? l * 0.26 : side ? Math.min(6, l * 0.3) : 0, eave = ch ? Math.min(low, top * (tw ? 0.56 : 0.66)) : 0, ridge = tw ? top * 0.82 : top, a = side ? tw : two ? tw : 0, b = two ? l - tw : l, dw = Math.min(3, (b - a) * 0.28), ds = Math.max(1.6, Math.min(3.4, eave * 0.32, eave * 0.62 - 1.15 - dw * (pt ? 0.87 : 0.5))), depth;
+    var two = kind === 'g2', side = !two && ch && l > 14, tw = two ? l * 0.26 : side ? Math.min(6, l * 0.3) : 0, eave = ch ? Math.min(low, top * (tw ? 0.56 : 0.66)) : 0, ridge = tw ? top * 0.82 : top, M = c[11], a = side ? tw : two ? tw : 0, b = two ? l - tw : l, dw = Math.min(3, (b - a) * 0.28), ds = Math.max(1.6, Math.min(3.4, eave * 0.32, eave * 0.62 - 1.15 - dw * (pt ? 0.87 : 0.5))), depth;
+    // (measured in the laser scan: eaves, ridge, tower)
+    if (ch && M) { eave = M[0]; ridge = M[1]; top = Math.max(M[2], tw ? ridge + 1 : ridge); dw = Math.min(3, (b - a) * 0.28); ds = Math.max(1.6, Math.min(3.4, eave * 0.32, eave * 0.62 - 1.15 - dw * (pt ? 0.87 : 0.5))); }
     function towers(fn) { if (two) { fn(tw / 2); fn(l - tw / 2); } else if (side) fn(tw / 2); }
     // the nave stands behind the front, as deep as the outline goes
     (function () { var X = 0, i, P = T[0][2], nx = -(f[3] - f[1]) / l, nz = (f[2] - f[0]) / l; for (i = 0; i < P.length; i += 2) X = Math.max(X, -((P[i] - f[0]) * nx + (P[i + 1] - f[1]) * nz)); depth = X; })();

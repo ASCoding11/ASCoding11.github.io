@@ -76,21 +76,28 @@ Mended:
   sparks and the bonnet stands up; harder, they fly off, lie in the road and are kicked along. A part is two more places in the cars' own draw (its outside and, mirrored, its inside), so no
   new draw call. A car that has lost one keeps six dents, not eight. Trucks, buses and two-wheelers lose nothing. The engine is painted on, flat; no part throws a shadow.
 
+- Front doors and boot lids come off too (`tests/cars-loose2.js`): a knock in the side at about 80 km/h bursts a door open, which then swings in bends and under the brakes; one from behind at 50 throws
+  the lid up. The cuts of every kind are a table of their own now (`tCut` in `js/cars.js`: bumpers, bonnet, lid, the door's outline). Through an empty doorway one sees a cabin of boxes worked out in the
+  shader (`WAY`), no shapes. Lids only on saloons, `blackcar`, `muscle`, `duchess`; no tailgates, no back doors. A door that has come off has no window and no wheel arch behind it.
+- A nudge below 12 km/h: nobody gets out, they drive on at once (`tests/cars-nudge.js`; the car used to be stopped dead by the touch and stood like a wall). Whoever stands behind a car that is
+  stopped in its lane now turns the wheel to its stop, or backs up first, and goes round in 4 to 11 s (`c.lock`, `c.back` in `js/traffic.js`); they waited for good before.
+- Views (`tests/cars-view.js`): V goes from behind the car to further back, close and the seat; C, held, looks back; on a phone one button does both (tap, hold). From the seat (`js/cockpit.js`): a
+  wheel that turns under the hands, dials with needles, a cloth lining under the roof and a dashboard, all placed by measuring the bodywork of each kind (`RP.Cockpit.shape`). Not good yet: the lining has small
+  notches near the windscreen, a sports car shows two dashboard edges, the cabin below the dashboard is black, the mirror shows no road.
+- Houses in a lane: `node tests/cars-rows.js` (3 seconds, no browser) finds a hand-made house listed in `js/city/landmarks/` that stands on a road. Run it after every merge: such a house takes the City's own away, and
+  the opening cut for the road with it (752 First Av stood across the FDR Drive's southbound lanes by the United Nations; a house by Waterside and one in W 15 St did the same).
+- Tyre marks and smoke in a slide, dust off the road (`js/skids.js`, `tests/cars-skids.js`).
+
 Still missing, worst first:
-- Doors and boot lids don't come loose.
-- A nudge at walking pace makes the other driver stop and get out for ten seconds, and the queue behind waits. In GTA they mostly swear and drive on (`js/traffic.js`).
-- No look back over the shoulder on a button, and no choice of near or far camera at the wheel.
-- No tyre marks or smoke worth the name from a slide on Medium: not looked at closely.
+- Wheels hardly ever spin at a start, so it leaves no marks; no marks in the rain is meant so.
 - Leaves close to the camera hide half the picture in narrow streets.
 
 ## 4. Wanted from other parts
 
-- **Buildings stand across the FDR (the city's).** In the real city they are built over it; here their walls go down to the road, so a player cannot drive up the East Side. Traffic goes
-  through them because it runs on rails. `Q=low node tests/play.js tests/cars-lanes.js` lists every one: the UN (z 39 to 221), Sutton Place (-731 to -871), E 63 St (-1437 to -1536),
-  E 66 to 71 St (-1671 to -2074), and small streets (Fletcher, Shinbone, Trinity Pl, E 17, W 79). The ground under them is still `kind` 0 (road), so the tile worker can tell: over road, a wall
-  should start 5.5 m up, with a ceiling and a few columns.
-- **A riverside walk lies on the FDR's northbound lanes** between z -50 and -155 (x 1849 to 1853): paving, benches, planters and two 50 m fences, on top of a road the map and the traffic use. The
-  list above leaves it out, because it counts buildings only.
+- **The FDR is open** from the Battery to E 97 St and back (`LEG=fdrall EVERY=500` in `tests/cars-drive.js`; `tests/cars-lanes.js` looks for walls in the lanes at 38 places). Done by GATE, RELAY and STRIP in
+  `js/city/worker.js`, `HANG` in `js/city/landmarks/fdr.js`, and the lanes joined in `tools/city/middle.js`. The city's road map ends at E 111 St; north of E 97 the drive leads nowhere, so traffic stays out.
+  Shut to traffic because their lanes can't be put on a road: W 29 St by the river, Washington St's last piece, Joseph P Ward St, Exchange Alley. The 97 St Transverse still runs over lawn for half a kilometre,
+  many lanes brush a median by a hand's breadth, and the small map doesn't show the new roadway by Carl Schurz Park.
 - HUD: height above the ground in the helicopter; no street turn card on the river or in the air.
 - Map: icons for `RP.Boats.AT` and `RP.Helis.AT`.
 - Police: something to do about a helicopter.
@@ -103,5 +110,5 @@ Still missing, worst first:
 `tests/cans.js`, `tests/couriers.js` (`ROUNDS=6`: short), `tests/stops.js` (`PLACE=x,z`; `BARE=1` is the control in which buses break the shelters), `tests/lines.js` (bus boards and the bus lane; `SHORT=1`, `HOUR=22`), `tests/joints.js` (cars don't swing round where lanes shift, 7 minutes),
 `tests/traffic-check.js x,z minutes seed` (plain node; `LOG=swing` says where cars swing), `tests/transit.js` (pictures with `LOOK=ferry,small,tram,train HOUR=21.5`), `tests/cars-load.js` (MB before the title, 5 minutes),
 `tests/riders.js` (`HOUR=22`), `tests/trunks.js` (trees in parked cars or lanes), `tests/cars-feel.js` (plain node: weight, slides, damage, a line a car), `tests/cars-touch.js` (`TOUCH=1 W=844 H=390` and `W=390 H=844`),
-`tests/cars-drive.js` (a drive as a player has it: `KIND=van PAD=1 LEG=blocks|village|fdr|down MIN=3`), `tests/cars-horn.js` (horn, two keys at once, kerbs), `tests/doors.js` (needs `js/board.js`), `tests/cars-loose.js` (`KIND=van`),
+`tests/cars-drive.js` (a drive as a player has it: `KIND=van PAD=1 LEG=blocks|village|fdr|down MIN=3`), `tests/cars-horn.js` (horn, two keys at once, kerbs), `tests/doors.js` (needs `js/board.js`), `tests/cars-loose.js` (`KIND=van`), `tests/cars-loose2.js` (doors, lids), `tests/cars-nudge.js`, `tests/cars-view.js` (also with `TOUCH=1`),
 `tests/cars-cost.js` (triangles the cars cost, `Q=low`), `tests/stand.js` (every kind stands on the road in a real street: run it whenever `RP.W.ground` changes). New materials go at the end of the table in `materials.mjs` only.

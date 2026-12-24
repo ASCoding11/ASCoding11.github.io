@@ -21,10 +21,14 @@
   }, frame: function () {   // (once, when the bridges are there)
     if (U.shade || !(RP.R.q.shadow > 0) || !RP.Bridges || !RP.Bridges.list.length) return; U.shade = []; var mat = new T.MeshBasicMaterial({ side: T.DoubleSide }); mat.shadowSide = T.DoubleSide; mat.name = 'under shade';
     RP.Bridges.list.forEach(function (W) {
-      for (var n = Math.max(1, Math.round(W.len / 160)), k = 0; k < n; k++) {
-        var A = W.run(W.len * k / n, W.len * (k + 1) / n, 8), p = [], ix = [], h = W.hw - 0.35; A.forEach(function (q, i) { p.push.apply(p, W.p(q, -h, -0.7).concat(W.p(q, h, -0.7))); if (i) ix.push(i * 2 - 2, i * 2 - 1, i * 2 + 1, i * 2 - 2, i * 2 + 1, i * 2); });
-        var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeBoundingSphere(); var m = new T.Mesh(g, mat); m.castShadow = true; m.matrixAutoUpdate = false; m.layers.set(2); m.layers.enable(1); m.name = 'under shade'; RP.R.scene.add(m); U.shade.push(m);
+      function strip(s0, s1, o0, o1, f) {
+        for (var n = Math.max(1, Math.round((s1 - s0) / 160)), k = 0; k < n; k++) {
+          var A = W.run(s0 + (s1 - s0) * k / n, s0 + (s1 - s0) * (k + 1) / n, 8), p = [], ix = []; A.forEach(function (q, i) { var h = f(q.s); p.push.apply(p, W.p(q, o0, h).concat(W.p(q, o1, h))); if (i) ix.push(i * 2 - 2, i * 2 - 1, i * 2 + 1, i * 2 - 2, i * 2 + 1, i * 2); });
+          var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeBoundingSphere(); var m = new T.Mesh(g, mat); m.castShadow = true; m.matrixAutoUpdate = false; m.layers.set(2); m.layers.enable(1); m.name = 'under shade'; RP.R.scene.add(m); U.shade.push(m);
+        }
       }
+      var h = W.hw - 0.35; strip(W.shade || 0, W.len, -h, h, function () { return -0.7; });   // (W.shade: from where on it is one deck from side to side)
+      (W.over || []).forEach(function (r) { strip(r[0], r[1], r[2], r[3], function (s) { return r[4](s) - 0.3; }); });   // what lies over it: upper roads, walks [from, to, left edge, right edge, how high]
     });
     if (RP.R.wide) RP.R.wide.shadow.needsUpdate = true;
   } });
