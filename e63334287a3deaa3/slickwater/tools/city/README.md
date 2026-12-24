@@ -17,6 +17,7 @@ Run these inside an **empty working folder** (they read and write the current fo
 | `roofcol.py` | what each roof is covered with (felt, white or silver paint, tiles, gravel, plants) and its colour, read from the State's 2024 aerial photos → `rk/` |
 | `../looks/looks.py <folder> <all.pkl>` | what each building is made of and which of the 44 forms it has (see below) → `looks.pkl` |
 | `net.py`, `decks.py`, `roadg.py` | the drivable street graph, the bridges and viaducts, and the paved areas |
+| `bridges.py` | the four East River bridges as the laser scan of 2017 measured them: heights, lanes and the Manhattan Bridge's line through its arch, written into `roads.json` (run it last; it may be run again) |
 | `work3.py all` | each cell's ground (road, sidewalk, curb, park, lot, water) and its paint: lanes, crossings, stop bars |
 | `style.py` | everything on the front that is not in a table: storeys and their heights, shops, stoops, fire escapes, tanks, the dice for the rest → `bt/` |
 | `anchor.py` | once only: the point each building goes by (`bX`), so that the landmarks' `cut` lines keep finding theirs after the walls change → `anchor.pkl` |

@@ -92,7 +92,9 @@
       city/landmarks/downtown
       city/landmarks/cityhall
       city/landmarks/uptown
+      city/lace
       city/bridges
+      city/eastriver
       city/landmarks/midwest
       city/landmarks/midwest2
       city/landmarks/midwest3
