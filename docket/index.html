@@ -85,7 +85,7 @@ body.in-use header .intro,body.in-use header .kicker{display:none}
 .tab{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;color:var(--ink-2);cursor:pointer;min-height:44px;white-space:nowrap;flex:0 0 auto}
 .tabs::-webkit-scrollbar{display:none}
 .tab:focus-visible{outline-offset:-3px}
-@media (max-width:520px){.tab{font-size:12px;letter-spacing:.02em;padding:10px 9px}}
+@media (max-width:520px){.tab{font-size:12px;letter-spacing:.02em;padding:10px 5px;flex:1 0 auto}.tab .lg{display:none}}   /* all four tabs fit a phone, so none is cut off */
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
 .pane{display:none}
@@ -111,6 +111,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 details.fold{margin-top:14px;font-size:14px;color:var(--ink-2)}
 details.fold summary{cursor:pointer;font-weight:600;color:var(--ink);width:fit-content}
 details.fold[open] summary{margin-bottom:8px}
+/* The Canvas tab on a phone or tablet: there's no bookmarks bar to drag to, so the calendar feed comes first and the
+   bookmark is the copy-the-code way (its fold is opened by the script). .on-pc and .on-touch are words for one of them. */
+.on-touch{display:none}
+@media (hover:none) and (pointer:coarse){
+  .on-touch{display:inline}.on-pc,.bm,[data-pane="canvas"] .steps,[data-pane="canvas"] .fold summary{display:none}
+  [data-pane="canvas"] .feed{order:-1}[data-pane="canvas"] .fold{font-size:inherit}
+}
 .drop{display:block;position:relative;cursor:pointer;border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--ink-2);background:var(--panel-2)}
 .drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}   /* hidden to the eye, still reachable with the Tab key */
@@ -304,14 +311,14 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
         <div class="tabs" role="tablist" data-tabs="add">
           <button class="tab" role="tab" aria-selected="true" data-tab="canvas">Canvas</button>
           <button class="tab" role="tab" aria-selected="false" data-tab="calendar">Calendar</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="paste">Paste a list</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="manual">Add a task</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="paste">Paste <span class="lg">a </span>list</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="manual">Add <span class="lg">a </span>task</button>
         </div>
 
         <div class="pane on" data-pane="canvas">
           <div class="grid2">
             <div>
-              <h3>One-click Canvas import</h3>
+              <h3><span class="on-pc">One-click Canvas import</span><span class="on-touch">Or use a bookmark</span></h3>
               <p>A bookmark button reads your upcoming assignments straight from Canvas while you're logged in, including instructions, points and whether you've already turned it in.</p>
               <a class="bm" id="bookmarklet" href="#" title="Drag me to your bookmarks bar">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Send to Docket</a>
@@ -324,11 +331,12 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
                 <summary>Can't drag it? (iPad, phone)</summary>
                 <p>Bookmark any page, then edit that bookmark and replace its address with this code:</p>
                 <div class="row"><button class="btn sm" id="copyBm" type="button">Copy bookmark code</button></div>
+                <p style="margin-top:12px">Then open Canvas in your browser, not the app, log in and open the bookmark.</p>
               </details>
             </div>
-            <div>
-              <h3>Or use your Canvas calendar feed</h3>
-              <p>In Canvas, open <b>Calendar</b>, then click <b>Calendar Feed</b> at the bottom right and copy the link. It lists every assignment with a due date.</p>
+            <div class="feed">
+              <h3><span class="on-pc">Or use</span><span class="on-touch">Use</span> your Canvas calendar feed</h3>
+              <p><span class="on-touch">Open Canvas in your browser, not the app. </span>In <span class="on-pc">Canvas, open </span><b>Calendar</b>, <span class="on-pc">then click</span><span class="on-touch">tap</span> <b>Calendar Feed</b> at the bottom<span class="on-pc"> right</span> and copy the link. It lists every assignment with a due date.</p>
               <div class="row">
                 <label class="f">Canvas calendar feed link<input type="url" id="feedUrl" placeholder="https://…/feeds/calendars/user_….ics" autocomplete="off"></label>
                 <button class="btn primary" id="feedGo" type="button">Import</button>
@@ -408,7 +416,7 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
           <div class="chips" id="actPresets" style="margin-bottom:12px"></div>
           <form id="actForm" class="row">
             <label class="f" style="flex-basis:200px">Activity<input type="text" id="actName" required placeholder="Soccer practice"></label>
-            <div class="f" style="flex-basis:300px"><span>Repeats on</span><div class="dow" id="actDays"></div></div>
+            <div class="f" style="flex-basis:304px;min-width:min(100%,304px)"><span>Repeats on</span><div class="dow" id="actDays"></div></div>
             <label class="f" style="flex-basis:150px">Or just once on<input type="date" id="actDate"></label>
             <label class="f" style="flex-basis:110px">From<input type="time" id="actStart" required value="16:00"></label>
             <label class="f" style="flex-basis:110px">To<input type="time" id="actEnd" required value="17:30"></label>
@@ -1572,6 +1580,7 @@ const bmCode = $('#bmSrc').textContent.trim().split('\n').map(l => l.trim()).joi
 const bmHref = 'javascript:' + encodeURIComponent(bmCode);
 $('#bookmarklet').setAttribute('href', bmHref);
 $('#bookmarklet').addEventListener('click', e => { e.preventDefault(); toast('Drag this button to your bookmarks bar, then click it while you\'re on Canvas.'); });
+if (matchMedia('(hover:none) and (pointer:coarse)').matches) $('#copyBm').closest('details').open = true;   // a phone or tablet: copying the code is the only way (see the styles)
 $('#copyBm').addEventListener('click', async () => { try { await navigator.clipboard.writeText(bmHref); toast('Copied. Paste it as the bookmark\'s address.'); } catch (e) { prompt('Copy this code:', bmHref); } });
 
 /* ---------------------------------------------------------------- export */
