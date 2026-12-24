@@ -56,5 +56,9 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Brandt Overlook Cab': 'Taxi Brandt Overlook',
   'Brandt Overlook Patrol': 'Patrulla Brandt Overlook',
   'City Bus': 'Autobús urbano',
-  'Bastion armored van': 'Furgón blindado Bastion'
+  'Bastion armored van': 'Furgón blindado Bastion',
+  'Look back': 'Mirar atrás',
+  'Change the view': 'Cambiar la vista',
+  'View': 'Vista',
+  'View: tap to change it, hold to look back': 'Vista: toca para cambiarla, mantén para mirar atrás'
 });

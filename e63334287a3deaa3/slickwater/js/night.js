@@ -144,14 +144,13 @@
     t.night = { lamps: hw ? new Float32Array(l) : l, shops: new Float32Array(s) }; return t.night;
   }
   // the lamps of the bridges and the raised highways, where bridges.js puts them: both sides every 36 m, and the pairs along the Brooklyn Bridge's walk
-  var over = null, OPEN = { brooklyn: [419, 1473], manhattan: [585, 1475], queensboro: [287, 1422] };   // (between these the big bridges have none on the road)
+  var over = null;   // (W.lamps: only between these; W.more: lamps of their own, [[x, y, z], height, wide or not, how far, how strong])
   function bridges() {
     if (over || !RP.Bridges || !RP.Bridges.list.length) return over; var l = [], c = [0, 0, 0];
     function put(p, h, wide, r, k) { var sd = Math.abs(Math.sin(p[0] * 12.9898 + p[2] * 78.233) * 43758.5453) % 1 * 0.98; N.color(sd, wide, c); l.push(p[0], p[2], 0, 1, 0, h, r, p[1], c[0] * k, c[1] * k, c[2] * k, sd); }
     RP.Bridges.list.forEach(function (W) {
-      var st = W.d.style, o = OPEN[st], s, q, h; if (st === 'park') return;
-      for (s = 0; s < W.len; s += 36) if (!o || s < o[0] || s > o[1]) { q = W.at(s); put(W.p(q, 2.1 - W.hw), 8.65, 1, 27, 1.1); put(W.p(q, W.hw - 2.1), 8.65, 1, 27, 1.1); }
-      if (st === 'brooklyn') for (s = 336; s < 1580; s += 24) { q = W.at(s); h = 5.2 * Math.max(0, Math.min(1, (s - 330) / 80, (1580 - s) / 80)); put(W.p(q, -2.2, h), 3.95, 0, 14, 0.42); put(W.p(q, 2.2, h), 3.95, 0, 14, 0.42); }
+      if (W.d.style === 'park') return; (W.lamps || [[0, W.len]]).forEach(function (r) { for (var s = Math.ceil(r[0] / 36) * 36; s < r[1]; s += 36) { if (W.roof && s > W.roof[0] - 4 && s < W.roof[1]) continue; var q = W.at(s); put(W.p(q, 2.1 - W.hw), 8.65, 1, 27, 1.1); put(W.p(q, W.hw - 2.1), 8.65, 1, 27, 1.1); } });
+      (W.more || []).forEach(function (m) { put(m[0], m[1], m[2], m[3], m[4]); });
     });
     over = { lamps: new Float32Array(l), shops: new Float32Array(0) }; return over;
   }

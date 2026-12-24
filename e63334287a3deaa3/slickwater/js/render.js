@@ -101,7 +101,7 @@
     var tm = [
       'vec3 CustomToneMapping( vec3 color ) {',
       '\tfloat pk = floor( toneMappingExposure / 8.0 ); vec3 x = color * ( toneMappingExposure - pk * 8.0 ); pk /= 63.0; float l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );',
-      '\tx *= mix( mix( 1.35, 1.05, pk ), 1.0, smoothstep( 0.012, 0.09, l0 ) ); x = max( mix( vec3( l0 ), x, 1.08 ), 0.0 );',
+      '\tx *= mix( mix( 1.35, 1.05, pk ), 1.0, smoothstep( 0.012, 0.09, l0 ) ); x = max( mix( vec3( l0 ), x, mix( 1.08, 0.91, pk ) ), 0.0 );',
       '\tfloat m = max( x.r, max( x.g, x.b ) ); vec4 y = vec4( x, m ), k = clamp( ( y * ( 2.51 * y + 0.03 ) ) / ( y * ( 2.43 * y + 0.59 ) + 0.14 ), 0.0, 1.0 );',
       '\tvec3 c = mix( k.rgb, x / max( m, 1e-5 ) * k.a, 0.4 ); float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );',
       '\tc = mix( vec3( l ), c, 1.0 - 0.22 * smoothstep( 0.6, 1.0, l ) ); c += vec3( -0.003, 0.002, 0.008 ) * ( 1.0 - pk ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) );',
@@ -181,6 +181,7 @@
   R.look = _look;
   // Daylight out of doors has more punch than the table says: beside photographs of the same corners (tools/photos/pairs.py tone) ours was milky, its darkest tenth
   // at .41 where theirs is at .32. So by day the lift goes and the contrast grows, but not under rain clouds, not indoors and not in the evening. [lift, contrast]
+  // (the contrast goes channel by channel and so makes every colour stronger too: tan walls lost a fifth of their blue. A sixth of the colour goes again)
   R.PUNCH = [0.88, 1.225]; R.punch = 0;
   R.grade = function (el, W) {   // (called by RP.Sky.update)
     var L = R.LOOK, i = 1, j, a, b, k; while (i < L.length - 1 && el > L[i][0]) i++;
@@ -403,8 +404,8 @@
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
     RP.Sky.rooms(R.camera.position, dt);
-    var ce = R.camera.matrixWorld.elements, eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside); if (RP.CityLight && RP.CityLight.eye) eye *= 1 + (RP.CityLight.eye(R.camera.position, -ce[8], -ce[10], dt) - 1) * (1 - RP.Sky.inside); var pk = R.punch * (1 - RP.Sky.inside);
-    if (P) { var fu = P.fin.uniforms; fu.uExp.value = eye; fu.uLift.value = _look.lift + (R.PUNCH[0] - _look.lift) * pk; fu.uCon.value = _look.con + (R.PUNCH[1] - _look.con) * pk; } else r.toneMappingExposure = eye * 0.9 + 8 * Math.round(pk * 63);   // (Low has no final pass: the punch rides along in whole eights)
+    var ce = R.camera.matrixWorld.elements, eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside) * (1 + 0.22 * (RP.Sky.under || 0) * (1 - RP.Sky.inside)); if (RP.CityLight && RP.CityLight.eye) eye *= 1 + (RP.CityLight.eye(R.camera.position, -ce[8], -ce[10], dt) - 1) * (1 - RP.Sky.inside); var pk = R.punch * (1 - RP.Sky.inside);
+    if (P) { var fu = P.fin.uniforms; fu.uExp.value = eye; fu.uLift.value = _look.lift + (R.PUNCH[0] - _look.lift) * pk; fu.uCon.value = _look.con + (R.PUNCH[1] - _look.con) * pk; fu.uSat.value = _look.sat * (1 - 0.16 * pk); } else r.toneMappingExposure = eye * 0.9 + 8 * Math.round(pk * 63);   // (Low has no final pass: the punch rides along in whole eights)
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
       // ../autores.js changes the drawing size by itself when frames drop: the targets follow it

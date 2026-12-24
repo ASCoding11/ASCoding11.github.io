@@ -7,7 +7,7 @@
  */
 (function () {
   'use strict';
-  var L = RP.Landmarks, S = L.style, PI = Math.PI, P0 = { plain: true }, END = 332, WALL = 138, ID = 'brooklynFoot';
+  var L = RP.Landmarks, S = L.style, PI = Math.PI, P0 = { plain: true }, END = 332, WALL = 102, ID = 'brooklynFoot';
   S('bfPave', { kind: 0, tex: 'concrete', wall: '#8c8880', jw: 1.88, jh: 0, rough: 0.9 }); S('bfWall', { kind: 0, tex: 'stone', wall: '#a59b8e', rough: 0.85 }); S('bfRing', { kind: 0, tex: 'stone', wall: '#b3a99b', rough: 0.85 }); S('bfJoint', { kind: 0, tex: 'stone', wall: '#8f857a', rough: 0.9 });
   S('bfBrick', { kind: 0, tex: 'brickold', wall: '#8a5f4d', rough: 0.95 }); S('bfRail', { kind: 0, tex: 'stucco', wall: '#8f7f6b', rough: 0.55, grit: 0.4 }); S('bfSign', { kind: 0, tex: 'stucco', wall: '#1d4a36', rough: 0.5, grit: 0.2 }); S('bfInk', { kind: 0, tex: 'stucco', wall: '#e4e1d6', rough: 0.6, grit: 0.1 });
   S('bfBarrier', { kind: 0, tex: 'concrete', wall: '#b4b0a6', rough: 0.95 }); S('bfOrange', { kind: 0, tex: 'stucco', wall: '#c8561c', rough: 0.6, grit: 0.4 }); S('bfTable', { kind: 0, tex: 'stucco', wall: '#3b3d40', rough: 0.7 }); ['#b03a2e', '#2d5f8a', '#d9b23c', '#e6e1d3'].forEach(function (c, i) { S('bfCloth' + i, { kind: 0, tex: 'stucco', wall: c, rough: 0.9, grit: 0.3 }); });
@@ -19,11 +19,11 @@
   // Park Row and whatever else would stand up through the low part of the deck
   function under(W, x, z, more) { var q = W.at(0), e = W.at(60), best = 1e9, bs = 0, i; for (i = 0; i <= 34; i++) { q = W.at(i * 10); var d = Math.hypot(q.x - x, q.z - z); if (d < best) { best = d; bs = i * 10; } } e = W.at(bs); var s = bs + (x - e.x) * e.tx + (z - e.z) * e.tz, off = -(x - e.x) * e.tz + (z - e.z) * e.tx; return s > 1 && s < 200 + (more || 0) && Math.abs(off) < W.hw + 0.3 ? s : null; }
 
-  var W = null, CROSS = [];
+  var W = null, CROSS = []; function arches() { return RP.Bridges.posts(W, 60, 428, 15, 4.6); }   // where its stone arches stand (as js/city/eastriver.js draws them)
   function build() {
-    W = bridge(); if (!W) return; var q0 = W.at(160);
+    W = bridge(); if (!W) return; WALL = arches()[0];
     L.add(ID, { x: W.at(70).x, z: W.at(70).z, near: 210, group: 'bb', high: 40, shell: shell, detail: [promenade, entrance, stone] });
-    L.add(ID + '2', { x: W.at(270).x, z: W.at(270).z, near: 210, group: 'bb', high: 40, shell: function () { }, detail: [function (k) { rings(k, 140, 420); }] });
+    L.add(ID + '2', { x: W.at(270).x, z: W.at(270).z, near: 210, group: 'bb', high: 40, shell: function () { }, detail: [function (k) { rings(k, 90, 430); }] });
   }
 
   function shell(k) {
@@ -51,7 +51,7 @@
   function entrance(k) {
     var q = W.at(14), i; [-1, 1].forEach(function (m) { var p = W.p(q, m * 1.98); k.at(p[0], p[2], q.yaw, q.y); k.box(0, 0, 0.62, 0.62, -0.2, 1.35, 'bfRing', P0); k.box(0, 0, 0.78, 0.78, 1.35, 1.5, 'bfRing', { plain: true, under: true }); k.pyr(0, 0, [[0.39, 1.5], [0.05, 1.78]], 'bfRing', { turn: PI / 4 }); k.at(); });
     q = W.at(12.6); [-1.1, 0, 1.1].forEach(function (o) { var p = W.p(q, o); k.lathe(p[0], p[2], [[0.13, q.y - 0.1], [0.12, q.y + 0.85], [0.15, q.y + 0.9], [0.09, q.y + 1.02], [0, q.y + 1.05]], 8, 'bfTable'); k.solid(p[0], p[2], 0.12, 0.12, q.y, q.y + 1); });
-    var g = W.p(W.at(16), 2.0); k.at(g[0], g[2], q.yaw + PI, q.y); [-0.75, 0.75].forEach(function (x) { k.tube([[x, 0.6, 0], [x, 3.35, 0]], 0.04, 5, 'bfRail'); }); k.box(0, 0, 1.9, 0.06, 2.3, 3.3, 'bfSign', { plain: true, under: true }); k.letters('BROOKLYN BRIDGE', 0, 2.87, 0.06, 0.2, 'bfInk'); k.letters('PROMENADE', 0, 2.5, 0.06, 0.2, 'bfInk'); k.at();
+    var g = W.p(W.at(16), 2.0); k.at(g[0], g[2], q.yaw + PI, q.y); [-0.75, 0.75].forEach(function (x) { k.tube([[x, 0.6, 0], [x, 3.35, 0]], 0.04, 5, 'bfRail'); }); k.box(0, 0, 1.9, 0.06, 2.3, 3.3, 'bfSign', { plain: true, under: true }); k.letters('BROOKLYN BRIDGE', 0, 2.88, 0.06, 0.15, 'bfInk'); k.letters('PROMENADE', 0, 2.53, 0.06, 0.15, 'bfInk'); k.at();
   }
 
   // the granite sides: a coping course, flat piers, and blind arches where they are high enough
@@ -61,7 +61,7 @@
 
   // the arches over the streets: rings of cut stone with a keystone, bands where they spring, brick inside
   function rings(k, s0, s1) {
-    var P = RP.Bridges.posts(W, 60, 413, 15, 4.6), i, j, n = 14; for (i = 1; i < P.length; i++) {
+    var P = arches(), i, j, n = 14; for (i = 1; i < P.length; i++) {
       var a = W.at(P[i - 1]), q = W.at(P[i]), l = P[i] - P[i - 1], y = Math.min(a.y, q.y) - 1.2, rise = Math.min(l / 2 - 1.6, y - 2.6), w = l / 2 - 1.5, y0 = y - rise - 0.4; if (rise < 0.8 || P[i] < s0 || P[i - 1] > s1) continue;
       [-1, 1].forEach(function (m) {
         var o = m * (W.hw - 0.25), u = W.p(a, o), v = W.p(q, o), dx = (v[0] - u[0]) / l, dz = (v[2] - u[2]) / l, N = [-a.tz * m, 0, a.tx * m], at = function (t, r, d) { var X = l / 2 + Math.cos(t) * (w + r); return [u[0] + dx * X + N[0] * d, y0 + Math.sin(t) * (rise + r), u[2] + dz * X + N[2] * d]; };

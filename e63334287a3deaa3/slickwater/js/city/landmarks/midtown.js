@@ -224,7 +224,7 @@
   // ------------------------------------------------------------------ Rockefeller Center (1933 to 1939)
   S('rock', { kind: 1, bay: 2.75, fh: 3.62, w: 1.35, h: 1.95, sill: 0.8, n: 1, mw: 0.08, dep: 0.3, px: 1, py: 2, span: 1, tex: 'stone', wall: '#c6baa3', sp: '#7d7a74', mu: '#55585a', bl: 0.45, e: 0.9, jh: 0.75, rough: 0.8 }); S('rockP', { kind: 0, jw: 1.6 }, 'rock'); S('rockShop', { bay: 4.4, fh: 5.6, w: 3.4, h: 4.2, sill: 0.4, n: 2, mw: 0.1, span: 0, dep: 0.4, fr: 0.08, mu: '#8a6a3c', bl: 0, lit: 3 }, 'rock');
   L.add('rockefeller', {
-    x: 400, z: -364, near: 230, high: 60, cut: [[378.2, -363.9, 2], [405, -295.5, 2], [433.2, -445.3, 2], [490.3, -277.9, 2], [526.7, -344.1, 2], [529.7, -384.8, 2]],
+    x: 400, z: -364, near: 230, high: 60, cut: [[378.2, -363.9, 2], [405, -295.5, 2], [433.2, -445.3, 2], [490.3, -277.9, 2], [526.7, -344.1, 2], [529.7, -384.8, 2], [294.1, -392.5, 1]],
     shell: function (k) {
       var T = function (P, a, b, n) { k.prism(P, a, b, 'rock', { t: 1.3 }); k.cap(P, b, 'gravel'); if (!n) k.parapet(P, b, 1.0, 'rockP'); }, low = function (P, b) { k.prism(P, 0, 6, 'rockShop', { fl: 1, e: 1 }); T(P, 6, b); };
       low([287, -393.5, 449.6, -393.5, 449.6, -336, 287, -336], 10.6);
@@ -270,7 +270,7 @@
       k.box(1773.5, 66, 20.4, 23, 0, 14, 'unGlass', { top: 'gravel' });
       k.solid(1773, 156, 10.6, 43.3, 0, 155); k.solid(1738.8, 0, 31.5, 28.8, 0, 17); k.solid(1739, 58.4, 25, 29.6, 0, 17); [62, 103, 144].forEach(function (z) { var e = road(z + 20) - 0.4; k.solid((1784 + e) / 2, z, (e - 1784) / 2, 21, 0, H0); }); k.solid(1809, 103, 25, 62, H0, 18.6); k.solid(1833.5, 103, 1.5, 62, H0, 14.2); k.solid(1800.4, 34, 19.4, 7, 0, 5); k.solid(1829.4, 34, 9.6, 7, 4.7, 5); k.solid(1773.5, 66, 10.2, 11.5, 0, 14);
     },
-    detail: function (k) { k.at(1690, 128, -PI / 2); for (var i = -26; i < 27; i++) { k.flagpole(i * 5.4, 0.15, 4, 12); flag(k, i * 5.4, 10.4, 4, i * 5 + 3); } }
+    detail: function () { }   // (its flags: unflags.js)
   });
   // its library at the corner of 42nd Street (1961), by the laser scan and open photos of 2024: bare marble ends, glass on three floors along both sides, and on top a
   // reading room behind glass under a thin roof that sags like a sail. (The low block east of it, over the highway, is the City's own model)
