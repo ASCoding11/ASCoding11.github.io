@@ -462,7 +462,7 @@
     for (var i = 0; i < V.list.length; i++) {
       var v = V.list[i]; if (v.gone && !v.g.visible) continue;
       var cd = cam.position.distanceTo(v.pos);
-      setLod(v, v.driver === p || (cd < farD && (!low || cd < 9 || v === _one)) ? 0 : cd < hideD ? 1 : 2);
+      setLod(v, v.driver === p || (cd < farD && (!low || cd < 9 || v === _one)) ? 0 : cd < hideD ? 1 : 2); if (v.lod === 1) RP.Cars.size(v.g.userData.far, cd);
       if (v.gone) { /* lies where it fell */ }
       else if (v.fly) stepFly(v, dt);
       else if (v.traffic && RP.Traffic) RP.Traffic.step(v, dt);
