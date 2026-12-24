@@ -226,17 +226,18 @@
   // the twenty-four sides of you it could be on. h.arc: 0 no room, 1 room, 2 room and it sees you
   var SEC = 24, TURN = Math.PI * 2;
   function side(a) { return ((Math.round(a / TURN * SEC) % SEC) + SEC) % SEC; }
-  function look(h, p, i) { var R = TN.orbit.rings[h.ring], a = i / SEC * TURN, x = p.pos.x + Math.cos(a) * R[0], z = p.pos.z + Math.sin(a) * R[0], y = p.pos.y + R[1]; h.arc[i] = y - floorAt(x, z) < TN.orbit.air ? 0 : W.los(x, y - 1.5, z, p.pos.x, p.pos.y + 1.1, p.pos.z) ? 2 : 1; }
+  function look(h, p, i) { var R = TN.orbit.rings[h.ring], a = i / SEC * TURN, x = p.pos.x + Math.cos(a) * R[0], z = p.pos.z + Math.sin(a) * R[0], y = p.pos.y + R[1]; h.arc[i] = y - floorAt(x, z) < TN.orbit.air ? 0 : W.los(x, y - 1.5, z, p.pos.x, p.pos.y + 1.1, p.pos.z) && RP.B.leavesBetween(x, y - 1.5, z, p.pos.x, p.pos.y + 1.1, p.pos.z) <= 0.8 ? 2 : 1; }
   function survey(h, p) { for (var i = 0; i < SEC; i++) look(h, p, i); }
-  // where to next: a side it can reach without crossing one that has no room, thirty to ninety degrees on if possible
+  // where to next: a side it can reach without crossing one that has no room, thirty to ninety degrees on if possible, and rather
+  // not through places where it can't see you. Where few sides see you (under a cliff, between houses) it holds longer
   function next(h, p) {
     for (var ring = 0; ring < 2; ring++) {
-      if (ring !== h.ring) { h.ring = ring; survey(h, p); } var at = side(h.ang), best = null, top = -1, s, d, i;
-      for (s = -1; s <= 1; s += 2) for (d = 0; d < SEC / 2; d++) { i = (at + s * d + SEC) % SEC; if (d && !h.arc[i]) break; if (h.arc[i] !== 2) continue; var k = Math.random() + (d >= 2 && d <= 6 ? 1.5 : d ? 0.8 : 0) + (h.arc[(i + 1) % SEC] && h.arc[(i + SEC - 1) % SEC] ? 0.6 : 0); if (k > top) { top = k; best = s * d; } }
+      if (ring !== h.ring) { h.ring = ring; survey(h, p); } var at = side(h.ang), best = null, top = -9, few = h.arc.filter(function (a) { return a === 2; }).length, s, d, i, blind;
+      for (s = -1; s <= 1; s += 2) for (d = blind = 0; d < SEC / 2; d++) { i = (at + s * d + SEC) % SEC; if (d && !h.arc[i]) break; if (h.arc[i] !== 2) { blind++; continue; } var k = Math.random() - blind * 0.5 + (d >= 2 && d <= 6 ? 1.5 : d ? 0.8 : 0) + (h.arc[(i + 1) % SEC] && h.arc[(i + SEC - 1) % SEC] ? 0.6 : 0); if (k > top) { top = k; best = s * d; } }
       if (best != null) break;
     }
     if (best == null) { h.ring = 0; survey(h, p); for (var want = 2; want && best == null; want--) for (d = 0; d <= SEC / 2 && best == null; d++) for (s = -1; s <= 1; s += 2) if (h.arc[(at + s * d + SEC) % SEC] === want) { best = s * d; break; } }   // (hidden from every side, or it has to go over the top)
-    h.goal = (Math.round(h.ang / TURN * SEC) + (best || 0)) / SEC * TURN; h.stay = rnd(TN.orbit.hold[0], TN.orbit.hold[1]);
+    h.goal = (Math.round(h.ang / TURN * SEC) + (best || 0)) / SEC * TURN; h.stay = rnd(TN.orbit.hold[0], TN.orbit.hold[1]) * (few < 9 ? 2 : 1);
   }
   function orbit(h, p, dt) {
     var O = TN.orbit, i, at; if (!h.arc) { h.arc = []; h.ring = 0; h.eye = 0; h.eyeT2 = 0; h.dark = 0; h.ang = Math.atan2(h.pos.z - p.pos.z, h.pos.x - p.pos.x); survey(h, p); next(h, p); }
@@ -263,6 +264,7 @@
     else {
       if (u) pace(h, p, u, dt); else orbit(h, p, dt);
       if (h.state === 'in' ? h.pos.distanceTo(_to) < 25 : h.state !== 'run') h.state = u ? 'pace' : 'orbit';
+      if (h.state !== 'orbit') h.arc = null;   // (back round you later, it looks about afresh)
       if (h.state === 'orbit' || h.state === 'pace') gunner(h, p, dt);
     }
     attitude(h); RP.Searchlight.step(h, p, dt);
@@ -293,7 +295,7 @@
       }
       if (h.burst === 0 || !arc) { h.burst = 0; h.fireT = 2.6 + Math.random() * 1.8; }
     } else if (h.tell > 0) {
-      h.tell -= dt; if (h.tell <= 0) { if (los) { h.burst = 6 + Math.floor(Math.random() * 3); h.shotT = 0; } else h.fireT = 1; }
+      h.tell -= dt; if (h.tell <= 0) { if (los && RP.Searchlight.held) { h.burst = 6 + Math.floor(Math.random() * 3); h.shotT = 0; } else h.fireT = 1; }
     } else if (h.fireT <= 0 && los && p.alive && RP.Searchlight.held) { h.tell = 0.55; RP.Audio.ui('tick'); if (RP.Alert.seen) RP.Alert.seen(p.pos); }
   }
 

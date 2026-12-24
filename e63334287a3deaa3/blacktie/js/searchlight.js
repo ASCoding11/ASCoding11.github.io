@@ -56,7 +56,7 @@
     [beam, glare].forEach(function (m) { m.frustumCulled = false; m.visible = false; m.renderOrder = 5; });
   }
   SL.prepare = function () { if (!beam) build(); if (!beam.parent) { RP.R.scene.add(beam); RP.R.scene.add(glare); } beam.visible = glare.visible = false; };   // (before R.warm, so that nothing is compiled when it comes)
-  SL.off = function () { SL.U.value.fill(0); SL.k = 0; SL.at = null; SL.held = true; if (beam) beam.visible = glare.visible = false; };
+  SL.off = function () { SL.U.value.fill(0); SL.k = len = 0; SL.at = SL.dir = null; SL.held = true; if (beam) beam.visible = glare.visible = false; };
 
   // ------------------------------------------------------------------ its crew
   var LAMP = [0, -0.92, 1.87], _l = new T.Vector3(), _c = new T.Vector3(), _g = new T.Vector3(), _d = new T.Vector3(), _x = new T.Vector3(), _y = new T.Vector3(), _v = new T.Vector3();
