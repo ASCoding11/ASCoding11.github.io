@@ -204,6 +204,23 @@
       if (!l) for (var i = 0; i < 12; i++) { var a = i / 12 * TAU; S.tube(g, [[Math.sin(a) * 0.155, 0.34, Math.cos(a) * 0.155], [Math.sin(a) * 0.155, 0.88, Math.cos(a) * 0.155]], 0.009, 4, K, 'gloss'); }
     });
   };
+  // the green iron vent of a vault under the street: a square shaft that narrows upward, a pierced gable, a stub box on either side, a guard post
+  J.gasvent = function () {
+    return lv(3, function (g, l) {
+      var K = [0.062, 0.118, 0.1], D = [0.012, 0.03, 0.025], R = [0.16, 0.07, 0.03], q = Math.SQRT1_2 * 2, i;
+      S.lathe(g, 0, 0, [[0.165 * q, l ? 0 : 0.1], [0.145 * q, 2.12]], 4, K, 'paint', null, 1, { flat: true, turn: TAU / 8 });
+      [-1, 1].forEach(function (w) {   // (the gable's ends and slopes)
+        S.panel(g, [-0.145 * w, 2.12, 0.145 * w], [0.145 * w, 2.12, 0.145 * w], [0, 2.27, 0.145 * w], [0, 2.27, 0.145 * w], K, 'paint');
+        S.panel(g, [0.175 * w, 2.09, 0.17 * w], [0.175 * w, 2.09, -0.17 * w], [0, 2.285, -0.17 * w], [0, 2.285, 0.17 * w], K, 'paint'); S.panel(g, [0.175 * w, 2.088, -0.17 * w], [0.175 * w, 2.088, 0.17 * w], [0, 2.283, 0.17 * w], [0, 2.283, -0.17 * w], D, 'paint');
+        if (!l) for (i = -2; i <= 2; i++) box(g, i * 0.04, 2.145 + 0.018 * (2 - Math.abs(i)), 0.146 * w, 0.022, 0.03, 0.004, D, 'dull');
+        if (l > 1) return; var a = 0.155 * w, b = 0.3 * w, z = 0.12, h0 = 0.55, h1 = 0.44, f = w > 0;   // (a stub box, its top sloping away from the shaft)
+        S.panel(g, f ? [a, 0, z] : [b, 0, z], f ? [b, 0, z] : [a, 0, z], f ? [b, h1, z] : [a, h0, z], f ? [a, h0, z] : [b, h1, z], K, 'paint'); S.panel(g, f ? [b, 0, -z] : [a, 0, -z], f ? [a, 0, -z] : [b, 0, -z], f ? [a, h0, -z] : [b, h1, -z], f ? [b, h1, -z] : [a, h0, -z], K, 'paint');
+        S.panel(g, [b, 0, z * w], [b, 0, -z * w], [b, h1, -z * w], [b, h1, z * w], K, 'paint'); S.panel(g, [b, h1, z * w], [b, h1, -z * w], [a, h0, -z * w], [a, h0, z * w], K, 'paint'); if (!l) box(g, 0.235 * w, 0, 0, 0.14, 0.07, 0.25, R, 'dull', { skip: 'b' });
+      });
+      if (!l) { box(g, 0, 0, 0, 0.35, 0.1, 0.35, K, 'paint', { skip: 'b' }); box(g, 0, 1.93, 0, 0.302, 0.02, 0.302, D, 'dull'); }
+      if (l < 2) box(g, -0.62, 0, 0.12, 0.1, 1.05, 0.1, K, 'paint', { skip: 'b' });
+    });
+  };
   J.steelpost = function () { return lv(2, function (g, l) { S.lathe(g, 0, 0, [[0.155, 0], [0.155, 1.05], [0.145, 1.08], [0.001, 1.1]], l ? 8 : 18, [0.66, 0.66, 0.65], 'steel'); }); };
   // what the deliveries ride, along x like the bicycle: a heavy black electric one with mitts on its bars and a box behind (the box is the thing's tint) ...
   J.ebike = function (k) {
