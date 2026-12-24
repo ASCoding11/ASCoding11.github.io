@@ -32,6 +32,8 @@
   // x, z, half sizes: here a landmark's own walls stand on what the map calls open ground (tests/courts-check.js finds such places)
   var WALLED = [181, 2102, 31, 28, -319, 1551, 9, 18, -761, 1710, 14, 15, 785, 697, 9, 12, 638, 654, 12, 16,
     905, 218, 46, 12];   // (the last: people walk to Grand Central's doors there)
+  var SITES = [778, -1093, 36, 34];   // houses pulled down since the City's model, dug up now: x, z, half sizes (Madison Av and E 59 St: cleared in December 2025)
+  function dug(f) { for (var i = 0; i < SITES.length; i += 4) if (Math.abs(SITES[i] - f.x) < SITES[i + 2] && Math.abs(SITES[i + 1] - f.z) < SITES[i + 3]) return true; return false; }
   var PLAIN = [482, -1515, 60, 97];   // (and no murals or posters on these walls: the zoo and the Arsenal)
   // is there room: nothing of the city's there, nothing of ours, no place a mission needs, and open ground under it
   Q.free = function (x, z, r) {
@@ -137,7 +139,7 @@
 
   // a building going up
   USE.site = function (f) {
-    var nx = Math.min(6, Math.floor((f.w - 4) / 6)), nz = Math.min(5, Math.floor((f.d - 7) / 6)), i, j, k, up = nx * nz > 1 ? 2 + Math.floor(f.rnd() * Math.min(7, 2 + f.tall / 8)) : 1, w = f.w / 2, d = f.d / 2, z0 = -d + 1 + nz * 3, tint = f.pick(['#2f6a55', '#2c4f7c', '#3a6b8c', '#7a3a32']), gx = w - 4.5;
+    var nx = dug(f) ? 0 : Math.min(6, Math.floor((f.w - 4) / 6)), nz = Math.min(5, Math.floor((f.d - 7) / 6)), i, j, k, up = nx * nz > 1 ? 2 + Math.floor(f.rnd() * Math.min(7, 2 + f.tall / 8)) : 1, w = f.w / 2, d = f.d / 2, z0 = -d + 1 + nz * 3, tint = f.pick(['#2f6a55', '#2c4f7c', '#3a6b8c', '#7a3a32']), gx = w - 4.5;
     f.slab('dirt', 0, 0, f.w, f.d, 0, { c: '#b0a28a' }); f.paint('gravel', 0, d - 3, f.w * 0.95, 6, 0, { c: '#9a958a' }); f.paint('tyres', gx, d - 5, 3, 10, 0, { p: 1.8 }); f.paint('tyres', gx - 3, d - 4, 3, 9, 0.7, { p: 1.8 });
     // the hoarding, bills on it
     function run(x0, z0, x1, z1, gap, bills) { var L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / 2.43)), yaw = Math.atan2(-(z1 - z0), x1 - x0); for (i = 0; i < n; i++) { var u = (i + 0.5) / n, x = x0 + (x1 - x0) * u; if (gap && Math.abs(x - gx) < 2.9) continue; f.K.push(['add', 'hoarding', x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n, yaw, { s: L / n / 2.43, sy: 1, tint: tint }]); if (bills && i % 3 === 1 && f.rnd() < 0.7) f.sign('bills', x, 0.55, z0 + 0.035, 2.3 * 1.4, 1.0, 0, { wear: 0.25 }); } }
@@ -330,7 +332,7 @@
   function tileIn(t) {
     var A = DATA && DATA[t.k], t0 = performance.now(); if (!A || U.tiles[t.k]) return; var o = U.tiles[t.k] = { t: t, plans: [], at: 0, cmd: 0, L: Y.lot('open ' + t.k, { x: 0, z: 0, passing: true }) }, i, j, k, f; t.more = {};
     for (i = 0; i < A.length; i += 7) {
-      f = new Plan(t, [A[i], t.x0 + A[i + 1] / 4, t.z0 + A[i + 2] / 4, A[i + 3] / 500, A[i + 4] / 4, A[i + 5] / 4, A[i + 6]]); if (spoken(f.x, f.z, Math.min(f.w, f.d) / 2, null, f.cls === 3 && (f.area > 250 || f.F !== 1)) || RP.Play && RP.Play.on(f.x, f.z, f.c, f.s, f.w, f.d)) continue; k = use(f); if (!k) continue; for (j = 0; j < WALLED.length; j += 4) if (Math.abs(WALLED[j] - f.x) < WALLED[j + 2] && Math.abs(WALLED[j + 1] - f.z) < WALLED[j + 3]) break; if (j < WALLED.length) continue;
+      f = new Plan(t, [A[i], t.x0 + A[i + 1] / 4, t.z0 + A[i + 2] / 4, A[i + 3] / 500, A[i + 4] / 4, A[i + 5] / 4, A[i + 6]]); if (!dug(f) && spoken(f.x, f.z, Math.min(f.w, f.d) / 2, null, f.cls === 3 && (f.area > 250 || f.F !== 1)) || RP.Play && RP.Play.on(f.x, f.z, f.c, f.s, f.w, f.d)) continue; k = dug(f) ? 'site' : use(f); if (!k) continue; for (j = 0; j < WALLED.length; j += 4) if (Math.abs(WALLED[j] - f.x) < WALLED[j + 2] && Math.abs(WALLED[j + 1] - f.z) < WALLED[j + 3]) break; if (j < WALLED.length) continue;
       // a place a mission needs is in it, or at its edge: nothing that shuts it off
       for (j = 0; j < KEEP.length; j += 2) { var kx = KEEP[j] - f.x, kz = KEEP[j + 1] - f.z; if (Math.abs(kx * f.c - kz * f.s) < f.w / 2 + 3 && Math.abs(kx * f.s + kz * f.c) < f.d / 2 + 3) { f.kept = true; if (/site|vacant|boarded|works|garden|estate|backyards|front/.test(k)) k = 'court'; break; } } f.kind = k;
       // what the city has put there already
