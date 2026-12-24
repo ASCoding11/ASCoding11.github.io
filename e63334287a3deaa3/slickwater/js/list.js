@@ -175,6 +175,7 @@
       city/landmarks/chelsea-houses
       city/landmarks/chelsealofts
       city/landmarks/chelsearest
+      city/landmarks/eastsidepatch
       city/landmarks/villageblocksdata
       city/landmarks/villagesturn
       city/landmarks/villagebigdata
@@ -343,6 +344,7 @@
       city/landmarks/eastsidephoto5
       city/landmarks/eastsideriver
       city/landmarks/eastsidephoto6
+      city/landmarks/eastsidephoto7
       city/landmarks/eastsidedoors
       city/landmarks/eastsidehospital
       city/landmarks/mideast-corners

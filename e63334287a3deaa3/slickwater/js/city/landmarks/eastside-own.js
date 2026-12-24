@@ -127,16 +127,6 @@
     [[1856.6, 768], [1856.6, 785], [1856.6, 802], [1845.6, 803.5]].forEach(function (p) { k.lathe(p[0], p[1], [[0.4, -1], [0.4, 5.2], [0, 5.9]], 8, 'esWhite'); k.solid(p[0], p[1], 0.35, 0.35, 0, 5.4); });
   } });
 
-  // ------------------------------------------------------------------ the heliport at 34th Street: a slab over the river, white rings, a low blue house, a windsock
-  L.add('esHeliport', { x: 1826, z: 920, near: 170, high: 6, local: true, shell: function (k) {
-    var y = 0.17, ring = function (x, z, r) { for (var i = 0; i < 24; i++) { var a = PI * i / 12, b = PI * (i + 1) / 12, p = function (t, q) { return [x + Math.cos(t) * q, y, z - Math.sin(t) * q]; }; k.poly([p(a, r - 0.35), p(a, r), p(b, r), p(b, r - 0.35)], 'esWhite', { n: [0, 1, 0] }); } [[-1.5, 0, 0.5, 5], [1.5, 0, 0.5, 5], [0, 0, 2.6, 0.5]].forEach(function (b) { k.cap([x + b[0] - b[2] / 2, z + b[1] - b[3] / 2, x + b[0] + b[2] / 2, z + b[1] - b[3] / 2, x + b[0] + b[2] / 2, z + b[1] + b[3] / 2, x + b[0] - b[2] / 2, z + b[1] + b[3] / 2], y, 'esWhite'); }); };
-    ring(1834, 929, 5.6); ring(1836, 948, 5.6); k.box(1809, 902, 9, 16, 0, 3.4, 'esfGlass', { top: 'gravel' }); k.box(1809, 902, 9.8, 16.8, 3.4, 4.1, 'esBlue', { plain: true, top: 'gravel' }); k.solid(1809, 902, 4.5, 8, 0, 4.1);
-  }, detail: function (k) {
-    k.at(1813.95, 902, PI / 2); V.text(k, 'HELIPORT', 0, 3.5, 0.5, 0.03, 'vWhite', { w: 1 }); E.doors(k, 0, 2.2, 2.4, 'glassDoor', 0.06); k.at(1809, 910.45, 0); V.text(k, 'E 34 STREET', 0, 3.5, 0.5, 0.03, 'vWhite', { w: 1 });
-    k.at(); k.tube([[1841, 0.1, 918.5], [1841, 6, 918.5]], 0.07, 6, 'esWhite'); k.tube([[1841, 5.9, 918.5], [1841.8, 5.8, 919], [1843, 5.4, 919.8]], 0.26, 8, 'clothR'); k.solid(1841, 918.5, 0.12, 0.12, 0, 6);
-    k.at(1822, 917.2, 0); V.rails(k, -8, 6, 0, 0.1, 1.2, { gap: 0.6 }); for (var i = 0; i < 5; i++) { k.at(); k.box(1842.6, 922 + i * 7, 0.25, 0.25, 0.1, 0.5, 'esGlowG', P0); }
-  } });
-
   // ------------------------------------------------------------------ 470 Park Avenue South, 31st to 32nd Street: the silk trade's two lofts of 1912, a foot painted white, and the bronze clock on it.
   // The figures and the relief on the clock are our own; outlines and heights from the tiles, i.e. the scan of 2017
   S('esSilk', { kind: 1, bay: 5.4, fh: 3.7, w: 4.1, h: 2.45, sill: 0.8, n: 3, mw: 0.16, dep: 0.3, px: 1, py: 2, fr: 0.05, tex: 'brickbuff', wall: '#9b8a70', mu: '#3f423f', bl: 0.35, e: 0.9 }); S('esSilkP', { kind: 0, tex: 'stucco', wall: '#b3a68e', rough: 0.8 });
@@ -185,7 +175,7 @@
   O.towers({ esGramercy38: 'l #8d8377 S | Lime 11 | round fresh flats noshops trim=lime', esThird585: 'k red S | Iron 4 | old flats crown=.7' });
   // each: middle, the fence from corner to corner (street on its right hand seen from inside: runs so that the plot lies to the left), the plot
   [['esLot22', 1571, 1813, [[1560.2, 1828.4, 1582.4, 1828.4]], [1560.2, 1798.4, 1560.2, 1828.4, 1582.4, 1828.4, 1582.4, 1798.4]],
-    ['esLot38', 1251, 541, [[1220.4, 532.6, 1220.4, 549.3], [1220.4, 549.3, 1282.6, 549.3]], [1220.4, 532.6, 1220.4, 549.3, 1282.6, 549.3, 1282.6, 527, 1241.6, 527, 1241.6, 532.6]],
+    ['esLot38', 1240, 541, [[1220.4, 532.6, 1220.4, 549.3], [1220.4, 549.3, 1259.3, 549.3]], [1220.4, 532.6, 1220.4, 549.3, 1259.3, 549.3, 1259.3, 527, 1244, 527, 1244, 532.6]],
     ['esLot33', 612, 946, [[598.6, 938.4, 598.6, 953.4], [598.6, 953.4, 627, 953.4]], [598.6, 938.4, 598.6, 953.4, 627, 953.4, 627, 938.4]],
     ['esLot28', 1028, 1337, [[1016.4, 1345.6, 1038.8, 1345.6], [1038.8, 1345.6, 1038.8, 1327.8]], [1016.4, 1327.8, 1016.4, 1345.6, 1038.8, 1345.6, 1038.8, 1327.8]],
     ['esLot40', 979.7, 425, [[982.7, 410, 976.7, 410]], [976.7, 410, 976.7, 439, 982.7, 439, 982.7, 410]]].forEach(function (q) {

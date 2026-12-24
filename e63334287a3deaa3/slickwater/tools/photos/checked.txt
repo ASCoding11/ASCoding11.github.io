@@ -1,0 +1,271 @@
+248	425 5 AVENUE	NOT fixed: drawn as ochre brick with punched windows, in life pale piers with dark strips and a stepped crown (mideast-towers, Midtown East's)
+250	10 EAST 40 STREET	NOT fixed: its shaft is paler than in life (mideast-towers, Midtown East's)
+253	242 MADISON AVENUE	ok
+254	261 MADISON AVENUE	photograph shows a room inside: can't be judged
+255	273 MADISON AVENUE	NOT fixed: greyish limestone on the photograph (mideast-towers, Midtown East's)
+256	26 EAST 38 STREET	fixed: plain brown-red brick without fire stairs, was tan; its picture window is missing
+257	31 EAST 38 STREET	ok
+258	36 EAST 38 STREET	fixed: grey-brown stone, was cream
+259	38 EAST 38 STREET	fixed: grey stone with a stoop, was dark red with fire stairs and a shop
+260	90 PARK AVENUE	photograph shows a room inside: can't be judged
+261	56 PARK AVENUE	fixed: violet-grey bands instead of blue glass; the green glass slot at its side is missing
+262	70 PARK AVENUE	ok; round-headed street floor missing
+263	104 EAST 40 STREET	ok as far as an old drawing shows
+265	108 EAST 38 STREET	fixed: darker brick, was too orange
+266	116 EAST 38 STREET	ok
+267	114 EAST 40 STREET	the photograph's little red house is gone, the lot is empty in the City's outlines
+268	124 EAST 38 STREET	ok
+269	118 EAST 40 STREET	photograph shows three windows only; wall ok
+270	126 EAST 38 STREET	ok
+271	128 EAST 38 STREET	fixed: pink brick, bay window, honey door
+272	134 EAST 38 STREET	ok
+273	331 LEXINGTON AVENUE	photograph shows the door only
+274	144 EAST 39 STREET	rebuilt after the photograph (es39e144)
+275	152 EAST 38 STREET	garden gate only, no view from the street
+276	600 3 AVENUE	ok
+277	221 EAST 37 STREET	fixed: taupe brick, was sand; it still shows more and lower floors than the photograph
+278	240 EAST 38 STREET	ok
+279	330 EAST 38 STREET	the photograph shows another house, not the Corinthian
+309	391 5 AVENUE	the photograph is a furrier's advertisement: can't be judged
+310	397 5 AVENUE	rebuilt: the old jeweller's palace in three tiers with round heads
+311	11 EAST 36 STREET	an old drawing: ok as far as it shows
+312	200 MADISON AVENUE	fixed: dark red brick, was tan
+313	232 MADISON AVENUE	photograph shows the carved door only
+314	233 MADISON AVENUE	ok
+315	229 MADISON AVENUE	an old photograph, the house was replaced by the Morgan Library's hall of 2006 and the old rectory: ok as it is now
+316	219 MADISON AVENUE	an old photograph, the Morgan Library's annex stands there now: ok
+317	47 EAST 34 STREET	fixed: brown brick, was pink
+318	10 PARK AVENUE	ok
+319	16 PARK AVENUE	photograph shows a lobby only
+320	57 PARK AVENUE	ok, stone greyer in life
+321	15 PARK AVENUE	photograph shows a lobby only
+322	23 PARK AVENUE	fixed: dark red-brown, windows on its 35th Street side
+323	104 EAST 35 STREET	fixed: the row in mauve-brown with round doors on the street
+324	105 EAST 35 STREET	ok
+325	109 EAST 35 STREET	ok (its blue door)
+326	112 EAST 35 STREET	fixed: the church is off-white; its iron porch is missing
+327	123 EAST 35 STREET	new: the Lanier house (esLanier)
+328	124 EAST 37 STREET	ok
+329	288 LEXINGTON AVENUE	the photograph shows one corner of a house only, not surely this one
+330	132 EAST 36 STREET	ok
+331	130 EAST 37 STREET	ok
+332	142 EAST 35 STREET	ok; the iron stair before its door is missing
+333	150 EAST 35 STREET	photograph shows the door only
+334	155 EAST 35 STREET	ok (the white one of the three)
+335	150 EAST 36 STREET	NOT checked: no view of it in the game, the photograph shows a red carriage house
+336	554 3 AVENUE	ok; balconies at its corners still missing
+337	243 EAST 34 STREET	ok
+338	314 EAST 35 STREET	ok
+339	650 1 AVENUE	ok: the photograph of 2024 has it half taken apart, floors being added on top
+340	630 1 AVENUE	ok
+361	341 5 AVENUE	the photograph's low house with the big arches is gone, its corner is the empty lot beside this one
+362	349 5 AVENUE	photograph shows the street, the house is hardly seen: ok as far as it goes
+363	285 5 AVENUE	photograph shows a building pit: can't be judged
+364	8 EAST 34 STREET	the photograph shows another house, a brown tower of forty floors
+365	14 EAST 34 STREET	photograph shows a room inside: can't be judged
+366	12 EAST 31 STREET	fixed: red brick over stone, was buff; its bronze bay windows are missing
+367	13 EAST 30 STREET	fixed: dark brown brick; the round heads on its top floor are missing
+368	18 EAST 31 STREET	fixed: dark red brick; the carved white stone round the windows is missing
+369	134 MADISON AVENUE	photograph shows the door only
+370	148 MADISON AVENUE	an old photograph of houses that are gone
+371	128 MADISON AVENUE	the photograph shows the glass tower beside it, not this house
+372	127 MADISON AVENUE	fixed: dark brown bands with long windows, was buff; only its edge is in the picture
+373	179 MADISON AVENUE	the photograph shows another house, a brown block of twenty floors
+374	29 EAST 32 STREET	fixed: mauve-brown Roman brick and brownstone, was tan
+375	30 EAST 31 STREET	the photograph's purple house is gone, the tower of 30 East 31st stands there: ok
+376	34 EAST 32 STREET	ok; the green copper of its bay windows is missing
+377	2 PARK AVENUE	ok
+378	64 EAST 34 STREET	fixed: red stone, was grey; its two gabled dormers are missing
+379	471 PARK AVENUE SOUTH	the photograph shows the glass tower behind: can't be judged
+380	1 PARK AVENUE	the photograph shows 3 Park Avenue's neighbours: can't be judged
+381	3 PARK AVENUE	ok
+382	160 LEXINGTON AVENUE	ok
+383	137 EAST 30 STREET	an old photograph of a porch: can't be judged
+384	166 EAST 34 STREET	ok
+385	207 EAST 32 STREET	ok
+386	207 EAST 30 STREET	the photograph's church is gone
+387	238 EAST 31 STREET	ok
+448	275 5 AVENUE	the photograph shows the black glass tower beside it, not this house
+449	4 EAST 28 STREET	fixed: grey, was all tan; its green copper bays are missing
+450	11 EAST 26 STREET	photograph shows the street: can't be judged
+451	15 EAST 26 STREET	ok
+452	16 EAST 30 STREET	ok
+453	21 EAST 26 STREET	fixed: red brick with stone, was all stone
+454	62 MADISON AVENUE	an old photograph of a house that is gone
+455	89 MADISON AVENUE	ok; stone greyer in life
+456	99 MADISON AVENUE	fixed: whiter stone
+457	38 EAST 29 STREET	the photograph's little blue house is gone, the tower of 30 East 29th stands there
+458	402 PARK AVENUE SOUTH	ok
+459	434 PARK AVENUE SOUTH	photograph shows a gable of the roof: its round top is missing
+460	404 PARK AVENUE SOUTH	photograph shows a sign: can't be judged
+461	425 PARK AVENUE SOUTH	the photograph shows 425 Park Avenue, not Park Avenue South
+462	419 PARK AVENUE SOUTH	photograph shows two windows in pink tile: the tile of its lower floors is missing
+463	381 PARK AVENUE SOUTH	fixed: grey brick, was dark piers; the great stone arches on top are missing
+464	105 EAST 29 STREET	changed to red brick; its carved frames and mansard are missing
+465	117 EAST 26 STREET	fixed: the first of the row is red, the second white, their stoops as they were
+466	88 LEXINGTON AVENUE	changed to tan brick, was white
+467	137 EAST 27 STREET	ok
+468	138 EAST 27 STREET	ok; the sunburst over its door sits right, its iron porch is missing
+469	140 EAST 30 STREET	fixed: burnt orange with round heads on the street and one iron balcony along both houses, was tan
+470	142 EAST 30 STREET	fixed: yellow, black shutters, red doors, a porch of iron lace
+471	143 EAST 29 STREET	photograph shows the door only
+472	141 EAST 28 STREET	the photograph shows the school next to it; the church is ok
+473	385 3 AVENUE	ok; its blank corner of red brick is right
+474	203 EAST 29 STREET	ok: the white boarded house and the brick carriage house beside it were made after these photographs
+475	217 EAST 28 STREET	ok
+476	222 EAST 27 STREET	ok (its red door)
+477	301 EAST 29 STREET	an old photograph, the hospital's house has been raised since: ok
+568	5 EAST 22 STREET	ok
+569	2 MADISON AVENUE	photograph shows the tower across the street; no view in the game
+570	10 EAST 23 STREET	photograph shows the tower and the row beside it: ok
+571	18 EAST 23 STREET	the photograph shows a building site next door
+572	27 MADISON AVENUE	photograph shows a shop's clocks: can't be judged; the court house is ok
+573	34 EAST 23 STREET	ok
+574	40 EAST 23 STREET	ok
+575	1 MADISON AVENUE	ok: the glass tower of 2023 stands on the old stone block now
+576	42 EAST 23 STREET	NOT right: the slim house with the dark mauve iron bay is drawn as one with its big neighbour
+577	304 PARK AVENUE SOUTH	fixed: taupe brick over a foot with arches, was all limestone
+578	295 PARK AVENUE SOUTH	photograph shows terracotta children on a corner only
+579	315 PARK AVENUE SOUTH	photograph shows the street floor only: ok
+580	125 EAST 24 STREET	rebuilt after the photograph: the red residence with its porch (es24e125), was a white iron front with a comedy club
+581	122 EAST 23 STREET	photograph shows the building half taken apart; the dark grid is ok
+582	50 LEXINGTON AVENUE	ok
+583	131 EAST 23 STREET	fixed: grey shaft with a pale stone top, was all cream; the statues' arches are simpler
+584	77 LEXINGTON AVENUE	fixed: grey, was cream
+585	137 EAST 25 STREET	fixed: red piers with wide windows, was tan
+586	155 EAST 23 STREET	rebuilt after the photograph: three great arches, little arches above, iron balconies; its shops are ours
+587	318 3 AVENUE	ok; its shop on the avenue is out of the picture
+588	219 EAST 25 STREET	photograph shows the skyline: can't be judged
+589	218 EAST 25 STREET	fixed: red brick and ivy, a low stoop
+590	220 EAST 25 STREET	photograph shows the entrance only; ours has no round columns nor glass blocks
+591	223 EAST 25 STREET	ok, made after this photograph
+592	234 EAST 23 STREET	fixed: darker red, was pinkish
+593	242 EAST 25 STREET	fixed: tan brick, was white
+679	153 5 AVENUE	ok
+680	141 5 AVENUE	ok; the stone is greyer in life
+681	123 5 AVENUE	NOT right: dark blue iron over the shop on the photograph, pale iron here
+682	119 5 AVENUE	fixed: pale grey stone all over, was red brick
+683	129 5 AVENUE	fixed: buff stone, was red brick; the dark iron half beside it is missing
+684	149 5 AVENUE	NOT checked: the game's camera stands inside a roof
+685	929 BROADWAY	ok
+686	5 EAST 20 STREET	wrong shop front: a cafe with a pink awning on the photograph, a closed gate here; window hoods missing
+687	915 BROADWAY	fixed: brown-tan brick, was limestone
+688	881 BROADWAY	ok
+689	11 EAST 20 STREET	fixed: red brick, was buff; the dark gable is missing
+690	903 BROADWAY	ok
+691	901 BROADWAY	ok
+692	932 BROADWAY	fixed: pale bands of windows, was a loft with arches; the round corner is missing
+693	889 BROADWAY	fixed: red brick, was tan; its gabled roof is simpler
+694	922 BROADWAY	the photograph shows the tower across the street, not this house
+695	10 EAST 22 STREET	the photograph shows a building site elsewhere
+696	902 BROADWAY	the photograph shows 900 Broadway across 20th Street, which stands in the game (goelet894)
+697	21 EAST 21 STREET	NOT right: a round bay in crimson under a stepped gable on the photograph
+698	18 EAST 22 STREET	ok
+699	20 EAST 22 STREET	ok
+700	890 BROADWAY	fixed: brown-grey stone, was yellow brick
+701	880 BROADWAY	ok
+702	42 EAST 20 STREET	photograph shows the two doors only; they are missing
+703	278 PARK AVENUE SOUTH	ok
+704	230 PARK AVENUE SOUTH	fixed: mauve brick with white stone, was ashen stone; the photograph shows a gate only
+705	268 PARK AVENUE SOUTH	the photograph shows another Park Avenue (270): not judged
+706	257 PARK AVENUE SOUTH	photograph shows a bronze shop window only
+707	102 EAST 22 STREET	fixed: red brick, was tan; the photograph shows an ornament only
+708	111 EAST 22 STREET	fixed: mauve brick with great steel windows over pale stone, was tan with small ones
+709	117 EAST 19 STREET	photograph shows a carving only
+710	116 EAST 19 STREET	fixed: dark red brick, was buff; its wide studio window is missing
+711	81 IRVING PLACE	fixed: red-brown brick, was tan; the photograph shows a tile only
+712	2 LEXINGTON AVENUE	the photograph shows 599 Lexington: not judged
+713	73 IRVING PLACE	ok
+714	1 LEXINGTON AVENUE	the photograph shows 641 Lexington: not judged
+715	80 IRVING PLACE	fixed: red brick under ivy, was bare brownstone
+716	78 IRVING PLACE	fixed: grey, was buff
+717	7 LEXINGTON AVENUE	the photograph shows 599 Lexington: not judged
+718	82 IRVING PLACE	the photograph shows the house at the park's corner, which stands in the game (eastsidephoto3)
+719	127 EAST 19 STREET	the photograph shows a window of 123 East 19th: not judged
+720	126 EAST 19 STREET	the photograph shows 124 next door, built after it: black brick stable with a stepped gable and a red door (es19e124), was a restaurant front
+721	134 EAST 22 STREET	fixed: red brick, was tan
+722	135 EAST 19 STREET	fixed: dark brick with leaded windows, was white; its door arch is missing
+723	144 EAST 22 STREET	fixed: mauve-red brick and no shops, was a laundromat
+724	150 EAST 22 STREET	rebuilt after the photograph: the stable with its stepped gable and the glass house behind (es22e150)
+725	152 EAST 22 STREET	fixed: dark red brick and no shops; its gables are missing
+726	206 EAST 20 STREET	rebuilt after the photograph: the plum studio with two round-headed windows (es20e206)
+727	205 EAST 22 STREET	photograph shows an ornament only
+728	214 EAST 21 STREET	fixed: red-brown brick over an arched foot, no shops
+729	217 EAST 22 STREET	NOT right: the photograph shows the small iron bay at 215, whose lot isn't clear in the City's outlines
+730	220 EAST 22 STREET	changed: balconies on its front; in life they are of metal in a pale curved bay
+731	225 EAST 21 STREET	fixed: red brick without a shop, was brown over a pharmacy
+732	240 EAST 21 STREET	fixed: red brick with pale stone, was buff; the photograph shows the door only
+733	321 2 AVENUE	ok, made after this photograph
+734	365 1 AVENUE	ok, made after this photograph
+803	103 5 AVENUE	fixed: pale stone, was dark brick; its one great arch is missing
+804	91 5 AVENUE	photograph shows a statue on the wall only
+805	105 5 AVENUE	fixed: grey stone, was yellow brick
+806	109 5 AVENUE	ok
+807	7 EAST 15 STREET	fixed: red brick; the round bay and arches are simpler
+808	5 EAST 16 STREET	NOT right: a red sandstone shop front between two arched doors on the photograph
+809	9 EAST 16 STREET	ok
+810	14 EAST 16 STREET	an old engraving: not judged
+811	11 EAST 17 STREET	fixed: dark brick, was light red
+812	16 EAST 18 STREET	fixed: tan, was limestone
+813	18 EAST 16 STREET	fixed: white piers with dark panels, was red brick
+814	873 BROADWAY	ok
+815	867 BROADWAY	fixed: red brick with single windows, was dark panels
+816	31 UNION SQUARE	ok
+817	15 UNION SQUARE WEST	ok
+818	35 UNION SQUARE	fixed: red brick with pale trim, was buff
+819	37 UNION SQUARE	fixed: grey piers of our time, was a cream loft with arches
+820	29 UNION SQUARE	fixed: bands of glass with sea-green panels (esUnion29), was white
+821	17 UNION SQUARE	the photograph shows 15 next door: not judged
+822	33 UNION SQUARE	ok
+823	857 BROADWAY	rebuilt after the photograph: the red side wall with its fire escape and the yellow iron corner (esUnion857), was grey arches; its name is ours
+824	21 UNION SQUARE	the photograph shows 15 at the other corner: not judged
+825	876 BROADWAY	ok
+826	874 BROADWAY	ok
+827	872 BROADWAY	fixed: white piers with dark windows between, was plain grey
+828	862 BROADWAY	ok: the white house in the middle of the row
+829	860 BROADWAY	fixed: taupe brick, was yellow with dark panels
+830	200 PARK AVENUE SOUTH	ok; paler than in life
+831	220 PARK AVENUE SOUTH	fixed: red brick with dark bays over a stone foot, was buff
+832	44 UNION SQUARE	ok
+833	20 UNION SQUARE	the photograph is of the house before this bank: ok
+834	32 UNION SQUARE	an indoor photograph: not judged
+835	104 EAST 17 STREET	fixed: red without shutters
+836	105 EAST 15 STREET	rebuilt after the photograph: brown stone, two round bays, a porch of tall columns, was plain buff brick
+837	106 EAST 17 STREET	fixed: red-brown brick, was cream
+838	111 EAST 15 STREET	ok
+839	112 EAST 17 STREET	fixed: brownstone, was tan; its porch of short round columns is missing
+840	118 EAST 18 STREET	fixed: brownstone, was tan
+841	119 EAST 17 STREET	ok, made after this photograph
+842	118 EAST 17 STREET	fixed: red brick with round heads on top
+843	120 EAST 17 STREET	fixed: red brick, was grey with shutters
+844	51 IRVING PLACE	ok
+845	65 IRVING PLACE	fixed: red brick, was yellow; the green shop front round the corner is ours
+846	57 IRVING PLACE	ok; paler glass in life
+847	49 IRVING PLACE	ok
+848	47 IRVING PLACE	ok
+849	22 IRVING PLACE	photograph shows the door only; ok
+850	30 IRVING PLACE	fixed: tawny brick piers with wide windows, was yellow
+851	56 IRVING PLACE	photograph shows the stoop only; ok
+852	135 EAST 18 STREET	fixed: the pink row with brown round hoods (133 to 143), was orange, red and cream
+853	135 EAST 15 STREET	fixed: red brick with a stoop, was tan with fire stairs
+854	145 EAST 18 STREET	NOT changed: the photograph shows the row through trees, its blue and plum houses can't be told apart
+855	137 EAST 15 STREET	fixed: red brick with shutters and a high stoop, was dark with fire stairs
+856	141 EAST 17 STREET	fixed: the crimson front with a bicycle shop, was dark brick; it has three floors here, two in life
+857	153 EAST 18 STREET	fixed: dark red with fire stairs, was buff; its bays are missing
+858	143 EAST 17 STREET	fixed: yellow brick, was red; its blue awning is missing
+859	209 EAST 17 STREET	the photograph shows 209 next door, made after it: ok
+860	223 EAST 17 STREET	fixed: white marble, was dark red
+861	233 EAST 17 STREET	ok; redder in life
+862	235 EAST 18 STREET	ok, made after this photograph
+863	239 EAST 17 STREET	ok, made after this photograph
+864	245 EAST 17 STREET	ok; its brick is redder and its roof has a row of small dormers in life
+865	315 2 AVENUE	ok, made after this photograph
+866	325 EAST 17 STREET	ok, made after this photograph
+867	326 EAST 18 STREET	photograph shows the iron porches of the row, which stand in the game's detail
+868	348 EAST 15 STREET	ok; its street floor is buff stone with a red awning in life
+954	5 UNION SQUARE	the photograph shows another corner of the square: not judged
+955	1 UNION SQUARE WEST	ok
+990	235 EAST 14 STREET	an old engraving of the house before this one: not judged
+993	231 2 AVENUE	ok
+994	235 2 AVENUE	ok; the photograph shows its porch of columns on the side street, missing here
+996	236 2 AVENUE	fixed: red brick with white stone, was all pale; the photograph shows the door only
