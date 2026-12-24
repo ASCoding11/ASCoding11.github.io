@@ -370,7 +370,10 @@
     var sunUp = Math.max(0, S.true.y), cl = [0, 0, 0], sc = full * (el > 2 ? hold : 1 / Math.max(1, lum(clT) * full / 1.3)) * ss(el, -4.5, 1), opaq = ss(cov, 0.1, 0.95); 
     var white = 0.6 * (1 - ss(el, 2, 9)), clL = lum(clT);   // (a low sun's red comes down through the cloud half washed out)
     for (c = 0; c < 3; c++) cl[c] = (M.lerp(clT[c], clL, white) * sc * (0.16 + 0.22 * sunUp) * (1 - 0.72 * grey) + airUp[c] * X * WB[c] * 0.75 * (1 - 0.5 * grey) + S.glow[c] * 1.6 + (W.flash || 0) * (0.5 + 0.12 * c));
-    var f = S.fogU.value, amb = 1.12 * (1 + 0.8 * S.lampK), sh = [], n = 0, gr = S.groundV, bare = M.lerp(1, 0.75, thick);
+    // (under a closed sky by day walls are much darker than the clouds: about 1 to 6 in photographs, where all of that light made it 1 to 2; the camera opens a little for it, S.under. Rain has its own numbers)
+    var under = thick * ss(el, 0, 12) * (1 - ss(grey, 0.4, 0.75));
+    S.under = under;   // (render.js: and the camera opens a little)
+    var f = S.fogU.value, amb = 1.12 * (1 + 0.8 * S.lampK) * (1 - 0.45 * under), sh = [], n = 0, gr = S.groundV, bare = M.lerp(1, 0.75, thick);
     for (i = 0; i < 27; i++) sh.push(0);
     up[0] = up[1] = up[2] = 0;
     var turn = Math.atan2(S.true.z, S.true.x);

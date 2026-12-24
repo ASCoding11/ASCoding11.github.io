@@ -116,12 +116,12 @@
   // how the water leans at p: sl, the slope of the waves seen one by one; spread, of those too small to see; crest, how high (also for the lamps' streaks, night.js)
   S.SLOPE = [
     '  float spread = 0.0012; vec2 sl = vec2(0.0); vec4 w;',
-    '  w = texture2D(tWave, p * 0.0217 + uTime * vec2(-0.0052, -0.0104), -0.8); sl += w.xy * 0.014; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0006; float crest = w.a;',
+    '  w = texture2D(tWave, p * 0.047 + uTime * vec2(-0.0090, -0.0180), -0.8); sl += w.xy * 0.014; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0006; float crest = w.a;',
     // (the same once more, turned and at a size that never falls in step with the first: one picture alone shows its 85 m squares from a roof)
-    '  w = texture2D(tWave, vec2(p.x * 0.788 - p.y * 0.616, p.x * 0.616 + p.y * 0.788) * 0.0137 + uTime * vec2(0.0036, -0.0073)); { vec2 t = vec2(w.x * 0.788 + w.y * 0.616, w.y * 0.788 - w.x * 0.616); sl += t * 0.013; } spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0006;',
-    '  w = texture2D(tWave, vec2(p.y * 0.94 + p.x * 0.34, p.y * 0.34 - p.x * 0.94) * 0.079 + uTime * vec2(-0.027, 0.010), -0.8); sl += vec2(w.x * 0.34 - w.y * 0.94, w.x * 0.94 + w.y * 0.34) * 0.098; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0077;',
+    '  w = texture2D(tWave, vec2(p.x * 0.788 - p.y * 0.616, p.x * 0.616 + p.y * 0.788) * 0.0293 + uTime * vec2(0.0062, -0.0126)); { vec2 t = vec2(w.x * 0.788 + w.y * 0.616, w.y * 0.788 - w.x * 0.616); sl += t * 0.013; } spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0006;',
+    '  w = texture2D(tWave, vec2(p.y * 0.94 + p.x * 0.34, p.y * 0.34 - p.x * 0.94) * 0.163 + uTime * vec2(-0.041, 0.015), -0.8); sl += vec2(w.x * 0.34 - w.y * 0.94, w.x * 0.94 + w.y * 0.34) * 0.105; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0077;',
     '  #ifdef SEA_FINE',
-    '  w = texture2D(tWave, p.yx * 0.19 + uTime * vec2(-0.041, -0.052), -0.8); sl += w.yx * 0.062; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0038;',
+    '  w = texture2D(tWave, p.yx * 0.39 + uTime * vec2(-0.062, -0.078), -0.8); sl += w.yx * 0.062; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0038;',
     '  #else', '  spread += 0.0038;', '  #endif',
     // (the harbour's chop is short and steep: waves of one to three metres, many small faces, some of them turned away from the sky and dark)
     // seen from high up a river is calm: single waves melt into a sheen, with broad streaks where the wind or the tide runs
@@ -162,9 +162,9 @@
         '  float wk = 0.0; if (uWake.w > 0.0) { vec2 q = (p - uWake.xy) / uWake.z + 0.5; if (q.x > 0.002 && q.x < 0.996 && q.y > 0.002 && q.y < 0.996) { vec4 c = texture2D(tWake, q); wk = c.r; sl += (vec2(texture2D(tWake, q + vec2(0.002, 0.0)).g, texture2D(tWake, q + vec2(0.0, 0.002)).g) - c.g) * 1.3; } }',
         '  float crown = 0.0; if (uRain > 0.02) { spread += 0.0035 * uRain; float px = max(length(dFdx(p)), length(dFdy(p))), k = smoothstep(0.10, 0.03, px); if (k > 0.0) { vec3 a = drops(p * 2.3, px * 2.3), b = drops(p.yx * 3.7 + 11.3, px * 3.7); sl += (a.xy * 1.5 + b.yx * 1.1) * k; crown = (a.z + b.z * 0.7) * k; } }',
         // (a wave's back leans away from a low eye, and the crest before it hides most of that: left alone it shone like foam)
-        '  { vec2 hv = V.xz / max(length(V.xz), 1e-3); float aw = min(-dot(sl, hv) + V.y * 0.5, 0.0); sl += hv * aw * 0.8 * smoothstep(0.7, 0.2, V.y); }',
+        '  { vec2 hv = V.xz / max(length(V.xz), 1e-3); float aw = min(-dot(sl, hv) - 0.02, 0.0); sl += hv * aw * smoothstep(0.7, 0.2, V.y); }',
         '  vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y)); float rough = sqrt(spread);',
-        '  vec3 Nv = normalize(N + vec3(V.x, 0.0, V.z) * rough * mix(2.1, 1.1, high) * (1.0 - V.y)); float cv = max(dot(Nv, V), 0.02), fres = 0.02 + 0.98 * pow(1.0 - cv, 5.0 * exp(-2.0 * rough)) / (1.0 + mix(30.0, 16.0, high) * pow(rough, 1.5));',
+        '  vec3 Nv = normalize(N + vec3(V.x, 0.0, V.z) * rough * mix(1.6, 1.1, high) * (1.0 - V.y)); float cv = max(dot(Nv, V), 0.02), fres = 0.02 + 0.98 * pow(1.0 - cv, 5.0 * exp(-2.0 * rough)) / (1.0 + mix(18.0, 16.0, high) * pow(rough, 1.5));',
         '  vec3 rf = reflect(-V, Nv); rf.y = abs(rf.y) + 0.01; rf = normalize(rf); vec3 refl = paneMirror(cityMirror(vW + vec3(0.0, 0.3, 0.0), rf, 1.5 + rough * 22.0), 1.0);',
         // the river itself: silt and green, a little lighter where the light comes through a crest
         '  float sun = cityOut(p) ? 1.0 : citySun(vW, vec3(0.0)), open = citySky(vW, vec3(0.0)); { vec2 e = abs((p - uCity.xy) * uCity.z - 0.5); open = mix(open, 1.0, smoothstep(0.30, 0.49, max(e.x, e.y))); } vec3 lit = uSunC * max(uSunDir.y, 0.0) * sun + uSkyC * open; vec3 body = lit * vec3(0.036, 0.047, 0.038) + lit * vec3(0.006, 0.013, 0.010) * smoothstep(0.45, 0.95, crest) * (1.0 - smoothstep(40.0, 260.0, dist));',
