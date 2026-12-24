@@ -1,0 +1,107 @@
+# Fastbreak
+
+`e63334287a3deaa3/fastbreak/` · [All notes](../../README.md)
+
+Fastbreak (Back Room, Arcade section), original full-court basketball against the computer, five on five (or three
+on three), in 3D seen from the sideline (one file, three.js from `/lib/three/r187/` + `../autores.js`, Web Audio, no
+Firebase except stats.js). Our own take on the TV-style basketball sim: the name, the six teams (Riverton Foxes,
+Glacier Bay Orcas, Ember City Drakes, Lakeshore Herons, Prairie Bison, Neon Vipers), their players, art, sounds and
+numbers are ours; no real league, team, player or logo. It differs from Rimshot (one-on-one at one hoop, side view):
+here it's whole teams, the whole court, both hoops.
+
+**Units** are metres: the court runs along x (baselines ±14.33, sidelines z = ±7.62), hoops at x = ±12.75 with the
+rim 3.05 up and the backboard's face at ±13.1; you (team 0) always attack +x, and the camera sits on the near
+sideline, so screen-right is +x and screen-up is -z. The painted lines are pro size: a 7.24 m arc, 6.7 m in the
+corners, and a 4.88 m lane.
+
+**The code between `// ==core==` and `// ==/core==` is the whole game without the page or the 3D**: it only calls
+the small functions named at its top, so a script can cut it out, stub those, set `G.auto` and play whole games to
+measure a change (that is how everything below was tuned). It runs 120 steps a second, with the thinking
+(`brains()`) every fourth.
+
+**Rules**: tip-off (`startTip()`), then the possession arrow; every restart is a real inbound with 5 seconds to
+throw it in; a 24-second shot clock (14 after an offensive rebound off the rim or a foul), 8 seconds to cross half
+court, over-and-back, three seconds in the lane, goaltending, stepping out; shooting, reaching, blocking and
+charging fouls, team fouls and the bonus, personal fouls and fouling out, free throws with and-ones, and timeouts.
+`LENS` scales the foul limits, timeouts and overtime to the quarter length (1, 2, 3, 5 or 12 minutes, 2 by default),
+so they still matter in a short game. Left out: defensive three seconds, flagrant and technical fouls, coach's
+challenges and any tactics for fouling on purpose. The setup screen can turn fouls off.
+
+**Squads** (`SQUADS`, `makeSquad()`): eight players a team, five starters with a position and three on the bench,
+each with twelve ratings from his role (`ARCH`: playmaker, sharpshooter, rim protector...); a rating is a small
+nudge around the role's number, the same every game. Energy drains with running and comes back on the bench, tired
+players shoot worse and run slower, and `autoSubs` swaps them at dead balls. In three on three the point guard,
+small forward and center start.
+
+**Shots fly for real** (`launchShot()`, `stepBall()`): the make or miss is decided at the release, then the ball is
+launched on a real arc at the middle of the rim for a make or off it for a miss, and bounces off the rim, the
+backboard and the floor, so misses become rebounds. `shotChance()` is the chance by kind of shot, distance, rating,
+energy and how well it is guarded (`contestAt()`); `greenW()` turns that into **the green window**, about 5 to 30 ms
+either side of the top of the jump and smallest when you're guarded: let go inside it and the shot goes in unless it
+is blocked, and outside it the chance falls off the earlier or later you are. The meter shows the same window live,
+so a hand in the face visibly shrinks it, and it can be hidden in setup. The timing is measured from the key or
+finger event, not the frame, so a slow laptop doesn't make you late. A quick tap is a pump fake.
+
+**Moves**: one move button (F, MOVE, B or the right stick) picks the move from how you're moving: crossover, behind
+the back, spin, hesitation or step-back, and can put a defender on the floor (`userMove()`); held near the hoop it
+posts up. Shoot does the right thing for the spot: jump shot, floater, layup, euro step (push sideways), hook from
+the post, or a dunk. Lob throws an alley-oop to a cutter, Pick calls a big man over for a screen (`callScreen()`),
+and 1–5, a tap or click on a teammate, or holding RB on a controller passes to that player. On defense the same
+button guards close, Jump contests, and players box out by themselves.
+
+**AI**: offense runs motion, pick and roll, isolation or post-up sets (`offense()`, `spotsFor()`, `handler()`) and
+picks shots by what they're worth against the clock; defense plays man to man, a 2-3 zone or a full-court press
+(`defense()`), with help at the rim and switches on screens. Each team leans to its own sets and schemes (`TEAMS`),
+and the computer changes them during the game; you can choose yours with R or in the pause screen.
+
+**Difficulty** (`DIFFS`) is only how the computer plays: how fast it reacts, how close it stays to its men and to a
+shooter, how often it helps, goes up for the ball, reaches, drives and plays zone, and how picky it is about shots.
+
+**There is no hidden help for either side**: shots, blocks, steals, fouls, rebounds, running and jumping follow the
+same rules whichever team it is (only your own jumpers, floaters, hooks and free throws are decided by your timing),
+so keep teams and levels out of those. Your teammates play by `MATES` on every level, and so do both teams when the
+computer plays itself. The levels were set with scripted players pressing the real keys, so that Pro is a fair
+fight: an average one wins about 81%, 43% and 10% of five-on-five games on Rookie, Pro and All-Star (64%, 34% and
+13% in three-on-three), and one with good timing about half on Pro. Thirty-two headless full-length games of the
+computer against itself came out at 109 points a team, 47.0% shooting, 36.7% from three on 41% of the shots, 78% at
+the line, 26% of misses rebounded by the offense, 12 turnovers per 100 possessions and 68% of baskets assisted.
+Behind the title the computer plays itself.
+
+**Saved in this browser only**: `fastbreak:save` (`{ v: 1, mine, opp, diff, len, rec: { rookie, pro, allstar: [wins,
+losses] }, mute, size: 5 or 3, fouls, meter, assist }`; the last four are newer and get defaults, so older saves
+still load, and both sizes share one record).
+
+**Stats** (stats.js): `add('wins')` and `max('beat', 1 to 3)` for a win, `add('threes')` and `add('dunks')` for
+yours. **On touch screens**: a stick and six buttons whose names follow the moment: Shoot, Pass, Turbo, Move, Pick
+and Lob on offense; Jump, Steal, Turbo, Guard and Switch on defense.
+
+**Controllers** with the standard layout work in the menus and in play (`padPoll()`). **The look** (December 2026):
+colours are converted for the lights (`lin()`). Players are `MK.human` rigs from `../modelkit.js` (one skinned mesh
+each), with a kit texture per team (`kitTex()`: number, name and one of six patterns) and a fixed look per squad
+spot, so a player is the same person every game; `dress()` changes a rig over when someone subs in.
+`animatePlayers()` poses them from the state the simulation already keeps, and the ball is drawn at `ballAt`, eased
+off the simulated ball so it meets the hand; neither changes where anyone is or whether a shot drops. The arena
+(stands, rails, LED boards, hoops) is built once and joined, and the fans are instanced (`MK.crowd`): full ones in
+the rows by the court and two-triangle ones above, which pays for the ten players. The LED boards are one mesh, and
+so are the backboards; the nets, the lamps' glow and the soft spots under the players and the ball are instanced.
+
+**The shadows** come from `shade`, one instanced mesh with a plain round shape inside each limb of every player
+(`shapes()`, `castShadows()`), so the ten figures are drawn once a frame, not twice; a new bone or prop needs its
+own shape there to cast a shadow. Phones and Low get simpler people, fewer rows and no reflections or real shadows.
+About 23 draw calls and 168,000 triangles on High in play, and about 14 to 21 calls and 42,000 to 65,000 triangles
+on a phone; three on three is lighter.
+
+**Looks** (`fastbreak/locker.js`, the shared Locker, fetched only for someone who may see it): 50 shoes, jerseys,
+balls, courts and celebrations, drawn with `lookfx.js` and `sportlooks.js` through the `LKF` hooks in `index.html`
+(`window.FastLooks`, empty for everyone else). Looks only: nothing between `// ==core==` and `// ==/core==` reads
+them. Your whole team wears your shoes (`SHOE`, modelled round the foot by `sportlooks.js`'s `shoe()` and joined to
+the figure through `MK.human`'s `extra`) and jersey (`JERSEY`, painted by `kitOf()` with the player's own number and
+the team's letters; `cloth()` adds what glows or shifts); when the two teams' colours come close, `apart()` puts the
+other team in a light or dark strip, and the scoreboard's team pill takes the jersey's colour. Only the player you
+control leaves a shoe trail. A court (`COURT`) is handed to the game's own `drawCourt()`, so every line is where it
+always is; three of them have no roof: `skyMaker()` draws the sky once into a picture (the aurora again 14 times a
+second), which the dome and the floor's reflection both look up, and `cutStands()` leaves only the front rows. A
+celebration (`ACT`, a pose, and `extras()`, what flies about) moves only the drawing, after your team's baskets, and
+gives way when that player is jumping, down or in contact; after a win your five celebrate in front of the camera
+for about three seconds before the results card (a tap or key skips it). `window.__lockers.fastbreak` puts looks on
+in tests. A test hook (`window.__fb`) exists only when `navigator.webdriver` is set.

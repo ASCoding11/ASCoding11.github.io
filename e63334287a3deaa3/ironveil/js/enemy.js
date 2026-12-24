@@ -360,6 +360,17 @@
       if (tot >= T.limp.at) this.clutchT = MO.time + 1.4 + Math.random() * 0.6;
       if (tot >= T.down.at && this.downT < 0 && !this.hold && this.perch === undefined) { this.downT = 0; this.path = null; this.cover = null; this.nade = 0; this.svx = this.svz = 0; MO.audio && MO.audio.play('cloth', { x: this.x, y: 0.5, z: this.z, vol: 1 }); }
     }
+    /* a grenade at a place 9 to 26 m off where you still are, if nothing is in the way of the throw. True: he let it go */
+    lob(tx, tz) {
+      const P = MO.player, td = Math.hypot(tx - this.x, tz - this.z); if (!(td > 9 && td < 26 && Math.hypot(P.pos.x - tx, P.pos.z - tz) < 4.5)) return false;
+      const T = MO.clamp(td / 11, 1.0, 1.9), y0 = this.y + 1.6, vx = (tx - this.x) / T, vy = (0.2 - y0) / T + 4.9 * T, vz = (tz - this.z) / T;
+      let ax = this.x, ay = y0, az = this.z;        // (a house, a high wall): follow the arc in eight steps
+      for (let k = 1; k <= 7; k++) { const t = T * k / 8, bx = this.x + vx * t, by = y0 + vy * t - 4.9 * t * t, bz = this.z + vz * t, l = Math.hypot(bx - ax, by - ay, bz - az);
+        if (MO.phys.ray(ax, ay, az, (bx - ax) / l, (by - ay) / l, (bz - az) / l, l, hit, true)) { this.noLosT = 0.8; this.windT = 0; return false; } ax = bx; ay = by; az = bz; }        // try again in a moment, from wherever he is by then
+      if (MO.jobs && !MO.jobs.wind(this)) return false;        // he is holding it up (jobs.js)
+      if (!MO.actions.launch(this.x, y0, this.z, vx, vy, vz, 3.4, true)) return false;
+      this.nade--; EN.nadeAt = MO.time + (13 + Math.random() * 9) / (MO.diffK || 1); this.flinch = 0.6; MO.audio && MO.audio.play('cloth', { x: this.x, y: 1.5, z: this.z, vol: 1 }); return true;
+    }
     update(dt) {
       const P = MO.player, b = this.b, px = P.pos.x, pz = P.pos.z, dx = px - this.x, dz = pz - this.z, d = Math.hypot(dx, dz);
       if (!this.alive) { this.deadT += dt; this.pose(dt, 0, d); if (!this.pooled && this.rag && (this.rag.asleep || this.rag.t > 3)) { this.pooled = true; MO.wounds && MO.wounds.settle(this); } return; }      // (once he lies still the blood pools under him)
@@ -412,14 +423,7 @@
         const back = this.job === 'officer', near = back ? 16 : this.kind === 's' ? 7 : 13, far = back ? 26 : this.kind === 's' ? 15 : 30, cv = this.cover;
         // --- you dropped out of sight a moment ago and he knows where: a grenade to flush you out
         if (this.nade > 0 && MO.time > EN.nadeAt && this.noLosT > 2.2 && MO.time - this.seen.t < 6 && !(cv && cv.up) && MO.mission.state === 'play' && P.alive) {
-          const tx = this.seen.x, tz = this.seen.z, td = Math.hypot(tx - this.x, tz - this.z);
-          if (td > 9 && td < 26 && Math.hypot(px - tx, pz - tz) < 4.5) { const T = MO.clamp(td / 11, 1.0, 1.9), y0 = this.y + 1.6, vx = (tx - this.x) / T, vy = (0.2 - y0) / T + 4.9 * T, vz = (tz - this.z) / T;
-            let clear = true, ax = this.x, ay = y0, az = this.z;        // nothing in the way of the throw (a house, a high wall): follow the arc in eight steps
-            for (let k = 1; k <= 7 && clear; k++) { const t = T * k / 8, bx = this.x + vx * t, by = y0 + vy * t - 4.9 * t * t, bz = this.z + vz * t, l = Math.hypot(bx - ax, by - ay, bz - az);
-              if (MO.phys.ray(ax, ay, az, (bx - ax) / l, (by - ay) / l, (bz - az) / l, l, hit, true)) clear = false; ax = bx; ay = by; az = bz; }
-            if (!clear) { this.noLosT = 0.8; this.windT = 0; }        // try again in a moment, from wherever he is by then
-            else if (MO.jobs && !MO.jobs.wind(this)) { /* he is holding it up (jobs.js) */ }
-            else if (MO.actions.launch(this.x, y0, this.z, vx, vy, vz, 3.4, true)) { this.nade--; EN.nadeAt = MO.time + (13 + Math.random() * 9) / (MO.diffK || 1); this.flinch = 0.6; MO.audio && MO.audio.play('cloth', { x: this.x, y: 1.5, z: this.z, vol: 1 }); } } }
+          this.lob(this.seen.x, this.seen.z); }
         if (cv && (MO.time > cv.until || d < 5.5 || Math.hypot(cv.px - px, cv.pz - pz) > 6)) this.cover = null;       // time is up, you are close, or you have moved round him
         if (this.cover) { const c = this.cover; face = Math.atan2(dx, dz);
           if (Math.hypot(c.x - this.x, c.z - this.z) > 0.7) { if (!this.path) this.goTo(c.x, c.z); wantAim = this.los; }

@@ -1,0 +1,110 @@
+# Curb Club
+
+`e63334287a3deaa3/skate/` · [All notes](../../README.md)
+
+Curb Club (Back Room; **preview, admin page only**: `window.SKATE_PREVIEW` at the top of its `index.html` sends
+anyone without the `skate:preview` flag, which the admin page's "Curb Club (preview)" button sets, back to the Back
+Room before the game loads; localhost always opens it. It was public for a short while on 23 December 2026. While it
+is a preview it has no Back Room card, phone row, typed address, Games page, leaderboard, Parties or Online entry,
+or What's new entry, and invite links open nothing: to play together, everyone opens it from the admin page and
+types the same room code. `new-games-launch.md` has the steps to open it), an original arcade skateboarding game:
+two-minute runs, free skate, a lesson, and battles against bots or up to 8 people online (three.js r187 from
+`/lib/three/r187/` with `../autores.js`, `../modelkit.js` and `../scenery.js`; Web Audio; Firebase only for stats.js
+and online rooms under the prefix `gr`). Its crew, spots, gap names, music and signature tricks are its own: no real
+skaters, brands or songs, and nothing from other skating games; ordinary skate words (kickflip, revert) are fine.
+Nothing is for sale.
+
+- **Files.** `core.js` (window.CC) is the world and the skating with no drawing, stepped at 120 a second, and runs
+  in Node; its tuning is all in `CC.PH` and the trick tables under it. `levels.js` has the level builder
+  (`CC.Builder`), the four levels and their goals (`CC.LEVELS`: After Hours, Block Party, Loading Bay, Overlook
+  Park) and the lesson yard. `bots.js` has the bots (they press the same buttons as a player) and `CC.Duel`, the
+  trick duel's rules. `gfx.js` (window.CG) draws it: `ink()` is the halftone print shader every surface uses,
+  `CG.INKS` each level's colours, `CG.CREW`, `CG.DECKS` and `CG.FITS` what can be earned (`need` = goals done).
+  `audio.js` (window.CA) makes the sounds and four tunes. `main.js` is input, camera, goals, screens and online
+  play; `es.js` the Spanish (trick and gap names stay in English on purpose).
+- **Skating.** The world is triangles plus rails. Transitions (`kind 1`) have a coping rail; going over it straight
+  up is "vert" air, which is held to the coping's line so you always come back down on the ramp, unless Up is held
+  to cross it. Balance on rails, lips and manuals is an upside-down pendulum that gets harder with time. A combo is
+  base points × number of tricks; a trick used again in the same combo is worth 1, .75, .5, .25 then .1 of its
+  points, and from the fourth time it no longer raises the multiplier. A manual joins tricks on the flat, and one
+  held while landing on a ramp is a revert, which joins a ramp to a manual. The run's clock lets a combo in progress
+  finish (up to 14 seconds, 5 in battles). Every level needs ground everywhere inside `w.lim`.
+- **Easy tricks** (December 2026, after an owner could only get spins to happen). Flip, Grab, Special and (near a
+  rail, `railNear`) Grind work from the ground: the key jumps too (`wants`), for `PH.easy` of the points and in a
+  combo of its own unless you are balancing, so jumping and linking for yourself still pays. On the way up a ramp
+  they wait for the top. The ollie key tapped again in the air is a flip. `timeLeft()` says when an air will end: a
+  flip that can't finish in time turns up to `CC.RUSH` times faster, becomes a kickflip, or waits for the landing; a
+  spin squares itself up just before touchdown. Tapping Flip again while it turns makes it double, then triple
+  (`CC.DOUBLE`). A grab held into the ground is "sketchy" (half points), not a fall, and losing balance with one or
+  two tricks at stake only puts you back down. Coming down right on top of a metal rail locks on by itself, and
+  `lineUp` steers gently at a rail or ramp when no steering is held.
+
+  **Balance:** holding Down as you land is a manual that balances itself for about two seconds (`man.easy`; also a
+  revert off a ramp), shorter each time in a combo. The old Manual key (I, V; same action id, so saved key changes
+  still work) is the long one you balance yourself, and its touch button ("Balance") appears once a player has
+  linked three combos.
+
+  **Signature tricks:** the bar starts at 0.3 and its first fill is quick (`hots`), later ones slow; each trick
+  spends a third of it. Until a player has pressed the Special key themselves (`skate:sig`), the first flip or grab
+  with the bar ready becomes the signature one (`assist`; never bots). `#now` in the HUD shows each trick large with
+  the key that did it (`callOut`, `howTo`). When tuning, a newcomer pressing about one key a second should score
+  like an easy bot (5,000 to 17,000) with a couple of falls at most.
+- **Starting to play.** Play, Battle bots and Play online all go through `choose()`: `#pick`, Nia and Dex side by
+  side in 3D (`DUO`, `duo()`), one tap, 1 or 2, or left/right and Enter; the choice is `skate:look`'s `crew`. The
+  other eight are earned and chosen on the Skater & board page, and then a "Keep ..." button carries on with them.
+  Someone with no saved progress gets the tutorial next (`isNew`), then goes on to what they pressed. Invite links
+  go straight to the join screen. Before every run, in every mode, `ready()` shows the controls card `#ready`, with
+  the player's own keys (`KB.short`) or the touch buttons: alone and against bots the clock and countdown wait for
+  any key or tap; online it lies over the countdown, stops nothing and goes by itself. It is not a loading screen,
+  so keep the two apart.
+- **The tutorial** (`STEPS`, two parts of five) teaches one thing at a time and waits until it is done: steer, jump,
+  flip, grab, grind; then, only if asked for, balancing as you land, linking, a grab off a ramp, a revert and the
+  signature trick. The button to press lights up on touch screens, and Skip is always there. "Learn to skate" plays
+  it again. Pressing Grind a little before a rail is in reach waits for it (`seek` in `core.js`, about a second), in
+  the tutorial and out of it.
+- **The push.** `CC.pushing` in `core.js` runs it as one number, `pu` (reach, stroke, swing forward, back on the
+  tail), and speed rises only during a stroke; after two or three the skater glides (`PH.glide`) until there is room
+  for another. A stroke ends when `PH.reach` metres of ground have passed, and `pushPose`/`pushLegs`/`leg` in
+  `gfx.js` bend the legs to the exact spots, so the planted foot stays still on the ground: change `PH.reach` and
+  the drawing follows. Always the back foot; crew with `goofy` (Dex) stand and push the other way round, and so does
+  anyone riding switch. Online, the last number of the pose says who is pushing and each browser runs the same cycle
+  to draw them.
+- **Bodies** (December 2026, an owner's call: plain white for now). `body.js` sculpts every skater as one smooth
+  surface (a distance field, meshed once for each build and kept), so no limb jumps in thickness where parts meet;
+  sizes are the `lathe` tables in `sculpt`. `CC_BODY.dress` puts it on the `MK.human` rig, whose bones and poses are
+  unchanged. `CG.PLAIN` in `gfx.js` turns it on and hides clothes, hats and the Outfit row; set it to `false` for
+  the old look. Earned and chosen outfits (`fit`) stay saved and are still sent online. `surf.z` is a slight glow so
+  white stays white in shade.
+- **Feet on the board.** `stand` in `gfx.js` bends both legs so the shoes sit flat over the bolts however the deck
+  is tipped, for every size of skater; it lets go only during flips, handplants and falls. Shirts are `tuck: false`,
+  because a tucked one shows through the waist when the skater bends.
+- **Goals.** Ten a level, 40 in all, and the total opens levels (0, 3, 8, 15), crew, boards and outfits. Score goals
+  only count in a run; the rest also count in free skate; none count in battles. They are saved by their place in
+  the level's `goals` list, so add new ones at the end and never reorder them.
+- **Dressing**: `art.js` adds pictures only, drawn in code, and nothing in it can be touched: ground murals (`PAINT`
+  is the drawings, `GROUND` where they go; pieces with no flat floor under them are left out), stands of people who
+  cheer at big combos (`STANDS`; each is drawn as flat pictures far off, models nearer and people with faces close
+  to, and skipped when off screen), Block Party's shops, balconies, fire escapes and signs (`WALLS`, `SIGNS`),
+  leaves, dust and birds (`AIR`), the board's trail and the speed streaks (off for people who ask for reduced
+  motion). `CG.level` calls `CG.dress`.
+- **Walls**: `senseWall` in `core.js` bends a rolling skater away from walls too tall to skate (over 1.7 m), more
+  when they steer away and not when they steer in. Ledges, rails and ramps never count, so lines that use them are
+  unchanged. Hitting a wall in the air keeps about half the speed or more.
+- **Saves** (this browser): `skate:prog` (`g` goals done by level, `b` best scores, `c` best combos, `l` lesson
+  done), `skate:look`, `skate:set`, then `skate:vs`, `skate:cfg`, `skate:last`, `skate:room`, `skate:linked` (how
+  many combos of two or more tricks this player has landed; the coach tip in runs and free skate stops at three),
+  `skate:landed` (tricks landed before the coach mentions balancing), `skate:sig` (1 once they have used the Special
+  key), and `skate:unlock` (the title's "Testing: unlock everything" switch, which works only while `SKATE_PREVIEW`
+  is true and never changes the saved goals) as JSON, and `skate:name`, which is plain text because party.js writes
+  it. Keys are in `keybinds:skate`. account-nudge.js saves the first three and the name to the player's account.
+- **Online.** `rooms/gr-<code>/players/<uid>`, 8 at most, quick match in `gr-pub-1` to `gr-pub-4`; the room runs on
+  the game relay (`netrelay-config.js`). Everyone writes only their own node, always with `n, c, x, z, h, ts` (the
+  shared rules want them), plus the pose packed in `q` (`pack`/`unpack`: only add to its end), score `sc`, best
+  combo `cb`, the match they are in `mi`, and in a duel their last landed combo `a`. The host is whoever has been in
+  longest; only the host's node has the match `m`, the duel's state `d` and the bots' scores `bs`. If the host goes,
+  the next one carries on from the last `d`. Skaters pass through each other and are drawn with `../netsmooth.js`.
+  Party rooms never have bots. Results go to elo.js.
+- **Tests.** `node e63334287a3deaa3/skate/tests/run.js` (add `long` for more) has bots skate every level and fails
+  on a fall out of the world, a bad gap or a broken duel rule; it also prints scores, for tuning.
+  `node e63334287a3deaa3/skate/tests/online.js` plays two and then three browsers in one room against a stand-in
+  database. Test on plain `localhost`, so nothing reaches the Leaderboards.
