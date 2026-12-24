@@ -45,3 +45,359 @@ pedialyte
 hard boiled eggs
 dates
 electrolyte packets
+
+[add]
+Gatorade Zero
+Gatorade G2|g2
+Gatorlyte
+Gatorade Fit
+Gatorade Frost
+Gatorade Fierce
+Powerade Zero
+Powerade Power Water
+BodyArmor Lyte
+BodyArmor Sport Water
+Liquid I.V.|liquid iv
+Nuun
+LMNT
+DripDrop
+Ultima Replenisher
+Skratch Labs
+Tailwind
+Hydralyte
+Pocari Sweat
+Aquarius
+Lucozade Sport
+Lucozade
+Isostar
+Oral rehydration salts
+Coconut water with pulp
+Vita Coco
+Harmless Harvest
+Zico
+Maple water
+Watermelon water
+Birch water
+Cactus water
+Alkaline water
+Smartwater
+Essentia
+Fiji Water
+Dasani
+Aquafina
+Poland Spring
+Deer Park
+Ice Mountain
+Arrowhead
+Ozarka
+Crystal Geyser
+Core Water
+Mineral water
+Flavored water
+Fruit-infused water
+Cucumber water
+Lemon water
+Ice water
+Cold water
+Electrolyte tablets
+Salt tablets
+Salt packets
+Banana with peanut butter
+Recovery shake
+Protein shake
+Premier Protein
+Core Power
+Orgain
+Ensure
+Boost
+Slim-Fast
+Huel
+Whey protein
+Chocolate milk box
+TruMoo
+Horizon milk boxes
+Kefir
+Drinkable yogurt
+Danimals
+Yakult
+Chobani Flip
+Yoplait Go-Gurt
+Siggi's
+Oikos
+Two Good
+Babybel
+Laughing Cow
+Cheese cubes
+Cheese curds
+Pepperoni sticks
+Slim Jim
+Jack Link's
+Chomps
+Meat sticks
+Turkey jerky
+Salami slices
+Lunchables
+P3 snack pack
+Hard-boiled egg whites
+Deviled eggs
+Tuna and crackers
+Chicken salad
+Peanut butter crackers
+Nab crackers
+Lance crackers
+Toast Chee
+Austin crackers
+Cheese Nips
+Wheat Thins
+Triscuits
+Pita chips
+Bagel chips
+Stacy's Pita Chips
+Tortilla chips
+Salsa
+Guacamole
+Queso
+Pretzel bites
+Soft pretzel
+Auntie Anne's pretzel
+Pretzel crisps
+Snyder's pretzels
+Rold Gold
+Utz
+Lay's
+Ruffles
+Pringles
+Kettle chips
+Cape Cod chips
+Fritos
+Funyuns
+Bugles
+Smartfood popcorn
+Skinny Pop
+Kettle corn
+Pirate's Booty
+Veggie chips
+Plantain chips
+Apple chips
+Dried mango
+Dried apricots
+Dried cranberries
+Dried cherries
+Dried blueberries
+Freeze-dried strawberries
+Fruit bars
+Fruit pouches
+GoGo squeeZ
+Applesauce pouch
+Smoothie pouch
+Energy gels
+Honey packets
+Stroopwafel
+Clif Shot Bloks
+Sport beans
+Jelly Belly Sport Beans
+Gummy bears
+Swedish Fish
+Twizzlers
+Starburst
+Nerds
+Nerds Gummy Clusters
+Life Savers
+Jolly Ranchers
+Warheads
+Sour Punch Straws
+Push Pops
+Ring Pops
+Blow Pops
+Tootsie Rolls
+Laffy Taffy
+M&M's
+Peanut M&M's
+Kit Kat
+Twix
+Milky Way
+3 Musketeers
+Butterfinger
+Hershey bar
+PayDay
+Baby Ruth
+Oreos
+Chips Ahoy
+Nutter Butter
+Fig Newtons
+Belvita
+Little Debbie
+Oatmeal Creme Pies
+Zebra Cakes
+Swiss Rolls
+Honey Buns
+Cosmic Brownies
+Brownies
+Rice Krispies bar
+Special K bar
+Fiber One bar
+Quest bar
+Built bar
+Barebells
+ONE bar
+Pure Protein bar
+Think! bar
+Perfect Bar
+That's It bar
+Kind Breakfast bar
+Nature Valley Crunchy
+Nature Valley Sweet and Salty
+Quaker Chewy
+Chewy granola bar
+Sunbelt granola bar
+Kellogg's Nutri-Grain
+Clif Kid Z Bar
+Z Bar
+Energy balls
+Date balls
+Bliss balls
+Peanut butter energy bites
+Oat bites
+Mixed nuts
+Pistachios
+Walnuts
+Pecans
+Pumpkin seeds
+Roasted chickpeas
+Seaweed snacks
+Nori sheets
+Rice balls
+Onigiri
+Sushi rolls
+Spam musubi
+Chicken tenders
+Chicken strips
+Chicken wings
+Chicken sandwich
+Chick-fil-A nuggets
+Chick-fil-A
+McDonald's
+Burger
+Cheeseburger
+French fries
+Tater tots
+Corn dogs
+Hot pockets
+Pizza rolls
+Bagel bites
+Mac and cheese
+Pasta salad
+Quesadilla
+Burrito
+Tacos
+Rice
+Fried rice
+Bread
+Toast
+English muffin
+Waffle
+Pancakes
+Cereal
+Cereal bar
+Dry cereal
+Cheerios
+Frosted Flakes
+Trix
+Lucky Charms
+Cinnamon Toast Crunch
+Honey Nut Cheerios
+Chex Mix
+Gardetto's
+Snack mix
+Puppy chow
+Muddy buddies
+Party mix
+Trail mix with M&M's
+Raisinets
+Yogurt-covered raisins
+Chocolate-covered raisins
+Yogurt pretzels
+Orange wedges
+Oranges
+Lemon wedges
+Lime wedges
+Watermelon wedges
+Pineapple chunks
+Apple slices
+Apple slices with caramel
+Ants on a log
+Baby carrots
+Snap peas
+Bell pepper strips
+Cherry tomatoes
+Broccoli
+Veggie tray
+Fruit tray
+Fruit kabobs
+Fruit skewers
+Melon balls
+Berries
+Frozen berries
+Frozen orange slices
+Frozen yogurt tubes
+Frozen yogurt
+Otter Pops
+Fla-Vor-Ice
+Mr. Freeze
+Italian ice
+Rita's Italian Ice
+Bomb Pop
+Fudgsicle
+Creamsicle
+Push-ups
+Klondike bar
+Ice cream sandwich
+Drumstick
+Choco Taco
+Snow cone with syrup
+Hawaiian shaved ice
+Slurpee
+Icee
+Frozen lemonade
+Lemon ice
+Frozen Gatorade
+Gatorade slushie
+Frozen juice pops
+Juice box
+Apple juice box
+Orange juice box
+Mott's apple juice
+Tang
+Crystal Light
+Mio
+Water enhancer
+Hawaiian Punch
+Sunny Delight
+Tampico
+Little Hug
+Squeezits
+Kool-Aid Bursts
+Chocolate milkshake
+Vanilla milkshake
+Strawberry milkshake
+Frosty
+Iced coffee
+Cold brew
+Sweet tea
+Green tea
+Matcha
+Yerba mate
+Guayakí
+Bang
+Red Bull
+Monster
+Ghost Energy
+C4 Energy
+Reign
+Gfuel
+Lucozade Energy
+Vitaminwater Zero
+Hint water
+Sparkling ice
+Spindrift
+Bai

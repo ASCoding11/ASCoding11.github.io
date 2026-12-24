@@ -39,3 +39,152 @@ vertebrae
 instep
 tongue
 kneecap
+
+[add]
+Humeroulnar joint
+Humeroradial joint
+Proximal radioulnar joint
+Distal radioulnar joint
+Midcarpal joint
+Intercarpal joint
+Trapeziometacarpal joint
+Distal interphalangeal joint|DIP joint
+Proximal interphalangeal joint|PIP joint
+MCP joint
+MTP joint
+Tibiofemoral joint
+Proximal tibiofibular joint
+Distal tibiofibular joint
+Calcaneocuboid joint
+Talonavicular joint
+Chopart joint|transverse tarsal joint
+Lisfranc joint|tarsometatarsal joint
+Intertarsal joint
+Cuneonavicular joint
+Intermetatarsal joint
+Pubic symphysis
+Sacrococcygeal joint
+Lumbosacral joint
+Atlanto-occipital joint|atlantooccipital joint
+Zygapophyseal joint
+Uncovertebral joint
+Costovertebral joint
+Costotransverse joint
+Sternocostal joint
+Manubriosternal joint
+Xiphisternal joint
+Interchondral joint
+Scapulothoracic joint
+Coracoclavicular joint
+Cranial sutures
+Sagittal suture
+Coronal suture
+Lambdoid suture
+Squamous suture
+Gomphosis
+Syndesmosis
+Synchondrosis
+Inner elbow
+Antecubital fossa
+Popliteal fossa
+Groin
+Hip crease
+Wrist crease
+Neck crease
+Ankle crease
+Knuckle crease
+Trunk
+Midsection
+Midriff
+Lower spine
+Little finger
+Pointer finger
+Second toe
+Third toe
+Fourth toe
+Little toe
+Thumb knuckle
+Big toe joint
+Coccyx
+Sacrum
+Ball joint
+Patella
+Ankle mortise
+Midfoot
+Forefoot
+Hindfoot
+Lumbar vertebrae
+Cervical vertebrae
+Thoracic vertebrae
+Spinal disc
+Incudomalleolar joint
+Incudostapedial joint
+Cricoarytenoid joint
+Cricothyroid joint
+Pelvic girdle
+Shoulder girdle
+Ankle bone
+Wrist knuckle
+Toe knuckle
+Lower jaw
+Jawline
+Fingertip joint
+Hand joints
+Foot joints
+Sacroiliac
+Inguinal fold
+Gluteal fold
+Back of the elbow
+Front of the hip
+Bend of the knee
+Base of the thumb
+Base of the skull
+Upper spine
+Mid back
+Neck vertebrae
+Pisiform joint
+Wrist hinge
+Knee hinge
+Small of the back
+Funny bone
+Inner knee
+Base knuckle
+Middle knuckle
+Index finger knuckle
+Elbow bend
+Spinal joints
+Vertebral joints
+Bunion joint|first MTP joint
+Carpal joints
+Tarsal joints
+AC joint
+SC joint
+SI joint
+IP joint
+CMC joint
+Synarthrosis
+Amphiarthrosis
+Diarthrosis
+Bicondylar joint
+Compound joint
+Glenoid
+Acetabulum
+Olecranon
+Ankle hinge
+Hip hinge
+Wrist bend
+Knee bend
+Waist bend
+Neck bend
+Toe bend
+Finger bend
+Jaw hinge
+Crook of the arm
+Back of the wrist
+Inner wrist
+Inner ankle
+Outer ankle
+Hip bone
+Pelvic joint
+Shoulder hinge
+Ear ossicles

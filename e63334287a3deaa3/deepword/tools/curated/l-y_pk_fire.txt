@@ -41,3 +41,42 @@ Applin
 Litwick
 Druddigon
 Goomy
+
+[add]
+Mega Charizard X
+Mega Charizard Y
+Mega Blaziken
+Mega Houndoom
+Mega Camerupt
+Mega Altaria
+Mega Salamence
+Mega Garchomp
+Mega Latias
+Mega Latios
+Mega Rayquaza
+Mega Ampharos
+Mega Sceptile
+Mega Dragalge
+Mega Chandelure
+Mega Emboar
+Mega Dragonite
+Primal Groudon
+Alolan Exeggutor
+Alolan Marowak
+Hisuian Growlithe
+Hisuian Arcanine
+Hisuian Typhlosion
+Hisuian Sliggoo
+Hisuian Goodra
+Galarian Darmanitan
+Paldean Tauros|Blaze Breed Tauros
+Hearthflame Mask Ogerpon|Ogerpon Hearthflame
+Rotom Heat|Heat Rotom
+Ultra Necrozma
+Eternamax Eternatus
+Origin Forme Dialga|Origin Dialga
+Origin Forme Palkia|Origin Palkia
+Black Kyurem
+White Kyurem
+Castform Sunny Form|Sunny Castform
+Oricorio Baile Style|Baile Oricorio

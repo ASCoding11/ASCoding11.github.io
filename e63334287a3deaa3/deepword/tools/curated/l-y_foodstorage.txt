@@ -45,3 +45,560 @@ tiffin
 crisper drawer
 doggy bag
 silo
+
+
+[add]
+Plastic wrap|cling film|clingfilm
+Tin foil|foil
+Sandwich bag
+Freezer bag
+Gallon bag
+Reusable bag
+Silicone bag
+Mesh bag|net bag
+Cloth bag
+Lunch bag
+Brown bag|brown paper bag
+Lunch pail
+Dinner pail
+Mess kit
+Mess tin
+Canteen
+Water bottle
+Hydro flask|hydroflask
+Yeti cooler|yeti
+Tumbler
+Travel mug
+Sippy cup
+Snack cup
+Baby food jar
+Baby food pouch|food pouch
+Formula dispenser
+Breast milk bag|milk storage bag
+Ice cube tray
+Popsicle mold|ice pop mold
+Deep freezer|chest freezer
+Upright freezer
+Egg carton
+Egg tray
+Egg holder
+Egg basket
+Fruit basket
+Potato sack
+Burlap sack|gunny sack
+Flour sack
+Rice sack
+Flour bin
+Rice bin|rice dispenser
+Rice cooker
+Bread keeper
+Cake stand
+Cake box
+Cupcake carrier
+Donut box
+Bakery box
+Pastry box
+Cookie tin
+Candy dish
+Candy jar
+Gumball machine
+Bulk bin
+Glass jar
+Jam jar
+Honey jar|honey pot
+Condiment bottle
+Condiment cup|sauce cup
+Oil cruet|cruet
+Gravy boat
+Soup tureen|tureen
+Dutch oven
+Roaster|roasting pan
+Baking dish
+Casserole dish
+Pyrex|pyrex dish
+Corningware
+Pie dish|pie plate
+Pie tin|pie pan
+Baking sheet|sheet pan
+Loaf pan|bread pan
+Cake pan
+Bundt pan
+Ramekin
+Souffle dish
+Gratin dish
+Platter|serving platter
+Charcuterie board|cheese board
+Deli paper|deli wrap
+Butcher paper
+Freezer paper
+Banana leaf|banana leaves
+Corn husk|corn husks
+Grape leaves
+Lotus leaf
+Tortilla
+Bread bowl
+Takeout container
+Paper boat|paper food boat
+Paper tray
+Paper plate
+Paper cup
+Paper bowl
+Plastic plate
+Plastic container
+Deli container|quart container
+Soup container
+Salad container|salad box
+Pizza bag
+Delivery bag|food delivery bag
+Catering tray
+Chafing dish
+Steam table pan|hotel pan
+Cambro
+Bus tub
+Speed rack
+Food warmer
+Warming tray
+Picnic basket
+Picnic hamper|hamper
+Wicker basket
+Gift basket
+Easter basket
+Trick or treat bag|candy bucket
+Dabba|dabbawala tin
+Furoshiki
+Jubako
+Dim sum basket|bamboo steamer
+Rice paper
+Seaweed|nori
+Chip bag
+Cereal bag
+Candy wrapper
+Juice pouch|capri sun
+Milk crate
+Milk bottle
+Milk churn
+Wine bottle
+Wine skin|wineskin
+Gourd|calabash
+Coconut shell
+Clay pot
+Earthenware jar
+Fermentation crock
+Kimchi pot|onggi
+Pickle barrel
+Keg
+Cask
+Vat
+Firkin
+Hogshead
+Pithos
+Granary
+Corn crib
+Smokehouse
+Springhouse
+Ice house|icehouse
+Icebox|ice box
+Larder
+Buttery
+Cold room
+Cellar|wine cellar
+Cupboard
+Hutch
+Pie safe
+Meat safe
+Hoosier cabinet
+Spice rack
+Can organizer|can rack
+Hanging basket|produce hammock
+Banana hanger|banana hook
+Garlic keeper|garlic jar
+Onion keeper
+Herb keeper
+Avocado saver
+Cheese paper
+Cheese cloth|cheesecloth
+Butter crock|butter bell
+Lettuce keeper|lettuce crisper
+Berry keeper|berry box
+Bag clip|clip
+Bag sealer|heat sealer
+Kilner jar
+Fido jar|clip top jar
+Ball jar
+Swing top bottle|flip top bottle
+Growler
+Carafe
+Pitcher|jug
+Decanter
+Flask
+Water jug
+Jerrycan|water can
+Water bladder|camelbak|hydration pack
+Dry bag
+Bear canister|bear can
+Bear bag
+Five gallon bucket|5 gallon bucket
+Mylar bag
+MRE
+Ration tin|ration pack
+Squeeze tube|food tube
+Retort pouch
+Tetra pak|tetrapak
+Bowl cover|elastic bowl cover|shower cap bowl cover
+Food cover|food tent|mesh food cover
+Plate cover|cloche
+Tea towel|dish towel
+Linen bag
+Produce box|farm box
+Meal kit box
+Cool bag
+Esky
+Chilly bin
+Dry ice
+Snack box
+Fanny pack
+Purse
+Shopping basket
+Bike basket
+Cafeteria tray
+TV dinner tray
+Food cart|food trolley
+Dumbwaiter
+Tea trolley|tea cart
+Biscuit barrel
+Tea caddy|tea tin
+Coffee canister|coffee tin
+Coffee can
+Pudding basin
+Mixing bowl
+Wooden bowl
+Coconut bowl
+Trencher
+Pail
+Fish basket|creel
+Refrigerated truck|reefer truck
+Cold storage warehouse|cold storage
+Rubbermaid container|rubbermaid
+Glad container|gladware
+Snapware
+Lock and Lock
+OXO Pop container|oxo pop
+Sistema container|sistema
+Le Parfait jar
+Bormioli jar
+Abeego
+Reynolds Wrap
+Glad Press n Seal|press n seal
+Hefty slider bag
+Ziploc slider bag
+Bentgo
+Yumbox
+PlanetBox
+LunchBots
+Thermos food jar
+Food jar
+Insulated food jar
+Stanley cup
+Stanley lunch box
+Igloo cooler
+Coleman cooler
+RTIC cooler
+Cooler bag
+Backpack cooler
+Rolling cooler
+Six pack cooler
+Can cooler|koozie
+Wine cooler
+Beverage fridge
+Wine fridge
+Kegerator
+Garage fridge
+Dorm fridge
+Car fridge|12 volt fridge
+Fridge door
+Fridge shelf
+Freezer drawer
+Freezer basket
+Ice bucket
+Ice bin
+Ice cream tub
+Ice cream carton
+Pint container
+Yogurt container
+Yogurt cup
+Cottage cheese container
+Butter tub
+Margarine tub
+Cool Whip tub
+Dip container
+Cheese container
+Deli bag
+Meat tray
+Foam tray|styrofoam tray
+Fish wrap|newspaper wrap
+Fish and chip paper
+Paper cone
+Kraft bag
+Bakery bag
+Bagel bag
+Baguette bag
+Cookie bag
+Candy bag
+Popcorn bag
+Popcorn bucket
+Snack tray
+Divided plate
+Divided container
+Meal prep container|meal prep box
+Compartment box
+Stainless steel lunch box
+Steel container|steel dabba
+Metal lunch box|metal lunchbox
+Lunch tote
+Lunch kit
+Lunchable tray|lunchables
+Frozen dinner tray
+Microwave container
+Microwave safe bowl
+Oven safe dish
+Aluminum pan|foil pan|foil tray
+Foil container
+Disposable container
+Takeout bag
+Bottle bag
+Wine bag
+Wine tote
+Market basket
+Berry basket|berry carton
+Strawberry carton|strawberry clamshell
+Salad bag
+Orange net bag|orange net
+Juice jug
+Juice bottle
+Juice carton
+Milk bag
+Milk pouch
+Water dispenser
+Water cooler jug
+Protein shaker
+Smoothie cup
+Bubble tea cup
+Gatorade bottle
+Thermos bottle
+Soup cup
+Soup mug
+Cereal bowl
+Cereal dispenser
+Cereal keeper
+Pepper mill|pepper grinder
+Salt pig
+Sugar dispenser
+Syrup dispenser
+Creamer
+Jam pot
+Relish tray
+Olive dish
+Bread crock
+Bread drawer
+Vegetable drawer|veggie drawer
+Meat drawer
+Deli drawer
+Cheese drawer
+Pantry bin
+Pantry basket
+Stackable container
+Nesting bowls
+Glass bottle
+Glass jug
+Glass canister
+Ceramic jar
+Ceramic canister
+Metal tin
+Metal canister
+Metal box
+Wooden box
+Bamboo box
+Bamboo container
+Bamboo basket
+Rattan basket
+Straw basket
+Woven basket
+Picnic set
+Picnic backpack
+Picnic box
+Bear box
+Food cache
+Food hang|bear hang
+Food pantry
+Emergency food bucket|food storage bucket
+Potato bin
+Onion bin
+Apple barrel
+Root vegetable bin
+Clamp|potato clamp
+Clay pot cooler|zeer pot
+Water pot
+Matka
+Food wrap
+Food box
+Food crate
+Food basket
+Lunch tin
+Sandwich box
+Sandwich container
+Reusable sandwich wrap
+Fruit container
+Fruit box
+Veggie container
+Herb saver
+Celery keeper
+Pie box
+Cake container
+Cake caddy
+Muffin box
+Bagel container
+Tortilla container
+Pizza container
+Burger box
+Overnight oats jar
+Parfait cup
+Sauce bottle
+Dressing container
+Condiment container
+Soup jar
+Broth container
+Freezer container
+Freezer tub
+Freezer box
+Ice cube bag
+Souper Cubes|freezer portion tray
+Silicone container
+Collapsible container
+Collapsible bowl
+Collapsible cooler
+Vacuum canister
+Sous vide bag
+Boil in bag
+Roasting bag
+Brining bag
+Marinade bag
+Steam bag
+Greaseproof paper
+Sandwich paper
+Cheese wax
+Butter paper
+Coffee bag
+Spice pouch
+Stand up pouch|zip pouch
+Nosebag|feed bag
+Lunch basket
+Tortilla basket
+Chip basket
+Taco holder
+Cupcake liner|muffin liner
+Lunch bucket
+Pressure canner
+Salt barrel
+Brine crock
+Sauerkraut crock
+Kimchi fridge|kimchi refrigerator
+Kimchi container
+Rice jar
+Thermal cooker
+Haybox cooker|hay box
+Wonderbag
+Insulated casserole|hot case
+Roti box|chapati box
+Thali
+Bamboo tube
+Ti leaf
+Ketupat|woven coconut leaf
+Leather bag
+Knapsack
+Rucksack
+Haversack
+Bindle
+Takeaway box
+Tiered tray
+Basket bag
+Reusable produce bag
+Paper grocery bag
+Canvas bag
+Jute bag
+Insulated grocery bag
+Corelle
+Anchor Hocking
+Contigo
+S'well bottle|swell bottle
+Nalgene
+Zojirushi
+Klean Kanteen
+Owala
+Tervis
+Pelican cooler
+Lunch jar
+Hamburger wrapper
+Burrito wrapper|foil wrapper
+Oilcloth bag
+Thermal box
+Cool cupboard
+Cheek pouches|hamster cheeks
+Pelican pouch
+Terrine
+Tuna can
+Candy tin
+Mint tin|altoids tin
+Chip tube|pringles can
+Oatmeal canister
+Formula tin
+Tea chest
+Cupcake tower
+Macaron box
+Chocolate box
+Gift box
+Gift bag
+Treat bag
+Goodie bag|party bag
+Pinata
+Pallet wrap
+Shipping crate
+Reefer container
+Grain elevator
+Silo bag|grain bag
+Hopper
+Feed bin
+Milk tanker
+Bulk milk tank
+Fermenter
+Oak barrel
+Storehouse
+Warehouse
+Barn
+Butler's pantry|butlers pantry
+Walk in pantry
+Pantry cabinet
+Fridge organizer
+Fridge bin
+Can dispenser
+Snack organizer
+Wire basket
+Fruit stand
+Fruit tray
+Soup flask
+Cup lid
+Straw cup
+Goblet
+Water flask
+Lunch satchel
+Meal delivery bag
+Insulated delivery backpack
+Pizza warmer bag
+Hot box
+Bread crate
+Milk carrier
+Bottle carrier
+Six pack holder|six pack rings
+Egg carrier
+Pie basket
+Cake basket
+Picnic tote

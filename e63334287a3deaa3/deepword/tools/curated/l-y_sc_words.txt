@@ -45,3 +45,1280 @@ entropy
 catalyst
 refraction
 homeostasis
+
+
+[add]
+electrostatic attraction
+intermolecular attraction
+capillary action
+enzyme action
+reflex action
+Maillard reaction
+Grignard reaction
+polymerase chain reaction
+thermite reaction
+electrolytic dissociation
+diel vertical migration
+cell communication
+chemical communication
+animal communication
+ion concentration
+salt concentration
+sugar concentration
+concentration gradient
+air circulation
+ocean circulation
+atmospheric circulation
+thermohaline circulation
+Hadley circulation
+Walker circulation
+nutrient absorption
+light absorption
+water absorption
+energy absorption
+heat absorption
+X ray absorption
+sound absorption
+energy production
+heat production
+oxygen production
+food production
+protein production
+cell production
+hormone production
+red blood cell production
+seed production
+saliva production
+energy consumption
+oxygen consumption
+water consumption
+fuel consumption
+chemical composition
+atmospheric composition
+soil composition
+elemental composition
+air composition
+energy distribution
+species distribution
+charge distribution
+mass extinction
+species extinction
+local extinction
+light refraction
+light reflection
+specular reflection
+diffuse reflection
+sound reflection
+alpha radiation
+water evaporation
+water condensation
+water vapor condensation
+frost formation
+dew formation
+cloud condensation
+ice formation
+nuclear transmutation
+genetic contamination
+plant adaptation
+animal adaptation
+structural adaptation
+physiological adaptation
+cellular adaptation
+evolutionary adaptation
+plant nutrition
+animal nutrition
+human nutrition
+autotrophic nutrition
+heterotrophic nutrition
+holozoic nutrition
+saprophytic nutrition
+parasitic nutrition
+mineral nutrition
+plant respiration
+external respiration
+internal respiration
+anaerobic digestion
+extracellular digestion
+intracellular digestion
+animal reproduction
+human reproduction
+vegetative reproduction
+plant classification
+animal classification
+star classification
+stellar classification
+soil classification
+cloud classification
+rock classification
+Linnaean classification
+hurricane classification
+water conservation
+soil conservation
+marine conservation
+forest conservation
+species conservation
+habitat conservation
+conservation of charge
+energy dissipation
+heat dissipation
+energy generation
+solar generation
+spontaneous combustion
+complete combustion
+incomplete combustion
+internal combustion
+rapid oxidation
+slow oxidation
+biological oxidation
+beta oxidation
+fatty acid oxidation
+viscous friction
+air friction
+skin friction
+dry friction
+mutual induction
+self induction
+habitat diversity
+hadrosaur
+halogen family
+hammerstone
+handedness
+hard tissue
+hardwood
+harmonic oscillator
+head louse
+hearing aid
+heart chamber
+heart murmur
+heat flow
+hectogram
+heliotropism
+hematocrit
+herbaceous
+herbaceous plant
+heterogametic
+hexapod
+high tide line
+hindgut
+histidine
+homologous pair
+hormone therapy
+horn coral
+horse latitudes
+hydrogen line
+hydrogen spectrum
+hydrolytic
+hydrometallurgy
+hydroxyapatite
+hyperbaric chamber
+hypertrophy
+hygrometry
+hemostasis
+herpetologist
+histologist
+horticulturist
+hydrographer
+hematologist
+hydrodynamics
+hydrothermal energy
+hyperthermophile
+hydrocolloid
+holography
+homeothermic
+saltation
+stellar nucleation
+solvation
+sorption
+desorption
+chemisorption
+physisorption
+photoionization
+photoexcitation
+photooxidation
+autoxidation
+nitrogenation
+deoxygenation
+dehydrogenation
+decarboxylation
+carboxylation
+acetylation
+acylation
+alkylation
+amination
+deamination
+transamination
+hydroxylation
+sulfonation
+glycosylation
+ubiquitination
+germ line mutation
+somatic mutation
+silent mutation
+nonsense mutation
+missense mutation
+deletion
+insertion
+duplication mutation
+translocation mutation
+chromosomal mutation
+X inactivation
+oxygen saturation
+bird migration
+animal migration
+cell migration
+crystal formation
+cloud formation
+star formation
+planet formation
+galaxy formation
+rock formation
+soil formation
+fossil formation
+cave formation
+bone formation
+volcanic eruption
+solar eruption
+fissure eruption
+plinian eruption
+radioactive contamination
+spontaneous generation
+cross contamination
+water contamination
+food preservation
+hydrolysis reaction
+substitution reaction
+addition reaction
+elimination reaction
+synthesis reaction
+single replacement reaction
+double replacement reaction
+precipitation reaction
+acid base reaction
+oxidation reduction reaction
+reversible reaction
+irreversible reaction
+fusion reaction
+light reaction
+dark reaction
+allergic reaction
+immune reaction
+inflammatory reaction
+uniform motion
+linear motion
+rotational motion
+periodic motion
+random motion
+oscillatory motion
+relative motion
+retrograde motion
+proper motion
+perpetual motion
+planetary motion
+Kepler's laws of planetary motion
+wave motion
+molecular motion
+thermal motion
+peristaltic motion
+accretion
+acidification
+ocean acidification
+adsorption
+aeration
+agglutination
+amplification
+aspiration
+assimilation
+attenuation
+auscultation
+bifurcation
+bioaccumulation
+biomagnification
+calcification
+calibration
+carbonization
+cavitation
+cauterization
+centrifugation
+chelation
+chlorination
+coagulation
+colonization
+computation
+conjugation
+contamination
+cultivation
+deceleration
+decontamination
+deflection
+deforestation
+deformation
+degradation
+demineralization
+denaturation
+denitrification
+depolarization
+depletion
+ozone depletion
+desertification
+desiccation
+detection
+detonation
+deviation
+standard deviation
+differentiation
+cell differentiation
+dislocation
+dissociation
+domestication
+duplication
+gene duplication
+ejection
+coronal mass ejection
+electrification
+elongation
+emulsification
+eutrophication
+evapotranspiration
+excavation
+excitation
+exhalation
+expiration
+exploration
+space exploration
+extraction
+extrapolation
+fabrication
+fixation
+nitrogen fixation
+carbon fixation
+flocculation
+fluoridation
+fossilization
+fractionation
+fragmentation
+habitat fragmentation
+fumigation
+glaciation
+glycation
+habituation
+halogenation
+hydrogenation
+hyperventilation
+hybridization
+ignition
+illumination
+immunization
+implantation
+incubation
+inflation
+cosmic inflation
+inhibition
+injection
+inoculation
+integration
+interpolation
+intoxication
+isolation
+reproductive isolation
+iteration
+liquefaction
+lithification
+magnification
+mastication
+maturation
+methylation
+mineralization
+modulation
+mummification
+neutralization
+nitrification
+nucleation
+occultation
+oscillation
+ossification
+ovulation
+oxygenation
+pasteurization
+perception
+percolation
+perturbation
+petrification
+phosphorylation
+oxidative phosphorylation
+photodissociation
+pigmentation
+polarization
+polymerization
+propagation
+vegetative propagation
+proliferation
+putrefaction
+quantization
+reabsorption
+recombination
+genetic recombination
+recrystallization
+regeneration
+relaxation
+replication
+DNA replication
+resolution
+resuscitation
+cardiopulmonary resuscitation
+rehydration
+remediation
+retention
+water retention
+reverberation
+salinization
+saponification
+segmentation
+separation
+sequestration
+carbon sequestration
+simulation
+computer simulation
+speciation
+allopatric speciation
+sympatric speciation
+stabilization
+stratification
+substitution
+superposition
+synchronization
+termination
+thermoregulation
+titration
+transcription
+translocation
+transduction
+signal transduction
+transmutation
+transplantation
+triangulation
+ultrafiltration
+vaporization
+vasoconstriction
+vasodilation
+vernalization
+vulcanization
+abduction
+adduction
+pronation
+supination
+dorsiflexion
+plantar flexion
+circumduction
+predation
+compaction
+cementation
+subduction
+exfoliation
+attrition
+deflation
+dissolution
+infiltration
+estivation|aestivation
+photorespiration
+esterification
+decantation
+fractional distillation
+galvanization
+supersaturation
+condensation reaction
+decomposition reaction
+displacement reaction
+redox reaction
+combustion reaction
+neutralization reaction
+endothermic reaction
+nuclear reaction
+chemical equation
+balanced equation
+electron configuration
+projectile motion
+circular motion
+Brownian motion
+simple harmonic motion
+laws of motion
+kinetic friction
+static friction
+rolling friction
+fluid friction
+position
+centripetal acceleration
+angular acceleration
+total internal reflection
+electromagnetic radiation
+infrared radiation
+magnetic induction
+thermal conduction
+electrical conduction
+thermal insulation
+time dilation
+length contraction
+stellar evolution
+convergent evolution
+divergent evolution
+coevolution
+human evolution
+theory of evolution
+artificial selection
+kin selection
+adaptive radiation
+genetic variation
+point mutation
+frameshift mutation
+genetic mutation
+gene mutation
+external fertilization
+internal fertilization
+in vitro fertilization
+cross pollination
+self pollination
+seed germination
+biological classification
+overpopulation
+habitat destruction
+air pollution
+water pollution
+light pollution
+noise pollution
+soil pollution
+thermal pollution
+plastic pollution
+wildlife conservation
+energy conservation
+conservation of energy
+conservation of mass
+conservation of momentum
+electricity generation
+water filtration
+water purification
+phase transition
+energy transformation
+bacterial infection
+viral infection
+blood circulation
+pulmonary circulation
+systemic circulation
+chemical digestion
+mechanical digestion
+menstruation
+hypotension
+sedation
+intubation
+amputation
+organ donation
+muscle contraction
+coordination
+cognition
+blood coagulation
+cell specialization
+tissue regeneration
+gene regulation
+genetic modification
+investigation
+scientific investigation
+experimentation
+estimation
+approximation
+quantification
+verification
+validation
+data collection
+demonstration
+explanation
+description
+interpretation
+correlation
+causation
+distribution
+normal distribution
+research question
+question
+nutation
+inclination
+declination
+conjunction
+opposition
+libration
+aberration
+scintillation
+reionization
+bacillus
+ball bearing
+band gap
+bandwidth
+bar graph
+bar magnet
+barium sulfate
+barnacle
+basal metabolic rate
+basin
+batholith
+bathyscaphe
+bathysphere
+bauxite
+beach erosion
+beak
+beam balance
+beetle
+behavior
+behavioral adaptation
+bell curve
+belt
+bend
+benthic zone
+berkelium
+beta particle
+beta radiation
+bilateral symmetry
+binary fission
+binoculars
+biodegradable
+biological clock
+biomedical engineering
+biomolecule
+biopsy
+bioreactor
+biped
+bipolar
+black body
+blastula
+bleach
+blight
+blind spot
+blood pressure
+blowhole
+blue shift|blueshift
+Bohr model
+bolt
+bond energy
+bone marrow
+Boolean
+booster rocket
+boreal forest
+borax
+Bose Einstein condensate
+botanist
+boulder
+boundary
+Boyle's law
+brachiopod
+brackish water
+breccia
+breeding
+brine
+brittle
+bronchiole
+bronchitis
+bronze
+bryophyte
+bubble
+bubble chamber
+bulk modulus
+butterfly effect
+byproduct
+byte
+eardrum
+earthworm
+echinoderm
+ecliptic
+ecologist
+ecotone
+ecotourism
+eddy
+edema
+elastic potential energy
+electric circuit
+electric current
+electric motor
+electric potential
+electrical energy
+electrocardiogram
+electron microscope
+electronegativity
+electroplating
+electroscope
+element symbol
+elliptical orbit
+emission spectrum
+emphysema
+emulsion
+enamel
+endangered species
+endotherm
+energy level
+energy pyramid
+engineer
+entomologist
+enzyme catalysis
+eon
+epidemic
+epiglottis
+epoch
+era
+erbium
+erg
+ethene
+europium
+evaporite
+evergreen
+evolutionary tree
+exhale
+exponent
+exponential growth
+extinct
+extinct volcano
+extrusive rock
+earlobe
+earth's crust
+earth's mantle
+earthquake wave
+east wind
+Ebola
+echo sounder
+eclipsing binary
+ecological footprint
+ecological niche
+ecological pyramid
+ecological succession
+ecosystem services
+ectoderm
+ectoparasite
+effervescence
+efficiency
+effector
+effort
+effort force
+egg tooth
+ejecta
+El Nino
+elastic collision
+elastic band
+electric generator
+electric power
+electric resistance
+electrical conductor
+electrical insulator
+electrolytic cell
+electromotive force
+electron volt
+electrophoresis
+electroreception
+embryonic stem cell
+emerald
+emergent layer
+endangerment
+endemic
+endemic species
+endergonic
+endocrine gland
+endoderm
+endometrium
+endoparasite
+endorphin
+energy efficiency
+engine efficiency
+enzyme activity
+Eocene
+ephemeral
+epidermal cell
+epinephrine
+epiphyte
+epithelial tissue
+equilibrium constant
+eruption column
+erythrocyte
+escape velocity
+essential amino acid
+ester
+estrogen
+ethanoic acid
+euglena
+Eustachian tube
+evaporating dish
+evaporation pan
+evaporative cooling
+even toed ungulate
+excretory system
+exergonic
+exocrine gland
+exocytosis
+experimental group
+experimental design
+exponential decay
+extinction event
+extracellular fluid
+extremophile
+eye of the storm
+eyeball
+eyelid
+gabbro
+gadolinium
+gait
+galena
+gallon
+galvanometer
+gamma radiation
+ganglion
+gas exchange
+gastropod
+gel
+gene pool
+gene therapy
+genetic disorder
+genetic drift
+geneticist
+geocentric
+geographer
+geologic time scale
+geologist
+geomagnetic
+geostationary orbit
+geothermal vent
+geotropism
+germanium
+germ theory
+gibbous moon
+ginkgo
+glacial
+glial cell
+global positioning system
+globe
+glucagon
+gneiss
+goiter
+gold leaf
+gonad
+gorge
+gradient
+gradualism
+gravel
+gravimeter
+gravitational force
+gravitational potential energy
+gravity well
+gray matter|grey matter
+green algae
+grid
+growth hormone
+growth ring
+gut
+G force|g-force
+Gaia hypothesis
+galactic center
+Galilean moons
+Galileo
+gallstone
+galvanic cell
+gametogenesis
+gamma camera
+ganglia
+gap
+gas chromatography
+gas constant
+gas law
+gas pressure
+gastric acid
+gastrointestinal tract
+gastrula
+gastrulation
+gauss
+Gay-Lussac's law
+gear ratio
+gecko
+gene flow
+gene expression
+gene editing
+gene sequencing
+gene splicing
+general relativity
+genetic diversity
+genetic marker
+genetic testing
+genome sequencing
+geoengineering
+geographic isolation
+geologic map
+geomagnetic storm
+geometric optics
+geomorphic
+geostrophic wind
+geosynchronous orbit
+germ cell
+germ layer
+germinate
+gestation period
+gibberellin
+gigabyte
+gigahertz
+gingivitis
+glacial erratic
+glacial lake
+glacial till
+glaze ice
+glial
+global climate
+global wind
+globulin
+glomerulus
+glycerin
+glycine
+gnomon
+gold foil experiment
+golden ratio
+Gondwana
+GPS
+graben
+gradient wind
+graduated pipette
+grafting
+Gram stain
+gram negative
+gram positive
+granular
+granulocyte
+grape sugar
+grassland biome
+gravitational constant
+gravitational field
+gravitational lensing
+gravitropism
+gravity assist
+grazing
+great oxidation event
+green energy
+green fluorescent protein
+ground state
+groundwater recharge
+growth curve
+growth factor
+growth medium
+gully
+gyre
+galactic year
+galaxy supercluster
+gallium arsenide
+gametangium
+gamma globulin
+garnet
+gas cloud
+gas mask
+gas syringe
+gastric gland
+gauze
+gemmule
+generation time
+genetic inheritance
+genetic material
+genetic trait
+genetic screening
+genus name
+geodesic dome
+geoid
+geologic era
+geologic period
+geological survey
+geomagnetic field
+geomagnetic reversal
+geometric mean
+geophysicist
+geothermal gradient
+germicide
+germinal center
+gestational
+ghost particle
+giant impact hypothesis
+gigantism
+gill slits
+glacial period
+glacial retreat
+gland cell
+glassware
+glaucoma
+glide
+glider
+global circulation
+global dimming
+glottis
+glow
+glow worm
+glutamate
+glutamine
+gluteus maximus
+goldilocks zone
+goose bumps|goosebumps
+gradient descent
+graduated scale
+grain size
+grand unified theory
+granule
+grasshopper
+greenhouse gas emissions
+greenstone
+groin
+ground fault
+ground level ozone
+growing season
+growth plate
+guano
+gum disease
+gyrus
+habitat loss
+hafnium
+hair follicle
+halide
+halite
+halo
+hammer
+hand lens
+haploid
+hard water
+hassium
+hatching
+hazard
+heart rate
+heat capacity
+heat conduction
+hectare
+hectopascal
+hemophilia
+hepatitis
+herbarium
+herbicide
+hermaphrodite
+heterogeneous mixture
+hibernate
+high tide
+histamine
+holmium
+hologram
+hominid
+homogeneous mixture
+homologous structures
+hoof
+horizon
+horn
+host cell
+hot plate
+hue
+human genome
+hydraulic press
+hydroelectric power|hydroelectricity
+hydrologic cycle
+hydrometer
+hydroxide
+hygrometer
+hyperthermia
+hypha|hyphae
+hypotenuse
+Haber process
+habitable zone
+Hadean
+hair cell
+half cell
+half reaction
+halogen lamp
+halophile
+halothane
+Hamiltonian
+haploid cell
+Hardy-Weinberg principle
+harmonic motion
+haustoria
+Hawaiian hot spot
+hay fever
+hazardous waste
+heart muscle
+heart valve
+heat death
+heat exchanger
+heat index
+heat pump
+heat sink
+heat source
+heavy water
+hectometer
+Heisenberg uncertainty principle
+helical
+heliocentrism
+heliopause
+helium balloon
+helper T cell
+hemiptera
+hemocyanin
+hemodialysis
+hemolymph
+hemorrhage
+hepatic
+hepatocyte
+herbivory
+herd immunity
+hereditary
+heritability
+heritable trait
+Hertzsprung-Russell diagram
+heterogeneous
+heterotrophic
+hibernaculum
+Higgs field
+high pressure system
+hip bone
+hippocampus
+histogram
+HIV
+hive
+hoarfrost
+homeotherm
+hominin
+Homo erectus
+homogeneous
+homology
+honeycomb
+hookworm
+Hooke's law
+horizontal gene transfer
+hormonal
+hornblende
+horsetail
+host organism
+hot air balloon
+Hubble constant
+Hubble's law
+human body
+human genome project
+humoral immunity
+hurricane eye
+hydraulic fluid
+hydraulic fracturing
+hydraulic lift
+hydraulic system
+hydrazine
+hydride
+hydrocephalus
+hydrofluoric acid
+hydrogen sulfide
+hydrolysis
+hydronium
+hydrophilic
+hydropower
+hydrostatic pressure
+hydrotropism
+hydroxyl
+hygiene
+hyoid bone
+hyperbola
+hyperglycemia
+hypermetropia
+hyperopia
+hypocenter
+hypodermic needle
+hypoglycemia
+hypoxia
+hydrogen fusion
+hydrogen chloride
+hydrogen cyanide
+hydrogel
+hydrofoil
+hydrometeor
+hydrophone
+hydrozoa
+habitat restoration
+hail storm|hailstorm
+hair growth
+half moon
+halocline
+halon
+halophyte
+haptic
+harvest moon
+hatchling
+haze
+headland
+heat stroke|heatstroke
+heat exhaustion
+heating curve
+heavy hydrogen
+hectoliter
+heliograph
+helium flash
+helium burning
+helminth
+hemlock
+heterochromatin
+heterosis
+heterotrophy
+hexose
+high altitude
+high frequency
+high voltage
+hindbrain
+hinge joint
+hip joint
+hock
+holotype
+homeobox
+homeothermy
+homologous
+honey bee|honeybee
+hormone receptor
+host plant
+house fly|housefly
+humidifier
+humid climate
+humoral
+hunter gatherer
+hurricane season
+hydrogen fuel cell
+hydrogenated
+hydrograph
+hydrolase
+hydrothermal
+hyperthyroidism
+hypothyroidism
+hypothesis testing
+hypothesize
+hypothetical
+talc
+talus
+tantalum
+tarnish
+tarsal
+taxon
+tellurium
+temperate
+tensile strength
+terbium
+terrestrial
+tertiary consumer
+testosterone
+tetrapod
+thallium
+theorem
+theory of relativity
+thermal
+thermal expansion
+thermocline
+thermos
+thermostat
+thulium
+thymus
+tidal energy
+tidal wave
+timeline
+tissue culture
+TNT
+toad
+tongue
+tooth
+topsoil
+transistor
+transmission
+tremor
+trophic level
+tropical rainforest
+tuning fork
+turbulence
+twin

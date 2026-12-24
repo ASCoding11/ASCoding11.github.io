@@ -39,6 +39,59 @@ Roseau
 Sucre
 
 [add]
+El Porvenir
+Buabidi|Llano Tugri
+Union Choco
+Santo Domingo Este
+Port Royal
+Plaisance|Placentia
+Vincennes
+Louisville
+Opelousas
+Shreveport
+Velasco
+Galveston
+Okmulgee
+Ada
+Durant
+Wewoka
+Pawhuska
+New Echota
+Tishomingo
+Tuskahoma
+Mayapan
+Tula|Tollan
+Texcoco
+Tzintzuntzan
+Monte Alban
+Chan Chan
+Teotihuacan
+Calakmul
+Tiwanaku
+Ciudad Vieja
+Panama Viejo
+St. Augustine
+Pensacola
+Los Adaes
+San Antonio
+Monclova
+Arizpe
+Loreto
+Mobile
+Biloxi
+Petropolis
+Angostura
+Gouyave
+Grenville
+Sauteurs
+Hillsborough
+Christiansted
+Sisimiut
+Ilulissat
+Aasiaat
+Qaqortoq
+Port Louis
+Ensenada
 Charlotte Amalie
 Road Town
 The Valley

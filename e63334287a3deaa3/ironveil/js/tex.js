@@ -16,7 +16,7 @@
   'use strict';
   const MO = window.MO;
   const V4 = () => new THREE.Vector4(1e6, 1e6, 1e6, 1e6);
-  MO.shared = { uWet: { value: 1 }, uTime: { value: 0 }, uFar: { value: 0 }, uFig: { value: new THREE.Vector3(0.09, 0.12, 0.19) },      // uFig: the light that picks figures out (set by the mood: see sky.js)
+  MO.shared = { uWet: { value: 1 }, uTime: { value: 0 }, uLite: { value: 0 }, uFar: { value: 0 }, uFig: { value: new THREE.Vector3(0.09, 0.12, 0.19) },      // uFig: the light that picks figures out (set by the mood: see sky.js)
     /* the weathering layer (patchStd), all set from the mood by sky.js: uWet rain wetness, uDust dry dust, uSnow snow cover,
        uGrime grime and runs, uFade sun fading, uSpecK how much sky the world reflects (1: as three works it out), uDustC
        and uSnowC their colours, uRoomAmb how much light reaches a dark room behind a window */
@@ -341,7 +341,7 @@ void main(){
   const FPARS = `
 varying vec3 vWP; varying float vFig; varying vec3 vOP; varying float vGun; varying float vDry; uniform vec3 uFig; uniform float uWet; uniform float uWetK; uniform float uMacro;
 uniform float uDust, uSnow, uGrime, uFade, uSpecK, uDustK, uSnowK, uGrimeK, uSpecM; uniform vec3 uDustC, uSnowC; uniform vec4 uScorch[8]; uniform int uScN;
-uniform sampler2D tWear; uniform float uWallT;
+uniform sampler2D tWear; uniform float uWallT, uLite;
 float h3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y),
@@ -376,6 +376,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
      uScorch (taller above than below, the edge feathered); dust on what faces up and kicked up along the foot of walls,
      never on wet ground (rain turns it to mud); snow on what faces up and banked against the foot of walls, none under a
      roof or near a fire; then the rain. Dust and soot kill the shine and flatten the relief; snow flattens it too. */
+  const PLASTER = 'mix(mix(vec3(1.0, 0.92, 0.78), vec3(0.93, 0.8, 0.64), fract(sd * 1.31)), mix(vec3(0.78, 0.8, 0.78), vec3(1.0, 0.82, 0.74), fract(sd * 2.71)), step(0.55, fract(sd * 0.73)))', STONE = 'mix(vec3(1.0, 0.95, 0.86), vec3(0.86, 0.9, 0.95), fract(sd * 1.73)) * (0.85 + 0.25 * fract(sd * 3.31))';      // each building's own wash of colour, and its own shade of stone
   const WEATHER = `
   { vec3 wN = inverseTransformDirection(normal, viewMatrix), gN = inverseTransformDirection(nonPerturbedNormal, viewMatrix);
     float wk = (1.0 - vGun) * (1.0 - vFig), up = smoothstep(-0.1, 0.75, wN.y), streak = vn3(vec3(vWP.x * 3.0, vWP.y * 0.35, vWP.z * 3.0));
@@ -393,11 +394,16 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
       // line, mud splashed up the foot, water stains hanging from the eaves and dirt under them, big stains, moss on stone low
       // down and on the north faces, lichen on roofs, and on a burnt one soot in tongues up the walls, heaviest high up.
       // uWallT says what the material is to a building: 1 plaster, 2 stone, 3 wood, 4 concrete, 5 a roof (0: none of it)
+      // uLite (December 2026): the walls' wear left to its colours and an even grime, for the puddles' mirror, where it is too
+      // small and blurred to read, and for a computer that can't keep up (render.js: R.watch)
       if (uWallT > 0.5) { vec4 wr = texture2D(tWear, vWP.xz / 200.0 + 0.5);
-        if (wr.a > 0.002) {
+        if (wr.a > 0.002 && uLite > 0.5) { float sd = wr.a * 61.7;
+          if (uWallT < 1.5) diffuseColor.rgb *= ${PLASTER}; else if (uWallT < 2.5) diffuseColor.rgb *= ${STONE};
+          diffuseColor.rgb *= 1.0 - 0.3 * wr.r; if (uWallT < 4.5) wSoot = max(wSoot, wr.g * 0.6 * side); }
+        else if (wr.a > 0.002) {
           float wear = wr.r, sd = wr.a * 61.7, wtop = wr.b * 25.5, sv = side * step(uWallT, 4.5), dist = length(vViewPosition), y = hh;
           vec2 hz = normalize(gN.xz + vec2(1e-5, 0.0)); float u = dot(vWP.xz, vec2(-hz.y, hz.x));      // (along the wall)
-          if (uWallT < 1.5) { vec3 pt = mix(mix(vec3(1.0, 0.92, 0.78), vec3(0.93, 0.8, 0.64), fract(sd * 1.31)), mix(vec3(0.78, 0.8, 0.78), vec3(1.0, 0.82, 0.74), fract(sd * 2.71)), step(0.55, fract(sd * 0.73)));
+          if (uWallT < 1.5) { vec3 pt = ${PLASTER};
             diffuseColor.rgb *= pt;
             float pl = vn2(vec2(u * 0.55, y * 0.75) + sd * 7.0) * 0.6 + vn2(vec2(u * 2.0, y * 2.5) + sd * 3.0) * 0.28 + vn2(vec2(u * 7.0, y * 7.0)) * 0.12;
             float thr = 0.79 - 0.15 * wear - 0.07 * (1.0 - smoothstep(0.2, 1.5, y)), lost = smoothstep(thr, thr + 0.012, pl) * sv, lip = (smoothstep(thr - 0.03, thr, pl) - lost) * sv;
@@ -406,7 +412,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
             vec3 brick = mix(vec3(0.12, 0.062, 0.045), vec3(0.2, 0.105, 0.07), bid) * (0.7 + 0.45 * vn2(bq * vec2(2.0, 1.0)));
             diffuseColor.rgb = mix(diffuseColor.rgb * (1.0 - 0.45 * lip), mix(vec3(0.1, 0.092, 0.08), brick, mort), lost);
             wH -= lost * (0.012 + 0.006 * (1.0 - mort)); roughnessFactor = mix(roughnessFactor, 0.95, lost); }
-          else if (uWallT < 2.5) diffuseColor.rgb *= mix(vec3(1.0, 0.95, 0.86), vec3(0.86, 0.9, 0.95), fract(sd * 1.73)) * (0.85 + 0.25 * fract(sd * 3.31));      // (stone: warmer or greyer, lighter or darker)
+          else if (uWallT < 2.5) diffuseColor.rgb *= ${STONE};      // (stone: warmer or greyer, lighter or darker)
           if (dist < 30.0) { float cl = smoothstep(0.48, 0.7, vn2(vec2(u * 0.42, y * 0.6) + sd * 11.0)) * smoothstep(0.2, 0.7, y) * (1.0 - smoothstep(2.6, 4.2, y));
             vec2 cp = vec2(u, y) / 0.22, ci = floor(cp), cf = fract(cp); float hs = vh2(ci + sd * 3.1);
             if (hs < (0.05 + 0.8 * cl) * wear * 0.75 * sv) { vec2 o = vec2(vh2(ci + 7.3), vh2(ci + 1.9)) * 0.5 + 0.25, dd = (cf - o) * 0.22; float r = length(dd), rad = 0.009 + 0.017 * vh2(ci + 4.4);
@@ -472,7 +478,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     o = o || {}; const S = MO.shared, k1 = (v) => ({ value: v === undefined ? 1 : v });
     m.userData.u = { uWet: S.uWet, uFig: S.uFig, uFar: S.uFar, uWetK: k1(o.wet), uMacro: { value: o.macro === undefined ? 0.5 : o.macro },
       uDust: S.uDust, uSnow: S.uSnow, uGrime: S.uGrime, uFade: S.uFade, uSpecK: S.uSpecK, uDustC: S.uDustC, uSnowC: S.uSnowC, uScorch: S.uScorch, uScN: S.uScN,
-      uDryB: S.uDryB, uDryY: S.uDryY, uDryN: S.uDryN, uDustK: k1(o.dust), uSnowK: k1(o.snow), uGrimeK: k1(o.grime), uSpecM: k1(o.spec), tWear: S.tWear, uWallT: { value: o.wall || 0 } };
+      uDryB: S.uDryB, uDryY: S.uDryY, uDryN: S.uDryN, uDustK: k1(o.dust), uSnowK: k1(o.snow), uGrimeK: k1(o.grime), uSpecM: k1(o.spec), tWear: S.tWear, uLite: S.uLite, uWallT: { value: o.wall || 0 } };
     m.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, m.userData.u, o.uniforms || {});
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VPARS + (o.vpars || '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (o.vbegin || ''))

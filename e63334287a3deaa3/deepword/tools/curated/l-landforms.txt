@@ -199,6 +199,114 @@ boulder field
 overhang
 
 [add]
+Cinder cone
+Spatter cone
+Fissure vent
+Pit crater
+Lava channel
+Lava flow
+Lava plain
+Volcanic island
+Volcanic arc
+Submarine volcano
+Sea cave
+Sea arch
+Sea stack
+Sea cliff
+Coastal cliff
+Shore platform
+Natural bridge
+Natural arch
+Water gap
+Wind gap
+Notch
+Knob
+Hummock
+Hillock
+Kettle lake
+U shaped valley
+V shaped valley
+Glacial trough
+Truncated spur
+Pyramidal peak
+Cataract
+Cascade
+Billabong
+Tidal flat
+Salt marsh
+Barrier reef
+Fringing reef
+Coral island
+Key
+Sandbank
+Shingle beach
+Pebble beach
+Sandy beach
+Dune field
+Sand sea
+Table mountain
+Volcanic plateau
+Lava plateau
+Mountain chain
+Range
+Fault scarp
+Ocean basin
+Ocean trench
+Peat bog
+Muskeg
+River valley
+River terrace
+River delta
+Badlands
+Balanced rock
+Pedestal rock
+Bornhardt
+Kopje|koppie
+Dome mountain
+Volcanic mountain
+Block mountain
+Moorland
+Heathland
+Meseta
+Altiplano
+Piedmont
+Valley glacier
+Alpine glacier
+Glacial lake
+Crater lake
+Rift lake
+Salt lake
+Dry lake
+Lakebed|lake bed
+Cave system
+Doline
+Swallow hole
+Strandplain|strand plain
+Chenier
+Washover fan
+Tidal inlet
+Barrier beach
+Blowout
+Hill country
+Rolling hills
+Dry wash|wash
+Interfluve
+Summit
+Hilltop
+Mountaintop
+Slope
+Eyot|ait
+Mountain lake
+Polar desert
+Mountain valley
+Nappe
+Klippe
+Fenster|tectonic window
+Basin and range
+Cratonic shield|craton
+Volcanic crater
+Impact crater
+Meteor crater
 # plural spellings that belong to the singular answer
 Natural arch
 Wave cut notch

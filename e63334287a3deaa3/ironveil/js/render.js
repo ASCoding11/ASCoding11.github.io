@@ -7,22 +7,54 @@
   'use strict';
   const MO = window.MO, R = MO.R = {};
   const QUALITY = {
-    low:    { name: 'low',    scale: 0.75, msaa: 0, shadow: 1024, tex: 512,  planar: 0,   ao: false, rain: 0.5, bloom: 4, shadowEvery: 3, figShadow: 24, figThin: 25, aniso: [4, 2] },
-    medium: { name: 'medium', scale: 0.9,  msaa: 2, shadow: 2048, tex: 512,  planar: 0.5, ao: true,  rain: 0.8, bloom: 5, shadowEvery: 2, figShadow: 36, figFine: 9, figThin: 36, aniso: [8, 8] },
-    high:   { name: 'high',   scale: 1,    msaa: 4, shadow: 2048, tex: 1024, planar: 0.6, ao: true,  rain: 1,   bloom: 5, shadowEvery: 2, figShadow: 50, figFine: 14, figThin: 50, aniso: [8, 8] }
+    low:    { name: 'low',    scale: 0.75, msaa: 0, shadow: 1024, tex: 512,  planar: 0,   ao: false, rain: 0.5, bloom: 4, shadowEvery: 3, figShadow: 24, figThin: 25, aniso: [4, 1] },
+    medium: { name: 'medium', scale: 0.9,  msaa: 2, shadow: 2048, tex: 512,  planar: 0.5, ao: true,  rain: 0.8, bloom: 5, shadowEvery: 2, figShadow: 36, figFine: 9, figThin: 36, aniso: [6, 2] },
+    high:   { name: 'high',   scale: 1,    msaa: 4, shadow: 2048, tex: 1024, planar: 0.6, ao: true,  rain: 1,   bloom: 5, shadowEvery: 2, figShadow: 50, figFine: 14, figThin: 50, aniso: [8, 2] }
     // aniso: how sharp a texture stays when seen at a slant, for the colour and for the rest (relief, roughness); the ground is most of the picture and all of it is at a slant, so this is real work for a slow card
     // shadowEvery: the shadow map (the whole map plus every figure that casts) is redrawn every so many frames; figShadow: how far from you a figure still casts one (metres); figFine: nearer than this a figure is drawn in full, further off in the plain shapes Low uses throughout (enemy.js); figThin: further than this, those with the corners a pixel couldn't show merged (MO.body.thin)
   };
   function pickQuality(gl) {
     const want = MO.params.get('q') || MO.settings.quality;
-    if (QUALITY[want]) return QUALITY[want];
-    if (MO.touch) return QUALITY.low;
     let name = ''; try { const e = gl.getExtension('WEBGL_debug_renderer_info'); name = e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; } catch (err) {}
+    R.noCard = /swiftshader|llvmpipe|software|basic render/i.test(name);      // the browser draws without the graphics card (switched off in its settings, or no driver): said on the title (main.js)
+    if (QUALITY[want]) return QUALITY[want];
+    R.auto = true; const k = remembered(); if (k) return QUALITY[k.q];
+    if (MO.touch) return QUALITY.low;
     // school laptops (Intel graphics, Chromebooks) and anything we can't identify start on low; AutoRes trims resolution further
     if (/swiftshader|llvmpipe|software|mali|adreno|powervr|intel(?!.*arc)|mesa/i.test(name) || !name) return QUALITY.low;
     if (/apple|nvidia|geforce|rtx|radeon rx|arc/i.test(name)) return QUALITY.high;
     return QUALITY.medium;
   }
+
+  /* A computer that can't keep up with the graphics Auto chose (December 2026). autores.js lowers the resolution first. If
+     that isn't enough, the picture gives up at once, one thing at a time, what costs the most and shows the least: the
+     puddles' mirror (they reflect the sky alone, as on Low), then the smoothed edges, then the walls' small wear, the fine
+     figures near you and some of the shadow updates. It takes a step when frames have taken over 36 ms for two and a half
+     seconds with the resolution already well down, or over 60 ms whatever it is (36, because a browser saving power gives
+     every page 30 frames a second, and nothing given up here would change that). What it came to is remembered for a week
+     (localStorage 'ironveil:auto' = {q, n, t}: the preset, how many of its steps, when), and with every step taken and
+     still too slow, the next visit starts on Low. A quality chosen in Settings is never touched. */
+  const AKEY = 'ironveil:auto';
+  function remembered() { try { const k = JSON.parse(localStorage.getItem(AKEY)); if (k && QUALITY[k.q] && k.n >= 0 && Date.now() - k.t < 6048e5) return k; } catch (e) {} return null; }
+  const EASE = [
+    [() => R.Q.planar > 0, () => { R.Q.planar = 0; if (MO.ground.u) MO.ground.u.uPlanar.value = 0; }],
+    [() => R.Q.msaa > 0, () => { R.Q.msaa = 0; R.w = 0; }],
+    [() => true, () => { R.Q.figFine = 0; R.Q.figThin = 25; R.Q.figShadow = 24; R.Q.shadowEvery = 4; MO.shared.uLite.value = 1; }] ];
+  R.eased = 0;
+  R.ease = () => { while (R.eased < EASE.length) { const e = EASE[R.eased++]; if (e[0]()) { e[1](); return true; } } return false; };
+  R.easeForget = () => { try { localStorage.removeItem(AKEY); } catch (e) {} };
+  let wAvg = 16, wSlow = 0, wOn = 0, wLong = 0;
+  R.watch = (ms, on) => {
+    if (!R.auto || R.eased > EASE.length) return;
+    if (!on) { wAvg = 16; wSlow = wOn = wLong = 0; return; }
+    if (ms > 1000 && ++wLong < 3) return; if (ms <= 1000) wLong = 0; ms = Math.min(ms, 1000);      // (one long pause says nothing)
+    if ((wOn += ms) < 2000) return;      // nor do the first two seconds
+    wAvg += (ms - wAvg) * 0.08; const res = window.AutoRes ? AutoRes.scale : 0;
+    wSlow = wAvg > 60 || (wAvg > 36 && res <= 0.6) ? wSlow + ms : 0; if (wSlow < 2500) return;
+    wAvg = 16; wSlow = wOn = 0; let q = R.Q.name, n = 0;
+    if (R.ease()) n = R.eased; else { R.eased = 9; if (q === 'low') return; q = 'low'; }
+    try { localStorage.setItem(AKEY, JSON.stringify({ q: q, n: n, t: Date.now() })); } catch (e) {}
+  };
 
   const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
   const pass = (frag, uniforms) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'precision highp float; varying vec2 vUv;\n' + frag, uniforms: uniforms, depthTest: false, depthWrite: false });
@@ -78,9 +110,10 @@
 
   R.init = (canvas) => {
     const r = R.renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: false, powerPreference: 'high-performance', stencil: false });
-    R.Q = pickQuality(r.getContext());
+    R.Q = Object.assign({}, pickQuality(r.getContext()));      // (its own copy: R.watch changes it)
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false;
     r.autoClear = false; r.setClearColor(0x000000, 1);
+    { const gl = r.getContext(), sm = r.shadowMap, draw = sm.render; sm.render = (a, b, c) => { if (!sm.needsUpdate) return; gl.depthRange(0, 1); draw.call(sm, a, b, c); if (worldFrom) gl.depthRange(worldFrom, 1); }; }      // (the shadow map is redrawn in the middle of drawing the world, and needs the whole range: R.render)
     R.scene = new THREE.Scene();
     R.camera = new THREE.PerspectiveCamera(MO.settings.fov, 16 / 9, 0.08, 900);
     R.wcam = new THREE.PerspectiveCamera(43, 16 / 9, 0.01, 6); R.wcam.layers.set(1);       // the gun's own camera (a narrow view, so the gun and hands fill the lower right as in modern shooters; 52 degrees until December 2026)
@@ -139,7 +172,7 @@
 
   function targets(w, h) {
     if (R.hdr) { R.hdr.dispose(); R.bl.forEach((t) => t.dispose()); }
-    R.hdr = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: R.Q.msaa, depthBuffer: true, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    R.hdr = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: R.Q.msaa, depthBuffer: true, resolveDepthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     R.bl = [];
     let bw = Math.max(2, w >> 1), bh = Math.max(2, h >> 1);
     for (let i = 0; i < R.Q.bloom; i++) { R.bl.push(new THREE.WebGLRenderTarget(bw, bh, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter })); bw = Math.max(2, bw >> 1); bh = Math.max(2, bh >> 1); }
@@ -170,18 +203,31 @@
     R.hideWeapon = hw; for (const o of hid) o.visible = false; for (const o of cul) o.frustumCulled = true; r.setRenderTarget(null); };
   function blit(mat, target) { R.fs.quad.material = mat; R.renderer.setRenderTarget(target); R.renderer.render(R.fs.scene, R.fs.cam); }
 
-  const size = new THREE.Vector2(); let frame = 0;
+  /* The gun and hands cover up to a quarter of the screen, most of it over the ground, the dearest thing there is to draw.
+     So (December 2026) their solid parts are drawn first, into the nearest fifth of the depth range, and the world after
+     them in the rest of it: whatever is behind them is never worked out, and the picture is the same as when the gun was
+     drawn over a finished world. What you can see through (the flash, the smoke off the barrel, the scope) still goes on
+     last. solid and clear: what the gun's camera sees, in two lists; one of them is hidden from it while the other is drawn. */
+  const solid = [], clear = [], NEAR = 0.2; let worldFrom = 0;
+  const sortGun = (o) => { if (o.isMesh && (o.layers.mask & 2)) (o.material.transparent ? clear : solid).push(o); };
+  const hide = (l, on) => { for (let i = 0; i < l.length; i++) l[i].layers.mask = on ? 0 : 2; };
+  function gunPass(list, other) { const r = R.renderer, gl = r.getContext(); hide(other, true); gl.depthRange(0, NEAR); MO.fx.forGun(true); r.render(R.scene, R.wcam); MO.fx.forGun(false); gl.depthRange(0, 1); hide(other, false); }
+  const size = new THREE.Vector2(); R.frame = 0;
   R.render = (time, dt) => {
     const r = R.renderer; r.getDrawingBufferSize(size);
     const w = Math.max(2, Math.floor(size.x)), h = Math.max(2, Math.floor(size.y));
     if (w !== R.w || h !== R.h) targets(w, h);       // AutoRes changes the drawing size on its own; follow it
-    frame++;
+    R.frame++;
     MO.shared.uTime.value = time;
     for (let i = 0; i < R.hooks.length; i++) R.hooks[i](r, time, dt);      // reflection pass and the like
-    r.shadowMap.needsUpdate = frame % R.Q.shadowEvery === 0 || frame < 4;
     r.setRenderTarget(R.hdr); r.clear(true, true, false);
-    r.render(R.scene, R.camera);
-    if (!R.hideWeapon) { r.clearDepth(); MO.fx.forGun(true); r.render(R.scene, R.wcam); MO.fx.forGun(false); }      // (your own muzzle flash: fx.js F.forGun)
+    solid.length = clear.length = 0; if (!R.hideWeapon) { R.camera.traverseVisible(sortGun); const s = MO.fx.gunSmoke; if (s && s.live) clear.push(s.mesh); }
+    R.hdr.samples = 0;      // (three smooths the edges out at the end of every drawing into the target: not yet)
+    if (solid.length) gunPass(solid, clear);
+    R.hdr.samples = R.Q.msaa;
+    r.shadowMap.needsUpdate = R.frame % R.Q.shadowEvery === 0 || R.frame < 4;
+    worldFrom = NEAR; r.getContext().depthRange(NEAR, 1); r.render(R.scene, R.camera); r.getContext().depthRange(0, 1); worldFrom = 0;
+    if (clear.length) gunPass(clear, solid);      // (your own muzzle flash: fx.js F.forGun)
     // bloom: bright parts, down the chain, back up
     const B = R.bl;
     R.mPre.uniforms.tA.value = R.hdr.texture; R.mPre.uniforms.uPx.value.set(1 / w, 1 / h); blit(R.mPre, B[0]);
@@ -205,4 +251,5 @@
     R.mAdd.blending = THREE.AdditiveBlending; R.mAdd.transparent = true;
   });
   R.QUALITY = QUALITY;
+  MO.on('ready', () => { const k = R.auto && remembered(); if (k && k.q === R.Q.name) while (R.eased < k.n && R.ease()); });      // start as the last visit ended
 })();

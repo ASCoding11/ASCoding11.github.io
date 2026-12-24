@@ -559,6 +559,45 @@ Tsardom of Russia|muscovy
 Democratic Republic of Georgia
 First Republic of Armenia
 Azerbaijan Democratic Republic
+Republic of Ragusa
+Kingdom of England
+Grand Duchy of Mecklenburg|mecklenburg
+Grand Duchy of Oldenburg|oldenburg
+Principality of Lippe|lippe
+Schaumburg-Lippe
+Principality of Reuss|reuss
+Duchy of Warsaw
+Congress Poland
+Italian Republic 1802|napoleonic italian republic
+Republic of San Marco
+Republic of Hawaii
+Second French Empire
+French Third Republic
+First French Republic
+Memel Territory|klaipeda region
+Eastern Rumelia
+Principality of Samos
+Cretan State
+Kingdom of Serbs, Croats and Slovenes
+State of Slovenes, Croats and Serbs
+Herzeg-Bosnia
+Kingdom of Nepal
+Union of Burma
+Socialist Republic of the Union of Burma
+State of Vietnam
+Empire of Vietnam
+Democratic Kampuchea|khmer rouge cambodia
+First Philippine Republic
+Sultanate of Johor|johor
+Viceroyalty of Peru
+Viceroyalty of the Rio de la Plata
+Province of Canada
+Margraviate of Brandenburg|brandenburg
+Kingdom of Iceland
+Transcaucasian Democratic Federative Republic
+Russian SFSR
+Moldavian Democratic Republic
+United Tribes of New Zealand
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

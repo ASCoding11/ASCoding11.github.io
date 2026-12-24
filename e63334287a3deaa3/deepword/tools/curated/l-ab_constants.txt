@@ -269,14 +269,11 @@ Brun's constant for prime quadruplets
 Infinite power tower of root 2
 Wallis product
 Ramanujan's nested radical
-Hardy-Ramanujan number
 SSCG 3|sscg(3)
 Golden ratio squared
 Hausdorff dimension of the Koch snowflake|koch snowflake dimension
 Sierpinski triangle dimension
 Minus one|negative one
-Lemniscate constant
-Euler's number
 Square root of 6
 Square root of 7
 Square root of 8
@@ -409,6 +406,23 @@ Square root of 3 over 2
 Root 2 over 2|one over root 2
 Four over pi
 Pi over 12
+Silver constant
+Nielsen Ramanujan constant
+Smarandache constant
+Landaus totient constant
+Chebyshev constant
+Zeta 8
+Zeta 10
+Log base 10 of e
+Log base 10 of 3
+Ln 7
+Square root of 14
+Square root of 15
+Square root of 17
+Fifth root of 2
+Pi over 8
+Four pi
+Universal hyperbolic constant
 
 [drop]
 # The data's bare "TREE" is the hand-written TREE(3) again: that one keeps the answer and takes the spelling.

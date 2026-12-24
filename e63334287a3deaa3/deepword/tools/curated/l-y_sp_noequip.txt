@@ -42,3 +42,721 @@ tug of war
 kho kho
 capoeira
 bodysurfing
+
+[add]
+Track and field|athletics
+Distance running
+Middle distance running
+Long distance running
+Hill running
+Mountain running
+Stair climbing|stair running
+Beach running
+Barefoot running
+Cross country running
+Orienteering on foot
+Rogaining
+Adventure racing
+Obstacle course racing
+Spartan race
+Tough Mudder
+Steeplechase
+3000 metres steeplechase
+100 metres|100m dash|100 meter dash
+60 metres
+300 metres
+600 metres
+1000 metres
+3000 metres
+Two mile run
+5 mile run
+15k
+Ten miler
+Marathon running
+Comrades Marathon
+Boston Marathon
+Race walk
+20k race walk
+35k race walk
+50k race walk
+High jump
+Standing high jump
+Vertical jump
+Broad jump
+Shuttle run
+Beep test
+Sprint relay
+Shuttle relay
+Distance medley relay
+Sprint medley relay
+Swedish relay
+Mixed relay
+Crawl
+Backstroke
+Breaststroke
+Butterfly|butterfly stroke
+Sidestroke
+Individual medley
+Freestyle relay
+Distance swimming
+Marathon swimming
+English Channel swim|channel swimming
+Winter swimming
+Cold water swimming
+Lap swimming
+Sprint swimming
+Treading water
+Cliff diving
+Wave riding
+Jump rope
+Wall sit
+Planking
+Plank challenge
+Sit ups
+Burpees
+Squats
+Bodyweight training
+Street workout
+HIIT
+Circuit training
+Boot camp
+Pilates
+Mat pilates
+Stretching
+Hot yoga
+Bikram yoga
+Power yoga
+Vinyasa yoga
+Hatha yoga
+Ashtanga yoga
+Zumba
+Step aerobics
+Jazzercise
+Dance aerobics
+Hip hop dance
+Breaking|b boying
+Popping
+Locking
+Krumping
+Tap dance
+Ballet
+Jazz dance
+Contemporary dance
+Modern dance
+Lyrical dance
+Salsa
+Bachata
+Merengue
+Tango
+Argentine tango
+Waltz
+Foxtrot
+Quickstep
+Cha cha
+Rumba
+Samba
+Paso doble
+Jive
+Swing dance
+Lindy hop
+Line dancing
+Square dancing
+Clogging
+Irish dance|irish dancing
+Step dance
+Flamenco
+Bollywood dance
+Bharatanatyam
+Kathak
+Belly dance
+Polka
+Folk dance
+Morris dancing
+Sword dance
+Haka
+Cheerleading
+Dance team
+Drill team
+Color guard
+Floor exercise
+Aerobic gymnastics
+Freerunning
+Tag rugby
+Touch rugby
+Ultimate tag
+Freeze tag
+Chase|world chase tag
+Red rover
+British bulldog
+Capture the flag
+Duck duck goose
+Red light green light
+Sharks and minnows
+Kick the can
+Sardines
+Sack race
+Three legged race
+Wheelbarrow race
+Egg and spoon race
+Piggyback race
+Crab walk race
+Bear crawl
+Thumb war
+Finger jousting
+Slap fighting|slap fight
+Chicken fighting
+Boxing
+Kickboxing
+Muay Thai|thai boxing
+Savate
+Sanda|sanshou
+Lethwei
+Bare knuckle boxing
+MMA|mixed martial arts
+Brazilian jiu jitsu|bjj
+Jujutsu
+Hapkido
+Combat sambo
+Wing Chun
+Jeet Kune Do
+Wushu
+Baguazhang
+Xingyiquan
+Hung Gar
+Choy Li Fut
+Southern kung fu
+Northern Shaolin
+Kenpo
+American kenpo
+Shorinji kempo
+Kempo karate
+Goju ryu
+Wado ryu
+Uechi ryu
+Okinawan karate
+Sport karate
+Kata
+Kumite
+ITF taekwondo
+WT taekwondo
+Tang Soo Do
+Hwa Rang Do
+Kuk Sool Won
+Taekkyon
+Silat|pencak silat
+Kuntao
+Vovinam
+Bokator
+Pradal Serey
+Muay Boran
+Lua
+Kalaripayattu
+Varma kalai
+Malla yuddha
+Kushti|pehlwani
+Systema
+Lucha libre
+Catch as catch can
+Sumo wrestling
+Schwingen|swiss wrestling
+Yagli gures|turkish oil wrestling
+Bokh
+Khuresh
+Laamb|senegalese laamb
+Gouren
+Lutte bretonne
+Scottish backhold
+Collar and elbow wrestling
+Pankration
+Shuai jiao
+Chidaoba
+Koshti pahlavani
+Capoeira angola
+Maculele
+Dambe
+Lagori
+Gilli danda
+Street soccer
+Futsal
+Beach soccer
+Keepie uppie|keepy uppy
+Footbag
+Hacky sack
+Jianzi
+Kick ball
+Dodgeball
+Ultimate frisbee|ultimate
+Rugby
+Rugby sevens
+Australian rules football|aussie rules
+Gaelic football
+Touch football
+Flag football
+Backyard football
+Pickup soccer
+Five a side football
+Wall ball
+Handball against a wall
+Four square
+Bouldering
+Free climbing
+Soloing
+Hillwalking
+Scrambling
+Fell walking
+Peak bagging
+Long distance walking
+Pilgrimage walking
+Speed walking
+Mall walking
+Skin diving
+Wheelbarrow racing
+Mountain marathon
+Desert marathon
+Ultra trail
+Trail ultra
+Fastest known time
+Speed hiking
+Fastpacking
+Coasteering
+Double dutch
+Skipping
+Finger pulling|fingerhakeln
+Ear pull
+Knuckle hop
+One foot high kick
+Two foot high kick
+Alaskan high kick
+Arctic sports
+Inuit games
+Seal hop
+Stick pull
+Head pull
+Toe kick
+Wife carrying
+Cheese rolling
+Rope pulling
+Bajiquan
+Wing Tsun
+Tai chi push hands
+Bak Mei
+Hop Gar
+Jow Ga
+Mok Gar
+Dragon kung fu
+Tiger kung fu
+Monkey kung fu
+Drunken boxing
+Eagle claw
+Snake kung fu
+Leopard kung fu
+Tang Lang
+Chin Na
+Shuai jiao wrestling
+Wudang
+Emei
+Sanshou kickboxing
+Yaw Yan
+Sikaran
+Dumog
+Buno
+Bokator boxing
+Muay Lao
+Muay Chaiya
+Tomoi
+Musti yuddha
+Kalari
+Inbuan
+Kokborok wrestling
+Pehlwani kushti
+Gusht
+Pahlavani
+Aba
+Laamb wrestling
+Dambe boxing
+Evala
+Musangwe
+Engolo
+Moraingy
+Ladja
+Danmye
+Jailhouse rock fighting
+52 blocks
+Savate defense
+Gouren wrestling
+Schwingen wrestling
+Ranggeln
+Hosenlupf
+Sambo self defense
+Bartitsu
+Defendu
+Pancrase
+Shooto
+Vale tudo
+Luta livre
+Huka huka wrestling
+Lucha canaria
+Lluita lleonesa
+Aluche
+Strumpa
+Glima wrestling
+Ssireum wrestling
+Bökh wrestling|bokh wrestling
+Tegumi
+Okinawan wrestling
+Torite
+Kudo
+Nippon kempo
+Taido
+Seido juku
+Shidokan
+Kyokushin knockdown
+Daido juku
+Seishin kai
+Shinkyokushin
+Wadokai
+Shotokai
+Gosoku ryu
+Isshin ryu
+Shorin ryu
+Matsubayashi ryu
+Chito ryu
+Ryuei ryu
+Shindo jinen ryu
+Yoshinkan aikido
+Ki aikido
+Tomiki aikido
+Hakko ryu
+Daito ryu
+Bujinkan
+Ninjutsu
+Kosho ryu
+Gongkwon yusul
+Teukgong moosul
+Kyuki do
+Soo bahk do
+Moo duk kwan
+Hankido
+Sunmudo
+Kun Khmer
+Pradal serey boxing
+Bando
+Banshay
+Lethwei boxing
+Thaing
+Naban
+Silek
+Kuntao silat
+Cimande
+Bakti negara
+Setia hati
+Tarung derajat
+Merpati putih
+Kapap
+Hisardut
+Lerdrit
+Haganah
+Zipota
+Systema spetsnaz
+Kadochnikov system
+Combat hopak
+Spas
+Buza
+Rusbol
+Chidaoba wrestling
+Kurash wrestling
+Alysh
+Khapsagay
+Koresh
+Kazakh kuresi
+Gushtigiri
+Pahlavani wrestling
+Garba
+Bhangra
+Kathakali
+Odissi
+Kuchipudi
+Manipuri dance
+Mohiniyattam
+Sattriya
+Ghoomar
+Lavani
+Bihu
+Chhau
+Kecak
+Legong
+Saman dance
+Hula
+Siva Samoa
+Tamure
+Tahitian dance
+Kapa haka
+Fandango
+Sevillanas
+Jota
+Sardana
+Tarantella
+Polonaise
+Mazurka
+Hopak
+Kalinka
+Csardas
+Horo
+Hora
+Sirtaki
+Zeibekiko
+Dabke
+Khaleegy
+Raqs sharqi
+Gumboot dance
+Pantsula
+Kwaito dance
+Azonto
+Coupe decale
+Ndombolo
+Kizomba
+Semba
+Kuduro
+Forro
+Axe dance
+Frevo
+Capoeira regional
+Lambada
+Zouk
+Cumbia
+Joropo
+Marinera
+Cueca
+Chacarera
+Malambo
+Danzon
+Son cubano
+Mambo
+Rueda de casino
+Reggaeton dance
+Dancehall
+Soca dance
+Limbo
+Voguing
+Waacking
+House dance
+Jookin
+Flexing
+Turfing
+Litefeet
+Tutting
+Animation dance
+Electric boogaloo
+Robot dance
+Shuffle dance|melbourne shuffle
+Jumpstyle
+Hakken
+Tecktonik
+C walk
+Charleston
+Shag dance
+West coast swing
+East coast swing
+Balboa
+Collegiate shag
+Hustle
+Nightclub two step
+Two step
+Country swing
+Contra dance
+Ceilidh
+Scottish country dance
+English country dance
+Clog dance
+Step dancing
+Sean nos dance
+Cape Breton step dance
+Hambo
+Schottische
+Viennese waltz
+Bolero
+Samba de gafieira
+Bossa nova dance
+Lindy
+Jitterbug
+Boogie woogie
+Rock and roll dance
+Acrobatic dance
+Contortion
+Hand balancing
+Handstands
+Backflips
+Front flips
+Freestyle flips
+Flipping
+Trampoline free tumbling
+Floor gymnastics
+Cheer tumbling
+Partner acrobatics
+Adagio dance
+Animal flow
+Bodyweight fitness
+Push up contest
+Pull up contest
+Plank contest
+Sit up contest
+Squat challenge
+Burpee challenge
+Jumping jacks
+Mountain climbers
+High knees
+Bear crawl race
+Crab soccer
+Uphill running
+Downhill running
+Vertical running
+Stair race
+Empire State Building Run Up
+Hill sprints
+Sprint intervals
+Fartlek
+Tempo run
+Interval running
+Long run
+Recovery run
+Running club
+Run streaking
+Night running
+Desert running
+Sand running
+Snow running
+Ice running
+Mountain ultra
+Multi day stage race
+Self transcendence race
+Spartathlon
+Badwater
+Western States
+Comrades
+London Marathon
+New York City Marathon
+Chicago Marathon
+Berlin Marathon
+Tokyo Marathon
+Two Oceans Marathon
+Great North Run
+Bay to Breakers
+Peachtree Road Race
+Turkey trot
+Jingle bell run
+Santa run
+Zombie run
+Glow run
+Bubble run
+Foam run
+Charity run
+Relay for Life
+Ragnar relay
+Hood to Coast
+Rim to rim
+Grand Canyon rim to rim
+Kilometer vertical
+Fell race
+Hill race
+Bog running
+Beach race
+Mile repeats
+Kick the can game
+Ringolevio
+Prisoner's base|prisoners base
+Fox and hounds
+Hare and hounds
+Manhunt
+Cops and robbers
+Sardines game
+Stuck in the mud
+Octopus tag
+Blob tag
+Flashlight tag
+Shadow tag
+Tunnel tag
+Chain tag
+Zombie tag
+Hospital tag
+Everybody's it|everybodys it
+Grounders
+Lava monster
+Mother may I
+What's the time Mr Wolf|whats the time mr wolf
+Statues
+Freeze dance
+Follow the leader
+Ring around the rosie
+London bridge game
+Oranges and lemons game
+Bulldog
+Red rover game
+Pom pom pull away
+Cat and mouse
+Fox and geese
+Steal the bacon
+Wall sit contest
+Handstand contest
+Cartwheel contest
+Push up battle
+Foot racing
+Sprint racing
+Stair climbing race
+Sack racing
+Three legged racing
+Hopping race
+Skipping race
+Backwards race
+Crab race
+Bunny hop race
+Frog jump
+Standing jump
+Running jump
+Hop step and jump
+Long distance walk
+Ultrawalking
+Thru hiking
+Section hiking
+Day hiking
+Summit hiking
+Hill climbing
+Fell walking race
+Mountain walking
+Walking football
+Walking netball
+Walking rugby
+Walking basketball
+Chair yoga
+Laughter yoga
+Kundalini yoga
+Yin yoga
+Restorative yoga
+Iyengar yoga
+Rocket yoga
+Jivamukti yoga
+Body combat
+Body attack
+Tae bo
+Kickboxing fitness
+Air boxing
+Swimming races
+Sprint freestyle
+50m freestyle
+100m freestyle
+200m freestyle
+400m freestyle
+800m freestyle
+1500m freestyle
+50m butterfly
+100m backstroke
+200m breaststroke
+400m individual medley
+Marathon 10k swim
+Ocean swim
+River swimming
+Lake swimming
+Pier to pier swim
+Alcatraz swim
+Catalina Channel swim
+Cook Strait swim
+Polar bear swim

@@ -38,3 +38,194 @@ Tongue-eating louse
 Tsetse fly
 Oxpecker
 Botfly
+
+[add]
+Anopheles gambiae
+Anopheles stephensi
+Anopheles funestus
+Common malaria mosquito|anopheles quadrimaculatus
+Asian bush mosquito|aedes japonicus
+Black-tailed mosquito|culiseta melanura
+Banded house mosquito|culiseta annulata
+Mansonia mosquito
+Haemagogus mosquito
+Sabethes mosquito
+Gallinipper|psorophora ciliata
+Cattail mosquito|coquillettidia perturbans
+Paralysis tick
+Castor bean tick
+Tropical bont tick
+Cayenne tick
+Ornate cow tick|marsh tick
+Asian blue tick
+Brown ear tick
+Hyalomma tick
+Fowl tick
+Spinose ear tick
+Hedgehog tick
+Groundhog tick
+Winter tick|moose tick
+Relapsing fever tick
+Pajaroello tick
+Bat tick
+Camel tick
+Sticktight flea
+Rabbit flea
+Mole flea
+Bird flea
+Bat flea
+Fox flea
+Badger flea
+Ground squirrel flea
+Head louse
+Dog sucking louse
+Long-nosed cattle louse
+Short-nosed cattle louse
+Little blue cattle louse
+Hog louse
+Horse louse
+Sheep body louse
+Goat louse
+Shaft louse
+Chicken head louse
+Wing louse
+Slender pigeon louse
+Seal louse
+Elephant louse
+Horn fly
+Face fly
+Sheep ked
+Bat fly
+Biting midge
+No-see-um
+Phlebotomus sandfly
+Cleg
+Snipe fly
+Greenhead fly
+Yellow fly
+Ox warble fly
+Horse bot fly
+Sheep nose bot fly
+Human botfly
+Tumbu fly
+Congo floor maggot
+Old World screwworm
+Moose fly
+Tropical bed bug
+Mexican chicken bug
+Triatomine bug|triatoma
+Scabies mite
+Demodex mite|eyelash mite
+Poultry red mite|chicken mite|red mite
+Mange mite
+Sarcoptic mange mite
+Demodectic mange mite
+Tracheal mite
+Tropilaelaps mite
+Feather mite
+Nasal mite
+Scaly leg mite
+Snake mite
+Water mite
+Fur mite
+Walking dandruff mite|cheyletiella
+Sheep scab mite
+Chorioptic mange mite
+Beef tapeworm
+Pork tapeworm
+Fish tapeworm|broad tapeworm
+Dwarf tapeworm
+Dog tapeworm
+Hydatid tapeworm
+Fox tapeworm
+Rat tapeworm
+Flea tapeworm
+Horse tapeworm
+Giant roundworm|ascaris
+Dog roundworm|toxocara
+Raccoon roundworm
+Trichina worm|trichinella
+Threadworm|strongyloides
+Filarial worm
+Loa loa|african eye worm
+River blindness worm|onchocerca
+Elephantiasis worm|wuchereria
+Lungworm
+Barber's pole worm
+Stomach worm
+Rat lungworm
+Anisakis|herring worm|cod worm
+Gapeworm
+Thelazia eyeworm
+Kidney worm
+Horsehair worm|gordian worm
+Mermithid worm
+Sheep liver fluke
+Giant liver fluke
+Blood fluke|schistosome
+Lung fluke
+Intestinal fluke
+Green-banded broodsac|leucochloridium
+Thorny-headed worm|acanthocephalan
+Tongue worm
+Tiger leech
+Giant Amazon leech
+Nasal leech
+Duck leech
+Fish leech
+Tyrannobdella rex
+Land leech
+Buffalo leech
+Sacculina|rootheaded barnacle
+Gnathiid isopod
+Argulus
+Gill louse
+Whale barnacle
+Pea crab
+Parasitic wasp
+Ichneumon wasp
+Braconid wasp
+Tarantula hawk
+Jewel wasp|emerald cockroach wasp
+Chalcid wasp
+Tachinid fly
+Twisted-wing parasite|strepsiptera
+Cuckoo bee
+Cuckoo wasp
+Velvet ant
+Bee fly
+Spider wasp
+Thick-headed fly
+Ant-decapitating fly|phorid fly
+Zombie fly
+Slave-making ant
+Amazon ant
+Blister beetle larva|triungulin
+Common cuckoo
+Honeyguide
+Greater honeyguide
+Whydah
+Pin-tailed whydah
+Indigobird
+Village indigobird
+Cuckoo finch
+Black-headed duck
+Asian koel
+Channel-billed cuckoo
+Shining bronze cuckoo
+Great spotted cuckoo
+Pallid cuckoo
+Fan-tailed cuckoo
+Brown-headed cowbird
+Red-billed oxpecker
+Yellow-billed oxpecker
+Male anglerfish
+Sloth moth
+Tear-drinking moth
+Vampire snail
+Pyramidellid snail
+Glochidia|freshwater mussel larva
+Myxozoan
+Whirling disease parasite
+Orthonectid
+Carnus fly

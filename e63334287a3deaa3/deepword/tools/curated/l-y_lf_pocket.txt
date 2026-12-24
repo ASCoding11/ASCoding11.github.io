@@ -51,3 +51,429 @@ Compass
 Harmonica
 Golf tee
 Four-leaf clover
+
+[add]
+Pen|ballpoint pen
+Highlighter
+Mechanical pencil
+Sticky note|post-it note|post it
+Index card
+Pencil sharpener
+Pocket diary
+Address book
+Checkbook|chequebook
+Pocket dictionary
+Pocket calendar
+Pocket mirror|compact mirror
+Pocket radio|transistor radio
+Pocket protector
+Pocket guide
+Half dollar
+Two-dollar bill|two dollar bill
+Twenty-dollar bill|twenty dollar bill
+Cash|wad of cash
+Foreign coin|foreign coins
+Arcade token|arcade tokens
+Casino chip
+Poker chip
+Subway token
+Bus pass|transit pass
+Check|cheque
+Lottery ticket
+Scratch-off|scratch card
+IOU
+Earbuds|earphones
+Key fob|car fob
+AirTag|tile tracker
+Laser pointer
+Walkman
+Game cartridge
+Yu-Gi-Oh card|yugioh cards
+Baseball card|baseball cards
+Pokemon card|pokemon cards
+Tic Tacs|tic tac
+Lozenge
+Candy bar
+Butterscotch
+Hard candy
+Pistachios
+Cashews
+Dried fruit
+Banana
+Clementine
+Pretzels
+Bag of chips
+Energy gel
+Gummy worms
+Licorice
+Twizzlers
+Reese's|reeses
+Hershey's Kiss|hershey kiss
+Tootsie Pop
+Jawbreaker
+Bubble gum
+Mentos
+Pez|pez dispenser
+Candy cane
+Marshmallow
+Fortune cookie
+Sugar cube|sugar cubes
+Carrot
+Salt packet
+Mustard packet
+Hot sauce packet
+Soy sauce packet
+Honey packet
+Jelly packet
+Tea bag
+Sweetener packet
+Jacks
+Spinning top
+Slingshot
+Water pistol|squirt gun
+Pop it
+Squishy
+Figurine
+Matchbox car|hot wheels car
+Rubber duck
+Finger puppet
+Hacky sack
+Uno cards
+Army man|toy soldier
+Superball
+Pog|pogs
+Slap bracelet
+Friendship bracelet
+Glow stick
+Beyblade
+Hand cream
+Sunscreen
+Wet wipes
+Tweezers
+Nail file|emery board
+Mascara
+Reading glasses
+Glasses case
+Lens cloth
+Contact lens case
+Pill box
+Painkillers
+Ibuprofen
+Tylenol
+Tums|antacid
+Allergy pills
+Insulin pen
+Glucose tablets
+Nicotine gum
+Breath spray
+Nasal spray
+Vitamins
+Penlight
+Allen key|allen wrench|hex key
+Utility knife|box cutter
+Folding scissors|scissors
+Zip tie|cable tie
+Duct tape
+Tire pressure gauge
+Washer
+Drill bit
+Sandpaper
+Pencil stub
+Fishing line
+Fishing hook
+Fishing fly
+Bobber
+Sinker
+Bait
+Flint|fire steel|ferro rod
+Firestarter
+Signal mirror
+Pocket chainsaw
+Paracord
+Twine
+Padlock
+Key card|hotel key card
+Lanyard
+Parking ticket
+Valet ticket
+Coat check ticket|claim ticket
+Boarding pass
+Plane ticket
+Ski pass|lift ticket
+Wristband
+Temporary tattoo
+Note|folded note
+Love note
+Permission slip
+Report card
+Homework
+Flyer
+Brochure
+Paper airplane
+Origami crane
+Recipe card
+Phone number
+Envelope
+Postcard
+Birthday card
+Valentine
+Polaroid
+Bookmark
+Playbill
+Takeout menu
+Directions
+Scorecard
+Bingo card
+Punch card|loyalty card
+Membership card
+Gym card
+Fishing license
+Hunting license
+Social security card
+Vaccination card
+Health insurance card|medicare card
+Green card
+SIM card
+SIM ejector tool
+Oyster card
+Pebble|stone
+Worry stone
+Pine cone
+Chestnut
+Conker|horse chestnut
+Buckeye
+Petal
+Dandelion
+Caterpillar
+Ladybug|ladybird
+Beetle
+Cricket
+Grasshopper
+Pill bug|roly poly|rolly polly
+Toad
+Salamander
+Gerbil
+Sugar glider
+Hermit crab
+Sea glass|beach glass
+Shark tooth
+Sand dollar
+Geode
+Quartz
+Amethyst
+Gold nugget
+Wishbone
+Baby tooth
+Lucky charm|good luck charm
+Talisman
+Amulet
+Worry beads
+Prayer beads|mala
+Saint Christopher medal|st christopher medal
+Medallion
+Evil eye charm
+Challenge coin
+Sobriety chip
+Scarf
+Socks
+Shoelace
+Cufflinks
+Tie clip
+Collar stays
+Name tag
+Brooch
+Patch
+Sewing kit
+Needle and thread|needle
+Corkscrew
+Can opener
+Spork
+Plastic spoon
+Chopsticks
+Travel toothbrush
+Capo
+Tuning fork
+Pitch pipe
+Ocarina
+Tin whistle|penny whistle
+Clarinet reed|reed
+Valve oil
+Mouthpiece
+Ball marker
+Divot tool
+Sweatband
+Nose clip
+Swim goggles
+Referee whistle
+Red card
+Yellow card
+Pedometer
+Fitbit
+Tire lever
+Puncture repair kit|patch kit
+Skate key
+Skateboard tool
+Checkers piece
+Game piece
+Monopoly money
+Scrabble tile
+Mahjong tile
+Meeple
+D20
+Tarot card
+Film canister
+Disposable camera
+Lens cap
+Camera battery
+Remote control|tv remote
+Car remote
+Floppy disk
+Cassette tape
+Flip phone
+Tally counter
+Hand warmer packet
+Travel toothpaste|toothpaste
+Breath strips
+Eyeglass screwdriver
+Nail polish
+Headband
+Pocket fan|mini fan
+Pocket umbrella
+Rain poncho|pocket poncho
+Gauze
+Cotton ball
+Q-tip|cotton swab
+Thermometer
+Antibiotic ointment|neosporin
+Vaseline|petroleum jelly
+Perfume sample
+Cologne
+Oreo|oreos
+Cheez-Its|cheez its
+Pringles
+Doritos
+Cheetos
+Takis
+Slim Jim
+Pepperoni stick
+Babybel
+Peanut butter crackers
+Uncrustables
+Rice cake
+Onigiri
+Honey stick
+Candy corn
+Peeps
+Laffy Taffy
+Dum Dums
+Blow Pop
+Warheads
+Mike and Ike
+Junior Mints
+Milk Duds
+Whoppers
+Rolo
+Twix
+Milky Way bar
+3 Musketeers|three musketeers
+Butterfinger
+Baby Ruth
+PayDay
+Almond Joy
+Hershey bar|hersheys bar
+Cadbury egg|cadbury creme egg
+Ferrero Rocher
+Lindt ball|lindor truffle
+Chocolate coins|gelt
+Pumpkin seeds
+Dried mango
+Fruit leather
+Fruit roll-up|fruit by the foot
+Applesauce pouch
+Coffee beans
+Instant coffee packet
+Creamer
+Mayo packet|mayonnaise packet
+Ranch packet
+Relish packet
+Duck sauce packet
+PopSocket|pop socket
+Screen cleaner
+GoPro
+Digital camera
+Voice recorder
+Pocket wifi|mobile hotspot
+Nintendo DS
+Silly Bandz
+Shopkins
+Polly Pocket
+Squinkies
+Littlest Pet Shop figure
+Pokemon figure
+Tech Deck|fingerboard
+Crazy Bones
+Gel pen
+Mood ring
+Cootie catcher|paper fortune teller
+Pea shooter
+Whoopee cushion
+Joy buzzer
+Snap pops|bang snaps
+Magic coin
+Fortune teller fish|miracle fish
+Chinese finger trap|finger trap
+Glow-in-the-dark star
+Water balloon
+Balloon
+Confetti
+Opera glasses
+Jeweler's loupe|loupe
+Wire nut
+Voltage tester
+Fuse
+Tire valve cap
+Spare key
+Skeleton key
+Locker key
+Tinder
+Water purification tablets|iodine tablets
+Emergency blanket|space blanket
+Bird call
+Duck call
+Pocket field guide
+Monocular
+Hamsa
+Tasbih
+Pocket Quran
+Kippah|yarmulke
+Lunch money
+Lunch card
+Protractor
+Pencil grip
+Eraser cap
+Pencil lead
+Correction tape|whiteout
+Flash cards
+Cheat sheet
+Binder clip
+Staples
+Thumbtack|push pin
+Locker combination
+Rat
+Gecko
+Pocket pet
+Stick insect
+Silkworm
+Pet rock
+Gold coin
+Silver dollar
+Wheat penny
+Hundred-dollar bill|hundred dollar bill
+Fifty-dollar bill|fifty dollar bill
+Ten-dollar bill|ten dollar bill
+Five-dollar bill|five dollar bill
+EBT card
+Prepaid card
+Traveler's checks|travelers checks
+Paper money
+Bus transfer

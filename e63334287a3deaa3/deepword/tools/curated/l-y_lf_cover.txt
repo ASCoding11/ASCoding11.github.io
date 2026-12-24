@@ -52,3 +52,495 @@ Sandbox
 Golf club
 Band
 Spare tire
+
+[add]
+Diary
+Hymn book
+Prayer book
+Missal
+Sketch pad
+Notepad
+Legal pad
+Composition notebook
+Spiral notebook
+Lab notebook
+Bullet journal
+Day planner
+Agenda
+Calendar book
+Magazine issue
+Comic
+Zine
+Brochure
+Booklet
+Pamphlet
+Program
+Playbill
+Thesis
+Dissertation
+Portfolio
+Presentation folder
+Wine list
+Camera lens
+Microphone
+Webcam
+Video game case
+Blu-ray
+CD
+Cassette tape
+VHS tape
+Record player
+Turntable
+Sewing kit
+Tackle box
+Toolbox
+First aid kit
+Lunch box
+Bento box
+Cooler box
+Ice chest
+Picnic basket
+Hamper
+Laundry basket
+Clothes hamper
+Storage bin
+Storage box
+Shoe box
+Hat box
+Jewelry box
+Music box
+Treasure chest
+Toy chest
+Blanket chest
+Hope chest
+Coffin
+Casket
+Urn
+Time capsule
+Mailbox
+Letterbox
+Post box
+Ballot box
+Lockbox
+Safe deposit box
+Cash box
+Piggy bank
+Cookie jar
+Candy jar
+Mason jar
+Jam jar
+Pickle jar
+Peanut butter jar
+Baby food jar
+Spice jar
+Sugar bowl
+Teapot
+Coffee pot
+Kettle
+French press
+Thermos
+Travel mug
+Sippy cup
+Lunch container
+Takeout container
+Pizza box
+Cake box
+Bakery box
+Egg carton
+Paint pot
+Paint tin
+Chalk box
+Crayon box
+Pencil case
+Pencil box
+Lunch pail
+Biscuit tin
+Cookie tin
+Tea tin
+Coffee can
+Film canister
+Pill box
+Pill organizer
+Contact lens case
+Glasses case
+Sunglasses case
+Retainer case
+Headphone case
+AirPods case
+Earbuds case
+Guitar case
+Violin case
+Instrument case
+Trumpet case
+Organ
+Harpsichord
+Flute case
+Cello case
+Tent
+Camping stove
+Barbecue
+Smoker grill
+Kamado grill
+Gas grill
+Charcoal grill
+Patio umbrella
+Armchair
+Sofa
+Bean bag
+Cushion
+Car seat
+Golf bag
+Putter
+Squash racket
+Badminton racket
+Rifle scope
+Hedge trimmer
+Hot plate
+Cooktop
+Oven
+Instant Pot
+Pressure cooker
+Rice cooker
+Crock pot
+Dutch oven
+Casserole dish
+Roasting pan
+Baking dish
+Cake tin
+Wok
+Skillet
+Stockpot
+Soup pot
+Steamer
+Serving dish
+Chafing dish
+Tureen
+Bread box
+Bread bin
+Leftovers
+Rising bread dough
+Sourdough starter
+Compost bin
+Recycling bin
+Wheelie bin
+Dumpster
+Garbage can
+Trash bin
+Diaper pail
+Washing machine
+Chest freezer
+Water tank
+Rain barrel
+Radiator
+Light switch
+Junction box
+Meter box
+Valve box
+Swimming pool
+Above ground pool
+Kiddie pool
+Paddling pool
+Spa
+Jacuzzi
+Pond
+Koi pond
+Beehive
+Fish tank
+Vivarium
+Cage
+Generator
+Patio heater
+Sandpit
+Storm drain
+Skylight
+Light fixture
+Candle jar
+Tandoor
+Snack container
+Yogurt cup
+Pudding cup
+Fruit cup
+Coffee cup
+To-go cup
+Chapstick
+Eyeshadow palette
+Soap dish
+Bathtub
+Shower drain
+Sink drain
+Grandfather clock
+Pocket watch
+Compass
+Locket
+Lighter
+Messenger bag
+Satchel
+Saddlebag
+Pannier
+Guinea pig cage
+Reptile tank
+Snake tank
+Turtle tank
+Ant farm
+Wormery
+Composter
+Battery terminal
+Pram
+Bassinet
+Bike trailer
+Covered wagon
+Horse-drawn carriage
+Rickshaw
+Convertible
+Jeep
+Truck
+Trailer
+Caravan
+Camper van
+Motorhome
+Shipping container
+Yacht
+Sailboat
+Canoe
+Dinghy
+Lifeboat
+Computer case
+Game controller
+Calculator
+Graphing calculator
+Kindle
+E-reader
+Nintendo DS
+Nintendo Switch
+Binoculars
+Microscope slide
+Petri dish
+Sewing box
+Paint palette
+Art portfolio
+Furniture
+Sofa bed
+Air mattress
+Cricket pitch
+Wimbledon court
+Football field
+Glovebox
+Center console
+USB port
+SIM card slot
+Battery compartment
+Thermostat
+Softcover
+Leather-bound book
+Folio
+Time magazine
+Rolling Stone
+Billboard magazine
+Single
+EP
+Mixtape
+Playlist
+Podcast
+Box set
+Board game box
+Jigsaw puzzle
+Writing pad
+Report folder
+Lever arch file
+Ring binder
+Accordion file
+Manila folder
+Dossier
+Case file
+Ledger book
+Visitor book
+Yellow Pages
+White Pages
+IKEA catalog
+Argos catalogue
+Sears catalog
+Prospectus
+Annual report
+Graduation program
+Wedding album
+Memory book
+Recipe binder
+Family Bible
+Hymnal
+Musical score
+Libretto
+Screenplay
+Script
+Manuscript
+Proof copy
+Advance copy
+First edition
+Signed copy
+Lift-the-flap book
+Bath book
+Cloth book
+Touch and feel book
+Big book
+Picture dictionary
+Field guide
+Travel guide
+Guidebook
+Lonely Planet
+Phrasebook
+Road atlas
+Star atlas
+Map book
+A to Z
+Street map
+Ordnance Survey map
+Comic annual
+Beano annual
+Dandy annual
+Sticker album
+Panini sticker album
+Stamp album
+Coin album
+Photo book
+Lookbook
+Newsletter
+Gazette
+Academic journal
+Nature journal
+Science journal
+Medical journal
+Quarterly
+Annual
+Periodical
+Tabloid
+Broadsheet
+Sunday paper
+Supplement
+Comic strip book
+Insurance policy
+Insurance
+Health insurance
+Car insurance
+Home insurance
+Phone insurance
+Seed tray
+Jam pot
+Honey pot
+Sugar jar
+Flour bin
+Rice bin
+Cereal container
+Pasta jar
+Biscuit barrel
+Earplugs case
+Novella
+Short story collection
+Activity pad
+Colouring pad
+Children's book
+Bedtime story book
+Lab manual
+Owner's manual
+User manual
+Car manual
+Service book
+Bank book|passbook
+Prayer journal
+Gratitude journal
+Travel journal
+Dream journal
+Reading journal
+Poetry anthology
+Encyclopaedia Britannica
+Oxford English Dictionary
+Book of Mormon
+Bhagavad Gita
+Talmud
+Book of Kells
+Domesday Book
+Gutenberg Bible
+Diary of a Wimpy Kid
+Where's Wally book|where's waldo book
+Goosebumps book
+Magic Tree House book
+Captain Underpants book
+Dog Man book
+Percy Jackson book
+Hunger Games book
+Twilight book
+Lord of the Rings book
+The Hobbit
+Narnia book
+Roald Dahl book
+Dr Seuss book
+The Very Hungry Caterpillar
+The Gruffalo
+Paddington book
+Peter Rabbit book
+Winnie the Pooh book
+Mr Men book
+Little Golden Book
+Ladybird book
+Penguin Classic
+Puffin book
+Wings of Fire book
+Warriors book
+Baby-Sitters Club book
+Nancy Drew book
+Hardy Boys book
+Famous Five book
+People magazine
+Cosmopolitan
+Elle magazine
+GQ
+Esquire
+Forbes
+The Economist
+Newsweek
+Reader's Digest
+Better Homes and Gardens
+Good Housekeeping
+Highlights magazine
+Nintendo Power
+Game Informer
+Mad magazine
+The New Yorker
+Vanity Fair
+Wired magazine
+Popular Science
+Scientific American
+Smithsonian magazine
+TV Guide
+Radio Times
+Private Eye
+Beano comic
+Marvel comic
+DC comic
+Superman comic
+Spider-Man comic
+Batman comic
+X-Men comic
+Archie comic
+Tintin book
+Asterix book
+Garfield book
+Peanuts book
+Calvin and Hobbes book
+Manga volume|tankobon
+Weekly Shonen Jump
+Abbey Road
+Thriller album
+The Dark Side of the Moon
+Nevermind
+Sgt Pepper's Lonely Hearts Club Band
+Beatles album
+Beyonce album
+Drake album
+Kanye album
+Olivia Rodrigo album
+Billie Eilish album
+Pokemon card album
+Oil tank
+Fuel tank
+Propane tank
+Escape hatch
+Storm cellar

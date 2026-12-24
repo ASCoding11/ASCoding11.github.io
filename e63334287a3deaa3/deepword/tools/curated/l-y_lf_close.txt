@@ -50,3 +50,427 @@ Venus flytrap
 Deal
 Piano lid
 Mind
+
+[add]
+Pot lid
+Car trunk
+Tailgate
+Hatchback
+Car hood|bonnet
+Glovebox
+Center console
+Sun visor
+Moonroof
+Convertible top
+Fuel door
+Storm door
+Patio door
+French doors
+Pocket door
+Revolving door
+Bifold door
+Dutch door
+Cellar door
+Storm cellar
+Screen
+Venetian blinds
+Roller blind
+Drapes
+Shades
+Storm shutters
+Roller shutter
+Shop shutter
+Skylight
+Porthole
+Hatch on a boat
+Airlock
+Submarine hatch
+Bulkhead door
+Overhead bin
+Tray table
+Cockpit door
+Car boot
+Mailbox flap
+Letterbox
+Cat flap
+Dog door
+Pet door
+Baby gate
+Fence gate
+Garden gate
+Iron gate
+Turnstile
+Lock
+Padlock
+Deadbolt
+Latch
+Zip
+Velcro
+Snap
+Hook and eye
+Drawstring
+Bag clip
+Chip clip
+Twist tie
+Ziplock
+Lunch box lid
+Thermos lid
+Travel mug lid
+Water jug
+Gallon jug
+Hip flask
+Wine bottle
+Cork
+Champagne bottle
+Beer bottle
+Bottle cap
+Screw cap
+Jar lid
+Spice jar
+Salt shaker
+Pepper grinder
+Sugar jar
+Honey jar
+Jam jar
+Pickle jar
+Canister
+Flour canister
+Bread bin
+Biscuit tin
+Paint tin
+Tin can
+Oil can
+Ketchup lid
+Mustard bottle
+Squeeze bottle
+Lotion bottle
+Conditioner bottle
+Body wash
+Deodorant
+Perfume bottle
+Nail polish
+Makeup compact
+Eyeshadow palette
+Mascara
+Lip balm
+Chapstick
+Hair gel
+Glue bottle
+Paint pot
+Marker lid
+Crayon box
+Sharpie
+Fountain pen
+Ballpoint pen
+Click pen
+Pencil pouch
+Lunch pail
+Cooler lid
+Freezer chest
+Deep freezer
+Toaster oven
+Air fryer
+Slow cooker
+Pressure cooker
+Rice cooker
+Instant Pot
+Waffle iron
+Panini press
+Grill lid
+Barbecue lid
+Smoker
+Dishwasher door
+Trash lid
+Garbage can lid
+Dumpster
+Compost bin
+Laundry hamper
+Washer lid
+Dryer door
+Wardrobe
+Armoire
+Kitchen cabinet
+Bathroom cabinet
+Linen closet
+Walk in closet
+Chest of drawers
+Nightstand drawer
+Desk drawer
+Junk drawer
+Sock drawer
+Cash drawer
+Filing drawer
+Bureau
+Roll top desk
+Secretary desk
+Hope chest
+Blanket chest
+Footlocker
+Trunk chest
+Steamer trunk
+Luggage
+Carry on
+Garment bag
+Gym bag
+Messenger bag
+Handbag
+Clutch
+Fanny pack|bum bag
+Sling bag
+Shopping bag
+Drawstring bag
+Freezer bag
+Grocery bag
+Mail sack
+Laptop bag
+Camera bag
+Camera case
+Phone case
+Flip phone
+Folding phone
+Laptop lid
+Tablet cover
+Book cover
+Hardcover book
+Textbook
+Comic book
+Picture book
+Storybook
+Scrapbook
+Sketchbook
+Planner
+Calendar
+Atlas
+Dictionary
+Bible
+Hymnal
+Album
+Brochure
+Pamphlet
+Card
+Greeting card
+Birthday card
+Pop up book
+Laptop screen
+Browser tab
+Window tab
+Software
+Pop up
+Dialog box
+Spreadsheet
+Session
+Connection
+Port
+Ticket
+Support ticket
+Credit card account
+Social media account
+Email account
+Business
+Factory gates
+Mine
+Coal mine
+Plant
+Power plant
+Nuclear plant
+School gates
+Office building
+Government
+Embassy
+Consulate
+Border crossing
+Airspace
+Tunnel
+Ski lift
+Ski slope
+Trail
+Park trail
+National park
+Zoo
+Theme park
+Ride
+Amusement park ride
+Mall
+Pub
+Bar
+Nightclub
+Café
+Diner
+Kitchen
+Theater
+Cinema
+Box office
+Casino
+Hotel
+Hospital ward
+Clinic
+Church
+Chapel
+Courthouse
+Court case
+Case file
+Trial
+Prison cell
+Jail cell
+Cell door
+Prison gate
+Castle gate
+Portcullis
+City gates
+Floodgate
+Lock gate
+Sluice
+Canal lock
+Dam gates
+Spillway
+Spigot
+Water valve
+Gas valve
+Stopcock
+Shut off valve
+Gas line
+Water main
+Pipeline
+Damper
+Air vent
+Register
+Fireplace screen
+Stove door
+Wood stove
+Furnace door
+Kiln
+Safe deposit box
+Lockbox
+Strongbox
+Cash box
+Money box
+Tip jar
+Collection box
+Ballot box
+Drop box
+Parcel locker
+Gym locker
+School locker
+Storage locker
+Storage unit
+Shed
+Shed door
+Barn
+Stable door
+Stall door
+Chicken coop
+Rabbit hutch
+Kennel
+Aquarium lid
+Hamster cage
+Net
+Tent flap
+Tent zipper
+Sleeping bag zipper
+Raincoat
+Cardigan
+Hoodie
+Vest
+Blazer
+Purse clasp
+Wallet snap
+Belt
+Belt buckle
+Shoe buckle
+Snap button
+Bracelet clasp
+Watch clasp
+Locket
+Compact mirror
+Clamshell
+Clamshell phone
+Mussel
+Scallop
+Sea anemone
+Tulip
+Morning glory
+Poppy
+Pinecone
+Mimosa leaves
+Sensitive plant
+Eyelids
+Lips
+Jaw
+Pores
+Throat
+Heart valve
+Window of opportunity
+Chapter of your life
+Sale
+Escrow
+Loan
+Fund
+Auction
+Bidding
+Polls
+Voting
+Registration
+Enrollment
+Applications
+Comments
+Thread
+Discussion
+Topic
+Issue
+Bug report
+Pull request
+Branch
+Tag
+Brace
+Quote
+Circuit
+Switch
+Breaker
+Contact
+Tire valve
+Gas tank
+Fuel cap
+Radiator cap
+Oil cap
+Throttle
+Choke
+Aperture
+Iris
+Telescope
+Binoculars case
+Spyglass
+Folding fan
+Stroller
+Crib gate
+Sofa bed
+Futon
+Murphy bed
+Ironing board
+Folding door
+Accordion door
+Stage door
+Elevator gate
+Garage gate
+Power window
+Rear window
+Back window
+Side window
+Kitchen window
+Bedroom window
+Attic window
+Attic hatch
+Crawl space
+Basement door
+Bulkhead
+Hidden door
+Secret passage
+Gate latch
+Window latch
+Door lock
+Car lock
+Smart lock
+Bike lock
+Chain lock
+Combination lock
+Suitcase lock
+Diary lock

@@ -274,6 +274,149 @@ morph
 # Nothing to write: every hand-written answer of weight 3 or more is famous enough to stay on the said list.
 
 [add]
+Mozus Trein
+Madame Meow
+Marvyn Korn
+Mrs. Macready
+McKenzie
+Mae Hartley
+Mother Oyster
+Leona Kingscholar|Leona
+Floyd Leech|Floyd
+Kalim Al-Asim|Kalim
+Jamil Viper|Jamil
+Ortho Shroud|Ortho
+Cater Diamond|Cater
+Sebek Zigvolt|Sebek
+Lilia Vanrouge|Lilia
+Riddle Rosehearts
+Azul Ashengrotto
+Vil Schoenheit
+Idia Shroud
+Ace Trappola
+Deuce Spade
+Trey Clover
+Ruggie Bucchi
+Jack Howl
+Jade Leech
+Epel Felmier
+Rook Hunt
+Divus Crewel
+Dire Crowley
+Grim
+Mr. Rotwood
+Mr. Bone
+Marvin Acme
+Meg Murry
+Mrs. Whatsit
+Mrs. Who
+Mrs. Which
+Milly Farrier
+Max Medici
+Mr. Hackett
+Glut
+Saleen
+Zephyr
+Professor Porter|Archimedes Porter
+Chainsaw
+Lao Shi
+Trixie Carter
+CeCe Jones
+Tyler James
+Bennett James
+Ellen James
+smee|Mr. Smee
+elastigirl|Helen Parr|Helen|Mrs. Incredible
+adelaide bonfamille|Madame Bonfamille
+george darling|Mr. Darling
+mary darling|Mrs. Darling
+bentina beakley|Mrs. Beakley
+cobra bubbles|Mr. Bubbles
+stan litwak|Mr. Litwak
+darkwing duck|Drake
+Maximilian
+Mrs. Garcia-Shapiro
+Mr. Huph
+Mr. Whitmore
+Mr. Barkin
+Mr. Moleguaco
+Keely Teslow|Keely
+Lucas Friar
+Roman Russo|Roman
+Giada Russo|Giada
+Susan Evers
+Squid
+Terri Perry|Terri
+Borra
+Randy Cunningham|Randy
+Url
+Agnarr
+Runeard
+Atilla
+Taffyta
+Krei
+Cass Hamada
+Bogo
+Sakina
+Auva
+Tegmen
+Turais
+Ercole Visconti
+Giulia Marcovaldo
+Ugo
+Ciccio
+Robaire
+Laurel Lightfoot
+Blazey
+Gale Cumulus
+Abuelita Elena|Abuelita
+Elinor
+Fergus
+Linguini
+Bomb Voyage
+Winston Deavor
+Kari McKeen
+Tony Rydinger
+Fungus
+Johnny Worthington
+Dean Hardscrabble
+Hannah Phillips
+Karen Beverly
+Snake
+Robot
+Professor Z
+Skipper Riley
+Ishani
+Bulldog
+Rochelle
+Ripslinger
+Dottie
+Chug
+Windlifter
+Lil' Dipper
+Maru
+Cabbie
+Dynamite
+Prince Philip
+Suzy
+Oddball
+Ranjan
+Squeeks
+Dawson
+Toby the basset hound
+Bianca
+Brutus
+Nero
+Jake the kangaroo rat
+Cookie
+Delbert Doppler
+Tina
+Franny Robinson
+Carl the robot
+Laszlo
+Tallulah
+Calico
+Stella
 # plural spellings that belong to the singular answer
 si|sis
 # ---- more spellings and short names for answers the list already has

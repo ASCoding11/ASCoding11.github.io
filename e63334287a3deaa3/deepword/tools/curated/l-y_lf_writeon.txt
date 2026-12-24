@@ -52,3 +52,308 @@ Cast on a broken arm
 Clay tablet
 Parchment
 Etch A Sketch
+
+[add]
+Loose leaf paper|loose-leaf|loose leaf
+Copy paper|printer paper
+Notebook paper
+Composition notebook|composition book
+Spiral notebook
+Moleskine
+Bullet journal|bujo
+Diary
+Agenda
+Magna Doodle|magnetic drawing board
+LCD writing tablet|boogie board|lcd tablet
+Doodle pad
+Mini whiteboard
+Clipboard
+Memo pad
+Message pad
+Steno pad
+Reporter's notebook|reporters notebook
+Rite in the Rain notebook|waterproof notebook
+Lab notebook
+Logbook
+Ledger
+Sign-in sheet|sign in sheet
+Attendance sheet
+Worksheet
+Scantron|answer sheet|bubble sheet
+Blue book|exam blue book
+Exercise book
+Copybook
+Workbook
+Activity book
+Puzzle book
+Crossword
+Sudoku
+Word search
+Mad Libs
+Placemat
+Paper tablecloth
+Paper towel
+Tissue paper|tissue
+Toilet paper
+Coffee filter
+Butcher paper
+Kraft paper|brown paper
+Craft paper
+Newsprint
+Manila paper
+Bristol board
+Poster board
+Foam board|foamcore
+Illustration board
+Watercolor paper
+Sketch paper
+Drawing paper
+Washi paper
+Mulberry paper
+Hanji
+Handmade paper
+Seed paper
+Stone paper
+Photo paper
+Toilet paper roll|toilet paper tube
+Paper towel roll
+Egg carton
+Mailing tube
+Bubble mailer|padded envelope
+Greeting card
+Birthday card
+Thank you card
+Christmas card
+Valentine|valentines card
+Get well card
+Sympathy card
+Note card|notecard
+Business card
+Library card
+Name badge
+Luggage tag
+Price tag
+Address label
+File label
+Binder divider|divider tab
+Car windshield|windshield
+Glass door
+Fridge|refrigerator
+Plywood
+Drywall
+Ceiling
+Table|tabletop
+Picnic table
+Chair
+Pillowcase
+Lunchbox
+Water bottle
+Tumbler
+Wine glass
+Bottle
+Soda can
+Tin can
+Solo cup|plastic cup
+Styrofoam cup
+Gourd
+Coconut
+Eggshell
+Rock|painted rock
+Pebble
+Seashell|shell
+Driftwood
+Log
+Tree stump|stump
+Birch bark
+Banana leaf
+Snowbank
+Car window
+Mud
+Wet sand
+Play-Doh|playdough
+Wax
+Chocolate
+Frosting|icing
+Gingerbread
+Palm|palm of your hand
+Wrist
+Knee
+Cheek
+Sneakers
+Converse
+Hoodie
+Sweatshirt
+Tote bag
+Lab coat
+Apron
+Prescription pad
+Order pad|guest check|order book
+Bowling score sheet
+Baseball bat
+Football
+Basketball
+Soccer ball
+Volleyball
+Hockey stick
+Hockey puck
+Golf ball
+Tennis ball
+Vinyl record|record sleeve
+Album cover
+CD
+DVD
+Cassette label|cassette tape
+Floppy disk label
+Concert program|program
+Playbill
+Ticket stub
+Globe
+Desk calendar
+Wall calendar
+Blacktop|asphalt
+Basketball court
+Playground
+Garage door
+Shed
+Water tower
+Mailbox
+Trash can
+Dumpster
+Shipping container
+Pallet
+Crate
+Barrel
+Plank|wooden board
+Cork board|corkboard
+Chalkboard wall|chalkboard paint
+Sandwich board|a-frame sign|chalkboard sign
+Lightboard|light board
+Transparency|overhead transparency
+Acetate
+Laminated sheet|laminated paper
+Sheet protector
+Dry erase pocket
+Plexiglass|acrylic sheet|acrylic
+Glass
+Bathtub
+Paper lantern
+Sky lantern
+Ema|ema plaque
+Tanzaku|tanabata wish strip
+Bamboo slips
+Birch bark letter
+Oracle bone
+Animal hide|hide
+Deerskin
+Buffalo hide
+Linen
+Dollar bill
+Beach ball
+Paddle
+Clothespin
+Popsicle stick|craft stick
+Tongue depressor
+Paint stirrer|paint stick
+Terracotta pot|clay pot|flower pot
+Plant marker|plant label
+Garden stake
+Mason jar
+Gift box
+Ribbon
+Tissue box
+Grocery bag
+Shopping bag
+Back of a receipt
+Back of an envelope
+iPad
+Drawing tablet|graphics tablet|wacom
+Touchscreen
+reMarkable|e ink tablet
+Chromebook
+Notion
+OneNote
+Evernote
+Google Keep
+Text message|texts
+Email
+Group chat
+Discord
+Twitter|x
+Reddit
+Tumblr
+Wattpad
+Substack
+Medium
+Forum
+Wiki
+Jamboard|online whiteboard
+Miro
+Comment section
+Spreadsheet|excel
+PowerPoint|slides
+Google Slides
+Stained glass
+Ceramic mug|coffee mug
+Lunch tray
+Cafeteria table
+Bunk bed
+Headboard
+Closet door
+Notebook cover
+Book cover
+Inside cover
+Margin|margins
+Flyleaf|endpaper
+Index tab
+Post-it|post it note
+Legal paper
+Letterhead
+Stationery
+Envelope flap
+Ruled paper|college ruled paper|wide ruled paper
+Dot grid paper|dot paper
+Isometric paper
+Music staff paper|manuscript paper
+Score pad|scorepad
+Golf scorecard
+Yahtzee score card
+Bingo dauber card
+Tally sheet
+Chore chart
+Sticker chart|reward chart
+Family calendar
+Fridge magnet whiteboard|magnetic whiteboard
+Chalk slate
+Hornbook
+Abacus card
+Cardboard sign|protest sign
+Picket sign
+Poster tube
+Corrugated plastic|coroplast
+Vinyl banner
+Window chalk marker|window markers
+Car paint|car marker
+Light-up board|led writing board
+Magic slate|wunder slate
+Water drawing mat|aquadoodle
+Water calligraphy cloth|magic water paper
+Calligraphy paper
+Scroll paper
+Gold leaf
+Copper plate
+Tin foil
+Wax seal
+Candle wax
+Soap bar
+Bar of chocolate
+Banana skin
+Watermelon
+Orange peel
+Avocado
+Easter egg
+Rice grain
+Pumpkin seed
+Peanut shell
+Popcorn bag
+Cereal bowl
+Ice cream cone

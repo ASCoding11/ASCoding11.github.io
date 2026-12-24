@@ -191,6 +191,99 @@ Compulsory figures|school figures
 Disabled skiing|disabled alpine skiing
 Five man bobsleigh
 Womens ice hockey tournament
+Mens downhill
+Womens downhill
+Mens slalom
+Womens slalom
+Mens giant slalom
+Womens giant slalom
+Mens super g
+Womens super g
+Mens alpine combined
+Womens alpine combined
+Alpine team combined
+Classic sprint|cross country classic sprint
+Freestyle sprint|cross country freestyle sprint
+Cross-country 20 km skiathlon|20 km skiathlon
+Cross-country 10 km skiathlon|10 km skiathlon
+Cross-country 50 km mass start|50 km mass start
+Cross-country 5 km|5 km cross country
+Cross-country 20 km|20 km cross country
+Cross-country 4x5 km relay|4x5 km relay
+Cross-country 4x7.5 km relay
+Double pursuit|cross country pursuit
+Biathlon 20 km individual
+Biathlon 10 km sprint
+Biathlon 7.5 km sprint
+Biathlon 12.5 km pursuit
+Biathlon 10 km pursuit
+Biathlon 15 km mass start
+Biathlon 12.5 km mass start
+Biathlon mens relay|biathlon 4x7.5 km relay
+Biathlon womens relay|biathlon 4x6 km relay
+Mens normal hill
+Mens large hill
+Womens large hill
+Mens team large hill
+Nordic combined individual|individual gundersen
+Nordic combined team sprint
+Mens moguls
+Womens moguls
+Mens aerials
+Womens aerials
+Mens ski cross
+Womens ski cross
+Mens halfpipe
+Womens halfpipe
+Mens snowboard cross
+Womens snowboard cross
+Mens slopestyle
+Womens slopestyle
+Mens big air
+Womens big air
+Freestyle skiing big air
+Short program
+Free skate|free skating|long program
+Rhythm dance
+Free dance
+Original dance
+Compulsory dance
+Mens 500m speed skating
+Womens 500m speed skating
+Womens 3000m speed skating
+Womens team pursuit
+Mens team pursuit
+Mens mass start
+Womens mass start
+Short track 500 m womens
+Short track womens 3000m relay
+Short track mens 5000m relay
+Mens 1500m short track
+Womens 1500m short track
+Mens ice hockey tournament
+Mens skeleton
+Womens skeleton
+Mens doubles
+Womens doubles
+Ski mountaineering mens sprint
+Ski mountaineering womens sprint
+Freestyle skiing moguls
+Freestyle skiing aerials
+Freestyle skiing ski cross
+Snowboard parallel giant slalom
+Snowboard team cross
+Ski jumping normal hill
+Ski jumping large hill
+Ski jumping team event
+Figure skating pairs
+Figure skating ice dance
+Figure skating mens singles
+Figure skating womens singles
+Speed skating team pursuit
+Alpine skiing slalom
+Alpine skiing downhill
+Short track speed skating relay
+Mixed team relay short track
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

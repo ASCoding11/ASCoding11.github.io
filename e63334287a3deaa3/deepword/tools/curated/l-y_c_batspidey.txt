@@ -43,3 +43,670 @@ Killer Croc
 Spider-Ham
 Bat-Mite
 Kraven the Hunter
+
+[add]
+Bruce Wayne
+Peter Parker
+Richard Grayson
+Batwing|luke fox
+Signal|duke thomas signal
+Orphan
+Spoiler
+Red Robin
+Arsenal|roy harper
+Crispus Allen
+Harper Row|bluebird harper row
+Cullen Row
+Maggie Sawyer
+Kate Kane
+Jacob Kane
+Beth Kane|alice
+Jean Paul Valley
+Onyx
+Halo
+Katana
+Geo Force
+Black Lightning
+Metamorpho
+Outsiders
+Batman Incorporated|batman inc
+Knight and Squire
+El Gaucho
+Mr Unknown
+Man of Bats
+Little Raven
+Batman of Japan|jiro osamu
+Nightrunner
+Dark Ranger
+Wingman
+Lark
+Thomas Wayne
+Martha Wayne
+Joe Chill
+Jarvis Pennyworth
+Alfred the butler
+Detective Chimp
+Martian Manhunter
+Green Lantern
+Green Arrow
+Black Canary
+Oracle
+Birds of Prey
+Lady Shiva
+Ravager
+Vandal Savage
+Ra's
+Ubu
+Nyssa al Ghul
+Ducra
+Cheshire
+Deadshot's team|suicide squad
+Captain Boomerang
+Killer Moth
+Mr Zsasz|victor zsasz|zsasz
+Hush|tommy elliot
+Professor Hugo Strange
+Doctor Death
+Joe Rigger
+Mad Monk
+Monk
+The Reaper
+Judge of Owls
+Talon
+William Cobb
+Lincoln March
+Dr Hurt
+Jeremiah Arkham
+Amadeus Arkham
+Arkham Asylum
+Blackgate Prison
+The Joker's Daughter
+Harleen Quinzel
+Pamela Isley
+Jonathan Crane
+Victor Fries
+Nora Fries
+Waylon Jones
+Basil Karlo
+Matt Hagen
+Preston Payne
+Sondra Fuller|lady clay
+Garfield Lynns
+Jervis Tetch
+Kirk Langstrom
+Francine Langstrom
+Arnold Wesker|scarface
+Peyton Riley
+Lazlo Valentin
+Roman Sionis
+Floyd Lawton
+Slade Wilson
+Mario Falcone
+Lucia Viti
+Maroni family
+Falcone family
+Bruno Mannheim
+Intergang
+Rupert Thorne's thugs
+Tweedledum
+Tweedledee
+Crazy Quilt
+Mr Camera
+Polka Dot Man
+Zebra Man
+Signalman
+Eraser
+Spellbinder
+Magpie
+Killer Shark
+Blockbuster
+Brutale
+Copperhead
+Gearhead
+Charaxes
+Abattoir
+Firebug
+Film Freak
+Mirror Man
+Sportsmaster
+Doctor Double X
+Mr Toad
+Penny Plunderer
+Query and Echo
+Echo
+Query
+Enigma
+Holiday killer
+Hangman
+Blind Justice
+Electrocutioner
+Lock Up
+Humpty Dumpty
+Jane Doe
+Batmobile
+Batcave
+Batarang
+Bat signal
+Utility belt
+Batplane|batwing jet
+Batcycle
+Batboat
+Batsuit
+Bat family|batfamily
+Ace
+Krypto
+Titus
+Alfred the Cat
+Haly's Circus
+Zucco
+Talia
+Heretic
+Leviathan
+Spyral
+Kathy Kane
+Bat Woman Kathy Kane
+Bat Girl Betty Kane|flamebird
+Wendy Harris
+Proxy
+Julie Madison
+Silver St Cloud
+Linda Page
+Natalia Knight|nocturna natalia
+Andrea Beaumont|phantasm
+Jezebel Jet
+Sasha Bordeaux
+Shondra
+Kathy Duquesne
+Holly Robinson
+Batman Beyond|terry
+Max Gibson
+Dana Tan
+Inque
+Blight
+Shriek
+Curaré
+Derek Powers
+Paxton Powers
+Jokerz
+Kobra
+Royal Flush Gang
+Ten
+Matt McGinnis
+Red X
+Teen Titans
+Starfire
+Raven
+Beast Boy
+Superboy
+Supergirl
+Lois Lane
+Clark Kent
+Justice League
+Spider Girl|may parker|mayday parker
+Spider Gwen|ghost spider|gwen stacy spider woman
+Ben Reilly
+Kaine
+Spider UK
+Spider Man 2099
+Spider Man India
+Spider Byte
+Spider Boy
+Julia Carpenter
+Arana|anya corazon
+Spinneret
+Mattie Franklin
+Jessica Jones
+Luke Cage
+Iron Fist
+Danny Rand
+Moon Knight
+Blade
+Punisher|frank castle
+Elektra
+Wolverine
+Deadpool
+Hulk
+Thor
+Ant Man
+Wasp
+Hawkeye
+Black Widow
+Vision
+Scarlet Witch
+Falcon
+Sam Wilson
+Bucky|winter soldier
+Fantastic Four
+Mister Fantastic|reed richards
+Invisible Woman|sue storm
+Thing|ben grimm
+Johnny Storm
+Silver Surfer
+X Men
+Professor X
+Storm
+Captain Marvel
+Ms Marvel
+Squirrel Girl
+Nova
+White Tiger
+Power Man
+Agent Venom
+Toxin
+Carnage
+Shriek Frances Barrison
+Phage
+Agony
+Anti Venom
+Mania
+Knull
+Red Goblin
+Gray Goblin
+Menace
+Jack O'Lantern
+Lady Octopus
+Mr Fear
+Doctor Doom
+Doc Ock
+Tentacles
+Scorpia
+Beetle Abe Jenkins
+Living Brain
+Looter
+Grizzly
+Gibbon
+Kangaroo
+Big Man
+Crime Master
+Bombshell
+White Dragon
+Mister Hyde
+Answer
+Rose
+Jigsaw
+Owl
+Cat
+Puma Thomas Fireheart
+Black Fox
+Madame Masque
+Diamondback
+Lizard Billy Connors
+Billy Connors
+Martha Connors
+Kraven
+Sergei Kravinoff
+Ana Kravinoff
+Sasha Kravinoff
+Electro Francine Frye
+Rhino Aleksei Sytsevich
+Vulture Adrian Toomes
+Blackie Drago
+Sandman Flint
+Morlun
+Solus
+Verna
+Inheritors
+Ezekiel Sims
+Shathra
+Queen
+Mayhem
+Hybrid
+Scorn
+Stan Carter
+Jean DeWolff
+Yuri Watanabe|wraith yuri
+Carlie Cooper
+Debra Whitman
+Glory Grant
+Joe Robertson
+Randy Robertson
+Ben Urich
+Man Wolf
+Marla Jameson
+Anna Watson
+Captain George Stacy
+Richard Parker
+Mary Parker
+Teresa Parker
+Ned
+MJ
+Michelle
+Betty
+Liz Allen
+Harry
+Norman
+Daily Bugle
+Oscorp
+Horizon Labs
+Parker Industries
+Max Modell
+Uatu Jackson
+Grady Scraps
+Sajani Jaffrey
+Bella Fishbach
+Hector Cruz
+Jefferson Davis
+Ganke
+Hobie Brown
+Tarantula
+Lobo brothers
+Dragon Man
+Iron Spider
+Karen
+EDITH
+Avengers
+Doc Connors
+Curt Conners
+Cardiac
+Paladin
+Smythe
+Scorpion Mac Gargan
+Venom Flash
+Agent Anti Venom
+Spider Mobile
+Uncle Aaron
+Spider Cop
+Spider Ma'am
+Spider Monkey
+Peni
+SP//dr
+Spider Rex
+Spider Horse
+Kaine Parker
+Vanessa Fisk
+Frog Man
+Spot Jonathan Ohnn
+Puff Adder
+Man Spider
+Goblin Queen
+Gwenpool
+Bat-Cow
+Jason Blood|etrigan
+Swamp Thing
+John Constantine
+Phantom Stranger
+Spectre
+Deadman
+Ragman
+Creeper
+Plastic Man
+Elongated Man
+Blue Beetle
+Booster Gold
+Hawkman
+Hawkgirl
+Atom
+Firestorm
+John Stewart
+Guy Gardner
+Kyle Rayner
+Jessica Cruz
+Simon Baz
+Barry Allen
+Wally West
+Bart Allen
+Kid Flash
+Speedy
+Aqualad
+Wonder Girl
+Donna Troy
+Cassie Sandsmark
+Conner Kent
+Impulse
+Young Justice
+Static
+Batgirl Cassandra
+Black Bat
+Robin Damian
+Robin Carrie Kelley|carrie kelley
+Jon Kent
+Lex Luthor
+Amanda Waller
+Rick Flag
+King Shark
+El Diablo
+Enchantress
+Bloodsport
+Peacemaker
+Savant
+Count Vertigo
+Rose Wilson
+Lian Harper
+Bronze Tiger
+Richard Dragon
+Flashpoint Batman
+Dark Knights
+Devastator
+Dawnbreaker
+Drowned
+Merciless
+Murder Machine
+Grim Knight
+Robin King
+Barbatos
+Perpetua
+Bud and Lou
+Ducard
+Henri Ducard
+Officer Montoya
+Detective Bullock
+Detective Ellen Yin
+Commissioner Akins
+Commissioner Sawyer
+Detective Crispus
+Tiffany Fox
+Olive Silverlock
+Maps Mizoguchi
+Eiko Hasigawa
+Batgirl Stephanie
+Batgirl Barbara
+Knight Cyril Sheldrake
+Squire Beryl Hutchinson
+Gaucho
+Musketeer
+Legionary
+David Zavimbe
+Clownhunter
+Miracle Molly
+Respawn
+Peacekeeper-01
+Magistrate
+Simon Saint
+Batman Jim Gordon|batman gordon
+Commissioner Barbara Gordon
+Jim Corrigan
+Melanie Walker
+Ten Royal Flush
+Willie Watt
+Stalker
+John Blake
+Robin John Blake
+Miranda Tate
+Talia Miranda Tate
+Arthur Fleck
+Penny Fleck
+Sophie Dumond
+Murray Franklin
+Oz Cobb
+Sofia Gigante
+Gil Colson
+Bella Real
+Mayor Mitchell
+Annika Kosolov
+Max Shreck
+Chip Shreck
+Ice Princess
+Alexander Knox
+Carl Grissom
+Bob the Goon
+Jack Napier
+Dr Chase Meridian
+Barbara Wilson
+Jason Woodrue
+Chief O'Hara
+Aunt Harriet
+Louie the Lilac
+Ma Parker
+Bookworm
+Siren
+Shame
+Marsha Queen of Diamonds
+Olga Queen of the Cossacks
+Lord Ffogg
+Minerva
+Chandell
+Mary Jane
+Iron Patriot
+Sinister Twelve
+Savage Six
+Frightful Four
+Wild Pack
+Maria Hill
+Phil Coulson
+Pepper Potts
+Wong
+Mordo
+Taskmaster
+Bullseye
+Typhoid Mary
+Overdrive
+Screwball
+Mister Fear
+Ringer
+Grim Reaper
+Unicorn
+Massacre
+Electro Max Dillon
+Vulture Toomes
+Rhino Sytsevich
+Scorpion Gargan
+Lizard Connors
+Venom Brock
+Carnage Kasady
+Michael Morbius
+Martin Li
+Lonnie Lincoln
+Silvio Manfredi
+Miles Warren
+Thomas Fireheart
+Cassandra Webb
+Ezekiel
+Spider-Man 2211
+Spider-Man Unlimited
+Ultimate Spider-Man
+Superior Spider-Man
+Spider-Man Otto
+Peter Porker
+Spider-Bite
+Hobie Spider-Punk
+Margo Kess
+Charlotte Witter
+Ashley Barton
+Annie Parker
+Spiderling
+Mayday
+Benjy Parker
+Chasm
+Janine Godbe
+Elizabeth Tyne
+Kaine Scarlet Spider
+Mister Rasputin
+Yelena Belova
+Natasha Romanoff
+Steve Rogers
+Bucky Barnes
+Bruce Banner
+She-Hulk
+Jennifer Walters
+Matt Murdock
+Foggy Nelson
+Karen Page
+Ghost Rider
+Johnny Blaze
+Sam Alexander
+Kamala Khan
+Ironheart
+Riri Williams
+Moon Girl
+Devil Dinosaur
+Logan
+Wade Wilson
+Bobby Drake
+Angelica Jones
+Ms Lion
+Video Man
+Mr Fantastic
+Franklin Richards
+Valeria Richards
+H.E.R.B.I.E.
+Victor von Doom
+T'Challa
+Shuri
+Okoye
+Carol Danvers
+Clint Barton
+Scott Lang
+Cassie Lang
+Janet van Dyne
+Hank Pym
+Wanda Maximoff
+Quicksilver
+Werewolf by Night
+Man-Thing
+Howard the Duck
+Eugene Patilio
+Solo
+Night Thrasher
+Darkhawk
+Spider Queen
+Queen Adriana Soria
+Jonathan Ohnn
+Living Laser
+Mark Raxton
+Normie Osborn
+Stanley Osborn
+Gabriel Stacy
+Sarah Stacy
+Robot Master
+Ultimate Spider-Slayer
+Fabian LaMuerto
+Rose Richard Fisk
+Arcade
+Malcolm McBride
+Carolyn Trainer
+Rosie Octavius
+Dr Rajit Ratha
+Gustav Fiers|the gentleman
+Dennis Carradine
+Detective Mulligan
+Toxin Patrick Mulligan
+Anne Weying
+She-Venom
+Dan Lewis
+Carlton Drake
+Mrs Chen
+Julia Cornwall
+Billy Braddock
+Phin Mason|tinkerer phin
+Simon Krieger
+Hailey Cooper
+Danika Hart
+Hoffman
+Bernard the butler
+Bernard Houseman
+Mr Ditkovich
+Ursula Ditkovich
+Penny Marko
+Emma Marko
+Liz Toomes
+Mr Harrington
+Roger Harrington
+Coach Wilson
+Principal Morita
+Jackson Brice
+Phineas Mason
+Brad Davis
+Dimitri
+William Ginter Riva
+
+GCPD|gotham city police department|gotham police

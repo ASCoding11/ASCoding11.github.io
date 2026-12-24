@@ -40,3 +40,295 @@ Rusty patched bumblebee
 Ichneumon wasp
 Wool carder bee
 Teddy bear bee
+
+[add]
+Metallic green sweat bee
+Bicolored striped sweat bee|Agapostemon virescens
+Pure green sweat bee|Augochlora pura
+Golden sweat bee|Augochlorella aurata
+Ligated furrow bee|Halictus ligatus
+Orange-legged furrow bee|Halictus rubicundus
+Common furrow bee
+Bronze furrow bee
+Green furrow bee
+Great banded furrow bee
+Texas striped sweat bee
+Brown-winged striped sweat bee
+Red mason bee|Osmia bicornis
+Horned mason bee|Osmia cornuta
+Cliff mason bee
+Spined mason bee
+Gold-fringed mason bee
+Red-tailed mason bee
+Two-coloured mason bee
+Small mason bee|Hoplitis
+Red-tailed bumblebee|Bombus lapidarius
+Heath bumblebee|Bombus jonellus
+Moss carder bee|Bombus muscorum
+Red-shanked carder bee|Bombus ruderarius
+Great yellow bumblebee|Bombus distinguendus
+Bilberry bumblebee|Bombus monticola
+Ruderal bumblebee|Bombus ruderatus
+Cullum's bumblebee|Bombus cullumanus
+Apple bumblebee|Bombus pomorum
+Northern white-tailed bumblebee|Bombus magnus
+Red-tailed cuckoo bumblebee|Bombus rupestris
+Barbut's cuckoo bumblebee|Bombus barbutellus
+Field cuckoo bumblebee|Bombus campestris
+Forest cuckoo bumblebee|Bombus sylvestris
+Norwegian cuckoo bumblebee|Bombus norvegicus
+Alpine bumblebee|Bombus alpinus
+Giant golden bumblebee|Bombus dahlbomii
+Bombus atratus
+Bombus morio
+Bombus pauloensis
+Bombus funebris
+Bombus ignitus
+Bombus ardens
+Bombus diversus
+Bombus hypocrita
+Bombus argillaceus
+Bombus mesomelas
+Bombus mendax
+Bombus gerstaeckeri
+Bombus armeniacus
+Bombus haematurus
+Patchwork leafcutter bee
+Willughby's leafcutter bee
+Wood-carving leafcutter bee
+Brown-footed leafcutter bee
+Silvery leafcutter bee
+Coast leafcutter bee
+Large scissor bee
+Small scissor bee
+Harebell carpenter bee
+Pantaloon bee|hairy-legged mining bee|Dasypoda hirtipes
+Ivy bee|Colletes hederae
+Davies' colletes
+Heather colletes
+Sea aster bee
+Red-girdled mining bee
+Grey-patched mining bee
+Orange-tailed mining bee
+Yellow-legged mining bee
+Large scabious mining bee
+Gwynne's mining bee
+Painted nomad bee
+Gooden's nomad bee
+Marsham's nomad bee
+Flavous nomad bee
+Fork-jawed nomad bee
+Lathbury's nomad bee
+Fabricius' nomad bee
+Blood bee|Sphecodes
+Sharp-tailed bee|Coelioxys
+Four-banded flower bee
+Fork-tailed flower bee
+Green-eyed flower bee
+Potter flower bee
+Violet carpenter bee|Xylocopa violacea
+Little blue carpenter bee
+Blue carpenter bee|Xylocopa caerulea
+Great carpenter bee|Xylocopa latipes
+Green carpenter bee
+Common yellow-face bee
+White-jawed yellow-face bee
+Banded masked bee
+Sugarbag bee|Tetragonula carbonaria
+Australian stingless bee
+Reed bee
+Neon cuckoo bee
+Domino cuckoo bee
+Golden-browed resin bee
+Dawson's burrowing bee
+Homalictus
+Koschevnikov's honey bee|Apis koschevnikovi
+Himalayan giant honey bee|Apis laboriosa
+Indian honey bee|Apis cerana indica
+Japanese honey bee
+Apis nigrocincta
+Apis nuluensis
+East African lowland honey bee|Apis mellifera scutellata
+West African honey bee|Apis mellifera adansonii
+Saharan honey bee
+Egyptian honey bee|Apis mellifera lamarckii
+Yemeni honey bee
+Iberian honey bee
+Sicilian bee
+Cypriot bee
+Greek bee|Cecropian bee
+Anatolian bee
+Saskatraz bee
+VSH bee
+Minnesota hygienic bee
+Cordovan bee
+Midnite bee
+Starline bee
+Melipona beecheii|Xunan kab
+Jatai|Tetragonisca angustula
+Scaptotrigona
+Trigona
+Urucu
+Mandacaia
+Mandaguari
+Bora bee
+Irai bee
+Tiuba
+Tubuna
+Scout bee
+Undertaker bee
+Water carrier bee
+House bee
+Field bee
+Robber bee
+Laying worker
+Virgin queen
+Winter bee
+Cactus bee|Diadasia
+Globe mallow bee
+Creosote bee
+Oil-collecting bee|oil bee
+Melittid bee
+Loosestrife bee|Macropis
+Fideliid bee
+Stenotritid bee
+Halictid bee
+Andrenid bee
+Colletid bee
+Megachilid bee
+Apid bee
+Dufour's bee
+Nocturnal bee|night bee|Megalopta
+Small-headed resin bee|Heriades
+Dianthidium
+Dark bee|Stelis
+Variegated cuckoo bee|Epeolus
+Triepeolus
+Holcopasites
+Pompilid wasp
+Blue mud dauber|blue mud wasp
+Organ pipe mud dauber|pipe organ wasp
+Black and yellow mud dauber
+Steel-blue cricket hunter
+Eastern cicada killer
+Western cicada killer
+Pacific cicada killer
+European beewolf
+Square-headed wasp
+Grass-carrying wasp
+Red-banded sand wasp
+Heath sand wasp
+Hairy sand wasp
+Field digger wasp
+Ornate-tailed digger wasp
+Five-banded weevil wasp
+Weevil wasp
+Spiny digger wasp
+Red velvet ant
+Thistledown velvet ant
+Large velvet ant
+Scarlet velvet ant
+Tiphiid wasp
+Flower wasp
+Thynnid wasp
+Blue-winged wasp|Scolia dubia
+Double-banded scoliid
+Mammoth wasp|Megascolia maculata
+Yellow-headed scoliid|Megascolia flavifrons
+Golden digger wasp
+Gasteruptiid wasp
+Aulacid wasp
+Hatchet wasp
+Giant ichneumon|Megarhyssa
+Long-tailed giant ichneumon
+Short-tailed ichneumon|Ophion
+Yellow ophion
+Sabre wasp|Rhyssa persuasoria
+Banchine wasp
+Aphid wasp|Aphidius
+Cotesia wasp|Cotesia
+Trichogramma wasp|Trichogramma
+Mymarid wasp
+Torymid wasp
+Seed chalcid
+Eulophid wasp
+Encyrtid wasp
+Aphelinid wasp
+Pteromalid wasp
+Bethylid wasp
+Dryinid wasp
+Chrysidid wasp
+Oak apple gall wasp
+Marble gall wasp
+Spangle gall wasp
+Silk button gall wasp
+Bedeguar gall wasp|robin's pincushion wasp
+Oak artichoke gall wasp
+Cherry gall wasp
+Chestnut gall wasp|Asian chestnut gall wasp
+Jumping oak gall wasp
+Gouty oak gall wasp
+Horned oak gall wasp
+Sawfly
+Pine sawfly
+Elm sawfly
+Rose sawfly
+Hawthorn sawfly
+Birch sawfly
+Turnip sawfly
+Gooseberry sawfly
+Willow sawfly
+Pigeon tremex
+Giant woodwasp|Urocerus gigas
+Wheat stem sawfly
+Cimbicid sawfly
+Japanese yellow hornet|Vespa simillima
+Black-tailed hornet|Vespa ducalis
+Black shield wasp|Vespa bicolor
+Vespa soror
+Philippine hornet|Vespa luctuosa
+Vespa basalis
+Vespa fervida
+Saxon wasp
+Norwegian wasp
+Tree wasp
+Dark paper wasp|Polistes fuscatus
+Metric paper wasp|Polistes metricus
+Guinea paper wasp|Polistes exclamans
+Red paper wasp|Polistes carolina
+Ringed paper wasp|Polistes annularis
+Polistes bellicosus
+Apache wasp|Polistes apachus
+Polistes rubiginosus
+Australian paper wasp|Polistes humilis
+Executioner wasp|Polistes carnifex
+Ropalidia
+Belonogaster
+Long-waisted paper wasp|Mischocyttarus
+Polybia
+Agelaia
+Parachartergus
+Delta wasp
+Fraternal potter wasp|Eumenes fraternus
+Zethus
+Pepsis
+Hemipepsis
+Auplopus
+Red-legged spider wasp|Cryptocheilus
+Black-banded spider wasp|Anoplius
+Zombie wasp|Reclinervellus
+Glyptapanteles
+Ladybird parasitoid wasp|Dinocampus coccinellae
+Giant scarab-hunting wasp
+Cuckoo leaf-cutter bee
+White-zoned furrow bee|Lasioglossum leucozonium
+Vernal colletes|Colletes cunicularius
+Large shaggy bee|Panurgus banksianus
+Small shaggy bee|Panurgus calcaratus
+Gold-tailed melitta|Melitta haemorrhoidalis
+Sleepy carpenter bee|Chelostoma florisomne
+Orange-vented mason bee|Osmia leaiana
+Blue mason bee|Osmia caerulescens
+Large yellow-face bee|Hylaeus signatus
+Southeastern blueberry bee|Habropoda laboriosa
+Sand-tailed digger wasp|Cerceris arenaria

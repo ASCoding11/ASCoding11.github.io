@@ -55,3 +55,677 @@ I got abducted by aliens
 Bad hair day
 The cat was sleeping on me
 I got pulled over
+
+[add]
+Slept in
+Slept through my alarm
+Forgot to set my alarm
+Set my alarm for pm
+Alarm clock broke
+Clock was wrong
+Clock was slow
+Watch was slow
+Phone died overnight
+Phone updated overnight
+Phone restarted
+Power outage reset my clock
+Woke up late
+Fell back asleep
+Too cold to get out of bed
+Bed was too comfy
+Stayed up too late
+Jet lag
+Feeling sick
+Fever
+Cold
+Flu
+Covid
+Migraine
+Sore throat
+Cough
+Food poisoning
+Ate something bad
+Diarrhea
+Cramps
+Back pain
+Sprained ankle
+Stubbed my toe
+Cut my finger
+Allergic reaction
+Bee sting
+Asthma attack
+Panic attack
+Anxiety
+Hiccups
+Lost a contact lens
+Eye infection
+Pink eye
+Doctor ran late
+Long wait at the doctor
+Pharmacy line
+Picking up medicine
+Dentist ran late
+Orthodontist|braces
+Hospital visit
+Emergency room
+Ambulance
+Visiting someone in the hospital
+Sick kid
+Sick pet
+Kid threw up
+Kid missed the bus
+Had to take the kids to school
+School drop off
+Daycare drop off
+Car line|drop off line
+Carpool
+Carpool was late
+My ride was late
+Ride didn't show up
+Ride forgot me
+Mom forgot to pick me up
+Dad was driving slow
+Parents were fighting
+Had to do chores
+Had to clean my room
+Had to take out the trash
+Had to feed the dog
+Had to let the dog out
+Dog escaped
+Cat escaped
+Pet emergency
+Chickens got out
+Cows on the road
+Sheep on the road
+Horse on the road
+Moose on the road
+Animal on the road
+Squirrel
+Snake in the yard
+Raccoon in the trash
+Spider in the shower
+Mouse in the kitchen
+Bat in the house
+Hit a deer
+Hit a pothole
+Pothole
+Car trouble
+Engine trouble
+Overheated car
+Check engine light
+Brakes went out
+Car got towed
+Towed
+Car was blocked in
+Blocked in
+Couldn't find my car
+Forgot where I parked
+Parking ticket
+Speeding ticket
+Got a ticket
+Pulled over by police
+Police checkpoint
+Wreck on the highway
+Pileup
+Accident on the freeway
+Highway closed
+Detour
+Road work
+Lane closure
+One lane road
+Traffic jam
+Rush hour
+Bumper to bumper
+Gridlock
+Bad drivers
+Tractor on the road
+Stuck behind a tractor
+Stuck behind a truck
+Wide load
+Funeral procession
+Motorcade
+Presidential motorcade
+Train crossing
+Freight train
+Waited for a train
+Railroad crossing
+Ferry was late
+Missed the ferry
+Missed the train
+Missed my flight
+Missed my stop
+Fell asleep on the bus
+Fell asleep on the train
+Bus broke down
+Bus driver got lost
+Bus was full
+Bus skipped my stop
+Bus didn't come
+Train broke down
+Signal problems
+Track maintenance
+Train cancelled
+Strike
+Transit strike
+Taxi was late
+Couldn't get a taxi
+Uber cancelled
+Long ride
+Took the wrong bus
+Took the wrong train
+Took the wrong exit
+Missed my exit
+Wrong turn
+Got turned around
+Map was wrong
+No signal
+Phone lost signal
+Gps died
+Dead phone
+Cracked my phone
+Dropped my phone in the toilet
+Dropped my phone
+Lost my bus pass
+Lost my ticket
+Forgot my ticket
+Forgot my wallet
+Forgot my keys
+Locked my keys in the car
+Car keys
+Couldn't find my keys
+Couldn't find my wallet
+Couldn't find my homework
+Couldn't find my backpack
+Couldn't find my other shoe
+Couldn't find matching socks
+Couldn't find a pen
+Forgot my laptop
+Forgot my lunch money
+Forgot my gym clothes
+Forgot my instrument
+Forgot my project
+Had to go back for something
+Went back for my phone
+Left the stove on
+Left the iron on
+Left the door unlocked
+Left the garage open
+Had to check the stove
+Wardrobe malfunction
+Spilled coffee on myself
+Spilled juice
+Spilled cereal
+Ketchup on my shirt
+Toothpaste on my shirt
+Had to change clothes
+Changed my outfit
+Nothing to wear
+Shirt was wrinkled
+Had to iron my shirt
+Button fell off
+Hole in my sock
+Broken shoe
+Lost a shoe
+Wet socks
+Hair wouldn't cooperate
+Hair dryer broke
+Burned my hair
+Curling my hair
+Shaving
+Cut myself shaving
+Long shower
+Ran out of shampoo
+Water was cold
+No water
+Water shut off
+Burned breakfast
+Burned the toast
+Smoke alarm went off
+Fire alarm
+Kitchen fire
+Gas leak
+Flooded basement
+Burst pipe
+Leaky roof
+Broken window
+Break in
+Burglar alarm
+Security system
+Door was stuck
+Door lock broke
+Gate was locked
+Garage door broke
+Snowed in
+Shoveling snow
+Shoveled the driveway
+Blizzard
+Snowstorm
+Ice storm
+Black ice
+Hail
+Heavy rain
+Rain
+Downpour
+Wind
+High winds
+Sandstorm
+Dust storm
+Heat wave
+Wildfire
+Smoke
+Power line down
+Tree down
+Road flooded
+Landslide
+Mudslide
+Avalanche
+Volcano
+Solar eclipse
+Northern lights
+Rainbow
+Sunset
+Got distracted
+Daydreaming
+Scrolling on my phone
+Social media
+Texting
+Reading a book
+Finishing a show
+Watching the game
+Playing a game
+One more episode
+Lost in thought
+Forgot what day it was
+Forgot about it
+Didn't know it was today
+Mixed up the dates
+Mixed up the time
+Wrote down the wrong time
+Calendar was wrong
+Thought it was a holiday
+Thought school was cancelled
+Thought it was a snow day
+Thought it was a half day
+Wrong room
+Wrong building
+Wrong floor
+Couldn't find the room
+Couldn't find the building
+Got lost in the building
+Got lost in the school
+Elevator was slow
+Escalator broken
+Long line
+Security line
+Line at the bank
+Line at the store
+Grocery shopping
+Stopped for gas
+Stopped for coffee
+Stopped for breakfast
+Drive thru was slow
+Drive thru
+Coffee line
+Getting donuts
+Bought you a coffee
+Picked up a gift
+Picked up a friend
+Dropped off a friend
+Gave someone a ride
+Helped a stranger
+Helped a neighbor
+Changed someone's tire
+Jump started a car
+Witnessed an accident
+Called 911
+Talked to the police
+Found a lost dog
+Found a wallet
+Returned a lost wallet
+Rescued a kitten
+Stuck in an elevator
+Stuck in traffic
+Stuck in the snow
+Stuck in mud
+Stuck behind a slow walker
+Slow walkers
+Crowded sidewalk
+Crowds
+Tourists
+Parade route
+Street fair
+Concert traffic
+Game day traffic
+Stadium traffic
+Teacher kept me after class
+Talking to a teacher
+Principal's office
+Detention
+Nurse's office
+Counselor
+Bathroom line
+Long line in the cafeteria
+Lunch ran long
+Club meeting
+Student council
+Test ran late
+Finishing a test
+Makeup test
+Library
+Locker combination
+Locker wouldn't open
+Lost my locker key
+Hall monitor
+Hallway traffic
+Late bus
+Bus stop moved
+Previous meeting
+Back to back meetings
+Conference call
+Client call
+Emergency at work
+Customer
+Deadline
+Boss called
+Email emergency
+Computer crashed
+Wifi went down
+Internet went out
+Zoom wouldn't load
+Software update
+Couldn't log in
+Forgot my password
+Laptop died
+Printer jammed
+Out of ink
+Paper jam
+Parking garage full
+No parking
+Parking lot was full
+Circled the block
+Had to park far away
+Long walk
+Walked the long way
+Took the scenic route
+Shortcut took longer
+Got a flat on my bike
+Bike chain broke
+Skateboard broke
+Scooter battery died
+Ran out of battery
+Car ran out of gas
+Electric car needed charging
+Charging
+Gas station line
+Car wash
+Oil change
+Mechanic
+Tire shop
+Car inspection
+Dmv
+Post office line
+Bank line
+Courthouse
+Jury summons
+Immigration office
+Passport office
+Picking up a package
+Signing for a delivery
+Delivery came late
+Repairman was late
+Cable guy
+Internet technician
+Exterminator
+Landlord
+Babysitter was late
+Nanny was late
+Grandparents visiting
+Relatives in town
+Guests overstayed
+Long goodbye
+Mom kept talking
+Couldn't get off the phone
+Phone call from grandma
+Family meeting
+Family drama
+Breakup
+Argument
+Bad news
+Emotional morning
+Personal reasons
+Something came up
+Long story
+Crazy morning
+Rough morning
+Bad day
+Murphy's law
+Everything went wrong
+Mercury in retrograde
+Full moon
+Friday the 13th
+Bad luck
+Black cat crossed my path
+Broke a mirror
+Superstition
+Monday
+Daylight savings
+Clocks changed
+I was abducted
+Alien invasion
+Ufo
+Bigfoot
+Fell into a time warp
+Portal
+Wizard
+Dragon
+Pirates
+Ninjas
+Superhero duty
+Saving the world
+I was saving the planet
+Spy mission
+Secret mission
+Witness protection
+Fell into a hole
+Fell in a puddle
+Got splashed by a car
+Bird pooped on me
+Seagull stole my sandwich
+Chased by geese
+Chased by a goose
+Chased by a bull
+Chased by bees
+Swarm of bees
+Ant hill
+Hamster escaped
+Goldfish died
+Pet funeral
+Puppy chewed my shoes
+Dog chewed my homework
+Dog ran off with my sock
+Cat sat on my homework
+Cat knocked over my coffee
+Bird flew into the window
+Turtle crossing
+Frog on the road
+Ducklings
+Geese on the road
+Cattle drive
+Sheep crossing
+Herd of goats
+Stopped to pet a dog
+Saw a cute dog
+Lost my glasses
+Broke my glasses
+Contact lens fell out
+Allergies acting up
+Sneezing fit
+Nose was running
+Lost my voice
+Pulled a muscle
+Leg cramp
+Woke up with a stiff neck
+Slept wrong
+Back went out
+Car seat was broken
+Car seat installation
+Kids fighting
+Kids lost their shoes
+Kid forgot their lunch
+Packing lunches
+Making breakfast for the kids
+Kid's school project
+Science fair project
+Permission slip
+Field trip
+Kid was sick
+Kid had a fever
+Kid spilled milk
+Baby wouldn't stop crying
+Baby needed a bottle
+Nursing
+Stroller broke
+Pet sitter
+Dog walker didn't show
+Vet emergency
+Fish tank leaked
+Plants needed water
+Mowing the lawn
+Neighbor's tree
+Neighbor wanted to chat
+Chatty neighbor
+Ran into an old friend
+Ran into my ex
+Ran into my teacher
+Bumped into someone
+Celebrity sighting
+Got stopped for a survey
+Petition signer
+Salesperson at the door
+Door to door salesman
+Girl scout cookies
+Trick or treaters
+Holiday traffic
+Christmas shopping
+Black friday
+Holiday party
+Thanksgiving traffic
+Big game
+Super bowl
+World cup
+Election day
+Polling line
+Vote
+Hospital shift ran over
+Night shift
+Double shift
+Overtime
+Second job
+Inventory
+Closing shift
+Opening shift
+Training
+Orientation
+Job interview
+Another appointment
+Previous appointment
+Scheduling conflict
+Double booked
+Overbooked
+Forgot I had plans
+Lost the invitation
+Lost the address
+Wrong zip code
+House numbers missing
+Couldn't find the house
+Couldn't find the entrance
+Gate code didn't work
+Doorbell didn't work
+Buzzer broken
+Intercom broken
+Security guard
+Badge didn't work
+Forgot my badge
+Visitor pass
+Metal detector
+Bag check
+Toll booth
+Toll road
+Border crossing
+Customs line
+Passport control
+Lost luggage
+Baggage claim
+Connecting flight
+Layover
+Plane delayed
+Plane diverted
+Gate change
+Weather delay
+Mechanical delay
+Air traffic control
+Runway closed
+Rental car line
+Shuttle was late
+Hotel checkout
+Elevator out of order
+Stairs were closed
+Fire evacuation
+Lockdown
+Bomb threat
+Power failure at work
+Street closed
+Water main break
+Gas main break
+Sinkhole
+Bridge closed
+Tunnel closed
+Bridge traffic
+Toll traffic
+Rubbernecking
+Fender bender
+Minor accident
+Got rear ended
+Hit by a car
+Bike accident
+Fell off my bike
+Tripped
+Slipped on ice
+Slipped in the shower
+Fell down
+Hit my head
+Got a splinter
+Paper cut
+Bug bite
+Mosquito bites
+Rash
+Sunburn
+Eyelash in my eye
+Something in my eye
+Couldn't open my eyes
+Lost an earring
+Lost my retainer
+Lost my bus card
+Forgot my mask
+Forgot my umbrella
+Got soaked in the rain
+Umbrella broke
+Waited out the storm
+Waited for the rain to stop
+Waited for the bus in the rain
+Too hot to walk
+Too cold
+Frozen pipes
+Frozen car door
+Frozen lock
+Defrosting the windshield
+Foggy windshield
+Windshield wiper broke
+Headlight out
+Low tire pressure
+Tire pressure light
+Seatbelt stuck
+Trunk wouldn't close
+Window wouldn't roll up
+Car alarm
+Keyfob died

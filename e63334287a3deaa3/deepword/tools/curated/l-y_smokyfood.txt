@@ -43,3 +43,339 @@ andouille
 liquid smoke
 speck
 chipotle peppers
+
+[add]
+Smoked herring
+Buckling
+Red herring
+Smoked pike
+Smoked catfish
+Smoked carp
+Smoked bluefish
+Smoked shrimp
+Smoked octopus
+Smoked squid
+Smoked mullet
+Smoked arctic char|smoked char
+Smoked halibut
+Smoked lake trout
+Smoked chub
+Smoked shad
+Smoked swordfish
+Smoked marlin
+Smoked kingfish
+Smoked bonito
+Smoked fish dip
+Salmon candy
+Smoked scamorza|scamorza affumicata
+Oscypek
+Idiazabal
+San Simon da Costa
+Provola affumicata|smoked provola
+Gamoneu
+Smoked Swiss
+Smoked brie
+Smoked havarti
+Smoked blue cheese
+Rauchkase
+Smoked sulguni
+Smoked feta
+Smoked goat cheese
+Bruder Basil
+Smoked pepper jack
+Applewood cheddar
+Smoked string cheese
+Smoked burrata
+Palmero cheese
+Smoked chicken
+Smoked lamb
+Smoked goat
+Smoked rabbit
+Smoked quail
+Smoked venison
+Smoked tongue
+Smoked meatloaf
+Smoked meatballs
+Smoked prime rib
+Smoked tri tip|tri tip
+Santa Maria tri tip
+Smoked chuck roast
+Smoked pork shoulder roast
+Whole hog barbecue|whole hog
+Pig roast
+Lechon
+Kalua pig
+Barbacoa
+Pit beef
+Mutton barbecue
+Smoked sausage
+Kransky
+Krakowska
+Kabanos|cabanossi
+Mysliwska
+Debrecener|debreceni
+Cervelat
+Cecina
+Kassler|kasseler
+Rauchfleisch
+Hangikjot
+Smalahove
+Pinnekjott
+Suovas
+Saucisse de Morteau|morteau sausage
+Saucisse de Montbeliard
+Botillo
+Androlla
+Dalmatian prsut|prsut
+Kulen
+Slanina
+Szalonna
+Kolbasz
+Csabai kolbasz
+Gyulai kolbasz
+Teewurst
+Knackwurst
+Bockwurst
+Rookworst
+Erwtensoep
+Iburi gakko
+Tea smoked duck|zhangcha duck
+Tea smoked chicken
+Naga smoked pork
+Pasilla de Oaxaca
+Chile meco
+Morita chile
+Pimenton de la Vera|smoked paprika
+Smoked black pepper
+Smoked olive oil
+Smoked maple syrup
+Smoked honey
+Smoked chili flakes
+Smoked onions
+Smoked mushrooms
+Smoked cauliflower
+Smoked potatoes
+Smoked sweet potato
+Smoked peppers
+Smoked cashews
+Smoked pecans
+Smoked peanuts
+Smoked olives
+Smoked mac and cheese
+Smoked chili
+Smoked beans
+Smoked deviled eggs
+Smoked salmon bagel|lox and bagel
+Kedgeree
+Cullen skink
+Omelette Arnold Bennett
+Smoked haddock chowder
+Jambalaya
+Gumbo
+Red beans and rice
+Split pea soup
+Bigos
+Zurek
+Choucroute garnie
+Feijoada
+Caldo verde
+Fabada asturiana
+Baingan bharta
+Mirza ghasemi
+Moutabal
+Escalivada
+Mechouia
+Zaalouk
+Freekeh
+Yakitori
+Satay
+Galbi
+Bulgogi
+Samgyeopsal
+Asado
+Churrasco
+Braai
+Boerewors
+Souvlaki
+Shish kebab
+Suya
+Party jollof
+Jerk pork
+Smoky bacon crisps
+Frazzles
+Bacon Fries
+Smokehouse almonds
+Chipotle hot sauce
+Campfire banana boat
+Toasted marshmallow
+Roasted chestnuts
+Hobo dinner|foil packet dinner
+Charred octopus
+Smoked salmon sushi
+Burnt ends sandwich
+Brisket sandwich
+Brisket tacos
+Pulled pork sandwich
+Smoked turkey sandwich
+Pastrami on rye
+Lox platter
+Bacon sandwich|bacon butty
+BLT
+Bacon cheeseburger
+Bacon wrapped dates
+Bacon wrapped jalapenos
+Pig shots
+Moink balls
+Armadillo eggs
+Bacon explosion
+Smoked queso dip
+Smoked salmon pinwheels
+Smoked trout pate
+Kabayaki
+Hickory smoked almonds
+Mesquite chips
+Mesquite chicken
+Mesquite grilled steak
+Cedar plank salmon
+Plank grilled salmon
+Grilled sardines
+Grilled mackerel
+Charcoal grilled fish
+Charred peppers
+Fire roasted peppers
+Roasted poblano
+Chiles rellenos
+Roasted hatch chiles|hatch chile
+Elote
+Esquites
+Charred corn salad
+Fire roasted salsa
+Salsa tatemada
+Tlayuda
+Carne asada
+Al pastor
+Arrachera
+Pollo asado
+Pollo a la brasa
+Anticuchos
+Choripan
+Picanha
+Espetada
+Piri piri chicken
+Nyama choma
+Shisa nyama
+Kebab koobideh
+Joojeh kebab
+Adana kebab
+Chuan|chuanr
+Tandoori fish
+Tandoori paneer
+Seekh kebab
+Chicken tikka
+Smoked dal|dal with dhungar
+Dhungar
+Smoked raita
+Baigan chokha
+Litti chokha
+Smoked banana
+Roasted corn on the cob
+Smoked chocolate
+Smoked sea salt chocolate
+Smoked cocktail cherries
+Smoked jalapeno poppers
+Smoked chicken thighs
+Smoked turkey wings
+Smoked turkey necks
+Smoked pork neck bones
+Smoked oxtail
+Smoked beef cheeks
+Smoked lamb shoulder
+Smoked leg of lamb
+Smoked pork tenderloin
+Smoked salmon fillet
+Smoked whole chicken
+Beer can chicken
+Smoked cornish hen
+Smoked duck breast
+Smoked goose
+Smoked pheasant
+Smoked wild boar
+Smoked bison
+Smoked elk
+Smoked kangaroo
+Smoked alligator
+Smoked frog legs
+Smoked crab
+Smoked lobster
+Smoked crawfish
+Smoked salmon belly
+Smoked tuna belly
+Smoked roe
+Smoked yogurt
+Smoked cream
+Smoked mayonnaise
+Smoked aioli
+Smoked ketchup
+Smoked mustard
+Smoked hot sauce
+Smoked salsa
+Smoked guacamole
+Smoked hummus
+Smoked pesto
+Smoked tomato soup
+Smoked corn chowder
+Smoked potato salad
+Smoked coleslaw
+Smoked brisket chili
+Smoked pork belly burnt ends
+Smoked bologna sandwich
+Smoked pizza
+Wood fired pizza
+Smoked bread
+Smoked butter toast
+Smoked flatbread
+Smoked rice
+Smoked risotto
+Smoked pasta
+Smoked cabbage
+Smoked brussels sprouts
+Smoked asparagus
+Smoked zucchini
+Smoked squash
+Smoked artichokes
+Smoked jackfruit
+Smoked seitan
+Smoked tempeh
+Smoked watermelon
+Smoked apples
+Smoked pears
+Smoked peaches
+Smoked figs
+Smoked dates
+Smoked cherries
+Smoked lemon
+Smoked limes
+Smoked oranges
+Smoked coconut
+Smoked salt flakes
+Smoked sugar
+Smoked cinnamon
+Smoked chili powder
+Smoked cumin
+Smoked jalapeno
+Smoked habanero
+Smoked serrano
+Smoked ghost pepper
+Smoked chile de arbol
+Smoked cascabel
+Smoked guajillo
+Smoked shishito
+Smoked pumpkin seeds
+Smoked sunflower seeds
+Smoked trail mix
+Smoked popcorn
+Smoked pretzels
+Smoked crackers
+Smoked cheese straws
+Smoked cheese ball
+Smoked cheese board

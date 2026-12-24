@@ -45,3 +45,208 @@ certs
 pur
 teaberry
 fisherman's friend
+
+[add]
+Wrigley's Spearmint
+Wrigley's P.K.|pk gum
+Extra Polar Ice
+Extra Dessert Delights
+Extra Refreshers
+Extra White
+Extra Ice
+Orbit Bubblemint
+Orbit Professional
+Orbit Mist
+Orbit for Kids
+Dentyne Ice
+Dentyne Fire
+Dentyne Pure
+Trident Vibes
+Trident Unicorn
+Trident Senses
+Excel
+Excel Mints
+Bubbaloo
+Gatorgum
+Mentos Pure Fresh
+Ice Breakers Duo
+Ice Breakers Cool Mints
+Ice Breakers Sours
+XyliChew
+Epic Dental|epic xylitol
+Peppersmith
+True Gum
+Chewsy
+Run Gum
+Military Energy Gum
+Jet Gum
+Nicotinell
+Habitrol
+Nicoderm gum
+Center Shock
+Love Is
+Big Babol
+Vivident
+Daygum
+Happydent
+Center Fresh
+Center Fruit
+Lotte Xylitol
+Lotte Green Gum
+Lotte Juicy and Fresh
+Lotte Acuo|acuo
+Lotte Spearmint
+Kiss Mint
+Mintia
+Bubble King
+Dirol
+Olips
+Vigorsol
+V6
+Läkerol|lakerol
+Sportlife
+Fini
+Look-O-Look
+Cofitine
+Project 7 gum|project 7
+Starburst gum
+Fleer
+Bazooka Joe
+Hubba Bubba Max
+Cinnaburst
+Hollywood Chewing Gum
+Adams
+Cadbury Adams
+Mars Wrigley
+Perfetti Van Melle|perfetti
+Bubs
+Altoids Arctic
+Altoids Smalls
+Altoids Sours
+Ice Chips
+Simply Mints
+Pur Mints
+Spry Mints
+Tic Tac Freshmints
+Tic Tac Orange
+Mint Mates
+Canada Mints
+Choward's|c howards
+Callard and Bowser
+Wilhelmina Pepermunt|wilhelmina
+King Pepermunt|king peppermints
+Pez
+Nuttall's Mintoes|mintoes
+Romney's Kendal Mint Cake|romneys
+Quiggin's Kendal Mint Cake
+Fox's Glacier Fruits
+Trebor Softmints
+Extra Strong Mints
+Grether's Pastilles|grethers
+Wick Blau
+Em-eukal
+Pulmoll
+Neo-Angin
+Dobendan
+Isla Moos
+Tyrozets
+Juanola
+Valda
+Pastilles Vichy
+Cachou Lajaunie
+Anis de Flavigny
+Pastiglie Leone|leone
+Golia
+Strepsils
+Lockets
+Victory V
+Hacks
+Olbas Pastilles|olbas
+Meggezones
+Potter's
+Covonia
+Merocets
+Bradosol
+Difflam
+Strefen
+TheraZinc
+Herbion
+Koflet
+Cofsils
+Pass Pass
+Golden Throat Lozenges
+Nin Jiom|nin jiom herbal candy
+Anticol
+Throaties
+Bradoral
+Vicks VapoDrops|vapodrops
+Vicks VapoCOOL Drops
+Buckley's
+Comvita
+Wedderspoon
+Manuka Health
+Zand
+Mucinex InstaSoothe
+Halls Defense
+Halls Breezers
+Halls Soothers
+Halls Sugar Free
+Ricola Pearls
+Equate cough drops
+Up and Up cough drops
+Fisherman's Friend Original
+Jila
+Sweet Mint
+Mentos Rainbow
+Mentos Gum Pure Fresh
+Bubble Gum Cigars
+Pine Brothers Softish
+Cepacol Extra Strength
+Chloraseptic Lozenges
+Sucrets Classic
+Cold-Eeze Lozenges
+Zarbee's Cough Soothers
+Burt's Bees Throat Drops
+Ricola Lemon Mint
+Fisherman's Friend Mint
+Hacks Blackcurrant
+Swell Bubble Gum
+Bub's Daddy
+Bubble Jug
+Tongue Splasher
+Chupa Chups
+Zubes
+Bentasil
+Wybert
+Butter Menthol
+Xylish
+Breo
+Chlormint
+Chingles
+Ploc
+Freegells
+Motita
+Topline
+Beldent
+Menthoplus
+First gum
+Donald gum
+Judge bubble gum
+Snow Bear
+Yida gum
+Rheila
+Dr Hillers
+Rachengold|ragolds
+Kaiser Brust-Caramellen|kaiser
+Ricqles
+Saila
+Respiral
+Pictolin
+Cheiw
+Xylifresh
+Ga-Jol
+Pecto
+Trident Xtra Care
+Mentos UP2U
+Clorets Fresh
+Lotte Kiss Mint

@@ -45,3 +45,933 @@ Bang
 Jump through a hoop
 Get your leash
 Back up
+
+[add]
+Sit down
+Sit still
+Stay there
+Stay put
+Hold
+Hold still
+Down stay
+Sit stay
+Place
+Bed
+Crate
+Go to your crate
+Kennel up
+In your crate
+Go lie down
+Lay down
+Paw
+Give paw
+Shake hands
+Gimme paw
+Other side
+Wave goodbye
+Say bye
+Bye bye
+Say thank you
+Pray
+Ask nicely
+Beg nicely
+Sit and beg
+Sit up pretty
+Bow
+Curtsy
+Take a bow and say please
+Play bow
+Spin left
+Spin right
+Circle
+Twist
+Roll back
+Roll over twice
+Dead dog
+Bang bang
+Play possum
+Shoot
+Fall down
+Belly rub
+Show me your belly
+Speak up
+Woof
+Say woof
+Bark twice
+Count
+Count to three
+Whisper
+Hush
+Shush
+Enough
+Calm down
+Chill
+Easy now
+Gentle
+Nice
+Soft mouth
+Be nice
+Be gentle
+Leave
+Leave it alone
+Drop
+Drop the ball
+Spit it out
+Give it
+Release
+Trade
+Let it go
+Thank you
+Mine
+No bite
+No biting
+No jumping
+No barking
+Stop barking
+No chew
+Don't touch
+Ah ah
+Uh uh
+Hey
+Bad
+Naughty
+Shame
+Get out
+Off the couch
+Get off the couch
+Off the bed
+Get off the bed
+Off the table
+Out of the kitchen
+Back off
+Go back
+Beep beep
+Reverse
+Back
+Wait there
+Hold on
+Not yet
+Patience
+Ready
+Okay go
+Break free
+Free dog
+All done
+Finished
+That's enough
+Release word
+Come here
+Here
+Here boy
+Come on
+Come on boy
+C'mere
+Come back
+Recall
+Front
+Find me
+Where's daddy
+Where's mommy
+Go find
+Seek
+Search
+Search and rescue
+Find the treat
+Find the toy
+Find the ball
+Find your ball
+Find the keys
+Find the remote
+Sniff it out
+Track it
+Nose work
+Scent
+Point
+Flush
+Retrieve
+Mark
+Fetch the ball
+Go get it
+Go fetch
+Bring
+Bring me the ball
+Bring it
+Drop it here
+Give me the ball
+Get the paper
+Get the mail
+Bring me my slippers
+Get my shoes
+Get the remote
+Get me a drink
+Get a beer from the fridge
+Open the fridge
+Close the fridge
+Shut the door
+Push the door
+Close the drawer
+Turn off the light
+Light switch
+Ring the doorbell
+Push the button
+Talking buttons
+Hit the button
+Use your buttons
+Put your toys away
+Tidy up
+Pick up your toys
+Toy in the basket
+Put it in the bin
+Throw it away
+Put the trash in the can
+Carry the basket
+Carry the bag
+Hold the leash
+Walk yourself
+Leash
+Get your harness
+Get your collar
+Collar
+Harness on
+Paws up
+Feet up
+Up up
+Hop up
+Jump on
+Jump in
+Get in
+In
+Get in your bed
+Climb
+Over the jump
+Jump the bar
+Hurdle
+Through the hoop
+Hoop
+Jump through my arms
+Jump rope
+Skip
+Jump over my leg
+Leg weave
+Weave
+Weave poles
+Figure eight
+Go around the cone
+Cone
+Around
+Circle around me
+Middle
+Between
+Go between my legs
+Through my legs
+Center
+Side
+Heel left
+Heel right
+Close
+With me
+By me
+Let's walk
+Walkies
+Let's go for a walk
+Go for a walk
+Loose leash
+No pull
+Don't pull
+Slow
+Easy walk
+Walk nicely
+Stop pulling
+Leave the cat
+Leave the squirrel
+Squirrel
+Get the squirrel
+Get him
+Sic 'em
+Attack
+Bite
+Hold the bite
+Out bite
+Guard it
+Watch it
+Alert
+Patrol
+Bark at the door
+Who's there
+Go see
+Go check
+What's that
+Look
+Look at me
+Eyes
+Eye contact
+Focus on me
+Check in
+Touch my hand
+Hand touch
+Boop
+Boop my nose
+Nose touch
+Touch the target
+Chin
+Chin rest
+Head down
+Head down stay
+Rest your head
+Paw on my hand
+Cover your nose
+Shy
+Hide your face
+Peek
+Ashamed
+Are you sorry
+Say sorry
+Sorry
+Give me a kiss
+Give kisses
+Lick
+Snuggle
+Cuddle
+Hug me
+Give me a hug
+Lean
+Paws on my shoulders
+Up on your hind legs
+Stand tall
+Walk tall
+Dance on your hind legs
+Hind legs
+Bunny hop
+Kangaroo
+Front paws up
+Handstand
+Walk on your front legs
+Wheelbarrow
+Crawl under
+Commando crawl
+Creep
+Low crawl
+Sneak
+Tiptoe
+Limp like you're hurt
+Hurt paw
+Fake limp
+Sneeze
+Yawn
+Stretch out
+Downward dog
+Spin and bow
+Bow wow
+Settle down
+Lie flat
+Flat
+Lie on your side
+Roll on your back
+Belly
+Paws in the air
+Dead bug
+Sleepy
+Go to sleep
+Nap time
+Bedtime
+Night night
+Time for bed
+Wake up sleepyhead
+Good morning
+Rise and shine
+Breakfast
+Dinner time
+Supper
+Eat up
+Wait for it
+Leave it then take it
+Balance the treat
+Catch the treat
+Catch it
+Catch the ball
+Head
+Header
+Volley
+Kick the ball
+Push the ball
+Soccer
+Play soccer
+Play fetch
+Play catch
+Play frisbee
+Disc
+Frisbee
+Tug
+Pull
+Pull the rope
+Pull the sled
+Pull the wagon
+Mush mush
+Hike hike
+Gee left
+Haw right
+On by
+Line out
+Easy easy
+Ho
+Whoa there
+Steady
+Stand still
+Stand stay
+Stack
+Show stance
+Trot
+Gait
+Go around the ring
+Free stack
+Table
+On the table
+Get on the scale
+Teeth
+Show me your teeth
+Smile for the camera
+Pose
+Say cheese
+Selfie
+Look at the camera
+Head tilt
+Tilt your head
+Are you listening
+Ears up
+Bark on command
+Sing along
+Howl along
+Woo woo
+Talk
+Talk to me
+Say I love you
+Say mama
+Yodel
+Grumble
+Growl
+Play growl
+Tell me a story
+Shake your booty
+Wiggle
+Shake off
+Shake dry
+Dry off
+Paws on the towel
+Wipe your feet
+Wipe your paws
+Paw wipe
+Bath time
+Get in the bath
+Get in the tub
+Swim to me
+Jump in the pool
+Dive
+Dock diving
+Splash
+Get the duck
+Go in the water
+Come out of the water
+Leave the water
+Go play
+Go play with your friends
+Play nice
+Share
+Take turns
+Wait your turn
+Gentle take
+Easy with the teeth
+Take it gently
+Nicely
+Hold it nicely
+Carry it
+Hold this
+Fetch my phone
+Fetch the leash
+Fetch your bowl
+Bring your bowl
+Bowl
+Bring me your dish
+Get your blanket
+Cover yourself up
+Cover up
+Blanket
+Tuck yourself in
+Go to your mat
+Mat
+Rug
+Go to the rug
+Go to your spot
+Spot
+Go to your room
+Upstairs
+Downstairs
+Go upstairs
+Come downstairs
+Car
+Load
+Kennel in the car
+Seat
+Backseat
+Get out of the car
+Unload
+Let's go home
+Go inside
+Go outside
+In the house
+Out the door
+Door
+Doorbell
+Wait at the door
+Door manners
+Sit at the door
+Wait at the curb
+Curb
+Cross the street
+Stop at the corner
+Halt
+Left turn
+Right turn
+About turn
+Turn
+This way
+Over here
+Over there
+Go left
+Go right
+Go out
+Away
+Get out of there
+Leave that
+Not for you
+That's not yours
+Mine not yours
+Drop that
+Yuck
+Ew
+Gross
+Go pee
+Go poop
+Do your business
+Hurry up
+Go potty outside
+Potty time
+Bathroom
+Go wee
+Busy busy
+Get busy
+Pee pee
+Ring the potty bell
+Bells
+Use the doggy door
+Doggy door
+Wait for your food
+Leave your food
+Okay eat
+Take your pill
+Open your mouth
+Open
+Let me see
+Let me see your paw
+Paw please
+Give me your foot
+Nails
+Nail trim
+Brush
+Brush time
+Stand for brushing
+Still
+Freeze frame
+Statue
+Red light green light
+Musical chairs
+Hide and go seek
+Find the person
+Find Mom
+Find Dad
+Go to Mom
+Go to Dad
+Go say hi
+Greet
+Say hello
+Shake his hand
+Meet
+Go see grandma
+Be polite
+Manners
+Say grace
+Pray before dinner
+Bless you
+Achoo
+Gesundheit
+Back up slowly
+Back into the crate
+Backwards walk
+Back around
+Pivot
+Perch work
+Paws on the box
+Two on
+Four on the floor
+All four
+On your mark
+Ready set
+Go go go
+Run run run
+Zoomies
+Race
+Chase
+Chase me
+Catch me
+Get me
+Tag you're it
+Where's your tail
+Get your tail
+Spin chase
+Tail chase
+Pick up
+Lift
+Pick it up
+Up here
+Lap
+Get in my lap
+Up on the couch
+Up on the bed
+Invited up
+Off you go
+Shoo
+Go away
+Scram
+Git
+Go on
+Move it
+Move over
+Scoot
+Scoot over
+Make room
+Budge up
+Excuse me
+Let me through
+Leave him alone
+Leave her alone
+Leave the baby
+Leave the food
+Leave the trash
+Stay out of the trash
+No begging
+Don't beg
+Go lay down
+On your bed
+Settle in your crate
+Wait in the car
+Guard the house
+Guard the car
+Protect me
+Watch the baby
+Keep watch
+Speak quietly
+Inside voice
+No howling
+Be quiet
+Stop it
+Quit it
+Knock it off
+Cut it out
+Leave off
+Paws off
+Don't jump
+No jump
+Down boy
+Down girl
+Off me
+Get down off me
+Good job
+Well done
+Yes yes
+Click
+Good sit
+Good stay
+Clever dog
+Smart boy
+Who's a good girl
+Good pup
+Atta boy
+Atta girl
+Bravo
+Super
+Jackpot
+Free time
+Play time
+Go wild
+Crazy
+Get crazy
+Get the zoomies
+Rough house
+Wrestle
+Play fight
+Tackle
+Pounce
+Jump for joy
+Happy dance
+Do a spin
+Do a twirl
+Pirouette
+Moonwalk backwards
+Walk like a crab
+Crab walk
+Bear crawl
+Push up
+Puppy push ups
+Doggy push ups
+Sit stand down
+Sit up and wave
+Salute
+Give me a salute
+Sit at attention
+Attention
+Fall in
+Present
+Report
+Heel position
+Finish
+Swing finish
+Around finish
+Go out and down
+Send away
+Directed jumping
+Directed retrieve
+Go back to start
+Scent discrimination
+Find heel
+Drop on recall
+Recall to heel
+Long down
+Long sit
+Stand for exam
+Signal exercise
+Utility
+Tunnel
+Go through the tunnel
+Chute
+A-frame
+Dog walk
+Teeter
+Seesaw
+Table pause
+Tire
+Tire jump
+Broad jump
+Agility
+Flyball
+Box
+Hit the box
+Swimmer turn
+Herding
+Gather
+Walk up
+Lie down sheep
+Get back
+Look back
+Shed
+Pen
+Drive
+Bark at the sheep
+Round up
+Go round
+Steady on
+Hunt
+Hunt dead
+Birds
+Fetch the bird
+Hie on
+Whoa stay
+Hup
+Sit to the whistle
+Whistle sit
+Get over
+Dead bird
+Mark the fall
+Blind retrieve
+Water retrieve
+Over the log
+Track the deer
+Find the bone
+Bury it
+Dig a hole
+Don't dig
+Stop digging
+Unbury it
+Smell this
+Sniff this
+Take a sniff
+Leave it smell
+Check it out
+Investigate
+Alert me
+Tell me
+Show me
+Go show me
+Lead me
+Take me there
+Guide
+Forward guide
+Find the door
+Find the chair
+Find the stairs
+Find the elevator
+Find the exit
+Find the car
+Find the curb
+Find the bench
+Go to the bench
+Steps
+Steady down
+Brace
+Block
+Cover
+Deep pressure
+Lap work
+Nudge
+Interrupt
+Alert to the doorbell
+Get help
+Go get help
+Fetch help
+Call for help
+Bark for help
+Pull the lever
+Pull off my sock
+Pull the blanket
+Take off my sock
+Undress
+Help me up
+Brace for me
+Push the elevator button
+Open the drawer
+Turn on the tap
+Pick up the coin
+Pick up my keys
+Drop it in my hand
+Hand it to me
+Put it in my hand
+Give it to Daddy
+Give it to Mommy
+Take it to Dad
+Take this to Mom
+Deliver
+Carry the newspaper
+Carry your own leash
+Take your toy
+Choose
+Which one
+Pick one
+Left hand or right hand
+Which hand
+Shell game
+Find the cup
+Puzzle
+Do your puzzle
+Ring the bell for food
+Paint
+Paint a picture
+Skateboarding
+Ride the skateboard
+Surf
+Surfing
+Ride the bike
+Ride in the basket
+Play the drum
+Play the guitar
+Bowling
+Knock over the pins
+Basketball
+Shoot hoops
+Slam dunk
+Dunk
+Put the ball in the hoop
+Golf
+Play dead bang
+Shoot the bad guy
+Stick em up
+Hands up
+Put your paws up
+Raise the roof
+Paws together
+Clap
+Clap your paws
+Applause
+Give me ten
+Down low
+Too slow
+Paw bump
+Bump
+Cheers
+Toast
+Ring the cowbell
+Count to five
+Do math
+What's two plus two
+Speak for your supper
+Ask for it
+Say please first
+Polite sit
+Sit for your food
+Wait for the treat
+Hold the treat on your nose
+Treat on nose
+Flip the treat
+Catch it off your nose
+Leave it on the floor
+Watch the treat
+Hold your breath
+Sit in a box
+Get in the box
+Get in the basket
+Basket
+Get on the box
+Get in the laundry basket
+Stay in the box
+Four paws in
+Two paws up
+Back feet up
+Back paws on the box
+Back up the wall
+Handstand on the wall
+Wall
+Paws on the wall
+Lean on the wall
+Rest
+At ease
+Calm
+Breathe
+Easy boy
+Easy girl
+Settle settle
+Down settle
+Relax on your mat
+Chin down
+Sad dog
+Look sad
+Pout
+Puppy eyes
+Puppy dog eyes
+Wink
+Blink
+Raise your paw
+Lift your paw
+Lift your leg
+Other leg
+Back leg
+Paw up
+High
+Higher
+Up high
+Ten
+Fives
+Wave hello
+Wave bye bye
+Say goodbye
+Kiss goodnight
+Night night kisses
+Say goodnight
+Go to bed now
+Lights out

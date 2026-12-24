@@ -36,3 +36,215 @@ hotteok
 tteokguk
 sundae
 dalgona
+
+[add]
+Naengmyeon
+Mul naengmyeon
+Bibim naengmyeon
+Hamheung naengmyeon
+Pyongyang naengmyeon
+Galbi
+Dak galbi|dakgalbi
+Samgyeopsal
+Moksal
+Hangjeongsal
+Galmaegisal
+Chadolbaegi
+Deungsim
+Anchangsal
+LA galbi
+Dwaeji bulgogi
+Jeyuk bokkeum
+Ojingeo bokkeum
+Nakji bokkeum
+Jjukkumi bokkeum
+Makchang
+Daechang
+Yeomtong
+Dakbal
+Chimaek
+Budae jjigae
+Sundubu jjigae
+Dongtae jjigae
+Altang
+Haemul pajeon
+Buchujeon
+Hobak jeon
+Saengseon jeon
+Gul jeon
+Dongeurang ttaeng
+Yachae jeon
+Nokdu jeon
+Yangnyeom gejang
+Ganjang gejang
+Ganjang saeu
+Myeongnan jeot
+Ojingeo jeot
+Saeu jeot
+Eoriguljeot
+Gul bossam
+Patbingsu
+Injeolmi bingsu
+Mango bingsu
+Nurungji
+Boribap
+Japgokbap
+Kongnamul bap
+Hoedeopbap
+Albap
+Gun mandu
+Mul mandu
+Jjin mandu
+Wang mandu
+Gogi mandu
+Haemul jjim
+Dakdoritang
+Baeksuk
+Ori bulgogi
+Hanjeongsik
+Ramyeon
+Shin ramyun
+Jin ramen
+Neoguri
+Samyang ramen
+Cheese ramyeon
+Odeng|eomuk
+Eomuk tang
+Ppopgi
+Kkwabaegi
+Yugwa
+Misutgaru
+Makgeolli
+Soju
+Dongdongju
+Bokbunja ju
+Cheongju
+Yakju
+Gimbap
+Chamchi gimbap
+Kkoma gimbap
+Yubu chobap
+Mulhoe
+Saeu twigim
+Gochu twigim
+Gimmari
+Sundaeguk
+Sundae bokkeum
+Ttukbaegi bulgogi
+Haemul jeongol
+Mandu jeongol
+Miyeokguk
+Tteok manduguk
+Kongnamul guk
+Sigeumchi guk
+Muguk
+Sogogi muguk
+Kkori gomtang
+Gomtang
+Dogani tang
+Haemul sundubu
+Dakgangjeong
+Ganjang chicken
+Huraideu chicken
+Kongnamul muchim
+Sigeumchi namul
+Gosari namul
+Doraji namul
+Musaengchae
+Myeolchi bokkeum
+Eomuk bokkeum
+Gamja jorim
+Kongjaban
+Gim
+Gim jaban
+Oi sobagi
+Oi kimchi
+Sukju namul
+Gaji namul
+Hobak bokkeum
+Maneul jangajji
+Kkaennip jangajji
+Gochu jangajji
+Yangnyeom jang
+Gochugaru
+Makjang
+Japchae bap
+Ganjjajang
+Jjajangbap
+Yusanseul
+Palbochae
+Nanjawanseu
+Ojingeo sundae
+Abai sundae
+Chapssal sundae
+Gyeongju bread|gyeongju ppang
+Hwangnam ppang
+Ssiat hotteok
+Mozzarella corn dog
+Gamja hot dog
+Jeju black pork|heuk dwaeji
+Okdom gui
+Galchi jorim
+Galchi gui
+Godeungeo gui
+Godeungeo jorim
+Jogi gui
+Samchi gui
+Gulbi
+Hwangtae
+Dongtae
+Nakji jjim
+Muneo sukhoe
+Gaebul
+Haesam
+Yukhoe bibimbap
+Ganjang gyeran bap
+Kimchi bibimbap
+Bibimmyeon
+Ramyeon tteokbokki
+Gireum tteokbokki
+Jjajang tteokbokki
+Carbonara tteokbokki
+Cream tteokbokki
+Kimchi jeon
+Dak kalguksu
+Bajirak kalguksu
+Kongguksu
+Kimchi mari guksu
+Bibim mandu
+Yachae gimbap
+Samgak kimbap
+Galbi tang
+Ttaro gukbap
+Sogogi gukbap
+Kongnamul gukbap
+Seonji haejangguk
+Ppyeo haejangguk
+Dak bokkeum
+Dakgui
+Saengseon gui
+Jangeo gui
+Hongeo
+Hongeo samhap
+Samhap
+Mayak gyeran
+Mayak eggs
+Gyeran bap
+Dalgyal ppang
+Twigim set
+Yakbap
+Omija
+Maesil
+Hallabong
+Chamoe
+Korean pear|nashi
+Goguma
+Kkaennip
+Minari
+Ssukgat
+Doraji
+Deodeok
+Gosari
+Chwinamul
+Dallae
+Naengi

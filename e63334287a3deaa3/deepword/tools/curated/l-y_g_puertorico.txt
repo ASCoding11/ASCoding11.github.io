@@ -44,3 +44,345 @@ Orocovis
 Hormigueros
 San German
 Barranquitas
+
+[add]
+Rio Piedras|río piedras
+Hato Rey
+Condado
+Isla Verde
+Ocean Park
+Miramar
+Puerta de Tierra
+La Perla
+Cupey
+Caimito
+Villa Palmeras
+Barrio Obrero
+Punta Las Marias
+Puerto Nuevo
+Caparra Heights
+Monacillo|monacillos
+Sabana Llana
+Tortugo
+Quebrada Arenas
+Gobernador Pinero
+El Senorial
+Country Club
+Villa Fontana
+Villa Carolina
+Valle Arriba Heights
+Loiza Valley
+Parque Escorial
+Garden Hills
+Torrimar
+Villa Caparra
+Santa Rosa
+Frailes
+Camarones
+Pueblo Viejo
+Sonadora
+Hato Nuevo
+Guaraguao
+Santa Juanita
+Rexville
+Sierra Bayamon
+Royal Town
+Lomas Verdes
+Juan Sanchez
+Hato Tejas
+Cerro Gordo
+Dajaos
+Minillas
+Santa Olaya
+Covadonga
+Media Luna
+Dorado del Mar
+Higuillar
+Maguayo
+Mameyal
+Espinosa
+Ciudad Jardin
+Sabana Abajo
+Cangrejo Arriba
+Hoyo Mulas
+Martin Gonzalez
+Barrazas
+Trujillo Bajo
+Canovanillas
+Carruzos
+Pinones|piñones
+Mameyes
+Rio Mar
+Mata de Platano
+Juan Martin
+Pitahaya
+Fortuna
+Las Croabas
+Sardinera
+Quebrada Fajardo
+Demajagua
+Quebrada Vueltas
+Machos
+Chupacallos
+Quebrada Seca
+Guayacan
+Palmas del Mar
+Candelero Abajo
+Mabu
+Mariana
+Tejas
+Dewey
+Flamenco
+Puerto Ferro
+Puerto Diablo
+Punta Arenas
+Llave
+Mosquito
+Borinquen
+Canabon
+Beatriz
+Turabo
+Tomas de Castro
+Rio Canas
+San Salvador
+Villa del Rey
+Bairoa Park
+Toita
+Jajome
+Guavate
+Pedro Avila
+Lapa
+Montellano
+Carite
+Pozo Hondo
+Machete
+Algarrobo
+Guamani
+Aguirre
+Rio Jueyes
+Descalabrado
+Boca Velazquez
+Felicia
+Paso Seco
+Santa Catalina
+Pulguillas
+Cuyon
+Hayales
+San Ildefonso
+Amuelas
+Collores
+Callabo
+Tijeras
+Emajagual
+Encarnacion
+Rucio
+Jaguas
+Quebrada Ceiba
+Magas
+Jagua Tuna
+Macana
+Barrero
+Consejo
+Barinas
+Diego Hernandez
+Susua Baja
+Rancheras
+Almacigo
+Duey
+Rubias
+Sierra Alta
+Ensenada
+Carenero
+Montalva
+Cano
+Maresua
+Cain Alto
+Hoconuco
+Tuna
+Helechal
+Palo Hincado
+Barrancas
+Achiote
+Cedro
+Guadiana
+Palos Blancos
+Dos Bocas
+Cuchillas
+Pugnado Afuera
+Yeguada
+Almirante Sur
+Almirante Norte
+Cabo Caribe
+Coto Sur
+Boquillas
+Bajura Adentro
+Florida Afuera
+Palmas Altas
+Cantera
+Pozas
+Fronton
+Cordillera
+Torrecillas
+Unibon
+Perchas
+Patron
+Damian Abajo
+Botijas
+Gato
+Bauta Abajo
+Islote
+Factor
+Hato Arriba
+Hato Abajo
+Hato Viejo
+Santana
+Tanama
+Dominguito
+Domingo Ruiz
+Arrozal
+Miraflores
+Cambalache
+Bayaney
+Capaez
+Campo Alegre
+Pajuil
+Puente
+Membrillo
+Abra Honda
+Cibao
+Zanja
+Terranova
+Guajataca
+Charcas
+Pepino
+Hoya Mala
+Guatemala
+Calabazas
+Culebrinas
+Piedras Blancas
+Altozano
+Voladoras
+Capa
+Rocha
+Naranjo
+Guaniquilla
+Espinar
+Asomante
+Mal Paso|malpaso
+Jaguey
+Caguabo
+Ovejas
+Pinales
+Quebrada Larga
+Camaseyes
+Ceiba Baja
+Arenales
+Palmar
+Victoria
+Montana
+Corrales
+Caimital Alto
+Caimital Bajo
+Bajura
+Guerrero
+Arenales Altos
+Llanadas
+Planas
+Guayabos
+Puntas
+Calvache
+Atalaya
+Sabalos
+Miradero
+Quemado
+Guanajibo
+Rosario
+Bateyes
+Leguisamo
+Juan Alonso
+Limon
+Montoso
+Naranjales
+Quebrada Grande
+Rio Hondo
+Malezas
+Sabanetas
+Pedernales
+Llanos Costa
+Llanos Tuna
+Combate
+Joyuda
+Playa Santa
+Lajas Arriba
+Plata
+Sabana Yeguas
+Costa
+Caguana
+Angeles
+Salto Abajo
+Vivi
+Caonillas
+Coabey
+Zamas
+Veguitas
+Saliente
+Ancones
+Playa de Ponce
+La Rambla
+Villa Grillasca
+Los Caobos
+Glenview
+Machuelo
+Canas
+Bucana
+Magueyes
+Marueno
+Portugues
+Quebrada Limon
+Real
+San Anton
+Tibes
+Anon
+Maraguez
+Monte Llano
+Cerrillos
+Punta Diamante
+Guilarte
+Castaner
+Rio Abajo
+Rio Arriba
+Ramey
+Punta Borinquen
+Pantano
+Pueblo Nuevo
+Barrio Nuevo
+Nuevo
+Palo Alto
+Mameyes Arriba
+Guzman Abajo
+Guzman Arriba
+Jimenez
+Cienaga Alta
+Cienaga Baja
+Zarzal
+Chorrera
+Farallon
+Sumido
+Monte Santo
+Villa Prades
+Santa Teresita
+Villa Nevarez
+Los Paseos
+Montehiedra
+Altamesa
+Caparra Terrace
+San Patricio
+Viejo San Juan
+Floral Park
+Park Gardens
+Summit Hills
+University Gardens
+Villa Andalucia
+Bayamon Gardens
+Guaynabo City
+Ponce Playa
