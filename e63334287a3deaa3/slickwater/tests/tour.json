@@ -597,6 +597,8 @@
 {"area": "eastside", "name": "The folded glass corner, 23rd and Lexington", "at": [1062, 1.7, 1748, 235, 22]},
 {"area": "eastside", "name": "Park Avenue South from 32nd Street", "at": [887, 1.7, 1048, 165, 10]},
 {"area": "eastside", "name": "Madison Avenue from 27th Street", "at": [731, 1.7, 1440, 15, 10]},
+{"area": "eastside", "name": "Third Avenue at 34th, the two white towers", "at": [1160, 60, 960, 50, 0]},
+{"area": "eastside", "name": "The hospital on First Avenue", "at": [1645, 1.7, 1070, 100, 12]},
 {"area": "eastside", "name": "29th Street west of Park Avenue South", "at": [870, 1.7, 1277, 275, 8]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

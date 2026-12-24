@@ -213,6 +213,7 @@
       city/landmarks/eastsidetowers
       city/landmarks/eastsidelofts
       city/landmarks/eastside-own
+      city/landmarks/eastsidedoors
       city/landmarks/mideast-corners
       city/landmarks/walls`,
 
