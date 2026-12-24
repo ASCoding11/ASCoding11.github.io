@@ -239,7 +239,7 @@
     radar(dt);
     // crosshair opens with spread, hides when aiming
     const g = 5 + (W.spread || 0.03) * 520; el.cross.style.opacity = P.aimK > 0.5 || P.sprintK > 0.6 || W.reloading || W.busy || !P.alive ? 0 : 0.85;
-    const ad = P.aimK > 0.6 && !W.reloading && P.alive && !W.scope ? 1 : 0; if (last.ad !== ad) { last.ad = ad; document.getElementById('ads').style.opacity = ad; }
+    const ad = P.aimK > 0.6 && !W.reloading && P.alive && !W.scope ? 1 : 0; if (last.ad !== ad) { last.ad = ad; const e = document.getElementById('ads'); e.style.opacity = ad; e.classList.toggle('line', !!W.line); }
     // the scope: the mask and reticle fade in as the eye reaches it; under it, how to steady it and how much breath is left
     const zk = Math.round(MO.smoother((W.scopeK - 0.25) / 0.6) * 50) / 50; if (last.zk !== zk) { last.zk = zk; el.scope.style.opacity = zk; el['t-steady'].classList.toggle('show', zk > 0.5); }
     if (zk > 0) { const hint = W.gasping ? MO.T('Catch your breath') : W.holding ? '' : MO.touch ? MO.T('Hold Steady to hold your breath') : MO.T('Hold {k} to hold your breath', { k: MO.settings.keys === 'mac' ? 'Control' : 'Shift' });
