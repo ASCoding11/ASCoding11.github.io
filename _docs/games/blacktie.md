@@ -31,7 +31,7 @@ her; lost twice, the mission is over) but never hurt; the men after her are `bra
 reason to think about you. `m.own` (way, times caught and lost, book, who is down) is all a checkpoint keeps.
 `tests/door-check.js` plays both ways with the controls only (`tests/door-bot.js`).
 In its last stand, while Nora opens the lock, a man with a lamp comes twice to signal to Halcyon's boat (`LAMPS`,
-`lampMan()`): stop him in time (`SIGNAL`: 8 s on Normal) and nothing comes of it; let him finish and three men land, two
+`lampMan()`): stop him in time (`SIGNAL`: 7 s on Normal) and nothing comes of it; let him finish and three men land, two
 who shoot at you (one on Easy, one more after a second signal) and one for Nora, and whoever takes her must be stopped within 18 s
 instead of 48 (`SHORT`), with no second chance. Never an instant defeat: whoever stays beside her all the time can still win. A man who has
 given up on her does not call her out again for 20 s, so the lock can't be held up for ever.
@@ -470,7 +470,8 @@ busiest views draw about 140 calls and 300k triangles, the middle one of each mi
 there: every kind of scenery is one mesh for the whole map, of which only the 32 m pieces in the picture are drawn
 (`B.low` in `build.js`; pieces that don't lie side by side go out as one multi-draw, which counts as one call though
 the graphics driver still handles each), small things are built from plainer shapes (`B.lite`: fewer sides, no backs
-nobody sees), rocks are a step coarser and people change to their simpler bodies sooner, a pickup is one mesh and
+nobody sees), rocks are a step coarser, people change to their simpler bodies sooner and of a crowd only the nearest two
+are drawn in full (`full` in `RP.QUALITY`; five on Medium, all on High), a pickup is one mesh and
 its ring one pass (`items.js`), guns and pickups have one-mesh far versions (`RP.farMesh` in `core.js`, a box per
 part for the farthest guns), cars and boats plain far shapes (`C.far` in `cars.js`), and what is small is hidden
 past the draw range. Low may change only shapes: never how many random numbers a builder uses up, nor where anything
