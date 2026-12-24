@@ -9,6 +9,10 @@
   var TIME = { loud: 50, clever: 62, quiet: 75 }, RIDE = { loud: ['truck', 'rubbishTruck', '#4f7a4a'], clever: ['armour', 'armouredVan', '#6f7680'], quiet: ['cab', 'taxi', '#e8b420'] }, HOUR = { loud: 12, clever: 10.5, quiet: 4 };
   function mem() { var s = RP.part('story', { flags: {} }); return s.stones || (s.stones = { plan: null, friend: null }); }
   function sp(n, f, r) { return K.spot('jewel.' + n, J, f, r); }
+  // the vault: shut, with Pike and the best case inside, until he's let out. He stands to the side, out of the way of the stones
+  (K.more.jewel || (K.more.jewel = {})).inside = [-0.1, 0, 18.7, Math.PI];
+  function vault(mm) { K.doors('jewel', { safe: mm.freed ? false : 'Locked' }); }
+  function wide() { var r = RP.Rooms && RP.Rooms.all && RP.Rooms.all.jewel, d = r && r.parts && r.parts.safe; if (d && d.open) d.open(1, RP.G.player.pos); }
   function front() { return K.curb({ x: K.at(J).x - 30, z: K.at(J).z }); }
   function ride(mm, at) { var r = RIDE[mm.plan], better = mm.friend === 'odell' && mm.plan !== 'loud'; return K.car(mm, better ? 'odells' : r[0], better ? 'coupe' : r[1], at || front(), better ? '#3b3f46' : r[2]); }
   // the steps of the Public Library, at the lion on their south side (js/city/landmarks/midtown.js): somebody who sits there, z metres along them. js/spots.js seats the crowd farther along
@@ -53,25 +57,25 @@
 
       { id: 'grab', text: 'Take what you can. Leave when you like', sub: 'The loan is $58,000. The back of the shop is worth the most.', at: function () { return sp('door', 0, 5); }, checkpoint: true,
         enter: function (mm) {
-          out(mm); T.hush(); mm.take = 0; mm.n = 0; mm.gone = false; mm.caseless = 0; mm.time = mm.full = TIME[mm.plan] + (mm.friend === 'fenn' ? 25 : 0) + mm.extra; mm.pikeAt = mm.full * 0.55; K.be('mara', sp('in', 1, 5)); ride(mm); if (mm.retry || mm.plan !== 'loud') K.put(ride(mm), front()); T.as.jonah = ride(mm);
+          out(mm); T.hush(); mm.take = 0; mm.n = 0; mm.gone = false; mm.caseless = 0; mm.time = mm.full = TIME[mm.plan] + (mm.friend === 'fenn' ? 25 : 0) + mm.extra; mm.pikeAt = mm.full * 0.75; if (mm.retry && RP.Clock) RP.Clock.set(HOUR[mm.plan]); K.be('mara', sp('in', 1, 5)); ride(mm); if (mm.retry || mm.plan !== 'loud') K.put(ride(mm), front()); T.as.jonah = ride(mm);
           if (mm.friend === 'dov' || mm.plan === 'clever') K.person(mm, 'dov', sp('dov', 2, 7));
           CASES.forEach(function (c) { K.use(mm, 'case' + c[0], sp('case.' + c[0], c[3], 6), 'Open the case', c[2], function () {
             if (!c[4]) { if (mm.friend === 'dov') { K.bark('fake'); return; } mm.take += Math.round(c[1] * 0.4); } else mm.take += Math.round(c[1] * (mm.friend === 'dov' ? 1.35 : 1)); mm.n++; RP.emit('take', mm.take);
             if (mm.n === 1) K.bark('first'); if (mm.take >= LOAN && !mm.rich) { mm.rich = true; K.bark('enough'); } else if (mm.take > LOAN * 1.35) K.bark('more');
-          }); });
+          }, c[0] === 'h' ? function () { return !!mm.freed; } : undefined); });
           K.use(mm, 'leave', sp('door', 0, 5), 'Go', 0, function () { mm.gone = true; }, function () { return mm.n > 0; });
         },
         check: function (mm, dt) {
-          mm.time -= dt; K.meter('$' + mm.take.toLocaleString('en-US'), Math.max(0, mm.time / mm.full), mm.time < 15);
+          vault(mm); mm.time -= dt; K.meter('$' + mm.take.toLocaleString('en-US'), Math.max(0, mm.time / mm.full), mm.time < 15);
           if (mm.time < mm.pikeAt && !mm.pikeUp) { mm.pikeUp = true; K.say(mm, 'pike', { do: DO }); }
-          if (mm.freeing && !mm.freed && !mm.vault) { mm.vault = true; K.use(mm, 'vault', sp('vault', 19, 7), 'Open the vault', 4, function () { mm.freed = true; T.set('freed'); mm.take += 15000; K.say(mm, 'opened'); }); }
+          if (mm.freeing && !mm.freed && !mm.vault) { mm.vault = true; K.person(mm, 'pike', sp('inside', 21, 7)); K.use(mm, 'vault', sp('vault', 19, 7), 'Open the vault', 4, function () { mm.freed = true; vault(mm); wide(); T.set('freed'); mm.take += 15000; K.say(mm, 'opened'); }); }
           if (mm.time < 14) K.bark('late'); if (mm.time <= 0 && !mm.loud2) { mm.loud2 = true; K.wanted({ level: 2, clothes: 'coat' }); for (var i = 0; i < 2; i++) K.guard(mm, 'cop' + i, sp('street' + i, -6 + i * 12, 3)); }
           return mm.gone;
         } },
 
       { id: 'out', text: 'Get clear', at: null, checkpoint: true,
         enter: function (mm) {
-          CASES.forEach(function (c) { K.unuse(mm, 'case' + c[0]); }); K.unuse(mm, 'leave'); K.unuse(mm, 'vault'); K.meter(null); out(mm); T.hush(); var v = ride(mm); if (mm.retry) { K.put(v, front()); mm.take = mm.take || LOAN; } K.be('jonah'); K.sit(v); T.as.mara = v; v.car = v; if (mm.plan === 'clever' || mm.friend === 'dov') T.as.dov = v; K.say(mm, 'out');
+          CASES.forEach(function (c) { K.unuse(mm, 'case' + c[0]); }); K.unuse(mm, 'leave'); K.unuse(mm, 'vault'); K.meter(null); out(mm); T.hush(); var v = ride(mm); if (mm.retry) { if (RP.Clock) RP.Clock.set(HOUR[mm.plan]); K.put(v, front()); mm.take = mm.take || LOAN; } K.be('jonah'); K.sit(v); T.as.mara = v; v.car = v; if (mm.plan === 'clever' || mm.friend === 'dov') T.as.dov = v; K.say(mm, 'out');
           var car = { kind: mm.cars.odells ? 'coupe' : mm.plan === 'loud' ? 'truck' : 'van', color: '#808080' }, lv = mm.plan === 'loud' ? 2 : mm.loud2 ? 2 : mm.plan === 'clever' && !mm.freed ? 1 : 0; if (lv) K.wanted({ level: lv, car: car }); mm.clear = 0;
         },
         check: function (mm, dt) { if (mm.said.out && K.heat() === 0) K.fill(mm, dt, 14, mm.said.road ? 'road2' : 'road'); mm.clear = K.heat() === 0 && K.to(J) > CLEAR && K.car0() ? mm.clear + dt : 0; return mm.clear > 1.5 && !T.busy(1); } },

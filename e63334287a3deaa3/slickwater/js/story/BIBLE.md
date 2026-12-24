@@ -311,7 +311,7 @@ No clock. The taxi and the truck go to Odell's lock-up under the viaduct, the va
 
 **The rule of the job: grab, or go.** Every case is worth more and takes longer the deeper you go. The noise outside builds. Nobody tells you when to stop.
 
-**What breaks:** Pike locks himself in the vault with the real stones. He then gets stuck, and asks you, through the door, to let him out. (Let him out: +$15,000 and he won't talk. Leave him: the fire service gets him out, and he does.)
+**What breaks:** Pike locks himself in the vault with the real stones. He then gets stuck, and asks you, through the door, to let him out. (Let him out: the vault opens, with the best case of all in it, +$15,000, and he won't talk. Leave him: the fire service gets him out, and he does.)
 
 **Out:** 47th to the river, or down into the crowds of Times Square on foot, out of clothes that everybody's looking for.
 
