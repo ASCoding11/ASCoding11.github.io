@@ -149,9 +149,10 @@
   function marks() { return Object.keys(K.all).map(function (k) { return K.all[k]; }).filter(function (o) { return o.map !== false && K.where(o); }); }
   // the buttons that show one kind of place alone; the nearest few come into the picture, and on a wide screen they are listed
   function chips() {
-    var b = $('mapShow'), p; if (!b.firstChild) At.SHOW.forEach(function (q) { var e = document.createElement('button'); e.onclick = function () { At.load().then(function () { At.only = At.only === q ? null : q; RP.Audio.ui('tick'); pick = null; say(); chips(); list(); if (At.only) glide(7, near); ask(); }, function () {}); }; b.appendChild(e); });
+    var b = $('mapShow'), p; if (!b.firstChild) At.SHOW.forEach(function (q) { var e = document.createElement('button'); e.onclick = function () { alone(At.only === q ? null : q); }; b.appendChild(e); });
     At.SHOW.forEach(function (q, i) { var e = b.children[i]; e.innerHTML = RP.Icons.svg(q[1]) + '<span></span>'; e.lastChild.textContent = t(q[0]); e.setAttribute('aria-pressed', At.only === q); });
   }
+  function alone(q) { At.load().then(function () { At.only = q; RP.Audio.ui('tick'); clearFind(); pick = null; say(); chips(); list(); var e = q && $('mapShow').children[At.SHOW.indexOf(q)]; if (e) e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (q) glide(7, near); ask(); }, function () {}); }
   function near() {
     var p = you(), L = At.shown(p.x, p.z).slice(0, 4), side = w > 760 ? 330 * ui() : 0, top = side ? 0 : $('mapShow').getBoundingClientRect().bottom, dx = 60, dz = 60; if (h <= 480) { side = 0; top = $('mapShow').getBoundingClientRect().bottom; } if (!L.length) return; L.forEach(function (o) { dx = Math.max(dx, Math.abs(o.x - p.x)); dz = Math.max(dz, Math.abs(o.z - p.z)); });
     view.x = p.x; view.z = p.z; view.s = Math.min(1.6, (w - side - 90) / 2 / dx, (h - top - 90) / 2 / dz); limits(); view.x = p.x - side / 2 / view.s; view.z = p.z - top / 2 / view.s; limits();
@@ -211,16 +212,17 @@
   }
   function light() { Array.prototype.forEach.call($('mapFound').querySelectorAll('.pl'), function (b, i) { b.classList.toggle('on', i === sel); if (i === sel) b.scrollIntoView({ block: 'nearest' }); }); }
   function take(i) { var o = found[i]; if (!o) return; clearFind(); $('mapFind').blur(); choose(o, true, o.sort === 'n' ? 0.55 : o.sort === 'a' ? Math.max(view.s, 0.7) : 1.7); }
-  // a controller: the stick moves the map under the ring, A takes what is in it, X lists the known places, Y is back to you, B goes one step back.
+  // a controller: the stick moves the map under the ring, A takes what is in it, X lists the known places, Y is back to you, LB and RB go through the kinds of place, B goes one step back.
   // js/menu.js asks here first; true: that was it
   Mp.pad = function (b) {
     var here = $('map').classList.contains('finding'), way = $('mapWay');
     if (b === 'a') { if (here && found.length) take(Math.max(0, sel)); else if (Mp.aim) Mp.press(); else return false; Mp.aim = false; if (pick && !way.hidden && !way.disabled) way.focus(); ask(); return true; }
-    if (b === 'b') { if (here) clearFind(); else if (pick) { pick = null; list(); say(); } else return false; ask(); return true; }
+    if (b === 'b') { if (here) clearFind(); else if (pick) { pick = null; list(); say(); } else if (At.only) alone(null); else return false; ask(); return true; }
+    if (b === 'lb' || b === 'rb') { var S = At.SHOW, n = S.length + 1, j = (S.indexOf(At.only) + 1 + (b === 'rb' ? 1 : n - 1)) % n; alone(S[j - 1] || null); return true; }   // (round, with 'everything' between the last and the first)
     if (b === 'x') { if (here) clearFind(); else { browse = true; look(); } return true; } if (b === 'y') { clearFind(); glide(7, Mp.centre); return true; }
     Mp.aim = false; ask(); if (!here || !found.length) return false; if (b === 'u' || b === 'd') { sel = (sel + (b === 'd' ? 1 : found.length - 1)) % found.length; light(); } return true;
   };
-  function help() { $('mapPad').innerHTML = [[0, 'Choose'], [2, 'Known places'], [3, 'Back to you'], [1, 'Close']].map(function (q) { return '<span><kbd>' + RP.In.padName(q[0]) + '</kbd>' + t(q[1]) + '</span>'; }).join(''); }
+  function help() { $('mapPad').innerHTML = [[0, 'Choose'], [5, 'One kind'], [2, 'Known places'], [3, 'Back to you'], [1, 'Close']].map(function (q) { return '<span><kbd>' + (q[0] === 5 ? RP.In.padName(4) + ' ' : '') + RP.In.padName(q[0]) + '</kbd>' + t(q[1]) + '</span>'; }).join(''); }
   Mp.press = function () { hit(w / 2 + (w > 760 ? 165 * ui() : 0), h / 2); };
 
   function draw() {

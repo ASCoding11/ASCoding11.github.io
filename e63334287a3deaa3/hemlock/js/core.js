@@ -230,7 +230,7 @@
   // The page that runs the bots (the host's) decides all of it, so an older page in the room sees nothing out of the way.
   HK.LEVELS = {
     easy: { hit: 0.5, again: 1.6, leave: 35, brawl: [0, 3.5] },
-    normal: { hit: 0.45, again: 1.8, leave: 45, brawl: [0, 4], fair: 130 },
+    normal: { hit: 0.5, again: 1.6, leave: 40, brawl: [0, 4], fair: 100 },
     hard: { hit: 1, again: 0.3, leave: 0, brawl: [5.5, 20] }
   };
   // the level a set of bots was drawn from, by their skill (for a page that takes the bots over: net.js)

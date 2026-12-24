@@ -731,10 +731,10 @@
     function clock(t) { t = Math.floor(t); return Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + t % 60; }
     function words() {                                  // the list, told to a thief or to a guard
       var thief = side === 'thief'; card.className = 'list ' + side; say($('cardT'), thief ? 'Steal these 3 paintings' : 'Protect these 3 paintings'); say($('cardS'), thief ? 'Swap each one for a fake you paint yourself. Act like a visitor.' : rules.thieves === 1 ? 'One of the visitors is a thief. Catch them.' : 'Two of the visitors are thieves. 3 arrests for both: one mistake at most.'); say($('go'), 'Play'); say($('other'), 'Other paintings'); say($('looks'), thief ? 'Change character' : 'Change uniform');
-      sides[0].setAttribute('aria-pressed', thief); sides[1].setAttribute('aria-pressed', !thief); steps(); today(true);
+      sides[0].setAttribute('aria-pressed', thief); sides[1].setAttribute('aria-pressed', !thief); steps(); today(true); fits();
     }
     function today(on) { var t = $('twist'); t.hidden = !on || !twist; if (twist) t.textContent = twist.line(); }
-    function openList() { open(); words(); fill(false); $('go').focus({ preventScroll: true }); }
+    function openList() { open(); words(); fill(false); fits(); $('go').focus({ preventScroll: true }); }
     sides.forEach(function (b, i) { b.addEventListener('click', function () { WP.sound.play('tap'); var was = side, far = rules.far; side = i ? 'guard' : 'thief'; if (was !== side) { lvl = saved[side + 'At']; rules = LEVELS[side][lvl]; } if (job.state === 'list') { if (!far !== !rules.far) list(); else { words(); prepare(); } } }); });
     function best(key) { var v = parseFloat(stored(key)); return v > 0 && isFinite(v) ? v : 0; }        // a damaged time counts as none
     var ending = null;                                  // says how it ended, again, when the language changes
@@ -749,6 +749,11 @@
     }
     $('go').addEventListener('click', function () { WP.sound.play('tap'); if (job.state === 'list') start(); else { if (opened) level(lvl + 1); opened = false; list(); } });
     $('other').addEventListener('click', function () { WP.sound.play('tap'); if (job.state === 'list') { list(); return; } list(true); start(); });
+    // the rules on a phone's start card can always be read above Play, which stays in view: when they don't fit, the pictures get flatter (wp.css, .snug, upright only), and if that is not enough only the headings stay (.tight)
+    var cardFoot = card.querySelector('footer'), sized = 0;
+    function cutOff() { var h = card.querySelector('.how.' + side); return !!h && h.offsetHeight > 0 && h.getBoundingClientRect().bottom + card.scrollTop + cardFoot.parentNode.scrollTop > cardFoot.getBoundingClientRect().top + 1; }
+    function fits() { sized = 0; if (!cardFoot) return; card.classList.remove('snug', 'tight'); if ((window.innerWidth > 760 && window.innerHeight > 520) || !card.classList.contains('list')) return; if (cutOff()) card.classList.add('snug'); if (cutOff()) card.classList.add('tight'); }
+    if (window.ResizeObserver) { var watchCard = new ResizeObserver(function () { if (!sized) sized = requestAnimationFrame(fits); }); [card].concat(Array.prototype.slice.call(cardFoot.parentNode.children)).forEach(function (e) { watchCard.observe(e); }); }
     $('browse').addEventListener('click', wander);
     var mutes = document.querySelectorAll('[data-mute]'); function muted() { Array.prototype.forEach.call(mutes, function (m) { say(m, WP.sound.mute() ? 'Sound off' : 'Sound on'); m.setAttribute('aria-pressed', WP.sound.mute() ? 'false' : 'true'); }); }
     Array.prototype.forEach.call(mutes, function (m) { m.addEventListener('click', function () { WP.sound.mute(!WP.sound.mute()); muted(); WP.sound.play('tap'); }); }); muted();

@@ -61,7 +61,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '11', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '12', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -371,9 +371,9 @@
         .replace('#include <lights_physical_pars_fragment>', OWNLIT)
         // (small copies of the picture lose the thin strands: they are given back some of their width with distance)
         .replace('#include <map_fragment>', 'vec4 hs = texture2D(map, vMapUv); vec2 hd = fwidth(vMapUv) * vec2(1024.0, 512.0); float hl = clamp(0.5 * log2(max(dot(hd, hd) * 0.5, 1.0)), 0.0, 5.0); hs.a *= 1.0 + hl * 0.32; float hk = hs.r * 1.25 + 0.25; float pale = smoothstep(0.12, 0.45, dot(diffuseColor.rgb, vec3(0.333))); diffuseColor.rgb *= mix(hk * (0.60 + 0.46 * vMat.x) * (0.9 + 0.35 * vMat.z), 0.34 + 0.34 * hs.r + 0.16 * vMat.x, pale) * (0.94 + 0.12 * vMat.y); diffuseColor.a = hs.a;'
-          // a tuft of short hair is a few pixels wide: its strands run together into one leaf. So it is parted into streaks two or three pixels wide, each as long and as light as chance has it
+          // (and black hair is no hole: a breath of the sky on every other strand.) A tuft of short hair is a few pixels wide: its strands run together into one leaf. So it is parted into streaks two or three pixels wide, each as long and as light as chance has it
           + ' { float cu = vMapUv.x * 16.0, pw = 1.0 / max(length(vec2(dFdx(cu), dFdy(cu))), 1e-4), ns = exp2(clamp(floor(log2(pw * 0.42)), 0.0, 4.0)), id = floor(fract(cu) * ns) + floor(vMat.y * 977.0) * 17.0; vec2 rn = fract(sin(vec2(id, id + 41.3) * 12.9898) * 43758.5453);'
-          + ' float few = smoothstep(1.0, 3.0, ns); diffuseColor.a *= 1.0 - few * (1.0 - smoothstep(-0.02, 0.02, vMat.z - 0.16 * fract(rn.x * 5.3 + rn.y))); diffuseColor.a *= 1.0 - few * smoothstep(-0.06, 0.06, vMat.z - (0.38 + 0.66 * rn.x)); diffuseColor.rgb *= 1.0 + few * (rn.y - 0.5) * mix(0.75, 0.36, pale); } hairC = diffuseColor.rgb;')
+          + ' float few = smoothstep(1.0, 3.0, ns); diffuseColor.a *= 1.0 - few * (1.0 - smoothstep(-0.02, 0.02, vMat.z - 0.16 * fract(rn.x * 5.3 + rn.y))); diffuseColor.a *= 1.0 - few * smoothstep(-0.06, 0.06, vMat.z - mix(0.38 + 0.66 * rn.x, 0.80 + 0.24 * rn.x, step(vMat.w, 0.75))); diffuseColor.rgb *= 1.0 + few * (rn.y - 0.5) * mix(0.75, 0.36, pale); diffuseColor.rgb += vec3(0.0085, 0.0080, 0.0085) * (1.0 - pale) * hs.r * (0.35 + 1.3 * rn.y * few); } hairC = diffuseColor.rgb;')
         .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = dFdx(vViewPosition), py = dFdy(vViewPosition); vec3 t = px * dFdy(vMapUv.x) - py * dFdx(vMapUv.x); hairT = normalize(t + vec3(1e-9)); vec3 dn = (viewMatrix * vec4(0.0, -1.0, 0.0, 0.0)).xyz; dn -= normal * dot(dn, normal); float dl = length(dn); dn /= max(dl, 1e-4); hairT = normalize(hairT * (dot(hairT, dn) < 0.0 ? -1.0 : 1.0) * 0.45 + dn * smoothstep(0.1, 0.5, dl)); hairT = normalize(hairT + normal * ((vMat.y - 0.5) * 0.08 + (hs.r - 0.5) * 0.35)); }')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
     };
