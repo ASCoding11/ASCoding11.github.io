@@ -226,7 +226,7 @@
     shell: function (k) {
       var P = L.wound(HL), n = P.length / 2, H = L.highLine, i, j; k.prism(P, HY - 1.7, HY + 0.1, 'rail'); k.cap(P, HY, 'walk'); k.cap(P, HY - 1.7, 'rail', { down: true });
       for (i = 0; i + 1 < H.length; i++) { var a = H[i], b = H[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), m = Math.max(1, Math.round(l / 14)), yaw = Math.atan2(dx, dz); for (j = 0; j < m; j++) { var t = (j + 0.5) / m, w = a[2] + (b[2] - a[2]) * t - 0.8, x = a[0] + dx * t, z = a[1] + dz * t; [-1, 1].forEach(function (q) { k.box(x + Math.cos(yaw) * q * w, z - Math.sin(yaw) * q * w, 0.5, 0.5, 0, HY - 1.7, 'rail', { yaw: yaw, plain: true, top: null }); }); }
-        k.solids.push({ x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, hx: (a[2] + b[2]) / 2, hz: l / 2 + 1.5, y0: HY - 1.7, y1: HY, yaw: yaw, mat: 'stone' }); }
+        k.solids.push({ x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, hx: (a[2] + b[2]) / 2, hz: l / 2 + 1.5, y0: HY - 1.7, y1: HY, yaw: yaw, mat: 'stone', deck: true }); }
     }
   });
   (function () {
