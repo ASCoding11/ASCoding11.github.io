@@ -49,10 +49,10 @@ function half(v) {
 // the whole run, so they line up.
 // (a building that a hand-made one stands in for, D.cut, keeps its place in the list but gets no walls and no roof. A cut is one
 // building, { x, z: its tile from this one, b: its number }, or every building whose middle (bX, its footprint's) is in a circle, { x, z, r }, from this tile's middle)
-function gone(D, dx, dz, b, x, z) { for (var i = 0; i < D.cut.length; i++) { var c = D.cut[i]; if (c.b == null ? Math.hypot(c.x - x, c.z - z) < c.r : c.b === b && c.x === dx && c.z === dz) return true; } return false; }
+function gone(D, dx, dz, b, x, z) { for (var i = 0; i < D.cut.length; i++) { var c = D.cut[i]; if (c.b == null ? Math.hypot(c.x - x, c.z - z) < c.r : c.b === b && c.x === dx && c.z === dz) return c.gone ? 2 : 1; } return 0; }   // (2: nothing stands there now, it shades nobody)
 function skipped(t, D) {
   var S = null, b; if (!D.cut || !D.cut.length) return null;
-  for (b = 0; b < t.n_bI; b++) if (gone(D, 0, 0, b, t.bX[b * 2] * Q, t.bX[b * 2 + 1] * Q)) (S = S || {})[b] = 1;
+  for (b = 0; b < t.n_bI; b++) { var g = gone(D, 0, 0, b, t.bX[b * 2] * Q, t.bX[b * 2 + 1] * Q); if (g) (S = S || {})[b] = g; }
   return S;
 }
 // the roofs of what a hand-made one stands in for, so that it gets the same: eight numbers each: x, z of its middle, height, m2, what it is covered with, its colour (landmarks.js)
@@ -223,7 +223,7 @@ function heights(t, D) {
           p = s === 0 ? ax : s === 1 ? bx : cx; y0 = s === 0 ? az : s === 1 ? bz : cz; q = s === 0 ? bx : s === 1 ? cx : ax; y1 = s === 0 ? bz : s === 1 ? cz : az;
           if ((y0 <= z && y1 >= z) || (y1 <= z && y0 >= z)) { if (Math.abs(y1 - y0) < 1e-6) { lo = Math.min(lo, p, q); hi = Math.max(hi, p, q); } else { var w = p + (q - p) * (z - y0) / (y1 - y0); lo = Math.min(lo, w); hi = Math.max(hi, w); } }
         }
-        for (x = Math.max(0, Math.ceil(lo)), hi = Math.min(255, hi); x <= hi; x++) { if (out) { cut[z * 256 + x] = 1; L = L || new Uint16Array(65536); if (L[z * 256 + x] < y) L[z * 256 + x] = y; } else if (H[z * 256 + x] < y) { H[z * 256 + x] = y; own[z * 256 + x] = h + 1; } }
+        for (x = Math.max(0, Math.ceil(lo)), hi = Math.min(255, hi); x <= hi; x++) { if (out) { cut[z * 256 + x] = 1; if (out === 2) continue; L = L || new Uint16Array(65536); if (L[z * 256 + x] < y) L[z * 256 + x] = y; } else if (H[z * 256 + x] < y) { H[z * 256 + x] = y; own[z * 256 + x] = h + 1; } }
       }
     }
     rv += n; ri += m;
@@ -233,7 +233,7 @@ function heights(t, D) {
     for (r = V.getUint16(0, true); r > 0; r--) {
       out = D.cut && D.cut.length && gone(D, V.getInt8(o), V.getInt8(o + 1), V.getUint16(o + 2, true), V.getInt16(o + 4, true) / 8, V.getInt16(o + 6, true) / 8); y = V.getUint16(o + 8, true); n = V.getUint16(o + 10, true); o += 12;
       if (out && !cut) cut = new Uint8Array(65536); h = 32768 + from.length / 3; from.push(V.getInt8(o - 12), V.getInt8(o - 11), V.getUint16(o - 10, true));
-      for (; n > 0; n--, o += 3) for (j = O[o] * 256 + O[o + 1], x = j + O[o + 2]; j <= x; j++) { if (out) { cut[j] = 1; L = L || new Uint16Array(65536); if (L[j] < y) L[j] = y; } else if (H[j] < y) { H[j] = y; own[j] = h; } }
+      for (; n > 0; n--, o += 3) for (j = O[o] * 256 + O[o + 1], x = j + O[o + 2]; j <= x; j++) { if (out) { cut[j] = 1; if (out === 2) continue; L = L || new Uint16Array(65536); if (L[j] < y) L[j] = y; } else if (H[j] < y) { H[j] = y; own[j] = h; } }
     }
   }
   var F = new Uint16Array(65536); for (j = 0; j < 65536; j++) { y = L && L[j] > H[j] ? L[j] : H[j]; if (y) F[j] = half(y * Q); }
@@ -323,13 +323,14 @@ function relay(t, m) {
   });
 }
 // a roadway the City's map doesn't show, as something lies over it: the drive's southbound side by Carl Schurz Park is under the park's promenade, and here its lanes ran over the lawn.
-// The ground along the line becomes road [half its width, x, z, x, z ...]. Curbs come by themselves (seams)
+// The ground along the line becomes road [half its width (below nought: islands become road too), x, z, x, z ...]. Curbs come by themselves (seams)
 // First Avenue before the United Nations, 42nd to 47th: the map has the lid of the tunnel under it as lots and lawns; measured on aerial photos
-var STRIP = [[9.8, 1649.9, -118, 1650.2, -87, 1650.2, 128], [10.2, 1650.2, 127, 1651.4, 140, 1651.6, 188], [4.2, 1657.4, 187, 1658.6, 199],
+// Second Avenue between 36th and 37th: lots, islands and curbs of the tunnel's road, which runs below it
+var STRIP = [[-10.5, 1421.4, 645, 1421.4, 669.6], [9.8, 1649.9, -118, 1650.2, -87, 1650.2, 128], [10.2, 1650.2, 127, 1651.4, 140, 1651.6, 188], [4.2, 1657.4, 187, 1658.6, 199],
   [5, 2221.7, -3281, 2222, -3289.8, 2222.5, -3301.8, 2222.9, -3313.8, 2222.8, -3337.8, 2222.4, -3361.8, 2221.1, -3385.7, 2219, -3409.6, 2216.6, -3433.5, 2213.1, -3457.3, 2209.1, -3480.9, 2206.8, -3492.7, 2203.9, -3506.5, 2197.4, -3519.7, 2191.5, -3530.2, 2185.7, -3540.7]];
 function strip(t, x0, z0) {
   STRIP.forEach(function (L) {
-    var w = L[0], n = (L.length - 1) / 2, E = [], i, j, k, r; for (i = 0; i < n; i++) {   // both edges, mitred by the direction from the point before to the one after
+    var w = Math.abs(L[0]), n = (L.length - 1) / 2, E = [], i, j, k, r; for (i = 0; i < n; i++) {   // both edges, mitred by the direction from the point before to the one after
       var p = Math.max(0, i - 1) * 2 + 1, q = Math.min(n - 1, i + 1) * 2 + 1, dx = L[q] - L[p], dz = L[q + 1] - L[p + 1], l = Math.hypot(dx, dz) / w; E.push([(L[i * 2 + 1] - x0 - 128 - dz / l) * 64, (L[i * 2 + 2] - z0 - 128 + dx / l) * 64, (L[i * 2 + 1] - x0 - 128 + dz / l) * 64, (L[i * 2 + 2] - z0 - 128 - dx / l) * 64]);
     }
     if (!E.some(function (e) { return Math.abs(e[0]) < 9500 && Math.abs(e[1]) < 9500; })) return;
@@ -341,7 +342,7 @@ function strip(t, x0, z0) {
     quads.forEach(function (q) { var s = 0; for (var h = 0; h < 4; h++) { var a = q[h], b = q[(h + 1) % 4]; s += a[0] * b[1] - b[0] * a[1]; } if (s < 0) q.reverse(); });
     for (r = 0; r < t.n_gC; r++) {
       var nv = t.gC[r * 2], ni = t.gC[r * 2 + 1], kd = t.gK[r * 2], V = [], J = [], any = false;
-      for (j = 0; kd !== 0 && kd !== 8 && j < ni; j += 3) {
+      for (j = 0; kd !== 0 && (kd !== 8 || L[0] < 0) && j < ni; j += 3) {
         var T = [0, 1, 2].map(function (h) { var a = (rv + t.gI[ri + j + h]) * 2; return [t.gX[a], t.gX[a + 1]]; }), F = [T], cut = false;
         quads.forEach(function (q) {
           var G = []; F.forEach(function (P) {
