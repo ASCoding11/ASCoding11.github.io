@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "The games page holds still while it loads",
+  "items": [
+    "Buttons and games no longer slide down the screen just as you go to tap them.",
+    "The winter colors are there from the start instead of popping in a few seconds later."
+  ],
+  "es": {
+    "The games page holds still while it loads": "La página de juegos ya no se mueve mientras carga",
+    "Buttons and games no longer slide down the screen just as you go to tap them.": "Los botones y los juegos ya no se deslizan hacia abajo justo cuando vas a tocarlos.",
+    "The winter colors are there from the start instead of popping in a few seconds later.": "Los colores de invierno están desde el principio en vez de aparecer unos segundos después."
+  }
+}

@@ -23,6 +23,18 @@ copies).
 `python3 .github/scripts/previews.py e63334287a3deaa3/<game>`** and commit the two `.webp` files with it, or the
 card keeps showing the old picture (with no folder it makes any copies that are missing; it needs Pillow).
 
+**Nothing jumps** (the Back Room page and the phone page): scripts add the suggestion box, the theme and language
+buttons, Your school and What's new above the games, and on a slow phone they used to arrive over 2 to 6 seconds,
+each one pushing the page down. Both pages now hold their room from the first paint, with the `.hold` rules in the
+page's own `<style>`: a `.hold-fbk` and a `.hold-news` box in the markup, hidden by `:has()` the moment `#fbk` or
+`#news` is in, and sizes for `[data-school]:empty`, `[data-lang-toggle]:empty` and `[data-theme-switch]:empty`. A
+picked school folds to one line, so a script in the `<head>` adds `has-sch` to `<html>` when `school:v1` is saved.
+The same script takes out, 2.5 s after the page has loaded, any holder whose script never came. **If one of those
+panels changes height, change its holder too** (phone upright 390 px wide, 320 and 360, sideways, and on the Back Room
+page 1024 and 1366). `seasons.js`, `feedback.js`, `archive.js` and `news.js` come first among the deferred scripts
+with `fetchpriority="high"` (so the season's colours are there from the start), and `leaderboard.js` after them.
+theme.js and lang.js draw a switch that's in the markup as soon as the page has been read, not at DOMContentLoaded.
+
 **Hover prefetch:** `prefetch.js` (site root; one `<script defer>` on the home page, the Back Room page and the
 Games page `projects/`) fetches another page of this site when the pointer rests on a link to it for 90 ms, or a
 finger or the keyboard lands on one: only links to addresses ending in `/` (game folders and pages), never `/api/`,
