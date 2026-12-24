@@ -40,7 +40,7 @@
     // the nave stands behind the front, as deep as the outline goes
     (function () { var X = 0, i, P = T[0][2], nx = -(f[3] - f[1]) / l, nz = (f[2] - f[0]) / l; for (i = 0; i < P.length; i += 2) X = Math.max(X, -((P[i] - f[0]) * nx + (P[i + 1] - f[1]) * nz)); depth = X; })();
     L.add('wpub' + ci, {
-      local: true, x: c[1], z: c[2], near: 95, high: 26, cut: [[c[1], c[2], 0.8]],
+      local: true, x: c[1], z: c[2], near: 95, high: 26, cut: [[c[1], c[2], 0.8]], outline: T[0][2],
       shell: function (k) {
         if (ch) {
           var P = T[0][2]; V.hard(k, P, 0, eave); for (var i = 0, n = P.length / 2; i < n; i++) { var j = (i + 1) % n, fr = Math.hypot(P[j * 2] - f[0], P[j * 2 + 1] - f[1]) + Math.hypot(P[i * 2] - f[2], P[i * 2 + 1] - f[3]) < 1; k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], 0, eave, fr ? w + 'P' : w, { fl: 1 }); } k.cap(P, eave, 'wpSlate'); V.front(k, [f[0], f[1]], [f[2], f[3]]); var m = (a + b) / 2, d = depth;

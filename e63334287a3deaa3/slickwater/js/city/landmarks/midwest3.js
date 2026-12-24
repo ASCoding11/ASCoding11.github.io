@@ -70,10 +70,12 @@
   L.add('moma', {
     x: 388, z: -680, near: 170, high: 60, cut: [[389.2, -674.6, 2]],
     shell: function (k) {
-      k.prism(rect(348.7, -712.4, 372, -657), 0, 34.6, 'mblk', { top: 'gravel' }); k.prism(rect(348.7, -657, 372, -652.2), 0, 25.4, 'mblk', { top: 'gravel' }); k.prism(rect(372, -712.4, 404.4, -680), 0, 34.4, 'mblk', { top: 'gravel' }); k.prism(rect(372, -680, 404.4, -658), 25.6, 34.4, 'mwin', { top: 'gravel' }); k.prism(rect(372, -680, 404.4, -652.2), 0, 25.6, 'mwht', { each: function (i, x0, z0, x1, z1) { return z0 > -653 && z1 > -653 ? { s: 'mwin', b: 4.6, t: 4.2, e: 2.6, plain: false } : null; } }); k.cap(rect(372, -680, 404.4, -652.2), 25.6, 'gravel'); k.prism(rect(404.4, -708.7, 412, -652.4), 0, 34, 'mblk', { top: 'gravel' });
-      k.prism(rect(356.4, -696, 391, -668), 34.6, 76, 'mwin', { top: 'gravel' }); k.prism(rect(366, -693, 386, -675), 76, 90, 'mwLouvre', { top: 'gravel' }); k.prism(rect(404.4, -688, 412, -652.4), 34, 167, 'mtow', { top: 'gravel' });
+      k.prism(rect(348.7, -694.9, 372, -652.2), 0, 32, 'mblk', { top: 'gravel' }); k.prism(rect(372, -658, 404.4, -652.2), 0, 25.6, 'mwht', { each: function (i, x0, z0, x1, z1) { return z0 > -653 && z1 > -653 ? { s: 'mwin', b: 4.6, t: 4.2, e: 2.6, plain: false } : null; } }); k.cap(rect(372, -658, 404.4, -652.2), 25.6, 'gravel'); k.prism(rect(372, -709, 404.4, -658), 0, 33.4, 'mblk', { top: 'gravel' }); k.prism(rect(404.4, -708.7, 412, -652.4), 0, 34, 'mblk', { top: 'gravel' });
+      k.prism(rect(356.4, -695, 388.4, -670.5), 32, 75.6, 'mwin', { top: 'gravel' }); k.prism(rect(404.4, -679.7, 412, -652.4), 34, 161.2, 'mtow', { top: 'gravel' }); k.prism(rect(356.3, -709, 372, -695), 0, 33.4, 'mblk', { top: 'gravel' }); k.prism(rect(356.3, -713.6, 434, -709), 0, 24.1, 'mblk', { top: 'gravel' }); k.prism(rect(412, -709, 434, -688), 0, 24.4, 'mblk', { top: 'gravel' });
       // the thin roof slab of the old front, holed
       k.box(388.2, -654, 32.4, 6.6, 28.6, 29, 'mwht', { under: true, plain: true }); for (var i = 0; i < 5; i++) k.box(375 + i * 6.6, -656.4, 0.4, 0.4, 25.6, 28.6, 'mwht', { plain: true }); ground(k, [348.7, -712, 412, -652.4], 30);
+      // the garden's wall on 54th Street
+      k.box(455, -713, 42, 0.6, 0, 4.4, 'mwDark', { plain: true }); k.solid(455, -713, 21, 0.4, 0, 4.4);
     },
     detail: function (k) {
       k.at(388.2, -652.2, 0); for (var i = 0; i < 8; i++) { var p = [], j; for (j = 0; j < 14; j++) p.push([-13.6 + i * 3.9 + Math.sin(j * PI / 7) * 1.1, 28.58, -0.2 + Math.cos(j * PI / 7) * 1.1]); k.poly(p, 'glow', { n: [0, -1, 0] }); }

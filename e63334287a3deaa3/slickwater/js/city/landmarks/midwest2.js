@@ -35,13 +35,13 @@
   L.add('west57_9', {
     x: 465, z: -1012, near: 200, high: 60, cut: [[463.7, -1011.4, 3]],
     shell: function (k) {
-      k.prism(rect(428, -1034, 502.5, -997.5), 0, 6.5, 'mwLobby', { t: 0.4 }); swept(k, 426.6, 504, -1036.3, -995.6, 9.5, 9.5, 205, 'slope', 'graceP', 6.5); k.cap(rect(426.6, -1036, 504, -995.8), 6.5, 'mwDark', { down: true });
+      k.prism(rect(428, -1034, 502.5, -987.3), 0, 6.5, 'mwLobby', { t: 0.4 }); swept(k, 426.6, 504, -1036.3, -985.4, 9.5, 9.5, 205, 'slope', 'graceP', 6.5); k.cap(rect(426.6, -1036, 504, -985.6), 6.5, 'mwDark', { down: true });
       // the white frame that runs up its four edges and across the top
-      [[-1026.8, -1], [-1005.1, 1]].forEach(function (z) { [426.6, 502.4].forEach(function (x) { k.box(x + 0.8, z[0] + z[1] * 0.1, 1.6, 0.6, 66, 206.5, 'graceP', { plain: true }); var i, n = 9; for (i = 0; i < n; i++) { var y = function (j) { return 6.5 + 59.5 * j / n; }, o = function (j) { return z[0] + z[1] * (Math.pow(1 - j / n, 2.3) * 9.5 + 0.4); }, a = [x, y(i), o(i)], b = [x + 1.6, y(i), o(i)], c = [x + 1.6, y(i + 1), o(i + 1)], d = [x, y(i + 1), o(i + 1)]; if (z[1] > 0) k.quad(a, b, c, d, 'graceP', { plain: true }); else k.quad(b, a, d, c, 'graceP', { plain: true }); } }); k.box(465.3, z[0] + z[1] * 0.1, 77.4, 0.6, 203.5, 206.5, 'graceP', { plain: true }); });
-      k.prism(rect(440, -1022, 490, -1010), 205, 210, 'mwLouvre', { top: 'gravel' }); ground(k, [428, -1034, 502.5, -997.5], 60);
+      [[-1026.8, -1], [-994.9, 1]].forEach(function (z) { [426.6, 502.4].forEach(function (x) { k.box(x + 0.8, z[0] + z[1] * 0.1, 1.6, 0.6, 66, 206.5, 'graceP', { plain: true }); var i, n = 9; for (i = 0; i < n; i++) { var y = function (j) { return 6.5 + 59.5 * j / n; }, o = function (j) { return z[0] + z[1] * (Math.pow(1 - j / n, 2.3) * 9.5 + 0.4); }, a = [x, y(i), o(i)], b = [x + 1.6, y(i), o(i)], c = [x + 1.6, y(i + 1), o(i + 1)], d = [x, y(i + 1), o(i + 1)]; if (z[1] > 0) k.quad(a, b, c, d, 'graceP', { plain: true }); else k.quad(b, a, d, c, 'graceP', { plain: true }); } }); k.box(465.3, z[0] + z[1] * 0.1, 77.4, 0.6, 203.5, 206.5, 'graceP', { plain: true }); });
+      k.prism(rect(456, -1022, 480, -999), 204.8, 208, 'mwLouvre', { top: 'gravel' }); ground(k, [428, -1034, 502.5, -987.3], 60);
     },
     detail: function (k) { // the number is ours: nine square bars, bright red
-      k.at(478, -988.6, 0); var h = 0.5; [[0, 0.5], [0, 2.9], [0, 1.7]].forEach(function (p, i) { k.box(0, 0, 2, h * 1.5, p[1] - 0.25, p[1] + 0.25, 'mwRed', { plain: true, under: true }); }); k.box(0.75, 0, h, h * 1.5, 0.15, 3.15, 'mwRed', { plain: true }); k.box(-0.75, 0, h, h * 1.5, 1.5, 3.15, 'mwRed', { plain: true }); k.solid(478, -988.6, 1.1, 0.5, 0, 3); entry(k, 465, -997.5, 0, 10, 5, 'mwDark');
+      k.at(478, -981, 0); var h = 0.5; [[0, 0.5], [0, 2.9], [0, 1.7]].forEach(function (p, i) { k.box(0, 0, 2, h * 1.5, p[1] - 0.25, p[1] + 0.25, 'mwRed', { plain: true, under: true }); }); k.box(0.75, 0, h, h * 1.5, 0.15, 3.15, 'mwRed', { plain: true }); k.box(-0.75, 0, h, h * 1.5, 1.5, 3.15, 'mwRed', { plain: true }); k.solid(478, -981, 1.1, 0.5, 0, 3); entry(k, 465, -987.3, 0, 10, 5, 'mwDark');
     }
   });
 
@@ -81,12 +81,12 @@
   [['americas1271', 188, -444, [186.9, -451.2], [132, -474, 255.2, -474, 255.2, -460.3, 235.6, -460.3, 235.6, -422.3, 141.8, -422.4, 141.8, -413.2, 132, -413.2], 29.2, rect(141.8, -454, 235.6, -422.3), 178.6, 'six71'],
     ['americas1251', 160, -363, [135.8, -358], [102.2, -363.7, 102.3, -335.6, 147.8, -335.7, 147.9, -347.5, 222.1, -347.6, 222.1, -381.6, 142.2, -381.4, 142.1, -393.1, 120.3, -393, 120.4, -363.8], 29.8, rect(131, -381.5, 222.1, -347.5), 226, 'six51'],
     ['americas1221', 156, -284, [148.9, -282.6], [103.3, -315.3, 105.2, -255.5, 194.8, -255.5, 194.9, -268.1, 222.6, -268.1, 222.6, -302.3, 147.3, -302.3, 147.2, -315.2], 31.4, rect(120.8, -302.4, 222.6, -268.1), 206, 'six21'],
-    ['americas1211', 180, -205, [166.9, -199.1], [122.7, -177, 148.4, -177, 148.4, -189, 159.7, -189, 159.8, -185.7, 209.9, -185.7, 210, -176.2, 255.9, -176.2, 255.9, -190.1, 236.9, -190.2, 236.9, -225.5, 194.1, -225.5, 194, -234.4, 133.5, -234.5, 133.5, -199.5, 122.7, -199.4], 27, rect(160, -224.5, 236.9, -186), 181, 'six11']].forEach(function (a) {
+    ['americas1211', 180, -205, [166.9, -199.1], [122.7, -177, 148.4, -177, 148.4, -189, 159.7, -189, 159.8, -185.7, 209.9, -185.7, 210, -176.2, 255.9, -176.2, 255.9, -190.1, 236.9, -190.2, 236.9, -225.5, 194.1, -225.5, 194, -234.4, 133.5, -234.5, 133.5, -199.5, 122.7, -199.4], 18.9, rect(159.5, -224.5, 236.9, -186), 180, 'six11', [[rect(133.5, -234.4, 194, -224.5), 30.6], [rect(133.5, -224.5, 159.5, -190.5), 57.4], [rect(122.7, -189, 148.4, -177), 26.5]]]].forEach(function (a) {
     var id = a[0], P = a[4], T = a[6], s = a[8];
     L.add(id, {
       x: a[1], z: a[2], near: 190, high: 60, cut: [[a[3][0], a[3][1], 3]],
       shell: function (k) {
-        k.prism(P, 0, 7.4, 'mwLobby', { t: 0.4 }); k.prism(P, 7.4, a[5], s, { t: 1.5 }); k.cap(P, a[5], 'gravel'); if (id === 'americas1211') { var W = rect(133.5, -224.5, 160, -188.5); k.prism(W, 27, 58.6, s, { t: 1.5, sides: [0, 2, 3] }); k.prism(W, 27, 58.6, s, { t: 1.5, sides: [1] }); k.cap(W, 58.6, 'gravel'); } k.cornice(P, a[5], [[0, 0], [0, 1.1], [-0.4, 1.1], [-0.4, 0]], s + 'P'); k.prism(T, a[5], a[7], s, { t: 5 }); k.cap(T, a[7], 'gravel'); k.cornice(T, a[7], [[0, 0], [0, 1.4], [-0.5, 1.4], [-0.5, 0]], s + 'P'); var cx = (T[0] + T[2]) / 2, cz = (T[1] + T[5]) / 2; k.prism(rect(cx - 24, cz - 7, cx + 24, cz + 7), a[7], a[7] + 5, 'mwLouvre', { top: 'gravel' });
+        k.prism(P, 0, 7.4, 'mwLobby', { t: 0.4 }); k.prism(P, 7.4, a[5], s, { t: 1.5 }); k.cap(P, a[5], 'gravel'); k.cornice(P, a[5], [[0, 0], [0, 1.1], [-0.4, 1.1], [-0.4, 0]], s + 'P'); (a[9] || []).forEach(function (w) { k.prism(w[0], a[5], w[1], s, { t: 1.5, top: 'gravel' }); }); k.prism(T, a[5], a[7], s, { t: 5 }); k.cap(T, a[7], 'gravel'); k.cornice(T, a[7], [[0, 0], [0, 1.4], [-0.5, 1.4], [-0.5, 0]], s + 'P'); var cx = (T[0] + T[2]) / 2, cz = (T[1] + T[5]) / 2; k.prism(rect(cx - 24, cz - 7, cx + 24, cz + 7), a[7], a[7] + 5, 'mwLouvre', { top: 'gravel' });
         // the piers come down through the glass of the lobby along the front, on the avenue
         for (var z = T[1] + 0.8, n = 0; z < T[5]; z += (T[5] - T[1] - 1.6) / 9) k.box(T[2] + 0.1, z, 1.1, 0.9, 0, 9, s + 'P', { plain: true }); k.solid(cx, cz, (T[2] - T[0]) / 2, (T[5] - T[1]) / 2, 0, 60); k.solid((P[0] + T[0]) / 2 + 9, cz, 14, 24, 0, 25);
       },

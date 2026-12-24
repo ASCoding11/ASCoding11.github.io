@@ -149,7 +149,7 @@
       k.prism(A, 0, 9, 'mwLobby', { t: 0.4 }); k.prism(A, 9, 41.7, 'ccStone', { t: 1.5, each: function (i, x0, z0, x1, z1) { return Math.min(z0, z1) < -1123 && Math.max(z0, z1) > -1152 && x0 > -350 && x1 > -350 && Math.abs(z1 - z0) > 20 ? { s: 'ccNet', t: 0, e: 0 } : null; } }); k.cap(A, 41.7, 'gravel'); k.cornice(A, 40.6, [[0, 0], [0.5, 0.2], [0.5, 1], [0, 1.4], [0, 2], [-0.4, 2]], 'ccStone');
       k.prism(B, 41.7, 58, 'cc', { top: 'gravel' }); k.prism(N, 58, 109, 'cc', { top: 'gravel' }); k.prism(M, 58, 99.3, 'cc', { top: 'gravel' });
       [[[-400, -1124.5, -383, -1092.7, -352.5, -1092.7, -349.8, -1088.7, -373.6, -1124.5], 109], [[-434, -1182.6, -416.9, -1150.8, -388.9, -1150.7, -407.1, -1186.1, -428.3, -1186.1], 99.3]].forEach(function (t) {
-        var P = t[0], y; for (y = t[1]; y < 200; y = e) { var e = y + 47 > 200 ? 213 : y + 47; k.prism(P, y, e - 2.6, 'cc'); k.prism(L.grow(P, -0.4), e - 2.6, e, 'mwLouvre'); } k.cap(P, 213, 'mwDark'); k.flood = ['#dfe8ff', 1.1, 0.9, 210, 231]; k.cornice(P, 213, [[0, 0], [0, 16], [-0.6, 16], [-0.6, 0]], 'ccNet'); k.flood = null;
+        var P = t[0], y; for (y = t[1]; y < 200; y = e) { var e = y + 47 > 200 ? 213 : y + 47; k.prism(P, y, e - 2.6, 'cc'); k.prism(L.grow(P, -0.4), e - 2.6, e, 'mwLouvre'); } k.cap(P, 222, 'mwDark'); k.flood = ['#dfe8ff', 1.1, 0.9, 210, 231]; k.cornice(P, 213, [[0, 0], [0, 16], [-0.6, 16], [-0.6, 0]], 'ccNet'); k.flood = null;
         for (var i = 0; i < P.length; i += 2) k.tube([[P[i], t[1], P[i + 1]], [P[i], 230.2, P[i + 1]]], 0.3, 3, 'mwSteel');
       });
       // solid along the curve
