@@ -207,3 +207,13 @@ nothing was traced; each file's author and licence are on its own page there.
 
 The bridge's beginning at Second Avenue (lanes, wedge of pavers, the trolleys' house) and the tennis bubble were measured in the States' aerial photographs (New York 2015 to 2022, New Jersey
 2023 and 2025). The house of the trolleys, its size, colour and roof, and the words on the green sign are ours: no photograph from the street was found.
+
+## Eighteenth round: corners of Second and First Avenue after photographs (`mideast-corners2.js`)
+
+Looked at on Wikimedia Commons for facts only, as above:
+
+- Second Avenue: "251 E52 St 2nd Av sun jeh.jpg" and "982 2nd Av 2021 jeh.jpg" (the striped corner at 52nd), "815 2nd Ave NYC.jpg" and "Episcopal Church Center (55273540726).jpg" (the fins and vaults), "926 Second Avenue, New York.jpg", "Midtown East, New York, NY, USA - panoramio (15).jpg" and "(29)" (the thin tower and the tan corner at 49th), "235 E42 St 2025 jeh.jpg", "300 East 57th Street 2025 jeh.jpg", "Last Hallmark 2 Av 2025 jeh.jpg" (820 Second)
+- First Avenue: "893 1st Av & 50 St sun jeh.jpg", "From Sutton Place to United Nations - panoramio (3).jpg", "(4)" and "(7)" (51st and 53rd), "Church Center for the United Nations 2026.jpg", "Cathedral HS 350 East 56th Street jeh.jpg"
+- Others: "Allerton Renaissance Lex 57 jeh.jpg" and "Hotel 57 (55273936555).jpg", "500 Park Avenue - Full (55282695182).jpg", "425 E58 The Sovereign jeh.jpg"
+
+Outlines and heights are the City's. Ours: the pattern of the coloured glass at 43rd and 44th Street, every shop, the sides no photograph shows, the round tower's south and east walls, where its balconies begin, and how many windows a wall has where a tree or a car hides it.

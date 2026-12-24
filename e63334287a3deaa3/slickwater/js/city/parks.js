@@ -388,18 +388,18 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
   }
   function* geometry(k) {   // (what Kit.geometry does, an array at a time)
     var g = new T.BufferGeometry(), A = [['position', Float32Array, 'P', 3], ['normal', Int8Array, 'N', 4, true], ['uv', Float32Array, 'U', 2], ['aS', Uint16Array, 'Q', 4], ['aL', Uint8Array, 'F', 4, true]], i;
-    for (i = 0; i < 5; i++) { var a = A[i], src = k[a[2]], arr = new a[1](src.length); for (var o = 0; o < src.length; o += 60000) { for (var e = Math.min(src.length, o + 60000), j = o; j < e; j++) arr[j] = src[j]; yield 0; } g.setAttribute(a[0], new T.BufferAttribute(arr, a[3], !!a[4])); }
-    var X = k.n > 65535 ? new Uint32Array(k.X.length) : new Uint16Array(k.X.length); for (o = 0; o < X.length; o += 60000) { for (e = Math.min(X.length, o + 60000), j = o; j < e; j++) X[j] = k.X[j]; yield 0; } g.setIndex(new T.BufferAttribute(X, 1));
-    var P = g.attributes.position.array, b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (o = 0; o < P.length; o += 60000) { for (e = Math.min(P.length, o + 60000), j = o; j < e; j += 3) { if (P[j] < b[0]) b[0] = P[j]; if (P[j] > b[3]) b[3] = P[j]; if (P[j + 1] < b[1]) b[1] = P[j + 1]; if (P[j + 1] > b[4]) b[4] = P[j + 1]; if (P[j + 2] < b[2]) b[2] = P[j + 2]; if (P[j + 2] > b[5]) b[5] = P[j + 2]; } yield 0; }
+    for (i = 0; i < 5; i++) { var a = A[i], src = k[a[2]], arr = new a[1](src.length); for (var o = 0; o < src.length; o += 21000) { for (var e = Math.min(src.length, o + 21000), j = o; j < e; j++) arr[j] = src[j]; yield 0; } g.setAttribute(a[0], new T.BufferAttribute(arr, a[3], !!a[4])); }
+    var X = k.n > 65535 ? new Uint32Array(k.X.length) : new Uint16Array(k.X.length); for (o = 0; o < X.length; o += 21000) { for (e = Math.min(X.length, o + 21000), j = o; j < e; j++) X[j] = k.X[j]; yield 0; } g.setIndex(new T.BufferAttribute(X, 1));
+    var P = g.attributes.position.array, b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (o = 0; o < P.length; o += 21000) { for (e = Math.min(P.length, o + 21000), j = o; j < e; j += 3) { if (P[j] < b[0]) b[0] = P[j]; if (P[j] > b[3]) b[3] = P[j]; if (P[j + 1] < b[1]) b[1] = P[j + 1]; if (P[j + 1] > b[4]) b[4] = P[j + 1]; if (P[j + 2] < b[2]) b[2] = P[j + 2]; if (P[j + 2] > b[5]) b[5] = P[j + 2]; } yield 0; }
     g.boundingBox = new T.Box3(new T.Vector3(b[0], b[1], b[2]), new T.Vector3(b[3], b[4], b[5])); g.boundingSphere = g.boundingBox.getBoundingSphere(new T.Sphere()); return g;
   }
   function work(p, ms) {   // one step of the way there; true when there is more
     var L = RP.Landmarks; if (p.state === 1) { p.prep.shift()(); if (!p.prep.length) { p.prep = null; p.state = 2; } return true; }
-    if (p.state === 2) { p.paint = null; p.set = P.set(); p.boxes = []; p.seats = []; sitting(p); p.cells = []; p.walls = []; p.job = 0; p.bedZ = 0; p.gen = things(p, p.set); p.state = 2.5; return true; }
+    if (p.state === 2) { p.part = 0; p.paint = null; p.set = P.set(); p.boxes = []; p.seats = []; sitting(p); p.cells = []; p.walls = []; p.job = 0; p.bedZ = 0; p.gen = things(p, p.set); p.state = 2.5; return true; }
     if (p.state === 2.5) { if (p.gen.next().done) { p.gen = null; p.state = 3; } return true; }
     if (p.state === 3) { if (plant(p, p.set, ms)) p.state = 4; return true; }
     if (p.state === 4) { p.gen = p.gen || ground(p); if (p.gen.next().done) { p.gen = null; p.state = 5; } return true; }
-    if (p.state === 5) { P.put('pk ' + p.id, p.set); P.farPut('pk ' + p.id, p.set); cells(p, p.boxes, false); p.set = null; p.boxes = []; p.state = 6; return true; }
+    if (p.state === 5) { p.part = (p.part || 0) + 1; if (p.part === 1) P.put('pk ' + p.id, p.set); else if (p.part === 2) P.farPut('pk ' + p.id, p.set); else { cells(p, p.boxes, false); p.set = null; p.boxes = []; p.part = 0; p.state = 6; } return true; }   // (a frame each)
     if (p.state === 6 && p.want && L && L.root) {
       if (!p.kit) { p.kitSeats = []; p.kit = new L.Kit(null, L.NOBODY); p.kit.i = L.NOBODY;   /* (nobody's number: never hidden) */ p.kit.lm = { i: 0 }; p.kit.solids = []; p.steps = (p.rk || []).map(function (g) { return function (k) { K.rockDraw(k, g); }; }).concat((p.own.forms || []).map(function (f) { return function (k) { form(k, f); }; }), [walls, houses, function (k, p) { if (K.waters) K.waters(k, p); }], p.own.build || []); p.step = 0; }
       if (p.todo && p.done < p.todo.length) { var kit = p.kit, E = performance.now() + ms; do { var c = p.todo[p.done++]; try { make(kit, c); } catch (e) { console.error('park ' + p.id, e); } } while (p.done < p.todo.length && performance.now() < E); return true; }

@@ -18,7 +18,7 @@
   ['#8d2430', '#d3cfc6', '#26375f'].forEach(function (c, i) { S('stripe' + i, { kind: 0, tex: 'stucco', wall: c, rough: 0.85, grit: 0.2 }); });
 
   // ------------------------------------------------------------------ along a deck
-  function Way(d) { this.d = d; this.e = RP.Roads.E[d.e]; this.len = this.e.L; this.hw = d.hw; }
+  function Way(d) { this.d = d; this.e = RP.Roads.line(d); this.len = this.e.L; this.hw = d.hw; }
   Way.prototype.at = function (s) { var p = RP.Roads.at(this.e, Math.max(0, Math.min(this.len, s)), 0, {}); return { s: s, x: p.x, y: p.y, z: p.z, yaw: p.yaw, tx: Math.sin(p.yaw), tz: Math.cos(p.yaw) }; };
   Way.prototype.points = function () { for (var A = [], s = 0; s <= this.len; s += 2) A.push(this.at(s)); return A; };   // one every 2 m; joined() asks for them hundreds of times
   // smooth headings at a list of stations, so strips have no kinks
@@ -35,16 +35,16 @@
     var U = { len: s, p: Way.prototype.p, at: function (s) { s = Math.max(0, Math.min(U.len, s)); for (var i = 1; i < A.length - 1 && A[i].s < s; i++); var a = A[i - 1], b = A[i], t = (s - a.s) / (b.s - a.s), l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (b[0] - a[0]) / l, z = (b[1] - a[1]) / l; return { s: s, x: a[0] + (b[0] - a[0]) * t, z: a[1] + (b[1] - a[1]) * t, y: a[2] + (b[2] - a[2]) * t, tx: x, tz: z, yaw: Math.atan2(x, z) }; },
       run: function (s0, s1, step) { var n = Math.max(1, Math.ceil((s1 - s0) / step)), R = [], i; for (i = 0; i <= n; i++) { var q = U.at(s0 + (s1 - s0) * i / n), a = U.at(q.s - 2), b = U.at(q.s + 2), l = Math.hypot(b.x - a.x, b.z - a.z); q.tx = (b.x - a.x) / l; q.tz = (b.z - a.z) / l; q.yaw = Math.atan2(q.tx, q.tz); R.push(q); } return R; } }; return U;
   }
-  // nothing of the City's stands on such a line: no tree, no street thing, no fence or shed of the yards. hw: half its width; y: where it is lower than this
+  // nothing of the City's stands on such a line: no tree, no street thing, no fence or shed of the yards. hw: half its width, or a function of the metres along it: [left edge, right edge]; y: where it is lower than this
   function free(U, s0, s1, hw, y) {
-    var F = RP.Flora && RP.Flora.NOT, low = []; U.run(s0, s1, 1).forEach(function (q, i) { if (F && q.y < y) for (var o = -hw - 1.5; o <= hw + 1.5; o++) { var t = U.p(q, o); F[Math.round(t[0]) + ',' + Math.round(t[2])] = 1; } if (i % 2 === 0 && q.y < 3.6) low.push([q.x, q.z]); });
-    low.forEach(function (c) { if (RP.Props) RP.Props.clear.push([c[0], c[1], hw + 0.5]); }); var told = false; RP.City.on('tile', function () { if (told || !RP.Yards || !RP.Yards.keep) return; told = true; low.forEach(function (c) { RP.Yards.keep.push(c[0], c[1]); }); });
+    var F = RP.Flora && RP.Flora.NOT, low = []; U.run(s0, s1, 1).forEach(function (q, i) { var w = hw.call ? hw(q.s) : [-hw, hw], t; if (F && q.y < y) for (var o = w[0] - 1.5; o <= w[1] + 1.5; o++) { t = U.p(q, o); F[Math.round(t[0]) + ',' + Math.round(t[2])] = 1; } if (i % 2 === 0 && q.y < 3.6 && w[1] - w[0] > 1) { t = U.p(q, (w[0] + w[1]) / 2); low.push([t[0], t[2], (w[1] - w[0]) / 2]); } });
+    low.forEach(function (c) { if (RP.Props) RP.Props.clear.push([c[0], c[1], c[2] + 0.5]); }); var told = false; RP.City.on('tile', function () { if (told || !RP.Yards || !RP.Yards.keep) return; told = true; low.forEach(function (c) { RP.Yards.keep.push(c[0], c[1]); }); });
   }
-  // a profile [[off, height] ...] swept along stations; seen from the end you leave, it is drawn clockwise (top from left to right)
+  // a profile [[off, height] ...] swept along stations; seen from the end you leave, it is drawn clockwise (top from left to right). It may be a function of the station: as many points everywhere
   K.sweep = function (A, prof, s, o) {
-    o = o || {}; for (var j = 0; j + 1 < prof.length; j++) {
-      var a = prof[j], b = prof[j + 1], w = Math.hypot(b[0] - a[0], b[1] - a[1]); if (w < 1e-3) continue; var no = -(b[1] - a[1]) / w, nh = (b[0] - a[0]) / w, k = this.n, i;
-      for (i = 0; i < A.length; i++) { var q = A[i], y = o.flat != null ? o.flat : q.y, nx = -q.tz * no, nz = q.tx * no; this.v(q.x - q.tz * a[0], y + a[1], q.z + q.tx * a[0], nx, nh, nz, q.s, a[1] + j * 3, s, o.win ? 0 : 1); this.v(q.x - q.tz * b[0], y + b[1], q.z + q.tx * b[0], nx, nh, nz, q.s, a[1] + j * 3 + w, s, o.win ? 0 : 1); }
+    o = o || {}; var F = typeof prof === 'function' ? A.map(prof) : null, N = F ? F[0].length : prof.length; for (var j = 0; j + 1 < N; j++) {
+      var P = F ? F[0] : prof, a = P[j], b = P[j + 1], w = Math.hypot(b[0] - a[0], b[1] - a[1]); if (!F && w < 1e-3) continue; var no = -(b[1] - a[1]) / w, nh = (b[0] - a[0]) / w, k = this.n, i;
+      for (i = 0; i < A.length; i++) { if (F) { a = F[i][j]; b = F[i][j + 1]; w = Math.max(1e-3, Math.hypot(b[0] - a[0], b[1] - a[1])); no = -(b[1] - a[1]) / w; nh = (b[0] - a[0]) / w; } var q = A[i], y = o.flat != null ? o.flat : q.y, nx = -q.tz * no, nz = q.tx * no; this.v(q.x - q.tz * a[0], y + a[1], q.z + q.tx * a[0], nx, nh, nz, q.s, a[1] + j * 3, s, o.win ? 0 : 1); this.v(q.x - q.tz * b[0], y + b[1], q.z + q.tx * b[0], nx, nh, nz, q.s, a[1] + j * 3 + w, s, o.win ? 0 : 1); }
       for (i = 0; i + 1 < A.length; i++) { var t = k + i * 2; this.t(t, t + 1, t + 3); this.t(t, t + 3, t + 2); }
     } return this;
   };

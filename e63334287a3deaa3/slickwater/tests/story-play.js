@@ -7,14 +7,14 @@
  *   W=844 H=390 TOUCH=1 a phone, EVERY=20 a picture every 20 s of the game,
  *   the step can be given by its name; FAIL=8 loses it once after 8 s (the hints after a first loss),
  *   FRESH=1 the very first minutes of a new game, as it starts by itself; FREE=60 goes on for a minute after the end,
- *   Q=medium (it plays on Low otherwise), ES=1 in Spanish,
+ *   Q=medium (it plays on Low otherwise), GREED=all everything there is to take, ES=1 in Spanish,
  *   OUT=/tmp/shots/ (pictures, one a step), MAX=600 s of the game, V=1 prints what is said, TRIES=0 stops at the first loss (3: it tries again from the checkpoint, like a player), PICK=1,0 the answers to give, FLAGS=bestcards,decoyvan what earlier missions left behind, PLAN=quiet the way chosen before, TRACE=tail how that car is driving, every 5 s
  */
 const { chromium } = require('playwright'), path = require('path'), E = process.env, [id, from] = process.argv.slice(2), OUT = E.OUT || '/tmp/story_';
 async function run(b, at, max) {
   let wrecked = false, failed = false; const out = [], errs = [], c = await b.newContext({ viewport: { width: +(E.W || 960), height: +(E.H || 540) }, ...(E.TOUCH ? { hasTouch: true, isMobile: true } : {}) }), p = await c.newPage(); if (E.ES) await p.addInitScript(() => localStorage.setItem('lang:v1', 'es')); p.on('pageerror', e => errs.push(e.stack.slice(0, 500))); p.on('console', m => { if (m.type() === 'error' && !/en\.json|404/.test(m.text())) errs.push(m.text().slice(0, 400)); });
   await p.goto(`http://localhost:${E.PORT || 8971}/e63334287a3deaa3/slickwater/?test&q=${E.Q || 'low'}`); await p.waitForFunction('window.__ready', null, { timeout: 400000 }); await p.addScriptTag({ path: path.join(__dirname, 'story-bot.js') });
-  await p.evaluate(async ([id, at, pick, plan, flags, fresh]) => {
+  await p.evaluate(async ([id, at, pick, plan, flags, fresh, greed]) => {
     if (typeof at === 'string') at = RP.missions.list[id].steps.findIndex(s => s.id === at);
     const R = __RP__, G = RP.G, K = RP.Story, T = RP.Talk; document.getElementById('fade').style.transition = 'none'; await R.start('new'); if (RP.Rooms) RP.Rooms.now = true; if (RP.Run.cur && !fresh) RP.Run.quit(); const L = window.LOG = []; window.SAID = []; RP.on('waited', (who, key, t) => L.push('WAITED ' + t.toFixed(0) + ' s for ' + who + ' in ' + key)); RP.on('line', l => { if (l) SAID.push([Math.round(G.time - W.t0), l.name, l.text]); });
     RP.In.keys = {}; const key = (n, on) => { R.press(n, on); }, W = window.WATCH = { x: 0, z: 0, t: 0, t0: 0, jumps: 0 };
@@ -48,7 +48,7 @@ async function run(b, at, max) {
       const use = (id, most) => { const o = RP.Use.all[K.now.id + '.' + id] || id.indexOf('.') > 0 && RP.Use.all[id]; if (!o) return false; if (G.player.vehicle && Math.hypot(K.to(typeof o.at === 'function' ? o.at() : o.at)) < 1.5) { key('interact', o.hold ? !!RP.Use.armed || (W.n = (W.n || 0) + 1) % 4 < 2 : (W.n = (W.n || 0) + 1) % 8 < 4); return false; } if (o.when && !o.when(G.player) && Math.hypot(K.to(typeof o.at === 'function' ? o.at() : o.at)) < 1.5) { stop(); return true; } const a = typeof o.at === 'function' ? o.at() : o.at, d = Math.hypot(a.x - G.player.pos.x, a.z - G.player.pos.z); if (d > 1.9 || a.y != null && Math.abs(a.y - G.player.pos.y) > 2 && RP.Rooms.of(a.x, a.z, a.y + 0.5)) { key('interact', false); walk(a, typeof most === 'number' ? most : 0); } else { stop(); key('interact', o.hold ? !!RP.Use.armed || (W.n = (W.n || 0) + 1) % 4 < 2 : (W.n = (W.n || 0) + 1) % 8 < 4); } return true; };
       return { drive, walk, use };
     };
-    const B = window.BOTS = STORYBOT({ G, K, T, RP, DT: 1 / 60, real }), picks = pick ? pick.split(',').map(Number) : (B.PICK[id] || []).slice(); window.TICK = n => {
+    const B = window.BOTS = STORYBOT({ G, K, T, RP, DT: 1 / 60, real }), picks = (B.greed = greed, pick) ? pick.split(',').map(Number) : (B.PICK[id] || []).slice(); window.TICK = n => {
       for (let i = 0; i < n; i++) {
         const mm = RP.Run.cur; if (!mm || G.over) return false; if (G.loading) return true; if (G.player && RP.Rooms && RP.Rooms.list.some(r => r.st === 'coming' && r.d < 12)) { RP.sys.get('rooms').frame(.016, .016, false); return 'room'; } const s = mm.def.steps[mm.step], p = G.player;
         if (T.choice && T.choice.time - T.choice.left > 1.5 || T.choice && !T.choice.time) T.pick(picks.length ? picks.shift() : T.choice.def); if (p.vehicle && !p.vehicle.driven) p.vehicle.ctl = null; if (!K.locked && !K.going && B.BOT[id][s.id]) { key('interact', false); B.BOT[id][s.id](mm); } else { R.move(p.vehicle ? 0 : 0, 0); key('interact', false); }
@@ -58,7 +58,7 @@ async function run(b, at, max) {
       } return true;
     };
     let a = RP.missions.list[id].at; a = typeof a === 'function' ? a() : RP.PLACES[a] || a; const s0 = RP.Roads.snap(a.x, a.z); if (!fresh) { await R.go(s0 ? s0.x : a.x, s0 ? s0.z : a.z, 0); R.sim(5); } const pl = plan || (RP.missions.list[id].steps[at] || {}).plan, mem = { 'golden-gull': 'gull', 'forty-seven': 'stones' }[id]; if (pl && mem) { const q = RP.part('story'); q[mem] = Object.assign({ pics: { lift: true, sky: true, list: true, gull: true } }, q[mem], { plan: pl }); } W.t0 = G.time; W.t = G.time; const fl = RP.part('story', { flags: {} }); fl.flags = fl.flags || {}; flags.split(',').filter(Boolean).forEach(n => { fl.flags[n] = true; }); if (!fresh) RP.Run.start(id, at);
-  }, [id, at, E.PICK || '', E.PLAN || '', E.FLAGS || '', !!E.FRESH]);
+  }, [id, at, E.PICK || '', E.PLAN || '', E.FLAGS || '', !!E.FRESH, E.GREED || '']);
   p.on('framenavigated', f => { if (f === p.mainFrame()) { console.log('PAGE WENT TO ' + f.url()); } }); p.on('crash', () => { console.log('PAGE CRASHED'); process.exit(3); });
   const cdp = await c.newCDPSession(p); await cdp.send('Debugger.enable');
   let next = 2, step = '', tries = 0, shots = 0, t = 0, last = 0, said = 0, how = 'time up'; const t0 = Date.now();
