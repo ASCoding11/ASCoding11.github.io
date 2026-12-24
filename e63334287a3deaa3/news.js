@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.2', title: 'The games page holds still while it loads', kind: 'fix',
+     items: [
+      'Buttons and games no longer slide down the screen just as you go to tap them.',
+      'The winter colors are there from the start instead of popping in a few seconds later.']},
     {date: '2026-12-24', version: '2.188.1', title: 'The games page loads faster', kind: 'fix',
      items: [
       'The games page downloads about half of what it used to, so it\'s ready much sooner on slow phone data.',

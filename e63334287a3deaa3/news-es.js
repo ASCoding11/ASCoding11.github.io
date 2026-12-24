@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The games page holds still while it loads": "La página de juegos ya no se mueve mientras carga",
+    "Buttons and games no longer slide down the screen just as you go to tap them.": "Los botones y los juegos ya no se deslizan hacia abajo justo cuando vas a tocarlos.",
+    "The winter colors are there from the start instead of popping in a few seconds later.": "Los colores de invierno están desde el principio en vez de aparecer unos segundos después.",
     "The games page loads faster": "La página de juegos carga más rápido",
     "The games page downloads about half of what it used to, so it's ready much sooner on slow phone data.": "La página de juegos descarga cerca de la mitad que antes, así que está lista mucho antes con datos móviles lentos.",
     "The New and Favorites tabs now wait to load their pictures until you open them.": "Las pestañas Nuevos y Favoritos ahora esperan a que las abras para cargar sus imágenes.",
