@@ -47,8 +47,8 @@
     for (i = 0; i < n; i += 12) look(i); for (i = Math.max(0, k - 12), d = Math.min(n - 1, k + 12), n = d; i <= n; i++) look(i); return P[k];
   }
   function mate(W) { var q = W.at(W.len / 2); return B.list.filter(function (V) { if (V === W || V.d.name !== W.d.name || V.d.ramp) return false; var p = nearest(V, q.x, q.z); return Math.hypot(p.x - q.x, p.z - q.z) < 32; })[0]; }
-  // the other roadway beside this one: how far its middle lies to the left, how much higher
-  function beside(W, V) { return function (s) { var q = W.at(s), b = nearest(V, q.x, q.z); return { off: (b.x - q.x) * q.tz - (b.z - q.z) * q.tx, up: b.y - q.y }; }; }
+  // the other roadway beside this one: how far its middle lies to the left, how much higher; by: how far ahead its nearest point lies (more than a step where it has ended or not begun)
+  function beside(W, V) { return function (s) { var q = W.at(s), b = nearest(V, q.x, q.z); return { off: (b.x - q.x) * q.tz - (b.z - q.z) * q.tx, up: b.y - q.y, by: Math.abs((b.x - q.x) * q.tx + (b.z - q.z) * q.tz) }; }; }
   // no lane of a street below runs within 1.85 m of this place
   function clear(x, z) { return RP.Roads.near(x, z, 16).every(function (n) { var o = n.side > 0 ? n.d : -n.d; return n.e.deck || n.e.f.concat(n.e.r).every(function (l) { return Math.abs(l - o) > 1.85; }); }); }
   // where its columns stand: a row, every 24 m, moved on where a lane passes below; first those opposite the other roadway's
@@ -87,7 +87,7 @@
   B.make['FDR Drive'] = function (W, i) {
     if (W.d.ramp) return B.fdr.ramp(W, i);
     var h = W.hw, len = W.len, row = ROW, C = steel(W.i), open = shut(W, 1), id = 'viaduct' + i + '_', V = mate(W), at = V && beside(W, V), first = V && W.i < V.i, mid = W.at(len / 2), Y = function (s) { return W.at(s).y; };
-    var twin = {}, two = function (s) { if (!V) return null; var c = Math.round(s), t = twin[c]; if (t === undefined) { t = at(c); twin[c] = t = Math.abs(t.off - 2 * h) < 0.9 && Math.abs(t.up) < 0.7 ? t : null; } return t; };
+    var twin = {}, two = function (s) { if (!V) return null; var c = Math.round(s), t = twin[c]; if (t === undefined) { t = at(c); twin[c] = t = t.by < 2.5 && Math.abs(t.off - 2 * h) < 0.9 && Math.abs(t.up) < 0.7 ? t : null; } return t; };
     var high = where(len, function (s) { return Y(s) > OPEN; }), low = where(len, function (s) { return Y(s) > 0.12 && Y(s) <= OPEN; }), right = where(len, shut(W, 1)), lone = where(len, function (s) { return shut(W, -1)(s) && !two(s); }), mine = first ? where(len, function (s) { return shut(W, -1)(s) && two(s); }) : [];
     W.feet = feet(W, V && V.feet ? V.feet.map(function (f) { var q = V.at(f), b = nearest(W, q.x, q.z); return two(b.s) ? b.s : -1; }) : []);
     // its floor beams, opposite the other roadway's
