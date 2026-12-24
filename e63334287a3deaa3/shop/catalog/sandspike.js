@@ -1,7 +1,8 @@
-// Sandspike: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Sandspike: every look here is drawn by ../../sandspike/locker.js, so they are on sale (once payments open): never rename,
+// move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like mobile sports games ($0.49-$4.99 a look); the price rows are in dollars.
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'sandspike', name: 'Sandspike', prefix: 'vb', like: 'mobile sports games', bench: 'usd',
+  game: 'sandspike', name: 'Sandspike', prefix: 'vb', like: 'mobile sports games', bench: 'usd', live: true,
   prices: {
     player: [0.99, 1.49, 1.99, 2.99, 4.99],
     ball: [0.49, 0.99, 1.49, 1.99, 2.99],
@@ -17,7 +18,7 @@
       'c: Classic White, Sunny Panels, Blue Panels, Red Panels | u: Tricolour Ball, Mint Ball, Sunset Ball | r: Tropical Ball, Ocean Ball' +
       ' | e: Glow Ball, Prism Ball | l: Golden Sun Ball'],
     ['beach', 'Beaches',
-      'c: Sunny Shore, Palm Cove | u: Sunset Bay, Coral Reef Shore | r: Moonlit Beach, Tropical Lagoon | e: Neon Boardwalk | l: Island Paradise'],
+      'c: Lighthouse Point, Palm Cove | u: Volcano Bay, Coral Reef Shore | r: Lantern Night, Tropical Lagoon | e: Neon Boardwalk | l: Island Paradise'],
     ['spike', 'Spike effects',
       'c: Sand Puff, Wind Whoosh, Small Splash | u: Wave Crash, Star Pop, Dust Ring | r: Shock Ring, Flame Spike | e: Comet Spike' +
       ' | l: Thunder Spike'],

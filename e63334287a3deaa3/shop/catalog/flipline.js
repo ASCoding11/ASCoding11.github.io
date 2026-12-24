@@ -1,7 +1,8 @@
-// Flip Rider: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Flip Rider: every look here is drawn by ../../flipline/locker.js, so they are on sale (once payments open): never rename,
+// move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like Trials and Bike Race ($0.49-$4.99 a look); the price rows are in dollars.
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'flipline', name: 'Flip Rider', prefix: 'fr', like: 'Trials and Bike Race', bench: 'usd',
+  game: 'flipline', name: 'Flip Rider', prefix: 'fr', like: 'Trials and Bike Race', bench: 'usd', live: true,
   prices: {
     bike: [0.99, 1.49, 1.99, 2.99, 4.99],
     rider: [0.99, 1.49, 1.99, 2.99, 4.99],

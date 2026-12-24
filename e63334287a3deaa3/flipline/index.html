@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="flipline" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="flipline" data-name="Flip Rider" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="flipline" data-name="Flip Rider" data-looks="../look2d.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Flip Rider (formerly Flipline): a night city of light. The game is one canvas; menus are dark glass panels with a lit edge.
    Colours are tokens here; the canvas palettes live in THEMES in the script. Red is kept for danger only, gold for coins. */
@@ -1435,8 +1435,13 @@ function glow(x,y,r,col,a){cx.globalAlpha=a;cx.drawImage(glowSprite(col),x-r,y-r
 const G={mode:'menu',phase:'idle',tr:null,s:null,prev:null,L:null,lvIndex:-1,seed:0,paused:false,held:false,inC:2,inQ:[],rt:0,toggles:[],
   ghost:null,gs:null,cam:{x:0,y:0,z:1,vx:0},demo:false,endAt:0,shown:false,replay:null,rec:[],pops:[],shake:0,flash:0,hint:'',lastEv:[],
   runCoins:0,minis:[],custom:null,scarf:null,ear:0,popT:0,crouch:0,lean:0,newBest:false,startT:0,trail:[],flashC:null,firsts:{}};
-const theme=()=>THEMES.find(t=>t.id===(G.themeOverride||save.thm))||THEMES[0];
+// looks from the Locker (locker.js, ../lockerkit.js): all null for a player without any. Drawing only: nothing in FL reads them,
+// and hazards, coins, gems, boost strips and the rail's shape are never drawn by a look
+const LOOK={bike:null,lite:null,rider:null,thrown:null,trail:null,city:null,land:null,over:null,reset:null};
+const place=()=>THEMES.find(t=>t.id===(G.themeOverride||save.thm))||THEMES[0];
+const theme=()=>LOOK.city||place();
 const veh=()=>VEH.find(v=>v.id===save.veh)||VEH[0];
+const lite=()=>LOOK.lite||veh().c[1]; // the light colour of what you ride: glow, ribbon, arcs, landing rings
 const rid=()=>RID.find(r=>r.id===save.rid)||RID[0];
 
 // ======================= PARTICLES =======================
@@ -1465,7 +1470,8 @@ function screen(){cx.setTransform(DPR,0,0,DPR,0,0)}
 // ======================= DRAWING: sky and city layers =======================
 // sky: gradient, stars, a pale moon with an orbit ring, the glowing horizon and faint searchlights; cached per theme and size
 function drawSky(th){
-  if(!bgCache||bgCache.th!==th.id){const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const g=c.getContext('2d'),w=c.width,h=c.height,R=srng(hashS(th.id));
+  if(!bgCache||bgCache.th!==th.id){const c=document.createElement('canvas');c.width=cx.canvas.width;c.height=cx.canvas.height;const g=c.getContext('2d'),w=c.width,h=c.height,R=srng(hashS(th.id));
+    if(th.paint)th.paint(g,w,h,DPR);else{ // (a city theme from the Locker paints its own sky)
     const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,th.sky[0]);gr.addColorStop(0.6,th.sky[1]);gr.addColorStop(1,th.sky[2]);g.fillStyle=gr;g.fillRect(0,0,w,h);
     for(let i=0;i<170;i++){const x=R()*w,y=R()*h*0.62,s=(R()<0.12?2:1)*DPR;g.fillStyle=hexA(i%7?'#ffffff':th.acc,0.25+0.6*R()*(1-y/h));g.fillRect(x,y,s,s)}
     // horizon glow
@@ -1481,7 +1487,7 @@ function drawSky(th){
     g.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const bx=w*(0.15+0.33*i+0.1*R()),a=-Math.PI/2+(R()-0.5)*0.9,L=h*0.9;
       const bg=g.createLinearGradient(bx,hy,bx+Math.cos(a)*L,hy+Math.sin(a)*L);bg.addColorStop(0,hexA(th.acc2,0.10));bg.addColorStop(1,hexA(th.acc2,0));g.fillStyle=bg;
       g.beginPath();g.moveTo(bx,hy);g.lineTo(bx+Math.cos(a-0.05)*L,hy+Math.sin(a-0.05)*L);g.lineTo(bx+Math.cos(a+0.05)*L,hy+Math.sin(a+0.05)*L);g.closePath();g.fill()}
-    g.globalCompositeOperation='source-over';
+    g.globalCompositeOperation='source-over'}
     bgCache={c,th:th.id}}
   cx.setTransform(1,0,0,1,0,0);cx.drawImage(bgCache.c,0,0);
 }
@@ -1514,14 +1520,14 @@ function buildLayer(th,li){
       g.fillStyle=hexA(sc,0.14);g.fillRect(sx,sy,sw,sh);g.strokeStyle=sc;g.lineWidth=1.5*u;g.shadowColor=sc;g.shadowBlur=8*u;g.strokeRect(sx,sy,sw,sh);
       g.lineWidth=2*u;const gs=Math.min(sh*0.5,16*u);for(let k=0;k*gs*1.4+gs<sw-6*u;k++)glyph(g,sx+6*u+k*gs*1.4,sy+(sh-gs)/2,gs,R);g.shadowBlur=0}
     if(li===2){g.strokeStyle=hexA(th.acc,0.22);g.lineWidth=1*u;g.beginPath();for(let k=0;k<3;k++){const yy=top+bh*(0.25+0.25*k);g.moveTo(bx+4*u,yy);g.lineTo(bx+bw-4*u,yy)}g.stroke()}}};
-  paint(0);paint(tw);paint(-tw);
+  if(th.layer)th.layer(g,li,tw,th_,u,R);else{paint(0);paint(tw);paint(-tw)}
   // haze: the farther a layer, the more it fades into the horizon glow
   const hz=g.createLinearGradient(0,0,0,th_);hz.addColorStop(0,hexA(th.glow,0));hz.addColorStop(1,hexA(th.glow,li===0?0.4:li===1?0.24:0.1));g.globalCompositeOperation='source-atop';g.fillStyle=hz;g.fillRect(0,0,tw,th_);g.globalCompositeOperation='source-over';
   return{c,tw,th:th_,beacons};
 }
 function drawLayers(th,camX,camY,t){
   if(!layerCache||layerCache.th!==th.id)layerCache={th:th.id,L:LAYERS.map((l,i)=>buildLayer(th,i))};
-  cx.setTransform(1,0,0,1,0,0);
+  cx.setTransform(1,0,0,1,0,0);const lt=fx()?t:0;if(th.live)th.live(cx,-1,W*DPR,H*DPR,0,0,0,0,lt); // (li -1 behind the city, 3 in front of it)
   for(let li=0;li<3;li++){const L=LAYERS[li],T=layerCache.L[li];const off=((camX*PPM*DPR*L.p)%T.tw+T.tw)%T.tw;
     const y=Math.round(H*DPR*L.base-T.th+camY*PPM*DPR*L.p*0.3);
     cx.drawImage(T.c,-off,y);cx.drawImage(T.c,T.tw-off,y);
@@ -1529,9 +1535,11 @@ function drawLayers(th,camX,camY,t){
     if(li===0&&fx()){for(let i=0;i<T.beacons.length;i+=2){const bx=T.beacons[i]-off,a=0.5+0.5*Math.sin(t*2.2+i);if(bx<-4||bx>W*DPR+T.tw)continue;
       cx.fillStyle=hexA(th.acc2,a);cx.fillRect(bx-DPR,y+T.beacons[i+1]-DPR,2*DPR,2*DPR);cx.fillRect(bx+T.tw-DPR,y+T.beacons[i+1]-DPR,2*DPR,2*DPR)}}
     // moving lights: a sky train on the middle layer and drones above the far one
-    if(li===1&&fx()){const ty=y+T.th*0.32;cx.fillStyle=hexA(th.acc2,0.85);for(let k=0;k<2;k++){const tx=((t*90*(k?1:-0.7)*DPR-off*1.4+k*W*DPR*0.6)%(W*DPR*1.6)+W*DPR*1.6)%(W*DPR*1.6)-W*DPR*0.3;
+    if(th.live)th.live(cx,li,W*DPR,H*DPR,y,T.th,off,T.tw,lt);
+    else if(li===1&&fx()){const ty=y+T.th*0.32;cx.fillStyle=hexA(th.acc2,0.85);for(let k=0;k<2;k++){const tx=((t*90*(k?1:-0.7)*DPR-off*1.4+k*W*DPR*0.6)%(W*DPR*1.6)+W*DPR*1.6)%(W*DPR*1.6)-W*DPR*0.3;
       for(let j=0;j<7;j++)cx.fillRect(tx+j*9*DPR,ty+k*T.th*0.18,7*DPR,2*DPR)}}
   }
+  if(th.live)th.live(cx,3,W*DPR,H*DPR,0,0,camX*PPM*DPR,0,lt);
 }
 function drawMotes(th,camX,camY,t){if(!fx())return;screen();cx.fillStyle=th.mote;cx.globalAlpha=0.5;
   for(let i=0;i<22;i++){const sp=0.3+hash(i)*0.7;let x=((hash(i*3)*W*1.3-camX*PPM*0.5*sp+Math.sin(t*0.7+i)*20)%(W*1.3)+W*1.3)%(W*1.3);
@@ -1793,14 +1801,17 @@ function drawBike(pose,v,r,t,opt){
   opt=opt||{};world();cx.save();cx.translate(pose.x,pose.y);cx.rotate(pose.a);const k=P.WX/0.66;cx.scale(k,k);cx.lineJoin='round';cx.lineCap='round';cx.strokeStyle=INK;cx.lineWidth=0.05;
   if(opt.ghost){cx.globalAlpha=0.38}
   // hard update: rigid, the owner's request: the wheels stay fixed to the frame (no spring travel, no crouch or lean after a landing)
-  const wr=pose.wr||0;
+  const wr=pose.wr||0,own=!opt.ghost&&!opt.plain; // (the ghost and the garage's cards never wear a look)
+  if(own&&LOOK.bike)LOOK.bike(cx,pose,t);else{
   wheel(-0.66,-0.3,wr,v.c[1]);wheel(0.66,-0.3,wr,v.c[1]);
   if(pose.gas&&!opt.ghost)glow(-0.66,-0.3,0.62,v.c[1],0.35);                                              // the rear hub lights up on the gas
-  (BODY[v.k]||BODY.dirt)(v.c,t,G.popT,pose.gas,opt.ghost);
+  (BODY[v.k]||BODY.dirt)(v.c,t,G.popT,pose.gas,opt.ghost)}
+  if(own&&LOOK.rider&&!pose.rag)LOOK.rider(cx,pose,t); // only someone who won one has a rider, tucked in low; the crash circles stay the tank and the seat
   cx.restore();cx.globalAlpha=1;
+  if(own&&LOOK.rider&&pose.rag){cx.save();cx.translate(pose.rag.x,pose.rag.y);cx.rotate(pose.rag.a);cx.scale(k,k);LOOK.thrown(cx,pose,t);cx.restore()}
 }
 function groundShadow(tr,x,y){const gy=FL.groundTop(tr,x);if(gy==null)return;const hgt=y-gy;if(hgt>8)return;world();const k=clamp(1-hgt/8,0,1);
-  cx.fillStyle='rgba(0,0,8,'+(0.5*k)+')';cx.beginPath();cx.ellipse(x,gy+0.02,1.1*(0.6+0.4*k),0.14*k+0.04,0,0,TAU);cx.fill();glow(x,gy+0.05,1.3*(0.6+0.4*k),veh().c[1],0.25*k)}
+  cx.fillStyle='rgba(0,0,8,'+(0.5*k)+')';cx.beginPath();cx.ellipse(x,gy+0.02,1.1*(0.6+0.4*k),0.14*k+0.04,0,0,TAU);cx.fill();glow(x,gy+0.05,1.3*(0.6+0.4*k),lite(),0.25*k)}
 
 // ======================= GAME FLOW =======================
 function newRun(mode,opt){
@@ -1816,12 +1827,12 @@ function newRun(mode,opt){
 const lvCache={};function levelTrack(i){return lvCache[i]||(lvCache[i]=FL.level(LV[i]))}
 function restart(){
   G.s=FL.newState(G.tr);G.prev=snap(G.s,{});G.phase=G.mode==='demo'?'run':'ready';G.toggles=[];G.inQ.length=0;G.endAt=0;G.shown=false;G.pops.length=0;G.minis.length=0;G.runCoins=0;
-  G.replay=null;G.rec.length=0;G.newBest=false;G.simIn=FL.inCode(0,0);pnum=0;scarfPts=null;G.trail.length=0;G.rings=[];G.lastA=null;G.spin=0;G.flash=0;G.firsts={};G.combo=0;G.lastFin=null;G.crouch=0;G.lean=0;
+  G.replay=null;G.rec.length=0;G.newBest=false;G.simIn=FL.inCode(0,0);pnum=0;scarfPts=null;G.trail.length=0;if(LOOK.reset)LOOK.reset();G.rings=[];G.lastA=null;G.spin=0;G.flash=0;G.firsts={};G.combo=0;G.lastFin=null;G.crouch=0;G.lean=0;
   G.gs=G.ghost?FL.newState(G.tr):null;if(G.gs)G.gs.noPick=true;G.gk=0;G.gc=FL.inCode(0,0);
   const s=G.s;G.cam.x=s.x+camLead();G.cam.y=s.y+1.5;G.cam.z=1;G.cam.vx=0;
   hideAll();if(G.mode!=='demo'){$('hud').hidden=false;$('levelBar').hidden=!G.L;}
   setHint(G.mode==='demo'?'':readyHint());updateHud(true);
-  AU.song(THEMES.indexOf(theme()));
+  AU.song(THEMES.indexOf(place()));
   if(G.held&&G.mode!=='demo')beginRun(performance.now());
 }
 function readyHint(){return touchUI?TX('Touch and hold to ride. Hold in the air to flip'):TX('Hold {k} to ride. Hold it in the air to flip',{k:keyName('go')})}
@@ -1867,7 +1878,7 @@ function handleEvents(s){
   for(const e of s.ev){
     if(G.mode==='demo'){if(e.k==='bank'&&e.n)confetti(s.x,s.y,10);continue}
     switch(e.k){
-      case'touch':{const imp=e.imp||0;const gy=s.y-0.6;dust(s.x,gy,fx()?Math.round(6+imp*3):4,2.5+imp*0.7,theme().acc2);AU.S.land(imp+(e.air||0)*2);AU.S.chirp();if(fx()&&(imp>1.2||e.air>0.35)){(G.rings=G.rings||[]).push({x:s.x,y:gy+0.04,t:0,p:Math.min(1.6,0.6+imp*0.12+(e.air||0)*0.5),c:veh().c[1]});if(G.rings.length>4)G.rings.shift()}G.crouch=Math.min(1,0.4+imp*0.12+e.air*0.3);
+      case'touch':{const imp=e.imp||0;const gy=s.y-0.6,own=LOOK.land&&fx();if(own)LOOK.land(s.x,gy,imp,e.air||0,s.vx);else dust(s.x,gy,fx()?Math.round(6+imp*3):4,2.5+imp*0.7,theme().acc2);AU.S.land(imp+(e.air||0)*2);AU.S.chirp();if(fx()&&!own&&(imp>1.2||e.air>0.35)){(G.rings=G.rings||[]).push({x:s.x,y:gy+0.04,t:0,p:Math.min(1.6,0.6+imp*0.12+(e.air||0)*0.5),c:lite()});if(G.rings.length>4)G.rings.shift()}G.crouch=Math.min(1,0.4+imp*0.12+e.air*0.3);
         if(fx())G.shake=Math.max(G.shake,Math.min(0.5,imp*0.05+e.air*0.06));G.popT=1;break}
       case'bank':{let txt='',col='#f4f7ff',big=false;
         if(e.n>0){txt=e.n===1?(e.back?TX('Backflip!'):TX('Front flip!')):e.n===2?TX('Double flip!'):e.n===3?TX('Triple flip!'):e.n===4?TX('Quadruple flip!'):TX('{n}× flip!',{n:e.n});big=true;AU.S.flip(e.n,e.combo)}
@@ -1990,9 +2001,9 @@ let lastFrame=performance.now(),fpsT=0,fpsN=0,fps=60,tAnim=0;
 function render(now,dtReal){
   const th=theme(),s=G.s;tAnim+=dtReal;
   let pose,alpha=1;
-  if(G.replay){const r=G.rec[G.replay.i];pose={x:r.x,y:r.y,a:r.a,dR:r.dR,dF:r.dF,crash:r.crash&&r.t>=r.crashT,vx:0,t:r.t};}
+  if(G.replay){const r=G.rec[G.replay.i];pose={x:r.x,y:r.y,a:r.a,dR:r.dR,dF:r.dF,crash:r.crash&&r.t>=r.crashT,vx:0,t:r.t};pose.rag=pose.crash&&r.rag}
   else if(s){const a=G.phase==='run'?clamp((now-G.rt)/(DT*1000),0,1):1,p=G.prev;
-    pose={x:lerp(p.x,s.x,a),y:lerp(p.y,s.y,a),a:p.a+(s.a-p.a)*a,dR:s.dR,dF:s.dF,crash:!!s.crash,vx:s.vx,t:s.t}}
+    pose={x:lerp(p.x,s.x,a),y:lerp(p.y,s.y,a),a:p.a+(s.a-p.a)*a,dR:s.dR,dF:s.dF,crash:!!s.crash,vx:s.vx,t:s.t,rag:s.crash&&s.rag}}
   if(!pose)return;
   // camera: look ahead with speed, pull out on big air, keep the landing spot in view
   const cam=G.cam,vx=s?s.vx:0,vy=s?s.vy:0;
@@ -2026,20 +2037,22 @@ function render(now,dtReal){
   // light ribbon from the back wheel at speed
   {const ca=Math.cos(pose.a),sa=Math.sin(pose.a),rx=pose.x-ca*P.WX-sa*0.1,ry=pose.y-sa*P.WX+ca*0.1,T=G.trail;
     if(s&&!G.replay&&!pose.crash&&G.phase==='run'){T.push(rx,ry);if(T.length>36)T.splice(0,2)}else if(T.length)T.splice(0,2);
-    const a0=clamp((spd-9)/8,0,1);if(T.length>=6&&a0>0&&fx()){world();cx.globalCompositeOperation='lighter';cx.lineCap='round';const n=T.length/2;
-      for(let i=1;i<n;i++){const f=i/n;cx.strokeStyle=hexA(v.c[1],0.42*f*a0);cx.lineWidth=0.04+0.14*f;cx.beginPath();cx.moveTo(T[2*i-2],T[2*i-1]);cx.lineTo(T[2*i],T[2*i+1]);cx.stroke()}
+    const a0=clamp((spd-9)/8,0,1);if(LOOK.trail){if(fx())LOOK.trail(cx,rx,ry,pose,spd,!!(s&&!G.replay&&!pose.crash&&G.phase==='run'),!!(s&&(s.cR||s.cF)),dtReal,tAnim)}
+    else if(T.length>=6&&a0>0&&fx()){world();cx.globalCompositeOperation='lighter';cx.lineCap='round';const n=T.length/2;
+      for(let i=1;i<n;i++){const f=i/n;cx.strokeStyle=hexA(lite(),0.42*f*a0);cx.lineWidth=0.04+0.14*f;cx.beginPath();cx.moveTo(T[2*i-2],T[2*i-1]);cx.lineTo(T[2*i],T[2*i+1]);cx.stroke()}
       cx.globalCompositeOperation='source-over'}}
   if(s&&!G.replay){const air=!(s.cR||s.cF);G.crouch=Math.max(0,G.crouch-dtReal*2.5);
     G.lean+=(clamp((!air&&s.hold&&spd<12&&!s.lean?0.6:0)-(s.lean||0)*0.9,-1,1)-G.lean)*Math.min(1,dtReal*(s.lean?10:6));G.popT=Math.max(0,G.popT-dtReal*2.5);G.ear=clamp(spd/16,0,1)}
   pose.lean=G.lean;pose.crouch=Math.max(G.crouch,s&&!(s.cR||s.cF)&&s.lean?0.5:0);pose.wr=-(pose.x/P.WR);pose.ear=G.ear;
-  pose.gas=!!(s&&!G.replay&&s.hold&&(s.cR||s.cF)&&!pose.crash&&G.phase==='run');
+  pose.gas=!!(s&&!G.replay&&s.hold&&(s.cR||s.cF)&&!pose.crash&&G.phase==='run');pose.spd=spd;pose.air=!!(s&&!(s.cR||s.cF));
   // spin arcs: in a flip the nose and the tail leave short arcs of light, so the turn reads without a rider
   {const da=pose.a-(G.lastA==null?pose.a:G.lastA);G.lastA=pose.a;const rate=dtReal>0&&Math.abs(da)<1?da/dtReal:0;G.spin=(G.spin||0)+(rate-(G.spin||0))*Math.min(1,dtReal*12);
     const air=s&&!(s.cR||s.cF),w=Math.abs(G.spin);
     if(fx()&&air&&!pose.crash&&!G.replay&&w>1.6){world();cx.globalCompositeOperation='lighter';cx.lineCap='round';const sg=G.spin>0?1:-1,sw=Math.min(1.5,w*0.16),al=clamp((w-1.6)/2.2,0,1);
-      for(let e=0;e<2;e++){const a0=pose.a+0.2+e*Math.PI,R=e?0.98:0.8;for(let i=0;i<3;i++){const f0=i/3,f1=(i+1)/3;cx.strokeStyle=hexA(v.c[1],0.8*al*(1-f0));cx.lineWidth=0.13-0.035*i;cx.beginPath();
+      for(let e=0;e<2;e++){const a0=pose.a+0.2+e*Math.PI,R=e?0.98:0.8;for(let i=0;i<3;i++){const f0=i/3,f1=(i+1)/3;cx.strokeStyle=hexA(lite(),0.8*al*(1-f0));cx.lineWidth=0.13-0.035*i;cx.beginPath();
         cx.arc(pose.x,pose.y,R,a0-sg*sw*f0,a0-sg*sw*f1,sg>0);cx.stroke()}}
       cx.globalCompositeOperation='source-over'}}
+  if(LOOK.over)LOOK.over(cx,dtReal);
   // landing rings: a flat pulse of light runs out along the ground where the wheels came down
   if(G.rings&&G.rings.length){world();cx.globalCompositeOperation='lighter';for(let i=G.rings.length-1;i>=0;i--){const r=G.rings[i];r.t+=dtReal;const f=r.t/0.38;if(f>=1){G.rings.splice(i,1);continue}
       cx.strokeStyle=hexA(r.c,0.55*(1-f)*(1-f));cx.lineWidth=0.1*(1-f)+0.02;cx.beginPath();cx.ellipse(r.x,r.y,0.4+r.p*f*1.9,0.05+0.12*f,0,0,TAU);cx.stroke()}cx.globalCompositeOperation='source-over'}
@@ -2221,7 +2234,7 @@ function previewCard(c,it,tab,own){
   // draw a vehicle/rider with the game's own drawing code, on the small canvas
   const v=tab==='veh'?it:veh(),r=tab==='rid'?it:rid();
   {const gr=g.createLinearGradient(0,0,0,200);gr.addColorStop(0,'#0b0e26');gr.addColorStop(1,'#1c1f4e');g.fillStyle=gr;g.fillRect(0,0,300,200);g.fillStyle='#10142e';g.fillRect(0,150,300,50);g.fillStyle='#36e7ff';g.fillRect(0,148,300,3)}
-  swapCtx(g,()=>{K=70;OX=158;OY=150-0.68*70;scarfLocal=[-0.12,0.86,-0.28,0.84,-0.42,0.8,-0.56,0.78,-0.7,0.8];drawBike({x:0,y:0,a:0,dR:0.03,dF:0.03,wr:0.4,lean:0,crouch:0},v,r,1.2)});
+  swapCtx(g,()=>{K=70;OX=158;OY=150-0.68*70;scarfLocal=[-0.12,0.86,-0.28,0.84,-0.42,0.8,-0.56,0.78,-0.7,0.8];drawBike({x:0,y:0,a:0,dR:0.03,dF:0.03,wr:0.4,lean:0,crouch:0},v,r,1.2,{plain:true})});
   K=saveCx.K;OX=saveCx.OX;OY=saveCx.OY;scarfLocal=null;
 }
 function swapCtx(g,fn){const real=cx;cx=g;try{fn()}finally{cx=real}}
@@ -2276,6 +2289,10 @@ function boot(){
   if(window.BackRoomLang)document.addEventListener('backroom:lang',()=>{refreshMenu();hudLast={};updateHud(true)});
   toMenu();requestAnimationFrame(t=>{lastFrame=t;frame(t)});
 }
+// for locker.js: the parts of the drawing it hangs looks on, and onto(ctx, view, fn): the game's own drawing on another canvas
+window.FlipLooks={LOOK,FL,P,G,THEMES,VEH,fx,glow,view:()=>({K,OX,OY,DPR,W,H}),draw:{bike:drawBike,sky:drawSky,layers:drawLayers,motes:drawMotes,ground:drawGround,hazards:drawHazards,coins:drawCoins,shadow:groundShadow},
+  onto(c,v,fn){const o=[cx,W,H,DPR,PPM,K,OX,OY,bgCache,layerCache];cx=c;W=v.w;H=v.h;DPR=1;PPM=v.ppm;K=v.ppm;OX=v.x;OY=v.y;bgCache=v.bg||null;layerCache=v.layers||null;c.save();
+    try{fn();v.bg=bgCache;v.layers=layerCache}finally{c.restore();[cx,W,H,DPR,PPM,K,OX,OY,bgCache,layerCache]=o}}};
 // test hooks (only for automated browsers)
 if(TEST)window.__fl={FL,G,get save(){return save},set save(v){save=v},persist,loadSave,newRun,restart,toMenu,endRun,startReplay,THEMES,VEH,RID,CH,openGarage,openLevels,openChal,openSettings,openEditor,
   inputAt(t,h,l){G.held=!!h;G.inC=FL.inCode(h,l);if(h&&G.phase==='ready')beginRun(t);if(G.phase==='run')G.inQ.push({t,c:G.inC})},simulate,render:(n)=>render(n,1/60),setTheme(id){G.themeOverride=id;bgCache=null},popsClear(){G.pops.length=0},
