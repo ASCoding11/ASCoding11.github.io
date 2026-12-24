@@ -229,7 +229,7 @@
       }
     }
     function* through() {
-      var A = vec(15.8, 6.4, 56.4), B = GAP.clone().addScaledVector(GDIR, 1.45), qa = new T.Quaternion().setFromEuler(new T.Euler(1.3, .6, .9, 'YXZ')), qb = new T.Quaternion().setFromEuler(new T.Euler(.16, 2.25 + .13, .30, 'YXZ')), t = 0, i; box.visible = true; snd('whoosh', { rate: .55 });
+      var A = vec(15.8, 6.4, 56.4), B = GAP.clone().addScaledVector(GDIR, 1.45), qa = new T.Quaternion().setFromEuler(new T.Euler(1.3, .6, .9, 'YXZ')), qb = new T.Quaternion().setFromEuler(new T.Euler(.16, 2.25 + .13, .30, 'YXZ')), t = 0, i; box.visible = true; SR.glide(box, true); snd('whoosh', { rate: .55 });
       yield function (dt) { t = Math.min(1, t + dt / .4); box.position.lerpVectors(A, B, t); box.position.y += .7 * Math.sin(t * Math.PI); box.quaternion.slerpQuaternions(qa, qb, t); P0.copy(box.position); F.puff(P0.x, P0.y, P0.z, 2, { s0: .8, s1: 2.6, speed: 2, area: 1.2, col: [.10, .09, .09], a: .6 }); F.light(P0, 6, .06, [1, .5, .2], 12); return t >= 1; };
       at('ramWall', B, { rate: .55 }); at('doorBurst', B, { rate: .8 }); Cam.shake(.9); Cam.punch(-5); SR.hitstop(.08); lamps(.6, .5); F.chips(GAP.x, GAP.y, GAP.z, GDIR.x, .2, GDIR.z, 60, [.2, .17, .14], { speed: 12, size: 2.6 }); F.sparks(B.x, B.y, B.z, GDIR.x, .4, GDIR.z, 40, { speed: 13 }); for (i = 0; i < 14; i++) { var a = i / 14 * 6.283; P0.set(GAP.x - GDIR.z * Math.cos(a) * 2.2, GAP.y + Math.sin(a) * 2.2, GAP.z + GDIR.x * Math.cos(a) * 2.2); F.puff(P0.x, P0.y, P0.z, 1, { s0: .7, s1: 3, speed: 3, col: [.40, .35, .29], dir: GDIR }); }
       // it holds. Water in every crack, stones, and iron that groans
@@ -266,7 +266,7 @@
     var ST = new V3(), SA = new V3(); function rise(dt) {
       var s = shaft, In = SR.In, i; s.t += dt; s.v = M.damp(s.v, 9.5 + 2 * Math.sin(s.t * 1.3), .9, dt); s.hit = Math.max(0, s.hit - dt); s.y += s.v * (1 - .7 * s.hit) * dt; var cy = Cam.yaw, mx = In.move.x, my = In.move.y; s.vx = M.damp(s.vx || 0, (Math.sin(cy) * my - Math.cos(cy) * mx) * 4.2, 6, dt); s.vz = M.damp(s.vz || 0, (Math.cos(cy) * my + Math.sin(cy) * mx) * 4.2, 6, dt); s.x = M.clamp(s.x + s.vx * dt, -1.0, 1.0); s.z = M.clamp(s.z + s.vz * dt, -1.0, 1.0); P.pos.set(10 + s.x, s.y, 63.5 + s.z); P.S.fall = 0; P.S.air = true; P.S.y0 = s.y; P.steam = Math.max(.05, 1 - s.t / 7); SR.R.speed = .8;
       for (i = 0; i < 3; i++) F.steam(P.pos.x + M.rnd(-.3, .3), P.pos.y + .1, P.pos.z + M.rnd(-.3, .3), P1.set(M.rnd(-1.5, 1.5), -9, M.rnd(-1.5, 1.5)), 1.3, 1); if (Math.random() < .6) F.sparks(P.pos.x, P.pos.y, P.pos.z, 0, -1, 0, 3, { speed: 8 }); F.light(P0.copy(P.pos), 14, .05, [1, .6, .3], 9); Cam.shake(.02);
-      s.next -= dt; if (s.next <= 0 && s.y < 38) { s.next = M.rnd(.45, .8); var g = new T.Mesh(new T.BoxGeometry(M.rnd(1.2, 2.2), .24, .24), SR.Build.lit(new T.MeshStandardMaterial({ color: SR.col(0x5b4734), roughness: .9 }))); g.position.set(10 + M.rnd(-.8, .8), s.y + 17, 63.5 + M.rnd(-.8, .8)); g.rotation.set(M.rnd(-.4, .4), Math.random() * 6, M.rnd(-.4, .4)); L.root.add(g); s.rocks.push({ m: g, v: -2, w: M.rnd(-3, 3) }); }
+      s.next -= dt; if (s.next <= 0 && s.y < 38) { s.next = M.rnd(.45, .8); if (!s.plank) s.plank = new T.Mesh(new T.BoxGeometry(1, .24, .24), SR.Build.lit(new T.MeshStandardMaterial({ color: SR.col(0x5b4734), roughness: .9 }))); var g = SR.glide(s.plank.clone()); g.scale.x = M.rnd(1.2, 2.2); g.position.set(10 + M.rnd(-.8, .8), s.y + 17, 63.5 + M.rnd(-.8, .8)); g.rotation.set(M.rnd(-.4, .4), Math.random() * 6, M.rnd(-.4, .4)); L.root.add(g); s.rocks.push({ m: g, v: -2, w: M.rnd(-3, 3) }); }
       for (i = s.rocks.length - 1; i >= 0; i--) { var q = s.rocks[i]; q.v -= 6 * dt; q.m.position.y += q.v * dt; q.m.rotation.x += q.w * dt; P0.copy(P.cpos).setY(P.pos.y + 1.7); if (!q.hit && Math.abs(q.m.position.y - P0.y) < .9 && Math.hypot(q.m.position.x - P0.x, q.m.position.z - P0.z) < 1.0) { q.hit = 1; s.hit = .5; Cam.shake(.6); SR.hitstop(.05); snd('ramHit'); F.chips(q.m.position.x, q.m.position.y, q.m.position.z, 0, 1, 0, 20, [.36, .27, .18], { speed: 8 }); q.m.position.y = -99; } if (q.m.position.y < s.y - 12) { L.root.remove(q.m); s.rocks.splice(i, 1); } }
     }
 
@@ -282,7 +282,7 @@
       if (shaft && !L.shot) { L.shot = 1; Cam.cine = { pos: function () { return ST.set(10 - Math.sin(Cam.yaw) * 1.5, P.actor.root.position.y - 2.2, 63.5 - Math.cos(Cam.yaw) * 1.5); }, at: function () { return SA.set(10 + shaft.x * .6, P.actor.root.position.y + 5, 63.5 + shaft.z * .6); }, fov: 82, ease: .5 }; }
     }
     function legs2() { if (h.mode === 'down') return; }
-    function end() { if (L.day) F.drop(L.day); bottles.forEach(function (b) { b.g.removeFromParent(); }); bottles = []; if (tide) tide.t.dispose(); if (shaft && shaft.loop) shaft.loop.stop(); }
+    function end() { if (L.day) F.drop(L.day); bottles.forEach(function (b) { b.g.removeFromParent(); }); bottles = []; if (tide) tide.t.dispose(); if (shaft && shaft.loop) shaft.loop.stop(); if (shaft && shaft.plank) { shaft.plank.geometry.dispose(); shaft.plank.material.dispose(); } }
     L._t = { get h() { return h; }, get cage() { return cage; }, get sea() { return sea; }, get shaft() { return shaft; }, men: men };
     return L;
   };

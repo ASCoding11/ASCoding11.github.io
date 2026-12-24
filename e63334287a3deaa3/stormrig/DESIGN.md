@@ -89,6 +89,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **A `tween` begun in a scene ends with it**: when the scene is skipped every one of them jumps to its end first, so nothing it moves may be thrown away before that.
 * **Between two steps**: the game moves sixty times a second, the picture as often as the screen likes, and in slow motion several pictures fall into one step. Whatever moves is drawn between
   its last two places (`G.al` is how far), or it stutters. `G.drawing` is true while a picture is made; `h.at` of a boat answers for the picture then, and for the step otherwise.
+  A thing a step moves by hand: `SR.glide(object)` once (true: it tumbles); everything in `L.dyn` has it already. Inside a machine (springs, feet, claws): `this.soft(object, 'key key')`.
+  A mark on the display: give it the foe's own vector or `SR.Hud.seen(foe)`, never a copy. `tests/steps.js` finds whatever was forgotten: run it after adding something that moves.
 * **A scene's camera never goes under water** (cam.js): on a low shot it rides up over a passing wave. On a boat, place people by its real deck: the lifeboat's
   raised foredeck is at 2.1 m, its bow at 1.5 m, its side decks at 1.1 m.
 * **Kit's body in scenes** has poses of its own: `P.pose = 'ease'` (standing easy, feet apart), `'fall'` and `'jolt'`; `P.back` with `P.adrift` lays the body on its back in the

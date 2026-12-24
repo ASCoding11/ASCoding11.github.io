@@ -120,7 +120,7 @@
   };
   // marks over everybody still standing, and over nobody else. K.marks(list): called each frame. A mark belongs to the one it is over, not to a place in the list
   var tags = 0; K.marks = function (list, far) {
-    var n = 0, P = G.player, A = SR.Hud.marks, seen = {}; list.forEach(function (f) { if (!f.alive) return; n++; if (far && P && P.cpos.distanceTo(f.aim || f.c) > far) return; var id = 'f' + (f.tag || (f.tag = ++tags)); seen[id] = 1; if (!A[id]) SR.Hud.mark(id, function () { return f.aim || f.c; }, { kind: 'foe' }); });
+    var n = 0, P = G.player, A = SR.Hud.marks, seen = {}; list.forEach(function (f) { if (!f.alive) return; n++; if (far && P && P.cpos.distanceTo(f.aim || f.c) > far) return; var id = 'f' + (f.tag || (f.tag = ++tags)); seen[id] = 1; if (!A[id]) SR.Hud.mark(id, function () { return SR.Hud.seen(f); }, { kind: 'foe' }); });
     for (var k in A) if (!seen[k] && /^f\d+$/.test(k)) SR.Hud.unmark(k); return n;
   };
   K.unmark = function () { Object.keys(SR.Hud.marks).forEach(function (k) { if (/^f\d+$/.test(k)) SR.Hud.unmark(k); }); };

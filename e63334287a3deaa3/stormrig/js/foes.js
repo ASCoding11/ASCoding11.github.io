@@ -151,7 +151,7 @@
 
   // ------------------------------------------------------------------ things that fly off and lie about: tossed weapons, plates, chunks
   var loose = [], ax = new V3(), a1 = new V3(), qs = new T.Quaternion(), qf = new T.Quaternion(), qi = new T.Quaternion(), fl = {};
-  E.toss = function (m, v, life, o) { var d = Object.assign({ m: m, v: v.clone(), w: new V3(M.rnd(-1, 1), M.rnd(-1, 1), M.rnd(-1, 1)).normalize(), ws: M.rnd(5, 14), t: 0, life: life || 10, r: .06, up: .7, still: false }, o); loose.push(d); if (loose.length > 64) { for (var i = 0; i < loose.length - 1 && inView(loose[i].m.position); i++); kill(loose.splice(i < loose.length - 1 ? i : 0, 1)[0]); } return d; };
+  E.toss = function (m, v, life, o) { var d = Object.assign({ m: m, v: v.clone(), w: new V3(M.rnd(-1, 1), M.rnd(-1, 1), M.rnd(-1, 1)).normalize(), ws: M.rnd(5, 14), t: 0, life: life || 10, r: .06, up: .7, still: false }, o); loose.push(d); SR.glide(m, true); if (loose.length > 64) { for (var i = 0; i < loose.length - 1 && inView(loose[i].m.position); i++); kill(loose.splice(i < loose.length - 1 ? i : 0, 1)[0]); } return d; };
   // what they lay on is gone
   E.wake = function (x, z, r) { loose.forEach(function (d) { var p = d.m.position; if (d.still && Math.hypot(p.x - x, p.z - z) < r) { d.still = false; d.ws = M.rnd(.5, 2); d.v.set(M.rnd(-.8, .8), M.rnd(.2, 1), M.rnd(-.8, .8)); } }); };
   function kill(d) { if (d.end) d.end(d); if (d.m.parent) d.m.parent.remove(d.m); }

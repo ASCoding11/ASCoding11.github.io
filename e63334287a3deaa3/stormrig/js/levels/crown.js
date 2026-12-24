@@ -78,7 +78,7 @@
     }
     function left() { return guns.filter(function (g) { return g.alive; }).length; }
     function* letGo() {
-      SR.Hud.goal('Let it go'); SR.Hud.tip('Hold {fire}. Sweep it across the gunboats', 9, function () { return !left(); }); var t = 0; guns.forEach(function (g, i) { SR.Hud.mark('g' + i, function () { return g.c; }, { kind: 'foe', up: 3 }); });
+      SR.Hud.goal('Let it go'); SR.Hud.tip('Hold {fire}. Sweep it across the gunboats', 9, function () { return !left(); }); var t = 0; guns.forEach(function (g, i) { SR.Hud.mark('g' + i, function () { return SR.Hud.seen(g, 'c'); }, { kind: 'foe', up: 3 }); });
       yield function (dt) { guns.forEach(function (g, i) { if (!g.alive) SR.Hud.unmark('g' + i); }); if (!left()) t += dt; return fl.y < 30 || t > .75; };
       SR.Hud.goal(null); SR.Hud.tip(null); [0, 1].forEach(function (i) { SR.Hud.unmark('g' + i); }); lan.open = false;
     }

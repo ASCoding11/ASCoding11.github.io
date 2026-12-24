@@ -35,13 +35,32 @@
     var dt = real * sc; if (SR.Build && SR.Build.cur && !G.paused) SR.Build.frame(real); if (!G.paused) { SR.Cam.turn(In.look); acc += dt; var n = 0; while (acc >= STEP && n++ < 8) { step(STEP); acc -= STEP; In.clearEdges(); } if (n > 8) acc = 0; }
     draw(acc / STEP, dt, real);
   }
+  // Between two steps. What a step moves by hand (a door, a crate on its rope, a gun knocked out of a hand) is drawn between where it was and where it is:
+  // SR.glide(object), once; spin: it tumbles, and nobody reads its rotation. A step finds it where the last one left it, and whoever sets it while a
+  // picture is drawn has the last word
+  var glides = [];
+  SR.glide = function (o, spin) {
+    if (o && !glides.some(function (e) { return e.o === o; })) { var p = o.position, r = o.rotation, q = o.quaternion; glides.push({ o: o, spin: !!spin, a: p.clone(), b: p.clone(), d: p.clone(), ra: r.clone(), rb: r.clone(), rd: r.clone(), qa: q.clone(), qb: q.clone(), qd: q.clone(), f: false }); } return o;
+  };
+  function glideIn() { for (var i = 0; i < glides.length; i++) { var e = glides[i], o = e.o; if (o.position.equals(e.d)) o.position.copy(e.b); if (e.spin) { if (o.quaternion.equals(e.qd)) o.quaternion.copy(e.qb); e.qa.copy(o.quaternion); } else { if (o.rotation.equals(e.rd)) o.rotation.copy(e.rb); e.ra.copy(o.rotation); } e.a.copy(o.position); } }
+  function glideOut() { for (var i = 0; i < glides.length; i++) { var e = glides[i], o = e.o; e.f = true; e.b.copy(o.position); if (e.spin) e.qb.copy(o.quaternion); else e.rb.copy(o.rotation); if (e.a.distanceToSquared(e.b) > 6) { e.a.copy(e.b); e.qa.copy(e.qb); e.ra.copy(e.rb); } } }
+  function turn(a, b, al) { var d = M.wrap(b - a); return Math.abs(d) > .8 ? b : a + d * al; }
+  function glide(al) {
+    for (var i = glides.length - 1; i >= 0; i--) {
+      var e = glides[i], o = e.o; if (!o.parent) { glides.splice(i, 1); continue; }
+      if (e.f || o.position.equals(e.d)) o.position.lerpVectors(e.a, e.b, al); else { e.a.copy(o.position); e.b.copy(o.position); } e.d.copy(o.position);
+      if (e.spin) { if (e.f || o.quaternion.equals(e.qd)) o.quaternion.slerpQuaternions(e.qa, e.qb, al); else { e.qa.copy(o.quaternion); e.qb.copy(o.quaternion); } e.qd.copy(o.quaternion); }
+      else { if (e.f || o.rotation.equals(e.rd)) { if (!e.ra.equals(e.rb) || !o.rotation.equals(e.rb)) o.rotation.set(turn(e.ra.x, e.rb.x, al), turn(e.ra.y, e.rb.y, al), turn(e.ra.z, e.rb.z, al), e.rb.order); } else { e.ra.copy(o.rotation); e.rb.copy(o.rotation); } e.rd.copy(o.rotation); }
+      e.f = false;
+    }
+  }
   function step(dt) {
-    var L = G.level, i, l; G.drawing = false; G.time += dt; if (G.player) G.player.step(dt); for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
-    SR.Combat.step(dt); if (SR.Foes) SR.Foes.stepLoose(dt); if (SR.Rag) { SR.Rag.keep(); SR.Rag.update(dt); } stepScripts(dt); if (L.step) L.step(dt); if (SR.Way) SR.Way.step(dt);
+    var L = G.level, i, l; G.drawing = false; glideIn(); G.time += dt; if (G.player) G.player.step(dt); for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
+    SR.Combat.step(dt); if (SR.Foes) SR.Foes.stepLoose(dt); if (SR.Rag) { SR.Rag.keep(); SR.Rag.update(dt); } stepScripts(dt); if (L.step) L.step(dt); if (SR.Way) SR.Way.step(dt); glideOut();
   }
   function gone(a) { return a.gone; } function kept(a) { return !a.gone; }
   function draw(al, dt, real) {
-    var L = G.level, P = G.player, l = G.actors, i; G.drawing = true; G.al = al; if (SR.Rag) SR.Rag.blend(al); if (P) P.draw(al, dt, real); for (i = 0; i < l.length; i++) if (l[i].draw) l[i].draw(al, dt); if (L.draw) L.draw(dt, real, al);
+    var L = G.level, P = G.player, l = G.actors, i; G.drawing = true; G.al = al; glide(al); if (SR.Rag) SR.Rag.blend(al); if (P) P.draw(al, dt, real); for (i = 0; i < l.length; i++) if (l[i].draw) l[i].draw(al, dt); if (L.draw) L.draw(dt, real, al);
     if (P) { SR.Cam.frame(real * (G.scale < .1 ? .25 : 1), P); R.followSun(P.cpos); R.shadowSpan(P.height > 60 ? 104 : P.height > 14 ? 52 : 26); } if (SR.Water) SR.Water.update(dt); if (SR.W.nav) SR.W.navWarm(1); R.hurt = Math.max(0, R.hurt - real * 1.6); R.low = M.damp(R.low, P && !P.dead ? M.sat(1 - P.hp / P.hpMax / .35) * .8 : P && P.dead ? 1 : 0, 3, real); SR.FX.update(dt, real); if (SR.storyFrame) SR.storyFrame(G.paused ? 0 : real); if (SR.Audio) SR.Audio.frame(real); if (SR.Hud) SR.Hud.frame(real, dt); R.draw(real);
   }
   H.step = step; H.tick = tick; H.advance = function (s) { for (var t = 0; t < s - 1e-6; t += 1 / 60) { SR.In.update(1 / 60); tick(1 / 60); } };
@@ -49,14 +68,14 @@
 
   // ------------------------------------------------------------------ levels
   H.clear = function () {
-    var L = G.level; G.running = false; SR.emit('levelClear'); SR.stopScripts(); scripts = []; if (L && L.end) L.end(); G.actors.forEach(function (a) { if (a.dispose) a.dispose(); }); if (G.player) G.player.dispose(); G.player = null; G.actors = []; G.foes = []; G.allies = []; if (L && L.root) { R.scene.remove(L.root); var free = function (o) { if (o.isBatchedMesh) ['_matricesTexture', '_indirectTexture', '_colorsTexture'].forEach(function (k) { if (o[k]) o[k].dispose(); }); if (o.isLight) o.dispose(); if (o.isMesh || o.isPoints) { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); var m = o.material; if (m && !m.userData.keep) (Array.isArray(m) ? m : [m]).forEach(function (x) { x.dispose(); }); } }; L.root.traverse(free); for (var t in L.lv && L.lv.tpl) L.lv.tpl[t].traverse(free); }
+    var L = G.level; G.running = false; SR.emit('levelClear'); SR.stopScripts(); scripts = []; glides = []; if (L && L.end) L.end(); G.actors.forEach(function (a) { if (a.dispose) a.dispose(); }); if (G.player) G.player.dispose(); G.player = null; G.actors = []; G.foes = []; G.allies = []; if (L && L.root) { R.scene.remove(L.root); var free = function (o) { if (o.isBatchedMesh) ['_matricesTexture', '_indirectTexture', '_colorsTexture'].forEach(function (k) { if (o[k]) o[k].dispose(); }); if (o.isLight) o.dispose(); if (o.isMesh || o.isPoints) { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); var m = o.material; if (m && !m.userData.keep) (Array.isArray(m) ? m : [m]).forEach(function (x) { x.dispose(); }); } }; L.root.traverse(free); for (var t in L.lv && L.lv.tpl) L.lv.tpl[t].traverse(free); }
     G.level = null; SR.Combat.clear(); if (SR.Foes) SR.Foes.clearLoose(); SR.FX.clear(); if (SR.Water) SR.Water.clear(); R.setVolume(null); SR.Cam.cine = null; SR.Cam.camMode = null; SR.Cam.trauma = 0; SR.Cam.sideK = null; SR.Cam.distK = 1; R.speed = R.charge = R.low = R.hurt = 0; if (SR.Audio) SR.Audio.clear(); if (R.post) R.post.fin.uniforms.uFade.value = 0; if (SR.Use) SR.Use.clear();
   };
   // start(level, options, progress(0..1)): everything it needs is fetched, it is built, its shaders are made, and it begins
   H.start = function (L, opts, prog) {
     prog = prog || function () {}; hold(true); G.paused = true; H.clear(); G.level = L; L.opts = opts || {}; L.root = new T.Group(); R.scene.add(L.root); var a = 0, b = 0, c = 0, say = function () { prog(.05 + .4 * a + .2 * b + .25 * c); };
     return Promise.all([SR.Chars.load(['kitsuit'].concat(L.people || []), function (x) { a = x; say(); }), SR.Suit.load(L.rigs || [], function (x) { b = x; say(); }), L.assets ? L.assets(function (x) { c = x; say(); }) : null]).then(function () { a = b = c = 1; say(); return pause(); })
-      .then(function () { R.setAtmos(L.atmos || 'home'); SR.W.reset(L.bounds || { x0: -200, x1: 200, z0: -200, z1: 200 }); return L.build(L); }).then(function () { prog(.93); return pause(); }).then(function () { if (L.water) SR.Water.build(L.water); H.asked = false; if (L.begin) L.begin(L); if (!H.asked && H.fadeV > 0) SR.fade(0, .7); G.time = 0; acc = 0; G.hit = 0; G.slowT = 0; SR.In.reset(); draw(1, 1 / 60, 1 / 60); return R.warm(L); }).then(function () { prog(1); return pause(); })
+      .then(function () { R.setAtmos(L.atmos || 'home'); SR.W.reset(L.bounds || { x0: -200, x1: 200, z0: -200, z1: 200 }); return L.build(L); }).then(function () { prog(.93); return pause(); }).then(function () { for (var k in L.dyn) if (L.dyn[k] && L.dyn[k].isObject3D) SR.glide(L.dyn[k]); if (L.water) SR.Water.build(L.water); H.asked = false; if (L.begin) L.begin(L); if (!H.asked && H.fadeV > 0) SR.fade(0, .7); G.time = 0; acc = 0; G.hit = 0; G.slowT = 0; SR.In.reset(); draw(1, 1 / 60, 1 / 60); return R.warm(L); }).then(function () { prog(1); return pause(); })
       .then(function () { G.running = true; G.paused = false; H.go(); SR.emit('begin', L); hold(false); return L; }, function (e) { hold(false); throw e; });
   };
   // ../autores.js must not take the frames of loading for a slow computer, and begin every chapter blurred
