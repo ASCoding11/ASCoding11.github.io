@@ -78,7 +78,7 @@ ROOFS = json.load(open(G + 'tools/photos/heights.json'))
 TAKE = [(o['x'], o['z']) for o in ROOFS if re.match(r'rows\d', o['id'] or '') and o['share'] > .3 and o['share'] > o['city'] + .1 and not WEST and o['z'] > 3440 and AREA.contains(sg.Point(o['x'], o['z']))]
 if os.path.exists(S + 'take.json'): TAKE = [tuple(v) for v in J('take.json')]
 json.dump(TAKE, open(S + 'take.json', 'w')); taken = lambda c: any(math.hypot(c[0] - x, c[1] - z) < 1.2 for x, z in TAKE); CUT = [c for c in CUT if not (re.match(r'rows\d', c[3]) and taken(c))]
-BYHAND = {'764 22', '764 23', '772 66', '718 7502'} if WEST else set()      # lots of lowereastwesthand.js
+BYHAND = {'764 22', '764 23', '772 66', '718 7502'} if WEST else {'412 70'}      # lots of lowereastwesthand.js and lowereastsite.js
 own = lambda c: any(math.hypot(q[0] - c[0], q[1] - c[1]) < max(q[2], 1.0) for q in CUT)
 FORMS = 'tenement,brownstone,cast iron,loft,prewar,limestone,deco,postwar,project,intl,punched,glass,condo,civic,church,industrial,school,theatre,taxpayer,ribbon,concrete,hotel,rowhouse,grid,esb,chrysler,wtc,new law,arched,stores,round arch,three-part,garment,daylight,stripe,slabs,bands,panels,firehouse,decks,deco brick,grand,new loft,bay fronts'.split(',')
 MATS = re.findall(r"^    '([a-z]+):", open(G + 'js/city/walls.js').read(), re.M)
