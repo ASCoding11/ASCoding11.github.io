@@ -187,7 +187,7 @@ real ones in the public domain (`CREDITS.md`).
     in `js/heist.js`: every copy 90% or better, no fake noticed, never run, nobody chases you, out in 4 minutes), the
     director's for the guard (`ORDERS`: nobody arrested by mistake, both caught within 3 minutes, no picture gets
     out). There is nothing to win but the count. A guard's level also counts as won, without a time (`kept`), when the
-    museum shuts with nothing stolen and one of the two thieves in the cell.
+    museum shuts with nothing stolen and one of the two thieves in the cell; the director's wish is judged then too.
 
     **The round of the day** (`js/daily.js`, `WP.daily`, the button beside the levels, open once level 1 of
     that side is won) is one of levels 2 to 4, one twist, three paintings and a wish, the same for everybody on that day
@@ -205,7 +205,8 @@ real ones in the public domain (`CREDITS.md`).
     wishes granted; `kept`; `thiefRounds`; `did`, `{ t, g, w }`: ids of the twists won with as thief and as guard, and
     of the wishes granted) and `wetpaint:daily` (`{ 'yyyy-mm-dd': { thief: seconds, guard: seconds } }`, the last 400
     days, 0 for a win without a time), and nothing else. An older save without the optional fields loads as it was,
-    with those at nothing.
+    with those at nothing. `keep()` adds to what is stored and never takes away (best time of each level, every id and
+    count), so a round begun in one tab can't wipe what was won in another.
   - `js/twists.js` (`WP.twist`) **is the twist of the round:** one of six, picked at random and never the same twice
     running, told to both sides in one line on the start card and again as the round starts. A tour group fills a
     room that holds one of the three paintings (never the Jewel Room or the Reading Room, which have too few places
