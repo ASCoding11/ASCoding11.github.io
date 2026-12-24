@@ -1,0 +1,45 @@
+list: y_wobblyfood
+# Name a wobbly or jiggly food
+
+[said]
+jello
+pudding
+flan
+--- 3
+eggs
+jelly
+custard
+cheesecake
+tofu
+cake
+gummy bears
+--- 10
+marshmallow
+mochi
+yogurt
+ice cream
+cranberry sauce
+oysters
+mashed potatoes
+panna cotta
+noodles
+steak
+souffle
+meringue
+creme brulee
+mousse
+pancakes
+pie
+boba
+mozzarella
+sour cream
+whipped cream
+--- 30
+
+[gem]
+aspic
+creme caramel
+blancmange
+chawanmushi
+raindrop cake
+grass jelly

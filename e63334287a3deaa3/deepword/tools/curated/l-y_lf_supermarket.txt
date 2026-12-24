@@ -1,0 +1,52 @@
+list: y_lf_supermarket
+# Name something you'd find in a supermarket besides food
+
+[said]
+Shopping cart
+Cashier
+People
+--- 3
+Toilet paper
+Bags
+Shelves
+Workers
+Soap
+Flowers
+Paper towels
+--- 10
+Shampoo
+Money
+Baskets
+Magazines
+Cleaning supplies
+Freezer
+Diapers
+Medicine
+Toothpaste
+Signs
+Trash bags
+Cards
+Conveyor belt
+Laundry detergent
+Dog food
+Scale
+Doors
+Lights
+Paper plates
+Self checkout
+--- 30
+
+[lure]
+Gift cards
+Candles
+Lottery machine
+ATM
+Wet floor sign
+
+[gem]
+Conveyor belt divider
+Coupon
+Lobster tank
+Price scanner
+Loyalty card
+Coin counting machine

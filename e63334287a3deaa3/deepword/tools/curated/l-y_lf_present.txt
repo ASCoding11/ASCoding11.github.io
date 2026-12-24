@@ -1,0 +1,50 @@
+list: y_lf_present
+# Name a present someone might unwrap on Christmas morning
+
+[said]
+Toys
+Phone
+Clothes
+--- 3
+Socks
+Bike
+Legos
+Video game
+Books
+PlayStation
+Doll
+--- 10
+Laptop
+Teddy bear
+Money
+Gift card
+Xbox
+IPad
+Shoes
+Jewelry
+Candy
+Nintendo Switch
+Headphones
+Puppy
+Sweater
+Watch
+Pajamas
+Board game
+Perfume
+Candle
+Toy car
+Scooter
+--- 30
+
+[lure]
+Coal
+Underwear
+Fruitcake
+Gloves
+
+[gem]
+Music box
+Kaleidoscope
+Ant farm
+Telescope
+Ice skates

@@ -1,0 +1,44 @@
+prompt: 1146 | Name a country on the Atlantic Ocean (the Caribbean, the Gulf and the North Sea count)
+
+[said]
+United States
+Canada
+Brazil
+--- 3
+United Kingdom
+Spain
+Portugal
+France
+Mexico
+Ireland
+Cuba
+--- 10
+South Africa
+Argentina
+Iceland
+Morocco
+Jamaica
+Haiti
+Dominican Republic
+Colombia
+Venezuela
+Nigeria
+Bahamas
+Norway
+Scotland
+Ghana
+Senegal
+Panama
+Barbados
+Netherlands
+Costa Rica
+Belgium
+--- 30
+
+[gem]
+Mauritania
+Sao Tome and Principe
+Suriname
+Togo
+Gabon
+Guinea-Bissau

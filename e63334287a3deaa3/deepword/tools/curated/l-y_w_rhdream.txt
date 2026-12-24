@@ -1,0 +1,46 @@
+list: y_w_rhdream
+# Name a word that rhymes with DREAM
+
+[said]
+Team
+Cream
+Ice cream
+--- 3
+Scream
+Steam
+Stream
+Beam
+Seem
+Theme
+Gleam
+--- 10
+Extreme
+Supreme
+Daydream
+Laser beam
+Balance beam
+Sunbeam
+Meme
+Redeem
+Livestream
+Whipped cream
+Teem
+Sour cream
+Scheme
+Esteem
+Upstream
+Ream
+Blaspheme
+Moonbeam
+Dream team
+Self-esteem
+--- 30
+
+[gem]
+Bream
+Phoneme
+Double team
+Pyramid scheme
+Regime
+Downstream
+Bloodstream

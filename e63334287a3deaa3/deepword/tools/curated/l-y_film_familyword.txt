@@ -1,0 +1,38 @@
+list: y_film_familyword
+# Name a movie with a family word in its title (like mom, dad, brother or baby)
+
+[said]
+The Super Mario Bros. Movie
+The Boss Baby
+The Parent Trap
+--- 3
+Mamma Mia!
+The Karate Kid
+The Addams Family
+Spy Kids
+Diary of a Wimpy Kid
+Brother Bear
+Daddy Day Care
+--- 10
+Sister Act
+Father of the Bride
+The Princess Bride
+Corpse Bride
+Nanny McPhee
+Uncle Buck
+Honey, I Shrunk the Kids
+Daddy's Home
+Baby's Day Out
+Bride Wars
+Big Daddy
+Meet the Parents
+Mr. Mom
+The Sisterhood of the Traveling Pants
+Three Men and a Baby
+
+[gem]
+O Brother, Where Art Thou?
+Seven Brides for Seven Brothers
+Stepmom
+Baby Geniuses
+The Railway Children

@@ -1,0 +1,53 @@
+list: y_lf_gasstation
+# Name something you'd find at a gas station
+
+[said]
+Gas
+Cars
+Gas pump
+--- 3
+Candy
+People
+Chips
+Drinks
+Snacks
+Cashier
+Bathroom
+--- 10
+Trucks
+Air pump
+Gum
+Water
+Hot dogs
+Lottery tickets
+Car wash
+Coffee
+Ice
+Money
+ATM
+Energy drinks
+Oil
+Slushies
+Workers
+Trash can
+Pizza
+Donuts
+Sign
+Squeegee
+--- 30
+
+[lure]
+Diesel
+Windshield wiper fluid
+Air fresheners
+Sunglasses
+Lighters
+Antifreeze
+
+[gem]
+Free air for tires
+Hot dog roller
+Propane tanks
+Tire gauge
+Sunflower seeds
+Road map

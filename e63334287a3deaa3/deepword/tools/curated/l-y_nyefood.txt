@@ -1,0 +1,46 @@
+list: y_nyefood
+# Name something to eat at a New Year's party
+
+[said]
+chips
+pizza
+cookies
+--- 3
+cake
+chips and dip
+crackers
+popcorn
+grapes
+wings
+candy
+--- 10
+cheese
+cupcakes
+ham
+sandwiches
+ice cream
+chocolate
+shrimp
+brownies
+tacos
+steak
+chicken
+pigs in a blanket
+fruit
+hot dogs
+chips and salsa
+mozzarella sticks
+donuts
+meatballs
+sushi
+pretzels
+--- 30
+
+[gem]
+twelve grapes
+black-eyed peas
+hoppin john
+toshikoshi soba
+lentils
+vasilopita
+pickled herring

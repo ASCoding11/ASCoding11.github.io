@@ -1,0 +1,34 @@
+list: y_g_southafrica
+# Name a city or town in South Africa
+
+[said]
+Cape Town
+Johannesburg
+Pretoria
+--- 3
+Durban
+Soweto
+Port Elizabeth
+Bloemfontein
+Kimberley
+East London
+Stellenbosch
+--- 10
+Pietermaritzburg
+Rustenburg
+Sandton
+Polokwane
+George
+Knysna
+Nelspruit
+Hermanus
+Paarl
+Benoni
+Franschhoek
+
+[gem]
+Oudtshoorn
+Graaff-Reinet
+Plettenberg Bay
+Upington
+Magaliesburg

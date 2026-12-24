@@ -1,0 +1,45 @@
+list: y_sp_heat
+# Name a player who has played for the Miami Heat
+
+[said]
+LeBron James
+Dwyane Wade
+Jimmy Butler
+--- 3
+Chris Bosh
+Shaquille O'Neal
+Bam Adebayo
+Tyler Herro
+Ray Allen
+Udonis Haslem
+Goran Dragic
+--- 10
+Duncan Robinson
+Alonzo Mourning
+Kyle Lowry
+Mario Chalmers
+Hassan Whiteside
+Andre Iguodala
+Kevin Love
+Terry Rozier
+Jaime Jaquez Jr
+Tim Hardaway
+Gary Payton
+Norman Powell
+PJ Tucker
+Victor Oladipo
+Josh Richardson
+Shane Battier
+Chris Andersen
+Jason Williams
+Caleb Martin
+Andrew Wiggins
+--- 30
+
+[gem]
+Glen Rice
+Rony Seikaly
+Antoine Walker
+Dan Majerle
+Mike Miller
+Jamal Mashburn

@@ -1,0 +1,46 @@
+list: y_milkkind
+# Name a kind of milk or a milk substitute
+
+[said]
+chocolate milk
+almond milk
+whole milk
+--- 3
+2%
+oat milk
+skim milk
+strawberry milk
+soy milk
+coconut milk
+1%
+--- 10
+goat milk
+cow milk
+cashew milk
+lactose free milk
+vanilla milk
+buttermilk
+rice milk
+heavy cream
+condensed milk
+half and half
+powdered milk
+banana milk
+low fat
+organic milk
+reduced fat
+fairlife
+baby formula
+milkshake
+evaporated milk
+hemp milk
+--- 30
+
+[gem]
+macadamia milk
+sheep milk
+kefir
+yak milk
+pea milk
+horchata
+golden milk

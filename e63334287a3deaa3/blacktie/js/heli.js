@@ -39,7 +39,7 @@
     return g;
   }
 
-  H.clear = function () { var h = H.h; if (h) { if (h.g.parent) h.g.parent.remove(h.g); if (h.cone.parent) h.cone.parent.remove(h.cone); [h.g, h.cone].forEach(function (g) { g.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); }); var i = RP.G.ents.indexOf(h.ent); if (i >= 0) RP.G.ents.splice(i, 1); } H.h = null; H.wait = 0; stopSound(); };
+  H.clear = function () { var h = H.h; if (h) { if (h.g.parent) h.g.parent.remove(h.g); if (h.cone.parent) h.cone.parent.remove(h.cone); [h.g, h.cone].forEach(function (g) { g.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); }); var i = RP.G.ents.indexOf(h.ent); if (i >= 0) RP.G.ents.splice(i, 1); } H.h = null; H.wait = 0; };
 
   function spawn(p) {
     var g = build(), cone = g.userData.cone;
@@ -50,11 +50,10 @@
       takeDamage: function (amt, info) { if (!h.ent.alive) return; h.hp -= amt * (info && info.weapon && info.weapon.cat === 'heavy' ? 2.5 : 1); if (info && info.point) RP.FX.sparks(info.point.x, info.point.y, info.point.z, 0, -1, 0, 5); if (h.hp <= 0) down(h); } };
     RP.G.ents.push(h.ent);
     RP.emit('sub', 'Radio: Air unit inbound. Keep him pinned.', 3);
-    startSound();
   }
   function down(h) {
     h.ent.alive = false; h.state = 'down'; h.t = 0; h.spin = (Math.random() < 0.5 ? 1 : -1) * 3.5;
-    RP.emit('sub', 'Radio: We have lost the air unit!', 3); RP.emit('hitmark', 'kill');
+    RP.emit('sub', 'Radio: We have lost the air unit!', 3); RP.emit('hitmark', 'kill'); RP.emit('heliDown');
     if (RP.G.player) RP.G.player.kills++;
   }
 
@@ -111,7 +110,6 @@
       cone.position.copy(_mz); cone.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), _d.normalize());
       var wdt = h.tell > 0 ? 2.2 : 4.5; cone.scale.set(wdt, wdt, L); cone.material.opacity = h.tell > 0 ? 0.16 : 0.06;
     }
-    sound(h, p);
   };
   function gunner(h, p, dt) {
     h.fireT -= dt;
@@ -126,29 +124,11 @@
         // misses more while you move, in cover, or when it has only just seen you
         var spread = 1.6 + Math.min(5, p.speed * 0.55) + (p.state === 'cover' ? 2.5 : 0) + (p.vehicle ? Math.min(4, Math.abs(p.vehicle.v) * 0.2) : 0);
         RP.Combat.fire(h.ent, _mz.clone(), _d.clone(), GUN, { spread: spread * ({ easy: 1.5, normal: 1, hard: 0.75 }[RP.settings.difficulty] || 1) });
-        RP.FX.muzzle(_mz, _d, false); RP.Audio.shot('mg', _mz.clone());
+        RP.FX.muzzle(_mz, _d, false); RP.Audio.shot('mg', _mz.clone(), { by: h });
       }
       if (h.burst === 0) h.fireT = 2.6 + Math.random() * 1.8;
     } else if (h.tell > 0) {
       h.tell -= dt; if (h.tell <= 0) { if (los) { h.burst = 6 + Math.floor(Math.random() * 3); h.shotT = 0; } else h.fireT = 1; }
-    } else if (h.fireT <= 0 && los && p.alive) { h.tell = 0.55; RP.Audio.ui && RP.Audio.ui('tick'); if (RP.Alert.seen) RP.Alert.seen(p.pos); }
-  }
-
-  // rotor sound: a low thudding tone whose loudness falls with distance
-  var snd = null;
-  function startSound() {
-    var ctx = RP.Audio && RP.Audio.ctx; if (!ctx || snd) return;
-    try {
-      var o = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
-      o.type = 'sawtooth'; o.frequency.value = 62; lfo.type = 'square'; lfo.frequency.value = 19; lg.gain.value = 0.5; lp.type = 'lowpass'; lp.frequency.value = 380; g.gain.value = 0;
-      var am = ctx.createGain(); am.gain.value = 0.5; lfo.connect(lg); lg.connect(am.gain); o.connect(am); am.connect(lp); lp.connect(g); g.connect(ctx.destination); o.start(); lfo.start();
-      snd = { o: o, lfo: lfo, g: g };
-    } catch (e) { snd = null; }
-  }
-  function stopSound() { if (!snd) return; try { snd.g.gain.setTargetAtTime(0, RP.Audio.ctx.currentTime, 0.3); var s = snd; setTimeout(function () { try { s.o.stop(); s.lfo.stop(); } catch (e) {} }, 1200); } catch (e) {} snd = null; }
-  function sound(h, p) {
-    if (!snd) return;
-    var d = h.pos.distanceTo(p.pos), vol = (RP.settings.volume == null ? 1 : RP.settings.volume) * M.clamp(1 - d / 260, 0, 1) * 0.16;
-    snd.g.gain.setTargetAtTime(vol, RP.Audio.ctx.currentTime, 0.2);
+    } else if (h.fireT <= 0 && los && p.alive) { h.tell = 0.55; RP.Audio.ui('tick'); if (RP.Alert.seen) RP.Alert.seen(p.pos); }
   }
 })();

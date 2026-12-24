@@ -1,0 +1,47 @@
+list: y_animalgames
+# Name a toy, a board game or a video game that has an animal in it
+
+[said]
+Hungry Hungry Hippos
+Angry Birds
+Teddy bear
+--- 3
+Minecraft
+Animal Crossing
+Flappy Bird
+Sonic
+My Little Pony
+Donkey Kong
+Adopt Me
+--- 10
+Zoo Tycoon
+Pokémon
+Squishmallows
+Goat Simulator
+Nintendogs
+Beanie Babies
+Crossy Road
+Littlest Pet Shop
+Frogger
+Webkinz
+Rubber duck
+Monkey in the Middle
+Barrel of Monkeys
+Duck Hunt
+Stray
+FarmVille
+Furby
+Rocking horse
+Five Nights at Freddy's
+Bloons
+--- 30
+
+[gem]
+Pin the Tail on the Donkey
+Snakes and Ladders
+Crocodile Dentist
+Wingspan
+Untitled Goose Game
+Ecco the Dolphin
+Cooties
+Leapfrog

@@ -1,0 +1,41 @@
+list: y_song_20s
+# Name a hit song from the 2020s
+
+[said]
+Espresso
+Golden
+Birds of a Feather
+--- 3
+Levitating
+Drivers License
+Anti-Hero
+Flowers
+As It Was
+Good 4 U
+APT.
+--- 10
+Blinding Lights
+Heat Waves
+Butter
+Vampire
+Pink Pony Club
+We Don't Talk About Bruno
+Dynamite
+Beautiful Things
+Please Please Please
+Cardigan
+Savage Love
+What Was I Made For?
+Die with a Smile
+Peaches
+Lose Control
+Texas Hold 'Em
+Good Luck, Babe!
+Hot to Go!
+
+[gem]
+About Damn Time
+Stick Season
+Made You Look
+Glimpse of Us
+Astronaut in the Ocean

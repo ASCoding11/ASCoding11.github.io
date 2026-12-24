@@ -1,0 +1,46 @@
+list: y_crackerkind
+# Name a kind of cracker or crispbread
+
+[said]
+ritz
+saltine
+goldfish
+--- 3
+graham
+cheez-its
+animal
+triscuit
+wheat thins
+club
+oyster
+--- 10
+cheese
+whole wheat
+ritz bits
+rice
+town house
+peanut butter crackers
+pretzel crackers
+pita crackers
+premium
+cracker jacks
+teddy grahams
+soda crackers
+multigrain
+butter
+annie's
+seaweed
+everything
+garlic
+white cheddar
+firecracker
+--- 30
+
+[gem]
+matzo
+melba toast
+water crackers
+chicken in a biskit
+oatcakes
+hardtack
+papadum

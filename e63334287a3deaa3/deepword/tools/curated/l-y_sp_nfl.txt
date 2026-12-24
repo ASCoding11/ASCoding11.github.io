@@ -1,0 +1,41 @@
+list: y_sp_nfl
+# Name a famous NFL player
+
+[said]
+Tom Brady
+Patrick Mahomes
+Travis Kelce
+--- 3
+Peyton Manning
+Aaron Rodgers
+Lamar Jackson
+Josh Allen
+Joe Burrow
+Jalen Hurts
+Jerry Rice
+--- 10
+Odell Beckham Jr
+Joe Montana
+Rob Gronkowski
+Saquon Barkley
+Justin Jefferson
+Drew Brees
+Eli Manning
+Christian McCaffrey
+Dak Prescott
+JJ Watt
+Barry Sanders
+Walter Payton
+Emmitt Smith
+Deion Sanders
+Russell Wilson
+Randy Moss
+Marshawn Lynch
+Myles Garrett
+
+[gem]
+Jim Thorpe
+Larry Csonka
+Franco Harris
+Earl Campbell
+William Perry

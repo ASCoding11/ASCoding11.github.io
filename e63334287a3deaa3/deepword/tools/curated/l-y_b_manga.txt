@@ -1,0 +1,41 @@
+list: y_b_manga
+# Name a manga
+
+[said]
+Naruto
+One Piece
+Dragon Ball
+--- 3
+My Hero Academia
+Demon Slayer
+Jujutsu Kaisen
+Bleach
+Haikyu!!
+Spy × Family
+Hunter × Hunter
+--- 10
+Fullmetal Alchemist
+Black Clover
+Sailor Moon
+One-Punch Man
+Pokémon Adventures
+Fairy Tail
+Blue Lock
+Assassination Classroom
+The Promised Neverland
+Dr. Stone
+Dandadan
+Yu-Gi-Oh!
+Fruits Basket
+Ouran High School Host Club
+Case Closed
+Black Butler
+Komi Can't Communicate
+
+[gem]
+Astro Boy
+Yotsuba&!
+Doraemon
+Cardcaptor Sakura
+Slam Dunk
+The Way of the Househusband

@@ -1,0 +1,45 @@
+list: y_sc_lasth
+# Name a scientist or inventor whose last name starts with H
+
+[said]
+Stephen Hawking
+Edwin Hubble
+Robert Hooke
+--- 3
+Edmond Halley
+William Harvey
+Heinrich Hertz
+Werner Heisenberg
+Caroline Herschel
+William Herschel
+Grace Hopper
+--- 10
+Christiaan Huygens
+Elias Howe
+Milton Hershey
+Margaret Hamilton
+Dorothy Hodgkin
+Fritz Haber
+Otto Hahn
+Joseph Henry
+Ruth Handler
+Alexander von Humboldt
+Peter Higgs
+James Hutton
+Mark Humayun
+Hero
+Chris Hadfield
+Felix Hoffmann
+Beulah Henry
+James Hansen
+Jack Horner
+
+[gem]
+David Hilbert
+Reed Hastings
+Marcian Hoff
+Herman Hollerith
+Walter Hunt
+Fred Hoyle
+Oliver Heaviside
+Howard Hughes

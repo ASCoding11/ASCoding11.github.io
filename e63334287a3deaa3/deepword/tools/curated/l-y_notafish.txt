@@ -1,0 +1,43 @@
+list: y_notafish
+# Name something with "fish" in its name that is not really a fish
+
+[said]
+Jellyfish
+Starfish
+Cuttlefish
+--- 3
+Silverfish
+Crayfish
+Shellfish
+Kingfisher
+Crawfish
+Goldfish crackers
+Swedish Fish
+--- 10
+Go Fish
+Fisherman
+Fishbowl
+Fishing rod
+Fishnet
+Fishhook
+Fishtail braid
+Fishing cat
+Fish eagle
+Fisher
+Box jellyfish
+Fish tank
+Fishing boat
+Moon jellyfish
+Fish sticks
+Fishing
+Fish owl
+
+[gem]
+Lion's mane jellyfish
+Fishing spider
+Fishfly
+Flamboyant cuttlefish
+Crown-of-thorns starfish
+Fish crow
+Fisherman bat
+Fishmonger

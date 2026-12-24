@@ -1,0 +1,47 @@
+list: y_sc_oceanfloor
+# Name something at the bottom of the ocean
+
+[said]
+sand
+Titanic
+shipwreck
+--- 3
+treasure
+crab
+fish
+anglerfish
+seaweed
+coral
+rocks
+--- 10
+shells
+starfish
+trash
+octopus
+SpongeBob
+Atlantis
+bones
+submarine
+lobster
+gold
+jellyfish
+stingray
+sea cucumber
+sponge
+Mariana Trench
+volcano
+anchor
+Bikini Bottom
+whale skeleton
+eel
+--- 30
+
+[gem]
+hydrothermal vent
+tube worms
+internet cables
+giant isopod
+manganese nodules
+Dumbo octopus
+Davy Jones's locker
+lost shipping container

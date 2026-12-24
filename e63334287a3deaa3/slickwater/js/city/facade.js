@@ -92,6 +92,8 @@
 
   // paint and brick a city has breathed on: less colour, a little darker
   function aged(hex, k) { var c = RP.col(hex), l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return { r: (l + (c.r - l) * k) * 0.9, g: (l + (c.g - l) * k) * 0.9, b: (l + (c.b - l) * k) * 0.9 }; }
+  // red and orange walls: the colours in the lists come off sunlit photographs. Weathered brick with its mortar has a good third as much blue as red, seldom less; what goes beyond that is halved and more
+  function calm(c) { if (c.r <= c.g || c.g < c.b * 0.95) return c; var s = 1 - c.b / c.r, k, l; if (s < 0.56) return c; k = (0.56 + (s - 0.56) * 0.4) / s; l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return { r: l + (c.r - l) * k, g: l + (c.g - l) * k, b: l + (c.b - l) * k }; }
   // the table the shader reads (tSt): a row a form · from COMP on what a form is put together from · TRADES: the rooms behind the shop signs · MATS: the materials
   var W = 32, H = 256, COMP = F.COMP = 64, TRADES = F.TRADES = 128, MATS = F.MATS = 140;
   function table() {
@@ -107,7 +109,7 @@
     });
     M.list.forEach(function (m, j) {
       var L = S.id[m.tex], r = MATS + j; put(r, 0, [L, 1 / S.L[L][1], m.jw, m.jh]); put(r, 1, [1 / S.L[L][2], 1 / S.L[L][3], 1 / S.L[L][4], 1 / S.L[L][5]]); put(r, 2, [m.rough, m.metal, m.f0, 0]);
-      c = RP.col(m.wall); if (!m.f0) c.b *= 0.90; put(r, 3, [c.r, c.g, c.b]);   // (the sky puts that blue back on brick and stone)
+      c = RP.col(m.wall); if (!m.f0) { c.b *= 0.90; c = calm(c); } put(r, 3, [c.r, c.g, c.b]);   // (the sky puts that blue back on brick and stone)
       for (k = 0; k < 4; k++) { c = RP.col(m.trim[k % m.trim.length]); put(r, 4 + k, [c.r, c.g, c.b]); c = RP.col(m.dark[k % m.dark.length]); put(r, 8 + k, [c.r, c.g, c.b]); }
     });
     var t = F.U.tSt.value = new T.DataTexture(A, W, H, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
@@ -268,6 +270,8 @@
     '  if (brick && P3.x < 4.0) { vec2 c = vec2(u * 0.17 + vA.z, y * 0.29), i = floor(c), f = fract(c); float r = h21(i + seed), a = step(0.10 + 0.3 * h21(i + 3.0), f.x) * step(f.x, 0.95 - 0.35 * h21(i + 5.0)) * step(0.12 + 0.3 * h21(i + 7.0), f.y) * step(f.y, 0.95 - 0.3 * h21(i + 9.0)); if (r < 0.16 * age + 0.03) wall *= mix(vec3(1.0), r < 0.09 ? vec3(1.20, 1.16, 1.12) : vec3(0.80, 0.79, 0.82), a); }',
     '#ifdef RELIEF', '  float run = stain(vec2(u * 0.41 + vA.z * 0.7, y * 0.013 + 0.3), max(w.x * 0.41, w.y * 0.013));', '#else', '  float run = streak;', '#endif',
     '  { wall *= 1.0 - age * 0.42 * smoothstep(1.0, 0.62, run); float up = y + (big - 1.0) * 1.6; if (foot) wall *= mix(vec3(1.0 - 0.45 * age, 1.0 - 0.47 * age, 1.0 - 0.50 * age), vec3(1.0), smoothstep(-0.1, 1.5, up)); }',
+    // the backs and party walls: nobody cleans them, so they weather in big patches; and the lower down, the more of their light has the yard or the neighbours in its way
+    '  if (!front) { wall *= clamp(0.93 + (big - 1.0) * 1.9 + (run - 1.0) * 1.2, 0.74, 1.10); fOcc *= mix(0.66, 1.0, smoothstep(-2.0, 24.0, y)); }',
     '  float corH = P6.x > 0.5 && (wf & 64) != 0 ? P6.y : 0.0, corTop = top;',
     '  SHOPFIND float base = P5.z;',
     // glass towers, each its own rhythm (unless its flag 8 says to do as the table does): 1 wide panes, 2 bands of panels, 3 uprights
@@ -337,9 +341,9 @@
     '        if (home) { float more = max(0.0, 3.4 - rw); ins = photo(vec2(en.x + more * 0.5, en.y), vec3(-v.x, -v.y, v.z), vec3(rw + more, fh, 4.5), 20.0 + floor(h11(rid * 3.1 + fl * 17.0 + seed) * 11.99), h2 < 0.5 ? 1.0 : -1.0, lc * lamp * 1.45); } else ins = room(en, vec3(-v.x, -v.y, v.z), vec3(rw, fh, 6.0), rid * 3.1 + fl * 17.0 + seed, lamp); } else',
     '#endif',
     '      ins += lc * lamp * mix(0.34, 1.05, far);',
-    // blinds, shades and curtains: cloth behind the glass (an office has the same at all its panes; dark glass lets less light in and out again). Sun and sky light it as they light the wall (cBl goes into the wall's own colour), the lamp lights it from inside
-    '      float wee = smoothstep(0.30, 0.90, max(w.x / sb, w.y / fh)), many = home ? min(P4.y * 1.3, 0.82) : P4.y; vec2 of = home ? vec2(ph, pk) : vec2(h21(ro * 1.9 + seed + 41.0), h21(ro * 2.9 + seed + 43.0)); float drop = mix(of.y < many ? (home ? 0.16 + 0.84 * ph : 0.12 + 0.88 * of.x * of.x) : 0.0, many * (home ? 0.58 : 0.43), wee), bl = P1.y == 7.0 ? 0.0 : mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far), cz = h21(id + 2.0);',
-    '      vec3 cB = home ? (cz < 0.62 ? vec3(0.74, 0.73, 0.69) : cz < 0.86 ? vec3(0.64, 0.58, 0.46) : vec3(0.36, 0.36, 0.35)) : mix(vec3(0.66, 0.66, 0.63), vec3(0.58, 0.53, 0.44), step(0.5, h11(seed + 23.0))) * (0.84 + 0.16 * cz); cB = mix(cB, vec3(0.62, 0.60, 0.55), wee) * (0.9 + 0.1 * cos(g.y * 95.0) * smoothstep(0.03, 0.01, w.y));',
+    // blinds, shades and curtains: cloth behind the glass, under the window's head in its shade (an office has the same at all its panes, one a little higher than the next; dark glass lets less light in and out again). Sun and sky light it as they light the wall (cBl goes into the wall's own colour), the lamp lights it from inside
+    '      float wee = smoothstep(0.30, 0.90, max(w.x / sb, w.y / fh)), many = home ? min(P4.y * 1.3, 0.82) : P4.y; vec2 of = home ? vec2(ph, pk) : vec2(h21(ro * 1.9 + seed + 41.0), h21(ro * 2.9 + seed + 43.0)); float hg = clamp(of.x + (ph - 0.5) * 0.34, 0.0, 1.0), drop = mix(of.y < many ? (home ? 0.16 + 0.84 * ph : 0.12 + 0.88 * hg * hg) : 0.0, many * (home ? 0.58 : 0.43), wee), bl = P1.y == 7.0 ? 0.0 : mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far), cz = h21(id + 2.0);',
+    '      vec3 cB = home ? (cz < 0.62 ? vec3(0.74, 0.73, 0.69) : cz < 0.86 ? vec3(0.64, 0.58, 0.46) : vec3(0.36, 0.36, 0.35)) : mix(vec3(0.66, 0.66, 0.63), vec3(0.58, 0.53, 0.44), step(0.5, h11(seed + 23.0))) * (0.84 + 0.16 * cz); cB = mix(cB, vec3(0.62, 0.60, 0.55), wee) * (0.9 + 0.1 * cos(g.y * 95.0) * smoothstep(0.03, 0.01, w.y)) * mix(0.62, 1.0, max(smoothstep(0.0, 0.7, gs.y - g.y), wee * 0.7)) * (home ? 1.0 : 0.74);',
     '      if (h21(id + 11.0) < 0.35 && P1.y < 3.0) { float cu = cov(abs(q.x), ww * (0.22 + 0.2 * ph), ww, w.x); bl = max(bl, cu * (1.0 - far)); cB = mix(cB, cz < 0.6 ? vec3(0.68, 0.66, 0.61) : mix(vec3(0.52, 0.44, 0.34), vec3(0.28, 0.20, 0.19), ph), cu) * (0.88 + 0.12 * sin(q.x * 60.0) * smoothstep(0.03, 0.01, w.x)); }',
     '      if (cs < 1.0 && ph < 0.6) { bl = 1.0; cB = vec3(0.60, 0.63, 0.61); } ins = mix(ins, cB * lc * lamp * 0.62, bl); float thr = max(0.3, 1.0 - 2.2 * f0); cBl = cB * bl * thr * thr;',   // (a bathroom's frosted glass)
     '      if (P1.y == 7.0) { vec2 cg = floor(g / 0.16); ins = mix(vec3(0.05, 0.07, 0.16), mix(vec3(0.20, 0.03, 0.03), vec3(0.16, 0.12, 0.03), h21(cg + 3.0)), h21(cg)) * (0.35 * uSkyC + uHr.y * uHr.z * 1.3); }',

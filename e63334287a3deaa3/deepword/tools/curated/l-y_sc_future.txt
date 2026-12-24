@@ -1,0 +1,47 @@
+list: y_sc_future
+# Name something people might invent or do in the future
+
+[said]
+flying car
+time machine
+robots
+--- 3
+teleporter
+live on Mars
+hoverboard
+cure for cancer
+self-driving cars
+live on the Moon
+meet aliens
+--- 10
+space travel
+AI
+jet pack
+flying skateboard
+holograms
+live forever
+clone people
+robot teachers
+hologram phone
+bring back dinosaurs
+invisibility cloak
+underwater city
+robot dog
+talk to animals
+floating cities
+electric cars
+lightsaber
+robot chef
+food pills
+read minds
+--- 30
+
+[gem]
+bring back the woolly mammoth
+homework machine
+self-cleaning house
+weather control
+fusion power
+lab-grown meat
+dog translator
+shrink ray

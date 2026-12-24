@@ -1,0 +1,43 @@
+list: y_b_comic
+# Name a comic book or graphic novel
+
+[said]
+Spider-Man
+Batman
+Dog Man
+--- 3
+Superman
+X-Men
+Avengers
+Captain Underpants
+Smile
+Amulet
+Archie
+--- 10
+Garfield
+Teenage Mutant Ninja Turtles
+Wonder Woman
+Iron Man
+Big Nate
+The Baby-Sitters Club
+Drama
+Sisters
+Captain America
+Heartstopper
+Fantastic Four
+New Kid
+Hulk
+Calvin and Hobbes
+Bone
+Justice League
+Thor
+Black Panther
+The Flash
+
+[gem]
+Tintin
+Asterix
+El Deafo
+Roller Girl
+American Born Chinese
+Casper the Friendly Ghost

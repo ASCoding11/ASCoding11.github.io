@@ -1,0 +1,39 @@
+list: y_shrimpcrab
+# Name a dish made with shrimp, crab or lobster
+
+[said]
+shrimp cocktail
+crab cakes
+lobster roll
+--- 3
+shrimp scampi
+fried shrimp
+shrimp tacos
+crab legs
+lobster mac and cheese
+shrimp and grits
+lobster tail
+--- 10
+coconut shrimp
+shrimp fried rice
+crab rangoon
+shrimp alfredo
+popcorn shrimp
+california roll
+lobster bisque
+garlic shrimp
+seafood boil
+gumbo
+jambalaya
+shrimp pasta
+grilled shrimp
+shrimp tempura
+sushi
+crab dip
+
+[gem]
+lobster thermidor
+cioppino
+she-crab soup
+crab louie
+lobster newberg

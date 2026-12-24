@@ -1,0 +1,41 @@
+prompt: 1150 | Name a country that has a desert
+
+[said]
+Egypt
+United States
+Saudi Arabia
+--- 3
+Australia
+Mexico
+Morocco
+Libya
+Algeria
+China
+Chile
+--- 10
+India
+Israel
+Iraq
+Iran
+Sudan
+Mongolia
+South Africa
+United Arab Emirates
+Niger
+Namibia
+Jordan
+Peru
+Pakistan
+Afghanistan
+Argentina
+Mali
+Chad
+Qatar
+Kuwait
+Tunisia
+--- 30
+
+[gem]
+Turkmenistan
+Mauritania
+Eritrea

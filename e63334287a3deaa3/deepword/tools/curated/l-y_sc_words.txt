@@ -1,0 +1,47 @@
+list: y_sc_words
+# Name a word you might hear in science class
+
+[said]
+experiment
+atom
+cell
+--- 3
+hypothesis
+energy
+gravity
+chemical
+element
+molecule
+lab
+--- 10
+microscope
+reaction
+beaker
+gas
+matter
+mass
+force
+DNA
+periodic table
+theory
+biology
+chemistry
+physics
+density
+velocity
+planet
+volume
+electricity
+evolution
+mitochondria
+--- 30
+
+[gem]
+osmosis
+hydraulics
+symbiosis
+covalent
+entropy
+catalyst
+refraction
+homeostasis

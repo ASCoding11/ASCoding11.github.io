@@ -1,0 +1,47 @@
+list: y_manylegs
+# Name an animal with more than four legs, arms or tentacles
+
+[said]
+Octopus
+Spider
+Centipede
+--- 3
+Squid
+Millipede
+Ant
+Crab
+Caterpillar
+Jellyfish
+Lobster
+--- 10
+Bee
+Starfish
+Tarantula
+Beetle
+Scorpion
+Fly
+Ladybug
+Grasshopper
+Shrimp
+Cricket
+Butterfly
+Cockroach
+Mosquito
+Praying mantis
+Cuttlefish
+Tick
+Bug
+Wasp
+Black widow
+Dragonfly
+--- 30
+
+[gem]
+Nautilus
+Horseshoe crab
+Sea spider
+Dumbo octopus
+Pill bug
+Vampire squid
+Brittle star
+Velvet worm

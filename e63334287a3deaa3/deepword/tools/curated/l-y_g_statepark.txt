@@ -1,0 +1,41 @@
+list: y_g_statepark
+# Name a state park in the United States
+
+[said]
+Custer State Park
+Niagara Falls State Park
+Valley of Fire
+--- 3
+Anza-Borrego
+Dead Horse Point
+Letchworth State Park
+Starved Rock
+Big Basin Redwoods
+Stone Mountain
+Palo Duro Canyon
+--- 10
+Bear Mountain
+Watkins Glen
+Hocking Hills
+Bahia Honda
+Fall Creek Falls
+Red Rock Canyon
+Jones Beach
+Chimney Rock
+Adirondack Park
+Baxter State Park
+Brown County State Park
+Mackinac Island State Park
+Point Lobos
+Goblin Valley
+Julia Pfeiffer Burns State Park
+Smith Rock
+
+[gem]
+Kartchner Caverns
+Bodie
+Weeki Wachee Springs
+Enchanted Rock
+Slide Rock
+Tallulah Gorge
+Crater of Diamonds

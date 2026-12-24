@@ -1,0 +1,45 @@
+list: y_sc_roman
+# Name a Roman numeral from 1 to 1,000 (like XIV)
+
+[said]
+V
+X
+I
+--- 3
+IV
+IX
+III
+VI
+II
+VII
+L
+--- 10
+C
+XV
+XII
+XX
+M
+D
+VIII
+XI
+XIII
+XL
+XVI
+XC
+CD
+XIX
+CM
+XVII
+XVIII
+LX
+CC
+XXI
+--- 30
+
+[gem]
+XLIX
+CDXLIV
+DCLXVI
+XCIX
+CMXCIX
+LXXXVIII

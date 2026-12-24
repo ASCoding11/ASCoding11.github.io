@@ -1,0 +1,47 @@
+list: y_sc_changecolor
+# Name something that can change color
+
+[said]
+chameleon
+leaves
+mood ring
+--- 3
+traffic light
+sky
+hair
+octopus
+LED lights
+eyes
+skin
+--- 10
+paint
+banana
+clothes
+squid
+tomato
+light
+ocean
+lava lamp
+bruise
+flowers
+seasons
+tree
+chicken
+toast
+face
+Hot Wheels color-changing car
+apple
+sunset
+sun
+car
+--- 30
+
+[gem]
+cuttlefish
+transition lenses
+litmus paper
+Statue of Liberty
+hydrangea
+moon
+avocado
+arctic fox

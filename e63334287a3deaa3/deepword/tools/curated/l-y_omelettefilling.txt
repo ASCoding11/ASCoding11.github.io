@@ -1,0 +1,38 @@
+list: y_omelettefilling
+# Name something you would put in an omelette
+
+[said]
+cheese
+eggs
+ham
+--- 3
+bacon
+peppers
+mushrooms
+onions
+spinach
+sausage
+tomatoes
+--- 10
+salt
+avocado
+jalapenos
+feta
+potatoes
+salsa
+chives
+milk
+butter
+broccoli
+hot sauce
+olives
+turkey
+garlic
+chicken
+
+[gem]
+smoked salmon
+gruyere
+asparagus
+goat cheese
+chervil

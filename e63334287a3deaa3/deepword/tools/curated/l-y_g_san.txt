@@ -1,0 +1,47 @@
+list: y_g_san
+# Name a place with "San" or "Santa" in its name (like San Diego)
+
+[said]
+San Diego
+San Francisco
+San Antonio
+--- 3
+San Jose
+Santa Monica
+Santa Barbara
+Santa Fe
+Santa Cruz
+San Juan
+Santa Clara
+--- 10
+San Bernardino
+Santa Ana
+San Salvador
+San Marino
+Santa Rosa
+Santa Clarita
+San Mateo
+San Rafael
+Santa Maria
+San Luis Obispo
+San Marcos
+San Angelo
+San Clemente
+San Fernando
+San Gabriel
+San Pedro
+San Leandro
+Santa Claus
+San Sebastian
+Santa Paula
+--- 30
+
+[gem]
+San Pedro Sula
+Santa Ynez
+San Miguel de Allende
+San Andreas
+Santa Cruz de la Sierra
+San Gimignano
+Santa Marta
+San Quentin

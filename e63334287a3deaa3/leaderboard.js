@@ -95,7 +95,7 @@
     if (!window.BackRoomLang) { if (n < 100) setTimeout(function () { es(n + 1); }, 100); return; }
     BackRoomLang.add({
       'Most miles flown across the Back Room, and the best in each game.': 'Las millas más voladas en The Back Room, y lo mejor de cada juego.',
-      'Players': 'Jugadores', 'Leaderboard type': 'Tipo de tabla', 'Aisle board': 'Tabla de Aisles',
+      'Players': 'Jugadores', 'Leaderboard type': 'Tipo de tabla', 'Aisle board': 'Tabla de Aisles', 'Schools': 'Escuelas',
       'Ranked': 'Con ranking', 'Unranked': 'Sin ranking', 'Total': 'Total', 'Match type': 'Tipo de partida',
       'Ranked: scores from ranked play. Badges and titles go by these boards.': 'Con ranking: puntajes de partidas con ranking. Las insignias y los títulos se deciden con estas tablas.',
       'Unranked: scores from play with a game’s switch on Unranked, counted since December 2026. Elo is never unranked.': 'Sin ranking: puntajes de partidas con el interruptor del juego en Sin ranking, contados desde diciembre de 2026. El Elo nunca es sin ranking.',
@@ -1399,8 +1399,12 @@
   // The Aisle boards (aisles.js draws them from these same rows), not in a game's own panel. They have their own tab,
   // Players | Aisles, above the controls (the hub only): Players shows the Board menu, Aisles shows Aisle Miles | Aisle Elo.
   var AISLE = GAME ? {} : { 'aisle-miles': 'Aisle Miles', 'aisle-elo': 'Aisle Elo' };
+  // The School board (school.js draws it from these same rows, like the Aisle boards): a third tab, Schools.
+  var SCHOOLB = GAME ? {} : { 'school-miles': 'School Miles' };
+  // Which tab a view belongs to: 'aisles', 'schools' or '' (Players).
+  function tabOf(g) { return AISLE[g] ? 'aisles' : SCHOOLB[g] ? 'schools' : ''; }
   var $tabs = el('div', 'lbd-span lbd-tabs'); $tabs.setAttribute('role', 'group'); $tabs.setAttribute('aria-label', 'Leaderboard type');
-  [['players', 'Players'], ['aisles', 'Aisles']].forEach(function (x) { var b = el('button', '', x[1]); b.type = 'button'; b.setAttribute('data-tab', x[0]); $tabs.append(b); });
+  [['players', 'Players'], ['aisles', 'Aisles'], ['schools', 'Schools']].forEach(function (x) { var b = el('button', '', x[1]); b.type = 'button'; b.setAttribute('data-tab', x[0]); $tabs.append(b); });
   var $abd = el('div', 'lbd-span'); $abd.setAttribute('role', 'group'); $abd.setAttribute('aria-label', 'Aisle board');
   Object.keys(AISLE).forEach(function (k) { var b = el('button', '', AISLE[k]); b.type = 'button'; b.setAttribute('data-a', k); $abd.append(b); });
   $tabs.hidden = $abd.hidden = !!GAME;
@@ -1493,7 +1497,7 @@
   var VIEW_KEY = GAME ? 'lb:view:' + GAME : 'lb:view';
   try {
     var sv = JSON.parse(ls(VIEW_KEY) || 'null');
-    if (sv && (sv.g === 'all' || BY[sv.g] || AISLE[sv.g])) view = { g: sv.g, b: typeof sv.b === 'string' ? sv.b.slice(0, 40) : 's', t: typeof sv.t === 'string' && TRACKS[sv.t] ? sv.t : '' };
+    if (sv && (sv.g === 'all' || BY[sv.g] || tabOf(sv.g))) view = { g: sv.g, b: typeof sv.b === 'string' ? sv.b.slice(0, 40) : 's', t: typeof sv.t === 'string' && TRACKS[sv.t] ? sv.t : '' };
     // The player board open before the Aisles tab, so pressing Players goes back to it.
     var pv = sv && sv.p;
     if (pv && (pv.g === 'all' || BY[pv.g])) lastPlayers = { g: pv.g, b: typeof pv.b === 'string' ? pv.b.slice(0, 40) : 's', t: typeof pv.t === 'string' && TRACKS[pv.t] ? pv.t : '' };
@@ -1571,7 +1575,7 @@
       take(snap.val() || {}, P.now ? P.now() : Date.now());
       say('');
     } catch (e) {
-      say(e && e.message && e.message !== 'timeout' ? e.message : 'Couldn’t reach the leaderboards. If you’re on a school or work network it may be blocking the game database.', true);
+      say(e && e.message && e.message !== 'timeout' && !/network-request-failed/.test(e.code || e.message) ? e.message : 'Couldn’t reach the leaderboards. If you’re on a school or work network it may be blocking the game database.', true);
     } finally {
       loading = false; $refresh.disabled = false; draw();
     }
@@ -1582,6 +1586,7 @@
   // aisles.js: the checked, merged rows (people) and every entry before merging (all), for the Aisle boards and page.
   window.BackRoomBoards.data = function () { return people ? { people: people, all: everyone, me: myUid } : null; };
   document.addEventListener('backroom:aisles', function () { if (AISLE[view.g]) draw(); });
+  document.addEventListener('backroom:schools', function () { if (SCHOOLB[view.g]) draw(); });
   window.BackRoomBoards.readTops = function () { if (people && Date.now() - lastLoad < FRESH) pushTops(); else load(); };
 
   // ---------------- Drawing ----------------
@@ -1653,16 +1658,22 @@
   function draw() {
     $chips.textContent = '';
     $list.classList.remove('ais-lb');
-    var onAisles = !!AISLE[view.g];
+    var tab = tabOf(view.g), onAisles = tab === 'aisles';
     if (!GAME) {
-      lbl.hidden = onAisles; $abd.hidden = !onAisles;
-      Array.prototype.forEach.call($tabs.children, function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-tab') === 'aisles') === onAisles)); });
+      lbl.hidden = !!tab; $abd.hidden = !onAisles;
+      Array.prototype.forEach.call($tabs.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === (tab || 'players'))); });
       Array.prototype.forEach.call($abd.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-a') === view.g)); });
     }
     if (onAisles) {   // an Aisle board: aisles.js fills the heading, list, note and message
       tlbl.hidden = $span.hidden = $rule.hidden = $season.hidden = $ace.hidden = $mode.hidden = $modeNote.hidden = true; $list.textContent = ''; $spanNote.hidden = true;
       if (window.BackRoomAisles && BackRoomAisles.board) BackRoomAisles.board({ g: view.g, list: $list, h: $h, chips: $chips, note: $spanNote, say: say });
       else { $h.textContent = AISLE[view.g]; say('Loading the Aisles…'); }
+      return;
+    }
+    if (tab === 'schools') {   // the School board: school.js fills the heading, list, note and message
+      tlbl.hidden = $span.hidden = $rule.hidden = $season.hidden = $ace.hidden = $mode.hidden = $modeNote.hidden = true; $list.textContent = ''; $spanNote.hidden = true;
+      if (window.BackRoomSchool && BackRoomSchool.board) BackRoomSchool.board({ g: view.g, list: $list, h: $h, chips: $chips, note: $spanNote, say: say });
+      else { $h.textContent = SCHOOLB[view.g]; say('Loading the schools…'); }
       return;
     }
     var slip = view.g !== 'all' && BY[view.g].laps;
@@ -1746,15 +1757,17 @@
     else say(list.length + (list.length === 1 ? ' player' : ' players') + (mine >= 0 ? '. You’re #' + list[mine].rank + '.' : '.'));
   }
   function save() {
-    if (!AISLE[view.g]) lastPlayers = { g: view.g, b: view.b, t: view.t || '' };
+    if (!tabOf(view.g)) lastPlayers = { g: view.g, b: view.b, t: view.t || '' };
     ls(VIEW_KEY, JSON.stringify({ g: view.g, b: view.b, t: view.t || '', p: lastPlayers }));
   }
-  // Players | Aisles, and Aisle Miles | Aisle Elo.
+  // Players | Aisles | Schools, and Aisle Miles | Aisle Elo.
   $tabs.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-tab]'); if (!b) return;
-    var toAisles = b.getAttribute('data-tab') === 'aisles';
-    if (toAisles === !!AISLE[view.g]) return;
-    if (toAisles) { save(); view.g = ls('lb:aisle') === 'aisle-elo' ? 'aisle-elo' : 'aisle-miles'; view.b = ''; view.t = ''; }
+    var to = b.getAttribute('data-tab'); if (to === 'players') to = '';
+    if (to === tabOf(view.g)) return;
+    save();
+    if (to === 'aisles') { view.g = ls('lb:aisle') === 'aisle-elo' ? 'aisle-elo' : 'aisle-miles'; view.b = ''; view.t = ''; }
+    else if (to === 'schools') { view.g = 'school-miles'; view.b = ''; view.t = ''; }
     else { view.g = lastPlayers.g; view.b = lastPlayers.b; view.t = lastPlayers.t; $sel.value = view.g; picked = false; }
     save(); draw();
   });

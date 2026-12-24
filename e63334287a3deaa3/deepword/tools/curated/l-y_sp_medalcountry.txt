@@ -1,0 +1,47 @@
+list: y_sp_medalcountry
+# Name a country that has won at least one Olympic medal
+
+[said]
+United States
+China
+Brazil
+--- 3
+Great Britain
+Japan
+Germany
+France
+Australia
+Canada
+Italy
+--- 10
+Jamaica
+Russia
+Spain
+South Korea
+Netherlands
+Kenya
+Argentina
+Norway
+India
+Mexico
+New Zealand
+Sweden
+Switzerland
+South Africa
+Greece
+Cuba
+Ethiopia
+Portugal
+Croatia
+Poland
+--- 30
+
+[gem]
+Liechtenstein
+Tonga
+Bermuda
+San Marino
+Fiji
+Burkina Faso
+Suriname
+Samoa

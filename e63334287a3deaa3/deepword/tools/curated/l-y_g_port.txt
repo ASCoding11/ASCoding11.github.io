@@ -1,0 +1,38 @@
+list: y_g_port
+# Name a place with "Port" in its name (like Portland or Newport)
+
+[said]
+Portland
+Portugal
+Newport
+--- 3
+Port-au-Prince
+Bridgeport
+Portsmouth
+Newport Beach
+Newport News
+Southport
+Rockport
+--- 10
+Gulfport
+Shreveport
+Port Arthur
+Kennebunkport
+Port St. Lucie
+Port Moresby
+Davenport
+Westport
+Freeport
+Williamsport
+Stockport
+Kingsport
+Bridport
+Port Angeles
+
+[gem]
+Port Stanley
+Port Vila
+Portofino
+Port Louis
+Logansport
+Devonport

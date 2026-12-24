@@ -1,0 +1,46 @@
+list: y_g_florida_s
+# Name a place to visit in Florida
+
+[said]
+Disney World
+Universal Studios
+Miami Beach
+--- 3
+Everglades
+Key West
+SeaWorld
+Magic Kingdom
+Epcot
+Orlando
+Miami
+--- 10
+Kennedy Space Center
+Busch Gardens
+Daytona Beach
+Legoland
+Animal Kingdom
+Tampa
+Hollywood Studios
+Islands of Adventure
+Clearwater Beach
+Destin
+Florida Keys
+Panama City Beach
+St. Augustine
+Daytona International Speedway
+Hard Rock Stadium
+Naples
+Siesta Key
+Cocoa Beach
+Lake Okeechobee
+Epic Universe
+--- 30
+
+[gem]
+Dry Tortugas
+Coral Castle
+Weeki Wachee Springs
+Castillo de San Marcos
+Devil's Den
+Vizcaya
+Bok Tower

@@ -1,0 +1,47 @@
+list: y_sc_aican
+# Name something artificial intelligence (AI) can do
+
+[said]
+write essays
+answer questions
+do homework
+--- 3
+draw
+talk
+help you study
+make videos
+do math
+write code
+drive cars
+--- 10
+translate
+play chess
+write stories
+make music
+search the internet
+tell jokes
+recognize faces
+play games
+recommend movies
+check spelling
+give advice
+plan a trip
+make a schedule
+summarize
+set alarms
+tell the weather
+write emails
+cook
+think
+learn
+--- 30
+
+[gem]
+help doctors read X-rays
+beat a grandmaster
+fake a voice
+spot fake credit card charges
+turn your lights on
+finish your sentence
+name a pet
+block spam

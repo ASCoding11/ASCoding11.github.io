@@ -1,0 +1,51 @@
+list: y_sp_indoor
+# Name a sport you can play indoors
+
+[said]
+basketball
+volleyball
+swimming
+--- 3
+gymnastics
+hockey
+bowling
+badminton
+table tennis
+tennis
+wrestling
+--- 10
+dodgeball
+boxing
+soccer
+track
+ice skating
+handball
+karate
+pickleball
+squash
+racquetball
+fencing
+rock climbing
+futsal
+darts
+judo
+cheerleading
+weightlifting
+curling
+floor hockey
+pool
+--- 30
+
+[lure]
+air hockey
+yoga
+laser tag
+trampolining
+chess
+
+[gem]
+goalball
+sepak takraw
+tchoukball
+kin ball
+korfball

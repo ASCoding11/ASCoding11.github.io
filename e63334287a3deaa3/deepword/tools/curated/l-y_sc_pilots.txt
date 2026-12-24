@@ -1,0 +1,39 @@
+list: y_sc_pilots
+# Name a famous pilot or aviator
+
+[said]
+Amelia Earhart
+Wright brothers
+Charles Lindbergh
+--- 3
+Bessie Coleman
+Chuck Yeager
+Neil Armstrong
+Sully
+Howard Hughes
+Maverick
+Tom Cruise
+--- 10
+Red Baron
+John Glenn
+Buzz Aldrin
+Tuskegee Airmen
+Harrison Ford
+Snoopy
+John Travolta
+Sally Ride
+George H. W. Bush
+Antoine de Saint-Exupery
+Yuri Gagarin
+Alan Shepard
+Louis Bleriot
+Jimmy Stewart
+
+[gem]
+Harriet Quimby
+Wiley Post
+Eddie Rickenbacker
+Douglas Bader
+Jacqueline Cochran
+Steve Fossett
+Beryl Markham

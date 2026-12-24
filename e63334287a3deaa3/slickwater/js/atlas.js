@@ -33,6 +33,30 @@
   // ------------------------------------------------------------------ reading it
   function ring(p, a) { var x = a[0], z = a[1], i; p.moveTo(x / 10, z / 10); for (i = 2; i < a.length; i += 2) { x += a[i]; z += a[i + 1]; p.lineTo(x / 10, z / 10); } }
   function shape(L) { var p = new Path2D(); L.forEach(function (q) { q.forEach(function (a) { ring(p, a); p.closePath(); }); }); return p; }
+  // Places other parts of the game built after the map's own lists: key, sort, x, z, how soon it shows, name and line, and both in Spanish
+  var OURS = [
+    ['littleIsland', 'p', -996, 2566, 0, 'Little Island', 'A garden with hills, standing in the river on concrete tulips.', 'Little Island', 'Un jardín con colinas, de pie en el río sobre tulipanes de concreto.'],
+    ['noodle', 'f', 1256, 4646, 1, 'Number Nine Noodle', 'Nine dollars a bowl. Auntie counts the change twice.', 'Fideos Número Nueve', 'Nueve dólares el tazón. La Tía cuenta el cambio dos veces.'],
+    ['clockLoft', 'o', 894, 208, 2, 'The clock loft', 'Behind the big clock of Grand Central, where time runs backwards.', 'El desván del reloj', 'Detrás del gran reloj de Grand Central, donde el tiempo corre al revés.'],
+    ['stacks', 'k', 457, 321, 2, 'The library stacks', 'Miles of shelves under the reading room. Whisper.', 'Los depósitos de la biblioteca', 'Kilómetros de estantes bajo la sala de lectura. En voz baja.'],
+    ['brownstone', 'h', -363, -2075, 2, 'The brownstone', 'Four floors, one family and a cat with opinions.', 'La casa de piedra', 'Cuatro pisos, una familia y un gato con opiniones.'],
+    ['parkflat', 'h', 597, -1474, 2, 'The apartment on the park', 'Quiet neighbors, a doorman and a parrot that talks too much.', 'El apartamento frente al parque', 'Vecinos callados, un portero y un loro que habla de más.'],
+    ['stLukes', 'c', -339, -69, 2, 'St. Luke\u2019s Church', 'Brick and quiet, a few steps from the theaters.', 'Iglesia de San Lucas', 'Ladrillo y calma, a pocos pasos de los teatros.'],
+    ['stBenedict', 'c', -435, -623, 2, 'St. Benedict the Moor', 'A parish church on 53rd Street.', 'San Benito el Moro', 'Una iglesia de barrio en la calle 53.'],
+    ['stClements', 'c', -638, -113, 2, 'St. Clement\u2019s Church', 'A church with a stage inside.', 'Iglesia de San Clemente', 'Una iglesia con un escenario dentro.'],
+    ['sacredHeart', 'c', -746, -516, 2, 'Sacred Heart of Jesus', 'Hell\u2019s Kitchen says its prayers here.', 'Sagrado Corazón de Jesús', 'Aquí reza Hell\u2019s Kitchen.'],
+    ['operaHouse', 'e', -374, 823, 1, 'Manhattan Opera House', 'Built in 1906 to outsing the other one.', 'Manhattan Opera House', 'Construida en 1906 para cantar más fuerte que la otra.'],
+    ['lastRow', 'e', -603, 130, 2, 'The Last Row', 'A small stage. There is only one row.', 'La Última Fila', 'Un escenario pequeño. Solo hay una fila.'],
+    ['smallHouse', 'e', -611, 290, 2, 'Small House, Big Feelings', 'Bring a handkerchief.', 'Sala Chica, Emociones Grandes', 'Trae un pañuelo.'],
+    ['theMethod', 'e', -665, 101, 2, 'The Method', 'Everybody in here is being a tree.', 'El Método', 'Aquí todos están haciendo de árbol.'],
+    ['holdover', 'e', -748, 753, 2, 'The Holdover', 'The same play since anyone can remember.', 'La Prórroga', 'La misma obra desde que hay memoria.'],
+    ['understudy', 'e', -891, -744, 2, 'The Understudy', 'Tonight, the other one plays.', 'El Suplente', 'Esta noche actúa el otro.'],
+    ['theStub', 'e', -307, 132, 2, 'The Stub', 'Keep your ticket. They check.', 'El Talón', 'Guarda tu boleto. Lo revisan.'],
+    ['hartley', 'o', -606, -104, 2, 'Hartley House', 'A neighborhood house: classes, music and soup.', 'Hartley House', 'Una casa del barrio: clases, música y sopa.'],
+    ['hessTriangle', 'x', 20.9, 3084.35, 1, 'The Hess triangle', 'Half a meter of mosaic in the sidewalk, 1922. The avenue took the house; this bit was never handed over.', 'El triángulo de Hess', 'Medio metro de mosaico en la acera, de 1922. La avenida se llevó la casa; este pedazo nunca se entregó.'],
+    ['ps51', 'k', -938, 51, 3, 'P.S. 51', 'A school. Drive slowly.', 'P.S. 51', 'Una escuela. Conduce despacio.'],
+    ['ps111', 'k', -725, -606, 3, 'P.S. 111', 'A school. Drive slowly.', 'P.S. 111', 'Una escuela. Conduce despacio.']
+  ];
   var job = null, hc = null;
   A.load = function () {
     return job || (job = Promise.all([fetch('assets/map/map.json?v=3').then(function (r) { return r.json(); }), fetch('assets/map/more.json?v=8').then(function (r) { return r.json(); }).catch(function () { return null; })]).then(function (both) {
@@ -43,6 +67,7 @@
       var have = {}; d.places.forEach(function (q) { have[q[0]] = 1; A.places.push({ key: q[0], sort: q[1], en: [q[2], q[7]], es: [q[3] || q[2], q[8]], x: q[4], z: q[5], tier: q[6], by: e && e.facts[q[0]] ? who.apply(null, e.facts[q[0]]) : null }); });
       if (e) e.places.forEach(function (q) { if (!have[q[0]]) A.places.push({ key: q[0], sort: q[1], en: [q[2], q[7]], es: [q[3] || q[2], q[8]], x: q[4], z: q[5], tier: q[6], by: who(q[9], q[10], q[11]), at: q[12] }); });
       if (e && e.at) A.places.forEach(function (q) { if (e.at[q.key]) q.at = e.at[q.key]; });   // (addresses.txt: the number everybody knows)
+      OURS.forEach(function (q) { if (!A.places.some(function (o) { return Math.hypot(o.x - q[2], o.z - q[3]) < 14 && o.sort === q[1]; })) A.places.push({ key: q[0], sort: q[1], x: q[2], z: q[3], tier: q[4], en: [q[5], q[6]], es: [q[7], q[8]] }); });
       for (var id in RP.PLACES) if (!have[id]) A.add({ key: id, sort: 'x', name: RP.PLACES[id].name, x: RP.PLACES[id].x, z: RP.PLACES[id].z, tier: 1 });
       if (RP.Boats) (RP.Boats.AT || []).forEach(function (b, i) { if (A.beyond(b[0], b[1])) return; A.add({ key: 'boat' + i, sort: 'z', name: 'Speedboat', line: 'Tied up with a knot anybody could undo.', x: b[0], z: b[1], tier: 1 }); });
       if (RP.Helis) (RP.Helis.AT || []).forEach(function (b, i) { if (A.beyond(b[0], b[1])) return; A.add({ key: 'heli' + i, sort: 'v', name: 'Helicopter', line: 'On its pad, with the doors unlocked. They trust the fence.', x: b[0], z: b[1], tier: 1 }); });
@@ -60,12 +85,20 @@
   // ---- houses: outlines in quarter metres, tile by tile (tools/map/build.py houses)
   var H = null, hjob = null;
   function unpack(f) { return fetch(f).then(function (r) { return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }); }
-  A.near = function () {
-    if (hjob || typeof DecompressionStream !== 'function') return hjob || Promise.resolve(); return hjob = Promise.all([unpack('assets/map/houses.bin?v=1'), unpackLots(), unpackDoors()]).then(function (b) { return b[0]; }).then(function (b) {
+  A.near = function () { return Promise.all([A.houses(), unpackLots(), unpackDoors()]).then(function () { if (RP.Map) RP.Map.redraw(); }); };
+  // the outlines alone (the small map draws them too: RP.Plan)
+  A.houses = function () {
+    if (hjob || typeof DecompressionStream !== 'function') return hjob || Promise.resolve(); return hjob = unpack('assets/map/houses.bin?v=2').then(function (b) {
       var v = new DataView(b), nt = v.getUint32(0, true), nb = v.getUint32(4, true), nv = v.getUint32(8, true), u = new Uint8Array(b), o = 12, i, at = 0, p = 0; H = { t: [], n: u.subarray(o + nt * 6, o + nt * 6 + nb), h: u.subarray(o + nt * 6 + nb, o + nt * 6 + nb * 2), x: o + nt * 6 + nb * 2, nv: nv, u: u, s: new Uint32Array(nb) };
       for (i = 0; i < nt; i++) { var c = v.getUint16(o + i * 6 + 4, true), q = { x: v.getInt16(o + i * 6, true) * 256, z: v.getInt16(o + i * 6 + 2, true) * 256, at: at, c: c, p: p, path: null }; H.t.push(q); for (var j = 0; j < c; j++) { H.s[at + j] = p; p += H.n[at + j]; } at += c; }
-      if (RP.Map) RP.Map.redraw();
+      if (RP.Plan) RP.Plan.again();
     }).catch(function () { hjob = null; });
+  };
+  // the houses of the 256 m square whose corner is at x, z, and what reaches in from next door; false: none known there
+  A.blocks = function (c, x, z, ink, edge) {
+    var i, j, q, L = [], own = false; if (!H) return false; for (i = 0; i < H.t.length; i++) { q = H.t[i]; if (Math.abs(q.x - x) > 256 || Math.abs(q.z - z) > 256) continue; if (q.x === x && q.z === z) own = q.c > 0; L.push(q); }
+    if (!own) return false; if (!c) return true; c.save(); c.translate(-x, -z); c.lineWidth = 1; c.lineJoin = 'round'; c.strokeStyle = edge;
+    for (j = 0; j < 3; j++) { c.fillStyle = ink[j]; for (i = 0; i < L.length; i++) { q = L[i]; if (!q.path) tile(q); c.fill(q.path[j]); c.stroke(q.path[j]); } } c.restore(); return true;
   };
   function tile(q) {
     var P = q.path = [new Path2D(), new Path2D(), new Path2D()], u = H.u, a = H.x, b = a + H.nv, c = b + H.nv, d = c + H.nv, k = q.p, i, j;
@@ -75,7 +108,7 @@
   // ---- and what each of them is: the City's table of lots (tools/map/more.py): street, number, year, floors, use
   var B = null, ljob = null;
   function unpackLots() {
-    return ljob || (ljob = unpack('assets/map/lots.bin?v=2').then(function (b) {
+    return ljob || (ljob = unpack('assets/map/lots.bin?v=3').then(function (b) {
       var v = new DataView(b), k = v.getUint32(0, true), n = v.getUint32(4, true), m = v.getUint32(8, true), u = new Uint8Array(b), o = 12 + k, i, last = 0, two = function (i) { return u[o + i] | u[o + n + i] << 8; };
       B = { S: JSON.parse(new TextDecoder().decode(u.subarray(12, o))), st: new Uint16Array(n), no: new Uint16Array(n), of: new Int32Array(m), first: new Int32Array(n).fill(-1) }; for (i = 0; i < n; i++) B.st[i] = two(i); o += n * 2; for (i = 0; i < n; i++) B.no[i] = two(i); o += n * 2;
       B.y = u.subarray(o, o + n); B.f = u.subarray(o + n, o + n * 2); B.u = u.subarray(o + n * 2, o + n * 3); o += n * 3; for (i = 0; i < m; i++) { last = (last + (u[o + i] | u[o + m + i] << 8)) & 65535; B.of[i] = last - 1; if (last && B.first[last - 1] < 0) B.first[last - 1] = i; } B.k = B.S.map(norm);
@@ -321,7 +354,7 @@
   function place(o, x, z) { var b = 1e9; o.runs.forEach(function (r) { for (var i = 0; i < r.P.length; i += 2) { var d = Math.hypot(r.P[i] - x, r.P[i + 1] - z); if (d < b && A.island(r.P[i], r.P[i + 1])) { b = d; o.x = r.P[i]; o.z = r.P[i + 1]; } } }); }
   // where you can stand to be there: its door, else the curb of the nearest street
   A.foot = function (o) {
-    var g = RP.PLACES[o.key]; if (g && g.door) return [g.door[0], g.door[1]]; var L = R.near(o.x, o.z, 170).filter(function (h) { return h.e.kind !== 'ramp' && h.e.kind !== 'highway' && h.e.kind !== 'deck'; }), h = L[0]; if (!h) return [o.x, o.z]; var p = R.at(h.e, h.s, 0, {}), d = h.d || 1, k = Math.min(d, h.e.w / 2 + 1.5); return [p.x + (o.x - p.x) / d * k, p.z + (o.z - p.z) / d * k];
+    var g = o.key === 'littleIsland' ? { door: [-903, 2587] } : RP.PLACES[o.key]; if (g && g.door) return [g.door[0], g.door[1]]; var L = R.near(o.x, o.z, 170).filter(function (h) { return h.e.kind !== 'ramp' && h.e.kind !== 'highway' && h.e.kind !== 'deck'; }), h = L[0]; if (!h) return [o.x, o.z]; var p = R.at(h.e, h.s, 0, {}), d = h.d || 1, k = Math.min(d, h.e.w / 2 + 1.5); return [p.x + (o.x - p.x) / d * k, p.z + (o.z - p.z) / d * k];
   };
   RP.on('start', function () { setTimeout(function () { A.load().catch(function () {}); }, 9000); });
 })();

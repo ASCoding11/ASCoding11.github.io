@@ -1,0 +1,47 @@
+list: y_sc_carpart
+# Name a part of a car
+
+[said]
+wheel
+engine
+tire
+--- 3
+steering wheel
+door
+window
+trunk
+brakes
+seat
+seat belt
+--- 10
+hood
+headlight
+windshield
+gas pedal
+battery
+bumper
+radio
+gas tank
+horn
+rearview mirror
+roof
+mirror
+airbag
+glove compartment
+dashboard
+windshield wipers
+exhaust pipe
+license plate
+gear shift
+muffler
+--- 30
+
+[gem]
+catalytic converter
+odometer
+spark plug
+alternator
+hubcap
+dipstick
+floor mats
+sun visor

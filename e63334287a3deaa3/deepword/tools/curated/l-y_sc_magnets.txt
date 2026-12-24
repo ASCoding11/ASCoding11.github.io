@@ -1,0 +1,44 @@
+list: y_sc_magnets
+# Name something with a magnet in it
+
+[said]
+refrigerator
+speaker
+compass
+--- 3
+phone case
+headphones
+motor
+iPad case
+toy
+computer
+MRI machine
+--- 10
+earbuds
+magnetic letters
+TV
+Magna-Tiles
+chess set
+car
+purse
+name tag
+MagSafe charger
+whiteboard eraser
+laptop
+microphone
+doorbell
+generator
+necklace
+credit card
+dartboard
+microwave
+
+[gem]
+Earth
+roller coaster brakes
+maglev train
+hard drive
+can opener
+cow magnet
+electric guitar pickup
+hotel key card

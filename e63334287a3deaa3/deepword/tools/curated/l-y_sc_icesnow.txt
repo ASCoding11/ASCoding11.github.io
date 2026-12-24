@@ -1,0 +1,47 @@
+list: y_sc_icesnow
+# Name something made of ice or snow
+
+[said]
+snowman
+igloo
+snowball
+--- 3
+ice cube
+snow fort
+snow angel
+iceberg
+icicle
+glacier
+snow cone
+--- 10
+ice skating rink
+snowflake
+ice sculpture
+Olaf
+ice castle
+avalanche
+hail
+frost
+ski slope
+Antarctica
+snow tunnel
+popsicle
+sledding hill
+Elsa's castle
+Frosty the Snowman
+North Pole
+frozen lake
+ice hotel
+snowdrift
+slushie
+--- 30
+
+[gem]
+Europa
+Pluto
+the ice bar
+comet
+Zamboni's track
+Saturn's rings
+snow rollers
+Sno-Cat trail

@@ -1,0 +1,47 @@
+list: y_famouslions
+# Name a famous lion, tiger or other big cat, real or made up
+
+[said]
+Simba
+Mufasa
+Scar
+--- 3
+Nala
+Tigger
+Tony the Tiger
+Aslan
+Cowardly Lion
+Alex
+Shere Khan
+--- 10
+Bagheera
+Pink Panther
+Diego
+Rajah
+Daniel Tiger
+Hobbes
+Chester Cheetah
+Cecil
+Kovu
+Kiara
+Zira
+Sarabi
+Richard Parker
+Kion
+Lambert
+Tigress
+Leo
+Lippy the Lion
+MGM Lion
+Vitani
+--- 30
+
+[gem]
+Elsa
+Snagglepuss
+Nemean Lion
+Tai Lung
+Parsley the Lion
+Christian
+Detroit Lion mascot Roary
+Baby

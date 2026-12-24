@@ -297,6 +297,7 @@
     if (opts.cap) B.box('stone', cx, yb + h, cz, L + 0.1, 0.1, (t || 0.4) + 0.14, yaw, { col: C('#e4dccb'), ao: 0, cls: 'shell', uvs: 1.5 });
     return b;
   };
+  // (bullets go through balustrades and railings by their `kind`: RP.Combat.through)
   // classical balustrade (terraces): rail, plinth and turned balusters. opts: h, col, noCover, noCol (no collision), noEnds
   K.balustrade = function (x0, z0, x1, z1, y, opts) {
     opts = opts || {};
@@ -777,6 +778,14 @@
     }
     for (k = -1; k <= 1; k += 2) put('timber', k * 0.3, y + h - 0.012, 0, b, 0.03, 1.02, fr, { uvs: 0.7 });
     W.addBox({ x: x, z: z, y0: y, y1: y + h, hx: 0.55, hz: 0.55, yaw: yaw, mat: 'wood', cover: true, kind: 'crate' });
+  };
+  // a long stone trough of flowers, tall enough to duck behind: len along its own x, plants: the kinds in it, in turn
+  K.flowerBox = function (x, z, y, yaw, len, plants) {
+    var c = Math.cos(yaw || 0), s = Math.sin(yaw || 0), n = Math.max(2, Math.round(len / 0.5)), i;
+    B.box('stone', x, y, z, len, 0.92, 0.78, yaw || 0, { col: C('#cfc5b4'), collide: 'stone', cover: true, kind: 'planter', cls: 'shell', uvs: 1.5 });
+    B.box('stone', x, y + 0.92, z, len + 0.12, 0.07, 0.9, yaw || 0, { col: C('#e4dccb'), cls: 'detail', ao: 0, uvs: 1.5 });
+    for (i = 0; i < n; i++) { var u = (i - (n - 1) / 2) * 0.48, k = Math.round(Math.abs(u) / 0.48); RP.Flora.plant(plants[i % plants.length], x + c * u, y + 0.94, z - s * u, i * 1.7, 0.6 + 0.06 * (k & 1), 1); }
+    K.occMark(x, z, len, 0.8, yaw || 0, 0.35);
   };
   // stacking boxes from the harbour and the lemon terraces (no cover: too low): slatted sides, the top one full of
   // lemons (yellow) or of fish on ice (blue), empty otherwise

@@ -1,0 +1,47 @@
+list: y_sc_feelbetter
+# Name something that helps you feel better when you're sick or sore
+
+[said]
+soup
+sleep
+medicine
+--- 3
+water
+tea
+ice
+cough drops
+blanket
+ginger ale
+heating pad
+--- 10
+crackers
+honey
+Band-Aid
+hug
+movies
+hot chocolate
+popsicle
+ice cream
+mom
+massage
+bath
+orange juice
+staying home
+toast
+vitamins
+Vicks VapoRub
+tissues
+humidifier
+dog
+laughing
+--- 30
+
+[gem]
+saltwater gargle
+Epsom salt bath
+aloe vera
+oatmeal bath
+stuffed animal
+bendy straw
+get-well card
+elderberry syrup

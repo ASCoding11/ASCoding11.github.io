@@ -151,10 +151,10 @@
   // A hint can be written once for everyone, or as { keys, pad, touch } when what you press is part of it
   H.say = function (s) { if (!s || typeof s === 'string') return s || ''; return (RP.In.lastDevice === 'touch' || RP.touch && RP.In.lastDevice !== 'pad' ? s.touch : RP.In.lastDevice === 'pad' ? s.pad : s.keys) || s.keys || ''; };
   function setObjective(text, sub, lead) {
-    var o = H.obj, e = H.el.objective, raw = sub; sub = H.say(raw); o.lead = !!lead; txt(e.children[0], t(lead ? 'Next job' : 'New objective'));
+    var o = H.obj, e = H.el.objective, raw = sub; sub = H.say(raw); o.lead = !!lead; if (text) txt(e.children[0], t(lead ? 'Next job' : 'New objective'));
     o.text = text; o.raw = raw; o.sub = sub; o.next = null; o.hintT = 9;
-    txt(e.children[1], again(text)); txt(e.children[2], again(sub));
-    cls(e, 'done', false); cls(e, 'calm', false); cls(e, 'on', !!text); cls(e, 'new', !!text); H._rects = null;
+    if (text) { txt(e.children[1], again(text)); txt(e.children[2], again(sub)); }   // (nothing next: the last words fade away as they stand)
+    cls(e, 'done', false); if (text) cls(e, 'calm', false); cls(e, 'on', !!text); cls(e, 'new', !!text); H._rects = null;
   }
   H.objective = function (text, sub) {
     var o = H.obj, e = H.el.objective, raw = sub; text = text || ''; sub = H.say(raw);
@@ -394,7 +394,7 @@
     if (H.ask && H.ask.time) css(e.choice.firstChild.firstChild, 'width', (M.clamp(H.ask.left / H.ask.time, 0, 1) * 100).toFixed(1) + '%');
     // ---- prompts
     if (RP.touch) {
-      if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');
+      if (p.locked) useButton('', ''); else if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');   // (while a scene holds you it would do nothing)
       cls(H.tb.tReload, 'hide', d.melee); cls(H.tb.tThrow, 'hide', !tn); cls(H.tb.tStealth, 'lit', p.stealth); cls(H.tb.tCover, 'lit', p.state === 'cover'); cls(H.tb.tSwitch, 'hide', !H.maySwap()); cls(H.tb.tHorn, 'hide', !p.vehicle || !!(p.vehicle.ty.water || p.vehicle.ty.air));
     } else {
       var pr = '';
@@ -461,7 +461,7 @@
   var boxT = 0, KEEP = ['objective', 'meters', 'way', 'here', 'place', 'minimap', 'speed', 'br', 'feed', 'alert', 'patrol', 'purse', 'hint', 'subs', 'prompt', 'radioTag', 'radioBtn', 'tUse', 'tMap', 'tTel', 'tSwitch', 'tWheel', 'tPause', 'tel'], keepB = [];
   function boxes(sw, sh) {
     var B = keepB, n = 0; for (var i = 0; i < KEEP.length; i++) {
-      var e = $(KEEP[i]); if (!e || !e.offsetWidth || KEEP[i] === 'subs' && !e.firstElementChild || KEEP[i] === 'prompt' && !e.textContent) continue; var st = getComputedStyle(e); if (st.visibility === 'hidden' || +st.opacity < 0.1) continue;
+      var e = $(KEEP[i]); if (!e || !e.offsetWidth || KEEP[i] === 'subs' && !e.firstElementChild || KEEP[i] === 'prompt' && !e.textContent) continue; var st = getComputedStyle(e); if (st.visibility === 'hidden' || +st.opacity < 0.1 && !e.classList.contains('on')) continue;   // (what fades in counts from the start)
       if (KEEP[i] === 'subs') { var a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (var j = 0; j < e.children.length; j++) { var q = e.children[j].getBoundingClientRect(); a = Math.min(a, q.left); b = Math.min(b, q.top); c = Math.max(c, q.right); d = Math.max(d, q.bottom); } B[n++] = a; B[n++] = b; B[n++] = c; B[n++] = sh; continue; }   // (never under them)
       var r = e.getBoundingClientRect(); if (!r.height) continue; B[n++] = r.left; B[n++] = r.top; B[n++] = r.right; B[n++] = r.bottom;
     }

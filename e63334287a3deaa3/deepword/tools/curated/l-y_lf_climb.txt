@@ -1,0 +1,57 @@
+list: y_lf_climb
+# Name something people climb
+
+[said]
+Tree
+Mountain
+Ladder
+--- 3
+Stairs
+Rock
+Rope
+Wall
+Mount Everest
+Hill
+Fence
+--- 10
+Building
+Monkey bars
+Jungle gym
+Slide
+Roof
+Pole
+Hiking trail
+Counter
+Cliff
+Tower
+Desk
+Bed
+Eiffel Tower
+Ice
+Furniture
+Ropes course
+Volcano
+Statue
+Skyscraper
+Net
+--- 30
+
+[lure]
+Kilimanjaro
+Boulder
+Stepladder
+Climbing wall at the gym
+Fire escape
+Hay bales
+Crane
+Flagpole
+
+[gem]
+Corporate ladder
+Rapunzel's hair
+Beanstalk
+Coconut tree
+Greased pole
+Mayan pyramid
+Sand dune
+The charts

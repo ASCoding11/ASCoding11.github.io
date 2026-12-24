@@ -1,0 +1,44 @@
+list: y_g_number
+# Name a video game with a number in its title
+
+[said]
+Super Mario 64
+Mario Kart 8 Deluxe
+NBA 2K
+--- 3
+Splatoon 3
+2048
+Portal 2
+Five Nights at Freddy's
+FIFA 23
+The Sims 4
+Madden NFL 25
+--- 10
+Overwatch 2
+Street Fighter 6
+Splatoon 2
+Final Fantasy VII
+Forza Horizon 5
+Plants vs. Zombies 2
+Mario Kart 64
+Bloons TD 6
+Super Mario Bros. 3
+Street Fighter II
+Mario Kart 7
+Star Fox 64
+Super Mario Bros. 2
+Super Mario 3D World
+It Takes Two
+8 Ball Pool
+Pikmin 4
+Luigi's Mansion 3
+Marvel's Spider-Man 2
+Tekken 8
+--- 30
+
+[gem]
+1942
+1-2-Switch
+Donkey Kong 64
+Tetris 99
+1080° Snowboarding

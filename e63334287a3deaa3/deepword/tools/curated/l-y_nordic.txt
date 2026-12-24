@@ -1,0 +1,38 @@
+list: y_nordic
+# Name a food from Sweden, Norway, Denmark, Finland or Iceland
+
+[said]
+meatballs
+danish
+salmon
+--- 3
+swedish fish
+fish
+lutefisk
+pickled herring
+cinnamon rolls
+lingonberry jam
+cheese
+--- 10
+cod
+butter cookies
+rye bread
+potatoes
+swedish pancakes
+lefse
+licorice
+skyr
+gingerbread
+surstromming
+brown cheese
+reindeer
+shrimp
+crispbread
+meatballs and gravy
+
+[gem]
+hakarl
+smorrebrod
+karelian pasty
+aebleskiver
+smorgastarta

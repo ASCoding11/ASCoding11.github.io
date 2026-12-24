@@ -69,14 +69,14 @@ def cooler(R, x, z, yaw, n=4, w=.72, h=2.05, d=.75, kinds=COLD, seed=3, name=Non
             R.box(0, y - .015, .04 + (d - .16) / 2, L - .02, .012, d - .16, 'steel', '#b9bdbd', bevel=0); row(R, -L / 2 + .06, L / 2 - .06, y, d - .14, .33, kinds, r, .006, .04); row(R, -L / 2 + .08, L / 2 - .06, y, d - .24, .33, kinds, r, .006, .0) if y < 1 else None
         for i in range(n): X = -L / 2 + (i + .5) * w; R.lamp((X - w * .4, h - .305, d - .06), (X - w * .4, h - .305, d - .13), (X + w * .4, h - .305, d - .13), (X + w * .4, h - .305, d - .06), 7, '#e6f1ff', group='A'); R.lights.append({**R.lights[-1], 'E': R.lights[-1]['E'] * .6, 'g': 'B'}); R.glass((X - w / 2, .17, d - .01), (X + w / 2, .17, d - .01), (X + w / 2, h - .31, d - .01), (X - w / 2, h - .31, d - .01)); R.tube([(X + w * .36, .85, d), (X + w * .36, .85, d + .035), (X + w * .36, 1.25, d + .035), (X + w * .36, 1.25, d)], .009, 'chrome', n=6)
 FRUIT = {'apple': ('#a8231d', .038), 'lemon_': ('#e6c12f', .034), 'orange_': ('#e07b1c', .04), 'lime_': ('#5d9a2e', .032), 'plum': ('#4a2140', .03), 'tomato_': ('#c4301f', .037), 'pear': ('#a9b04a', .038)}
-def fruitbox(R, x, y, z, w, d, kind, seed=1, tilt=0, out=False):   # a crate of fruit, heaped
+def fruitbox(R, x, y, z, w, d, kind, seed=1, tilt=0, out=False, lite=False):   # a crate of fruit, heaped (lite: a quarter of the triangles, for a hall full of them)
     r = np.random.default_rng(seed); o = 'out:' if out else ''; col, rr = FRUIT[kind]; c0 = np.array([int(col[i:i + 2], 16) for i in (1, 3, 5)])
     with R.frame(x, y, z):
         for s in (-1, 1): R.box(s * (w / 2 - .006), 0, 0, .012, .11, d, o + 'ply', '#b99a6a', bevel=0); R.box(0, 0, s * (d / 2 - .006), w, .1, .012, o + 'ply', '#b99a6a', bevel=0)
         R.box(0, .05, 0, w - .02, .01, d - .02, o + 'paper', '#3f6b3f', bevel=0); g = rr * 2.02
-        for lay in range(2):
+        for lay in ((0,) if lite else range(2)):
             nx, nz = int((w - .03) / g) - lay, int((d - .03) / g) - lay
             for i in range(nx):
                 for j in range(nz):
                     if lay and r.random() < .3: continue
-                    k = .85 + .25 * r.random(); c = '#%02x%02x%02x' % tuple(int(min(255, v * k)) for v in c0); R.lathe([(rr * math.sin(a), rr * (1 - math.cos(a)) * .95) for a in (.5, 1.2, 1.9, 2.7, PI)], (i - (nx - 1) / 2) * g + r.random() * .006, .06 + lay * rr * 1.5, (j - (nz - 1) / 2) * g + r.random() * .006, o + 'plastic', c, 7)
+                    k = .85 + .25 * r.random(); c = '#%02x%02x%02x' % tuple(int(min(255, v * k)) for v in c0); R.lathe([(rr * math.sin(a), rr * (1 - math.cos(a)) * .95) for a in ((1.0, 1.75, 2.55, PI) if lite else (.5, 1.2, 1.9, 2.7, PI))], (i - (nx - 1) / 2) * g + r.random() * .006, .06 + lay * rr * 1.5 + (rr * (.3 + .5 * r.random()) if lite else 0), (j - (nz - 1) / 2) * g + r.random() * .006, o + 'plastic', c, 6 if lite else 7)

@@ -1,0 +1,55 @@
+list: y_lifen_s_ru
+# Name a Russian or Polish last name (like Ivanov)
+
+[said]
+Ivanov
+Petrov
+Popov
+--- 3
+Romanov
+Smirnov
+Kowalski
+Volkov
+Nowak
+Putin
+Ovechkin
+--- 10
+Sokolov
+Wojcik
+Kozlov
+Kaminski
+Wisniewski
+Gorbachev
+Tchaikovsky
+Kuznetsov
+Dostoevsky
+Tolstoy
+Kasparov
+Lewandowski
+Morozov
+Orlov
+Krakowski
+Sharapova
+Baryshnikov
+Zielinski
+Jankowski
+Malkin
+--- 30
+
+[lure]
+Ivanovich
+Krum
+Pavlov
+Kournikova
+Krasinski
+Kovalenko
+
+[gem]
+Gagarin
+Mendeleev
+Kandinsky
+Kosciuszko
+Copernicus
+Chopin
+Rachmaninoff
+Brzezinski

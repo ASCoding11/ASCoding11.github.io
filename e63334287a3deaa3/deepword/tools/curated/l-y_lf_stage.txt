@@ -1,0 +1,57 @@
+list: y_lf_stage
+# Name something you'd see on a theater stage
+
+[said]
+Actors
+Curtain
+Lights
+--- 3
+Microphone
+Props
+Dancers
+People
+Costumes
+Singer
+Set
+--- 10
+Band
+Backdrop
+Chairs
+Piano
+Makeup
+Speakers
+Instruments
+Director
+Orchestra
+Ballerina
+Guitar
+Drums
+Comedian
+Magician
+Fake trees
+Table
+Podium
+Dancing
+Singing
+Set pieces
+--- 30
+
+[lure]
+Script
+Wigs
+Masks
+Confetti
+Wooden floor
+Paper moon
+Roses
+Fake blood
+
+[gem]
+Trapdoor
+Understudy
+A skull
+A horse costume with two people inside
+Flying harness
+Fog machine
+The Phantom's chandelier
+The balcony from Romeo and Juliet

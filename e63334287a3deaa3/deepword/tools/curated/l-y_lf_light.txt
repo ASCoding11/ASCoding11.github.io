@@ -1,0 +1,52 @@
+list: y_lf_light
+# Name something people use to light up a dark place
+
+[said]
+Flashlight
+Lamp
+Candle
+--- 3
+Light bulb
+Phone
+Lantern
+Fire
+Matches
+Light
+Torch
+--- 10
+Light switch
+Lighter
+Glow stick
+Night light
+LED lights
+Campfire
+Headlamp
+Fairy lights
+Sun
+Headlights
+Chandelier
+Christmas lights
+Streetlight
+Fireplace
+Laser
+TV
+Fireworks
+Lava lamp
+Moon
+Floor lamp
+--- 30
+
+[lure]
+Fireflies
+Spotlight
+Desk lamp
+Strobe light
+Disco ball
+
+[gem]
+Diya
+Jack-o'-lantern
+Sky lantern
+Tiki torch
+Kerosene lamp
+Lighthouse

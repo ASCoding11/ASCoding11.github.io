@@ -1,0 +1,43 @@
+list: y_sp_cubsmets
+# Name a player who has played for the Chicago Cubs or New York Mets
+
+[said]
+Francisco Lindor
+Pete Alonso
+Juan Soto
+--- 3
+Kris Bryant
+Anthony Rizzo
+Javier Baez
+Sammy Sosa
+Mike Piazza
+David Wright
+Jacob deGrom
+--- 10
+Max Scherzer
+Ernie Banks
+Pete Crow-Armstrong
+Noah Syndergaard
+Darryl Strawberry
+Justin Verlander
+Nolan Ryan
+Kyle Schwarber
+Dansby Swanson
+Bartolo Colon
+Ryne Sandberg
+Kerry Wood
+Tom Seaver
+Brandon Nimmo
+Dwight Gooden
+Shota Imanaga
+Carlos Beltran
+Greg Maddux
+Cody Bellinger
+
+[gem]
+Fergie Jenkins
+Mordecai Brown
+Tug McGraw
+Hack Wilson
+Rusty Staub
+Keith Hernandez

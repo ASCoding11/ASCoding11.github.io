@@ -1,0 +1,52 @@
+list: y_lf_park
+# Name something you'd see at a park
+
+[said]
+Trees
+Swings
+Slide
+--- 3
+Kids
+Dogs
+Benches
+Grass
+Birds
+Playground
+Ducks
+--- 10
+Squirrels
+Flowers
+Pond
+Monkey bars
+Basketball court
+Picnic table
+Seesaw
+Ball
+Bikes
+Trash can
+Picnic
+Fountain
+Sandbox
+Path
+Statue
+Bugs
+Geese
+Baseball field
+Frisbee
+Bathroom
+--- 30
+
+[lure]
+Tennis court
+Ice cream truck
+Jungle gym
+Kite
+Pigeons
+
+[gem]
+Gazebo
+Merry-go-round
+Dog waste station
+Disc golf basket
+Memorial plaque
+Tai chi group

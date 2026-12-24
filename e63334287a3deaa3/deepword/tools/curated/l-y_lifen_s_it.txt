@@ -1,0 +1,53 @@
+list: y_lifen_s_it
+# Name an Italian last name (like Russo)
+
+[said]
+Rossi
+Russo
+Romano
+--- 3
+Esposito
+Bianchi
+Ferrari
+Ricci
+Moretti
+DeLuca
+Bruno
+--- 10
+Lombardi
+Rizzo
+Marino
+Greco
+Costa
+Gallo
+Giordano
+Caruso
+Mancini
+Conti
+Da Vinci
+Colombo
+Versace
+Gucci
+Corleone
+Lamborghini
+Sinatra
+Fontana
+Barbieri
+Leone
+--- 30
+
+[lure]
+Pavarotti
+Ferraro
+Santoro
+DeMarco
+
+[gem]
+Buonarroti
+Vitale
+Bellini
+Galilei
+Medici
+Fibonacci
+Vespucci
+Prada

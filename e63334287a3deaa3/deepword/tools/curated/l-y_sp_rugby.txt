@@ -1,0 +1,47 @@
+list: y_sp_rugby
+# Name a famous rugby player
+
+[said]
+Jonah Lomu
+Ilona Maher
+Dan Carter
+--- 3
+Jonny Wilkinson
+Siya Kolisi
+Antoine Dupont
+Richie McCaw
+Johnny Sexton
+Owen Farrell
+Cheslin Kolbe
+--- 10
+Maro Itoje
+Brian O'Driscoll
+Beauden Barrett
+Bryan Habana
+Louis Rees-Zammit
+Portia Woodman
+Marcus Smith
+Shane Williams
+Sonny Bill Williams
+Sébastien Chabal
+Alun Wyn Jones
+Finn Russell
+Faf de Klerk
+Ardie Savea
+Carlin Isles
+Paul O'Connell
+James Haskell
+David Campese
+Mike Tindall
+Stuart Hogg
+--- 30
+
+[gem]
+Gareth Edwards
+Martin Johnson
+Jason Robinson
+Jordan Mailata
+Emily Scarratt
+Serge Blanco
+Doddie Weir
+Zinzan Brooke

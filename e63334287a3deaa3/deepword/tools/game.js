@@ -2,7 +2,7 @@
  * The game's own answer and scoring code, for the tools in this folder (curate.js, check-scores.js, check-safe.js).
  * It cuts the region of ../index.html between the two marker comments
  *     answers and scoring: start (tools/game.js runs this)   ...   answers and scoring: end (tools/game.js runs this)
- * and runs it in a node vm whose global is also `window`, after ../prompts.js and bank/index.js, then runs every
+ * and runs it in a node vm whose global is also `window`, after ../prompts.js, ../prompts-2.js, ../plan.js and bank/index.js, then runs every
  * bank file (heads and tails), so a tool reads lists, matches answers and scores them exactly as the page does.
  * No dependencies. Nothing here is loaded by the browser.
  *
@@ -14,6 +14,7 @@
  *       files   'all' (default), 'none', or an array of list names: which lists' files to run
  *       rank    false: leave out the curated part (the DW_EXT.rank lines), as curate.js needs before it writes them
  *       html    another index.html to cut the region from
+ *       plan    false: leave plan.js out, so picksFor() picks as it does on a day with no plan
  *
  * Besides the game's names (NAMES below) a loaded copy has:
  *     ctx                 the vm context (ctx.DW_EXT.index is bank/index.js)
@@ -33,7 +34,7 @@ const END = '/* ---------- answers and scoring: end (tools/game.js runs this) --
 const NAMES = ('P BANK CATS EXT RANK MORE DAILY_POOLS TIERS WORD_FAMILIAR PROMPTS_PER_DIVE norm parseList listEntries fullEntries filtered ' +
   'entriesOf coreCount byN mapOf check suggest known said rankInfo rarityOf score pointsFor tierOf depthOf SQ ranksOf gemPool seafloorFind ' +
   'setSeed makePrompt dailyPool picksFor randomPicks dayKey safeRe loadExt extFull tailPending absBand foldA dlev oneOff canon strHash ' +
-  'mulberry32 shuffle').split(' ');
+  'mulberry32 shuffle PLAN planned dayNum').split(' ');
 const fileOf = key => key === '@words' ? 'words' : key[0] === '~' ? 'p' + key.slice(1) : 'l-' + key;
 
 function cut(html) {
@@ -47,7 +48,8 @@ function load(opts) {
   const region = cut(fs.readFileSync(opts.html || path.join(DW, 'index.html'), 'utf8'));
   const ctx = { console }; ctx.window = ctx; vm.createContext(ctx);
   const run = (code, name) => vm.runInContext(code, ctx, { filename: name });
-  run(fs.readFileSync(path.join(DW, 'prompts.js'), 'utf8'), 'prompts.js');
+  // the page's own data files, in the page's order: the questions, the year's questions and the year plan
+  for (const f of ['prompts.js', 'prompts-2.js', 'plan.js']) if (fs.existsSync(path.join(DW, f)) && !(f === 'plan.js' && opts.plan === false)) run(fs.readFileSync(path.join(DW, f), 'utf8'), f);
   const ixf = path.join(bank, 'index.js');
   if (fs.existsSync(ixf)) run(fs.readFileSync(ixf, 'utf8'), 'bank/index.js');
   run("'use strict';" + region + '\n;globalThis.__g={' + NAMES.map(n => n + ':typeof ' + n + "!=='undefined'?" + n + ':undefined').join(',') + '};', 'index.html (answers and scoring)');

@@ -1,0 +1,40 @@
+list: y_sc_women
+# Name a famous woman in science, space, medicine, flying or inventing
+
+[said]
+Marie Curie
+Amelia Earhart
+Jane Goodall
+--- 3
+Sally Ride
+Rosalind Franklin
+Katherine Johnson
+Ada Lovelace
+Florence Nightingale
+Mae Jemison
+Clara Barton
+--- 10
+Valentina Tereshkova
+Dorothy Vaughan
+Mary Jackson
+Grace Hopper
+Rachel Carson
+Hedy Lamarr
+Elizabeth Blackwell
+Bessie Coleman
+Temple Grandin
+Christa McAuliffe
+Mary Anning
+Jennifer Doudna
+Hypatia
+Dian Fossey
+
+[gem]
+Mary Somerville
+Sunita Williams
+Katalin Kariko
+Henrietta Lacks
+Barbara McClintock
+Chien-Shiung Wu
+Stephanie Kwolek
+Vera Rubin

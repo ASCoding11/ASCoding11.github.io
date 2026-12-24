@@ -1,0 +1,47 @@
+list: y_g_iata
+# Name the three-letter code of a US airport (like LAX)
+
+[said]
+LAX
+JFK
+ORD
+--- 3
+ATL
+DFW
+SFO
+MIA
+LGA
+EWR
+BOS
+--- 10
+DEN
+SEA
+LAS
+PHX
+MCO
+IAH
+PHL
+DTW
+MSP
+SAN
+TPA
+FLL
+BWI
+DCA
+IAD
+CLT
+SLC
+MDW
+AUS
+HNL
+--- 30
+
+[gem]
+OGG
+MSY
+BNA
+CVG
+ANC
+SDF
+FAT
+GEG

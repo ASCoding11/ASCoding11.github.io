@@ -1,0 +1,39 @@
+list: y_film_royal
+# Name a movie with a king, queen, prince or princess in its title
+
+[said]
+The Lion King
+The Princess and the Frog
+The Princess Diaries
+--- 3
+The Princess Bride
+King Kong
+The Lord of the Rings: The Return of the King
+King Richard
+The King's Speech
+The Prince of Egypt
+Harry Potter and the Half-Blood Prince
+--- 10
+The Emperor's New Groove
+The Dark Knight
+Mufasa: The Lion King
+The Chronicles of Narnia: Prince Caspian
+Princess Mononoke
+Ice Princess
+Prince of Persia: The Sands of Time
+A Little Princess
+The Swan Princess
+King Arthur: Legend of the Sword
+Queen of Katwe
+Lady and the Tramp
+Kingdom of the Planet of the Apes
+The Scorpion King
+Princess Protection Program
+The Princess Switch
+My Fair Lady
+
+[gem]
+The King and I
+The Kid Who Would Be King
+The Last Emperor
+The Little Prince

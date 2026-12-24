@@ -1,0 +1,46 @@
+list: y_g_southamerica
+# Name a place in South America (a country, city, river, mountain or landmark)
+
+[said]
+Brazil
+Argentina
+Rio de Janeiro
+--- 3
+Colombia
+Peru
+Amazon
+Chile
+Machu Picchu
+Venezuela
+Ecuador
+--- 10
+Bolivia
+Uruguay
+Paraguay
+Andes
+Sao Paulo
+Buenos Aires
+Christ the Redeemer
+Bogota
+Lima
+Galapagos Islands
+Santiago
+Guyana
+Suriname
+Quito
+Angel Falls
+Patagonia
+Lake Titicaca
+Caracas
+Medellin
+Iguazu Falls
+--- 30
+
+[gem]
+Fernando de Noronha
+Ushuaia
+Salar de Uyuni
+Kaieteur Falls
+Mount Roraima
+Colca Canyon
+Lencois Maranhenses

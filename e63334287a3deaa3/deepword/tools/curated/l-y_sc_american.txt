@@ -1,0 +1,40 @@
+list: y_sc_american
+# Name an American scientist or inventor
+
+[said]
+Thomas Edison
+Albert Einstein
+Benjamin Franklin
+--- 3
+George Washington Carver
+Alexander Graham Bell
+Neil deGrasse Tyson
+Bill Nye
+Carl Sagan
+Robert Oppenheimer
+Nikola Tesla
+--- 10
+Eli Whitney
+Henry Ford
+Katherine Johnson
+Steve Jobs
+Bill Gates
+Jonas Salk
+Wright brothers
+Richard Feynman
+Edwin Hubble
+Samuel Morse
+James Watson
+Rachel Carson
+Barbara McClintock
+Linus Pauling
+Mae Jemison
+
+[gem]
+Percival Lowell
+Charles Drew
+Clyde Tombaugh
+Gladys West
+Robert Goddard
+Luther Burbank
+Joseph Henry

@@ -1,0 +1,47 @@
+list: y_sc_digtool
+# Name something you could use to dig a hole
+
+[said]
+shovel
+hands
+excavator
+--- 3
+spoon
+backhoe
+bucket
+pickaxe
+stick
+drill
+dog
+--- 10
+bulldozer
+rock
+trowel
+fork
+hoe
+rake
+crane
+spade
+cup
+foot
+claws
+ice cream scoop
+plow
+toy shovel
+knife
+mole
+shell
+plate
+pencil
+jackhammer
+--- 30
+
+[gem]
+post hole digger
+auger
+diamond pickaxe
+ladle
+hose
+tunnel boring machine
+clamshell
+Frisbee

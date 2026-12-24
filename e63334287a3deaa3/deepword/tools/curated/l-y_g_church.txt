@@ -1,0 +1,41 @@
+list: y_g_church
+# Name a famous church, cathedral, chapel or abbey
+
+[said]
+Notre-Dame
+St. Peter's Basilica
+Westminster Abbey
+--- 3
+Sistine Chapel
+Sagrada Familia
+St. Paul's Cathedral
+St. Patrick's Cathedral
+St. Basil's Cathedral
+Washington National Cathedral
+Canterbury Cathedral
+--- 10
+Cologne Cathedral
+Milan Cathedral
+Trinity Church
+St. Mark's Basilica
+Hagia Sophia
+Florence Cathedral
+Sacre-Coeur
+Mont Saint-Michel
+Chartres Cathedral
+Salisbury Cathedral
+York Minster
+Cathedral of Saint John the Divine
+Ebenezer Baptist Church
+Old North Church
+Reims Cathedral
+Lakewood Church
+
+[gem]
+Sainte-Chapelle
+Las Lajas Sanctuary
+Hallgrimskirkja
+Rosslyn Chapel
+Church of Saint George
+Borgund Stave Church
+Loretto Chapel

@@ -22,14 +22,14 @@
     });
     for (i = 0; i < 16; i++) { var X = -RUN + 0.12 + i * 2 * RUN / 16; box(g, X, at(X) + 0.02, 0, 0.23, 0.03, 0.84, sc(IRON, 1.5), 'galv'); }
   }, function (g) { [-0.43, 0.43].forEach(function (z) { G3.panel(g, [-RUN, -0.12, z], [RUN, RISE - 0.12, z], [RUN, RISE + 0.1, z], [-RUN, 0.1, z], IRON, 'paint'); G3.panel(g, [RUN, RISE - 0.12, z], [-RUN, -0.12, z], [-RUN, 0.1, z], [RUN, RISE + 0.1, z], IRON, 'paint'); bar(g, [-RUN, 1, z], [RUN, RISE + 1, z], 0.03, 3, IRON); }); G3.panel(g, [-RUN, 0.04, 0.4], [RUN, RISE + 0.04, 0.4], [RUN, RISE + 0.04, -0.4], [-RUN, 0.04, -0.4], sc(IRON, 1.3), 'galv'); G3.panel(g, [-RUN, 0.03, -0.4], [RUN, RISE + 0.03, -0.4], [RUN, RISE + 0.03, 0.4], [-RUN, 0.03, 0.4], sc(IRON, 0.8), 'galv'); }], [34, 170], { rad: 3.1, cy: 1.9, cast: 0 });
-  function landing(e) {   // e: which end its rail is on (+1: x = 0.5)
+  function landing(e, open) {   // e: which end its rail is on (+1: x = 0.5); open: none along the outside, planks start there
     return function (g) {
       box(g, 0, -0.04, 1, 1.04, 0.07, 1.94, sc(IRON, 1.35), 'galv'); [0.08, 1.92].forEach(function (z) { box(g, 0, -0.1, z, 1.06, 0.14, 0.06, IRON, 'paint'); });
-      [[e * 0.5, 0.06, e * 0.5, 1.94], [-0.5, 1.94, 0.5, 1.94]].forEach(function (p) { [0.55, 1.0].forEach(function (h) { bar(g, [p[0], h, p[1]], [p[2], h, p[3]], h > 0.9 ? 0.024 : 0.014, 5, IRON); }); }); [[e * 0.5, 0.06], [e * 0.5, 1.0], [e * 0.5, 1.94], [-e * 0.5, 1.94]].forEach(function (p) { bar(g, [p[0], -0.1, p[1]], [p[0], 1, p[1]], 0.02, 4, IRON); });
+      [[e * 0.5, 0.06, e * 0.5, 1.94], [-0.5, 1.94, 0.5, 1.94]].slice(0, open ? 1 : 2).forEach(function (p) { [0.55, 1.0].forEach(function (h) { bar(g, [p[0], h, p[1]], [p[2], h, p[3]], h > 0.9 ? 0.024 : 0.014, 5, IRON); }); }); [[e * 0.5, 0.06], [e * 0.5, 1.0], [e * 0.5, 1.94], [-e * 0.5, 1.94]].forEach(function (p) { bar(g, [p[0], -0.1, p[1]], [p[0], 1, p[1]], 0.02, 4, IRON); });
       [-0.46, 0.46].forEach(function (x) { bar(g, [x, -1.5, 0.03], [x, -0.12, 1.75], 0.03, 4, IRON); bar(g, [x, -1.6, 0.03], [x, -0.1, 0.03], 0.03, 4, IRON); });
     };
   }
-  mk.def('fslandr', [landing(1)], [150], { rad: 1.8, cy: 0.2, cast: 0 }); mk.def('fslandl', [landing(-1)], [150], { rad: 1.8, cy: 0.2, cast: 0 });
+  mk.def('fslandr', [landing(1)], [150], { rad: 1.8, cy: 0.2, cast: 0 }); mk.def('fslandl', [landing(-1)], [150], { rad: 1.8, cy: 0.2, cast: 0 }); mk.def('fslando', [landing(-1, true)], [150], { rad: 1.8, cy: 0.2, cast: 0 });
   RP.Stairs = function (L, x, z, yaw, y0, y1, n) {
     var c = Math.cos(yaw), s = Math.sin(yaw), h = (y1 - y0) / n, i, at = function (a, b) { return [x + a * c + b * s, z + b * c - a * s]; }, w = L.at(x, z, 0), f = L.floor(w);
     function solid(a, b, hx, hz, lo, hi, o) { var p = at(a, b); L.solid(Object.assign({ x: p[0], z: p[1], yaw: yaw, hx: hx, hz: hz, y0: lo, y1: hi, mat: 'metal' }, o)); }
@@ -78,7 +78,8 @@
       L.paint('oil', 6, 1.2, 2.4, 1.8, 0.3, { p: 0.6 }); L.paint('oil', -5, 1.2, 1.6, 1.6, 1, { p: 0.6 });
       S.lit = []; S.out = []; for (i = 0; i < 7; i++) { var x = -9.4 + i * 1.05, y = 4.55 - 0.3 * Math.sin(i / 6 * PI); S.lit.push(L.add('lanternlit', x, 1.05 + (i % 2) * 0.2, 0, { y: y })); S.out.push(L.add('lanterndark', x, 1.05 + (i % 2) * 0.2 + 500, 0, { y: y })); } L.lamp(-8.2, 1.1, 0, 0, 4.2, 8, 0.5, true); L.lamp(-4.4, 1.1, 0, 0, 4.2, 8, 0.45, true); L.lamp(9, 1.2, 0, 0, 3.4, 7, 0.3, true);
       // off the stairs onto the roof, and over the wall to the corner roof
-      over(L, 2.4, -0.24, PI, T, W - T); over(L, -3.74, -8, HP, T, 1.75); over(L, -3.98, -8, -HP, F, 18 - 0.15 - F);
+      over(L, 2.4, -0.24, PI, T, W - T); over(L, -3.74, -8, HP, T, 1.75); over(L, -3.98, -8, -HP, F, T + 1.75 - F);
+      L.add('roofstep', -3.86, -8, HP, { y: F, sy: T + 1.75 - F, solid: false }); L.solid({ x: -3.86, z: -8, yaw: HP, hx: 0.55, hz: 0.16, y0: F, y1: T + 1.75, mat: 'wood', see: true });   // (a landing of our own between the two flights: the houses here have been rebuilt without the wall that was there)
       L.add('washing', 4.5, -8.4, 0.3, { y: T }); L.add('planter', 0.4, -11.6, 0.05, { y: T }); L.add('planter', 3.4, -11.7, -0.04, { y: T }); L.add('stairhouse', 8.6, -9.6, PI + HP, { y: T, sy: 0.82 }); L.add('duct', -0.6, -4.4, 0.1, { y: T }); L.add('airbox', 7.8, -3.4, 0.02, { y: T }); L.add('foldchair', 1.9, -9.8, 0.6, { y: T });
       // Fenn's: a tarpaulin, a desk that listens to everybody, a loft of pigeons, a mast
       L.add('rooftarp', -8.4, -11.2, 0, { y: F }); L.add('radiodesk', -8.4, -11.9, 0, { y: F }); L.add('foldchair', -8.6, -10.9, PI + 0.2, { y: F }); L.add('radiomast', -5.6, -12.2, 0.4, { y: F }); L.add('pigeonloft', -9.4, -2.6, PI + 0.06, { y: F }); L.add('roofsofa', -10.3, -7.2, HP + 0.06, { y: F }); L.add('crate', -8.9, -7.1, 0.2, { y: F, s: 0.55 }); L.add('crate', -5.0, -10.4, 0.1, { y: F }); L.add('crate', -5.0, -10.4, 0.5, { y: F + 1, s: 0.7 });
@@ -91,16 +92,19 @@
   });
   // ---- the way over: in the world's own directions, x = 1293, z = 4655 in the middle, heights from the road
   RP.Sets.define('roofline', {
-    x: 1293, z: 4655, yaw: 0, y: 0, r: 32, area: [[0, 0], [0, 0.01], [0.01, 0]], roof: [[-36, -14], [26, -14], [26, 11], [-36, 11]], spots: { planks: [3.6, 5.6, HP, 20.7], over: [12, 6.3, HP, 17.6], low: [17, -2, 0, 8.0] },
+    x: 1293, z: 4655, yaw: 0, y: 0, r: 32, area: [[0, 0], [0, 0.01], [0.01, 0]], roof: [[-36, -14], [26, -14], [26, 11], [-36, 11]], spots: { planks: [2.6, 1.6, HP, 23.0], over: [14, 5.8, HP, 17.6], low: [17, -2, 0, 8.0] },
     build: function (L, S) {
       var a = 1.727, X = -8.5, Z = -3; over(L, -23.72, -2.38, a - PI, 16.28, 0.86); over(L, -23.48, -2.42, a, 16.2, 0.94); over(L, X - 0.12, Z, a - PI, 16.2, 1.4); over(L, X + 0.12, Z, a, 16.8, 0.8);   // (its yaw 1.727 looks east)
-      RP.Stairs(L, -0.02, 4.2, 1.675 - PI, 16.8, 21.6, 2); over(L, 0.0 + 0.1, 1.8, 1.675, 20.7, 0.9);
-      over(L, 5.3, 5.8, 1.676 - PI, 20.7, 0.9); var p = [7.63, 5.98], w = 1.675; L.add('planksway', p[0], p[1], w, { y: 18.5 }); L.solid({ x: p[0], z: p[1], yaw: w, hx: 0.48, hz: 2.7, y0: 18.3, y1: 21.6, ramp: [21.6, 18.55], mat: 'wood', see: true }); over(L, 9.86, 6.2, 1.676, 17.6, 0.9);
-      RP.Stairs(L, 18.5, 3.33, 0.104 - PI, 8.0, 18.5, 3); over(L, 16.05, 3.85, 0.104, 17.6, 0.9);
+      RP.Stairs(L, -0.57, 4.2, 1.675 - PI, 16.8, 23.9, 2); over(L, -0.45, 1.8, 1.675, 23.0, 0.9);
+      // the middle house is 23 m high: one flight down its far wall to a landing, and from there a pair of planks over the gap
+      var w = 1.676, X1 = 5.02, Z1 = 3.7, at = function (a, b) { return [X1 + a * Math.cos(w) + b * Math.sin(w), Z1 + b * Math.cos(w) - a * Math.sin(w)]; }, p = at(2.4, -0.02), D = 20.5;
+      over(L, p[0], p[1], w + PI, 23.0, 0.9); RP.Stairs(L, X1, Z1, w, D, 23.9, 1); p = at(-2.4, 0); L.add('fslando', p[0], p[1], w, { y: D }); p = at(-2.4, 1); L.solid({ x: p[0], z: p[1], yaw: w, hx: 0.52, hz: 1, y0: D - 0.12, y1: D, mat: 'metal', deck: true, see: true }); p = at(-2.94, 1); L.solid({ x: p[0], z: p[1], yaw: w, hx: 0.02, hz: 1, y0: D, y1: D + 1, mat: 'metal', see: true, thru: true, kind: 'balustrade' });
+      p = at(-2.4, 4.6); L.add('planksway', p[0], p[1], w, { y: 17.6, sy: 0.92 }); L.solid({ x: p[0], z: p[1], yaw: w, hx: 0.48, hz: 2.7, y0: 17.5, y1: D, ramp: [D, 17.65], mat: 'wood', see: true });
+      RP.Stairs(L, 18.5, 3.06, 0.104 - PI, 8.0, 18.5, 3); over(L, 16.05, 3.36, 0.104, 17.6, 0.9);
       // what people keep up here
       L.add('lounger', -5.6, -5.5, 0.3, { y: 16.8 }); L.add('lounger', -4.4, -5.4, 0.45, { y: 16.8 }); L.add('parasol', -5.0, -4.3, 0, { y: 16.8 }); L.add('grill', -6.0, 5.6, 0.4, { y: 16.8 }); L.add('washing', 13.5, 8.1, 0.1, { y: 17.6 }); L.add('crate', 10.8, 9.4, 0.3, { y: 17.6 }); L.add('airbox', 20, 7.6, 0.1, { y: 17.6 });
       L.add('duct', 15.5, -6, 0.1, { y: 8 }); L.add('airbox', 17.8, -9.2, 0.1, { y: 8 }); L.add('airbox', 14.6, -9.9, 0.1, { y: 8 }); L.add('pallet', 14.9, -1.5, 0.3, { y: 8 });
-      L.lamp(-5, -4, 0, 0, 19.3, 8, 0.4, true); L.lamp(4, 5, 0, 0, 23.4, 7, 0.4, true); L.lamp(12, 6, 0, 0, 20.2, 7, 0.4, true); L.lamp(17, -2, 0, 0, 10.8, 8, 0.4, true);
+      L.lamp(-5, -4, 0, 0, 19.3, 8, 0.4, true); L.lamp(4, 3, 0, 0, 25.7, 7, 0.4, true); L.lamp(6.6, 5.5, 0, 0, 22.8, 7, 0.35, true); L.lamp(12, 6, 0, 0, 20.2, 7, 0.4, true); L.lamp(17, -2, 0, 0, 10.8, 8, 0.4, true);
     }
   });
   RP.Sets.define('roofdown', {

@@ -1,0 +1,39 @@
+list: y_withgarlic
+# Name a food or dish made with garlic or onions
+
+[said]
+garlic bread
+onion rings
+garlic knots
+--- 3
+french onion soup
+garlic fries
+pasta
+garlic shrimp
+sour cream and onion chips
+garlic parmesan wings
+blooming onion
+--- 10
+pizza
+salsa
+garlic chicken
+green onion pancakes
+hummus
+french onion dip
+garlic butter
+funyuns
+garlic mashed potatoes
+guacamole
+burger
+liver and onions
+garlic noodles
+everything bagel
+garlic naan
+onion bagel
+
+[gem]
+aioli
+toum
+pissaladiere
+vichyssoise
+onion bhaji

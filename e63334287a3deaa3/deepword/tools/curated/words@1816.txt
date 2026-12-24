@@ -1,0 +1,8 @@
+prompt: 1816 | Name a word that starts with STR (like STREET)
+
+[gem]
+straggling
+strapping
+stroking
+straddling
+stroller

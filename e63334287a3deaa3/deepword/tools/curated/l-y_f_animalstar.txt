@@ -1,0 +1,45 @@
+list: y_f_animalstar
+# Name a movie with an animal as one of its stars
+
+[said]
+Finding Nemo
+The Lion King
+Babe
+--- 3
+Air Bud
+Beethoven
+Marley & Me
+101 Dalmatians
+Homeward Bound: The Incredible Journey
+Free Willy
+Bambi
+--- 10
+Dumbo
+Lassie Come Home
+Paddington
+Zootopia
+Lady and the Tramp
+The Jungle Book
+Jaws
+King Kong
+War Horse
+Charlotte's Web
+Ratatouille
+Kung Fu Panda
+Madagascar
+Balto
+Happy Feet
+Puss in Boots
+Seabiscuit
+Black Beauty
+Stuart Little
+Garfield
+--- 30
+
+[gem]
+Dolphin Tale
+Milo and Otis
+Because of Winn-Dixie
+Ferdinand
+Old Yeller
+Hachi: A Dog's Tale

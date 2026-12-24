@@ -114,7 +114,8 @@
   };
   // The open lots inside our parks (assets/parks/lots.json, tools/parks/lots.py) are spoken for: the Yards ask RP.Sets first, and put no second set of
   // railings, lamps and benches there
-  var LOTS = {}; function claim() { var s = RP.Sets; if (!s || !s.has || s.pkLots) return; var has = s.has; s.pkLots = true; s.has = function (x, z, m) { return LOTS[Math.round(x * 4) + ',' + Math.round(z * 4)] === 1 || has.apply(s, arguments); }; }
+  var LOTS = {}; K.claims = [];   // (claims: fn(x, z, margin), ground a part of ours stands on that no map knows of: parks/eastwalk.js)
+  function claim() { var s = RP.Sets; if (!s || !s.has || s.pkLots) return; var has = s.has; s.pkLots = true; s.has = function (x, z, m) { return LOTS[Math.round(x * 4) + ',' + Math.round(z * 4)] === 1 || K.claims.some(function (f) { return f(x, z, m || 0); }) || has.apply(s, arguments); }; }
   C.on('tile', function (t) { claim(); list.forEach(function (p) { if (p.ready) patch(t, p); }); });
 
   // ------------------------------------------------------------------ the ground
@@ -174,12 +175,28 @@
     if ((hh || s[2]) > 0.3) K.solid(p, { x: (x0 + x1) / 2, z: (z0 + z1) / 2, hx: L / 2, hz: kind === 'bal' ? 0.17 : 0.04, y0: y - 0.4, y1: y + (hh || s[2]) + (F ? Math.max(F(x0, z0), F(x1, z1)) : 0), yaw: yaw, mat: kind === 'bal' ? 'stone' : 'metal', see: kind !== 'bal' });
   };
   K.solid = function (p, b) { b.kind = b.kind || 'street'; p.boxes.push(b); return b; };
+  // a real tree's place is the middle of its crown; its trunk goes where the map has one within 2.6 m, or else off the path, the water and the court onto the
+  // green beside it; then clear of walls and railings round that green, of benches and statues, and of the next trunk
+  function* settle(p, R) {
+    var t = p.J.t, E = p.J.e, used = {}, b = p.J.b, out = [], w = p.w, SOFT = { 4: 1, 11: 1 }, HARD = { 10: 1, 12: 1, 14: 1, 16: 1 };
+    function cell(x, z) { return x >= 0 && x < w ? p.R[z * w + x] : 255; } function deep(x, z) { for (var i = 0; i < 9; i++) if (!SOFT[cell(x + (i % 3 - 1) * 2, z + (Math.floor(i / 3) - 1) * 2)]) return false; return true; }
+    function to(a, r, f) { var cx = Math.floor(a[1] / 50), cz = Math.floor(a[2] / 50), n = null, u, v, d; for (v = -10; v <= 10; v++) for (u = -10; u <= 10; u++) if ((d = Math.hypot(u, v)) < r && f(cx + u, cz + v)) { r = d; n = [(cx + u + 0.5) * 50, (cz + v + 0.5) * 50]; } return n; }
+    function one(a) {
+      var i, best = -1, d, bd = 260, k, n, at = [a[1], a[2]]; for (i = 0; i < t.length; i++) if (!used[i] && (d = Math.hypot(t[i][1] - a[1], t[i][2] - a[2])) < bd) { bd = d; best = i; } if (best >= 0) { used[best] = 1; a[1] = t[best][1]; a[2] = t[best][2]; }
+      k = cell(Math.floor(a[1] / 50), Math.floor(a[2] / 50)); if (!SOFT[k] && best < 0) { n = to(a, HARD[k] ? 11 : 6, function (x, z) { return SOFT[cell(x, z)]; }); if (n) { a[1] = n[0]; a[2] = n[1]; k = 4; } else if (HARD[k]) return; }
+      if (SOFT[k] && !deep(Math.floor(a[1] / 50), Math.floor(a[2] / 50)) && (n = to(a, 4, deep))) { a[1] = n[0]; a[2] = n[1]; }
+      E.forEach(function (e) { d = Math.hypot(a[1] - e[0], a[2] - e[1]); if (d < 120) { a[1] = e[0] + (d ? (a[1] - e[0]) / d : 1) * 140; a[2] = e[1] + (d ? (a[2] - e[1]) / d : 0) * 140; } });
+      if (out.some(function (o) { return Math.hypot(o[1] - a[1], o[2] - a[2]) < 200; })) { if (best >= 0 || HARD[cell(Math.floor(at[0] / 50), Math.floor(at[1] / 50))]) return; a[1] = at[0]; a[2] = at[1]; }
+      if (!p.J.n.some(function (n) { return Math.hypot(b[0] + a[1] / 100 - n[2], b[1] + a[2] / 100 - n[3]) < 1.5; })) out.push(a);
+    }
+    for (var j = 0; j < R.length; j++) { one(R[j]); if (j % 30 === 29) yield 0; } return out;
+  }
   function* things(p, S) {   // (a few at a time)
     var J = p.J, b = J.b, i, own = p.own, near = {}, F = RP.Flora, X = function (v) { return b[0] + v / 100; }, Z = function (v) { return b[1] + v / 100; };
     // street trees the City counted too stand there already
     for (var k in C.tiles) { var t = C.tiles[k], A = t.props[0]; if (A && t.x0 < b[2] && t.x0 + 256 > b[0] && t.z0 < b[3] && t.z0 + 256 > b[1]) for (i = 0; i < A.length; i += 6) near[Math.floor(A[i] / 3) + '_' + Math.floor(A[i + 2] / 3)] = 1; }
     // the real ones, where somebody has looked (tools/city/treesbin.py): in place of the map's
-    var real = [], J_t = C.trees(b[0], b[1], b[2], b[3], true, function (k, x, z, H, w) { var c = p.cell(x, z); if (c >= 0 && p.R[c] !== 255) real.push([F.kinds[k] || 'elm', (x - b[0]) * 100, (z - b[1]) * 100, H * 10, w]); }) ? real : J.t;
+    var real = [], J_t = C.trees(b[0], b[1], b[2], b[3], true, function (k, x, z, H, w) { var c = p.cell(x, z); if (c >= 0 && p.R[c] !== 255) real.push([F.kinds[k] || 'elm', (x - b[0]) * 100, (z - b[1]) * 100, H * 10, w]); }) && real.length >= J.t.length * 0.2 ? yield* settle(p, real) : J.t;   // (hardly any there: the park was being rebuilt, or lies on a roof)
     function tree(a) {
       var x = X(a[1]), z = Z(a[2]), i = Math.floor(x / 3), j = Math.floor(z / 3), u, v; for (u = -1; u < 2; u++) for (v = -1; v < 2; v++) if (near[(i + u) + '_' + (j + v)]) return; if (own.noTree && own.noTree(x, z)) return;
       var H = a[3] / 10, y = p.y(x, z); F.addTree(S, a[0], x, y - 0.02, z, h(x, z, 8) * TAU, H, 1, J_t.length > 90 ? 'w' : '', a[4]); K.solid(p, { x: x, z: z, hx: 0.013 * H, hz: 0.013 * H, y0: y - 0.5, y1: y + 3.2, yaw: 0.4, mat: 'wood', cover: true });

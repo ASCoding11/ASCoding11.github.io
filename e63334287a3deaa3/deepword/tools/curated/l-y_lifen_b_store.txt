@@ -1,0 +1,56 @@
+list: y_lifen_b_store
+# Name a big store chain you'd see at a mall or a shopping center (like Macy's)
+
+[said]
+Macy's
+Target
+Walmart
+--- 3
+JCPenney
+Kohl's
+Sears
+Old Navy
+H&M
+Hollister
+Forever 21
+--- 10
+Best Buy
+Bath & Body Works
+Apple Store
+Nordstrom
+Claire's
+Sephora
+Foot Locker
+Victoria's Secret
+Gap
+GameStop
+American Eagle
+Hot Topic
+Marshalls
+T.J. Maxx
+Ross
+Dillard's
+Five Below
+Barnes & Noble
+Dollar Tree
+Spencer's
+--- 30
+
+[lure]
+Auntie Anne's
+Bass Pro Shops
+Bed Bath & Beyond
+LEGO Store
+Kmart
+Dick's Sporting Goods
+PetSmart
+
+[gem]
+Neiman Marcus
+Bloomingdale's
+Saks Fifth Avenue
+Hallmark
+Yankee Candle
+Build-A-Bear
+Things Remembered
+Lord & Taylor

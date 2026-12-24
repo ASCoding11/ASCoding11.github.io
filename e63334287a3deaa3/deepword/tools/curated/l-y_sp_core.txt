@@ -1,0 +1,45 @@
+list: y_sp_core
+# Name an exercise that works your abs or core
+
+[said]
+sit-ups
+crunches
+planks
+--- 3
+russian twists
+leg raises
+mountain climbers
+bicycle crunches
+side plank
+flutter kicks
+v-ups
+--- 10
+toe touches
+hanging leg raises
+ab roller
+push-ups
+burpees
+dead bug
+superman
+scissor kicks
+reverse crunches
+hollow hold
+yoga
+pilates
+swimming
+hula hooping
+heel taps
+knee tucks
+boat pose
+cable crunches
+bird dog
+squats
+--- 30
+
+[gem]
+dragon flag
+l-sit
+pallof press
+windshield wipers
+bear crawl
+plank jacks

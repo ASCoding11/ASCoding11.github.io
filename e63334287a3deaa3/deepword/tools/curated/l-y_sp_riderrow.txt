@@ -1,0 +1,45 @@
+list: y_sp_riderrow
+# Name a famous horse rider, jockey or rower
+
+[said]
+Frankie Dettori
+Zara Tindall
+Charlotte Dujardin
+--- 3
+Steve Redgrave
+Helen Glover
+Princess Anne
+Jessica Springsteen
+Bill Shoemaker
+Matthew Pinsent
+Mary King
+--- 10
+Katherine Grainger
+Lester Piggott
+Red Pollard
+Isabell Werth
+Rachael Blackmore
+Mike Smith
+Victor Espinoza
+John Velazquez
+Ellen MacArthur
+Ben Ainslie
+McLain Ward
+Nick Skelton
+Tony McCoy
+Eddie Arcaro
+Julie Krone
+Kent Farrington
+Angel Cordero
+Laura Collett
+Beezie Madden
+
+[gem]
+Isaac Murphy
+Charlotte Fry
+Lis Hartel
+Hiroshi Hoketsu
+Mahe Drysdale
+Greg Searle
+Robin Knox-Johnston
+Jimmy Winkfield

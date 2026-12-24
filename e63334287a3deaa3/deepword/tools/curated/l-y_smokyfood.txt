@@ -1,0 +1,45 @@
+list: y_smokyfood
+# Name a smoky or smoked food
+
+[said]
+bacon
+barbecue
+ribs
+--- 3
+brisket
+smoked salmon
+ham
+sausage
+beef jerky
+steak
+turkey
+--- 10
+smoked gouda
+pulled pork
+chicken
+burger
+hot dogs
+bbq sauce
+wings
+fish
+pork
+bbq chips
+paprika
+s'mores
+cheese
+mac and cheese
+corn
+baked beans
+chipotle
+meat
+hickory
+turkey legs
+--- 30
+
+[gem]
+lapsang souchong
+burnt ends
+andouille
+liquid smoke
+speck
+chipotle peppers

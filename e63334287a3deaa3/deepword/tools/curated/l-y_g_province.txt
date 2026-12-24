@@ -1,0 +1,46 @@
+list: y_g_province
+# Name a state, province or region that is not in the United States
+
+[said]
+Ontario
+Quebec
+British Columbia
+--- 3
+Alberta
+Queensland
+Nova Scotia
+New South Wales
+Bavaria
+Manitoba
+Victoria
+--- 10
+Jalisco
+Tuscany
+Sicily
+Saskatchewan
+Normandy
+Tasmania
+Baja California
+Sonora
+Punjab
+Kerala
+Catalonia
+Andalusia
+Brittany
+Newfoundland
+Western Australia
+Chihuahua
+New Brunswick
+Hunan
+Yucatan
+Goa
+--- 30
+
+[gem]
+Schleswig-Holstein
+Nunavut
+Mpumalanga
+Rajasthan
+Aguascalientes
+Friuli Venezia Giulia
+Chubut

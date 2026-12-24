@@ -1,0 +1,45 @@
+list: y_c_dc
+# Name a DC Comics character
+
+[said]
+Batman
+Superman
+Wonder Woman
+--- 3
+Joker
+Harley Quinn
+Robin
+The Flash
+Aquaman
+Catwoman
+Supergirl
+--- 10
+Lex Luthor
+Green Lantern
+Batgirl
+Cyborg
+Lois Lane
+Penguin
+Shazam
+Riddler
+Poison Ivy
+Bane
+Nightwing
+Beast Boy
+Raven
+Starfire
+Two-Face
+Alfred Pennyworth
+Green Arrow
+Scarecrow
+Blue Beetle
+Krypto
+--- 30
+
+[gem]
+Plastic Man
+Martian Manhunter
+Bat-Mite
+Hawkgirl
+Zatanna
+Booster Gold

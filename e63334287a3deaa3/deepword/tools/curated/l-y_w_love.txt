@@ -1,0 +1,46 @@
+list: y_w_love
+# Name a word that means LOVE or LIKE (like ADORE)
+
+[said]
+Adore
+Enjoy
+Cherish
+--- 3
+Admire
+Care
+Crush
+Treasure
+Passion
+Affection
+Heart
+--- 10
+Fancy
+Appreciate
+Adoration
+Romance
+Dig
+Obsessed
+Want
+Hug
+Devotion
+Value
+Infatuation
+Fond
+Prefer
+Worship
+Favor
+Desire
+Idolize
+Prize
+Dear
+Kiss
+--- 30
+
+[gem]
+Dote on
+Be smitten with
+Hold dear
+Savor
+Be sweet on
+Amour
+Enamored

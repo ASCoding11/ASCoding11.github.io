@@ -1,0 +1,47 @@
+list: y_g_onsea
+# Name a city on the ocean or a sea
+
+[said]
+Miami
+New York City
+Los Angeles
+--- 3
+San Francisco
+San Diego
+Boston
+Sydney
+Barcelona
+Honolulu
+Venice
+--- 10
+Rio de Janeiro
+Charleston
+Tokyo
+Virginia Beach
+Seattle
+Myrtle Beach
+Lisbon
+Cancun
+Naples
+Santa Monica
+Tel Aviv
+Atlantic City
+Athens
+Cape Town
+Dubai
+Nice
+Mumbai
+Singapore
+Hong Kong
+Fort Lauderdale
+--- 30
+
+[gem]
+Reykjavik
+Split
+Valparaiso
+Mombasa
+Galveston
+Essaouira
+Gdansk
+Hobart

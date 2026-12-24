@@ -1,0 +1,38 @@
+list: y_hawaii
+# Name a food you would eat in Hawaii
+
+[said]
+pineapple
+poke
+spam
+--- 3
+coconut
+shaved ice
+pork
+fish
+macadamia nuts
+mango
+rice
+--- 10
+mahi mahi
+tuna
+hawaiian rolls
+loco moco
+hawaiian pizza
+poi
+plate lunch
+mac salad
+huli huli chicken
+dole whip
+shrimp
+musubi
+malasadas
+bananas
+acai bowl
+
+[gem]
+haupia
+lau lau
+lomi lomi salmon
+saimin
+lilikoi

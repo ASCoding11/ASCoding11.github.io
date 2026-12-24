@@ -1,0 +1,45 @@
+list: y_a_russia
+# Name an animal that lives in Russia or another very cold northern country
+
+[said]
+Bear
+Polar bear
+Siberian tiger
+--- 3
+Wolf
+Reindeer
+Fox
+Arctic fox
+Siberian husky
+Moose
+Seal
+--- 10
+Snowy owl
+Walrus
+Lynx
+Deer
+Rabbit
+Whale
+Eagle
+Squirrel
+Amur leopard
+Dog
+Snow leopard
+Wild boar
+Beaver
+Cat
+Hedgehog
+Puffin
+Goose
+Orca
+Horse
+
+[gem]
+Baikal seal
+Sable
+Saiga
+Musk ox
+Beluga whale
+Wolverine
+Russian desman
+Steller's sea eagle

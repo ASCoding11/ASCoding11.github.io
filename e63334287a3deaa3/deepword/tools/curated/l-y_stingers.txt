@@ -1,0 +1,47 @@
+list: y_stingers
+# Name an animal that stings or bites
+
+[said]
+Bee
+Wasp
+Scorpion
+--- 3
+Snake
+Mosquito
+Jellyfish
+Hornet
+Stingray
+Dog
+Spider
+--- 10
+Shark
+Yellow jacket
+Ant
+Bumblebee
+Cat
+Alligator
+Tick
+Centipede
+Horsefly
+Flea
+Piranha
+Turtle
+Bedbug
+Fly
+Rat
+Bat
+Parrot
+Hamster
+Squirrel
+Lion
+--- 30
+
+[gem]
+Bullet ant
+Cone snail
+Portuguese man o' war
+Tarantula hawk
+Stonefish
+Box jellyfish
+Kissing bug
+Platypus

@@ -1,0 +1,47 @@
+prompt: 2405 | Name an invention that starts with S
+
+[said]
+scissors
+steam engine
+submarine
+--- 3
+stove
+steamboat
+spaceship
+shoes
+stapler
+sewing machine
+smartphone
+--- 10
+satellite
+saw
+screwdriver
+skateboard
+soap
+speaker
+sled
+stethoscope
+steel
+spoon
+scooter
+spear
+shovel
+swing
+sunglasses
+seat belt
+screen
+screw
+street light
+suspenders
+--- 30
+
+[gem]
+smoke detector
+Slinky
+sundial
+spork
+
+[add]
+suspenders
+spork
+Swiffer

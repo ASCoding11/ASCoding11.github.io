@@ -1,0 +1,33 @@
+list: y_c_glasses
+# Name a character who wears glasses
+
+[said]
+Harry Potter
+Velma Dinkley
+Waldo
+--- 3
+Arthur Read
+Minions
+Edna Mode
+Milhouse Van Houten
+Carl Fredricksen
+Mr. Magoo
+Mirabel Madrigal
+--- 10
+Chuckie Finster
+Dexter
+Professor Dumbledore
+Austin Powers
+Steve Urkel
+Dwight Schrute
+Marcie
+Hank Hill
+Linda Belcher
+Mr. Peabody
+Mandark
+Bunsen Honeydew
+Simon
+
+[gem]
+Leonard Hofstadter
+Roz

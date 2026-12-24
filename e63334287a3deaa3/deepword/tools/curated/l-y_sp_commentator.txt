@@ -1,0 +1,47 @@
+list: y_sp_commentator
+# Name something a sports commentator might say
+
+[said]
+goal
+he shoots he scores
+touchdown
+--- 3
+what a shot
+and the crowd goes wild
+home run
+it's good
+what a play
+what a goal
+foul
+--- 10
+unbelievable
+interception
+out of the park
+slam dunk
+and that's the game
+he's open
+score
+offside
+fumble
+nothing but net
+and it's a goal
+strike
+down the field
+welcome back
+close game
+three-pointer
+overtime
+oh my goodness
+time out
+here we go
+--- 30
+
+[gem]
+hail mary
+buzzer beater
+back to you in the studio
+photo finish
+top of the ninth
+do you believe in miracles
+let's go to the replay
+by the skin of their teeth

@@ -1,0 +1,47 @@
+list: y_famousbirds
+# Name a famous bird, real or made up
+
+[said]
+Big Bird
+Tweety
+Donald Duck
+--- 3
+Woody Woodpecker
+Daffy Duck
+Road Runner
+Zazu
+Iago
+Hedwig
+Woodstock
+--- 10
+Blu
+Kevin
+Toucan Sam
+Owl
+Foghorn Leghorn
+Angry Birds
+Chicken Little
+Duolingo owl
+Pingu
+Daisy Duck
+Peck
+Mumble
+Scrooge McDuck
+Phoenix
+Skipper
+Polly
+Chuck
+Mother Goose
+Aflac duck
+Becky
+--- 30
+
+[gem]
+Scuttle
+Kehaar
+Archimedes
+Hei Hei
+Chanticleer
+José Carioca
+Panchito Pistoles
+Diablo

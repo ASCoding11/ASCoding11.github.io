@@ -1,0 +1,47 @@
+list: y_sp_celebrate
+# Name a way players or fans celebrate a win or a goal
+
+[said]
+dance
+high five
+hug
+--- 3
+cheer
+jump up and down
+scream
+party
+clap
+fist bump
+siu
+--- 10
+knee slide
+fist pump
+spike the ball
+backflip
+pile on
+run around
+griddy
+chest bump
+throw confetti
+pour gatorade on the coach
+take off shirt
+lift the trophy
+crying
+sing
+point to the sky
+parade
+dab
+slide on the grass
+lambeau leap
+ice cream
+--- 30
+
+[gem]
+cutting down the net
+robot dance
+cradle the baby
+victory lap
+storm the field
+corner flag dance
+kiss the badge
+cartwheel

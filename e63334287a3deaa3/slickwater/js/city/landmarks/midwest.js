@@ -55,10 +55,10 @@
     x: 212, z: 192, near: 230, high: 60, cut: [[189, 194.8, 3]],
     shell: function (k) {
       var A = [123.9, 219.1, 134.8, 219.1, 134.9, 222.7, 253.8, 223.4, 254.1, 162.2, 124.2, 161.5], B = [134.9, 222.7, 218.6, 223.2, 218.7, 218.3, 248.5, 218.5, 253.1, 166.2, 187.9, 165.8, 187.7, 181, 135.1, 181.4], C = [135.5, 216.3, 182.8, 216.3, 182.8, 183.7, 135.6, 183.7];
-      k.prism(A, 0, 9, 'mwLobby', { t: 0.4 }); k.prism(A, 9, 14.5, 'bofa'); k.cap(A, 14.5, 'gravel'); k.prism(B, 14.5, 40.2, 'bofa'); k.cap(B, 40.2, 'gravel'); k.prism(C, 40.2, 46.2, 'mwLouvre', { top: 'gravel' });
+      k.prism(A, 0, 9, 'mwLobby', { t: 0.4 }); k.prism(A, 9, 14.5, 'bofa'); k.cap(A, 14.5, 'gravel'); k.prism([134.9, 181, 187.7, 181, 187.7, 162.2, 134.9, 162.2], 14.5, 28.5, 'bofa', { top: 'gravel' }); k.prism(B, 14.5, 40.2, 'bofa'); k.cap(B, 40.2, 'gravel'); k.prism(C, 40.2, 46.2, 'mwLouvre', { top: 'gravel' });
       // the one behind (43rd Street) and the one in front, on the park
-      crystal(k, [[187.9, 165.8, 40.2], [253.1, 166.2, 40.2], [253.1, 192, 40.2], [187.7, 192.2, 40.2]], [[195.2, 165.8, 246], [233.6, 172.1, 243], [238.1, 191.9, 254], [187.7, 192.2, 256]], 'bofa', { edge: 0.22, top: 'mwDark', sunk: 9 });
-      crystal(k, [[182.8, 192.1, 40.2], [248.9, 192.1, 40.2], [248.5, 218.5, 40.2], [182.8, 218.1, 40.2]], [[202.7, 191.9, 268], [248.7, 192.1, 288], [240, 218.4, 275], [200.1, 211.5, 262]], 'bofa', { edge: 0.22, top: 'mwDark', sunk: 12 });
+      crystal(k, [[187.9, 165.8, 40.2], [253.1, 166.2, 40.2], [253.1, 192, 40.2], [187.7, 192.2, 40.2]], [[195.2, 165.8, 246], [233.6, 172.1, 243], [238.1, 191.9, 254], [187.7, 192.2, 256]], 'bofa', { edge: 0.22, top: 'mwDark', sunk: 2 });
+      crystal(k, [[182.8, 192.1, 40.2], [248.9, 192.1, 40.2], [248.5, 218.5, 40.2], [182.8, 218.1, 40.2]], [[202.7, 191.9, 268], [248.7, 192.1, 288], [240, 218.4, 275], [200.1, 211.5, 262]], 'bofa', { edge: 0.22, top: 'mwDark', sunk: 2 }); k.prism([208, 212, 226, 212, 226, 196, 208, 196], 255, 283, 'mwLouvre', { top: 'mwDark' });
       k.flood = ['#dfe9ff', 1.0, 0.8, 250, 370]; k.lathe(228, 202.4, [[3.9, 252], [3.2, 280], [2.4, 305], [1.6, 330], [0.9, 352], [0.35, 366]], 3, 'bofaMast', { flat: true, win: 8 }); k.lathe(214, 182, [[1.3, 240], [0.9, 268], [0.25, 290]], 3, 'bofaMast', { flat: true, win: 3 }); k.flood = null;
       ground(k, A, 40);
     },
@@ -149,7 +149,7 @@
       k.prism(A, 0, 9, 'mwLobby', { t: 0.4 }); k.prism(A, 9, 41.7, 'ccStone', { t: 1.5, each: function (i, x0, z0, x1, z1) { return Math.min(z0, z1) < -1123 && Math.max(z0, z1) > -1152 && x0 > -350 && x1 > -350 && Math.abs(z1 - z0) > 20 ? { s: 'ccNet', t: 0, e: 0 } : null; } }); k.cap(A, 41.7, 'gravel'); k.cornice(A, 40.6, [[0, 0], [0.5, 0.2], [0.5, 1], [0, 1.4], [0, 2], [-0.4, 2]], 'ccStone');
       k.prism(B, 41.7, 58, 'cc', { top: 'gravel' }); k.prism(N, 58, 109, 'cc', { top: 'gravel' }); k.prism(M, 58, 99.3, 'cc', { top: 'gravel' });
       [[[-400, -1124.5, -383, -1092.7, -352.5, -1092.7, -349.8, -1088.7, -373.6, -1124.5], 109], [[-434, -1182.6, -416.9, -1150.8, -388.9, -1150.7, -407.1, -1186.1, -428.3, -1186.1], 99.3]].forEach(function (t) {
-        var P = t[0], y; for (y = t[1]; y < 200; y = e) { var e = y + 47 > 200 ? 213 : y + 47; k.prism(P, y, e - 2.6, 'cc'); k.prism(L.grow(P, -0.4), e - 2.6, e, 'mwLouvre'); } k.cap(P, 213, 'mwDark'); k.flood = ['#dfe8ff', 1.1, 0.9, 210, 231]; k.cornice(P, 213, [[0, 0], [0, 16], [-0.6, 16], [-0.6, 0]], 'ccNet'); k.flood = null;
+        var P = t[0], y; for (y = t[1]; y < 200; y = e) { var e = y + 47 > 200 ? 213 : y + 47; k.prism(P, y, e - 2.6, 'cc'); k.prism(L.grow(P, -0.4), e - 2.6, e, 'mwLouvre'); } k.cap(P, 222, 'mwDark'); k.flood = ['#dfe8ff', 1.1, 0.9, 210, 231]; k.cornice(P, 213, [[0, 0], [0, 16], [-0.6, 16], [-0.6, 0]], 'ccNet'); k.flood = null;
         for (var i = 0; i < P.length; i += 2) k.tube([[P[i], t[1], P[i + 1]], [P[i], 230.2, P[i + 1]]], 0.3, 3, 'mwSteel');
       });
       // solid along the curve
@@ -158,8 +158,8 @@
     detail: function (k) { entry(k, -345.6, -1137.8, PI / 2 - 0.02, 14, 8, 'mwSteel'); k.at(); for (var i = 0; i < 6; i++) k.tube([[-344.9, 9, -1149 + i * 4.6], [-344.9, 41, -1149 + i * 4.6]], 0.12, 4, 'mwSteel'); for (i = 0; i < 9; i++) k.tube([[-344.9, 10 + i * 3.8, -1150], [-344.9, 10 + i * 3.8, -1125]], 0.05, 3, 'mwSteel'); }
   });
 
-  // ------------------------------------------------------------------ 53 West 53rd (2019), over the museum: black bones on the slant, three slabs shaved to points, 320 m
-  S('t53', { bay: 1.6, fh: 3.8, w: 1.5, h: 3.1, wall: '#2f3539', sp: '#3a4349', mu: '#43494d', gl: '#a9bccb', f0: 0.28, lit: 0.6 }, 'mwGlass'); S('t53B', { kind: 0, tex: 'stucco', wall: '#23272a', rough: 0.4, metal: 0.55, grit: 0.3 });
+  // ------------------------------------------------------------------ 53 West 53rd (2019), over the museum: steel-grey bones on the slant, three slabs shaved to points, 320 m
+  S('t53', { bay: 1.6, fh: 3.8, w: 1.5, h: 3.1, wall: '#2f3539', sp: '#3a4349', mu: '#43494d', gl: '#a9bccb', f0: 0.28, lit: 0.6 }, 'mwGlass'); S('t53B', { kind: 0, tex: 'stucco', wall: '#a3a9ac', rough: 0.45, metal: 0.4, grit: 0.3 }); S('t53C', { kind: 0, tex: 'stucco', wall: '#e4e4df', rough: 0.5, grit: 0.2 });
   L.add('west53_53', {
     x: 338, z: -684, near: 190, high: 60, cut: [[338.7, -685.7, 3]],
     shell: function (k) {
@@ -174,7 +174,7 @@
       });
       ground(k, A, 40);
     },
-    detail: function (k) { entry(k, 330, -652.4, 0, 6, 4.4, 't53B'); }
+    detail: function (k) { entry(k, 330, -652.4, 0, 6, 4.4, 't53B'); k.at(330, -652.4, 0); k.box(0, 2.1, 26, 4.2, 4.5, 4.95, 't53C', { plain: true, under: true }); for (var i = 0; i < 7; i++) { var x = -12.4 + i * 4.13; k.tube([[x, 0.1, 3.7], [x, 4.5, 3.7]], 0.08, 6, 't53C'); if (i < 6) k.tube([[x, 3.4, 3.7], [x + 0.6, 4.2, 3.7], [x + 2.06, 4.5, 3.7], [x + 3.53, 4.2, 3.7], [x + 4.13, 3.4, 3.7]], 0.05, 5, 't53C'); } k.at(); }
   });
 
   // ------------------------------------------------------------------ Hudson Yards. The City's model has blocks here: shapes and heights after what is published

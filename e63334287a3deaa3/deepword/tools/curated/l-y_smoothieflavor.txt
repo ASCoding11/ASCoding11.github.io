@@ -1,0 +1,46 @@
+list: y_smoothieflavor
+# Name a smoothie or milkshake you could order or make
+
+[said]
+strawberry banana
+mango
+strawberry
+--- 3
+banana
+chocolate
+berry
+vanilla
+blueberry
+green
+pineapple
+--- 10
+peach
+orange
+oreo
+peanut butter
+raspberry
+kiwi
+tropical
+watermelon
+spinach
+acai
+coffee
+mango pineapple
+kale
+pina colada
+avocado
+cherry
+shamrock
+protein
+peanut butter cup
+triple berry
+--- 30
+
+[gem]
+matcha
+malted
+date shake
+mango lassi
+golden milk
+beet
+spirulina

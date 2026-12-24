@@ -1,0 +1,47 @@
+prompt: 2230 | Name an evergreen or cone-bearing tree
+
+[said]
+pine
+Christmas tree
+fir
+--- 3
+spruce
+cedar
+redwood
+Douglas fir
+sequoia
+blue spruce
+cypress
+--- 10
+juniper
+white pine
+hemlock
+Fraser fir
+balsam fir
+red cedar
+yew
+Norway spruce
+Scotch pine
+holly
+larch
+ponderosa pine
+loblolly pine
+pinyon pine
+bristlecone pine
+
+[gem]
+monkey puzzle tree
+sugar pine
+Norfolk Island pine
+tamarack
+Leyland cypress
+dawn redwood
+arborvitae
+knobcone pine
+
+[add]
+Christmas tree
+Scotch pine|Scots pine
+cedar of Lebanon
+magnolia
+eucalyptus

@@ -1,0 +1,37 @@
+list: y_g_ga
+# Name a city or town in Georgia (the US state)
+
+[said]
+Atlanta
+Savannah
+Augusta
+--- 3
+Athens
+Macon
+Columbus
+Marietta
+Alpharetta
+Roswell
+Decatur
+--- 10
+Sandy Springs
+Albany
+Valdosta
+Duluth
+Kennesaw
+Johns Creek
+Lawrenceville
+Warner Robins
+Peachtree City
+Rome
+Buford
+Gainesville
+Smyrna
+Statesboro
+
+[gem]
+Helen
+Dahlonega
+Tybee Island
+Plains
+Social Circle

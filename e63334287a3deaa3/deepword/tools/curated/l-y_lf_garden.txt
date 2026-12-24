@@ -1,0 +1,51 @@
+list: y_lf_garden
+# Name something you'd find in a garden
+
+[said]
+Flowers
+Plants
+Dirt
+--- 3
+Roses
+Tomatoes
+Vegetables
+Grass
+Bees
+Worms
+Carrots
+--- 10
+Seeds
+Butterfly
+Bugs
+Gnome
+Weeds
+Tree
+Shovel
+Watering can
+Fruit
+Bush
+Tulips
+Lettuce
+Hose
+Strawberries
+Rake
+Sunflowers
+Fence
+Birds
+Ladybug
+Herbs
+--- 30
+
+[lure]
+Scarecrow
+Bench
+Snail
+Pumpkins
+
+[gem]
+Compost
+Dibber
+Sundial
+Trellis
+Earwig
+Bird bath

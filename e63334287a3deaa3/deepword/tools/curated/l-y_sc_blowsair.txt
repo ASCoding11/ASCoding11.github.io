@@ -1,0 +1,47 @@
+list: y_sc_blowsair
+# Name something that blows air or makes wind
+
+[said]
+fan
+hair dryer
+tornado
+--- 3
+leaf blower
+air conditioner
+hurricane
+mouth
+balloon
+wind
+vacuum
+--- 10
+heater
+storm
+lungs
+bike pump
+ceiling fan
+whistle
+helicopter
+airplane
+vent
+hand dryer
+car
+windmill
+wings
+jet engine
+nose
+Big Bad Wolf
+paper fan
+bellows
+trumpet
+sneeze
+--- 30
+
+[gem]
+Dyson
+whale's blowhole
+box fan
+wind tunnel
+car wash dryer
+Aeolus
+canned air
+computer fan

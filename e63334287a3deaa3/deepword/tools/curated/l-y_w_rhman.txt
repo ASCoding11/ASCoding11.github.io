@@ -1,0 +1,47 @@
+list: y_w_rhman
+# Name a word that rhymes with MAN
+
+[said]
+Can
+Fan
+Pan
+--- 3
+Van
+Ran
+Plan
+Tan
+Began
+Than
+Scan
+--- 10
+Dan
+Jan
+Superman
+Batman
+Snowman
+Clan
+Bran
+Span
+Ban
+Fran
+Frying pan
+Gingerbread man
+Iron Man
+Minivan
+Caveman
+Ice cream man
+Stan
+Trash can
+Ceiling fan
+Mailman
+--- 30
+
+[gem]
+Pecan
+Toucan
+Marzipan
+Caravan
+Handyman
+Catamaran
+Orangutan
+Middleman

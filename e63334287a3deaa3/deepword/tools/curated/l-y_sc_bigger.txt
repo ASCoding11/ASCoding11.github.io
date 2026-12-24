@@ -1,0 +1,44 @@
+list: y_sc_bigger
+# Name something bigger than a house
+
+[said]
+skyscraper
+mountain
+school
+--- 3
+mansion
+castle
+airplane
+whale
+Earth
+Sun
+Moon
+--- 10
+building
+stadium
+mall
+hospital
+cruise ship
+dinosaur
+Empire State Building
+ocean
+Eiffel Tower
+apartment
+church
+hotel
+Statue of Liberty
+planet
+Titanic
+Jupiter
+Mount Everest
+state
+
+[gem]
+iceberg
+Hoover Dam
+sequoia tree
+hot air balloon
+Saturn V rocket
+Goodyear Blimp
+Great Pyramid
+Godzilla

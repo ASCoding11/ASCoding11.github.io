@@ -1,0 +1,36 @@
+list: y_g_nigeria
+# Name a city or town in Nigeria
+
+[said]
+Lagos
+Abuja
+Kano
+--- 3
+Ibadan
+Benin City
+Port Harcourt
+Kaduna
+Enugu
+Calabar
+Jos
+--- 10
+Abeokuta
+Warri
+Owerri
+Ilorin
+Aba
+Onitsha
+Uyo
+Akure
+Sokoto
+Ife
+Maiduguri
+Zaria
+Asaba
+
+[gem]
+Badagry
+Nsukka
+Lokoja
+Osogbo
+Yenagoa

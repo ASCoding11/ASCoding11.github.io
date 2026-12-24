@@ -1,0 +1,45 @@
+list: y_s_starts
+# Name a song that starts with the letter S (not counting The)
+
+[said]
+Shape of You
+Shake It Off
+Sweet Caroline
+--- 3
+Stay
+Sorry
+Somebody That I Used to Know
+Smells Like Teen Spirit
+September
+Stronger
+Someone Like You
+--- 10
+Sweet Child o' Mine
+Say So
+Sunflower
+Superstition
+Sugar
+Single Ladies
+Silent Night
+Stayin' Alive
+Shallow
+Starships
+Say My Name
+Señorita
+Star-Spangled Banner
+Style
+Skyfall
+Summer of '69
+Stairway to Heaven
+Savage Love
+Stand by Me
+Set Fire to the Rain
+--- 30
+
+[gem]
+Splish Splash
+Space Oddity
+Surfin' U.S.A.
+Scarborough Fair
+Supercalifragilisticexpialidocious
+She'll Be Coming 'Round the Mountain

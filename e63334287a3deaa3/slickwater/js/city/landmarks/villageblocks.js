@@ -57,7 +57,8 @@
       else { V.run(k, 0, len, q.H - 0.25, V.belt(0.25, 0.08), q.t === 'new' ? 'abRail' : 'abPostP'); if (q.t === 'new') for (y = 1; y < q.st; y++) V.slab(k, 0, len, q.g + (y - 1) * q.f - 0.12, q.g + (y - 1) * q.f + 0.1, 0.06, 'abRail', { noEnds: true }); }
       if (q.t === 'post') balconies(k, q, R, false);
     });
-    r[9].forEach(function (u) { var a = Math.abs(L.area(u[1])); k.prism(u[1], q.H, u[0], a > 45 && q.t !== 'flat' ? w + 'S' : w + 'P', { fl: Math.max(1, Math.round((u[0] - q.H) / 3)) }); k.cap(u[1], u[0], 'vTar'); });
+    var top = r[9].reduce(function (m, u) { return Math.abs(L.area(u[1])) > 45 ? Math.max(m, u[0]) : m; }, 0);   // (a small part of a tower set back has windows like the rest of it; what stands on that is the lift's house, and bare)
+    r[9].forEach(function (u) { var a = Math.abs(L.area(u[1])); k.prism(u[1], q.H, u[0], (a > 45 || u[0] - q.H > 7 && u[0] < top + 3) && q.t !== 'flat' ? w + 'S' : w + 'P', { fl: Math.max(1, Math.round((u[0] - q.H) / 3)) }); k.cap(u[1], u[0], 'vTar'); });
     if (q.H > 19 && q.t !== 'new') { var U = r[9].filter(function (u) { var a = Math.abs(L.area(u[1])); return a > 14 && a < 160; })[0], x = 0, z = 0, B = U ? U[1] : P; for (i = 0; i < B.length; i += 2) { x += B[i] * 2 / B.length; z += B[i + 1] * 2 / B.length; } if (V.inside(B, x, z)) D.tank(k, x, z, (U ? U[0] : q.H) + 0.1, A > 500 ? 1.9 : 1.6); }
   }
   // the balconies of the houses of the fifties and sixties: a stack at every other wide window
@@ -100,8 +101,14 @@
     }); k.at();
   }
   V.BLOCKS = V.BLOCKS.concat(V.MOREBLOCKS || []);   // (villageplain.js: the ordinary ones of the East Village)
+  // Midtown's that stay the City's own: that is measured by laser now (setbacks, wings, penthouses), these stood there as plain blocks, up to 115 m off (tools/photos/compare.py)
+  var OWN = {}; [[-233.3,-370.6],[-209.7,-906.2],[-145.9,-144],[-307.1,-999.8],[-117.3,-521.9],[-381.7,-267.4],[-315.5,-530.4],[-245.8,-599.9],[-229.2,132],[-384.3,-1031.4],[-308.4,-27.8],[-247.1,-283.6],[-201.6,-222.2],[-316.3,99.8],[-385.3,-535.6],[-186.2,-349.9],[-333.8,-994.7],[-313.2,201.6],[-308.4,-755.3],[-341.2,-1028.2],[-87.3,-784.2],[-143.1,-1111.2],[-243.1,-451.8],[-186.7,-744],[-315.6,-583.7],[-391.4,-506.5],[-132.9,-700.1],[-353.5,-1022.4],[-58.8,-777.2],[-341.8,-862.5],[-261.4,-420.8],[-159.7,-305.3],[-261.6,-867.8],[-378.4,-31.8],[-239.6,-847.2],[-250.7,-417],[-139.6,-535.3],[-336.3,-428.4],[-221.4,-533.7],[-220.2,-854.8],[-311.9,-67],[-205.5,-300.7],[-374.9,-821.7],[-362.2,-822.6],[-201.9,-860],[-227.8,-856.3],[-380.2,-746]].forEach(function (q) { OWN[q] = 1; });
+  // the second of the two apartment towers of 1999 between 58th and 59th, west of Ninth: the City's record has one of them, the scan both
+  V.BLOCKS.forEach(function (G) { G.forEach(function (r) { if (r[0] === '400 West 59' && r[1] === -613) r[9].push([141, [-577, -1097.8, -577, -1093, -572.8, -1093, -572.8, -1073, -597.3, -1073, -597.3, -1093, -593, -1093, -593, -1097.8]], [119, [-573.5, -1073, -573.5, -1066.8, -594, -1066.8, -594, -1073]], [151, [-580, -1090, -580, -1077, -590, -1077, -590, -1090]]); }); });
+  V.BLOCKS.forEach(function (G) { for (var i = G.length - 1; i >= 0; i--) if (OWN[[G[i][1], G[i][2]]]) G.splice(i, 1); });   // (before the lower parts are split off, or their wings would stay)
+  V.split(V.BLOCKS, 'blocks');
   V.BLOCKS.forEach(function (G, gi) {
-    var c = G[0], hi = 0; G.forEach(function (r) { hi = Math.max(hi, r[4]); });
+    if (!G.length) return; var c = G[0], hi = 0; G.forEach(function (r) { hi = Math.max(hi, r[4]); });
     L.add('vblock' + gi, { local: true, rows: G, x: c[1], z: c[2], near: 62, high: Math.min(hi, 14), cut: G.map(function (r) { return [r[1], r[2], 0.8]; }), shell: function (k) { G.forEach(function (r) { shell(k, r); }); }, detail: G.map(function (r) { return function (k) { detail(k, r); }; }) });
   });
 })();

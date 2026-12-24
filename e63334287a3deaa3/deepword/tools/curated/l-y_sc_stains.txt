@@ -1,0 +1,47 @@
+list: y_sc_stains
+# Name something that can stain your clothes
+
+[said]
+ketchup
+grass
+mustard
+--- 3
+grape juice
+blood
+coffee
+spaghetti sauce
+mud
+paint
+ink
+--- 10
+chocolate
+berries
+juice
+marker
+strawberries
+tea
+barbecue sauce
+soda
+Kool-Aid
+pizza sauce
+sweat
+makeup
+ice cream
+food
+oil
+soy sauce
+spaghetti
+bleach
+salsa
+cherry
+--- 30
+
+[gem]
+turmeric
+beets
+pomegranate
+rust
+nail polish
+popsicle
+hair dye
+egg yolk

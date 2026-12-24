@@ -1,0 +1,47 @@
+list: y_w_endhouse
+# Name a word or phrase that ends with HOUSE (like DOGHOUSE)
+
+[said]
+Dollhouse
+Treehouse
+Birdhouse
+--- 3
+Greenhouse
+White House
+Lighthouse
+Full House
+Haunted house
+Farmhouse
+Playhouse
+--- 10
+Clubhouse
+Gingerbread house
+Townhouse
+Firehouse
+Bounce house
+Beach house
+Opera house
+Schoolhouse
+Warehouse
+Courthouse
+Lake house
+Big house
+Outhouse
+Waffle House
+Open house
+In-house
+Ice house
+Fun house
+Guest house
+Old house
+--- 30
+
+[gem]
+Roundhouse
+Powerhouse
+Roadhouse
+Porterhouse
+Smokehouse
+Henhouse
+Boathouse
+Glasshouse

@@ -1,0 +1,32 @@
+list: y_g_poland
+# Name a city or town in Poland
+
+[said]
+Warsaw
+Krakow
+Gdansk
+--- 3
+Lodz
+Wroclaw
+Poznan
+Katowice
+Szczecin
+Lublin
+Bialystok
+--- 10
+Gdynia
+Torun
+Sopot
+Czestochowa
+Zakopane
+Bydgoszcz
+Radom
+Rzeszow
+Kielce
+
+[gem]
+Zamosc
+Malbork
+Wieliczka
+Kazimierz Dolny
+Sandomierz

@@ -1,0 +1,53 @@
+list: y_lf_push
+# Name something you push
+
+[said]
+Button
+Door
+Shopping cart
+--- 3
+People
+Stroller
+Car
+Swing
+Box
+Friend
+Wall
+--- 10
+Chair
+Table
+Lawn mower
+Wheelchair
+Wagon
+Bike
+Ball
+Pedal
+Keys
+Ground
+Couch
+Bed
+Elevator button
+Doorbell
+Baby
+Toy car
+Wheelbarrow
+Drawer
+Vacuum
+Scooter
+--- 30
+
+[lure]
+Merry-go-round
+Rock
+Dresser
+Boat
+Snow plow
+Refrigerator
+
+[gem]
+Hospital bed
+Shuffleboard puck
+Revolving door
+Boulder
+Piano
+Your luck

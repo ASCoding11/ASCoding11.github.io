@@ -61,7 +61,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '4', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '1';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '5', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -230,7 +230,7 @@
           '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55; }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, vMat.z), vMat.y));');
     };
-    m.customProgramCacheKey = function () { return 'rp-person'; };
+    m.customProgramCacheKey = function () { return 'rp-person'; }; RP.Through.on(m);
   }
   // Our own people. `_mat` is skin, gloss, wet (an eyeball), and the last number means `thin` on skin (ears, nostrils) and
   // `takes a tint` on cloth. Skin: light goes in and comes out a little further on, the red furthest, so the edge between
@@ -244,7 +244,7 @@
     '#ifdef OWN_HAIR',
     ' { float nl = dot(geometryNormal, directLight.direction); irradiance = clamp((nl + 0.35) / 1.35, 0.0, 1.0) * directLight.color; vec3 hv = normalize(directLight.direction + geometryViewDir);',
     '  vec3 t1 = normalize(hairT + geometryNormal * 0.10), t2 = normalize(hairT - geometryNormal * 0.16); float a = dot(t1, hv), b = dot(t2, hv), s1 = pow(sqrt(max(0.0, 1.0 - a * a)), 130.0), s2 = pow(sqrt(max(0.0, 1.0 - b * b)), 26.0);',
-    '  float lit = smoothstep(-0.05, 0.5, nl) * vMat.x * vMat.x; reflectedLight.directSpecular += directLight.color * lit * (s1 * 0.030 * vec3(1.0) + s2 * 0.34 * (hairC + 0.010)); }',
+    '  float lit = smoothstep(-0.05, 0.5, nl) * vMat.x * vMat.x;', '#ifdef DULL', '  lit *= DULL;', '#endif', '  reflectedLight.directSpecular += directLight.color * lit * (s1 * 0.030 * vec3(1.0) + s2 * 0.34 * (hairC + 0.010)); }',
     '#endif'].join('\n')).split('directLight.color').join('lampC').replace('vec3 irradiance = dotNL * lampC;', 'float lampL = dot(directLight.color, vec3(0.3, 0.55, 0.15)), lampS = 1.0 - min(directLight.color.b, directLight.color.r) / max(max(directLight.color.r, directLight.color.b), 1e-4); vec3 lampC = mix(directLight.color, vec3(lampL * 1.04, lampL, lampL * 0.94), 0.62 * smoothstep(0.30, 0.62, lampS)); vec3 irradiance = dotNL * lampC;');
   // (a street lamp's light is so yellow that skin in it is orange on a screen; an eye that stands in that street gets used to it, so people are lit by a paler one)
   var PORE = null;
@@ -272,7 +272,7 @@
           '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * clothK * 0.5; }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= mix(1.0, 0.72, skinK); material.specularF90 = mix(0.35, 1.0, max(eyeK, vMat.y));');
     };
-    m.customProgramCacheKey = function () { return 'gb-person'; };
+    m.customProgramCacheKey = function () { return 'gb-person'; }; RP.Through.on(m);
   }
   // Hair: cards cut from one grey picture of strands (assets/people/strands.webp), in the person's own colour. `_mat` is how deep in
   // the hair (0 dark to 1 on top), a number of the card's own, and how far along it. The light on hair is a band across the strands,
@@ -283,27 +283,27 @@
   // net 0.8 mm wide, somewhere in it, as long and as light as chance has it), whether they reach this layer, and whether it is on one. From further off the
   // cells are 1.6 mm, then 3.2: a hair is never thinner than a pixel or two, so it neither shimmers nor runs together with the next.
   function furOf(hex, curl) {
-    var k = hex + curl; if (STRANDM[k]) return STRANDM[k]; var m = new T.MeshStandardMaterial({ color: RP.col(hex), side: T.DoubleSide, alphaTest: 0.5, roughness: 0.7, metalness: 0 }); m.envMapIntensity = 0.5; m.defines.OWN_HAIR = 1; m.defines.USE_UV = 1; m.defines.LEN0 = curl === 'curl' ? 0.78 : 0.5; m.defines.LOCKS = curl === 'curl' ? '0.34' : '0.20'; if (curl === 'curl') m.defines.CURL = 1;     // (locks: some stand out further than the next, or it is a helmet)
+    var k = hex + curl; if (STRANDM[k]) return STRANDM[k]; var m = new T.MeshStandardMaterial({ color: RP.col(hex), side: T.DoubleSide, alphaTest: 0.5, roughness: 0.7, metalness: 0 }); m.envMapIntensity = 0.5; m.defines.OWN_HAIR = 1; m.defines.DULL = '0.45'; m.defines.USE_UV = 1; m.defines.LEN0 = curl === 'curl' ? 0.78 : 0.5; m.defines.LOCKS = curl === 'curl' ? '0.34' : '0.20'; if (curl === 'curl') m.defines.CURL = 1;     // (locks: some stand out further than the next, or it is a helmet)
    
     m.onBeforeCompile = function (sh) {
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
-      sh.fragmentShader = 'varying vec4 vMat; vec3 hairT; vec3 hairC; vec2 furD; float furR;\nvec3 h3(vec2 p) { vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yxz + 33.33); return fract((q.xxy + q.yzz) * q.zyx); }\n' + sh.fragmentShader
+      sh.fragmentShader = 'varying vec4 vMat; vec3 hairT; vec3 hairC; vec2 furD; float furR; float furS;\nvec3 h3(vec2 p) { vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yxz + 33.33); return fract((q.xxy + q.yzz) * q.zyx); }\nfloat lock(vec2 p) { vec2 i = floor(p), f = p - i; f = f * f * (3.0 - 2.0 * f); i += 300.0; return mix(mix(h3(i).x, h3(i + vec2(1.0, 0.0)).x, f.x), mix(h3(i + vec2(0.0, 1.0)).x, h3(i + vec2(1.0, 1.0)).x, f.x), f.y); }\n' + sh.fragmentShader
         .replace('#include <lights_physical_pars_fragment>', OWNLIT)
         .replace('#include <map_fragment>', [
           '{ vec2 q = (vUv - 0.5) * 0.6, run = (vMat.zw - 0.5) * 0.016; float f = vMat.x, px = max(length(dFdx(q)), length(dFdy(q))); furD = normalize(run + vec2(1e-6));',
           '#ifdef CURL',
           '  { vec2 c0 = floor(q / 0.0042), o = h3(c0 + 91.0).xy; float a = f * 7.0 + o.x * 6.28; q += vec2(cos(a), sin(a)) * 0.0011 * smoothstep(0.0, 0.3, f); furD = vec2(-sin(a), cos(a)); run = furD * 0.0016; }',
           '#endif',
-          '  float solid = smoothstep(0.0007, 0.0022, px); /* a hair thinner than a pixel is no hair but part of a mass: gaps, locks and single light hairs would only be specks */ float cell = 0.0008 * exp2(max(0.0, floor(0.5 + log2(max(px, 1e-6) * 1.55 / 0.0008)))); vec2 p = q / cell, sd = vec2(-furD.y, furD.x); float S = min(length(run) / cell * 0.62, 5.0), best = -1.0; furR = 0.5; float inside = 1.02 * smoothstep(-0.0035, mix(0.0085, 0.0, solid), (vMat.y - 0.5) * 0.04 + (h3(floor(q / 0.005) + 31.0).x - 0.5) * 0.004); if (inside <= 0.0) discard;',
+          '  float solid = smoothstep(0.0022, 0.0050, px); /* a hair thinner than a pixel is no hair but part of a mass: gaps, locks and single light hairs would only be specks */ float cell = 0.0008 * exp2(max(0.0, floor(0.5 + log2(max(px, 1e-6) * 1.55 / 0.0008)))); vec2 p = q / cell, sd = vec2(-furD.y, furD.x); float S = min(length(run) / cell * 0.62, 5.0), best = -1.0; furR = 0.5; float inside = 1.02 * smoothstep(-0.0035, mix(0.0085, 0.0, solid), (vMat.y - 0.5) * 0.04 + (h3(floor(q / 0.005) + 31.0).x - 0.5) * 0.004); if (inside <= 0.0) discard;',
           '  for (int i = -3; i <= 3; i++) for (int j = 0; j < 2; j++) { vec2 id = floor(p - furD * float(i) * 0.333 * (S + 0.3) + sd * (float(j) - 0.5) * 0.6); vec3 r = h3(id + 200.0); vec2 d = p - id - 0.2 - 0.6 * r.xy;',
           '    float len = (mix(LEN0, 0.92, solid * 0.75) + (1.05 - mix(LEN0, 0.92, solid * 0.75)) * fract(r.z * 7.31)) * (1.0 - LOCKS * (1.0 - 0.6 * solid) * h3(floor(id * cell / 0.0065 + r.xy * 0.5) + 77.0).x), th = 0.42 * (1.0 - 0.65 * pow(f / len, 2.0)) + solid * 0.6; if (r.z < inside && f <= len && abs(dot(d, furD)) < S + 0.45 && abs(dot(d, sd)) < th && len > best) { best = len; furR = fract(r.z * 31.7); } }',
-          '  furR = mix(furR, 0.5, 0.7 * solid);',
+          '  if (solid > 0.0) { vec2 lq = q - run * f * 3.0; float lk = lock(lq / 0.0075) * 0.65 + lock(lq / 0.0034 + 7.0) * 0.35; if (f > 1.05 - 0.75 * solid * (1.0 - smoothstep(0.25, 0.6, lk))) discard; furR = mix(furR, clamp(0.5 + (lk - 0.5) * 2.2, 0.0, 1.0), 0.85 * solid); } furS = solid;',
           '  if (best < 0.0) discard;',
           '  float pale = smoothstep(0.12, 0.45, dot(diffuseColor.rgb, vec3(0.333))); diffuseColor.rgb *= mix((0.30 + 0.75 * f) * (0.70 + 0.75 * furR), (0.46 + 0.34 * f) * (0.72 + 0.50 * furR), pale); hairC = diffuseColor.rgb; }'].join('\n'))
-        .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = -dFdx(vViewPosition), py = -dFdy(vViewPosition); vec2 ux = dFdx(vUv), uy = dFdy(vUv); float dt = ux.x * uy.y - ux.y * uy.x; dt = abs(dt) < 1e-14 ? 1e-14 : dt; vec3 pu = (px * uy.y - py * ux.y) / dt, pv = (py * ux.x - px * uy.x) / dt; hairT = normalize(pu * furD.x + pv * furD.y + vec3(1e-7)); hairT = normalize(hairT + normal * (0.35 + (furR - 0.5) * 0.4)); normal = normalize(normal + hairT * (furR - 0.5) * 0.5); }')
+        .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = -dFdx(vViewPosition), py = -dFdy(vViewPosition); vec2 ux = dFdx(vUv), uy = dFdy(vUv); float dt = ux.x * uy.y - ux.y * uy.x; dt = abs(dt) < 1e-14 ? 1e-14 : dt; vec3 pu = (px * uy.y - py * ux.y) / dt, pv = (py * ux.x - px * uy.x) / dt; hairT = normalize(pu * furD.x + pv * furD.y + vec3(1e-7)); vec3 dn = (viewMatrix * vec4(0.0, -1.0, 0.0, 0.0)).xyz; dn -= normal * dot(dn, normal); hairT = normalize(mix(hairT, dn / max(length(dn), 0.2), 0.85 * furS)); hairT = normalize(hairT + normal * (0.35 + (furR - 0.5) * 0.4)); normal = normalize(normal + hairT * (furR - 0.5) * 0.5); }')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
     };
-    m.customProgramCacheKey = function () { return 'gb-fur' + curl; }; return (STRANDM[k] = m);
+    m.customProgramCacheKey = function () { return 'gb-fur' + curl; }; RP.Through.on(m); return (STRANDM[k] = m);
   }
   function strandsOf(hex, fur) {
     if (fur) return furOf(hex, fur);
@@ -324,7 +324,7 @@
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
     };
     // (each flat piece of a card would catch the light as a block of its own: loose hair runs downhill over the head, and that is one smooth direction for all of them)
-    m.customProgramCacheKey = function () { return 'gb-strands'; };
+    m.customProgramCacheKey = function () { return 'gb-strands'; }; RP.Through.on(m);
     return (STRANDM[hex] = m);
   }
   // Hair is a few layers of cut-out cards. They are lit as one round head of hair: the mesh carries normals pointing out
@@ -336,7 +336,7 @@
       sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35; material.specularF90 = 0.12;');   // (a flat card's glancing sheen is what turned dark hair grey)
     };
-    m.customProgramCacheKey = function () { return 'rp-hair'; };
+    m.customProgramCacheKey = function () { return 'rp-hair'; }; RP.Through.on(m);
   }
   // the same body with its clothes in another colour (one material per body and tint, shared by everyone wearing it)
   var TINTED = {};
@@ -699,7 +699,7 @@
     if (def.clip) {
       var sd = Math.sin(this.st.dir || 0), left = def.clipL && (Math.abs(sd) > 0.2 ? sd > 0 : Math.random() < 0.5);
       m.c = A.clips[left ? def.clipL : def.clip]; if (!m.c) return null;
-      if (this.role && !left) RP.Motion.own(this, m);           // (their own way of doing it: tools/people/roles.txt)
+      if (RP.Motion && !left) RP.Motion.own(this, m);           // (their own way of doing it: tools/people/roles.txt)
     }
     if (name === 'getUp') { var gu = GETUP[this._getUp] ? this._getUp : 'getUpB'; m.c = A.clips[gu]; m.g = GETUP[gu]; m.dur = m.g.end / m.g.speed; this._getUp = null; }
     this.moves.push(m);
@@ -906,6 +906,7 @@
   var FINE = { low: 1, medium: 2, high: 6 }, fine = [];
   function fineOne(a) { var now = performance.now(), i; for (i = fine.length - 1; i >= 0; i--) if (fine[i] !== a && (fine[i].lodLevel || now - fine[i]._fineT > 400)) fine.splice(i, 1); a._fineT = now; i = fine.indexOf(a); if (i < 0 && fine.length < (FINE[RP.R.qname] || 2)) { fine.push(a); i = 0; } return i >= 0; }
   AP.update = function (dt) {
+    RP.Through.hold(this);
     if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
     // ---- LOD by camera distance
     var cam = RP.R && RP.R.camera;
@@ -937,7 +938,7 @@
     if (this._blendFrom) this._ragBlend(dt);
     this.root.updateMatrixWorld(true);
     this._post(dt);
-    if (this._carry || this._act || this._film || this._to) RP.Motion.post(this, dt);
+    if (this._carry || this._act || this._film || this._to || this._flinch || this._huw > 0) RP.Motion.post(this, dt);
     if (this.lodLevel === 0 && RP.Faces) RP.Faces.update(this, dt);
     if (this.dead) this._deadFit(dt);
     if (this._back && this.lodLevel < 2) this._placeBack();
@@ -1049,6 +1050,10 @@
     var fl = this._fast ? 80 : 60;
     warpT = sw.F * M.clamp(pd, -fl, fl) + sw.B * M.clamp(wrapDeg(pd - 180), -60, 60) + sw.L * M.clamp(pd - 90, -45, 45) + sw.R * M.clamp(pd + 90, -45, 45);
     var mW = M.smooth(s / (0.45 * sc));
+    // how steep the way is (stairs are about 0.6): from how far the body really rose or fell on the ground it covered
+    var ry0 = this.root.position.y, dy0 = this._ry == null || snap || this.airborne ? 0 : ry0 - this._ry; this._ry = ry0; if (Math.abs(dy0) > 0.3) dy0 = 0;
+    this._slope = snap || s < 0.3 || this.airborne ? M.damp(this._slope || 0, 0, 8, dt) : M.damp(this._slope || 0, M.clamp(dy0 / Math.max(0.004, s * dt), -1.2, 1.2), 5, dt);
+    var stairs = M.smooth((Math.abs(this._slope) - 0.2) / 0.3) * (this._slope < 0 ? 0.65 : 0.22);
     // the clips, speeds and cycle length of this frame's gait
     var gl = this._gl; gl.length = 0;
     var Ts = 0, Vs = 0, Ws = 0, Rm = 0;
@@ -1066,8 +1071,8 @@
     if (Ws > 0) {
       // slower than the clips: shorter steps as well as slower ones (a person strolling does not take marching strides in
       // slow motion), the two in equal parts; faster: quicker steps up to the limit, then longer ones
-      var Tb = Ts / Ws, vb = Vs / Ws, r = s / Math.max(0.05, vb), rt = (r < 1 ? Math.max(0.45, Math.sqrt(r)) : Math.min(r, Rm / Ws)) * (this.quick || 1);
-      var kk = M.clamp(r / rt, 0.6, 1.6);
+      var Tb = Ts / Ws, vb = Vs / Ws, r = s / Math.max(0.05, vb), rt = (r < 1 ? Math.max(0.45, Math.sqrt(r)) : Math.min(r, Rm / Ws)) * (this.quick || 1) * (1 + stairs);   // (on stairs shorter and quicker steps, most of all down them)
+      var kk = M.clamp(r / rt, 0.6 - 0.2 * M.smooth(stairs * 2), 1.6);
       if (this._mW < 0.02 && mW >= 0.02 && !snap) this.phase = 0.55;   // set off on the right foot
       if (s > 0.01) this.phase = (this.phase + dt * rt / Tb) % 1;
       this._k = snap ? kk : M.damp(this._k, kk, 8, dt); this._rate = rt;
@@ -1078,11 +1083,19 @@
     // aim offset
     var ka = snap ? 1 : 1 - Math.exp(-dt * 16);
     this.aimP += (this.aimPT - this.aimP) * ka; this.aimY += (this.aimYT - this.aimY) * ka;
-    // lean into turns (roll) and with acceleration (pitch), more when sprinting
-    var leanT = M.clamp(-(st.turnRate || 0) * s * 0.035, -0.32, 0.32) * (1 - this._sw * 0.7);
-    this._lean = M.damp(this._lean, leanT, 6, dt);
-    var pitchT = M.clamp((st.accel || 0) * 0.025 + this._spw * 0.03, -0.18, 0.25);
-    this._pitchLean = M.damp(this._pitchLean, pitchT, 5, dt);
+    // the body has weight: it leans into a start, sits back into a stop and sways once as it comes to rest, banks into a turn, and the knees give a little
+    // each time. Four springs, told only how the body really moved since the last frame, so everybody has them (js/player.js, ai.js, crowd.js drive the same way)
+    var B = this._mass || (this._mass = { s: s, yaw: 0, pitch: 0, pv: 0, roll: 0, rv: 0, dip: 0, dv: 0, look: 0, a: 0, w: 0 }), yaw = this.root.rotation.y, calm = (1 - this._sw * 0.7) * (1 - this._cw * 0.5);
+    if (snap || dt <= 0 || dt > 0.12) { B.s = s; B.yaw = yaw; B.pitch = B.pv = B.roll = B.rv = B.dip = B.dv = B.look = B.a = B.w = 0; }
+    else {
+      var mixA = 1 - Math.exp(-dt * 40), n = Math.ceil(dt * 90), h = dt / n; B.a += (M.clamp((s - B.s) / dt, -14, 14) - B.a) * mixA; B.w += (M.clamp(M.wrap(yaw - B.yaw) / dt, -8, 8) - B.w) * mixA; B.s = s; B.yaw = yaw;
+      B.top = Math.max(s, (B.top || 0) - dt * 3.5); var big = 0.3 + 0.7 * M.smooth((B.top - 1.2) / 2.4), tp = M.clamp(B.a * (B.a > 0 ? 0.026 : 0.021) * big, -0.27, 0.30), tr = M.clamp(-B.w * s * 0.026, -0.34, 0.34), td = M.clamp((B.a < 0 ? -B.a * 0.0062 : B.a * 0.0036) * big + Math.abs(B.w) * (0.004 + s * 0.0022), 0, 0.09);
+      for (i = 0; i < n; i++) {
+        B.pv += ((tp - B.pitch) * 190 - B.pv * 13) * h; B.pitch += B.pv * h; B.rv += ((tr - B.roll) * 150 - B.rv * 15) * h; B.roll += B.rv * h; B.dv += ((td - B.dip) * 210 - B.dv * 17) * h; B.dip += B.dv * h;
+      }
+      B.look += (M.clamp(B.w * 0.085, -0.6, 0.6) - B.look) * (1 - Math.exp(-dt * 13));
+    }
+    this._lean = B.roll * calm; this._pitchLean = B.pitch * calm + this._spw * 0.03;
     this._breath += dt;
   };
 
@@ -1222,7 +1235,9 @@
     // lean into turns and with the pace; breathing when still
     if (lod < 2) {
       if (Math.abs(this._lean) > 0.002) rotWorld(b.spine_01, _q.setFromAxisAngle(AXF, this._lean * 0.6 * free));
-      if (Math.abs(this._pitchLean) > 0.002) rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, this._pitchLean * free));
+      if (Math.abs(this._pitchLean) > 0.002) { rotWorld(b.pelvis, _q.setFromAxisAngle(AXL, this._pitchLean * 0.4 * free)); rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, this._pitchLean * 0.6 * free)); if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXL, -this._pitchLean * 0.55 * free)); }   // (the eyes stay on the way)
+      // whoever turns looks round first, then the shoulders come, then the feet
+      var lk0 = this._mass ? this._mass.look * free * (1 - aimNow) * (1 - gd) : 0; if (Math.abs(lk0) > 0.004) { rotWorld(b.spine_03, _q.setFromAxisAngle(UP, lk0 * 0.35)); rotWorld(b.neck_01, _q.setFromAxisAngle(UP, lk0 * 0.35)); rotWorld(b.Head, _q.setFromAxisAngle(UP, lk0 * 0.6)); }
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
     }
@@ -1303,6 +1318,11 @@
         if (!h.on) { h.on = true; h.p.copy(bl).add(h.o); }
         h.o.subVectors(h.p, bl); h.o.y = 0;
         if (h.o.lengthSq() > 0.032) { h.o.setLength(0.178); h.on = false; }    // left too far behind: let it go
+        // and it leaves the ground before the leg has run out behind the hips (a sprint's last push): held any longer the straight leg would drag it along
+        if (h.on && sp > 4.5) {
+          b['thigh_' + s].getWorldPosition(_fk); var kn = b['calf_' + s].getWorldPosition(_v), full = _fk.distanceTo(kn) + kn.distanceTo(b['foot_' + s].getWorldPosition(_v2)); _v2.copy(_ft[s]).addScaledVector(h.o, free);
+          if (_fk.distanceTo(_v2) > full * 0.99 && (_v2.x - _fk.x) * AXF.x + (_v2.z - _fk.z) * AXF.z < 0) h.on = false;
+        }
       } else { h.on = false; h.o.multiplyScalar(snap ? 0 : Math.exp(-14 * dt)); }
       if (h.o.lengthSq() > 1e-6) { _ft[s].addScaledVector(h.o, free); changed = true; }
     }
@@ -1347,9 +1367,14 @@
       fd[s] += (dd - fd[s]) * kg;
     }
     var po = Math.max(-0.26, Math.min(fd.l, fd.r, 0));
-    if (Math.abs(fd.l) > 0.004 || Math.abs(fd.r) > 0.004) { _ft.l.y += fd.l; _ft.r.y += fd.r; drop += po; changed = true; }
+    // down stairs the hips sink evenly, as down a ramp, over a leg that gives, instead of dropping after each foot
+    var dn = snap ? 0 : M.smooth((-(this._slope || 0) - 0.15) / 0.3) * mW * free, hy = ry + M.lerp(po, M.clamp((fd.l + fd.r) * 0.5, -0.17, 0), dn);
+    if (this._hy == null || snap || Math.abs(this._hy - hy) > 0.5) this._hy = hy;
+    this._hy = M.damp(this._hy + (this._slope || 0) * sp * dt * dn, hy, M.lerp(60, 5, dn), dt); if (dn > 0.01) { po = M.lerp(po, M.clamp(this._hy - ry, -0.24, 0.12), dn); if (Math.abs(po) > 0.004) changed = true; }
+    if (Math.abs(fd.l) > 0.004 || Math.abs(fd.r) > 0.004 || dn > 0.01) { _ft.l.y += fd.l; _ft.r.y += fd.r; drop += po; changed = true; }
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
+    var ms = this._mass; if (ms) { drop -= ms.dip; var fw = this._pitchLean * 0.3 * free * this.hs, si = -this._lean * 0.24 * free * this.hs; hx += AXF.x * fw + AXL.x * si; hz += AXF.z * fw + AXL.z * si; }   // (the weight goes ahead of the feet, or stays behind them)
     drop *= free;
     if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
     if (!changed) return;

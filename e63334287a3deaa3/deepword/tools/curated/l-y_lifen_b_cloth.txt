@@ -1,0 +1,55 @@
+list: y_lifen_b_cloth
+# Name a clothing brand or a store that sells mostly clothes (like Levi's)
+
+[said]
+Nike
+Adidas
+Gucci
+--- 3
+H&M
+Gap
+Old Navy
+Under Armour
+Levi's
+Shein
+Hollister
+--- 10
+American Eagle
+Forever 21
+Louis Vuitton
+Puma
+Champion
+Lululemon
+Supreme
+Zara
+Ralph Lauren
+Calvin Klein
+The North Face
+Patagonia
+Tommy Hilfiger
+Abercrombie
+Urban Outfitters
+Vans
+Carhartt
+Lacoste
+Hot Topic
+Aeropostale
+--- 30
+
+[lure]
+Converse
+Jordan
+Essentials
+Fashion Nova
+Aerie
+OshKosh
+
+[gem]
+Vineyard Vines
+Pacsun
+Fruit of the Loom
+Carter's
+J.Crew
+Gymboree
+Duluth Trading Company
+Life is Good

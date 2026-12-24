@@ -1,0 +1,47 @@
+list: y_sp_club_asia
+# Name a soccer club from Asia, Africa or Australia
+
+[said]
+Al-Nassr
+Al-Hilal
+Al-Ittihad
+--- 3
+Al-Ahli
+Al Ahly
+Kawasaki Frontale
+Urawa Red Diamonds
+Vissel Kobe
+Yokohama F. Marinos
+Kaizer Chiefs
+--- 10
+Orlando Pirates
+Kashima Antlers
+Zamalek
+Mamelodi Sundowns
+Jeonbuk Hyundai Motors
+Wydad Casablanca
+Raja Casablanca
+Guangzhou
+Al Sadd
+Esperance
+Mumbai City
+Kerala Blasters
+Al Ain
+Gamba Osaka
+Simba
+Beijing Guoan
+Shanghai Port
+FC Seoul
+Mohun Bagan
+Ulsan
+--- 30
+
+[gem]
+Hearts of Oak
+Asante Kotoko
+Persija Jakarta
+Buriram United
+Persepolis
+Esteghlal
+TP Mazembe
+Sanfrecce Hiroshima

@@ -109,7 +109,8 @@
   function career() { var c = read('wetpaint:career'), n = function (v) { return v > 0 && isFinite(v) ? Math.floor(v) : 0; }; return { all: n(c.all), clean: n(c.clean), shook: n(c.shook), cases: n(c.cases), fast: c.fast > 0 && isFinite(c.fast) ? +c.fast : 0, works: Array.isArray(c.works) ? c.works.filter(function (x, i, a) { return ART.WORKS[x] && a.indexOf(x) === i; }) : [] }; }
   function have(it) { var c = career(); return it.stat === 'works' ? c.works.length : c[it.stat]; }
   function earned(it) { var n = have(it); return it.stat === 'fast' ? n > 0 && n < it.goal : n >= it.goal; }
-  function played() { var c = career(); return c.all + c.cases + c.works.length > 0; }
+  // a round won as the guard on the first level (one thief) counts no case, but it has a best time
+  function played() { var c = career(), g = 0; try { g = parseFloat(localStorage.getItem('wetpaint:best-guard')); } catch (e) { } return c.all + c.cases + c.works.length > 0 || g > 0; }
   function open() { return WP.LOCKER_PUBLIC && C.on() && C.gameItems(GAME).length > 0; }      // really on sale
   function shown() { return WP.lockerFree() || open(); }              // the locker is on this player's screen
   function free() { return !open() && WP.lockerFree(); }
@@ -159,7 +160,7 @@
   function done(r) {
     note.hidden = true; if (!WP.lockerOn() || !r.ok) { button(); return; }
     var was = EARNED.filter(earned), c = career();
-    if (r.side === 'guard') c.cases++;
+    if (r.side === 'guard') { if (r.both !== false) c.cases++; /* two thieves, not the lesson's one */ }
     else { if (r.all) { c.all++; if (r.shook) c.shook++; if (!c.fast || r.time < c.fast) c.fast = +r.time.toFixed(1); } if (r.clean) c.clean++; r.ids.forEach(function (id) { if (c.works.indexOf(id) < 0) c.works.push(id); }); }
     write('wetpaint:career', c); note.__won = EARNED.filter(function (it) { return earned(it) && was.indexOf(it) < 0; }); note.hidden = !shown() || !note.__won.length; tell(); button();
   }

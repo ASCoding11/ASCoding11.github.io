@@ -1,0 +1,48 @@
+prompt: 2233 | Name a flower that starts with P, H or M
+
+[said]
+poppy
+peony
+petunia
+--- 3
+marigold
+hydrangea
+hibiscus
+pansy
+magnolia
+primrose
+poinsettia
+--- 10
+hyacinth
+honeysuckle
+morning glory
+mum
+heather
+hollyhock
+periwinkle
+plumeria
+peace lily
+pink rose
+phlox
+milkweed
+moonflower
+mimosa
+hosta
+hellebore
+heliotrope
+protea
+passion flower
+prairie rose
+--- 30
+
+[gem]
+monkshood
+hepatica
+meadowsweet
+monkey orchid
+pitcher plant
+mock orange
+pasqueflower
+
+[add]
+pitcher plant

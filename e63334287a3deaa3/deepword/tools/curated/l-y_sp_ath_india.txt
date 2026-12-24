@@ -1,0 +1,45 @@
+list: y_sp_ath_india
+# Name an athlete from India or Pakistan
+
+[said]
+Virat Kohli
+Sachin Tendulkar
+MS Dhoni
+--- 3
+Neeraj Chopra
+Rohit Sharma
+P. V. Sindhu
+Saina Nehwal
+Mary Kom
+Babar Azam
+Sania Mirza
+--- 10
+Hardik Pandya
+Gukesh Dommaraju
+Jasprit Bumrah
+Abhinav Bindra
+Milkha Singh
+Rishabh Pant
+Viswanathan Anand
+Arshad Nadeem
+Sunil Chhetri
+Smriti Mandhana
+Shahid Afridi
+Shubman Gill
+Yuvraj Singh
+Manu Bhaker
+Praggnanandhaa
+P. T. Usha
+Mirabai Chanu
+Ravindra Jadeja
+The Great Khali
+
+[gem]
+Dhyan Chand
+Dipa Karmakar
+Kapil Dev
+Leander Paes
+Vinesh Phogat
+Jahangir Khan
+Sheetal Devi
+Hima Das

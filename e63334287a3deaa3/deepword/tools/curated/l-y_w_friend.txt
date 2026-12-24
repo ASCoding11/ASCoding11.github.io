@@ -1,0 +1,47 @@
+list: y_w_friend
+# Name a word for a FRIEND (like PAL)
+
+[said]
+Buddy
+Bestie
+Bro
+--- 3
+Homie
+Mate
+Best friend
+Companion
+Amigo
+Dude
+Bruh
+--- 10
+Fam
+Sis
+Partner
+Chum
+Classmate
+Teammate
+Ally
+Playmate
+Friendo
+Bae
+Dawg
+Acquaintance
+Comrade
+Sidekick
+Peer
+Pen pal
+Roommate
+Buddy old pal
+Soulmate
+Girlfriend
+--- 30
+
+[gem]
+Confidant
+Crony
+Compadre
+Bosom buddy
+Kindred spirit
+Compatriot
+Sworn brother
+Ace

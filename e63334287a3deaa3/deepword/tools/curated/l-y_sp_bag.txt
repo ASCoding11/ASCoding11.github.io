@@ -1,0 +1,45 @@
+list: y_sp_bag
+# Name something you would pack in a sports bag
+
+[said]
+water bottle
+shoes
+towel
+--- 3
+clothes
+ball
+socks
+jersey
+shorts
+snacks
+deodorant
+--- 10
+helmet
+mouthguard
+shin guards
+gloves
+shirt
+sports drink
+phone
+goggles
+pads
+bat
+hat
+hair ties
+sweatshirt
+swimsuit
+headband
+racket
+flip-flops
+headphones
+band-aids
+sunscreen
+--- 30
+
+[gem]
+athletic tape
+mouthguard case
+spare laces
+ankle brace
+resistance band
+grip tape

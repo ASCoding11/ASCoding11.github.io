@@ -1,0 +1,38 @@
+list: y_alpine
+# Name a food from Switzerland or Austria
+
+[said]
+chocolate
+fondue
+swiss cheese
+--- 3
+schnitzel
+apple strudel
+sachertorte
+toblerone
+gruyere
+raclette
+rosti
+--- 10
+swiss rolls
+hot chocolate
+muesli
+potatoes
+sausage
+lindt
+pretzels
+emmental
+vienna sausage
+linzer cookies
+ricola
+dumplings
+goulash
+bread
+pancakes
+
+[gem]
+mozartkugel
+zurcher geschnetzeltes
+tafelspitz
+germknodel
+basler lackerli

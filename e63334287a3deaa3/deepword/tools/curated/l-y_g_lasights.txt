@@ -1,0 +1,46 @@
+list: y_g_lasights
+# Name a famous sight or place to visit in Los Angeles
+
+[said]
+Hollywood Sign
+Hollywood Walk of Fame
+Disneyland
+--- 3
+Universal Studios
+Santa Monica Pier
+Venice Beach
+Griffith Observatory
+Dodger Stadium
+Hollywood
+Beverly Hills
+--- 10
+Rodeo Drive
+Staples Center
+Sunset Boulevard
+Malibu
+La Brea Tar Pits
+Getty Center
+Hollywood Bowl
+SoFi Stadium
+Hollywood Boulevard
+Chinese Theatre
+LACMA
+Los Angeles Zoo
+The Grove
+Mulholland Drive
+Rose Bowl
+Griffith Park
+Warner Bros. Studios
+Los Angeles Coliseum
+Six Flags Magic Mountain
+California Science Center
+--- 30
+
+[gem]
+Watts Towers
+Bradbury Building
+Angels Flight
+Old Los Angeles Zoo
+The Broad
+Magic Castle
+Museum of Jurassic Technology

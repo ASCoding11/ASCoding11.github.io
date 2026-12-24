@@ -1,0 +1,47 @@
+list: y_sc_electricword
+# Name a word to do with electricity
+
+[said]
+battery
+light
+shock
+--- 3
+power
+outlet
+lightning
+wire
+energy
+plug
+cord
+--- 10
+charge
+circuit
+volt
+current
+switch
+static
+watt
+spark
+electrician
+power line
+Thomas Edison
+Ben Franklin
+amp
+Tesla
+electron
+copper
+positive
+negative
+electric car
+generator
+--- 30
+
+[gem]
+Pikachu
+conductor
+insulator
+resistor
+ohm
+Nikola Tesla
+Faraday
+transistor

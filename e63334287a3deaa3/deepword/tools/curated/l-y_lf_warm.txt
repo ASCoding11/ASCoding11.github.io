@@ -1,0 +1,51 @@
+list: y_lf_warm
+# Name something that keeps you warm
+
+[said]
+Blanket
+Coat
+Jacket
+--- 3
+Fire
+Heater
+Gloves
+Hat
+Sweater
+Scarf
+Hot chocolate
+--- 10
+Socks
+Fireplace
+Sun
+Sweatshirt
+Mittens
+Boots
+Clothes
+Bed
+Hug
+Soup
+Campfire
+Earmuffs
+Pants
+Coffee
+Tea
+Pajamas
+Heat
+Heated blanket
+Pillow
+Dog
+--- 30
+
+[lure]
+Slippers
+Robe
+Fuzzy socks
+Cuddling
+Hot shower
+
+[gem]
+Hand warmers
+Thermal underwear
+Balaclava
+Body heat
+Fingerless gloves

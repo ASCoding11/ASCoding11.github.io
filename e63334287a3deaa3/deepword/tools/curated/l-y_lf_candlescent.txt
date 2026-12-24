@@ -1,0 +1,57 @@
+list: y_lf_candlescent
+# Name a scent for a candle
+
+[said]
+Vanilla
+Lavender
+Cinnamon
+--- 3
+Rose
+Pumpkin
+Strawberry
+Apple
+Lemon
+Coconut
+Flowers
+--- 10
+Cherry
+Pine
+Ocean
+Peppermint
+Peach
+Chocolate
+Watermelon
+Sugar cookie
+Orange
+Coffee
+Apple pie
+Banana
+Sandalwood
+Mango
+Cotton candy
+Bubble gum
+Blueberry
+Clean linen
+Gingerbread
+Jasmine
+--- 30
+
+[lure]
+Eucalyptus
+Lilac
+Pineapple
+Sage
+Cake
+Citrus
+Honeysuckle
+Grape
+
+[gem]
+Campfire
+Fresh cut grass
+Petrichor
+Old books
+Leather
+Frankincense
+Mahogany teakwood
+Bacon

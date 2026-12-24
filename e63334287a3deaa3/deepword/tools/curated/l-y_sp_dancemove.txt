@@ -1,0 +1,46 @@
+list: y_sp_dancemove
+# Name a dance move
+
+[said]
+moonwalk
+the floss
+dab
+--- 3
+the worm
+the robot
+twirl
+splits
+the griddy
+nae nae
+twerk
+--- 10
+the sprinkler
+running man
+pirouette
+the twist
+cha cha slide
+the macarena
+jazz hands
+the renegade
+shuffle
+the wave
+the dougie
+orange justice
+the hustle
+electric slide
+backflip
+the carlton
+windmill
+head bang
+two-step
+shimmy
+--- 30
+
+[gem]
+cabbage patch
+mashed potato
+grapevine
+kick ball change
+vogue
+harlem shake
+toprock

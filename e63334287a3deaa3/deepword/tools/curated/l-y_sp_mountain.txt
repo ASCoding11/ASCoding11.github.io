@@ -1,0 +1,47 @@
+list: y_sp_mountain
+# Name a sport or activity people do on a mountain
+
+[said]
+skiing
+snowboarding
+hiking
+--- 3
+rock climbing
+mountain biking
+sledding
+camping
+mountain climbing
+cross-country skiing
+zip lining
+--- 10
+snowshoeing
+snowball fight
+ice climbing
+trail running
+paragliding
+walking
+bobsled
+hang gliding
+horseback riding
+snowmobiling
+bouldering
+snow tubing
+rappelling
+base jumping
+bungee jumping
+ski jumping
+downhill skiing
+slalom
+heli-skiing
+dog sledding
+--- 30
+
+[gem]
+via ferrata
+slacklining
+wingsuit flying
+canyoning
+skijoring
+cheese rolling
+mountain unicycling
+geocaching

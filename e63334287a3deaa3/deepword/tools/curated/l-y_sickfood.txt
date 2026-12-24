@@ -1,0 +1,44 @@
+list: y_sickfood
+# Name something people eat or drink when they're sick
+
+[said]
+soup
+crackers
+tea
+--- 3
+water
+toast
+ginger ale
+gatorade
+orange juice
+medicine
+popsicles
+--- 10
+applesauce
+honey
+jello
+bread
+bananas
+ice cream
+rice
+cough drops
+chicken broth
+sprite
+lemon
+pedialyte
+juice
+oranges
+hot chocolate
+ramen
+soda
+yogurt
+fruit
+oatmeal
+--- 30
+
+[gem]
+congee
+vicks
+manuka honey
+bone broth
+elderberry syrup
