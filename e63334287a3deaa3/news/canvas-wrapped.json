@@ -1,0 +1,13 @@
+{
+  "kind": "feature",
+  "title": "Canvas Wrapped: your school year, played back",
+  "items": [
+    "See your top courses, your peak hour and your closest call before a deadline, from your own Canvas.",
+    "Find out what kind of student you are, then save a picture to share."
+  ],
+  "es": {
+    "Canvas Wrapped: your school year, played back": "Canvas Wrapped: tu año escolar, contado de nuevo",
+    "See your top courses, your peak hour and your closest call before a deadline, from your own Canvas.": "Mira tus cursos principales, tu hora pico y tu entrega más justa antes de la fecha límite, desde tu propio Canvas.",
+    "Find out what kind of student you are, then save a picture to share.": "Descubre qué tipo de estudiante eres y guarda una imagen para compartir."
+  }
+}
