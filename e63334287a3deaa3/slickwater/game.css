@@ -422,3 +422,9 @@ body:not(.touch) #tel{height:min(606px,calc(100vh/var(--ui,1) - 40px));bottom:mi
 @media (max-width:760px) and (orientation:portrait){ body.touch.phone :is(#speed,#radioBtn,#way){opacity:0;pointer-events:none} }
 /* the smallest phones: the title keeps its foot on the screen in Spanish as well */
 @media (max-width:375px) and (orientation:portrait){ .title .menu a.btn{font-size:16px} .title .menu .btn,.title .menu a.btn{min-height:44px} .title p{margin-top:10px;font-size:15px} .title{gap:1.8vh;left:28px;right:18px} }
+/* a phone on its side: Back and Done stand beside the title, so the list has the whole height. (Not while "Undo all changes" is there: too long) */
+@media (max-height:480px) and (min-width:700px){
+  body.touch .sheet.tall:not(:has(#ctlUsual:not([hidden]))){grid-template:auto minmax(0,1fr)/auto minmax(0,1fr) auto;column-gap:26px}
+  body.touch .sheet.tall:not(:has(#ctlUsual:not([hidden])))>.row{grid-area:1/3;margin:0 0 8px;flex-wrap:nowrap;align-self:center} body.touch .sheet.tall:not(:has(#ctlUsual:not([hidden])))>.row p:empty{display:none}
+  body.touch .sheet.tall:not(:has(#ctlUsual:not([hidden])))>.body{grid-area:2/1/3/-1;padding-top:4px}
+}
