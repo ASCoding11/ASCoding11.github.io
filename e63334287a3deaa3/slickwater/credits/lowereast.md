@@ -25,3 +25,13 @@ Tried and dropped: storeys counted by the laser scan of 2017. Where a nomination
 - **Kitchen supply and lamp shops on the Bowery**: that the trades stood there, supply from Houston down and lamps from Delancey to Grand, is common knowledge; which house has which shop today isn't in the City's register, so the 18 houses and all names are ours.
 - **Temple houses**: which old houses belong to Buddhist or Taoist congregations is read from the owners' names in the City's tax lots (PLUTO, NYC Open Data, `ownername`). The names on the signs are ours, the fronts are our own design and not those of the real halls. The two characters say "Buddhist temple". Left as plain buildings: 245 Canal, 152 Henry and 22 Chatham Square, which the house builder can't draw well.
 - **River estates** (`tools/city/fixes/lowereast.json`): one brick for each estate, the one most like the walls in the government's aerial photographs (USDA NAIP, public domain, `tools/looks/seen.txt`); floors worked out from the scanned height at 2.67 m each. Riis (pale pinkish tan) is clear in all 19 buildings, Vladeck, Wald and LaGuardia in most; Baruch, Smith and Rutgers lean one way; Gompers rests on one reading. No balconies: from memory, not from a source.
+
+## What stands between the tenements (`lowereastnew.js`)
+
+515 parts of newer, larger or public buildings: schools, firehouses, flats from the fifties on, condominiums, glass houses, hotels, low shops, garages, big lofts, and the smaller churches and synagogues.
+
+- **Measured**: outline, setbacks and height (the City's model as corrected by NOAA's laser scan of 2017), the wall's colour and material (aerial photographs of the USDA), kind of building, year and floors (MapPLUTO).
+- **Real names** of public schools, firehouses, the police station and the museums: the City's *Facilities Database* (NYC Open Data ji82-xba5), by lot.
+- **Guessed**: everything a photograph of the front would tell: how the windows are grouped, lobbies, canopies, doors, fire stairs, flags, hedges. They follow the kind and the year only. No street photograph was used. All hotel names are ours, and no real hotel's.
+- **Houses of worship** (same file, the table `PRAY`): the Allen Street church was a public bath of 1905 by York & Sawyer with a limestone front and shells on it (6tocelebrate.org, the Tenement Museum's blog, read only); St Joseph's two towers stand where the laser scan has them, that they are domed is from its history on Wikipedia.
+  Names of the congregations: the owners in MapPLUTO. All other doors, windows, gables and signs are our reading of year, size and shape; nobody has compared them with a photograph.

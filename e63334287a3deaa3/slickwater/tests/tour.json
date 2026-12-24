@@ -591,5 +591,10 @@
 {"area": "downtown", "name": "Foley Square's north end: 125 Worth Street", "at": [1105, 2, 4835, 300, 16]},
 {"area": "downtown", "name": "111 Centre Street and the Family Court", "at": [1085, 2, 4690, 295, 25]},
 {"area": "downtown", "name": "80 Centre Street", "at": [1100, 2, 4850, 40, 16]},
+{"area": "lowereast", "name": "Public School 1, Henry Street", "at": [1535.7, 1.8, 4872, 117, 22]},
+{"area": "lowereast", "name": "Essex Street from Rivington, down to the market", "at": [1900, 2, 3752, 134, 9]},
+{"area": "lowereast", "name": "East Broadway under the bridge", "at": [1674, 2, 4692, 93, 9]},
+{"area": "lowereast", "name": "Grand Street at the high school", "at": [1910, 2, 4151, 45, 9]},
+{"area": "lowereast", "name": "Engine 15 and Ladder 18, Broome and Pitt", "at": [2365, 1.8, 3990, -25, 17]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
