@@ -76,6 +76,7 @@
     'Keep them looking at Jonah until Mara has the case open': 'Que miren a Jonah mientras Mara abre el maletín',
     'Switch between the two. She is safe while the room is more than half full.': 'Cambia entre los dos. Ella está a salvo mientras la barra pase de la mitad.',
     'Take the wedding car and get away': 'Toma el auto de los novios y escapa',
+    'Say no to the groom on Great Jones Street': 'Dile que no al novio en Great Jones Street', 'His ushers are waiting. All three of them.': 'Te esperan sus acomodadores. Los tres.',
     'It has eleven tin cans tied to it. Everyone can hear you.': 'Trae once latas amarradas. Todos te oyen.',
     'Four tiers: most of the cake got there': 'Cuatro pisos: llegó casi todo el pastel',
     'Not a dry eye: the room never under half': 'Ni un ojo seco: la sala nunca bajó de la mitad',
