@@ -78,3 +78,5 @@ Third round: "23rd St 6th Av 15 - Masonic Hall" (the hall's foot, its door, the 
 31st Street: "1255 Broadway & W31st Street jeh", "Con Ed substation 14-22 West 31st Street", "250 W31 New York Terminal Service Plant jeh" (the old station's power house).
 
 35th to 39th Street: "980 Sixth Av 36 Street dusk jeh", "38th St 6th Av td (2018-04-06) 03, 05 and 06" (the little houses below 38th, the charcoal tower, the hotel's granite boxes), "39th St 6th Av td (2018-04-06) 04", "Comfort Inn 42 West 35th Street".
+
+15th to 22nd Street between Fifth and Seventh: "574 Sixth Avenue", "670 Sixth Avenue", "100 West 15th Street", "144 West 15th Street", "50 West 15th Street", "Apt house 35 W 15 St jeh", "118 West 16th St", "NYC Transit Substation 150 West 16th Street", "109 West 17th Street", "Chelsea Inn 44-48 West 17th Street", "B Altman carriage house 135 W18 St jeh", "12 & 14 West 19th Street", "7 West 19th Street", "127 West 20th St", "48 West 20th Street", "131 West 21st Street", "147-153 West 21st Street", "45 West 21st Street", "119 West 22nd St", "150 West 22nd Street", "46 West 22nd Street".
