@@ -29,7 +29,7 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
 
   console.log('WWII Frontline: Warzone, the computer soldiers');
   const a = await seat('ua', 'Alder'); await into(a); await sleep(500);
-  check(await text(a, 'mp-bt') === 'Bots: on' && await a.evaluate(() => [...document.querySelectorAll('.mp-r.open')].filter((e) => e.textContent === 'Bot').length === 7), 'a new room of four against four: seven places read Bot');
+  check(await a.evaluate(() => [0, 1, 2, 3].map((i) => document.getElementById('mp-bt' + i)).filter((b) => !b.hidden && b.classList.contains('sel')).map((b) => b.textContent).join()) === 'Easy' && await a.evaluate(() => [...document.querySelectorAll('.mp-r.open')].filter((e) => e.textContent === 'Bot').length === 7), 'a new room of four against four: seven places read Bot');
   check(await a.evaluate(() => [0, 1].map((t) => [...document.querySelectorAll('#mp-t' + t + ' .mp-r.open')].map((e) => e.dataset.n || '').join('')).join() === '× 3,× 4'), 'and a small screen, which has room for one row of them a side, says how many');
   await a.click('#mp-start'); await play(a); await sleep(3500);
   const s0 = await a.evaluate(() => ({ n: [...MO.mp._.bots.values()].map((o) => o.tm), foes: MO.enemies.list.filter((s) => s.net).length, mates: MO.squad.list.length, prac: MO.mp.prac.on, lim: MO.mp._.round().lim, at: MO.mp.bots.list.map((b) => [b.x, b.z]) }));
@@ -61,7 +61,7 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
 
   // --- a friend comes in
   const c = await seat('ub', 'Birch', await a.evaluate(() => location.hash)); await into(c); await sleep(1500);
-  check(await c.evaluate(() => MO.mp.me.tm === 0 && document.getElementById('mp-bt').hidden && [...document.querySelectorAll('.mp-r')].filter((e) => e.closest('#mp-lobby') && !e.classList.contains('open')).length === 2), 'against bots the friend starts on the host\'s side; the room lists two players, and the bots button is the host\'s');
+  check(await c.evaluate(() => MO.mp.me.tm === 0 && [0, 1, 2, 3].every((i) => document.getElementById('mp-bt' + i).hidden) && [...document.querySelectorAll('.mp-r')].filter((e) => e.closest('#mp-lobby') && !e.classList.contains('open')).length === 2), 'against bots the friend starts on the host\'s side; the room lists two players, and the bots button is the host\'s');
   await c.click('#mp-fight'); await play(c); await sleep(4000);
   const n2 = await a.evaluate(() => MO.mp.bots.list.map((b) => b.tm).sort().join('')), n3 = await c.evaluate(() => [MO.mp.bots.list.length, MO.mp._.bots.size, MO.mp.net.judge(), MO.mp.net.hostId()]);
   check(n2 === '001111' && n3[0] === 0 && n3[1] === 6 && !n3[2] && n3[3] === 'ua', 'he takes a bot\'s place (two beside the two of them, four against), and only the first player\'s page runs them');
@@ -83,7 +83,7 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   check(/together/.test(await text(c, 'mp-wait')), 'two on one side: the host is told they fight the bots together'); await c.click('#mp-start'); await play(c); await play(d); await sleep(3500);
   const side = await c.evaluate(() => MO.mp.me.tm); check(await c.evaluate(() => MO.mp.bots.list.map((b) => b.tm).sort().join('')) === (side ? '000011' : '001111') && await d.evaluate(() => MO.mp.me.tm) === side, 'nobody is moved over: two and two bots against four');
   await finish([c, d]); for (const p of [c, d]) { await p.evaluate(() => { MO.mp._.TV.time = 480; }); await p.click('#mp-back'); } await sleep(1500);
-  await c.click('#mp-bt'); await sleep(1500); check(await text(c, 'mp-bt') === 'Bots: off' && await d.evaluate(() => document.querySelector('#mp-lobby .mp-r.open').textContent) === 'Open', 'the host turns them off, and the other page shows it');
+  await c.click('#mp-bt0'); await sleep(1500); check(await c.evaluate(() => document.getElementById('mp-bt0').classList.contains('sel')) && await text(d, 'mp-bt-l') === 'Bots: Off' && await d.evaluate(() => document.querySelector('#mp-lobby .mp-r.open').textContent) === 'Open', 'the host turns them off, and the other page shows it');
   await c.click('#mp-start'); await play(c); await sleep(2500); check(await c.evaluate(() => !MO.mp.bots.list.length && !MO.mp._.round().bt) && await d.evaluate(() => !MO.mp._.bots.size), 'and the next match has none');
   const errs = [c, d].map((p) => p.errs).flat().concat(await c.evaluate(() => MO.errors), await d.evaluate(() => MO.errors)); check(!errs.length, 'no script errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   await browser.close(); console.log(failed ? failed + ' failed' : 'all passed'); process.exit(failed ? 1 : 0);

@@ -225,7 +225,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 @media (max-width:560px){.how{grid-template-columns:1fr}.card{padding:16px}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="bunkfall" data-board-in="#sMenu .card" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="bunkfall" data-name="Bed Battles" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="bunkfall" data-name="Bed Battles" data-looks="locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body>
@@ -742,6 +742,7 @@ const BPIX = {};
 }
 // pix.js makes boxes in pixel art; with it sleepers.js makes the players, and isles.js the sky, the clouds, the look of the blocks,
 // the plants and the furniture
+const LK = window.BedLooks;   // the Locker's looks (locker.js), if this player may have any; see pix.js
 const PK = BBPix({ THREE, MK });
 const SL = BBSleepers({ THREE, MK, PK, TEAMS });
 const IS = BBIsles({ THREE, MK, PK, PAL, TEAMS, SL, hi: HI, scene, renderer, sun, atlas, GY, B, get, WX, WZ, gemPix: CUR_PIX.gem });
@@ -762,7 +763,7 @@ function buildChunk(cx, cz, plants) {
   for (let y = 0; y < WY; y++) for (let z = z0; z < z1; z++) for (let x = x0; x < x1; x++) {
     const t = world[idx(x, y, z)];
     if (!opaque(t)) continue;
-    const cl = BCOL[t], tf = TILE_FACE[t], kd = IS.kindOf(t);
+    const cl = BCOL[t], tf = (LK.tiles && LK.tiles(t, x, z)) || TILE_FACE[t], kd = IS.kindOf(t);
     for (const f of FACES) {
       const n = AX[f.a], b = AX[f.b], c = AX[f.c], s = f.s, ox = x + n[0] * s, oy = y + n[1] * s, oz = z + n[2] * s;   // o: the cell in front of this face
       if (solidAt(ox, oy, oz)) continue;
@@ -856,9 +857,10 @@ function cubeGeo(t) {
   return (_cubeGeo[t] = g);
 }
 const STRING = new THREE.BoxGeometry(0.014, 1, 0.014), STRING_MAT = new THREE.MeshBasicMaterial({ color: '#f4ecdf' });   // the bowstring
-function itemMesh(it, tier, team) {
+function itemMesh(it, tier, team, skin) {   // skin: the number of a sword look, 0 for the plain one
   const g = new THREE.Group();
-  if (it === 'blade' || it === 'fist' || it === 'pick' || it === 'axe') {
+  if (skin && LK.sword && (it === 'blade' || it === 'fist')) LK.sword(g, skin, tier || 0);
+  else if (it === 'blade' || it === 'fist' || it === 'pick' || it === 'axe') {
     const nm = it === 'fist' ? 'blade' : it, tr = tier == null ? (it === 'blade' || it === 'fist' ? 0 : 1) : tier;
     g.add(new THREE.Mesh(GR.geo(nm, tr), PK.mat));
   } else if (it === 'shears' || it === 'ember' || it === 'seed' || it === 'bun') {
@@ -888,10 +890,10 @@ function itemMesh(it, tier, team) {
 }
 const makeAvatar = SL.avatar;
 function setHeld(av, it, tier, team) {
-  const u = av.userData, key = it + tier;
+  const u = av.userData, key = it + tier + (u.sword ? 's' + u.sword : '');
   if (u.held === key) return; u.held = key;
   while (u.hand.children.length) u.hand.remove(u.hand.children[0]);
-  const m = itemMesh(it, tier, team); m.scale.setScalar(0.85); u.hand.add(m);
+  const m = itemMesh(it, tier, team, u.sword); m.scale.setScalar(0.85); u.hand.add(m);
   if (it === 'pillow') m.rotation.x = 1.1;   // held up like a shield, not flat like a tray
 }
 
@@ -899,7 +901,7 @@ function setHeld(av, it, tier, team) {
 window.__BF = { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS_TOUCH, REDUCED, PAL, TEAMS, ICON_PATH, teamIcon, BED_SVG, CUR_SVG, S,
   WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, AXE_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, MOON_ISLES, GENS, buildWorld,
   renderer, scene, fpScene, camera, fpCam, resize, IS, chunks, markDirty, rebuildDirty, buildDecor, bedMeshes, genViews, DROP_SHOW, dropMesh,
-  makeAvatar, setHeld, itemMesh, PK, SL, GR, HI, BCOL, BPIX, blockSvg, tileURL };
+  makeAvatar, setHeld, itemMesh, PK, SL, GR, HI, BCOL, BPIX, blockSvg, tileURL, atlas, atlasCanvas, tone, TEX, cubeGeo };
 })();
 
 </script>
@@ -911,7 +913,7 @@ const BF = window.__BF; if (!BF) return;
 const { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS_TOUCH, REDUCED, PAL, TEAMS, teamIcon, BED_SVG, CUR_SVG, S,
   WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, AXE_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, GENS, buildWorld,
   renderer, scene, fpScene, camera, fpCam, resize, IS, markDirty, rebuildDirty, buildDecor, bedMeshes, genViews, DROP_SHOW, dropMesh,
-  makeAvatar, setHeld, itemMesh, PK, SL, GR, HI, BCOL, BPIX, blockSvg } = BF;
+  makeAvatar, setHeld, itemMesh, PK, SL, GR, HI, BCOL, BPIX, blockSvg } = BF, LK = window.BedLooks;
 
 // ------------------------------------------------------------------ rules
 // movement (blocks and seconds): walking, sprinting (R, or double-tap forward; full stick on touch) and sneaking
@@ -1219,7 +1221,7 @@ function killEnt(e, by, how) {
   onKill(ev); Net.ev(ev);
 }
 function onKill(ev) {
-  const v = ents.get(ev.v), k = ev.by ? ents.get(ev.by) : null;
+  const v = ents.get(ev.v), k = ev.by ? ents.get(ev.by) : null; if (v) v.koBy = k && k !== v ? k : null;
   if (v && !simLocal(v)) { v.alive = false; if (ev.fin) v.out = true; }
   if (v) { if (ev.how === 'void') poof(v); else { v.dieT = DIE_S; burst(v.pos.x, v.pos.y + 1, v.pos.z, TEAMS[v.team].col, 10, 4); } }
   const vn = v ? nameTag(v) : 'Someone';
@@ -1238,7 +1240,7 @@ function onKill(ev) {
 }
 // someone knocked out falls over backwards where they are (DIE_S, drawEnt), then goes up in a puff
 const DIE_S = 0.8;
-function poof(e) { burst(e.pos.x, e.pos.y + 0.4, e.pos.z, TEAMS[e.team].col, 16, 3.2); burst(e.pos.x, e.pos.y + 0.5, e.pos.z, '#fff6ea', 18, 2.6, 0.9); sfx('poof', e.pos); }
+function poof(e) { if (LK.ko && LK.ko(e)) return; burst(e.pos.x, e.pos.y + 0.4, e.pos.z, TEAMS[e.team].col, 16, 3.2); burst(e.pos.x, e.pos.y + 0.5, e.pos.z, '#fff6ea', 18, 2.6, 0.9); sfx('poof', e.pos); }
 function wakeFx(e, x, y, z) { e.dieT = 0; if (!G.startShown) return; burst(x, y + 0.9, z, TEAMS[e.team].col, 12, 2.4); burst(x, y + 0.6, z, '#fff6ea', 12, 2, 0.8); sfx('wake', { x, y, z }); }
 // a swing of the arm (SWING s long, a chop forward and across). A new one only restarts it once the last one is past halfway,
 // so clicking very fast doesn't make the arm twitch; every click still counts for hitting.
@@ -1891,7 +1893,7 @@ function clearEnts() { for (const e of ents.values()) e.dispose(); ents.clear();
 function startRound(R) {
   G.R = R; G.mode = 'play'; G.beds = [0, 0, 0, 0]; G.up = [{}, {}, {}, {}]; G.bellRung = false; G.sunWarned = false; G.overShown = false; G.startShown = false; G.paused = false;
   R.act.forEach(t => { G.beds[t] = 1; });
-  buildWorld(); buildDecor(); placeBeds(); rebuildDirty(true);
+  buildWorld(); buildDecor(); placeBeds(); dressWorld(); rebuildDirty(true);
   TEAMS.forEach((_, t) => { bedMeshes[t].visible = !!G.beds[t]; });
   clearProjs();
   clearEnts();
@@ -1901,7 +1903,7 @@ function startRound(R) {
     if (!isMe && G.solo) continue;
     const o = Net.others.get(id);
     const e = new Ent(id, isMe ? S.name : (o && o.n) || 'Sleeper', t, isMe ? 'me' : 'remote');
-    ents.set(id, e); spawn(e);
+    ents.set(id, e); spawn(e); if (LK.dress) LK.dress(e, lookOf(id));
     if (isMe) me = e;
   }
   (R.bots || []).forEach(b => {
@@ -1985,7 +1987,8 @@ function endRound(w, sc, why) {
   $('oList').innerHTML = rows.map(r => `<div>${teamIcon(r[1])}${esc(r[0])}<em>${r[2]} KO · ${r[3]} final · ${r[4]} bed${r[4] === 1 ? '' : 's'}</em></div>`).join('');
   $('bAgain').textContent = G.solo ? 'Play again' : G.host ? 'Back to lobby' : 'Back to lobby';
   $('hud').hidden = true;
-  setTimeout(() => { $('dead').hidden = true; $('banner').hidden = true; showScreen('sOver'); }, 900);
+  // the results, after a moment; a victory dance goes first, and any press skips the rest of it
+  const show = () => { clearTimeout(tm); if (G.mode !== 'over' || !$('sOver').hidden) return; $('dead').hidden = true; $('banner').hidden = true; showScreen('sOver'); }, tm = setTimeout(show, (LK.end && LK.end(w, () => show())) || 900);
 }
 
 // ------------------------------------------------------------------ online rooms (Firebase compat API; the relay when configured)
@@ -2029,7 +2032,7 @@ const Net = {
     this.room = room; this.others.clear();
     this.refs = { room: roomRef, players: roomRef.child('players'), me: roomRef.child('players/' + this.uid), round: roomRef.child('round') };
     this.j = Math.round(this.now());
-    try { await withTimeout(this.refs.me.set({ n: S.name, j: this.j, ts: Math.round(this.now()), t: -1 }), 10000, NET_BLOCKED); }
+    try { await withTimeout(this.refs.me.set({ n: S.name, j: this.j, ts: Math.round(this.now()), t: -1, lk: (LK.wire && LK.wire()) || null }), 10000, NET_BLOCKED); }
     catch (e) { this.refs = null; throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : 'The database refused the room (' + (e.code || e.message) + ').'); }
     this.refs.me.onDisconnect().remove();
     const up = s => { if (s.key !== this.uid) onNode(s.key, s.val()); };
@@ -2095,6 +2098,7 @@ function onNode(uid, v) {
   const o = Net.others.get(uid) || {};
   o.n = cleanName(v.n) || 'Sleeper'; o.j = +v.j || 0; o.ts = Math.min(+v.ts || 0, Net.now() + 5000);
   Net.others.set(uid, o);
+  const lk = typeof v.lk === 'string' ? v.lk.slice(0, 24) : ''; if (lk !== (o.lk || '')) { o.lk = lk; const e = G.R && ents.get(uid); if (e && LK.dress) { LK.dress(e, lk); dressWorld(); rebuildDirty(true); } }   // what they wear: said once, on joining
   if (G.mode === 'lobby') renderLobby();
   // the host's bots
   if (typeof v.bt === 'string' && v.bt.length < 8000 && G.R && v.rid === G.R.id && !G.host) {
@@ -2440,11 +2444,11 @@ const fpBowAt = new THREE.Vector3(0.24, -0.2, -0.72), _fpA = new THREE.Vector3()
 let fpKey = '';
 function updFpItem() {
   if (!me) return;
-  const tier = me.held === 'blade' ? me.blade : me.held === 'pick' ? me.pickT : me.held === 'axe' ? me.axeT : 0, key = me.held + tier + me.team;
+  const tier = me.held === 'blade' ? me.blade : me.held === 'pick' ? me.pickT : me.held === 'axe' ? me.axeT : 0, key = me.held + tier + me.team + (LK.wire ? LK.wire() : '');
   if (key === fpKey || (me.eatT > 0 && fpKey.startsWith('bun'))) return; fpKey = key; fpUp = 1;
   while (fpItem.children.length) fpItem.remove(fpItem.children[0]);
-  const m = itemMesh(me.held, tier, me.team); fpItem.add(m);
-  fpMitt.geometry = SL.fist(me.team, me.id === 'me' ? S.name : me.id);
+  const m = itemMesh(me.held, tier, me.team, me.av.userData.sword); fpItem.add(m);
+  const sl = LK.fist && LK.fist(me); fpMitt.geometry = sl ? sl[0] : SL.fist(me.team, me.id === 'me' ? S.name : me.id); fpMitt.material = fpPull.material = sl ? sl[1] : PK.mat;
   fpItem.position.set(0, 0.02, -0.04); fpItem.rotation.set(-0.5, 0.25, 0.2);
   if (BLOCK_OF[me.held] !== undefined) { fpItem.rotation.set(0.12, 0.7, 0); fpItem.scale.setScalar(0.62); fpItem.position.set(-0.05, 0.08, -0.06); } else { fpItem.scale.setScalar(0.5); fpItem.position.y = 0.09; }
   const bowUp = me.held === 'bow'; fpMitt.rotation.set(bowUp ? 1 : 0, bowUp ? -0.5 : 0, bowUp ? 0.3 : 0); fpMitt.position.set(0, bowUp ? -0.02 : 0, bowUp ? 0.02 : 0);   // with the bow the forearm comes straight up from below, so the whole bow and string stay in view
@@ -2534,7 +2538,7 @@ function updHud() {
     if (near && $('shop').hidden) { const h = $('hint'); if (h.hidden || h.dataset.k !== 'shop') { h.dataset.k = 'shop'; h.innerHTML = '<kbd>E</kbd>Open the stall'; h.hidden = false; } }
     else if ($('hint').dataset.k === 'shop') { $('hint').hidden = true; $('hint').dataset.k = ''; }
   }
-  const dead = !me.alive;
+  const dead = !me.alive && !LK.dancing;   // nothing in front of a winner's dance
   $('dead').hidden = !dead;
   if (dead) {
     if (me.out) $('deadT').innerHTML = '<h2>Final knockout</h2><p>Your bed is gone. Fly around and watch the rest.</p>';
@@ -2678,7 +2682,7 @@ function quitToMenu() {
   if (!G.solo) Net.leave();
   G.mode = 'menu'; G.R = null; G.solo = true; clearEnts(); clearProjs(); releasePointer(); $('hud').hidden = true; $('dead').hidden = true;
   for (const el of tagEls.values()) el.remove(); tagEls.clear();
-  buildWorld(); buildDecor(); G.beds = [1, 1, 1, 1]; placeBeds(); rebuildDirty(true);
+  buildWorld(); buildDecor(); G.beds = [1, 1, 1, 1]; placeBeds(); dressWorld(); rebuildDirty(true);
   showScreen('sMenu');
 }
 $('bJoin').onclick = async () => {
@@ -2749,6 +2753,7 @@ function simulate(dt) {
   }
 }
 function drawEnt(e, dt, t) {
+  if (LK.dance && LK.dance(e, dt)) return;   // the match is over and this one is dancing
   const av = e.av, u = av.userData;
   if (e.kind === 'remote' || e.kind === 'rbot') {
     if (e.snaps.length && e.lag) {
@@ -2838,6 +2843,8 @@ function updCamera(dt, t) {
     trauma = Math.max(0, trauma - dt * 1.6);
   }
 }
+function lookOf(id) { return id === myId() ? (LK.wire ? LK.wire() : '') : (Net.others.get(id) || {}).lk || ''; }   // what a player wears, as the short string that travels online ('' for plain)
+function dressWorld() { if (LK.world) LK.world(G.R ? Object.entries(G.R.as).map(([id, t]) => [id, t, lookOf(id)]) : [['me', 0, LK.wire()]]); }   // beds and islands
 function menuCamera(t) {
   const a = t * 0.00005;
   camera.position.set(56 + Math.cos(a) * 62, GY + 24, 56 + Math.sin(a) * 62);
@@ -2873,6 +2880,7 @@ function frame(t) {
   stepParts(dt);
   // the camera
   if (G.mode === 'play' || G.mode === 'over') updCamera(dt, t); else menuCamera(t);
+  if (LK.tick) LK.tick(dt, t / 1000);
   updDrops(dt, t / 1000);
   // mining crack
   if (G.mode === 'play' && mine.on && me) { crack.visible = true; overBlock(crack, mine.x, mine.y, mine.z); const need = breakTime(me, get(mine.x, mine.y, mine.z), me.held); const k = clamp(mine.p / need, 0, 1), st = Math.min(CRACK_N - 1, k * CRACK_N | 0); if (st !== crack.userData.stage) { crack.userData.stage = st; crack.material.map.offset.x = st / CRACK_N; } const r = $('mineRing'); r.hidden = false; $('mineArc').style.strokeDashoffset = 107 * (1 - k); }
@@ -2930,10 +2938,11 @@ function netTick(dt) {
   if (G.host && G.mode === 'play') for (const e of ents.values()) if (e.kind === 'rbot') { e.kind = 'bot'; e.ai = newAI('rush'); e.vel.set(0, 0, 0); if (!e.inv.felt) e.inv.felt = 24; e.snaps.length = 0; }
   if (netT < 1 / 15) return;
   netT = 0;
-  if (G.mode !== 'play' || !G.R) { if (performance.now() - Net.lastUp > 3000) { Net.lastUp = performance.now(); Net.upd({ n: S.name, j: Net.j, t: -1 }); } return; }
+  if (G.mode !== 'play' || !G.R) { if (performance.now() - Net.lastUp > 3000) { Net.lastUp = performance.now(); Net.upd(LK.wire ? { n: S.name, j: Net.j, t: -1, lk: LK.wire() || null } : { n: S.name, j: Net.j, t: -1 }); } return; }
   const o = { n: S.name, j: Net.j, rid: G.R.id };
   if (me) Object.assign(o, { t: me.team, x: r2(me.pos.x), y: r2(me.pos.y), z: r2(me.pos.z), h: r2(me.yaw), p: r2(me.pitch), hp: Math.ceil(me.hp), a: me.alive ? 1 : 0, o: me.out ? 1 : 0, it: ITEMS.indexOf(me.held), bl: me.blade, ar: me.armor, sw: me.sw, kl: me.kills, fk: me.finals, bd: me.bedsBroken, sn: (me.sneak ? 1 : 0) | (me.drawT > 0 ? 2 : 0) });
   else o.t = -1;
+  if (LK.wire && LK.wire()) o.lk = LK.wire();   // what they wear, so it is there again after a dropped connection
   if (G.host) {
     const now = performance.now();
     if (now - Net.lastBt > 95) {
@@ -2964,6 +2973,8 @@ segs();
   if (m) { $('iRoom').value = m[1]; showScreen('sOnline'); }
 })();
 requestAnimationFrame(t => { last = t; frame(t); });
+// for the Locker: what is on screen, and how to dress it all again when something else is worn
+LK.game = { G, ents, get me() { return me; }, S, sfx, burst, showScreen, again() { for (const e of ents.values()) if (LK.dress && (e.kind === 'me' || e.kind === 'remote')) LK.dress(e, lookOf(e.id)); dressWorld(); rebuildDirty(true); } };
 
 // test hook (automated browsers only)
 if (navigator.webdriver) window.__bunk = {

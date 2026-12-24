@@ -405,7 +405,20 @@
   function spokenFor(x, z) { return Math.hypot(x - 458, z - 5628) < 120 || RP.Sets && RP.Sets.has(x, z, 0) || RP.Play && RP.Play.on(x, z, 1, 0, 2, 2); }
   var FLAG = ['#8b9199', '#92989f', '#868c93', '#969ba0'], STONE = ['#b3b9c1', '#a1a7af', '#bbc1c8', '#c0c4c9'];   // (bluish here: the paint's light is warmer than the ground's)
   function pave(o) {   // (a short piece, a recess or a slanted corner, goes with the long front beside it: its stone, and the way its joints run)
-    var S = o.strips, big = S.filter(function (q) { return q[3] > 5; }); o.L.frame(0, 0, 0); S.forEach(function (q) { var m = q, bd = 20; if (q[3] <= 5) big.forEach(function (e) { var r = Math.hypot(e[0] - q[0], e[1] - q[1]) - e[3] / 2; if (r < bd) { bd = r; m = e; } }); var k = m[6], tall = m[5] > 27, b = k * 7.31 % 1, p = tall ? (b < 0.75 ? 2 : 0) : b < 0.26 ? 1 : 0; o.L.paint('flags', q[0], q[1], q[3], q[4] + 0.08, q[2], { y: 0.003, p: p, seed: ((m[2] % HP) + HP) % HP, c: p === 1 ? (k < 0.5 ? '#626b75' : '#6b727a') : (p === 2 ? STONE : FLAG)[Math.floor(k * 4)] }); }); }
+    var S = o.strips, big = S.filter(function (q) { return q[3] > 5; }); o.L.frame(0, 0, 0); S.forEach(function (q) { var m = q, bd = 20; if (q[3] <= 5) big.forEach(function (e) { var r = Math.hypot(e[0] - q[0], e[1] - q[1]) - e[3] / 2; if (r < bd) { bd = r; m = e; } }); var k = m[6], tall = m[5] > 27, b = k * 7.31 % 1, p = tall ? (b < 0.75 ? 2 : 0) : b < 0.26 ? 1 : 0; o.L.paint('flags', q[0], q[1], q[3], q[4] + 0.08, q[2], { y: 0.003, p: p, seed: ((m[2] % HP) + HP) % HP, c: p === 1 ? (k < 0.5 ? '#626b75' : '#6b727a') : (p === 2 ? STONE : FLAG)[Math.floor(k * 4)] }); }); o.rims = 0; o.plans.forEach(function (f) { rim(o, f); }); }
+  // the lots lie a little inside the ground they stand for: what is left round a garden or a court, up to the walk or the wall, gets the sidewalk's flags
+  function rim(o, f) {
+    if (f.cls !== 3 || !/^(court|grove|estate|garden|backyards|court10|front)$/.test(f.kind)) return; var t = f.t, H = t.h, q = f.yaw, hue = FLAG[Math.floor(f.seed * 4)];
+    function end(x, z) { if (C.kind(x, z) !== 3) return true; var a = Math.floor(x - t.x0), b = Math.floor(z - t.z0); return a < 0 || b < 0 || a > 255 || b > 255 || H[b * 256 + a] > 160; }
+    [[0, 1, 'F'], [1, 0, 'R'], [0, -1, 'B'], [-1, 0, 'L']].forEach(function (e, k) {
+      if (f[e[2]] !== 1 && f[e[2]] !== 2) return; var A = k & 1 ? f.d : f.w, D = (k & 1 ? f.w : f.d) / 2, n = Math.max(1, Math.round(A / 3)), st = A / n, run = null, i, g, u;
+      function put() { if (!run || run.g < 0.2) return; var m = (run.a + run.b) / 2, v = D + run.g / 2, x = e[0] * v + e[1] * m, z = e[1] * v - e[0] * m; o.rims++; o.L.paint('flags', f.wx(x, z), f.wz(x, z), run.b - run.a + (run.a <= -A / 2 + 0.01 ? 0.5 : 0) + 0.02, run.g + 0.1, q + k * HP, { y: 0.002, p: 0, seed: ((q % HP) + HP) % HP, c: hue }); }
+      for (i = 0; i <= n; i++) {
+        g = -1; if (i < n) { u = -A / 2 + (i + 0.5) * st; for (g = 0.1; g < 2.2; g += 0.2) { var x = e[0] * (D + g) + e[1] * u, z = e[1] * (D + g) - e[0] * u; if (end(f.wx(x, z), f.wz(x, z))) break; } if (g >= 2.2) g = 0; }
+        if (run && i < n && Math.abs(run.g - g) < 0.15) { run.b += st; continue; } put(); run = i < n ? { a: u - st / 2, b: u + st / 2, g: g } : null;
+      }
+    });
+  }
   function build(o, end) {
     if (!o.wall) o.wall = walled(o.t); if (!o.laid) { var g = o.lay || (o.lay = fronts(o)); while (!g.next().done) if (performance.now() > end) return false; pave(o); o.laid = true; o.lay = null; if (performance.now() > end) return false; }
     while (o.at < o.plans.length) { var f = o.plans[o.at], K = f.K; if (!o.cmd) o.L.frame(f.x, f.z, f.yaw); while (o.cmd < K.length) { var c = K[o.cmd++]; if (c[0] === 'mural') mural(o.L, f, c); else if (o.wall.length && (c[0] === 'add' && stuck(o.wall, f, c) || c[0] === 'solid' && within(o.wall, f.wx(c[1].x, c[1].z), f.wz(c[1].x, c[1].z), 0))) continue; else o.L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); if ((o.cmd & 7) === 0 && performance.now() > end) return false; } f.K = null; f.O = null; o.cmd = 0; o.at++; } return true;

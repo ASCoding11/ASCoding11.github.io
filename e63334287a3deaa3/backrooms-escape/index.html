@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="backrooms-escape" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="backrooms-escape" data-name="Backrooms Escape" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="backrooms-escape" data-name="Backrooms Escape" data-looks="locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Backrooms Escape. Layout: a full-screen WebGL view (#view) with the HUD hugging the edges: objective top left, clock
    top right, stamina / sanity / light bars bottom left, the chase warning and the Listen arrow top centre, tape notes
@@ -1394,6 +1394,10 @@ function applyCamera(dt) {
   if (!RM && P.san < 20 && G.state === 'play') warp = Math.sin(G.t * 1.3) * (20 - P.san) / 20 * 0.06;
   cam.rotation.set(P.pitch + sy, P.yaw + sx, warp);
 }
+// Looks from the shop (locker.js, fetched only for someone who may wear them): another flashlight, sleeve, watch or keychain in
+// the hand and a camera filter over the picture. Nothing here reads what is worn; lift: the hand is held a little higher to
+// show a sleeve or a watch; still: the Locker is open and draws its own picture; tick(dt): before each frame.
+const LK = window.BackroomsLooks = { renderer, scene, cam, ROOMS, HELD, N, C, H, TH: T, DOOR, grow: () => growEnt(), calm: RM, touch: TOUCH, lift: 0, still: false, tick: null };
 // the flashlight in your hand: it lags behind as you turn, rides your steps, sinks when it is off and drops when you are caught
 const HOLD = { yaw: 0, pitch: 0, x: 0, y: 0, down: 1 };
 function holdTorch(dt) {
@@ -1403,7 +1407,7 @@ function holdTorch(dt) {
   if (!RM && dt > 0) { HOLD.x += (Math.max(-1, Math.min(1, wrap(P.yaw - HOLD.yaw) / dt * 0.25)) - HOLD.x) * e; HOLD.y += (Math.max(-1, Math.min(1, (P.pitch - HOLD.pitch) / dt * 0.25)) - HOLD.y) * e; }
   HOLD.yaw = P.yaw; HOLD.pitch = P.pitch;
   const s = RM ? 0 : Math.min(1, P.speed / 3), half = 0.44 * Math.tan(cam.fov * Math.PI / 360), side = half * cam.aspect, x = Math.min(0.2, side * 0.62);
-  g.position.set(x + HOLD.x * 0.016 + Math.cos(P.bob * 0.5) * 0.007 * s, -half * (cam.aspect < 1 ? 0.8 : 0.7) - HOLD.y * 0.012 - Math.abs(Math.sin(P.bob * 0.5)) * 0.009 * s - HOLD.down * 0.26, -0.44);
+  g.position.set(x + HOLD.x * 0.016 + Math.cos(P.bob * 0.5) * 0.007 * s, -half * (cam.aspect < 1 ? 0.8 : 0.7) - HOLD.y * 0.012 - Math.abs(Math.sin(P.bob * 0.5)) * 0.009 * s - HOLD.down * 0.26 + LK.lift, -0.44);
   g.scale.setScalar(Math.min(1, 0.52 + cam.aspect * 0.36)); // smaller on a phone held upright
   g.rotation.set(0.10 - HOLD.down * 0.5 - HOLD.y * 0.05, 0.16 + HOLD.x * 0.05, Math.cos(P.bob * 0.5) * 0.02 * s);
   HELD.lit(torch.intensity / 1.9);
@@ -1479,7 +1483,7 @@ let last = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
-  if (document.hidden) return;
+  if (document.hidden || LK.still) return;
   if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) $('toast').classList.remove('on'); }
   if (noteTimer > 0) { noteTimer -= dt; if (noteTimer <= 0) $('note').classList.remove('on'); }
   if (G.state === 'play') update(dt);
@@ -1488,7 +1492,7 @@ function frame(now) {
   if (G.state !== 'play' && G.state !== 'caught') grainUpdate(0);
   updateLights(dt);
   updateAudio(dt);
-  holdTorch(dt);
+  holdTorch(dt); if (LK.tick) LK.tick(dt);
   BE.PULSE.value = RM ? 1 : 1 + Math.sin(now / 1000 * 3) * 0.3;
   draw();
 }
@@ -1499,7 +1503,7 @@ ent.visible = false; entShadow.visible = false;
 show('menu');
 requestAnimationFrame(frame);
 // hooks for automated checks only
-if (navigator.webdriver) window.__bre = { renderer, scene, BE, info: () => renderer.info.render, G, P, EN, tapes, waters, get EXIT() { return EXIT; }, ENT, ROOMS, HELD, holdTorch, lightExit, growEnt, newRun, startGame, los, pathTo, BOX: () => BOX, PAN: () => PAN, Ew: () => Ew, Sw: () => Sw, N, C, caught, endGame, setState: (s) => { G.state = s; }, show, AP, apTry, blackout, randomEvent, resetEntPose, ent, appG, cam, head, jaw, setTorch, SFX, AU };
+if (navigator.webdriver) window.__bre = { renderer, scene, BE, info: () => renderer.info.render, G, P, EN, tapes, waters, get EXIT() { return EXIT; }, ENT, ROOMS, HELD, holdTorch, lightExit, growEnt, newRun, startGame, los, pathTo, BOX: () => BOX, PAN: () => PAN, Ew: () => Ew, Sw: () => Sw, N, C, caught, endGame, setState: (s) => { G.state = s; }, show, AP, apTry, blackout, randomEvent, resetEntPose, ent, appG, cam, head, jaw, setTorch, SFX, AU, step: update, draw, toMenu, K };
 })();
 </script>
 <script src="/analytics/tracker.js" data-site="backrooms-escape" defer></script>

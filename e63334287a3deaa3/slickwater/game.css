@@ -428,3 +428,8 @@ body:not(.touch) #tel{height:min(606px,calc(100vh/var(--ui,1) - 40px));bottom:mi
   body.touch .sheet.tall:not(:has(#ctlUsual:not([hidden])))>.row{grid-area:1/3;margin:0 0 8px;flex-wrap:nowrap;align-self:center} body.touch .sheet.tall:not(:has(#ctlUsual:not([hidden])))>.row p:empty{display:none}
   body.touch .sheet.tall:not(:has(#ctlUsual:not([hidden])))>.body{grid-area:2/1/3/-1;padding-top:4px}
 }
+/* somebody waits for an answer on a low screen: the goal, the street and the way make room for the answers until it is given */
+@media (max-height:520px){ body:has(#choice.on) :is(#objective,#meters,#way,#here,#place){opacity:0!important;transition-duration:.1s} }
+/* a small window with mouse and keys: answers and lines keep between the radar and the gauge */
+@media (max-width:1100px){ body:not(.touch):not(.phone) #choice{width:max(270px,min(520px,100vw - 520px))} body:not(.touch):not(.phone) #subs{width:max(270px,min(600px,100vw - 520px))} body:not(.touch) #choice button{font-size:17px} }
+body:has(#choice.on) #radioBtn{visibility:hidden}

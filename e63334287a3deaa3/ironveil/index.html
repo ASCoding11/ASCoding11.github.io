@@ -150,7 +150,8 @@ body.touch #scope .sc-hint{bottom:auto;top:calc(var(--gt) + 84px);font-size:11px
 .h-prompt u{display:block;width:160px;height:3px;background:var(--faint)}.h-prompt u s{display:block;height:100%;width:0;background:var(--brass)}
 .h-msg{position:absolute;left:50%;top:70%;transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:16px;letter-spacing:.2em;text-transform:uppercase;opacity:0;white-space:nowrap}
 .h-msg.on{animation:msg 2.6s ease forwards}
-#h-hint{position:absolute;left:var(--gl);top:38%;max-width:min(420px,44vw);padding:8px 14px 9px 12px;background:rgba(9,11,13,.55);border-left:3px solid var(--brass);display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:7px 12px;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
+/* the hint stands under the horizon, over the radar: at 38% it lay on the markers and, on a narrow window, on the crosshair (until 23 December 2026) */
+#h-hint{position:absolute;left:var(--gl);bottom:calc(var(--gb) + var(--rs) + 34px);max-width:min(420px,44vw);padding:8px 14px 9px 12px;background:rgba(9,11,13,.55);border-left:3px solid var(--brass);display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:7px 12px;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
 #h-hint.on{opacity:1;transform:none}
 #h-hint b{display:flex;gap:4px;font-weight:400}#h-hint kbd{font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.06em;border:1px solid var(--ink);padding:0 7px;background:var(--plate);white-space:nowrap;text-transform:uppercase}
 #h-hint span,#h-hint p{font-family:var(--f-ui);font-weight:500;font-size:16px;letter-spacing:.05em;line-height:1.25;margin:0}
@@ -237,7 +238,7 @@ body.touch #radio{bottom:auto;top:calc(var(--gt) + 110px);width:min(560px,60vw)}
 body.touch #radio.on{padding:5px 12px 6px;background:rgba(9,11,13,.62)}
 body.touch .h-prompt kbd{display:none}
 body.touch #controls .card{display:flex;flex-direction:column}body.touch #controls h2{order:-2}body.touch #controls .card>p{order:-1;color:var(--ink)}
-body.touch #h-hint{left:50%;top:calc(var(--gt) + 110px);transform:translateX(-50%);display:block;max-width:none;width:min(520px,58vw);text-align:center;border-left:0;border-top:2px solid var(--brass)}body.touch #h-hint p{font-size:15px}
+body.touch #h-hint{left:50%;bottom:auto;top:calc(var(--gt) + 80px);transform:translateX(-50%);display:block;max-width:none;width:min(520px,58vw);text-align:center;border-left:0;border-top:2px solid var(--brass)}body.touch #h-hint p{font-size:15px}
 
 /* ---- menus ---- */
 .screen{position:absolute;inset:0;display:none;z-index:20}

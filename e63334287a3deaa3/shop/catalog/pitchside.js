@@ -1,7 +1,8 @@
-// Pitchside: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Pitchside: every look here is drawn by ../../pitchside/locker.js, so they are on sale (once payments open): never rename,
+// move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like EA Sports FC (100 FC Points $0.99; kits, tifos, anthems and stadium items sold one by one); the price rows are in FC Points (EA Sports FC).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'pitchside', name: 'Pitchside', prefix: 'ps', like: 'EA Sports FC', bench: 'fc',
+  game: 'pitchside', name: 'Pitchside', prefix: 'ps', like: 'EA Sports FC', bench: 'fc', live: true,
   prices: {
     kit: [100, 200, 300, 500, 800],
     boots: [100, 200, 300, 500, 800],

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="hush-pools" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="hush-pools" data-name="Dark Splash" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="hush-pools" data-name="Dark Splash" data-looks="locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/elo.js" data-game="hush-pools" defer></script>
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <style>
@@ -1953,8 +1953,9 @@ const CONE_MAT = new THREE.ShaderMaterial({
 const FIG = DarkFigures(THREE, { LAMPU, GLSL_LAMPS, low: matchMedia('(hover: none) and (pointer: coarse)').matches });
 const FMAT = FIG.mat(), FGEO = {};   // one shared material for the painted props; each shape is built the first time it's wanted
 const figGeo = k => { if (!FGEO[k]) { FGEO[k] = FIG.props[k](); FGEO[k].userData.shared = 1; } return FGEO[k]; };
-function makeSwimmer(color, mine) {
-  const S = FIG.swimmer(color, mine);
+const LK = window.SplashLooks;   // (figures.js; filled by locker.js for someone who has a Locker)
+function makeSwimmer(color, mine, wire) {
+  const S = FIG.swimmer(color, mine, LK.parse ? LK.parse(wire || '') : null);
   const blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: BLOB_TEX, transparent: true, depthWrite: false }));
   blob.scale.set(0.9, 1, 0.9); scene.add(blob);
   scene.add(S.g); S.blob = blob; S.at = 0;
@@ -2334,7 +2335,7 @@ const Net = {
 };
 function nodeBase() {
   const p = G.body;
-  return { n: myName(), c: colorOf(myUid()), x: r2(p.x), z: r2(p.z), h: r2(G.yaw), ts: Math.round(Net.now()), y: r2(p.y), j: Net.j, my: r2(p.my), li: p.li, lv: r2(p.lv), tp: G.tpSeen,
+  return { ...(LK.wire ? { lk: LK.wire() || null } : {}), n: myName(), c: colorOf(myUid()), x: r2(p.x), z: r2(p.z), h: r2(G.yaw), ts: Math.round(Net.now()), y: r2(p.y), j: Net.j, my: r2(p.my), li: p.li, lv: r2(p.lv), tp: G.tpSeen,
     hd: G.eAct || '', a: poseFlags(), up: upStr(SAVE.up), pk: packStr(), rd: G.ready ? 1 : 0 };
 }
 const packStr = () => [START_PEBBLES, SAVE.own.bottle, SAVE.own.toy, SAVE.own.flare, SAVE.own.rope].join('.');
@@ -2348,6 +2349,7 @@ function onNode(uid, v) {
   o.n = cleanName(v.n) || 'Swimmer'; o.c = /^#[0-9a-f]{6}$/i.test(v.c) ? v.c : '#c9c2b5'; o.j = +v.j || +v.ts || 0; o.ts = Math.min(+v.ts || 0, Net.now() + 5000);
   o.x = clamp(+v.x || 0, -RHW, RHW); o.y = clamp(+v.y || 0, -4, 8); o.z = clamp(+v.z || 0, -30, 800); o.h = +v.h || 0; o.a = v.a | 0;
   o.hd = typeof v.hd === 'string' && v.hd.length < 40 ? v.hd : ''; o.rd = v.rd ? 1 : 0; o.up = typeof v.up === 'string' ? v.up.slice(0, 6) : '000000'; o.pk = parsePack(v.pk);
+  const lk = typeof v.lk === 'string' ? v.lk.slice(0, 24) : ''; if (lk !== (o.lk || '')) { o.lk = lk; if (o.view) { dropSwimmer(o.view); o.view = null; } }   // what they wear
   o.rs = typeof v.rs === 'string' && v.rs.length <= RS_MAX ? v.rs : ''; o.he = clamp(+v.he || 0, 0, 1e15);
   if (o.rs && o.he > G.maxHe) G.maxHe = o.he;
   const ls = o.snaps[o.snaps.length - 1];
@@ -2474,7 +2476,7 @@ function enterPlay(online) {
   ensureWorld(1, 0);
   const sp = G.W.lobby.spawn; G.body = newBody(sp.x + (Math.random() * 3 - 1.5), sp.y, sp.z); G.yaw = Math.PI; G.pitch = -0.12;
   G.tpSeen = 0; G.runG = -1; G.lastNoise = 0; G.rings.length = 0; G.snaps = [null, null, null, null];
-  if (!ME) ME = makeSwimmer(colorOf(myUid()), true); else ME.cm.color.set(colorOf(myUid()));
+  if (!ME) ME = makeSwimmer(colorOf(myUid()), true, LK.wire && LK.wire()); else ME.cm.color.set(colorOf(myUid()));
   if (!online) { G.host = true; G.S = newState(); G.S.pl.me = newPlayerRec(myName()); G.S.pl.me.pack = parsePack(packStr()); G.S.pl.me.up = upStr(SAVE.up); G.V = G.S; G.hostUid = 'me'; }
   lockPointer();
   renderHotbar(); renderTeam();
@@ -3224,7 +3226,7 @@ function drawWorld(dt, it) {
   const now = Net.now();
   for (const [u, o] of G.others) {
     if (!Net.live(u)) { if (o.view) { dropSwimmer(o.view); o.view = null; } continue; }
-    if (!o.view) o.view = makeSwimmer(o.c);
+    if (!o.view) o.view = makeSwimmer(o.c, false, o.lk);
     const P = V.pl && V.pl[u], s = o.smp || (o.smp = { x: o.x, y: o.y, z: o.z, h: o.h });
     NetSmooth.sample(o.snaps, o.lag.time(now), s, ['x', 'y', 'z'], ['h']);
     const vy = (s.y - (o.py == null ? s.y : o.py)) / Math.max(dt, 1e-3); o.py = s.y;
@@ -3488,6 +3490,8 @@ document.body.classList.toggle('touch', TOUCH);
 camera.fov = SET.fov; applyGfx(); startAttract(); renderMenuExtras();
 requestAnimationFrame(t => { last = t; frame(t); });
 // Test hook (automated browsers only)
+// for the Locker: put on what is worn now, and what it needs from the page
+LK.game = { again() { if (ME) { const f = ME.face; dropSwimmer(ME); ME = makeSwimmer(colorOf(myUid()), true, LK.wire()); ME.face = f; if (G.mode !== 'play') ME.g.visible = false; } }, FIG, LAMPU, scene, camera, reduced: REDUCED, myColor: () => colorOf(myUid()), get ME() { return ME; }, get mode() { return G.mode; } };
 if (navigator.webdriver) window.__hp = { poseMonster, G, Net, SAVE: () => SAVE, get S() { return G.S; }, get V() { return G.V; }, get W() { return G.W; }, hostStartRun, enterPlay, toMenu, keys, TUNING, stepPlayer, newBody, camera, renderer, scene, setYaw(y, p) { G.yaw = y; if (p != null) G.pitch = p; },
   tp(x, y, z) { const li = G.body.li; G.body = newBody(x, y, z); G.body.li = li; const P = G.S.pl[myUid()]; if (P) { P.x = x; P.y = y; P.z = z; P.has = false; P.unsup = 0; } }, jump() { jumpQ = true; }, useItem, pressE, sel(i) { G.sel = i; }, openParty, openShop, buildLevel,
   hold(on) { G.hold = !!on; }, SET, renderNoiseHelp, predictLanding, landNoise };
