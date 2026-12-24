@@ -439,6 +439,7 @@
       if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite) || !o.material) return;
       var k = [].concat(o.material).map(function (m) { return m.uuid; }).join() + (o.isSkinnedMesh ? 's' : '') + (o.isInstancedMesh ? 'i' : '') + (o.isBatchedMesh ? 'b' : ''), g = groups.get(k); if (!g) groups.set(k, g = []); g.push(o); all.push([o, o.layers.mask]);
     });
+    if (RP.Night && RP.Night.warm) RP.Night.warm();
     var L = Array.from(groups.values()), n = L.length, i = 0, size = 6;
     function some() {   // these few alone, drawn for good (the one pixel read back waits until the card is done with them)
       var part = L.slice(i, i += size), t0 = performance.now(); hidden = []; R.scene.traverse(function (o) { if (!o.visible) { hidden.push(o); o.visible = true; } }); all.forEach(function (q) { q[1] = q[0].layers.mask; q[0].layers.mask = 0; });

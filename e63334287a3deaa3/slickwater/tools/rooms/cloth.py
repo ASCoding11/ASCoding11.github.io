@@ -14,7 +14,7 @@ HANG = [(-.77, .215, .07), (-.55, .205, .075), (-.36, .19, .072), (-.17, .205, .
 BODY = [(-.78, .205, .15), (-.6, .2, .148), (-.4, .168, .122), (-.2, .2, .14), (-.08, .212, .118), (-.02, .165, .09), (.03, .075, .068)]
 def jacket(R, tint, shirt='#e9e6dc', tie=None, body=HANG, surf='wool', arm=.2, n=12, lap=True, deep=.34, sleeve=.62):
     """its collar at the frame's height 0; body HANG or BODY"""
-    ys = [q[0] for q in body]; top = body[-1][0]; op = [-.03 if y < -deep - .02 else .0 + .62 * ((y + deep) / (top + deep)) ** .8 * (1 if y < -.03 else 1.35) for y in ys]; loft(R, body, surf, tint, n, a=[(o, 2 * PI - o) for o in op])
+    ys = [q[0] for q in body]; top = body[-1][0]; op = [-.03 if y < -deep - .02 else .0 + .62 * max(0, (y + deep) / (top + deep)) ** .8 * (1 if y < -.03 else 1.35) for y in ys]; loft(R, body, surf, tint, n, a=[(o, 2 * PI - o) for o in op])
     if shirt: loft(R, body[3:], 'denim' if surf == 'x' else 'paper', shirt, 4, k=.96, a=[(-.85, .85)] * (len(body) - 3)); R.tube([(-.05, top + .012, .035), (0, top - .012, .062 * body[-1][2] / .05), (.05, top + .012, .035)], .012, 'paper', shirt, n=5)
     if tie: loft(R, body[3:], 'velvet', tie, 1, k=.97, d=.004, a=[(-.14, .14)] * (len(body) - 4) + [(-.22, .22)]); R.box(0, top - .045, body[-1][2] * .9 + .012, .034, .035, .022, 'velvet', tie, bevel=.006)
     if lap: dk = '#' + ''.join(f'{int(int(tint[i:i + 2], 16) * .82):02x}' for i in (1, 3, 5)); [loft(R, body[2:], surf, dk, 4, d=.013, a=[(s * o, s * (o + w)) if s > 0 else (s * (o + w), s * o) for o, w in zip(op[2:], (.0, .3, .42, .5, .6))]) for s in (1, -1)]

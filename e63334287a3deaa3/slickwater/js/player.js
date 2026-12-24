@@ -62,6 +62,14 @@
   function bestWeapon(p) { var pref = ['tern', 'vespa', 'corsa', 'hush', 'knife', 'fists']; for (var i = 0; i < pref.length; i++) if (p.inv[pref[i]]) return pref[i]; return 'fists'; }
   function def(p) { var e = p.inv[p.cur]; return e && e.mods ? WP.eff(p.cur, e.mods) : WP.DEFS[p.cur]; }
   P.def = def;
+  // nothing left in it and nothing to put in it; and the gun to go to then: the last one held if it has rounds, or the first of these that has. Somebody
+  // working with a quiet gun gets another quiet one, or none: never a loud one unasked, unless they are being shot at already. Fists if there is none
+  var NEXT = ['corsa', 'wren', 'vespa', 'tern', 'gale', 'breaker', 'bastion', 'twinbore', 'hush', 'longreach'];
+  function spent(p, id) { var d = WP.DEFS[id], e = p.inv[id]; return !!(e && d.mag && d.cat !== 'throw' && e.mag <= 0 && e.reserve <= 0); }
+  function loaded(p) {
+    var hush = def(p).suppressed && !RP.G.guards.some(function (g) { return g.alive && !g.out && g.state === 'combat'; });
+    return [p.prevW].concat(NEXT).filter(function (id) { var e = p.inv[id]; return id !== p.cur && NEXT.indexOf(id) >= 0 && e && !spent(p, id) && (!hush || (e.mods ? WP.eff(id, e.mods) : WP.DEFS[id]).suppressed); })[0] || (hush ? null : 'fists');
+  }
 
   // ------------------------------------------------------------------ equip / holster
   function equip(p, id, instant) {
@@ -160,7 +168,7 @@
     var d = def(p), busy = p.state !== 'move' && p.state !== 'cover' && p.state !== 'air';
     // ---- toggles
     if (I.pressed('stealth') && (p.state === 'move' || p.state === 'cover')) { p.stealth = !p.stealth; RP.emit('stealth', p.stealth); }
-    if (I.pressed('prev') && !busy) equip(p, p.inv[p.prevW] ? p.prevW : 'fists');
+    if (I.pressed('prev') && !busy) equip(p, !p.inv[p.prevW] ? 'fists' : spent(p, p.prevW) ? loaded(p) || 'fists' : p.prevW);   // (never back to an empty gun)
     // ---- aim (hold); assisted lock-on handled in camera/aim
     var wantAim = I.down('aim') && !p.wheelOpen && p.state !== 'roll' && p.state !== 'vault' && p.state !== 'climb' && p.state !== 'ladder' && p.state !== 'ragdoll' && p.state !== 'getup' && p.state !== 'takedown' && !p.swap;
     if (d.melee) wantAim = wantAim && p.state === 'move';
@@ -829,12 +837,13 @@
     if (p.sprinting && I.down('fire')) { p.sprinting = false; }
     var c = p.cover;
     var canFire = !p.sprinting && (p.state === 'move' || p.state === 'air' || p.state === 'drive' || (p.state === 'cover' && !c.entering && (p.aiming ? c.peek > 0.7 || c.low && c.peek > 0.5 : c.blind)));
+    if (p.dryT && !I.down('fire')) p.dryT = false;   // (the gun that came up for an empty one waits for a new pull of the trigger)
     // (by touch the thumb that fires also aims: held down, a gun that fires once a press goes on firing, a third slower than quick taps)
     var trig = d.auto ? I.down('fire') : I.pressed('fire') || I.lastDevice === 'touch' && I.down('fire') && !d.taser && RP.G.time - (p.shotAt || 0) > 80 / d.rpm;
-    if (trig && canFire && p.fireCd <= 0) {
+    if (trig && canFire && !p.dryT && p.fireCd <= 0) {
       if (inv.mag <= 0) {
         RP.Audio.dry(p.pos); p.fireCd = 0.3;
-        if (inv.reserve > 0) startReload(p);
+        if (inv.reserve > 0) startReload(p); else { var to = loaded(p); p.dryT = true; if (to) equip(p, to); if (!to || to === 'fists') RP.emit('callout', RP.t('Out of ammo')); }
         return;
       }
       shoot(p, d, inv);

@@ -20,7 +20,7 @@
   'use strict';
   var T = THREE, G = RP.G, M = RP.M, W = RP.W, PI = Math.PI;
   var X = RP.Police = { level: 0, seen: false, where: null, hid: 0, need: 0, off: false, units: [], cops: [], area: null };
-  var A = X.A = { need: [0, 26, 34, 45, 58, 78], ring: [0, 80, 120, 165, 215, 270], units: { low: [0, 1, 2, 2, 3, 3], medium: [0, 1, 2, 3, 4, 5], high: [0, 1, 2, 4, 5, 6] }, first: [6, 9], next: [4, 7], call: 8.5, sight: 46, carSight: 62, run: 5.7, arrest: 1.35, door: 3, steps: [0, 1, 3, 6, 10, 15] };
+  var A = X.A = { need: [0, 26, 34, 45, 58, 78], ring: [0, 80, 120, 165, 215, 270], units: { low: [0, 1, 2, 2, 3, 3], medium: [0, 1, 2, 3, 4, 5], high: [0, 1, 2, 4, 5, 6] }, first: [6, 9], next: [4, 7], call: 8.5, sight: 46, carSight: 62, run: 5.7, arrest: 1.35, door: 3, haul: 2.5, steps: [0, 1, 3, 6, 10, 15] };
   // what each thing weighs, and how long before the same thing counts again
   var WEIGHT = { shot: [2, 4], brandish: [0.5, 8], assault: [1, 2], robbery: [3, 5], burglary: [2, 5], carjack: [1.5, 2], theft: [1, 3], hitrun: [1.5, 2], crash: [0.4, 6], damage: [0.4, 5], trespass: [0.6, 12], speeding: [0.4, 14] }, QUIET = { crash: 1, damage: 1, speeding: 1, nearmiss: 1, trespass: 1 };   // (quiet: only if an officer sees it)
   function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -79,7 +79,8 @@
 
   // ------------------------------------------------------------------ crimes, and who tells
   var calls = [];
-  function eyes(x, y, z, d) { var c = P().vehicle ? P().vehicle.pos : P().pos; var h = P().vehicle ? 1.15 : P().crouch || P().stealth ? 0.95 : 1.62; return W.los(x, y, z, c.x, c.y + h, c.z) || !P().vehicle && W.los(x, y, z, c.x, c.y + 1.1, c.z); }
+  function eyes(x, y, z, d) { if (d < 9 && swims(P())) return true;   // (they lean over the side: no hull between you is in the way)
+    var c = P().vehicle ? P().vehicle.pos : P().pos; var h = P().vehicle ? 1.15 : P().crouch || P().stealth ? 0.95 : 1.62; return W.los(x, y, z, c.x, c.y + h, c.z) || !P().vehicle && W.los(x, y, z, c.x, c.y + 1.1, c.z); }
   function officerNear(pos) { var b = 1e9; X.cops.forEach(function (c) { if (c.hp > 0 && c.state !== 'down') { var d = dist(c.pos, pos); if (d < 40 && d < b && eyes(c.pos.x, c.pos.y + 1.6, c.pos.z)) b = d; } }); X.units.forEach(function (u) { if (!u.v || u.empty) return; var d = dist(u.v.pos, pos); if (d < 45 && d < b && eyes(u.v.pos.x, u.v.pos.y + 1.7, u.v.pos.z)) b = d; }); beats(function (v) { var d = dist(v.pos, pos); if (d < 40 && d < b && eyes(v.pos.x, v.pos.y + 1.7, v.pos.z)) b = d; }); return b; }
   function beats(fn) { var C = RP.Traffic && RP.Traffic.cars || []; for (var i = C.length - 1; i >= 0; i--) if (/^patrol/.test(C[i].v.type)) fn(C[i].v, C[i]); }
   RP.on('crime', function (o) {
@@ -365,7 +366,7 @@
   function ps0(q) { return q ? Math.hypot(q.vx, q.vz) : 0; }
   function sunk(b, keep) { var i = craft.indexOf(b); if (i >= 0) craft.splice(i, 1); var v = b.v; [b.bar, b.post].forEach(function (o) { RP.R.scene.remove(o); o.geometry.dispose(); o.material.dispose(); }); if (v.driver === b.man) v.driver = null; b.man.alive = false; b.man.actor.dispose(); v.siren = 0; v.unit = false; if (keep || v.driver) { v.keep = false; if (v.dead) v.ctl = null; v.left = true; v.ai = false; if (!v.driver) v.ctl = null; } else RP.Vehicles.remove(v); }
   function launch() {
-    var p = P().vehicle.pos, k; var pv = P().vehicle, run = Math.hypot(pv.vx, pv.vz) > 8; for (k = 0; k < 12; k++) {   // (you run: from ahead)
+    var pv = P().vehicle, p = (pv || P()).pos, k, run = !!pv && Math.hypot(pv.vx, pv.vz) > 8; for (k = 0; k < 12; k++) {   // (you run: from ahead)
       var a = run && k < 8 ? Math.atan2(pv.vx, pv.vz) + rnd(-1, 1) : rnd(0, PI * 2), d = rnd(150, 240), x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d; if (!wet(x, z) || !wet(x + 14, z) || !wet(x - 14, z) || !wet(x, z + 14) || !wet(x, z - 14) || reach(x, z, a + PI, d - 12) < d - 20 || d < 200 && RP.Traffic.sees(x, 2, z) || RP.Vehicles.list.some(function (o) { return dist(o.pos, { x: x, z: z }) < 14; })) continue;
       var v = RP.Vehicles.spawn('speedboat', x, z, a + PI, '#14264a'); if (!v) return false; v.keep = v.ai = v.unit = true; v.ctl = { throttle: 1, brake: 0, steer: 0, hand: 0 }; v.vx = -Math.sin(a) * 12; v.vz = -Math.cos(a) * 12; v.siren = 'wail';
       // an officer at the wheel, a post behind the seat and the lamp on it (v.g itself is never drawn: js/cars.js draws the hulls)
@@ -373,11 +374,13 @@
       var bar = new T.Mesh(new T.BoxGeometry(0.95, 0.13, 0.17), new T.MeshBasicMaterial({ color: '#ff2020' })), post = new T.Mesh(new T.BoxGeometry(0.07, 1.5, 0.07), new T.MeshStandardMaterial({ color: '#d8dade', roughness: 0.4 })); RP.R.scene.add(bar); RP.R.scene.add(post); craft.push({ v: v, man: man, post: post, bar: bar, t: 0, think: 0, spot: 0, sees: false, side: craft.length ? -1 : 1, mood: rnd(3, 6), back: 0, stuck: 0, off: 0 }); if (craft.length === 1) say('Harbor unit on the water.'); return true;
     } return false;
   }
+  var swamT = 0; function swims(p) { return p.state === 'swim' && !p.vehicle; }
   function harbor(dt) {
-    var p = P(), q = p.vehicle, on = afloat(q), i; if (X.level > 1 && on && !easy && craft.length < (X.level > 3 && !RP.touch && qn() !== 'low' ? 2 : 1) && (craftT -= dt) < 0) craftT = launch() ? rnd(9, 14) : 0.6;
+    // somebody swimming: they come for you too, but only after ten seconds in the water, slowly, and they lose you once you are ashore
+    var p = P(), q = p.vehicle, on = afloat(q), sw = swims(p), i; swamT = sw ? swamT + dt : 0; if (X.level > 1 && (on || swamT > 10) && !easy && craft.length < (X.level > 3 && !RP.touch && qn() !== 'low' ? 2 : 1) && (craftT -= dt) < 0) craftT = launch() ? rnd(9, 14) : 0.6;
     for (i = craft.length - 1; i >= 0; i--) {
       var b = craft[i], v = b.v, c = v.ctl, x = v.pos.x, z = v.pos.z, d = dist(v.pos, p.pos), a, want, k, sp = v.v; b.t += dt; if (v.dead || v.driver !== b.man || !c) { sunk(b, true); continue; } var seen = RP.Traffic.sees(x, 2, z); if (d > 270 && (!seen || d > 420) || b.leave && d > 150 && !seen) { if (!b.leave) craftT = Math.max(craftT, 40); sunk(b); continue; }   // (shaken off: no other comes round the next bend at once)
-      b.bar.material.color.set(G.time * 2.4 % 1 < 0.5 ? '#ff2020' : '#2050ff'); b.bar.visible = !b.leave; b.off = on ? 0 : b.off + dt; if (!on && b.off > 40 && !b.leave) { b.leave = true; v.siren = 0; }
+      b.bar.material.color.set(G.time * 2.4 % 1 < 0.5 ? '#ff2020' : '#2050ff'); b.bar.visible = !b.leave; b.off = on || sw ? 0 : b.off + dt; if (!on && b.off > 40 && !b.leave) { b.leave = true; v.siren = 0; }
       if (X.seen && on && d < 130) b.met = (b.met || 0) + dt; var hail = on && ps0(q) > 6 && (b.met || 0) < 20 && !b.leave;
       if (b.leave) {   // the longest open water, rather away from you
         if (b.exit == null || (b.exitT -= dt) < 0) { b.exitT = 3; var away = Math.atan2(x - p.pos.x, z - p.pos.z), top = -1e9; for (k = 0; k < 16; k++) { var h = k * PI / 8, sc = reach(x, z, h, 420) + Math.cos(h - away) * 130 + (b.exit != null ? Math.cos(h - b.exit) * 60 : 0); if (sc > top) { top = sc; var ex = h; } } b.exit = ex; }
@@ -386,7 +389,7 @@
       else {
         var w = X.seen || !X.where ? p.pos : X.where, vx = on && X.seen ? q.vx : 0, vz = on && X.seen ? q.vz : 0, ps = Math.hypot(vx, vz), ld = Math.min(3, d / 24), tx = w.x + vx * ld, tz = w.z + vz * ld; b.mood -= dt; if (b.mood < -1.6) b.mood = rnd(4, 7);
         if (on && d < 38) { var s = Math.sin(q.yaw), e = Math.cos(q.yaw), l = (b.mood < 0 && ps > 5 ? 2.2 : 4.6) * b.side, f = ps > 5 ? 9 : 0; tx = q.pos.x + e * l + s * f; tz = q.pos.z - s * l + e * f; want = M.clamp(ps + ((tx - x) * Math.sin(v.yaw) + (tz - z) * Math.cos(v.yaw)) * 0.45, 0, 24); if (ps < 3.5) { tx = q.pos.x; tz = q.pos.z; want = d < 7.5 ? 0 : M.clamp((d - 5) * 0.35, 1.8, 9); } }
-        else want = !on ? (dist(v.pos, w) > 60 ? 15 : 4) : !X.seen && b.met > 5 ? (dist(v.pos, w) > 70 ? 17 : 7) : (b.met || 0) < 20 ? 28 : X.level > 3 ? 23.5 : 21.2;   // (once they have hailed you they do a little less than your boat can: flat out and straight on you leave them behind, a zigzag or a stop and they have you; (no sight of you: they look round where you were last seen, slowly)
+        else want = sw && X.seen ? (d < 5 ? 0 : M.clamp((d - 4) * 0.35, 1.8, 17)) : !on ? (dist(v.pos, w) > 60 ? 15 : 4) : !X.seen && b.met > 5 ? (dist(v.pos, w) > 70 ? 17 : 7) : (b.met || 0) < 20 ? 28 : X.level > 3 ? 23.5 : 21.2;   // (once they have hailed you they do a little less than your boat can: flat out and straight on you leave them behind, a zigzag or a stop and they have you; (no sight of you: they look round where you were last seen, slowly)
         // you come towards it: it goes about in good time and lets you draw level, instead of tearing past
         var fw = ps > 8 ? ((x - p.pos.x) * vx + (z - p.pos.z) * vz) / ps : 0; if (fw > 22 && d < 190) { tx = p.pos.x + vx / ps * (fw + 30) + vz / ps * 5 * b.side; tz = p.pos.z + vz / ps * (fw + 30) - vx / ps * 5 * b.side; want = fw > 70 ? 10 : ps * 0.8; }
         if (hail && X.seen && d < 75) { want = Math.min(want, M.clamp(ps + (d - 60) * 0.3, 0, 28)); if (d < 38) { tx = p.pos.x; tz = p.pos.z; } }   // the first twenty seconds they stay sixty metres off and hail you: your start
@@ -403,9 +406,14 @@
   var STATIONS = [[-260, 960], [560, 620], [900, -1300], [-560, -1500], [-260, 2980], [700, 2900], [1150, 4700], [900, 5700], [400, -4200]], hold = 0;
   function arrest(dt) {
     var p = P(), v = p.vehicle, close = false; if (!X.level || !p.alive || G.over || busy) { hold = 0; return; } var still = v ? Math.abs(v.v) < 1.2 || afloat(v) && Math.abs(v.v) < 5 && !(v.ctl && Math.abs(v.ctl.throttle || 0) + (v.ctl.brake || 0) > 0.1) : (p.speed || 0) < 1.6 || p.state === 'ragdoll' || p.state === 'getup'; for (var i = 0; i < X.cops.length; i++) { var c = X.cops[i]; if (c.hp > 0 && c.state === 'chase' && !(c.hold > 0) && !c.lad && c.sees && !c.aim && dist(c.pos, p.pos) < (v ? v.ty.wid / 2 + 1.7 : 1.75) && Math.abs(c.pos.y - p.pos.y) < 1.4) close = true; } for (i = 0; i < craft.length; i++) { var b = craft[i]; if (afloat(v) && b.sees && !b.leave && dist(b.v.pos, v.pos) < 9) close = true; }
+    if (swims(p)) {   // in the water they reach down and haul you in, whether you kick or not; ashore, or out of their sight, they can't
+      for (i = 0, close = false; i < craft.length; i++) if (craft[i].sees && !craft[i].leave && dist(craft[i].v.pos, p.pos) < 6.5) close = true;
+      if (close && !p.locked) { if (hold === 0) RP.emit('callout', RP.t('Get ashore, or they’ll haul you in!')); hold += dt; if (hold > A.haul) bust(); } else hold = Math.max(0, hold - dt); return;
+    }
     if (close && still && !(p.melee && !p.melee.done) && !p.locked) { if (hold === 0) RP.emit('callout', RP.t(v ? 'Drive, or they’ve got you!' : 'Move, or they’ve got you!')); var c1 = v && v.ctl; hold += dt * (c1 && Math.abs(c1.throttle || 0) > 0.3 ? 0.35 : 1); if (hold > (v ? A.door : A.arrest)) bust(); } else hold = Math.max(0, hold - dt * (v ? 3 : 1.5));   // (a door takes longer than a sleeve, and far longer while you are on the pedals: a wall in the way is no arrest yet)
   }
   var busy = false;
+  X.nab = function () { if (busy) return true; if (X.level && !busy && !X.off) { bust(); return true; } return false; };   // (js/shore.js: fished out of the river while they are after you)
   function bust() {
     var p = P(); hold = 0; busy = true; if (p.vehicle && !afloat(p.vehicle)) RP.Vehicles.exit(p); p.locked = true; p.speed = 0; if (p.actor) p.actor.setIdle('cower'); RP.emit('sub', RP.t('Officer: ') + RP.t('That’s it. You’re coming with us.'), 2.5); RP.emit('busted');
     if (RP.Run.cur) { RP.after(1.4, function () { busy = false; if (P()) P().locked = false; over(true); if (RP.Run.cur) RP.Run.fail('You were arrested'); }); return; }
@@ -434,7 +442,7 @@
       arrest(dt); if (p.vehicle && X.seen && Math.abs(p.vehicle.v) > 12) X.wild = G.time;
     }
     for (i = X.cops.length - 1; i >= 0; i--) { var c = X.cops[i]; if (RP.Escape && RP.Escape.cop(c, p, dt, UP)) continue; if (c.back && X.level && (p.vehicle || !X.seen) && c.u && c.u.v && c.state === 'chase') { var v = c.u.v, s = c.side || 1; walk(c, v.pos.x + Math.cos(v.yaw) * (v.ty.wid / 2 + 0.5) * s, v.pos.z - Math.sin(v.yaw) * (v.ty.wid / 2 + 0.5) * s, A.run, dt); c.aim = false; if (p.vehicle ? dist(v.pos, p.pos) < 18 : X.seen) c.back = false; else if (dist(c.pos, v.pos) < v.ty.wid / 2 + 0.9) gone(c); } else { c.back = false; stepCop(c, dt); if (!c.gone && !c.u && c.state === 'chase' && X.level && dist(c.pos, p.pos) > 150 && !sees(c.pos)) gone(c); } }
-    for (i = X.units.length - 1; i >= 0; i--) if (X.units[i]) stepUnit(X.units[i], dt); if (heli || X.level > 4 || X.level > 2 && aloft(p.vehicle)) fly(dt); if (craft.length || X.level > 1 && afloat(p.vehicle)) harbor(dt); if ((chipT -= dt) < 0) { chipT = 0.5; list(); }
+    for (i = X.units.length - 1; i >= 0; i--) if (X.units[i]) stepUnit(X.units[i], dt); if (heli || X.level > 4 || X.level > 2 && aloft(p.vehicle)) fly(dt); if (craft.length || X.level > 1 && (afloat(p.vehicle) || swims(p))) harbor(dt); else swamT = 0; if ((chipT -= dt) < 0) { chipT = 0.5; list(); }
   }
   // up a fire escape after you, and over the roofs: js/escape.js (Action)
   var UP = { walk: walk, draw: draw, shoot: shoot, armed: armed, say: function (s, pos) { say(s, { p: place(pos) }); } };

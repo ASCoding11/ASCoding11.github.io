@@ -322,17 +322,23 @@
   // each of its fronts in the city's walls. A tile may come after its room (a slow line, a jump across town), so what isn't there yet is looked for again
   // def.landmark: the room is the ground floor of a famous building (js/city/landmarks/), whose front there is one flat piece from side to side: its triangles are folded
   // away while the room is in, and what is solid there, which the kit makes in one block, steps aside (the room's own solids stand in for the rest of the building)
+  // def.whole [x0, x1, z0, z1, y1]: a small house that stands by itself: all of it inside that box gives way, and the room brings its own outside, roof and all
   function fold(r, on) {
-    var o = RP.Landmarks && RP.Landmarks.by && RP.Landmarks.by[r.def.landmark], F = r.folds || (r.folds = []), h = r.fronts[0], w = h.w / 2 + 0.2, hl = r.def.hall; if (!o) { r.found = r.fronts.length; return; }
+    var wh = r.def.whole, o = RP.Landmarks && RP.Landmarks.by && RP.Landmarks.by[r.def.landmark], F = r.folds || (r.folds = []), h = r.fronts[0], w = h.w / 2 + 0.2, hl = r.def.hall; if (!o) { r.found = r.fronts.length; return; }
     function one(key, g, X, a, b, done) {
       if (!g || F.some(function (f) { return f.key === key; })) return; if (!X || !g.attributes.position.array) { console.warn('the front of ' + r.def.landmark + ' stays shut'); return; } var P = g.attributes.position.array, L = [], i, k, q, lo, ok;
-      for (i = a; i < b; i += 3) { lo = 9; ok = true; for (k = 0; k < 3 && ok; k++) { q = r.loc(P[X[i + k] * 3], P[X[i + k] * 3 + 2]); ok = Math.abs(q.z) < (hl ? 0.8 : 0.16) && Math.abs(q.x) < w && P[X[i + k] * 3 + 1] < h.h + (hl ? 0.12 : 0.7); lo = Math.min(lo, P[X[i + k] * 3 + 1]); } if (ok && (hl || lo < 0.6)) { L.push([i, X[i + 1], X[i + 2]]); X[i + 1] = X[i + 2] = X[i]; } }
+      if (wh) for (i = a; i < b; i += 3) { if (X[i] === X[i + 1] && X[i] === X[i + 2]) continue; ok = true; for (k = 0; k < 3 && ok; k++) { q = r.loc(P[X[i + k] * 3], P[X[i + k] * 3 + 2]); ok = q.x > wh[0] && q.x < wh[1] && q.z > wh[2] && q.z < wh[3] && P[X[i + k] * 3 + 1] < wh[4]; } if (ok) { L.push([i, X[i + 1], X[i + 2]]); X[i + 1] = X[i + 2] = X[i]; } }
+      else for (i = a; i < b; i += 3) { lo = 9; ok = true; for (k = 0; k < 3 && ok; k++) { q = r.loc(P[X[i + k] * 3], P[X[i + k] * 3 + 2]); ok = Math.abs(q.z) < (hl ? 0.8 : 0.16) && Math.abs(q.x) < w && P[X[i + k] * 3 + 1] < h.h + (hl ? 0.12 : 0.7); lo = Math.min(lo, P[X[i + k] * 3 + 1]); } if (ok && (hl || lo < 0.6)) { L.push([i, X[i + 1], X[i + 2]]); X[i + 1] = X[i + 2] = X[i]; } }
       F.push({ key: key, X: X, L: L, done: done }); if (L.length) done();
     }
     if (on) {
       if (o.home && o.many) one(o.home, o.home.m.geometry, o.home.all, o.x0, o.x0 + o.many[0], function () { o.home.dirty = true; });
       if (o.mesh) { var g = o.mesh.geometry; one(o.mesh, g, g.index.array, 0, g.index.count, function () { g.index.needsUpdate = true; }); }
-      var c = r.at(0, 0, r.bbox.max.z / 2); r.solid = r.solid || []; RP.W.near(c.x, c.z, 2, []).slice(0, RP.W.nearN).forEach(function (b) { if (!b.room && !b.off && !b.live && b.hx > 6 && b.hz > 6 && b.y0 < r.fl + 1) { b.off = true; r.solid.push(b); if (b.y1 > h.h + 1) r.boxes.push(RP.W.addBox({ x: b.x, z: b.z, y0: h.h, y1: b.y1, hx: b.hx, hz: b.hz, yaw: b.yaw, mat: b.mat, kind: b.kind, room: r.id })); if (RP.W.nav) RP.W.navStale = true; } }); if (r.def.hall) hollow(r); r.found = r.fronts.length;
+      r.solid = r.solid || []; if (wh) {
+        var m = r.at((wh[0] + wh[1]) / 2, 0, (wh[2] + wh[3]) / 2); RP.W.near(m.x, m.z, 3, []).slice(0, RP.W.nearN).forEach(function (b) { var q = r.loc(b.x, b.z); if (!b.room && !b.off && !b.live && b.kind !== 'car' && b.y1 < wh[4] + 0.5 && q.x > wh[0] && q.x < wh[1] && q.z > wh[2] && q.z < wh[3] && !/^(street|yard|car)$/.test(b.kind)) { b.off = true; r.solid.push(b); if (RP.W.nav) RP.W.navStale = true; } });
+        r.found = r.fronts.length; return;
+      }
+      var c = r.at(0, 0, r.bbox.max.z / 2); RP.W.near(c.x, c.z, 2, []).slice(0, RP.W.nearN).forEach(function (b) { if (!b.room && !b.off && !b.live && b.hx > 6 && b.hz > 6 && b.y0 < r.fl + 1) { b.off = true; r.solid.push(b); if (b.y1 > h.h + 1) r.boxes.push(RP.W.addBox({ x: b.x, z: b.z, y0: h.h, y1: b.y1, hx: b.hx, hz: b.hz, yaw: b.yaw, mat: b.mat, kind: b.kind, room: r.id })); if (RP.W.nav) RP.W.navStale = true; } }); if (r.def.hall) hollow(r); r.found = r.fronts.length;
     } else { F.forEach(function (f) { f.L.forEach(function (t) { f.X[t[0] + 1] = t[1]; f.X[t[0] + 2] = t[2]; }); if (f.L.length) f.done(); }); r.folds = null; (r.solid || []).forEach(function (b) { b.off = false; }); r.solid = null; }
   }
   // def.hall [x0, x1, z1]: the building is a row of solid blocks and the hall runs through several of them: each is put aside and what is left of it round the hall stands in for it
@@ -462,6 +468,8 @@
   };
   var AS = {};
   X.add = function (o) { var r = X.all[o.id] = new Room(o); X.list.push(r); for (var k in o.as || {}) AS[k] = o.id + '.' + o.as[k]; return r; };
+  // a room that has no place of its own (the subway, js/rooms/subway.js) stands here from now on; if it was in somewhere else, it goes first
+  X.move = function (id, x, z, yaw) { var r = X.all[id]; if (r.st !== 'far') go(r); r.x = x; r.z = z; r.yaw = yaw; r.c = Math.cos(yaw); r.s = Math.sin(yaw); r.asked2 = false; if (r.box) places(r, r.box.points); return r; };
   X.of = function (x, z, y) { for (var i = 0; i < X.list.length; i++) if (X.list[i].st === 'in' && X.list[i].has(x, z, y)) return X.list[i]; return null; };
   // 'garage.plan' -> the point's { x, y, z, yaw, kind } in the world, or null if there is no such room or place
   function places(r, L) { r.points = {}; L.forEach(function (q) { var a = r.at(q.x, q.y, q.z); r.points[q.name] = Object.assign({}, q, { x: a.x, y: a.y, z: a.z, yaw: M.angNorm ? M.angNorm(q.yaw + r.yaw) : q.yaw + r.yaw }); }); }

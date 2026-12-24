@@ -32,7 +32,7 @@ console.log(L.length, 'shops of these kinds'); const good = [], why = {};
 // the bridges are shut: a shop past the line in the river would never have a customer (R.over in js/city/roads.js)
 const EDGE = JSON.parse('[' + fs.readFileSync(D + 'js/city/roads.js', 'utf8').match(/var EDGE = \[([\s\S]*?)\]/)[1] + ']'), over = (x, z) => { let i = 0; const n = EDGE.length - 4; while (i < n && z > EDGE[i + 2]) i += 2; const t = Math.max(0, Math.min(1, (z - EDGE[i]) / (EDGE[i + 2] - EDGE[i]))); return x - EDGE[i + 1] - (EDGE[i + 3] - EDGE[i + 1]) * t; };
 // hand-made houses that only clear their ground when you come near, so that cuts.json doesn't know them (tests/rooms-corner.js finds them: 'a hand-made house stands there'), and places where a neighbour's walls run through the back room (its 'backroom':0)
-const NEAR = [[1877.26, 4187.1], [1038.35, -947.08], [1607.5, 892.46], [-869.07, 222.67], [49.74, 1364.02], [1441.04, 3306.02], [-530.94, 2570.83]];   // (the third from the end: under the flower market's awnings, js/city/landmarks/chelsea-street.js)   // (the last: a pub's front looked glued on to a glass house)
+const NEAR = [[1877.26, 4187.1], [1038.35, -947.08], [1607.5, 892.46], [-869.07, 222.67], [49.74, 1364.02], [1441.04, 3306.02], [-530.94, 2570.83], [961.49, 4324.15]];   // (the third from the end: under the flower market's awnings, js/city/landmarks/chelsea-street.js)   // (the last: a pub's front looked glued on to a glass house)
 const no = (w) => { why[w] = (why[w] || 0) + 1; return false; };
 function fits(s) {
   const B = PACKS[s.p][5]; if (B && (s.x < B[0] || s.x > B[1] || s.z < B[2] || s.z > B[3])) return no('elsewhere');
