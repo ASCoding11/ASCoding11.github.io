@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Props vs Hunters: you can read the scores again",
+  "tags": [
+    "Props vs Hunters"
+  ],
+  "items": [
+    "Names, finds and points on the Scores panel are dark on cream, on phones and computers.",
+    "Play again stays in reach on a sideways phone, and connection messages scroll into view."
+  ],
+  "es": {
+    "Props vs Hunters: you can read the scores again": "Props vs Hunters: las puntuaciones se leen otra vez",
+    "Props vs Hunters": "Props vs Hunters",
+    "Names, finds and points on the Scores panel are dark on cream, on phones and computers.": "Los nombres, hallazgos y puntos del panel de puntuaciones se ven oscuros sobre crema, en móviles y computadoras.",
+    "Play again stays in reach on a sideways phone, and connection messages scroll into view.": "Jugar otra vez queda a mano con el móvil en horizontal, y los mensajes de conexión aparecen a la vista."
+  }
+}
