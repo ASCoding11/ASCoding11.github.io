@@ -158,8 +158,8 @@
     detail: function (k) { entry(k, -345.6, -1137.8, PI / 2 - 0.02, 14, 8, 'mwSteel'); k.at(); for (var i = 0; i < 6; i++) k.tube([[-344.9, 9, -1149 + i * 4.6], [-344.9, 41, -1149 + i * 4.6]], 0.12, 4, 'mwSteel'); for (i = 0; i < 9; i++) k.tube([[-344.9, 10 + i * 3.8, -1150], [-344.9, 10 + i * 3.8, -1125]], 0.05, 3, 'mwSteel'); }
   });
 
-  // ------------------------------------------------------------------ 53 West 53rd (2019), over the museum: black bones on the slant, three slabs shaved to points, 320 m
-  S('t53', { bay: 1.6, fh: 3.8, w: 1.5, h: 3.1, wall: '#2f3539', sp: '#3a4349', mu: '#43494d', gl: '#a9bccb', f0: 0.28, lit: 0.6 }, 'mwGlass'); S('t53B', { kind: 0, tex: 'stucco', wall: '#23272a', rough: 0.4, metal: 0.55, grit: 0.3 });
+  // ------------------------------------------------------------------ 53 West 53rd (2019), over the museum: steel-grey bones on the slant, three slabs shaved to points, 320 m
+  S('t53', { bay: 1.6, fh: 3.8, w: 1.5, h: 3.1, wall: '#2f3539', sp: '#3a4349', mu: '#43494d', gl: '#a9bccb', f0: 0.28, lit: 0.6 }, 'mwGlass'); S('t53B', { kind: 0, tex: 'stucco', wall: '#a3a9ac', rough: 0.45, metal: 0.4, grit: 0.3 }); S('t53C', { kind: 0, tex: 'stucco', wall: '#e4e4df', rough: 0.5, grit: 0.2 });
   L.add('west53_53', {
     x: 338, z: -684, near: 190, high: 60, cut: [[338.7, -685.7, 3]],
     shell: function (k) {
@@ -174,7 +174,7 @@
       });
       ground(k, A, 40);
     },
-    detail: function (k) { entry(k, 330, -652.4, 0, 6, 4.4, 't53B'); }
+    detail: function (k) { entry(k, 330, -652.4, 0, 6, 4.4, 't53B'); k.at(330, -652.4, 0); k.box(0, 2.1, 26, 4.2, 4.5, 4.95, 't53C', { plain: true, under: true }); for (var i = 0; i < 7; i++) { var x = -12.4 + i * 4.13; k.tube([[x, 0.1, 3.7], [x, 4.5, 3.7]], 0.08, 6, 't53C'); if (i < 6) k.tube([[x, 3.4, 3.7], [x + 0.6, 4.2, 3.7], [x + 2.06, 4.5, 3.7], [x + 3.53, 4.2, 3.7], [x + 4.13, 3.4, 3.7]], 0.05, 5, 't53C'); } k.at(); }
   });
 
   // ------------------------------------------------------------------ Hudson Yards. The City's model has blocks here: shapes and heights after what is published

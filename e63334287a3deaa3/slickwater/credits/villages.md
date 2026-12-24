@@ -31,3 +31,5 @@ The churches, schools, clubs, banks and shops of `villagesleftdata.js`: which bu
 - `villageironfloors.js`, the King and the Queen of Greene Street: how high the floor above the shops lies, from the public laser scan of New York of 2017 (NOAA 9306, public domain).
 
 The bodies of the listed houses (setbacks, wings, courts, heights) and the storey heights of SoHo's iron fronts were measured in the 2017 laser scan of New York (NOAA, public domain; `tools/landmarks/villages/shapes.py`, `steps.py`, `ironstoreys.py`). The colours of 421 houses, and of 453-455 and 476-478 Broome Street and seven more iron fronts, follow the air photos of the National Agriculture Imagery Program (US Department of Agriculture, public domain).
+
+110 Seventh Avenue South, the red cigar shop: its lot (24 m²) and height from the City's model; the boards, what they say and their order are ours, drawn from general knowledge and not from a photo. The words on the mosaic triangle of 1922 before it are the historic ones.

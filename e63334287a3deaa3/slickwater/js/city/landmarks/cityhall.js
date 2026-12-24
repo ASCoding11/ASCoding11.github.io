@@ -30,13 +30,13 @@
   }
   // round the head of an opening: a band w wide on the wall that faces the way (dx, dz) is walked, standing out by d
   function hood(k, x, z, yaw, y, r, w, d, s) {
-    var P = [], i, n = 8, a; for (i = 0; i <= n; i++) { a = PI - PI * i / n; P.push(Math.cos(a) * (r + w), Math.sin(a) * (r + w)); } for (i = n; i >= 0; i--) { a = PI - PI * i / n; P.push(Math.cos(a) * r, Math.sin(a) * r); }
+    var P = [], i, n = 6, a; for (i = 0; i <= n; i++) { a = PI - PI * i / n; P.push(Math.cos(a) * (r + w), Math.sin(a) * (r + w)); } for (i = n; i >= 0; i--) { a = PI - PI * i / n; P.push(Math.cos(a) * r, Math.sin(a) * r); }
     var c = Math.cos(yaw), q = Math.sin(yaw), X = x + q * d, Z = z + c * d; k.face(X, Z, X + c, Z - q, y, P, [], s, { deep: d }); return k;
   }
   // a garland under a sill's worth of wall: hangs from two knots, h2 deep
   function swag(k, x, z, yaw, y, w, h2) {
-    var c = Math.cos(yaw), q = Math.sin(yaw), P = [], i, t; for (i = 0; i <= 6; i++) { t = i / 3 - 1; P.push([x + c * t * w / 2 + q * 0.1, y - h2 * (1 - t * t), z - q * t * w / 2 + c * 0.1]); }
-    k.tube(P, [0.05, 0.08, 0.1, 0.11, 0.1, 0.08, 0.05], 5, 'chP'); [-1, 1].forEach(function (s) { var X = x + c * s * w / 2 + q * 0.07, Z = z - q * s * w / 2 + c * 0.07; k.tube([[X, y + 0.12, Z], [X, y - h2 * 0.9, Z]], [0.1, 0.05], 5, 'chP'); });
+    var c = Math.cos(yaw), q = Math.sin(yaw), P = [], i, t; for (i = 0; i <= 4; i++) { t = i / 2 - 1; P.push([x + c * t * w / 2 + q * 0.1, y - h2 * (1 - t * t), z - q * t * w / 2 + c * 0.1]); }
+    k.tube(P, [0.05, 0.095, 0.11, 0.095, 0.05], 4, 'chP'); [-1, 1].forEach(function (s) { var X = x + c * s * w / 2 + q * 0.07, Z = z - q * s * w / 2 + c * 0.07; k.tube([[X, y + 0.12, Z], [X, y - h2 * 0.9, Z]], [0.1, 0.05], 4, 'chP'); });
   }
   function pilaster(k, x, z, yaw, w, y0, y1) {
     var c = Math.cos(yaw), q = Math.sin(yaw), p = function (d) { return [x + q * d, z + c * d]; }, a = p(0.09), b = p(0.13), o = { yaw: yaw, plain: true, top: null };
@@ -87,7 +87,7 @@
       },
       wing(-27.35, 12.1, -1), wing(27.1, 11.8, 1),
       function (k) {   // small blocks under the main cornice, all along what the park sees; the clocks
-        centre(k); var i, a; for (i = 5; i < 12; i++) { var j = (i + 1) % 12, x0 = B[i * 2], z0 = B[i * 2 + 1], dx = B[j * 2] - x0, dz = B[j * 2 + 1] - z0, l = Math.hypot(dx, dz), n = Math.round(l / 0.72); dx /= l; dz /= l; for (a = 0; a < n; a++) { var d = (a + 0.5) * l / n; k.box(x0 + dx * d + dz * 0.3, z0 + dz * d - dx * 0.3, 0.26, 0.42, CO + 0.44, CO + 0.6, 'chP', { yaw: Math.atan2(dz, -dx), plain: true, top: null, under: true }); } }
+        centre(k); var i, a; for (i = 6; i < 11; i++) { var j = (i + 1) % 12, x0 = B[i * 2], z0 = B[i * 2 + 1], dx = B[j * 2] - x0, dz = B[j * 2 + 1] - z0, l = Math.hypot(dx, dz), n = Math.round(l / 0.8); dx /= l; dz /= l; for (a = 0; a < n; a++) { var d = (a + 0.5) * l / n; k.box(x0 + dx * d + dz * 0.3, z0 + dz * d - dx * 0.3, 0.26, 0.42, CO + 0.44, CO + 0.6, 'chP', { yaw: Math.atan2(dz, -dx), plain: true, top: null, under: true }); } }
         for (i = 0; i < 4; i++) {
           var t = i * PI / 2, sn = Math.sin(t), cs = Math.cos(t), m = Math.cos(AT[2]), q = Math.sin(AT[2]), lx = CX + sn * 2.35, lz = UZ + cs * 2.35; k.at(AT[0] + lx * m + lz * q, AT[1] - lx * q + lz * m, AT[2] + t);
           k.face(-0.95, 0.06, 0.95, 0.06, 24.6, k.arch(0.95, 0, 1.5, 3.9, 10), [], 'sash', {}); k.clock(0, 28.1, 0.1, 0.72, 'chP'); hood(k, 0, 0, 0, 28.5, 0.75, 0.2, 0.16, 'chP'); [-0.86, 0.86].forEach(function (p) { k.box(p, 0.08, 0.2, 0.16, 24.6, 28.5, 'chP', { plain: true }); }); rail(k, -0.72, 0.18, 0.72, 0.18, 24.5, 25.3, []);
@@ -102,10 +102,10 @@
   // where the portico's columns stand: single ones between the doors, two at each end
   var COLS = [-8.7, -7.55, -4.55, -1.52, 1.52, 4.55, 7.55, 8.7];
   // a balustrade from (x0, z0) to (x1, z1): foot rail, posts at the given places (metres from the start), small turned pillars, top rail
-  function rail(k, x0, z0, x1, z1, y0, y1, posts) {
-    var dx = x1 - x0, dz = z1 - z0, l = Math.hypot(dx, dz), yaw = Math.atan2(-dz, dx), h = y1 - y0, xm = (x0 + x1) / 2, zm = (z0 + z1) / 2, n = Math.max(1, Math.round(l / 0.3)), i, d; dx /= l; dz /= l;
+  function rail(k, x0, z0, x1, z1, y0, y1, posts, gap) {
+    var dx = x1 - x0, dz = z1 - z0, l = Math.hypot(dx, dz), yaw = Math.atan2(-dz, dx), h = y1 - y0, xm = (x0 + x1) / 2, zm = (z0 + z1) / 2, n = Math.max(1, Math.round(l / (gap || 0.36))), i, d; dx /= l; dz /= l;
     k.box(xm, zm, l, 0.3, y0, y0 + h * 0.16, 'chP', { yaw: yaw, plain: true }); k.box(xm, zm, l, 0.34, y1 - h * 0.15, y1, 'chP', { yaw: yaw, plain: true, under: true }); posts.forEach(function (p) { k.box(x0 + dx * p, z0 + dz * p, 0.62, 0.36, y0, y1 + 0.04, 'chP', { yaw: yaw, plain: true }); });
-    for (i = 0; i < n; i++) { d = (i + 0.5) * l / n; if (!posts.some(function (p) { return Math.abs(p - d) < 0.42; })) k.lathe(x0 + dx * d, z0 + dz * d, [[0.06, y0 + h * 0.16], [0.105, y0 + h * 0.36], [0.05, y1 - h * 0.15]], 5, 'chP'); }
+    for (i = 0; i < n; i++) { d = (i + 0.5) * l / n; if (!posts.some(function (p) { return Math.abs(p - d) < 0.42; })) k.lathe(x0 + dx * d, z0 + dz * d, [[0.06, y0 + h * 0.16], [0.105, y0 + h * 0.36], [0.05, y1 - h * 0.15]], 4, 'chP'); }
   }
   // one wing: pilasters in pairs at its corners, blind arches over the upper windows with a garland in each, the balustrade on top. q: which side of the house
   function wing(xm, w, q) {
@@ -116,7 +116,7 @@
       var inn = q < 0 ? x1 : x0, out = q < 0 ? x0 : x1, yi = q < 0 ? PI / 2 : -PI / 2, yo = -yi; hood(k, inn, -1.2, yi, F1 + 1.15 + 3.75 - 0.7, 0.72, 0.17, 0.1, 'chP'); hood(k, inn, -1.2, yi, F2 + 4.55, 1.0, 0.18, 0.1, 'chP'); swag(k, inn + Math.sin(yi) * 0.08, -1.2, yi, F2 + 5.15, 1.0, 0.32); [-3.9, 1.5].forEach(function (p) { pilaster(k, inn, p, yi, 0.56, F2 + 0.4, CO); });
       for (i = 0; i < 9; i++) { z = 2.2 - 1.3 - (i + 0.5) * 29.7 / 9; hood(k, out, z, yo, F1 + 1.15 + 3.75 - 0.7, 0.72, 0.17, 0.1, 'chP'); if (i % 3 === 0) pilaster(k, out, z + 1.65, yo, 0.56, F2 + 0.4, CO); }
       var X0 = x0 + 0.3, X1 = x1 - 0.3; rail(k, X0, 1.9, X1, 1.9, 15.25, TOP - 0.2, [0.1, 0.9 + b, 0.9 + 2 * b, w - 0.7]); rail(k, inn - Math.sin(yi) * 0.3, -4.6, inn - Math.sin(yi) * 0.3, 1.9, 15.25, TOP - 0.2, [0.2, 3.2]);
-      var P = []; for (i = 0; i <= 9; i++) P.push(i * 31.7 / 9); rail(k, out - Math.sin(yo) * 0.3, -29.8, out - Math.sin(yo) * 0.3, 1.9, 15.25, TOP - 0.2, P);
+      var P = []; for (i = 0; i <= 9; i++) P.push(i * 31.7 / 9); rail(k, out - Math.sin(yo) * 0.3, -29.8, out - Math.sin(yo) * 0.3, 1.9, 15.25, TOP - 0.2, P, 0.62);
     };
   }
 })();
