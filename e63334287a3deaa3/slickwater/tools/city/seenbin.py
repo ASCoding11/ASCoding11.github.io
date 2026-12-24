@@ -8,7 +8,7 @@
 # 1. From tools/looks/looks.py, which weighs the City's records against photographs from the air, and from every fixes/*.json entry without `tiers` that names
 #    a `mat` or a `form`: those win. This alone also goes to tools/looks/measured.bin, which tools/landmarks/tile.py lays over the tiles for whoever makes fronts from them.
 # 2. A building that a hand-made one stands for up close (landmarks.js, `local`) takes the colour of that one's street fronts, so that it doesn't change its colour as you walk away.
-# Both are one gzip file; for every tile with changes: int8 x, int8 z, uint32 bytes, then 5 bytes a building: its number in the tile (uint16), tint, form, flags.
+# Both are one gzip file; for every tile with changes: int8 x, int8 z, uint32 bytes, then 5 bytes a building: its number in the tile (uint16), tint, form, seed (bits 0-1 which trim, 2-3 how dark).
 import sys, os, re, glob, gzip, json, math, pickle, struct
 import numpy as np
 from scipy.spatial import cKDTree
@@ -40,7 +40,7 @@ for tx, tz in sorted(tuple(map(int, os.path.basename(f)[:-4].split('_'))) for f 
         nr = int(t['bC'][b][1]); c = t['bX'][b] / 64. + o
         nv = int(t['rC'][r0:r0 + nr, 0].sum()); X_ = np.concatenate([t['rX'][v0:v0 + nv].reshape(-1, 2) / 64. + o, W[:, :2], W[:, 2:]])
         if any(np.hypot(*(np.array(BIG[i][:2]) - c)) < BIG[i][2] for i in BT.query_ball_point(c, 60)): tops += roofs(t, b, r0, v0, i0, o)
-        v0 += int(t['rC'][r0:r0 + nr, 0].sum()); i0 += int(t['rC'][r0:r0 + nr, 1].sum()); r0 += nr; was = tuple(int(v) for v in t['bI'][b][[1, 0, 3]]); t2, f2, g2 = tint, form, fl = was
+        v0 += int(t['rC'][r0:r0 + nr, 0].sum()); i0 += int(t['rC'][r0:r0 + nr, 1].sum()); r0 += nr; was = tuple(int(v) for v in t['bI'][b][[1, 0, 2]]); t2, f2, g2 = tint, form, fl = was
         if P[0] == '-': t2, f2, g2 = old.get((tx, tz), {}).get(b, was)
         else:
             any_ = X.query_ball_point(c, .15); q = np.array(T.query_ball_point(c, 80)); sure = 0       # (whose outline is it? the point a building goes by can lie well away from its middle)
@@ -57,7 +57,7 @@ for tx, tz in sorted(tuple(map(int, os.path.basename(f)[:-4].split('_'))) for f 
                 if tint - 8 == L0[A[i]['id']]['mat'] and (l['mat'] != tint - 8 or form == 14 and l['form'] != 14):        # (the building of this record, and something new)
                     t2 = l['mat'] + 8; f2 = l['form'] if form in (1, 5, 14, 22) else form; g2 = g2 & ~15 | l['trim'] & 3 | (l['dark'] & 3) << 2
         if (t2, f2, g2) != was:
-            if V: print('%.0f,%.0f' % tuple(c), 'h %.0f' % (t['bH'][b][0] / 64.), 'form', FORMS[form], FORMS[f2], 'mat', MATS[tint - 8] if tint > 7 else tint, MATS[t2 - 8], 'flags', fl, g2)
+            if V: print('%.0f,%.0f' % tuple(c), 'h %.0f' % (t['bH'][b][0] / 64.), 'form', FORMS[form], FORMS[f2], 'mat', MATS[tint - 8] if tint > 7 else tint, MATS[t2 - 8], 'trim and dark', fl & 15, g2 & 15)
             e1 += struct.pack('<HBBB', b, t2, f2, g2); n += 1
         q = F.at(c, W, Y, wF)
         if q and q[0][6]:

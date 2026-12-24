@@ -1,6 +1,6 @@
 """assets/tex/paving.png: what the streets of Manhattan south of 59th Street are paved with, 4 m a dot, x -1536 to 2560, z -1400 to 6792.
    R  Belgian block: how far inside the edge of such a street (128 = on the edge, 8 a metre)
-   G  the asphalt's condition, 0 to 250: the City's last rating of that block, 1 to 10, times 25 (NYC Open Data 6yyb-pb25, Street Pavement Ratings)
+   G  the asphalt's condition, 0 to 250: the City's last rating of that block, 1 to 10, times 25 (NYC Open Data 6yyb-pb25, Street Pavement Ratings); the FDR Drive by eye
    B  the sidewalk, times 64, plus which way the nearest street runs (0 to 63 for half a turn from +x towards +z): 0 concrete flags, 1 bluestone here and there (the Villages, Chelsea's and Gramercy's old rows), 2 granite slabs (SoHo, Tribeca), 3 dark tinted concrete (Midtown, the Financial District)
 Fetch first: curl -G https://data.cityofnewyork.us/resource/6yyb-pb25.json --data-urlencode "$select=systemrating,inspection,the_geom"
   --data-urlencode "$where=boroughname='Manhattan' and inspection>'2023-01-01'" --data-urlencode '$order=inspection' --data-urlencode '$limit=50000' -o pave.json
@@ -64,5 +64,13 @@ walk = Image.new('L', (W, D), 0); dw = ImageDraw.Draw(walk)
 for k, p in WALK: dw.polygon(px(p), fill=k * 64)
 out = np.dstack([np.clip(128 + setts * 8, 0, 255), g, np.array(walk) + np.maximum(y - 1, 0)]).astype(np.uint8)
 if len(sys.argv) < 2: old = np.array(Image.open(os.path.join(G, 'tex', 'paving.png')).convert('RGB')); print('dots of granite block before', int((old[..., 0] > 112).sum()), 'now', int((out[..., 0] > 112).sum())); out[..., 1] = old[..., 1]; out[..., 2] = np.array(walk) + (old[..., 2] & 63)
+# the FDR Drive isn't in the City's table (it is the State's): dark, well kept asphalt on every photograph of 2024
+drive = Image.fromarray(out[..., 1]); dd = ImageDraw.Draw(drive)
+for e in R['E']:
+    if R['names'][e[2]] != 'FDR Drive' or e[3] == 3: continue
+    x, z = N[e[0]][:2]; q = [(x, z)]
+    for i in range(0, len(e[18]), 2): x += e[18][i] / 10; z += e[18][i + 1] / 10; q.append((x, z))
+    dd.line(px(q + [tuple(N[e[1]][:2])]), fill=245, width=int(math.ceil((e[5] + e[6]) / 100 + 6) / S))
+out[..., 1] = np.array(drive)
 Image.fromarray(out).save(os.path.join(G, 'tex', 'paving.png'), optimize=True)
 print('blocks', tried, 'with a rating of their own', hit, '| Belgian block, not found:', sorted(set(BLOCK) - used), '|', os.path.getsize(os.path.join(G, 'tex', 'paving.png')) // 1024, 'KB')
