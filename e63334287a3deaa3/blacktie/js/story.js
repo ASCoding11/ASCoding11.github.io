@@ -54,8 +54,8 @@
     close: function (S) {
       var clean = RP.G.mission.unseen;
       return { mid: [-160, 20, 70], results: 6, shots: [
-        { t: 9, ease: 'out', fov: [38, 41], cam: [[-99, 22, 124], [-93, 19.5, 130]], look: [[-174, 16, 90], [-177, 14, 98]],
-          on: function () { S.drive(launch(S, -176, 98, 0.1, 9), [[-177, 112], [-181, 135], [-190, 170], [-205, 225]], 11, { end: true }); },
+        { t: 9, ease: 'out', fov: [40, 42], cam: [[-101, 23, 122], [-93, 20, 130]], look: [[-176, 15, 82], [-181, 13, 88]],
+          on: function () { S.drive(launch(S, -176, 97, -0.5, 8), [[-183, 107], [-200, 114], [-222, 117], [-250, 118]], 9, { end: true }); },
           cap: [[0.7, 5, clean ? 'Radio: Nobody saw you. Nobody even looked up from the buffet.' : 'Radio: They know your face now. No matter. We have his book.']] }
       ] };
     }
@@ -170,18 +170,21 @@
           cap: [[0.5, 5, 'Radio: Find him, and let him lead you. You are on holiday. Do try to look it.']] }
       ] };
     },
-    // two endings: the case going off through the crowd, now in the agent's hand; or the door she went in by
+    // two endings: the case, now in the agent's hand, going off through the crowd; or the door she went in by
     close: function (S) {
-      var p = S.p, v = S.v, TL = RP.Tail, mine = RP.G.mission.end === 'case', all = function () { RP.G.civilians.forEach(function (c) { if (c !== RP.G.mission.tl.him && c !== RP.G.mission.tl.aud) c.away = false; }); };
-      return { mid: [14, 4, 14], results: 6, shots: [ mine ?
-        { t: 9, fov: [38, 34], me: true, sharp: [[2.4, 4.6], 0.9], cam: function (S, k, out) { var s = 1.35 * 9 * (k < 0.5 ? k : 0.5 + 0.25 * (1 - Math.pow(1 - (k - 0.5) * 2, 2))); return out.set(-13.4 + s, 3.35 + 0.25 * k, 16.1 + 0.04 * s); }, look: function (S, k, out) { var q = p.rpos || p.pos; return out.set(q.x + 0.5, q.y + 0.95 + 0.25 * M.smooth(k * 2 - 1), q.z - 0.1); },
+      var p = S.p, v = S.v, m = RP.G.mission, mine = m.end === 'case', all = function (x, z) { RP.G.civilians.forEach(function (c) { if (c !== m.tl.him && c !== m.tl.aud && Math.hypot(c.pos.x - x, c.pos.z - z) < 40) c.away = false; }); };
+      return { mid: [14, 4, 14], results: 6.5, shots: [ mine ?
+        { t: 9.5, fov: [36, 34], me: true, sharp: [[2.3, 7], 0.9],
+          cam: function (S, k, out) { var e = k < 0.4 ? k : 0.4 + 0.2 * (1 - Math.pow(1 - (k - 0.4) / 0.6, 3)); return out.set(-13.2 + 1.3 * 9.5 * e, 3.3 + 0.75 * M.smooth(k * 1.6 - 0.5), 15.95 + 0.25 * k); },
+          look: function (S, k, out) { var q = p.rpos || p.pos, e = M.smooth(k * 1.8 - 0.5); return out.set(q.x + 0.12 * (1 - e), q.y + M.lerp(0.66, 1.05, e), q.z - 0.3 * (1 - e)); },
           on: function () {
-            all(); S.at(p, -11, 17.1, PI / 2); S.walk(p, [[-4, 17.2], [6, 16.6], [16, 16.4]], 1.35, { end: false });
-            v.b = [S.civ('civf1', 2, 15.7, 0, { tint: '#ffffff' }), S.civ('civm3', 7, 18, 0, { tint: '#a9b79a' }), S.civ('civf2', 9, 15.4, 0), S.civ('civm1', -14.5, 15.4, 0, { tint: '#c9d6e8' })];
-            S.walk(v.b[0], [[-6, 15.4], [-20, 15.6]], 1.3, { end: false }); S.walk(v.b[1], [[-4, 18.3], [-20, 18]], 1.2, { end: false }); S.walk(v.b[2], [[-4, 14.9], [-20, 14.8]], 1.35, { end: false }); S.walk(v.b[3], [[-4, 15], [12, 14.8]], 1.5, { end: false });
+            all(0, 16); if (!m.tl.has) RP.Tail.carry(p, RP.Tail.caseMesh()); S.at(p, -11, 17.1, PI / 2); S.walk(p, [[-4, 17.2], [6, 16.7], [16, 16.4]], 1.3, { end: false });
+            v.b = [S.civ('civf3', 3, 15.6, 0), S.civ('civm3', 7.5, 18.1, 0), S.civ('civf2', 11, 15.2, 0), S.civ('civm1', -15, 15.2, 0)];
+            S.walk(v.b[0], [[-6, 15.3], [-20, 15.4]], 1.3, { end: false }); S.walk(v.b[1], [[-4, 18.5], [-20, 18.2]], 1.2, { end: false }); S.walk(v.b[2], [[-4, 14.6], [-20, 14.6]], 1.35, { end: false }); S.walk(v.b[3], [[-4, 14.8], [14, 14.6]], 1.55, { end: false });
           } } :
-        { t: 9, ease: 'out', fov: [38, 33], me: true, sharp: ['look', 0.7], cam: [[31.6, 4.5, 18.2], [33.2, 4.55, 16.4]], look: [[36.2, 4.4, 10.6], [36.5, 4.5, 10.6]],
-          on: function () { all(); S.at(p, 30.2, 14.3, PI / 2); S.walk(p, [[36, 13.7], [44, 13.1], [52, 14]], 1.3, { end: false }); } }
+        { t: 10, ease: 'out', fov: [38, 32], me: true, sharp: ['look', 0.7], cam: [[31.4, 4.5, 18.4], [33.3, 4.55, 16.3]], look: [[36.1, 4.4, 10.6], [36.5, 4.5, 10.6]],
+          on: function () { all(36, 14); S.at(p, 30.6, 14.2, PI / 2); S.walk(p, [[35.9, 13.6]], 1.35); v.on = 0; },
+          step: function (S, dt, t) { if (t > 2.6) S.gaze(p, t < 6.2 ? 0.95 : 0); if (t > 6.6 && !v.on) { v.on = 1; S.walk(p, [[44, 13.1], [54, 14]], 1.35, { start: true, end: false }); } } }
       ] };
     }
   });
@@ -208,14 +211,16 @@
           cap: [[0.5, 5, 'Radio: She cannot fight, but she knows every stair in this town. Take her word for it.']] }
       ] };
     },
-    // "I want to see the lights come on": the launch adrift with its bow to the town, the two of them from behind, and they do. The
-    // sun leaves the walls meanwhile (R.setAtmos puts everything back as the next mission starts)
+    // "I want to see the lights come on": the two of them in the last of the sun; then it is gone, the launch lies adrift with its
+    // bow to the town, and they do: the street lamps first, then one room after the other
     close: function (S) {
-      var v = S.v, U = RP.Open.U.uLit, g = RP.MapTex.glowU, sun = RP.R.sun.intensity, glow = g.value;
-      return { mid: [4, 6, 20], results: 9, shots: [
-        { t: 12, ease: 'both', fov: [36, 33], me: true, cam: [[9.4, 2.05, 113.6], [9, 2.5, 114.6]], look: [[6.6, 5.2, 60], [6.2, 8, 40]],
-          on: function () { v.boat = launch(S, 8.4, 107, PI + 0.06, 0.5); v.boat.film = function (c, dt) { RP.Vehicles.drive(c, dt, 0, 0, false); }; U.value = 0; g.value = 0.12 * glow; },
-          step: function (S, dt, t) { var k = M.smooth((t - 1.2) / 8.5); U.value = k; g.value = glow * (0.12 + 0.88 * M.smooth((t - 1.6) / 3)); RP.R.sun.intensity = sun * (1 - 0.8 * k); } }
+      var v = S.v, drift = function () { var n = RP.G.mission.tl.nora; if (n) { n.pos.copy(v.boat.pos); n.ppos = n.rpos = null; } };
+      return { mid: [4, 6, 20], results: 13, shots: [
+        { t: 4.6, fov: [40, 38], me: true, mid: [-35, 2, 119], dark: [0, 0.7], cam: [[-30.2, 2.15, 115.6], [-30.9, 2.05, 115.2]], look: [[-35.6, 1.35, 119.8], [-35.7, 1.4, 119.9]],
+          on: function () { v.boat = launch(S, -35, 119, PI - 0.3, 0.6); v.boat.film = function (c, dt) { RP.Vehicles.drive(c, dt, 0, 0, false); }; }, step: drift },
+        { t: 12, ease: 'both', fov: [42, 38], me: true, dark: [0.8, 0], cam: [[-37.4, 1.75, 122.7], [-37.7, 2.1, 124]], look: [[-22.6, 1.5, 90], [-23.4, 2.3, 90]],
+          on: function () { RP.Sky.evening(0.6, 0, 0.05); },
+          step: function (S, dt, t) { drift(); RP.Sky.evening(0.6 + 0.4 * M.smooth(t / 9), 1.6 * M.smooth((t - 2.6) / 7.5), 0.05 + 3 * M.smooth((t - 1.8) / 0.9)); } }
       ] };
     }
   });

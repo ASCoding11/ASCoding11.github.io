@@ -34,6 +34,7 @@
  *   S.lend(e)                  one of the mission's own people: back where they were when the film is over; S.who(body or type) finds them
  *   S.car(type, x, z, yaw, hex, y), S.drive(v, [[x, z], ...], speed), S.crew(v, type, drive), S.wheel(v) the player at its wheel
  *   S.road(x, z, seconds)      no traffic comes by there for so long
+ *   S.gaze(e, yaw)             where the player or a guard looks, from straight ahead (to the left is more)
  *   S.v                        a film's own notes
  *
  * Skip: the button, or Enter, Space, Esc or the pad's A twice (the first press only lights the button, so a stray key doesn't
@@ -112,9 +113,10 @@
     };
   };
   // the player in the driver's seat, as in play: nothing in his hands
+  SP.gaze = function (e, yaw) { e.gaze = yaw; };
   SP.wheel = function (v) {
-    var p = this.p; this.stop(p); if (p.vehicle && p.vehicle !== v) p.vehicle.driver = null; if (p.vehicle !== v) { p.vehicle = v; v.driver = p; v.had = true; v.box.see = true; RP.Player.setState(p, 'drive'); p.actor.playFull('sitIdle', { fade: 0, loop: true, hold: true }); }
-    p.speed = 0; p.cover = null; p.reload = null; p.melee = null; p.stealth = p.sprinting = p.aiming = false; p.busyT = 0; p.wheelW = 1; RP.Player.equip(p, 'fists', true); p.swap = null; RP.Vehicles.sit(p); p.ppos = p.rpos = null; p.ryaw = null;
+    var p = this.p; this.stop(p); if (p.vehicle && p.vehicle !== v) p.vehicle.driver = null; if (p.vehicle !== v) { p.vehicle = v; v.driver = p; v.had = true; v.box.see = true; RP.Player.setState(p, 'drive'); }
+    RP.Aboard.stop(p.actor); p.actor.playFull('sitIdle', { fade: 0, loop: true, hold: true }); p.speed = 0; p.cover = null; p.reload = null; p.melee = null; p.stealth = p.sprinting = p.aiming = false; p.busyT = 0; p.wheelW = 1; RP.Player.equip(p, 'fists', true); p.swap = null; RP.Vehicles.sit(p); p.ppos = p.rpos = null; p.ryaw = null;
   };
   SP.road = function (x, z, t) { RP.Traffic.keepOff(x, z, t); };
   SP.add = function (o) { R.scene.add(o); this.things.push(o); return o; };
@@ -125,7 +127,7 @@
     this.cars.forEach(function (v) { v.film = null; RP.Vehicles.remove(v); });
     this.lent.forEach(function (w) { var e = w.e; e.film = null; e.pos.set(w.x, w.y, w.z); e.yaw = w.yaw; e.ppos = e.rpos = null; e.ryaw = null; if (e.g) { e.v = 0; e.ppitch = e.proll = null; return; } e.speed = w.speed; e.state = w.state; e.talk = w.talk; e.away = w.away; e.pose = null; });
     this.things.forEach(function (o) { if (o.parent) o.parent.remove(o); }); this.out.forEach(function (e) { e._put = false; });
-    if (p && F && !F.close) { p.pos.copy(F.pos); p.yaw = F.yaw; p.speed = p.accel = p.turnRate = p.moveDir = 0; p.ppos = p.rpos = null; p.ryaw = null; }
+    if (p && F && !F.close) { p.pos.copy(F.pos); p.yaw = F.yaw; p.speed = p.accel = p.turnRate = p.moveDir = 0; p.ppos = p.rpos = null; p.ryaw = null; } if (p) p.gaze = 0;
     this.own = []; this.cars = []; this.walks = []; this.lent = []; this.things = []; this.out = [];
   };
 

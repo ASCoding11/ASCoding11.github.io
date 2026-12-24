@@ -316,7 +316,7 @@
     v.tyre = ty.water || sp < 1.5 ? 0 : M.clamp(Math.max((Math.abs(v.slip) - 0.1) * 4.5, hb && sp > 3 ? 0.85 : 0, (Math.hypot(v.kx, v.kz) - 1.8) * 0.3, thr > 0.6 && v.v > 0 && v.v < 5 && acc > 9 ? 0.5 : 0), 0, 1); v.lock = thr < -0.6 && v.v > 5 && !ty.water ? 0.6 : 0;
     v.screech = (Math.abs(v.slip) > 0.14 || v.kx * v.kx + v.kz * v.kz > 6) && sp > 6 && !ty.water && !v.flip;
     // the sea has no wall round it: out at the map's edge a current turns the bow for home and carries the boat back
-    var ed = ty.water ? W.edge(v.pos.x, v.pos.z, 30, _edge) : null, ek = ed ? ed.k : 0;
+    var ed = ty.water && !v.film ? W.edge(v.pos.x, v.pos.z, 30, _edge) : null, ek = ed ? ed.k : 0;
     if (ek > 0) {
       var outw = -(Math.sin(v.yaw) * ed.x + Math.cos(v.yaw) * ed.z), hm = M.wrap(Math.atan2(ed.x, ed.z) - v.yaw);
       if (outw > -0.6) v.yaw += (hm < 0 ? -1 : 1) * Math.min(Math.abs(hm), Math.min(1, ek * 2.2) * 1.3 * dt);
