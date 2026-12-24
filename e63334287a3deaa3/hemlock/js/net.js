@@ -281,7 +281,7 @@
     const l = roster(), r = HK.rng((Net.now() | 0) + 7), names = M.BOT_NAMES.slice().sort(() => r() - 0.5), bl = [];
     if (bots) for (let i = l.length; i < HK.MAX_PLAYERS; i++) bl.push(['bot' + i, names[i], i % M.COLORS.length, r2(HK.botSkill(r()))]);
     if (l.length + bl.length < 2) { UI.lobbyWarn('It takes at least two. Wait for someone, or fill the places with bots.'); return; }
-    const ms = { id: Math.round(Net.now()), ph: 'play', t0: Math.round(Net.now() + (T.COUNTDOWN + 1.5) * 1000), seed: (Math.random() * 1e9) | 0, ro: l.map(p => p.uid), bots: bl, win: '', pn: l.length, nw: 1 };      // (nw: this host knows the kinds of contender and the wild side: match.js)
+    const ms = { id: Math.round(Net.now()), ph: 'play', t0: Math.round(Net.now() + (T.COUNTDOWN + 1.5) * 1000), seed: (Math.random() * 1e9) | 0, ro: l.map(p => p.uid), bots: bl, win: '', pn: l.length, nw: 1, cr: 1 };      // (nw: this host knows the kinds of contender and the wild side, cr: and of the crows over whoever stays put: match.js)
     Net.lastMS = ms;
     // (np: the bots and animals of the match before go, or someone who joined since would take them for these)
     send({ ms, np: null });
@@ -337,7 +337,7 @@
     const bots = ms.bots.map(b => ({ id: b[0], name: b[1], color: M.COLORS[b[2] % M.COLORS.length], bot: true, owned: Net.isHost, skill: b[3] }));
     M.net = Net; M.mode = 'online';
     HK.clockOffset = A.offset || 0;
-    M.start({ seed: ms.seed, roster: players.concat(bots), t0: ms.t0, isHost: Net.isHost, mode: 'online', id: ms.id, level, nw: ms.nw === 1 });
+    M.start({ seed: ms.seed, roster: players.concat(bots), t0: ms.t0, isHost: Net.isHost, mode: 'online', id: ms.id, level, nw: ms.nw === 1, cr: ms.cr === 1 });
     for (const c of M.chars) if (!c.owned) c.net = { snaps: [], last: 0 };
     npSent = {}; claims = []; lastSend = 0;
     HK.Game.enter();
@@ -352,6 +352,7 @@
     for (const b of list(m.bots)) if (Array.isArray(b) && /^bot\d{1,2}$/.test(b[0]) && !ids[b[0]] && ro.length + bots.length < HK.MAX_PLAYERS) { ids[b[0]] = 1; bots.push([b[0], cleanName(b[1]), Math.abs(b[2] | 0), HK.clamp(+b[3] || 0, 0, 1)]); }
     const o = { id, ph: m.ph, t0, seed: seed | 0, ro, bots, win: typeof m.win === 'string' ? m.win.slice(0, 64) : '' };
     if (m.nw === 1) o.nw = 1;
+    if (m.cr === 1) o.cr = 1;
     if (+m.tk > 0 && +m.tk < Net.now() + 5000) o.tk = +m.tk;
     if (+m.pn >= 1 && +m.pn <= HK.MAX_PLAYERS) o.pn = m.pn | 0;
     if (+m.hu > 0 && +m.hu < 1200) o.hu = +m.hu;
@@ -474,7 +475,7 @@
         if (noteLag(o.lag, o.ts, Net.now())) { c.net.snaps.push({ t: o.ts, x: at(v.x, 400), y: at(f[0], 200), z: at(v.z, 400), h: +v.h || 0, p: f[1] }); if (c.net.snaps.length > 40) c.net.snaps.shift(); }
         c.net.src = o; c.net.np = false;
         applyState(c, f);
-        c.fogOK = f[19] === FOG_OK;
+        c.fogOK = f[19] === FOG_OK; c.crowOK = f[20] === CROW_OK;
       }
     }
     // the host's bots and animals (only the host's; and nothing stamped before the match was called, which is the last
@@ -543,7 +544,7 @@
     }
     c.drawK = f[13] / 100; c.arrowsN = f[14]; c.kills = f[15]; c.carry = f[17] | 0;
   }
-  const FOG_OK = 1;
+  const FOG_OK = 1, CROW_OK = 1;      // (what this page can show its player: the hurried fog, and the host's word about crows, "cw")
   function encState(c) {
     const a = c.act;
     const flags = (c.crouch ? 1 : 0) | (c.sprinting ? 2 : 0) | (c.grounded ? 4 : 0) | (c.swimming ? 8 : 0) | (c.sleeping ? 16 : 0) | (!c.alive ? 32 : 0) | (c.aiming ? 64 : 0) | (c.hasPack ? 128 : 0) | (c.climb ? 256 : 0) | (!c.alive && c.lieSide < 0 ? 512 : 0) | (!c.alive && c.pf ? c.pf.bits : 0);
@@ -615,6 +616,7 @@
       case 'res': {
         if (early || !speaksFor(from, e[4]) || !numeric(e, 6, 11)) break;
         const att = M.byId(e[2]), tgt = M.byId(e[4]), out = e[5], key = e[3] + ':' + e[4];
+        if (out !== 'none') C.fought(tgt, e[2]);
         if (att && att.owned) {
           const pred = att.pending && att.pending[key];
           if (pred !== out) showOutcome(out, e[6], e[7], e[8], e[9], e[10], e[11]);
@@ -638,6 +640,8 @@
         }
         break;
       }
+      // the host: crows over somebody who has stayed too long in one place (match.js); each page says it to its own player
+      case 'cw': if (!early && hosting(from) && M.me && e[2] === M.me.id && M.me.alive && M.phase === 'play') M.crowsOver(); break;
       case 'die': { const c = M.byId(e[2]); if (!early && c && c.isChar && !c.owned && speaksFor(from, e[2])) M.announceDeath(e[2], e[3], String(e[4] || ''), String(e[5] || '')); break; }
       case 'dr': {
         // (a thing we know, somewhere, and not more of them than there could be)
@@ -767,7 +771,7 @@
     if (pnow - lastSend >= iv || evDirty) {
       go = true; lastSend = pnow;
       patch.ts = Math.round(now);
-      if (me) { patch.x = r2(me.pos.x); patch.z = r2(me.pos.z); patch.h = r3(me.yaw); patch.st = encState(me) + ',' + Net.matchId + ',' + FOG_OK; Net.sentSeq = me.act.seq; Net.sentYaw = me.yaw; }
+      if (me) { patch.x = r2(me.pos.x); patch.z = r2(me.pos.z); patch.h = r3(me.yaw); patch.st = encState(me) + ',' + Net.matchId + ',' + FOG_OK + ',' + CROW_OK; Net.sentSeq = me.act.seq; Net.sentYaw = me.yaw; }
       if (evDirty) { patch.ev = JSON.stringify(evOut.map(o => [o.s].concat(o.e))); evDirty = false; }
     }
     // host: bots and animals, the ones near a person often, the rest now and then

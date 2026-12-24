@@ -44,7 +44,7 @@
   // Each match its own: what kind of contender each bot is, and which side of the forest is the wild one. Worked out from
   // the seed, the same on every page, when the page that runs the match knows about it (nw; online it says so in the match
   // state, net.js: an older host plays neither, and then nothing is said about them).
-  //   kinds  lurker: waits in bushes; hunter: after people by day, up a tree by night; keeper: makes for every supply crate
+  //   kinds  lurker: waits in bushes; hunter: after people by day, keeps to itself by night; keeper: makes for every supply crate
   //          and stays by it; wader: keeps to the water. What each does is in ai.js (KIND), what is said of it in ui.js.
   //   wild   an angle (atan2(x, z)): most dangers break out on that side of the ring the fog is closing to, and the
   //          supply crates land there (arena.js: choose). The other side is quieter, and poorer.
@@ -97,11 +97,11 @@
     for (let i = f.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), t = f[i]; f[i] = f[j]; f[j] = t; }
     M.toxic = {}; M.toxic[f[0]] = 2; M.toxic[f[1]] = 2; M.toxic[f[2]] = 1;
     M.zones = buildZones(o.seed); M.hurryAt = null;
-    ownWays(o);
+    ownWays(o); M.crows = !!o.cr;
     M.level = HK.LEVELS[o.level] ? o.level : HK.levelOf(o.roster.filter(p => p.bot).map(p => p.skill));
     Items.genLoot(o.seed);
     HK.FX.clear(); C.arrows.length = 0;
-    HK.Arena.reset(o.seed);
+    HK.Arena.reset(o.seed, !!o.cr);
     // who stands on which starting stone: shuffled the same way for everyone
     const order = W.marks.map((m, i) => i), rs = HK.rng(o.seed + 3);
     for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rs() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
@@ -110,6 +110,7 @@
     HK.Fauna.clear(HK.Game.scene);
     o.roster.forEach((p, i) => {
       const c = new HK.Char(p.id, { name: p.name, color: p.color, bot: p.bot, owned: p.owned, local: p.local, look: p.look });
+      if (p.bot && M.kindOf[p.id]) HK.Body.sign(c.look, M.kindOf[p.id]);
       if (HK.Locker) HK.Locker.dress(c, p);          // (locker.js: only how they look)
       const m = W.marks[order[i % order.length]];
       c.reset(m.x, m.y, m.z, m.yaw);
@@ -268,6 +269,42 @@
     if (M.net && M.isHost) M.net.matchState();
   };
 
+  // Staying in one place gives you away. A person who has not been more than STAY metres from where they were for the
+  // level's "call" seconds (HK.LEVELS; asleep it counts half) has crows calling over them, and the nearest few bots free to
+  // go come and look. They are told twenty seconds before, and only when there is somebody who could come. Ten metres on, it
+  // starts again: hiding is fine, for as long as you move from place to place. So does a fight: any blow between them and
+  // another contender, landed or stopped (C.fought in combat.js), an animal's bite, or a bot that has set about them.
+  // Only the host counts, for everybody: it alone knows what the bots are at. A guest is told by it ("cw", net.js), and
+  // only a guest whose page can say the warning (c.crowOK) has anybody sent.
+  // c.called: the bots on their way. c.freed: until when each of them needn't leave this person be (ai.js: letBe), which
+  // lasts twenty seconds past the call and past each blow, or the first blow would send them home again.
+  const STAY = 10, FREED = 20000;
+  M.crowsOver = c => { HK.Sfx.play('caw'); HK.emit('msg', HK.t('Crows are gathering over you. Move on, or someone will come.'), 'bad', 7); };
+  const canGo = (b, c) => b.isBot && b.alive && b.present && b.ai && b.hp > 45 && !b.sleeping && !b.climb && !b.onPlat && !/^(hide|tree|perch|down|flee)$/.test(b.ai.state) &&
+    (b.ai.state !== 'fight' || b.ai.target === c) && b.belt.some(q => q && HK.ITEMS[q.type].kind === 'weapon' && HK.ITEMS[q.type].rank >= 2);
+  function crows(chars) {
+    const [at, few] = HK.LEVELS[M.level].call, now = HK.now();
+    for (const c of chars) if (!c.isBot) {
+      const s = c.stay;
+      if (!M.isHost || !c.alive || !c.present || !(c.isLocal || c.crowOK)) { c.stay = c.called = c.freed = null; continue; }
+      const blow = now - c.foughtT < 6000, on = blow || chars.some(b => b.isBot && b.alive && b.present && b.ai && b.ai.state === 'fight' && b.ai.target === c);
+      if (c.freed) for (const id in c.freed) if (blow && now < c.freed[id]) c.freed[id] = Math.max(c.freed[id], c.foughtT + FREED);
+      if (!s || on || Math.hypot(c.pos.x - s.x, c.pos.z - s.z) > STAY) { c.stay = { x: c.pos.x, z: c.pos.z, t: 0, told: false }; c.called = null; continue; }
+      s.t += c.sleeping ? 0.25 : 0.5;
+      if (s.t < at - 20 || (s.told && s.t < at)) continue;
+      const free = !s.told || !c.called || M.stepN % 480 === 15 ? chars.filter(b => canGo(b, c)) : null;
+      if (!s.told) {
+        // (nobody to send: no crows, and no warning, until there is somebody; and then the twenty seconds from there)
+        if (!free.length) { s.t = at - 20; continue; }
+        s.told = true;
+        if (c.isLocal) M.crowsOver(); else M.netEvent(['cw', c.id]);
+        continue;
+      }
+      if (free) c.called = free.sort((p, q) => Math.hypot(p.pos.x - c.pos.x, p.pos.z - c.pos.z) - Math.hypot(q.pos.x - c.pos.x, q.pos.z - c.pos.z)).slice(0, few).map(b => b.id);
+      for (const id of c.called) (c.freed || (c.freed = {}))[id] = now + FREED;
+    }
+  }
+
   // ------------------------------------------------------------------ one simulation step
   const _n = new THREE.Vector3();
   M.step = function (dt) {
@@ -357,6 +394,12 @@
           M.mine.slept = (M.mine.slept || 0) + 0.5;
           if (c.aloneT > 45 && !M.mine.toldNap) { M.mine.toldNap = true; HK.emit('msg', HK.t('The longer you sleep unseen, the less it heals you.')); }
         }
+      }
+      if (M.stepN % 30 === 15 && M.phase === 'play' && M.crows) crows(chars);
+      // the first boar to square up to the local player: what it does, and that it stops (ai.js, on a host's page that knows)
+      if (M.stepN % 15 === 4 && M.crows && M.me && M.me.alive && !M.me.sleeping && M.mine && !M.mine.toldBoar) for (const a of M.animals) if (a.alive && a.kind === 'boar') {
+        const dx = M.me.pos.x - a.pos.x, dz = M.me.pos.z - a.pos.z;
+        if (Math.hypot(dx, dz) < 14 && (M.isHost ? a.ai.target === M.me && a.ai.state !== 'roam' : Math.hypot(dx, dz) < 9 && Math.abs(HK.angDiff(Math.atan2(dx, dz), a.yaw)) < 0.25)) { M.mine.toldBoar = true; HK.emit('msg', HK.t('A boar! Step aside when it charges. Leave it alone and it gives up.'), 'bad', 6); break; }
       }
       // who the local player has met: near enough to make out, in plain sight and in front of them
       if (M.stepN % 30 === 7 && M.me && M.me.alive && !M.me.sleeping && t > 20) for (const c of chars) if (c.isBot && c.alive && !c.concealed) {
