@@ -1,7 +1,7 @@
 /*
  * Whoever stands between the camera and you turns see-through, so that a crowd never hides you: people only (trees and thin things do it on their own:
  * js/city/pool.js, RP.NEAR_FADE_GLSL). The card works it out for each person from where their head and feet are: closer than a metre to the camera they
- * are gone altogether; between camera and player they thin out. Somebody lying on the ground is in nobody's way.
+ * are gone altogether; between camera and player they thin out, over most of a metre to each side, so that nobody flickers when the view swings. Somebody lying on the ground is in nobody's way.
  *
  *   RP.Through.on(material, crowd)   a person's material, after its own onBeforeCompile is set; crowd: the place comes from the batch (js/crowd.js)
  *   RP.Through.view(at)              js/camera.js, each frame with the camera behind you. at: what must stay in sight (your chest), null: nothing does (in
@@ -17,9 +17,9 @@
     'float seenAt(vec3 feet, vec3 head) {',
     '  vec3 c = cameraPosition; vec2 at = mix(feet.xz, head.xz, 0.6) - c.xz; float d = length(at), top = head.y + 0.22;',
     '  float me = 1.0 - smoothstep(0.25, 0.4, distance(feet.xz, uThrough.xz));',                                                     // (that is the player: only a camera pushed right up to them)
-    '  float near = mix(1.0, smoothstep(mix(0.55, 0.40, me), mix(1.10, 0.66, me), d), 1.0 - smoothstep(0.25, 0.7, c.y - top));',
+    '  float near = mix(1.0, smoothstep(mix(0.50, 0.40, me), mix(1.45, 0.66, me), d), 1.0 - smoothstep(0.25, 0.7, c.y - top));',
     '  vec2 way = uThrough.xz - c.xz; float l = max(length(way), 0.01), t = dot(at, way) / l, off = abs(at.x * way.y - at.y * way.x) / l, y = mix(c.y, uThrough.y, clamp(t / l, 0.0, 1.0));',
-    '  float mid = smoothstep(0.0, 0.3, t) * (1.0 - smoothstep(l - 0.95, l - 0.6, t)) * (1.0 - smoothstep(0.26, 0.6, off)) * (1.0 - smoothstep(0.0, 0.3, y - top)) * step(feet.y - 0.3, y);',
+    '  float mid = smoothstep(-0.1, 0.6, t) * (1.0 - smoothstep(l - 1.5, l - 0.5, t)) * (1.0 - smoothstep(0.12, 0.98, off)) * (1.0 - smoothstep(0.0, 0.3, y - top)) * step(feet.y - 0.3, y);',
     '  return mix(1.0, min(near, 1.0 - 0.7 * mid), uThrough.w);',
     '}'].join('\n') + '\n';
   // (a dithered hole pattern, as everywhere else in the game: nothing has to be sorted, and shadows stay whole)
@@ -44,8 +44,8 @@
   H.seen = function (f, h) {
     var u = U.value, c = RP.R.camera.position; if (!u.w) return 1;
     var ax = f.x * 0.4 + h.x * 0.6 - c.x, az = f.z * 0.4 + h.z * 0.6 - c.z, d = Math.hypot(ax, az), top = h.y + 0.22, me = 1 - step(0.25, 0.4, Math.hypot(f.x - u.x, f.z - u.z));
-    var near = 1 - (1 - step(0.55 - 0.15 * me, 1.1 - 0.44 * me, d)) * (1 - step(0.25, 0.7, c.y - top)), wx = u.x - c.x, wz = u.z - c.z, l = Math.max(0.01, Math.hypot(wx, wz)), t = (ax * wx + az * wz) / l, off = Math.abs(ax * wz - az * wx) / l, k = Math.max(0, Math.min(1, t / l)), y = c.y + (u.y - c.y) * k;
-    return Math.min(near, 1 - 0.7 * (y >= f.y - 0.3 ? step(0, 0.3, t) * (1 - step(l - 0.95, l - 0.6, t)) * (1 - step(0.26, 0.6, off)) * (1 - step(0, 0.3, y - top)) : 0));
+    var near = 1 - (1 - step(0.5 - 0.1 * me, 1.45 - 0.79 * me, d)) * (1 - step(0.25, 0.7, c.y - top)), wx = u.x - c.x, wz = u.z - c.z, l = Math.max(0.01, Math.hypot(wx, wz)), t = (ax * wx + az * wz) / l, off = Math.abs(ax * wz - az * wx) / l, k = Math.max(0, Math.min(1, t / l)), y = c.y + (u.y - c.y) * k;
+    return Math.min(near, 1 - 0.7 * (y >= f.y - 0.3 ? step(-0.1, 0.6, t) * (1 - step(l - 1.5, l - 0.5, t)) * (1 - step(0.12, 0.98, off)) * (1 - step(0, 0.3, y - top)) : 0));
   };
   var _h = new T.Vector3();
   H.hold = function (a) {

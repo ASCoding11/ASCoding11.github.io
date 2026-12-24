@@ -610,7 +610,7 @@ r5604|w|3|Water and electricity headquarters|Sede del agua y la electricidad||||
 r5628|h|3|Wood's Mercantile Buildings|||||
 r5642|h|3|Grosvenor Building|||||
 r5643|w|2|395 Broadway|||||
-r5662|g|1|Engine 31's firehouse|Bomberos, Engine 31|A castle on the Loire, for three fire engines.|Un castillo del Loira para tres carros de bomberos.||
+r5662|g|1|Engine 31's firehouse|Bomberos, Engine 31|A castle on the Loire, for three fire engines.|Un castillo del Loira para tres camiones de bomberos.||
 r5734|h|3|Mandarin Plaza|||||
 r5737|h|2|366 Broadway|||||
 r5743|w|2|Ahrens Building||Colored brick, clay and metal on a limestone base.|Ladrillos de colores, barro y metal sobre piedra caliza.||
