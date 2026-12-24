@@ -11,9 +11,8 @@ page says only what is half done, what is left and how the pieces were put toget
   chelsea, streets, lowereast, downtown, landmarks, villages, light, life, action, rooms, parks, sound. Only the lead
   merges them. Each one's share is in `tools/letters.txt` (sent 24 December,
   16:40 UTC). Other `claude/gb-*` branches are from the first version: ignore them.
-- Pushed on part branches and **not merged into the lead branch yet** (seen 17:15 UTC, more may follow): cars, chelsea,
-  downtown, landmarks, lowereast, parks, people, rooms, screens, streets, yards.
-  `git rev-list --count claude/peaceful-cori-5rai6h..origin/claude/gb-<part>` counts them.
+- The part branches hold commits that are **not merged into the lead branch yet**. This lists them, with how many each has:
+  `for b in $(git branch -r | grep -oE 'origin/claude/gb-(action|cars|chelsea|downtown|eastside|landmarks|life|light|lowereast|mideast|parks|people|rooms|screens|shops|sound|story|streets|timessquare|villages|yards)$'); do echo "$(git rev-list --count origin/claude/peaceful-cori-5rai6h..$b) $b"; done`
 - Nothing is live for players. The preview opens only from the admin page.
 
 ## Half done: Houston Street over the FDR Drive
@@ -67,8 +66,9 @@ Tests: `node tests/traffic-check.js 2880,3360`, cars-lanes, fdr-check, joints, a
 
 ## Decided, not yet passed on
 
-- 220 and 381 Park Avenue South and 81 Irving Place: East Side drops its three lines in `js/city/landmarks/eastsidelofts.js`,
-  Chelsea builds the whole houses (now one front stands .3 m before the other).
+- 220 and 381 Park Avenue South and 81 Irving Place: **leave both sides as they are for now.** Chelsea's pieces there are only
+  fronts laid over East Side's buildings (`js/city/landmarks/eastsidelofts.js`), and East Side saw them look right together. Its
+  three lines may go only once Chelsea draws the whole houses; before that nothing would stand behind the fronts.
 - Cars: the two places where cars drove through the drive's walls are mended (f769da1c2); the check counts none.
 - Rooms: blue sky shows above the brick wall in the Monarch's backstage passage. Screens: on a phone held sideways the police
   alert overlaps the goal box by 6 px.
@@ -79,7 +79,8 @@ Tests: `node tests/traffic-check.js 2880,3360`, cars-lanes, fdr-check, joints, a
 2. Houston Street's overpass (above).
 3. Photo check of fronts by address: `tools/photos/byaddress.py` puts 1,866 buildings beside a street photograph. Take in the
    parts' corrections, then `tools/city/fixes.py`, `node tools/city/over.js`, `tools/landmarks/near.js`,
-   `tools/city/seenbin.py`, and raise `LOOKS` in `js/city/city.js`. `checked.txt` is still empty.
+   `tools/city/seenbin.py`, and raise `LOOKS` in `js/city/city.js`. What was judged
+   so far is in `tools/photos/checked.txt` on the branches of East Side (271 houses), Villages (144) and Midtown East (127).
 4. Speed. Over budget on Medium (900,000 triangles, 300 calls): Times Square, Mulberry and Orchard Street at 20:00, Union Square,
    Tenth Avenue's seats, Washington Square, City Hall Park, Grand Central. On Low: about (1330,4600), Orchard, Mott at Canal.
    Ideas: skip empty roof meshes, one mesh for all near walls and one for all near roofs (about 46 calls), leave out bridges that
@@ -104,6 +105,18 @@ Tests: `node tests/traffic-check.js 2880,3360`, cars-lanes, fdr-check, joints, a
   (704c4b3b0, 555,938): merge that one first, then test again.
 - `tools/landmarks/lowereastwhere.py` (Lower East Side's branch) lists street photos by the place they were taken from; useful for
   houses `byaddress.py` has no photograph of.
+- People: at night in Times Square white crossings and pale shop fronts still burn out to white beside headlights and shop windows
+  (`js/night.js` adds the moving lights without a limit).
+- Villages: painted red walls are redder now in the shared `V.WALLS`, so the Lower East Side's houses that use that kit change too:
+  look at them once. About 20 houses it saw but did not mend are listed in `tools/landmarks/villages/README.md` on its branch.
+- Midtown East and East Side: `byaddress.py` writes "city" under many houses that a landmark draws, and an entry in
+  `tools/city/fixes/` does nothing for such a house (269 of East Side's 271). Check who draws a house before correcting it, and
+  whether corrections already put there took effect.
+- Midtown East: the walk over the Brooklyn Bridge in `landmarks-check` fails now and then by chance: run it again first.
+- East Side: 425 Fifth, 10 East 40th and 275 Madison are still wrong; they are in Midtown East's files (`mideast-towers`).
+- Story: City Patrol can't arrest a player in the garbage truck (`arrest()` in `js/police.js` measures from the vehicle's middle).
+- Streets: its branch mends open water along Fulton Street beside the Memorial, which the lead branch still has. It already raises
+  `roads.js` to 34, `WORK` to 22, `paint.json` to 35 and `paving.png` to 6.
 - Yards: the new ball field at East 15th Street has no floodlights, and its clay is buff where the real one is orange.
 
 ## Not tested on this state
