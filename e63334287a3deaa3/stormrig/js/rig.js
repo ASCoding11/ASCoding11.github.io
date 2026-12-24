@@ -117,13 +117,23 @@
     return Rig.protos[name] = P;
   };
 
+  // Some plates of a rig by themselves (what lies on the bench, what Kit carries): a geometry with only those in it, made once and kept. Without it a
+  // helmet on a shelf would cost as much to draw as the whole suit
+  Rig.cut = function (P, names) {
+    var key = names.slice().sort().join(' '), all = P.cuts || (P.cuts = {}); if (all[key]) return all[key];
+    var s = P.both || P.lods[0], n0 = P.both ? s.n0 : s.index.count, m = s.attributes._mat, ix = s.index, want = {}, map = new Int32Array(m.count).fill(-1), I = [], V = [], m0 = -1, i, j, v, k, g = new T.BufferGeometry(); names.forEach(function (n) { want[P.index[n]] = 1; });
+    for (i = 0; i < ix.count; i += 3) { if (i === n0) m0 = I.length; if (!want[m.getW(ix.getX(i))]) continue; for (j = 0; j < 3; j++) { v = ix.getX(i + j); if (map[v] < 0) { map[v] = V.length; V.push(v); } I.push(map[v]); } } if (m0 < 0) m0 = I.length;
+    for (k in s.attributes) { var a = flat(s.attributes[k]), w = a.itemSize, x = new a.array.constructor(V.length * w); for (i = 0; i < V.length; i++) for (j = 0; j < w; j++) x[i * w + j] = a.array[V[i] * w + j]; g.setAttribute(k, new T.BufferAttribute(x, w, a.normalized)); }
+    g.setIndex(new T.BufferAttribute(V.length > 65535 ? new Uint32Array(I) : new Uint16Array(I), 1)); g.boundingSphere = s.boundingSphere; g.n0 = m0; g.n1 = I.length - m0; g.userData.keep = true; return all[key] = g;
+  };
+
   // ---------------------------------------------------------------- one rig in the world
   var dummy = new T.Bone(), I4 = new M4(), mA = new M4(), mB = new M4(), vA = new V3(), qA = new Q4(), one = new V3(1, 1, 1);
   Rig.make = function (P, mat, o) {
     o = o || {}; var n = P.plates.length, bones = []; for (var i = 0; i < n; i++) bones.push(dummy);
     var sk = new T.Skeleton(bones, bones.map(function () { return I4; })); sk.update = function () { if (sk.boneTexture) sk.boneTexture.needsUpdate = true; }; // plates write the matrices themselves
     var mk = function (g) { var m = new T.SkinnedMesh(g, mat); m.bindMode = 'detached'; m.bind(sk, I4); m.frustumCulled = false; m.castShadow = true; m.receiveShadow = true; m.customDepthMaterial = Rig.depth || (Rig.depth = Rig.depthMaterial()); return m; };
-    var R = { proto: P, mat: mat, u: mat.userData.u, skeleton: sk, meshes: P.lods.map(mk), group: new T.Group(), plates: [], by: {} }, B = P.both; if (B) { R.meshes[0].geometry = B; R.meshes[0].onBeforeRender = function () { B.setDrawRange(0, B.n0); }; R.meshes[0].onBeforeShadow = function () { B.setDrawRange(B.n0, B.n1); }; }
+    var R = { proto: P, mat: mat, u: mat.userData.u, skeleton: sk, meshes: (o.only ? [Rig.cut(P, o.only)] : P.lods).map(mk), group: new T.Group(), plates: [], by: {} }, B = o.only ? Rig.cut(P, o.only) : P.both; if (B && B.n1) { R.meshes[0].geometry = B; R.meshes[0].onBeforeRender = function () { B.setDrawRange(0, B.n0); }; R.meshes[0].onBeforeShadow = function () { B.setDrawRange(B.n0, B.n1); }; }
     R.meshes.forEach(function (m, i) { m.visible = i === 0; R.group.add(m); });
     P.plates.forEach(function (p, i) { var q = { i: i, def: p, joint: p.joint, on: true, pos: new V3(), rot: new Q4(), turn: 0, slide: 0, scale: 1, free: null, m: new M4() }; R.plates.push(q); R.by[p.name] = q; });
     R.lod = function (k) { R.meshes.forEach(function (m, i) { m.visible = i === k; }); };

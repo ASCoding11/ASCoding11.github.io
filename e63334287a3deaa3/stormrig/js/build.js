@@ -33,7 +33,7 @@
   };
   // some of a rig's plates lying on a bench: built once, moved as one thing
   B.piece = function (name, plates, scale) {
-    var P = SR.Rig.protos[name], mat = SR.Suit.material(name, { livery: SR.save.livery }), r = SR.Rig.make(P, mat), c = new V3(), n = 0, g = new T.Group(); r.plates.forEach(function (p) { p.on = plates.indexOf(p.def.name) >= 0; if (p.on) { c.add(midOf(p.def)); n++; } }); c.divideScalar(n || 1); r.lod(0); r.update(null); r.group.position.copy(c).negate(); g.add(r.group); if (scale) g.scale.setScalar(scale); g.rig = r; g.mat = mat; g.mid = c; g.dispose = function () { if (g.parent) g.parent.remove(g); r.dispose(); mat.dispose(); }; return g;
+    var P = SR.Rig.protos[name], mat = SR.Suit.material(name, { livery: SR.save.livery }), r = SR.Rig.make(P, mat, { only: plates }), c = new V3(), n = 0, g = new T.Group(); r.plates.forEach(function (p) { p.on = plates.indexOf(p.def.name) >= 0; if (p.on) { c.add(midOf(p.def)); n++; } }); c.divideScalar(n || 1); r.lod(0); r.update(null); r.group.position.copy(c).negate(); g.add(r.group); if (scale) g.scale.setScalar(scale); g.rig = r; g.mat = mat; g.mid = c; g.dispose = function () { if (g.parent) g.parent.remove(g); r.dispose(); mat.dispose(); }; return g;
   };
 
   // ---------------------------------------------------------------- the jobs

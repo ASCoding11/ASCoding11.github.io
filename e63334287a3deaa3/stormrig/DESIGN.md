@@ -38,11 +38,13 @@ targets), the **Big Light** (the chest lens at full power: a huge beam), a punch
 
 ## Chapters
 
-1. **Wheal Sorrow.** On foot. Wake at the bench where the Wreckers make you mend their Storm Engine. Four parts to steal
-   (boiler plate, winch, diving helmet, pressure bottle) past guards with lamps; light is what gives you away. Between
-   thefts, an **inspection**: shut the crawl and be back at the bench looking busy, or the plate has to be stolen again. Each part is fitted by hand: hammer, weld, plumb, boil.
-   Being seen is never death: you are marched back to the bench.
-2. **Boiling Point.** The Kettle wakes. Break out, free the prisoners, hold the lift while they go up, fight the
+1. **Wheal Sorrow.** On foot. Wake at the bench where the Wreckers make you mend their Storm Engine, talk into the pipe, chalk up the plan.
+   Four parts in three thefts, past guards with lamps; light is what gives you away: a boiler plate (one room, two stokers, a dark gap), a winch
+   (across the lit haulage way), then helmet and pressure bottle in one go. After the first an **inspection**: shut the crawl and be back at the bench
+   looking busy, or the plate has to be stolen again. Each part is fitted by hand: hammer, weld, bolt, boil. The bottle is missed: a bell, and three men
+   run after you to the drain. Then they prise the gate up while you bolt the helmet on and get the steam up. Being seen is never death: you are marched
+   back to the bench. There is no end card: the chapter ends with the whistle and goes straight on into the next.
+2. **Boiling Point.** The Kettle wakes, and walks (its name on the picture comes when it has gone through the gate). Break out, free the prisoners, hold the lift while they go up, fight the
    **Hermit** (a crane-crab living in a shipping container), then the sea comes in: one shot of steam up the shaft into the
    storm. Lightning finds the rig, and the rig drinks it.
 3. **The Penny Light.** Home. Build Kittiwake (press the shell, wind the coil, seat the lens), the long suit-up, then learn
@@ -99,6 +101,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Out of the sea people are wet**: `a.soak(0..1)` darkens cloth and hair and makes them and the skin shine; rain only adds the shine by itself.
 * A rig is one skinned mesh whose "bones" are its **plates** (`SR.Rig`): every plate follows a body joint, and can be moved by
   itself (suit-up, shutters, vanes, forks, pods, damage) without another draw call.
+  Plates that are off still go through the card as squashed triangles, so a piece of a suit on its own (`SR.Build.piece`: the helmet on the shelf, on Kit's back, on
+  the bench) is cut out of the rig first (`Rig.cut`: 8,400 triangles instead of 78,500).
 * Quality: `low`, `medium`, `high` (`SR.QUALITY`); `../autores.js` handles slow frames on top.
 * Saves: `localStorage` `stormrig:save` `{ v:1, ch, done:{ chapter: { t } }, best:{ open, paint, patrol }, livery, cpc, cp }` (`cpc`/`cp`: the
   chapter and save point to carry on from), settings in `stormrig:settings`, the preview flag in `stormrig:preview`.
@@ -284,7 +288,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   * **Shoals of lanterns** (`SR.Foes.shoal`, `K.shoal`): eight to twelve with one mind. They ring you at forty metres, draw together and glow for a second,
     all spit at once, and sweep past. One by one they are too many; sprats, a heavy blast while they glow, the Big Light or caught lightning (it leaps from
     lamp to lamp, `leap` in bird.js) take the lot. Under four left, they are ordinary lanterns again.
-  Measured with the test player: the square 19 to 32 s with everything, not won after 70 s with the left button alone; three gunboats 20 s and 32 s.
+  Measured with the test player: the square 23 to 32 s with everything, not won after 70 s with the left button alone; three gunboats 20 s and 32 s.
 * **A lesson only counts what it teaches.** The black buoys of chapter 3 are iron: bolts ring their bells, a heavy blast or sprats sink them, and the sprats' lesson
   ends when sprats have been sent.
 * **The first fight in the mine comes in three lots** (`wakes` in boil.js), so that there is somebody left to try each blow on: three who run at you, one with a door, and then
@@ -349,8 +353,14 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Light is what gives you away** on foot (`P.lit`, 0 to 1). In the darkest corners a faint cold light shows Kit to the player only.
 * **Crouching is always the better way** (guard.js): seen from half as far, and across a room a man needs a good two seconds to be sure and half a second
   more to believe it. Nobody is grabbed before they could have known. Kit drops the part when caught, and it lies there: the way already done is not lost.
-  Measured with a test player that follows the lamps (below) blindly, 10 starts of the second theft: crouched 7 home, walking 2, and crouched while stopping
-  for whoever is looking 9 of 9 unseen.
+  Measured on Normal with a test player that waits while a lamp points its way: 14 of 15 first thefts home (22 to 38 s), 13 of 13 second ones (76 to
+  106 s) and 13 of 13 third ones (46 to 71 s, the run included). Crouching along blindly 6, 8 and 5 of 10. Walking upright: none.
+* **The men on their rounds** (`begin` of chapter 1 in mine.js; `Gd.sight` in guard.js) each have a route with waits, a lamp or none, and their own eyes: `sight`
+  (how far), `sure` (seconds from nothing to certain), `sway` (how far they look round while they stand). A man's state is `gm`: round, hm, look, chase, nap, post.
+  To give a man another mind change both his brain and its label (`mind` in mine.js).
+* **The run after the bell** (`alarm`, `running`, `hunt`): the men keep two metres behind anybody who runs, call, and light up the way; whoever stops for more
+  than a second has them on their neck. At the drain they stay outside (`shutOut`). **The siege** (`besiege`, `heave`, `prise`): two men lift the gate in jerks, and
+  the clock (68, 50 or 42 s) only runs while the player can do something. Lost, it begins again with more time.
 * **Tab shows the way** (`SR.Way`, way.js; the flag on a phone): a line of small lamps along the floor to the gold marker, round every corner, for four and a half
   seconds, and the view turns to it. In the air only the view turns. It uses the walkers' map; a chapter with a door that map does not know gives its own points
   (`L.way`, the three crawls in mine.js). The way keeps an elbow's room from walls, props and edges where there is any (`wide` in `W.path`). After 38 seconds
