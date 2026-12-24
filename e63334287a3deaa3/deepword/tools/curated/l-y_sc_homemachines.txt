@@ -45,3 +45,504 @@ bread machine
 trash compactor
 garage door opener
 carpet cleaner
+
+[add]
+Stand mixer|kitchenaid mixer|kitchenaid
+Hand mixer|electric hand mixer
+Instant Pot|instapot
+Multicooker|multi cooker
+Sous vide|sous vide cooker|immersion circulator
+Vitamix
+Ninja blender|ninja
+Ninja Creami
+Thermomix
+Nespresso|nespresso machine
+Dyson|dyson vacuum
+Shark vacuum
+Robot vacuum|robot vacuum cleaner|robovac
+Robot mop
+Robot lawn mower|robotic mower
+Stick vacuum|cordless vacuum
+Handheld vacuum|hand vacuum
+Shop vac|wet dry vac
+Central vacuum
+Canister vacuum
+Upright vacuum
+Floor polisher|floor buffer
+Floor scrubber
+Window cleaning robot|window robot
+Pool cleaner|robotic pool cleaner
+Peloton
+Stationary bike|spin bike
+Stair climber|stairmaster|stair stepper
+Smith machine
+Cable machine
+Weight machine|home gym
+Vibration plate
+Massage gun|theragun
+Foot massager|foot spa
+Smart speaker
+Amazon Echo|alexa|echo dot
+Google Home|google nest|nest hub
+Apple HomePod|homepod
+Nest thermostat|smart thermostat
+Ring doorbell|video doorbell|smart doorbell
+Security camera|cctv camera
+Smart lock
+Smart plug
+Smart light|smart bulb
+Router|wifi router|modem
+Desktop computer|desktop|pc
+iMac
+MacBook
+Chromebook
+Tablet
+iPad
+Smartphone|phone|cell phone|mobile phone
+iPhone
+Landline|telephone|house phone
+Cordless phone
+Answering machine
+Kindle|e-reader
+Television|smart tv
+Flat screen tv
+Apple TV
+Roku
+Chromecast
+Fire Stick|fire tv stick
+Cable box
+Satellite dish
+DVR|tivo
+VCR
+Blu-ray player
+Game console|video game console
+Nintendo Switch
+Wii
+Nintendo 64
+GameCube
+Sega Genesis
+Steam Deck
+Gaming PC
+Virtual reality headset|vr headset|oculus|meta quest
+Speakers|speaker
+Bluetooth speaker
+Soundbar
+Subwoofer
+Amplifier|amp
+Receiver|av receiver
+CD player
+Cassette player|tape deck
+Boombox
+Radio|clock radio
+Jukebox
+Turntable
+Electric piano|digital piano|keyboard
+Electric guitar
+Drum machine
+Synthesizer
+Webcam
+Camera|digital camera
+Polaroid camera|instant camera
+Camcorder|video camera
+Drone
+Microphone
+External hard drive
+Monitor|computer monitor
+Mouse|computer mouse
+Inkjet printer
+Laser printer
+Label maker
+Calculator
+Typewriter
+Electric typewriter
+Paper cutter
+Binding machine
+Electric stapler
+Electric pencil sharpener
+Clock
+Wall clock
+Grandfather clock
+Cuckoo clock
+Kitchen timer
+Kitchen scale
+Bathroom scale|scale|smart scale
+Electric toothbrush charger
+Water flosser|waterpik
+Electric shaver
+Beard trimmer
+Hair curler|hot rollers
+Curling wand
+Flat iron
+Hot air brush|dyson airwrap|airwrap
+Hood dryer|bonnet dryer
+Nail dryer|uv nail lamp
+Facial steamer
+Makeup mirror|lighted mirror
+Heated blanket
+Heating pad
+Electric heater
+Oil heater|oil-filled radiator
+Baseboard heater
+Ceramic heater
+Infrared heater
+Patio heater
+Fireplace|gas fireplace
+Wood stove|wood burning stove|log burner
+Pellet stove
+Ceiling fan
+Tower fan
+Pedestal fan
+Desk fan
+Window fan
+Attic fan
+Whole house fan
+Bathroom fan|extractor fan
+Window air conditioner|window unit
+Portable air conditioner
+Central air|central air conditioning
+Mini split|ductless mini split
+Swamp cooler|evaporative cooler
+Air handler
+HVAC system|hvac
+Ventilation system|air exchanger
+Humidifier
+Diffuser|essential oil diffuser
+Ionizer|air ionizer
+Water softener
+Water filter|water filtration system
+Reverse osmosis system
+Water cooler
+Tankless water heater
+Well pump
+Septic pump|sewage pump
+Booster pump
+Circulating pump
+Backup generator|standby generator
+Battery backup|ups
+Power bank
+Inverter
+Electric car charger|ev charger
+Electric scooter
+Electric bike|e-bike
+Hoverboard
+Riding mower|ride on mower|lawn tractor
+Push mower
+Reel mower
+String trimmer|strimmer
+Edger|lawn edger
+Leaf vacuum|leaf mulcher
+Wood chipper
+Log splitter
+Tiller|rototiller
+Cultivator
+Lawn aerator
+Snowthrower
+Snow plow
+Pool heater
+Pool filter
+Sauna
+Steam room
+Jacuzzi|whirlpool tub
+Fountain pump
+Pond pump
+Garage door|automatic garage door
+Electric gate|gate opener
+Intercom
+Doorbell chime
+Motion sensor light|motion light
+Carbon monoxide detector|co detector
+Fire alarm
+Sprinkler
+Irrigation system
+Hose reel
+Air compressor
+Shop vacuum
+Welder|welding machine
+Drill press
+Miter saw|chop saw
+Circular saw
+Band saw
+Jigsaw
+Scroll saw
+Reciprocating saw|sawzall
+Router table
+Planer
+Jointer
+Lathe
+Belt sander
+Orbital sander|sander
+Angle grinder
+Bench grinder
+Nail gun
+Staple gun
+Heat gun
+Glue gun|hot glue gun
+Impact driver
+Electric screwdriver
+Rotary tool|dremel
+Laser cutter|laser engraver
+CNC machine|cnc router
+Embroidery machine
+Serger|overlocker
+Knitting machine
+Loom
+Heat press
+Vinyl cutter
+Kiln
+Pottery wheel
+Spinning wheel
+Steam iron
+Steam press|ironing press
+Garment steamer
+Trouser press
+Tumble dryer
+Washer dryer|washer dryer combo
+Front loader
+Top loader
+Spin dryer
+Laundry folding machine
+Countertop dishwasher
+Drawer dishwasher
+Bottle washer
+Wine cooler
+Beverage fridge|drinks fridge
+Beer fridge
+Kegerator
+Garage fridge
+Side by side fridge
+French door fridge
+Fridge freezer
+Ice machine
+Ice cream machine
+Soft serve machine
+Milkshake maker|milkshake machine
+Frozen drink maker|margarita machine
+Smoothie blender
+Personal blender
+Cold press juicer
+Juice extractor
+Food mill
+Electric grater
+Electric peeler
+Electric pepper grinder|pepper mill
+Salt grinder
+Spice grinder
+Grain mill
+Nut milk maker
+Soy milk maker
+Meat slicer|deli slicer
+Sausage maker|sausage stuffer
+Smoker|electric smoker
+Pellet grill|traeger
+Grill|barbecue|bbq
+Gas grill
+Charcoal grill
+Electric grill
+Indoor grill|george foreman grill
+Rotisserie
+Kebab grill
+Raclette grill|raclette
+Teppanyaki grill
+Hot pot
+Electric wok
+Electric skillet|electric frying pan
+Crepe maker
+Pancake maker
+Pizzelle maker
+Belgian waffle maker
+Donut maker
+Cake pop maker
+Cupcake maker
+Quesadilla maker
+Tortilla warmer
+Electric pressure cooker
+Stovetop pressure cooker
+Bread proofer|dough proofer
+Dough mixer
+Pasta machine
+Noodle maker
+Dumpling maker
+Rice washer
+Steamer|food steamer
+Egg boiler
+Egg incubator|incubator
+Poacher
+Hot dog roaster|hot dog maker
+Hot dog steamer
+Popcorn maker
+Air popper
+Nacho cheese dispenser
+Coffee roaster
+Burr grinder
+Milk frother
+Cold brew maker
+French press
+Moka pot
+Siphon coffee maker
+Pod machine|k cup machine
+Tassimo
+Dolce Gusto
+Bean to cup machine
+Tea maker|tea machine
+Samovar
+Hot water dispenser|instant hot water tap
+Water boiler
+Kettle
+Stovetop kettle|tea kettle
+Urn|hot water urn
+Chafing dish
+Warming tray
+Food warmer
+Plate warmer
+Bain marie
+Induction cooktop|induction hob
+Gas stove|gas range
+Electric stove|electric range
+Range
+Cooktop|hob
+Aga|aga cooker
+Wood-fired oven
+Steam oven
+Combi oven
+Speed oven
+Countertop oven
+Convection toaster oven
+Toaster oven air fryer
+Halogen oven
+Dehydrator
+Freeze dryer
+Canner|pressure canner
+Jam maker
+Chocolate tempering machine
+Candy floss machine
+Sno-cone machine
+Water carbonator|sodastream
+Water bottle filler
+Smart fridge
+Microwave drawer
+Over the range microwave
+Vent hood|cooker hood
+Downdraft vent
+Compost bin|electric composter
+Food waste disposer
+Can crusher
+Recycling compactor
+Electric wine opener|electric corkscrew
+Electric jar opener
+Electric salt and pepper mill
+Baby bouncer
+Baby food maker
+Breast pump
+Formula maker|baby brezza
+White noise machine|sound machine
+Night light
+Nightlight projector|star projector
+Lava lamp
+Lamp
+Floor lamp
+Desk lamp
+Light
+Dimmer switch
+Electric toothbrush sanitizer
+Uv sanitizer
+Ozone generator
+Dehumidifier pump
+Radon fan|radon mitigation fan
+Sump pump alarm
+Electric blinds|motorized blinds
+Electric curtains
+Bidet|electric bidet|bidet seat
+Shower|electric shower
+Towel warmer
+Heated floor|underfloor heating
+Hand dryer
+Soap dispenser|automatic soap dispenser
+Electric fly swatter
+Mosquito trap
+Pest repeller|ultrasonic pest repeller
+Pet fountain|cat water fountain
+Automatic litter box|litter robot
+Aquarium heater
+Aquarium pump|air pump
+Aquarium light
+Reptile heat lamp|heat lamp
+Dog treadmill
+Ball launcher|automatic ball launcher
+Laser pointer toy
+Bird feeder camera
+Electric wheelchair
+Mobility scooter
+Hospital bed|adjustable bed
+Power recliner|lift chair
+Massage bed
+CPAP machine|cpap
+Oxygen concentrator
+Nebulizer
+Blood pressure monitor
+Thermometer|digital thermometer
+Hearing aid charger
+Pulse oximeter
+Dialysis machine
+Insulin pump
+Home elevator
+Dumbwaiter
+Chair lift
+Electric fence
+Weather station
+Metal detector
+Walkie talkie
+Ham radio|cb radio
+Police scanner
+GPS|sat nav
+Dashcam
+Smart watch|apple watch
+Fitbit|fitness tracker
+Headphones|earbuds|airpods
+Hearing aid
+Record cleaner
+Slot machine
+Claw machine
+Air hockey table
+Foosball table
+Ping pong robot|table tennis robot
+Pitching machine
+Tennis ball machine
+Golf simulator
+Basketball return machine
+Bowling machine
+Popcorn cart
+Bubble machine
+Fog machine|smoke machine
+Snow machine
+Disco ball
+Strobe light
+Karaoke system
+Toy train|model train
+RC car|remote control car
+Robot|robot toy
+Electric lunch box
+Electric cooler
+Mini freezer
+Cold plunge|ice bath
+Infrared sauna
+Red light therapy panel
+Tanning bed
+Sunlamp|light therapy lamp
+Massager
+Back massager
+Neck massager
+Electric fan heater
+Cooling fan
+Misting fan
+Air curtain
+Shoe dryer|boot dryer
+Glove dryer
+Shoe polisher
+Electric lint remover|fabric shaver
+Hair removal laser
+Epilator
+Waxing kit|wax warmer
+Candle warmer
+Scent warmer|wax melt warmer
+Air freshener dispenser
+Plug-in air freshener

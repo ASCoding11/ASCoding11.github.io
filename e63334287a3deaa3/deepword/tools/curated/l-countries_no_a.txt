@@ -71,7 +71,7 @@ czech republic|czech rep
 philippines|republic of the philippines
 greece|hellenic republic
 sweden|sverige
-belgium|belgique|belgie
+belgium|belgique|belgie|belgien
 lesotho|lesuto|lesutu|lesotu|lesothu|leshoto|lestho|kingdom of lesotho
 comoros|comores|comoro|comorros|commoros|cormoros|union of the comoros
 cyprus|republic of cyprus
@@ -88,6 +88,15 @@ Schweiz|suisse
 Österreich|osterreich|oesterreich
 Éire|eire
 Eesti
+Misr
+Zhongguo|zhong guo
+Slovensko
+Česko|cesko
+Shqipëri|shqiperi
+Lëtzebuerg|letzebuerg
+Kypros
+Kıbrıs|kibris
+Chosŏn|choson
 
 [drop]
 # Nothing came from data: all 31 answers were written by hand, and every one is right.

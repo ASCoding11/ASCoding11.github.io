@@ -50,3 +50,547 @@ Tin snips
 Plumb bob
 Vise grips
 Wood screws
+
+[add]
+Phillips screwdriver|Phillips head screwdriver
+Flathead screwdriver|Flat head screwdriver|slotted screwdriver
+Torx screwdriver|Torx bits
+Robertson screwdriver|square drive bits
+Precision screwdriver|jeweler's screwdriver
+Offset screwdriver
+Ratcheting screwdriver
+Impact driver
+Cordless drill
+Power drill
+Hammer drill
+Socket set
+Socket wrench
+Deep sockets
+Socket extension|extension bar
+Universal joint
+Breaker bar
+Box wrench|box end wrench
+Open end wrench
+Combination wrench
+Crescent wrench
+Monkey wrench
+Ratcheting wrench
+Flare nut wrench
+Basin wrench
+Strap wrench
+Oil filter wrench
+Lug wrench|tire iron
+Hex key|hex keys|Allen key
+Torx key
+Locking pliers
+Channellock pliers|Channel locks
+Groove joint pliers
+Diagonal pliers|diagonal cutters|dikes
+Side cutters
+End nippers|end cutting pliers
+Bent nose pliers
+Long nose pliers
+Fencing pliers
+Hog ring pliers
+Battery pliers
+Cable cutters
+Fish tape
+Circuit tester
+Non-contact voltage tester
+Outlet tester
+Test light
+Wire connectors
+Heat shrink tubing
+Shrink tubing
+Solder
+Flux
+Soldering gun
+Heat gun
+Glue gun|hot glue gun
+Glue sticks
+Super glue
+Duct tape
+Gaffer tape
+Painter's tape
+Double-sided tape
+Plumber's tape
+Thread seal tape
+Measuring tape
+Steel rule
+Yardstick
+Speed square
+Combination square
+Try square
+Framing square
+T-square
+Bevel gauge|sliding bevel
+Torpedo level
+Line level
+Plumb line
+Chalk
+Carpenter's pencil
+Scribe|scriber
+Marking gauge
+Compass
+Dividers
+Vernier caliper
+Micrometer
+Depth gauge
+Box cutter
+Stanley knife
+Retractable knife
+Spare blades
+Hobby knife|X-Acto knife
+Multi-tool|multitool
+Leatherman
+Swiss Army knife
+Wood chisel
+Cold chisel
+Brick chisel
+Punch set
+Pin punch
+Drift punch
+Nail punch
+Hand saw
+Crosscut saw
+Rip saw
+Back saw
+Dovetail saw
+Keyhole saw
+Drywall saw
+Pull saw
+Flush cut saw
+Folding saw
+Pruning saw
+Bow saw
+Jigsaw
+Circular saw
+Reciprocating saw
+Oscillating tool
+Mini hacksaw
+Hacksaw blades
+Saw blade
+Block plane
+Spokeshave
+Surform
+Wood file
+Metal file
+Needle files
+Half round file
+Rat tail file
+Deburring tool
+Sanding block
+Emery cloth
+Steel wool
+Wire wheel
+Rubber mallet
+Dead blow hammer
+Framing hammer
+Club hammer
+Lump hammer
+Upholstery hammer
+Brass hammer
+Mason's hammer
+Drywall hammer
+Pry bar
+Flat bar
+Cat's paw
+Wrecking bar
+Nail claw
+Nail gun
+Brad nailer
+Stapler gun
+Pop rivet gun|rivet tool
+Riveter
+C-clamp
+Bar clamp
+Spring clamp
+Quick clamp
+F-clamp
+Pipe clamp
+Corner clamp
+Tap and die set
+Taps
+Dies
+Screw extractor|easy out
+Bolt extractor
+Thread file
+Countersink
+Counterbore
+Hole saw
+Spade bit
+Forstner bit
+Masonry bit
+Auger bit
+Step drill bit
+Driver bits
+Bit holder
+Magnetic bit holder
+Magnetic pickup tool
+Telescoping magnet
+Inspection mirror
+Penlight
+Headlamp
+Work light
+Utility light
+Spare batteries
+Extension lead
+Power strip
+Tool roll
+Tool bag
+Tool tray
+Parts organizer
+Small parts box
+Assorted screws
+Machine screws
+Sheet metal screws
+Drywall screws
+Deck screws
+Lag bolts
+Carriage bolts
+Hex bolts
+Stove bolts
+Anchor bolts
+U-bolts
+J-bolts
+Toggle bolts
+Molly bolts
+Plastic anchors
+Lock washers
+Flat washers
+Fender washers
+Lock nuts
+Nylon lock nuts|nyloc nuts
+Acorn nuts
+Cap nuts
+Coupling nuts
+Threaded rod
+Set screws
+Grub screws
+Split pins
+Clevis pins
+Hitch pins
+R-clips
+Circlips
+Snap rings
+Roll pins
+Shims
+Brads
+Finishing nails
+Roofing nails
+Common nails
+Box nails
+Masonry nails
+Panel pins
+Upholstery tacks
+Thumbtacks
+Push pins
+Corner braces
+Mending plates
+Screw eyes
+Hooks and eyes
+S-hooks
+Hanger bolts
+D-rings
+Chain links
+Quick links
+Cable ties
+Twine
+Paracord
+Wire rope
+Baling wire
+Fishing line
+Tie wire
+Electrical wire
+Speaker wire
+Crimping tool
+Crimp connectors
+Ring terminals
+Spade connectors
+Alligator clips
+Jumper wires
+Spare fuses
+Outlet cover
+Switch plate
+Junction box
+Pliers wrench
+Pipe threader
+Tubing cutter
+Pipe reamer
+Plumber's putty
+Pipe dope
+Plumber's snake|drain snake
+Auger
+Faucet key
+Sillcock key
+Compression fittings
+Hose washers
+Rubber washers
+Gaskets
+Silicone sealant
+Silicone
+Construction adhesive
+Epoxy putty
+JB Weld
+Gorilla Glue
+Wood filler
+Wood putty
+Joint compound
+Drywall tape
+Mesh tape
+Drywall knife|taping knife
+Joint knife
+Scraper
+Razor scraper
+Paint can opener
+Stir sticks|paint stirrer
+Foam brush
+Mini roller
+Drop cloth
+Tack cloth
+Shop towels
+Cloth
+Hand cleaner
+Lubricant
+Silicone spray
+Penetrating oil
+3-in-One oil
+Graphite lubricant
+White lithium grease
+Rust remover
+Degreaser
+Goo Gone
+Face shield
+Respirator
+Work gloves
+Leather gloves
+Nitrile gloves
+Hard hat
+Earmuffs
+Kneeling pad
+Band-Aids
+Pencil sharpener
+Sharpie
+Paint marker
+Chalk line reel
+Laser measure
+Distance measurer
+Moisture meter
+Infrared thermometer
+Digital multimeter
+Clamp meter
+Tire pressure gauge
+Tire plug kit
+Jumper cables
+Battery terminal brush
+Spark plug socket
+Spark plug gapper
+Oil filter
+Valve core tool
+Bike tire levers|tire levers
+Bike multi-tool
+Chain tool
+Spoke wrench
+Pedal wrench
+Cone wrench
+Air pump
+Bicycle pump
+Inflation needle
+Patch kit
+Tire patches
+Allen wrench set
+Hex driver
+T-handle wrench
+Ratchet strap
+Tie-down straps
+Magnetic tray
+Parts tray
+Funnel set
+Oil drain pan
+Drain plug
+Pliers set
+Tool kit
+Spare screws
+Keys
+Padlock key
+Combination lock
+Lock
+Rubber bands
+Paper clips
+Binder clips
+Notebook
+Graph paper
+Instructions
+Warranty card
+Receipt
+Pen
+Eraser
+Chalk pencil
+Crayon
+Lumber crayon
+Glass scraper
+Window scraper
+Grout float
+Grout saw
+Tile nippers
+Tile spacers
+Notched trowel
+Margin trowel
+Pointing trowel
+Brick trowel
+Edger
+Jointer
+Mason's line
+Line blocks
+Mixing paddle
+Stud sensor
+Wire tracer
+Hammer holder
+Belt clip
+Tool apron
+Magnetic wristband
+Mechanic's mirror
+Pick set
+Hook and pick set
+O-ring pick
+Seal puller
+Gear puller
+Bearing puller
+Impact wrench
+Air ratchet
+Air hose
+Air chuck
+Blow gun
+Compressor fittings
+Quick couplers
+Sanding sponge
+Orbital sander
+Belt sander
+Detail sander
+Angle grinder
+Grinding wheel
+Cut-off wheel
+Flap disc
+Rotary tool
+Dremel bits
+Collet
+Chuck key
+Drill chuck
+Countersink bit
+Pilot bit
+Brad point bit
+Drill guide
+Doweling jig
+Pocket hole jig
+Kreg jig
+Router bits
+Biscuit joiner
+Biscuits
+Wood dowels
+Glue brush
+Clamping blocks
+Soft-faced hammer
+Shingle hatchet
+Roofing hammer
+Tinner's hammer
+Planishing hammer
+Blacksmith hammer
+Cross-peen hammer
+Straight-peen hammer
+Machinist hammer
+Body hammer
+Bumping hammer
+Tack puller
+Staple remover
+Nail apron
+Nail pouch
+Hammer loop
+Laser line
+Plumb laser
+Water level
+Bubble level
+Box level
+I-beam level
+Post level
+Angle finder
+Center finder
+Bevel square
+Scratch awl
+Gimlet
+Brace and bit
+Eggbeater drill
+Push drill
+Yankee screwdriver
+Stubby wrench
+Mini pry bar
+Paint key
+Utility hook
+Wire hangers
+Picture wire
+Hanging kit
+Command strips
+Velcro strips
+Felt furniture pads
+Furniture glides
+Door shims
+Door hinge pins
+Hinge pin remover
+Cabinet hardware
+Drawer pulls
+Knobs
+Handles
+Strike plate
+Deadbolt
+Latch
+Hasp
+Chain lock
+Compression springs
+Extension springs
+Ball bearings
+Bushings
+Pulley wheel
+Drive belt
+V-belt
+Valve stem
+Grommets
+Grommet tool
+Snap fastener kit
+Eyelet pliers
+Leather punch
+Tin shears
+Aviation snips
+Sheet metal shears
+Nibbler
+Pipe bender
+Conduit bender
+Cable puller
+Torch|blowtorch
+Propane torch
+Butane torch
+Lighter
+Matches
+Flint striker
+Welding gloves
+Welding magnet
+Welding rod
+Chipping hammer
+Clamp pliers
+Sockets metric
+SAE sockets
+Metric wrenches
+SAE wrenches
+Wrench organizer
+Tape gun
+Tape dispenser
+Box of nails
+Box of screws
+Bag of bolts
+Jar of screws
+Tin of nails
+Coffee can of nails
+Old toothbrush
+Paper towels
+Hand sanitizer
+Bandages
+Candle
+Matchbox

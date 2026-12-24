@@ -45,3 +45,820 @@ coconut
 fire truck
 birdbath
 dog bowl
+
+[add]
+Glass
+Wine glass
+Champagne flute
+Pint glass
+Shot glass
+Beer mug|stein
+Tankard
+Chalice
+Flask
+Hip flask
+Water bottle
+Reusable water bottle
+Stanley cup|stanley tumbler
+Nalgene
+CamelBak
+Contigo
+Owala
+Brita pitcher|brita
+Water filter pitcher
+Water jug
+Five gallon jug|water cooler jug
+Jerry can
+Gas can
+Oil drum
+Rain barrel
+Cistern
+Water tank tower
+Storage tank
+Septic tank
+Holding tank
+Fuel tank
+Fuel bladder
+Water bladder
+Hydration pack
+Wineskin
+Waterskin
+Goatskin bag
+Gourd canteen
+Calabash
+Bota bag
+Drinking horn
+Coconut shell
+Seashell cup
+Clamshell
+Abalone shell
+Oyster shell
+Conch shell
+Nautilus shell
+Ostrich egg
+Eggshell
+Acorn cap
+Bromeliad
+Tree hole
+Hollow log
+Tree stump
+Lily pad
+Cupped leaf
+Cactus pad
+Barrel cactus
+Saguaro
+Baobab tree
+Bottle tree
+Water lily
+Moss
+Sphagnum moss|peat moss
+Peat bog|bog
+Marsh
+Fen
+Mangrove
+Floodplain
+Estuary
+Lagoon
+Inlet
+Fjord
+Cove
+Harbor
+Gulf
+Strait
+Basin
+Ocean basin
+Sea floor
+Trench
+Ice cap
+Ice sheet
+Iceberg
+Permafrost
+Snowpack
+Icicle
+Hailstone
+Water vapor
+Rain cloud
+Thunderhead
+Spring|natural spring
+Hot spring
+Geyser
+Oasis
+Waterhole|watering hole
+Billabong
+Tarn
+Mountain lake
+Crater lake
+Oxbow lake
+Salt lake
+Dead Sea
+Great Salt Lake
+Lake Superior
+Lake Baikal
+Lake Tahoe
+Lake Victoria
+Lake Titicaca
+Caspian Sea
+Mediterranean Sea
+Red Sea
+Black Sea
+Arctic Ocean
+Indian Ocean
+Southern Ocean
+Great Lakes
+Loch Ness
+Mississippi River
+Amazon River
+Nile
+Hoover Dam
+Three Gorges Dam
+Lake Mead
+Beaver dam
+Levee
+Dike
+Weir
+Lock|canal lock
+Millpond
+Fish pond
+Koi pond
+Garden pond
+Duck pond
+Retention pond
+Stock tank
+Water trough|trough
+Horse trough
+Feeding trough
+Bird bath bowl
+Pet fountain
+Hamster water bottle
+Aquarium
+Terrarium
+Vivarium
+Paludarium
+Fishbowl
+Goldfish bowl
+Tidepool|tide pool
+Rock pool
+Plunge pool
+Infinity pool
+Lap pool
+Wading pool
+Above ground pool
+Inflatable pool
+Spa
+Jacuzzi
+Sauna bucket
+Footbath
+Foot spa
+Baby bath
+Bassinet tub
+Basin sink
+Washbasin
+Wash tub
+Laundry tub
+Utility sink
+Bidet
+Toilet tank
+Toilet bowl
+Urinal
+Cistern tank
+Water softener
+Water filter
+Reverse osmosis tank
+Pressure tank
+Boiler
+Radiator
+Steam iron
+Kettle drum
+Samovar
+French press
+Coffee pot
+Percolator
+Espresso machine
+Keurig
+Teakettle
+Tea urn
+Water urn
+Urn
+Drinks dispenser|beverage dispenser
+Water dispenser
+Water fountain|drinking fountain
+Bubbler
+Soda fountain
+Ice bucket
+Champagne bucket
+Wine bucket
+Decanter
+Wine bottle
+Beer bottle
+Growler
+Keg
+Cask
+Vat
+Wine barrel
+Whiskey barrel
+Hogshead
+Tun
+Firkin
+Pail
+Ewer
+Basin and ewer
+Jug
+Crock
+Crockpot
+Butter crock
+Earthenware jar
+Water pot
+Matka
+Clay jar
+Olla
+Pithos
+Hydria
+Krater
+Calabash bowl
+Ladle
+Scoop
+Dipper
+Measuring jug
+Measuring spoon
+Pipette
+Burette
+Flask beaker|erlenmeyer flask
+Florence flask
+Volumetric flask
+Vial
+Ampoule
+Syringe
+IV bag
+Blood bag
+Hot water bag
+Water balloon
+Bubble wrap
+Plastic bag
+Paper bag
+Freezer bag
+Sandwich bag
+Water bag
+Dry bag
+Lunchbox
+Bento box
+Thermos jar
+Food container
+Takeout container
+Yogurt cup
+Pudding cup
+Jello cup
+Tub
+Bin
+Storage bin
+Recycling bin
+Wheelie bin
+Dumpster
+Cooler box
+Esky
+Lunch cooler
+Can
+Tin can
+Aluminum can
+Paint can
+Paint bucket
+Paint tray
+Ice tray
+Muffin tin
+Baking dish
+Casserole dish
+Dutch oven
+Pressure cooker
+Rice cooker
+Instant pot
+Steamer
+Double boiler
+Sauce pot
+Soup pot
+Cauldron
+Crab pot|lobster pot
+Lobster tank
+Bait bucket
+Live well
+Fish hold
+Bilge
+Hull
+Ballast tank
+Water tanker
+Tanker truck
+Tanker ship
+Oil tanker
+Fire engine
+Fire bucket
+Fire hose
+Garden hose
+Watering trough
+Irrigation ditch
+Irrigation canal
+Culvert
+Storm drain
+Sump
+Sump pump pit
+Water main
+Pipeline
+Water pipe
+Drainpipe
+Downspout
+Rain gutter
+Rain barrel tank
+Flat roof
+Wellington boots|wellies
+Galoshes
+Waders
+Wetsuit
+Diaper
+Nappy
+Chamois
+Shammy
+Microfiber cloth
+Dish cloth
+Dish sponge
+Loofah
+Sea sponge
+Cotton ball
+Cotton wool
+Chia seeds
+Hydrogel
+Water beads
+Jelly
+Agar
+Silica gel
+Absorbent polymer
+Kitty litter|cat litter
+Clay
+Mud
+Peat
+Compost
+Potting soil
+Sandbag
+Gravel
+Sandstone
+Limestone
+Pumice
+Aquifer rock
+Ogallala Aquifer
+Groundwater
+Water table aquifer
+Underground lake
+Cenote
+Sinkhole
+Grotto
+Pothole lake
+Kettle lake
+Pingo
+Watershed
+Drainage basin
+Floodwall
+Seawall
+Breakwater
+Dock
+Pier
+Dry dock
+Bathysphere
+Diving bell
+Barge
+Raft
+Kayak
+Rowboat
+Dinghy
+Pontoon
+Inflatable boat
+Pool float
+Inner tube
+Beach bucket
+Sand castle moat
+Hole in the sand
+Hole in the ground
+Cupped hands
+Tear duct
+Human body
+Camel's hump|camel hump
+Kangaroo rat
+Desert tortoise
+Spadefoot toad
+Jellyfish
+Sea cucumber
+Water bear|tardigrade
+Cantaloupe
+Honeydew
+Zucchini
+Lettuce leaf
+Cabbage
+Grapefruit
+Aloe vera
+Succulent
+Jade plant
+Agave
+Ice
+Ice block
+Europa
+Enceladus
+Comet
+Highball glass
+Rocks glass
+Collins glass
+Martini glass
+Margarita glass
+Coupe
+Snifter
+Brandy snifter
+Tulip glass
+Beer glass
+Pilsner glass
+Mason jar
+Jam jar
+Glass jar
+Kilner jar
+Water carafe
+Water pitcher
+Lemonade pitcher
+Iced tea pitcher
+Glass bottle
+Plastic bottle
+Squeeze bottle sports
+Collapsible water bottle
+Insulated bottle
+Infuser bottle
+Smart water bottle
+Glass water bottle
+Steel water bottle
+Swell bottle|s'well
+Yeti Rambler
+Klean Kanteen
+Tervis tumbler
+Coffee mug
+Tea mug
+Camping mug
+Enamel mug
+Tin cup
+Collapsible cup
+Measuring beaker
+Mixing jug
+Cocktail shaker
+Punch bowl ladle
+Soup tureen
+Tureen
+Gravy boat
+Sauce boat
+Ramekin
+Custard cup
+Bundt tin
+Loaf pan
+Roasting pan
+Sheet pan
+Cake pan
+Pie dish
+Bain marie
+Fondue pot
+Hot pot
+Crab boiler
+Canning pot
+Steamer basket pot
+Rice bowl
+Noodle bowl
+Pho bowl
+Ramen bowl
+Chawan
+Teacup and saucer
+Saucer
+Gaiwan
+Yixing teapot
+Electric kettle
+Whistling kettle
+Moka pot
+Coffee urn
+Cold brew pitcher
+Thermos flask
+Vacuum flask
+Lunch thermos
+Soup flask
+Food jar
+Bento
+Water jug camping
+Collapsible bucket
+Canvas bucket
+Leather bucket
+Wooden bucket
+Galvanized bucket
+Metal pail
+Milk pail
+Milking bucket
+Slop bucket
+Ice bucket wine
+Bait well
+Cooler bag
+Water cooler bottle
+Office water cooler
+Water dispenser bottle
+Fridge water jug
+Ice maker
+Ice machine
+Freezer tray
+Popsicle mold
+Ice mold
+Jelly mold
+Cake mold
+Silicone mold
+Cupcake tin
+Egg poacher
+Double boiler pot
+Pasta pot
+Clam steamer
+Bathtub tub
+Clawfoot tub
+Soaking tub
+Whirlpool bath
+Footbath basin
+Bowl sink
+Kitchen sink
+Bathroom sink
+Farmhouse sink
+Stainless sink
+Laundry sink
+Wash bucket
+Washing up bowl
+Dishwashing tub
+Dish rack tray
+Drip tray
+Plant saucer
+Plant pot saucer
+Self watering pot
+Planter
+Window box
+Raised bed
+Hanging basket
+Terracotta pot
+Olla irrigation
+Water globe
+Plant waterer
+Watering globe
+Water wand
+Garden sprayer
+Pump sprayer
+Mister
+Plant mister
+Spray can
+Water pistol
+Water gun
+Water blaster
+Water cannon
+Squirt bottle
+Water bomb
+Water balloon launcher
+Splash bucket
+Dump bucket
+Water slide pool
+Slip n slide
+Paddling pool
+Kiddie pool inflatable
+Swim spa
+Natural pool
+Pond liner
+Water garden
+Bird bath fountain
+Fountain basin
+Wishing well
+Stone basin
+Stone trough
+Font|baptismal font
+Holy water font
+Stoup
+Baptistery
+Mikveh
+Ritual bath
+Roman bath
+Bathhouse
+Hammam
+Onsen
+Public bath
+Thermal pool
+Reflecting pool
+Lily pond
+Ornamental pond
+Moat around a castle
+Castle moat
+Water reservoir tank
+Water storage tank
+Underground tank
+Overhead tank
+Header tank
+Hot water tank
+Rainwater tank
+Rainwater harvesting tank
+Water bladder tank
+Fire water tank
+Fire pond
+Swimming pool tank
+Fish farm tank
+Aquaculture pond
+Rice paddy|paddy field
+Terrace field
+Salt pan
+Salt marsh
+Tidal flat
+Mudflat
+Brook
+Creek
+Rill
+Burn
+Beck
+Bayou
+Slough
+Backwater
+Wetlands marsh
+Bog pool
+Spring pool
+Plunge pool waterfall
+Waterfall pool
+Volcanic lake
+Glacial lake
+Meltwater lake
+Proglacial lake
+Subglacial lake
+Lake Vostok
+Lake Michigan Huron
+Lake Huron
+Lake Erie
+Lake Ontario
+Great Bear Lake
+Lake Malawi
+Lake Tanganyika
+Lake Ladoga
+Lake Geneva
+Lake Como
+Lake Garda
+Lake Constance
+Loch Lomond
+Lake Windermere
+Lake Placid
+Lake Okeechobee
+Lake Powell
+Lake Nasser
+Aral Sea
+Salton Sea
+Sea of Galilee
+Sea of Japan
+South China Sea
+Caribbean Sea
+North Sea
+Baltic Sea
+Bering Sea
+Coral Sea
+Tasman Sea
+Arabian Sea
+Bay of Bengal
+Gulf of Mexico
+Hudson Bay
+Persian Gulf
+Chesapeake Bay
+San Francisco Bay
+Puget Sound
+Panama Canal
+Suez Canal
+Erie Canal
+Grand Canal
+Venice canals
+Lake reservoir dam
+Itaipu Dam
+Aswan Dam
+Glen Canyon Dam
+Kariba Dam
+Hoover Dam reservoir
+Water tower tank
+Elevated tank
+Standpipe
+Hydrant
+Fire hydrant tank
+Fire truck tank
+Tank truck
+Water truck
+Water bowser
+Bowser
+Water wagon
+Water cart
+Watering cart
+Car wash bucket
+Radiator overflow tank
+Coolant reservoir
+Expansion tank
+Boat bilge
+Ship ballast
+Submarine ballast
+Swim bladder fish
+Lotus leaf
+Nepenthes pitcher
+Tank bromeliad
+Teasel
+Teasel cups
+Tree hollow
+Hollow tree
+Baobab trunk
+Bottle gourd
+Calabash gourd
+Coconut husk
+Jellyfish body
+Sea sponge animal
+Camel stomach
+Hippo pool
+Elephant trunk water
+Crocodile pool
+Pelican pouch
+Hamster bottle
+Rabbit water bottle
+Bird water dish
+Chicken waterer
+Livestock waterer
+Cattle trough
+Pig trough
+Horse bucket
+Dog water bottle
+Travel dog bowl
+Collapsible dog bowl
+Cat fountain
+Dog pool
+Turtle tank
+Frog tank
+Axolotl tank
+Shrimp tank
+Nano tank
+Reef tank
+Saltwater aquarium
+Betta bowl
+Fish bowl small
+Vase of flowers
+Flower vase
+Bud vase
+Glass vase
+Crystal vase
+Urn vase
+Jardiniere
+Cachepot
+Ewer and basin
+Washstand
+Finger bowl
+Rinse cup
+Toothbrush cup
+Water flosser
+Neti pot
+Humidifier tank
+Dehumidifier bucket
+Air conditioner drip pan
+Mop wringer bucket
+Carpet cleaner tank
+Steam cleaner tank
+Pressure washer tank
+Iron water tank
+Steam mop
+Coffee machine reservoir
+Water reservoir
+Soda maker bottle|sodastream
+Water filter jug
+Brita filter
+Pur pitcher
+Whole house filter
+Water heater tank
+Geyser heater
+Solar water heater
+Hot water cylinder
+Radiator heater
+Ice bag
+Water pillow
+Waterbed mattress
+Water chair
+Fish pond pump
+Water feature
+Garden fountain
+Tabletop fountain
+Drinking trough
+Rain gauge cylinder
+Rain bucket
+Water wheel buckets
+Noria
+Shaduf
+Persian well
+Stepwell
+Qanat
+Cistern underground
+Basilica Cistern
+Roman aqueduct
+Water channel
+Irrigation pond
+Farm pond
+Dugout
+Stock pond
+Tank pond
+Kettle pond
+Prairie pothole
+Playa lake
+Dry lake after rain
+Desert spring
+Artesian well
+Borehole
+Tube well
+Hand pump well
+Draw well
+Bucket well

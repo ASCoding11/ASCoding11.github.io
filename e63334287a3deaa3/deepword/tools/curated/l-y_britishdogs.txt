@@ -45,3 +45,32 @@ Dandie Dinmont terrier
 Sealyham terrier
 Kerry blue terrier
 Lancashire heeler
+
+[add]
+King Charles Spaniel|English toy spaniel
+Wire fox terrier|wire haired fox terrier
+Roseneath terrier
+Pocket beagle
+Llewellin setter
+Laverack setter
+irish setter|red setter|irish red setter
+Tweed water spaniel
+Southern hound
+North Country beagle
+Turnspit dog
+Smithfield sheepdog|Smithfield collie
+Hairy mou'ed collie
+Victorian bulldog
+Dorset Olde Tyme Bulldogge
+Longdog
+Bedlington lurcher
+Sprocker spaniel
+kerry blue terrier|irish blue terrier
+irish wolfhound|irish wolf dog
+scottish deerhound|deerhound
+golden retriever|golden
+labrador|lab|labrador dog
+Jack Russell|Parson Jack Russell terrier
+Scottish terrier|Scotch terrier
+rough collie|rough coated collie
+glen of imaal terrier|irish glen terrier

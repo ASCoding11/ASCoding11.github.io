@@ -357,6 +357,645 @@ Dasik|korean tea cookies|dasik cookies|songhwa dasik
 Otap|utap|otap biscuit|cebu otap
 Rosquillos|rosquillo|cebu rosquillos|titay s rosquillos
 Puto seko|puto seco|putoseko
+Chocolate chip walnut cookie
+Neiman Marcus cookie
+Levain cookie
+Insomnia cookie
+Mrs. Fields cookie|mrs fields
+Tate's cookie|tates
+Pepperidge Farm cookie
+Bordeaux cookie
+Geneva cookie
+Brussels cookie
+Sausalito cookie
+Nantucket cookie
+Fudge Shoppe cookie
+Chips Deluxe
+Soft Batch
+Club cracker cookie
+Thins Oreo
+Peanut butter Oreo
+Birthday cake Oreo
+Lemon Oreo
+Keebler Grasshopper
+Archway cookie
+Archway Iced Oatmeal
+Iced animal cookie
+Stauffer's animal crackers
+Biscoff|lotus biscoff
+Bahlsen cookie
+Leibniz butter biscuit|leibniz keks
+Choco Leibniz
+Pick Up bar
+Hit cookie
+Prinzen Rolle
+Delacre cookie
+Danish butter cookie|royal dansk
+Kjeldsens cookie
+Caramel digestive
+Jaffa Cake
+Shortcake biscuit
+Fruit shortcake
+Lincoln biscuit
+Morning Coffee biscuit
+Coconut ring
+Iced gem
+Wagon Wheel
+Penguin biscuit
+Club biscuit
+Fox's Crunch Cream
+Chocolate finger
+Chocolate chip Hobnob
+Lemon puff
+Fruit Club biscuit
+Tunnock's Caramel Wafer
+Kimberley biscuit
+Mikado biscuit
+Coconut Cream biscuit
+Arnott's Shapes
+Monte biscuit
+Kingston biscuit
+Venetian biscuit
+Teddy Bear biscuit
+Mint Slice
+Tim Tam Double Coat
+Nice biscuit with sugar
+Louise cake slice
+Toffee pop
+Krispie biscuit
+Afghan biscuit
+Ginger crunch
+Duskies
+Boudoir biscuit
+Lady finger
+Savoiardi
+Pavesini
+Gocciole
+Pan di Stelle
+Abbracci
+Macine
+Tarallucci
+Baiocchi
+Oro Saiwa
+Ringo cookie
+Kinder Cereali cookie
+Togo cookie
+Prince biscuit|prince de lu
+Petit Écolier|petit ecolier
+Granola cookie
+Pim's
+Mikado
+Paille d'Or
+Choco BN
+Petit Lu
+Galette St Michel
+Palet breton
+Biscuit de Savoie
+Calisson
+Navettes de Marseille
+Macaron d'Amiens
+Rocher coco
+Financier
+Canistrelli
+Crêpe dentelle|crepe dentelle
+Bretzel cookie
+Taai-taai
+Gevulde koek
+Kletskop
+Bitterkoekje
+Spritsen
+Amandelkoekje
+Sprits
+Stroopkoek
+Bastogne biscuit
+Lukken
+Pain d'amande
+Couque de Dinant
+Ausstecherle
+Terrassenplätzchen
+Hildabrötchen
+Haselnussmakronen
+Schwarz-Weiss-Gebäck
+Dominostein
+Magenbrot
+Ischler cookie
+Totebeinli
+Biberli
+Schmelzbrötli
+Kokosflocken cookie
+Kolasnittar
+Chokladsnittar
+Havreflarn
+Mazarin
+Syltkakor
+Brysselkex
+Strassburgare
+Klejner
+Jødekager
+Finskbrød
+Kammerjunker
+Goro
+Sirupsnipp
+Hjortetakk
+Berlinerkrans
+Sandkaker
+Smultringer
+Joulutortut
+Sandkakor
+Kringla
+Kolache cookie
+Kołaczki|kolacky
+Kruche ciasteczka
+Mazurek
+Rogaliki
+Linecké cukroví|linecke
+Vanilkové rohlíčky
+Pracny
+Vosí hnízda
+Medové perníčky
+Ischler
+Zserbó
+Mézeskalács
+Kiflice
+Medenjaci
+Paprenjaci
+Licitar
+Bajadera
+Tahinli kurabiye
+Ay çöreği|ay coregi
+Kandil simidi
+Hurma tatlısı
+Kourabiedes cookie
+Moustokouloura
+Amygdalota
+Pasteli
+Kaak bel tamer
+Maamoul madd
+Barazek cookie
+Montecaos
+Sablés marocains
+Millionaire's shortbread
+Caramel shortbread
+Empire cookie
+Paris buns
+Abernethy
+Bannock biscuit
+Oatcake biscuit
+Flapjack cookie
+Welsh cake
+Easter biscuit
+Cornish fairing
+Grantham gingerbread
+Ormskirk gingerbread
+Jumbles
+Ratafia biscuit
+Macaroon biscuit
+Bocconotti
+Mostaccioli napoletani
+Pizzicati
+Pasticcini di mandorla
+Paste di mandorla
+Baci di Alassio
+Torcetti
+Paste di meliga
+Krumiri cookie
+Ossi di morto
+Fave dei morti
+Sospiri
+Cuddureddi
+Sesame regina
+Zuccherini
+Ciambelline al vino
+Lady fingers
+Mexican wedding cookie
+Russian tea cake
+Butterball cookie
+Hojaldras
+Galletas de nata
+Roscos
+Pestiños
+Rosquillas
+Carquiñolis
+Panellets
+Tejas de Toledo
+Almendrados
+Neules
+Conitos
+Pepitos
+Rosquinhas
+Biscoitos de polvilho
+Sequilhos cookie
+Bem-casado
+Galletas de animalitos
+Marranitos cookie
+Galleta de higo
+Coyotas
+Besitos de coco
+Piononos cookie
+Merengues
+Chilenitos
+Calzones rotos
+Cocadas
+Cucas
+Rosquetes
+Galletas Saladitas
+Chiricanas
+Mantecadas
+Polvorosas
+Snickerdoodle bar
+Oatmeal butterscotch cookie
+Red velvet crinkle cookie
+Gingerbread man cookie
+Gingerbread house cookie
+Chocolate peppermint cookie
+Eggnog cookie
+Fruitcake cookie
+Apple cider cookie
+Sweet potato cookie
+Zucchini cookie
+Banana bread cookie
+Banana oatmeal cookie
+Breakfast cookie
+Lactation cookie
+Protein cookie
+Keto cookie
+Vegan cookie
+Gluten-free cookie
+Paleo cookie
+Flourless chocolate cookie
+Three-ingredient peanut butter cookie
+Coconut flour cookie
+Oat flour cookie
+Cake mix cookie
+Pudding cookie
+Cream cheese cookie
+Cheesecake cookie
+Cookie butter cookie
+Oreo stuffed cookie
+Reese's cookie
+Peanut butter cup cookie
+Snickers cookie
+Twix cookie
+Kit Kat cookie
+Butterfinger cookie
+Rolo cookie
+Peppermint patty cookie
+Junior Mint cookie
+Cereal cookie
+Cornflake cookie
+Rice Krispie cookie
+Fruity Pebbles cookie
+Cap'n Crunch cookie
+Lucky Charms cookie
+Cinnamon Toast Crunch cookie
+Pretzel cookie
+Chocolate pretzel cookie
+Trail mix cookie
+Sunflower seed cookie
+Pistachio cookie
+Walnut cookie
+Cashew cookie
+Hazelnut cookie
+Coconut chocolate chip cookie
+Coconut macadamia cookie
+Hawaiian cookie
+Mango cookie
+Lime cookie
+Key lime cookie
+Orange cookie
+Orange cranberry cookie
+Cranberry white chocolate cookie
+Chocolate cherry cookie
+Strawberry cookie
+Raspberry cookie
+Blueberry cookie
+Lemon blueberry cookie
+Lemon poppy seed cookie
+Poppy seed cookie
+Lavender cookie
+Rose cookie
+Earl Grey cookie
+Coffee cookie
+Espresso cookie
+Mocha cookie
+Tiramisu cookie
+Churro cookie
+Horchata cookie
+Brown butter cookie
+Spice drop cookie
+Gumdrop cookie
+Jelly bean cookie
+Rocky road cookie
+Moon pie
+Whoopie pie
+Sandwich cream cookie
+Ice cream sandwich cookie
+Jam sandwich cookie
+Raspberry thumbprint
+Chocolate thumbprint
+Rainbow cookie bar
+Sprinkle sugar cookie
+Decorated sugar cookie
+Frosted cutout cookie
+Glazed cookie
+Lemon glaze cookie
+Cookie dough cookie
+Cookie bar
+Chocolate chip cookie bar
+Congo bar
+Scotcheroo
+Nanaimo bar
+Matrimonial square
+Butter tart square
+Oatmeal bar
+Crumble bar
+Raspberry bar
+Pecan bar
+Toffee bar
+Shortbread bar
+Biscotti cookie
+Pistachio biscotti
+Kichel cookie
+Black and white
+Kaak cookie
+Almond cookie
+Chinese almond cookie
+Pineapple tart cookie
+Semprit
+Kue sagu
+Kue kacang
+Bangkit
+Biskut dahlia
+Biskut suji
+Biskut mazola
+Cat's tongue cookie
+White Lover
+Shiroi Koibito
+Hato Sable
+Yatsuhashi
+Senbei
+Kawara senbei
+Tamago boro
+Bisco
+Country Ma'am
+Alfort
+Choco Pie
+Lotte Choco Pie
+Homerun Ball
+Hodu-gwaja
+Butter waffle cookie
+Matcha shortbread
+Red bean cookie
+Mochi cookie
+Sakura cookie
+Yuzu cookie
+Miso cookie
+Kinako cookie
+Hojicha cookie
+Nankhatai cookie
+Shrewsbury biscuit Pune
+Karachi fruit biscuit
+Osmania
+Atta biscuit
+Bakarkhani
+Khari biscuit
+Rusk biscuit
+Butter biscuit
+Marie gold
+Good Day biscuit
+Hide & Seek|hide and seek
+Monaco biscuit
+Krackjack
+Jim Jam
+Dark Fantasy
+Milk Bikis
+Tiger biscuit
+Nice Time biscuit
+50-50 biscuit
+Unibic cookie
+Little Hearts
+Treat biscuit
+Kurabiya
+Koloocheh
+Nan-e gerdui
+Nan-e badami
+Kolompeh
+Gata
+Ghotab
+Shirini keshmeshi
+Persian raisin cookie
+Kahk cookie
+Anzac
+Lamington cookie
+Jam drop cookie
+Hundreds and thousands biscuit
+Gingerbread biscuit
+Gingernut biscuit
+Brown sugar shortbread
+Lavender shortbread
+Chocolate shortbread
+Rosemary shortbread
+Earl Grey shortbread
+Whipped shortbread
+Cornstarch cookie
+Sand dollar cookie
+Moravian spice cookie
+Moravian cookie
+Pennsylvania Dutch sugar cookie
+Amish sugar cookie
+Joe Frogger
+Jumble cookie
+Tea cake cookie
+Teacake
+Southern tea cake
+Praline cookie
+Praline pecan cookie
+Bourbon ball
+Rum ball
+Cowboy
+Pecan tassie
+Lady lock
+Clothespin cookie
+Kolache
+Nut horn
+Apricot horn
+Hungarian kiffle
+Ischler biscuit
+Sacher cookie
+Austrian vanilla crescent
+Black Forest cookie
+Bee sting cookie
+No-bake chocolate oatmeal cookie
+Avalanche cookie
+Cornflake wreath
+Christmas wreath cookie
+Mint meltaway
+Meltaway cookie
+Butter rum cookie
+Rum raisin cookie
+Wine cookie
+Prosecco cookie
+Cheese cookie
+Cheddar cookie
+Bacon cookie
+Olive oil cookie
+Tahini chocolate chip cookie
+Halva cookie
+Chia seed cookie
+Flaxseed cookie
+Quinoa cookie
+Granola cookie bar
+Energy cookie
+Apricot cookie
+Peach cookie
+Plum cookie
+Pear cookie
+Apple pie cookie
+Pie crust cookie
+Cherry pie cookie
+Pecan pie cookie
+Kettle corn cookie
+Popcorn cookie
+Chocolate-dipped cookie
+Half-dipped shortbread
+Dipped biscotti
+Jumbo cookie
+Mini cookie
+Cookie bite
+Chewy cookie
+Crispy cookie
+Soft cookie
+Cakey cookie
+Thin and crispy cookie
+Cream-filled wafer
+Hazelnut wafer
+Loacker wafer
+Manner wafer|manner neapolitaner
+Quadratini
+Waffle cookie
+Stroopwafel cookie
+Pizzelle wafer
+Belgian waffle cookie
+Gaufrette cookie
+Chocolate sugar cookie
+Brown butter chocolate chip cookie
+Sea salt chocolate chip cookie
+Dark chocolate chip cookie
+Milk chocolate chip cookie
+Chocolate wafer cookie
+Famous chocolate wafer
+Chocolate orange cookie
+Chocolate hazelnut cookie
+Peanut butter oatmeal cookie
+Peanut butter chocolate chip cookie
+Oatmeal cranberry cookie
+Oatmeal coconut cookie
+Oatmeal date cookie
+Oatmeal walnut cookie
+Oat crisp
+Oaty biscuit
+Coconut oat cookie
+Soft gingerbread cookie
+Crystallized ginger cookie
+Cardamom cookie
+Nutmeg cookie
+Maple pecan cookie
+Maple walnut cookie
+Maple leaf cream cookie
+Honey cookie
+Honey oat cookie
+Lemon ricotta cookie
+Orange creamsicle cookie
+Grapefruit cookie
+Coconut lime cookie
+Strawberry shortcake cookie
+Strawberry cheesecake cookie
+Blueberry muffin cookie
+Raspberry almond cookie
+Almond sugar cookie
+Pistachio cranberry cookie
+Walnut crescent
+Pecan crescent
+Hazelnut crescent
+Chocolate crescent cookie
+Snowflake cookie
+Snowman cookie
+Christmas tree cookie
+Reindeer cookie
+Santa cookie
+Halloween cookie
+Pumpkin sugar cookie
+Ghost cookie
+Witch finger cookie
+Valentine cookie
+Heart cookie
+Shamrock cookie
+Easter egg cookie
+Bunny cookie
+Flag cookie
+Fourth of July cookie
+Graduation cookie
+Baby shower cookie
+Monogram cookie
+Message cookie
+Chocolate fortune cookie
+Dinosaur cookie
+Bear cookie
+Fish cookie
+Teddy bear cookie
+Number cookie
+Sandwich wafer
+Cream sandwich
+Vanilla sandwich cookie
+Chocolate sandwich cookie
+Lemon sandwich cookie
+Peanut butter creme cookie
+Duplex cookie
+Fudge-covered cookie
+Chocolate-covered graham
+Graham cookie
+Cinnamon graham
+Animal cracker cookie
+Almond thin
+Lemon thin
+Chocolate thin
+Butter thin
+Thin crisp cookie
+Sponge finger
+Langue de chat cookie
+Boudoir
+Savoyard
+Cigar cookie
+Bar cookie
+Molded cookie
+Piped cookie
+Twice-baked cookie
+Pavlova cookie
+Coconut meringue cookie
+Chocolate meringue cookie
+Almond paste cookie
+Marzipan cookie
+Nonpareil cookie
+Sprinkle sandwich cookie
+Jam-filled cookie
+Apricot thumbprint
+Lemon curd thumbprint
+Caramel thumbprint
+Nutella thumbprint
+Peanut butter and jelly cookie
+PB&J cookie|pbj cookie
+Elvis cookie
+Banana cream cookie
+Cookie sandwich
+Ice cream cookie
+Cookie cup
+Cookie dough bite
+Cookie bark
+Cookie brittle
+Puddle cookie
+Pan-banging cookie
+Bakery-style cookie
+Tea cookie
 
 [drop]
 # Not cookies: the bare word (which also swallowed "cracker" and "biscuit"), a dog treat, cakes built from

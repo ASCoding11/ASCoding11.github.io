@@ -39,3 +39,14 @@ Ivory Coast
 Burundi
 Malawi
 East Timor
+
+[add]
+Mauritius
+Cape Verde
+Portugal
+Spain
+Belize
+Suriname
+Cook Islands
+South Africa
+Tonga

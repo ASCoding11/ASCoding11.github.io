@@ -45,3 +45,475 @@ surge protector
 webcam cover
 moat
 carbon monoxide detector
+
+[add]
+Home security system
+SimpliSafe
+Vivint
+Brinks Home Security
+Arlo camera
+Nest camera|Google Nest Cam
+Wyze camera
+Blink camera
+Eufy camera
+Ring alarm
+Video doorbell
+CCTV
+Baby monitor
+Nanny cam
+Glass break sensor
+Door sensor
+Window sensor
+Sliding door lock|patio door lock
+Security bar for sliding door|Charley bar
+Door wedge alarm
+Door reinforcement kit
+Strike plate
+Solid core door
+Steel door
+Security door
+Security screen door
+Burglar bars
+Security film
+Laminated glass
+Bulletproof glass
+Hurricane shutters
+Impact windows
+Storm windows
+Hurricane straps
+Roof straps
+Retaining wall
+Flood barrier
+Levee
+Seawall
+French drain
+Gutters
+Downspouts
+Waterproofing
+Water leak detector
+Water shutoff valve
+Smart water valve
+Backflow valve
+Dehumidifier
+Termite inspection
+Termite bait stations
+Pest control
+Ant traps
+Roach motel
+Rat trap
+Cat flap with microchip lock
+German shepherd
+Rottweiler
+Doberman
+Watchdog
+Security patrol
+Gated community
+Doorman
+Concierge
+Building security
+Bouncer
+Landlord
+Home insurance|homeowners insurance
+Renters insurance
+Flood insurance
+Home warranty
+Motion sensor lights
+Smart lights
+Smart plugs on a timer
+Radio left on
+TV left on
+Car in the driveway
+Trimmed bushes
+Gravel driveway
+Spiked fence
+Barbed wire
+Razor wire
+Electric fence
+Privacy fence
+Picket fence
+Wrought iron fence
+Stone wall
+Security gate
+Driveway gate
+Keypad entry
+Key fob
+Keyless entry
+Biometric lock
+Fingerprint lock
+Lockbox
+Key safe
+Spare key with a neighbor
+Gun safe
+Safe deposit box
+Hidden safe
+Wall safe
+Floor safe
+Cash box
+Jewelry safe
+Document safe
+Fire blanket
+Fire sprinkler system
+Fire door
+Smoke alarm batteries
+Heat detector
+Gas leak detector
+Natural gas detector
+Escape ladder
+Fire drill
+Emergency plan
+Emergency kit
+Go bag
+Weather radio
+Storm shelter
+Safe room
+Bunker
+Fallout shelter
+Surge protector power strip
+Whole house surge protector
+GFCI outlet
+Arc fault breaker
+Grounding
+Lightning protection
+Power outage light
+Child safety gate
+Stair gate
+Corner guards
+Furniture anchors
+Window guards
+Window stops
+Toilet lock
+Stove knob covers
+Pool alarm
+Pool cover
+Hot tub cover
+Medicine lock box
+Childproofing
+Doorknob covers
+Pet gate
+Invisible fence
+Password protection
+Passphrase
+PIN code|PIN
+Face unlock
+Iris scanner
+Biometrics
+Security key|YubiKey
+Multi factor authentication|MFA
+Text message code
+Backup codes
+Login alerts
+Single sign on
+Passkey
+Google Authenticator
+Microsoft Authenticator
+Duo
+1Password
+LastPass
+Bitwarden
+Dashlane
+Keeper
+NordPass
+iCloud Keychain
+Google Password Manager
+Apple ID
+Find My
+Find My Device|Find My Android
+Remote lock
+Activation lock
+SIM lock
+SIM PIN
+Carrier lock
+Phone insurance
+Samsung Care+
+Phone tracker
+Tile tracker
+AirTag
+Phone lanyard
+Phone grip
+Phone wallet case
+Waterproof phone case
+Waterproof pouch
+Dry bag
+Rugged case
+Bumper case
+Folio case
+Wallet case
+Clear case
+Silicone case
+Leather case
+Spigen
+Zagg
+Speck
+Casetify
+UAG|Urban Armor Gear
+Pelican case
+Mous
+Camera lens protector
+Privacy screen protector
+Privacy screen
+Laptop privacy filter
+Laptop lock|Kensington lock
+Laptop bag
+Laptop backpack
+Hard shell laptop case
+Keyboard protector
+Screen cleaning cloth
+Laptop stand
+Laptop cooling pad
+Webcam shutter
+Microphone blocker
+Port covers
+Anti theft backpack
+Antimalware
+Antispyware
+Kaspersky
+Avast
+AVG
+Bitdefender
+ESET
+Trend Micro
+Sophos
+Webroot
+Avira
+Panda Security
+Total AV
+Surfshark
+NordVPN
+ExpressVPN
+Proton VPN
+Proton Mail
+Signal
+End to end encryption
+BitLocker
+FileVault
+Disk encryption
+Secure boot
+TPM chip
+Windows Hello
+Windows Firewall
+Windows Update
+Operating system update
+App updates
+Patches
+uBlock Origin
+Location off
+Incognito mode
+Private browsing
+Cookie blocker
+Tracker blocker
+Script blocker
+Safe browsing
+SafeSearch
+Content filter
+Web filter
+Screen Time
+Family Link
+Router password
+WPA2|WPA3
+Hidden network
+Guest network
+Router firewall
+MAC address filtering
+Network security
+Intrusion detection
+Mesh router
+Turning off WPS
+Changing the default password
+Strong Wi Fi password
+Backup drive
+Google Drive backup
+OneDrive
+Dropbox
+Time Machine
+USB flash drive
+Offline backup
+System restore
+Restore point
+Recovery drive
+Safe mode
+Sandbox
+Virtual machine
+Spam blocker
+Call blocker
+Robocall blocker
+Do not disturb
+Not answering unknown calls
+Caller ID
+Scam awareness
+Not downloading strange apps
+Official app store
+App permissions
+Locking your doors
+Closing the windows
+Keeping the garage closed
+Turning off the stove
+Unplugging appliances
+Checking the locks
+Not posting your vacation
+Not opening the door to strangers
+Peephole camera
+Door viewer
+Mail slot cover
+PO box
+Package locker
+Package lockbox
+Shredder
+Identity theft protection
+LifeLock
+Credit freeze
+Credit monitoring
+Fraud alert
+Bank alerts
+Secure mail
+Screen door latch
+Window film
+Blackout curtains
+Frosted glass
+Security sticker
+Yard sign
+Fake camera
+Dummy camera
+Trail camera
+Driveway alarm
+Infrared sensor
+Laser tripwire
+Pressure mat
+Panic alarm
+Medical alert
+Life Alert
+Personal alarm
+Pepper spray
+Home security app
+Alarm monitoring
+Alarm company
+Security company
+Locksmith
+Lock rekeying
+High security lock
+Medeco
+Kwikset
+Schlage
+Yale lock
+August smart lock
+Master Lock
+Abloy
+Mul T Lock
+Sentry safe
+Liberty safe
+Ring Spotlight
+Lorex
+Swann
+Reolink
+Kangaroo security
+Abode
+Cove
+Frontpoint
+Guardian security
+Lifeline
+Fireproof bag
+Fire extinguisher ball
+Earthquake straps
+Earthquake proofing
+Foundation bolts
+Tornado proofing
+Snow guards
+Roof rake
+Ice melt
+Heat tape
+Pipe insulation
+Sump pump alarm
+Weatherstripping
+Caulk
+Sealant
+Siding
+Shingles
+Chimney cap
+Chimney sweep
+Dryer vent cleaning
+Radon mitigation
+Air purifier
+Water filter
+Mold inspection
+Lead paint test
+Asbestos removal
+Home inspection
+Home inspector
+Building codes
+Smart home hub
+Alexa Guard
+Google Home
+Smart smoke detector
+Nest Protect
+Ring Car Cam
+Vacation mode
+Mail hold
+House sitter
+Pet sitter
+Neighborhood app
+Nextdoor
+Citizen app
+Police patrol
+Sheriff
+Security light
+Solar lights
+Spotlights
+Night light
+Cat door
+Lockable mailbox
+Garage door opener
+Garage door lock
+Shed lock
+Bike lock
+U lock
+Chain and padlock
+Hasp
+Latch
+Hook and eye latch
+Sliding bolt
+Barrel bolt
+Door jammer
+Door brace
+Door stopper alarm
+Hinge pins
+Reinforced hinges
+Steel frame
+Concrete walls
+Thick walls
+Castle walls
+Guard tower
+Barricade
+Bollards
+Speed bumps
+Security booth
+Guardhouse
+Turnstile
+Badge reader
+ID badge
+Access card
+Visitor log
+Buzzer
+Call box
+Lobby door
+Gatekeeper
+Butler
+Housekeeper
+Nanny
+Scarecrow
+Gargoyle
+Guardian angel
+Prayer
+Horseshoe over the door
+Dreamcatcher
+Evil eye
+Mezuzah
+Lucky charm
+Talisman
+Amulet
+Trap door
+Secret door
+Hidden room
+Hidden key
+Fake rock key holder
+Diversion safe
+Book safe
+Hidden compartment

@@ -45,3 +45,168 @@ Pastern
 Hock
 Flank
 Coronet
+
+[add]
+Abdomen
+Arm|upper arm
+Stomach
+Esophagus|oesophagus|gullet
+Larynx|voice box
+Pharynx
+Aorta
+Jugular vein
+Jugular groove
+Carotid artery
+Veins
+Arteries
+Blood
+Bladder
+Colon|large colon
+Small colon
+Small intestine
+Large intestine
+Rectum
+Pancreas
+Diaphragm
+Thyroid gland
+Adrenal glands
+Ovaries
+Uterus|womb
+Sheath
+Hamstring
+Gluteal muscles|glutes
+Trapezius
+Latissimus dorsi
+Brachiocephalic muscle|brachiocephalicus
+Longissimus dorsi
+Pectoral muscles|pecs
+Deltoid
+Triceps
+Biceps
+Masseter
+Superficial digital flexor tendon
+Deep digital flexor tendon
+Suspensory ligament
+Check ligament
+Nuchal ligament
+Achilles tendon
+Sesamoid bones|sesamoids
+Long pastern bone
+Short pastern bone
+Carpus
+Tarsus
+Metacarpal
+Metatarsal
+Ulna
+Fibula
+Patella|kneecap
+Calcaneus|heel bone
+Point of buttock
+Point of hip
+Point of elbow
+Ilium
+Ischium
+Pubis
+Sacrum
+Cervical vertebrae
+Thoracic vertebrae
+Lumbar vertebrae
+Atlas
+Axis
+Mandible|lower jaw
+Maxilla|upper jaw
+Nasal bone
+Eye socket|orbit
+Hyoid bone
+Rib cage
+Hoof horn
+Periople
+Coronary band
+Laminae|lamellae
+Digital cushion
+Lateral cartilages|collateral cartilages
+Corium
+Coffin joint
+Fetlock joint
+Hock joint
+Stifle joint
+Hip joint
+Shoulder joint
+Sacroiliac joint
+Premolars
+Cheek teeth
+Tushes|tush
+Milk teeth|baby teeth
+Galvayne's groove|galvaynes groove
+Iris
+Pupil
+Cornea
+Retina
+Lens
+Third eyelid
+Tear ducts
+Sclera
+Ear canal
+Eardrum
+Guttural pouch
+Nasal passages
+False nostril
+Sinuses
+Soft palate
+Hard palate
+Epiglottis
+Bars of the mouth
+Upper lip
+Lower lip
+Tail head
+Snip
+Stripe
+Bald face
+Dorsal stripe
+Dapples
+Whorl|cowlick
+Forehand
+Rump
+Haunches
+Quarters
+Cannon
+Breast
+Brisket
+Groin
+Navel|belly button
+Coupling
+Hip bone
+Second thigh
+Armpit
+Flexor tendons
+Extensor tendons
+Lymph nodes
+Salivary glands
+Parotid gland
+Pituitary gland
+Spinal cord
+Nerves
+Bone marrow
+Cartilage
+Sweat glands
+Hindgut
+Duodenum
+Jejunum
+Ileum
+Jowl
+Temple
+Nape
+Heart girth
+Fetlock hair|fetlock feathers
+Tail hair
+Muzzle whiskers
+Joints
+Eyebrows
+Forelegs
+Hind feet
+Front feet
+Hoof bars
+Collateral grooves
+Central sulcus
+Seat of corn
+Hoof quarters

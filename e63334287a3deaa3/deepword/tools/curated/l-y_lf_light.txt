@@ -50,3 +50,620 @@ Sky lantern
 Tiki torch
 Kerosene lamp
 Lighthouse
+
+
+[add]
+LED bulb|led light bulb
+LED strip|led strip lights|light strip
+Rope lights
+Icicle lights
+Net lights
+Battery candles|flameless candle|led candle
+Electric candle
+Window candle
+Pillar candle
+Taper candle
+Jar candle
+Hanukkah candles
+Shabbat candles
+Unity candle
+Prayer candle|devotional candle
+Paschal candle
+Church candles
+Candle lantern
+Storm lantern
+Paraffin lamp
+Oil lamp
+Olive oil lamp
+Clay lamp|terracotta lamp
+Tallow candle
+Pine torch|pine knot
+Fire torch
+Brazier
+Fire pit
+Wood stove
+Chiminea
+Hearth
+Bonfire
+Burning barrel
+Firebrand
+Smartphone flashlight|phone flashlight
+Tablet screen
+Monitor|computer monitor
+Kindle|e reader
+Watch light|watch backlight
+Glow in the dark paint
+Luminous paint
+Glow bracelets|glow necklace
+Glow wand
+Light up toy
+Light up wand
+Light up ball
+Light up yo yo
+Flashing collar|light up dog collar
+Brake lights
+Reverse lights|backup lights
+Interior car light|dome light
+Dashboard lights
+Parking lights
+Daytime running lights
+Hazard lights
+Train headlight
+Paper lantern
+Water lanterns
+Light up sign|illuminated sign
+LED sign
+Billboard lights
+Movie projector
+Slide projector
+Overhead projector
+Star projector|galaxy projector
+Plug in night light
+Toilet night light
+Stair lights
+Step lights
+Deck lights
+Garden lights
+Landscape lighting
+Uplighting|uplights
+Downlights
+Security light
+Dusk to dawn light
+Barn light
+Yard light
+Pole light
+Bollard lights
+Wall pack
+High bay lights
+Clamp light|clip light
+Trouble light|drop light
+Inspection light
+Helmet light
+Diving light|dive torch
+Underwater light
+Pool lights
+Aquarium light
+Grow light
+Tanning lamp
+Light therapy lamp|sad lamp
+Studio lights|softbox
+Flashbulb
+Magnesium flash|flash powder
+Speedlight
+Video light
+LED panel
+Light pad
+Light up mirror|lighted mirror
+Bathroom light
+Kitchen light
+Ceiling light
+Flush mount light
+Pot lights
+Light fixture
+Wall light
+Swing arm lamp
+Banker's lamp|bankers lamp
+Piano lamp
+Arc floor lamp
+Tripod lamp
+Mushroom lamp
+Moon lamp
+Fiber optic lamp
+Mood light|mood lighting
+RGB lights|color changing lights
+Philips Hue
+Light dimmer|dimmer switch
+The Clapper
+Pull chain light
+Edison bulb
+Globe light
+Cafe lights|bistro lights
+Patio lights
+Party lights
+Laser lights
+Laser projector
+Club lights
+Follow spot
+Par can
+Moving head light
+Light tower
+Shake flashlight
+Solar flashlight
+Tactical flashlight
+Maglite
+Propane lantern
+Gas lantern
+Railway lantern|railroad lantern
+Ship lantern
+Signal lamp|aldis lamp
+Fresnel lens
+Lightship
+Buoy light
+Landing lights
+Airplane lights|aircraft lights
+Ambulance lights
+Fire truck lights
+Blue lights
+Red light|red flashlight
+UV flashlight|uv light
+Night vision goggles
+Glowing mushrooms|foxfire
+Bioluminescent plankton|glowing plankton
+Anglerfish
+Firefly jar|jar of fireflies
+Northern lights|aurora
+Starlight
+Full moon
+Zippo|zippo lighter
+Candle lighter|long lighter
+Fire starter|fire steel
+Flint
+Magnifying glass
+Daylight
+Light tube|solar tube
+Glass roof
+Glass door
+Open door
+Opening the blinds|raise the blinds
+Reflector
+Reflective tape|reflective vest
+Light pipe
+Cyalume
+Tritium keychain|tritium light
+Glowing watch|luminous watch
+Light up keyboard|backlit keyboard
+PC lights|rgb pc
+Light up pen
+Light up jacket
+Light up costume
+Electric fireplace
+Wall torch|torch sconce
+Cresset
+Betty lamp
+Argand lamp
+Petromax|pressure lamp
+Tilley lamp
+Davy lamp
+Xenon lamp
+Mercury vapor lamp
+Metal halide lamp
+HID lights
+Electroluminescent wire|el wire
+Fiber optic lights
+Light up balloon|led balloon
+Sparkler
+Fire poi
+Diwali lamps|diwali lights
+Hanukkiah
+Advent candles
+Yahrzeit candle
+Altar candles
+Temple lamp
+Butter lamp
+Sanctuary lamp
+Eternal flame
+Olympic torch
+Ceiling lamp
+Hanging lamp
+Hanging lantern
+Pendant lamp
+Island lights|kitchen island pendants
+Linear chandelier
+Crystal chandelier
+Antler chandelier
+Wagon wheel chandelier
+Candle chandelier
+Mason jar light
+Bottle lamp
+Paper lamp|paper lampshade lamp
+Noguchi lamp
+Tiffany lamp
+Stained glass lamp
+Tulip lamp
+Gooseneck lamp
+Architect lamp|anglepoise lamp
+Clip on lamp
+Music stand light
+Picture light
+Art light|gallery light
+Display case light
+Shelf lights
+Drawer light
+Pantry light
+Garage light
+Basement light
+Attic light
+Shed light
+Hallway light
+Stairwell light
+Entryway light
+Foyer chandelier
+Lighted house numbers
+Mailbox light
+Post lantern
+Gate lights
+Fence lights
+Driveway lights
+Pillar lights
+Wall lantern
+Coach light|carriage light
+Gooseneck barn light
+Wall washer light
+Cove lighting
+Toe kick lighting
+Floor lights
+Light up dance floor|led dance floor
+Light up stairs
+Aisle lights
+Emergency lighting
+Rechargeable lantern
+Solar lantern
+Inflatable solar lantern|luci lantern
+Collapsible lantern
+Pop up lantern
+LED lantern
+Moroccan lantern
+Japanese lantern|chochin
+Stone lantern|toro
+Red lanterns
+Lotus lantern
+Star lantern|parol
+Moravian star
+Advent star
+Christmas star
+Christmas village lights
+Blow mold|lighted blow mold
+Light up reindeer
+Inflatable decorations|light up inflatables
+Holiday light show
+Light display
+Lantern festival
+Zoo lights
+Projection mapping
+Neon art
+Open sign|neon open sign
+Lightbox sign
+Backlit sign
+LED screen
+Jumbotron
+Video wall
+Billboard
+Digital billboard
+Times Square lights
+Las Vegas lights|vegas strip lights
+Casino lights
+Theater marquee
+Movie screen
+Mini projector
+Phone screen
+Monitor light bar|screen bar
+Light bar
+Light curtain
+Curtain lights
+Window lights
+Fairy light jar|jar lights
+Firefly lights
+Cloud lamp
+Cloud ceiling lights
+Sunset lamp
+Rainbow projector
+Ocean wave projector
+Aurora projector
+Glowing globe|light up globe
+Light up sign letters|marquee letters
+Light up letters
+Infinity mirror
+Light up bubble tube|bubble lamp
+Bubble light
+Water lamp
+Fountain lights
+Pond lights
+Dock lights
+Boat lights
+Lighthouse beam
+Airport beacon
+Airport lights
+Helipad lights
+Tower lights|aircraft warning lights
+Radio tower lights
+Bridge lights
+Tunnel lights
+Highway lights
+Cats eyes|road reflectors
+Crosswalk lights
+Walk signal
+Railroad crossing lights
+Taxi light
+Flashing arrow board
+Barricade lights
+Light up vest|led vest
+Flashing armband|led armband
+Clip on light|safety light
+Running light
+Leash light
+Bike spoke lights
+Bike helmet light
+Scooter light
+Skateboard lights
+Car underglow|underglow
+Puddle lights
+Glove box light
+Trunk light
+Map light
+Airplane reading light
+Cabin lights
+Overhead light
+Tent light
+Camp light
+Camping string lights
+Duraflame log
+Cooking fire
+Floating candles
+Gel candles
+Soy candle
+Citronella candle
+Bug light|yellow bug light
+Insect light
+Reptile lamp|heat bulb
+Brooder lamp
+Microscope light
+Otoscope
+Surgical light|operating room light
+Dental light
+Exam light
+Caving lamp|caving headlamp
+Hunting light
+Fishing light
+Firelight
+Candlelight
+Lamplight
+Victorian street lamp
+Will o the wisp
+Turnip lantern
+Halloween lights
+Shooting stars
+Milky Way
+Venus
+Starry sky
+Twilight
+Dawn
+Sunrise
+Sunbeam
+Glow of a city|city lights
+Skyglow
+iPad|ipad screen
+Glowing clock|alarm clock light
+Digital clock
+LED clock
+Streamlight
+Fenix flashlight
+Olight
+SureFire
+Petzl headlamp
+Black Diamond headlamp
+Energizer flashlight
+Eveready flashlight
+DeWalt work light
+Milwaukee work light
+Ryobi light
+IKEA lamp
+Govee lights
+Nanoleaf
+LIFX
+Hatch night light
+Glo Worm|glow worm toy
+Twilight turtle
+Book lamp
+Laser pointer
+UV torch|uv flashlight torch
+Blacklight bulb
+Neon bulb
+Three way bulb
+Halogen work light
+Krypton bulb
+Fluorescent tube
+LED tube
+CFL bulb
+Bulb garland
+Number candles
+Sparkler candles
+Relighting candles
+Hurricane candle
+Dinner candles
+Candle centerpiece
+Seal oil lamp|qulliq
+Stone lamp
+Reed torch
+Birch bark torch
+Fat lamp
+Saucer lamp
+Roman oil lamp
+Citronella torch
+Patio torch
+Propane torch
+Fire bowl
+Fire table
+Outdoor fireplace
+Gas fireplace
+Ethanol fireplace|bioethanol fireplace
+Signal fire|beacon fire
+Watch fire
+Yule log
+Toy flashlight
+Light up teddy bear
+Story projector|flashlight projector
+Glow pillow
+Dinosaur night light
+Unicorn night light
+Star night light
+Owl night light
+Projector night light
+Constellation projector
+Planetarium
+Smart display
+Glowworm cave|waitomo glowworms
+Illumination flare|parachute flare
+Star shell
+Nightsun|helicopter searchlight
+Infrared illuminator
+Strobe beacon
+Rescue light
+SOS light
+Distress light
+Balloon light
+Cap lamp
+Hard hat light
+Fresnel light
+Ellipsoidal light|leko
+Cyc light
+Key light
+Fill light
+HMI light
+Kino Flo
+Beauty dish
+Light wand|led wand
+Selfie light
+Roof light
+Rally lights
+Off road lights
+Rock lights
+Xenon headlights
+Projector headlights
+Halogen headlights
+Sealed beam headlight
+Pocket torch
+Light up necklace
+Light up earrings
+Light up glasses|led glasses
+Light up gloves|led gloves
+Light up mask
+Light up helmet
+Light up umbrella
+Light up backpack
+Light up hoverboard
+Light up scooter wheels
+Light up fidget spinner
+Light up frisbee
+Light up football
+Light up soccer ball
+Light up golf ball
+Light up jump rope
+Light up hula hoop
+Light up kite
+Light up bubble wand
+Light up lollipop
+Light up cup
+Light up ice cubes
+Light up coasters
+Light up table
+Light up bed|led bed frame
+Light up headboard
+Lighted makeup mirror|vanity mirror
+Lighted magnifier|magnifying lamp
+Lighted switch|illuminated light switch
+Glow in the dark switch plate
+Glow in the dark tape
+Glow in the dark sand
+Glow in the dark pajamas
+Glow in the dark frisbee
+Glow in the dark yo yo
+Glow in the dark nail polish
+Glow in the dark path|glowing pathway
+Glow in the dark pebbles|glowing pebbles
+Photoluminescent sign
+Tritium sign
+Self luminous exit sign
+Brass lantern
+Punched tin lantern|tin lantern
+Copper lantern
+Shower light
+Hot tub lights
+Spa lights
+Sauna light
+Freezer light
+Range hood light
+Microwave light
+Under bed lights
+Wardrobe light
+Nursery lamp
+Crystal lamp
+Shell lamp
+Driftwood lamp
+Jellyfish lamp
+Galaxy lamp
+Rocket lamp
+Lego lamp
+Minecraft torch
+Floodlight camera
+Spotlight camera
+Solar spotlight
+Solar string lights
+Solar stake lights
+Solar fairy lights
+Solar lamp post
+Solar garden globe
+Solar mason jar
+Wind up lantern
+Crank radio light
+Emergency radio with flashlight
+Power bank flashlight
+USB light
+USB lamp
+Plug in light
+Stick on lights
+Battery lights
+Battery string lights
+Wireless spotlight
+Voice activated lights
+Fanous|ramadan lantern
+Kandil
+Turkish mosaic lamp
+Aarti lamp
+Deepam
+Kuthu vilakku
+Ner tamid
+Santa Lucia crown|candle crown
+Christingle
+Farolito
+Toro nagashi
+Krathong
+Light orb
+Glowing orb
+Floating pool lights
+Glowing cube|led cube
+Electric lantern
+Candle bulb
+Flame bulb|flicker flame bulb
+Fake torches
+Flame lights
+Silk flame lamp
+Light up campfire|fake campfire
+Corner lamp
+Uplight floor lamp
+Daylight lamp
+Artist lamp
+Drafting lamp
+Sewing machine light
+Sewing lamp
+Crafting lamp
+Red night light

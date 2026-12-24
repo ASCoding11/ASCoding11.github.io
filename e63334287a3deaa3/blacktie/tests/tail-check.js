@@ -4,7 +4,8 @@
  *   careless     one who runs at him, one who stands still, one who walks away, and one who loses him and picks up the trail: each ends, with a reason
  *   beats        the seven things between the arch and the cathedral (tailbeats.js): each done wrong by itself, and it is still won; each costs what it
  *                should; their clocks agree at 60, 30 and 15 frames a second; a checkpoint keeps them
- *   missed       a choice left open by losing him still counts once he is found again
+ *   missed       a choice left open by losing him still counts once he is found again (unseeded: far behind after that, the bot now and then loses him
+ *                once more by itself further on, `all`, which is no fault)
  *   wary         mistakes add up: two and then right wins, three loses and says why in both languages, a retry comes back at one and can be won from every
  *                checkpoint, and somebody who is always wrong never finishes, however often they try; one slip is paid for once; four on Easy; by the clock
  *   rate         the meter, the time out of sight and the listening come to the same numbers at 60, 30 and 15 frames a second
@@ -80,8 +81,8 @@ run({
   async missed(b) {
     const p = await open(b);
     for (const id of ['paper', 'twin', 'shade', 'door', 'cut', 'hail', 'walk']) {
-      const r = await p.evaluate(id => { let hit = 0, end = null; RP.Run.cp = 0; RP.Run.cpPos = null; RP.Run.cpS = null; __RP__.start('tail');
-        const r = BOT.run({ fps: 30, wrong: [id], max: 420, at: (S, tl) => { if (!hit && tl.bt[id] === 0 && S < 4 && !tl.cold) { hit = 1; RP.Tail.chill(RP.G.mission); } if (S === 4 && !end) end = tl.bt[id]; } }); return { hit, end, most: r.most, lost: r.lost }; }, id);
+      const r = await p.evaluate(id => { let hit = 0, end = null, lost = 0; RP.Run.cp = 0; RP.Run.cpPos = null; RP.Run.cpS = null; __RP__.start('tail');
+        const r = BOT.run({ fps: 30, wrong: [id], max: 420, at: (S, tl) => { if (!hit && tl.bt[id] === 0 && S < 4 && !tl.cold) { hit = 1; RP.Tail.chill(RP.G.mission); lost = tl.lost; } if (S === 4 && !end) end = tl.bt[id]; } }); return { hit, end, most: r.most, lost, all: r.lost, won: r.won }; }, id);
       console.log('missed', id, JSON.stringify(r)); ok(r.hit && r.end === -1 && r.most >= 1 && r.lost === 1, id + ': he is lost while it is asked, found again, and it still counts as a mistake', r);
     }
   },

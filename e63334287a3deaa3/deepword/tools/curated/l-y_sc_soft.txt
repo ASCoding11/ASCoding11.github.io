@@ -43,3 +43,655 @@ moss
 lamb's ear
 velvet
 Squishmallow
+
+
+[add]
+Kitten
+Puppy
+Baby chick
+Gosling
+Cygnet
+Fawn
+Lamb's wool
+Angora rabbit
+Persian cat
+Ragdoll cat
+Maine Coon
+Samoyed
+Pomeranian
+Chow chow
+Bichon frise
+Shih tzu
+Maltese
+Golden retriever
+Bernese mountain dog
+Old English sheepdog
+Poodle
+Goldendoodle
+Labradoodle
+Cockapoo
+Havanese
+Lhasa apso
+Afghan hound
+Komondor
+Great Pyrenees
+Newfoundland dog
+Alpaca wool
+Vicuña wool
+Mohair
+Merino wool
+Wool
+Lambswool
+Camel hair
+Qiviut
+Yak wool
+Angora wool
+Cotton wool
+Down feathers|down
+Eiderdown
+Duck down
+Goose down
+Down jacket|puffer jacket
+Down comforter
+Down pillow
+Feather pillow
+Body pillow
+Neck pillow|travel pillow
+Pregnancy pillow
+Floor pillow
+Pouf|pouffe
+Ottoman
+Futon
+Daybed
+Loveseat
+Sofa
+Sectional sofa
+Chaise longue
+Bean bag chair
+Waterbed
+Mattress
+Mattress topper
+Pillow top mattress
+Featherbed
+Crib mattress
+Bassinet
+Baby swaddle|swaddle
+Burp cloth
+Muslin
+Receiving blanket
+Security blanket
+Baby onesie|onesie
+Bib
+Diaper
+Baby booties
+Baby hat
+Baby skin
+Baby hair
+Baby food
+Sherpa
+Faux fur
+Plush
+Minky
+Chenille
+Terry cloth
+Microfiber
+Jersey
+Corduroy
+Velour
+Velveteen
+Moleskin
+Chamois
+Flannelette
+Polar fleece
+Cotton flannel
+Brushed cotton
+Egyptian cotton
+Pima cotton
+Bamboo fabric
+Modal
+Tencel
+Rayon
+Charmeuse
+Chiffon
+Tulle
+Organza
+Crepe
+Georgette
+Voile
+Batiste
+Jersey knit
+Knit sweater
+Cardigan
+Cable knit sweater
+Turtleneck
+Cashmere sweater
+Fleece jacket
+Fuzzy socks
+Bed socks
+Leg warmers
+Earmuffs
+Mittens
+Knit hat
+Bobble hat
+Balaclava
+Snood
+Shawl
+Pashmina
+Stole
+Wrap
+Poncho
+Kimono
+Bathrobe
+Dressing gown
+Nightgown
+Sleep mask
+Loungewear
+Joggers
+Sweatshirt
+T-shirt
+Undershirt
+Hair tie
+Headband
+Bucket hat
+Slipper socks
+House shoes
+Uggs
+Sheepskin
+Sheepskin rug
+Shag rug
+Rug
+Bath mat
+Bath towel
+Beach towel
+Hand towel
+Face cloth
+Loofah
+Bath sponge
+Makeup sponge|beauty blender
+Powder puff
+Cotton pad
+Cotton round
+Q-tip
+Toilet paper
+Kleenex
+Facial tissue
+Baby wipes
+Lotion
+Moisturizer
+Body butter
+Face cream
+Hair conditioner
+Shaving foam
+Shaving cream
+Bubble bath foam
+Soap
+Bar of soap
+Wax
+Beeswax
+Clay
+Modeling clay
+Plasticine
+Kinetic sand
+Silly Putty
+Floam
+Squishy toy
+Squishies
+Stress toy
+Foam blocks
+Foam ball
+Foam sword
+Pool noodle
+Foam roller
+Foam pit
+Bounce house
+Ball pit
+Trampoline
+Gymnastics mat
+Wrestling mat
+Crash mat
+Pillow fort
+Pillow fight
+Rag doll
+Cabbage Patch doll
+Stuffed animal|stuffie
+Beanie Baby
+Care Bear
+Furby
+Webkinz
+Jellycat
+Pound Puppy
+Plushie
+Stuffed puppy
+Stuffed kitten
+Stuffed giraffe
+Stuffed lion
+Stuffed octopus
+Stuffed shark
+Stuffed sloth
+Stuffed pig
+Stuffed duck
+Stuffed frog
+Stuffed fox
+Stuffed koala
+Stuffed panda
+Sock puppet
+Hand puppet
+Muppet
+Tassel
+Fringe
+Feather duster
+Paintbrush
+Shaving brush
+Baby brush
+Toothbrush bristles
+Snowflake
+Fresh snow|powder snow
+Fog
+Mist
+Dandelion seeds
+Cattail
+Milkweed fluff
+Thistledown
+Cottonwood fluff
+Lamb's ear plant
+Velvet leaf
+Mullein
+Rose petals
+Tulip petals
+Peony
+Hydrangea
+Carnation
+Moss carpet
+Clover
+Lawn
+Meadow grass
+Leaves
+Fallen leaves
+Mud pie
+Sand dune
+Beach sand
+Clay soil
+Peat
+Compost
+Sawdust
+Wood shavings
+Cork
+Balsa wood
+Foam rubber
+Sponge cake
+Angel food cake
+Chiffon cake
+Pound cake
+Cheesecake
+Mousse
+Chocolate mousse
+Custard
+Flan
+Crème brûlée
+Panna cotta
+Souffle
+Meringue
+Marshmallow fluff
+Whipped butter
+Buttercream
+Frosting
+Cream puff
+Eclair
+Profiterole
+Mochi
+Dumpling
+Bao bun|steamed bun
+Brioche
+Challah
+Milk bread
+Hawaiian rolls
+Burger bun
+Hot dog bun
+Pita
+Naan
+Tortilla
+Waffle
+Soft pretzel
+Soft serve
+Gelato
+Sorbet
+Frozen yogurt
+Milkshake
+Soft cheese
+Camembert
+Ricotta
+Cottage cheese
+Mascarpone
+Burrata
+Goat cheese
+Feta
+Velveeta
+String cheese
+Cheese whiz
+Hummus
+Guacamole
+Mashed avocado
+Refried beans
+Polenta
+Grits
+Risotto
+Porridge
+Cream of wheat
+Applesauce
+Baby food puree
+Jelly
+Jam
+Peanut butter
+Nutella
+Gummy worms
+Jelly beans
+Marshmallow Peeps
+Taffy
+Nougat
+Truffle
+Soft cookie
+Snickerdoodle
+Twinkie
+Ding Dong
+Ho Hos
+Swiss roll
+Jelly roll
+Pudding cup
+Tapioca pudding
+Rice pudding
+Silken tofu
+Egg yolk
+Poached egg
+Soft-boiled egg
+Omelet
+Ripe banana
+Ripe mango
+Ripe avocado
+Ripe tomato
+Kiwi
+Papaya
+Persimmon
+Plum
+Fig
+Strawberry
+Raspberry
+Blueberry
+Grapes
+Overripe fruit
+Baked potato
+Sweet potato
+Steamed vegetables
+Mushroom
+Marshmallow cream
+Oysters
+Scallops
+Fish fillet
+Tender steak
+Pulled pork
+Meatloaf
+Butter chicken
+Lasagna
+Mac and cheese
+Spaghetti
+Udon
+Gnocchi
+Ravioli
+Pierogi
+Tamale
+Baby's bottom
+Newborn baby
+Baby
+Puppy ears
+Puppy belly
+Bunny ears
+Rabbit fur
+Mink
+Ermine
+Sable
+Chinchilla fur
+Beaver fur
+Otter fur
+Fox fur
+Rabbit
+Hare
+Degu
+Hedgehog belly
+Sugar glider
+Slow loris
+Koala bear
+Red panda
+Snow leopard
+Arctic fox
+Snowshoe hare
+Persian kitten
+Duck
+Dove
+Lovebird
+Cockatiel
+Snowy owl
+Ostrich feather
+Peacock feather
+Marabou
+Caterpillar fuzz
+Bumblebee
+Woolly bear caterpillar
+Moth
+Slug
+Worm
+Earthworm
+Sea cucumber
+Sea slug
+Squid
+Manatee
+Dolphin skin
+Beluga
+Seal
+Harp seal pup
+Polar bear cub
+Bear cub
+Lion cub
+Tiger cub
+Panda cub
+Piglet
+Calf
+Foal
+Kid goat
+Baby goat
+Ear
+Belly
+Belly button
+Palm
+Fingertips
+Hair curls
+Ponytail
+Beard
+Eyelashes
+Gums
+Brain
+Fat
+Pillowcase silk
+Satin pillowcase
+Silk scarf
+Silk pajamas
+Satin sheets
+Flannel sheets
+Jersey sheets
+Bamboo sheets
+Linen
+Throw blanket
+Weighted blanket
+Electric blanket
+Afghan blanket
+Crochet blanket
+Fleece blanket
+Sherpa blanket
+Wool blanket
+Heated blanket
+Quilted jacket
+Duvet cover
+Coverlet
+Bedspread
+Pillow sham
+Mattress pad
+Bed skirt
+Canopy
+Drapes
+Cushioned seat
+Car headrest
+Armrest
+Sofa cushion
+Couch cushion
+Chair pad
+Knee pad
+Elbow pad
+Shoulder pad
+Insole
+Gel insole
+Foam insole
+Crocs
+Ballet flats
+Ballet slippers
+Moccasin slippers
+Bunny slippers
+Fuzzy slippers
+Felt hat
+Beret
+Fur hat|ushanka
+Hood
+Fur hood
+Parka
+Fur trim
+Faux fur coat
+Teddy coat
+Shearling
+Shearling jacket
+Suede jacket
+Leather gloves
+Kid leather
+Lambskin
+Calfskin
+Nubuck
+Chalk
+Pastel
+Charcoal
+Crayon
+Graphite
+Pencil eraser
+Soft serve ice cream
+Soft tacos
+Soft-shell crab
+Soft toys
+Lullaby
+Murmur
+Purr
+Kiss
+Hug
+Caress
+Snuggle
+Soft light
+Candlelight
+Rain
+Drizzle
+Light breeze
+Zephyr
+Foam on waves
+Sea foam
+Soap bubbles
+Balloon
+Water balloon
+Water bed
+Jelly shoes
+Silicone
+Gel
+Rubber
+Latex
+Memory foam pillow
+Gel pillow
+Buckwheat pillow
+Kapok
+Polyester fiberfill|fiberfill
+Stuffing
+Batting
+Wadding
+Padding
+Foam padding
+Upholstery foam
+Packing peanuts
+Fabric softener
+Dryer sheet
+Felt pads
+Mouse pad
+Wrist rest
+Earbud tips
+Headphone cushions
+Ear cushions
+Microphone foam|windscreen
+Pet bed
+Cat bed
+Hamster bedding
+Bird nest
+Rabbit hutch bedding
+Saddle pad
+Horse blanket
+Horse nose|horse muzzle
+Mane
+Horse mane
+Lion's mane
+Ponytail palm
+Wisp
+Cobweb
+Spider silk
+Silkworm cocoon
+Cocoon
+Cotton plant
+Cotton boll
+Kapok tree fiber
+Lettuce leaf
+Spinach leaf
+Basil leaf
+Sage leaf
+Mint leaf
+Pillow mint
+Cotton sheets
+Flannel shirt
+Fleece hoodie
+Fleece pajamas
+Footie pajamas
+Sleep sack
+Snuggie
+Slanket
+Blankie
+Lovey
+Sheep's wool
+Llama wool
+Fuzzy blanket
+Fluffy towel
+Turban towel
+Hair towel
+Bath robe slippers
+Sock monkey
+Stuffed teddy
+Teddy bear fur
+Plush pillow
+Marshmallow pillow
+Cloud pillow
+Pillow cloud
+Bean bag toy
+Hacky sack
+Koosh ball
+Squeeze ball
+Gel pack
+Heating pad
+Hot water bottle cover
+Lavender sachet
+Eye pillow
+Doll hair
+Troll doll hair
+Muppet fur
+Sesame Street plush
+Ripe peach skin
+Peach fuzz
+Kiwi skin fuzz
+Baby's hand
+Toddler's cheek
+Grandma's sweater

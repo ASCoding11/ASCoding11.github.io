@@ -49,3 +49,591 @@ Blotter
 Paperweight
 Bobblehead
 Stress ball
+
+[add]
+# ---- office supplies
+Tape dispenser
+Masking tape
+Duct tape
+Washi tape
+Double-sided tape
+Correction tape
+White-out|whiteout
+Liquid paper
+Stapler refills
+Paper clip holder|paper clip dispenser
+Magnetic clip holder
+Thumbtacks|thumbtack
+Map pins
+Bookends
+Book stand
+Document holder
+Copy holder
+File folder
+Hanging folder
+Manila folder
+Expanding file
+Accordion folder
+Portfolio
+Presentation folder
+Sheet protector
+Page protectors
+Report cover
+Dividers|tab dividers
+Index tabs
+Page flags|sticky flags
+Sticky tabs
+Notecards
+Legal pad
+Composition notebook
+Spiral notebook
+Graph paper
+Printer paper
+Lined paper
+Construction paper
+Cardstock
+Tracing paper
+Carbon paper
+Stationery
+Letterhead
+Postcard
+Greeting card
+Thank you note|thank you card
+Stamp|postage stamp
+Postage scale
+Address book
+Phone book
+Desk calendar
+Wall calendar
+Desk clock
+Alarm clock
+Timer
+Kitchen timer
+Pomodoro timer
+Daily planner
+Agenda
+Diary
+To do list
+Desk pad
+Writing pad
+Cork board
+Memo board
+Message pad
+While you were out pad
+Receipt book
+Receipts
+Paperwork
+Documents
+Forms
+Files
+Spreadsheet printout
+Resume
+Bills to pay
+Checkbook
+Calculator tape
+Adding machine
+Abacus
+Pencil cup
+Pen cup
+Pen stand
+Desk tidy
+Drawer organizer
+Supply caddy
+Stacking trays
+Inbox tray
+Outbox tray
+Magazine file
+Desk drawer
+Desk shelf
+Monitor stand
+Monitor riser
+Monitor arm
+Footrest
+Wrist rest
+Keyboard tray
+Ergonomic mouse
+Trackball
+Trackpad|touchpad
+Graphics tablet|drawing tablet
+Pen tablet
+Second monitor
+Desktop computer|desktop
+Laptop
+Tower
+All-in-one computer
+iMac
+MacBook
+Chromebook charger
+Surge protector
+Extension cord
+USB hub
+USB cable
+HDMI cable
+Ethernet cable
+Cable clips
+SD card
+Memory card
+External hard drive
+Floppy disk
+CD|cds
+DVD
+CD case
+Computer speakers
+Desk microphone
+Pop filter
+Desk light|desk lamp
+LED lamp
+Banker's lamp|green lamp
+Lava lamp
+Light bulb
+Night light
+Fairy lights
+Neon sign
+Air purifier
+Humidifier
+Diffuser|essential oil diffuser
+Mini fridge
+Space heater
+Small fan|usb fan
+# ---- personal things
+Coffee mug|mug
+Travel mug
+Tumbler
+Mason jar
+Glass of water
+Can of soda
+Coffee cup
+Coffee
+Tea bags
+Coffee pod
+Sugar packets
+Spoon
+Granola bar
+Protein bar
+Chips
+Cookies
+Candy jar
+Mints
+Breath mints
+Cough drops
+Jelly beans
+Lunch box
+Leftovers
+Banana
+Orange peel
+Fruit bowl
+Bag of chips
+Pretzels
+Nuts
+Popcorn
+Takeout box
+Pizza box
+Paper plate
+Plastic fork
+Chopsticks
+Paper towel
+Wet wipes
+Disinfecting wipes
+Lip balm
+Hand cream
+Eye drops
+Nail file
+Tweezers
+Comb
+Hair clip
+Bobby pins
+Makeup
+Lipstick
+Compact
+Perfume
+Deodorant
+Earrings
+Ring
+Bracelet
+Necklace
+Sunglasses
+Reading glasses
+Glasses case
+Contact lens case
+Vitamins
+Pill bottle
+Pill organizer
+Bandage|band aid
+Ibuprofen
+Thermometer
+Face mask
+Phone stand
+Phone charger
+Smartwatch
+Fitness tracker
+AirPods
+Bluetooth speaker
+Earplugs
+Remote control
+TV remote
+Car keys
+Keychain
+Lanyard
+ID badge
+Badge
+Security badge
+Coins
+Cash
+Credit card
+Gift card
+Receipts pile
+Tickets
+Concert ticket
+Boarding pass
+Passport
+Sticky note pile
+Doodles
+Scrap paper
+Origami
+Paper airplane
+Paper ball
+Pencil shavings
+Eraser crumbs
+Broken pencil
+Pen cap
+Chewed pencil
+Dried out marker
+Empty cup
+Coffee stain
+Coffee ring
+Water ring
+Spill
+Clutter
+Mess
+Junk
+Pile of mail
+Dust bunny
+Cobweb
+Cat hair
+Dog
+Hamster cage
+Fish tank
+Terrarium
+Succulent
+Bonsai
+Air plant
+Bamboo
+Lucky bamboo
+Orchid
+Vase
+Bouquet
+Potted plant
+Fake plant
+Zen garden
+Sand timer
+Desk toy
+Fidget spinner
+Pop it
+Slinky
+Kinetic sand
+Magnetic toy|magnetic desk toy
+Silly putty
+Play-Doh|playdough
+Squishy
+Yo-yo
+Deck of cards
+Dice
+Chess set
+Mini basketball hoop
+Nerf gun
+Toy car
+Figurine
+Statue
+Bust
+Mini flag
+Pennant
+Souvenir
+Postcard from vacation
+Magnet
+Keepsake
+Memento
+Photo
+Photo booth strip
+Polaroid
+Kids' drawing
+Baby picture
+Wedding photo
+Pet photo
+Diploma
+Plaque
+Medal
+Ribbon
+Crystal ball
+Paper lantern
+Model ship
+Model rocket
+Model train
+Lego set
+Puzzle cube
+Rubber duck
+Bobblehead doll
+Troll doll
+Teddy bear
+Plushie
+Pet rock
+Smooth stone
+Pebble
+Pinecone
+Feather
+Coral
+Sand dollar
+Starfish
+Bell jar
+Candle holder
+Incense
+Wax melt
+Tissue box
+Trash can|wastebasket|garbage can
+Recycling bin
+Shredder
+Paper shredder
+Hole puncher refills
+Three hole punch
+Pencil grip
+Pencil extender
+Eraser cap
+Kneaded eraser
+Art eraser
+Sharpener shavings
+Protractor set
+Set square
+Triangle ruler
+Drafting compass
+T-square
+Scale ruler
+Measuring tape
+Tape measure
+Level
+Screwdriver
+Pliers
+Hammer
+Glue gun
+Craft knife|x-acto knife|box cutter
+Utility knife
+Cutting mat
+Paint palette
+Paint brushes
+Water cup
+Watercolors
+Acrylic paint
+Easel
+Canvas
+Sketch pad
+Coloring book
+Activity book
+Puzzle book
+Crossword
+Sudoku
+Word search
+Comic book
+Novel
+Library book
+Cookbook
+Encyclopedia
+Atlas
+Thesaurus
+Manual
+Instruction booklet
+Workbook
+Flash cards
+Study guide
+Exam paper
+Quiz
+Assignment
+Essay
+Project
+Science project
+Poster
+Presentation
+Notes
+Lecture notes
+Sticky note reminder
+Grocery list
+Shopping list
+Schedule
+Timetable
+Class schedule
+Seating chart
+Attendance sheet
+Grade book
+Hall pass
+Teacher's planner
+Red pen
+Grading pen
+Answer key
+Gold stars
+Reward stickers
+Sticker chart
+Apple paperweight
+Teacher mug
+World's best boss mug
+Coffee maker
+Kettle
+Electric kettle
+Water jug
+Pitcher
+Ice pack
+Heating pad
+Blanket
+Cushion
+Pillow
+Sweater
+Jacket
+Scarf
+Gloves
+Umbrella
+Bag
+Tote bag
+Shopping bag
+Lunch bag
+Gym bag
+Packages
+Box
+Shipping box
+Amazon box
+Bubble wrap
+Packing tape
+String
+Twine
+Yarn
+Knitting
+Sewing kit
+Needle and thread
+Safety pins
+Buttons
+Batteries
+Light switch
+Outlet
+Wires
+Cables
+Cords
+Mouse cord
+Wireless mouse
+Wireless keyboard
+Mechanical keyboard
+Gaming keyboard
+Gaming mouse
+RGB lights
+Gaming headset
+Game console
+Handheld console
+Nintendo Switch
+Game cartridge
+Video game case
+Cell phone
+Smartphone
+Flip phone
+Desk phone
+Intercom
+Pager
+Calculator watch
+Graphing calculator
+Scientific calculator
+Barcode scanner
+Card reader
+Credit card machine
+Cash register
+Money tray
+Coin counter
+Ledger
+Accounting book
+Tax forms
+Spreadsheets
+Charts
+Graphs
+Floor plan
+Sketch
+Mood board
+Vision board
+Inspirational quote
+Motivational poster
+Desk sign
+Nameplate
+Door hanger
+Do not disturb sign
+Out of office sign
+Bell for service
+Call bell|service bell
+Visitor log
+Sign-in sheet
+Guest book
+Pens on a chain
+Hot glue sticks
+Rubber cement
+Super glue
+School glue
+Paste
+Ink bottle
+Toner
+Printer ink
+Label tape
+Price tags
+Name badge
+Gift tag
+Luggage tag
+Envelope opener
+Envelope moistener
+Sealing wax
+Wax seal
+Embosser
+Notary stamp
+Self-inking stamp
+Signature stamp
+Paid stamp
+Approved stamp
+Stamp pad
+Sticky pad
+Memo cube
+Page marker
+Bookmark
+Reading lamp
+Magnifier lamp
+Clip lamp
+Swing arm lamp
+Touch lamp
+Salt lamp
+Hand fan
+Paper fan
+Ruler set
+Eraser shield
+Lead refills
+Pencil lead
+Ink refills
+Pen refills
+Cartridges
+Blotting paper
+Calligraphy set
+Drawing pencils
+Chalk pastels
+Oil pastels
+Watercolor set
+Brush holder
+Inkstone
+Seal stamp
+Hanko
+Abacus beads
+Slide rule
+Logbook
+Guest list
+Business plan
+Briefcase lock
+Petty cash box
+Cash box
+Lockbox
+Key holder
+Key tray
+Catch-all tray
+Valet tray
+Jewelry dish
+Trinket box
+Music stand
+Sheet music
+Metronome
+Tuning fork
+Harmonica
+Ukulele

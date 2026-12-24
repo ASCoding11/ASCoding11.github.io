@@ -54,3 +54,431 @@ Bang & Olufsen
 Anker
 Turtle Beach
 HyperX
+
+
+[add]
+Final Audio
+Campfire Audio
+64 Audio
+Etymotic
+Westone
+Noble Audio
+Moondrop
+AudioQuest
+Meze Audio
+ZMF
+Dan Clark Audio|MrSpeakers
+Abyss Headphones
+Fostex
+Monster|Monster Cable
+Soul Electronics
+AfterShokz
+Status Audio
+Sudio
+Libratone
+Nura
+Bragi
+Powerbeats
+Soundcore
+1More
+QCY
+Haylou
+Baseus
+Wicked Audio
+Maxell
+Poly
+Logitech G
+Cooler Master
+EPOS
+Roccat
+Cougar
+Redragon
+Havit
+Fnatic
+Asus ROG
+MSI
+LucidSound
+PDP
+PowerA
+Nacon
+Galaxy Buds
+Pixel Buds
+AirPods Pro
+AirPods Max
+Beats Studio
+Beats Solo
+Beats Pill
+Bose QuietComfort
+Sony WH-1000XM
+Nothing Ear
+Dali
+Q Acoustics
+Monitor Audio
+Elac
+Tannoy
+Mission
+Castle Acoustics
+Spendor
+ProAc
+Harbeth
+Rogers
+Quad
+Dynaudio
+Jamo
+Canton
+Magnepan
+Paradigm
+PSB Speakers
+Totem Acoustic
+Sonus Faber
+Triangle
+Cabasse
+Elipson
+Davis Acoustics
+Wilson Audio
+SVS
+Hsu Research
+REL Acoustics
+Vandersteen
+Thiel
+Magico
+YG Acoustics
+Zu Audio
+Audio Note
+Tekton Design
+Micca
+Dayton Audio
+Audioengine
+Kanto
+Bluesound
+Devialet
+Riva Audio
+Doss
+Oontz
+EcoXGear
+Braven
+iLuv
+Jam Audio
+Majority
+Ruark Audio
+Roberts Radio
+Geneva Sound
+Naim Audio
+Linn
+Arcam
+Rotel
+Audiolab
+Exposure Electronics
+Creek Audio
+Leak
+Avantone
+KRK
+Adam Audio
+M-Audio
+IK Multimedia
+Kali Audio
+Eve Audio
+Barefoot Sound
+PMC
+ATC Loudspeakers
+Amphion
+Quested
+L-Acoustics
+d&b audiotechnik
+RCF
+Turbosound
+Martin Audio
+Nexo
+Alto Professional
+JL Audio
+Hertz
+Morel
+MB Quart
+Sundown Audio
+Skar Audio
+DS18
+Hifonics
+Planet Audio
+Boss Audio
+Dual Electronics
+Sony Xplod
+Memphis Car Audio
+Audison
+Diamond Audio
+Phoenix Gold
+Crunch
+Power Acoustik
+Earthquake Sound
+Image Dynamics
+DD Audio
+American Bass
+Amazon Echo|Echo
+Echo Dot
+Google Home
+Nest Audio
+Nest Hub
+HomePod
+Packard Bell
+Proscan
+Daewoo
+Goldstar
+Konka
+Changhong
+Vu Televisions|Vu
+Onida
+Videocon
+BPL
+Micromax
+Beko
+Vestel
+Finlux
+Alba
+Luxor
+Kogan
+Hyundai
+Seiki
+Apex Digital
+Dynex
+Proton
+Tatung
+Sampo
+Fujitsu
+Runco
+Vidikron
+Sony Bravia|Bravia
+Trinitron
+Aquos
+Regza
+Viera
+Samsung QLED
+The Frame
+LG OLED
+Roku TV
+Pioneer Kuro|Kuro
+Sinotec
+Mecer
+TP Vision
+Metz Blue
+Phase One
+Panasonic Lumix
+OM System
+Konica Minolta
+Zeiss Ikon
+Praktica
+Kiev
+FED
+Polaroid Originals|Impossible Project
+Samsung NX
+Kyocera
+Ansco
+Speed Graphic
+Kodak Instamatic
+Kodak Retina
+Hanimex
+Halina
+Fujica
+Ricoh GR
+Z Cam
+Kinefinity
+Canon EOS
+Canon PowerShot
+Nikon Coolpix
+Sony Cyber-shot|Cybershot
+Sony Handycam|Handycam
+Canon Vixia
+Kodak EasyShare
+Kodak Zi8
+Apeman
+Campark
+Victure
+Crosstour
+Dragon Touch
+YI Technology|YI
+SJCAM
+Garmin VIRB
+Contour
+Drift Innovation
+Polaroid Cube
+Nextbase
+Vantrue
+Viofo
+Hikvision
+Dahua
+Amcrest
+Hanwha|Wisenet
+Uniview
+Annke
+Night Owl
+Defender
+Zmodo
+Kasa
+Tapo
+TP-Link
+Logitech Circle
+Canary
+Abode
+Ezviz
+Imou
+Foscam
+Razer Kiyo
+Microsoft LifeCam
+Elgato Facecam
+Obsbot
+Bushnell
+Browning Trail Cameras
+Stealth Cam
+Moultrie
+Spypoint
+Tactacam
+Wildgame Innovations
+VTech Kidizoom|Kidizoom
+Kodak Smile
+Lomo'Instant
+Leica Sofort
+Instax Mini
+Graflex Speed Graphic
+Rolleiflex
+Leica M
+Nikon F
+Canon AE-1
+Olympus OM
+Pentax K1000
+Pentax Spotmatic
+Contax G2
+Yashica Electro
+Holga 120
+Diana F+
+Lomo LC-A
+Kodak Brownie
+Polaroid SX-70
+Polaroid OneStep
+Fujifilm X100
+Fujifilm Instax Wide
+Sony RX100
+Canon G7 X
+Leica Q
+Hasselblad 500C
+Sigma fp
+Snap Spectacles|Spectacles
+Ray-Ban Meta
+NEC
+Sonos Era
+Sonos Arc
+Sonos Beam
+Bose SoundLink
+Bose Soundbar
+JBL Flip
+JBL Charge
+JBL Boombox
+JBL Go
+JBL Partybox
+UE Boom
+UE Megaboom
+UE Wonderboom
+Marshall Stanmore
+Marshall Emberton
+Bang & Olufsen Beoplay|Beoplay
+Beolit
+Harman Kardon Onyx
+Harman Kardon Aura
+Klipsch The Fives
+Vizio Soundbar
+Samsung Soundbar
+LG Soundbar
+Polk Signa
+Yamaha YAS
+Denon Home
+Amazon Echo Studio|Echo Studio
+Google Nest Mini|Nest Mini
+Apple HomePod mini|HomePod mini
+Tivoli Model One
+Massdrop|Drop
+Koss Porta Pro|Porta Pro
+Sennheiser HD 600|HD 600
+Audio-Technica ATH-M50|ATH-M50
+Sony MDR-7506|MDR-7506
+Beyerdynamic DT 770|DT 770
+AKG K240|K240
+Grado SR80|SR80
+Philips Fidelio|Fidelio
+Shure SE215|SE215
+Bose QC35
+Truthear
+Tin HiFi
+KZ|Knowledge Zenith
+Tangzu
+7Hz
+Kinera
+ThieAudio
+Unique Melody
+Empire Ears
+Vision Ears
+JH Audio|Jerry Harvey Audio
+Cleer Audio
+Urbanista
+Treblab
+Mifo
+Sony SRS
+LG XBoom|XBoom
+Soundboks
+W-King
+Audio Pro
+Como Audio
+Pyle
+Rockville
+Ion Audio
+Gemini Sound
+Pioneer DJ
+Lytro
+Pentacon
+Minox
+Kowa
+Horseman
+Wista
+Toyo View
+Chamonix
+Intrepid Camera
+Ebony Camera
+Shen Hao
+Arca-Swiss
+Widelux
+Hasselblad XPan|XPan
+Supersonic
+Naxa
+Curtis International
+Avera
+Atyme
+Bauhn
+iFFalcon
+Redmi TV
+Mi TV
+Logik
+Technika
+Cello
+JMB
+Sagem
+Walton
+Singer
+Kalley
+Caixun
+Panda Electronics
+Sennheiser Momentum
+Beoplay H95
+Tivoli
+Audio-Technica Sound Burger
+Sonos Roam
+Sonos Move
+Polk Audio
+JBL Tune
+JBL Live
+Sony WF-1000XM
+Sony LinkBuds|LinkBuds
+Beats Fit Pro
+Beats Flex
+Studio Buds
+Skullcandy Crusher|Crusher
+Skullcandy Indy
+Jabra Elite
+Soundcore Liberty
+Soundcore Life
+Soundcore Motion

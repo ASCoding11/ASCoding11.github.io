@@ -43,3 +43,600 @@ philly shell
 peek-a-boo
 cutman
 queensberry rules
+
+[add]
+Shovel hook
+Lead hook
+Rear hook
+Lead uppercut
+Rear uppercut
+Power jab
+Double jab
+Triple jab
+Stiff jab
+Pawing jab
+Flicker jab
+Up jab
+Body jab
+Jab to the body
+Straight
+Straight punch
+Power punch
+Power shot
+Overhand
+Overhand left
+Looping punch
+Corkscrew punch
+Hammer fist
+Backhand
+Backfist
+Shoeshine
+Flurry
+Barrage
+Volley
+Combo
+Counter
+Counter hook
+Counter right
+Cross counter
+Pull counter
+Check right
+Lead right
+Pivot punch
+Gazelle punch
+Solar plexus punch|solar plexus
+Body blow
+Head shot
+Headshot
+Punch to the head
+Hook to the body
+Short punch
+Long punch
+Inside punch
+Glancing blow
+Clean punch
+Clean shot
+Flush punch
+Lucky punch
+One punch knockout
+Knockout artist
+Puncher
+Power puncher
+Counterpuncher
+Volume puncher
+Pressure fighter
+Inside fighter
+Outside fighter
+Stick and move
+Hit and run
+Hit and not get hit
+Defense
+Shell defense
+Cross arm guard|crab defense
+Long guard
+Peekaboo style
+Shoulder roll
+Shoulder block
+Elbow block
+Catch
+Catching
+Duck
+Ducking
+Weave
+Bob
+Lean back
+Pull back
+Step back
+Sidestep
+Angle
+Cut off the ring
+Cutting off the ring
+Ring generalship
+Ring control
+Center of the ring
+Ring center
+Footwork drills
+Lateral movement
+Bouncing
+Shuffle
+Ali shuffle
+Push off
+Step in
+Lunge
+Range
+Distance
+Jab range
+Punching range
+Clinch work
+Tie up
+Hold and hit
+Hitting on the break
+Break
+Separate
+Stop
+Box
+Fight on
+Time
+Seconds out
+Ding ding
+Final bell
+Opening bell
+First round
+Last round
+Championship rounds
+Swing round
+Robbery
+Close fight
+Fight of the night
+Fight of the year
+Knockout of the year
+Upset
+Comeback
+Wobbled
+Rocked
+Hurt
+Stunned
+Buzzed
+Dazed
+Out cold
+Lights out
+Flatlined
+Kayo|KO
+Stopped
+Retired
+Corner retirement
+Corner stoppage
+Referee stoppage
+Doctor stoppage
+Technical decision
+Technical draw
+Split draw
+Unanimous draw
+Points win
+Points loss
+Win by knockout
+Win by decision
+Disqualified
+Point deduction
+Deducted point
+Warning
+Foul
+Headbutt
+Head clash
+Accidental headbutt
+Rabbit punching
+Holding and hitting
+Elbow
+Thumbing
+Laces
+Hitting after the bell
+Spitting out the mouthpiece
+Cut eye
+Cut over the eye
+Swollen eye
+Closed eye
+Busted lip
+Broken nose
+Enswell
+Vaseline
+Adrenaline chloride
+Ice pack
+Smelling salts
+Ringside doctor
+Ringside physician
+Commission
+Athletic commission
+Boxing commission
+Sanctioning body
+Ring magazine
+The ring
+Ring belt
+Green belt
+WBC belt
+Lonsdale belt
+Title belt
+Interim champion
+Regular champion
+Super champion
+Franchise champion
+Champion in recess
+Emeritus champion
+Two weight champion
+Three weight champion
+Four division champion
+Belt holder
+Titlist
+Kingpin
+Number one contender
+Top contender
+Ranked contender
+Prospect
+Up and comer
+Gatekeeper
+Tomato can
+Bum of the month
+Tune up fight
+Tune up
+Eliminator
+Final eliminator
+Unification fight|unification bout
+Superfight
+Mega fight
+Purse bid
+Fight purse
+Undercard bout
+Co main event
+Swing bout
+Opener
+Walkout bout
+Headliner
+Fight card
+Fight poster
+Press conference
+Presser
+Face off photo
+Trash talk
+Ceremonial weigh in
+Rehydration clause
+Day of weight
+Weight cut
+Cutting weight
+Missed weight
+Overweight
+Rehydrate
+Fight week
+Open workout
+Media day
+Camp
+Sparring session
+Hard sparring
+Light sparring
+Bag work
+Heavy bag
+Heavy bag work
+Banana bag
+Uppercut bag
+Maize bag
+Slip bag
+Reflex bag
+Reflex ball
+Floor to ceiling ball
+Pads
+Mitts
+Mitt work
+Pad work
+Thai pads
+Coach mitts
+Bag gloves
+Sparring gloves
+Fight gloves
+Training gloves
+Lace up gloves
+Velcro gloves
+Sixteen ounce gloves|16 oz gloves
+Ten ounce gloves|10 oz gloves
+Eight ounce gloves
+Glove weight
+Mouthpiece
+Gum shield
+Cup
+Foul protector
+No foul protector
+Wraps
+Gauze
+Tape job
+Taping hands
+Boxing shoes
+High tops
+Satin robe
+Shorts
+Waistband
+Vest
+Amateur vest
+Singlet
+Headguard
+Face saver
+Nose guard
+Cheek protector
+Ropes training
+Skipping
+Skip rope
+Running
+Sprints
+Hill sprints
+Roadwork at dawn
+Sit ups
+Push ups
+Medicine ball
+Tire flips
+Sledgehammer
+Neck bridges
+Calisthenics
+Conditioning
+Stamina
+Cardio
+Gas tank
+Second wind
+Gassed
+Punched out
+Fatigue
+Rope a dope strategy
+Boxing ring
+Squared circle
+Apron
+Ring apron
+Ring post
+Ring steps
+Corner pad
+Corner cushion
+Ring ropes
+Top rope
+Bottom rope
+Middle rope
+Canvas floor
+Mat
+Bell ringer
+Timekeeper
+Round card girl
+Round girl
+Announcer
+Commentator
+Color commentator
+Inspector
+Second
+Chief second
+Corner team
+Cut man
+Trainer in the corner
+Water boy
+Stool in the corner
+Towel
+Throw in the white towel
+White towel
+Quit on the stool
+No mas
+Corner advice
+Instructions
+Game plan
+Adjustments
+Scouting
+Tape study
+Fight film
+Boxing film
+Southpaw stance
+Orthodox stance
+Square stance
+Bladed stance
+Open stance
+Closed stance
+Converted southpaw
+Lefty
+Righty
+Lead leg
+Back foot
+Front foot
+Balls of the feet
+Weight transfer
+Hip rotation
+Snap
+Torque
+Leverage
+Power
+Speed
+Timing
+Rhythm
+Accuracy
+Precision
+Ring IQ
+Ring smarts
+Boxing IQ
+Heart
+Grit
+Will
+Killer instinct
+Finisher
+Finishing
+Closing the show
+Go for the kill
+Smell blood
+Bleeding cut
+Blood
+Sweat
+Spit
+Sweat bucket
+Bucket
+Stool
+Bench
+Dressing room
+Locker room
+Tunnel
+Ring entrance
+Entrance music
+Walkout song
+Belt ceremony
+Raise the hand
+Hand raised
+Arm raised
+And still
+And new
+Judges scorecard
+Ten point must system
+Round scoring
+10 9 round
+10 8 round
+Even round
+Clean punching
+Effective aggression
+Punch stats
+Compubox
+Landed punches
+Thrown punches
+Punch output
+Connect percentage
+Plus minus
+Ring rust
+Layoff
+Comeback fight
+Retirement
+Unretire
+Hall of fame
+Hall of famer
+International boxing hall of fame
+Fighter of the year
+Pound for pound king
+Undisputed
+Four belt era
+Lineal title
+The man who beat the man
+Paper champion
+Belt collector
+Alphabet titles
+Alphabet belts
+Boxing promoter
+Fight promotion
+Top rank
+Golden boy
+Matchroom
+Premier boxing champions
+DAZN
+Showtime boxing
+HBO boxing
+Fight of the century
+Battle of the long count
+Long count
+Phantom punch
+Fan man
+Bite fight
+Ear bite
+Thrilla
+Rumble
+Brawl
+Slugfest
+War
+Barn burner
+Shootout
+Chess match
+Boxing match
+Prize fight
+Exhibition
+Exhibition bout
+Smoker
+Club fight
+Tough man contest
+Toughman
+Pro debut
+Debut
+Record
+Undefeated record
+Unbeaten
+Zero
+Knockout ratio
+Knockout percentage
+Win streak
+Losing streak
+Comeback win
+Loss
+Defeat by knockout
+Glass chin
+Chin check
+Taking a punch
+Eat a punch
+Walk through punches
+Absorb punches
+Punch resistance
+Durability
+Shopworn
+Faded
+Shot fighter
+Over the hill
+Old lion
+Young lion
+Hungry fighter
+Hometown hero
+Hometown decision
+Away fighter
+B side
+A side
+Opponent pick
+Short notice
+Late replacement
+Step aside money
+Rematch clause
+Trilogy fight
+Grudge match
+Bad blood
+Beef
+Rivalry
+Callout
+Calling out
+Ducked
+Cherry pick
+Cherry picking
+Padded record
+Boxrec
+Fight week hype
+Fight odds
+Underdog
+Favorite
+Betting odds
+Stunner
+Big upset
+Massive upset
+Buster douglas
+Mike tyson
+Iron mike
+Joe frazier
+George foreman
+Sugar ray robinson
+Sugar ray leonard
+Floyd mayweather
+Manny pacquiao
+Joe louis
+Rocky marciano
+Jack dempsey
+Jack johnson
+Evander holyfield
+Lennox lewis
+Oscar de la hoya
+Marvin hagler
+Thomas hearns
+Roberto duran
+Julio cesar chavez
+Canelo alvarez
+Gennady golovkin
+Tyson fury
+Anthony joshua
+Deontay wilder
+Oleksandr usyk
+Naoya inoue
+Terence crawford
+Vasyl lomachenko
+Wladimir klitschko
+Vitali klitschko
+Larry holmes
+Sonny liston
+Floyd patterson
+Archie moore
+Henry armstrong
+Willie pep
+Ray mancini
+Arturo gatti
+Micky ward
+Bernard hopkins
+Roy jones jr
+Pernell whitaker
+Felix trinidad
+Ricky hatton
+Naseem hamed
+Joe calzaghe
+Claressa shields
+Katie taylor
+Laila ali
+Christy martin
+Amanda serrano
+Jake paul
+Apollo creed
+Ivan drago
+Clubber lang
+Adonis creed
+Creed

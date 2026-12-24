@@ -44,3 +44,244 @@ mre
 hardtack
 pemmican
 shelf-stable milk
+
+[add]
+Chicken noodle soup
+Tomato soup
+Clam chowder
+Minestrone
+Split pea soup
+Cream of mushroom soup
+Campbells soup
+Progresso
+Chunky soup
+Canned stew
+Hormel chili
+Beanee Weenee
+Canned potatoes
+Canned carrots
+Canned peas
+Canned beets
+Canned spinach
+Canned yams
+Canned pears
+Canned cherries
+Chickpeas|garbanzo beans
+Kidney beans
+Pinto beans
+Refried beans
+Navy beans
+Lima beans
+Canned crab
+Canned clams
+Canned oysters
+Smoked oysters
+Kippers
+Anchovies
+Canned mackerel
+Corned beef
+Deviled ham
+Canned turkey
+Canned roast beef
+Canned bacon
+Canned butter
+Easy Cheese|spray cheese
+Cheez Whiz
+Canned tamales
+Backpackers Pantry
+Peak Refuel
+Good To Go
+Knorr sides
+Rice A Roni
+Pasta Roni
+Idahoan potatoes
+Bulgur
+Polenta
+Grits
+Cream of Wheat
+Dehydrated hash browns
+Dried beans
+Split peas
+Barley
+Top Ramen
+Maruchan
+Shin Ramyun
+Miso soup packets
+Dehydrated vegetables
+Dried mushrooms
+Dried onions
+Freeze dried fruit
+Freeze dried strawberries
+Prunes
+Coconut flakes
+Pecans
+Walnuts
+Hazelnuts
+Macadamia nuts
+Brazil nuts
+Pine nuts
+Peanut butter packets
+Almond butter
+Sunflower butter
+Stroopwafel|honey stinger waffles
+Energy gels
+Energy chews
+Larabar
+RXBar
+Kind bar
+Quest bar
+Kodiak Cakes
+Bisquick
+Jiffy cornbread mix|cornbread mix
+Bannock
+Biscuit mix
+Dutch oven cobbler
+Chocolate bars
+Jolly Ranchers
+Lollipops
+Life Savers
+Mints
+Meat sticks
+Pepperoni
+Hard salami
+Landjaeger
+Smoked salmon
+Tuna packets
+Chicken packets
+Spam singles
+Hard cheese
+Parmesan
+Cheddar
+Ghee
+Shortening
+Crisco
+Lard
+Peanut oil
+Powdered butter
+Nido
+Coffee creamer
+Coffee mate
+Ground coffee
+Coffee beans
+Starbucks Via
+Apple cider packets
+Tang
+Crystal Light
+Nuun
+Gatorade powder
+UHT milk|boxed milk
+Soy milk
+Gallon jugs of water
+Distilled water
+Spring water
+Canned water
+Ensure
+Boost
+Soylent
+Huel
+Meal replacement shakes
+Cat food
+Matzo
+Melba toast
+Pilot bread
+Rye crisps
+Wasa crackers
+Pita
+English muffins
+Hamburger buns
+Hot dog buns
+Grapefruit
+Lemons
+Limes
+Cabbage
+Sweet potatoes
+Winter squash
+Beets
+Turnips
+Hard boiled eggs
+Hamburgers
+Bratwurst
+Sausages
+Steak
+Chicken breasts
+Corn on the cob
+Foil packet dinners
+Baked potatoes
+Pie iron sandwiches|pudgy pies
+Walking tacos
+Banana boats
+Campfire nachos
+Bacon
+Breakfast burritos
+Pancakes
+French toast
+Biscuits and gravy
+Hobo stew
+Pasta salad
+Potato salad
+Coleslaw
+Sandwiches
+PB and J|peanut butter and jelly
+Deli meat
+Ham
+Turkey
+Cheese slices
+Relish
+Spices
+Agave
+Marshmallow fluff
+Peanut butter cups
+Reeses
+Snickers
+Kit Kat
+M and Ms
+Skittles
+Starburst
+Twizzlers
+Sour Patch Kids
+Gummy bears
+Swedish Fish
+Tootsie Rolls
+Smarties
+Payday
+Baby Ruth
+3 Musketeers
+Milky Way
+Butterfinger
+Almond Joy
+Hersheys kisses
+Ginger ale
+Root beer
+Hot cider
+5 Hour Energy
+Yerba mate
+Electrolyte tablets
+Bone broth
+Vegetable broth
+Beef broth
+Chicken stock
+Nut butter
+Granola clusters
+Rice pudding cups
+Pudding cups
+Jello cups
+Fruit cups
+Squeeze pouches
+Baby carrots
+Celery
+Cucumbers
+Bell peppers
+Cherry tomatoes
+Grapes
+Clementines
+Pears
+Peaches
+Plums
+Watermelon
+Cantaloupe
+Blueberries
+Strawberries
+Yogurt
+Cottage cheese
+Hummus
+Guacamole

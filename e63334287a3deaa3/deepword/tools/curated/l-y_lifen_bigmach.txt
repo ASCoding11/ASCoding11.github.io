@@ -52,3 +52,621 @@ Manure spreader
 Thresher
 Paver
 Tunnel boring machine
+
+[add]
+Digger
+JCB
+Caterpillar|Cat
+Komatsu
+Case
+New Holland
+Massey Ferguson
+Kubota
+Fendt
+Claas
+Deutz-Fahr|Deutz
+Case IH
+International Harvester
+Farmall
+Ford tractor
+Fordson
+Allis-Chalmers
+Oliver
+Minneapolis-Moline
+Valtra
+Zetor
+Same tractor
+Lamborghini tractor
+Landini
+McCormick
+Steiger
+Versatile
+Mahindra
+Tafe
+Swaraj
+Sonalika
+Belarus tractor
+Kioti
+LS tractor
+Yanmar
+Iseki
+Hitachi excavator
+Volvo excavator
+Liebherr
+Doosan
+Hyundai excavator
+Kobelco
+Takeuchi
+Bobcat
+Manitou
+Merlo
+Genie
+JLG
+Skyjack
+Terex
+Grove crane
+Manitowoc
+Tadano
+Link-Belt
+Sany
+XCMG
+Zoomlion
+Wirtgen
+Bomag
+Hamm roller
+Vögele
+Putzmeister
+Schwing
+Kenworth
+Mack truck
+Peterbilt
+Western Star
+Unimog
+Holmer
+Ropa
+Grimme
+Krone
+Kuhn
+Kverneland
+Lemken
+Amazone
+Horsch
+Väderstad
+Pöttinger
+Vicon
+Great Plains
+Kinze
+Hagie
+Apache sprayer
+RoGator
+Gleaner
+Lexion
+Rostselmash
+Dozer
+Crawler dozer
+Wheel dozer
+Mini dozer
+Angle dozer
+Track type tractor
+Backhoe loader
+Loader backhoe
+Front end loader
+Bucket loader
+Payloader
+Shovel loader
+Mining shovel
+Power shovel
+Electric shovel
+Rope shovel
+Haul truck
+Mining truck
+Giant dump truck
+Rigid dump truck
+Tipper truck|tipper
+Dumper|site dumper
+Power buggy
+Motorized wheelbarrow
+Concrete mixer|cement mixer
+Transit mixer
+Mixer truck
+Concrete pump truck
+Boom pump
+Line pump
+Concrete paver
+Slipform paver
+Asphalt paver
+Road paver
+Chip spreader
+Bitumen sprayer
+Tar kettle
+Asphalt plant
+Asphalt recycler
+Cold planer
+Road planer
+Road reclaimer
+Soil stabilizer
+Plate compactor
+Wacker plate
+Jumping jack|rammer
+Sheepsfoot roller
+Padfoot roller
+Pneumatic roller
+Tandem roller
+Smooth drum roller
+Landfill compactor
+Trash compactor
+Motor grader
+Road grader
+Elevating scraper
+Pull scraper
+Ditch digger
+Chain trencher
+Wheel trencher
+Rockwheel
+Horizontal directional drill
+Boring machine
+Directional drill
+Pipe jacking machine
+Microtunneling machine
+Roadheader
+Continuous miner
+Longwall shearer
+Rock drill
+Drill jumbo
+Down the hole drill
+Blasthole drill
+Piling rig
+Sheet pile driver
+Vibratory hammer
+Pile hammer
+Diesel hammer
+Rotary drilling rig
+Diaphragm wall grab
+Hydraulic breaker
+Rock breaker
+Demolition robot
+High reach demolition machine
+Concrete crusher
+Jaw crusher
+Cone crusher
+Impact crusher
+Mobile crusher
+Screening plant
+Trommel
+Stacker
+Conveyor
+Material handler
+Scrap handler
+Telescopic handler
+Telescopic forklift
+Rough terrain telehandler
+Reach truck
+Pallet truck
+Container handler
+Mast climber
+Construction hoist
+Builder's hoist
+Material hoist
+Construction elevator
+Man lift
+Personnel lift
+Articulating boom lift
+Knuckle boom lift
+Spider lift
+Bucket truck
+Aerial work platform
+Mast lift
+Vertical lift
+Crawler boom lift
+Luffing crane
+Hammerhead crane
+Self erecting crane
+Floating crane
+Barge crane
+Derrick
+Derrick crane
+Jib crane
+Overhead gantry
+Crawler excavator
+Wheeled excavator
+Amphibious excavator
+Spider excavator
+Swamp excavator
+Zero tail swing excavator
+Excavator with breaker
+Excavator with thumb
+Long arm excavator
+Dredger|dredge
+Cutter suction dredger
+Clamshell dredge
+Road sweeper
+Sweeper truck
+Water bowser
+Bowser
+Fuel bowser
+Diesel generator
+Welding generator
+Compressor
+Pressure washer|power washer
+Hydro blaster
+Shotcrete machine
+Gunite machine
+Plaster sprayer
+Grout pump
+Screed machine
+Laser screed
+Power trowel
+Floor grinder
+Floor saw
+Wall saw
+Wire saw
+Core drill
+Diamond drill
+Ground saw
+Rock saw
+Cutoff saw
+Brick saw
+Block machine
+Block making machine
+Rebar bender
+Rebar cutter
+Bar bender
+Pipe bender
+Pipe welder
+Shield machine
+Cable plow
+Vibratory plow
+Fiber trencher
+Snowcat
+Groomer
+Snow groomer
+Skid steer loader
+Multi terrain loader
+Compact excavator
+Micro excavator
+Mini skid steer
+Stand on skid steer
+Dingo
+Tractor loader backhoe
+Utility tractor
+Compact utility tractor
+Sub compact tractor
+Lawn tractor
+Ride on mower
+Zero turn mower
+Flail mower
+Rotary mower
+Sickle bar mower
+Disc mower
+Mower conditioner
+Windrower
+Hay conditioner
+Hay cutter
+Hay mower
+Hay elevator
+Bale elevator
+Bale loader
+Bale accumulator
+Bale processor
+Bale shredder
+Bale chopper
+Square bale baler
+Large square baler
+Small square baler
+Silage baler
+Silage wagon
+Forage wagon
+Self loading wagon
+Silage cutter
+Silage bagger
+Silage facer
+Silage defacer
+Bagger
+Grain auger
+Grain bin
+Grain conveyor
+Grain vacuum
+Grain bagger
+Grain extractor
+Grain trailer
+Chaser bin
+Auger wagon
+Seed tender
+Tender truck
+Air seeder
+Air cart
+No till drill
+Precision planter
+Row planter
+Potato planter
+Potato digger
+Potato grader
+Potato windrower
+Bulb planter
+Tree planter
+Tree spade
+Tree shaker
+Nut sweeper
+Nut shaker
+Fruit picker
+Fruit harvester
+Berry harvester
+Blueberry harvester
+Strawberry harvester
+Cranberry harvester
+Cotton module builder
+Module builder
+Cotton baler
+Rice combine
+Combine harvester
+Grain combine
+Pea viner
+Pea harvester
+Onion harvester
+Lettuce harvester
+Cabbage harvester
+Hops harvester
+Tobacco harvester
+Cane loader
+Cane harvester
+Corn picker
+Corn head
+Corn chopper
+Corn detasseler
+Detasseling machine
+Draper header
+Flex header
+Swather tractor
+Haybine
+Discbine
+Rake tedder
+Wheel rake
+Rotary rake
+Hay tedder rake
+Power harrow
+Spring tine harrow
+Chain harrow
+Drag harrow
+Spike harrow
+Rotavator
+Rototiller
+Rotary tiller
+Spader
+Power tiller
+Two wheel tractor
+Bed former
+Bed shaper
+Ridger
+Hiller
+Furrower
+Ripper
+Deep ripper
+Paraplow
+Stone picker
+Rock picker
+Stone burier
+Rock rake
+Land plane
+Laser leveler
+Land roller
+Cultipacker
+Cambridge roller
+Field roller
+Packer
+Mulch layer
+Plastic mulch layer
+Drip tape layer
+Irrigation pivot
+Linear irrigator
+Travelling irrigator|traveling gun
+Hose reel irrigator
+Water pump
+Irrigation pump
+Well drill
+Water well rig
+Slurry tanker
+Slurry pump
+Muck spreader trailer
+Dung spreader
+Compost turner
+Windrow turner
+Compost spreader
+Litter spreader
+Bedding chopper
+Straw blower
+Straw chopper
+Feed wagon
+TMR mixer
+Feed pusher
+Feed robot
+Milking robot
+Rotary milking parlour|rotary parlor
+Milking parlour|milking parlor
+Bulk milk tank
+Milk cooler
+Pasteurizer
+Cattle crush
+Squeeze chute
+Livestock trailer
+Cattle trailer
+Horse trailer
+Stock trailer
+Sheep shearing machine
+Shearing plant
+Wool press
+Egg washer
+Egg grader
+Incubator
+Hatchery machine
+Chicken plucker
+Poultry feeder
+Automatic feeder
+Hay feeder
+Rotary cutter
+Brush hog|bush hog
+Bush cutter
+Hedge cutter
+Hedge trimmer tractor
+Flail hedge cutter
+Verge mower
+Slasher
+Topper
+Mulching mower
+Forestry mulcher
+Brush chipper
+Chipper
+Log grapple
+Feller buncher
+Forwarder
+Delimber
+Debarker
+Firewood processor
+Log truck
+Timber crane
+Portable sawmill
+Band saw mill
+Grain mill
+Roller mill
+Pellet mill
+Feed mill
+Oil press
+Juice press
+Wine press
+Grape crusher
+Destemmer
+Olive press
+Flour mill
+Rice mill
+Rice huller
+Dehuller
+Seed cleaner
+Grain cleaner
+Fanning mill
+Winnowing machine
+Threshing machine
+Threshing drum
+Stationary thresher
+Steam engine
+Traction engine
+Portable engine
+Steam traction engine
+Ploughing engine
+Hit and miss engine
+Stationary engine
+Windmill
+Wind pump
+Water wheel
+Quad bike
+Side by side|UTV
+Gator
+Mule
+Ranger
+Farm truck
+Pickup truck
+Ute
+Tractor trailer
+Grain truck
+Hay truck
+Bale truck
+Flatbed
+Dump trailer
+Tipping trailer
+Grain hopper trailer
+Hopper bottom trailer
+Belly dump
+Side dump
+End dump
+Roll off truck
+Skip truck|skip loader
+Hook lift truck
+Garbage truck
+Tow truck
+Recovery truck
+Lowboy
+Heavy haulage truck
+Ballast tractor unit
+Prime mover
+Tractor truck
+Plow truck
+Gritter
+Grit spreader
+Line marking machine
+Road line painter
+Crash attenuator truck
+Mobile light tower
+Concrete batching plant
+Cement silo
+Pug mill
+Mortar pump
+Drywall lift
+Panel lift
+Glass lifter
+Vacuum lifter
+Slab lifter
+Block grab
+Sideboom
+Pipe fusion machine
+Hydrovac
+Suction excavator
+Vacuum excavator
+Sewer jetter
+Jetter truck
+Septic truck
+Pump truck
+Dewatering pump
+Trash pump
+Submersible pump
+Well point system
+Pile extractor
+Earth auger
+Post hole digger
+Post driver
+Post pounder
+Fence post driver
+Fence post rammer
+Ditcher
+Rotary ditcher
+Drainage plow
+Mole plough
+Tile plow
+Tile machine
+Bed planter
+Cotton planter
+Grain drill
+Box drill
+Disc drill
+Seeder drill
+Planter
+Sower
+Fertilizer drill
+Anhydrous applicator
+Strip till bar
+Row crop cultivator
+Field cultivator
+Weeder
+Robotic weeder
+Laser weeder
+Flame weeder
+Inter row cultivator
+Rotary harrow
+Drone sprayer
+Agricultural drone
+Spray drone
+Crop spraying plane
+Ag plane
+Airtractor
+Mist blower
+Air blast sprayer
+Orchard sprayer
+Trailed sprayer
+Mounted sprayer
+Floater
+Terragator
+Spreader truck floater
+Manure injector
+Drag hose
+Umbilical system
+Combine trailer
+Header trailer
+Header cart
+Low loader trailer

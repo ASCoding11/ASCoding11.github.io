@@ -54,3 +54,250 @@ Honda Element
 Nissan Cube
 Acura NSX
 Hyundai Veloster
+
+
+[add]
+# Batch 44: more models from Toyota, Honda, Nissan, Mazda, Subaru, Mitsubishi, Suzuki, Isuzu, Daihatsu, Hyundai, Kia, SsangYong, Daewoo, Samsung and Mitsuoka
+Toyota Corolla Altis
+Toyota Estima
+Toyota Harrier
+Toyota Rush
+Toyota Raize
+Toyota Voxy
+Toyota Esquire
+Toyota Vellfire
+Toyota Passo
+Toyota Belta
+Toyota Allion
+Toyota Caldina
+Toyota Altezza
+Toyota Aristo
+Toyota Celsior
+Toyota Windom
+Toyota Corsa
+Toyota Cynos
+Toyota Duet
+Toyota Vista
+Toyota Land Cruiser Prado|Toyota Prado
+Toyota Coaster
+Toyota Hilux Surf
+Toyota Urban Cruiser
+Toyota Glanza
+Toyota Urban Cruiser Hyryder|Toyota Hyryder
+Toyota Rumion
+Toyota Agya
+Toyota Calya
+Toyota Veloz
+Toyota Yaris Ativ
+Toyota Hilux Revo
+Toyota Tamaraw
+Toyota TownAce
+Toyota Crown Signia
+Toyota Kluger
+Toyota Corolla Fielder
+Toyota Corolla Axio
+Toyota Corolla Levin
+Lexus LM
+Honda Shuttle
+Honda Vezel
+Honda Grace
+Honda Airwave
+Honda Edix
+Honda Elysion
+Honda Orthia
+Honda Partner
+Honda Ballade
+Honda Amaze
+Honda Elevate
+Honda N-Box
+Honda N-One
+Honda N-WGN
+Honda N-Van
+Honda Rafaga
+Honda Ascot
+Honda Saber
+Honda Spirior
+Honda Crider
+Honda Envix
+Acura SLX
+Acura EL
+Acura CSX
+Acura ADX
+Nissan Fairlady
+Nissan March
+Nissan Moco
+Nissan Dayz
+Nissan Roox
+Nissan Lafesta
+Nissan Bassara
+Nissan Liberty
+Nissan Clipper
+Nissan Otti
+Nissan Sakura
+Nissan Hardbody
+Nissan Rogue Sport
+Nissan 280ZX
+Nissan Axxess
+Nissan Mistral
+Nissan Safari
+Nissan Violet
+Nissan Langley
+Nissan Exa
+Nissan Lucino
+Datsun 1200
+Datsun B210
+Datsun 610
+Datsun 710
+Datsun Fairlady
+Datsun Roadster
+Datsun redi-GO
+Infiniti J30
+Infiniti QX4
+Infiniti QX56
+Infiniti EX35
+Infiniti G20
+Infiniti M45
+Infiniti FX45
+Mazda RX-2
+Mazda RX-4
+Mazda R100
+Mazda GLC
+Mazda Navajo
+Mazda 808
+Mazda Bongo
+Mazda Titan
+Mazda AZ-1|Autozam AZ-1
+Mazda Eunos Cosmo
+Mazda Eunos 500
+Mazda Lantis
+Mazda Atenza
+Mazda Axela
+Mazda Flair
+Mazda Scrum
+Mazda CX-70
+Mazda Laputa
+Mazda Spiano
+Subaru Loyale
+Subaru DL
+Subaru GL
+Subaru Rex
+Subaru Dias
+Subaru Trezia
+Subaru Chiffon
+Subaru Lucra
+Subaru Uncharted
+Subaru Trailseeker
+Subaru Alcyone
+Mitsubishi Expo
+Mitsubishi Precis
+Mitsubishi Mighty Max
+Mitsubishi L200
+Mitsubishi Xpander
+Mitsubishi Attrage
+Mitsubishi Lancer Cedia
+Mitsubishi Mirage G4
+Mitsubishi Minica
+Mitsubishi Lancer Celeste
+Mitsubishi GTO
+Mitsubishi Legnum
+Mitsubishi Dion
+Mitsubishi Airtrek
+Mitsubishi eK Space
+Suzuki Esteem
+Suzuki Baleno
+Suzuki Celerio
+Suzuki Dzire
+Suzuki S-Presso
+Suzuki Fronx
+Suzuki Every
+Suzuki Carry
+Suzuki Spacia
+Suzuki Liana
+Suzuki Verona
+Suzuki XL6
+Suzuki Escudo
+Suzuki Solio
+Suzuki Palette
+Suzuki Invicto
+Suzuki e Vitara
+Suzuki Across
+Suzuki Swace
+Maruti 800
+Maruti Omni
+Maruti Zen
+Isuzu Hombre
+Isuzu Oasis
+Isuzu Stylus
+Isuzu I-Mark
+Isuzu Florian
+Isuzu Wizard
+Isuzu MU-X
+Isuzu Elf
+Isuzu Bighorn
+Isuzu Aska
+Daihatsu Feroza
+Daihatsu Atrai
+Daihatsu Boon
+Daihatsu Xenia
+Daihatsu Sigra
+Daihatsu Cuore
+Daihatsu Coo
+Daihatsu Altis
+Hyundai Avante
+Hyundai Marcia
+Hyundai Lantra
+Hyundai Click
+Hyundai Verna
+Hyundai Santro
+Hyundai Xcent
+Hyundai Exter
+Hyundai Max Cruz
+Hyundai Inster
+Kia Morning
+Kia Visto
+Kia Potentia
+Kia Enterprise
+Kia Elan
+Kia Besta
+Kia Borrego
+Kia K3
+Kia K7
+Kia Clarus
+Kia Avella
+Kia Capital
+Kia Tasman
+Kia PV5
+Kia Syros
+Kia Soluto
+Kia XCeed
+Kia ProCeed
+SsangYong Korando
+SsangYong Musso
+SsangYong Actyon
+SsangYong Kyron
+SsangYong Rodius
+SsangYong Chairman
+SsangYong Torres
+SsangYong Istana
+Daewoo Prince
+Daewoo Royale
+Daewoo Cielo
+Daewoo Gentra
+Daewoo Winstorm
+Daewoo Arcadia
+Daewoo Brougham
+Samsung SM5|Renault Samsung SM5
+Samsung SM3
+Samsung SM7
+Samsung QM6
+Samsung QM3
+Samsung XM3
+Mitsuoka Orochi
+Mitsuoka Viewt
+Mitsuoka Himiko
+Mitsuoka Galue
+Mitsuoka Rock Star
+Mitsuoka Buddy
+Prince Skyline
+Prince Gloria
+Eunos Roadster

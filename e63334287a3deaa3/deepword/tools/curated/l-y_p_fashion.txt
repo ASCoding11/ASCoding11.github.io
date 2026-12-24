@@ -40,3 +40,611 @@ Betsey Johnson
 Levi's
 Donatella Versace
 Vivienne Westwood
+
+[add]
+# More brands.
+Alaia|azzedine alaia
+Acne Studios
+A.P.C.|apc
+Ann Taylor
+Express
+Talbots
+Aritzia
+Reformation
+Everlane
+Madewell
+Gymshark
+Fabletics
+Skims
+Savage X Fenty|fenty
+Victoria's Secret|victorias secret
+Aerie
+Spanx
+Hanes
+Fruit of the Loom
+Gildan
+Tommy Bahama
+Vineyard Vines
+Brooks Brothers
+Lands' End|lands end
+L.L.Bean|ll bean
+Eddie Bauer
+Arc'teryx|arcteryx
+Marmot
+Helly Hansen
+Woolrich
+Pendleton
+Filson
+Dickies
+Ben Sherman
+Fred Perry
+Pringle of Scotland
+Aquascutum
+Hackett
+Reiss
+AllSaints|all saints
+Superdry
+Jack Wills
+Boden
+Whistles
+Karen Millen
+Monsoon
+Marks and Spencer|m&s|marks & spencer
+River Island
+New Look
+ASOS
+Boohoo
+PrettyLittleThing|pretty little thing
+Missguided
+Fashion Nova
+Revolve
+Nasty Gal
+Princess Polly
+Hot Topic
+Torrid
+Lane Bryant
+Buckle
+PacSun
+Quiksilver
+Billabong
+Roxy
+Rip Curl
+O'Neill|oneill
+Volcom
+Hurley
+Stussy
+A Bathing Ape|bape
+Palace
+Kith
+Fear of God
+Rhude
+Amiri
+Chrome Hearts
+Vetements
+Rick Owens
+Maison Margiela
+Dries Van Noten
+Ann Demeulemeester
+Raf Simons
+Comme des Garcons
+Sacai
+Undercover
+Visvim
+Kapital
+Evisu
+Onitsuka Tiger
+Asics
+Mizuno
+Le Coq Sportif
+Ellesse
+Kappa
+Umbro
+Diadora
+Sergio Tacchini
+Hummel
+Starter
+Russell Athletic
+Ecko Unltd|ecko
+Rocawear
+Sean John
+Phat Farm
+FUBU
+Baby Phat
+Apple Bottoms
+Juicy Couture
+Von Dutch
+Ed Hardy
+True Religion
+7 For All Mankind|seven for all mankind
+Lucky Brand
+AG Jeans
+Paige
+Citizens of Humanity
+Agolde
+G-Star Raw|g star
+Pepe Jeans
+Replay
+Nudie Jeans
+COS
+& Other Stories|and other stories
+Arket
+Monki
+Massimo Dutti
+Stradivarius
+Oysho
+Benetton|united colors of benetton
+Max Mara
+Marni
+Etro
+Brunello Cucinelli
+Loro Piana
+Kiton
+Brioni
+Canali
+Tod's|tods
+Furla
+Bvlgari|bulgari
+Buccellati
+Pomellato
+Trussardi
+Blumarine
+Alberta Ferretti
+Stone Island
+C.P. Company|cp company
+Golden Goose
+Dsquared2|dsquared
+Philipp Plein
+MSGM
+Palm Angels
+Marcelo Burlon
+Liu Jo
+Pinko
+Sergio Rossi
+Giuseppe Zanotti
+Aquazzura
+Gianvito Rossi
+Stuart Weitzman
+Sam Edelman
+Nine West
+Aldo
+Clarks
+Ecco
+Geox
+Camper
+Hush Puppies
+Cole Haan
+Florsheim
+Allen Edmonds
+Church's|churchs
+John Lobb
+Berluti
+Bally
+Sorel
+Keds
+Sperry
+Toms
+Allbirds
+Hoka
+Saucony
+Salomon
+Veja
+Common Projects
+Goyard
+Delvaux
+Valextra
+Rebecca Minkoff
+Tumi
+Rimowa
+MCM
+Lancel
+Sezane
+Isabel Marant
+Maje
+Sandro
+The Kooples
+Zadig and Voltaire|zadig & voltaire
+Agnes b
+Jacquemus
+Ami Paris
+Courreges
+Rochas
+Nina Ricci
+Carven
+Lemaire
+Ungaro|emanuel ungaro
+Azzaro
+Patou|jean patou
+Coperni
+Marine Serre
+Joop
+Bogner
+Esprit
+Marc O'Polo|marc opolo
+Tom Tailor
+Ganni
+Filippa K
+Tiger of Sweden
+Marimekko
+Stine Goya
+Cecilie Bahnsen
+Thom Browne
+Rodarte
+Proenza Schouler
+Altuzarra
+Alexander Wang
+3.1 Phillip Lim|phillip lim
+Derek Lam
+Narciso Rodriguez
+Marchesa
+Badgley Mischka
+Monique Lhuillier
+Reem Acra
+Naeem Khan
+Brandon Maxwell
+Christopher John Rogers
+LaQuan Smith
+Telfar
+Pyer Moss
+Sergio Hudson
+Aime Leon Dore
+Hanifa
+Collina Strada
+Sandy Liang
+Eileen Fisher
+St. John
+Nanette Lepore
+Cynthia Rowley
+Trina Turk
+Milly
+Alice and Olivia|alice + olivia
+Rag and Bone|rag & bone
+Theory
+Norma Kamali
+Stephen Burrows
+Willi Smith
+Patrick Kelly
+Dapper Dan
+Claire McCardell
+Mainbocher
+Charles James
+Norman Norell
+Pauline Trigere
+Anne Klein
+Oleg Cassini
+Rudi Gernreich
+Bonnie Cashin
+Kenneth Cole
+Nicole Miller
+Adrianna Papell
+Tadashi Shoji
+Yeezy
+Ivy Park
+Good American
+Van Cleef and Arpels|van cleef & arpels
+Harry Winston
+Chopard
+Boucheron
+David Yurman
+Mikimoto
+Omega
+Patek Philippe
+Audemars Piguet
+TAG Heuer|tag heuer
+Warby Parker
+Persol
+Oliver Peoples
+Gentle Monster
+Biba
+Laura Ashley
+Viktor and Rolf|viktor & rolf
+Iris van Herpen
+Custo Barcelona
+Agatha Ruiz de la Prada
+Shiatzy Chen
+# More designers.
+Riccardo Tisci
+Hedi Slimane
+Phoebe Philo
+Alessandro Michele
+Demna|demna gvasalia
+Jonathan Anderson|jw anderson
+Pierpaolo Piccioli
+Kim Jones
+Matthieu Blazy
+Olivier Rousteing
+Daniel Lee
+Simone Rocha
+Molly Goddard
+Erdem
+Christopher Kane
+Mary Katrantzou
+Roksanda Ilincic|roksanda
+Jenny Packham
+Temperley London|alice temperley
+Matthew Williamson
+Julien Macdonald
+Ozwald Boateng
+Grace Wales Bonner|wales bonner
+Craig Green
+Martine Rose
+John Galliano
+Hussein Chalayan
+Gareth Pugh
+Giles Deacon
+Ossie Clark
+Barbara Hulanicki
+Norman Hartnell
+Hardy Amies
+Jasper Conran
+Katharine Hamnett
+Philip Treacy
+Stephen Jones
+Sarah Burton
+Gianni Versace
+Valentino Garavani
+Gianfranco Ferre
+Franco Moschino
+Domenico Dolce
+Stefano Gabbana
+Roberto Capucci
+Krizia|mariuccia mandelli
+Romeo Gigli
+Frida Giannini
+Pierre Balmain
+Jacques Fath
+Andre Courreges
+Claude Montana
+Jean-Charles de Castelbajac
+Simon Porte Jacquemus
+Alber Elbaz
+Clare Waight Keller
+Virginie Viard
+Marc Bohan
+Martin Margiela
+Walter Van Beirendonck
+Olivier Theyskens
+Anthony Vaccarello
+Kris Van Assche
+Junya Watanabe
+Jun Takahashi
+Chitose Abe
+Nigo
+Kansai Yamamoto
+Hiroshi Fujiwara
+Vivienne Tam
+Andre Kim
+Ritu Kumar
+Tarun Tahiliani
+Anita Dongre
+Rohit Bal
+Masaba Gupta
+Falguni Shane Peacock
+Gaurav Gupta
+Georges Hobeika
+Isabel Toledo
+Peter Som
+Kerby Jean-Raymond
+Ralph Rucci
+Arnold Scaasi
+Stacey Bendet
+Kimora Lee Simmons
+# More models.
+Stephanie Seymour
+Tatjana Patitz
+Yasmeen Ghauri
+Karen Mulder
+Nadja Auermann
+Eva Herzigova
+Valeria Mazza
+Ines de la Fressange
+Milla Jovovich
+Laetitia Casta
+Bridget Hall
+Niki Taylor
+Veronica Webb
+Kristen McMenamy
+Jodie Kidd
+Erin O'Connor
+Karolina Kurkova
+Gemma Ward
+Daria Werbowy
+Raquel Zimmermann
+Freja Beha Erichsen
+Sasha Pivovarova
+Chanel Iman
+Liya Kebede
+Arizona Muse
+Edie Campbell
+Saskia de Brauw
+Mariacarla Boscono
+Anja Rubik
+Natasha Poly
+Lindsey Wixson
+Sui He
+Fei Fei Sun
+Ming Xi
+Du Juan
+Elsa Hosk
+Martha Hunt
+Jasmine Tookes
+Josephine Skriver
+Romee Strijd
+Sara Sampaio
+Taylor Hill
+Stella Maxwell
+Shanina Shaik
+Emily Ratajkowski
+Kate Upton
+Chrissy Teigen
+Brooklyn Decker
+Bar Refaeli
+Marisa Miller
+Petra Nemcova
+Daniela Pestova
+Ana Beatriz Barros
+Izabel Goulart
+Isabeli Fontana
+Lais Ribeiro
+Imaan Hammam
+Mica Arganaraz
+Vittoria Ceretti
+Grace Elizabeth
+Rianne van Rompaey
+Halima Aden
+Duckie Thot
+Leomie Anderson
+Slick Woods
+Grace Bol
+Maria Borges
+Jill Kortleve
+Candice Huffine
+Tess Holliday
+Iskra Lawrence
+Robyn Lawley
+Hunter McGrady
+Emme
+Crystal Renn
+Peggy Moffitt
+Penelope Tree
+Pattie Boyd
+Marisa Berenson
+Grace Jones
+Gia Carangi
+Paulina Porizkova
+Kim Alexis
+Carol Alt
+Kelly LeBrock
+Yasmin Le Bon
+Marie Helvin
+Patti Hansen
+Rene Russo
+Andie MacDowell
+Hari Nef
+Valentina Sampaio
+Andreja Pejic
+Teddy Quinlivan
+Leyna Bloom
+Daphne Guinness
+Lily Cole
+Erin Wasson
+Jessica Stam
+Hanne Gaby Odiele
+Caroline Trentini
+Toni Garrn
+Karmen Pedaru
+Cameron Russell
+Tao Okamoto
+Kiko Mizuhara
+Mark Vanderloo
+Travis Fimmel
+Fabio|fabio lanzoni
+Simon Nessman
+Clement Chabernaud
+Baptiste Giabiconi
+Francisco Lachowski
+Garrett Neff
+Noah Mills
+Alton Mason
+Jordan Barrett
+Brad Kroenig
+Adonis Bosso
+Oliver Cheshire
+Evandro Soldati
+Andres Velencoso
+Pietro Boselli
+Marlon Teixeira
+Chad White
+Tony Ward
+# A few more brands, designers and models.
+Wolford
+Falke
+Calzedonia
+Intimissimi
+Tezenis
+La Perla
+Agent Provocateur
+Natori
+Wacoal
+Triumph
+Mackage
+Roots
+Joe Fresh
+Simons
+Le Chateau
+Club Monaco
+Dynamite
+Garage
+Hudson's Bay
+Zimmermann
+Camilla
+Sass and Bide
+Ksubi
+Aje
+Dion Lee
+Toni Maticevski
+Collette Dinnigan
+Akira Isogawa
+Karen Walker
+Zambesi
+Trelise Cooper
+Oroton
+R.M. Williams|rm williams
+Country Road
+Cotton On
+Seed Heritage
+Bonds
+Lorna Jane
+Desigual
+Bimba y Lola
+Uterque
+Schott NYC|schott
+Alpha Industries
+Red Wing
+Frye
+Lucchese
+Ariat
+Justin Boots
+Tony Lama
+Jordache
+Gloria Vanderbilt
+Sergio Valente
+Members Only
+Ocean Pacific|op
+Body Glove
+Gotcha
+Cross Colours
+Karl Kani
+Mecca USA
+Enyce
+Coogi
+Girbaud|marithe francois girbaud
+Mossimo
+No Fear
+Delia's|delias
+Wet Seal
+Charlotte Russe
+Rue21
+Deb Shops
+Claudia Mason
+Trish Goff
+Kylie Bax
+Esther Canadas
+Frankie Rayder
+Angela Lindvall
+Carolyn Murphy
+Maggie Rizer
+Audrey Marnay
+Diana Meszaros
+Hilary Rhoda
+Lily Donaldson
+Jacquelyn Jablonski
+Ajak Deng
+Nyakim Gatwech
+Adwoa Aboah
+Neelam Gill
+Bhumika Arora
+Lakshmi Menon
+Ujjwala Raut
+Lisa Haydon
+Shu Pei
+Xiao Wen Ju

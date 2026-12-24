@@ -42,3 +42,142 @@ street luge
 falconry
 curling
 gaelic football
+
+[add]
+Wicketkeeping|wicket keeping
+Jai alai
+Basque pelota|pelota
+Taekwondo
+Karate
+Combat sambo
+Pankration
+Kudo
+K-1|K1 kickboxing
+Full contact karate
+Point fighting
+Sport karate
+Kyudo
+Field archery
+3D archery
+Target archery
+Compound archery
+Superbike racing|World Superbike
+Isle of Man TT
+Supermoto
+Supercross
+Grasstrack
+Formula 4
+Formula Renault
+Formula Vee
+Super Formula
+Super GT
+DTM
+World Rally Championship|WRC
+Trophy truck racing
+Stadium Super Trucks
+Gravel cycling|gravel racing
+Fat biking
+Pump track racing
+Four cross|4X mountain biking
+Dual slalom
+Dirt jumping
+Keirin
+Omnium
+Team pursuit
+Individual pursuit
+Scratch race
+Points race
+Elimination race
+Team sprint
+Sprint cycling
+Kilo time trial
+Six day racing
+Recumbent racing
+Criterium
+Gran fondo
+Randonneuring|audax
+Bikepacking
+Triathlon
+Duathlon
+Ironman
+Floorball
+Underwater hockey|octopush
+Super G
+Ice canoeing
+Iditarod
+Little League
+Australian rules football|Aussie rules|AFL
+Rugby league
+Rugby union
+Rugby sevens
+Indoor football
+Sprint football
+Futsal
+Five a side football
+Indoor soccer
+Shinty
+Indoor hockey
+Polocrosse
+Horseball
+Squash
+Paddleball
+Powerlifting
+Strongman
+Whitewater kayaking
+Whitewater rafting
+Windsurfing
+Kitesurfing|kiteboarding
+Wakeboarding
+Water skiing
+Jet skiing
+Cold water surfing
+Freediving
+Via ferrata
+Rope climbing
+Obstacle course racing
+Spartan Race
+Tough Mudder
+Timbersports|lumberjack sports
+Barrel racing
+Steer wrestling
+Goat tying
+Harness racing
+Chariot racing
+Steeplechase
+Point to point
+Carriage driving
+Reining
+Cutting
+Mounted games
+Tent pegging
+Skeet shooting
+Trap shooting
+Sporting clays
+Paintball
+Airsoft
+Epee fencing
+Pitch and putt
+Bowling
+Ten pin bowling
+Pool|billiards
+Snooker
+Carom billiards
+Gliding
+Aerobatics
+Hot air ballooning
+BASE jumping
+Wingsuit flying
+Speed flying
+Professional boxing
+Kun Khmer
+Dutch kickboxing
+Japanese kickboxing
+Hammer throw
+Wheelchair hockey
+Powerchair hockey
+Snowcross
+Sprint kart racing
+Endurance karting
+Vintage racing
+Historic racing
+Motorsport

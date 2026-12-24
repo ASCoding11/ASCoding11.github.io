@@ -231,6 +231,565 @@ Taiwanese sausage|taiwan sausage|xiang chang|grilled taiwanese sausage
 Pig blood cake|pigs blood cake|blood cake|zhu xie gao|blood rice cake
 Bakso bakar|grilled meatball skewer|cilok|sempol|pentol bakar|sosis bakar
 Soya chaap|soya chaap stick|tandoori chaap|malai chaap
+Popsicle
+Fudgsicle
+Creamsicle
+Push pop
+Choc ice on a stick
+Rocket lolly
+Calippo
+Klondike bar
+Drumstick ice cream
+Frozen banana
+Frozen grapes on a stick
+Frozen cheesecake bar
+Kulfi
+Paletas de fruta|fruit paleta
+Mangonada paleta
+Chamoy pickle
+Corn cob
+Jacket potato on a stick
+Potato tornado
+Deep fried cheese curds on a stick
+Mozzarella stick on a stick
+Deep fried PB and J
+Deep fried Kool-Aid
+Deep fried brownie
+Deep fried banana
+Deep fried peaches
+Fried green tomatoes on a stick
+Chocolate frozen banana
+Caramel apple
+Toffee banana
+S'more on a stick
+Rice Krispie treat on a stick|Rice Krispie pop
+Brownie pop
+Cheesecake pop
+Sausage on a stick
+Bratwurst on a stick
+Kielbasa on a stick
+Cocktail stick sausage
+Cheese and pickle on a stick
+Cheese cube on a stick
+Antipasto skewer
+Greek salad skewer
+Grape skewer
+Grilled peach skewer
+Apple on a stick
+Picklesicle
+Tamale on a stick
+Taco on a stick
+Spaghetti on a stick
+Lasagna on a stick
+Meatloaf on a stick
+Chicken satay
+Prawn satay
+Sate ayam
+Sate kambing
+Sate babi
+Sate telur puyuh|quail egg satay
+Sate klathak
+Luk chin|Thai meatball skewer
+Grilled squid skewer
+Grilled prawns
+Crab stick skewer
+Eomuk|Korean fish cake skewer
+Tteok-kkochi
+Hotbar
+Gochujang chicken skewer
+Galbi skewer
+Kushiyaki
+Momo yakitori
+Kawa yakitori|chicken skin skewer
+Tebasaki
+Reba yakitori
+Hatsu yakitori
+Bonjiri
+Shiitake skewer
+Shishito pepper skewer
+Asparagus bacon skewer
+Kushi dango
+Bocchan dango
+Goma dango
+Ayu shioyaki
+Grilled sweetfish
+Mizuame
+Anzu ame
+Gari-Gari-kun
+Okonomiyaki on a stick|hashimaki
+Oden skewer
+Gyutan skewer
+Wagyu skewer
+Candied strawberries
+Sugar figurine
+Dragon beard candy
+Beef chuan
+Xinjiang lamb kebab
+Chuan'r
+Grilled tofu skewer
+Bang bang chicken skewer
+Fish ball skewer
+Beef balls on a stick
+Cuttlefish balls
+Grilled king oyster mushroom
+Taiwanese corn
+Turon on a stick
+Kwek-kwek
+Betamax
+Pork barbecue Filipino|Filipino pork barbecue
+Chicken inasal
+Barbecue isaw
+Kalamares on a stick
+Thit nuong skewer
+Bo la lot
+Chao tom on sugarcane
+Sach ko ang|Cambodian beef skewers
+Ping kai|Lao grilled chicken
+Burmese skewers
+Ayam percik
+Ikan bakar on a stick
+Otak-otak
+Seekh kebab
+Paneer tikka
+Tandoori chicken skewer
+Chapli kebab
+Galouti kebab
+Hariyali kebab
+Soya chaap tikka
+Shish tawook|shish taouk
+Shish kebab
+Adana kebab
+Joojeh kebab
+Kebab barg
+Kebab torsh
+Mtsvadi
+Tikka kebab
+Lamb kofta skewer
+Kokoreç
+Souvlaki pita
+Kontosouvli
+Kebapche
+Ražnjići
+Pljeskavica on a stick
+Shashlyk
+Szaszłyk
+Mici
+Brochette
+Beef brochette
+Seafood brochette
+Shrimp brochette
+Brochette de poulet
+Espetinho de queijo
+Anticucho de corazón
+Pinchos
+Gilda pintxo
+Arrosticini
+Spiedini di gamberi
+Spiedini siciliani
+Supplì on a stick
+Arancini on a stick
+Fiori di zucca skewer
+Brochette de fruits
+Pommes d'amour|love apple
+Chicharrón on a stick
+Pepino con chile
+Jicama on a stick
+Cucumber spear on a stick
+Chuzo desgranado
+Chuzo de pollo
+Pinchos de pollo|Puerto Rican pinchos
+Pincho de cerdo
+Choripán on a stick
+Salchipapa skewer
+Pollo en palito
+Asado on a stick
+Cordero al palo
+Asado al palo
+Suya
+Agashe
+Brochettes de chèvre
+Nyama choma skewer
+Sosaties
+Salami on a stick
+Tofu skewer
+Tempeh skewer
+Seitan skewer
+Pepper and onion skewer
+Zucchini skewer
+Cherry tomato skewer
+Eggplant skewer
+Potato wedges skewer
+Sweet potato skewer
+Gnocchi skewer
+Spring roll on a stick
+Buffalo chicken on a stick
+Fried catfish on a stick
+Bacon on a stick
+Candied bacon on a stick
+Pork rind on a stick
+Hot pork chop on a stick
+Ribs on a stick
+Brisket on a stick
+Smoked sausage on a stick
+Lollipop chicken|chicken lollipop
+Lamb lollipop|lamb lollipops
+Frog legs on a stick
+Rattlesnake on a stick
+Bison on a stick
+Elk on a stick
+Kangaroo skewer
+Ostrich skewer
+Camel kebab
+Grasshoppers on a stick
+Silkworm skewer
+Starfish skewer
+Seahorse skewer
+Locust skewer
+Tarantula on a stick
+Snake skewer
+Duck tongue skewer
+Duck heart skewer
+Chicken gizzard skewer
+Lamb kidney skewer
+Oyster on a stick
+Clam skewer
+Mussel skewer
+Eel skewer|unagi kushi
+Tuna skewer
+Swordfish skewer
+Monkfish skewer
+Lobster tail skewer
+Crab leg on a stick
+Rock candy on a stick
+Hard candy lollipop
+Giant lollipop
+Chupa Chups
+Tootsie Pop
+Charms lollipop
+Saf-T-Pops
+Whistle pop
+Baby Bottle Pop
+Spin pop
+Candy cane stick
+Barley sugar stick
+Chocolate lollipop
+Maple lollipop
+Honey stick
+Honey lollipop
+Fudge on a stick
+Brigadeiro on a stick
+Marzipan on a stick
+Nougat on a stick
+Toasted marshmallow
+Snobrød
+Pinnbröd
+Campfire sausage
+Campfire cinnamon roll
+Kürtőskalács on a stick
+Spit cake
+Baumkuchen on a stick
+Gingerbread on a stick
+Gelato on a stick
+Sorbet on a stick
+Choco Taco on a stick
+Eskimo bar
+Toasted almond bar
+Chocolate eclair bar
+Sundae on a stick
+Haagen-Dazs bar
+Feast lolly
+Cornetto on a stick
+Screwball lolly
+Golden Gaytime
+Splice
+Bubble O' Bill
+Weis bar
+Frozen custard on a stick
+Frozen key lime pie on a stick
+Frozen chocolate-covered cheesecake
+Lemon ice on a stick
+Hot chocolate bomb on a stick
+Cheese fondue skewer
+Chocolate fondue skewer
+Fondue fork bread
+Rotisserie chicken
+Döner kebab
+Gyro
+Shawarma
+Al pastor
+Spit roast
+Hog roast
+Lechon
+Rotisserie pig
+Cochinillo
+Suckling pig on a spit
+Lamb on a spit
+Chicken on a spit
+Duck on a spit
+Fish on a spit
+Grilled sardines on a stick
+Grilled mackerel on a stick
+Salmon on a plank stick
+Elephant ear
+Fried Coke
+Deep fried pickles
+Deep fried Oreos on a stick
+Deep fried s'mores
+Deep fried bubble gum
+Deep fried Pop-Tart
+Deep fried Jell-O
+Deep fried Pepsi
+Deep fried avocado
+Deep fried corn on the cob
+Deep fried ravioli
+Deep fried pizza
+Deep fried bacon
+Deep fried cookie
+Deep fried pecan pie
+Deep fried lasagna
+Deep fried Spam
+Spam musubi on a stick
+Spam skewer
+Hawaiian chicken skewer
+Huli huli chicken
+Teriyaki beef skewer
+Pineapple chicken skewer
+Mango chicken skewer
+Tandoori shrimp skewer
+Coconut shrimp skewer
+Thai peanut chicken skewer
+Lemongrass chicken skewer
+Lemongrass pork skewer
+Five spice skewer
+Sichuan skewer
+Honey garlic skewer
+BBQ pork skewer
+Char siu skewer
+Peking duck on a stick
+Rice cake skewer
+Sticky rice on a stick
+Grilled sticky rice|khao jee
+Tamagoyaki skewer
+Quail eggs on a stick
+Boiled egg on a stick
+Hotteok on a stick
+Tornado sausage
+Cheese tteokbokki skewer
+Sundae skewer
+Dak-ggochi
+Tteokgalbi skewer
+Chicken tender on a stick
+Pork tenderloin on a stick
+Corn fritter on a stick
+Fried shrimp on a stick
+Fried calamari skewer
+Fried fish skewer
+Tempura skewer
+Ebi fry skewer
+Teriyaki salmon skewer
+Yaki onigiri on a stick
+Shiso maki
+Bacon-wrapped asparagus
+Bacon-wrapped shrimp
+Bacon-wrapped jalapeno
+Pork belly yakitori
+Kuromame skewer
+Chickpea skewer
+Falafel skewer
+Feta skewer
+Watermelon feta skewer
+Berry skewer
+Kiwi skewer
+Banana split on a stick
+Frozen peanut butter banana
+Frozen yogurt-covered strawberries
+Chocolate-covered pineapple
+Chocolate-covered kiwi
+Chocolate-covered cheesecake pop
+Candy apple pop
+Caramel corn on a stick
+Cotton candy grapes skewer
+Gummy bear skewer
+Candy sushi skewer
+Licorice wheel on a stick
+Sugar skull lollipop
+Butterscotch lollipop
+Root beer lollipop
+Chili lollipop
+Vero Mango|Mexican chili lollipop
+Pulparindo stick
+Tamarind lollipop
+Rebanaditas
+Paleta Payaso
+Mango paleta
+Coconut paleta
+Strawberry paleta
+Lime paleta
+Gelato pop
+Bubble tea ice pop
+Mochi pop
+Korean melona bar|Melona
+Pistachio kulfi
+Mango kulfi
+Malai kulfi
+Ais krim potong
+Potong ice cream
+Stick candy
+Barley sugar lollipop
+Toffee lolly
+Coconut ice pop
+Lemonade ice lolly
+Orange ice lolly
+Cola ice lolly
+Strawberry split
+Feast ice cream
+Mr Freeze
+Funny Foot
+Bomb lolly
+Rocket ice pop
+Polar bear lolly
+Jelly ice pop
+Freezie
+Freezer pop
+Twister ice lolly
+Magnum Classic
+Magnum Almond
+Choc ice lolly
+Strawberry Magnum
+Fruttare
+Nestle Crunch bar
+Snickers ice cream bar
+Mars ice cream
+Twix ice cream bar
+Heath bar ice cream
+Big Stick
+SpongeBob ice pop
+Sonic ice pop
+Batman ice pop
+Spider-Man ice pop
+Paw Patrol ice pop
+Bubblegum ice pop
+Blue Raspberry ice pop
+Jolly Rancher pop
+Popsicle Firecracker
+Frozen lemonade pop
+Frozen coffee pop
+Frozen hot chocolate pop
+Mango sticky rice pop
+Coconut water pop
+Watermelon ice pop
+Paleta de mango con chile
+Paleta de nuez
+Paleta de arroz con leche
+Paleta de fresa
+Paleta de limon
+Paleta de coco
+Paleta de pepino
+Paleta de tamarindo
+Paleta de chocolate
+Elotes asados
+Hot link on a stick
+Andouille skewer
+Chorizo skewer
+Merguez skewer
+Lamb merguez skewer
+Spicy sausage skewer
+Bratwurst skewer
+Weisswurst on a stick
+Steckerlbrot
+Spießbraten
+Skewered lamb liver
+Mtsvadi pork
+Khorovats skewer
+Tikka boti
+Kalmi kebab
+Tangdi kebab
+Achari paneer tikka
+Mushroom tikka
+Aloo tikka skewer
+Gobi tikka
+Tandoori prawns
+Tandoori fish tikka
+Tandoori aloo
+Tandoori pineapple
+Afghani chicken
+Murgh malai kebab
+Chicken 65 skewer
+Kathi kebab
+Tunday kebab
+Kakori kebab
+Sutli kebab
+Behari boti
+Lamb tikka skewer
+Salmon kebab
+Swordfish kebab
+Tuna kebab
+Scallop kebab
+Octopus kebab
+Calamari kebab
+Mixed grill skewer
+Mushroom kebab
+Corn kebab
+Pineapple kebab
+Mango kebab
+Peach kebab
+Banana kebab
+Strawberry kebab
+Brownie kebab
+Doughnut kebab
+Waffle kebab
+French toast kebab
+Sausage kebab
+Caesar salad skewer
+Wedge salad skewer
+BLT skewer
+Club sandwich skewer
+Cubano skewer
+Antipasto stick
+Charcuterie skewer
+Cheese tortellini skewer
+Pesto chicken skewer
+Lemon chicken skewer
+Garlic shrimp skewer
+Cajun shrimp skewer
+Honey sriracha skewer
+Bulgogi beef skewer
+Korean BBQ skewer
+Chicken teriyaki skewer
+Beef yakitori
+Pork yakitori
+Duck yakitori
+Quail yakitori
+Asparagus yakitori
+Corn yakitori
+Leek skewer
+Okra skewer
+Ginkgo skewer
+Cherry tomato bacon skewer
+Uzura no tamago
+Gyukatsu skewer
+Kushi oden
+Chikuwa skewer
+Kamaboko skewer
+Konjac skewer
+Tamakonnyaku
+Sweet potato stick
+Yakimochi
+Sasa dango
+Sakura dango
+Yomogi dango
+Kinako dango
+Anko dango
+Chadango
+Zunda dango
+Ika sugata yaki
+Hotate skewer
+Sazae skewer
+Iwana shioyaki
+Yamame on a stick
+Trout on a stick
+Grilled salmon on a stick
+Salt-grilled fish on a stick
 
 [drop]
 

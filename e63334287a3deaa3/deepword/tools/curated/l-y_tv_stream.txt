@@ -42,3 +42,349 @@ Tidal
 BritBox
 CuriosityStream
 Libby
+
+[add]
+Shudder
+Sundance Now
+Allblk
+BET Plus|bet+
+Hallmark Movies Now
+Hallmark Plus
+Frndly TV
+Vidgo
+Hulu Live TV|hulu + live tv
+DirecTV
+Dish Anywhere
+MGM Plus|epix|mgm+
+Cinemax
+Magnolia Selects
+IndieFlix
+Fandor
+Topic
+Ovid
+Film Movement Plus
+Screambox
+Arrow Player
+CONtv
+Midnight Pulp
+RetroCrush
+Asian Crush
+Hi-YAH|hiyah
+Shout Factory TV
+Kino Now
+Night Flight Plus
+Dove Channel
+Great American Pure Flix
+Minno
+The Roku Channel
+Sling Freestream
+Vizio WatchFree
+LG Channels
+Distro TV
+NewsON
+CBS News app|cbs news 24 7
+NBC News Now
+ABC News Live
+Fox Weather
+The Weather Channel app
+Fox Sports app
+NBC Sports app
+CBS Sports app
+Bally Sports Plus
+NHL TV
+NFL Sunday Ticket
+Amazon Kids Plus
+PBS app
+PBS Passport
+Disney Junior app
+Nick app
+Cartoon Network app
+HappyKids
+Sensical
+Toon Goggles
+YouTube Shorts
+Instagram Reels
+Facebook
+Clubhouse
+Discord
+Trovo
+Caffeine
+PeerTube
+MasterClass
+Skillshare
+TED app|ted
+Peloton
+BODi|beachbody on demand
+Daily Burn
+Audacy
+Radio.com
+Radio Garden
+Radio.net
+Simple Radio
+AccuRadio
+Primephonic
+Idagio
+Apple Music Classical
+Rhapsody
+Beatport
+Traxsource
+Resso
+Trebel
+Musi
+Spinrilla
+DatPiff
+Jango
+Moodagent
+LINE Music
+AWA
+Rakuten Music
+Hungama Music
+Spotify Kids
+Amazon Music Unlimited
+Castro
+Podcast Republic
+Player FM
+Downcast
+Goodpods
+RadioPublic
+Spreaker
+Podchaser
+Himalaya
+Ximalaya
+Lizhi
+Qingting FM
+Kobo
+Google Play Books
+Apple Books
+BookBeat
+Nextory
+Blinkist
+Audiobooks.com|audiobooks com
+OverDrive
+Sora
+LibriVox
+Scribd
+Viu
+OnDemandKorea
+Coupang Play
+Wavve
+JioHotstar
+Amazon miniTV
+Hoichoi
+Eros Now
+ShemarooMe
+Lionsgate Play
+Manorama Max
+Chaupal
+Koode
+Neestream
+Catchplay
+LINE TV
+friDay Video
+Paravi
+Telasa
+Rakuten TV
+Douyin
+Kuaishou
+Huya
+Weibo
+Pantaya
+Movistar Plus
+Flow
+Telecine
+Looke
+Univision Now
+Telemundo app
+Canela TV
+Estrella TV
+Arte|arte tv
+6play
+Videoland
+NLziet
+Ziggo GO
+Pathe Thuis
+UKTV Play|u
+STV Player app
+S4C Clic
+Freeview Play
+TV2 Play
+WOW
+Zattoo
+ServusTV On
+NOW Italy
+Chili
+CDA Premium
+Wink
+Start
+Mega Play
+BluTV
+TOD
+beIN Connect|bein sports connect
+Watch It
+DStv Now|dstv app
+Mdundo
+Foxtel Go
+ThreeNow
+Neon
+Sky Go NZ
+SHOUTcast
+Icecast
+Live365
+RealPlayer
+Myspace
+Songza
+Beats Music
+Turntable.fm|turntable fm
+8tracks
+iTunes Radio
+Groove Music|xbox music|zune
+Amazon Prime Music
+Vine
+Musical.ly|musically
+Meerkat
+Ustream
+Livestream
+Veoh
+Joost
+Blip.tv|blip tv
+Metacafe
+Funny or Die
+CollegeHumor
+Rooster Teeth
+CNN Plus|cnn+
+Fullscreen
+Vessel
+Watchable
+PlayStation Vue
+AT&T TV Now|att tv now
+DirecTV Now
+Aereo
+Facebook Gaming
+YouTube Gaming
+Disney Plus Hotstar
+Prime Video Channels
+Apple TV Plus
+Paramount Plus with Showtime
+Peacock Premium
+Tubi Kids
+Pluto TV Kids
+Kanopy Kids
+Vooks
+Storyline Online
+Noggin app
+Sesame Street app
+Disney Now
+Universal Kids
+BBC iPlayer Kids|cbeebies
+CBBC
+ABC Kids
+Magellan TV
+History Vault
+Smithsonian Channel Plus
+Nat Geo app
+Discovery GO
+TLC GO
+Food Network Kitchen
+HGTV GO
+Lifetime app
+A&E app|ae app
+Bravo app
+Oxygen app
+USA Network app
+Syfy app
+FX Now|fxnow
+TBS app
+TNT app
+truTV app
+Adult Swim app
+Comedy Central app
+MTV app
+VH1 app
+CMT app
+Nickelodeon app
+Cartoon Network GO
+Watch ABC
+NBC app
+CBS app
+Fox Now|fox app
+The CW app|cw app
+PBS Video
+Tubi TV
+Plex Live TV
+Jellyfin
+Emby
+Kodi
+VLC
+Infuse
+Channels DVR
+Tablo
+HDHomeRun
+Slingbox
+TiVo
+TiVo Stream
+Frndly
+Starz Encore
+Showtime Anytime
+HBO Now
+HBO
+Crunchyroll Premium
+Funimation Now
+Anime Strike
+Animax
+Hoopla Digital
+Spotify Premium
+Pandora Plus
+SiriusXM app
+iHeart|iheart
+NPR One|npr
+NPR app
+BBC World Service
+Radio Paradise
+SomaFM
+WFMU
+KEXP
+Dash Radio
+Napster Unlimited
+Amazon Music HD
+Tidal HiFi
+Qobuz Studio
+Deezer Premium
+Audiomack Premium
+SoundCloud Go
+Snapchat Discover
+Snap Spotlight
+Lemon8
+Likee
+Kwai
+Triller
+Byte
+Dubsmash
+Clash
+Zigazoo
+Lomotif
+Twitter|x
+Sky Sports app
+Sky Showtime app
+Amazon Prime
+Apple TV app
+Google TV
+YouTube Kids app
+Fire TV
+Chromecast
+Apple Podcasts app
+Spotify Podcasts
+Pandora Stations
+Radio Disney
+Disney Music
+Classic FM
+Capital FM app
+Global Player
+Absolute Radio
+Planet Radio
+Hits Radio
+Times Radio
+LBC
+Bauer Radio
+Radioplayer
+Smooth Radio
+Heart app

@@ -580,6 +580,26 @@
     'Air unit inbound. Keep them pinned.': 'Unidad aérea en camino. No lo dejen moverse.', 'Air unit in position. They are in the tunnel now.': 'Unidad aérea en posición. Ya entró al túnel.', 'Air unit, lining up on the road. Stand clear!': 'Unidad aérea, en línea con la ruta. ¡Despejen!',
     'Air unit has them in the light.': 'La unidad aérea ya lo tiene en la luz.', 'Air unit has lost them. Searching.': 'La unidad aérea lo perdió. Sigue buscando.',
     'Our gunner is hit! He has gone out of the door!': '¡Le dieron a nuestro artillero! ¡Cayó por la puerta!', 'We have lost the air unit!': '¡Perdimos la unidad aérea!', 'Air unit breaking off.': 'La unidad aérea se retira.',
+    // ---------------- the films before and after each story mission (story.js) ----------------
+    'Skip': 'Saltar', 'Press again to skip': 'Pulsa otra vez para saltar', 'Watch the opening': 'Ver la intro',
+    'Halcyon\'s fixer is giving a party. Half the coast owes him something, and he writes it all down.': 'El hombre de confianza de Halcyon da una fiesta. Media costa le debe algo, y él lo anota todo.',
+    'His ledger is on the desk in his study.': 'Su libro de cuentas está en el escritorio de su estudio.', 'Take it. Don\'t wake the house.': 'Tómalo. Y no despiertes a la casa.',
+    'You were never at this party. Keep it that way.': 'Tú nunca estuviste en esta fiesta. Que siga siendo así.',
+    'Nobody saw you. Nobody even looked up from the buffet.': 'Nadie te vio. Nadie levantó siquiera la vista del bufé.', 'They know your face now. No matter. We have his book.': 'Ahora conocen tu cara. No importa: tenemos su libro.',
+    'Our contact asked to meet somewhere quiet. Halcyon heard about it first.': 'Nuestro contacto pidió un lugar tranquilo para verse. Halcyon se enteró primero.',
+    'So they are up in the cathedral porch.': 'Así que espera arriba, en el pórtico de la catedral.', 'There is one way down, and Halcyon is standing on it.': 'Solo hay una forma de bajar, y Halcyon está plantado en ella.',
+    'In through the sea gate, then. It will not stay quiet for long.': 'Entra por la puerta del mar, entonces. La calma no va a durar.', 'The crypt, then. Mind your head.': 'La cripta, entonces. Cuidado con la cabeza.',
+    'The fixer has looked at his desk. Two cars have just left the villa.': 'El hombre de confianza ya miró su escritorio. Dos autos acaban de salir de la villa.',
+    'There is a Brezza Spider on the waterfront with the keys in it. It is quicker than anything they have.': 'Hay un Brezza Spider en el paseo marítimo con las llaves puestas. Es más rápido que todo lo que tienen.',
+    'East, along the coast, to the launch at the next town. Do hold on to the ledger.': 'Hacia el este, por la costa, hasta la lancha del pueblo vecino. Y no sueltes el libro, por favor.',
+    'No boats. All that money, and nobody at Halcyon thought to buy a boat.': 'Ni una lancha. Tanto dinero, y a nadie en Halcyon se le ocurrió comprar una lancha.',
+    'The ledger has one entry it repeats. The same courier, every market day, in cash.': 'El libro repite una anotación: el mismo mensajero, cada día de mercado, en efectivo.',
+    'This is one of those days. Somewhere in that crowd he is about to be paid.': 'Hoy es uno de esos días. En algún lugar entre esa gente están por pagarle.',
+    'Find him, and let him lead you. You are on holiday. Do try to look it.': 'Encuéntralo y deja que te guíe. Estás de vacaciones. Intenta que se te note.',
+    'Nora has kept Halcyon\'s books for six years, and sent us every page. They have noticed.': 'Nora lleva seis años con los libros de Halcyon, y nos mandó cada página. Ya se dieron cuenta.',
+    'She is behind the blue door on the seafront. They have walked past it twice.': 'Está detrás de la puerta azul del paseo marítimo. Ya pasaron por delante dos veces.',
+    'She cannot fight, but she knows every stair in this town. Take her word for it.': 'No sabe pelear, pero conoce cada escalera del pueblo. Hazle caso.',
+
     // the places they name (each comes after "hacia")
     // the full map
     'Map': 'Mapa', 'You': 'Tú', 'Goal': 'Objetivo', 'Way out': 'Salida', 'Guard in sight': 'Guardia a la vista', 'Where you last saw one': 'Donde viste uno por última vez', 'Zoom in': 'Acercar', 'Zoom out': 'Alejar', 'Back to you': 'Volver a ti',

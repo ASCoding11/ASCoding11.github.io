@@ -103,7 +103,7 @@ osasuna|ca osasuna|atletico osasuna|club atletico osasuna
 rayo vallecano|vallecano|rayo vallecano de madrid
 deportivo la coruna|a coruna|coruna|rc deportivo|deportivo de la coruna
 mallorca|majorca
-malaga|cd malaga
+malaga|cd malaga|club deportivo malaga
 levante|levante ud
 racing santander|racing de santander|real racing club|real racing|santander
 las palmas|ud las palmas
@@ -139,8 +139,12 @@ Alcoyano|cd alcoyano
 Condal|cd condal
 Atlético Tetuán|atletico tetuan|atletico de tetuan|tetuan|tetouan
 Cultural Leonesa|cultural y deportiva leonesa|cultural|leonesa
-Real Jaén|real jaen|jaen
+Real Jaén|real jaen|jaen|real jaen cf
 Pontevedra|pontevedra cf
+Athletic Club|Athletic Club Bilbao
+real valladolid|real valladolid cf
+hercules|hercules cf
+extremadura|cf extremadura
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

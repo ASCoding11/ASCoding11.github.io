@@ -160,6 +160,20 @@ shut the box
 [deep]
 
 [add]
+Camp Pinetop
+Cauldron Quest
+Chocolate Factory
+Cobble and Fog|cobble & fog
+Cupcake Academy
+Case Blue
+Caesar's Legions|caesars legions
+Calling All Cars
+Connect 4 Spin|connect four spin
+Clue: The Office|clue the office
+Clue: Discover the Secrets|clue discover the secrets|cluedo discover the secrets
+Clue Escape|clue escape the midnight hotel
+Carcassonne: Mists over Carcassonne|mists over carcassonne
+Carcassonne Junior
 # ---- more spellings for answers the list already has
 monopoly|monopoly junior|monopoly jr|monopoly board game
 chess|chess board

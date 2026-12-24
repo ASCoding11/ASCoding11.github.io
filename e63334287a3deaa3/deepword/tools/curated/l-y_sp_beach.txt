@@ -42,3 +42,138 @@ footvolley
 land sailing
 beach flags
 frescobol
+
+[add]
+Beach volleyball|sand volleyball
+Beach soccer|sand soccer
+Beach rugby
+Beach cricket
+Beach ultimate
+Water polo
+Stand up paddleboarding|sup
+Surf skiing|surf ski
+Outrigger canoeing
+Dragon boat racing
+Rowing
+Jogging
+Walking
+Power walking
+Kite fighting
+Boomerang throwing
+Footbag
+Keepy uppy
+Three and in
+500|five hundred
+Pickle in the middle
+Statues
+Duck duck goose
+Red rover
+British bulldog
+Freeze tag
+Bingo
+Charades
+Pictionary
+Uno
+Poker
+Chess
+Checkers|draughts
+Backgammon
+Dominoes
+Yahtzee
+Bananagrams
+Scrabble
+Bucket ball
+Water pong
+Croquet
+Lawn darts|jarts
+Tetherball
+Rollors
+Yardzee
+Giant Connect Four
+Kadima
+Jokari
+Velcro catch
+Lacrosse
+Cartwheels
+Fishing
+Spearfishing
+Freediving
+Crabbing
+Rock pooling|tide pooling
+Beachcombing
+Sea glass hunting
+Shark tooth hunting
+Hydrofoiling
+Efoiling|efoil
+Flyboarding
+Wakesurfing
+Kneeboarding
+Tow surfing
+Dune bashing
+Sand sledding
+Motocross
+Beach racing
+Horse racing
+Altinha
+Peteca
+Beach kabaddi
+Beach woodball
+Jet ski racing
+Flag football
+Touch football
+Touch rugby
+Tag rugby
+Kick to kick
+Aquathlon
+Ocean swimming
+Paddle racing
+Nippers
+Surf boat racing
+Rescue board racing
+Beach relay
+Padel
+Tennis
+Golf
+Sumo wrestling
+Arm wrestling
+Sandcastle contest
+Sand drawing
+Hot and cold
+I spy
+Twenty questions
+Would you rather
+Truth or dare
+Rock paper scissors
+Thumb wrestling
+Hand clapping games
+Blind man's buff|blind mans bluff
+What's the time Mr Wolf|whats the time mr wolf
+Mother may I
+Kick the can
+Stuck in the mud
+Sharks and fishes
+Chicken fight|chicken fights
+Surf polo
+Canoe polo
+Beach netball
+Kitewing
+Newcomb ball
+Speedminton|crossminton
+Shuttlecock kicking|jianzi
+Smashball
+Racketball
+Beach baseball
+Stickball
+Over the line
+Beach bowls
+Lawn bowls
+Boules
+Bean bag toss
+Kite racing
+Beach buggy racing
+Sand surfing
+Sand skiing
+Swim relay
+Cliff jumping
+Rope swing
+Raft racing

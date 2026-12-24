@@ -44,3 +44,548 @@ kulfi
 halo-halo
 bingsu
 spumoni
+
+[add]
+Blizzard|Dairy Queen Blizzard
+Dairy Queen Dilly Bar
+Buster Bar
+Peanut Buster Parfait
+Mister Misty|Misty Slush
+Arctic Rush
+Starkiss
+Dreamsicle
+Fudge bar
+Fudge pop
+Jell-O Pudding Pops
+Otter Pops
+Fla-Vor-Ice|Flavor Ice
+Mr Freeze
+Ice pop
+Ice block
+Icy pole
+Ice candy
+Ice gola|Gola
+Chuski
+Twister lolly
+Zoom lolly
+Fab lolly
+Rocket lolly
+Funny Feet
+Calippo
+Solero
+Cornetto
+Feast
+Mini Milk
+Nobbly Bobbly
+Screwball cone
+Mr Whippy
+99 Flake|Ninety-nine
+Arctic roll
+Wall's Cornetto
+Magnum Classic
+Magnum Double
+Magnum Almond
+Magnum Mini
+Twister
+Ben and Jerry's Phish Food
+Ben and Jerry's Half Baked
+Chunky Monkey
+Cherry Garcia
+Americone Dream
+Tonight Dough
+Chocolate Fudge Brownie
+Phish Food
+Half Baked
+Cookie Dough Ben and Jerry's
+Haagen-Dazs|Häagen-Dazs
+Breyers
+Blue Bell
+Blue Bell ice cream
+Tillamook ice cream
+Turkey Hill
+Edy's|Dreyer's
+Friendly's
+Baskin-Robbins|Baskin Robbins
+Cold Stone Creamery|Cold Stone
+Marble Slab
+Jeni's
+Salt and Straw
+Van Leeuwen
+Graeter's
+Talenti
+Ciao Bella
+So Delicious
+Nada Moo
+Enlightened
+Rebel ice cream
+Arctic Zero
+Skinny Cow
+Weight Watchers ice cream bar
+Snickers ice cream bar
+Twix ice cream bar
+Milky Way ice cream bar
+M&M's ice cream cookie sandwich
+Reese's ice cream cup
+Butterfinger ice cream bar
+Heath ice cream bar
+Kit Kat ice cream bar
+Oreo ice cream bar
+Hershey's ice cream bar
+Nestle Crunch ice cream bar
+Mars ice cream bar
+Bounty ice cream
+Toblerone ice cream
+Ferrero Rocher ice cream
+Kinder ice cream
+Kinder Bueno ice cream
+Cadbury Flake ice cream
+Cadbury Dairy Milk ice cream
+Crunchie ice cream
+Maltesers ice cream
+Galaxy ice cream
+Aero ice cream
+Mint Aero ice cream
+Viennetta mint
+Klondike
+Klondike Choco Taco
+Eskimo bar
+Good Humor Strawberry Shortcake
+Good Humor Toasted Almond
+Good Humor Chocolate Eclair
+Chocolate eclair bar
+King Cone
+Giant Sandwich
+Fat Boy ice cream sandwich
+Chipwich sandwich
+Cookie sandwich
+Ice cream cookie sandwich
+Ice cream taco
+Ice cream mochi
+My/Mo Mochi
+Bubbies mochi
+Ice cream puffs
+Ice cream sundae cone
+Ice cream nachos
+Ice cream sushi
+Ice cream bonbons
+Ice cream truffles
+Ice cream bites
+Ice cream log
+Ice cream terrine
+Ice cream bombe
+Bombe glacée|Bombe glacee
+Bombe
+Parfait
+Coupe Danemark
+Coupe glacée
+Peach Melba
+Pêche Melba
+Poire belle Hélène|Pear Belle Helene
+Profiteroles with ice cream
+Spaghettieis
+Eiskaffee
+Eisbecher
+Cassata
+Cassata siciliana
+Spumone
+Zuccotto
+Tortoni|Biscuit tortoni
+Granita siciliana
+Granita di caffè
+Granita al limone
+Brioche col tuppo
+Gelato al pistacchio
+Gelato artigianale
+Gelato affogato
+Stracciatella gelato
+Nocciola gelato
+Fior di latte
+Gianduja gelato
+Sorbetto
+Sorbet au citron
+Glace
+Ice cream parfait
+Frozen yogurt bark
+Yogurt bark
+Froyo
+Frozen yogurt pops
+Frozen yogurt bites
+Frozen kefir
+Pinkberry
+Red Mango
+Menchie's
+Yogurtland
+TCBY
+Sweet Frog|sweetFrog
+16 Handles
+Llaollao
+Kulfi falooda
+Falooda
+Royal falooda
+Gola ganda
+Barf ka gola
+Kala khatta gola
+Mango kulfi
+Kulfi kulfa
+Shrikhand ice cream
+Paan ice cream
+Gulab jamun ice cream
+Rasmalai ice cream
+Malai ice cream
+Naturals ice cream
+Tender coconut ice cream
+Mango Duet
+Cornetto Disc
+Choco bar
+Orange bar
+Mango bar
+Kwality Walls
+Amul ice cream
+Amul Kool
+Havmor
+Vadilal
+Mother Dairy ice cream
+Mochi
+Daifuku ice cream
+Yukimi Daifuku
+Pino
+Coolish
+Gari Gari Kun
+Shirokuma
+Azuki ice
+Azuki bar
+Matcha soft serve
+Hokkaido soft serve
+Soft cream
+Taiyaki ice cream
+Monaka ice cream
+Black sesame soft serve
+Melona|Melona bar
+Samanco
+Bungeoppang ice cream
+Jaws bar
+Screw Bar
+Babambar|Ba-Ba-Bam Bar
+Gold Bar
+Tankboy
+Fish ice cream
+Patbingsu|Pat bingsu
+Injeolmi bingsu
+Mango bingsu
+Strawberry bingsu
+Melon bingsu
+Snowflake ice
+Snow ice
+Mango snow ice
+Baobing
+Tshuah-ping
+Ice kacang|Ais kacang
+ABC|Air batu campur
+Cendol
+Chendol
+Es campur
+Es doger
+Es cendol
+Es puter
+Es krim
+Dirty ice cream Filipino
+Halo-halo special
+Mais con yelo
+Saba con yelo
+Buko pandan ice
+Ice buko popsicle
+Ube halaya ice cream
+Pandan ice cream
+Durian ice cream cone
+Thai rolled ice cream
+Stir fried ice cream Thai
+I-tim kati
+Coconut ice cream Thai
+Kem
+Sorbetes cart
+Paletas de fresa
+Paleta de mango
+Paleta de coco
+Paleta de crema
+Mangonada
+Chamoyada
+Nieve
+Nieve de garrafa
+Helado
+Helado de paila
+Helado de canela
+Bolis
+Bolis de leche
+Esquimo
+Picolé
+Sacolé
+Geladinho|Gelinho|Chup chup
+Sorvete
+Açaí na tigela|Acai na tigela
+Helado de dulce de leche
+Copa helada
+Cucurucho
+Polo
+Frigopie
+Calippo de fresa
+Magnum blanco
+Corneto
+Mantecado
+Leche merengada
+Horchata granizada
+Granizado
+Granizado de limón
+Frozen margarita
+Frozen daiquiri
+Piña colada frozen|Frozen pina colada
+Frosé|Frose
+Frozen sangria
+Mudslide
+Slushy
+Slurpee
+ICEE
+Icee Coca-Cola
+Frozen Fanta
+Frozen Pepsi
+Sonic slush
+Route 44 slush
+Sonic Blast
+Coney Island slush
+Frozen custard cone
+Concrete
+Culver's concrete mixer|Concrete mixer
+Andy's frozen custard
+Shake Shack concrete
+Kopp's custard
+Ted Drewes
+Frozen custard sundae
+Frosty Wendy's
+Chocolate Frosty
+Vanilla Frosty
+Frosty Key Chain
+McDonald's sundae
+Hot fudge sundae
+Hot caramel sundae
+Strawberry sundae
+Oreo McFlurry
+M&M McFlurry
+Shamrock Shake McFlurry
+Grimace Shake
+Shamrock milkshake
+Oreo shake
+Oreo milkshake
+Burger King shake
+Sonic shake
+Chick-fil-A Frosted Lemonade
+Frosted lemonade
+Frosted coffee
+Chick-fil-A milkshake
+Steak n Shake milkshake
+In-N-Out shake
+Neapolitan shake
+Black and white shake
+Black and white milkshake
+Ice cream soda
+Root beer float
+Coke float
+Brown cow
+Boston cooler
+Purple cow
+Black cow
+Vaca preta
+Malt
+Chocolate malt
+Vanilla malt
+Malted
+Frappe
+Cabinet|Coffee cabinet
+Freakshake
+Monster shake
+Thickshake
+Ice cream spider
+Smoothie bowl
+Pitaya bowl
+Nice cream
+Banana nice cream
+Frozen banana bites
+Frozen chocolate bananas
+Chocolate covered banana
+Bananas on a stick
+Frozen fruit bars
+Outshine fruit bars
+Frozen fruit
+Frozen berries
+Frozen blueberries
+Frozen raspberries
+Frozen pineapple
+Frozen peaches
+Frozen cherries
+Frozen watermelon
+Frozen kiwi
+Frozen fruit salad
+Frozen yogurt covered blueberries
+Frozen yogurt raisins
+Frozen marshmallows
+Frozen Snickers
+Frozen Milky Way
+Frozen Kit Kat
+Frozen Twix
+Frozen Butterfinger
+Frozen peanut butter cups
+Frozen cookie dough
+Frozen pie
+Frozen key lime pie
+Frozen lemon pie
+Grasshopper pie
+Mud pie
+Mississippi mud pie ice cream
+Ice cream pie Oreo
+Frozen chocolate pie
+Frozen peanut butter pie
+Frozen strawberry pie
+Frozen yogurt pie
+Icebox cake
+Ice cream sandwich cake
+Ice cream roll cake
+Carvel cake
+Fudgie the Whale
+Cookie Puss
+DQ ice cream cake
+Baskin-Robbins ice cream cake
+Ice cream cupcakes
+Ice cream cones cupcakes
+Frozen s'mores
+S'mores ice cream
+Brookie sundae
+Pizookie
+Skillet cookie sundae
+Cookie skillet a la mode
+Pie a la mode
+Apple pie a la mode
+Brownie a la mode
+A la mode
+Hot fudge brownie
+Banana boat
+Sundae cone
+Waffle bowl sundae
+Ice cream in a waffle bowl
+Bubble waffle ice cream
+Hong Kong egg waffle ice cream
+Ice cream sandwich bar
+Mochi donut ice cream
+Ice cream donut sandwich
+Donut ice cream sandwich
+Ice cream cookie
+Ice cream macaron
+Macaron ice cream sandwich
+Ice cream churros
+Churro ice cream sandwich
+Ice cream crepe
+Ice cream waffle
+Belgian waffle with ice cream
+Brioche ice cream sandwich
+Gelato sandwich
+Frozen eclair
+Frozen cream puff
+Frozen profiterole
+Frozen tiramisu
+Frozen mousse
+Frozen souffle|Soufflé glacé|Souffle glace
+Nougat glacé|Nougat glace
+Pavlova ice cream
+Eton mess ice cream
+Knickerbocker glory
+Banana boat sundae
+Ice cream wafer
+Wafer sandwich
+Slider ice cream
+Oyster ice cream wafer
+Choc top
+Golden Gaytime
+Paddle Pop
+Splice
+Bubble O' Bill
+Drumstick Australia
+Cornetto Classico
+Weis bar
+Weis Mango
+Hokey pokey ice cream
+Goody Goody Gum Drops
+Jelly Tip
+Popsicle Australia
+Zooper Dooper
+Sunnyboy
+Frosty Fruits
+Calippo Shots
+Lemonade ice lolly
+Orange Maid
+Rocket ice lolly
+Fab
+Funny Feet lolly
+Strawberry Split
+Ice pole
+Freezie
+Pop-Ice
+Kool-Aid popsicles
+Jell-O pops
+Gelatin pops
+Pudding pops homemade
+Juice pops
+Orange juice popsicles
+Lemonade popsicles
+Watermelon popsicles
+Strawberry popsicles
+Mango popsicles
+Yogurt popsicles
+Fudge popsicles
+Creamsicle popsicle
+Firecracker pop
+Rocket pop
+Bomb Pop Jr
+Big Dipper
+Toasted coconut bar
+Coconut bar
+Strawberry shortcake ice cream bar
+Chocolate eclair ice cream bar
+Cookies and cream bar
+Ice cream sandwich Neapolitan
+Neapolitan sandwich
+Dibs
+Nestle Dibs
+Mini ice cream cones
+Hawaiian ice
+Shave ice
+Sno-ball|Snoball
+New Orleans snoball
+Baltimore snowball
+Cherry snow cone
+Rainbow snow cone
+Blue raspberry snow cone
+Tiger's blood
+Tiger's blood snow cone
+Wedding cake snow cone
+Sno-cone
+Water ice gelati
+Gelati
+Rita's Italian ice
+Rita's gelati
+Rita's custard
+Lemon ice
+Lemon Italian ice
+Cherry Italian ice
+Mango Italian ice
+Rainbow ice
+Ice cream cone with sprinkles
+Sprinkle cone
+Chocolate dipped cone
+Dipped cone
+Twist cone
+Swirl cone
+Waffle cone
+Sugar cone
+Cake cone
+Double scoop
+Triple scoop
+Kiddie cone
+Pup cup
+Dog ice cream|Frosty Paws

@@ -36,3 +36,582 @@ Queen Guinevere
 King Louie
 King Lear
 Snow Queen
+
+
+[add]
+Robert Baratheon|king robert
+Joffrey Baratheon|king joffrey
+Tommen Baratheon|king tommen
+Cersei Lannister|queen cersei
+Margaery Tyrell|queen margaery
+Robb Stark|king in the north
+Jon Snow
+Stannis Baratheon
+Renly Baratheon
+Balon Greyjoy
+Euron Greyjoy
+Bran Stark|bran the broken
+Sansa Stark|queen sansa
+Aerys Targaryen|mad king|the mad king
+Viserys Targaryen|viserys
+Rhaenyra Targaryen|rhaenyra
+Aegon Targaryen|aegon the conqueror|aegon ii
+Jaehaerys Targaryen|jaehaerys
+Alicent Hightower|queen alicent
+Helaena Targaryen
+Mance Rayder|king beyond the wall
+Night King
+Olenna Tyrell|queen of thorns
+Selyse Baratheon
+Elessar
+Arwen
+Eomer
+Thengel
+Helm Hammerhand
+Bard the Bowman|bard
+Thror
+Thrain
+Durin
+Thingol|elu thingol
+Melian
+Gil-galad|gil galad
+Fingolfin
+Finrod
+Turgon
+Ar-Pharazon|pharazon
+Tar-Miriel
+Great Goblin
+King Frank
+Queen Helen
+Tisroc
+Lady of the Green Kirtle
+King Cor
+King Triton|triton
+Queen Grimhilde|grimhilde
+Queen Ingrith
+Queen Clarion
+Kida|queen kida
+King Kashekim Nedakh
+Zeus
+Hera
+Queen Ravenna|ravenna
+Queen Clementianna
+King Ben
+Queen Belle
+King Adam|the beast
+King Roland
+King William
+Queen Uberta
+Horned King
+King Lotharon
+Queen Bavmorda|bavmorda
+Nome King
+Ruggedo
+Iracebeth
+Mirana
+Frigga
+Valkyrie
+T'Challa|tchalla
+Shuri
+M'Baku|mbaku
+Nereus
+King Atlan
+Mera
+Maximus
+King Koopa
+King Acorn
+Queen Aleena
+Daphnes Nohansen Hyrule
+King of Red Lions
+Ganondorf
+Sidon
+King Dorephan
+King Bulblin
+Zant
+Igos du Ikana
+Deku King
+King Tycoon
+Queen Brahne
+Queen Garnet
+Edgar Figaro
+King Regis
+Noctis
+Cecil Harvey
+King Giott
+Ashe
+King Lorik
+King Trode
+Xander
+King Garon
+Queen Mikoto
+Elincia
+Dimitri
+Kingler
+Kingdra
+Kingambit
+Vespiquen
+Calyrex
+Queen Valentina
+King Nimbus
+Queen Nimbus
+Smithy
+Cranky Kong
+King Vendrick
+Gwyn
+Queen Gwynevere
+Nashandra
+Queen Marika
+Radagon
+Godfrey
+Morgott
+Torygg
+Elisif
+Ulfric Stormcloak
+King Foltest|foltest
+King Radovid|radovid
+King Henselt
+Queen Meve
+Queen Calanthe|calanthe
+King Cailan
+Queen Anora
+King Alistair
+King Maric
+King Logan
+Sindel
+King Jerrod
+King
+Jarvan
+Viego|ruined king
+Lich King
+Arthas
+Varian Wrynn
+Anduin Wrynn
+Terenas Menethil
+Magni Bronzebeard
+Queen Azshara|azshara
+Sylvanas|banshee queen
+Moira Bronzebeard
+Talanji
+King Rastakhan
+King Llane
+King Krush
+King Mukla
+King Togwaggle
+Hades
+Persephone
+Pale King
+White Lady
+King of All Cosmos
+Marceline|vampire queen
+Vampire King
+Ice Queen
+Asgore|king asgore
+Toriel|queen toriel
+Card King
+King Slime
+Queen Bee
+Queen Slime
+Queen Sectonia|sectonia
+King Hippo
+King Harkinian
+Leoric|skeleton king
+Queen of Blades|kerrigan
+Oryx|the taken king
+Savathun|witch queen
+Mara Sov
+Queen Annalise
+Queen Zeal
+King Guardia
+Queen Leene
+Queen Himiko
+Queen Elizabeth II|queen elizabeth
+King George VI
+Edward VIII
+King Charles III|king charles
+King George III|king george
+Queen Victoria
+Elizabeth I|queen elizabeth i
+Henry VIII|king henry viii
+Anne Boleyn
+Catherine of Aragon
+Jane Seymour
+Anne of Cleves|anna of cleves
+Katherine Howard
+Catherine Parr
+Mary Queen of Scots|mary stuart
+Marie Antoinette
+Louis XIV|sun king
+Cleopatra
+Nefertiti
+King Tut|tutankhamun
+Ramses|rameses
+Seti
+Ahkmenrah
+Scorpion King
+Peter III
+Queen Anne
+Eleanor of Aquitaine
+Henry II
+Edward Longshanks|edward i
+Robert the Bruce
+Ragnar Lothbrok|king ragnar
+King Ecbert
+King Aelle
+Harald Finehair
+Bjorn Ironside
+Alfred the Great|king alfred
+King Jaffe Joffer
+Akeem
+Pirate King
+Queen Amidala
+Queen Jamillia
+Queen Breha
+Borg Queen
+Alien Queen|xenomorph queen
+Hive Queen
+Queen Gorgo
+Xerxes
+Queen Amphitrite
+King Jellyfish
+Queen Moon Butterfly|moon butterfly
+Queen Eclipsa|eclipsa
+Queen Solaria
+Queen Comet
+King Pony Head
+King Micah
+Queen Glimmer
+Storm King
+King Thorax
+King Thistle
+Queen Thistle
+King Andrias
+King Harrow
+King Ezran|ezran
+Queen Sarai
+Queen Aanya
+Queen Zubeia
+Queen Janai
+Fire Lord Zuko|zuko
+Fire Lord Azulon
+Fire Lord Sozin
+Fire Lord Izumi
+Queen Celeste
+Ahadi
+King Obasi
+Queen Watevra Wa'Nabi|watevra wanabi
+Queen of the Night
+Jack Skellington
+Mouse King
+King Goobot
+King Thrushbeard
+Frog King
+King Shahryar|shahryar
+Scheherazade
+Monkey King|sun wukong
+Dragon King
+Queen of Sheba
+King Saul
+King Ahab
+Queen Jezebel|jezebel
+King Herod|herod
+King Darius|darius
+Belshazzar
+King Xerxes|ahasuerus
+King Cyrus
+Rehoboam
+King Josiah
+King Hezekiah
+King Lot
+King Leodegrance
+Igraine
+Morgause
+King Ban
+King Pelles
+Vortigern
+Morgan le Fay
+King John
+Richard III
+Henry V
+Henry IV
+Henry VI
+Richard II
+Lady Macbeth
+Malcolm
+Leontes
+Hermione
+Polixenes
+Alonso
+King Hamlet
+Fortinbras
+Queen Margaret
+Edward IV
+Aegeus
+Pelias
+Creon
+Laius
+Tantalus
+Sisyphus
+Atreus
+Tyndareus
+Hecuba
+Helen of Troy
+Clytemnestra
+Dido
+King Latinus
+Alcinous
+Nestor
+Peleus
+Pentheus
+Cadmus
+Acrisius
+Polydectes
+Cepheus
+Cassiopeia
+Eurystheus
+Admetus
+Frigg
+Hel
+Thrym
+Ra
+Osiris
+Isis
+Jupiter
+Juno
+Kronos|cronus
+Rhea
+Poseidon
+Wealhtheow
+Hygelac
+Dasharatha
+Rama
+Sita
+Ravana
+Yudhishthira
+Dhritarashtra
+Draupadi
+Gandhari
+Mahabali
+Harishchandra
+Vikramaditya
+Baahubali
+Sivagami
+Bhallaladeva
+Devasena
+Aelin Galathynius|aelin
+Dorian Havilliard
+Maven Calore|king maven
+Cardan|high king cardan
+Jude Duarte
+King Clarkson
+Queen Amberly
+Maxon Schreave
+America Singer
+Queen Scarlet
+Queen Coral
+Queen Glacier
+Queen Thorn
+Queen Ruby
+Queen Glory
+Queen Wasp
+Queen Battlewinner
+Queen Moorhen
+Queen Snowfall
+Queen Oasis
+Gavilar
+Elhokar
+Jasnah Kholin|queen jasnah
+Taravangian
+Elend Venture
+Queen Morgase
+Elayne Trakand
+Lebannen
+King Touchstone
+King Math
+Queen Achren
+Taran
+King Mendanbar
+Cimorene
+Mathemagician
+Ephraim Longstocking
+Shahzaman
+Queen Aggravain
+King Sextimus
+Charlemagne
+Regina Mills|regina
+Queen Eva
+King Leopold
+Cora
+Ingrid
+Queen Madalena
+Queen Helena
+Lee Gon
+King Kai
+King Piccolo
+King Yemma
+Zeno|omni king
+Queen Otohime
+Nefertari Cobra|king cobra
+Riku Dold
+Doflamingo
+Wapol
+Historia Reiss|historia
+King Fritz
+Harlequin
+Meliodas
+Bartra Liones
+Meruem
+Ainz Ooal Gown|ainz
+Queen Serenity
+Neo-Queen Serenity
+Queen Beryl
+King Endymion
+Queen Nehelenia
+Atem|pharaoh atem
+Bojji
+King Bosse
+Julius Novachrono
+Sinbad
+Artoria Pendragon|artoria|saber
+Iskandar
+Ozymandias
+Queen Medb
+Soul King
+Barragan
+Morgana Pendragon
+Lion King
+Erlking
+King of Spades
+King of Clubs
+King of Diamonds
+Queen of Spades
+Queen of Clubs
+Queen of Diamonds
+Queen Tabitha
+King Colbert
+Regan
+Cordelia
+Queen Titania
+King Oberon
+Ozma
+Queen Zixi
+King Rinkitink
+Queen Coo-ee-oh
+King Pastoria
+King Grizzle
+King Charming
+Queen Rapunzel
+King Philip
+Queen Aurora
+King Eric
+Queen Ariel
+King Naveen
+Queen Tiana
+Queen Evie
+Queen Mal
+Queen Tilly
+King Magnus
+Queen Lucinda
+Queen Medb of Connacht
+King Conchobar
+Queen Maeve
+King Lir
+King Cormac
+Queen Boudica|boudicca
+King Canute
+King Cnut
+William the Conqueror
+Richard the Lionheart
+Mary Tudor|bloody mary
+Lady Jane Grey
+Henry VII
+Edward VI
+Elizabeth of York
+Margaret of Anjou
+Queen Isabella
+King Ferdinand
+King Louis XVI|louis xvi
+King Louis XIII|louis xiii
+Anne of Austria
+Queen Mary
+King Edward VII
+King George V
+Queen Alexandra
+King Juan Carlos
+Queen Margrethe
+King Harald
+King Carl Gustaf
+Queen Silvia
+Queen Maxima
+Queen Rania
+King Abdullah
+King Hussein
+King Bhumibol
+King Mswati
+King Tupou
+King Kamehameha
+Queen Liliuokalani
+Queen Kaahumanu
+Montezuma
+Atahualpa
+Pachacuti
+Shaka Zulu|shaka
+King Cetshwayo
+Mansa Musa
+Queen Nzinga
+Queen Amina
+Sundiata Keita|sundiata
+Queen Hatshepsut|hatshepsut
+Akhenaten
+Ramses II
+Khufu
+Cheops
+Thutmose
+Queen Tiye
+Queen Nefertari
+King Menes
+Sargon
+Hammurabi
+Ashurbanipal
+Nebuchadnezzar II
+Cyrus the Great
+Darius the Great
+Xerxes I
+Croesus
+Alexander the Great
+Philip of Macedon|philip ii
+Queen Olympias
+Queen Zenobia
+Queen Artemisia
+Queen Dido
+Queen Elissa
+Clovis
+Pepin
+Frederick the Great
+Ludwig II|mad king ludwig
+Queen Christina
+Gustavus Adolphus
+Ivan the Terrible
+Peter the Great
+King Sejong
+Queen Seondeok
+Queen Min
+Rani Lakshmibai|rani of jhansi
+Prithviraj Chauhan
+Rani Padmini|padmavati
+Ratan Singh
+Krishnadevaraya
+King Harsha
+Tipu Sultan
+Raja Ranjit Singh
+Robert Bruce
+Mary of Guise
+James VI
+Charles I
+Charles II
+James II
+William III
+Queen Mary II
+George I
+George II
+George IV
+William IV

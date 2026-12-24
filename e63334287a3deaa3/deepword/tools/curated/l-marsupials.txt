@@ -368,6 +368,99 @@ Ringtailed possum
 Pouched cat
 Western native cat
 Spotted native cat
+Eastern grey kangaroo
+Northern wallaroo
+White wallaby
+Nabarlek wallaby
+Little rock wallaby
+Monjon wallaby
+Merrnine
+Short tailed scrub wallaby
+Nail tailed wallaby
+Desert bettong
+Tungoo
+Ifola
+Diprotodon optatum
+Thylacoleo carnifex
+Thylacine wolf
+Zebra wolf
+Spot tailed quoll
+Tasman peninsula antechinus
+Marsupial jerboa
+Spiny bandicoot
+Fluffy glider
+Native bear
+Phascolarctos cinereus
+Red sided opossum
+Three striped opossum
+Patagonian weasel opossum
+Ecuadorian shrew opossum
+Microbiotheria
+Didelphimorphia
+Paucituberculata
+Dasyuromorphia
+Peramelemorphia
+Notoryctemorphia
+Diprotodontia
+Macropodidae
+Phalangeridae
+Petauridae
+Pseudocheiridae
+Burramyidae
+Acrobatidae
+Tarsipedidae
+Vombatidae
+Phascolarctidae
+Potoroidae
+Hypsiprymnodontidae
+Dasyuridae
+Thylacinidae
+Myrmecobiidae
+Peramelidae
+Thylacomyidae
+Chaeropodidae
+Notoryctidae
+Didelphidae
+Caenolestidae
+Microbiotheriidae
+Thylacoleonidae
+Diprotodontidae
+Palorchestidae
+Procoptodon goliah
+Sthenurine kangaroo
+Macropus titan
+Giant wallaby
+Protemnodon anak
+Borungaboodie
+Giant rat kangaroo
+Palorchestes azael
+Marsupial rhinoceros
+Zygomaturus trilobus
+Giant marsupial lion
+Thylacinus potens
+Nimbacinus dicksoni
+Powerful thylacine
+Giant tree kangaroo
+Bohra paulae
+Hulitherium tomasettii
+Giant koala
+Phascolarctos stirtoni
+Litokoala
+Nimiokoala
+Perikoala
+Madakoala
+Djarthia murgonensis
+Yingabalanaridae
+Yalkaparidontia
+Thingodonta
+Ektopodontid
+Miralinidae
+Pilkipildridae
+Wynyardiidae
+Ilariidae
+Euowenia grata
+Simosthenurus occidentalis
+Sthenurus stirlingi
 
 [drop]
 

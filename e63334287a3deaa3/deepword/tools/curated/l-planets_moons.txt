@@ -64,6 +64,13 @@ phoebe
 [deep]
 
 [add]
+Chaos
+DeeDee|2014 UZ224
+2002 AW197
+2003 AZ84
+2013 FY27
+Logos
+Shaun
 # ---- batch additions
 Varuna
 Ixion

@@ -642,7 +642,7 @@
     var P = RP.G && RP.G.player, R = RP.R, f = F.focU.value;
     cam.updateMatrixWorld();
     F.aimU.value = P && P.pos && RP.G.mission ? P.aimW || 0 : 0;
-    if (P && P.pos && RP.G.mission) { _fo.set(P.pos.x, P.pos.y + 1.25, P.pos.z).applyMatrix4(cam.matrixWorldInverse); f.set(_fo.x, _fo.y, _fo.z, _fo.z < -0.6 && _fo.z > -9 ? 1 : 0); } else f.w = 0;
+    if (P && P.pos && RP.G.mission && !(RP.Cine && RP.Cine.far)) { _fo.set(P.pos.x, P.pos.y + 1.25, P.pos.z).applyMatrix4(cam.matrixWorldInverse); f.set(_fo.x, _fo.y, _fo.z, _fo.z < -0.6 && _fo.z > -9 ? 1 : 0); } else f.w = 0;
     cam.getWorldDirection(_fw);
     var cx = cam.position.x, cy = cam.position.y, cz = cam.position.z, dx = cx - S.x, dy = cy - S.y, dz = cz - S.z;
     if (dx * dx + dy * dy + dz * dz < 1.44 && _fw.dot(S.f) > 0.9976 && Math.abs(cam.fov - S.fov) < 3 && cam.aspect === S.asp && S.sun.equals(R.sunDir)) return;

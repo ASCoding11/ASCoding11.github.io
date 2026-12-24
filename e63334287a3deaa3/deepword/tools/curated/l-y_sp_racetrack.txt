@@ -43,3 +43,734 @@ tow truck
 ear defenders
 podium
 starting lights
+
+[add]
+curbs|kerbs|rumble strips
+Checkered flag|chequered flag
+Yellow flag
+Red flag
+Green flag
+White flag
+Blue flag
+Black flag
+Flag marshal|flagman|flag man
+Flag stand
+IndyCar|indy car
+NASCAR
+Sprint car
+Rally car
+Touring car
+Sports car
+GT car
+Open-wheel car
+Superbike
+Sidecar
+Quad bike
+Pace car
+Medical car
+Recovery vehicle
+Golf cart
+Scooter
+Pit bike
+Team transporter|hauler|transporter
+Team bus
+Starting gate
+Horse trailer|horsebox|horse box
+Bookmaker|bookie
+Betting window
+Tote board|odds board
+Betting slip|betting ticket
+Race card|racecard|program|race program
+Saddle cloth
+Riding crop|whip|crop
+Bridle
+Reins
+Blinkers
+Horseshoes
+Furlong marker|furlong pole
+Winning post
+Rail|running rail
+Hurdles
+Steeplechase fences
+Water jump
+Grandstand|grandstands
+Owners' box
+Trainer
+Groom
+Stable hand
+Clerk of the course
+Photo finish camera
+Outrider
+Lead pony
+Winner's enclosure
+Garland of roses
+Mint julep
+Fascinators
+Suits
+Top hats
+Weighing room
+Jockey scales
+Bettors|gamblers|punters
+Champagne
+Horse blanket
+Hay
+Water bucket
+Farrier
+Vet|veterinarian
+Horse ambulance
+Hoofprints|hoof prints
+Divots
+Turf
+Dirt
+Lanes
+Starting blocks
+Starting pistol|starter pistol
+Relay baton|baton
+Sprinters
+Running spikes|spikes
+Lane numbers
+High jump
+Long jump pit
+Pole vault
+Javelin
+Shot put
+Discus
+Hammer throw
+Steeplechase barrier
+Water pit
+Last lap bell|bell
+Wind gauge
+Results board
+Infield
+Bleachers
+Coach
+Greyhounds
+Mechanical lure|lure
+Starting traps
+Kennels
+Muzzles
+Pit board
+Pit box
+Pit road
+Lollipop man|lollipop
+Fuel rig
+Fuel hose
+Air jack
+Impact wrench
+Lug nuts|wheel nuts
+Tire stacks|tyre wall|tire wall
+Tire barrier
+Armco barrier|guardrail
+SAFER barrier
+Runoff area
+Chicane
+Apex
+Racing line
+Oil slick
+Debris
+Sparks
+Flames
+Fire
+Tire smoke
+HANS device
+Fire suit|firesuit
+Balaclava
+Roll cage
+Spoiler
+Rear wing
+Front wing
+Diffuser
+Halo
+Slick tires|slicks
+Rain tires|wet tyres
+Car numbers
+Decals|stickers
+Livery
+Logos
+Sponsor banners
+Billboards|advertising boards
+National flags
+Pole position
+Grid girls|umbrella girls
+Team principal
+Race director
+Race control
+Scrutineers
+Parc ferme
+Fuel truck
+Fuel pumps
+Oil drums
+Generators
+Tents
+Awnings
+Pit garage
+Workbench
+Toolbox
+Laptops
+Telemetry screens
+Monitors
+TV screens
+Headphones
+Earplugs
+Walkie-talkies
+Intercom
+PA system|loudspeakers
+Sirens
+Air horns
+Whistles
+Cowbells
+Cheering
+Crowds|crowd
+Spectators
+Stands
+Luxury suites|skyboxes
+Campground
+Tailgating
+Barbecue
+Grills
+Hot dogs
+Pretzels
+Beer
+Lemonade
+Cotton candy
+Funnel cake
+Corn dogs
+Turkey legs
+French fries
+Pizza
+Water bottles
+Energy drinks
+Souvenirs
+Posters
+Caps
+Jackets
+Keychains
+Die-cast cars
+Pins
+Race scanner|scanners
+Ear muffs
+Rain ponchos
+Cameras
+Phones
+Security guards
+Police
+Ushers
+Ticket takers
+Wristbands
+Lanyards
+Pit passes|credentials
+Shuttle buses
+Pedestrian bridge
+Overpass
+Gates
+Porta-potties
+First aid tent
+Fire crew
+Rescue team
+Jaws of life
+Wrecker
+Flatbed truck
+Forklift
+Sweeper truck
+Cleaning crew
+Oil dry|kitty litter
+Brooms
+Leaf blowers
+Track dryer
+Rain
+Puddles
+Wet track
+Heat haze
+Dust
+Clay
+Asphalt|tarmac
+Concrete
+Painted lines
+Grid boxes
+Pit lane speed limit sign
+Speed trap
+Transponders
+Lap chart
+Leaderboard
+Scoring pylon
+Victory lane
+Champagne spray
+Giant check|big check
+Prize money
+Laurel wreath
+Victory lap
+Formation lap
+Rolling start
+Standing start
+Restart
+Caution
+Yellow light
+Red light
+Green light
+Blue light
+Warning lights
+Countdown
+Grid walk
+Parade
+Fighter jets
+Skydivers
+Grand marshal
+Start your engines
+VIPs
+Models
+Mascots
+Kids
+Visor
+Tear-offs
+Earpieces
+Drink bottle
+Cooling vest
+Tire pressure gauge
+Tire temperature probe
+Blown tire|blowout
+Flat tire
+Spinout|spin
+Overtaking|passing
+Drafting|slipstream
+Photo finish
+Dead heat
+Wreck
+Pileup|pile-up
+Rollover
+Crumpled metal
+Broken parts
+Sulky
+Trotters
+Pacers
+Harness
+Camels
+Grid umbrella
+Cooling fans
+Towels
+Funnel
+Jerry can
+Tire rack
+Compressor
+Air hose
+Nitrogen tanks
+Commentators|commentary box
+TV booth
+Broadcast trucks
+Satellite dishes
+Camera crane
+Cameramen
+Microphones
+Interviews
+Autograph session
+Press conference
+Pit reporters
+Leather suits
+Knee sliders
+Motocross bikes
+Jumps
+Whoops
+Banners
+Confetti cannon
+Pit wall gantry
+Rumble
+Engine noise|roar
+Exhaust
+Backfire
+Rev limiter
+Gear shift
+Clutch
+Brakes
+Glowing brake discs
+Tow rope
+Marshal post
+Medical helicopter
+Safety crew
+Spotters
+Spotter stand
+Crew chief
+Fuel man
+Tire changer
+Jackman
+Gas man
+Catch can
+Sign boards
+Clocks
+Hospitality suites
+Media center
+Press box
+Infield fan zone
+Ferris wheel
+Kids' zone
+Trophy presentation
+Interviews booth
+Hairpin
+Esses
+Pit entry
+Pit exit
+Pit lane lights
+Start line gantry
+Overhead bridge
+Lake
+Trees
+Gravel
+Sandbags
+Cones|traffic cones
+Barriers
+Hay bales
+Water barrels
+Seagulls
+Pigeons
+Sun umbrellas
+Picnic
+Coolers on wheels
+Beer garden
+Bar
+Restaurants
+Vendors
+Hawkers
+Queues|lines
+Ticket office
+Parking attendants
+Traffic jams
+Bicycles
+Velodrome
+Banked track
+Cyclists
+Track bikes
+Derny
+Rollers
+Go-kart track
+Race marshals' flags
+Driver introductions
+Drivers' meeting
+Team radios
+Strategy board
+Weather radar
+Pit stop timer
+Burnt rubber smell
+Fuel smell
+Fumes
+Black marks
+Ruts
+Tire tracks
+Ferrari
+McLaren
+Red Bull car
+Mercedes
+Ford Mustang
+Chevrolet Camaro|camaro
+Toyota Camry
+Porsche
+Lamborghini
+Corvette
+Dodge Charger
+Aston Martin
+Williams
+Alpine
+Haas
+Audi
+BMW
+Ducati
+Yamaha
+Kawasaki
+Suzuki
+KTM
+Thoroughbreds
+Quarter horses
+Standardbreds
+Arabian horses
+Fillies
+Colts
+Mares
+Geldings
+Stallions
+Judges
+Timekeepers
+Safety officers
+Pit marshals
+Team manager
+Race engineer
+Data engineer
+Strategist
+Physio
+Chef
+Caterers
+Hostesses
+Journalists
+Influencers
+TV presenters
+Owners
+Breeders
+Valet
+Apprentice jockeys
+Exercise riders
+Hot walkers
+Gate crew
+Groundskeepers
+Lawn mowers
+Tractors
+Track harrow
+Rakes
+Tickets
+Ticket stubs
+Seat cushions
+Notebooks
+Pens
+Racing form|daily racing form
+Newspapers
+Opera glasses
+Rain gear
+Sun hats
+Cowboy hats
+Sunburn
+Tattoos
+Team colors
+Face paint
+Fan clubs
+Merchandise trailers
+Hero cards
+Trading cards
+Ribs
+Brisket
+Chili dogs
+Kettle corn
+Peanuts
+Sausages
+Bratwurst
+Burritos
+Tacos
+Chicken tenders
+Chicken wings
+Fried chicken
+Sandwiches
+Strawberries and cream
+Scones
+Tea
+Coffee
+Hot chocolate
+Iced tea
+Slushies
+Cocktails
+Wine
+Cider
+Oysters
+Picnic baskets
+Ice
+Snow cones
+Churros
+Onion rings
+Pulled pork
+Donuts
+Cookies
+Candy
+Oval
+Road course
+Short track
+Superspeedway
+Dirt track
+Figure eight
+Drag strip
+Christmas tree
+Staging lights
+Timing slips
+Burnout box|water box
+Parachutes
+Funny cars
+Top fuel dragsters
+Wheelie bars
+Nitromethane|nitro
+Push trucks
+Lap of honor
+Formula E cars
+Formula 2 cars
+Le Mans prototypes
+Hypercars
+Virtual safety car board
+DRS zone sign
+Braking markers|distance boards|marker boards
+Pit lane line
+Timing beam
+Light gantry
+Track limits
+Floodlights
+Night racing
+Headlights
+Tail lights
+Rain light
+Sun
+Clouds
+Wind
+Windsock
+Thunderstorm
+Lightning
+Birds
+Elevators
+Escalators
+Stairs
+Ramps
+Walkways
+Concourse
+ATMs
+Information booth
+Lost and found
+Lockers
+Playground
+Hall of fame|museum
+Gift shop
+Chaplain
+Paramedics|EMTs
+Nurses
+Defibrillator
+First aid kit
+Backboard
+Neck brace
+Trash bags
+Recycling bins
+Litter
+Cups
+Empty cans
+Track name sign
+Mile markers
+Turn numbers
+Exit signs
+Seat numbers
+Section signs
+Track map
+Video boards
+LED boards
+Ticker
+Rookie stripe
+Lucky dog
+Window net
+Hood
+Bumper
+Fender
+Splitter
+Air intake
+Roof flaps
+Jack stands
+Creeper
+Drip pan
+Torque wrench
+Socket set
+Spanner
+Screwdriver
+Speed tape|duct tape|100 mph tape
+Zip ties
+Rags
+Grease
+Brake dust
+Brake fluid
+Coolant
+Steam
+Radiator
+Carbon fiber
+Rear view mirrors
+Wheels
+Rims
+Hubcaps
+Axles
+Suspension
+Shock absorbers
+Exhaust pipes
+Turbochargers
+Superchargers
+Fuel cell
+Kill switch
+Fire suppression system
+Data logger
+Onboard camera
+Dashboard
+Paddle shifters
+Racing seats
+Number boards
+Starter's stand
+Flag poles
+Lap counter board
+Water truck
+Track sweeper
+Pace truck
+Pickup trucks
+Semi trucks
+Mopeds
+Electric scooters
+Segways
+Team uniforms
+Polo shirts
+Sponsor patches
+Name tags
+Clipboards
+Tablets
+Spreadsheets
+Charts
+Whiteboard
+Weather station
+Thermometer
+Tire blankets
+Tire marks
+Tire pressure
+Burnt tires
+Used tires
+Tire graveyard
+Scrap metal
+Body panels
+Spare noses
+Spare wings
+Spare engines
+Engine hoist
+Chassis
+Paint shop
+Vinyl wrap
+Race suits hanging
+Driver cool-down room
+Medical delegate
+Team doctor
+Massage table
+Ice bath
+Drinks cooler
+Sports drinks
+Bananas
+Energy bars
+Gum
+Sunflower seeds
+Cigars
+Bagpipes
+Choir
+Military band
+Color guard
+Flags of all nations
+Moment of silence
+Prayer
+Pre-race show
+Driver parade
+Convertibles
+Classic cars
+Vintage cars
+Hot rods
+Muscle cars
+Supercars
+Show cars
+Car displays
+Simulators
+Video games
+Arcade games
+Carnival rides
+Face painting
+Bouncy castle
+Balloons
+Bubbles
+Glow sticks
+Concert stage
+Live band
+DJ
+Fireworks display
+Laser show
+Light show
+Drone show
+Blimp
+Airplanes
+Banner plane
+Hot air balloon
+Paragliders
+Rainbow
+Sunset

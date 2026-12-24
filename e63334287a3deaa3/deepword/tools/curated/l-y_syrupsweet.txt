@@ -44,3 +44,446 @@ muscovado
 turbinado
 golden syrup
 jaggery
+
+[add]
+Caramel syrup
+Salted caramel syrup
+Toffee nut syrup
+Irish cream syrup
+White chocolate syrup
+Mocha syrup|mocha sauce
+Cinnamon syrup
+Cinnamon dolce syrup
+Brown butter syrup
+Butterscotch syrup|butterscotch
+Toasted marshmallow syrup
+Marshmallow syrup
+Cookie butter syrup
+Macadamia nut syrup
+Pistachio syrup
+Praline syrup
+Amaretto syrup
+Chai syrup
+Matcha syrup
+Honey syrup
+Maple pecan syrup
+Pecan syrup
+Walnut syrup
+Peanut butter syrup
+Cookie dough syrup
+Birthday cake syrup
+Cotton candy syrup
+Bubblegum syrup
+Banana syrup
+Pineapple syrup
+Mango syrup
+Passion fruit syrup
+Peach syrup
+Apricot syrup
+Apple syrup
+Pear syrup
+Watermelon syrup
+Kiwi syrup
+Lime syrup
+Lemon syrup
+Orange syrup
+Blood orange syrup
+Grapefruit syrup
+Tangerine syrup
+Yuzu syrup
+Blackberry syrup
+Black currant syrup|cassis syrup
+Cranberry syrup
+Pomegranate syrup
+Lychee syrup
+Guava syrup
+Dragon fruit syrup
+Coconut cream syrup
+Hibiscus syrup
+Violet syrup
+Rose petal syrup
+Orange blossom syrup
+Mint syrup
+Ginger syrup
+Cardamom syrup
+Saffron syrup
+Vanilla bean syrup
+French vanilla syrup
+Sugar free vanilla syrup
+Sugar free caramel syrup
+Sugar free hazelnut syrup
+Peppermint mocha syrup
+Eggnog syrup
+Candy cane syrup
+Pumpkin syrup
+Apple cinnamon syrup
+Spiced syrup
+Falernum
+Demerara syrup
+Rich simple syrup
+Gum syrup|gomme syrup
+Honey ginger syrup
+Cinnamon simple syrup
+Agave simple syrup
+Oleo saccharum
+Shrub
+Cola syrup
+Root beer syrup
+Ginger ale syrup
+Sarsaparilla syrup
+Lemon lime syrup
+Fountain syrup
+Sodastream syrup
+Slushie syrup
+Icee syrup
+Shaved ice syrup
+Hawaiian shave ice syrup
+Tiger's blood syrup|tigers blood
+Wedding cake syrup
+Pina colada syrup
+Margarita mix
+Sweet and sour mix
+Lime cordial
+Rose's lime juice|roses lime juice
+Elderflower cordial
+Squash
+Orange squash
+Blackcurrant squash
+Ribena
+Rooh Afza|rooh afza
+Kala khatta
+Khus syrup
+Sharbat
+Jallab
+Tamarind syrup
+Sugarcane syrup
+Kithul treacle
+Palm treacle
+Coconut treacle
+Kuromitsu
+Mizuame
+Corn syrup solids
+Light corn syrup
+Dark corn syrup
+Karo|karo syrup
+Black treacle
+Blackstrap molasses
+Light molasses
+Dark molasses
+Fancy molasses
+Sulphured molasses
+Sorghum syrup
+Steen's
+Pecan pie syrup
+Mapleine
+Maple flavored syrup
+Grade A maple syrup
+Amber maple syrup
+Dark maple syrup
+Very dark maple syrup
+Golden maple syrup
+Maple cream|maple butter
+Walnut tree syrup
+Sycamore syrup
+Hickory syrup
+Hickory bark syrup
+Boxelder syrup
+Palm honey
+Miel de palma
+Agave nectar light
+Raw agave
+Blue agave
+Coconut nectar
+Rice syrup
+Barley malt syrup
+Malt extract
+Maltodextrin
+Isomalt
+Maltitol
+Mannitol
+Lactitol
+Glycerin|glycerol
+Tagatose
+Trehalose
+Fructose
+Galactose
+Invert sugar
+Trimoline
+Isoglucose
+Fruit sugar
+Grape sugar
+Milk sugar
+Corn sugar
+Liquid sugar
+Liquid stevia
+Stevia drops
+Stevia leaf
+Rebaudioside|reb a
+Sweet leaf
+Pure via
+Stevia in the raw
+Monk fruit in the raw
+Lakanto
+Whole earth
+Sugar in the raw
+Splenda brown sugar
+Splenda monk fruit
+Equal gold
+Nutrasweet
+Sweet'n low|sweetn low
+Sugar twin
+Necta sweet
+Hermesetas
+Canderel
+Sukrin
+Swerve
+Monk fruit extract|luo han guo
+Thaumatin
+Neotame
+Advantame
+Acesulfame potassium|acesulfame k|ace k
+Cyclamate
+Sodium saccharin
+Brazzein
+Miraculin
+Glycyrrhizin
+Erythritol blend
+Xylitol gum
+Birch sugar
+Sugar substitute
+Natural sweetener
+Low calorie sweetener
+Zero calorie sweetener
+Sugar alcohol
+Honey crystals
+Dried honey
+Honey powder
+Honeycomb
+Raw honey
+Unfiltered honey
+Local honey
+Whipped honey
+Liquid honey
+Set honey
+Crystallized honey
+Organic honey
+Buckwheat
+Orange honey
+Lemon blossom honey
+Citrus honey
+Clover blossom honey
+Dandelion honey
+Lavender blossom honey
+Rosemary
+Manuka
+Jelly bush honey
+Ulmo honey
+Tupelo
+Saw palmetto honey
+Palmetto honey
+Holly honey
+Persimmon honey
+Black locust honey
+Locust honey
+Tulip poplar honey
+Poplar honey
+Raspberry honey
+Blackberry honey
+Cherry honey
+Apple blossom honey
+Pumpkin honey
+Coffee blossom honey
+Cactus honey
+Christmas berry honey
+Macadamia honey
+Ohia lehua honey
+Kiawe honey
+Lehua honey
+Stingless bee honey
+Meliponine honey
+Bush honey
+Honey sticks
+Honey bear
+Hot honey drizzle
+Molasses sugar
+Muscovado sugar
+Light muscovado
+Dark muscovado
+Barbados sugar
+Panela
+Rapadura
+Gur
+Kokuto
+Wasanbon
+Khandsari
+Misri
+Bura
+Shakkar
+Nabat
+Saffron rock sugar
+Yellow rock sugar
+Lump sugar
+Coffee crystals
+Coffee sugar
+Brown sugar cubes
+Sugar lumps
+Sugar crystals
+Coarse sugar
+Decorating sugar
+Sparkling sugar
+Colored sugar
+Sugar sprinkles
+Superfine sugar|baker's sugar
+Icing sugar
+Snow sugar
+Fondant sugar
+Preserving sugar
+Jam sugar
+Gelling sugar
+Granulated sugar
+Table sugar
+Refined sugar
+Organic cane sugar
+Evaporated cane juice
+Cane juice
+Sugarcane juice
+Panocha
+Chancaca
+Papelón|papelon
+Tapa de dulce
+Raspadura
+Sucanat
+Florida crystals
+Sugar syrup
+Cane sugar syrup
+Coconut syrup sweetener
+Palm sugar block
+Gula melaka
+Gula jawa
+Nam tan pip|thai palm sugar
+Toddy palm sugar
+Kithul jaggery
+Date jaggery
+Nolen gur
+Palm jaggery
+Jaggery powder
+Jaggery syrup
+Date nectar
+Date molasses
+Dibs
+Fig syrup
+Raisin syrup
+Grape must syrup|saba
+Vincotto
+Petimezi
+Pekmez
+Mulberry molasses
+Carob molasses
+Apple molasses
+Apple syrup concentrate
+Fruit concentrate
+Fruit juice concentrate
+Grape juice concentrate
+Apple juice concentrate
+White grape juice
+Date paste
+Fig paste
+Sugar glaze
+Royal icing glaze
+Glaze
+Icing
+Frosting
+Ganache
+Fudge sauce|hot fudge
+Hot fudge sauce
+Chocolate sauce
+Dark chocolate syrup
+Hershey's syrup|hersheys syrup
+Nesquik syrup
+Fox's u-bet|fox's u bet|foxs u bet
+Bosco
+Strawberry sauce
+Strawberry topping
+Raspberry coulis|coulis
+Berry compote|compote
+Fruit topping
+Caramel sauce
+Salted caramel sauce
+Butterscotch sauce
+Toffee sauce
+Cajeta
+Manjar
+Arequipe
+Leche quemada
+Sweetened condensed milk
+Condensed coconut milk
+Coconut condensed milk
+Milkmaid
+Eagle brand
+Golden syrup tin
+Lyle's black treacle
+Steens
+Aunt Jemima|aunt jemima syrup
+Pearl Milling Company
+Mrs. Butterworth's original
+Log Cabin syrup
+Hungry Jack syrup
+Vermont Maid
+Karo light
+Karo dark
+Smucker's syrup|smuckers syrup
+IHOP syrup
+Waffle House syrup
+Monin
+Da Vinci syrup|davinci
+Starbucks syrup
+Ghirardelli sauce
+Hershey's chocolate syrup
+Jordan's skinny syrups|skinny syrup
+Walden Farms syrup
+Lakanto maple syrup
+Sugar free maple syrup
+Lite syrup
+Butter syrup
+Buttered syrup
+Cinnamon roll syrup
+Brown sugar cinnamon syrup
+Coffee syrup
+Espresso syrup
+Café syrup
+Tea syrup
+Earl grey syrup
+Jasmine syrup
+Thai tea syrup
+Boba syrup
+Brown sugar boba syrup|tiger sugar syrup
+Black sugar syrup
+Rock sugar syrup
+Sugar water
+Hummingbird nectar
+Bee syrup
+Fondant syrup
+Pancake sauce
+Waffle syrup
+Breakfast syrup
+French toast syrup
+Fruit cordial
+Cordial
+Ginger cordial
+Lemon cordial
+Rose cordial
+Mixer syrup
+Cocktail syrup
+Bar syrup
+Grenadine syrup
+Orgeat
+Pandan syrup
+Ube syrup
+Taro syrup
+Sesame syrup
+Black sesame syrup
+Corn syrup dark
+Syrup of figs
+Honey cough syrup
+Elderberry cough syrup
+Sugar cookie syrup

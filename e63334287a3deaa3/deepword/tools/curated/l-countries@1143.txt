@@ -41,3 +41,6 @@ Liberia
 Benin
 Marshall Islands
 Andorra
+
+[add]
+Wales

@@ -42,3 +42,306 @@ smoke bush
 poison sumac
 caper bush
 bridal wreath
+
+[add]
+aucuba|spotted laurel|japanese aucuba
+mexican orange blossom|choisya
+escallonia
+pittosporum|tobira|japanese pittosporum
+osmanthus|holly olive
+sweet olive|fragrant olive
+sarcococca|sweet box|christmas box
+skimmia
+bluebeard|caryopteris|blue mist shrub
+california lilac|ceanothus
+cistus
+clethra
+coprosma
+hazel|common hazel
+filbert
+corkscrew hazel|harry lauder's walking stick|harry lauders walking stick
+pearlbush|exochorda
+fatsia|japanese aralia
+griselinia
+virginia sweetspire|sweetspire|itea
+box leaved honeysuckle|lonicera nitida
+loropetalum|chinese fringe flower
+russian sage|perovskia
+false spiraea|sorbaria
+stachyurus
+bladdernut
+stephanandra
+chaste tree|vitex
+zenobia
+tea tree|leptospermum
+manuka
+kanuka
+coastal rosemary|westringia
+correa|australian fuchsia
+boronia
+hakea
+hop bush|dodonaea
+plumbago auriculata|cape plumbago
+silverbush|convolvulus cneorum
+euryops|bush daisy
+curry plant|helichrysum
+cape fuchsia|phygelius
+cigar plant|cuphea
+golden dewdrop|duranta|sky flower
+ixora|jungle geranium
+jatropha
+yellow bells|tecoma|yellow trumpetbush
+thryallis
+yesterday today and tomorrow|brunfelsia
+orange jasmine|murraya
+bush allamanda
+chenille plant
+copperleaf
+shrimp plant
+mexican petunia|ruellia
+dwarf umbrella tree|schefflera arboricola
+podocarpus|yew pine
+english holly
+american holly
+japanese holly
+yaupon holly|yaupon|dwarf yaupon
+possumhaw
+blue holly
+burford holly
+green velvet boxwood
+wintergreen boxwood
+korean boxwood
+english boxwood
+japanese boxwood
+bigleaf hydrangea|mophead hydrangea|french hydrangea
+lacecap hydrangea
+oakleaf hydrangea
+panicle hydrangea|peegee hydrangea
+smooth hydrangea|annabelle hydrangea
+limelight hydrangea
+endless summer hydrangea
+incrediball hydrangea
+pinky winky hydrangea
+little lime hydrangea
+knock out rose|knockout rose
+drift rose
+shrub rose
+floribunda rose
+grandiflora rose
+hybrid tea rose
+rugosa rose|beach rose
+david austin rose|english rose
+carpet rose
+miniature rose
+encore azalea
+kurume azalea
+exbury azalea
+flame azalea
+pinxterbloom azalea
+pjm rhododendron
+catawba rhododendron
+goldflame spirea
+gold mound spirea
+little princess spirea
+japanese spirea
+vanhoutte spirea
+snowball bush|snowball viburnum
+korean spice viburnum|koreanspice viburnum
+doublefile viburnum
+burkwood viburnum
+chinese snowball viburnum
+laurustinus|viburnum tinus
+nannyberry
+mapleleaf viburnum
+highbush cranberry
+wine and roses weigela
+border forsythia
+dwarf korean lilac
+miss kim lilac
+bloomerang lilac
+blue rug juniper
+blue star juniper
+creeping juniper
+chinese juniper
+savin juniper
+common juniper
+emerald green arborvitae
+globe arborvitae
+english yew
+japanese yew
+dwarf alberta spruce
+mugo pine|mountain pine
+false cypress|chamaecyparis
+golden mop
+otto luyken laurel
+skip laurel
+portuguese laurel
+english laurel
+japanese pieris|lily of the valley shrub
+mountain pieris
+carolina allspice|sweetshrub
+flowering currant
+alpine currant
+golden currant
+jostaberry
+goji|wolfberry
+sea buckthorn
+buffaloberry
+aronia|chokeberry
+black chokeberry
+red chokeberry
+haskap|honeyberry
+saskatoon
+salmonberry
+thimbleberry
+wineberry
+dewberry
+loganberry
+boysenberry
+tayberry
+bottlebrush buckeye
+red buckeye
+devils walking stick
+hercules club
+prickly ash
+hoptree
+beach plum
+chickasaw plum
+nanking cherry
+flowering almond|dwarf flowering almond
+purple leaf sand cherry
+bush cherry
+natal plum
+surinam cherry
+strawberry guava
+chinese hibiscus|tropical hibiscus
+hardy hibiscus
+firecracker plant
+brittlebush
+desert broom
+apache plume
+fairy duster
+texas sage|cenizo|texas ranger
+baja fairy duster
+desert lavender
+chuparosa
+chamise
+scrub oak
+mountain mahogany
+buckbrush
+california buckwheat
+black sage
+white sage
+purple sage
+bush monkeyflower|sticky monkeyflower
+lemonade berry
+hollyleaf cherry
+bush poppy
+matilija poppy
+lentisk
+kermes oak
+phillyrea
+jerusalem sage
+dwarf birch
+arctic willow
+dwarf willow
+creeping willow
+dappled willow
+basket willow
+green alder
+speckled alder
+paperbush|edgeworthia
+camellia sasanqua|sasanqua
+camellia japonica
+heavenly bamboo
+oregon grape
+indian hawthorn|rhaphiolepis
+waxleaf privet
+wintersweet|chimonanthus
+winter honeysuckle
+hardy fuchsia
+flowering maple|abutilon
+princess flower|tibouchina
+turks cap
+corokia
+kohuhu
+wattle
+emu bush|eremophila
+thryptomene
+geraldton wax
+conebush|leucadendron
+pincushion protea|leucospermum
+cape honeysuckle
+buchu
+sweet pea shrub|polygala
+euonymus fortunei|wintercreeper
+japanese euonymus
+golden euonymus
+red tip photinia|red robin
+fraser photinia
+glossy abelia
+dwarf nandina
+gulf stream nandina
+oregon grapeholly
+leatherleaf mahonia
+crimson pygmy barberry
+golden barberry
+rose glow barberry
+dwarf burning bush
+mexican heather
+sweet viburnum
+sandankwa viburnum
+walters viburnum
+sweet almond bush
+golden privet
+variegated privet
+dwarf myrtle
+lemon myrtle
+anise shrub|florida anise
+yellow anise
+american beautyberry
+japanese beautyberry
+bush clover|lespedeza
+siberian peashrub
+dwarf chinkapin
+inkberry holly
+gallberry
+dahoon holly
+winterberry holly
+tatarian dogwood
+gray dogwood
+silky dogwood
+yellow twig dogwood
+cornelian cherry
+redosier dogwood|red osier dogwood
+bunchberry
+salal
+oregon boxwood
+huckleberry bush
+blueberry bush
+raspberry bush
+blackberry bush
+gooseberry bush
+currant bush
+lilac bush
+lavender bush
+rosemary bush
+creosote
+lemon bush
+lemon verbena
+pineapple sage
+mexican bush sage
+autumn sage
+cherry sage
+russian olive bush
+silverberry bush
+bush honeysuckle amur|amur honeysuckle
+tatarian honeysuckle
+privet hedge
+laurel hedge
+beech hedge
+hornbeam hedge
+leyland cypress hedge
+yew hedge
+holly hedge
+hawthorn hedge

@@ -42,3 +42,257 @@ kubb
 washers
 swingball
 manhunt
+
+[add]
+Beer pong|water pong
+Flip cup
+Giant chess
+Checkers
+Lawn checkers
+Giant checkers
+Lawn twister
+Tic tac toss
+Ring toss game
+Bean bag toss
+Ladder golf
+Ladderball
+Polish horseshoes|beersbee|frisbee dice
+Stump
+Hammerschlagen
+Bottle bash
+Kan jam
+Roundnet
+Pickleball doubles
+Paddle tennis
+Platform tennis
+Beach tennis
+Beach volleyball
+Grass volleyball
+Badminton doubles
+Shuttlecock
+Jianzi|shuttlecock kicking
+Sepak takraw
+Footvolley
+Teqball
+Bossaball
+Totem tennis
+Tetherball tennis
+Paddle ball game|smashball
+Kadima
+Matkot
+Racketlon
+Wall ball
+Handball
+Four way tug of war
+Chicken fight
+Wheelbarrow racing
+Potato sack race
+Crab walk race
+Leap frog race
+Egg toss
+Water balloon fight
+Water balloon volleyball
+Sponge relay
+Sponge bomb fight
+Trampoline dodgeball
+Sidewalk chalk
+Chalk drawing
+Hopscotch chalk
+Jump rope rhymes
+Chinese jump rope|french skipping|elastics
+Skipping
+Hula hoop contest
+Pogo stick
+Roller skating
+Rollerblading
+Skateboard ramp
+Basketball hoop
+Basketball HORSE|pig
+21|twenty one
+Bump
+Lightning
+Free throw contest
+Dunk contest
+Mini golf|putt putt
+Putting green
+Chipping
+Golf chipping
+Croquet golf
+Bocce ball
+Petanque|boules
+Lawn bowling
+Skittles
+Ninepins
+Kubb chess
+Finnish skittles
+Klask
+Ladder toss
+Washer toss
+Cornhole tournament
+Horseshoe pitching
+Quoit toss
+Lawn darts jarts
+Archery tag
+Slingshot
+Nerf war
+Water gun
+Super soaker
+Squirt gun tag
+Hose fight
+Sprinkler tag
+Slip n slide|slip 'n slide
+Wiffle ball home run derby
+Over the line
+Pepper
+Catch with a baseball
+Pitching practice
+Batting practice
+Long toss
+Pickle in the middle
+Rundown
+Fungo
+Stoop ball
+Wall ball baseball
+Strikeout|strike zone
+Fast pitch
+Ghost runners
+Hot box
+Three flies up|500 up
+Flies and grounders
+Kickball home run
+Four square volleyball
+Squareball
+Nine square
+Gaga pit
+Dodgeball in the pit
+Prison ball
+Bombardment
+Battleship dodgeball
+Chuck the chicken
+Ultimate
+Disc golf basket
+Frisbee catch
+Frisbee fetch
+Guts
+Double disc court
+Goaltimate
+Boomerang
+Flag football 7v7
+Two hand touch
+Backyard football
+Punt pass and kick
+Field goal kicking
+Kick the ball over the house|ante over|annie over
+Monkey in the middle football
+Soccer goals
+World Cup|world cup soccer
+Headers and volleys|volleys and headers
+Crossbar challenge
+Penalties
+Wembley
+Three and in
+Rebounds
+Soccer golf|footgolf
+Keep ups
+Juggling contest
+Street soccer
+Futsal
+Cricket in the garden|backyard cricket
+Garden cricket
+Tip and run
+Beach cricket
+Stoolball
+Rounders bat
+Lacrosse catch
+Wall lacrosse
+Field hockey
+Floorball
+Ball hockey
+Roller hockey
+Pond hockey
+Shinny
+Broomball
+Curling on a backyard rink
+Snow fort
+Snowball target
+Tug of war rope
+Limbo stick
+Musical statues
+Musical bumps
+Corners
+Follow the leader
+Duck duck grey duck
+Hide and go seek
+What's the time Mr Wolf
+Grandmother's footsteps
+Sharks and fishes
+British bulldog
+Bulldog
+Red rover red rover
+Kick the can
+Mother may I
+Freeze tag
+Stuck in the mud
+Cat and mouse
+Fox and geese
+Wolf and sheep
+Chain tag|blob
+Infection tag
+Capture the flag night
+Spotlight
+Sardines hide
+Hare and hounds
+Paper chase
+Orienteering
+Geocaching
+Treasure map
+Scavenger list
+Nature scavenger hunt
+Easter egg roll
+Egg rolling
+Apple bobbing|bobbing for apples
+Donut on a string
+Pie eating contest
+Watermelon eating contest
+Seed spitting|watermelon seed spitting
+Cherry pit spitting
+Hot potato water balloon
+Pass the parcel
+Musical hula hoops
+Ring the bottle
+Can knockdown|tin can alley
+Coconut shy
+Dunk tank
+Bingo
+Giant Scrabble
+Giant Kerplunk
+Giant tumbling tower
+Lawn Yahtzee
+Yard pong
+Bucket ball
+Bucket toss
+Bean bag bucket
+Hoop toss
+Spoon race
+Potato race
+Shoe kick
+Welly wanging|boot throwing
+Tyre rolling
+Hula hoop rolling
+Hoop and stick
+Marble run
+Jacks and ball
+Knucklebones
+Conkers
+Pooh sticks
+Leaf pile jumping
+Rock skipping
+Mud fight
+Pillow fight
+Charades
+Statues
+Simon says
+Hot and cold
+I spy
+Rock paper scissors
+Clapping games

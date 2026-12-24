@@ -43,3 +43,316 @@ grandma's cookies
 toothbrush
 umbrella
 hot soup
+
+[add]
+Coca-Cola|Coke
+Cool Ranch Doritos
+Nacho Cheese Doritos
+Flamin' Hot Doritos
+Cheetos Puffs
+Crunchy Cheetos
+Lay's Barbecue|BBQ chips
+sour cream and onion chips
+salt and vinegar chips
+Baked Lay's
+Ruffles Cheddar and Sour Cream
+Munchies
+Rold Gold
+Snyder's of Hanover|Snyder's pretzels
+Lance crackers
+Toast Chee
+Austin crackers
+Nabs
+Ritz Bits
+Cheez-It Grooves
+Chester's Fries
+Boom Chicka Pop
+Butterfinger
+Heath bar
+Zero bar
+Charleston Chew
+Big Hunk
+Abba-Zaba
+Goo Goo Cluster
+Clark bar
+Chunky
+Oh Henry!
+5th Avenue
+Milky Way Midnight
+Reese's Sticks
+Reese's Big Cup
+Hershey's with Almonds
+Mars bar
+Bounty
+Galaxy
+Dairy Milk
+Wispa
+Twirl
+Flake
+Double Decker
+Lion bar
+Yorkie
+Boost
+Picnic
+Fry's Turkish Delight
+Curly Wurly
+Freddo
+Maltesers
+Revels
+Minstrels
+Buttons
+Milkybar
+Toffee Crisp
+Drifter
+Tunnock's Teacake
+Tunnock's Caramel Wafer
+Penguin biscuit
+Club biscuit
+Coffee Crisp
+Mr. Big
+Caramilk
+Crispy Crunch
+Wunderbar
+Eat-More
+Pocari Sweat
+Aquarius
+Boss Coffee
+Georgia Coffee
+Oi Ocha
+CC Lemon
+Kirin Afternoon Tea
+Mitsuya Cider
+Qoo
+royal milk tea
+corn potage|corn soup
+canned oden
+Pocky
+Pretz
+Yakult
+Walkers crisps
+Quavers
+Wotsits
+Monster Munch
+Hula Hoops
+Skips
+Frazzles
+Discos
+McCoy's
+Pom-Bears
+Mini Cheddars
+Twiglets
+Nik Naks
+Space Raiders
+Scampi Fries
+Irn-Bru
+Lucozade
+Ribena
+Vimto
+Tango
+Fruit Shoot
+Oasis
+Volvic
+Evian
+Highland Spring
+Dasani
+Aquafina
+Fiji Water
+Smartwater
+Poland Spring
+Deer Park
+Arrowhead
+Ozarka
+Zephyrhills
+Ice Mountain
+Nestle Pure Life
+Core water
+Essentia
+Voss
+Fuze Tea
+Honest Tea
+Starbucks Doubleshot
+Starbucks Refreshers
+Monster Energy|Monster
+NOS
+Full Throttle
+Reign
+C4 Energy
+5-hour Energy
+A&W Root Beer
+Mug Root Beer
+root beer
+Canada Dry
+Schweppes
+Fresca
+Surge
+Pepsi Max
+Diet Dr Pepper
+Sprite Zero
+Fanta Grape
+Stewart's
+IBC Root Beer
+Faygo
+Shasta
+Jones Soda
+Spindrift
+Waterloo
+Hint Water
+Gatorade Zero
+Fairlife
+Premier Protein
+Core Power
+Ensure
+TruMoo
+Clif Bar
+Kind Bar
+RXBar
+Larabar
+Quest Bar
+Builders Bar
+Fiber One
+Nutri-Grain
+Special K bar
+belVita
+Quaker Chewy
+Sunbelt
+ONE bar
+Barebells
+Grenade bar
+PowerBar
+Luna Bar
+Hostess
+Tastykake
+Entenmann's minis
+muffin
+Danish
+Zingers
+Hostess fruit pie|fruit pie
+Swiss Rolls
+Star Crunch
+Mrs. Fields
+Tate's cookies
+Lenny & Larry's
+Extra gum
+Doublemint
+Juicy Fruit
+Wrigley's Spearmint
+5 Gum
+Stride
+Dentyne
+Bubblicious
+Hubba Bubba
+Bazooka
+Big League Chew
+Eclipse gum
+Ice Breakers
+Mentos
+Certs
+Breath Savers
+Pez
+Advil
+Tylenol
+aspirin
+Tums
+ChapStick|lip balm
+earbuds
+phone case
+charging cable
+razors
+deodorant
+toothpaste
+floss
+contact lens solution
+reading glasses
+sunglasses
+playing cards
+lottery tickets
+keychain
+pressed penny|elongated coin
+gachapon|capsule toys
+baseball cards
+sticker packs
+slime
+squishies
+fidget spinner
+Pop It
+rubber duck
+plush toy
+cake
+baguette
+cheese
+raw milk
+potatoes
+sushi
+udon
+onigiri|rice ball
+hot dog
+pasta
+mac and cheese
+cup noodles
+oatmeal cup
+cereal
+parfait
+frozen yogurt
+Drumstick
+Klondike bar
+Choco Taco
+Fudgsicle
+Creamsicle
+Popsicle
+Good Humor bar
+strawberry shortcake bar
+Bomb Pop
+Dippin' Dots
+Magnum bar
+Cornetto
+espresso
+cappuccino
+mocha
+americano
+cafe au lait
+decaf coffee
+live crabs
+mashed potatoes
+burger
+false eyelashes
+lipstick
+naloxone|Narcan
+COVID test
+bike tubes
+fishing tackle
+Redbox movies
+video games
+power bank
+SIM card
+transit card|MetroCard
+train tickets
+postcards
+magazines
+comic books
+puzzles
+Rubik's Cube
+crayons
+coloring books
+notebooks
+erasers
+calculators
+USB drive
+gloves
+scarves
+rain poncho
+T-shirts
+underwear
+goggles
+bug spray
+earplugs
+sleep mask
+travel pillow
+shampoo
+pads
+diapers
+baby wipes
+baby food
+dog treats
+pet food
+holy water
+omikuji|fortune slip

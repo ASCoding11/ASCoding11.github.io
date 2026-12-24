@@ -1989,6 +1989,68 @@ Isard
 Imosa
 Kish Khodro
 Costin
+Kamaz
+KrAZ
+AJS
+Nismo
+Spatz
+Radar
+MVM
+Temsa
+Devon
+URO
+Setra
+ADL|alexander dennis
+UD Trucks|ud
+OAF
+FBW
+Krupp
+Vomag
+Latil
+Somua
+SOR
+MCI|motor coach industries
+Ayro
+Xos
+Hyzon
+Howo
+Auman
+Ollin
+SAIC|saic motor
+FAP
+Baker
+Lion Electric|lion
+FWD
+Pars Khodro|pars
+Holden|gmh
+Rolls Royce|rolls
+Aston Martin|aston
+Oldsmobile|olds
+General Motors|gm
+Lynk and Co|lynk
+Li Auto|li
+AMW
+SML Isuzu|sml
+Orion
+Ayats
+Tedom
+Safra
+Hess
+NefAZ
+GolAZ
+KAvZ
+Strom
+Vim
+Vabis
+YaAZ
+MoAZ
+KAZ
+BAZ
+KZKT
+MZKT
+LAZ
+Ceer
+Geome
 
 [drop]
 # Tyre, parts, engine, racing, design and tuning firms, and truck, bus, motorbike and aircraft makers: not car brands.
