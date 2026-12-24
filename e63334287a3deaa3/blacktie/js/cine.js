@@ -15,7 +15,7 @@
  *     ease: 'in' | 'out' | 'both'   a move that starts, or ends, at rest; otherwise it drifts evenly from cut to cut
  *     fov: degrees or [from, to], as on a wide screen (a narrow one opens the view, as in play)
  *     sharp: [metres, k]         Medium and High: what is that far off is sharp and the rest soft, k: how soft (0.5 to 1.5); metres
- *                                may be 'look' (what it looks at) or [from, to]
+ *                                may be 'look' (what it looks at), [from, to] or function (S, k), for a focus that shifts
  *     home: true                 an opening's last shot: it ends where the game's own camera stands, so play begins without a cut
  *     title: true                the mission's number, its name and its place
  *     cap: [[from, to, 'Radio: ...'], ...]   what is said, in English (es.js has the Spanish), seconds into the shot
@@ -28,7 +28,7 @@
  *   S.civ(body, x, z, yaw, o)  a bystander, S.man(type, ...) one of Halcyon's (o.y: the floor he stands on; o.hidden: not until S.show)
  *   S.walk(e, [[x, z], ...], speed, o)    send somebody along (the player too: S.p); o: { face: yaw at the end, start: true from rest }
  *   S.at(e, x, z, yaw, y)      put somebody somewhere at once
- *   S.lend(e)                  one of the mission's own people: back where they were when the film is over
+ *   S.lend(e)                  one of the mission's own people: back where they were when the film is over; S.who(body or type) finds them
  *   S.car(type, x, z, yaw, hex, y), S.drive(v, [[x, z], ...], speed), S.crew(v, type, drive)
  *   S.v                        a film's own notes
  *
@@ -77,6 +77,7 @@
   SP.hide = function (e) { e._put = true; e.actor.root.visible = false; };
   SP.show = function (e) { e._put = false; e.actor.root.visible = true; };
   SP.lend = function (e) { if (e && !this.lent.some(function (w) { return w.e === e; })) this.lent.push({ e: e, x: e.pos.x, y: e.pos.y, z: e.pos.z, yaw: e.yaw, speed: e.speed, state: e.state, talk: e.talk, away: e.away }); return e; };
+  SP.who = function (k) { return G.civilians.concat(G.guards).filter(function (e) { return e.alive !== false && (e.actor.body === k || e.type === k); }); };
   function put(e, x, z, yaw, y) { e.pos.set(x, y == null ? e.pos.y : y, z); if (y == null) e.pos.y = W.ground(x, z, e.pos.y + 0.6, 0.9).y; if (yaw != null) e.yaw = yaw; e.ppos = e.rpos = null; e.ryaw = null; e.speed = 0; }
   SP.at = function (e, x, z, yaw, y) { this.stop(e); put(e, x, z, yaw, y); return e; };
   SP.stop = function (e) { this.walks = this.walks.filter(function (w) { return w.e !== e; }); e.speed = 0; };
@@ -183,7 +184,7 @@
     // held in a hand, just enough to see that somebody holds it
     a *= (1 - w) * 0.0016; cam.rotateX(a * (Math.sin(t * 1.27) + 0.6 * Math.sin(t * 2.9 + 1))); cam.rotateY(a * (Math.sin(t * 0.93 + 2) + 0.6 * Math.sin(t * 2.3))); cam.rotateZ(a * 0.7 * Math.sin(t * 0.8 + 4));
     if (typeof f !== 'number') f = f[0] + (f[1] - f[0]) * e; cam.fov = RP.Cam.narrowFov(M.lerp(f, H.fov, w), cam.aspect); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-    if (sh.sharp) { d = sh.sharp[0]; d = d === 'look' ? _p.distanceTo(_l) : typeof d === 'number' ? d : d[0] + (d[1] - d[0]) * e; R.focus.set(d, sh.sharp[1] * (1 - w)); } else R.focus.set(0, 0);
+    if (sh.sharp) { d = sh.sharp[0]; d = d === 'look' ? _p.distanceTo(_l) : typeof d === 'number' ? d : typeof d === 'function' ? d(S, k) : d[0] + (d[1] - d[0]) * e; R.focus.set(d, sh.sharp[1] * (1 - w)); } else R.focus.set(0, 0);
   }
   // the game's clock during a film: it comes to the time play begins at, so the sea runs on without a jump
   CN.clock = function () { return G.time + (F ? F.close ? F.time : F.time - F.len : 0); };
