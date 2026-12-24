@@ -1,0 +1,47 @@
+list: y_sc_mined
+# Name something people dig or mine out of the ground
+
+[said]
+gold
+diamond
+coal
+--- 3
+oil
+silver
+dirt
+rocks
+iron
+dinosaur bones
+copper
+--- 10
+potato
+treasure
+gems
+salt
+carrots
+water
+clay
+emerald
+ruby
+crystal
+sapphire
+sand
+worms
+uranium
+limestone
+quartz
+aluminum
+lead
+platinum
+marble
+--- 30
+
+[gem]
+lithium
+cobalt
+truffle
+peanuts
+gypsum
+talc
+graphite
+phosphate

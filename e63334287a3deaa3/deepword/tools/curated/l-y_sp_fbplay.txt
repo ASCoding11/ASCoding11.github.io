@@ -1,0 +1,46 @@
+list: y_sp_fbplay
+# Name a football play, route or formation
+
+[said]
+hail mary
+blitz
+field goal
+--- 3
+run
+pass
+screen pass
+quarterback sneak
+punt
+shotgun
+touchdown pass
+--- 10
+handoff
+kickoff
+go route
+slant
+post
+interception
+flea flicker
+two-point conversion
+tush push
+i-formation
+hook
+draw
+fake punt
+sweep
+option
+wildcat
+reverse
+corner route
+curl
+long pass
+--- 30
+
+[gem]
+statue of liberty
+philly special
+wishbone
+hook and ladder
+tampa 2
+onside kick
+bootleg

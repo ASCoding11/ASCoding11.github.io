@@ -1,0 +1,45 @@
+list: y_sp_centers
+# Name a basketball player who is, or was, a center
+
+[said]
+Shaquille O'Neal
+Joel Embiid
+Nikola Jokic
+--- 3
+Kareem Abdul-Jabbar
+Wilt Chamberlain
+Bill Russell
+Yao Ming
+Hakeem Olajuwon
+Dwight Howard
+Victor Wembanyama
+--- 10
+Rudy Gobert
+Patrick Ewing
+Karl-Anthony Towns
+Anthony Davis
+Tim Duncan
+Bam Adebayo
+Chet Holmgren
+David Robinson
+Marc Gasol
+DeAndre Jordan
+Manute Bol
+JaVale McGee
+Dikembe Mutombo
+Bill Walton
+Moses Malone
+Boban Marjanovic
+Brook Lopez
+Alonzo Mourning
+Brittney Griner
+Zion Williamson
+--- 30
+
+[gem]
+George Mikan
+Arvydas Sabonis
+Vlade Divac
+Rik Smits
+Gheorghe Muresan
+Wes Unseld

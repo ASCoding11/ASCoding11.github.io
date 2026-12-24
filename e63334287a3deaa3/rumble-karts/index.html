@@ -253,6 +253,8 @@ body.touch #hint,body.touch #itemTip{bottom:calc(210px + var(--sab))}
   body.touch .lb-row:nth-child(n+5):not(.me){display:none}
   body.touch #joy{bottom:calc(30px + var(--sab))}
   body.touch #hudBtns{top:calc(178px + var(--sat))}
+  body.touch #side{flex-direction:row-reverse;align-items:flex-start}   /* who-hit-who beside the map: under it, it ran beneath Leave and Fire */
+  body.touch #feed .kf:nth-child(n+4){display:none}
 }
 @media (prefers-reduced-motion:reduce){
   #slot.has,.kf{animation:none}
@@ -2683,7 +2685,7 @@ const Net = {
       const c = err && err.code || '';
       throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)
         ? 'Turn on anonymous sign-in: Firebase console → Authentication → Sign-in method → Anonymous → Enable.'
-        : 'Sign-in failed: ' + (err.message || c));
+        : /network-request-failed/.test(c) ? "Couldn't reach the game server. A school or work network may be blocking it; try another network, or race the bots." : 'Sign-in failed: ' + (err.message || c));
     }
     this.uid = firebase.auth().currentUser.uid;
     this.db = (window.NetRelay?NetRelay.database(firebase.database(),window.RELAY_ROOMS):firebase.database());

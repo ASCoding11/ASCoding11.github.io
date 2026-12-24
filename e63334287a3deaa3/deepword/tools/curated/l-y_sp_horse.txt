@@ -1,0 +1,44 @@
+list: y_sp_horse
+# Name a sport that needs a horse
+
+[said]
+horse racing
+polo
+show jumping
+--- 3
+rodeo
+equestrian
+barrel racing
+dressage
+steeplechase
+jousting
+bronc riding
+--- 10
+harness racing
+cross country
+roping
+eventing
+team roping
+chariot racing
+hunting
+steer wrestling
+cutting
+carriage driving
+reining
+trail riding
+flat racing
+hunter jumper
+western riding
+english riding
+endurance riding
+horseback archery
+vaulting
+pony racing
+--- 30
+
+[gem]
+buzkashi
+tent pegging
+skijoring
+horseball
+pato

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ASCoding: the intro film</title>
-<meta name="description" content="Half a minute of the two campuses behind ASCoding, drawn live in your browser.">
+<meta name="description" content="A short narrated film: a phoenix over Hyde Park, a tiger through Princeton, and the mark they make.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://ascoding11.github.io/intro/">
 <meta name="theme-color" content="#08090B">
@@ -26,6 +26,8 @@
   .btn:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
   .btn.go{background:linear-gradient(90deg,var(--maroon),var(--orange));border-color:transparent}
   .btn.go:hover{filter:brightness(1.1)}
+  .credits{max-width:52ch;font-size:12px;line-height:1.5;color:#6E747C}
+  .credits a{color:#A2A8B0}
   small{font:500 11px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6E747C}
   [hidden]{display:none!important}
 </style>
@@ -34,31 +36,40 @@
 <main>
   <div class="mark" role="img" aria-label="ASCoding logo"></div>
   <h1>ASCoding</h1>
-  <p id="note">Half a minute of Hyde Park and Princeton, drawn live by your own graphics card. No video file, just code.</p>
+  <p id="note">A phoenix over Hyde Park, a tiger through Princeton, and the mark they make together. Narrated, with music: press Watch the film to hear it.</p>
   <div class="row">
-    <button class="btn" id="again" type="button">Watch the film</button>
-    <a class="btn go" href="../">Go to the site</a>
+    <button class="btn go" id="again" type="button">Watch the film</button>
+    <a class="btn" href="../">Go to the site</a>
   </div>
   <small>Harper Memorial Library · Rockefeller Chapel · Nassau Hall · Blair Arch</small>
+  <!-- what the film borrows (the full list is CREDITS.md in this folder) -->
+  <p class="credits">Tiger model: &ldquo;Tiger&rdquo; by neilnyinyi1997 on <a href="https://sketchfab.com/3d-models/tiger-51ed5186afb04487ae6adb51f8ffd09b" rel="noopener">Sketchfab</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, given fur and a gallop for the film. Narrator: the open-source Kokoro voice. Instruments: FluidR3 GM.</p>
   <noscript><p>The film needs JavaScript. The rest of the site is at <a href="../" style="color:#F58025">ascoding11.com</a>.</p></noscript>
 </main>
-<script src="film.js?v=1"></script>
 <script>
 (function () {
   var note = document.getElementById('note'), again = document.getElementById('again');
-  function play() {
+  // ?film opens the film's camera instead of the video: film.js, the live 3D version that the video's Chicago and
+  // logo shots are filmed from (see README). Visitors get the video, player.js.
+  var live = /[?&]film\b/.test(location.search), s = document.createElement('script');
+  function play(sound) {
     if (!window.ASIntro) return;
     again.disabled = true;
-    ASIntro.play({ force: true, onDone: function (why) {
+    ASIntro.play({ force: true, sound: sound, onDone: function (why) {
       again.disabled = false; again.textContent = 'Watch it again';
-      if (why === 'fail') note.textContent = 'The film could not play here: it needs a graphics card with WebGL 2. The rest of the site works without it.';
-      else if (why === 'slow') note.textContent = 'This device could not keep up with the film, so it ended early. The rest of the site is lighter.';
+      if (why === 'fail') note.textContent = live ? 'The live version needs a graphics card with WebGL 2.' : 'The film could not play in this browser. The rest of the site works without it.';
+      else if (why === 'slow') note.textContent = live ? 'This device could not keep up with the live version.' : 'The film did not load. Check the connection and press Watch it again.';
     } });
   }
-  again.addEventListener('click', play);
-  // opening this page is asking for the film, so it starts by itself (unless the visitor has asked for less motion)
-  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!calm || /[?&]film\b/.test(location.search)) play();
+  // pressed: with its sound (a browser only lets a page be heard from inside a click or tap)
+  again.addEventListener('click', function () { play(true); });
+  s.src = live ? 'film.js?v=2' : 'player.js?v=3';
+  s.onload = function () {
+    // the film waits for Watch the film to be pressed (owner request, December 2026: it never plays by itself);
+    // only the camera, which visitors never open, starts straight away
+    if (live) play(false);
+  };
+  document.body.appendChild(s);
 })();
 </script>
 </body>

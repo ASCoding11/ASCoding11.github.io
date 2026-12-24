@@ -1,0 +1,47 @@
+list: y_treeanimals
+# Name an animal that spends most of its time in trees
+
+[said]
+Monkey
+Squirrel
+Sloth
+--- 3
+Koala
+Bird
+Owl
+Orangutan
+Snake
+Lemur
+Chameleon
+--- 10
+Woodpecker
+Tree frog
+Red panda
+Leopard
+Panda
+Parrot
+Toucan
+Chimpanzee
+Gibbon
+Flying squirrel
+Raccoon
+Opossum
+Bat
+Sugar glider
+Gecko
+Iguana
+Howler monkey
+Ant
+Porcupine
+Caterpillar
+--- 30
+
+[gem]
+Tree kangaroo
+Kinkajou
+Binturong
+Tamandua
+Marmoset
+Tarsier
+Clouded leopard
+Colugo

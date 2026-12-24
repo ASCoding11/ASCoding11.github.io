@@ -1,0 +1,47 @@
+list: y_sc_spheres
+# Name something shaped like a ball
+
+[said]
+basketball
+Earth
+soccer ball
+--- 3
+baseball
+orange
+Moon
+Sun
+tennis ball
+marble
+bubble
+--- 10
+planet
+bowling ball
+meatball
+golf ball
+grape
+volleyball
+Jupiter
+Mars
+eyeball
+snowball
+ping pong ball
+blueberry
+beach ball
+disco ball
+apple
+pearl
+gumball
+Christmas ornament
+crystal ball
+head
+--- 30
+
+[gem]
+Epcot
+pufferfish
+Death Star
+donut hole
+cannonball
+rolled-up armadillo
+Magic 8 Ball
+dandelion puff

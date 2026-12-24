@@ -1,0 +1,57 @@
+list: y_lf_gooddeed
+# Name something nice you can do for someone
+
+[said]
+Give a gift
+Hold the door
+Hug
+--- 3
+Help
+Compliment
+Cook
+Share
+Give money
+Smile
+Buy lunch
+--- 10
+Clean
+Do their chores
+Help with homework
+Say hi
+Donate
+Listen
+Make a card
+Say thank you
+Carry groceries
+Be nice
+Give flowers
+Pay for their meal
+Say please
+Babysit
+Wash their car
+Mow their lawn
+Make cookies
+Say I love you
+Let them go first
+Give them a ride
+--- 30
+
+[lure]
+Walk their dog
+Give a foot massage
+Write a letter
+Tell a joke
+Sit with them at lunch
+Lend a pencil
+Tutor them
+Help them move
+
+[gem]
+Give up your seat on the bus
+Shovel their driveway
+Return their shopping cart
+Leave a big tip
+Breakfast in bed
+Donate blood
+Help an old lady cross the street
+Pay for the person behind you

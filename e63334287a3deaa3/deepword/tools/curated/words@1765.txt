@@ -1,0 +1,8 @@
+prompt: 1765 | Name a word with PET hiding inside it (like carPET)
+
+[gem]
+limpet
+crumpet
+puppetry
+petulant
+appetizer

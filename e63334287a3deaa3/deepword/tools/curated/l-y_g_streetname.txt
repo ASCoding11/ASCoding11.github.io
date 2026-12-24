@@ -1,0 +1,47 @@
+list: y_g_streetname
+# Name a street name that lots of US towns have (like Main or Oak)
+
+[said]
+Main Street
+Oak Street
+Elm Street
+--- 3
+Maple Street
+Park Avenue
+First Street
+Washington Street
+Second Street
+Broadway
+Church Street
+--- 10
+Pine Street
+High Street
+Lincoln Avenue
+Cedar Street
+School Street
+Third Street
+Martin Luther King Jr. Boulevard
+Center Street
+Walnut Street
+Hill Street
+Jefferson Street
+Lake Street
+Spring Street
+Market Street
+River Road
+Sunset Boulevard
+Madison Avenue
+Willow Street
+Jackson Street
+Front Street
+--- 30
+
+[gem]
+Peachtree Street
+Mill Road
+Sycamore Street
+Cemetery Road
+Railroad Avenue
+Division Street
+County Line Road
+Cherry Street

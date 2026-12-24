@@ -1,0 +1,44 @@
+list: y_sc_speakers
+# Name something with a speaker in it
+
+[said]
+phone
+TV
+radio
+--- 3
+computer
+headphones
+car
+Alexa
+Bluetooth speaker
+iPad
+Xbox
+--- 10
+stereo
+movie theater
+microphone
+intercom
+concert
+earbuds
+record player
+alarm clock
+toy
+Nintendo Switch
+drive-thru
+boombox
+doorbell
+ice cream truck
+jukebox
+megaphone
+karaoke machine
+walkie-talkie
+
+[gem]
+Furby
+greeting card
+baby monitor
+airplane
+elevator
+smoke detector
+hearing aid
+tornado siren

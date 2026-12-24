@@ -1,0 +1,46 @@
+list: y_sp_rowword
+# Name a rowing or canoeing word
+
+[said]
+paddle
+oar
+boat
+--- 3
+row
+canoe
+kayak
+water
+crew
+race
+life jacket
+--- 10
+river
+team
+coxswain
+stroke
+lake
+seat
+rapids
+current
+bow
+stern
+helmet
+rhythm
+capsize
+steer
+hull
+portage
+shell
+regatta
+teamwork
+blade
+--- 30
+
+[gem]
+catch a crab
+eskimo roll
+sculls
+ergometer
+feathering
+rigger
+slide

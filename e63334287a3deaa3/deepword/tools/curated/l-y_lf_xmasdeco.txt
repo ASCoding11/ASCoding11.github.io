@@ -1,0 +1,40 @@
+list: y_lf_xmasdeco
+# Name something you hang on a Christmas tree or decorate the house with
+
+[said]
+Ornaments
+Lights
+Star
+--- 3
+Tinsel
+Candy cane
+Angel
+Garland
+Wreath
+Ribbon
+Bow
+--- 10
+Stocking
+Mistletoe
+Holly
+Popcorn
+Bells
+Snowflakes
+Santa
+Snowman
+Reindeer
+Baubles
+Candles
+Elf on the shelf
+Pine cones
+Gingerbread man
+Icicles
+Nutcracker
+Beads
+Poinsettia
+
+[gem]
+Yule goat
+Pomander
+Moravian star
+Christmas pickle

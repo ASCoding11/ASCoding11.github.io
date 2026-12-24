@@ -1,0 +1,57 @@
+list: y_lf_sleepover
+# Name something people do at a sleepover
+
+[said]
+Sleep
+Watch movies
+Pillow fight
+--- 3
+Eat pizza
+Play games
+Stay up late
+Play video games
+Talk
+Truth or dare
+Eat
+--- 10
+Eat popcorn
+Tell ghost stories
+Do makeup
+Paint nails
+Dance
+Play board games
+Gossip
+Do hair
+Prank calls
+Tell secrets
+Eat candy
+Laugh
+Listen to music
+Eat junk food
+Hide and seek
+Build a fort
+Wear pajamas
+Make TikToks
+Sing karaoke
+Eat ice cream
+--- 30
+
+[lure]
+Would you rather
+Never have I ever
+Do facials
+Roll out sleeping bags
+Bake cookies
+Play cards
+Make s'mores
+Eat pancakes
+
+[gem]
+Light as a feather, stiff as a board
+Draw on the first person asleep
+Ding dong ditch
+Put someone's hand in warm water
+Make friendship bracelets
+Two truths and a lie
+Bloody Mary
+Get homesick and call mom

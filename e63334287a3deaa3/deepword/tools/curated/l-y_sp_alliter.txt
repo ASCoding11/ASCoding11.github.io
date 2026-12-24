@@ -1,0 +1,47 @@
+list: y_sp_alliter
+# Name an athlete whose first and last names start with the same letter
+
+[said]
+Justin Jefferson
+Barry Bonds
+DeMar DeRozan
+--- 3
+Ezekiel Elliott
+Freddie Freeman
+Bradley Beal
+Cade Cunningham
+Zinedine Zidane
+Josh Jacobs
+Mickey Mantle
+--- 10
+Mark McGwire
+Brock Bowers
+Manny Machado
+Julio Jones
+Hulk Hogan
+Jaren Jackson Jr
+Andre Agassi
+Rajon Rondo
+Jimmie Johnson
+Max Muncy
+Sammy Sosa
+Didier Drogba
+Ricky Rubio
+Tristan Thompson
+Jerry Jeudy
+Steve Smith
+Bo Bichette
+Mitch Marner
+Marcus Mariota
+Luke Littler
+--- 30
+
+[gem]
+George Gervin
+Goose Gossage
+Red Ruffing
+Mark Messier
+Marco Materazzi
+Darryl Dawkins
+Maria Mutola
+Sam Snead

@@ -1,0 +1,56 @@
+list: y_lf_graduation
+# Name something you'd see at a graduation
+
+[said]
+Cap and gown
+Diploma
+Students
+--- 3
+Parents
+Teachers
+Family
+Caps
+Tassel
+Principal
+Chairs
+--- 10
+Stage
+Flowers
+Friends
+Balloons
+Camera
+Tears
+Speech
+Pictures
+People
+Audience
+Microphone
+Grandparents
+Hugs
+Cake
+Music
+Awards
+Sash
+Gifts
+Clapping
+Smiles
+--- 30
+
+[lure]
+Dean
+Commencement speaker
+Money lei
+Programs
+Confetti
+Happy tears
+School colors
+Football field
+
+[gem]
+Pomp and Circumstance
+Valedictorian
+Caps flying in the air
+Honor cords
+Air horn
+Beach balls
+Decorated caps

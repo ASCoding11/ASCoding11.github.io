@@ -1,0 +1,8 @@
+prompt: 1805 | Name a word with OUGH in it (like THOUGH)
+
+[gem]
+nought
+rethought
+ploughman
+doughty
+toughened

@@ -290,6 +290,171 @@ bastion radio: That's her! That's the soup!
 bastion radio: Ma'am! Ma'am, this is a verbal warning about lunch!
   > ¡Señora! ¡Señora, esta es una advertencia verbal sobre el almuerzo!
 
+# --- the elbow of Doyers Street: Winnie's chair
+== doyers story
+nell phone: Where are you?
+  > ¿Dónde andas?
+mara: Going back to Chinatown, with two men and a whistle behind me.
+  > De vuelta a Chinatown, con dos hombres y un silbato detrás.
+nell phone: Take Doyers. It's got an elbow in it. Nobody's ever seen round that corner.
+  > Métete por Doyers. Tiene un codo. Nadie ha visto nunca del otro lado de esa esquina.
+mara: And after the corner?
+  > ¿Y después de la esquina?
+nell phone: Winnie. She'll tell you to sit down. Sit down.
+  > Winnie. Te va a decir que te sientes. Tú siéntate.
+
+== doyers2 chat
+nell phone: It used to be gangs waiting round that bend. Now it's haircuts.
+  > Antes, detrás de esa curva te esperaban las pandillas. Ahora, los cortes de pelo.
+mara: Is that better?
+  > ¿Y eso es mejor?
+nell phone: It's ten dollars.
+  > Son diez dólares.
+
+== doyers3 chat
+mara: Nell, "M.H." Hale Meridian. Who is he, really?
+  > Nell, "M. H.": Hale Meridian. ¿Quién es, en realidad?
+nell phone: A man who came in once and asked what the building was worth. He didn't order.
+  > Un hombre que vino una vez y preguntó cuánto valía el edificio. No pidió nada.
+mara: Not even coffee?
+  > ¿Ni un café?
+nell phone: He said it was a nice corner. I've not liked the corner since.
+  > Dijo que era una linda esquina. Desde entonces no me gusta la esquina.
+
+== hail bark any cool=17
+bastion loud: You with the soup! Pull over and put the lid on!
+  > ¡Tú, la de la sopa! ¡Oríllate y ponle la tapa!
+== hail~2
+bastion loud: We only want to talk! And one of the soups!
+  > ¡Solo queremos hablar! ¡Y una de las sopas!
+== hail~3
+bastion loud: Is that an electric bike? That's cheating!
+  > ¿Es una bici eléctrica? ¡Eso es trampa!
+
+== jam bark once
+bastion radio: The street bends! The truck doesn't!
+  > ¡La calle se dobla! ¡La camioneta no!
+
+== sit bark any cool=9
+winnie: You. Soup. Sit down.
+  > Tú. Sopa. Siéntate.
+== sit~2
+winnie: Sit! You're making the street look busy.
+  > ¡Siéntate! Haces que la calle se vea ocupada.
+
+== towel story
+winnie: Chin up. Hot towel. No talking.
+  > Barbilla arriba. Toalla caliente. No hables.
+[do towel]
+mara: I'm not here for a—
+  > No vine a que me...
+winnie: That's talking.
+  > Eso es hablar.
+[do run]
+[wait 2.4]
+guard: Which way did the soup go?
+  > ¿Para dónde se fue la sopa?
+winnie: I do hair.
+  > Yo corto pelo.
+guard: Who's that in the chair?
+  > ¿Quién está en la silla?
+? 8
+- (Say nothing) -> mum
+  > (No decir nada)
+- "Mmmf." -> mmf
+  > "Mmmf."
+* "A shave, please." -> shave
+  > "Una afeitada, por favor."
+== mum
+winnie: My two o'clock. He's a judge. He's asleep. You want to wake him?
+  > Mi cita de las dos. Es juez. Está dormido. ¿Lo despiertas tú?
+guard: No, ma'am. Sorry, Your Honor.
+  > No, señora. Disculpe, su señoría.
+[go after]
+== mmf
+mara: Mmmf.
+  > Mmmf.
+winnie: Toothache. You want to see it?
+  > Dolor de muelas. ¿Quieres ver?
+guard: I don't. I really don't.
+  > No. De verdad que no.
+[go after]
+== shave
+mara: A shave, please.
+  > Una afeitada, por favor.
+[wait 0.9]
+winnie: You heard the man.
+  > Ya oíste al señor.
+guard: Sorry, sir.
+  > Perdón, señor.
+[go after]
+
+== after story
+[do gone]
+[wait 0.9]
+[do light]
+[wait 1.4]
+winnie: There. They've gone round the elbow. That's them done till Tuesday.
+  > Listo. Ya doblaron el codo. No vuelven hasta el martes.
+mara: You don't even know me.
+  > Ni siquiera me conoces.
+winnie: I know that chin. I shaved it for twenty-six years. On your father.
+  > Conozco esa barbilla. La afeité veintiséis años. En tu papá.
+[wait 1.2]
+winnie: He paid me ahead. "If my kids ever come round that corner in a hurry, one thing each."
+  > Me dejó pagado: "Si mis hijos doblan esa esquina con prisa, una cosa a cada uno".
+winnie: So. One thing.
+  > Así que una cosa.
+? 0
+- There's a wedding on Saturday. I need the best man late -> late
+  > Hay una boda el sábado. Necesito que el padrino llegue tarde
+- I need the Patrol to look at the wrong van -> van
+  > Necesito que la Patrulla busque la camioneta equivocada
+- Just tell me how he was -> how
+  > Solo dime cómo estaba él
+
+== late
+winnie: Cole's best man? He's in at ten, for the shave. He practices his speech in my chair.
+  > ¿El padrino de Cole? Viene a las diez, a afeitarse. Ensaya su discurso en mi silla.
+mara: How long does a shave take?
+  > ¿Cuánto tarda una afeitada?
+winnie: How long do you need? I'll keep his cards, too. They're terrible.
+  > ¿Cuánto necesitas? También me quedo con sus tarjetas. Son malísimas.
+[save bestcards]
+[go off]
+== van
+winnie: My nephew's got a white van. It says "Bakery" on it. He's never baked.
+  > Mi sobrino tiene una camioneta blanca. Dice "Panadería". Nunca ha horneado nada.
+mara: Can he drive it the wrong way?
+  > ¿Puede manejarla para el otro lado?
+winnie: He's never driven it any other way.
+  > Nunca la ha manejado para otro lado.
+[save decoyvan]
+[go off]
+== how
+[wait 1]
+winnie: Vain. Every other Tuesday. "Same as last time, Winnie. Same as when she left."
+  > Vanidoso. Un martes sí y un martes no. "Igual que siempre, Winnie. Igual que cuando ella se fue."
+[wait 1.4]
+winnie: He wanted you to know him when you walked in.
+  > Quería que lo reconocieras al entrar.
+[wait 2.6]
+mara: How much do I owe you?
+  > ¿Cuánto te debo?
+winnie: I said. He paid ahead.
+  > Ya te dije. Dejó pagado.
+[save samecut]
+[go off]
+
+== off story
+[do jonah]
+jonah: Found you! There's a bike round the corner that smells of chicken.
+  > ¡Te encontré! A la vuelta hay una bici que huele a pollo.
+winnie: That's the other one? You got the ears.
+  > ¿Ese es el otro? A ti te tocaron las orejas.
+[wait 0.8]
+[do done]
+
 == end story
 mara: Nell. What does a wedding cake cost?
   > Nell. ¿Cuánto cuesta un pastel de bodas?

@@ -1,0 +1,45 @@
+list: y_b_classic
+# Name an old classic book, one written before 1930
+
+[said]
+Alice's Adventures in Wonderland
+Romeo and Juliet
+Frankenstein
+--- 3
+Dracula
+Moby-Dick
+Pride and Prejudice
+Little Women
+The Great Gatsby
+Treasure Island
+Peter Pan
+--- 10
+The Wonderful Wizard of Oz
+A Christmas Carol
+The Adventures of Huckleberry Finn
+The Adventures of Tom Sawyer
+Oliver Twist
+Black Beauty
+The Jungle Book
+The Odyssey
+Winnie-the-Pooh
+Anne of Green Gables
+The Secret Garden
+The Call of the Wild
+Robinson Crusoe
+The Iliad
+Hamlet
+Jane Eyre
+Great Expectations
+Sherlock Holmes
+War and Peace
+The Time Machine
+--- 30
+
+[gem]
+Gulliver's Travels
+Heidi
+Don Quixote
+The Wind in the Willows
+Around the World in Eighty Days
+White Fang

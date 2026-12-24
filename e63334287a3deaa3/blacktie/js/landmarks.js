@@ -254,6 +254,7 @@
     K.courses(N, -11.5, 11.5, yT, top, H, tone('#f1eadc', 0.74), tone('#857b70', 1.1), { yb: yT });
     for (sd = -1; sd <= 1; sd += 2) {   // its two ends: open below, a wall over them, a half pier against the nave
       F = frame(30.275, zc, 0, sd * 11.45, 0, sd); K.courses(F, -1.725, 1.725, sp, top, H, pale, band, { yb: yT }); B.box(st, 31.78, yT, zc + sd * 11.2, 0.44, 4.05, 0.5, 0, { col: pale, uvs: 1.125, cls: 'shell' });
+      W.addBox({ x: 31.79, z: zc + sd * 11.2, y0: yT, y1: top, hx: 0.25, hz: 0.31, yaw: 0, mat: 'stone', kind: 'pillar' });
     }
     var U3 = [[32, -8.55], [32, -31.45], [28.55, -31.45], [28.55, -8.55], [32, -8.55]].slice(1); U3 = [[32, -31.45], [28.55, -31.45], [28.55, -8.55], [32, -8.55]];
     K.run(st, U3, top - 0.08, CORNICE, trim, { open: true, cls: 'shell' });
@@ -435,7 +436,7 @@
       [[x0 - 0.3, y0], [x1 + 0.3, y1]].forEach(function (p) {
         var t = p[1] + 1.36; B.box('stone', p[0], g, z, 1.06, t - g, 1.06, 0, { col: wall, uvs: 1.5, ao: 0.2, cls: 'shell', noTop: true });
         K.run('dressed', K.rect(p[0], z, 1.06, 1.06), t - 0.02, fit(CORNICE, 0.34), base, { cls: 'shell' }); B.box('dressed', p[0], t + 0.1, z, 1.2, 0.1, 1.2, 0, { col: base, uvs: 2, ao: 0, cls: 'shell' });
-        urn({ x: p[0], z: z }, t + 0.2, 0.46, base); W.addBox({ x: p[0], z: z, y0: g, y1: t + 0.2, hx: 0.56, hz: 0.56, mat: 'stone', kind: 'wall', cover: true });
+        urn({ x: p[0], z: z }, t + 0.2, 0.46, base); W.addBox({ x: p[0], z: z, y0: t + 0.2, y1: t + 1.05, hx: 0.27, hz: 0.27, mat: 'stone', kind: 'pot' }); W.addBox({ x: p[0], z: z, y0: g, y1: t + 0.2, hx: 0.56, hz: 0.56, mat: 'stone', kind: 'wall', cover: true });
       });
     });
   };

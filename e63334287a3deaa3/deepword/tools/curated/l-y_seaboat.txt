@@ -1,0 +1,47 @@
+list: y_seaboat
+# Name an animal you might see from a boat on the ocean
+
+[said]
+Dolphin
+Shark
+Whale
+--- 3
+Seagull
+Fish
+Seal
+Sea turtle
+Jellyfish
+Orca
+Pelican
+--- 10
+Bird
+Sea lion
+Stingray
+Penguin
+Crab
+Octopus
+Squid
+Polar bear
+Flying fish
+Tuna
+Otter
+Walrus
+Swordfish
+Manatee
+Blue whale
+Dog
+Eel
+Albatross
+Marlin
+Duck
+--- 30
+
+[gem]
+Puffin
+Sailfish
+Porpoise
+Ocean sunfish
+Narwhal
+Frigatebird
+Mahi-mahi
+Portuguese man o' war

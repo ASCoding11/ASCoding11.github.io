@@ -1,0 +1,45 @@
+list: y_tv_scifi
+# Name a science-fiction, fantasy or superhero TV show
+
+[said]
+Stranger Things
+Doctor Who
+The Mandalorian
+--- 3
+Star Trek
+The Flash
+Loki
+WandaVision
+Percy Jackson and the Olympians
+Wednesday
+Avatar: The Last Airbender
+--- 10
+Once Upon a Time
+Supergirl
+Lost
+Arrow
+Merlin
+Star Wars: The Clone Wars
+Hawkeye
+Lost in Space
+The Umbrella Academy
+Supernatural
+Teen Titans
+Power Rangers
+Smallville
+Rick and Morty
+Futurama
+Moon Knight
+Ms. Marvel
+The X-Files
+The Vampire Diaries
+Shadowhunters
+--- 30
+
+[gem]
+Quantum Leap
+Firefly
+The Sarah Jane Adventures
+Red Dwarf
+Thunderbirds
+Mystery Science Theater 3000

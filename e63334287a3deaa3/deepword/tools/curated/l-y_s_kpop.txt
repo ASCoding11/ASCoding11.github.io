@@ -1,0 +1,42 @@
+list: y_s_kpop
+# Name a BTS or Blackpink song
+
+[said]
+Dynamite
+Butter
+DDU-DU DDU-DU
+--- 3
+Boy with Luv
+How You Like That
+Pink Venom
+Permission to Dance
+Fake Love
+Jump
+Idol
+--- 10
+DNA
+Mic Drop
+Shut Down
+Blood Sweat & Tears
+Ice Cream
+Lovesick Girls
+Boombayah
+As If It's Your Last
+Whistle
+Life Goes On
+Playing with Fire
+Spring Day
+Black Swan
+On
+My Universe
+Pretty Savage
+Fire
+Stay Gold
+
+[gem]
+Boy in Luv
+No More Dream
+Forever Young
+I Need U
+Mikrokosmos
+Really

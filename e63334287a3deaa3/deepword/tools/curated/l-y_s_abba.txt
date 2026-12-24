@@ -1,0 +1,38 @@
+list: y_s_abba
+# Name an ABBA song
+
+[said]
+Dancing Queen
+Mamma Mia
+Waterloo
+--- 3
+Super Trouper
+Take a Chance on Me
+Gimme! Gimme! Gimme! (A Man After Midnight)
+Money, Money, Money
+Fernando
+The Winner Takes It All
+SOS
+--- 10
+Voulez-Vous
+Knowing Me, Knowing You
+Lay All Your Love on Me
+Chiquitita
+Honey, Honey
+Thank You for the Music
+I Have a Dream
+Does Your Mother Know
+Slipping Through My Fingers
+Angeleyes
+I Do, I Do, I Do, I Do, I Do
+The Name of the Game
+Our Last Summer
+When All Is Said and Done
+
+[gem]
+Ring Ring
+One of Us
+Eagle
+Happy New Year
+Tiger
+Bang-A-Boomerang

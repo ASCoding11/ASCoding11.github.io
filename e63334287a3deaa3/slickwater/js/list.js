@@ -88,6 +88,7 @@
       city/landmarks/towers
       city/landmarks/midtown
       city/landmarks/downtown
+      city/landmarks/cityhall
       city/landmarks/uptown
       city/bridges
       city/landmarks/midwest
@@ -119,6 +120,9 @@
       city/landmarks/villageparts
       city/landmarks/villagedata
       city/landmarks/villageironfloors
+      city/landmarks/villageironstoreys
+      city/landmarks/villageshapes
+      city/landmarks/villagesteps
       city/landmarks/villagerows
       city/landmarks/villagesknown
       city/landmarks/villageplain
@@ -144,6 +148,7 @@
       city/landmarks/midwest10
       city/landmarks/midwest-public
       city/landmarks/midwest11
+      city/landmarks/midwest12
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
       city/landmarks/chelsea-soho2
@@ -160,6 +165,10 @@
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
       city/landmarks/chelsea-own
+      city/landmarks/chelsea-tall
+      city/landmarks/chelsea-found
+      city/landmarks/chelsearoofs
+      city/landmarks/chelsea-roofs
       city/landmarks/villagesmarks
       city/landmarks/villagesabc
       city/landmarks/villagesgarden
@@ -173,9 +182,11 @@
       city/landmarks/downtownmore
       city/landmarks/downtowntowers
       city/landmarks/timessquare-avenues
+      city/landmarks/sixthavenue
       city/landmarks/fultonstreet
       city/landmarks/downtownplaces
       city/landmarks/downtownbway
+      city/landmarks/downtowncourts
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
@@ -219,9 +230,11 @@
       ragdoll
       wear
       motion
+      board
       crowd
       idlers
-      dogs`,
+      dogs
+      saddle`,
 
     cars: `
       cars
@@ -282,11 +295,18 @@
       rooms/bodyshop
       rooms/hardware
       rooms/station
+      rooms/arch
       rooms/tower
       rooms/quiet
       rooms/home
       rooms/high
+      rooms/corners
+      rooms/corner
       rooms/gallery
+      rooms/seaport
+      rooms/office
+      rooms/penthouse
+      rooms/pier
       rooms/nine
       rooms/stacks
       es/rooms`,
@@ -357,6 +377,7 @@
       story/points
       story/tower
       story/tram
+      story/tank
       story/cards
       story/cctv
       story/m01
@@ -400,6 +421,7 @@
       menu
       locker
       mycars
+      photo
       roofads
       credits
       here

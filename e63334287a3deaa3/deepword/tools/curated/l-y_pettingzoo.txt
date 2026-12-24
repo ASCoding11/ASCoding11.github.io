@@ -1,0 +1,47 @@
+list: y_pettingzoo
+# Name an animal you might see or pet at a petting zoo or a county fair
+
+[said]
+Goat
+Pig
+Sheep
+--- 3
+Cow
+Rabbit
+Horse
+Llama
+Pony
+Chicken
+Duck
+--- 10
+Donkey
+Alpaca
+Lamb
+Turkey
+Guinea pig
+Goose
+Pygmy goat
+Chick
+Deer
+Kangaroo
+Calf
+Camel
+Peacock
+Piglet
+Pot-bellied pig
+Baby goat
+Rooster
+Turtle
+Mini horse
+Duckling
+--- 30
+
+[gem]
+Zebu
+Emu
+Wallaby
+Highland cow
+Nigerian dwarf goat
+Yak
+Sulcata tortoise
+Silkie

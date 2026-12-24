@@ -1,0 +1,38 @@
+list: y_neworleans
+# Name a food you would eat in New Orleans
+
+[said]
+gumbo
+beignets
+jambalaya
+--- 3
+crawfish
+po boy
+king cake
+shrimp
+seafood
+red beans and rice
+etouffee
+--- 10
+oysters
+grits
+andouille sausage
+muffuletta
+alligator
+crab
+pralines
+catfish
+fried chicken
+cajun fries
+dirty rice
+bananas foster
+boudin
+bread pudding
+cajun shrimp
+
+[gem]
+calas
+doberge cake
+ya-ka-mein
+hubig's pie
+snoball

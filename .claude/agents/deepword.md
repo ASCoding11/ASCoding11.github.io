@@ -11,7 +11,7 @@ Deepword (Back Room), a daily "rarest answer" word game with a multiplayer mode,
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/deepword/`: `bank/`, `es.js`, `index.html`, `preview.jpg`, `prompts.js`, `tools/`
+- Folder: `e63334287a3deaa3/deepword/`: `bank/`, `es.js`, `index.html`, `plan.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `prompts-2.js`, `prompts.js`, `tools/`
 - Docs: the bullet for `e63334287a3deaa3/deepword/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/deepword/"` with `data-invite="dw"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/deepword.jpg`.

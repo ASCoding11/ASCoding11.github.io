@@ -1,0 +1,39 @@
+list: y_songbirds
+# Name a songbird
+
+[said]
+Robin
+Cardinal
+Blue jay
+--- 3
+Canary
+Sparrow
+Finch
+Bluebird
+Mockingbird
+Nightingale
+Lark
+--- 10
+Wren
+Chickadee
+Goldfinch
+Warbler
+Oriole
+Blackbird
+Swallow
+Starling
+Thrush
+Crow
+Meadowlark
+Red-winged blackbird
+Catbird
+Bunting
+Tanager
+
+[gem]
+Superb lyrebird
+Hermit thrush
+Blackcap
+Bobolink
+White-rumped shama
+Veery

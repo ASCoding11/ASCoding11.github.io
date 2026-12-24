@@ -1,0 +1,6 @@
+prompt: 1788 | Name a word that starts with MICRO (like MICROWAVE)
+
+[gem]
+micrometer
+microchip
+microburst

@@ -1,0 +1,47 @@
+list: y_onionkind
+# Name a kind of onion, garlic or tomato
+
+[said]
+red onion
+white onion
+cherry tomato
+--- 3
+yellow onion
+green onion
+grape tomato
+sweet onion
+roma
+garlic
+beefsteak
+--- 10
+heirloom
+minced garlic
+vidalia
+scallion
+fried green tomato
+sun-dried tomato
+shallot
+roasted garlic
+big
+chives
+caramelized onion
+onion rings
+diced tomatoes
+pickled onion
+pearl onion
+purple onion
+garlic powder
+plum tomato
+elephant garlic
+leek
+--- 30
+
+[gem]
+san marzano
+brandywine
+early girl
+better boy
+campari
+maui
+cipollini
+ramps

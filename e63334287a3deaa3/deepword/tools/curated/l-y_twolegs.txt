@@ -1,0 +1,44 @@
+list: y_twolegs
+# Name an animal that can stand or walk on two legs
+
+[said]
+Human
+Penguin
+Gorilla
+--- 3
+Kangaroo
+Bear
+Monkey
+Ostrich
+Chicken
+Bird
+Chimpanzee
+--- 10
+Duck
+T. rex
+Orangutan
+Flamingo
+Ape
+Dog
+Emu
+Meerkat
+Turkey
+Dinosaur
+Raccoon
+Squirrel
+Goose
+Velociraptor
+Cat
+Rabbit
+Lemur
+Goat
+
+[gem]
+Pangolin
+Bonobo
+Basilisk lizard
+Gerenuk
+Jerboa
+Gibbon
+Frilled lizard
+Kiwi

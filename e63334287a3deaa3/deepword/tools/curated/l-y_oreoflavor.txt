@@ -1,0 +1,46 @@
+list: y_oreoflavor
+# Name a flavor of Oreo or sandwich cookie
+
+[said]
+original
+double stuf
+golden
+--- 3
+birthday cake
+mint
+chocolate
+peanut butter
+red velvet
+lemon
+mega stuf
+--- 10
+strawberry
+mini
+thin
+carrot cake
+cookie dough
+pumpkin spice
+halloween
+peppermint bark
+java chip
+dark chocolate
+cotton candy
+s'mores
+swedish fish
+brownie batter
+caramel
+watermelon
+reese's
+coca-cola
+cinnamon bun
+marshmallow
+--- 30
+
+[gem]
+hydrox
+toffee crunch
+lady gaga
+key lime pie
+wasabi
+hot chicken wing
+rocky road trip

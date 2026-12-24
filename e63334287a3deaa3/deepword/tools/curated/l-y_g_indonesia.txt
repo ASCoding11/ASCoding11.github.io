@@ -1,0 +1,36 @@
+list: y_g_indonesia
+# Name a city or town in Indonesia
+
+[said]
+Jakarta
+Denpasar
+Bandung
+--- 3
+Surabaya
+Medan
+Yogyakarta
+Ubud
+Kuta
+Bogor
+Semarang
+--- 10
+Palembang
+Makassar
+Malang
+Banda Aceh
+Padang
+Balikpapan
+Manado
+Pontianak
+Tangerang
+Bekasi
+Seminyak
+Canggu
+Depok
+
+[gem]
+Labuan Bajo
+Bukittinggi
+Jayapura
+Surakarta
+Sabang

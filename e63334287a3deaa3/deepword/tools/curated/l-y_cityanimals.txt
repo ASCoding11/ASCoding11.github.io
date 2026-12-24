@@ -1,0 +1,47 @@
+list: y_cityanimals
+# Name a wild animal you might see in a city
+
+[said]
+Pigeon
+Rat
+Squirrel
+--- 3
+Raccoon
+Mouse
+Cat
+Dog
+Bird
+Crow
+Sparrow
+--- 10
+Fox
+Seagull
+Coyote
+Cockroach
+Bat
+Skunk
+Opossum
+Rabbit
+Snake
+Duck
+Goose
+Hawk
+Ant
+Deer
+Spider
+Fly
+Robin
+Turkey
+Bear
+Monkey
+--- 30
+
+[gem]
+Peregrine falcon
+Starling
+Red-eared slider
+Kestrel
+Mallard
+Ibis
+Cottontail
+House finch

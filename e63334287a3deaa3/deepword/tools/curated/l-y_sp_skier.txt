@@ -1,0 +1,47 @@
+list: y_sp_skier
+# Name a famous skier
+
+[said]
+Lindsey Vonn
+Mikaela Shiffrin
+Bode Miller
+--- 3
+Eileen Gu
+Eddie the Eagle
+Picabo Street
+Ted Ligety
+Gus Kenworthy
+Julia Mancuso
+Jessie Diggins
+--- 10
+Hannah Kearney
+Jonny Moseley
+Alex Hall
+David Wise
+Johannes Høsflot Klæbo
+Marcel Hirscher
+Alberto Tomba
+Hermann Maier
+Marco Odermatt
+Nick Goepper
+Petra Vlhová
+Sofia Goggia
+Tina Maze
+Marit Bjørgen
+Henrik Kristoffersen
+Aksel Lund Svindal
+Ester Ledecká
+Lara Gut-Behrami
+Tommy Moe
+Ingemar Stenmark
+--- 30
+
+[gem]
+Jean-Claude Killy
+Franz Klammer
+Bill Johnson
+Kikkan Randall
+Bjørn Dæhlie
+Philip Boit
+Phil Mahre
+Lucas Pinheiro Braathen

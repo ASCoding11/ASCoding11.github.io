@@ -1,0 +1,34 @@
+list: y_g_ghost
+# Name a ghost town or an abandoned place
+
+[said]
+Pripyat
+Chernobyl
+Centralia
+--- 3
+Alcatraz
+Bodie
+Roanoke
+Calico
+Pompeii
+Machu Picchu
+Hashima Island
+--- 10
+Fukushima
+Six Flags New Orleans
+Jerome
+Goldfield
+Angkor
+Eastern State Penitentiary
+Oatman
+Terlingua
+
+[gem]
+Rhyolite
+Kolmanskop
+Craco
+Garnet
+Thurmond
+St. Elmo
+Bannack
+Varosha

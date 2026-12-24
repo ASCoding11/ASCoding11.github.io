@@ -33,8 +33,9 @@ window.SW_PREVIEW = true;
 <script>
 if (!window.SW_LOCKED) LoadScreen.open({
   game: 'slickwater', name: 'Grand Burglary', line: 'Two thieves, one debt, and all of Manhattan to take it from.',
-  art: 'load.webp', spot: '80% 60%', spotUp: '98% 50%',   // the river from Brooklyn at 20:28, High; made by Light with tests/fly.html (x 2000, y 5, z 5650, yaw -83, pitch 11, fov 54)
-  tiny: 'data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwAwCdASoYAA8APrVInkmnJCKhMAgA4BaJYwCsACDgtByAWFpX8DE4AP6xZlpu7wgvHLaSDeCeaYkclmbtkhuR8C8kLxkJ387XNc83IlozXuYQPRV49MVquiciQo+EZqD1C0woVH4pBZxX+YB1oE1S8nmSv68WC9WgyumCEQu5Mfb3FgVTqSgphsokdYCUABTz2gzVEZW3AAAA',
+  // New York at 20:28, High; made by Light with tests/fly.html: the river from Brooklyn (x 2000, y 5, z 5650, yaw -83, pitch 11, fov 54); on an upright screen the bridge's walk (x 1803, y 38, z 5445.7, yaw 283, pitch 11, fov 66)
+  art: innerHeight > innerWidth ? 'load-up.webp' : 'load.webp', spot: '80% 60%', spotUp: '50% 35%',
+  tiny: 'data:image/webp;base64,' + (innerHeight > innerWidth ? 'UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoUABgAPxF+s1QsKCQjKAqpgCIJZQAAHCTGrfptX5w/eX5wAADXMrl8mYdIiF6QhywkCGnHirLGzBvy319TrvUPt0u/L2s/YcH9W2vGAYcu6ShrQTGT/hEnSgAMNgsx4d8gboSgaSrheCBd8AA=' : 'UklGRnQAAABXRUJQVlA4IGgAAABQBACdASoYAA4APxFysFAsJqSisAgBgCIJYwC7ACErJ9dcPmD7I9zaberAAP5ZiexkZZduTlWJkA/dSkv+xqGV4nsN5Y70CGjtyWpT/TRv+dQJiCKQTcyoCwgeaelC7y9WIDZFbGmAAA=='),
   kb: 11200,   // what is fetched before the streets are laid, the same for every quality (measured with tools/screens/load.js)
   say: 'Fetching the city', steps: 2,
   keys: (function () {   // the player's own keys (Controls keeps the changed ones in slickwater:settings)
@@ -152,10 +153,17 @@ if (!window.SW_LOCKED) LoadScreen.open({
   <h2>Paused</h2><div id="pObj" data-noi18n></div><div id="pHint" data-noi18n></div>
   <div class="menu">
     <button class="btn primary" id="pResume">Resume</button><button class="btn" id="pRestart">Restart from checkpoint</button><button class="btn" id="pLeave">Leave the job</button>
-    <button class="btn" id="pMap">Map</button><button class="btn" id="pClothes" hidden>Clothes</button><button class="btn" id="pCars" hidden>Your cars</button><button class="btn" id="pShop" hidden>Shop</button>
+    <button class="btn" id="pMap">Map</button><button class="btn" id="pPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4zM15.500 13.200a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0z"/></svg><span>Take a photo</span></button><button class="btn" id="pClothes" hidden>Clothes</button><button class="btn" id="pCars" hidden>Your cars</button><button class="btn" id="pShop" hidden>Shop</button>
     <button class="btn" id="pSettings">Settings</button><button class="btn" id="pControls">Controls</button><button class="btn" id="pQuit">Quit to title</button>
   </div>
 </div></div>
+
+<div class="screen" id="photo" hidden><div id="phPic"></div>
+  <div id="phWalk" aria-hidden="true"><i></i></div><div id="phHigh"><button class="btn" id="phUp" aria-label="Up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button class="btn" id="phDown" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+  <p id="phSaid" data-noi18n role="status"></p><p id="phHelp" data-noi18n></p>
+  <div id="phBar"><label class="set"><span>Time of day</span><b id="phClock" data-noi18n></b><input type="range" id="phTime" min="0" max="24" step="0.05"></label><label class="set"><span>Zoom</span><b id="phLens" data-noi18n></b><input type="range" id="phZoom" min="0" max="100" step="1"></label>
+    <div class="row"><button class="btn primary" id="phSave">Save picture</button><button class="btn" id="photoDone">Done</button></div></div>
+</div>
 
 <div class="screen dress" id="wardrobe" hidden><div class="sheet">
   <p id="wearWho" data-noi18n></p><h2>Clothes</h2><div id="wearRows" class="wrows" data-noi18n></div>

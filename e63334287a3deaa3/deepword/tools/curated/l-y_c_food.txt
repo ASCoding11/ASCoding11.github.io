@@ -1,0 +1,33 @@
+list: y_c_food
+# Name a made-up food, drink or candy from a movie, show, book or game
+
+[said]
+Krabby Patty
+Butterbeer
+Everlasting Gobstopper
+--- 3
+Scooby Snack
+Chocolate Frog
+Every Flavour Beans
+Wonka Bar
+Green Eggs and Ham
+Super Mushroom
+Poké Puff
+--- 10
+Lembas
+Rare Candy
+Golden Apple
+Pumpkin juice
+Honeydukes candy
+Fizzy Lifting Drinks
+Good Burger
+Slurm
+poisoned apple
+Chug Jug
+Big Kahuna Burger
+
+[gem]
+Three-Course Dinner Chewing Gum
+Snozzberries
+Kelp Shake
+Ghostbusters' Stay Puft Marshmallows

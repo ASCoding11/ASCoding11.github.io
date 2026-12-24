@@ -1,0 +1,39 @@
+list: y_sp_british
+# Name a sport that was invented in Britain or Ireland
+
+[said]
+soccer
+cricket
+rugby
+--- 3
+tennis
+golf
+badminton
+table tennis
+rounders
+darts
+netball
+--- 10
+snooker
+squash
+croquet
+boxing
+field hockey
+rowing
+polo
+hurling
+gaelic football
+bowls
+curling
+cheese rolling
+rugby league
+rugby sevens
+water polo
+fives
+
+[gem]
+shinty
+tiddlywinks
+camogie
+stoolball
+bog snorkelling

@@ -1,0 +1,43 @@
+list: y_sp_nbaforward
+# Name a basketball player who is, or was, a forward
+
+[said]
+LeBron James
+Kevin Durant
+Giannis Antetokounmpo
+--- 3
+Larry Bird
+Kawhi Leonard
+Jayson Tatum
+Charles Barkley
+Tim Duncan
+Scottie Pippen
+Dennis Rodman
+--- 10
+Jimmy Butler
+Carmelo Anthony
+Dirk Nowitzki
+Draymond Green
+Paul George
+Kevin Garnett
+Zion Williamson
+Pascal Siakam
+Jaylen Brown
+Brandon Ingram
+Paolo Banchero
+Julius Erving
+Cooper Flagg
+Kevin Love
+Blake Griffin
+Julius Randle
+Chris Bosh
+Pau Gasol
+Dominique Wilkins
+
+[gem]
+Elgin Baylor
+Bernard King
+Shawn Kemp
+Toni Kukoc
+Robert Horry
+Bob Pettit

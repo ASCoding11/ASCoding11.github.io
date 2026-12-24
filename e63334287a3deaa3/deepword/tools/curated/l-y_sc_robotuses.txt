@@ -1,0 +1,47 @@
+list: y_sc_robotuses
+# Name something a robot can do
+
+[said]
+clean
+talk
+dance
+--- 3
+walk
+build cars
+cook
+work in a factory
+fight
+play music
+do math
+--- 10
+lift heavy things
+play chess
+do homework
+answer questions
+surgery
+explore Mars
+deliver food
+deliver packages
+drive
+mow the lawn
+clean floors
+run
+play soccer
+serve food
+help people
+sort things
+weld
+write
+take over the world
+draw
+--- 30
+
+[gem]
+milk cows
+defuse a bomb
+solve a Rubik's Cube
+explore the ocean
+flip burgers
+pick strawberries
+clean windows
+feed a cat

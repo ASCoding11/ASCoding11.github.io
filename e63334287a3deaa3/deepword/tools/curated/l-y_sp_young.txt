@@ -1,0 +1,47 @@
+list: y_sp_young
+# Name an athlete born in the 2000s
+
+[said]
+Coco Gauff
+Victor Wembanyama
+Jude Bellingham
+--- 3
+Lamine Yamal
+Caitlin Clark
+Suni Lee
+Anthony Edwards
+Carlos Alcaraz
+Erling Haaland
+LaMelo Ball
+--- 10
+Chloe Kim
+Bukayo Saka
+Paolo Banchero
+Livvy Dunne
+Angel Reese
+Gavi
+Pedri
+Jamal Musiala
+Connor Bedard
+Emma Raducanu
+Bronny James
+Chet Holmgren
+Vinícius Júnior
+Phil Foden
+Cole Palmer
+Eileen Gu
+Trinity Rodman
+Cooper Flagg
+Léon Marchand
+Jannik Sinner
+--- 30
+
+[gem]
+Summer McIntosh
+Gout Gout
+Luke Littler
+Quincy Wilson
+Endrick
+Gukesh Dommaraju
+Ilia Malinin
+Jackson Merrill

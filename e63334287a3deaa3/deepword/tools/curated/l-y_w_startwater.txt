@@ -1,0 +1,47 @@
+list: y_w_startwater
+# Name a word or phrase that starts with WATER (like WATERFALL)
+
+[said]
+Watermelon
+Waterfall
+Water bottle
+--- 3
+Water park
+Water slide
+Waterproof
+Water balloon
+Water gun
+Water fountain
+Water polo
+--- 10
+Watercolor
+Waterski
+Water ice
+Water cooler
+Water jug
+Water cup
+Water cycle
+Waterboy
+Water bed
+Water buffalo
+Water tower
+Watering can
+Water filter
+Water lily
+Water pipe
+Water heater
+Water bear
+Waterlogged
+Watery
+Water snake
+--- 30
+
+[gem]
+Watershed
+Watercress
+Water moccasin
+Water chestnut
+Waterwheel
+Waterloo
+Water strider
+Watermark

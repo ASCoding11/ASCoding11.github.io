@@ -1,0 +1,46 @@
+list: y_burgerkind
+# Name a kind of burger
+
+[said]
+cheeseburger
+hamburger
+veggie burger
+--- 3
+chicken burger
+bacon cheeseburger
+big mac
+turkey burger
+whopper
+double cheeseburger
+quarter pounder
+--- 10
+slider
+smash burger
+impossible burger
+fish burger
+black bean burger
+mushroom swiss burger
+bbq burger
+beyond burger
+double double
+baconator
+mcdouble
+vegan burger
+beef burger
+bison burger
+shackburger
+junior bacon cheeseburger
+triple cheeseburger
+elk burger
+egg burger
+kobe burger
+--- 30
+
+[gem]
+juicy lucy
+patty melt
+onion burger
+ramen burger
+slugburger
+teriyaki burger
+steamed cheeseburger

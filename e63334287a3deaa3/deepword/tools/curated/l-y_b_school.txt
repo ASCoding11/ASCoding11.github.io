@@ -1,0 +1,43 @@
+list: y_b_school
+# Name a book that is about school, friends or growing up
+
+[said]
+Diary of a Wimpy Kid
+Wonder
+Harry Potter
+--- 3
+Dork Diaries
+Matilda
+Junie B. Jones
+The Baby-Sitters Club
+Smile
+Big Nate
+Sideways Stories from Wayside School
+--- 10
+Frindle
+The Outsiders
+New Kid
+Tales of a Fourth Grade Nothing
+Judy Moody
+Drama
+Ramona Quimby, Age 8
+Because of Winn-Dixie
+Bridge to Terabithia
+Captain Underpants
+Little Women
+Middle School: The Worst Years of My Life
+My Weird School
+Restart
+Anne of Green Gables
+Guts
+Ivy + Bean
+The Kissing Hand
+Fudge
+
+[gem]
+Chrysanthemum
+Freckle Juice
+A Little Princess
+There's a Boy in the Girls' Bathroom
+Out of My Mind
+Miss Nelson Is Missing!

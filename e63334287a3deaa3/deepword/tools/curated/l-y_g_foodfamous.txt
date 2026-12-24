@@ -1,0 +1,46 @@
+list: y_g_foodfamous
+# Name a city, region or country that is famous for a food
+
+[said]
+Italy
+Naples
+New Orleans
+--- 3
+Chicago
+New York
+Philadelphia
+Mexico
+Japan
+Buffalo
+France
+--- 10
+Belgium
+Texas
+Paris
+Maine
+Switzerland
+China
+Kansas City
+Memphis
+India
+Tokyo
+Idaho
+Georgia
+Wisconsin
+Boston
+Maryland
+Greece
+Hershey
+Germany
+Bologna
+Louisiana
+--- 30
+
+[gem]
+Parma
+Kobe
+Roquefort
+Bakewell
+Melton Mowbray
+Gilroy
+Modena

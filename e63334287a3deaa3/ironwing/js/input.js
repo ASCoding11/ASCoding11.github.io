@@ -25,6 +25,11 @@
   I.pressed = a => stepEdges.has(a);
   I.beginStep = function () { stepEdges = edges; edges = new Set(); };
   I.sim = function (a, on) { if (on && !I.held(a)) edges.add(a); if (on) sim.add(a); else sim.delete(a); };
+  /* Mouse movement that belongs to the film, the orders or the loading screen can still arrive just after play has begun: the browser
+     hands over what the mouse did during the film in one late event, some time while the pointer is being locked. So nothing counts for ms
+     from now, nor from asking for the lock until it is given or refused (a second and a half at the most, should no answer ever come). */
+  let settle = 0, asked = 0;
+  I.settle = function (ms) { settle = Math.max(settle, performance.now() + ms); I.dx = I.dy = I.mdx = I.mdy = 0; };
   I.clear = function () { down.clear(); sim.clear(); edges.clear(); stepEdges.clear(); I.dx = I.dy = 0; };
   /* a key that has just done something outside play (the second Space that skips a film) is ignored until it is let go,
      so that holding it a moment too long does not also fire the guns */
@@ -49,12 +54,14 @@
   addEventListener('mousemove', e => {
     if (!IW.playing || !IW.playing() || IW.touch) return;
     if (!I.locked && e.target !== view() && e.target !== IW.$('hudc')) return;
+    const now = performance.now(); if (now < settle || asked && now - asked < 1500) return;
     I.dx += e.movementX || 0; I.dy += e.movementY || 0;
   });
-  I.requestLock = function () { const v = view(); try { const r = v.requestPointerLock && v.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (e) {} };
+  I.requestLock = function () { const v = view(); if (!v.requestPointerLock) return; asked = I.locked ? 0 : performance.now(); try { const r = v.requestPointerLock(); if (r && r.catch) r.catch(() => { asked = 0; }); } catch (e) { asked = 0; } };
+  document.addEventListener('pointerlockerror', () => { asked = 0; });
   I.unlock = function () { try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) {} };
   document.addEventListener('pointerlockchange', () => {
-    const was = I.locked; I.locked = document.pointerLockElement === view();
+    asked = 0; const was = I.locked; I.locked = document.pointerLockElement === view(); if (I.locked) I.settle(60);
     view().style.cursor = I.locked ? 'none' : (IW.playing && IW.playing() ? 'none' : '');
     if (was && !I.locked) IW.emit('lostlock');
   });

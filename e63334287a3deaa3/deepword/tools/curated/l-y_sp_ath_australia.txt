@@ -1,0 +1,45 @@
+list: y_sp_ath_australia
+# Name an athlete from Australia
+
+[said]
+Sam Kerr
+Ian Thorpe
+Ben Simmons
+--- 3
+Ash Barty
+Oscar Piastri
+Daniel Ricciardo
+Cathy Freeman
+Don Bradman
+Shane Warne
+Lleyton Hewitt
+--- 10
+Joe Ingles
+Patty Mills
+Steve Smith
+Rod Laver
+Raygun
+Ariarne Titmus
+Kyle Chalmers
+Alex de Minaur
+Mick Fanning
+Tim Cahill
+David Warner
+Greg Norman
+Pat Cummins
+Andrew Bogut
+Emma McKeon
+Mark Webber
+Luc Longley
+Gout Gout
+Matthew Dellavedova
+
+[gem]
+Steven Bradbury
+Evonne Goolagong
+Dawn Fraser
+Lauren Jackson
+Cadel Evans
+Jordan Mailata
+Kaylee McKeown
+Jessica Fox

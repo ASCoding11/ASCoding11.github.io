@@ -1,0 +1,47 @@
+list: y_sc_beeps
+# Name something that beeps
+
+[said]
+microwave
+car
+alarm clock
+--- 3
+phone
+smoke detector
+truck backing up
+timer
+watch
+computer
+oven
+--- 10
+washing machine
+robot
+heart monitor
+dryer
+cash register
+metal detector
+refrigerator
+bus
+Road Runner
+doorbell
+dishwasher
+seat belt
+elevator
+answering machine
+thermometer
+pager
+video game
+crosswalk
+stopwatch
+toaster
+--- 30
+
+[gem]
+forklift
+swear word on TV
+carbon monoxide detector
+hearing test
+treadmill
+parking sensor
+Operation
+hospital IV machine

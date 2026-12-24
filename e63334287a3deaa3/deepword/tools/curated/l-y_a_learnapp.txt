@@ -1,0 +1,45 @@
+list: y_a_learnapp
+# Name an app or website people use to learn, make or create something
+
+[said]
+Duolingo
+YouTube
+Canva
+--- 3
+Google Docs
+Khan Academy
+Scratch
+Kahoot!
+Quizlet
+Google
+Wikipedia
+--- 10
+Procreate
+CapCut
+Photoshop
+Microsoft Word
+ChatGPT
+Google Slides
+PowerPoint
+ABCmouse
+Prodigy
+iMovie
+Pinterest
+Blooket
+Epic!
+IXL
+Tinkercad
+Roblox Studio
+GarageBand
+Grammarly
+Google Classroom
+Starfall
+--- 30
+
+[gem]
+Tynker
+Rosetta Stone
+Stellarium
+BrainPOP
+GeoGuessr
+MIT App Inventor

@@ -1,0 +1,47 @@
+list: y_w_latin
+# Name an English word that came from Latin (like "animal")
+
+[said]
+Animal
+Aquarium
+Alumni
+--- 3
+Circus
+Senator
+Et cetera
+Bonus
+Data
+Video
+Audio
+--- 10
+Agenda
+Virus
+Focus
+Dictionary
+Doctor
+Library
+Cancer
+Family
+Language
+Census
+Exit
+Century
+Legion
+Emperor
+Empire
+January
+August
+Vacuum
+Manual
+Portal
+--- 30
+
+[gem]
+Alibi
+Alias
+Placebo
+Veto
+Quorum
+Ultimatum
+Terrarium
+Propaganda

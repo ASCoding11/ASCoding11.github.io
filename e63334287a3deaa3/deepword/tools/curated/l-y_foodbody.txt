@@ -1,0 +1,47 @@
+list: y_foodbody
+# Name a food with a body part in its name
+
+[said]
+chicken fingers
+kidney beans
+elbow macaroni
+--- 3
+ribs
+chicken wings
+chicken breast
+chicken leg
+black-eyed peas
+chicken thigh
+lady fingers
+--- 10
+elephant ear
+fish head
+candy lips
+artichoke heart
+ribeye
+head of lettuce
+ear of corn
+eyeballs
+potato skins
+angel hair
+candy hearts
+frog legs
+pigs feet
+hand pie
+crab legs
+pork belly
+turkey leg
+pork shoulder
+beef tongue
+bone broth
+--- 30
+
+[gem]
+hearts of palm
+oxtail
+ham hock
+thumbprint cookies
+pig ears
+lamb shank
+cauliflower head
+tete de moine

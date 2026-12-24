@@ -1,0 +1,47 @@
+list: y_sp_skateword
+# Name an ice skating or figure skating word
+
+[said]
+skates
+ice
+spin
+--- 3
+jump
+rink
+blade
+triple axel
+axel
+twirl
+fall
+--- 10
+glide
+costume
+laces
+music
+routine
+double axel
+judges
+lift
+figure eight
+toe loop
+partner
+zamboni
+score
+landing
+balance
+lutz
+olympics
+turn
+dress
+hockey
+--- 30
+
+[gem]
+salchow
+camel spin
+biellmann spin
+death spiral
+choctaw
+kiss and cry
+flip
+toe pick

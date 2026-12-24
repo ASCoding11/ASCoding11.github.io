@@ -19,7 +19,10 @@
      list price (what a buyer pays and what the collection counts it at); rep is the reputation level a dealer needs
      before it can be bought or stocked; get says how else it is won. Stats are 1..10: top (top speed), acc, hand,
      brake, grip, off (off-road). body names the shape in models.js. starter: can never be sold or lost.
-     forSale false: can't be bought, only earned. */
+     forSale false: can't be bought, only earned.
+     own, pad: the FIRST one you get of a dear car costs own, about ten minutes of income at the time its building (pad) stands and it
+     comes up for sale; more of the same are trade stock at price. late: a collector's car, one for each big building from the tower
+     on: no wreck, no stock, nothing a customer drives up in. Every different car you own adds D.CAR_BONUS to all income. */
   D.CARS = [
     { id: 'kettle', name: 'Kettle', cat: 'Old hatchback', tier: 1, rar: 0, price: 800, rep: 1, body: 'hatch', top: 3, acc: 3, hand: 4, brake: 3, grip: 4, off: 3, col: '#f2a03d', starter: true, forSale: false, get: 'Your first car' },
     { id: 'sprig', name: 'Sprig', cat: 'Compact', tier: 1, rar: 0, price: 3000, rep: 1, body: 'compact', top: 4, acc: 4, hand: 6, brake: 4, grip: 5, off: 3, col: '#3ecbff' },
@@ -30,12 +33,20 @@
     { id: 'vela', name: 'Vela', cat: 'Sports coupe', tier: 3, rar: 2, price: 60000, rep: 3, body: 'coupe', top: 7, acc: 7, hand: 8, brake: 7, grip: 7, off: 2, col: '#ff3d5e' },
     { id: 'brawler', name: 'Brawler', cat: 'Muscle car', tier: 3, rar: 2, price: 90000, rep: 4, body: 'muscle', top: 8, acc: 8, hand: 5, brake: 5, grip: 5, off: 2, col: '#6a2dd6', get: 'Gold on the Town Sprint' },
     { id: 'mudlark', name: 'Mudlark', cat: 'Off-roader', tier: 3, rar: 2, price: 120000, rep: 4, body: 'offroad', top: 6, acc: 6, hand: 5, brake: 6, grip: 8, off: 10, col: '#ff9a2e' },
-    { id: 'regent', name: 'Regent', cat: 'Executive sedan', tier: 4, rar: 3, price: 250000, rep: 5, body: 'exec', top: 7, acc: 6, hand: 6, brake: 7, grip: 7, off: 3, col: '#2346c8' },
-    { id: 'sovereign', name: 'Sovereign', cat: 'Grand tourer', tier: 4, rar: 3, price: 450000, rep: 6, body: 'gt', top: 8, acc: 7, hand: 7, brake: 8, grip: 7, off: 2, col: '#d61f5a' },
-    { id: 'halcyon', name: 'Halcyon', cat: 'Convertible', tier: 4, rar: 3, price: 700000, rep: 6, body: 'convertible', top: 8, acc: 8, hand: 8, brake: 7, grip: 7, off: 2, col: '#fff4e0', get: 'Gold on the Ridge Circuit' },
-    { id: 'vortexa', name: 'Vortexa', cat: 'Supercar', tier: 5, rar: 4, price: 2500000, rep: 7, body: 'super', top: 9, acc: 9, hand: 9, brake: 9, grip: 9, off: 1, col: '#ff7a1a' },
-    { id: 'apex', name: 'Apex Nova', cat: 'Hypercar', tier: 6, rar: 5, price: 12000000, rep: 9, body: 'hyper', top: 10, acc: 10, hand: 9, brake: 10, grip: 10, off: 1, col: '#f0f6ff' },
+    { id: 'regent', name: 'Regent', cat: 'Executive sedan', tier: 4, rar: 3, price: 250000, own: 6e6, pad: 'glass', rep: 5, body: 'exec', top: 7, acc: 6, hand: 6, brake: 7, grip: 7, off: 3, col: '#2346c8' },
+    { id: 'sovereign', name: 'Sovereign', cat: 'Grand tourer', tier: 4, rar: 3, price: 450000, own: 60e6, pad: 'coast', rep: 6, body: 'gt', top: 8, acc: 7, hand: 7, brake: 8, grip: 7, off: 2, col: '#d61f5a' },
+    { id: 'halcyon', name: 'Halcyon', cat: 'Convertible', tier: 4, rar: 3, price: 700000, own: 150e6, pad: 'track', rep: 6, body: 'convertible', top: 8, acc: 8, hand: 8, brake: 7, grip: 7, off: 2, col: '#fff4e0', get: 'Gold on the Ridge Circuit' },
+    { id: 'vortexa', name: 'Vortexa', cat: 'Supercar', tier: 5, rar: 4, price: 2500000, own: 800e6, pad: 'hq', rep: 7, body: 'super', top: 9, acc: 9, hand: 9, brake: 9, grip: 9, off: 1, col: '#ff7a1a' },
+    { id: 'apex', name: 'Apex Nova', cat: 'Hypercar', tier: 6, rar: 5, price: 12000000, own: 2.5e9, pad: 'hypershow', rep: 8, body: 'hyper', top: 10, acc: 10, hand: 9, brake: 10, grip: 10, off: 1, col: '#f0f6ff' },
     { id: 'aurora', name: 'Aurora Zero', cat: 'Experimental', tier: 7, rar: 6, price: 40000000, rep: 10, body: 'concept', top: 10, acc: 10, hand: 10, brake: 10, grip: 10, off: 2, col: '#7ff3ff', forSale: false, get: 'Own 12 different cars and found a company once' },
+    { id: 'duchess', name: 'Duchess', cat: 'Vintage tourer', tier: 4, rar: 3, price: 9e6, own: 10e9, pad: 'tower', late: true, rep: 1, body: 'duchess', top: 6, acc: 5, hand: 5, brake: 5, grip: 6, off: 3, col: '#7b1e3b' },
+    { id: 'longfellow', name: 'Longfellow', cat: 'Limousine', tier: 4, rar: 4, price: 12e6, own: 25e9, pad: 'estate', late: true, rep: 1, body: 'limo', top: 7, acc: 5, hand: 3, brake: 6, grip: 7, off: 2, col: '#f4f1ea', skip: ['spoiler'] },
+    { id: 'barnacle', name: 'Barnacle', cat: 'Boat car', tier: 5, rar: 4, price: 16e6, own: 200e9, pad: 'marina', late: true, rep: 1, body: 'boatcar', top: 6, acc: 6, hand: 6, brake: 5, grip: 6, off: 7, col: '#19b5c9', skip: ['spoiler', 'stripe'] },
+    { id: 'thunderfoot', name: 'Thunderfoot', cat: 'Monster truck', tier: 5, rar: 5, price: 20e6, own: 1e12, pad: 'valley', late: true, rep: 1, body: 'monster', top: 6, acc: 8, hand: 5, brake: 6, grip: 9, off: 10, col: '#8bd21f', skip: ['spoiler'] },
+    { id: 'firebrand', name: 'Firebrand', cat: 'Hot rod', tier: 6, rar: 5, price: 24e6, own: 10e12, pad: 'studio', late: true, rep: 1, body: 'hotrod', top: 9, acc: 10, hand: 6, brake: 7, grip: 7, off: 2, col: '#e8281e', skip: ['spoiler', 'stripe'] },
+    { id: 'comet', name: 'Comet', cat: 'Rocket car', tier: 7, rar: 6, price: 30e6, own: 70e12, pad: 'plant', late: true, rep: 1, body: 'rocket', top: 10, acc: 10, hand: 6, brake: 9, grip: 8, off: 1, col: '#ff5a1f', skip: ['spoiler'] },
+    { id: 'slipstream', name: 'Slipstream', cat: 'Racing car', tier: 7, rar: 6, price: 36e6, own: 500e12, pad: 'tunnel', late: true, rep: 1, body: 'racer', top: 10, acc: 10, hand: 10, brake: 10, grip: 10, off: 1, col: '#2456e8', skip: ['spoiler', 'stripe', 'tint', 'finish'] },
+    { id: 'goldkettle', name: 'Golden Kettle', cat: 'Your first car, in gold', tier: 7, rar: 6, price: 50e6, own: 8e15, pad: 'museum', late: true, rep: 1, body: 'goldhatch', top: 10, acc: 10, hand: 9, brake: 9, grip: 9, off: 5, col: '#ffbf1f', skip: ['finish'] },
     // The barn finds (js/barn.js): rebuilt by hand, never bought. They count as cars of the collection; skip: looks the Studio doesn't offer.
     { id: 'wren', name: 'Wren', cat: 'Bubble car', tier: 2, rar: 1, price: 30000, rep: 1, body: 'wren', top: 4, acc: 5, hand: 9, brake: 6, grip: 6, off: 3, col: '#22c7b8', forSale: false, barn: 1, skip: ['stripe', 'spoiler'], get: 'Bring it back in the old barn' },
     { id: 'magpie', name: 'Magpie', cat: 'Farm pickup', tier: 3, rar: 2, price: 110000, rep: 1, body: 'magpie', top: 5, acc: 6, hand: 5, brake: 5, grip: 7, off: 9, col: '#3f7fd0', forSale: false, barn: 1, skip: ['stripe', 'spoiler'], get: 'Bring it back in the old barn' },
@@ -46,6 +57,15 @@
     // The Founder's Car: only while the `car` perk is on (core.setPerks); never sold, never counted in the book.
     { id: 'founder', name: 'Founder 01', cat: 'Founder edition', tier: 6, rar: 6, price: 0, rep: 1, body: 'founder', top: 9, acc: 10, hand: 9, brake: 9, grip: 9, off: 4, col: '#ffc828', forSale: false, perk: true, get: 'Founder perk' }
   ];
+
+  // Every different car you own after the Kettle: this much on everything the business earns, for good (core.carMult), new companies too.
+  D.CAR_BONUS = 0.05;
+  D.CAR_MIN = 4;   // the first of a dear car costs its `own`, or this many minutes of what the shop earns when its building opens, if that is more (S.carP; boosts and passes not counted)
+  /* What a car sells for: its price times core.saleMult, or if that is more a share of what the shop earns: secs[tier] seconds of it, so a
+     full lot stays about a fifth of the income however big the business is (dearer cars find buyers more rarely). cost: what the dealer asks for
+     stock and wrecks grows with it: their list price is at least this share of that. hand: that many
+     times more for a car you restored yourself from the first stage to the last (your time, not a restorer's). */
+  D.TRADE = { secs: [0, 0.25, 0.34, 0.5, 0.7, 1.05, 1.6, 2.4], hand: 10, cost: 0.5 };
 
   /* Service jobs. work: seconds of work at speed 1 (the player, before tools); pay before multipliers; rep: rep
      points; need: a pad that must be built; lvl: reputation level. A customer asks for one of the jobs open to the
@@ -70,7 +90,8 @@
   /* Purchase pads, in the order they appear. stage: which of the six looks it belongs to; need: pads built first;
      lvl: reputation level needed; cost; what it does (effects read by core.js); big: asks to confirm before buying.
      district: where it stands (home = Maple Street, coast = Harbor Row). old, oldNeed: the price and order a company
-     from before the longer game (December 2026) keeps until it founds the next one; the levels are not asked of it. */
+     from before the longer game (December 2026) keeps until it founds the next one; the levels are not asked of it. mid: the same for
+     a company from before the car collection counted (bal 2), price only: what a building pays did not change. */
   D.PADS = [
     // Stage 1: the run-down garage
     { id: 'tools', name: 'Tool rack', stage: 1, cost: 15, need: [], desc: 'Work 25% faster. Opens repair jobs.' },
@@ -111,20 +132,20 @@
     { id: 'hypershow', name: 'Hypercar pavilion', stage: 6, cost: 220000000, need: ['coast'], lvl: 8, district: 'coast', desc: 'Four display spots for the most expensive cars. Hypercar buyers.', big: true },
     { id: 'tower', name: 'Car elevator tower', stage: 6, cost: 5e9, old: 1200000000, need: ['hypershow'], lvl: 8, district: 'coast', desc: 'Six more gallery spots in a glass tower.', big: true },
     { id: 'estate', name: 'Cliffside estate', stage: 6, cost: 40e9, old: 6000000000, need: ['tower'], lvl: 8, district: 'coast', desc: 'Your own house above the sea.', big: true },
-    { id: 'marina', name: 'Private marina', stage: 6, cost: 300e9, old: 25000000000, need: ['estate'], lvl: 9, district: 'coast', desc: 'A marina and a yacht. Charter guests pay by the hour.', big: true },
+    { id: 'marina', name: 'Private marina', stage: 6, cost: 450e9, mid: 300e9, old: 25000000000, need: ['estate'], lvl: 9, district: 'coast', desc: 'A marina and a yacht. Charter guests pay by the hour.', big: true },
     // Stage 7: Motor Valley (the long climb: every building here is a division that out-earns everything before it)
-    { id: 'valley', name: 'Open Motor Valley', stage: 7, cost: 2e12, old: 80e9, need: ['marina'], lvl: 9, district: 'valley', desc: 'A new district south of the main road. Its toll road pays from day one.', big: true },
-    { id: 'studio', name: 'Design studio', stage: 7, cost: 20e12, old: 320e9, need: ['valley'], lvl: 9, district: 'valley', desc: 'Sells car designs to other makers.', big: true },
-    { id: 'plant', name: 'Engine plant', stage: 7, cost: 200e12, old: 1.5e12, need: ['studio'], lvl: 10, district: 'valley', desc: 'Builds engines for half the country.', big: true },
-    { id: 'tunnel', name: 'Wind tunnel', stage: 7, cost: 2e15, old: 8e12, need: ['plant'], lvl: 10, district: 'valley', desc: 'Race teams rent it by the minute.', big: true },
-    { id: 'museum', name: 'Motor museum', stage: 7, cost: 40e15, old: 60e12, need: ['tunnel'], lvl: 10, district: 'valley', desc: 'A museum with your name over the door.', big: true },
-    { id: 'giga', name: 'Gigaplant', stage: 7, cost: 4e18, old: 15e15, need: ['museum'], lvl: 10, oldNeed: ['arena'], district: 'valley', desc: 'A car factory the size of a town.', big: true },
-    { id: 'arena', name: 'Grand Arena', stage: 7, cost: 200e18, old: 900e12, need: ['giga'], lvl: 10, oldNeed: ['museum'], district: 'valley', desc: 'The last building, and the biggest show on earth. Opens the Grand Cups.', big: true }
+    { id: 'valley', name: 'Open Motor Valley', stage: 7, cost: 5e12, mid: 2e12, old: 80e9, need: ['marina'], lvl: 9, district: 'valley', desc: 'A new district south of the main road. Its toll road pays from day one.', big: true },
+    { id: 'studio', name: 'Design studio', stage: 7, cost: 70e12, mid: 20e12, old: 320e9, need: ['valley'], lvl: 9, district: 'valley', desc: 'Sells car designs to other makers.', big: true },
+    { id: 'plant', name: 'Engine plant', stage: 7, cost: 1e15, mid: 200e12, old: 1.5e12, need: ['studio'], lvl: 10, district: 'valley', desc: 'Builds engines for half the country.', big: true },
+    { id: 'tunnel', name: 'Wind tunnel', stage: 7, cost: 14e15, mid: 2e15, old: 8e12, need: ['plant'], lvl: 10, district: 'valley', desc: 'Race teams rent it by the minute.', big: true },
+    { id: 'museum', name: 'Motor museum', stage: 7, cost: 360e15, mid: 40e15, old: 60e12, need: ['tunnel'], lvl: 10, district: 'valley', desc: 'A museum with your name over the door.', big: true },
+    { id: 'giga', name: 'Gigaplant', stage: 7, cost: 36e18, mid: 4e18, old: 15e15, need: ['museum'], lvl: 10, oldNeed: ['arena'], district: 'valley', desc: 'A car factory the size of a town.', big: true },
+    { id: 'arena', name: 'Grand Arena', stage: 7, cost: 2800e18, mid: 200e18, old: 900e12, need: ['giga'], lvl: 10, oldNeed: ['museum'], district: 'valley', desc: 'The last building, and the biggest show on earth. Opens the Grand Cups.', big: true }
   ];
 
   /* The Grand Cups: the goal that never runs out. Once the Grand Arena stands, its pad hosts a cup: per more on every job, sale
      and division for good, kept when you found a new company. Each costs g times the last. The arena shows them (world.js). */
-  D.CUP = { id: 'cup', name: 'Grand Cup', stage: 7, need: ['arena'], cost: 400e18, g: 1.4, per: 0.1, big: true, district: 'valley', desc: 'All income +10% for good, even after you found a new company.' };
+  D.CUP = { id: 'cup', name: 'Grand Cup', stage: 7, need: ['arena'], cost: 5600e18, mid: 400e18, g: 1.4, per: 0.1, big: true, district: 'valley', desc: 'All income +10% for good, even after you found a new company.' };
 
   /* Divisions: big buildings that pay by themselves, all day, into the register. A division pays its pad's list price
      every `pay` seconds (from the tower on each is 7 to 100 times dearer than the last and pays back in about twice the time, so it
@@ -134,14 +155,14 @@
     { id: 'hq', name: 'Licensing', pay: 100 },
     { id: 'tower', name: 'Tower tours', pay: 2500, old: 200 },
     { id: 'estate', name: 'Estate events', pay: 4000, old: 300 },
-    { id: 'marina', name: 'Yacht charters', pay: 6000, old: 400 },
-    { id: 'valley', name: 'Valley toll road', pay: 10000, old: 500 },
-    { id: 'studio', name: 'Design studio', pay: 20000, old: 600 },
-    { id: 'plant', name: 'Engine plant', pay: 40000, old: 700 },
-    { id: 'tunnel', name: 'Wind tunnel', pay: 80000, old: 800 },
-    { id: 'museum', name: 'Motor museum', pay: 150000, old: 1000 },
-    { id: 'giga', name: 'Gigaplant', pay: 280000, old: 1500 },
-    { id: 'arena', name: 'Grand Arena', pay: 500000, old: 1200 }
+    { id: 'marina', name: 'Yacht charters', pay: 9000, old: 400 },
+    { id: 'valley', name: 'Valley toll road', pay: 25000, old: 500 },
+    { id: 'studio', name: 'Design studio', pay: 70000, old: 600 },
+    { id: 'plant', name: 'Engine plant', pay: 200000, old: 700 },
+    { id: 'tunnel', name: 'Wind tunnel', pay: 560000, old: 800 },
+    { id: 'museum', name: 'Motor museum', pay: 1.35e6, old: 1000 },
+    { id: 'giga', name: 'Gigaplant', pay: 2.52e6, old: 1500 },
+    { id: 'arena', name: 'Grand Arena', pay: 7e6, old: 1200 }
   ];
   D.KIT_PRICE = 2000000;        // what the parts works gets for one performance kit (before bonuses)
   D.GALLERY_RATE = 0.003;       // a gallery car earns this share of its list price every second
@@ -149,8 +170,11 @@
   D.LEGACY = 0.02;
   D.FOUND_POW = 0.2;            // Founder Points in all = 10 x (everything ever earned / $1M) ^ this
   D.FOUND_OLD = 0.25;           // the same, for one company's earnings, before the longer game (core.js sanitize)
-  D.BAL = 2;                    // the save's balance version: 2 = the longer game of December 2026
+  D.BAL = 3;                    // the save's balance version: 2 = the longer game of December 2026, 3 = the car collection (dearer last buildings that pay the same)
   D.FLOW = 240;                 // seconds the steady income of core.steadyRate is averaged over
+  D.WORTH = 2;                  // the income bonus has to grow this many times before the game calls a new company worth it (core.foundInfo)
+  D.BACK = [15, 25, 30, 30, 30, 35, 45];   // minutes of play until a new company earns as much a second as the last one did: your second company, your third... (measured with the test player founding at x2; the last figure goes for all later ones)
+  D.PLANS = 0.5;                // a building you had in an earlier company costs this share of its price: you keep the plans (S.plans)
   D.FOUND_MIN = 10;             // fewest Founder Points a founding can give ($1M earned)
 
   /* Helpers. Every one is bought: the first of most is a pad on the lot (hire: in D.PADS), the rest are hired in the
@@ -220,6 +244,7 @@
     { id: 'inspect', name: 'Final inspection', work: 0.15, parts: 0 }
   ];
   D.WRECK_PRICE = 0.3;      // a wreck costs 30% of list
+  D.WRECK_HOLD = 180;       // seconds the restorers leave a wreck alone that you bought yourself for a job of today
   D.STOCK_PRICE = 0.86;     // a dealer buys new stock at 86% of list
   D.RESTORE_WORK = function (car) { return 40 + 14 * car.tier * car.tier; };   // seconds at speed 1
 
@@ -227,7 +252,7 @@
      car's list price, at least min dollars. */
   D.PAINTS = ['#ff3d5e', '#ff7a1a', '#ffd21f', '#2fd17a', '#1fc8ff', '#3d5eff', '#9a4dff', '#fff4e0', '#b8c2d0', '#2b2f4a', '#14161f', '#ffc828'];
   D.CUSTOM = {
-    paint: { name: 'Paint colour', kind: 'look', cost: 0.02, min: 40 },
+    paint: { name: 'Paint color', kind: 'look', cost: 0.02, min: 40 },
     finish: { name: 'Finish', kind: 'look', cost: 0.03, min: 60, opts: ['Gloss', 'Metallic', 'Matte', 'Pearl'] },
     wheels: { name: 'Wheels', kind: 'look', cost: 0.03, min: 60, opts: ['Steel', 'Five spoke', 'Mesh', 'Turbine', 'Deep dish', 'Aero disc'] },
     tint: { name: 'Window tint', kind: 'look', cost: 0.01, min: 30, opts: ['None', 'Light', 'Dark'] },
@@ -238,12 +263,14 @@
     tires: { name: 'Tires', kind: 'perf', cost: 0.08, min: 200, max: 3, desc: '+8% grip and handling per level' }
   };
 
-  /* The old barn (js/barn.js): need: the pad that opens it, for good; first: crates of parts there on the day; every: until how many
-     have come, the hours to the next; per: income for good from every job done; seats: seat colors; at: where it stands (world.js).
+  /* The old barn (js/barn.js): need: the pad that opens it, for good (the first minutes of a second visit); first: crates of parts
+     there on the day; every: until how many have come, the hours to the next (four or five a day, so it lasts nearly two weeks and
+     leaves time for the town); per: income for good from every job done; prize: a finished car also pays this many seconds of what
+     the business earns, least at least; seats: seat colors; at: where it stands (world.js).
      WRECKS: the cars in the order they come, and their jobs: [kind, bits]. The bits of engine, bed and wheels are the parts
      wrecks.js draws for that car (and one more to start the engine), those of clear its junk and then the six sides to hose down, those of rust,
      paint (primer, then color) and shine the sides, those of dents the dents, and those of the seat its seams and then six buttons. */
-  D.BARN = { need: 'marina', first: 3, every: [[30, 3.5], [41, 10]], per: 0.01, seats: ['#8a3b22', '#f3e7cf', '#c22f3d', '#1f5f8f', '#2b2f3a', '#e8a63a'], at: [-87, -22] };
+  D.BARN = { need: 'resto', first: 3, every: [[30, 5], [41, 10]], per: 0.01, prize: 120, least: 5000, seats: ['#8a3b22', '#f3e7cf', '#c22f3d', '#1f5f8f', '#2b2f3a', '#e8a63a'], at: [-87, -22] };
   D.WRECKS = [
     { id: 'wren', jobs: [['clear', 15], ['rust', 6], ['engine', 8], ['paint', 12], ['wheels', 8]] },
     { id: 'magpie', jobs: [['clear', 16], ['dents', 8], ['rust', 6], ['engine', 9], ['paint', 12], ['bed', 7], ['wheels', 8]] },
@@ -268,6 +295,7 @@
   D.CON_GROUP = { serve: 'garage', restore: 'trade', sell: 'trade', custom: 'trade', race: 'side', raceTime: 'side', own: 'side', display: 'side' };
   D.CON_PAY = { garage: 0.15, trade: 0.3, side: 0.3 };
   D.CON_REST = 300;
+  D.CON_SERVE = 0.6;        // a customer-car contract asks for at least this share of the cars its `mins` bring in, so a busy shop does not finish it in seconds
   D.CONTRACTS = [
     { id: 'serve5', kind: 'serve', goal: 5, text: 'Service {n} customer cars', mins: 2, rep: 8, lvl: 1 },
     { id: 'serve20', kind: 'serve', goal: 20, text: 'Service {n} customer cars', mins: 5, rep: 25, lvl: 2 },
@@ -300,8 +328,9 @@
   ];
 
   /* Objectives: a checklist, one at a time (the HUD shows it with the next two). Checked by core.js (OBJ there);
-     cash is the reward, paid the moment it is ticked. The early ones come every few seconds on purpose. The save holds
+     cash is the reward, paid the moment it is ticked (core.objCash: from D.OBJ_FROM on never less than D.OBJ_SECS seconds of what the shop earns). The early ones come every few seconds on purpose. The save holds
      the place in this list (S.obj), so moving one needs a step in core.js sanitize (S.objV says which order it counts in). */
+  D.OBJ_SECS = 10; D.OBJ_FROM = 'contract';   // (the goals before that one pay their own figure: the first quarter of an hour is tuned to it)
   D.OBJECTIVES = [
     { id: 'serve1', text: 'Fix your first car (hold E at the bay)', touch: 'Fix your first car (hold USE at the bay)', cash: 10 },
     { id: 'tools', text: 'Buy the tool rack (step on its pad)', cash: 15 },
@@ -310,6 +339,7 @@
     { id: 'collect', text: 'Collect the coins in the cash register', cash: 30 },
     { id: 'serve10', text: 'Fix 10 cars', cash: 60 },
     { id: 'lift', text: 'Install the vehicle lift', cash: 60 },
+    { id: 'upgrade', text: 'Buy your first upgrade: Shop tools, in Business', cash: 40 },
     { id: 'combo', text: 'Fix 3 cars in a row yourself', cash: 40 },
     { id: 'sign', text: 'Give the garage fresh paint and a sign', cash: 140 },
     { id: 'cashier', text: 'Hire a cashier to empty the register', cash: 120 },
@@ -318,29 +348,29 @@
     { id: 'parking', text: 'Build the customer parking', cash: 200 },
     { id: 'wake', text: 'Wake a slacking helper (walk up to them)', cash: 150 },
     { id: 'gift', text: 'Grab a gift box on the lot', cash: 150 },
-    { id: 'sprint', text: 'Finish the Town Sprint (drive to the start arch)', cash: 300 },
+    { id: 'sprint', opt: 1, text: 'If you like racing: try the Town Sprint (drive to the start arch)', cash: 300 },
     { id: 'expand', text: 'Build the garage expansion', cash: 400 },
     { id: 'valet', text: 'Hire a valet', cash: 700 },
     { id: 'train', text: 'Train a helper (Staff panel)', cash: 600 },
     { id: 'breakroom', text: 'Build the break room', cash: 1000 },
     { id: 'detailer', text: 'Hire a detailer', cash: 1500 },
     { id: 'lucky', text: 'Serve a lucky customer (the golden car)', cash: 600 },
-    { id: 'contract', text: 'Complete a contract', cash: 800 },
+    { id: 'contract', opt: 1, text: 'Complete a contract', cash: 800 },
     { id: 'resto', text: 'Build the restoration bay', cash: 1500 },
     { id: 'show', text: 'Build the small showroom', cash: 3000 },
     { id: 'restore1', text: 'Restore your first car', cash: 3000 },
     { id: 'sell1', text: 'Sell a car from the showroom', cash: 4000 },
     { id: 'foreman', text: 'Hire a foreman', cash: 5000 },
     { id: 'custom', text: 'Customize a car', cash: 6000 },
-    { id: 'cars3', cars: 3, text: 'Own 3 different cars: win the {c}' },
+    { id: 'cars3', cars: 3, text: 'Own 3 different cars and get the {c} free' },
     { id: 'staff', text: 'Hire a third mechanic (Staff panel)', cash: 500 },
     { id: 'rep5', text: 'Reach reputation level 5', cash: 12000 },
-    { id: 'prestige', text: 'Start a new company when the gold button shows: everything earns more, for good', cash: 0 },
+    { id: 'prestige', text: 'Start a new company when the gold button shows: everything earns more, for good', ready: 'Press the gold button: start a new company, earn {n}x for good', cash: 0 },
     { id: 'glass', text: 'Build the glass luxury showroom', cash: 40000 },
-    { id: 'cars6', cars: 6, text: 'Own 6 different cars: win the {c}' },
+    { id: 'cars6', cars: 6, text: 'Own 6 different cars and get the {c} free' },
     { id: 'coast', text: 'Open Harbor Row', cash: 100000 },
-    { id: 'ridge', text: 'Finish the Ridge Circuit', cash: 150000 },
-    { id: 'cars9', cars: 9, text: 'Own 9 different cars: win the {c}' },
+    { id: 'ridge', opt: 1, text: 'If you like racing: try the Ridge Circuit', cash: 150000 },
+    { id: 'cars9', cars: 9, text: 'Own 9 different cars and get the {c} free' },
     { id: 'hypershow', text: 'Build the hypercar pavilion', cash: 1000000 },
     { id: 'aurora', text: 'Win the Aurora Zero: own 12 different cars', cash: 0 }
   ];
@@ -380,7 +410,7 @@
     { id: 'serve1000', name: 'Factory line', text: 'Service 1,000 cars' },
     { id: 'contracts10', name: 'Deal maker', text: 'Complete 10 contracts' },
     { id: 'b1', name: 'Billionaire', text: 'Earn $1,000,000,000 in total' },
-    { id: 'prestige', name: 'Founder', text: 'Found a new company' },
+    { id: 'prestige', name: 'Founder', text: 'Start a new company' },
     { id: 'mythic', name: 'From the future', text: 'Own the Aurora Zero' }
   ];
 

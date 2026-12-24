@@ -1,0 +1,41 @@
+list: y_c_startp
+# Name a cartoon character whose name starts with P (not counting The)
+
+[said]
+Patrick Star
+Pikachu
+Peppa Pig
+--- 3
+Popeye
+Pluto
+Porky Pig
+Phineas
+Perry the Platypus
+Peter Pan
+Pumbaa
+--- 10
+Po
+Pocahontas
+Pinocchio
+Piglet
+Pink Panther
+Plankton
+Princess Peach
+Pinkie Pie
+Penny
+Powerpuff Girls
+Papa Smurf
+Pete
+Pearl
+Puss in Boots
+Princess Jasmine
+Prince Charming
+Princess Bubblegum
+
+[gem]
+Pebbles Flintstone
+Penfold
+Pinky
+Pongo
+Porkchop
+Penelope Pitstop

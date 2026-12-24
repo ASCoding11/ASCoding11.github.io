@@ -1,0 +1,41 @@
+list: y_film_carrey
+# Name a movie with Jim Carrey, Robin Williams or Eddie Murphy in it
+
+[said]
+How the Grinch Stole Christmas
+Sonic the Hedgehog
+Aladdin
+--- 3
+Mrs. Doubtfire
+Jumanji
+Night at the Museum
+The Mask
+Dumb and Dumber
+Bruce Almighty
+Liar Liar
+--- 10
+Ace Ventura: Pet Detective
+Hook
+Mr. Popper's Penguins
+The Truman Show
+Sonic the Hedgehog 2
+A Series of Unfortunate Events
+Yes Man
+Robots
+Sonic the Hedgehog 3
+Happy Feet
+Flubber
+Horton Hears a Who!
+Batman Forever
+Dead Poets Society
+Popeye
+RV
+A Christmas Carol
+Patch Adams
+
+[gem]
+Jack
+FernGully: The Last Rainforest
+Bicentennial Man
+Toys
+August Rush

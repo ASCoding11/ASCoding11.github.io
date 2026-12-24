@@ -1,0 +1,47 @@
+list: y_a_southamerica
+# Name an animal that lives in South America
+
+[said]
+Llama
+Jaguar
+Sloth
+--- 3
+Capybara
+Monkey
+Parrot
+Anaconda
+Toucan
+Alpaca
+Snake
+--- 10
+Piranha
+Frog
+Penguin
+Tapir
+Anteater
+Condor
+Armadillo
+Puma
+Caiman
+Bear
+Tarantula
+Flamingo
+Dog
+Bird
+Electric eel
+Ocelot
+Boa constrictor
+Crocodile
+Guinea pig
+Chinchilla
+--- 30
+
+[gem]
+Vicuna
+Maned wolf
+Guanaco
+Pudu
+Hoatzin
+Giant otter
+Bush dog
+Coati

@@ -1,0 +1,45 @@
+list: y_film_c
+# Name a movie that starts with the letter C (not counting The)
+
+[said]
+Cars
+Coco
+Cinderella
+--- 3
+Coraline
+Captain America: The First Avenger
+Cloudy with a Chance of Meatballs
+Charlie and the Chocolate Factory
+Captain Marvel
+Cars 2
+Cars 3
+--- 10
+Creed
+Cruella
+Clueless
+Cheaper by the Dozen
+Charlotte's Web
+Camp Rock
+Cast Away
+Chicken Run
+Chicken Little
+Catch Me If You Can
+Casper
+Crazy Rich Asians
+Click
+Corpse Bride
+Cool Runnings
+Cats
+Captain Underpants: The First Epic Movie
+Casablanca
+Christopher Robin
+Coach Carter
+--- 30
+
+[gem]
+Chariots of Fire
+Citizen Kane
+Chitty Chitty Bang Bang
+City of Ember
+Close Encounters of the Third Kind
+Calamity Jane

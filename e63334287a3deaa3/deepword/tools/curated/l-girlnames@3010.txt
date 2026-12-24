@@ -1,0 +1,45 @@
+prompt: 3010 | Name a girl's name that starts with S
+
+[said]
+Sarah
+Sophia
+Sophie
+--- 3
+Samantha
+Savannah
+Stella
+Sadie
+Stephanie
+Sydney
+Sofia
+--- 10
+Scarlett
+Serena
+Summer
+Skylar
+Sally
+Susan
+Sierra
+Shelby
+Sienna
+Sandy
+Selena
+Sabrina
+Shannon
+Sage
+Shelly
+Sandra
+Simone
+Sasha
+Stacy
+
+[gem]
+Saoirse
+Seraphina
+Sylvie
+Siobhan
+Sunniva
+Solange
+
+[add]
+Sunniva

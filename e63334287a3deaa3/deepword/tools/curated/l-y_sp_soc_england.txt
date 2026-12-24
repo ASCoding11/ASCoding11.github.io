@@ -1,0 +1,46 @@
+list: y_sp_soc_england
+# Name a soccer player from England
+
+[said]
+Harry Kane
+David Beckham
+Jude Bellingham
+--- 3
+Wayne Rooney
+Marcus Rashford
+Bukayo Saka
+Phil Foden
+Jack Grealish
+Declan Rice
+Steven Gerrard
+--- 10
+Frank Lampard
+Trent Alexander-Arnold
+Harry Maguire
+Cole Palmer
+Jordan Pickford
+Kyle Walker
+Raheem Sterling
+John Terry
+Jordan Henderson
+Jamie Vardy
+Rio Ferdinand
+Peter Crouch
+Mason Mount
+Jadon Sancho
+John Stones
+Alan Shearer
+Leah Williamson
+Lucy Bronze
+Michael Owen
+Gary Lineker
+--- 30
+
+[gem]
+Bobby Moore
+Geoff Hurst
+Stanley Matthews
+Paul Gascoigne
+Kevin Keegan
+Gordon Banks
+Beth Mead

@@ -1,0 +1,47 @@
+list: y_a_mexico
+# Name an animal that lives in Mexico
+
+[said]
+Axolotl
+Jaguar
+Chihuahua
+--- 3
+Snake
+Coyote
+Donkey
+Eagle
+Monkey
+Iguana
+Scorpion
+--- 10
+Dog
+Armadillo
+Wolf
+Parrot
+Lizard
+Rattlesnake
+Tarantula
+Cow
+Horse
+Bird
+Monarch butterfly
+Bull
+Ocelot
+Chicken
+Turtle
+Crocodile
+Bear
+Puma
+Gila monster
+Howler monkey
+--- 30
+
+[gem]
+Vaquita
+Quetzal
+Volcano rabbit
+Coati
+Mexican redknee tarantula
+Margay
+Cacomistle
+Mexican beaded lizard

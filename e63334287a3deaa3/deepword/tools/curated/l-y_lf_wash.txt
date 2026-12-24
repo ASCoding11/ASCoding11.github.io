@@ -1,0 +1,52 @@
+list: y_lf_wash
+# Name something you wash
+
+[said]
+Hands
+Dishes
+Clothes
+--- 3
+Car
+Face
+Hair
+Body
+Dog
+Fruit
+Windows
+--- 10
+Vegetables
+Feet
+Plates
+Towels
+Sheets
+Apples
+Socks
+Floor
+Cups
+Bathtub
+Blankets
+Shirt
+Pants
+Teeth
+Toilet
+Bike
+Baby
+Jeans
+Truck
+Lettuce
+--- 30
+
+[lure]
+Shoes
+Stuffed animals
+Walls
+Driveway
+Strawberries
+
+[gem]
+Hamster cage
+Retainer
+Paintbrushes
+Dentures
+Money
+Elephant

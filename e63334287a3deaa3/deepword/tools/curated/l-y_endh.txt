@@ -1,0 +1,38 @@
+list: y_endh
+# Name an animal whose name ends in H (but not in "fish")
+
+[said]
+Sloth
+Moth
+Ostrich
+--- 3
+Cheetah
+Leech
+Finch
+Cockroach
+Mammoth
+Woolly mammoth
+Roach
+--- 10
+Thrush
+Perch
+Luna moth
+Goldfinch
+Three-toed sloth
+Hawk moth
+Wood thrush
+Zebra finch
+Purple finch
+House finch
+Atlas moth
+Conch
+
+[gem]
+Ground sloth
+Bullfinch
+Greenfinch
+Tench
+Two-toed sloth
+Hermit thrush
+Whydah
+Nuthatch

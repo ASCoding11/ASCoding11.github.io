@@ -1,0 +1,47 @@
+list: y_sp_bikepart
+# Name a part of a bicycle, or something you can put on one
+
+[said]
+wheels
+seat
+handlebars
+--- 3
+pedals
+chain
+brakes
+tires
+bell
+spokes
+frame
+--- 10
+basket
+gears
+kickstand
+reflector
+lights
+training wheels
+water bottle
+horn
+lock
+helmet
+streamers
+pump
+grips
+bike rack
+phone holder
+child seat
+mud guard
+pegs
+stickers
+license plate
+--- 30
+
+[gem]
+derailleur
+inner tube
+seat post
+crankset
+bottom bracket
+cassette
+saddlebag
+fork

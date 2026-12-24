@@ -1,0 +1,44 @@
+list: y_juicyfood
+# Name a juicy food
+
+[said]
+watermelon
+oranges
+steak
+--- 3
+apples
+peaches
+burger
+pineapple
+strawberries
+grapes
+mango
+--- 10
+chicken
+tomatoes
+pears
+plums
+ribs
+lemon
+gushers
+cherries
+cantaloupe
+cucumber
+berries
+kiwi
+meat
+grapefruit
+lime
+nectarines
+pork chops
+turkey
+clementines
+pomegranate
+--- 30
+
+[gem]
+soup dumplings
+juicy lucy
+lychee
+asian pear
+popping boba

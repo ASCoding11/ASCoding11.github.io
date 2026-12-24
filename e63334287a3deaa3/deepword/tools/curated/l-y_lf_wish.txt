@@ -1,0 +1,57 @@
+list: y_lf_wish
+# Name something people wish for
+
+[said]
+Money
+Love
+Happiness
+--- 3
+Health
+A car
+World peace
+A puppy
+A phone
+To be rich
+Toys
+--- 10
+A house
+More wishes
+Good grades
+Family
+Friends
+A million dollars
+Superpowers
+Food
+To fly
+A boyfriend
+To be famous
+Clothes
+To win the lottery
+Snow
+No homework
+Candy
+A pony
+A baby
+Job
+Success
+--- 30
+
+[lure]
+To be taller
+Good luck
+To live forever
+Summer
+A unicorn
+To lose weight
+A sister
+A yacht
+
+[gem]
+A genie
+To be invisible
+A do-over
+Good hair
+One more day with someone they miss
+To talk to animals
+A white Christmas
+World hunger to end

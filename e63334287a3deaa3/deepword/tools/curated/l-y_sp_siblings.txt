@@ -1,0 +1,47 @@
+list: y_sp_siblings
+# Name a sports star with a brother, sister, parent or child who was also a sports star
+
+[said]
+Serena Williams
+Venus Williams
+Peyton Manning
+--- 3
+Eli Manning
+Travis Kelce
+Jason Kelce
+Stephen Curry
+Seth Curry
+LaMelo Ball
+Lonzo Ball
+--- 10
+Giannis Antetokounmpo
+Thanasis Antetokounmpo
+Bronny James
+JJ Watt
+TJ Watt
+Klay Thompson
+Ken Griffey Jr
+Nick Bosa
+Joey Bosa
+Pau Gasol
+Marc Gasol
+Brook Lopez
+Robin Lopez
+Jack Hughes
+Quinn Hughes
+Luke Hughes
+Eden Hazard
+Thorgan Hazard
+Christian McCaffrey
+Trevon Diggs
+--- 30
+
+[gem]
+Ronde Barber
+Tiki Barber
+Cheryl Miller
+Bret Hart
+Phil Esposito
+Joe DiMaggio
+Vitali Klitschko
+Wladimir Klitschko

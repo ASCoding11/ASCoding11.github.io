@@ -1,0 +1,44 @@
+list: y_diggers
+# Name an animal that digs
+
+[said]
+Mole
+Dog
+Groundhog
+--- 3
+Rabbit
+Gopher
+Badger
+Prairie dog
+Squirrel
+Meerkat
+Armadillo
+--- 10
+Fox
+Mouse
+Rat
+Chipmunk
+Worm
+Ant
+Hamster
+Skunk
+Bear
+Wombat
+Pig
+Cat
+Raccoon
+Beaver
+Snake
+Crab
+Aardvark
+Gerbil
+
+[gem]
+Naked mole rat
+Honey badger
+Trapdoor spider
+Antlion
+Burrowing owl
+Mole cricket
+Bilby
+Star-nosed mole

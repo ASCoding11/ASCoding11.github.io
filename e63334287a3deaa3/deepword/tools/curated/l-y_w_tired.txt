@@ -1,0 +1,47 @@
+list: y_w_tired
+# Name a word that means TIRED
+
+[said]
+Sleepy
+Exhausted
+Fatigued
+--- 3
+Drained
+Drowsy
+Worn out
+Beat
+Weary
+Restless
+Pooped
+--- 10
+Lazy
+Wiped out
+Burned out
+Lethargic
+Dead
+Groggy
+Sluggish
+Spent
+Exhausting
+Worn
+Drooping
+Out of energy
+Bushed
+Yawning
+Weak
+Bored
+Done
+Eepy
+Slow
+Snoozy
+--- 30
+
+[gem]
+Tuckered out
+Knackered
+Somnolent
+Zonked
+Pooped out
+Bleary-eyed
+Dog-tired
+Bone-weary

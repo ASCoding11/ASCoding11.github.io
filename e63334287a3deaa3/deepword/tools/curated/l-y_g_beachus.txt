@@ -1,0 +1,41 @@
+list: y_g_beachus
+# Name a beach in the United States
+
+[said]
+Miami Beach
+Myrtle Beach
+Venice Beach
+--- 3
+Virginia Beach
+Waikiki
+Huntington Beach
+Malibu
+Zuma Beach
+Long Beach
+Santa Monica
+--- 10
+Daytona Beach
+Laguna Beach
+Newport Beach
+Cocoa Beach
+Clearwater Beach
+Hermosa Beach
+Manhattan Beach
+Panama City Beach
+Rehoboth Beach
+Siesta Key
+Palm Beach
+Redondo Beach
+Jones Beach
+Hampton Beach
+Cannon Beach
+Coney Island
+Folly Beach
+
+[gem]
+Glass Beach
+Hapuna Beach
+Ruby Beach
+Old Orchard Beach
+Punaluu Black Sand Beach
+Rockaway Beach

@@ -1,0 +1,45 @@
+list: y_w_greek
+# Name an English word that came from Greek (like "telephone")
+
+[said]
+Telephone
+Democracy
+Alphabet
+--- 3
+Dinosaur
+Photograph
+Biology
+Geography
+Chaos
+Theater
+Drama
+--- 10
+Philosophy
+Mathematics
+Music
+Planet
+Astronomy
+Athlete
+Gymnasium
+Olympics
+Hero
+Tragedy
+Comedy
+Marathon
+Phobia
+Psychology
+Microscope
+Octopus
+Rhythm
+History
+Physics
+
+[gem]
+Sycophant
+Nostalgia
+Galaxy
+Rhinoceros
+Hippopotamus
+Ostracize
+Mnemonic
+Kaleidoscope

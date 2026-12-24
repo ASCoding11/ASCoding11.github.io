@@ -1,0 +1,47 @@
+list: y_sc_forces
+# Name a word to do with movement and forces, the kind you learn in science class
+
+[said]
+gravity
+push
+pull
+--- 3
+friction
+speed
+velocity
+acceleration
+energy
+kinetic energy
+momentum
+--- 10
+mass
+motion
+Newton
+inertia
+potential energy
+weight
+magnetism
+balance
+unbalanced force
+distance
+force
+time
+lever
+pulley
+direction
+machine
+fall
+resistance
+wheel
+ramp
+--- 30
+
+[gem]
+centripetal force
+torque
+terminal velocity
+buoyancy
+drag
+free fall
+normal force
+equal and opposite reaction

@@ -1,0 +1,45 @@
+list: y_deepsea
+# Name an animal that lives deep down at the bottom of the ocean
+
+[said]
+Anglerfish
+Giant squid
+Crab
+--- 3
+Octopus
+Blobfish
+Jellyfish
+Shark
+Squid
+Whale
+Lobster
+--- 10
+Starfish
+Eel
+Goblin shark
+Stingray
+Dumbo octopus
+Sea cucumber
+Giant isopod
+Viperfish
+Lanternfish
+Clam
+Sea urchin
+Vampire squid
+Shrimp
+Coral
+Flounder
+Sponge
+Tube worm
+Greenland shark
+Oarfish
+
+[gem]
+Barreleye
+Yeti crab
+Fangtooth
+Tripod fish
+Hatchetfish
+Coelacanth
+Sea pig
+Black swallower

@@ -1,0 +1,47 @@
+list: y_sc_numberkind
+# Name a kind of number (like even or negative)
+
+[said]
+odd
+whole
+positive
+--- 3
+negative
+even
+prime
+decimal
+fraction
+integer
+square
+--- 10
+rational
+irrational
+imaginary
+natural
+mixed
+composite
+real
+percent
+phone number
+perfect square
+big
+small
+single-digit
+double-digit
+triple-digit
+cube
+complex
+Roman numeral
+lucky
+ordinal
+--- 30
+
+[gem]
+perfect
+palindrome
+transcendental
+Fibonacci
+triangular
+binary
+cardinal
+happy number

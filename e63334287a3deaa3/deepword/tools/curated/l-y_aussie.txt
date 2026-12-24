@@ -1,0 +1,39 @@
+list: y_aussie
+# Name a food from Australia or New Zealand
+
+[said]
+vegemite
+shrimp
+kiwi
+--- 3
+meat pie
+kangaroo
+lamb
+tim tams
+pavlova
+fairy bread
+steak
+--- 10
+barbecue
+lamingtons
+fish and chips
+macadamia nuts
+anzac biscuits
+sausage sizzle
+bloomin onion
+avocado toast
+crocodile
+hokey pokey ice cream
+flat white
+milo
+manuka honey
+chicken parm
+emu
+barramundi
+
+[gem]
+hangi
+golden gaytime
+whitebait fritters
+damper
+pie floater

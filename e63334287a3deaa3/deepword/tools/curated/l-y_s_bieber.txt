@@ -1,0 +1,43 @@
+list: y_s_bieber
+# Name a song by Justin Bieber, Selena Gomez, Miley Cyrus or Demi Lovato
+
+[said]
+Baby
+Party in the U.S.A.
+Sorry
+--- 3
+Flowers
+Love Yourself
+Wrecking Ball
+Peaches
+Daisies
+Yummy
+Come & Get It
+--- 10
+Boyfriend
+Never Say Never
+Beauty and a Beat
+Lose You to Love Me
+Cool for the Summer
+Calm Down
+Stay
+Ghost
+The Climb
+Heart Attack
+Sorry Not Sorry
+What Do You Mean?
+One Time
+Midnight Sky
+Hands to Myself
+Love You like a Love Song
+As Long as You Love Me
+Ice Cream
+Let It Go
+
+[gem]
+One Less Lonely Girl
+See You Again
+Who Says
+Mistletoe
+This Is Me
+Hoedown Throwdown

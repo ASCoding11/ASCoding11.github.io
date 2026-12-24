@@ -1,0 +1,142 @@
+/*
+ * The sea (SR.Water). Five long waves move the surface, the same sum on the graphics chip and here, so boats, suits and bodies
+ * float on exactly what is drawn (SR.Water.height). Finer ripples are pictures. The mesh is a wheel of rings round the camera,
+ * fine close to and coarse far out; each wave fades away where the rings are too far apart to carry it.
+ *
+ * The coast brings its own picture of the sea (W.hf.sea, made by tools/world/coast.py): how deep it is, how open to the swell
+ * (calm in the harbour and behind the islands) and where it is always white. Other levels are read from the height map. The
+ * shore, the lamps and the clouds are mirrored; how rough the far water is comes from the slopes too small to draw.
+ *
+ *   build() once a level · set by the weather · update(dt) · height(x, z) · deep(x, z) · open(x, z) · slope(x, z, out) · on, level
+ *   lamps: [{ p: [x, y, z], col: [r, g, b], k }]  lights that shine in the water (the nearest eight are drawn); push your own
+ *   burst(x, y, z, k, nx, nz)  a sea breaking on something. It happens by itself along the rocks
+ */
+(function () {
+  'use strict';
+  var T = THREE, M = SR.M, R = SR.R, W = SR.W, H = SR.Water = { on: false, level: 0, t: 0, swell: 1, k: 1 };
+  // direction (deg), length (m), height (m at swell 1), how sharp the crest is (0..1)
+  var WAVES = [[24, 74, .62, .75], [-14, 41, .34, .8], [58, 27, .19, .8], [-52, 17, .105, .7], [8, 9.5, .055, .6]], N = WAVES.length, NL = 8, wv = [], G = 9.8, mesh = null, U = null, tex = null;
+  function setup() { wv = WAVES.map(function (w) { var a = w[0] * Math.PI / 180, k = 2 * Math.PI / w[1]; return { x: Math.sin(a), z: Math.cos(a), k: k, a: w[2], q: w[3], w: Math.sqrt(G * k) * .92, L: w[1] }; }); }
+  setup();
+  // metres of water under a point: from the level's own picture of the sea bed if it has one (W.hf.sea), else from the ground
+  function deep(x, z) {
+    var s = H.map; if (!s) return H.level - W.terrainH(x, z); var fx = (x - s.x) / s.sx * s.nx - .5, fz = (z - s.z) / s.sz * s.nz - .5; if (fx < 0 || fz < 0 || fx >= s.nx - 1 || fz >= s.nz - 1) return 25;
+    var i = fx | 0, j = fz | 0, a = fx - i, b = fz - j, o = j * s.nx + i, d = s.d; return ((d[o] + (d[o + 1] - d[o]) * a) * (1 - b) + (d[o + s.nx] + (d[o + s.nx + 1] - d[o + s.nx]) * a) * b) * 25 / 255;
+  }
+  H.deep = deep;
+  // 0 (still) .. 1: how much of the swell gets here
+  function open(x, z) { var s = H.map; if (!s || !s.e) return 1; var nx = s.nx >> 1, nz = s.nz >> 1, fx = (x - s.x) / s.sx * nx - .5, fz = (z - s.z) / s.sz * nz - .5; if (fx < 0 || fz < 0 || fx >= nx - 1 || fz >= nz - 1) return 1; var i = fx | 0, j = fz | 0, a = fx - i, b = fz - j, o = j * nx + i, d = s.e; return .13 + .87 * ((d[o] + (d[o + 1] - d[o]) * a) * (1 - b) + (d[o + nx] + (d[o + nx + 1] - d[o + nx]) * a) * b) / 255; }
+  H.open = open;
+  function shoreK(x, z) { return H.shore ? (M.smooth((deep(x, z) - .2) / 9) * .93 + .07) * open(x, z) : 1; }
+  H.height = function (x, z) {
+    if (!H.on) return -1e9; var px = x, pz = z, y = 0, i, w, p, sk = shoreK(x, z) * H.swell;
+    for (var it = 0; it < 2; it++) { var dx = 0, dz = 0; y = 0; for (i = 0; i < N; i++) { w = wv[i]; p = w.k * (w.x * px + w.z * pz) - w.w * H.t; y += w.a * Math.sin(p); var c = w.q * w.a * Math.cos(p); dx += w.x * c; dz += w.z * c; } px = x - dx * sk; pz = z - dz * sk; }
+    return H.level + y * sk;
+  };
+  H.slope = function (x, z, out) { var e = 1.2, hx = H.height(x + e, z) - H.height(x - e, z), hz = H.height(x, z + e) - H.height(x, z - e); return out.set(-hx, 2 * e, -hz).normalize(); };
+
+  // ripples: a tiling picture of many small waves. RG: slope · B: height · A: lace (foam)
+  function ripples(n) {
+    var h = new Float32Array(n * n), d = new Uint8Array(n * n * 4), r = M.rng(77), i, x, y, L = []; for (i = 0; i < 46; i++) { var a = (r() - .5) * 2.6, f = 2 + Math.floor(Math.pow(r(), 1.6) * 26); L.push([Math.round(Math.sin(a) * f), Math.round(Math.cos(a) * f), r() * 6.28, 1 / Math.pow(f, 1.25)]); }
+    for (y = 0; y < n; y++) for (x = 0; x < n; x++) { var s = 0; for (i = 0; i < L.length; i++) { var l = L[i], v = Math.sin((l[0] * x + l[1] * y) / n * 6.2832 + l[2]); s += l[3] * (1 - Math.abs(v)) * 1.3; } h[y * n + x] = s; }
+    var mn = 1e9, mx = -1e9; for (i = 0; i < n * n; i++) { mn = Math.min(mn, h[i]); mx = Math.max(mx, h[i]); } var src = R.noise.image, nn = src.width;
+    for (y = 0; y < n; y++) for (x = 0; x < n; x++) { var k = (y * n + x) * 4, hx = (h[y * n + (x + 1) % n] - h[y * n + (x + n - 1) % n]) * n / 256 * 2.1, hy = (h[((y + 1) % n) * n + x] - h[((y + n - 1) % n) * n + x]) * n / 256 * 2.1; d[k] = M.clamp(.5 - hx, 0, 1) * 255; d[k + 1] = M.clamp(.5 - hy, 0, 1) * 255; d[k + 2] = (h[y * n + x] - mn) / (mx - mn) * 255; var q = (Math.floor(y * nn / n) * nn + Math.floor(x * nn / n)) * 4; d[k + 3] = M.sat(1 - src.data[q + 2] / 255 * 2.2 + (src.data[q + 1] / 255 - .5) * .9) * 255; }
+    var t = new T.DataTexture(d, n, n, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = R.aniso; t.needsUpdate = true; return t;
+  }
+  function rings(detail) {
+    var nr = [70, 100, 128][detail], na = [96, 144, 192][detail], v = new Float32Array((nr * na + 1) * 3), ix = [], i, j, r = .6, g = [1.115, 1.08, 1.063][detail], o = 3; for (i = 0; i < nr; i++) { for (j = 0; j < na; j++, o += 3) { var a = (j + (i & 1) * .5) / na * 6.2832; v[o] = Math.cos(a) * r; v[o + 1] = 0; v[o + 2] = Math.sin(a) * r; } r = Math.max(r * g, r + .5); }
+    for (j = 0; j < na; j++) ix.push(0, 1 + (j + 1) % na, 1 + j); for (i = 0; i < nr - 1; i++) for (j = 0; j < na; j++) { var p = 1 + i * na + j, q = 1 + i * na + (j + 1) % na, s = p + na, t = q + na; ix.push(p, q, s, q, t, s); }
+    var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(v, 3)); geo.setIndex(ix); geo.userData.step = 6.2832 / na; return geo;
+  }
+  H.build = function (o) {
+    o = o || {}; H.on = true; H.level = o.level || 0; H.swell = o.swell == null ? 1 : o.swell; W.water = H.level; if (!tex) tex = ripples(R.q.small ? 256 : 512);
+    // what the sea is like near land, one picture: metres deep (up to 25), how open to the swell, how white
+    var hf = W.hf, sh = null, th = null, sm = H.map = hf && hf.sea || null, i, x, y, n, d; H.lamps = o.lamps || (sm && sm.lamps) || []; H.brk = sm && sm.brk || [];
+    if (sm && o.shore !== false) {
+      var st = R.q.small ? 2 : 1, nx = sm.nx / st | 0, nz = sm.nz / st | 0, hx = sm.nx >> 1; d = new Uint8Array(nx * nz * 4); for (y = 0; y < nz; y++) { var r0 = y * st * sm.nx, e0 = (y * st >> 1) * hx, k = y * nx * 4; for (x = 0; x < nx; x++, k += 4) { d[k] = sm.d[r0 + x * st]; d[k + 1] = sm.e[e0 + (x * st >> 1)]; d[k + 2] = sm.f[r0 + x * st]; d[k + 3] = 255; } }
+      sh = new T.DataTexture(d, nx, nz, T.RGBAFormat); sh.generateMipmaps = true; sh.minFilter = T.LinearMipmapLinearFilter; sh.anisotropy = Math.min(4, R.aniso || 1); H.shore = { x: sm.x, z: sm.z, sx: sm.sx, sz: sm.sz };
+      // the tops of the land, to be mirrored
+      if (R.q.sea > 0) { n = hf.nx * hf.nz; d = new Uint8Array(n); for (i = 0; i < n; i++) d[i] = M.clamp(hf.h[i] * 2.5, 0, 255); th = new T.DataTexture(d, hf.nx, hf.nz, T.RedFormat); th.unpackAlignment = 1; th.minFilter = th.magFilter = T.LinearFilter; th.needsUpdate = true; }
+    } else if (hf && o.shore !== false) {
+      n = 512; d = new Uint8Array(n * n * 4); var sx = (hf.nx - 1) * hf.cell, sz = (hf.nz - 1) * hf.cell; for (y = 0; y < n; y++) for (x = 0; x < n; x++) { i = (y * n + x) * 4; d[i] = M.sat((H.level - W.terrainH(hf.x0 + (x + .5) / n * sx, hf.z0 + (y + .5) / n * sz)) / 25) * 255; d[i + 1] = 255; d[i + 3] = 255; }
+      sh = new T.DataTexture(d, n, n, T.RGBAFormat); sh.minFilter = T.LinearFilter; H.shore = { x: hf.x0, z: hf.z0, sx: sx, sz: sz };
+    } else H.shore = null;
+    if (sh) { sh.magFilter = T.LinearFilter; sh.needsUpdate = true; }
+    if (!mesh) {
+      var lp = [], lc = []; for (i = 0; i < NL; i++) { lp.push(new T.Vector4(0, -500, 0, 0)); lc.push(new T.Vector3()); }
+      U = Object.assign({ uT: { value: 0 }, uW: { value: wv.map(function (w) { return new T.Vector4(w.x, w.z, w.k, w.a); }) }, uW2: { value: wv.map(function (w) { return new T.Vector2(w.q, w.w); }) }, uSwell: { value: 1 }, uLevel: { value: 0 }, uC: { value: new T.Vector3() }, tR: { value: tex }, tS: { value: null }, uS: { value: new T.Vector4(0, 0, 1, 1) }, uHasS: { value: 0 }, tH: { value: null }, uH: { value: new T.Vector4(0, 0, 1, 1) }, uHasH: { value: 0 }, uDeep: { value: new T.Color() }, uShal: { value: new T.Color() }, uFoam: { value: 1 }, uAmb: { value: new T.Color() }, uSunK: { value: 1 }, uSkyFog: R.fogU, uFogD: SR.FX.fogD, uWind: { value: new T.Vector2(.42, .91) }, uRain: { value: 0 }, uStep: { value: 1 }, tVolA: R.vol.tVolA, uVolO: R.vol.uVolO, uVolS: R.vol.uVolS, uIn: { value: 0 }, uLP: { value: lp }, uLC: { value: lc } }, R.skyU, R.cloudU, { tNoise: { value: R.noise } });
+      var decl = 'uniform float uT; uniform vec4 uW[' + N + ']; uniform vec2 uW2[' + N + ']; uniform float uSwell; uniform sampler2D tS; uniform vec4 uS; uniform float uHasS; uniform float uLevel; uniform vec3 uC;\n// metres deep, how much swell gets here, how white it always is\nvec3 seaAt(vec2 p){ if (uHasS < 0.5) return vec3(25.0, 1.0, 0.0); vec2 q = (p - uS.xy) / uS.zw; if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) return vec3(25.0, 1.0, 0.0); vec3 s = texture2D(tS, q).rgb; return vec3(s.r * 25.0, 0.13 + 0.87 * s.g, s.b); }\nfloat shoreK(float d){ float s = clamp((d - 0.2) / 9.0, 0.0, 1.0); return s * s * (3.0 - 2.0 * s) * 0.93 + 0.07; }\n';
+      var m = new T.ShaderMaterial({ uniforms: U, fog: false,
+        vertexShader: decl + ['uniform float uStep; varying vec3 vP; varying vec2 vQ;', 'void main(){ vec2 q = position.xz + uC.xz; float r = length(position.xz); vec3 s = seaAt(q); float sk = shoreK(s.x) * s.y * uSwell; vec3 p = vec3(q.x, 0.0, q.y);', ' for (int i = 0; i < ' + N + '; i++) { vec4 w = uW[i]; float L = 6.2832 / w.z, f = 1.0 - smoothstep(L * 0.10, L * 0.24, r * uStep); if (f <= 0.0) continue; float ph = w.z * dot(w.xy, q) - uW2[i].y * uT; float a = w.w * f * sk; p.y += a * sin(ph); p.xz += w.xy * uW2[i].x * a * cos(ph); }', ' p.y += uLevel; vP = p; vQ = q; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }'].join('\n'),
+        fragmentShader: decl + R.SKY_GLSL + '\n' + SR.FX.HAZE + '\n' + ['#define NL ' + NL, 'uniform sampler2D tR; uniform sampler2D tNoise; uniform sampler2D tH; uniform vec4 uH; uniform float uHasH; uniform vec3 uDeep; uniform vec3 uShal; uniform float uFoam; uniform vec3 uAmb; uniform float uSunK; uniform vec2 uWind; uniform float uRain; varying vec3 vP; varying vec2 vQ; uniform highp sampler3D tVolA; uniform vec4 uVolO; uniform vec3 uVolS; uniform float uIn; uniform vec4 uLP[NL]; uniform vec3 uLC[NL];',
+          'uniform float uCloudT; uniform vec4 uCloud; uniform vec3 uCloudLit; uniform vec3 uCloudDark; uniform vec4 uCeil; uniform vec4 uEye;',
+          // a picture of ripples laid down at an angle, so that no two layers line up: its slope back in the world, the rest in t
+          'vec2 rip(vec2 p, float c, float s, float k, vec2 go, out vec4 t){ vec2 q = vec2(c * p.x - s * p.y, s * p.x + c * p.y) * k; t = texture2D(tR, q + go); vec2 g = t.rg - 0.5; return vec2(c * g.x + s * g.y, c * g.y - s * g.x); }',
+          // the sky as the water sees it: two looks at the clouds, not six
+          'vec3 skyIn(vec3 d){ vec3 c = skyBase(d); if (uCloud.w > 0.0) { float up = max(uCeil.x - vP.y, 60.0); vec2 p = vP.xz + d.xz * (up / (d.y + 0.045)); float hole = uEye.w > 0.0 ? smoothstep(uEye.z * 0.55, uEye.z * 1.15, length(p - uEye.xy)) : 1.0; vec2 q = p * uCloud.z * 0.00055, w = vec2(uCloudT * 0.0011, uCloudT * 0.0004); float n1 = texture2D(tNoise, q * 0.5 + w).r, n2 = texture2D(tNoise, q * 1.7 - w * 1.6 + n1 * 0.13).r, b = n1 * 0.62 + n2 * 0.30 + 0.065, m = smoothstep(uCloud.x, uCloud.x + uCloud.y, b) * hole * uCloud.w; float th = smoothstep(0.2, 0.95, b), sd = max(dot(d, uSunDir), 0.0); vec3 cc = mix(uCloudDark, uCloudLit, (0.30 + 0.5 * n2) * (1.0 - th * 0.45)) + uSunCol * pow(sd, 10.0) * 0.5 + vec3(0.62, 0.72, 1.0) * uBolt.w * (0.08 + pow(max(dot(d, uBolt.xyz), 0.0), 14.0)); c = mix(c, cc, m * (1.0 - pow(1.0 - clamp(d.y, 0.0, 1.0), 9.0) * uCeil.y)); } return c; }',
+          // light off slopes too small to see: how much of them lean just so (v: to the eye, l: to the light, s2: how rough)
+          'float glint(vec3 v, vec3 l, vec2 sl, float s2, float nv){ vec3 h = normalize(v + l); if (h.y < 0.05) return 0.0; vec2 d = h.xz / h.y - sl; float f = 0.02 + 0.98 * pow(1.0 - max(dot(v, h), 0.0), 5.0); return f * exp(-dot(d, d) / (2.0 * s2)) / (6.2832 * s2) / (4.0 * max(nv, 0.06) * h.y * h.y * h.y * h.y); }',
+          'void main(){ vec3 dv = vP - cameraPosition; float dist = length(dv); vec3 v = -dv / dist; vec3 S = seaAt(vQ); float dep = S.x, ex = S.y, sk = shoreK(dep) * ex * uSwell, far1 = smoothstep(150.0, 1100.0, dist);',
+          // ---- its shape: the five waves, then ripples of four sizes, stirred up in some places and slick in others
+          ' vec2 sl = vec2(0.0); float s2 = 0.0, fold = 0.0, crest = 0.0; float foot = dist * 0.0013 / max(sqrt(max(v.y, 0.0)), 0.12);',
+          ' for (int i = 0; i < ' + N + '; i++) { vec4 w = uW[i]; float L = 6.2832 / w.z, ph = w.z * dot(w.xy, vQ) - uW2[i].y * uT, f = 1.0 - smoothstep(L * 0.10, L * 0.42, foot), a = w.w * sk, sn = sin(ph); sl -= w.xy * w.z * a * cos(ph) * f; s2 += (1.0 - f * f) * 0.5 * w.z * w.z * a * a; fold += uW2[i].x * w.z * a * sn * f; if (i < 3) crest += sn * (0.5 - 0.12 * float(i)); }',
+          ' vec2 wd = uWind; float gust = texture2D(tNoise, vQ * 0.0013 - wd * uT * 0.0035).r * 0.65 + texture2D(tNoise, vQ.yx * 0.0047 - wd * uT * 0.006).r * 0.35; float ruf = mix(0.45, 1.35, smoothstep(0.32, 0.66, gust)) * mix(0.30, 1.0, ex) * (0.62 + 0.30 * min(uSwell, 2.0));',
+          ' vec4 r0, r1, r2, r3; vec2 a0 = rip(vQ, 0.89, 0.45, 0.31, -vec2(0.05, 0.13) * uT, r0), a1 = rip(vQ, 0.97, -0.24, 0.087, -vec2(-0.012, 0.075) * uT, r1), a2 = rip(vQ, 0.80, 0.60, 0.0271, -vec2(0.010, 0.036) * uT, r2), a3 = rip(vQ, 0.92, -0.39, 0.0071, -vec2(-0.003, 0.0135) * uT, r3);',
+          ' float n0 = 1.0 - smoothstep(12.0, 70.0, dist), n1 = 1.0 - smoothstep(60.0, 420.0, dist), n2 = 1.0 - smoothstep(220.0, 1500.0, dist); vec2 rp = a0 * 0.34 * n0 + a1 * 0.46 * n1 + a2 * 0.42 * (0.15 + 0.85 * n2) + a3 * 0.22; sl += rp * ruf * (0.35 + 0.65 * smoothstep(0.0, 3.0, dep));',
+          ' s2 += (0.0009 + (0.004 * (1.0 - n0) + 0.010 * (1.0 - n1) + 0.011 * (1.0 - n2)) * ruf) * (0.6 + 0.5 * uSwell);',
+          ' if (uRain > 0.01 && dist < 60.0) { for (int i = 0; i < 2; i++) { vec2 g = vQ * (1.5 + 0.9 * float(i)) + float(i) * 7.3; vec2 c = floor(g), f = fract(g) - 0.5; float h = fract(sin(dot(c, vec2(12.9, 78.2))) * 43758.5); float t = fract(uT * 1.5 + h * 7.0); if (fract(h * 13.7 + floor(uT * 1.5 + h * 7.0) * 0.37) > uRain) continue; vec2 o = vec2(fract(h * 91.0), fract(h * 57.0)) * 0.5 - 0.25; float rr = length(f - o); float wv = sin((rr - t * 0.45) * 46.0) * smoothstep(0.10, 0.0, abs(rr - t * 0.45)) * (1.0 - t); sl += (f - o) / max(rr, 0.02) * wv * 0.45 * smoothstep(60.0, 12.0, dist); } s2 += 0.003 * uRain; }',
+          ' vec3 n = normalize(vec3(sl.x, 1.0, sl.y)); float nv = dot(n, v); if (nv < 0.03) { n = normalize(n + v * (0.03 - nv)); nv = 0.03; } float rs = sqrt(s2), fr = 0.02 + 0.98 * pow(1.0 - nv, 5.0 * exp(-2.69 * rs)) / (1.0 + 22.7 * pow(rs, 1.5));',
+          // ---- what it mirrors: sky and cloud, the shore standing in it, lamps
+          ' vec3 rd = reflect(-v, n); rd.y = abs(rd.y) + rs * 0.55 + 0.012; rd = normalize(rd); vec3 refl = uIn > 0.5 ? skyBase(rd) : skyIn(rd);',
+          ' if (uHasH > 0.5) { float b = 0.0, t = 5.0; vec2 q0 = (vP.xz - uH.xy) / uH.zw, qd = rd.xz / uH.zw; for (int i = 0; i < 5; i++) { float h = texture2D(tH, q0 + qd * t).r * 102.0, y = rd.y * t; b = max(b, smoothstep(0.0, 4.0 + t * 0.12, h - y - 1.0) * (1.0 - 0.10 * float(i))); t *= 2.0; } refl = mix(refl, uAmb * vec3(0.27, 0.27, 0.27) + uSunCol * uSunK * vec3(0.050, 0.042, 0.032), b * 0.80); }',
+          // ---- what comes back out of it: the bed where it is shallow, green water over it, light through the crests
+          ' float kelp = smoothstep(0.42, 0.62, r3.b * 0.5 + r2.b * 0.25 + texture2D(tNoise, vQ * 0.009).g * 0.35); vec3 down = uAmb * 1.5 + uSunCol * uSunK * max(uSunDir.y, 0.0) * 0.75; vec3 bed = mix(vec3(0.30, 0.26, 0.18), vec3(0.045, 0.055, 0.030), kelp * smoothstep(1.0, 3.0, dep)); vec3 wat = mix(uDeep, uShal, exp(-dep * 0.20)) * (0.88 + 0.28 * gust);',
+          ' vec3 body = (wat + (bed - wat) * exp(-dep * vec3(0.95, 0.36, 0.33))) * down; float th = clamp(fold * 2.0 + (vP.y - uLevel) * 0.28 / max(uSwell, 0.4), 0.0, 1.4) * ex; body += uShal * uSunCol * uSunK * th * pow(max(dot(-v, normalize(uSunDir - n * 0.30)), 0.0), 3.0) * 1.1 + uShal * uAmb * th * 0.42;',
+          ' vec3 col = mix(body, refl, fr);',
+          // ---- foam: crests that break and what they leave behind, streaks down a strong wind, and the white water round rocks
+          ' float c0 = dot(vQ, wd) - uT * 6.5, c1 = dot(vQ, vec2(wd.y, -wd.x)), wc = clamp((uSwell * ex - 0.45) * 0.60, 0.0, 1.0), big = texture2D(tNoise, vec2(c1 * 0.0021, c0 * 0.0033) + 0.4).r, cap = 0.0, old = 0.0;',
+          // short white crests, two sizes, thin and sharp in front, with what they leave trailing behind them
+          ' if (wc > 0.001) { float T0 = 1.03 - 0.345 * sqrt(wc) - (big - 0.5) * 0.20 - crest * 0.055; vec2 q1 = vec2(c1 * 0.0137, c0 * 0.0390 + sin(c1 * 0.11) * 0.012), q2 = vec2(c1 * 0.0331 + 0.37, c0 * 0.0893 - uT * 0.021);',
+          '  vec4 q0 = texture2D(tNoise, q1); float h0 = q0.g, h1 = texture2D(tNoise, q1 + vec2(0.004, 0.110)).g, h2 = texture2D(tNoise, q1 + vec2(-0.005, 0.270)).g; vec4 q3 = texture2D(tNoise, q2); float fine = 1.0 - smoothstep(180.0, 700.0, dist), m0 = smoothstep(T0 - 0.10, T0 + 0.16, h0), m3 = smoothstep(T0 - 0.06, T0 + 0.14, q3.g) * fine;',
+          // the breaking edge is a thin line; what it leaves is lace
+          '  float edge = smoothstep(0.66, 0.82, texture2D(tNoise, q1 * vec2(1.7, 1.9) + 0.21).a), e3 = smoothstep(0.64, 0.80, texture2D(tNoise, q2 * 1.6 + 0.57).a); cap = max(m0 * (0.50 + 0.55 * edge), m3 * (0.42 + 0.52 * e3)); old = max(smoothstep(T0 - 0.06, T0 + 0.24, h1) * 0.92, smoothstep(T0 - 0.05, T0 + 0.28, h2) * 0.70) * smoothstep(0.05, 0.5, wc); }',
+          ' vec2 sq = vec2(dot(vQ, vec2(wd.y, -wd.x)), dot(vQ, wd)); float str = texture2D(tNoise, vec2(sq.x * 0.060, sq.y * 0.0065 - uT * 0.006)).r * 0.6 + texture2D(tNoise, vec2(sq.x * 0.021 + 0.3, sq.y * 0.0028 - uT * 0.003)).r * 0.4; str = smoothstep(0.50, 0.74, str) * smoothstep(0.9, 1.9, uSwell * ex) * (0.35 + 0.95 * big);',
+          ' float beat = 0.5 + 0.5 * sin(uW[0].z * dot(uW[0].xy, vQ) - uW2[0].y * uT + (r3.b - 0.5) * 2.0), nb = texture2D(tNoise, vQ * 0.031 + wd * uT * 0.011).g, churn = r2.a * 0.40 + r1.a * 0.35 + nb * 0.55, tear = smoothstep(0.26, 0.58, r3.a * 0.45 + nb * 0.62), rock = S.z * (0.50 + 0.50 * beat * ex + 0.22 * min(uSwell, 2.0)) * (0.42 + 0.95 * churn) + exp(-dep * 1.5) * (0.35 + 0.4 * beat) * step(0.5, uHasS); rock = min(rock, 0.70 + 0.30 * churn) * mix(0.50 + 0.50 * tear, 1.0, smoothstep(0.62, 0.98, S.z + (nb - 0.5) * 0.35) * 0.85);',
+          ' float lw = smoothstep(0.38, 0.72, nb), lace = mix(r1.a * (0.74 - 0.44 * lw) + r2.a * (0.26 + 0.44 * lw), r0.a * 0.38 + r1.a * 0.40 + r2.a * 0.22, n0), cov = clamp(max(max(cap, rock), max(old * 0.56, str * 0.50)) * uFoam, 0.0, 1.15); lace = clamp(lace * 1.25 + 0.08, 0.0, 1.0); float foam = mix(smoothstep(1.02 - cov, 1.34 - cov * 0.95, lace + 0.10), cov * cov * 0.85, 0.35 + 0.45 * far1) * smoothstep(0.02, 0.20, cov);',
+          ' float bub = 0.70 + (0.34 * r0.b + 0.16 * r0.a) * n0 + 0.26 * r1.b * n1 + 0.10 * (1.0 - n1); vec3 fc = vec3(0.80, 0.85, 0.86) * bub * (uAmb * 1.35 + uSunCol * uSunK * (0.18 + 0.55 * max(dot(n, uSunDir), 0.0))); col += uShal * down * cov * (1.0 - foam) * 0.30; col = mix(col, fc, clamp(foam, 0.0, 0.96));',
+          // ---- the sun's road and the lamps' roads
+          ' col += uSunCol * uSunK * min(glint(v, uSunDir, sl, s2 + 0.0008, nv) * 1.6, 14.0) * (1.0 - foam * 0.85);',
+          ' for (int i = 0; i < NL; i++) { if (uLP[i].w <= 0.0) continue; vec3 l = uLP[i].xyz - vP; float d2 = dot(l, l); l /= sqrt(d2); col += uLC[i] * min(glint(v, l, sl, s2 + 0.0016, nv), 26.0) * uLP[i].w / (d2 + 30.0) * (1.0 - foam * 0.6) + uLC[i] * uLP[i].w * max(l.y, 0.0) / (d2 + 30.0) * mix(wat, vec3(0.7), foam) * 0.3; }',
+          ' if (uVolO.w > 0.5) { vec3 lp = (vec3(vP.x, vP.y + 0.6, vP.z) - uVolO.xyz) * uVolS; vec3 lc = texture(tVolA, lp).rgb; lc *= lc * 4.0; vec3 rl = texture(tVolA, lp + rd * uVolS * 4.0).rgb; rl *= rl * 4.0; if (uIn > 0.5) { float sh = exp(-dep * 0.32); col = mix(uDeep, uShal, sh) * lc * 0.8 + rl * (0.15 + fr) * 0.9 + vec3(0.6) * lc * foam * 0.4; } else col += rl * (0.05 + fr) * 0.7 + mix(wat, vec3(0.7), foam) * lc * 0.35; }',
+          ' float hz = hazeF(dv); col = mix(col, hazeC(dv), hz); gl_FragColor = vec4(col, 1.0);', '#include <tonemapping_fragment>', '#include <colorspace_fragment>', '}'].join('\n') });
+      var geo = full = rings(R.q.sea); lite = R.q.sea ? rings(0) : geo; U.uStep.value = Math.max(geo.userData.step, .07); mesh = new T.Mesh(geo, m); mesh.frustumCulled = false; mesh.renderOrder = -1;
+    }
+    U.tS.value = sh; U.uHasS.value = sh ? 1 : 0; U.tH.value = th; U.uHasH.value = th ? 1 : 0; if (th) U.uH.value.set(hf.x0 - hf.cell / 2, hf.z0 - hf.cell / 2, hf.nx * hf.cell, hf.nz * hf.cell); if (H.shore) U.uS.value.set(H.shore.x, H.shore.z, H.shore.sx, H.shore.sz); R.scene.add(mesh); H.mesh = mesh; H.look();
+  };
+  H.look = function () { var a = R.atmos; if (!a || !U) return; U.uDeep.value.copy(SR.col(a.sea.deep)); U.uShal.value.copy(SR.col(a.sea.shallow)); U.uFoam.value = a.sea.foam; U.uIn.value = a.inside ? 1 : 0; if (H.swellTo == null) H.swellTo = a.sea.swell; };
+  SR.on('atmos', function (a) { H.swellTo = a.sea.swell; H.look(); });
+  H.clear = function () { if (mesh && mesh.parent) mesh.parent.remove(mesh); if (U) ['tS', 'tH'].forEach(function (k) { if (U[k].value) { U[k].value.dispose(); U[k].value = null; } }); H.on = H.hide = false; H.shore = H.map = null; H.lamps = []; H.brk = []; H.swellTo = null; };
+  var full, lite;   // the sea's mesh, and a coarser one for when it is only seen through a door or a window
+  H.update = function (dt) {
+    if (!H.on) return; mesh.visible = !H.hide; H.t += dt; if (H.swellTo != null) H.swell = M.damp(H.swell, H.swellTo, .5, dt); var c = R.camera.position; U.uT.value = H.t; U.uSwell.value = H.swell; U.uLevel.value = H.level; U.uC.value.set(c.x, 0, c.z); U.uRain.value = SR.FX.rain * (1 - SR.FX.roof);
+    var geo = H.map && W.indoor(c.x, c.y, c.z) ? lite : full; if (mesh.geometry !== geo) { mesh.geometry = geo; U.uStep.value = Math.max(geo.userData.step, .07); }
+    lampsNear(c); breakers(c); U.uAmb.value.copy(R.hemi.color).multiplyScalar(R.hemi.intensity * .42); U.uSunK.value = R.atmos ? R.atmos.sunI * .33 : 1;
+  };
+  // the eight lamps that matter most from here
+  var lampT = 0, _pick = []; H.lamps = []; H.brk = [];
+  function lampsNear(c) {
+    var L = H.lamps, i, j, n = L.length; if (H.t > lampT || H.t < lampT - 1) { lampT = H.t + .25; for (i = 0; i < n; i++) { var l = L[i], p = l.p, dx = p[0] - c.x, dy = p[1] - c.y, dz = p[2] - c.z; l.w_ = (l.k == null ? 1 : l.k) / (dx * dx + dy * dy + dz * dz + 900); } _pick = L.slice().sort(function (a, b) { return b.w_ - a.w_; }).slice(0, NL); }
+    for (j = 0; j < NL; j++) { var q = _pick[j], u = U.uLP.value[j]; if (!q || q.off) { u.w = 0; continue; } u.set(q.p[0], q.p[1], q.p[2], (q.k == null ? 1 : q.k) * 60 * (R.atmos ? M.lerp(1.6, .35, M.sat((R.atmos.sunI || 0) / 3)) : 1)); U.uLC.value[j].set(q.col[0], q.col[1], q.col[2]); }
+  }
+  // ---- the swell bursting on the rocks: each place throws up white when a crest reaches it
+  var brkI = 0;
+  function breakers(c) {
+    var B = H.brk, n = B.length; if (!n || H.swell < .35 || !SR.FX.p) return; for (var q = Math.min(n, 60); q > 0; q--) {
+      var b = B[brkI = (brkI + 1) % n], dx = b[0] - c.x, dz = b[1] - c.z, d2 = dx * dx + dz * dz; if (d2 > 90000) { b.s = null; continue; } var w = wv[0], w2 = wv[1], s = Math.sin(w.k * (w.x * b[0] + w.z * b[1]) - w.w * H.t) + .45 * Math.sin(w2.k * (w2.x * b[0] + w2.z * b[1]) - w2.w * H.t); if (b.s != null && b.s < .75 && s >= .75) { var k = b[4] * H.swell * M.rnd(.35, 1.15); if (k > .3 && Math.random() < .75) H.burst(b[0], H.level + .3 * H.swell, b[1], Math.min(2.2, k), b[2], b[3], Math.sqrt(d2)); } b.s = s; }
+  }
+  H.burst = function (x, y, z, k, nx, nz, d) {
+    var F = SR.FX, P = F.p, T_ = F.TILE, n = Math.round((d > 160 ? 3 : 6) * R.q.fx * Math.min(1.5, .6 + k * .5)) + 1, i, r = M.rnd; for (i = 0; i < n; i++) { var u = r(.4, 1); P({ x: x + r(-1.6, 1.6) * k, y: y, z: z + r(-1.2, 1.2) * k, vx: nx * r(.5, 3) * k + r(-1.4, 1.4), vy: (4.2 + 6.2 * k) * u, vz: nz * r(.5, 3) * k + r(-1, 1) + 1.2, life: r(1.1, 1.9) * (.7 + .3 * k), s0: 1.3 * k * r(.7, 1.2), s1: (3.6 + 2.6 * k) * r(.7, 1.2), r: .80, g: .86, b: .88, a: (i % 3 ? .74 : .40) * r(.7, 1.1), drag: .55, grav: 9.4, tile: i % 3 ? T_.SPLASH : T_.BILLOW, look: 1, fade: .1, spin: r(-.7, .7), wind: .25, floor: y - .8 }); }
+    if (d < 200) P({ x: x + nx * 2.5, y: y + .1, z: z + nz * 2.5, life: 3.4, s0: 3 * k, s1: 8 * k + 3, r: .75, g: .82, b: .84, a: .38, tile: T_.FOAM, mode: 2, look: 1, fade: .2 });
+  };
+  H.waves = function () { return wv; };
+})();

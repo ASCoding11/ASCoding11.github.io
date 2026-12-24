@@ -1,0 +1,43 @@
+list: y_sp_redsox
+# Name a player who has played for the Boston Red Sox
+
+[said]
+David Ortiz
+Babe Ruth
+Mookie Betts
+--- 3
+Ted Williams
+Pedro Martinez
+Rafael Devers
+Dustin Pedroia
+Manny Ramirez
+Xander Bogaerts
+Carl Yastrzemski
+--- 10
+Jackie Bradley Jr
+Jason Varitek
+Alex Verdugo
+Chris Sale
+Wade Boggs
+Cy Young
+Roger Clemens
+Carlton Fisk
+Johnny Damon
+Jim Rice
+Jacoby Ellsbury
+JD Martinez
+Kevin Youkilis
+Garrett Crochet
+Jarren Duran
+Andrew Benintendi
+Josh Beckett
+Alex Bregman
+Roman Anthony
+
+[gem]
+Pumpsie Green
+Jimmie Foxx
+Dom DiMaggio
+Tim Wakefield
+Dwight Evans
+Luis Tiant

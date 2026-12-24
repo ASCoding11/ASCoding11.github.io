@@ -1,0 +1,46 @@
+list: y_flourkind
+# Name a kind of flour, dough or batter
+
+[said]
+all-purpose flour
+pizza dough
+cookie dough
+--- 3
+bread dough
+almond flour
+wheat flour
+pancake batter
+cake batter
+coconut flour
+pie dough
+--- 10
+self-rising flour
+white flour
+rice flour
+corn flour
+sourdough
+oat flour
+brownie batter
+waffle batter
+pastry dough
+gluten free flour
+puff pastry
+bisquick
+biscuit dough
+tempura batter
+sugar cookie dough
+play-doh
+donut dough
+muffin mix
+bleached flour
+croissant dough
+--- 30
+
+[gem]
+phyllo
+choux
+rye flour
+buckwheat flour
+tapioca flour
+semolina
+masa

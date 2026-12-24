@@ -1,0 +1,39 @@
+list: y_g_rivcan
+# Name a river in Canada
+
+[said]
+St. Lawrence
+Yukon
+Mackenzie
+--- 3
+Fraser
+Niagara
+Ottawa
+Columbia
+Red River
+Saskatchewan
+North Saskatchewan
+--- 10
+Bow
+Detroit River
+Churchill
+Saint John
+Nelson
+Peace
+Athabasca
+Thompson
+Klondike
+Humber
+Don
+Rideau
+South Saskatchewan
+Assiniboine
+Skeena
+Grand River
+
+[gem]
+Miramichi
+Nahanni
+Coppermine
+Saguenay
+Stikine

@@ -55,21 +55,46 @@ def waistcoat(a):                                                               
     u, y = _uv(a); arm = np.interp(y, [.20, .30, .42, .50], [.2, .112, .112, .2]); neck = np.interp(y, [.30, .33, .345, .43, .605], [0, .045, .062, .062, 0])
     return soft((y < .705) & (u < np.minimum(arm, .176)) & (u >= neck), 1)
 def bowtie(a): u, y = _uv(a); return soft((u < .029) & (np.abs(y - .428) < .003 + u * .36), .8)
+def light(lo): return lambda a: soft(_l(a) > lo, 1.5)
+def hair(a):                                                                            # painted on the head: the dark at the top, the sides and the back of it, not the brows, eyes or nostrils
+    u, y = _uv(a); return np.clip((96 - _l(a)) / 42, 0, 1) * soft((y < .16) | ((u > .15) & (y < .45)), 6)
+def badge(cx, cy, r, rgb=(206, 104, 34)):
+    """Halcyon Group's badge over whatever was sewn on there: an orange disc with a pale edge and a pale diamond"""
+    def f(a):
+        H, W = a.shape[:2]; y, x = np.mgrid[0:H, 0:W]; dx, dy = (x / W - cx) / r, (y / H - cy) / r; d = np.hypot(dx, dy); e = 1 / (r * W); on = lambda v: np.clip(v / e + .5, 0, 1)[..., None]
+        disc, face, mark = on(1 - d), on(.86 - d), on(.42 - np.abs(dx) - np.abs(dy)); pale = np.array((212, 204, 188), np.float32)
+        c = pale * (1 - face) + np.array(rgb, np.float32) * face; c = c * (1 - mark) + pale * mark; a[..., :3] = a[..., :3] * (1 - disc) + c * disc; return a
+    return f
+# Halcyon Group's colours. Black on black they melted into every shaded street, one kind like the next
+PETROL, SLATE, GREY = (47, 112, 128), (78, 87, 96), (93, 95, 100)
+silk = either(purple, both(box(.437, .435, .567, .613), lambda a: soft(a[..., 2] - a[..., 1] > 8, 1.5)))   # the bodyguard's shirt and cuffs
 BOOTS = either(box(.02, .375, .26, .465, 3), box(.74, .375, .98, .465, 3), box(.235, .70, .322, .87, 3), box(.678, .70, .765, .87, 3), box(.20, .865, .425, 1, 3), box(.575, .865, .80, 1, 3))   # the soldier's
 HANDS = [(0, .86, .205, 1), (.795, .86, 1, 1)]
 
 CAST = {
-    # the agent: a charcoal two-button suit taken to near-black, a white shirt, the striped tie made black silk
-    'agent':    {'src': 'Professions/Business_Male_03', 'size': {'body': 2048, 'head': 1024, 'opacity': 512}, 'q': 82,
-                 'ops': {'body': [tint((21, 21, 24), 1, box(.355, .855, .605, 1), .45), mul((.80, .82, .98), both(notbox((.355, .855, .605, 1), *HANDS), dark))]}},
+    # the agent: a charcoal two-button suit taken to near-black, a white shirt, the striped tie made black silk; dark brown
+    # hair (near-black, it looked like a knitted cap from behind, where the game's camera always is)
+    'agent':    {'src': 'Professions/Business_Male_03', 'size': {'body': 2048, 'head': 1024, 'opacity': 512}, 'q': 82, 'hair': hair, 'sleeves': (.064, .040, .035, .022, HANDS, [(.30, .14, .354, .30), (.646, .14, .70, .30)]),
+                 'ops': {'body': [tint((21, 21, 24), 1, box(.355, .855, .605, 1), .45), mul((.80, .82, .98), both(notbox((.355, .855, .605, 1), *HANDS), dark))],
+                         'head': [tint((57, 43, 33), 1, hair, 1.05)], 'opacity': [tint((57, 43, 33), 1, None, 1.05, 34)]}},
     # Halcyon Group's guards: two site officers, the tactical team, a bodyguard, a marksman
-    'sentry':   {'src': 'Professions/Security_Male_01'},
-    'sentry2':  {'src': 'Professions/Police_Male_04', 'skip': ['pistol'], 'ops': {'body': [blur(.392, .508, .449, .524, 24)]}},
-    'enforcer': {'src': 'Professions/Police_Male_02', 'skip': ['pistol'], 'ops': {'body': [fill((29, 29, 27), both(yellow, either(box(.43, .255, .565, .315), box(.395, .42, .48, .47))))]}},
-    'elite':    {'src': 'Professions/Business_Male_05', 'ops': {'body': [tint((30, 31, 36), 1, purple, .6)]}},
+    'sentry':   {'src': 'Professions/Security_Male_01', 'ops': {
+                 'body': [heal(.531, .448, .587, .4725), tint(PETROL, 1, both(both(light(50), notskin), either(box(.32, 0, .67, .885), box(0, .42, .27, .84), box(.73, .42, 1, .84))), .9, 100), badge(.1535, .5215, .029), badge(.858, .5215, .029)],
+                 'head': [tint((30, 62, 72), 1, both(lambda a: 1 - light(120)(a), both(notskin, box(.655, .59, 1, .95, 2))), .7, 48)]}},
+    'sentry2':  {'src': 'Professions/Police_Male_04', 'skip': ['pistol'], 'ops': {
+                 'body': [heal(.383, .498, .457, .532), heal(.552, .556, .608, .614), heal(.125, .455, .17, .48), heal(.835, .452, .88, .476),
+                          tint(PETROL, 1, both(lambda a: notskin(a) * (1 - light(105)(a)), either(box(.325, .095, .685, .735, 3), box(0, .41, .285, .628, 1), box(.70, .41, 1, .628, 1))), .75, 30), badge(.148, .478, .027), badge(.853, .474, .027)],
+                 'head': [tint((34, 80, 93), 1, lambda a: soft((a[..., 0] - a[..., 1] > 60) & (np.abs(a[..., 1] - a[..., 2]) < 26) & (np.arange(a.shape[0])[:, None] > .6 * a.shape[0]) & (np.arange(a.shape[1])[None] > .44 * a.shape[1]), 2), .8, 72)]}},
+
+    'enforcer': {'src': 'Professions/Police_Male_02', 'skip': ['pistol'], 'ops': {'body': [fill((29, 29, 27), both(yellow, either(box(.43, .255, .565, .315), box(.395, .42, .48, .47)))),
+                          tint(SLATE, 1, both(notskin, either(box(0, .02, .262, .425, 3), box(.715, .02, 1, .425, 3), box(0, .42, .285, .815, 1), box(.70, .42, 1, .815, 1))), .8, 41),
+                          fill((206, 104, 34), either(box(.116, .532, .166, .584, 1), box(.834, .532, .884, .584, 1)))]}},
+
+    'elite':    {'src': 'Professions/Business_Male_05', 'ops': {'body': [
+                 tint(GREY, 1, both(both(notskin, lambda a: 1 - silk(a)), notbox((.2, .855, .8, 1))), .7, 50), tint((34, 78, 90), 1, silk, .6)]}},
     'marksman': {'src': 'Professions/Military_Male_06', 'ops': {
-                 'body': [blur(.135, .525, .205, .635), blur(.795, .525, .865, .645), blur(.395, .543, .462, .57), blur(.535, .54, .605, .57), blur(.482, .587, .522, .622), tint((47, 51, 46), 1, both(notbox(*HANDS), lambda a: 1 - BOOTS(a)), .55, 112), tint((43, 36, 30), 1, lambda a: BOOTS(a), .8, 165)],
-                 'head': [tint((47, 51, 46), 1, both(box(.3, .6, 1, 1), grey), .55, 112)]}},
+                 'body': [blur(.135, .525, .205, .635), blur(.795, .525, .865, .645), blur(.395, .543, .462, .57), blur(.535, .54, .605, .57), blur(.482, .587, .522, .622), tint((60, 75, 75), 1, both(notbox(*HANDS), lambda a: 1 - BOOTS(a)), .8, 112), tint((43, 36, 30), 1, lambda a: BOOTS(a), .8, 165), badge(.17, .578, .026), badge(.83, .583, .026)],
+                 'head': [tint((60, 75, 75), 1, both(box(.3, .6, 1, 1), grey), .8, 112)]}},
     # people on holiday
     'civm1':    {'src': 'Adults/Male_Adult_01', 'bare': True},
     'civm2':    {'src': 'Adults/Male_Adult_08'},

@@ -1,0 +1,55 @@
+list: y_lifen_oldnames
+# Name a first name from great-grandparents' days (like Ethel or Walter)
+
+[said]
+Gertrude
+Bertha
+Dorothy
+--- 3
+Mildred
+Agnes
+Harold
+Mabel
+Edith
+Albert
+Ruth
+--- 10
+Margaret
+Betty
+Beatrice
+Eleanor
+Ernest
+George
+Doris
+Henry
+Mary
+Martha
+Archibald
+Harriet
+Myrtle
+Eugene
+Herbert
+Frank
+Howard
+Clarence
+Walter
+Florence
+--- 30
+
+[lure]
+Olga
+Gladys
+Ida
+Pearl
+Stanley
+Bernard
+
+[gem]
+Beulah
+Wilbur
+Hortense
+Ebenezer
+Cornelius
+Winifred
+Elmer
+Hester

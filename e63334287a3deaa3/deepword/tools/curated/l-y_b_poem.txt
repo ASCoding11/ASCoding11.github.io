@@ -1,0 +1,44 @@
+list: y_b_poem
+# Name a poem or a famous poet
+
+[said]
+The Raven
+The Road Not Taken
+Where the Sidewalk Ends
+--- 3
+Shel Silverstein
+Edgar Allan Poe
+Robert Frost
+Dr. Seuss
+William Shakespeare
+Maya Angelou
+Emily Dickinson
+--- 10
+Langston Hughes
+A Visit from St. Nicholas
+The Odyssey
+Jack Prelutsky
+Humpty Dumpty
+Stopping by Woods on a Snowy Evening
+Walt Whitman
+Still I Rise
+Roses Are Red
+The Iliad
+Jabberwocky
+Amanda Gorman
+Hope Is the Thing with Feathers
+Paul Revere's Ride
+Homer
+Annabel Lee
+Casey at the Bat
+O Captain! My Captain!
+Nothing Gold Can Stay
+Beowulf
+--- 30
+
+[gem]
+Paul Laurence Dunbar
+Robert Louis Stevenson
+Daffodils
+If—
+The New Colossus

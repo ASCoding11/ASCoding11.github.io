@@ -1,0 +1,53 @@
+list: y_lifen_g_ru
+# Name a Russian or Eastern European first name (like Ivan)
+
+[said]
+Ivan
+Vladimir
+Natasha
+--- 3
+Boris
+Anastasia
+Dmitri
+Sergei
+Igor
+Anna
+Svetlana
+--- 10
+Olga
+Alexander
+Alexei
+Mikhail
+Nikolai
+Viktor
+Yuri
+Oleg
+Tatiana
+Katya
+Elena
+Maria
+Andrei
+Vladislav
+Irina
+Nadia
+Maxim
+Pavel
+Petra
+Anya
+--- 30
+
+[lure]
+Anatoly
+Magda
+Stanislav
+Volodymyr
+
+[gem]
+Galina
+Bogdan
+Zdenek
+Yevgeny
+Ludmila
+Casimir
+Ruslan
+Wojciech

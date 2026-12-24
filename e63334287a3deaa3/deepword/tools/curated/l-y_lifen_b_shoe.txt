@@ -1,0 +1,56 @@
+list: y_lifen_b_shoe
+# Name a shoe brand (like Converse)
+
+[said]
+Nike
+Adidas
+Converse
+--- 3
+Vans
+Jordan
+New Balance
+Crocs
+Skechers
+Puma
+Reebok
+--- 10
+Under Armour
+Hey Dude
+UGG
+Birkenstock
+Timberland
+Fila
+Asics
+Hoka
+Dr. Martens
+Brooks
+Yeezy
+Gucci
+Sperry
+Toms
+Steve Madden
+Saucony
+On Cloud
+Balenciaga
+Clarks
+Keds
+--- 30
+
+[lure]
+Teva
+Chaco
+LA Lights
+Light-Up Skechers
+Payless
+Keen
+Rothy's
+
+[gem]
+Heelys
+Merrell
+Salomon
+Stride Rite
+Hush Puppies
+Cole Haan
+Red Wing
+Florsheim

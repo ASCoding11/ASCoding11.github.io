@@ -4,11 +4,12 @@
  * are moved on the graphics card, each paw standing still on the ground for as long as it carries weight, in the order a dog walks
  * (hind left, front left, hind right, front right) and in pairs across when it trots.
  *
+ *   RP.Dogs.pack(m, 5)   a dog walker: that many at once
  *   RP.Dogs.list      { m: whose, pos, yaw, speed, breed }        RP.Dogs.give(m, breed)  this person has a dog        RP.Dogs.take(d)
  */
 (function () {
   'use strict';
-  var T = THREE, G = RP.G, M = RP.M, X = RP.Dogs = { list: [] }, L = X.list, MAX = 14, MANY = { low: 2, medium: 5, high: 8 }, mesh = null, lead = null, gait = null;
+  var T = THREE, G = RP.G, M = RP.M, X = RP.Dogs = { list: [] }, L = X.list, MAX = 20, MANY = { low: 2, medium: 5, high: 8 }, mesh = null, lead = null, gait = null;
   //            size, how long and how deep the body is, coat, ears hang (1) or stand (0)
   var BREEDS = [[1, 1, 1, '#b98d55'], [1, 1, 1.02, '#17161a'], [1.06, 1.05, 0.98, '#6a5138'], [0.56, 1.02, 1.05, '#d9d4c8'], [0.5, 1.3, 1.1, '#6b3d22'], [0.72, 0.94, 1.08, '#8f8d8a'], [0.62, 1, 1.1, '#2a2724'], [0.86, 0.98, 0.98, '#c9b28c']];
 
@@ -56,14 +57,19 @@
     if (L.length >= MAX || m.dog) return null; var b = BREEDS[breed == null ? Math.floor(Math.random() * BREEDS.length) : breed], side = m.h && m.h.carry === 'coffee' ? 1 : -1;      // (the free hand holds the lead; +1 is the person's left)
     var d = { m: m, b: b, side: side, pos: new T.Vector3(), yaw: m.yaw, speed: m.speed || 0, ph: Math.random(), reach: 0, trot: 0, look: 0, want: 0, t: 0, col: RP.col(b[3]).clone().multiplyScalar(0.9 + Math.random() * 0.2) }; spot(d); d.pos.copy(_s); m.dog = d; L.push(d); return d;
   };
-  X.take = function (d) { var i = L.indexOf(d); if (i >= 0) L.splice(i, 1); if (d.m.dog === d) d.m.dog = null; };
+  // somebody who walks other people's dogs: four or five of all sizes on their own leads, fanned out ahead, the little ones nearest
+  var FAN = [[0.55, 0.62, 4], [-0.42, 0.66, 3], [0.2, 1.28, 7], [0.85, 1.5, 0], [-0.35, 1.72, 5]];
+  X.pack = function (m, n) {
+    if (m.dog || L.length + n > MAX) return false; for (var i = 0; i < n; i++) { m.dog = null; var d = X.give(m, (FAN[i][2] + (i > 1 ? Math.floor(Math.random() * 2) : 0)) % BREEDS.length); if (!d) break; d.at = FAN[i]; if (i) d.side = L[L.length - 2].side; spot(d); d.pos.copy(_s); } m.pack = n; return true;
+  };
+  X.take = function (d) { var i = L.indexOf(d); if (i >= 0) L.splice(i, 1); if (d.m.dog === d) d.m.dog = null; if (d.m.pack && !L.some(function (o) { return o.m === d.m; })) d.m.pack = 0; };
   var _s = new T.Vector3(), _m = new T.Matrix4(), _q = new T.Quaternion(), _k = new T.Vector3(), _h = new T.Vector3(), _c = new T.Vector3(), _d = new T.Vector3(), UP = new T.Vector3(0, 1, 0);
-  function spot(d) { var m = d.m, s = Math.sin(m.yaw), c = Math.cos(m.yaw), f = 0.55 + 0.25 * d.b[0]; _s.set(m.pos.x + c * d.side * 0.5 + s * f, m.y, m.pos.z - s * d.side * 0.5 + c * f); }
+  function spot(d) { var m = d.m, s = Math.sin(m.yaw), c = Math.cos(m.yaw), f = 0.55 + 0.25 * d.b[0], x = d.side * 0.5; if (d.at) { x = d.at[0] * d.side; f = d.at[1]; } _s.set(m.pos.x + c * x + s * f, m.y, m.pos.z - s * x + c * f); }
   // (a few of the others push a stroller: js/motion.js has it, here it is only decided who)
   function prams(L) { var n = 0; L.forEach(function (m) { if (m.h && m.h.carry === 'stroller') n++; }); return n; }
   function whose() {
     var P = RP.Peds; if (!P || !P.list.length) return; var h = RP.Clock ? RP.Clock.h : 12, n = MANY[RP.R.qname] || 4; if (h < 6 || h > 23) n *= 0.3; if (RP.Weather && RP.Weather.rain > 0.1) n *= 0.4; n = Math.round(n * Math.min(1, P.density));
-    for (var i = 0; i < P.list.length && L.length < n; i++) { var m = P.list[i]; if (m.noDog || m.state !== 'go' || m.keep || m.mate || m.lead || m.waits || m.scene || !m.h || fresh <= 0 && m.seen && m.near < 60) continue; m.noDog = true; var r = Math.random(); if (r < 0.12) { m.top = Math.min(m.top, 1.35); X.give(m); } else if (r < 0.15 && prams(P.list) < 4) { m.top = Math.min(m.top, 1.25); m.h.carry = 'stroller'; } }
+    for (var i = 0; i < P.list.length && L.length < n; i++) { var m = P.list[i]; if (m.noDog || m.state !== 'go' || m.keep || m.mate || m.lead || m.waits || m.scene || !m.h || fresh <= 0 && m.seen && m.near < 60) continue; m.noDog = true; var r = Math.random(); if (r < 0.03 && h > 7 && h < 19 && RP.R.qname !== 'low' && !m.h.carry && !P.list.some(function (o) { return o.pack; })) { m.top = Math.min(m.top, 1.2); X.pack(m, 4 + (Math.random() < 0.5 ? 1 : 0)); } else if (r < 0.12) { m.top = Math.min(m.top, 1.35); X.give(m); } else if (r < 0.15 && prams(P.list) < 4) { m.top = Math.min(m.top, 1.25); m.h.carry = 'stroller'; } }
   }
 
   // ------------------------------------------------------------------ on the move

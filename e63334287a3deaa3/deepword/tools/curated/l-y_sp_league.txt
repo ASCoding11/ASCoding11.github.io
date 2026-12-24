@@ -1,0 +1,47 @@
+list: y_sp_league
+# Name a sports league, conference or sports organization
+
+[said]
+NFL
+NBA
+MLB
+--- 3
+NHL
+MLS
+WNBA
+Premier League
+NCAA
+La Liga
+FIFA
+--- 10
+UFC
+WWE
+Champions League
+NASCAR
+NWSL
+Bundesliga
+Little League
+Serie A
+PGA
+Big Ten
+SEC
+Ligue 1
+UEFA
+Formula 1
+XFL
+ACC
+AAU
+UFL
+CFL
+Olympics
+--- 30
+
+[gem]
+PWHL
+Kontinental Hockey League
+USFL
+ABA
+Big3
+EuroLeague
+NAIA
+All-American Girls Professional Baseball League

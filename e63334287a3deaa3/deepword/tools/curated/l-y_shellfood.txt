@@ -1,0 +1,46 @@
+list: y_shellfood
+# Name a food that comes in a shell, skin, husk or pod
+
+[said]
+eggs
+peanuts
+crab
+--- 3
+lobster
+pistachios
+shrimp
+clams
+oysters
+walnuts
+nuts
+--- 10
+corn
+tacos
+banana
+sunflower seeds
+almonds
+coconut
+oranges
+mussels
+peas
+scallops
+pecans
+cashews
+edamame
+avocado
+snails
+crawfish
+potato
+watermelon
+kiwi
+macadamia nuts
+--- 30
+
+[gem]
+tamarind
+lychee
+chestnuts
+tomatillos
+tamales
+cacao
+escargot

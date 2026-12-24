@@ -1,0 +1,38 @@
+prompt: 1414 | Name an animal with a food in its name
+
+[said]
+Butterfly
+Jellyfish
+Hamster
+--- 3
+Honeybee
+Peacock
+Fruit bat
+Corn snake
+Fruit fly
+Butterflyfish
+Honey badger
+--- 10
+Milk snake
+Sugar glider
+Potato bug
+Banana slug
+Cinnamon bear
+Lemon shark
+Coconut crab
+Nuthatch
+Egg-eating snake
+Butter-fish
+Honeycreeper
+Monarch butterfly
+Salt marsh harvest mouse
+Tomato frog
+
+[gem]
+Cookiecutter shark
+Pancake tortoise
+Nutcracker
+Banana spider
+Pea crab
+Cherry shrimp
+Olive baboon
