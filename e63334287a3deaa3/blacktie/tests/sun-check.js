@@ -34,17 +34,28 @@ const COVER = car => {
     for (let i = 0, k = i => ix ? ix.getX(i) * 2 : i * 2, n = ix ? ix.count : ps.count; i < n; i += 3) { const a = k(i), b = k(i + 1), c = k(i + 2), ax = P[a], ay = P[a + 1], bx = P[b] - ax, by = P[b + 1] - ay, cx = P[c] - ax, cy = P[c + 1] - ay, q = bx * cy - by * cx; if (Math.abs(q) < 1e-9) continue;
       for (let j = Math.max(0, Math.floor(ay + Math.min(0, by, cy))); j <= Math.min(w - 1, ay + Math.max(0, by, cy)); j++) for (let k = Math.max(0, Math.floor(ax + Math.min(0, bx, cx))); k <= Math.min(w - 1, ax + Math.max(0, bx, cx)); k++) { const px = k - ax, py = j - ay, s = (px * cy - py * cx) / q, t = (bx * py - by * px) / q; if (s >= 0 && t >= 0 && s + t <= 1) real[j * w + k] = 1; } } };
   if (car) one(g.userData.shade); else { who.meshes.filter(m => m.visible && m.isSkinnedMesh).forEach(one); if (who.held) who.held.traverseVisible(m => m.isMesh && one(m)); }
-  const m = new T.ShaderMaterial({ uniforms: { uShade: S.U, tShade: S.tex, o: { value: new T.Vector3(x0, y, z0) } }, depthTest: false, vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: 'uniform vec3 o; vec3 vFogDir = vec3(1.0);\n' + S.GLSL + '\nvoid main(){ gl_FragColor = vec4(bodyShade(o + vec3(gl_FragCoord.x - 0.5, 0.0, gl_FragCoord.y - 0.5) * 0.04), 0.0, 0.0, 1.0); }' });
+  const m = new T.ShaderMaterial({ uniforms: { uShade: S.U, tShade: S.tex, o: { value: new T.Vector3(x0, y, z0) } }, depthTest: false, vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: 'uniform vec3 o; vec3 vFogDir = vec3(1.0);\n' + S.GLSL + '\nvoid main(){ gl_FragColor = vec4(bodyShade(o + vec3(gl_FragCoord.x - 0.5, 0.0, gl_FragCoord.y - 0.5) * 0.04, 0.04), 0.0, 0.0, 1.0); }' });
   const rt = new T.WebGLRenderTarget(w, w, { depthBuffer: false }), sc = new T.Scene(), out = new Uint8Array(w * w * 4); sc.add(new T.Mesh(new T.PlaneGeometry(2, 2), m)); rd.setRenderTarget(rt); rd.render(sc, new T.Camera()); rd.readRenderTargetPixels(rt, 0, 0, w, w, out); rd.setRenderTarget(null);
   let both = 0, any = 0, n = 0; for (let i = 0; i < w * w; i++) { const d = out[i * 4] < 128; if (real[i]) n++; if (d && real[i]) both++; if (d || real[i]) any++; } if (window.__pic) window.__pic = [w, Array.from(real), Array.from({ length: w * w }, (_, i) => out[i * 4])]; return { cover: +(both / any).toFixed(3), size: +(n * 0.0016).toFixed(2), count: S.count };
+};
+// how much of a body's own sunlit side its rods darken without any of its triangles standing in the way (every jacket would wear the outline of a rod)
+const SELF = glsl => {
+  const RP = __RP__.RP, T = THREE, D = RP.R.sunDir, rd = RP.R.renderer, S = RP.Shades, a = RP.G.player.actor, P = [], v = [new T.Vector3(), new T.Vector3(), new T.Vector3()], n = new T.Vector3(), e = new T.Vector3();
+  a.root.updateMatrixWorld(true); S.frame();
+  const tri = []; a.meshes.filter(m => m.visible && m.isSkinnedMesh).forEach(m => { const ix = m.geometry.index; for (let i = 0; i < ix.count; i += 3) { v.forEach((p, k) => m.getVertexPosition(ix.getX(i + k), p).applyMatrix4(m.matrixWorld)); tri.push(v.map(p => p.clone())); if (i % 21 || P.length > 8191) continue; n.subVectors(v[1], v[0]).cross(e.subVectors(v[2], v[0])).normalize(); if (n.dot(D) > 0.4) P.push((v[0].x + v[1].x + v[2].x) / 3, (v[0].y + v[1].y + v[2].y) / 3, (v[0].z + v[1].z + v[2].z) / 3, 1); } });
+  const N = P.length / 4, q = new T.DataTexture(new Float32Array(P), N, 1, T.RGBAFormat, T.FloatType), rt = new T.WebGLRenderTarget(N, 1, { depthBuffer: false }), sc = new T.Scene(), out = new Uint8Array(N * 4); q.needsUpdate = true;
+  sc.add(new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: { uShade: S.U, tShade: S.tex, q: { value: q } }, depthTest: false, vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: 'uniform highp sampler2D q; vec3 vFogDir = vec3(1.0);\n' + (glsl || S.GLSL) + '\nvoid main(){ gl_FragColor = vec4(bodyShade(texelFetch(q, ivec2(int(gl_FragCoord.x), 0), 0).xyz, 0.16), 0.0, 0.0, 1.0); }' })));
+  rd.setRenderTarget(rt); rd.render(sc, new T.Camera()); rd.readRenderTargetPixels(rt, 0, 0, N, 1, out); rd.setRenderTarget(null); let dark = 0, wrong = 0; const ray = new T.Ray(new T.Vector3(), D.clone().normalize());
+  for (let i = 0; i < N; i++) if (out[i * 4] < 200) { dark++; ray.origin.set(P[i * 4], P[i * 4 + 1], P[i * 4 + 2]).addScaledVector(ray.direction, 0.03); if (!tri.some(t => ray.intersectTriangle(t[0], t[1], t[2], false, e))) wrong++; }
+  return { of: N, dark, wrong };
 };
 run({
   async bodies(b) {
     const p = await page(b, { w: 320, h: 200 }), quiet = () => p.evaluate(() => { const RP = __RP__.RP, G = RP.G; RP._noDraw = true; G.mission.def = Object.assign({}, G.mission.def, { steps: [{ text: '', check: () => false }] }); G.mission.step = 0; G.mission.reinforce = false; RP.AI.step = () => {}; RP.AI.stepCivs = () => {}; G.player.godT = 1e9; G.ents = [G.player]; RP.Traffic.update = () => {}; });
-    const ask = (car, prep) => p.evaluate(prep).then(() => p.evaluate(COVER, !!car)), R = {};
+    const ask = (car, prep) => p.evaluate(prep).then(() => p.evaluate(COVER, !!car)), R = {}, own = [];
     for (const [id, sun] of [['free', 'noon'], ['chase', 'evening']]) {
       await p.evaluate(`__RP__.start('${id}')`); await quiet(); await p.evaluate(() => { const RP = __RP__.RP, P = RP.G.player; P.pos.set(-6, RP.W.ground(-6, 24, 4).y, 24); P.fallStart = P.pos.y; RP.Vehicles.list.slice().forEach(v => RP.Vehicles.remove(v)); __RP__.step(60); });
-      R[sun + ' standing'] = await ask(0, () => { __RP__.step(20); }); R[sun + ' walking'] = await ask(0, () => { __RP__.move(0, 0.4); __RP__.step(50); }); R[sun + ' running'] = await ask(0, () => { __RP__.move(0, 1); __RP__.step(40); });
+      R[sun + ' standing'] = await ask(0, () => { __RP__.step(20); }); R[sun + ' walking'] = await ask(0, () => { __RP__.move(0, 0.4); __RP__.step(50); }); R[sun + ' running'] = await ask(0, () => { __RP__.move(0, 1); __RP__.step(40); }); for (const y of [0, 2, 4]) { await p.evaluate(y => { const P = __RP__.G.player; __RP__.RP.Cam.yaw = P.yaw = y; __RP__.step(40); }, y); own.push(await p.evaluate(SELF)); }
       R[sun + ' aiming'] = await ask(0, () => { __RP__.move(0, 0); __RP__.press('aim', true); __RP__.step(50); }); R[sun + ' sneaking'] = await ask(0, () => { __RP__.press('aim', false); __RP__.press('stealth', true); __RP__.step(3); __RP__.press('stealth', false); __RP__.step(50); });
       R[sun + ' with a rifle'] = await ask(0, () => { const RP = __RP__.RP, P = RP.G.player; __RP__.press('stealth', true); __RP__.step(3); __RP__.press('stealth', false); P.inv.tern = { mag: 20, reserve: 0, mods: {} }; RP.Player.equip(P, 'tern', true); P.swap = null; __RP__.press('aim', true); __RP__.step(60); }); await p.evaluate(() => { __RP__.press('aim', false); __RP__.step(20); });
       R[sun + ' fallen'] = await ask(0, () => { const RP = __RP__.RP, P = RP.G.player; RP.Player.tumble(P, new THREE.Vector3(1.5, 1, 1)); __RP__.step(50); });
@@ -53,6 +64,7 @@ run({
     }
     console.log(Object.keys(R).map(k => k + ' ' + R[k].cover).join(', '));
     for (const k in R) ok(R[k].cover > (/city|spider|berlina/.test(k) ? 0.82 : 0.74) && R[k].count === 1, k + ': the shadow is where the sun throws it', R[k]);
+    ok(own.every(o => o.of > 100 && o.wrong <= o.of * 0.08), 'nobody\'s sunlit side wears the outline of the body\'s own rods', own);
     await p.evaluate(`__RP__.start('free')`);
     const c = await p.evaluate(() => {
       const RP = __RP__.RP, G = RP.G, S = RP.Shades, P = G.player, D = RP.R.sunDir, W = RP.W, all = G.ents.filter(e => e !== P && e.actor), a = Math.atan2(-D.x, -D.z), o = {}; RP._noDraw = true; RP.AI.step = () => {}; RP.AI.stepCivs = () => {};

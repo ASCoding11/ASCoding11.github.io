@@ -21,18 +21,18 @@
   SH.init = function () { var t = new T.DataTexture(D, W, N, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; t.isTexture = false; SH.tex.value = t; };   // (isTexture: or three.js copies it for every material)
   SH.GLSL = [
     'uniform vec4 uShade[' + (3 + N) + ']; uniform highp sampler2D tShade;',
-    'float bodyShade( vec3 p ) {',
+    'float bodyShade( vec3 p, float own ) {',   // (own: what is closer than this casts nothing here. A few centimetres for the ground under a shoe; a hand for people's own clothes, or every sleeve and back wears the hard outline of its own rod)
     '\tfloat k = 1.0; if ( dot( vFogDir, vFogDir ) > ' + ((REACH + 12) * (REACH + 12)).toFixed(1) + ' ) return k;',
     '\tfor ( int i = 0; i < ' + N + '; i ++ ) {',
     '\t\tvec4 b = uShade[ 3 + i ]; if ( b.w <= 0.0 ) break;',
     '\t\tvec3 d = p - b.xyz, P = vec3( dot( d, uShade[ 0 ].xyz ), dot( d, uShade[ 1 ].xyz ), dot( d, uShade[ 2 ].xyz ) );',
     '\t\tif ( dot( P.xy, P.xy ) > b.w * b.w || P.z > b.w ) continue;',
     '\t\tvec4 h = texelFetch( tShade, ivec2( 0, i ), 0 ); int n = int( h.x ); float m = h.y < 0.5 ? 2.0 : 0.0;',
-    '\t\tif ( h.y < 0.5 ) {',   // (rods; what is less than a few centimetres away is the body itself)
+    '\t\tif ( h.y < 0.5 ) {',   // (rods)
     '\t\t\tfor ( int j = 0; j < n; j ++ ) {',
     '\t\t\t\tvec4 A = texelFetch( tShade, ivec2( 1 + j * 2, i ), 0 ), B = texelFetch( tShade, ivec2( 2 + j * 2, i ), 0 ); vec2 q = P.xy - A.xy, e = B.xy - A.xy;',
     '\t\t\t\tfloat u = clamp( dot( q, e ) / max( dot( e, e ), 1e-5 ), 0.0, 1.0 ), t = mix( A.z, B.z, u ) - P.z;',
-    '\t\t\t\tm = min( m, ( length( q - e * u ) - mix( A.w, B.w, u ) ) / ( 0.014 + 0.015 * max( t, 0.0 ) ) + 4.0 * ( 1.0 - smoothstep( 0.04, 0.12, t ) ) );',
+    '\t\t\t\tm = min( m, max( ( length( q - e * u ) - mix( A.w, B.w, u ) ) / ( 0.014 + 0.015 * max( t, 0.0 ) ), 1.0 - 2.0 * smoothstep( own, own * 3.0, t ) ) );',
     '\t\t\t}',
     '\t\t\tm = 1.0 - smoothstep( -1.0, 1.0, m );',
     '\t\t} else {',

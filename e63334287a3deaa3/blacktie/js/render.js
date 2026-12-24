@@ -164,6 +164,9 @@
     SC.shadowmap_pars_fragment += [
       '',
       '#ifdef USE_FOG',
+      '#ifndef OWN',
+      '#define OWN 0.04',
+      '#endif',
       'float sunShade( float ny, float nd ) {',   // (how much the surface faces up, and the sun)
       '\tfloat k = 1.0, s = 1.0;',
       '\t#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0',
@@ -171,7 +174,7 @@
       '\tif ( k < 1.0 ) s = getShadow( directionalShadowMap[ 0 ], directionalLightShadows[ 0 ].shadowMapSize, 1.0, directionalLightShadows[ 0 ].shadowBias, directionalLightShadows[ 0 ].shadowRadius, vDirectionalShadowCoord[ 0 ] );',
       '\t#endif',
       '\tif ( k > 0.0 ) s = mix( s, sunMap( cameraPosition + vFogDir, ny, nd ), k );',
-      R.q.shadow ? '' : '\t#ifndef NO_BODIES\n\tif ( s > 0.02 && nd > 0.0 ) s *= bodyShade( cameraPosition + vFogDir );\n\t#endif',   // (Low: whoever stands in its way, shades.js)
+      R.q.shadow ? '' : '\t#ifndef NO_BODIES\n\tif ( s > 0.02 && nd > 0.0 ) s *= bodyShade( cameraPosition + vFogDir, OWN );\n\t#endif',   // (Low: whoever stands in its way, shades.js)
       '\treturn s;',
       '}',
       '#endif'].join('\n');
