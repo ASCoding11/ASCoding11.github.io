@@ -607,5 +607,9 @@
 {"area": "downtown", "name": "Gateway Plaza", "at": [120, 2, 5700, 140, 30]},
 {"area": "downtown", "name": "The high school on Chambers Street", "at": [130, 2, 5075, 320, 15]},
 {"area": "downtown", "name": "The biplane on the roof at 77 Water Street", "at": [1190, 122, 6150, 95, -35]},
+{"area": "downtown", "name": "Battery Park City's north end from the river", "at": [-120, 40, 5200, 70, 8]},
+{"area": "downtown", "name": "Rector Place, looking at the river", "at": [300, 2, 6010, 250, 15]},
+{"area": "downtown", "name": "Southbridge Towers", "at": [1410, 60, 5480, 280, 0]},
+{"area": "downtown", "name": "Broadway's old towers over City Hall Park", "at": [700, 160, 5020, 120, -15]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
