@@ -1,0 +1,187 @@
+# Dark Splash
+
+`e63334287a3deaa3/hush-pools/` · [All notes](../../README.md)
+
+Dark Splash (formerly Blackwade; Back Room, Horror section; first released as Hush Pools, and the folder, the room
+prefix `hp`, the `hushpools:` storage keys and the stats, Elo and leaderboard id `hush-pools` all keep that name on
+purpose, so invite links, saved progress, coins, upgrades and ratings carry over), an original co-op horror obby for
+1 to 4 players in flooded pool halls that were shut and left dark for decades (`index.html` for the game and
+`figures.js` for the models, three.js r128 with `../autores.js`, `../modelkit.js`, `../netsmooth.js` for teammates,
+Web Audio, Firebase Realtime Database rooms under `rooms/hp-<code>`, same project and rules as Rumble Karts; invite
+links go through the home page as `#hp-<code>`; Quick match uses `hp-pub-1` to `hp-pub-6`; rooms hold up to 4). The
+name, the monster, the rooms, the art and the sounds are all our own (everything is drawn and synthesised in code;
+no image or sound files).
+
+**Models** (`figures.js`, `DarkFigures(THREE, …)`): shapes only; every position, pose value and rule stays in
+`index.html`. Swimmers are `MK.human` people in wetsuits, swim caps and goggles; the suit is painted pink and
+`teamMask` turns that into "the player's own colour" (`S.cm.color`), and skin tone and eyes come from the colour, so
+they match in every browser. `S.pose(o, dt)` has poses for standing, walking, creeping, wading, jumping, landing,
+floating (down) and being held. The monster is one skinned mesh of about 40,000 triangles whose bones are the same
+pivots `poseMonster` has always turned (hip, knee, ankle, torso, neck, head, jaw, arms, fingers, hair), so the way
+it moves is unchanged; keep `headP`'s face where it is, because the scare camera aims at (0, 0.13, 0.19) in it.
+Everything uses the `wet` material: painted colour and gloss, the working lamps with a wet highlight, and a rim;
+`FLESH` adds blotches and veins. The ladder, lifebuoy, valve, stones, thrown things, pipe joints and light trays are
+`FIG.props`, drawn with one shared material (`FMAT`); a room's light trays are hidden when it is more than 20 m
+away. Touch screens get simpler shapes.
+
+**Look:** dark on purpose, but the way across must read on a dim laptop: the mist is a dim green-grey (`FOG`), a
+cold fill (hemisphere and ambient light) keeps tiles, edges and the monster visible, and real light comes only from
+the few ceiling panels that still work and the lamps over the doors (`LV.lamps`, built in `buildLevel`: working
+panels are picked over the route stops, one panel in a hall may flicker, the rest are dead and some hang loose).
+Each frame `lampFrame` hands the nearest eight to every lit material and to the water (`LAMPU`, `GLSL_LAMPS`;
+`lampPatch` adds them to Lambert and Phong materials, with a rim light so the monster and swimmers separate from the
+dark). A flickering panel steps between on, dim and off at most about twice a second and changes only its own pool
+of light; with Reduced motion it stays dim and steady. `tileMat` layers age onto every tiled surface from one small
+noise texture (`NOISE_TEX`): stained grout, cracked and missing tiles, grime, green-black mould rising from the
+water, rust runs under the wall pipes and peeling paint on the ceiling; tops you can stand on have a dark rim
+exactly `TUNING.edgeMargin` wide and a worn, cleaner middle. The water (`WATER`) is murky with a scum film, lamp
+glints and, now and then, something pale under the surface (off with Reduced motion); light cones fall from working
+panels (`CONE_MAT`, off on Low graphics, fading when the camera is close so they never wash over the screen). The
+dressing (pipes, ladders, lifebuoys, broken tile, rubbish on the water) is a few instanced meshes seeded from the
+difficulty, the same in every browser. Ambience adds far-off clanks and pipe groans, never anything that sounds like
+a splash. Players hop between floating tiles across nine big, misty halls of knee-deep water while one tall, blind,
+very fast monster hunts them **by sound only**. The water is shallow (you wade, slowly and noisily, and can always
+jump back out; nobody drowns), and the mist (`FOG_NEAR`/`FOG_FAR` in the renderer, about 15 m in the halls, clear in
+the lobby) hides the far wall and the monster until they're close.
+
+**Rules** are in the `// ==CORE==` … `// ==/CORE==` part of the script: plain data and pure functions with no DOM or
+three.js, the same in every browser and loaded as they are by the tests (below). `TUNING` holds every number worth
+tuning (gravity, jump, walk 4 / run 6.2 / creep 2 m/s, how loud each thing is in `TUNING.loud`, hearing radius 20 m
+× loudness × difficulty (× the hall's `hallK` for the player's own body noises), with water noises carrying
+`waterCarry` (2.8) times as far and going into the water heard anywhere in the hall (`hallHear`), memory 8 s, the
+monster's speeds and reach, grab 1.6 s, revive 2.6 s, shield 3 s, and so on); `DIFFS` is Easy (bigger tiles; the
+monster is 0.8× as fast, hears less and waits longer before it rushes; 50% coins), Normal and Hard (smaller tiles;
+1.2× as fast, hears more, rushes sooner; 160% coins; opened by two Normal escapes). Each difficulty's `ramp` (Easy
+0.025, Normal 0.04, Hard 0.05) makes the same monster sharper each hall further in: `hallK(df, room)` is 1 in the
+first hall and 1 + ramp × (hall number − 1) after that (Normal 1.32 in the ninth), and how far it hears the players'
+own noises (`BODY_SRC`: water, landings, running, climbing, bumps) and its reactions (the freeze before a rush)
+scale by it and its speeds by half as much, so the first hall teaches and the last is the most dangerous. Valves,
+the keypad and thrown things carry the same in every hall (scaling them too made the valve hall close to unwinnable
+solo in the bot runs).
+
+**Noise** is the core: every event is `{ x, y, z, l (loudness), src }` (`emit`), heard by a monster in the same room
+when it's within `hearRadius(l, df, src, room)` (src and room are optional: they add the water carry and the hall's
+`hallK`; the noise rings on the water and the How noise works card use the same numbers); going into the water is
+loudest (1.0; `clip`, 0.7, is feet in and out again between two reports), a landing with your middle on a tile's rim
+(within `TUNING.edgeMargin`, 0.2 m) or a big drop (faster than `hardLandVy`) 0.42 (`landNoise`, used by the host and
+by the landing marker), running on tiles 0.16, wading 0.45 every `wadeStep` (0.62 running, 0.24 creeping), pulling
+yourself up onto a tile 0.3 (out of the water, or a jump that came up just short: `mantle`), valves 1.05, a bottle
+1.25 and its echo; walking, creeping and landing on the middle of a tile are silent. One mistake makes one noise: a
+landing or pull-up within `TUNING.oneNoise` (0.3 s) after the same player's last landing noise, pull-up, dip or
+splash makes no noise of its own (going into the water is always heard). Your browser reports your position on the
+very step you land, splash or pull up (`sendReport`), so the host judges the rim where you came down, not up to 50
+ms later.
+
+**Showing it:** every noise gets a label and icon where it happened (bigger for louder; water noises red, other loud
+ones amber, quiet ones outlined; a teammate's carries their name) and on the noise meter, which also says how you're
+moving and whether that's silent; while you're in the air `predictLanding` (in the CORE: the real `stepPlayer` run
+forward) puts a marker where you'll land, a thin pale ring for quiet, a thick amber ring with notches for loud (rim,
+drop or pull-up) and a red ring with a cross for water, with a red line on the water around your legs when you're
+about to go in; a clean landing says "quiet". One-line tips (`TIPS`) show once each the first time you do the thing
+(remembered in `set.tips`), and the How noise works card (menu and pause) lists every cause from loudest to quietest
+with how far it carries on that difficulty.
+
+**Floating tiles** (drawing and sound only; collision and the rules never see it): the stepping tiles and the
+moving, sinking and memory tiles bob slightly out of step, and a landing kicks its tile (`landKick`, `floatFrame`)
+with a damped dip and rock sized by the same loudness as the noise label (a clean landing is a soft dip, a small
+ring and a watery whumph; a rim landing a big tilt, a slosh over the side, a loud ring and a slap). Standing on a
+tile settles it and leans it toward you, and the drawn player moves with the tile so feet stay planted. Teammates'
+landings show the same (from their pose flags, made bigger when the host's noise names them). The static tiles move
+in the vertex shader (`MAT.float`, up to `FLOAT_N` moving at once, nearest first); Reduced motion halves the dip and
+turns off the rocking and the bob. Each noise shows as rings spreading on the water (the water shader's `uRings`, 14
+at a time) and on the HUD's noise meter.
+
+**The monster** (`monStep`): there is one, and it follows the party from hall to hall. It drifts (0), goes to look
+at the loudest thing it remembers (1), freezes and turns towards a fresh noise close by (7, for `TUNING.react` s),
+then rushes at it at about 14 m/s (2), holds someone (3) or is stunned by a flare (4). When most of the party is in
+another hall it sinks under the drains (5, `partyRoom`) and shows itself in that hall: it comes up out of the water
+on the way ahead of the party, 10 to 14 m (`showNear`, `showFar`) from the nearest player, near the route if it can
+(6, `showSpot`), with a gurgle, a long low call from where it stands (softer with the gentler scare) and a message,
+about 5 s after the party walks in. A run, and a retry from a checkpoint, start the same way (`surface`,
+`firstRise`), so it is there in every hall, the first one included; it hears nothing while it's under or coming up.
+`riseSpot` (as far from everyone as it can get) is now only where it backs off to after taking someone. Because
+wading carries so far, someone who wades a hall is heard from most of it and every step pulls it closer, so they get
+caught well before the far door unless they get out and go quiet. Memory fades over 8 s (`memWeight`), and it paths
+around tiles and pillars on a 0.5 m grid (`gridPath`). A rush takes anyone within 2 m at the end of it, so the way
+to survive one is to be far away or to get moving the moment you hear its shriek; otherwise it only takes someone
+who has just made a noise right next to it (walking into someone makes a bump that counts), so standing still and
+quiet beside a wandering monster is safe. Being grabbed shows a short face-to-face scare (a hard cut to its face
+lunging at you, a red strobe and a distorted screech, then black with TAKEN; no blood), with a gentler version in
+Settings.
+
+**Halls** (`ROOMS`, built from a seed by `buildWorld(df, seed)`): each is 56 m wide (`RHW`) and 56 to 70 m long. Its
+obstacle course is placed somewhere across the hall (`newRoom`), and `furnish` adds stepping-stone trails from the
+door you came in by to the course and from the course to three doors in the far wall, only one of them open
+(`W.doors`, `real`; the open one leads into the next hall), plus dead-end trails, lone stones and pillars, all from
+the seed. The courses: Pillar Hall, Broken Walkway (two routes), Sinking Tiles (light-edged tiles sink a moment
+after you land), Turning Bridge (planks that line up every 4 s), Moving Tiles, Currents (the water pushes you
+sideways), Memory Bridge (six rows of three tiles: the safe one in each row lights up in turn, the others sink under
+you), Crushing Walls (one lane in three is safe, shown by a green light) and the Maintenance Lock: two red valves
+(hold E, loud) raise the water and a stair, four number pillars give the keypad code, and the door out opens.
+Everything that moves is worked out from the run's clock and seed (`updateDyn`, `plankAngle`, `moverPos`,
+`crushOut`, `memLit`), so every browser agrees without sending it.
+
+**Items** (1–5): pebbles (6 to start, 3 more from each grey stone pile every 20 s; they skip on the water), bottles
+(loud, with an echo), wind-up toys (rattle for 8 s), flares (stun the monster for 5 s if it's within 6 m, and free
+anyone it's holding) and rescue ropes (pull a downed teammate out from 8 m). A thrown item's flight is the same
+function in the thrower's browser (shown straight away) and on the host (which decides what it does: `stepProj`,
+`throwVel`). Being held by the monster for its full grab puts you **down**: a teammate holds E next to you (2.6 s)
+or throws a rope, and you come back with a 3 s shield; while down you watch a teammate. Everyone down sends the
+party back to the last checkpoint (the start of the furthest room reached).
+
+**Online:** each player writes only their own node `rooms/hp-<code>/players/<uid>`: `n`, `c`, `x`, `z`, `h`, `ts`
+(the six the shared rules need), `y`, `j` (when they joined), `my`/`li`/`lv` (their lowest feet since the last
+update, their landing count and last landing speed: the host decides what those mean), `tp` (how many host moves
+they've applied), `hd` (what they're holding E on), `a` (pose flags), `up` (upgrade levels, 6 digits), `pk` (items
+packed for the run), `rd` (ready), `ac` (their last few actions as JSON, each with a rising `i` and the run number
+`g`), `ch` (proximity chat) and `pg` (a ping). The host is whoever has the highest `he` with a published state, else
+whoever joined first; it runs the run (`hostSense` turns each player's reported position into noises, falls, downs,
+checkpoints and coins, and checks speed and floating; `hostAct` checks every throw, pebble pickup, keypad try and
+rope; `hostStep` runs the monsters, items, valves, revives and the exit) and publishes it as JSON in its own node's
+`rs` about 10 times a second (`encodeRS`; clients check every value in `decodeRS`). Players move themselves (so
+jumps feel instant) and the host moves them only by teleport (`tp`), after a fall, a too-fast move, a revive or a
+checkpoint retry. If the host leaves, the next player rebuilds the run from the last snapshot (`stateFromRS`) and
+carries on. Someone who drops out keeps their place for 60 s (`TUNING.rejoin`) and the menu offers Rejoin
+(`hushpools:last`). `?dev=1` adds a fake-lag slider to Settings for testing.
+
+**Saved in this browser** (localStorage, all `hushpools:`): `name`, `set` (settings: sensitivity, field of view,
+volumes, gentler scare, invert, graphics, dev lag, and `tips`, the tips already shown), `save` (coins, upgrade
+levels, items owned (at most 3 of each), Normal and Hard escapes, best time), `last` (the room of a run in progress,
+for Rejoin). Items you take into a run leave the shelf and whatever you didn't use comes back after it.
+
+**Coins** (no real money anywhere): 10 a room cleared and 50 for the escape, times the difficulty's factor; the
+lobby's Equipment stall sells bottles 15, toys 25, flares 30 and ropes 25, and the Upgrades stall has six upgrades
+at 40/90/160 coins a level (throw range, pebble skips and rescue speed from the start; toy battery, flare radius and
+rope reach once you've owned that item). **stats.js:** `add('escapes')`, `min('fastest', seconds)` (Normal or Hard
+only), `add('revives')`, `add('rooms')` and `add('hard')`; the Leaderboards show Elo, Fastest escape, Escapes and
+Rescues (see elo.js for how a co-op escape is rated).
+
+**Touch:** shown only on touch screens (`body.touch`): a stick on the left, drag anywhere else to look, and Jump, E,
+Throw (hold to aim), Run, Creep and Ping buttons; the HUD rearranges itself for an upright or sideways phone.
+
+**Looks:** `locker.js` (`window.SplashLooks`) draws every item in `../shop/catalog/hush-pools.js` (15 outfits, 12
+heads, 10 lights and 10 charms) and opens the game's Locker (the Locker button beside Settings on the menu, from
+`../lockerkit.js`; captains only while payments are off). `DarkFigures.swimmer(colour, me, look)` builds the suit as
+usual and then hands its parts to `SplashLooks.suit`, which swaps the suit's painting, the head and the loose cloth;
+with no look it builds exactly the plain swimmer. Cloth (capes, coats, the gown) is made of flat squares hung on the
+same bones as the body, and `SplashLooks.carry` hangs the light and the charm from the hips, where they swing as you
+move. An outfit always keeps the player's own colour as its main colour (paint it with `own` or `TM(f)`, never mixed
+with another colour, or it shows up pink), because that is how teammates tell each other apart. Lights glow but
+light nothing, and nothing a look does makes noise or changes how far anyone can see or be heard. Your look travels
+as `lk` (a short string such as `o15h12t4c7`) on your player node, only when you wear something; a client without it
+draws the plain swimmer.
+
+**Tests** aren't in this repo (it has no build step or packages): the core is checked from outside with Node
+(`node:test`: noise and hearing, wading and climbing out, the monster's states, rush, forgetting and following the
+party, item checks, seeds, the halls' doors and stepping stones, the memory tiles and keypad, coins and upgrades,
+checkpoints, wipes, revives and valves), headless bots that play whole runs with the real physics (1 to 4 bots
+escape on Easy, Normal and Hard), and two headless browsers in one online room (joining, ready, falling in and
+wading, being grabbed and going down, a rescue and the host leaving). Automated browsers get a test hook,
+`window.__hp` (`hold(true)` freezes your body, for screenshots of the landing marker). The Dark Splash rework was
+checked with its own Node tests of the CORE (one noise per mistake, the landing marker against the real physics, the
+body, saves, seeds, halls and loudness unchanged) and a jump matrix comparing the host's verdicts with the real
+landing spots, also kept outside the repo.
+
+**The shop is open** (`SHOP_OPEN = true` above `buyUpgrade`): it was closed in 1.65.1 with the cosmetic shops and
+reopened straight after, because equipment and upgrades are how you progress here. `false` closes it again
+(`buyItem` and `buyUpgrade` refuse and the buttons say "Coming soon"; what a save owns is kept).

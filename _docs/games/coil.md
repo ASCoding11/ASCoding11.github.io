@@ -1,0 +1,44 @@
+# Slither Snake
+
+`e63334287a3deaa3/coil/` · [All notes](../../README.md)
+
+Slither Snake (formerly Coil; Back Room), a snake arena (one canvas, rooms under `rooms/cl-…`, which since 20 Nov
+2026 go through the game relay (`../netrelay.js`, see below) and fall back to the Firebase Realtime Database if its
+address is blanked, public arenas `cl-pub-1…6`, same project and rules as Rumble Karts; invite links `#cl-<code>`).
+Rooms hold 10 people and the host (whoever has been in the room longest) runs bots to fill the arena to 12, sending
+them in its own node (`bh` positions, `bs` skins, names and bodies). A party launch (party.js's room `p` + 6
+characters, `isPartyRoom`) is people only: there the host runs no bots (`wantBots` gives 0), so a party of one has
+the arena to itself. Each browser judges only its own snakes' deaths. The game loop runs from animation frames; when
+they stall (the tab is hidden) a 250 ms timer steps the world in 50 ms slices so a hidden host's bots keep moving
+for everyone (its own snake stays put, as before; browsers run the timer about once a second in a hidden tab, so the
+bots then reach others once a second, smoothed by netsmooth.js).
+
+**Turkey Week** (`../events.js`, November 15 to 26, 2026): food is drawn as corn kernels and cranberries (`tkFood`,
+two small sprites) and every snake wears a pilgrim hat seen from above (`tkHat`). Where the food is, its value and
+everything sent to the room are unchanged. The game reads the one Turkey Week switch on the Back Room page (see
+`events.js` below) once, when it loads; it has no button of its own.
+
+**Wardrobe (November 2026, captains only for now):** 99 looks, drawn in code by `wardrobe.js` beside the page: 29
+colours (16 solid, 5 neon, 7 two-colour gradients, a rainbow and a flowing rainbow), 11 animal patterns, 21 design
+patterns and 22 object snakes (one pattern is worn at a time, and the ones marked "your colour" use the chosen
+colour), 13 heads (the second wave in late November 2026 added the sports, pirate, suit and robot ones: tennis ball,
+jersey stripes, racing checker, medal ribbon, pinstripe, necktie, LED strip, basketball and football patterns;
+tennis balls, rope and anchors, robot segments, cable and gold chain snakes; eye patch, tricorn, fedora, bandana,
+sweatband, bow tie and robot visor heads; a dark pattern such as pinstripe keeps a pale halo and ring so the snake
+stays easy to see), a sparkle trail and candy or coin death bursts; their names and numbers are Slither Snake's
+items in `../cosmetics.js`. Nothing about it is on the page or read from storage unless `wardrobeOn()` says this
+player may: `COIL_PUBLIC` (the one line that opens it to everyone), a captain (`../captains.js`), or `?wardrobe=1`
+on localhost or in an automated browser. A captain gets a Wardrobe button under the skin picker and wears everything
+free; the look is saved in this browser as `coil:look` and sent to the room as `lk` in the player's own node, a
+short string of slot letters and item numbers (`c` colour, `a`/`d`/`o` animal, design or object pattern, `h` head,
+`t` trail, `b` burst; for example `c19.d7.h4`), sent only while something is worn. `lookOf` accepts only that shape
+(at most 27 characters); an unknown item number draws as nothing, older pages ignore `lk` and draw the player's
+skin, and the skin index `sk` is still sent as before. `wardrobe.js` is fetched only when the Wardrobe is open to
+this player or a snake in the room wears something, so for everyone else the page draws exactly as before. A look is
+drawing only: the same segments, radius, speed and hit area as every snake. The body keeps the same number of
+drawImage calls as the plain one (the shadow and outline disc every other segment, one ball per segment, the head,
+and one overlay tile every other segment in place of the sheen dot; patterns that follow the body turn their tile
+with one setTransform each), hats are one cached sprite, and every pattern keeps a bright halo and outline round the
+body so it never melts into the floor. Bots still wear the plain skins. It has Spanish: its words and the Wardrobe's
+are in `coil/es.js` (lang.js), with a Language switch on the menu and the pause screen; bot names, and Wardrobe item
+names from cosmetics.js, stay as they are.

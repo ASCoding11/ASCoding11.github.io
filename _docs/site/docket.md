@@ -1,0 +1,18 @@
+# docket
+
+`docket/` · [All notes](../../README.md)
+
+Docket, a study planner for Canvas students (plain JavaScript, no backend; everything is saved in the student's
+browser). It imports assignments three ways: a bookmarklet that reads the Canvas API from the student's logged-in
+Canvas tab and hands the data to Docket in the URL hash (its source is the `bmSrc` block in the page), the Canvas
+calendar feed / any `.ics` or Google Calendar `.zip` export, or pasted text from a Canvas assignments page. It
+estimates time and difficulty per assignment, then schedules study sessions around calendar events and the student's
+activities. Once there are tasks the page drops its intro and leads with the plan (`body.in-use`). An imported
+assignment is matched to one that's already there by id, else by title and due time (`findSame`), so the bookmark,
+the feed and pasted text don't make copies, and a due date or class the student changed stays unless the teacher
+moves the date. The session going on right now is pinned in `S.live`, so redraws don't slide it later. Everything is
+one object in localStorage `docket:v1`; two tabs follow each other through the `storage` event, and Study hours has
+a JSON backup and restore (`tidy` fills in or drops anything damaged). The bookmark reuses an open Docket tab, so an
+import can also arrive as a `hashchange`. Its `preview.jpg` has two WebP copies beside it, `preview-1280.webp` and
+`preview-1920.webp`, which the home page shows (see `index.html`): make them again if the picture is retaken. No ads
+on this page.

@@ -6,7 +6,7 @@ description: Build or extend Slickwater (e63334287a3deaa3/slickwater/), the site
 # Open-world game (Slickwater)
 
 Slickwater is the reference. Its `DESIGN.md` is the code contract and wins over this file; the style brief is at the
-top of `js/core.js`. Read both, then the section of `README.md`, before changing anything. The repo's `CLAUDE.md`
+top of `js/core.js`. Read both, then `_docs/games/slickwater.md`, before changing anything. The repo's `CLAUDE.md`
 wins over everything.
 
 ## Stay original
