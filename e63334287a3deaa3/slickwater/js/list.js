@@ -171,6 +171,7 @@
       city/landmarks/chelsea-found
       city/landmarks/chelsea-churches
       city/landmarks/chelsea-schools
+      city/landmarks/chelseapublic
       city/landmarks/chelsearoofs
       city/landmarks/chelsea-roofs
       city/landmarks/villagesmarks
