@@ -564,5 +564,8 @@
 {"area": "downtown", "name": "The Winter Garden from the water", "at": [120, 2, 5571, 90, 14]},
 {"area": "downtown", "name": "John Street church between the towers", "at": [962, 2, 5630, 180, 14]},
 {"area": "downtown", "name": "49 Chambers Street and its light wells", "at": [960, 110, 5010, 215, -35]},
+{"area": "downtown", "name": "Foley Square's north end: 125 Worth Street", "at": [1105, 2, 4835, 300, 16]},
+{"area": "downtown", "name": "111 Centre Street and the Family Court", "at": [1085, 2, 4690, 295, 25]},
+{"area": "downtown", "name": "80 Centre Street", "at": [1100, 2, 4850, 40, 16]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
