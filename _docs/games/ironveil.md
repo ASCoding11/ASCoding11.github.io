@@ -39,7 +39,8 @@ stronger. Only your own kills count (the third value of the `hit` event says one
 down), mortars and shells too: whatever hurts the player passes its cause as the last argument of `P.damage`, and
 `BY` in `js/mission.js` has the words. On Regular, the second fall at one checkpoint or the third in a mission also
 shows "Try again on Recruit" (`#b-easy`), which changes the setting and comes back in at the checkpoint. Men who fell
-after your last checkpoint and stand up again when you fall are not counted twice in "Enemies down" (`sure`).
+after your last checkpoint and stand up again when you fall are not counted twice in "Enemies down" (`sure`); one
+whose post stays empty when you come back (`downs`) still counts.
 
 **The Château's quiet way in (23 December 2026):** an old clipped hedge walk (`clip` in `js/maps/chateau.js`, 1.2 m,
 tagged `leaf`, so it blocks sight) from the breach to behind the man at the kitchen door, x -21.5 to -18.3, z -57.5
@@ -164,7 +165,7 @@ is held: in by its west door, through two lamp-lit rooms, out by the door on the
 (`PR.farmhouse` in `props.js`: stone walls, a plank floor, a beamed ceiling, doorways 2 m wide so the path grid gets
 through, and windows with a sill you can kneel behind and shoot over; no rain falls inside). Two more men used to come
 from the barn as you reach the court; since 24 December 2026 both come only on Veteran, one on the other levels, and
-none once you have fallen there (`barn()`): a scripted beginner on Regular fell 2.3 times before the first gun, and
+none once you have fallen there (`barn()`; a page opened again has forgotten the fall): a scripted beginner on Regular fell 2.3 times before the first gun, and
 now 0.5 times. The farmhouse's windows look onto
 the gun pit and its east window onto the side of the machine-gun nest, which cannot turn that far; gun B sits at the
 end of a trench that fills the only gap in the orchard wall; the lane north of the crossroads is covered by a second
@@ -383,8 +384,8 @@ than the roads and lanes, so only the hollows listed in `PUDDLES` hold water.
 
 **How it plays** (the phases, `PH`, are `setup`, `w1`, `w2`, `tank1`, `fall`, `hold`, `tank2` and `relief`): you get
 down to the barricade with Abbott and Reyes (the first attack starts when you get near it, or after 45 s; `lean`:
-when you have not fired or thrown anything for 15 s your own men hit a quarter as often, because they used to beat
-that attack without you), and the
+during it, when you have not fired or thrown anything for 15 s, your own men hit a quarter as often, because they
+used to beat that attack without you), and the
 attack comes up the street and through the gardens and the orchard either side. When it is beaten (a checkpoint)
 there is a breath, with ammunition behind the barricade, then a second attack by the east road under mortar fire
 (`mortar()`: a whistle, then a burst 1.15 s later on open ground 8 to 22 m from you, every 2.6 to 5.4 s). When that
