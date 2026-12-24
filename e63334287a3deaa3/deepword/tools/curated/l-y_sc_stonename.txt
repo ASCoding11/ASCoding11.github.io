@@ -45,3 +45,274 @@ green aventurine
 greenstone
 gallstone
 bluestone
+
+[add]
+Headstone
+Cornerstone
+Milestone
+Footstone
+Grindstone
+Oilstone
+Waterstone
+Honestone|hone stone
+Slipstone
+Rubstone
+Scythestone
+Holystone
+Curling stone
+Runestone|rune stone
+Standing stone
+Foundation stone
+Copestone|coping stone
+Freestone
+Hardstone
+Precious stone
+Semi precious stone
+Healing stone
+Worry stone
+Firestone
+Hornstone
+Clinkstone
+Chalkstone
+Marlstone
+Ragstone
+Cementstone
+Banded ironstone
+Clay ironstone
+Blackband ironstone
+Oolitic limestone
+Crinoidal limestone
+Coral limestone
+Nummulitic limestone
+Carboniferous limestone
+Kilkenny limestone
+Purbeck stone
+Hamstone|ham stone
+Collyweston stone
+Clipsham stone
+Ancaster stone
+Doulting stone
+Beer stone
+Chilmark stone
+Hornton stone
+Craigleith sandstone
+Locharbriggs sandstone
+Hollington stone
+Mansfield stone
+Bakestone
+Snakestone
+Fairy stone
+Eagle stone
+River stone
+Sarsen stone
+Heel Stone
+Altar Stone
+Stone of Scone|stone of destiny
+Black Stone|kaaba black stone
+Bladder stone
+Tonsil stone
+Redstone
+Glowstone
+End stone
+Blackstone
+Gilded blackstone
+Mossy cobblestone
+Smooth stone
+Fire Stone
+Water Stone
+Thunder Stone|thunderstone
+Leaf Stone
+Shiny Stone
+Dusk Stone
+Dawn Stone
+Ice Stone
+Everstone
+Oval Stone
+Hard Stone
+Mega Stone
+Soul Stone
+Mind Stone
+Power Stone
+Time Stone
+Space Stone
+Reality Stone
+Sorcerer's Stone
+Resurrection Stone
+Arkenstone
+Elfstone
+Green kryptonite
+Red kryptonite
+Blue kryptonite
+Gold kryptonite
+Black kryptonite
+Westmorland green slate
+Welsh blue slate
+Green slate
+Blue slate
+Black slate
+Red slate
+Purple slate
+Grey slate|gray slate
+Red granite
+Grey granite|gray granite
+Blue granite
+Green granite
+Brown granite
+Yellow granite
+Blue pearl granite
+Absolute black granite
+Baltic brown granite
+Black galaxy granite
+Kashmir white granite
+Imperial red granite
+Tan brown granite
+Ubatuba green granite|verde ubatuba
+White Carrara marble|white carrara
+Black Marquina marble
+Connemara green marble|connemara marble
+Red marble
+Blue marble
+Grey marble|gray marble
+Yellow marble
+Brown marble
+White travertine
+Red travertine
+Silver travertine
+Golden travertine
+Greensand
+Old Red Sandstone
+New Red Sandstone
+Yellow sandstone
+White sandstone
+Green sandstone
+Pink sandstone
+Grey sandstone|gray sandstone
+Black limestone
+Grey limestone|gray limestone
+White limestone
+Yellow limestone
+Blue limestone
+Greenschist
+Blueschist
+Whiteschist
+Black shale
+Red shale
+Green shale
+Grey shale|gray shale
+Black basalt
+Blue ground
+Yellow ground
+Red clay
+Blue clay
+White clay
+Green clay
+Green earth|terre verte
+Red lead
+White lead
+Blue vitriol
+Green vitriol
+White vitriol
+Red arsenic
+Yellow arsenic
+Black lead
+Red iron ore
+Blue asbestos
+White asbestos
+Brown asbestos
+Red copper ore
+Blackjack|black jack
+Ruby silver
+Red silver ore
+Brown ochre
+White sand
+Green sand
+Pink sand
+Red sand
+Pink halite|himalayan pink salt|pink salt
+Blue halite
+Blue celestite
+Purple lepidolite
+Black spinel
+Red spinel
+Blue spinel
+Violet spinel
+Green beryl
+Yellow beryl
+White beryl
+Green amethyst
+Green quartz
+Yellow quartz
+Pink quartz
+Brown quartz
+White diamond
+Violet diamond
+Violet sapphire
+Teal sapphire
+Lavender jade
+Lavender quartz
+Lavender amethyst
+Blue jade
+Blue apatite
+London blue topaz
+Swiss blue topaz
+Sky blue topaz
+Pink topaz
+Brown topaz
+Golden topaz
+Blue tourmaline
+Red tourmaline
+Green turquoise
+Yellow turquoise
+Red onyx
+Yellow onyx
+Orange onyx
+White zircon
+Gray zircon|grey zircon
+Lavender pearl
+Silver pearl
+Golden amber
+Pink coral
+Black coral
+Golden coral|gold coral
+Orange coral
+White aventurine
+White moonstone
+Peach moonstone
+White labradorite
+Black obsidian
+Gold sheen obsidian
+Silver sheen obsidian
+Blue tiger's eye
+Golden tiger's eye
+Blue zoisite
+Green zoisite
+Pink kunzite
+Lilac kunzite
+Golden calcite
+Golden rutile|golden rutilated quartz
+Golden healer quartz
+Golden obsidian
+Blue Wittelsbach|wittelsbach-graff
+Pink Legacy
+Pink Promise
+Pink Dream
+Graff Vivid Pink
+Bulgari Blue
+Aurora Green
+Golden Eye diamond
+Golden Maharaja
+Black Star of Africa
+Black Star of Queensland
+Blue Royal diamond
+Sky Blue diamond
+Red Shield diamond
+Green tiger's eye
+Red tiger iron
+Blue opal Peruvian|peruvian blue opal
+Pink opal Peruvian|peruvian pink opal
+Black pearl Tahitian|tahitian black pearl
+Golden South Sea pearl
+White South Sea pearl
+Pink conch pearl
+Black tourmalinated quartz
+Green rutilated quartz

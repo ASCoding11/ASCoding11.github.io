@@ -44,3 +44,757 @@ ramen burger
 slugburger
 teriyaki burger
 steamed cheeseburger
+
+[add]
+Single cheeseburger
+Double hamburger
+Double burger
+Triple whopper
+Double whopper
+Bacon king
+Rodeo burger
+Rodeo king
+Western bacon cheeseburger
+Ch'king
+Texas double whopper
+Steakhouse king
+Whopper with cheese
+Mushroom swiss whopper
+Angry whopper
+Big mac with bacon
+Double big mac
+Grand big mac
+Mac jr
+Little mac
+Quarter pounder with cheese
+Double quarter pounder
+Quarter pounder deluxe
+Mcchicken
+Mcspicy
+Mcveggie
+Mcplant
+Mcroyal
+Royal deluxe
+Big tasty
+Mcbacon
+Bacon mcdouble
+Mccrispy
+Mcroyale
+Mcarabia
+Maharaja mac
+Chicken maharaja mac
+Mcaloo tikki
+Samurai mac
+Ebi filet-o|Ebi filet
+Teriyaki mcburger
+Double cheeseburger deluxe
+Daves double
+Daves triple
+Pretzel bacon pub cheeseburger
+Bourbon bacon cheeseburger
+Son of baconator
+Jr cheeseburger
+Double stack
+Big bacon classic
+Single with everything
+Double double animal style
+Protein style burger
+Flying dutchman
+3x3
+4x4
+Hamburger with onion
+Cheeseburger animal style
+Little hamburger
+Bacon burger
+Five guys cheeseburger
+All the way burger
+Famous star with cheese
+Super star
+Guacamole bacon burger
+Western bacon thickburger
+Thickburger
+Monster thickburger
+Original thickburger
+Frisco thickburger
+Six dollar thickburger
+Mushroom n swiss
+Sourdough jack
+Bacon ultimate cheeseburger
+Jumbo jack with cheese
+Big cheese jack
+Smashjack
+Buttery jack
+Double smashjack
+Cheeseburger jack
+Original steakburger
+Garlic double steakburger
+Frisco melt
+Culver deluxe
+Double butterburger
+Single butterburger
+Sonic cheeseburger
+Supersonic
+Supersonic double cheeseburger
+Quarter pound double cheeseburger
+Jr deluxe burger
+Bacon double cheeseburger deluxe
+Whataburger
+Double meat whataburger
+Triple meat whataburger
+Patty melt whataburger
+Jalapeno and cheese whataburger
+Avocado bacon burger
+Monterey melt
+Original slider
+Bacon cheese slider
+Jalapeno cheese slider
+Impossible slider
+Krystal burger
+Krystal slider
+Big angus
+Quarter pound burger
+Classic burger
+Shackburger double
+Smokestack
+Shroom burger
+Chick n shack
+Single burger
+Double burger with cheese
+Bobs big boy
+Super big boy
+Slim jim burger
+Superdog burger
+Royale
+Big n tasty
+Angus third pounder
+Angus deluxe
+Angus mushroom and swiss
+Spicy burger
+Hot burger
+Ghost pepper burger
+Habanero burger
+Sriracha burger
+Firecracker burger
+Inferno burger
+Buffalo chicken burger
+Nashville hot chicken burger
+Hot chicken burger
+Crispy chicken burger
+Fried chicken burger
+Popcorn chicken burger
+Chicken katsu burger
+Tonkatsu burger
+Katsu burger
+Pork katsu burger
+Korean fried chicken burger
+Chicken parm burger
+Chicken parmesan burger
+Chicken cordon bleu burger
+Chicken caesar burger
+Chicken avocado burger
+Chicken club burger
+Club burger
+BLT burger
+Bacon lettuce tomato burger
+Breakfast sandwich burger
+Hash brown burger
+Egg and bacon burger
+Brunch burger
+Pancake burger
+French toast burger
+Glazed donut burger
+Waffle bun burger
+Grilled cheese bun burger
+Grilled cheese sandwich burger
+Ramen bun burger
+Rice bun burger
+Pretzel burger
+Brioche bun burger
+Potato bun burger
+Sesame seed bun burger
+Whole wheat burger
+Gluten free burger
+Low carb burger
+Keto burger
+Bunless burger
+Protein style
+Lettuce burger
+Open face burger
+Plain hamburger
+Plain cheeseburger
+Kids cheeseburger
+Happy meal burger
+Mini cheeseburger
+Baby burger
+Pub burger
+Bistro burger
+Gastropub burger
+Steakhouse burger
+Gourmet burger
+Wagyu burger
+Kobe beef burger
+Angus beef burger
+Grass fed burger
+Dry aged burger
+Brisket burger
+Short rib burger
+Chuck burger
+Sirloin burger
+Ground round burger
+Venison burger
+Deer burger
+Moose burger
+Yak burger
+Alligator burger
+Gator burger
+Rabbit burger
+Horse burger
+Goat burger
+Mutton burger
+Veal burger
+Chicken thigh burger
+Ground chicken burger
+Ground turkey burger
+Bison cheeseburger
+Elk cheeseburger
+Salmon burger
+Cod burger
+Fish fillet burger
+Fried fish burger
+Mahi mahi burger
+Mahi burger
+Swordfish burger
+Ahi tuna burger
+Lobster burger
+Fried shrimp burger
+Clam burger
+Oyster burger
+Fried oyster burger
+Soft shell crab burger
+Calamari burger
+Mushroom cap burger
+Portobello burger
+Portobello mushroom burger
+Eggplant burger
+Zucchini burger
+Cauliflower burger
+Broccoli burger
+Spinach burger
+Kale burger
+Carrot burger
+Corn burger
+Pea burger
+Edamame burger
+Falafel burger
+Hummus burger
+Bean burger
+Pinto bean burger
+Kidney bean burger
+Red bean burger
+White bean burger
+Soy burger
+Seitan burger
+Textured vegetable protein burger
+Gardenburger
+Morningstar burger
+Boca burger
+Dr praegers burger
+Amys burger
+Plant based burger
+Lightlife burger
+Quorn burger
+Mycoprotein burger
+Grain burger
+Brown rice burger
+Oat burger
+Nut burger
+Walnut burger
+Cashew burger
+Sunflower seed burger
+Hemp burger
+Veg burger
+Paneer tikka burger
+Tandoori chicken burger
+Chicken tikka burger
+Butter chicken burger
+Masala burger
+Desi burger
+Bun kebab
+Anda shami burger
+Chapli kebab burger
+Dabeli
+Pav bhaji burger
+Bombay burger
+Kofta burger
+Lamb kofta burger
+Shawarma burger
+Doner burger
+Kebab burger
+Falafel slider
+Greek lamb burger
+Feta burger
+Tzatziki burger
+Mediterranean burger
+Italian burger
+Caprese burger
+Pesto burger
+Mozzarella burger
+Bruschetta burger
+Margherita burger
+Parmesan burger
+Burrata burger
+Mexican burger
+Taco burger
+Burrito burger
+Nacho burger
+Guacamole burger
+Salsa burger
+Chorizo burger
+Queso burger
+Poblano burger
+Chipotle burger
+Enchilada burger
+Sonoran burger
+Hatch chile burger
+Green chili burger
+Red chile burger
+New Mexico burger
+Southwest burger
+Santa Fe burger
+Tex mex cheeseburger
+Texas toast burger
+Texas cheeseburger
+Bbq bacon burger
+Bbq bacon cheeseburger
+Smokehouse burger
+Smoked brisket burger
+Pulled pork burger
+Kansas City burger
+Memphis burger
+Carolina burger
+Slaw burger
+Coleslaw burger
+Chili cheeseburger
+Chili size
+Hot dog burger
+Sausage burger
+Bratwurst burger
+Kielbasa burger
+Pizza cheeseburger
+Pepperoni burger
+Spaghetti burger
+Lasagna burger
+Mac n cheese burger
+Fried mac and cheese burger
+Onion ring burger
+Fried onion ring burger
+French fry burger
+Potato chip burger
+Tater tot burger
+Poutine cheeseburger
+Fried pickle burger
+Pickle burger
+Pimento cheese burger
+Pimento burger
+Peanut butter and jelly burger
+Pb and j burger
+Nutella burger
+Banana burger
+Pineapple burger
+Teriyaki pineapple burger
+Aloha burger
+Luau burger
+Kalbi burger
+Galbi burger
+Korean bbq burger
+Gochujang burger
+Bibimbap burger
+Banh mi burger
+Vietnamese burger
+Thai burger
+Thai chicken burger
+Satay burger
+Peanut satay burger
+Curry burger
+Japanese burger
+Teriyaki beef burger
+Shogun burger
+Yakiniku rice burger
+Wasabi mayo burger
+Okonomiyaki burger
+Tamago burger
+Takoyaki burger
+Chinese burger
+Bao burger
+Hong kong burger
+Pineapple bun burger
+Filipino burger
+Jollibee yumburger
+Yumburger
+Champ burger
+Aussie burger
+Australian burger
+Burger with the lot
+Beetroot burger
+Kiwiburger
+New zealand burger
+Fish and chips burger
+English burger
+British burger
+Scotch egg burger
+Haggis burger
+Black pudding burger
+Irish burger
+Guinness burger
+Stilton burger
+Canadian burger
+Maple bacon burger
+Peameal bacon burger
+Montreal burger
+Mozza burger
+Papa burger
+Mama burger
+Teen burger with bacon
+Uncle burger
+Grandpa burger
+Chubby chicken burger
+French burger
+Brie burger
+Camembert burger
+Roquefort burger
+Croque burger
+Belgian burger
+Dutch burger
+Kroket burger
+Frikandel burger
+German burger
+Schnitzel cheeseburger
+Swiss burger
+Swiss cheeseburger
+Raclette burger
+Austrian burger
+Polish burger
+Hungarian burger
+Russian burger
+Turkish burger
+Wet burger
+Islak hamburger
+Balkan pljeskavica
+Pljeskavica
+Cevapi burger
+Hamburguesa
+Mexican hamburguesa
+Argentine burger
+Brazilian burger
+X tudo
+X salada
+X bacon
+X egg
+Peruvian burger
+Chilean burger
+Cuban burger
+Frita cubana
+Puerto rican burger
+Jamaican burger
+Jerk burger
+African burger
+South african burger
+Boerewors burger
+Nigerian burger
+Egyptian burger
+Moroccan burger
+Lebanese burger
+Israeli burger
+Iranian burger
+Indian burger
+Vada pav burger
+Pav burger
+Chicken zinger
+Zinger burger
+Zinger tower
+Fillet burger
+Kfc chicken burger
+Kentucky burger
+Big crunch
+Bacon zinger
+Hardees thickburger
+Hardees monster
+Grilled burger
+Charcoal grilled burger
+Char broiled burger
+Flame grilled burger
+Pan fried burger
+Griddle burger
+Flat top burger
+Smash patty burger
+Oklahoma onion burger
+Oklahoma fried onion burger
+Thin patty burger
+Fat burger
+Kingburger
+Hamburger deluxe
+Deluxe burger
+Cheeseburger deluxe
+Classic cheeseburger
+American cheeseburger
+American burger
+All american burger
+Diner cheeseburger
+Drive in burger
+Drive thru burger
+Fast food burger
+Dollar burger
+Value burger
+Bacon smash burger
+Double smash burger
+Triple smash burger
+Single smash burger
+Smashburger classic
+Smashburger truffle mushroom swiss
+Truffle mushroom burger
+Truffle cheeseburger
+Gold leaf burger
+Gold burger
+Luxury burger
+Million dollar burger
+Foie gras burger
+Lobster roll burger
+Surf and turf burger
+Steak and egg burger
+Steak and cheese burger
+Philly cheesesteak burger
+Cheesesteak burger
+Reuben burger
+Pastrami cheeseburger
+Corned beef burger
+Rachel burger
+Bacon wrapped burger
+Bacon weave burger
+Bacon jam cheeseburger
+Candied bacon burger
+Maple glazed burger
+Honey burger
+Sweet chili burger
+Mango burger
+Mango habanero burger
+Peach burger
+Apple burger
+Cranberry turkey burger
+Thanksgiving burger
+Stuffing burger
+Christmas burger
+Holiday burger
+Halloween burger
+Black bun burger
+Black burger
+Pink burger
+Blue burger
+Rainbow burger
+Unicorn burger
+Giant burger
+Monster burger
+Mega burger
+Colossal burger
+Challenge burger
+Eating challenge burger
+Five pound burger
+Ten pound burger
+One pound burger
+Pounder
+Double pounder
+Quarter pound cheeseburger
+Half pounder
+Third pounder
+Quarter pound burger with cheese
+Mini slider
+Party slider
+Hawaiian slider
+Mini cheeseburger sliders
+Steakburger slider
+Beef slider
+Bison slider
+Pork slider
+Ham slider
+Chicken parm slider
+Buffalo slider
+Shrimp slider
+Tuna slider
+Mushroom slider
+Black bean slider
+Breakfast slider
+Egg slider
+Biscuit burger
+Croissant burger
+Bagel burger
+English muffin burger
+Ciabatta burger
+Focaccia burger
+Texas toast cheeseburger
+Kaiser roll burger
+Onion roll burger
+Pita burger
+Naan burger
+Tortilla burger
+Wrap burger
+Lettuce wrapped cheeseburger
+Cutlet burger
+Chicken cutlet burger
+Veggie cutlet burger
+Chickpea patty burger
+Lentil patty burger
+Pork patty burger
+Spam slider
+Wimpy burger
+Wimpy
+Kingsburger
+Bar burger
+Tavern burger
+Lunch counter burger
+Smash burger with onions
+Fried onion smash burger
+Animal style smash burger
+Juicy lucy burger
+Jucy lucy
+Stuffed cheeseburger
+Cheese stuffed burger
+Blue cheese stuffed burger
+Inside out burger
+Grilled onion burger
+Caramelized onion burger
+French onion burger
+Onion and mushroom burger
+Swiss mushroom burger
+Mushroom and swiss cheeseburger
+Mushroom melt
+Swiss melt
+Tuna melt burger
+Cheddar burger
+Cheddar cheeseburger
+Pepper jack burger
+Pepper jack cheeseburger
+Provolone burger
+Gouda burger
+Smoked gouda burger
+Goat cheese burger
+Brie cheeseburger
+Gruyere burger
+Havarti burger
+Muenster burger
+Ghost pepper cheeseburger
+Jalapeno popper burger
+Popper burger
+Cream cheese burger
+Fried egg cheeseburger
+Egg cheeseburger
+Bacon egg cheeseburger
+Ham and egg burger
+Pineapple bacon burger
+Avocado cheeseburger
+Avocado chicken burger
+California cheeseburger
+Cali burger
+Sprout burger
+Health burger
+Hippie burger
+Garden veggie burger
+Superfood burger
+Quinoa black bean burger
+Sweet potato black bean burger
+Turkey avocado burger
+Turkey bacon burger
+Turkey cheeseburger
+Turkey swiss burger
+Chicken cheeseburger
+Chicken bacon burger
+Chicken bacon ranch burger
+Ranch burger
+Bacon ranch burger
+Honey mustard chicken burger
+Bbq chicken burger
+Spicy chicken burger
+Spicy mcchicken
+Chicken royale
+Chicken big mac
+Chicken whopper
+Chicken fillet burger
+Fish o fillet
+Filet o fish deluxe
+Fish deluxe
+Big fish
+Ebi burger
+Teriyaki chicken filet
+Gracoro
+Bacon potato pie burger
+Samurai burger
+Lotteria burger
+Mos cheeseburger
+Mos rice burger
+Teriyaki mos burger
+Freshness burger
+Wakaba burger
+Kuro pearl
+Big america
+New york burger
+Miami burger
+Hollywood burger
+Grand canyon burger
+Dallas burger
+Chicago burger
+Detroit burger
+Michigan burger
+Minnesota burger
+Wisconsin burger
+Ohio burger
+Kentucky hot brown burger
+Hot brown burger
+Nashville burger
+Hawaii burger
+Alaska burger
+Seattle burger
+Vegas burger
+Arizona burger
+Utah burger
+Fry sauce burger
+Idaho burger
+Montana burger
+Colorado burger
+Rocky mountain burger
+Cowboy cheeseburger
+Ranch hand burger
+Rancher burger
+Trucker burger
+Lumberjack burger
+Farmers burger
+Garden fresh burger
+Country burger
+Hillbilly burger
+Redneck burger
+Southern burger
+Deep south burger
+Cajun cheeseburger
+Blackened burger
+Creole burger
+Gumbo burger
+Po boy burger
+Muffuletta burger
+New orleans burger
+Bourbon burger
+Whiskey burger
+Beer burger
+Beer cheese burger
+Stout burger
+Wine burger
+Coffee burger
+Espresso burger
+Chocolate burger
+Dessert burger
+Ice cream burger
+Cake burger
+Sweet burger
+Candy burger
+Cookie burger
+Brownie burger
+Krispy kreme burger
+Luther burger with donuts
+Donut cheeseburger
+Cronut burger

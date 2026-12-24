@@ -43,3 +43,647 @@ water clock
 leap year
 atomic clock
 metronome
+
+[add]
+Oil lamp clock
+Astrolabe
+Gnomon
+Obelisk
+Merkhet
+Chronometer
+Quartz clock
+Smart watch band
+GPS clock
+Optical clock
+Hydrogen maser
+Rubidium clock
+Strontium clock
+Nuclear clock
+Cesium fountain clock
+Carbon dating
+Radiometric dating
+Radiocarbon dating
+Half-life
+Dendrochronology
+Ice cores
+Varves
+Rock layers|strata
+Stratigraphy
+Fossils
+Moon phases
+Lunar calendar
+Solar calendar
+Lunisolar calendar
+Gregorian calendar
+Julian calendar
+Hebrew calendar|jewish calendar
+Islamic calendar|hijri calendar
+Chinese calendar
+Hindu calendar
+Aztec calendar|aztec sun stone
+Ethiopian calendar
+Persian calendar
+Buddhist calendar
+Roman calendar
+French Republican calendar
+Egyptian calendar
+Wall calendar
+Desk calendar
+Pocket calendar
+Day planner
+Agenda
+Diary
+Outlook calendar
+Egg-shaped timer
+Analog timer
+Wind-up timer
+Mechanical timer
+Gym clock
+Race clock
+Photo finish
+Starting gun
+Tide
+Tide chart|tide table
+Sun position
+Sunrise
+Sunset
+Dawn
+Dusk
+Twilight
+Morning
+Afternoon
+Evening
+Night time
+Daytime
+High noon
+Teatime
+Bedtime
+Lunchtime
+Dinnertime
+Sun dial
+Shadow clock
+Star clock
+North Star
+Big Dipper
+Constellations
+Zodiac
+Pulse
+Circadian rhythm
+Biological clock|body clock
+Internal clock
+Counting
+Counting Mississippi|one mississippi
+One one thousand
+Tick
+Tock
+Tick tock
+Beat
+Bar
+Measure
+Tempo
+BPM|beats per minute
+Cycle
+Crystal oscillator
+Quartz crystal
+Balance wheel
+Escapement
+Mainspring
+Clockwork
+Hands of a clock|clock hands
+Hour hand
+Minute hand
+Second hand
+Clock face|dial
+Roman numerals
+Chime
+Westminster chimes
+Bell tower
+Carillon
+Town clock
+Railway clock
+Railway time
+Standard time
+Greenwich Mean Time|gmt
+UTC|coordinated universal time
+Eastern Time
+Pacific Time
+Central Time
+Mountain Time
+Military time
+24-hour clock
+12-hour clock
+Unix time
+Epoch time
+Timestamp
+Time code
+Frame
+Frames per second
+Tick of a CPU|clock cycle
+CPU clock
+Real-time clock
+Network time protocol|ntp
+Internet time
+Swatch beat|swatch internet time
+Shake
+Svedberg
+Kalpa
+Yuga
+Saeculum
+Olympiad
+Lustrum
+Indiction
+Jubilee
+Triduum
+Novena
+Sennight
+Dog watch
+Night watch
+Ship's watch
+Bell on a ship
+Nychthemeron
+Ghati
+Muhurta
+Ke
+Shichen
+Hora
+Kiloannum
+Megaannum|million years
+Gigayear|billion years
+Myr
+Precambrian
+Paleozoic|paleozoic era
+Mesozoic|mesozoic era
+Cenozoic|cenozoic era
+Triassic|triassic period
+Jurassic|jurassic period
+Cretaceous|cretaceous period
+Cambrian
+Ordovician
+Silurian
+Devonian
+Carboniferous
+Permian
+Paleogene
+Neogene
+Quaternary
+Holocene
+Pleistocene
+Pliocene
+Miocene
+Oligocene
+Eocene
+Paleocene
+Hadean
+Archean
+Proterozoic
+Phanerozoic
+Anthropocene
+Bronze Age
+Iron Age
+Middle Ages
+Dark Ages
+Renaissance
+Victorian era
+Information age
+Space age
+Golden age
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday
+Sunday
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+Christmas season
+Holiday season
+Hanukkah
+Lent
+Advent
+Ramadan
+Passover
+Sabbath
+Shabbat
+Week day
+Workweek
+Business hours
+Office hours
+Shift
+Night shift
+Overtime
+Billable hour
+Work day
+Pay period
+Fiscal year
+Financial year
+Quarter of a year
+Half year|six months
+Bimonthly
+Biweekly
+Annual
+Per annum
+Leap day
+Intercalary month
+Leap month
+Lunar cycle
+Moon cycle
+Full moon
+New moon
+Blue moon
+Harvest moon
+Metonic cycle
+Saros cycle
+Sothic cycle
+Callippic cycle
+Precession of the equinoxes
+Solar cycle
+Sunspot cycle
+Monsoon season
+Rainy season
+Dry season
+Hurricane season
+Growing season
+School term
+Term
+Spring break
+Summer break
+Summer vacation
+Winter break
+Recess
+Lunch period
+Block
+Period of class|class time
+Kindergarten year
+Freshman year
+Senior year
+Gap year
+Sabbatical
+Tenure
+Term of office
+Presidential term
+Reign
+Childhood
+Adolescence
+Adulthood
+Old age
+Infancy
+Teenage years|teens
+Twenties
+Thirties
+Forties
+Fifties
+Sixties
+Seventies
+Eighties
+Nineties
+Birthday
+Anniversary
+Half birthday
+Due date
+Deadline
+Expiration date
+Best before date
+Use by date
+Shelf life
+Warranty period
+Grace period
+Probation
+Prison sentence
+Jail time
+Time served
+Countdown to launch
+T-minus
+Liftoff time
+Mission elapsed time
+Sol|martian day
+Martian sol
+Venus day
+Jupiter year
+Earth year
+Orbit
+Rotation
+Revolution
+Spin of the Earth
+Earth's rotation
+Earth's orbit
+Day and night
+Night and day
+Over
+Round
+Frame in bowling
+End in curling
+Chukker|chukka
+Bout
+Heat
+Overtime period
+Extra time
+Injury time|stoppage time
+Added time
+Half
+First half
+Second half
+Period in hockey
+Quarter in football
+Timeout
+Two-minute warning
+Buzzer
+Final whistle
+Opening bell
+Closing bell
+Trading day
+Market hours
+Lap time
+Split time
+Personal best
+World record time
+Finish time
+Race time
+Stopwatch on a phone
+Wake-up call
+Rooster crowing
+Morning alarm
+Vibrating alarm
+Speaking clock
+Time and temperature number
+Time signal
+Pips
+BBC pips
+Noon gun
+Time ball
+Angelus bell
+Call to prayer
+Bells of the hours
+Canonical hours
+Matins
+Vespers
+Compline
+Lauds
+Prime
+Terce
+Sext
+Curfew
+Last call
+Happy hour
+Rush hour
+Golden hour
+Blue hour
+Witching hour
+Zero hour
+Eleventh hour
+Quiet time
+Nap time
+Story time
+Screen time
+Free time
+Spare time
+Uptime
+Lead time
+Turnaround time
+Wait time
+Response time
+Reaction time
+Run time
+Running time
+Play time
+Showtime
+Prime time
+Air time
+Cooking time
+Baking time
+Steeping time
+Microwave timer
+Rice cooker timer
+Washing machine timer
+Dryer timer
+Sprinkler timer
+VCR clock
+DVR clock
+Cable box clock
+Stove clock
+Dashboard clock
+Radio alarm
+Tall case clock
+Wall-mounted clock
+Railroad clock
+Sunrise clock
+Moon dial
+Nocturnal
+Ring dial
+Shepherd's dial
+Pillar dial
+Equatorial sundial
+Analemma
+Armillary sphere
+Orrery
+Su Song's clock tower|su song clock
+Al-Jazari elephant clock|elephant clock
+Water wheel clock
+Fire clock
+Incense stick
+Burning rope
+Knotted rope
+Graduated candle
+Marked candle
+Tallies
+Tally marks
+Notches on a stick
+Ishango bone
+Calendar stick
+Winter count
+Medicine wheel
+Chichen Itza
+Newgrange
+Mayan long count
+Long count
+Baktun
+Katun
+Tun
+Uinal
+Kin
+Rado
+Oris
+IWC
+Hublot
+Jaeger-LeCoultre
+Vacheron Constantin
+Breguet
+Blancpain
+Girard-Perregaux
+Ulysse Nardin
+A. Lange & Söhne|a lange and sohne
+Glashütte Original
+Nomos
+Junghans
+Sinn watch
+Guess watch
+Skagen
+Daniel Wellington
+MVMT
+Shinola
+Timex Ironman
+Casio F-91W
+Apple Watch Ultra
+Garmin Forerunner
+Coros
+Withings
+Moto 360
+Pebble watch
+Fossil smartwatch
+Galaxy Watch
+Swiss watch
+Deck watch
+Dress watch
+Racing chronograph
+Flyback chronograph
+Tachymeter
+Moonphase watch
+Minute repeater
+GMT watch
+World timer
+Diver's bezel
+Rotating bezel
+Smart clock
+Alarm clock app
+Stopwatch feature
+Projection alarm clock
+Classroom clock
+Bathroom clock
+Outdoor clock
+Post clock
+Public clock
+Water clock in China
+Hourglass at church
+Sand glass for preaching
+Pulpit hourglass
+Boggle timer
+Pictionary timer
+Game timer
+Board game sand timer
+Digital chess clock
+Debate timer
+Presentation timer
+Toastmasters timer
+Parking timer
+Laundry timer
+Tachograph
+Hour meter
+Engine hour meter
+Time clock card
+Timesheet
+Time card
+Attendance register
+Logbook
+Ship's log
+Captain's log
+Hours log
+Flight time
+Flight hours
+Block time
+Airtime minutes
+Billing cycle
+Credit hours
+Semester hours
+Clock hours
+Contact hours
+Service hours
+Community service hours
+Volunteer hours
+Study hours
+Quiet hours
+Visiting hours
+Opening hours
+Closing time
+Morning bell
+Tardy bell
+Lunch bell
+Dismissal bell
+Factory whistle
+Steam whistle
+Noon siren
+Midnight bells
+New Year's countdown
+Ball drop
+Death clock
+Paper chain countdown
+Days until
+Weekly planner
+Monthly planner
+Yearly planner
+Bullet journal
+Habit tracker
+Gantt chart
+Timeline
+Time line
+Chronology
+Regnal year
+Anno Domini|ad
+BC|before christ
+BCE
+CE
+Before Present|bp
+Year zero
+Y2K
+Leap week
+Quarter day
+Cross-quarter day
+Equinoxes and solstices
+Midsummer
+Midwinter
+Spring equinox
+Autumn equinox
+Summer solstice
+Winter solstice
+Lammas
+Michaelmas
+Candlemas
+Martinmas
+Whitsun
+Yuletide
+Twelve Days of Christmas
+Twelfth Night
+Split second
+Nanosecond count
+Zeptosecond
+Yoctosecond
+Kilosecond
+Megasecond
+Gigasecond
+Terasecond
+Petasecond
+Exasecond
+Hectosecond
+Decasecond
+Decisecond
+Centisecond
+Blink
+Two shakes of a lamb's tail
+Trice
+Tick of the clock
+Twinkling of an eye
+Bicentennial
+Sesquicentennial
+Tercentenary
+Quincentenary
+Quinquennium
+Sexennium
+Septennium
+Octennium
+Novennium
+Decennium
+Jubilee year
+Silver jubilee
+Golden jubilee
+Diamond jubilee
+Platinum jubilee
+Ruby anniversary
+Silver anniversary
+Golden anniversary

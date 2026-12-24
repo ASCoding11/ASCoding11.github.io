@@ -44,3 +44,238 @@ give and go
 no-look pass
 tear drop
 windmill dunk
+
+[add]
+Jumper|jump shooter
+Runner|running floater
+Hook shot left handed
+Fadeaway jumper
+Turnaround fadeaway
+Step back three
+Sidestep three
+Pull up three
+Transition three
+Deep three
+Four point play
+Three point play
+Tip dunk
+Putback|put back
+Follow up shot
+Bank shot three
+Off the backboard alley oop|off the glass alley oop
+Alley oop dunk
+Cradle dunk
+Rock the cradle
+Eastbay dunk|east bay funk dunk
+Honey dip
+Elbow dunk
+Under the legs dunk
+Reverse windmill
+Double clutch
+Double clutch dunk
+Two hand tomahawk
+Statue of Liberty dunk
+Kiss the rim
+Off the backboard dunk
+Baseline reverse
+Flush
+Slam
+Throwdown
+Facial
+Posterizer
+Hammer dunk
+Behind the head dunk
+Scorpion dunk
+Wrap around dunk
+Hop step layup
+Euro step layup
+Floater in the lane
+Push shot
+Two handed set shot
+Hook pass
+Shovel pass
+Dish
+Assist
+Kick out
+Drive and kick
+Drive and dish
+Penetrate|penetration
+Wrong foot layup
+Mikan layup
+Up and under move
+Dream shake move|Hakeem dream shake
+Shimmy
+Hesi pull up
+Shake and bake
+Stutter step
+Crossover dribble
+Behind the back dribble
+Between the legs dribble
+Through the legs crossover
+Killer cross
+UTEP two step
+Iverson crossover
+Shamgod crossover
+Hang dribble
+Push crossover
+Tween
+Chop step
+Retreat dribble
+Control dribble
+Crossover step back
+Spin dribble
+Reverse pivot
+Front pivot
+Jump stop
+Two step
+Flop|flopping
+Take a charge
+Block out
+Offensive rebound
+Defensive rebound
+Tip out
+Outlet
+Fast break layup
+Secondary break
+Early offense
+Transition offense
+Half court offense
+Run and gun
+Seven seconds or less
+Pace and space
+Spread offense
+Dribble drive offense
+Swing offense
+Shuffle offense
+UCLA cut
+Shuffle cut
+Basket cut
+Face cut
+Back cut
+Give and go play
+Split action
+Spain pick and roll
+Handoff
+Pin down
+Cross screen
+Wedge screen
+Rip screen
+Shuffle screen
+Hammer screen
+Ghost screen
+Slip screen
+Screen and roll
+Pick and slip
+Double screen
+Floppy
+Elbow action
+Hammer action
+Chicago action
+Iverson cut
+Zipper cut
+Stack offense
+Box set
+Horns flare
+Pistol action
+Weave
+Post entry
+High post
+Low post
+Post move
+Up fake
+Ball fake
+Head fake
+Pass fake
+Baseline drive
+Middle drive
+Isolation play
+Clear out
+Trap defense
+Zone press
+Diamond press
+2 2 1 press
+1 2 1 1 press
+Run and jump
+Matchup zone
+Amoeba defense
+2 1 2 zone
+Junk defense
+Full court man to man
+Pack line defense
+Shell drill
+Ice the pick and roll
+Show
+Drop coverage
+Blitz
+Hard hedge
+Switch everything
+Help side defense
+Rotation
+Steal and score
+Pickpocket
+Strip
+Deflection
+Interception
+Block shot|blocked shot
+Rejection
+Chase down
+Pin the ball on the glass
+Sky hook shot
+Last second shot
+Game winner
+Half court heave
+Full court shot
+Bounce pass alley oop
+Behind the back alley oop
+Jump pass
+Two hand chest pass
+Overhead outlet
+Push pass
+Hockey assist
+Dime
+Swish
+Nothing but net
+Airball
+And one finish
+Splash
+Rainbow shot
+Moon ball
+Underhanded free throw
+Granny style free throw
+Bank it in
+Off the glass
+Pump fake layup
+Up and under layup
+Inside hand layup
+Two hand flush
+Putback slam
+Tip in dunk
+Lay in
+Finger roll layup
+Kiss off the glass
+Sideline out of bounds play
+Baseline out of bounds play
+Lob play
+Box and one defense
+Hand check
+Intentional fouling
+Full court pass
+Hail Mary pass
+Stop and pop
+Catch and shoot three
+Fade
+Turnaround
+Post fade
+Dirk fadeaway|one leg fadeaway
+Rip move
+Jab series
+Hop gather
+Long step
+Skip step
+Reverse spin
+Spin cycle
+Seal
+Duck in
+Pin
+Swim move
+Shot put

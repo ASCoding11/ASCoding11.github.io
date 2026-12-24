@@ -45,3 +45,712 @@ dog's microchip
 crowd
 license plate
 shipping container
+
+[add]
+Membership card
+Student ID|student id card
+Employee badge|work badge
+Key card|keycard
+Credit card
+Debit card
+Contactless card
+Oyster card
+Transit card
+MetroCard
+Clipper card
+Charlie Card
+Suica card
+Octopus card
+Smart card
+Driver's license|drivers license
+Health card
+Medicare card
+Voter ID
+Green card
+Visa|travel visa
+Residence permit
+National ID card
+Biometric passport
+E-passport
+Boarding pass on phone|mobile boarding pass
+Concert ticket
+Sports ticket
+Theme park ticket
+Museum ticket
+Ski pass|lift pass
+Festival wristband
+Rail pass
+Ferry ticket
+Plane ticket
+Bus ticket
+Subway ticket
+Parking stub
+Parking permit
+Toll tag
+FasTrak
+SunPass
+Car registration
+VIN|vin number
+Shipping label
+Tracking number
+Parcel|parcel label
+Mail
+Return label
+Delivery barcode
+Pharmacy label
+Prescription bottle
+Patient wristband
+Blood bag
+Specimen tube
+Test tube
+Vaccine vial
+Medical chart
+X-ray
+MRI|mri scan
+CT scan|cat scan
+PET scan
+Ultrasound
+Sonogram
+Mammogram
+Bone density scan
+Dental x-ray
+Echocardiogram
+Brain scan
+Liver
+Kidney
+Gallbladder
+Thyroid
+Pancreas
+Bladder
+Prostate
+Pelvis
+Hip
+Shoulder
+Ankle
+Wrist
+Neck
+Chest
+Abdomen
+Skull
+Foot
+Unborn baby|fetus
+Pregnant belly
+Breast tissue
+Blood vessels
+Arteries
+Veins
+Eye retina
+Palm|palm print
+Vein pattern
+Finger
+Thumbprint
+Face ID
+Voice
+Body temperature|forehead
+Temperature
+Skin
+Mole
+UPC
+ISBN
+Serial number
+Model number
+Product code
+SKU
+Price label
+Shelf label
+Shopping cart items
+Eggs
+Butter
+Cheese
+Yogurt
+Juice carton
+Bottle of water
+Wine bottle
+Beer
+Frozen pizza
+Ice cream tub
+Chicken
+Bananas
+Apples
+Potatoes
+Onions
+Rice bag
+Pasta box
+Flour
+Sugar
+Coffee bag
+Tea box
+Peanut butter
+Jam jar
+Ketchup
+Cookies
+Crackers
+Snack bag
+Gum
+Granola bar
+Toilet paper
+Paper towels
+Toothpaste
+Soap
+Deodorant
+Laundry detergent
+Dish soap
+Batteries
+Light bulbs
+Diapers
+Baby formula
+Pet food
+Dog food
+Cat litter
+Greeting card
+Birthday card
+Wrapping paper
+Flowers
+Plants
+Clothing tag
+Jeans
+Dress
+Socks
+Hat
+Jewelry
+Watch
+Electronics
+Headphones
+Phone case
+Charger
+Video game cartridge
+Board game
+Lego set
+Book barcode
+Library book
+DVD case
+Vinyl record
+Concert program
+Coupon book
+Digital coupon
+Rewards app
+Store app
+Gift receipt
+Return receipt
+Invoice
+Bill payment slip
+Utility bill
+Bank statement
+Pay stub
+Tax form
+W-2
+Contract
+Lease
+Mortgage papers
+Deed
+Will
+Diploma
+Certificate
+Marriage certificate
+Death certificate
+Medical records
+Insurance claim
+Doctor's note
+School form
+Permission slip
+Field trip form
+Application form
+Job application
+Resume
+Cover letter
+Transcript
+College application
+Exam paper
+Multiple choice test
+Bubble sheet|scantron
+Answer sheet
+Ballot
+Voting ballot
+Survey
+Census form
+Questionnaire
+Attendance sheet
+Sign-in sheet
+Timesheet
+Time card
+Punch card
+Notes
+Class notes
+Lecture notes
+Handout
+Flyer
+Brochure
+Pamphlet
+Business card
+Postcard
+Invitation
+Thank you note
+Old letters
+Family photos
+Slides|photo slides
+Film negatives
+Polaroid
+Yearbook photo
+Baby photo
+Old documents
+Historical documents
+Manuscript
+Ancient scroll
+Dead Sea Scrolls
+Old map
+Blueprint
+Floor plan
+Architectural drawing
+Sketch
+Comic
+Child's artwork
+Kid's drawing
+Sheet music
+Song lyrics
+Crossword
+Sudoku
+Puzzle
+Treasure map
+Book page
+Chapter
+Article
+Headline
+Table of contents
+Index of a book
+Dictionary
+Phone book
+Directory
+Classified ads
+Job listings
+Want ads
+Obituaries
+Bus schedule
+Timetable
+Train schedule
+Departure board
+Flight board
+Program guide
+TV guide
+Channels
+Radio dial
+Airwaves
+Frequencies
+Police scanner
+Emergency channels
+Weather radar
+Radar
+Sonar
+Seafloor
+Shipwreck
+Sunken ship
+Coral reef
+Glacier
+Ice sheet
+Volcano
+Earth's surface
+Mountains
+Terrain
+Landscape
+Forest
+Farmland
+Crop field
+Moon surface
+Mars
+Asteroid
+Comet
+Galaxy
+Night sky
+Exoplanet
+Deep space
+Satellite image
+Aerial photo
+Archaeological site
+Ancient ruins
+Pyramid
+Tomb
+Artifact
+Skeleton
+Meteorite
+Rock sample
+Ice core
+Tree rings
+Ancient pottery
+Museum piece
+Sculpture
+Monument
+Bridge
+Tunnel
+Pipeline
+Underground pipes
+Wall studs
+Stud finder
+Wiring
+Ceiling
+Attic
+Basement
+House
+3D model
+Car crash scene
+Fingerprints at a crime scene
+Evidence
+Suspect
+Mugshot
+Security camera footage
+Airport security
+Body scanner
+Suitcase|bags
+Hand luggage
+Checked bag
+Carry-on bag
+Belt
+Jacket
+Wallet
+Keys
+Liquids
+Metal detector
+Cargo container
+Freight
+Truck at the border
+Border crossing
+Vehicle at customs
+Imports
+Mailbag
+Warehouse shelf
+Stock
+Inventory tag
+Asset tag
+RFID tag
+NFC tag
+Smart tag
+Microchip
+Cat's microchip
+Pet microchip
+Horse microchip
+Ear tag
+Cattle tag
+Livestock
+Bird band
+Tagged fish
+Wildlife
+Animal tracks
+Perimeter
+Battlefield
+Enemy territory
+Hidden cameras
+Underside of a car
+Bluetooth devices
+Nearby devices
+Ports
+Computer
+Hard disk
+Memory card
+Flash drive
+Malware
+Spyware
+Spam
+Email attachment
+Downloads
+Download file
+Software
+Code
+Source code
+Database
+Server
+Cloud storage
+Documents folder
+Login QR code
+Wi-Fi QR code
+Payment QR code
+Menu QR code
+Venmo code
+Cash App code
+PayPal QR code
+Zelle code
+WeChat code
+Alipay code
+Spotify code
+Discord QR code
+Instagram nametag
+TikTok code
+WhatsApp QR code
+Facebook Messenger code
+Contact card
+vCard
+Digital ticket
+Mobile ticket
+Apple Wallet pass
+Google Wallet pass
+COVID pass|covid certificate
+Health pass
+Check-in code
+Event check-in
+Conference badge
+Lanyard
+Visitor pass
+Guest pass
+Library pass
+Hall pass
+Lunch card
+Cafeteria card
+Meal plan card
+Dorm key card
+Locker key
+Locker code
+Bike lock code
+E-scooter
+Lime scooter
+Bird scooter
+Rental bike
+Citi Bike
+Car share
+Charging station
+Parking meter
+Pay station
+Kiosk
+Ticket machine
+Arcade card
+Dave and Buster's card|power card
+Chuck E. Cheese card
+Arcade game card
+Trading card
+Baseball card
+Magic card|magic the gathering card
+Yu-Gi-Oh card
+Collectible
+Coin
+Banknote|bill money
+Counterfeit money
+Hundred dollar bill
+Check deposit|mobile check deposit
+Lottery scratch-off|scratch card
+Betting slip
+Bingo card
+Keno ticket
+Casino chip
+Loyalty points
+Toy with a code
+Webkinz code
+Disney Infinity figure
+Lego Dimensions figure
+Starlink figure
+Nintendo amiibo card
+Pokemon Go code
+Game code
+Code on a box
+Promo code
+Bottle cap code
+Cereal box code
+Book QR code
+Museum audio guide code
+Plant tag
+Wine label
+Nutrition label
+Ingredients list
+Food label
+Allergy info
+Expiry date
+Price tag barcode
+Clothes label
+Care label
+Robot vacuum room map
+Handwriting
+Signature page
+Fingerprint scanner
+Fax
+Photocopy
+Copy
+Document to PDF
+Receipt app
+Expense receipts
+Business receipts
+Medical bills
+School ID
+College ID
+Campus card
+Library ID
+Gym card
+Gym pass
+Pool pass
+Club card
+Nightclub ID
+Bar ID|ID at a bar
+Age check
+Alcohol purchase ID
+Cigarette pack
+Vape
+Lottery numbers
+Raffle number
+Bib number|race bib
+Timing chip
+Racing chip
+Finish line chip
+Horse race ticket
+Food truck menu
+Restaurant check
+Restaurant receipt
+Tip screen
+Paper menu
+Table tent
+Wine list
+Room service menu
+Recipe card
+Cookbook page
+Baby's heartbeat
+Heart rhythm
+Pulse
+Oxygen level
+Blood sugar sensor|glucose sensor
+Continuous glucose monitor
+Insulin pump
+Pill pack
+Medication barcode
+Patient ID
+Hospital chart
+Surgical tools
+Hospital bed
+Lab results
+Test strip
+COVID test
+Pregnancy test
+Rapid test
+Brain waves
+Nerves
+Muscles
+Joints
+Tendons
+Ligaments
+Cartilage
+Spinal cord
+Bone marrow
+Breast
+Lymph nodes
+Colon
+Intestines
+Appendix
+Ovaries
+Uterus
+Sinuses
+Jaw
+Tooth roots
+Eye pressure
+Fingernail
+Scalp
+Hair follicles
+Tumour scan|cancer scan
+Lump
+Fracture
+Broken bone
+Injury
+Concussion
+Stroke
+Blood clot
+Kidney stone
+Gallstones
+Shrapnel
+Swallowed object
+Verse
+Line of poetry
+Contract fine print|fine print
+Terms and conditions
+Small print
+Coastline
+Sand with a metal detector
+Field with a metal detector
+Lawn
+Audience
+Faces in a crowd
+Stands at a stadium
+Bookshelf
+Library shelves
+Store shelves
+Menu board
+Price list
+Shopping list
+To-do list
+Guest list
+Roster
+Team sheet
+Lineup
+Scoreboard
+Results list
+Leaderboard
+Exam results
+Class list
+Seating chart
+Spreadsheet
+Report
+Contract draft
+Proof
+Galley proof
+Newspaper headlines
+Tabloid
+Comic strip
+Cartoon
+Notice board
+Bulletin board
+Job board
+Billboard
+Road signs
+Street signs
+Street map
+Subway map
+Mall map
+Floor directory
+Departures screen
+Store directory
+Phone screen
+Notifications
+Inbox
+Text messages
+Group chat
+Social media feed
+News feed
+Search results
+Headlines online
+Contacts list
+Calendar
+Itinerary
+Wristband barcode
+Pallet label
+Box label
+Crate
+Carton
+Case of soda
+Bulk item
+Tire
+Car part
+Auto parts
+Car's computer|OBD code
+Engine code
+Car diagnostics
+Smart meter
+Gas meter
+Electric meter
+Water meter reading
+Thermostat
+Room temperature
+Infrared camera
+Thermal image
+Mold
+Radon level
+Radiation
+Geiger counter
+Nuclear plant
+Fuel rods
+Uranium ore
+Gamma rays
+Radio telescope signals
+Alien signals
+SETI signals
+Radio waves
+Cosmic rays
+Earthquake waves|seismic waves
+Ocean temperature
+Clouds
+Storm
+Hurricane
+Tornado
+Lightning
+Wildfire
+Smoke
+Weather satellite image

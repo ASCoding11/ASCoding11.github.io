@@ -45,3 +45,851 @@ AlphaGo
 Deep Blue
 Duolingo Max
 NotebookLM
+
+[add]
+Gemini Advanced
+Gemini Live
+Gemini Nano
+Gemini Flash
+Gemini Pro
+Gemma
+Claude Opus
+Claude Sonnet
+Claude Haiku
+Claude Instant
+Llama 2
+Llama 3
+Llama 4
+Mixtral
+Falcon
+Phi
+Command R
+Cohere
+Inflection
+Janitor AI
+Chai
+Talkie
+Nomi
+Kindroid
+Paradot
+Anima
+Instagram AI
+WhatsApp AI
+Meta AI glasses|Ray-Ban Meta
+Humane AI Pin
+Rabbit R1
+Friend pendant
+Limitless pendant
+Plaud
+Fathom
+tl,dv
+Microsoft Teams Copilot
+Google Duet AI
+Gemini in Gmail
+Smart Compose
+Smart Reply
+Help me write
+Magic Compose
+Circle to Search
+Google Now
+Google Duplex
+Google Photos Magic Editor
+Best Take
+Audio Magic Eraser
+Live Translate
+Call Screen
+Pixel Recorder
+Live Caption
+Lookout
+Be My AI
+Seeing AI
+Envision AI
+Voice Access
+Dragon NaturallySpeaking|Dragon
+Nuance
+Samsung Bixby Vision
+Alexa Show
+Echo Dot
+Echo Show
+Nest Hub
+Nest Mini
+Google Nest
+Sonos Voice Control
+Siri Shortcuts
+Apple Image Playground
+Genmoji
+Visual Intelligence
+Samsung Galaxy AI Circle to Search
+Galaxy AI Live Translate
+Huawei Celia
+Xiaomi Xiao AI|XiaoAI
+Tmall Genie
+Baidu DuerOS
+Alice voice assistant|Yandex Alice
+Marusia
+Clova
+Naver HyperCLOVA
+Kakao i
+SK Telecom NUGU
+Doubao
+Kimi Chat
+Moonshot AI
+Zhipu GLM|ChatGLM
+Baichuan
+MiniMax
+Hailuo AI
+Qwen Chat
+Hunyuan
+Spark Desk|iFlytek Spark
+SenseNova
+Yi
+StepFun
+Manus AI
+Genspark
+Felo
+Phind
+Kagi Assistant
+Brave Search AI
+DuckDuckGo AI Chat|Duck.ai
+Arc Search
+Opera Aria
+Edge Copilot
+Microsoft Designer Image Creator
+Bing Image Creator
+DALL-E 2
+DALL-E 3
+GPT Image
+GPT-4 Turbo
+GPT-4o mini
+GPT-4.1
+GPT-5 mini
+o3
+o3 mini
+o4 mini
+ChatGPT Plus
+ChatGPT voice mode|Advanced Voice Mode
+ChatGPT Atlas
+Custom GPTs
+OpenAI Whisper|Whisper
+Sora 2
+Codex CLI
+Operator agent
+Deep Research
+Midjourney v6
+Flux
+Black Forest Labs
+Stable Diffusion XL|SDXL
+Stable Video Diffusion
+Stable Audio
+DreamStudio
+Automatic1111
+ComfyUI
+Fooocus
+InvokeAI
+NightCafe
+Artbreeder
+Deep Dream|DeepDream
+Prisma
+Lensa
+FaceApp
+Remini
+Reface
+Wombo
+Dream by Wombo
+Picsart AI
+Fotor
+Photoroom
+remove.bg
+Topaz Photo AI
+Topaz Video AI
+Luminar Neo
+Lightroom Denoise
+Adobe Sensei
+Adobe Podcast
+Adobe Express
+Firefly Image
+Generative Expand
+Content-Aware Fill
+Krea
+Playground AI
+Recraft
+Clipdrop
+Microsoft Paint Cocreator
+Paint Cocreator
+Copilot Plus PC
+Windows Studio Effects
+NVIDIA Broadcast
+NVIDIA DLSS|DLSS
+NVIDIA Canvas
+GauGAN
+Chat with RTX
+Runway Gen-3
+Runway Gen-4
+Pika Labs
+Luma Dream Machine
+Hailuo
+Kling AI
+Vidu
+Hedra
+HeyGen
+D-ID
+Captions app
+Opus Clip
+Vizard
+CapCut AutoCut
+Invideo AI
+Lumen5
+Pictory
+Wonder Studio
+Move AI
+DeepMotion
+Meshy
+Tripo
+Luma Genie
+Spline AI
+Udio AI
+Suno AI
+AIVA
+Boomy
+Soundraw
+Mubert
+Riffusion
+Moises
+LALAL.AI
+Lyria
+MusicLM
+MusicGen
+Jukebox
+Magenta
+Voice.ai
+Uberduck
+FakeYou
+Respeecher
+Resemble AI
+Play.ht
+WellSaid Labs
+NaturalReader
+Voicemod
+Krisp
+Rev
+Trint
+Sonix
+Fireflies.ai
+Read AI
+Copy.ai
+Writesonic
+Rytr
+Sudowrite
+NovelAI
+AI Dungeon
+Hemingway Editor
+ProWritingAid
+Wordtune
+LanguageTool
+Microsoft Editor
+Grammarly GO
+Jenni AI
+Elicit
+Consensus
+Scite
+Semantic Scholar
+Connected Papers
+Research Rabbit
+Humata
+ChatPDF
+Scholarcy
+Wolfram Alpha
+Mathway
+Symbolab
+Socratic by Google
+Photomath AI
+Microsoft Math Solver
+Question AI
+Answer AI
+Studdy
+Khanmigo tutor
+Duolingo Video Call|Lily
+Speak app
+Praktika
+ELSA Speak
+Babbel
+Google Read Along
+Read Along
+Gradescope
+Quizizz AI
+Brisk Teaching
+Diffit
+Eduaide
+Curipod
+Copyleaks
+Originality.ai
+ZeroGPT
+Undetectable AI
+QuillBot Paraphraser
+GitHub Copilot Chat
+Copilot Workspace
+Tabnine
+Codeium
+Windsurf
+Amazon CodeWhisperer
+Amazon Q Developer
+Sourcegraph Cody
+Cody
+Replit Agent
+Replit Ghostwriter
+Bolt.new|Bolt
+Firebase Studio
+Google AI Studio
+Jules
+Gemini CLI
+Aider
+Cline
+JetBrains AI Assistant
+Kiro
+OpenHands
+AutoGPT
+BabyAGI
+AgentGPT
+LangChain
+LlamaIndex
+CrewAI
+Ollama
+LM Studio
+GPT4All
+Open WebUI
+Hugging Chat|HuggingChat
+Perplexity Comet
+Notion AI Q&A
+Otter AI Chat
+Superhuman AI
+Gmail Smart Compose
+Outlook Copilot
+Zoom AI
+Slack AI
+Salesforce Agentforce
+ServiceNow AI
+IBM Watson Assistant
+Watsonx
+Amazon Lex
+Amazon Polly
+Amazon Rekognition
+Amazon Bedrock
+Azure OpenAI
+Google Vertex AI
+Dialogflow
+Rasa
+Microsoft Bot Framework
+Power Virtual Agents
+Zendesk AI
+Intercom Fin
+Kore.ai
+LivePerson
+Erica
+Bank of America Erica
+Capital One Eno|Eno
+Domino's Dom
+Tesla Grok
+Mercedes MBUX|MBUX
+BMW Intelligent Personal Assistant
+Ford SYNC
+Tesla FSD
+Zoox
+Mobileye
+Roomba j7
+Boston Dynamics Spot|Spot
+Atlas robot
+Sophia the robot|Sophia
+Ameca
+Pepper robot|Pepper
+Nao
+Asimo
+Aibo
+Vector robot
+Cozmo
+Moxie
+Jibo
+Loona
+Figure 01
+Unitree
+Neo robot
+Tesla Bot
+AlphaStar
+AlphaGo Zero
+AlphaCode
+AlphaTensor
+AlphaDev
+AlphaProof
+AlphaGeometry
+AlphaEvolve
+AlphaMissense
+GraphCast
+GenCast
+MuZero
+Gato
+Libratus
+Pluribus
+Cicero
+Leela Chess Zero
+Leela Zero
+Komodo
+KataGo
+TD-Gammon
+Chinook
+Watson Jeopardy
+Project Debater
+Deep Thought
+Shakey the robot
+ELIZA chatbot
+PARRY chatbot
+Racter
+Dr Sbaitso
+Jabberwacky bot
+Microsoft Tay
+Microsoft Zo
+Rinna
+BlenderBot
+Galactica
+OPT
+BERT
+GPT-2
+T5
+AlexNet
+ResNet
+YOLO
+OpenCV
+Keras
+scikit-learn
+JAX
+Caffe
+Teachable Machine
+Quick Draw|Quick, Draw!
+AutoDraw
+Semantris
+Google Arts and Culture selfie
+Talk to Books
+Pixel Call Assist
+Hold for Me
+Magic Eraser Photos
+Photo Unblur
+Night Sight
+Smart HDR
+Deep Fusion
+Live Text
+Visual Look Up
+Siri suggestions
+Memories in Photos
+Spotify AI DJ
+Spotify AI playlist
+YouTube Music Ask
+TikTok For You page|For You page
+TikTok AI Alive
+Instagram Explore
+Pinterest Lens
+Amazon Alexa skills
+Amazon Astro
+Ring AI
+Nest Aware
+Wyze AI
+Arlo smart alerts
+Ecobee
+Nest thermostat
+Google Translate camera
+Microsoft Translator
+iTranslate
+Papago
+Reverso
+Yandex Translate
+Baidu Translate
+Translate app
+Pocketalk
+Timekettle
+Character.ai voice
+Pi AI
+Copilot Vision
+Gemini Robotics
+Project Astra
+Project Mariner
+NotebookLM Audio Overviews|Audio Overview
+Illuminate
+Whisk
+ImageFX
+MusicFX
+VideoFX
+Veo 2
+Veo 3
+Imagen 3
+Imagen 4
+Nano Banana Pro
+Aurora image model
+Grok 4
+xAI
+Claude for Chrome
+Claude Artifacts
+Computer Use
+Model Context Protocol|MCP
+Anthropic
+Mistral Le Chat
+DeepMind
+Google DeepMind
+OpenAI ChatGPT app
+Hume AI
+Cartesia
+Deepgram
+AssemblyAI
+Speechmatics
+Microsoft VALL-E
+Voice Engine
+Pi voice
+Claude Opus 4
+Claude Sonnet 4
+Claude 3
+Claude 2
+Gemini 2.5 Pro
+Gemini 3
+Gemini Ultra
+Gemini Deep Research
+Gemini Canvas
+Gemini Code Assist
+Duet AI
+Google Assistant Driving Mode
+Google Lens Search
+Google Search Labs
+SGE|Search Generative Experience
+Bing Copilot
+Copilot Pro
+Copilot Studio
+Copilot in Excel
+Copilot in Word
+Copilot in PowerPoint
+Copilot in Edge
+Copilot Pages
+Copilot Voice
+Copilot Labs
+Phi-3
+Phi-4
+Turing-NLG
+Cortana in Windows
+Siri on Mac
+Siri on Apple Watch
+Apple Neural Engine
+Apple Intelligence Siri
+ChatGPT search
+SearchGPT
+GPT Store
+ChatGPT for Mac
+ChatGPT Edu
+ChatGPT Enterprise
+ChatGPT Team
+ChatGPT Pro
+GPT-4V
+GPT-5.1
+GPT-5.2
+o1 pro
+o3 pro
+o4
+DALL-E Mini
+Whisper API
+Codex Cloud
+Sora app
+Meta AI app
+Llama 3.1
+Llama 3.2
+Llama 3.3
+Code Llama
+Segment Anything|SAM
+Make-A-Video
+Movie Gen
+AudioCraft
+SeamlessM4T
+NLLB
+Voicebox
+Imagine with Meta
+BlenderBot 3
+Grok 2
+Grok 4 Heavy
+Grok Companions
+Aurora xAI
+DeepSeek V3
+DeepSeek Coder
+DeepSeek Chat
+Qwen 2.5
+QwQ
+Qwen3
+Kimi K2
+GLM-4
+Doubao Seedance|Seedance
+Seedream
+Jimeng
+Kling 2
+Hunyuan Video
+Mistral Large
+Mistral Small
+Codestral
+Pixtral
+Magistral
+Devstral
+Mistral 7B
+Falcon 180B
+Jamba
+AI21 Jurassic
+Aya
+Reka
+Nemotron
+OLMo
+BLOOMZ
+Stable LM
+StableCode
+MPT
+Orca 2
+WizardLM
+Pythia
+GPT-NeoX
+GPT-Neo
+Cerebras-GPT
+Grok-1
+Perplexity Pro
+Perplexity Spaces
+You.com Smart Assistant
+Neeva
+Consensus AI
+Scispace
+Paperpal
+Trinka
+Writefull
+Smodin
+Hix AI
+WriteHuman
+StealthGPT
+GPTZero Detector
+Winston AI
+Sapling
+Content at Scale
+Surfer SEO
+Frase
+MarketMuse
+Anyword
+Peppertype
+Copysmith
+Hypotenuse AI
+Ocoya
+Predis.ai
+Ad Creative AI
+Lately
+Buffer AI Assistant
+Hootsuite OwlyWriter
+Canva Magic Write
+Canva Magic Media
+Canva Magic Design
+Canva Magic Studio
+Adobe Acrobat AI Assistant
+Adobe Premiere Generative Extend
+Lightroom AI Masking
+Photoshop Neural Filters|Neural Filters
+Firefly Video
+Illustrator Generative Recolor
+Figma AI
+Figma Make
+Uizard
+Galileo AI
+Visily
+Framer AI
+Wix ADI
+10Web
+Hostinger AI Website Builder
+Squarespace Blueprint AI
+Shopify Magic
+Klarna AI assistant
+Duolingo Birdbrain
+Duolingo Roleplay
+Memrise MemBot
+Busuu AI
+Mondly
+Rosetta Stone TruAccent
+Lingvist
+Langotalk
+TalkPal
+Gliglish
+Loora
+Cambly AI
+Ask Khan
+Khan Academy Khanmigo
+Chegg Cheggmate
+Course Hero AI
+Quizlet AI
+Knowt
+StudyFetch
+Mindgrasp
+Revisely
+Wisdolia
+Anki AI
+Notion Calendar AI
+Reclaim AI
+Clockwise
+Taskade AI
+ClickUp Brain
+Asana AI
+Monday AI
+Coda AI
+Airtable AI
+Miro AI
+Mural AI
+Whimsical AI
+Tome AI
+Beautiful.ai
+Pitch AI
+SlidesAI
+Decktopus
+Prezi AI
+Gamma AI
+Napkin AI
+Julius AI
+Rows AI
+Excel Copilot
+Formula Bot
+Sheet AI
+Akkio
+Obviously AI
+DataRobot
+H2O.ai
+Tableau Pulse
+Power BI Copilot
+ThoughtSpot Sage
+Hex Magic
+Datadog Bits AI
+PagerDuty AI
+GitLab Duo
+Bitbucket AI
+Snyk DeepCode
+Codacy AI
+Qodo|CodiumAI
+Mutable AI
+Bito
+Supermaven
+Augment Code
+Factory AI
+Poolside
+Magic.dev
+Lovable AI
+v0 by Vercel
+Create.xyz
+Glide AI
+Softr AI
+Bubble AI
+Builder.io
+Locofy
+Anima AI
+Stitch by Google
+Perplexity Labs
+NotebookLM Plus
+Google Gemini Gems
+Google Flow
+Google Mixboard
+Google Doppl
+Google Pomelli
+Google Opal
+Google Stitch
+Google Jules
+Google Antigravity
+Google Colab AI
+Gemini in Chrome
+Gemini in Android Studio
+Studio Bot
+Android Gemini Nano
+Pixel Screenshots
+Pixel Studio
+Magic Editor
+Reimagine
+Zoom Enhance
+Video Boost
+Samsung Note Assist
+Samsung Photo Assist
+Samsung Interpreter
+Samsung Chat Assist
+Samsung Sketch to Image
+Samsung Now Brief
+Honor Magic Portal
+Oppo AI Eraser
+OnePlus AI Eraser
+Motorola Moto AI
+Nothing Essential Space
+Xiaomi HyperAI
+Vivo Blue Heart AI
+Huawei Pura AI
+Tesla voice commands
+Ford BlueCruise
+GM Super Cruise|Super Cruise
+Mercedes Drive Pilot
+Nvidia Drive
+Baidu Apollo
+Apollo Go
+Pony.ai
+WeRide
+May Mobility
+Nuro
+Gatik
+Kodiak
+Aurora Driver
+TuSimple
+Embark
+Wayve
+Oxa
+Waabi
+Starship robots
+Kiwibot
+Serve Robotics
+Coco robot
+Amazon Scout
+Zipline
+Wing drones
+Prime Air
+DJI ActiveTrack
+Skydio
+Roborock
+Ecovacs Deebot
+Eufy RoboVac
+Shark AI Robot
+Narwal
+Dreame
+Husqvarna Automower
+Segway Navimow
+Fitbit Coach
+Apple Watch Workout Buddy
+Strava Athlete Intelligence
+Peloton Guide
+Freeletics Coach
+Fitbod
+Noom
+Lose It AI
+Cal AI
+MyFitnessPal Meal Scan
+Woebot
+Wysa
+Youper
+Replika AI friend
+Babylon
+Ada Health
+Buoy Health
+K Health
+Symptomate
+Your.MD
+Infermedica
+Abridge
+Nuance DAX
+Suki
+Nabla
+Hippocratic AI
+Med-PaLM
+AMIE
+Microsoft MAI-DxO
+Isomorphic Labs
+RoseTTAFold
+ESMFold
+AlphaFold 3
+BioGPT
+Galactica Meta
+Elicit research assistant
+Iris.ai
+Keenious
+Inciteful
+Litmaps
+Bohrium

@@ -54,3 +54,533 @@ Batman
 Hockey puck
 Blackout
 Panther
+
+[add]
+Raven
+Common blackbird
+Snoopy ears|snoopys ears
+Jackdaw
+Rook
+Cormorant
+Black swan
+Crow feathers
+Black widow spider
+Black cat
+Bombay cat
+Black panther
+Black bear
+Black lab|black labrador
+Newfoundland dog
+Doberman
+Schipperke
+Scottish terrier|scottie dog
+Black horse
+Friesian horse
+Black angus|angus cow
+Black sheep
+Black pig
+Black chicken|silkie chicken
+Ayam cemani
+Black rhino
+Water buffalo
+Wildebeest
+Black mamba snake
+Black rat snake
+Black racer
+Black garden ant
+Carpenter ant
+Dung beetle
+Stag beetle
+Ground beetle
+Black fly
+Black swallowtail
+Mourning cloak
+Black molly
+Black moor goldfish
+Black tetra
+Black sea bass
+Blackfish
+Pilot whale
+Leech
+Sea urchin
+Black coral
+Black truffle
+Black garlic
+Black rice
+Forbidden rice
+Black lentils
+Black olives
+Kalamata olives
+Black pepper
+Peppercorns
+Black cardamom
+Nigella seeds|black cumin
+Black sesame seeds
+Chia seeds
+Blackcurrants
+Elderberries
+Black grapes
+Concord grapes
+Black cherries
+Prunes
+Black mission figs
+Black plums
+Espresso
+Black coffee
+Cola
+Pepsi
+Root beer
+Guinness|stout
+Porter beer
+Black licorice
+Liquorice allsorts
+Black jelly beans
+Dark chocolate bar
+Oreo cookie
+Hydrox
+Squid ink pasta
+Black bean sauce
+Black vinegar
+Black pudding
+Blood sausage
+Century egg
+Nori
+Seaweed snack
+Charcoal bread
+Black bun
+Pumpernickel
+Burnt popcorn
+Blackened chicken
+Blackened fish
+Burnt pan
+Cast iron pan
+Wok
+Grill grates
+Barbecue grill
+Oven inside
+Stovetop burner
+Air fryer
+Laptop
+Smartphone
+Power cord
+Hdmi cable
+Usb cable
+Wifi router
+Modem
+Cable box
+Remote control
+Television screen
+Flat screen tv
+Computer monitor
+Desktop tower
+Keyboard keys
+Computer mouse
+Mouse pad
+Gaming chair
+Office chair
+Calculator
+Graphing calculator
+Ti 84
+Xbox controller
+Gaming headset
+Webcam
+Dvd player
+Blu ray player
+Cassette tape
+Vhs tape
+Film camera
+Dslr camera
+Tripod
+Gopro
+Car tires
+Tire tread
+Truck tires
+Tire inner tube
+Wheel well
+Windshield wipers
+Car mats|floor mats
+Steering column
+Gear shift
+Car keys
+Key fob
+Asphalt
+Blacktop
+Tarmac
+Road surface
+Highway
+Parking garage
+Railroad ties
+Coal car
+Steam locomotive
+Smokestack smoke
+Exhaust smoke
+Chimney soot
+Wood stove
+Charcoal briquettes
+Burnt wood
+Lava rock
+Basalt
+Hematite
+Jet stone
+Black tourmaline
+Black diamond
+Black pearl
+Black opal
+Graphite
+Pencil tip
+Ink
+India ink
+Printer ink
+Squid ink
+Octopus ink
+Fountain pen ink
+Calligraphy ink
+Sharpie
+Permanent marker
+Expo marker
+Blackboard
+Piano keys black
+Grand piano
+Speakers
+Subwoofer
+Vinyl
+Record player
+Turntable
+Headphone cord
+Microphone stand
+Tuxedo
+Black tie
+Bow tie for formal
+Dinner jacket
+Little black dress
+Black suit
+Funeral clothes
+Mourning clothes
+Widows veil
+Priest robe
+Priests collar shirt
+Cassock
+Graduation hat|mortarboard
+Referee shirt stripes
+Police uniform
+Swat uniform
+Security guard uniform
+Waiter uniform
+Stagehand clothes
+Goth clothes
+Emo hair
+Black lipstick
+Black eyeshadow
+Black nail polish
+Eyeliner pencil
+Kohl
+False eyelashes
+Hair band
+Black jeans
+Yoga pants
+Converse
+Vans
+Dress socks
+Leather belt
+Leather boots
+Riding boots
+Motorcycle jacket
+Motorcycle helmet
+Biker jacket
+Ski mask
+Balaclava
+Bowler hat
+Fedora
+Witch costume
+Black cat costume
+Ninja mask
+Grim reaper|death
+Grim reapers robe
+Dracula
+Bats wings
+Spider decorations
+Coffin
+Wrought iron
+Fire poker
+Fireplace grate
+Pirate ship
+Pirate hat
+Jolly roger|skull and crossbones flag
+Black flag
+Black beard|blackbeard
+Stormtrooper visor
+Batmobile
+Batman suit
+Bat cave
+Black panther suit
+Black widow suit
+Wednesday addams
+Morticia addams
+Maleficent
+Kuromi
+Badtz maru
+Jiji
+Toothless the dragon
+Sylvester the cat
+Daffy duck
+Pepe le pew
+Mickey mouse
+Minnie mouse
+Batgirl
+Black canary
+Venom symbiote
+Sonic shadow|shadow the hedgehog
+Oil spill
+Crude oil
+Motor oil
+Used motor oil
+Grease
+Axle grease
+Asphalt shingles
+Roof shingles
+Tar paper
+Roofing tar
+Rubber mat
+Gym floor mat
+Weight plates
+Dumbbells
+Kettlebell
+Barbell
+Punching bag
+Hockey stick tape
+Hockey skates
+Skateboard grip tape|grip tape
+Snowboard boots
+Ski poles
+Chess board black squares
+Black chess pieces
+Black checkers
+Ace of spades
+Dartboard
+Domino tiles
+Piano bench
+Sheet music notes
+Treble clef
+Bass clef
+Typewriter keys
+Typewriter ribbon
+Ink pad
+Stamp ink
+Binder clips
+Mouse cord
+Electric cord
+Negative battery terminal
+Car battery
+Solar panel
+Solar cells
+Night sky
+Outer space
+Void
+Shadow puppets
+Eclipse
+New moon
+Deep ocean
+Abyss
+Mine shaft
+Tunnel
+Dark room
+Blackout curtains
+Window tint
+Sunglass lenses
+Welding mask
+Shuriken|ninja stars|throwing stars
+Katana handle
+Gun
+Rifle
+Pistol
+Bomb
+Cartoon bomb
+Burnt match
+Candle wick
+Burnt paper
+Scorch marks
+Skid marks
+Shoe scuff
+Shoe polish
+Black shoe laces
+Car seat straps
+Stroller wheels
+Wheelbarrow wheel
+Lawn mower wheels
+Mailbox post
+Lamp post
+Traffic light housing
+Power lines
+Antenna
+Radio
+Walkie talkie
+Police radio
+Flashlight
+Headlamp
+Gaffer tape
+Gorilla tape
+Garbage disposal
+Sink drain
+Drain plug
+Drain hole
+Black mold
+Rotten banana
+Rotten fruit
+Banana peel when old
+Burnt pizza
+Charred steak
+Bbq crust
+Steak sear
+Grill marks
+Blackberries jam
+Blackberry jam
+Black sesame ice cream
+Charcoal ice cream
+Black cocoa
+Devils food cake
+Black bean burger
+Black bean soup
+Refried black beans
+Black olive tapenade
+Tapenade
+Caviar on toast
+Squid
+Octopus
+Eel sushi
+Unagi sauce
+Hijiki
+Black fungus|wood ear mushroom
+Black trumpet mushroom
+Black chanterelle
+Black lava salt
+Activated charcoal
+Charcoal toothpaste
+Charcoal face mask
+Black soap
+Black henna
+Hair dye black
+Black hair dye
+Black ink tattoo
+Tattoo ink
+Tattoo
+Pupils of eyes
+Eyebrow pencil
+Mascara wand
+Beauty mark
+Blackheads on nose
+Gangrene
+Black eye bruise
+Tar on roads
+Tar pit
+La brea tar pits
+Pitch
+Coal mine
+Coal miner face
+Chimney sweep
+Chimney sweep brush
+Soot on face
+Fire smoke
+Black smoke
+Volcano smoke
+Volcanic ash
+Obsidian glass
+Black sand beach
+Black stone
+Slate
+Slate roof
+Chalk slate
+Chalk board
+Blackboard eraser
+Black paper
+Construction paper black
+Scratch art paper
+Black cardstock
+Black envelope
+Black notebook
+Moleskine notebook
+Black pen ink
+Fountain pen
+Ballpoint ink
+Quill ink
+Ink well
+Ink blot
+Rorschach test
+Black and white movie
+Silent film
+Newspaper print
+Newsprint
+Book text
+Book print
+Printer toner
+Toner cartridge
+Projector screen frame
+Blackout poetry
+Black card
+Black widow
+Black hawk helicopter
+Stealth fighter
+Sr 71 blackbird
+Black suv
+Secret service suv
+Black car service
+London cab|black cab
+Model t ford|ford model t
+Old phone|rotary phone
+Cell phone
+Flip phone
+Blackberry phone
+Kindle e reader
+Tv remote
+Universal remote
+Game console
+Sega genesis
+Xbox one
+Ps4
+Joystick
+Arcade joystick
+Boombox
+Stereo
+Car stereo
+Speaker grill
+Amp cabinet
+Guitar amp
+Guitar strap
+Drum throne
+Saxophone case
+Violin case
+Cello case
+Conductor suit
+Orchestra clothes
+Concert black
+Stage
+Stage floor
+Black box theater
+Stage crew
+Ninja in theater|kuroko
+Puppeteer clothes
+Mime clothes
+Mime
+Magician hat
+Magician cape
+Magic wand
+Lawyer suit
+Court robe
+Priest
+Nun
+Monk
+Pallbearer
+Undertaker
+Funeral director
+Chauffeur uniform
+Butler uniform
+Maid uniform
+Waiter vest
+Bartender vest
+Suit jacket
+Leather gloves
+Leather wallet
+Leather shoes
+Patent leather shoes
+Oxfords
+Tap shoes
+Cleats

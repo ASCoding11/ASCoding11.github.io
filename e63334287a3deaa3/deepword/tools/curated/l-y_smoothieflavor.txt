@@ -44,3 +44,235 @@ mango lassi
 golden milk
 beet
 spirulina
+
+[add]
+Gladiator
+Lean1
+Slim N Trim
+Power Punch Plus
+Original High Protein
+Keto Champ
+Pineapple Surf
+Peanut Power Plus
+Island Impact
+Orange Dream Machine
+Peanut Butter Moo'd|peanut butter mood
+PB Chocolate Love
+Pomegranate Paradise
+Amazing Greens
+Greens n Ginger
+Peach Perfection
+Strawberry Surf Rider
+Mega Mango
+Banana Berry
+Protein Berry Workout
+Apple n Greens
+Peanut Paradise
+Chia Banana Boost
+Avocolada
+Blueberry Bliss
+Kiwi Quencher
+Paradise Point
+Acai Berry Boost
+Beach Bum
+Muscle Blaster
+Health Nut
+Java Chip Frappuccino
+Mocha Frappuccino
+Caramel Frappuccino
+Vanilla Bean Frappuccino
+Double Chocolaty Chip Frappuccino
+Strawberry Creme Frappuccino
+Frappuccino
+Coolatta
+Jamocha shake|jamocha
+Side by side shake
+Frosted coffee
+Frosted lemonade
+Orange Julius
+Peach milkshake
+Banana cream pie shake|banana cream pie
+Strawberry cheesecake shake|strawberry cheesecake
+Black and white shake|black and white
+Neapolitan shake|neapolitan
+Pumpkin pie shake
+Pumpkin spice shake
+Butterscotch shake|butterscotch
+Pistachio shake|pistachio
+Rose milkshake|rose milk
+Falooda
+Freakshake
+Boba smoothie|bubble tea smoothie
+Sinh to bo|vietnamese avocado smoothie
+Batido de trigo
+Strawberry malt
+Peppermint bark shake
+Gingerbread shake|gingerbread
+Candy cane shake
+Tiramisu shake|tiramisu
+Key lime pie shake
+Lemon meringue shake
+Banana pudding shake|banana pudding
+Peach cobbler shake|peach cobbler
+Blackberry cobbler shake
+Snickers shake
+Kit Kat shake
+M&M shake
+Twix shake
+Biscoff shake|lotus biscoff
+Ferrero Rocher shake
+Fruity Pebbles shake
+Lucky Charms shake
+Cap'n Crunch shake
+Froot Loops shake
+Pop Tart shake
+Animal cracker shake
+Graham cracker shake
+Dulce de leche shake|dulce de leche
+Toffee shake|toffee
+Butter pecan shake|butter pecan
+Rocky road shake|rocky road
+Moose tracks shake|moose tracks
+Black raspberry shake|black raspberry
+Spumoni shake
+Whoppers shake
+Almond Joy shake
+Coconut cream pie shake
+Blueberry cheesecake shake
+Mango cheesecake smoothie
+Lavender
+Honey
+Honey lavender
+Earl Grey shake|earl grey
+Tahini date shake
+Almond butter smoothie
+Hazelnut shake
+Macadamia shake
+Pecan pie shake
+Maple shake
+Coconut water smoothie
+Kefir smoothie
+Greek yogurt smoothie
+Breakfast smoothie
+Green goddess smoothie
+Celery smoothie|celery
+Cucumber mint
+Watermelon mint
+Strawberry mango
+Strawberry pineapple
+Strawberry peach
+Strawberry blueberry
+Raspberry peach
+Blueberry banana
+Banana oat smoothie
+Cherry berry
+Pineapple orange
+Orange mango
+Orange banana
+Kiwi banana
+Spinach banana
+Kale pineapple
+Apple cinnamon
+Carrot cake smoothie|carrot cake
+Carrot ginger
+Beet berry
+Sea moss smoothie|sea moss
+Moringa
+Wheatgrass
+Chlorella
+Collagen smoothie
+Maca smoothie
+Cacao smoothie|cacao
+Pitaya smoothie
+Soursop smoothie|soursop|guanabana
+Sapote shake|sapote
+Lucuma shake|lucuma
+Cupuacu
+Camu camu
+Tamarind shake|tamarind
+Durian shake|durian
+Rambutan
+Longan
+Mangosteen
+Pomelo
+Yuzu
+Calamansi
+Lime
+Mangonada
+Chamoyada
+Virgin daiquiri|strawberry daiquiri
+Pitaya bowl
+Frozen hot chocolate
+Milo shake|milo
+Ovaltine shake|ovaltine
+Horlicks shake
+Strawberry Nesquik
+Thai tea shake|thai tea smoothie
+Black sesame shake|black sesame
+Red bean smoothie
+Hojicha
+Sakura
+Honeydew boba
+Avocado banana
+Mango coconut
+Mango banana
+Mango strawberry
+Mango orange
+Mango spinach
+Pineapple kale
+Pineapple banana
+Peach banana
+Peach ginger
+Blueberry spinach
+Blueberry oat
+Raspberry banana
+Raspberry chocolate
+Raspberry lemonade smoothie
+Lemonade slush
+Cherry limeade
+Watermelon lime
+Strawberry lemonade smoothie
+Strawberry watermelon
+Strawberry orange
+Mixed fruit
+Fruit punch
+Sunshine smoothie
+Hawaiian smoothie
+Mojito smoothie
+Pumpkin pie smoothie
+Sweet potato pie shake
+Apple pie a la mode shake
+Strawberry shortcake shake|strawberry shortcake
+Chocolate cherry
+Chocolate coconut
+Chocolate hazelnut
+Chocolate orange
+Chocolate raspberry
+Chocolate caramel
+Chocolate coffee
+Salted caramel pretzel shake
+Pretzel shake
+Bacon shake
+Banana peanut butter
+Banana honey
+Banana date
+Banana walnut
+Almond shake|badam shake
+Kesar badam shake
+Mango kulfi shake
+Rooh Afza milkshake
+Sharjah shake
+Chocolate shake with whipped cream
+Coffee date shake
+Strawberry rose
+Rose lemonade
+Peach tea smoothie
+Hibiscus smoothie
+Acai banana
+Acai mango
+Blue spirulina|blue majik
+Mermaid smoothie
+Galaxy smoothie
+Rainbow smoothie
+Dinosaur smoothie
+Pink drink

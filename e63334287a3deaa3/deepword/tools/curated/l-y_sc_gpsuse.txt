@@ -45,3 +45,441 @@ geocaching
 tractor
 golf rangefinder
 lighthouse
+
+[add]
+Smartphone|cell phone|mobile phone
+Sat nav|satnav
+GPS navigator
+TomTom GO
+Garmin Nuvi
+Garmin Forerunner
+Garmin Edge
+Garmin inReach
+Magellan
+Navman
+Rand McNally
+Apple Watch
+Samsung Galaxy Watch
+Wear OS watch
+Polar watch
+Suunto watch
+Coros watch
+Whoop
+Smartwatch
+Fitness tracker
+Tile tracker|Tile
+Samsung SmartTag
+Jiobit
+Pet tracker
+Fi collar
+Whistle collar
+Tractive
+Find My
+Find My Friends
+Find My Device
+Google Find My Device
+Family locator
+Bark
+Gizmo watch
+Verizon Gizmo
+Car navigation system
+In-dash navigation
+Android Auto
+Apple CarPlay
+Tesla
+Tesla Autopilot
+Waymo
+Robotaxi
+Autonomous tractor
+John Deere tractor
+Precision agriculture
+Combine harvester
+Crop duster
+Lawn mower robot
+Delivery drone
+Amazon Prime Air
+Zipline drone
+DJI drone
+Quadcopter
+Military drone
+Cruise missile
+Guided missile
+Smart bomb
+JDAM
+Tomahawk missile
+Fighter jet
+Airliner
+Autopilot
+Flight management system
+Air traffic control
+Air traffic controller
+VOR beacon
+ILS|instrument landing system
+Glideslope
+ADS-B
+Transponder
+Flight tracker
+Flightradar24
+FlightAware
+Marine tracker
+MarineTraffic
+AIS
+Chartplotter
+Nautical chart
+Fishfinder
+Depth sounder
+Buoy
+Channel marker
+Lightship
+Foghorn
+Beacon
+EPIRB
+Personal locator beacon
+Avalanche beacon
+Avalanche transceiver
+Coast guard
+Tugboat
+Ferry
+Container ship
+Oil tanker
+Yacht
+Kayak
+Jet ski
+Speedboat
+Navy ship
+Aircraft carrier
+Spacecraft
+Space shuttle
+International Space Station|ISS
+Mars rover
+Satellite navigation
+Galileo
+GLONASS
+BeiDou
+NavIC
+QZSS
+WAAS
+LORAN
+Dead reckoning
+Celestial navigation
+Polaris
+Southern Cross
+Orion's belt
+Milky Way
+Sundial
+Trade winds
+Ocean currents
+Map app
+Google Maps Street View
+Bing Maps
+OpenStreetMap
+Here Maps
+Maps.me
+Organic Maps
+OsmAnd
+Gaia GPS
+CalTopo
+Komoot
+Ride with GPS
+MapMyRun
+MapMyRide
+Nike Run Club
+Runkeeper
+Zwift
+Peloton app
+Garmin Connect
+Wikiloc
+Avenza Maps
+FATMAP
+Trailforks
+Lime scooter
+Bird scooter
+Citi Bike
+Bike share
+Divvy
+Zipcar
+Turo
+Getaround
+Bolt
+Didi
+Grab
+Gojek
+Ola
+Careem
+Free Now
+Curb
+Via
+Blablacar
+Postmates
+Deliveroo
+Just Eat
+Seamless
+Gopuff
+Caviar
+Shipt
+Domino's tracker
+Pizza tracker
+Amazon delivery
+Amazon Flex
+USPS
+DHL
+Package tracking
+Fleet tracking
+Moving truck
+U-Haul
+Semi truck
+18-wheeler
+Garbage truck
+Tow truck
+Armored truck
+Ice cream truck
+Food truck
+Limousine
+Rental car
+Police
+Firefighters
+Paramedics
+Emergency services
+Enhanced 911
+Mountain rescue
+Park ranger
+Forest ranger
+Lifeguard
+Sherpa
+Guide
+Tour bus
+Trail markers|trail blazes
+Cairn
+Signpost
+Highway sign
+Billboard
+Directory
+Floor plan
+Building directory
+Store directory
+Zoo map
+Campus map
+Hospital signs
+Metro map
+Tube map
+Bus map
+Bus stop sign
+Transit app
+Trainline
+Rome2rio
+Google Flights
+Indoor positioning
+Wayfinding sign
+Braille sign
+Tactile paving
+Audio crossing signal
+Seeing Eye dog
+Be My Eyes
+Soundscape
+BlindSquare
+Ariadne GPS
+Smart cane
+Homing pigeon
+Carrier pigeon
+Migrating birds
+Arctic tern
+Monarch butterfly
+Salmon
+Sea turtle
+Eel
+Ants
+Honeybee
+Dung beetle
+Dolphin
+Echolocation
+Magnetoreception
+Wolf collar
+Bear collar
+Shark tag
+Elephant collar
+Radio collar
+Wildlife tracker
+Animal tracking
+Geofence
+Geotag
+Location services
+Location sharing
+Find My Phone
+Lost phone tracker
+Stolen bike tracker
+LoJack
+Vehicle tracker
+Car tracker
+Teen driver app
+Insurance tracker
+Dashcam
+Toll transponder
+E-ZPass
+Ride share app
+Taxi app
+Scooter app
+Ingress
+Monster Hunter Now
+Pikmin Bloom
+Harry Potter: Wizards Unite
+Jurassic World Alive
+Zombies, Run!
+Munzee
+Letterboxing
+Orienteering
+Rogaining
+Adventure racing
+Hunting app
+Fishing app
+OnX Hunt
+Fishbrain
+Navionics
+Weather radar
+Storm tracker
+Hurricane tracker
+Tornado warning
+Earthquake app
+Wildfire map
+Snapchat Snap Map|Snap Map
+Instagram map
+Facebook check-in
+Foursquare
+Swarm
+Find My Friends app
+Zenly
+Glympse
+WhatsApp live location
+Apple Find My network
+Google Earth Pro
+Google My Maps
+ArcGIS
+GIS
+Surveying equipment
+Total station
+Theodolite
+Land surveyor
+Cartographer
+Geologist
+Archaeologist
+Oceanographer
+Meteorologist
+Mapmaker
+Map reader
+Road atlas
+Thomas Guide
+A-Z map|A to Z
+Ordnance Survey map|OS map
+Topographic map|topo map
+Contour map
+Road map
+Street map
+Nautical almanac
+Star chart
+Planisphere
+Quadrant
+Octant
+Cross-staff
+Kamal
+Chronometer
+Marine chronometer
+Log line
+Knotmeter
+Gyrocompass
+Magnetic compass
+Lensatic compass
+Baseplate compass
+Sun compass
+Inertial navigation system
+Accelerometer
+Gyroscope
+Magnetometer
+Trip computer
+Cell phone tower
+Wi-Fi positioning
+Bluetooth beacon
+iBeacon
+Ultra-wideband
+Precision Finding
+Satellite phone
+Ball of string|thread
+Ariadne's thread
+Hansel and Gretel
+Map from Dora
+Map (Dora the Explorer)
+Tracker
+Scout
+Boy Scouts
+Girl Scouts
+Cub Scouts
+Navigator
+Co-pilot
+Ship's navigator
+Harbor pilot
+River pilot
+Captain
+Sailor
+Vikings
+Polynesian wayfinders
+Christopher Columbus
+Ferdinand Magellan
+Lewis and Clark
+Sacagawea
+Marco Polo
+Vasco da Gama
+James Cook
+Zheng He
+Leif Erikson
+Amerigo Vespucci
+Moana
+Siri directions
+Alexa
+Cortana
+Bixby
+Car GPS
+Truck GPS
+Motorcycle GPS
+Bike GPS
+Handheld GPS
+Golf GPS
+Golf cart
+Golf watch
+Bushnell rangefinder
+18Birdies
+Paragliding
+Hang glider
+Glider
+Hot air balloonist
+Blimp
+Weather balloon
+Rocket ship
+Lunar lander
+Moon rover
+Voyager probe
+Star tracker
+Theme park app
+Disney app
+My Disney Experience
+Museum audio guide
+Audio tour
+Kiosk
+Information desk
+Concierge
+Hotel map
+Ship map
+Cruise app
+Airport map
+Gate sign
+Baggage claim sign
+Departure board
+Arrivals board
+Platform sign
+Train conductor
+Taxi driver
+Cab driver
+Chauffeur
+Truck driver
+Courier
+Mail carrier
+Pizza delivery
+Postman
+Delivery van

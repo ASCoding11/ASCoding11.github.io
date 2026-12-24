@@ -45,3 +45,474 @@ olimpico
 la croqueta
 around the world
 knuckleball
+[add]
+Overhead kick
+Chilena
+Chalaca
+Lambreta
+Pedalada
+Bicicleta
+Chapeu|chapéu
+Drible da vaca
+Meia lua
+Letra
+Chaleira
+Ginga
+Gambeta
+Cano|caño
+Sombrerito
+Taco
+Tijera
+Vaselina
+Cucchiaio
+La ruleta
+Roulette
+Marseille turn|marseille roulette
+Paradinha
+Stutter run
+Chip penalty
+Folha seca|dry leaf
+Banana kick
+Bending shot|bend it
+Outswinger
+Inswinger
+Driven pass
+Lofted pass
+Ground pass
+Chip pass
+Scoop pass
+Killer pass
+Key pass
+Wall pass
+Give and go
+Third man run
+Diagonal ball
+Long range shot
+Finesse shot
+Placed shot
+Daisy cutter
+Screamer
+Thunderbolt
+Side volley
+Scissor volley
+Flying header
+Near post header
+Far post header
+Downward header
+Cushioned header
+Defensive header
+Header pass
+Overhead clearance
+Goal line clearance
+Last ditch tackle
+Block tackle
+Poke tackle
+Hook tackle
+Tackle
+Counter press|counterpress
+Gegenpress|gegenpressing
+High press
+Man marking
+Zonal marking
+Tracking back
+Feint
+Shoulder drop
+Shimmy
+Change of pace
+Knock and run
+Diving save
+Reflex save
+Fingertip save
+Double save
+Point blank save
+One on one save
+Smother
+Starfish save|star jump save
+K barrier
+Collapse dive
+High catch
+Basket catch
+W catch
+Scoop catch
+Punch clear
+Overarm throw
+Underarm roll
+Javelin throw
+Penalty save
+Narrowing the angle
+Short corner
+Indirect free kick
+Direct free kick
+Kick off|kickoff
+Penalty shootout
+Cushion control
+Sole trap
+Wedge trap
+Head control
+Half turn
+Inside turn
+Outside turn
+Hook turn
+Drag turn
+Spin turn
+Reverse pass
+Backheel pass
+Flick pass
+Rabona pass
+Trivela pass
+Outside of the boot pass
+Lay off
+Knock down
+Hold up play
+Dummy run
+Decoy run
+Diagonal run
+Run in behind
+Late run
+Blind side run
+Near post run
+Cross field pass
+Hollywood pass
+Early cross
+Whipped cross
+Low cross
+Driven cross
+Floated cross
+Byline cross
+Self pass|autopase
+Ball roll
+Ball roll cut
+Ball roll chop
+Ball roll fake
+Ball roll drag
+Ball hop
+Bridge
+Heel chop
+Heel to heel flick|heel to heel
+Simple rainbow
+Advanced rainbow
+Feint and turn
+Fake pass
+Drag back spin
+Drag to drag
+Drag to heel
+Fake drag back
+Flair nutmeg
+Directional nutmeg
+Reverse elastico
+Triple elastico
+Scoop turn
+Tornado spin
+Rabona fake
+Spin flick
+Flick over
+Heel flick turn
+Bolasie flick
+Three touch roulette
+Toe drag
+Double step over|double stepover
+Heel fake
+Okocha flick
+In air elastico
+Flip flap
+Ronaldinho elastico
+Snake
+Inside hook
+Outside hook
+Rivelino
+Bergkamp turn
+Bergkamp flick
+Panna
+Shooting panna
+Reverse panna
+Panna sit down
+Keepy uppy|keepie uppie|keepy uppies
+Thigh juggle
+Head juggle
+Shoulder juggle
+Chest juggle
+Heel juggle
+Knee juggle
+Head stall
+Toe stall
+Shoulder stall
+Knee stall
+Heel stall
+Chest stall
+Thigh stall
+Neck catch
+Clipper
+Clipper stall
+Sit down
+Head roll
+Neck roll
+Forehead roll
+Arm roll
+Shoulder roll
+Chest roll
+Inside around the world
+Outside around the world
+Double around the world
+Triple around the world
+Knee around the world
+Head around the world
+Shoulder around the world
+Lemmens around the world|lemmens
+Touzani around the world|touzani
+Abbas around the world
+Alternate around the world
+Eclipse
+Toe lift
+Heel lift
+Roll up
+Scoop up
+Pull back lift
+Rainbow lift
+Counter attack|counterattack
+Fast break
+Route one
+Possession play
+Park the bus
+Time wasting
+Professional foul
+Tactical foul
+Shot fake
+Chop
+Cut
+Inside chop
+Outside chop
+Push pass
+Wall
+Penalty
+Scissors kick
+Toe flick
+Heel kick
+Heel pass
+Outside of the foot shot
+Curling shot
+Chip shot
+Lob shot
+Bicycle
+Upper body feint
+Stepover feint
+Inside outside
+Outside inside
+Elastico flick
+Double touch
+Sole drag
+Sole pull
+Sole push
+V move
+Fake and go
+Hesitation
+Pause and go
+Skip move
+Iniesta croqueta
+Messi dribble
+Rainbow over the head
+Flick up volley
+Nutmeg pass
+Overhead pass
+Chested pass
+Chest down
+Kneed volley
+One touch pass
+Two touch
+Pass and move
+Switch
+Long pass
+Short pass
+Through pass
+Lob pass
+Cross shot
+Low shot
+High shot
+Near post shot
+Far post shot
+Tap up
+Volleyed pass
+Overlapping run
+Underlapping run
+Throw in trick
+Somersault throw|front flip throw
+Goal celebration slide|knee slide
+Penalty run up
+Stutter penalty
+Spot kick
+Corner flag routine
+Dead ball
+Set piece
+Wall jump
+Goalkeeper punt
+Side volley kick
+Sweeper keeping|sweeper keeper
+Footwork
+Ladder drill
+Cone weave
+Shuttle run
+Shadow play
+Small sided game
+Shooting drill
+Passing drill
+Heading drill
+Crossing drill
+Juggling drill
+Dribbling drill
+Tackling drill
+Ball mastery
+Inside touches
+Outside touches
+Sole taps
+Pull push
+Fake shot cut
+Akka clip
+Body swerve
+Jink
+Swerve
+Turn
+Shield
+Hold off
+Hustle
+Track
+Mark
+Cover
+Close down
+Hunt
+Block shot
+Stand up
+Jockey
+Slide
+Clear
+Head
+Volley pass
+Cutback pass
+Square ball
+Back heel flick
+Heel volley
+Scorpion volley
+Rabona cross
+Trivela cross
+Outside foot cross
+Sole flick
+Toe bounce
+Rainbow kick
+Heel lob
+Scoop
+Dink
+Chipped finish
+Lob over the keeper
+Rounding the keeper
+Dribble past the keeper
+Near post flick
+Far post volley
+Glancing volley
+Diving volley
+Acrobatic volley
+Overhead scissor kick
+Back heel volley
+Back heel goal|backheel finish
+Toe poke finish
+Side foot finish
+Instep shot
+Swerve shot
+Topspin shot
+Driven shot
+Rising shot
+Lofted shot
+Outside foot curler
+Knuckle shot
+Swerving free kick
+Dipping free kick
+Curling free kick
+Power free kick
+Wall pass free kick
+Free kick under the wall
+Penalty chip
+Penalty stutter
+Penalty power shot
+Penalty placement
+Keeper rush|rushing out
+Keeper dive
+Low save
+High save
+Tip around the post
+Kick save
+Leg save
+Foot save
+Block save
+Spread save
+Diving catch
+Cross claim|claiming a cross
+Punching the ball
+Throwing out
+Quick distribution
+Goal kick pass
+Short goal kick
+Playing out from the back
+Build up play
+Third man combination
+Tiki taka passing
+Positional play
+Wing play
+Inverted winger run
+Cut inside and shoot
+Overlap and cross
+Cutback cross
+Low driven cross
+Chipped cross
+Back post cross
+Near post corner
+Far post corner
+Inswinging corner
+Outswinging corner
+Driven corner
+Corner routine
+Free kick routine
+Throw in routine
+Set play
+Zonal defending
+Man to man marking
+Pressing trap
+Gegenpressing trap
+Low block
+High line
+Mid block
+Double team
+Shadow marking
+Covering run
+Recovery run
+Tracking runner
+Blocking lane
+Body positioning
+Side on stance
+Jockey and tackle
+Shoulder to shoulder
+Fair charge
+Toe poke tackle
+Last man tackle
+Clean tackle
+Ball recovery
+Steal
+Pickpocket
+Pass interception
+Header clearance
+Volley clearance
+Hoof|hoofing it
+Long kick
+Booming clearance
+Over the top ball
+Ball over the top
+Chip over the defense
+Lofted through ball
+Driven through ball
+Slide rule pass
+Defense splitting pass
+Disguised pass
+Fake pass and turn
+Pass with the outside
+Pass with the sole
+Pass with the heel
+Pass with the head
+Chest pass
+Thigh pass
+Kneed pass

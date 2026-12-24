@@ -45,3 +45,26 @@ Brian May
 Hiram Maxim
 Maria Goeppert Mayer
 Barry Marshall
+
+[add]
+John Michell
+Patrick Manson
+Matthew Fontaine Maury
+Marcello Malpighi|Malpighi
+William Mulholland
+Carl Mannich
+Edme Mariotte|Mariotte
+Erwin Wilhelm Muller
+Matthew Murray
+Tom M. Mitchell
+Tomas Mikolov
+Syukuro Manabe|Manabe
+Edvard Moser
+Otto Meyerhof
+George Minot
+Egas Moniz|Antonio Egas Moniz
+Frank McNamara
+Arthur Melin|Spud Melin
+William Morrison
+Fujio Masuoka
+Pieter van Musschenbroek|Musschenbroek

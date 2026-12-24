@@ -45,3 +45,258 @@ swan dive
 can opener
 dead man's float
 somersault
+
+[add]
+forward one and a half somersault
+back two and a half somersault
+reverse one and a half somersault
+inward one and a half somersault
+forward four and a half somersault
+inward three and a half somersault
+back double
+armstand back double
+reverse gainer
+inward pike
+back pike
+forward pike
+back tuck
+ballet leg
+flamingo
+crane
+kip
+porpoise
+boost
+lift|throw lift
+thrust
+rocket split
+catalina
+ariana
+swordfish
+eiffel tower
+albatross
+walkover|front walkover|back walkover
+heron
+fishtail
+knight
+oyster
+tub
+split position
+support scull
+standard scull
+flat scull
+propeller scull
+torpedo scull
+canoe scull
+artistic swimming
+shoot|shot at goal
+block
+counterattack
+lob shot
+skip shot
+backhand shot
+swim off
+steal the ball
+polo stroke
+head up breaststroke|heads up breaststroke
+back crawl
+double trudgen
+English backstroke
+inverted breaststroke
+overarm sidestroke
+lifesaving backstroke
+dolphin stroke
+breaststroke with dolphin kick
+frog stroke
+reaching assist
+throwing assist
+ring buoy throw
+rescue tube
+cross chest carry
+active victim rescue
+passive victim rescue
+spinal injury rescue
+CPR
+lifesaving
+swim test
+deep end test
+preacher seat
+watermelon jump
+dive for pennies|dive for coins
+dive sticks
+treasure hunt
+pool noodle race
+noodle jousting
+handstand contest
+breath holding contest
+biggest splash contest
+red light green light
+simon says
+octopus tag
+jaws game
+ping pong ball scramble
+water balloon toss
+water gun fight|squirt gun fight
+noodle fight
+pool float|float on a raft
+inner tube
+piggyback ride
+throw someone in|toss someone in the pool
+push someone in
+shoulder stand
+tower jump
+human pyramid
+underwater hockey|octopush
+underwater rugby
+finswimming
+monofin
+aquathlon
+open water swimming
+marathon swimming
+ice swimming
+winter swimming
+wild swimming
+night swim
+polar bear plunge
+interval training
+negative split
+descending set
+pyramid set
+ladder set
+broken swim
+hypoxic breathing|hypoxic set
+IM set
+threshold set
+T30 test
+CSS test
+time trial
+taper
+shave down
+dryland training
+count laps
+pace clock
+sendoff|send off interval
+circle swim
+share a lane
+split a lane
+pass a swimmer
+tap feet to pass
+kick on your back
+kick on your side
+tombstone kicking
+parachute swimming
+drag suit
+hand paddles|paddles
+center snorkel
+tempo trainer
+tethered swimming
+sprint set
+distance swim
+mile swim
+50 free
+100 free
+200 free
+400 free
+800 free
+1500 free
+100 back
+100 breast
+100 fly
+200 fly
+200 IM
+400 IM
+doggy paddle drill
+tarzan drill|head up freestyle
+three three three drill
+six one six drill
+shark fin drill
+high elbow catch
+early vertical forearm
+hip rotation
+body roll
+catch phase
+pull phase
+arm recovery
+hand entry
+breakout
+underwater phase|underwaters
+breaststroke pullout|pullout
+double arm backstroke
+single arm butterfly
+head lead
+bounce on the board
+hurdle step
+approach
+takeoff
+rip entry|ripped entry
+line up
+underwater save|save
+toes pointed
+fall dive
+equalize ears|equalize
+clear the mask|mask clearing
+regulator recovery
+buddy check
+safety stop
+neutral buoyancy
+giant stride entry
+back roll entry
+controlled descent
+CESA|emergency ascent
+octopus breathing
+fin pivot
+hover
+descent
+ascent
+decompression stop
+towel off
+rinse off|shower before swimming
+apply sunscreen
+wear a swim cap|put on a swim cap
+defog goggles
+adjust goggles
+clear goggles
+hold your nose|pinch your nose
+nose clip
+wear earplugs
+climb out
+use the ladder
+sit on the edge
+dangle your feet
+test the water|dip your toes
+ease in
+jump in the deep end
+swim to the deep end
+touch the drain
+sit on the steps
+noodle float|float on a noodle
+water wings|arm floaties
+swim in a life jacket
+swim under the lane rope
+underwater somersault
+jellyfish float|tuck float
+mushroom float
+turtle float
+log roll
+pike float
+back glide
+front glide
+roll over
+pop up
+bubble breathing
+rhythmic breathing
+side breathing
+breathe every two strokes
+hum underwater
+talk underwater
+sink to the bottom
+dolphin jumps|porpoising
+underwater cartwheel
+swim through a hoop
+dive for toys
+water walking
+aqua cycling
+aqua Zumba
+deep water running|pool running
+water yoga
+aqua Pilates
+swim workout

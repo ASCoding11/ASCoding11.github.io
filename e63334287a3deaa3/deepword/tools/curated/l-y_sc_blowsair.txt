@@ -45,3 +45,456 @@ car wash dryer
 Aeolus
 canned air
 computer fan
+
+[add]
+Sirocco
+Bora
+Williwaw
+Pampero
+Zonda
+Brickfielder
+Southerly buster
+Nor'wester
+Etesian|meltemi
+Libeccio
+Ostro
+Grecale
+Gregale
+Vendaval
+Berg wind
+Cape Doctor
+Shamal
+Sharav
+Leveche
+Marin
+Autan
+Vardar
+Kosava
+Buran
+Purga
+Sukhovei
+Diablo wind
+Sundowner wind
+Taku wind
+Knik wind
+Elephanta
+Loo
+Alberta clipper
+Polar vortex
+Arctic blast
+Polar easterlies
+Roaring Forties
+Furious Fifties
+Screaming Sixties
+Land breeze
+Valley breeze
+Mountain breeze
+Lake breeze
+Anabatic wind
+Gust front
+Microburst
+Downburst
+Wind shear
+Dust storm
+Sandstorm
+Snowstorm
+Ice storm
+Windstorm
+Tropical storm
+Tropical depression
+Supercell
+Funnel cloud
+Landspout
+Firestorm
+Fire whirl|fire tornado
+Steam devil
+Snow devil
+Willy-willy
+Bomb cyclone
+Zephyr
+Wind god
+Boreas
+Notus
+Eurus
+Fujin
+Vayu
+Stribog
+Njord
+Enlil
+Shu
+Ehecatl
+Feng Bo
+Pazuzu
+Hurakan
+Kamikaze|divine wind
+Air bender|airbender
+Red Tornado
+Whirlwind
+Wind Waker
+Pidgeot
+Tornadus
+Paper airplane
+Pinwheel
+Wind chime
+Windsock
+Weather vane
+Wind turbine
+Wind farm
+Electric fan
+Oscillating fan
+Pedestal fan
+Floor fan
+Bladeless fan
+Clip fan
+USB fan
+Misting fan
+Battery fan
+Hand fan|folding fan
+Ceremonial fan
+Palm leaf fan
+Fan palm
+Church fan
+Japanese fan|sensu|uchiwa
+Peacock feather fan
+Feather fan
+Punkah
+Attic fan
+Exhaust fan
+Kitchen fan
+Ventilation fan
+Industrial fan
+Barn fan
+Greenhouse fan
+Inline fan
+Duct fan
+Centrifugal fan
+Axial fan
+Squirrel cage fan|blower fan
+Radiator
+Cooling tower
+Wind generator
+Air handler
+HVAC
+Central air
+Heat pump
+Mini split
+Portable air conditioner
+Window air conditioner
+Car air conditioning|car ac
+Defroster
+Car vent
+Blower motor
+Turbocharger|turbo
+Supercharger
+Exhaust pipe|tailpipe
+Muffler
+Leaf vacuum
+Backpack blower
+Snowblower
+Air blower
+Air gun|air nozzle
+Blow gun
+Air horn
+Compressed air
+Air duster
+Air brush|airbrush
+Spray gun
+Paint sprayer
+Sandblaster
+Pressure washer
+Pneumatic drill
+Jackhammer
+Air tank
+Air bag|airbag
+Whoopee cushion
+Bellows pump
+Foot pump
+Hand pump
+Electric pump
+Balloon pump
+Helium tank
+Inflator
+Tire inflator
+Bounce house
+Inflatable slide
+Air dancer
+Parade balloon
+Weather balloon
+Blimp
+Zeppelin
+Airship
+Hot air balloon
+Jet
+Jet ski
+Fighter jet
+Passenger jet
+Glider
+Biplane
+Seaplane
+Propeller plane
+Turboprop
+Rotor
+Tiltrotor
+Quadcopter
+Rocket engine
+Space shuttle
+Fireworks
+Bomb
+Blast
+Shock wave
+Sonic boom
+Cannon
+Hair diffuser
+Blow-dryer brush
+Hood dryer
+Hand blower
+Jet dryer
+Steam
+Steam engine
+Steam train
+Kettle
+Pressure cooker
+Whistling kettle
+Geyser
+Blowhole
+Sea cave blowhole
+Fumarole
+Volcano eruption
+Waterfall
+Cave breathing
+Wind cave
+Skyscraper|tall building
+Subway train
+Semi truck
+Motorbike
+Speedboat
+Snowmobile
+Open window
+Slamming door
+Air curtain
+Chimney
+Fireplace draft
+Furnace blower
+Forge
+Blacksmith bellows
+Blowtorch
+Bunsen burner
+Hot air gun
+Glass blowing pipe
+Blowpipe
+Blowgun|blow dart
+Peashooter
+Spitball straw
+Bubble wand
+Bubble blower
+Bubble gun
+Party blower|noisemaker
+Pea whistle
+Dog whistle
+Train whistle
+Steam whistle
+Tin whistle|penny whistle
+Slide whistle
+Bugle
+Cornet
+Flugelhorn
+Mellophone
+Euphonium
+Baritone horn
+Sousaphone
+Alto saxophone
+Tenor saxophone
+Baritone saxophone
+Soprano saxophone
+Piccolo
+Fife
+Pan flute|panpipes
+Shakuhachi
+Bansuri
+Dizi
+Suona
+Sheng
+Duduk
+Zurna
+Ney
+Bawu
+Hulusi
+Native American flute
+Tin flute
+Bass clarinet
+Contrabassoon
+English horn|cor anglais
+Cornett
+Serpent
+Sackbut
+Shawm
+Crumhorn
+Alphorn
+Conch shell
+Shofar
+Lur
+Hunting horn
+Post horn
+Vuvuzela horn
+Melodica
+Harmonium
+Bandoneon
+Concertina
+Pump organ|reed organ
+Calliope
+Pitch pipe
+Nose flute
+Slide trombone
+Bass trombone
+Trumpet player
+Flute player
+Tuba player
+Bagpiper
+Bugler
+Singer
+Choir
+Whistler
+Yawn
+Sigh
+Cough
+Breathing
+Exhale|exhaling
+Gasp
+Pant|panting
+Snore|snoring
+Blowing out candles
+Blowing on soup
+Blowing on hot food
+Blowing a kiss
+Blowing your nose
+Burp
+Huff and puff
+Raspberry
+Bubble blowing
+Baby
+Dog
+Cat hissing
+Snake hissing
+Walrus
+Hippo
+Seal
+Sea lion
+Porpoise
+Beluga whale
+Humpback whale
+Blue whale
+Sperm whale
+Orca|killer whale
+Manatee
+Pufferfish|blowfish
+Bird
+Owl
+Pelican
+Albatross
+Condor
+Vulture
+Hawk
+Falcon
+Crow
+Pigeon
+Seagull
+Ostrich
+Peacock
+Moth
+Fly
+Wasp
+Hornet
+Locust swarm
+Mosquito
+Bat wings
+Flying squirrel
+Pterodactyl
+Phoenix
+Griffin
+Pegasus
+Thunderbird
+Wyvern
+Fairy
+Angel
+Horse snorting
+Lion roar
+Lawn mower
+Generator
+Engine
+Car engine
+Oven fan
+Microwave fan
+Fridge fan
+Freezer fan
+Laptop fan
+Graphics card fan|gpu fan
+CPU fan|cpu cooler
+Server fan
+PlayStation fan
+Xbox fan
+Projector fan
+Power supply fan
+Printer fan
+Fan heater
+Dyson Airblade
+Air purifier fan
+Air freshener
+Diffuser
+Humidifier mist
+Fog machine
+Snow machine
+Confetti cannon
+T-shirt cannon
+Leaf shredder
+Grain blower
+Insulation blower
+Cotton candy machine
+Popcorn machine fan
+Wind instrument
+Brass instrument
+Woodwind
+Dust collector
+Fume hood
+Range vent
+Bathroom vent
+Dryer vent
+Air return
+Roof vent
+Ridge vent
+Turbine vent|whirlybird
+Ventilator machine
+Breathing machine
+Respirator
+Oxygen mask
+Nebulizer
+Inhaler
+Anesthesia machine
+Iron lung
+Scuba regulator
+Air hose
+Air line
+Hand-cranked fan
+Solar fan
+Radiator fan
+Truck air brakes
+Air brakes
+Vertical wind tunnel
+Air cannon
+Vortex cannon
+Smoke ring
+Thundercloud
+Cold air
+Warm air
+Hot air
+Low pressure system
+High pressure system
+Warm front
+Storm front
+Squall line
+Solar wind
+Stellar wind
+Neptune
+Jupiter
+Saturn
+Mars dust storm
+Great Red Spot

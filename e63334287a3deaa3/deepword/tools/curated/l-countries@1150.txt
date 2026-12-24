@@ -39,3 +39,10 @@ Tunisia
 Turkmenistan
 Mauritania
 Eritrea
+
+[add]
+Ukraine
+Poland
+Iceland
+Canada
+Senegal

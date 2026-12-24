@@ -42,3 +42,315 @@ heel kick
 rabona
 placekick
 hitch kick
+
+[add]
+# ---- karate (Japanese names)
+Mae geri|mae-geri|front snap kick
+Mae geri kekomi|front thrust kick
+Yoko geri|yoko-geri
+Yoko geri keage|side snap kick
+Yoko geri kekomi|side thrust kick
+Mawashi geri|mawashi-geri
+Ushiro geri|ushiro-geri
+Ushiro mawashi geri|ushiro mawashi-geri
+Ura mawashi geri|ura mawashi-geri
+Mikazuki geri|mikazuki-geri
+Kakato otoshi|kakato geri
+Tobi geri|tobi-geri
+Tobi mae geri
+Tobi yoko geri
+Nidan geri|nidan-geri
+Kin geri|kin-geri
+Fumikomi|fumikomi geri
+Gedan mawashi geri
+Jodan mawashi geri
+Hiza geri|hiza-geri
+Keage|snap kick
+Kekomi|thrust kick
+# ---- taekwondo (Korean names)
+Ap chagi|ap-chagi
+Dollyo chagi|dollyeo chagi|dollyo-chagi
+Yeop chagi|yop chagi|yeop-chagi
+Dwi chagi|dwi-chagi
+Naeryo chagi|naeryeo chagi|naeryo-chagi
+Bandal chagi|bandal-chagi
+Huryeo chagi|huryeo-chagi|hooryeo chagi
+Dwi huryeo chagi|dwi huryo chagi
+Mileo chagi|miro chagi
+Twio chagi|twimyo chagi|twio-chagi
+Momdollyo chagi|mom dollyo chagi
+Bituro chagi|biteureo chagi
+Golcho chagi
+Nakka chagi
+Pyojeok chagi|target kick
+Cut kick
+Hopping side kick
+Skip kick
+Double roundhouse kick
+Fast kick
+Pushing kick
+Fade kick
+Tornado roundhouse kick
+360 back kick
+Jumping back kick
+Jumping spinning hook kick
+Jump spinning back kick
+Flying kick
+Flying front kick
+Flying roundhouse kick
+Flying back kick
+Flying scissor kick|flying scissors kick
+Double flying kick
+# ---- Muay Thai, kickboxing and savate
+Teep|teep kick|foot jab
+Tae tad|thai kick|thai roundhouse
+Tae khao|tae kha
+Kradot tae|jumping roundhouse
+Thai leg kick
+Muay Thai kick
+Calf kick
+Inside leg kick
+Outside leg kick
+Liver kick
+Spinning heel kick
+Spinning wheel kick
+Question mark kick|brazilian kick
+Kickboxing kick
+Chassé|chasse|savate side kick
+Fouetté|fouette
+Revers|revers frontal
+Coup de pied bas|savate low kick
+Savate kick
+Front leg kick
+Rear leg kick
+Lead leg roundhouse
+Switch roundhouse
+Groin kick
+Shin kick
+Knee kick
+Stop kick|stopping kick
+Jamming kick
+Cross kick
+Defensive kick
+Counter kick
+# ---- capoeira
+Meia lua de compasso|meia lua de compaso
+Meia lua de frente
+Armada
+Armada pulada
+Queixada
+Martelo
+Bênção|bencao
+Chapa|chapa kick
+Ponteira
+Pisão|pisao
+Gancho
+Parafuso
+Au batido
+Rabo de arraia
+Chapeu de couro|chapéu de couro
+Martelo rodado
+Capoeira kick
+# ---- kung fu, wushu and tricking
+Lotus kick
+Outside crescent kick
+Inside crescent kick
+Sweeping kick|sweep kick
+Snap kick front
+Tan tui kick|tan tui
+Shadowless kick
+Tiger tail kick
+Wing chun kick
+Jeet kune do kick|stop hit kick
+Front stomp
+Cheat 720 kick|cheat 720
+Cheat 900 kick
+Pop 360 kick
+Wheel kick
+Split kick
+# ---- pro wrestling
+Sweet Chin Music
+Shining wizard
+Pele kick
+Gamengiri
+Yakuza kick
+Mafia kick
+Running big boot
+Corner dropkick
+Running dropkick
+Springboard dropkick
+Rolling koppu kick|koppu kick
+Trouble in Paradise
+Step-up enzuigiri
+Shotgun dropkick
+# ---- soccer
+Knuckleball|knuckleball free kick
+Dipping free kick
+Curling free kick|curler
+Outside of the foot kick|outside foot kick
+Inside of the foot kick|inside foot pass
+Panenka|panenka penalty
+Stutter penalty|stuttering penalty
+Chipped penalty
+Side volley
+Dipping volley
+Lob
+Cross
+Long ball
+Goalkeeper punt
+Drop volley
+Spot kick
+Drive|driven shot
+Pile driver|piledriver
+Toe punt|toe bash
+Heel flick
+Penalty shootout kick
+# ---- rugby
+Drop goal|dropped goal
+Garryowen
+Bomb kick|bomb
+Cross-field kick|crossfield kick|cross kick rugby
+Chip and chase
+Touch finder
+Restart kick
+Drop out|drop-out
+22 drop out|22-metre drop out
+Goal line drop out
+50-22 kick|50:22|fifty twenty two
+Spiral kick|spiral punt
+End over end kick
+Penalty goal
+Tap penalty
+Kick to touch
+Clearing kick
+Territorial kick
+Wiper kick
+Contestable kick
+# ---- Aussie rules and Gaelic games
+Torpedo|torp
+Snap|snap kick footy
+Stab pass|stab kick
+Dribble kick
+Mongrel punt
+Set shot
+Kick-in|kick in
+45 kick|forty five|a 45
+# ---- American football
+PAT|point after touchdown
+Surprise onside kick
+Sky kick
+Pop-up kick|popup kick
+Rugby punt|rugby-style punt
+Directional punt
+Pooch punt
+Safety kick
+Fair catch kick
+Drop kick field goal
+Squib punt
+# ---- swimming
+Six-beat kick|six beat kick
+Two-beat kick|two beat kick
+Four-beat kick|four beat kick
+Fly kick|butterfly kick swim
+Sidestroke kick
+Scissor kick swimming|scissors kick
+Kickboard kick
+Wedge kick
+Treading water kick
+Underwater kick
+Freestyle kick
+Elementary backstroke kick
+Inverted breaststroke kick
+# ---- dance, cheer and gymnastics
+Kick ball change|kick-ball-change
+Chorus line kick
+Jazz kick
+Flick kick
+Prisiadka|cossack kick|squat kick
+Hopak kick
+Illusion|illusion kick
+Développé|developpe
+Grand battement en cloche
+Battement fondu
+Petit battement
+Cheer kick|cheerleader kick
+Kick line
+Irish dance kick
+Russian kick
+Hitch kick jump
+Can can|cancan
+# ---- exercise and fitness
+Glute kickback|kickback
+Tricep kickback|triceps kickback
+Donkey kick exercise
+Flutter kicks exercise
+Scissor kicks exercise
+Skater kick
+# ---- other sports and games
+Kick serve|kick second serve
+Kick shot|kick shot billiards
+Footbag kick|hacky sack kick
+Clipper kick
+Sepak takraw kick|takraw kick
+Kickball punt
+Kick turn ski|kick turn skiing
+Kick pass
+Grubber kick footy
+Dribble kick football
+Bounce kick
+Rainbow flick|rainbow kick
+# ---- animals
+Horse kick
+Kangaroo kick
+Ostrich kick
+Cassowary kick
+Zebra kick
+Giraffe kick
+Cow kick
+Camel kick
+Rabbit kick|bunny kick
+Baby kick|fetal kick
+Frog kick swimming
+# ---- other kinds
+Kickstart motorcycle
+Kick drum|bass drum kick
+Swift kick
+Power kick
+Running kick
+Standing front kick
+Lying kick|ground kick
+Up kick|upkick
+Heel stomp
+Back mule kick
+Reverse kick
+Reverse crescent kick
+Reverse side kick
+Spinning side kick
+Spinning crescent kick
+Spinning axe kick
+Jumping axe kick
+Jumping side kick
+Jumping roundhouse kick
+Jumping crescent kick
+Jumping hook kick
+Double front kick
+Double side kick
+Triple kick
+Flying double front kick
+Spin hook kick
+Rising kick
+Rising crescent
+Stretch kick
+Front rising kick
+Side rising kick
+Slap kick
+Whip roundhouse
+Inside roundhouse
+Sliding kick
+Slide kick
+Foot sweep
+Thigh kick
+Head roundhouse
+High roundhouse
+Middle kick|mid kick
+Low roundhouse

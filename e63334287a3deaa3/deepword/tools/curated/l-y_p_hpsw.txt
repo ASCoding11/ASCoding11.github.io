@@ -43,3 +43,115 @@ Emma Thompson
 Kenneth Branagh
 Warwick Davis
 Domhnall Gleeson
+
+[add]
+# ---- Star Wars: the original films
+Paul Blake
+Maria De Aragon
+Alfie Curtis
+Peter Sumner
+Leslie Schofield
+Don Henderson
+Jeremy Sinden
+Graham Ashley
+Malcolm Tierney
+Peter Geddis
+Bruce Boa
+Richard Oldfield
+Jack McKenzie
+Des Webb
+Alan Harris
+Morris Bush
+Milton Johns
+Toby Philpott
+Mike Edmonds
+David Barclay
+Larry Ward
+Erik Bauersfeld
+Kipsang Rotich
+Jane Busby
+Claire Davenport
+# ---- Star Wars: the prequels
+Lewis MacLeod
+Greg Proops
+Scott Capurro
+Peter Serafinowicz
+Adrian Dunbar
+Karol Cristina da Silva|cristina da silva
+Dhruv Chanchani
+Phil Eason
+Hassani Shapi
+Gin Clarke
+Khan Bonfils
+Dipika O'Neill Joti
+Ayesha Dharker
+Ronald Falk
+Anthony Phelan
+Graeme Blundell
+Trisha Noble
+David Bowers
+Nalini Krishan
+Orli Shoshan
+Mary Oyaya
+Zachariah Jensen
+Nick Gillard
+Michael Kingma
+Jett Lucas
+Sandi Finlay
+Tux Akindoyeni
+# ---- The Clone Wars film
+Matt Lanter
+Ashley Eckstein
+James Arnold Taylor
+Dee Bradley Baker
+Catherine Taber
+Nika Futterman
+Corey Burton
+Kevin Michael Richardson
+Ian Abercrombie
+Tom Kenny
+# ---- Star Wars: the sequels, Rogue One and Solo
+Cecep Arif Rahman
+Brian Vernel
+Brian Herring
+Dave Chapman
+Crystal Clarke
+Pip Andersen
+Kevin Smith
+Andrew Jack
+Veronica Ngo
+Lily Cole
+Adrian Edmondson
+Amanda Lawrence
+Hermione Corfield
+Noah Segan
+Jamie Christopher
+J.J. Abrams|jj abrams|j j abrams
+Lin-Manuel Miranda|lin manuel miranda
+Tanya Moodie
+Simon Paisley Day
+Spencer Wilding
+Daniel Naprous
+Ingvild Deila
+Dolly Gadsdon
+Michael Smiley
+Paul Kasey
+# ---- Harry Potter
+Ian Brown
+Alec Hopkins
+Ariella Paradise
+Hebe Beardsall
+Tom Knight
+Charlotte Skeoch
+Louisa Warren
+Ryan Nelson
+Isabella Laughland
+Louis Cordice
+Rochelle Douglas
+Steffan Rhodri
+Rod Hunt
+Hazel Douglas
+Jon Campling
+Daphne de Beistegui
+Ryan Turner
+Bertie Gilbert

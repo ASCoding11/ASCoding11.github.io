@@ -40,3 +40,335 @@ quartz
 X-ray
 glass-bottom boat
 prism
+
+[add]
+Glass door
+Sliding glass door
+Rear window
+Sunroof
+Moonroof
+Helmet visor|visor
+Snorkel mask
+Scuba mask|diving mask
+Eyeglasses|spectacles
+Bifocals
+Safety glasses
+Ski goggles
+3d glasses
+Opera glasses
+Loupe
+Viewfinder
+Spyglass
+Kaleidoscope
+Magnifier
+Acrylic|acrylic sheet
+Lucite
+Polycarbonate
+Saran wrap
+Ziploc bag|zip lock bag
+Sandwich bag
+Produce bag
+Freezer bag
+Scotch tape
+Packing tape
+Laminate|lamination sheet
+Plastic sleeve
+Clear binder
+Pencil case|clear pencil case
+Plastic bottle
+Water bottle
+Glass bottle
+Baby bottle
+Watch crystal
+Picture frame glass
+Window film
+Clear raincoat|raincoat
+Poncho
+Jelly shoes
+Clear bag|stadium bag
+Shower screen
+Glass wall
+Glass floor
+Glass bridge
+Grand canyon skywalk|skywalk
+Glass skyscraper
+Aquarium tunnel
+Aquarium
+Observation deck
+Conservatory
+Atrium
+Glass house
+Louvre pyramid|glass pyramid
+Crystal palace
+Glass dome
+Bubble tent
+Glass igloo
+Bubble helmet
+Space helmet
+Astronaut visor
+Submarine window
+Headlight
+Taillight
+Lantern
+Hurricane lamp
+Lamp chimney
+Votive candle holder|votive
+Cookie jar
+Candy jar
+Apothecary jar
+Cake dome
+Cloche
+Bell jar
+Pyrex dish|pyrex
+Glass bowl
+Glass plate
+Glass mug
+Glass teapot
+French press
+Carafe
+Decanter
+Punch bowl
+Shot glass
+Pint glass
+Beer mug
+Champagne flute
+Martini glass
+Margarita glass
+Highball glass
+Glass straw
+Baby food jar
+Spice jar
+Graduated cylinder
+Burette
+Pipette
+Glass slide
+Cover slip
+Cuvette
+Vial
+Ampoule
+Syringe
+Oxygen mask
+Invisalign|clear braces
+Retainer
+Clear stream
+Puddle
+Tide pool
+Swimming pool
+Glass squid
+Glass catfish
+Glass eel
+Glass octopus
+Salp
+Comb jelly
+Barreleye fish
+Sea angel
+Clearwing moth
+Siphonophore
+Water flea|daphnia
+Leptocephalus
+Arrow worm
+Leaf skeleton
+Consomme
+Aspic
+Agar
+Gelatin
+Glass noodles
+Rice noodles
+Spring roll wrapper
+Tapioca pearls
+Sago
+Raindrop cake
+Nata de coco
+Sugar glass|candy glass
+Isomalt
+Ice sculpture
+Ice hotel
+Ice castle
+Ice sheet
+Frozen lake
+Frozen pond
+Sea ice
+Black ice
+Clear ice
+Vodka
+Gin
+White rum
+Tequila
+Sake
+Soju
+Seltzer|sparkling water
+Tonic water
+7up
+White wine
+Champagne
+White grape juice
+Corn syrup
+Baby oil
+Mineral oil
+Glycerin
+Rubbing alcohol
+Hydrogen peroxide
+Saline
+Contact solution
+Mouthwash
+Eye drops
+Aloe vera gel
+Lip gloss
+Clear silicone
+Epoxy
+Varnish
+Wax paper
+Parchment paper
+Vellum
+Organza
+Chiffon
+Gauze
+Voile
+Net curtains
+Cheesecloth
+Fishnet
+Netting
+Window screen
+Lattice
+Trellis
+Wire fence
+Glass railing
+Railing
+Cage
+Birdcage
+Hamster cage
+Jail bars|prison bars
+Grate
+Sheer fabric
+Tights
+Crystal
+Rock crystal
+Aquamarine
+White sapphire
+Zircon
+Moissanite
+Selenite
+Calcite|iceland spar
+Fluorite
+Amethyst
+Citrine
+Peridot
+Sapphire
+Tanzanite
+Tourmaline
+Garnet
+Emerald
+Ruby
+Spinel
+Beryl
+Mica
+Gypsum
+Ice crystal
+Glass ornament
+Glass figurine
+Cut glass
+Lead crystal
+Glass sculpture
+Blown glass
+Witch ball
+Magnifying lens
+Hand lens
+Fresnel lens
+Eyepiece
+Rifle scope|scope
+Spotting scope
+Night vision goggles
+Windscreen
+Motorcycle windscreen
+Riot shield
+Sneeze guard
+Plastic divider
+Glass partition
+Glass counter
+Bus shelter
+Phone booth
+Clear kayak
+Soap bubble
+Clear balloon
+Plastic lid|cup lid
+Takeout container
+Clamshell container
+Deli container
+Plastic box
+Cake box window
+Window envelope
+Badge holder
+Clear sticker
+Clear vinyl
+Plastic sheet
+Greenhouse plastic
+Cold frame
+Photo slide
+Film negative
+Film strip
+Lie
+Bluff
+Disguise
+Knothole
+Mail slot
+Letterbox
+Arrow slit
+Eyehole
+Spyhole
+Cardboard tube
+Paper towel roll
+Toilet paper roll
+Pipe
+Invisible man
+Oxygen
+Nitrogen
+Hydrogen
+Carbon dioxide
+Argon
+Clear sky
+Sky
+Outer space|space
+Vacuum
+Drizzle
+Rain
+Haze
+Iceberg
+Glacier
+Glass marble
+Glass block
+Glass brick
+Light cover
+Lamp shade glass
+Oven door
+Microwave door
+Washing machine door
+Dryer door
+Freezer door
+Glass cabinet
+China cabinet
+Curio cabinet
+Trophy case
+Museum case
+Jewelry case
+Bakery case
+Deli case
+Gumball machine
+Candy dispenser
+Cereal dispenser
+Water cooler jug
+Fuel tank sight glass
+Sight glass
+Lava lamp
+Glass jar
+Plastic jar
+Glass pitcher
+Mason jar lid
+Paperweight glass
+Glass coaster
+Glass cutting board
+Glass shelf
+Glass top stove
+Glass table top
+Glass desk
+Plexiglass shield
+Clear umbrella hat

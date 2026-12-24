@@ -155,6 +155,7 @@ Pro Patria
 Legnano
 Casale
 Sampierdarenese
+Liguria|AS Liguria
 
 [drop]
 # None: every answer is hand-written.

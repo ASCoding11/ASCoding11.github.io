@@ -43,3 +43,522 @@ hollow hold
 plank jacks
 donkey kicks
 fire hydrants
+
+[add]
+Decline push up
+Incline push up
+Wall handstand
+Crow pose
+Crane pose
+Headstand
+Forearm stand
+Tripod headstand
+Wheel pose
+Back bridge
+Camel pose
+Cobra pose
+Upward dog
+Warrior one
+Warrior two
+Warrior three
+Tree pose
+Chair pose
+Triangle pose
+Mountain pose
+Boat pose
+Plow pose
+Shoulder stand
+Pigeon pose
+Happy baby pose
+Cat cow
+Sun salutation
+Half moon pose
+Eagle pose
+Dancer pose
+Garland pose|malasana
+Frog pose
+Lotus pose
+Corpse pose|savasana
+Side angle pose
+Plank to downward dog
+Hundred|the hundred
+Roll up
+Rollover
+Teaser
+Swan dive
+Saw
+Swimming
+Open leg rocker
+Rolling like a ball
+Corkscrew
+Jackknife
+Seal
+Criss cross
+Side bend
+Spine twist
+Leg pull front
+Leg pull back
+Grasshopper
+Bicycle kicks
+Heel slides
+Pelvic tilts
+Kegels
+Toe taps
+Hip bridges
+Single leg deadlift
+Good mornings
+Hip hinge
+Air squats
+Box squat
+Wall squat
+Narrow squat
+Wide squat
+Pop squat
+Squat jump
+Star jump squat
+Frog squat jump
+Bulgarian split squat
+Step ups
+Step back lunge
+Forward lunge
+Lateral lunge
+Pendulum lunge
+Diagonal lunge
+Knee tuck jump
+Box jump on a step
+Depth jump
+Lateral bound
+Bounding
+Ski jumps
+Speed skaters
+Ice skaters
+Fast feet
+Quick feet
+Football runs|football shuffle
+Carioca|grapevine
+Karaoke drill
+Side steps
+Lateral shuffle
+Backward walk
+Sprinting
+Jogging
+Power walking
+Speed walking
+Race walking
+Stair climbing
+Stair running
+Stair sprints
+Hill walking
+Trail running
+Fartlek
+Interval running
+Barefoot running
+Beach running
+Running backwards
+Shadow running
+Jump rope without a rope|imaginary jump rope
+Punches
+Jab cross
+Uppercuts
+Hooks
+Speed punches
+Kicks
+Front kicks
+Side kicks
+Roundhouse kicks
+Back kicks
+Knee strikes
+Elbow strikes
+Kickboxing
+Karate kata
+Karate
+Taekwondo forms
+Kung fu
+Capoeira
+Muay thai shadowboxing
+Shadow kickboxing
+Bob and weave
+Slip drill
+Sprawls
+Breakfalls
+Somersaults
+Backward roll
+Round off
+Walkover
+Back walkover
+Front walkover
+Back handspring
+Front handspring
+Backflip
+Front flip
+Side flip
+Aerial
+Kip up
+Handstand hold against wall
+Wall handstand walk
+Frog stand
+Elbow lever
+Planche lean
+Planche
+Human flag
+L sit on the floor
+V sit
+Compression lifts
+Pike compression
+Pike stretch
+Seated forward fold
+Standing forward fold
+Wide leg forward fold
+Butterfly pose
+Side splits
+Front splits
+Middle splits
+Bridge push up
+Wall angels
+Floor angels
+Snow angels exercise
+Prone y raise
+Swimmers
+Superman hold
+Superman pulls
+Back widows
+Reverse snow angels
+Cobra push up
+Dive bomber push up
+Judo push up
+Wide grip push up
+Close grip push up
+Triangle push up
+Knuckle push up
+Fingertip push up
+Spiderman push ups
+Shoulder tap push up
+Archer push ups
+One leg push up
+Clapping push up
+Superman push up
+Aztec push up
+Planche push up
+Pike push ups
+Wall push up
+Chair dips|bench dips
+Floor dips
+Tricep dips
+Floor tricep extension
+Bodyweight skull crusher
+Diamond push ups
+Sphinx push up
+Tiger bend push up
+Push up hold
+Bottom push up hold
+Negative push up
+Slow push up
+Wall slide
+Wall sit hold
+Wall plank
+Wall climb
+Wall kicks
+Bear walk
+Crab crawl
+Crab toe touch
+Crab kicks
+Monkey walk
+Kangaroo hops
+Frog leaps
+Animal flow
+Beast hold
+Ape walk
+Gorilla jumps
+Inchworms
+Caterpillar walk
+Snake crawl
+Starfish jumps
+Seal jumps
+Pencil jumps
+Straddle jumps
+Pike jumps
+Split jumps
+Scissor jumps
+Jumping lunges switch
+Hops in place
+Jumping in place
+Bunny jumps
+Hopscotch
+Skips in place
+High skips
+B skips
+Straight leg bounds
+Leg swings
+Hip openers
+Hip rotations
+Ankle circles
+Wrist circles
+Shoulder circles
+Arm swings
+Windmills
+Standing toe touches
+Hamstring sweeps
+Frankensteins|frankenstein walk
+Knee hugs
+Walking knee hugs
+Quad pulls
+Walking quad stretch
+Spiderman lunge
+Greatest stretch
+Cossack lunge
+Deep lunge stretch
+Couch stretch
+Pigeon stretch
+Seated hamstring stretch
+Standing calf stretch
+Wall calf stretch
+Doorway chest stretch
+Cross body shoulder stretch
+Triceps stretch
+Neck tilts
+Chin tucks
+Eye exercises
+Jaw exercises
+Breathing exercises
+Box breathing
+Deep breathing
+Meditation walk
+Qigong
+Tai chi chuan
+Baduanjin
+Zumba
+Aerobics
+Low impact aerobics
+Jazzercise
+Hip hop dance
+Ballet
+Ballet stretches
+Tap dancing
+Line dancing
+Salsa dancing
+Swing dancing
+Breakdancing
+Tiktok dances
+Cheerleading jumps
+Cheer
+Gymnastics
+Floor routine
+Tumbling
+Parkour
+Freerunning
+Calisthenics
+Street workout
+Hiit|hiit workout
+Tabata
+Circuit training
+Emom
+Amrap
+Bootcamp workout
+Military calisthenics
+Army pt
+Navy seal workout
+Prison workout
+Convict conditioning
+7 minute workout
+Burpee challenge
+Plank challenge
+Squat challenge
+Sit up challenge
+Push up challenge
+Wall sit challenge
+Couch to 5k
+Walking meditation
+Nature walk
+Dog walking
+Hiking up a hill
+Mountain climbing
+Rock scrambling
+Bouldering on rocks
+Climbing a tree
+Swimming in a lake
+Swimming in the ocean
+Treading water
+Floating
+Water aerobics
+Bodysurfing
+Wading
+Playing tag
+Hide and seek
+Red light green light
+Simon says
+Freeze dance
+Duck duck goose
+Sharks and minnows
+Relay races
+Wheelbarrow race
+Leap frog
+Cartwheel races
+Hopping races
+Jumping over cracks
+Playing with kids
+Chasing a dog
+Fake jump rope
+Pogo jumps
+Ankle bounces
+Calf pulses
+Seated calf raise
+Toe raises
+Heel walks
+Toe walks
+Duck feet walk
+Short foot exercise
+Toe curls
+Toe yoga
+Toe spreading
+Glute kickbacks
+Glute squeezes
+Glute bridges with march
+Hip thrust
+Single leg hip thrust
+Frog pumps
+Side lying leg lifts
+Side lying clam
+Inner thigh lifts
+Leg lifts
+Lying leg raise
+Australian pull ups|inverted rows
+Isometric rows
+Back extensions on floor
+Reverse hypers on floor
+Prone leg lifts
+Swimming superman
+Cobra hold
+Locust pose
+Bow pose
+Dolphin pose
+Dolphin push ups
+Forearm plank
+Straight arm plank
+High plank
+Low plank
+Side forearm plank
+Reverse tabletop
+Tabletop hold
+Tabletop
+Bear hold
+Hollow rocks
+Hollow body
+Banana rolls
+Arch rocks
+Sit up twists
+Elbow to knee crunches
+Toe reaches
+Reverse crunch twist
+Windshield wipers
+Lying windshield wipers
+Knee drops
+Bicycles
+Air bike
+Leg scissors
+Flutters
+Dying bug
+Plank jack
+Plank twists
+Plank reach
+Plank saw
+Plank knee to elbow
+Plank rotations
+Plank to pike
+Pike walk
+Mountain climbers slow
+Climbers
+Burpee tuck jump
+Burpee with push up
+Navy seal burpee
+No push up burpee
+Sprawl burpee
+Squat thrust jumps
+Squat thrusters
+Jack squats
+Kickouts
+Crab reaches
+Thread the needle
+Bear crawl shoulder taps
+Downward dog push ups
+Downward dog toe taps
+Down dog to cobra
+Upward facing dog
+Plank to cobra
+Shoulder blade squeezes
+Scapula retractions
+Posture exercises
+Wall posture check
+Balance on one leg
+Single leg balance with eyes closed
+Stork stand
+Flamingo stand
+Heel to toe walk
+Tightrope walk
+Balance walk
+Curb walking
+Log walking
+Agility drills
+Dot drills
+Line hops
+Line jumps
+Shuffle drills
+Reaction drills
+Mirror drill
+Partner drills
+Partner squats
+Partner sit ups
+Partner push ups
+Wheelbarrow push ups
+Piggyback rides
+Fireman carry
+Carrying a person
+Partner carry
+Arm wrestling
+Thumb wrestling
+Wrestling
+Rolling
+Grappling
+Jiu jitsu drills
+Judo rolls
+Shrimping
+Bridging and rolling|upa
+Hip escape
+Technical stand up
+Get ups
+Bodyweight turkish get up
+Sit outs
+Floor to stand
+Chair stands
+Sit to stand from floor
+Stand up from the floor without hands
+Squat to stand
+Ninja jumps
+Knee jump
+Tuck ups
+Sit up to stand
+Get downs
+Down ups
+Chest to floor burpees
+Bear crawl backwards
+Crab walk backwards
+Duck waddle
+Chicken walk
+Frog walk
+Knee taps
+Knee to chest
+Knee to chest stretch
+Lying hamstring stretch
+Lying quad stretch
+Seated spinal twist
+Standing side stretch
+Overhead reach
+Reach for the sky
+Shoulder shrugs
+Neck circles
+Neck isometrics
+Face yoga
+Hand exercises
+Finger exercises
+Grip squeezes with fist|fist clenches
+Wrist push ups
+Wrist flexes

@@ -60,3 +60,7 @@ eswatini|eswatani|eswatine|eswantini
 suriname|surinam|surinaam
 dominica|dominca
 kiribati|kiribatti|kirabiti
+Rhodesia
+Abkhazia
+Moldavia
+Zanzibar

@@ -42,3 +42,145 @@ heli skiing
 cave diving
 speed flying
 ice cross downhill
+
+[add]
+Aggressive inline skating|aggressive skating|aggressive rollerblading
+Inline skating|rollerblading
+Freestyle scootering|scootering|scooter riding|scooter tricks
+Wheelchair motocross|wcmx
+Snowskating
+Snowbiking|ski biking
+Extreme sledding
+Ice racing
+Ice yachting|ice sailing|iceboating
+Land sailing|land yachting|blokarting
+Parasailing|parascending
+Paraskiing
+Gliding|soaring
+Wing walking|wingwalking
+Shark cage diving|cage diving
+Running of the bulls|bull running
+Steer wrestling
+Mountain running|trail running
+Marathon des Sables|desert running
+Ice swimming|winter swimming|cold water swimming
+Channel swimming
+Open water swimming
+Marathon swimming
+Ice mile
+Riverboarding|hydrospeed
+Canyon swing|giant swing
+Reverse bungee
+Indoor skydiving
+Tandem skydiving
+HALO jumping
+Proximity flying
+Rope swinging
+Free solo|free soloing
+Cenote diving
+Highball bouldering
+Bouldering
+Mountaineering|high altitude mountaineering
+Glacier hiking
+Backcountry skiing|off piste skiing
+Freestyle skiing
+Mogul skiing|moguls
+Aerial skiing|aerials
+Skiboarding|snowblading
+Telemark skiing
+Ski touring
+Couloir skiing
+Splitboarding
+Cresta Run
+Motorcycle trials|observed trials
+Bike trials|trials riding
+Motorcycle speedway|speedway
+Isle of Man TT|tt racing
+Motorcycle road racing
+Stunt driving
+Sidecar racing
+ATV racing|quad racing
+Dune bashing
+Off road racing|off roading
+Trophy truck racing
+Short course off road racing
+Formula 1|f1
+NASCAR|stock car racing
+IndyCar
+Endurance racing|le mans
+Sprint car racing
+Dirt track racing
+Truck racing
+High diving
+Building jumping
+Gravity bike
+Waterlining
+Tightrope walking|wire walking|funambulism
+Xpogo|extreme pogo
+Wing foiling|wing surfing
+Pump foiling
+Downwind foiling
+Water skiing
+Show skiing
+Downhill skiing
+Super G
+Cheese rolling
+Jetpack flying|jet pack
+Xterra|off road triathlon
+Swimrun
+Fastpacking
+Bikepacking
+Cyclocross
+Alleycat racing
+Ocean rowing
+Waterfall kayaking|waterfall running
+Squirt boating
+Skimboarding
+Surfski
+Kite foiling
+No limits freediving
+Snowshoe racing
+Stunt flying
+Air show flying
+Formation flying
+Fire walking|firewalking
+Volcano hiking
+Polar expeditions|polar trekking
+Ice marathon
+North Pole Marathon
+Badwater Ultramarathon|badwater
+Self transcendence race
+Everest marathon
+Race Across America
+Gymkhana
+Motorcycle stunt riding|wheelies
+Pit bike racing
+Supermoto
+Flat track racing
+Ice motocross
+Snow bike racing
+Unicycle trials
+Electric skateboarding
+Onewheel
+Pumptrack racing|pump track
+Slalom skateboarding
+Freestyle skateboarding
+Bowl skating
+Pool skating
+Mega ramp
+Big air skateboarding
+Freestyle BMX park
+Rail grinding
+Skeleton racing
+Extreme hiking
+Scrambling
+Bouldering competition
+Bodyboarding big wave
+Surf rafting
+Freestyle wakeboarding
+Barefoot skiing
+Jet boat racing
+Powerboat
+Cliff camping
+Hang gliding aerobatics
+Base climbing

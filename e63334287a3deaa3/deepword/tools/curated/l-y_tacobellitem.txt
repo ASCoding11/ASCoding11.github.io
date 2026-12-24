@@ -44,3 +44,610 @@ cantina chicken
 volcano taco
 chicken al pastor
 tomatillo salsa
+
+[add]
+Crunchy taco
+Soft taco supreme
+Crunchy taco supreme
+Cool Ranch Doritos Locos Taco
+Fiery Doritos Locos Taco
+Nacho Cheese Doritos Locos Taco
+Chalupa Supreme
+Double Chalupa
+Gordita Crunch
+Spicy Cheesy Gordita Crunch
+Crunchwrap Supreme
+Grilled Cheese Crunchwrap
+Big Cheez-It Crunchwrap
+Vegetarian Crunchwrap
+Quesalupa
+Steak Grilled Cheese Burrito
+Chicken Burrito
+Beefy Melt Burrito
+Cheesy Double Beef Burrito
+Black Bean Chalupa
+Fiesta Taco Salad
+Nacho Supreme
+Nachos Supreme
+Chips and Nacho Cheese Sauce
+Chips and salsa
+Chips and queso
+Chips and Queso Blanco
+Spicy Nacho Fries
+Steak White Hot Ranch Fries
+Loaded Nacho Fries
+Fries Supreme
+Beefy Fritos Burrito
+Fritos Burrito
+Beefy Crunch Burrito
+Cool Ranch Doritos Locos Tacos Supreme
+XXL Grilled Stuft Burrito
+Grilled Stuft Burrito
+Cantina Bowl
+Cantina Burrito
+Cantina Power Bowl
+Veggie Power Menu Bowl
+Bean Burrito Supreme
+Meximelt
+Chicken Chipotle Melt
+Chili Cheese Burrito
+Beefy Mini Quesadilla
+Chicken Enchilada Burrito
+Shredded Chicken Burrito
+Cheesy Toasted Breakfast Burrito
+Grande Toasted Breakfast Burrito
+Cinnamon Delights
+Chocodilla
+Cookie Sandwich
+Cinnamon Twist Freeze
+Baja Blast Freeze
+Baja Blast Zero
+Blue Raspberry Freeze
+Pineapple Whip Freeze
+Starburst Strawberry Freeze
+Mountain Dew Baja Blast
+Mountain Dew Baja Punch
+Mountain Dew
+Pepsi
+Diet Pepsi
+Brisk Mango Fruit Punch
+Lipton Brisk
+Iced tea
+Lemonade Agua Fresca
+Strawberry Passionfruit Agua Refresca
+Agua fresca
+Agua de jamaica|jamaica
+Tamarindo
+Horchata latte
+Coffee
+Iced coffee
+Taco Bell Fire sauce
+Fire sauce
+Hot sauce packet
+Breakfast salsa
+Spicy ranch
+Red sauce
+Green sauce
+Avocado verde salsa
+Creamy chipotle sauce
+Guacamole
+Guac
+Extra guac
+Nacho cheese
+Three cheese blend
+Shredded cheese
+Cheddar cheese
+Pepper jack
+Queso fresco
+Cotija
+Crema
+Mexican crema
+Onions
+Cilantro
+Cilantro lime rice
+Lime wedges
+Pickled onions
+Pickled jalapenos
+Jalapenos
+Grilled onions
+Grilled peppers
+Radishes
+Cabbage
+Shredded lettuce
+Tomatoes
+Diced tomatoes
+Black olives
+Red tomato salsa
+Fresh tomato salsa
+Roasted chili-corn salsa
+Tomatillo-green chili salsa
+Tomatillo-red chili salsa
+Chipotle honey vinaigrette
+Supergreens salad
+Lifestyle bowl
+Keto bowl
+Kid's quesadilla
+Chips and guacamole
+Large chips
+Barbacoa bowl
+Sofritas bowl
+Salad bowl
+Bowl
+Veggie bowl
+Plant-based chorizo
+Chorizo
+Chorizo burrito
+Chorizo tacos
+Ground beef
+Seasoned beef
+Shredded beef
+Shredded chicken
+Grilled chicken
+Pollo asado
+Pollo
+Pork
+Pulled pork
+Fish
+Grilled fish
+Baja fish taco
+Shrimp
+Grilled shrimp
+Tofu
+Potatoes
+Seasoned potatoes
+Potato tots
+Tater tots
+Mexi-fries
+Crinkle cut fries
+Chili cheese fries
+Carne asada fries
+French fries
+Onion rings
+Corn
+Street corn
+Esquites cup
+Charro beans
+Borracho beans
+Frijoles
+Black bean soup
+Pozole
+Menudo
+Caldo de res
+Albondigas soup
+Chicken tortilla soup
+Queso fundido
+Chile con queso
+Bean dip
+Seven layer dip
+Guacamole dip
+Salsa bar
+Pico
+Mango salsa
+Pineapple salsa
+Habanero salsa
+Chipotle salsa
+Salsa macha
+Salsa roja picante
+Combo meal
+Value menu
+Cravings value menu
+Dollar menu
+Party pack
+Taco party pack
+Burrito box
+Nachos box
+Family meal
+Del Taco Epic Burrito
+Del Beef Burrito
+Del Combo Burrito
+Macho Burrito
+Macho Nachos
+Grilled Chicken Taco
+Bun Taco
+Cheddar Quesadilla
+Meat and Potato Burrito
+Super Potato Oles
+Taco Bravo
+Apple Grande
+Churro bites
+Churro donut holes
+Sopapilla bites
+Buñuelos
+Fried ice cream
+Cajeta
+Dulce de leche
+Arroz con leche
+Mexican hot chocolate
+Pan dulce
+Concha
+Paleta
+Mangonada
+Chamoyada
+Raspado
+Agua de horchata
+Agua de pina
+Agua de sandia
+Agua de melon
+Tepache
+Jarritos tamarind
+Mexican Sprite
+Sidral Mundet
+Topo Chico
+Squirt
+Boing
+Qdoba queso
+Three-cheese queso
+Knockout tacos
+Mexican Gumbo
+Moe's Homewrecker
+Joey Bag of Donuts
+Art Vandalay
+Rubio's Original Fish Taco
+Baja Fresh Baja Burrito
+Torchy's Trailer Park
+Trailer Park taco
+Democrat taco
+Republican taco
+Brushfire taco
+Green Chile Pork taco
+Fajita chicken
+Fajita steak
+Fajita platter
+Sizzling fajitas
+Combo platter
+Taco plate
+Burrito plate
+Enchilada plate
+Tamale plate
+Chimichanga plate
+Flautas plate
+Taquito plate
+Tostada plate
+Chile relleno
+Chiles rellenos
+Chile verde
+Chile colorado
+Carne asada plate
+Carne guisada
+Picadillo
+Puerco pibil
+Cochinita pibil
+Mole poblano
+Pollo con mole
+Pollo loco
+Pollo asado tacos
+Pescado tacos
+Camaron tacos
+Tacos dorados
+Tacos de papa
+Tacos de canasta
+Tacos al carbon
+Tacos de asada
+Tacos de pollo
+Tacos de pescado
+Tacos de camaron
+Tacos de birria
+Quesabirria
+Birria ramen
+Consomme
+Birria pizza
+Taco pizza
+Huaraches
+Sopes
+Gorditas de chicharron
+Tlayudas
+Tlacoyos
+Memelas
+Panuchos
+Salbutes
+Molletes
+Tortas
+Torta ahogada
+Cemita
+Pambazo
+Chilaquiles
+Huevos rancheros
+Huevos con chorizo
+Machaca
+Machaca burrito
+Breakfast burrito with chorizo
+Bacon breakfast taco
+Egg and cheese taco
+Bean and cheese taco
+Migas
+Papas con huevo
+Chorizo con huevo
+Fried egg
+Tortilla chips
+Corn tortilla
+Flour tortilla
+Handmade tortillas
+Blue corn tortilla
+Whole wheat tortilla
+Taco shell
+Hard taco shell
+Tostada shell
+Cheese shell
+Taco seasoning
+Lime crema
+Chipotle crema
+Avocado crema
+Avocado
+Sliced avocado
+Avocado salsa
+Elote dip
+Charred corn
+Fajita peppers and onions
+Sauteed vegetables
+Mushrooms
+Zucchini
+Nopales
+Cactus salad
+Jicama
+Cucumber with chile
+Mango with chile|mango con chile
+Fruit cup
+Ensalada
+House salad
+Side salad
+Side of rice
+Side of beans
+Side of guac
+Side of sour cream
+Side of queso
+Extra cheese
+Extra meat
+Double protein
+Burrito grande
+Wet burrito plate
+Enchiladas suizas
+Enchiladas verdes
+Enchiladas rojas
+Enchiladas de mole
+Enchiladas potosinas
+Chicken enchiladas
+Beef enchiladas
+Shrimp enchiladas
+Crab enchiladas
+Spinach enchiladas
+Seafood enchiladas
+Chicken Crunchwrap
+Steak Crunchwrap
+Crispy Chicken Burrito
+Cheesy Street Chalupas
+Cantina Chicken Taco
+Cantina Chicken Crispy Taco
+Cantina Chicken Quesadilla
+Crispy Chicken Nuggets
+Nacho Party Pack
+Supreme Party Pack
+Variety Taco Party Pack
+Luxe Cravings Box
+Discovery Box
+Volcano Burrito
+Volcano Quesarito
+Volcano sauce
+Lava sauce
+Spicy Tostada
+Beef Burrito
+Combo Burrito
+Beefy Potato-rito
+Cheesy Potato Burrito
+Fiesta Potatoes
+Nachos Fries Bellgrande
+Steak Doritos Locos Taco
+Seasoned beef taco
+Cheesy Chicken Crispanada
+Crispanada
+Toasted Cheddar Chalupa
+Grilled Cheese Dipping Taco
+Cheese dip
+Chalupa Cravings Box
+Nacho Fries Box
+Crunchy Taco Supreme Box
+Mild Border sauce
+Hot Border sauce
+Fire Border sauce
+Hash Brown Toasted Breakfast Burrito
+Grande Scrambler
+Cinnamon roll
+Chipotle carne asada
+Chipotle brisket
+Chipotle honey chicken
+Chipotle pollo asado
+Chipotle cauliflower rice
+Cauliflower rice
+Barbacoa tacos
+Carnitas tacos
+Sofritas tacos
+Impossible meat
+Beyond meat
+Grilled Adobo Chicken
+Brisket
+Smoked brisket tacos
+Moe's Stack
+Nachos grande
+Chicken and cheese nachos
+Bean and cheese nachos
+Pollo Bowl
+Chicken Avocado Burrito
+Double Chicken Bowl
+Chicken Tostada Salad
+Taco al carbon
+Mahi taco
+Lobster taco
+Lobster burrito
+Crab taco
+Octopus taco
+Pulpo
+Tuna tostada
+Shrimp ceviche
+Ceviche
+Aguachile
+Coctel de camaron|shrimp cocktail
+Campechana
+Tostada de ceviche
+Fish tostada
+Chicken tostada
+Bean tostada
+Beef tostada
+Tostada salad
+Taco salad bowl
+Tortilla bowl
+Fried tortilla bowl
+Mexican salad
+Chicken fajita salad
+Steak fajita salad
+Chopped salad
+Southwest salad
+Burrito salad
+Taco burger
+Sonoran hot dog
+Apple slices
+Chips and bean dip
+Chips and pico
+Chips and mango salsa
+Guacamole and chips
+Street taco trio
+Taco trio
+Taco sampler
+Mini tacos
+Tacos de lengua
+Tacos de tripa
+Tacos de suadero
+Tacos de cabeza
+Tacos de chorizo
+Tacos de carnitas
+Tacos de barbacoa
+Tacos de adobada
+Tacos de alambre
+Tacos de chicharron
+Tacos de rajas
+Tacos de nopal
+Tacos de hongos
+Tacos de huevo
+Tacos de frijol
+Tacos de pastor
+Tacos arabes
+Tacos gobernador
+Tacos placeros
+Tacos de guisado
+Gringa
+Volcanes
+Costra
+Mulita
+Vampiro
+Quesataco
+Taco de costra
+Chorreada
+Burrito percheron
+Burrito de machaca
+Burrito de chile relleno
+Burrito de frijoles
+Burrito de asada
+Burrito de pollo
+Burrito de carnitas
+Burrito de chicharron
+Burrito de papa
+Burrito de huevo
+Burrito de birria
+Burrito de camaron
+Burrito de pescado
+Burrito de lengua
+Burrito de barbacoa
+Burrito de cabeza
+Surf and turf burrito
+Carne asada tacos
+Chicken fajita tacos
+Steak fajita tacos
+Shrimp fajitas
+Veggie fajitas
+Fajita quesadilla
+Shrimp quesadilla
+Chorizo quesadilla
+Mushroom quesadilla
+Spinach quesadilla
+Veggie quesadilla
+Bean quesadilla
+Quesadilla de flor de calabaza
+Quesadilla de huitlacoche
+Quesadilla de queso
+Quesadilla de pollo
+Quesadilla de asada
+Super quesadilla
+Super burrito
+Super nachos
+Super taco
+Regular burrito
+Mission burrito
+Breakfast sandwich
+Chorizo and egg burrito
+Bacon and egg burrito
+Sausage and egg burrito
+Ham and egg burrito
+Steak and egg burrito
+Egg and bean burrito
+Chilaquiles verdes
+Chilaquiles rojos
+Enfrijoladas
+Entomatadas
+Enmoladas
+Empanadas
+Beef empanada
+Chicken empanada
+Cheese empanada
+Pumpkin empanada
+Apple empanada
+Tamal de rajas
+Tamal de puerco
+Tamal de pollo
+Tamal de dulce
+Tamal oaxaqueño
+Uchepos
+Corundas
+Elote en vaso
+Elote asado
+Papas locas
+Tostilocos
+Dorilocos
+Churro sundae
+Churro ice cream sandwich
+Ice cream
+Flan napolitano
+Tres leches cake
+Chocoflan
+Pastel de elote
+Gelatina
+Mosaic gelatin
+Capirotada
+Empanada de cajeta
+Coyotas
+Atole de fresa
+Cafe de olla
+Champurrado de chocolate
+Agua de limon
+Limonada
+Agua de mango
+Agua de fresa
+Agua de pepino
+Agua de guayaba
+Agua de tamarindo
+Agua de chia
+Mexican Pepsi
+Coca-Cola
+Diet Coke
+Sprite
+Fanta
+Orange soda
+Dr Pepper
+Root beer
+Lemonade
+Pink lemonade
+Sweet tea
+Unsweet tea
+Bottled water
+Water
+Milk
+Chocolate milk
+Apple juice
+Orange juice

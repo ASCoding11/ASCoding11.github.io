@@ -42,3 +42,182 @@ Arrow worm
 Giant Gippsland earthworm
 Hammerhead worm
 Army worm
+
+[add]
+Red wiggler|tiger worm|brandling worm|manure worm|brandling
+European nightcrawler|dendrobaena
+Indian blue worm|blue worm
+Alabama jumper|crazy worm|snake worm
+Grey worm|gray worm
+Green worm
+Potworm|enchytraeid
+Grindal worm
+Microworm
+Vinegar eel|vinegar worm
+Banana worm
+Walter worm
+Blackworm|California blackworm
+Tubifex worm|sludge worm|tubifex
+King ragworm
+Catworm
+Paddle worm
+Scale worm
+Fireworm
+Palolo worm
+Fan worm|fanworm|sabellid
+Coco worm
+Serpulid worm|calcareous tube worm
+Spaghetti worm
+Honeycomb worm
+Fat innkeeper worm|innkeeper worm
+Horseshoe worm|phoronid
+Mermithid worm
+Eye worm|eyeworm|loa loa|African eye worm
+Filarial worm|filaria
+Lungworm
+Barber's pole worm|stomach worm
+Threadworm
+Liver fluke
+Blood fluke|schistosome
+Lung fluke
+Pork tapeworm
+Beef tapeworm
+Fish tapeworm|broad tapeworm
+Dwarf tapeworm
+Dog tapeworm
+Hydatid worm|echinococcus
+Canine roundworm|dog roundworm
+Raccoon roundworm
+Giant roundworm|ascaris
+Trichina worm|trichinella
+Rat lungworm
+Giant kidney worm|kidney worm
+Tongue worm|pentastomid
+Polyclad flatworm|marine flatworm
+Persian carpet flatworm
+Mint-sauce worm
+Australian flatworm
+Obama flatworm|obama nungara
+Kinabalu giant earthworm
+Mekong giant earthworm
+African giant earthworm
+New Zealand glowworm
+Lesser waxworm
+Butterworm
+Tobacco hornworm
+Woolly worm|woolly bear
+Measuring worm|looper
+Spanworm
+Cankerworm
+Budworm
+Fruitworm
+Rootworm
+Leafworm
+Imported cabbageworm
+Cotton leafworm
+Green cloverworm|cloverworm
+Rat-tailed maggot
+New World screwworm
+Old World screwworm
+Grub worm|white grub
+Mango worm|tumbu fly larva
+Maguey worm|agave worm|tequila worm|mezcal worm|gusano de maguey
+Bamboo worm
+Sago worm|sago grub
+Mopane worm
+Phoenix worm|black soldier fly larva
+Muga silkworm
+Tussar silkworm|tasar silkworm
+Wild silkworm
+Worm lizard|amphisbaenian
+Worm snake
+Lambton Worm
+Wyrm
+Shai-Hulud
+Graboid
+Earthworm Jim
+Stuxnet
+ILOVEYOU worm|Love Bug worm
+Morris worm
+Code Red worm
+Conficker
+SQL Slammer
+Mydoom
+Blaster worm
+Sasser worm
+Nimda
+WannaCry
+Samy worm
+Storm Worm
+Welchia
+Worm gear
+Wriggler|wiggler
+Plastic worm|soft plastic worm
+Dew worm|dewworm
+Angleworm
+Fishworm
+Rainworm
+Mudworm
+Lobworm|lob worm
+Tomopteris
+Squidworm
+Cod worm|seal worm
+Herring worm|anisakis
+Gill fluke
+Camallanus worm
+Brainworm|meningeal worm
+Pickleworm
+Melonworm
+Tomato fruitworm
+Tobacco budworm
+Western bean cutworm
+Black cutworm
+Variegated cutworm
+Army cutworm
+Granulate cutworm
+Dingy cutworm
+Spotted cutworm
+Red-backed cutworm|redbacked cutworm
+Darksided cutworm
+Yellowstriped armyworm
+Lawn armyworm
+True armyworm
+Western corn rootworm
+Southern corn rootworm
+Mexican corn rootworm
+Spring cankerworm
+Catalpa worm
+Lesser appleworm
+Rednecked peanutworm
+Sorghum webworm
+Beet webworm
+Garden webworm
+Cabbage webworm
+Bluegrass webworm
+Tropical sod webworm
+Mimosa webworm
+Juniper webworm
+Blackheaded fireworm
+Cherry fruitworm
+Green fruitworm
+Speckled green fruitworm
+Western spruce budworm
+Carpenterworm
+Hickory shuckworm
+Filbertworm
+Citrus cutworm
+Rice caseworm
+Sweetpotato hornworm
+Onion maggot
+Cabbage maggot
+Seedcorn maggot
+Root maggot
+Pantry worm
+Apple worm
+Pile worm
+Medicinal leech
+Tiger leech
+Land leech
+Giant Amazon leech
+Buffalo leech
+Duck leech

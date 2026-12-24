@@ -51,3 +51,650 @@ Wheelchair ramp
 Emergency hammer
 Roof hatch
 Graffiti
+
+[add]
+passengers|passenger
+commuters|commuter
+students|student
+school kids
+little kids
+toddler
+baby in a stroller
+stroller|pram|buggy
+twins
+siblings
+brother
+sister
+dad
+grandpa
+family
+students with backpacks
+college students
+businesswoman
+office workers
+construction worker
+doctor
+firefighter
+soldier
+security guard
+bus inspector|ticket inspector
+fare inspector
+conductor
+substitute driver
+bus company worker
+mechanic
+cleaner
+janitor
+delivery driver
+chef
+waiter
+artist
+musician
+guitarist
+singer
+dancer
+athlete
+football team
+soccer team
+basketball team
+baseball team
+hockey team
+choir
+marching band
+field trip class
+class
+principal
+librarian
+lunch lady
+camp counselor
+campers
+scouts
+boy scouts
+girl scouts
+church group
+seniors
+veterans
+wheelchair user
+blind person
+guide dog|service dog
+service animal
+puppy
+pet carrier
+bird in a cage
+hamster
+fish in a bag
+tourist with a map
+backpacker
+traveler|travelers
+person with a suitcase
+person reading
+person eating
+person drinking coffee
+person on the phone
+person knitting
+person doing homework
+person crying
+person laughing
+person snoring
+person drawing
+person listening to music
+person playing games
+person with a guitar
+person with flowers
+person with balloons
+person in a costume
+person in a uniform
+person with a cast
+person with crutches
+crutches
+person in pajamas
+someone asleep on your shoulder
+strangers
+crowd
+standing room only
+rush hour crowd
+empty seats
+empty bus
+full bus
+priority seats|priority seating
+reserved seats
+folding seats
+seat cushions
+seat fabric
+patterned seats
+plastic seats
+vinyl seats
+green seats
+seat backs
+seat handles
+grab handles|handles
+hand straps|straps
+hanging straps
+handrails|handrail
+stanchions
+overhead rail
+yellow poles
+stop button|stop buttons
+bell
+chime
+bell cord|stop cord|cord
+red button
+door button
+door open button
+emergency door
+emergency door handle
+emergency brake
+emergency exit sign
+exit sign
+exit
+rear door
+front door
+middle door
+folding doors
+sliding doors
+door sensor
+door window
+door alarm
+step|steps
+bottom step
+yellow line|standee line
+stand behind the line sign
+caution sign
+watch your step sign
+mind the gap
+priority seating sign
+please give up this seat sign
+no eating sign
+no standing sign
+no talking to the driver sign
+do not distract the driver sign
+camera sign
+cctv
+security camera
+video screen
+next stop display
+route display
+destination sign
+headsign
+route number
+bus number
+fleet number
+license plate
+company logo
+school district name
+school bus sign
+stop sign arm|stop arm
+crossing arm
+flashing lights
+red lights
+yellow lights
+headlights
+taillights
+brake lights
+interior lights
+dome light
+fluorescent lights
+led lights
+night lights
+blue lights
+emergency lights
+hazard lights
+rearview mirror
+side mirrors
+convex mirror
+crossview mirror
+big mirror
+driver's seat|drivers seat
+driver's window
+driver's door
+driver's compartment
+driver barrier|driver shield
+plexiglass
+partition
+gear shift
+gear selector
+pedals
+clutch
+accelerator
+parking brake
+ignition
+odometer
+fuel gauge
+gauges
+warning lights
+switches
+control panel
+two way radio
+cb radio
+gps|gps screen
+navigation screen
+route sheet
+timetable
+pass reader
+tap reader|tap card reader
+ticket machine
+ticket validator|validator
+coin slot
+coins
+bills
+bus pass|pass
+transit card|metro card|oyster card
+student id
+id badge
+bus ticket|ticket
+punch card
+receipt
+smartphone app
+qr code
+contactless card
+token|tokens
+change
+fare|fares
+fare sign
+fare chart
+route map
+system map
+transit map
+posters
+advertisements|advertisement
+ad cards
+bus wrap
+billboards
+public service announcement
+safety poster
+anti bullying poster
+lost and found
+lost items
+lost phone
+lost wallet
+lost umbrella
+lost backpack
+forgotten lunch
+forgotten jacket
+forgotten homework
+dropped coins
+dropped pencils
+crayons
+notebooks|notebook
+textbooks|textbook
+homework
+worksheet
+permission slip
+field trip forms
+binders
+folders
+pencil case
+calculator
+art project
+science project
+poster board
+trophy
+medal
+ribbon
+diploma
+yearbook
+library books
+comic books
+magazine|magazines
+e reader|kindle
+crossword puzzle
+sudoku
+word search
+playing cards
+uno cards
+trading cards|pokemon cards
+fidget spinner
+fidget toy
+rubik's cube|rubiks cube
+yo yo
+stuffed animal|teddy bear
+doll
+action figure
+toy car
+handheld game|game boy
+video games
+ipad
+iphone
+cell phone
+phone charger
+charging cable
+power bank|portable charger
+cord
+selfie
+camera phone
+bluetooth speaker
+speaker
+loud music
+music
+earphones
+airpods
+smartwatch
+watch
+sunglasses
+caps|baseball cap
+beanies|beanie
+scarves|scarf
+gloves
+mittens
+coats|coat
+raincoat
+hoodies|hoodie
+sweaters|sweater
+uniforms|uniform
+school uniforms
+jerseys|jersey
+sneakers|shoes
+boots
+flip flops
+socks
+backpack straps
+book bags|bookbag
+tote bags|tote bag
+handbags|handbag
+wallets|wallet
+shopping bags
+plastic bags|plastic bag
+paper bags
+lunch bags
+coolers|cooler
+picnic basket
+suitcases|suitcase
+duffel bag
+gym bag
+sports bags
+hockey stick
+lacrosse stick
+baseball bat
+baseball glove
+soccer ball
+football
+volleyball
+tennis racket
+golf clubs
+skis
+snowboard
+surfboard
+yoga mat
+fishing rod
+helmet
+bike helmet
+roller skates
+violin case
+guitar case
+trumpet
+flute
+drum
+saxophone case
+cello
+keyboard
+sheet music
+easel
+canvas
+plants|plant
+flowers|bouquet
+balloons|balloon
+birthday present|gifts
+wrapping paper
+cake box
+pizza box
+takeout bag|takeout
+fast food
+french fries
+burger
+sandwich
+chips
+candy
+chocolate bar
+lollipop
+snacks
+fruit
+apple
+banana
+orange peels
+juice box
+soda can
+energy drink
+milk carton
+thermos
+tea
+coffee
+smoothie
+bubble tea
+ice cream
+popcorn
+gum wrappers
+candy wrappers
+chip bags
+empty cans
+empty bottles
+cigarette butts
+litter
+garbage bag
+recycling bin
+napkins
+paper towels
+tickets on the floor
+leaves
+mud
+sand
+snow
+slush
+rain puddles
+wet floor
+dust
+stains
+sticky seats
+broken seat
+loose screws
+rust
+peeling paint
+scratches
+scratched windows|etched windows
+writing on the seats
+doodles
+names written on the seat
+tags
+carvings
+torn seats
+duct taped seats
+tape
+masking tape
+sticky notes
+notes
+love note
+paper balls
+paper planes
+rubber bands
+paper clips
+staples
+eraser
+eraser shavings
+sharpener
+glue stick
+scissors
+ruler
+spit
+boogers
+sneezes
+coughs
+germs
+bad smells|smell
+perfume
+body odor
+cologne
+hand sanitizer
+face masks|face mask
+band aids|bandages
+medicine
+lip balm
+makeup
+mirror compact
+hairbrush|comb
+hair clips
+headband
+bows
+braids
+ponytail
+haircuts
+tattoos
+piercings
+nail polish
+jewelry
+earrings
+necklaces
+bracelets
+rings
+keychains|keychain
+lanyards|lanyard
+badges
+name tags|name tag
+pins|buttons on a backpack
+patches
+umbrellas
+mobility scooter
+wheelchair lift
+wheelchair spot|wheelchair area
+wheelchair securement|tie downs
+kneeling bus button
+ramp
+low floor
+accordion|articulated joint
+bellows
+turntable
+double decker|upper deck
+upstairs
+downstairs
+top deck
+front seat
+front row
+window seat
+aisle seat
+middle seat
+seat for two
+bench seat
+side facing seats
+fold up seats
+luggage area
+luggage shelf
+bag rack
+bike hooks
+stroller space
+standing area
+vestibule
+coat hooks
+hooks
+tray
+seat pocket
+footrest
+reading lamp
+call button
+attendant
+bus hostess
+toilet
+sink
+mini fridge
+vending machine
+blankets|blanket
+pillow|travel pillow
+neck pillow
+eye mask
+sleeping passengers
+movie|movies
+dvd player
+entertainment screen
+tv monitor
+wifi sign
+outlets|power outlets
+usb charger
+seat belt sign
+seatbelt buckle
+lap belt
+shoulder belt
+booster seat
+child seat
+emergency hammer holder
+emergency instructions
+evacuation sign
+fire blanket
+fire alarm
+smoke detector
+first aid box
+biohazard kit
+vomit kit
+mop
+bucket
+broom
+dustpan
+cleaning spray
+air freshener
+windows that open
+sliding windows
+tinted windows
+window latches
+window frames
+window blinds|blinds
+sun visor|visor
+sunshade
+condensation
+fog
+frost
+raindrops on the window
+reflection
+view
+scenery
+fingerprints on the windows
+handprints
+smudges
+nose prints
+breath on the glass
+heater vents
+fans|fan
+ceiling
+ceiling panels
+roof vent
+escape hatch
+antenna
+wires
+announcements|announcement
+recorded voice
+stop announcement
+music on the radio
+radio station
+static
+chatter
+noise
+yelling
+laughter
+singing songs
+the wheels on the bus
+crying
+arguments
+fights
+pranks
+games
+i spy
+rock paper scissors
+thumb wars
+clapping games
+hand games
+eraser fight
+sleepover talk
+gossip
+secrets
+whispers
+kissing
+holding hands
+hugs
+high fives
+waving
+people waving out the window
+dog on a leash
+cats
+birds
+bugs|bug
+spiders|spider
+bees
+moth
+mosquito
+ants
+mouse

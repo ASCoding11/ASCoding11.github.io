@@ -45,3 +45,324 @@ laughing cow
 onigiri
 baked potato
 andes mint
+
+[add]
+# Third pass: leaf- and husk-wrapped foods from around the world, wrapped candy, gum, snack cakes, bars, ice cream novelties, fast food and chocolates
+Kraft Singles|kraft single|individually wrapped cheese slice
+Mini Babybel
+Kiri cheese
+Edam cheese|edam
+Block of cheese
+Banh tet
+Banh chung
+Suman
+Binalot
+Conkies
+Ducana
+Blue drawers
+Bollos
+Bollo de yuca
+Juanes
+Pamonha
+Uchepos
+Corundas
+Nacatamal
+Chuchitos
+Paches
+Kuih koci
+Lepat
+Ketupat
+Otak otak
+Nasi lemak bungkus
+Pepes
+Lontong
+Arem arem
+Mok pa
+Moi moi|moin moin
+Kenkey
+Agidi|eko
+Luwombo
+Mixiote
+Laulau
+Beggar's chicken
+Paper wrapped chicken
+Khao lam
+White Rabbit candy|white rabbit
+Botan rice candy
+Haw flakes
+Kopiko
+Milkita
+Black Thunder
+Umaibo
+Tirol chocolate
+Daifuku
+Dorayaki
+Melon pan
+Choco Pie|orion choco pie
+Samgak gimbap|triangle kimbap
+Polvoron|polvorones
+Pastillas
+Yema
+Choc Nut
+Cadbury Eclairs
+Melody candy
+Mango Bite
+Alpenliebe
+Pulse candy
+Kismi toffee
+Poppins
+Mazapan|de la rosa mazapan
+Glorias
+Duvalin
+Bubulubu
+Paleta
+Gansito
+Pinguinos
+Chocoroles
+Mamut
+Carlos V
+Rockaleta
+Vero Mango
+Alegria
+Palanquetas
+Mozartkugel
+Raffaello
+Mon Cheri
+Kinder Joy
+Kinder Happy Hippo
+Kinder Country
+Kinder Delice
+Baci|baci perugina
+Gianduiotti|gianduiotto
+Pocket Coffee
+Quality Street
+Cadbury Roses|roses chocolates
+Celebrations
+Miniature Heroes|heroes chocolates
+Terry's Chocolate Orange|chocolate orange
+After Eight
+Murray Mints
+Fox's Glacier Mints
+Chewits
+Fruittella
+Mentos
+Polo mints
+Tunnock's Teacakes|teacake
+Tunnock's Caramel Wafer
+Penguin bar
+Club biscuit
+Gold bar biscuit
+Blue Riband
+Breakaway
+Wagon Wheels
+Viscount biscuits
+Milky Bar
+Freddo
+Curly Wurly
+Wispa
+Double Decker
+Picnic bar
+Boost bar
+Flake
+Twirl
+Lion bar
+Yorkie
+Toffee Crisp
+Drifter
+Topic
+Star Bar
+Fry's Chocolate Cream
+Fry's Turkish Delight
+Caramac
+Galaxy Ripple
+Marathon bar
+Wunderbar
+Coffee Crisp
+Caramilk
+Mr Big
+Oh Henry
+Crispy Crunch
+Eat More
+Sweet Marie
+Jersey Milk
+Big Turk
+Hershey's Hugs
+Chunky
+Charleston Chew
+Mallo Cup
+Valomilk
+Goo Goo Cluster
+Idaho Spud
+Cherry Mash
+Big Hunk
+Abba Zaba
+U-No bar
+Look bar
+Chick O Stick
+Clark bar
+Zagnut
+Squirrel Nut Zippers
+Slo Poke
+Black Cow
+Turtles
+Nut Goodie
+Salted Nut Roll
+Bun bar
+Twin Bing
+Peanut Chews
+Sky Bar
+Hershey's Miniatures
+Special Dark
+Symphony bar
+Hershey's Nuggets
+Caramello
+Strawberry candy|strawberry bon bons
+Root beer barrels
+Cinnamon disks
+Coffee candy|coffee rio
+Saf T Pops
+Chupa Chups
+Kraft caramels
+Milk Maid caramels
+Tangy taffy
+Turkish taffy
+Certs
+Bazooka gum
+Dubble Bubble
+Bubble Yum
+Hubba Bubba
+Juicy Fruit
+Big Red
+Wrigley's Spearmint
+Doublemint
+Extra gum
+Trident gum
+Orbit gum
+5 gum
+Stride gum
+Fruit Stripe
+Freshen Up
+Ding Dongs
+Zingers
+Sno Balls
+Suzy Q
+Hostess fruit pie|fruit pie
+Honey bun
+Star Crunch
+Fudge Rounds
+Nutty Buddy
+Christmas tree cakes
+Devil squares
+Tastykake
+Butterscotch Krimpets|krimpets
+Kandy Kakes
+Drake's Coffee Cake
+Yodels
+Devil Dogs
+Funny Bones
+Ring Dings
+Peanut butter crackers
+Nutri Grain bar
+Fruit leather
+Lean Pocket
+Jack Link's
+Meat stick
+Summer sausage
+Quest bar
+RXBAR
+KIND bar
+Larabar
+Fiber One bar
+ONE bar
+Pure Protein bar
+Built bar
+PowerBar
+Luna bar
+Belvita
+Special K bar
+Quaker chewy bar|chewy granola bar
+Energy gel
+Choco Taco
+Push up pop
+Rocket pop
+Good Humor bar
+Strawberry shortcake bar
+Toasted almond bar
+Chipwich
+Magnum
+Cornetto
+Eskimo Pie|edys pie
+Dove bar
+Haagen Dazs bar
+Snickers ice cream bar
+Mochi ice cream
+Spongebob popsicle
+Paddle Pop
+Calippo
+Fab lolly
+Twister lolly
+Solero
+Mini Milk
+Zoom lolly
+Rocket lolly
+Bubble O Bill
+Splice
+Otter Pops
+Fla Vor Ice
+Mr Freeze
+Freeze pop|ice pop
+Chick fil A sandwich|chick fil a
+McChicken
+Filet O Fish
+Quarter Pounder
+Egg McMuffin
+McGriddle
+Sausage McMuffin
+Crunchwrap Supreme
+Quesarito
+Burrito Supreme
+Dave's Single
+Jumbo Jack
+Sourdough Jack
+Famous Star
+Double Double
+Krystal burger
+Jimmy John's sandwich
+Jersey Mike's sub
+Arby's roast beef
+Cuban sandwich
+Torta
+Panini
+Kati roll|kathi roll
+Frankie
+Rolex|ugandan rolex
+Fish and chips
+Kraft cheese stick
+Reese's eggs
+Reese's trees
+Reese's pumpkins
+Caramel egg
+Chocolate cigar
+Bubble gum cigar
+Candy cigarettes
+Baby bottle pop
+Juicy drop pop
+Whirly pop
+Turron|torrone
+Nougat
+Mantecados
+Amaretti di Saronno|amaretti
+Ritter Sport
+Merci
+Duplo
+Hanuta
+Knoppers
+Kinder chocolate|kinder riegel
+Yogurette
+Balisto
+Prince Polo
+Grzeski
+Ptasie mleczko
+Krowki
+Michalki
+Sesame snaps

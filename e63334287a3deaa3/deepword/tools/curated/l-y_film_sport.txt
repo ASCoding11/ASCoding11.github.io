@@ -43,3 +43,251 @@ Breaking Away
 Seabiscuit
 Whip It
 Soul Surfer
+
+[add]
+Raging Bull
+Million Dollar Baby
+The Fighter|fighter
+Southpaw
+Warrior
+The Wrestler|wrestler
+Foxcatcher
+Ali
+The Hurricane|hurricane
+Hands of Stone
+Bleed for This
+The Iron Claw|iron claw
+Rocky V
+Big George Foreman
+Kickboxer
+Bloodsport
+Never Back Down
+Here Comes the Boom
+Kid Galahad
+Body and Soul
+The Set-Up|the set up
+Fat City
+The Great White Hope
+The Harder They Fall
+Somebody Up There Likes Me
+Requiem for a Heavyweight
+When We Were Kings
+Girlfight
+The Boxer
+The Smashing Machine|smashing machine
+Undisputed
+Redbelt
+Hoop Dreams
+Blue Chips
+Celtic Pride
+Eddie
+The 6th Man|sixth man
+Thunderstruck
+Uncle Drew
+Air Bud Seventh Inning Fetch
+Air Bud Spikes Back
+Air Bud World Pup
+Space Jam 2
+Teen Wolf
+Juwanna Mann
+More Than a Game
+Sunset Park
+The Way Back|way back
+D3 The Mighty Ducks
+Slap Shot
+Youngblood
+Miracle on Ice
+Goon Last of the Enforcers
+The Rocket
+Sudden Death
+The Love Guru
+Brian's Song|brians song
+The Express
+Varsity Blues
+Any Given Sunday
+The Program
+North Dallas Forty
+The Replacements
+Leatherheads
+Draft Day
+Concussion
+Undefeated
+Facing the Giants
+The Game Plan|game plan
+Necessary Roughness
+The Best of Times
+Varsity
+All the Right Moves
+Everybody's All American|everybodys all american
+Knute Rockne All American
+The Mean Machine|mean machine
+Gus
+Wildcats
+Johnny Be Good
+Lucas
+The Comebacks
+Big Fan
+Pride
+Major League II
+Major League Back to the Minors
+Bad News Bears in Breaking Training
+The Bad News Bears Go to Japan
+The Natural
+The Rookie
+Fever Pitch
+The Fan
+Cobb
+The Babe
+The Babe Ruth Story
+The Pride of the Yankees
+The Stratton Story
+Bang the Drum Slowly
+Damn Yankees
+Take Me Out to the Ball Game
+It Happens Every Spring
+Summer Catch
+Hardball
+The Benchwarmers
+61*|61
+Bleacher Bums
+Talent for the Game
+Ed
+Long Shot
+Home Run
+Henry and Me
+Pastime
+Soul of the Game
+The Jackie Robinson Story
+Cool Papa
+Brothers in Arms
+Goal The Dream Begins
+Goal II Living the Dream
+The Damned United
+Green Street|green street hooligans
+The Big Green
+Pele Birth of a Legend
+Next Goal Wins
+The Game of Their Lives
+Looking for Eric
+United
+The Miracle of Bern
+Offside
+Purely Belter
+Goal of the Dead
+Ronaldo
+Diego Maradona
+Maradona by Kusturica
+Talladega Nights
+Senna
+Driven
+Herbie Fully Loaded
+Herbie the Love Bug|the love bug
+Cars 2
+Ferrari
+Stroker Ace
+Six Pack
+Thunder Alley
+Heart Like a Wheel
+The Legend of Bagger Vance|bagger vance
+The Greatest Game Ever Played
+Seve
+Follow the Sun
+Bobby Jones Stroke of Genius
+The Phantom of the Open
+Who's Your Caddy|whos your caddy
+Dead Solid Perfect
+Borg McEnroe
+The Black Stallion
+Hidalgo
+Ruffian
+Dark Horse
+Riding Giants
+Big Wednesday
+North Shore
+In God's Hands
+Surf's Up
+Lords of Dogtown
+Skate Kitchen
+Mid90s
+Thrashin
+Gleaming the Cube
+Grind
+Street Dreams
+American Flyers
+The Flying Scotsman
+Quicksilver
+Icarus
+Full Out
+The Cutting Edge
+The Cutting Edge Going for the Gold
+Go Figure
+Hot Dog The Movie
+Better Off Dead
+Aspen Extreme
+Ski School
+Out Cold
+Run Fatboy Run
+Spirit of the Marathon
+Brittany Runs a Marathon
+The Long Run
+Running Brave
+Saint Ralph
+4 Minute Mile
+The Loneliness of the Long Distance Runner
+Rocky 2
+Rocky 3
+Creed 2
+Creed 3
+The Karate Kid Part III|karate kid 3
+The Next Karate Kid
+Best of the Best
+No Retreat No Surrender
+Kickboxer 2
+Lionheart
+Blood and Bone
+Enter the Dragon
+Dodgeball
+Balls of Fury
+Ping Pong Summer
+Marty Supreme
+Kingpin
+Alley Cats Strike
+The Color of Money
+Poolhall Junkies
+Baltimore Bullet
+Searching for Bobby Fischer
+Pawn Sacrifice
+Magnus
+Bobby Fischer Against the World
+Brooklyn Castle
+The Boys in the Boat
+Swimming Upstream
+The Swimmers
+Touching the Void
+Free Solo
+The Dawn Wall
+Everest
+K2
+Nanga Parbat
+Meru
+14 Peaks
+The Alpinist
+North Face
+Into Thin Air
+Heaven Can Wait
+The Air Up There
+Forget Paris
+Like Mike 2
+The Heart of the Game
+The Express Ernie Davis
+Woodlawn
+Greater
+My All American
+The 5th Quarter
+National Champions
+The Greatest
+I Am Ali
+Tyson
+Jim Thorpe All American
+The Lou Gehrig Story
+Brian Banks

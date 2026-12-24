@@ -90,3 +90,4 @@ vanuatu|vanatu|vanuato|vanautu
 burundi|burindi|barundi
 comoros|comores
 eritrea|eritera|eretria
+Surinam

@@ -45,3 +45,221 @@ Tigres UANL
 Hamilton Tiger-Cats
 Ottawa Lynx
 Grambling State Tigers
+
+[add]
+Idaho State Bengals
+Buffalo State Bengals
+Binghamton Bearcats
+Northwest Missouri State Bearcats
+McKendree Bearcats
+Southwest Baptist Bearcats
+Rust Bearcats
+Brescia Bearcats
+Baruch Bearcats
+Sewanee Tigers
+Hampden-Sydney Tigers
+Wittenberg Tigers
+Occidental Tigers
+Doane Tigers
+Ouachita Baptist Tigers
+Edward Waters Tigers
+Benedict Tigers
+Stillman Tigers
+Tuskegee Golden Tigers
+Morehouse Maroon Tigers
+Paul Quinn Tigers
+Holy Family Tigers
+Campbellsville Tigers
+Dakota Wesleyan Tigers
+Georgetown College Tigers
+East Central Tigers
+Lincoln Blue Tigers
+Olivet Nazarene Tigers
+Iowa Wesleyan Tigers
+Voorhees Tigers
+Cobleskill Fighting Tigers
+Dalhousie Tigers
+Chico State Wildcats
+Fort Valley State Wildcats
+Wiley Wildcats
+Culver-Stockton Wildcats
+Johnson & Wales Wildcats|johnson and wales wildcats
+Louisiana Christian Wildcats
+Baker Wildcats
+Wayne State Wildcats
+Central Washington Wildcats
+Northern Michigan Wildcats
+Daemen Wildcats
+Bethel Wildcats
+Plymouth State Panthers
+Adelphi Panthers
+Kentucky Wesleyan Panthers
+Hanover Panthers
+Greenville Panthers
+Claflin Panthers
+Florida Tech Panthers
+Davenport Panthers
+Ferrum Panthers
+Philander Smith Panthers
+Old Westbury Panthers
+Purchase Panthers
+Ohio Dominican Panthers
+Virginia Union Panthers
+LaGrange Panthers
+Principia Panthers
+York Panthers
+UPEI Panthers
+Emerson Lions
+Mars Hill Lions
+Molloy Lions
+Albright Lions
+Piedmont Lions
+Missouri Southern Lions
+Finlandia Lions
+Bryan Lions
+Vanguard Lions
+Mount St. Joseph Lions
+Langston Lions
+Paine Lions
+Georgian Court Lions
+Saint Leo Lions
+Penn State Behrend Lions
+Penn State Harrisburg Lions
+Penn State Altoona Lions
+Penn State Berks Nittany Lions
+Penn State Abington Nittany Lions
+UCCS Mountain Lions
+Concord Mountain Lions
+Caldwell Cougars
+Columbus State Cougars
+Kean Cougars
+Minnesota Morris Cougars
+Saint Xavier Cougars
+Cal State San Marcos Cougars
+Spring Arbor Cougars
+Saint Francis Cougars
+Mount Royal Cougars
+Averett Cougars
+Clark Cougars
+IU Kokomo Cougars
+Columbia College Cougars
+Colorado Christian Cougars
+Medgar Evers Cougars
+Georgia College Bobcats
+Peru State Bobcats
+Frostburg State Bobcats
+West Virginia Wesleyan Bobcats
+Brandon Bobcats
+Lees-McRae Bobcats
+Rhodes Lynx
+Lesley Lynx
+La Verne Leopards
+Wentworth Leopards
+Saint Joseph's Pumas
+Houston-Victoria Jaguars|uhv jaguars
+Texas A&M-San Antonio Jaguars|texas a and m san antonio jaguars
+Rogers State Hillcats
+Lynchburg Hillcats
+UST Growling Tigers
+UST Golden Tigresses
+San Beda Red Lions
+Pop Cola Panthers
+Taiwan Beer Leopards
+Hsinchu Lioneers
+Jilin Northeast Tigers
+Guangzhou Loong Lions
+Zhejiang Lions
+Shenzhen Leopards
+Haitai Tigers
+Jaipur Pink Panthers
+Bangla Tigers
+Bangladesh Tigers
+Montreal Tigers
+Mississauga Panthers
+Surrey Jaguars
+Perth Wildcats
+Melbourne Tigers
+Perth Lynx
+Claremont Tigers
+Glenelg Tigers
+Coburg Lions
+Kingborough Tigers
+Werribee Tigers
+Easts Tigers
+Wests Panthers
+Los Pumas|argentina pumas
+Los Leones
+Free State Cheetahs
+Pumas rugby|mpumalanga pumas
+Leopards rugby|north west leopards
+AFC Leopards
+Simba SC
+AC Léopards|ac leopards
+Panthère du Ndé|panthere du nde
+Black Leopards
+Lions Gibraltar
+Leopards of DR Congo|the leopards
+Gabon Panthers
+Lions of Mesopotamia
+Atlas Lionesses
+Indomitable Lionesses
+Singapore Lions
+Malayan Tigers|harimau malaya
+Sri Lanka Lions
+Leones Negros
+Tigres FC
+Leones FC
+Pumas Tabasco
+Panteras de Aguascalientes
+Tigres de Cartagena
+Leones de La Habana|habana lions
+Tigres de Ciego de Ávila|ciego de avila tigres
+Leones de Santo Domingo
+Toronto Lynx
+Orlando Lions
+Cleveland Tigers
+Brooklyn Lions
+Detroit Cougars
+Nashville Kats
+Florida Bobcats
+South Georgia Wildcats
+Florida Firecats
+Cape Fear Wildcats
+Panther City Lacrosse Club
+Tölzer Löwen|tolzer lowen
+Lions de Lyon
+Telford Tigers
+Swindon Wildcats
+Leicester Lions
+Sheffield Tigers
+Mildenhall Fen Tigers
+Peterborough Panthers
+Lloydminster Bobcats
+Valdosta Wildcats
+Katy Tigers
+Odessa Permian Panthers
+Aledo Bearcats
+Celina Bobcats
+Brownwood Lions
+Duncanville Panthers
+Plano East Panthers
+Abilene Cooper Cougars
+Bayside Tigers
+Dillon Panthers
+East Dillon Lions
+Hawkins Tigers
+Rhein-Neckar Löwen|rhein neckar lowen
+Ilves|tampereen ilves
+Ak Bars Kazan|ak bars
+Barys Astana|barys
+Cape Town Tigers
+Chennai Lions
+Wellington Lions
+Geelong Supercats
+Lions FC
+Nightcliff Tigers
+Morningside Panthers
+Labrador Tigers
+Gary SouthShore RailCats|railcats
+Catskill Cougars
+Blue Ridge Bobcats

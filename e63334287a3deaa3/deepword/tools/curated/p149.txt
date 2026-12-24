@@ -348,3 +348,623 @@ Snack mix|chex mix|party mix|trail mix
 Sweet tea|iced tea|tea|ice tea|hot tea
 Coffee|decaf|pumpkin coffee
 Soda|pop|coke|ginger ale|sprite|soft drinks|lemonade
+Spatchcocked turkey
+Turkey thighs
+Turkey roulade
+Herb butter turkey
+Cajun turkey
+Mushroom gravy
+Vegan gravy
+Pan drippings
+Mushroom stuffing
+Cranberry stuffing
+Sourdough stuffing
+Stuffing balls
+Dressing
+Homemade cranberry sauce
+Cranberry salsa
+Cranberry pie
+Cranberry tart
+Cranberry muffins
+Loaded mashed potatoes
+Duchess potatoes
+Hasselback potatoes
+Smashed potatoes
+Potato pancakes|latkes
+Sweet potato casserole
+Sweet potato fries
+Yams
+Marshmallow yams
+Sweet potato rolls
+Spaghetti squash
+Zucchini casserole
+Butternut squash bisque
+Squash soup
+Wild rice soup
+Chestnut soup
+Turkey soup
+Turkey stock
+Fried corn
+Roasted corn
+Hush puppies
+Johnnycakes
+Skillet cornbread
+Jalapeno cornbread
+Sweet cornbread
+Southern cornbread
+Green bean almondine|green beans almondine
+Roasted green beans
+Bacon wrapped green beans
+Brussels sprouts with bacon
+Shredded brussels sprouts salad
+Glazed onions
+Pear salad
+Arugula salad
+Cranberry jello
+Cookie fluff
+Fluff
+Cottage cheese salad
+Seven layer dip
+Onion dip
+Hot crab dip
+Deviled eggs with paprika
+Prosciutto wrapped melon
+Shrimp platter
+Smoked salmon
+Spiced nuts
+Pumpkin dip
+Pumpkin hummus
+Hummus
+Pita chips
+Mini quiche
+Stuffed peppers
+Pinwheels
+Sausage balls
+Brown sugar ham
+Pineapple ham
+Pulled pork
+Rabbit
+Beef Wellington
+Rack of lamb
+Roast venison
+Elk
+Bison
+Tofurky roast
+Meatloaf
+Mushroom Wellington
+Seitan roast
+Fried fish
+Crawfish
+Shrimp and grits
+Jambalaya
+Etouffee
+Boudin
+Andouille sausage
+Cornbread sausage dressing
+Arroz con pollo
+Mofongo
+Platanos
+Bacalao
+Pastelon
+Coquito
+Flan de calabaza
+Arroz con leche
+Mexican rice
+Refried beans
+Enchiladas
+Tortillas
+Guacamole
+Salsa
+Bunuelos
+Churros
+Champurrado
+Atole
+Ponche
+Pan dulce
+Kimchi
+Japchae
+Mandu
+Galbi
+Bulgogi
+Fried rice
+Lo mein
+Pancit
+Adobo
+Leche flan
+Ube
+Biko
+Turon
+Mac salad
+Spam musubi
+Kalua pork
+Poke
+Lomi lomi salmon
+Haupia
+Butter mochi
+Sushi
+Biryani
+Curry
+Samosas
+Naan
+Kheer
+Gulab jamun
+Pho
+Banh mi
+Spanakopita
+Pastitsio
+Moussaka
+Baklava
+Ziti
+Ravioli
+Italian sausage
+Meat sauce
+Spaghetti
+Pizza
+Matzo ball soup
+Brisket with gravy
+Rugelach
+Babka
+Bagels
+Pierogies with onions
+Cabbage rolls|golabki
+Borscht
+Goulash
+Spaetzle
+Schnitzel
+Red cabbage and apples
+German potato salad
+Haggis
+Shepherd's pie|shepherds pie
+Cottage pie
+Chicken pot pie
+Meat pie
+Tourtiere
+Butter tart squares
+Poutine
+Maple syrup
+Maple glazed salmon
+Maple bacon
+Candied bacon
+Bacon
+Sausage gravy
+Cheddar biscuits
+Drop biscuits
+Dinner rolls
+Brioche
+Sourdough bread
+Apple muffins
+Pumpkin chocolate chip bread
+Irish soda bread
+Herb butter
+Cranberry butter
+Maple butter
+Pumpkin butter
+Jam
+Pumpkin tart
+Pumpkin cinnamon rolls
+Pumpkin bread pudding
+Pumpkin crunch
+Pumpkin pie bars
+Pumpkin spice cake
+Pumpkin pancakes
+Pumpkin waffles
+Pumpkin cream cheese muffins
+Sweet potato casserole with pecans
+Bourbon pecan pie
+Pecan sandies
+Caramel apple pie
+Apple strudel
+Apple turnovers
+Apple pie a la mode
+Candy apples
+Peach pie
+Pear pie
+Pear tart
+Poached pears
+Cranberry crisp
+Pear crisp
+Berry crumble
+Gingerbread cake
+Hummingbird cake
+Italian cream cake
+German chocolate cake
+Pineapple upside down cake
+Fruitcake
+Coffee cake
+Pumpkin roll cake
+Yule log
+Tiramisu
+Chocolate pudding
+Butterscotch pudding
+Rice krispie treats
+Oatmeal cookies
+Shortbread
+Thumbprint cookies
+Pilgrim hat cookies
+Peanut brittle
+Toffee
+Divinity
+Bark
+Chocolate covered pretzels
+Truffles
+Cream puffs
+Eclairs
+Chess squares
+Lemon bars
+Brown butter pie
+Sweet potato pie bars
+Molasses cookies
+Apple cider
+Pumpkin beer
+Beer
+Beaujolais nouveau
+Hot toddy
+Fruit punch
+Pumpkin spice coffee
+Water
+Milk
+Sparkling water
+Root beer
+Sangria
+Bourbon
+Whiskey
+Mimosas
+Bellini
+Kool-Aid|kool aid
+Reddi-wip|reddi whip
+Caramel sauce
+Cranberry orange scones
+Scones
+Bisquick biscuits
+Pumpkin pie spice
+Nutmeg
+Cinnamon
+Sage
+Rosemary
+Thyme
+Turkey bacon
+Turkey sausage
+Turkey meatballs
+Turkey burgers
+Turkey wrap
+Turkey club
+Leftover pie
+Cranberry turkey sliders
+Stuffing waffles
+Mashed potato pancakes
+Turkey quesadillas
+Mashed yams
+Onion rings
+Fried green tomatoes
+Mac and cheese casserole
+Cauliflower casserole
+Spinach casserole
+Spinach souffle
+Mushroom casserole
+Onion casserole
+Eggplant casserole
+Eggplant parmesan
+Cheese souffle
+Tomato pie
+Pickled okra
+Chow chow
+Piccalilli
+Relish
+Cranberry relish tray
+Candied walnuts
+Pomegranate
+Apples
+Oranges
+Clementines
+Pears
+Figs
+Raisins
+Sauteed mushrooms
+Garlic green beans
+Lemon green beans
+Asparagus with hollandaise
+Hollandaise
+Roasted broccoli
+Broccolini
+Roasted fennel
+Celery root puree
+Leeks
+Creamed leeks
+Creamed kale
+Swiss chard
+Sauteed spinach
+Fried cabbage
+Gnocchi
+Polenta
+Couscous
+Quinoa salad
+Farro salad
+Barley
+Lentils
+Rice casserole
+Spanish rice
+Risotto
+Pumpkin risotto
+Mushroom risotto
+Sweet potato pone
+Sweet potato tots
+Sweet potato gratin
+Sweet potato hash
+Purple sweet potatoes
+Roasted acorn squash
+Honeynut squash
+Kabocha squash
+Hubbard squash
+Pumpkin gnocchi
+Pumpkin ravioli
+Pumpkin mac and cheese
+Pumpkin chili
+Pumpkin curry
+Pumpkin flan
+Pumpkin chiffon pie
+Pumpkin pecan pie
+Pumpkin cream pie
+Pumpkin icebox pie
+Pumpkin snickerdoodles
+Pumpkin scones
+Pumpkin fudge
+Pumpkin brownies
+Pumpkin blondies
+Pumpkin coffee cake
+Pumpkin crumb cake
+Pumpkin tiramisu
+Pumpkin magic cake
+Pumpkin swirl cheesecake
+Pumpkin pie milkshake
+Pumpkin smoothie
+Pumpkin soup shooters
+Cranberry brie bites
+Cranberry meatballs
+Cranberry chicken
+Cranberry goat cheese log
+Cranberry pecan cheese ball
+Cranberry spritzer
+Cranberry mimosa
+Cranberry margarita
+Cranberry sangria
+Cranberry bliss bars
+Cranberry orange cookies
+Cranberry walnut bread
+Cranberry pistachio biscotti
+Biscotti
+Pecan pie cheesecake
+Pecan pie cobbler
+Pecan pie muffins
+Pecan rolls
+Maple pecan pie
+Maple roasted carrots
+Maple glazed brussels sprouts
+Maple sweet potatoes
+Maple butternut squash
+Maple bourbon ham
+Honey roasted ham
+Honey glazed turkey
+Bourbon glazed carrots
+Brown butter carrots
+Brown butter mashed potatoes
+Sour cream mashed potatoes
+Cream cheese mashed potatoes
+Red skin mashed potatoes
+Mashed potato casserole
+Make ahead mashed potatoes
+Instant mashed potatoes
+Potato croquettes
+Potato bread
+Baked potato soup
+Fingerling potatoes
+Herb roasted potatoes
+Duck fat potatoes
+Crispy potatoes
+Potatoes au gratin with ham
+Cheesy hash browns
+Tater tot casserole
+Corn and bacon casserole
+Cream corn casserole
+Mexican street corn
+Elote
+Corn salad
+Succotash salad
+Three bean salad
+Bean salad
+Green bean bundles
+Southern green beans
+Pole beans
+Pinto beans
+Navy beans
+Ham hocks
+Smoked ham hocks
+Hog jowl
+Cracklins
+Pork rinds
+Fried turkey wings
+Smothered turkey wings
+Smothered pork chops
+Smothered chicken
+Oxtails
+Short ribs
+Prime rib roast
+Roast beef sliders
+Ham sliders
+Ham and cheese sliders
+Deviled ham
+Ham salad
+Chicken salad
+Egg salad
+Tuna salad
+Orzo salad
+Waldorf
+Cobb salad
+Wedge salad
+Greek salad
+Pomegranate salad
+Persimmon salad
+Citrus salad
+Fennel salad
+Cranberry spinach salad
+Apple cranberry salad
+Brussels sprout slaw
+Broccoli slaw
+Carrot salad
+Raisin carrot salad
+Cucumber salad
+Tomato salad
+Caprese salad
+Antipasto salad
+Pickled vegetables
+Pickled eggs
+Pickled red onions
+Stuffed olives
+Cheese straws
+Cheese crisps
+Pimento cheese spread
+Goat cheese
+Cheddar
+Gouda
+Pepper jelly
+Hot pepper jelly with cream cheese
+Spinach balls
+Mushroom caps
+Stuffed jalapenos|jalapeno poppers
+Bacon wrapped water chestnuts|rumaki
+Water chestnuts
+Summer sausage
+Salami
+Prosciutto
+Pate
+Liver pate
+Chicken liver
+Liver and onions
+Fried turkey neck
+Turkey giblet stuffing
+Lobster bisque
+She crab soup
+Shrimp scampi
+Baked oysters
+Oysters Rockefeller
+Fried oysters
+Seafood dressing
+Crawfish etouffee
+Crab stuffing
+Stuffed mirliton
+Mirliton
+Cornish pasties
+Sausage rolls
+Puff pastry
+Phyllo cups
+Bacon jam
+Fig jam
+Apple chutney
+Mango chutney
+Pear chutney
+Pumpkin seeds roasted|roasted pumpkin seeds
+Sunflower seeds
+Boiled peanuts
+Hazelnuts
+Brazil nuts
+Candy
+Chocolate
+Hershey's kisses
+M&Ms
+Candy corn pumpkins
+Turkey shaped cookies
+Turkey cake pops
+Cake pops
+Pie pops
+Mini pies
+Hand pies
+Fried pies
+Pumpkin hand pies
+Apple hand pies
+Pie crust cookies
+Pie crust
+Crumb topping
+Streusel
+Ice cream pie
+Mud pie
+Grasshopper pie
+Pumpkin ice cream pie
+Peanut butter pie
+Boston cream pie
+Cherry tart
+Fruit tart
+Lemon tart
+Plum pudding
+Christmas pudding
+Sticky toffee pudding
+Figgy pudding
+Steamed pudding
+Corn pudding casserole
+Tapioca pudding
+Vanilla pudding
+Panna cotta
+Creme brulee
+Pumpkin creme brulee
+Custard
+Egg custard
+Sweet potato custard
+Sweet potato flan
+Pecan sweet potato pie
+Bean pie
+Navy bean pie
+Cheesecake bars
+Brownie bites
+Seven layer bars|magic bars
+Rice pudding with raisins
+Bread pudding with bourbon sauce
+Apple chips
+Applesauce cake
+Apple fritters
+Apple cider cake
+Beignets
+Sopapillas
+Pecan pie bites
+Maple cookies
+Maple fudge
+Maple candy
+Sugar pie
+Pouding chomeur
+Butterscotch pie
+Raisin pie
+Green tomato pie
+Vinegar pie
+Transparent pie
+Chocolate chess pie
+Lemon chess pie
+Pineapple pie
+Squash pie
+Carrot pie
+Persimmon bread
+Persimmon cookies
+Cranberry upside down cake
+Apple upside down cake
+Pear upside down cake
+Cranberry cake
+Pumpkin bundt cake
+Jam cake
+Stack cake
+Cranberry applesauce
+Wassail
+Hot buttered rum
+Irish coffee
+Spiked cider
+Apple cider sangria
+Pumpkin martini
+Old fashioned
+Manhattan
+Cosmopolitan
+Mulled cranberry juice
+Pomegranate juice
+Grape juice
+Orange juice
+Chai
+Cream soda
+Dr Pepper
+Coca-Cola|coke
+Hot spiced tea
+Russian tea
+Arnold Palmer

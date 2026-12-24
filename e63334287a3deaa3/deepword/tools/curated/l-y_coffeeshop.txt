@@ -43,3 +43,235 @@ affogato
 biscotti
 london fog
 nitro cold brew
+
+[add]
+Cinnamon dolce latte
+Toffee nut latte
+Hazelnut latte
+Honey oat latte
+Shaken espresso|iced shaken espresso|brown sugar oatmilk shaken espresso
+Cold foam
+Vanilla sweet cream cold brew|sweet cream cold brew
+Salted caramel cold brew
+Iced americano
+Iced mocha
+Iced caramel macchiato
+Frozen coffee
+Mocha frappuccino
+Java chip frappuccino
+Caramel frappuccino
+Strawberry frappuccino|strawberry creme frappuccino
+Vanilla bean frappuccino
+Dragon drink
+Mango dragonfruit refresher
+Strawberry acai refresher
+Paradise drink
+Passion tango tea|iced passion tango tea
+Arnold Palmer
+Chai latte|chai tea latte
+Golden milk|turmeric latte
+Rose latte
+Honey lavender latte
+Maple latte
+Pistachio latte
+Chestnut praline latte
+Eggnog latte
+Gingerbread latte
+Caramel brulee latte
+Sugar cookie latte
+Irish cream cold brew
+Apple crisp macchiato
+Pumpkin cream cold brew
+Cortadito
+Cafe bombon
+Cafe de olla
+Lungo
+Long black
+Piccolo
+Magic
+Breve
+Espresso con panna|con panna
+Espresso romano
+Shakerato|espresso shakerato
+Espresso tonic
+Cold brew tonic
+Bulletproof coffee
+Irish coffee
+Freddo espresso
+Freddo cappuccino
+Iced cappuccino
+Spanish latte
+Einspanner
+Wiener melange
+House blend|coffee of the day
+Dark roast
+Blonde roast
+Medium roast
+Single origin
+Coffee flight
+Oolong tea|oolong
+White tea
+Chamomile tea|chamomile
+Peppermint tea
+Rooibos
+Hibiscus tea
+Lemon ginger tea
+Sencha
+Genmaicha
+Hojicha latte
+Yerba mate
+Medicine ball|honey citrus mint tea
+Apple juice
+Milkshake
+Frozen lemonade
+Sparkling lemonade
+Protein shake
+Energy drink
+Coconut water
+Babyccino
+White hot chocolate
+Mexican hot chocolate
+Salted caramel hot chocolate
+Peppermint hot chocolate
+Horchata latte
+Horchata
+Agua fresca
+Vanilla syrup
+Caramel syrup
+Hazelnut syrup
+Sugar-free vanilla|sugar free vanilla
+Caramel drizzle
+Cinnamon powder
+Honey
+Soy milk
+Coconut milk
+Half and half
+Heavy cream
+Skim milk|nonfat milk
+Whole milk
+Lactose-free milk|lactose free milk
+Cashew milk
+Extra foam
+Bacon egg and cheese|bacon egg and cheese sandwich
+Sausage egg and cheese
+Spinach feta wrap|egg white wrap
+Ham and cheese croissant
+Turkey sandwich
+Chicken salad sandwich
+BLT
+Tuna melt
+Croque monsieur
+Croque madame
+Cream cheese bagel|bagel with cream cheese
+Cinnamon raisin bagel
+Corn muffin
+Morning glory muffin
+Lemon poppy seed muffin
+Pumpkin muffin
+Cranberry orange scone
+Chocolate chip scone
+Petite vanilla scone
+Pain aux raisins
+Morning bun
+Cruffin
+Cronut
+Sausage roll
+Pasty
+Empanada
+Spanakopita|spinach pie
+Hand pie
+Pop tart
+Waffle
+Liege waffle
+Pancakes
+French toast
+Crepe
+Acai bowl
+Fruit cup|fruit salad
+Banana
+Apple
+Protein box
+Cheese plate
+Chips
+Popcorn
+Trail mix
+Granola bar
+Protein bar
+Energy balls
+Rice Krispie treat
+Lemon bar
+Millionaire shortbread|caramel slice
+Nanaimo bar
+Florentine
+Alfajores
+Stroopwafel
+Cherry danish
+Sticky bun|pecan sticky bun
+Canele
+Financier
+Pastel de nata|portuguese custard tart
+Mochi
+Mochi donut
+Lamington
+Anzac biscuit
+Tea cake
+Crumpet
+Welsh cakes
+Eccles cake
+Chelsea bun
+Hot cross bun
+Travel mug
+Reusable cup
+Bag of coffee
+Cookie butter latte
+Oatmilk latte
+Iced oatmilk latte
+Iced white mocha
+Iced vanilla latte
+Iced chai latte
+Dirty matcha
+Strawberry matcha
+Iced tea lemonade
+Green tea lemonade
+Peach tea
+Raspberry tea
+Mint tea
+Fresh mint tea
+Jasmine green tea
+Lemon water
+Hot water
+Cup of ice
+Sparkling espresso
+Affogato float
+Coffee float
+Coffee milkshake
+Espresso brownie
+Coffee ice cream
+Gelato
+Frozen yogurt
+Smoothie bowl
+Bagel sandwich
+Hash brown
+Breakfast potatoes
+Sausage
+Bacon
+Eggs
+Omelette
+Egg salad sandwich
+Caprese sandwich
+Veggie wrap
+Chicken wrap
+Hummus
+Mac and cheese
+Pasta salad
+Tomato soup
+Chili
+Vegan cookie
+Gluten-free muffin|gluten free muffin
+Keto bar
+Chia pudding
+Overnight oats
+
+[drop]
+health effects of tea
+etymology of tea

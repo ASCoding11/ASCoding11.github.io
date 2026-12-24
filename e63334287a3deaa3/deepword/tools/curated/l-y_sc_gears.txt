@@ -42,3 +42,321 @@ salad spinner
 Spirograph
 cuckoo clock
 drawbridge
+
+[add]
+Road bike
+BMX bike
+Fixie|fixed gear bike
+Tandem bike
+E-bike|electric bike
+Recumbent bike
+Cargo bike
+Folding bike
+Hybrid bike
+Gravel bike
+Fat bike
+Touring bike
+Cyclocross bike
+Tugboat
+Ferry
+Yacht
+Speedboat
+Motorboat
+Outboard motor
+Submarine
+Cruise ship
+Aircraft carrier
+Jet ski
+Snowmobile
+Motor scooter
+Segway
+Steam locomotive
+Cog railway|rack railway
+Funicular
+Cable car
+Gondola lift
+Propeller plane
+Turboprop
+Gyrocopter
+Lunar rover
+Lathe
+Milling machine
+CNC machine
+Drill press
+Band saw
+Table saw
+Circular saw
+Miter saw
+Angle grinder
+Impact driver
+Hammer drill
+Rotary hammer
+Wood router
+Wood chipper
+Pile driver
+Dragline
+Tunnel boring machine
+Oil rig
+Pumpjack
+Steam engine
+Gas turbine
+Hydroelectric generator
+Sawmill
+Grist mill
+Flour mill
+Cider press
+Wine press
+Cotton gin
+Spinning jenny
+Power loom
+Knitting machine
+Embroidery machine
+Industrial robot
+Assembly line
+Bottling machine
+Packaging machine
+Paper mill
+Rolling mill
+Gear pump
+Water pump
+Rock crusher
+Stand mixer|kitchenaid
+Apple peeler
+Hand crank flashlight
+Hand crank radio
+Hand crank generator
+Rotary phone
+Wind-up radio
+Movie camera
+Zoom lens
+Microscope
+Sextant
+Odometer
+Speedometer
+Tachometer
+Taxi meter
+Parking meter
+Water meter
+Electricity meter
+Tally counter
+Mechanical counter
+Turnstile
+Revolving door
+Motorized blinds
+Window crank|casement window
+Awning crank
+Anchor windlass
+Capstan
+Hoist
+Chain hoist
+Come-along
+Scissor jack
+Riding mower
+Reel mower
+Snow blower
+Hedge trimmer
+Pole saw
+Electric knife
+Rotisserie
+Ice crusher
+Ice shaver
+Spice grinder
+Salt mill
+Grain mill
+Butter churn
+Popcorn popper|whirley pop
+Paper shredder
+Electric pencil sharpener
+Laminator
+Fax machine
+Paper folding machine
+ATM
+Coin sorter
+Money counter
+Ticket machine
+Pull-back car
+LEGO Technic
+Meccano
+Gears toy set
+RC helicopter
+RC plane
+Toy robot
+Furby
+Jack-in-the-box
+Beyblade launcher
+Rube Goldberg machine
+Claw machine
+Pinball machine
+Jukebox
+Record player|turntable
+Tape recorder
+Reel-to-reel
+Walkman
+8-track player
+Slide projector
+Disposable camera
+Automatic watch
+Mechanical watch
+Chronograph
+Tourbillon
+Prague astronomical clock|prague orloj
+Astronomical clock
+Mantel clock
+Carriage clock
+Marine chronometer
+Issus planthopper
+Derailleur
+Bike cassette
+Crankset
+Hub gear
+Starter motor
+Timing gears
+Steering rack
+Rack and pinion
+Worm drive
+Planetary gearset
+Gear train
+Crossbow cranequin
+Swing bridge
+Bascule bridge
+Lift bridge
+Canal lock gates
+Sluice gate
+Floodgate
+Falkirk Wheel
+Ship lift|boat lift
+Paternoster lift
+Dumbwaiter
+Observation wheel
+Revolving restaurant
+Rotating stage
+Lighthouse lens
+Pascaline
+Difference engine
+Analytical engine
+Curta calculator
+Enigma machine
+Automaton
+Singing bird box
+Dentist drill
+Hospital bed
+Adjustable bed
+Dental chair
+Surgical robot
+Bionic hand
+Baler|hay baler
+Mower conditioner
+Hay rake
+Tedder
+Seed drill
+Planter
+Manure spreader
+Grain auger
+Cotton picker
+Potato harvester
+Forage harvester
+Windpump
+Hand winch
+Boat trailer winch
+Fishing rod reel
+Baitcasting reel
+Spinning reel
+Fly reel
+Trolling motor
+Electric winch
+Car window motor
+Sunroof
+Convertible roof
+Power mirrors
+Windshield wiper motor
+Power seat
+Hair clipper
+Massage gun
+Kitchen scale
+Bathroom scale
+Analog scale
+Mechanical timer
+Pressure gauge
+Barometer
+Barograph
+Seismograph
+Anemometer
+Tide clock
+Moon phase watch
+Diver's watch
+Skeleton watch
+Clockwork toy
+Clockwork mouse
+Tin toy
+Wind-up robot
+Toy drill
+Toy crane
+Toy excavator
+Toy cement mixer
+Marble run
+Gear puzzle
+Mechanical puzzle
+Puzzle box
+Wooden gear clock
+Kinetic sculpture
+Steampunk watch
+Steampunk goggles
+Eggbeater drill
+Breast drill
+Torque wrench
+Impact wrench
+Pipe threader
+Pipe bender
+Cable puller
+Ratchet wrench
+Hand crank pencil sharpener
+Manual pasta roller
+Noodle maker
+Sausage stuffer
+Deli slicer
+Dough mixer
+Cement mixer truck
+Mortar mixer
+Garage door
+Roller shutter
+Electric curtains
+Projector screen motor
+Camera gimbal
+Telescope focuser
+Robot vacuum
+Robot lawn mower
+Drone gimbal
+Servo motor
+Stepper motor
+Gear motor
+Electric motor
+Gearhead motor
+Wind-up music box
+Barrel piano
+Orchestrion
+Calliope
+Organ grinder
+Nickelodeon
+Phonograph
+Gramophone
+Victrola
+Kinetoscope
+Cinematograph
+Film camera
+Mechanical cash register
+Totalizator
+Voting machine
+Coin-operated binoculars
+Pendulum ride
+Tilt-A-Whirl
+Teacups ride
+Scrambler ride
+Paddle steamer
+Steamboat
+Riverboat
+Sternwheeler
+Steam tractor
+Traction engine
+Steam roller
+Steam shovel
+Steam crane

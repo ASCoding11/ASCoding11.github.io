@@ -42,3 +42,108 @@ sidecar racing
 platform tennis
 coxless pair
 footvolley
+
+
+[add]
+Pairs figure skating|pairs skating|pair skating
+Two-man bobsled|two man bobsleigh
+Mixed doubles tennis
+Mixed doubles badminton
+Mixed doubles table tennis
+Squash doubles
+Racquetball doubles
+Wallyball
+Paddleball
+American handball|handball doubles
+Sepak takraw doubles
+Beach badminton
+Snow volleyball doubles
+Two-man volleyball
+Disc golf doubles
+Croquet doubles
+Snooker
+Pool
+Billiards
+Bowling
+Mölkky|molkky
+Polish horseshoes
+Table hockey
+Bubble hockey
+Foursomes golf|foursomes
+Greensomes
+Scotch foursomes
+Two-man scramble
+Best ball golf|best ball
+Nacra 17
+Tornado catamaran
+Hobie Cat sailing|hobie 16
+420 sailing
+29er sailing
+505 sailing
+Fireball sailing
+Snipe sailing
+Tasar sailing
+Catamaran racing
+Tandem canoe
+Tandem kayak
+Sea kayaking
+Outrigger canoe|oc2
+Surfski doubles
+Marathon canoeing
+Canoe slalom
+Single mixed relay biathlon|single mixed relay
+Cross-country team sprint|team sprint skiing
+Nordic combined team sprint
+Ski jumping super team
+Snowboard cross mixed team
+Mixed team archery
+Mixed team shooting
+Synchronized trampoline
+Pair poomsae
+Duilian
+Acrobatic rock and roll
+Salsa dancing|salsa
+Tango
+Swing dancing
+Lindy hop
+Latin dance
+Waltz
+Pairs bodybuilding
+Tandem skydiving
+Tandem paragliding
+Tandem hang gliding
+Offshore powerboat racing
+Rally raid
+Dakar Rally
+Endurance racing
+Sidecar motocross
+Six-day racing|six day cycling
+Two-man time trial
+Tandem paracycling
+Ranch sorting
+Double mugging
+Wild cow milking
+Pairs carriage driving
+Rock climbing
+Ice climbing
+Mountaineering
+Adventure racing
+Rogaining
+Team fishing
+Kayak fishing
+Tug of war
+Wheelbarrow race
+Egg and spoon relay
+Sack race relay
+Relay racing
+Beach tennis doubles
+Frescobol
+Padel tennis
+Spikeball roundnet|roundnet
+Bean bag toss
+Freestyle frisbee
+Pairs rowing|pair rowing
+Coastal rowing
+Tandem bicycle racing
+Esports 2v2|2v2 esports
+Rocket League

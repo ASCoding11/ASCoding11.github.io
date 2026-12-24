@@ -45,3 +45,232 @@ elbow guard
 stirrups
 bat grip tape
 glove oil
+
+[add]
+Baseball cap|ball cap
+Uniform|baseball uniform|softball uniform
+Compression shorts
+Compression shirt
+Compression sleeve
+Catcher's leg guards|leg guards
+Catcher's helmet|hockey style catcher's mask|hockey mask
+Skull cap
+Earflap|ear flap
+Jaw guard|c flap|cflap|jaw flap
+Coach's helmet|base coach helmet
+Pitcher's helmet
+Heart guard|chest protector shirt|heart protector
+Jockstrap|jock strap|athletic supporter
+Sliding pads
+Hip pads
+Hand guard
+Thumb guard
+Batter's foot guard|foot guard
+Leg sleeve
+Wristband|wristbands|sweatband
+Bandana
+Hair tie|ponytail holder
+Hair bow|softball bow
+Molded cleats|rubber cleats
+Toe plate|pitching toe|toe guard
+Cleat brush|cleat cleaner
+Shoe bag
+Rain jacket
+Poncho
+Hand warmers|hand warmer
+Hand warmer pouch|pitcher's pouch
+Flip down sunglasses|flip ups|flip downs
+Eye black stickers|eye black strips
+Big League Chew
+Sports drink|gatorade
+Water jug|team water jug
+Ice
+Snacks
+Equipment bag|catcher's bag|wheeled bag
+Baseball backpack|backpack
+Glove mallet
+Glove conditioner
+Glove steamer
+Glove lace|glove laces|lacing
+Lacing tool|lace tool
+Glove liner|inner glove|batting glove liner
+Finger pad|glove finger pad
+Bat sleeve
+Bat knob
+Bat end cap
+Bat weight|weighted bat
+Pine tar stick
+Grip spray
+Lizard Skins
+Pine tar rag
+Leather baseball|leather ball
+Official league baseball|official ball|game ball
+Practice ball
+Pitching machine ball|dimpled ball|dimpled balls
+Fastpitch softball
+Slowpitch softball
+Optic yellow softball|yellow softball
+Safety ball|reduced impact ball|soft ball
+Foam ball
+Plastic bat
+Rubber baseball
+Clincher|16 inch softball
+Baseball rubbing mud|rubbing mud|baseball mud|Lena Blackburne mud
+Plyo ball|plyoballs|plyo balls
+Underload bat
+Overload bat
+One hand bat|one handed bat
+BBCOR bat
+USSSA bat
+USA bat
+Fastpitch bat
+Slowpitch bat
+Maple bat
+Ash bat
+Birch bat
+Bamboo bat
+Hybrid bat
+Youth bat
+Training bat
+Fastpitch glove
+Slowpitch glove
+Youth glove
+Pancake glove|training glove|flat glove
+Fielding paddle
+Utility glove
+Shortstop glove
+Third base glove
+Catcher's training ball
+Soft toss machine
+Soft toss net
+Jugs machine|jugs gun
+Rapsodo
+Blast Motion sensor|bat sensor|blast motion
+Pocket radar
+Pitch counter
+Pitch clock
+Clipboard
+Cones
+Agility ladder
+Rebounder
+Fielding trainer
+Pitching target
+Pitching net
+Batting tee|hitting tee
+Tee ball tee
+Wrist coach|play card|wristband play sheet
+GameChanger|gamechanger app
+Scorecard
+Pencil
+Base pegs|base anchors
+Base plug
+Breakaway base|break away base
+Double first base|safety base
+Portable mound|portable pitching mound
+Infield drag|drag mat
+Tamp|tamper
+Field liner|chalk liner|line marker
+Batter's box template
+Mound clay|clay bricks|clay
+Infield dirt
+Diamond Dry|drying agent
+Turf
+On deck circle
+Warning track
+Netting|protective netting
+Bleachers
+Stadium lights|field lights
+Umpire's ball bag|umpire ball bag
+Umpire shoes|plate shoes
+Umpire's chest protector|umpire chest protector
+Umpire's indicator|umpire indicator|ball strike indicator
+Knee brace
+Ankle brace
+Wrist brace
+Elbow sleeve
+Kinesio tape|kt tape
+Foam roller
+Arm bands|jbands|j bands
+Heating pad
+Louisville Slugger
+Rawlings
+Wilson
+Easton
+Marucci
+Victus
+DeMarini
+Mizuno
+Franklin
+Nokona
+44 Pro
+Old Hickory
+Chandler
+Warstic
+Axe bat
+Dove Tail|dovetail bats
+Sam Bat
+Tucci
+Akadema
+All-Star|all star catcher's gear
+SSK
+Zett
+Hatakeyama
+Kubota Slugger
+Wilson A2000|a2000
+Wilson A2K|a2k
+Rawlings Heart of the Hide|heart of the hide
+Rawlings Pro Preferred|pro preferred
+Rawlings Gold Glove|gold glove
+Mizuno Pro
+Easton Ghost
+Easton Hype Fire
+DeMarini Voodoo|voodoo
+DeMarini CF
+Louisville Slugger Meta
+Louisville Slugger Atlas
+Marucci CAT|marucci cat bat
+Rawlings Icon
+Victus Vandal
+Easton ADV
+Rawlings Quatro
+Evoshield
+Bruce Bolt
+Oakley
+New Era
+Boombah
+Champro
+Schutt
+Shock Doctor
+SKLZ
+Under Armour
+Nike
+Jersey number
+Team socks|high socks
+Knickers
+Windbreaker
+Pullover
+Long sleeve undershirt
+Belt buckle
+Batting practice jersey|bp jersey
+Batting practice pitcher|l screen protector
+Foam finger
+Scorekeeping app
+Lineup board|dugout board
+Dugout organizer
+Bucket of balls
+Ball cart
+Batting cage net|cage net
+Batting cage mat|hitting mat
+Pitching rubber mat
+Strike zone mat
+Speed gun
+Iron Mike
+Hack Attack
+Bat warmer
+Bat donut
+Mitt
+Pitcher's mask|fielder's mask|softball face mask
+Base
+First base
+Second base
+Third base

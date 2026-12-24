@@ -39,3 +39,62 @@ Ribbon seal
 Ross seal
 Desman
 Yapok
+
+[add]
+New Zealand fur seal|kekeno
+Southern sea otter|california sea otter
+Northern sea otter
+Russian sea otter
+Pacific harbor seal
+Atlantic harbor seal
+Largha seal
+Sea bear
+Pinniped
+Sumatran otter
+Indian otter
+Clawless otter
+Asian otter
+Star-nosed mole
+Giant otter shrew
+Nimba otter shrew
+Ruwenzori otter shrew
+Web-footed tenrec|aquatic tenrec
+Marsh mongoose|water mongoose
+Crab-eating mongoose
+Otter civet
+Aquatic genet|fishing genet
+Flat-headed cat
+Jaguar
+Brown bear
+Grizzly bear
+Kodiak bear
+Black bear
+Crab-eating raccoon
+Swamp rabbit
+Marsh rabbit
+Rakali|australian water rat
+Marsh rice rat
+Crab-eating rat
+Fish-eating rat
+Moose
+Chinese water deer
+Sitatunga
+Water chevrotain
+Labrador retriever|labrador
+Golden retriever
+Chesapeake Bay retriever
+Irish water spaniel
+Spanish water dog
+Lagotto Romagnolo
+Curly-coated retriever
+Flat-coated retriever
+Nova Scotia duck tolling retriever
+American water spaniel
+Barbet
+Standard poodle|poodle
+Otterhound
+Wetterhoun
+Boykin spaniel
+Landseer
+Lutra
+Water buffalo
