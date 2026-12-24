@@ -252,3 +252,6 @@ Frontline has little to gain from us in how it shoots. It is still the better on
 ### And the other way: what we took this time
 - **An empty gun brings up a loaded one** (Agent 00X, `loaded`, `spent`). Ours clicked for as long as you pulled. Here with one difference: a quiet gun is followed by another quiet one, or none, until somebody shoots at you. Test: `PART=empty tests/guns-check.js`.
 - Not taken: Frontline's hands on bolt and shells, Agent 00X's `readyPistol`. Both are motion, which is on hold.
+
+## The first time, once more (`tests/first-check.js`, Medium, December 2026)
+Seven shaders were built in the middle of a fight. Two were the skid marks (made at the first skid; now made at the start: one word in `js/skids.js`), one the ring under a thing on the ground (`js/items.js`, one hidden ring from the start). What is left, two to four a run, are houses and street things that arrive while the test runs. The test now also says which part of the city a shader belongs to.
