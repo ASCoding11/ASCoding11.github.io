@@ -109,7 +109,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * Low draws straight to the canvas: no bloom, no HDR chain. Every effect shader ends in a step that maps its colour by itself there
   (`OUT` in fx.js), so a new effect has to be looked at on Low too.
 * **The ferry has rooms behind her windows.** `SR.Rooms` (rooms.js) takes the lit panes out of the *Marigold* and hangs one mesh in their place that
-  draws a saloon behind the glass: a painted wall, ceiling lamps, people at two depths, breath and salt on the pane. `SR.Rooms.k` is how bright
+  draws a saloon behind the glass: a painted wall, ceiling lamps, people at two depths, breath and salt on the pane. Their clothes keep to clear
+  colours, a pattern or a collar on each: browns turn into bare skin in that light. `SR.Rooms.k` is how bright
   her lamps are: in chapter 4 they stutter when she runs on to the rocks and go out if she is lost.
 * **A flash overexposes, it does not fog.** `R.flash` multiplies the picture (last pass in render.js) and adds only a trace, so dark things stay dark and the
   suit can be seen in the middle of its own lightning. A light in a tunnel is held back to what that tunnel can take (`roomFor` in fx.js), or rock a
