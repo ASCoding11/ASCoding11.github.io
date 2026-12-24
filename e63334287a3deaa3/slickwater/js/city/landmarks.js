@@ -488,10 +488,14 @@
     // a group is as far off as its middle, not as its first house: else the last ones of a long row never got their close work (never into another tile: what is local goes with its own)
     L.list.forEach(function (o) { if (!o.rows) return; var X = o.cut.map(function (c) { return c[0]; }), Z = o.cut.map(function (c) { return c[1]; }), x = (Math.min.apply(0, X) + Math.max.apply(0, X)) / 2, z = (Math.min.apply(0, Z) + Math.max.apply(0, Z)) / 2; if (Math.floor(x / 256) === Math.floor(o.x / 256) && Math.floor(z / 256) === Math.floor(o.z / 256)) { o.x = x; o.z = z; } });
   }
+  // low ones that no street further off than the city's squares reach shows (measured with L.weigh: under 70 m and nowhere near the water, or shut in by towers): local, whatever their file says
+  var HID = 'fortysecondN west42 hudsonLantern supremeCourt redSteps centre240 portAuthority policePlaza garden holyRedeemer recruiting haarenHall canal54 holyCross broadway1 stGeorgeUkr wall55 gallo library knickerbocker winterGardenTheatre cable malachys avenueB143 vbig132 forward vbig87 norfolk105 mercer181 washingtonArch rivington107 columbus2 broadway1530 duffyWest sardines green388w pennLot east48 astor51 passage41 shubertAlley hotelsEighth hotels46 radiator cake77 cake99 worldwideHomes'.split(' ');
   L.init = function () {
     once(); table(); material(); pieces(); L.root = new T.Group(); L.root.name = 'landmarks'; L.root.matrixAutoUpdate = false; R.scene.add(L.root);
     var only = /[?&]lm=([^&]+)/.exec(location.search); only = only && only[1].split(','); (L.before || []).forEach(function (f) { try { f(); } catch (e) { console.error('landmarks', e); } });
     // one mesh for each part of town and each bridge, so what is behind you costs nothing (o.group, o.seen: metres from which it is left out)
+    // (screens.js wants to know every screen and shop window before the first picture, and they are named while a shell is built: so each of these is built once now and thrown away)
+    L.list.forEach(function (o) { if (HID.indexOf(o.id) < 0 || o.group || o.seen || only && only.indexOf(o.id) < 0) return; o.local = true; var k = new Kit(o, 0); try { k.at(); o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } });
     var G = {}, C = RP.City; L.shells = []; L.tris = 0; L.squares = {};
     L.list.forEach(function (o, j) {
       o.j = j; if (only && only.indexOf(o.id) < 0) { o.off = true; return; } (o.cut || []).forEach(function (c, n) { var id = 'lm-' + o.id + n; C.cut(id, c[0], c[1], c[2] || 2, c[3]); if (o.local) C.cuts[id].local = true; });
@@ -555,10 +559,10 @@
     if (!job && best) { job = { o: best, k: new Kit(best, best.i), n: 0, F: [].concat(best.detail) }; job.k.seed = 7 + best.j * 13; }
     if (job) { var t0 = performance.now(); do work(); while (job && (L.now || performance.now() - t0 < 1.5)); if (!job && L.now && ++now < 40) L.frame(); else now = 0; } else now = 0;   // (L.now: all of them at once, for pictures and behind the dark picture)
   };
-  // builds one by itself and throws it away: { shell, detail: triangles, ms: the slowest piece, error }; tests/landmarks-each.js asks it of all
+  // builds one by itself and throws it away: { shell, detail: triangles, top: metres, box: [x0, z0, x1, z1] of the shell, ms: the slowest piece, error }; tests/landmarks-each.js asks it of all
   L.weigh = function (o) {
     var r = { id: o.id, local: !!o.local, shell: 0, detail: 0, ms: 0, error: null }, k; [[o.shell], [].concat(o.detail || [])].forEach(function (F, n) {
-      k = new Kit(o, 0); F.forEach(function (fn) { var t = performance.now(); try { k.at(); k.flood = null; fn.call(o, k); } catch (e) { r.error = r.error || String(e && e.stack || e).slice(0, 300); } r.ms = Math.max(r.ms, performance.now() - t); }); r[n ? 'detail' : 'shell'] = k.X.length / 3; if (n) r.solids = k.solids;
+      k = new Kit(o, 0); F.forEach(function (fn) { var t = performance.now(); try { k.at(); k.flood = null; fn.call(o, k); } catch (e) { r.error = r.error || String(e && e.stack || e).slice(0, 300); } r.ms = Math.max(r.ms, performance.now() - t); }); r[n ? 'detail' : 'shell'] = k.X.length / 3; if (n) r.solids = k.solids; else { r.top = 0; r.box = [1e9, 1e9, -1e9, -1e9]; for (var j = 0; j + 2 < k.P.length; j += 3) { r.top = Math.max(r.top, k.P[j + 1]); r.box = [Math.min(r.box[0], k.P[j]), Math.min(r.box[1], k.P[j + 2]), Math.max(r.box[2], k.P[j]), Math.max(r.box[3], k.P[j + 2])]; } }
       for (var i = 0; i < k.P.length; i++) if (!isFinite(k.P[i])) { r.error = r.error || 'a corner that is not a number'; break; }
     }); return r;
   };
