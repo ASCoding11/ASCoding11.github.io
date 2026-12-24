@@ -38,6 +38,8 @@ The open-air theater by Turtle Pond: the fan of its seats, how high it rises, it
 
 The Arsenal (1851) and the zoo's houses: plans and heights measured in the same laser scan; their windows, doors, railings and the glass lantern are our own drawing of them.
 
+City Hall Park's lattice lamps, two-armed lamp, barriers and shrubs: drawn after an open street photo of 25 October 2025 (Panoramax, by jg13, etalab-2.0; number 24 in tools/photos/pairs.json); their places were worked out from it.
+
 No picture, map or 3D data of Google was used.
 
 Heights and places of Belvedere Castle's terrace, hall, block, towers and pavilion: measured in NOAA's laser scan of New York of 2017 (data set 9306, public domain). The East River walk at 53rd to 60th Street was compared with open photos by motocultrice on Panoramax (CC BY-SA 4.0), looked at only; none is in the game.
