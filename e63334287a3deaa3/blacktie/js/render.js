@@ -23,10 +23,10 @@
   var Q = RP.QUALITY = {
     // pr: pixel-ratio cap · shadow: the size of the sun's sharp shadow map close to the player · sun: the two sheets of
     // the town's own shadows (sunmap.js; dots a side, metres to a dot) · post: the HDR frame path · msaa: samples in its target · sea: sea detail · far: draw distance (m) ·
-    // ao: samples of the contact shading (0: none) · lod: people's mid and far distances (m) · fol: foliage density · decals · particles · aniso: texture sharpness
-    low:    { pr: 0.85, shadow: 0,    sun: [2048, 0.125, 1024, 1],   post: false, msaa: 0, ao: 0, sea: 0, far: 420, lod: [5, 13],  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
-    medium: { pr: 1.25, shadow: 1024, sun: [2048, 0.125, 2048, 0.5], post: true,  msaa: 2, ao: 9, sea: 1, far: 650, lod: [10, 28], fol: 1,    decals: 90,  particles: 0.8, aniso: 8 },
-    high:   { pr: 1.5,  shadow: 2048, sun: [3072, 0.125, 2048, 0.5], post: true,  msaa: 4, ao: 15, sea: 2, far: 900, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
+    // ao: samples of the contact shading (0: none) · lod: people's mid and far distances (m) · full: how many of them at once in full (0: all) · fol: foliage density · decals · particles · aniso: texture sharpness
+    low:    { pr: 0.85, shadow: 0,    sun: [2048, 0.125, 1024, 1],   post: false, msaa: 0, ao: 0, sea: 0, far: 420, lod: [5, 13], full: 2,  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
+    medium: { pr: 1.25, shadow: 1024, sun: [2048, 0.125, 2048, 0.5], post: true,  msaa: 2, ao: 9, sea: 1, far: 650, lod: [10, 28], full: 5, fol: 1,    decals: 90,  particles: 0.8, aniso: 8 },
+    high:   { pr: 1.5,  shadow: 2048, sun: [3072, 0.125, 2048, 0.5], post: true,  msaa: 4, ao: 15, sea: 2, far: 900, lod: [14, 40], full: 0, fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
   };
 
   var R = RP.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), atmos: null, frame: 0, stats: { calls: 0, tris: 0 },
@@ -266,12 +266,14 @@
       // the surface's own direction, from whichever neighbours lie on it
       '  vec3 l = p - pos(c - vec2(uPx.x, 0.0)), r = pos(c + vec2(uPx.x, 0.0)) - p, d = p - pos(c - vec2(0.0, uPx.y)), u = pos(c + vec2(0.0, uPx.y)) - p;',
       '  vec3 n = normalize(cross(abs(d.z) < abs(u.z) ? d : u, abs(l.z) < abs(r.z) ? l : r));',
-      '  float R = uR.x + uR.y * p.z, rp = min(R / (p.z * 2.0 * uV.y * uHp.y), 90.0), bias = 0.008 + 0.0016 * p.z, sum = 0.0, R2 = R * R;',
+      // (R: how far round it looks, in metres. Close to the camera that would be half the picture, so there it looks less far, and
+      // must count with what it looked at: with the full R every corner within 8 m came out up to three times too dark)
+      '  float px = p.z * 2.0 * uV.y * uHp.y, R = min(uR.x + uR.y * p.z, min(0.32 / uHp.y, 140.0) * px), rp = R / px, bias = 0.008 + 0.0016 * p.z, sum = 0.0, R2 = R * R;',
       '  float a0 = 6.2832 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));',
       '  for (int i = 0; i < AO_N; i++) {',
       '    float t = (float(i) + 0.6) / float(AO_N), a = a0 + float(i) * 2.39996; vec2 q = c + vec2(cos(a), sin(a)) * (rp * t * sqrt(t) + 1.0) * uHp;',
       '    vec3 v = pos(q) - p; float vv = dot(v, v), f = max(R2 - vv, 0.0) / R2;',
-      '    sum += f * f * max((dot(v, n) - bias) / (0.02 + vv), 0.0);',
+      '    sum += f * f * max((dot(v, n) - bias) / (0.0055 * R2 + vv), 0.0);',
       '  }',
       '  float ao = 1.0 - uK * R * sum / float(AO_N); ao = ao > 0.5 ? ao : 0.5 * exp((ao - 0.5) * 2.0);',   // (never quite black)
       '  gl_FragColor = vec4(mix(ao, 1.0, smoothstep(180.0, 420.0, p.z)), p.z, 0.0, 1.0);',

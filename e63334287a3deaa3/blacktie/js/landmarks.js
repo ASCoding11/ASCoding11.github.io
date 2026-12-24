@@ -127,8 +127,13 @@
 
   // ------------------------------------------------------------------ turned pieces
   var LAT = {};
-  // (on Low with little more than half the sides, and only the corners of the profile that show)
-  function lathe(name, P, n) { return LAT[name] || (LAT[name] = K.quiet(function () { return new T.LatheGeometry((B.lite ? plainer(P) : P).map(function (p) { return new T.Vector2(p[0], p[1]); }), B.lite ? Math.max(6, Math.round((n || 10) * 0.57)) : n || 10); })); }
+  // (on Low with little more than half the sides, and only the corners of the profile that show. Kept by name AND profile: two
+  // pieces that share a name each get their own shape; without a profile it is the last one made under that name)
+  function lathe(name, P, n) {
+    if (!P) return LAT[name];
+    var k = name + '|' + (n || 10), i; for (i = 0; i < P.length; i++) k += '|' + P[i][0] + ',' + P[i][1];
+    return LAT[name] = LAT[k] || (LAT[k] = K.quiet(function () { return new T.LatheGeometry((B.lite ? plainer(P) : P).map(function (p) { return new T.Vector2(p[0], p[1]); }), B.lite ? Math.max(6, Math.round((n || 10) * 0.57)) : n || 10); }));
+  }
   function plainer(P) {
     var r = 1e-6, lo = 1e9, hi = -1e9, keep = [0, P.length - 1]; P.forEach(function (p) { r = Math.max(r, Math.abs(p[0])); lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }); var h = hi - lo || 1;
     (function cut(a, b) {
