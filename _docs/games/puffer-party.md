@@ -101,3 +101,7 @@ in this browser as `pufferparty:wardrobe` (JSON `[hat, trail, pop, victory]`); o
 round state `rs` is unchanged, and a page draws nothing extra for numbers it doesn't know. The test hook
 `window.__pf` adds `WD` (with `wear(slot, n)`), `wardOn`, `wdLoad`, `wearOf` and `drawPuffer`. Its words and item
 names are in `puffer-party/es.js`.
+
+**Phones (December 2026):** with the phone's keyboard up sideways (230 px or less left) `fitViewport()` puts `tiny` on
+`#app`, which keeps only the category, its air and the answer box. The result's buttons stick to the bottom of the card on
+phones, and `setMsg()` scrolls its message into view on touch.
