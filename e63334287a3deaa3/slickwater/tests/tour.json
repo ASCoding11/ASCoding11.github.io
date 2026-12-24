@@ -749,5 +749,11 @@
 {"area": "midwest", "name": "The black tower and its globe fountains, Sixth and 55th", "at": [272, 1.7, -790, 262, 6]},
 {"area": "midwest", "name": "Marble piers and black glass, Sixth and 47th", "at": [286, 1.7, -178, 226, 34]},
 {"area": "midwest", "name": "Black granite with cut corners, Sixth and 45th", "at": [286, 1.7, -14, 226, 34]},
+{"area": "villages", "name": "The banded red store at Bond Street", "at": [932, 1.7, 3385, 50, 20]},
+{"area": "villages", "name": "Rough stone and tall arches, Broadway and 4th Street", "at": [945, 1.7, 3225, 55, 24]},
+{"area": "villages", "name": "Purple brick over an arcade, Broadway and Bleecker", "at": [932, 1.7, 3385, 130, 24]},
+{"area": "villages", "name": "The oxblood corner at Astor Place", "at": [958, 1.7, 2992, 45, 18]},
+{"area": "villages", "name": "Pointed windows and the thin white tower beside Grace Church", "at": [940, 1.7, 2708, 55, 24]},
+{"area": "villages", "name": "White iron arcades, Broadway and 11th Street", "at": [938, 1.7, 2712, 300, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

@@ -207,7 +207,7 @@
       if (o.open) { var u = 0; V.ironBays(o).forEach(function (q) { k.wall(q.lx - q.w / 2, 0, u, 0, 0, g, P); k.wall(q.lx + q.w / 2, 0, q.lx - q.w / 2, 0, 0, q.y, P); k.wall(q.lx + q.w / 2, 0, q.lx - q.w / 2, 0, q.y + q.h, g, P); u = q.lx + q.w / 2; }); k.wall(len, 0, u, 0, 0, g, P); }
       else k.wall(len, 0, 0, 0, 0, g, c + 'G', { n: n, e: e, fl: 1, t: 0.7 });
       if (t === 's') { for (i = 1; i < o.st; i += 2) { var up = Math.min(2, o.st - i); k.wall(len, 0, 0, 0, Y[i - 1], Y[i - 1 + up], W, { n: n, e: e, fl: up }); } } else if (!o.r && !o.ys) k.wall(len, 0, 0, 0, g, top, W, { n: nb, e: e, fl: o.st - 1 }); else for (i = 1; i < o.st; i++) k.wall(len, 0, 0, 0, Y[i - 1], Y[i], W, { n: nb, e: e, fl: 1 });
-      k.wall(len, 0, 0, 0, top, o.H, P); V.run(k, 0, len, o.H - hc, V.crown(hc, 0.95), o.trim || P); for (i = 1; i < o.st; i++) if (t !== 's' || i % 2) V.run(k, 0, len, Y[i - 1] - 0.3, V.belt(0.42, i === 1 ? 0.5 : 0.3), P);
+      k.wall(len, 0, 0, 0, top, o.H, P); V.run(k, 0, len, o.H - hc, V.crown(hc, 0.95), o.cap || o.trim || P); for (i = 1; i < o.st; i++) if (t !== 's' || i % 2) V.run(k, 0, len, Y[i - 1] - 0.3, V.belt(0.42, i === 1 ? 0.5 : 0.3), P);
       if (o.ped) { x = o.pedx || len / 2; k.poly([[x - o.ped / 2, o.H, 0.7], [x + o.ped / 2, o.H, 0.7], [x, o.H + o.ped * 0.2, 0.7]], P); k.poly([[x + o.ped / 2, o.H, 0.3], [x - o.ped / 2, o.H, 0.3], [x, o.H + o.ped * 0.2, 0.3]], P); k.quad([x - o.ped / 2 - 0.2, o.H, 0.85], [x, o.H + o.ped * 0.2 + 0.1, 0.85], [x, o.H + o.ped * 0.2 + 0.1, 0.2], [x - o.ped / 2 - 0.2, o.H, 0.2], P, { plain: true }); k.quad([x, o.H + o.ped * 0.2 + 0.1, 0.85], [x + o.ped / 2 + 0.2, o.H, 0.85], [x + o.ped / 2 + 0.2, o.H, 0.2], [x, o.H + o.ped * 0.2 + 0.1, 0.2], P, { plain: true }); }
       return len;
     }
