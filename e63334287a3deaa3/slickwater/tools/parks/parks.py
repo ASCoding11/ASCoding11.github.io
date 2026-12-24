@@ -4,7 +4,6 @@ lawn · fence: what a 'fence' is here · levels [[shape, metres above the sidewa
 its left... see bake.py), run, y0, y1, number] · lamps, benches, plant: metres apart where the map has none · open: boxes without planted trees"""
 PLANE = [['plane', 17]]; MIX = [['oak', 15], ['elm', 17], ['plane', 16], ['locust', 13]]; ELM = [['elm', 19], ['elm', 17], ['oak', 16]]
 SKIP = []
-ERP = [[2560, .5, 'bed', 26, 12], [2700, .5, 'court', 26, 14], [2765, .5, 'court', 26, 14], [2990, .45, 'track', 172, 88], [3130, .45, 'ball', 82, 74], [3240, .45, 'ball', 82, 74], [3370, .45, 'turf', 96, 58], [3480, .4, 'court', 34, 17], [3520, .4, 'court', 34, 17], [3570, .5, 'bed', 40, 16], [3640, .45, 'court', 36, 36], [3682, .45, 'court', 36, 36], [3800, .45, 'turf', 92, 54], [3900, .45, 'ball', 76, 66], [4000, .5, 'bed', 34, 18]]   # East River Park, rebuilt: the fields along it, from 12th Street down
 def ARC(x, z, r, a0, a1, n=24):     # part of a circle; degrees, 0 toward +x, growing toward +z
     import math
     return [v for i in range(n + 1) for v in (x + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), z + r * math.sin(math.radians(a0 + (a1 - a0) * i / n)))]
@@ -153,10 +152,10 @@ PARKS = {
   'hud12': dict(drop=[313639516], river=True, bike=True, of=[20812866], clip=[-1700, 3900, 200, 4300], minus=[[-229, 4108, -227.4, 4118.6, -224.3, 4124.3, -205, 4172, -202.6, 4178.4, -200, 4186, -240, 4200, -430, 4290, -520, 4290, -520, 4190]], base='conc', trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
   'hud13': dict(river=True, bike=True, of=[20812866], clip=[-1700, 4300, 200, 4700], base='conc', trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
   'hud14': dict(nobench=[[-300, 4758, -248, 4815]], river=True, bike=True, of=[20812866], clip=[-1700, 4700, 200, 5100], base='conc', trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
-  'east0': dict(river=True, long=ERP, of=[108235842], clip=[2600, 2440, 3200, 2920], base='hexa', trees=MIX, edge=('low', 0.45), lamps=19, benches=0.35, bed='grasses', skirt=0),
-  'east1': dict(river=True, long=ERP, of=[108235842], clip=[2600, 2920, 3200, 3400], base='hexa', trees=MIX, edge=('low', 0.45), lamps=19, benches=0.35, bed='grasses', skirt=0),
-  'east2': dict(river=True, long=ERP, of=[108235842], clip=[2600, 3400, 3200, 3880], base='hexa', trees=MIX, edge=('low', 0.45), lamps=19, benches=0.35, bed='grasses', skirt=0),
-  'east3': dict(river=True, long=ERP, of=[108235842], clip=[2600, 3880, 3200, 4350], base='hexa', trees=MIX, edge=('low', 0.45), lamps=19, benches=0.35, bed='grasses', skirt=0),
+  'east0': dict(river=True, hand='riverpark', of=[108235842], clip=[2600, 2440, 3200, 2920], base='hexa', trees=MIX + [['plane', 18], ['plane', 16]], edge=('low', 0.45), lamps=19, benches=0.35, bed='grasses', skirt=0),
+  'east1': dict(river=True, hand='riverpark', of=[108235842], clip=[2600, 2920, 3200, 3490], base='hexa', trees=MIX + [['plane', 18], ['plane', 16]], edge=('low', 0.45), lamps=19, benches=0.35, bed='grasses', skirt=0),
+  'east2': dict(river=True, hand='riverpark', of=[108235842], clip=[2600, 3490, 3200, 3880], base='hexa', trees=[['locust', 7], ['oak', 7], ['elm', 8], ['cherry', 5], ['pear', 6]], edge=('kerb', 0.15), lamps=19, benches=0.3, bed='grasses', skirt=0),
+  'east3': dict(river=True, hand='riverpark', gridIn=[3066, 4177, 3114, 4270, 3], of=[108235842], clip=[2600, 3880, 3200, 4350], base='hexa', trees=[['locust', 7], ['oak', 7], ['elm', 8], ['cherry', 5], ['pear', 6]], edge=('kerb', 0.15), lamps=19, benches=0.3, bed='grasses', skirt=0),
   'eastway0': dict(river=True, of=[16066428], clip=[1100, 6000, 1600, 6600], base='hexa', trees=[['locust', 9]], lamps=18, benches=0.35, bed='grasses', skirt=0),
   # Pier 15 (its upper decks and stairs: js/city/parks/eastriver.js), the piers of the Seaport
   'pier15': dict(river=True, poly=[[1483.2, 5856.0, 1633.4, 5911.2, 1623.9, 5937.0, 1473.7, 5881.8]], base='hexa', trees=[['locust', 6]], noTrees=True, drop=[328241589, 328241590, 328241591, 328241688], benches=0.1, nobench=[[1400, 5800, 1602, 5960]], norail=[[1400, 5800, 1700, 6000]], skirt=0,

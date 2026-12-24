@@ -86,6 +86,7 @@
       city/parks/piers
       city/parks/eastriver
       city/parks/eastwalk
+      city/parks/riverpark
       city/parks/hills
       city/parks/upper
       city/greenway`,
