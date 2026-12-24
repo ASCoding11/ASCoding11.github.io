@@ -143,7 +143,8 @@
     for (i = 0; i < T.length; i += 8) { d = Math.max(0, Math.hypot(T[i] - x, T[i + 1] - z) - 0.6 * Math.sqrt(T[i + 3])) + 0.4 * Math.abs(T[i + 2] - y); if (d < cost) { cost = d; best = i; } }
     if (best == null) return null; var cr = T[best + 5], cg = T[best + 6], cb = T[best + 7];
     // (one roof in five was photographed in the shade of a tower, where only the blue sky lights it: a little blue is that, not paint, and goes back to grey; what is really blue is far bluer)
-    if (cb > cr + 4 && cb < cr * 1.6) { d = (cr + cg + cb) / 3; cr = Math.round(d * 1.02); cg = Math.round(d); cb = Math.round(d * 0.95); } return [cr, cg, cb, T[best + 4]];
+    if (cb > cr + 4 && cb < cr * 1.6) { d = (cr + cg + cb) / 3; cr = Math.round(d * 1.02); cg = Math.round(d); cb = Math.round(d * 0.95); } else if (cr > cg + 5 && cb > cg) cb = Math.round(cg * 0.94);   // (nor is a roof pink: that is red tile in the shade)
+    return [cr, cg, cb, T[best + 4]];
   }
   K.cap = function (P, y, s, o) {
     var w = null, m = this.m, t, x = 0, z = 0, j; if (this.lm && this.style(s).top && !(o && o.down)) {
