@@ -21,7 +21,7 @@
   // the City's colours are lighter than what our light makes of brick: as in villageblocks.js, a little darker and greyer
   function paint(c, by) { return mix(mix(c, '#7d7a76', 0.12), '#000000', by == null ? 0.14 : by); }
   // the two housing estates along Avenue D as photographed: the Riis Houses' brown-red brick with white window frames, the Wald Houses' orange-brown with dark ones; pipe railings round their roofs, no tanks of wood
-  var ESTATE = { '#98756a': ['#ab8371', '#dcddd8'], '#a87763': ['#bd9078', '#3a3e40'] };
+  var ESTATE = { '#98756a': [RP.Walls.brick('#ab8371'), '#dcddd8'], '#a87763': [RP.Walls.brick('#bd9078'), '#3a3e40'] };   // (whole walls measured on photographs)
   var FRAME = ['#2f3436', '#4a4f50', '#7f8587', '#a9adac'], SP = ['#5d6b70', '#48555a', '#6d7470', '#3b4447'];
   // the looks of one wall: W its windows, P bare, B the street floor
   function look(r) {

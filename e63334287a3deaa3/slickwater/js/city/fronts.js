@@ -153,14 +153,14 @@
 
   // ------------------------------------------------------------------ how the shader lays a wall out
   var IRONS = null, CLOTH = null, SEEN = {}, LY = {}, DR = {};
-  function lin(hex, k, m) { var c = RP.col(hex), l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return P.tint((l + (c.r - l) * k) * m, (l + (c.g - l) * k) * m, (l + (c.b - l) * k) * m); }
+  function lin(hex, k, m, tex) { var c = RP.col(hex); if (tex) c = RP.Walls.worn(c, tex); var l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return P.tint((l + (c.r - l) * k) * m, (l + (c.g - l) * k) * m, (l + (c.b - l) * k) * m); }
   function colours() {
     IRONS = [[0.022, 0.023, 0.025], [0.022, 0.023, 0.025], [0.03, 0.045, 0.036], [0.075, 0.03, 0.022], [0.05, 0.05, 0.05], [0.3, 0.27, 0.21]].map(function (c) { return P.tint(c[0], c[1], c[2]); });
     CLOTH = [[0.02, 0.11, 0.06], [0.26, 0.025, 0.025], [0.02, 0.045, 0.16], [0.03, 0.03, 0.03], [0.30, 0.13, 0.02], [0.12, 0.02, 0.035], [0.05, 0.12, 0.13]].map(function (c) { return P.tint(c[0], c[1], c[2]); });
     // (the colours of a building's trim and dark parts: look())
   }
   // a building's trim and dark colour as tints, k: how much of the colour stays
-  function look(si, tint, sd) { var id = si * 65536 + tint * 256 + sd, o = SEEN[id]; if (!o) { var c = RP.Facade.look(si, tint, sd); o = SEEN[id] = c.mat ? { trim: lin(c.trim, 1, 1), dark: lin(c.dark, 1, 1), corn: lin(c.corn, 1, 1), step: lin(c.trim, 0.9, 0.95) } : { trim: lin(c.trim, 0.75, 0.9), dark: lin(c.dark, 1, 1), corn: lin(c.corn, 1, 1), step: lin(c.trim, 0.7, 0.85) }; } return o; }
+  function look(si, tint, sd) { var id = si * 65536 + tint * 256 + sd, o = SEEN[id]; if (!o) { var c = RP.Facade.look(si, tint, sd); o = SEEN[id] = c.mat ? { trim: lin(c.trim, 1, 1, c.mat.f0 ? '' : 'stone'), dark: lin(c.dark, 1, 1), corn: lin(c.corn, 1, 1), step: lin(c.trim, 0.9, 0.95, c.mat.f0 ? '' : 'stone') } : { trim: lin(c.trim, 0.75, 0.9), dark: lin(c.dark, 1, 1), corn: lin(c.corn, 1, 1), step: lin(c.trim, 0.7, 0.85) }; } return o; }
   var q = {};
   function lay(t, j, i) {   // wall i of the tile
     var I = j.I, U = j.U, b = j.B, o = i * 16, e = i * 32, dx = (I[o + 2] - I[o]) / 64, dz = (I[o + 3] - I[o + 1]) / 64, wl = Math.sqrt(dx * dx + dz * dz); if (wl < 0.3) return null;

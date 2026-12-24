@@ -34,7 +34,7 @@
 
   function lookOf(r) { return r[6] === 'pray' ? { house: 'pre', shul: 'pre', mod: 'mid' }[holy(r)[0]] || 'pray' : r[6] === 'school' ? (r[11] < 1936 ? 'old' : 'mid') : /hotel|new|bay|post/.test(r[6]) && /glass$|mirror$/.test(r[5]) ? 'glass' : r[6]; }
   var MEND = { '46 Mulberry': ['blueglass', 'glass'], '165 Broome': ['brown', 'new'], '86 Delancey': ['paneldark', 'new'], '81 Delancey': ['darkred', 'pre'], '530 Grand': ['estatered', 'post'], '409 Grand': ['estatered', 'post'], '504 Grand': ['estatered', 'pre'] };      // photographs know better than the City's list: the hotel is blue-green glass, stepped back above; the co-ops along Grand Street are of brown-red brick
-  E.WALLS.estatered = ['brick', '#a1857b', '#c4b79e'];
+  E.WALLS.estatered = ['brick', RP.Walls.brick('#a1857b'), '#c4b79e'];
   E.NEW = E.NEW.filter(function (r) { return !(E.OUT && E.OUT[r[0]]); });
   E.NEW.forEach(function (r) { var m = MEND[r[0]]; if (m && E.WALLS[m[0]]) { r[5] = m[0]; r[6] = m[1]; } });
   E.NEW.forEach(function (r) { if (r[6] === 'pray' && holy(r)[0] === 'bath') r[5] = 'limestone'; style(r, lookOf(r)); });      // (now: the table of styles is made once)
