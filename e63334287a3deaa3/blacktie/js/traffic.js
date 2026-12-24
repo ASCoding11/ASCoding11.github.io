@@ -158,8 +158,9 @@
     // leave: far along the road or at its ends, out of sight
     for (var i = TR.list.length - 1; i >= 0; i--) {
       var v = TR.list[i], t = v.traffic;
-      var gone = Math.abs(t.s - sP) > WINDOW + 20 || t.berth != null && toKerb(v, t) < 25 || v.dead;
-      if (gone && !visible(v.pos.x, v.pos.y, v.pos.z)) despawn(v);
+      var seen = visible(v.pos.x, v.pos.y, v.pos.z), gone = Math.abs(t.s - sP) > WINDOW + 20 || v.dead;
+      if (t.berth != null && toKerb(v, t) < 25) { t.away = seen ? 0 : (t.away || 0) + dt; gone = gone || t.away > 6; }   // (at the end of its road: not because you look away for a moment)
+      if (gone && !seen) despawn(v);
     }
     // abandoned cars far behind are tidied away too
     for (i = TR.left.length - 1; i >= 0; i--) {
