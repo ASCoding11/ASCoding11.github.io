@@ -68,3 +68,9 @@ Heights and places of Belvedere Castle's terrace, hall, block, towers and pavili
 The East River walk's edges, its square and the bridge at 54th Street were read off New York's public air photographs of 2025. The Hudson greenway between 46th and 55th Street (its lines, its strip of granite blocks, the planted wall) was compared with open photos by motocultrice on Panoramax (May 2024, CC BY-SA 4.0), looked at only. The signs painted on the bicycle path are our own drawing.
 
 Bethesda Terrace's height, and the size, place and depth of the Memorial's two pools: measured in the same laser scan (NOAA, data set 9306, public domain).
+
+Peter Minuit Plaza: its shape off OpenStreetMap (ODbL, © OpenStreetMap contributors) and New York State's air photographs of 2024 (orthos.its.ny.gov); the pavilion's plan and height off NOAA's laser scan of 2017 (data set 9306, public domain).
+How it, the Temperance Fountain, the stone for the General Slocum and the park house of Tompkins Square, and the two glass canopies over the station at Hudson Yards look: open photographs on Wikimedia Commons (categories Peter Minuit Plaza, New Amsterdam
+Plein and Pavilion, Temperance Fountain (Tompkins Square Park), Tompkins Square Park, Hudson Yards subway entrance (35th Street), Hudson Park and Boulevard). The size of the canopies and of the washroom in Chelsea Park: the same laser scan and air photographs. Looked at only; no picture is in the game.
+
+The falling water and the dark pool of the Memorial were compared with "2025 - National September 11 Memorial South Pool" 01 to 03 and "2014-04-21-National-September-11-Memorial-South-Pool.jpg", and the planting of the Battery with "Battery Park td (2019-08-10)" 018 to 054, all on Wikimedia Commons. Looked at only.
