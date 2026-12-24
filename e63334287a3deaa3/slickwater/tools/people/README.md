@@ -55,3 +55,12 @@ bakes it into `assets/people/roles.*` on our own skeleton, so a player never dow
 
 Who sits, waits, leans or plays chess is decided in `js/idlers.js`, from the benches, stoops and shelters the streets have drawn; dogs on a lead are
 made and moved in `js/dogs.js` (no model file). Both say at the top how other parts use them. Check: `node tests/play.js tests/idlers-check.js`.
+
+## People further off, and people of whom there are two
+
+`pack.mjs` thins each body twice. `LOD1` is what a player sees most (2 to 17 m): the head keeps 1,300 triangles (1,700 for the cast), everything else is thinned further. `LOD2` (from 17 m on Medium, drawn by
+`js/crowd.js`) keeps 300 for the head and holds the picture fast (`UVW`), or the dark of an eye's corner is pulled over the cheek. Hair is two layers of the fur there, not the outermost (`groom.py`, `far`), and
+in the crowd a dome with rows going down from it (`shell` in `js/crowd.js`). `tests/change-check.js` shows six people just before and just after each change, enlarged.
+
+`coat.py` finds the colour of the jacket or shirt (build.py calls it; after changing it alone: `python3 -I coat.py <out>/ny*`, then pack.mjs again). `dye` in `js/chars.js` gives that garment another colour, and
+`hairOf` other hair to go with it. The fourth number of `coat` is the height where the dye stops, 0 for nowhere; `HEM`, `WIDE` and nyf15 in `coat.py` are set by eye. See them all: `tests/people.html?who=nym05,nym05,…&twins=1`.

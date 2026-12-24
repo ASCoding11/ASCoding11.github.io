@@ -223,3 +223,4 @@ def build(kind, spec, root, outdir):
 if __name__ == '__main__':
     import who as PC
     build(sys.argv[1], PC.CAST[sys.argv[1]], sys.argv[2], sys.argv[3])
+    import coat; print('coat', coat.coat(sys.argv[3] + '/' + sys.argv[1]))
