@@ -18,7 +18,7 @@ ONE = set('''restaurantRow mima west42 penn1 americas1221 s1177 sixth1230 e59_20
  seventhS156 seventhS179 seventhS82 threeTimes haleMeridian gilsey harvard fifth70 fifth401 fifth111 leonard56 broadway901 lincolnBuilding bway831 bway827 rooseveltBuilding lex541 pj mott25 bowery130 commodore bowery58 copper herald'''.split())
 LOW = {'herald': 3.9}   # (its awnings hang from there)
 # measured by eye and from the buildings' own files: long flat glass that bends a little or stands off the City's line [left x, z, right x, z, height of the floor, of the house, [from, to] without shops]; the length must be the front's in the City's list
-HAND = [[956.4, 222.12, 1038.5, 222.12, 4.6, 90],   # 42nd beside the terminal: the brown glass hotel
+HAND = [[956.4, 222.12, 1038.5, 222.12, 4.6, 90, [[25, 31], [36, 46], [51, 57]]],   # 42nd beside the terminal: the glass hotel, its three doors left alone (mideast-towers.js)
         [568.6, 702.9, 568.5, 664.6, 4.6, 191, [[0, 4], [14, 20]]]]   # Fifth and 37th
 NOT = {'vblock36', 'lofts331', 'christopher70'}   # a garage's sign over the shop; a wall across it; a street floor of its own on all sides
 out = []; seen = set()

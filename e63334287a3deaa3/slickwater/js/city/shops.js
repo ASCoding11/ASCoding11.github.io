@@ -357,6 +357,8 @@
     // the building with the bronze globe before it, across from the cathedral (midtown.js): its two wings on Fifth, their doors left alone, and its side to 50th Street
     [567.03, -413.91, 567, -434.83, 4, 1, 0.773, 0.43, 4.5, 0.05, 0, [1, 2], 'clothes jewelry'], [567.03, -453.3, 567, -474.2, 4, 1, 0.773, 0.43, 4.5, 0.05, 0, [1, 2], 'bank clothes'],
     [506.72, -413.81, 567.03, -413.91, 13, 1, 0.773, 0.43, 4.5, 0.05, 0, [], 'cafe jewelry leather clothes'],
+    // the great stores across 14th Street from Union Square, under their own names (chelsea-more.js, chelsea-union.js)
+    [837.4, 2472.4, 788.3, 2471.8, 7, 0, 0.94, 0.15, 4.5, 0.08, 0, [], 'shoes gourmet gourmet'], [941.3, 2471.8, 878.7, 2471.8, 18, 0, 0.96, 0.15, 4.4, 0.08, 0, [], 'clothes pharmacy electronics'],
     // the green and white house at 49th, the two old stores at 37th (midwest4.js, mideast-5th.js)
     [567.41, -294.72, 567.36, -315.98, 5, 0, 0.84, 0.4, 4, 0.05, 0, [], 'boutique jewelry cafe', 5.1],
     [567.97, 664.55, 567.77, 644.8, 3, 0, 0.76, 0.4, 3.9, 0.12, 0, [], 'cosmetics clothes shoes', 4.95],
