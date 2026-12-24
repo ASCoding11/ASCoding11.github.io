@@ -1137,9 +1137,12 @@
       save: function () { if (api.done) return false; core.touch(); return store.save(core.S); },
       replace: function (text) {
         var o = store.importText(text); if (!o || api.done) return false;
+        api.save(); store.shelve(core.S.life);
         api.done = !!store.save(sanitize(o)); return api.done;
       },
-      wipe: function () { api.done = true; store.wipe(); }
+      // the game played until now goes on the shelf first (tycoon.js, OLD GAMES); back() puts one of those back
+      wipe: function () { if (api.done) return; api.save(); store.shelve(core.S.life); api.done = true; store.wipe(); },
+      back: function (id) { if (api.done) return false; api.save(); api.done = !!store.swap(id, core.S.life); return api.done; }
     };
     return api;
   }

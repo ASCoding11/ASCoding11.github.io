@@ -1206,13 +1206,14 @@
     crewOn = false; starsOn = false; again = null; live = fresh || null; liveAfter = after || null;
     clearTimeout(cineT); cineEl.className = ''; cineEl.hidden = true;      // a card takes over from any banner still up
     q('#mtitle').textContent = title; mbody.innerHTML = html; mbox.className = small ? 'sm' : '';
-    q('#boardHost').hidden = true; modalEl.hidden = false; mbody.scrollTop = 0; if (after) after();
+    q('#boardHost').hidden = true; modalEl.hidden = false; modalAt = performance.now(); mbody.scrollTop = 0; if (after) after();
   }
   function refreshCard(force) { if (live && !modalEl.hidden && fill(cardM, mbody, live(), force) && liveAfter) liveAfter(); }
   function closeModal() { modalEl.hidden = true; crewOn = false; starsOn = false; live = null; var f = onModalClose; onModalClose = null; f && f(); }
   var onModalClose = null, starsOn = false, again = null, welcoming = false;   // again: what opens this card once more, in the other language
   q('#mclose').addEventListener('click', closeModal);
-  modalEl.addEventListener('pointerdown', function (e) { if (e.target === modalEl) closeModal(); });
+  var modalAt = 0;      // a tap beside the card shuts it, but not the second half of the double tap that opened it
+  modalEl.addEventListener('pointerdown', function (e) { if (e.target === modalEl && e.timeStamp - modalAt > 500) closeModal(); });
 
   // ---------------------------------------------------------------- the crew: every department and the helpers
   var crewOn = false;
@@ -1467,6 +1468,7 @@
       '<div class="srow"><h3>' + esc(L('Language')) + '</h3><div data-lang-toggle></div></div>' +
       '<div class="srow"><h3>' + esc(L('Save code')) + '</h3><p class="note">' + esc(L('Copy this code to move your mine to another browser, or paste a code and load it.')) + '</p><textarea id="sCode"></textarea>' +
       '<div class="seg" style="margin-top:6px"><button id="sExp">' + esc(L('Show my code')) + '</button><button id="sImp">' + esc(L('Load this code')) + '</button></div></div>' +
+      '<div class="srow" id="sOld">' + T.oldGames(store, 'cb') + '</div>' +
       '<div class="srow"><button class="cb r" id="sReset" style="width:100%">' + esc(L('Start over')) + '</button></div>';
     openModal(L('Settings'), html, true); again = openSettings;
     q('#boardHost').hidden = false;
@@ -1479,13 +1481,28 @@
     q('#sImp').addEventListener('click', function () {
       var o = store.importText(q('#sCode').value);
       if (!o) { toast(L('That code didn’t work'), L('Check you copied all of it.')); return; }
-      loadState(o); closeModal(); toast(L('Save loaded'), '', 'gold');
+      shelve(); loadState(o); closeModal(); toast(L('Save loaded'), '', 'gold');
     });
-    var sure = 0;
-    q('#sReset').addEventListener('click', function () {
-      if (Date.now() - sure > 4000) { sure = Date.now(); this.textContent = L('Sure? Everything goes. Tap again.'); return; }
-      store.wipe(); loadState(null); closeModal(); toast(L('A fresh start'), '');
+    q('#sOld').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-old]'); if (!b) return;
+      save(); var o = store.swap(b.getAttribute('data-old'), S().totalEarn);
+      if (!o) { toast(T.say('Your old game could not be loaded'), ''); return; }
+      loadState(o); closeModal(); toast(T.say('Your old game is back'), '', 'gold');
     });
+    q('#sReset').addEventListener('click', askReset);
+  }
+  // The game played until now goes on the shelf (tycoon.js, OLD GAMES) before another one takes its place.
+  function shelve() { save(); store.shelve(S().totalEarn); }
+  function askReset() {
+    openModal(T.say('Start over from nothing?'), T.startOver(esc(L('Your mines, your cash, your Stars, the dig and your trophies all go.'))) +
+      '<div class="sgo"><button class="cb" id="rNo">' + esc(T.say('Cancel')) + '</button><button class="cb r" id="rYes">' + esc(T.say('Delete my save')) + '</button></div>', true);
+    again = askReset; var at = performance.now();
+    q('#rNo').addEventListener('click', openSettings);
+    q('#rYes').addEventListener('click', function (e) {
+      if (e.timeStamp - at < 500) return;                   // the second half of a double tap does not answer (timeStamp: when it was tapped, however late a slow laptop gets to it)
+      shelve(); store.wipe(); loadState(null); closeModal(); toast(L('A fresh start'), '');
+    });
+    q('#rNo').focus({ preventScroll: true });
   }
   var welcomeAd = null;                                     // while the card is open: shows its ad button, or hides it
   document.addEventListener('tycoon:adstate', function () { if (welcomeAd) welcomeAd(); });
