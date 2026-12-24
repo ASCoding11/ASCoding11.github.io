@@ -438,8 +438,8 @@
     a.update = function (dt) { var v = tl.boat; var sits = c.mode === 'aboard' && v && !a.way; if (sits) { seat(v, a.root.position); a.root.quaternion.copy(v.g.quaternion); } up.call(a, dt); if (sits) legs(v, a); if (tl.held.visible && a.bones.hand_l) { a.root.updateMatrixWorld(true); a.root.worldToLocal(a.bones.hand_l.getWorldPosition(_v)); tl.held.position.set(_v.x, _v.y - 0.04, _v.z + 0.04); } if (G.mission === m) tags(m); };
     if (S) { c.away = false; c.mode = 'come'; var s = nook(at.x, at.z, at.y, 1.5, 4) || V(at.x, at.z, at.y); c.pos.set(s.x, floor(s.x, s.z, s.y), s.z); }
     // her book, in the court below the cathedral stairs; and under her arm once she has it
-    tl.mesh = RP.Items.book('accounts'); tl.mesh.position.set(25.45, floor(25.2, -34.7, 5) + 0.03, -34.7); tl.mesh.rotation.y = 0.5; tl.mesh.visible = !k.book; RP.R.scene.add(tl.mesh);
-    tl.held = RP.Items.book('accounts'); tl.held.quaternion.set(0.5, 0.5, -0.5, 0.5); tl.held.visible = k.book; a.root.add(tl.held);
+    tl.mesh = RP.Items.book('accounts'); tl.mesh.userData.is = 'door'; tl.mesh.position.set(25.45, floor(25.2, -34.7, 5) + 0.03, -34.7); tl.mesh.rotation.y = 0.5; tl.mesh.visible = !k.book; RP.R.scene.add(tl.mesh);
+    tl.held = RP.Items.book('accounts'); tl.held.userData.is = 'door'; tl.held.quaternion.set(0.5, 0.5, -0.5, 0.5); tl.held.visible = k.book; a.root.add(tl.held);
     MEN.first.forEach(function (q, i) { if (S < 3 || i === 1) man(m, q); }); if (S === 2) ['front1', 'front2'].forEach(function (id, i) { var g = tl.men[id]; if (g) { g.pos.set(33 - i * 5, floor(33 - i * 5, 12.4, 3), 12.4); sweep(m, i, true); } });
     if (S > 2) { people(m, k.way); if (k.way === 'high') beach(m); }
     [[-9, -21, 0.4], [-8, -20.4, -2.4], [4, -31, 2], [4.8, -31.8, -1.1]].forEach(function (f, i) { var o = RP.AI.spawnCiv({ x: f[0], z: f[1], yaw: f[2] }, { kind: 'guest', body: ['civm1', 'civf2', 'civm3', 'civm1'][i], wander: 0, talk: true }); tl.last = o; });
