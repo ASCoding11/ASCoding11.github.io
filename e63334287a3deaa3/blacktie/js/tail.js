@@ -319,7 +319,7 @@
     var tl = m.tl, a = tl.him, b = tl.aud; if (tl.ending) return; tl.ending = true; tl.talk = true; tl.meter = Math.min(tl.meter, 0.3);
     start(b, HERS, 0, 1.4); b.glance = 12; b.done = function () { tl.enter = 0; b.brain = function () {}; };
     a.mode = 'wait'; a.way = null; a.turn = Math.PI / 2; tl.left = 75; tl.back = 7.5;
-    // he puts it down behind him and looks out over the roofs; every so often he looks round, the way you came. She went the other way
+    // he puts it down behind him and stands before the sailors' shrine (court.js); every so often he looks round, the way you came. She went the other way
     tl.bag.parent.remove(tl.bag); RP.R.scene.add(tl.bag); tl.bag.position.set(a.pos.x - 1.05, a.pos.y + 0.16, a.pos.z - 0.2); tl.bag.rotation.set(0, 1.2, 0);
     a.think2 = function (dt) {
       tl.back -= dt; tl.left -= dt; a.warn = tl.back < 1.1 && tl.back > 0; a.looking = false;
@@ -379,7 +379,7 @@
     id: 'tail', num: 4, title: 'Forty Paces', where: 'Amalfi · market day', ghost: true,
     blurb: 'Pick out Halcyon\'s courier on the quay, follow him through the town unnoticed, and hear who he meets.',
     tips: ['Tip: when he stops, he is about to look back. Stand between two people and look away.', 'Tip: about twenty metres is right in a square. In an alley, wait at the corner.', 'Tip: a lookout sees only the way he faces. The small map shows which way that is.'],
-    atmos: 'afternoon', start: { x: 33.6, z: 47, y: 2.2, yaw: Math.PI }, alert: false, reinforce: false,
+    atmos: 'market', start: { x: 33.6, z: 47, y: 2.2, yaw: Math.PI }, alert: false, reinforce: false,
     loadout: { corsa: 30, _start: 'fists' },
     setup: setup, clearView: function (m) { return m.step > 0 && !G.over; },   // (camera.js: an upright phone sees past your shoulder)
     clear: function () { if (JOG) { TU.jog = JOG[0]; TU.sprint = JOG[1]; TU.stealthJog = JOG[2]; JOG = null; } var m = G.mission, tl = m && m.tl; if (!tl) return; BT.clear(tl); tl.stalls.forEach(function (o) { RP.R.scene.remove(o); }); if (tl.bag.parent) tl.bag.parent.remove(tl.bag); if (BLOCKS) BLOCKS.forEach(function (b) { b.off = true; }); RP.HUD.tail = null; },
@@ -402,7 +402,7 @@
         check: function (m, dt) { return on(m, dt, 'meet'); } },
       { text: 'Get close enough to hear them', sub: 'Listen from the corner of the cathedral, out of their sight.', at: CORNER, checkpoint: true,
         check: function (m, dt) { feel(m, dt); return !m.losing && talk(m, dt); } },
-      { text: 'Take the case, or follow the woman', sub: { keys: 'The case is at his heels: sneak up (C) while he looks at the roofs. Or sneak past him, and follow the woman in the wide hat.', pad: 'The case is at his heels: sneak up (click the right stick) while he looks at the roofs. Or sneak past him, and follow the woman in the wide hat.', touch: 'The case is at his heels: tap Sneak and take it while he looks at the roofs. Or sneak past him, and follow the woman in the wide hat.' }, at: null, checkpoint: true,
+      { text: 'Take the case, or follow the woman', sub: { keys: 'The case is at his heels: sneak up (C) while he looks at the shrine. Or sneak past him, and follow the woman in the wide hat.', pad: 'The case is at his heels: sneak up (click the right stick) while he looks at the shrine. Or sneak past him, and follow the woman in the wide hat.', touch: 'The case is at his heels: tap Sneak and take it while he looks at the shrine. Or sneak past him, and follow the woman in the wide hat.' }, at: null, checkpoint: true,
         enter: function (m) { if (m.step !== 5) return; part2(m); radio(m, 0.6, 'Radio: That accountant is ours. The case is their proof. The woman is going to the office, and we have never found it.', 5); radio(m, 5.8, 'Radio: One or the other. You have only two feet.', 3.5); },
         check: function (m, dt) { if (m.tl.bye == null) feel(m, dt); return !m.losing && ending(m, dt); } }
     ],
