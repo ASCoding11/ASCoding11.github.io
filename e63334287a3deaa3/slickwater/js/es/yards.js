@@ -3,6 +3,7 @@
   'use strict';
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
-    'The current is taking you back': 'La corriente te lleva de vuelta'
+    'The current is taking you back': 'La corriente te lleva de vuelta',
+    'Through the house to the street': 'Por la casa a la calle'
   });
 })();

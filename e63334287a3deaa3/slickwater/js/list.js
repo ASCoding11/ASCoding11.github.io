@@ -362,6 +362,7 @@
       city/riverside
       city/edges
       city/play
+      city/wayout
       es/yards`,
 
     story: `
