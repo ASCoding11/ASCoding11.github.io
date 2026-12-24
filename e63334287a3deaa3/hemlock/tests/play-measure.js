@@ -10,7 +10,8 @@
  *                                                                                               which side the dangers and the crates come down on)
  * GAME=<folder> measures another copy of the site (a check-out of an older commit, for before and after); HZ=30 plays at 30 steps a
  * second; ASSIST=0|1 turns "Turn to face the nearest foe" off or on (left out: as a new player gets it); TRY='{"normal":{"hit":0.6}}' tries other numbers for
- * a level (HK.LEVELS, and skill for HK.BOT_SKILL); JOBS browsers at a time.
+ * a level (HK.LEVELS, and skill for HK.BOT_SKILL); ABLE=1 plays as someone who has learned the game on Easy (guards against one
+ * swing in two, strikes back after stopping one, aims a little better, always backs out of a fight when badly hurt); JOBS browsers at a time.
  *
  * The player: sees everything a quarter of a second late (and only what is in front of them, or has just hit them); aims with an
  * error that wanders up to about 14 degrees; swings every half to one second when they think a foe is near; raises a guard for about
@@ -32,7 +33,7 @@ function inPage() {
   K.manual(true); K.nodraw(true);
   document.documentElement.style.display = 'none'; window.requestAnimationFrame = () => 0;      // (or the browser spends twice as long again on pictures nobody sees)
   // the pieces of the world the player goes by, LATE seconds old
-  function Player() { this.hist = []; this.err = 0; this.errTo = 0; this.errT = 0; this.nextSwing = 0; this.seen = {}; this.guardFrom = 0; this.guardTo = 0; this.yaw = M.me.yaw; this.run = false; this.goal = null; this.hazT = 0; this.brave = R() < 0.5; this.lastX = 0; this.lastZ = 0; this.stuck = 0; this.side = 0; this.sideT = 0; this.held = 0; }
+  function Player() { this.hist = []; this.err = 0; this.errTo = 0; this.errT = 0; this.nextSwing = 0; this.seen = {}; this.guardFrom = 0; this.guardTo = 0; this.yaw = M.me.yaw; this.run = false; this.goal = null; this.hazT = 0; this.brave = !window.ABLE && R() < 0.5; this.lastX = 0; this.lastZ = 0; this.stuck = 0; this.side = 0; this.sideT = 0; this.held = 0; }
   Player.prototype.step = function (t, dt, o) {
     const me = M.me, h = this.hist; o = o || {};
     h.push({ t, l: M.chars.filter(c => c !== me && c.alive).map(c => ({ c, x: c.pos.x, z: c.pos.z, a: c.act.type, s: c.act.seq, at: c.act.t, w: c.act.w, hid: c.concealed })).concat(M.animals.filter(a => a.alive && a.kind !== 'deer' && a.ai && a.ai.target === me).map(a => ({ c: a, beast: true, x: a.pos.x, z: a.pos.z }))) });
@@ -41,7 +42,7 @@ function inPage() {
     let foe = null, fd = 1e9;
     for (const s of see) { const d = Math.hypot(s.x - me.pos.x, s.z - me.pos.z); if (d >= fd || d > (s.c.id === hurtBy ? 40 : 30) || (s.hid && d > 3)) continue; if (s.c.id !== hurtBy && d > 3 && Math.abs(HK.angDiff(Math.atan2(s.x - me.pos.x, s.z - me.pos.z), this.yaw)) > 1.1) continue; fd = d; foe = s; }
     // the hand on the mouse
-    if (t > this.errT) { this.errT = t + 0.35 + R() * 0.4; this.errTo = (R() + R() - 1) * 0.25; }
+    if (t > this.errT) { this.errT = t + 0.35 + R() * 0.4; this.errTo = (R() + R() - 1) * (window.ABLE ? 0.18 : 0.25); }
     this.err += (this.errTo - this.err) * Math.min(1, dt * 5);
     let want = this.yaw, fwd = 0, side = 0, run = false, block = false, jump = false;
     const cls = HK.Rig.clsOf(me.item), armed = me.item && HK.ITEMS[me.item].kind === 'weapon' && me.item !== 'bow';
@@ -54,8 +55,9 @@ function inPage() {
       want = Math.atan2(foe.x - me.pos.x, foe.z - me.pos.z) + this.err;
       const reach = foe.beast ? 1.9 : REACH[cls] || 1.1;
       fwd = fd > reach ? 1 : fd < 0.8 ? -1 : 0; side = fd < 3 ? Math.sin(t * 1.3) * 0.5 : 0;
-      if (!foe.beast && foe.a === 'attack' && this.seen[foe.c.id] !== foe.s && fd < 3.2) { this.seen[foe.c.id] = foe.s; if (R() < 0.25) { this.guardFrom = t + R() * 0.12; this.guardTo = this.guardFrom + 0.5 + R() * 0.5; } }
+      if (!foe.beast && foe.a === 'attack' && this.seen[foe.c.id] !== foe.s && fd < 3.2) { this.seen[foe.c.id] = foe.s; if (R() < (window.ABLE ? 0.5 : 0.25)) { this.guardFrom = t + R() * 0.12; this.guardTo = this.guardFrom + 0.5 + R() * 0.5; } }
       block = t >= this.guardFrom && t < this.guardTo;
+      if (window.ABLE && me.riposteT > 0 && me.riposteT < 0.85) { block = false; this.guardTo = 0; this.nextSwing = Math.min(this.nextSwing, t); }      // (a quarter of a second to see that they stopped it, then strikes back)
       if (!block && fd < reach + 0.35 && t > this.nextSwing && me.stamina > 6) { K.mouse(true, false); this.held = 2; this.nextSwing = t + 0.5 + R() * 0.5; }
     } else if (foe && me.hp < 35 && !this.brave && fd < 14) go(me.pos.x * 2 - foe.x, me.pos.z * 2 - foe.z, true);
     else if (out || late) go(zone.nx, zone.nz, true);
@@ -162,7 +164,7 @@ const med = l => { l = l.slice().sort((a, b) => a - b); return l.length ? l.leng
     await p.route(u => !u.href.startsWith(base), r => r.abort());
     if (HZ !== 60) await p.route('**/hemlock/js/main.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(ROOT + G + 'js/main.js', 'utf8').replace('STEP = 1 / 60', 'STEP = 1 / ' + HZ) }));
     await p.goto(base + G + '?test&solo'); await p.waitForFunction('window.__HK__ && HK.Match.phase !== "menu" && !LoadScreen.up', null, { timeout: 180000, polling: 300 }); await p.unrouteAll();
-    free(); if (process.env.TRY) await p.evaluate(o => { window.TRY = o; }, JSON.parse(process.env.TRY)); await p.evaluate(inPage); if (process.env.ASSIST) await p.evaluate(a => { HK.settings.assist = a; }, process.env.ASSIST === '1');
+    free(); if (process.env.TRY) await p.evaluate(o => { window.TRY = o; }, JSON.parse(process.env.TRY)); await p.evaluate(inPage); if (process.env.ABLE) await p.evaluate(() => { window.ABLE = true; }); if (process.env.ASSIST) await p.evaluate(a => { HK.settings.assist = a; }, process.env.ASSIST === '1');
     for (let k = 0; k < 8; k++) { j = jobs.shift(); if (!j) break; const r = await p.evaluate(([w, l, i]) => w === 'kinds' ? playKinds(l) : w === 'duel' || w === 'stand' ? playDuel(l, i, w === 'stand') : playMatch(l, w), [what, j[0], j[1]]); got[j[0]].push(r); if (process.env.SAY) console.log(j[0], JSON.stringify(r)); j = null; }
     } catch (e) { console.log('(again: ' + e.message.split('\n')[0].slice(0, 80) + ')'); if (j) jobs.unshift(j); if (++fails > 12) throw e; }
     free(); if (b) await b.close().catch(() => {});
