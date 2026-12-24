@@ -1,0 +1,2 @@
+const { page, run, ok } = require('./lib');
+run({ async look(b) { const p = await page(b, { w: 1200, h: 700 }); const r = await p.evaluate(m => { const t = __RP__; RP._noDraw = false; t.start(m); for (let i = 0; i < 60; i++) t.step(1); const gl = RP.R.renderer.getContext(); return [gl.isContextLost(), gl.getError(), RP.R.renderer.info.render.calls, RP.R.renderer.info.render.triangles]; }, process.env.M || 'villa'); console.log(JSON.stringify(r)); document.body.classList.add('see'); await p.waitForTimeout(90000); } });
