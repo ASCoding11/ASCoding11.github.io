@@ -99,6 +99,7 @@
       city/lace
       city/bridges
       city/eastriver
+      city/fdrdrive
       city/landmarks/midwest
       city/landmarks/midwest2
       city/landmarks/midwest3
@@ -208,6 +209,7 @@
       city/landmarks/villagesown
       city/landmarks/villagesphoto
       city/landmarks/villagesbway
+      city/landmarks/villagesspot
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
       city/landmarks/villagebig
@@ -215,6 +217,7 @@
       city/landmarks/chelsea-own
       city/landmarks/chelsea-gallery
       city/landmarks/chelsea-four
+      city/landmarks/chelsea-photo
       city/landmarks/chelsea-tall
       city/landmarks/chelsea-found
       city/landmarks/chelsea-churches
@@ -266,9 +269,12 @@
       city/landmarks/mideast-lex2
       city/landmarks/lowereastdata
       city/landmarks/lowereastwest
+      city/landmarks/lowereastvillage
       city/landmarks/lowereast
       city/landmarks/lowereastphotos
       city/landmarks/lowereastown
+      city/landmarks/lowereastbank
+      city/landmarks/lowereastneon
       city/landmarks/lowereastchurch
       city/landmarks/lowereastnewdata
       city/landmarks/lowereastwestnew

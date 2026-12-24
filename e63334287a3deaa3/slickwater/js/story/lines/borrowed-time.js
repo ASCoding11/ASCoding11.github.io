@@ -341,10 +341,10 @@ odell phone: There's a soup stain, and then it's the end.
   > Hay una mancha de sopa, y ahí termina.
 
 == shut chat
-jonah: Both the bridges are shut. There's cones all over.
-  > Los dos puentes están cerrados. Hay conos por todos lados.
-odell phone: All of them are. Since Monday. For inspection.
-  > Están cerrados todos. Desde el lunes. Por inspección.
+jonah: The bridges are shut. There's cones all over.
+  > Los puentes están cerrados. Hay conos por todos lados.
+odell phone: All four of them. Since Monday. For inspection.
+  > Los cuatro. Desde el lunes. Por inspección.
 jonah: I can't see anybody inspecting.
   > No veo a nadie inspeccionando.
 odell phone: No. Nobody has.

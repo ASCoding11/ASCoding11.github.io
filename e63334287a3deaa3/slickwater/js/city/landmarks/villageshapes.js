@@ -20,6 +20,7 @@
     });
     for (var g = list.length - 1; g >= 0; g--) if (!list[g].length) list.splice(g, 1);
     far.forEach(function (G) { G.split = true; list.push(G); });   // (else a group's close work grows too heavy; at the end, so that the others keep their numbers)
+    if (V.faces && kind !== 'iron') V.faces(list, kind === 'rows');   // (villagesseen.js)
   };
   function wing(r, kind, w, n) {
     var y = w[0], S = w[2], N = w[3], st = w[4], P = w[1].slice(), m = P.length / 2, o;
