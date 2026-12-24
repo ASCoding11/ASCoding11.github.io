@@ -284,7 +284,7 @@
     Object.keys(K).forEach(function (n) {
       var f = K[n]; if (NOT[n] || typeof f !== 'function' || f.piece) return; var kind = FLAT[n] || (n === 'cornice' ? 5 : n === 'tube' ? 6 : n === 'sweep' ? 7 : 0);
       K[n] = function () {
-        if (this.inOne || !this.ones) return f.apply(this, arguments); var x = this.X.length, v = this.n, r = 0; if (kind === 6) r = 2 * (arguments[1] instanceof Array ? Math.max.apply(null, arguments[1]) : arguments[1]); if (kind === 7) r = wide(arguments[1]);
+        if (this.inOne || !this.ones) return f.apply(this, arguments); var x = this.X.length, v = this.n, r = 0; if (kind === 6) r = 2 * (arguments[1] instanceof Array ? Math.max.apply(null, arguments[1]) : arguments[1]); if (kind === 7) r = wide(arguments[1].call ? arguments[1](arguments[0][arguments[0].length >> 1]) : arguments[1]);
         this.inOne = 1; var out = f.apply(this, arguments); this.inOne = 0; if (this.X.length > x) this.ones.push([x, this.X.length, v, this.n, kind, r]); return out;
       }; K[n].piece = true;
     });

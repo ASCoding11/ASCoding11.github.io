@@ -1,6 +1,6 @@
 /*
- * Hunger Trials' Locker: outfits, backpacks, bows and victory moves (see ../lockerkit.js for who may see it, buying,
- * earning and the screen). Priced looks are in shop/catalog/hemlock.js, in the same order as DESC below.
+ * Hunger Trials' Locker: outfits, backpacks, bows and victory moves (see ../lockerkit.js for who may see it, buying
+ * and the screen). Priced looks are in shop/catalog/hemlock.js, in the same order as DESC below.
  *
  * LOOKS ONLY. The free Your look stays as it is, all of it free. An outfit goes over its clothes and leaves the rest to be
  * seen: face, marks, hair, beard, skin, build, a scarf or hood, and headwear too unless the outfit has a hat of its own
@@ -741,7 +741,10 @@
       'Rows of golden scales front and back, golden forearms and shins, and a red sash. Bareheaded, a red headband too.',
       'Rows of silver-white feathers over the shoulders and down the arms, and three plumes at the back of the head.',
       'A cloak in the colours of the northern lights, ribbon over ribbon, on white armour. A star at the clasp and a crown of ice.',
-      'A golden breastplate with a rising sun, a red cape edged in gold, layered shoulders and a crown of rays.'
+      'A golden breastplate with a rising sun, a red cape edged in gold, layered shoulders and a crown of rays.',
+      'A coat patched together from many others, no two patches side by side the same, and one forearm bandaged.',
+      'One arm in steel bands from the shoulder to the wrist, and a badge of crossed blades.',
+      'A coat dyed like a sunset, violet to gold and set with stars, a rayed sun on the back and a golden laurel.'
     ],
     pack: [
       'A sand-coloured pack with a red and cream striped blanket rolled on top.',
@@ -749,21 +752,26 @@
       'A square woven basket with a cloth over the top, tied down with red bands.',
       'A wooden carrying frame with a brass lantern in it and a blue bedroll on top. The lantern gives no light.',
       'A red marching drum with gold rims, laced in white, its two sticks crossed on the skin.',
-      'A violet travelling chest bound in gold, with a jewelled clasp and a rolled map on top.'
+      'A violet travelling chest bound in gold, with a jewelled clasp and a rolled map on top.',
+      'A round basket heaped with apples and two redcaps peeping out.',
+      'A blue pack hung with five pennants, with a gold compass and a rolled map.'
     ],
     bow: [
       'Honey-coloured peeled willow with darker rings along it, bound in orange.',
       'Three pink reeds bound side by side with yellow cord.',
       'Creamy birch flecked with dark bark, a blue grip and small blue horns either side of it.',
       'White at the grip and frosty violet at the tips, with a row of icicles along each limb.',
-      'Golden limbs with a hawk’s wing spread either side of a red grip and a hawk’s head at each tip.'
+      'Golden limbs with a hawk’s wing spread either side of a red grip and a hawk’s head at each tip.',
+      'Red lacquer with ten pale rings cut into it, five to a limb.',
+      'Violet to sea blue, wound with pink, with white feathers at a white grip.'
     ],
     victory: [
       'One arm swept wide, the other across the middle, a deep bow, and up again.',
       'Your weapon upright before your face, or a hand to your brow, held, then brought sharply down.',
       'Both arms rise slowly out and up and your head goes back.',
       'Your fist beats your chest three times, then your weapon goes up.',
-      'Your weapon draws one great circle and ends high overhead in both hands.'
+      'Your weapon draws one great circle and ends high overhead in both hands.',
+      'Down on bent knees, then your head goes back to call the whole forest.'
     ]
   };
   const say = {
@@ -771,29 +779,8 @@
     pack: 'Shows when you carry a backpack you found in the arena.', bow: 'Shows on any bow while you carry it.', victory: 'What you do when you are the last one standing.'
   };
 
-  // ------------------------------------------------------------------ earned looks: from what you do in matches
-  const n = name => kit ? kit.counter(name) : 0, earn = (slot, no, name, rarity, desc, how, of, at) => ({ slot, no, name, rarity, desc, how, of, at });
-  const EARNED = [
-    earn('outfit', 61, 'Old Campaigner', 'uncommon', 'A coat patched together from many others, no two patches side by side the same, and one forearm bandaged.', 'Finish 40 matches. Leaving early does not count.', 40, () => n('played')),
-    earn('outfit', 62, 'Unbroken', 'epic', 'One arm in steel bands from the shoulder to the wrist, and a badge of crossed blades.', 'Parry 100 swings.', 100, () => n('parries')),
-    earn('outfit', 63, 'Last Light', 'legendary', 'A coat dyed like a sunset, violet to gold and set with stars, a rayed sun on the back and a golden laurel.', 'Win 25 matches with six or more contenders.', 25, () => n('bigWins')),
-    earn('pack', 61, 'Forager’s Harvest', 'rare', 'A round basket heaped with apples and two redcaps peeping out.', 'Eat 80 things in matches.', 80, () => n('ate')),
-    earn('pack', 62, 'Long Road', 'epic', 'A blue pack hung with five pennants, with a gold compass and a rolled map.', 'Cover 60 kilometres in matches.', 60, () => Math.floor(n('metres') / 1000)),
-    earn('bow', 61, 'Tally Bow', 'epic', 'Red lacquer with ten pale rings cut into it, five to a limb.', 'Fell 60 contenders.', 60, () => n('felled')),
-    earn('bow', 62, 'Night’s End', 'legendary', 'Violet to sea blue, wound with pink, with white feathers at a white grip.', 'Win 8 matches with six or more contenders where you felled at least 4 of them.', 8, () => n('hardWins')),
-    earn('victory', 61, 'Howl', 'rare', 'Down on bent knees, then your head goes back to call the whole forest.', 'Win 5 matches with six or more contenders.', 5, () => n('bigWins'))
-  ];
-  // the match just over, for this player: once each, when they go out or win (match.js's own tally)
-  let told = null;
-  function tally(win) {
-    const m = M.mine, me = M.me; if (!m || !me || told === m || !kit) return; told = m;
-    const many = M.chars.length >= 6;
-    kit.count('played'); if (m.parries) kit.count('parries', m.parries); if (m.ate) kit.count('ate', m.ate); if (m.dist >= 1) kit.count('metres', Math.round(m.dist)); if (me.kills) kit.count('felled', me.kills);
-    if (win && many) { kit.count('bigWins'); if (me.kills >= 4) kit.count('hardWins'); }
-  }
   const endCard = () => document.querySelector('#end .card');
-  HK.on('died', () => tally(false));
-  HK.on('matchEnd', (w, mine) => { if (mine) { tally(true); kit.won(endCard()); } });
+  HK.on('matchEnd', (w, mine) => { if (mine) kit.won(endCard()); });
   HK.on('matchStart', () => kit.lost());
 
   let kit = null;
@@ -805,7 +792,7 @@
       { id: 'bow', key: 'b', label: 'Bows', plain: 'Plain bow', plainDesc: say.bow },
       { id: 'victory', key: 'v', label: 'Victory moves', plain: 'Weapon high', plainDesc: say.victory }
     ],
-    desc: DESC, earned: EARNED, THREE: () => THREE, stage,
+    desc: DESC, THREE: () => THREE, stage,
     button(open) {
       const look = document.getElementById('lookBox'); if (!look) return null;
       const row = document.createElement('div'), b = document.createElement('button');
@@ -818,7 +805,7 @@
     },
     es: ES()
   });
-  Locker.kit = kit; Locker.tally = tally;
+  Locker.kit = kit;
   Locker.parts = { O, PK, BOW, WINS, shell, Source, bowMesh, packUp, FAR };       // (for tests)
   HK.Locker = Locker;
 
@@ -869,15 +856,7 @@
       'A blue pack hung with five pennants, with a gold compass and a rolled map.': 'Una mochila azul con cinco banderines, una brújula dorada y un mapa enrollado.',
       'Red lacquer with ten pale rings cut into it, five to a limb.': 'Laca roja con diez anillos claros grabados, cinco en cada pala.',
       'Violet to sea blue, wound with pink, with white feathers at a white grip.': 'De violeta a azul mar, envuelto en rosa, con plumas blancas junto a una empuñadura blanca.',
-      'Down on bent knees, then your head goes back to call the whole forest.': 'Te agachas con las rodillas dobladas y luego echas la cabeza atrás para llamar a todo el bosque.',
-      'Finish 40 matches. Leaving early does not count.': 'Termina 40 partidas. Salir antes no cuenta.',
-      'Parry 100 swings.': 'Desvía 100 golpes.',
-      'Win 25 matches with six or more contenders.': 'Gana 25 partidas con seis contendientes o más.',
-      'Eat 80 things in matches.': 'Come 80 cosas en partidas.',
-      'Cover 60 kilometres in matches.': 'Recorre 60 kilómetros en partidas.',
-      'Fell 60 contenders.': 'Abate a 60 contendientes.',
-      'Win 8 matches with six or more contenders where you felled at least 4 of them.': 'Gana 8 partidas con seis contendientes o más en las que hayas abatido al menos a 4.',
-      'Win 5 matches with six or more contenders.': 'Gana 5 partidas con seis contendientes o más.'
+      'Down on bent knees, then your head goes back to call the whole forest.': 'Te agachas con las rodillas dobladas y luego echas la cabeza atrás para llamar a todo el bosque.'
     };
   }
 })();

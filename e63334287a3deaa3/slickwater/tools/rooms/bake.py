@@ -30,7 +30,10 @@ class Bake:
         B.scene(); B.light(); B.volume(); B.env(); B.mirrors(); print(f'  lit in {time.time() - t0:.0f} s', flush=True)
     # ------------------------------------------------ light map charts: whole numbers of texels, their middles on the face's edges
     def charts(B):
-        R, ts = B.R, B.q['ts']; L = []
+        ts = B.q['ts']
+        while B.lay(ts) > 2048: ts *= 1.05   # four of them stand on each other in one picture (js/rooms.js), and many graphics cards stop at 8192: a big room gets coarser light, not none
+    def lay(B, ts):
+        R, L = B.R, []
         for f in R.F:
             if f.out or f.two == 'mul': f.lm = None; continue
             w = np.linalg.norm(np.diff(f.P, axis=1), axis=-1).sum(1).max(); h = np.linalg.norm(np.diff(f.P, axis=0), axis=-1).sum(0).max(); s = f.ts or ts; area = w * h
@@ -46,7 +49,7 @@ class Bake:
         for f in L:   # shelves
             if x + f.lm[0] > W: x = 0; y += row; row = 0
             f.at = (x, y); x += f.lm[0]; row = max(row, f.lm[1])
-        B.W, B.H = W, max(4, (y + row + 3) // 4 * 4); B.LF = L
+        B.W, B.H = W, max(4, (y + row + 3) // 4 * 4); B.LF = L; return B.H
     def samples(B):
         P, N, T, idx = [], [], [], []; n = 0
         for f in B.LF:

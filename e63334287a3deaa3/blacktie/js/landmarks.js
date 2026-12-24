@@ -422,7 +422,7 @@
         var a = z0 + (z1 - z0) * Math.max(0, (j - off) / m), b = z0 + (z1 - z0) * Math.min(1, (j + 1 - off) / m), hs = RP.M.hash2(i * 1.7 + 3, j * 2.3), q = 0.76 + 0.24 * hs, wm = RP.M.hash2(j * 3.1 + 7, i * 1.3) - 0.5, h = B.bucket('dressed', (x0 + x1) / 2, (a + b) / 2, 'shell');
         var tint = base.clone(); tint.r *= q * (1 + wm * 0.07); tint.g *= q; tint.b *= q * (1 - wm * 0.1);
         [[a, m > 1 ? b - 0.016 : b, 1], [b - 0.016, b, 0.3]].forEach(function (p, w) {   // the block, and the joint after it
-          if (w && m < 2) return; var a = p[0], b = p[1], c = [0.5, 0.68, 1, 0.76].map(function (v) { return tint.clone().multiplyScalar(v * p[2]); }), u = hs * 1.3;
+          if (w && m < 2) return; var a = p[0], b = p[1], c = (B.lite ? [0.32, 0.52, 0.94, 0.5] : [0.5, 0.68, 1, 0.76]).map(function (v) { return tint.clone().multiplyScalar(v * p[2]); }), u = hs * 1.3;
           B.quad(h, V3(x, y - 0.02, a), V3(x, y - 0.02, b), V3(f, e, b), V3(f, e, a), [a / us + u, o, b / us + u, o, b / us + u, o + 0.07, a / us + u, o + 0.07], c[0], c[0], c[1], c[1]);
           B.quad(h, V3(f, e, a), V3(f, e, b), V3(n1, top, b), V3(n1, top, a), [a / us + u, o, b / us + u, o, b / us + u, o + 0.02, a / us + u, o + 0.02], c[2]);
           B.quad(h, V3(n1, top, b), V3(bk, top, b), V3(bk, top, a), V3(n1, top, a), [b / us + u, o, b / us + u, o + 0.18, a / us + u, o + 0.18, a / us + u, o], c[2], c[3], c[3], c[2]);

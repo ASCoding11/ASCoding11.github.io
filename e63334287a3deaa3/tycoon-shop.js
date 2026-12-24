@@ -71,7 +71,7 @@
       { id: 'auto', name: 'Auto-Collect', rbx: 299, ico: 'auto', desc: 'Money banks itself, finished planks fly to you from a few steps away, and every customer tips 60%.' },
       { id: 'speed', name: 'Faster Crews', rbx: 199, ico: 'speed', desc: 'Every helper and machine works 50% faster, and trees grow back 50% faster.' },
       { id: 'storage', name: 'Bigger Yards', rbx: 149, ico: 'box', desc: 'You, your helpers and every pile hold twice as much, and everything sells for 20% more.' },
-      { id: 'offline', name: 'Idle Pro', rbx: 199, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
+      { id: 'offline', name: 'Idle Pro', rbx: 399, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
       { id: 'tool', name: 'Golden Axe', rbx: 249, ico: 'axe', desc: 'You and your lumberjacks chop twice as hard, and every 4th tree falls golden: its logs sell for double.' }
     ],
     motherlode: [
@@ -79,15 +79,15 @@
       { id: 'auto', name: 'Auto-Run', rbx: 299, ico: 'auto', desc: 'Every shaft, the lift and the minecart run themselves, no managers needed. Nobody slacks off or stops for coffee, and every sale pays 60% more.' },
       { id: 'speed', name: 'Faster Crews', rbx: 199, ico: 'speed', desc: 'Miners, the lift and the minecart move 50% faster.' },
       { id: 'storage', name: 'Deep Bins', rbx: 149, ico: 'box', desc: 'Every shaft’s crate, the ore pile and the minecart hold twice as much, and every sale pays 20% more.' },
-      { id: 'offline', name: 'Idle Pro', rbx: 199, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
-      { id: 'lift', name: 'Express Lift', rbx: 249, ico: 'lift', desc: 'The lift carries twice as much, in a gold-trimmed cage, and every sale pays 20% more.' }
+      { id: 'offline', name: 'Idle Pro', rbx: 399, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
+      { id: 'lift', name: 'Express Lift', rbx: 149, ico: 'lift', desc: 'The lift carries twice as much, in a gold-trimmed cage, and every sale pays 20% more.' }
     ],
     gearhead: [
       { id: 'x2', name: '2x Profits', rbx: 449, ico: 'x2', desc: 'Every job and every sale pays double, for good.' },
       { id: 'auto', name: 'Auto-Collect', rbx: 299, ico: 'auto', desc: 'Pay goes straight into your cash, with no register to empty, and every job, sale and building pays 40% more.' },
       { id: 'speed', name: 'Turbo Crew', rbx: 199, ico: 'speed', desc: 'Your whole crew and the parts works run 50% faster, nobody slacks off as often, and every job, sale and building pays 40% more.' },
-      { id: 'vip', name: 'VIP', rbx: 375, ico: 'crown', desc: 'VIP customers with bigger jobs start to visit, you get a gold VIP tag, and every job, sale and building pays 20% more.' },
-      { id: 'offline', name: 'Idle Pro', rbx: 199, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
+      { id: 'vip', name: 'VIP', rbx: 199, ico: 'crown', desc: 'VIP customers with bigger jobs start to visit, you get a gold VIP tag, and every job, sale and building pays 20% more.' },
+      { id: 'offline', name: 'Idle Pro', rbx: 399, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
       { id: 'car', name: 'Founder’s Car', rbx: 499, ico: 'car', desc: 'An exclusive black-and-gold car of your own to drive. Never sold.' }
     ]
   };

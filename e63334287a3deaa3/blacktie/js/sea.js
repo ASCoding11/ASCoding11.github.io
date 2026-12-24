@@ -198,14 +198,14 @@
         '    vec3 coast = (uSun * 0.35 + uFill) * mix(vec3(0.20, 0.185, 0.15), vec3(0.085, 0.10, 0.05), smoothstep(14.0, 70.0, top)); refl = mix(refl, coast, hit * 0.85); }',
         '  #endif',
         // what comes back out of the water: the bottom through it (red goes first), and the blue of the water itself
-        '  vec3 lit = uSun * max(uSunDir.y, 0.0) + uFill;',
+        '  float sh = sunMap(vW, 1.0, uSunDir.y); vec3 lit = uSun * (max(uSunDir.y, 0.0) * sh) + uFill;',   // (cliffs, quays and houses lay their shade on it: sunmap.js)
         '  vec3 body = lit * (vec3(0.30, 0.285, 0.24) * exp(-vec3(0.62, 0.125, 0.10) * depth * 1.9) * smoothstep(0.0, 0.5, depth + 0.35) + vec3(0.004, 0.030, 0.056) * (1.0 - exp(-depth * 0.22)));',
         '  body += lit * vec3(0.004, 0.045, 0.045) * smoothstep(0.45, 0.95, crest) * (1.0 - smoothstep(40.0, 260.0, dist));',   // light through the crests
         '  vec3 col = mix(body, refl, fres);',
         // the sun: how many of the little slopes in this pixel face just the right way
         '  vec3 H = normalize(uSunDir + V); vec2 hs = -H.xz / max(H.y, 0.05) - sl; float s2 = spread * 0.5 + 0.0009;',
         '  float gl = exp(-0.5 * dot(hs, hs) / s2) / (6.2832 * s2) * (0.02 + 0.98 * pow(1.0 - max(dot(H, V), 0.0), 5.0)) / (4.0 * pow(max(H.y, 0.2), 4.0) * max(V.y, 0.06));',
-        '  col += uSun * min(gl * 0.55, 9.0);',
+        '  col += uSun * (sh * min(gl * 0.55, 9.0));',
         // foam: a ragged edge that comes and goes with the swell, and a second, thinner line behind it
         '  float reach = 0.55 + 0.4 * sin(uTime * 0.9 + dot(p, vec2(0.21, 0.13)));',
         '  if (depth < 2.2) { float f1 = texture2D(tWave, p * 0.31 + uTime * 0.02).a, f2 = texture2D(tWave, p.yx * 0.83 - uTime * 0.03).a, lace = smoothstep(0.36, 0.62, f1 * 0.55 + f2 * 0.45);',
@@ -257,7 +257,7 @@
         '  float mot = fract(sin(dot(floor(e * 4.0), vec2(12.99, 78.23))) * 43758.5); vec3 tile = mix(vec3(0.30, 0.46, 0.47), vec3(0.40, 0.57, 0.56), mot * (1.0 - smoothstep(0.3, 1.2, max(fw.x, fw.y)))) * (1.0 - 0.25 * line);',
         '  float ca = texture2D(tWave, h.xz * 0.16 + sl * 3.0 + uTime * 0.013).a * texture2D(tWave, h.zx * 0.13 - uTime * 0.011).a; ca = smoothstep(0.16, 0.42, ca) * 1.5;',
         '  float gone = t + D * 0.6; vec3 thru = exp(-vec3(1.15, 0.20, 0.17) * gone);',
-        '  vec3 body = tile * thru * (uSun * max(uSunDir.y, 0.0) * (0.35 + ca) + uFill * 0.75) + vec3(0.010, 0.055, 0.060) * (uFill + uSun * 0.2) * gone;',
+        '  float sh = sunMap(vW, 1.0, uSunDir.y); vec3 body = tile * thru * (uSun * (sh * max(uSunDir.y, 0.0) * (0.35 + ca)) + uFill * 0.75) + vec3(0.010, 0.055, 0.060) * (uFill + uSun * (0.2 * sh)) * gone;',
         '  if (uLit > 0.02) { float l = 0.0; for (int i = 0; i < 6; i++) { vec2 s = vec2(i < 3 ? -1.0 : 1.0, (float(i - (i / 3) * 3) - 1.0) * 0.66) * uP.zw; float dd = length(vec3(h.xz - s, (h.y + 0.35) * 2.0)); l += 1.0 / (0.12 + dd * dd * 0.55); }',
         '    body += tile * vec3(0.16, 0.95, 1.0) * thru * l * (0.75 + 0.35 * ca) * 0.75 * uLit; }',
         // the mirror
@@ -272,7 +272,7 @@
         '      vec2 wn = vec2(abs(fract(u / 4.4 + 0.5) - 0.5) * 4.4, up > 3.6 ? up - 5.2 : up - 1.6); vec3 cl = w * (uSun * max(dot(nn, uSunDir), 0.0) + uFill * 0.7);',
         '      if (abs(wn.y) < 0.8 && wn.x < 0.95) cl = wn.x < 0.46 ? mix(vec3(0.03, 0.04, 0.045) * uFill, vec3(1.5, 0.86, 0.36), uLit * 0.8) : vec3(0.10, 0.23, 0.18) * uFill; refl = cl; } }',
         '  float fres = 0.02 + 0.98 * pow(1.0 - max(dot(N, V), 0.0), 5.0); vec3 col = mix(body, refl, fres);',
-        '  vec3 H = normalize(uSunDir + V); vec2 hv = -H.xz / max(H.y, 0.05) - sl * 1.6; col += uSun * min(exp(-dot(hv, hv) / 0.0009) * 30.0, 6.0) * (0.02 + 0.98 * pow(1.0 - max(dot(H, V), 0.0), 5.0));',
+        '  vec3 H = normalize(uSunDir + V); vec2 hv = -H.xz / max(H.y, 0.05) - sl * 1.6; col += uSun * (sh * min(exp(-dot(hv, hv) / 0.0009) * 30.0, 6.0)) * (0.02 + 0.98 * pow(1.0 - max(dot(H, V), 0.0), 5.0));',
         '  gl_FragColor = vec4(col, mix(0.86, 1.0, fres));',
         '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', '  #include <fog_fragment>',
         '}'

@@ -4,7 +4,7 @@
  * bones in small textures), and all of them must be gone again by the next start. A passer-by or a car's colour not seen before
  * does bring something that everybody of that kind shares from then on, and who turns up is left to luck: so the counts may grow
  * at first, but they have to come to rest, five starts in a row without a new high. (With anything left behind they never do.)
- * low, high: the quality; worn, worn2: the same with the Locker's earned looks on. Q=1 prints every count.
+ * low, high: the quality; worn, worn2: the same with looks from the Locker on. Q=1 prints every count.
  */
 const { ok, page, run } = require('./lib');
 const starts = (q, ids, worn) => async b => {

@@ -219,16 +219,16 @@
     opts = opts || {};
     var L = Math.hypot(x1 - x0, z1 - z0), rise = y1 - y0, n = Math.max(1, Math.round(Math.abs(rise) / (opts.riser || 0.17))), yaw = Math.atan2(x1 - x0, z1 - z0);
     var cc = C(opts.col || '#cfc6b6'), cd = C(opts.col2 || opts.col || '#c6bcab'), up = rise >= 0, hw = width / 2;
-    var c = Math.cos(yaw), s = Math.sin(yaw), run = L / n, h = B.bucket(opts.mat || 'stone', (x0 + x1) / 2, (z0 + z1) / 2, opts.cls || 'detail'), dk = new T.Color();
+    var c = Math.cos(yaw), s = Math.sin(yaw), run = L / n, h = B.bucket(opts.mat || 'stone', (x0 + x1) / 2, (z0 + z1) / 2, opts.cls || 'detail'), dk = new T.Color(), lt = new T.Color(), bk = new T.Color(), E = B.lite ? [0.42, 0.78, 0.6] : [0.8, 1, 1];   // (the corners are darker on Low, which has no contact shading)
     function P(lx, y, lz) { return V3(x0 + lx * c + lz * s, y, z0 - lx * s + lz * c); }
     K.FLIGHTS.push({ x: x0, z: z0, y: y0, rise: rise, n: n, run: run, hw: hw, L: L, c: c, s: s });
     // each step is a tread and the riser on its downhill side (the sides are hidden by the ground or the stair's body)
     for (var i = 0; i < n; i++) {
       var za = run * i, zb = run * (i + 1), yy = y0 + rise * (up ? i + 1 : i) / n, col = i % 2 ? cc : cd, lo = yy - Math.abs(rise) / n - 0.02;
-      B.quad(h, P(-hw, yy, za), P(-hw, yy, zb), P(hw, yy, zb), P(hw, yy, za), [0, za / 1.2, 0, zb / 1.2, width / 1.2, zb / 1.2, width / 1.2, za / 1.2], col);
-      dk.copy(col).multiplyScalar(0.8);
-      if (up) B.quad(h, P(hw, lo, za), P(-hw, lo, za), P(-hw, yy, za), P(hw, yy, za), [0, 0, width / 1.2, 0, width / 1.2, 0.15, 0, 0.15], dk, dk, col, col);
-      else B.quad(h, P(-hw, lo, zb), P(hw, lo, zb), P(hw, yy, zb), P(-hw, yy, zb), [0, 0, width / 1.2, 0, width / 1.2, 0.15, 0, 0.15], dk, dk, col, col);
+      B.quad(h, P(-hw, yy, za), P(-hw, yy, zb), P(hw, yy, zb), P(hw, yy, za), [0, za / 1.2, 0, zb / 1.2, width / 1.2, zb / 1.2, width / 1.2, za / 1.2], up ? col : bk.copy(col).multiplyScalar(E[2]), up ? bk.copy(col).multiplyScalar(E[2]) : col, up ? bk : col, up ? col : bk);
+      dk.copy(col).multiplyScalar(E[0]); lt.copy(col).multiplyScalar(E[1]);
+      if (up) B.quad(h, P(hw, lo, za), P(-hw, lo, za), P(-hw, yy, za), P(hw, yy, za), [0, 0, width / 1.2, 0, width / 1.2, 0.15, 0, 0.15], dk, dk, lt, lt);
+      else B.quad(h, P(-hw, lo, zb), P(hw, lo, zb), P(hw, yy, zb), P(-hw, yy, zb), [0, 0, width / 1.2, 0, width / 1.2, 0.15, 0, 0.15], dk, dk, lt, lt);
     }
   };
   // Steps laid on a lane are walked on by way of the land under them. Where a square was levelled across the end of the lane

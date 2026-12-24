@@ -59,4 +59,29 @@
   RP.sys.add('islands', { order: 15, frame: function () {
     var c = RP.R.camera.position, d = Math.hypot(c.x - 2238, c.z + 310); if (!wood && d < 2200 && RP.Pool.farMesh) { trees(); wood = true; } else if (wood && d > 2500) { RP.Pool.drop('memorial'); RP.Pool.farDrop('memorial'); wood = false; }
   } });
+
+  // ------------------------------------------------------------------ the merry-go-round in its glass house on Brooklyn's shore, beside the bridge (the house 2011, the carousel 1922): place, size and height are the City's
+  S('cgFrame', { kind: 0, tex: 'stucco', wall: '#e2e5e4', rough: 0.4, grit: 0.2 }); S('cgRed', { kind: 0, tex: 'stucco', wall: '#8c2a24', rough: 0.6, grit: 0.2 }); S('cgTop', { kind: 0, tex: 'stucco', wall: '#c9b27a', rough: 0.6, grit: 0.2 }); S('cgWood', { kind: 0, tex: 'stucco', wall: '#7a4a2c', rough: 0.6, grit: 0.3 }); S('cgLight', { kind: 4, tex: 'stucco', wall: '#ffd48a', sp: '#e8cf9a', glow: 3.4, grit: 0 });
+  // the brick warehouses behind it (1869 to 1885), long rows of arched windows with iron shutters, a glass storey of our time on the roof, and the roofless tobacco store beside them (outlines and heights: the City's; the fronts simplified)
+  S('emBrick', { kind: 5, bay: 3.9, fh: 4.6, w: 1.6, h: 2.7, sill: 1, n: 1, dep: 0.45, px: 2, py: 2, tex: 'brick', wall: '#6b4436', mu: '#33302c', sp: '#4a3028', bl: 0.05, e: 1, rough: 0.9 }); S('emBrickP', { kind: 0 }, 'emBrick'); S('emDoor', { bay: 4.4, fh: 5, w: 2.7, h: 3.9, sill: 0.1, bl: 0, lit: 2 }, 'emBrick');
+  S('emGlass', { kind: 1, bay: 2.6, fh: 4.6, w: 2.45, h: 4, sill: 0.3, n: 1, dep: 0.1, px: 1, py: 1, tex: 'stucco', wall: '#4d5255', mu: '#3a3e40', bl: 0.1, e: 0.2, rough: 0.5 });
+  L.add('riverStores', { x: 2460.3, z: 5532.8, near: 150, local: true, high: 28, cut: [[2460.3, 5532.8, 3], [2379.8, 5567.3, 3]], shell: function (k) {
+    var O = [2405.7, 5522.8, 2472.4, 5489.9, 2523.1, 5464.8, 2540.6, 5500.2, 2517.1, 5511.8, 2518.3, 5514.4, 2511.5, 5517.8, 2518.3, 5531.7, 2433, 5573.9, 2434.1, 5576.2, 2425.3, 5580.5, 2396.2, 5525.2, 2404.8, 5521], M = [2409.4, 5527.7, 2443.5, 5510.9, 2450.9, 5525.9, 2483, 5511.4, 2474.2, 5493.6, 2517.1, 5472.4, 2531.4, 5501.2, 2504, 5514.8, 2508.4, 5523.7, 2487.9, 5533.8, 2490.7, 5539.5, 2430.1, 5569.5], G = [2429, 5538.1, 2483, 5511.4, 2501.4, 5509.6, 2508.4, 5523.7, 2438.9, 5558], N = [2336.3, 5557.8, 2386.5, 5532.8, 2413.5, 5583.8, 2385.3, 5597.7];
+    k.prism(O, 0, 5, 'emDoor', { fl: 1 }); k.prism(O, 5, 14.4, 'emBrick', { fl: 2 }); k.cap(O, 14.4, 'gravel'); k.cornice(O, 14, [[0, 0], [0.25, 0.2], [0.35, 0.6], [0, 0.9], [-0.4, 0.9], [-0.4, 0.4]], 'emBrickP'); k.prism(M, 14.4, 18.8, 'emBrick', { fl: 1 }); k.cap(M, 18.8, 'gravel'); k.cornice(M, 18.4, [[0, 0], [0.25, 0.2], [0.35, 0.6], [0, 0.9], [-0.4, 0.9], [-0.4, 0.4]], 'emBrickP'); k.prism(G, 18.8, 23.9, 'emGlass', { fl: 1, top: 'gravel' });
+    k.prism(N, 0, 9, 'emDoor', { fl: 2 }); k.cap(N, 8.6, 'gravel'); k.cornice(N, 8.6, [[0, 0], [0.2, 0.2], [0.2, 0.8], [-0.4, 0.8], [-0.4, 0]], 'emBrickP');
+  }, detail: function () { } });
+  L.add('carouselHouse', { x: 2376.2, z: 5471.9, near: 260, local: true, high: 9, cut: [[2376.2, 5471.9, 3]],
+    shell: function (k) {
+      var H = 10.8, i, a; k.at(2376.2, 5471.9, 0.507); k.box(0, 0, 25, 25, -0.4, 0.35, 'granite', { plain: true, top: 'granite' });
+      k.flood = ['#ffe0a8', 0.9, 1.3, 0, 8]; k.box(0, 0, 2 * H + 0.6, 2 * H + 0.6, 7.7, 8.3, 'cgFrame', { plain: true, top: 'cgFrame', under: true }); [-1, 1].forEach(function (u) { [-1, 1].forEach(function (v) { k.box(u * H, v * H, 0.5, 0.5, 0.35, 7.7, 'cgFrame', { plain: true }); k.box(u * H, v * 3.6, 0.35, 0.35, 0.35, 7.7, 'cgFrame', { plain: true }); k.box(v * 3.6, u * H, 0.35, 0.35, 0.35, 7.7, 'cgFrame', { plain: true }); }); });
+      k.lathe(0, 0, [[0, 6.9], [7.4, 5.6], [7.6, 5.5], [7.6, 4.4], [7.2, 4.3]].reverse(), 16, 'cgTop', { flat: true }); k.lathe(0, 0, [[7.66, 4.5], [7.66, 4.72]], 16, 'cgLight'); k.lathe(0, 0, [[7.66, 5.3], [7.66, 5.5]], 16, 'cgLight'); k.lathe(0, 0, [[2.1, 0.6], [2.1, 4.6]], 12, 'cgRed'); k.lathe(0, 0, [[7.5, 0.35], [7.5, 0.75], [0, 0.76]], 16, 'cgWood');
+      for (i = 0; i < 16; i++) { a = i * PI / 8; k.tube([[Math.sin(a) * 6.6, 0.75, Math.cos(a) * 6.6], [Math.sin(a) * 6.6, 4.4, Math.cos(a) * 6.6]], 0.05, 3, 'gold'); } k.flood = null; k.at();
+      k.solid(2376.2, 5471.9, H + 0.3, H + 0.3, -0.4, 8.3, 0.507);
+    },
+    detail: function (k) {
+      k.at(2376.2, 5471.9, 0.507); k.flood = ['#ffe0a8', 0.9, 1.3, 0, 8]; [-1, 1].forEach(function (u) { for (var i = -5; i < 6; i++) { k.box(u * 10.8, i * 1.8, 0.08, 0.08, 0.35, 7.7, 'cgFrame', { plain: true }); k.box(i * 1.8, u * 10.8, 0.08, 0.08, 0.35, 7.7, 'cgFrame', { plain: true }); } });
+      for (var r = 0; r < 3; r++) for (var i = 0; i < 16 - r * 2; i++) { var n = 16 - r * 2, a = i / n * PI * 2 + r * 0.15, R = 6.6 - r * 1.35, y = 1.5 + 0.4 * Math.sin(i * 2.4 + r), c = i % 3 === 0 ? 'cgFrame' : i % 3 === 1 ? 'cgWood' : 'cgTop', p = function (t, h, o) { var b = a + t / R; return [Math.sin(b) * (R + (o || 0)), y + h, Math.cos(b) * (R + (o || 0))]; };   // the horses: body, neck and head, legs, tail
+        k.tube([p(-0.55, 0.05), p(-0.2, 0.08), p(0.35, 0.08), p(0.55, 0.12)], [0.16, 0.24, 0.23, 0.12], 6, c); k.tube([p(0.45, 0.15), p(0.72, 0.6), p(0.98, 0.5)], [0.16, 0.11, 0.07], 5, c); k.tube([p(-0.6, 0.1), p(-0.85, -0.3)], [0.07, 0.03], 3, 'cgRed'); [[0.4, 0.8], [-0.45, -0.75]].forEach(function (l) { [-0.1, 0.1].forEach(function (o) { k.tube([p(l[0], -0.05, o), p(l[1], -0.35, o), p(l[1] - 0.12, -0.7, o)], [0.07, 0.045, 0.04], 3, c); }); }); k.box(p(0, 0)[0], p(0, 0)[2], 0.34, 0.34, y + 0.22, y + 0.34, 'cgRed', { plain: true, under: true }); if (r) k.tube([[p(0, 0)[0], 0.75, p(0, 0)[2]], [p(0, 0)[0], 4.4, p(0, 0)[2]]], 0.04, 3, 'gold'); }
+      k.flood = null; k.at();
+    } });
 })();
