@@ -54,7 +54,8 @@ for q in R['E']:
     L.append(sg.LineString([a[:2], *(a[:2] + np.cumsum(np.array(q[18]).reshape(-1, 2) / 10, axis=0) if q[18] else []), b[:2]])); LK.append(key(R['names'][q[2]]))
 if not WEST: L.append(sg.LineString([(1399.8, 4699), (1405.5, 4722), (1413.5, 4737), (1426, 4737), (1440, 4738.3), (1452, 4745), (1463, 4749)])); WEST or LK.append('doyers')      # paved over: no road any more, but its houses still look at it
 RT = shapely.STRtree(L)
-B = [q for q in (bld(-630, 2110, 800) if WEST else bld(1850, 4400, 1250)) if AREA.contains(sg.Point(q[1]))]
+OVER = [(-736.5, 2369.5)]      # no houses but footbridges over a street (this one is part of Chelsea Market, chelsea-west.js)
+B = [q for q in (bld(-630, 2110, 800) if WEST else bld(1850, 4400, 1250)) if AREA.contains(sg.Point(q[1])) and not any(np.hypot(q[1][0] - x, q[1][1] - z) < 2 for x, z in OVER)]
 U = [shapely.union_all([sg.Polygon(p).buffer(.06) for y, p in q[4] if len(p) > 2]).buffer(-.05) if q[4] else sg.Polygon() for q in B]; T = shapely.STRtree(U)
 big = lambda g: max(getattr(g, 'geoms', [g]), key=lambda p: p.area)
 def street(m, n, w):
