@@ -159,7 +159,7 @@
 
   // ------------------------------------------------------------------ people
   function pick(kind, x, z) {
-    var L = (RP.Chars.KINDS[kind || 'guest'] || []).filter(function (n) { return SHAPE[n]; }), best = null, b = 1e9; if (!L.length) return null;
+    var L = (RP.Chars.KINDS[kind || 'guest'] || []).filter(function (n) { return SHAPE[n]; }), best = null, b = 1e9, mix = RP.Peds && RP.Peds.mix, wear = RP.Peds && RP.Peds.WEAR; if (!L.length) return null; if (kind !== 'doorman' && mix && wear) { var fit = L.filter(function (n) { var w = mix[wear[n]]; return w == null || w > 0.25; }); if (fit.length > 5) L = fit; }   // (work clothes at the hours and in the places for them: js/peds.js, S)
     // the body used least, and least near here: nobody meets their own double
     L.forEach(function (n) { var s = Math.random() * 0.5 + (count[n] || 0) * (RP.Chars.BODIES[n].job ? 9 : 2) + (RP.Chars.BODIES[n].job && kind !== 'doorman' ? 1 : 0);      // (one at work for four others)
       C.list.forEach(function (h) { if (h.body === n) { var d = Math.hypot(h.pos.x - x, h.pos.z - z); if (d < 70) s += (70 - d) / 7; } }); if (s < b) { b = s; best = n; } }); return best;
