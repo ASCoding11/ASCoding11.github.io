@@ -155,6 +155,13 @@
   street({ id: 'theatre 45', on: 'W 45 St', near: [-180, -14], sd: 1, dir: 1, how: 'line', n: function (h) { return show(h) * 24; } });
   street({ id: 'theatre 44', on: 'W 44 St', near: [-180, 66], sd: 1, dir: 1, how: 'line', n: function (h) { return show(h) * 20; } });
   street({ id: 'stage door', on: 'W 45 St', near: [-215, -14], sd: -1, dir: 1, how: 'knots', step: 3, pose: ['film', 'talk', 'listen'], n: function (h) { return out(h) * 18; } });
+  // before the doors one can go in at: in twos who talk, and one who waits for somebody. P: [x, z, which way the two stand from each other, or for one the way they look, true for one]; the door itself stays free
+  function door(id, P, n) {
+    var L = []; P.forEach(function (q) { if (q[3]) { L.push({ x: q[0], z: q[1], yaw: q[2], pose: 'text' }); return; } [1, -1].forEach(function (k) { L.push({ x: q[0] + Math.sin(q[2]) * 0.47 * k, z: q[1] + Math.cos(q[2]) * 0.47 * k, yaw: q[2] + (k > 0 ? PI : 0), pose: k > 0 ? 'talk' : 'listen' }); }); });
+    add({ id: id, x: P[0][0], z: P[0][1], low: true, n: function (h, r) { return Math.min(L.length, wet() ? Math.round(n(h, r) * 0.4) : n(h, r)); }, at: function (i) { var p = L[i]; return p && !W.blocked(p.x, W.ground(p.x, p.z, 1.6).y + 0.3, p.z, 0.25, 1.2) ? p : null; } });
+  }
+  door('monarch', [[-201.2, 66.4, 1.3], [-209.4, 66.2, 0.4], [-212.6, 65.2, 0.2, true], [-198.3, 65.6, 1.9], [-215.4, 66.6, 1.1]], function (h) { return show(h) * 9 || out(h) * 7; });   // (js/rooms/monarch.js, 44th Street)
+  door('cellar', [[-5, 2793.6, 0.2], [-5.4, 2796.4, 1.7, true], [-4.9, 2784.6, 0.5], [-5, 2799, 2.6]], function (h, r) { return mid(h, 19.5, 22) ? 7 : mid(h, 22, 24) || mid(h, 0, r ? 3 : 1.5) ? 3 : 0; });   // (js/rooms/cellar.js, Seventh Avenue South)
   // dealers in stones settle it on the sidewalk, and on the phone
   street({ id: 'jewels', on: 'W 47 St', near: [540, -173], sd: 1, dir: 1, how: 'knots', body: SUIT.slice(0, 6), pose: ['talk', 'listen', 'phone'], n: function (h, r) { return mid(h, 10, 17.5) ? (r ? 4 : 15) : 0; } });
   street({ id: 'jewels too', on: 'W 47 St', near: [540, -173], sd: -1, dir: 1, how: 'knots', body: SUIT.slice(0, 6), pose: ['phone', 'talk', 'listen'], n: function (h, r) { return mid(h, 10, 17.5) ? (r ? 2 : 10) : 0; } });
