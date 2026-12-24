@@ -193,3 +193,17 @@ Tenth round, after the City's rebuilt houses had been put half a metre further e
 - 450 East 52nd Street: two floors of rough stone, a pointed door, trefoils and tracery as [Daytonian in Manhattan](https://daytoninmanhattan.blogspot.com/2020/05/) describes them; beige brick from the aerial photographs of 2019 to 2022. The size and place of each window are ours.
 - 322 East 57th Street: a pale stone front, rooms two floors high, windows of 54 panes, after descriptions in listings of the house. How the big and the small windows share the front is ours.
 - The park with the falls on East 51st Street: steps, trellis of rusty steel, side terrace with domes after [The Cultural Landscape Foundation](https://www.tclf.org/), its designers' page and the Project for Public Spaces. Trees hide it in every aerial photograph, so where each piece stands is a guess; the terraces are level here, the real ones step up and down.
+
+## Seventeenth round: photograph beside picture, from the same spot (December 2026)
+
+Looked at on Wikimedia Commons, one at a time, for facts only (colour, glass or stone, the rhythm of piers and windows, what the street floor is). No picture is in the repo and
+nothing was traced; each file's author and licence are on its own page there.
+
+- Park Avenue: "New York City - Flickr - tinto (5).jpg" and "Park Av May 2022 01.jpg" (Racquet and Tennis Club: its front was drawn anew after them), "399 Park Avenue (55282695042).jpg", "53rd St Lex Av td 01 - 399 Park Avenue.jpg", "345 Park Avenue (55283843769).jpg", "270 Park Avenue - Entrance on Park Avenue (55283843584).jpg", "270 Park Av 2024 Sept jeh.jpg", "277parkave.jpg", "Edifício seagram (15729246123).jpg", "Lever House 390 Park Avenue.jpg", "Lever House Nov 2025 03.jpg", "500 Park Avenue - Full (55282695182).jpg", "500 Park Avenue Apr 2021 03.jpg", "57th St Park Av td 02 - 460 Park Avenue.jpg", "I Ritz Tower, New York City, NY, USA (3).jpg", and the pictures in the categories Park Avenue Plaza, Park Avenue Tower and Trump Park Avenue
+- Lexington Avenue: "GCT Graybar 2.jpg" (the station's entrance), "425 Lexington Avenue.jpg", "At New York, USA 2017 179.jpg" (150 East 42nd), "2003-03-15-Citicorp-Center.jpg", "610 Lexington (cropped).jpg", "53rd St Lex Av td 02.jpg", "57th St Lex Av td 08.jpg"
+- Madison and Third Avenue: "56th St Madison Av td (2018-08-16) 03 - 550 Madison Avenue.jpg", "E 57 St Nov 2021 01.jpg", "48th St 3rd Av td 07.jpg" and "13", "49th St 3rd Av td 05.jpg", "50th St 3rd Av td 14.jpg", "52nd St 3rd Av td 03.jpg" and "06", "07", "Lipstick Building (1).JPG"
+- First Avenue: "Beekman Panhellenic Tower May 2021 05.jpg", "1st Avenue and E48 Street, New York.jpg"
+- Side streets: "At New York, USA 2017 156.jpg", "At New York, USA 2017 157.jpg" and "India UN Mission 235 E43 jeh.jpg" (India's mission, 235 East 43rd: wall, opening, dots, doors, tower; the painting in its porch is an artist's work and isn't copied, ours is plain waves in the flag's colours), "138 East 50th Street 001.jpg" to "005", "The Brevard (245 East 54th Street) from 2nd Av and 55th Str, 2024-05-20", "The Bristol (300 East 56th Street) from 55th St and 2nd Av, May 20 2024"
+
+The bridge's beginning at Second Avenue (lanes, wedge of pavers, the trolleys' house) and the tennis bubble were measured in the States' aerial photographs (New York 2015 to 2022, New Jersey
+2023 and 2025). The house of the trolleys, its size, colour and roof, and the words on the green sign are ours: no photograph from the street was found.

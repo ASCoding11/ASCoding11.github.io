@@ -144,7 +144,8 @@
         'void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vec3 p = w.xyz; float h = 0.0;',
         '  for (int i = 0; i < 4; i++) { vec4 q = WV[i]; float k = 6.2831 / q.z, c = sqrt(9.8 / k); h += q.w * sin(k * dot(normalize(q.xy), p.xz) - c * k * uTime * 0.25); }',
         '  h *= uSwell * (1.0 - smoothstep(150.0, 400.0, length(p.xz - cameraPosition.xz))); w.y += h; vW = w.xyz; vH = h;',   // (the grid is too coarse for it further out)
-        '  vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;', '#include <fog_vertex>', '}'].join('\n'),
+        // (a corner exactly beside the eye is divided by nothing, and its triangle lay over the whole street: such corners go a thousandth of their distance behind the eye, where nobody sees them)
+        '  vec4 mvPosition = viewMatrix * w; float beside = 0.001 * length(mvPosition.xyz); if (abs(mvPosition.z) < beside) mvPosition.z = beside; gl_Position = projectionMatrix * mvPosition;', '#include <fog_vertex>', '}'].join('\n'),
       fragmentShader: [
         RP.Sky.GLSL, 'uniform float uRain; uniform float uUnder; uniform float uTime; uniform sampler2D tLand; uniform sampler2D tWave; uniform sampler2D tWake; uniform vec4 uWake; varying vec3 vW; varying float vH;', '#include <fog_pars_fragment>', RP.CityLight.MIRROR,
         'float net(vec2 p){ vec2 i = floor(p), f = p - i; float a = 8.0, b = 8.0; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { vec2 g = vec2(float(x), float(y)), c = mod(i + g, 289.0), d = g + fract(sin(vec2(dot(c, vec2(12.71, 31.17)), dot(c, vec2(26.95, 18.33)))) * 4375.85) - f; float l = dot(d, d); if (l < a) { b = a; a = l; } else if (l < b) b = l; } return sqrt(b) - sqrt(a); }',
@@ -201,7 +202,7 @@
     S.mesh.geometry = near(cam.position.x, cam.position.z) ? fine : flat;
   }
   S.update = function (t, cam) {
-    if (!S.mesh) return; pick(cam); S.mat.uniforms.uTime.value = S.t = t; if (!RP._noDraw) wakes(); var st = S.step; S.mesh.position.set(Math.round(cam.position.x / st) * st + 0.4137, RP.City.SEA, Math.round(cam.position.z / st) * st + 0.3719);   // (off the round numbers: a row of corners exactly beside the eye, looking due north, was clipped wrong and lay over the street)
+    if (!S.mesh) return; pick(cam); S.mat.uniforms.uTime.value = S.t = t; if (!RP._noDraw) wakes(); var st = S.step; S.mesh.position.set(Math.round(cam.position.x / st) * st, RP.City.SEA, Math.round(cam.position.z / st) * st);
   };
   RP.sys.add('water', { order: 12, load: mask, init: S.build, clear: S.calm, frame: function () { S.update(RP.G.time + (RP.G.running ? 0 : performance.now() / 1000 % 3600), R.camera); } });
 })();

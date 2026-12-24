@@ -442,3 +442,12 @@ body.touch #touch :is(#tAim,#tFire,#tUse){transition:opacity .35s} body.touch.cr
 #tel .jm{list-style:none;margin:14px 0 10px;padding:0;display:grid;gap:10px} #tel .jm li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font:500 15px/1.38 var(--f);color:var(--dim)} #tel .jm b{color:var(--chalk);font-weight:600} #tel .jm .on{color:var(--chalk)} #tel .jm .medal{width:20px;height:20px;margin-top:1px} #tel .lr+.art,#tel .lr+.pic{margin-top:12px} #tel .pic+.say,#tel .say+.art{margin-top:10px}
 @media (max-height:520px){ #tel .pic:has(+.say){width:auto;height:138px;margin-left:0} }
 #pObj:empty{display:none}
+@media (orientation:landscape) and (max-height:520px){ body.touch:is([data-sub=l],[data-sub=xl]):has(#subs div) #radioTag{opacity:0!important} }   /* big subtitles reach over the radio line */
+@media (orientation:portrait){ body.touch:has(#subs div) #place{top:calc(var(--t) + 268px)} }   /* clear of three lines of talk */
+
+/* the big map: one kind of place alone. Under the search on a wide screen; on a phone a row that slides, over the map */
+#mapTop>#mapShow{display:flex;flex-wrap:wrap;gap:8px;flex:none} #mapShow button{display:flex;align-items:center;gap:7px;min-height:38px;padding:0 13px 0 10px;border:0;border-radius:3px;background:rgba(238,240,236,.1);color:#eef0ec;font:500 15px/1 var(--f)} #mapShow svg{width:19px;height:19px;stroke-width:2;color:#ffd9ae}
+@media (hover:hover){ #mapShow button:hover{background:rgba(238,240,236,.18)} }
+ #mapShow button[aria-pressed=true]{background:var(--lamp);color:#1a1006} #mapShow button[aria-pressed=true] svg{color:#1a1006}
+#mapList .pl.own i{background:#18222c;color:#ffd9ae;box-shadow:inset 0 0 0 1.5px rgba(255,217,174,.45)}
+@media (max-width:760px),(max-height:480px){ #mapTop>#mapShow{position:absolute;left:0;right:0;top:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px var(--r) 8px var(--l)} #mapShow button{flex:none;min-height:44px;background:rgba(15,22,29,.92)} #map.finding #mapShow{display:none} }

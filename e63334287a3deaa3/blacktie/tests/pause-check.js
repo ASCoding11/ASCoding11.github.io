@@ -1,26 +1,71 @@
 /*
  * Agent 00X's first graphics and its pause menu: `node e63334287a3deaa3/blacktie/tests/pause-check.js [part]`.
- *   start   nothing chosen: Low on ChromeOS, a phone or a weak machine, Medium elsewhere; a choice always wins; Settings
- *           shows what is in use
+ *   start   nothing chosen: Low on ChromeOS, a phone, a weak machine or one with no graphics card, Medium elsewhere; a
+ *           choice always wins; Settings shows what is in use
+ *   slow    made-up frame times: Medium the game picked goes to Low once, at the next start, retry or title, with the run,
+ *           armour and attachments kept; a fast computer, one long pause and a chosen Medium stay as they are
  *   ask     Restart mission and Quit ask first, Esc and Go back do nothing; the checkpoint is still there after a no
  *   look    four sizes, both languages, with and without a checkpoint and with the question up: nothing over anything
  * SHOTS=<folder> keeps pictures.
  */
 const { ok, page, run } = require('./lib');
 const UA = { cros: 'Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' };
+// what the browser says about itself (the checks run on a software renderer, so an ordinary computer has to be named)
+const CARD = 'ANGLE (Intel, Intel(R) HD Graphics 520 Direct3D11 vs_5_0 ps_5_0, D3D11)';
+const machine = o => {
+  const put = (k, v) => Object.defineProperty(Navigator.prototype, k, { configurable: true, get: () => v }); put('deviceMemory', o.mem); put('hardwareConcurrency', o.cores); put('userAgentData', o.plat ? { platform: o.plat } : undefined); if (o.ua) put('userAgent', o.ua);
+  for (const C of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) { const get = C.prototype.getParameter; C.prototype.getParameter = function (n) { return n === 37446 ? o.card : get.apply(this, arguments); }; }
+  if (o.saved && !localStorage.getItem('blacktie:settings')) localStorage.setItem('blacktie:settings', JSON.stringify({ quality: o.saved }));
+  if (o.lang) localStorage.setItem('lang:v1', o.lang); localStorage.setItem('autores:' + location.pathname, String(o.res || 1));
+};
 run({
   async start(b) {
     const at = async (what, want, o) => {
-      const p = await page(b, { q: 'none', touch: o.touch, init: o => {
-        const put = (k, v) => Object.defineProperty(Navigator.prototype, k, { configurable: true, get: () => v }); put('deviceMemory', o.mem); put('hardwareConcurrency', o.cores); put('userAgentData', o.plat ? { platform: o.plat } : undefined); if (o.ua) put('userAgent', o.ua);
-        if (o.saved && !localStorage.getItem('blacktie:settings')) localStorage.setItem('blacktie:settings', JSON.stringify({ quality: o.saved }));
-      }, arg: o });
+      const p = await page(b, { q: 'none', touch: o.touch, init: machine, arg: Object.assign({ card: CARD }, o) });
       const r = await p.evaluate(() => { document.getElementById('btnSettings').click(); return { on: RP.R.qname, shown: document.getElementById('sQ').value, kept: RP.settings.quality }; }); await p.context().close();
       console.log(what, JSON.stringify(r)); ok(r.on === want && r.shown === want, what + ': ' + want + ', and Settings says so', r); ok((r.kept || null) === (o.saved || null), what + ': nothing chosen for the player is saved as a choice', r);
     };
     await at('a Chromebook', 'low', { ua: UA.cros, mem: 8, cores: 8 }); await at('ChromeOS by its platform', 'low', { plat: 'Chrome OS', mem: 8, cores: 8 }); await at('4 GB', 'low', { mem: 4, cores: 8 }); await at('two cores', 'low', { mem: 8, cores: 2 });
     await at('an ordinary computer', 'medium', { mem: 8, cores: 4 }); await at('one that says nothing', 'medium', {}); await at('a phone', 'low', { touch: true, mem: 8, cores: 8 });
+    await at('a computer with no graphics card', 'low', { mem: 8, cores: 8, card: 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)' }); await at('one drawn by llvmpipe', 'low', { mem: 8, cores: 8, card: 'llvmpipe (LLVM 15.0.7, 256 bits)' }); await at('one that hides its card', 'low', { mem: 8, cores: 8, card: '' }); await at('no graphics card, set to Medium', 'medium', { card: '', saved: 'medium' });
     await at('a Chromebook set to High', 'high', { ua: UA.cros, saved: 'high' }); await at('a fast one set to Low', 'low', { mem: 8, cores: 16, saved: 'low' });
+  },
+  async slow(b) {
+    const open = o => page(b, { q: 'none', init: machine, arg: Object.assign({ card: CARD, mem: 8, cores: 4, res: 0.5 }, o) });
+    const kit = () => { window.said = []; RP.on('sub', t => said.push(t)); window.feed = (ms, n) => { let k = 0; for (let i = 0; i < n; i++) { RP.watch(ms); if (RP.settings.autoLow) k++; } return k; }; window.now = () => [RP.R.qname, RP.settings.autoLow, RP.settings.quality, said.filter(t => /^The game is slow/.test(t)).length]; RP._noDraw = true; };
+    const js = JSON.stringify, near = [];
+    // what must not move it
+    const tries = { 'a fast computer': [[16, 3000]], 'just quick enough': [[23, 3000]], 'one long pause': [[16, 400], [9000, 1], [16, 400], [4000, 1], [16, 400]], 'seven long frames': [[16, 400], [400, 7], [16, 400], [400, 7], [16, 400]], 'five slow seconds': [[16, 400], [40, 125], [16, 2000]], 'a slow start': [[900, 4], [16, 900]] };
+    for (const k in tries) near.push([k, tries[k]]);
+    let p = await open(); await p.evaluate(kit);
+    for (const [k, f] of near) { const r = await p.evaluate(f => { __RP__.start('villa'); __RP__.step(1); RP.R.watch(16, false); f.forEach(a => feed(a[0], a[1])); return now(); }, f); ok(js(r) === js(['medium', false, null, 0]), k + ' stays on Medium', r); }
+    // not in a menu, however slow
+    let r = await p.evaluate(() => { RP.emit('wantPause'); feed(400, 60); const a = now(); document.getElementById('pQuit').click(); document.getElementById('pYes').click(); feed(400, 60); return [a, now()]; }); ok(r.every(x => js(x) === js(['medium', false, null, 0])), 'nothing is judged in the pause menu or on the title', r); await p.context().close();
+    // the resolution still has room to go down
+    p = await open({ res: 0.8 }); await p.evaluate(kit); r = await p.evaluate(() => { __RP__.start('villa'); __RP__.step(1); feed(40, 600); return now(); }); ok(js(r) === js(['medium', false, null, 0]), 'slow, but the resolution can still go down: stays', r); await p.context().close();
+    // chosen by the player
+    p = await open({ saved: 'medium' }); await p.evaluate(kit); r = await p.evaluate(() => { __RP__.start('villa'); __RP__.step(1); feed(60, 600); feed(700, 40); return now(); }); ok(js(r) === js(['medium', false, 'medium', 0]), 'a chosen Medium stays', r); await p.context().close();
+    // too slow: said once, nothing changes until the retry, and then the run goes on from its checkpoint
+    const again = async (p, act) => { await Promise.all([p.waitForNavigation({ timeout: 120000 }), p.evaluate(act)]); await p.waitForFunction('window.__ready', null, { timeout: 120000 }); await p.evaluate(kit); };
+    for (const [what, f] of [['under 40 a second for six seconds', [40, 400]], ['eight frames over a quarter of a second', [700, 16]]]) {
+      p = await open(); await p.evaluate(kit);
+      r = await p.evaluate(f => { const t = __RP__, G = RP.G; t.start('villa'); t.step(1); G.time = 80; G.player.armour = 90; for (const w in G.player.inv) if (RP.Weapons.DEFS[w].mag) G.player.inv[w].mods = { muzzle: 'silencer' }; G.player.pos.set(-171, 20.4, 8); t.step(4); feed(f[0], f[1]); feed(f[0], f[1]); t.step(30); RP.Run.falls = { at: 'villa:1', n: 2 };
+        return { now: now(), cp: RP.Run.cp, on: G.running && !G.paused, kit: JSON.stringify(RP.Run.cpKit) }; }, f);
+      ok(js(r.now) === js(['medium', true, null, 1]) && r.on && r.cp === 1, what + ': said once, and the mission goes on as it was', r);
+      await again(p, () => { RP.emit('wantPause'); document.getElementById('pRestart').click(); });
+      const q = await p.evaluate(() => { const $ = id => document.getElementById(id), a = { now: now(), note: !$('swapNote').hidden, go: !$('btnGoOn').hidden && document.activeElement.id }; $('btnGoOn').click(); const P = RP.G.player; __RP__.step(2); a.at = [RP.G.mission.id, RP.G.mission.step, Math.round(RP.G.time), Math.hypot(P.pos.x + 171, P.pos.z - 8) < 2, P.armour, RP.Run.falls.n]; a.kit = JSON.stringify(RP.Run.cpKit); feed(400, 100); a.then = now(); return a; });
+      ok(js(q.now) === js(['low', true, null, 0]) && q.note && q.go === 'btnGoOn', what + ': the retry comes up on Low, says so, with Continue in hand', q); ok(js(q.at) === js(['villa', 1, 80, true, 90, 2]) && q.kit === r.kit, what + ': the checkpoint, the time, armour, attachments and falls are all there', [q.at, q.kit, r.kit]); ok(js(q.then) === js(['low', true, null, 0]), 'and nothing more happens', q.then);
+      if (f[0] === 40) {   // the way back: Medium chosen in Settings, and never overruled again
+        await again(p, () => { const $ = id => document.getElementById(id), s = $('sQ'); RP.emit('wantPause'); $('pSettings').click(); s.value = 'medium'; s.dispatchEvent(new Event('change', { bubbles: true })); $('setBack').click(); });
+        r = await p.evaluate(() => { const n = !document.getElementById('swapNote').hidden; document.getElementById('btnGoOn').click(); __RP__.step(1); feed(60, 600); return [now(), n]; }); ok(js(r) === js([['medium', true, 'medium', 0], false]), 'Medium chosen in Settings stays from then on', r);
+      }
+      await p.context().close();
+    }
+    // chosen before the change came: Medium picked again in Settings keeps it, and the title is the other natural stop
+    p = await open(); await p.evaluate(kit); r = await p.evaluate(() => { const $ = id => document.getElementById(id), s = $('sQ'); __RP__.start('villa'); __RP__.step(1); feed(700, 16); RP.emit('wantPause'); $('pSettings').click(); const shown = s.value; s.value = 'medium'; s.dispatchEvent(new Event('change', { bubbles: true })); $('setBack').click(); $('pRestart').click(); return [shown, now().slice(0, 3), RP.G.running]; }); ok(js(r) === js(['low', ['medium', true, 'medium'], true]), 'Settings shows Low is coming, and Medium chosen there stops it', r); await p.context().close();
+    p = await open({ lang: 'es' }); await p.evaluate(kit); await p.evaluate(() => { __RP__.start('villa'); __RP__.step(1); feed(700, 16); }); await again(p, () => { RP.emit('wantPause'); document.getElementById('pQuit').click(); document.getElementById('pYes').click(); });
+    r = await p.evaluate(() => [now()[0], document.getElementById('swapNote').textContent, document.getElementById('btnGoOn').hidden]); ok(r[0] === 'low' && /^Los gráficos ahora/.test(r[1]) && r[2], 'quitting to the title: Low, said in Spanish, with no run to go on with', r); await p.reload(); await p.waitForFunction('window.__ready', null, { timeout: 120000 }); ok(await p.evaluate(() => document.getElementById('swapNote').hidden && RP.R.qname === 'low'), 'said once, and still Low next time');
+    await p.context().close();
   },
   async ask(b) {
     const p = await page(b), r = await p.evaluate(() => {

@@ -7,11 +7,11 @@
   var L = RP.Landmarks, S = L.style, E = L.E, V = RP.Villages, O = RP.East, P0 = { plain: true }, PU = { plain: true, under: true };
   O.towers({
     ep41e22: 'l #8a745c W | Iron 5 | beaux', ep39e25: 'k #8f8573 WS | Grey 4.6 | noshops', ep37e307: 'k buff DSD | Rust 4.2 | crown=.8 belt=1 f=6', epLexington281: 'k lime DSD | Rust 4.6 | crown=.8 belt=1 noshops',
-    epX381: 'l brown V | Show 5.4 | beaux', epFirst613: 'k conc S | Grey 4 | blank noshops', ep35e159: 'k white S | Lime 3.4 | crown=.4 noshops', ep35e248: 'k buff S | Rust 4 | crown=.5 noshops',
+    epX381: 'l brown V | Show 5.4 | beaux', epFirst613: 'k conc S | Grey 4 | blank noshops', ep35e248: 'k buff S | Rust 4 | crown=.5 noshops',
     ep34e51: 'k white S | Rust 4 | crown=.8 belt=1', epSecond621: 'k rust D | Rust 4 | crown=.6', epFirst593: 'k stonebrown DSD | Rust 3.7 | crown=.8 f=4', ep33e325: 'k buff P | Lime 4 | blank noshops',
     ep33e162: 'k red DSD | Rust 4 | crown=.8 belt=1', ep30e208: 'k red DSD | Lime 4 | crown=.8 belt=1 noshops f=4', ep30e10: 'o conc | Grey 4 | f=8', epThird423: 'k rust DSD | Lime 4.2 | crown=.8 belt=1',
     ep29e133: 'k tan P | Lime 4 | blank noshops', ep29e201: 'k tan S | Lime 3 | crown=.4 noshops', ep29e430: 'g #8fa3ab #b8c4c8 #cfe4ee | Glass 5 | office f=4', ep27e234: 'k tan P | Lime 4 | blank noshops',
-    ep27e138: 'k buff SDS | Rust 4.6 | crown=.8 belt=1', ep26e215: 'k red S | Lime 4 | crown=.8 belt=1 f=5', ep26e223: 'k lime S | Lime 4.6 | crown=.6 noshops f=2', epFirst421: 'k brown S | Lime 4 | crown=.4 noshops f=2',
+    ep26e215: 'k red S | Lime 4 | crown=.8 belt=1 f=5', ep26e223: 'k lime S | Lime 4.6 | crown=.6 noshops f=2', epFirst421: 'k brown S | Lime 4 | crown=.4 noshops f=2',
     epSecond411: 'k white WS | Gran 4.2 |', ep23e127: 'k #b9ae98 P | Glass 4 | blank noshops', ep23e158: 'k red SDS | Lime 4 | crown=.8 belt=1 f=4', epFirst375: 'k stonebrown DSD | Lime 4 | crown=.8 belt=1',
     epSecond373: 'k rust DSD | Rust 4.6 | crown=.8 belt=1 noshops', ep21e217: 'k ash WS | Black 4 | noshops', ep19e241: 'o conc | Grey 3.4 | f=4', epThird167: 'l buff W | Show 5.4 | round',
     ep16e130: 'k red DSD | Lime 4 | crown=.8 belt=1 noshops', ep15e115: 'k #8a745c D | Lime 4.4 | belt=1 noshops', epIrving17: 'k red DS | Rust 5 | crown=.8 belt=1 noshops', epSecond236: 'k lime DSD | Rust 4.6 | crown=.8 belt=1 noshops',

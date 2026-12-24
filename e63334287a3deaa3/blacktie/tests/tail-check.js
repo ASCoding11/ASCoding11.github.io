@@ -2,8 +2,11 @@
  * Agent 00X, mission 4, Forty Paces (js/tail.js): `node e63334287a3deaa3/blacktie/tests/tail-check.js [part]`.
  *   case, door   somebody at the controls (tail-bot.js) plays it from the start to each of its two endings. TRIES=10 for more, FPS=30 for a slower machine
  *   careless     one who runs at him, one who stands still, one who walks away, and one who loses him and picks up the trail: each ends, with a reason
- *   beats        the seven things between the arch and the cathedral (tailbeats.js): every one done wrong, and it is still won by both ends; each costs what it
+ *   beats        the seven things between the arch and the cathedral (tailbeats.js): each done wrong by itself, and it is still won; each costs what it
  *                should; their clocks agree at 60, 30 and 15 frames a second; a checkpoint keeps them
+ *   missed       a choice left open by losing him still counts once he is found again
+ *   wary         mistakes add up: two and then right wins, three loses and says why in both languages, a retry comes back at one and can be won from every
+ *                checkpoint, and somebody who is always wrong never finishes, however often they try; one slip is paid for once; four on Easy; by the clock
  *   rate         the meter, the time out of sight and the listening come to the same numbers at 60, 30 and 15 frames a second
  *   who          the courier is told from the others by shape alone; a wrong pick says why and costs only the goal
  *   keep         what a checkpoint, a retry and a reload remember; a damaged or older one still loads
@@ -18,7 +21,7 @@ const { ok, page, run } = require('./lib'), fs = require('fs'), path = require('
 const BOT = fs.readFileSync(path.join(__dirname, 'tail-bot.js'), 'utf8'), SRC = fs.readFileSync(path.join(__dirname, '../js/tail.js'), 'utf8');
 const TRIES = +process.env.TRIES || 1, FPS = +process.env.FPS || 60, SHOTS = process.env.SHOTS;
 const open = async (b, o) => { const p = await page(b, o); await p.evaluate(BOT); await p.evaluate(() => { RP._noDraw = true; const t = __RP__; t.start('tail'); t.step(2); const a = RP.Cam.yaw; t.look(50, 0); t.step(1); BOT.k = (a - RP.Cam.yaw) / 50; }); return p; };
-const play = (p, o) => p.evaluate(o => BOT.run(o), o), short = r => JSON.stringify({ won: r.won, end: r.end, time: r.time, noticed: r.n, lost: r.lost, steps: r.step.map(s => s[0] + '@' + s[1]).join(' '), notes: r.notes, beats: Object.entries(r.beats || {}).map(([k, w]) => k + ' ' + w.from + '-' + w.to + ':' + w.v).join(', '), result: r.result.slice(0, 160) });
+const play = (p, o) => p.evaluate(o => BOT.run(o), o), short = r => JSON.stringify({ won: r.won, end: r.end, time: r.time, noticed: r.n, lost: r.lost, mistakes: [r.w, r.most], steps: r.step.map(s => s[0] + '@' + s[1]).join(' '), notes: r.notes, beats: Object.entries(r.beats || {}).map(([k, w]) => k + ' ' + w.from + '-' + w.to + ':' + w.v).join(', '), result: r.result.slice(0, 160) });
 // (a try can go wrong, as a person's can: the mission forgives, so it is won from its last checkpoint)
 const ending = end => async b => {
   const p = await open(b); let won = 0, first = 0;
@@ -39,10 +42,9 @@ run({
   },
   async beats(b) {
     const p = await open(b), ids = await p.evaluate(() => RP.TailBeats.IDS);
-    for (const end of ['case', 'door']) {   // wrong at every one of them
-      let r = await play(p, { end, mode: 'clumsy', fps: FPS }), more = 0; const wrong = new Set(), add = () => Object.entries(r.beats).forEach(([k, w]) => { if (w.v === -1) wrong.add(k); }); add(); console.log('clumsy', end, short(r));
-      while (!r.won && more < 4) { more++; await p.evaluate(() => document.getElementById('resRetry').click()); r = await play(p, { end, mode: 'clumsy', fps: FPS, cont: true }); add(); console.log('  again', short(r)); }
-      ok(r.won && r.end === end, 'every one wrong, and still won: ' + end + ' (' + more + ' retries)', r.result); ok(ids.every(k => wrong.has(k)), end + ': and every one of them was wrong', [...wrong]);
+    for (const id of ids) {   // any one of them wrong, and the rest right: one mistake, and it is won
+      const r = await play(p, { end: 'case', wrong: [id], fps: 30 }); console.log('wrong at', id, short(r)); ok(r.beats[id] && r.beats[id].v === -1 && r.beats[id].up === 1, id + ' can go wrong, and counts', [r.beats, r.most]); ok(r.won, 'and it is still won', r.result);
+      if (id === 'hail') ok(r.beats.walk && r.beats.walk.v === 1, 'a caller ignored still leaves time for the walkers', r.beats);
     }
     const r = await p.evaluate(() => {
       const t = __RP__, G = RP.G, M = RP.M, TB = RP.TailBeats, AT = RP.Tail.AT, out = {};
@@ -73,6 +75,60 @@ run({
     for (const k of Object.keys(r[60])) for (const f of [30, 15]) ok(Math.abs(r[f][k][0] - r[60][k][0]) <= 0.17 + r[60][k][0] * 0.02 && r[f][k][1] === r[60][k][1] && Math.abs(r[f][k][2] - r[60][k][2]) < 0.02, k + ' at ' + f + ' as at 60', [r[60][k], r[f][k]]);
     const q = r[60]; ok(q.paper[1] === -1 && q.shade[1] === -1 && q.passed[1] === 1 && q.hail[1] === -1, 'left alone they go wrong, and people hide you', q); ok(r.goal[1] === 2 && r.goal[2] === 0 && r.goal[3] === 'Which one is ours?', 'a new step leaves the goal in hand on the screen', r.goal); ok(r.bump === 0, 'what it cost is said for a moment only', r.bump); ok(r.mark, 'no marker is left once it is over'); ok(q.beside[1] === 1 && q.other[1] === -1, 'on the terrace only the two who are walking will do', [q.beside, q.other]); ok(q.hail[2] > 0.2 && q.hail[2] <= 0.9 && q.shade[2] > 0.1 && q.taken[2] > 0.2 && q.taken[2] <= 0.9, 'a wrong one costs suspicion, never all of it', q);
     ok(r.kept.slice(0, 6).join() === '1,-1,-1,,true,true', 'a checkpoint keeps how they went', r.kept); ok(r.list[0] === true && r.ask[0] && r.ask[1] === false, 'with his list nobody has to be asked', [r.list, r.ask]); ok(r.odd.every(Boolean), 'a damaged one is passed over', r.odd);
+  },
+  // losing him in the middle of a choice does not get you out of it
+  async missed(b) {
+    const p = await open(b);
+    for (const id of ['paper', 'twin', 'shade', 'door', 'cut', 'hail', 'walk']) {
+      const r = await p.evaluate(id => { let hit = 0, end = null; RP.Run.cp = 0; RP.Run.cpPos = null; RP.Run.cpS = null; __RP__.start('tail');
+        const r = BOT.run({ fps: 30, wrong: [id], max: 420, at: (S, tl) => { if (!hit && tl.bt[id] === 0 && S < 4 && !tl.cold) { hit = 1; RP.Tail.chill(RP.G.mission); } if (S === 4 && !end) end = tl.bt[id]; } }); return { hit, end, most: r.most, lost: r.lost }; }, id);
+      console.log('missed', id, JSON.stringify(r)); ok(r.hit && r.end === -1 && r.most >= 1 && r.lost === 1, id + ': he is lost while it is asked, found again, and it still counts as a mistake', r);
+    }
+  },
+  async wary(b) {
+    const p = await open(b), retry = () => p.evaluate(() => document.getElementById('resRetry').click()), said = [/He knows he is followed/i, /third mistake/];
+    let r = await play(p, { end: 'door', wrong: ['paper', 'twin'], fps: FPS }); console.log('two wrong', short(r)); ok(r.won && r.most === 2 && r.w === 0, 'two wrong in a row, then right: won, and paid back', [r.won, r.most, r.w]);
+    // three wrong at the first go; the retry has one in hand, and is given time
+    r = await play(p, { mode: 'clumsy', fps: FPS }); console.log('three wrong', short(r)); ok(r.over && !r.won && r.w === 3 && said.every(q => q.test(r.result)), 'three wrong: over, and it says why', r.result);
+    await retry(); const back = await p.evaluate(() => { const m = RP.G.mission, w = m.tl.w; __RP__.step(600); return [m.step, RP.Run.cp, w, !!m.losing, !!RP.G.over]; }); ok(back[0] >= 1 && back[1] >= 1 && back[2] === 1 && !back[3] && !back[4], 'a retry: from the last checkpoint, one mistake in hand, and no loss waiting', back);
+    // every checkpoint as it is really reached, but with two mistakes in hand
+    r = await p.evaluate(() => { const C = window.CPS = []; let last = -1; RP.Run.cp = 0; const r = BOT.run({ fps: 30, end: 'case', at: S => { if (S !== last) { last = S; if (S > 0) C.push(JSON.parse(JSON.stringify({ cp: RP.Run.cp, pos: RP.Run.cpPos, yaw: RP.Run.cpYaw, s: RP.Run.cpS }))); } } }); return [r.won, C.map(c => [c.cp, c.s.own.w])]; }); ok(r[0] && r[1].length === 5, 'five checkpoints', r);
+    const from = (k, w) => p.evaluate(([k, w]) => { const c = JSON.parse(JSON.stringify(window.CPS[k])); c.s.own.w = w; RP.Run.cp = c.cp; RP.Run.cpPos = new THREE.Vector3(c.pos.x, c.pos.y, c.pos.z); RP.Run.cpYaw = c.yaw; RP.Run.cpS = c.s; __RP__.start('tail', c.cp); return RP.G.mission.tl.w; }, [k, w]);
+    for (let k = 0; k < 5; k++) {
+      const w = await from(k, 2); r = await play(p, { end: k % 2 ? 'door' : 'case', fps: 30, cont: true }); console.log('checkpoint', k + 1, 'right', short(r)); ok(w === 1 && r.won, 'checkpoint ' + (k + 1) + ' reached with two: back with one, and won', [w, r.won, r.result]);
+      if (k > 2) continue;   // (no choices left after that)
+      await from(k, 0); r = await play(p, { fps: 30, cont: true, mode: 'clumsy' }); console.log('checkpoint', k + 1, 'wrong', short(r)); ok(!r.won && r.w === 3 && said.every(q => q.test(r.result)), 'checkpoint ' + (k + 1) + ': three wrong loses', r.result);
+      await retry(); const q = await p.evaluate(() => { const m = RP.G.mission, w = m.tl.w; __RP__.step(600); return [w, !!m.losing]; }); ok(q[0] === 1 && !q[1], 'checkpoint ' + (k + 1) + ': and back with one', q);
+    }
+    // always wrong, as often as they like
+    for (const [diff, end] of [['normal', 'case'], ['normal', 'door'], ['easy', 'door']]) {
+      await p.evaluate(d => { RP.settings.difficulty = d; RP.Run.cp = 0; RP.Run.cpPos = null; RP.Run.cpS = null; }, diff); r = await play(p, { end, fps: 30, mode: 'clumsy' }); const log = [[r.at, r.w, r.n, r.time]]; let far = r.at;
+      if (diff === 'easy') ok(r.w === 4 && /fourth mistake/.test(r.result), 'on Easy it is the fourth', [r.w, r.result]);
+      for (let n = 0; n < 8 && !r.won; n++) { await retry(); r = await play(p, { end, fps: 30, mode: 'clumsy', cont: true }); log.push([r.at, r.w, r.n, r.time]); far = Math.max(far, r.at); }
+      console.log('always wrong', diff, end, JSON.stringify(log)); ok(!r.won && far < 4, diff + ': always wrong never gets to the meeting', log);
+    }
+    await p.evaluate(() => { RP.settings.difficulty = 'normal'; RP.Run.cp = 0; RP.Run.cpPos = null; RP.Run.cpS = null; });
+    // one slip is paid for once; and all of it by the clock
+    r = await p.evaluate(() => {
+      const t = __RP__, G = RP.G, M = RP.M, TB = RP.TailBeats, AT = RP.Tail.AT, out = {}, at = (e, x, z) => { e.pos.set(x, RP.W.ground(x, z, RP.W.terrainH(x, z) + 1.4).y, z); };
+      const set = (id, i, him, me, w) => { RP.Run.cp = 0; RP.Run.cpPos = null; RP.Run.cpS = null; Math.random = M.rng(5); t.move(0, 0); t.start('tail', 3); const m = G.mission, tl = m.tl; TB.IDS.forEach(k => { tl.bt[k] = k === id ? 0 : 1; }); tl.w = w; tl.bN = 0; tl.bT = 0; tl.saw = 0; tl.told0 = false; tl.safe = 0; G.player.graceT = 0; tl.him.i = i; tl.him.mode = 'walk'; tl.him.brain = () => at(tl.him, him[0], him[1]); at(tl.him, him[0], him[1]); at(G.player, me[0], me[1]); m.looks.forEach(g => { g.brain = () => { g.spy = 0; }; g.spy = 0; }); return m; };
+      let m = set('cut', AT.lane + 1, [26, -53], [12, -52], 0); m.looks[3].brain = () => { m.looks[3].spy = 1; }; for (let i = 0; i < 900 && m.tl.bt.cut === 0; i++) t.step(1); t.step(120); out.garden = [m.tl.bt.cut, m.tl.w, m.tl.n, m.unseen, m.tl.him.mode];
+      out.back = [[-5, -58], [20, -62]].map(h => { const m = set('twin', AT.stall + 1, h, [-2, -31], 1); at(m.tl.twin, -23, -40); m.tl.twin.off = true; m.tl.twin.brain = () => {}; for (let i = 0; i < 42 * 60 && m.tl.bt.twin === 0; i++) { m.tl.out = 0; m.tl.him.mode = 'wait'; t.step(1); } return [m.tl.bt.twin, m.tl.w]; });
+      m = set('twin', AT.stall + 1, [4, -37], [2, -20], 0); { const c = m.tl.twin, a = [c.pos.x, c.pos.z]; for (let i = 0; i < 20 * 60; i++) { m.tl.out = 0; m.tl.him.mode = 'walk'; m.tl.bT = 1; t.step(1); } out.goes = [Math.round(a[0]), Math.round(c.pos.x), Math.round(c.pos.z)]; at(G.player, -13, -39.6); t.step(5); out.after = [m.tl.bt.twin, m.tl.w]; }
+      // the two walkers stand near him: going up to them costs nothing, the same steps with nobody to join do
+      out.join = [0, 1].map(v => { const m = set('walk', AT.terrace, [46, -43], [38, -39], 2), h = m.tl.him, q = G.civilians.filter(e => e.talk && Math.hypot(e.pos.x - 44, e.pos.z + 39.6) < 2); m.tl.pair = q; m.tl.bt.walk = v; m.tl.strolling = true; h.yaw = Math.PI / 2; let top = 0; for (let i = 0; i < 90; i++) { h.mode = 'wait'; m.tl.bT = 1; m.tl.out = 0; G.player.pos.x = 38 + i / 40; G.player.speed = 1.5; t.step(1); G.player.speed = 1.5; if (m.tl.line === 'Too close behind him') top++; } return top; });
+      m = set('door', AT.stair + 2, [-6, -82], [-6.5, -74], 0); m.tl.him.brain = () => { at(m.tl.him, -6, -82); m.tl.him.yaw = 0; }; for (let i = 0; i < 900 && m.tl.bt.door === 0; i++) t.step(1); t.step(120); out.stair = [m.tl.bt.door, m.tl.w, m.tl.n];
+      m = set('door', AT.stair + 2, [5, -90], [-4, -50], 0); RP.emit('shot', G.player, 'corsa'); const n = m.tl.n; m.tl.saw = 1; m.tl.him.i = AT.back + 1; m.tl.him.mode = 'walk'; m.tl.safe = 1e9; t.step(5); out.shot = [m.tl.bt.door, m.tl.w, n, m.tl.n];
+      // a mistake that fills the meter, in full view: no notice on top of it for five seconds
+      const fair = fps => { const m = set('hail', AT.crest, [31, -47], [31, -53], 0); m.tl.crier = G.civilians.find(c => c.talk); m.tl.him.brain = () => { at(m.tl.him, 31, -47); m.tl.him.yaw = Math.PI; }; m.tl.safe = 1e9; for (let i = 0; i < 30 * fps && m.tl.bt.hail === 0; i++) t.step(1, 1 / fps); m.tl.safe = 0; m.tl.meter = 0.9; const a = m.tl.w; t.step(Math.round(4.5 * fps), 1 / fps); return [a, m.tl.n]; };
+      // how near you may walk behind him: eight metres is all right, until he is wary
+      const near = (fps, w) => { const m = set(null, AT.lane, [18, -62.6], [10, -62.6], w); m.tl.gap = -99; m.tl.him.brain = () => { at(m.tl.him, G.player.pos.x + 8, -62.6); m.tl.him.yaw = Math.PI / 2; }; RP.Cam.yaw = Math.PI / 2; G.player.yaw = Math.PI / 2; t.move(0, 0.8); let near = 0, said = ''; for (let i = 0; i < 2 * fps; i++) { t.step(1, 1 / fps); if (/Too close/.test(m.tl.line)) said = m.tl.line; } t.move(0, 0); return [+m.tl.meter.toFixed(3), said]; };
+      const words = fps => { const m = set('hail', AT.crest, [44, -43], [31, -53], 1); m.tl.crier = G.civilians.find(c => c.talk); m.tl.safe = 1e9; let s = 0, first = 0; const seen = []; for (let i = 0; i < 24 * fps; i++) { t.step(1, 1 / fps); m.tl.out = 0; m.tl.gap = 0; if (m.tl.him.mode === 'stop' && i % (4 * fps) === 0) m.tl.him.mode = 'walk'; const l = m.tl.line; if (seen[seen.length - 1] !== l) seen.push(l); if (/^Mistake/.test(l)) s += 1 / fps; } const e = document.querySelectorAll('#tail em b'); return [seen.slice(-3), +s.toFixed(2), [...e].map(b => b.className).join(), getComputedStyle(document.querySelector('#tail em')).display]; };
+      for (const f of [60, 30, 15]) out[f] = { fair: fair(f), calm: near(f, 0), wary: near(f, 2), words: words(f) }; return out;
+    });
+    console.log('wary', JSON.stringify(r)); ok(r.garden[0] === -1 && r.garden[1] === 1 && r.garden[2] === 0 && !r.garden[3], 'seen in the garden: a mistake, and not a notice too', r.garden); ok(r.back[0][0] === 1 && r.back[0][1] === 0 && r.back[1][0] === 2 && r.back[1][1] === 1, 'hanging back at the stall is no mistake: right with him in sight, nothing without', r.back); ok(r.join[0] === 0 && r.join[1] > 0, 'going up to the walkers he stands beside is not walking up behind him', r.join); ok(r.goes[1] < -15 && r.after.join() === '-1,1', 'the stand-in walks off to the west, and going after him is the mistake', [r.goes, r.after]); ok(r.stair.join() === '-1,1,0', 'seen on the stair: the same', r.stair); ok(r.shot[1] === 0 && r.shot[2] === 2 && r.shot[3] === 2, 'a shot is two notices, and no mistake', r.shot);
+    for (const f of [60, 30, 15]) { const q = r[f]; ok(q.fair.join() === '1,0', f + ': no notice straight after a mistake', q.fair); ok(q.calm[0] === 0 && q.wary[0] > 0.02 && /Too close/.test(q.wary[1]) && Math.abs(q.wary[0] - r[60].wary[0]) < 0.03, f + ': eight metres is too near once he is wary', [q.calm, q.wary]); ok(/Everybody/.test(q.words[0][0]) && /^Mistake 2 of 3/.test(q.words[0][1]) && /He is wary/.test(q.words[0][2]) && Math.abs(q.words[1] - r[60].words[1]) < 0.15 && q.words[2] === 'x,x,,no' && q.words[3] === 'flex', f + ': said, and shown as crosses', q.words); }
+    const s = await open(b, { init: `localStorage.setItem('lang:v1','es')` }); r = await play(s, { mode: 'clumsy', fps: 30 }); await s.waitForTimeout(800); r.result = await s.evaluate(() => document.getElementById('results').innerText); ok(!r.won && /Sabe que lo siguen/i.test(r.result) && /tercer error/.test(r.result), 'and in Spanish', r.result);
   },
   async rate(b) {
     const p = await open(b), r = await p.evaluate(() => {
@@ -186,14 +242,14 @@ run({
           const t = __RP__; RP.Run.cp = 0; RP.Run.cpPos = null; RP.Run.cpS = null; t.start('tail', step); t.step(step ? 60 : 420); const m = RP.G.mission, tl = m.tl, bad = []; if (n === 'cold') { RP.Tail.chill(m); t.step(70); }
           const over = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
           const back = l => { const e = document.querySelector('#objective span'); if (!e.textContent || getComputedStyle(e).display === 'none') return; const q = e.getBoundingClientRect(); ['tail', 'minimap', 'subs', 'card', 'tMap', 'tWheel', 'tPause'].forEach(i => { const x = document.getElementById(i), c = x && getComputedStyle(x); if (x && x.offsetWidth && c.visibility !== 'hidden' && +c.opacity > 0.05 && (i !== 'subs' || x.textContent) && over(q, x.getBoundingClientRect())) bad.push('the hint\'s backing on ' + i + ' (' + l + ')'); }); if (q.right > innerWidth) bad.push('the hint off the screen'); };
-          const rows = n === 'who' ? [''] : ['All calm · noticed {n} of 3 times', 'The trail is cold: ask the person at the marker', 'Too close behind him', 'Go to the marker: she is near it', 'He has to come back this way: wait with people', 'A man is following you: stand with people', 'He has told the others about you'];
-          for (const l of rows) { const f = RP.t(l, { n: 2 }); if (l) { tl.line = f; tl.meter = 0.8; tl.rise = true; RP.G.paused = false; const s = RP.HUD.update; s(0.001, RP.G.player); }
+          const rows = n === 'who' ? [''] : ['All calm · noticed {n} of 3 times', 'The trail is cold: ask the person at the marker', 'Too close behind him', 'Go to the marker: she is near it', 'He has to come back this way: wait with people', 'A man is following you: stand with people', 'He has told the others about you', 'Mistake {n} of {m}: he is wary, stay ten metres back', 'Mistake {n} of {m}: he has sensed something', 'He is wary: stay ten metres back', 'Well done: mistakes {n} of {m}'];
+          for (const l of rows) { const f = RP.t(l, { n: 2, m: 3 }); if (l) { tl.w = 2; tl.line = f; tl.meter = 0.8; tl.rise = true; RP.G.paused = false; const s = RP.HUD.update; s(0.001, RP.G.player); }
             const seen = e => { for (let x = e; x && x.nodeType === 1; x = x.parentElement) { const c = getComputedStyle(x); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05) return false; } return true; }, ink = e => { const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(); return q.width ? q : e.getBoundingClientRect(); };
             const L = ['objective', 'tail', 'minimap', 'subs', 'prompt', 'callout', 'card', 'wName', 'tWheel', 'tUse', 'tPause', 'tFire', 'tAim', 'tJump', 'tStealth', 'tMelee'].map(i => document.getElementById(i)).filter(e => e && seen(e)).map(e => [e.id, /^(objective|subs|card|callout|wName|prompt)$/.test(e.id) ? ink(e) : e.getBoundingClientRect()]).filter(q => q[1].width > 2 && q[1].height > 2);
             L.forEach((a, i) => { if (a[1].left < -1 || a[1].right > innerWidth + 1 || a[1].top < -1 || a[1].bottom > innerHeight + 1) bad.push(a[0] + ' off the screen'); L.slice(i + 1).forEach(b => { if (/^t[A-Z]/.test(a[0]) && /^t[A-Z]/.test(b[0])) return; const x = Math.min(a[1].right, b[1].right) - Math.max(a[1].left, b[1].left), y = Math.min(a[1].bottom, b[1].bottom) - Math.max(a[1].top, b[1].top); if (x > 1 && y > 1) bad.push(a[0] + ' on ' + b[0] + ' (' + f.slice(0, 20) + ')'); }); });
             if (l && !seen(document.getElementById('tail'))) bad.push('no meter');
             back(l);
-            if (l) { const T = document.getElementById('tail').getBoundingClientRect(), I = ink(document.querySelector('#tail span')); if (I.left < T.left || I.right > T.right || I.bottom > T.bottom) bad.push('out of its box (' + f + ')'); } }
+            if (l) { const T = document.getElementById('tail').getBoundingClientRect(), I = ink(document.querySelector('#tail span')); if (I.left < T.left || I.right > T.right || I.bottom > T.bottom) bad.push('out of its box (' + f + ')'); const X = document.querySelector('#tail em').getBoundingClientRect(), Y = document.querySelector('#tail>i').getBoundingClientRect(); if (!X.width || X.right > T.right || X.left < Y.right || Y.width < 40) bad.push('the crosses'); } }
           return [...new Set(bad)];
         }, [n, step]); ok(!r.length, at + n, r); await shot(n);
       }

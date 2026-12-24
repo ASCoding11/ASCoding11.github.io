@@ -359,6 +359,8 @@
 
   // a street of the graph runs over what the map calls open ground (the ways up to the bridges): nothing may shut it off
   function driven(f) { if (!RP.Roads || !RP.Roads.near) return false; for (var i = -2; i < 3; i++) for (var j = -1; j < 2; j++) if (!f.roofed(i * f.w * 0.24, j * f.d * 0.46) && RP.Roads.near(f.wx(i * f.w * 0.24, j * f.d * 0.46), f.wz(i * f.w * 0.24, j * f.d * 0.46), 24).some(function (n) { return n.d < n.e.w / 2 - 0.3; })) return true; return false; }
+  // a lane of a drive or a ramp runs over it: a car park with its cars stood across the FDR Drive at 36th Street
+  function laned(f) { if (!RP.Props || !RP.Props.lane) return false; var nx = Math.max(2, Math.ceil(f.w / 4)), nz = Math.max(2, Math.ceil(f.d / 3)), i, j, h; for (i = 0; i <= nx; i++) for (j = 0; j <= nz; j++) { var x = (i / nx - 0.5) * f.w, z = (j / nz - 0.5) * f.d; if (f.roofed(x, z)) continue; h = RP.Props.lane(f.wx(x, z), f.wz(x, z)); if (h && h.e.kind !== 'street') return true; } return false; }
   // a house built by hand (Landmarks) stands behind it: its walls are not in the tile, and it has its doors
   function handmade(f) { var q = f.t._hand || (f.t._hand = RP.Landmarks ? RP.Landmarks.housesBy(f.t.x0 + 128, f.t.z0 + 128, 326) : []); return q.some(function (h) { var dx = h.x - f.x, dz = h.z - f.z, R = h.r || 34; return Math.abs(dx * f.c - dz * f.s) < f.w / 2 + R * 0.8 && Math.abs(dx * f.s + dz * f.c) < f.d / 2 + R; }); }
   // a strip along the street with no door on it is nobody's front garden: it is boarded up, fenced in, parked on or kept by the neighbours
@@ -383,7 +385,7 @@
     return u;
   }
   function use1(f) {
-    var u = use0(f); if (f.cls === 3 && f.F === 1 && !f.estate) { if (/front|vacant|works|garden|site|court|parking/.test(u) && driven(f)) { (U.driven = U.driven || []).push([Math.round(f.x), Math.round(f.z), u, f.w, f.d]); return null; } if (u === 'front') u = blind(f) || u; else if (u === 'vacant' && hash(f.z, f.x + 9) < 0.45 && !entrance(f)) u = 'boarded'; } return u;
+    if (f.cls !== 3 && !f.estate && laned(f)) return null; var u = use0(f); if (f.cls === 3 && f.F === 1 && !f.estate) { if (/front|vacant|works|garden|site|court|parking/.test(u) && driven(f)) { (U.driven = U.driven || []).push([Math.round(f.x), Math.round(f.z), u, f.w, f.d]); return null; } if (u === 'front') u = blind(f) || u; else if (u === 'vacant' && hash(f.z, f.x + 9) < 0.45 && !entrance(f)) u = 'boarded'; } return u;
   }
   function use0(f) {
     var k = f.seed, narrow = Math.min(f.w, f.d), sides = (f.L === 2) + (f.R === 2) + (f.B === 2);
