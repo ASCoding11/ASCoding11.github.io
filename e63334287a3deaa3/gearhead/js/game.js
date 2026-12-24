@@ -1047,7 +1047,7 @@
     detailer: 'Polishes each finished car for 30% extra.',
     restorer: 'Works on the restoration car, and can buy and finish wrecks by themselves.',
     sales: 'Closes car sales in the showroom.',
-    foreman: 'Wakes slacking helpers and buys the cheapest upgrade or training within your budget.',
+    foreman: 'Wakes slacking helpers and buys upgrades and training from his own pot.',
     factory: 'Makes performance kits at the parts works.'
   };
   function roleDoing(id) {
@@ -1058,7 +1058,7 @@
     else if (id === 'detailer') { var bz = 0; for (var i = 0; i < core.staffCount('detailer'); i++) if (core.detailBusy(i) > 0) bz++; t = bz ? tr('Polishing a car') : tr('Waiting for a finished car'); }
     else if (id === 'restorer') t = !core.has('resto') ? '' : S.resto ? (core.restoreReady() ? tr('The car is ready') : tr('Restoring a car')) : tr('Waiting for a wreck');
     else if (id === 'sales') t = !core.has('show') ? '' : S.buyers.some(function (b) { return b.st === 'deal'; }) ? tr('Talking to a buyer') : tr('At the desk');
-    else if (id === 'foreman') { var pk = core.foremanPick(), keep = core.foreKeep(); t = !S.auto.foreman ? tr('Off: only wakes slackers') : pk && keep && pk.cost > core.foremanBudget() && S.cash < keep.cost ? tr('Keeps your cash for: {p} ({m})', { p: tr(PAD[keep.id].name), m: money(keep.cost) }) : pk ? tr('Saving for: {u} ({m})', { u: pk.kind === 'up' ? tr(D.UPGRADES.filter(function (u) { return u.id === pk.id; })[0].name) : tr('Train {r}', { r: tr(STAFF_NAME[pk.id]) }), m: money(pk.cost) }) : tr('Nothing to buy'); }
+    else if (id === 'foreman') { var pk = core.foremanPick(); t = !S.auto.foreman ? tr('Off: only wakes slackers') : pk ? tr('Saving for: {u} ({a} of {m})', { u: pk.kind === 'up' ? tr(D.UPGRADES.filter(function (u) { return u.id === pk.id; })[0].name) : tr('Train {r}', { r: tr(STAFF_NAME[pk.id]) }), a: money(S.auto.pot), m: money(pk.cost) }) : tr('Nothing to buy'); }
     else if (id === 'factory') t = !core.has('parts') ? '' : tr('{n} kits a minute, {m} each', { n: T.fmt(Math.round(core.kitRate() * 600) / 10), m: money(core.kitPrice()) });
     if (sl && sl >= n) t = '';   // nobody of this kind is at work: only that, not what they would be doing
     if (sl) t += (t ? ' · ' : '') + '<b class="red">' + tr('{n} slacking', { n: sl }) + '</b>';
@@ -1117,8 +1117,8 @@
     if (core.staffCount('foreman') > 0 || core.staffCount('restorer') > 0) {
       h += '</div><div class="sec"><h3>' + tr('Automation') + '</h3>';
       if (core.staffCount('foreman') > 0) {
-        h += '<div class="row"><div class="grow"><div class="nm">' + tr('Foreman buys upgrades') + '</div><div class="ds">' + tr('Up to {m} now', { m: money(core.foremanBudget()) }) + '</div></div><span class="seg">' + [[true, 'On'], [false, 'Off']].map(function (o) { return '<button type="button" data-do="auto" data-a="foreman" data-b="' + o[0] + '" class="' + (S.auto.foreman === o[0] ? 'on' : '') + '">' + tr(o[1]) + '</button>'; }).join('') + '</span></div>';
-        h += '<div class="row"><div class="grow"><div class="nm">' + tr('Foreman budget') + '</div><div class="ds">' + tr('The share of your cash the foreman may spend on one buy. He never touches the money for the next building.') + '</div></div><span class="seg">' + D.FOREMAN.budgets.map(function (b, i) { return '<button type="button" data-do="auto" data-a="budget" data-b="' + i + '" class="' + (S.auto.budget === i ? 'on' : '') + '">' + Math.round(b * 100) + '%</button>'; }).join('') + '</span></div>';
+        h += '<div class="row"><div class="grow"><div class="nm">' + tr('Foreman buys upgrades') + '</div><div class="ds">' + tr('In his pot: {m}', { m: money(S.auto.pot) }) + '</div></div><span class="seg">' + [[true, 'On'], [false, 'Off']].map(function (o) { return '<button type="button" data-do="auto" data-a="foreman" data-b="' + o[0] + '" class="' + (S.auto.foreman === o[0] ? 'on' : '') + '">' + tr(o[1]) + '</button>'; }).join('') + '</span></div>';
+        h += '<div class="row"><div class="grow"><div class="nm">' + tr('His share') + '</div><div class="ds">' + tr('This much of the register money goes into his pot. He never touches the rest.') + '</div></div><span class="seg">' + D.FOREMAN.budgets.map(function (b, i) { return '<button type="button" data-do="auto" data-a="budget" data-b="' + i + '" class="' + (S.auto.budget === i ? 'on' : '') + '">' + Math.round(b * 100) + '%</button>'; }).join('') + '</span></div>';
       }
       if (core.staffCount('restorer') > 0) h += '<div class="row"><div class="grow"><div class="nm">' + tr('Restorers run the restoration bay') + '</div><div class="ds">' + tr('They buy wrecks with up to 20% of your cash and finish them for the showroom') + '</div></div><span class="seg">' + [[true, 'On'], [false, 'Off']].map(function (o) { return '<button type="button" data-do="auto" data-a="resto" data-b="' + o[0] + '" class="' + (S.auto.resto === o[0] ? 'on' : '') + '">' + tr(o[1]) + '</button>'; }).join('') + '</span></div>';
     }
@@ -1348,18 +1348,18 @@
   /* The foreman asks once, when he is hired, how he may spend; until you answer he spends nothing. Closing it means: not at all. */
   function foremanAsk() {
     if (!started || race.run || P.mode !== 'walk' || anyOverlay() || adPlaying || core.hold || !core.foreAsk()) return;
-    var opt = [[0, tr('A little: {p}% of your cash', { p: Math.round(D.FOREMAN.budgets[0] * 100) })], [1, tr('Some: {p}% of your cash', { p: Math.round(D.FOREMAN.budgets[1] * 100) })], [2, tr('A lot: {p}% of your cash', { p: Math.round(D.FOREMAN.budgets[2] * 100) })], [-1, tr('Nothing: I buy it all')]], at = performance.now();
-    showDlg('<h2 data-noi18n>' + tr('How should your foreman spend?') + '</h2><p>' + tr('He can buy the cheapest upgrades and training for you, also while you are away. This is the most he may spend on one buy. He never touches the money for the next building.') + '</p><div class="acts col fask">' + opt.map(function (o) { return '<button class="btn ' + (o[0] < 0 ? 'ghost' : '') + '" type="button" data-fore="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div><p class="note">' + tr('You can change this any time under Staff.') + '</p>');
+    var opt = [[0, tr('A little: {p}%', { p: Math.round(D.FOREMAN.budgets[0] * 100) })], [1, tr('Some: {p}%', { p: Math.round(D.FOREMAN.budgets[1] * 100) })], [2, tr('A lot: {p}%', { p: Math.round(D.FOREMAN.budgets[2] * 100) })], [-1, tr('Nothing: I buy it all')]], at = performance.now();
+    showDlg('<h2 data-noi18n>' + tr('How much of what you earn may your foreman use?') + '</h2><p>' + tr('He puts a share of the register money in his own pot and buys upgrades and training with it, also while you are away. He never touches the rest.') + '</p><div class="acts col fask">' + opt.map(function (o) { return '<button class="btn ' + (o[0] < 0 ? 'ghost' : '') + '" type="button" data-fore="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div><p class="note">' + tr('You can change this any time under Staff.') + '</p>');
     $('dlgBody').querySelectorAll('[data-fore]').forEach(function (b) { b.onclick = function (e) { if (e.timeStamp - at < 500) return; core.foreAnswer(+b.dataset.fore); closeDlg(); dirtyPanel = true; save(); }; });
     dlgShut = function () { core.foreAnswer(-1); dirtyPanel = true; save(); toast(tr('Your foreman spends nothing. You can change this under Staff.')); };
   }
-  // what the staff did with the away pay: the foreman's upgrades (at most D.FOREMAN.away of it), and the restorers' wrecks and parts
+  // what the staff did with the away pay: the foreman's share, and the restorers' wrecks and parts
   function awayNote(a) {
-    var fore = a.fore > a.total * 0.01 ? a.fore : 0, cars = a.spent - a.fore > a.total * 0.01 ? a.spent - a.fore : 0, v = { m: money(a.total), f: money(fore), n: a.buys, c: money(cars) };
+    var fore = a.buys && a.fore > a.total * 0.01 ? a.fore : 0, cars = a.spent - a.fore > a.total * 0.01 ? a.spent - a.fore : 0, v = { m: money(a.total), f: money(fore), n: a.buys, c: money(cars) };
     return (fore && cars ? tr('They earned {m} in all: the foreman put {f} into {n} upgrades and lessons, and {c} went on cars to restore.', v) :
       fore ? tr('They earned {m} in all, and the foreman put {f} of it into {n} upgrades and lessons.', v) :
       cars ? tr('They earned {m} in all, and {c} of it went on cars to restore.', v) :
-      tr('Only work your staff and machines do counts while you are away.')) + (core.staffCount('foreman') && S.auto.foreman ? ' ' + tr('You choose first now: the foreman waits a minute.') : '');
+      tr('Only work your staff and machines do counts while you are away.'));
   }
 
   // ---------- start
@@ -1526,7 +1526,6 @@
     stepMouseLock(dt);
     if (adPlaying) return;   // an ad is playing: everything waits
     t += dt;
-    if (!$('title').hidden || (wbHold && !$('dlg').hidden)) core.youFirst();   // the foreman's minute starts when you are in, not while you read
     econ(Math.min(0.5, real));
     events(); dropTick(dt);
     padSyncT -= dt; if (padSyncT <= 0) { padSyncT = 0.25; world.sync(core); world.setBarn(core.barn.open(), core.barn.crates()); if (second === 'barn' && !anyOverlay()) barnMute += 0.25; }
