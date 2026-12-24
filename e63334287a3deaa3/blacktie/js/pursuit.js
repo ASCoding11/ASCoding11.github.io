@@ -256,6 +256,7 @@
     },
     // level with you, then into you
     side: function (v, q, p, dt) {
+      if (!p.vehicle) return role(q, 'tail');   // (you have jumped, or been thrown, out of it meanwhile)
       var ds = PL.dir * (v._rs - PL.s), vP = PL.v * PL.dir, len = (v.ty.len + p.vehicle.ty.len) / 2; if (q.t > (q.ph ? q.len : 8) || vP < 6 || ds > 30 || ds < -60 || q.block < 26) return role(q, 'tail');
       var lat = TN.beside, off = PL.dir * (v._rn - PL.n) * q.side, near = Math.abs(ds) < 2.9 && off > 1.5 && off < 3.6; q.phT += dt;
       if (q.ph === 0) { if (near) { if (!q.lev) { q.lev = 1; q.t = 0; } q.ph = 1; q.phT = 0; q.hold = q.side < 0 ? rnd(1.3, 2.5) : rnd(0.7, 1.4); } }
@@ -267,6 +268,7 @@
     },
     // past you, and in front of you
     front: function (v, q, p, dt) {
+      if (!p.vehicle) return role(q, 'tail');
       var ds = PL.dir * (v._rs - PL.s), vP = PL.v * PL.dir, len = (v.ty.len + p.vehicle.ty.len) / 2, to = len + q.lead; if (q.t > q.len || vP < 6 || ds > 45 || ds < -60 || (ds < len + 1 && q.ph === 1 && q.t > 3)) return role(q, 'tail');
       if (q.ph === 0 && ds > len + 2.5) { q.ph = 1; q.t = Math.min(q.t, q.len - 5); }
       if (q.ph === 0 && q.block < 20) return role(q, 'tail');

@@ -3,6 +3,7 @@
  *   goon    the page closed at each of its checkpoints and opened again: Continue goes on there, and the next seconds run without an error
  *   crews   from the start: a saloon comes in time, somebody is at every wheel, none turns up before your eyes, and they stay with you
  *   hurt    every round that strikes a car counts; a grenade harms one; with its driver shot nobody steers it; shoved hard it goes over the parapet
+ *   gone    you are suddenly out of your car, on foot, thrown, dead or started over, whatever a pursuer is doing just then
  *   blocks  both road blocks: through the barrier or into the two cars, and out on the other side; a round in the bottles clears the way
  *   heli    it waits beyond the tunnel and fires down the road; its gunner can be shot out of the door; it comes down in the end
  *   aboard  in and out of every kind of car from both doors and from behind, and of a launch from a pier and out of the water: nobody
@@ -56,6 +57,24 @@ run({
       ok(r.first != null && r.first < 14, 'the first saloon comes within 14 s', r.first); ok(!r.empty, 'somebody alive at every wheel', r.empty); ok(!r.seen.length, 'none turns up before your eyes', r.seen); ok(r.cars < 9, 'and not one after another', r.cars); all.near += r.near; all.n += r.n;
     }
     console.log('a pursuer within 45 m ' + Math.round(100 * all.near / all.n) + '% of the time'); ok(all.near > all.n * 0.45, 'they stay with you', [all.near, all.n]);
+  },
+
+  async gone(b) {
+    const p = await chase(b);
+    for (const how of ['out', 'thrown', 'dead', 'again']) {
+      const r = await p.evaluate(how => {
+        const o = { bad: [], roles: 0 }, t = __RP__, V = RP.Vehicles;
+        for (const [role, ph] of [['tail', 0], ['side', 0], ['side', 1], ['side', 2], ['side', 3], ['front', 0], ['front', 1], ['bump', 0], ['spin', 0], ['wild', 0], ['halt', 0], ['leave', 0]]) {
+          let at = 'start'; try {
+            fresh(11); calm(); RP.Traffic.clear(); RP.Traffic.on = false; const v = getIn(), P = RP.G.player; P.godT = 1e9; put(v, 420, 1.2, 16); const c = RP.Pursuit.send(14); put(c, 416, -1.2, 16); for (let i = 0; i < 20; i++) { steer(16, 1.2); t.step(1); }
+            Object.assign(c.ai, { role, ph, t: 0, phT: 0, len: 6, side: -1, hold: 1, lead: 10, wst: 0.5, off: 0.2 }); t.step(1); at = 'gone'; P.godT = P.graceT = 0;
+            if (how === 'out') V.exit(P, true); else if (how === 'thrown') { P.hp = P.maxHp = 1e4; V.blow(v); } else if (how === 'dead') P.takeDamage(1e5, { from: null, region: 'torso' }); else { t.start('chase', 0); RP._noDraw = true; }
+            for (let i = 0; i < (how === 'again' ? 60 : 420); i++) { RP.G.player.hp = how === 'dead' ? 0 : 1e4; t.step(1); } o.roles++;
+          } catch (e) { o.bad.push([role, ph, at, String(e && e.message).slice(0, 90)]); }
+        }
+        return o; }, how);
+      ok(!r.bad.length && r.roles === 12, { out: 'you jump out', thrown: 'your car blows up under you', dead: 'you are shot at the wheel', again: 'you start over' }[how] + ', whatever they are doing: the game goes on', r);
+    }
   },
 
   async hurt(b) {
