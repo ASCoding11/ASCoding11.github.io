@@ -14,7 +14,7 @@
  *   lines        every line has Spanish; every hint names the right button
  *   camera       on an upright phone a man 12, 20 or 30 m ahead in line with the view is clear of the agent's own back; sideways, on a computer and in every
  *                other mission the camera is where it was; the same at 60, 30 and 15 frames a second; not through walls; aiming and first person as before
- *   fit          the meter, the hint and the radio on four screens in both languages; four missions in the list
+ *   fit          the meter, the hint and the radio on four screens in both languages; the missions in the list
  * SHOTS=<folder> keeps pictures.
  */
 const { ok, page, run } = require('./lib'), fs = require('fs'), path = require('path');
@@ -236,7 +236,7 @@ run({
       const p = await page(b, { w, h, touch, init: `localStorage.setItem('lang:v1','${lang}')` }), at = `${w}x${h} ${lang}: `, shot = async n => { if (!SHOTS) return; await p.evaluate(() => { RP._noDraw = false; if (RP.G.running && !RP.G.paused) __RP__.step(1); RP._noDraw = true; }); await p.screenshot({ path: `${SHOTS}/tail-${n}-${w}-${lang}.png`, timeout: 120000 }); };
       await p.addStyleTag({ content: '*{transition:none!important}' }); await p.waitForTimeout(1500);   // (the loading screen has gone)
       let r = await p.evaluate(() => { RP._noDraw = true; document.getElementById('btnPlay').click(); const L = document.getElementById('missionList'), c = [...L.querySelectorAll('.mcard')], k = c.map(e => e.dataset.m), out = []; c.forEach(e => { e.scrollIntoView({ block: 'nearest' }); const q = e.getBoundingClientRect(); if (q.left < -1 || q.right > innerWidth + 1 || e.scrollWidth > e.clientWidth + 1) out.push(e.dataset.m); }); L.scrollTop = 0; return { k, out }; });
-      ok(!r.out.length && r.k.slice(0, 5).join() === 'villa,piazza,chase,tail,free', at + 'four missions in the list', r); await shot('list');
+      ok(!r.out.length && r.k.slice(0, 6).join() === 'villa,piazza,chase,tail,door,free', at + 'five missions in the list', r); await shot('list');
       for (const [n, step] of [['who', 0], ['follow', 1], ['cold', 2], ['meet', 4], ['choice', 5]]) {
         r = await p.evaluate(([n, step]) => {
           const t = __RP__; RP.Run.cp = 0; RP.Run.cpPos = null; RP.Run.cpS = null; t.start('tail', step); t.step(step ? 60 : 420); const m = RP.G.mission, tl = m.tl, bad = []; if (n === 'cold') { RP.Tail.chill(m); t.step(70); }

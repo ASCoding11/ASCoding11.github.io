@@ -20,7 +20,7 @@
     const W = IW.world, U = IW.units;
     U.remove(); IW.combat.clear(); IW.fx.clear(); W.reset();
     M.def = def; M.objs = []; timers = []; conds = []; M.flags = Object.assign({}, data && data.flags || {}); M.time = data && data.time || 0;
-    M.finished = M.failed = false; M.markers = []; M.wards = []; M.site = null; M.alert = null; M.far = false; farT = 0; M.cp = cp || 0; M.cpData = data || null;
+    M.finished = M.failed = false; M.markers = []; M.wards = []; M.site = null; M.alert = null; M.ceil = 0; M.far = false; farT = 0; M.cp = cp || 0; M.cpData = data || null;
     M.stats = Object.assign(freshStats(), data && data.stats || {});
     M.killed = new Set(data && data.dead || []);
     M.opening = M.score = M.row = null; M.flew = false; M.loading = true;  // a radio line said while the mission is being set up waits for play to begin (main.js says it)
@@ -60,7 +60,32 @@
   M.when = function (cond, fn) { conds.push({ cond, fn }); };
   M.after = function (sec, fn) { timers.push({ t: M.time + sec, fn }); };
   // the pause between two attacks: `rest` seconds, time to land and get back up; only `fit` when you are flying with a sound aircraft and rounds to spare, so nobody waits for nothing
-  M.lull = function (fit, rest, fn) { const t0 = M.time, P = IW.player; M.when(() => M.time >= t0 + rest || M.time >= t0 + fit && P.state === 'fly' && P.hp > 60 && P.ammo > 600, fn); };
+  M.fit = function () { const P = IW.player; return P.state === 'fly' && P.hp > 60 && P.ammo > 600; };
+  M.lull = function (fit, rest, fn) { const t0 = M.time; M.when(() => M.time >= t0 + rest || M.time >= t0 + fit && M.fit(), fn); };
+  /* the scout: a two-seater going round what you are holding, out of reach of its light guns, for the time between two raids. A target for whoever has nothing to do, and
+     worth it: the raid he was to guide in does less harm (R(): that raid, once it is there). over(): when it no longer matters; hands off, he flies home then */
+  M.scout = function (o) {
+    const P = IW.player, d = o.dir || new V3(o.home.z - o.pos.z, 0, o.pos.x - o.home.x).normalize();
+    const e = IW.units.spawnPlane({ kind: 'dive', role: 'scout', team: 'red', pos: o.pos, dir: d, home: o.home, ring: o.ring, alt: o.pos.y, droneSpeed: o.speed || 88, hpK: 0.55, tough: 0.08, tag: 'scout' });
+    M.when(o.when || (() => true), () => {
+      if (!e.alive) return; M.say(o.who, o.say); M.obj('scout', 'Shoot down the scout', { optional: true, marker: () => e.alive && !e.quit ? e : null });
+      M.when(() => !e.alive || o.over(), () => {
+        if (e.alive) { M.lose('scout'); e.quit = e.pos.clone().sub(o.home).setY(0).normalize(); return; }
+        M.done('scout'); M.say(o.who, 'Scout down. Now they have to find us by themselves: they will do less harm.'); M.when(o.R, () => { o.R().cost *= 0.6; });
+      });
+    });
+    return e;
+  };
+  /* you are after one of them and what you escort flies on without you: once nobody has been near you for 8 s, one of those round it leaves it and comes to meet you (the nearest
+     he can spare), and no other for 40 s. Something real on the way back, and one less on the jets */
+  M.behind = function (say) {
+    const P = IW.player, near = () => IW.units.planes.filter(e => e.alive && e.team === 'red' && e.role === 'fighter' && !e.lame && !e.quit); let calm = M.time, last = -99, told = 0;
+    const look = () => {
+      const L = near().sort((a, b) => a.pos.distanceTo(P.pos) - b.pos.distanceTo(P.pos)); if (!P.alive || P.state !== 'fly' || P.grounded || !L.length || L[0].pos.distanceTo(P.pos) < 2600 || M.wards.some(w => w.alive && w.pos.distanceTo(P.pos) < 2600)) calm = M.time;
+      if (M.time - calm > 8 && M.time - last > 40 && M.wards.some(w => w.alive && !w.grounded)) { last = M.time; const e = L.find(e => e.kind !== 'ejet') || L[0]; e.sent = P; e.retarget = 0; if (told++ < 2) M.say('Hale', say); }
+      M.after(1, look);
+    }; look();
+  };
   M.say = function (who, text, dur) { if (M.loading) { M.opening = [who, text, dur]; return; } IW.hud.say(who, text, dur); };
   M.checkpoint = function (n, data) {
     if (n <= M.cp) return;   // never step back to an earlier checkpoint

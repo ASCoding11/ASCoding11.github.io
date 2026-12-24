@@ -60,6 +60,25 @@
     return rt.texture;
   }
 
+  // the net of light that ripples throw on a shallow bottom, as a tiling picture: a fine grid of sunbeams goes through a field of small waves, every
+  // beam bends where it enters the water and is counted where it lands. A sixth of full = as bright as under still water
+  function netPicture() {
+    var n = 256, g = 512, r = M.rng(21), C = new Float32Array(g), dx = new Float32Array(g * g), dz = new Float32Array(g * g), sum = new Float32Array(n * n), px = new Uint8Array(n * n), i, j, q, k, m, x, z, a, b, u, v, c = 0;
+    for (i = 0; i < g; i++) C[i] = Math.cos(i / g * 6.2831853);
+    while (c < 26) {
+      x = Math.round((r() * 2 - 1) * 8); z = Math.round((r() * 2 - 1) * 8); k = Math.hypot(x, z); if (k < 1.5 || k > 8) continue; c++; a = r() * g | 0; b = 3.9 * Math.pow(k, -1.6) * (0.6 + 0.8 * r());
+      for (j = 0, m = 0; j < g; j++) for (i = 0, q = a + z * j & g - 1; i < g; i++, m++, q = q + x & g - 1) { dx[m] += C[q] * b * x; dz[m] += C[q] * b * z; }
+    }
+    for (j = 0, m = 0; j < g; j++) for (i = 0; i < g; i++, m++) {
+      x = i / 2 + dx[m] + n; z = j / 2 + dz[m] + n; a = x | 0; b = z | 0; u = x - a; v = z - b; a &= n - 1; q = a + 1 & n - 1; k = (b + 1 & n - 1) * n; b = (b & n - 1) * n;
+      sum[b + a] += (1 - u) * (1 - v); sum[b + q] += u * (1 - v); sum[k + a] += (1 - u) * v; sum[k + q] += u * v;
+    }
+    for (i = 0; i < px.length; i++) px[i] = Math.min(255, sum[i] / 4 * 42.5 + 0.5);
+    var t = new T.DataTexture(px, n, n, T.RedFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, R.aniso || 4); t.needsUpdate = true; return t;
+  }
+  // two of them drifting through each other, lit where both are: 1 on average, up to about 6 in the lines
+  var NET = 'float net(vec2 p, float t){ return min(texture2D(tNet, p * 0.37 + t * vec2(0.021, 0.013)).r, texture2D(tNet, vec2(p.y, -p.x) * 0.31 + t * vec2(-0.015, 0.019)).r) * 9.6; }';
+
   // ------------------------------------------------------------------ wakes
   // A boat leaves two lines of points, where its bow and its stern have been. From the bow two waves run along the hull
   // and then spread out behind it, breaking white; behind the stern lies the water its screw has churned.
@@ -147,7 +166,7 @@
     tex.magFilter = tex.minFilter = T.LinearFilter; tex.needsUpdate = true;
     var u = Object.assign(T.UniformsUtils.clone(T.UniformsLib.fog), {
       uTime: { value: 0 }, tLand: { value: tex }, uHF: { value: new T.Vector4(hf.x0 - hf.cell / 2, hf.z0 - hf.cell / 2, hf.nx * hf.cell, hf.nz * hf.cell) },
-      tWave: { value: wavePicture(q ? 512 : 256) }, uSwell: { value: q > 0 ? 1 : 0 }, uSunDir: { value: R.sunDir }, uSun: { value: new T.Color() }, uFill: { value: new T.Color() }, tWake: { value: null }, uWake: { value: new T.Vector4(0, 0, 1, 0) }
+      tWave: { value: wavePicture(q ? 512 : 256) }, tNet: { value: netPicture() }, uSwell: { value: q > 0 ? 1 : 0 }, uSunDir: { value: R.sunDir }, uSun: { value: new T.Color() }, uFill: { value: new T.Color() }, tWake: { value: null }, uWake: { value: new T.Vector4(0, 0, 1, 0) }
     });
     u.uHazeRing = RP.Sky.fogU; for (var k in RP.Sky.U) u[k] = RP.Sky.U[k];
     var wv = WAVES.map(function (w) { return 'vec4(' + w.map(function (n) { return n.toFixed(3); }).join(',') + ')'; });
@@ -170,7 +189,7 @@
       fragmentShader: [
         RP.Sky.GLSL,
         'uniform float uTime; uniform sampler2D tLand; uniform sampler2D tWave; uniform vec4 uHF; uniform vec3 uSunDir; uniform vec3 uSun; uniform vec3 uFill; uniform sampler2D tWake; uniform vec4 uWake; varying vec3 vW; varying float vH;',
-        '#include <fog_pars_fragment>',
+        '#include <fog_pars_fragment>', 'uniform sampler2D tNet;', NET,
         'float land(vec2 p){ vec2 uv = (p - uHF.xy) / uHF.zw; vec2 o = step(vec2(0.0), uv) * step(uv, vec2(1.0)); return mix(-40.0, texture2D(tLand, uv).r, o.x * o.y); }',
         'float cloud(vec2 p){ vec2 i = floor(p), f = p - i; i = mod(i, 289.0); f = f * f * (3.0 - 2.0 * f); vec4 h = fract(sin(vec4(dot(i, vec2(12.71, 31.17)), dot(i + vec2(1.0, 0.0), vec2(12.71, 31.17)), dot(i + vec2(0.0, 1.0), vec2(12.71, 31.17)), dot(i + 1.0, vec2(12.71, 31.17)))) * 4375.85); return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y); }',
         'void main(){',
@@ -198,8 +217,9 @@
         '    vec3 coast = (uSun * 0.35 + uFill) * mix(vec3(0.20, 0.185, 0.15), vec3(0.085, 0.10, 0.05), smoothstep(14.0, 70.0, top)); refl = mix(refl, coast, hit * 0.85); }',
         '  #endif',
         // what comes back out of the water: the bottom through it (red goes first), and the blue of the water itself
-        '  float sh = sunMap(vW, 1.0, uSunDir.y); vec3 lit = uSun * (max(uSunDir.y, 0.0) * sh) + uFill;',   // (cliffs, quays and houses lay their shade on it: sunmap.js)
-        '  vec3 body = lit * (vec3(0.30, 0.285, 0.24) * exp(-vec3(0.62, 0.125, 0.10) * depth * 1.9) * smoothstep(0.0, 0.5, depth + 0.35) + vec3(0.004, 0.030, 0.056) * (1.0 - exp(-depth * 0.22)));',
+        '  float sh = sunMap(vW, 1.0, uSunDir.y) * bodyShade(vW, 0.04); vec3 lit = uSun * (max(uSunDir.y, 0.0) * sh) + uFill;',   // (cliffs, quays and houses lay their shade on it: sunmap.js; the launch and its driver too: shades.js)
+        '  vec3 flo = lit; if (depth < 3.2 && dist < 70.0) flo += uSun * (max(uSunDir.y, 0.0) * sh * (net(p + sl * depth * 1.5, uTime) - 1.0) * smoothstep(0.0, 0.5, depth) * (1.0 - smoothstep(1.6, 3.2, depth)) * (1.0 - smoothstep(40.0, 70.0, dist)));',
+        '  vec3 body = flo * (vec3(0.30, 0.285, 0.24) * exp(-vec3(0.62, 0.125, 0.10) * depth * 1.9) * smoothstep(0.0, 0.5, depth + 0.35)) + lit * (vec3(0.004, 0.030, 0.056) * (1.0 - exp(-depth * 0.22)));',
         '  body += lit * vec3(0.004, 0.045, 0.045) * smoothstep(0.45, 0.95, crest) * (1.0 - smoothstep(40.0, 260.0, dist));',   // light through the crests
         '  vec3 col = mix(body, refl, fres);',
         // the sun: how many of the little slopes in this pixel face just the right way
@@ -243,7 +263,7 @@
       fragmentShader: [
         RP.Sky.GLSL,
         'uniform float uTime; uniform float uLit; uniform sampler2D tLand; uniform sampler2D tWave; uniform vec4 uHF; uniform vec4 uP; uniform float uBox[10]; uniform vec3 uSunDir; uniform vec3 uSun; uniform vec3 uFill; varying vec3 vW;',
-        '#include <fog_pars_fragment>',
+        '#include <fog_pars_fragment>', 'uniform sampler2D tNet;', NET,
         'float land(vec2 p){ return texture2D(tLand, (p - uHF.xy) / uHF.zw).r; }',
         'void main(){',
         '  vec3 V = cameraPosition - vW; float dist = length(V); V /= dist; vec2 p = vW.xz;',
@@ -251,15 +271,15 @@
         '  vec2 sl = a.xy * 0.010 + vec2(b.y, -b.x) * 0.012; vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y));',
         // down through the water to the floor, or to a side
         '  vec3 r = refract(-V, N, 0.752); float D = 0.62, t = D / max(-r.y, 0.05); vec2 q = p - uP.xy;',
-        '  vec2 tw = (sign(r.xz) * uP.zw - q) / (abs(r.xz) + 1e-4) * sign(r.xz) * sign(r.xz); float side = min(tw.x, tw.y); bool wall = side < t; t = min(t, max(side, 0.0));',
+        '  vec2 tw = (sign(r.xz) * uP.zw - q) * sign(r.xz) / (abs(r.xz) + 1e-4); float side = min(tw.x, tw.y); bool wall = side < t; t = min(t, max(side, 0.0));',
         '  vec3 h = vec3(q.x, 0.0, q.y) + r * t; vec2 e = wall ? (tw.x < tw.y ? h.zy : h.xy) : h.xz;',
         '  vec2 g = abs(fract(e * 4.0) - 0.5), fw = fwidth(e * 4.0); float line = clamp((0.05 - min(0.5 - g.x, 0.5 - g.y)) / max(max(fw.x, fw.y), 0.02) + 0.5, 0.0, 1.0) * (1.0 - smoothstep(0.15, 0.6, max(fw.x, fw.y)));',
         '  float mot = fract(sin(dot(floor(e * 4.0), vec2(12.99, 78.23))) * 43758.5); vec3 tile = mix(vec3(0.30, 0.46, 0.47), vec3(0.40, 0.57, 0.56), mot * (1.0 - smoothstep(0.3, 1.2, max(fw.x, fw.y)))) * (1.0 - 0.25 * line);',
-        '  float ca = texture2D(tWave, h.xz * 0.16 + sl * 3.0 + uTime * 0.013).a * texture2D(tWave, h.zx * 0.13 - uTime * 0.011).a; ca = smoothstep(0.16, 0.42, ca) * 1.5;',
+        '  vec3 rs = refract(-uSunDir, vec3(0.0, 1.0, 0.0), 0.752); float ca = net((h.xz - rs.xz * (h.y / rs.y)) * 1.15 + sl * 2.0, uTime);',   // (on the sides too: back up the sunbeam to the surface)
         '  float gone = t + D * 0.6; vec3 thru = exp(-vec3(1.15, 0.20, 0.17) * gone);',
-        '  float sh = sunMap(vW, 1.0, uSunDir.y); vec3 body = tile * thru * (uSun * (sh * max(uSunDir.y, 0.0) * (0.35 + ca)) + uFill * 0.75) + vec3(0.010, 0.055, 0.060) * (uFill + uSun * (0.2 * sh)) * gone;',
+        '  float sh = sunMap(vW, 1.0, uSunDir.y) * bodyShade(vW, 0.04); vec3 body = tile * thru * (uSun * (sh * max(uSunDir.y, 0.0) * (0.25 + 0.75 * ca)) + uFill * 0.75) + vec3(0.010, 0.055, 0.060) * (uFill + uSun * (0.2 * sh)) * gone;',
         '  if (uLit > 0.02) { float l = 0.0; for (int i = 0; i < 6; i++) { vec2 s = vec2(i < 3 ? -1.0 : 1.0, (float(i - (i / 3) * 3) - 1.0) * 0.66) * uP.zw; float dd = length(vec3(h.xz - s, (h.y + 0.35) * 2.0)); l += 1.0 / (0.12 + dd * dd * 0.55); }',
-        '    body += tile * vec3(0.16, 0.95, 1.0) * thru * l * (0.75 + 0.35 * ca) * 0.75 * uLit; }',
+        '    body += tile * vec3(0.16, 0.95, 1.0) * thru * l * (0.92 + 0.08 * ca) * 0.75 * uLit; }',
         // the mirror
         '  vec3 rf = reflect(-V, N); rf.y = abs(rf.y) + 0.004; rf = normalize(rf); vec3 refl = skyAt(rf, 1.0);',
         '  #ifdef SEA_FINE',
@@ -273,7 +293,7 @@
         '      if (abs(wn.y) < 0.8 && wn.x < 0.95) cl = wn.x < 0.46 ? mix(vec3(0.03, 0.04, 0.045) * uFill, vec3(1.5, 0.86, 0.36), uLit * 0.8) : vec3(0.10, 0.23, 0.18) * uFill; refl = cl; } }',
         '  float fres = 0.02 + 0.98 * pow(1.0 - max(dot(N, V), 0.0), 5.0); vec3 col = mix(body, refl, fres);',
         '  vec3 H = normalize(uSunDir + V); vec2 hv = -H.xz / max(H.y, 0.05) - sl * 1.6; col += uSun * (sh * min(exp(-dot(hv, hv) / 0.0009) * 30.0, 6.0)) * (0.02 + 0.98 * pow(1.0 - max(dot(H, V), 0.0), 5.0));',
-        '  gl_FragColor = vec4(col, mix(0.86, 1.0, fres));',
+        '  gl_FragColor = vec4(col, 1.0);',
         '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', '  #include <fog_fragment>',
         '}'
       ].join('\n')

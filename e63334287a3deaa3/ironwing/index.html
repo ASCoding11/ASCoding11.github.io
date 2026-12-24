@@ -68,7 +68,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #hud{position:absolute;inset:0;pointer-events:none;font-variant-numeric:tabular-nums}
 #hud .pad{position:absolute;inset:calc(14px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px))}
 #obj{isolation:isolate;position:absolute;left:0;top:0;max-width:min(380px,calc(50vw - min(280px,23vw) - 26px));display:flex;flex-direction:column;gap:6px}   /* (it stops short of the radio line in the middle) */
-#obj::before{content:"";position:absolute;inset:-8px -16px -9px -12px;z-index:-1;background:linear-gradient(90deg,rgba(8,12,16,.52),rgba(8,12,16,.4) 65%,transparent)}   /* (the words stay readable over bright cloud) */
+#obj::before{content:"";position:absolute;inset:-8px -16px -9px -12px;z-index:-1;background:linear-gradient(90deg,rgba(8,12,16,.78),rgba(8,12,16,.75) calc(100% - 16px),transparent)}   /* (the words stay readable over bright cloud) */
 #obj .head{font-family:var(--f-stencil);font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--brass);text-transform:uppercase}
 #obj .o{display:flex;gap:8px;align-items:flex-start;font-size:17px;line-height:1.15;text-shadow:0 1px 2px #000,0 0 8px rgba(0,0,0,.6)}
 #obj .o i{flex:0 0 12px;height:12px;margin-top:3px;border:1.5px solid var(--ink);transform:rotate(45deg) scale(.8)}
@@ -81,18 +81,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #obj .o.new{animation:objin .9s ease-out}
 @keyframes objin{0%{transform:translateX(-12px);opacity:0;color:var(--brass)}60%{color:var(--brass)}100%{transform:none;opacity:1}}
 #sub{position:absolute;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);max-width:min(560px,46vw);text-align:left;
-  font-family:var(--f-type);font-size:18px;line-height:1.35;background:rgba(8,12,16,.66);padding:8px 16px;border-left:3px solid var(--brass);color:#f1ecdc}
+  font-family:var(--f-type);font-size:18px;line-height:1.35;background:rgba(8,12,16,.8);padding:8px 16px;border-left:3px solid var(--brass);color:#f1ecdc}
 #sub .who{color:var(--brass);margin-right:.5em}
 /* what to press now: along the bottom edge, between the two panels (--pn: how far they reach in, js/hud.js) and under your aircraft, never on it */
-#prompt{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:4px 14px;background:rgba(8,12,16,.42);transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:.04em;line-height:1.2;text-shadow:0 1px 3px #000,0 0 7px rgba(0,0,0,.75);width:max-content;max-width:calc(100vw - 2*var(--pn,220px) - 24px)}
+#prompt{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:4px 14px;background:rgba(8,12,16,.7);transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:.04em;line-height:1.2;text-shadow:0 1px 3px #000,0 0 7px rgba(0,0,0,.75);width:max-content;max-width:calc(100vw - 2*var(--pn,220px) - 24px)}
 #prompt kbd{flex:none}
 #prompt kbd{font:600 15px var(--f-ui);border:1.5px solid var(--ink);padding:2px 8px;border-radius:3px;background:rgba(0,0,0,.35);min-width:28px;text-align:center;text-transform:uppercase}
 #prompt .bar{width:120px;height:4px;background:rgba(228,224,210,.25)}
 #prompt .bar i{display:block;height:100%;width:0;background:var(--brass)}
-#toast{position:absolute;left:50%;top:24%;transform:translateX(-50%);font-family:var(--f-stencil);font-weight:800;letter-spacing:.18em;font-size:22px;color:var(--khaki);text-transform:uppercase;text-shadow:0 1px 3px #000;opacity:0;transition:opacity .3s;white-space:nowrap}
+#toast{position:absolute;left:50%;top:24%;transform:translateX(-50%);font-family:var(--f-stencil);font-weight:800;letter-spacing:.18em;font-size:22px;color:var(--khaki);text-transform:uppercase;text-shadow:0 1px 3px #000;opacity:0;transition:opacity .3s;white-space:nowrap;background:rgba(8,12,16,.8);padding:4px 14px 3px}   /* (its own dark strip, like the radio line's: pale gold on white cloud could not be read) */
 #toast.on{opacity:1}#toast.give{opacity:0}#sub,#prompt{transition:opacity .15s}#hud [data-faint]{opacity:.25}
 #feed{position:absolute;right:0;top:190px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:15px;letter-spacing:.05em;text-shadow:0 1px 2px #000}
-#feed div{background:rgba(8,12,16,.5);padding:2px 10px;border-right:3px solid var(--foe);animation:objin .5s ease-out}
+#feed div{background:rgba(8,12,16,.7);padding:2px 10px;border-right:3px solid var(--foe);animation:objin .5s ease-out}
 #feed div.ally{border-right-color:var(--ally)}
 
 /* ---------------- Screens ---------------- */
@@ -280,6 +280,14 @@ body.touch #cSkip kbd{display:none}
   .over{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px}.over .tally{margin-bottom:8px}#failed .why{margin-bottom:8px}.tip{padding:7px 14px 8px;margin-bottom:10px;font-size:16px}   /* Scramble's end: the score beside its lines, so the advice is in view as well */
   .crit li{font-size:15px}
 }
+/* the lowest phones held sideways (568x320, 667x375): the pause menu in two columns, and the title in less height still, so that nothing of either is below the edge */
+@media (max-height:380px){#pause .menu{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}#pause .mi{font-size:19px;padding:9px 12px}}
+@media (max-height:340px){
+  #title .col{gap:6px}
+  #title .logo{font-size:38px}
+  #title .mi{font-size:17px;padding:6px 10px}#title .mi small{font-size:13px}
+  .now .t{font-size:20px}
+}
 #err{position:absolute;left:12px;right:12px;bottom:12px;background:#3a0f0a;color:#ffd9cf;padding:10px 14px;font:14px/1.4 monospace;white-space:pre-wrap;z-index:50}
 
 /* ---------------- Touch ---------------- */
@@ -292,7 +300,7 @@ body.touch.playing #touch{display:block}
 #tStick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(228,224,210,.55)}
 #tThr{position:absolute;left:calc(190px + env(safe-area-inset-left,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));width:46px;height:150px;border-radius:23px;border:2px solid rgba(228,224,210,.4);background:rgba(10,15,20,.3);pointer-events:auto;touch-action:none}
 #tThr i{position:absolute;left:4px;right:4px;bottom:4px;height:30%;border-radius:18px;background:rgba(216,172,78,.6)}
-#tThr span{position:absolute;left:0;right:0;top:-20px;text-align:center;font:700 12px var(--f-ui);letter-spacing:.1em}
+#tThr span{position:absolute;left:0;right:0;top:-20px;text-align:center;font:700 12px var(--f-ui);letter-spacing:.1em;text-shadow:0 0 3px #000,0 0 5px rgba(0,0,0,.8)}
 #tFire{right:calc(26px + env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:96px;height:96px;font-size:17px}
 #tBomb{right:calc(136px + env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:64px;height:64px}
 #tRkt{right:calc(40px + env(safe-area-inset-right,0px));bottom:calc(140px + env(safe-area-inset-bottom,0px));width:64px;height:64px}
@@ -304,12 +312,18 @@ body.touch #obj .o{font-size:14px}
 body.touch #sub{top:calc(58px + env(safe-area-inset-top,0px));font-size:14px;max-width:44vw}
 body.touch #toast{font-size:16px;letter-spacing:.12em}
 body.touch #prompt{bottom:calc(2px + env(safe-area-inset-bottom,0px));padding:0 10px;font-size:15px;letter-spacing:.02em;line-height:18px;gap:8px;white-space:nowrap;max-width:none}   /* (the strip under the controls, which end 20 px and more above the edge) */
-body.touch #toast{white-space:normal;text-align:center;line-height:1.15;width:max-content;max-width:min(44vw,calc(100vw - 484px))}   /* (clear of the throttle, whichever line they end up on) */
+body.touch #toast{white-space:normal;text-align:center;line-height:1.15;width:max-content;padding:0;box-shadow:0 0 0 4px rgba(8,12,16,.8);max-width:min(44vw,calc(100vw - 484px))}   /* (clear of the throttle, whichever line they end up on) */
 body.touch #feed{top:118px;font-size:12px;letter-spacing:.02em}
 body.touch #feed div{max-width:calc(28vw - 24px)}   /* (it stops short of the radio line) */
 body.touch #feed div:nth-child(n+3){display:none}
 @media (max-height:460px) and (orientation:landscape){body.touch #sub{top:calc(34px + env(safe-area-inset-top,0px))}}   /* a phone held sideways: the words start right under the compass, to stay off the gun sight */
 @media (max-width:700px) and (orientation:landscape){body.touch #feed div:nth-child(n+2){display:none}body.touch #sub{font-size:13px;line-height:1.25;padding:5px 12px}}   /* a small phone held sideways */
+@media (max-height:340px) and (orientation:landscape){   /* the lowest of them (568x320): the controls a little smaller and further out, so that the two panels fit between them; a message in two lines over the buttons, not a column of single words between them; the kills beside the rocket button, not under it; and an order that is done leaves the list */
+  #tStick{left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:124px;height:124px}#tThr{left:calc(144px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:42px;height:124px}
+  #tFire{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:88px;height:88px}#tBomb{right:calc(112px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:58px;height:58px;font-size:13px}#tRkt{right:calc(26px + env(safe-area-inset-right,0px));bottom:calc(122px + env(safe-area-inset-bottom,0px));width:58px;height:58px;font-size:13px}
+  #tGear{right:calc(107px + env(safe-area-inset-right,0px));bottom:calc(100px + env(safe-area-inset-bottom,0px));width:50px;height:50px}#tLand{right:calc(163px + env(safe-area-inset-right,0px));bottom:calc(100px + env(safe-area-inset-bottom,0px));width:50px;height:50px}
+  body.touch #toast{top:40px;max-width:248px;font-size:13px;letter-spacing:.03em}body.touch #feed{right:70px;font-size:11px}body.touch #feed div{max-width:114px;padding:1px 7px}body.touch #sub{font-size:12px;padding:3px 10px;max-width:250px}body.touch #obj .o{font-size:13px}body.touch #obj .o.done{display:none}
+}
 /* a phone held upright: the stick and the throttle on the left with Land and Gear over them, Fire on the right with Bomb and
    Rocket over it, the two panels above those, beside Land and Gear (js/hud.js, dash), and the words under the objectives and the radar */
 @media (orientation:portrait){
@@ -550,7 +564,7 @@ if (!window.IW_LOCKED) {
       <div class="scroll"><div class="over" id="fOver" hidden><div class="score"><span class="k">Score</span><b id="fScore"></b><span id="fBest"></span></div><div class="tally" id="fTally"></div></div>
       <p class="why" id="fWhy"></p>
       <div class="tip" id="fTip" hidden><b>Next time</b><span id="fTipTx"></span></div></div>
-      <div class="row"><button class="btn cta" id="fCp">From checkpoint</button><button class="btn" id="fRestart">Restart</button><button class="btn ghost" data-go="campaign">Flight plan</button></div>
+      <div class="row"><button class="btn cta" id="fCp">From checkpoint</button><button class="btn" id="fRestart">Restart</button><button class="btn" id="fAir" hidden>Restart in the air</button><button class="btn ghost" data-go="campaign">Flight plan</button></div>
     </div>
   </div>
 

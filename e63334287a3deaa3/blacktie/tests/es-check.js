@@ -9,7 +9,7 @@
  */
 const { ok, page, run } = require('./lib'), fs = require('fs'), path = require('path'), JS = path.join(__dirname, '../js');
 // shown as they are in both languages: names, keys, units
-const SAME = ['Agent', 'Agent 00X', '00X', 'Back Room', 'EN', 'ES', 'Esc', 'Tab', 'Shift', 'Mouse', 'Start', 'W A S D', 'LT', 'RT', 'LB', 'RB', 'Normal', 'No', 'Radio', 'Rifles', 'km/h', 'Piazza Duomo, Amalfi', 'Spider', 'English', 'Español',
+const SAME = ['Agent', 'Agent 00X', '00X', 'Back Room', 'EN', 'ES', 'Esc', 'Tab', 'Shift', 'Mouse', 'Start', 'W A S D', 'LT', 'RT', 'LB', 'RB', 'Normal', 'No', 'Nora', 'Radio', 'Rifles', 'km/h', 'Piazza Duomo, Amalfi', 'Spider', 'English', 'Español',
   'Corsa 9', 'Bastion .44', 'Cicada SMG', 'Tern Carbine', 'Gale AR', 'Breaker Pump', 'Twinbore', 'Longreach', 'Mauler LMG', 'Thumper GL', 'Hornet RL', 'Lucciola', 'Brezza Spider', 'Porta della Marina', 'Villa Calcara', 'Language / Idioma'];
 const INIT = () => {
   // everything given to lang.js, and everything asked of it
@@ -69,7 +69,7 @@ async function tour(b, size, name) {
   await p.evaluate(() => { document.getElementById('setBack').click(); document.getElementById('btnControls').click(); });
   for (const c of ['keys', 'pad', 'touch']) { await p.evaluate(c => document.querySelector('#ctlTabs [data-c=' + c + ']').click(), c); await look('controls ' + c, true); }
   await p.evaluate(() => document.getElementById('ctlBack').click());
-  for (const id of ['villa', 'piazza', 'chase', 'tail', 'free', 'job-high', 'job-hold']) {
+  for (const id of ['villa', 'piazza', 'chase', 'tail', 'door', 'free', 'job-high', 'job-hold']) {
     await p.evaluate(id => { const t = window.__RP__; t.start(id); RP.settings.vibrate = false; t.step(70); }, id); await look(id, true);
     // each of its objectives with its hint, for the device in hand, then what the radio says loudest and longest over it
     const n = await p.evaluate(id => RP.missions.list[id].steps.length, id);
@@ -110,9 +110,9 @@ run({
     // ---- the code: what is given to RP.t, to the HUD and to the page, and every other string that reads like a sentence
     const found = new Map(), lit = "'(?:[^'\\\\\\n]|\\\\.)*'", say = s => (0, eval)(s);
     const NOT = /^(Escape|Space|Enter|Tab|Barlow|Arrow|Key[A-Z]|Digit|Shift(Left|Right)|Control|Alt|Bracket|Minus|Equal|Mouse\d|Spine|Head$|Hair$|Upper|Lower|Not|Bad|BUTTON|SELECT|A$|M\d|THREE|Chest$|(Door|Nose|Car) gun$)/;   // (keys, bones, and three guns nobody is told the name of)
-    ['main', 'hud', 'map', 'jobs', 'goals', 'missions', 'tail', 'tailbeats', 'ai', 'guards', 'items', 'vehicles', 'pursuit', 'roadblock', 'heli', 'searchlight', 'player', 'combat', 'weapons'].forEach(f => {
+    ['main', 'hud', 'map', 'jobs', 'goals', 'missions', 'tail', 'tailbeats', 'door', 'ai', 'guards', 'items', 'vehicles', 'pursuit', 'roadblock', 'heli', 'searchlight', 'player', 'combat', 'weapons'].forEach(f => {
       const t = fs.readFileSync(path.join(JS, f + '.js'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}])\/\/.*$/gm, '$1'); let m;
-      const put = s => { const who = /^(Courier|Auditor|Townsperson):/.exec(s); if (who) found.set(who[1], f); s = s.replace(/^(Radio|Courier|Auditor|Townsperson):\s*/, '').trim(); if (/[A-Za-z]{2}/.test(s)) found.set(s, f); };
+      const put = s => { const who = /^(Courier|Auditor|Townsperson|Nora|Sentry):/.exec(s); if (who) found.set(who[1], f); s = s.replace(/^(Radio|Courier|Auditor|Townsperson|Nora|Sentry):\s*/, '').trim(); if (/[A-Za-z]{2}/.test(s)) found.set(s, f); };
       for (const re of [new RegExp('\\b(?:RP\\.)?t\\((?:[\\w.!= ()|]+\\? )?(' + lit + ')(?: : (' + lit + '))?', 'g'), new RegExp("emit\\('(?:sub|toast|callout)', (" + lit + ')', 'g'), new RegExp('textContent = (' + lit + ')', 'g'), new RegExp('interactable\\((' + lit + ')', 'g')]) while ((m = re.exec(t))) [m[1], m[2]].forEach(s => { if (s) put(say(s)); });
       const any = new RegExp(lit, 'g'); while ((m = any.exec(t))) { const s = say(m[0]).trim(); if (/^[A-Z0-9][a-z']+( |$|[.!?,:])/.test(s) && !/[<>;=]|px|rgba/.test(s) && !NOT.test(s)) put(s); }
     });
