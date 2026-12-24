@@ -7,7 +7,7 @@ Everything here is numpy and scipy. Units: the source's own size until `reshape`
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as spl
 from scipy.spatial import cKDTree
 from gltfio import Gltf
-import skel
+import skel, head
 
 MOUTH = (1.778, 1.368)  # the corner of the mouth in the source, (y, z)
 WITHERS = 1.66          # metres at the withers once reshaped: a tall stock horse
@@ -57,7 +57,9 @@ def weights(W, F, sharp=2.5):
         if base in ('scap', 'hum'): allow[:, i] &= (z > -0.25) & (z < 0.85) & (y < 1.95)
         if base in ('tib', 'hcn', 'hpa', 'hhf'): allow[:, i] &= (z < -0.55) & (y < 1.35)
         if base == 'fem': allow[:, i] &= (z < -0.45)
-        if base == 'ear': allow[:, i] &= (y > 2.3) & (z > 0.98) & (x * side > 0.03)
+        if base == 'ear':                                          # the ear's own flap only: what lies past its root along the ear. (The top of the skull is nearer
+            e = seg[i][1] - seg[i][0]; e /= np.linalg.norm(e)        # the ear's bone than the head's, and used to be given to the ears, so the forehead moved when an ear turned.)
+            allow[:, i] &= (y > 2.3) & (z > 0.98) & (x * side > 0.03) & ((W - seg[i][0]) @ e > 0.012)
         if base.startswith('tail'): allow[:, i] = False          # the source has no tail bone to weigh: grow_tail makes one
         if base == 'jaw': allow[:, i] = False                      # split from the head below, along the line of the mouth
         if base in ('neck1', 'neck2', 'neck3', 'head'): allow[:, i] &= (z > 0.2)
@@ -159,7 +161,8 @@ def shapes(names, jp, seg):
     A = {}; ax = lambda n: seg[names.index(n)][1] - seg[names.index(n)][0]
     for n in ('root', 'loin', 'back', 'chest'): A[n] = TRUNK
     A['neck1'] = thin(ax('neck1'), 0.88, 0.90); A['neck2'] = thin(ax('neck2'), 0.82, 0.82); A['neck3'] = thin(ax('neck3'), 0.82, 0.82)
-    A['head'] = np.eye(3) * 0.90; A['jaw'] = 0.90 * np.eye(3); A['earL'] = A['earR'] = np.eye(3) * 0.90
+    A['head'] = np.eye(3) * 0.90; A['jaw'] = 0.90 * np.eye(3)
+    for n in ('earL', 'earR'): e = ax(n); e = e / np.linalg.norm(e); A[n] = 0.90 * (1.10 * np.eye(3) + (1.22 - 1.10) * np.outer(e, e))      # longer ears: a draft's are short for its head
     for s in 'LR':
         A['scap' + s] = TRUNK; A['hum' + s] = TRUNK; A['rad' + s] = thin(ax('rad' + s), 0.86, 0.88, 1.06); A['can' + s] = thin(ax('can' + s), 0.74, 0.80, 1.06)
         A['pas' + s] = thin(ax('pas' + s), 0.74, 0.80); A['hof' + s] = np.diag([0.74, 0.86, 0.70])
@@ -206,13 +209,12 @@ def loops(F):
     return out
 
 
-def eyeball(W, loop, r, fwd, rings=7, segs=16):
-    """A ball set behind one socket so its front fills the opening. Returns its points, normals, triangles and, for the
-    picture, each point's place on a disc ([-1, 1] squared: the middle is the middle of the pupil, x runs along the face)."""
-    L = W[loop]; c0 = L.mean(0); _, _, vt = np.linalg.svd(L - c0); n = vt[2]
-    if n[0] * c0[0] < 0: n = -n                                                 # out of the head: away from the middle
-    reach = np.linalg.norm(L - c0, axis=1).max(); d = np.sqrt(max(r * r - (reach * 1.04) ** 2, 1e-9)); c = c0 - n * d      # the rim sits just inside the ball
-    a = fwd - n * (fwd @ n); a /= np.linalg.norm(a); b = np.cross(n, a); P = [c + n * r]; D = [[0, 0]]; cap = 1.25           # radians of the ball that are made: the rest is inside the head
+def eyeball(e, rings=8, segs=20, cap=1.15):
+    """The ball that fills one socket (e: its centre c, the way it looks n, a along the face, b toward the forehead, and
+    its radius r, from head.eye). Only the front `cap` radians are made: the rest is inside the head. Returns its points,
+    normals, triangles and, for the picture, each point's place on a disc ([-1, 1] squared: the middle is the middle of
+    the pupil, x runs along the face) and its centre."""
+    c, n, a, b, r = e['c'], e['n'], e['a'], e['b'], e['r']; P = [c + n * r]; D = [[0, 0]]
     for i in range(1, rings + 1):
         th = cap * i / rings
         for j in range(segs): ph = 2 * np.pi * j / segs; dirn = n * np.cos(th) + (a * np.cos(ph) + b * np.sin(ph)) * np.sin(th); P.append(c + dirn * r); D.append([th / cap * np.cos(ph), th / cap * np.sin(ph)])
@@ -248,9 +250,17 @@ def build(path, sharp=2.5):
     # to metres: the withers (the top line over the shoulder blade's joint) at WITHERS, the hooves on the ground
     g = P[:, 1].min(); zs = nj[names.index('scapL')][2]; top = P[(abs(P[:, 0]) < 0.04) & (abs(P[:, 2] - zs) < 0.03), 1].max(); s = WITHERS / (top - g)
     fin = lambda a: (a - [0, g, 0]) * s
-    P = fin(P); Wf = fin(Wf); nj = fin(nj); nseg = fin(nseg); N = smooth_normals(P, m['idx'], inv); isl = islands(m['idx'], len(P))
+    P = fin(P); Wf = fin(Wf); nj = fin(nj); nseg = fin(nseg)
+    # the head, reshaped from a draft horse's to a stock horse's (head.py)
+    ih = names.index('head'); ears = Wt[:, names.index('earL')] + Wt[:, names.index('earR')]; hw = Wt[:, ih] + Wt[:, names.index('jaw')] + ears
+    sockets = sorted(loops(F), key=lambda l: -Wf[l][:, 0].mean()); Wf, balls = head.sculpt(Wf, F, hw, ears, Wt[:, names.index('jaw')], nseg[ih][0], nseg[ih][1], sockets); P = Wf[inv]
+    N = smooth_normals(P, m['idx'], inv); isl = islands(m['idx'], len(P))
     out = dict(pos=P, nrm=N, uv=m['uv'], idx=m['idx'], inv=inv, welded=Wf, faces=F, wt=Wt[inv], names=names, parent=pi, joints=nj, bones=nseg, scale=s, island=isl, inside=inside[inv], src=m['pos'])
     # eyes: a ball behind each socket
-    ih = names.index('head'); fwd = nseg[ih][1] - nseg[ih][0]; fwd /= np.linalg.norm(fwd); out['eyes'] = [eyeball(Wf, lp, 0.0235, fwd) for lp in sorted(loops(F), key=lambda l: -Wf[l][:, 0].mean())]; out['sockets'] = [Wf[lp] for lp in sorted(loops(F), key=lambda l: -Wf[l][:, 0].mean())]
+    out['eyes'] = [eyeball(e) for e in balls]; out['lids'] = [e['rim'] for e in balls]; out['balls'] = balls
+    # how far each point of the lids turns when the eye shuts (upper lids down, lower lids up: head.eye)
+    bl = np.zeros((len(Wf), 2))
+    for e in balls: i, u, l = e['blink']; bl[i, 0] = u; bl[i, 1] = l
+    out['blink'] = bl[inv]
     t1, t2, t3 = (nj[names.index(n)] for n in ('tail1', 'tail2', 'tail3')); out['dock'] = dock(t1 + (nj[names.index('root')] - t1) * 0.12, t2, t3, 0.047)
     return out

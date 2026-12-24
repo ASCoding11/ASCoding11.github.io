@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import shape, paint, hair
 
 SIZE = 2048
+LID_UP, LID_LO = 1.5, 0.5          # the most an upper and a lower eyelid's point can turn, in radians (stored as 0..1 of these)
 
 
 def top4(W):
@@ -53,12 +54,16 @@ def main(src, raw):
             d = np.array([np.sin(a), np.cos(a)]); q = sl[:, :2] - [0, cy]; along = q @ d; off = abs(q @ np.array([d[1], -d[0]])); m = off < 0.05; r = float(along[m].max()) if m.any() else 0.2; ring.append([round(r * d[0], 4), round(cy + r * d[1], 4)])
         rings.append(dict(z=float(z), pts=ring))
     info['rings'] = rings
+    # the eyelids: how far each point turns when the eye shuts goes with the body's points (x upper lids, of LID_UP
+    # radians; y lower lids, of LID_LO), and the game is told the line each eye's lids turn about
+    lid = np.zeros((len(pos), 4)); k = len(b['pos']); lid[:k, 0] = np.clip(b['blink'][:, 0] / LID_UP, 0, 1); lid[:k, 1] = np.clip(b['blink'][:, 1] / LID_LO, 0, 1)
+    info['lids'] = [dict(c=[float(v) for v in e['c']], axis=[float(v) for v in e['axis']]) for e in b['balls']]; info['lid'] = [LID_UP, LID_LO]
     # ---- write
     blob = bytearray(); meshes = []
     def put(a, dt): o = len(blob); blob.extend(np.ascontiguousarray(a, dt).tobytes()); return o
     def mesh(name, pos, nrm, uv, mat, wt, idx):
         o, w = top4(wt); meshes.append(dict(name=name, n=len(pos), tris=len(idx), at=dict(pos=put(pos, np.float32), nrm=put(nrm, np.float32), uv=put(uv, np.float32), mat=put(mat, np.float32), jnt=put(o, np.uint32), wgt=put(w, np.float32), idx=put(idx, np.uint32))))
-    mesh('Body', pos, nrm, uv, np.zeros((len(pos), 4)), wt, idx); mesh('Hair', h['pos'], h['nrm'], h['uv'], h['mat'], h['wt'], h['idx'])
+    mesh('Body', pos, nrm, uv, lid, wt, idx); mesh('Hair', h['pos'], h['nrm'], h['uv'], h['mat'], h['wt'], h['idx'])
     joints = []
     for i, nme in enumerate(names):
         p = b['parent'][i]; t = J[i] - (J[p] if p >= 0 else 0); ibm = np.eye(4); ibm[:3, 3] = -J[i]; joints.append(dict(name=nme, parent=int(p), t=[float(v) for v in t], q=[0, 0, 0, 1], ibm=[float(v) for v in ibm.T.reshape(-1)], end=[float(v) for v in b['bones'][i][1]]))

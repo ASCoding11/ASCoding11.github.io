@@ -15,7 +15,8 @@
  * roughness, detail.b the white the source had painted down the face; masks.r bare skin, masks.g hoof, masks.b eye
  * (1) or the tail's dock, coloured as the long hair is (0.5).
  * Every coat is a few colours and markings (COATS); white socks and stars are drawn from where a point is on the horse
- * at rest, so each coat has its own. Mane, forelock and tail are cards carrying a picture of strands.
+ * at rest, so each coat has its own. Mane, forelock, eyelashes and tail are cards carrying a picture of strands.
+ * The eyes blink: the file says how far each point of a lid turns when its eye shuts (see LID below).
  *
  * It moves on a real horse's joints (shoulder blade, shoulder, elbow, knee, fetlock; hip, stifle, hock, fetlock) in four
  * gaits with their true footfalls: the four-beat walk, the two-beat trot, the three-beat canter and the four-beat gallop.
@@ -25,7 +26,7 @@
 (function () {
 'use strict';
 const LS = window.LS, T = LS.T, MK = LS.MK, gfx = LS.gfx, { clamp, lerp, smooth } = LS, PI = Math.PI, TAU = PI * 2;
-const horse = LS.horse = { ready: false }, VERSION = '1';
+const horse = LS.horse = { ready: false }, VERSION = '2';
 horse.dir = document.currentScript ? document.currentScript.src.replace(/js\/[^/]*$/, '') + 'assets/horse/' : 'assets/horse/';
 const IDENT = new T.Matrix4(), V1 = new T.Vector3(), V2 = new T.Vector3(), V3 = new T.Vector3(), M1 = new T.Matrix4();
 const ease = (a, b, k) => a + (b - a) * k, hex = (c) => { const a = MK.rgb(c); return new T.Vector3(a[0], a[1], a[2]); };
@@ -77,20 +78,35 @@ horse.adopt = function (A) {
   A.Rig = function (id, low) { return horse.ready && /^(horse|mustang)_/.test(id) && COATS[id.replace(/^[a-z]+_/, '')] ? new HorseRig(id, low) : new Old(id, low); }; A.Rig.horse = true; horse.A = A;
 };
 
+// ---------- the eyelids ----------
+// The model says how far each point of a lid turns when its eye shuts (tools/horse/head.py); the points turn about the
+// line through the middle of the eye, so a lid slides over the ball instead of cutting through it. hsLid(p, 1.0, turn)
+// moves a point and hsLid(n, 0.0, turn) a direction; `turn` is the angle for the eye fully shut, uBlink how shut it is.
+const LID = ['uniform float uBlink; uniform vec3 uLidC[2], uLidA[2];',
+  'vec3 hsLid(vec3 p, float at, float turn) { float th = turn * uBlink; if (abs(th) < 1e-5) return p;',
+  '  vec3 ax = position.x < 0.0 ? uLidA[1] : uLidA[0], c = (position.x < 0.0 ? uLidC[1] : uLidC[0]) * at, q = p - c; float cs = cos(th), sn = sin(th);',
+  '  return c + q * cs + cross(ax, q) * sn + ax * dot(ax, q) * (1.0 - cs); }'].join('\n') + '\n';
+function lidUniforms(t) {
+  if (!t.lids) { const l = t.info.lids || [{ c: [0, 0, 0], axis: [0, 0, 1] }, { c: [0, 0, 0], axis: [0, 0, 1] }], v = (a) => new T.Vector3().fromArray(a); t.lids = { uLidC: { value: l.map((e) => v(e.c)) }, uLidA: { value: l.map((e) => v(e.axis)) } }; t.lidTurn = (t.info.lid || [1.5, 0.5]).map((x) => x.toFixed(3)); }
+  return t.lids;
+}
+
 // ---------- how the coat is shaded ----------
-const coatMats = {};
+// Each horse has its own copy, because its eyes blink by themselves (uBlink); the copies of one coat share the rest.
+const coatU = {};
 function coatMaterial(name) {
-  if (coatMats[name]) return coatMats[name];
-  const c = COATS[name], t = horse.tpl, at = t.at, u = {
+  const c = COATS[name], t = horse.tpl, at = t.at, u = Object.assign({ uBlink: { value: 0 } }, lidUniforms(t), coatU[name] || (coatU[name] = {
     uMasks: { value: t.masks }, uGrain: { value: gfx.noise }, uCoat: { value: hex(c.coat) }, uBelly: { value: hex(c.belly) }, uTop: { value: hex(c.top) }, uPoint: { value: hex(c.point) }, uSkinC: { value: hex(c.skin || '#3a3230') }, uMane: { value: hex(c.mane) },
     uSock: { value: new T.Vector4(c.sock[0], c.sock[1], c.sock[2], c.sock[3]) }, uMark: { value: new T.Vector4(c.blaze || 0, c.star || 0, c.stripe || 0, c.dapple || 0) }, uPointK: { value: c.pointK || 0 },
     // the forehead (between and a little above the eyes) and the muzzle, which markings and dark points are measured from
     uBrow: { value: new T.Vector3().fromArray(t.info.brow) }, uMuz: { value: new T.Vector3().fromArray(t.info.muzzle) }, uEar: { value: new T.Vector3(0, t.info.height, at.earL.z + 0.03) }
-  };
+  }));
   const m = new T.MeshStandardMaterial({ map: t.detail, normalMap: t.normal, metalness: 0, roughness: 0.6, envMap: gfx.env || null, envMapIntensity: 0.28 }); m.normalScale.set(0.9, 0.9); m.userData.u = u;
   m.onBeforeCompile = function (s) {
     const q = m.userData.u, A = horse.A && horse.A.U; for (const k in q) s.uniforms[k] = q[k]; s.uniforms.uSkyC = LS.U.uSkyC; s.uniforms.uThermal = A ? A.uThermal : { value: 0 }; s.uniforms.uFill = A ? A.uFill : { value: new T.Vector3() };
-    s.vertexShader = 'varying vec3 vRest;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vRest = position;');
+    const turn = '_mat.x * ' + t.lidTurn[0] + ' - _mat.y * ' + t.lidTurn[1];                   // upper lids come down, lower lids rise a little
+    s.vertexShader = 'attribute vec4 _mat; varying vec3 vRest;\n' + LID + s.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n objectNormal = hsLid(objectNormal, 0.0, ' + turn + ');')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n vRest = position; transformed = hsLid(transformed, 1.0, ' + turn + ');');
     s.fragmentShader = ['uniform sampler2D uMasks, uGrain; uniform vec3 uCoat, uBelly, uTop, uPoint, uSkinC, uMane, uBrow, uMuz, uEar, uSkyC, uFill; uniform vec4 uSock, uMark; uniform float uPointK, uThermal; varying vec3 vRest;',
       'float hsHoof = 0.0, hsEye = 0.0, hsSkin = 0.0, hsGloss = 0.0, hsDet = 1.0;'].join('\n') + '\n' + s.fragmentShader
       .replace('#include <map_fragment>', [
@@ -116,39 +132,46 @@ function coatMaterial(name) {
         '  float pinkK = face; { float w = 0.012 + 0.012 * sin(al * 23.0) + 0.02 * smoothstep(0.3, 0.45, al); float on = uMark.z * step(0.0, al) * step(al, 0.52) * step(0.0, dot(vRest - uBrow, vec3(0.0, 0.6, 0.8)) + 0.2), sx = abs(rp.x) + n * 0.012;',
         '    face = max(face, on * (1.0 - smoothstep(w, w + 0.01, sx))); pinkK = max(face, on * (1.0 - smoothstep(w - 0.01, w + 0.045, sx + fine * 0.03))); }',
         '  float white = max(sock, face * head); vec3 col = mix(coat, vec3(0.66, 0.64, 0.6), white) * det * (0.93 + 0.16 * fine);',
-        // bare skin: dark, pink where the hair over it is white
-        '  vec3 skin = mix(uSkinC, vec3(0.6, 0.36, 0.33), max(white, pinkK) * head * 0.85) * (0.55 + 0.45 * det); col = mix(col, skin, hsSkin);',
+        // bare skin: dark, pink where the hair over it is white, and near black where the paint is darkest (inside the
+        // nostrils and mouth, the line of the lips, the edges of the eyelids)
+        '  vec3 skin = mix(uSkinC, vec3(0.6, 0.36, 0.33), max(white, pinkK) * head * 0.85) * (0.55 + 0.45 * det) * smoothstep(0.0, 0.7, det); col = mix(col, skin, hsSkin);',
         // horn: dark, pale under a white sock, with the fine upright grain a hoof wall has
         '  vec3 horn = mix(vec3(0.055, 0.047, 0.04), vec3(0.5, 0.42, 0.31), step(0.001, sh) * 0.9) * (0.72 + 0.5 * texture2D(uGrain, vec2(rp.x * 14.0 + rp.z * 14.0, rp.y * 1.5)).r) * (0.8 + 0.2 * det);',
-        '  col = mix(col, horn, hsHoof); col = mix(col, uMane * (0.55 + 0.5 * det), dock); col = mix(col, vec3(0.06, 0.028, 0.012) * det, hsEye);',
+        '  col = mix(col, horn, hsHoof); col = mix(col, uMane * (0.55 + 0.5 * det), dock); col = mix(col, vec3(0.034, 0.015, 0.007) * det, hsEye);',
         '  diffuseColor.rgb = col; }'].join('\n'))
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(mix(clamp(hsGloss * 0.85 + 0.2, 0.36, 0.9), 0.62, hsSkin), 0.42, hsHoof), 0.1, hsEye);')
-      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.specularF90 = mix(mix(0.55, 1.0, hsHoof), 0.35, hsEye); material.specularColor *= 1.0 - hsSkin * (0.4 + 0.54 * (1.0 - smoothstep(0.25, 0.6, hsDet)));')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(mix(clamp(hsGloss * 0.85 + 0.2, 0.36, 0.9), 0.78, hsSkin), 0.42, hsHoof), 0.07, hsEye);')
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.specularF90 = mix(mix(0.55, 1.0, hsHoof), 0.35, hsEye); material.specularColor *= 1.0 - hsSkin * (0.6 + 0.36 * (1.0 - smoothstep(0.25, 0.6, hsDet)));')
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n reflectedLight.indirectSpecular *= 1.0 - 0.72 * hsEye;')
       .replace('#include <lights_fragment_begin>', [
         '#include <lights_fragment_begin>',
-        // a short coat has a soft sheen where it turns from the eye, in the colour of the sky; an eye always holds a little of the sky
+        // a short coat has a soft sheen where it turns from the eye, in the colour of the sky. An eye is a dark wet mirror:
+        // it holds the sky above the skyline and the darker ground below it, more strongly toward its edge
         '{ float nv = clamp(dot(normal, geometryViewDir), 0.0, 1.0); float skyK = 0.4 + 0.6 * clamp(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)) * 0.5 + 0.5, 0.0, 1.0);',
-        '  reflectedLight.indirectSpecular += uSkyC * skyK * (pow(1.0 - nv, 3.0) * smoothstep(0.0, 0.4, nv) * 0.13 * (1.0 - hsEye) + hsEye * 0.05); }'].join('\n'))
+        '  vec3 rw = normalize((vec4(reflect(-geometryViewDir, normal), 0.0) * viewMatrix).xyz);',
+        '  float mir = (0.10 + 0.5 * pow(1.0 - nv, 4.0)) * (0.14 + 0.86 * smoothstep(-0.05, 0.08, rw.y)) * (1.0 - 0.4 * smoothstep(0.3, 0.95, rw.y));',
+        '  reflectedLight.indirectSpecular += uSkyC * (skyK * pow(1.0 - nv, 3.0) * smoothstep(0.0, 0.4, nv) * 0.13 * (1.0 - hsEye) + hsEye * mir); }'].join('\n'))
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * uFill * (0.7 + 0.3 * normal.y);')
       .replace('#include <dithering_fragment>', '#include <dithering_fragment>\n if (uThermal > .5) { float h = .72 + .28 * clamp(dot(normalize(vViewPosition), normal), 0., 1.); float dd = exp(-length(vViewPosition) * .0011); gl_FragColor.rgb = mix(vec3(.2), mix(vec3(1., .62, .2), vec3(1., .97, .85), h * h), h * dd); }');
   };
-  m.customProgramCacheKey = () => 'ls-horse';
-  return (coatMats[name] = gfx.lit(m));
+  m.customProgramCacheKey = () => 'ls-horse3';
+  return gfx.lit(m);
 }
 // Long hair: cards lit as one soft mass (their normals point out from the neck and dock), no shadow cast. Each horse has
 // its own copy, because the wind in it is the horse's own speed (uGo: how fast 0..1, time).
 function hairMaterial(name) {
-  const c = COATS[name], t = horse.tpl, u = { uHair: { value: hex(c.mane) }, uGo: { value: new T.Vector2(0, 0) } };
+  const c = COATS[name], t = horse.tpl, u = Object.assign({ uHair: { value: hex(c.mane) }, uGo: { value: new T.Vector2(0, 0) }, uBlink: { value: 0 } }, lidUniforms(t));
   const m = new T.MeshStandardMaterial({ map: t.hair, alphaTest: 0.34, side: T.DoubleSide, roughness: 0.86, metalness: 0 }); m.userData.u = u;
   m.onBeforeCompile = function (s) {
-    s.uniforms.uHair = m.userData.u.uHair; s.uniforms.uGo = m.userData.u.uGo;
-    s.vertexShader = 'attribute vec4 _mat; uniform vec2 uGo; varying vec4 vMat;\n' + s.vertexShader.replace('#include <begin_vertex>', ['#include <begin_vertex>',
+    for (const k in m.userData.u) s.uniforms[k] = m.userData.u[k];
+    s.vertexShader = 'attribute vec4 _mat; uniform vec2 uGo; varying vec4 vMat;\n' + LID + s.vertexShader.replace('#include <begin_vertex>', ['#include <begin_vertex>',
+      // (an eyelash is marked by a kind of 0.5, and keeps its lid's turn where a lock keeps its random number)
+      ' transformed = hsLid(transformed, 1.0, (1.0 - abs(_mat.z * 2.0 - 1.0)) * _mat.y * ' + t.lidTurn[0] + ');',
       ' vMat = _mat; { float sw = _mat.x, ph = _mat.y * 6.283, mane = 1.0 - _mat.z;',
       '   transformed.z -= sw * uGo.x * mane * (0.12 + 0.05 * sin(uGo.y * 11.0 + ph + position.z * 7.0)); transformed.y += sw * uGo.x * mane * (0.075 + 0.03 * sin(uGo.y * 13.0 + ph * 2.0));',
       '   transformed.x += sw * (0.004 + 0.03 * uGo.x) * sin(uGo.y * (1.6 + 7.0 * uGo.x) + ph * 3.0 + position.y * 5.0); }'].join('\n'));
     s.fragmentShader = 'uniform vec3 uHair; varying vec4 vMat;\n' + s.fragmentShader
-      .replace('#include <map_fragment>', '#include <map_fragment>\n float hsStrand = sampledDiffuseColor.r; diffuseColor.rgb = uHair * (0.42 + 0.95 * hsStrand) * vMat.w * (1.0 + 0.25 * vMat.x);')
+      // (eyelashes are dark whatever the mane: white ones on a palomino or a grey showed as white flecks at the eye)
+      .replace('#include <map_fragment>', '#include <map_fragment>\n float hsStrand = sampledDiffuseColor.r; diffuseColor.rgb = mix(uHair, vec3(0.03, 0.025, 0.02) + uHair * 0.06, 1.0 - abs(vMat.z * 2.0 - 1.0)) * (0.42 + 0.95 * hsStrand) * vMat.w * (1.0 + 0.25 * vMat.x);')
       .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.07; material.specularF90 = 0.03;')
       // the shine of hair runs in a band across the strands, not in a spot: worked out from which way the strands lie on
@@ -157,9 +180,11 @@ function hairMaterial(name) {
         '{ vec3 q0 = dFdx(vViewPosition), q1 = dFdy(vViewPosition); vec2 s0 = dFdx(vMapUv), s1 = dFdy(vMapUv); vec3 along = normalize(q1 * s0.x - q0 * s1.x + vec3(1e-7));',
         '  float th = dot(along, normalize(directionalLights[0].direction + geometryViewDir)), band = pow(max(0.0, 1.0 - th * th), 44.0);',
         '  float sun = dot(reflectedLight.directDiffuse, vec3(0.3333)) / max(dot(diffuseColor.rgb, vec3(0.3333)), 1e-4);',
-        '  reflectedLight.directSpecular += mix(vec3(1.0), normalize(uHair + 0.02) * 1.5, 0.45) * (sun * band * hsStrand * hsStrand * 0.055); }', '#endif'].join('\n'));
+        // (not on a card seen edge on, where the whole lock would light up at once: the forelock from the side)
+        '  band *= smoothstep(0.12, 0.5, abs(dot(normal, geometryViewDir)));',
+        '  reflectedLight.directSpecular += mix(vec3(1.0), normalize(uHair + 0.02) * 1.5, 0.45) * (sun * band * hsStrand * hsStrand * 0.055) * abs(vMat.z * 2.0 - 1.0); }', '#endif'].join('\n'));
   };
-  m.customProgramCacheKey = () => 'ls-horsehair3';
+  m.customProgramCacheKey = () => 'ls-horsehair5';
   return gfx.lit(m);
 }
 
@@ -202,7 +227,7 @@ class HorseRig {
     if (this.tack && horse.tack) { const own = {}; for (const e of horse.tack.bones(t)) { const b = new T.Bone(), pa = t.at[e.parent] || own[e.parent]; own[e.name] = { x: e.pos[0], y: e.pos[1], z: e.pos[2] }; b.name = e.name; b.position.set(e.pos[0] - pa.x, e.pos[1] - pa.y, e.pos[2] - pa.z); B[e.parent].add(b); B[e.name] = b; bones.push(b); ibm.push(new T.Matrix4().makeTranslation(-e.pos[0], -e.pos[1], -e.pos[2])); } }
     const skel = this.skel = new T.Skeleton(bones, ibm), sphere = new T.Sphere(new T.Vector3(0, 1.0, 0), 2.1), all = this.all = [];
     const add = (geo, mat, cast) => { const m = new T.SkinnedMesh(geo, mat); m.bind(skel, IDENT); m.boundingSphere = sphere; m.castShadow = cast; m.receiveShadow = true; m.userData.cast = cast; this.g.add(m); all.push(m); return m; };
-    const cm = coatMaterial(coat); this.hairMat = hairMaterial(coat);
+    const cm = this.coatMat = coatMaterial(coat); this.hairMat = hairMaterial(coat); this.wink = 1.5 + Math.random() * 4;
     this.lods = [[add(t.geo.Body, cm, true)], [add(t.geo.LOD1, cm, true)], [add(t.geo.LOD2, cm, true)]]; this.mesh = this.lods[0][0];
     const hm = add(t.geo.Hair, this.hairMat, false); for (const l of this.lods) l.push(hm);
     this.shade = shadeMesh(sphere); this.g.add(this.shade); all.push(this.shade); this.lods[0].push(this.shade); this.lods[1].push(this.shade);
@@ -243,6 +268,11 @@ class HorseRig {
     const stride = strideAt(v), move = smooth(0.05, 0.7, v), duty = mixG('d'); if (v > 0.01) this.phase = (this.phase + dt * v / stride) % 1;
     const ph = this.phase, fall = s.fall || 0, up = 1 - smooth(0, 0.5, fall), limp = smooth(0.2, 0.9, fall), run = smooth(5.5, 11, v), gal = smooth(9, 13, v), br = Math.sin(t * 1.5 + this.rnd);
     this.go = ease(this.go, smooth(2.5, 12, v), k2); this.hairMat.userData.u.uGo.value.set(this.go, t);
+    // the eyes: a blink every few seconds (shut in a tenth of a second, open again in two), half shut while it lies at
+    // rest, and left a little shut once it is down for good
+    this.wink -= dt; if (this.wink < -0.34) this.wink = 2 + Math.random() * 5;
+    const wk = -this.wink, shut = Math.max(wk <= 0 || limp > 0.5 ? 0 : wk < 0.1 ? smooth(0, 0.1, wk) : 1 - smooth(0.12, 0.34, wk), 0.5 * c.lie * (1 - limp), 0.3 * limp);
+    this.coatMat.userData.u.uBlink.value = this.hairMat.userData.u.uBlink.value = shut;
     // ---- where each hoof is in its step (worked out first: the trunk bends to help the legs reach)
     const reach = stride * duty * 0.5 * move, liftH = mixG('lift') * move, fold = mixG('fold') * move, brk = mixG('brk') * move, sink = (0.1 + 0.22 * smooth(2, 10, v));
     for (let i = 0; i < 4; i++) {
@@ -323,7 +353,7 @@ class HorseRig {
     if (gfx.cam && dt > 0) { const d2 = this.g.position.distanceToSquared(gfx.cam.position); this.lod(d2 < 16 * 16 ? 0 : d2 < 52 * 52 ? 1 : 2); }
     if (this.tackOn && this.tackOn.step) this.tackOn.step(this, dt);
   }
-  dispose() { this.hairMat.dispose(); this.skel.dispose(); this.shade.geometry.dispose(); if (this.tackOn && this.tackOn.dispose) this.tackOn.dispose(this); }
+  dispose() { this.coatMat.dispose(); this.hairMat.dispose(); this.skel.dispose(); this.shade.geometry.dispose(); if (this.tackOn && this.tackOn.dispose) this.tackOn.dispose(this); }
 }
 horse.Rig = HorseRig;
 // the height of the back's middle line at z, and how far out the barrel's side is there, from the file's measurements
