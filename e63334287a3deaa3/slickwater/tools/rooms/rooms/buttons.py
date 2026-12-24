@@ -7,12 +7,12 @@ def drawers(R, z0, n, x, side, seed):   # along z from z0, n across; side 1: on 
     for i in range(n):
         for j in range(m):
             z, y = z0 + (i + .5) * w, .455 + j * h; o = .02 + (.07 if r.random() < .012 else 0); R.box(fx - side * .02 + side * o / 2, y, z, o + .01, h - .012, w - .012, 'paper', ('#b59c6e', '#a88c5c', '#bfa87c')[int(r.integers(3))], bevel=0)
-            f = fx - side * .015 + side * o; c = COL[int((i // 3 * 5 + j // 4 * 3 + r.integers(4)) % len(COL))]; q = (.019, .025, .031, .036)[int(r.integers(4))]; mat = ('plastic', 'plastic', 'enamel', 'brass')[int(r.integers(4))]; R.tube([(f, y + h / 2, z), (f + side * .008, y + h / 2, z)], q, mat, c if mat != 'brass' else '#c9a050', n=9)
+            f = fx - side * .015 + side * o; c = COL[int((i // 3 * 5 + j // 4 * 3 + r.integers(4)) % len(COL))]; q = (.019, .025, .031, .036)[int(r.integers(4))]; mat = ('plastic', 'plastic', 'enamel', 'brass')[int(r.integers(4))]; R.tube([(f, y + h / 2, z), (f + side * .008, y + h / 2, z)], q, mat, c if mat != 'brass' else '#c9a050', n=8)
             if .75 < y < 1.95: R.box(f + side * .0084, y + h / 2 - q * .3, z, .0008, q * .6, q * .6, 'plastic', '#241c16', bevel=0, skip='bn')
 def ribbons(R, x, y, z, L, seed, r0=.075):   # rolls on a rod along z
     r = np.random.default_rng(seed); R.tube([(x, y, z - L / 2), (x, y, z + L / 2)], .008, 'steel', n=6); u = -L / 2 + .02
     while u < L / 2 - .05:
-        w = .02 + r.random() * .045; q = r0 * (.65 + .35 * r.random()); c = COL[int(r.integers(len(COL)))]; R.tube([(x, y, z + u), (x, y, z + u + w)], q, 'velvet', c, n=10); [R.tube([(x, y, z + u + e), (x, y, z + u + e + .002)], q + .008, 'paper', '#e6dcc4', n=10) for e in (-.003, w)]
+        w = .02 + r.random() * .045; q = r0 * (.65 + .35 * r.random()); c = COL[int(r.integers(len(COL)))]; R.tube([(x, y, z + u), (x, y, z + u + w)], q, 'velvet', c, n=10); [R.tube([(x, y, z + u + e), (x, y, z + u + e + .002)], q + .008, 'paper', '#e6dcc4', n=9) for e in (-.003,)]
         if r.random() < .5: R.box(x + q * .98, y - .16, z + u + w / 2, .002, .16, w * .9, 'velvet', c, bevel=0)
         u += w + .012
 def make():
@@ -27,13 +27,13 @@ def make():
     for i in range(8):
         for s in (-1, 1):
             tx, tz = x + s * .33, z0 + .24 + i * .36; R.box(tx, .87, tz, .24, .012, .31, 'walnut', '#8a6038', bevel=.002); [R.box(tx + e * .117, .87, tz, .008, .035, .31, 'walnut', '#8a6038', bevel=0) for e in (-1, 1)]; [R.box(tx, .87, tz + e * .152, .24, .035, .008, 'walnut', '#8a6038', bevel=0) for e in (-1, 1)]; c = COL[(i * 3 + s) % len(COL)]
-            for _ in range(20): q = .012 + r.random() * .008; R.lathe([(q, 0), (q, .004), (0, .0045)], tx + r.uniform(-.095, .095), .883 + r.random() * .008, tz + r.uniform(-.13, .13), 'plastic', c if r.random() < .8 else COL[int(r.integers(len(COL)))], 8)
+            for _ in range(15): q = .013 + r.random() * .009; R.lathe([(q, 0), (q, .004), (0, .0045)], tx + r.uniform(-.095, .095), .883 + r.random() * .008, tz + r.uniform(-.13, .13), 'plastic', c if r.random() < .8 else COL[int(r.integers(len(COL)))], 6)
     # the counter, a cutting mat, scissors on a string, spools behind
     cx, cz = .5, 6.05; R.box(cx, 0, cz, 2.3, .94, .56, 'walnut', '#4a3222', bevel=.008); R.box(cx, .94, cz, 2.4, .04, .68, 'walnut', '#7a5232', bevel=.006); R.solid(cx, 0, cz, 2.3, .98, .6, 0, 'wood', cover=True); till(R, cx - .35, .98, cz + .04, PI); tips(R, cx - .85, .98, cz - .16); R.box(cx + .55, .98, cz, .6, .006, .42, 'rubber', '#2f5a4a', bevel=0); [R.box(cx + .27 + k * .07, .9861, cz, .002, .0005, .4, 'paper', '#cfe0c8', bevel=0) for k in range(9)]
     for s in (-1, 1): R.tube([(cx + .55, .995, cz), (cx + .55 + s * .03, .995, cz - .16)], .006, 'steel', n=5); R.tube([(cx + .55 - s * .035 + math.cos(t) * .025, .995, cz + .06 + math.sin(t) * .035) for t in np.linspace(0, 2 * PI, 11)], .006, 'enamel', '#a8251d', n=5, caps=False)
     for j in range(5):
         y = 1.2 + j * .27; R.box(1.0, y, ZP - .09, 2.1, .02, .16, 'walnut', '#7a5232', bevel=.003)
-        for i in range(27): c = COL[(i // 2 + j * 3) % len(COL)]; xx = .02 + i * .075; R.lathe([(.022, 0), (.022, .012), (.012, .014), (.012, .1), (.022, .102), (.022, .114), (0, .114)], xx, y + .02, ZP - .09, 'paper', '#dccfae', 8); R.lathe([(.024, .016), (.026, .055), (.024, .098)], xx, y + .02, ZP - .09, 'velvet', c, 10)
+        for i in range(27): c = COL[(i // 2 + j * 3) % len(COL)]; xx = .02 + i * .075; R.lathe([(.022, 0), (.022, .012), (.012, .014)], xx, y + .02, ZP - .09, 'paper', '#dccfae', 7); R.lathe([(.012, .1), (.022, .102), (.022, .114), (0, .114)], xx, y + .02, ZP - .09, 'paper', '#dccfae', 7); R.lathe([(.024, .016), (.026, .055), (.024, .098)], xx, y + .02, ZP - .09, 'velvet', c, 8)
     im = sign(760, 300, '#1f3a4a', [('YES, WE HAVE IT', 'PlayfairDisplay', '#f3dfae', .34, .24), ('no, not in that blue', 'Caveat', '#f3dfae', .7, .24)], '#c9a050'); wallpic(R, im, 1.0, 2.82, ZP, 1.25, .49, PI, size=(290, 114)); im = sign(420, 120, '#f0e6cc', [('ZIPPERS $1', 'BebasNeue', '#a8251d', .5, .62)]); wallpic(R, im, a, 2.55, 1.35, .5, .143, PI / 2, size=(130, 37))
     R.tube([(a + .1, 2.38, 1.0), (a + .1, 2.38, 1.75)], .01, 'steel', n=6); [R.box(a + .1, 2.37 - l, 1.03 + i * .033, .004, l, .022, 'velvet', COL[(i * 5 + 1) % len(COL)], bevel=0) for i, l in enumerate(.5 + .5 * ((np.arange(22) * 7) % 5) / 5)]
     # the window: a dressmaker's form of buttons, more ribbon
