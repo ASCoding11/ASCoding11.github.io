@@ -433,8 +433,10 @@
   }
   A.radio = function () { if (A.ok) later('radio'); };
   A.bark = function (pos, urgent) { if (A.ok && pos) later('guard', pos, urgent); };
+  if (RP.on) RP.on('busted', function () { var p = RP.G && RP.G.player; if (p) A.say('police.got', { pos: { x: p.pos.x + 0.8, y: p.pos.y + 1.6, z: p.pos.z + 0.8 } }); });
   if (RP.on) RP.on('sub', function (text) {
-    if (!waiting || typeof text !== 'string') return; var i = text.indexOf(': '), w = waiting, said = i < 0 ? text : text.slice(i + 2), x, k;
+    if (typeof text !== 'string') return; if (!waiting) { var on = RP.t('Radio') + ': ', y; if (A.ok && text.indexOf(on) === 0 && dispatch() && (y = sentence(text.slice(on.length)))) { y.text = text; onAir(y); } return; }      // (the guards' own radio, when nobody said beforehand that it would speak)
+    var i = text.indexOf(': '), w = waiting, said = i < 0 ? text : text.slice(i + 2), x, k;
     if (w.kind === 'radio') { if (dispatch() && (x = sentence(said))) { waiting = null; x.text = text; onAir(x); } return; }
     if (!voices()) return; if (!words) { words = {}; for (k in index.voices.said) { x = index.voices.said[k]; words[x] = words[x] || k; if (x.indexOf('{p}') < 0) words[RP.t(x)] = words[RP.t(x)] || k; } }
     k = words[said] || words[text] || heardAs(said); if (k) { waiting = null; speak(k, { pos: w.pos, who: w.pos }); }

@@ -76,6 +76,8 @@
   // ------------------------------------------------------------------ Pier 11 at the foot of Wall Street: the ferry terminal. Two long roofs to queue
   // under and between them a hall of steel and glass, open at both ends and toward the pier. The same line as Pier 15's, from its own corner
   var FX = 1360, FZ = 6138, FR = 'pkWhite', GL = 'pkPane';
+  // the tree count has four trees on the pier's bare edge: none stands there (the street's planter asks F.no)
+  if (RP.Flora && RP.Flora.no) { var noTree = RP.Flora.no; RP.Flora.no = function (x, z) { return x > 1440 && x < 1530 && z > 6120 && z < 6215 || noTree(x, z); }; }
   RP.City.cuts['pk-pier11'] = { k: '5_24', b: 0 };   // (the City's plain box there, by its tile and number)
   function f11(u, v) { return [FX + u * UX - v * UZ, FZ + u * UZ + v * UX]; }
   function bump(k, u0, v0, u1, v1, y1) { var c = f11((u0 + u1) / 2, (v0 + v1) / 2); k.solid(c[0], c[1], (u1 - u0) / 2, (v1 - v0) / 2, 0, y1, YAW); }

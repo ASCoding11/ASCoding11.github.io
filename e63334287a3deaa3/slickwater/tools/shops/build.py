@@ -286,7 +286,7 @@ def main():
     total = 0; order = sorted(range(len(FR)), key=lambda i: h(i, 77)); res = {}
     OF = [{look(K[k][0]) for k in s['kinds'] if k in K} for s in SF]; WAS = before(0); lays = {i: grand(FR[i], q, i) if square(FR[i]) else q for i in order for q in [lay(FR[i], i)] if q}; pairs = []; kept = 0; names = 0; SLOT = {}
     AGAIN = [(a + '::').split(':')[:3] for s in sys.argv if s.startswith('--again=') for a in s[8:].split(',')]; AGAIN = [(a, float(b or -1e9), float(c or 1e9)) for a, b, c in AGAIN]
-    PACK = {k: re.findall(r"'(\w+)'", l) for k, l in re.findall(r"(\w+): \[\[([^\]]*)\]", re.search(r'const PACKS = \{(.*?)\};', open(ROOT + '/tools/rooms/sites.js').read(), re.S)[1])}; assert all(q in LOOKS for l in PACK.values() for q in l), PACK   # which shops an inside may stand for: the rooms' own list
+    PACK = {k: re.findall(r"'(\w+)'", l) for k, l in re.findall(r"(\w+): \[\[([^\]]*)\]", re.search(r'const PACKS = \{(.*?)\};', open(ROOT + '/tools/rooms/sites.js').read(), re.S)[1])}; PACK = {k: [q for q in l if q in LOOKS] for k, l in PACK.items()}; assert all(PACK.values()), PACK   # which shops an inside may stand for: the rooms' own list
     CORN = [q + [PACK[k]] for k, l in json.loads(re.search(r'RP\.CORNERS = (\{.*\});?', open(ROOT + '/js/rooms/corners.js').read())[1]).items() for q in l]   # the shops you can walk into stand where these were dealt: they stay
     def corner(f): return any(abs((x - f.x) * f.nx + (z - f.z) * f.nz) < 1.5 and abs((x - f.x) * f.dx + (z - f.z) * f.dz) < f.L / 2 + 1 for x, z, *_ in CORN)
     for i in lays:   # a front that stands where one stood (the tiles may be made again half a metre further on) keeps everything
@@ -336,6 +336,21 @@ def main():
             rec.append((lk, w, sg))
         # signs that stand out or hang upstairs: the tall ones of the trades here, and trades one flight up
         res[i] = (rec[::-1], q[1])   # (here everything is measured from x0, which is a front's RIGHT end as you stand before it; the game lays the shops out from the left)
+    # a garage needs a way in that a car fits through: it takes the room from the widest shop beside it, or goes; and a house of 5 m with nothing but a garage door is a house again
+    GAR = look('garage')
+    for i, (rec, up) in res.items():
+        f = FR[i]; n = sum(r[1] for r in rec)
+        if square(f) or not any(r[0] == GAR for r in rec): continue
+        l = [list(r) for r in rec]; w = f.L / n; need = math.ceil(2.9 / w)
+        if len(l) == 1:
+            if f.L < 5.2: res[i] = ([(look('none'), n, 0)], up); stat['house fronts that were only a garage door'] += 1
+            continue
+        for j in range(len(l) - 1, -1, -1):
+            if l[j][0] != GAR or l[j][1] >= need or len(l) < 2: continue
+            b = max((m for m in (j - 1, j + 1) if 0 <= m < len(l)), key=lambda m: l[m][1]); more = need - l[j][1]
+            if l[b][1] - more >= 3: l[b][1] -= more; l[j][1] = need; stat['garages made wide enough'] += 1
+            elif l[b][1] + l[j][1] <= 250: l[b][1] += l[j][1]; del l[j]; stat['garages too narrow, gone'] += 1
+        res[i] = ([tuple(r) for r in l], up)
     # the game throws its dice (colours, awnings, gates) by a front's place in its tile: who was there keeps it, the new ones fill the holes, then the last ones do
     T = collections.defaultdict(list)
     for i in sorted(res): T[FR[i].tx, FR[i].tz].append(i)

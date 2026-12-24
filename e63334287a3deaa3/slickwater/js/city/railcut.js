@@ -5,13 +5,12 @@
  *   One entry a hole: Q the pieces of its floor [kind, corner, corner, corner (, corner)], each corner [x, z, height]; together they cover the hole. S its rim, clockwise as seen
  *   on the map (north up, inside on the right), [x, z, what stands from here to the next corner]: road (a street on a bridge, dark under it), house (a wall down from a house), lot (a wall and a fence)
  *   T the tracks' middle lines · L the ladder: [x, z, the way out of the wall], in a road's side
- * The hole is cut out of the tiles' ground, triangle by triangle; City.floor and the kinds know of it. The river's surface lies under the whole city, higher than these tracks:
- * a lid nobody sees keeps it out for whoever looks in, and while you stand down there the game takes the water to be far below (RP.W.water).
+ * The digging itself, and what keeps the river out: cuts.js.
  *   RP.RailCut.at(x, z)   the hole there, or null
  */
 (function () {
   'use strict';
-  var T = THREE, C = RP.City, Y = RP.Yard, S = RP.Shape, mk = Y.make, box = mk.box, bar = mk.bar, sc = mk.sc, PI = Math.PI, O = RP.RailCut = {}, CON = Y.rgb('#8b8c8a'), STO = Y.rgb('#77756f'), GIRD = Y.rgb('#4f5f5a'), BLK = [0.012, 0.012, 0.013], TOP = 0.15, BIG = [-1092, -84, -875, 792];
+  var T = THREE, C = RP.City, Y = RP.Yard, S = RP.Shape, mk = Y.make, box = mk.box, bar = mk.bar, sc = mk.sc, PI = Math.PI, O = RP.RailCut = {}, CON = Y.rgb('#8b8c8a'), STO = Y.rgb('#77756f'), GIRD = Y.rgb('#4f5f5a'), BLK = [0.012, 0.012, 0.013], TOP = 0.15;
   var CUTS = O.list = [
     { id: 'cut39', scan: 'concrete', y: -7.4,
       Q: [['b', [-962, 491.2, -7.4], [-941.4, 491.2, -7.4], [-945.8, 519, -7.4], [-962, 519, -7.4]], ['d', [-941.4, 491.2, -7.4], [-933.4, 491.2, -6], [-937.8, 519, -6], [-945.8, 519, -7.4]], ['d', [-977, 519, -1.4], [-971.5, 519, -7.3], [-971.5, 550.6, -7.3], [-977, 550.6, -1.4]],
@@ -41,50 +40,11 @@
       S: [[-907, -76.4, 'road'], [-883, -76.4, 'house'], [-883, -15.6, 'road'], [-907, -15.6, 'lot'], [-907, -31.6, 'house']],
       T: [[[-890.6, -82], [-890.6, -10]], [[-896.4, -82], [-896.4, -10]]], L: [-885, -15.6, PI], G: [['cutsignal', -893.5, -62, PI], ['cutrelay', -901.6, -30, 1.57], ['ties', -901.3, -48, 0]], W: [[-905.4, -70], [-905.6, -58], [-905.4, -41], [-905.6, -24]] }
   ];
-  var KIND = { d: 11, g: 4, a: 7, b: 11 };
-  CUTS.forEach(function (c) {
-    var P = c.S; c.b = [1e9, 1e9, -1e9, -1e9]; P.forEach(function (p) { c.b[0] = Math.min(c.b[0], p[0]); c.b[1] = Math.min(c.b[1], p[1]); c.b[2] = Math.max(c.b[2], p[0]); c.b[3] = Math.max(c.b[3], p[1]); });
-    c.F = []; c.Q.forEach(function (q) { c.F.push([q[0], q[1], q[2], q[3]]); if (q[4]) c.F.push([q[0], q[1], q[3], q[4]]); }); c.x = Math.round((c.b[0] + c.b[2]) / 2); c.z = Math.round((c.b[1] + c.b[3]) / 2); c.r = Math.hypot(c.b[2] - c.b[0], c.b[3] - c.b[1]) / 2 + 2;
-  });
-  // ------------------------------------------------------------------ the floor
-  function deep(c, x, z) {
-    for (var i = 0; i < c.F.length; i++) { var f = c.F[i], a = f[1], b = f[2], d = f[3], n = (b[0] - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (b[1] - a[1]), u = ((x - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (z - a[1])) / n, v = ((b[0] - a[0]) * (z - a[1]) - (x - a[0]) * (b[1] - a[1])) / n; if (u >= -1e-4 && v >= -1e-4 && u + v <= 1.0001) return a[2] + (b[2] - a[2]) * u + (d[2] - a[2]) * v; }
-    return null;
-  }
-  O.at = function (x, z) { if (x < BIG[0] || x > BIG[2] || z < BIG[1] || z > BIG[3]) return null; for (var i = 0; i < CUTS.length; i++) { var c = CUTS[i], b = c.b; if (x >= b[0] && x <= b[2] && z >= b[1] && z <= b[3] && deep(c, x, z) !== null) return c; } return null; };
-  var floor0 = C.floor;
-  C.floor = function (x, z) { if (x > BIG[0] && x < BIG[2] && z > BIG[1] && z < BIG[3]) for (var i = 0; i < CUTS.length; i++) { var c = CUTS[i], b = c.b, y; if (x >= b[0] && x <= b[2] && z >= b[1] && z <= b[3] && (y = deep(c, x, z)) !== null) return y; } return floor0(x, z); };
-
-  // ------------------------------------------------------------------ the hole in the ground
-  // what is left of a flat piece outside a convex one (both lists of corners [x, y, z, ...])
-  function less(P, q, sg, out) {
-    for (var k = 0; k < q.length && P.length > 2; k++) {
-      var a = q[k], b = q[(k + 1) % q.length], A = [], B = [], n = P.length, d = P.map(function (p) { return ((b[0] - a[0]) * (p[2] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) * sg; });
-      for (var i = 0; i < n; i++) { var p = P[i], r = P[(i + 1) % n], e = d[i], f = d[(i + 1) % n]; (e >= 0 ? A : B).push(p); if (e >= 0 !== f >= 0) { var t = e / (e - f), m = [p[0] + (r[0] - p[0]) * t, p[1] + (r[1] - p[1]) * t, p[2] + (r[2] - p[2]) * t, p[3], p[4], p[5]]; A.push(m); B.push(m); } }
-      if (B.length > 2) out.push(B); P = A;
-    }
-  }
-  function cut(t) {
-    var g = t.ground && t.ground.geometry; if (!g || !g.index) return; var mx = t.x0 + 128, mz = t.z0 + 128, L = CUTS.filter(function (c) { return c.b[0] < t.x0 + 256 && c.b[2] > t.x0 && c.b[1] < t.z0 + 256 && c.b[3] > t.z0; }); if (!L.length) return;
-    var D = g.attributes.aP.data.array, X = g.index.array, V = [], N = [], base = D.length / 6, i, j, H = [];
-    L.forEach(function (c) { c.Q.forEach(function (q) { var P = q.slice(1).map(function (p) { return [(p[0] - mx) * 64, (p[1] - mz) * 64]; }), s = 0, n = P.length; for (var i = 0; i < n; i++) { var a = P[i], b = P[(i + 1) % n]; s += a[0] * b[1] - b[0] * a[1]; } var xs = P.map(function (p) { return p[0]; }), zs = P.map(function (p) { return p[1]; }); H.push({ P: P, s: s > 0 ? 1 : -1, b: [Math.min.apply(0, xs), Math.min.apply(0, zs), Math.max.apply(0, xs), Math.max.apply(0, zs)] }); }); });
-    function vert(p) { V.push(Math.round(p[0]), Math.round(p[1]), Math.round(p[2]), p[3], p[4], p[5]); return base + V.length / 6 - 1; }
-    for (i = 0; i < X.length; i += 3) {
-      var a = X[i] * 6, b = X[i + 1] * 6, c = X[i + 2] * 6, x0 = Math.min(D[a], D[b], D[c]), x1 = Math.max(D[a], D[b], D[c]), z0 = Math.min(D[a + 2], D[b + 2], D[c + 2]), z1 = Math.max(D[a + 2], D[b + 2], D[c + 2]), R = null;
-      for (j = 0; j < H.length; j++) { var h = H[j]; if (x1 <= h.b[0] || x0 >= h.b[2] || z1 <= h.b[1] || z0 >= h.b[3]) continue; if (!R) R = [[a, b, c].map(function (o) { return [D[o], D[o + 1], D[o + 2], D[o + 3], D[o + 4], D[o + 5]]; })]; var W = []; R.forEach(function (P) { less(P, h.P, h.s, W); }); R = W; }
-      if (!R) { N.push(X[i], X[i + 1], X[i + 2]); continue; } R.forEach(function (P) { var I = P.map(vert); for (var k = 1; k + 1 < I.length; k++) N.push(I[0], I[k], I[k + 1]); });
-    }
-    // the floor of those whose middle is in this tile
-    L.forEach(function (c) { if (C.at(c.x, c.z) !== t) return; var MT = RP.Parks ? RP.Parks.MAT : {}, bal = MT.ballast ? MT.ballast[0] : 11, bed = MT.bed ? MT.bed[0] : 11; c.F.forEach(function (f) {
-      var p = f.slice(1), u = [p[1][0] - p[0][0], p[1][2] - p[0][2], p[1][1] - p[0][1]], v = [p[2][0] - p[0][0], p[2][2] - p[0][2], p[2][1] - p[0][1]], n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(n[0], n[1], n[2]), up = n[1] > 0 ? 1 : -1, w = n.map(function (e) { return Math.round(e / l * up * 127); });
-      var K = (f[0] === 'b' ? bal : f[0] === 'd' ? bed : KIND[f[0]]) * 256, I = p.map(function (e) { return vert([(e[0] - mx) * 64, e[2] * 64, (e[1] - mz) * 64, K, (w[0] & 255) | (w[1] & 255) << 8, w[2] & 255]); }); N.push(I[0], up > 0 ? I[1] : I[2], up > 0 ? I[2] : I[1]);
-    }); });
-    var n = base + V.length / 6, buf = new ArrayBuffer(n * 12), all = new Int16Array(buf); all.set(D); all.set(V, D.length); var bb = g.boundingBox.clone(); L.forEach(function (c) { bb.expandByPoint(new T.Vector3(c.b[0] - mx, -9, c.b[1] - mz)); bb.expandByPoint(new T.Vector3(c.b[2] - mx, 0, c.b[3] - mz)); });
-    var m = RP.Ground.ground({ v: buf, i: n > 65535 ? new Uint32Array(N) : new Uint16Array(N), n: n }, bb); t.ground.geometry = m.geometry; g.dispose();
-    // what the ground is there
-    for (var z = Math.max(0, (BIG[1] - t.z0) * 2 | 0); z < 512; z++) for (var x = 0; x < 512; x++) { var wx = t.x0 + (x + 0.5) / 2, wz = t.z0 + (z + 0.5) / 2; for (j = 0; j < L.length; j++) { var B = L[j].b; if (wx < B[0] || wx > B[2] || wz < B[1] || wz > B[3]) continue; if (t.kinds[z * 512 + x] !== 254 && deep(L[j], wx, wz) !== null) t.kinds[z * 512 + x] = 11; } }
-  }
-  C.on('tile', cut);
+  CUTS.forEach(function (c) {   // (what a street's bridge lets you see of the dark under it needs the lid too)
+    c.lid = []; c.S.forEach(function (p, i) { if (p[2] !== 'road') return; var q = c.S[(i + 1) % c.S.length], dx = q[0] - p[0], dz = q[1] - p[1], r = 5.6 / Math.hypot(dx, dz), n = [dz * r, -dx * r]; c.lid.push([[p[0], p[1]], [q[0], q[1]], [q[0] + n[0], q[1] + n[1]], [p[0] + n[0], p[1] + n[1]]]); });
+    RP.Cuts.add(c);
+  }); var deep = RP.Cuts.deep;
+  O.at = function (x, z) { var c = RP.Cuts.at(x, z); return c && c.S ? c : null; };
 
   // ------------------------------------------------------------------ the walls, one model a hole
   function rot(e) { return { yaw: Math.atan2(-e.dz, e.dx) }; }
@@ -157,20 +117,13 @@
   });
   function C_y(c) { return deep(c, c.L[0] + Math.sin(c.L[2]) * 0.6, c.L[1] + Math.cos(c.L[2]) * 0.6); }
 
-  // ------------------------------------------------------------------ the ladders, the water
-  var lid = null, inn = false;
+  // ------------------------------------------------------------------ the ladders
   RP.sys.add('railcut', { order: 13,
     init: function () {
       CUTS.forEach(function (c) {
         var y0 = C_y(c), yaw = c.L[2], e = { k: 'rail' + c.id, x: c.L[0], z: c.L[1], yaw: yaw, s: 1, v: 1, X: { x: Math.cos(yaw), z: -Math.sin(yaw) }, N: { x: Math.sin(yaw), z: Math.cos(yaw) }, Y: [1e6], boxes: [], edge: TOP + 1.07, roof: TOP }; e.up = e.down = { e: e, u: 0, o: 0.16, y0: y0, y1: y0 + 9.9, step: 0.31, roof: true }; c.lad = e;   // (escape.js; Y: nobody of the guards follows by it)
       });
-      var P = [], X = []; function tri(a, b, d) { var n = P.length / 3; [a, b, d].forEach(function (p) { P.push(p[0], -0.4, p[1]); }); if ((b[0] - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (b[1] - a[1]) > 0) X.push(n, n + 2, n + 1); else X.push(n, n + 1, n + 2); }
-      CUTS.forEach(function (c) { c.F.forEach(function (f) { tri(f[1], f[2], f[3]); }); sides(c).forEach(function (e) { if (e.k !== 'road') return; var a = [e.x, e.z], b = [e.x + e.dx * e.l, e.z + e.dz * e.l], r = -5.6, d = [b[0] + e.nx * r, b[1] + e.nz * r], h = [a[0] + e.nx * r, a[1] + e.nz * r]; tri(a, b, d); tri(a, d, h); }); });
-      var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setIndex(X); lid = new T.Mesh(g, new T.MeshBasicMaterial({ colorWrite: false })); lid.name = 'rail lid'; lid.renderOrder = 1.5; lid.matrixAutoUpdate = false; RP.R.scene.add(lid);
     },
-    clear: function () { if (inn) { inn = false; RP.W.water = C.SEA; } },
-    step: function () { var p = RP.G.player, c = p && p.pos && O.at(p.pos.x, p.pos.z), i, e; if (p && RP.Escape && p.pos.x > BIG[0] && p.pos.x < BIG[2]) for (i = 0; i < CUTS.length; i++) { e = CUTS[i].lad; if (Math.abs(e.x - p.pos.x) < 9 && Math.abs(e.z - p.pos.z) < 9 && RP.Escape.list.indexOf(e) < 0) RP.Escape.list.push(e); }
-      if (!!c === inn) return; inn = !!c; RP.W.water = inn ? -1e9 : C.SEA; },
-    frame: function () { var p = RP.R.camera.position; if (lid) lid.visible = Math.abs(p.x + 985) < 900 && Math.abs(p.z - 350) < 1300; if (RP.Sea && RP.Sea.mesh) { var under = p.y < -0.5 && !!O.at(p.x, p.z); if (under !== O.under) { O.under = under; RP.Sea.mesh.visible = !under; } } }
+    step: function () { var p = RP.G.player, i, e; if (p && RP.Escape && p.pos.x > -1092 && p.pos.x < -875) for (i = 0; i < CUTS.length; i++) { e = CUTS[i].lad; if (Math.abs(e.x - p.pos.x) < 9 && Math.abs(e.z - p.pos.z) < 9 && RP.Escape.list.indexOf(e) < 0) RP.Escape.list.push(e); } }
   });
 })();
