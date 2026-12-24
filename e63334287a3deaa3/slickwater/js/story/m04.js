@@ -115,7 +115,7 @@
       { id: 'number', text: 'Wrong number: got the van by radio', test: function (mm) { return !!mm.trick; } }
     ]
   });
-  function stair(mm, i) { return K.guard(mm, 'stair' + i, K.spot('noodle.stair' + i, ROOF, 2 + i * 3, 4.5 + (i % 2) * 1.6)); }
+  function stair(mm, i) { if (i > 3) { var a = K.spot('noodle.stair3', ROOF, 11, 6.1); return K.guard(mm, 'stair' + i, { x: a.x + Math.sin(a.yaw || 0) * 1.1, y: a.y, z: a.z + Math.cos(a.yaw || 0) * 1.1, yaw: a.yaw }); } return K.guard(mm, 'stair' + i, K.spot('noodle.stair' + i, ROOF, 2 + i * 3, 4.5 + (i % 2) * 1.6)); }
   function fighting(mm) { for (var k in mm.men) if (/^stair/.test(k) && mm.men[k].alive && mm.men[k].state === 'combat') return true; return false; }
   RP.on('shot', function (by) { var mm = K.now, p = RP.G.player; if (mm && mm.id === 'slow-tail' && p && (!by || by === p || by.who === p.who && by.team === 'player')) mm.shots = (mm.shots || 0) + 1; });
 })();

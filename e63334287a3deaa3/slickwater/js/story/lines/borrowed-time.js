@@ -394,6 +394,10 @@ odell: You brought her back in one piece.
   > Dos piezas. Digamos que una.
 {?blamed} odell: They fined me a hundred dollars. For the sink. It's coming out of yours.
   > Me multaron. Cien dólares. Por el fregadero. Sale de tu parte.
+{?dusty} odell: She's gray, Jonah.
+  > Está gris, Jonah.
+{?dusty} jonah: That's a disguise.
+  > Es un disfraz.
 jonah: She did the work.
   > Ella hizo todo.
 [do mara]

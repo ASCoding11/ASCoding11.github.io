@@ -62,6 +62,12 @@
     var her = function () { return at(5.4, 2.7, 1.28); }, wide = function () { K.shot(at(-1.4, 2.1, 1.95), at(5.2, 2.6, 1.15), 42, 0.12); }, close = function () { K.shot(at(2.3, 3.35, 1.62), her, 37, 0.05); }, row = function () { K.shot(at(7.2, 0.4, 1.75), at(-8, 0.6, 1.0), 44, 0.1); };
     wide(); K.say(mm, 'arrive', { do: { mara: close, honk: function () { row(); honk(mm); }, her: close, tin: function () { if (mm.tin) mm.tin.visible = false; wide(); }, pop: function () { row(); if (mm.cars.ice) tune(mm.cars.ice.pos, true); }, odell: function () { K.shot(at(5, 1.5, 1.6), at(6.9, 2.2, 1.5), 30, 0.04); } }, then: function () { K.shot(null); K.lock(false); mm.over = true; } });
   }
+  // afterwards they don't vanish: the Duchess and the procession stay at the curb, hers to take and theirs for as long as you're about, and the guests stand and talk till you have gone
+  function linger(mm) {
+    ['duchess', 'cab', 'ice', 'fish'].forEach(function (id) { var v = mm.cars[id]; if (!v || v.dead) return; delete mm.cars[id]; if (id === 'duchess') K.paint(v, GREEN); K.halt(v); v.ctl = { throttle: 0, brake: 1, steer: 0 }; v.mission = null; v.keep = v.waits = false; v.left = true; });
+    var men = {}, k, spot = K.curb('garage'); for (k in mm.men) if (/^mourner/.test(k)) { men[k] = mm.men[k]; delete mm.men[k]; }
+    RP.after(4, function look() { var p = RP.G.player; if (p && Math.hypot(p.pos.x - spot.x, p.pos.z - spot.z) < 70 && !K.now) return RP.after(4, look); for (var i in men) K.gone({ men: men }, i); });
+  }
   // Pete has to go: somebody has stolen a car
   function bye(mm) { var v = mm.cars.pete; if (!v || mm.bye) return; mm.bye = true; if (!v.dead) { K.once(mm, 'bye'); K.drive(mm, v, { to: 'pier36', speed: 13, wild: 0.2 }); } }
 
@@ -69,7 +75,7 @@
     id: 'borrowed-time', num: 1, title: 'Borrowed Time', kind: 'story', who: 'jonah', giver: 'odell', at: 'pier36', needs: [], pay: 400, reward: function () { return T.flag('blamed') ? 300 : 400; },
     people: ['nell', 'nym22', 'odell'],
     blurb: "It is Walter's funeral, and he wanted one last ride in his own car. His car is in the tow pound.",
-    clear: function (mm) { bare(false); if (mm.tin) { RP.R.scene.remove(mm.tin); mm.tin = null; } },
+    clear: function (mm) { bare(false); if (mm.over) linger(mm); if (mm.tin) { RP.R.scene.remove(mm.tin); mm.tin = null; } },
     setup: function (mm) { mm.dirt = 0; mm.touched = false; lady(mm); K.person(mm, 'pete', PETE, 'guard', { calm: false }); },
     steps: [
       { id: 'out', text: 'Get the Duchess out of the pound', sub: { keys: 'Go! The gate is closing: go through it, or through the fence.', pad: 'Right trigger to go. The gate is closing: go through it, or through the fence.', touch: 'Hold Go. The gate is closing: go through it, or through the fence.' }, at: GATE,
@@ -124,7 +130,7 @@
         done: function (mm) { if (!K.near(K.curb('garage'), 11)) return false; if (K.heat() > 0) { K.bark('heat'); return false; } return K.in(mm.cars.duchess) && K.speed() < 3; } }),
 
       { id: 'arrive', text: '', checkpoint: true,
-        enter: function (mm) { if (mm.retry) mm.washed = true; back(mm, 'garage'); mm.hp = mm.cars.duchess.hp; if (mm.hp < 75) T.set('dented'); mm.tuneT = 1e9; K.lock(true); T.hush(); K.fade(function () { if (K.now === mm) stage(mm); }); },
+        enter: function (mm) { if (mm.retry) mm.washed = true; back(mm, 'garage'); mm.hp = mm.cars.duchess.hp; if (mm.hp < 75) T.set('dented'); T.set('dusty', !mm.washed); mm.tuneT = 1e9; K.lock(true); T.hush(); K.fade(function () { if (K.now === mm) stage(mm); }); },
         check: function (mm, dt) {
           var t = mm.tin, b = mm.men.mara && mm.men.mara.actor && mm.men.mara.actor.bones; if (t && b && b.hand_r) { b.hand_r.getWorldPosition(t.position); t.position.y -= 0.12; }
           return mm.over; } }
