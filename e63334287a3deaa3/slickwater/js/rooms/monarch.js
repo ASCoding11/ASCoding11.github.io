@@ -63,7 +63,7 @@
       sees: function () { var r = RP.Rooms.all.monarch, q; if (!star || star.hid || !r.points) return false; q = r.loc(P().pos.x, P().pos.z); return q.x > 11.1 && q.z > 24.5; }
     },
     use: function (r) {
-      var p = r.points; ids = []; day = null; lift = 0; t = -1; r.parts.pass.lock('Cast only. Try the stage');
+      var p = r.points; ids = []; day = null; lift = 0; t = -1; if (RP.Chars.fetch) ['door1', 'door2'].forEach(function (n) { Promise.resolve(RP.Chars.fetch(n)).catch(function () {}); }); r.parts.pass.lock('Cast only. Try the stage');
       function use(id, u) { u.id = 'monarch.' + id; ids.push(u.id); RP.Use.add(u); }
       use('in', { at: DOOR, r: 2.6, get label() { return RP.t('Go into the Monarch'); }, when: function () { return !P().vehicle; }, fn: function () { if (watched()) { RP.emit('sub', RP.t('Not with City Patrol watching the door.'), 2.5); return; } play('door.wood.shut', P().pos, 0.4); put(p.front, r.yaw); } });
       use('out', { at: p.front, r: 1.7, rank: 2, get label() { return RP.t('Out to 44th Street'); }, fn: function () { play('door.wood.shut', P().pos, 0.4); put(DOOR, 0); } });
