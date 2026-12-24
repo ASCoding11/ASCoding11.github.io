@@ -691,5 +691,11 @@
 {"area": "midtown east", "name": "821 First Avenue on its pale base", "at": [1665, 1.7, -60, 270, 18]},
 {"area": "midtown east", "name": "Tiled vault under the Queensboro Bridge, First Av", "at": [1649, 1.7, -1170, 350, 12]},
 {"area": "midtown east", "name": "Red church door, E 55th", "at": [1477, 1.7, -808, 0, 14]},
+{"area": "villages", "name": "La Plaza Cultural, 9th St and Avenue C", "at": [2296, 1.7, 2856, 215, 2]},
+{"area": "villages", "name": "El Jardin del Paraiso, E 5th St", "at": [2392, 1.7, 3163, 180, 3]},
+{"area": "villages", "name": "6th and B Garden, the stage", "at": [2069, 1.7, 3112, 240, 3]},
+{"area": "villages", "name": "Brisas del Caribe, the white fence and the casita, E 3rd St", "at": [2221, 1.7, 3296, 5, 2]},
+{"area": "villages", "name": "Orchard Alley, E 4th St", "at": [2492, 1.7, 3240, 185, 3]},
+{"area": "villages", "name": "Judson Memorial Church and its tower", "at": [512, 1.7, 3170, 165, 22]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
