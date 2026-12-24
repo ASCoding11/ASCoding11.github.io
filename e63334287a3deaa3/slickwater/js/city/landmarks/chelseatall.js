@@ -37,7 +37,7 @@
     cwAv7n363: 'l lime N | Lime 5.4 | gothic', cwWn300: 'g #aeb8bb #c6d0d2 #d8e4e8 | Glass 5 | flats', cwAv6n846: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats',
     cw30w308: 'k buff SDS | Rust 4.6 | crown=.8 belt=1', cwAv11n312: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats', cwAv9n342: 'k red S | Lime 5.6 | crown=.8 belt=2,-2',
     cw30w520: 'd #6f7577 #3d4245 | Glass 5 | flats', cw30w144: 'l buff W | Lime 5.4 | beaux', cw30w208: 'l buff W | Show 5.4 | beaux',
-    cw30w606: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats', cw30w236: 'l cream V | Show 5.4 | beaux', cw30w500: 'k salmon NW | Glass 5 | fresh',
+    cw30w606: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats', cw30w236: 'l cream V | Show 5.4 | beaux', cw30w500: 'k #4d352c NW | Glass 5 | fresh',
     cw30w214: 'k rust SDS | Lime 5.6 | crown=1 belt=2,-2', cw30w120: 'l red V | Lime 5.4 | round', cwAv7n352: 'l lime N | Lime 5.4 | gothic',
     cw30w324: 'k #847a69 SDDS | Lime 10.5 | belt=1 noshops', cwBn1227: 'g #aeb8bb #c6d0d2 #d8e4e8 | Glass 5 | flats', cwAv6n842: 'k tan WNW | Glass 5 | fresh',
     cwAv7n345: 'l #745c47 N | Lime 5.4 | gothic', cwAv11n311: 'd #73787b #3c4347 | Glass 6 | flats',

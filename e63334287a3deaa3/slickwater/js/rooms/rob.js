@@ -4,6 +4,7 @@
  *   rob: { clerk: { kind: 'guest', at: 'clerk' }, till: { at: 'till', cash: [120, 260] }, safe: { at: 'safe', cash: [900, 1500] },
  *          cases: { a: [500, 2], ... } (dollars, seconds; parts 'case.a' and 'case.a.loot', point 'case.a'), not: ['mission'] (which brings its own),
  *          things: { silver: { at: 'silver', part: 'loot.silver', cash: [180, 260], sec: 1.6, label: 'Take the silver' } } (lying about: into your pocket with them),
+ *          hours: function () { true while the clerk is at work } (left out: always),
  *          sees: function () { true while somebody of the room's own, who isn't the clerk, sees you },
  *          fuse: 'fuse', staff: function (q) { q: {x, z} in the room; true where customers may not be }, bell: 6 (seconds until somebody rings) }
  *
@@ -108,7 +109,7 @@
 
   function step(o, dt) {
     var p = RP.G.player, r = o.r, c = o.clerk, inside = RP.Rooms.here === r; if (!p) return; o.quietT = Math.max(0, o.quietT - dt); o.wait = Math.max(0, (o.wait || 0) - dt);
-    var d = Math.hypot(p.pos.x - r.x, p.pos.z - r.z); var busy = o.c.not && RP.G.mission && o.c.not.indexOf(RP.G.mission.id) >= 0; if (busy) { if (c) { bye(o); c = null; } o.bell = null; return; } if (!c && o.c.clerk && d < 32) { hire(o); c = o.clerk; } else if (c && d > 45) { bye(o); c = null; o.fear = o.offer = o.hit = false; o.bell = null; }
+    var d = inside ? 0 : Math.hypot(p.pos.x - r.x, p.pos.z - r.z), shut = !!(o.c.hours && !o.c.hours()); var busy = o.c.not && RP.G.mission && o.c.not.indexOf(RP.G.mission.id) >= 0; if (busy) { if (c) { bye(o); c = null; } o.bell = null; return; } if (shut && c && !o.fear) { bye(o); c = null; } if (!c && o.c.clerk && d < 32 && !shut) { hire(o); c = o.clerk; } else if (c && d > 45) { bye(o); c = null; o.fear = o.offer = o.hit = false; o.bell = null; }
     o.t -= dt; if (o.t <= 0) {
       o.t = 0.15; var e = inside && p.alive !== false ? eye(o) : null; o.eye = e;
       if (c && inside) {

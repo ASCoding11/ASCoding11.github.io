@@ -13,6 +13,8 @@ Read `CLAUDE.md`, `.claude/skills/agent-team/SKILL.md`, then the project's `BRIE
   project's goal or is risky up to the director.
 - **Check:** read the code itself, not only the report. Send back what isn't right with the file and line. You fix small joins between
   parts yourself; bigger work goes to a specialist.
+- **Score** each specialist once they have delivered and you have checked the work (see Scores and cuts in the skill). Say who should take over
+  from the lowest.
 - **Hand over:** when the parts work together, tell the quality lead what changed, where it is weakest and what you have not tested.
 - **Report** to the director in ten lines or fewer: done, tested, failed, unsure, what is next.
 

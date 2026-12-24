@@ -398,8 +398,7 @@
   function warnings(P) {
     const msgs = [];
     if (P.stalled) msgs.push(['STALL', COL.danger]);
-    const ground = Math.max(0, W().landAt(P.pos.x, P.pos.z)), h = P.pos.y - ground;
-    if (!P.grounded && P.vel.y < -12 && h / -P.vel.y < 5 && P.state === 'fly' && !(P.gear > 0.5 && h < 60)) msgs.push(['PULL UP', COL.danger]);
+    if (P.pullUp()) msgs.push(['PULL UP', COL.danger]);
     if (P.alive && P.hp < 30) msgs.push(['DAMAGED', COL.warn]);
     if (P.alive && IW.mission.alert) msgs.push([IW.mission.alert, COL.warn]);      // a mission's own warning (the radar ceiling in the Narrows)
     else if (P.alive && IW.mission.far) msgs.push(['RETURN TO THE FIGHT', COL.warn]);

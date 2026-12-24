@@ -14,6 +14,7 @@ Read `CLAUDE.md` (the two owner rules: graphics match what the game is based on,
   they may cost to draw.
 - **Check:** judge screenshots at computer and phone size and real play, before against after. Send back what doesn't match, with the picture
   and the reason.
+- **Score** each specialist once they have delivered and you have checked the work (see Scores and cuts in the skill).
 - **Report** to the director in ten lines or fewer: done, shown (with paths to pictures), not good enough yet, what is next.
 
 You don't commit, push, merge or talk to the owner.

@@ -59,7 +59,8 @@
     r.coming = () => U.planes.filter(e => e.raid === r && e.alive && e.role !== 'fighter' && e.st !== 'egress'); r.lead = () => { const L = r.coming(); return r.leader && L.includes(r.leader) ? r.leader : r.leader = L[0] || null; }; r.falling = () => own(IW.combat.bombs) + own(IW.combat.torps); r.stopped = () => r.dropped * 2 <= r.n; r.end = () => { r.over = true; if (!r.fought && r.n) IW.mission.flags.quiet = (IW.mission.flags.quiet || 0) + 1; }; return r;
   };
   // what a hit by one of a raid's bombers takes off e: no more than the raid still has to give. whole: the health of all it is after
-  const toll = (e, from, a, whole) => { const r = from && from.raid; if (!r) return a; if (r.met) { a = Math.max(0, Math.min(a, e.hp, r.cost * whole * r.dropped / r.n - r.spent)); r.spent += a; } if (a > whole * 0.004) r.hits++; return a; };
+  // (a raid of fighters only, Scramble's first waves, has nothing to give and no bombers to share it among, n is 0: a stray hit of theirs counts as it is)
+  const toll = (e, from, a, whole) => { const r = from && from.raid; if (!r) return a; if (r.met && r.n) { a = Math.max(0, Math.min(a, e.hp, r.cost * whole * r.dropped / r.n - r.spent)); r.spent += a; } if (a > whole * 0.004) r.hits++; return a; };
   U.meet = function () { if (P.grounded || !P.alive || P.hands > 20 || IW.mission.flags.quiet >= 2) return; for (const e of U.planes) if (e.raid) e.raid.met = true; };
   U.fought = function () { if (P.grounded || !U.planes.some(e => e.team === 'red' && e.alive && e.pos.distanceTo(P.pos) < A.shot)) return; IW.mission.flags.quiet = 0; for (const e of U.planes) if (e.raid && !e.raid.over) e.raid.met = e.raid.fought = true; };
 
