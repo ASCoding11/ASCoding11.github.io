@@ -522,10 +522,13 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     set.
   - Upright, the opening camera sits further back (14.5 m) so the first pad's price card is in view, and the race
     clock sits below the Register chip.
-  - Checked at 390 x 844 upright and 844 x 390 sideways with nothing overlapping, on foot and driving (the Reset
-    button sits a little higher so it clears Gas). The panel's tabs wrap to a second and third row where they don't
-    fit, or (beside the Customize car) scroll with a chevron at the edge. The speedometer stands on a dark plate.
+  - Checked upright from 412 x 785 down to 320 x 460 (what Safari leaves of an iPhone SE) and sideways from 932 x 382
+    down to 568 x 268 with nothing overlapping, on foot and driving (the Reset button sits a little higher so it
+    clears Gas). "Sideways" is wider than high and at most 500 px high, never the height alone. The panel's tabs wrap
+    to a second row where they don't fit; beside the Customize car, on screens under 300 px high and on phones up to
+    374 px wide they scroll on one line with a chevron at the edge. The speedometer stands on a dark plate.
     The start card has the EN / ES switch.
+  - `letGo()` lets go of the stick, the look finger and every button when the page is left, hidden or shows an ad.
 - **Layout notes.**
   - The cash register and its pad sit just off the customer cars' lane (pad at z -21; cars drive in to the bays
     along z -19.2 and out along z -16.8).

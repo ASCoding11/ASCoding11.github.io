@@ -228,7 +228,7 @@
     function other(e) { return down && e.pointerId !== finger; }
     cv.addEventListener('pointerdown', function (e) {
       if (other(e) && !e.isPrimary) return; finger = e.pointerId;
-      AU.start(); if (win) { if (win.t > 0.4 && win.t < 1.55) win.t = 1.55; return; }
+      if (win) { if (win.t > 0.4 && win.t < 1.55) win.t = 1.55; return; }
       if (inside(e, R.rock) && dig().now() && dig().now().job !== 'dig') { down = true; if (cv.setPointerCapture) try { cv.setPointerCapture(e.pointerId); } catch (x) {} jv.down(e); }
       else if (inside(e, R.rock) && dig().now()) { down = true; goal = null; if (cv.setPointerCapture) try { cv.setPointerCapture(e.pointerId); } catch (x) {} point(e); }
       else if (inside(e, R.cave)) { var k = look >= 0 ? look : current(); if (have(k) === PARTS) { if (roar < 0.4) roarNow(); } else AU.play('pick', 0.5); }

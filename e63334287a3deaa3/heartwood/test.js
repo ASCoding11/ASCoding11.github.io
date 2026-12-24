@@ -1486,5 +1486,15 @@ test('a low screen: the order choice is up on its own, without the goal box, and
   assert.ok(/body\.pks #goal\{[^}]*(visibility:hidden|display:none)/.test(b.slice(0, 1800)) && /classList\.toggle\('pks', !!pickFor\)/.test(g));
 });
 
+test('sideways means wider than high, and the notch, the banner and the lowest screens are thought of', () => {
+  const fs = require('fs'), h = fs.readFileSync(__dirname + '/index.html', 'utf8'), g = fs.readFileSync(__dirname + '/js/game.js', 'utf8');
+  // a small phone held upright leaves a page 460 px high: it must not get the goal in the corner
+  h.split('@media ').forEach(b => { if (/^\(max-height:520px\)\{/.test(b)) assert.ok(!/#goal\{|#banner\{|#act\{/.test(b), b.slice(0, 200)); });
+  assert.ok(/@media \(max-height:520px\) and \(orientation:landscape\)\{\s*#goal\{left:auto/.test(h));
+  assert.ok(/@media \(orientation:landscape\) and \(max-height:300px\)\{[\s\S]*?#wOk\{/.test(h), 'Collect is on the screen of the smallest iPhone sideways');
+  assert.ok(/NOTCH = T\.notch\(\)/.test(g) && /half = cw \/ 2 - m - \(dx < 0 \? NOTCH\.l : NOTCH\.r\)/.test(g) && /x0 = 4 \+ NOTCH\.l/.test(g), 'edge arrows and bubbles keep clear of the notch');
+  assert.ok(/pointer:coarse\)\{textarea[^}]*font-size:16px/.test(h), 'an iPhone does not zoom in on the save text');
+});
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

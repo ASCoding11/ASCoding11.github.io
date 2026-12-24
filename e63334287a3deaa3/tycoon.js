@@ -57,6 +57,23 @@
  * (a clock set back gives 0). A game pays offline earnings once: it adds the reward, sets its own lastSeen to now and
  * saves straight away, so a reload finds nothing more to pay.
  *
+ * SOUND THAT COMES BACK. A phone takes a page's sound away in more ways than one: iPhones "interrupt" it (a call, Siri, the lock
+ * screen, another app), sometimes they say it runs while its clock stands still, and they only give it back inside a finished tap.
+ *   var snd = T.sound({ ctx: function () { return ctx; }, start: AU.start, quiet: function () { return adPlaying; } });
+ * looks after one game's AudioContext: start() is called on the first tap or key (it makes the context), the sound stops while the
+ * page is hidden, T.stale is true or quiet() says so, and it is asked for again when the page is back and at every tap until it
+ * really runs. Call snd.check() when what quiet() says has changed. A game never calls resume() or suspend() itself.
+ *
+ * TURNING THE PHONE. T.onSize(fn) runs fn on every resize, and looks again a few times after it: just after a turn an iPhone still
+ * gives the old width and height, and sends nothing when the right ones are there. T.low() is the one test for "the phone is
+ * held sideways": wider than high and at most 500 px high (the pages' own is (orientation:landscape) and (max-height:500px)),
+ * so a small phone held upright, whose browser leaves it 460 px or so, never gets the sideways layout. T.notch() gives the
+ * px the notch and the home bar take: { t, r, b, l }.
+ *
+ * HIDDEN THINGS (the 3D games). T.skipHidden(scene) stops three.js working out the place of everything that is hidden, every
+ * frame: in a late camp that is a third of 2,400 objects. They are placed again in the frame they show. Code that needs the
+ * place of a hidden object asks for it as always (getWorldPosition, localToWorld, updateMatrixWorld).
+ *
  * STEPPING. stepper(dt, fn) returns a function tick(realSeconds) that calls fn(dt) a whole number of times (at most
  * maxSteps per call, the rest dropped), so the economy runs the same at 20 or 144 frames a second.
  */
@@ -253,6 +270,69 @@
     function day(at) { try { return new Date(at).toLocaleDateString(B ? B.get() : 'en', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return new Date(at).toDateString(); } }
     return '<div style="font-weight:800;margin:12px 0 2px">' + L('Your old games') + '</div><p class="note" style="margin:0 0 4px">' + L('Kept for {n} days after you start over or load another save. The one you play now is kept too.', { n: T.SHELF.days }) + '</p>' +
       a.map(function (e) { return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0"><span>' + L('{d} · {m} earned', { d: day(e.at), m: T.money(e.m) }) + '</span><button type="button" class="' + (cls || '') + '" data-old="' + e.id + '" style="flex:none" data-no-ad-refresh>' + L('Bring it back') + '</button></div>'; }).join('');
+  };
+
+  // ---- sound that comes back, and turning the phone (see the top)
+  T.sound = function (o) {
+    var doc = root.document, stuck = false, look = 0, later = [];
+    function quiet() { return !!(T.stale || doc.hidden || (o.quiet && o.quiet())); }
+    function ask(c, how) { try { var p = c[how](); if (p && p.catch) p.catch(function () {}); return p; } catch (e) { return null; } }
+    // it says it runs, but does its clock move? If not, stop and start it: now, and again inside the next tap
+    function watch(c) {
+      if (look) return;
+      var t = c.currentTime;
+      look = setTimeout(function () {
+        look = 0; if (o.ctx() !== c || c.state !== 'running' || quiet()) return;
+        stuck = c.currentTime === t; if (stuck) kick(c);
+      }, 700);
+    }
+    function kick(c) { var p = ask(c, 'suspend'); if (p && p.then) p.then(function () { if (!quiet()) ask(c, 'resume'); }, function () {}); else ask(c, 'resume'); }
+    function check(tap) {
+      var c = o.ctx();
+      if (!c) { if (tap === true && !quiet() && o.start) { o.start(); c = o.ctx(); } if (!c) return; }
+      if (c.state === 'closed') return;
+      if (quiet()) { if (c.state === 'running') ask(c, 'suspend'); return; }
+      if (c.state !== 'running') ask(c, 'resume');
+      else if (stuck && tap === true) { stuck = false; kick(c); }
+      watch(c);
+    }
+    function back() { later.forEach(clearTimeout); check(); later = doc.hidden ? [] : [300, 1200].map(function (ms) { return setTimeout(check, ms); }); }
+    function tap() { check(true); }
+    ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (k) { root.addEventListener(k, tap, { capture: true, passive: true }); });
+    doc.addEventListener('visibilitychange', back);
+    ['pageshow', 'focus'].forEach(function (k) { root.addEventListener(k, back); });
+    return { check: function () { check(); }, tap: tap };
+  };
+  T.low = function () { return root.innerHeight <= 500 && root.innerWidth > root.innerHeight; };
+  T.skipHidden = function (scene) {
+    var plain = Object.getPrototypeOf(Object.getPrototypeOf(scene)).updateMatrixWorld;   // Object3D's own, and what cameras and skins add to it stays theirs
+    function walk(o, force) {
+      if (o.matrixAutoUpdate) o.updateMatrix();
+      if (o.matrixWorldNeedsUpdate || force) {
+        if (o.matrixWorldAutoUpdate === true) { if (o.parent) o.matrixWorld.multiplyMatrices(o.parent.matrixWorld, o.matrix); else o.matrixWorld.copy(o.matrix); }
+        o.matrixWorldNeedsUpdate = false; force = true;
+      }
+      for (var c = o.children, i = 0, n = c.length; i < n; i++) if (c[i].visible) { if (c[i].updateMatrixWorld === plain) walk(c[i], force); else c[i].updateMatrixWorld(force); }
+    }
+    // the scene places itself anew every frame, so everything under it is worked out anew too: nothing that comes back is ever in an old place
+    scene.matrixAutoUpdate = true; scene.updateMatrixWorld = function (force) { walk(scene, force); };
+  };
+  var notchEl = null;
+  T.notch = function () {
+    var doc = root.document, k = 'env(safe-area-inset-';
+    if (!notchEl) { notchEl = doc.createElement('div'); notchEl.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:' + k + 'top) ' + k + 'right) ' + k + 'bottom) ' + k + 'left)'; }
+    if (!notchEl.parentNode && doc.body) doc.body.appendChild(notchEl);
+    var c = root.getComputedStyle(notchEl), n = function (v) { return parseFloat(v) || 0; };
+    return { t: n(c.paddingTop), r: n(c.paddingRight), b: n(c.paddingBottom), l: n(c.paddingLeft) };
+  };
+  T.onSize = function (fn) {
+    var w = root.innerWidth, h = root.innerHeight, later = [];
+    function run() { w = root.innerWidth; h = root.innerHeight; fn(); }
+    function look() { if (root.innerWidth !== w || root.innerHeight !== h) run(); }
+    function again() { later.forEach(clearTimeout); later = [100, 300, 700, 1500].map(function (ms) { return setTimeout(look, ms); }); }
+    root.addEventListener('resize', function () { run(); again(); });
+    ['orientationchange', 'pageshow'].forEach(function (k) { root.addEventListener(k, function () { look(); again(); }); });
+    if (root.visualViewport && root.visualViewport.addEventListener) root.visualViewport.addEventListener('resize', look);
   };
 
   // ---- one tab at a time (see the top)

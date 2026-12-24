@@ -19,7 +19,7 @@
 
   HW.makeWorld = function (renderer, core) {
     var S = function () { return core.S; };
-    var scene = new THREE.Scene();
+    var scene = new THREE.Scene(); if (window.Tycoon) Tycoon.skipHidden(scene);
     var SKY = '#8fdcff';
     scene.background = lin(SKY);
     scene.fog = new THREE.Fog(lin('#bfeaff'), 46, 95);
