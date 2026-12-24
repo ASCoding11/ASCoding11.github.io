@@ -15,7 +15,7 @@
   };
   H.show = on => { $('hud').hidden = !on; cv.style.display = on ? '' : 'none'; if (!on) { $('dmg').style.opacity = 0; } };
   H.reset = function () { target = null; hitT = killT = hurtK = toastT = 0; $('feed').innerHTML = ''; $('sub').hidden = true; $('prompt').hidden = true; $('toast').className = ''; keepClear(); };
-  H.toast = function (t) { const e = $('toast'); e.textContent = T(IW.words(t)); e.className = 'on'; toastT = 1.8; keepClear(); };
+  H.toast = function (t, s) { const e = $('toast'); e.textContent = T(IW.words(t)); e.className = 'on'; toastT = s || 1.8; keepClear(); };
   let said = null;      // the radio line that is up, as it was written, so that changing the language changes it too
   const radio = () => { $('subWho').textContent = T(said[0]); return $('subTx').textContent = T(IW.words(said[1])); };
   H.retell = function () { if (said && !$('sub').hidden) { radio(); keepClear(); } };
