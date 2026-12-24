@@ -403,7 +403,7 @@
     }
     var many = KIND[norm(raw)] ? kinds(norm(raw), x, z) : []; if (many.length) { out = many; q = ''; two = []; }
     if (two.length !== 2 && !sub) numbered(q).forEach(function (o) { out.push(o); });
-    if (q) index.forEach(function (o) { var f = fit(o.k, q); if (f < 4) out.push({ s: f + (o.also && !f ? -1 : 0) + o.w * 0.5 + o.k.length / 200 + (o.q.street ? 0 : Math.min(1, Math.hypot(o.q.x - x, o.q.z - z) / 12000) * 0.12) + (/^\d+$/.test(q) && !o.q.street ? 2 : 0) + (sub && o.q.sort !== 'u' ? 5 : 0), q: o.q }); });
+    if (q) index.forEach(function (o) { var f = fit(o.k, q); if (f < 4) out.push({ s: f + (o.also && !f ? -1 : 0) + o.w * 0.5 + o.k.length / 200 + (o.q.street ? 0 : Math.min(1, Math.hypot(o.q.x - x, o.q.z - z) / 12000) * 0.01) + (/^\d+$/.test(q) && !o.q.street ? 2 : 0) + (sub && o.q.sort !== 'u' ? 5 : 0), q: o.q }); });
     if (!out.length && q.length > 3) { var qa = q.split(' '); index.forEach(function (o) { var k = o.k.split(' '); if (near(o.k, q) || qa.every(function (a) { return k.some(function (b) { return a === b || a.length > 3 && near(a, b.length > a.length + 1 ? b.slice(0, a.length) : b); }); })) out.push({ s: 5 + o.w * 0.5 + o.k.length / 200, q: o.q }); }); }
     out.sort(function (a, b) { return a.s - b.s; }); var r = [];
     for (var i = 0; i < out.length && r.length < 12; i++) { var o = out[i].q, nm = norm(A.words(o)[0]) + (o.sort === 'u' ? 'u' : ''); if (had[o.key] || r.some(function (b) { return b.nm === nm && Math.hypot(b.x - o.x, b.z - o.z) < 400; })) continue; had[o.key] = 1; o.nm = nm; if (o.street) place(o, x, z); r.push(o); } return r;
