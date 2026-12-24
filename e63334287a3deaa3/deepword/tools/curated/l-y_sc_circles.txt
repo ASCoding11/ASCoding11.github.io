@@ -45,3 +45,603 @@ Ferris wheel
 tree ring
 crop circle
 communion wafer
+
+[add]
+Penny
+Quarter
+Euro coin
+Pound coin
+Loonie
+Toonie
+Yen coin
+Peso coin
+Rupee coin
+Token
+Subway token
+Arcade token
+Casino chip
+Plastic disc
+Discus
+Shot put|shot
+Hockey rink faceoff circle|faceoff circle
+Center circle
+Pitching circle
+Throwing circle
+Free throw circle
+Penalty arc
+Bullseye
+Archery target
+Round mirror
+Hand mirror
+Makeup compact
+Powder puff
+Cotton pad
+Cotton round
+Makeup sponge
+Blush compact
+Eyeshadow pan
+Lip balm tin
+Tin lid
+Mint tin
+Tin of shoe polish
+Tuna can
+Can bottom
+Soda can top
+Bottle top
+Cork
+Jar
+Biscuit tin
+Cake tin
+Cake pan
+Pie dish
+Pie tin
+Tart tin
+Springform pan
+Muffin cup
+Cupcake liner
+Paper plate
+Saucer plate
+Dinner plate
+Side plate
+Charger plate
+Serving platter
+Lazy Susan
+Turntable tray
+Pizza box lid
+Pizza peel
+Pizza tray
+Round cake
+Layer cake
+Wheel of brie
+Camembert
+Cheese wheel
+Gouda
+Edam
+Round bread
+Pita bread|pita
+Naan
+Chapati|roti
+Paratha
+Flatbread
+English muffin
+Crumpet
+Muffin top
+Burger patty
+Patty
+Hamburger
+Sausage slice
+Salami slice
+Pepperoni slice
+Carrot slice
+Banana slice
+Orange slice
+Lime slice
+Grapefruit
+Coconut
+Melon
+Cantaloupe
+Peach
+Plum
+Apricot
+Cherry tomato
+Grape
+Blueberry
+Pea
+Lentil
+Chickpea
+Olive
+Radish
+Beet slice
+Pineapple ring
+Apple ring
+Onion slice
+Bell pepper ring
+Jalapeno slice
+Zucchini slice
+Eggplant slice
+Potato slice
+Potato chip|crisp
+Tortilla chip round
+Ritz cracker
+Rice cake
+Water biscuit
+Digestive biscuit
+Jaffa cake
+Wagon Wheel biscuit
+Moon pie
+Whoopie pie
+Macaron
+Ice cream sandwich
+Ice cream scoop
+Gumball
+Jawbreaker
+Gobstopper
+Mint
+Polo mint
+Tic Tac top
+Smartie
+Chocolate coin
+Chocolate button
+Rolo
+Reese's cup
+Peanut butter cup
+Hard candy
+Cough drop
+Lozenge
+Tablet
+Aspirin
+Vitamin
+Dot
+Period|full stop
+Point
+Spot
+Circle
+Ring road
+Traffic circle
+Rotary
+Cul de sac
+Round window
+Rose window
+Oculus
+Dome from below
+Pantheon dome
+Round tower
+Silo top
+Water tower tank
+Oil tank top
+Round barn
+Yurt floor
+Tipi base
+Teepee base
+Stonehenge
+Round hut
+Roundhouse
+Fire pit
+Campfire ring
+Bonfire ring
+Barbecue grill
+Kettle grill
+Grill grate
+Stovetop burner
+Hot plate
+Induction hob ring
+Gas ring
+Cooker ring
+Electric burner coil
+Saucepan
+Pot
+Stock pot
+Dutch oven
+Cauldron
+Paella pan
+Crepe pan
+Pancake pan
+Griddle
+Tawa
+Bowl rim
+Cup
+Mug top
+Teacup
+Glass rim
+Drinking glass top
+Bottle opening
+Funnel top
+Bucket top
+Barrel lid
+Barrel top
+Drum skin
+Drumhead
+Snare drum
+Bass drum
+Bongo
+Tabla
+Timpani
+Hi hat
+Crash cymbal
+Banjo head
+Speaker
+Speaker cone
+Subwoofer
+Headphones ear cup
+Earbud
+Microphone head
+Phone camera lens
+Security camera dome
+Smoke alarm
+Doorbell
+Light switch dimmer
+Knob
+Dial phone
+Rotary phone dial
+Old phone dial
+Clock dial
+Wall clock
+Alarm clock
+Wristwatch face
+Compass face
+Barometer
+Pressure gauge
+Fuel gauge
+Odometer
+Tachometer
+Steering wheel cover
+Car tire
+Spare tire
+Tractor tire
+Truck tire
+Monster truck tire
+Wheel rim
+Hubcap cover
+Gas cap
+Fuel cap
+Car badge
+Headlight
+Round headlight
+Taillight
+Bicycle reflector
+Bike bell
+Bike gear
+Chainring
+Sprocket
+Cog
+Flywheel
+Disc brake
+Brake disc
+Rotor
+Clutch plate
+Bearing
+Ball bearing
+O-ring
+Grommet
+Eyelet
+Rivet
+Nut
+Bolt head
+Screw head
+Nail head
+Thumbtack
+Push pin head
+Magnet
+Fridge magnet
+Coaster mat
+Doily
+Round tablecloth
+Round rug
+Bath mat
+Round cushion
+Pouf
+Round bed
+Trampoline mat
+Paddling pool
+Kiddie pool
+Swimming pool
+Pond
+Lake
+Fountain
+Birdbath
+Wishing well
+Puddle
+Drop of water
+Raindrop splash
+Ripple in water
+Splash ring
+Smoke ring
+Ring of fire
+Halo around the moon
+Sun halo
+Rainbow from a plane
+Glory
+Corona
+Sunspot
+Solar disc
+Moon disc
+Harvest moon
+Supermoon
+Blood moon
+Venus
+Mercury
+Neptune
+Uranus
+Saturn
+Pluto
+Orbit
+Ring of Saturn
+Iris of the eye
+Pupil
+Eyeball
+Contact
+Eye glass
+Spectacles
+Round glasses
+Sunglasses lens
+Goggles lens
+Telescope lens
+Microscope lens
+Binocular lens
+Camera aperture
+Shutter
+Projector lens
+Spotlight
+Searchlight
+Skylight
+Manhole
+Sewer cover
+Drain cover
+Submarine hatch
+Bank vault door
+Vault door
+Hobbit door
+Round door
+Washing machine door
+Dryer door
+Oven window
+Microwave turntable
+Microwave plate
+Turntable platter
+Vinyl
+45 record
+LP
+DVD
+Blu-ray
+Compact disc
+Floppy disk inner disc
+Hard drive platter
+Film reel
+Tape reel
+Cassette reel
+Spool
+Thread spool
+Cable reel
+Hose reel
+Fishing reel
+Reel
+Ring binder ring
+Key ring
+Curtain ring
+Shower curtain ring
+Napkin ring
+Bangle bracelet
+Hoop
+Hula hoops snack
+Embroidery hoop
+Basketball rim
+Netball ring
+Ring toss ring
+Quoit
+Horseshoe pit
+Life ring|life buoy
+Life preserver
+Swim ring
+Rubber ring
+Pool float
+Donut float
+Inner tube float
+Tire swing
+Steering wheel of a ship|ship's wheel
+Helm
+Wagon wheel chandelier
+Round lamp
+Paper lantern
+Globe
+Snow globe
+Crystal ball
+Magic 8 ball
+Ball pit ball
+Bouncy ball
+Beach ball
+Basketball
+Volleyball
+Football
+Golf ball
+Ping pong ball
+Bowling ball
+Pool ball
+Billiard ball
+Cue ball
+Cricket ball
+Hockey ball
+Softball
+Racquetball
+Squash ball
+Dodgeball
+Kickball
+Medicine ball
+Exercise ball
+Yoga ball
+Stress ball
+Disco ball
+Ball of yarn
+Pom pom
+Snowball
+Pearl
+Bead
+Button battery|coin battery
+Watch battery
+Battery end
+Washer ring
+Plug hole
+Lid of a jar
+Hat brim
+Sombrero
+Beret
+Pillbox hat
+Wreath of flowers
+Flower crown
+Laurel wreath
+Earring
+Stud earring
+Nose ring
+Belly button ring
+Toe ring
+Signet ring
+Engagement ring
+Class ring
+Mood ring
+Super Bowl ring
+Championship ring
+Boxing ring
+Ring of keys
+Rings of a tree
+Annual ring
+Fairy ring
+Mushroom cap
+Toadstool
+Sunflower
+Daisy
+Dandelion clock
+Poppy center
+Lotus leaf
+Water lily
+Lily pad flower
+Clover leaf
+Nasturtium leaf
+Coin leaf
+Pebble
+Round stone
+Boulder
+Cannonball
+Jar opening
+Tube end
+Pipe end
+Pipe
+Straw end
+Hole
+Hole punch hole
+Doughnut hole
+Bagel hole
+Ring donut
+Cheerio cereal
+Loop
+Sand dollar shell
+Bird's eye
+Fish eye
+Owl face
+Moon face
+Sun face
+Smiley
+Pac-Man
+Mario coin
+Sonic ring
+Power ring
+One Ring
+Halo ring
+Portal
+Wormhole
+Stargate
+Ring of light
+Infinity loop
+Number 0
+Degree sign
+Bullet point
+Umlaut
+Dot on an i
+Record symbol
+Play button circle
+Home button
+Click wheel
+iPod click wheel
+Trackball
+Joystick top
+Game controller button
+Thumbstick
+Arcade button
+Buzzer button
+Panic button
+Emergency stop button
+Elevator button
+Doorbell button
+Coat button
+Shirt button
+Snap fastener|press stud
+Badge pin
+Pin badge
+Sticker dot
+Price sticker
+Seal stamp
+Wax seal
+Rubber stamp
+Postmark
+Coin purse
+Tambourine skin
+Wind chime top
+Dreamcatcher
+Mandala
+Rose window glass
+Clock tower face
+Big Ben clock face
+Round sign
+Speed limit sign
+No entry sign
+Railroad crossing sign
+London Underground roundel|Tube sign
+Target logo
+Olympic medal
+Round shield
+Viking shield
+Gramophone record
+Waterwheel paddle
+Spinning wheel
+Fortune wheel
+Wheel of Fortune
+Prize wheel
+Big wheel
+London Eye
+Carousel
+Teacup ride
+Spinning top
+Beyblade
+Fidget spinner
+Diabolo
+Hula hoop ring
+Bicycle wheel
+Unicycle
+Penny farthing wheel
+Wheelchair wheel
+Pram wheel
+Shopping cart wheel
+Caster wheel
+Round stool
+Bar stool seat
+Drum stool
+Piano stool
+Toilet seat
+Bathtub drain
+Shower head
+Faucet handle
+Tap handle
+Sink plug
+Bath plug
+Plunger cup
+Suction cup
+Bottle cap seal
+Jar seal
+Tupperware lid
+Container lid
+Trash can lid
+Garbage can lid
+Paint tin
+Bucket
+Flower pot
+Plant pot top
+Planter
+Wreath on a door

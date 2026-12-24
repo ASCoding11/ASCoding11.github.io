@@ -34,3 +34,281 @@ Chitral
 Harappa
 Mohenjo-daro
 Muzaffarabad
+
+[add]
+Liaquatpur
+Khanqah Sharif
+Uch Sharif|uch
+Dahranwala
+Gaggo Mandi
+Machiwal
+Luddan
+Tibba Sultanpur
+Abdul Hakim
+Rajana
+Samundri
+Safdarabad
+Farooqabad
+Ferozewala
+Kot Abdul Malik
+Khudian
+Noorpur Thal
+Quaidabad
+Phularwan
+Athara Hazari|18 hazari
+Chaubara
+Karor Lal Esan
+Isa Khel
+Piplan
+Dhudial
+Balkassar
+Dina
+Sohawa
+Kallar Syedan
+Kotli Sattian
+Wah Cantonment|wah cantt|wah
+Hasan Abdal
+Basal
+Alipur Chatha
+Ghakhar Mandi
+Qila Didar Singh
+Kot Chutta
+Choti Zareen
+Fort Munro
+Rangpur
+Chowk Sarwar Shaheed
+Mehrabpur
+Salehpat
+Thari Mirwah
+Kingri
+Faiz Ganj
+Bhan Saeedabad
+Qazi Ahmed
+Hosri
+Tando Ghulam Ali
+Golarchi
+Sujawal
+Ghora Bari
+Shah Bandar
+Dhabeji
+Jungshahi
+Makli
+Thano Bula Khan
+Chachro
+Nagarparkar
+Dahli
+Kaloi
+Jhuddo
+Jamesabad
+Khipro
+Jam Nawaz Ali
+Bakrani
+Arija
+Mithiani
+Kumb
+Balakot
+Kaghan
+Naran
+Shinkiari
+Nathia Gali
+Ayubia
+Thandiani
+Ghazi
+Tarbela
+Kalam
+Bahrain
+Madyan
+Malam Jabba
+Matta
+Khwazakhela
+Barikot
+Chakdara
+Dir
+Wari
+Drosh
+Booni
+Mastuj
+Garam Chashma
+Ayun
+Bumburet
+Besham
+Pattan
+Swari
+Pir Baba
+Dargai
+Sakhakot
+Takht Bhai
+Katlang
+Shergarh
+Lund Khwar
+Lahor
+Razar
+Shah Mansur
+Kalu Khan
+Cherat
+Prang
+Thall
+Takht-e-Nasrati
+Banda Daud Shah
+Latamber
+Domel
+Serai Naurang
+Ghazni Khel
+Paroa
+Daraban
+Mir Ali
+Razmak
+Makeen
+Ladha
+Sadda
+Kalaya
+Bara
+Torkham
+Ghallanai
+Ekka Ghund
+Nawagai
+Jaffarabad
+Sui
+Musakhel
+Wadh
+Nal
+Jhal Magsi
+Lehri
+Sherani
+Muslim Bagh
+Kan Mehtarzai
+Gulistan
+Khanozai
+Hurramzai
+Saranan
+Chagai
+Mangochar
+Kahan
+Pirkoh
+Kech
+Buleda
+Mand
+Hoshab
+Gulmit
+Passu
+Sost
+Hunza
+Gupis
+Yasin
+Phander
+Astore
+Kharmang
+Danyore
+Tangir
+Darel
+Hussainabad
+Mirpur
+Dadyal
+Sharda
+Kel
+Neelum
+Forward Kahuta
+Abbaspur
+Samahni
+Barnala
+Jhang
+Rawalpindi Cantonment
+Lahore Cantonment
+Karachi Cantonment
+Peshawar Cantonment
+Quetta Cantonment
+Malir
+Korangi
+Landhi
+Orangi
+Lyari
+Gulshan-e-Iqbal
+Keamari
+Bin Qasim
+Gadap
+Shah Faisal Colony
+Baldia
+SITE Town
+Liaquatabad
+New Karachi
+Bahria Town
+Gulberg
+Johar Town
+Iqbal Town
+Shalimar
+Shahdara
+Wapda Town
+Samanabad
+Chaklala
+Adiala
+Bani Gala
+Tarnol
+Sihala
+Rawat
+Golra Sharif
+Nilore
+Hayatabad
+Badaber
+Mattani
+Chamkani
+Latifabad
+Qasimabad
+Attock Khurd
+Kohat Cantonment
+Bannu Cantonment
+saddiqabad|sadiqabad
+harunabad|haroonabad
+sahiwal|montgomery
+faisalabad|lyallpur
+nawabshah|shaheed benazirabad
+Shah Jiwana
+Satiana
+Ahmadpur Lamma
+Tarinda Muhammad Panah
+Khanbela
+Bhong
+Sanjarpur
+Kot Sabzal
+Manga Mandi
+Bhai Pheru
+Tando Jan Muhammad
+Kandhra
+Gumbat
+Yar Hussain
+Hund
+Baltit
+Altit
+Ganish
+Chalt
+Dasht
+Bostan
+Yaru
+Barshore
+Shahrag
+Sanjavi
+Mekhtar
+Winder
+Sonmiani
+Kanraj
+Ornach
+Leepa
+Fatehpur Thakiala
+Tatta Pani
+Nakyal
+Trarkhal
+Thorar
+Kot Lakhpat
+Sheikhupura Cantonment
+Okara Cantonment
+Kharian Cantonment
+Pano Aqil Cantonment
+Sialkot Cantonment
+Jhelum Cantonment
+Malir Cantonment
+Gujranwala Cantonment
+Multan Cantonment
+Hyderabad Cantonment
+Abbottabad Cantonment
+Mardan Cantonment
+Sargodha Cantonment
+Bahawalpur Cantonment

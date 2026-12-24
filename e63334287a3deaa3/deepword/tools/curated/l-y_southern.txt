@@ -36,3 +36,426 @@ hoppin' john
 hummingbird cake
 tomato pie
 chess pie
+[add]
+Fried catfish
+Fried fish
+Fish fry
+Smothered pork chops
+Smothered chicken
+Chicken fried chicken
+Pot likker|pot liquor
+Turnip greens
+Mustard greens
+Poke salad|poke sallet
+Ramps
+Fried bologna sandwich|fried bologna
+Tomato gravy
+Chocolate gravy
+Sawmill gravy
+Ham biscuits
+Sausage biscuit
+Chicken biscuit
+Krispy Kreme doughnuts|krispy kreme
+Duke's mayonnaise|dukes mayo
+Cheese straws
+Benne wafers
+Bourbon balls
+Pecan pie bars
+Mint julep
+Sazerac
+Hurricane cocktail|hurricane
+Ramos gin fizz
+Arnold Palmer
+Big Red
+RC Cola
+Ale-8-One|ale 8
+Sun Drop
+Buttermilk
+Chicory coffee
+Moonshine
+Hoecakes|johnnycakes
+Spoonbread
+Corn pone
+Cracklin cornbread|crackling bread
+Corn fritters
+Fried squash
+Fried gizzards
+Chicken gizzards
+Chicken hearts
+Pickled pigs feet|pigs feet
+Hog maw
+Souse
+Hogshead cheese|head cheese
+Neckbones|neck bones
+Oxtails
+Smothered turkey wings
+Turkey necks
+Smoked sausage
+Hot links
+Tasso ham|tasso
+Cracklins
+Whole hog barbecue
+Chopped barbecue
+Barbecue sandwich
+Barbecue chicken
+Smoked chicken wings
+Hot wings
+Salmon croquettes|salmon patties
+Fried oysters
+Oyster po boy
+Shrimp po boy
+Roast beef po boy
+Debris po boy
+Oyster loaf
+Crawfish etouffee
+Shrimp etouffee
+Crawfish boil
+Crab boil
+Shrimp boil
+Frogmore stew
+Fried soft shell crab|soft shell crab
+Blue crab
+Deviled crab
+Hot crab dip
+Shrimp remoulade
+Oysters Rockefeller
+Oysters Bienville
+Chargrilled oysters
+New Orleans barbecue shrimp|bbq shrimp
+Redfish
+Blackened redfish
+Blackened catfish
+Trout amandine
+Fried flounder
+Mullet
+Smoked fish dip
+Smoked mullet
+Conch fritters
+Grouper sandwich
+Fried alligator|gator bites
+Stone crab
+Field peas
+Crowder peas
+Lady peas
+Purple hull peas
+Lima beans
+Snap beans
+Green beans and ham
+Stewed tomatoes
+Okra and tomatoes
+Maque choux
+Sweet potato fries
+Baked sweet potato
+Yams
+Turnips
+Rutabagas
+Fried cabbage
+Smothered cabbage
+Stewed squash
+Pickled beets
+Chow chow
+Pepper vinegar|pepper sauce
+Tabasco
+Crystal hot sauce
+Pickled peaches
+Fig preserves
+Muscadine jelly
+Pepper jelly
+Mayhaw jelly
+Scuppernongs|scuppernong
+Peach ice cream
+Homemade ice cream
+Strawberry shortcake
+Blackberry cobbler
+Apple cobbler
+Cherry cobbler
+Blueberry cobbler
+Sonker
+Apple stack cake|stack cake
+Jam cake
+Pig pickin cake
+Bread pudding
+Bread pudding with whiskey sauce
+Calas
+Sno ball|snoball
+Yaka mein
+Chess squares
+Lemon bars
+Tea cakes
+Sweet potato biscuits
+Angel biscuits
+Drop biscuits
+Beaten biscuits
+Cane syrup
+Molasses
+Cheese grits
+Fried grits
+Grits casserole
+Sausage balls
+Fried apples
+Cheese ball
+Pimento cheese sandwich
+Cucumber sandwiches
+Tomato aspic
+Congealed salad
+Pickled shrimp
+Pigs in a blanket
+Chicken fried steak
+Brisket
+Breakfast tacos
+Queso
+Chalupas
+Puffy tacos
+Migas
+Carne guisada
+Barbacoa
+Memphis dry ribs|dry rub ribs
+Barbecue nachos
+Mutton barbecue
+Beer cheese
+Modjeskas
+Peanut soup
+Lexington barbecue|lexington style barbecue
+Eastern North Carolina barbecue|eastern carolina barbecue
+Moravian cookies
+Vidalia onions
+Fried peach pies
+Delta tamales
+Crawfish bisque
+Seafood gumbo
+Chicken and sausage gumbo
+Gumbo z'herbes|gumbo zherbes
+Cochon de lait
+Boudin balls
+Couche couche
+Pain perdu
+Cafe brulot
+Cafe au lait
+Ponce
+Mirliton|chayote
+Stuffed mirliton
+Crab au gratin
+Shrimp and corn soup
+Alligator sausage
+Sauce piquante
+Courtbouillon
+Chicken fricassee
+Rice and gravy
+Smothered okra
+Stuffed bell peppers
+Eggplant casserole
+Datil pepper
+Swamp cabbage
+Chicken pilau|pilau
+Leather britches
+Kilt lettuce|killed lettuce
+Pawpaw
+Persimmon pudding
+Venison
+Squirrel and dumplings
+Pig ears
+Hog jowl|jowl bacon
+Salt pork
+Streak o lean
+Rib tips
+Turkey wings
+Whiting
+Fried whiting
+Chicken wings
+Smoked turkey legs|turkey leg
+Pecan pralines
+Pralines and cream
+Peach pie
+Peach preserves
+Strawberry pie
+Fried okra and tomatoes
+Corn maque choux
+Pecans
+Peanut pie
+Sweet potato souffle
+Squash puppies
+Fried chicken livers
+Chicken and rice
+Chicken and dressing|cornbread dressing
+Giblet gravy
+Oyster dressing
+Ham and beans
+Pinto beans
+Navy bean soup
+Pot roast
+Roast beef
+Fried pork chops
+Pork tenderloin biscuits
+Smithfield ham
+Benton's bacon|bentons bacon
+Hushpuppies with honey butter
+Cornmeal mush
+Fried mush
+Grits and grillades
+Biscuits and molasses
+Cathead gravy
+Tomato pie with mayo
+Sweet potato cake
+Sock it to me cake
+Hummingbird bread
+Caramel apple cake
+Pineapple upside down cake
+Strawberry cake
+Lemon pound cake
+Cream cheese pound cake
+Sour cream pound cake
+Seven up cake|7up cake
+Mountain Dew cake
+Dr Pepper cake
+Chocolate chess pie
+Lemon chess pie
+Transparent pie
+Sugar pie
+Sweet potato cobbler
+Pecan cobbler
+Pecan pie cobbler
+Banana pudding pie
+Lemon icebox pie
+Atlantic beach pie
+Possum pie
+Pig roast
+Oyster roast
+Shrimp cocktail
+Fried clams
+Clam strips
+Okra fritters
+Collard sandwich
+Collard green melt
+Tomato sandwich with dukes
+Banana sandwich
+Mayonnaise sandwich
+Peanut butter and banana sandwich
+Fluffernutter
+Pimento burger
+Slaw dog
+Carolina dog
+Chili dog
+Sonic slush
+Cheerwine float
+Coke float
+Coca cola
+Dr Pepper
+Mountain Dew
+Lemonade
+Peach tea
+Blackberry tea
+Muscadine wine
+Bourbon
+Tennessee whiskey
+Kentucky bourbon
+Rum punch
+Milk punch
+Eggnog
+Syllabub
+Boiled custard
+Ambrosia with coconut
+Five cup salad
+Watergate salad
+Pretzel salad
+Strawberry pretzel salad
+Cranberry salad
+Pear salad
+Frog eye salad
+Seven layer salad
+Broccoli salad
+Cucumber salad
+Tomato and cucumber salad
+Macaroni salad
+Egg salad
+Ham salad sandwich
+Chicken salad sandwich
+Shrimp salad
+Crab salad
+Fried shrimp basket
+Catfish nuggets
+Catfish po boy
+Catfish and grits
+Shrimp and sausage gumbo
+Duck and andouille gumbo
+Okra gumbo
+Filé gumbo|file gumbo
+Crawfish bread
+Crawfish fettuccine
+Crawfish dip
+Crawfish cornbread
+Shrimp creole sauce
+Seafood boil
+Lowcountry shrimp
+Pickled okra and cheese
+Hot tamales
+Chili cheese fritos
+Fried green tomato BLT
+Pimento cheese burger
+Barbecue pork sandwich
+Pulled pork sandwich
+Brisket sandwich
+Chopped beef sandwich
+Smoked sausage link
+Burnt end sandwich
+Smoked ribs
+Spare ribs
+Baby back ribs
+Chicken and dumplings soup
+Fried chicken and waffles sandwich
+Chicken tenders
+Hot chicken tenders
+Fried turkey|deep fried turkey
+Smoked turkey
+Honey baked ham
+Glazed ham
+Ham steak
+Country fried chicken
+Fried pork rinds
+Pecan sandies
+Peanut butter fudge
+Pecan fudge
+Bourbon pecan pie
+Sweet potato pecan pie
+Pumpkin pie
+Coconut cream pie
+Chocolate pie
+Meringue pie
+Lemon meringue pie
+Fried banana pudding
+Nilla wafer banana pudding
+Peach dumplings
+Apple dumplings
+Blackberry dumplings
+Grape hull pie
+Muscadine pie
+Fried okra bites
+Okra chips
+Sweet potato chips
+Pork skins
+Sausage dressing
+Cornbread stuffing
+Sweet cornbread muffins
+Jalapeno cornbread
+Skillet cornbread
+Buttermilk cornbread
+Biscuit pudding
+Ham and biscuits
+Bacon gravy
+Tomato grits
+Shrimp etouffee over rice
+Cajun boiled peanuts
+Fried turkey necks
+Barbecue bologna
+Smoked bologna
+Fried catfish fillets
+Catfish stew with rice
+Pine bark stew
+Mull
+Chicken mull
+Hash and rice
+Barbecue hash
+Kentucky fried chicken
+Popeyes chicken
+Chick-fil-A|chick fil a
+Waffle House hash browns
+Church's chicken

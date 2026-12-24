@@ -44,3 +44,528 @@ gravy boat
 butter knife
 soup spoon
 charger
+
+[add]
+Wine glass
+Red wine glass
+White wine glass
+Champagne flute|flute
+Champagne coupe|coupe
+Water glass
+Water goblet|goblet
+Tumbler
+Rocks glass|old fashioned glass|lowball glass
+Collins glass
+Martini glass
+Margarita glass
+Hurricane glass
+Shot glass
+Snifter|brandy snifter
+Tulip glass
+Pilsner glass
+Beer mug|beer stein|stein
+Tankard
+Weizen glass
+Nonic glass
+Teku glass
+Copper mug|moscow mule mug
+Tiki mug
+Irish coffee glass
+Cordial glass
+Sherry glass
+Port glass
+Grappa glass
+Coffee cup
+Cappuccino cup
+Latte bowl
+Tea glass
+Turkish tea glass
+Moroccan tea glass
+Yunomi
+Chawan|matcha bowl
+Guinomi
+Ochoko|sake cup
+Tokkuri|sake bottle
+Sake set
+Masu
+Gaiwan
+Tea bowl
+Teapot cozy|tea cosy|tea cozy
+Tea strainer
+Tea infuser
+Tea bag
+Tea bag rest
+Honey pot
+Honey dipper
+Jam jar
+Jam spoon
+Marmalade
+Milk jug
+Creamer jug|cream jug
+Coffee pot
+French press
+Thermos|thermal carafe
+Water jug
+Water bottle
+Wine bottle
+Wine bucket|ice bucket
+Wine cooler
+Wine list
+Corkscrew
+Bottle opener
+Cork
+Decanter
+Ice tongs
+Ice cubes
+Ice water
+Lemon wedge
+Lime wedge
+Cocktail napkin
+Cocktail umbrella
+Cocktail pick|cocktail stick
+Swizzle stick
+Stirrer
+Coffee stirrer
+Sugar cubes
+Sugar packets
+Brown sugar packets
+Honey packets
+Butter pats
+Butter curls
+Jam packets
+Ketchup bottle
+Mustard bottle
+Squeeze bottle
+Condiment caddy
+Condiment tray
+Salt shaker
+Pepper shaker
+Pepper grinder|pepper mill
+Salt grinder|salt mill
+Salt cellar|salt pig
+Cheese shaker
+Red pepper flakes|chili flakes
+Oregano
+Garlic powder
+Hot sauce bottle
+Chili oil
+Chili sauce
+Sweet chili sauce
+Fish sauce
+Hoisin sauce
+Plum sauce
+Duck sauce
+Mint sauce
+Mint jelly
+Horseradish
+Cocktail sauce
+Tartar sauce
+Mayonnaise|mayo
+Aioli
+Pesto
+Salsa
+Guacamole
+Sour cream
+Pico de gallo
+Chutney
+Mango chutney
+Raita
+Pickles
+Pickled ginger|gari
+Kimchi
+Banchan
+Relish
+Vinegar
+Balsamic vinegar
+Olive oil
+Dipping oil
+Bread basket
+Breadsticks
+Rolls|dinner roll
+Garlic bread
+Crackers
+Oyster crackers
+Croutons
+Fortune cookie
+Chopstick wrapper
+Chopstick holder
+Training chopsticks
+Wooden chopsticks
+Metal chopsticks
+Disposable chopsticks
+Rice bowl
+Noodle bowl
+Ramen bowl
+Pho bowl
+Bento box
+Donburi
+Lacquer tray
+Sushi plate
+Sushi board|geta
+Soy sauce dish
+Dipping bowl
+Dipping sauce
+Sauce boat
+Sauce dish
+Sauce cup
+Ramekins of sauce
+Thali
+Katori
+Banana leaf
+Tiffin
+Injera
+Tagine
+Paella pan
+Fondue pot
+Fondue fork
+Raclette
+Hot pot
+Lazy Susan turntable
+Dim sum steamer|bamboo steamer
+Clay pot
+Cast iron skillet
+Sizzling plate|sizzle platter
+Fajita skillet
+Molcajete
+Tortilla warmer
+Chip basket
+Taco holder
+Burger basket
+Fry basket
+Paper liner
+Butcher paper
+Pizza stone
+Pizza stand
+Pizza cutter
+Pizza wheel
+Cake server
+Pie server
+Cake slice
+Cheese board
+Cheese knife
+Cheese plane
+Charcuterie board
+Serving board
+Cutting board
+Bread board
+Wooden board
+Slate board
+Tiered stand|three tier stand
+Cupcake stand
+Dessert plate
+Dessert bowl
+Sundae cup
+Banana split dish|banana split boat
+Ice cream bowl
+Ice cream scoop
+Milkshake glass
+Float glass
+Mason jar
+Jar
+Can
+Soda can
+Bottle
+Glass bottle
+Kids cup
+Lid
+Cup lid
+Straw wrapper
+Bendy straw
+Reusable straw
+Metal straw
+Bamboo straw
+Boba straw
+Coffee sleeve
+Cup holder
+Doggy bag
+Takeout container
+Foil container
+Styrofoam box|styrofoam container
+Paper bag
+Receipt
+Bill
+Bill folder|check presenter
+Credit card
+Card machine|card reader
+Pen and receipt
+Tip jar
+Loyalty card
+Table tent
+Specials board
+Drink menu
+Dessert menu
+Wine menu
+Comment card
+Table cloth clips
+Table runner
+Placemats
+Paper placemat
+Table mat
+Silence cloth
+Tablecloth weights
+Table lamp
+Tea light
+Votive candle
+Candle holder
+Candlestick
+Candelabra
+Oil lamp
+Vase
+Bud vase
+Single rose
+Flower arrangement
+Fake flowers
+Succulent
+Bell
+Service bell
+Call button
+Table buzzer
+Pager
+Ordering tablet
+Ipad
+Salt and pepper set
+Sugar caddy
+Sweetener packets
+Splenda
+Sweet'n Low|sweet n low
+Equal
+Stevia
+Honey bottle
+Maple syrup jug
+Syrup dispenser
+Whipped cream
+Butter knife rest
+Fish slice
+Fish server
+Fish plate
+Oyster plate
+Escargot tongs
+Snail fork
+Escargot dish
+Lobster pick
+Lobster fork
+Lobster cracker|nutcracker
+Shell bowl
+Bone plate
+Corn holders|corn cob holders
+Corn dish
+Baked potato
+Gravy
+Gravy jug
+Sauce ladle
+Soup ladle
+Soup tureen
+Soup cup
+Consomme cup
+Cream soup bowl
+Bouillon cup
+Bowl of soup
+Pasta bowl
+Pasta server
+Salad tongs
+Salad server
+Buffet tray
+Warming tray
+Food cover|cloche
+Dome lid
+Plate cover
+Dessert cart
+Bread plate
+Butter plate
+Appetizer plate
+Tapas plate
+Small plate
+Charger plate
+Bowl plate
+Rimmed plate
+Divided plate
+Kid's plate
+Melamine plate
+Plastic tray
+Food tray
+Cafeteria tray
+Lunch tray
+Ceramic plate
+Stoneware
+Earthenware
+Bone china
+Fine china
+China
+Porcelain
+Crockery
+Tableware
+Flatware
+Silverplate
+Sterling silver
+Stainless steel cutlery
+Gold cutlery
+Wooden cutlery
+Bamboo cutlery
+Disposable cutlery
+Plastic cutlery
+Cutlery roll|rolled silverware
+Napkin fold
+Napkin ring holder
+Serviette
+Bib napkin
+Lobster bib
+Hand towel
+Hot towel|oshibori
+Wet nap
+Finger towel
+Toothpick holder
+Toothpick dispenser
+Mint bowl
+Matchbook
+Matches
+Ashtray
+Kid's crayons
+Coloring sheet
+Activity book
+Booster seat
+Baby spoon
+Baby bowl
+Suction bowl
+Teething spoon
+Sippy straw cup
+Plate warmer
+Hot sauce caddy
+Grinder
+Pepper pot
+Saltcellar spoon
+Mustard pot
+Mustard spoon
+Jam pot
+Butter crock
+Butter bell
+Cream pitcher
+Milk pitcher
+Water pitcher
+Beer pitcher
+Sangria pitcher
+Lemonade pitcher
+Juice glass
+Juice carafe
+Wine carafe
+Coffee carafe
+Teapot warmer
+Coffee mug
+Cafe bowl
+Tea tray
+Serving tray
+Bar tray
+Round tray
+Cork coaster
+Drink coaster
+Glass rim salt
+Sugar rim
+Garnish
+Parsley
+Lemon slice
+Orange slice
+Cherry
+Olive
+Cocktail onion
+Celery stick
+Mint leaves
+Edible flower
+Fork and knife
+Knife and fork
+Spoon and fork
+Utensils
+Serveware
+Barware
+Drinkware
+Teaware
+Coffeeware
+Meal
+Appetizer
+Entree
+Main course
+Side
+Dessert
+Soup
+Salad
+Steak
+Pasta
+Rice
+Noodles
+Fries
+Burger
+Sandwich
+Pizza slice
+Tacos
+Sushi
+Dumplings
+Spring rolls
+Wings
+Nachos
+Bread rolls
+Cornbread
+Biscuits
+Tortilla chips
+Popcorn
+Pretzels
+Nuts
+Edamame
+Grapefruit knife
+Butter spreader
+Jam knife
+Pâté knife|pate knife
+Steak fork
+Cocktail fork
+Fruit fork
+Fruit knife
+Cake fork
+Ice tea spoon
+Bouillon spoon
+Cream soup spoon
+Gumbo spoon
+Coffee spoon
+Espresso spoon
+Mocha spoon
+Long spoon
+Parfait spoon
+Iced beverage spoon
+Asian soup spoon|ceramic spoon
+Rice paddle
+Wooden bowl
+Coconut bowl
+Acai bowl
+Poke bowl
+Burrito bowl
+Glass bowl
+Enamel mug
+Camping mug
+Tin cup
+Stein lid
+Horn cup|drinking horn
+Quaich
+Kuksa
+Mate gourd|mate cup
+Bombilla
+Calabash
+Pewter mug
+Silver goblet
+Copper cup
+Clay cup|kulhad
+Dabara tumbler|davara tumbler
+Steel tumbler
+Water tumbler
+Lassi glass
+Chai glass
+Sake glass
+Soju glass
+Baijiu glass
+Ouzo glass
+Absinthe glass
+Absinthe spoon
+Pastis glass
+Cider glass
+Coupette
+Nick and Nora glass
+Julep cup
+Sling glass
+Poco grande glass
+Fizz glass
+

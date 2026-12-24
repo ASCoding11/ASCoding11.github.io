@@ -37,3 +37,671 @@ menma
 ajitama
 mayu
 wood ear mushrooms
+
+[add]
+Chashu|char siu|chashu pork|cha shu
+Pork belly
+Pork chop|tonkatsu|pork cutlet
+Katsu|chicken katsu
+Karaage|chicken karaage|japanese fried chicken
+Chicken breast
+Chicken wings
+Ground chicken
+Rotisserie chicken
+Roast beef
+Sliced beef|thinly sliced beef
+Beef brisket
+Steak
+Wagyu
+Ribeye
+Bulgogi
+Galbi|kalbi
+Beef shank
+Oxtail
+Pork bone|pork ribs|spare ribs
+Pork cheek
+Pork jowl
+Minced pork
+Spicy ground pork|tantan pork
+Lap cheong|chinese sausage
+Luncheon meat
+Fish balls|fish ball
+Beef balls|beef ball
+Pork balls
+Shrimp balls
+Kamaboko
+Chikuwa
+Satsuma age|satsuma-age
+Hanpen
+Crab sticks|kani|kanikama
+Fried tofu|aburaage|abura age|inari
+Tofu puffs
+Silken tofu
+Firm tofu
+Tofu skin|yuba|bean curd skin
+Koya tofu
+Agedashi tofu
+Soft boiled egg|soft-boiled egg|jammy egg
+Marinated egg|soy egg|ramen egg|ajitsuke tamago|ni tamago
+Hard boiled egg|boiled egg
+Raw egg|raw egg yolk
+Egg yolk
+Onsen tamago|onsen egg
+Scrambled egg
+Tea egg
+Century egg|thousand year egg
+Salted egg
+Duck egg
+Tamagoyaki|omelette
+Nori|nori sheets|dried seaweed
+Wakame
+Kombu
+Hijiki
+Aonori
+Seaweed salad
+Green onion|scallion|scallions|spring onion|negi
+Leeks
+Shallots|crispy shallots|fried shallots
+Fried garlic|crispy garlic|garlic chips
+Black garlic oil|mayu oil|burnt garlic oil
+Garlic oil
+Chili oil|rayu|la yu
+Sichuan peppercorns|sichuan pepper
+Doubanjiang
+Sriracha
+Sambal|sambal oelek
+Tabasco
+Chili paste
+Yuzu kosho
+Shichimi|shichimi togarashi
+Ichimi
+Gochugaru
+Fresh chili peppers|chili peppers
+Thai chilies|bird's eye chili
+Pickled jalapenos
+Pickled vegetables
+Pickled mustard greens|takana|zha cai
+Pickled radish|takuan
+Pickled red ginger|beni shoga
+Pickled onions
+Pickled bamboo shoots
+Pickled eggs
+Kimchi juice
+Bamboo shoots
+King oyster mushrooms
+Oyster mushrooms
+Shimeji mushrooms
+Maitake
+Button mushrooms
+Cremini mushrooms
+Black fungus|cloud ear fungus
+Nameko
+Snow peas
+Sugar snap peas
+Snap peas
+Mung bean sprouts
+Soybean sprouts|kongnamul
+Pea shoots
+Chinese broccoli|gai lan
+Choy sum
+Mizuna
+Shungiku|chrysanthemum greens
+Water spinach|morning glory|kangkong
+Chinese cabbage
+Bok choy hearts|baby bok choy
+Shiso
+Mitsuba
+Coriander
+Fresh herbs
+Lemon
+Lime wedge
+Yuzu
+Ginger slices|fresh ginger
+Grated garlic|minced garlic
+Grated ginger
+Daikon radish|grated daikon
+Lotus root
+Burdock root|gobo
+Taro
+Kabocha|kabocha squash
+Pumpkin
+Sweet corn|corn kernels
+Butter corn
+Creamed corn
+Canned corn
+Frozen vegetables|mixed vegetables
+Frozen peas
+Green peas
+Peas and carrots
+Shredded carrots
+Onion slices
+White onion
+Caramelized onions
+Cherry tomatoes
+Avocado
+Cheese slice|sliced cheese|american cheese slice
+Mozzarella
+Cheddar
+Parmesan
+Cream cheese
+Cream
+Heavy cream
+Soy milk
+Coconut cream
+Peanuts|crushed peanuts
+Cashews
+Peanut sauce
+Sesame paste
+Tahini sauce
+Sesame seed|toasted sesame seeds|black sesame
+Ground sesame
+Sesame chili oil
+Ponzu
+Oyster sauce
+Worcestershire sauce
+Ketchup
+Kewpie|kewpie mayo|japanese mayo
+Sweet chili sauce
+Black vinegar|chinkiang vinegar
+Mentaiko|spicy cod roe
+Tarako
+Ikura|salmon roe
+Tobiko
+Uni|sea urchin
+Clams|asari
+Squid
+Scallops
+Shrimp tempura|ebi tempura
+Vegetable tempura
+Tempura flakes|tenkasu|tempura bits|agedama
+Panko
+Crispy onions
+Fried noodles|crispy noodles
+Wontons|wonton|shrimp wontons
+Gyoza|potstickers
+Mandu
+Shumai
+Spring rolls
+Bao
+Rice cake slices|tteok|tteokbokki
+Mochi
+Udon noodles
+Glass noodles|vermicelli
+Extra noodles|kaedama
+Fish tofu
+Fish cakes|eomuk
+Spam slices
+Hot dogs|frankfurters|cocktail sausages
+Smoked sausage
+Kielbasa
+Pepperoni
+Salami
+Prosciutto
+Ham slices
+Canned tuna
+Smoked salmon
+Grilled salmon
+Mackerel
+Saba
+Anchovies|niboshi|dried sardines
+Dried anchovy
+Bonito
+Katsuobushi
+Dried scallop
+Abalone
+Sea cucumber
+Fish roe
+Crab meat
+King crab
+Shrimp paste
+Fried shrimp
+Popcorn chicken
+Chicken nuggets
+Duck breast
+Roast duck
+Roast pork
+Siu yuk|crispy pork belly
+Lechon
+Carnitas
+Al pastor
+Pastrami
+Turkey slices
+Chicken sausage
+Leftover chicken
+Leftover steak
+Lamb shoulder
+Mutton
+Goat
+Bean paste|black bean sauce
+Fermented black beans
+Miso butter
+Red miso
+White miso
+Shio
+Tonkotsu
+Shoyu
+Garlic butter
+Brown butter
+Bacon grease|lard|pork fat|back fat|seabura
+Chicken fat|chicken oil|chi yu
+Scallion oil
+Fried scallions
+Sesame chili crisp|lao gan ma
+Chili flakes
+Paprika flakes
+Hot honey
+Honey
+Brown sugar
+Mirin glaze
+Sake
+Rice wine
+Lemon juice
+Lime juice
+Orange zest
+Yuzu zest
+Wasabi
+Mustard|karashi
+Horseradish
+Curry
+Curry paste
+Thai curry paste
+Coconut curry
+Lemongrass paste
+Galangal
+Kaffir lime leaves
+Fish mint
+Vietnamese mint
+Bean sprout
+Sweet potato noodles
+Pickles
+Cornichons
+Banchan
+Fried rice
+Seasoned seaweed|gim
+Furikake rice seasoning
+Hondashi
+Chicken bouillon cube|bouillon cube|stock cube
+Chicken stock
+Beef broth
+Pork broth
+Vegetable broth
+Mushroom broth
+Bone marrow
+Collagen
+Gelatin
+Cheese sauce
+Salsa
+Guacamole
+Hot pepper sauce
+Valentina
+Cholula
+Frank's Red Hot|franks
+Tapatio
+Buldak sauce
+Korean chili paste
+Habanero
+Ghost pepper
+Fresno chili
+Scotch bonnet
+Chipotle
+Garlic salt
+Garlic paste
+Ginger paste
+Ginger garlic paste
+Toasted nori
+Crushed ramen
+Crackers
+Croutons
+Potato chips
+Doritos
+Takis
+Hot Cheetos|flamin hot cheetos
+Pine nuts
+Sunflower seeds
+Pumpkin seeds
+Hemp seeds
+Chia seeds
+Flax
+Quinoa
+Chickpeas
+Black beans
+Kidney beans
+Lentils
+Spinach leaves
+Baby spinach
+Watercress leaves
+Sprouts
+Radish sprouts|kaiware
+Spring greens
+Cabbage slaw
+Coleslaw
+Shredded cabbage
+Shredded lettuce
+Iceberg
+Bean thread
+Corn on the cob
+Baby carrots
+Shredded cheese
+Crumbled bacon
+Bacon strips
+Pork rinds
+Cracklings
+Fried egg on top|sunny side up
+Egg ribbons
+Egg whites
+Steamed egg
+Deviled egg
+Narutomaki slices|naruto
+Bamboo shoot slices
+Wood ear
+Shiitake
+Dried shiitake
+Enoki
+Chicken tenders
+Chicken drumstick
+Chicken skin|crispy chicken skin
+Chicken feet
+Chicken hearts
+Gizzards
+Chicken liver
+Turkey meatballs
+Pork meatballs
+Lamb meatballs
+Beef tendon|tendon
+Beef tongue
+Honeycomb tripe
+Pork intestine|intestines
+Liver slices
+Pork kidney
+Duck blood|blood tofu
+Pig trotters|pork trotters
+Ham hock
+Smoked ham
+Smoked turkey
+Smoked chicken
+Beef jerky strips
+Chicken sausage links
+Tilapia
+Catfish
+Trout
+Sea bass
+Snapper
+Yellowtail|hamachi
+Ahi tuna|tuna sashimi
+Swordfish
+Monkfish
+Lobster tail
+Langoustine
+Crawfish tails
+Cockles
+Razor clams
+Conch
+Baby octopus
+Cuttlefish
+Squid rings
+Fish fillet
+Salmon skin
+Unagi
+Anago
+Artichoke hearts
+Fennel
+Parsnip
+Beetroot
+Long beans|yardlong beans
+Wax beans
+Fava beans
+Lima beans
+Mung beans
+Chayote
+Bitter melon
+Winter melon
+Luffa
+Sauerkraut
+Endive
+Radicchio
+Frisee
+Tatsoi
+Komatsuna
+Amaranth greens
+Sweet potato leaves
+Garlic chives|chinese chives|nira
+Garlic scapes
+Ramps|wild garlic
+Fiddleheads
+Nettles
+Purslane
+Sorrel
+Beet greens
+Turnip greens
+Cavolo nero|lacinato kale
+Savoy cabbage
+Celeriac
+Yam
+Cassava
+Hash browns
+Tater tots
+French fries
+Mashed potatoes
+Plantain
+Tarragon
+Rosemary
+Sage
+Marjoram
+Chervil
+Curry leaves
+Fenugreek
+Cloves
+Cinnamon
+Coriander seeds
+Caraway
+Smoked paprika
+Sea salt
+Himalayan salt|pink salt
+Ajinomoto
+Dashi powder|hondashi powder
+Chicken powder|chicken bouillon powder
+Mushroom powder
+Porcini
+Truffle oil
+Truffle
+Liquid smoke
+Maggi|maggi seasoning
+Knorr
+Golden Mountain sauce|golden mountain
+Liquid aminos|bragg liquid aminos
+Coconut aminos
+Tamari
+Dark soy sauce
+Light soy sauce
+Kecap manis|sweet soy sauce
+Shaoxing wine
+XO sauce
+Chili bean paste
+Ssamjang
+Doenjang
+Natto
+Umeboshi|pickled plum
+Harissa
+Piri piri|peri peri
+Chili garlic sauce
+Louisiana hot sauce
+Texas Pete
+Crystal hot sauce
+Buffalo sauce
+BBQ sauce|barbecue sauce
+Ranch
+Sweet and sour sauce
+Plum sauce
+Satay sauce
+Spicy mayo|sriracha mayo
+Aioli
+Pesto
+Chimichurri
+Ghee
+Sour cream
+Holy basil
+Culantro
+Perilla leaves|kkaennip|sesame leaves
+Prawn crackers|shrimp chips
+Fried gluten|kaofu|wheat gluten
+Fu
+Konjac|konnyaku
+Shirataki
+Corn cheese
+Velveeta
+Cheez Whiz
+Cheetos
+Fritos
+Hot fries
+Funyuns
+Pringles
+Potato sticks
+Tortilla strips
+Wonton strips|fried wonton strips
+Crispy rice
+Goma dare|sesame dressing
+Black sesame paste
+Sesame sauce
+Peanut oil
+Chili sesame oil
+Szechuan chili oil|sichuan chili oil
+Mala|mala sauce
+Hot pot base
+Sour plum
+Tamarind
+Kaffir lime
+Thai fish sauce|nam pla
+Nuoc cham
+Hoisin
+Sweet bean sauce
+Tianmianjiang
+Zhajiang|zha jiang sauce
+Rice vinegar seasoning
+Apple cider vinegar
+Malt vinegar
+Pickle juice
+Kimchi brine
+Bacon jam
+Onion jam
+Corn butter
+Miso corn
+Egg noodles
+Instant noodles|extra ramen packet
+Spicy ramen seasoning|spicy seasoning
+Chicken flavor packet
+Beef flavor packet
+Shrimp flavor packet
+Spice packet
+Dried vegetables
+Dehydrated onions
+Dried chili
+Dried garlic
+Dried mushrooms
+Dried tofu
+Dried fish
+Dried squid
+Fish flakes
+Sesame salt|gomashio
+Shiso salt
+Matcha salt
+Lemon pepper seasoning
+Ranch seasoning
+Taco seasoning
+Adobo seasoning
+Old Bay seasoning
+Accent
+Herbes de Provence
+Italian seasoning
+Poultry seasoning
+Za'atar
+Dukkah
+Ras el hanout
+Berbere
+Chaat masala
+Curry leaves fried
+Mustard oil
+Avocado oil
+Olive oil
+Chili crunch
+Fried chili
+Garlic crisp
+Shallot oil
+Onion oil
+Ginger oil
+Lemon oil
+Pork floss|meat floss|rousong
+Chicken floss
+Fish floss
+Crispy anchovies|ikan bilis
+Peanut brittle
+Crushed cashews
+Toasted almonds
+Walnuts
+Pecans
+Coconut flakes
+Cilantro leaves
+Scallion greens
+Celery leaves
+Snow pea shoots
+Daikon sprouts
+Broccoli sprouts
+Microgreen mix
+Spring mix
+Mesclun
+Purple cabbage
+Bean curd
+Fermented tofu|stinky tofu
+Tofu cubes
+Tofu strips
+Eggplant slices
+Grilled corn
+Roasted corn
+Charred corn
+Roasted garlic
+Roasted peppers
+Roasted vegetables
+Grilled vegetables
+Grilled chicken
+Grilled pork
+Grilled shrimp
+Grilled steak
+Seared tuna
+Seared scallops
+Teriyaki chicken
+Orange chicken
+General Tso's chicken|general tsos chicken
+Sesame chicken
+Kung pao chicken
+Mapo tofu
+Char siu bao
+Crispy duck
+Peking duck
+Duck confit
+Chicken katsu curry
+Japanese curry
+Curry roux
+Coconut curry sauce
+Tom yum paste
+Laksa paste
+Massaman paste
+Green curry
+Red curry
+Yellow curry
+Sambal belacan|belacan
+Shrimp oil
+Crab fat
+Lobster oil
+Fish oil
+Clam juice
+Oyster juice
+Seaweed flakes
+Dulse
+Sea grapes|umibudo
+Sea lettuce
+Kelp noodles
+Lotus seeds
+Gingko nuts|ginkgo nuts
+Chestnuts
+Goji berries
+Jujubes|red dates
+Ginseng

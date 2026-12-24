@@ -39,3 +39,306 @@ Eiffel Tower
 suit of armor
 weather vane
 horseshoe
+
+[add]
+# Hardware and building
+rivet
+cotter pin
+eye bolt
+lag bolt
+wing nut
+hex nut
+carriage bolt
+anchor bolt
+threaded rod
+rebar
+steel rod
+sheet metal
+corrugated iron|corrugated metal
+tin roof
+metal roof
+metal siding
+steel door
+fire door
+security door
+storm door
+door hinge
+door knocker
+letter slot
+deadbolt
+door chain
+latch
+hasp
+bolt cutters
+nail gun
+staple gun
+rivet gun
+crimping tool
+wire cutters
+tin snips
+metal file
+rasp
+punch
+center punch
+nail set
+awl
+plumb bob
+level
+square
+calipers
+micrometer
+feeler gauge
+pipe cutter
+tube bender
+blowtorch
+welding torch
+oxyacetylene tank
+gas cylinder
+propane tank
+scuba tank
+oxygen tank
+fire extinguisher
+manhole
+grate
+sewer pipe
+steel pipe
+cast iron pipe
+lead pipe
+gas pipe
+radiator valve
+tap
+showerhead
+drain plug
+towel rail
+toilet roll holder
+shelf bracket
+curtain rod
+shower rail
+picture hook
+coat hook
+scaffolding
+scaffold pole
+steel frame
+metal beam
+lamppost
+bollard
+bike rack
+park bench
+bus shelter
+traffic sign
+road barrier
+crash barrier
+cattle grid
+gate latch
+wrought iron fence
+iron railings
+metal bars
+prison bars
+jail cell
+bank vault door
+strongbox
+cash box
+lockbox
+key safe
+key ring
+skeleton key
+car key
+# Kitchen and table
+stockpot
+dutch oven
+roasting pan
+loaf pan
+pie tin
+bundt pan
+springform pan
+sheet pan
+frying pan
+paella pan
+crepe pan
+egg ring
+spatula
+fish slice
+slotted spoon
+potato masher
+pastry cutter
+mandoline
+melon baller
+ice cream scoop
+apple corer
+zester
+nutcracker
+lobster cracker
+fondue pot
+chafing dish
+cake stand
+cocktail shaker
+jigger
+bar spoon
+ice bucket
+ice tongs
+wine cooler
+tankard
+goblet
+pewter mug
+tin cup
+camping mug
+enamel mug
+canteen
+flask
+hip flask
+food tin
+biscuit tin
+cookie tin
+cake tin
+tea caddy
+sugar bowl
+napkin ring
+knife sharpener
+honing steel
+# Weapons and history
+dagger
+rapier
+sabre|saber
+scimitar
+katana
+claymore
+broadsword
+cutlass
+bayonet
+spear tip
+arrowhead
+mace
+halberd
+battle axe
+chain mail
+breastplate
+gauntlet
+knight's helmet
+cannonball
+musket
+rifle
+pistol
+revolver
+bullet
+shell casing
+grenade
+tank turret
+army helmet
+sheriff badge
+medal of honor
+# Jewelry and personal
+chain bracelet
+anklet
+nose ring
+belly button ring
+toe ring
+signet ring
+engagement ring
+class ring
+charm bracelet
+bangle
+hair clip
+barrette
+hair slide
+tie clip
+money clip
+lighter
+zippo
+cigarette case
+compact mirror
+eyeglass frames
+grommet
+eyelet
+press stud
+watch strap
+# Music and sport
+steel drum|steelpan
+glockenspiel
+vibraphone
+finger cymbals
+hi hat
+guitar strings
+piano strings
+tuning peg
+music stand
+microphone stand
+kazoo
+trumpet mouthpiece
+javelin
+shot put
+hammer throw
+fencing foil
+epee
+fencing mask
+ice skates
+hockey skate blade
+ski pole
+crampons
+ice axe
+carabiner
+climbing nut
+belay device
+piton
+bike chain
+bike frame
+handlebars
+pedals
+spokes
+sprocket
+derailleur
+golf putter
+golf iron
+basketball hoop
+goalpost
+trophy cup
+championship belt
+bench press bar
+pull up bar
+# Machines and transport
+car engine
+engine block
+piston
+crankshaft
+camshaft
+gearbox
+gear
+cog
+flywheel
+axle
+wheel rim
+alloy wheel
+car bumper
+exhaust pipe
+muffler
+fuel tank
+car bonnet|hood of a car
+railway carriage
+freight car
+boxcar
+steam engine
+boiler
+turbine
+jet engine
+propeller
+ship's anchor chain
+oil pipeline
+pylon
+electricity pylon
+transmission tower
+steel bridge
+metal staircase
+spiral staircase
+fire escape
+elevator shaft
+Tower Bridge
+Sydney Harbour Bridge
+Atomium
+Cloud Gate|the bean
+Angel of the North
+Chrysler Building spire
+Space Needle
+Tokyo Tower
+Forth Bridge
+Ironbridge
+Unisphere
+Spire of Dublin

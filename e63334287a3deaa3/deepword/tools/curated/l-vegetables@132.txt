@@ -52,6 +52,102 @@ mangelwurzel
 ube
 
 [add]
+Red thumb potato
+Ozette potato
+Masquerade potato
+Harvest moon potato
+Elfe potato
+Ditta potato
+Celandine potato
+Belana potato
+Red emmalie potato
+Blaue anneliese potato
+Heiderot potato
+Violetta potato
+Blauer schwede potato|blue swede potato
+Rote emma potato
+Granola potato
+Bellinda potato
+Anuschka potato
+Gunda potato
+Mammoth red mangel
+Yellow intermediate mangel
+Golden eckendorf mangel
+Red eckendorf mangel
+April cross daikon
+Gowrie swede
+Guinea yam|white guinea yam
+Roseval potato
+Bonnotte potato
+Agata potato
+Alturas potato
+Clearwater russet potato
+Snowden potato
+Lamoka potato
+Chippewa potato
+Norchip potato
+Dark red norland potato
+Red gold potato
+Viking potato
+Magic molly potato
+Peter wilcox potato
+Laura potato
+Rosara potato
+Exquisa potato
+Cherie potato
+Arran banner potato
+Arran comet potato
+Vales sovereign potato
+Vales emerald potato
+Inca bella potato
+Mayan gold potato
+Blue danube potato
+Ulster prince potato
+Ulster sceptre potato
+Bannock russet potato
+Dakota pearl potato
+Rose gold potato
+Lady claire potato
+Marabel potato
+Gala potato
+Red samurai carrot
+Pusa kesar carrot
+Ooty carrot
+Kinko carrot
+Atlas carrot
+White belgian carrot
+Rodelika carrot
+Rothild carrot
+Blankoma beet
+Kestrel beet
+Cherry bomb radish
+Long scarlet radish
+Snow belle radish
+German giant radish
+Ohno scarlet turnip
+Ebenezer onion
+Snowball onion
+Red brunswick onion
+Bronze d amposta onion
+Lyubasha garlic
+Duganski garlic
+Chets italian red garlic
+Giant prague celeriac
+Prinz celeriac
+Monarch celeriac
+Brilliant celeriac
+Kossak kohlrabi
+Superschmelz kohlrabi
+Azur star kohlrabi
+Kolibri kohlrabi
+Gigante kohlrabi
+Early white vienna kohlrabi
+Early purple vienna kohlrabi
+Takinogawa burdock
+Mazuma wasabi
+Bohemian horseradish
+Lehua taro
+Jersey sweet potato
 # Roots, tubers, corms and bulbs the filter's 23 names leave out. All are on the list (or added in
 # l-vegetables.txt).
 red onion

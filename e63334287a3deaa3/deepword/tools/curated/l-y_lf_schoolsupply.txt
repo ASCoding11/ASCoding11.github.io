@@ -50,3 +50,317 @@ Composition notebook
 Hand sanitizer
 Graph paper
 Dividers
+
+[add]
+Spiral notebook
+Loose-leaf paper|loose leaf
+Filler paper
+Notebook paper
+Copy paper
+Drawing paper
+Watercolor paper
+Origami paper
+Butcher paper
+Chart paper
+Bulletin board paper
+Kraft paper
+Manila paper
+Newsprint
+Handwriting paper
+Primary writing paper
+Dot grid notebook
+Bullet journal
+Steno pad
+Memo pad
+Reporter's notebook
+Exam book|blue book
+Scantron
+Answer sheet
+Flash cards
+Index card box
+Card file
+Pencil box
+Pencil pouch
+Zipper pouch
+Binder pouch
+Pencil bag
+Pencil cup
+Crayon box
+Marker set
+Art box
+Art kit
+Tackle box
+Supply caddy
+Book bag
+Rolling backpack
+Messenger bag
+Tote bag
+Drawstring bag
+Gym bag
+Lunch bag
+Bento box
+Snack bag
+Sandwich bags
+Gallon bags
+Name tag
+Name labels
+Luggage tag
+Keychain
+Lanyard
+ID badge holder
+Locker wallpaper
+Locker basket
+Locker hooks
+Padlock
+Three-ring binder|3-ring binder
+Two-pocket folder
+Plastic folder
+Expanding file
+File folder
+Hanging folder
+Document wallet
+Portfolio
+Presentation folder
+Trapper Keeper
+Five Star notebook
+Mead notebook
+Binder rings|loose leaf rings
+Binder reinforcements|hole reinforcements
+Tab dividers
+Subject dividers
+Paper clip holder
+Pencil extender
+Pencil sharpener with cup
+Electric pencil sharpener
+Handheld sharpener
+Crayon sharpener
+Kneaded eraser
+Gum eraser
+Vinyl eraser
+Block eraser
+Click eraser|eraser pen
+Electric eraser
+Correction tape
+White-out|Wite-Out|Liquid Paper
+Glue stick
+School glue
+Liquid glue
+Hot glue gun|glue gun
+Glue dots
+Double-sided tape
+Scotch tape
+Clear tape
+Painter's tape
+Packing tape
+Colored tape
+Magnetic tape
+Velcro
+Magnets
+Thumbtacks
+Map pins
+Brads
+Mini stapler
+Long-reach stapler
+Three-hole punch
+Single hole punch
+Paper punch
+Craft punch
+Pinking shears
+Craft scissors
+Left-handed scissors
+Box cutter
+Craft knife|X-Acto knife
+Cutting mat
+Paper trimmer
+Yardstick
+Metric ruler
+Flexible ruler
+Triangle ruler|set square
+T-square
+Straightedge
+French curve
+Drafting compass
+Divider set
+Geometry set|math set
+Scientific calculator
+TI-84
+Basic calculator
+Four-function calculator
+Number line
+Hundreds chart
+Base ten blocks
+Fraction strips
+Fraction circles
+Pattern blocks
+Unifix cubes
+Snap cubes
+Linking cubes
+Tangrams
+Geoboard
+Counters
+Two-color counters
+Math manipulatives
+Play money
+Clock model
+Timer
+Sand timer|hourglass
+Lab apron
+Magnifier
+Goggles
+Earbuds
+Headset
+Chromebook
+Tablet
+Laptop sleeve
+Laptop charger
+Power bank
+Flash drive
+SD card
+Batteries
+Desk lamp
+Book light
+Book stand
+Bookends
+Book bin
+Library book bag
+Textbook
+Reading log
+Vocabulary book
+Homework folder
+Take-home folder
+Communication folder
+Agenda|student agenda
+Student planner
+Homework planner
+Calendar planner
+Wall calendar
+Desk calendar
+Desk pad
+Desk mat
+Pencil holder
+Desk caddy
+Pen cup
+Organizer bin
+Storage box
+Plastic bin
+Crayola crayons
+Crayola markers
+Twistables
+Oil pastels
+Chalk pastels
+Watercolors|watercolor paint
+Watercolor set
+Tempera paint
+Acrylic paint
+Finger paint
+Poster paint
+Paint palette
+Paint tray
+Paint cups
+Water cup
+Paint smock
+Easel
+Canvas
+Canvas board
+Sketch pencils
+Drawing pencils
+Blending stump
+Art eraser
+Fixative
+Clay
+Air-dry clay
+Polymer clay
+Model Magic
+Plasticine
+Sculpey
+Pony beads
+Beads
+String
+Lacing cards
+Craft sticks
+Feathers
+Sequins
+Foam sheets
+Foam stickers
+Felt sheets
+Fabric
+Ribbon
+Cotton swabs
+Paper doilies
+Scrapbook paper
+Card stock
+Colored paper
+Neon paper
+Glossy paper
+Photo paper
+Sticky labels
+Address labels
+Name stickers
+Reward stickers
+Gold stars
+Stamps
+Ink pad
+Stamp pad
+Dry erase markers|whiteboard markers|Expo markers
+Mini whiteboard
+Chalkboard
+Slate
+Chalk eraser
+Whiteboard cleaner
+Lap desk
+Bulletin board pins
+Cork board
+Pocket chart
+Easel pad
+Flip chart
+Poster paper
+Tri-fold board|science fair board
+Foam board
+Mat board
+Highlighter tape
+Page flags
+Sticky tabs
+Post-it flags
+Sticky note pad
+Pen set
+Multi-color pen
+Click pen
+Retractable pen
+Ink cartridges
+Fountain pen ink
+Lead refills
+Eraser refills
+Mechanical pencil lead
+Colored lead
+Wax crayons
+Jumbo crayons
+Triangle crayons
+Crayon rocks
+Jumbo pencils
+Primary pencils
+Ticonderoga pencils
+Pre-sharpened pencils
+Colored pens
+Bic pen
+Pilot G2
+Paper Mate
+Papermate Flair
+Uniball
+Staedtler
+Prismacolor
+Faber-Castell
+Sharpie highlighter
+Pentel
+Zebra pen
+Mildliner
+Tombow
+Frixion pen
+Erasable highlighter
+Kleenex
+Facial tissues
+Disinfecting wipes
+Lysol wipes
+Wet wipes
+Mask|face mask
+Indoor shoes
+PE uniform

@@ -51,3 +51,287 @@ Jeggings
 Breeches
 Pantaloons
 Lederhosen
+
+
+[add]
+Selvedge jeans|selvage jeans
+Raw denim
+Dark wash jeans
+Light wash jeans
+Medium wash jeans
+Gray jeans|grey jeans
+Colored jeans
+Embroidered jeans
+Patched jeans
+Painted jeans
+Bleached jeans
+Cuffed jeans
+Ankle jeans
+Wide leg jeans
+Barrel jeans
+Balloon jeans
+Horseshoe jeans
+Carpenter jeans
+Cargo jeans
+Tapered jeans
+Loose fit jeans
+Athletic fit jeans
+Regular fit jeans
+Curvy jeans
+Girlfriend jeans
+Kick flare jeans
+Hip huggers
+Mid-rise jeans
+Super high rise jeans
+Paperbag jeans
+Button fly jeans
+Raw hem jeans
+Double knee jeans
+Japanese denim
+Coated jeans
+Waxed jeans
+Vegan leather pants
+Faux leather leggings
+Faux leather pants
+Pleather pants
+Vinyl pants
+PVC pants
+Glitter pants
+Metallic pants
+Holographic leggings
+Levi's|levis
+Levi's 501|501s
+Levi's 505
+Wrangler jeans|wranglers
+Lee jeans
+Dickies
+Carhartt pants
+Dockers
+Gap jeans
+True Religion jeans
+7 For All Mankind jeans
+Diesel jeans
+Calvin Klein jeans
+Guess jeans
+Abercrombie jeans
+Hollister jeans
+American Eagle jeans
+Old Navy jeans
+Lucky Brand jeans
+Silver jeans
+Rock Revival jeans
+Miss Me jeans
+Joe's Jeans
+AG jeans
+Paige jeans
+Madewell jeans
+Nudie jeans
+A.P.C. jeans
+G-Star Raw jeans
+Pepe Jeans
+Jordache jeans
+Gloria Vanderbilt jeans
+Sergio Valente jeans
+Bongo jeans
+Z. Cavaricci pants|cavariccis
+JNCO jeans|jncos
+Girbaud jeans
+Lululemon leggings
+Lululemon Align
+Alo leggings
+Gymshark leggings
+Spanx leggings
+Vuori joggers
+Nike Tech Fleece pants|tech fleece
+Adidas track pants
+Champion sweatpants
+Patagonia Baggies|baggies
+Chubbies
+Bonobos chinos
+5.11 tactical pants
+Kuhl pants
+Prana pants
+Ariat jeans
+Cinch jeans
+Kimes Ranch jeans
+Hudson jeans
+Juicy Couture sweatpants|juicy sweatpants
+Churidar
+Patiala salwar|patiala pants
+Monpe
+Tobi pants
+Sirwal
+Bombachas
+Chalvar
+Plus fours
+Plus twos
+Oxford bags
+Zoot suit pants
+Pegged pants
+Peg-leg trousers
+Hipsters
+Hot pants
+Daisy Dukes
+Booty shorts
+Dolphin shorts
+Boxer shorts
+Hockey breezers|breezers
+Cricket trousers|cricket whites
+Karate pants|gi pants
+Kung fu pants
+Thai fisherman pants|fisherman pants
+Muay Thai shorts
+Fight shorts|mma shorts
+Padded shorts
+Triathlon shorts|tri shorts
+Lacrosse shorts
+Sweat shorts|sweatshorts
+Fleece shorts
+Cutoffs|cut-offs
+Cut-off jeans
+Walking shorts
+Hiking shorts
+Cargo joggers
+Jogger jeans
+Track shorts
+Pettipants
+Pantalettes
+Trunk hose
+Galligaskins
+Venetians
+Smallclothes
+Buckskin breeches
+Chausses
+Braies
+Safari pants
+Fatigues
+Combat pants|bdu pants
+Cargo trousers
+Combat trousers
+Utility pants
+Painter shorts
+Carpenter shorts
+Work shorts
+Bib pants
+Bunker pants|turnout pants
+Police uniform pants
+Ski bibs
+Snow bibs
+Hunting pants
+Brush pants
+Chest waders
+Hip waders
+Wetsuit shorts
+Neoprene shorts
+Jammers
+Volley shorts
+Hybrid shorts
+Bathing trunks
+Mom shorts
+Paperbag shorts
+Pleated shorts
+Tailored shorts
+Dress shorts
+Cargo capris
+Capri leggings
+Capri jeans
+Wrap pants
+PajamaJeans
+Treggings
+Flare leggings|yoga flares
+Crossover leggings
+Pocket leggings
+Mesh leggings
+Ribbed leggings
+Moto leggings
+Moto jeans
+Corduroy shorts
+Corduroy trousers|cord trousers
+Tweed trousers
+Wool trousers
+Flannel trousers
+Gabardine trousers
+Moleskin trousers
+Cavalry twill trousers
+Seersucker pants
+Madras shorts
+Nantucket Reds
+Divided skirt
+Harem shorts
+Hippie pants
+Patchwork pants
+Elephant pants
+Aladdin pants
+Afghani pants
+Balloon pants
+Jogger shorts
+Tracksuit bottoms|trackies|trackie bottoms
+Loungewear pants
+Waffle-knit pants
+Cashmere joggers
+Velour pants
+Terry shorts
+Nylon shorts
+Cycling tights
+Bib tights
+Slacks|dress slacks
+Flat-front pants
+Flat-front chinos
+Cuffed trousers
+Trouser jeans
+Work trousers
+Dungaree shorts
+Lounge shorts
+Rugby pants
+Cricket shorts
+Warm-up shorts
+Puffer pants
+Down pants
+Insulated pants
+Fleece-lined pants
+Thermal leggings
+Base layer pants
+Merino leggings
+Mountaineering pants
+Climbing pants
+Trekking pants
+Travel pants
+Quick-dry shorts
+Paddle shorts
+Kayak pants
+Sailing trousers
+Deck pants
+High-waisted shorts
+Low-rise shorts
+Motocross pants
+Kevlar jeans
+Riding jeans
+Cowboy jeans
+Western jeans
+Rodeo chaps
+Shotgun chaps
+Batwing chaps
+Woolly chaps
+Cargo skort
+Tennis skort
+Tuxedo trousers
+Marching band pants
+Cheer shorts
+Gymnastics shorts
+Wrestling shorts
+Fencing pants
+Judo pants
+Taekwondo pants
+Knee pants
+Short pants
+Toreador pants
+Matador pants
+Cigarette jeans
+Carrot pants
+Drop-crotch pants
+Jodhpur shorts
+Sarouel pants
+Maternity jeans
+Maternity leggings
+Maternity shorts
+Snowboard bibs

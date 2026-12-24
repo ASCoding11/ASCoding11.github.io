@@ -45,3 +45,145 @@ persimmon
 mulberry
 chestnut
 cayenne
+
+[add]
+Wine
+Burgundy
+Claret
+Champagne
+Bordeaux
+Chartreuse
+Sangria
+Merlot
+Cabernet
+Rosé|rose wine
+Port wine|port
+Sherry
+Brandy
+Cognac
+Whiskey|whisky
+Bourbon
+Absinthe
+Pinot noir
+Chardonnay
+Mimosa
+Grenadine
+Margarita
+Mojito
+Pina colada
+Cider
+Apple cider
+Mulled wine
+Root beer
+Ginger ale
+Sarsaparilla
+Grapefruit
+Pink grapefruit
+Lychee
+Dragon fruit
+Passion fruit
+Acai
+Gooseberry
+Nectarine
+Satsuma
+Yuzu
+Lemongrass
+Kale
+Pea
+Chickpea
+Kidney bean
+Pumpernickel
+Bisque
+Oatmeal
+Flax
+Sesame
+Clove
+Sumac
+Wasabi
+Chipotle
+Jalapeno|jalapeño
+Habanero
+Pimento
+Squid ink
+Macchiato
+Cafe au lait|café au lait
+Cafe noir
+Hot cocoa
+Treacle
+Honeycomb
+Popcorn
+Peanut butter
+Cashew
+Macadamia
+Green tea
+Earl grey
+Chamomile
+Peppermint
+Spearmint
+Wintergreen
+Meringue
+Marzipan
+Fondant
+Macaron
+Taro
+Ube
+Yam
+Beetroot
+Damson
+Greengage
+Sloe
+Loganberry
+Bilberry
+Redcurrant
+Morello
+Bing cherry
+Lemon yellow
+Lime green
+Cherry red
+Tomato red
+Wine red
+Plum purple
+Grape purple
+Olive green
+Mint green
+Mustard yellow
+Chocolate brown
+Coffee brown
+Caramel brown
+Honey gold
+Salmon pink
+Apricot orange
+Pumpkin orange
+Carrot orange
+Tangerine orange
+Avocado green
+Sage green
+Lavender purple
+Eggplant purple
+Raspberry red
+Strawberry pink
+Blueberry blue
+Cream white
+Butter yellow
+Vanilla white
+Cinnamon brown
+Banana yellow
+Beet red
+Mustard green
+Bubblegum pink
+Blue curacao|blue curaçao
+Cassis
+Kiwi green
+Apple green
+Cucumber
+Zucchini
+Pickle
+Guacamole
+Seaweed
+Basil green
+Cumin
+Chili powder
+Chili red
+Red velvet
+Candy apple red
+Sour apple

@@ -36,3 +36,357 @@ spaghettieis
 zwiebelkuchen
 flammkuchen
 bienenstich
+
+[add]
+Schweinshaxe
+Haxe
+Kalbshaxe
+Leberkäse|leberkase|fleischkase
+Leberkässemmel|leberkassemmel
+Obatzda
+Weißwurstfrühstück|weisswurstfruhstuck
+Brezn
+Radi
+Steckerlfisch
+Hendl
+Brathendl
+Schweinsbraten
+Krustenbraten
+Spanferkel
+Tafelspitz
+Zwiebelrostbraten
+Rostbraten
+Sauerbraten rheinischer Art|rheinischer sauerbraten
+Rheinischer Döppekuchen
+Himmel un Ääd
+Halve Hahn
+Ääpelschlot
+Reibekuchen mit Apfelmus
+Apfelmus
+Rübenkraut
+Pumpernickel
+Vollkornbrot
+Roggenbrot
+Bauernbrot
+Schwarzbrot
+Graubrot
+Dinkelbrot
+Sonnenblumenbrot
+Brötchen|brotchen
+Kaiser roll
+Mohnbrötchen
+Sesambrötchen
+Schrippe
+Semmel
+Weck
+Laugenstange
+Laugenbrötchen
+Butterbrezel
+Brezel
+Hefezopf
+Rosinenbrötchen
+Quarkbällchen
+Krapfen
+Pfannkuchen
+Kreppel
+Mutzenmandeln
+Nonnenfürzle
+Spekulatius
+Lebkuchen
+Elisenlebkuchen
+Pfefferkuchen
+Dresdner Christstollen
+Mohnstollen
+Quarkstollen
+Marzipanstollen
+Butterstollen
+Bremer Klaben
+Früchtebrot
+Kletzenbrot
+Hutzelbrot
+Christmas stollen
+Heidesand
+Bärentatzen
+Kokosmakronen
+Makronen
+Florentiner
+Butterplätzchen
+Plätzchen
+Terrassenplätzchen
+Engelsaugen
+Husarenkrapfen
+Lebkuchenherz
+Magenbrot
+Gebrannte Mandeln
+Haribo Goldbären
+Lakritz
+Salmiak
+Brausepulver
+Ahoj-Brause
+Kinder Bueno
+Kinder Surprise|kinder egg
+Milka
+Toffifee
+Knoppers
+Duplo
+Hanuta
+Yogurette
+Merci
+Mon Chéri
+Raffaello
+Rumkugeln
+Leibniz Butterkeks|butterkeks
+Prinzenrolle
+Bahlsen
+Choco Leibniz
+Russisch Brot
+Löffelbiskuit
+Eierlikörtorte
+Frankfurter Kranz cake
+Schwarzwälder Kirschtorte
+Herrentorte
+Käsesahnetorte
+Sahnetorte
+Erdbeerkuchen
+Erdbeertorte
+Stachelbeerkuchen
+Johannisbeerkuchen
+Kirschkuchen
+Apfelstrudel
+Gedeckter Apfelkuchen
+Versunkener Apfelkuchen
+Bratapfel
+Ofenschlupfer
+Scheiterhaufen
+Dampfnudeln
+Rohrnudeln
+Arme Ritter
+Grießbrei|griessbrei
+Grießnockerl
+Milchreis
+Rote Grütze mit Vanillesoße
+Vanillesoße
+Bayerische Creme
+Herrencreme pudding
+Schokoladenpudding
+Kalter Hund
+Zitronenkuchen
+Rührkuchen
+Gugelhupf cake
+Bundt cake
+Baumkuchenspitzen
+Butterkuchen
+Zuckerkuchen
+Bienenstich cake
+Streuselschnecke
+Puddingbrezel
+Puddingschnecke
+Nussschnecke
+Zimtschnecke
+Rosinenschnecke
+Plunder
+Kopenhagener
+Amerikaner
+Berliner Pfannkuchen
+Mohnschnecke
+Quarktasche
+Spritzring
+Schaumkuss
+Mohnkuchen cake
+Eierschecke dresden
+Pflaumenmus
+Powidl
+Zwetschgendatschi
+Datschi
+Hollerküchle
+Apfelstrudel mit Vanilleeis
+Spaghettieis cup
+Kaffee und Kuchen
+Brotzeitteller
+Abendbrot
+Butterbrot
+Schmalzbrot
+Leberwurstbrot
+Käsebrot
+Mettbrötchen
+Mettigel
+Hackepeter
+Zwiebelmett
+Tatar
+Strammer Max
+Bauernfrühstück skillet
+Spiegelei
+Rührei
+Senfeier
+Eier in Senfsoße
+Soleier
+Russische Eier
+Kartoffelpuffer
+Kroketten
+Pommes rot-weiß|pommes rot weiss
+Pommes frites
+Schranke
+Salzkartoffeln
+Pellkartoffeln
+Quark mit Pellkartoffeln
+Kartoffelbrei
+Stampfkartoffeln
+Kartoffelgratin
+Kartoffelauflauf
+Thüringer Klöße|thuringer klosse
+Rohe Klöße
+Grüne Klöße
+Kartoffelnudeln
+Fingernudeln
+Bubespitzle
+Spätzle mit Soße
+Linsen mit Spätzle und Saitenwürstle
+Saitenwürstle
+Allgäuer Käsespätzle
+Krautkrapfen
+Krautwickel
+Kohlrouladen
+Rotkohl
+Blaukraut
+Rotkraut
+Weißkraut
+Bayerisch Kraut
+Grünkohl mit Pinkel
+Schwarzwurzeln
+Spargel
+Spargel mit Sauce Hollandaise
+Schwetzinger Spargel
+Bohnensuppe
+Erbseneintopf
+Linseneintopf
+Kartoffeleintopf
+Hühnersuppe
+Rinderbrühe
+Leberknödelsuppe
+Flädlesuppe
+Frittatensuppe
+Grießklößchensuppe
+Maultaschensuppe
+Kürbissuppe
+Spargelcremesuppe
+Bärlauchsuppe
+Biersuppe
+Brotsuppe
+Ochsenschwanzsuppe
+Gulasch
+Rindergulasch
+Szegediner Gulasch
+Hühnerfrikassee
+Königsberger Klopse dish
+Frikadellen
+Buletten
+Fleischpflanzerl
+Hackbraten
+Falscher Hase
+Kohlroulade
+Gefüllte Paprika
+Zigeunerschnitzel|paprikaschnitzel
+Rahmschnitzel
+Holsteiner Schnitzel
+Wiener Würstchen
+Schaschlik
+Schaschlik pfanne
+Bratwurstschnecke
+Grillwurst
+Nürnberger Würstchen
+Krakauer
+Bierknacker
+Debreziner
+Käsekrainer
+Pfälzer Saumagen
+Pfälzer Bratwurst
+Zwiebelfleisch
+Kasseler mit Sauerkraut
+Schlachtplatte
+Sülze
+Presskopf
+Schwartenmagen
+Eisbein mit Sauerkraut
+Haxe mit Knödel
+Sauerbraten mit Rotkohl
+Wildschweinbraten
+Rehbraten
+Hirschbraten
+Hirschgulasch
+Wildgulasch
+Gänsebraten
+Martinsgans
+Ente
+Entenbraten
+Gänsekeule
+Hähnchenschenkel
+Brathähnchen
+Hähnchenbrust
+Putenschnitzel
+Forelle Müllerin Art
+Forelle
+Räucherforelle
+Matjes Hausfrauenart
+Bismarckhering
+Brathering dish
+Heringssalat
+Krabbenbrot
+Nordseekrabben
+Krabbenbrötchen
+Backfisch
+Pannfisch
+Hamburger Aalsuppe
+Aal grün
+Räucheraal
+Steinbutt
+Scholle Finkenwerder Art
+Kieler Sprotten
+Bückling
+Lachsbrötchen
+Fischfrikadelle
+Labskaus with egg
+Rote Bete
+Rote-Bete-Salat
+Bohnensalat
+Nudelsalat
+Eiersalat
+Heringstipp
+Fleischsalat
+Kartoffelsalat schwäbisch
+Feldsalat
+Kopfsalat
+Gurkensalat with dill
+Weißkrautsalat
+Krautsalat bavarian
+Radieschen
+Rettich
+Meerrettich
+Senf
+Mittelscharfer Senf
+Löwensenf
+Händlmaier
+Bautz'ner Senf
+Kühne
+Essiggurken
+Gewürzgurken
+Spreewaldgurken
+Quark with linseed oil
+Kräuterquark
+Frankfurter Grüne Soße
+Handkäs mit Musik
+Handkäse
+Harzer Käse
+Allgäuer Emmentaler
+Bergkäse
+Romadur
+Weißlacker cheese
+Altenburger Ziegenkäse
+Tilsiter
+Limburger cheese
+Bavarian Blue cheese
+Cambozola cheese
+Butterkäse cheese
+Obatzter
+Frischkäse
+Quarkspeise
+Schichtkäse

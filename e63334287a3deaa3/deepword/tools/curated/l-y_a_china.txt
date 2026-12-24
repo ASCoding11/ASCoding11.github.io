@@ -45,3 +45,359 @@ Pere David's deer
 Yangtze river dolphin
 Przewalski's horse
 Pallas's cat
+
+[add]
+Golden pheasant
+Asian elephant
+Indochinese tiger
+Amur leopard
+Amur tiger
+Bactrian camel
+Wild Bactrian camel
+Khulan
+Mongolian gazelle
+Tibetan gazelle
+Bharal|blue sheep
+Siberian ibex|ibex
+Himalayan tahr
+Marco Polo sheep
+Red deer
+Wapiti
+Manchurian wapiti
+Alashan wapiti
+Roe deer
+Siberian roe deer
+Moose
+Reindeer
+Sable
+Wolverine
+Eurasian otter
+Asian small-clawed otter
+Smooth-coated otter
+Yellow-throated marten
+Beech marten
+Siberian weasel
+Least weasel
+Stoat|ermine
+Steppe polecat
+Asian badger
+Eurasian lynx
+Asiatic golden cat|asian golden cat
+Marbled cat
+Jungle cat
+Asiatic wildcat
+Binturong
+Large Indian civet
+Small Indian civet
+Spotted linsang
+Crab-eating mongoose
+Small Asian mongoose
+Sun bear
+Gaur
+Chinese pangolin
+Sunda pangolin
+Bengal slow loris
+Pygmy slow loris
+Slow loris
+Rhesus macaque
+Assam macaque
+Stump-tailed macaque
+Northern pig-tailed macaque
+Phayre's leaf monkey
+Francois' langur|francois langur
+White-headed langur
+Shortridge's langur
+Western black crested gibbon
+Cao-vit gibbon|eastern black crested gibbon
+Skywalker hoolock gibbon
+Northern white-cheeked gibbon
+Red-crowned crane
+White-naped crane
+Siberian crane
+Hooded crane
+Demoiselle crane
+Common crane
+Sarus crane
+Oriental stork
+Black stork
+Little egret
+Great egret
+Grey heron
+Black-faced spoonbill
+Eurasian spoonbill
+Swan goose
+Bar-headed goose
+Whooper swan
+Tundra swan|bewick's swan
+Baikal teal
+Mallard
+Ruddy shelduck
+Common shelduck
+Great bustard
+Asian houbara
+Golden eagle
+Steppe eagle
+Cinereous vulture
+Himalayan vulture|himalayan griffon
+Bearded vulture|lammergeier
+Saker falcon
+Peregrine falcon
+Amur falcon
+Eurasian eagle-owl
+Common cuckoo
+Hoopoe
+Common kingfisher
+Black-capped kingfisher
+White-throated kingfisher
+Azure-winged magpie
+Red-billed blue magpie
+Oriental magpie
+Large-billed crow
+Daurian jackdaw
+Red-billed chough
+Light-vented bulbul|chinese bulbul
+Red-whiskered bulbul
+Crested myna
+Silky starling
+Swinhoe's white-eye|japanese white-eye
+Eurasian tree sparrow
+Oriental turtle dove
+Spotted dove
+Pigeon|rock dove
+Fairy pitta
+Blue whistling thrush
+Red-billed leiothrix|pekin robin
+Silver-eared mesia
+Oriental skylark
+Great tit
+Yellow-billed grosbeak
+Brown shrike
+Long-tailed shrike
+Black drongo
+Hair-crested drongo
+Black-naped oriole
+Amur paradise flycatcher|asian paradise flycatcher
+Common pheasant|ring-necked pheasant
+Temminck's tragopan
+Cabot's tragopan
+Blyth's tragopan
+Satyr tragopan
+Koklass pheasant
+Blood pheasant
+Himalayan monal
+Sclater's monal
+Kalij pheasant
+Grey peacock-pheasant
+Green peafowl
+Swinhoe's pheasant
+Japanese quail
+Chukar
+Daurian partridge
+Himalayan snowcock
+Hazel grouse
+Black grouse
+Black-billed capercaillie
+Rock ptarmigan
+Willow ptarmigan
+Derbyan parakeet|lord derby's parakeet
+Grey-headed parakeet
+Red-breasted parakeet
+Great hornbill
+Wreathed hornbill
+Oriental pied hornbill
+Rufous-necked hornbill
+Great spotted woodpecker
+Grey-headed woodpecker
+Black woodpecker
+Mrs Gould's sunbird
+Fork-tailed sunbird
+Barn swallow
+Pacific swift
+Ibisbill
+Black-necked grebe
+Great cormorant|fishing cormorant
+Burmese python
+Monocled cobra
+Banded krait
+Five-pacer viper|hundred-pace viper|sharp-nosed pit viper
+White-lipped pit viper|chinese green tree viper
+Short-tailed mamushi
+Siberian pit viper
+Red-banded snake
+King ratsnake
+Beauty rat snake
+Oriental rat snake
+Chinese water snake
+Big-headed turtle
+Asian leaf turtle
+Reeves's turtle
+Keeled box turtle
+Four-eyed turtle
+Green sea turtle
+Hawksbill turtle
+Loggerhead turtle
+Leatherback turtle
+Chinese skink
+Chinese forest skink
+Oriental garden lizard
+Chinese leopard gecko
+Steppe agama
+Asiatic toad|chinese toad
+Black-spined toad
+Oriental fire-bellied toad
+Black-spotted pond frog
+East Asian bullfrog|chinese bullfrog
+Chinese brown frog
+Rice frog
+Common carp
+Crucian carp
+Mandarin fish
+Northern snakehead|snakehead
+Asian swamp eel|rice field eel
+Oriental weatherfish|weather loach
+Paradise fish
+Chinese high-fin banded shark|chinese sucker
+White cloud mountain minnow
+Large yellow croaker|yellow croaker
+Small yellow croaker
+Japanese eel
+Ayu
+Wuchang bream
+Topmouth culter
+Bitterling
+Spotted seal
+Dugong
+Golden Kaiser-i-Hind
+Atlas moth
+Spotted lanternfly|lanternfly
+Cicada
+Firefly
+Dragonfly
+Harlequin ladybird|asian lady beetle
+Asian longhorned beetle
+Emerald ash borer
+Brown marmorated stink bug
+Asian tiger mosquito
+Fighting cricket|cricket
+Giant water bug
+Chinese scorpion
+Chinese bird spider
+Chinese mitten crab
+Tri-spine horseshoe crab|chinese horseshoe crab
+Sea cucumber
+Jellyfish
+Abalone
+Mud crab
+Silkie chicken|silkie
+Pekin duck
+Cochin chicken
+Brahma chicken
+Langshan chicken
+Chinese crested dog
+Xiasi dog
+Chongqing dog
+Kunming wolfdog
+Lionhead goldfish
+Oranda
+Bubble eye goldfish
+Celestial eye goldfish
+Telescope goldfish
+Pearlscale goldfish
+Mongolian horse
+Yili horse
+Tibetan pony
+Meishan pig
+Jinhua pig
+Tibetan pig
+Tan sheep
+Hu sheep
+Altay sheep
+Mongolian sheep
+Cashmere goat
+Long-tailed marmot
+Himalayan marmot
+Siberian chipmunk|chipmunk
+Pallas's squirrel|red-bellied squirrel
+Swinhoe's striped squirrel
+Indian giant squirrel
+Black giant squirrel
+Red giant flying squirrel
+Malayan porcupine|chinese porcupine
+Brush-tailed porcupine
+Mongolian gerbil|gerbil
+Long-eared jerboa
+Roborovski dwarf hamster
+Campbell's dwarf hamster
+Chinese hamster
+Mongolian five-toed jerboa
+Plateau pika|black-lipped pika
+Woolly hare
+Tolai hare
+Leschenault's rousette
+Greater short-nosed fruit bat
+Chinese horseshoe bat
+Intermediate horseshoe bat
+Great evening bat
+Long-eared hedgehog
+Daurian hedgehog
+Grey wolf
+Red goral
+Long-tailed goral
+Himalayan serow
+Red serow
+Sambar deer
+Eld's deer|hainan eld's deer
+Black muntjac
+Reeves's muntjac
+Fea's muntjac
+Indian muntjac
+Siberian musk deer
+Alpine musk deer
+Forest musk deer
+Black musk deer
+Sichuan takin
+Golden takin
+Yunnan snub-nosed monkey
+Guizhou snub-nosed monkey
+Hoolock gibbon
+Giant panda
+Qinling panda
+Brown rat
+House mouse
+Asian house shrew
+Chinese mole
+Leopard gecko
+Cormorant
+Koi carp
+Grass snake
+Indian cobra
+Mitten crab
+Horseshoe crab
+Mudskipper
+Chinese softshell turtle
+Asian arowana
+Tibetan brown bear
+Tibetan sand fox
+Tibetan snowfinch
+Tibetan eared pheasant
+Snow pigeon
+Hill pigeon
+White-tailed sea eagle|white-tailed eagle
+Steller's sea eagle
+Osprey
+Black kite
+Eurasian sparrowhawk
+Common kestrel
+Lesser kestrel
+Upland buzzard
+Eastern buzzard
+Crested serpent eagle
+Collared scops owl
+Little owl
+Long-eared owl
+Ural owl
+Brown hawk-owl
+Asian barred owlet
+Collared owlet
+Oriental bay owl
+Eurasian hobby

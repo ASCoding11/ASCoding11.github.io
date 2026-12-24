@@ -45,3 +45,301 @@ currants
 goji berries
 powdered eggs
 pemmican
+
+
+[add]
+Dried goldenberries
+Dried jackfruit
+Dried dragon fruit
+Plantain chips
+Dried guava
+Dried lychee
+Dried longan
+Dried jujube|red dates|jujubes
+Dried tamarind
+Dried hibiscus flowers
+Dried apple rings
+Freeze dried raspberries
+Freeze dried blueberries
+Freeze dried bananas
+Freeze dried mango
+Freeze dried peas
+Freeze dried fruit
+Carob powder
+Beetroot powder
+Spirulina
+Chlorella
+Moringa powder
+Wheatgrass powder
+Maca powder
+Acai powder
+Baobab powder
+Bird's custard|birds custard
+Freeze dried coffee
+Meringue powder
+Gelatin powder
+Agar powder
+Xanthan gum
+Arrowroot powder
+Tapioca starch|tapioca flour
+Potato starch
+Rice flour
+Coconut flour
+Chickpea flour|besan|gram flour
+Buckwheat flour
+Rye flour
+Spelt flour
+Whole wheat flour
+Semolina
+Masa harina
+Polenta
+Grits
+Cream of wheat
+Farina
+Bulgur
+Freekeh
+Millet
+Sorghum
+Teff
+Amaranth
+Wild rice
+Orzo
+Vermicelli
+Rice noodles
+Soba noodles
+Udon noodles
+Egg noodles
+Lasagna noodles
+Macaroni
+Boxed mac and cheese|kraft dinner
+Dehydrated hash browns
+Dehydrated camping meals
+Hardtack
+Rusks
+Zwieback
+Crispbread|knackebrot
+Matzo
+Bresaola
+Prosciutto
+Jamon serrano
+Pastirma|basturma
+Bundnerfleisch
+Cecina
+Charqui
+Carne seca
+Machaca
+Tasajo
+Lap cheong|chinese sausage
+Stockfish
+Bacalao
+Bokkoms
+Dried octopus
+Dried sea cucumber
+Dried abalone
+Dried jellyfish
+Dried oysters
+Fish maw
+Niboshi
+Mojama
+Bottarga
+Karasumi
+Gwamegi
+Umeboshi
+Wakame
+Dulse
+Hijiki
+Arame
+Sea moss
+Yuba|tofu skin
+Koya dofu|freeze dried tofu
+Dried shiitake
+Dried porcini
+Dried morels
+Wood ear mushrooms
+Dried chanterelles
+Ancho chile
+Guajillo chile
+Chile de arbol
+Pasilla chile
+Cascabel chile
+Mulato chile
+Morita chile
+Puya chile
+New Mexico chiles
+Chile pequin
+Chipotle peppers
+Chicos|dried corn
+Parched corn
+Corn nuts
+Dried fava beans
+Mung beans
+Adzuki beans
+Black eyed peas
+Lima beans
+Borlotti beans
+Butter beans
+Urad dal
+Toor dal
+Chana dal
+Milo
+Horlicks
+Bournvita
+Nido
+Swiss Miss
+Emergen-C|emergen c
+Electrolyte powder
+Liquid IV
+Metamucil
+Psyllium husk
+Ensure powder
+Benefiber
+Miso soup packets
+Cup a Soup|cup-a-soup
+Knorr soup mix
+Lipton noodle soup
+Loose leaf tea
+Rooibos tea
+Dried chamomile
+Yerba mate
+Butterfly pea flowers
+Chrysanthemum tea
+Meringues
+Dog kibble|kibble
+Dry cat food
+Freeze dried dog treats
+Fish flakes
+Dried mealworms
+Dried crickets
+Cricket flour
+Chapulines
+Peanut flour
+Flaxseed meal
+Vanilla beans
+Cacao nibs
+Dried egg whites
+Powdered egg whites
+Evaporated milk powder
+Goat milk powder
+Camel milk powder
+Powdered buttermilk
+Sour cream powder
+Butter powder
+Honey powder
+Maple sugar
+Coconut sugar
+Date sugar
+Jaggery
+Panela|piloncillo
+Muscovado
+Rock sugar
+Monk fruit sweetener
+Stevia powder
+Vital wheat gluten
+Nutritional yeast
+Malt extract powder
+Soy flour
+Soy protein powder
+Pea protein
+Whey protein
+Casein powder
+Hemp protein
+Rice protein
+Egg protein powder
+Bone broth powder
+Collagen peptides
+Garlic flakes
+Smoked paprika
+Sweet paprika
+Hot paprika
+Cayenne pepper
+White pepper
+Cloves
+Star anise
+Cardamom pods
+Juniper berries
+Allspice berries
+Sumac
+Za'atar|zaatar
+Dukkah
+Berbere
+Ras el hanout
+Baharat
+Shichimi togarashi
+Gochugaru
+Bouquet garni
+Pumpkin pie spice
+Apple pie spice
+Chai spice
+Mulling spices
+Pickling spice
+Saffron threads
+Dried fruit bar
+Fig bars
+Raisin bran crunch
+Granola
+Muesli
+Corn flakes
+Bran flakes
+Rice krispies
+Puffed rice
+Puffed wheat
+Instant grits
+Instant polenta
+Instant soup
+Instant miso
+Instant hot cereal
+Instant pudding
+Instant gravy
+Hot cocoa mix
+Strawberry milk powder
+Malted milk balls
+Freeze dried ice cream sandwich
+Freeze dried marshmallows|dehydrated marshmallows
+Lucky Charms marshmallows
+Dried marshmallows
+Dried pasta
+Couscous pearls|pearl couscous
+Dried breadcrumbs|panko
+Stuffing cubes
+Melba toast
+Pita chips
+Bagel chips
+Pear chips
+Coconut chips
+Dried sweet corn
+Sun dried peppers
+Dried okra
+Dried eggplant
+Dried zucchini
+Dried carrots
+Dried spinach
+Dried kale
+Vegetable powder
+Tomato powder
+Spinach powder
+Carrot powder
+Pumpkin powder
+Sweet potato powder
+Banana powder
+Strawberry powder
+Blueberry powder
+Raspberry powder
+Lemon powder
+Lime powder
+Orange powder
+Coconut water powder
+Pineapple powder
+Apple powder
+Garlic granules
+Shrimp powder
+Oyster powder
+Mushroom powder
+Kombu powder
+Dashi powder|hondashi
+Chicken bouillon powder
+Beef bouillon
+Vegetable bouillon
+Maggi cubes
+Oxo cubes
+Sazon packets
+Accent seasoning|msg

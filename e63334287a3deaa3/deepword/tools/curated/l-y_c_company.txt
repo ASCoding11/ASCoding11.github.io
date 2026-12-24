@@ -38,3 +38,385 @@ Weasleys' Wizard Wheezes
 Aperture Science
 Spacely Space Sprockets
 The Leaky Cauldron
+
+[add]
+Umbrella Corporation
+Tricell
+Blue Umbrella
+Bubba Gump Shrimp Company|bubba gump
+Paddy's Pub
+Moe's Tavern
+Gulp n Blow
+Krusty Krab 2
+Scribbulus Writing Implements
+Twilfitt and Tatting's
+Dervish and Banges
+Spintwitches Sporting Needs
+Gambol and Japes
+Magical Menagerie
+Purge and Dowse Ltd
+Wiseacre's Wizarding Equipment
+Slug and Jiggers Apothecary
+Potage's Cauldron Shop
+Nimbus Racing Broom Company
+Quibbler
+Sugarplum's Sweets Shop
+Scrivenshaft's Quill Shop
+Gladrags Wizardwear
+Jacob Kowalski's bakery|kowalskis bakery
+Wonka Industries
+Sarge's Surplus Hut
+Fillmore's Taste-In
+Edna Mode Designs|e mode
+DevTech
+Everjust
+Lucky Cat Cafe
+Tapper's bar
+Wandering Oaken's
+Gaston's tavern
+Jumbeaux's Cafe
+Pawpsicle stand
+Hopps Family Farm
+Lemming Brothers Bank
+Gideon Grey's bakery
+P Sherman 42 Wallaby Way dentist|philip shermans dental office
+Big Kahuna Burger
+Jack Rabbit Slim's
+Gunrunners
+Crimson Caravan Company
+Lucky 38
+Gomorrah casino
+Tops casino
+Ultra-Luxe
+Atomic Wrangler
+Red Rocket gas station|red rocket
+Poseidon Energy
+General Atomics International
+West Tek
+Med-Tek
+Hubris Comics
+Corvega
+Chryslus Motors
+Super Duper Mart
+Ryan Industries
+Fontaine Futuristics
+Sinclair Solutions
+Circus of Values
+El Ahmad's Bait Shop
+Fink Manufacturing
+Hyperion corporation
+Dahl
+Maliwan
+Jakobs
+Tediore
+Torgue
+Vladof
+Atlas corporation
+Marcus Munitions
+Zed's Meds
+Moxxi's bar
+Ammu-Nation
+Binco
+Suburban clothes store
+Cluckin' Bell
+Burger Shot
+Well Stacked Pizza Co
+Pizza This
+Up-n-Atom Burger
+Bean Machine
+Lifeinvader
+Merryweather Security
+Maze Bank
+Fleeca Bank
+Pacific Standard Bank
+Ponsonbys
+Sub Urban
+Los Santos Customs
+Pay n Spray
+Bilkington Research
+Vapid
+Karin
+Dinka
+Pegasus Concierge
+Dynasty 8 Real Estate
+Mors Mutual Insurance
+Whiz wireless
+Bleeter
+Fruit computers
+FlyUS
+Malibu Club
+Kaufman Cabs
+Sunshine Autos
+Robina's Cafe
+Pizza Boy|pizza boy delivery
+VCN
+Vice City Print Works
+Liberty Tree newspaper
+Weazel News
+Stromberg
+Ocelot
+Grotti
+Pegassi
+Albany
+Declasse
+Truffade
+Annis
+Bravado
+Brute
+HVY
+Ubermacht
+Enus
+Lampadati
+Maibatsu
+Western Motorcycle Company
+Nagasaki
+Coil electric cars
+Imponte
+Willard
+Vulcar
+Schyster
+Zirconium
+Saint Denis Trading Post
+Smithfield's Saloon
+Keane's Saloon
+Doyle's Tavern
+Bastille Saloon
+Cornwall Kerosene and Tar
+Blackwater Ledger
+Joja Mart
+Stardrop Saloon
+Willy's Fish Shop
+Marnie's Ranch
+Robin's Carpenter Shop
+Clint's Blacksmith
+Harvey's Clinic
+Adventurer's Guild
+Nook Stop
+Re-Tail
+Brewster's cafe|the roost cafe
+Shampoodle
+Gracie Grace
+Labelle's
+Happy Home Network
+Paradise Planning
+Katrina's fortune shop
+Crazy Redd's|jolly redds treasure trucker
+Beedle's shop
+Malo Mart
+Happy Mask Shop
+Curiosity Shop
+Bombchu Bowling Alley
+Lon Lon Ranch
+Ordon Ranch
+East Clock Town Bank
+Stock Pot Inn
+Milk Bar
+Honey and Darling's
+Crazy Cap
+Funky's Flights
+Cranky's Cabin
+Swanky's Bonus Bonanza
+Wrinkly's Kong Kollege
+Funky Kong's Rentals
+Channel 6 News
+Murakami's noodle shop
+Second Time Around shop
+Sedgewick Hotel
+Ray's Occult Books
+Horizon Labs
+Fisk Industries
+Cross Technologies
+Wakanda Design Group
+X-Con Security Consultants
+Wayne Tech
+Daily Star
+Powers Technology
+Gotham Gazette
+Iceberg Lounge
+Monarch Theatre
+Sionis Industries
+Axis Chemicals
+Ferris Air
+CC Jitters
+Palmer Technologies
+Merlyn Global Group
+Verdant nightclub
+Mercury Labs
+Lord Technologies
+Vought International
+Buster Beaver's
+Duff Brewery
+Moe's Family Feedbag
+Leftorium
+Noiseland Arcade
+Try-N-Save
+Monstromart
+King Toot's
+Gilded Truffle
+Pimento Grove
+Luigi's restaurant Springfield|luigis
+Itchy and Scratchy Land
+Mapple
+Mom's Old-Fashioned Robot Oil
+Elzar's Fine Cuisine
+Momcorp
+Applied Cryogenics
+Panucci's Pizza
+Pawtucket Brewery
+Drunken Clam
+Quahog 5 News
+Goldman's Pharmacy
+Pewterschmidt Industries
+Wonder Wharf
+Alessandro's
+Moondance Diner
+Reggie's
+Puzzles bar
+Paunch Burger
+JJ's Diner
+Very Good Building Company
+Gryzzl
+Entertainment 720
+Snakehole Lounge
+Tom's Bistro
+Rent-A-Swag
+Pawnee Journal
+Mulligan's steakhouse
+Sabre corporation
+Serenity by Jan
+Athlead
+Prince Family Paper
+Cugino's
+Poor Richard's Pub
+Hooli XYZ
+Raviga
+Bachmanity
+Aviato
+Endframe
+Vaulter
+Pierce Media
+Sterling Cooper Draper Pryce
+Sterling Cooper and Partners
+Wee Britain
+Gothic Castle
+Fakeblock
+Austero Bluth
+Madrigal Electromotive
+Gray Matter Technologies
+Vamonos Pest
+Saul Goodman and Associates
+Hamlin Hamlin and McGill
+Davis and Main
+Wexler McGill
+Mesa Verde Bank
+Ice Station Zebra Associates
+Peach Pit After Dark
+Lodge Industries
+Blossom Maple Farms
+Twilight Drive-In
+Doose's Market
+Al's Pancake World
+Kim's Antiques
+Black White and Read
+Stars Hollow Gazette
+Weston's Bakery
+Great Northern Hotel
+Packard Sawmill
+Bang Bang Bar
+Horne's Department Store
+Bradley's Big Buy
+Melvald's General Store
+Enzo's
+Hawkins Post
+Green Dragon inn
+Golden Perch
+Ivy Bush
+Chalmun's Cantina
+Canto Bight casino
+Tosche Station
+Outlander Club
+Sienar Fleet Systems
+Incom Corporation
+Rendili StarDrive
+Mon Calamari Shipyards
+BlasTech Industries
+Merr-Sonn Munitions
+Arakyd Industries
+Baktoid Combat Automata
+Techno Union
+InterGalactic Banking Clan
+Commerce Guild
+Mining Guild
+Sisko's Creole Kitchen
+Chez Sandrine
+Vic's Lounge
+Seegson
+Wallace Corporation
+Tech Noir
+Rosen Association
+Wolfram and Hart
+Double Meat Palace
+Espresso Pump
+Willy's Alibi Room
+Caritas
+Hyperion Hotel
+Teriyaki Donut
+Monster Joe's Truck and Tow
+Initrode
+Flingers
+Fazbear's Fright
+Freddy Fazbear's Mega Pizzaplex
+Fredbear's Family Diner
+Circus Baby's Entertainment and Rental
+Bendy Joey Drew Studios|joey drew studios
+Porkrind's Emporium
+Devil's casino
+Magog Cartel
+SoulStorm Brewery
+Vykkers Labs
+Mrs Puff's Boating School
+Weenie Hut General
+Super Weenie Hut Jr's
+Krusty Towers
+Shady Shoals rest home
+Kelp Shake shop
+Rigby's grocery
+Mondo Burger
+Retroland
+Java Lava
+Gravity Falls Gossiper
+Tent of Telepathy
+Hoo-Ha Owl's Pizzamatronic Jamboree|hoo ha owls pizzamatronic jamboree
+Dusk 2 Dawn
+Funland Arcade
+It's a Wash
+Googolplex Mall
+Dillinger Systems
+Gregarious Games
+Infinidim Enterprises
+Restaurant at the End of the Universe
+Osato Chemicals
+Zorin Industries
+Carver Media Group
+Greene Planet
+Drax Industries
+King Industries
+Auric Enterprises
+Kingsman tailors
+Statesman
+Nakatomi Plaza
+Klaxxon Oil
+Frosty Palace
+Bates Motel
+Overlook Hotel
+Grand Budapest Hotel
+Mendl's
+Hotel Transylvania
+Pritchett's Closets and Blinds
+Trotters Independent Trading|trotters independent traders
+Nag's Head pub
+Woolpack
+Roy's Rolls
+Underworld factory
+Bettabuy
+Firman's Freezers

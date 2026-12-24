@@ -45,3 +45,386 @@ Penguin Books
 Puffin Books
 Tusker
 Greyhound
+
+[add]
+# ---- cars, trucks and motorbikes
+Alfa Romeo
+Holden
+Proton
+Vauxhall
+Scania
+Corvette Stingray|stingray
+Plymouth Barracuda|barracuda
+Plymouth Road Runner|road runner
+Volkswagen Beetle|vw beetle|beetle
+Volkswagen Rabbit|vw rabbit
+Chevrolet Impala|impala
+Ford Pinto|pinto
+Ford Bronco|bronco
+Ford Puma
+Ford Mustang
+AMC Eagle
+Dodge Viper|viper
+Shelby Cobra|ac cobra
+Mercury Cougar|cougar
+Sunbeam Tiger
+Triumph Stag
+Reliant Robin
+De Tomaso Pantera|pantera
+Plymouth Superbird
+Moto Guzzi
+Benelli
+Cagiva
+TVS Motor|tvs
+Vespa
+Piaggio Ape
+Triumph Tiger
+Harley-Davidson|harley davidson|harley
+Arctic Cat
+Lynx snowmobiles
+Lion Electric
+Mack Bulldog
+Mac OS X Tiger|mac os x leopard|mac os x snow leopard|mac os x lion|mac os x panther|mac os x jaguar|mac os x cheetah|mac os x puma|mountain lion
+# ---- airlines and travel
+Air China
+Singapore Airlines
+Turkish Airlines
+Kingfisher Airlines
+Condor
+Lion Air
+Tigerair|tiger airways|tigerair australia
+Air Jamaica
+Porter Airlines
+Bird scooters|bird
+Hopper
+Kiwi.com
+Bluebird buses|blue bird
+Cunard
+Swan Hellenic
+Great Wolf Lodge
+Red Lion Hotels
+Ritz-Carlton|ritz carlton
+Travelodge
+Flamingo Las Vegas|flamingo hotel
+MGM Grand
+# ---- food and restaurants
+Red Robin
+Red Rooster
+Chicken Licken
+Nando's|nandos
+Pollo Campero
+Raising Cane's|raising canes
+Jollibee
+Joe's Crab Shack
+Bubba Gump Shrimp|bubba gump
+Golden Chick
+Chicken Salad Chick
+Duck Donuts
+Black Bear Diner
+Pelican's SnoBalls
+Bob Evans
+Piggly Wiggly
+Food Lion
+Toys R Us
+Wawa
+Buc-ee's|bucees
+Exxon
+Kangaroo Express
+Luckin Coffee|luckin
+Tiger Sugar
+The Alley
+Kicking Horse Coffee
+Juan Valdez
+Black Sheep Coffee
+Frosted Flakes|frosties
+Froot Loops|toucan sam
+Cocoa Puffs
+Honey Smacks
+Kellogg's Corn Flakes|corn flakes
+Golden Crisp|sugar bear
+Cocoa Krispies|coco pops
+Cookie Crisp
+Barnum's Animals|barnums animal crackers
+Pom-Bears|pom bears
+Fox's Biscuits|foxs biscuits
+Fox's Glacier Mints
+Lion Bar
+Freddo
+Caramello Koala
+Arnott's|arnotts
+Tiny Teddy
+Paddle Pop
+Côte d'Or|cote dor
+Godiva
+Guylian
+Toblerone
+Haribo
+Hello Panda
+Koala's March|koalas march
+Panda licorice
+Turtles chocolates|turtles
+Annie's|annies
+Bunny Bread
+Turkey Hill
+Moose Tracks
+Blue Bell
+Lyle's Golden Syrup|lyles golden syrup
+Colman's|colmans mustard
+Huy Fong Sriracha|rooster sauce|huy fong
+Buldak|samyang
+Bird's Custard|birds custard
+Nestlé|nestle
+Nido
+Bear Brand
+Eagle Brand
+Cow & Gate|cow and gate
+Lamb Weston
+Kokanee
+Tiger Balm
+Tiger Brands
+Black Cat peanut butter
+Simba chips|simba
+Lion matches
+Swan Vestas
+Elephant Atta
+Frosty Paws
+Chester Cheetah|cheetos
+Charlie the Tuna
+# ---- drinks
+Bacardi
+Grey Goose
+Wild Turkey
+Famous Grouse
+Monkey Shoulder
+Jägermeister|jagermeister
+Glenfiddich
+White Horse
+Black & White whisky|black and white
+Dalmore
+Buffalo Trace
+Eagle Rare
+Old Crow
+Patrón|patron
+Jose Cuervo
+Tecate
+Amarula
+Yellow Tail
+Little Penguin
+Black Swan wine
+Ravenswood
+Frog's Leap|frogs leap
+Stag's Leap|stags leap
+Duckhorn
+Goats do Roam
+Mouton Cadet
+Gallo
+Wolf Blass
+Kingfisher beer|kingfisher
+Tiger Beer|tiger
+Lion Red
+Lion Lager
+Singha
+Chang beer|chang
+Leo beer
+Red Horse
+Cobra beer
+Jupiler
+Löwenbräu|lowenbrau
+Hamm's|hamms
+Yuengling
+Budweiser
+Lagunitas
+Flying Dog
+Dogfish Head
+BrewDog
+Goose Island
+Firestone Walker
+Pelican Brewing
+Moosehead
+Beavertown
+Black Sheep Brewery
+Old Speckled Hen
+Badger Brewery
+Emu Export
+Swan Lager
+Flying Fish
+Bundaberg
+# ---- clothes, shoes and sport
+Onitsuka Tiger
+KangaROOS|kangaroos
+Reebok
+Hummel
+Kangol
+Le Coq
+Pony
+Slazenger
+Kookaburra
+Cobra Golf
+Greg Norman
+Lynx Golf
+Russell Athletic
+Mongoose
+Diamondback
+Raleigh
+Gazelle
+Fox Racing|fox racing
+Jack Wolfskin
+Mammut
+Arc'teryx|arcteryx
+Salewa
+Lyle & Scott|lyle and scott
+Munsingwear
+Jack Wills
+U.S. Polo Assn.|us polo assn
+Paul & Shark|paul and shark
+Emporio Armani|armani exchange
+Tiger of Sweden
+Bonobos
+Baby Phat
+Ecko Unltd|ecko
+A Bathing Ape|bape
+Canada Goose
+Golden Goose
+Moose Knuckles
+Pull&Bear|pull and bear
+Levi's|levis
+Buffalo David Bitton
+Lois jeans
+Wolverine boots|wolverine
+Emu Australia
+Platypus Shoes
+Camelbak
+Osprey
+Tortuga
+Buck Knives
+Husky tools
+Pelican cases|pelican
+# ---- home, health and office
+Gorilla Tape
+Gorilla Glass
+Rhino Linings
+Duck Tape|duck brand
+Elmer's|elmers
+Pelikan
+Faber-Castell
+Andrex
+Cottonelle
+Burt's Bees|burts bees
+Bumble and bumble
+Lynx deodorant|lynx
+Bulldog skincare
+Badger Balm
+Serta
+Silentnight
+Koala mattress
+BabyBjörn|babybjorn
+Sophie la Girafe
+LeapFrog
+Owlet
+# ---- toys and games
+Gund
+Vermont Teddy Bear
+Charlie Bears
+Boyds Bears
+Ty
+Sylvanian Families|calico critters
+Zhu Zhu Pets
+Furby
+Hatchimals
+FurReal Friends|furreal
+Breyer
+Pound Puppies
+Teddy Ruxpin
+Peppa Pig
+Paw Patrol
+Club Penguin
+Animal Jam
+Crocodile Dentist
+Mouse Trap
+Buckaroo
+Pass the Pigs
+Exploding Kittens
+Camel Up
+Hey That's My Fish|hey thats my fish
+Animal Upon Animal
+# ---- money and insurance
+Lloyds Bank|lloyds
+Barclays
+ING
+Dreyfus
+The Hartford|hartford
+Wells Fargo
+T. Rowe Price|t rowe price
+Allianz
+Generali
+Churchill Insurance|churchill
+Compare the Market|meerkat
+Animal Friends
+USAA
+RBC|royal bank of canada
+Maybank
+Starling Bank|starling
+Kiwibank
+Raiffeisen
+MetLife
+Ant Group
+# ---- tech, apps and games
+Mozilla
+Thunderbird
+Mastodon
+GitLab
+MariaDB
+Hadoop
+Apache Hive
+Apache Pig
+Perl
+Go|golang
+Swift
+Deno
+Pandas
+OpenBSD
+Gradle
+Apache Ant
+Mongoose ODM
+Bear app
+Ulysses
+Mutt
+Lynx browser
+Puffin browser
+Dolphin browser
+UC Browser
+Wolfram Alpha
+CamelCamelCamel
+Tmall
+JD.com|jingdong
+Baidu
+QQ|tencent
+Meituan
+Fliggy
+Cheetah Mobile
+Deliveroo
+Foodpanda
+Razer
+Turtle Beach
+Zynga
+Naughty Dog
+Sucker Punch
+Owlchemy Labs
+Owlcat Games
+Falcom
+Grasshopper Manufacture
+Big Fish Games
+Outfit7|talking tom
+Rovio
+Rooster Teeth
+Lionsgate
+20th Century Fox|fox
+Fox News
+Fox Sports
+Ladybird Books|ladybird
+Pelican Books
+Bantam Books|bantam
+Knopf
+Ravensburger
+Kakao
+Line Friends

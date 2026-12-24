@@ -43,3 +43,291 @@ Anhinga
 Vicuna
 Giraffe weevil
 Guanaco
+
+[add]
+Toulouse goose
+African goose
+Chinese goose
+Sebastopol goose
+American Buff goose
+Roman goose
+Malay chicken
+Shamo chicken|shamo
+Modern Game chicken|modern game
+Aseel chicken|aseel
+Saipan Jungle Fowl
+Brolga
+Grey crowned crane|gray crowned crane
+Great white heron
+Northern pintail|pintail
+Dibatag
+Dama gazelle
+Aepycamelus
+Samotherium
+Bohlinia
+Macrauchenia
+Palaeotragus
+Camelops
+Tanystropheus
+Dinocephalosaurus
+Albertonectes
+Styxosaurus
+Thalassomedon
+Hydrotherosaurus
+Futabasaurus
+Mauisaurus
+Aristonectes
+Cryptoclidus
+Muraenosaurus
+Microcleidus
+Nothosaurus
+Morenosaurus
+Terminonatator
+Callawayasaurus
+Libonectes
+Quetzalcoatlus
+Arambourgiania
+Zhejiangopterus
+Azhdarcho
+Matamata|mata mata
+Softshell turtle
+Spiny softshell turtle
+Chinese softshell turtle
+Florida softshell turtle
+Snapping turtle
+Chicken turtle
+Broad shelled river turtle
+Oblong turtle
+Giraffatitan
+Sauroposeidon
+Supersaurus
+Dreadnoughtus
+Patagotitan
+Titanosaurus
+Puertasaurus
+Euhelopus
+Omeisaurus
+Shunosaurus
+Camarasaurus
+Cetiosaurus
+Plateosaurus
+Massospondylus
+Melanorosaurus
+Riojasaurus
+Lufengosaurus
+Anchisaurus
+Vulcanodon
+Barapasaurus
+Jobaria
+Amargasaurus
+Dicraeosaurus
+Nigersaurus
+Rebbachisaurus
+Ampelosaurus
+Saltasaurus
+Alamosaurus
+Rapetosaurus
+Malawisaurus
+Isisaurus
+Futalognkosaurus
+Argyrosaurus
+Antarctosaurus
+Paralititan
+Ruyangosaurus
+Xinjiangtitan
+Qijianglong
+Erketu
+Abydosaurus
+Europasaurus
+Turiasaurus
+Losillasaurus
+Dinheirosaurus
+Lusotitan
+Tehuelchesaurus
+Bellusaurus
+Klamelisaurus
+Chuanjiesaurus
+Tienshanosaurus
+Datousaurus
+Jingshanosaurus
+Yunnanosaurus
+Leinkupal
+Tornieria
+Australodocus
+Kaatedocus
+Suuwassea
+Dystrophaeus
+Amphicoelias
+Maraapunsisaurus
+Bruhathkayosaurus
+Austrosaurus
+Diamantinasaurus
+Wintonotitan
+Savannasaurus
+Australotitan
+Rhoetosaurus
+Mendozasaurus
+Bonitasaura
+Andesaurus
+Epachthosaurus
+Neuquensaurus
+Rocasaurus
+Opisthocoelicaudia
+Nemegtosaurus
+Quaesitosaurus
+Phuwiangosaurus
+Tangvayosaurus
+Huabeisaurus
+Dongbeititan
+Fusuisaurus
+Gobititan
+Daxiatitan
+Huanghetitan
+Yongjinglong
+Gallimimus
+Struthiomimus
+Ornithomimus
+Therizinosaurus
+Elephant bird
+Snakefly
+Huacaya alpaca
+Suri alpaca
+American Saddlebred|saddlebred
+Greyhound
+Saluki
+Afghan Hound
+Borzoi
+Whippet
+Ibizan Hound
+Pharaoh Hound
+Sloughi
+Ferret
+Stoat
+Giraffe necked weevil
+Tazoudasaurus
+Spinophorosaurus
+Lessemsaurus
+Ledumahadi
+Antetonitrus
+Aardonyx
+Sarahsaurus
+Seitaad
+Efraasia
+Thecodontosaurus
+Mussaurus
+Coloradisaurus
+Unaysaurus
+Glacialisaurus
+Ingentia
+Atlasaurus
+Haestasaurus
+Cathartesaura
+Limaysaurus
+Zapalasaurus
+Demandasaurus
+Tataouinea
+Amazonsaurus
+Histriasaurus
+Comahuesaurus
+Agustinia
+Pilmatueia
+Bajadasaurus
+Lingwulong
+Zby
+Galeamopus
+Smitanosaurus
+Maxakalisaurus
+Uberabatitan
+Trigonosaurus
+Baurutitan
+Gondwanatitan
+Aeolosaurus
+Overosaurus
+Rinconsaurus
+Muyelensaurus
+Narambuenatitan
+Pellegrinisaurus
+Elaltitan
+Drusilasaura
+Notocolossus
+Sarmientosaurus
+Tapuiasaurus
+Lirainosaurus
+Atsinganosaurus
+Magyarosaurus
+Paludititan
+Jainosaurus
+Vahiny
+Karongasaurus
+Shingopana
+Mnyamawamtuka
+Rukwatitan
+Aegyptosaurus
+Angolatitan
+Snakebird|water turkey
+Blue necked ostrich
+Uganda giraffe|baringo giraffe
+Western giraffe
+Northern giraffe
+Wood ibis
+Feral camel
+Wild camel
+Mhorr gazelle
+Soemmerrings gazelle
+Grants gazelle
+Sauropod
+Titanosaur
+Prosauropod
+Elasmosaurid
+Long necked dinosaur
+Hudiesaurus
+Analong
+Bagualia
+Patagosaurus
+Volkheimeria
+Amygdalodon
+Kotasaurus
+Shuangbaisaurus
+Ohmdenosaurus
+Isanosaurus
+Gongxianosaurus
+Chinshakiangosaurus
+Lamplughsaura
+Pulanesaura
+Gongpoquansaurus
+Jiangshanosaurus
+Borealosaurus
+Sonidosaurus
+Baotianmansaurus
+Mongolosaurus
+Abrosaurus
+Bothriospondylus
+Lapparentosaurus
+Archaeodontosaurus
+Cetiosauriscus
+Ferganasaurus
+Mierasaurus
+Moabosaurus
+Venenosaurus
+Cedarosaurus
+Brontomerus
+Sonorasaurus
+Astrodon
+Pleurocoelus
+Paluxysaurus
+Dyslocosaurus
+Camelotia
+Yimenosaurus
+Xixiposaurus
+Chuxiongosaurus
+Eucnemesaurus
+Plateosauravus
+Ruehleia
+Pantydraco
+Saturnalia
+Buriolestes
+Macrocollum
+Jaklapallisaurus
+Nambalia
+Leyesaurus
+Adeopapposaurus

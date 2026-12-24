@@ -43,3 +43,176 @@ Ovipositor
 Spiracles
 Chelicerae
 Pollen basket
+
+[add]
+Exoskeleton|exo skeleton
+Ocelli|ocellus
+Prothorax
+Mesothorax
+Metathorax
+Vertex
+Gena|genae|cheek|cheeks
+Occiput
+Postgena
+Tentorium
+Hypopharynx
+Galea
+Lacinia
+Maxillary palp|maxillary palps
+Labial palp|labial palps
+Mentum
+Submentum
+Glossa
+Paraglossa
+Scape
+Pedicel
+Flagellum
+Antennal club|club|clubbed antennae
+Arista
+Alula
+Calypter|calypters
+Costa|costal vein
+Subcosta
+Radius vein
+Media vein
+Cubitus
+Discal cell
+Pterostigma|wing stigma
+Jugum
+Frenulum
+Retinaculum
+Hamuli|wing hooks
+Tegula|tegulae
+Axillary sclerites
+Pleuron|pleura
+Episternum
+Epimeron
+Mesonotum
+Metanotum
+Postnotum
+Apodeme
+Tarsal claws
+Arolium
+Pulvilli|pulvillus
+Empodium
+Tarsomere|tarsomeres
+Tibial spurs|spurs
+Pollen comb
+Corbicula
+Strigil|antenna cleaner
+Styli|stylus
+Epiproct
+Paraproct
+Pygidium
+Fovea
+Eye tubercle|ocular tubercle
+Fang groove
+Rastellum
+Endites
+Patella
+Metatarsus
+Scopula
+Calamistrum
+Cribellum
+Colulus
+Trichobothria
+Claw tufts
+Folium
+Malpighian tubules
+Fat body
+Salivary glands|salivary gland
+Gizzard|proventriculus
+Dorsal vessel
+Aorta
+Ostia
+Ventral nerve cord
+Ommatidia|ommatidium
+Facets
+Johnston's organ|johnstons organ
+Sensilla
+Chordotonal organ
+Tympanal organ|ear|ears
+Stridulatory organ|file and scraper
+Nasonov gland
+Dufour's gland|dufours gland
+Mandibular gland
+Hypopharyngeal gland
+Palpi
+Androconia|scent scales
+Hair pencils
+Osmeterium
+True legs
+False legs
+Cremaster
+Wing margin
+Wing apex
+Tornus
+Discal spot
+Epipleuron
+Postpetiole
+Gaster
+Acidopore
+Metapleural gland
+Wax mirrors
+Barb|barbs|barbed stinger
+Tymbal|tymbals
+Labellum
+Sponging mouthparts
+Ptilinum
+Fascicle
+Hydrophobic hairs
+Nodus
+Labial mask
+Chelae
+Aculeus
+Shell plates
+Armor|armour
+Spots
+Stripes
+Fuzz
+Mouthparts
+Belly
+Back
+Neck
+Face
+Muscles
+Flight muscles
+Venom
+Eye stalks|eyestalks
+Tracheal gills|gills
+Siphon|breathing tube
+Wing pads
+Lamellae
+Elbowed antennae
+Feathery antennae
+Abdominal segments
+Stink glands|scent glands
+Mouth hooks
+Hooks
+Nerves
+Ovaries
+Skin
+Sucking mouthparts
+Chewing mouthparts
+Piercing mouthparts
+Mesosoma
+Thoracic legs
+Mid legs
+Forelegs
+Wing tails
+Hairy legs
+Spinneret|silk spinner
+Cervix|neck membrane
+Spiracle covers
+Tergum|terga
+Sternum plates
+Sclerites|sclerite
+Wing hinge
+Ganglion
+Corpora allata
+Mushroom bodies
+Optic lobes
+Antennal lobes
+Esophagus|oesophagus
+Rectum
+Lamina

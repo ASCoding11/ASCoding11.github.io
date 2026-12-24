@@ -43,3 +43,619 @@ nightwatchman
 yorker
 cow corner
 doosra
+
+[add]
+Test match
+One day international
+Twenty20
+T10
+The Hundred
+First-class cricket
+List A
+Limited overs
+Day-night test
+Big Bash|big bash league
+Sheffield Shield
+Ranji Trophy
+County Championship
+Champions Trophy
+World Test Championship
+Duleep Trophy
+Plunket Shield
+Currie Cup
+Caribbean Premier League
+Pakistan Super League
+Bangladesh Premier League
+Vitality Blast
+Royal London Cup
+Women's Premier League
+Border-Gavaskar Trophy
+Frank Worrell Trophy
+Basil D'Oliveira Trophy
+Chappell-Hadlee Trophy
+The Urn
+MCC
+ICC
+BCCI
+ECB
+Cricket Australia
+Wisden
+Wisden Cricketer of the Year
+Baggy green
+Baggy green cap
+Test cap
+ODI cap
+Blazer
+Cable knit sweater
+Cricket bat
+Cricket ball
+Kookaburra ball
+Duke ball|dukes
+SG ball
+Leather ball
+Tennis ball cricket
+Tape ball
+Indoor cricket
+Beach cricket
+Backyard cricket
+Street cricket
+Gully cricket
+Kwik cricket
+Super 8s
+French cricket
+Tip and run
+Single wicket
+Six a side
+Hit and run
+Scoreboard operator
+Scorecard
+Ball by ball
+Commentary
+Commentary box
+Test Match Special
+Highlights
+Run machine
+Ton
+Fifty
+Half ton
+Triple century
+Quadruple century
+Not out
+Unbeaten
+Carry the bat
+Declaration
+Innings victory
+Innings defeat
+Win by runs
+Win by wickets
+Dead rubber
+Series
+Whitewash
+Clean sweep
+Bilateral series
+Tri-series
+Tour
+Touring side
+Home side
+Visitors
+Away tour
+Warm-up match
+Tour match
+Selector
+Selection panel
+Squad
+Playing eleven|playing xi
+Eleven
+Substitute fielder
+Concussion substitute
+Impact player
+Super sub
+Match referee
+Square leg umpire
+Bowler's end umpire
+Neutral umpire
+Umpire's call
+Soft signal
+On-field umpire
+TV umpire
+Review
+Referral
+Overturned
+Not out decision
+Trigger finger
+Finger of doom
+Raised finger
+Signal
+Four signal
+Six signal
+Leg before wicket
+Pitching in line
+Impact outside off
+Umpire's decision
+Ball tracking
+UltraEdge
+Real-time snicko
+Spidercam
+Stump camera|stump cam
+Stump microphone|stump mic
+Speed gun
+Zing bails|led stumps
+Light stumps
+Bat-pad
+Bat pad fielder
+Short square leg
+Leg gully
+Deep square leg
+Deep fine leg
+Deep backward point
+Deep cover
+Deep extra cover
+Deep point
+Long off fielder
+Straight hit
+Mid-wicket boundary
+Short fine leg
+Short third man
+Deep third
+Wide long on
+Cow shot
+Slog over
+Death overs
+Middle overs
+Powerplay overs
+Batting powerplay
+Fielding restrictions
+Circle|thirty yard circle|30 yard circle
+Inner ring
+Outer ring
+Field placement
+Field setting
+Attacking field
+Defensive field
+Umbrella field
+Leg trap
+Bodyline
+Leg theory
+Short-pitched bowling
+Bumper
+Chin music
+Throat ball
+Sandshoe crusher
+Toe crusher
+Perfect yorker
+Wide yorker
+Block hole
+Slot ball
+In the slot
+Length
+Back of a length
+Short of a length
+Over-pitched
+Half-tracker
+Long hop
+Rank long hop
+Floater
+Drifter
+Teesra
+Wrong'un
+Bosie
+Left arm wrist spin
+Left arm orthodox
+Slow left armer
+Leg spinner
+Off spinner
+Finger spinner
+Wrist spinner
+Mystery spinner
+Mystery ball
+Mystery spin
+Seam bowling
+Swing bowling
+Seam position
+Wobble seam
+Cross seam
+Cutter
+Leg cutter
+Off cutter
+Slower bouncer
+Back of the hand slower ball
+Knuckle ball
+Split finger
+Inswinger
+Outswinger
+Away swinger
+Banana swing
+Late swing
+Conventional swing
+Contrast swing
+Ball tampering
+Shine
+Shiny side
+Rough side
+Saliva ban
+Lacquer
+Polish the ball
+Ball change
+Second new ball
+80 overs
+Run-up mark
+Bowling mark
+Delivery stride
+Front foot no ball
+Back foot no ball
+Overstepping
+Chucking|throwing
+Bent arm
+15 degree rule
+Illegal action
+Bowling crease line
+Wicket-to-wicket
+Stock ball
+Variations
+Bowling spell
+Opening spell
+First change
+Second change
+Part-time bowler
+Part-timer
+Death bowler
+New ball bowler
+Strike bowler
+Workhorse
+Stock bowler
+Bowling figures
+Five-for|fifer
+Four-for
+Ten wicket match
+Ten-for
+Best bowling figures
+Hat-trick ball
+Double hat trick
+Maiden over
+Wicket maiden
+Dot ball percentage
+Runs conceded
+Economy
+Bowling strike rate
+Average
+Career best
+Duck egg
+Pair of spectacles
+Bunny rabbit
+Ferret
+Rabbit|tailender
+Number eleven
+Number three
+Number four
+Opening batsman
+Opening pair
+Opening partnership
+Top order
+Lower order
+Tail
+Nightwatch
+Anchor
+Finisher
+Accumulator
+Stonewaller
+Blocker
+Hitter
+Big hitter
+Slogger
+Power hitter
+Wicketkeeper batsman|keeper batsman
+Batter
+Batswoman
+Striker
+Non-striker
+Non striker's end
+Striker's end
+Backing up
+Backing up too far
+Run between the wickets
+Quick single
+Single
+Two
+Three
+Five penalty runs|penalty runs
+All run four
+Short run
+One short
+Calling
+Yes no wait
+Mix-up
+Run out chance
+Run out by a mile
+Diving
+Slide
+Sliding stop
+Boundary catch
+Relay catch
+Juggling catch
+Diving catch
+Reflex catch
+Screamer
+Dolly
+Skied catch
+Spoon
+Edge to slip
+Feather edge
+Thick edge
+Faint edge
+Bottom edge
+Leading edge
+Bat-pad catch
+Catches win matches
+Butterfingers
+Grassed
+Put down
+Shell
+Stumping
+Lightning stumping
+Back-foot stumping
+Byes conceded
+Keeper's gloves
+Inner gloves
+Leg guards
+Arm guard
+Chest guard
+Helmet grille
+Neck guard
+Stem guard
+Abdominal guard
+Inner thigh pad
+Batting pads
+Wicketkeeping pads
+Grip
+Bat grip
+Bat handle
+Bat blade
+Toe of the bat
+Sweet spot
+Middle of the bat
+Spine of the bat
+Edges of the bat
+Knocking in
+Linseed oil
+English willow
+Kashmir willow
+Grains
+Bat sticker
+Bat maker
+Gray-Nicolls|gray nicolls
+Gunn and Moore|gm
+Kookaburra
+Slazenger
+SG
+MRF
+SS bat
+Mongoose bat
+Cricket shoes
+Whites
+Coloured clothing|pyjama cricket
+Long-sleeved shirt
+Cricket jumper
+Sleeveless sweater
+Floppy hat
+Zinc cream
+Pitch report
+Pitch inspection
+Groundstaff
+Covers
+Rain covers
+Super sopper
+Heavy roller
+Light roller
+Rolled
+Cracks on the pitch
+Dust bowl
+Bunsen burner|bunsen
+Green top|greentop
+Flat track
+Road
+Featherbed
+Minefield
+Turner
+Rank turner
+Seaming pitch
+Bouncy pitch
+Slow pitch
+Low bounce
+Variable bounce
+Uneven bounce
+Footmarks
+Rough
+Bowler's footmarks
+Pitch map
+Wagon wheel
+Beehive
+Manhattan
+Worm
+Worm graph
+Run rate graph
+Required run rate
+Asking rate
+Par score
+Target score
+DLS|duckworth lewis stern
+VJD method
+Reduced overs
+Rain-affected match
+No result
+Abandoned
+Washout
+Called off
+Bad light stopped play
+Play suspended
+Lunch break
+Tea break
+Drinks
+Close of play
+Day one
+Fifth day
+Day five
+Five-day match
+Four-day match
+Three-day match
+Timeless test
+Tied test
+Super over tie
+Boundary count
+Bowl-out
+Toss winner
+Choose to bat
+Elect to bowl
+Inserted
+Put in to bat
+Batting first
+Batting second
+Chasing
+Defending
+Setting a total
+Total
+Score
+Innings total
+All out
+Bowled out
+Collapse
+Batting collapse
+Recovery
+Rearguard
+Rearguard action
+Last wicket stand
+Tenth wicket partnership
+Record partnership
+Century partnership
+Fifty partnership
+Milestone
+Nervous nineties
+Raise the bat
+Helmet off
+Send off
+Mental disintegration
+Banter
+Chirp
+Chirping
+Spirit of cricket
+Laws of cricket
+Law 42
+Unfair play
+Code of conduct
+Demerit point
+Match fixing
+Spot fixing
+Underarm bowling
+Underarm incident
+Grubber
+Beamer ball
+Cricket field
+Cricket ground
+Cricket pitch
+Cricket square
+Square
+Strip
+Track
+Deck
+Twenty-two yards
+22 yards
+Chain
+Stumps and bails
+Middle and leg
+Guard
+Taking guard
+Leg stump guard
+Middle stump guard
+Centre guard
+Bat tap
+Stance
+Backlift
+Trigger movement
+Head still
+High elbow
+Front elbow
+Footwork
+Dancing down the track
+Charging
+Using the feet
+Down the wicket
+Skip down the pitch
+Shuffle
+Back and across
+Front foot drive
+Back foot punch
+Back foot drive
+Lofted drive
+Inside out
+Inside-out shot
+Paddle sweep
+Paddle scoop
+Dilscoop
+Ramp
+Uppercut
+Pull
+Hook
+Swivel pull
+Glance shot
+Leg glance
+Clip
+Clip off the pads
+Nudge
+Nurdle
+Dab
+Steer
+Late cut shot
+Chop
+Chop on
+Played on
+Dragged on
+Gate
+Through the gate
+Bowled through the gate
+Leg before
+Plumb
+Plumb lbw
+Hit outside the line
+Pad up
+Padding up
+Shouldering arms
+Leave alone
+Good leave
+Fishing outside off
+Chasing a wide one
+Swing and a miss
+Beaten
+Beaten outside off
+Beaten all ends up
+Shooter
+Grubber delivery
+Kick
+Lift
+Steep bounce
+Carry
+Carry through to the keeper
+Keeper standing up
+Standing back
+Wicketkeeper's gloves
+Keeper's helmet
+Bye four
+Four byes
+Four leg byes
+Wide signal
+Wide down leg
+Leg side wide
+Wide outside off
+Free hit ball
+Over rate
+Slow over rate
+Overs remaining
+Last over
+Final over
+Last ball
+Last ball finish
+Off the last ball
+Minnows
+Associate nation
+Full member
+Test nation
+Test status
+Associate member

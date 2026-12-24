@@ -42,3 +42,274 @@ Kumamon
 Rilakkuma
 Bart the Bear
 Humphrey
+
+[add]
+# Films, TV and books
+Mei Mei
+Lei Lei
+Grandma Panda
+Grizz|grizzly from we bare bears
+Tug
+Kit Cloudkicker
+Rebecca Cunningham
+Molly Cunningham
+Mama Bear
+Papa Bear|daddy bear
+Honey Bear
+Aunt Lucy
+Uncle Pastuzo
+Mother Bear
+Father Bear
+Ojo
+Brown Bear Brown Bear
+Ernest
+Gruffi Gummi|gruffi
+Zummi Gummi|zummi
+Grammi Gummi|grammi
+Sunni Gummi|sunni
+Tummi Gummi|tummi
+Cubbi Gummi|cubbi
+Gusto Gummi|gusto
+Hair Bear
+Square Bear
+Bubi Bear
+Paw Rugg
+Maw Rugg
+Floral Rugg
+Shag Rugg
+Junyer Bear
+Liver Lips McGrowl
+Teddi Barra
+Wendell
+Gomer
+Beary Barrington
+Queen Elinor
+Youk
+Kaar
+Teddy from AI|supertoy teddy
+Nightmare Freddy
+Phantom Freddy
+Glamrock Freddy
+Funtime Freddy
+Rockstar Freddy
+Shadow Freddy
+Helpy
+Freddles
+Teddie
+Ursa
+Bruce
+Cuddle Team Leader
+Bobby BearHug
+The Bear and the Hare
+Big Ted
+Little Ted
+Teddy Edward
+Fuzzy Wuzzy
+The Bear That Wasnt|the bear that wasn t
+Bear Snores On
+Shardik
+Special Agent Oso|oso
+Korilakkuma
+Chairoikoguma
+Tiny Chum
+Bearbrick|be rbrick
+Bartholomew Bear
+Steiff bear|steiff teddy
+Kuma Kuma Kuma Bear
+Kumajiro
+Panda-kun
+Kumagoro
+Pandaman
+Bepo
+Kubfu
+Urshifu
+Staley Da Bear
+Clark the Cub
+Monty
+Bruno
+Bruiser the Bear
+Koslov
+Sonya
+Vincent
+Curly Bear
+Radar
+Billy Bob
+Dropout Bear
+Brown from Line Friends|line brown
+Haribo Goldbear|goldbear
+Bundy Bear|bundaberg bear
+Peppy the Polar Bear
+George the Hofmeister Bear|hofmeister bear
+Russian Bear
+Berlin Bear|berliner bar
+Bern bear
+El Oso y el Madroño|bear and strawberry tree|el oso y el madrono
+Arcas
+Bear Mother
+Jambavan|jambavantha
+Bodvar Bjarki
+Otso
+Kim-un Kamuy
+# Care Bears
+Cheer Bear
+Champ Bear
+Harmony Bear
+Secret Bear
+Grams Bear
+Baby Hugs Bear
+Baby Tugs Bear
+True Heart Bear
+America Cares Bear
+Thanks-A-Lot Bear
+Wonderheart Bear
+Surprise Bear
+Daydream Bear
+Do-Your-Best Bear
+Laugh-a-Lot Bear
+Take Care Bear
+Always There Bear
+# Animal Crossing bears
+Beardo
+Charlise
+Chow
+Curt
+Groucho
+Ike
+Klaus
+Nate
+Paula
+Tutu
+Ursala
+Barold
+Bluebear
+Cheri
+Chester
+Kody
+Pekoe
+Poncho
+Pudge
+Stitches
+Tammy
+Vladimir
+Olive
+Maple
+Murphy
+Judy
+June
+Pinky
+# Toys
+Princess the Beanie Baby bear|princess diana bear
+Peace Bear
+Garcia the Bear
+Valentino the Bear
+Erin the Bear
+Libearty
+Britannia Bear
+Boyds Bears
+Vermont Teddy Bear
+Snuffles
+Forever Friends bear
+# Real bears
+Grizzly 610|bear 610
+Chunk|bear 32
+Grazer|bear 128
+Holly|bear 435
+Walker|bear 151
+Beadnose|bear 409
+JJ4|gaia
+Old Ephraim
+Old Mose
+Old Two Toes
+Monarch
+Brutus
+Victor the wrestling bear
+Goldie Bear
+Little Smokey
+# Pandas
+Mei Lan
+Tian Tian
+Yang Guang
+Xiao Liwu
+Gao Gao
+Bai Yun
+Mei Lun
+Mei Huan
+Xi Lun
+Ya Lun
+Xin Xin
+Shuan Shuan
+Hsing-Hsing|hsing hsing
+Kang Kang
+Lan Lan
+Huan Huan
+Yuan Meng
+Qing Bao
+Bao Li
+Xiao Ya
+Yun Chuan
+Xin Bao
+Ru Yi
+Xiao Xiao
+Pan Pan
+Hua Hua
+Le Bao
+Rui Bao
+Hui Bao
+Tian Bao
+Hao Hao
+Xing Hui
+Jiao Qing
+Meng Meng
+Pit and Paule
+Wu Wen
+Xing Ya
+Fan Xing
+Long Hui
+Fu Long
+Fu Hu
+Kai Kai
+Wang Wang
+Funi
+Er Shun
+Da Mao
+Jia Panpan
+Jia Yueyue
+Shi Shi
+Mei Sheng
+Zhen Zhen
+Xi Lan
+Chia Chia
+Ching Ching
+Ming
+# Polar bears
+Kali
+Hudson
+Nanuq
+Ganuk
+Coldilocks
+Anana
+# More from games, cartoons and books
+Teddy
+Fredbear
+Nightmare Fredbear
+Lefty
+Bentley Bear
+Boggy
+Tooty
+Mr. Grizz|mr grizz
+Ma Bear
+Henry Bear
+Umka
+Vinni-Pukh|vinni pukh
+Amy the Teddy
+Lulu the Teddy
+Morgan the Teddy
+Baby Fozzie
+Emily Bear
+Boof
+Medved
+Elisha's bears|elishas bears
+Exit pursued by a bear
+Bear 71
+The Boss|bear 122
+Scarface|grizzly 211

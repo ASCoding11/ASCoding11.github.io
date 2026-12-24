@@ -1303,6 +1303,81 @@ Glasschord
 Crystallophone
 Adiaphone
 
+Assotor
+Alto pan
+Electric accordion|v accordion
+Eurorack|eurorack synthesizer
+Ocean harp
+Bell lyre|lyra glockenspiel
+Baritone banjo
+Bazantar
+Bendir drum
+Bonang gamelan
+Bell chimes
+Bamboo panpipes
+Bamboo marimba
+Bamboo angklung
+Bamboo tube zither
+Bowed vibraphone
+Brass bell
+Brass gong
+Bianzhong bells
+Bulbul
+Electric autoharp
+Electric xylophone
+Electric marimba
+Electric vibraphone
+Electric bass guitar
+Electronic piano
+Electronic xylophone
+Electronic wind instrument
+Ewe drums
+Ingungu
+Idakka
+Orchestral bells
+Orchestral chimes
+Orchestral harp
+Ottoman ney
+Upright bass
+Udu drum
+Ugandan harp
+Aluminum xylophone
+African harp
+African thumb piano
+African flute
+Arabic drum
+Arabic flute
+Australian didgeridoo
+Endara
+Agwara
+Amakondere
+Akogo
+Alto saxhorn
+Alto trumpet
+OP-Z|op z
+Bass Station|novation bass station
+Bass mandolin
+Iningiri
+Ubo|ubo aka
+Opi
+Electric guzheng
+Electric koto
+Electric zither
+Electronic tanpura
+Electronic tabla
+Bamboo ocarina
+Akonting banjo
+Banjo cello
+Adenkum
+Atingting kon
+Atecocolli
+Ohangla
+Umqangala
+Basse de violon
+Bamboo shaker
+Alto steel drum
+Bass steel drum
+Electric tabla
 [drop]
 # Words for kinds of instrument, gear, sounds and stray things the data picked up: not an instrument.
 phonograph

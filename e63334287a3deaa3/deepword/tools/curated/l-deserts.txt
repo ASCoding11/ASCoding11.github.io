@@ -85,6 +85,22 @@ dasht e lut
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
+Eastern Desert
+Sevier Desert
+Great Divide Basin
+Taru Desert
+La Joya Desert|pampa de la joya
+Hobq Desert
+Cold desert
+Hot desert
+Coastal desert
+Rain shadow desert
+Semi-arid desert|semi desert
+Sand sea|erg
+Hamada
+Gibber plain|stony desert
+Salt desert
+Bisti Badlands|bisti de na zin wilderness
 Great Indian Desert
 Great Karoo
 Little Karoo

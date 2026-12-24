@@ -34,3 +34,132 @@ Lobos BUAP
 Dorados de Sinaloa
 Leones Negros
 Saprissa
+
+[add]
+Perez Zeledon|municipal perez zeledon|ad municipal perez zeledon
+Santos de Guapiles
+Puntarenas FC
+Sporting San Jose|sporting fc
+Municipal Grecia|grecia
+AD Guanacasteca|guanacasteca
+Municipal Liberia|liberia
+AD San Carlos|san carlos
+Limon FC|limon
+AD Jicaral|jicaral
+Belen FC|belen
+Universidad de Costa Rica
+AD Carmelita|carmelita
+Uruguay de Coronado
+AD Ramonense|ramonense
+Brujas FC
+Barrio Mexico
+AD Desamparados
+Municipal Turrialba
+Cobán Imperial|coban imperial|coban
+Deportivo Malacateco|malacateco
+Deportivo Mixco|mixco
+Deportivo Guastatoya|guastatoya
+Achuapa
+Deportivo Zacapa|zacapa
+Deportivo Marquense|marquense
+Deportivo Siquinala|siquinala
+CSD Suchitepequez|suchitepequez
+Deportivo Iztapa|iztapa
+Deportivo Sanarate|sanarate
+Deportivo Petapa|petapa
+Universidad SC|universidad san carlos
+Aurora FC
+Deportivo Xinabajul|xinabajul
+Deportivo Jalapa
+Juventud Pinulteca
+Deportivo Mictlan|mictlan
+Sacachispas
+Deportivo Coatepeque|coatepeque
+CDS Vida|vida
+Platense
+CD Victoria|victoria
+Real Sociedad de Tocoa|real sociedad tocoa
+Honduras Progreso
+Lobos UPNFM|upnfm
+Juticalpa FC|juticalpa
+Genesis FC
+Olancho FC
+UNAH|universidad nacional autonoma de honduras
+Parrillas One
+Social Sula
+Atletico Choloma
+CD Savio
+Isidro Metapan|metapan
+Luis Angel Firpo|firpo
+Santa Tecla FC|santa tecla
+Municipal Limeno|limeno
+Once Deportivo
+CD Jocoro|jocoro
+AD Chalatenango|chalatenango
+Atletico Marte
+CD Dragon|dragon
+Juventud Independiente
+CD Sonsonate|sonsonate
+CD Pasaquina|pasaquina
+CD Universidad de El Salvador|ues
+Audaz
+Fuerte San Francisco
+Inter FA
+Walter Ferretti
+Juventus Managua
+Real Madriz
+Chinandega FC
+Deportivo Ocotal|ocotal
+UNAN Managua
+Deportivo Las Sabanas|las sabanas
+America Managua
+HYH Export Sebaco
+ART Municipal Jalapa|municipal jalapa
+Matagalpa FC
+CAI|club atletico independiente|cai la chorrera
+Alianza FC Panama
+Sporting San Miguelito
+Costa del Este FC|costa del este
+CD Universitario
+Herrera FC
+Veraguas United
+Chorrillo FC
+Atletico Chiriqui
+Potros del Este
+Santa Gema FC
+Verdes FC
+Belmopan Bandits
+Police United
+Altitude FC
+Wagiya FC
+Belize Defence Force FC|bdf fc
+San Pedro Pirates
+Placencia Assassins
+Juventus Belize
+San Felipe Barcelona
+Estudiantes Tecos|tecos|tecos uag
+Zacatepec|club atletico zacatepec
+Club Marte|marte
+Club Asturias|asturias
+Moctezuma de Orizaba
+Atletico Espanol
+Atletico Potosino
+Cobras de Ciudad Juarez|cobras
+Angeles de Puebla
+Petroleros de Salamanca
+Real Sociedad de Zacatecas
+Potros UAEM
+Altamira FC
+Atletico Reynosa
+Gavilanes de Matamoros
+Cafetaleros de Chiapas|cafetaleros de tapachula
+Sporting Canamy
+Inter Playa del Carmen
+Coyotes de Tlaxcala
+Tigrillos
+Real San Luis
+Pachuca Juniors
+Atletico Ensenada
+tijuana|xolos|xolos de tijuana|club tijuana
+celaya|toros de celaya|club celaya
+queretaro|gallos blancos

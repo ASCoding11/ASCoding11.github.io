@@ -55,3 +55,600 @@ Nose sucker
 Memory book
 Sippy cup
 Bath thermometer
+
+[add]
+# ---- clothes
+Bodysuit
+Baby leggings
+Baby pants
+Baby shorts
+Baby overalls
+Overalls
+Dungarees
+Baby skirt
+Baby cardigan
+Baby hoodie
+Baby fleece
+Baby vest
+Baby coat
+Rain jacket
+Baby raincoat
+Bunting suit
+Baby gloves
+Scratch mittens
+Baby beanie
+Knit hat
+Bonnet
+Baby bow
+Hair bows
+Baby headband
+Baby tights
+Baby slippers
+Soft sole shoes
+Crib shoes
+First walking shoes
+Baby sneakers
+Baby sandals
+Baby boots
+Rain boots
+Matching outfits
+Mommy and me outfit
+Going home outfit
+Coming home outfit
+Newborn outfit
+Preemie clothes
+Gender neutral clothes
+Baby tuxedo
+Baby suit
+Baby bow tie
+Christening outfit
+Baptism outfit
+Dedication outfit
+Easter outfit
+Holiday outfit
+Bodysuit set
+Clothing bundle
+Hand-me-downs|hand me downs
+Kimono top
+Gowns
+Sleep gown
+Baby nightgown
+Zip-up sleeper
+Wearable blanket
+Swaddle wrap
+Swaddle sack
+Muslin blanket|muslin swaddle
+Receiving blanket
+Fleece blanket
+Crochet blanket
+Knitted blanket
+Minky blanket
+Weighted blanket
+Security blanket
+Car seat poncho
+Teething necklace
+Amber necklace
+Baby bracelet
+Baby earrings
+Locket
+Charm bracelet
+Birthstone
+# ---- gear
+Pack n Play|pack and play
+Travel crib
+Co-sleeper
+Bedside sleeper
+Moses basket
+Baby nest
+Baby lounger
+Boppy|boppy pillow
+Baby swing
+Baby rocker
+Rocker
+Glider
+Ottoman
+Activity center
+Exersaucer
+Jumperoo
+Doorway jumper
+Activity gym|play gym
+Baby gym
+Floor seat
+Bumbo|bumbo seat
+Sit me up seat
+Infant car seat
+Convertible car seat
+Car seat base
+Car seat mirror
+Car seat head support
+Sunshade for the car
+Seat protector
+Kick mats
+Travel system
+Jogging stroller
+Umbrella stroller
+Double stroller
+Stroller hooks
+Cup holder
+Stroller bag
+Rain cover
+Bassinet stroller
+Pram
+Buggy
+Baby wrap
+Soft carrier
+Structured carrier
+Hip seat
+Baby backpack carrier
+Hiking carrier
+Diaper backpack
+Changing clutch
+Portable changing pad
+Changing pad cover
+Diaper pail
+Diaper pail refills
+Wipe warmer
+Wipes dispenser
+Cloth diapers
+Diaper covers
+Diaper inserts
+Reusable wipes
+Wet bag
+Diaper rash cream
+Baby powder alternative
+Nursing pads
+Nursing tank
+Nursing cover-up
+Manual pump
+Haakaa|silicone pump
+Anti-colic bottles
+Glass bottles
+Bottle bag
+Insulated bottle bag
+Formula pitcher
+Formula mixer
+Formula container
+Bottle prep machine
+Baby Brezza
+Sterilizer bags
+Drying rack
+Bottle cleaning brush
+Baby dish soap
+Baby detergent
+Burp pads
+Spit up cloths
+Teething toys
+Teething ring
+Teething biscuits
+Teether toy
+Pacifier case
+Pacifier holder clip
+WubbaNub|wubbanub
+Soothie pacifier
+Nasal aspirator
+NoseFrida|nosefrida
+Saline drops
+Baby nail trimmer
+Grooming kit
+Health kit
+Baby first aid kit
+Medicine dispenser
+Medicine syringe
+Ear thermometer
+Forehead thermometer
+Humidifier for baby
+Air purifier
+Sound soother
+Night light projector
+Video monitor
+Movement monitor
+Smart sock|owlet
+Room thermometer
+Blackout shades
+Crib mobile
+Crib sheet set
+Fitted sheet
+Waterproof mattress cover
+Crib skirt
+Canopy
+Crib rail cover
+Bedding set
+Nursery rug
+Nursery lamp
+Nursery glider
+Nursery storage
+Closet dividers
+Baby hangers set
+Shelves
+Dresser topper
+Diaper organizer
+Toy storage
+Bins
+Baskets
+Clothes rack
+Hamper
+Baby proofing kit|babyproofing kit
+Safety gate
+Door stoppers
+Drawer locks
+Toilet lock
+Furniture straps
+Stove knob covers
+Edge guards
+Bath tub
+Infant tub
+Bath support
+Bath ring
+Bath toys
+Rinse cup
+Bath mitt
+Baby washcloth set
+Baby soap
+Baby wash
+Baby body wash
+Baby bubble bath
+Baby cream
+Baby balm
+Baby lotion
+Massage oil
+Baby hairbrush set
+Baby comb
+Cradle cap brush
+Bath robe
+Hooded bath towel
+Baby slippers socks
+Sock ons
+# ---- feeding and food
+Bibs set
+Silicone bibs
+Smock bib
+Baby utensils
+Baby forks
+Baby spoons set
+Suction bowl
+Suction plate
+Divided plate
+Snack catcher
+Straw cup
+Transition cup
+Training cup
+Feeding set
+Baby blender
+Food processor
+Ice cube trays
+Food storage containers
+Pouches
+Reusable pouches
+Baby food jars
+Baby cereal
+Oatmeal
+Puffs
+Yogurt melts
+Teething wafers
+Freezer bags
+Lunch box
+Bottle labels
+# ---- toys and books
+Soft toys
+Plush toy
+Stuffed animal
+Stuffed bunny
+Stuffed bear
+Stuffed lamb
+Stuffed puppy
+Stuffed monkey
+Jellycat
+Comfort toy
+Security toy
+Taggie blanket
+Sensory toys
+Sensory balls
+Activity cube
+Activity board
+Busy board
+Pull toy
+Wooden toys
+Wooden blocks
+Building blocks
+Stacking rings
+Nesting cups
+Rings
+Bath squirters
+Baby mirror
+Floor mirror
+Musical mobile
+Light-up toy
+Rainstick
+Maracas
+Xylophone
+Drum
+Baby keyboard
+Musical instruments
+Teddy
+Doll for baby
+Baby doll
+Puppet
+Finger puppets
+Hand puppet
+Lamaze toy
+Fisher-Price
+Melissa & Doug|melissa and doug
+Vtech
+Tummy time pillow
+Ball pit
+Play tent
+Play yard
+Baby walker
+Push walker
+Ride-on
+Rocking toy
+Cloth book
+Bath book
+Touch and feel book
+Lift the flap book
+Picture book
+Storybook
+Bedtime story book
+Nursery rhyme book
+Dr. Seuss book|dr seuss
+Oh the Places You'll Go
+Guess How Much I Love You
+Love You Forever
+Where the Wild Things Are
+Brown Bear Brown Bear
+Pat the Bunny
+The Giving Tree
+Chicka Chicka Boom Boom
+Llama Llama Red Pajama
+On the Night You Were Born
+I Love You to the Moon and Back
+The Snowy Day
+Corduroy
+Curious George
+Winnie the Pooh
+Peter Rabbit
+Paddington
+The Kissing Hand
+Little Blue Truck
+Pete the Cat
+Elmo
+Disney book
+Book with a note inside
+Book collection
+Library starter
+Bookshelf for nursery
+# ---- keepsakes and personal
+Handprint kit
+Clay handprint
+Ink-free print kit
+Hospital bracelet holder
+Keepsake box set
+Time capsule
+Letter to the baby
+Card with advice
+Advice cards
+Wishes jar
+Baby predictions card
+Shadow box
+Birth announcement
+Birth print
+Birth stats sign
+Monogram
+Name blanket
+Name necklace
+Name banner
+Embroidered blanket
+Custom onesie
+Personalized onesie
+Personalized pillow
+Personalized towel
+Photo book
+Picture frame
+Ultrasound frame
+Bump photo
+Family tree
+Heirloom
+Grandma's quilt
+Silver rattle
+Baby cup
+Engraved spoon
+Savings bond certificate
+College fund
+529 plan
+Cash in a card
+Check|cheque
+Gift certificate
+Store gift card
+Target gift card
+Amazon gift card
+Registry gift
+Item off the registry
+Group gift
+# ---- for mom and dad
+Mom gift
+Gift for mom
+Gift for dad
+Pajamas for mom
+Nursing robe
+Comfy socks
+Snacks for mom
+Lactation cookies
+Water bottle for mom
+Tumbler
+Coffee mug
+Mom mug
+New dad gift
+Dad shirt
+Daddy shirt
+Dad book
+Bottle of wine for later
+Sparkling cider
+Meal delivery
+Frozen meals
+Meal train
+Food delivery gift card
+Grocery gift card
+Cleaning service
+Diaper service
+Laundry service
+Gas gift card
+Movie tickets
+Date night
+Free babysitting
+Offer to help
+Sleep mask
+Pillow for mom
+Heating pad
+Peri bottle
+Postpartum pads
+Ice packs
+Witch hazel
+Sitz bath
+Tea for mom
+Herbal tea
+Bath salts
+Lotion set
+Candle set
+Pampering kit
+Self care basket
+Nail polish
+Manicure
+Hair ties
+Scrunchies
+Dry shampoo
+Hand cream
+Lip balm
+Book for mom
+Magazine
+Journal
+Planner
+# ---- party things
+Shower games
+Prize basket
+Raffle prizes
+Diaper raffle
+Baby bingo
+Guessing game
+Baby photo game
+Name the baby game
+Gift opening list
+Thank you list
+Decorations
+Balloon arch
+Balloon garland
+Backdrop
+Photo booth
+Photo props
+Sash
+Mommy to be sash
+Corsage
+Crown
+Tiara
+Cake topper
+Cake pops
+Cookies decorated|decorated cookies
+Sugar cookies
+Macarons
+Petit fours
+Cake slices
+Sheet cake
+Tiered cake
+Mini cakes
+Donuts
+Donut wall
+Brownies
+Pie
+Mints
+Candy bar
+Chocolate bar
+Candy buffet
+Popcorn
+Pretzels
+Nuts
+Charcuterie board
+Cheese board
+Finger food
+Sliders
+Tea sandwiches
+Cucumber sandwiches
+Mini quiche
+Meatballs
+Chicken salad
+Pasta salad
+Fruit salad
+Salad
+Deviled eggs
+Pigs in a blanket
+Pinwheels
+Tacos
+Pizza
+Lasagna
+Dessert
+Ice cream
+Sherbet punch
+Iced tea
+Tea
+Hot cocoa
+Mocktails
+Sparkling water
+Soda
+Pitcher
+Drink dispenser
+Ice bucket
+Cooler
+Serving trays
+Serving spoons
+Bowls
+Plates
+Plastic cups
+Utensils
+Table decorations
+Table runner
+Chair covers
+Name tags
+Place cards
+Favor bags
+Candles as favors
+Seed packets
+Mini succulents
+Cookies as favors
+Bubbles
+Signs
+Welcome sign
+Chalkboard sign
+Tape
+Scissors
+Markers
+Gift receipt
+Gift wrap
+Gift box
+Card box
+Mailbox
+Present
+Surprise
+Smile
+Good wishes
+Prayer
+Blessings
+Hugs
+Camera film
+Polaroid camera
+Selfie stick
+Speaker
+Music
+Playlist
+Folding chairs
+Tables
+Tent
+Fan
+Heater
+Umbrella
+Sunscreen
+Bug spray
+Extra seating
+Partner
+Friends
+Family
+Grandma
+Kids
+Plus one

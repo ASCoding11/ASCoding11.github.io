@@ -45,3 +45,680 @@ treadmill
 parking sensor
 Operation
 hospital IV machine
+
+[add]
+Pulse oximeter
+Infusion pump
+Dialysis machine
+Defibrillator
+Patient monitor
+Fetal monitor
+Insulin pump
+Glucose meter
+Pacemaker programmer
+Holter monitor
+Apnea monitor
+Nebulizer
+Feeding pump
+Medical alert button
+Pill reminder
+Pill dispenser
+Digital thermometer
+Ear thermometer
+Forehead thermometer
+Fitness tracker
+Fitbit
+Apple Watch
+Pedometer
+Heart rate chest strap
+Bike computer
+GPS watch
+Running watch
+Dive computer
+Avalanche beacon
+Personal locator beacon
+Emergency beacon
+Black box
+Flight data recorder
+Transponder
+Air traffic radar
+Altimeter
+Stall warning
+Autopilot disconnect
+Seat belt sign
+Flight attendant call button
+Airplane cabin chime
+Airport body scanner
+Baggage scanner
+Barcode scanner
+Price scanner
+Grocery scanner
+Supermarket checkout
+Credit card machine
+Chip reader
+Contactless payment terminal
+Point of sale terminal
+Ticket machine
+Ticket gate
+Fare gate
+Bus stop sign
+Transit card reader
+Ski lift gate
+Stadium ticket scanner
+Event ticket scanner
+Museum door alarm
+Store security tag gate
+Anti-theft gate
+Shoplifting alarm
+Door chime
+Store door sensor
+Motion sensor
+Motion detector
+Keypad
+Door keypad
+Alarm keypad
+Smart lock
+Key fob
+Keycard lock
+Hotel key card
+Electronic safe
+Gun safe
+Lockbox
+Panic button
+Fire alarm panel
+Heat detector
+Gas detector
+Radon detector
+Water leak sensor
+Flood alarm
+Freezer alarm
+Fridge door alarm
+Wine fridge
+Chest freezer
+Ice cream maker
+Bread maker
+Food processor
+Stand mixer
+Juicer
+Espresso machine
+Keurig
+Pod coffee machine
+Coffee grinder
+Milk frother
+Sous vide cooker
+Pressure cooker
+Multicooker
+Induction cooktop
+Electric stove
+Range hood
+Convection oven
+Steam oven
+Combi oven
+Warming drawer
+Meat thermometer
+Candy thermometer
+Egg timer
+Digital timer
+Countdown timer
+Interval timer
+Pomodoro timer
+Sports timer
+Chess clock
+Game clock
+Shot clock
+Scoreboard
+Buzzer
+Quiz buzzer
+Game show buzzer
+Answer buzzer
+Starting pistol beep
+Lap counter
+Race timer
+Timing chip mat
+Beep test
+Bleep test
+Metronome
+Tuner
+Digital piano
+Keyboard synthesizer
+Drum machine
+Synthesizer
+Theremin
+Chiptune
+8-bit video game
+Nintendo DS
+Nintendo Switch
+PlayStation
+Xbox
+Atari
+Handheld LCD game
+Electronic Battleship
+Electronic toy
+Talking toy
+Toy phone
+Toy cash register
+Toy car
+Remote control car
+Drone
+Robot vacuum
+Robot lawn mower
+Pool robot
+Smart speaker
+Alexa
+Google Home
+Smart thermostat
+Smart plug
+Smart doorbell
+Ring doorbell
+Video doorbell
+Security camera
+Baby monitor camera
+Pet camera
+Pet feeder
+Automatic pet feeder
+Bark collar
+Training collar
+Pet microchip scanner
+Electric fence
+Invisible fence collar
+Electric toothbrush timer
+Electric shaver
+Hair dryer
+Curling iron
+Clothes iron
+Steam iron
+Sewing machine
+Embroidery machine
+3D printer
+Laser printer
+Inkjet printer
+Label maker
+Receipt printer
+Shredder
+Laminator
+Projector
+Smartboard
+Desktop computer
+Computer tower
+Server
+UPS battery backup
+Battery charger
+Phone charger
+Power bank
+Wireless charger
+Router
+Wi-Fi router
+Hard drive
+Motherboard
+POST beep
+BIOS
+Mouse
+Mainframe
+Cell phone
+Flip phone
+BlackBerry
+Smartphone
+Cordless phone
+Phone booth
+Pay phone
+Fax
+Two-way radio
+CB radio
+Ham radio
+Police radio
+Scanner radio
+Emergency weather radio
+Weather alert
+Amber alert
+Emergency alert
+Tornado warning
+Tsunami warning siren
+Clock radio
+Digital clock
+Digital watch
+Casio watch
+Calculator watch
+Wristwatch alarm
+Hourly chime watch
+Sports watch
+Diving watch
+Smart ring
+Car horn
+Car reverse sensor
+Backup camera
+Reversing alarm
+Seat belt reminder
+Headlight reminder
+Key in ignition warning
+Door ajar warning
+Low fuel warning
+Blind spot monitor
+Collision warning
+Tire pressure warning
+Speed camera detector
+Radar detector
+Dashcam
+Car GPS
+Sat nav
+TomTom
+Electric car
+Tesla
+Hybrid car
+Delivery van
+Box truck
+Dump truck
+Cement mixer
+Excavator
+Backhoe
+Front loader
+Skid steer
+Telehandler
+Cherry picker
+Scissor lift
+Pallet jack
+Street sweeper
+Recycling truck
+Tow truck
+Fire engine
+Police car
+Airport tug
+Baggage cart
+Airport shuttle
+Tram
+Streetcar
+Light rail
+Monorail
+Train doors
+Train horn
+Level crossing
+Railroad crossing gate
+Bus doors
+Bus kneeling
+Wheelchair ramp
+Bus stop request button
+Stop request bell
+Elevator door
+Lift
+Elevator floor chime
+Stairlift
+Mobility scooter
+Electric wheelchair
+Hospital bed
+Hospital pager
+Nurse call light
+Bed alarm
+Fall alarm
+Medical pager
+Doctor's pager
+Beeper
+Restaurant pager
+Coaster pager
+Buzzer pager at a restaurant
+Drive-thru headset
+Drive-thru sensor
+Fryer
+Deep fryer
+Commercial dishwasher
+Oven timer
+Kitchen display
+Order ticket printer
+Cash drawer
+Coin counter
+Money counter
+Bill counter
+Coin machine
+Change machine
+Slot machine
+Pinball machine
+Claw machine
+Skee-ball
+Arcade cabinet
+Photo booth
+Ticket redemption machine
+Parking garage gate
+Parking ticket machine
+Parking pay station
+Car wash
+Air pump at a gas station
+Fuel dispenser
+Gate barrier
+Boom gate
+Security gate
+Gate intercom
+Buzzer door
+Apartment buzzer
+Entry phone
+Video intercom
+Doorphone
+Sonar on a boat
+Depth finder
+Echo sounder
+Boat GPS
+Chartplotter
+Ship radar
+Submarine sonar
+Ping
+Metal detector wand
+Stud finder
+Wire detector
+Multimeter
+Voltage tester
+Laser measure
+Laser level
+Rangefinder
+Golf rangefinder
+Moisture meter
+Smoke alarm low battery chirp
+Carbon monoxide alarm
+Kitchen smoke alarm
+Hush button
+Lab equipment
+Centrifuge
+Incubator
+Autoclave
+PCR machine
+Spectrometer
+Oscilloscope
+X-ray machine
+MRI machine
+CT scanner
+Ultrasound machine
+Dental x-ray
+Dentist's chair
+Dental drill
+Hearing test machine
+Eye test machine
+Blood pressure cuff
+Blood pressure monitor
+EEG
+EKG machine
+ECG
+Heart monitor in a movie
+Flatline
+Bomb timer
+Time bomb
+Detonator
+R2-D2
+Dalek
+K-9
+Robby the Robot
+Baymax
+Wall-E's friend EVE
+Road Runner cartoon
+Communicator
+Tricorder
+Star Trek communicator
+Pip-Boy
+Sputnik
+Space probe
+Mars rover
+Satellite signal
+Space station alarm
+Morse code key
+Telegraph
+Sonar ping
+Remote car starter
+Garage door opener
+Gate remote
+Air fryer timer
+Microwave popcorn button
+Toaster timer
+Waffle maker
+Panini press
+Electric grill
+Smart oven
+Smart fridge
+Bread toaster
+Electric blanket
+Heated mattress pad
+Fan
+Ceiling fan remote
+Tower fan
+Portable air conditioner
+Heat pump
+Boiler
+Water heater
+Furnace
+Sump pump alarm
+Well pump
+Water softener
+Pool alarm
+Hot tub
+Sauna timer
+Tanning bed
+Treadmill desk
+Exercise bike
+Peloton
+Rowing machine
+Elliptical
+Stair climber
+Smart scale
+Bathroom scale
+Body fat scale
+Baby scale
+Postal scale
+Luggage scale
+Price tag gun
+Self-service kiosk
+Airport check-in kiosk
+Bag drop machine
+Passport gate
+E-gate
+Movie ticket kiosk
+Library self checkout
+Book return machine
+Library security gate
+Locker
+Smart locker
+Amazon locker
+School bell
+Bell timer
+Lunch card reader
+Hall pass scanner
+Attendance scanner
+Clicker
+Classroom clicker
+Presentation clicker
+Laser pointer
+Timer on a test
+Electronic dictionary
+Graphing calculator
+TI-84
+Typewriter
+Electric typewriter
+Word processor
+Pager in the 90s
+Car phone
+Walkman
+Discman
+MP3 player
+iPod
+Portable CD player
+Boombox
+Stereo
+Hi-fi
+Soundbar
+Subwoofer
+Bluetooth speaker
+Bluetooth headphones
+Earbuds
+AirPods
+Wireless earbuds
+Hearing aid low battery
+Cochlear implant
+Smoke detector in the middle of the night
+Truck reversing
+Forklift reversing
+Golf buggy
+Airport buggy
+Ride-on mower
+Electric scooter
+Segway
+Hoverboard
+E-scooter
+Electric bike
+Bike lock alarm
+Motorcycle alarm
+Bicycle horn
+Electric horn
+Air horn
+Toy horn
+Car alarm remote
+Keyless entry
+Tamagotchi pet
+Digimon virtual pet
+Giga Pet
+Neopets toy
+Bop It Extreme
+Simon Says game
+Speak & Spell|speak and spell
+Speak & Math
+Leapfrog toy
+LeapPad
+VTech toy
+Toy walkie-talkie
+Toy laser gun
+Laser tag gun
+Nerf blaster with electronics
+Electronic dartboard
+Air hockey table
+Foosball scoreboard
+Bowling alley machine
+Batting cage machine
+Tennis ball machine
+Golf launch monitor
+Fish tank heater
+Aquarium controller
+Incubator for eggs
+Egg incubator
+Greenhouse controller
+Soil sensor
+Rain gauge
+Weather station
+Barometer
+Anemometer
+Seismograph
+Radiation detector
+Dosimeter
+Gas monitor
+Four-gas meter
+Breathalyzer
+Ignition interlock
+Speed gun
+Radar gun
+Body camera
+Police scanner
+Ankle monitor
+Tracking device
+GPS tracker
+Tile tracker
+AirTag
+Bluetooth tracker
+Key finder
+Remote finder
+Lost phone alarm
+Find My iPhone
+Wireless mouse low battery
+Laptop low battery
+Phone low battery
+Phone dial tone
+Busy signal
+Phone keypad
+Touch-tone phone
+Phone voicemail
+Voicemail beep
+Leave a message after the beep
+Recording device
+Tape recorder
+Dictaphone
+Voice recorder
+Camcorder
+Digital camera
+Camera self-timer
+Camera autofocus
+Polaroid camera
+Video camera
+GoPro
+Security alarm panel
+Exit door alarm
+Emergency exit alarm
+Push bar alarm
+Window alarm
+Glass break sensor
+Doorstop alarm
+Personal alarm
+Personal safety alarm
+Life alert
+Ski pass gate
+Gym check-in scanner
+Gym membership card reader
+Turnstile at a stadium
+Theme park ride
+Roller coaster restraint
+Bumper car
+Go-kart
+Ride control panel
+Crane game
+Lottery machine
+Lottery terminal
+Bingo machine
+Raffle machine
+Toll tag
+E-ZPass
+FasTrak
+Toll transponder
+Parking sensor in a garage
+Parking spot sensor
+Bus validator
+Oyster card reader
+Metro card reader
+Octopus card reader
+Train ticket gate
+Conductor's ticket machine
+Handheld ticket printer
+Parking enforcement machine
+Meter maid's scanner
+Delivery driver's scanner
+Package scanner
+Inventory scanner
+Warehouse scanner
+RFID reader
+NFC reader
+QR code scanner
+Fingerprint scanner
+Face scanner
+Retina scanner
+Time clock punch
+Punch clock
+Clock-in machine
+Bank vault
+Vault timer
+Coin sorter
+Counterfeit detector
+Check scanner
+Card shuffler
+Smartphone game
+Mobile game
+Tetris
+Space Invaders
+Minesweeper
+Snake on a Nokia phone|nokia
+Frogger
+Donkey Kong
+Asteroids
+Galaga
+Centipede
+Dig Dug
+Q*bert
+Hospital IV pump
+Syringe pump
+Bladder scanner
+Wound vac
+Bili blanket
+Baby incubator
+Smart crib
+Owlet sock
+Breast pump
+Bottle warmer
+Baby formula maker
+Sterilizer

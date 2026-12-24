@@ -261,3 +261,23 @@ Autrans
 Villard-de-Lans|villard de lans
 Alpe d'Huez|alpe dhuez
 Gangwon
+# Football and other venue cities of Summer Games.
+Ingolstadt
+Passau
+Regensburg
+León|leon
+Palo Alto
+Brussels
+Ghent
+Hilversum
+Meulan
+Nynäshamn|nynashamn
+Ryde
+Bisley
+Sendai
+Rifu
+Dorney
+Hadleigh
+Élancourt|elancourt
+Vaires-sur-Marne|vaires sur marne
+Pomona

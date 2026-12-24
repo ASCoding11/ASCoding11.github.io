@@ -51,3 +51,373 @@ Xanthic
 Maize
 Naples yellow
 Jonquil
+
+[add]
+# Third pass: paint and pigment names, gold alloys and finishes, team and flag golds, gems, flowers, foods and hair shades
+Yellow ochre|yellow ocher
+Raw sienna
+Lemon yellow
+Canary yellow
+Banana yellow
+Sunflower yellow
+Butter yellow
+Buttercup yellow
+Dandelion yellow
+Daffodil yellow
+Lemon lime
+Chartreuse yellow
+Greenish yellow
+Golden olive
+Olive gold
+Bronze gold
+Copper gold
+Yellow gold
+Green gold
+24 karat gold|24k gold|24 carat gold
+18 karat gold|18k gold
+14 karat gold|14k gold
+10 karat gold|10k gold
+Gold foil
+Gold glitter
+Gold rush
+Gold nugget
+Golden glow
+Golden sand
+Golden honey
+Golden sun
+Golden oak
+Golden haze
+Golden lemon
+Golden cream
+Golden hay
+Golden harvest
+Harvest yellow
+Harvest moon
+Autumn gold
+Sun gold
+Sundance
+Sundrop
+Sunny yellow
+Morning sun
+Moonlight yellow
+Solar yellow
+Radioactive yellow
+Fluorescent yellow
+Day glo yellow
+Acid yellow
+Lime yellow
+Pastel lemon
+Light lemon
+Pale lemon
+Lemon ice
+Lemon sherbet
+Lemon twist
+Lemon peel
+Limoncello
+Meyer lemon
+Citrus
+Grapefruit yellow
+Starfruit
+Ripe banana
+Plantain
+Cornbread
+Buttered popcorn
+French vanilla
+Vanilla cream
+Eggnog
+Egg shell|eggshell
+Omelet
+Scrambled egg
+Hollandaise
+Yellow mustard
+Turmeric gold
+Honey gold
+Honey yellow
+Honey glow
+Wildflower honey
+Clover honey
+Beeswax
+Candle glow
+Candlelight
+Lamplight
+Bumble bee yellow
+Yellow jacket
+Goldfinch yellow
+Warbler yellow
+Yellow tang
+Black eyed Susan
+Goldenrod flower
+Tansy
+Yellow tulip
+Yellow rose gold
+Forsythia
+Laburnum
+Acacia
+Wattle
+Mimosa gold
+Mustard flower
+Yellow iris
+Lily yellow
+Sunflower petal
+Marigold orange
+Calendula
+Zinnia yellow
+Primrose yellow
+Cowslip
+Straw yellow
+Straw gold
+Wheat field
+Blonde wood
+Golden birch
+Honey oak
+Amber glow
+Baltic amber
+Amber yellow
+Tiger eye|tigers eye
+Yellow topaz
+Imperial topaz
+Golden beryl yellow
+Heliodor
+Yellow jade
+Yellow jasper
+Yellow agate
+Yellow calcite
+Yellow fluorite
+Yellow tourmaline
+Chrysoberyl
+Golden pearl
+Pyrite|fools gold
+Golden quartz
+Rutilated quartz
+Sulfur yellow|sulphur yellow
+Brimstone
+Uranium yellow
+Yellowcake
+Lead tin yellow
+Orpiment
+King's yellow
+Massicot
+Strontium yellow
+Barium yellow
+Cadmium lemon
+Cadmium yellow light
+Cadmium yellow medium
+Cadmium yellow deep
+Azo yellow
+Bismuth yellow
+Diarylide yellow
+Quinacridone gold
+Transparent yellow
+Isoindolinone yellow
+Raw umber yellow
+Yellow oxide
+Iron oxide yellow
+Mars yellow deep
+Turner's yellow
+Winsor yellow
+Winsor lemon
+Aureolin yellow
+Gamboge hue
+Jaune brillant
+Naples yellow deep
+Naples yellow reddish
+Brilliant yellow
+Light yellow ochre
+Deep yellow
+Golden ochre
+Transparent gold ochre
+Indian gold
+Roman gold
+Venetian gold
+Florentine gold
+Byzantine gold
+Gold rush yellow
+Steelers gold
+Packers gold
+Lakers gold
+Notre Dame gold
+Iowa gold
+Army gold
+Navy gold
+Georgia Tech gold
+Mizzou gold
+Minnesota gold
+Pitt gold
+UCLA gold
+Michigan maize
+Gold leaf yellow
+Brazil yellow
+Australia gold|green and gold
+Colombia yellow
+Jamaica gold
+Ukrainian yellow
+Swedish yellow
+Yellow submarine
+Yellow brick road
+Big Bird yellow
+SpongeBob yellow
+Simpsons yellow
+Pikachu yellow
+Pac Man yellow
+Smiley yellow|smiley face yellow
+Emoji yellow
+Lego yellow
+Kodak yellow
+Ikea yellow
+McDonald's yellow|golden arches
+Shell yellow
+DHL yellow
+Cat yellow|caterpillar yellow
+John Deere yellow
+Construction yellow
+Hi vis yellow|hi viz yellow
+Safety vest yellow
+Reflective yellow
+Road line yellow
+Fire hydrant yellow
+Rubber duck yellow
+Crayon yellow
+Sunshine yellow
+Spring yellow
+Summer yellow
+Easter yellow
+Chick yellow|baby chick yellow
+Peep yellow
+American cheese
+Swiss cheese yellow
+Gouda
+Nacho cheese
+Velveeta
+Banana pudding
+Creme brulee
+Flan
+Pound cake
+Sponge cake
+Caramel gold
+Lemonhead
+Starburst yellow
+Yellow Skittle
+Brass gold
+Burnished brass
+Antique brass
+Polished brass
+Satin brass
+Champagne gold
+Pale champagne
+Gatorade yellow
+Neon gold
+Electric gold
+Platinum blonde
+Strawberry blonde
+Ash blonde
+Dirty blonde
+Sandy blonde
+Butter blonde
+Buttery blonde
+Beach blonde
+Sun bleached blonde
+Bleach blonde
+Wheat blonde
+Champagne blonde
+Caramel blonde
+Flaxen
+Tow headed|towhead
+Sandy
+Sand yellow
+Khaki yellow
+Olive yellow
+Chiffon
+Lame gold|gold lame
+Midas gold|midas touch
+Sunburst gold
+Aurora yellow
+Sunset gold
+Sunrise yellow
+Yellow haze
+Nicotine yellow
+Jaundice yellow
+Parchment yellow
+Old paper
+Light goldenrod
+Light goldenrod yellow
+Pantone yellow
+Broom yellow
+Melon yellow
+Maize yellow
+Ochre yellow
+Beige yellow
+Luminous yellow
+Pearl gold
+Gold chrome
+Mirror gold
+Liquid gold
+Molten gold
+Electric lemon
+Lemon zinger
+Citron yellow
+Jonquil yellow
+Narcissus
+Asphodel
+Celandine
+Buttercup gold
+Gorse
+Ragwort
+Saint John's wort
+Evening primrose
+Yellow poppy
+California poppy
+Yellow hibiscus
+Yellow orchid
+Yellow lotus
+Golden lotus
+Golden chrysanthemum
+Yellow carnation
+Yellow dahlia
+Yellow lily
+Yellow snapdragon
+Yellow pansy
+Yellow violet
+Yellow daisy
+Yellow aster
+Goldfields
+Golden wattle
+Golden bamboo
+Golden aspen
+Aspen gold
+Ginkgo yellow
+Fall foliage yellow
+Maple leaf yellow
+Straw hat
+Hay yellow
+Bees knees
+Pollen
+Yolk
+Banana pepper
+Yellow pepper|yellow bell pepper
+Golden beet
+Yellow squash
+Spaghetti squash
+Pumpkin gold
+Yukon gold potato
+Annatto
+Corn tortilla
+Semolina
+Pasta yellow
+Egg noodle
+Yellow watermelon
+Golden kiwi
+Yellow dragon fruit
+Yellow plum
+Mirabelle
+Yellow cherry|rainier cherry
+Golden berry|goldenberry
+Yellow raspberry
+Loquat
+Yuzu
+Pomelo
+Bergamot
+Apricot yellow
+Jackfruit
+Ackee
+Colza yellow|rapeseed yellow
+Canola yellow

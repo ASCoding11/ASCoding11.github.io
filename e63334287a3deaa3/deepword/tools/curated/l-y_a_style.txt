@@ -41,3 +41,611 @@ Dada
 Op art
 Bauhaus
 Photorealism
+
+[add]
+Tachisme|tachism
+CoBrA
+Gutai
+Mono-ha
+Spatialism
+Zero group|ZERO
+Neo-Dada
+Happening
+Body art
+Earth art
+Minimal art
+Post-painterly abstraction
+Color field painting
+New York School
+Bay Area Figurative Movement
+Chicago Imagists
+Hairy Who
+Pattern and Decoration
+Neo-Geo
+Neo-pop
+Pictures Generation
+Appropriation art
+Street art
+Stencil graffiti
+Wildstyle
+Tagging
+Muralism
+Chicano art
+Afrofuturism
+Afrofuturist art
+Harlem Renaissance art
+Black Arts Movement
+Feminist art
+Activist art
+Political art
+Propaganda art
+Protest art
+Agitprop
+Photomontage
+Readymade
+Kinetic sculpture
+Light and Space
+California Hard-Edge
+Lyrical figuration
+New Leipzig School
+Leipzig School
+Düsseldorf School of Photography
+Neue Sachlichkeit|New Objectivity
+Verism
+Abstract illusionism
+Superrealism
+Trompe-l'oeil
+Anamorphosis|anamorphic art
+Illusionism
+Quadratura
+Sotto in su
+Grisaille
+Impasto
+Sgraffito
+Encaustic painting|encaustic
+Tempera
+Egg tempera
+Gouache
+Pastel
+Charcoal drawing
+Pen and ink
+Ink wash painting|sumi-e
+Shan shui
+Literati painting|wenrenhua
+Gongbi
+Xieyi
+Bird-and-flower painting
+Nihonga
+Yamato-e
+Rinpa school|Rimpa
+Tosa school
+Maruyama school
+Shin-hanga
+Sosaku hanga
+Manga
+Gekiga
+Shojo manga style
+Mecha design
+Kawaii culture
+Lolita fashion
+Harajuku style
+Wabi-sabi
+Japandi
+Zen design
+Mingei
+Persian miniature
+Ottoman miniature
+Mughal miniature
+Tanjore painting
+Kangra painting
+Pattachitra
+Gond art
+Kalamkari
+Phad painting
+Bengal School
+Progressive Artists' Group
+Thangka
+Mandala art
+Rangoli
+Kolam
+Henna art|mehndi
+Arabesque
+Geometric Islamic pattern|girih
+Zellige
+Moorish style
+Mudéjar
+Plateresque
+Churrigueresque
+Isabelline style
+Manueline
+Spanish Colonial style
+Mission Revival
+Pueblo Revival
+Spanish Revival
+Mediterranean Revival
+Tudor Revival
+Tudor style
+Elizabethan style
+Jacobean style
+Georgian style
+Regency style
+Federal style
+Colonial style
+Greek Revival
+Romanesque Revival
+Byzantine Revival
+Moorish Revival
+Egyptian Revival
+Neo-Gothic
+Victorian Gothic
+Italianate
+Second Empire
+Stick style
+Queen Anne
+Craftsman style
+American Craftsman
+Prairie style
+Usonian
+Organic architecture
+Streamline Moderne
+Art Moderne
+PWA Moderne
+Googie
+Atomic Age design
+Space Age design
+Populuxe
+Bauhaus design
+Ulm School
+Dieter Rams style
+Danish modern
+Swedish Grace
+Nordic design
+Hygge
+Cottagecore
+Dark academia
+Light academia
+Grandmillennial
+Granny chic
+Shabby chic
+French country
+Provincial
+Farmhouse style
+Modern farmhouse
+Coastal style
+Hamptons style
+Nautical style
+Tropical modern
+Tiki style
+Hollywood Regency
+Glam
+Industrial chic
+Loft style
+Urban modern
+Transitional style
+Contemporary design
+Eclectic style
+Boho chic
+Minimalist design
+Brutalist design
+Neubrutalism|neo-brutalism
+Material Design
+Neumorphism
+Glassmorphism
+Claymorphism
+Aero|Frutiger Aero
+Y2K aesthetic
+Synthwave
+Outrun
+Retrowave
+Seapunk
+Cyberdelic
+Solarpunk
+Dieselpunk
+Atompunk
+Biopunk
+Clockpunk
+Teslapunk
+Gothic fashion
+Goth
+Punk aesthetic
+Grunge
+Psychedelic art
+Psychedelia
+Op art posters
+Lowbrow art
+Kitsch
+Camp
+Rococo revival
+Chinoiserie
+Japonaiserie
+Turquerie
+Orientalism
+Egyptomania
+Celtic Revival
+Arts and Crafts movement
+Aesthetic movement
+Glasgow Style
+Wiener Werkstätte
+Deutscher Werkbund
+Darmstadt Artists' Colony
+Modernisme
+Catalan modernism
+Stile Liberty
+Sezession
+Secession
+Art Informel
+Abstraction-Création
+Constructivist design
+Productivism
+Russian avant-garde
+Neo-primitivism
+Jack of Diamonds
+Ego-Futurism
+Zaum
+Proletkult
+Soviet nonconformist art
+Moscow Conceptualism
+Chinese Political Pop
+Cynical realism
+Gaudy art
+Scar art
+Stars Art Group
+Dansaekhwa
+Minjung art
+Antiform
+Transavanguardia
+Neue Wilde
+Bad painting
+Figuration libre
+Graffiti art
+Remodernism
+Altermodern
+Post-internet art
+New Aesthetic
+Net art
+NFT art
+AI art
+Algorithmic art
+Fractal art
+Computer art
+Digital painting
+Matte painting
+Photobashing
+Speed painting
+Isometric art
+Voxel art
+Low-poly art
+Cel shading
+Lo-fi aesthetic
+Webcore
+Weirdcore
+Dreamcore
+Glitchcore
+Kidcore
+Barbiecore
+Fairycore
+Goblincore
+Witchcore
+Royalcore
+Normcore
+Gorpcore
+Techwear
+Streetwear
+Haute couture
+Art to wear
+Wearable art
+Textile art
+Fiber art
+Quilting
+Quilt art
+Embroidery
+Needlepoint
+Cross-stitch
+Macramé
+Weaving
+Ikat
+Shibori
+Tie-dye
+Kente
+Adinkra
+Bogolan|mud cloth
+Kuba cloth
+Tingatinga
+Makonde art
+Benin Bronzes style
+Nok art
+Ife art
+Yoruba art
+Ndebele art|Ndebele house painting
+Aboriginal dot painting|dot painting
+Papunya Tula
+X-ray art
+Rock art
+Petroglyph
+Pictograph
+Totem pole art
+Northwest Coast art|formline
+Formline art
+Pueblo pottery
+Navajo weaving
+Woodland art|Woodland school
+Inuit art
+Huichol art|Huichol yarn painting
+Otomi embroidery
+Alebrijes
+Talavera
+Amate painting
+Retablo
+Ex-voto
+Santero art
+Day of the Dead art
+Papel picado
+Mexican folk art
+Fileteado
+Brazilian modernism
+Antropofagia
+Neo-concretism
+Concretismo
+Tropicália
+Madí
+Arte Madí
+Mesoamerican art
+Maya art
+Aztec art
+Olmec art
+Inca art
+Moche art
+Nazca art
+Andean textile art
+Pre-Columbian art
+Mesopotamian art
+Sumerian art
+Assyrian art
+Babylonian art
+Persian art
+Achaemenid art
+Hittite art
+Phoenician art
+Etruscan art
+Cycladic art
+Mycenaean art
+Archaic Greek art
+Classical Greek art
+Orientalizing period
+Black-figure pottery
+Red-figure pottery
+Roman portraiture
+Pompeian painting
+Late antique art
+Coptic art
+Ethiopian art
+Armenian art
+Georgian art
+Russian icon painting
+Icon painting
+Illuminated manuscript
+Gothic illumination
+Book of hours
+Romanesque painting
+Gothic painting
+Mozarabic
+Hiberno-Saxon art
+Pictish art
+Norse art
+Gothic stained glass
+Rayonnant
+Flamboyant Gothic
+Decorated Gothic
+Early English Gothic
+Venetian Gothic
+Sondergotik
+Cosmatesque
+Quattrocento
+Cinquecento
+Trecento
+Italian Renaissance
+Spanish Renaissance
+Late Gothic
+Caravaggism
+Caravaggisti
+Bamboccianti
+Dutch Golden Age painting
+Flemish Baroque
+Spanish Golden Age
+Spanish Baroque
+French Baroque
+Italian Baroque
+English Baroque
+Sicilian Baroque
+Rococo art
+Régence
+Louis XV style
+Neoclassical architecture
+Palladian architecture|Palladianism
+Federal architecture
+Romantic nationalism
+Pre-Raphaelites
+Nazarene movement
+Düsseldorf school
+Rocky Mountain School
+White Mountain art
+Barbizon
+Realist movement
+Naturalist movement
+Plein air painting|plein air
+Impressionist
+American Impressionism
+Australian Impressionism
+Divisionism
+Chromoluminarism
+Pont-Aven
+Nabis
+Symbolist art
+Decadent movement
+Salon art
+Academic painting
+Orientalist painting
+Art Nouveau posters
+Belle Époque
+Fin de siècle
+Expressionist
+German Expressionism
+Abstract Expressionist
+Blue Rider
+Orphic cubism
+Analytic cubism
+Synthetic cubism
+Crystal Cubism
+Section d'Or
+Precisionist
+Purist
+Dadaism
+Berlin Dada
+Zurich Dada
+New York Dada
+Surrealist
+Veristic surrealism
+Automatism
+Surrealist automatism
+Biomorphic abstraction
+Abstract surrealism
+Return to order
+Novecento
+Metaphysical art
+Pittura metafisica
+Rationalist architecture
+Fascist architecture
+Stalinist architecture
+Soviet modernism
+Socialist modernism
+Postmodern architecture
+High-tech architecture
+Parametricism
+Blobitecture
+Biophilic design
+Sustainable design
+Green architecture
+Eco-design
+Universal design
+Human-centered design
+User-centered design
+Flat UI
+Skeuomorphic design
+Corporate Memphis
+Swiss design
+New Typography
+Grunge typography
+Psychedelic poster art
+Punk zine
+Zine art
+DIY aesthetic
+Collage art
+Decoupage
+Assemblage art
+Mixed media
+Found art
+Upcycled art
+Trash art
+Recycled art
+Eco art
+Bio art
+Light painting
+Projection mapping
+Holographic art
+Sound sculpture
+Kinetic installation
+Immersive art
+Site-specific art
+Public art
+Ceramic art
+Studio pottery
+Raku
+Majolica|maiolica
+Faience
+Celadon
+Blue and white porcelain
+Jasperware
+Art glass
+Studio glass
+Tiffany glass
+Venetian glass|Murano glass
+Cut glass
+Enamel art|enameling
+Cloisonné
+Champlevé
+Damascene
+Filigree
+Marquetry
+Parquetry
+Inlay
+Intarsia
+Pietra dura
+Scagliola
+Lacquerware
+Urushi
+Maki-e
+Kintsugi
+Ikebana
+Origami
+Kirigami
+Paper cutting
+Papercraft
+Quilling
+Bookbinding art
+Calligraphic art
+Graffiti calligraphy|calligraffiti
+Hand lettering
+Brush lettering
+Blackletter
+Uncial
+Copperplate
+Spencerian script
+Sign painting
+Pinstriping
+Kustom Kulture
+Lowrider art
+Hot rod art
+Tattoo art
+Traditional tattoo|American traditional
+Neo-traditional tattoo
+Irezumi
+Tribal tattoo
+Tattoo flash
+Pin-up art
+Comic book art
+Ligne claire
+Franco-Belgian comics
+Underground comix
+Golden Age comics style
+Silver Age comics
+Webcomic
+Manhwa
+Manhua
+Cartoon Modern
+Rubber hose animation
+Limited animation
+Stop motion
+Claymation
+Ghibli style
+Disney style
+Chibi style
+Moe
+Bishōnen
+Fantasy illustration
+Sci-fi art
+Space art
+Botanical illustration
+Scientific illustration
+Medical illustration
+Architectural drawing
+Technical drawing
+Blueprint style
+Poster art
+Propaganda poster
+Constructivist poster
+Polish poster school
+Swiss poster
+Art Deco poster
+Travel poster
+Movie poster art
+Album cover art

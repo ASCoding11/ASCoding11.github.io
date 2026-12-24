@@ -35,3 +35,451 @@ Drongo
 Ayam Cemani
 Phainopepla
 Black skimmer
+
+[add]
+Common blackbird|Eurasian blackbird
+Common grackle
+Yellow-headed blackbird
+Tricolored blackbird
+Tawny-shouldered blackbird
+Red-shouldered blackbird
+Unicolored blackbird
+Chestnut-capped blackbird
+White-collared blackbird
+Grey-winged blackbird
+Golden-tufted grackle
+Red-bellied grackle
+Bobolink
+Crested oropendola
+Black oropendola
+Baudo oropendola
+Yellow-rumped cacique
+Red-rumped cacique
+Scarlet-rumped cacique
+Solitary black cacique|Solitary cacique
+Ecuadorian black cacique|Ecuadorian cacique
+Yellow-billed cacique
+Mountain cacique
+Yellow-winged cacique
+Black-cowled oriole
+Black-and-crimson oriole
+Montserrat oriole
+Epaulet oriole
+Black catbird
+Black redstart
+Black wheatear
+White-crowned wheatear
+Sooty chat
+Northern anteater chat
+Southern anteater chat
+Congo moor chat
+White-fronted black chat
+Ruaha chat
+Black scrub robin
+Black lark
+Southern black flycatcher
+Northern black flycatcher
+Black paradise flycatcher|Japanese paradise flycatcher
+Black saw-wing
+White-headed saw-wing
+Square-tailed saw-wing
+Fanti saw-wing
+Mountain saw-wing
+Purple martin
+Caribbean martin
+Cuban martin
+Galapagos martin
+Peruvian martin
+Southern martin
+Black bee-eater
+Black honeyeater
+Black myzomela
+Sooty myzomela
+Tui
+Black honey buzzard
+Amethyst sunbird|black sunbird
+Carmelite sunbird
+Scarlet-chested sunbird
+Purple sunbird
+Copper sunbird
+Tacazze sunbird
+Pileated woodpecker
+Ivory-billed woodpecker
+Imperial woodpecker
+Magellanic woodpecker
+Lewis's woodpecker
+Yellow-tufted woodpecker
+Andaman woodpecker
+Greater coucal
+Lesser coucal
+Goliath coucal
+Violaceous coucal
+Philippine coucal
+Biak coucal
+Short-toed coucal
+Black cuckoo
+Fork-tailed drongo-cuckoo
+Square-tailed drongo-cuckoo
+Philippine drongo-cuckoo
+Western capercaillie|capercaillie
+Black-billed capercaillie
+Sooty grouse
+Dusky grouse
+Black francolin
+Black wood partridge
+Crested partridge|crested wood partridge
+Black tinamou
+Kalij pheasant|black kalij
+Imperial pheasant
+Edwards's pheasant
+Bulwer's pheasant
+Plumed guineafowl
+Crested guineafowl
+Black curassow
+Great curassow
+Razor-billed curassow
+Helmeted curassow
+Horned curassow
+Wattled curassow
+Yellow-knobbed curassow
+Red-billed curassow
+Black guan
+Horned guan
+Wattled guan
+Black-fronted piping guan
+Blue-throated piping guan
+Red-throated piping guan
+Black crake
+Black rail
+Spotless crake
+Sooty oystercatcher
+Variable oystercatcher
+Blackish oystercatcher
+Black stilt|kaki
+Common swift
+White-throated needletail
+Silver-backed needletail
+Purple needletail
+White-rumped swift
+White-collared swift
+Black swiftlet
+Edible-nest swiftlet
+Black-nest swiftlet
+Himalayan swiftlet
+Australian swiftlet
+Uniform swiftlet
+Mascarene swiftlet
+Seychelles swiftlet
+Great-winged petrel
+Grey-faced petrel
+Kerguelen petrel
+Sooty shearwater
+Flesh-footed shearwater
+Short-tailed shearwater
+Christmas shearwater
+Heinroth's shearwater
+White-chinned petrel
+Spectacled petrel
+Bulwer's petrel
+Jouanin's petrel
+Murphy's petrel
+Sooty albatross
+Light-mantled albatross
+Black-footed albatross
+Ashy storm petrel
+Black storm petrel
+Least storm petrel
+Markham's storm petrel
+Ringed storm petrel
+Matsudaira's storm petrel
+Tristram's storm petrel
+Swinhoe's storm petrel
+Leach's storm petrel
+Wilson's storm petrel
+European storm petrel
+Band-rumped storm petrel
+European shag|shag
+Red-faced cormorant
+Long-tailed cormorant
+Anhinga
+Abdim's stork
+African openbill
+Woolly-necked stork
+Glossy ibis
+Puna ibis
+White-faced ibis
+Red-naped ibis
+Southern bald ibis
+Sharp-tailed ibis
+Black bittern
+Slaty egret
+Common scoter
+Velvet scoter|white-winged scoter
+Surf scoter
+Tufted duck
+Muscovy duck
+Black hawk-eagle
+Black solitary eagle|solitary eagle
+Bateleur
+Long-crested eagle
+Verreaux's eagle
+Zone-tailed hawk
+Slate-colored hawk
+Black caracara
+Red-throated caracara
+Striated caracara
+Mountain caracara
+Hooded vulture
+Lappet-faced vulture
+Red-headed vulture
+Greater yellow-headed vulture
+Lesser yellow-headed vulture
+Red-tailed black cockatoo
+Palm cockatoo
+Greater vasa parrot
+Toco toucan
+Keel-billed toucan
+Yellow-throated toucan|chestnut-mandibled toucan
+Channel-billed toucan
+Choco toucan
+Black-mandibled toucan
+Red-billed toucan
+White-throated toucan
+Citron-throated toucan
+Black hornbill
+Abyssinian ground hornbill
+Southern ground hornbill
+Rhinoceros hornbill
+Black-casqued hornbill
+Silvery-cheeked hornbill
+Black dwarf hornbill
+Wrinkled hornbill
+Knobbed hornbill
+Blyth's hornbill|Papuan hornbill
+Paradise riflebird
+Victoria's riflebird
+Magnificent riflebird
+Black sicklebill
+Brown sicklebill
+Black-billed sicklebill
+Western parotia
+Lawes's parotia
+Wahnes's parotia
+Carola's parotia
+Bronze parotia
+Eastern parotia
+Stephanie's astrapia
+Ribbon-tailed astrapia
+Arfak astrapia
+Splendid astrapia
+Huon astrapia
+Trumpet manucode
+Crinkle-collared manucode
+Glossy-mantled manucode
+Jobi manucode
+Curl-crested manucode
+King of Saxony bird-of-paradise
+Vogelkop superb bird-of-paradise
+Satin bowerbird
+White-winged chough
+Willie wagtail
+North Island saddleback
+South Island saddleback
+Black robin|Chatham Island robin
+Huia
+Stitchbird|hihi
+Kauai oo
+Hawaii oo
+Bishop's oo
+Oahu oo
+Hawaii mamo
+Black-billed magpie
+Eurasian magpie
+Yellow-billed magpie
+Oriental magpie
+Ratchet-tailed treepie
+Racket-tailed treepie
+Black magpie
+White-lined tanager
+Ruby-crowned tanager
+Passerini's tanager
+Scarlet-rumped tanager
+Silver-beaked tanager
+Javan myna
+Crested myna
+Golden-crested myna
+Sri Lanka hill myna
+Southern hill myna
+Enggano hill myna
+Nias hill myna
+Long-tailed myna
+Yellow-faced myna
+Helmeted myna
+Jungle myna
+Great myna
+Red-winged starling
+Chestnut-winged starling
+Purple starling
+Lesser blue-eared starling
+Greater blue-eared starling
+Purple-headed starling
+Metallic starling|shining starling
+Balicassiao
+Ribbon-tailed drongo
+Square-tailed bulbul
+Black tyrant
+Crested black tyrant
+Velvety black tyrant
+Hudson's black tyrant
+Amazonian black tyrant
+White-winged black tyrant
+Blue-billed black tyrant
+Spectacled tyrant
+Long-tailed tyrant
+Black antbird
+Blackish antbird
+Black antshrike
+Jet antbird
+Cocha antshrike
+Glossy antshrike
+Black bushbird
+White-shouldered antbird
+Sooty antbird
+Immaculate antbird
+Goeldi's antbird
+Black manakin
+Blue-backed manakin
+Lance-tailed manakin
+Long-tailed manakin
+Red-capped manakin
+Golden-headed manakin
+White-crowned manakin
+Band-tailed manakin
+Red-headed manakin
+White-throated manakin
+Bare-necked fruitcrow
+Purple-throated fruitcrow
+Red-ruffed fruitcrow
+Amazonian umbrellabird
+Long-wattled umbrellabird
+Bare-necked umbrellabird
+Black-and-gold cotinga
+One-colored becard
+Jamaican becard
+Crested becard
+Black jacobin
+Black metaltail
+Black inca
+Velvet-purple coronet
+Blue-black grassquit
+Sooty grassquit
+Black-faced grassquit
+Cuban bullfinch
+Greater Antillean bullfinch
+Lesser Antillean bullfinch
+Saint Lucia black finch
+Puerto Rican bullfinch
+Large ground finch
+Medium ground finch
+Small ground finch
+Sharp-beaked ground finch
+Common cactus finch
+Espanola cactus finch|large cactus finch
+Vampire ground finch
+Variable seedeater
+Thick-billed seed finch
+Large-billed seed finch
+Black-billed seed finch
+Great-billed seed finch
+Black siskin
+Black flowerpiercer
+Glossy flowerpiercer
+Merida flowerpiercer
+Long-tailed widowbird
+Fan-tailed widowbird
+Red-collared widowbird
+Jackson's widowbird
+White-winged widowbird
+Yellow-mantled widowbird
+Black bishop
+Vieillot's black weaver
+Maxwell's black weaver
+Bob-tailed weaver
+Village indigobird
+Dusky indigobird
+Purple indigobird
+Jambandu indigobird
+Red-billed buffalo weaver
+White-billed buffalo weaver
+Island thrush
+Black thrush
+Glossy-black thrush
+Great thrush
+Chiguanco thrush
+Sooty thrush
+Black solitaire
+Indian robin
+Oriental magpie-robin
+White-rumped shama
+Seychelles magpie-robin
+Madagascar magpie-robin
+Black shama
+White-crowned shama
+White-browed shama
+Black cuckooshrike
+Petit's cuckooshrike
+Purple-throated cuckooshrike
+Blackish cuckooshrike
+Sooty boubou
+Slate-colored boubou
+Fulleborn's black boubou
+Mountain sooty boubou
+Black crowned crane
+Pied crow
+White-necked raven
+White-necked crow
+Collared crow
+Slender-billed crow
+Piapiac
+San Blas jay
+Yucatan jay
+Purplish jay
+Tufted puffin
+Crested auklet
+Rhinoceros auklet
+Emperor penguin
+King penguin
+Adelie penguin
+Chinstrap penguin
+Gentoo penguin
+Macaroni penguin
+Rockhopper penguin
+Humboldt penguin
+Magellanic penguin
+African penguin
+Galapagos penguin
+Fiordland penguin
+Snares penguin
+Erect-crested penguin
+Royal penguin
+Yellow-eyed penguin
+Australorp|Black Australorp
+Minorca chicken|Black Minorca
+Jersey Giant
+Langshan|Black Langshan
+Black Orpington
+Sumatra chicken
+Black Java
+Black Silkie
+Svart hona
+Kadaknath
+White-faced Black Spanish|Black Spanish chicken
+La Fleche
+Black Cochin
+Black Rosecomb
+East Indies duck|Black East Indian duck
+Cayuga duck
+Black Norfolk turkey|Norfolk Black
+Black Spanish turkey
+Black Ameraucana
+Black Swedish duck

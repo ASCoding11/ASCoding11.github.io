@@ -31,3 +31,222 @@ Simon
 [gem]
 Leonard Hofstadter
 Roz
+
+[add]
+Alan Powers|the brain from arthur
+Mr Ratburn
+Grandma Thora
+Jane Read|mrs read
+Chas Finster
+Grandpa Lou|lou pickles
+Howard DeVille
+Hugh Neutron
+Scrooge McDuck
+Ludwig Von Drake
+Gyro Gearloose
+Grandma Duck
+Lawrence Fletcher
+Ford Pines|stanford pines
+Willow Park
+Marcy Wu
+Dib Membrane|dib
+Waylon Smithers|smithers
+Database
+Neil Goldman
+Steve Smith
+Barry Robinson
+Diane Nguyen
+Andrew Glouberman
+Missy Foreman-Greenwald
+Henchman 21
+Daria Morgendorffer|daria
+Mr Van Driessen
+Tom Anderson
+Mr Mackey
+Daddy Pig
+Pedro Pony
+O the Owl
+Granny from Looney Tunes|granny
+Baxter Stockman
+Bebop
+Zoey Howzer
+Eustace Bagge
+Muriel Bagge
+Johnny Bravo
+Macie Lightfoot
+Tish Katsufrakis
+Pidge
+Max Kante
+Nino Lahiffe
+Alya Cesaire
+Gabriel Agreste
+Nathalie Sancoeur
+Harold from Total Drama
+Mrs Potato Head
+Mei Lee
+Dawn Bellwether|bellwether
+Doctor Doppler|delbert doppler
+Maurice
+Hiram Flaversham
+Lewis Robinson
+Professor Marmalade
+Sherman
+Mr Hooper
+Mr Wilson
+Mr Dithers
+Jason Fox
+Wally from Dilbert
+Professor Calculus|cuthbert calculus
+Mortadelo
+Jiro Horikoshi
+Tatsuo Kusakabe
+Purah
+Mei from Overwatch
+The Medic
+Isaac Kleiner|dr kleiner
+Berdly
+Maru
+Ignis Scientia|ignis
+Lester Crest
+Futaba Sakura
+Byakuya Togami
+Toko Fukawa
+Albert Wesker|wesker
+Kristoph Gavin
+Dr Andonuts
+Penny from Pokemon
+Lucian
+Gendo Ikari
+Kensuke Aida
+Yuki Nagato
+Shinpachi Shimura
+Maki Zenin
+Kento Nanami|nanami
+Satoru Gojo|gojo
+Captain Kuro
+Ebisu
+Sarada Uchiha
+Zeke Yeager
+Grisha Yeager
+Ryuken Ishida
+Leorio Paradinight|leorio
+Shizuku Murasaki
+Teru Mikami
+Sheska
+Loid Forger
+Franky Franklin
+Umino Gurio|umino
+Kizaru
+Donquixote Doflamingo|doflamingo
+Ittetsu Takeda
+Kiyoko Shimizu
+Shintaro Midorima|midorima
+Shoichi Imayoshi
+Rei Ryugazaki
+Shinra Kishitani
+Lloyd Asplund
+Nina Einstein
+Ayame Sarutobi
+Yusaku Kitamura
+Nodoka Manabe
+Miyuki Takara
+Koyomi Mizuhara|yomi
+Weevil Underwood
+Joe Kido
+Kenny from Beyblade
+Stuart Bloom
+Phyllis Vance
+Artie Abrams
+Lane Kim
+Stevie Kenarban
+Bill Haverchuck
+Bob Newby
+Suzie Bingham
+Milton Waddams
+Bill Lumbergh
+Dennis Nedry
+Henry Jones Sr
+Indiana Jones
+Kip Dynamite
+Teddy Duchamp
+Wayne Szalinski
+Nick Szalinski
+Seymour Krelborn
+McLovin|fogell
+Beetee
+Arnim Zola
+Mitchell Pritchett
+Alex Dunphy
+Ducky Mallard|ducky
+Walter White|heisenberg
+Gale Boetticher
+Gus Fring
+Junior Soprano|uncle junior
+Harry Crane
+Lane Pryce
+Dr Jacoby
+Felicity Smoak
+Harrison Wells
+Rupert Giles
+Wesley Wyndam-Pryce
+Farkle Minkus
+Paul Pfeiffer
+Father Mulcahy
+Brick Heck
+Andre Johnson Jr
+Higgins from Ted Lasso|leslie higgins
+Jessica Fletcher
+Father Brown
+Penelope Garcia
+Mrs Doubtfire
+Dorothy Michaels
+Alvy Singer
+The Professor from Money Heist|sergio marquina
+Frank Rossitano
+Toofer
+Pete Hornberger
+Julius Kelp
+George Smiley
+Klaus Baudelaire
+Doctor T J Eckleburg
+Nite Owl|dan dreiberg
+Aunt May
+Tenth Doctor
+Neo
+Morpheus
+Trinity
+Agent Smith
+Agent J
+Agent K
+Jake Blues
+Elwood Blues
+The Terminator
+Walter Sobchak
+Cyclops
+Mr Clever
+Shou Tucker
+Soichiro Yagami
+Present Mic
+Sir Nighteye
+Kiyotaka Ijichi
+Eriol Hiiragizawa
+Dr Tofu Ono|tofu ono
+Akito Takagi
+Kiminobu Kogure
+Sadaharu Inui
+Kunimitsu Tezuka
+Tsubasa Hanekawa
+Nishiki Nishio
+Integra Hellsing
+Vash the Stampede
+Kamina
+Aikuro Mikisugi
+Franken Stein
+Harry Palmer
+Clarence Boddicker
+Dr Strangelove
+The Sniper
+Duke Nukem
+Kazuhira Miller
+Funky Kong
+Wrinkly Kong

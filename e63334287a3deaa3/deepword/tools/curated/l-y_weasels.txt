@@ -37,3 +37,54 @@ Marbled polecat
 Yellow-throated marten
 Hog-nosed skunk
 Stink badger
+
+[add]
+Ermine|stoat ermine
+Short-tailed weasel
+Pine marten
+Stone marten
+Fisher cat
+Sea otter pup
+Northern river otter
+Eurasian badger
+Ratel
+Domestic ferret
+Albino ferret
+Sable ferret
+Kolinsky
+Eversmann's polecat
+Everett's ferret badger
+Indian ferret badger|large-toothed ferret badger
+Teledu
+Mexican badger
+Glutton
+Carcajou
+Skunk bear
+Pekan
+Russian sable
+Barguzin sable
+River wolf
+Chungungo
+Huillin
+Oriental small-clawed otter
+Cape clawless otter
+European otter
+Japanese river otter
+Common weasel
+Bridled weasel
+Tropical weasel
+Sichuan weasel
+Western polecat
+Polecat-ferret
+Clawless otter
+Little grison
+Patagonian hog-nosed skunk
+Hokkaido sable
+Indian smooth-coated otter
+Southern sea otter|California sea otter
+Northern sea otter|Alaskan sea otter
+Hog-nosed badger
+Stinking badger
+Sand badger
+Alpine weasel
+Mephitid

@@ -36,3 +36,505 @@ cendol
 nasi padang
 ais kacang
 bak kut teh
+
+[add]
+Nasi goreng
+Mie goreng
+Kwetiau goreng
+Bihun kuah
+Mie rebus
+Mie aceh
+Mie celor
+Mie koclok
+Mie gomak
+Mie titi
+Mie lendir
+Mie tek tek
+Bakmi
+Bakmi Bangka
+Pangsit
+Mie pangsit
+Cwie mie
+Soto ayam
+Soto betawi
+Soto madura
+Soto lamongan
+Soto kudus
+Soto banjar
+Soto mie
+Soto babat
+Soto tangkar
+Coto makassar
+Konro
+Pallubasa
+Sop konro
+Sop saudara
+Gudeg
+Krecek
+Pecel
+Pecel madiun
+Karedok
+Lotek
+Ketoprak Jakarta
+Tahu tek
+Tahu campur
+Tahu telor
+Tahu bacem
+Tempe bacem
+Tempe mendoan
+Tempe orek|orek tempe
+Kering tempe
+Sambal goreng ati
+Sayur nangka
+Gulai nangka
+Gulai kambing
+Gulai ikan
+Gulai tunjang
+Gulai otak
+Dendeng balado
+Dendeng batokok
+Ayam bakar taliwang
+Ayam taliwang
+Ayam goreng lengkuas
+Ayam woku
+Ayam tangkap
+Ayam kecap
+Ayam suwir
+Bebek goreng
+Bebek betutu
+Bebek bakar
+Sate ayam
+Sate maranggi
+Sate ponorogo
+Sate lilit Bali
+Sate kere
+Sate babi
+Sate usus
+Sate ati ampela
+Sate jamur
+Sate ikan
+Sate kelinci
+Sate susu
+Sop iga
+Sop kaki kambing
+Sup ikan
+Ikan pepes|pepes ikan
+Pepes tahu
+Pepes ayam
+Botok
+Garang asem
+Tengkleng
+Tongseng kambing
+Gulai sapi
+Kalio ayam
+Rendang ayam
+Rendang daging
+Rendang paru
+Ikan asam padeh
+Ikan bilis
+Ikan goreng
+Ikan kuah kuning
+Ikan woku
+Papeda
+Sagu lempeng
+Kapurung
+Sinonggi
+Ikan kuah asam
+Rica-rica|rica rica
+Tinutuan|bubur manado
+Bubur ayam
+Bubur sumsum
+Bubur ketan hitam
+Bubur candil
+Bubur pedas
+Bubur lambuk
+Bubur jagung
+Kolak
+Kolak pisang
+Es pisang ijo
+Es palu butung
+Es dawet|dawet
+Es doger
+Es cincau
+Es selendang mayang
+Es kacang merah
+Es oyen
+Es buah
+Es kelapa muda
+Es cendol durian
+Es jeruk
+Es teh manis
+Wedang jahe
+Wedang ronde
+Wedang uwuh
+Jamu
+Kunyit asam
+Beras kencur
+Bir pletok
+Sarabba
+Teh tarik ais
+Milo ais
+Sirap
+Air mata kucing
+Soya bean drink|soy milk
+Barley water
+Lime juice|kalamansi juice
+Sugarcane juice
+Teh halia
+Kopi O peng
+Hainanese chicken rice
+Roast duck rice
+Char siu rice
+Roast pork rice
+Curry rice
+Nasi lemak bungkus
+Nasi kerabu biru|blue rice
+Nasi tomato
+Nasi ulam Penang
+Nasi kunyit
+Nasi kerabu Kelantan
+Pulut kuning
+Pulut panggang
+Pulut inti
+Pulut tai tai
+Ketupat palas
+Lemang periuk
+Rendang Minang
+Rendang Tok Perak
+Ayam percik Kelantan
+Ayam golek
+Satay Kajang
+Kuey teow kungfu|kungfu char kway teow
+Wat tan hor
+Cantonese fried noodles
+Hor fun
+Beef hor fun
+Yong tau foo soup
+Curry mee
+Curry chicken noodles
+Mee rojak
+Mee bakso
+Lor bak
+Chee cheong fun
+Chai tow kway
+Chwee kueh
+Png kueh
+Soon kueh
+Ham chim peng
+You char kway|youtiao
+Tau huay|soya bean curd
+Tau suan
+Pulut hitam
+Bubur pulut hitam
+Sago gula melaka|sago pudding
+Gula melaka
+Kuih seri muka
+Kuih talam
+Kuih ketayap
+Kuih koci
+Kuih lapis sagu
+Kuih bahulu
+Kuih sopang
+Kuih bakar
+Kuih bingka ubi
+Kuih kodok
+Kuih karipap|karipap
+Kuih apam
+Apam balik crispy
+Roti canai
+Roti tisu
+Roti telur
+Roti bawang
+Roti planta
+Roti boom
+Roti sardin
+Roti bakar
+Roti kahwin
+Roti kaya
+Roti benggali
+Roti paratha
+Roti jala curry
+Thosai|dosai
+Idli
+Vadai
+Murukku
+Maggi goreng
+Nasi goreng USA
+Nasi goreng kerabu
+Nasi kukus
+Nasi ayam hainan
+Nasi beriani gam
+Nasi mandy
+Ikan bakar Muar
+Otak-otak Muar
+Ikan pari bakar
+Sotong bakar
+Udang galah
+Ketam masak lemak
+Masak lemak cili api
+Asam pedas ikan pari
+Gulai lemak
+Daging masak hitam
+Daging dendeng
+Sambal ikan bilis
+Ikan keli
+Ikan patin tempoyak
+Tempoyak
+Cencalok
+Budu Kelantan
+Belacan
+Sambal hijau
+Pajeri nenas
+Pacri nanas
+Kerabu mangga
+Kerabu taugeh
+Kerabu pucuk paku
+Pucuk paku goreng
+Sayur campur
+Kangkung goreng
+Taugeh ikan masin
+Ikan masin
+Telur dadar
+Telur balado
+Telur asin
+Hainanese pork chop
+Chicken chop Hainanese
+Hainanese curry rice
+Kaya butter toast
+Soft-boiled eggs
+Half-boiled eggs
+Bak chang|zongzi
+Nyonya chang
+Nyonya kuih
+Nyonya laksa
+Nyonya curry
+Itik tim
+Babi pongteh
+Ayam pongteh
+Chap chye
+Kuih kochi
+Kueh bangkit
+Kueh lapis legit
+Kek lapis
+Kek batik
+Kuih lidah kucing
+Biskut Arab
+Dodol durian
+Lempok durian
+Tempoyak durian
+Durian crepe
+Durian puff
+Durian cendol
+Bandung soda
+Air sirap selasih
+Air kelapa
+Air tebu
+Ais kacang Malaysia|ABC
+Cendol Melaka
+Ice kacang
+Chendol
+Peanut pancake
+Min jiang kueh
+Ban chang kuih
+Chinese carrot cake
+Fried carrot cake
+Black carrot cake
+White carrot cake
+Oyster cake
+Prawn fritters|cucur udang
+Cucur bawang
+Pisang goreng cheese
+Keropok lekor
+Keropok
+Kerupuk udang|prawn crackers
+Kerupuk kulit
+Rempeyek|peyek
+Opak
+Kripik
+Keripik singkong
+Keripik pisang
+Keripik tempe
+Sale pisang
+Dodol garut
+Geplak
+Jenang
+Wajik
+Lapis Surabaya
+Bolu kukus
+Kue cucur
+Kue cenil
+Cenil
+Lupis
+Tiwul
+Kue lapis Bogor
+Bolu meranti
+Bika Ambon Medan
+Bolu gulung
+Brownies kukus
+Martabak manis
+Martabak telur
+Terang bulan
+Roti maryam
+Roti gambang
+Roti buaya
+Roti unyil
+Pukis
+Serabi Solo
+Onde-onde
+Bakpao
+Lumpia Semarang
+Tahu gimbal
+Nasi pindang
+Pindang ikan
+Pindang patin
+Tekwan
+Laksan
+Celimpungan
+Mie celor Palembang
+Pempek kapal selam
+Pempek lenjer
+Pempek adaan
+Pempek kulit
+Martabak Har
+Kemplang
+Lempah kuning
+Gangan
+Ayam tuturuga
+Babi rica
+Paniki
+Klappertaart Manado
+Cakalang fufu Manado
+Ikan bakar rica
+Ayam kampung
+Nasi kuning Manado
+Kue cucur Bugis
+Kue barongko|barongko
+Pisang epe
+Pisang ijo
+Pisang molen
+Jalangkote
+Panada
+Lalampa
+Gogos
+Mie titi Makassar
+Nasu palekko
+Kapurung Palopo
+Ayam pelalah
+Sate lembat
+Lawar
+Tum ayam
+Jukut urab
+Sate plecing
+Plecing kangkung
+Ayam rarang
+Sate rembiga
+Nasi balap puyung
+Sepat ikan
+Sup kepala ikan
+Nasi kuning Banjar
+Ketupat kandangan
+Lontong orari
+Bubur Pedas Sambas
+Pengkang
+Choi pan
+Bakmi Kalimantan
+Mie kepiting
+Ikan bakar Manokwari
+Udang selingkuh
+Sagu bakar
+Ikan kuah kuning Papua
+Aunu senebre
+Kue lontar
+Sei sapi
+Jagung bose
+Catemak jagung
+Se'i babi
+Ikan kuah asam NTT
+Gohu ikan
+Ikan asar
+Perkedel kentang
+Semur jengkol
+Sambal jengkol
+Petai
+Pete goreng
+Jengkol
+Oncom
+Combro
+Misro
+Cireng
+Cilok
+Cimol
+Cilor
+Batagor kuah
+Siomay Bandung
+Surabi Bandung
+Mie kocok Bandung
+Tutut
+Karedok leunca
+Sate kambing muda
+Seblak ceker
+Baso aci
+Bakso urat
+Bakso malang
+Bakso bakar
+Bakso goreng
+Bakwan
+Bakwan jagung
+Bakwan sayur
+Tahu sumedang goreng
+Gehu
+Pisang goreng pasir
+Kue pancong
+Kue rangi Betawi
+Kerak telor
+Asinan Betawi
+Nasi ulam Betawi
+Gabus pucung
+Soto tangkar Betawi
+Sayur babanci
+Dodol Betawi
+Roti gambang Betawi
+Selendang mayang
+Kembang tahu
+Bakpia
+Gudeg Jogja
+Oseng-oseng
+Sayur oseng
+Brongkos Jogja
+Mangut lele
+Nasi kucing angkringan
+Wedang secang
+Sate klatak Jogja
+Tiwul Gunungkidul
+Mie ayam Wonogiri
+Timlo Solo
+Selat Solo
+Nasi liwet Solo
+Tengkleng Solo
+Serabi notosuman
+Intip goreng
+Garang asem Kudus
+Lunpia
+Wingko babat
+Bandeng presto
+Tahu pong
+Nasi gandul Pati
+Rujak cingur
+Lontong kupang
+Rawon Surabaya
+Lontong balap Surabaya
+Tahu tek Surabaya
+Bebek Madura
+Nasi serpang
+Tajin
+Sego tempong
+Rujak soto
+Pecel pitik
+Nasi jagung Madura
+Kare rajungan
+Cwie mie Malang
+Orem-orem
+Tempe Malang
+Apel Malang
+Nasi pecel Blitar
+Tahu Kediri

@@ -42,3 +42,221 @@ vicks
 manuka honey
 bone broth
 elderberry syrup
+
+[add]
+Saltines|saltine crackers
+Oyster crackers
+Soda crackers
+Zwieback
+Rusk
+Melba toast
+Dry toast
+Plain rice
+White rice
+Rice water
+Barley water
+Arrowroot cookies|arrowroot biscuits
+Chicken noodle soup
+Chicken and stars
+Campbells chicken noodle
+Lipton noodle soup
+Cup noodles
+Instant noodles
+Pho ga
+Samgyetang|ginseng chicken soup
+Juk
+Jeonbokjuk|abalone porridge
+Hobakjuk|pumpkin porridge
+Rice porridge
+Okayu
+Zosui
+Kayu
+Lugaw
+Arroz caldo
+Sopas
+Tinola
+Khichdi
+Dal
+Dal rice
+Curd rice
+Rasam
+Kanji
+Moong dal khichdi
+Sabudana khichdi
+Haldi doodh|turmeric milk
+Golden milk
+Kadha
+Sopa de pollo
+Sancocho
+Aguadito
+Consomme
+Avgolemono
+Beef broth
+Vegetable broth
+Ginger soup
+Garlic soup|sopa de ajo
+Pastina
+Stelline
+Brodo
+Acini di pepe soup
+Stracciatella soup
+Buttered noodles
+Buttered toast
+Cinnamon toast
+Milk toast
+Beef tea
+Junket
+Blancmange
+Arrowroot
+Custard
+Egg custard
+Eggnog
+Posset
+Gruel
+Barley soup
+Bouillon|bouillon cube
+Chicken bouillon
+Bovril
+Oxo
+Lucozade
+Hot ribena|ribena
+Lemsip
+Beechams
+Theraflu
+Alka seltzer
+Pepto bismol
+Tums
+Robitussin
+Advil|ibuprofen
+Halls
+Ricola
+Ludens
+Cepacol
+Cough syrup
+Delsym
+Zicam
+Cold eeze
+Zinc lozenges
+Childrens tylenol
+Childrens motrin
+Probiotics
+Oregano oil
+Elderberry gummies
+Vitamin c gummies
+Sambucol
+Pedialyte popsicles
+Dripdrop
+Nuun
+Body armor
+Propel
+Vitaminwater
+Gatorade zero
+7up
+Canada dry
+Schweppes ginger ale
+Vernors
+Flat soda
+Flat coke
+Coca cola
+Seagrams ginger ale
+Ginger beer
+Ginger chews
+Ginger candy
+Crystallized ginger
+Ginger snaps
+Ginger shot
+Hot toddy
+Hot lemonade
+Fire cider
+Onion syrup
+Hot cider|hot apple cider
+Boiled potatoes
+Steamed vegetables
+Boiled eggs
+Scrambled eggs
+Poached eggs
+Soft boiled egg
+Egg and soldiers
+Boiled chicken
+Chicken breast
+Canned peaches
+Canned fruit
+Fruit cup
+Kefir
+Yakult
+Activia
+Lassi
+Chaas
+Otter pops
+Fla vor ice
+Pudding cups|snack pack
+Campbells soup
+Progresso soup
+Cup a soup
+Maruchan
+Heinz tomato soup
+Dakjuk
+Ssanghwa tea|ssanghwatang
+Pocari sweat
+Aquarius
+Umeboshi
+Udon
+Nabeyaki udon
+Tamagozake
+Kuzuyu
+Shogayu|ginger hot water
+Grated apple
+Coca cola with ginger
+Chinese herbal soup
+Goji chicken soup
+Steamed pear|pear soup
+Snow fungus soup
+Loquat syrup|nin jiom
+Winter melon soup
+Lo han guo tea|monk fruit tea
+Salabat
+Chao ga|chao
+Te de canela|cinnamon tea
+Atole
+Champurrado
+Suero|oral rehydration solution|ors
+Sopa de fideo
+Caldo de res
+Kreplach
+Lokshen soup
+Rosol
+Tea with raspberry jam
+Warm milk with honey
+Gogol mogol
+Kissel
+Kompot
+Mors
+Nimbu pani
+Jeera water
+Ajwain water
+Electral
+Glucon d
+Toast and tea
+Horlicks
+Ovaltine
+Complan
+Ensure
+Boost
+Carnation instant breakfast
+Pediasure
+Gripe water
+Rich tea biscuits
+Digestive biscuits
+Marie biscuits
+Nilla wafers
+Cream of rice
+Malt o meal
+Noodle soup
+Electrolyte popsicles
+Sparkling water
+Tea and toast
+Licorice root
+Slippery elm
+Marshmallow root tea
+Throat coat tea
+Plain crackers

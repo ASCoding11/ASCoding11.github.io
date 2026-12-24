@@ -45,3 +45,441 @@ perry's
 salt & straw
 yasso
 mayfield
+
+
+[add]
+Eskimo Pie
+Creamsicle
+Dreamsicle
+Push Pop
+Push-Up|Flintstones Push-Up
+Fudge Bar
+Sidewalk Sundae
+Sundae Cone
+Nutty Buddy cone
+Nestlé Crunch Bar
+Snickers Ice Cream Bars
+Mars Ice Cream
+Twix Ice Cream
+M&M's Ice Cream Cookie Sandwich
+Milky Way ice cream
+Reese's ice cream
+Butterfinger ice cream bar
+Kit Kat ice cream
+Toblerone ice cream
+Good Humor Strawberry Shortcake bar
+Toasted Almond bar
+Chocolate Eclair bar
+King Cone
+Firecracker popsicle
+Spongebob popsicle
+Sonic popsicle
+Screwball
+Funny Feet
+Zoom
+Fab
+Feast
+Twister lolly
+Calippo
+Mini Milk
+Nobbly Bobbly
+Rocket lolly
+Fruit Pastilles lolly
+Carte d'Or
+Edy's
+Gelato Fiasco
+Steve's Ice Cream
+Ample Hills Creamery
+Alden's Organic
+Three Twins Ice Cream
+Straus Family Creamery
+Clover Sonoma
+Julie's Organic
+Stonyfield frozen yogurt
+Ciao Bella
+Haagen-Dazs Spirits
+Oatly ice cream
+Wink Frozen Desserts
+Enlightened Keto
+Rebel Creamery
+Killer Creamery
+Sweet Nothings
+Mikey Likes It
+Odd Fellows
+Morgenstern's
+Malai Ice Cream
+Sweet Rose Creamery
+Carmela Ice Cream
+McConnell's Fine Ice Creams
+Milk Bar ice cream
+Bi-Rite Creamery
+Molly Moon's
+Sweet Cow
+Frost Gelato
+Paciugo
+Rita's Italian Ice
+Jeremiah's Italian Ice
+Ralph's Italian Ices
+Philly Swirl
+Lemon Ice King of Corona
+Mr. Misty
+Sno-Ball
+Hawaiian Shaved Ice
+Kona Ice
+Bahama Buck's
+Sno Biz
+Pelican's SnoBalls
+Sweet CeCe's
+Froyo World
+U-Swirl
+Golden Spoon
+CherryBerry
+Swirls
+Bruster's Real Ice Cream
+Kohr Bros
+Shake Shack custard
+Andy's Frozen Custard
+Rita's Frozen Custard
+Kopp's
+Culver's custard
+Freddy's custard
+Abbott's
+Sheridan's Frozen Custard
+Dairy Queen Blizzard|Blizzard
+Dilly Bar
+Buster Bar
+Baskin-Robbins 31 Flavors|31 Flavors
+MaggieMoo's
+Sloan's Ice Cream
+Handel's
+UDF|United Dairy Farmers
+Turkey Hill Dairy
+Bunny Tracks
+Wells Enterprises
+Dean's Ice Cream
+Mayfield Creamery
+Pet Dairy
+Purity Ice Cream
+Brown's Velvet
+Velvet Ice Cream
+Tillamook Creamery
+Darigold
+Umpqua Dairy
+Alpenrose
+Lappert's
+Dave's Hawaiian Ice Cream
+Roselani
+Cascade Glacier
+Kirkland Signature
+Market Pantry
+Signature Select
+Hill Country Fare
+H-E-B Creamy Creations|Creamy Creations
+Publix Premium
+Wegmans ice cream
+Food Lion ice cream
+Kroger Deluxe
+365 Whole Foods
+Aldi Sundae Shoppe|Sundae Shoppe
+Mochidoki
+Bubbies Mochi
+My/Mo Mochi
+Mikawaya Mochi
+Lotte
+Seolleim
+Haitai
+Jaws Bar
+Screw Bar
+Babambar
+Tank Boy
+Pigbar
+World Cone
+Morinaga
+Morinaga Choco Monaka Jumbo
+Meiji
+Meiji Essel Super Cup
+Glico
+Glico Giant Cone
+Glico Papico
+Pino
+Akagi Nyugyo
+Gari-Gari Kun
+Coolish
+Imuraya Azuki Bar
+Lady Borden
+Shirokuma
+Moow
+Mengniu
+Yili
+Bassett's
+Zhong Xue Gao
+Wall's
+Selecta Philippines
+Magnolia Ice Cream
+Aice
+Campina
+Joyday
+Kwality Wall's
+Amul ice cream
+Havmor
+Naturals Ice Cream
+Cream Bell
+Arun Ice Creams
+Hatsun
+Ibaco
+Hangyo
+Dinshaw's
+Rollick
+Top N Town
+Giani's
+Nirula's
+Polar
+Kalise
+Frigo España
+Camy
+La Menorquina
+Nestlé Extreme
+Sammontana Barattolino
+Motta
+Antica Gelateria del Corso
+Grom gelato
+Venchi gelato
+Amorino gelato
+Langnese
+Schöller
+Bofrost
+Eismann
+Jopa
+Ola
+Ijsboerke
+Hertog IJs
+Miko France
+Extrême
+Kelly's of Cornwall
+Treleavens
+Mackie's
+Yeo Valley ice cream
+Jude's
+Northern Bloc
+Little Moons
+Rowntree's lollies
+Streets Paddle Pop
+Peters Drumstick
+Connoisseur
+Sara Lee ice cream
+Bulla
+Weis Bar
+Gelatissimo
+Cold Rock
+Nestle Chile|Savory
+Bresler
+Helados Holanda
+La Michoacana Premium
+Santa Clara ice cream
+Rochinha
+Jundiá
+Grido
+Freddo
+Persicco
+Cremolatti
+Helados Donofrio
+Coppelia Cuba
+Dondurma
+Mado Dondurma
+Panda Dondurma
+Golf ice cream
+London Dairy
+Dippin' Dots Mini Melts|Mini Melts
+Fruttare
+Chloe's Pops
+Ruby Rockets
+JonnyPops
+Yasso bars
+Snow Monkey
+So Delicious Dairy Free
+Planet Oat frozen dessert
+Daiya frozen dessert
+Ripple frozen dessert
+Cado Avocado
+Tofutti Cuties
+Nightfood
+Nick's Swedish ice cream
+Mammoth Creameries
+Keto Pint
+Eclipse ice cream
+Mr. Freeze ice pops
+Kool-Aid Bursts pops
+Jolly Rancher Freeze Pops
+Welch's fruit bars
+Dole Whip
+Minute Maid Juice Bars
+Whole Fruit bars
+Icee Squeeze
+Frosty|Wendy's Frosty
+McFlurry
+Pozzetto
+Gelateria La Romana
+Badiani
+Vivoli
+Fassi
+Cremeria Monteforte
+Helados Bon
+Helados Sarita
+Helados Pops
+Brigham's
+Annabelle's
+Moose Tracks
+Denali Flavors
+Schwan's
+Froneri
+Unilever Heartbrand|Heartbrand
+Frisco
+Ruby Violet
+Gelupo
+Gelateria Danieli
+Gelato Messina
+Pidapipo
+Roskilly's
+Callestick Farm
+Purbeck Ice Cream
+Marshfield Farm
+Frederick's
+Cadbury ice cream
+Galaxy ice cream
+Bounty ice cream
+Maltesers ice cream
+Twix ice cream bar
+Milky Bar ice cream
+Smarties ice cream
+Aero ice cream
+Crunchie ice cream
+Rolo ice cream
+Kinder Ice Cream
+Ferrero Rocher ice cream
+Milka ice cream
+Big Milk
+Splice
+Norco
+Bungeo Ssamanko
+Pangtoa
+Bibibig
+Mixue
+Zhongjie 1946
+Bright Dairy
+Udders Ice Cream
+Birds of Paradise Gelato Boutique
+Merely Ice Cream
+Apiary
+Gelateria della Palma
+Gelateria Dondoli
+Il Gelato di San Crispino
+Raimo
+Inmarko
+Chistaya Liniya
+Russkiy Kholod
+Ice Fili
+Rud
+Koral
+Zielona Budka
+Grycan
+Ingman
+Engelholms Glass
+Triumf Glass
+SIA Glass
+Premier Is
+Florida Eis
+Valsoia
+Cucciolone
+Nogger
+Twinni
+Hiland Dairy
+Anderson Erickson
+Roberts Dairy
+Ice Cream Club
+Shain's of Maine
+Gelato Petrini
+Jaxson's
+Nielsen's Frozen Custard
+Fieldbrook Foods
+Hershey Creamery
+Galliker's
+Rutter's ice cream
+Dolly Madison ice cream
+Borden ice cream
+Sealtest
+Howard Johnson's ice cream
+Swensen's
+Farrell's
+Snoqualmie Ice Cream
+Mora Iced Creamery
+Lick Honest Ice Creams
+Blue Marble Ice Cream
+Tropical Dreams
+Waiola Shave Ice
+Matsumoto Shave Ice
+SnoWizard
+Hansen's Sno-Bliss
+Plum Street Snowballs
+Imperial Woodpecker Sno-Balls
+Chilly Willee
+Hoodsie Cup
+Big Stick popsicle
+Sorbabes
+Toll House Cookie Sandwich
+Blue Ribbon Classics
+Country Fresh ice cream
+Safeway Select
+Lucerne ice cream
+Bonnie Doon
+Jack & Jill
+R&R Ice Cream
+Richmond ice cream
+Mackie's of Scotland
+Equi's
+Nardini's
+Mancini's
+Strawberry Mivvi
+Cider Lolly
+Tip Top Trumpet
+Tip Top Jelly Tip
+Kapiti ice cream
+Much Moore
+Duck Island
+Lewis Road Creamery
+Little Island
+Deep South
+Rush Munro's
+Monaco Bar
+Serendipity Ice Cream
+Maleny Dairies
+Ice Cream Lab
+Smitten Ice Cream
+Sweet Action
+Little Man Ice Cream
+Big Dipper Ice Cream
+Moomers
+Mitchell's Ice Cream
+Christina's Ice Cream
+Kimball Farm
+Ronnybrook
+Ici Ice Cream
+Cool Moon Ice Cream
+Suika Bar
+Diletto
+Avidesa
+Kri Kri
+EVGA
+Golda
+Strauss ice cream
+Dairy Maid
+Fan Ice
+Mandarine Koueider
+Mihan
+Domino ice cream
+Corner House
+Apsara Ice Creams
+Hocco
+Doumar's
+Bobtail Ice Cream
+Ice Cream Jubilee
+Max & Mina's

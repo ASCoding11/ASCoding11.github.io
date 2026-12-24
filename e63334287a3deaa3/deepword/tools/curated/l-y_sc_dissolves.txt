@@ -43,3 +43,374 @@ limescale
 fish food
 packing peanuts
 denture tablet
+
+[add]
+Instant coffee|instant coffee granules
+Nescafe
+Folgers crystals
+Espresso powder
+Instant tea
+Cocoa powder
+Nesquik
+Ovaltine
+Milo
+Swiss Miss
+Cappuccino mix
+Chai powder
+Matcha powder|matcha
+Coffee creamer|creamer
+Coffee-mate
+Sugar packet
+Cane sugar
+Raw sugar
+Turbinado sugar
+Coconut sugar
+Caster sugar|superfine sugar
+Simple syrup
+Chocolate syrup
+Grenadine
+Sugar substitute|artificial sweetener|sweetener
+Splenda
+Equal sweetener|equal
+Sweet'N Low|sweet n low
+Stevia
+Truvia
+Saccharin
+Aspartame
+Xylitol
+Erythritol
+Monk fruit sweetener
+MSG|monosodium glutamate
+Garlic salt
+Celery salt
+Seasoned salt
+Kosher salt
+Himalayan pink salt|pink salt|himalayan salt
+Iodized salt
+Pickling salt
+Water softener salt
+Aquarium salt
+Stock cube|stock cubes
+Chicken stock powder
+Maggi cube
+Oxo cube
+Gravy granules|gravy mix
+Miso paste
+Dashi powder
+Soup mix
+Cup-a-Soup|cup a soup
+Instant pudding mix
+Pectin
+Baking powder
+Yeast|instant yeast|active dry yeast
+Squash cordial|cordial|squash
+Ribena
+Mio water enhancer|mio|water enhancer
+Flavor Aid
+Country Time lemonade
+Nestea powder
+Liquid I.V.|liquid iv
+Powerade powder
+Pedialyte powder
+Oral rehydration salts|ors
+Prime hydration sticks
+Pre-workout|preworkout
+Creatine
+Collagen powder
+BCAA powder
+Metamucil
+Benefiber
+Fiber powder
+Miralax
+Nuun tablet|nuun
+Berocca
+Effervescent tablet|fizzy tablet
+Fizzy vitamin
+Redoxon
+Goody's powder
+BC powder
+Beechams powder
+Lemsip
+Theraflu
+NyQuil
+Cough syrup
+Throat lozenge|lozenge
+Halls
+Ricola
+Strepsils
+Fisherman's Friend
+Zinc lozenge
+Nicotine lozenge
+Tums
+Rolaids
+Ibuprofen
+Panadol
+Paracetamol
+Melatonin
+Dissolving tablet|orally disintegrating tablet|odt
+Zofran
+Benadryl strips
+Gas-X strips
+Claritin RediTabs
+Sugar pill
+Homeopathic pellets
+Gelatin capsule|capsule|gel cap
+Pill coating
+Dissolvable stitches|dissolving stitches
+Polident
+Efferdent
+Steradent
+Water purification tablet
+Iodine tablet
+Chlorine tablet
+Pool shock
+Dishwasher tablet|dishwasher tab
+Cascade pod
+Finish tablet
+Dishwasher powder
+Laundry powder|washing powder
+Washing soda|soda ash
+Soap flakes
+Soap powder
+Gain flings
+Scent booster beads|scent beads
+Downy Unstopables
+Calgon
+Blueland tablet
+Cleaning tablet
+Descaling tablet
+Coffee machine descaler|descaler
+Clorox toilet tablet
+Lye|sodium hydroxide|caustic soda
+Potassium permanganate
+Ammonium nitrate
+Magnesium sulfate
+Magnesium flakes|magnesium chloride
+Potassium nitrate|saltpeter
+Silver nitrate
+Ammonium chloride
+Zinc sulfate
+Iron sulfate
+Urea
+Fertilizer|fertiliser
+Plant fertilizer spikes
+Bone meal
+Caffeine
+Fluoride
+Sulfur dioxide
+Hydrogen sulfide
+Sulfuric acid
+Hydrochloric acid
+Nitric acid
+Acetic acid
+Ethanol
+Alcohol
+Vodka
+Rubbing alcohol
+Glycerin|glycerine
+Antifreeze
+Acetone
+Methanol
+Hydrogen peroxide
+Snowman
+Snowball
+Icicle
+Hailstone|hail
+Frost
+Sleet
+Iceberg
+Glacier
+Sea ice
+Slushie|slush
+Snow cone
+Italian ice
+Sorbet
+Sherbet
+Gelato
+Frozen yogurt
+Freeze pop|ice pop|otter pop
+Footprints in the sand
+Chalk drawing
+Chalk
+Pastel chalk
+Tempera paint
+Poster paint
+Finger paint
+Crayola washable marker
+Highlighter ink
+Fountain pen ink
+Invisible ink
+Disappearing ink pen
+Water-erasable fabric marker|water soluble marker
+Tie-dye
+Face paint
+Body paint
+Temporary hair dye
+Hair chalk
+Hair gel
+Hair spray
+Mousse
+Temporary tattoo
+Makeup
+Mascara
+Foundation
+Glue stick
+Wallpaper paste
+Papier-mache|paper mache
+Tissue paper
+Kleenex
+Paper towel
+Napkin
+Newspaper
+Receipt
+Sticky note
+Paper straw
+Dissolvable paper|water soluble paper
+Seed paper
+Edible paper|wafer paper
+Sugar glass
+Dissolvable bag|pva bag
+PVA plastic
+Water-soluble 3D printing support|pva filament
+Water-soluble stabilizer|solvy
+Dissolving thread
+Bath fizzer
+Shower steamer
+Bubble bar
+Bath melt
+Bath milk|milk bath
+Bath powder
+Foot soak
+Bath paint
+Tub tints|bath color tablets
+Bath crayon
+Bar of soap
+Liquid soap
+Soap sliver
+Glycerin soap
+Castile soap
+Ivory soap
+Dove soap
+Shower gel
+Bubble solution
+Bubbles
+Foam
+Sea foam
+Whipped cream
+Meringue
+Peeps
+Fudge
+Toffee
+Butterscotch
+Werther's Original
+Peppermint
+Tic Tac
+Altoids
+Pez
+Sweetarts
+Fun Dip
+Pixy Stix
+Sherbet powder|sherbet dip
+Lik-M-Aid
+Sugar crystal
+Sugar coating
+Glaze
+Royal icing
+Fondant
+Sugar flower
+Edible glitter
+Hundreds and thousands|nonpareils
+Sugar pearl
+Honeycomb candy|honeycomb toffee
+Candy floss
+Baby puffs|gerber puffs
+Teething wafer
+Yogurt melts
+Baby cereal
+Rice cereal
+Instant oatmeal
+Instant mashed potatoes
+Communion wafer|host
+Fish flakes
+Plant food tablet
+Limestone
+Gypsum
+Halite
+Salt flat
+Soil
+Topsoil
+Silt
+Sediment
+Bicarbonate
+Carbonate
+Nitrate
+Phosphate
+Sulfate
+Sugar skull
+Sugar sculpture
+Instant noodle seasoning
+Rice paper wrapper
+Warheads
+Dum Dums
+Ring Pop
+Charms candy
+Necco wafers
+Gobstopper|jawbreaker
+Atomic Fireball
+Lemonheads
+Red Hots
+Root beer barrels
+Maple candy
+Rock sugar
+Dextrose
+Glucose
+Fructose
+Sucrose
+Lactose
+Maltodextrin
+Glucose tablets|dextrose tablets
+Glucose gel
+Electrolyte tablets
+Salt tablets
+Potassium citrate
+Sodium nitrate
+Ammonium sulfate
+Potash|potassium carbonate
+Calcium nitrate
+Glauber's salt|sodium sulfate
+Rochelle salt
+Boric acid
+Water glass|sodium silicate
+Formaldehyde
+Writing in the sand
+Fake blood
+Shaving cream
+Hummingbird food|hummingbird nectar
+Toothpaste tablets
+Mouthwash tablets
+Shampoo bar
+Toilet bombs
+Drain cleaner crystals
+Septic tank treatment|rid x
+Pond dye
+Fountain dye
+Bleach tablets
+Campden tablets
+Yeast nutrient
+Priming sugar
+Brewing sugar
+Water flavor drops
+Sugar water
+Instant broth
+Nectar
+Honey stick
+Sugar cane juice
+Instant gravy
+Bath tea
+Hot cocoa bomb|hot chocolate bomb
+Coffee bomb
+Tea bomb
+Sugar wafer
+Rice candy|botan rice candy
+Ostia wafer
+Dissolving confetti

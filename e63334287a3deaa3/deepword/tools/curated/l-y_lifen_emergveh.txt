@@ -52,3 +52,229 @@ Pumper truck
 Tanker truck
 Snowmobile
 Hovercraft
+
+[add]
+Fire engine
+Aerial platform truck|aerial platform
+Tower ladder
+Quint
+Squad truck
+Heavy rescue truck|heavy rescue
+Air and light unit
+Mass casualty bus
+Mobile stroke unit
+Critical care ambulance
+Fly car
+Rapid response vehicle
+First responder car
+Ambulance quad
+Utv|side by side
+Gator utility vehicle
+Fire tender
+Water tender
+Water bomber
+Superscooper|cl 415
+Air tanker
+Very large air tanker
+Lead plane
+Air attack plane
+Helitack helicopter
+Helitanker
+Skycrane|erickson air crane
+Black hawk
+Medevac helicopter|medevac
+Dustoff helicopter
+Pave hawk
+Sea king helicopter
+Jayhawk helicopter
+Dolphin helicopter
+Huey helicopter
+Osprey
+C 130 hercules|hercules
+C 17
+Hospital ship
+Usns mercy
+Usns comfort
+Rnli lifeboat
+All weather lifeboat
+Inshore lifeboat
+Rescue boat
+Rigid inflatable boat|rib
+Zodiac
+Rescue sled
+Amphibious vehicle
+Duck boat
+High water rescue truck|high water vehicle
+Lmtv
+Deuce and a half
+Mrap
+Lenco bearcat|bearcat
+Armored rescue vehicle
+Water cannon truck
+Riot control vehicle
+Decontamination truck
+Decon trailer
+Cbrn vehicle
+Field kitchen|mobile kitchen
+Canteen truck
+Emergency response vehicle
+Fema trailer
+Mobile shower trailer
+Water purification truck
+Supply truck
+Relief truck
+Cargo plane
+Evacuation bus
+Highway assistance truck
+Freeway service patrol
+Road ranger
+Aaa truck
+Breakdown truck
+Recovery truck
+Rotator tow truck
+Crash attenuator truck
+Traffic control truck
+Arrow board truck
+Piste basher
+Mountain rescue land rover
+Land rover defender
+Ski doo
+Argo atv
+Hagglunds|bv206
+Tracked vehicle
+Coast guard response boat
+Flying boat
+Air sea rescue plane
+Catalina flying boat
+Flying doctor plane|royal flying doctor service
+Flying eye hospital
+Field hospital
+Mash unit
+Mobile surgical unit
+Paddy wagon
+Police cruiser|cop car
+Squad car
+Patrol car
+Crown victoria|police interceptor
+Police lamborghini
+Dubai police supercar
+Mercedes sprinter ambulance
+Ford e 350 ambulance
+Pierce fire truck
+E one fire engine
+Seagrave fire truck
+Rosenbauer panther
+Oshkosh striker
+American lafrance
+Thunderbird 2
+Thunderbird 1
+Tow mater|mater
+Red the fire truck
+Ratchet
+Jupiter fire engine
+Robocar poli
+Roy the fire truck
+Rescue bots
+Mobile crane
+Fire department crane
+Firefighting drone
+Rescue drone
+Medical drone|zipline drone
+Defibrillator drone
+Lifeguard drone
+Rescue robot
+Thermite robot
+Colossus robot
+Incident command vehicle
+Battalion chief truck
+Fire marshal car
+Fire investigation van
+Ems supervisor suv
+Fire pickup truck
+Brush rig
+Type 3 engine
+Type 6 engine
+Interface engine
+Crash tender
+Arff truck
+Panther crash tender
+Hose tender
+Foam tender
+Turntable ladder
+Hydraulic platform
+Snorkel truck
+Telesquirt
+Bronto skylift
+Rescue squad
+Mounted police
+Tuk tuk ambulance
+Ambulance rickshaw
+Snowmobile ambulance
+Ambulance sled
+Ambulance hovercraft
+Fireboat
+Police plane
+State police helicopter
+Border patrol truck
+Border patrol helicopter
+Customs boat
+Marine patrol boat
+Lake patrol boat
+River rescue boat
+Ice rescue boat
+Ice rescue sled
+Dive rescue truck
+Technical rescue truck
+Trench rescue truck
+Collapse rescue truck
+Urban search and rescue truck|usar truck
+Rehab bus
+Canteen van
+Air cascade truck
+Breathing air truck
+Light tower truck
+Generator trailer
+Mobile command bus
+Sheriff helicopter
+Sheriff boat
+Game warden truck
+Park ranger truck
+Forest ranger truck
+Lifeguard tower truck
+Beach patrol truck
+Ski patrol atv
+Snowcat ambulance
+Emergency doctor car
+Mountie car|rcmp car
+Volunteer ambulance
+Hatzalah ambulance
+Fire ambulance
+Learjet air ambulance
+Medical helicopter
+Medical jet
+Medical evacuation plane
+Rescue helicopter
+Coastguard helicopter
+Navy rescue helicopter
+Air force rescue helicopter
+Combat rescue helicopter
+Armored personnel carrier
+Military ambulance
+Field ambulance
+Battlefield ambulance
+Tracked ambulance
+Mobile emergency room
+Trauma bus
+Disaster response truck
+Search and rescue truck
+Rescue atv
+Rescue utv
+Rescue snowmobile
+Rescue airboat
+Hoist helicopter
+Search helicopter
+Spotter plane
+Surveillance plane
+Rescue train
+Breakdown train
+Rail crane

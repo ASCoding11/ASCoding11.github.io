@@ -119,6 +119,7 @@ guinea bissau|guinee bissau|guinea bisau|guine bissau|guinea bissao
 cape verde|cape verd|cap vert|capo verde
 mauritania|maurtania|mauratania|mauritiana
 burundi|burandi
+Western Sahara|sahrawi republic|sahrawi arab democratic republic|sadr
 
 [drop]
 # No answer is dropped. Somaliland stays because the list "countries" accepts it too; see [show].

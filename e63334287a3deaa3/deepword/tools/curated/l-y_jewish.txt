@@ -36,3 +36,402 @@ charoset
 bialy
 sabich
 kreplach
+
+[add]
+Chocolate babka
+Cinnamon babka
+Poppy seed hamantaschen|mohn hamantaschen
+Prune hamantaschen|lekvar hamantaschen
+Raspberry rugelach
+Nut rugelach
+Cheese blintzes
+Blueberry blintzes
+Potato knish
+Kasha knish
+Spinach knish
+Sweet potato knish
+Square knish
+Pickled tongue
+Tongue sandwich
+Beef tongue
+Corned tongue
+Stuffed derma|derma
+P'tcha|calf's foot jelly
+Galareta
+Gehakte leber|chopped liver spread
+Egg and onion|eier mit tzibele
+Schav
+Krupnik
+Mushroom barley soup
+Sweet and sour cabbage soup
+Kreplach soup
+Goldene yoich
+Lokshen soup
+Mandlen|soup mandlen
+Knaidlach|kneidlach
+Matzo ball sinkers|sinkers
+Matzo ball floaters|floaters
+Gefilte fish loaf
+Chrain|beet horseradish
+Red horseradish
+White horseradish
+Pickled herring in cream sauce|herring in cream
+Schmaltz herring
+Chopped herring
+Herring salad
+Matjes herring
+Kippered salmon
+Nova lox|Nova
+Belly lox
+Smoked whitefish salad|whitefish salad
+Smoked carp
+Sturgeon
+Smoked sturgeon
+Baked farmer cheese
+Farmer cheese
+Pot cheese
+Lokshen kugel
+Pineapple kugel
+Apple kugel
+Zucchini kugel
+Spinach kugel
+Broccoli kugel
+Cauliflower kugel
+Carrot kugel
+Matzo kugel
+Matzo farfel kugel
+Farfel kugel
+Potato pancakes
+Sweet potato latkes
+Zucchini latkes
+Apple latkes
+Ricotta latkes
+Cheese pancakes
+Matzo meal pancakes
+Bubaleh|bubelach
+Matzo meal
+Matzo pizza
+Chocolate covered matzo
+Matzo toffee
+Matzo granola
+Chocolate matzo
+Egg matzo
+Whole wheat matzo
+Spelt matzo
+Coconut macaroons
+Chocolate macaroons
+Almond macaroons
+Passover sponge cake
+Passover rolls
+Passover brownies
+Passover cake
+Passover cookies
+Zeroa|shank bone
+Beitzah|roasted egg
+Maror|bitter herbs
+Karpas
+Chazeret
+Manischewitz wine|Manischewitz
+Kosher wine
+Kiddush wine
+Kedem grape juice
+Slivovitz
+Arak
+Mahia|mahya
+Schnapps
+Kiddush cake
+Dafina|adafina
+Skhina|s'hina
+Hamin eggs|huevos haminados
+Kubaneh
+Saluf
+Kubbeh hamusta|hamusta
+Kubbeh selek|kubbeh adom
+Bamia
+Mujaddara
+Ijeh
+Kitchri|kichri
+Tbit
+Tunisian sandwich|fricassé sandwich
+Brik
+Cigars|cigares|moroccan cigars
+Moroccan carrot salad
+Harissa
+Merguez
+Shishlik|shashlik
+Turkey shawarma
+Hummus msabbaha|msabbaha
+Ful|ful medames
+Hummus ful
+Hummus with meat|hummus basar
+Pickled turnips
+Israeli pickles
+Pickled green tomatoes
+Half sours|half-sour pickles
+Full sours|full-sour pickles
+Sour tomatoes
+Stuffed grape leaves|dolmas
+Stuffed onions
+Stuffed eggplant
+Stuffed artichokes
+Stuffed vegetables|memulaim
+Leek patties|keftes de prasa
+Spinach patties
+Albondigas
+Fritada
+Spinach fritada
+Bourekas cheese|cheese bourekas
+Potato bourekas
+Spinach bourekas
+Mushroom bourekas
+Pastels
+Sambusak
+Kaak
+Reshas
+Tishpishti
+Travados
+Masapan
+Sutlach
+Ma'amoul|maamoul
+Knafeh|kanafeh
+Tahini halva
+Marble halva
+Chocolate halva
+Halva spread
+Cheese danish
+Rainbow cookies|seven layer cookies
+Ponchiks|pączki
+Bimuelos|bunuelos
+Loukoumades|zvingous
+Lekach
+Cheesecake New York|New York cheesecake
+Jewish coffee cake
+Kamish broit
+Poppy seed cake
+Poppy seed roll
+Kokosh cake|kokosh
+Chocolate krantz
+Kichlach
+Egg kichel
+Pletzlach
+Ingber
+Lekvar
+Plum jam|povidl
+Carrot tzimmes
+Sweet potato tzimmes
+Honey carrots
+Braised short ribs
+Roast beef sandwich
+Corned beef hash
+Pastrami sandwich
+Hot pastrami
+Turkey pastrami
+Salmon pastrami
+Beef fry
+Beef bacon
+Beef salami
+Salami and eggs
+Hebrew National hot dog|Hebrew National
+Kosher hot dog
+Beef bologna
+Sweet and sour meatballs
+Chicken liver
+Chicken with prunes
+Apricot chicken
+Honey chicken
+Goose fat
+Chicken schnitzel
+Turkey schnitzel
+Spring chicken|pargit
+Persian rice|chelow
+Tahdig
+Jeweled rice
+Ghormeh sabzi
+Fesenjan
+Gondi
+Kufteh
+Kuku sabzi
+Ash reshteh
+Abgoosht
+Khoresh
+Bukharian plov|plov
+Oshi sabo
+Samsa
+Bakhsh
+Mamaliga
+Bagel chips
+Onion bialy
+Garlic bagel
+Onion bagel
+Sesame bagel
+Poppy seed bagel
+Plain bagel
+Cinnamon raisin bagel
+Whole wheat bagel
+Pumpernickel bread
+Marble rye
+Seeded rye
+Corn rye
+Black bread
+Challah rolls
+Raisin challah
+Water challah
+Whole wheat challah
+Braided challah
+Challah stuffing
+Matzo stuffing
+Deli mustard
+Spicy brown mustard
+Cel-Ray|Dr. Brown's Cel-Ray
+Seltzer
+Two cents plain
+Fox's U-bet|U-bet syrup
+Kedem tea biscuits|tea biscuits
+Osem
+Elite chocolate
+Klik
+Petel
+Shoko|chocolate milk bag
+Eshel
+Gvina levana|white cheese
+Labneh balls
+Za'atar bread|manakish
+Frena
+Sunflower seeds|garinim
+Kosher candy
+Kosher gummies
+Jelly rings
+Fruit slices
+Smoked fish platter
+Appetizing
+Sable
+Smoked trout
+Pickled salmon
+Salmon croquettes
+Salmon patties
+Pearl couscous
+Israeli couscous
+Green borscht|schav borscht
+Cold borscht
+Hot borscht
+Beet soup
+Cabbage borscht
+Meat borscht
+Ukrainian borscht
+Smoked fish
+Herring
+Pickled fish
+Kneidel
+Lokshen kugel with apples|apple noodle kugel
+Cinnamon rugelach
+Passover brisket
+Sweet and sour brisket
+Brisket sandwich
+Tongue on rye
+Corned beef on rye
+Chopped liver sandwich
+Lox platter
+Bagel and schmear|schmear
+Scallion cream cheese
+Vegetable cream cheese
+Salt stick|salt sticks
+Jewish corn bread
+Mandelbrot with chocolate chips|chocolate chip mandelbrot
+Hamantaschen with chocolate|chocolate hamantaschen
+Nutella hamantaschen
+Date hamantaschen
+Cherry hamantaschen
+Strawberry hamantaschen
+Raspberry hamantaschen
+Apple hamantaschen
+Fig hamantaschen
+Halva hamantaschen
+Leek latkes
+Cauliflower latkes
+Parsnip latkes
+Beet latkes
+Spinach latkes
+Jewish penicillin
+Fried salami
+Herring with sour cream
+Herring and potatoes
+Whitefish spread
+Lox omelet
+Kugel muffins
+Noodle pudding
+Potato pudding
+Borekitas
+Pastelikos
+Pastelitos
+Empanadikas
+Kezada
+Quajado
+Sfongato
+Fijones
+Fasulia
+Avikas
+Pescado frito|fried fish Sephardic
+Arroz con fideos
+Fideos
+Agristada|avgolemono
+Keftes de espinaca
+Keftes de carne
+Mina
+Matzo mina|mina de matzah
+Chicken marbella
+Iraqi amba
+Kubba bamia
+Kubba hamuth
+Kubba mosul
+Kahi
+Kleicha
+Mehshi
+Yaprakh
+Hilbe|hilbeh
+Yemenite coffee
+Gishr|qishr
+Fatut
+Lachuch
+Sabayah
+Fekkas
+Libyan haraimi|haraimi
+Aloo makala
+Chitarnee
+Pishpash
+Malida
+Kosher sushi
+Kosher pizza
+Kosher Chinese food
+Pastrami egg rolls|pastrami egg roll
+Deli pickle
+Health salad
+New pickle|new pickles
+Turkish salad
+Tahini salad
+Green tahini
+Tahini cookies
+Tahini brownies
+Halva ice cream
+Halva cake
+Artik
+Milky
+Hashachar Ha'ole|Hashachar
+Botz|Botz coffee
+Nana tea|mint tea Israeli
+Sachlav|sahlab
+Limonana
+Gazoz
+Goldstar beer|Goldstar
+Maccabee beer|Maccabee
+Israeli wine
+Carmel wine
+Taami
+Kif Kef
+Egozi
+Schnitzel sandwich
+Israeli toast
+Sinniyeh
+Shipudim
+Mangal
+Al ha'esh
+Israeli barbecue
