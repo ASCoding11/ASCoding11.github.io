@@ -17,12 +17,24 @@
   var FACE = { s: 0, e: PI / 2, n: PI, w: -PI / 2 };
   E.front = function (k, f, x, z, y) { return k.at(x, z, FACE[f], y || 0); };
   E.R = function (x0, z0, x1, z1) { return [x0, z0, x1, z0, x1, z1, x0, z1]; };
+  // the parts of an outline that are a roof's edge at height b: not where a tier above goes on in the same wall (a parapet there would hide its windows). null: all of it
+  function free(P, b, T) {
+    var U = T.filter(function (t) { return t[0] < b + 0.2 && t[1] > b + 0.3; }), n = P.length / 2, out = [], cur = null, hit = false, i; if (!U.length) return null;
+    for (i = 0; i < n; i++) {
+      var x = P[i * 2], z = P[i * 2 + 1], j = (i + 1) % n, dx = P[j * 2] - x, dz = P[j * 2 + 1] - z, len = Math.hypot(dx, dz), C = [], at = 0; if (len < 0.02) continue; dx /= len; dz /= len;
+      U.forEach(function (t) { [t[2]].concat(t[3] || []).forEach(function (q) { for (var e = 0; e < q.length; e += 2) { var f = (e + 2) % q.length, ax = q[e] - x, az = q[e + 1] - z, bx = q[f] - x, bz = q[f + 1] - z; if (Math.abs(ax * dz - az * dx) > 0.12 || Math.abs(bx * dz - bz * dx) > 0.12) continue; var u = ax * dx + az * dz, v = bx * dx + bz * dz, lo = Math.max(0, Math.min(u, v)), hi = Math.min(len, Math.max(u, v)); if (hi - lo > 0.05) C.push([lo, hi]); } }); });
+      if (C.length) hit = true; C.sort(function (p, q) { return p[0] - q[0]; }); C.push([len, len]);
+      C.forEach(function (c) { if (c[0] - at > 0.05) { if (!cur || at > 0.05) { cur = [x + dx * at, z + dz * at]; out.push(cur); } cur.push(x + dx * c[0], z + dz * c[0]); } if (c[1] > c[0]) cur = null; at = Math.max(at, c[1]); });
+    }
+    if (hit && out.length > 1) { var l = out[out.length - 1], f = out[0]; if (cur === l && Math.hypot(l[l.length - 2] - f[0], l[l.length - 1] - f[1]) < 0.06) { out[0] = l.concat(f.slice(2)); out.pop(); } }
+    return hit ? out : null;
+  }
   E.stack = function (k, T, style, o) {
     o = o || {}; T.forEach(function (t, i) {
       var a = t[0], b = t[1], q, s, w; if (o.to && b > o.to + 0.1 || o.from && b <= o.from) return; if (o.from) a = Math.max(a, o.from);
       q = typeof style === 'function' ? style(a, b, i, t) : style; if (!q) return; s = q instanceof Array ? q[0] : q; w = q instanceof Array ? q[1] : null; w = Object.assign({ t: Math.min(1.2, (b - a) * 0.15) }, w || {});
       k.prism(t[2], a, b, s, w); (t[3] || []).forEach(function (h) { var H = L.wound(h), n = H.length / 2, j; for (j = 0; j < n; j++) { var m = (j + 1) % n; k.wall(H[m * 2], H[m * 2 + 1], H[j * 2], H[j * 2 + 1], a, b, s, w); } });
-      k.cap(L.wound(t[2]), b, o.roof || 'gravel', { holes: t[3] }); if (o.par) { var par = typeof o.par === 'function' ? o.par(b) : o.par; if (!par) return; if (o.thin && t[2].length > 12) k.cornice(L.wound(t[2]), b, [[0.02, 0], [0.02, o.ph || 1], [-0.4, o.ph || 1]], par); else k.parapet(L.wound(t[2]), b, o.ph || 1, par); }   // thin: without its inner side, for heads with many corners
+      k.cap(L.wound(t[2]), b, o.roof || 'gravel', { holes: t[3] }); if (o.par) { var par = typeof o.par === 'function' ? o.par(b) : o.par; if (!par) return; var pr = o.thin && t[2].length > 12 ? [[0.02, 0], [0.02, o.ph || 1], [-0.4, o.ph || 1]] : null, F = free(L.wound(t[2]), b, T); if (F) F.forEach(function (c) { k.cornice(c, b, pr || [[0, 0], [0, o.ph || 1], [-0.4, o.ph || 1], [-0.4, 0]], par, { open: true }); }); else if (pr) k.cornice(L.wound(t[2]), b, pr, par); else k.parapet(L.wound(t[2]), b, o.ph || 1, par); }   // thin: without its inner side, for heads with many corners
     });
   };
   // an outline cut into boxes: strips along x, each as wide as the outline stays the same
