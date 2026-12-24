@@ -11,8 +11,9 @@ page says only what is half done, what is left and how the pieces were put toget
   chelsea, streets, lowereast, downtown, landmarks, villages, light, life, action, rooms, parks, sound. Only the lead
   merges them. Each one's share is in `tools/letters.txt` (sent 24 December,
   16:40 UTC). Other `claude/gb-*` branches are from the first version: ignore them.
-- The part branches hold commits that are **not merged into the lead branch yet**. This lists them, with how many each has:
-  `for b in $(git branch -r | grep -oE 'origin/claude/gb-(action|cars|chelsea|downtown|eastside|landmarks|life|light|lowereast|mideast|parks|people|rooms|screens|shops|sound|story|streets|timessquare|villages|yards)$'); do echo "$(git rev-list --count origin/claude/peaceful-cori-5rai6h..$b) $b"; done`
+- All 21 part branches are merged into the lead branch (24 December, evening): nothing of theirs is waiting. The other
+  `claude/gb-*` branches (fairer, fill-gaps, fists, foot, hot-jobs, landmarks-2, low-models, lunch, medals, music, pay-hot, small)
+  change files of the first version that no longer exist: left out for good.
 - Nothing is live for players. The preview opens only from the admin page.
 
 ## Houston Street over the FDR Drive
@@ -36,7 +37,7 @@ the loop itself, and the park paths by the ramps end at the wall.
 
 ## Left, most important first
 
-1. Merge the part branches, then test (see below). Yards says 18b1f42a6 is ready.
+1. ~~Merge the part branches~~ (done), then the tests that are left (see below).
 2. ~~Houston Street's overpass~~ (done).
 3. Photo check of fronts by address: `tools/photos/byaddress.py` puts 1,866 buildings beside a street photograph. Take in the
    parts' corrections, then `tools/city/fixes.py`, `node tools/city/over.js`, `tools/landmarks/near.js`,
@@ -59,9 +60,6 @@ the loop itself, and the park paths by the ramps end at the wall.
 
 ## Reported in the last minutes, not followed up
 
-- Lower East Side: about 75 landmark style names (`S('name', ...)`) are used in two files, and the later one silently wins, so
-  some houses may have wrong colours (stP, elG, chP, sgP, weP, fmW, brown, neonR ...). A rule in `tests/list-check.js` would find
-  them all.
 - Lower East Side: on its branch the test "shells within budget" fails (limit 560,000 triangles). Landmarks pushed a cure
   (704c4b3b0, 555,938): merge that one first, then test again.
 - `tools/landmarks/lowereastwhere.py` (Lower East Side's branch) lists street photos by the place they were taken from; useful for
@@ -75,9 +73,6 @@ the loop itself, and the park paths by the ramps end at the wall.
   whether corrections already put there took effect.
 - Midtown East: the walk over the Brooklyn Bridge in `landmarks-check` fails now and then by chance: run it again first.
 - East Side: 425 Fifth, 10 East 40th and 275 Madison are still wrong; they are in Midtown East's files (`mideast-towers`).
-- Story: City Patrol can't arrest a player in the garbage truck (`arrest()` in `js/police.js` measures from the vehicle's middle).
-- Streets: its branch mends open water along Fulton Street beside the Memorial, which the lead branch still has. It already raises
-  `roads.js` to 34, `WORK` to 22, `paint.json` to 35 and `paving.png` to 6.
 - Yards: the new ball field at East 15th Street has no floodlights, and its clay is buff where the real one is orange.
 
 ## Not tested on this state
