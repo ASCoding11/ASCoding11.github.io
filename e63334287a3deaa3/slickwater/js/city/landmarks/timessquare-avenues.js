@@ -130,9 +130,9 @@
   function hip(k, x0, z0, x1, z1, y, h, o) { x0 -= o; z0 -= o; x1 += o; z1 += o; var m = Math.min(x1 - x0, z1 - z0) / 2, a = [x0, y, z0], b = [x1, y, z0], c = [x1, y, z1], d = [x0, y, z1], w = x1 - x0 > z1 - z0, p = w ? [x0 + m, y + h, (z0 + z1) / 2] : [(x0 + x1) / 2, y + h, z0 + m], q = w ? [x1 - m, y + h, (z0 + z1) / 2] : [(x0 + x1) / 2, y + h, z1 - m];
     (w ? [[d, c, q, p], [b, a, p, q], [c, b, q], [a, d, p]] : [[d, c, q], [b, a, p], [c, b, p, q], [a, d, q, p]]).forEach(function (f) { k.poly(f, 'avTileR'); }); k.flat([x0, z0, x1, z0, x1, z1, x0, z1], y, 'avTerra', { down: true }); }
   function warwick(k) {
-    hip(k, 299, -760.6, 306.5, -746.5, 115.8, 3.2, 0.7); hip(k, 308.4, -754.2, 317, -740, 108.3, 2.6, 0.6); hip(k, 294.7, -746.5, 306, -740, 108.3, 2.2, 0.6);
+    hip(k, 297.5, -758.3, 308.2, -746.5, 117, 5, 0.8); hip(k, 308.4, -754.2, 317, -740, 109.6, 4, 0.8); hip(k, 294.7, -746.4, 308.3, -740, 109.6, 3, 0.8);
     // belvederes: tall arches just under the tiles
-    k.at(298, -753.4, -Math.PI / 2); [-3.6, 0, 3.6].forEach(function (u) { k.face(-1.3 + u, 0.06, 1.3 + u, 0.06, 109.6, [0, 0, 2.6, 0, 2.6, 5.4, 0, 5.4], [k.arch(1.3, 0.5, 1.5, 3.2, 8)], 'avTerra', { off: 0.1, deep: 0.25, fill: 'avWarw' }); });
+    k.at(297.4, -752.4, -Math.PI / 2); [-3.6, 0, 3.6].forEach(function (u) { k.face(-1.3 + u, 0.06, 1.3 + u, 0.06, 109.6, [0, 0, 2.6, 0, 2.6, 5.4, 0, 5.4], [k.arch(1.3, 0.5, 1.5, 3.2, 8)], 'avTerra', { off: 0.1, deep: 0.25, fill: 'avWarw' }); });
     k.at(287.3, -747, -Math.PI / 2); k.box(0, 1.9, 6.4, 3.8, 4, 4.5, 'avGrn', { plain: true, under: true }); k.letters('THE FIDGET', 0, 4.08, 3.84, 0.34, 'avTerra', { r: 0.5 }); k.at();
   }
   // the hotel of 1930 on the park: pale stone under and on top, brown brick between, canopies to both streets
