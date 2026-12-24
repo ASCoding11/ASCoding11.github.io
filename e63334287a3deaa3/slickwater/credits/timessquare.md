@@ -115,3 +115,13 @@ One Times Square. Published: roof 110.6 m ([Skyscraper Center](https://www.skysc
 which wall the lifts run up (here 42nd Street), how many screens there are and where, the glass top's shape, the height of the pole. The deck's glass is shown by its posts and rails only.
 
 The 41st Street side of the glass tower's wing was not seen in any photo: it is made like the 40th Street side.
+
+## The walk of December 2026: Seventh Avenue and Broadway, 34th to 59th Street, a picture every 60 m both ways
+
+Ten weak spots were built anew or put right:
+
+- **463, 469, 491, 501 and 729 Seventh Avenue**: their walls on 35th, 36th, 37th, 38th and 48th Street were bare down to the sidewalk, because `tools/landmarks/westcakes.py` looks for streets only up to x = 150. `garment-sides.js` gives them their second street front.
+- **478 Seventh Avenue**: after the photo [478 Seventh Avenue.jpg](https://commons.wikimedia.org/wiki/File:478_Seventh_Avenue.jpg) by Beyond My Ken, Wikimedia Commons, CC BY-SA 4.0 (looked at only). Its street floor isn't in the photo and is a guess; the height is the City's.
+- **1407 Broadway**: bands of green brick and ribbons of windows, streamlined shopfronts, after the [Historic Districts Council](https://hdc.org/ely-jacques-kahn-skyscraper-throwing-out-its-windows). The windows of 1950 were being replaced in 2007; what the new ones look like, the shade of the green and the steel hood over the shops are guesses.
+- **790 Seventh Avenue** and **230 W 55th Street**: outlines and steps are the City's, the brick's colour comes from the government's aerial photos (`tools/photos/air.py`, public domain); how the windows are grouped is a guess.
+- **The Winter Garden's back on Seventh Avenue**: piers, posters and the iron balcony are guesses; no open photo was found.

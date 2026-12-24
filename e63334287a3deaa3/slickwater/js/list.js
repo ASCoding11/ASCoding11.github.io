@@ -151,9 +151,11 @@
       city/landmarks/midwest7
       city/landmarks/chelsea-lofts
       city/landmarks/midwest-cakes
+      city/landmarks/garment-sides
       city/landmarks/midwest8
       city/landmarks/midwest9
       city/landmarks/midwest-towers
+      city/landmarks/timessquare-own
       city/landmarks/midwest10
       city/landmarks/midwest-public
       city/landmarks/midwest11
