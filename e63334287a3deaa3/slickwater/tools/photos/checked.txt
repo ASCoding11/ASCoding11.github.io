@@ -125,3 +125,4 @@
 251	18 EAST 41 STREET	ok: wall, windows and outline agree as far as the photograph shows
 252	284 MADISON AVENUE	fixed: tan brick; still too light in the sun
 264	101 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+35	480 PARK AVENUE	fixed: arches at the street; still missing: the tall broken crown
