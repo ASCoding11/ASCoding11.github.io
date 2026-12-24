@@ -484,7 +484,7 @@
       for (var i = o.rows.length - 1; i >= 0; i--) if (met(H, o.cut[i]) || full.has(o.rows[i].wing || o.rows[i]) || met(W, o.cut[i], 0.8, kind, out(o.rows[i]))) { L.spared.push(o.id + ' ' + o.rows[i][0]); o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); }
       o.cut.forEach(function (c, i) { put(W, [c[0], c[1], 1, kind, out(o.rows[i])]); });
     });
-    L.list = L.list.filter(function (o) { if (o.outline && room(o.outline)) { L.spared.push(o.id); return false; } return !o.rows || o.rows.length; });   // (o.outline: of a house that isn't in a list, [x, z, ...], so that it can be left out for a room)
+    L.list = L.list.filter(function (o) { var pl = !o.outline && !o.rows && L.D && L.D[o.id]; if (room(o.outline || pl && pl.l && pl.l[0][2])) { L.spared.push(o.id); return false; } return !o.rows || o.rows.length; });   // (o.outline: of a house that isn't in a list, [x, z, ...], so that it can be left out for a room; one drawn from L.plans has its ground floor there)
     // a group is as far off as its middle, not as its first house: else the last ones of a long row never got their close work (never into another tile: what is local goes with its own)
     L.list.forEach(function (o) { if (!o.rows) return; var X = o.cut.map(function (c) { return c[0]; }), Z = o.cut.map(function (c) { return c[1]; }), x = (Math.min.apply(0, X) + Math.max.apply(0, X)) / 2, z = (Math.min.apply(0, Z) + Math.max.apply(0, Z)) / 2; if (Math.floor(x / 256) === Math.floor(o.x / 256) && Math.floor(z / 256) === Math.floor(o.z / 256)) { o.x = x; o.z = z; } });
   }
