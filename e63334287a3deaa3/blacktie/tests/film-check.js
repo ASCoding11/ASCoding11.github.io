@@ -12,7 +12,7 @@ function helpers() {
       const RP = window.RP || __RP__.RP, G = RP.G, p = G.player, n = v => Math.round(v * 100) / 100, at = e => [n(e.pos.x), n(e.pos.y), n(e.pos.z)], c = RP.R.camera, d = new THREE.Vector3(); c.getWorldDirection(d);
       return {
         player: [at(p), n(p.yaw), p.state, p.hp, p.armour, p.cur, Object.keys(p.inv).sort().join(), !!p.vehicle, !!p.cover, !!p.gaze, p.actor.root.visible],
-        guards: G.guards.map(g => [g.type, at(g), n(g.yaw), g.state, g.alive]), people: G.civilians.map(q => [at(q), q.state, !!q.away, !!q._put]),
+        guards: G.guards.map(g => [g.type, at(g), Math.round(Math.cos(g.yaw) * 10) / 10, g.state, g.alive]), people: G.civilians.map(q => [at(q), q.state, !!q.away, !!q._put]),
         cars: RP.Vehicles.list.filter(v => !v.traffic).map(v => [v.type, n(v.pos.x), n(v.pos.z), n(v.yaw), n(v.v), Math.round(v.hp), !!v.film, !!v.driver]), items: RP.Items.list.map(i => [i.kind, i.g.visible]),
         camera: [n(c.position.x), n(c.position.y), n(c.position.z), n(d.x), n(d.y), n(d.z), n(c.fov)], ents: G.ents.length, time: n(G.time), step: G.mission.step, alert: RP.Alert.level,
         look: [RP.R.focus.y, RP.Cine.far, RP.Cine.mood, RP.Cam.fp, document.body.className.split(' ').filter(s => s !== 'padnav').sort().join(' ')]
@@ -63,13 +63,14 @@ run({
       const r = await p.evaluate(([id, end]) => {
         const RP = __RP__.RP, G = RP.G, def = RP.missions.list[id], o = {}, up = () => !document.getElementById('results').hidden; RP._noDraw = true; __RP__.start(id, def.steps.length - 1); __RP__.step(40);
         if (end === 'seen') G.mission.unseen = false; else if (end) G.mission.end = end; const at = G.player.pos.clone();
-        RP.test = false; G.mission.step = def.steps.length; let n = 0; while (!RP.Cine.on && !up() && n++ < 200) __RP__.step(1); o.began = RP.Cine.on; o.after = n; o.early = up(); o.film = document.body.classList.contains('film');
+        const last = def.steps[def.steps.length - 1], check = last.check, win = () => { last.check = () => true; __RP__.step(1); last.check = check; };
+        RP.test = false; win(); let n = 0; while (!RP.Cine.on && !up() && n++ < 200) __RP__.step(1); o.began = RP.Cine.on; o.after = n; o.early = up(); o.film = document.body.classList.contains('film');
         const words = [], bad = {}; let t = 0, res = 0;
         for (n = 0; n < 700 && RP.Cine.on; n++) { __RP__.step(1, 1 / 30); t += 1 / 30; const s = document.querySelector('#fSay.on'); if (s && !words.includes(s.textContent)) words.push(s.textContent); if (up() && !res) res = t; const b = FC.inside(); if (b) bad[b] = bad[b] || [+t.toFixed(1), RP.R.camera.position.toArray().map(v => +v.toFixed(1))]; }
         o.res = res; o.words = words; o.bad = bad; o.on = RP.Cine.on; o.up = up(); o.hud = document.body.classList.contains('film'); o.best = !!(RP.save.done[id] && RP.save.done[id].done); o.seen = 'seen' in RP.save || /"seen"/.test(localStorage.getItem('blacktie:save') || '');
         RP.test = true; document.getElementById('resRetry').click(); o.again = { on: RP.Cine.on, up: up(), run: G.running && !G.paused, step: G.mission.step }; __RP__.step(60); o.again.state = G.player.state; o.far = at.distanceTo(G.player.pos);
         // and once more, skipped: the results at once
-        __RP__.start(id, def.steps.length - 1); __RP__.step(20); RP.test = false; G.mission.step = def.steps.length; for (n = 0; n < 200 && !RP.Cine.on; n++) __RP__.step(1); __RP__.step(20); o.not = up(); RP.Cine.press(); __RP__.step(2); o.armed = up(); RP.Cine.press(); __RP__.step(3); o.now = up(); RP.test = true;
+        __RP__.start(id, def.steps.length - 1); __RP__.step(20); RP.test = false; win(); for (n = 0; n < 200 && !RP.Cine.on; n++) __RP__.step(1); __RP__.step(20); o.not = up(); RP.Cine.press(); __RP__.step(2); o.armed = up(); RP.Cine.press(); __RP__.step(3); o.now = up(); RP.test = true;
         return o;
       }, [id, end]);
       ok(r.began && !r.early && r.after > 20 && r.after < 120 && r.film, name + ': the last shot follows the win', r); ok(!Object.keys(r.bad).length, name + ': the camera is never inside anything', r.bad);

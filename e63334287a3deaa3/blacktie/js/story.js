@@ -14,6 +14,8 @@
   function turn(a, b, k0, k1) { return function (S, k, out) { var t = M.smooth((k - k0) / (k1 - k0)); return out.set(M.lerp(a[0], b[0], t), M.lerp(a[1], b[1], t), M.lerp(a[2], b[2], t)); }; }
   // at somebody who moves, `up` metres above their feet
   function at(e, up) { return function (S, k, out) { var q = e.rpos || e.pos; return out.set(q.x, q.y + up, q.z); }; }
+  // the camera waits, looking at a place, until somebody has walked into the picture, and then goes along with them
+  function until(e, up, x, y, z, k0, k1) { return function (S, k, out) { var q = e.rpos || e.pos, t = M.smooth((k - k0) / (k1 - k0)); return out.set(M.lerp(x, q.x, t), M.lerp(y, q.y + up, t), M.lerp(z, q.z, t)); }; }
 
   // the focus stays on somebody
   function on(e) { return function () { return RP.R.camera.position.distanceTo(e.pos); }; }
@@ -44,8 +46,8 @@
           on: function () { v.book = v.book || S.add(RP.Items.book('ledger')); v.book.position.set(-177.74, 24.85, 20.38); v.book.rotation.y = PI + 0.22; S.at(v.guard, -171.4, 28.5, -PI / 2, 24.05); v.on = 0; },
           step: function (S, dt, t) { if (t > 1.5 && !v.on) { v.on = 1; S.walk(v.guard, [[-172.6, 28], [-174.1, 27.3]], 1.35, { face: PI }); } if (t > 5.4 && v.on < 2) { v.on = 2; S.walk(v.guard, [[-175.4, 27.5], [-179, 28.6]], 1.4, { start: true, end: false }); } },
           cap: [[0.4, 3.1, 'Radio: His ledger is on the desk in his study.'], [3.5, 6.1, 'Radio: Take it. Don\'t wake the house.']] },
-        // below the garden: the agent goes by, out from under the rocks
-        { t: 6.4, home: true, ease: 'both', me: true, fov: 40, cam: [[-144.75, 17.25, -19.7], [-144.7, 17.5, -19]], look: at(p, 1.25),
+        // below the garden, under the lemons: the agent walks into the picture, out from under the rocks
+        { t: 6.4, home: true, ease: 'both', me: true, fov: 40, cam: [[-144.75, 17.4, -19.7], [-144.7, 17.6, -19]], look: until(p, 1.25, -146.7, 17.75, -13, 0.06, 0.5),
           on: function () { S.at(p, -145.75, -19.7, 0); S.walk(p, [[-145.95, -17], [-146, -14]], 1.35, { face: -0.65 }); },
           cap: [[0.8, 4.8, 'Radio: You were never at this party. Keep it that way.']] }
       ] };
