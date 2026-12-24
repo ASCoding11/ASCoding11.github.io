@@ -252,6 +252,9 @@
       for (var i = D.start; i < D.start + D.count; i += 3) if (on(I.array[i]) && on(I.array[i + 1]) && on(I.array[i + 2])) { I.array[i + 1] = I.array[i + 2] = I.array[i]; any = true; } if (any) I.needsUpdate = true;
     });
   });
+  // a shadow is always drawn from the shorter list: nobody counts the rings on a tray by their shadow
+  function thin() { var g = this.rg[1]; this.geometry.setDrawRange(g[0], g[1]); }
+  function whole() { var r = X.all[this.roomId], g = this.rg[r && r.away ? 1 : 0]; this.geometry.setDrawRange(g[0], g[1]); }
   // the others draw that shorter list too while the camera is more than 18 m outside the room, where its few centimetres are two pixels (both lists lie one behind the other in the same index)
   function coarser(r) {
     var c = R.camera.position, q = r.loc(c.x, c.z), b = r.bbox, y = c.y - r.fl, d = Math.hypot(Math.max(b.min.x - q.x, 0, q.x - b.max.x), Math.max(b.min.y - y, 0, y - b.max.y), Math.max(b.min.z - q.z, 0, q.z - b.max.z)), a = d > (r.away ? 16.5 : 18); if (a === !!r.away) return;
@@ -299,7 +302,7 @@
     r.parts = {}; r.partL = []; r.meshes = []; r.away = false;
     H.parts.forEach(function (q, i) {
       var P = null, base; if (i) { P = r.parts[q.name] = new Part(r, q, i); r.partL.push(P); base = P.g; G.add(base); } else base = G;
-      for (k in MM) if (q[k]) { var rg = lean(p, k) && q.lo ? q.lo[k] || [0, 0] : q[k], m = mesh(r, r.g[k], rg, MM[k], k + i); if (r.g[k].lo && q.lo) m.rg = [rg, q.lo[k] ? [r.g[k].lo + q.lo[k][0], q.lo[k][1]] : [0, 0]]; if (i) { ball(m.geometry, r.g[k], rg); m.frustumCulled = true; } m.matrix.makeScale(1 / 512, 1 / 512, 1 / 512); m.castShadow = k === 'S' || k === 'V'; m.receiveShadow = k !== 'D'; if (k === 'O') m.receiveShadow = true; m.renderOrder = k === 'D' ? 2 : 0; m.kind = k; base.add(m); r.meshes.push(m); if (P) P.m.push(m); }
+      for (k in MM) if (q[k]) { var rg = lean(p, k) && q.lo ? q.lo[k] || [0, 0] : q[k], m = mesh(r, r.g[k], rg, MM[k], k + i); if (r.g[k].lo && q.lo) m.rg = [rg, q.lo[k] ? [r.g[k].lo + q.lo[k][0], q.lo[k][1]] : [0, 0]]; if (m.rg) { m.onBeforeShadow = thin; m.onAfterShadow = whole; m.roomId = r.id; } if (i) { ball(m.geometry, r.g[k], rg); m.frustumCulled = true; } m.matrix.makeScale(1 / 512, 1 / 512, 1 / 512); m.casts = (k === 'S' || k === 'V') && !(P && /^(loot|dial|camera|thing)$/.test(P.kind)); m.castShadow = m.casts; m.receiveShadow = k !== 'D'; if (k === 'O') m.receiveShadow = true; m.renderOrder = k === 'D' ? 2 : 0; m.kind = k; base.add(m); r.meshes.push(m); if (P) P.m.push(m); }
     });
     // glass
     var by = {}; H.glass.forEach(function (g) { (by[g.part] = by[g.part] || []).push(g); }); r.gm = glassMat(); Object.assign(r.gm.uniforms, { tEnvR: uni.tEnvR, uBox: r.boxU, uRmO: pl }); r.mats.push(r.gm);
@@ -518,7 +521,7 @@
       for (i = 0; i < X.list.length; i++) {
         r = X.list[i]; if (r.st !== 'in') continue; r.d = Math.hypot(f.x - r.x, f.z - r.z); if (r.d < bd && Math.abs((f.y || 0) - r.fl) < 12) { bd = r.d; best = r; }   // (not the lobby's, 94 floors up)
         if (r.la !== r.ta || r.lb !== r.tb) { var k = (r.lv || 1e9) * dt; r.la = M.clamp(r.ta, r.la - k, r.la + k); r.lb = M.clamp(r.tb, r.lb - k, r.lb + k); }
-        if (R.qname === 'low') far(r); else coarser(r); mixLight(r); var sh = r.d < 32; if (r.sh !== sh) { r.sh = sh; r.meshes.forEach(function (m) { m.castShadow = sh && (m.kind === 'S' || m.kind === 'V'); }); } if (r.def.frame) r.def.frame(r, dt);
+        if (R.qname === 'low') far(r); else coarser(r); mixLight(r); var sh = r.d < 32; if (r.sh !== sh) { r.sh = sh; r.meshes.forEach(function (m) { m.castShadow = sh && m.casts !== false && (m.kind === 'S' || m.kind === 'V'); }); } if (r.def.frame) r.def.frame(r, dt);
         if (r.def.lamps && RP.Night.k > 0.02) r.def.lamps.forEach(function (q) { var a = r.at(q[0], 0, q[2]), v = q[4]; RP.Night.spot(a.x, r.fl + q[1], a.z, q[3], v, v * 0.76, v * 0.5); });   // def.lamps: what the lamps over its sign throw on the wall and the pavement: x, y, z, how far, how much
       }
       if (best) { E.uRmL.value.set(best.la * X.K.lamp, best.lb * X.K.lamp, 1); } useVol(best); under();
