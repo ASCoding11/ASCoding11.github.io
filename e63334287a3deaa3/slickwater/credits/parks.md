@@ -20,7 +20,7 @@ our own shape on the old shed's place, not the artwork that stands there; so is 
 
 The Reservoir's shore is the city map's own; its railing, stone edge and track are laid along it by our own script.
 
-Union Square's steps stand where the map has them; how high they rise is our guess.
+Union Square's steps stand where the map has them; the whole square's ground (`tools/parks/heights.py`), its terrace, walls and how high the steps rise are measured in NOAA's laser scan of New York of 2017 (data set 9306, public domain).
 
 The zoo's pool and colonnade stand on their true outlines; posts, trellis, rocks and sea lions are ours.
 
