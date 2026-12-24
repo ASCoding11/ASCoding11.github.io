@@ -2,7 +2,7 @@
  * Agent 00X's Locker, checked in a real browser: `node e63334287a3deaa3/blacktie/tests/locker-check.js` from the repo
  * root (it serves the folder itself; needs Playwright). Three parts run at the same time; name one to run it alone:
  *   gate   a visitor sees no trace of the Locker and wears nothing; saved strings that are wrong or unknown are plain;
- *          the earned looks are earned by exactly what they say; looks change no number the game plays by
+ *          no look is earned by playing, and one an old save earned is kept; looks change no number the game plays by
  *   looks  every look draws something of its own, in the preview; nothing overflows on a computer or a phone
  *   shop   what a player would get if the shop were open (the catalogue answered with live: true, the test wallet)
  * SHOTS=<folder> keeps pictures of the screen.
@@ -41,23 +41,10 @@ const PARTS = {
     });
     ok(n.same, 'looks change no number', [n.a, n.b]); ok(n.bow && n.gl && n.gun, 'the agent in a mission wears the suit, sunglasses and finish', n);
     ok(n.cars.length && n.cars.every(c => c[0] !== c[1]), 'the waiting Spiders are painted, the traffic’s are not', n.cars);
-    // earning, through the game's own finish line
-    const e = await p.evaluate(() => {
-      const K = RP.Locker.kit, L = RP.missions.list, has = t => K.state().e.indexOf(t) >= 0, host = document.createElement('div'), R = {};
-      const fin = (id, o) => { o = o || {}; RP.settings.difficulty = o.diff || 'normal'; const m = { id, def: L[id], unseen: !!o.unseen }; RP.G.mission = m; RP.G.player.kills = o.kills || 0; RP.G.player.shots = o.shots || 0; RP.G.player.hits = o.hits || 0; RP.Run.stats.takedowns = o.td || 0; if (o.diff === 'hard') { RP.Locker.start(); RP.G.mission = m; } else RP.Locker.start(); if (o.eased) { RP.settings.difficulty = 'easy'; RP.emit('guardDown', {}, {}); RP.settings.difficulty = 'hard'; } RP.Locker.finished(o.won !== false, L[id], m, !o.mid, host); };
-      fin('villa', { unseen: true, kills: 3, mid: true }); R.ghostNotFromCheckpoint = !has('s61'); fin('villa', { unseen: true, kills: 3, won: false }); R.ghostNotWhenLost = !has('s61'); fin('villa', { kills: 1, unseen: true }); R.ghost = has('s61'); R.cleanNotWithKills = !has('g62');
-      fin('villa', { td: 1 }); R.cleanNotWithTakedowns = !has('g62'); fin('villa', {}); R.clean = has('g62');
-      fin('piazza', { shots: 10, hits: 4 }); R.aimNotAt40 = !has('g61'); fin('piazza', { shots: 0, hits: 0 }); R.aimNotWithoutShots = !has('g61'); fin('piazza', { shots: 10, hits: 5 }); R.aim = has('g61');
-      fin('chase'); fin('chase'); R.rallyNotYet = !has('c61'); fin('chase'); R.rally = has('c61');
-      fin('villa', { diff: 'hard' }); fin('piazza', { diff: 'hard', shots: 1 }); fin('chase', { diff: 'hard', eased: true }); R.hardNotIfEased = !has('s62'); fin('chase', { diff: 'hard' }); R.hard = has('s62');
-      R.flagNotYet = !has('c62'); fin('free'); R.flag = has('c62');
-      const c0 = K.counter('guards'); for (let i = c0; i < 99; i++) RP.emit('guardDown', {}, {}); R.bronzeNotAt99 = !has('f61'); RP.emit('guardDown', {}, { takedown: true }); R.bronze = has('f61');
-      for (let i = K.counter('takedowns'); i < 24; i++) RP.emit('guardDown', {}, { takedown: true }); R.quietNotAt24 = !has('f62'); RP.emit('guardDown', {}, { takedown: true }); R.quiet = has('f62'); return R;
-    });
-    Object.keys(e).forEach(k => ok(e[k], 'earning: ' + k));
-    // turning it to Hard at a checkpoint doesn't make an easy run a hard one; Hard from the start stays Hard through a retry
-    const h = await p.evaluate(() => { const t = window.__RP__, go = d => { RP.settings.difficulty = d; t.start('villa'); const P = RP.G.player; P.pos.set(-171, 20.4, 8); t.step(4); RP.settings.difficulty = 'hard'; t.start('villa', RP.Run.cp); return RP.Locker.eased(); }; return [go('normal'), go('hard'), RP.Run.cp]; });
-    ok(h[0] === true && h[1] === false && h[2] === 1, 'Hard counts only from the start', h);
+    // nothing done in the game gives a look: every mission finished on Hard, every goal, every medal
+    const e = await p.evaluate(() => { const K = RP.Locker.kit, L = RP.missions.list, host = document.createElement('div'); RP.settings.difficulty = 'hard'; for (const id in L) for (let i = 0; i < 4; i++) { const m = { id, def: L[id], unseen: true }; RP.G.mission = m; RP.G.player.kills = 0; RP.Locker.start(); for (let q = 0; q < 40; q++) RP.emit('guardDown', {}, { takedown: true }); RP.Locker.finished(true, host); }
+      return { e: K.state().e, c: Object.keys(K.state().c || {}).filter(k => k !== 'wins'), said: host.textContent, earn: Object.values(K.items).flat().filter(i => i && i.earn).length, cfg: (K.cfg.earned || []).length }; });
+    ok(!e.e.length && !e.c.length && !e.earn && !e.cfg && !/earn/i.test(e.said), 'nothing is earned by playing, and nothing counted but the wins the Locker.s one note waits for', e);
     ok(await p.evaluate(() => { const K = RP.Locker.kit, L = window.BackRoomLang, miss = []; Object.keys(K.items).forEach(s => K.items[s].forEach(i => { if (!i.name || !i.desc || !i.rarity) miss.push(i.name); })); return miss.length ? miss : true; }) === true, 'every look has a name, a rarity and a description');
   },
   async looks(b) {
@@ -109,18 +96,15 @@ const PARTS = {
       ok(await p.evaluate(() => { const b = document.getElementById('lockerShop'); b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), `${w}x${h}: the way to the shop can be pressed`);
     }
     await p.setViewportSize({ width: 1000, height: 640 });
-    await p.evaluate(() => RP.Locker.kit.pick('car', 61)); ok(/To earn it/.test(await p.evaluate(() => document.querySelector('.lk-info').innerText)) && !(await p.$('#lockerShop')), 'an earned look is in no drop');
-    ok(await p.evaluate(() => { RP.Locker.kit.wear('car', 61); return RP.Locker.kit.wire() === 's3'; }), 'an unearned look can’t be worn');
+    await p.evaluate(() => RP.Locker.kit.pick('car', 61)); ok(/\d% chance in/.test(await p.evaluate(() => document.querySelector('.lk-info').innerText)) && !/earn/i.test(await p.evaluate(() => document.querySelector('.lk-info').innerText)) && !!(await p.$('#lockerShop')), 'a look that used to be earned is in the drops');
+    ok(await p.evaluate(() => { RP.Locker.kit.wear('car', 61); return RP.Locker.kit.wire() === 's3'; }), 'and can’t be worn before it is won');
     await p.reload(); await p.waitForFunction('window.__ready && window.__captains', null, { timeout: 90000 }); await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction(() => RP.Locker.kit.wire() === 's3', null, { timeout: 15000 }).catch(() => {});
     ok(await p.evaluate(() => RP.Locker.kit.wire()) === 's3', 'still worn after a reload');
-    // the six for extra goals and medals: in no drop, told how, given when earned, kept and worn after a reload
-    const SIX = [['suit', 63], ['suit', 64], ['finish', 63], ['shades', 63], ['car', 63], ['car', 64]], six = () => p.evaluate(l => { const K = RP.Locker.kit; if (!K.isOpen()) document.getElementById('btnLocker').click(); return l.map(([s, n]) => { K.pick(s, n); const it = K.items[s].find(i => i && i.no === n), C = window.BackRoomCosmetics; return { owns: K.owns(it), told: document.querySelector('.lk-info').innerText.includes('To earn it: ' + it.how), shop: !!document.getElementById('lockerShop'), odds: !!(C && C.odds && C.odds(it.id)), name: it.name }; }); }, SIX);
-    const LISTS = ['e63334287a3deaa3/shop/catalog/blacktie.js', 'functions/_catalog.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join();
-    let q = await six(); ok(q.every(x => !x.owns && x.told && !x.shop && !x.odds && !LISTS.includes(x.name)), 'the six: how to earn them, and no way to win them', q);
-    await p.evaluate(() => localStorage.setItem('blacktie:save', JSON.stringify({ v: 1, done: { 'job-sprint': { done: true, best: 30 }, 'job-high': { done: true, best: 50 }, 'job-launch': { done: true, best: 55 } }, goals: Object.fromEntries(Object.entries(RP.Goals.list).map(([k, l]) => [k, l.map(g => g.id)])) })));
-    const back = async () => { await p.reload({ timeout: 120000 }); await p.waitForFunction('window.__ready && window.__captains', null, { timeout: 90000 }); await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction(() => document.getElementById('btnLocker'), null, { timeout: 90000 }); };
-    await back(); q = await six(); ok(q.every(x => x.owns), 'the six are given once earned', q);
-    for (const w of ['s63f63g63c63', 's64f63g63c64']) { await p.evaluate(w => { const K = RP.Locker.kit, o = K.parse(w); Object.keys(o).forEach(s => K.wear(s, o[s])); }, w); ok(await p.evaluate(() => RP.Locker.kit.wire()) === w, w + ' can be worn'); await back(); await p.waitForFunction(w => RP.Locker.kit.wire() === w, w, { timeout: 15000 }).catch(() => {}); ok(await p.evaluate(() => RP.Locker.kit.wire()) === w, w + ' still worn after a reload'); }
+    // an old save that had earned some keeps them, worn and shown as theirs, and gets no more
+    await p.evaluate(() => { localStorage.setItem('blacktie:locker', JSON.stringify({ v: 1, w: 's63f63g63c63', e: ['s63', 'f63', 'g63', 'c63'], c: { guards: 400 }, n: [], q: 0 })); localStorage.setItem('blacktie:save', JSON.stringify({ v: 1, done: { 'job-sprint': { done: true, best: 30 }, 'job-high': { done: true, best: 50 }, 'job-launch': { done: true, best: 55 } }, goals: Object.fromEntries(Object.entries(RP.Goals.list).map(([k, l]) => [k, l.map(g => g.id)])) })); });
+    await p.reload({ timeout: 120000 }); await p.waitForFunction('window.__ready && window.__captains', null, { timeout: 90000 }); await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction(() => document.getElementById('btnLocker') && RP.Locker.kit.wire() === 's63f63g63c63', null, { timeout: 60000 }).catch(() => {});
+    const q = await p.evaluate(() => { const K = RP.Locker.kit; document.getElementById('btnLocker').click(); K.pick('suit', 63); const own = l => l.map(([s, n]) => K.owns(K.items[s].find(i => i && i.no === n))).join(); return { wire: K.wire(), kept: own([['suit', 63], ['finish', 63], ['shades', 63], ['car', 63]]), more: own([['suit', 61], ['suit', 64], ['finish', 61], ['car', 64]]), text: document.querySelector('.lk-info').innerText, shop: !!document.getElementById('lockerShop') }; });
+    ok(q.wire === 's63f63g63c63' && q.kept === 'true,true,true,true' && q.more === 'false,false,false,false' && !q.shop && !/earn|%/i.test(q.text), 'looks an old save earned are still theirs and worn, and no others', q);
   }
 };
 (async () => {

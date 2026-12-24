@@ -369,7 +369,7 @@ void main(){
     'Out of fire for a few seconds, your health starts to come back.', 'From behind, the rifle butt kills without a sound.'];
   const TIPS_MP = ['Pale blue bands on both arms: one of yours. Orange bands: one of theirs.', 'A red dot on the radar is a man who has just fired, or one your squad can see.', 'A grenade gets men out from behind cover.', 'Out of fire for a few seconds, your health starts to come back.',
     'Strongpoints: stand in a ring to take it. One of theirs in it holds you up.', 'Kneel or lie down to hold the sights steady at a distance.'];      // Warzone's own: nothing about checkpoints and charges
-  const DESC = { 'b-cont': 'Carry on from your last checkpoint.', 'b-locker': 'Looks for your guns and sleeves: some you earn, and none change how you fight.', 'b-story': 'How the section got here: the campaign so far, and the film that opens this mission.', 'b-missions': 'Pick any mission you have opened, and see your record and today\'s challenges.', 'b-settings': 'Graphics, difficulty, look speed, sound, blood and the hints.',
+  const DESC = { 'b-cont': 'Carry on from your last checkpoint.', 'b-locker': 'Looks for your guns and sleeves. None change how you fight.', 'b-story': 'How the section got here: the campaign so far, and the film that opens this mission.', 'b-missions': 'Pick any mission you have opened, and see your record and today\'s challenges.', 'b-settings': 'Graphics, difficulty, look speed, sound, blood and the hints.',
     'b-controls': 'Every key, and how to play on a phone or tablet.', 'b-back': 'Leave for the Back Room.' };
   function bootInfo() {
     const MO = window.MO; if (!MO || !MO.missions || !MO.missions.pick) return; const d = MO.missions.pick(), t = $('boot-tag'), tip = $('boot-tip');

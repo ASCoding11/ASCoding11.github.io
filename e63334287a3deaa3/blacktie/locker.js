@@ -1,5 +1,5 @@
 /*
- * Agent 00X's Locker (RP.Locker): what the looks are and how they are drawn. Who may see it, what is owned, earning,
+ * Agent 00X's Locker (RP.Locker): what the looks are and how they are drawn. Who may see it, what is owned,
  * buying and the screen are ../lockerkit.js; the priced looks' names, rarities and prices are
  * ../shop/catalog/blacktie.js. To open the shop: `live: true` in that file (see lockerkit.js).
  *
@@ -18,7 +18,7 @@
  *   paints    the Brezza Spiders waiting for the agent (not the traffic's).
  *
  * The game calls (each a one-line `if (RP.Locker)`): person(actor) when the agent is made, gun(id, model) when a weapon
- * is taken in hand, start() when a mission's cars are placed, finished(won, mission, host) at the end of one.
+ * is taken in hand, start() when a mission's cars are placed, finished(won, host) at the end of one.
  */
 (function () {
   'use strict';
@@ -41,7 +41,7 @@
     8: { jacket: '#0d6144', trousers: '#0b3a2a', lapel: '#062218', bow: '#062218', shirt: '#ffffff', sheen: '#2fae7c', lap: 0.8 },
     9: { jacket: '#111838', trousers: '#0d1128', lapel: '#05060d', bow: '#05060d', shirt: '#f2f5ff', pat: 4, pc: '#dfe9ff', lap: 0.9, sheen: '#3b4fa8' },
     10: { jacket: '#c08a22', trousers: '#15110c', lapel: '#15110c', bow: '#15110c', shirt: '#fffaf0', pat: 5, pc: '#ffe08a', lap: 0.9, metal: 1 },
-    // earned
+    // (a second row in the catalogue: earned by playing until 24 December 2026)
     61: { jacket: '#aeb6bf', trousers: '#969faa', lapel: '#c9d0d7', tie: '#e9edf1', shirt: '#59626d', pat: 1, pc: '#dfe5eb', shoe: '#6d747c' },
     62: { jacket: '#16171b', trousers: '#121317', lapel: '#7a1420', tie: '#a01c2a', shirt: '#1e1f24', pat: 5, pc: '#4a1018', lap: 0.9, sheen: '#7a1420' },
     63: { jacket: '#59613a', trousers: '#4a5132', tie: '#e9cf3f', shirt: '#fbf8ea', shoe: '#4a3018' },
@@ -324,31 +324,12 @@
     free: function () { if (ST) { ST.env.dispose(); ST.g.clear(); if (ST.a) ST.a.dispose(); ST = null; } }
   };
 
-  // ------------------------------------------------------------------ earning, from what the game already counts
-  var gold = function (id) { var b = (RP.save.done[id] || {}).best; return b > 0 && RP.Jobs.medal(RP.missions.list[id], b) === 'Gold'; };
-  var EARNED = [
-    { slot: 'suit', no: 61, name: 'Ghost Grey', rarity: 'epic', desc: 'Pale grey pinstripe, a slate shirt and a white tie. For agents nobody saw.', how: 'Finish Lemon Light from the start without being seen once, with no checkpoint restart.', at: function () { return KIT.counter('ghost'); } },
-    { slot: 'suit', no: 62, name: 'Bureau Black', rarity: 'legendary', desc: 'Black on black, with crimson silk lapels and a crimson thread in the cloth.', how: 'Finish Lemon Light, Saint\'s Square and Coast Road on Hard.', of: 3, at: function () { return KIT.counter('hard:villa') + KIT.counter('hard:piazza') + KIT.counter('hard:chase'); } },
-    { slot: 'finish', no: 61, name: 'Field Bronze', rarity: 'uncommon', desc: 'Warm brushed bronze with olive grips.', how: 'Defeat 100 guards.', of: 100, at: function () { return KIT.counter('guards'); } },
-    { slot: 'finish', no: 62, name: 'Quiet Work', rarity: 'rare', desc: 'Dull black, cut with fine silver scrolls.', how: 'Take down 25 guards from behind.', of: 25, at: function () { return KIT.counter('takedowns'); } },
-    { slot: 'shades', no: 61, name: 'Marksman Amber', rarity: 'rare', desc: 'Black wire aviators with bright amber lenses.', how: 'Finish Saint’s Square from the start with 50% accuracy or better, with no checkpoint restart.', at: function () { return KIT.counter('aim'); } },
-    { slot: 'shades', no: 62, name: 'Clean Hands', rarity: 'epic', desc: 'Thick white round frames with frosted mirror lenses.', how: 'Finish Lemon Light from the start without defeating a single guard, with no checkpoint restart.', at: function () { return KIT.counter('clean'); } },
-    { slot: 'car', no: 61, name: 'Coast Road Rally', rarity: 'rare', desc: 'White with red stripes nose to tail, and a number 1 on each door.', how: 'Finish Coast Road three times.', of: 3, at: function () { return KIT.counter('chase'); } },
-    { slot: 'car', no: 62, name: 'Chequered Flag', rarity: 'epic', desc: 'Deep red with black and white checks along both sides.', how: 'Clear every Halcyon guard out of Amalfi in Free Roam.', at: function () { return KIT.counter('cleared'); } },
-    // for the extra goals (js/goals.js) and the jobs' medals
-    { slot: 'suit', no: 63, name: 'Lemon Grove', rarity: 'epic', desc: 'Olive green, a cream shirt and a lemon yellow tie.', how: 'Earn all three extra goals of Lemon Light.', of: 3, at: function () { return RP.Goals.count('villa'); } },
-    { slot: 'suit', no: 64, name: 'Terracotta', rarity: 'epic', desc: 'A jacket the colour of roof tiles, pale trousers and a navy tie.', how: 'Win gold in Harbour Sprint, The High Road and Launch Circuit.', of: 3, at: function () { return ['job-sprint', 'job-high', 'job-launch'].filter(gold).length; } },
-    { slot: 'finish', no: 63, name: 'Verdigris', rarity: 'rare', desc: 'Old green copper with dark brown grips.', how: 'Earn all three extra goals of Saint’s Square.', of: 3, at: function () { return RP.Goals.count('piazza'); } },
-    { slot: 'shades', no: 63, name: 'Harbour Red', rarity: 'rare', desc: 'Thick round frames in bright red, with smoky lenses.', how: 'Earn both extra goals of Free Roam.', of: 2, at: function () { return RP.Goals.count('free'); } },
-    { slot: 'car', no: 63, name: 'Unmarked', rarity: 'uncommon', desc: 'Flat grey with no shine at all. Nobody looks twice.', how: 'Finish Coast Road without firing a shot.', at: function () { return RP.Goals.has('chase', 'hush') ? 1 : 0; } },
-    { slot: 'car', no: 64, name: 'Coral Coast', rarity: 'rare', desc: 'Bright coral paint with white leather seats.', how: 'Finish The High Road without a dent in the car.', at: function () { return RP.Goals.has('job-high', 'dent') ? 1 : 0; } }
-  ];
   var DESC = {
     suit: ['A slate blue two-piece with a dark red tie.', 'Sand-coloured linen, a sea blue tie and brown shoes.', 'Navy with fine pale stripes and a claret tie.', 'Brown herringbone tweed, a cream shirt and brown shoes.', 'Mid grey with a pale windowpane check.',
-      'Blue velvet that catches the light, with black silk lapels.', 'A cream jacket, black trousers and a black bow tie.', 'Deep emerald with satin lapels and a bow tie to match.', 'Midnight blue scattered with points of light, black satin lapels and a bow tie.', 'Woven gold scrolls that shine, black satin lapels and a bow tie.'],
-    finish: ['Brushed silver metal on every gun you hold.', 'Satin navy metal with darker navy grips.', 'Grained walnut in place of the plastic, on dark metal.', 'Silver metal cut with dark curling scrolls.', 'Mother-of-pearl grips on polished dark metal.', 'Mirror-bright midnight blue that turns pale at the edges.', 'Polished gold cut with fine scrolls, and ivory grips.'],
-    shades: ['Black frames, black lenses.', 'Mottled brown frames with warm brown lenses.', 'Thin silver aviators with grey lenses.', 'Small round lenses in thin gold wire.', 'Silver aviators with blue mirror lenses.', 'Black frames with mirror lenses that run from pink to orange.', 'Thick polished gold frames with dark bronze lenses.'],
-    car: ['Cream paint with tan leather seats.', 'Harbour blue with pale leather seats.', 'Dark racing green with two cream stripes nose to tail.', 'Navy below, ivory above, with a bright line between and red seats.', 'Polished silver that turns midnight blue at the edges, with dark twin stripes.', 'Polished gold below, pearl white above, and cream leather.']
+      'Blue velvet that catches the light, with black silk lapels.', 'A cream jacket, black trousers and a black bow tie.', 'Deep emerald with satin lapels and a bow tie to match.', 'Midnight blue scattered with points of light, black satin lapels and a bow tie.', 'Woven gold scrolls that shine, black satin lapels and a bow tie.', 'Pale grey pinstripe, a slate shirt and a white tie.', 'Black on black, with crimson silk lapels and a crimson thread in the cloth.', 'Olive green, a cream shirt and a lemon yellow tie.', 'A jacket the colour of roof tiles, pale trousers and a navy tie.'],
+    finish: ['Brushed silver metal on every gun you hold.', 'Satin navy metal with darker navy grips.', 'Grained walnut in place of the plastic, on dark metal.', 'Silver metal cut with dark curling scrolls.', 'Mother-of-pearl grips on polished dark metal.', 'Mirror-bright midnight blue that turns pale at the edges.', 'Polished gold cut with fine scrolls, and ivory grips.', 'Warm brushed bronze with olive grips.', 'Dull black, cut with fine silver scrolls.', 'Old green copper with dark brown grips.'],
+    shades: ['Black frames, black lenses.', 'Mottled brown frames with warm brown lenses.', 'Thin silver aviators with grey lenses.', 'Small round lenses in thin gold wire.', 'Silver aviators with blue mirror lenses.', 'Black frames with mirror lenses that run from pink to orange.', 'Thick polished gold frames with dark bronze lenses.', 'Black wire aviators with bright amber lenses.', 'Thick white round frames with frosted mirror lenses.', 'Thick round frames in bright red, with smoky lenses.'],
+    car: ['Cream paint with tan leather seats.', 'Harbour blue with pale leather seats.', 'Dark racing green with two cream stripes nose to tail.', 'Navy below, ivory above, with a bright line between and red seats.', 'Polished silver that turns midnight blue at the edges, with dark twin stripes.', 'Polished gold below, pearl white above, and cream leather.', 'White with red stripes nose to tail, and a number 1 on each door.', 'Deep red with black and white checks along both sides.', 'Flat grey with no shine at all. Nobody looks twice.', 'Bright coral paint with white leather seats.']
   };
   var ES = {
     'Suits': 'Trajes', 'Gun finishes': 'Acabados', 'Finishes': 'Acabados', 'Sunglasses': 'Gafas', 'Spider': 'Spider', 'Bureau Issue': 'De la Agencia', 'Factory Finish': 'De fábrica', 'No Sunglasses': 'Sin gafas', 'As It Comes': 'Tal como viene',
@@ -363,20 +344,14 @@
     'Brushed silver metal on every gun you hold.': 'Metal plateado cepillado en cada arma que empuñas.', 'Satin navy metal with darker navy grips.': 'Metal azul marino satinado con empuñaduras más oscuras.', 'Grained walnut in place of the plastic, on dark metal.': 'Nogal veteado en vez de plástico, sobre metal oscuro.', 'Silver metal cut with dark curling scrolls.': 'Metal plateado con volutas oscuras grabadas.', 'Mother-of-pearl grips on polished dark metal.': 'Empuñaduras de nácar sobre metal oscuro pulido.', 'Mirror-bright midnight blue that turns pale at the edges.': 'Azul medianoche como un espejo, más claro en los bordes.', 'Polished gold cut with fine scrolls, and ivory grips.': 'Oro pulido con finas volutas y empuñaduras de marfil.',
     'Black frames, black lenses.': 'Montura negra, cristales negros.', 'Mottled brown frames with warm brown lenses.': 'Montura marrón moteada con cristales marrones.', 'Thin silver aviators with grey lenses.': 'Aviador finas y plateadas con cristales grises.', 'Small round lenses in thin gold wire.': 'Pequeños cristales redondos en fino alambre dorado.', 'Silver aviators with blue mirror lenses.': 'Aviador plateadas con cristales de espejo azul.', 'Black frames with mirror lenses that run from pink to orange.': 'Montura negra con cristales de espejo, del rosa al naranja.', 'Thick polished gold frames with dark bronze lenses.': 'Montura gruesa de oro pulido con cristales bronce oscuro.',
     'Cream paint with tan leather seats.': 'Pintura crema con asientos de cuero marrón.', 'Harbour blue with pale leather seats.': 'Azul puerto con asientos de cuero claro.', 'Dark racing green with two cream stripes nose to tail.': 'Verde oscuro con dos franjas crema de punta a punta.', 'Navy below, ivory above, with a bright line between and red seats.': 'Azul marino abajo, marfil arriba, una línea brillante en medio y asientos rojos.', 'Polished silver that turns midnight blue at the edges, with dark twin stripes.': 'Plata pulida que se vuelve azul medianoche en los bordes, con dos franjas oscuras.', 'Polished gold below, pearl white above, and cream leather.': 'Oro pulido abajo, blanco perla arriba y cuero crema.',
-    'Pale grey pinstripe, a slate shirt and a white tie. For agents nobody saw.': 'Gris claro de raya diplomática, camisa pizarra y corbata blanca. Para agentes a quienes nadie vio.', 'Black on black, with crimson silk lapels and a crimson thread in the cloth.': 'Negro sobre negro, con solapas de seda carmesí e hilo carmesí en la tela.', 'Warm brushed bronze with olive grips.': 'Bronce cálido cepillado con empuñaduras oliva.', 'Dull black, cut with fine silver scrolls.': 'Negro mate con finas volutas plateadas.', 'Black wire aviators with bright amber lenses.': 'Aviador de alambre negro con cristales ámbar.', 'Thick white round frames with frosted mirror lenses.': 'Montura blanca, gruesa y redonda, con cristales de espejo escarchado.', 'White with red stripes nose to tail, and a number 1 on each door.': 'Blanco con franjas rojas de punta a punta y un número 1 en cada puerta.', 'Deep red with black and white checks along both sides.': 'Rojo intenso con cuadros blancos y negros en ambos lados.',
-    'Finish Lemon Light from the start without being seen once, with no checkpoint restart.': 'Termina Luz de limón desde el principio sin que te vean ni una vez y sin reiniciar desde un punto de control.', 'Finish Lemon Light, Saint\'s Square and Coast Road on Hard.': 'Termina Luz de limón, La plaza del santo y Ruta de la costa en Difícil.', 'Defeat 100 guards.': 'Derrota a 100 guardias.', 'Take down 25 guards from behind.': 'Noquea a 25 guardias por la espalda.', 'Finish Saint’s Square from the start with 50% accuracy or better, with no checkpoint restart.': 'Termina La plaza del santo desde el principio con un 50 % de puntería o más y sin reiniciar desde un punto de control.', 'Finish Lemon Light from the start without defeating a single guard, with no checkpoint restart.': 'Termina Luz de limón desde el principio sin derrotar a ningún guardia y sin reiniciar desde un punto de control.', 'Finish Coast Road three times.': 'Termina Ruta de la costa tres veces.', 'Clear every Halcyon guard out of Amalfi in Free Roam.': 'Echa a todos los guardias de Halcyon de Amalfi en el modo libre.',
+    'Pale grey pinstripe, a slate shirt and a white tie.': 'Gris claro de raya diplomática, camisa pizarra y corbata blanca.', 'Black on black, with crimson silk lapels and a crimson thread in the cloth.': 'Negro sobre negro, con solapas de seda carmesí e hilo carmesí en la tela.', 'Warm brushed bronze with olive grips.': 'Bronce cálido cepillado con empuñaduras oliva.', 'Dull black, cut with fine silver scrolls.': 'Negro mate con finas volutas plateadas.', 'Black wire aviators with bright amber lenses.': 'Aviador de alambre negro con cristales ámbar.', 'Thick white round frames with frosted mirror lenses.': 'Montura blanca, gruesa y redonda, con cristales de espejo escarchado.', 'White with red stripes nose to tail, and a number 1 on each door.': 'Blanco con franjas rojas de punta a punta y un número 1 en cada puerta.', 'Deep red with black and white checks along both sides.': 'Rojo intenso con cuadros blancos y negros en ambos lados.',
     'Olive green, a cream shirt and a lemon yellow tie.': 'Verde oliva, camisa crema y corbata amarillo limón.', 'A jacket the colour of roof tiles, pale trousers and a navy tie.': 'Chaqueta del color de las tejas, pantalón claro y corbata azul marino.', 'Old green copper with dark brown grips.': 'Cobre viejo y verdoso con empuñaduras marrón oscuro.', 'Thick round frames in bright red, with smoky lenses.': 'Montura redonda y gruesa de color rojo vivo, con cristales ahumados.', 'Flat grey with no shine at all. Nobody looks twice.': 'Gris mate, sin nada de brillo. Nadie lo mira dos veces.', 'Bright coral paint with white leather seats.': 'Pintura coral intenso con asientos de cuero blanco.',
-    'Earn all three extra goals of Lemon Light.': 'Cumple las tres metas extra de Luz de limón.', 'Win gold in Harbour Sprint, The High Road and Launch Circuit.': 'Gana el oro en Sprint del puerto, La ruta alta y Circuito en lancha.', 'Earn all three extra goals of Saint’s Square.': 'Cumple las tres metas extra de La plaza del santo.', 'Earn both extra goals of Free Roam.': 'Cumple las dos metas extra del modo libre.', 'Finish Coast Road without firing a shot.': 'Termina Ruta de la costa sin disparar ni un tiro.', 'Finish The High Road without a dent in the car.': 'Termina La ruta alta sin una sola abolladura.'
   };
 
-  // the run in play was not on Hard the whole way (a retry from a checkpoint is still the same run)
-  var easy = false;
-  function watch() { if (RP.G.mission && RP.settings.difficulty !== 'hard') easy = true; }
-  RP.on('guardDown', function (g, info) { watch(); if (!info || !info.takedown) return KIT.count('guards'); KIT.count('guards'); KIT.count('takedowns'); });
   var from = 0;
 
   KIT = BackRoomLockerKit.create({
-    game: 'blacktie', store: 'blacktie:locker', THREE: function () { return T; }, stage: stage, earned: EARNED, desc: DESC, es: ES,
+    game: 'blacktie', store: 'blacktie:locker', THREE: function () { return T; }, stage: stage, desc: DESC, es: ES,
     slots: [
       { id: 'suit', key: 's', label: 'Suits', plain: 'Bureau Issue', plainDesc: 'The near-black suit and tie you start with.' },
       { id: 'finish', key: 'f', label: 'Finishes', plain: 'Factory Finish', plainDesc: 'Every gun as it left the armoury.' },
@@ -397,19 +372,9 @@
     person: function (a) { var k = KIT.worn(); if (k.suit) dressSuit(a, k.suit); if (k.shades) dressShades(a, k.shades); return a; },
     gun: function (id, m) { return dressGun(id, m, KIT.worn().finish); },
     // the Spiders placed for the agent; traffic is started after this and keeps its own colours
-    // kept with a checkpoint (main.js): false only for a run that has been on Hard from the start
-    eased: function () { watch(); return easy; },
     cars: function () { var no = KIT.worn().car; if (no) RP.Vehicles.list.forEach(function (v) { if (v.type === 'spider' && !v.traffic && !v.burnt) dressCar(v.g, no); }); },
-    start: function () { var S = RP.Run.cpS; easy = !!(RP.G.mission.from && (!S || S.eased !== false)); watch(); this.cars(); },
-    finished: function (won, d, mm, fromStart, host) {
-      watch(); if (!won) return KIT.lost();
-      var p = RP.G.player, clean = !p.kills && !RP.Run.stats.takedowns;
-      if (!d.free && !d.job && !easy) KIT.best('hard:' + d.id, 1);
-      if (d.id === 'villa' && fromStart) { if (mm.unseen) KIT.best('ghost', 1); if (clean) KIT.best('clean', 1); }
-      if (d.id === 'piazza' && fromStart && p.shots && p.hits / p.shots >= 0.5) KIT.best('aim', 1);
-      if (d.id === 'chase') KIT.count('chase'); if (d.free) KIT.best('cleared', 1);
-      KIT.won(host);
-    }
+    start: function () { this.cars(); },
+    finished: function (won, host) { if (won) KIT.won(host); else KIT.lost(); }
   };
   if (RP.test) RP.Locker._ = { dressSuit: dressSuit, dressShades: dressShades, dressGun: dressGun, dressCar: dressCar };
 })();

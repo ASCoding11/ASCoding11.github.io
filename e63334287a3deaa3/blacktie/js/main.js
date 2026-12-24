@@ -101,7 +101,7 @@
   // what this run has done so far, and what is carried: for a checkpoint, and for getting up again in free roam
   function mark(mm) {
     var lost = losses();
-    Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, down: lost.down, groups: lost.groups, eased: RP.Locker ? RP.Locker.eased() : true, goals: RP.Goals ? RP.Goals.keep() : null, own: mm.own ? JSON.parse(JSON.stringify(mm.own)) : null };
+    Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, down: lost.down, groups: lost.groups, goals: RP.Goals ? RP.Goals.keep() : null, own: mm.own ? JSON.parse(JSON.stringify(mm.own)) : null };
     Run.cpKit = { armour: G.player.armour, mods: {} };
     for (var w in G.player.inv) if (G.player.inv[w].mods) Run.cpKit.mods[w] = Object.assign({}, G.player.inv[w].mods);
   }
@@ -236,7 +236,7 @@
     if (why) $('resRows').innerHTML = '<p class="tip">' + RP.t(why) + '</p>';
     else if (!won && !d.job && d.tips) { var tl = d.footTips && !G.player.vehicle ? d.footTips : d.tips, tp = tl[Run.tip = ((Run.tip == null ? -1 : Run.tip) + 1) % tl.length]; $('resRows').innerHTML = '<p class="tip">' + RP.t(tp) + '</p>'; }
     if (RP.Goals) RP.Goals.finished(won);
-    if (RP.Locker) RP.Locker.finished(won, d, mm, !mm.from, $('resRows').parentNode);
+    if (RP.Locker) RP.Locker.finished(won, $('resRows').parentNode);
     $('resRetry').textContent = won ? 'Play again' : (Run.cp ? 'Retry from checkpoint' : 'Retry');
     $('resRetry').onclick = function () { Run.start(mm.id, won ? 0 : (Run.cp || 0)); };
     // after the last mission, a job or free roam there are always the jobs to go on to
