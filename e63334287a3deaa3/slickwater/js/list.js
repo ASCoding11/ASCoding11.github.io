@@ -218,6 +218,7 @@
       city/landmarks/chelsea-gallery
       city/landmarks/chelsea-four
       city/landmarks/chelsea-photo
+      city/landmarks/chelsea-photo2
       city/landmarks/chelsea-tall
       city/landmarks/chelsea-found
       city/landmarks/chelsea-churches

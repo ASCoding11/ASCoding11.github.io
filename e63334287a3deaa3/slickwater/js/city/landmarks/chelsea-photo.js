@@ -29,6 +29,7 @@
       detail: function (k) { each(k, 3); if (o.near2) { o.near2(k); k.at(); } } });
   }
 
+  V.chelseaPhoto = { G: G, W: W, R: R, belt: belt, up: up, doors: doors, add: add, shops: function (k, N) { shops(k, N); }, flat: function (k, l, a, b, xs, ys, o) { flat(k, l, a, b, xs, ys, o); } };   // (chelsea-photo2.js)
   // ------------------------------------------------------------------ Eighth Avenue and 23rd, northwest corner: the smokehouse in a white building of 1962 with blue neon round it at every floor
   function smoke(n) { return function (k, l) { W(k, 0, l, 0, 0.55, 'cpBr'); W(k, 0, l, 0.55, 3.6, 'cpSh', Math.round(l / 2.4)); belt(k, 0, l, 3.3, 0.75, 0.35, 'cpGr'); V.awning(k, 0.3, l - 0.3, 3.35, 1.5, 'cpAw', { h: 0.8 }); if (n) n(k, l); }; }
   var bbL = [-326.2, 1738.15], bbR = [-290.8, 1738], bbN = [-291, 1688.1];
