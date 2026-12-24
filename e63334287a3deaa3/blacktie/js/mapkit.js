@@ -185,6 +185,18 @@
     });
   };
 
+  // The rocks of the whole map come from one random stream, and so do its small plants, and how many numbers each spot uses
+  // up depends on the ground there. So where a place is shaped anew (pads with `anew`), both are given out over the ground
+  // as it was: this height field, which is L's own but for the piece b (bounds, even numbers) that holds all those pads.
+  // The place gets its own rocks and plants afterwards. (more: as for K.sinkLand)
+  K.before = function (L, b, more) {
+    var d = L.def, hf = L.hf, h = new Float32Array(hf.h), segs = d.roads.map(function (r) { return r.segs; }), i, j;
+    var old = K.makeLand({ bounds: b, cell: hf.cell, base: d.base, pads: d.pads.filter(function (p) { return !p.anew; }), roads: d.roads }), o = old.hf, i0 = (b.x0 - hf.x0) / hf.cell, j0 = (b.z0 - hf.z0) / hf.cell;
+    K.sinkLand(old, more); K.land = L; d.roads.forEach(function (r, k) { r.segs = segs[k]; });
+    for (j = 0; j < o.nz; j++) for (i = 0; i < o.nx; i++) h[(j0 + j) * hf.nx + i0 + i] = o.h[j * o.nx + i];
+    return { x0: hf.x0, z0: hf.z0, cell: hf.cell, nx: hf.nx, nz: hf.nz, h: h };
+  };
+
   // occupancy grid so houses don't overlap roads, squares or each other (2 m cells)
   var OC = 2;
   function occIdx(x, z) { var b = K.bounds; return Math.floor((M.clamp(z, b.z0, b.z1) - b.z0) / OC) * K.occN + Math.floor((M.clamp(x, b.x0, b.x1) - b.x0) / OC); }
@@ -482,11 +494,15 @@
     return null;
   }
   // a big terracotta pot with a small lemon tree, an oleander or an agave in it, or two ordinary ones side by side
-  var BIGPOT = [[0, 0], [0.62, 0], [0.66, 0.04], [0.86, 0.6], [0.91, 0.62], [0.91, 0.68], [0.875, 0.7], [0.94, 0.88], [1.05, 0.9], [1.09, 0.95], [1.06, 1], [0.96, 1], [0.93, 0.92], [0, 0.9]];
-  K.pot = function (x, y, z, r) {
-    var k = r(), s = 0.9 + r() * 0.25, clay = tone(r, 0.12), col = C('#a9664a').clone(); col.r *= clay[0]; col.g *= clay[1]; col.b *= clay[2];
+  var BIGPOT = [[0, 0], [0.62, 0], [0.66, 0.04], [0.86, 0.6], [0.91, 0.62], [0.91, 0.68], [0.875, 0.7], [0.94, 0.88], [1.05, 0.9], [1.09, 0.95], [1.06, 1], [0.96, 1], [0.93, 0.92], [0, 0.9]], LOWPOT = [[0.64, 0], [0.9, 0.66], [1.08, 0.9], [1.06, 1], [0.93, 1], [0.9, 0.88], [0, 0.88]], BIGG = null;   // (the second for Low)
+  function bigPot() {   // its last ring and its middle are the earth in it
+    var g = BIGG = K.mason.lathe('bigpot', B.lite ? LOWPOT : BIGPOT, B.lite ? 14 : 18), n = g.parameters.points.length, k = g.attributes.position.count, c = new Float32Array(k * 3), i;
+    for (i = 0; i < k; i++) { var e = i % n >= n - 2; c[i * 3] = e ? 0.3 : 1; c[i * 3 + 1] = e ? 0.42 : 1; c[i * 3 + 2] = e ? 0.42 : 1; } g.setAttribute('color', new T.BufferAttribute(c, 3)); return g;
+  }
+  K.pot = function (x, y, z, r, what) {   // what: that plant, whatever the dice say
+    var k = r(); if (what) k = { lemon: 0.1, oleander: 0.5, agave: 0.6 }[what]; var s = 0.9 + r() * 0.25, clay = tone(r, 0.12), col = C('#a9664a').clone(); col.r *= clay[0]; col.g *= clay[1]; col.b *= clay[2];
     if (k > 0.7) { K.planter(x, y, z, 0, { pot: true }); return; }
-    B.geo('clay', K.mason.lathe('bigpot', BIGPOT, 18), x, y - 0.02, z, r() * 6, 0.4 * s, 0.62 * s, 0.4 * s, col, { cls: 'detail', uScale: 2.4, vScale: 1.2, aoY: y, ao: 0.25 });
+    B.geo('clay', BIGG || bigPot(), x, y - 0.02, z, r() * 6, 0.4 * s, 0.62 * s, 0.4 * s, col, { cls: 'detail', uScale: 2.4, vScale: 1.2, aoY: y, ao: 0.25 });
     if (k < 0.36) FL.plant('lemon', x, y + 0.5 * s, z, r() * 6, 0.44 * s, 1.05, tone(r, 0.1)); else if (k < 0.56) FL.plant('oleander', x, y + 0.5 * s, z, r() * 6, 0.6 * s, 1.1, tone(r, 0.1)); else FL.plant('agave', x, y + 0.56 * s, z, r() * 6, 0.62 * s, 1, tone(r, 0.1));
     B.shade(x, y, z, 0.78 * s); W.addBox({ x: x, z: z, y0: y - 0.5, y1: y + 0.6 * s, hx: 0.36 * s, hz: 0.36 * s, mat: 'stone', kind: 'pot' });
   };
@@ -921,8 +937,8 @@
     var c = Math.cos(yaw), s = Math.sin(yaw), wd = C('#8a6a48'), ir = C('#2a2725'), i;
     _slat = _slat || new T.BoxGeometry(1, 1, 1);
     function P(lx, lz) { return { x: x + lx * c + lz * s, z: z - lx * s + lz * c }; }
-    for (i = 0; i < 3; i++) { var q = P(0, -0.13 + i * 0.145); B.geo('wood', _slat, q.x, y + 0.44, q.z, yaw, 1.7, 0.035, 0.12, wd, { cls: 'detail', uvs: 0.6 }); }
-    for (i = 0; i < 2; i++) { q = P(0, -0.25 - i * 0.045); B.geo('wood', _slat, q.x, y + 0.62 + i * 0.17, q.z, yaw, 1.7, 0.13, 0.03, wd, { cls: 'detail', pitch: -0.22, uvs: 0.6 }); }
+    for (i = 0; i < 3; i++) { var q = P(0, -0.13 + i * 0.145); B.geo('board', _slat, q.x, y + 0.44, q.z, yaw, 1.7, 0.035, 0.12, wd, { cls: 'detail', uvs: 0.6 }); }
+    for (i = 0; i < 2; i++) { q = P(0, -0.25 - i * 0.045); B.geo('board', _slat, q.x, y + 0.62 + i * 0.17, q.z, yaw, 1.7, 0.13, 0.03, wd, { cls: 'detail', pitch: -0.22, uvs: 0.6 }); }
     [-0.8, 0.8].forEach(function (o) {
       var f = P(o, 0.19), k = P(o, -0.22), m = P(o, -0.02);
       B.box('metal', f.x, y, f.z, 0.05, 0.62, 0.05, yaw, { col: ir, cls: 'detail', ao: 0 });
@@ -939,7 +955,7 @@
     opts = opts || {};
     y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
     TG = TG || { top: K.mason.lathe('cafetop', B.lite ? [[0.375, -0.022], [0.4, 0.006], [0, 0.02]] : [[0.02, -0.022], [0.375, -0.022], [0.398, -0.012], [0.4, 0.006], [0.39, 0.018], [0, 0.02]], 24), cup: K.mason.lathe('cup', B.lite ? [[0.024, 0], [0.042, 0.062], [0, 0.045]] : [[0.018, 0.006], [0.036, 0.03], [0.042, 0.062], [0.037, 0.062], [0.032, 0.05], [0, 0.05]], 12), saucer: K.mason.lathe('saucer', [[0.03, 0], [0.072, 0.012], [0.07, 0.015], [0, 0.006]], 14), tumbler: K.mason.lathe('tumbler', B.lite ? [[0.026, 0], [0.034, 0.11], [0, 0.075]] : [[0, 0], [0.026, 0], [0.034, 0.11], [0.031, 0.11], [0.028, 0.07], [0, 0.07]], 12),
-      stem: new T.CylinderGeometry(0.028, 0.034, 0.7, 6).translate(0, 0.35, 0), foot: new T.CylinderGeometry(0.06, 0.23, 0.05, 8).translate(0, 0.025, 0) };
+      stem: new T.CylinderGeometry(0.028, 0.034, 0.7, B.lite ? 5 : 6, 1, true).translate(0, 0.35, 0), foot: new T.CylinderGeometry(0.06, 0.23, 0.05, 8, 1, true).translate(0, 0.025, 0) };   // (nobody sees their ends)
     var ir = C('#2a2725'), cloth = C(opts.cloth || '#f6f1e6'), cc = C(opts.chair || '#3a3532');
     B.geo('metal', TG.foot, x, y, z, 0, 1, 1, 1, ir, { cls: 'detail' });
     B.geo('metal', TG.stem, x, y + 0.03, z, 0, 1, 1, 1, ir, { cls: 'detail' });
