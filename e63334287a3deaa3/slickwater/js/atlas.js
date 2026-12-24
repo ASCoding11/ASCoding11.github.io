@@ -85,7 +85,7 @@
     ['zuccotti', 'p', 716, 5774, 1, 'Zuccotti Park', 'Granite benches and lunch.', 'Zuccotti Park', 'Bancas de granito y almuerzo.'],
     ['fiveCorners', 'x', 1262, 4824, 2, 'Five Points', 'Once the roughest corner in America. Now a park and a courthouse.', 'Five Points', 'Fue la esquina más brava del país. Hoy, un parque y un tribunal.'],
     ['paleyPark', 'p', 642, -660, 2, 'The waterfall on 53rd Street', 'A room without a roof, and a wall of water.', 'La cascada de la calle 53', 'Una sala sin techo y una pared de agua.'],
-    ['batteryTunnel', 'y', 689, 6284, 2, 'Battery Tunnel', 'Shut tonight. Nobody drives off the island.', 'Túnel de Battery', 'Cerrado esta noche. Nadie sale de la isla en auto.'],
+    ['batteryTunnel', 'y', 689, 6284, 2, 'Battery Tunnel', 'Shut for now. Nobody drives off the island.', 'Túnel de Battery', 'Cerrado por ahora. Nadie sale de la isla en auto.'],
     ['fifthPresbyterian', 'c', 540, -827, 2, 'Fifth Avenue Presbyterian', '', 'Presbiteriana de la Quinta Avenida', ''],
     ['leBlood', 'c', 1171, 4443, 2, 'Most Precious Blood Church', '', 'Iglesia de la Preciosísima Sangre', ''],
     ['leBarbara', 'c', 1667, 4510, 2, 'St Barbara', '', 'Santa Bárbara', ''],
@@ -246,8 +246,8 @@
   // ---- the ways off the island are shut
   var shut = [];
   function bridges() {
-    var had = {}; R.decks.forEach(function (d) { var n = nice(d.name), e = R.E[d.e]; if (!/Bridge/.test(n) || had[n]) return; var P = e.P, m = P.length, f = P[0] < P[m - 2], x = f ? P[0] : P[m - 2], z = f ? P[1] : P[m - 1]; if (x > 2600) return; had[n] = 1; (R.cuts || []).forEach(function (q) { if (nice(q.name) === n) { x = q.x; z = q.z; } }); shut.push({ key: 'shut' + n, sort: 'y', en: [n, 'Shut tonight. Nobody drives off the island.'], x: x, z: z }); });
-    D.names.forEach(function (q) { if (q[0] === 'x') shut.push({ key: 'shut' + q[1], sort: 'y', name: q[1], en: [q[1], 'Shut tonight. Nobody drives off the island.'], x: q[3], z: q[4] }); });
+    var had = {}; R.decks.forEach(function (d) { var n = nice(d.name), e = R.E[d.e]; if (!/Bridge/.test(n) || had[n]) return; var P = e.P, m = P.length, f = P[0] < P[m - 2], x = f ? P[0] : P[m - 2], z = f ? P[1] : P[m - 1]; if (x > 2600) return; had[n] = 1; (R.cuts || []).forEach(function (q) { if (nice(q.name) === n) { x = q.x; z = q.z; } }); shut.push({ key: 'shut' + n, sort: 'y', en: [n, 'Shut for now. Nobody drives off the island.'], x: x, z: z }); });
+    D.names.forEach(function (q) { if (q[0] === 'x') shut.push({ key: 'shut' + q[1], sort: 'y', name: q[1], en: [q[1], 'Shut for now. Nobody drives off the island.'], x: q[3], z: q[4] }); });
   }
 
   // ------------------------------------------------------------------ the picture
