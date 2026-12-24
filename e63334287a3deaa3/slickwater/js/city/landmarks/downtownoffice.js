@@ -315,7 +315,7 @@
   var T = {
     liberty1: [r('#26292b', 2.9, 4.05, 2, { dep: 0.5, mu: '#1b1d1f' }), p('#26292b'), lob('#26292b', 8.6), 9],                      // black steel, the beams broader than the windows: known from its record; the photos show it only in shade
     oldslip32: [r('#a0978b', 2.9, 3.95, 1.95), p('#a0978b', 'stone'), lob('#8d8277'), 10],                                       // air
-    maiden180: [c('#5d7a72', '#a5c9bd', { mu: '#73938a' }), p('#474e50'), lob('#3b5f56', 4), 11],   // skyline photos: bottle-green glass, a dark box on the roof
+    maiden180: [c('#4c6a6f', '#9cc3c9', { mu: '#66868b' }), p('#474e50'), lob('#3b5f56', 4), 11],   // skyline photos: bottle-green glass, a dark box on the roof
     barclay101: [g(K, 1.55, 1.2, 4.15, 1.9, { tex: 'stucco' }), p(K), lob(K, 6.2), 9],                                           // air
     broad125: [v('#b3a898', '#5b554d', 1.6, 1), p('#b3a898', 'stone'), lob('#b3a898'), 8],                                       // guess
     broad115: [g('#75523f', 3, 0.95, 3.9, 2.6, { tex: 'brickbuff', px: 2 }), p('#75523f', 'brickbuff'), lob('#5f4435'), 6],      // guess: brown brick, slits of windows
