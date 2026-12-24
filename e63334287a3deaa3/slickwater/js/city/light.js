@@ -137,6 +137,24 @@
     if (dirty && step < 0 && !((L.now ? RP.City.missing : !L.passes && RP.City.nearMissing))) { step = 0; dirty = false; }   // (the first one waits until the streets round you are in)
     if (step >= 0) run(L.now || !L.passes ? 999 : 1);
   };
+  // How far the eye opens in the shade of the houses, as every camera does: 1 on an open square in the sun, more in a street that gets none. The light on the ground
+  // at the player and at two places ahead, from the same heights as the shader's citySun and citySky; one of the three a frame
+  L.open = 1; var amt = [1, 1, 1], look = 0, seen = 0, RING = [8, 24, 64], RINGK = [0.022, 0.012, 0.006];
+  function tall1(x, z) { var t = RP.City.heights(Math.floor(x / TILE), Math.floor(z / TILE)); return t ? T.DataUtils.fromHalfFloat(t[(Math.floor(z) & 255) * 256 + (Math.floor(x) & 255)]) : 0; }
+  function light1(x, y, z) {
+    var s = 0, i, j, a, h, D = R.sunDir, n = Math.hypot(D.x, D.z) || 1e-3, sun = 1, t; if (D.y < 0.02) sun = 0;
+    for (i = 0; i < 3; i++) { for (h = 0, j = 0; j < 8; j++) { a = (j + i * 0.33) * 0.7854; h += Math.max(0, tall1(x + Math.cos(a) * RING[i], z + Math.sin(a) * RING[i]) - y); } s += h / 8 * RINGK[i]; }
+    for (t = 3; t < 420 && sun; t *= 1.12) { h = y + t * D.y / n; if (h > tall) break; if (tall1(x + D.x / n * t, z + D.z / n * t) > h) sun = 0; }
+    a = L.U.uSkyC.value; h = L.U.uSunC.value; var sky = a[0] * 0.21 + a[1] * 0.72 + a[2] * 0.07, bm = (h[0] * 0.21 + h[1] * 0.72 + h[2] * 0.07) * Math.max(0, D.y); s = 1 / (1 + s);
+    return (sky * s + bm * sun + (1 - s) * (bm * 0.46 + sky * 0.16) * 0.6) / Math.max(1e-5, sky + bm);
+  }
+  L.eye = function (c, fx, fz, dt) {
+    var n = L.now ? 3 : 1, k, d; if (!L.on || !L.passes) return L.open = 1;
+    for (; n > 0; n--) { look = (look + 1) % 3; d = look * 14; amt[look] = light1(c.x + fx * d, Math.max(1, Math.min(c.y, 60)), c.z + fz * d); }
+    k = Math.pow(Math.max(0.08, (amt[0] + amt[1] + amt[2]) / 3), -L.EYE); k = 1 + (Math.min(k, 2.4) - 1) * Math.max(0, 1 - 1.5 * (RP.Sky.lampK || 0));
+    return L.open = L.now || !seen++ ? k : L.open + (k - L.open) * (1 - Math.exp(-(dt || 0.016) * 1.6));
+  };
+  L.EYE = 0.58;
   var sx = 0, sz = 0;
   function run(k) {   // k strips a frame, so a new shadow picture never costs a hitch; the old one stays up until it is ready
     var r = R.renderer, D = step ? dir : dir.copy(R.sunDir), h = Math.hypot(D.x, D.z) || 1e-3, old = r.getRenderTarget(), ac = r.autoClear, n = NS / ROWS, u = march.uniforms; r.autoClear = false;

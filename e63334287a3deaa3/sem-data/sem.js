@@ -477,6 +477,7 @@
     function nHints() { return st.g.filter(function (x) { return x.hint; }).length; }
     function finish(win) {
       st.done = true; st.win = win; st.t1 = Date.now();
+      if (win && window.PageWin) setTimeout(PageWin, 60); // a won win effect (locker.js), once the end card is there
       if (!win && !used(P.secret)) st.reveal = true;
       var n = nGuesses();
       if (st.mode === 'daily') {

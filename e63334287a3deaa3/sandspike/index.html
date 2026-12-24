@@ -359,7 +359,7 @@ body.touch.playing #touch{display:block}
   --kb-backdrop:rgba(6,18,28,.6);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:520px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="sandspike" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="sandspike" data-name="Sandspike" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="sandspike" data-name="Sandspike" data-looks="../look2d.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js); locker.js (the looks it draws) is fetched only for someone who may wear them -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body class="inmenu">
@@ -1838,6 +1838,13 @@ var BEACHES = [
   { id: 'night', sky: ['#060b1f', '#122149', '#24366b'], sea: ['#0b1630', '#14254a', '#1d3360'], sand: ['#7d7591', '#6a6380', '#575170'], sun: '#eef3ff', sunY: 0.2, haze: 'rgba(140,170,255,.12)',
     line: '#ffffff', pole: '#c9cfe0', net: 'rgba(10,12,22,.82)', tape: '#ffffff', palm: '#0d1428', trunk: '#0d1428', cloud: 'rgba(120,140,200,.25)', crowd: 1, tint: 'rgba(40,60,140,.1)', lights: true }
 ];
+// Looks from the shop (locker.js, fetched only for someone who may wear them; null for everyone else, and nothing else here
+// changes). Looks only: the cores never see them. dress(p, ch, S): a copy of ch in other colours, with .lk (what they wear)
+// for the hooks in drawPlayer(); ball(): draws the ball instead, or false; beach(): a beach of its own (its colours like
+// BEACHES, back(), water(), world(), live()); ev(): what just happened; tail(): the streak behind a spike; wire(): what to
+// send online.
+var LKS = { dress: null, pose: null, back: null, arm: null, low: null, top: null, head: null, ball: null, beach: null, ev: null, tail: null, over: null, slide: null, look: null, wire: null };
+function BCH() { return LKS.beach && LKS.beach() || BEACHES[G.beach]; }
 function duo() { return !!(G.S && G.S.duo); }
 function CT() { return duo() ? D.C : C; }          // the court being played on: true size in doubles
 var KX = 0.12, KY = 0.2;           // how depth (the width of the court) shows on screen
@@ -1880,14 +1887,15 @@ function mkCanvas(w, h) { var c = document.createElement('canvas'); c.width = Ma
 // BG.c: the sky, sun or moon, sea and far sand, fixed to the screen. BG.w: the sand, court lines, crowd and palms,
 // painted along the whole beach so a camera that follows the ball can slide it.
 function buildBG() {
-  var B = BEACHES[G.beach], d = V.dpr, W = V.W, H = V.H, s = V.s;
+  var B = BCH(), d = V.dpr, W = V.W, H = V.H, s = V.s;
   var c = mkCanvas(W * d, H * d), b = c.getContext('2d'); b.setTransform(d, 0, 0, d, 0, 0);
   var farY = V.fy - DEPTH * KY * s, hor = farY - 2.3 * s, shore = farY - 0.75 * s;
   var gr = b.createLinearGradient(0, 0, 0, hor);
   gr.addColorStop(0, B.sky[0]); gr.addColorStop(0.62, B.sky[1]); gr.addColorStop(1, B.sky[2]);
   b.fillStyle = gr; b.fillRect(0, 0, W, hor + 1);
-  var R0 = rng(7 + G.beach);
-  if (B.id === 'night') {
+  var R0 = rng(7 + G.beach), Q = B.back ? { W: W, H: H, s: s, hor: hor, shore: shore, r: rng(41), palm: palm } : null;
+  if (Q) B.back(b, Q);        // a shop beach's own sky
+  else if (B.id === 'night') {
     for (var i = 0; i < 160; i++) { b.fillStyle = 'rgba(255,255,255,' + (0.2 + R0() * 0.7).toFixed(2) + ')'; var rr = R0() < 0.1 ? 1.4 : 0.8; b.fillRect(R0() * W, R0() * hor * 0.92, rr, rr); }
     var mx = W * 0.78, my = hor * 0.22, mr = Math.max(14, s * 0.45);
     var mg = b.createRadialGradient(mx, my, mr * 0.6, mx, my, mr * 4); mg.addColorStop(0, 'rgba(220,230,255,.35)'); mg.addColorStop(1, 'rgba(220,230,255,0)');
@@ -1903,26 +1911,29 @@ function buildBG() {
     if (B.id === 'sunset') { b.fillStyle = 'rgba(255,170,120,.5)'; for (var k = 0; k < 4; k++) b.fillRect(sx - sr * 1.4, sy + sr * (0.15 + k * 0.2), sr * 2.8, Math.max(1.5, sr * 0.06)); }
   }
   // distant islands
+  if (!Q) {
   b.fillStyle = B.id === 'noon' ? 'rgba(70,130,150,.55)' : B.id === 'sunset' ? 'rgba(90,50,90,.7)' : 'rgba(20,30,60,.9)';
   b.beginPath(); b.moveTo(W * 0.02, hor); b.quadraticCurveTo(W * 0.1, hor - s * 0.55, W * 0.2, hor - s * 0.3); b.quadraticCurveTo(W * 0.27, hor - s * 0.42, W * 0.33, hor); b.fill();
   b.beginPath(); b.moveTo(W * 0.58, hor); b.quadraticCurveTo(W * 0.64, hor - s * 0.25, W * 0.72, hor); b.fill();
+  }
   // the sea
   var sgr = b.createLinearGradient(0, hor, 0, shore);
   sgr.addColorStop(0, B.sea[0]); sgr.addColorStop(0.6, B.sea[1]); sgr.addColorStop(1, B.sea[2]);
   b.fillStyle = sgr; b.fillRect(0, hor, W, shore - hor + 2);
   b.fillStyle = B.haze; b.fillRect(0, hor - 2, W, 3);
-  if (B.id !== 'noon') {           // the sun or moon's path on the water
+  if (Q) B.water(b, Q);
+  else if (B.id !== 'noon') {      // the sun or moon's path on the water
     var px = B.id === 'night' ? W * 0.78 : W * 0.7;
     for (var j = 0; j < 14; j++) { var yy = hor + (shore - hor) * (j / 14), ww = s * (0.3 + j * 0.12) * (0.6 + R0() * 0.6); b.fillStyle = B.id === 'night' ? 'rgba(220,230,255,.28)' : 'rgba(255,215,150,.5)'; b.fillRect(px - ww / 2 + (R0() - 0.5) * s * 0.3, yy, ww, Math.max(1, s * 0.03)); }
   }
   // wet sand and foam at the shore
   b.fillStyle = shade(B.sand[2], 0.85); b.fillRect(0, shore, W, H - shore);
-  BG.c = c; BG.hor = hor; BG.shore = shore; BG.duo = duo();
+  BG.c = c; BG.B = B; BG.hor = hor; BG.shore = shore; BG.duo = duo();
   buildWorld();
   BG.beach = G.beach;
 }
 function buildWorld() {
-  var B = BEACHES[G.beach], d = V.dpr, s = V.s, W0 = BG.wx0, W1 = BG.wx1;
+  var B = BCH(), d = V.dpr, s = V.s, W0 = BG.wx0, W1 = BG.wx1;
   var w = (W1 - W0) * s + DEPTH * KX * s * 2, H = V.H, ox = -W0 * s + DEPTH * KX * s;   // ox: screen x of world x = 0 (z = 0) inside this canvas
   var c = mkCanvas(w * d, H * d), b = c.getContext('2d'); b.setTransform(d, 0, 0, d, 0, 0);
   function wx(x, z) { return ox + x * s + (z || 0) * KX * s; }
@@ -1971,7 +1982,8 @@ function buildWorld() {
     }
   }
   // palms at both ends
-  [[-11.3, 2.6, 1], [-10.4, 5.2, -1], [11.0, 3.6, -1], [10.1, 6.0, 1], [-12.6, 6.4, 1], [12.4, 6.6, -1]].forEach(function (pm) { palm(b, wx(pm[0], pm[1]), wy(0, pm[1]), s * (0.95 - pm[1] * 0.04), pm[2], B, R0); });
+  if (B.world) B.world(b, { s: s, w: w, H: H, top: top, x: wx, y: wy, r: rng(77), palm: palm });
+  else [[-11.3, 2.6, 1], [-10.4, 5.2, -1], [11.0, 3.6, -1], [10.1, 6.0, 1], [-12.6, 6.4, 1], [12.4, 6.6, -1]].forEach(function (pm) { palm(b, wx(pm[0], pm[1]), wy(0, pm[1]), s * (0.95 - pm[1] * 0.04), pm[2], B, R0); });
   // floodlights at night
   if (B.lights) [[-10.3, 4.6], [10.3, 4.6]].forEach(function (L) {
     var bx = wx(L[0], L[1]), by = wy(0, L[1]), tp = by - s * 6.4;
@@ -2047,7 +2059,7 @@ function stepFX(dt) {
   if (FX.length > 260) FX.splice(0, FX.length - 260);
 }
 function drawFX(c) {
-  var B = BEACHES[G.beach], s = V.s;
+  var B = BCH(), s = V.s;
   for (var i = 0; i < FX.length; i++) {
     var p = FX[i], k = p.t / p.life, x = X(p.x, p.z), y = Y(p.y, p.z);
     if (p.k === 'sand') { c.fillStyle = B.sand[1]; c.globalAlpha = 1 - k * k; c.fillRect(x - p.r * s / 2, y - p.r * s / 2, Math.max(1.5, p.r * s), Math.max(1.5, p.r * s)); }
@@ -2071,7 +2083,7 @@ function drawPops(c) {
 }
 
 function drawNet(c, T) {
-  var B = BEACHES[G.beach], s = V.s, top = CT().netH, low = top - 1.0;
+  var B = BCH(), s = V.s, top = CT().netH, low = top - 1.0;
   var xf = X(0, DEPTH + 0.5), xn = X(0, -DEPTH - 0.5);
   // posts
   function post(z) {
@@ -2147,7 +2159,9 @@ function poseFor(p, an, S) {
   return P;
 }
 function drawPlayer(c, p, an, S, sx, sy, sc, f, ch) {
-  var h = p.h, P = poseFor(p, an, S);
+  if (LKS.dress) ch = LKS.dress(p, ch, S);
+  var h = p.h, P = poseFor(p, an, S), lk = ch.lk;
+  if (lk) { LKS.pose(P, p, an, S, lk); if (P.f) f *= P.f; }
   var hip = 0.5 * h, thigh = 0.255 * h, shin = 0.245 * h, torso = 0.27 * h, up = 0.19 * h, fore = 0.19 * h, hr = 0.115 * h;
   var cr = P.crouch * h;
   // local joints (x forward, y up), relative to the feet's midpoint
@@ -2164,6 +2178,7 @@ function drawPlayer(c, p, an, S, sx, sy, sc, f, ch) {
   c.translate(sx, sy); c.scale(sc * f, -sc);
   if (P.rot && p.dz != null && p.st === 'dive' && p.dd * -p.sd < 0) c.scale(-1, 1);     // doubles: a dive can go away from the net
   if (P.rot) { c.translate(0, 0.32); c.rotate(P.rot); c.translate(-hx, -hy); }
+  if (P.mx) c.transform.apply(c, P.mx);
   c.lineCap = 'round'; c.lineJoin = 'round';
   var lw = 1 / sc * 2.2;   // outline in screen pixels
   function seg(pts, w, col) {
@@ -2172,26 +2187,37 @@ function drawPlayer(c, p, an, S, sx, sy, sc, f, ch) {
     c.strokeStyle = col; c.lineWidth = w; c.stroke();
   }
   var skin = ch.skin, skD = sh(ch.skin, 0.82);
+  // what the shop's looks are drawn with (locker.js)
+  var Q = lk ? { c: c, ch: ch, lk: lk, p: p, h: h, lw: lw, P: P, an: an, seg: seg, hx: hx, hy: hy, shx: shx, shy: shy, nx: nx, ny: ny, hdx: hdx, hdy: hdy, hr: hr, LA: LA, LB: LB, f: f, T: G.T } : null;
+  if (lk) LKS.back(Q);
   // far arm and leg (darker)
   seg([shx, shy, AB[0], AB[1], AB[2], AB[3]], 0.075 * h, skD);
+  if (lk) LKS.arm(Q, AB, 1);
   seg([hx, hy, LB[0], LB[1], LB[2], LB[3]], 0.095 * h, skD);
   c.fillStyle = OL; c.beginPath(); c.ellipse(LB[2] + 0.03 * h, LB[3] + 0.005, 0.06 * h, 0.025 * h, 0, 0, 6.29); c.fill();
   c.fillStyle = skD; c.beginPath(); c.ellipse(LB[2] + 0.03 * h, LB[3] + 0.008, 0.05 * h, 0.017 * h, 0, 0, 6.29); c.fill();
   // shorts
-  seg([hx, hy, hx + (LB[0] - hx) * 0.45, hy + (LB[1] - hy) * 0.45], 0.14 * h, sh(ch.bot, 0.85));
+  if (lk && lk.player) LKS.low(Q, LB, 1);
+  else seg([hx, hy, hx + (LB[0] - hx) * 0.45, hy + (LB[1] - hy) * 0.45], 0.14 * h, sh(ch.bot, 0.85));
   // near leg
   seg([hx, hy, LA[0], LA[1], LA[2], LA[3]], 0.1 * h, skin);
   c.fillStyle = OL; c.beginPath(); c.ellipse(LA[2] + 0.03 * h, LA[3] + 0.005, 0.062 * h, 0.026 * h, 0, 0, 6.29); c.fill();
   c.fillStyle = skin; c.beginPath(); c.ellipse(LA[2] + 0.03 * h, LA[3] + 0.008, 0.052 * h, 0.018 * h, 0, 0, 6.29); c.fill();
+  if (lk && lk.player) LKS.low(Q, LA, 0);
+  else {
   seg([hx, hy, hx + (LA[0] - hx) * 0.5, hy + (LA[1] - hy) * 0.5], 0.15 * h, ch.bot);
   seg([hx - 0.01 * h, hy + 0.01 * h, hx + 0.01 * h, hy - 0.005 * h], 0.2 * h, ch.bot);
+  }
   // torso: a tank top with a stripe
   var tw = 0.19 * h;
+  if (lk && lk.player) LKS.top(Q);
+  else {
   seg([hx, hy + 0.02 * h, shx, shy - 0.02 * h], tw, ch.top);
   c.strokeStyle = ch.trim; c.lineWidth = 0.035 * h;
   c.beginPath(); c.moveTo(hx + (shx - hx) * 0.35 + Math.cos(P.lean) * tw * 0.42, hy + (shy - hy) * 0.35 - Math.sin(P.lean) * tw * 0.42); c.lineTo(hx + (shx - hx) * 0.35 - Math.cos(P.lean) * tw * 0.42, hy + (shy - hy) * 0.35 + Math.sin(P.lean) * tw * 0.42); c.stroke();
   // number-free logo dot on the chest
   c.fillStyle = ch.trim; c.beginPath(); c.arc(hx + (shx - hx) * 0.72 + Math.cos(P.lean) * tw * 0.18, hy + (shy - hy) * 0.72, 0.022 * h, 0, 6.29); c.fill();
+  }
   // neck and head
   seg([shx, shy, nx, ny], 0.07 * h, skin);
   c.fillStyle = OL; c.beginPath(); c.arc(hdx, hdy, hr + lw, 0, 6.29); c.fill();
@@ -2202,8 +2228,10 @@ function drawPlayer(c, p, an, S, sx, sy, sc, f, ch) {
   if (ch.shade) { c.fillStyle = '#16131c'; c.beginPath(); c.ellipse(fxp - hr * 0.05, fyp, hr * 0.34, hr * 0.16, 0, 0, 6.29); c.fill(); c.fillStyle = 'rgba(160,220,255,.6)'; c.fillRect(fxp - hr * 0.2, fyp + hr * 0.02, hr * 0.12, hr * 0.06); }
   else { c.fillStyle = '#16131c'; var bl = an.bl > 0 ? 0.25 : 1; c.beginPath(); c.ellipse(fxp, fyp, hr * 0.09, hr * 0.13 * bl, 0, 0, 6.29); c.fill(); c.strokeStyle = sh(ch.hc, 0.9); c.lineWidth = 0.012 * h; c.beginPath(); c.moveTo(fxp - hr * 0.15, fyp + hr * 0.25); c.lineTo(fxp + hr * 0.12, fyp + hr * 0.28); c.stroke(); }
   c.strokeStyle = sh(ch.skin, 0.62); c.lineWidth = 0.01 * h; c.beginPath(); c.moveTo(hdx + hr * 0.62, hdy - hr * 0.42); c.quadraticCurveTo(hdx + hr * 0.75, hdy - hr * 0.5, hdx + hr * 0.82, hdy - hr * 0.38); c.stroke();
+  if (lk) LKS.head(Q);
   // near arm
   seg([shx, shy, AA[0], AA[1], AA[2], AA[3]], 0.08 * h, skin);
+  if (lk) LKS.arm(Q, AA, 0);
   c.restore();
   return { hand: [sx + AA[2] * sc * f, sy - AA[3] * sc], hold: P.hold };
 }
@@ -2232,6 +2260,7 @@ function hair(c, ch, x, y, r, P, lw, an) {
   }
 }
 function drawBall(c, x, y, r, spin, trail) {
+  if (LKS.ball && LKS.ball(c, x, y, r, spin)) return;
   c.save(); c.translate(x, y);
   c.fillStyle = OL; c.beginPath(); c.arc(0, 0, r + Math.max(1.2, r * 0.1), 0, 6.29); c.fill();
   c.rotate(spin);
@@ -2253,14 +2282,15 @@ function drawBall(c, x, y, r, spin, trail) {
 
 var TRAIL = [];
 function render(dt) {
-  var S = G.S, c = g, B = BEACHES[G.beach], T = G.T;
-  if (BG.beach !== G.beach || BG.duo !== duo()) { if (BG.duo !== duo()) layout(); buildBG(); }
+  var S = G.S, c = g, B = BCH(), T = G.T;
+  if (BG.beach !== G.beach || BG.duo !== duo() || BG.B !== B) { if (BG.duo !== duo()) layout(); buildBG(); }
   var s = V.s;
   // camera: upright screens follow the ball
   if (V.follow && S) {
     var tx = S.ball.x * 0.85, me = G.demo || !(S.duo || (G.cfg.mode === 'bot' && S.ball.vx * S.P[0].sd > 0)) ? null : S.P[0], hw = V.vw / 2 - 1.3;
     if (me) tx = clamp(tx * 0.8, me.x - hw, me.x + hw);          // your own player stays in view: always in doubles, or once the ball is coming your way
     tx = clamp(tx, -camLim(), camLim());
+    if (LKS.look) tx = clamp(LKS.look(tx), -camLim(), camLim());
     V.cx += (tx - V.cx) * Math.min(1, dt * 3.5);
     V.x0 = V.cx - V.vw / 2;
   }
@@ -2270,7 +2300,7 @@ function render(dt) {
   c.drawImage(BG.c, 0, 0, V.W, V.H);
   // waves along the shore
   var shore = BG.shore, hor = BG.hor;
-  c.fillStyle = B.id === 'night' ? 'rgba(200,215,255,.22)' : 'rgba(255,255,255,.55)';
+  c.fillStyle = B.wave || (B.id === 'night' ? 'rgba(200,215,255,.22)' : 'rgba(255,255,255,.55)');
   for (var w = 0; w < 3; w++) {
     var ph = (T * 0.22 + w / 3) % 1, yy = lerp(hor + (shore - hor) * 0.45, shore + 2, ph), a = Math.sin(ph * Math.PI);
     c.globalAlpha = a * 0.8; c.fillRect(0, yy, V.W, Math.max(1, 1.2 + ph * s * 0.05)); c.globalAlpha = 1;
@@ -2288,6 +2318,7 @@ function render(dt) {
     c.beginPath(); c.ellipse(cx + cr * 0.8, cy - cr * 0.35, cr * 1.1, cr * 0.6, 0, 0, 6.29); c.fill();
     c.beginPath(); c.ellipse(cx - cr * 0.9, cy - cr * 0.2, cr * 0.9, cr * 0.45, 0, 0, 6.29); c.fill();
   }
+  if (B.live) B.live(c, V.W, hor, shore, s, T);
   // the beach layer (sand, crowd, palms, lines)
   c.drawImage(BG.w, 0, 0, BG.w.width, BG.w.height, X(0) - BG.wox, V.sy, BG.w.width / V.dpr, BG.w.height / V.dpr);
   if (B.lights) {                      // light pools on the sand
@@ -2312,7 +2343,7 @@ function render(dt) {
   for (var i = 0; i < 2; i++) {
     var p = S.P[i], hk = clamp(1 - p.y / 1.6, 0.3, 1);
     c.fillStyle = 'rgba(40,20,10,' + (0.25 * hk).toFixed(3) + ')';
-    c.beginPath(); c.ellipse(X(p.x + (p.st === 'dive' ? -p.sd * 0.6 : 0)), Y(0), s * (p.st === 'dive' ? 0.8 : 0.42) * (0.7 + 0.3 * hk), s * 0.1, 0, 0, 6.29); c.fill();
+    c.beginPath(); c.ellipse(X(p.x + (p.st === 'dive' ? -p.sd * 0.6 : LKS.slide ? LKS.slide(p, i, S) : 0)), Y(0), s * (p.st === 'dive' ? 0.8 : 0.42) * (0.7 + 0.3 * hk), s * 0.1, 0, 0, 6.29); c.fill();
     c.strokeStyle = SEAT[i]; c.globalAlpha = 0.55; c.lineWidth = Math.max(1.5, s * 0.03);
     c.beginPath(); c.ellipse(X(p.x), Y(0), s * 0.46, s * 0.12, 0, 0, 6.29); c.stroke(); c.globalAlpha = 1;
   }
@@ -2333,7 +2364,7 @@ function render(dt) {
   var spd = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
   var ox = G.online ? N.vis.x : 0, oy = G.online ? N.vis.y : 0;
   TRAIL.push([b.x + ox, b.y + oy]); if (TRAIL.length > 7) TRAIL.shift();
-  if (spd > 9 && S.phase === 'rally') {
+  if (!(LKS.tail && LKS.tail(c)) && spd > 9 && S.phase === 'rally') {
     for (var t = 0; t < TRAIL.length - 1; t++) {
       var a2 = (t + 1) / TRAIL.length; c.strokeStyle = 'rgba(255,255,255,' + (0.35 * a2).toFixed(2) + ')'; c.lineWidth = s * BR * 1.6 * a2; c.lineCap = 'round';
       c.beginPath(); c.moveTo(X(TRAIL[t][0]), Y(TRAIL[t][1])); c.lineTo(X(TRAIL[t + 1][0]), Y(TRAIL[t + 1][1])); c.stroke();
@@ -2344,6 +2375,7 @@ function render(dt) {
 }
 function renderEnd(c, B) {
   drawFX(c);
+  if (LKS.over) LKS.over(c);
   drawPops(c);
   if (B.tint) { c.fillStyle = B.tint; c.fillRect(0, 0, V.W, V.H); }
   if (G.slow > 0) { c.fillStyle = 'rgba(255,255,255,' + (0.08 * Math.min(1, G.slow * 4)).toFixed(3) + ')'; c.fillRect(0, 0, V.W, V.H); }
@@ -2390,7 +2422,7 @@ function renderDuo(c, S, B, T) {
   for (i = 0; i < 4; i++) {
     p = S.P[i]; var hk = clamp(1 - p.y / 1.6, 0.3, 1);
     c.fillStyle = 'rgba(40,20,10,' + (0.25 * hk).toFixed(3) + ')';
-    c.beginPath(); c.ellipse(X(p.x + (p.st === 'dive' ? p.dd * 0.6 : 0), p.z), Y(0, p.z), s * (p.st === 'dive' ? 0.8 : 0.42) * (0.7 + 0.3 * hk), s * 0.1, 0, 0, 6.29); c.fill();
+    c.beginPath(); c.ellipse(X(p.x + (p.st === 'dive' ? p.dd * 0.6 : LKS.slide ? LKS.slide(p, i, S) : 0), p.z), Y(0, p.z), s * (p.st === 'dive' ? 0.8 : 0.42) * (0.7 + 0.3 * hk), s * 0.1, 0, 0, 6.29); c.fill();
     c.strokeStyle = SEAT[p.tm]; c.globalAlpha = 0.6; c.lineWidth = Math.max(1.5, s * 0.03);
     c.beginPath(); c.ellipse(X(p.x, p.z), Y(0, p.z), s * 0.46, s * 0.12, 0, 0, 6.29); c.stroke(); c.globalAlpha = 1;
   }
@@ -2401,7 +2433,7 @@ function renderDuo(c, S, B, T) {
   if (S.phase === 'serve') { p = S.P[S.server]; if (p.charging || (!G.demo && !p.bot)) drawMeter(c, p); }
   var spd = Math.sqrt(b.vx * b.vx + b.vy * b.vy + b.vz * b.vz);
   TRAIL.push([b.x, b.y, b.z]); if (TRAIL.length > 7) TRAIL.shift();
-  if (spd > 9 && rally) for (var t = 0; t < TRAIL.length - 1; t++) {
+  if (!(LKS.tail && LKS.tail(c)) && spd > 9 && rally) for (var t = 0; t < TRAIL.length - 1; t++) {
     var a2 = (t + 1) / TRAIL.length, u = TRAIL[t], v = TRAIL[t + 1]; c.strokeStyle = 'rgba(255,255,255,' + (0.35 * a2).toFixed(2) + ')'; c.lineWidth = s * br * 1.6 * a2; c.lineCap = 'round';
     c.beginPath(); c.moveTo(X(u[0], u[2]), Y(u[1], u[2])); c.lineTo(X(v[0], v[2]), Y(v[1], v[2])); c.stroke();
   }
@@ -2447,6 +2479,7 @@ function keyOf(act, i) {
 // ---------------------------------------------------------------- what happened this step
 function onEvents(evs) {
   var S = G.S;
+  if (LKS.ev) evs.forEach(LKS.ev);
   if (S.duo) { evs.forEach(evDuo); return; }
   for (var i = 0; i < evs.length; i++) {
     var e = evs[i];
@@ -3231,6 +3264,7 @@ function netLeave() {
 function nodeOf() {
   // The shared rules want n, c (a colour), x, z, h and ts on every player record; c, x, z and h mean nothing here.
   var o = { n: myName(), c: SEAT[N.amHost ? 0 : 1], x: 0, z: 0, h: 0, ch: save.c1, j: N.j, ts: Math.round(nowMs()) };
+  if (LKS.wire) { var lw = LKS.wire(); if (lw) o.lk = lw; }   // the looks they wear (at most 24 characters)
   if (N.amHost && N.hs) o.hs = N.hs;
   if (G.online && G.S && N.mid) {
     if (N.seat === 0) o.s = snapOf();
@@ -3261,7 +3295,7 @@ function humans() {
 function onNode(uid, v) {
   if (!v || typeof v !== 'object') return;
   var ts = +v.ts || 0;
-  N.others[uid] = { n: cleanName(v.n) || 'Guest', ch: clamp(v.ch | 0, 0, CH.length - 1), j: +v.j || ts, ts: ts, hs: v.hs && typeof v.hs === 'object' ? v.hs : null };
+  N.others[uid] = { n: cleanName(v.n) || 'Guest', ch: clamp(v.ch | 0, 0, CH.length - 1), j: +v.j || ts, ts: ts, hs: v.hs && typeof v.hs === 'object' ? v.hs : null, lk: typeof v.lk === 'string' && v.lk.length <= 24 ? v.lk : '' };
   if (!G.online || !N.mid) return;
   if (N.seat === 0 && v.g && v.g.m === N.mid) remoteSnap(v.g.p, ts, v.g.rn);
   else if (N.seat === 1 && v.s && v.s.m === N.mid && (!N.snap || ts >= N.snapTs)) { N.snap = v.s; N.snapTs = ts; }
@@ -3632,9 +3666,13 @@ function tick(now) {
 var rz = 0;
 addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(layout); });
 
+// what locker.js draws with (nothing in the game reads it)
+window.SandLooks = { LOOK: LKS, G: G, V: V, N: N, BG: BG, CH: CH, BEACHES: BEACHES, SEAT: SEAT, OL: OL, AIRACT: AIRACT, KX: KX, KY: KY, save: save, g: g, get trail() { return TRAIL; }, get anim() { return AN; }, X: X, Y: Y, palm: palm, sh: sh, shade: shade, rng: rng,
+  drawPlayer: drawPlayer, drawBall: drawBall, mkAnim: mkAnim, publish: function () { if (N.on) netPublish(true); }, redo: function () { BG.beach = -1; } };
+
 // a test hook for automated checks and screenshots (only under webdriver)
 if (TEST) window.__ss = { N: N, G: G, R: R, D: D, V: V, tick: tick, SEL: SEL, save: save, start: startMatch, menu: showMenu, sel: openSel, over: showOver, layout: layout, keys: keys, EDGE: EDGE, TCH: TCH, FX: FX, POPS: POPS,
-  ev: function (evs) { onEvents(evs); }, anim: function () { return AN; }, freeze: function (on) { G.frozen = on !== false; } };
+  ev: function (evs) { onEvents(evs); }, anim: function () { return AN; }, draw: render, freeze: function (on) { G.frozen = on !== false; } };
 
 layout();
 buildGrid();
