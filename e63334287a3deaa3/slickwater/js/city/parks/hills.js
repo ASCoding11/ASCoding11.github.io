@@ -21,7 +21,7 @@
   var tree = false, tree0 = F.addTree, set0 = P.set;
   F.addTree = function (S, kind, x, y, z) { var h = rise(x, z); if (h) arguments[3] = y + h - 0.06; tree = true; var r = tree0.apply(this, arguments); tree = false; return r; };
   P.set = function () { var S = set0.apply(this, arguments), add = S.add; S.add = function (m, x, y, z) { if (!tree && x < x1 && x > x0 && z < z1 && z > z0) { var h = rise(x, z); if (h) arguments[2] = y + h; } return add.apply(S, arguments); }; return S; };
-  // the lawn itself, for the ground of one of the park's pieces (parks.js): its triangles, some rows a step
+  // the lawn itself, for the ground of one of the park's pieces (parks.js): its triangles, a millisecond's worth a step
   K.knolls = function* (p, cx, cz, k, vert, X) {
     if (!D || !/^cp\d/.test(p.id)) return; var b = p.b, i0 = Math.max(1, Math.ceil((b[0] + 2 - x0) / 2)), i1 = Math.min(W - 2, Math.floor((b[2] - 2 - x0) / 2)), j0 = Math.max(1, Math.ceil((b[1] + 2 - z0) / 2)), j1 = Math.min(D.length / W - 2, Math.floor((b[3] - 2 - z0) / 2)), at = new Map(), i, j;
     function v(i, j) { var o = j * W + i, n = at.get(o); if (n == null) { var gx = D[o - 1] - D[o + 1], gz = D[o - W] - D[o + W], l = Math.hypot(gx, 4, gz); n = vert(x0 + i * 2 - cx, 0.15 + D[o], z0 + j * 2 - cz, k, gx / l, 4 / l, gz / l); at.set(o, n); } return n; }
@@ -32,6 +32,6 @@
       if (i >= i1 || j >= j1) return; if (s > 1 && (i + s > i1 || j + s > j1 || !even(i, j, s))) { s /= 2; square(i, j, s); square(i + s, j, s); square(i, j + s, s); square(i + s, j + s, s); return; }
       var o = j * W + i; if (D[o] < 0 && D[o + s] < 0 && D[o + s * W] < 0 && D[o + s * W + s] < 0) return; var a = v(i, j), c = v(i + s, j), d = v(i, j + s), e = v(i + s, j + s); X.push(a, d, c, c, d, e);
     }
-    for (j = j0; j < j1; j += 8) { for (i = i0; i < i1; i += 8) square(i, j, 8); if ((j - j0) % 24 === 0) yield; }
+    var since = performance.now(); for (j = j0; j < j1; j += 8) for (i = i0; i < i1; i += 8) { square(i, j, 8); if (performance.now() - since > 1.2) { yield; since = performance.now(); } }
   };
 })();

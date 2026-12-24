@@ -97,7 +97,7 @@
     'The corner of Bayard Street': 'La esquina de Bayard Street',
     'Look for Fenn': 'Busca a Fenn', 'Knock on the water tank': 'Toca en el tanque de agua', 'Water tank': 'Tanque de agua',
     'Get Fenn off the roof': 'Baja a Fenn de la azotea',
-    'Two guards on the stairs, two further up. The fuse box is by the trash cans.': 'Dos guardias en la escalera y dos más arriba. La caja de fusibles está junto a la basura.',
+    'Two guards on the stairs, more further up. The fuse box is by the trash cans.': 'Dos guardias en la escalera y más de ellos arriba. La caja de fusibles está junto a la basura.',
     'Take Bastion\'s big radio van': 'Llévate la camioneta de radio de Bastion',
     'Pier 36. Ram the gate, climb it, or call them up and be Pete.': 'Muelle 36. Embiste el portón, trépalo, o llámales y hazte pasar por Pete.',
     'Get the van away from there': 'Saca la camioneta de ahí',

@@ -1,19 +1,19 @@
 // Wet Paint: chases as the thief, one after another, by a scripted player. Not a pass-or-fail test: it prints how long they last and how they end.
 //   python3 -m http.server 8123 (repo root), then NODE_PATH=$(npm root -g) node e63334287a3deaa3/wet-paint/tests/chases.js <chases> <level 0 to 3> [seed] [plain,crowd,door,still]
-// Each time the thief stands somewhere among the pictures, a guard who can see them from 3 to 8 m makes up their mind, and LAG seconds later (0.7) the player reacts:
+// Each time the thief stands somewhere among the pictures, a guard who can see them from 3 to 8 m (NEAR and FAR) makes up their mind, and LAG seconds later (0.7) the player reacts:
 //   plain: runs to a room further from the guards, and looks again every 2.5 s; crowd: the same, to where visitors stand together, and stops among them; door: plain, and shuts a door when the game offers it; still: does nothing
 // how: 'lost' (nobody is after them any more) or 'caught'. time: from "Run!" to either. Until December 23, 2026: see README.md
 const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://localhost:8123', N = +process.argv[2] || 30, LV = +process.argv[3] || 0, SEED = +process.argv[4] || 1, KINDS = (process.argv[5] || 'plain,crowd,door,still').split(',');
 (async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 400, height: 240 } }); p.on('pageerror', e => console.log('ERR', e.message));
  await p.addInitScript(() => { delete Element.prototype.requestPointerLock; window.requestAnimationFrame = () => 0; localStorage.setItem('wetpaint:levels', JSON.stringify({ thief: [1, 1, 1, 1], guard: [1, 1, 1, 1] })); });
  await p.goto(BASE + '/e63334287a3deaa3/wet-paint/'); await p.waitForFunction(() => window.WP && WP.museum, null, { polling: 100, timeout: 60000 }); await p.evaluate(() => { AutoRes.off(); });
- const r = await p.evaluate(async ({ N, LV, SEED, KINDS, LAG }) => {
+ const r = await p.evaluate(async ({ N, LV, SEED, KINDS, LAG, NEAR, FAR }) => {
   let sd = SEED; Math.random = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const M = WP.museum, J = M.job, K = M.keys, F = M.crowd.floor, dt = 1 / 20, res = {}, spots = F.places.filter(q => q.work && !q.shut);
   for (const kind of KINDS) { const R = [], shut = [];
    for (let g = 0; g < N; g++) { await new Promise(r => setTimeout(r, 10)); sd = SEED * 1000 + g; WP.twist.only = 'none'; J.list(); document.getElementById('sideThief').click(); document.querySelectorAll('#levels button')[LV].click(); document.getElementById('other').click(); J.start(); K.up = K.run = K.act = false;
     for (let i = 0; i < 200; i++) M.step(dt); let G = null;
-    for (let i = 0; i < 4000 && !G; i++) { if (i % 30 === 0) { const q = spots[Math.floor(Math.random() * spots.length)]; M.put(q.x, q.z, 0); } M.step(dt); if (i % 30 > 4) G = J.guards.find(a => { const d = Math.hypot(a.p.x - M.pos.x, a.p.z - M.pos.z); return !a.p.gone && a.sees && d > 3 && d < 8; }); }
+    for (let i = 0; i < 4000 && !G; i++) { if (i % 30 === 0) { const q = spots[Math.floor(Math.random() * spots.length)]; M.put(q.x, q.z, 0); } M.step(dt); if (i % 30 > 4) G = J.guards.find(a => { const d = Math.hypot(a.p.x - M.pos.x, a.p.z - M.pos.z); return !a.p.gone && a.sees && d > NEAR && d < FAR; }); }
     if (!G || J.state !== 'on') continue; G.sus = 1.5; M.step(dt); if (G.mode !== 'chase') continue;
     let t = 0, hide = null, re = 0, path = null, k = 1, tgt = null, n = 0, d0 = 0;
     const walk = (x, z, run) => { if (!tgt || Math.hypot(tgt[0] - x, tgt[1] - z) > 0.3 || n++ > 30) { tgt = [x, z]; const A = WP.MAP.at(M.pos.x, M.pos.z), w = F.route(!A || A.staff ? 'guard' : 'visitor', M.pos.x, M.pos.z, x, z); path = w && w.pts; k = 1; n = 0; } let q = [x, z]; if (path) { while (k < path.length - 1 && Math.hypot(path[k][0] - M.pos.x, path[k][1] - M.pos.z) < 0.5) k++; if (k < path.length - 1) q = path[k]; } M.face(Math.atan2(q[0] - M.pos.x, q[1] - M.pos.z), 0); K.up = true; K.run = run; return Math.hypot(x - M.pos.x, z - M.pos.z); };
@@ -25,5 +25,5 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
      M.step(dt); }
     R.push([+t.toFixed(1), J.state === 'on' ? 'lost' : 'caught']); shut.push(d0); K.up = K.run = false; }
    const T = R.map(q => q[0]).sort((a, b) => a - b), C = R.filter(q => q[1] === 'caught').map(q => q[0]).sort((a, b) => a - b); res[kind] = { n: R.length, caught: C.length, 'middle time': T[T.length >> 1], 'middle, caught': C[C.length >> 1] || 0, 'under 5 s': T.filter(q => q < 5).length, '10 to 20 s': T.filter(q => q >= 10 && q <= 20).length, 'over 30 s': T.filter(q => q > 30).length, doors: shut.filter(Boolean).length }; }
-  return res; }, { N, LV, SEED, KINDS, LAG: process.env.LAG === undefined ? 0.7 : +process.env.LAG });
+  return res; }, { N, LV, SEED, KINDS, LAG: process.env.LAG === undefined ? 0.7 : +process.env.LAG, NEAR: +process.env.NEAR || 3, FAR: +process.env.FAR || 8 });
  for (const k in r) console.log('level ' + (LV + 1), k, JSON.stringify(r[k])); await b.close(); })();

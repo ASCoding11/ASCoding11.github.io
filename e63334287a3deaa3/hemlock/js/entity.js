@@ -402,8 +402,7 @@
       this.rest = Math.min(100, this.rest + k * dt);
       if (this.hunger > 0) this.hp = Math.min(T.HP, this.hp + T.SLEEP_HEAL * clamp(1 - ((this.aloneT || 0) - 45) / 90, 0.2, 1) * dt);      // (less the longer nobody has seen you: match.js)
       if (this.rest >= 100 && this.isBot) this.wake();
-      if (this.rest >= 100 && this.isLocal && !this.fullMsg) { this.fullMsg = true; HK.emit('msg', HK.t(HK.isTouch ? 'Fully rested. Move to get up.' : 'Fully rested. Press any move key to get up.'), 'good'); }
-    } else { this.rest = Math.max(0, this.rest - 100 / T.REST_TIME * dt); this.fullMsg = false; }
+    } else { this.rest = Math.max(0, this.rest - 100 / T.REST_TIME * dt); }
     if (this.poison) {
       this.poison.t -= dt;
       this.hurt(this.poison.dps * dt, { kind: 'poison', w: this.poison.by || 'poison' }, true);

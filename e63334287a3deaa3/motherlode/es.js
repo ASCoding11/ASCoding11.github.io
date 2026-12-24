@@ -135,7 +135,7 @@
     // settings
     'Sound': 'Sonido', 'Music': 'Música', 'Graphics': 'Gráficos', 'Low': 'Bajos', 'Medium': 'Medios', 'High': 'Altos', 'Numbers': 'Números', 'Language': 'Idioma',
     'Save code': 'Código de guardado', 'Copy this code to move your mine to another browser, or paste a code and load it.': 'Copia este código para llevar tu mina a otro navegador, o pega un código y cárgalo.',
-    'Show my code': 'Ver mi código', 'Load this code': 'Cargar este código', 'Start over': 'Empezar de nuevo', 'Sure? Everything goes. Tap again.': '¿Seguro? Se borra todo. Toca otra vez.',
+    'Show my code': 'Ver mi código', 'Load this code': 'Cargar este código', 'Start over': 'Empezar de nuevo', 'Your mines, your cash, your Stars, the dig and your trophies all go.': 'Se borran tus minas, tu dinero, tus Estrellas, la excavación y tus trofeos.',
     'That code didn’t work': 'Ese código no funcionó', 'Check you copied all of it.': 'Revisa que lo copiaste entero.', 'Save loaded': 'Partida cargada', 'A fresh start': 'Un comienzo nuevo',
     // welcome back
     'Welcome back': 'Bienvenido de nuevo',

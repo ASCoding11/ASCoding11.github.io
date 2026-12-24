@@ -130,6 +130,7 @@ A joke may return at most once a mission, and never in the same words.
 
 1. **Out of the pound.** As in part 4. You start in the driving seat. *Checkpoint: outside the gate.*
 2. **Lose Bastion's truck.** It is slow and it announces everything it's about to do. Any hard corner beats it. It's here so the first crash of the game is somebody else's.
+   **The first choice, about two minutes in.** Pete's form wants a name. *Tell him the truth* (`named`): he sends City Patrol uptown, no car comes for 20 s, but Bastion can spell Quill, and in mission 4 there is one guard more on Fenn's stairs. *Blame Odell* (`blamed`): they search his garage instead, and the $100 fine comes out of your pay. *Say nothing*: no strings, but Pete reads out where you are for 25 s, so it is a real chase. (Bot, real game: 13 s, 13 s and 44 s to get away.)
 3. **Get away from City Patrol.** One car, on its easiest settings. The Duchess has stood in the pound for a month under so much dust that the report says "grey coupe". Three ways out: outrun it, get out of sight and stay there, or go through the car wash on Allen Street and come out dark green, which nobody's looking for. *Checkpoint: clean.*
 4. **Walter's way.** Down Broadway from City Hall, past the Woolworth Building, left to the Seaport, up South Street under the raised road, home. About 4.4 km. It used to be eight minutes of driving and being talked to; now the drive fills up behind you. Sal's cab joins at City Hall, an ice-cream truck by the Woolworth Building (Walter mended its tune, and it never gets to the end), Pete on the way to the Seaport to apologize, Carmine's fish van on South Street. Whoever you lose catches up; lose nobody and there's a medal. Pete has to leave: somebody stole a car from the pound.
 5. **The garage.** You get out, and the game's own camera takes over for the only time in this mission (`K.shot`): Mara with a coffee tin in her hand, everybody on the sidewalk, the procession in a row behind the Duchess.
@@ -139,7 +140,7 @@ A joke may return at most once a mission, and never in the same words.
    > *(They all sound their horns.)*
    > **Mara:** Six years of it?
 
-   Then the game's first answer of yours: say sorry, ask about the chair, or ask what she's holding. If you say sorry she brings it up in mission 2 (`sorry`). She belts the tin in. The ice-cream truck plays the last five notes. Odell: "Thirty years. It's never finished before."
+   Then the second answer of yours: say sorry, ask about the chair, or ask what she's holding. If you say sorry she brings it up in mission 2 (`sorry`). She belts the tin in. The ice-cream truck plays the last five notes. Odell: "Thirty years. It's never finished before."
 
 **Goes wrong:** nothing you can't fix; it's the first mission. If the Duchess is wrecked, that's the one way to fail ("You wrecked your father's hearse").
 **Medals:** *Presentable* (the Duchess hardly dented) · *Late, but not that late* (under 8:30) · *Scenic route* (never touched by a Patrol car) · *Nobody left behind* (never lost the others).

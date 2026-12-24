@@ -14,3 +14,15 @@ Run it again (and raise `?v=` in `js/city/yards.js`) when the city's tiles chang
 ## Pools and running tracks
 
 `node tools/yards/play.js` (1 s) writes `assets/yards/play.json` for `js/city/play.js`: the exact outline of every pool and the lanes of every track, out of the tiles. Which pools are for swimming is the list `SWIM` in it. Raise `?v=` in `play.js` when it changes. Check: `node tests/play.js tests/play-check.js`.
+
+## Real courts, school yards and how full the car parks are
+
+All with numpy, rasterio and pillow, south of 59th Street, out of the flights (`tools/photos/air.py`); no picture is saved in the repo.
+
+- `python3 -B tools/yards/courts.py [folder with ath.json]` writes `assets/yards/courts.json` and `schools.json`. `ath.json` is the data set "Athletic Facilities" (qnem-b8re) of NYC Open Data. By eye: `courts-seen.json` (colors, basket sides, courts that are gone) and `schools.json` (yards drawn by coordinates, courts the data set lacks).
+- `node tools/yards/paved.js`, then `python3 -B tools/yards/paved.py [folder]` write `assets/yards/paved.json`: what the map calls grass and is asphalt or paving.
+- `python3 -B tools/yards/full.py [folder for contact sheets]` writes `assets/yards/full.json`: how full each car park is, which way the cars stand, and which have cars on lifts. By eye: `full-seen.json`. **It goes by the lots' numbers, so run it (and `green.py`) again whenever `lots.json` changes.**
+
+- `Q=low node tests/play.js tools/yards/built.js | python3 tools/yards/built.py` (one minute) writes `assets/yards/built.json`: lots under a house that Landmarks has made by hand. **Run it when Landmarks has put up new houses, and when `lots.json` changes.**
+
+Check: `node tests/play.js tests/schools-check.js`.

@@ -18,7 +18,7 @@
   }
   function sit() { var p = RP.G.player; if (p.vel) p.vel.set(0, 0, 0); if (p.cur && p.cur !== 'fists' && RP.Player.equip) RP.Player.equip(p, 'fists', true); if (p.actor && p.actor.act) p.actor.act('sit', { fade: 0 }); }
   function runby(mm, dt) {                                                       // two men, off round the corner and past her nose
-    if (!mm.by) return; mm.by.forEach(function (h, n) { var m = mm.men[n ? 'guard1' : 'guard']; if (m) K.go(h, m, n ? { x: 1400, z: 4694 } : { x: 1398.6, z: 4690 }, 5, dt); });
+    if (!mm.by) return; mm.by.forEach(function (h, n) { var m = mm.men[n ? 'guard1' : 'guard']; if (m) K.go(h, m, n ? { x: 1396, z: 4695 } : { x: 1393, z: 4694 }, 5, dt); });
   }
   function tip(mm, id, at) { K.use(mm, 'tip' + id, at, 'Take the envelope', 0, function () { mm.tips = (mm.tips || 0) + 1; RP.Cash.add(40, 'tip'); }); }
   function ride(o) {

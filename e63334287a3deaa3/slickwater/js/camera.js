@@ -292,8 +292,18 @@
     var a = room(C.auto), want = C.auto; if (a < 0.7) { if (room(-C.auto) > a + 0.35) want = -C.auto; } else if (C.auto !== C.pref && room(C.pref) > 1.3) want = C.pref;
     C._sideT = want === C.auto ? 0 : (C._sideT || 0) + dt; if (C._sideT > (want === C.pref ? 0.7 : 0.2)) { C.auto = want; C._sideT = 0; }
   }
+  // at the wheel: behind the car, further back, close, from the seat (RP.settings.carView); `behind`: the view out of the back, while it is held
+  var VIEWS = [[1, 1, 0], [1.36, 1.45, 0.75], [0.78, 0.8, -0.12]], viewT = 0, wasIn = false; C.behind = false;
+  C.next = function () { var v = (C.view() + 1) % 4; RP.settings.carView = v; RP.saveSettings(); C.fp = v === 3; };
+  C.view = function () { var v = RP.settings.carView; return v == null ? RP.settings.firstPerson ? 3 : 0 : v; };
+  function wheelView(p, dt) {
+    var N = RP.In.now || {}, car = !!p.vehicle; if (car !== wasIn) { wasIn = car; C.fp = car ? C.view() === 3 : !!RP.settings.firstPerson; }
+    if (!car) { C.behind = false; viewT = 0; return; }
+    if (N.view) viewT += dt; else { if (viewT > 0 && viewT < 0.28) C.next(); viewT = 0; }   // (one button on a phone: a tap changes the view, holding it looks back)
+    C.behind = !p.aiming && (!!N.stealth || viewT >= 0.28);
+  }
   C.update = function (dt, p) {
-    var I = RP.In, d = RP.Player.def(p);
+    var I = RP.In, d = RP.Player.def(p); wheelView(p, dt);
     // look
     assist(p, dt); var fr = C.friction || 1;   // (first: it says how much this frame's look slows)
     // the look slows with the zoom, by the ratio of the views' tangents, so the crosshair crosses a target at the same
@@ -329,7 +339,7 @@
     if (p.vehicle) {
       // chase view: further back and higher, wider with speed; swings in behind the car when the look is left alone
       var vs = Math.abs(p.vehicle.v) / p.vehicle.ty.top;
-      var vt = p.vehicle.ty; dist = (vt.water ? 9 : 3.3 + vt.len * 0.84) + vs * 1.6 - aim * 2.2; h = vt.water ? 2.45 : Math.max(1.75, vt.h + 0.46); sh = aim * 0.5; fov += vs * 9;
+      var vt = p.vehicle.ty, vw = VIEWS[C.view()] || VIEWS[0]; dist = (vt.water ? 9 : 3.3 + vt.len * 0.84) * vw[0] + vs * 1.6 * vw[1] - aim * 2.2; h = (vt.water ? 2.45 : Math.max(1.75, vt.h + 0.46)) + vw[2]; sh = aim * 0.5; fov += vs * 9;
       C._idleLook = Math.abs(I.look.x) + Math.abs(I.look.y) > 1e-4 || p.aiming ? 0 : (C._idleLook || 0) + dt;
       C.backT = p.vehicle.v < -1 ? (C.backT || 0) + dt : p.vehicle.v > 0.5 ? 0 : C.backT || 0;   // (it only turns round for a real drive backwards, not for a bit of room to get past somebody)
       if (C._idleLook > 1.1 && Math.abs(p.vehicle.v) > 2) { var cw = p.vehicle.w || 0, go = p.vehicle.yaw + (C.backT > 1.6 ? Math.PI : 0); if (!vt.water && !vt.air && p.vehicle.v > 2) { C.turnK = M.damp(C.turnK || 0, cw, 5, dt); go += M.clamp(C.turnK * 0.3, -0.35, 0.35) + M.clamp(p.vehicle.slip || 0, -0.6, 0.6) * 0.5; } else C.turnK = 0;   // (in a corner it looks into the street you turn into, and in a slide halfway to where you are going)
@@ -344,9 +354,9 @@
     var na = RP.R.camera.aspect / 1.3; if (na < 1) sh *= M.clamp(na, M.lerp(0.35, 0.6, aim), 1);
     C._gSh = sh * side; C._gD = dist;   // where the camera is heading (aimAt aims from there)
     C.dist = M.damp(C.dist, dist, 9, dt); C.fov = M.damp(C.fov, fov, 10, dt); C.shoulder = M.damp(C.shoulder, sh, 9, dt); C.h = M.damp(C.h, h, 8, dt);
-    var cam = RP.R.camera;
-    var fwd = new T.Vector3(Math.sin(C.yaw) * Math.cos(C.pitch), Math.sin(C.pitch), Math.cos(C.yaw) * Math.cos(C.pitch));
-    var right = new T.Vector3(-Math.cos(C.yaw), 0, Math.sin(C.yaw));
+    var cam = RP.R.camera, vyaw = C.yaw, vpit = C.pitch; if (C.behind) { vyaw = (p.ryaw == null ? p.vehicle.yaw : p.ryaw) + Math.PI; vpit = -0.12; if (!C._was) C.dCut = 0; } C._was = C.behind;   // (only the picture turns: C.yaw stays, so letting go is where you were)
+    var fwd = new T.Vector3(Math.sin(vyaw) * Math.cos(vpit), Math.sin(vpit), Math.cos(vyaw) * Math.cos(vpit));
+    var right = new T.Vector3(-Math.cos(vyaw), 0, Math.sin(vyaw));
     var tgtPos = p.state === 'ragdoll' || p.state === 'dead' ? p.actor.pelvis(new T.Vector3()) : (p.rpos || p.pos);   // where the player is drawn this frame
     pivot.set(tgtPos.x, (p.state === 'ragdoll' || p.state === 'dead' ? tgtPos.y - 0.6 : tgtPos.y) + C.h, tgtPos.z);
     // hanging on a ledge he is right against it: look from a little further out, or the view starts inside the stone
@@ -360,7 +370,8 @@
     C.dip *= Math.exp(-dt * 7); own = p.vehicle ? p.vehicle.box : null;
     if (C.fp || C.scoped) {
       // first person / scope: at the eyes
-      var eye = p.actor.head(new T.Vector3()); eye.y += 0.08; eye.addScaledVector(new T.Vector3(Math.sin(C.yaw), 0, Math.cos(C.yaw)), 0.14);
+      var eye = p.actor.head(new T.Vector3()); eye.y += 0.08; eye.addScaledVector(new T.Vector3(Math.sin(vyaw), 0, Math.cos(vyaw)), 0.14);
+      if (C.fp && !C.scoped && RP.Cockpit && RP.Cockpit.can(p.vehicle)) RP.Cockpit.eye(p.vehicle, eye);   // (in a car the eyes ride with the car)
       cam.position.copy(eye); RP.Through.off();
       cam.fov = C.scoped ? 14 : 72;
       p.actor.root.visible = C.scoped ? false : true;

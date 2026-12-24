@@ -63,6 +63,7 @@
     sens: 1, aimSens: 1, invertY: false, fov: 0, volume: 0.8, music: 0.4,
     blood: false,              // content toggle: off by default (hits show dust instead)
     camShake: true, subtitles: true, firstPerson: false,
+    carView: null,             // at the wheel: 0 behind the car, 1 further back, 2 close, 3 from the seat (null: the seat with firstPerson on, else behind)
     vibrate: true,             // haptic feedback: phone vibration and gamepad rumble (RP.haptic)
     aaV: 0,                    // 1 once aim assist became the default on computers too
     difficulty: 'normal'       // 'easy' | 'normal' | 'hard'

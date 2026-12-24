@@ -570,6 +570,7 @@
     pad.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     function turn(a, e) { turned = true; idle = 0; want.az += a; cam.az += a; want.el = clamp(want.el + (e || 0), 0.06, 1.15); if (car && phase !== 'work') { var y = want.el; aim(null); want.el = y; } }
     ['brL', 'brR'].forEach(function (id) { var b = q(id), s = id === 'brL' ? -1 : 1; b.addEventListener('pointerdown', function (e) { e.preventDefault(); held[id] = s; }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { b.addEventListener(n, function () { held[id] = 0; }); }); });
+    addEventListener('blur', function () { held = {}; });      // a key let go of in another window is never heard of here: the car would turn for ever
     q('brOut').addEventListener('click', function () { api.close(); });
     q('brLow').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;

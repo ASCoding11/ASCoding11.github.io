@@ -41,6 +41,8 @@
   // (the City's historic districts, tools/streets/districts.py; [x, z, radius]: two across the river, which that file leaves out)
   var OLD = [[2350, 6250, 560], [2650, 5450, 300]], DIST = [];
   B.load = function () { return fetch('assets/streets/old.json?v=1').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { DIST = d.P.map(function (p) { var b = [1e9, 1e9, -1e9, -1e9], i; for (i = 0; i < p.length; i += 2) { b[0] = Math.min(b[0], p[i]); b[1] = Math.min(b[1], p[i + 1]); b[2] = Math.max(b[2], p[i]); b[3] = Math.max(b[3], p[i + 1]); } return { p: p, b: b }; }); }).catch(function (e) { console.warn('Streets: no historic districts (' + e.message + '), all signs green'); }); };
+  // old lamps outside the historic districts (the signs there are green), as street photographs show them: West 40th Street west of Seventh Avenue, Greenwich Street at Chambers
+  var IRONS = [[-540, 380, -20, 432], [195, 4990, 275, 5240]];
   B.old = function (x, z) {
     var i, j, o; for (i = 0; i < OLD.length; i++) { o = OLD[i]; if (Math.hypot(x - o[0], z - o[1]) < o[2]) return true; }
     for (i = 0; i < DIST.length; i++) { var b = DIST[i].b, p = DIST[i].p, n = p.length, inn = false; if (x < b[0] || z < b[1] || x > b[2] || z > b[3]) continue; for (j = 0, o = n - 2; j < n; o = j, j += 2) if ((p[j + 1] > z) !== (p[o + 1] > z) && x < (p[o] - p[j]) * (z - p[j + 1]) / (p[o + 1] - p[j + 1]) + p[j]) inn = !inn; if (inn) return true; }
@@ -88,7 +90,7 @@
     near.forEach(function (n) { posts = posts.concat(corner(n, add)); });
     each(2, function (x, y, z, yaw, v) {
       for (var i = 0; i < posts.length; i++) { var p = posts[i], d = Math.hypot(p.x - x, p.z - z); if (d < 7) { if (p.big && !p.lamp) { p.lamp = true; add('lampTop', p.x, 0.15, p.z, yaw); t.stLamps.push(p.x + Math.sin(yaw) * 2.28, 9.2, p.z + Math.cos(yaw) * 2.28, v > 0.5 ? 3 : 0); } if (d < 4.5 || p.big) return; } }
-      var old = !v && B.old(x, z); add(old ? 'crook' : 'lamp', x, y, z, yaw); t.stLamps.push(x + Math.sin(yaw) * (old ? 1.05 : 2.28), old ? 6.55 : 9.2, z + Math.cos(yaw) * (old ? 1.05 : 2.28), old ? 1 : v > 0.5 ? 3 : 0); busy.push([x, z]);
+      var old = !v && B.old(x, z) || IRONS.some(function (r) { return x > r[0] && z > r[1] && x < r[2] && z < r[3]; }); add(old ? 'crook' : 'lamp', x, y, z, yaw); t.stLamps.push(x + Math.sin(yaw) * (old ? 1.05 : 2.28), old ? 6.55 : 9.2, z + Math.cos(yaw) * (old ? 1.05 : 2.28), old ? 1 : v > 0.5 ? 3 : 0); busy.push([x, z]);
     });
     each(1, function (x, y, z, yaw) { for (var A = T[1], n = 0; n < A.length && (A[n] !== x || A[n + 2] !== z); n += 6) if (Math.hypot(A[n] - x, A[n + 2] - z) < 6) return; add('hydrant', x, y, z, yaw); if (hh(x, z, 3) < 0.45) { var s = Math.sin(yaw), c = Math.cos(yaw); [-0.75, 0.75].forEach(function (o) { add('guardpipe', x + c * o + s * 0.1, y, z - s * o + c * 0.1, 0); }); } });
     each(4, function (x, y, z, yaw) { add('basket', x, y, z, yaw + hh(x, z, 1) * 6, 1, 1, P.tint.apply(null, hh(x, z, 2) < 0.7 ? [1, 1, 1] : [0.8, 0.85, 0.9])); });
