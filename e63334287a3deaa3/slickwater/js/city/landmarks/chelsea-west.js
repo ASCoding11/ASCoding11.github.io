@@ -25,17 +25,60 @@
     }; })
   });
 
-  // ------------------------------------------------------------------ London Terrace (1930): fourteen brick buildings round a hidden garden, a whole block
-  S('lt', { kind: 1, bay: 2.8, fh: 2.95, w: 1.25, h: 1.65, sill: 0.75, n: 1, dep: 0.2, px: 2, py: 2, tex: 'brickbuff', wall: '#80563f', mu: '#c5bdad', bl: 0.5, e: 0.9, bn: 5, bh: 0.35, sp: '#9a8468' }); S('ltB', { kind: 5, bay: 4.2, fh: 6, w: 2.8, h: 4.9, sill: 0.3, py: 3, bl: 0, lit: 4, bn: 0, tex: 'stucco', wall: '#b2a68f' }, 'lt'); S('ltP', { kind: 0, tex: 'stucco', wall: '#a8987c' }); S('ltQ', { kind: 0 }, 'lt');
-  L.add('londonTerrace', {
-    x: -668, z: 1710, local: true, near: 200, high: 50, cut: [[-686.5, 1694.1, 2], [-686.5, 1732, 2], [-719.6, 1691.7, 2], [-719.8, 1730.7, 2], [-652.2, 1691.5, 2], [-652.9, 1730.3, 2], [-753.5, 1692.1, 2], [-753.7, 1730.8, 2], [-618.7, 1691.4, 2], [-618.4, 1730.6, 2], [-580.2, 1707.8, 2]],
-    shell: function (k) {
-      [0, 1].forEach(function (r) { var z0 = r ? 1722.6 : 1684.4, z1 = r ? 1737 : 1698.6, out = r ? 2 : 0; for (var i = 0; i < 5; i++) { var x0 = -737.4 + i * 33.6 - (i === 0 ? 0 : 0), x1 = x0 + 33.6; if (i > 3) { x1 = -603; } var y = 48.8, zo = r ? z1 : z0, zi = r ? z0 : z1, sg = r ? -1 : 1; k.prism(k.rect(x0, z0, x1, z1), 0, 6, 'ltB', { fl: 1, sides: [0, 2] }); k.prism(k.rect(x0, z0, x1, z1), 6, y, 'lt', { fl: 14, sides: [0, 2] }); k.cap(k.rect(x0, z0, x1, z1), y, 'gravel'); [x0 + 6.4, x1 - 6.4].forEach(function (x) { k.prism(k.rect(x - 5, Math.min(zo - sg * 0.9, zi), x + 5, Math.max(zo - sg * 0.9, zi)), 6, 51, 'lt', { fl: 15, sides: [out, 1, 3] }); k.cap(k.rect(x - 5, z0 + 1, x + 5, z1 - 1), 51, 'gravel'); }); var cx = (x0 + x1) / 2, cz = (z0 + z1) / 2; k.box(cx, cz, 6.6, 6.6, y, 61, 'ltQ', { top: 'gravel' }); D.band(k, k.rect(cx - 3.3, cz - 3.3, cx + 3.3, cz + 3.3), 60, 'ltP', 0.35); k.box(cx, cz, 14, 9, y, 53, 'lt', { fl: 1, top: 'gravel' }); } D.band(k, k.rect(-737.4, z0, -603, z1), 5.7, 'ltP', 0.35, { sides: [0, 2] }); D.band(k, k.rect(-737.4, z0, -603, z1), 48.2, 'ltP', 0.3); });
-      // the four corner towers, higher, with a crown in steps
-      [[-771, -737.4], [-603.6, -565.6]].forEach(function (x, e) { (e ? [[1677.4, 1702.5], [1718.6, 1737.4]] : [[1683.8, 1698.6], [1721.6, 1736.5]]).forEach(function (z) { var P = k.rect(x[0], z[0], x[1], z[1]), cx = (x[0] + x[1]) / 2, cz = (z[0] + z[1]) / 2; k.prism(P, 0, 6, 'ltB', { fl: 1 }); k.prism(P, 6, 47, 'lt', { fl: 14 }); k.cap(P, 47, 'gravel'); D.band(k, P, 5.7, 'ltP', 0.35); D.band(k, P, 46.4, 'ltP', 0.35); k.prism(L.grow(P, -2), 47, 56, 'lt', { fl: 3 }); k.cap(L.grow(P, -2), 56, 'gravel'); D.band(k, L.grow(P, -2), 55.5, 'ltP', 0.3); k.box(cx, cz, 16, 9, 56, 61.6, 'lt', { fl: 1, top: 'gravel' }); RP.Villages.hard(k, P, 0, 47); D.band(k, k.rect(cx - 8, cz - 4.5, cx + 8, cz + 4.5), 61, 'ltP', 0.35); D.tank(k, cx + 4, cz, 61.6, 2.2); }); });
-      k.prism(k.rect(-603.6, 1702.4, -565.6, 1718.7), 0, 5, 'ltB', { fl: 1, top: 'gravel' }); k.prism(k.rect(-771, 1698.5, -752, 1721.7), 0, 5, 'ltB', { fl: 1, top: 'gravel' }); k.solid(-668, 1692, 103, 7.8, 0, 47); k.solid(-668, 1729.6, 103, 7.8, 0, 47); k.solid(-584.6, 1710.6, 19, 8.2, 0, 5); k.solid(-761.5, 1710.6, 9.5, 10.2, 0, 5);
+  // ------------------------------------------------------------------ London Terrace (1930): fourteen brick buildings round a hidden garden, a whole block. A tower on each corner of the avenues over two floors of pale stone with arches,
+  // five houses between them on either street with striped feet, a gabled stone door each and a strip of garden; one floor of shops joins the towers. Outlines and steps from the laser scan, the rest after photographs
+  S('lt', { kind: 1, bay: 2.8, fh: 2.95, w: 1.25, h: 1.65, sill: 0.75, n: 1, dep: 0.2, px: 2, py: 2, tex: 'brickbuff', wall: '#7b5942', mu: '#3a332c', bl: 0.5, e: 0.9 }); S('ltG', { kind: 5, bay: 5.2, fh: 5.1, w: 3, h: 4.2, sill: 0.35, px: 2, py: 3, bl: 0, lit: 3, tex: 'stone', jh: 0.7, jw: 1.4, wall: '#a39882', mu: '#23282a', e: 1 }, 'lt'); S('ltP', { kind: 0, tex: 'stone', jh: 0.7, jw: 1.4, wall: '#a39882' }); S('ltC', { kind: 0, tex: 'stucco', wall: '#a39882' }); S('ltQ', { kind: 0 }, 'lt');
+  S('ltU', { kind: 5, bay: 1.35, fh: 3.1, w: 0.95, h: 2, sill: 0.6, px: 1, py: 2, dep: 0.25, e: 0 }, 'ltG'); S('ltR', { kind: 2, bay: 0, fh: 0.78, h: 0.26, mw: 0, tex: 'brickbuff', wall: '#7b5942', sp: '#a39882', e: 0 }); S('ltO', { kind: 1, bay: 1.7, fh: 3.1, w: 1.2, h: 1.8, sill: 0.8, px: 2, py: 2, dep: 0.15, tex: 'brickbuff', wall: '#7b5942', mu: '#2f2b27', bl: 0.5, e: 0 }); S('ltD', { kind: 0, tex: 'stucco', wall: '#221c18', rough: 0.4 }); S('ltH', { kind: 0, tex: 'stucco', wall: '#33492a', rough: 1, grit: 1 });
+  (function () {
+    var V, P0 = { plain: true }, TW = [
+      [0, 45.7, [-809, 1716.9, -791.1, 1716.9, -791.1, 1721.3, -770.9, 1721.3, -770.9, 1738.3, -809, 1738.3]], [45.7, 55.1, [-806.3, 1716.9, -791.1, 1716.9, -791.1, 1723.3, -774.7, 1723.3, -774.7, 1735.5, -783.4, 1735.5, -783.4, 1738, -797.1, 1738, -797.1, 1735.6, -806.3, 1735.6]],
+      [55.1, 58.7, [-805.4, 1717.6, -795.8, 1717.6, -795.8, 1726.2, -775.9, 1726.2, -775.9, 1734.3, -805.4, 1734.3]], [58.7, 64.1, [-799.5, 1725.5, -786, 1725.5, -786, 1734.2, -799.5, 1734.2]]];
+    function flip(P, ex, nz) { var Q = [], i; for (i = 0; i < P.length; i += 2) Q.push(ex ? -1374 - P[i] : P[i], nz ? 3416.6 - P[i + 1] : P[i + 1]); return Q; }
+    function towers(e, f) { [0, 1].forEach(function (n) { f(e, n); }); }
+    // the three sides of a tower's foot that look at a street or a yard door: [left, right] seen from outside
+    function feet(k, e, n, f) { var P = L.wound(flip(TW[0][2], e, n)), i, m = P.length / 2; for (i = 0; i < m; i++) { var s = V.side(P, i), x = (s[0][0] + s[1][0]) / 2, z = (s[0][1] + s[1][1]) / 2, st = Math.abs(z - (n ? 1678.3 : 1738.3)) < 0.5, av = Math.abs(x - (e ? -565 : -809)) < 0.5, l = V.front(k, s[0], s[1]); f(l, st || av, av, st); } k.at(); }
+    // the houses between: their street side as a front
+    function houses(k, f) { for (var i = 0; i < 5; i++) { var a = -770.9 + i * 33.56, b = a + 33.56, l = V.front(k, [a, 1736.4], [b, 1736.4]); f(l, i); l = V.front(k, [b, 1680.2 + 4.3], [a, 1680.2 + 4.3]); f(l, i + 5); } k.at(); }
+    function foot(k, e) {
+      towers(e, function (e, n) {
+          TW.forEach(function (t, i) { var P = flip(t[2], e, n), y0 = i ? t[0] : 8.6; k.prism(P, y0, t[1], 'lt', { fl: Math.round((t[1] - y0) / 2.95) }); k.cap(P, t[1], 'gravel'); D.band(k, P, t[1] - 0.6, 'ltC', i ? 0.3 : 0.45); if (i < 2) k.parapet(P, t[1], 0.9, 'ltQ'); V.hard(k, P, t[0], t[1]); }); D.band(k, flip(TW[0][2], e, n), 42.4, 'ltC', 0.2); D.tank(k, (e ? -583 : -791), n ? 1686.8 : 1729.8, 64.1, 2.2);
+          feet(k, e, n, function (l, out) { if (!out) { k.wall(l, 0, 0, 0, 0, 8.6, 'ltQ', { e: 0 }); return; } var m = Math.max(1, Math.round(l / 5.2)), j, w = l / m; k.wall(l, 0, 0, 0, 0, 5.1, 'ltG', { n: m, fl: 1, e: 0 }); for (j = 0; j < m; j++) { var c = (j + 0.5) * w; k.wall(c - 1.35, 0, j * w, 0, 5.1, 8.6, 'ltP', P0); k.wall(c + 1.35, 0, c - 1.35, 0, 5.1, 8.6, 'ltU', { n: 2, fl: 1, e: 0 }); k.wall((j + 1) * w, 0, c + 1.35, 0, 5.1, 8.6, 'ltP', P0); } V.slab(k, 0, l, 8.3, 8.75, 0.35, 'ltC', { under: true }); });
+        });
+        var x = e ? [-582.7, -565] : [-809, -791.3], P = k.rect(x[0], 1699.7, x[1], 1716.9); k.prism(P, 0, 5.5, 'ltG', { fl: 1, sides: [1, 3], top: 'gravel' }); D.band(k, P, 5.2, 'ltC', 0.3, { sides: [1, 3] }); V.hard(k, P, 0, 5.5);
     }
-  });
+    function near(k, e) {
+        towers(e, function (e, n) { feet(k, e, n, function (l, out, av, st) {
+          if (!out) return; var m = Math.max(1, Math.round(l / 5.2)), w = l / m, j, i, N = ['PENNY & CO BANK', 'THE GARDEN CELLAR', 'LEAF IT TO US', 'SLOW TOAST'][e * 2 + n]; for (j = 0; j < m; j++) { var c = (j + 0.5) * w; V.ring(k, c, 3.05, 3, 0.4, 0.14, 'ltC', { n: 9, inner: false }); [-0.68, 0.68].forEach(function (d) { V.ring(k, c + d, 7.2, 0.95, 0.16, 0.08, 'ltC', { n: 5, inner: false }); }); V.slab(k, c - 1.4, c + 1.4, 5.5, 5.68, 0.16, 'ltC', { under: true }); }
+          V.slab(k, 0, l, 5, 5.2, 0.12, 'ltC', { under: true }); for (i = 0; i < l / 0.9 - 0.5; i++) V.slab(k, 0.3 + i * 0.9, 0.6 + i * 0.9, 7.95, 8.32, 0.28, 'ltC', { under: true, top: false }); if (st) { V.text(k, N, l / 2, 4.62, 0.3, 0.16, 'ltD', { w: 1.4 }); var x = (Math.floor(m / 2) + 0.5) * w; k.quad([x - 0.95, 0.12, 0.05], [x + 0.95, 0.12, 0.05], [x + 0.95, 2.6, 0.05], [x - 0.95, 2.6, 0.05], 'vDoor'); [1, m - 1].forEach(function (q) { V.lantern(k, q * w, 2.6, 0.35, 0.6); }); }
+          else V.awning(k, w * 1 + 0.9, w * 2 - 0.9, 4.1, 1.2, e ? 'awGreen' : 'ltD', {}); }); });
+    }
+    // the towers on Tenth Avenue are a landmark of their own: the City keeps them in the next tile
+    function ends(e) { return { shell: function (k) { V = RP.Villages; foot(k, e); }, detail: function (k) { V = RP.Villages; near(k, e); } }; }
+    var W = ends(0); L.add('londonTerraceWest', { x: -794.3, z: 1709, local: true, near: 210, high: 64, cut: [[-794.3, 1709, 2]], shell: W.shell, detail: W.detail });
+    L.add('londonTerrace', {
+      x: -686.5, z: 1732, local: true, near: 210, high: 64, cut: [[-686.5, 1732, 2], [-686.5, 1694.1, 2], [-719.6, 1691.7, 2], [-719.8, 1730.7, 2], [-652.2, 1691.5, 2], [-652.9, 1730.3, 2], [-753.5, 1692.1, 2], [-753.7, 1730.8, 2], [-618.7, 1691.4, 2], [-618.4, 1730.6, 2], [-580.2, 1707.8, 2]],
+      shell: function (k) {
+        V = RP.Villages; foot(k, 1);
+        [0, 1].forEach(function (r) {
+          var z0 = r ? 1722.5 : 1684.5, z1 = r ? 1736.4 : 1698.5, i; k.wall(r ? -603.1 : -770.9, r ? z0 : z1, r ? -770.9 : -603.1, r ? z0 : z1, 0, 48.6, 'lt', { fl: 16 }); V.hard(k, k.rect(-770.9, z0, -603.1, z1), 0, 48.6); k.cap(k.rect(-770.9, z0, -603.1, z1), 48.6, 'gravel'); D.band(k, k.rect(-770.9, z0, -603.1, z1), 47.9, 'ltC', 0.35, { sides: [0, 2] });
+          for (i = 0; i < 5; i++) { var cx = -770.9 + (i + 0.5) * 33.56, cz = r ? 1729.2 : 1691.8; k.box(cx, cz, 7, 7, 48.6, 60.3, 'ltQ', { top: 'gravel' }); D.band(k, k.rect(cx - 3.5, cz - 3.5, cx + 3.5, cz + 3.5), 59.4, 'ltC', 0.35); [-10.4, 10.4].forEach(function (d) { k.box(cx + d, r ? 1731.6 : 1689.4, 10, 9, 48.6, 51, 'lt', { fl: 1, top: 'gravel' }); }); }
+        });
+        houses(k, function (l) {
+          k.wall(l, 0, 0, 0, 0, 6.3, 'ltR', { e: 0 }); k.wall(l, 0, 0, 0, 6.3, 48.6, 'lt', { fl: 14 }); [6.4, l - 6.4].forEach(function (x) { k.wall(x + 5, 0.9, x - 5, 0.9, 6.3, 48.6, 'lt', { fl: 14 }); k.wall(x + 5, 0.9, x - 5, 0.9, 0, 6.3, 'ltR', { e: 0 }); [[x - 5, 0.9, x - 5, 0], [x + 5, 0, x + 5, 0.9]].forEach(function (q) { k.wall(q[2], q[3], q[0], q[1], 0, 48.6, 'ltQ', P0); }); k.quad([x - 5, 48.6, 0.9], [x + 5, 48.6, 0.9], [x + 5, 48.6, 0], [x - 5, 48.6, 0], 'gravel', { n: [0, 1, 0] }); k.wall(x + 3.4, 0.93, x - 3.4, 0.93, 0, 6.2, 'ltO', { n: 4, fl: 2, e: 0 }); });
+          // the door: a stone gable with a round arch, a storey and a half high
+          var m = l / 2; V.slab(k, m - 2.7, m + 2.7, 0, 5.6, 0.7, 'ltC', { top: false }); k.poly([[m - 3, 5.6, 0.75], [m + 3, 5.6, 0.75], [m, 7.7, 0.75]], 'ltC', { n: [0, 0, 1] }); [[-3, 1], [3, -1]].forEach(function (q) { k.poly(q[1] > 0 ? [[m + q[0], 5.6, 0], [m + q[0], 5.6, 0.75], [m, 7.7, 0.75], [m, 7.7, 0]] : [[m + q[0], 5.6, 0.75], [m + q[0], 5.6, 0], [m, 7.7, 0], [m, 7.7, 0.75]], 'ltC', { n: [-q[1] * 0.57, 0.82, 0] }); });
+          var A = [[m - 1.1, 0.1, 0.72], [m + 1.1, 0.1, 0.72]], i; for (i = 0; i <= 8; i++) A.push([m + Math.cos(Math.PI * i / 8) * 1.1, 2.7 + Math.sin(Math.PI * i / 8) * 1.1, 0.72]); k.poly(A, 'ltD', { n: [0, 0, 1], plain: true });
+        });
+      },
+      detail: function (k) {
+        V = RP.Villages; near(k, 1);
+        houses(k, function (l, h) {
+          var m = l / 2; V.ring(k, m, 2.7, 2.2, 0.35, 0.86, 'ltC', { n: 8, inner: false }); V.disc(k, m, 6.3, 0.34, 0.8, 'ltD', 10); [-1.7, 1.7].forEach(function (d) { V.slab(k, m + d - 0.14, m + d + 0.14, 0.2, 5.4, 0.85, 'ltC'); V.lantern(k, m + d * 1.25, 2.4, 1, 0.5); }); V.text(k, String(h < 5 ? 465 - h * 15 : 470 - (h - 5) * 15), m, 4.4, 0.42, 0.76, 'ltD', { w: 1.3 }); V.slab(k, m - 1.5, m + 1.5, 0, 0.16, 1.7, 'ltC');
+          [[0.4, m - 3.1], [m + 3.1, l - 0.4]].forEach(function (q) { V.slab(k, q[0], q[1], 0, 0.95, 1.55, 'ltH', { z0: 1.05 }); V.rails(k, q[0], q[1], 1.75, 0.02, 1.05, { gap: 1.2 }); }); for (var y = 15.1; y < 46; y += 11.8) [6.4, l - 6.4].forEach(function (x) { V.slab(k, x - 5.05, x + 5.05, y, y + 0.22, 1.05, 'ltC', { under: true, z0: 0.9 }); });
+        });
+      }
+    });
+  })();
 
   // ------------------------------------------------------------------ the General Theological Seminary: a brick close with a square bell tower
   S('se', { kind: 1, bay: 3.2, fh: 3.7, w: 1.5, h: 1.9, sill: 0.8, n: 2, mw: 0.22, dep: 0.35, px: 2, py: 3, tex: 'brickold', wall: '#5b463a', mu: '#a7977f', bl: 0.2, e: 0.9 }); S('seA', { kind: 5, bay: 4, fh: 12, w: 1.5, h: 7.5, sill: 2.4, n: 1, py: 6, gl: '#b3a8c9', lit: 2 }, 'se'); S('seQ', { kind: 0 }, 'se'); S('seP', { kind: 0, tex: 'stucco', wall: '#a7977f' }); S('seB', { kind: 5, bay: 3, fh: 8, w: 1.3, h: 6.4, sill: 0.8, py: 5 }, 'se');
@@ -182,7 +225,7 @@
   });
 
   // ------------------------------------------------------------------ HL23 (2011): a steel sliver that gets wider as it goes up and leans over the High Line
-  S('hl', { kind: 1, bay: 4.2, fh: 4, w: 4.1, h: 3.8, sill: 0.1, n: 1, dep: 0.02, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#6d7679', mu: '#6d7679', gl: '#c3d4da', f0: 0.2, bl: 0.35, e: 0, grit: 0.15 }); S('hlM', { kind: 1, bay: 4.4, fh: 4, w: 1.3, h: 1.1, sill: 1.4, n: 1, dep: 0.06, tex: 'stucco', wall: '#9a9fa0', mu: '#7b8183', metal: 0.8, rough: 0.36, jw: 0, grit: 0.25 });
+  S('hl', { kind: 1, bay: 4.2, fh: 4, w: 4.1, h: 3.8, sill: 0.1, n: 1, dep: 0.02, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#6d7679', mu: '#6d7679', gl: '#d3dedd', f0: 0.12, bl: 0.35, e: 0, grit: 0.15 }); S('hlM', { kind: 1, bay: 5.1, fh: 4, w: 1.2, h: 1.05, sill: 1.5, n: 1, dep: 0.06, tex: 'stucco', wall: '#979b9b', mu: '#6b7173', metal: 0.25, rough: 0.5, jw: 0, grit: 0.3 });
   L.add('west23_515', {
     x: -888, z: 1727, local: true, near: 190, high: 40, cut: [[-888.4, 1726.4, 2]],
     shell: function (k) {

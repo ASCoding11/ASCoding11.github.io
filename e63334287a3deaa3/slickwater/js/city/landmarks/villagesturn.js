@@ -12,7 +12,9 @@
     '620 Broadway': false, '678 Broadway': false, '734 Broadway': false, '421 East 6th': false, '185 West 4th': false, '50 West 10th': false, '40 West 10th': false, '686 Broadway': false, '48 Bond': false, '17 Jones': false,
     // Broadway: villagesbway.js, and the iron fronts in villagesseen.js
     '656-666 Broadway': false, '668-674 Broadway': false, '684 Broadway': false, '696-702 Broadway': false, '708 Broadway': false, '710 Broadway': false, '4 Av 2686': false, 'Broadway 2680': false,
-    '628-630 Broadway': false, '648 Broadway': false, '650 Broadway': false, '653 Broadway': false, '657-659 Broadway': false, 'Broadway 2684': false, '836-838 Broadway': false
+    '628-630 Broadway': false, '648 Broadway': false, '650 Broadway': false, '653 Broadway': false, '657-659 Broadway': false, 'Broadway 2684': false, '836-838 Broadway': false,
+    // villagesspot.js
+    '281 Sixth Avenue': false, 'Washington Sq E 735': false
   };
   var PAINT = { '716 Broadway': ['deep', 'round'], '54 Bleecker': ['grey'], '21 Bond': ['red'], '676 Broadway': ['brown', 'round'], '55 West 11th': ['tan'], '59 West 12th': ['tan'], 'Broadway 2609': ['terra', 'round'] };
   // lofts whose lower parts are buildings of their own (661 and 750 Broadway), and one that is three: a white tower, a low iron front (villagesseen.js), a red block with a corner on 3rd Street

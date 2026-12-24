@@ -10,7 +10,8 @@
 
   U.bays = function (t) {
     if (!RP.Bridges || !RP.Bridges.list.length) return []; if (!all) { all = []; RP.Bridges.list.forEach(function (W) {
-      if (W.d.style !== 'viaduct') return; var P = RP.Bridges.posts(W, 0, W.len, 22, 3.4), i; for (i = 1; i < P.length; i++) { var l = P[i] - P[i - 1], q = W.at((P[i] + P[i - 1]) / 2); if (l < 32 && q.y > 5 && q.y < 9) all.push({ x: q.x, z: q.z, yaw: q.yaw, y: q.y, l: l, hw: W.hw, run: Math.floor(i / 5) + W.i * 1000, first: i % 5 === 0, last: i % 5 === 4 }); }
+      if (W.d.style !== 'viaduct') return; var P = W.feet || RP.Bridges.posts(W, 0, W.len, 22, 3.4), i;   // (W.feet: the FDR's own columns)
+      for (i = 1; i < P.length; i++) { var l = P[i] - P[i - 1], q = W.at((P[i] + P[i - 1]) / 2); if (l < 32 && q.y > 5 && q.y < 11) all.push({ x: q.x, z: q.z, yaw: q.yaw, y: q.y, l: l, hw: W.hw, run: Math.floor(i / 5) + W.i * 1000, first: i % 5 === 0, last: i % 5 === 4 }); }
     }); }
     return all.filter(function (b) { return b.x >= t.x0 && b.x < t.x0 + 256 && b.z >= t.z0 && b.z < t.z0 + 256; });
   };

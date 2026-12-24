@@ -14,7 +14,7 @@
   var W = { stone: 'vWhite', tr: 'white' }, B = { stone: 'vBrown', tr: 'black' };
   var SEEN = V.SEEN = {
     // Bleecker, MacDougal and round about
-    '77 Bedford': { sc: 'clap' }, '281 Bleecker': { c: 'tan', t: 'ten', esc: true, tr: 'black' }, '125 MacDougal': { c: 'plum', n: 3, door: 2, vine: null, esc: true, tr: 'black', es: 'hplumP' }, '127 MacDougal': { c: 'slate', studio: true }, '177 MacDougal': { c: 'crim', stone: 'hcrimP' },
+    '77 Bedford': { sc: 'clap' }, '611 Hudson': { c: 'white', stone: 'vBlack', tr: 'white', n: 4, st: 3, sc: 'white', shop: 1 }, '281 Bleecker': { c: 'tan', t: 'ten', esc: true, tr: 'black' }, '125 MacDougal': { c: 'plum', n: 3, door: 2, vine: null, esc: true, tr: 'black', es: 'hplumP' }, '127 MacDougal': { c: 'slate', studio: true }, '177 MacDougal': { c: 'crim', stone: 'hcrimP' },
     '191 Prince': { c: 'cream', home: 1, bh: 0.5 }, '205 Prince': { c: 'sand', home: 1, bh: 0.5, shut: 'snGreen', mans: 1, st: 3 }, '85 Sullivan': { c: 'orange', n: 3 }, '83 Sullivan': { c: 'orange', n: 3 },
     // Bond Street
     '26 Bond': { c: 'crim', home: 1, bh: 1.3, door: 0, dorm: 2, st: 4, esc: true, tr: 'grey' }, '49 Bond': { c: 'crim', shut: false, stone: 'vBrown' }, '51 Bond': { c: 'white', tr: 'black', dorm: 2, st: 3, esc: true },
@@ -59,6 +59,18 @@
     ['tr', 'stone', 'es', 'dc', 'stoop', 'arch', 'balc', 'bay', 'ped', 'sc'].forEach(function (k) { if (o[k] != null) see[k] = o[k]; }); if (o.c) r[5] = o.c; if (o.t) r[6] = o.t; if (o.n) { q = r[10] >= r[7] - 1; r[7] = o.n; if (o.door == null) r[10] = q && r[10] ? o.n - 1 : Math.min(r[10], o.n - 1); } if (o.bh != null) r[9] = o.bh; if (o.door != null) r[10] = o.door;
     if (o.dorm || o.studio || o.rise) { pitch(r, o.studio ? 1 : o.dorm ? 0 : 2); if (o.rise) { r[4] = H - o.rise; r.rise = o.rise; } if (o.studio) r.see.studio = true; } if (o.st) r[8] = o.st;
   };
+  // Sides that stand on a street and were left blank, and fronts that look at a neighbour's wall a metre away (found by tools/landmarks/villages/blank.py). Side numbers of the outline; of a row [side, windows].
+  // V.split() (villageshapes.js) asks for them when it has made the lower wings, which have sides here too ("… +").
+  var OPEN = [{ '1 Av 2529': [[1,3]], '637-641 Broadway': [[4,22]], '68 Greenwich Av +': [[1,2]], '757 Greenwich': [[4,2]], '84 Bedford': [[0,4]], 'Av C 2642': [[3,6]], 'Av C 2762': [[3,7]], 'Av D 3331': [[3,5]], 'E 13 St 1979': [[7,2],[11,2]], 'E 9 St 2435': [[6,3],[10,3]], 'Perry St -484': [[0,2]], 'Perry St -484 +': [[2,3]], 'Spring St 78': [[1,3]] }, { '1 Christopher': [11], '1 Christopher +1': [1], '10 Downing': [23,27], '130 MacDougal': [1,4], '157 Seventh Avenue South': [6], '202 Spring': [0], '209-219 Sullivan': [2,12], '23-35 Greenwich Avenue': [3], '23-35 Seventh Avenue': [7], '290 Sixth Avenue': [6,10], '3 Av 2645': [4], '3 Sheridan Square': [7,9], '317-321 Bleecker +': [8], '350-364 Bleecker': [6], '4 Av 2564 +': [0,1], '41-49 Seventh Avenue': [12], '42 Washington Mews': [1], '51 West 10th': [5], '59 West 12th': [13], '59-63 Jane': [1,9], '6 Av 3951': [3,6], '6 Av 3965': [2], '704-706 Greenwich': [6], '75 Sullivan': [0], 'Av B 2528': [1], 'Av C 2949': [2,6,10], 'Charles St -378': [1], 'Charles St -438': [14,16], 'Clarkson St -144': [7,9,14], 'E 11 St 1515': [3,7], 'E 13 St 2644': [0], 'E 14 St 1272': [7,11], 'E 14 St 1755': [7,11], 'E 2 St 2278': [5,9], 'E 4 St 1483': [8], 'E 4 St 1483 +1': [1], 'Hudson St 3091': [7,8], 'Morton St -338': [2,4], 'W 12 St -635': [6,12], 'W 12 St -658': [6], 'Washington St -54': [9], '1 Barrow': [7,9], '7-9 Bond': [0,2], '408-412 West 13th': [4], '7-9 Bond +': [4], 'Canal St 4133': [4], 'E 14 St 2636': [0], 'Washington Pl 817': [11] }],
+    SHUT = [{ '207-209 West 11th': [1], '25-27 Charles': [1], '57-59 Seventh Av South': [1], '6 Jones': [1], '89 Seventh Av South': [1] }, { '1 Av 2725': [0], '140 Seventh Avenue South': [1], '62-64 Leroy': [1], '84-86 Seventh Avenue South': [2], '86 Bedford': [0], '344 Bowery': [0], '521 Broome': [1], '51 Gansevoort': [1] }];
+  V.faces = function (list, row) { list.forEach(function (G) { G.forEach(function (r) {
+    var o = OPEN[row ? 0 : 1][r[0]], h = SHUT[row ? 0 : 1][r[0]], f = r[row ? 12 : 8], i; if (!(o || h) || r.faced || !f) return; r.faced = true;
+    if (h) for (i = row ? 1 : 0; i < f.length; i += row ? 2 : 1) if (h.indexOf(f[i]) >= 0) { f.splice(i, row ? 2 : 1); break; }
+    (o || []).forEach(function (q) { if ((row ? q[0] : q) >= r[3].length / 2) return; if (row) { if (f[0] !== q[0]) f.push(q[0], q[1]); } else if (f.indexOf(q) < 0) f.push(q); });
+  }); }); };
+  // rows that are buildings of their own (villagesspot.js)
+  ['111 Perry', '1-3 Minetta'].forEach(function (a) { V.ROWS.forEach(function (G) { for (var i = G.length - 1; i >= 0; i--) if (G[i][0] === a) G.splice(i, 1); }); });
+  for (var g = V.ROWS.length - 1; g >= 0; g--) if (!V.ROWS[g].length) V.ROWS.splice(g, 1);
   V.wide = 0; V.pitched = 0;
   V.ROWS.forEach(function (G) { G.forEach(function (r) {
     var t = r[6], c = T[r[1] + ',' + r[2]], e = V.side(r[3], r[12][0]), l = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]); if (c) { r[5] = c; r.seen = true; }

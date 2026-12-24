@@ -28,9 +28,14 @@
 
   // ---- Great Jones Street: three ushers, one of them hungry
   var MEET = { x: 1140, z: 3309 }, FROM = { x: 1215, z: 3313 }, GUN = 'corsa';
-  function usher(mm, i) { var e = K.guard(mm, 'usher' + i, K.spot('', MEET, 11 + i * 3, 1.2 + (i % 2) * 2.4), { type: 'crook', kind: 'guest', body: ['nym18', 'nym14', 'nym19'][i], passive: true }), a = K.curb(MEET); if (e) { e.yaw = Math.atan2(a.x - e.pos.x, a.z - e.pos.z); T.as[i === 2 ? 'usher2' : i ? 'usher1' : 'usher'] = e; } return e; }
+  function face(e, a) { e.yaw = Math.atan2(a.x - e.pos.x, a.z - e.pos.z); if (e.post) e.post.yaw = e.yaw; }
+  function kerb() { if (RP.Parked && RP.Parked.clearAt) [4, 11, 18].forEach(function (f) { var o = K.spot('', MEET, f, 1); RP.Parked.clearAt(o.x, o.z, 6); }); }   // nobody parks where they stand
+  function usher(mm, i) { var e = K.guard(mm, 'usher' + i, K.spot('', MEET, 12 + i * 0.8, 0.2 + i * 1.7), { type: 'crook', kind: 'guest', body: ['nym18', 'nym14', 'nym19'][i], name: i === 2 ? 'Gerald' : 'Usher', passive: true }), a = K.curb(MEET); if (e) { face(e, a); T.as[i === 2 ? 'usher2' : i ? 'usher1' : 'usher'] = e; } return e; }
   // out of the car, and the three of them in the picture: from beside your own shoulder, not from behind the car
-  function meet(mm) { var v = K.car0(), p = RP.G.player; if (v) { K.halt(v); RP.Vehicles.exit(p); } var q = K.spot('', MEET, 3.5, 2.2); K.be('jonah', { x: q.x, y: q.y, z: q.z, yaw: q.yaw }); K.lock(true); var a = K.spot('', MEET, 1.5, 4.2), b = K.spot('', MEET, 14, 1.6); K.shot({ x: a.x, y: (a.y || 0) + 1.9, z: a.z }, { x: b.x, y: (b.y || 0) + 1.15, z: b.z }, 42, 0.08); }
+  function meet(mm) {
+    var v = K.car0(), p = RP.G.player, q = K.spot('', MEET, 7.5, 1.5), y = q.y || 0; if (v) { K.halt(v); RP.Vehicles.exit(p); K.put(v, K.curb(MEET)); }
+    K.be('jonah', { x: q.x, y: q.y, z: q.z, yaw: K.curb(MEET).yaw }); K.lock(true); kerb(); for (var k in mm.men) if (mm.men[k].pos) face(mm.men[k], q); var a = K.spot('', MEET, 5.4, 3.1), b = K.spot('', MEET, 13, 1.5); K.shot({ x: a.x, y: y + 1.85, z: a.z }, { x: b.x, y: y + 1.25, z: b.z }, 46, 0.08);
+  }
   function rouse(g) { if (!g || !g.alive || g.ko) return; g.passive = false; if (RP.AI.alertGuard) RP.AI.alertGuard(g, RP.G.player.pos, true); }
   function brawl(mm) { if (mm.fight) return; mm.fight = true; K.once(mm, 'fight'); [0, 1, 2].forEach(function (i) { if (i < 2 || !mm.sent) rouse(mm.men['usher' + i]); }); }
   function sitdown(mm) { var g = mm.men.usher2; if (!g) return; T.set('geraldate'); delete mm.men.usher2; mm.men.gerald = g; g.passive = true; if (g.actor && g.actor.act) g.actor.act('sit', { fade: 0.4 }); }
@@ -109,11 +114,12 @@
       { id: 'cole', text: 'Say no to the groom on Great Jones Street', sub: 'His ushers are waiting. All three of them.', at: function () { return K.curb(MEET); }, checkpoint: true,
         enter: function (mm) {
           var c = K.car(mm, 'limo', 'weddingCar', K.curb({ x: K.at(TABLE).x + 25, z: K.at(TABLE).z - 20 }), '#f4f1ea'); if (mm.got == null) mm.got = true; T.set('gotbook', mm.got); T.set('geraldate', false);
-          RP.emit('scene', 'cans', 0); K.wantedOff(); K.patrol(false); K.be('jonah'); if (mm.retry) { K.put(c, K.curb(FROM)); K.sit(c); } K.vest(); mm.met = mm.fight = mm.sent = false; T.as.mara = K.car0() || c; T.as.mara.car = T.as.mara;
+          RP.emit('scene', 'cans', 0); K.wantedOff(); K.patrol(false); K.be('jonah'); if (mm.retry) { K.put(c, K.curb(FROM)); K.sit(c); } K.vest(); mm.cutT = 0; kerb(); mm.met = mm.fight = mm.sent = false; T.as.mara = K.car0() || c; T.as.mara.car = T.as.mara;
           for (var i = 0; i < 3; i++) usher(mm, i); K.car(mm, 'theirs', 'saloon', K.spot('', MEET, 21, 0.4), '#1d1f24'); K.say(mm, mm.retry ? 'cole2' : 'cole1', { then: function () { if (!mm.retry) K.say(mm, 'cole2', { then: function () { arm(mm); } }); else arm(mm); } });
         },
         check: function (mm, dt) {
           var v = K.car0(), g; if (v) { T.as.mara = v; v.car = v; }
+          if (mm.cutT < 1 && (mm.cutT += dt) >= 1) { RP.emit('scene', 'cans', 0); kerb(); }   // (a car set down here again has its tins back on)
           if (!mm.met) { if (K.to(K.curb(MEET)) < 13 && K.speed() < 2.5) { mm.met = true; T.hush(); arm(mm); meet(mm); K.say(mm, 'men', { do: { look: function () { K.look(mm.men.usher, 2.9); }, look2: function () { K.look(mm.men.gerald || mm.men.usher2, 2.7); }, eats: function () { sitdown(mm); }, goes: function () { mm.sent = true; mm.back = 16; }, all: function () {} }, then: function () { K.shot(null); K.lock(false); brawl(mm); } }); } else if (K.up(mm, 'usher') < 3 || mm.hit) { mm.met = true; arm(mm); brawl(mm); } return false; }
           if (mm.sent && mm.men.usher2 && !mm.home) { mm.back -= dt; if (mm.back > 0) K.go(mm.walk || (mm.walk = {}), mm.men.usher2, K.spot('', MEET, 40, 4), 4, dt); else { mm.home = true; K.once(mm, 'back'); rouse(mm.men.usher2); } }
           if (!mm.fight) return false; for (var k in mm.men) { g = mm.men[k]; if (/^usher/.test(k) && (!g.alive || g.ko) && !g.said) { g.said = true; K.bark('sit'); } }
