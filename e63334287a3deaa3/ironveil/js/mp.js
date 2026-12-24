@@ -161,7 +161,13 @@
   const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/', BLOCKED = 'Could not reach the game server. A school or work network may be blocking it: try another network.';
   const timeout = (p, ms, msg) => { let t; return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg)), ms); })]).finally(() => clearTimeout(t)); };
   const script = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(BLOCKED)); document.head.appendChild(s); });
-  const cleanName = (s) => { s = String(s || '').replace(/[^\p{L}\p{N} _.'-]/gu, '').trim().slice(0, 14); try { if (window.NameFilter && NameFilter.clean) s = NameFilter.clean(s); } catch (e) {} return s; };
+  const cleanName = (s) => { s = String(s || '').replace(/[^\p{L}\p{N} _.'-]/gu, '').trim().slice(0, 14); try { if (window.NameFilter && NameFilter.clean) s = NameFilter.clean(s); } catch (e) {} return private_(s) ? '' : s; };
+  /* NOBODY'S PHONE NUMBER OR ADDRESS FOR A NAME (the players are children): seven digits or more in all, whatever stands between them, or what looks like an
+     e-mail or web address. The one who types it is told why (join); from a page that let it through it is not shown (cleanName: the name is then the plain
+     one). Only Warzone's: /namefilter.js is shared by every game and leaves these alone. Returns '' for a name that may be used, else what is wrong. */
+  function private_(raw) { const s = String(raw || '').normalize('NFKC').toLowerCase(), l = s.replace(/[^\p{L}\p{N}]+/gu, ' ');
+    if ((s.match(/\p{Nd}/gu) || []).length >= 7) return 'phone';
+    if (/[^\s@]{3,}\s*@\s*[^\s@]{3,}|@[^\s@]+\.[^\s@]/.test(s) || /gmail|\bg mail\b|hotmail|outlook\W?com|icloud|yahoo/.test(l) || /https?\W|(^|[^\p{L}])www\s?\./u.test(s) || /[\p{L}\p{N}_-]{2,}(\s?\.\s?(com|net|org)|\.(edu|gov|info|biz|io|co|gg|tv|app|dev|xyz|es|mx|uk|fr))(?![\p{L}\p{N}])/u.test(s) || /dot ?com\b/.test(l)) return 'address'; return ''; }
   const Net = MP.net = {
     ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, others: new Map(), sentAt: 0, fullAt: 0, off: false, pub: false, looseT: 0,
     now() { return Date.now() + this.offset; },
@@ -181,7 +187,7 @@
     loose() { return performance.now() < this.looseT; },      // just in, or just back: events were missed, so take the room's word for the score
     async count(code) { let n = 0; (await timeout(this.db.ref('rooms/' + PREFIX + '-' + code + '/players').once('value'), 10000, BLOCKED)).forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && v.j && this.now() - (+v.ts || 0) < TV.here) n++; }); return n; },
     /* your whole entry, and its removal if you drop: at the start, and again whenever the room has lost it (a line down for longer than the relay waits) */
-    full() { const o = { n: me.name, j: this.j, tm: me.tm, sz: size, bt: botsOn ? 1 : 0, mp: tag(MAP), hv: 1, ts: Math.round(this.now()) }; if (myLook()) o.ck = this.ck = myLook(); if (!this.noRk) o.rk = myRank(); if (MP.state === 'match' && round) { o.rid = round.id; o.k = me.k; o.d = me.d; if (document.hidden) o.aw = 1; } return o; },
+    full() { const o = { n: me.name, j: this.j, tm: me.tm, sz: size, bt: btOf(), mp: tag(MAP), hv: 1, ts: Math.round(this.now()) }; if (myLook()) o.ck = this.ck = myLook(); if (!this.noRk) o.rk = myRank(); if (MP.state === 'match' && round) { o.rid = round.id; o.k = me.k; o.d = me.d; if (document.hidden) o.aw = 1; } return o; },
     put() { if (!this.refs || this.gone) return Promise.resolve(); this.sentAt = this.fullAt = performance.now(); const me_ = this.refs.me, o = this.full(); let p = me_.set(o);
       if (o.rk !== undefined) p = p.catch((e) => { this.noRk = true; if (!this.refs || this.refs.me !== me_ || this.gone) throw e; return me_.set(this.full()); });      // (refused? once more without the rank, so that a badge can never keep anybody out of a room)
       me_.onDisconnect().remove(); return p; },
@@ -280,8 +286,9 @@
      An entry is made like a player's, from the rows the judge's page sends. */
   const bots = new Map(), who = (uid) => others.get(uid) || bots.get(uid), isBot = (uid) => /^b[0-7]$/.test(uid), drawn = function* () { yield* others; yield* bots; };
   let scoped = store('rifle') === 'scope';      // your second gun: the M1, or the scoped rifle (this player's own choice; the Thompson is the first either way)
-  let botLv = store('botlv') === '0' ? 0 : store('botlv') === '2' ? 2 : 1;      // how hard the computer's side fights, when every player is on the other: 0 easy, 1 regular, 2 hard (bots.js TB.level). The host's choice; it goes with the match (`lv`)
-  const oneSide = (l) => l.every((r) => r.tm === l[0].tm);
+  const LV = ['Easy', 'Regular', 'Hard']; let botLv = 1, hostLv = -1;      // how hard the computer's side fights, when every player is on the other: 0 easy, 1 regular, 2 hard (bots.js TB.level). The host's choice; it goes with the match (`lv`), and before it with his entry: `bt` is 0 for no bots, 2, 3 or 4 for the three levels (1 from a page of before that: on, and no more is known; hostLv -1). A page of before reads any of them as on
+  const firstLv = () => { const s = store('botlv'); botLv = s === '0' ? 0 : s === '2' ? 2 : s === '1' ? 1 : MP.record && MP.record.read().m ? 1 : 0; }, btOf = () => (botsOn ? 2 + botLv : 0);      // (nothing chosen yet: Easy for whoever has not finished a match)
+  const BT = ['mp-bt0', 'mp-bt1', 'mp-bt2', 'mp-bt3'], oneSide = (l) => l.every((r) => r.tm === l[0].tm);
   let botsOn = store('bots') !== '0';      // do they fill the sides? The host's choice, followed by the rest
   const teamOf = (uid) => (uid === Net.uid ? me.tm : (who(uid) || {}).tm);
   const nameOf = (uid) => (uid === Net.uid ? me.name : (who(uid) || {}).n || '?');
@@ -297,7 +304,7 @@
     if (!v || typeof v !== 'object' || !+v.j || isBot(uid)) return;      // (no j: what is left of an entry the room has dropped, until he writes it whole again)
     const o = others.get(uid) || { j: +v.j > Net.now() - 216e5 && +v.j < Net.now() + 10000 ? +v.j : Math.round(Net.now()), snaps: [], lag: NetSmooth.lag(), sn: -1, life: -1, pup: null }; const was = o.tm;
     o.n = cleanName(v.n) || 'Para'; if (was === undefined || !inMatch(o) || v.rid !== o.rid) o.tm = v.tm === 1 ? 1 : 0; o.aw = !!v.aw;      // (nobody changes sides in a match)
-     o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.k = clamp(v.k | 0, 0, 999); o.d = clamp(v.d | 0, 0, 999); o.rid = v.rid || ''; o.sz = clamp(v.sz | 0, 0, TV.perTeam); { const q = saysMp(v.mp); o.mp = q.m; o.md = q.md; } o.old = v.mp === undefined; o.hv = !!v.hv; o.bt = v.bt === undefined ? undefined : !!v.bt;
+     o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.k = clamp(v.k | 0, 0, 999); o.d = clamp(v.d | 0, 0, 999); o.rid = v.rid || ''; o.sz = clamp(v.sz | 0, 0, TV.perTeam); { const q = saysMp(v.mp); o.mp = q.m; o.md = q.md; } o.old = v.mp === undefined; o.hv = !!v.hv; o.bt = v.bt === undefined ? undefined : !!v.bt; o.bl = v.bt >= 2 && v.bt <= 4 ? Math.floor(v.bt) - 2 : -1;
     o.rk = typeof v.rk === 'number' && v.rk >= 0 && v.rk < 100 ? Math.floor(v.rk) : -1;
     o.ck = typeof v.ck === 'string' && /^[0-9a-z]{3}$/.test(v.ck) ? v.ck : ''; if (o.ck && MO.needLooks) MO.needLooks();
     if (!others.has(uid)) { others.set(uid, o); if (MP.state === 'match') say(T('{n} joined', { n: o.n })); }
@@ -612,7 +619,7 @@
   /* main.js tells us which of its screens is up; 'lobby' is ours (it stands where the campaign has its title) */
   let came = false;
   MP.screen = (name) => { if (name === 'lobby') { if (!came) { came = true; setTimeout(comeBack, 0); } if (MP.state === 'boot') MP.state = 'join'; if (MP.state === 'match' || MP.state === 'over') MP.state = Net.refs ? 'lobby' : 'join'; show('mp-lobby'); lobby(); } else if (name || MP.state !== 'over') show(''); };
-  MP.ui = (u) => { UI = u; build(); findSpawns(); };
+  MP.ui = (u) => { UI = u; firstLv(); build(); findSpawns(); };
   const link = () => location.origin + PATH + '?map=' + MAP + '#' + Net.room;
   function lobby() {
     MP.drawn = performance.now(); const inRoom = MP.state === 'lobby' && !!Net.refs; $('mp-join').hidden = inRoom; $('mp-room').hidden = !inRoom; if (!inRoom) { MP.record.draw($('mp-rc')); return; }
@@ -620,21 +627,24 @@
     const isHost = host === Net.uid, ho = others.get(host), on0 = MP.leaving;
     if (!isHost && ho && !Net.pub && ho.mp !== '?' && !ho.old && ho.mp !== MAP && !on0 && performance.now() > backT) { reopen(ho.mp, { c: Net.code, j: Net.j, tm: me.tm }); return; }
     if (!isHost && ho && !Net.pub && ho.mp !== '?' && ho.md !== mode) { mode = ho.md; Net.upd({ mp: tag(MAP) }); }
-    if (!isHost && ho && ho.sz && ho.sz !== size) size = ho.sz; if (!isHost && ho) botsOn = !!ho.bt;      // the host's size is the room's, and whether the computer fills it
-    if (isHost && MP.sent !== size + '|' + botsOn + mode) { MP.sent = size + '|' + botsOn + mode; Net.upd({ sz: size, bt: botsOn ? 1 : 0, mp: tag(MAP) }); }      // (also when the host left and it fell to you)
-    const key = list.map((r) => r.uid + rankOf(r.uid) + ',' + r.n + r.tm + (r.in ? 1 : 0) + ((others.get(r.uid) || {}).ck || '') + ((others.get(r.uid) || {}).mp || '') + !!(others.get(r.uid) || {}).old + !!(others.get(r.uid) || {}).hv).join() + mode + !!(MO.looks && MO.looks.plate) + host + size + going() + Net.pub + (round ? round.id + round.st : '') + evenOn + botsOn + !!last; if (key === MP.lk) return; MP.lk = key;
+    if (!isHost && ho && ho.sz && ho.sz !== size) size = ho.sz; if (!isHost && ho) { botsOn = !!ho.bt; hostLv = ho.bl; }      // the host's size is the room's, and whether the computer fills it
+    if (isHost && MP.sent !== size + '|' + btOf() + mode) { MP.sent = size + '|' + btOf() + mode; Net.upd({ sz: size, bt: btOf(), mp: tag(MAP) }); }      // (also when the host left and it fell to you)
+    const key = list.map((r) => r.uid + rankOf(r.uid) + ',' + r.n + r.tm + (r.in ? 1 : 0) + ((others.get(r.uid) || {}).ck || '') + ((others.get(r.uid) || {}).mp || '') + !!(others.get(r.uid) || {}).old + !!(others.get(r.uid) || {}).hv).join() + mode + !!(MO.looks && MO.looks.plate) + host + size + going() + Net.pub + (round ? round.id + round.st : '') + evenOn + botsOn + botLv + hostLv + !!last; if (key === MP.lk) return; MP.lk = key;
     $('mp-code-k').textContent = T(Net.pub ? 'Quick match' : 'Room'); $('mp-code-l').textContent = Net.pub ? '' : Net.code; $('mp-copy').hidden = Net.pub; $('mp-start').textContent = T(Net.pub ? 'Practice now' : 'Start the match');
     const fill = Net.pub ? false : going() ? !!round.bt : botsOn;
     for (let t = 0; t < 2; t++) { const c = $('mp-t' + t); c.textContent = ''; c.className = 'mp-col ' + (t === me.tm ? 'f' : 'e'); c.appendChild(el('h3', '', T(TEAMS[t]) + (t === me.tm ? '  ·  ' + T('your side') : '')));
       const ps = list.filter((r) => r.tm === t).sort((a, b) => a.j - b.j); ps.forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); badge(d, r.uid); d.appendChild(el('span', '', r.n)); if (rankOf(r.uid) >= 0) d.appendChild(el('small', 'rk-t', T(MP.record.RANKS[rankOf(r.uid)][1]))); plate(d, r.uid); d.appendChild(el('em', '', r.uid === host ? T('Host') : r.in ? T('In the fight') : '')); c.appendChild(d); });
       for (let i = ps.length; i < size; i++) { const d = el('div', 'mp-r open', T(fill ? 'Bot' : 'Open')); if (i === ps.length && size - i > 1) d.dataset.n = '× ' + (size - i); c.appendChild(d); } }      // (a small screen shows only the first of these rows, with how many it stands for)
     const n = [0, 1].map((t) => list.filter((r) => r.tm === t).length), on = going(), over = n[0] > size || n[1] > size;
-    $('mp-map').hidden = $('mp-bt').hidden = !isHost || on || Net.pub; $('mp-bt').textContent = T(!botsOn ? 'Bots: off' : botLv === 1 || !oneSide(list) ? 'Bots: on' : botLv ? 'Bots: hard' : 'Bots: easy'); $('mp-bt').classList.toggle('sel', botsOn); $('mp-bt').setAttribute('aria-pressed', String(botsOn)); $('mp-map-l').textContent = T(MAPS[MAP].name); $('mp-mode').hidden = $('mp-map').hidden; $('mp-mode').textContent = T(mode ? 'Change to: Team Deathmatch' : 'Change to: Strongpoints'); $('mp-mode-l').textContent = T(mode ? 'Strongpoints: hold A, B and C' : 'Team Deathmatch');
+    $('mp-map').hidden = !isHost || on || Net.pub;
+    { const one = oneSide(list), pick = isHost && !on, rl = on && round ? (round.bt ? round.lv : -2) : isHost ? botLv : hostLv; $('mp-bots').hidden = Net.pub;      // four choices for the host, and the one it is in words for everybody else. With people on both sides there is only on and off
+      $('mp-bt-l').textContent = pick ? T(one || !botsOn ? 'Bots' : 'Bots: all the same, with people on both sides') : T('Bots: {l}', { l: T(on ? (rl === -2 ? 'Off' : one ? LV[rl] : 'On') : !botsOn ? 'Off' : one && rl >= 0 ? LV[rl] : 'On') });
+      BT.forEach((id, i) => { const b = $(id), lit = i ? botsOn && (one ? botLv === i - 1 : i === 2) : !botsOn; b.hidden = !pick; b.disabled = !one && (i === 1 || i === 3); b.classList.toggle('sel', lit); b.setAttribute('aria-pressed', String(lit)); b.textContent = T(i ? !one && i === 2 ? 'On' : LV[i - 1] : 'Off'); }); } $('mp-map-l').textContent = T(MAPS[MAP].name); $('mp-mode').hidden = $('mp-map').hidden; $('mp-mode').textContent = T(mode ? 'Change to: Team Deathmatch' : 'Change to: Strongpoints'); $('mp-mode-l').textContent = T(mode ? 'Strongpoints: hold A, B and C' : 'Team Deathmatch');
     $('mp-size-l').textContent = T('{n} against {n}. First to {k}.', { n: size, k: on && round ? round.lim : mode ? TH.goal : fill ? goal(size) : goal(Math.max(n[0], n[1]) - (n[0] && n[1] ? 0 : list.length > 1 ? 1 : 0)) });
     for (let i = 1; i <= TV.perTeam; i++) { const b = $('mp-sz' + i); b.hidden = !isHost || on || Net.pub; b.classList.toggle('sel', i === size); }
     drawRifle();
     $('mp-start').hidden = on || !isHost || (Net.pub && list.length > 1); $('mp-fight').hidden = !on; $('mp-swap').disabled = n[1 - me.tm] >= size;
-    $('mp-wait').textContent = on ? T('A match is going on in this room.') : Net.pub ? T(list.length < 2 ? 'Nobody else is here yet. The match starts by itself when someone comes in.' : 'The match starts by itself in a moment.') : isHost ? (list.length < 2 && fill ? T('Bots fill the empty places, so you can start now. Send the link to bring friends in.') : list.length < 2 ? T('You can start alone to look round the map. Send the link to bring friends in.') : over ? T('A side has too many players for this size: someone must switch, or pick a bigger match.') : T(fill && list.every((r) => r.tm === me.tm) ? 'You are all on one side: you will fight the bots together.' : 'Everyone here goes in when you start.')) : T('Waiting for {n} to start the match.', { n: nameOf(host) });
+    $('mp-wait').textContent = on ? T('A match is going on in this room.') : Net.pub ? T(list.length < 2 ? 'Nobody else is here yet. The match starts by itself when someone comes in.' : 'The match starts by itself in a moment.') : isHost ? (list.length < 2 && fill ? T('Bots fill the empty places, so you can start now. Send the link to bring friends in.') : list.length < 2 ? T('You can start alone to look round the map. Send the link to bring friends in.') : over ? T('A side has too many players for this size: someone must switch, or pick a bigger match.') : T(!fill ? 'Everyone here goes in when you start.' : oneSide(list) ? 'You are all on one side: you will fight the bots together.' : 'There are people on both sides, so all bots fight the same. Easy and Hard are for when you are all on one side.')) : T('Waiting for {n} to start the match.', { n: nameOf(host) });
     $('mp-rule').hidden = !mode || on; $('mp-rule').textContent = mode ? T('Stand in a ring to take it. One of theirs in it holds you up. Each place your side holds scores a point every {n} seconds.', { n: TH.every }) : '';
     const mv = isHost && !on && !Net.pub && !fill ? evenOut(present()) : [], eb = $('mp-even'); if (!mv.length) evenOn = false; eb.hidden = !mv.length; eb.classList.toggle('sel', evenOn); eb.setAttribute('aria-pressed', String(evenOn));
     if (mv.length) $('mp-wait').textContent = evenOn ? T('When you start, these change sides: {n}.', { n: mv.map(nameOf).join(', ') }) : T('The last match was one-sided. You can even the sides before the next one.');
@@ -659,13 +669,14 @@
     const kind = (o, more) => Object.assign(o, mode && !Net.pub ? { md: mode, lim: TH.goal } : null, more);
     if (!Net.host() || going()) return; for (const o of others.values()) o.rid = ''; const all = present(), ev = evenOn ? evenOut(all) : [];
     if (ev.length) { const a = all.filter((r) => (ev.indexOf(r.uid) >= 0 ? 1 - r.tm : r.tm) === 0).length; Net.setRound(kind({ id: newId(), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(Math.max(a, all.length - a)), mv: ev.join() })); return; }
-    if (botsOn && !Net.pub) { Net.setRound(kind({ id: newId(), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(size), bt: size, mv: '' }, oneSide(all) && botLv !== 1 ? { lv: botLv } : null)); return; }      // (nobody is moved over: friends on one side fight the computer's)
+    if (botsOn && !Net.pub) { if (oneSide(all)) store('botlv', String(botLv)); Net.setRound(kind({ id: newId(), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(size), bt: size, mv: '' }, oneSide(all) && botLv !== 1 ? { lv: botLv } : null)); return; }      // (nobody is moved over: friends on one side fight the computer's)
     const by = [0, 1].map((t) => all.filter((r) => r.tm === t)), many = by[0].length ? by[1].length ? null : by[0] : by[1], mv = many && many.length > 1 ? many.sort((a, b) => b.j - a.j)[0].uid : '', most = Math.max(by[0].length, by[1].length) - (mv ? 1 : 0);
     Net.setRound(kind({ id: newId(), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(most), mv: mv }));
   }
   const quick = async () => { await Net.init(); let best = '', bn = -1; const n = await Promise.all([1, 2, 3, 4].map((i) => Net.count('pub-' + i))); n.forEach((c, i) => { if (c < TV.perTeam * 2 && c > bn) { bn = c; best = 'pub-' + (i + 1); } }); if (!best) throw new Error('Every room is full. Try again in a minute.'); await Net.join(best, true); };
   async function join(q, res) {
-    if (MP.busy) return; q = q === true; const nm = cleanName($('mp-name').value) || me.name, typed = String($('mp-code').value || '').toLowerCase().replace(/^mo-/, '').replace(/[^a-z0-9]/g, '').slice(0, 8); let code = typed;
+    if (MP.busy) return; q = q === true; const bad = private_($('mp-name').value); if (bad) { err(T(bad === 'phone' ? 'That looks like a phone number. To keep you safe, pick a nickname with fewer than 7 digits.' : 'That looks like an e-mail or web address. To keep you safe, pick a nickname instead.')); $('mp-name').focus(); return; }
+    const nm = cleanName($('mp-name').value) || me.name, typed = String($('mp-code').value || '').toLowerCase().replace(/^mo-/, '').replace(/[^a-z0-9]/g, '').slice(0, 8); let code = typed;
     me.name = nm; store('name', nm); MP.busy = true; err(T('Connecting...')); $('mp-go').disabled = $('mp-quick').disabled = true;
     try { MO.audio.init(); MO.audio.setVolume(MO.settings.vol); MO.audio.play('ui_click'); } catch (e) {}
     try { if (q) await quick(); else { await Net.init(); if (!typed) for (let i = 0; i < 6; i++) { code = String(Math.floor(1000 + Math.random() * 9000)); if (!await Net.count(code)) break; }      // (a new room: one with nobody in it)
@@ -687,7 +698,7 @@
 .mp-code{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:2px 0 12px;font-family:var(--f-ui);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 .mp-code b{font-family:var(--f-num);font-weight:600;font-size:34px;line-height:1;letter-spacing:.12em;color:var(--brass-hot)}
 .mp-code .btn,.mp-size .btn{min-height:34px;padding:0 14px;font-size:12px}
-.mp-size{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px}.mp-size span{flex:1;min-width:150px;font-family:var(--f-ui);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}.mp-size .btn{padding:0 12px;letter-spacing:.08em}.mp-gun{flex-wrap:nowrap}.mp-gun span{min-width:0}.mp-gun .btn{white-space:nowrap}.mp-size .btn.sel{background:var(--lit);color:#0c0d0e;text-shadow:none}
+.mp-size{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px}.mp-size span{flex:1;min-width:150px;font-family:var(--f-ui);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}.mp-size .btn{padding:0 12px;letter-spacing:.08em}.mp-gun{flex-wrap:nowrap}.mp-gun span{min-width:0}.mp-gun .btn{white-space:nowrap}.mp-size .btn:disabled{opacity:.35}.mp-size .btn.sel{background:var(--lit);color:#0c0d0e;text-shadow:none}
 .mp-teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mp-col{border-top:3px solid var(--faint);padding-top:8px;min-width:0}.mp-col.f{border-top-color:#8fc8ff}.mp-col.e{border-top-color:#ff8a70}
 .mp-col h3{font-family:var(--f-ui);font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -736,6 +747,12 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
 @media (max-height:460px) and (max-width:700px){.mp-gun span{display:none}}
 @media (max-width:599px) and (min-height:600px){#mp-lobby .card h2{font-size:21px;line-height:26px;margin-bottom:6px}#mp-room .t-btns{position:sticky;bottom:-14px;margin:8px -4px -14px;padding:8px 4px 14px;background:#0b0d0f;z-index:1;gap:6px}#mp-room .t-btns .btn{font-size:12px;letter-spacing:.06em;padding:0 11px;min-height:40px}#mp-room .t-btns #mp-start{flex:1 1 auto}}
 @media (max-height:460px){#mp-room{position:relative}.mp-gun{position:absolute;right:0;top:-36px;margin:0}.mp-gun span{letter-spacing:.06em;margin-right:4px;white-space:nowrap}#mp-lobby .mp-r.open~.mp-r.open{display:none}#mp-lobby .mp-r.open[data-n]::after{content:attr(data-n);margin-left:6px}#mp-lobby .card>p{display:none}#mp-lobby:has(#mp-room:not([hidden])) .mp-size{margin-bottom:3px}.mp-size .btn,.mp-code .btn{min-height:28px}#mp-lobby .card{padding-top:10px;padding-bottom:10px}#mp-lobby .t-btns .btn{min-height:36px}#mp-lobby .card h2{font-size:22px;line-height:28px;margin-bottom:6px}#mp-lobby:has(#mp-room:not([hidden])) .mp-code{margin:2px 0 4px}.mp-code b{font-size:26px}.mp-r{min-height:24px;font-size:14px}#mp-lobby .card #mp-wait{margin-top:6px;font-size:12px;line-height:16px}#mp-lobby .t-btns,#mp-over .t-btns{margin-top:8px}#mp-lobby .row{padding:6px 0}}
+/* what you press is always on the screen: on a low window the buttons stay at the bottom while the rest scrolls under them */
+@media (max-height:860px){#mp-room .t-btns{position:sticky;bottom:-20px;margin:8px -4px -20px;padding:8px 4px 16px;background:#0b0d0f;z-index:1;gap:6px}#mp-room .t-btns .btn{font-size:12px;letter-spacing:.05em;padding:0 9px;min-height:38px}}
+@media (max-height:860px),(max-width:599px){#mp-room .t-btns{box-shadow:0 24px 0 #0b0d0f}}
+@media (max-height:460px){#mp-room .t-btns{bottom:-10px;margin:4px -4px -10px;padding:4px 4px 8px}#mp-lobby #mp-room .t-btns .btn{min-height:34px;padding:0 9px}}
+@media (max-height:299px),(max-width:329px){#mp-room .t-btns{position:static;box-shadow:none}}
+@media (max-width:480px){#mp-bots span,#mp-room .mp-size:has(#mp-sz1) span{flex-basis:100%}#mp-bots .btn,#mp-room .mp-size:has(#mp-sz1) .btn{flex:1 1 auto;padding:0 6px}}
 @media (prefers-reduced-motion:reduce){#mp-feed div{animation:none}}`;
     document.head.appendChild(css); document.body.classList.add('mp'); document.body.classList.toggle('mp-day', MAPS[MAP].mood === 'day');
     const app = $('app'), h = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };
@@ -753,7 +770,8 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
         <p id="mp-note" aria-live="polite" data-noi18n hidden></p>
         <div class="mp-code"><span id="mp-code-k" data-noi18n></span><b id="mp-code-l" data-noi18n></b><button class="btn" id="mp-copy">Copy invite link</button></div>
         <div class="mp-size mp-moder"><span id="mp-mode-l" data-noi18n></span><button class="btn" id="mp-mode" data-noi18n></button></div><p id="mp-rule" data-noi18n hidden></p>
-        <div class="mp-size mp-mapr"><span id="mp-map-l" data-noi18n></span><button class="btn" id="mp-bt" data-noi18n></button><button class="btn" id="mp-map" data-noi18n></button></div>
+        <div class="mp-size mp-mapr"><span id="mp-map-l" data-noi18n></span><button class="btn" id="mp-map" data-noi18n></button></div>
+        <div class="mp-size mp-bots" id="mp-bots"><span id="mp-bt-l" data-noi18n></span><button class="btn" id="mp-bt0" data-noi18n></button><button class="btn" id="mp-bt1" data-noi18n></button><button class="btn" id="mp-bt2" data-noi18n></button><button class="btn" id="mp-bt3" data-noi18n></button></div>
         <div class="mp-size"><span id="mp-size-l" data-noi18n></span><button class="btn" id="mp-sz1" data-noi18n>1v1</button><button class="btn" id="mp-sz2" data-noi18n>2v2</button><button class="btn" id="mp-sz3" data-noi18n>3v3</button><button class="btn" id="mp-sz4" data-noi18n>4v4</button></div>
         <div class="mp-size mp-gun"><span>Your rifle</span><button class="btn" id="mp-r1">M1</button><button class="btn" id="mp-r2">Scoped</button></div>
         <div class="mp-teams" data-noi18n><div id="mp-t0"></div><div id="mp-t1"></div></div>
@@ -778,8 +796,7 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
     on('mp-swap', () => { click(); me.tm = 1 - me.tm; Net.upd({ tm: me.tm }); MP.lk = ''; lobby(); });
     $('mp-map').textContent = T('Change to: {m}', { m: T(MAPS[other].name) }); on('mp-map', () => { click(); changeMap(); });
     on('mp-mode', () => { if (!Net.host() || going() || Net.pub) return; click(); mode = mode ? '' : 'hold'; store('mode', mode || 'tdm'); MP.lk = ''; lobby(); });
-    on('mp-bt', () => { if (!Net.host() || going()) return; click(); const one = oneSide(present());      // on, off, and with everyone on one side also easy and hard
-      if (!botsOn) { botsOn = true; botLv = one ? 0 : 1; } else if (one && botLv === 0) botLv = 2; else if (one && botLv === 2) botLv = 1; else botsOn = false; store('bots', botsOn ? '1' : '0'); store('botlv', String(botLv)); MP.lk = ''; lobby(); });
+    BT.forEach((id, i) => on(id, () => { if (!Net.host() || going()) return; click(); botsOn = i > 0; if (i && oneSide(present())) { botLv = i - 1; store('botlv', String(botLv)); } store('bots', botsOn ? '1' : '0'); MP.lk = ''; lobby(); }));
     on('mp-even', () => { click(); evenOn = !evenOn; MP.lk = ''; lobby(); });
     on('mp-copy', () => { const b = $('mp-copy'), done = (ok) => { b.textContent = T(ok ? 'Copied' : 'Copy failed'); setTimeout(() => { b.textContent = T('Copy invite link'); }, 1600); };
       try { navigator.clipboard.writeText(link()).then(() => done(true), () => done(false)); } catch (e) { done(false); } });

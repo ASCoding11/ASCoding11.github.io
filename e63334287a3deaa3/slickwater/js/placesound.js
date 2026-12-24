@@ -92,6 +92,8 @@
     if (!P || !A.ok) return false; var L = P.bell, m = 430, w = -1, i, d; for (i = 0; i < L.length; i += 5) { d = dist(S.x, S.z, L[i], L[i + 1]) * (L[i + 4] ? 0.75 : 1); if (d < m) { m = d; w = i; } } if (w < 0 || !ready('bell')) return false;
     bells.length = 0; var big = L[w + 3] < 1, gap = big ? 2.5 : 2; for (i = 0; i < n; i++) bells.push([0.5 + i * gap, big ? 'bell' : 'bell.small', w]); if (peal && L[w + 4]) bells.push([n * gap + 2.5, 'peal', w]); return true;
   };
+  // Sunday morning: they ring for the service, a round of it every minute and a bit from a quarter past ten until nearly twelve
+  var service = 8; function sunday(f, dt) { if (!RP.Clock || RP.Clock.day % 7 || f.h < 10.25 || f.h > 11.8 || (service -= dt) > 0 || bells.length) return; service = S.toll(0, true) ? 60 + Math.random() * 25 : 4; }
   function ring(dt) {
     if (!bells.length) return; for (var i = 0; i < bells.length; i++) bells[i][0] -= dt; if (bells[0][0] > 0) return; var b = bells.shift(), L = P.bell, w = b[2];
     once(b[1], L[w], L[w + 2] * 0.8, L[w + 1], { gain: 0.8, ref: 60, roll: 1.1, rate: L[w + 3], vary: 0.004, far: 700, rev: 0.8, prio: 1 });
@@ -133,7 +135,7 @@
   RP.on('cash', function (n) { var h = RP.Rooms && RP.Rooms.here; if (n < 0 && h && /^(tailor|bodyshop|hardware|deli|diner)$/.test(h.id) && A.ok) { var c = h.points && (h.points.till || h.points.counter || h.points.clerk); A.play('till', { pos: c ? { x: c.x, y: (c.y || 0) + 1, z: c.z } : null, gain: 0.4, ref: 3, rev: 0.3, wall: false }); } });
 
   S.tick = function (x, y, z, dt) {
-    var f = CS.last, k, i; S.x = x; S.z = z; if (!P || !f) return; t += dt; inside = f.room ? (f.room === 'tunnel' ? 0 : f.kind === 'garage' ? 0.4 : 0.2) : f.car ? 0.55 : 1;  stops(x, z); goes(x, y, z, f); ring(dt); trains(x, y, z, dt); tower(x, y, z);
+    var f = CS.last, k, i; S.x = x; S.z = z; if (!P || !f) return; t += dt; inside = f.room ? (f.room === 'tunnel' ? 0 : f.kind === 'garage' ? 0.4 : 0.2) : f.car ? 0.55 : 1;  stops(x, z); goes(x, y, z, f); sunday(f, dt); ring(dt); trains(x, y, z, dt); tower(x, y, z);
     if (S.post && (dist(x, z, S.post.x, S.post.z) > 22 || inside < 0.5)) { S.post.l && S.post.l.stop(0.2); S.post = null; }
     CS.hush = Math.max(0, (CS.hush || 0) - dt); if (inside >= 0.5 && f.solemn < 0.5 && y < 45 && CS.hush <= 0) { i = Math.floor(Math.random() * OFTEN.length); for (k = 0; k < OFTEN.length; k++) { var o = OFTEN[(i + k) % OFTEN.length]; if (Math.random() < o[0] / 3600 * dt && o[1](x, y, z, f)) { CS.hush = o[0] > 400 ? 0.4 : 2.5; break; } } }
     for (k in want) if (want[k] > 0 && (want[k] -= dt) <= 0 && !/^(things|hits|foley|city|block)$/.test(k)) A.free(k);      // (those five are everybody's: never let go from here)

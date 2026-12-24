@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="forkful" data-board-in="#lbSlot" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="forkful" data-name="Forkful" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="forkful" data-name="Forkful" data-looks="../look2d.js ../pagelooks.js locker.js" data-locker="#lockerBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <link rel="stylesheet" href="/e63334287a3deaa3/wordplay/kit.css">
 <style>
 /* Forkful: a chess puzzle a day plus practice. The board is 64 squares in a CSS grid with the pieces on a layer above
@@ -187,7 +187,8 @@ const PIECES = {
   n: '<path d="M33 79c0-12 5-19 10-25-6 2-13 4-19 2-7-2-9-8-5-12l16-14 3-12 8 8c17 0 27 14 26 31-1 9-2 15-2 22z"/><path class="a" d="M47 27c11 2 18 12 18 28"/><circle class="e" cx="38" cy="36" r="2.6"/>'
 };
 const NAMES = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
-const svgOf = p => '<svg viewBox="0 0 100 100" class="' + (C.colorOf(p) === 'w' ? 'pw' : 'pb') + '" aria-hidden="true">' + PIECES[p.toLowerCase()] + '</svg>';
+let ART = null;   // a won piece set (locker.js) gives its own picture of a piece
+const svgOf = p => ART ? ART(p) : '<svg viewBox="0 0 100 100" class="' + (C.colorOf(p) === 'w' ? 'pw' : 'pb') + '" aria-hidden="true">' + PIECES[p.toLowerCase()] + '</svg>';
 
 // ---------------------------------------------------------------- puzzles
 // A row is id|FEN|moves|rating|goal[.tactic]; the first move is the opponent's, played for you.
@@ -511,6 +512,7 @@ function finish(win, quiet) {
   }
   board.classList.toggle('won', !!win);
   render(); panel(); sizeBoard();
+  if (win && !quiet && window.PageWin) setTimeout(PageWin, 60);   // a won win effect (locker.js)
 }
 function stat(kind, name, v) { try { if (window.BackRoomStats) BackRoomStats[kind](name, v); } catch (e) {} }
 function save() {
@@ -672,6 +674,8 @@ mode.el.addEventListener('click', () => setTimeout(() => store.set('forkful:mode
 document.addEventListener('backroom:lang', () => { setMsg(msgNow[0], msgNow[2], msgNow[1]); panel(); const b = mode.el.querySelectorAll('.seg button')[1]; b.textContent = TR('Practice'); });
 
 // Test hook (webdriver only): load any practice puzzle by id, read the state.
+// for the Locker (locker.js): art(f) draws every piece again with f's pictures, or the game's own
+window.ForkfulPage = { PIECES, art(f) { ART = f; document.querySelectorAll('#pieces .pc').forEach(e => { e.innerHTML = svgOf(e.dataset.p); }); } };
 if (navigator.webdriver) window.__fk = { G, F, POOL, C, dailyFor, load(id) { G.mode = 'free'; mode.set('free', true); startPuzzle(POOL[BY_ID[id]], null); }, get prac() { return prac; }, sqCenter(sq) { const r = board.getBoundingClientRect(), di = dispOf(sq), s = r.width / 8; return { x: r.left + (di & 7) * s + s / 2, y: r.top + (di >> 3) * s + s / 2 }; } };
 </script>
 <script src="/analytics/tracker.js" data-site="forkful" defer></script>

@@ -217,6 +217,9 @@
   // The first time it waits for STAR_FIRST: a new player only has the first shafts of Sunny Hollow to do again, and measured
   // over the first hours, cashing in at x1.5 there reaches the second mine about 9 minutes later than at x2.
   D.STAR_READY = 1.5; D.STAR_FIRST = 2;
+  // About how many minutes of play a run needs to earn as much a second as the last one did, by how many shafts that one had in all:
+  // [up to so many shafts, minutes]. Measured with the test player of test.js pressing something every 4 seconds, cashing in on day 1 to 14.
+  D.BACK = [[30, 5], [44, 10], [48, 12], [53, 25], [99, 35]];
 
   // Goals, one at a time, in this order; each pays `pay` seconds of current income (at least `min`).
   // point: what the bouncing hand points at while the goal is open. Once the list is done, goals become "Earn $X".

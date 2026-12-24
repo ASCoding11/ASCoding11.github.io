@@ -1,7 +1,8 @@
-// Glidepuck: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Glidepuck: every look here is drawn by ../../glidepuck/locker.js, so they are on sale (once payments open): never rename,
+// move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like mobile air hockey games ($0.49-$3.99 a look); the price rows are in dollars.
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'glidepuck', name: 'Glidepuck', prefix: 'gk', like: 'mobile air hockey games', bench: 'usd',
+  game: 'glidepuck', name: 'Glidepuck', prefix: 'gk', like: 'mobile air hockey games', bench: 'usd', live: true,
   prices: {
     puck: [0.49, 0.99, 1.49, 1.99, 2.99],
     mallet: [0.49, 0.99, 1.49, 1.99, 2.99],

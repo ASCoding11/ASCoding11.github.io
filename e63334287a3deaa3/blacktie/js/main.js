@@ -30,9 +30,9 @@
     if (G.mission && G.mission.def.clear) G.mission.def.clear();
     $('clock').hidden = true;
     G.ents = []; G.guards = []; G.civilians = []; G.player = null;
-    Run.interact = null; R.hurt = R.low = 0; RP.Items.clear(); RP.Traffic.clear(); RP.Vehicles.clear(); RP.Heli.clear();
+    Run.interact = null; R.hurt = R.low = 0; RP.Items.clear(); RP.RoadBlock.clear(); RP.Traffic.clear(); RP.Vehicles.clear(); RP.Aboard.clear(); RP.Marks.clear(); RP.Heli.clear();
     RP.Combat.projs.forEach(function (p) { R.scene.remove(p.m); }); RP.Combat.projs = []; RP.Combat.noises = [];
-    RP.Rag.list = []; RP.FX.smokes = []; RP.AI.forget();
+    RP.Rag.list = []; RP.FX.smokes = []; RP.FX.fires = []; RP.AI.forget();
   }
   // back: free roam's spot to get up at, with the run as it was (see again below)
   Run.start = function (id, fromStep, back) {
@@ -64,6 +64,7 @@
     ((RP.map && RP.map.vehicles) || [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, -Math.PI / 2], ['boat', 30, 52, Math.PI / 2]]).concat(m.vehicles || []).forEach(function (v) { RP.Vehicles.spawn(v[0], v[1], v[2], v[3], v[4]); });
     if (RP.Locker) RP.Locker.start();
     if (m.traffic) RP.Vehicles.prewarm();
+    RP.RoadBlock.start(m.blocks);
     RP.Traffic.start(m);   // bystanders' cars on the coast road (missions with traffic: true)
     // skip to a checkpoint: run the earlier steps' enter() so the world matches, put the player where they were
     if (fromStep) {
@@ -144,6 +145,7 @@
     if (Run.interact && p.alive && p.pos.distanceTo(Run.interact.p) < Run.interact.r) RP.HUD.interact = RP.t(Run.interact.label);
     RP.Items.update(dt);
     RP.W.navWarm(1.5);
+    RP.RoadBlock.update(dt);
     RP.Traffic.update(dt);
     RP.Vehicles.update(dt);
     RP.Heli.update(dt);
@@ -422,7 +424,7 @@
         blend(acc / STEP);
         RP.Cam.update(dt, p);
         RP.Player.frame(p, sdt);
-        RP.AI.frame(sdt); RP.Map.watch(sdt);
+        RP.AI.frame(sdt); RP.Heli.frame(sdt); RP.Aboard.frame(sdt); RP.Marks.frame(sdt); RP.Map.watch(sdt);
         RP.FX.update(sdt);
         RP.HUD.update(dt, p);
         RP.Audio.frame(dt, p, R.camera);
@@ -450,9 +452,9 @@
     for (i = 0; i < V.length; i++) { e = V[i]; if (!e.ppos) { e.ppos = e.pos.clone(); e.rpos = e.pos.clone(); } else e.ppos.copy(e.pos); e.pyaw = e.yaw || 0; e.ppitch = e.pitch || 0; e.proll = e.roll || 0; }
     RP.Rag.keep();
     // things in flight (grenades, rockets) and the helicopter
-    var PJ = RP.Combat.projs, hh = RP.Heli.h;
+    var PJ = RP.Combat.projs;
     for (i = 0; i < PJ.length; i++) { e = PJ[i]; if (e.pp) e.pp.copy(e.p); else e.pp = e.p.clone(); }
-    if (hh && hh.pos) { if (hh.ppos) hh.ppos.copy(hh.pos); else hh.ppos = hh.pos.clone(); }
+    RP.Heli.keep();
   }
   function blend(a) {
     var E = G.ents, V = RP.Vehicles.list, i, e;
@@ -468,13 +470,13 @@
       if (!e.ppos) { e.ppos = e.pos.clone(); e.rpos = e.pos.clone(); e.pyaw = e.yaw || 0; e.ppitch = e.pitch || 0; e.proll = e.roll || 0; }
       if (e.ppos.distanceToSquared(e.pos) > 9) { e.rpos.copy(e.pos); e.ryaw = e.yaw || 0; e.rpitch = e.pitch || 0; e.rroll = e.roll || 0; }
       else { e.rpos.lerpVectors(e.ppos, e.pos, a); e.ryaw = e.pyaw + M.wrap((e.yaw || 0) - e.pyaw) * a; e.rpitch = e.ppitch + ((e.pitch || 0) - e.ppitch) * a; e.rroll = e.proll + ((e.roll || 0) - e.proll) * a; }
-      e.g.position.copy(e.rpos); e.g.rotation.set(e.rpitch, e.ryaw, e.rroll, 'YXZ');
-      if (e.driver || e.traffic) { e.g.updateMatrixWorld(true); if (e.traffic && RP.Traffic.reseat) RP.Traffic.reseat(e); }   // hands reach for the wheel where it is drawn
+      e.g.position.copy(e.rpos); e.g.rotation.set(e.rpitch, e.ryaw, e.rroll, 'YXZ'); RP.Vehicles.lay(e);
+      if (e.driver || e.traffic || e.crew || e.men) { e.g.updateMatrixWorld(true); if (e.traffic && RP.Traffic.reseat) RP.Traffic.reseat(e); }   // hands reach for the wheel where it is drawn
     }
     RP.Rag.blend(a);
-    var PJ = RP.Combat.projs, hh = RP.Heli.h;
+    var PJ = RP.Combat.projs;
     for (i = 0; i < PJ.length; i++) { e = PJ[i]; if (e.pp && e.m && !e.stuck && e.pp.distanceToSquared(e.p) < 9) e.m.position.lerpVectors(e.pp, e.p, a); }
-    if (hh && hh.g && hh.ppos && hh.ppos.distanceToSquared(hh.pos) < 9) hh.g.position.lerpVectors(hh.ppos, hh.pos, a);
+    RP.Heli.blend(a);
   }
   RP.blend = blend;
   function simStep(dt) {

@@ -8,7 +8,7 @@
 (function (G) {
   'use strict';
   const EX = G.EX = G.EX || {}, D = G.document;
-  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '9';   // raise with the ?v= numbers on the places' pages
+  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '10';   // raise with the ?v= numbers on the places' pages
   const ALL = ['lime', 'trim', 'sand', 'schist', 'slate', 'tile', 'lead', 'wood', 'paint', 'iron', 'bronze', 'gold', 'brick', 'brown', 'concrete', 'marble', 'stucco', 'clap', 'shingle', 'gravel', 'granite', 'panel', 'glass', 'pane', 'bark', 'lawn', 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', 'pave', 'leaves'];
 
   const ringArea = r => { let a = 0; for (let i = 0; i < r.length; i++) { const q = r[(i + 1) % r.length]; a += r[i][0] * q[1] - q[0] * r[i][1]; } return a / 2; };
@@ -60,7 +60,7 @@
       paintGround(); mark('map');
       const [b, t] = await jobs; mark('built'); step(0.68);
       W.built = b.built; addBuildings(b.built); addNotes(); addTerrain(); mark('uploaded'); step(0.74);
-      W.trees = new Forest(t.trees); if (Q > 0 && !PL.earth) W.grass = new Grass(); addWater(); if (V) { V.labels(b.built.labels); V.flags(b.built.flags); V.jets(b.built.jets); } mark('forest'); step(0.8);
+      W.trees = new Forest(t.trees); if (b.built.vines.length) W.vines = new EX.Vines(W, T, b.built.vines); if (Q > 0 && !PL.earth) W.grass = new Grass(); addWater(); if (V) { V.labels(b.built.labels); V.flags(b.built.flags); V.jets(b.built.jets); } mark('forest'); step(0.8);
       W.setTime(opts.hours || 15.6, opts.decl === undefined ? -10 : opts.decl); if (PL.live) W.live = PL.live(W, T);
       return W;
     };
@@ -246,7 +246,7 @@
 
     /* ---------- each frame ---------- */
     W.setTime = (hours, decl) => { if (decl !== undefined) W.decl = decl; W.hours = hours; W.light.set(hours, W.decl); W.light.relight(); farDue = true; };
-    W.setSeason = s => { W.trees.season(s); };
+    W.setSeason = s => { W.trees.season(s); if (W.vines) W.vines.season(s); };
     W.resize = (cw, ch, scale) => { const dpr = Math.min(G.devicePixelRatio || 1, Q > 1 ? 2 : Q > 0 ? 1.5 : 1.25), budget = Q > 1 ? 3.4e6 : Q > 0 ? 1.7e6 : 0.9e6, k = Math.min(1, Math.sqrt(budget / (cw * dpr * ch * dpr))) * (scale || 1), w = Math.max(64, Math.round(cw * dpr * k)), h = Math.max(64, Math.round(ch * dpr * k)); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); W.screen.resize(w, h); if (V) V.size(w, h); };
     W.draw = dt => {
       R.info.reset(); U.uTime.value += dt || 0; W.light.uni.uTime.value = U.uTime.value; const p = cam.position; cam.updateMatrixWorld();

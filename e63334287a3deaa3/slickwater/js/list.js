@@ -132,6 +132,7 @@
       city/landmarks/villageplain
       city/landmarks/villageplainwest
       city/landmarks/eastsiderows
+      city/landmarks/eastsiderows2
       city/landmarks/chelseaplain
       city/landmarks/mideast-rows
       city/landmarks/midwest-rows
@@ -144,6 +145,7 @@
       city/landmarks/chelsealofts
       city/landmarks/chelsearest
       city/landmarks/villageblocksdata
+      city/landmarks/villagebigdata
       city/landmarks/villagecolours
       city/landmarks/midwest-blocks
       city/landmarks/midwest13
@@ -174,11 +176,14 @@
       city/landmarks/villagesown
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
+      city/landmarks/villagebig
+      city/landmarks/villagesfinish
       city/landmarks/chelsea-own
       city/landmarks/chelsea-tall
       city/landmarks/chelsea-found
       city/landmarks/chelsea-churches
       city/landmarks/chelsea-schools
+      city/landmarks/chelseapublic
       city/landmarks/chelsearoofs
       city/landmarks/chelsea-roofs
       city/landmarks/villagesmarks
@@ -218,23 +223,31 @@
       city/landmarks/mideast-first
       city/landmarks/mideast-lex2
       city/landmarks/lowereastdata
+      city/landmarks/lowereastwest
       city/landmarks/lowereast
       city/landmarks/lowereastown
       city/landmarks/lowereastchurch
       city/landmarks/lowereastnewdata
+      city/landmarks/lowereastwestnew
       city/landmarks/lowereastnew
+      city/landmarks/lowereaststoopsdata
+      city/landmarks/lowereaststoops
+      city/landmarks/lowereastwesthand
       city/landmarks/lowereastsite
       city/landmarks/eastsidedata
       city/landmarks/eastsidedata2
+      city/landmarks/eastsidedata3
       city/landmarks/eastsidebays
       city/landmarks/eastside
       city/landmarks/eastsideshapes
       city/landmarks/eastsidetowers
       city/landmarks/eastsidelofts
+      city/landmarks/eastsidefifth
       city/landmarks/chelseatalldata
       city/landmarks/chelseatall
       city/landmarks/eastside-own
       city/landmarks/eastsidedoors
+      city/landmarks/eastsidehospital
       city/landmarks/mideast-corners
       city/landmarks/mideast-faith
       city/landmarks/walls`,
@@ -245,6 +258,7 @@
       citysound
       placesound
       nearsound
+      signature
       passers
       motor
       music
@@ -404,6 +418,7 @@
       story/lines/bounties
       story/lines/favours
       story/lines/strangers
+      story/lines/papers
       story/kit
       story/points
       story/tower
@@ -436,6 +451,7 @@
       story/bounties
       story/favours
       story/strangers
+      story/papers
       story/street
       story/recap
       es/story`,
