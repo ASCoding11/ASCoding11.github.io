@@ -41,7 +41,7 @@
   };
   E.low = function () { return !!RP.R && RP.R.qname === 'low'; };      // (on Low this quarter's shells go without what one hardly sees from the street: a third of a cornice, a rail, the far roof boxes)
   E.crown = function (h, d) { return E.low() ? [[0.05, 0], [0.05, h * 0.5], [d, h * 0.75], [d, h], [0, h]] : [[0.05, 0], [0.05, h * 0.42], [d * 0.8, h * 0.66], [d, h * 0.94], [d, h], [0, h]]; };   // V.crown with the few steps one sees: there are 1,769 of them
-  E.OUT = { '55 Mulberry': 1, '60 Mott': 1 };   // (the pavilion in Columbus Park: the parks have it; the association's hall at 62 Mott stands in lowereastown.js)
+  E.OUT = { '55 Mulberry': 1, '60 Mott': 1, '232 Broome': 1 };   // (the pavilion in Columbus Park: the parks have it; the association's hall at 62 Mott stands in lowereastown.js; the dispensary at 75 Essex Street in lowereastdispensary.js)
   var K5 = { H: 4, sides: 12, c: 5, t: 6, n: 7, st: 8, hd: 13, cn: 14, fx: 15, tr: 16, y: 17 };
 
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 99991; return h; }

@@ -792,5 +792,6 @@
 {"area": "lowereast", "name": "Eldridge Street, the arched row at 42 to 48", "at": [1700, 2.5, 4400, 75, 22]},
 {"area": "lowereast", "name": "218 Grand Street, grey-blue and red", "at": [1332.4, 2.2, 4221, 20, 26]},
 {"area": "lowereast", "name": "The stepped glass hotel on Mulberry Street", "at": [1255, 2.2, 4733, 49, 26]},
+{"area": "lowereast", "name": "The old dispensary at 75 Essex Street", "at": [1948, 2.2, 4042, 315, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
