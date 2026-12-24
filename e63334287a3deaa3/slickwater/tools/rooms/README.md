@@ -61,3 +61,5 @@ Pizza, grocery, laundromat, coffee, barber, second-hand books, pharmacy, bar, an
 **The subway** (`rooms/subway.py`, `js/rooms/subway.js`) is one room for every way down in the city: `RP.Rooms.move(id, x, z, yaw)` puts it at the entrance you take, and the signs are drawn then, with that stop's name and lines. The trains are copies of the car that stands in the dark under the mezzanine, which is also the one you ride in, so its outside is baked with lamps of its own.
 
 Sitting down: `RP.Sit.down(at, yaw, back, look)` (`js/rooms/sit.js`), used by the theatre, the church, the Cellar, the Chrome Diner and the hotel's shoe-shine chair. The seat must be 0.46 m above the feet: a bar stool is too high.
+
+A hall under a vault (`rooms/concourse.py`): the sun is kept out by an unseen roof made from a room's flat ceilings, and a vault has none, so give it one: `R.roof = [(height, [(x, z), ...])]`. If no street sun may fall in by its front either, `sun: false` in `RP.Rooms.add`. The daylight is then all in the light map.
