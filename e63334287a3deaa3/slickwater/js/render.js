@@ -430,10 +430,26 @@
   };
 
   // one frame with every hidden thing shown, so shaders compile behind the loading screen and not mid-fight
-  R.warm = function () {
-    var hidden = [];
-    R.scene.traverse(function (o) { if (!o.visible) { hidden.push(o); o.visible = true; } });
-    try { R.renderer.compile(R.scene, R.camera); R.draw(0); RP.CityLight.leafCheck(true); } catch (e) { console.warn(e); }
-    hidden.forEach(function (o) { o.visible = false; });
+  // Everything there is to draw is made ready for the card while the picture is dark: a few materials at a time, so that the page goes on living meanwhile
+  // (all in one go it stood still for 3 to 10 s). tell(done, all): how far it is. A promise
+  R.warm = function (tell) {
+    var r = R.renderer, gl = r.getContext(), hidden = [], groups = new Map(), all = [], px = new Uint8Array(4), H = R.post && R.post.hdr || null;
+    R.scene.traverse(function (o) {
+      if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite) || !o.material) return;
+      var k = [].concat(o.material).map(function (m) { return m.uuid; }).join() + (o.isSkinnedMesh ? 's' : '') + (o.isInstancedMesh ? 'i' : '') + (o.isBatchedMesh ? 'b' : ''), g = groups.get(k); if (!g) groups.set(k, g = []); g.push(o); all.push([o, o.layers.mask]);
+    });
+    var L = Array.from(groups.values()), n = L.length, i = 0, size = 6;
+    function some() {   // these few alone, drawn for good (the one pixel read back waits until the card is done with them)
+      var part = L.slice(i, i += size), t0 = performance.now(); hidden = []; R.scene.traverse(function (o) { if (!o.visible) { hidden.push(o); o.visible = true; } }); all.forEach(function (q) { q[1] = q[0].layers.mask; q[0].layers.mask = 0; });
+      part.forEach(function (g) { g.forEach(function (o) { o._warm = true; }); g.cull = g[0].frustumCulled; g[0].frustumCulled = false; });   // (one of each also when it lies outside the picture: else it would be made ready at the first turn of the head)
+      all.forEach(function (q) { if (q[0]._warm) { q[0].layers.mask = q[1]; q[0]._warm = undefined; } });
+      var was = r.getRenderTarget(); try { r.setRenderTarget(H); r.render(R.scene, R.camera); r.setRenderTarget(null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } catch (e) { console.warn(e); } r.setRenderTarget(was);
+      all.forEach(function (q) { q[0].layers.mask = q[1]; }); part.forEach(function (g) { g[0].frustumCulled = g.cull; }); hidden.forEach(function (o) { o.visible = false; });
+      var ms = performance.now() - t0; size = ms > 700 ? Math.max(2, size >> 1) : ms < 200 ? Math.min(24, size * 2) : size;
+    }
+    return new Promise(function (ok) { (function on() {
+      if (i < n) { some(); if (tell) tell(Math.min(i, n), n); return setTimeout(on, 0); }
+      hidden = []; R.scene.traverse(function (o) { if (!o.visible) { hidden.push(o); o.visible = true; } }); try { R.draw(0); RP.CityLight.leafCheck(true); } catch (e) { console.warn(e); } hidden.forEach(function (o) { o.visible = false; }); ok();
+    })(); });
   };
 })();

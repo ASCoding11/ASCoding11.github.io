@@ -88,7 +88,7 @@
 
   // ------------------------------------------------------------------ paint
   // iA: its middle (or, standing up, the middle of its foot), yaw · iB: width, length, type, colour · iC: wear 0 to 1, p (see below), standing up 1, seed
-  Y.PAINT = { line: 0, dash: 1, ring: 2, hoops: 3, oil: 4, hatch: 5, pic: 6, tyres: 7, patch: 8, cracks: 9, tennis: 10, handball: 11, field: 12, under: 13, grime: 14, arc: 15, lanes: 16, dirt: 17, gravel: 18, slab: 19, bays: 20 };
+  Y.PAINT = { line: 0, dash: 1, ring: 2, hoops: 3, oil: 4, hatch: 5, pic: 6, tyres: 7, patch: 8, cracks: 9, tennis: 10, handball: 11, field: 12, under: 13, grime: 14, arc: 15, lanes: 16, dirt: 17, gravel: 18, slab: 19, bays: 20, flags: 21 };
   var SHEET = { pics: [], rect: [], N: 2048, H: 2560 };
   // Y.pic('bastion', w, h, fn(ctx, w, h)): a picture of w by h points on the sheet (2048 across, 2560 down; on Low half of that). Before init
   Y.pic = function (name, w, h, fn) { SHEET.pics.push({ name: name, w: w, h: h, fn: fn }); };
@@ -138,8 +138,10 @@
         // a surface of its own (p: which scan of RP.Scans), broken up by stains so it never repeats
         'else if (t == 19) { int id = int(p1 + 0.5); float z = SIZE[id]; vec3 s = textureGrad(uSA, vec3(wp / z, p1), hX / z, hY / z).rgb, s2 = textureGrad(uSA, vec3(wp.yx / z * 0.37 + 0.31, p1), hX / z * 0.37, hY / z * 0.37).rgb; s = mix(s, s2, 0.35) / MEAN[id]; float n = vn(wp * 0.13) * 0.5 + vn(wp * 0.45 + 7.0) * 0.3 + vn(wp * 1.9) * 0.2; c = vCol * mix(vec3(1.0), s, 0.85) * (0.72 + 0.56 * n); c *= 1.0 - 0.35 * smoothstep(0.60, 0.78, vn(wp * 0.31 + 19.0)) * (0.5 + 0.5 * rub); vec2 e = min(u, 1.0 - u) * vQ.zw; a = smoothstep(0.0, 0.05 + wear, min(e.x, e.y) - wear * 0.6 * rub); keep = 1.0; }',
         'else if (t == 20) { float d = abs(fract((q.y + vQ.w * 0.5) / p1 + 0.5) - 0.5) * p1; a = max(ln(d, 0.10, W2.y), 0.0); a = max(a, step(vQ.w * 0.5 - 0.05, abs(q.y))); }',   // parking bays: lines across, p metres apart
+        // paving in flags (o.seed: which way they run, 0 to 1.6 rad; pieces side by side make one floor) (p: 0 five-foot concrete, 1 bluestone, 2 granite in courses), each flag its own age
+        'else if (t == 21) { int k = int(p1 + 0.5), id = ' + RP.Scans.id.walk + '; vec2 g = k == 0 ? vec2(1.524) : k == 1 ? vec2(1.22, 0.915) : vec2(0.915, 0.61), o = vec2(P.x * cos(vT.w) - P.z * sin(vT.w), P.x * sin(vT.w) + P.z * cos(vT.w)); float row = floor(o.y / g.y), x = o.x + (k == 0 ? 0.0 : fract(row * 0.5) * g.x + (k == 1 ? h21(vec2(row, 3.0)) * 0.5 : 0.0)); vec2 f = vec2(floor(x / g.x), row), e = abs(fract(vec2(x, o.y) / g + 0.5) - 0.5) * g; float jw = k == 2 ? 0.006 : 0.009, j = max(mix(cov(e.x, -jw, jw, W2.x), jw * 2.0 / g.x, smoothstep(g.x * 0.4, g.x, W2.x)), mix(cov(e.y, -jw, jw, W2.y), jw * 2.0 / g.y, smoothstep(g.y * 0.4, g.y, W2.y))), z = SIZE[id], n = vn(wp * 0.45 + 7.0) * 0.6 + vn(wp * 1.9) * 0.4; vec3 s = textureGrad(uSA, vec3(wp / z, float(id)), hX / z, hY / z).rgb / MEAN[id]; float b = h21(f); c = vCol * mix(vec3(1.0), s, k == 2 ? 0.45 : 0.8) * (0.86 + 0.26 * n) * (1.0 + ((k == 1 ? 0.46 : 0.24) * (b - 0.5)) * smoothstep(1.2, 0.3, w)) * (1.0 - 0.6 * j); if (k == 1) c *= mix(vec3(1.0), vec3(1.09, 1.0, 0.90), step(0.88, b)); a = 1.0; keep = 1.0; }',
         'else a = 0.0;',
-        'a *= keep * (t == 19 ? 1.0 - smoothstep(780.0, 890.0, length(vFogDir)) : 1.0 - smoothstep(135.0, 168.0, length(vFogDir))); if (a < 0.008) discard; c *= 1.0 - 0.4 * uWetY; diffuseColor = vec4(c, a);'].join('\n'), { tPic: Y.sheetU, uRect: { value: SHEET.rect }, uWetY: RP.wetU, uSA: RP.Scans.uSA });
+        'a *= keep * (t == 19 || t == 21 ? 1.0 - smoothstep(780.0, 890.0, length(vFogDir)) : 1.0 - smoothstep(135.0, 168.0, length(vFogDir))); if (a < 0.008) discard; c *= 1.0 - 0.4 * uWetY; diffuseColor = vec4(c, a);'].join('\n'), { tPic: Y.sheetU, uRect: { value: SHEET.rect }, uWetY: RP.wetU, uSA: RP.Scans.uSA });
   }
   Y.sheetU = { value: null };
 
@@ -160,7 +162,7 @@
   Lot.prototype.box = function (b, h, brk) { if (!b.ramp) delete b.ramp; b.kind = b.kind || 'yard'; if (brk && h) { b.brk = brk; b.h = h; h.lot = this; } this.B.push(b); return b; };
   Lot.prototype.solid = function (o) { var w = this.at(o.x, o.z, o.yaw || 0), f = this.floor(w); return this.box(Object.assign({}, o, { x: w.x, z: w.z, yaw: w.yaw, y0: f + (o.y0 == null ? -0.1 : o.y0), y1: f + o.y1 })); };
   Lot.prototype.net = function (t, x, y, z, yaw, w, h, o) { o = o || {}; var a = this.at(x, z, yaw || 0), k = this.N.length; this.N.push(a.x, this.floor(a) + y, a.z, a.yaw, w, h, Y.NET[t], pack(rgb(o.tint || '#a9adb0')), 0, 0, o.bulge || 0, this.rnd()); return k; };
-  Lot.prototype.paint = function (t, x, z, w, l, yaw, o) { o = o || {}; var a = this.at(x, z, yaw || 0); (t === 'slab' ? this.K : this.G).push(a.x, this.floor(a) + (o.y == null ? 0.012 : o.y), a.z, a.yaw, w, l, Y.PAINT[t], pack(rgb(o.c || '#d9d6cc')), o.wear == null ? 0.3 : o.wear, o.p || 0, 0, this.rnd()); };
+  Lot.prototype.paint = function (t, x, z, w, l, yaw, o) { o = o || {}; var a = this.at(x, z, yaw || 0); (t === 'slab' || t === 'flags' ? this.K : this.G).push(a.x, this.floor(a) + (o.y == null ? 0.012 : o.y), a.z, a.yaw, w, l, Y.PAINT[t], pack(rgb(o.c || '#d9d6cc')), o.wear == null ? 0.3 : o.wear, o.p || 0, 0, o.seed == null ? this.rnd() : o.seed); };
   // the ground itself: slab('asphalt', x, z, w, l, yaw, { c: '#8a8985' })
   Lot.prototype.slab = function (scan, x, z, w, l, yaw, o) { o = Object.assign({ y: 0.006, wear: 0.0 }, o); o.p = RP.Scans.id[scan]; this.paint('slab', x, z, w, l, yaw || 0, o); };
   Lot.prototype.line = function (x0, z0, x1, z1, w, o) { this.paint('line', (x0 + x1) / 2, (z0 + z1) / 2, w || 0.1, Math.hypot(x1 - x0, z1 - z0), Math.atan2(x1 - x0, z1 - z0), o); };
