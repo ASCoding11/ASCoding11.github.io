@@ -371,6 +371,7 @@
     if (C.fp || C.scoped) {
       // first person / scope: at the eyes
       var eye = p.actor.head(new T.Vector3()); eye.y += 0.08; eye.addScaledVector(new T.Vector3(Math.sin(vyaw), 0, Math.cos(vyaw)), 0.14);
+      if (C.fp && !C.scoped && RP.Cockpit && RP.Cockpit.can(p.vehicle)) RP.Cockpit.eye(p.vehicle, eye);   // (in a car the eyes ride with the car)
       cam.position.copy(eye); RP.Through.off();
       cam.fov = C.scoped ? 14 : 72;
       p.actor.root.visible = C.scoped ? false : true;

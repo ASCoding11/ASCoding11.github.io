@@ -81,11 +81,15 @@ Mended:
   shader (`WAY`), no shapes. Lids only on saloons, `blackcar`, `muscle`, `duchess`; no tailgates, no back doors. A door that has come off has no window and no wheel arch behind it.
 - A nudge below 12 km/h: nobody gets out, they drive on at once (`tests/cars-nudge.js`; the car used to be stopped dead by the touch and stood like a wall). Whoever stands behind a car that is
   stopped in its lane now turns the wheel to its stop, or backs up first, and goes round in 4 to 11 s (`c.lock`, `c.back` in `js/traffic.js`); they waited for good before.
-- Views (`tests/cars-view.js`): V goes from behind the car to further back, close and the seat; C, held, looks back; on a phone one button does both (tap, hold). The seat's view is poor: a black
-  cabin, a gap of light along the roof's edge, no steering wheel in sight.
+- Views (`tests/cars-view.js`): V goes from behind the car to further back, close and the seat; C, held, looks back; on a phone one button does both (tap, hold). From the seat (`js/cockpit.js`): a
+  wheel that turns under the hands, dials with needles, a cloth lining under the roof and a dashboard, all placed by measuring the bodywork of each kind (`RP.Cockpit.shape`). Not good yet: the lining has small
+  notches near the windscreen, a sports car shows two dashboard edges, the cabin below the dashboard is black, the mirror shows no road.
+- Houses in a lane: `node tests/cars-rows.js` (3 seconds, no browser) finds a hand-made house listed in `js/city/landmarks/` that stands on a road. Run it after every merge: such a house takes the City's own away, and
+  the opening cut for the road with it (752 First Av stood across the FDR Drive's southbound lanes by the United Nations; a house by Waterside and one in W 15 St did the same).
+- Tyre marks and smoke in a slide, dust off the road (`js/skids.js`, `tests/cars-skids.js`).
 
 Still missing, worst first:
-- No tyre marks or smoke worth the name from a slide on Medium: not looked at closely.
+- Wheels hardly ever spin at a start, so it leaves no marks; no marks in the rain is meant so.
 - Leaves close to the camera hide half the picture in narrow streets.
 
 ## 4. Wanted from other parts
