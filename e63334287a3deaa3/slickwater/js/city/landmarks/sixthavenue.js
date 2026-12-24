@@ -25,18 +25,29 @@
   S('sxFin', { kind: 1, bay: 3.1, fh: 3.75, w: 2.05, h: 2.35, sill: 0.75, n: 2, mw: 0.06, span: 1, dep: 0.12, px: 1, py: 1, fr: 0.04, tex: 'stucco', wall: '#a3a5a3', sp: '#3b3f42', mu: '#7d8283', gl: '#8a98a0', f0: 0.22, bl: 0.35, e: 0, rough: 0.55, metal: 0.1, grit: 0.2, jw: 0, jh: 0 });
   P0('sxFinP', '#cfd0cc', { tex: 'stucco', rough: 0.55, metal: 0.05, jw: 0, jh: 0 }); P0('sxPier', '#a3a5a3', { tex: 'stucco', rough: 0.55, metal: 0.1, jw: 1.55, jh: 1.4 });
   S('sxLob', { kind: 1, bay: 6.2, fh: 7.4, w: 5.3, h: 6.7, sill: 0.35, n: 3, mw: 0.1, dep: 0.5, px: 2, py: 2, fr: 0.05, tex: 'stucco', wall: '#abadaa', mu: '#4a4e50', gl: '#9fb5ae', f0: 0.18, bl: 0, e: 0, lit: 3.4, rough: 0.55, metal: 0.05, grit: 0.2, jw: 0, jh: 0 });
-  P0('sxGran', '#26282a', { rough: 0.22, jw: 1.6, jh: 0.9 }); P0('sxGranL', '#4b4e51', { rough: 0.4, jw: 1.6, jh: 0.9 }); P0('sxWater', '#20292b', { tex: 'stucco', rough: 0.3, jw: 0, jh: 0 }); P0('sxVerd', '#437866', { tex: 'rock', rough: 0.85, jw: 0, jh: 0, grit: 1 }); P0('sxSoil', '#3b2f25', { tex: 'dirt', jw: 0, jh: 0 }); P0('sxLeaf', '#44612f', { tex: 'stucco', jw: 0, jh: 0, rough: 1 });
+  P0('sxGran', '#26282a', { rough: 0.22, jw: 1.6, jh: 0.9 }); P0('sxGranL', '#4b4e51', { rough: 0.4, jw: 1.6, jh: 0.9 }); P0('sxWater', '#101618', { tex: 'stucco', rough: 0.5, jw: 0, jh: 0, grit: 0.1 }); P0('sxVerd', '#4c5f55', { tex: 'rock', rough: 0.85, jw: 0, jh: 0, grit: 1.2 }); P0('sxVerdD', '#3a4a43', { tex: 'rock', rough: 0.8, jw: 0, jh: 0, grit: 1.2 }); P0('sxSoil', '#3b2f25', { tex: 'dirt', jw: 0, jh: 0 }); P0('sxLeaf', '#44612f', { tex: 'stucco', jw: 0, jh: 0, rough: 1 });
   P0('sxBlue', '#2f63b8', { tex: 'stucco', rough: 0.35, jw: 0, jh: 0, grit: 0.1 }); P0('sxBlueD', '#264f98', { tex: 'stucco', rough: 0.35, jw: 0, jh: 0, grit: 0.1 });
   // rows of small green tufts in a bed; now and then a flower
   function tufts(k, x0, z0, x1, z1, y, step, fl, seed) { var M = RP.M.rng(seed); for (var x = x0; x <= x1; x += step) for (var z = z0; z <= z1; z += step) { var r = step * (0.3 + M() * 0.2), h = 0.18 + M() * 0.16, px = x + (M() - 0.5) * 0.15, pz = z + (M() - 0.5) * 0.15; k.lathe(px, pz, [[r * 0.2, y], [r, y + h], [r * 0.3, y + h * 0.8]], 6, 'sxLeaf', { turn: M() * 2, flat: true }); if (fl && M() < 0.6) k.lathe(px, pz, [[0.015, y + h * 0.7], [0.05, y + h + 0.1], [0.045, y + h + 0.17], [0, y + h + 0.18]], 5, fl[Math.floor(M() * fl.length)]); } }
-  function pool(k, x0, z0, x1, z1) {   // black granite: a low bevelled step, a rim, the water right up to it
-    var A = k.rect(x0, z0, x1, z1); k.cornice(A, 0, [[0.9, 0], [0.9, 0.18], [0.45, 0.5], [0.1, 0.5]], 'sxGranL'); k.prism(A, 0.4, 0.95, 'sxGran', { plain: true }); k.flat(A, 0.95, 'sxWater'); k.solid((x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2 + 0.7, (z1 - z0) / 2 + 0.7, 0, 0.95);
+  function pool(k, x0, z0, x1, z1) {   // black granite: a low bevelled step, a rim, the water right up to it (.6 m high: measured in a photo)
+    var A = k.rect(x0, z0, x1, z1); k.cornice(A, 0, [[1.1, 0], [1.1, 0.16], [0.45, 0.32], [0.45, 0.24], [0, 0.24]], 'sxGranL'); k.prism(A, 0.2, POOL, 'sxGran', { plain: true }); k.flat(A, POOL, 'sxWater'); k.solid((x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2 + 0.8, (z1 - z0) / 2 + 0.8, 0, POOL);
   }
-  // our own bronze giants: travellers in long cloaks, hat pulled down, one with a bag
-  function cloak(k, x, z, h, turn, bag, seed) {
-    var u = h / 7; lump(k, x, z, [[0.9, 0, 0, 1.15 * u, 0.95 * u], [0.9 + 0.9 * u, 0.1, 0, 0.92 * u, 0.8 * u, 0.15], [0.9 + 2.1 * u, 0.02, 0.05, 1.02 * u, 0.86 * u, 0.32], [0.9 + 3.2 * u, -0.1, 0.05, 0.86 * u, 0.7 * u, 0.5], [0.9 + 4.3 * u, -0.08, 0, 1.05 * u, 0.74 * u, 0.65], [0.9 + 5 * u, 0, 0, 0.98 * u, 0.66 * u, 0.75], [0.9 + 5.4 * u, 0.05, 0, 0.42 * u, 0.4 * u, 0.85], [0.9 + 5.75 * u, 0.08, 0.02, 0.5 * u, 0.5 * u, 0.9], [0.9 + 6.15 * u, 0.1, 0.03, 0.52 * u, 0.52 * u, 1]].map(function (r) { r[5] = (r[5] || 0) + turn; return r; }), 11, 'sxVerd', 0.24, seed);
-    k.lathe(x + 0.1, z + 0.03, [[0.4 * u, 0.9 + 6.05 * u], [1.02 * u, 0.9 + 6.12 * u], [0.98 * u, 0.9 + 6.24 * u], [0.55 * u, 0.9 + 6.34 * u], [0.5 * u, 0.9 + 6.85 * u], [0.3 * u, 0.9 + 7 * u], [0, 0.9 + 6.9 * u]], 11, 'sxVerd');
-    if (bag) lump(k, x + Math.sin(turn) * 1.35 * u, z + Math.cos(turn) * 1.35 * u, [[0.9, 0, 0, 0.75 * u, 0.42 * u, 0.7], [0.9 + 1.25 * u, 0, 0, 0.7 * u, 0.38 * u, 0.7], [0.9 + 1.4 * u, 0, 0, 0.2 * u, 0.12 * u, 0.7]], 8, 'sxVerd', 0.12, seed + 1);
+  // our own bronze giants: standing robes with nobody in them, hoods fallen forward, folds as deep as a hand (h: from the water up; turn: where the hood leans to)
+  var POOL = 0.6;
+  function robe(k, x, z, h, turn, seed) {
+    var M = RP.M.rng(seed), n = 22, u = h / 7, ph = M() * 6, st = Math.sin(turn), ct = Math.cos(turn), Q = [], N = [], i, j;
+    // height, how far it leans to the front, half its width across and along, how deep the folds are, how much they turn on the way up
+    [[0, 0, 1.0, 0.84, 0.17, 0], [0.45, 0.02, 0.84, 0.7, 0.2, 0.1], [1.3, 0.1, 0.78, 0.68, 0.2, 0.25], [2.1, 0.28, 0.9, 0.86, 0.17, 0.42], [2.6, 0.34, 1.02, 0.94, 0.12, 0.6], [3.05, 0.2, 1.0, 0.82, 0.15, 0.75], [3.6, 0.02, 0.74, 0.58, 0.16, 0.86], [4.15, -0.06, 0.68, 0.54, 0.13, 0.95], [4.8, 0.02, 0.9, 0.68, 0.12, 1.02], [5.35, 0.14, 1.08, 0.72, 0.1, 1.08], [5.8, 0.34, 0.98, 0.7, 0.1, 1.12], [6.25, 0.68, 0.6, 0.66, 0.1, 1.16], [6.6, 0.94, 0.42, 0.5, 0.08, 1.2], [6.85, 1.02, 0.2, 0.26, 0.05, 1.24], [6.92, 1.0, 0.05, 0.06, 0, 1.28]].forEach(function (r, m) {
+      var q = []; for (i = 0; i < n; i++) { var a = i / n * PI * 2, f = 1 + r[4] * (Math.sin(a * 5 + ph + r[5] * 3) + 0.6 * Math.sin(a * 8 - ph + r[5] * 5)) + (M() - 0.5) * 0.07, w = Math.sin(a) * r[2] * f * u, d = (Math.cos(a) * r[3] * f + r[1]) * u; q.push([x + w * ct + d * st, POOL - 0.05 + r[0] * u + (m > 12 ? 0 : (M() - 0.5) * 0.14 * u), z - w * st + d * ct]); } Q.push(q);
+    });
+    for (j = 0; j < Q.length; j++) { N.push([]); for (i = 0; i < n; i++) { var a0 = Q[j][(i + n - 1) % n], a1 = Q[j][(i + 1) % n], b0 = Q[Math.max(0, j - 1)][i], b1 = Q[Math.min(Q.length - 1, j + 1)][i], e = [a1[0] - a0[0], a1[1] - a0[1], a1[2] - a0[2]], g = [b1[0] - b0[0], b1[1] - b0[1], b1[2] - b0[2]]; N[j].push(L.norm([e[1] * g[2] - e[2] * g[1], e[2] * g[0] - e[0] * g[2], e[0] * g[1] - e[1] * g[0]])); } }
+    // (every piece has its own four corners, so that the deep folds can be darker than the ridges; the shading goes on smoothly over all of them)
+    for (j = 0; j + 1 < Q.length; j++) for (i = 0; i < n; i++) {
+      var q2 = (i + 1) % n, C = [[j, i], [j, q2], [j + 1, q2], [j + 1, i]].map(function (c) { return [Q[c[0]][c[1]], N[c[0]][c[1]]]; }), am = (i + 0.5) / n * PI * 2, deep = Math.sin(am * 5 + ph + j * 0.24) + 0.6 * Math.sin(am * 8 - ph + j * 0.4) < -0.45, b = k.n, A = C[0][0], B = C[1][0], D = C[2][0];
+      var g2 = L.cross([B[0] - A[0], B[1] - A[1], B[2] - A[2]], [D[0] - A[0], D[1] - A[1], D[2] - A[2]]), up = g2[0] * C[0][1][0] + g2[1] * C[0][1][1] + g2[2] * C[0][1][2] > 0;
+      C.forEach(function (c, m) { k.v(c[0][0], c[0][1], c[0][2], c[1][0], c[1][1], c[1][2], (i + (m === 1 || m === 2 ? 1 : 0)) * 0.3 * u, c[0][1], deep ? 'sxVerdD' : 'sxVerd', 1); });
+      if (up) { k.t(b, b + 1, b + 2); k.t(b, b + 2, b + 3); } else { k.t(b, b + 2, b + 1); k.t(b, b + 3, b + 2); }
+    }
   }
   // a walker folded out of flat blue plates, umbrella under the arm
   function walker(k, x, z, y, yaw) {
@@ -56,7 +67,7 @@
       // the fins: right up the two walls of the avenue, wider apart on the long sides
       fins(k, v[1][2], 7.9, 41.3, 1.55, 0.09, 0.42, 'sxFinP'); fins(k, v[6][2], 41.3, 176, 3.1, 0.12, 0.45, 'sxFinP');
       k.solid(194.5, -602.8, 52, 14.6, 0, 60); k.solid(188.8, -603, 46.3, 24, 0, 40); k.solid(158, -603, 14, 30, 0, 22);
-      pool(k, 238.6, -631, 250.4, -621.6); cloak(k, 244.6, -626.2, 6.4, 0.8, false, 5); pool(k, 238.6, -585.6, 249, -579.4); cloak(k, 241.6, -582.6, 5, 2.2, true, 9); cloak(k, 246.2, -582.2, 3.9, 4.2, false, 14);
+      pool(k, 247.3, -631, 254.8, -623.2); robe(k, 251, -627.2, 6.9, 1.9, 5);   /* (its place: the State's aerial photo of 2024) */ pool(k, 238.6, -585.6, 249, -579.4); robe(k, 241.6, -582.6, 5.6, 1.2, 9); robe(k, 246.2, -582.2, 4.3, 2.3, 14);
       var B = k.rect(250.8, -578.6, 255, -574.6); k.prism(B, 0, 0.62, 'sxGranL', { plain: true }); k.flat(B, 0.62, 'sxSoil'); tufts(k, 251.2, -578.2, 254.7, -574.9, 0.62, 0.42, null, 3); walker(k, 252.9, -576.6, 0.6, 0.35); k.solid(252.9, -576.6, 2.1, 2, 0, 0.62);
       k.at(246.75, -602.8, PI / 2); k.box(0, 1.5, 13, 3, 4.4, 4.75, 'sxFinP', { plain: true, under: true }); k.at();
     } });

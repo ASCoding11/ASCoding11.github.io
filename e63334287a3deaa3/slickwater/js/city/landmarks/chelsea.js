@@ -119,8 +119,8 @@
   S('mltLamp', { kind: 4, tex: 'stucco', wall: '#fff0cc', sp: '#5c5a52', glow: 2.2, grit: 0 }); S('mltFace', { kind: 4, tex: 'stucco', wall: '#ffeec9', sp: '#a8a69c', glow: 0.75, grit: 0.35 }); S('mltHand', { kind: 0, tex: 'stucco', wall: '#2b3a3c', rough: 0.5, grit: 0.2 });
 
   // ------------------------------------------------------------------ Metropolitan Life North, 11 Madison (1932): the foot of a tower of a hundred storeys that was never built
-  S('mln', { kind: 1, bay: 3.05, fh: 4.35, w: 1.5, h: 2.35, sill: 0.9, n: 1, dep: 0.32, px: 1, py: 2, tex: 'stucco', wall: '#bab1a0', mu: '#565650', jh: 0.7, jw: 1.5, bl: 0.45, e: 0.8, rough: 0.72, grit: 0.75 }); S('mlnP', { kind: 0, jh: 0, jw: 0 }, 'mln'); S('mlnQ', { kind: 0 }, 'mln');
-  S('mlnShop', { bay: 6.1, fh: 8, w: 4.2, h: 6.6, sill: 0.3, px: 3, py: 3, dep: 0.5, fr: 0.08, bl: 0, lit: 2.5, mu: '#6b5836', e: 1.4 }, 'mln');
+  S('mln', { kind: 1, bay: 4.3, fh: 4.35, w: 2.5, h: 2.9, sill: 0.7, n: 2, mw: 0.5, dep: 0.4, px: 1, py: 3, span: 1, sp: '#a49b89', tex: 'stucco', wall: '#bab1a0', mu: '#565650', jh: 0.7, jw: 1.5, bl: 0.45, e: 0.8, rough: 0.72, grit: 0.75 }); S('mlnP', { kind: 0, jh: 0, jw: 0 }, 'mln'); S('mlnQ', { kind: 0 }, 'mln');
+  S('mlnShop', { bay: 6.1, fh: 8, w: 4.2, h: 6.6, sill: 0.3, n: 1, mw: 0.12, span: 0, px: 3, py: 3, dep: 0.5, fr: 0.08, bl: 0, lit: 2.5, mu: '#6b5836', e: 1.4 }, 'mln');
   S('dVault', { kind: 1, bay: 3, fh: 11, w: 2.8, h: 10.6, sill: 0.2, n: 1, dep: 0.3, px: 3, py: 5, fr: 0.12, tex: 'stucco', wall: '#a89d86', mu: '#5b4a2c', bl: 0, lit: 4, e: 0.2 });
   function mirrorX(P, cz) { var Q = P.slice(), i; for (i = P.length - 2; i >= 0; i -= 2) Q.push(P[i], 2 * cz - P[i + 1]); return Q; }
   L.add('madison11', {

@@ -9,11 +9,11 @@
   var L = RP.Landmarks, S = L.style, PI = Math.PI, AT = [921.6, 5238, -0.081], CX = -0.4, UZ = -13.6, F1 = 2.35, F2 = 8.1, CO = 14.3, TOP = 16.5;
   var STONE = '#c9c3b5';
   S('chP', { kind: 0, tex: 'stucco', wall: STONE, rough: 0.66, grit: 0.8 });
-  S('chMain', { kind: 5, tex: 'stucco', wall: STONE, mu: '#4c5047', bay: 2.95, fh: 5.75, w: 1.4, h: 3.75, sill: 1.15, n: 1, dep: 0.42, px: 3, py: 6, fr: 0.05, jh: 0.47, rough: 0.66, bl: 0.3, e: 0.9 });
-  S('chUp', { kind: 1, jh: 0.5, jw: 1.4, fh: 6.2, h: 3.55, sill: 0.95, py: 5 }, 'chMain');
-  S('chGreat', { w: 2.05, h: 4.7, sill: 0.35, px: 4, py: 6, fh: 6.2, jw: 1.4 }, 'chMain');
+  S('chMain', { kind: 5, tex: 'stucco', wall: STONE, mu: '#c9cbc7', bay: 2.95, fh: 5.75, w: 1.4, h: 3.75, sill: 1.15, n: 1, dep: 0.42, px: 4, py: 5, fr: 0.06, jh: 0.47, rough: 0.66, bl: 0.3, e: 0.9 });
+  S('chUp', { kind: 1, jh: 0.5, jw: 1.4, fh: 6.2, h: 3.55, sill: 0.95, py: 6 }, 'chMain');
+  S('chGreat', { w: 2.05, h: 4.7, sill: 0.35, px: 5, py: 7, fh: 6.2, jw: 1.4, bl: 0.85 }, 'chMain');
   S('chDoor', { w: 1.7, h: 4.1, sill: 0.02, px: 2, py: 5, dep: 0.55 }, 'chMain');
-  S('chAttic', { kind: 1, fh: 4, w: 1.35, h: 1.75, sill: 1.35, px: 2, py: 3, dep: 0.3, jw: 0, jh: 0 }, 'chMain');
+  S('chAttic', { kind: 1, fh: 4, w: 1.35, h: 1.75, sill: 1.35, px: 3, py: 4, dep: 0.3, jw: 0, jh: 0 }, 'chMain');
   S('chFoot', { kind: 1, wall: '#94796c', bay: 2.95, fh: 2.35, w: 1.25, h: 1.0, sill: 0.8, px: 3, py: 2, dep: 0.35, jw: 1.3, jh: 0.58, rough: 0.8 }, 'chMain');
   S('chStep', { kind: 0, tex: 'stone', wall: '#8f9296', jw: 1.9, jh: 0, rough: 0.78 });
   S('chRail', { kind: 0, tex: 'stucco', wall: '#8b6b35', metal: 0.75, rough: 0.35, grit: 0.4 });

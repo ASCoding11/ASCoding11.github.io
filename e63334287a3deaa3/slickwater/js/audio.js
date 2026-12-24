@@ -267,6 +267,7 @@
   // listener follows the camera
   var _f, _u, lookT = 0;
   A.listen = function (cam) {
+    if (RP.Rooms && RP.Rooms.here) A.indoor = true;      // (js/main.js looks at the zones of js/world.js only: the rooms of js/rooms.js aren't among them, and sounded like the street)
     if (!A.ok) return; _f = _f || new THREE.Vector3(); _u = _u || new THREE.Vector3();
     var e = ctx.listener, p = cam.position, f = _f.set(0, 0, -1).applyQuaternion(cam.quaternion), u = _u.set(0, 1, 0).applyQuaternion(cam.quaternion); L.x = p.x; L.y = p.y; L.z = p.z;
     if (e.positionX) { e.positionX.value = p.x; e.positionY.value = p.y; e.positionZ.value = p.z; e.forwardX.value = f.x; e.forwardY.value = f.y; e.forwardZ.value = f.z; e.upX.value = u.x; e.upY.value = u.y; e.upZ.value = u.z; }
@@ -305,8 +306,8 @@
   };
   A.dry = function (pos) { if (!A.play('mech.hammer', { pos: pos, gain: 0.3, bus: 'guns', prio: 5 })) SYN.dry(pos); };
   var MECH = { magOut: ['mech.magOut', 0.22], magIn: ['mech.magIn', 0.21], slide: ['mech.slide', 0.22], bolt: ['mech.bolt', 0.17], shell: ['mech.shell', 0.18], pump: ['mech.pump', 0.2], open: ['mech.open', 0.2], close: ['mech.magIn', 0.21], holster: ['cloth', 0.3], brass: ['case.stone', 0.18] };
-  A.mech = function (kind, pos) {   // reload and handling noises: magOut, magIn, slide, bolt, shell, pump, open, close, pin, swing, brass, holster
-    if (!A.ok) return; var m = MECH[kind]; if (m && A.play(m[0], { pos: pos, gain: m[1], bus: kind === 'holster' ? 'steps' : 'guns', rev: 0.15, prio: 3, vary: 0.05, delay: kind === 'brass' ? 0.02 : 0, far: 40 })) return; if (!m || !clips[m[0]]) SYN.mech(kind, pos);
+  A.mech = function (kind, pos) {   // reload and handling noises: magOut, magIn, slide, bolt, shell, pump, open, close, pin, swing, brass, holster ('close' with nothing being loaded is a car's door: js/nearsound.js has the real one)
+    if (!A.ok || kind === 'close' && RP.G.player && !RP.G.player.reload) return; var m = MECH[kind]; if (m && A.play(m[0], { pos: pos, gain: m[1], bus: kind === 'holster' ? 'steps' : 'guns', rev: 0.15, prio: 3, vary: 0.05, delay: kind === 'brass' ? 0.02 : 0, far: 40 })) return; if (!m || !clips[m[0]]) SYN.mech(kind, pos);
   };
 
   // ------------------------------------------------------------------ impacts, fists, falls, steps
