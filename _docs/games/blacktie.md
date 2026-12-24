@@ -30,6 +30,11 @@ you walked, stops short of anybody's view, waits or comes on one press of Use, a
 her; lost twice, the mission is over) but never hurt; the men after her are `brain`s too until you give them a
 reason to think about you. `m.own` (way, times caught and lost, book, who is down) is all a checkpoint keeps.
 `tests/door-check.js` plays both ways with the controls only (`tests/door-bot.js`).
+In its last stand, while Nora opens the lock, a man with a lamp comes twice to signal to Halcyon's boat (`LAMPS`,
+`lampMan()`): stop him in time (`SIGNAL`: 7 s on Normal) and nothing comes of it; let him finish and three men land, two
+who shoot at you (one on Easy, one more after a second signal) and one for Nora, and whoever takes her must be stopped within 18 s
+instead of 48 (`SHORT`), with no second chance. Never an instant defeat: whoever stays beside her all the time can still win. A man who has
+given up on her does not call her out again for 20 s, so the lock can't be held up for ever.
 
 **Built** on three.js r187 from `/lib/three/r187/` (the r128 layer; colours are authored in sRGB and run through
 `RP.col()`), then `../autores.js`, as plain scripts in `js/` under one namespace `RP` (every feel number is in
