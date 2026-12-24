@@ -50,6 +50,14 @@ What was still ordinary there: 244 bigger buildings (`eastsidelofts.js`, outline
 - The landmark report on Madison Square North (LP-2094) was read; none of the houses still missing here stands in it.
 - About 38 schools, churches and other public buildings among the low ones were left out and are still ordinary.
 
+## Gaps in the City's outlines (`tools/landmarks/chelsea-holes.py`, December 2026)
+
+- The scan of 2017 shows 95 patches between 14th and 42nd Street, Fifth Avenue and the river, where the game has no house. Most are ramps of the F.D.R. Drive, sheds and sidewalk bridges. The bigger ones were looked at in the aerial photos up to 2024 and in the City's tax lots of 2026.
+- **Cleared lots:** 329 E 22, 205-213 E 38 with 579 Third, 335 Fifth and 120-124 Lexington had houses in the scan. The tax lots now call them vacant (120 Lexington: a new house, to be finished 2027 or 2028). A green construction fence stands there; that it is a fence, and green, is a guess.
+- **38 Gramercy Park East** (`esGramercy38`): topped out in 2026, 12 floors on the park and about 20 on Third Avenue, limestone and warm gray brick, from search summaries of 6sqft.com, traded.co and credaily.com. Where the two parts meet and the heights in metres are reckoned.
+- **585 Third** (`esThird585`): outline and height from the scan; the face is a guess.
+- 45 E 33, 160 Madison and 10 E 15 had feet too high or a front too far back in the City's model; corrected to the scan.
+
 ## How sure the looks are
 
 (This is about character; for colour and balconies the two measurements above come first.)

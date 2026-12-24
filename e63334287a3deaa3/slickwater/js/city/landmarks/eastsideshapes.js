@@ -36,4 +36,12 @@
   // 250 East 21st: the last two floors under a steep slate roof
   var B = D.es21e250; B.t = [[0, 37.4, B.t[0][2]]]; B.f = 11;
   M.es21e250 = { shell: function (k, d) { var P = L.wound(d.t[0][2]); k.loft([[37.4, -0.5], [42.6, -1.9], [44.2, -3.2]].map(function (c) { var g = L.grow(P, c[1]), R = []; for (var i = 0; i < g.length; i += 2) R.push([g[i], c[0], g[i + 1]]); return R; }), 'slate', { flat: true, close: true, flip: true }); k.cap(L.grow(P, -3.2), 44.2, 'gravel'); O.eachWall(P, function (x0, z0, x1, z1) { if (!O.faces(d, x0, z0, x1, z1)) return; var l = O.stand(k, x0, z0, x1, z1), n = Math.floor((l - 3) / 3.6), i, x; for (i = 0; i < n; i++) { x = (i - (n - 1) / 2) * (l - 3) / n; k.box(x, -1.6, 2, 2, 38.2, 41.3, 'slate', { plain: true }); k.quad([x - 0.75, 38.5, -0.56], [x + 0.75, 38.5, -0.56], [x + 0.75, 40.9, -0.56], [x - 0.75, 40.9, -0.56], 'esPane'); } }); k.at(); E.solid(k, [[37.4, 44.2, L.grow(P, -1.5)]]); } };
+
+  // houses the City's outlines don't have. 38 Gramercy Park East, topped out in 2026: twelve floors on the park, twenty-one on Third Avenue (plot from the scan and the lots, heights reckoned from the floors);
+  // 585 Third Avenue: one walk-up left standing beside a cleared corner (outline and height from the scan of 2017)
+  D.esGramercy38 = { c: [1181, 1937], f: 21, y: 2026, a: '38 Gramercy Park East', t: [[0, 44.5, [1129, 1923.6, 1129, 1935.4, 1150.4, 1935.4, 1150.4, 1949.4, 1192.4, 1949.4, 1192.4, 1923.6]], [44.5, 76, [1168, 1923.6, 1168, 1949.4, 1192.4, 1949.4, 1192.4, 1923.6]], [76, 80, [1174, 1928, 1174, 1945, 1188, 1945, 1188, 1928]]], s: [['n', 1160.7, 1923.6, 63.4, -1, 0, 0], ['e', 1192.4, 1936.5, 25.8, -1, 0, 0], ['w', 1129, 1929.5, 11.8, -1, 0, 0]] };
+  D.esThird585 = { c: [1231, 529.3], f: 5, y: 1920, a: '585 Third Avenue', t: [[0, 17.2, [1220.2, 526.4, 1220.2, 532.4, 1241.5, 532.4, 1241.5, 526.4]]], s: [['w', 1220.2, 529.4, 6, -1, 0, 1]] };
+  // feet lower, and one front further out, than the City's model has them: heights from the scan of 2017
+  [['ew33e45', 8], ['ewMadison160', 8.5]].forEach(function (q) { var a = D[q[0]].t; a[0][1] = q[1]; a[1][0] = q[1]; });
+  D.ew15e10.t = [[0, 6, D.ew15e10.t[0][2]], [6, 36.5, [646.2, 2380.4, 646.2, 2404.7, 698, 2404.7, 698, 2380.4]], [36.5, 38, D.ew15e10.t[2][2]]];
 })();
