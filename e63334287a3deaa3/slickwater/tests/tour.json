@@ -672,5 +672,7 @@
 {"area": "chelsea", "name": "The Life Building, 31st Street", "at": [469, 2, 1124, 0, 20]},
 {"area": "chelsea", "name": "The old YMCA on 23rd", "at": [-64, 2, 1752, 0, 12]},
 {"area": "chelsea", "name": "The little cemetery on 21st Street", "at": [219, 2, 1919, 180, -2]},
+{"area": "downtown", "name": "The old post office over the painted lot, Vesey Street", "at": [512, 1.7, 5512, 30, 12]},
+{"area": "downtown", "name": "The footbridge over Trinity Place", "at": [668, 1.7, 5948, 20, 10]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

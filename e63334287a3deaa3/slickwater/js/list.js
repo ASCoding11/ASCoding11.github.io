@@ -210,6 +210,7 @@
       city/landmarks/downtowncourts
       city/landmarks/downtownwest
       city/landmarks/downtownoffice
+      city/landmarks/downtownvesey
       city/landmarks/libertyplaza
       city/landmarks/bridgefoot
       city/beyond
