@@ -79,8 +79,8 @@
     for (i = 0; i < 12; i++) for (d = 1; d < 10; d++) { var X = x + Math.sin(i * TAU / 12) * d, Z = z + Math.cos(i * TAU / 12) * d; k = C.kind(X, Z); if (k === 0) break; if (k === 3 || k === 255 || C.height(X, Z) > 2) return true; } return false;
   }
   // A lane whose cars would run into something here: 1.15 m either side of its middle, on the ground. The City's list puts lamps by the kerbs of its own map; where lanes were laid anew (the FDR Drive and its
-  // ramps) some stood right in one. B.beside moves a place to the nearest free spot up to 4 m to the side, or gives null (tests/cars-posts.js looks for what is left)
-  function lane(x, z) { var L = RP.Roads.near(x, z, 16), i, j; for (i = 0; i < L.length; i++) { var h = L[i], e = h.e; if (!e.ok || h.d > Math.abs(h.side) + 0.4 || e.Y && RP.Roads.at(e, h.s, 0, _at).y > 2.5) continue; for (j = 0; j < e.f.length + e.r.length; j++) if (Math.abs(h.side - (j < e.f.length ? e.f[j] : e.r[j - e.f.length])) < 1.15) return h; } return null; }
+  // ramps) some stood right in one. m: another width. B.beside moves a place to the nearest free spot up to 4 m to the side, or gives null (tests/cars-posts.js looks for what is left)
+  function lane(x, z, m) { var L = RP.Roads.near(x, z, 16), i, j; for (i = 0; i < L.length; i++) { var h = L[i], e = h.e; if (!e.ok || h.d > Math.abs(h.side) + 0.4 || e.Y && RP.Roads.at(e, h.s, 0, _at).y > 2.5) continue; for (j = 0; j < e.f.length + e.r.length; j++) if (Math.abs(h.side - (j < e.f.length ? e.f[j] : e.r[j - e.f.length])) < (m || 1.15)) return h; } return null; }
   var _at = {}; B.lane = lane; B.beside = function (x, z) {
     var h = lane(x, z), d, s; if (!h) return [x, z]; var a = RP.Roads.at(h.e, h.s, 0, {}).yaw, nx = Math.cos(a), nz = -Math.sin(a); for (d = 0.3; d < 4.1; d += 0.3) for (s = -1; s < 2; s += 2) { var X = x + nx * d * s, Z = z + nz * d * s; if (!lane(X, Z) && RP.City.height(X, Z) < 1) return [X, Z]; } return null;
   };

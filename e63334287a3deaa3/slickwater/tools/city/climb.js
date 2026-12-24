@@ -23,6 +23,6 @@ J.E.forEach((e, k) => {
 });
 // Lanes that ran along a wall, over a lawn or an island (tests/cars-posts.js): piece -> [name, lanes to its end, lanes to its start], cm from its middle
 const LANES = { 9666: ['FDR Drive', [], [449, 92, -266]], 10611: ['FDR Drive', [], [207, -131]], 9810: ['FDR Drive', [], [320, 50, -220]], 8758: ['FDR Drive', [-440, -120, 198], []], 8709: ['FDR Drive', [130], [-170]], 9562: ['FDR Drive', [-220, 80], []],
-  8791: ['FDR Drive', [165, 405], []], 8778: ['FDR Drive', [165, 405], []], 8710: ['FDR Drive', [165, 405], []], 2238: ['FDR Drive', [-1037, -722, -407, -125], []], 2348: ['FDR Drive', [-241, 117, 475, 812], []], 5531: ['FDR Drive', [-227], []] };
+  8791: ['FDR Drive', [165, 405], []], 8778: ['FDR Drive', [165, 405], []], 8710: ['FDR Drive', [165, 405], []], 2238: ['FDR Drive', [-1037, -722, -407, -125], []], 2348: ['FDR Drive', [-241, 117, 475, 812], []], 5531: ['FDR Drive', [-227], []], 9842: ['Morris St', [-165, 60], []] };
 for (const k in LANES) { const e = J.E[k], q = LANES[k]; if (J.names[e[2]] !== q[0]) { console.log('not the piece it was:', k); continue; } if (JSON.stringify([e[16], e[17]]) !== JSON.stringify([q[1], q[2]])) { e[16] = q[1]; e[17] = q[2]; did++; } const t = PA.R.find(r => r[0] === +k); if (t) { t[3] = q[1]; t[4] = q[2]; } }   // (js/city/paint.js lays the painted streets' lanes over these)
 console.log(did, 'pieces changed'); if (process.argv[2] === 'write') { fs.writeFileSync(F, JSON.stringify(J)); fs.writeFileSync(FP, JSON.stringify(PA)); }
