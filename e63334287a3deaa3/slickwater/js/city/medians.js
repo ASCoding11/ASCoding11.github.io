@@ -1,8 +1,10 @@
 /*
  * What grows in the middle of the avenues (RP.Medians): the strips of lawn between two roadways, planted the way each one is. Called by
- * trees.js for every tile; what it plants goes into that tile's set of trees, so it costs no draw call of its own.
+ * trees.js for every tile; what it plants is drawn with the trees, so it costs no draw call of its own. A strip near a tile's edge can't be
+ * seen whole until the tile next door is in: then the tile is planted again (step), one at a time.
  *
- *   RP.Medians.tile(t, S)    plants the strips that lie in tile t
+ *   RP.Medians.put(t)        plants the strips that lie in tile t, and has its neighbours done again where they missed it
+ *   RP.Medians.tile(t, S)    the same into a set of your own
  *   RP.Medians.strips(t)     what it found: [{ name, run: [[x, z, half the width, metres from this end, metres to the other], ...], ux, uz }]
  *
  * A strip is found from the ground itself: from the middle of a roadway look left, over a curb, across grass, to road again. Nothing is
@@ -14,7 +16,7 @@
   // flowers: colours a block may have · edge: 'hedge' clipped, 'rail' low iron · fill: what covers the middle · bench: at the ends, facing along
   var STYLE = D.STYLE = {
     'Park Av': { flowers: ['bedPink', 'bedYellow', 'bedRed', 'bedWhite'], edge: 'hedge', fill: 'flowers' },
-    'Broadway': { edge: 'rail', fill: 'shrubs', bench: true }, 'Allen St': { edge: 'rail', fill: 'shrubs' }, 'Pike St': { edge: 'rail', fill: 'shrubs' }, 'Delancey St': { fill: 'shrubs' },
+    'Broadway': { edge: 'rail', fill: 'shrubs', bench: true }, 'Allen St': { edge: 'rail', fill: 'shrubs' }, 'Pike St': { edge: 'rail', fill: 'shrubs' }, 'Delancey St': { fill: 'shrubs' }, 'E Houston St': { fill: 'shrubs', wall: true }, 'W Houston St': { fill: 'shrubs', wall: true },
     'West St': { fill: 'thicket' }, '12 Av': { fill: 'thicket' }, '11 Av': { fill: 'thicket' }
   }, PLAIN = { fill: 'shrubs' };
 
@@ -38,7 +40,7 @@
   // ------------------------------------------------------------------ where the strips are
   D.strips = function (t) {
     var R = RP.Roads, C = RP.City, out = [], x0 = t.x0, z0 = t.z0, i, seen = {};
-    function kd(x, z) { return C.kind(x, z); }
+    t.midCut = null; function kd(x, z) { var k = C.kind(x, z); if (k === 255 && x > x0 - 9 && x < x0 + 265 && z > z0 - 9 && z < z0 + 265) (t.midCut = t.midCut || {})[Math.floor(x / 256) + '_' + Math.floor(z / 256)] = 1; return k; }
     for (i = 0; i < R.E.length; i++) {
       var e = R.E[i], A = R.N[e.a], B = R.N[e.b]; if (Math.max(A.x, B.x) < x0 - 30 || Math.min(A.x, B.x) > x0 + 286 || Math.max(A.z, B.z) < z0 - 30 || Math.min(A.z, B.z) > z0 + 286) continue;
       var fw = e.f.length && !e.r.length ? 1 : e.r.length && !e.f.length ? -1 : 0; if (!fw || /Transverse/.test(e.name)) continue; var run = null, S = null, s, o = { x: 0, y: 0, z: 0 };
@@ -58,17 +60,43 @@
       var n = r.run.length, g0 = r.open0 ? (r.open1 ? 9 : r.L - r.s1) : r.s0, g1 = r.open1 ? (r.open0 ? 9 : r.s0) : r.L - r.s1; r.run.forEach(function (q, j) { q[3] = r.s0 + j * STEP - g0; q[4] = r.L - r.s0 - j * STEP - g1; }); }); return out;
   };
 
+  // Houston Street: a low concrete wall round every bed, some lengths of it painted over; its ends paved, with a bench, and two bell bollards at the very tip
+  var NOSE = 3.7; function walled(r, add) {
+    var Q = r.run, n = Q.length, e = [[], []], j, k, s; function mean(j, h) { var a = 0, m = 0, k; for (k = Math.max(0, j - 5); k <= Math.min(n - 1, j + 5); k++) { a += Q[k][h]; m++; } return a / m; }
+    for (j = 0; j < n; j++) { var q = Q[j], end = Math.min(q[3], q[4]), w = end < 4.2 ? q[2] : mean(j, 2), lx = q[6], lz = -q[5], yaw = Math.atan2(-q[6], q[5]);
+      if (Math.abs(end - 1.3) < 0.3 && !r['tip' + (q[3] < q[4])]) { r['tip' + (q[3] < q[4])] = 1; if (w > 1.05) { add('bell', q[0] + lx * (w - 0.6), q[1] + lz * (w - 0.6), 0, 1); add('bell', q[0] - lx * (w - 0.6), q[1] - lz * (w - 0.6), 0, 1); } else add('bell', q[0], q[1], 0, 1); }
+      if (w > 1.35 && Math.abs(end - 3.05) < 0.31 && !r['seat' + (q[3] < q[4])]) { r['seat' + (q[3] < q[4])] = 1; var out = q[3] < q[4] ? -1 : 1; add('parkbench', q[0], q[1], Math.atan2(q[5] * out, q[6] * out), 0.95); }
+      if (Math.abs(end - NOSE - 0.2) < 0.31 && !r['shut' + (q[3] < q[4])]) { r['shut' + (q[3] < q[4])] = 1; var h = Math.max(1, Math.ceil((2 * w - 0.5) / 2.4)), l = 2 * w - 0.5; if (l > 1.6) for (k = 0; k < h; k++) add('lowwall', q[0] + lx * ((k + 0.5) / h - 0.5) * l, q[1] + lz * ((k + 0.5) / h - 0.5) * l, yaw + Math.PI / 2, Math.min(1, l / h / 2.45), 1, null, 1); }
+      if (end >= NOSE) { var o = w - 0.17; [1, -1].forEach(function (s, i) { e[i].push([q[0] + lx * s * o, q[1] + lz * s * o, q[0], q[1]]); }); }
+    }
+    // the paving, in rows from the tip inwards, each from curb to curb
+    [[Q[0], -1, r.open0], [Q[n - 1], 1, r.open1]].forEach(function (E) {
+      if (E[2]) return; var q = E[0], ux = q[5] * E[1], uz = q[6] * E[1], lx = uz, lz = -ux, d, K = RP.City.kind; for (d = -NOSE; d < 5; d += 0.3) {
+        var x = q[0] + ux * d, z = q[1] + uz * d, w = [0, 0]; if (K(x, z) !== 4) { if (d > 0) break; continue; } [-1, 1].forEach(function (s, i) { while (w[i] < 5 && K(x + lx * s * (w[i] + 0.1), z + lz * s * (w[i] + 0.1)) === 4) w[i] += 0.1; }); var l = w[0] + w[1] + 0.4, m = (w[1] - w[0]) / 2, b = 0; if (l < 0.3) continue; while (b < 3 && [2.4, 1.2, 0.6][b] > l) b++; var W = [2.4, 1.2, 0.6, 0.3][b], c = Math.ceil(l / W - 0.01);
+        for (var k = 0; k < c; k++) { var o = m + (c > 1 ? (l - W) * (k / (c - 1) - 0.5) : 0); add('nosepave' + b, x + lx * o, z + lz * o, Math.atan2(-lz, lx), 1, 1, null, 1); }
+      }
+    });
+    e.forEach(function (P, i) { for (j = 0; j + 1 < P.length; j += 4) { var a = P[Math.min(j, P.length - 5)], b = P[Math.min(j + 4, P.length - 1)]; if (!a || !b) return; if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 3.2) continue; var x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, u = hh(x, z, 50); add('lowwall', x, z, Math.atan2(a[1] - b[1], b[0] - a[0]), 1, 1, u < 0.22 ? RP.Pool.tint(0.62, 0.63, 0.65) : u < 0.4 ? RP.Pool.tint(1.18, 1.18, 1.16) : null, 1); } });
+  }
+
   // ------------------------------------------------------------------ what is planted
+  var late = [], wait = 0;
+  D.put = function (t) {
+    var S = P.set(), T = RP.City.tiles, k; D.tile(t, S); if (S.n) P.put('mid ' + t.k, S); else P.drop('mid ' + t.k); if (t.near && RP.Props.again) RP.Props.again(t);
+    for (k in T) if (T[k].midCut && T[k].midCut[t.k] && late.indexOf(k) < 0) { late.push(k); wait = 0.4; }
+  };
+  D.step = function (dt) { if (!late.length || (wait -= dt) > 0) return; var t = RP.City.tiles[late.shift()]; wait = 0.1; if (t) D.put(t); };
   D.tile = function (t, S) {
-    if (!RP.Roads.E.length) return; var t0 = performance.now(), T = t.props[0] || [], tr = [], n = 0, i, x1 = t.x0 + 256, z1 = t.z0 + 256; for (i = 0; i < T.length; i += 6) if (RP.City.kind(T[i], T[i + 2]) === 4) tr.push([T[i], T[i + 2]]);
-    function add(m, x, z, yaw, s, sy, tint) { if (x < t.x0 || x >= x1 || z < t.z0 || z >= z1) return; for (var j = 0; j < tr.length; j++) if (Math.abs(tr[j][0] - x) < 0.45 && Math.abs(tr[j][1] - z) < 0.45) return; if (RP.City.kind(x, z) !== 4 || RP.Highway && RP.Highway.walk(x, z, 0.75)) return; S.add(m, x, 0.15, z, yaw, s || 1, sy || s || 1, tint); n++; }
+    t.midCut = null; if (!RP.Roads.E.length) return; var t0 = performance.now(), T = t.props[0] || [], tr = [], n = 0, i, x1 = t.x0 + 256, z1 = t.z0 + 256; for (i = 0; i < T.length; i += 6) if (RP.City.kind(T[i], T[i + 2]) === 4) tr.push([T[i], T[i + 2]]);
+    function add(m, x, z, yaw, s, sy, tint, free) { if (x < t.x0 || x >= x1 || z < t.z0 || z >= z1) return; if (!free) for (var j = 0; j < tr.length; j++) if (Math.abs(tr[j][0] - x) < 0.45 && Math.abs(tr[j][1] - z) < 0.45) return; if (!free && RP.City.kind(x, z) !== 4 || RP.Highway && RP.Highway.walk(x, z, 0.75)) return; S.add(m, x, 0.15, z, yaw, s || 1, sy || s || 1, tint); n++; }
     D.strips(t).forEach(function (r) {
       var K = STYLE[r.name] || PLAIN, a = r.run[0], z = r.run[r.run.length - 1], h0 = hh(Math.round(a[0] / 40), Math.round(a[1] / 40), 3), c0 = K.flowers && K.flowers[Math.floor(h0 * K.flowers.length)], c1 = K.flowers && K.flowers[(Math.floor(h0 * K.flowers.length) + 1) % K.flowers.length];
+      if (K.wall) walled(r, add);
       r.run.forEach(function (q, j) {
         var x = q[0], zz = q[1], w = q[2], e = Math.min(q[3], q[4]), ux = q[5], uz = q[6], lx = uz, lz = -ux, yaw = Math.atan2(-uz, ux), k;
         function at(m, o, s, y, tint, along) { add(m, x + lx * o + ux * (along || 0), zz + lz * o + uz * (along || 0), y == null ? yaw : y, s, null, tint); }
         var u = hh(x, zz, 1), v = hh(x, zz, 2);
-        if (e < 1.4) return;
+        if (e < 1.4 || K.wall && e < 4.4) return;
         if (K.edge && w > 1.3 && j % 2 === 0 && e > 2.6) { if (K.edge === 'hedge') { at('hedge', w - 0.42, 1); at('hedge', 0.42 - w, 1); } else if (P.id.pklowrail != null && j % 4 === 0 && e > 3.4) { at('pklowrail', w - 0.2, 0.62 * 1.94, yaw); at('pklowrail', 0.2 - w, 0.62 * 1.94, yaw); } }
         if (K.edge === 'hedge' && w > 1.3 && e >= 2 && e < 2.6) for (k = -w + 0.9; k < w - 0.6; k += 1.15) at('hedge', k, 1, yaw + Math.PI / 2);
         if (K.fill === 'flowers') {
