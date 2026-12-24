@@ -3,6 +3,7 @@
  *   gate    Lemon Light: sneaking up the steps as the screen says, slowly and a little clumsily, gets you past or behind the man at the
  *           service gate nine times in ten; running at him still fails, and says why; the hints come before they are needed
  *   stand   standing still where a mission or free roam begins: nobody comes for you in free roam, however long
+ *   signs   the Takedown button goes when it is used; the marksman on the tower has to be shot from further off, and you are told
  *   square  Saint's Square on Normal: a late and inexact player gets through with 0 to 2 falls, even in the open; cover is taught first.
  *           (COVER=1: only the one who keeps to the walls. It is slow, uses no first aid or grenades, and falls 1 to 4 times: a number to compare, not a pass mark)
  */
@@ -85,5 +86,17 @@ run({
       return out;
     }, [cover, n]);
     for (const c of [true, false].filter(c => !process.env.COVER || c === !!+process.env.COVER)) { const r = []; for (let i = 0; i < (+process.env.N || (c ? 1 : 5)); i++) { const q = (await go(c, 1))[0]; r.push(q); console.log(c ? 'cover' : 'no cover', q.falls || '-', q.end, q.t + ' s', 'hit by', q.by); } const few = r.filter(q => /won/.test(q.end) && q.falls.length <= 2).length; if (c) ok(r.every(q => q.taught === 'cover'), 'the wall by the archway gives cover', r[0]); else ok(few >= r.length * 0.8, 'late, inexact and in the open: through with 0 to 2 falls', few + ' of ' + r.length); }
+  },
+  // small things that misled: a Takedown button that stayed up while it played, and a marksman nobody can hit from under his tower
+  async signs(b) {
+    const p = await open(b);
+    const r = await p.evaluate(() => {
+      const t = __RP__, G = RP.G, said = []; RP.on('sub', s => said.push(s)); t.start('villa'); let P = G.player; const g = G.guards[4]; g.yaw = 0; g.patrol = null;
+      P.pos.set(g.pos.x, g.pos.y, g.pos.z - 1); P.yaw = 0; HAND.tap('stealth'); let had = false, i = 0; for (; i < 60 && !had; i++) { g.yaw = 0; t.step(1); had = !!P.tdTarget; }
+      HAND.tap('fire'); t.step(20); const td = [had, P.state, !!P.tdTarget];
+      t.start('free'); P = G.player; const hi = G.mission.high, far = () => said.filter(s => /top of the tower/.test(s)).length; t.step(300); const before = far();
+      const x = hi.pos.x + 12, z = hi.pos.z; for (i = 0; i < 1500; i++) { P.pos.set(x, RP.W.terrainH(x, z), z); P.hp = 100; P.graceT = G.time + 1; t.step(1); } return { td, before, after: far(), up: hi.pos.y - P.pos.y };
+    });
+    ok(r.td[0] && r.td[1] === 'takedown' && !r.td[2], 'the Takedown button goes once it has begun', r.td); ok(!r.before && r.after === 1, 'under the tower the radio says once to step back', r);
   }
 });

@@ -3,7 +3,7 @@
  *   words    every string a player can see has Spanish (js/es.js, locker.js) with the same {parts}: read out of the code,
  *            out of the page, and out of the game's own tables (missions, weapons, cars, guards, looks)
  *   switch   EN | ES in Settings: menus, HUD and pause turn over at once and back exactly; nothing translated is saved
- *   desktop, side, upright   1366 x 768, 844 x 390 and 390 x 844: every menu, every mission's HUD and its longest lines, a
+ *   desktop, side, upright, small   1366 x 768, 844 x 390, 390 x 844 and 568 x 320: every menu, every mission's HUD and its longest lines, a
  *            job, the wheel, pause, results and the Locker. All of it in Spanish, nothing cut off, nothing overlapping
  * SHOTS=<folder> keeps pictures.
  */
@@ -155,5 +155,6 @@ run({
   },
   desktop: b => tour(b, { w: 1366, h: 768 }, 'desktop'),
   side: b => tour(b, { w: 844, h: 390, touch: true }, 'side'),
-  upright: b => tour(b, { w: 390, h: 844, touch: true }, 'upright')
+  upright: b => tour(b, { w: 390, h: 844, touch: true }, 'upright'),
+  small: b => tour(b, { w: 568, h: 320, touch: true }, 'small')
 });

@@ -377,14 +377,14 @@
   }
   var DEF = {
     id: 'tail', num: 4, title: 'Forty Paces', where: 'Amalfi · market day', ghost: true,
-    blurb: 'The ledger pays the same courier every market day. Pick him out on the quay, follow him through the town without being noticed, and hear who he meets and why. It is a stroll in the sun, as long as nobody turns round.',
+    blurb: 'Pick out Halcyon\'s courier on the quay, follow him through the town unnoticed, and hear who he meets.',
     tips: ['Tip: when he stops, he is about to look back. Stand between two people and look away.', 'Tip: about twenty metres is right in a square. In an alley, wait at the corner.', 'Tip: a lookout sees only the way he faces. The small map shows which way that is.'],
     atmos: 'afternoon', start: { x: 33.6, z: 47, y: 2.2, yaw: Math.PI }, alert: false, reinforce: false,
     loadout: { corsa: 30, _start: 'fists' },
     setup: setup, clearView: function (m) { return m.step > 0 && !G.over; },   // (camera.js: an upright phone sees past your shoulder)
     clear: function () { if (JOG) { TU.jog = JOG[0]; TU.sprint = JOG[1]; TU.stealthJog = JOG[2]; JOG = null; } var m = G.mission, tl = m && m.tl; if (!tl) return; BT.clear(tl); tl.stalls.forEach(function (o) { RP.R.scene.remove(o); }); if (tl.bag.parent) tl.bag.parent.remove(tl.bag); if (BLOCKS) BLOCKS.forEach(function (b) { b.off = true; }); RP.HUD.tail = null; },
     steps: [
-      { text: 'Pick out the courier', sub: { keys: 'Straw hat, long trousers, square case in his hand: all three. Look at a man and press E when you are sure.', pad: 'Straw hat, long trousers, square case in his hand: all three. Look at a man and press Y when you are sure.', touch: 'Straw hat, long trousers, square case in his hand: all three. Look at a man and tap the button when you are sure.' }, at: null,
+      { text: 'Pick out the courier', sub: { keys: 'Straw hat, long trousers and a square case: all three. Look at a man and press E.', pad: 'Straw hat, long trousers and a square case: all three. Look at a man and press Y.', touch: 'Straw hat, long trousers and a square case: all three. Look at a man and tap the button.' }, at: null,
         enter: function (m) { if (m.step) return; radio(m, 1.2, 'Radio: Welcome back to dry land. Our courier is on the quay: straw hat, long trousers, square case in his hand.', 6); radio(m, 7.5, 'Radio: Plenty of men have two of those. Only one has all three. The shirt is dark red, if that helps.', 4.5); },
         check: function (m, dt) {
           var tl = m.tl; if (tl.found) return true; thin(tl); pick(m); tl.t0 = (tl.t0 || 0) + dt;
