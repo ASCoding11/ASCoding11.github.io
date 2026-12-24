@@ -54,8 +54,9 @@
     { id: 'flamingo', name: 'Flamingo', cat: 'Open cruiser', tier: 4, rar: 3, price: 800000, rep: 1, body: 'flamingo', top: 8, acc: 7, hand: 6, brake: 7, grip: 7, off: 2, col: '#ff7fb0', forSale: false, barn: 1, skip: ['tint', 'stripe', 'spoiler'], get: 'Bring it back in the old barn' },
     { id: 'firecrest', name: 'Firecrest', cat: 'Grand Prix veteran', tier: 5, rar: 4, price: 3000000, rep: 1, body: 'firecrest', top: 8, acc: 9, hand: 10, brake: 8, grip: 8, off: 2, col: '#e0322a', forSale: false, barn: 1, skip: ['tint', 'stripe', 'spoiler'], get: 'Bring it back in the old barn' },
     { id: 'nightjar', name: 'Nightjar', cat: 'Record breaker', tier: 6, rar: 5, price: 15000000, rep: 1, body: 'nightjar', top: 10, acc: 9, hand: 8, brake: 9, grip: 9, off: 1, col: '#3a3f8f', forSale: false, barn: 1, skip: ['stripe', 'spoiler'], get: 'Bring it back in the old barn' },
-    // The Founder's Car: only while the `car` perk is on (core.setPerks); never sold, never counted in the book.
-    { id: 'founder', name: 'Founder 01', cat: 'Founder edition', tier: 6, rar: 6, price: 0, rep: 1, body: 'founder', top: 9, acc: 10, hand: 9, brake: 9, grip: 9, off: 4, col: '#ffc828', forSale: false, perk: true, get: 'Founder perk' }
+    // The Founder's Car: a look out of the shop's drops, or the old `car` pass (core.hasFounder); not counted in the book, and it
+    // drives like the best of your own cars, whatever stands here (core.driveStats).
+    { id: 'founder', name: 'Founder 01', cat: 'Founder edition', tier: 6, rar: 6, price: 0, rep: 1, body: 'founder', top: 9, acc: 10, hand: 9, brake: 9, grip: 9, off: 4, col: '#ffc828', forSale: false, perk: true, get: 'Drives like the best car you own' }
   ];
 
   // Every different car you own after the Kettle: this much on everything the business earns, for good (core.carMult), new companies too.

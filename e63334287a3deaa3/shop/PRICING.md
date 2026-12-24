@@ -212,7 +212,6 @@ Every pass and product is priced in Robux, like a Roblox tycoon, and turned into
 | Golden Axe | 249 R$ | **$1.86** | 13 emeralds | $3.11 |
 | Express Lift | 149 R$ | **$1.12** | 8 emeralds | $3.11 |
 | VIP (Idle Garage Tycoon) | 199 R$ | **$1.49** | 11 emeralds | $4.68 |
-| Founder's Car (Idle Garage Tycoon) | 499 R$ | **$3.74** | 26 emeralds | $6.23 |
 | Mega Profits (another 2x) | 799 R$ | **$5.98** | 42 emeralds | $9.97 |
 | Extra Hands I (a free extra of every helper you have) | 99 R$ | **$0.74** | 89 mangos | $1.24 |
 | Extra Hands II | 149 R$ | **$1.12** | 8 emeralds | $1.86 |
@@ -248,7 +247,6 @@ Measured again on the version with the prices above (#1145): the foreman's own p
 | Express Lift | $1.12 | 3 min, day 9.0 | | |
 | Golden Axe | $1.86 | | | 8 min, day 6.1 |
 | VIP | $1.49 | | 4 min, day 9.1 | |
-| Founder's Car | $3.74 | | 0 (a car to drive) | |
 | Extra Hands I | $0.74 | 4 min, day 8.3 | 9 min, day 8.6 | 6 min, day 6.1 |
 | Extra Hands I to III | $3.35 | 15 min, day 7.8 | 21 min, day 6.3 | 17 min, day 5.0 |
 | Every pass | | day 4.4 | day 3.3 | day 2.1 |
@@ -270,13 +268,12 @@ Measured again on the version with the prices above (#1145): the foreman's own p
 | Golden Axe | | | 4.1 |
 | Idle Pro | **2.0** | 3.9 | 7.4 |
 | VIP | | **2.7** | |
-| Founder's Car | | **0** | |
 
 What is a poor deal for the player, for the owners to decide (no price was changed):
 
 - **Idle Pro in the Mine**: $2.99 saves no more than Auto-Run at $2.24 or Faster Crews at $1.49. In the Woodshop the same price is the best of the bigger passes.
 - **VIP in the Garage**: at the price of Turbo Crew it saves less than half as much, 4 minutes against 10.
-- **Founder's Car**: $3.74, more than 2x Profits, and it earns nothing. Its text says so ("a car of your own to drive"); it is only for the look.
+- **Founder's Car**: it cost $3.74 and earned nothing. Since 24 December 2026 it is not sold: the car is a Legendary look in the Garage's drops.
 - **Auto-Collect in the Garage** saves less than Turbo Crew and costs $0.75 more. What it is also for, never having to walk to the register, is only partly in these minutes: the scripted player spends about 4 seconds on that every 25.
 
 Idle Pro depends on long breaks: for somebody who is back within 3 hours it only doubles the money earned while away. Not measured: passes bought later than day 1, players who never start over, and real children.

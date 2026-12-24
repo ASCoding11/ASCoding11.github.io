@@ -301,6 +301,9 @@ async function shopTests() {
     const w = ctx.window = Object.create(ctx, { localStorage: { get() { throw new Error('denied'); } } });   // what a browser with site data blocked does
     vm.runInContext(src, vm.createContext(ctx)); ok(typeof w.TycoonShop.perksNow === 'function' && w.TycoonShop.perksNow('heartwood').x2 === false, 'blocked storage: the shop still loads');
     const none = page(wallet().answer, { v: 1 }, null); ok(typeof none.win.TycoonShop.attach === 'function' && none.win.TycoonShop.perksNow('motherlode').auto === false, 'so does a browser with no storage at all');
+    ok(!C.PASSES.gearhead.some(p => p.id === 'car'), 'the Founder\u2019s Car is not sold: a look comes only out of the drops');
+    ok(page(wallet().answer, 0, { getItem: () => JSON.stringify({ owned: ['ty:gearhead:car'] }), setItem() {}, removeItem() {} }, 'gearhead').win.TycoonShop.perksNow('gearhead').car === true && w.TycoonShop.perksNow('gearhead').car === false, 'who has the old pass keeps the car');
+    ok(!/exclusive|Never sold/i.test(src) && /l: Founder Car /.test(require('fs').readFileSync(require('path').join(__dirname, 'shop/catalog/gearhead.js'), 'utf8')), 'a Legendary in the catalogue, and nothing calls itself exclusive');
     ok(!C.PASSES.motherlode.some(p => /hauler|warehouse|surface store|shaft bin/.test(p.desc)) && /coffee/.test(C.PASSES.motherlode.find(p => p.id === 'auto').desc), 'the Mine\u2019s passes use its own words, and Auto-Run says nobody stops for coffee');
   }
   {   // the part each pass adds to every sale: its text says the same number as the game uses, in both languages

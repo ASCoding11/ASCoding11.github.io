@@ -39,7 +39,7 @@
   function buyers(c) {
     var n = 0; c.S.stock.slice(0, c.displays()).forEach(function (x) { if (CAR[x.id].tier <= c.tierCap()) n += 60 / (c.buyerWait(x.id) + 10); }); return n;
   }
-  function owned(c) { var o = {}; c.allCars().forEach(function (x) { o[x.id] = 1; }); return Object.keys(o).length; }
+  function owned(c) { var o = {}; c.S.cars.forEach(function (x) { o[x.id] = 1; }); return Object.keys(o).length; }
   function pace(c) { return Math.max.apply(null, c.allCars().map(function (x) { return c.driveStats(x.uid).top; })) * 0.75 * CRUISE; }   // metres a second round town in your fastest car
   // the time to beat: your own best with a tenth to spare, or Bronze for a first go
   function target(id) {

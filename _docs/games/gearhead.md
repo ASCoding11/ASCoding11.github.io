@@ -188,7 +188,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     company once), the six of the old barn, eight late ones that come with the last buildings (Duchess with the
     tower, Longfellow the limousine with the estate, Barnacle the boat car, Thunderfoot the monster truck, Firebrand
     the hot rod, Comet the rocket car, Slipstream the racing car and the Golden Kettle; `late: true`: never a
-    customer's, never a prize, never a wreck), and Founder 01 (perk only). Names and shapes are invented; there are
+    customer's, never a prize, never a wreck), and the Founder 01 (a look, see the shop). Names and shapes are invented; there are
     no real brands.
 - **The rush.**
   - **Combo** (`D.COMBO`): each car you finish yourself within 9 s of the last adds x0.1 to its pay, up to x2.0. A

@@ -563,9 +563,12 @@ test('perks: the Founder\'s Car is in the collection only while on, and never se
   const f = c.allCars().find(x => x.id === 'founder'); assert.ok(f);
   assert.strictEqual(c.listForSale(f.uid).ok, false);
   c.S.cash = 1e9; assert.strictEqual(c.customize(f.uid, 'paint', 2).ok, false);
-  assert.ok(c.driveStats(f.uid).top > c.driveStats(1).top);
   const s = JSON.parse(JSON.stringify(c.S)); assert.ok(!s.cars.some(x => x.id === 'founder'), 'never saved');
   c.setPerks({}); assert.ok(!c.allCars().some(x => x.id === 'founder'));
+  // since 24 December 2026 it is a look out of the drops: the same car, and no better than what you have
+  const best = c.driveStats(c.S.cars[0].uid), sale = c.saleMult(), n = c.distinctOwned(); c.lookCar(true); assert.ok(c.allCars().some(x => x.id === 'founder')); assert.deepStrictEqual(c.driveStats(9), best, 'it drives like the best of your own');
+  assert.strictEqual(c.saleMult(), sale); assert.strictEqual(c.distinctOwned(), n); assert.ok(!c.customize(9, 'paint', 2).ok);
+  c.S.cars.push({ uid: 77, id: 'aurora', c: Object.assign({}, c.S.cars[0].c), gal: false }); assert.deepStrictEqual(c.driveStats(9), c.driveStats(77)); c.lookCar(false); assert.ok(!c.hasFounder());
 });
 test('boosts: same id extends, real-time expiry, offline counts down', () => {
   const c = mk();

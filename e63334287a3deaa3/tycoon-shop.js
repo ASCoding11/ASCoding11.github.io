@@ -87,12 +87,11 @@
       { id: 'auto', name: 'Auto-Collect', rbx: 299, ico: 'auto', desc: 'Pay goes straight into your cash, with no register to empty, and every job, sale and building pays 40% more.' },
       { id: 'speed', name: 'Turbo Crew', rbx: 199, ico: 'speed', desc: 'Your whole crew and the parts works run 50% faster, nobody slacks off as often, and every job, sale and building pays 40% more.' },
       { id: 'vip', name: 'VIP', rbx: 199, ico: 'crown', desc: 'VIP customers with bigger jobs start to visit, you get a gold VIP tag, and every job, sale and building pays 20% more.' },
-      { id: 'offline', name: 'Idle Pro', rbx: 399, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
-      { id: 'car', name: 'Founder’s Car', rbx: 499, ico: 'car', desc: 'An exclusive black-and-gold car of your own to drive. Never sold.' }
+      { id: 'offline', name: 'Idle Pro', rbx: 399, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' }
     ]
   };
   // The same products in every game. cash: minutes of the player's current income; boost: [multiplier, seconds].
-  // Sold in every game, after its own six. Extra Hands are cheap, so players top up their crew a little at a time.
+  // Sold in every game, after its own five or six. Extra Hands are cheap, so players top up their crew a little at a time.
   // Their text says which helpers, because it differs by game (crewDesc below; the code: core.js extraOf in heartwood,
   // extraHands in motherlode, freeHands in gearhead).
   // need: the pass to own first. Each step up gives exactly what the cheaper one below it gives, so sold on its own it would
@@ -210,9 +209,12 @@
 
   // The passes this browser last saw on the account (localStorage), as core.setPerks() wants them. all: every pass (a
   // captain: allPasses(), so a captain's offline earnings count them too).
+  // GONE: passes that are no longer sold; who has one keeps it. The Garage's Founder's Car is a look out of the drops since
+  // 24 December 2026 (shop/catalog/gearhead.js).
+  var GONE = { gearhead: [{ id: 'car' }] };
   function perksFrom(owned, game, all) {
     var out = {};
-    (PASSES[game] || []).forEach(function (p) { out[p.id] = !!all || owned.indexOf('ty:' + game + ':' + p.id) >= 0; });
+    (PASSES[game] || []).concat(GONE[game] || []).forEach(function (p) { out[p.id] = !!all || owned.indexOf('ty:' + game + ':' + p.id) >= 0; });
     return out;
   }
   api.perksNow = function (game) { var c = lsGet(); return perksFrom(Array.isArray(c.owned) ? c.owned : [], game, allPasses(game)); };
@@ -712,7 +714,7 @@
     'Prices are in emeralds (7 for $0.99). Tap a price, then tap again to confirm.': 'Los precios están en esmeraldas (7 por US$0,99). Toca un precio y vuelve a tocarlo para confirmar.',
     '2x Profits': 'Ganancias x2', 'Auto-Collect': 'Recogida automática', 'Auto-Run': 'Marcha automática', 'Faster Crews': 'Equipos más rápidos', 'Turbo Crew': 'Equipo turbo',
     'Bigger Yards': 'Patios más grandes', 'Deep Bins': 'Tolvas profundas', 'Idle Pro': 'Inactivo pro', 'Golden Axe': 'Hacha dorada', 'Express Lift': 'Ascensor exprés',
-    'VIP': 'VIP', 'Founder’s Car': 'Auto del fundador', 'Cash Crate': 'Caja de dinero', 'Cash Truck': 'Camión de dinero', 'Cash Vault': 'Bóveda de dinero',
+    'VIP': 'VIP', 'Cash Crate': 'Caja de dinero', 'Cash Truck': 'Camión de dinero', 'Cash Vault': 'Bóveda de dinero',
     '2x Boost: 30 minutes': 'Potenciador x2: 30 minutos', '2x Boost: 2 hours': 'Potenciador x2: 2 horas',
     'Every sale pays double, for good.': 'Cada venta paga el doble, para siempre.', 'Every ore sale pays double, for good.': 'Cada venta de mineral paga el doble, para siempre.',
     'Every job and every sale pays double, for good.': 'Cada trabajo y cada venta pagan el doble, para siempre.',
@@ -726,7 +728,6 @@
     'You and your lumberjacks chop twice as hard, and every 4th tree falls golden: its logs sell for double.': 'Tú y tus leñadores talan el doble de fuerte, y uno de cada 4 árboles cae dorado: sus troncos se venden al doble.',
     'The lift carries twice as much, in a gold-trimmed cage, and every sale pays 20% more.': 'El ascensor lleva el doble, en una jaula con detalles dorados, y cada venta paga un 20% más.',
     'VIP customers with bigger jobs start to visit, you get a gold VIP tag, and every job, sale and building pays 20% more.': 'Empiezan a venir clientes VIP con trabajos más grandes, recibes una placa VIP dorada y cada trabajo, venta y edificio paga un 20% más.',
-    'An exclusive black-and-gold car of your own to drive. Never sold.': 'Un auto exclusivo negro y dorado para manejar. Nunca se vende.',
     '15 minutes of your income, now.': '15 minutos de tus ingresos, ya.', 'An hour of your income, now.': 'Una hora de tus ingresos, ya.',
     'Four hours of your income, now. The best value.': 'Cuatro horas de tus ingresos, ya. El mejor precio.',
     'Every sale pays double for {t}.': 'Cada venta paga el doble por {t}.', 'Every job and every sale pays double for {t}.': 'Cada trabajo y cada venta pagan el doble por {t}.',

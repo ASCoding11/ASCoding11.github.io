@@ -34,7 +34,7 @@
     'Family sedan': 'Sedán familiar', 'Sport hatch': 'Hatchback deportivo', 'Small SUV': 'SUV chico', 'Sports coupe': 'Cupé deportivo',
     'Muscle car': 'Muscle car', 'Off-roader': 'Todoterreno', 'Executive sedan': 'Sedán ejecutivo', 'Grand tourer': 'Gran turismo',
     'Convertible': 'Descapotable', 'Supercar': 'Superdeportivo', 'Hypercar': 'Hiperdeportivo', 'Experimental': 'Experimental',
-    'Founder edition': 'Edición fundador', 'Founder perk': 'Beneficio de fundador',
+    'Founder edition': 'Edición fundador', 'Drives like the best car you own': 'Corre como el mejor auto que tienes',
     'Gold on the Town Sprint': 'Oro en el Sprint del pueblo', 'Gold on the Ridge Circuit': 'Oro en el Circuito Ridge',
     'Own 12 different cars and found a company once': 'Ten 12 autos distintos y funda una empresa una vez',
 

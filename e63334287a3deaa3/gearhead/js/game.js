@@ -81,7 +81,21 @@
     if (pet) { M.drop(pet); pet = null; }
     if (w.pet) { pet = M.pet(w.pet); petP.x = P.x - 1.1; petP.z = P.z + 0.7; petP.yaw = P.yaw; scene.add(pet); }
     if (world.setTheme(w.theme || null)) world.sync(core);
+    founderLook(!!w.car);
   }
+  // The Founder's Car as a look: put on or tried out it comes and stands beside you; put away, the car from before is back. At the
+  // start of a visit (the first call) it only comes if it was the car you left in.
+  var lookN = 0, carOn = false, carWas = 0;
+  function founderLook(on) {
+    var first = !lookN++; if (on === carOn) return;   // (another look was changed)
+    carOn = on; core.lookCar(on); dirtyPanel = true;
+    if (on && (!first || lastUid === 9)) {
+      if (P.mode === 'drive') exitCar();
+      if (CARX.uid !== 9) carWas = CARX.uid;
+      var st = carStats(9), at = first ? CARX.s : world.carSpot(P.x, P.z, st.len, st.wid, life.carCircles()) || L.HOMECAR; spawnCar(9, at.x, at.z, at.yaw);
+    } else noFounder();
+  }
+  function noFounder() { if (!core.findCar(CARX.uid)) { if (P.mode === 'drive') exitCar(); var s = CARX.s; spawnCar(core.findCar(carWas) ? carWas : S.cars[0].uid, s.x, s.z, s.yaw); } }
   // it trots after you, a step behind and to one side, sits when you stop, and waits out of sight while you drive
   function stepPet(dt, t) {
     if (!pet) return;
@@ -135,7 +149,7 @@
   };
   function applyPerks() {
     vip.visible = plate.visible = !!core.perks.vip;
-    if (CARX && !core.findCar(CARX.uid)) spawnCar(S.cars[0].uid, L.HOMECAR.x, L.HOMECAR.z, L.HOMECAR.yaw);
+    if (CARX) noFounder();
     dirtyPanel = true;
   }
   document.dispatchEvent(new CustomEvent('tycoon:ready', { detail: { game: 'gearhead', core: core } }));
@@ -1130,7 +1144,7 @@
   }
   function renderCars() {
     var owned = {}; core.allCars().forEach(function (c) { (owned[c.id] = owned[c.id] || []).push(c); });
-    var list = D.CARS.filter(function (c) { return !c.perk || core.perks.car; });
+    var list = D.CARS.filter(function (c) { return !c.perk || core.hasFounder(); });
     var h = '<div class="sec"><h3>' + tr('Collection book') + ' <small>' + tr('{n} of {m} owned', { n: core.distinctOwned(), m: D.CARS.filter(function (c) { return !c.perk; }).length }) + '</small></h3>';
     h += '<p class="note">' + tr('Your cars are yours to drive and keep; they are not shop stock. Pick one to drive and it comes to you.') + '</p>';
     // what the collection is for, and the next car for it
@@ -1144,7 +1158,7 @@
       var seen = S.seen[c.id] || mine.length || (sale && !lock), R = D.RARITY[c.rar];
       h += '<div class="cc' + (seen ? '' : ' unk') + '">' + (mine.length ? '<span class="own">x' + mine.length + '</span>' : '');
       h += '<div class="rar" style="color:' + R.col + '">' + tr(R.name) + '</div><div class="nm">' + (seen ? esc(c.name) : '???') + '</div><div class="ds">' + tr(c.cat) + '</div>';
-      h += '<div class="sw" style="background:linear-gradient(180deg,#f3f5f9,#e3e8ef)">' + silhouette(c.id, seen ? c.col : '#9aa3ad') + '</div>' + statBars(c.id);
+      h += '<div class="sw" style="background:linear-gradient(180deg,#f3f5f9,#e3e8ef)">' + silhouette(c.id, seen ? c.col : '#9aa3ad') + '</div>' + (c.perk ? '' : statBars(c.id));
       h += '<div class="ds">' + [price && (!sale || lock && !wait) && !one ? money(price) : '', c.get ? tr(c.get) : '', sale && !mine.length ? tr('+{p}% on everything', { p: per }) : ''].filter(Boolean).join(' · ') + '</div>';   // (the Buy button has the price on it)
       mine.forEach(function (m) {
         h += '<div class="acts" style="justify-content:flex-start">' + btn(CARX && CARX.uid === m.uid ? tr('Driving') : tr('Drive'), 'drive', m.uid, null, 'green', CARX && CARX.uid === m.uid);

@@ -706,9 +706,13 @@
     // ---------- customization and driving stats
     core.allCars = function () {
       var out = S.cars.slice();
-      if (core.perks.car) out.push(core.founderCar);
+      if (core.hasFounder()) out.push(core.founderCar);
       return out;
     };
+    // The Founder's Car: a look out of the shop's drops (looks.js), or the old pass. Only a look: see driveStats.
+    var carLook = false;
+    core.lookCar = function (on) { carLook = !!on; };
+    core.hasFounder = function () { return carLook || !!core.perks.car; };
     // the collector gallery shows up to gallerySpots() cars from the collection (visitors pay to see them)
     core.setGallery = function (uid, on) {
       var c = S.cars.filter(function (x) { return x.uid === uid; })[0];
@@ -736,7 +740,9 @@
       return { ok: true };
     };
     core.driveStats = function (uid) {
-      var c = core.findCar(uid) || S.cars[0], m = CAR[c.id], cc = c.c || LOOKS;
+      var c = core.findCar(uid) || S.cars[0], pow = function (x) { var m = CAR[x.id]; return m.top * (1 + 0.08 * x.c.engine) + m.acc * 0.5 + m.hand * 0.5; };
+      if (c.perk) c = S.cars.reduce(function (a, b) { return pow(b) > pow(a) ? b : a; });   // the Founder's Car drives like the best of your own
+      var m = CAR[c.id], cc = c.c || LOOKS;
       return {
         top: (14 + m.top * 6.2) * (1 + 0.08 * cc.engine),     // m/s
         acc: (3.2 + m.acc * 1.25) * (1 + 0.12 * cc.engine),   // m/s²
