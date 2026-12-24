@@ -793,5 +793,12 @@
 {"area": "lowereast", "name": "The bank tower at 72 Second Avenue", "at": [1422, 2.5, 3240, 45, 26]},
 {"area": "lowereast", "name": "First Avenue at 9th Street, the sky-blue corner", "at": [1650, 2.5, 2856, 300, 14]},
 {"area": "lowereast", "name": "Avenue A at 13th Street, red with cream bands", "at": [1862, 2.5, 2545, 310, 20]},
+{"area": "villages", "name": "tavern Hudson and West 11th", "at": [-303, 1.7, 2985, 240, 10]},
+{"area": "villages", "name": "111 Perry at Hudson", "at": [-289, 1.7, 3062, 295, 18]},
+{"area": "villages", "name": "Washington Sq E and W 4th", "at": [704, 1.7, 3208, 60, 14]},
+{"area": "villages", "name": "old Yiddish theatre, Second Avenue and 12th", "at": [1430, 1.7, 2612, 235, 12]},
+{"area": "villages", "name": "1 Minetta on Sixth Avenue", "at": [290, 1.7, 3428, 55, 18]},
+{"area": "villages", "name": "power station Greenwich St", "at": [-292, 1.7, 3296, 85, 24]},
+{"area": "villages", "name": "656 Broadway from Bond St", "at": [975, 1.7, 3380, 215, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

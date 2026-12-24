@@ -206,6 +206,7 @@
       city/landmarks/villagesown
       city/landmarks/villagesphoto
       city/landmarks/villagesbway
+      city/landmarks/villagesspot
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
       city/landmarks/villagebig
