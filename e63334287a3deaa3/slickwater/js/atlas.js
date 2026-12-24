@@ -101,9 +101,22 @@
     ['ps51', 'k', -938, 51, 3, 'P.S. 51', 'A school. Drive slowly.', 'P.S. 51', 'Una escuela. Conduce despacio.'],
     ['ps111', 'k', -725, -606, 3, 'P.S. 111', 'A school. Drive slowly.', 'P.S. 111', 'Una escuela. Conduce despacio.']
   ];
+  var ROOMS = [
+    ['tailor', 's', 'Seams Likely, tailor and barber', 'Change your clothes at the mirror, and your face in the chair.', 'Seams Likely, sastre y barbero', 'Cambia de ropa ante el espejo y de cara en el sillón.'],
+    ['hardware', 's', 'Nuts & Volts, hardware', 'A hammer, a pry bar, and no questions about either.', 'Nuts & Volts, ferretería', 'Un martillo, una palanca y ninguna pregunta.'],
+    ['bodyshop', 's', 'Bent Out of Shape, body shop', 'Drive in with one car, drive out with another color.', 'Bent Out of Shape, chapa y pintura', 'Entras con un auto y sales con otro color.'],
+    ['deli', 'f', 'Cherry Street Deli', 'Two doors, one counter and everything you forgot to buy.', 'Deli de Cherry Street', 'Dos puertas, un mostrador y todo lo que olvidaste comprar.']
+  ];
+  // what the map can be asked to show alone (the buttons over it, js/map.js): name, sign, which places
+  A.SHOW = [
+    ['Food', 'food', /^(shop\.(slice|grocer|cafe|bakery|tavern)\d+|diner|noodle|room\.deli)$/], ['Clothes', 'clothes', /^room\.tailor$/], ['Barber', 'barber', /^(shop\.barber\d+|room\.tailor)$/],
+    ['First aid', 'care', /^shop\.pharmacy\d+$/], ['Shops', 'shop', /^(shop\.(books|vinyl|buttons|laundry)\d+|room\.(hardware|bodyshop))$/], ['Gardens', 'tree', /^(green\d+|elizabethGarden|conservatoryGarden|littleGarden)$/]
+  ];
+  A.only = null;   // the one of them that is on
+  A.shown = function (x, z) { var o = A.only; return o ? A.places.filter(function (q) { return o[2].test(q.key) && A.reach(q.x, q.z); }).sort(function (a, b) { return Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z); }) : []; };
   var job = null, hc = null;
   A.load = function () {
-    return job || (job = Promise.all([fetch('assets/map/map.json?v=4').then(function (r) { return r.json(); }), fetch('assets/map/more.json?v=9').then(function (r) { return r.json(); }).catch(function () { return null; })]).then(function (both) {
+    return job || (job = Promise.all([fetch('assets/map/map.json?v=4').then(function (r) { return r.json(); }), fetch('assets/map/more.json?v=10').then(function (r) { return r.json(); }).catch(function () { return null; })]).then(function (both) {
       var d = both[0], e = both[1], who = function (y, a, s) { return [y, e.arch[a], e.style[s]]; };
       D = d; var pr = document.createElement('canvas').getContext('2d'), own; hc = pr; D.man = shape([[d.man]]); own = d.land.filter(function (q) { return pr.isPointInPath(shape([q]), 0, 0); });
       D.across = shape(d.land); D.land = shape(own); D.lake = shape(d.lake); D.pier = shape(d.pier); D.green = shape(d.green); D.sport = shape(d.sport); D.parks.forEach(function (p) { p.p = shape(p.r); p.r = null; });
@@ -112,6 +125,9 @@
       if (e) e.places.forEach(function (q) { if (!have[q[0]]) A.places.push({ key: q[0], sort: q[1], en: [q[2], q[7]], es: [q[3] || q[2], q[8]], x: q[4], z: q[5], tier: q[6], by: who(q[9], q[10], q[11]), at: q[12] }); });
       if (e && e.at) A.places.forEach(function (q) { if (e.at[q.key]) q.at = e.at[q.key]; });   // (addresses.txt: the number everybody knows)
       OURS.forEach(function (q) { if (!A.places.some(function (o) { return Math.hypot(o.x - q[2], o.z - q[3]) < 14 && o.sort === q[1]; })) A.places.push({ key: q[0], sort: q[1], x: q[2], z: q[3], tier: q[4], en: [q[5], q[6]], es: [q[7], q[8]] }); });
+      // the community gardens (js/city/landmarks/villagesgreensdata.js), and the rooms with a trade of their own
+      ((RP.Villages || {}).GREENS || []).forEach(function (g, n) { var nm = g[0].replace(/^Toyota Childrens/, 'Children\u2019s').replace(/'/g, '\u2019'), x = g[3] - Math.sin(g[5]) * 4, z = g[4] - Math.cos(g[5]) * 4; D.parks.forEach(function (q) { if (q.n && /garden|jard|green|plaza|sol |slope|outside|community|sembrar|kenkeleba|parque|people|caribe|alley|versailles|amigos|flores/i.test(q.n) && Math.hypot(q.x - g[3], q.z - g[4]) < 40) q.n = ''; }); A.places.push({ key: 'green' + n, sort: 'p', x: Math.round(x), z: Math.round(z), tier: 3, en: [nm, 'Planted by the neighbors on an empty lot. The gate is open.'], es: [nm, 'Lo plantaron los vecinos en un lote vacío. La reja está abierta.'] }); });
+      ROOMS.forEach(function (q) { var r = RP.Rooms && RP.Rooms.all[q[0]]; if (r && r.x != null) A.places.push({ key: 'room.' + q[0], sort: q[1], x: Math.round(r.x), z: Math.round(r.z), tier: 2, en: [q[2], q[3]], es: [q[4], q[5]] }); });
       for (var id in RP.PLACES) if (!have[id]) A.add({ key: id, sort: 'x', name: RP.PLACES[id].name, x: RP.PLACES[id].x, z: RP.PLACES[id].z, tier: 1 });
       if (RP.Boats) (RP.Boats.AT || []).forEach(function (b, i) { if (A.beyond(b[0], b[1])) return; A.add({ key: 'boat' + i, sort: 'z', name: 'Speedboat', line: 'Tied up with a knot anybody could undo.', x: b[0], z: b[1], tier: 1 }); });
       if (RP.Helis) (RP.Helis.AT || []).forEach(function (b, i) { if (A.beyond(b[0], b[1])) return; A.add({ key: 'heli' + i, sort: 'v', name: 'Helicopter', line: 'On its pad, with the doors unlocked. They trust the fence.', x: b[0], z: b[1], tier: 1 }); });
@@ -246,7 +262,7 @@
   // ---- the ways off the island are shut
   var shut = [];
   function bridges() {
-    var had = {}; R.decks.forEach(function (d) { var n = nice(d.name), e = R.E[d.e]; if (!/Bridge/.test(n) || had[n]) return; var P = e.P, m = P.length, f = P[0] < P[m - 2], x = f ? P[0] : P[m - 2], z = f ? P[1] : P[m - 1]; if (x > 2600) return; had[n] = 1; (R.cuts || []).forEach(function (q) { if (nice(q.name) === n) { x = q.x; z = q.z; } }); shut.push({ key: 'shut' + n, sort: 'y', en: [n, 'Shut for now. Nobody drives off the island.'], x: x, z: z }); });
+    var had = {}; R.decks.forEach(function (d) { var n = nice(d.name), e = R.E[d.e]; if (!/Bridge/.test(n) || had[n]) return; var P = e.P, m = P.length, f = P[0] < P[m - 2], x = f ? P[0] : P[m - 2], z = f ? P[1] : P[m - 1]; if (x > 2600) return; had[n] = 1; (R.cuts || []).forEach(function (q) { if (nice(q.name) === n) { x = q.x; z = q.z; } }); shut.push({ key: 'shut' + n, sort: 'y', en: [n, 'Closed halfway across. Go up for the view, then turn around.'], x: x, z: z }); });
     D.names.forEach(function (q) { if (q[0] === 'x') shut.push({ key: 'shut' + q[1], sort: 'y', name: q[1], en: [q[1], 'Shut for now. Nobody drives off the island.'], x: q[3], z: q[4] }); });
   }
 
@@ -278,6 +294,7 @@
     c.textAlign = 'center';
     // what is picked goes first: it always has its name
     if (on && !on.mark && !on.street && on.name) sign(on, true);
+    var alone = A.only; if (alone) A.shown((v.x0 + v.x1) / 2, (v.z0 + v.z1) / 2).forEach(function (q) { sign(q, s > 0.4, alone[1]); });
     // the island in quarters
     area('q', function (q, n, x, y) {
       var l = q[5], a = l === 1 ? s < 0.3 : l === 2 ? s > 0.14 && s < 0.85 : s > 0.34 && s < 1.5; if (!a || out(x, y, 80)) return; var z = (l === 1 ? s < 0.1 ? 12.5 : 16 : l === 2 ? 15 : 13) * U, m; c.font = '600 ' + z + 'px Jost, sans-serif'; m = c.measureText(n).width; if (!free([x - m / 2 - 4, y - z * 0.6, x + m / 2 + 4, y + z * 0.6])) return;
@@ -288,14 +305,14 @@
     c.font = '500 ' + 12.5 * U + 'px ' + HK; area('k', function (q, n, x, y) { if (s < 0.34 || out(x, y, 60)) return; var m = c.measureText(n).width; if (free([x - m / 2 - 3, y - 8, x + m / 2 + 3, y + 8])) { text(c, n, x, y, '#d8cdb8', 3); A.signs.push({ x: x, y: y, r: 0, o: { key: 'k' + q[1], sort: 'p', name: n, line: '', x: q[3], z: q[4] } }); } });
     shut.forEach(function (q) { if (s > 0.1) sign(q, s > 0.32); });
     var P = A.places, i, big = 0;
-    for (i = 0; i < P.length && P[i].tier === 0; i++) if (s > 0.2 || s > 0.085 && FAR.indexOf(P[i].key) >= 0) sign(P[i], s > 0.26);
+    for (i = 0; i < P.length && P[i].tier === 0; i++) if (!alone && s > 0.2 || !alone && s > 0.085 && FAR.indexOf(P[i].key) >= 0) sign(P[i], s > 0.26);
     area('s', function (q, n, x, y) { if (s < (q[5] === 1 ? 0.2 : q[5] === 2 ? 0.45 : 0.9) || out(x, y, 60)) return; c.textAlign = 'center'; c.font = '600 ' + 13 * U + 'px ' + HK; var m = c.measureText(n).width; if (free([x - m / 2 - 3, y - 9 * U, x + m / 2 + 3, y + 9 * U])) { had[n] = 1; text(c, n, x, y, '#cfe3c4'); A.signs.push({ x: x, y: y, r: 0, o: { key: 's' + q[1], sort: 'p', name: n, line: '', x: q[3], z: q[4] } }); } });
     streets(v, free, true);
     c.font = '600 ' + 12.5 * U + 'px ' + HK; D.parks.forEach(function (q) { var d = Math.sqrt(q.a) * s; if (!q.n || d < 46 || had[q.n] || had[q.n.replace(/ Park$/, '')]) return; var x = X(q.x), y = Y(q.z); if (out(x, y, 80)) return; c.textAlign = 'center'; c.font = '600 ' + 12.5 * U + 'px ' + HK; var m = c.measureText(q.n).width; if (m > (q.b[2] - q.b[0]) * s + 50 || !free([x - m / 2, y - 8, x + m / 2, y + 8])) return; text(c, q.n, x, y, '#a9d3a4', 3); A.signs.push({ x: x, y: y, r: 0, o: { key: 'p' + q.n + q.x, sort: 'p', name: q.n, line: '', x: q.x, z: q.z } }); });
     if (s > 0.24) D.stops.forEach(stop);
-    for (; i < P.length && P[i].tier === 1; i++) if (s > 0.7) sign(P[i], true);
+    for (; i < P.length && P[i].tier === 1; i++) if (!alone && s > 0.7) sign(P[i], true);
     streets(v, free, false);
-    for (; i < P.length; i++) if (s > (P[i].tier < 3 ? 1.25 : 2)) sign(P[i], true);
+    for (; i < P.length; i++) if (!alone && s > (P[i].tier < 3 ? 1.25 : 2)) sign(P[i], true);
     // which way the one-way streets go
     if (s > 1.3) { c.fillStyle = 'rgba(16,23,30,.85)'; var z = 5.2 * U; for (i = 0; i < arrows.length; i += 3) { var x = X(arrows[i]), y = Y(arrows[i + 1]); if (out(x, y, 0) || !free([x - 7, y - 7, x + 7, y + 7])) continue; c.save(); c.translate(x, y); c.rotate(Math.PI - arrows[i + 2]); c.beginPath(); c.moveTo(0, -z * 1.35); c.lineTo(z * 0.85, -z * 0.1); c.lineTo(z * 0.26, -z * 0.1); c.lineTo(z * 0.26, z * 1.2); c.lineTo(-z * 0.26, z * 1.2); c.lineTo(-z * 0.26, -z * 0.1); c.lineTo(-z * 0.85, -z * 0.1); c.closePath(); c.fill(); c.restore(); } }
 
@@ -308,14 +325,15 @@
       A.signs.push({ x: x, y: y - z / 2, r: z * 0.55, o: q }); return true;
     }
     // a small round sign with a name beside it (right, else left, else below)
-    function sign(q, named) {
-      if (on && on.key === q.key && q !== on) return; if (q.tier === 0 && RP.Icons.art(q.key) && drawn(q, named)) return; var x = X(q.x), y = Y(q.z), r = (q === on ? 13 : q.tier === 0 ? 9 : 8) * U; if (out(x, y, 20)) return; var n = A.words(q)[0], f = (q === on ? 15 : 13) * U, m = 0, ok = false, side = 0;
+    function sign(q, named, own) {
+      if (on && on.key === q.key && q !== on) return; if (q.tier === 0 && RP.Icons.art(q.key) && drawn(q, named)) return; var x = X(q.x), y = Y(q.z), r = (q === on ? 13 : q.tier === 0 ? 9 : 8) * U; if (out(x, y, 20)) return; var n = A.words(q)[0] + (q.sort === 'y' ? ', ' + RP.t('closed') : ''), f = (q === on ? 15 : 13) * U, m = 0, ok = false, side = 0;
       if (named) {
         c.font = '600 ' + f + 'px ' + HK; m = c.measureText(n).width; var a = f * 0.62, T = [[x - r - 2, y - Math.max(r, a), x + r + m + 9, y + Math.max(r, a)], [x - r - m - 9, y - Math.max(r, a), x + r + 2, y + Math.max(r, a)], [x - m / 2 - 3, y - r, x + m / 2 + 3, y + r + f * 1.25]];
         for (side = 0; side < 3 && !ok; side++) ok = free(T[side]); if (ok) side--; else if (q === on) { ok = true; side = 0; }
       }
-      if (!ok && (q.tier !== 0 && q.tier !== 1 && q.sort !== 'y' || !free([x - r, y - r, x + r, y + r]))) return;
-      var no = q.sort === 'y'; RP.Icons.mark(c, A.icon(q), x, y, r, no ? { back: '#c9433b', ink: '#fff', ring: '#10151b' } : q === on ? { back: '#ffd9ae', ink: '#17202a', ring: '#10151b' } : { back: '#18222c', ink: '#ffd9ae', ring: 'rgba(255,217,174,.55)' });
+      if (!ok && own && !free([x - r, y - r, x + r, y + r])) { c.beginPath(); c.arc(x, y, 3.4 * U, 0, 6.2832); c.fillStyle = '#ffd9ae'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = '#10151b'; c.stroke(); A.signs.push({ x: x, y: y, r: 9, o: q }); return; }
+      if (!ok && !own && (q.tier !== 0 && q.tier !== 1 && q.sort !== 'y' || !free([x - r, y - r, x + r, y + r]))) return;
+      var no = q.sort === 'y'; RP.Icons.mark(c, own || A.icon(q), x, y, r, no ? { back: '#c9433b', ink: '#fff', ring: '#10151b' } : q === on ? { back: '#ffd9ae', ink: '#17202a', ring: '#10151b' } : { back: '#18222c', ink: '#ffd9ae', ring: 'rgba(255,217,174,.55)' });
       if (ok && named) { c.font = '600 ' + f + 'px ' + HK; c.textAlign = side === 0 ? 'left' : side === 1 ? 'right' : 'center'; text(c, n, side === 0 ? x + r + 5 : side === 1 ? x - r - 5 : x, side === 2 ? y + r + f * 0.68 : y + 0.5, no ? '#ffb4ac' : '#ffe3c2'); c.textAlign = 'center'; }
       A.signs.push({ x: x, y: y, r: r + 7, o: q });
     }

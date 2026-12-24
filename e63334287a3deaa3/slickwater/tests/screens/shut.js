@@ -16,14 +16,19 @@ if (!process.env.ONE) {
   await ev(async () => { const o = RP.Sets.get('midtown'); await RP.Game.go(Object.assign({ y: 0.3 }, RP.Sets.spot('midtown', 'front'))); __RP__.sim(20); calm(); __RP__.sim(40); }); await wait(900); const s = await place(); ok('a tunnel says so', /Tunnel|Túnel/.test(s), s); await shot('tunnel');
   ok('nothing under a bridge', await ev(async () => { RP.Here.said = {}; const o = RP.Sets.get('shut0'), q = RP.Sets.place(o, [0, -300, 0]); await RP.Game.go({ x: q.x, y: 0.3, z: q.z, yaw: 0 }); let bad = 0; for (let k = 0; k < 20; k++) { calm(); __RP__.sim(20); if (/closed|cerrado/i.test(RP.Here.on)) bad++; } return !bad; }));
 }
-// ---- a slow computer: forty seconds of play and twenty slow ones, then once and never again; the button in the pause menu
-await ev(async () => { await __RP__.go(662, 1660, 3.6); calm(); sessionStorage.removeItem('slickwater:slow'); RP.Here.said = {}; RP.settings.names = false; window.run = (sec, ms) => { let t = window._t || 1e6; for (let k = 0; k < sec * 1000 / ms; k++) RP.Hints.pace(t += ms); window._t = t; }; RP.Hints.trial = true; });
+if (!process.env.ONE) {   // by boat, up to the line under each bridge
+  for (const i of [0, 1, 2, 3]) { await ev(async i => { const c = RP.Roads.cuts[i], P = RP.G.player; if (P.vehicle) RP.Vehicles.exit(P, true); const n = Math.sin(c.yaw), m = Math.cos(c.yaw), x = c.x - n * 300, z = c.z - m * 300; await RP.Game.go({ x, y: 0.3, z, yaw: c.yaw }); const v = RP.Vehicles.spawn('speedboat', x, z, c.yaw); v.keep = true; RP.Vehicles.enter(P, v); __RP__.sim(30); RP.Here.on = ''; calm(); v.pos.x = c.x - n * 40; v.pos.z = c.z - m * 40; __RP__.sim(30); calm(); __RP__.sim(20); }, i);
+    await wait(700); const s = await place(); ok('by boat at ' + i, /river|río/.test(s), s); if (!i) await shot('boat'); }
+  await ev(() => RP.Vehicles.exit(RP.G.player, true));
+}
+// ---- a slow computer: a minute of it, then once and never again; the button in the pause menu
+await ev(async () => { await __RP__.go(662, 1660, 3.6); calm(); localStorage.removeItem('slickwater:slow'); RP.Here.said = {}; RP.settings.names = false; window.run = (sec, ms) => { let t = window._t || 1e6; for (let k = 0; k < sec * 1000 / ms; k++) RP.Hints.pace(t += ms); window._t = t; }; RP.Hints.trial = true; });
 const q = await ev(() => RP.R.qname), low = q === 'low';
 ok('a quick one is left alone', await ev(() => { run(120, 17); return !RP.Hints.slow; })); ok('a short hiccup too', await ev(() => { run(8, 60); run(20, 17); return !RP.Hints.slow; }));
-ok(low ? 'on Low there is nothing to offer' : 'a slow one is noticed', await ev(low => { if (window.AutoRes) AutoRes.off(); run(40, 80); return RP.Hints.slow === !low; }, low));
+ok(low ? 'on Low there is nothing to offer' : 'a slow one is noticed', await ev(low => { if (window.AutoRes) AutoRes.off(); run(40, 60); if (RP.Hints.slow) return false; run(60, 80); return RP.Hints.slow === !low; }, low));
 if (!low) {
   ok('and told', await ev(() => { for (let k = 0; k < 60; k++) { calm(); RP.Hints.rate = 3; __RP__.sim(20); if (RP.Hints.cur === 'slow') return true; } return false; })); await wait(500); log(await ev(() => document.getElementById('hint').innerText)); await shot('slow');
   ok('once', await ev(() => { let n = 0, on = true; for (let k = 0; k < 120; k++) { calm(); run(1, 80); __RP__.sim(20); const c = RP.Hints.cur === 'slow'; if (c && !on) n++; on = c; } return !n && !on; }));
   await ev(() => RP.Game.pause(true)); await wait(500); ok('the pause menu offers it', await ev(() => { const b = document.getElementById('pSmooth').getBoundingClientRect(), s = document.querySelector('#pause .sheet').getBoundingClientRect(); return b.height > 30 && b.right <= innerWidth; })); await shot('pause');
-  await ev(() => { window._q = ''; RP.R.setQuality = n => { window._q = n; }; document.getElementById('pSmooth').click(); }); ok('and takes the next lower one', await ev(() => window._q) === { high: 'medium', medium: 'low' }[q]);
+  await ev(() => { window._q = ''; RP.R.setQuality = n => { window._q = n; }; document.getElementById('pSmooth').click(); }); ok('and takes Low', await ev(() => window._q) === 'low');
 }
