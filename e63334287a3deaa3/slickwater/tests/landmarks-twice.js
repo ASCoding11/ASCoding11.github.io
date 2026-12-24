@@ -11,7 +11,7 @@ const r = await ev(async () => {
     size[o.id] = set.size; if (far.size) stray.push(o.id + ' (' + o.file + '): ' + [...far].slice(0, 2).join(' '));
     set.forEach(q => { (all[q] = all[q] || []).forEach(p => { const n = p + ' ' + o.id; two[n] = (two[n] || 0) + 1; (two['@' + n] = two['@' + n] || q); }); all[q].push(o.id); });
   });
-  return { stray, two: Object.keys(two).filter(n => n[0] !== '@').map(n => { const [a, b] = n.split(' '); return { a, b, fa: L.by[a].file, fb: L.by[b].file, m2: two[n] * 4, part: two[n] / Math.min(size[a], size[b]), at: two['@' + n] }; }).filter(q => meant.indexOf(q.a + ' ' + q.b) < 0).filter(q => !(q.a === 'cps200' && q.fb === 'midwest10')).filter(q => q.m2 > 90 && (q.part > 0.25 || q.m2 > 300)).sort((a, b) => b.m2 - a.m2) };
+  return { stray, two: Object.keys(two).filter(n => n[0] !== '@').map(n => { const [a, b] = n.split(' '); return { a, b, fa: L.by[a].file, fb: L.by[b].file, m2: two[n] * 4, part: two[n] / Math.min(size[a], size[b]), at: two['@' + n] }; }).filter(q => meant.indexOf(q.a + ' ' + q.b) < 0).filter(q => !(q.a === 'cps200' && q.fb === 'midwest10')).filter(q => RP.Landmarks.by[q.b].half !== (RP.Landmarks.by[q.a].half || q.a)).filter(q => q.m2 > 90 && (q.part > 0.25 || q.m2 > 300)).sort((a, b) => b.m2 - a.m2) };
 });
 r.two.forEach(q => log(`${q.a} (${q.fa}) and ${q.b} (${q.fb}): ${q.m2} m2, ${Math.round(q.part * 100)}% of the smaller, at ${q.at}`));
 r.stray.forEach(q => log('far from home: ' + q));

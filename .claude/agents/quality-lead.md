@@ -12,6 +12,8 @@ Read `CLAUDE.md`, `.claude/skills/agent-team/SKILL.md`, then the project's `BRIE
 - **Manage:** message your testers by ID. Give the finished change to a reviewer who has not worked on it, with the code and the goal but not
   your own opinion.
 - **Check:** see the important tests pass yourself. Look for what nobody tested: phones, a second player, old saved data, slow machines.
+- **Score** each tester and reviewer once they have delivered and you have checked the work (see Scores and cuts in the skill). A reviewer is judged
+  on whether the faults were real and mattered, not on how many.
 - **Faults** go to the build lead with how to make them happen. Don't fix them yourself. When one is fixed, test that part and whatever it
   could have broken.
 - **Report** to the director in ten lines or fewer: ready or not ready, what passed, what failed, what could not be tested.

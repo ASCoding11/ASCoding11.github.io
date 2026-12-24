@@ -6,6 +6,8 @@ Every room of Grand Burglary is written as a Python script, lit here, once, by f
     export ROOMS=/tmp/rooms                          # a work folder outside the repo: downloads, thinned models, fonts
     python tools/rooms/surfs.py                      # surfaces (Poly Haven, and some made here) -> assets/rooms/tex/s_*, surfs.json
     python tools/rooms/props.py $ROOMS [page ...]    # scanned things listed in props.json -> assets/rooms/tex/p_*, $ROOMS/props/*.npz
+    python tools/rooms/sculpt.py $ROOMS [name ...]   # statues made from formulas (no downloads) -> assets/rooms/tex/p_statues0.*, $ROOMS/props/<name>@<stuff>.npz
+                                                     # new things are made in code like these: nothing more is downloaded (owner rule, December 2026, CLAUDE.md)
     python tools/rooms/bake.py garage --quick        # 15 s, blotchy light, for finding out where things stand
     python tools/rooms/bake.py garage                # 40 s on four processors, the real one
 

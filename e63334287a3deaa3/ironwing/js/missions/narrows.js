@@ -75,7 +75,7 @@
           M.done('out'); M.say('Resolute', left('wraith') ? 'You are clear, Whistler. Skarn is dark. Come home.' : 'Skarn is dark and their jets are in the sea. Come home, Whistler.'); M.after(4, () => M.complete());
         }));
       };
-      const there = () => { if (!M.flags.seen) M.flags.unseen = 1; M.done('run'); };      // the way in is over
+      const there = () => { if (!M.flags.seen) M.flags.unseen = 1; M.flags.head = 1; M.done('run'); };      // the way in is over (head: and what the failed screen says about flying into the ground is about the masts now, debrief.js)
       const way = () => { for (let i = 1; i < FJ.length; i++) if (P.pos.z < FJ[i][1] - 250) return pt(i).setY(120); return head.clone().setY(90); };
       M.obj('run', 'Fly up the Narrows below 430 m', { marker: way }); if (M.flags.seen) M.lose('run');
       // (once that order has failed, the fjord is still the way in: its next bend is marked along with the masts)
@@ -87,6 +87,10 @@
       else M.say('Hale', 'There is the mouth of the Narrows, dead ahead. Down on the water, Whistler. I am on your wing.');
       if (cp < 1) M.when(() => P.pos.z > FJ[2][1], () => M.checkpoint(1));
       M.when(() => P.pos.distanceTo(head) < 2600, () => { there(); if (M.flags.unseen) M.say('Hale', 'They never saw us. Masts dead ahead. Take them!'); });
+      // the first pass is over and a mast still stands: most who miss turn straight back into a steep dive, with the ridge behind it. Said as they fly past, before that dive
+      let near = 1e9; M.when(() => { const L = U.byTag('radar').filter(e => e.alive); if (!L.length) return true; const d = Math.min(...L.map(e => e.pos.distanceTo(P.pos))); near = Math.min(near, d); return near < 1500 && d > near + 250; }, () => {
+        const n = left('radar'); if (n) M.say('Hale', n > 1 ? 'Both still standing. Come round wide, two kilometres out, shallow and slow. And pull up early: the ridge behind them is high.' : 'One still standing. Come round wide, two kilometres out, shallow and slow. And pull up early: the ridge behind it is high.');
+      });
       // seen on the way in: their jets come early; the rim guns are already awake
       M.when(() => M.flags.seen && !M.flags.jets, () => { M.flags.jets = 1; M.after(8, () => { M.say('Resolute', 'Whistler, jets scrambling from the anchorage. They know where you are.'); wraiths(M.diff > 1 ? 4 : 3); }); });
       M.when(() => left('radar') === 1, () => M.say('Hale', 'One mast down!'));

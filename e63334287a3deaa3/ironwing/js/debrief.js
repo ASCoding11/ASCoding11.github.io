@@ -76,6 +76,7 @@
       '*': 'When PULL UP flashes, forget the target and pull up. ALT counts from the ground under you, not from the hill ahead.',
       narrows: 'A Whistler turns wide at full speed. Ease the throttle down to about half in the fjord, and look one bend ahead.'
     },
+    ridge: { '*': 'Come round wide for another try, and attack shallow and slow: from two kilometres out, at half throttle. Pull up early, because the ground behind the masts is higher than the masts.' },      // (past the fjord, with a mast still up: narrows.js, flags.head)
     solid: { '*': 'Turn away 300 metres short of whatever you attack. Your rounds and rockets carry on without you.' },
     // ---- the landing
     short: { '*': IW.byTouch('You came in too low. Keep ON SLOPE showing all the way in, or hold L and let auto-land bring you down.', 'You came in too low. Keep ON SLOPE showing all the way in, or hold Land and let auto-land bring you down.') },
@@ -113,6 +114,7 @@
     } else if (P.landingAt && (key === 'sea' || key === 'ground' || key === 'solid')) tip = 'short';
     else if ((key === 'carrier' || key === 'field' || key === 'jets') && !M.flew) tip = 'deck';
     else if (key === 'carrier' && M.flags.torpHit) tip = 'torpedo';
+    else if (key === 'ground' && M.flags.head && !M.flags.blind) tip = 'ridge';
     const L = TIPS[tip]; return { key, say, vars, tip: L[id] || L['*'], why: tip };
   };
 
