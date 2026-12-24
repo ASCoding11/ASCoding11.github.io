@@ -6,12 +6,12 @@
   'use strict';
   RP.East.towers({
     // 42nd to 38th Street
-    es42e50: 'k buff DSD | Lime 8 | crown belt=3,-4', es42e214: 'v #c3b9a4 #56544f | Marb 6 |', esThird655: 'b #b9bdbb #7d8587 | Black 5 |', esPark118: 'v #a9a7a3 #5d6163 | Grey 12 | on=ns:b',
+    es42e50: 'k buff DSD | Lime 8 | crown belt=3,-4', es42e214: 'v #c3b9a4 #56544f | Marb 6 |', esThird655: 'g #8d9899 #c5caca #a9bac0 | Black 5 |', esPark118: 'v #c6c5c0 #33383b | Grey 12 | on=ns:b',
     es42e300: 'b #a7abab #6d7678 | Black 5 | screen', esSecond766: 'p pale N | Lime 5 | fresh screen=3', es41e50: 'k buff SS | Lime 9 | crown=1.2 belt=6 tank',
     esLexington364: 'k sand S | Lime 9 | teeth belt=4,-6 tank', es41e10: 'p lime SS | Arch 9 | crown belt=2,-3 tank', esMadison292: 'p sand S | Arch 10 | crown=1.2 belt=3,-4', esLexington363: 'k buff WW | Black 6 | belt=-5',
     es40e235: 'k rust WSW | Gran 4 | f=42', esThird630: 'b #c4c2ba #8a8f90 | Black 5 |', es41e222: 'g #8ea6a6 #a9bcbd #c6e4e4 #5d7f80 | Glass 5 | office', esSecond747: 'k beige WSW | Gran 7.3 | bal=es:.15,.85 f=36',
     es40e301: 'k beige WSWS | Gran 4.4 |', esMadison285: 'k beige D | Arch 13 | crown=1.1 belt=3,-3 tank', esLexington355: 'b #a9c0bd #787f80 | Black 5 |', esLexington354: 'b #97a3a3 #707b7d | Black 5 |',
-    esMadison284: 'p lime S | Arch 9 | crown belt=3,-4', es40e7: 'p pale S | Arch 9 | crown=1.3 belt=2,-3 tank', esMadison278: 'k buff W | Lime 8 | belt=-3 tank old', es40e30: 'k tan W | Lime 8 | belt=2,-2 old',
+    esMadison284: 'k #846e5a S | Arch 9 | crown belt=3,-4', es40e7: 'p pale S | Arch 9 | crown=1.3 belt=2,-3 tank', esMadison278: 'k buff W | Lime 8 | belt=-3 tank old', es40e30: 'k tan W | Lime 8 | belt=2,-2 old',
     es40e118: 'k #5d4b41 SDS | Rust 5 | crown belt=2,-3 noshops', es40e250: 'k salmon WNW | Gran 5 | bal=n:.12,.88;e:.5', es40e222: 'k white WSW | Black 5 |', esMadison274: 'k sand W | Lime 8 | crown belt=-4',
     es40e16: 'p lime W | Lime 8 | crown=1.2 belt=-3', es39e341: 'b #8c8a84 #5a5d5e | Grey 4 |', es40e300: 'k white WSW | Gran 5.5 | bal=w:.12,.5,.88', esMadison271: 'k buff S | Lime 9 | crown belt=4,-5',
     esMadison270: 'k buff D | Arch 12 | crown=1.2 belt=3,-3', esSecond729: 'k grey N | Glass 5 |', es39e149: 'k salmon WS | Grey 4.4 | flats', esThird593: 'g #9fa7a8 #6b7476 #d8e6ea #808b8e | Glass 5 | flats',

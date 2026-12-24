@@ -559,3 +559,131 @@
 993	231 2 AVENUE	ok
 994	235 2 AVENUE	ok; the photograph shows its porch of columns on the side street, missing here
 996	236 2 AVENUE	fixed: red brick with white stone, was all pale; the photograph shows the door only
+23	731 5 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+24	721 5 AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+25	745 5 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+26	3 EAST 57 STREET	photograph shows the corner house covered in advertising; not judged
+27	4 EAST 57 STREET	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+28	8 EAST 57 STREET	photograph shows another tower; not judged
+29	7 EAST 57 STREET	fixed: glass and stone in black steel, built by hand
+30	11 EAST 57 STREET	fixed: grey limestone, four arches, wide windows, built by hand
+31	590 MADISON AVENUE	fixed: bluer, brighter glass (was nearly black)
+32	19 EAST 57 STREET	photograph shows 1 East 57th; not judged
+33	53 EAST 57 STREET	our camera only saw the lower floors; not compared
+34	432 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+35	480 PARK AVENUE	still wrong: arches at the street and the stepped, spiky crown are missing
+36	500 PARK AVENUE	fixed: grey-green panels (was white)
+37	450 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+38	475 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+39	499 PARK AVENUE	fixed: smoother glass; still a little too blue-black
+40	135 EAST 57 STREET	fixed: darker granite, blue strips; still wrong: square windows beside the strips, the round pavilion is too white
+41	138 EAST 57 STREET	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+42	252 EAST 57 STREET	fixed: greener glass; still wrong: the curved balcony side
+43	311 EAST 58 STREET	fixed: orange brick, black shutters
+44	422 EAST 58 STREET	fixed: buff brick (was dark red); still missing: arched windows on two floors
+45	441 EAST 57 STREET	fixed: glass a little clearer; only seen between trees
+46	442 EAST 58 STREET	fixed: buff brick, fire escape; still missing: the arched floor
+47	3 SUTTON PLACE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+76	677 5 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+77	689 5 AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+78	1 EAST 53 STREET	photograph shows a tower next door; not judged
+79	10 EAST 53 STREET	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+80	12 EAST 53 STREET	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+81	550 MADISON AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+82	19 EAST 54 STREET	photograph fine; our camera stood in the dark, not compared
+83	551 MADISON AVENUE	photograph shows number 555 next door, which was corrected after it (bronze glass, was pale grey)
+84	57 EAST 54 STREET	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+85	390 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+86	425 PARK AVENUE	our picture is half covered; what shows agrees
+87	116 EAST 55 STREET	fixed: blue-grey shutters
+88	375 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+89	399 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+90	121 EAST 55 STREET	fixed: dark grey concrete; windows still too wide
+91	652 LEXINGTON AVENUE	fixed: quiet brown bands (the stripes were far too strong)
+92	100 EAST 53 STREET	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+93	599 LEXINGTON AVENUE	fixed: pale green glass (was dark with bands)
+94	875 3 AVENUE	fixed: blue glass (was black)
+95	919 3 AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+96	909 3 AVENUE	fixed: dark ribbed base under the coffered tower
+97	245 EAST 54 STREET	ok: wall, windows and outline agree as far as the photograph shows
+98	312 EAST 53 STREET	fixed: yellow and grey twins, black trim on the grey one
+99	300 EAST 56 STREET	fixed: greyer brick
+100	348 EAST 54 STREET	ok: wall, windows and outline agree as far as the photograph shows
+114	647 5 AVENUE	fixed: greyer stone, three arches at the street, balustrade on the roof
+115	611 5 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+116	7 EAST 51 STREET	fixed: tan limestone bank front, built by hand (was red brick with fire escapes)
+117	11 EAST 51 STREET	fixed: grey granite (was cream)
+118	18 EAST 50 STREET	ok: wall, windows and outline agree as far as the photograph shows
+119	444 MADISON AVENUE	photograph shows 488 Madison; not judged
+120	437 MADISON AVENUE	fixed: dark glass between thin fins (was white); the photograph is against the light
+121	455 MADISON AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+122	41 EAST 51 STREET	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+123	300 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+124	320 PARK AVENUE	fixed: white stone grid and dark glass (was green glass)
+125	350 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+126	345 PARK AVENUE	fixed: silver-grey (was beige)
+127	566 LEXINGTON AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+128	569 LEXINGTON AVENUE	fixed: pale grey-green (was dark green); still missing: the white end wall
+129	800 3 AVENUE	ok
+130	830 3 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+131	829 3 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+132	845 3 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+133	805 3 AVENUE	fixed: blue mirror glass (was brown bands)
+134	219 EAST 49 STREET	fixed: blue-black brick, still a little too blue
+135	226 EAST 52 STREET	ok, colours; the photograph is of number 224
+136	226 EAST 49 STREET	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+137	241 EAST 49 STREET	fixed: grey front (was brown)
+138	982 2 AVENUE	fixed: buff brick (was brown); still missing: the round corner, stone bands, shops
+139	926 2 AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+140	305 EAST 51 STREET	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+141	891 1 AVENUE	ok, ours a little browner
+142	23 BEEKMAN PLACE	ok: wall, windows and outline agree as far as the photograph shows
+143	1 BEEKMAN PLACE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+168	597 5 AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+169	579 5 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+170	16 EAST 46 STREET	ok: wall, windows and outline agree as far as the photograph shows
+171	410 MADISON AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+172	400 MADISON AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+173	383 MADISON AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+174	270 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+175	280 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+176	250 PARK AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+177	230 PARK AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+178	299 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+179	245 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+180	277 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+181	776 3 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+182	730 3 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+183	747 3 AVENUE	fixed: dark metal and glass (was tan bands)
+184	767 3 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+185	777 3 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+186	209 EAST 48 STREET	ok: wall, windows and outline agree as far as the photograph shows
+187	211 EAST 48 STREET	ok: wall, windows and outline agree as far as the photograph shows
+188	225 EAST 48 STREET	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+189	228 EAST 48 STREET	fixed: white front (was brown)
+190	305 EAST 47 STREET	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+191	821 1 AVENUE	glass made paler, but it still looks too dark against the sun; the photograph shows it unfinished in 2020
+218	501 5 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+219	509 5 AVENUE	fixed: pinkish stone
+220	505 5 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+221	545 5 AVENUE	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+222	300 MADISON AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+223	330 MADISON AVENUE	fixed: green lower block, pale mirror tower
+224	340 MADISON AVENUE	our picture was blocked by the building site; not compared
+225	50 EAST 42 STREET	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+226	52 VANDERBILT AVENUE	fixed: brown brick (was cream)
+227	118 PARK AVENUE	fixed: whiter fins
+228	110 EAST 42 STREET	fixed: grey-beige (was too yellow)
+229	450 LEXINGTON AVENUE	photograph shows the old post office base at the avenue, ours was taken from the other side; not compared
+230	425 LEXINGTON AVENUE	our picture shows the house next door; not compared
+231	666 3 AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+232	712 3 AVENUE	photograph of 2013 shows a timbered gable over the shops; ours is plain grey, not settled
+233	655 3 AVENUE	fixed: grid of silver bars (was wide bands)
+234	235 EAST 43 STREET	ok: wall, windows and outline agree as far as the photograph shows
+235	815 2 AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+247	461 5 AVENUE	fixed: darker grey-beige; only a photograph by night
+249	10 EAST 41 STREET	photograph can not be used for the front (a room, a door, a detail, an old picture or another house); not judged
+251	18 EAST 41 STREET	ok: wall, windows and outline agree as far as the photograph shows
+252	284 MADISON AVENUE	fixed: tan brick; still too light in the sun
+264	101 PARK AVENUE	ok: wall, windows and outline agree as far as the photograph shows
+35	480 PARK AVENUE	fixed: arches at the street; still missing: the tall broken crown

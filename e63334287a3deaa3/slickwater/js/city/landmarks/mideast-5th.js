@@ -299,7 +299,7 @@
   });
 
   // ------------------------------------------------------------------ 590 Madison (1983): a wedge of dark green stone and glass hanging over its corner
-  S('ibm', { kind: 1, bay: 1.5, fh: 3.95, w: 1.5, h: 1.95, sill: 1, n: 1, mw: 0.04, dep: 0.04, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#46514b', mu: '#2c3330', gl: '#a9c2b6', f0: 0.16, bl: 0.2, e: 0, rough: 0.25, grit: 0.4, lit: 0.9 }); S('ibmP', { kind: 0, jw: 1.5, jh: 0.98 }, 'ibm'); S('atri', { kind: 1, bay: 1.5, fh: 1.5, w: 1.44, h: 1.44, sill: 0.03, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#cfd5d3', mu: '#d6dbd9', gl: '#cfe6da', bl: 0, e: 0, f0: 0.1, lit: 6, grit: 0.1 });
+  S('ibm', { kind: 1, bay: 1.5, fh: 3.95, w: 1.5, h: 1.95, sill: 1, n: 1, mw: 0.04, dep: 0.04, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#46534e', mu: '#4b5854', gl: '#a9cbd0', f0: 0.45, bl: 0.2, e: 0, rough: 0.25, grit: 0.4, lit: 0.9 }); S('ibmP', { kind: 0, jw: 1.5, jh: 0.98 }, 'ibm'); S('atri', { kind: 1, bay: 1.5, fh: 1.5, w: 1.44, h: 1.44, sill: 0.03, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#cfd5d3', mu: '#d6dbd9', gl: '#cfe6da', bl: 0, e: 0, f0: 0.1, lit: 6, grit: 0.1 });
   L.add('madison590', {
     x: 696, z: -922, near: 190, high: 60, cut: [[700.1, -924.2, 3]],
     shell: function (k) {

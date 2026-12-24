@@ -34,7 +34,7 @@
   });
 
   // ------------------------------------------------------------------ Bowery Savings Bank (1923): an arch as tall as a church under a row of small ones, brick piers nine floors high, tiles along the top
-  S('bow', { kind: 1, bay: 2.6, fh: 3.45, w: 1.5, h: 2.3, sill: 0.7, n: 1, dep: 0.45, px: 2, py: 2, span: 1, sp: '#5d665c', tex: 'brickbuff', wall: '#b59e78', mu: '#4c453a', bl: 0.3, e: 1 }); S('bowA', { kind: 5, bay: 1.75, fh: 4.4, w: 1.15, h: 3.2, sill: 0.7, px: 1, py: 2, dep: 0.5, span: 0, e: 0.4 }, 'bow'); S('bowP', { kind: 0, tex: 'stone', wall: '#bba988', jw: 1.3, jh: 0.6 }, 'bow'); S('bowS', { jw: 0, jh: 0 }, 'bowP'); S('bowT', { kind: 0, tex: 'brickold', wall: '#96553a' }, 'bow'); S('bowG', { kind: 0, tex: 'stucco', wall: '#a4766a', rough: 0.35, grit: 0.4 }, 'bow');
+  S('bow', { kind: 1, bay: 2.6, fh: 3.45, w: 1.5, h: 2.3, sill: 0.7, n: 1, dep: 0.45, px: 2, py: 2, span: 1, sp: '#5d665c', tex: 'brickbuff', wall: '#a99a88', mu: '#4c453a', bl: 0.3, e: 1 }); S('bowA', { kind: 5, bay: 1.75, fh: 4.4, w: 1.15, h: 3.2, sill: 0.7, px: 1, py: 2, dep: 0.5, span: 0, e: 0.4 }, 'bow'); S('bowP', { kind: 0, tex: 'stone', wall: '#b1a797', jw: 1.3, jh: 0.6 }, 'bow'); S('bowS', { jw: 0, jh: 0 }, 'bowP'); S('bowT', { kind: 0, tex: 'brickold', wall: '#96553a' }, 'bow'); S('bowG', { kind: 0, tex: 'stucco', wall: '#a4766a', rough: 0.35, grit: 0.4 }, 'bow');
   L.add('east42_110', {
     x: 969, z: 283, near: 170, local: true, cut: [[970.8, 279.9, 3]],
     shell: function (k) {

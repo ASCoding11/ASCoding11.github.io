@@ -1059,5 +1059,8 @@
 {"area": "eastside", "name": "155 East 23rd, three great arches", "at": [1150, 1.8, 1762, 5, 14]},
 {"area": "eastside", "name": "The old jeweller's palace on Fifth", "at": [572, 1.8, 625, 135, 34]},
 {"area": "eastside", "name": "Lanier house", "at": [998, 1.8, 806, 0, 14]},
+{"area": "midtown east", "name": "The glass and stone shop front and the four arches, East 57th off Fifth", "at": [655, 1.7, -960, 10, 18]},
+{"area": "midtown east", "name": "Tan bank, grey consulate, East 51st off Fifth", "at": [672, 1.7, -470, 0, 18]},
+{"area": "midtown east", "name": "The green glass tower, Lexington at 53rd", "at": [1040, 1.7, -668, 139, 34]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

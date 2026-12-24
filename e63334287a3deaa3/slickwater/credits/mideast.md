@@ -236,3 +236,7 @@ end of number 17, the lower floor on the long side of number 21 and the ivy on t
 
 Lexington and Park Avenue (`mideast-lexpark.js`, rows in `mideast-towers.js`): "55th St Lex Av td 02 - 661 Lexington.jpg", "52nd St Lex Av td 02 - 600 Lexington.jpg", "54th St Lex Av td 01 - 641 Lexington Avenue.jpg", "57th St Park Av td 02 - 460 Park Avenue.jpg",
 "57th St Park Av td 08 - 450 Park Avenue.jpg" and, for 300, 400, 410 and 430 Park Avenue, the series "Park Avenue from 64th Street to Grand Central Terminal - panoramio" (16, 18, 22, 29, 55), taken about 2012: fronts changed since then would not show in it.
+
+Every house beside its photograph (24 December, `tools/photos/byaddress.py`; results in `tools/photos/checked.txt`): the photographs on Wikimedia Commons that decided colours and fronts were, among others, "9 East 57th Street.jpg", "11 East 57th Street.jpg", "58houses.jpg",
+"422 East 58th Street.jpg", "312 and 314 East 53rd Street (55273671248).jpg", "Venezuela consulate 7 E 51st jeh.jpg", "E 51 St Feb 2022 01.jpg", "Consulate of Peru 241 E 49 St jeh.jpg", "599 Lexington Avenue (55273671773).jpg", "875 Third Avenue.jpg", "805 3rd Av Crystal Pavilion jeh.jpg",
+"569 Lexington Avenue (55273671788).jpg", "Mutual of America Building 320 Park Avenue.jpg", "330 Mad Av from viaduct jeh.jpg", "747 3rd Avenue (5962336655).jpg", "909 Third Avenue (55273936495).jpg", "647 Fifth Avenue (55283844369).jpg". Looked at only; nothing from them is in the game.
