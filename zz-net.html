@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>online check</title>
+<style>body{margin:0;font:13px/1.4 monospace;background:#fff;color:#000} iframe{position:fixed;top:0;width:480px;height:300px;border:0;background:#000} #out{position:absolute;left:0;top:310px;padding:4px;white-space:pre-wrap}</style><pre id="out">running</pre>
+<script>
+var out = document.getElementById('out'), T0 = Date.now(), lines = [], CT = [], bad = 0;
+var log = function (s) { lines.push(Math.round((Date.now() - T0) / 1000) + 's ' + (typeof s === 'string' ? s : JSON.stringify(s))); out.textContent = lines.join('\n'); };
+var ok = function (c, w, x) { if (!c) bad++; log((c ? 'ok   ' : 'FAIL ') + w + (x === undefined ? '' : ' ' + JSON.stringify(x))); return c; };
+window.__CTX = function (w) { return CT.filter(function (c) { return c.f.contentWindow === w; })[0]; };
+var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+function Pg(name, x) { var c = { real: true, touch: false, mobile: false, local: { 'hemlock:settings': JSON.stringify({ v: 1, name: name, quality: 'low' }) }, session: {}, init: [], fns: {}, emit: function (t, e) { if (t === 'pageerror') { bad++; log(name + ' page error ' + e.message); } else log(name + ' console ' + e.text().slice(0, 300)); } }; CT.push(c); var f = c.f = document.createElement('iframe'); f.style.left = x + 'px';
+  var P = { name: name, ev: async function (g) { var v = await f.contentWindow.eval('(' + g + ')()'); return v === undefined ? v : JSON.parse(JSON.stringify(v)); }, until: async function (g, ms, what) { var t = Date.now(), v; while (Date.now() - t < ms) { try { v = await f.contentWindow.eval('(' + g + ')()'); } catch (e) { v = 0; } if (v) return true; await sleep(100); } ok(false, name + ': waited in vain for ' + what); return false; }, gone: function () { f.remove(); CT.splice(CT.indexOf(c), 1); } };
+  f.src = '/e63334287a3deaa3/hemlock/?test'; document.body.appendChild(f); return P; }
+var CODE = 'zz' + Math.random().toString(36).slice(2, 7);
+async function join(P) { if (!await P.until('() => window.HK && HK.UI && HK.UI.screen === "menu" && !LoadScreen.up', 90000, 'the menu')) return false; P.f; await P.ev('() => { document.getElementById("room").value = "' + CODE + '"; document.getElementById("btnJoin").click(); }'); var y = await P.until('() => HK.UI.screen === "lobby"', 45000, 'the lobby'); if (!y) log(await P.ev('() => [...document.querySelectorAll(".err,#menuErr,#lobbyErr")].map(e => e.textContent).join("|")')); return y; }
+var rows = '() => firebase.database().ref("rooms/hk-' + CODE + '/players").once("value").then(s => { const o = {}; s.forEach(c => { const v = c.val(); o[c.key.slice(0, 6)] = { n: v.n, st: String(v.st || "").split(",").slice(18), len: String(v.st || "").split(",").length, ms: v.ms ? { ph: v.ms.ph, cr: v.ms.cr, nw: v.ms.nw, tk: !!v.ms.tk, ro: v.ms.ro.length, bots: v.ms.bots.length } : null, np: v.np ? Object.keys(v.np).length : 0 }; }); return o; })';
+var say = '() => ({ uid: HK.Net.uid.slice(0, 6), host: HK.Net.isHost, phase: HK.Match.phase, screen: HK.UI.screen || "", alive: HK.Match.aliveCount(), cr: HK.Match.crows, others: HK.Net.others.size, relay: !!(window.NetRelay && window.RELAY_ROOMS) })';
+(async function () {
+  var a = Pg('Alder', 0), b, c; try {
+    if (!await join(a)) throw 0; await sleep(500); b = Pg('Birch', 490); if (!await join(b)) throw 0; await sleep(2500);
+    var sa = await a.ev(say), sb = await b.ev(say); log(sa); log(sb); ok(sa.uid !== sb.uid && sa.others === 1 && sb.others === 1 && sa.host && !sb.host, 'two players, two accounts, in one room, the first is host');
+    await a.ev('() => { document.getElementById("sBots").checked = true; document.getElementById("btnStart").click(); }');
+    if (!await a.until('() => HK.Match.phase === "play"', 60000, 'the match')) throw 0; if (!await b.until('() => HK.Match.phase === "play"', 30000, 'the match')) throw 0; ok(true, 'the match starts on both');
+    for (var P of [a, b]) await P.ev('() => { HK.Match.me.hurt = () => {}; }'); await sleep(2500);
+    var r = await a.ev(rows); log(r); var h = Object.values(r).find(function (v) { return v.ms; }); ok(h && h.ms.cr === 1 && h.ms.bots === 10 && h.np >= 10, 'the database kept the match with its new field, and the bots'); ok(Object.values(r).every(function (v) { return v.len === 23; }), 'and the longer line of both players');
+    var see = '() => { const c = HK.Match.chars.find(q => !q.isBot && q !== HK.Match.me); return [c.pos.x, c.pos.z]; }', me = '() => [HK.Match.me.pos.x, HK.Match.me.pos.z]';
+    await b.ev('() => { HK.Match.me.pos.x += 6; HK.Match.me.ppos.copy(HK.Match.me.pos); }'); await sleep(3000); var p = await b.ev(me), q = await a.ev(see); ok(Math.hypot(p[0] - q[0], p[1] - q[1]) < 1.5, 'one moves, the other sees it', [p, q]);
+    var bots = '() => HK.Match.chars.filter(q => q.isBot && q.alive).map(q => [q.id, q.pos.x, q.pos.z])', x = await a.ev(bots), y = await b.ev(bots); var d = y.map(function (u) { var v = x.find(function (z) { return z[0] === u[0]; }); return v ? Math.hypot(u[1] - v[1], u[2] - v[2]) : 0; }); ok(y.length > 0 && Math.max.apply(null, d) < 12, 'bots stand in the same places on both', d.map(Math.round));
+    log(await a.ev(say)); log(await b.ev(say)); a.gone(); var t = Date.now(); if (!await b.until('() => HK.Net.isHost', 40000, 'taking over')) throw 0; ok(true, 'the host leaves, the other takes over after ' + Math.round((Date.now() - t) / 1000) + ' s');
+    await sleep(2500); r = await b.ev(rows); log(r); h = Object.values(r).find(function (v) { return v.ms; }); ok(h && h.ms.tk && h.np >= 5, 'the database kept that too'); x = await b.ev(bots); await sleep(4000); y = await b.ev(bots); ok(y.some(function (u) { var v = x.find(function (z) { return z[0] === u[0]; }); return v && Math.hypot(u[1] - v[1], u[2] - v[2]) > 1; }), 'and the bots go on moving');
+    c = Pg('Cedar', 0); if (await join(c)) { await sleep(3000); log(await c.ev(say)); log(await c.ev('() => document.getElementById("lobbyErr").textContent + "|" + document.getElementById("lobby").innerText.slice(0, 200)')); }
+  } catch (e) { bad++; log('stopped ' + (e && e.stack || e)); }
+  for (var P of [b, c]) if (P) { try { await P.ev('() => HK.Net.leave()'); } catch (e) {} } await sleep(1500);
+  try { log({ left: Object.keys(await b.ev(rows)).length }); } catch (e) {}
+  log('ALL DONE, ' + bad + ' failed');
+})();
+</script>

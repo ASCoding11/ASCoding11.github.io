@@ -13,7 +13,7 @@
   Element.prototype.setPointerCapture = Element.prototype.releasePointerCapture = function () {}; Element.prototype.hasPointerCapture = function () { return false; };      // (a made-up finger can't be captured)
   var lock = null, told = function () { setTimeout(function () { document.dispatchEvent(new Event('pointerlockchange', { bubbles: true })); }, 5); };
   Object.defineProperty(document, 'pointerLockElement', { configurable: true, get: function () { return lock; } }); Element.prototype.requestPointerLock = function () { lock = this; told(); return Promise.resolve(); }; document.exitPointerLock = function () { if (lock) { lock = null; told(); } };
-  Object.defineProperty(window, 'RELAY_ROOMS', { value: function () { return false; } });
+  if (!C.real) Object.defineProperty(window, 'RELAY_ROOMS', { value: function () { return false; } });
   var get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k) { return /webgl/.test(k) ? this._gl || (this._gl = fakeGL(this)) : get.apply(this, arguments); };
 function fakeGL(canvas) {
   const num = {}; let n = 1000; const real = { TEXTURE0: 33984, TEXTURE_CUBE_MAP_POSITIVE_X: 34069, NO_ERROR: 0, NONE: 0, ZERO: 0, ONE: 1, TRIANGLES: 4, POINTS: 0, LINES: 1, LINE_STRIP: 3, LINE_LOOP: 2, TRIANGLE_STRIP: 5, TRIANGLE_FAN: 6, FLOAT: 5126, UNSIGNED_BYTE: 5121, UNSIGNED_SHORT: 5123, UNSIGNED_INT: 5125, BYTE: 5120, SHORT: 5122, INT: 5124, HALF_FLOAT: 5131, COLOR_ATTACHMENT0: 36064, FRAMEBUFFER_COMPLETE: 36053 }; for (const k in real) num[k] = real[k];
@@ -26,6 +26,7 @@ function fakeGL(canvas) {
 }
 
 
+  if (C.real) { try { Object.defineProperty(window, 'indexedDB', { configurable: true, value: undefined }); } catch (e) { C.emit('pageerror', { message: 'indexedDB ' + e.message }); } }      // (so each frame signs in as somebody of its own)
   for (var n in C.fns) (function (n) { window[n] = function () { return Promise.resolve(C.fns[n].apply(null, JSON.parse(JSON.stringify([].slice.call(arguments))))).then(function (v) { return v === undefined ? undefined : JSON.parse(JSON.stringify(v)); }); }; })(n);
   C.init.forEach(function (s) { (0, eval)(s); });
 })();
