@@ -119,7 +119,10 @@
     for (var sk in D.STATIONS) { var sd = D.STATIONS[sk]; keep.push([sd.in[0], sd.in[1], 2], [sd.out[0], sd.out[1], 2]); var bb = sd.body; keep.push([(bb[0] + bb[1]) / 2, (bb[2] + bb[3]) / 2, 3.4]); }
     keep.push([D.MARKET.sell[0], D.MARKET.sell[1], 2], [D.MARKET.cash[0], D.MARKET.cash[1], 2], [10.6, 4.9, 3.8], [D.LEGACY.stone[0], D.LEGACY.stone[1], 2], [D.LEGACY.zone[0], D.LEGACY.zone[1], 2], [D.PLAYER.start[0], D.PLAYER.start[1], 2], [D.SPOTS.stand[0], D.SPOTS.stand[1], 2], [D.SHOP.counter[0], D.SHOP.counter[1], 2], [D.SHOP.stockAt[0], D.SHOP.stockAt[1], 1.4], [D.SPOTS.bench[0] + 0.9, D.SPOTS.bench[1] + 0.6, 2.4]);
     for (var shk in D.SHEDS) { var sb = D.SHEDS[shk]; keep.push([(sb[0] + sb[1]) / 2, (sb[2] + sb[3]) / 2, Math.max(sb[1] - sb[0], sb[3] - sb[2]) * 0.72]); }
-    keep.push([D.HOUSE.at[0], D.HOUSE.at[1], 4], [D.HOUSE.at[0] - 4, D.HOUSE.at[1] + 2.5, 2.2], [D.HOUSE.at[0] + 5, D.HOUSE.at[1] - 0.6, 1.5], [D.HOUSE.drop[0], D.HOUSE.drop[1], 2], [D.HOUSE.land[0], D.HOUSE.land[2], 1.6]);
+    keep.push([D.HOUSE.at[0], D.HOUSE.at[1], 4], [D.HOUSE.at[0] - 4, D.HOUSE.at[1] + 2.5, 2.2], [D.HOUSE.at[0] + 5, D.HOUSE.at[1] - 0.6, 1.5], [D.HOUSE.drop[0], D.HOUSE.drop[1], 2], [D.HOUSE.land[0], D.HOUSE.land[2], 1.6], [D.HALL.door[0], D.HALL.door[1], 2], [35.2, 3.3, 1.8], [D.BOAT.drop[0], D.BOAT.drop[1], 2]);
+    var WIDE = { band: 2.3, cake: 1.9, sheet: 1.6, seesaw: 1.8, sheep: 1.8, hens: 1.7, hop: 1.7, engine: 1.6 }; D.BOAT.gifts.forEach(function (q) { keep.push([q[2][0], q[2][1], WIDE[q[0]] || 1.4]); });
+    D.FAR.plots.concat([D.FAR.run.at]).forEach(function (q) { keep.push([q[0], q[1], 2.4]); }); keep.push([D.FAR.run.x, 11.5, 1.6], [D.FAR.run.x, 18.4, 2]);   // over the river (bank.js)
+    for (var sx = -4; sx < 10.5; sx += 1.3) keep.push([sx, 17.5, 1]);   // the shops' signs
     D.SHOP.slots.concat(D.SPOTS.shelf, D.SPOTS.dock, D.HOUSE.spots).forEach(function (q) { keep.push([q[0], q[1], 0.9]); });
     for (var rz = 4; rz < 13; rz += 1.5) keep.push([D.SHOP.road[0], rz, 1.1]);
     for (var px = -27; px <= 27; px += 1.4) keep.push([px, -20, 1.25]);   // the road through the far lands
@@ -159,7 +162,8 @@
       var bx = D.SHOP.spawn[0], b = M.bridge(2.3, 4.5), r = rng(31); b.position.set(bx, 0, 14.6); scene.add(b);
       function along(geo, n, cols, at, sMin, sMax) {
         var m = new THREE.InstancedMesh(geo, vcol, n), o = new THREE.Object3D(), c = new THREE.Color(), k = 0;
-        for (var i = 0; i < n * 3 && k < n; i++) { var x = -44 + r() * 88, q = at(r), s1 = sMin + r() * (sMax - sMin); if (Math.abs(x - bx) < 2) continue; o.position.set(x, q[1] * s1, q[0]); o.rotation.set(0, r() * 6.28, 0); o.scale.setScalar(s1); o.updateMatrix(); m.setMatrixAt(k, o.matrix); m.setColorAt(k, c.copy(lin(cols[Math.floor(r() * cols.length)]))); k++; }
+        for (var i = 0; i < n * 3 && k < n; i++) { var x = -44 + r() * 88, q = at(r), s1 = sMin + r() * (sMax - sMin); if (Math.abs(x - bx) < 2 || Math.abs(x - D.BOAT.at[0]) < 2.5 || Math.abs(x - D.FAR.run.x) < 2.2) continue;   // (clear of the bridges and of the boat's landing)
+          o.position.set(x, q[1] * s1, q[0]); o.rotation.set(0, r() * 6.28, 0); o.scale.setScalar(s1); o.updateMatrix(); m.setMatrixAt(k, o.matrix); m.setColorAt(k, c.copy(lin(cols[Math.floor(r() * cols.length)]))); k++; }
         m.count = k; m.receiveShadow = true; scene.add(m); return m;
       }
       deco.push(along(W0.reeds(), 46, ['#ffffff', '#e2f0d2', '#fff3d0'], function (r) { return [r() < 0.4 ? 13.1 + r() * 0.3 : 16.0 + r() * 0.4, 0]; }, 0.8, 1.3));
@@ -173,7 +177,8 @@
         var x = -70 + r() * 140, z = -70 + r() * 110;
         var inside = x > -42 && x < 42 && z > -40 && z < 12.5;
         if (inside || (z > 12 && z < 19 && Math.abs(x) < 70)) continue;
-        (r() < 0.55 ? cones : balls).push([x, z, 0.8 + r() * 0.8, r()]);
+        var kindOf = r() < 0.55 ? cones : balls, one = [x, z, 0.8 + r() * 0.8, r()];
+        if (z < 12.5 || (x < D.FAR.rect[0] - 4 || x > D.FAR.rect[1] + 4 || z > 30) && (x < -7 || x > 13 || z > 23)) kindOf.push(one);   // (none on the far bank or by the shops' signs, nor between them and you)
       }
       // (in blocks: five across, by behind, beside and in front of the camp, so only those in view are drawn)
       function blockOf(q) { return Math.min(4, Math.floor((q[0] + 70) / 28)) + (q[1] < -40 ? 0 : q[1] < 12.5 ? 5 : 10); }
@@ -213,7 +218,7 @@
     // the later ladders' small buildings and the Great Lodge (data.js D.SHEDS), up once their pad is level 1
     var SHED = {}, lodgeN = 0;
     Object.keys(D.SHEDS).forEach(function (k) {
-      if (k === 'lodge') return;
+      if (k === 'lodge' || k === 'makers') return;
       var b = D.SHEDS[k], g = { nursery: M.greenhouse, kiln: M.kiln, carve: M.carving }[k](b[1] - b[0], b[3] - b[2]);
       g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); g.visible = false; scene.add(tall(g)); SHED[k] = { g: g, pop: 1, smoke: 0 };
     });
@@ -233,14 +238,39 @@
         if (n) { L = SHED.lodge = { g: tall(M.lodge(b[1] - b[0], b[3] - b[2], n)), pop: grew ? 0 : 1 }; L.g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); scene.add(L.g); if (grew) { confetti(L.g.position.x, L.g.position.z + 2, lowQ ? 30 : 80); ring(L.g.position.x, L.g.position.z, '#ffd23f', 6, 0.8, 0); } }
       }
       if (SHED.lodge) SHED.lodge.g.userData.flag.rotation.y = Math.sin(t * 2.2) * 0.35;
+      drawMakers(dt, t); drawBoat(dt, t); bank.update(dt, t);
       started = true;
     }
     var started = false;
+    // the Makers' House: built again when it gets a floor or somebody moves in, with the ones who live there out in front of it
+    var makersKey = '', folk = [], TRADES = {
+      carver: { shirt: '#ff9f1c', stripe: '#b3660a', apron: '#8b5530', pants: '#2b2d42', hatKind: 'none', beard: '#8a8a8a', hair: '#8a8a8a', skin: '#efb88a', axe: false, noPack: true, style: 2 },
+      fiddler: { shirt: '#ff5d8f', plaid: false, pants: '#3c6fd8', hat: '#ffd23f', hatKind: 'ranger', beard: '', skin: '#c98d62', axe: false, noPack: true, style: 2 },
+      guard: { shirt: '#3c4b9b', plaid: false, pants: '#2b2d42', hat: '#2b2d42', hatKind: 'cap', beard: '#3b2a1a', skin: '#f2bb8c', axe: false, noPack: true, style: 2 },
+      garden: { shirt: '#7edb58', stripe: '#2f8f5b', apron: '#2f8f5b', pants: '#6a4a2c', hat: '#ffe28a', hatKind: 'ranger', beard: '', skin: '#8d5a3b', axe: false, noPack: true, style: 1 },
+      clerk: { shirt: '#9b7bff', plaid: false, pants: '#3c4b6b', hatKind: 'none', hairKind: 'short', beard: '', skin: '#f6c9a0', axe: false, noPack: true, clip: true, style: 2 } };
+    var zDoor = M.zone('?', '#9b7bff'); zDoor.position.set(D.HALL.door[0], 0, D.HALL.door[1]); zDoor.visible = false; scene.add(zDoor);
+    function drawMakers(dt, t) {
+      var n = core.padLv('makers'), who = S().hall, key = n + '|' + who.join(), H = SHED.makers, b = D.SHEDS.makers, cx = (b[0] + b[1]) / 2;
+      if (key !== makersKey) {
+        if (H) { scene.remove(H.g); M.drop(H.g); } delete SHED.makers;
+        folk.forEach(function (m) { if (m.userData.prop) M.drop(m.userData.prop); gone(m); }); folk = [];
+        if (n) {
+          var rooms = []; for (var i = 0; i < n; i++) rooms.push(who[i] || '');
+          SHED.makers = { g: tall(M.makers(b[1] - b[0], b[3] - b[2], rooms)), pop: makersKey && started ? 0 : 1 }; SHED.makers.g.position.set(cx, 0, (b[2] + b[3]) / 2); scene.add(SHED.makers.g);
+          who.forEach(function (id, j) { var m = M.person(TRADES[id]); m.position.set(cx - 1.75 + j * 1.05, 0, b[3] + 0.62 + (j % 2) * 0.2); m.rotation.y = 0.25 - j * 0.2; scene.add(m); folk.push(m);
+            if (id !== 'clerk') { var pr = m.userData.prop = M.trade(id); pr.position.set(0.1, -0.62, 0.06); pr.rotation.set(1.25, 0, 0); pr.scale.setScalar(id === 'fiddler' ? 1.15 : 0.95); m.userData.armL.add(pr); } });   // (the clerk has a clipboard)
+        }
+        makersKey = key;
+      }
+      zDoor.visible = core.hall.wants(); if (zDoor.visible) zDoor.userData.fill.material.opacity = 0.4 + 0.2 * Math.sin(t * 4);
+      if (nearP(cx, b[3]) < 26) folk.forEach(function (m, j) { M.animPerson(m, dt, 0, -1, false); if (m.userData.prop) m.userData.armL.rotation.x = -1.25; if (who[j] === 'fiddler') { m.userData.armR.rotation.set(-1.2, 0, -0.35 + Math.sin(t * 6) * 0.3); m.userData.head.rotation.z = 0.2; m.userData.body.rotation.z = Math.sin(t * 3) * 0.06; } });
+    }
     // THE TREEHOUSE (house.js the rules, treehouse.js the pieces): the old maple, the pieces so far in one shape and the newest
-    // on its own so it can drop in; the logs brought for the next one in a heap, and the nail to hammer in now
+    // on its own so it can drop in; what was brought for the next one in a heap, and what to do now: the hammer or the brush at the next spot, or the paints to choose from
     var HO = D.HOUSE, maple = tall(M.oldMaple()); maple.position.set(HO.at[0], 0, HO.at[1]); scene.add(maple);
-    var hs = { n: -1, key: '', old: null, top: null, pop: 1 }, zLogs = M.zone('down', '#ff9f1c'), zNail = M.padMesh(0.62, '🔨');
-    zLogs.position.set(HO.drop[0], 0, HO.drop[1]); scene.add(zLogs); scene.add(zNail);
+    var hs = { n: -1, key: '', old: null, top: null, pop: 1 }, zLogs = M.zone('down', '#ff9f1c'), zNail = M.padMesh(0.62, '🔨'), zBrush = M.padMesh(0.62, '🖌️'), pots = {}, potsKey = '';
+    zLogs.position.set(HO.drop[0], 0, HO.drop[1]); scene.add(zLogs); scene.add(zNail); scene.add(zBrush);
     function drawHouse(dt, t) {
       var th = S().th, n = core.house.built(), key = n ? th.w.join() : '', now = core.house.now(), i;
       if (n !== hs.n || key !== hs.key) {
@@ -251,24 +281,76 @@
       }
       if (hs.old) hs.old.move(t); if (hs.top) hs.top.move(t);
       if (hs.top && hs.pop <= 1) { hs.pop += dt * 1.6; var k = Math.min(1, hs.pop), b = back(k); hs.top.g.scale.set(0.6 + 0.4 * b, b, 0.6 + 0.4 * b); if (k >= 1) hs.top.g.scale.setScalar(1); }
-      zLogs.visible = !!now && now.nail < 0; zNail.visible = !!now && now.nail >= 0;
-      if (zLogs.visible) zLogs.userData.fill.material.opacity = 0.3 + (S().p.stack.some(function (x) { return x[0] === 'log'; }) ? 0.3 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
-      if (zNail.visible) { var q = core.house.spot(); zNail.position.set(q[0], 0, q[1]); zNail.scale.setScalar(1 + 0.12 * Math.sin(t * 6)); }
-      // the heap: a fifth of a log's height a layer, never more than eighteen, in the woods that were brought
-      if (now && now.got) {
+      var q = core.house.spot(), paint = !!now && now.job === 'paint'; zNail.visible = zBrush.visible = false;
+      zLogs.visible = !!now && !!now.k;
+      if (zLogs.visible) zLogs.userData.fill.material.opacity = 0.3 + (S().p.stack.some(function (x) { return x[0] === now.k && (now.job !== 'wood' || spOf(x[1]) === now.sp); }) ? 0.3 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
+      if (q) { var zn = paint ? zBrush : zNail; zn.visible = true; zn.position.set(q[0], 0, q[1]); zn.scale.setScalar(1 + 0.12 * Math.sin(t * 6)); }
+      // the pots of paint, while there is a color to choose
+      var ps = core.house.pots(), pk = ps.map(function (p) { return p.sp; }).join();
+      if (pk !== potsKey) { potsKey = pk; for (i in pots) { scene.remove(pots[i]); M.drop(pots[i]); } pots = {}; ps.forEach(function (p) { var g = pots[p.sp] = M.paintPot(D.SPECIES[p.sp].plank); g.position.set(p.x, 0, p.z); scene.add(g); }); }
+      // the heap: never more than eighteen things, in the woods that were brought. Chairs stand in rows, logs and planks lie in layers
+      if (now && now.k && now.got) {
         var list = []; D.WOODS.forEach(function (w) { for (var j = 0; j < Math.ceil(18 * (th.m[w] || 0) / Math.max(18, now.got)); j++) list.push(w); });
-        for (i = 0; i < Math.min(18, list.length); i++) { var it = take('log', list[i]), row = Math.floor(i / 6); it.position.set(HO.drop[0] + 1.9 + (row % 2 ? 0.12 : 0), 0.02 + row * 0.27, HO.drop[1] - 0.75 + (i % 6) * 0.3); it.rotation.set(0, 0, 0); }
+        for (i = 0; i < Math.min(18, list.length); i++) {
+          var it = take(now.k, list[i]), per = now.k === 'furn' ? 3 : now.k === 'plank' ? 4 : 6, row = Math.floor(i / per), at = i % per;
+          if (now.k === 'furn') it.position.set(HO.drop[0] + 1.7 + row * 0.55, 0, HO.drop[1] - 0.6 + at * 0.6); else it.position.set(HO.drop[0] + 1.9 + (row % 2 ? 0.12 : 0), 0.02 + row * (now.k === 'plank' ? 0.11 : 0.27), HO.drop[1] - 0.75 + at * (now.k === 'plank' ? 0.38 : 0.3));
+          it.rotation.set(0, 0, 0);
+        }
       }
     }
     function heap() { return new THREE.Vector3(HO.drop[0] + 1.9, 0.5, HO.drop[1]); }
+    // THE RIVER BOAT AND ITS PRESENTS (boat.js the rules, gifts.js the shapes): the boat lies at the landing while there is
+    // something to load or a present to hand over, and comes from and goes to the west, down the river. A present pops up
+    // the first time its place is on the screen, and moves and makes its sound when you walk up to it.
+    var BO = D.BOAT, jet = M.jetty(), ship = M.riverBoat(), parcel = M.present(), zBoat = M.zone('down', '#ff9f1c'), giftG = {}, fresh = null;
+    var sail = { x: -34, v: 0, snap: true, hit: 0 }, bounce = 0;
+    jet.position.set(BO.drop[0], 0, 12.8); scene.add(jet); zBoat.position.set(BO.drop[0], 0, BO.drop[1]); scene.add(zBoat); scene.add(tall(ship.g)); ship.g.add(parcel.g); parcel.g.position.set(-1.35, 0.45, 0);
+    function shipX() { return BO.at[0] + sail.x; }
+    function hold(i, j) { return new THREE.Vector3(shipX() + (i ? 1.35 : -1.35), 0.9 + 0.1 * (j || 0), BO.at[1]); }
+    function drawBoat(dt, t) {
+      var s = S().boat, dock = !!s && (s.w.length > 0 || s.g > 0), i, j;
+      if (sail.snap) { sail.snap = false; sail.x = dock ? 0 : -34; sail.v = 0; }
+      if (dock) { sail.v = 0; sail.x += (0 - sail.x) * Math.min(1, dt * 1.1); if (sail.x > -0.01) sail.x = 0; } else if (sail.x > -34) { sail.v = Math.min(6.5, sail.v + dt * 1.6); sail.x = Math.max(-34, sail.x - sail.v * dt); }
+      sail.hit = Math.max(0, sail.hit - dt * 0.6); ship.g.visible = sail.x > -34; parcel.g.visible = !!s && s.g > 0;
+      if (ship.g.visible) { ship.g.position.set(shipX(), -0.05 + Math.sin(t * 1.5) * 0.04, BO.at[1]); ship.g.rotation.set(Math.sin(t * 1.1) * 0.03, 0, Math.sin(t * 1.5 + 1) * 0.012 + sail.v * 0.004); ship.move(t, Math.max(sail.hit, sail.v > 0 ? 0.8 : 0)); if (parcel.g.visible) parcel.move(t, 0); }
+      // what is on board, never more than nine of a kind: each kind on its own deck. (Off down the river it is under way with both decks full)
+      var W2 = core.boat.wish(); zBoat.visible = core.boat.wants();
+      if (zBoat.visible) zBoat.userData.fill.material.opacity = 0.3 + (parcel.g.visible || S().p.stack.some(function (x) { return W2.some(function (w) { return w.got < w.of && x[0] === w.k && (!w.sp || spOf(x[1]) === w.sp); }); }) ? 0.3 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
+      if (dock && s.w.length) sail.load = s.w.map(function (w) { return [w[0], w[1], Math.min(w[0] === 'furn' ? 4 : 9, Math.ceil((w[0] === 'furn' ? 4 : 9) * w[3] / w[2]))]; }); else if (s && s.g) sail.load = null;
+      if (ship.g.visible && sail.load) sail.load.forEach(function (w, i) {
+        for (j = 0; j < w[2]; j++) {
+          var it = take(w[0], w[1] || 'oak'), q = hold(i), row = Math.floor(j / 3), at = j % 3;
+          if (w[0] === 'furn') it.position.set(q.x - 0.3 + (j % 2) * 0.6, 0.42, q.z - 0.3 + (j >> 1) * 0.55); else it.position.set(q.x, 0.44 + row * (w[0] === 'plank' ? 0.12 : 0.27), q.z - 0.36 + at * 0.36);
+          it.rotation.set(0, 0, 0);
+        }
+      });
+      // the presents
+      var n = core.boat.got(), up = 0;
+      for (i = 0; i < n; i++) {
+        var gd = BO.gifts[i], id = gd[0], x = gd[2][0], z = gd[2][1], G = giftG[id];
+        if (!G) { G = giftG[id] = M.gift(id); G.hit = 0; G.pop = started ? 0 : 1; G.r = gd[3] || 1.7; G.g.position.set(x, 0, z); scene.add(tall(G.g)); G.g.visible = false; }
+        var d = nearP(x, z), sc = W.toScreen(x, 0.5, z);
+        if (G.pop < 1) { if (!(G.pop > 0) && !(d < 24 && sc.x > 20 && sc.x < camW - 20 && sc.y > 60 && sc.y < camH - 20)) continue; if (!G.pop) { celebrate(2, x, z); if (HW.Audio) HW.Audio.toy(id); G.hit = 1; } G.pop = Math.min(1, G.pop + dt * 1.6); G.g.scale.set(back(G.pop), back(G.pop), back(G.pop)); }
+        G.g.visible = d < 44; if (!G.g.visible) continue;
+        if (d < G.r && !G.near) { G.near = true; if (!G.hit) { G.hit = 1; if (HW.Audio) HW.Audio.toy(id); if (G.r < 2) burst(x, 0.9, z, lowQ ? 5 : 12, CONF, { speed: 2.2, up: 3.6, life: 0.7, size: 0.1 }); } if (fresh && fresh.id === id) fresh = W.fresh = null; } else if (d > G.r + 0.8) G.near = false;
+        G.hit = Math.max(0, G.hit - dt / 1.4);
+        // the jumping sheet throws you up for as long as you stay on it
+        if (id === 'sheet' && d < 1.15 && !(S().p.ride > 0)) { bounce += dt * 3.4; up = Math.abs(Math.sin(bounce)) * 1.5; G.hit = Math.max(0, 1 - up / 0.5); }
+        if (id === 'hop') G.g.position.y = 0.12 * G.hit * Math.abs(Math.sin(G.hit * 9));
+        G.move(t, G.hit);
+      }
+      if (!up) bounce = 0; pv.up = up;
+    }
+    // THE FAR BANK and the shops' signs (bank.js), with the tools it borrows from here
+    var bank = HW.makeBank(scene, core, { back: back, tall: tall, ground: groundMat, burst: burst, ring: ring, flash: flash, celebrate: celebrate, shake: function (a) { W.shake(a); }, lowQ: function () { return lowQ; }, started: function () { return started; },
+      coins: function (x, z, k) { for (var i = 0; i < k; i++) fly('coin', new THREE.Vector3(x + (Math.random() - 0.5) * 2, 0.8, z + (Math.random() - 0.5)), function () { return backTop(-1); }, 0.5, null, { arc: 2.6, delay: 0.7 + i * 0.05 }); } });
     var market = tall(M.market(D.MARKET)); scene.add(market);
     var zSell = M.zone('serve', '#ff9f1c'); zSell.position.set(D.MARKET.sell[0], 0, D.MARKET.sell[1]); scene.add(zSell);
     var zCash = M.zone('$', '#2ec46b'); zCash.position.set(D.MARKET.cash[0], 0, D.MARKET.cash[1]); scene.add(zCash);
     var stone = M.stone(); stone.position.set(D.LEGACY.stone[0], 0, D.LEGACY.stone[1]); stone.scale.setScalar(0.82); scene.add(stone);
     var zStone = M.zone('star', '#9b7bff'); zStone.position.set(D.LEGACY.zone[0], 0, D.LEGACY.zone[1]); zStone.visible = false; scene.add(zStone);
     var zStonePop = 1;
-    // its star spot on the ground shows once Legacy means something: a quarter of the way to the first one, or after one
-    function legacyOn() { var s = S(); return s.legacy > 0 || s.seeds > 0 || s.run >= D.LEGACY.unit * 0.25; }
+    // (its star spot on the ground shows once Legacy means something: core.legacyOn)
     // the coffee stand and its two benches (shown once the Coffee stand pad is built)
     var coffee = new THREE.Group(); coffee.visible = false; scene.add(coffee);
     var cStand = M.coffeeStand(); cStand.position.set(D.SPOTS.stand[0], 0, D.SPOTS.stand[1]); cStand.rotation.y = Math.PI / 2; coffee.add(cStand);
@@ -305,10 +387,9 @@
     }
     D.PADS.forEach(function (p) { if (!p.grp) return; var b = GRP[p.grp] || (GRP[p.grp] = { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9, pads: [] }); b.pads.push(p); b.x0 = Math.min(b.x0, p.x); b.x1 = Math.max(b.x1, p.x); b.z0 = Math.min(b.z0, p.z); b.z1 = Math.max(b.z1, p.z); });
     Object.keys(GRP).forEach(function (k) {
-      // the word sits where the pads' own price labels can't cover it: below the rows along the fence, and above the crew row
-      // (the gear row's labels would cover the gap between the two)
-      var up = k === 'crew', b = GRP[k], w = b.x1 - b.x0 + 2 * D.PADR + 0.9, cx = (b.x0 + b.x1) / 2;
-      var wz = up ? b.z0 - D.PADR - 1.95 : b.z1 + D.PADR + 0.42, top = Math.min(b.z0 - D.PADR - 0.45, wz - 0.45), bot = Math.max(b.z1 + D.PADR + 0.45, wz + 0.4);
+      // the word sits below the row, where the pads' own price labels can't cover it
+      var b = GRP[k], w = b.x1 - b.x0 + 2 * D.PADR + 0.9, cx = (b.x0 + b.x1) / 2;
+      var wz = b.z1 + D.PADR + 0.42, top = b.z0 - D.PADR - 0.45, bot = wz + 0.4;
       var d = bot - top, cz = (top + bot) / 2;
       var g = new THREE.Group();
       var plaza = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: plazaTex(w, d), transparent: true, depthWrite: false }));
@@ -321,7 +402,7 @@
     var PD = {};
     // the picture painted on each pad, so you can tell them apart from across the camp: 👷 is somebody to hire
     var PICT = { trees: '🌲', pack: '🎒', axe: '🪓', boots: '🥾', till: '🔔', sign: '👋', price: '💲', ads: '📣', crew: '💪', bags: '📦', coffee: '☕', jack: '👷', carry: '👷', cashier: '👷', op: '👷', boss: '👷', fork: '👷',
-      'spd saw': '🪚', 'spd shop': '🔨', build: '🔨', nursery: '🌱', kiln: '♨️', carve: '🪑', lodge: '🏠', forest: '🌳', hills: '🍁', redwoods: '🌲', frost: '❄️', ember: '🔥', cherry: '🌸', golden: '🌟', star: '⭐' };
+      'spd saw': '🪚', 'spd shop': '🔨', build: '🔨', nursery: '🌱', kiln: '♨️', carve: '🪑', lodge: '🏠', hall: '🏡', forest: '🌳', hills: '🍁', redwoods: '🌲', frost: '❄️', ember: '🔥', bridge: '🌉', logrun: '🪵', cherry: '🌸', golden: '🌟', star: '⭐' };
     D.PADS.forEach(function (p) {
       var g = M.padMesh(D.PADR, PICT[p.kind + ' ' + p.st] || PICT[p.kind] || PICT[p.area || p.id]); g.position.set(p.x, 0, p.z); g.visible = false; scene.add(g);
       PD[p.id] = { g: g, vis: false, pop: 0, fill: 0, punch: 0, out: 0 };
@@ -505,7 +586,7 @@
     W.headPos = function () { return backTop(-1).add(new THREE.Vector3(0, 0.5, 0)); };
     W.treeTop = function (i) { return 3.3 * TR[i].m.userData.size; };
     W.padPos = function (id) { var p = core.PAD[id]; return new THREE.Vector3(p.x, 0.2, p.z); };
-    W.legacyOn = legacyOn; W.celebrate = celebrate; W.scene = scene;   // (the scene is for dev tools and tests only)
+    W.legacyOn = core.legacyOn; W.celebrate = celebrate; W.scene = scene;   // (the scene is for dev tools and tests only)
 
     // ---------------------------------------------------------------- events
     function treePos(i, y) { var t = D.TREES[i]; return new THREE.Vector3(t.x, y || 0, t.z); }
@@ -616,15 +697,30 @@
         case 'grow':
           TR[e.tree].pop = 0;
           break;
-        case 'plank':   // a log for the treehouse, off your back onto the heap
-          fly('log', backTop(-1), heap, 0.3, null, { arc: 1.3, sp: e.sp }); if (A) A.drop();
+        case 'plank':   // something for the treehouse, off your back onto the heap
+          fly(e.k, backTop(-1), heap, 0.3, null, { arc: 1.3, sp: e.sp }); if (A) A.drop();
           break;
-        case 'nails':
-          ring(HO.at[0], HO.at[1] + 1.5, '#ffd23f', 4, 0.6); if (A) A.buy();
+        case 'load':   // something for the river boat, off your back onto its deck
+          fly(e.k, backTop(-1), (function (i) { return function () { return hold(i); }; })(e.i), 0.34, null, { arc: 1.6, sp: e.sp }); if (A) A.drop();
           break;
+        case 'boatOff': case 'boatIn': case 'boatNew':
+          sail.hit = 1; if (A) A.horn();
+          break;
+        case 'gift':
+          celebrate(e.all ? 3 : 2, BO.drop[0], BO.drop[1] + 1); if (A) { if (e.all) A.fanfare(); else A.tada(); } fresh = W.fresh = { id: e.id, x: BO.gifts[e.n - 1][2][0], z: BO.gifts[e.n - 1][2][1] };
+          break;
+        case 'dip':   // a paint chosen: it splashes out of its pot
+          burst(e.x, 0.9, e.z, lowQ ? 10 : 24, [D.SPECIES[e.sp].plank, D.SPECIES[e.sp].plank, '#ffffff'], { speed: 2.4, up: 4, life: 0.8, size: 0.14 }); ring(e.x, e.z, D.SPECIES[e.sp].plank, 2.4, 0.5); if (A) A.buy();
+          break;
+        case 'ghit': case 'giant': case 'seed': case 'run': case 'catch': case 'miss': case 'runEnd': bank.handle(e, pv); break;
         case 'tap':
-          burst(e.x + (HO.at[0] - e.x) * 0.25, 1.1, e.z + (HO.at[1] - e.z) * 0.25, lowQ ? 3 : 7, ['#f5cf8e', '#fff1cc', '#ffd23f'], { speed: 2.2, up: 2.2, life: 0.4, size: 0.08 }); W.shake(0.03); if (A) A.knock();
+          burst(e.x + (HO.at[0] - e.x) * 0.25, 1.1, e.z + (HO.at[1] - e.z) * 0.25, lowQ ? 3 : 7, e.c ? [D.SPECIES[e.c].plank, '#ffffff'] : ['#f5cf8e', '#fff1cc', '#ffd23f'], { speed: 2.2, up: 2.2, life: 0.4, size: e.c ? 0.12 : 0.08 });
+          if (e.c) { if (A) A.drop(); } else { W.shake(0.03); if (A) A.knock(); }
           break;
+        case 'hall': {   // somebody moves in
+          var hb = D.SHEDS.makers, hcx = (hb[0] + hb[1]) / 2; celebrate(2, hcx, hb[3] + 1.2); if (A) A.tada();
+          break;
+        }
         case 'nail':
           ring(e.x, e.z, '#7dffa6', 1.8, 0.4); if (A) A.pop(e.n * 4);
           break;
@@ -722,13 +818,14 @@
       pv.x += (P.x - pv.x) * k; pv.z += (P.z - pv.z) * k;
       var wantYaw = Math.atan2(P.fx, P.fz);
       if (P.chop >= 0) { var ct = D.TREES[P.chop]; wantYaw = Math.atan2(ct.x - P.x, ct.z - P.z); }
+      else if (P.giant >= 0) { var gp = bank.plotAt(P.giant); wantYaw = Math.atan2(gp[0] - P.x, gp[1] - P.z); }
       else if (P.ham >= 0) wantYaw = Math.atan2(HO.at[0] - P.x, HO.at[1] - P.z);
       var dy = ((wantYaw - pv.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; pv.yaw += dy * Math.min(1, dt * 14);
-      player.position.set(pv.x, P.y || 0, pv.z); player.rotation.y = pv.yaw;
+      player.position.set(pv.x, (P.y || 0) + (pv.up || 0), pv.z); player.rotation.y = pv.yaw;
       // a little squash each time something lands on your back
       pv.squash = (pv.squash || 0) * Math.exp(-dt * 14); player.scale.set(1 + 0.05 * pv.squash, 1 - 0.07 * pv.squash, 1 + 0.05 * pv.squash);
       var spd = Math.hypot(P.vx, P.vz), mv = Math.min(1, spd / 6);
-      M.animPerson(player, dt, mv, P.chop >= 0 ? P.sw / core.swingTime() : P.ham >= 0 ? P.ham : -1, s.p.stack.length > 0 || P.ride > 0);
+      M.animPerson(player, dt, mv, P.chop >= 0 ? P.sw / core.swingTime() : P.giant >= 0 ? core.river.swing() : P.ham >= 0 ? P.ham : -1, s.p.stack.length > 0 || P.ride > 0);
       player.updateMatrixWorld(true);
       stackLayout(player, P.stack, inbound.p, mv * 6, pv.yaw, 2.5, 2);
       if (gold) { goldSpark -= dt; if (goldSpark <= 0) { goldSpark = 0.12; var bw = new THREE.Vector3(); player.userData.blade.getWorldPosition(bw); burst(bw.x, bw.y, bw.z, 1, ['#fff3a0', '#ffd23f'], { speed: 0.4, up: 0.6, life: 0.6, size: 0.06, g: -0.5 }); } }
@@ -877,7 +974,7 @@
       if (cOn && !coffee.visible) coffeePop = 0;
       coffee.visible = cOn;
       if (cOn) { if (coffeePop < 1) { coffeePop = Math.min(1, coffeePop + dt * 1.8); coffee.scale.set(1, back(coffeePop), 1); } cStand.userData.mug.rotation.y += dt * 1.5; }
-      var lgOn = legacyOn(), lgReady = core.legacyGain() >= 1;
+      var lgOn = core.legacyOn(), lgReady = core.legacyGain() >= 1;
       stone.userData.gem.rotation.y += dt * (lgReady ? 3.2 : 1.4); stone.userData.gem.position.y = 3.3 + Math.sin(t * 2) * 0.14;
       stone.userData.gem.scale.set(0.24, 0.36, 0.24).multiplyScalar(lgReady ? 1.15 + 0.12 * Math.sin(t * 5) : 1);
       stone.userData.sprout.rotation.z = Math.sin(t * 1.4) * 0.04;
@@ -991,7 +1088,7 @@
     function billsPool(i) { if (!bills[i]) { bills[i] = M.bills(); scene.add(bills[i]); } return bills[i]; }
     W.snap = function () {
       // jump the camera and everyone to where they are (after loading or a Legacy restart)
-      pv.x = S().p.x; pv.z = S().p.z; flights.length = 0; inbound = {};
+      pv.x = S().p.x; pv.z = S().p.z; flights.length = 0; inbound = {}; sail.snap = true;
       for (var id in PD) { PD[id].out = 0; PD[id].punch = 0; }
       for (var aid in areaFx) areaFx[aid].opening = 0;
       camera.position.set(pv.x, 19, pv.z + 15);

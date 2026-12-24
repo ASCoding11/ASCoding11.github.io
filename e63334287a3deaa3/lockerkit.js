@@ -20,7 +20,10 @@
  * LOOKS ONLY. A game must never read what is worn for anything but drawing.
  *
  * Two kinds of look, by number:
- *   priced   the catalogue file's items, numbered from 1 in the order written. Worn when owned (the shop's locker).
+ *   priced   the catalogue file's items, numbered in the order written, from 1 or the row's own first number. Worn when owned (the shop's locker).
+ *            A slot may have a second row of its own first number: the looks that were earned until 24 December 2026 in
+ *            Agent 00X, Hunger Trials and Grand Burglary keep their numbers (61 on) there, and `e` in the store keeps them for
+ *            whoever had earned one.
  *   earned   cfg.earned, numbered from 61. Never sold and not in the catalogue: { slot, no, name, rarity, desc, how (what to
  *            do, in words), of (how many), at() (how far the player has got, from the game's own save or count()) }.
  *            Once earned it stays earned.
@@ -30,7 +33,7 @@
  *   cfg: game     folder name, the same as the catalogue's
  *        store    localStorage key: { v: 1, w: what is worn (the wire string), e: ['s61'...] earned, c: { counter: n }, n: [] told, q: 1 quiet }
  *        slots    [{ id (the catalogue's slot), key (one letter for the wire string), label, plain, plainDesc }]
- *        desc     { slot: ['a line for item 1', ...] } for the priced looks
+ *        desc     { slot: ['a line for item 1', ...] } for the priced looks, in catalogue order (a second row's follow on)
  *        earned   see above
  *        changed(worn)   what this player wears changed: { slot: number }, 0 for plain
  *        button(open)    make and place the Locker button, return it; it is removed again if the player may not see it
@@ -38,7 +41,8 @@
  *                 thumbYaw, sway: { slot: radians } (swing to and fro by that much instead of turning right round) } or null for none
  *        THREE()  three.js, when the preview is first opened
  *        show(el), hide(el)   optional: how the game shows a full-screen panel (default: el.hidden)
- *        theme    CSS variables for the screen (see css()), es: { English: Spanish } for the game's own looks
+ *        wrap     true to let the tabs take two rows on a phone, for a game whose type is too wide for one (more than six always may)
+ *        theme    CSS variables for the screen (see css(); mark: the "worn" colour, for a light panel where acc is too pale), es: { English: Spanish } for the game's own looks
  *   kit.worn()           { slot: number } for this player, only what they may wear right now
  *   kit.wire()           the same as a string, e.g. "s3f61" ('' when plain)
  *   kit.parse(string)    anyone's string to { slot: number }; anything unknown is 0 (plain), so a bad string is harmless
@@ -47,7 +51,7 @@
  *   kit.won(el)          on the results screen after a win: records it, and may put one small note in el (an earned look,
  *                        or, from the third win and only until dismissed once, that the Locker is there)
  *   kit.lost(el)         on any other results screen: only takes an old note away
- *   kit.open(), kit.close(), kit.on() (may this player see the Locker?)
+ *   kit.open(), kit.close(), kit.on() (may this player see the Locker?), kit.owns(item) (is it theirs to wear?)
  *
  * Nothing is sold here. A priced look comes out of the game's drops (cosmetics.js Drops): the Locker says what the chance
  * is and what a drop costs, and its button opens the shop over the game (gameshop.js), where every purchase is made.
@@ -101,7 +105,7 @@
     if (document.getElementById('lkCss')) return;
     var st = el('style'); st.id = 'lkCss'; st.textContent = [
       '.lk{--lk-bg:rgba(9,13,24,.86);--lk-panel:#161d2e;--lk-tile:#1f283c;--lk-ink:#f4f1ea;--lk-dim:#b3bac8;--lk-line:rgba(255,255,255,.16);--lk-acc:#e8c46a;--lk-acc-ink:#1d1a10;--lk-stage:radial-gradient(circle at 50% 38%,#3a4763,#161d2e 78%);--lk-title:inherit;--lk-font:system-ui,sans-serif;--lk-r:10px;',
-      'position:fixed;inset:0;z-index:70;background:var(--lk-bg);color:var(--lk-ink);font-family:var(--lk-font);font-size:15px;line-height:1.4;display:flex;align-items:center;justify-content:center;text-align:left;',
+      'position:fixed;inset:0;z-index:2147482500;background:var(--lk-bg);color:var(--lk-ink);font-family:var(--lk-font);font-size:15px;line-height:1.4;display:flex;align-items:center;justify-content:center;text-align:left;',
       'padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}',
       '.lk[hidden]{display:none!important}.lk *{box-sizing:border-box}.lk [hidden]{display:none!important}',
       '.lk-card{width:min(1080px,100%);height:min(680px,100%);display:grid;grid-template:auto minmax(0,1fr)/minmax(250px,36%) minmax(0,1fr);gap:12px 18px;background:var(--lk-panel);border:1px solid var(--lk-line);border-radius:calc(var(--lk-r) + 4px);padding:16px 18px}',
@@ -120,12 +124,14 @@
       '.lk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px;align-content:start;overflow:auto;min-height:0;padding:3px;margin:-3px;scrollbar-width:thin;scrollbar-color:var(--lk-line) transparent}',
       '.lk .lk-t{display:flex;flex-direction:column;gap:2px;padding:6px 6px 9px;background:var(--lk-tile);border:2px solid transparent;border-radius:var(--lk-r);text-align:left;font-size:14px}.lk-t canvas{width:100%;aspect-ratio:1;display:block;border-radius:calc(var(--lk-r) - 4px);background:var(--lk-stage);margin-bottom:5px}',
       '.lk-t span{padding:0 4px;line-height:1.25}.lk-t small{padding:0 4px;font-size:13px;font-weight:500;color:var(--lk-dim)}.lk-t span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rc);margin-right:6px}.lk-t.pl span::before{display:none}',
-      '.lk-t:hover{border-color:var(--lk-line)}.lk .lk-t[aria-pressed=true]{border-color:var(--lk-acc)}.lk-t.worn small{color:var(--lk-acc);font-weight:600}',
+      '.lk-t:hover{border-color:var(--lk-line)}.lk .lk-t[aria-pressed=true]{border-color:var(--lk-mark,var(--lk-acc))}.lk-t.worn small{color:var(--lk-mark,var(--lk-acc));font-weight:600}',
       '.lk button:focus-visible,.lk a:focus-visible,.padnav .lk button:focus,.padnav .lk a:focus{outline:2px solid var(--lk-ink);outline-offset:2px}',
       '.lk-note{position:relative;z-index:1;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;justify-content:center;margin:10px 0;padding:8px 10px 8px 14px;border:1px solid rgba(255,255,255,.22);border-radius:10px;font:600 14px/1.35 system-ui,sans-serif;color:#f4f1ea;background:rgba(12,17,30,.78);pointer-events:auto}',
       '.lk-note[hidden]{display:none!important}.lk-note button{font:600 14px/1.2 system-ui,sans-serif;color:inherit;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:8px;min-height:40px;min-width:40px;padding:6px 12px;cursor:pointer}',
-      '@media (max-width:640px) and (min-height:481px),(max-width:640px) and (orientation:portrait){.lk{padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}.lk-card{height:100%;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);gap:10px;padding:12px}.lk-head h2{font-size:23px;flex:1}.lk-x{margin:0}.lk-tabs{order:3;flex:1 0 100%;flex-wrap:nowrap;gap:5px}.lk .lk-tabs button{flex:1 1 auto;padding:7px 6px;font-size:14px}.lk-stage{flex:0 0 auto;height:clamp(64px,46vh - 160px,300px);min-height:0}.lk-info{min-height:112px;max-height:38vh;overflow:auto}.lk-grid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}}',
+      '@media (max-width:640px) and (min-height:481px),(max-width:640px) and (orientation:portrait){.lk{padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}.lk-card{height:100%;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);gap:10px;padding:12px}.lk-head h2{font-size:23px;flex:1}.lk-x{margin:0}.lk-tabs{order:3;flex:1 0 100%;flex-wrap:nowrap;gap:5px}.lk-tabs.lk-many{flex-wrap:wrap}.lk .lk-tabs button{flex:1 1 auto;padding:7px 6px;font-size:14px}.lk .lk-many button{flex-basis:22%}.lk-stage{flex:0 0 auto;height:clamp(64px,46vh - 160px,300px);min-height:0}.lk-info{min-height:112px;max-height:38vh;overflow:auto}.lk-grid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}}',
+      '@media (max-width:410px) and (orientation:portrait){.lk-tabs{gap:4px}.lk .lk-tabs button{padding:7px 3px;font-size:13px}}',
       '@media (max-height:480px) and (orientation:landscape){.lk{padding-top:8px;padding-bottom:8px}.lk-card{height:100%;padding:8px 12px;gap:8px 14px;grid-template-columns:minmax(0,40%) minmax(0,1fr)}.lk-head h2{font-size:21px}.lk-left{gap:8px}.lk-info{min-height:0;max-height:62%;overflow:auto;gap:3px;font-size:14px}.lk-stage{min-height:70px}.lk-nm b{font-size:16px}.lk-tabs button{min-height:40px}.lk-b{min-height:40px;padding:7px 14px}.lk-grid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:7px}}',
+      '@media (max-height:480px) and (orientation:landscape){.lk .lk-many button{padding:7px 8px;font-size:14px}}',
       '@media (max-height:480px) and (max-width:620px) and (orientation:landscape){.lk-tabs button{padding:7px 9px;font-size:14px}.lk-head{gap:8px}.lk-x{padding:7px 10px}}'
     ].join('\n'); document.head.appendChild(st);
   }
@@ -140,11 +146,11 @@
     var SLOT = {}, KEYS = {}, ITEMS = {}, ORDER = {};
     cfg.slots.forEach(function (s) {
       SLOT[s.id] = s; KEYS[s.key] = s.id; ITEMS[s.id] = {}; ORDER[s.id] = [];
-      var c = def.slots.filter(function (x) { return x[0] === s.id; })[0];
-      if (c) runs(c[2]).forEach(function (r, i) {
+      var at = 0;
+      def.slots.filter(function (x) { return x[0] === s.id; }).forEach(function (c) { runs(c[2]).forEach(function (r, i) {
         var no = (c[3] || 1) + i;
-        put({ slot: s.id, no: no, id: def.prefix + '-' + s.id + '-' + slug(r.name), name: r.name, rarity: r.rarity, desc: ((cfg.desc || {})[s.id] || [])[i] || '' });
-      });
+        put({ slot: s.id, no: no, id: def.prefix + '-' + s.id + '-' + slug(r.name), name: r.name, rarity: r.rarity, desc: ((cfg.desc || {})[s.id] || [])[at++] || '' });
+      }); });
     });
     (cfg.earned || []).forEach(function (e) { if (e.no < FIRST_EARNED) throw new Error('lockerkit: earned looks are numbered from ' + FIRST_EARNED); put(Object.assign({ earn: true }, e)); });
     function put(it) { if (ITEMS[it.slot][it.no]) throw new Error('lockerkit: two looks are ' + it.slot + ' ' + it.no); ITEMS[it.slot][it.no] = it; ORDER[it.slot].push(it); }
@@ -187,8 +193,8 @@
     function shop() { var C = cos(); return !!(def.live && C && C.on && C.on()); }
     function on() { return free() || shop(); }
     function owns(it) {
-      if (free()) return true;
-      if (it.earn) return isEarned(it);
+      if (free() || isEarned(it)) return true;      // (isEarned: also a look earned before it moved into the drops)
+      if (it.earn) return false;
       if (!shop()) return false;
       if (window.GameShop && GameShop.OPEN && GameShop.can(it.id)) return true;       // (just won in the shop: the wallet here may still be catching up)
       try { return cos().owned().items.indexOf(it.id) >= 0; } catch (e) { return false; }
@@ -208,7 +214,7 @@
     }
     // the item names' prices and what is owned: fetched only for someone who may see the Locker, or once the shop is live
     function wake() {
-      if (free() || def.live) load1();
+      if (free() || (def.live && (!window.GameShop || GameShop.OPEN))) load1();   // (nothing to buy or own while payments are off)
       refresh();
     }
     var woke = null;
@@ -236,7 +242,7 @@
       if (ui) return ui; css();
       var r = el('section', 'lk screen'); r.classList.toggle('screen', !!cfg.show); r.id = 'locker'; r.hidden = true; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', 'Locker');
       Object.keys(cfg.theme || {}).forEach(function (k) { r.style.setProperty('--lk-' + k, cfg.theme[k]); });
-      var card = el('div', 'lk-card'), head = el('div', 'lk-head'), tabs = el('div', 'lk-tabs'), x = el('button', 'lk-b lk-x', 'Done'), left = el('div', 'lk-left'), stage = el('div', 'lk-stage'), cv = el('canvas'), tg = el('div', 'lk-tag'), info = el('div', 'lk-info'), grid = el('div', 'lk-grid');
+      var card = el('div', 'lk-card'), head = el('div', 'lk-head'), tabs = el('div', cfg.slots.length > 6 || cfg.wrap ? 'lk-tabs lk-many' : 'lk-tabs'), x = el('button', 'lk-b lk-x', 'Done'), left = el('div', 'lk-left'), stage = el('div', 'lk-stage'), cv = el('canvas'), tg = el('div', 'lk-tag'), info = el('div', 'lk-info'), grid = el('div', 'lk-grid');
       x.id = 'lockerDone'; tabs.setAttribute('role', 'tablist'); info.setAttribute('aria-live', 'polite'); cv.setAttribute('aria-hidden', 'true'); grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', 'Looks');
       head.append(el('h2', '', 'Locker'), tabs, x); stage.append(cv, tg); left.append(stage, info); card.append(head, left, grid); r.appendChild(card); document.body.appendChild(r);
       cfg.slots.forEach(function (s) { var b = el('button', '', s.label); b.setAttribute('role', 'tab'); b.dataset.slot = s.id; b.onclick = function () { pick(s.id, worn()[s.id]); }; tabs.appendChild(b); });
@@ -362,7 +368,7 @@
     function won(host) {
       count('wins'); dropNote(); if (!on() || !host) return;
       var fresh = S.e.filter(function (x) { return S.n.indexOf(x) < 0; }), it = null;
-      if (fresh.length) { var f = fresh[fresh.length - 1], s = KEYS[f[0]]; it = s && ITEMS[s][+f.slice(1)]; S.n = S.e.slice(); save(); }
+      if (fresh.length) { var f = fresh[fresh.length - 1], s = KEYS[f[0]]; it = s && ITEMS[s][+f.slice(1)]; if (it && !it.earn) it = null; S.n = S.e.slice(); save(); }
       if (it) putNote(host, T('New look earned: {name}', { name: T(it.name) }), 'Wear it', function () { wear(it.slot, it.no); });
       else if (counter('wins') >= 3 && !S.q) { S.q = 1; save(); putNote(host, T('There are other looks to try in the Locker.'), 'Open Locker', open); }   // once, ever
     }
@@ -377,8 +383,8 @@
     if (CAP) { CAP.onChange(wake); CAP.ready.then(wake); }
     sync(); setTimeout(wake, 0);
 
-    var kit = { on: on, worn: worn, wire: function () { return wireOf(worn()); }, parse: parse, wireOf: wireOf, wear: wear, count: count, best: best, counter: counter, won: won, lost: dropNote, sync: sync, open: open, close: close, items: ORDER, cfg: cfg, live: !!def.live };
-    if (navigator.webdriver) { (window.__lockers = window.__lockers || {})[cfg.game] = kit; Object.assign(kit, { pick: pick, isOpen: isOpen, owns: owns, state: function () { return JSON.parse(JSON.stringify(S)); }, busyThumbs: function () { return queue.length; }, turn: function (y) { yaw = y; spin = false; } }); }
+    var kit = { on: on, worn: worn, wire: function () { return wireOf(worn()); }, parse: parse, wireOf: wireOf, wear: wear, count: count, best: best, counter: counter, won: won, lost: dropNote, sync: sync, owns: owns, open: open, close: close, items: ORDER, cfg: cfg, live: !!def.live };
+    if (navigator.webdriver) { (window.__lockers = window.__lockers || {})[cfg.game] = kit; Object.assign(kit, { pick: pick, isOpen: isOpen, state: function () { return JSON.parse(JSON.stringify(S)); }, busyThumbs: function () { return queue.length; }, button: function () { return btn; }, turn: function (y) { yaw = y; spin = false; } }); }
     return kit;
   }
   window.BackRoomLockerKit = { create: create, FIRST_EARNED: FIRST_EARNED };

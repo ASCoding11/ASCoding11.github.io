@@ -7,7 +7,7 @@
  *   chase   Coast Road: the helicopter shot down with the car gun, a saloon taken from its crew and driven, no shots at all
  *   free, jobs   the rest
  *   saves   old and damaged saves; kept once earned; nobody without the Locker is told about looks
- *   looks   the six looks these earn: only for what they say, never priced
+ *   looks   every goal and medal together give no look
  *   fit     the mission list, the pause screen (kept, lost, still possible) and the results, wrecks too, in both languages, at four sizes; the list by arrow keys
  * SHOTS=<folder> keeps pictures.
  */
@@ -65,7 +65,8 @@ run({
       // broken after the checkpoint, then tried again from it: whole again, because that part is played again
       fresh(); garden(); Q.down(V.guards[3], {}); t.start('villa', RP.Run.cp); off(); fin(); o.redo = Q.has('villa', 'hands');
       // the alarm for real: a loud shot, then out of sight until they give up
-      fresh(); V.graceT = 0; RP.G.player.graceT = 0; garden(); const a = V.guards[3]; RP.Combat.noise(a.pos, 80, 'shot', V.player); t.step(40); o.up = RP.Alert.level; V.mission.reinforce = false; Q.at(-60, RP.W.ground(-60, 26, 60).y, 26); for (let i = 0; i < 400 && RP.Alert.level; i++) t.step(30); o.quiet = [RP.Alert.level, Math.round(V.time)]; o.notYet = Q.has('villa', 'lose'); fin(); o.lose = Q.has('villa', 'lose');
+      fresh(); V.graceT = 0; RP.G.player.graceT = 0; garden(); const a = V.guards[3]; RP.Combat.noise(a.pos, 80, 'shot', V.player); Q.until(() => RP.Alert.level > 0, 240);   // (the first to hear it needs a second or two to call it in)
+      o.up = RP.Alert.level; V.mission.reinforce = false; Q.at(-60, RP.W.ground(-60, 26, 60).y, 26); for (let i = 0; i < 400 && RP.Alert.level; i++) t.step(30); o.quiet = [RP.Alert.level, Math.round(V.time)]; o.notYet = Q.has('villa', 'lose'); fin(); o.lose = Q.has('villa', 'lose');
       // still ringing at the end: no. Never rung: no.
       fresh(); garden(); off(); RP.Alert.set(1); fin(); o.ringing = Q.has('villa', 'lose'); fresh(); garden(); off(); fin(); o.never = Q.has('villa', 'lose');
       // the alarm up at the checkpoint, and a retry that starts in the quiet: that is not losing them
@@ -85,7 +86,7 @@ run({
   async piazza(b) {
     const p = await open(b), r = await p.evaluate(() => {
       const t = window.__RP__, o = {}, V = RP.G, S = id => Q.has('piazza', id), calm = () => V.guards.forEach(g => { g.stagger = 1e9; g.fireCd = 1e9; g.nadeT = 1e9; }), W = RP.Weapons.DEFS;
-      const fresh = () => { RP.save.goals = undefined; Q.lines = []; t.start('piazza'); V.player.godT = 1e9; Q.at(0.5, 5.2, -4); t.step(3); calm(); }, wave = () => { V.guards.forEach(g => { if (g.alive) g.takeDamage(9999, {}); }); t.step(3); calm(); }, done = () => { V.guards.forEach(g => { g.alive = false; }); Q.end(); Q.at(30, 13.1, -20); t.step(260); return V.over; };
+      const fresh = () => { RP.save.goals = undefined; Q.lines = []; t.start('piazza'); V.player.godT = 1e9; Q.at(0.5, 5.2, -4); t.step(3); calm(); }, men = () => { for (let i = 0; i < 200 && V.mission.next; i++) t.step(5); }, wave = () => { men(); const n = V.mission.step; for (let i = 0; i < 4 && V.mission.step === n; i++) { V.guards.forEach(g => { if (g.alive) g.takeDamage(9999, {}); }); t.step(3); } calm(); }, done = () => { V.guards.forEach(g => { g.alive = false; }); Q.end(); Q.at(30, 13.1, -20); t.step(260); return V.over; };
       const gun = id => { RP.Player.equip(V.player, id, true); t.step(40); Q.tap('fire', 3); t.step(10); };
       fresh(); gun('corsa'); o.shots = V.player.shots; wave(); wave(); wave(); o.over = done(); o.pistol = S('pistol');
       fresh(); gun('corsa'); gun('tern'); gun('tern'); o.lost = Q.said('Goal lost: Fire'); wave(); o.cp = RP.Run.cp; t.start('piazza', RP.Run.cp); done(); o.mended = S('pistol');
@@ -93,10 +94,10 @@ run({
       // a real grenade between two men, then one at a man on his own, then two men with one each
       const pair = (d, n) => { fresh(); const L = V.guards.filter(g => g.alive); L.forEach((g, i) => { g.pos.set(i < 2 ? -1 + i * d : 40, i < 2 ? 5 : 60, -24); g.hp = 100; g.armour = 0; }); for (let i = 0; i < n; i++) RP.Combat.throwProj('frag', V.player, new THREE.Vector3(i ? -1 + d : n > 1 ? -1 : -1 + d / 2, 5.6, -24), new THREE.Vector3(0, 0, 0), Object.assign({}, W.frag, { fuse: 0.5 + i * 0.5 })); t.step(80); return S('nade'); };
       o.two = pair(4, 1); o.one = pair(16, 1); o.each = pair(16, 2);
-      // by hand: the game's own punches at tired men; bullets don't count, and what is done by the checkpoint is remembered
-      const punch = () => { const P = V.player, g = V.guards.filter(g => g.alive)[0]; g.hp = 5; g.armour = 0; RP.Player.equip(P, 'fists', true); t.step(30); for (let i = 0; i < 40 && g.alive; i++) { P.pos.set(g.pos.x, g.pos.y, g.pos.z + 1); P.yaw = RP.Cam.yaw = Math.PI; t.press('fire', i % 2 === 0); t.step(6); } t.press('fire', false); return !g.alive; };
+      // by hand: the game's own punches at tired men, out in the open (some of them come in by an alley, with a wall beside them); bullets don't count, and what is done by the checkpoint is remembered
+      const punch = () => { const P = V.player, g = V.guards.filter(g => g.alive)[0]; g.hp = 5; g.armour = 0; g.pos.set(-1, 5, -24); RP.Player.equip(P, 'fists', true); t.step(30); for (let i = 0; i < 40 && g.alive; i++) { P.pos.set(g.pos.x, g.pos.y, g.pos.z + 1); P.yaw = RP.Cam.yaw = Math.PI; t.press('fire', i % 2 === 0); t.step(6); } t.press('fire', false); return !g.alive; };
       fresh(); V.guards.slice(0, 4).forEach(g => Q.down(g, { bullet: true, weapon: W.corsa })); o.shot = S('close');
-      fresh(); o.fists = [punch(), punch()]; o.notTwo = S('close'); wave(); t.start('piazza', RP.Run.cp); V.player.godT = 1e9; calm(); o.fists.push(punch()); o.close = S('close'); return o;
+      fresh(); o.fists = [punch(), punch()]; o.notTwo = S('close'); wave(); t.start('piazza', RP.Run.cp); V.player.godT = 1e9; men(); calm(); o.fists.push(punch()); o.close = S('close'); return o;
     });
     console.log('piazza', JSON.stringify(r)); ok(r.shots > 0 && r.over && r.pistol, 'only a pistol fired', r); ok(r.lost === 1 && r.cp > 0 && !r.mended && r.redo, 'a rifle fired breaks it, said once, for good once past a checkpoint', r);
     ok(r.two && !r.one && !r.each, 'two men with one grenade: not one, and not one each', r); ok(!r.shot && r.fists.every(Boolean) && !r.notTwo && r.close, 'three men by hand, over a retry', r);
@@ -110,13 +111,13 @@ run({
       RP.settings.targeting = 'free'; t.press('aim', true); for (let n = 0; n < 6000 && !S('heli'); n++) { const c = h.pos, q = RP.R.camera.position; RP.Cam.yaw = Math.atan2(c.x - q.x, c.z - q.z); RP.Cam.pitch = Math.atan2(c.y - q.y, Math.hypot(c.x - q.x, c.z - q.z)); t.press('fire', true); t.step(1); RP.Alert.set(4); RP.Alert.seen(P.pos); P.pos.set(a[0], P.pos.y, a[1]); } t.press('fire', false); t.press('aim', false); o.shotDown = S('heli') && P.shots;
       // a saloon pulls up for a man on foot, its crew get out, and it is there for the taking
       fresh(); const Z = V.player; Q.at(a[0], a[2], a[1]); V.mission.step = 0; const c = RP.Vehicles.chaser(45); Q.until(() => c.ai.out, 2400); o.out = c.ai.out; t.step(60); V.guards.forEach(g => { if (g.alive) g.takeDamage(9999, {}); }); o.hp = Math.round(c.hp);
-      const s = Math.sin(c.yaw), k = Math.cos(c.yaw), d = c.ty.wid / 2 + 0.7; Z.pos.set(c.pos.x + k * d, c.pos.y, c.pos.z - s * d); t.step(20); Q.tap('interact'); o.in = Z.vehicle === c; const x0 = c.pos.clone(); t.move(0, 1); t.step(120); t.move(0, 0); o.drives = [Math.round(c.v), Math.round(c.pos.distanceTo(x0))]; o.early = S('saloon');
+      const s = Math.sin(c.yaw), k = Math.cos(c.yaw), d = c.ty.wid / 2 + 0.7; Z.pos.set(c.pos.x + k * d, c.pos.y, c.pos.z - s * d); t.step(20); Q.tap('interact'); o.in = Z.vehicle === c; for (o.climb = 0; RP.G.time < Z.busyT && o.climb < 90; o.climb++) t.step(1); const x0 = c.pos.clone(), R = RP.Pursuit.road(); for (let n = 0; n < 120; n++) { const q = R.at(R.where(c.pos, null, {}).s + 9, 0, {}); t.move(-RP.M.clamp(RP.M.wrap(Math.atan2(q.x - c.pos.x, q.z - c.pos.z) - c.yaw) * 2.5, -1, 1), 1); t.step(1); } t.move(0, 0); o.drives = [Math.round(c.v), Math.round(c.pos.distanceTo(x0))]; o.early = S('saloon');
       const town = v => { v.pos.set(1450, 20.2, -56); v.v = 0; t.step(3); return S('saloon'); }; V.mission.step = 3; o.saloon = town(c); fresh(); const sp = RP.Vehicles.spawn('spider', a[0], a[1], 0, null, a[2]); Q.at(a[0], a[2], a[1]); t.step(30); RP.Vehicles.enter(V.player, sp); V.mission.step = 3; o.spider = town(sp);
       // not while the crew is still in it
       fresh(); Q.at(a[0], a[2], a[1]); const w = RP.Vehicles.chaser(45); w.pos.copy(V.player.pos).add(new THREE.Vector3(1.6, 0, 0)); o.crewed = RP.Vehicles.near(V.player) === w; return o;
     });
     console.log('chase', JSON.stringify(r)); ok(r.over && r.hush && r.res.goals === '+new,-,xlost', 'to sea without a shot', r.res); ok(r.lost === 1 && !r.broken, 'one shot breaks it', r); ok(r.heli && r.shotDown > 20, 'the helicopter comes, and falls to the SMG', r);
-    ok(r.out && r.in && r.hp > 0 && r.drives[0] > 8 && r.drives[1] > 8, 'a saloon can be taken from its crew, and drives', r); ok(!r.early && r.saloon && !r.spider && !r.crewed, 'into the town in it; a Spider does not count, nor can a full one be taken', r);
+    ok(r.out && r.in && r.hp > 0 && r.climb < 70 && r.drives[0] > 8 && r.drives[1] > 8, 'a saloon can be taken from its crew, and drives', r); ok(!r.early && r.saloon && !r.spider && !r.crewed, 'into the town in it; a Spider does not count, nor can a full one be taken', r);
   },
   async free(b) {
     const p = await open(b), r = await p.evaluate(() => {
@@ -155,13 +156,8 @@ run({
     ok(r.on === 1 && !r.lines.length && r.kept[1] === 'goal on', 'kept after a reload, and a later run that breaks it says nothing and takes nothing', r); ok(!r.locker && !/locker|\blooks?\b/i.test(r.words), 'no word of looks to somebody who can’t see the Locker');
   },
   async looks(b) {
-    const p = await open(b), r = await p.evaluate(async cat => {
-      const K = RP.Locker.kit, L = RP.Goals.list, o = { bad: [] }, NEW = [['suit', 63, 'villa', ['guests', 'hands', 'lose']], ['finish', 63, 'piazza', ['pistol', 'nade', 'close']], ['shades', 63, 'free', ['kinds', 'villa']], ['car', 63, 'chase', ['hush']], ['car', 64, 'job-high', ['dent']]], key = { suit: 's', finish: 'f', shades: 'g', car: 'c' }, has = (s, n) => K.state().e.includes(key[s] + n);
-      NEW.forEach(([s, n, m, ids]) => { RP.save.goals = {}; Object.keys(L).forEach(k => { if (k !== m) RP.save.goals[k] = L[k].map(g => g.id); }); RP.save.goals[m] = ids.slice(1); if (m === 'chase') RP.save.goals[m] = ['heli', 'saloon']; K.sync(); if (has(s, n)) o.bad.push([s, n, 'too soon']); NEW.filter(q => q[2] !== m && !has(q[0], q[1])).forEach(q => o.bad.push(q)); RP.save.goals = {}; localStorage.removeItem('blacktie:locker'); K.count('x'); if (K.state().e.length) o.bad.push(['left over', K.state().e]); RP.save.goals[m] = ids; K.sync(); if (!has(s, n) || K.state().e.length !== 1) o.bad.push([s, n, 'not earned', K.state().e]); localStorage.removeItem('blacktie:locker'); RP.save.goals = {}; K.count('x'); });
-      RP.save.done = { 'job-sprint': { done: true, best: 30 }, 'job-high': { done: true, best: 56.1 }, 'job-launch': { done: true, best: 60 } }; K.sync(); if (has('suit', 64)) o.bad.push('a silver will do'); RP.save.done['job-high'].best = 56; K.sync(); if (!has('suit', 64)) o.bad.push('three golds');
-      o.priced = K.cfg.earned.filter(e => cat.includes(e.name)).map(e => e.name); o.n = K.cfg.earned.length; return o;
-    }, require('fs').readFileSync(require('path').resolve(__dirname, '../../shop/catalog/blacktie.js'), 'utf8'));
-    ok(!r.bad.length, 'each look for what it says and nothing less', r.bad); ok(!r.priced.length && r.n === 14, 'none of them is in the shop’s list', r);
+    const p = await open(b), r = await p.evaluate(() => { const K = RP.Locker.kit, L = RP.Goals.list; RP.save.goals = {}; Object.keys(L).forEach(k => { RP.save.goals[k] = L[k].map(g => g.id); }); RP.save.done = { 'job-sprint': { done: true, best: 1 }, 'job-high': { done: true, best: 1 }, 'job-launch': { done: true, best: 1 } }; K.sync(); return { e: K.state().e, n: (K.cfg.earned || []).length }; });
+    ok(!r.e.length && !r.n, 'every goal and medal gives no look', r);
   },
   async fit(b) {
     for (const lang of ['en', 'es']) for (const [w, h, touch] of [[1366, 768, 0], [844, 390, 1], [667, 375, 1], [390, 844, 1]]) {
@@ -170,10 +166,10 @@ run({
       await p.evaluate(() => { RP.save.goals = { villa: ['guests'], piazza: ['pistol', 'nade', 'close'] }; RP.save.done = { villa: { done: true, best: 125, ghost: true } }; document.getElementById('btnPlay').click(); }); let r = await read(); ok(!r.length, at + 'the list', r); await shot('list');
       // down the list with the arrows (a gamepad moves the same way): every card's goals come into view, whole
       r = await p.evaluate(() => { const L = document.getElementById('missionList'), f = L.getBoundingClientRect(), miss = [], all = [...L.querySelectorAll('.mcard')]; all[0].focus(); all.forEach((c, i) => { if (i) document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowDown', bubbles: true, cancelable: true })); if (document.activeElement !== c) miss.push('focus ' + i); const g = c.querySelector('.goals'); if (g) { const q = g.getBoundingClientRect(); if (q.top < f.top - 1 || q.bottom > f.bottom + 1) miss.push(c.dataset.m + ' ' + Math.round(q.top - f.top) + ' ' + Math.round(q.bottom - f.bottom)); } }); return miss; }); ok(!r.length, at + 'every goal can be read without a pointer', r);
-      // the pause screen: one kept, one lost, one still possible; then the other three missions and a job
+      // the pause screen: one kept, one lost, one still possible; then the other missions and a job
       await p.evaluate(() => { const t = window.__RP__; t.start('villa'); t.step(20); Q.down(RP.G.guards[0], {}); t.step(5); RP.emit('wantPause'); }); r = await read(); ok(!r.length, at + 'paused', r); await shot('pause');
       r = await p.evaluate(() => [...document.querySelectorAll('#pGoals .goal')].map(e => e.querySelector('i').textContent + e.querySelector('b').textContent).join()); ok(r === (lang === 'es' ? '✓Cumplida,✕Perdida,Posible' : '✓Achieved,✕Lost,Possible'), at + 'each says how it stands', r);
-      for (const id of ['piazza', 'chase', 'free', 'job-hold']) { await p.evaluate(id => { const t = window.__RP__; t.start(id); t.step(5); RP.emit('wantPause'); }, id); r = await read(); ok(!r.length, at + 'paused in ' + id, r); if (id === 'chase') await shot('pause-chase'); }
+      for (const id of ['piazza', 'chase', 'tail', 'door', 'free', 'job-hold']) { await p.evaluate(id => { const t = window.__RP__; t.start(id); t.step(5); RP.emit('wantPause'); }, id); r = await read(); ok(!r.length, at + 'paused in ' + id, r); if (id === 'chase') await shot('pause-chase'); }
       // wrecks: the reason, and the goals under it or beside it; and a medal with them
       await p.evaluate(() => { const t = window.__RP__; t.start('job-high'); t.step(40); const v = RP.Vehicles.near(RP.G.player); RP.Vehicles.enter(RP.G.player, v); t.step(60); Q.wreck(v); t.step(200); }); r = await read(); const w1 = await p.evaluate(() => [document.getElementById('resTitle').textContent, document.querySelector('#resGoals .goal').className, RP.G.over, RP.Goals.has('job-high', 'dent')]);
       ok(!r.length && w1[2] && !w1[3] && /off/.test(w1[1]) && w1[0] === (lang === 'es' ? 'Auto destrozado' : 'Car wrecked'), at + 'car wrecked: the goal is lost with it', [r, w1]); await shot('wreck-car');

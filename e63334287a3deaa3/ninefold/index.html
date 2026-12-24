@@ -46,7 +46,7 @@
 })();
 </script>
 <script src="/e63334287a3deaa3/stats.js" data-game="ninefold" data-board-in="#lbHold" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="ninefold" data-name="Sudoku" data-after="#lbBtn" data-icon defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="ninefold" data-name="Sudoku" data-after="#lbBtn" data-icon data-looks="../look2d.js ../pagelooks.js digits.js locker.js" data-locker="#lockerBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Sudoku: the daily sudoku (folder ninefold/, its name until December 2026), in the home page's look.
    Style brief
@@ -947,6 +947,7 @@ function checkDone() {
   // a wave of colour across the whole grid from the top left corner
   cells.forEach((c, i) => { c.style.setProperty('--d', ((Math.floor(i / 9) + i % 9) * 0.04) + 's'); });
   board.classList.remove('won'); void board.offsetWidth; board.classList.add('won');
+  if (window.PageWin) setTimeout(PageWin, 500);   // a won win effect (locker.js)
 }
 function shareText() {
   const day = today(), rec = dayRec(day), n = dayNum(day);

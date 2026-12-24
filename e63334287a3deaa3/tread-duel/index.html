@@ -260,7 +260,7 @@ body.nopicks #tUse{display:none}
   --kb-backdrop:rgba(10,11,14,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:540px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="tread-duel" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="tread-duel" data-name="Tank Duel" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="tread-duel" data-name="Tank Duel" data-looks="../look2d.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body class="inmenu">
@@ -1471,6 +1471,13 @@ function scorch(x, y, rad) {
 }
 function clearMarks() { if (BG.marks) BG.marks.getContext('2d').clearRect(0, 0, BG.marks.width, BG.marks.height); }
 
+// What locker.js (the looks to win) fills in, for someone who has the Locker; empty for everyone else, and never read by the
+// rules. tank(c, p, seat, part): part 0 is under the treads, part 1 stands in for the hull, barrel and turret when it returns
+// true. trail(c, shell): the tail behind a shell. boom(e): a tank has gone. over(c, dt): each frame, on top. wire(): what the
+// other player is sent. names(i): the names on the page
+// have just been written (i: and this player has won the round).
+var LOOK = { tank: null, trail: null, boom: null, over: null, wire: null, names: null };
+
 // ---------------------------------------------------------------- drawing things
 function drawCrate(c, x, y) {
   var top = y - RAISE * 0.8;
@@ -1482,22 +1489,8 @@ function drawCrate(c, x, y) {
   c.fillStyle = 'rgba(255,230,180,.35)'; c.fillRect(x + 0.07, top + 0.07, 0.86, 0.05);
 }
 
-function drawTank(c, p, i, an) {
-  var col = SEAT[i], dk = SEAT_D[i], S = G.S;
-  // shadow
-  c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(p.x + 0.07, p.y + 0.09, 0.46, 0.4, 0, 0, 6.3); c.fill();
-  c.save(); c.translate(p.x, p.y); c.rotate(p.a);
-  // treads
-  for (var s = -1; s <= 1; s += 2) {
-    var off = s < 0 ? p.tl : p.tr;
-    c.fillStyle = '#26262b'; rr(c, -0.42, s * 0.3 - 0.1, 0.84, 0.2, 0.09); c.fill();
-    c.save(); rr(c, -0.42, s * 0.3 - 0.1, 0.84, 0.2, 0.09); c.clip();
-    c.fillStyle = '#4a4a52';
-    var o = ((off * 1.6) % 0.12 + 0.12) % 0.12;
-    for (var k = -0.48 + o; k < 0.46; k += 0.12) c.fillRect(k, s * 0.3 - 0.1, 0.045, 0.2);
-    c.restore();
-    c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(-0.36, s * 0.3 - 0.095, 0.72, 0.03);
-  }
+function drawHull(c, p, i) {
+  var col = SEAT[i], dk = SEAT_D[i];
   // hull
   c.fillStyle = dk; rr(c, -0.36, -0.25, 0.72, 0.5, 0.1); c.fill();
   var gr = c.createLinearGradient(-0.3, -0.24, 0.2, 0.24); gr.addColorStop(0, shade(col, 1.25)); gr.addColorStop(1, col);
@@ -1517,6 +1510,24 @@ function drawTank(c, p, i, an) {
   var g2 = c.createRadialGradient(-0.09, -0.07, 0.02, -0.03, 0, 0.19); g2.addColorStop(0, shade(col, 1.3)); g2.addColorStop(1, shade(col, 0.82));
   c.fillStyle = g2; circ(c, -0.03, 0, 0.17);
   c.fillStyle = 'rgba(0,0,0,.28)'; circ(c, -0.08, 0.03, 0.055);
+}
+function drawTank(c, p, i) {
+  // shadow
+  c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(p.x + 0.07, p.y + 0.09, 0.46, 0.4, 0, 0, 6.3); c.fill();
+  c.save(); c.translate(p.x, p.y); c.rotate(p.a);
+  if (LOOK.tank) LOOK.tank(c, p, i, 0);
+  // treads
+  for (var s = -1; s <= 1; s += 2) {
+    var off = s < 0 ? p.tl : p.tr;
+    c.fillStyle = '#26262b'; rr(c, -0.42, s * 0.3 - 0.1, 0.84, 0.2, 0.09); c.fill();
+    c.save(); rr(c, -0.42, s * 0.3 - 0.1, 0.84, 0.2, 0.09); c.clip();
+    c.fillStyle = '#4a4a52';
+    var o = ((off * 1.6) % 0.12 + 0.12) % 0.12;
+    for (var k = -0.48 + o; k < 0.46; k += 0.12) c.fillRect(k, s * 0.3 - 0.1, 0.045, 0.2);
+    c.restore();
+    c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(-0.36, s * 0.3 - 0.095, 0.72, 0.03);
+  }
+  if (!LOOK.tank || !LOOK.tank(c, p, i, 1)) drawHull(c, p, i);
   c.restore();
   // rush: hot exhaust flicker; shield: a bubble
   if (p.rushT > 0 && Math.random() < 0.5) fx('ember', p.x - Math.cos(p.a) * 0.4, p.y - Math.sin(p.a) * 0.4, 1);
@@ -1644,7 +1655,7 @@ function render(dt) {
   }
   drawFX(g, true);
   // tanks
-  for (k = 0; k < 2; k++) { var p = S.P[k]; if (p.alive) drawTank(g, p, k, AN[k]); }
+  for (k = 0; k < 2; k++) { var p = S.P[k]; if (p.alive) drawTank(g, p, k); }
   // walls and crates stand over the tanks a little (a tank just above a wall slips behind it)
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(BG.wl, bx, by);
   g.setTransform(T * dpr, 0, 0, T * dpr, (V.ox + shx) * dpr, (V.oy + shy) * dpr);
@@ -1668,7 +1679,7 @@ function render(dt) {
     var col = s.rush ? '#ffb03a' : SEAT[s.o];
     g.fillStyle = 'rgba(0,0,0,.25)'; circ(g, s.x + 0.12, s.y + 0.16, 0.06);
     g.strokeStyle = rgba(col, 0.5); g.lineCap = 'round';
-    for (var t2 = 2; t2 < tr.length; t2 += 2) { g.globalAlpha = t2 / tr.length; g.lineWidth = 0.09 * t2 / tr.length; g.beginPath(); g.moveTo(tr[t2 - 2], tr[t2 - 1]); g.lineTo(tr[t2], tr[t2 + 1]); g.stroke(); }
+    if (!LOOK.trail || !LOOK.trail(g, s)) for (var t2 = 2; t2 < tr.length; t2 += 2) { g.globalAlpha = t2 / tr.length; g.lineWidth = 0.09 * t2 / tr.length; g.beginPath(); g.moveTo(tr[t2 - 2], tr[t2 - 1]); g.lineTo(tr[t2], tr[t2 + 1]); g.stroke(); }
     g.globalAlpha = 1;
     var sr = Math.max(0.085, 2.8 / T);                                  // never smaller than a few pixels on a phone
     g.fillStyle = rgba(col, 0.3); circ(g, s.x, s.y, sr * 2);
@@ -1676,6 +1687,7 @@ function render(dt) {
     g.fillStyle = col; circ(g, s.x, s.y, sr * 0.6);
   }
   drawFX(g, false);
+  if (LOOK.over) LOOK.over(g, dt);
   // words that float up (round results)
   for (i = 0; i < POPS.length; i++) {
     var P0 = POPS[i], u = P0.t / P0.life;
@@ -1762,7 +1774,7 @@ function onEvents(evs) {
         sfx('boom'); shake(0.9);
         fx('flash', e.x, e.y, 1, { r: 0.9 }); fx('fire', e.x, e.y, 26); fx('debris', e.x, e.y, 18, { col: SEAT_D[e.i] }); fx('debris', e.x, e.y, 10, { col: '#2c2c31' });
         fx('smoke', e.x, e.y, 14, { big: 1 }); fx('ring', e.x, e.y, 1, { r: 1.4, life: 0.4, col: '#ffd9a0' }); fx('spark', e.x, e.y, 18);
-        scorch(e.x, e.y, 0.75);
+        scorch(e.x, e.y, 0.75); if (LOOK.boom) LOOK.boom(e);
         break;
       case 'point':
         if (G.demo) break;
@@ -1771,6 +1783,7 @@ function onEvents(evs) {
           var who = nameOf(e.i), col = SEAT[e.i];
           banner('<div class="t" style="color:' + col + '">' + esc(G.cfg.mode === 'bot' ? (e.i ? TX('The bot takes it') : TX('Round to you!')) : G.cfg.mode === 'online' && e.i === ON.seat ? TX('Round to you!') : TX('{p} scores', { p: who })) + '</div>' +
             (e.self ? '<div class="s">' + esc(TX('Hit by their own shell')) + '</div>' : ''), 1700);
+          if (LOOK.names) LOOK.names(e.i);
         } else { sfx('draw'); banner('<div class="t">' + esc(TX('DRAW')) + '</div><div class="s">' + esc(TX('Both tanks knocked out')) + '</div>', 1700); }
         break;
       case 'timeup': if (!G.demo) { sfx('draw'); banner('<div class="t">' + esc(TX('TIME!')) + '</div><div class="s">' + esc(TX('Nobody scores this round')) + '</div>', 1700); } break;
@@ -2017,7 +2030,7 @@ function showOver() {
   var ag = $('againBtn');
   ag.disabled = net && !ON.host; ag.textContent = TX(net && !ON.host ? 'Waiting for the host…' : 'Rematch');
   $('oMenu').textContent = TX(net ? 'Leave room' : 'Menu');
-  showOnly('over');
+  showOnly('over'); if (LOOK.names) LOOK.names();
   if (cfg.mode === 'bot' || net) sfx(w === (net ? ON.seat : 0) ? 'win' : 'lose'); else sfx('win');
 }
 
@@ -2180,6 +2193,7 @@ function stateOf() {
     if (ON.m) o.m = ON.m;
     if (inOnline()) o.s = packWorld(G.S);
   } else if (inOnline()) o.g = packMe(G.S);
+  var lk = LOOK.wire && LOOK.wire(); if (lk) o.lk = lk;   // the looks worn (locker.js), left out when that's none
   return o;
 }
 function KI(k) { return k ? R.KINDS.indexOf(k) + 1 : 0; }
@@ -2230,7 +2244,7 @@ function onNode(uid, v) {
   if (!v || typeof v !== 'object') return;
   var ts = +v.ts || 0, o = Net.others[uid] || (Net.others[uid] = {});
   o.n = cleanName(v.n) || 'Tanker'; o.j = +v.j || ts; o.ts = ts;
-  o.m = v.m && typeof v.m === 'object' ? v.m : null;
+  o.m = v.m && typeof v.m === 'object' ? v.m : null; o.lk = typeof v.lk === 'string' ? v.lk.slice(0, 24) : '';
   if (!ON.hostUid) netRoles();
   if (ON.host) { if (uid === ON.opp && v.g && inOnline()) onGuest(v.g, ts); return; }
   if (uid !== ON.hostUid) return;
@@ -2471,6 +2485,7 @@ function renderLobby() {
   $('lobStart').hidden = !ON.host; $('lobStart').disabled = hum.length < 2;
   $('lobMsg').textContent = ON.host ? (hum.length < 2 ? TX('Send a friend the invite link. You can change the arena while you wait.') : TX('{p} is here. Start when you’re ready.', { p: hum[1].n }))
     : TX('Waiting for {p} to start the match.', { p: hum[0].n });
+  if (LOOK.names) LOOK.names();
 }
 function copyInvite() {
   var link = location.origin + '/#' + ON.room, el = $('lobMsg');
@@ -2545,6 +2560,7 @@ addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestA
 if (TEST) window.__td = { G: G, R: R, V: V, save: save, start: startMatch, menu: showMenu, over: showOver, layout: layout, keys: keys, EDGE: EDGE, TCH: TCH, FX: FX,
   input: function (i) { return inputFor(i); }, ev: function (evs) { onEvents(evs); }, freeze: function (on) { G.frozen = on !== false; },
   ON: ON, Net: Net, hostStart: hostStart, lobby: toLobby, openNet: openNet };
+window.TankLooks = { LOOK: LOOK, G: G, V: V, R: R, ON: ON, Net: Net, SEAT: SEAT, SEAT_D: SEAT_D, THEMES: THEMES, drawTank: drawTank, drawHull: drawHull, rr: rr, circ: circ, shade: shade };   // for locker.js
 
 layout();
 setMute(muted);

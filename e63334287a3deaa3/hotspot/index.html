@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="/e63334287a3deaa3/geo-data/geo.css">
 <script src="/e63334287a3deaa3/stats.js" data-game="hotspot" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="hotspot" data-name="Hotspot" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="hotspot" data-name="Hotspot" data-looks="../look2d.js ../pagelooks.js locker.js" data-locker="#lockerBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Hotspot: the globe fills the stage; the panel lists guesses from nearest to farthest. */
 .legend{position:absolute;left:10px;bottom:12px;z-index:3;display:flex;align-items:center;gap:6px;font:800 11px var(--f-u);color:var(--ink-3);pointer-events:none}
@@ -91,6 +91,12 @@ function placeTip() {
   t.hidden = false; t.style.left = p[0] + 'px'; t.style.top = p[1] + 'px';
   t.textContent = c.name + (tipId === st.answer && st.done ? '' : ' · ' + G.fmtKm(dist(tipId)));
 }
+// for the Locker (locker.js): the globe, and where its marker stands: the country tapped, else the answer once it's out, else the last guess
+window.HotspotPage = { globe, mark: () => {
+  if (!st) return null;
+  const id = tipId || (st.done ? st.answer : st.guesses[st.guesses.length - 1]); if (!id) return null;
+  return { id, up: st.done && id === st.answer ? (G.byId[id].area < 30000 ? 30 : 10) : 0 };
+} };
 function dist(id) { return G.borderKm(id, st.answer); }
 function styleOf(id) {
   if (!st) return null;
@@ -137,6 +143,7 @@ function guess(c) {
 }
 function finish(win, gaveUp) {
   st.done = true; st.win = win; st.gaveUp = !!gaveUp; st.t1 = Date.now(); tipId = null;
+  if (win && window.PageWin) setTimeout(PageWin, 640);   // a won win effect (locker.js), once the globe has turned to the answer
   if (st.mode === 'daily') {
     const n = st.guesses.length;
     G.Daily.finish(SLUG, st.day, { win, score: win ? n : null, tries: n, time: st.t0 ? (st.t1 - st.t0) / 1000 : null, dist: win ? bucket(n) : 'X' });

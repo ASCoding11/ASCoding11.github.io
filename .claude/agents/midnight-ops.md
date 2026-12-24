@@ -17,7 +17,7 @@ Midnight Ops (**preview, admin page only**; folder `ironveil`, display name `MO.
 ## Where it lives
 
 - Folder: `e63334287a3deaa3/ironveil/`: `index.html`, `es.js`, `js/` (the whole game: `core`, `geo`, `tex`, `render`, `sky`, `ground`, `phys`, `props`, `level`, `fx`, `weather` (snow, breath, fires), `audio`, `input`, `player`, `gunmodel`, `weapon`, `ragdoll` (how a soldier falls when he dies), `gear` (the soldiers' kit, summer and winter), `enemy`, `wounds` (blood, wound marks, rounds through a man), `hud`, `title` (the loading screen and title poster), `missions`, `mission`, `main`, and `maps/` with one file per mission), `preview.jpg`. `env/core.js`, `env/post.js`, `env/texgen.js`, `env/scans/`, `CREDITS-env.md` and `assets/lib/meshopt_decoder.js` are kept only because Ironwing loads them: don't delete or change them for this game.
-- Docs: the bullet for `e63334287a3deaa3/ironveil/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
+- Docs: `_docs/games/ironveil.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - When it opens: a card at the end of Shooters on the Back Room page (`e63334287a3deaa3/index.html`) with `preview.jpg` (1920 × 1200), a row in `GROUPS` in `e63334287a3deaa3/m/index.html` with the thumbnail `e63334287a3deaa3/m/thumbs/ironveil.jpg` (560 × 350), the typed addresses in `404.html`, and a What's new entry. Both pictures are already made.
 
 ## What it uses (detected from the code)
@@ -44,7 +44,7 @@ Midnight Ops (**preview, admin page only**; folder `ironveil`, display name `MO.
 
 ## How to work
 
-1. Read `CLAUDE.md`, then this game's README entry, then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
+1. Read `CLAUDE.md`, then this game's notes (see Docs above), then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
 2. Make the smallest change that does the job. One feature or fix per pull request; leave unrelated code alone.
 3. Any change players can notice gets an entry at the top of `NEWS` in `e63334287a3deaa3/news.js` (follow the how-to at the top of that file: date, next version, `kind`, short title, bullets written for players) and the Spanish for each new line in `e63334287a3deaa3/news-es.js`.
 4. Test by serving the repo (`python3 -m http.server` from the repo root) and opening `/e63334287a3deaa3/ironveil/` with Playwright (pre-installed; `require('playwright')`, `chromium.launch()`): a laptop size such as 1366×768, a phone in portrait (390×844) and sideways (844×390) with touch on. Check the console for errors.

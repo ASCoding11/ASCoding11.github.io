@@ -12,6 +12,8 @@
  *   PK.join(list) -> one geometry; PK.mat / PK.cut / PK.glow -> the materials (PK.hurt: tinted red)
  * All pictures share one texture and nearly everything shares PK.mat, so whole islands of furniture are one draw call.
  */
+// what the Locker (locker.js) hangs its drawings on; it stays empty for everyone who hasn't got one. Everything asks it first and draws the plain thing if there is no answer
+window.BedLooks = {};
 (function () {
   'use strict';
   window.BBPix = function (X) {

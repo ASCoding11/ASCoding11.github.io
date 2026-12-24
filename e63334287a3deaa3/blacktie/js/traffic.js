@@ -4,7 +4,8 @@
  *     (you, other cars, guards, bystanders), with a toot of the horn when you stand in their way.
  *   - Cars appear and leave out of sight in a window around the player (how many depends on the quality preset).
  *   - F by a slow or stopped one pulls the driver out: they run off (unhurt, like every bystander) and the car is yours.
- *   - Shooting a car, ramming it, or a fight nearby (alert 3+) makes the driver stop, get out and run.
+ *   - Shooting a car, ramming it, or a fight nearby (alert 3+) makes the driver pull over to the edge of the road, get out
+ *     and run along it, so that the road stays open.
  * Traffic runs on the 7 m coast road only, not down the bowl town's narrow street.
  * Drivers are ordinary bystander actors seated with the player's driving pose (RP.Vehicles.pose). Missions turn
  * traffic on with `traffic: true` (free roam and the coast-road chase).
@@ -13,10 +14,11 @@
   'use strict';
   var T = THREE, M = RP.M, W = RP.W;
   var TR = RP.Traffic = { list: [], on: false };
-  var COUNT = { low: 4, medium: 7, high: 10 }, LANE = 1.65, WINDOW = 260;
+  var COUNT = { low: 4, medium: 7, high: 10 }, LANE = 1.65, EDGE = 1.6, WINDOW = 260;   // (LANE: metres from the middle of the road; EDGE: how many times that when it pulls over)
   var line = null, cum = null;
   var TYPES = ['city', 'city', 'berlina', 'spider'];
-  var COLS = { city: ['#c8402f', '#e9e2cf', '#7fb2c4', '#e2b23a', '#3d6b4f', '#2d3f6b', '#9b9ea3'], berlina: ['#15171a', '#1d2026', '#6b6e72', '#d9d4c6', '#3a2a22'], spider: ['#8f1d22', '#1c2a3f', '#d9d4c6', '#1d1d1f'] };
+  var COLS = { city: ['#c8402f', '#e9e2cf', '#7fb2c4', '#e2b23a', '#3d6b4f', '#2d3f6b', '#9b9ea3'], berlina: ['#6b6e72', '#d9d4c6', '#4d5a50', '#7a3b2e', '#8a8f93'],   // (black ones are Halcyon's)
+    spider: ['#8f1d22', '#1c2a3f', '#d9d4c6', '#1d1d1f'] };
 
   function prep() {
     line = RP.map && RP.map.driveLine;
@@ -71,10 +73,17 @@
 
   TR.visible = visible;
   // ------------------------------------------------------------------ cars in and out
+  // TR.shut = [from, to] (metres along the road): closed to traffic (a road block). Nobody turns up there, and whoever comes to it
+  // draws in at the side and waits
+  TR.shut = null;
+  function shut(s, by) { return !!TR.shut && s > TR.shut[0] - by && s < TR.shut[1] + by; }
+  TR.empty = function () { TR.list.slice().forEach(function (v) { if (shut(v.traffic.s, 20) && !visible(v.pos.x, v.pos.y, v.pos.z)) despawn(v); }); };
   function spawnAt(s, dir) {
+    if (shut(s, 45)) return null;
     var lp = lanePoint(s, dir, _p);
     // room to appear: no car within 14 m
     for (var i = 0; i < RP.Vehicles.list.length; i++) { var o = RP.Vehicles.list[i]; if (Math.hypot(o.pos.x - lp.x, o.pos.z - lp.z) < 14) return null; }
+    if (RP.G.guards.concat(RP.G.civilians).some(function (g) { return !g.seat && Math.hypot(g.pos.x - lp.x, g.pos.z - lp.z) < 7 && !(lp.y != null && Math.abs(g.pos.y - lp.y) > 5); })) return null;   // (nor anybody standing there)
     var type = TYPES[Math.floor(Math.random() * TYPES.length)], cols = COLS[type];
     var v = RP.Vehicles.spawn(type, lp.x, lp.z, lp.h, cols[Math.floor(Math.random() * cols.length)]);
     if (!v) return null;
@@ -94,13 +103,19 @@
     var i = TR.list.indexOf(v); if (i >= 0) TR.list.splice(i, 1);
   }
   // the driver gets out on their side and runs; the car is left where it stands, ready to take
-  TR.eject = function (v, from) {
+  // (taken: the side the one who takes it comes in by; the driver leaves by the other door if there is room)
+  TR.eject = function (v, from, taken) {
     var t = v.traffic; if (!t) return;
-    var c = Math.cos(v.yaw), s = Math.sin(v.yaw), lx = v.ty.wid / 2 + 0.6, lz = v.ty.doorZ - 0.6;
-    var x = v.pos.x + lx * c + lz * s, z = v.pos.z - lx * s + lz * c;
-    t.a.stopFull(0.15);
-    var cv = RP.AI.spawnCiv({ x: x, z: z, y: v.pos.y, yaw: v.yaw + Math.PI / 2 }, { actor: t.a, wander: 0 });
-    if (cv) cv.scare(from || v.pos, 5);
+    var AB = RP.Aboard, sd = taken && AB.place(v, -taken) ? -taken : taken || 1, d = AB.place(v, sd) || AB.place(v, sd = -sd) || { x: v.pos.x - Math.sin(v.yaw) * 2.8, y: v.pos.y, z: v.pos.z - Math.cos(v.yaw) * 2.8, none: true };
+    var cv = RP.AI.spawnCiv({ x: d.x, z: d.z, y: d.y, yaw: v.yaw + sd * Math.PI / 2 }, { actor: t.a, wander: 0 });
+    if (d.none || !cv) t.a.stopFull(0.15);
+    if (cv) {
+      if (!d.none) cv.outT = AB.leave(t.a, v, sd, cv, { keep: !taken });
+      cv.scare(from || v.pos, 5);
+      // along the edge of the road, away from the trouble, and down there
+      var f = from || v.pos, on = (v.pos.x - f.x) * Math.sin(at(t.s, _q).yaw) + (v.pos.z - f.z) * Math.cos(_q.yaw), e = lanePoint(t.s + (on >= 0 ? 1 : -1) * (10 + Math.random() * 6), t.dir, _q, EDGE + 0.2), way = W.navOk(e.x, e.z) && W.path(cv.pos.x, cv.pos.z, e.x, e.z, 3000, v.pos.y);
+      if (way) { cv.path = way; cv.pathI = way.snapped ? 0 : 1; cv.fleeT = 9; }
+    }
     v.traffic = null; v.v = 0;
     var i = TR.list.indexOf(v); if (i >= 0) TR.list.splice(i, 1);
     TR.left.push(v);
@@ -117,7 +132,7 @@
     var p = RP.G.player, sP = sOf(p.pos.x, p.pos.z), n = COUNT[RP.R.qname] || 6, tries = 0;
     while (TR.list.length < n && tries++ < 40) {
       var s = sP + (Math.random() * 2 - 1) * WINDOW * 0.8;
-      if (s < 25 || s > TR.len - 25 || Math.abs(s - sP) < 30) continue;
+      if (s < 25 || s > TR.len - 25 || Math.abs(s - sP) < (mission.quiet || 30)) continue;
       spawnAt(s, Math.random() < 0.5 ? 1 : -1);
     }
     TR._spawnT = 0;
@@ -170,10 +185,18 @@
     var p = RP.G.player;
     if (p && p.alive) { if (p.vehicle) { if (p.vehicle !== v) test(p.vehicle.pos.x, p.vehicle.pos.z, p.vehicle.pos.y, p.vehicle.ty.wid / 2, p.vehicle.ty.len / 2, 'player', p.vehicle); } else test(p.pos.x, p.pos.z, p.pos.y, 0.4, 0.4, 'player'); }
     RP.Vehicles.list.forEach(function (o) { if (o !== v && o !== (p && p.vehicle)) test(o.pos.x, o.pos.z, o.pos.y, o.ty.wid / 2, o.ty.len / 2, 'car', o); });
-    RP.G.guards.forEach(function (g) { if (g.alive) test(g.pos.x, g.pos.z, g.pos.y, 0.4, 0.4, 'person'); });
+    RP.G.guards.forEach(function (g) { if (g.alive && !g.seat) test(g.pos.x, g.pos.z, g.pos.y, 0.4, 0.4, 'person'); });
     RP.G.civilians.forEach(function (cv) { test(cv.pos.x, cv.pos.z, cv.pos.y, 0.4, 0.4, 'person'); });
     t.who = who;
     return gap;
+  }
+  // a chase coming this way: you with Halcyon after you, or one of their cars
+  function chase(v) {
+    var L = RP.Pursuit.cars(), c = RP.G.player && RP.G.player.vehicle; if (!L.length) return false; if (c) L.push(c);
+    return L.some(function (f) {
+      var dx = v.pos.x - f.pos.x, dz = v.pos.z - f.pos.z, d = Math.hypot(dx, dz); if (f === v || Math.abs(f.v) < 10 || d > 75 || Math.abs(v.pos.y - f.pos.y) > 9) return false;
+      return d < 14 || (dx * Math.sin(f.yaw) + dz * Math.cos(f.yaw)) * Math.sign(f.v) > d * 0.3;
+    });
   }
   TR.step = function (v, dt) {
     var t = v.traffic, V = RP.Vehicles, p = RP.G.player;
@@ -185,19 +208,27 @@
     }
     // trouble: shot at, rammed, or a fight close by: stop and get out
     if (t.panic > 0 || (RP.Alert.level >= 3 && p && !p.vehicle && p.pos.distanceTo(v.pos) < 45)) {
-      t.panic = Math.max(t.panic, 0.01);
-      V.drive(v, dt, Math.abs(v.v) > 0.5 ? -1 : 0, 0, Math.abs(v.v) < 3);
-      if (Math.abs(v.v) < 1.2) { TR.eject(v, t.from); return; }
-      seat(v, t, dt); return;
+      t.panic = Math.max(t.panic, 0.01); t.pullT = (t.pullT || 0) + dt;
+      // to the edge of the road while the car still goes that way, then out
+      var e = lanePoint(t.s, t.dir, _p, EDGE), off = Math.hypot(e.x - v.pos.x, e.z - v.pos.z), g = lanePoint(t.s + t.dir * (3.5 + Math.abs(v.v) * 0.6), t.dir, _p, EDGE), turn = M.wrap(Math.atan2(g.x - v.pos.x, g.z - v.pos.z) - v.yaw);
+      if (off > 0.55 && Math.abs(turn) < 1 && t.pullT < 3.2 && !v.wall && ahead(v, t, 3) > 1.2) {
+        V.drive(v, dt, v.v > 7 ? -0.7 : v.v > 5 ? -0.2 : 0.7, M.clamp(turn * 2.6, -1, 1), false);
+      } else { t.pullT = 9; V.drive(v, dt, Math.abs(v.v) > 0.5 ? -1 : 0, 0, Math.abs(v.v) < 3); if (Math.abs(v.v) < 1.2) { v.hit = 0; TR.eject(v, t.from); return; } }
+      V.hitPeople(v); v.hit = 0; seat(v, t, dt); return;
     }
     // lane target: a point ahead along the road, further at speed
     // overtaking a car stopped in the lane (abandoned or parked): out into the other lane until past it
     t.passT = Math.max(0, (t.passT || 0) - dt);
-    var sp = Math.abs(v.v), look = 7 + sp * 0.7, lp = lanePoint(t.s + t.dir * look, t.dir, _p, t.passT > 0 ? -1 : 1);
+    // a chase coming through: over to the side of the road, slower, one blast on the horn
+    if ((t.chT = (t.chT || 0) - dt) <= 0) { t.chT = 0.15; var ch = chase(v); if (ch && !t.ch && !(t.hootT > RP.G.time)) { t.hootT = RP.G.time + 6; RP.Audio.horn(v.pos, 0.55, false, v.type); } t.ch = ch; }
+    var gate = TR.shut ? (t.dir > 0 ? TR.shut[0] - t.s : t.s - TR.shut[1]) : 1e9, held = gate < 70 && gate > -30;   // (metres to a stretch closed to traffic)
+    t.aside = M.approach(t.aside || 0, t.ch || held ? 1 : 0, t.ch || held ? 1.8 : 0.4, dt);
+    var sp = Math.abs(v.v), look = 7 + sp * 0.7, lp = lanePoint(t.s + t.dir * look, t.dir, _p, t.passT > 0 ? -1 : 1 + 0.45 * t.aside);
     var err = M.wrap(Math.atan2(lp.x - v.pos.x, lp.z - v.pos.z) - v.yaw);
     // speed: cruise, less for the bend coming (heading change over the next 30 m), less again for anything ahead
     var h0 = at(t.s, _q).yaw, h1 = at(t.s + t.dir * 30, _q).yaw, bend = Math.abs(M.wrap(h1 - h0));
-    var want = Math.min(t.cruise, M.clamp(16 - bend * 13, 5.5, 16));
+    var want = Math.min(t.cruise, M.clamp(16 - bend * 13, 5.5, 16), M.lerp(16, 6, t.aside));
+    if (held) want = Math.min(want, Math.max(0, (gate - 2) * 0.4));
     var gap = ahead(v, t, 6 + sp * 1.3);
     if (gap < Infinity) want = Math.min(want, Math.max(0, (gap - 2.2) * 0.85));
     // a car standing in the lane (abandoned, parked, the player's car nose to nose with us, a Halcyon car): after a
@@ -215,16 +246,16 @@
     // someone standing in front: wait, then sound the horn
     if (gap < 9 && t.who === 'player' && !(p && p.vehicle) && sp < 1) {
       t.waitT += dt; t.hornT -= dt;
-      if (t.waitT > 1.3 && t.hornT <= 0) { RP.Audio.horn && RP.Audio.horn(v.pos, t.waitT > 5 ? 0.9 : 0.22, t.waitT <= 5); t.hornT = 2.5 + Math.random() * 2; }
+      if (t.waitT > 1.3 && t.hornT <= 0) { RP.Audio.horn(v.pos, t.waitT > 5 ? 0.9 : 0.22, t.waitT <= 5, v.type); t.hornT = 2.5 + Math.random() * 2; }
     } else t.waitT = 0;
     var thr = v.v < want - 0.4 ? M.clamp((want - v.v) / 3, 0.3, 1) : v.v > want + 0.4 ? -M.clamp((v.v - want) / 3, 0.25, 1) : 0;
     if (Math.abs(err) > 2) thr = Math.min(thr, 0.2);
     V.drive(v, dt, thr, M.clamp(err * 2.4, -1, 1), want < 0.3 && sp < 0.6);
     V.hitPeople(v);
     // a hard knock (the player's car, a wall) or a long hold-up: an annoyed driver gives up and leaves the car
-    if (v.hit > 6) TR.hit(v, v.pos.clone(), true);
+    if (v.hit > 3) RP.Audio.crash(v.pos, v.hit * 0.11); if (v.hit > 6) TR.hit(v, v.pos.clone(), true);
     v.hit = 0;
-    t.stuck = sp < 0.5 && gap === Infinity ? t.stuck + dt : 0;
+    t.stuck = sp < 0.5 && gap === Infinity && !held ? t.stuck + dt : 0;
     if (t.stuck > 8 && !visible(v.pos.x, v.pos.y, v.pos.z)) { despawn(v); return; }
     seat(v, t, dt);
   };
@@ -252,7 +283,7 @@
   // a bullet in the bodywork, or a knock (`nudge`): the driver panics, except when nudged in a job
   TR.hit = function (v, from, nudge) {
     var t = v.traffic, m = RP.G.mission; if (!t) return;
-    if (nudge && m && m.def.job && !v.dead && !(t.panic > 0)) { if (!(t.bump > 0)) { t.bump = 1.2; RP.Audio.horn && RP.Audio.horn(v.pos, 0.5, true); } return; }
+    if (nudge && m && m.def.job && !v.dead && !(t.panic > 0)) { if (!(t.bump > 0)) { t.bump = 1.2; RP.Audio.horn(v.pos, 0.22, true, v.type); } return; }
     t.panic = 1; t.from = from;
   };
 })();

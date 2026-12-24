@@ -26,7 +26,7 @@
   const GUNS = [
     { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1.3, vk: 1.3, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20, smoke: 0.045,
       pose: { p: [0.1, -0.065, -0.30], r: [0, 0.1, -0.05] } },      // held higher and closer, a little turned in, so the gun and hands fill the lower right (until December 2026: p [0.105, -0.082, -0.37], r [0.05, 0.07, -0.10])
-    { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 85, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.86, vk: 4.42, pitch: 1.04, rEmpty: 2.45, rFull: 2.45, pouch: 8, smoke: 0.11, clip: true, sound: 'shot_rifle', act: 'action', zoom: 2,      // (the same .30-06 round as the M1903, so the same report, and its action cycling; until December 2026 the Thompson's shot played lower)
+    { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 85, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.86, vk: 4.42, pitch: 1.04, rEmpty: 2.45, rFull: 2.45, pouch: 8, smoke: 0.11, clip: true, sound: 'shot_rifle', act: 'action', zoom: 2, line: true,      // line: aimed, you look through its own sights, the tip of the front post where the round goes (24 December 2026, the owner's wish; the others stand lower); (the same .30-06 round as the M1903, so the same report, and its action cycling; until December 2026 the Thompson's shot played lower)
       pose: { p: [0.1, -0.064, -0.25], r: [0, 0.1, -0.05] } },      // (until December 2026: p [0.108, -0.09, -0.3], r [0.05, 0.07, -0.10])
     { name: 'M1903 SNIPER', mag: 5, reserve: 25, cap: 40, rpm: 60, auto: false, dmg: 150, far: 1, hip: 0.055, ads: 0, heatHip: 0.02, heatAds: 0, heat: 0, kick: 3.12, vk: 4.94, pitch: 1, rEmpty: 0, rFull: 0, pouch: 5, smoke: 0.16,
       bolt: true, scope: 4, adsRate: 9, eye: true, sound: 'shot_rifle',      // worked by hand; magnifies 4 times; slower to the eye; aimed, its `sight` (the eye point) goes to your eye
@@ -79,7 +79,7 @@
   // what the rest of the game reads (ammunition, magazine size, name) belongs to the gun in the hands
   Object.defineProperties(W, { ammo: { get: () => S.ammo, set: (n) => { S.ammo = n; } }, reserve: { get: () => S.reserve, set: (n) => { S.reserve = n; } },
     mag: { get: () => G.mag }, name: { get: () => G.name }, slot: { get: () => LO.indexOf(cur) }, other: { get: () => (LO.length > 1 ? GUNS[LO[1 - LO.indexOf(cur)]].name : '') },
-    busy: { get: () => cyc >= 0 }, adsRate: { get: () => G.adsRate || 14 }, scope: { get: () => G.scope || 0 }, zoom: { get: () => G.zoom || 0 } });      // (zoom: player.js, the field of view aimed)
+    busy: { get: () => cyc >= 0 }, adsRate: { get: () => G.adsRate || 14 }, scope: { get: () => G.scope || 0 }, zoom: { get: () => G.zoom || 0 }, line: { get: () => !!G.line } });      // (zoom: player.js, the field of view aimed)
 
   function fallback() {      // if a detailed model failed to build: a plain stand-in so the game still plays
     const root = new THREE.Group(), b = new MO.Builder();
@@ -176,6 +176,8 @@
   W.needsAmmo = () => LO.some((i) => ST[i].reserve < GUNS[i].cap);
   /* a supply point: both guns back to what you set out with, and two grenades; false if nothing was short */
   W.restock = () => { let did = false; LO.forEach((i) => { if (ST[i].reserve < GUNS[i].reserve) { ST[i].reserve = GUNS[i].reserve; did = true; } }); if (W.nades < 2) { W.nades = 2; did = true; } return did; };
+  /* both guns full, and two grenades: what coming back in at a checkpoint gives (mission 3's, after the blast) */
+  W.refill = () => { LO.forEach((i) => { const s = ST[i]; s.ammo = Math.max(s.ammo, GUNS[i].mag); s.reserve = Math.max(s.reserve, GUNS[i].reserve); s.open = false; }); W.nades = Math.max(W.nades, 2); if (W.reloading) { W.reloading = false; rl = null; } };
   W.startReload = () => { if (W.reloading || swT > 0 || meleeT > 0 || cyc >= 0 || S.ammo >= G.mag || S.reserve <= 0) return; W.reloading = true; rEmpty = S.ammo === 0; rDur = rEmpty ? G.rEmpty : G.rFull; rT = 0; rStage = 0;
     if (G.bolt) rl = { ph: S.open ? 'round' : 'open', t: 0, T: 0, s1: false, in: false, stop: false, p0: null }; };
   /* swap to the gun in slot k (0 or 1): the one in the hands goes down, the other comes up */
@@ -278,7 +280,7 @@
     const killed = best.hit(behind || unaware ? 999 : 90, false, fx, fz, true, { x: best.x - fx * 0.25, y: best.y + 1.3 - best.crouch * 0.4, z: best.z - fz * 0.25, f: MO.TUNE.enemy.fall.melee, kind: 'melee' });
     A && A.play('melee_hit', { x: best.x, y: best.y + 1.3, z: best.z, vol: 1 }); MO.fx.impact(best.x - fx * 0.3, best.y + 1.45 - best.crouch * 0.4, best.z - fz * 0.3, -fx, 0.2, -fz, 'cloth'); MO.emit('hit', false, killed, killed && (behind || unaware));      // (dust off his coat: a blunt blow draws no blood)
     MO.buzz(110, 1); MO.fx.jolt(0.55); P.kickP -= 0.022; P.kickY -= 0.034; P.kickR -= 0.022; P.lungeT = 0; P.vel.x *= 0.15; P.vel.z *= 0.15;      // the blow stops you dead: the view knocked back the other way
-    if (killed && (behind || unaware)) MO.emit('msg', MO.T('Silent takedown'));
+    if (killed && (behind || unaware) && !(MO.enemies.inCombat > 0)) MO.emit('msg', MO.T('Silent takedown'));
   }
   /* a grenade needs both hands: not while they are busy with the gun (actions.js lowers it on its sling with W.stowK, 0 to 1) */
   W.canThrow = () => !W.reloading && swT <= 0 && meleeT <= 0 && cyc < 0 && W.scopeK < 0.3 && !rl;
@@ -464,7 +466,7 @@
     const bx = Math.sin(gph) * 0.011 * ba, by = -Math.cos(2 * gph) * 0.0065 * ba + (P.nodP || 0) * 0.25 + (P.landY || 0) * 0.3, bRoll = Math.sin(gph) * 0.035 * ba, bYaw = Math.sin(gph) * 0.018 * ba, bPitch = -Math.cos(2 * gph) * 0.014 * ba;
     const wb = 1 + 2 * (P.winded || 0), br = Math.sin(t * (1.3 + 0.9 * (P.winded || 0))) * 0.0016 * wb * (1 - 0.6 * aim), br2 = Math.sin(t * 0.9 + 1) * 0.0012 * wb, HIP = G.pose;
     // aimed: the gun drops low and forward so the view stays open and the reticle marks the aim; a scope comes to the eye
-    const ax = -M.sight.x, ay = G.eye ? -M.sight.y : -M.sight.y - 0.078, az = G.eye ? -M.sight.z : -0.3 - M.sight.z;
+    const ax = -M.sight.x, ay = G.eye || G.line ? -M.sight.y : -M.sight.y - 0.078, az = G.eye ? -M.sight.z : -0.3 - M.sight.z;
     const hk = P.handsK || 0;      // climbing, vaulting or rolling (player.js): the gun comes down across the body, out of the way
     root.position.set(MO.lerp(HIP.p[0], ax, aim) + bx + sx * 0.0035 - run * 0.05 + rx - hk * 0.04,
       MO.lerp(HIP.p[1], ay, aim) + by + br + dy * 0.02 - drop - run * 0.035 - P.crouchK * 0.008 * (1 - aim) + sy * -0.003 - hk * 0.2,

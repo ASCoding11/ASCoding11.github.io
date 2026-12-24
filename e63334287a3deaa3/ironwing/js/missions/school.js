@@ -1,15 +1,15 @@
 /* Mission 0: Flight School. Morning off the carrier Resolute: launch, fly the ring course, shoot four target drones,
-   bomb a practice raft and land back on the deck (by hand or by holding L). Checkpoints after the rings and after
-   the drones. */
+   bomb a practice raft and land back on the deck (by hand or by holding L). The course bends back to the ship, and the drones and the raft are set out
+   from where she is by then (she sails on at 12 m/s), so that the way home is about a kilometre however long you took. Checkpoints after the rings
+   and after the drones. */
 (function () {
   'use strict';
   const V3 = THREE.Vector3;
-  const GATES = [[0, 230, 1700], [520, 320, 2800], [1350, 420, 3500], [1950, 330, 4500], [1500, 260, 5650]];
-  const DRONES = { c: new V3(1100, 0, 7300), ring: 650, alt: 620 };
-  const RAFT = new V3(-700, 0, 6900);
+  const GATES = [[0, 230, 1700], [380, 310, 2650], [1180, 390, 3350], [2080, 400, 3250], [2700, 340, 2500]];
+  const DRONES = { off: new V3(1350, 0, 1300), ring: 650, alt: 620 }, RAFT = new V3(-950, 0, 1300);      // from the ship: x to her west, z ahead of her
   const HOME = IW.byTouch('On target. Bring her home, gear and hook down. Hold L if you want the landing officer to bring you in.', 'On target. Bring her home, gear and hook down. Hold Land if you want the landing officer to bring you in.');
   // (which mark, and which button: the briefing is long gone by now)
-  const SHOOT = IW.byTouch('Good. Target drones to the north. Put the small cross on the orange circle, then hold the left button or Space. Short bursts.', 'Good. Target drones to the north. Put the small cross on the orange circle, then hold Fire. Short bursts.');
+  const SHOOT = IW.byTouch('Good. Target drones, between you and the ship. Put the small cross on the orange circle, then hold the left button or Space. Short bursts.', 'Good. Target drones, between you and the ship. Put the small cross on the orange circle, then hold Fire. Short bursts.');
   const DROP = IW.byTouch('Clean shooting. Now the raft to the east of you: fly level, and drop a bomb (B) when the ring is on it.', 'Clean shooting. Now the raft to the east of you: fly level, and tap Bomb when the ring is on it.');
   let G = null;
   IW.missions.register({
@@ -20,7 +20,7 @@
       IW.byTouch('On deck: hold W for full throttle and keep straight. The Kestrel lifts off past about 140 km/h. Gear up once you are climbing (G).',
         'On deck: push the throttle bar all the way up and keep straight. The Kestrel lifts off past about 140 km/h. Once you are climbing, tap Gear to bring the wheels up.'),
       IW.byTouch('With a mouse, point where you want to go: the aircraft follows the camera. The small cross is where your guns hit: fire with the left button or Space. Practice bombs drop with B or right click: the ring on the water shows where they will land.',
-        'The stick on the left flies the aircraft: pull it down to climb. The small cross is where your guns hit: hold Fire. Tap Bomb to drop a practice bomb: the ring on the water shows where it will land.'),
+        'The stick on the left flies the aircraft: sideways turns, down climbs, up dives. Let go and she flies level. The small cross is where your guns hit: hold Fire. Tap Bomb to drop a practice bomb: the ring on the water shows where it will land.'),
       IW.byTouch('To land, lower the gear (G), slow down and come in from behind the carrier, or hold L and the landing officer will land her for you.',
         'To land, tap Gear, slow down and come in from behind the carrier, or hold Land and the landing officer will land her for you.')
     ],
@@ -31,11 +31,9 @@
       { text: 'Land on the deck by hand', ok: s => s.landedByHand > 0 },
       { text: 'Take less than 10 damage', ok: s => s.damage < 10 }
     ],
-    build(M) {
-      const U = IW.units;
-      const g = M.carrierGroup({ pos: new V3(0, 0, 0), heading: 0, speed: 12, escorts: [[900, -400]] });
+    build(M, data) {
+      const g = M.carrierGroup({ pos: new V3(0, 0, 12 * (data.time || 0)), heading: 0, speed: 12, escorts: [[900, -400]] });
       G = g;
-      M.structure({ kind: 'raft', team: 'red', pos: RAFT, y: 0.4, tag: 'raft', uid: 'raft' });
       // ring gates: bright hoops, the next one lit
       M.gates = GATES.map(([x, y, z], i) => {
         const m = new THREE.Mesh(new THREE.TorusGeometry(30, 1.3, 8, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.9, 0.6), toneMapped: true }));
@@ -51,13 +49,16 @@
       const gates = M.gates;
       const lit = i => gates.forEach((g, k) => { g.m.visible = !g.passed && i >= 0; g.m.material.color.setRGB(k === i ? 3 : 0.9, k === i ? 2.2 : 0.75, k === i ? 0.7 : 0.4); });
       let next = 0;
+      const from = o => G.carrier.pos.clone().setY(0).add(o);
       const startDrones = () => {
-        for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2; U.spawnPlane({ kind: 'raider', team: 'red', role: 'drone', pos: DRONES.c.clone().add(new V3(Math.cos(a) * DRONES.ring, DRONES.alt + i * 30, Math.sin(a) * DRONES.ring)), dir: new V3(-Math.sin(a), 0, Math.cos(a)), home: DRONES.c, ring: DRONES.ring, alt: DRONES.alt + i * 30, droneSpeed: 70 + i * 6, tag: 'drone' }); }
+        const c = from(DRONES.off);
+        for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2; U.spawnPlane({ kind: 'raider', team: 'red', role: 'drone', pos: c.clone().add(new V3(Math.cos(a) * DRONES.ring, DRONES.alt + i * 30, Math.sin(a) * DRONES.ring)), dir: new V3(-Math.sin(a), 0, Math.cos(a)), home: c, ring: DRONES.ring, alt: DRONES.alt + i * 30, droneSpeed: 70 + i * 6, tag: 'drone' }); }
         M.obj('drones', 'Shoot down the target drones', { count: () => (4 - U.alive('drone')) + '/4', marker: () => U.byTag('drone').filter(d => d.alive) });
         M.when(() => U.alive('drone') === 0, () => { M.done('drones'); M.say('Instructor', DROP); M.checkpoint(2); raft(); });
       };
       const raft = () => {
-        M.obj('raft', 'Bomb the practice raft', { marker: () => RAFT });
+        const at = from(RAFT); M.structure({ kind: 'raft', team: 'red', pos: at, y: 0.4, tag: 'raft', uid: 'raft' });      // (put over the side just now: she has sailed on)
+        M.obj('raft', 'Bomb the practice raft', { marker: () => at });
         M.when(() => U.alive('raft') === 0, () => { M.done('raft'); M.say('Instructor', HOME); land(); });
         M.when(() => P.bombs === 0 && U.alive('raft') > 0 && IW.combat.bombs.length === 0 && !P.grounded, () => { M.say('Deck', 'Out of bombs? Land on the Resolute to rearm, then try again.'); });
       };
@@ -67,13 +68,13 @@
       };
       if (cp >= 2) {
         gates.forEach(g => g.passed = true); lit(-1);
-        M.airStart(new V3(200, 600, 6200), new V3(-0.4, 0, 1), 125); M.wingmen(0);
+        M.airStart(from(new V3(1200, 500, 1500)), new V3(-1, 0, 0), 125); M.wingmen(0);
         M.obj('takeoff', 'Take off', {}); M.done('takeoff'); M.obj('rings', 'Fly through the rings', {}); M.done('rings'); M.obj('drones', 'Shoot down the target drones', {}); M.done('drones');
         raft(); return;
       }
       if (cp === 1) {
         gates.forEach(g => g.passed = true); lit(-1);
-        M.airStart(new V3(1500, 500, 5700), new V3(0, 0, 1), 125);
+        M.airStart(from(new V3(2700, 450, 1500)), new V3(-1, 0, 0), 125);
         M.obj('takeoff', 'Take off', {}); M.done('takeoff'); M.obj('rings', 'Fly through the rings', {}); M.done('rings');
         startDrones(); return;
       }

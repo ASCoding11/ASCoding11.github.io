@@ -68,7 +68,7 @@
   B.reset = function () {
     B.lite = RP.R.qname === 'low';   // the makers of small things give Low plainer shapes: the same places, fewer triangles
     B.buckets = {}; B.handles = {}; B.chunks = {}; B.chunkList = []; B.meshes = []; B.instanced = []; B.tris = 0; B.cls = 'shell';
-    B.crowns = {}; B.shades = {}; B.cells = []; B.land = null; RP.Open.reset(); B.farTown = null; B.farLand = null; B.midLand = null; B.rings = []; B.patches = []; B.hills = []; B.low = {}; B.places = [];
+    B.crowns = {}; B.strips = []; B.shades = {}; B.cells = []; B.land = null; RP.Open.reset(); B.farTown = null; B.farLand = null; B.midLand = null; B.rings = []; B.patches = []; B.wings = []; B.hills = []; B.low = {}; B.places = [];
   };
   function chunkOf(cx, cz) {
     var k = cx + '|' + cz, c = B.chunks[k];
@@ -158,11 +158,12 @@
     // UVs: u along the face, v up the face (metres / us), world-anchored v so stacked boxes line up
     var v0 = y0 / us, v1 = y1 / us, uw = w / us, ud = d / us;
     if (opts.fitUV) { v0 = 0; v1 = opts.fitUV[1]; uw = ud = opts.fitUV[0]; }
-    if (!opts.noSides) {
-      B.quad(bk, p[3], p[2], p[6], p[7], [0, v0, uw, v0, uw, v1, 0, v1], cb, cb, col, col);   // +z (front)
-      if (!opts.noBack) B.quad(bk, p[1], p[0], p[4], p[5], [0, v0, uw, v0, uw, v1, 0, v1], cb, cb, col, col);   // -z
-      if (!opts.noEnds) B.quad(bk, p[2], p[1], p[5], p[6], [0, v0, ud, v0, ud, v1, 0, v1], cb, cb, col, col);   // +x
-      if (!opts.noEnds) B.quad(bk, p[0], p[3], p[7], p[4], [0, v0, ud, v0, ud, v1, 0, v1], cb, cb, col, col);   // -x
+    if (!opts.noSides) {   // (noEnds: the two ends along x, or along z if it says 'z', aren't drawn)
+      var ez = opts.noEnds === 'z', ex = opts.noEnds && !ez;
+      if (!ez) B.quad(bk, p[3], p[2], p[6], p[7], [0, v0, uw, v0, uw, v1, 0, v1], cb, cb, col, col);   // +z (front)
+      if (!ez && !opts.noBack) B.quad(bk, p[1], p[0], p[4], p[5], [0, v0, uw, v0, uw, v1, 0, v1], cb, cb, col, col);   // -z
+      if (!ex) B.quad(bk, p[2], p[1], p[5], p[6], [0, v0, ud, v0, ud, v1, 0, v1], cb, cb, col, col);   // +x
+      if (!ex) B.quad(bk, p[0], p[3], p[7], p[4], [0, v0, ud, v0, ud, v1, 0, v1], cb, cb, col, col);   // -x
     }
     if (!opts.noTop) {
       var tk = opts.topMat ? bucket(opts.topMat, x, z, opts.cls || opts.flags) : bk, ts = opts.topUvs || us;
@@ -247,6 +248,7 @@
       }
       row.v = dist / us; row.x = p.x; row.z = p.z; row.nx = nx; row.nz = nz; R.push(row);
     }
+    B.strips.push(R.map(function (r) { return [(r[0].x + r[m - 1].x) / 2, (r[0].z + r[m - 1].z) / 2, Math.hypot(r[0].x - r[m - 1].x, r[0].z - r[m - 1].z) / 2]; }));   // (nothing grows on it: grass.js)
     var last = null, base = 0;
     function put(h, i) {
       var row = R[i], up = R[Math.min(R.length - 1, i + 1)], dn = R[Math.max(0, i - 1)], b0 = h.b.n;
@@ -318,7 +320,7 @@
   // others go out in one more call straight after it (onAfterRender), while their vertices and shader are still in place. Nothing is uploaded
   // as the view turns, and what lies behind the camera is not drawn.
   var SQ = 32;
-  function joined(g, mat, name) {
+  function joined(g, mat, name, scene) {   // (scene: one of its own, for what is drawn into the sun's map)
     var m = new T.Mesh(g, mat), by = g.index.array.BYTES_PER_ELEMENT, st = new Int32Array(256), ct = new Int32Array(256), n = 0;
     m.name = name; m.frustumCulled = false; m.matrixAutoUpdate = false; m.visible = false;
     m.none = function () { n = 0; };
@@ -335,7 +337,7 @@
       for (i = 1; i < n; i++) { sum += ct[i]; if (!many) gl.drawElements(gl.TRIANGLES, ct[i], ty, st[i]); }
       r.info.update(sum, gl.TRIANGLES, 1);
     };
-    RP.R.scene.add(m); return (B.low[name] = m);
+    if (scene) { scene.add(m); return m; } RP.R.scene.add(m); return (B.low[name] = m);
   }
   // sorts triangles (the first ni of ix, corners in P) into squares, writes them into `to` from `at` on with v0 added to each corner's number -> the pieces
   function pieces(P, ix, ni, to, at, v0, size) {
@@ -363,7 +365,7 @@
       b.pc = pieces(b.pos, b.idx, b.ni, idx, at, v0, SQ); at += b.ni; v0 += b.n; B.tris += b.ni / 3;
     });
     g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nrm, 3, true)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setAttribute('aCol', new T.BufferAttribute(col, 4, true));
-    g.setIndex(new T.BufferAttribute(idx, 1)); joined(g, mat, name).receiveShadow = true;
+    g.setIndex(new T.BufferAttribute(idx, 1)); g = joined(g, mat, name); g.receiveShadow = true; if (name === 'shell') g.renderOrder = -3;
   }
   // the soft shade under things, one square each (elsewhere they are instances)
   function joinShades(mat) {
@@ -394,6 +396,7 @@
     if (!m) {
       g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(PLACES * PV * 3), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(PLACES * PV * 3), 3, true));
       g.setAttribute('aCol', new T.BufferAttribute(new Uint8Array(PLACES * PV * 4), 4, true)); g.setIndex(new T.BufferAttribute(new Uint16Array(PLACES * PN), 1)); m = joined(g, RP.mat.land, 'ground'); B.places = [];
+      g = new T.BufferGeometry(); g.setAttribute('position', m.geometry.attributes.position); g.setIndex(m.geometry.index); joined(g, depthOnly(), 'first').renderOrder = -4;
     }
     if (B.places.length < PLACES) { p = { k: B.places.length, c: null, pc: null, visible: false }; B.places.push(p); }
     else { for (i = 0; i < PLACES; i++) { p = B.places[i]; if (!p.visible && (!far || p.c.d > far.c.d)) far = p; } if (!far) return null; p = far; p.c.tn = null; p.c._tnTried = false; }
@@ -401,23 +404,31 @@
     [['position', P, 3], ['normal', N, 3], ['aCol', C, 4]].forEach(function (q) { var a = g.attributes[q[0]]; a.array.set(q[1], p.k * PV * q[2]); a.addUpdateRange(p.k * PV * q[2], q[1].length); a.needsUpdate = true; });
     g.index.addUpdateRange(p.k * PN, I.length); g.index.needsUpdate = true; return p;
   }
-  // what is near enough and in the picture, nearest blocks first (what stands in front is drawn before what it hides)
-  var _near = [];
+  // What hides the most is drawn first, so that what it hides is never coloured in: the ground near the camera (its depth alone, FIRST metres
+  // round), then the walls, nearest first (renderOrder -3), the rocks (flora.js), everything else, and the sky in what is left. It more than
+  // halves the work inside the villa's rooms; the order here changes nothing in the picture.
+  var FIRST = 48, _depth;
+  function depthOnly() { return _depth || (_depth = new T.MeshBasicMaterial({ colorWrite: false, fog: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 })); }   // (set back a hair: the ground itself still passes)
+  // what is near enough and in the picture, nearest blocks first
+  var _near = [], _walls = [];
   function byD(a, b) { return a.d - b.d; }
+  function gap2(b, px, pz) { var dx = px < b.min.x ? b.min.x - px : px > b.max.x ? px - b.max.x : 0, dz = pz < b.min.z ? b.min.z - pz : pz > b.max.z ? pz - b.max.z : 0; return dx * dx + dz * dz; }
   function takeAll(m, L, fr) { if (m && L) for (var i = 0; i < L.length; i++) if (fr.intersectsBox(L[i].box)) m.take(L[i]); }
   function around(c) {   // a block's own box and everything in it: a house written by its middle can stand well over the line
     var b = c.box.clone(); ['shell', 'flat', 'veil', 'shade'].forEach(function (k) { (c.pc[k] || []).forEach(function (p) { b.union(p.box); }); }); return b;
   }
   function pickLow(px, pz, fr) {
-    var J = B.low, L = B.chunkList, rg = B.range, i, k, c, d, b, dx, dz; for (k in J) J[k].none();
-    _near.length = 0; for (i = 0; i < L.length; i++) { c = L[i]; if (!c.vFar && (!c.box || fr.intersectsBox(c.all || (c.all = around(c))))) _near.push(c); } _near.sort(byD);
+    var J = B.low, L = B.chunkList, rg = B.range, i, k, c, d, b; for (k in J) J[k].none();
+    _near.length = _walls.length = 0; for (i = 0; i < L.length; i++) { c = L[i]; if (!c.vFar && (!c.box || fr.intersectsBox(c.all || (c.all = around(c))))) _near.push(c); } _near.sort(byD);
     for (i = 0; i < _near.length; i++) {
-      c = _near[i]; takeAll(J.shell, c.pc.shell, fr); if (c.vNear) { takeAll(J.flat, c.pc.flat, fr); takeAll(J.veil, c.pc.veil, fr); } if (c.vFol) takeAll(J.shade, c.pc.shade, fr);
-      if (c.tn && c.tn.visible) takeAll(J.ground, c.tn.pc, fr);
+      c = _near[i]; if (c.pc.shell) for (k = 0; k < c.pc.shell.length; k++) { b = c.pc.shell[k]; if (fr.intersectsBox(b.box)) { b.d = gap2(b.box, px, pz); _walls.push(b); } }
+      if (c.vNear) { takeAll(J.flat, c.pc.flat, fr); takeAll(J.veil, c.pc.veil, fr); } if (c.vFol) takeAll(J.shade, c.pc.shade, fr);
+      if (c.tn && c.tn.visible) for (k = 0; k < c.tn.pc.length; k++) { b = c.tn.pc[k]; if (!fr.intersectsBox(b.box)) continue; J.ground.take(b); if (gap2(b.box, px, pz) < FIRST * FIRST) J.first.take(b); }
     }
+    _walls.sort(byD); for (i = 0; i < _walls.length; i++) J.shell.take(_walls[i]);
     _near.length = 0;
     for (i = 0; i < B.cells.length; i++) {
-      c = B.cells[i]; b = c.box; dx = px < b.min.x ? b.min.x - px : px > b.max.x ? px - b.max.x : 0; dz = pz < b.min.z ? b.min.z - pz : pz > b.max.z ? pz - b.max.z : 0; c.d = d = dx * dx + dz * dz;
+      c = B.cells[i]; b = c.box; c.d = d = gap2(b, px, pz);
       c.on = d < (c.on ? (rg.near + 8) * (rg.near + 8) : rg.near * rg.near); if (c.on && fr.intersectsBox(b)) _near.push(c);
     }
     _near.sort(byD); if (J.detail) for (i = 0; i < _near.length; i++) J.detail.take(_near[i]);
@@ -433,10 +444,11 @@
       var b = B.buckets[k]; if (!b.ni) return;
       if (b.cls === 'far') { farParts.push(b); return; }
       if (low) { (kinds[b.cls] || (kinds[b.cls] = [])).push(b); return; }
-      var veil = b.cls === 'veil', mesh = new T.Mesh(geoFrom(b), veil ? RP.mat.veil : RP.mat.town);
+      var pcs = null, ix = (b.cls === 'shell' || b.cls === 'detail') && new Uint32Array(b.ni); if (ix) { pcs = pieces(b.pos, b.idx, b.ni, ix, 0, 0, SQ); b.idx = ix; }   // (in squares of 32 m, for the sun's map)
+      var veil = b.cls === 'veil', mesh = new T.Mesh(geoFrom(b), veil ? RP.mat.veil : RP.mat.town); mesh.userData.pc = pcs;
       mesh.castShadow = b.cls !== 'flat' && !veil; mesh.receiveShadow = true;
       if (mesh.castShadow) mesh.customDepthMaterial = RP.MapTex.depth;   // shadows cut out like the town shader (railings)
-      if (b.cls === 'shell') mesh.layers.enable(1);   // the sun's wide shadow map draws layer 1 (render.js)
+      if (b.cls === 'shell') mesh.renderOrder = -3;
       mesh.matrixAutoUpdate = false; mesh.updateMatrix(); mesh.visible = false;
       R.scene.add(mesh); B.meshes.push(mesh);
       var S = b.cls === 'detail' ? CELL : CH, at = { x0: b.cx * S, z0: b.cz * S, x1: (b.cx + 1) * S, z1: (b.cz + 1) * S };
@@ -461,7 +473,7 @@
       g.setAttribute('uv', new T.BufferAttribute(all.uv.slice(0, nv * 2), 2));
       g.setAttribute('aCol', new T.BufferAttribute(all.col.slice(0, nv * 4), 4, true));
       var ia = new T.BufferAttribute(new Uint32Array(ni), 1); ia.setUsage(T.DynamicDrawUsage); g.setIndex(ia); g.setDrawRange(0, 0);
-      var fm = new T.Mesh(g, RP.mat.town); fm.frustumCulled = false; fm.castShadow = false; fm.receiveShadow = !!R.q.wide; fm.matrixAutoUpdate = false;
+      var fm = new T.Mesh(g, RP.mat.town); fm.frustumCulled = false; fm.castShadow = false; fm.receiveShadow = false; fm.matrixAutoUpdate = false;
       R.scene.add(fm); B.farTown = fm;
     }
     B.buckets = {}; B.handles = {};
@@ -514,11 +526,6 @@
       c.box = new T.Box3(new T.Vector3(c.x0, Math.min(lo, 0) - 4, c.z0), new T.Vector3(c.x1, hi + 45, c.z1));
     }
     B.midLand = landGlobal(mp, mn, mc, B.chunkList.reduce(function (n, q) { return n + (q.midLand ? q.midLand.length : 0); }, 0));
-    if (R.q.wide) {   // the same hills for the sun's wide shadow map: the chunks that stand in it, wherever the camera looks
-      var sg = new T.BufferGeometry(), mg = B.midLand.geometry, si = new T.BufferAttribute(new Uint32Array(mg.index.count), 1); si.setUsage(T.DynamicDrawUsage);
-      Object.keys(mg.attributes).forEach(function (k) { sg.setAttribute(k, mg.attributes[k]); }); sg.setIndex(si); sg.setDrawRange(0, 0);
-      var sm = B.sunLand = new T.Mesh(sg, RP.mat.land); sm.frustumCulled = false; sm.castShadow = true; sm.matrixAutoUpdate = false; sm.layers.set(1); R.scene.add(sm);
-    }
     var pos = [], nrm = [], col = [], idx = [];
     for (cz = cz0; cz <= cz1; cz++) for (cx = cx0; cx <= cx1; cx++) {
       c = chunkOf(cx, cz); i0 = idx.length;
@@ -572,7 +579,7 @@
     g.setAttribute('normal', new T.BufferAttribute(new Int8Array(nrm), 3, true));
     g.setAttribute('aCol', new T.BufferAttribute(new Uint8Array(col), 4, true));
     var ia = new T.BufferAttribute(new Uint32Array(indexCount), 1); ia.setUsage(T.DynamicDrawUsage); g.setIndex(ia); g.setDrawRange(0, 0);
-    var m = new T.Mesh(g, RP.mat.land); m.frustumCulled = false; m.receiveShadow = !!RP.R.q.wide; m.castShadow = false; m.matrixAutoUpdate = false;
+    var m = new T.Mesh(g, RP.mat.land); m.frustumCulled = false; m.receiveShadow = false; m.castShadow = false; m.matrixAutoUpdate = false;
     RP.R.scene.add(m);
     return m;
   }
@@ -653,7 +660,7 @@
     if (B.lite) { B.patches.push({ P: P, N: N, C: C, I: I }); return null; }
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(N), 3, true)); g.setAttribute('aCol', new T.BufferAttribute(new Uint8Array(C), 4, true));
     g.setIndex(new T.BufferAttribute(new (P.length / 3 > 65535 ? Uint32Array : Uint16Array)(I), 1)); g.computeBoundingSphere();
-    var o = new T.Mesh(g, RP.mat.land); o.receiveShadow = !!RP.R.q.wide; o.castShadow = !!RP.R.q.wide; o.matrixAutoUpdate = false; if (RP.R.q.wide) o.layers.enable(1); RP.R.scene.add(o);
+    var o = new T.Mesh(g, RP.mat.land); o.matrixAutoUpdate = false; RP.R.scene.add(o); B.wings.push(o);
     return o;
   };
 
@@ -684,6 +691,7 @@
         if (wantN && !c.tn && !c._tnTried && performance.now() - t0 < 6) { c.tn = B.lite ? groundFor(c) : landMesh(c, rg.steps[0]); c._tnTried = true; }
         if (wantN && !c.tn) wantN = false;
         setVis(c.tn, wantN);
+        if (!B.lite) { if (wantN && d < FIRST && !c.first) { c.first = new T.Mesh(c.tn.geometry, depthOnly()); c.first.matrixAutoUpdate = false; c.first.renderOrder = -4; RP.R.scene.add(c.first); } setVis(c.first, wantN && d < FIRST); }
         var seen = !c.box || _fr.intersectsBox(c.box);
         c.mid = inR && !wantN && seen; c.far = !inR && seen; c.farT = c.vFar && seen;
         if (c.mid) mkey += i + ',';
@@ -728,12 +736,22 @@
       else if (!farV && vh._farHid) { vg.visible = true; vh._farHid = false; }
     }
   };
-  // the sun's wide shadow map moves: ax, ay its axes, a, b its middle along them, X, Y half its sides
-  B.wideSun = function (ax, ay, a, b, X, Y) {
-    refill(B.sunLand, 'midLand', null, function (c) {
-      var x = (c.x0 + c.x1) / 2, z = (c.z0 + c.z1) / 2, y = c.box ? (c.box.min.y + c.box.max.y) / 2 : 0, r = 92 + (c.box ? (c.box.max.y - c.box.min.y) / 2 : 0);
-      return Math.abs(x * ax.x + z * ax.z - a) < X + r && Math.abs(x * ay.x + y * ay.y + z * ay.z - b) < Y + r;
-    });
+  // What throws shadows into the sun's map (sunmap.js), as meshes that share the scenery's corners and take their pieces ({ at, n, box }) square by
+  // square: walls and all that is built (material walls), the land four metres apart, the ground beyond the map, and the hill over the tunnels (material land)
+  B.casters = function (scene, walls, land) {
+    if (!B.midLand) return null; if (B.lite && B.patches && B.patches.length) joinHills();
+    var L = [], P = B.midLand.geometry.attributes.position, at = 0, to, pcs = [], hills = B.low.hills;
+    function add(pos, ix, mat, l, fine) { var g = new T.BufferGeometry(); g.setAttribute('position', pos); g.setIndex(ix); if (l.length) L.push({ m: joined(g, mat, 'sun', scene), L: l, fine: fine }); }
+    function whole(m) { var g = m.geometry; g.computeBoundingBox(); add(g.attributes.position, g.index, land, [{ at: 0, n: g.index.count, box: g.boundingBox }]); }
+    if (B.low.shell) { B.chunkList.forEach(function (c) { if (c.pc.shell) pcs = pcs.concat(c.pc.shell); }); add(B.low.shell.geometry.attributes.position, B.low.shell.geometry.index, walls, pcs); }
+    else B.chunkList.forEach(function (c) { if (c.shell) add(c.shell.geometry.attributes.position, c.shell.geometry.index, walls, c.shell.userData.pc); });
+    if (B.low.detail) add(B.low.detail.geometry.attributes.position, B.low.detail.geometry.index, walls, B.cells, true);
+    else B.cells.forEach(function (c) { add(c.m.geometry.attributes.position, c.m.geometry.index, walls, c.m.userData.pc, true); });
+    to = new Uint32Array(B.chunkList.reduce(function (n, c) { return n + (c.midLand ? c.midLand.length : 0); }, 0)); pcs = [];
+    B.chunkList.forEach(function (c) { if (c.midLand) { pcs = pcs.concat(pieces(P.array, c.midLand, c.midLand.length, to, at, 0, 64)); at += c.midLand.length; } (c.extra || []).forEach(whole); });
+    add(P, new T.BufferAttribute(to, 1), land, pcs);
+    if (hills) add(hills.geometry.attributes.position, hills.geometry.index, land, B.hills); B.wings.forEach(whole);
+    return L;
   };
   function refill(mesh, field, more, test) {
     if (!mesh) return;

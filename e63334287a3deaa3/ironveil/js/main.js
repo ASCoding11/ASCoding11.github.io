@@ -90,7 +90,7 @@
       b.querySelector('.n').textContent = num; b.querySelector('.t').textContent = MO.T(title); b.querySelector('.d').textContent = MO.T(line); b.querySelector('.st').textContent = status;
       if (fn) b.addEventListener('click', fn); box.appendChild(b); };
     for (const d of C.list) { const r = C.rec(d.id), open = C.unlocked(d), cur = d === C.current;
-      row(d.num, d.title, d.line, r.done ? MO.T('Done') + ' · ' + MO.T(['Ragged', 'Loud', 'Steady', 'Clean', 'Sharp', 'Textbook'][r.best || 0]) : open ? (cur ? MO.T('Ready') : MO.T('Play')) : MO.T('Locked'), open, cur,
+      row(d.num, d.title, d.line, r.done ? MO.T('Cleared') + ' · ' + MO.T(['Ragged', 'Loud', 'Steady', 'Clean', 'Sharp', 'Textbook'][r.best || 0]) : open ? (cur ? MO.T('Ready') : MO.T('Play')) : MO.T('Locked'), open, cur,
         () => { MO.audio.ready && MO.audio.play('ui_click'); if (cur) { show('title'); return; } go(d.id); }); }
     if (MO.service) MO.service.draw($('rc-camp')); $('rc-camp').hidden = !MO.service;
     for (const c of C.COMING) row(c.num, c.title, c.line, MO.T('Coming soon'), false, false, null);
@@ -119,6 +119,8 @@
   function go(id) { MO.save.last = id; MO.store(); const u = new URL(location.href); u.searchParams.set('m', id); location.href = u.toString(); }
   /* the controls, written out for the chosen key layout: the Controls card in full, the title a short list */
   function keyRows() {
+    if (MO.touch) return [['Left thumb', 'Drag to move. Push far forward to sprint.'], ['Right thumb', 'Drag to look around'], ['Fire', 'Hold to fire'], ['Aim', 'Aim down the sights'], ['Load', 'Reload'], ['Duck', 'Crouch. While sprinting: slide.'], ['Jump', 'Jump'], ['Nade', 'Throw a grenade'],
+      ['Hit', MO.mp || window.IV_MP ? 'Rifle butt: kills at once from behind' : 'Rifle butt, when a man is close: silent, and it kills at once from behind'], ['Ammunition count', 'Tap it to switch weapons'], MO.mp || window.IV_MP ? ['Table', 'The players and their scores'] : ['Hold', 'Hold to plant a charge'], ['Map', 'Map'], ['II', 'Pause']].map((r) => [r[0], r[1], '']);      // (a touch screen: its own buttons, not the keys)
     const mac = MO.settings.keys === 'mac';
     // [key, what it does, short title label or '' to leave it off the title]
     return [['W A S D', 'Move', 'Move'], ['Mouse / trackpad', 'Look (arrow keys also work)', 'Look'], ['Left click', 'Fire', 'Fire'],
@@ -173,6 +175,7 @@
     for (const id of ['s-sens', 's-fov', 's-vol', 's-mus', 's-inv', 's-bright']) $(id).addEventListener('change', MO.store);      // kept as soon as it is let go of, not only on Done
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));
     document.addEventListener('visibilitychange', () => { if (document.hidden && (M.state === 'play' || M.state === 'intro')) pause(true); if (MO.mp && MO.audio.ready) MO.audio.pause(document.hidden); });
+    MO.on('touch', () => { keyLists(); $('p-tip').hidden = canFull || !MO.touch; $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); });      // (input.js: from fingers to the mouse and keys, or back)
     if (MO.mp) MO.mp.ui({ show: show, pause: pause, toTitle: toTitle, mark: () => { last = performance.now(); } });
     if (window.BackRoomLang && BackRoomLang.apply) BackRoomLang.apply(document.body);
   }
@@ -220,13 +223,13 @@
      cannot be reached, so an empty list is a pass. Run it after changing a map: a gap the player squeezes through
      can still be closed to everyone else, and a checkpoint can end up inside something added later. */
   window.__mo = { MO: MO, step: (n) => { for (let i = 0; i < n; i++) frame(performance.now(), true); }, deploy: (cp, film) => deploy(cp, !film, film), pause: pause, tp: (x, z, yaw) => { MO.player.pos.set(x, 0, z); if (yaw !== undefined) MO.player.yaw = yaw; }, state: () => M.state,
-    reach: () => { const L = MO.level, Ph = MO.phys, s = L.spawn, bad = [], ok = (ax, az, x, z) => { const p = Ph.path(ax, az, x, z), e = p && p[p.length - 1]; return !!e && Math.hypot(e.x - x, e.z - z) < 1.5; };
+    reach: () => { const L = MO.level, Ph = MO.phys, EX = L.exit.foot || L.exit, s = L.spawn, bad = [], ok = (ax, az, x, z) => { const p = Ph.path(ax, az, x, z), e = p && p[p.length - 1]; return !!e && Math.hypot(e.x - x, e.z - z) < 1.5; };
       L.targets.forEach((t) => { const r = (t.reach || 2.6) - 0.3; let q = null;        // somewhere to stand at the target, with a clear view of it, that you can walk to from the start
         if ((t.y0 || 0) > 1) { if (t.foot && Ph.walkable(t.foot.x, t.foot.z) && ok(s.x, s.z, t.foot.x, t.foot.z)) q = [t.foot.x, t.foot.z]; }      // up on a floor the grid doesn't know (a roof): the foot of the way up instead
         else for (let k = 0; k < 16 && !q; k++) { const a = k / 16 * 6.283, x = t.x + Math.cos(a) * r, z = t.z + Math.sin(a) * r; if (Ph.walkable(x, z) && M.clear(t, x, (t.y0 || 0) + 1.66, z) && ok(s.x, s.z, x, z)) q = [x, z]; }
         if (!q) { bad.push('target ' + t.id); return; }
         if (t.cp && !(t.cp.y > 1) && (!Ph.walkable(t.cp.x, t.cp.z) || Ph.blocked(t.cp.x, 0, t.cp.z, 0.34, 1.78) || !ok(q[0], q[1], t.cp.x, t.cp.z))) bad.push('checkpoint ' + t.id);
-        if (!ok(q[0], q[1], L.exit.x, L.exit.z)) bad.push('exit from ' + t.id); L.gates.forEach((g, j) => { if (!ok(g.x, g.z, q[0], q[1])) bad.push('gate ' + j + ' to ' + t.id); }); });
+        if (!ok(q[0], q[1], EX.x, EX.z)) bad.push('exit from ' + t.id); L.gates.forEach((g, j) => { if (!ok(g.x, g.z, q[0], q[1])) bad.push('gate ' + j + ' to ' + t.id); }); });
       return bad; } };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot); else boot();
 })();

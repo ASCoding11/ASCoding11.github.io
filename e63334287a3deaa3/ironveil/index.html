@@ -92,7 +92,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #hud{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;text-shadow:var(--shadow)}
 body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
 /* a small window on a computer: the radio stays between the radar and the ammunition, and the place and time above it */
-@media (max-width:1100px),(max-height:620px){body:not(.touch) #radio{width:min(640px,calc(100vw - 400px))}body:not(.touch) #intro{padding-bottom:calc(var(--gb) + 200px)}}
+@media (max-width:1100px),(max-height:700px){body:not(.touch) #radio{width:min(640px,calc(100vw - 400px))}body:not(.touch) #intro{padding-bottom:calc(var(--gb) + 200px)}}
 #hud.on{opacity:1}
 .h-obj{position:absolute;left:var(--gl);top:var(--gt);max-width:min(330px,calc(50vw - 240px));border-left:3px solid var(--brass);padding:1px 0 3px 11px}
 .h-obj small{display:none}
@@ -111,7 +111,7 @@ body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
 .h-alert u{display:inline-block;vertical-align:middle;width:70px;height:3px;margin-left:8px;background:var(--faint);text-decoration:none}.h-alert u s{display:block;height:100%;background:currentColor;width:0}
 .h-wave{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-family:var(--f-stencil);font-size:clamp(22px,3.4vw,36px);letter-spacing:.14em;color:var(--danger);opacity:0;white-space:nowrap;text-transform:uppercase}
 .h-wave.on{animation:wave 3.4s ease forwards}
-@keyframes wave{0%{opacity:0;letter-spacing:.4em}12%{opacity:1;letter-spacing:.14em}80%{opacity:1}100%{opacity:0}}
+@keyframes wave{0%{opacity:0;letter-spacing:.4em}12%{opacity:1;letter-spacing:.14em}80%{opacity:1}100%{opacity:0}}@keyframes fadeio{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}      /* (fadeio: small screens, where a line that spreads out would break differently as it does) */
 #cross{position:absolute;left:50%;top:50%;width:0;height:0;transition:opacity .12s}
 #cross i{position:absolute;background:var(--ink);box-shadow:0 0 2px rgba(0,0,0,.9)}
 #cross .u,#cross .d{width:2px;height:9px;left:-1px}#cross .l,#cross .r{width:9px;height:2px;top:-1px}
@@ -119,6 +119,7 @@ body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
 #ads{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;transition:opacity .12s}
 #ads u{position:absolute;left:-14px;top:-7px;width:28px;height:19px;border:2px solid rgba(236,228,206,.85);border-top:0;border-radius:0 0 11px 11px;box-shadow:0 2px 0 -1px rgba(0,0,0,.5),inset 0 -1px 0 rgba(0,0,0,.35)}
 #ads u::before,#ads u::after{content:'';position:absolute;top:-1px;width:6px;height:2px;background:rgba(236,228,206,.85)}#ads u::before{left:-7px}#ads u::after{right:-7px}
+#ads.line u{display:none}#ads.line i{width:4px;height:4px;left:-2px;top:-2px;box-shadow:0 0 0 1px rgba(0,0,0,.7)}
 #ads i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#ffd36b;box-shadow:0 0 0 1.5px rgba(0,0,0,.75),0 0 7px rgba(255,190,80,.85)}
 /* the sniper's scope: a black mask round the lens, the edge of the lens darkened, a fine cross with heavy bars from the
    sides and a pointed post from below whose tip is the aim; under it, how to hold your breath and how much is left */
@@ -150,7 +151,8 @@ body.touch #scope .sc-hint{bottom:auto;top:calc(var(--gt) + 84px);font-size:11px
 .h-prompt u{display:block;width:160px;height:3px;background:var(--faint)}.h-prompt u s{display:block;height:100%;width:0;background:var(--brass)}
 .h-msg{position:absolute;left:50%;top:70%;transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:16px;letter-spacing:.2em;text-transform:uppercase;opacity:0;white-space:nowrap}
 .h-msg.on{animation:msg 2.6s ease forwards}
-#h-hint{position:absolute;left:var(--gl);top:38%;max-width:min(420px,44vw);padding:8px 14px 9px 12px;background:rgba(9,11,13,.55);border-left:3px solid var(--brass);display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:7px 12px;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
+/* the hint stands under the horizon, over the radar: at 38% it lay on the markers and, on a narrow window, on the crosshair (until 23 December 2026) */
+#h-hint{position:absolute;left:var(--gl);bottom:calc(var(--gb) + var(--rs) + 34px);max-width:min(420px,44vw);padding:8px 14px 9px 12px;background:rgba(9,11,13,.55);border-left:3px solid var(--brass);display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:7px 12px;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
 #h-hint.on{opacity:1;transform:none}
 #h-hint b{display:flex;gap:4px;font-weight:400}#h-hint kbd{font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.06em;border:1px solid var(--ink);padding:0 7px;background:var(--plate);white-space:nowrap;text-transform:uppercase}
 #h-hint span,#h-hint p{font-family:var(--f-ui);font-weight:500;font-size:16px;letter-spacing:.05em;line-height:1.25;margin:0}
@@ -183,8 +185,8 @@ body.touch #scope .sc-hint{bottom:auto;top:calc(var(--gt) + 84px);font-size:11px
 .h-tag{position:absolute;left:0;top:0;width:90px;margin-left:-45px;text-align:center;font-family:var(--f-ui);font-weight:500;font-size:11px;letter-spacing:.16em;color:#a9d6ff;text-transform:uppercase;will-change:transform}
 .h-mark.runner{color:#ff8a70;pointer-events:none;flex-direction:row-reverse;gap:4px}.h-mark.runner i{background:#e2503a;border-color:#e2503a}.h-mark.ping{color:#9fd3ff}.h-mark.ping i{border-color:#9fd3ff;border-radius:50%;transform:none}
 #h-nade{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;transition:opacity .1s}#h-nade.on{opacity:1}
-#h-nade i{position:absolute;left:-10px;top:-132px;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:16px solid var(--danger);transform-origin:10px 132px;filter:drop-shadow(0 0 3px rgba(0,0,0,.8));animation:nadep .5s ease-in-out infinite alternate}
-#h-nade b{position:absolute;left:-90px;width:180px;top:76px;text-align:center;font-family:var(--f-stencil);font-size:20px;letter-spacing:.1em;color:var(--danger);text-transform:uppercase}
+#h-nade i{position:absolute;left:-17px;top:-136px;width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-bottom:26px solid var(--danger);transform-origin:17px 136px;filter:drop-shadow(0 0 3px rgba(0,0,0,.8));animation:nadep .5s ease-in-out infinite alternate}
+#h-nade b{position:absolute;left:0;transform:translateX(-50%);width:max-content;max-width:80vw;top:72px;padding:4px 14px;background:rgba(8,10,12,.82);border:1px solid var(--danger);text-align:center;font-family:var(--f-stencil);font-weight:400;font-size:24px;letter-spacing:.08em;color:#ff8a70;text-transform:uppercase}
 @keyframes nadep{from{border-bottom-color:var(--danger)}to{border-bottom-color:#ffd9a0}}
 #h-status{position:absolute;right:var(--gr);top:50%;transform:translateY(-50%);width:min(290px,70vw);background:var(--solid);border:1px solid var(--line);border-left:3px solid var(--brass);padding:14px 18px;opacity:0;transition:opacity .12s}#h-status.on{opacity:1}
 #h-status h3{font-family:var(--f-ui);font-weight:600;font-size:19px;letter-spacing:.08em;margin:0 0 10px;text-transform:uppercase;line-height:1.1}#h-status dl{display:grid;grid-template-columns:1fr auto;gap:5px 14px;margin:0;font-family:var(--f-text);font-weight:500;font-size:15px}#h-status dt{color:var(--dim);text-transform:uppercase;letter-spacing:.08em}#h-status dd{margin:0;text-align:right;font-family:var(--f-ui)}
@@ -218,12 +220,15 @@ html[lang=es] .tb:not(#t-fire):not(#t-swap){font-size:10px;letter-spacing:.02em}
 #t-nade{right:calc(var(--gr) + 178px);bottom:calc(var(--gb) + 100px)}
 #t-nade::after{content:attr(data-n);position:absolute;right:-3px;top:-5px;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:var(--brass);color:#14110a;font-weight:600;font-size:12px;letter-spacing:0;text-align:center}#t-nade[data-n="0"]{opacity:.45}
 #t-hit{right:calc(var(--gr) + 178px);bottom:calc(var(--gb) + 178px);display:none;border-color:var(--brass);color:var(--brass)}#t-hit.show{display:block}
+body.mp.touch #t-hit:not(.show){display:block;border-color:rgba(228,220,198,.4);color:var(--ink)}      /* (Warzone: always there, brass when a man is within reach) */
 /* the map is open: the buttons that would lie over it and its legend step aside */
 #touch.map #t-use,#touch.map #t-crouch,#touch.map #t-nade,#touch.map #t-hit,#touch.map #t-reload{display:none}
 #t-pause{right:var(--gr);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:16px}
 .lng{--panel:transparent;--accent:var(--brass);--accent-ink:#14110a}
 #t-swap{right:var(--gr);top:calc(var(--gt) + 50px);width:104px;height:48px;border-radius:6px;border-color:transparent;background:none;font-size:0}
 #t-map{right:calc(var(--gr) + 50px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.04em}
+body.touch #h-nade b{font-size:16px;white-space:nowrap;padding:3px 10px;top:62px}
+#t-board{display:none;right:calc(var(--gr) + 100px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.02em}body.mp.touch #t-board{display:block}@media (max-width:599px) and (min-height:461px){#t-board{right:var(--gr);top:calc(var(--gt) + 250px)}}
 #t-steady{left:calc(var(--gl) + 18px);bottom:calc(var(--gb) + 168px);width:72px;height:72px;display:none;border-color:var(--brass);color:var(--brass)}#t-steady.show{display:block}
 /* touch screens: ammunition top right, the radar under the objective, health under the radar, the radio's band below */
 body.touch{--rs:112px}
@@ -234,8 +239,8 @@ body.touch .h-clock,body.touch .h-esc{left:calc(var(--gl) + var(--rs) + 14px);to
 body.touch #radio{bottom:auto;top:calc(var(--gt) + 110px);width:min(560px,60vw)}
 body.touch #radio.on{padding:5px 12px 6px;background:rgba(9,11,13,.62)}
 body.touch .h-prompt kbd{display:none}
-body.touch #controls .card{display:flex;flex-direction:column}body.touch #controls h2{order:-2}body.touch #controls .card>p{order:-1;color:var(--ink)}
-body.touch #h-hint{left:50%;top:calc(var(--gt) + 110px);transform:translateX(-50%);display:block;max-width:none;width:min(520px,58vw);text-align:center;border-left:0;border-top:2px solid var(--brass)}body.touch #h-hint p{font-size:15px}
+body.touch #ctl-p{display:none}      /* (the list itself is the touch screen's) */
+body.touch #h-hint{left:50%;bottom:auto;top:calc(var(--gt) + 80px);transform:translateX(-50%);display:block;max-width:none;width:min(520px,58vw);text-align:center;border-left:0;border-top:2px solid var(--brass)}body.touch #h-hint p{font-size:15px}
 
 /* ---- menus ---- */
 .screen{position:absolute;inset:0;display:none;z-index:20}
@@ -263,18 +268,19 @@ body.touch .t-menu .btn.sel::after{display:none}
 /* the mission's own line and the lit bar's description share one place, and the one not shown still takes its room, so
    pointing at a bar never moves the menu */
 .t-say{display:grid}.t-say>p{grid-area:1/1}.t-say>.off{visibility:hidden}
-.btn{font-family:var(--f-ui);font-weight:500;font-size:15px;letter-spacing:.22em;text-transform:uppercase;padding:0 24px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-top:1px solid rgba(232,227,214,.08);background:var(--bar);color:var(--ink);transition:background .15s,color .15s}
+.btn{font-family:var(--f-ui);font-weight:500;font-size:15px;letter-spacing:.22em;text-transform:uppercase;padding:0 24px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-top:1px solid rgba(232,227,214,.08);background:var(--bar);color:var(--ink);transition:background .15s,color .15s;text-decoration:none}
 .btn:hover{background:linear-gradient(90deg,rgba(232,227,214,.2),rgba(232,227,214,.06))}.btn.go{background:var(--lit);color:#0c0d0e}.btn.go:hover{background:#fff}
 .t-foot{position:absolute;right:var(--gr);bottom:calc(var(--gb) + 8px);font-family:var(--f-text);font-weight:500;font-size:13px;letter-spacing:.04em;color:rgba(232,227,214,.4);margin:0;max-width:min(40em,44vw);line-height:1.35;text-align:right}
 .t-keys{position:absolute;left:calc(var(--gl) + clamp(8px,4vw,64px));bottom:calc(var(--gb) + 22px);display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 22px;font-family:var(--f-ui);font-weight:500;font-size:11px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
 .t-keys kbd,.ctl kbd{font-family:var(--f-ui);font-weight:600;font-size:10px;letter-spacing:.06em;border:1px solid var(--line);padding:0 5px;margin-right:6px;color:var(--ink);background:rgba(9,11,13,.4)}
-body.touch .t-keys{display:none}
+body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
+/* (no room under the menu, and Controls has them all) */
 .card-wrap{align-items:center;justify-content:center;background:rgba(5,7,9,.74);padding:20px}
 .card{width:min(460px,100%);max-height:100%;overflow:auto;border:1px solid var(--line);border-left:3px solid var(--brass);background:var(--solid);padding:24px 28px 22px}
 .card.wide{width:min(600px,100%)}#story .card.wide{width:min(720px,100%)}
 /* the service record: Warzone's and the campaign's (js/record.js) */
 .rc{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-family:var(--f-text);font-size:15px;color:var(--dim)}.rc-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.rc-r{font-family:var(--f-ui);font-weight:600;font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-hot)}.rc-n{font-variant-numeric:tabular-nums;text-align:right}#mp-rc2 .rc-n{white-space:nowrap}
-.rc-bar{height:4px;background:var(--line);margin:6px 0 8px}.rc-bar div{height:100%;background:var(--brass)}.rc-s.up{color:var(--ink)}.rc-k{font-family:var(--f-ui);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:12px 0 4px}.rc-t{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--ink)}.rc-c{font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}.rc-t.on{color:var(--dim)}.rc-t.on .rc-c{color:var(--brass-hot)}
+.rc-bar{height:4px;background:var(--line);margin:6px 0 8px}.rc-bar div{height:100%;background:var(--brass)}.rc-s.up{color:var(--ink)}.rc-g{display:flex;align-items:center;flex-wrap:wrap;gap:2px 0}.rc-g svg.rk{width:26px;height:26px;margin:0 8px 0 14px}.rc-k{font-family:var(--f-ui);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:12px 0 4px}.rc-t{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--ink)}.rc-c{font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}.rc-t.on{color:var(--dim)}.rc-t.on .rc-c{color:var(--brass-hot)}
 #rc-camp{margin:0 0 10px;padding:0 10px 14px;border-top:0;border-bottom:1px solid var(--line)}
 .ms{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;width:100%;text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);background:none;color:var(--ink)}
 .ms:hover:not(:disabled){background:rgba(232,227,214,.07)}.ms:disabled{opacity:.45;cursor:default}.ms.cur{background:rgba(217,173,78,.12)}
@@ -284,8 +290,10 @@ body.touch .t-keys{display:none}
 .card h2{font-family:var(--f-stencil);font-weight:400;font-size:clamp(28px,5vw,40px);letter-spacing:.03em;margin:0 0 8px;line-height:1;text-transform:uppercase}
 .card p{font-family:var(--f-text);font-weight:500;font-size:16px;line-height:1.45;color:var(--dim);margin:0 0 14px}
 .card .t-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+/* the way out of a long page is always on the screen: its buttons stay at the bottom of the card while the rest scrolls under them */
+#missions .card>.t-btns,#settings .card>.t-btns,#controls .card>.t-btns,#story .card>.t-btns,#pause .card>.t-btns{position:sticky;bottom:-22px;z-index:1;margin:12px -28px -22px;padding:8px 28px 14px;background:#0b0d0f}
 /* Settings has a dozen rows: on a screen wide enough they go in two columns, so the card fits a 768-pixel-high laptop without scrolling */
-@media (min-width:700px){#settings .card{width:min(880px,100%);display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-content:start}#settings .card>h2,#settings .card>p,#settings .card>.t-btns{grid-column:1/-1}}
+@media (min-width:700px){#settings .card{width:min(880px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-content:start}#settings .card>h2,#settings .card>p,#settings .card>.t-btns{grid-column:1/-1}}
 .stats{display:grid;grid-template-columns:1fr auto;gap:7px 18px;font-family:var(--f-ui);font-size:16px;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:14px}
 .stats dt{color:var(--dim);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:500}.stats dd{margin:0;text-align:right}
 .grade{font-family:var(--f-stencil);font-size:44px;color:var(--brass);letter-spacing:.04em;line-height:1;text-transform:uppercase}
@@ -294,6 +302,8 @@ body.touch .t-keys{display:none}
 .row input[type=range]{width:150px;accent-color:var(--brass)}.row select{background:var(--night);color:var(--ink);border:1px solid var(--line);font-family:var(--f-text);font-weight:500;font-size:15px;letter-spacing:.02em;text-transform:none;padding:4px 6px;max-width:64%;min-width:0;text-overflow:ellipsis}
 .row input[type=checkbox]{width:20px;height:20px;accent-color:var(--brass)}
 .ctl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-family:var(--f-text);font-weight:500;font-size:15px;color:var(--dim);margin:10px 0}
+/* a short window (a 1366 x 768 laptop leaves about 625 inside a browser): the numbers in two columns, so the end card's buttons are whole */
+@media (min-height:461px) and (max-height:740px) and (min-width:700px){#done .card{width:min(620px,100%);padding:20px 28px 18px}#done h2{font-size:32px;margin-bottom:6px}#done .stats{grid-template-columns:1fr auto 1fr auto}#done .rc{margin-top:12px}}
 @media (min-width:760px){body:not(.touch) #controls .card{width:min(820px,100%)}body:not(.touch) #controls .ctl{grid-template-columns:auto 1fr auto 1fr}}
 .ctl b{white-space:nowrap;color:var(--ink);font-weight:400}
 /* the opening card: since December 2026 no mission name over the play, only the stamp (place and time), typed out */
@@ -334,7 +344,10 @@ body.touch .t-keys{display:none}
   body.touch #radio{top:calc(var(--gt) + 176px);width:88vw}body.touch #h-hint{top:calc(var(--gt) + 176px);width:88vw}
   .h-clock,body.touch .h-clock{left:auto;right:var(--gr);top:calc(var(--gt) + 134px);font-size:20px;text-align:right}
   .h-esc,body.touch .h-esc{left:auto;right:var(--gr);top:calc(var(--gt) + 134px);width:110px;text-align:right}
-  .h-wave{top:max(36%,calc(var(--gt) + 250px))}
+  .h-wave{top:max(36%,calc(var(--gt) + 250px))}body.touch:not(.mp) #intro{padding-bottom:calc(var(--gb) + 252px)}
+  /* a phone held upright: long lines are broken over two or three, and stand between the crosshair and what you can do */
+  .h-msg,.h-prompt span,.h-wave{white-space:normal;width:max-content;max-width:88vw;text-align:center;box-sizing:border-box}
+  .h-msg{top:auto;bottom:calc(38% + 12px);font-size:15px;line-height:20px;letter-spacing:.08em}.h-prompt{top:auto;bottom:calc(38% - 42px)}.h-prompt span{display:block;font-size:15px;line-height:20px;letter-spacing:.06em}.h-wave{font-size:24px;letter-spacing:.08em;line-height:1.1}.h-wave.on{animation-name:fadeio}
   /* the title on a phone held upright: the soldier above, the menu below him */
   #title,#note{justify-content:flex-end;padding-bottom:calc(var(--gb) + 22px);background:linear-gradient(0deg,rgba(5,7,9,.96) 0,rgba(5,7,9,.9) 46%,rgba(5,7,9,.2) 72%,rgba(5,7,9,.5) 100%)}
   .t-col{width:100%;margin-top:0}.t-logo{font-size:clamp(26px,8.8vw,52px)}.n-head{font-size:clamp(26px,8.6vw,40px)}.t-tag{font-size:11px;letter-spacing:.16em}
@@ -346,7 +359,7 @@ body.touch .t-keys{display:none}
   .h-obj{max-width:calc(28vw - 20px)}.h-obj b{font-size:15px}.h-clock{top:calc(var(--gt) + 84px);font-size:20px}.h-esc{top:calc(var(--gt) + 84px);width:min(150px,26vw)}
   body.touch{--rs:84px}
   body.touch #h-radar{top:calc(var(--gt) + 58px)}body.touch .h-hp{top:calc(var(--gt) + 148px)}
-  body.touch .h-clock,body.touch .h-esc{left:calc(var(--gl) + var(--rs) + 12px);top:calc(var(--gt) + 60px)}
+  body.touch .h-clock,body.touch .h-esc{right:auto;text-align:left;left:calc(var(--gl) + var(--rs) + 12px);top:calc(var(--gt) + 60px)}
   body.touch #radio{top:calc(var(--gt) + 98px);width:min(570px,64vw)}body.touch #radio.on{padding:3px 10px 4px;background:rgba(9,11,13,.5)}body.touch #radio span{font-size:14px;line-height:1.3}body.touch #radio b{font-size:11px}      /* (clear of the crosshair and what you are aiming at) */
   .t-logo{font-size:clamp(30px,10vh,48px)}.n-head{font-size:clamp(24px,8vh,36px)}.t-tag{margin-top:6px}.t-menu{margin-top:12px;gap:2px}.t-menu .btn{height:32px;font-size:13px}.t-foot,.t-keys{display:none}.t-line,.t-desc{font-size:14px;margin-top:8px;min-height:0}.t-col{margin-top:0}
   /* a phone held sideways (its browser's bars can leave only 330 px): the bars two by two, the way in on its own row when there is only one */
@@ -356,9 +369,19 @@ body.touch .t-keys{display:none}
   #t-hit{right:calc(var(--gr) + 186px);bottom:calc(var(--gb) + 120px)}
   /* the end of a mission: the grade beside the numbers, so its buttons stay on the screen */
   #done .card{width:min(660px,100%);display:grid;grid-template-columns:auto 1fr;gap:0 28px;align-items:center}#done h2,#done p,#done .t-btns{grid-column:1/-1}#done p{margin-bottom:6px}#done .stats{grid-template-columns:1fr auto 1fr auto;margin:6px 0 0;padding-top:10px}#done .g-of,#done .lk-line{order:1}#done .t-btns{order:2;margin-top:12px}#rc-done{order:1;grid-column:1/-1;margin:8px 0 0;padding-top:6px;font-size:14px;line-height:1.3}#rc-done .rc-bar{display:none}#rc-done .rc-s{display:inline;margin-right:14px}#rc-done .rc-r{font-size:16px}#done h2{font-size:28px;margin-bottom:2px}#done .t-btns .btn{height:38px;padding:0 13px;font-size:12px;letter-spacing:.1em}
-  .card{padding:16px 20px}.h-prompt{top:58%}body.touch #h-map{left:42%;top:50%}
+  .card{padding:16px 20px}#missions .card>.t-btns,#settings .card>.t-btns,#controls .card>.t-btns,#story .card>.t-btns,#pause .card>.t-btns{bottom:-16px;margin:8px -20px -16px;padding:6px 20px 8px}
+  /* sideways: long lines are broken too, and stay clear of the buttons on the right and of your left thumb; the red words fit between the compass and the radio */
+  .h-msg,.h-prompt span{white-space:normal;width:max-content;text-align:center;font-size:14px;line-height:18px;letter-spacing:.06em}
+  .h-wave.on,body.touch .h-msg.on{animation-name:fadeio}body.touch .h-msg{left:auto;right:calc(var(--gr) + 314px);transform:none;top:auto;bottom:calc(var(--gb) + 8px);max-width:calc(100vw - 344px)}
+  .h-prompt span{display:block;max-width:320px}
+  #compass{top:var(--gt)}.h-alert{top:calc(var(--gt) + 60px);line-height:16px}body.touch .h-wave{top:calc(var(--gt) + 77px);font-size:20px;line-height:21px;letter-spacing:.1em}body.touch #h-hint{top:calc(var(--gt) + 98px)}
+  body.touch #intro div{max-width:46vw}body.touch:not(.mp) #hud:has(#h-wave.on) #marks .h-mark{visibility:hidden}      /* (a far marker would stand on the red words; the compass still has it) */
+  .h-prompt{top:54%}body.touch #h-map{left:42%;top:50%}
   body.touch #h-map.on{display:flex;gap:14px}body.touch #h-map canvas{width:min(80vh,56vw);height:min(80vh,56vw)}body.touch #h-map p{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:10px;margin:0;max-width:120px}      /* the legend beside the map */
 }
+/* the smallest phones sideways: what you can do, and its button, to the left of the buttons under your right thumb */
+@media (max-height:460px) and (max-width:700px){#compass{width:42vw}body.touch #t-use{left:auto;margin:0;right:calc(var(--gr) + 314px);top:auto;bottom:calc(var(--gb) + 48px)}
+  body.touch .h-prompt{left:auto;right:calc(var(--gr) + 304px);transform:none;top:auto;bottom:calc(var(--gb) + 95px);gap:3px}body.touch .h-prompt span{font-size:11.5px;line-height:14px;letter-spacing:0;max-width:calc(100vw - 420px)}body.touch .h-prompt u{width:120px}body.touch .h-msg{font-size:13px;line-height:16px}body.touch .h-wave{font-size:17px;letter-spacing:.06em}body.touch #h-hint{top:calc(var(--gt) + 77px)!important;width:324px!important;box-sizing:border-box;padding:4px 8px}body.touch #h-hint p{font-size:12.5px;line-height:15px;letter-spacing:0}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -406,6 +429,7 @@ body.touch .t-keys{display:none}
     <button class="tb" id="t-hit" data-no-ad-refresh>Hit</button>
     <button class="tb" id="t-swap" data-no-ad-refresh aria-label="Switch weapon">Swap</button>
     <button class="tb" id="t-map" data-no-ad-refresh>Map</button>
+    <button class="tb" id="t-board" data-no-ad-refresh>Table</button>
     <button class="tb" id="t-steady" data-no-ad-refresh>Steady</button>
     <button class="tb" id="t-pause" data-no-ad-refresh aria-label="Pause">II</button>
   </div>
@@ -504,7 +528,7 @@ body.touch .t-keys{display:none}
   <div class="screen card-wrap" id="controls"><div class="card">
     <h2>Controls</h2>
     <div class="ctl" id="ctl-list"></div>
-    <p>On a phone or tablet: drag the left side of the screen to move, drag the right side to look, and use the buttons on the right. Push the move stick far forward to sprint. Tap the ammunition count to switch weapons.</p>
+    <p id="ctl-p">On a phone or tablet: drag the left side of the screen to move, drag the right side to look, and use the buttons on the right. Push the move stick far forward to sprint. Tap the ammunition count to switch weapons.</p>
     <div class="t-btns"><button class="btn go" id="b-cclose">Done</button></div>
   </div></div>
 

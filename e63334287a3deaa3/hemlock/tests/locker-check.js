@@ -10,7 +10,7 @@
  *              bushes, grass, bark, rock and water as the game draws them, by day and by night, against the free looks
  *   page       nobody else sees a trace; captains' Locker at three sizes and in Spanish
  *   buy        once on sale: a player who is no captain tries on, sees the odds, opens the shop, wears what they won
- *   play       earned looks unlock exactly when they say; the winner's move stops when they move
+ *   play       matches give no look, one an old save earned is kept; the winner's move stops when they move
  *   wire       the look's line with what is worn at its end: there and back, an old one, junk, and read by a page from before
  *   room       two players and an onlooker in one room (?net=local); a database that turns the line down
  *   same       with the Locker off: what is sent and every pixel drawn are those of the same game without its scripts
@@ -79,9 +79,9 @@ PART.looks = async () => {
       for (const it of l) {
         const q = pic(slot, it.no); let least = 1, who = '';
         for (const [n, o] of pics) { const d = diff(q, o); if (d < least) { least = d; who = n; } }
-        pics.push([it.name, q]); out.items[slot + ' ' + it.name] = [+least.toFixed(3), who, it.rarity, !!it.earn, it.desc.length];
+        pics.push([it.name, q]); out.items[slot + ' ' + it.name] = [+least.toFixed(3), who, it.rarity, !!it.desc, it.desc.length];
       }
-      out.n[slot] = [l.filter(i => !i.earn).length, l.filter(i => i.earn).length];
+      out.n[slot] = l.length; if (l.some(i => i.earn)) out.bad.push(slot + ' has a look earned by playing');
     }
     // nor like anything free: each outfit against the free clothes, scarf or hood and headwear in every combination
     const LK = { s: 77, h: 1, c: 2, k: 3, b: 0, o: 0, f: 0, y: 0, e: 1, m: 0, w: 0, n: 0 }, as = o => { st.free(); HK.settings.look = HK.lookOf(Object.assign({}, LK, o)); st.setup(R); };
@@ -149,7 +149,7 @@ PART.looks = async () => {
   console.log('  how much of each free choice still shows on an outfit, at least: ' + Object.keys(r.shows).filter(k => k[0] !== '0').map(k => k + ' ' + Math.min(...Object.values(r.shows[k])) + '/' + r.shows['0' + k]).join(', '));
   for (const k in r.far) { ok(r.far[k][0] < 0.04, k + ': gear ' + (r.far[k][0] * 100).toFixed(1) + ' cm off the body'); ok(r.far[k][1] < 0.07, k + ': ' + (r.far[k][1] * 100).toFixed(1) + ' cm off the neck or head'); ok(r.tris[k][0] < 4 && r.tris[k][1] < 13000, k + ' is heavy: ' + r.tris[k]); }
   ok(r.longest <= 16, 'the wire is short');
-  console.log('  looks (priced, earned): ' + JSON.stringify(r.n));
+  console.log('  looks: ' + JSON.stringify(r.n));
   console.log('  least difference from any other: ' + Object.entries(r.items).map(([k, v]) => k + ' ' + v[0]).join(', '));
   console.log('  farthest off the body / head (cm), times the plain body’s triangles near, triangles far: ' + Object.keys(r.far).map(k => k + ' ' + r.far[k].map(v => (v * 100).toFixed(1)).join('/') + ' x' + r.tris[k][0].toFixed(1) + ' ' + r.tris[k][1]).join(', '));
   await c.close();
@@ -187,8 +187,8 @@ PART.contrast = async () => {
     let bare = null;
     // (what the page still builds bit by bit after the match starts, done first, or the ground changes under the pictures)
     for (let i = 0; i < 40; i++) { K.draw(); await new Promise(k => setTimeout(k, 100)); }
-    // (the page must get a breath between pictures, or it keeps every one of them in memory)
-    const breath = () => new Promise(k => setTimeout(k, 0));
+    // (the page must get a breath between pictures, or it keeps every one of them in memory; and now and then it is told to clear up)
+    let breaths = 0; const breath = () => new Promise(k => setTimeout(() => { if (window.gc && ++breaths % 6 === 0) gc(); k(); }, 0));
     const each = async (l, fn) => { const o = []; for (let i = 0; i < l.length; i++) { o.push(fn(l[i], i)); await breath(); } return o; };
     const pixels = ch => { M.chars.push(ch); const d = grab(); M.chars.length = 0; if (ch.body) { HK.Body.drop(ch.body); ch.body = null; } const l = []; for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - bare[i]) + Math.abs(d[i + 1] - bare[i + 1]) + Math.abs(d[i + 2] - bare[i + 2]) > 14 && (i / 4 / w | 0) < h * 0.93) l.push(lab(d[i], d[i + 1], d[i + 2])); return l; };
     const items = L.kit.items.outfit;
@@ -295,7 +295,7 @@ PART.page = async () => {
   // Spanish: every word
   c = await context({ init: "localStorage.setItem('backroom:lang', 'es')" }); p = await open(c, '&locker=1');
   r = await p.evaluate(() => { const L = BackRoomLang, k = HK.Locker.kit, miss = []; const t = s => { if (!s) miss.push('empty'); else if (L.t(s) === s) miss.push(s); }; if (L.set && L.lang !== 'es') L.set('es');
-    for (const s of k.cfg.slots) { t(s.label); t(s.plain); t(s.plainDesc); } for (const s in k.items) for (const i of k.items[s]) { t(i.name); t(i.desc); if (i.earn) t(i.how); } t('Locker'); return { miss, l: L.lang || (L.get && L.get()) }; });
+    for (const s of k.cfg.slots) { t(s.label); t(s.plain); t(s.plainDesc); } for (const s in k.items) for (const i of k.items[s]) { t(i.name); t(i.desc); } t('Locker'); return { miss, l: L.lang || (L.get && L.get()) }; });
   ok(!r.miss.length, 'not in Spanish (' + r.l + '): ' + r.miss.join(' | '));
   await p.click('#btnLocker'); await p.waitForTimeout(600); ok(/Vestuario/.test(await p.innerText('.lk')), 'the Locker opens in Spanish'); await shot(p, 'locker-es'); await c.close();
 };
@@ -313,37 +313,23 @@ PART.buy = async () => {
   await p.route('https://ascoding11.com/api/owned*', r => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ players: { winner1: [id] } }) }));
   await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction(id => GameShop.can(id), id, { timeout: 10000 });
   await p.evaluate(id => document.dispatchEvent(new CustomEvent('gameshop:wear', { detail: { id }, cancelable: true })), id); ok(await wire() === 'o9', 'a look just won is put on from the shop', await wire());
-  await p.click('.lk-t[data-no="63"]'); await p.waitForTimeout(200); ok(await wire() === 'o9' && /To earn it: Win 25/.test(await p.innerText('.lk-info')) && !(await p.locator('#lockerShop').count()), 'an earned look is in no drop, and says how to earn it');
+  await p.click('.lk-t[data-no="63"]'); await p.waitForTimeout(200); ok(await wire() === 'o9' && /\d% chance in/.test(await p.innerText('.lk-info')) && !/earn/i.test(await p.innerText('#locker')) && await p.locator('#lockerShop').count() === 1, 'a look that used to be earned is in the drops', await p.innerText('.lk-info'));
   await c.close();
 };
 // ------------------------------------------------------------------------------------------------------------- play
 PART.play = async () => {
   const c = await context({ live: true }), p = await open(c, '&cosmetics=1&bots=5&seed=5'); await p.waitForFunction('HK.Locker.kit.on()', null, { timeout: 20000 });
-  // whole matches, ended through the game's own code: n of them, each with this tally
+  // whole matches, ended through the game's own code, with what used to earn a look done over and over: nothing comes of it
   const r = await p.evaluate(() => {
-    const K = window.__HK__, M = HK.Match, kit = HK.Locker.kit, out = [], says = {}; K.manual(true); K.nodraw(true);
-    const wipe = () => { const s = kit.state(); localStorage.setItem('hemlock:locker', JSON.stringify({ v: 1, w: '', e: [], c: {}, n: [] })); kit.count('x', 0); };
-    const got = () => kit.state().e.slice().sort().join(' '), old = HK.params.get.bind(HK.params); let bots = '5'; HK.params.get = k => k === 'bots' ? bots : old(k);
-    const match = (win, m, kills, n) => { bots = String((n || 6) - 1); HK.Game.startSolo('T'); M.phase = 'play'; Object.assign(M.mine, m || {}); M.me.kills = kills || 0; const me = M.me; if (win) M.finish(me.id); else { me.hp = 0; HK.emit('died', 'x', 3); M.finish(M.chars[1].id); } };
-    const until = (tag, most, f) => { wipe(); let i = 0; while (i < most + 3 && got().split(' ').indexOf(tag) < 0) { i++; f(i); } out.push([tag, most, i]); };
-    until('o61', 40, () => match(false));
-    until('o62', 100, () => match(false, { parries: 1 }));
-    until('o63', 25, () => match(true));
-    until('p61', 80, () => match(false, { ate: 1 }));
-    until('p62', 60, () => match(false, { dist: 1000 }));
-    until('b61', 60, () => match(false, {}, 1));
-    until('b62', 8, () => match(true, {}, 4));
-    until('v61', 5, () => match(true));
-    // and not from what doesn't count
-    wipe(); for (let i = 0; i < 26; i++) match(true, {}, 3, 5); says.small = got(); wipe(); for (let i = 0; i < 9; i++) match(true, {}, 3); says.three = got();
-    wipe(); for (let i = 0; i < 45; i++) { HK.Game.startSolo('T'); M.phase = 'play'; HK.Game.toMenu(); } says.left = got() + (kit.counter('played') || '');
-    wipe(); HK.Game.startSolo('T'); M.phase = 'play'; HK.emit('combat', 'parry'); HK.emit('combat', 'block'); HK.emit('ate'); HK.emit('died', 'x', 2); HK.emit('matchEnd', M.chars[1], false); says.tally = [kit.counter('parries'), kit.counter('ate'), kit.counter('played')].join();
-    says.of = Object.values(kit.items).flat().filter(i => i.earn).map(i => [kit.wireOf({ outfit: 0, pack: 0, bow: 0, victory: 0, [i.slot]: i.no }), i.of]);
-    return { out, says };
+    const K = window.__HK__, M = HK.Match, kit = HK.Locker.kit; K.manual(true); K.nodraw(true);
+    for (let i = 0; i < 110; i++) { HK.Game.startSolo('T'); M.phase = 'play'; for (let q = 0; q < 3; q++) { HK.emit('combat', 'parry'); HK.emit('ate'); } M.mine.dist += 2000; M.me.kills = 5; M.finish(M.me.id); }
+    const o = { e: kit.state().e, c: Object.keys(kit.state().c || {}).filter(k => k !== 'wins'), said: document.body.innerText, mine: Object.values(kit.items).flat().filter(i => kit.owns(i)).length };
+    // and an old save's: kept, worn, and nothing else
+    localStorage.setItem('hemlock:locker', JSON.stringify({ v: 1, w: 'o63b61v61', e: ['o63', 'b61', 'v61'], c: { wins: 30 }, n: ['o63', 'b61', 'v61'] })); return o;
   });
-  for (const [tag, most, i] of r.out) ok(i === most, tag + ' unlocked after ' + i + ', not ' + most);
-  for (const [tag, of] of r.says.of) ok(r.out.some(o => o[0] === tag && o[1] === of), tag + ' is checked at ' + of);
-  ok(!/o63|v61|b62/.test(r.says.small), 'five contenders do not count as six (' + r.says.small + ')'); ok(!/b62/.test(r.says.three), 'three felled are not four'); ok(r.says.left === '', 'leaving a match does not count (' + r.says.left + ')'); ok(r.says.tally === '1,1,1', 'the game’s own events count once (' + r.says.tally + ')');
+  ok(!r.e.length && !r.c.length && !r.mine && !/earn/i.test(r.said), '110 won matches give no look and count nothing', [r.e, r.c, r.mine]);
+  await p.reload(); await p.waitForFunction('window.HK && HK.Locker && HK.Locker.kit && HK.Locker.kit.on()', null, { timeout: 60000 }); const k = await p.evaluate(() => { const kit = HK.Locker.kit; return [kit.wire(), Object.values(kit.items).flat().filter(i => kit.owns(i)).map(i => i.name).join()]; });
+  ok(k[0] === 'o63b61v61' && k[1] === 'Last Light,Tally Bow,Howl', 'looks an old save earned are still theirs and worn, and no others', k);
   await c.close();
   // the winner's moves, in the game: each shows, the hit shapes are the plain move's joints' own, and moving ends it at once
   const c2 = await context(), p2 = await open(c2, '&locker=1&bots=1&seed=5');
@@ -441,11 +427,14 @@ PART.room = async () => {
   }
 };
 // ------------------------------------------------------------------------------------------------------------- same
+// (the menu behind the start turns with the clock, and AutoRes goes by how quick the frames come: on a busy machine both left
+// something different behind for the pictures. So the clock stands still from the first script on, and `same` moves it itself)
+const STILL = "performance.now = () => 100000; { const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = f => raf(() => f(100000)); } ";
 PART.same = async () => {
   // the same match, clock and dice on the game without the Locker and on this one with it off: every pixel, and what is sent
   const res = [];
   for (const before of [true, false]) {
-    const c = await context({ before, ctx: { viewport: { width: 480, height: 320 } }, init: "localStorage.setItem('hemlock:settings', JSON.stringify({ v: 1, name: 'Ada', quality: 'low', look: { s: 77, h: 1, c: 2, k: 3, b: 0, o: 1, f: 2, y: 1, e: 1, m: 1, w: 2, n: 1 } }));" + (before ? '' : "localStorage.setItem('hemlock:locker', JSON.stringify({v:1,w:'o12p6b5v5',e:['o63'],c:{},n:[]}));") }), p = await open(c, '&bots=11&seed=11&net=local');
+    const c = await context({ before, ctx: { viewport: { width: 480, height: 320 } }, init: STILL + "localStorage.setItem('hemlock:settings', JSON.stringify({ v: 1, name: 'Ada', quality: 'low', look: { s: 77, h: 1, c: 2, k: 3, b: 0, o: 1, f: 2, y: 1, e: 1, m: 1, w: 2, n: 1 } }));" + (before ? '' : "localStorage.setItem('hemlock:locker', JSON.stringify({v:1,w:'o12p6b5v5',e:['o63'],c:{},n:[]}));") }), p = await open(c, '&bots=11&seed=11&net=local');
     res.push(await p.evaluate(async before => {
       const K = window.__HK__, M = HK.Match, out = { shots: [], sent: '', locker: !!HK.Locker, off: before || !HK.Locker.kit.on() };
       K.manual(true); K.nodraw(true); let seed = 1, now = 100000; Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647; performance.now = () => now;
@@ -454,6 +443,7 @@ PART.same = async () => {
       let T = 50; M.time = () => T; HK.Game.startSolo('T'); seed = 5; for (const a of M.chars) { a.frozen = false; } M.phase = 'play';
       M.chars.forEach((a, i) => { a.hasPack = i % 2 === 0; a.pack = a.hasPack ? [null, null, null, null, null, null] : null; a.belt = [{ type: ['bow', 'sword', 'spear', 'axe'][i % 4], n: 1 }, { type: 'bow', n: 1 }, null, null]; a.arrowsN = i % 3 ? 5 : 0; a.refreshItem(); });
       for (let i = 0; i < 40; i++) { K.step(1); T += 1 / 60; now += 1000 / 60; }
+      { const q = M.chars[0].pos; for (let i = 0; i < 4; i++) pic([q.x + 30, q.y + 9, q.z + 30, q.x, q.y, q.z, 40]); }      // (a few pictures thrown away: the first ones finish what the menu's frames, few or many, had begun)
       for (const a of M.chars) { const f = [Math.sin(a.yaw), Math.cos(a.yaw)], q = a.pos; for (const [d, s] of [[2.5, 1], [2.5, -1], [16, 1]]) out.shots.push(pic([q.x + f[0] * d * s, q.y + 1.5, q.z + f[1] * d * s, q.x, q.y + 1, q.z, 40])); }
       M.finish(M.me.id); for (let i = 0; i < 70; i++) { K.step(1); T += 1 / 60; now += 1000 / 60; } { const a = M.me, q = a.pos; out.shots.push(pic([q.x + 2, q.y + 1.5, q.z + 2, q.x, q.y + 1, q.z, 40])); out.up = a.winUp; }
       HK.Game.toMenu(); localStorage.removeItem('hemlock:goals');      // (the win above earns a title, which has a place of its own at the end of the line: phone-check.js titles)
@@ -504,7 +494,7 @@ PART.cost = async () => {
 
 (async () => {
   const want = process.argv.slice(2).filter(a => PART[a]), t0 = Date.now();
-  browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--in-process-gpu', '--enable-webgl', '--ignore-gpu-blocklist', '--js-flags=--expose-gc'] });
   for (const k of want.length ? want : Object.keys(PART)) { const a = passed, b = failed, t = Date.now(); console.log(k); try { await PART[k](); } catch (e) { ok(false, k + ' stopped: ' + (e.stack || e).toString().slice(0, 900)); for (const c of browser.contexts()) await c.close().catch(() => {}); } console.log('  ' + (passed - a) + ' passed, ' + (failed - b) + ' failed, ' + Math.round((Date.now() - t) / 1000) + ' s'); }
   ok(!errors.length, 'errors on the page: ' + [...new Set(errors)].slice(0, 5).join(' | '));
   await browser.close();

@@ -111,16 +111,22 @@
     return (c.isBot ? 1 : 3) * (1 + Math.min(2, Math.max(0, stay - 30) / 45)) * (1 + 0.7 * Math.min(2, n));
   }
   A.lure = lure;
+  // On the wild side of the ring the fog is closing to, or in the middle of it (match.js: wild). Three dangers in four start
+  // there; the fourth goes wherever people are, so nobody can sit out a match on the quiet side.
+  A.isWild = (x, z, zn) => HK.Match.wild == null || Math.sin(HK.Match.wild) * (x - zn.nx) + Math.cos(HK.Match.wild) * (z - zn.nz) > 0;
   function choose(e) {
     if (e.kind === 'drop') return chooseDrop(e);
     const M = HK.Match, d = DEF[e.kind], zn = M.zoneAt(e.te), zs = M.zoneAt(e.ts), t = M.time();
     const R = e.kind === 'pack' ? d.r : Math.round(clamp(zn.r * 0.36, 22, d.r));
     let tot = 0, tg = null;
+    const wild = M.wild != null && Math.random() < 0.75;
     _w.length = 0;
-    for (const c of M.chars) if (c.alive && c.present) { const v = lure(c, t); _w.push(c, v); tot += v; }
+    for (const c of M.chars) if (c.alive && c.present) { const v = lure(c, t) * (wild && !A.isWild(c.pos.x, c.pos.z, zn) ? 0.02 : 1); _w.push(c, v); tot += v; }
     let k = Math.random() * tot;
     for (let i = 0; i < _w.length; i += 2) { k -= _w[i + 1]; if (k <= 0) { tg = _w[i]; break; } }
-    const tx = tg ? tg.pos.x : zn.x, tz = tg ? tg.pos.z : zn.z;
+    let tx = tg ? tg.pos.x : zn.x, tz = tg ? tg.pos.z : zn.z;
+    // (nobody over there just now: somewhere on that side all the same)
+    if (wild && !A.isWild(tx, tz, zn)) { const a = M.wild + (Math.random() - 0.5) * 2, d = zn.nr * (0.3 + Math.random() * 0.5); tx = zn.nx + Math.sin(a) * d; tz = zn.nz + Math.cos(a) * d; }
     if (e.kind === 'flood') return floodNear(tx, tz, zn, M);
     let x = tx, z = tz;
     if (e.kind === 'pack') {
@@ -160,7 +166,7 @@
       if (!dropOK(x, z)) continue;
       let near = 1e9;
       for (const c of M.chars) if (c.alive && c.present) near = Math.min(near, Math.hypot(c.pos.x - x, c.pos.z - z) * (c.isBot ? 1 : 0.8));
-      const sc = -Math.abs(near - 45) + Math.random() * 12;
+      const sc = -Math.abs(near - 45) + Math.random() * 12 - (A.isWild(x, z, zn) ? 0 : 400);      // (on the wild side)
       if (sc > bs) { bs = sc; best = { x, z }; }
     }
     if (!best) best = { x: zn.nx, z: zn.nz };
@@ -255,6 +261,34 @@
       if (e.kind === 'flood' && W.h(x, z) > e.top + 0.5) continue;                              // above the high-water line
       if (e.kind === 'fire' && dx * e.ux + dz * e.uz < frontAt(e, t) - BAND - 1) continue;      // already burnt: safe ground
       return e;
+    }
+    return null;
+  };
+  // How a spot stands to one event, in one place so the title, the line at the top and the compass can't disagree:
+  // 'in' it now; in its 'path' (it will get here: m metres off, or s seconds); 'high' above a flood; 'clear' of it though
+  // inside its circle; or '' outside it. (Flames NEAR metres off count as here.)
+  const NEAR = 9;
+  A.where = function (e, x, z, t) {
+    const inside = Math.hypot(x - e.x, z - e.z) < e.r;
+    if (e.kind === 'pack' || e.kind === 'drop') return { k: '' };
+    if (e.kind === 'herd') { const s = A.herdAt(e, x, z, t); return s != null ? { k: 'path', s } : { k: inside ? 'clear' : '' }; }
+    if (!inside) return { k: '' };
+    if (e.kind === 'fire') {
+      const m = (x - e.x) * e.ux + (z - e.z) * e.uz - frontAt(e, t);
+      return m < -BAND - 1 ? { k: 'clear' } : m > NEAR || t < e.ts ? { k: 'path', m } : { k: 'in' };
+    }
+    if (e.kind === 'flood' && W.h(x, z) > e.top + 0.5) return { k: 'high' };
+    return { k: 'in' };
+  };
+  // The way to walk from here toward a spot without going through something that is going on: a bearing (an atan2 angle),
+  // the straight one if that is clear for the next seventy metres, else the nearest to it that is, or null if none is.
+  A.wayRound = function (x, z, gx, gz, t) {
+    const a0 = Math.atan2(gx - x, gz - z), far = Math.min(70, Math.hypot(gx - x, gz - z));
+    for (let k = 0; k < 15; k++) {
+      const a = a0 + (k & 1 ? 1 : -1) * Math.ceil(k / 2) * 0.22;
+      let ok = true;
+      for (let d = 6; d <= far && ok; d += 6) { const e = A.unsafe(x + Math.sin(a) * d, z + Math.cos(a) * d, t, 2); if (e && e.kind !== 'drop') ok = false; }
+      if (ok) return a;
     }
     return null;
   };
@@ -1768,7 +1802,7 @@
   const _m = new THREE.Matrix4(), _f = new THREE.Vector3(), _r = new THREE.Vector3(), _u = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color(), _c2 = new THREE.Color();
   const cStorm = col(0x4a535f), cStormTop = col(0x232a33);
   const lightK = () => (0.14 + 0.86 * HK.Sky.light) * (1 - 0.35 * A.dark);
-  const lowQ = () => { const q = HK.settings.quality; return q === 'low' || (q === 'auto' && HK.isTouch); };
+  const lowQ = () => { const q = HK.settings.quality; return q === 'low' || (q === 'auto' && HK.phone); };
 
   // One sprite, always turned to the camera. add: 0 covers what is behind it (smoke, steam), 1 adds its light to it
   // (sparks, glows), anything between is a bit of both (flame). shape: 0 a soft round glow, 1 a tongue of flame,
