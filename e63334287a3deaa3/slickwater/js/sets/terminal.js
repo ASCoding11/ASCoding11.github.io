@@ -101,7 +101,16 @@
   // the park's fence there gives way
   if (RP.Parks && RP.Parks.add) ['hud1', 'hud2'].forEach(function (id) { RP.Parks.add(id, { noLine: function (l, x, z) { return l[0] === 'fence' && Math.abs(x(l[4][0]) + 1335.4) < 1 && z(l[4][1]) < -180 && z(l[4][1]) > -310; } }); });
   // the cars parked behind the wall: ones you can take (after streets.js, which takes the city's own off a lot, and before parked.js looks)
-  RP.sys.add('terminal', { order: 13, init: function () { RP.City.on('tile', function (t) {
+  // two of the three pier roofs are car parks, fuller toward the street (from the State's flight of 2024): [x from, to, roof, rows [z, yaw, how full by the water, by the street]]
+  var LEAN = 0.62, ROOFS = [[-1536, -1364, 13.14, [[-416.2, LEAN, 0.2, 0.9], [-406.4, LEAN, 0.3, 0.75], [-400.9, LEAN + PI, 0.2, 0.7], [-390.0, LEAN + PI, 0.1, 0.9]]], [-1527, -1414, 13.69, [[-256.6, LEAN, 0.3, 0.9], [-246.8, LEAN, 0.7, 0.95], [-241.4, LEAN + PI, 0.6, 0.9], [-229.4, LEAN + PI, 0.2, 0.9]]]];
+  function onRoof(t) {
+    var r = [], up = []; if (t.x0 > -1360 || t.x0 + 256 < -1540 || t.z0 > -220 || t.z0 + 256 < -425) return; [17, 18, 19, 20, 21, 22].forEach(function (k) { var A = t.props && t.props[k] || []; for (var i = 0; i < A.length; i += 6) up.push(A[i], A[i + 2]); });
+    ROOFS.forEach(function (f) { f[3].forEach(function (q) { for (var x = f[0], i = 0; x < f[1]; x += 3.15, i++) {
+      var h = Math.sin(x * 7.13 + q[0] * 3.7) * 43758.5, u = (x - f[0]) / (f[1] - f[0]), j; h -= Math.floor(h); if (h > q[2] + (q[3] - q[2]) * Math.min(1, u * 1.6) || x < t.x0 || x >= t.x0 + 256 || q[0] < t.z0 || q[0] >= t.z0 + 256) continue; for (j = 0; j < up.length; j += 2) if (Math.hypot(up[j] - x, up[j + 1] - q[0]) < 4.5) break; if (j < up.length) continue; r.push(x, f[2], q[0], q[1], 0, 0); } }); });
+    if (!r.length) return; var o = t.props[3], n = new Float32Array((o ? o.length : 0) + r.length); if (o) n.set(o); n.set(r, o ? o.length : 0); t.props[3] = n;
+  }
+  RP.sys.add('terminal', { order: 13, init: function () { if (RP.Rooftops) RP.Rooftops.cars = [[-1720, -1350, -424, -382], [-1720, -1350, -264, -222]];   // (no skylights or solar panels there)
+    RP.City.on('tile', onRoof); RP.City.on('tile', function (t) {
     if (t.x0 > -1336 || t.x0 + 256 < -1345 || t.z0 > -240 || t.z0 + 256 < -565) return; var r = [], o = t.props[3], q; WALLS.slice(0, 2).forEach(function (a) { for (var z = a[0] + 4.4, i = 0; z < a[1] - 4; z += 2.76, i++) { var h = Math.sin(z * 12.9 + i) * 43758.5; h -= Math.floor(h); if (h > 0.62 || Math.abs((z - N0 + BAY * 0.5) % BAY - BAY * 0.5) < 1.65 || Math.abs(z + 520) < 3 || Math.abs(z + 366) < 3 || z < t.z0 || z >= t.z0 + 256 || -1339.2 < t.x0 || -1339.2 >= t.x0 + 256) continue; r.push(-1339.2, 0.15, z, h < 0.2 ? -PI / 2 : PI / 2, 0, 0); } });
     if (!r.length) return; q = new Float32Array((o ? o.length : 0) + r.length); if (o) q.set(o); q.set(r, o ? o.length : 0); t.props[3] = q;
   }); } });

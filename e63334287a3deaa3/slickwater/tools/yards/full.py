@@ -4,7 +4,7 @@
 
 Every car park (class 7) of more than 110 square metres in Manhattan south of 62nd Street, from the flights of tools/photos/air.py (looked at only). Asphalt is even and gray; a car is a patch that
 differs from it, 4.7 by 1.9 metres with hard edges, so its long sides give the direction. full: the share of the ground cars cover against that of a full lot (0.55); along: 1 the cars stand along the
-lot's longer side, 0 across it.    { "tx_tz": { "lot's number": [full in percent, along, 1 if they stand on lifts] } }   (numbered like lots.json: redo it whenever that changes)
+lot's longer side, 0 across it.    { "tx_tz": { "lot's number": [full in percent, along, 1 if they stand on lifts, 2 if they are buses] } }   (numbered like lots.json: redo it whenever that changes)
 """
 import json, math, os, sys; H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, '../..'); sys.path.insert(0, os.path.join(R, 'tools/photos'))
 import numpy as np, air
@@ -38,7 +38,7 @@ if __name__ == '__main__':
         if not v: continue
         full = min(1, max(0, (v[0] - .06) / .46)); cars_v = v[1] > .5; along = int(cars_v == (c[6] >= c[5])); e = [q for q in eye if abs(q[0] - c[2]) < 2 and abs(q[1] - c[3]) < 2]
         if e: full, along = e[0][2] / 100, e[0][3] if len(e[0]) > 3 else along
-        out.setdefault(c[0], {})[str(c[1])] = [round(full * 100), along] + ([1] if e and len(e[0]) > 4 else [])
+        out.setdefault(c[0], {})[str(c[1])] = [round(full * 100), along] + ([e[0][4]] if e and len(e[0]) > 4 else [])
     json.dump(out, open(R + '/assets/yards/full.json', 'w'), separators=(',', ':')); F = [q[0] for t in out.values() for q in t.values()]; print(len(A), len(F), 'full in percent, tenths:', np.percentile(F, range(10, 100, 10)).round())
     if len(sys.argv) > 1:
         from PIL import Image, ImageDraw

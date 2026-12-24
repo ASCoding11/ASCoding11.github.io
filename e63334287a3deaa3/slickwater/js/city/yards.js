@@ -75,10 +75,17 @@
   var USE = U.USE = {}, RUST = ['#7a4a32', '#38586e', '#8c2f26', '#566b46', '#8d8f8c', '#b5742c'];
 
   // car parks: rows at right angles to an aisle, painted bays, real cars in most of them
+  // the bus companies' yards on the far West Side: buses wall to wall, nose to the fence
+  USE.buses = function (f) {
+    var along = f.w >= f.d, A = along ? f.w : f.d, V = along ? f.d : f.w, full = f.full[0] / 100, n = Math.floor((A - 2) / 3.45), rows = V < 27 ? [[-V / 2 + 7.2, 0]] : V < 42 ? [[-V / 2 + 7.2, 0], [V / 2 - 7.2, PI]] : [[-V / 2 + 7.2, 0], [-V / 2 + 20.2, 0], [V / 2 - 7.2, PI]], f1 = f;
+    f.slab('asphalt', 0, 0, f.w, f.d, 0, { c: '#838c98' }); f.paint('cracks', 0, 0, f.w * 0.9, f.d * 0.9, 0, { p: 0.5 }); f.around({ h: 3.05, top: 'barb' }, 9, 0);
+    rows.forEach(function (r, k) { for (var i = 0; i < n; i++) { var u = -A / 2 + 1 + (i + 0.5) * (A - 2) / n, p = along ? [u, r[0]] : [r[0], u], e = along ? [0, 1] : [1, 0], yaw = (along ? 0 : HP) + r[1]; if (f1.rnd() > (k === 1 && rows.length > 2 ? full * 0.6 : full) || [-5.4, 0, 5.4].some(function (m) { return !f1.free(p[0] + e[0] * m, p[1] + e[1] * m, 1.5); })) { f1.paint('oil', p[0], p[1], 1.6, 2.4, 0, { p: 0.6 }); continue; } f1.prop(3, p[0], p[1], yaw, 0, 0); f1.K.push(['low', p[0], p[1], 'bus']); } });
+  };
   USE.parking = function (f) {   // (few: the yard beside the Arsenal in Central Park, for a handful of official cars: no booth, no signs)
+    if (f.full && f.full[2] === 2) return USE.buses(f);
     var know = f.full, along = (f.w >= f.d) !== !!(know && know[1] && Math.min(f.w, f.d) > 8), A = along ? f.w : f.d, V = along ? f.d : f.w, T = along ? 0 : HP, few = Math.hypot(f.x - 474.5, f.z + 1432.5) < 12, full = few ? 0.2 : know ? know[0] / 100 : 0.35 + 0.55 * f.seed, rows = [], i, j, m, self = f, PB = 2.65;
     function at(u, v) { return along ? [u, v] : [v, u]; }
-    f.slab(f.seed < 0.5 ? 'patchy' : 'asphalt', 0, 0, f.w, f.d, 0, { c: f.seed < 0.5 ? '#8d929a' : '#8b8b89' });
+    f.slab(f.seed < 0.5 ? 'patchy' : 'asphalt', 0, 0, f.w, f.d, 0, { c: f.seed < 0.5 ? '#8d929a' : '#838c98' });
     if (V < 5.6) rows.push([0, 0, true]); else if (V < 11) rows.push([(along ? f.B : f.L) === 2 || (along ? f.F === 1 : f.R === 1) ? -V / 2 + 2.7 : V / 2 - 2.7, 1]); else if (V < 15.6) rows.push([-V / 2 + 2.7, 1]); else { m = Math.floor((V + 0.6) / 16); for (i = 0; i < m; i++) { var c = -V / 2 + (i + 0.5) * V / m, e = V / m / 2; rows.push([m > 1 && i ? c - e + 2.6 : -V / 2 + 2.7, 1], [m > 1 && i < m - 1 ? c + e - 2.6 : V / 2 - 2.7, -1]); } }
     var ends = f.F === 1 && !along ? 5.5 : 0, n = Math.floor((A - 1 - ends) / PB), u0 = -A / 2 + 0.5 + ((A - 1 - ends) - n * PB) / 2;
     rows.forEach(function (r, k) {
@@ -301,10 +308,11 @@
 
   // in a park the pitches of the map get their lines from Parks: not where a real court is known
   function upstairs() {   // (cars on lifts: Parked hands out the next one on the ground, a shot leaves them where they are, and nothing taller than a sedan stands between two decks)
-    var K = RP.Parked; if (!K || K.lifts) return; K.lifts = true; var near0 = K.nearest, wake0 = K.wake; function up(c) { return c.y > C.floor(c.x, c.z) + 1.5; }
+    var K = RP.Parked; if (!K || K.lifts) return; K.lifts = true; var near0 = K.nearest, wake0 = K.wake; function up(c) { return c.lift; }
     K.nearest = function (x, z, r) { var c = near0(x, z, r), H = null; while (c && up(c)) { (H = H || []).push(c); c.gone = true; c = near0(x, z, r); } if (H) H.forEach(function (h) { h.gone = false; }); return c; };
     K.wake = function (b) { var c = b && b.parked || b; return c && c.y != null && up(c) ? null : wake0(b); };
-    K.low = function (x, z) { var c, H = []; while ((c = near0(x, z, 0.9))) { H.push(c); c.gone = true; } H.forEach(function (h) { h.gone = false; var k = RP.Cars.kinds[h.want || h.k]; if (k && k.H > 1.72 && !h.h) { h.want = null; h.k = ['saloon', 'hatch', 'coupe'].filter(function (n) { return RP.Cars.kinds[n]; })[Math.floor(h.q * 97) % 3] || 'saloon'; } }); };
+    // (kind: this one and no other, a bus in a bus yard)
+    K.low = function (x, z, kind) { var c, H = []; while ((c = near0(x, z, 0.9))) { H.push(c); c.gone = true; } H.forEach(function (h) { h.gone = false; h.lift = !kind && h.y > C.floor(h.x, h.z) + 1.5; var k = RP.Cars.kinds[h.want || h.k]; if (kind ? h.k === kind : !(k && k.H > 1.72)) return; if (h.h) { RP.Cars.free(h.h); h.h = null; K.shown--; } if (h.box) { RP.W.drop(h.box); h.box = null; } if (kind) { if (RP.Cars.has(kind)) { h.k = kind; h.want = null; } else { h.want = kind; h.lean = 0; } } else { h.want = null; h.k = ['saloon', 'coupe', 'muscle'].filter(function (n) { return RP.Cars.has(n); })[Math.floor(h.q * 97) % 2] || 'saloon'; } }); };
   }
   function parks() {
     var K = RP.Parks, was = K && K.play; if (!was) return; K.play = function (p, S, what, x, z, yaw, hl, hw) {
@@ -502,7 +510,7 @@
   }
   function build(o, end) {
     if (!o.wall) o.wall = walled(o.t); if (!o.laid) { var g = o.lay || (o.lay = fronts(o)); while (!g.next().done) if (performance.now() > end) return false; pave(o); o.laid = true; o.lay = null; if (performance.now() > end) return false; }
-    while (o.at < o.plans.length) { var f = o.plans[o.at], K = f.K; if (!o.cmd) o.L.frame(f.x, f.z, f.yaw); while (o.cmd < K.length) { var c = K[o.cmd++]; if (c[0] === 'mural') mural(o.L, f, c); else if (c[0] === 'low') { upstairs(); if (RP.Parked && RP.Parked.low) RP.Parked.low(f.wx(c[1], c[2]), f.wz(c[1], c[2])); } else if (o.wall.length && (c[0] === 'add' && stuck(o.wall, f, c) || c[0] === 'solid' && within(o.wall, f.wx(c[1].x, c[1].z), f.wz(c[1].x, c[1].z), 0))) continue; else o.L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); if ((o.cmd & 7) === 0 && performance.now() > end) return false; } f.K = null; f.O = null; o.cmd = 0; o.at++; } return true;
+    while (o.at < o.plans.length) { var f = o.plans[o.at], K = f.K; if (!o.cmd) o.L.frame(f.x, f.z, f.yaw); while (o.cmd < K.length) { var c = K[o.cmd++]; if (c[0] === 'mural') mural(o.L, f, c); else if (c[0] === 'low') { upstairs(); if (RP.Parked && RP.Parked.low) RP.Parked.low(f.wx(c[1], c[2]), f.wz(c[1], c[2]), c[3]); } else if (o.wall.length && (c[0] === 'add' && stuck(o.wall, f, c) || c[0] === 'solid' && within(o.wall, f.wx(c[1].x, c[1].z), f.wz(c[1].x, c[1].z), 0))) continue; else o.L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); if ((o.cmd & 7) === 0 && performance.now() > end) return false; } f.K = null; f.O = null; o.cmd = 0; o.at++; } return true;
   }
   U.busy = 0;
   function frame() {
