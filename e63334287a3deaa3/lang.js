@@ -277,6 +277,10 @@
     new MutationObserver(function () { if (document.querySelector('[data-lang-toggle]:empty')) buildToggles(); })
       .observe(document.body, { childList: true, subtree: true });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  if (document.readyState === 'loading') {
+    // the switch itself is drawn as soon as the page has been read, not after every deferred script has come in
+    document.addEventListener('readystatechange', function () { if (document.readyState === 'interactive' && !booted) buildToggles(); });
+    document.addEventListener('DOMContentLoaded', boot);
+  } else boot();
   window.addEventListener('storage', function (e) { if (e.key === KEY) set(stored() || browser(), true); });
 })();

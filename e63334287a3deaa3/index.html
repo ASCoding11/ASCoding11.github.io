@@ -8,20 +8,48 @@
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/">
 <meta name="referrer" content="no-referrer">
-<script src="/e63334287a3deaa3/leaderboard.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<script>/* Room held for what scripts add at the top (.hold in the styles below): a picked school folds to one line, and a holder whose script never came goes */try{if(localStorage.getItem('school:v1'))document.documentElement.classList.add('has-sch')}catch(e){}addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hold').forEach(function(h){h.remove()});document.querySelectorAll('[data-school]:empty').forEach(function(e){e.style.display='none'})},2500)})</script>
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español for the whole Back Room, before the page is drawn (see README) -->
 <script>/* es.js (the Back Room's Spanish words) only when Spanish is on: at once if it already is, else on the first switch to Spanish */(function(){var L=window.BackRoomLang,u='/e63334287a3deaa3/es.js';if(!L)return;if(L.get()==='es'){window.__brEs=1;document.write('<script src="'+u+'"><\/script>')}document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es'&&!window.__brEs){window.__brEs=1;var s=document.createElement('script');s.src=u;document.head.appendChild(s)}})})();</script>
 <script>/* A game card's picture comes as a WebP copy of its preview.jpg (srcset: preview-640.webp, preview-1280.webp); if a copy is missing, the preview.jpg itself (src) shows instead */document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.hasAttribute('srcset')&&i.closest('.br-games')){i.removeAttribute('srcset');i.removeAttribute('sizes')}},true);</script>
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/pages.css"> <!-- the home page's look: black and white, maroon and orange (games.css brings it into the home page's copy too) -->
+<style>
+/* Room held for what scripts add above the games (the suggestion box, the buttons, Your school and What's new), at the
+   size each one ends up, so nothing on screen jumps as they arrive. A holder goes the moment the real one is in
+   (:has), and the script in the <head> takes out any whose script never came. See _docs/site/faster-opens.md */
+.hold{display:none}
+@supports selector(:has(a)){.hold{display:block}}
+.wrap:has(>#fbk)>.hold-fbk,.wrap:has(>#news)>.hold-news{display:none}
+.hold-fbk{height:69px;margin:12px 0 0}
+.hold-news{height:869px;margin:20px 0 0;border:1px solid var(--line);border-radius:4px;background:linear-gradient(var(--line),var(--line)) 0 84px/100% 1px no-repeat,var(--panel)}
+[data-lang-toggle]:empty{width:116px;height:38px}
+[data-school]:empty{height:211px;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+@media (max-width:379px){[data-school]:empty{height:229px}}
+@media (max-width:340px){.hold-fbk{height:85px}[data-school]:empty{height:286px}}
+@media (min-width:600px){.hold-news{height:606px}[data-school]:empty{height:198px}}
+@media (min-width:900px){.hold-news{height:800px}[data-school]:empty{height:82px}}
+@media (min-width:1200px){.hold-news{height:852px}}
+.has-sch [data-school]:empty{height:50px}
+.topbar{min-height:67px}
+/* the header's spacing, as games.css has it: that sheet comes with the games section, after the header is on screen */
+header{padding-bottom:32px}
+header h1{margin-bottom:4px}
+header .intro{margin-top:14px}
+header .intro + .intro{font-size:15px;margin-top:8px;color:var(--ink-3)}
+header .kicker{display:block}
+header .kicker::before{display:inline-block;vertical-align:1px;margin-right:10px}
+</style>
 <meta name="theme-color" content="#08090B">
-<script src="/e63334287a3deaa3/feedback.js" defer></script>
-<script src="/e63334287a3deaa3/archive.js" defer></script> <!-- the Archive tab: the archived games from feedback.js's ARCHIVED (archive.js) -->
-<script src="/e63334287a3deaa3/news.js?v=20261224a" defer></script>
+<script src="/e63334287a3deaa3/seasons.js?v=20261224a" defer fetchpriority="high"></script> <!-- the seasonal look: first, so the page doesn't change colour once it's on screen -->
+<script src="/e63334287a3deaa3/feedback.js" defer fetchpriority="high"></script>
+<script src="/e63334287a3deaa3/archive.js" defer fetchpriority="high"></script> <!-- the Archive tab: the archived games from feedback.js's ARCHIVED (archive.js) -->
+<script src="/e63334287a3deaa3/news.js?v=20261224a" defer fetchpriority="high"></script>
+<script src="/e63334287a3deaa3/leaderboard.js" defer></script>
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened games for no-internet play (see README) -->
 <script src="/prefetch.js" defer></script> <!-- Faster opens: a game or page starts loading when its link is pointed at or touched (see README) -->
 <script src="/e63334287a3deaa3/account-nudge.js" defer></script>
@@ -40,6 +68,7 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="hold hold-fbk" aria-hidden="true"></div>
   <div class="topbar">
     <a class="wordmark" href="/">ASCoding</a>
   </div>
@@ -57,6 +86,7 @@
     <!-- English / Español (lang.js fills it in). In the header so the home page's reveal() gets it too. -->
     <div class="br-lang" data-lang-toggle style="margin-top:12px"></div>
   </header>
+  <div class="hold hold-news" aria-hidden="true"></div>
   <section aria-label="Games" class="br-games">
     <!-- Card styles live in games.css, linked here (not in <head>) so the home page's reveal(), which copies this section, gets them too. -->
     <link rel="stylesheet" href="/e63334287a3deaa3/games.css?v=20261224a">
@@ -1814,7 +1844,6 @@
 <script src="/e63334287a3deaa3/climb.js" defer></script> <!-- Fastest climbing Aisles today (climb.js) -->
 <script src="/e63334287a3deaa3/hot.js" defer></script> <!-- Hot right now (hot.js) -->
 <script src="/e63334287a3deaa3/door.js" defer></script>
-<script src="/e63334287a3deaa3/seasons.js?v=20261224a" defer></script>
 <script src="/e63334287a3deaa3/events.js" defer></script>
 </body>
 </html>
