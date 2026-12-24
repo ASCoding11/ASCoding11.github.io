@@ -456,8 +456,7 @@
     (ASPH[t.k] || []).forEach(function (p) { if (p.length > 8) { var q = school(t, p); if (q) o.plans.push(q); } });
     for (i = 0; i < A.length; i += 7) {
       f = new Plan(t, [A[i], t.x0 + A[i + 1] / 4, t.z0 + A[i + 2] / 4, A[i + 3] / 500, A[i + 4] / 4, A[i + 5] / 4, A[i + 6]]); f.green = GREEN[t.k] ? GREEN[t.k][i / 7] : -1; f.full = FULL[t.k] && FULL[t.k][i / 7]; var over = BUILT[t.k] && BUILT[t.k][i / 7]; if (over === 1) continue; if (over) f.O = over.slice();   // (a house of Landmarks' stands on it)
-      if (gone(f) && !(f = beside(f))) continue;
-      if (eaten(f)) continue;
+      if (gone(f) && !(f = beside(f)) || eaten(f)) continue;
       if (Math.abs(f.x + 1042) < 45 && Math.abs(f.z - 440) < 19) continue;   // (the coaches' own lot)
       var RC = near(t, f.x, f.z, Math.hypot(f.w, f.d) / 2), cov = 0; if (RC.length) for (j = 0; j < 100; j++) { var gx = f.wx(((j % 10) / 9 - 0.5) * f.w, ((j / 10 | 0) / 9 - 0.5) * f.d), gz = f.wz(((j % 10) / 9 - 0.5) * f.w, ((j / 10 | 0) / 9 - 0.5) * f.d); if (RC.some(function (c) { return on(c, gx, gz, 0); })) cov++; } if (!dug(f) && spoken(f.x, f.z, Math.min(f.w, f.d) / 2, null, f.cls === 3 && (f.area > 250 || f.F !== 1)) || RP.Play && RP.Play.on(f.x, f.z, f.c, f.s, f.w, f.d)) continue; k = dug(f) ? 'site' : use(f); if (cov > (k === 'playground' ? 30 : 8) || cov && k === 'court10') { f.real = RC; k = f.cls === 10 || /playground|field|diamond|dogrun/.test(k || '') ? 'court10' : k && 'court'; } else if (cov) f.real = RC; if (!k) continue; for (j = 0; j < WALLED.length; j += 4) if (Math.abs(WALLED[j] - f.x) < WALLED[j + 2] && Math.abs(WALLED[j + 1] - f.z) < WALLED[j + 3]) break; if (j < WALLED.length) continue;
       // a place a mission needs is in it, or at its edge: nothing that shuts it off
