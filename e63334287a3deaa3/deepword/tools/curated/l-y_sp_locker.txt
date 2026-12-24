@@ -1,0 +1,45 @@
+list: y_sp_locker
+# Name something you would find in a locker room
+
+[said]
+lockers
+towels
+benches
+--- 3
+showers
+clothes
+shoes
+uniforms
+deodorant
+soap
+mirror
+--- 10
+locks
+bags
+toilets
+sweat
+sinks
+smelly socks
+water bottles
+shampoo
+players
+cleats
+body spray
+helmets
+coach
+hair dryer
+flip-flops
+pads
+first aid kit
+trash can
+whiteboard
+toilet paper
+--- 30
+
+[gem]
+athlete's foot
+pep talk
+laundry cart
+shower curtain
+ice bath
+name plates

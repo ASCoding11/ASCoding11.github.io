@@ -1,0 +1,43 @@
+list: y_snowanimals
+# Name an animal that lives in the snow
+
+[said]
+Polar bear
+Penguin
+Arctic fox
+--- 3
+Snow leopard
+Snowy owl
+Wolf
+Seal
+Reindeer
+Husky
+Moose
+--- 10
+Walrus
+Bear
+Arctic hare
+Rabbit
+Fox
+Snow monkey
+Owl
+Deer
+Yak
+Siberian tiger
+Lynx
+Elk
+Mountain goat
+Goose
+Musk ox
+Yeti
+Bison
+
+[gem]
+Ermine
+Ptarmigan
+Wolverine
+Lemming
+Pika
+Snow bunting
+Takin
+Alpine ibex

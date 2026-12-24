@@ -1,0 +1,43 @@
+list: y_animalfood
+# Name a food, a snack or a candy shaped like an animal or named after one
+
+[said]
+Goldfish
+Gummy bears
+Animal crackers
+--- 3
+Swedish Fish
+Hot dog
+Gummy worms
+Dino nuggets
+Teddy Grahams
+Corn dog
+Peeps
+--- 10
+Monkey bread
+Bear claw
+Chocolate bunny
+Turtles
+Ants on a log
+Fruit snacks
+Pigs in a blanket
+Elephant ears
+Hush puppies
+Gummy sharks
+Zebra Cakes
+Gummy frogs
+Puppy chow
+Mickey Mouse pancakes
+Sour worms
+Cat cookies
+Animal cookies
+
+[gem]
+Koala's March
+Taiyaki
+Butterfly crackers
+Beaver tails
+Welsh rabbit
+Spider roll
+Dragon roll
+Bunny chow

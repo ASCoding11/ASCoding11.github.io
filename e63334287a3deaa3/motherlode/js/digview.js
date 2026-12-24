@@ -9,6 +9,8 @@
  * upright has them one under the other; sideways and on a computer the patch stands to the right. The patch is drawn once on a
  * canvas of its own and again only when a tile changes; if it does not fit, it slides along with the digger.
  *
+ * Where the patch is, digjobs.js draws the other two jobs, cleaning a bone and fitting one together, and takes the hand there.
+ *
  * STEERING. Tap or click where to go, or hold and pull; the arrow keys and WASD drive tile by tile. Escape closes.
  */
 (function () {
@@ -17,7 +19,8 @@
   var HEAT = ['#5a6a8a', '#58b7ff', '#7de0c0', '#ffd21f', '#ff9a2e', '#ff4f5e'], WORD = ['', 'Cold', 'Cool', 'Warm', 'Hot', 'Right beside it!'];
   window.MLDigView = function (h) {
     var L = h.L, q = function (s) { return document.querySelector(s); }, el = q('#dig'), cv = q('#digC'), g = cv.getContext('2d'), pc = document.createElement('canvas'), pg = pc.getContext('2d');
-    var api = {}, on = false, t = 0, W = 0, H = 0, dpr = 1, R = {}, dirty = true, cam = 0, keys = [], down = false, goal = null, bitsFx = [], blast = null, win = null, look = -1, lampWas = 0, shakeT = 0, roar = 0, drill = 0, no = 0, texts = '', cardKey = '';
+    var api = {}, on = false, t = 0, W = 0, H = 0, dpr = 1, R = {}, dirty = true, cam = 0, keys = [], down = false, goal = null, bitsFx = [], blast = null, win = null, look = -1, lampWas = 0, shakeT = 0, roar = 0, drill = 0, no = 0, texts = '', cardKey = '', known = {};
+    var jv = window.MLDigJobs({ g: g, R: R, L: L, dig: dig, calm: h.calm, spray: spray, pal: pal, time: function () { return t; } });
     function dig() { return h.core().dig; }
     function money() { return Math.round(G.per * dig().dug() * 100); }
 
@@ -115,22 +118,23 @@
     // ---------------------------------------------------------------- one frame
     api.frame = function (dt) {
       if (!on) return; t += dt; var d = dig(), now = d.now(), i;
-      if (!win && now) {
+      if (!win && now && now.job !== 'dig') d.step(dt);
+      else if (!win && now) {
         var kd = keys[keys.length - 1], me = d.digger();
         if (kd && !d.going()) d.go(me.x + kd[0], me.y + kd[1]);   // a key held down: the next tile
         d.step(dt); if (!d.going()) goal = null;
       }
-      now = d.now(); draw(dt, now); words(now);
+      now = d.now(); draw(dt, now); words(now, dt);
     };
     function draw(dt, now) {
-      var d = dig(), s = R.s, i; if (dirty) drawPatch();
+      var d = dig(), s = R.s, i, other = !!now && now.job !== 'dig'; if (dirty && !other) drawPatch();
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#1d1230'; g.fillRect(0, 0, W, H);
       shakeT = Math.max(0, shakeT - dt * 2.5); roar = Math.max(0, roar - dt * 1.4); no = Math.max(0, no - dt * 3); var sh = h.calm() ? 0 : shakeT * shakeT * 8;
       // the cave
       var k = win ? win.c : look >= 0 ? look : current(), n = win && win.t < 2.1 ? win.part : have(k), c = R.cave; if (win && win.t >= 2.1) n = win.part + 1;
       R.sk = cave(g, c.x, c.y, c.w, c.h, k, n, { t: t, move: n === PARTS && !h.calm() ? 1 : 0, jump: roar, side: 46, floor: 24 });
       A.text(g, L(G.list[k].name) + '  ' + n + '/' + PARTS, c.x + c.w / 2, c.y + c.h - 11, 15, n === PARTS ? '#ffe14a' : '#fff');
-      strip(now); rock(dt, now, sh); if (win) drawWin(dt);
+      strip(now); if (other) { jv.draw(dt, now); sparks(dt); } else rock(dt, now, sh); if (win) drawWin(dt);
     }
     function strip(now) {
       var r = R.strip, cy = r.y + r.h / 2, k = win ? win.c : now ? now.c : current(), part = win ? win.part : now ? now.part : -1, got = win ? G.bits : now ? now.got : 0, i;
@@ -138,7 +142,9 @@
       if (part < 0) { A.plainText(g, L('The lamp is off'), r.x + r.w / 2, cy, 16, '#7a6a92'); return; }
       // the bone looked for: faint, and whole again piece by piece
       g.save(); g.translate(r.x + 28, cy); g.globalAlpha = 0.22; B.part(g, k, part, r.h - 12); g.globalAlpha = 1; g.beginPath(); g.rect(-30, r.h / 2 - r.h * got / G.bits, 60, r.h); g.clip(); B.part(g, k, part, r.h - 12); g.restore();
-      A.plainText(g, L(G.list[k].bones[part]), r.x + 54, cy - 8, 15, A.INK, 'left'); A.plainText(g, L('{n} of {t} pieces', { n: got, t: G.bits }), r.x + 54, cy + 10, 13, '#7a6a92', 'left', 600);
+      A.plainText(g, L(G.list[k].bones[part]), r.x + 54, cy - 8, 15, A.INK, 'left'); A.plainText(g, now && now.job === 'clean' ? L('{n} of {t} clean', { n: got, t: G.bits }) : L('{n} of {t} pieces', { n: got, t: G.bits }), r.x + 54, cy + 10, 13, '#7a6a92', 'left', 600);
+      // the other jobs: what to do, in words
+      if (!win && now.job !== 'dig') { A.plainText(g, now.job === 'clean' ? L('Clean it') : L('Put it together'), r.x + r.w - 14, r.w < 340 ? cy : cy - 8, 15, A.INK, 'right'); if (r.w >= 340) A.plainText(g, now.job === 'clean' ? L('Rub the dirt, tap the lumps') : L('Tap to turn, drag to its place'), r.x + r.w - 14, cy + 10, 12.5, '#7a6a92', 'right', 600); lampWas = 0; return; }
       // the lamp: how many lights are on, their colour, and the word
       var l = win ? 0 : dig().lamp(), x1 = r.x + r.w - 14; for (i = 5; i > 0; i--) { A.circ(g, x1 - 6 - (5 - i) * 19, cy - 8, i <= l ? 7.5 : 6); g.fillStyle = i <= l ? HEAT[l] : '#e4dcef'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = A.INK; g.stroke(); }
       if (l) A.plainText(g, L(WORD[l]), x1, cy + 12, 14, A.INK, 'right');
@@ -151,6 +157,8 @@
       if (now) {
         var S0 = d.site(), lamp = d.lamp(), px = (p[0] + 0.5) * s, py = (p[1] + 0.5) * s;
         for (var y = 0; y < G.h; y++) for (var x = 0; x < G.w; x++) if (d.tile(x, y) === Dig.BANG) { g.globalAlpha = h.calm() ? 0.3 : 0.2 + 0.2 * Math.sin(t * 5 + x); A.circ(g, (x + 0.5) * s, (y + 0.5) * s, s * 0.6); g.fillStyle = '#ffb21f'; g.fill(); g.globalAlpha = 1; }
+        // right beside it: the squares it can be in
+        if (lamp === 5 && !me.to && !win) { g.lineWidth = 3; g.strokeStyle = '#fff'; g.globalAlpha = h.calm() ? 1 : 0.8 + 0.2 * Math.sin(t * 7); d.beside().forEach(function (b) { A.rr(g, b[0] * s + 2, b[1] * s + 2, s - 4, s - 4, s * 0.26); g.fillStyle = 'rgba(255,79,94,.5)'; g.fill(); g.stroke(); }); g.globalAlpha = 1; }
         // the cut the drill is making
         if (me.to && me.cut) { g.fillStyle = A.shade(pal().pal.tunnel, -0.25); g.beginPath(); g.moveTo((me.x + 0.5) * s, (me.y + 0.5) * s); A.circ(g, (me.x + 0.5 + (me.to[0] - me.x) * me.p) * s, (me.y + 0.5 + (me.to[1] - me.y) * me.p) * s, s * 0.46); g.fill(); drill -= dt; if (drill <= 0) { drill = 0.11; AU.play('drill', d.tile(me.to[0], me.to[1]) === Dig.STONE ? 1 : 0); spray((me.x + 0.5 + me.face[0] * (0.5 + me.p * 0.9)) * s, (me.y + 0.5 + me.face[1] * (0.5 + me.p * 0.9)) * s, [pal().pal.rock[1], pal().pal.rock[3], '#fff'], 3, 90); } }
         // pieces a blast has laid bare
@@ -160,8 +168,11 @@
         g.save(); g.translate(px + Math.sin(no * 20) * 4 * no, py); var f = me.face; if (f[0] < 0) g.scale(-1, 1); else if (f[1]) g.rotate(f[1] * Math.PI / 2); digger(s * 1.02, me.cut, lamp); g.restore();
       }
       if (blast) { blast.t += dt; var b = blast.t / 0.45; if (b >= 1) blast = null; else { g.globalAlpha = 1 - b; g.strokeStyle = '#ffe14a'; g.lineWidth = 8 * (1 - b) + 2; A.circ(g, blast.x, blast.y, s * (0.5 + b * 1.6)); g.stroke(); g.globalAlpha = 1; } }
-      for (i = bitsFx.length - 1; i >= 0; i--) { var q0 = bitsFx[i]; q0.t += dt; if (q0.t > q0.life) { bitsFx.splice(i, 1); continue; } q0.vy += 260 * dt; q0.x += q0.vx * dt; q0.y += q0.vy * dt; g.globalAlpha = 1 - q0.t / q0.life; g.fillStyle = q0.c; g.fillRect(q0.x - q0.s / 2, q0.y - q0.s / 2, q0.s, q0.s); } g.globalAlpha = 1;
+      sparks(dt);
       g.restore(); A.rr(g, r.x, r.y, r.w, r.h, 14); g.lineWidth = 3; g.strokeStyle = A.INK; g.stroke(); g.restore();
+    }
+    function sparks(dt) {
+      for (var i = bitsFx.length - 1; i >= 0; i--) { var q0 = bitsFx[i]; q0.t += dt; if (q0.t > q0.life) { bitsFx.splice(i, 1); continue; } q0.vy += 260 * dt; q0.x += q0.vx * dt; q0.y += q0.vy * dt; g.globalAlpha = 1 - q0.t / q0.life; g.fillStyle = q0.c; g.fillRect(q0.x - q0.s / 2, q0.y - q0.s / 2, q0.s, q0.s); } g.globalAlpha = 1;
     }
     // a bone is whole: it comes together over the patch, and flies up to its place
     function drawWin(dt) {
@@ -180,10 +191,14 @@
     function roarNow() { roar = 1; shakeT = Math.max(shakeT, 0.6); AU.play('roar', (look >= 0 ? look : current()) / 6); }
 
     // ---------------------------------------------------------------- the words on the page itself
-    function words(now) {
+    function words(now, dt) {
       var pay = L('Every sale +{p}%', { p: money() }), hint = '', d = dig(); if (pay !== texts) { texts = pay; q('#digPay').textContent = pay; q('#digT').textContent = L('The dig'); el.setAttribute('aria-label', L('The dig')); }
       if (now && !win && !now.got && now.n === 0) hint = L('Tap the rock to dig there. The closer you are to a piece of bone, the hotter your lamp gets.');
-      else if (now && !win && !now.got && now.n === PARTS) hint = L('Rocks that glow blow a big hole. Boulders never budge: dig around them.');
+      // each of the other two says how, the first time after the page opened
+      else if (now && !win && now.job === 'fit' && jv.turnFirst(dt || 0)) hint = L('Right place, wrong way round: tap it to turn it.');
+      else if (now && !win && !now.got && !known[now.job] && now.job === 'clean') hint = L('This one is stuck in a block. Rub the dirt away and tap the hard lumps.');
+      else if (now && !win && !known[now.job] && now.job === 'fit') hint = L('This one is in pieces. Tap a piece to turn it, drag it to where it belongs.');
+      else if (now && !win && !now.got && now.job === 'dig' && now.n >= PARTS && now.n < PARTS + 3) hint = L('Rocks that glow blow a big hole. Boulders never budge: dig around them.');
       var he = q('#digHint'); if (he.textContent !== hint) { he.textContent = hint; } he.hidden = !hint;
       var key = !now && !win ? d.dug() >= d.all ? 'all' : 'wait' : ''; if (key + L('The dig') !== cardKey) {
         cardKey = key + L('The dig'); var ce = q('#digCard'); ce.hidden = !key;
@@ -193,11 +208,13 @@
 
     // ---------------------------------------------------------------- what happens down there
     api.event = function (e) {
-      if (!on) return; var s = R.s, x = (e.x + 0.5) * s, y = (e.y + 0.5) * s, p = pal().pal;
+      if (!on) return; var bn = dig().now(); if (e.k === 'bit') AU.play('bit', e.got / e.of);
+      if (e.k !== 'bone' && (e.k === 'turn' || (bn && bn.job !== 'dig'))) { if (e.k === 'bang') shakeT = 0.8; jv.event(e); return; }
+      var s = R.s, x = (e.x + 0.5) * s, y = (e.y + 0.5) * s, p = pal().pal;
       if (e.k === 'dug') { dirty = true; spray(x, y, e.was === Dig.STONE ? ['#8f93ab', '#b9bdd2'] : [p.rock[1], p.rock[2], p.rock[3]], e.blast ? 7 : 5, e.blast ? 260 : 110); if (!e.blast) AU.play('chunk', e.was === Dig.STONE ? 0 : 0.6); }
       else if (e.k === 'bang') { blast = { x: x, y: y, t: 0 }; shakeT = 1; AU.play('bang'); spray(x, y, ['#ffe14a', '#ff8a1f', '#fff'], 26, 320); }
-      else if (e.k === 'bit') { AU.play('bit', e.got / e.of); spray(x, y, ['#fff4d9', '#ffe14a', '#fff'], 16, 200); }
-      else if (e.k === 'bone') { win = { c: e.c, part: e.part, t: 0, whole: e.whole, all: e.all }; look = -1; goal = null; keys = []; down = false; dirty = true; cam = 0; AU.play('trophy'); h.save(); }
+      else if (e.k === 'bit') { spray(x, y, ['#fff4d9', '#ffe14a', '#fff'], 16, 200); }
+      else if (e.k === 'bone') { known[Dig.job(e.n - 1)] = true; jv.reset(); bitsFx = []; win = { c: e.c, part: e.part, t: 0, whole: e.whole, all: e.all }; look = -1; goal = null; keys = []; down = false; dirty = true; cam = 0; AU.play('trophy'); h.save(); }
     };
 
     // ---------------------------------------------------------------- hands
@@ -209,30 +226,31 @@
     }
     cv.addEventListener('pointerdown', function (e) {
       AU.start(); if (win) { if (win.t > 0.4 && win.t < 1.55) win.t = 1.55; return; }
-      if (inside(e, R.rock) && dig().now()) { down = true; goal = null; if (cv.setPointerCapture) try { cv.setPointerCapture(e.pointerId); } catch (x) {} point(e); }
+      if (inside(e, R.rock) && dig().now() && dig().now().job !== 'dig') { down = true; if (cv.setPointerCapture) try { cv.setPointerCapture(e.pointerId); } catch (x) {} jv.down(e); }
+      else if (inside(e, R.rock) && dig().now()) { down = true; goal = null; if (cv.setPointerCapture) try { cv.setPointerCapture(e.pointerId); } catch (x) {} point(e); }
       else if (inside(e, R.cave)) { var k = look >= 0 ? look : current(); if (have(k) === PARTS) { if (roar < 0.4) roarNow(); } else AU.play('pick', 0.5); }
     });
-    cv.addEventListener('pointermove', function (e) { if (down && !win) point(e); });
-    ['pointerup', 'pointercancel'].forEach(function (ev) { cv.addEventListener(ev, function () { down = false; }); });
+    cv.addEventListener('pointermove', function (e) { if (!down || win || !dig().now()) return; if (dig().now().job !== 'dig') jv.move(e); else point(e); });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { cv.addEventListener(ev, function () { down = false; jv.up(ev === 'pointercancel'); }); });
     function turn(by) { AU.play('click'); var k = look >= 0 ? look : current(); look = (k + by + G.list.length) % G.list.length; roar = 0; }
     q('#digL').addEventListener('click', function () { turn(-1); }); q('#digR').addEventListener('click', function () { turn(1); });
     q('#digX').addEventListener('click', function () { AU.play('click'); api.close(); }); q('#digBack').addEventListener('click', function () { AU.play('click'); api.close(); });
     var KEY = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] };
     // game.js sends every key here while the dig is open; true: it was for the dig
-    api.key = function (e) { if (e.key === 'Escape') { api.close(); return true; } var k = KEY[e.key]; if (!k) return false; if (!e.repeat && !win) { keys = keys.filter(function (x) { return x !== k; }); keys.push(k); goal = null; if (dig().now()) { var m = dig().digger(); dig().go(m.x + k[0], m.y + k[1]); if (!dig().going()) no = 1; } } return true; };
-    addEventListener('keyup', function (e) { var k = KEY[e.key]; if (k) keys = keys.filter(function (x) { return x[0] !== k[0] || x[1] !== k[1]; }); });
-    addEventListener('blur', function () { keys = []; down = false; });
+    api.key = function (e) { if (e.key === 'Escape') { api.close(); return true; } var k = KEY[e.key], jb = dig().now(); if (jb && jb.job !== 'dig' && !win) { var on2 = document.activeElement; if (e.key === 'Enter' || e.key === ' ') { if (on2 && on2.tagName === 'BUTTON') return false; k = 'do'; } if (!k) return false; if (on2 !== el) el.focus({ preventScroll: true }); if (!e.repeat) jv.key(k); return true; } if (!k) return false; if (!e.repeat && !win) { keys = keys.filter(function (x) { return x !== k; }); keys.push(k); goal = null; if (dig().now()) { var m = dig().digger(); dig().go(m.x + k[0], m.y + k[1]); if (!dig().going()) no = 1; } } return true; };
+    addEventListener('keyup', function (e) { var k = KEY[e.key]; if (k) jv.key(null); if (k) keys = keys.filter(function (x) { return x[0] !== k[0] || x[1] !== k[1]; }); });
+    addEventListener('blur', function () { keys = []; down = false; jv.key(null); jv.up(true); });
 
     var back = null;
     api.open = function () {
-      if (on || !dig().open() || !h.core().S.dig) return false; on = true; back = document.activeElement; el.hidden = false; document.body.classList.add('digging'); win = null; look = -1; keys = []; goal = null; bitsFx = []; cam = 0; lampWas = 0; texts = ''; cardKey = '?';
-      layout(); words(dig().now()); q('#digX').focus({ preventScroll: true }); return true;
+      if (on || !dig().open() || !h.core().S.dig) return false; on = true; back = document.activeElement; el.hidden = false; document.body.classList.add('digging'); win = null; look = -1; keys = []; goal = null; bitsFx = []; cam = 0; jv.reset(); lampWas = 0; texts = ''; cardKey = '?';
+      layout(); words(dig().now()); var fb = dig().now(); (fb && fb.job !== 'dig' ? el : q('#digX')).focus({ preventScroll: true }); return true;
     };
     api.close = function () { if (!on) return; on = false; el.hidden = true; document.body.classList.remove('digging'); dig().go(null); h.save(); if (back && back.focus) try { back.focus({ preventScroll: true }); } catch (e) {} if (h.closed) h.closed(); };
     api.isOpen = function () { return on; };
     api.resize = function () { if (on) layout(); };
     api.busy = function () { return !!win; };
-    api.rect = function () { return R; };
+    api.rect = function () { return R; }; api.jobs = jv;
     return api;
   };
 })();

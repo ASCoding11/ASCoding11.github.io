@@ -194,7 +194,7 @@
     var S = sanitize(saved);
     var rnd = typeof opts.random === 'function' ? opts.random : Math.random;
     var slackOn = opts.slack !== false;
-    var foreT = 0, planT = 0;
+    var foreT = 0, planT = 0, restT = 0;
     var perks = {}; PERKS.forEach(function (k) { perks[k] = false; });
     var subs = [];
     var ring = [], ringT = 0, ringAcc = 0;        // income in the last 10 seconds, for the "$/s" on the counter
@@ -288,9 +288,10 @@
     function rateAll(all) { var r = 0; S.mines.forEach(function (M, m) { r += flowOf(m, all).rate; }); return r; }
 
     // ---------------------------------------------------------------- earning
+    // the "$/s" on the counter is what the mine makes now: not what it made while you were away, nor a time skip
     function earn(cash, m, why) {
       cash = pos(cash); if (!cash) return 0;
-      S.cash += cash; S.runEarn += cash; S.starEarn += cash; S.totalEarn += cash; ringAcc += cash;
+      S.cash += cash; S.runEarn += cash; S.starEarn += cash; S.totalEarn += cash; if (why !== 'away' && why !== 'skip') ringAcc += cash;
       return cash;
     }
 
@@ -337,18 +338,59 @@
       if (M.yard.slk > 0) out.push({ kind: 'yard', i: 0, w: -1, left: M.yard.slk, sk: M.yard.sk });
       return out;
     };
+    // The goal "Wake up a slacker" is up: somebody sits down within a few seconds instead of minutes, in the mine on view.
+    function sitSoon() {
+      if (!slackOn || perks.auto) return; var M = S.mines[S.cur], us = M.shafts.filter(function (s) { return s.mgr; }); if (M.lift.boss) us.push(M.lift); if (M.yard.boss) us.push(M.yard);
+      if (!us.length || us.some(function (u) { return u.slk > 0 || (u.nsk >= 0 && u.nsk <= D.SLACK.goal); })) return; us[0].nsk = D.SLACK.goal;
+    }
     // Make someone sit down now (dev tools and tests).
     core.forceSlack = function (m, kind, i) { var u = unit(m, kind, i || 0, -1); if (!u || u.slk > 0) return false; u.nsk = 1e-9; u.sk = S.mines[m].brk ? 2 : 0; return true; };
 
     // ---------------------------------------------------------------- the foreman and the power planner
-    function budgetOk(cost, m) {
-      var mode = S.fore.mode;
-      if (mode === 'all') return cost <= S.cash;
-      if (mode === 'save') { var res = core.buildCost(m); if (!res) for (var k = 0; k < S.mines.length; k++) if (!S.mines[k].open) { res = core.mineCost(k); break; } return cost <= S.cash - res; }
-      return cost <= S.cash * 0.5;
+    // THE FOREMAN, on every setting: (1) for a minute after the welcome-back card he leaves the money alone (youFirst): the player
+    // chooses first. (2) What the player is saving for stays: he never takes the cash below the price of the next mine (or the
+    // next floor of the Golden Headframe) once that is within reach, a visit's earnings away (foreKeep). (3) Missing managers come
+    // first, and he saves for one he can't pay yet. Then, by setting: 'half' and 'all' buy levels for the slowest part; 'save'
+    // builds the next shaft the moment he can and buys no level as long as there is a shaft to build.
+    core.youFirst = function () { restT = D.HELP.fore.rest; };
+    core.foreRest = function () { return restT; };
+    core.nextMine = function () { for (var k = 0; k < S.mines.length; k++) if (!S.mines[k].open) return k; return -1; };
+    core.foreKeep = function () {
+      var k = core.nextMine(), c = k < 0 ? core.towerCost() : core.mineCost(k);
+      return c && c <= S.cash + core.idleRate() / boostMult() * D.HELP.fore.visit ? c : 0;
+    };
+    // what one more level of a part adds, in $ a second, if the rest of the mine keeps up
+    function gainOf(m, kind, i) {
+      var M = S.mines[m], L = kind === 'shaft' ? M.shafts[i].L : M[kind].L, n = M.shafts.length, mv = moverMult();
+      function at(l) { return kind === 'shaft' ? rate(m, i, l) * (perks.speed ? 1.5 : 1) : kind === 'lift' ? liftRateAt(m, l, n, n, mv) : cartRateAt(m, l, mv); }
+      return (at(L + 1) - at(L)) * saleMult() / boostMult() * echoMult(m) * fullMult(m);
+    }
+    // the shaft 'save' is about: in the mine on view, else in the newest mine that has one to build (-1: none)
+    core.foreShaft = function () { if (core.buildCost(S.cur)) return S.cur; for (var m = S.mines.length - 1; m >= 0; m--) if (core.buildCost(m)) return m; return -1; };
+    function foreHire(order) {   // the price of the first missing manager he can't pay yet, or -1 when he has just hired one; 0: nobody is missing
+      for (var o = 0; o < order.length; o++) {
+        var m = order[o], M = S.mines[m], miss = M.shafts.map(function (s, i) { return s.mgr ? null : ['shaft', i]; }).concat([M.lift.boss ? null : ['lift', 0], M.yard.boss ? null : ['yard', 0]]).filter(Boolean);
+        if (!miss.length || perks.auto) continue;
+        miss.sort(function (a, b) { return core.hireCost(m, a[0], a[1]) - core.hireCost(m, b[0], b[1]); });
+        if (core.hireCost(m, miss[0][0], miss[0][1]) <= S.cash - core.foreKeep() && core.hire(m, miss[0][0], miss[0][1], 'fore')) { emit({ k: 'foreman', m: m, kind: miss[0][0], i: miss[0][1], n: 0 }); return -1; }
+        return core.hireCost(m, miss[0][0], miss[0][1]);
+      }
+      return 0;
     }
     function foremanAct() {
-      var order = [S.cur]; S.mines.forEach(function (M, m) { if (m !== S.cur && M.open) order.push(m); });
+      if (restT > 0) return;
+      var order = [S.cur]; for (var a = S.mines.length - 1; a >= 0; a--) if (a !== S.cur && S.mines[a].open) order.push(a);
+      var miss = foreHire(order); if (miss < 0) return;
+      var mode = S.fore.mode, b = mode === 'save' ? core.foreShaft() : -1;
+      if (b >= 0) { if (!miss && core.buildCost(b) <= S.cash - core.foreKeep()) core.build(b, 'fore'); return; }
+      // On the way to the next mine he only buys a level that has paid for itself in half of the time it still takes, so it
+      // comes sooner, never later; with the price in hand, only from what is over it. While he saves for a manager: small levels
+      // only, a twentieth of that price at most.
+      function budgetOk(cost, m, kind, i) {
+        if (cost > S.cash * (mode === 'all' ? 1 : 0.5) || (miss && cost > miss * 0.05)) return false;
+        var keep = core.foreKeep(), wait = keep && (keep - S.cash) / Math.max(1e-9, core.idleRate() / boostMult());
+        return !keep || (S.cash >= keep ? cost <= S.cash - keep : cost <= gainOf(m, kind, i) * wait / 2);
+      }
       var left = D.HELP.fore.buys[S.fore.L - 1];
       for (var o = 0; o < order.length && left > 0; o++) {
         var m = order[o], M = S.mines[m]; if (!M.open) continue;
@@ -358,7 +400,7 @@
           var opts = f.neck === 'lift' || f.neck === 'yard' ? [[f.neck, 0]] : M.shafts.map(function (s, i) { return ['shaft', i]; });
           var best = null, bc = Infinity;
           opts.forEach(function (x) { var inf = core.upInfo(m, x[0], x[1], 1); if (inf && inf.n && inf.cost < bc) { bc = inf.cost; best = x; } });
-          if (!best || !budgetOk(bc, m) || !core.buyUp(m, best[0], best[1], 1, 'fore')) break;
+          if (!best || !budgetOk(bc, m, best[0], best[1]) || !core.buyUp(m, best[0], best[1], 1, 'fore')) break;
           left--; n++; last = best; S.stats.foreBuys++;
         }
         if (n) { emit({ k: 'foreman', m: m, kind: last[0], i: last[1], n: n }); return; }
@@ -486,6 +528,7 @@
         for (var i = 0; i < M.shafts.length; i++) stepShaft(m, i, dt);
         stepLift(m, dt); stepYard(m, dt);
       }
+      if (restT > 0) restT = Math.max(0, restT - dt);
       if (S.fore.L > 0 && S.fore.on) { foreT += dt; if (foreT >= D.HELP.fore.every[S.fore.L - 1]) { foreT = 0; foremanAct(); } }
       if (S.plan.L > 0 && S.plan.on) { planT += dt; if (planT >= 0.5) { planT = 0; plannerAct(); } }
       if (S.boosts.length) useBoosts(dt);
@@ -559,21 +602,21 @@
       return inf.n;
     };
     core.buildCost = function (m) { var M = S.mines[m]; if (!M || !M.open || M.shafts.length >= MD(m).shafts) return 0; var i = M.shafts.length; return MD(m).mult * D.SHAFT.unlock0 * Math.pow(S.oldRun && MD(m).oldG || MD(m).unlockG || D.SHAFT.unlockG, i - 1) * dealMult(); };
-    core.build = function (m) {
+    core.build = function (m, by) {   // by: 'fore' when the Foreman builds
       var c = core.buildCost(m); if (!c || S.cash < c) return false;
       S.cash -= c; S.mines[m].shafts.push(newShaft()); applyCrew(m);
-      emit({ k: 'build', m: m, i: S.mines[m].shafts.length - 1, cost: c });
+      emit({ k: 'build', m: m, i: S.mines[m].shafts.length - 1, cost: c, by: by });
       if (S.mines[m].shafts.length >= MD(m).shafts && !S.full[MD(m).id]) { S.full[MD(m).id] = 1; emit({ k: 'full', m: m }); }
       return true;
     };
     core.hireCost = function (m, kind, i) { return kind === 'shaft' ? MD(m).mult * D.SHAFT.mgr0 * Math.pow(D.SHAFT.mgrG, i) : MD(m).mult * (kind === 'lift' ? D.LIFT.boss : D.YARD.boss); };
     core.hired = function (m, kind, i) { var d = dept(m, kind, i); return !!d && (kind === 'shaft' ? d.mgr : d.boss); };
-    core.hire = function (m, kind, i) {
+    core.hire = function (m, kind, i, by) {
       var d = dept(m, kind, i); if (!d || core.hired(m, kind, i)) return false;
       var c = core.hireCost(m, kind, i); if (S.cash < c) return false;
       S.cash -= c; if (kind === 'shaft') d.mgr = true; else d.boss = true;
       S.stats.hired++;
-      emit({ k: 'hire', m: m, kind: kind, i: i, cost: c });
+      emit({ k: 'hire', m: m, kind: kind, i: i, cost: c, by: by });
       return true;
     };
     // Hired hands: handMax() a shaft (D.HANDS.max), handCost(m, i) the next one; extraHands(m, i) the free ones from Extra Hands.
@@ -640,7 +683,7 @@
       var M = S.mines[m]; if (!M || M.open) return false;
       if (m > 0 && !S.mines[m - 1].open) return false;
       var mc = core.mineCost(m); if (S.cash < mc) return false;
-      S.cash -= mc; M.open = true; M.shafts = [newShaft()]; S.cur = m; applyCrew(m);
+      S.cash -= mc; M.open = true; M.shafts = [newShaft()]; M.shafts[0].mgr = true; S.cur = m; applyCrew(m);   // the first shaft's manager comes with the mine
       emit({ k: 'mine', m: m });
       return true;
     };
@@ -743,7 +786,7 @@
     function checkGoal() {
       for (var guard = 0; guard < 1; guard++) {
         var g = core.goal();
-        if (core.goalCount(g) < g.n) return;
+        if (core.goalCount(g) < g.n) { if (g.kind === 'wakesG') sitSoon(); return; }
         var r = core.goalReward(g);
         S.cash += r; S.goal++; S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : '';
         emit({ k: 'goal', g: g, cash: r });
@@ -827,6 +870,7 @@
       var sec = T.away(S.lastSeen, now, core.offlineCap()), cap = core.offlineCap();
       seen(now);
       if (!(sec >= 60)) return { sec: 0, cash: 0, cap: cap, boost: 0 };
+      core.youFirst();
       var capped = sec >= cap - 1, owe = Math.min(sec, S.awayOwe);
       S.awayPaid += sec; S.awayOwe -= owe; sec -= owe;
       if (sec < 1) return { sec: 0, cash: 0, cap: cap, boost: 0 };

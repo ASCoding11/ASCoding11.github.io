@@ -1,0 +1,45 @@
+list: y_film_action
+# Name an action movie rated PG-13 or lower
+
+[said]
+Avengers: Endgame
+Spider-Man
+Mission: Impossible
+--- 3
+The Fast and the Furious
+Transformers
+Jurassic World
+Iron Man
+Black Panther
+Top Gun: Maverick
+The Avengers
+--- 10
+Star Wars
+Pirates of the Caribbean: The Curse of the Black Pearl
+Raiders of the Lost Ark
+The Karate Kid
+Jumanji: Welcome to the Jungle
+Captain America: The First Avenger
+Batman
+The Hunger Games
+Top Gun
+Skyfall
+Uncharted
+Wonder Woman
+Red Notice
+San Andreas
+Rampage
+Godzilla vs. Kong
+Free Guy
+Rush Hour
+Pacific Rim
+Furious 7
+--- 30
+
+[gem]
+The Mask of Zorro
+The Rocketeer
+Real Steel
+Battleship
+Speed Racer
+Last Action Hero

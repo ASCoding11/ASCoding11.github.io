@@ -1,0 +1,47 @@
+list: y_sc_insidehead
+# Name something inside your head
+
+[said]
+brain
+skull
+teeth
+--- 3
+tongue
+thoughts
+eyes
+blood
+memories
+ideas
+nerves
+--- 10
+ear drum
+song
+dreams
+bones
+mind
+sinuses
+boogers
+cells
+imagination
+knowledge
+voices
+earwax
+taste buds
+headache
+jaw
+mouth
+spit
+worries
+words
+nightmares
+--- 30
+
+[gem]
+cochlea
+cerebellum
+optic nerve
+hippocampus
+pineal gland
+earworm
+stirrup bone
+uvula

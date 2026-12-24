@@ -1,0 +1,57 @@
+list: y_lf_timecapsule
+# Name something you'd put in a time capsule
+
+[said]
+Phone
+Photos
+Letter
+--- 3
+Newspaper
+Money
+Toy
+Book
+Stuffed animal
+Clothes
+Jewelry
+--- 10
+Video game
+Magazine
+Diary
+Candy
+Drawing
+IPod
+Computer
+Shoes
+Trading cards
+Food
+CD
+DVD
+Hat
+Gold
+Watch
+Yearbook
+IPad
+Barbie
+Newspaper clipping
+Stamps
+--- 30
+
+[lure]
+Rubik's cube
+Birthday card
+Keys
+Lego
+A friendship bracelet
+Report card
+Family tree
+Flag
+
+[gem]
+A list of predictions
+A lock of hair
+A map
+A Covid mask
+A fidget spinner
+A menu
+A baby tooth
+A grocery receipt

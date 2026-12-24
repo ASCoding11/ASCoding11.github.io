@@ -1,0 +1,41 @@
+prompt: 1392 | Name an animal whose name ends in T
+
+[said]
+Cat
+Rat
+Bat
+--- 3
+Goat
+Ant
+Elephant
+Meerkat
+Parrot
+Rabbit
+Polecat
+--- 10
+Kit
+Cricket
+Bobcat
+Wombat
+Muskrat
+Gnat
+Ferret
+Locust
+Newt
+Robin redbreast
+Wildcat
+Marmot
+Trout
+Fruit bat
+Vampire bat
+House cat
+Fire ant
+Mountain goat
+Hornet
+
+[gem]
+Bearcat
+Krait
+northern gannet
+ring necked parakeet
+palm civet

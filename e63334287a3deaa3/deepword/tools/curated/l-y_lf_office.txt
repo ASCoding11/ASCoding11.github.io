@@ -1,0 +1,52 @@
+list: y_lf_office
+# Name something you'd find in an office
+
+[said]
+Desk
+Computer
+Chair
+--- 3
+Printer
+Paper
+Pens
+Phone
+Stapler
+People
+Pencil
+--- 10
+Coffee
+Boss
+File cabinet
+Lamp
+Copier
+Books
+Clock
+Water cooler
+Folders
+Paper clips
+Keyboard
+Mouse
+Calendar
+Whiteboard
+Tape
+Window
+Plants
+Sticky notes
+Trash can
+Cubicle
+--- 30
+
+[lure]
+Donuts
+Conference room
+Fax machine
+Name plate
+Whiteout
+
+[gem]
+Paper shredder
+Rolodex
+Water cooler gossip
+Employee of the month plaque
+Suggestion box
+Paperweight

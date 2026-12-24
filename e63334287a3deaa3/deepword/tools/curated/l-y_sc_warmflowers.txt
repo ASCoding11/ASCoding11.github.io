@@ -1,0 +1,47 @@
+list: y_sc_warmflowers
+# Name a red, orange or yellow flower
+
+[said]
+rose
+sunflower
+daffodil
+--- 3
+tulip
+marigold
+poppy
+daisy
+dandelion
+lily
+carnation
+--- 10
+buttercup
+hibiscus
+black-eyed Susan
+poinsettia
+chrysanthemum
+dahlia
+zinnia
+orchid
+daylily
+snapdragon
+pansy
+gerbera daisy
+begonia
+geranium
+primrose
+honeysuckle
+amaryllis
+bird of paradise
+goldenrod
+forsythia
+--- 30
+
+[gem]
+torch lily
+cardinal flower
+nasturtium
+Indian paintbrush
+ranunculus
+witch hazel
+California poppy
+anthurium

@@ -1,0 +1,46 @@
+list: y_sp_soc_spain
+# Name a soccer player from Spain
+
+[said]
+Lamine Yamal
+Andrés Iniesta
+Xavi
+--- 3
+Sergio Ramos
+Gerard Piqué
+Pedri
+Gavi
+Iker Casillas
+Álvaro Morata
+Rodri
+--- 10
+Nico Williams
+David Villa
+Fernando Torres
+Jordi Alba
+Sergio Busquets
+Dani Olmo
+Ferran Torres
+Dani Carvajal
+Cesc Fàbregas
+Marco Asensio
+David de Gea
+Isco
+Aitana Bonmatí
+Alexia Putellas
+Pau Cubarsí
+Xabi Alonso
+Marc Cucurella
+Carles Puyol
+Raúl
+Mikel Merino
+--- 30
+
+[gem]
+Pep Guardiola
+Fernando Hierro
+Emilio Butragueño
+Ricardo Zamora
+Mikel Oyarzabal
+Jenni Hermoso
+Santi Cazorla

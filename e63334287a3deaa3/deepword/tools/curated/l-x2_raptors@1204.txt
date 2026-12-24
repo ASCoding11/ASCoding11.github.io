@@ -1,0 +1,35 @@
+prompt: 1204 | Name an eagle, hawk, falcon or vulture that has a color or a place in its name
+
+[said]
+Bald eagle
+Golden eagle
+Red-tailed hawk
+--- 3
+California condor
+Black vulture
+Egyptian vulture
+American kestrel
+Red-shouldered hawk
+African fish eagle
+Black kite
+--- 10
+Red kite
+White-tailed eagle
+Philippine eagle
+Cooper's hawk
+Broad-winged hawk
+Prairie falcon
+Great horned owl
+Northern goshawk
+Rough-legged hawk
+
+[gem]
+Ferruginous hawk
+Madagascar fish eagle
+Mississippi kite
+Galapagos hawk
+Cinereous vulture
+Himalayan vulture
+
+[add]
+Rough-legged hawk

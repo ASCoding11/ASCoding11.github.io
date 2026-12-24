@@ -6,7 +6,7 @@ SOHO=1 before it: the two SoHo districts -> sohorows.js (a folder of its own wit
 import json, re, sys, os, glob, collections, hashlib, math
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H, '..'), os.path.join(H, '..', '..', 'city')]
 import numpy as np, shapely, shapely.geometry as sg
-from tile import bld; from common import polys
+import spikes; from tile import bld; from common import polys
 SOHO = bool(os.environ.get('SOHO'))
 OUT = os.path.join(H, '..', '..', '..', 'js', 'city', 'landmarks', 'sohorows.js' if SOHO else 'downtownrows.js')
 D = [dict(x, d=os.path.basename(f)[4:-5]) for f in sorted(glob.glob(sys.argv[1] + '/lpc_*.json')) for x in json.load(open(f))]
@@ -17,7 +17,7 @@ for q in R['E']:
     a, b = N[q[0]], N[q[1]]
     if 0 < a[0] < 2000 and (3300 if SOHO else 4300) < a[1] < (4700 if SOHO else 6700) and isinstance(q[2], int) and 0 <= q[2] < len(R['names']): L.append(sg.LineString([a[:2], b[:2]])); LK.append(key(R['names'][q[2]]))
 RT = shapely.STRtree(L)
-B = bld(*((850, 3980, 720) if SOHO else (850, 5400, 1500))); U = [shapely.union_all([sg.Polygon(p).buffer(.06) for y, p in q[4] if len(p) > 2]).buffer(-.05) for q in B]; T = shapely.STRtree(U)
+B = bld(*((850, 3980, 720) if SOHO else (850, 5400, 1500))); spikes.clean(B); U = [shapely.union_all([sg.Polygon(p).buffer(.06) for y, p in q[4] if len(p) > 2]).buffer(-.05) for q in B]; T = shapely.STRtree(U)
 big = lambda g: max(getattr(g, 'geoms', [g]), key=lambda p: p.area)
 def street(m, n):
     if 1360 < m[0] < 1480 and 5600 < m[1] < 5770 and not any(U[i].contains(sg.Point(m + n * d)) for d in (1, 3, 5, 6) for i in T.query(sg.Point(m + n * d))): return 'fulton' if n[1] > .7 or n[1] < -.7 else 'front'   # the Seaport's streets for walking are in no list of roads
@@ -82,12 +82,13 @@ for x, i, geo, addr in J:
     LV = levels(i, geo); low, high = [], []
     if LV:   # how high is it where the main front stands? 1.5 to 6 m behind that wall
         a, b = P[F[0][2]], P[(F[0][2] + 1) % len(P)]; v = np.array([(b - a)[1], -(b - a)[0]]) / F[0][3]; W = sg.Polygon([a - v * 1.2, b - v * 1.2, b - v * 5, a - v * 5]); y0 = max(LV, key=lambda q: q[1].intersection(W).area)[0]
-        tall = shapely.union_all([g.buffer(.06) for y, g in LV if y > y0 - 2.2]).buffer(-.05); T1 = neat(tall)
+        FS = sg.Polygon([a + v, b + v, b - v * 2.2, a - v * 2.2])   # (a strip along the front itself, a little lower than what is behind it, is part of the body: its cornice or a step)
+        tall = shapely.union_all([g.buffer(.06) for y, g in LV if y > y0 - 2.2 or y > y0 - 7 and g.intersection(FS).area > .25 * g.area]).buffer(-.05); T1 = neat(tall)
         if 6.5 < y0 and T1.area > 24 and len(T1.exterior.coords) < 28:
             hm = y0 + .3
             if T1.area < .93 * geo.area:
                 Q = ring(T1); F2 = sides(Q, sk, aka)
-                if F2 and F2[0][3] > .5 * F[0][3]:
+                if F2 and F2[0][3] > .4 * F[0][3]:
                     P, F, p = Q, F2, T1
                     for y, g in LV:   # (also a second part as high as the first, that lower ones cut off from it)
                         for c in getattr(g.difference(T1), 'geoms', [g.difference(T1)]):

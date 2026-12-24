@@ -1,0 +1,54 @@
+list: y_lifen_s_nature
+# Name a last name that is also something in nature (like Hill or Rivers)
+
+[said]
+Hill
+Stone
+Woods
+--- 3
+Rivers
+Rock
+Fields
+Forest
+Moon
+Snow
+Brooks
+--- 10
+Bush
+Rose
+Lake
+Winter
+Frost
+Storm
+Star
+Reed
+Sun
+Flowers
+Waters
+Leaf
+Moss
+Rain
+Summers
+Glenn
+Heath
+Cliff
+Marsh
+West
+--- 30
+
+[lure]
+Skye
+Gale
+Banks
+Dale
+Bloom
+
+[gem]
+Birch
+Hawthorne
+Thorne
+Meadows
+Pond
+Ridge
+Berry
+Ashe

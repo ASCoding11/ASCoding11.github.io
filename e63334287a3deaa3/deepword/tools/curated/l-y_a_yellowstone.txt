@@ -1,0 +1,45 @@
+list: y_a_yellowstone
+# Name an animal you might see in Yellowstone or another US national park
+
+[said]
+Bison
+Bear
+Wolf
+--- 3
+Elk
+Moose
+Deer
+Black bear
+Eagle
+Coyote
+Fox
+--- 10
+Squirrel
+Mountain lion
+Chipmunk
+Beaver
+Otter
+Rabbit
+Mountain goat
+Bighorn sheep
+Snake
+Lynx
+Bobcat
+Hawk
+Owl
+Raccoon
+Marmot
+Bird
+Skunk
+Turkey
+Pronghorn
+
+[gem]
+Pika
+Trumpeter swan
+Wolverine
+Badger
+Cutthroat trout
+Osprey
+Clark's nutcracker
+Sandhill crane

@@ -1,0 +1,46 @@
+list: y_g_iberia_s
+# Name a famous sight or place to visit in Spain or Portugal
+
+[said]
+Sagrada Familia
+Barcelona
+Madrid
+--- 3
+Lisbon
+Camp Nou
+Park Guell
+Ibiza
+Alhambra
+Santiago Bernabeu
+Prado
+--- 10
+Royal Palace
+Seville
+Las Ramblas
+Porto
+Guggenheim Museum
+Valencia
+Belem Tower
+Mallorca
+Casa Batllo
+Plaza Mayor
+Canary Islands
+Pyrenees
+Granada
+Sintra
+Toledo
+Rock of Gibraltar
+Algarve
+Seville Cathedral
+Plaza de Espana
+Casa Mila
+--- 30
+
+[gem]
+Pena Palace
+Mezquita
+Ronda
+Montserrat
+Altamira
+Capela dos Ossos
+Livraria Lello

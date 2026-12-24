@@ -1,0 +1,45 @@
+list: y_g_zelda
+# Name a character, creature, place or item from The Legend of Zelda games
+
+[said]
+Link
+Princess Zelda
+Ganon
+--- 3
+Master Sword
+Hyrule
+Triforce
+Rupee
+Navi
+Hylian Shield
+Epona
+--- 10
+bomb
+boomerang
+Hyrule Castle
+Korok
+Heart Container
+Sheikah Slate
+Zora
+Goron
+Tingle
+Hookshot
+Ocarina
+Bokoblin
+paraglider
+Moblin
+Sheik
+fairy
+Lost Woods
+Majora's Mask
+Kakariko Village
+shrine
+--- 30
+
+[gem]
+Midna
+Death Mountain
+King of Red Lions
+Skull Kid
+Deku Tree
+Cucco

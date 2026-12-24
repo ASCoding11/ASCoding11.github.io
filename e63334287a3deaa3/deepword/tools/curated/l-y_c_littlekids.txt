@@ -1,0 +1,42 @@
+list: y_c_littlekids
+# Name a character from a show for little kids
+
+[said]
+Bluey
+Dora
+Elmo
+--- 3
+Peppa Pig
+Chase
+Mickey Mouse
+Bingo
+Barney
+Daniel Tiger
+Big Bird
+--- 10
+Cookie Monster
+Marshall
+Skye
+Thomas the Tank Engine
+Blue
+Swiper
+Boots
+Diego
+Bob the Builder
+Rubble
+Caillou
+Curious George
+George Pig
+Doc McStuffins
+JJ
+Ryder
+Bandit
+Abby Cadabby
+
+[gem]
+Lambie
+Mr. Snuffleupagus
+Clifford
+Pocoyo
+Tinky Winky
+Uniqua

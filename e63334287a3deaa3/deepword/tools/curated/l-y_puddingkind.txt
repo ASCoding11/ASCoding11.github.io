@@ -1,0 +1,44 @@
+list: y_puddingkind
+# Name a kind of pudding, custard or mousse
+
+[said]
+chocolate
+vanilla
+banana
+--- 3
+butterscotch
+rice
+bread
+tapioca
+pistachio
+strawberry
+caramel
+--- 10
+oreo
+flan
+lemon
+coconut
+jello
+snack pack
+creme brulee
+chocolate mousse
+pumpkin
+dirt
+egg custard
+white chocolate
+frozen custard
+cheesecake
+sticky toffee pudding
+mango
+dark chocolate
+peanut butter
+chia
+
+[gem]
+panna cotta
+figgy
+blancmange
+syllabub
+zabaglione
+tembleque
+butterscotch budino

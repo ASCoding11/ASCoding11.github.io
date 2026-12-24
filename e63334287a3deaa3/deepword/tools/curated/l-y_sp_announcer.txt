@@ -1,0 +1,45 @@
+list: y_sp_announcer
+# Name a famous sports announcer or sports TV host
+
+[said]
+Stephen A. Smith
+Tony Romo
+Al Michaels
+--- 3
+Pat McAfee
+Joe Buck
+Troy Aikman
+John Madden
+Charles Barkley
+Shannon Sharpe
+Jim Nantz
+--- 10
+Terry Bradshaw
+Michael Strahan
+Skip Bayless
+Erin Andrews
+Bob Costas
+Shaquille O'Neal
+Joe Rogan
+Mike Tirico
+Vin Scully
+Ernie Johnson
+Cris Collinsworth
+Chris Berman
+Gary Lineker
+Kirk Herbstreit
+Snoop Dogg
+Tom Brady
+Kenny Smith
+Scott Van Pelt
+Tony Kornheiser
+
+[gem]
+Howard Cosell
+Harry Caray
+Keith Jackson
+Don Cherry
+Verne Lundquist
+Andres Cantor
+Doris Burke
+Bob Uecker

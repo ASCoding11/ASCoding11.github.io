@@ -1,0 +1,45 @@
+list: y_comfortfood
+# Name a comfort food
+
+[said]
+mac and cheese
+pizza
+chicken noodle soup
+--- 3
+ice cream
+mashed potatoes
+grilled cheese
+pasta
+fried chicken
+burger
+ramen
+--- 10
+french fries
+chocolate
+cookies
+chicken nuggets
+cake
+tomato soup
+lasagna
+brownies
+pancakes
+tacos
+meatloaf
+chicken pot pie
+chili
+rice
+donuts
+candy
+biscuits and gravy
+pie
+chips
+steak
+--- 30
+
+[gem]
+chicken and dumplings
+congee
+shepherd's pie
+poutine
+matzo ball soup
+khichdi

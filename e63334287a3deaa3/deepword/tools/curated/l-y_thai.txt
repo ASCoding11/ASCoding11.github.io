@@ -1,0 +1,36 @@
+list: y_thai
+# Name a Thai food or dish
+
+[said]
+pad thai
+curry
+fried rice
+--- 3
+green curry
+spring rolls
+red curry
+mango sticky rice
+sticky rice
+tom yum
+noodles
+--- 10
+pad see ew
+thai iced tea
+satay
+drunken noodles
+massaman curry
+papaya salad
+tom kha
+panang curry
+yellow curry
+basil chicken
+pineapple fried rice
+peanut sauce
+larb
+
+[gem]
+miang kham
+khao soi
+boat noodles
+khanom krok
+sai ua

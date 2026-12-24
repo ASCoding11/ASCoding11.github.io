@@ -1,0 +1,44 @@
+list: y_sc_ficsci
+# Name a scientist, doctor or inventor from a movie, TV show, book or game
+
+[said]
+Tony Stark
+Doc Brown
+Frankenstein
+--- 3
+Bruce Banner
+Jimmy Neutron
+Sheldon Cooper
+Rick
+Dexter
+Dr. House
+Spider-Man
+--- 10
+Doc Ock
+Dr. Doofenshmirtz
+Doc McStuffins
+Dr. Strange
+Professor Utonium
+Dr. Eggman
+Ms. Frizzle
+Phineas
+Ferb
+Professor X
+Beaker
+Sandy Cheeks
+Dr. Jekyll
+Hiro Hamada
+Grey
+Doctor Who
+Dr. Watson
+Flint Lockwood
+
+[gem]
+Wayne Szalinski
+Caractacus Potts
+Dr. Dolittle
+Belle's dad Maurice
+Gyro Gearloose
+Professor Calculus
+Dana Scully
+Wallace

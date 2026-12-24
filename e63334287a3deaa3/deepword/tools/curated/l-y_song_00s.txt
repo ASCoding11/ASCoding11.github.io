@@ -1,0 +1,44 @@
+list: y_song_00s
+# Name a hit song from the 2000s (2000 to 2009)
+
+[said]
+Party in the U.S.A.
+Single Ladies (Put a Ring on It)
+Umbrella
+--- 3
+Crazy in Love
+Love Story
+You Belong with Me
+Mr. Brightside
+Toxic
+Poker Face
+Hey Ya!
+--- 10
+Since U Been Gone
+I Gotta Feeling
+Just Dance
+Halo
+A Thousand Miles
+Low
+Complicated
+Bad Romance
+Hips Don't Lie
+Irreplaceable
+Boom Boom Pow
+Viva la Vida
+Oops!... I Did It Again
+Lose Yourself
+Bye Bye Bye
+I'm Yours
+Yeah!
+Who Let the Dogs Out
+Numb
+In the End
+--- 30
+
+[gem]
+Fireflies
+Hey There Delilah
+Bad Day
+The Reason
+Crazy Frog

@@ -1,0 +1,41 @@
+list: y_humppouch
+# Name an animal with a hump, a pouch or something else unusual on its body
+
+[said]
+Camel
+Kangaroo
+Whale
+--- 3
+Koala
+Bison
+Wallaby
+Pelican
+Opossum
+Seahorse
+Elephant
+--- 10
+Wombat
+Dromedary
+Bactrian camel
+Moose
+Bull
+Turtle
+Rhino
+Tasmanian devil
+Giraffe
+Platypus
+Hamster
+Grizzly bear
+Frog
+Squirrel
+Porcupine
+
+[gem]
+Zebu
+Bandicoot
+Quokka
+Sugar glider
+Bilby
+Marsupial frog
+Echidna
+Frigatebird

@@ -1,0 +1,47 @@
+list: y_sp_stadworld
+# Name a stadium in Latin America, Asia, Africa or Australia
+
+[said]
+Maracanã
+Estadio Azteca
+La Bombonera
+--- 3
+Lusail Stadium
+Bird's Nest
+Melbourne Cricket Ground
+Tokyo Dome
+Estadio Monumental
+Sydney Cricket Ground
+Soccer City
+--- 10
+Japan National Stadium
+Eden Park
+Eden Gardens
+Narendra Modi Stadium
+Seoul Olympic Stadium
+Education City Stadium
+Marvel Stadium
+Rungrado 1st of May Stadium
+Stadium Australia
+Estadio Akron
+Estadio BBVA
+Estadio Centenario
+Suncorp Stadium
+Al Bayt Stadium
+Stadium 974
+Wankhede Stadium
+Nissan Stadium
+Khalifa International Stadium
+Moses Mabhida Stadium
+Cape Town Stadium
+--- 30
+
+[gem]
+Jawaharlal Nehru Stadium
+Pacaembu
+Galle International Stadium
+Ellis Park
+The Gabba
+Morumbi
+Estadio Nacional
+Gelora Bung Karno

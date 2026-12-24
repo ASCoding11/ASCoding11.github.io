@@ -1,0 +1,42 @@
+list: y_colorchangers
+# Name an animal that can change color
+
+[said]
+Chameleon
+Octopus
+Cuttlefish
+--- 3
+Squid
+Lizard
+Arctic fox
+Frog
+Snake
+Gecko
+Seahorse
+--- 10
+Flounder
+Spider
+Arctic hare
+Fish
+Anole
+Crab
+Caterpillar
+Butterfly
+Mimic octopus
+Bearded dragon
+Flamingo
+Jellyfish
+Iguana
+Betta fish
+Weasel
+Bird
+
+[gem]
+Golden tortoise beetle
+Ptarmigan
+Ermine
+Crab spider
+Hogfish
+Peacock flounder
+Reindeer
+Scorpionfish

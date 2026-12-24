@@ -1,0 +1,41 @@
+prompt: 1405 | Name an animal with exactly seven letters in its name
+
+[said]
+Giraffe
+Leopard
+Gorilla
+--- 3
+Dolphin
+Penguin
+Ostrich
+Cheetah
+Panther
+Hamster
+Chicken
+--- 10
+Raccoon
+Lobster
+Buffalo
+Pelican
+Opossum
+Lioness
+Mustang
+Peacock
+Rooster
+Meerkat
+Catfish
+Octopus
+Sparrow
+Tadpole
+Vulture
+Wallaby
+Warthog
+Tigress
+Polecat
+Mammoth
+--- 30
+
+[gem]
+Gerenuk
+Bittern
+Wryneck

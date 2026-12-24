@@ -92,3 +92,5 @@ walk F: my_coolF bounce=62 armSwing=58 twist=58 look=46 overlap=14 loose=6
 # ---- new ones that everybody can use
 character: any
 breathe: idleBreathe lean=60 bend=90
+# out of the way of a car: no fighter's roll, a lunge that nearly ends on the nose
+trip: stumble2 armSwing=54 [from=0.4 to=1.62 lunge=0.58]

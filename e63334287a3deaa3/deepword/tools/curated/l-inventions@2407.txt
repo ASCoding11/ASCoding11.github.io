@@ -1,0 +1,65 @@
+prompt: 2407 | Name an invention that starts with T
+
+[said]
+telephone
+TV
+train
+--- 3
+telescope
+toaster
+tractor
+truck
+toilet
+tire
+tablet
+--- 10
+toothbrush
+table
+tape
+toothpaste
+telegraph
+typewriter
+thermometer
+tank
+trampoline
+trumpet
+towel
+toilet paper
+trash can
+treadmill
+timer
+tent
+traffic light
+T-shirt
+tricycle
+tools
+--- 30
+
+[gem]
+thermos
+Tupperware
+teddy bear
+tape measure
+Twister
+Teflon
+trombone
+thumbtack
+
+[add]
+towel
+tools
+Twister
+Tetris
+tugboat
+tights
+tongs
+toolbox
+toy
+trap
+treadmill desk
+trowel
+tuxedo
+telephone booth
+tambourine
+triangle
+tray

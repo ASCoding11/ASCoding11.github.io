@@ -1,0 +1,148 @@
+# Stormrig: design and code contract
+
+Working title **Stormrig** (`SR.GAME_NAME` in `js/core.js`). An original armoured-hero action game. The brief from the
+owner was the *kind* of game: be held captive, build a suit from scrap while hiding from guards, break out, go home,
+build a better one, fly, be betrayed, fight a giant armoured machine. The world, people, suits, story and look here are
+our own. **Keep them that way**: no other property's names, suit shapes, colours, chest lights, lines or scenes.
+
+## The world
+
+The Hollin Coast: tin mines that run out under the sea, fishing towns, one old lighthouse. For two winters the storms
+have been wrong: too many, too strong, too regular. Ships steer for a harbour light that is not there and break up on the
+rocks. The Storm Board charges every town a levy for protection from the weather.
+
+| Who | What |
+|---|---|
+| **Kit Tregear** (you) | Mechanic on the lifeboat *Merrin*. Mends things. Does not talk much. |
+| **Morwenna Nance** | Engineer taken off an earlier wreck. Runs the mine's pumps and talks to Kit down the speaking pipes; later, Kit's ground crew at the lighthouse. Dry, quick, brave. She gets out alive; so does everybody. |
+| **Tern** | The lighthouse's weather computer. Has read the shipping forecast aloud to nobody for thirty years. Speaks in forecasts ("Wreckers, south, six. Good, occasionally poor.") and is thrilled to be asked to do anything else. The voice in Kit's helmet. |
+| **The Wreckers** | The gang that lights false lamps, sinks ships and strips them in Wheal Sorrow, a flooded mine. Tarred oilskins, lamps on their heads. |
+| **Harbourmaster Hester Vane** | Chair of the Storm Board. Tweed, spectacles, kind words. Taught Kit the trade. Owns the Storm Engine, the Wreckers and the levy. |
+
+## The rigs (suits)
+
+A suit is a **rig**. They are named, never numbered.
+
+* **The Kettle** (scrap, chapters 1-2). Boiler plate, a brass diving helmet with a barred porthole, a winch for one arm,
+  a steam ram for the other, a boiler and two chimneys on the back, leather straps. It hisses, whistles and
+  shakes the floor. Slow, heavy, nearly unstoppable. Power is **steam** (a round gauge): it builds by itself and with hits.
+* **Kittiwake** (the flying rig, chapter 3 on). Named for the small white gull. Warm ivory shell, ink-navy under-plates,
+  signal-orange edges. A swept beak brow over one wide wrap-round visor; a tall ribbed lighthouse lens behind shutters in
+  the breastbone (upright, like the lamp it came from: never a disc); two turbine pods and folding vanes on the back; a
+  two-pronged spark fork that folds out over each fist. Power is **charge** (three upright bars up the spine, on show
+  to the player from behind): it refills slowly, or all at once by **catching lightning**.
+
+Powers: flight (hover, cruise, dive), **sparkcasters** (hand blasts), **sprats** (a shoal of little missiles, paint several
+targets), the **Big Light** (the chest lens at full power: a huge beam), a punch and a **dive strike** from height, and the
+**storm catch**: raise a fist under a storm and take the bolt.
+
+## Chapters
+
+1. **Wheal Sorrow.** On foot. Wake at the bench where the Wreckers make you mend their Storm Engine. Four parts to steal
+   (boiler plate, winch, diving helmet, pressure bottle) past guards with lamps; light is what gives you away. Between
+   thefts, an **inspection**: be back at the bench looking busy. Each part is fitted by hand: hammer, weld, plumb, boil.
+   Being seen is never death: you are marched back to the bench.
+2. **Boiling Point.** The Kettle wakes. Break out, free the prisoners, hold the lift while they go up, fight the
+   **Hermit** (a crane-crab living in a shipping container), then the sea comes in: one shot of steam up the shaft into the
+   storm. Lightning finds the rig, and the rig drinks it.
+3. **The Penny Light.** Home. Build Kittiwake (press the shell, wind the coil, seat the lens), the long suit-up, then learn
+   to fly over the islands and catch a bolt on purpose.
+4. **False Light.** The Wreckers raid Porthveor under a storm. Land hard on the quay, clear it, sink the gunboats, push the
+   ferry *Marigold* off the rocks, chase the false light home. It answers in a voice Kit knows.
+5. **The Eye.** Through the storm wall to the Storm Engine. Break its three masts, then Vane stands up inside the
+   **Breakwater**: a harbour crane, a dredger and half a ship on two legs. Three phases, finished with the lightning she made.
+* **Patrol** (after chapter 3): a night of five calls, each with a lamp that burns down while you answer it: a light course against
+  the clock, gunboats, storm lanterns, mines in front of the *Marigold*, a storm mast, Wreckers on the quay, and every third
+  night after chapter 5 a second Breakwater. Lamps kept over all nights earn paint.
+* **The opening** (once, before chapter 1): a minute from the end of the story in the finished rig, a stroke of lightning, then
+  "Eleven days earlier" and the mine. So the first thing anybody does here is fly.
+
+## Look
+
+Storm-blue against lamp-gold. Sea near-black teal, sky bruised violet-grey with a sulphur break at the horizon, every
+warm light man-made. The player's ivory and orange is always the strongest contrast in the picture. The HUD is a weather
+chart: isobars, wind barbs and front symbols drawn in thin lines on the visor (Kittiwake), a brass pressure gauge (Kettle),
+almost nothing (on foot). Type: Big Shoulders Display for headings, Barlow Condensed for the rest.
+
+## Code
+
+Plain scripts under one namespace `SR`, one system per file, three.js r187 with the r128 layer. Load order in
+`index.html`. Units: metres, seconds, radians; +Y up; yaw 0 faces +Z, positive yaw turns toward +X; a character's left is +X.
+
+* Simulation runs at a fixed 60 Hz (`SR.STEP`); drawing interpolates. Nothing in the simulation reads a drawn mesh.
+* `SR.TUNING` (core.js) holds every feel number. `SR.on / SR.emit` is the event bus.
+* The world is `SR.W` (world.js): boxes with yaw, cylinders, height grids; `ground`, `ray`, `push`, `los`.
+* People are `SR.Chars` on the shared 67-joint skeleton, moved by `SR.Anim` (the motion library).
+* A rig is one skinned mesh whose "bones" are its **plates** (`SR.Rig`): every plate follows a body joint, and can be moved by
+  itself (suit-up, shutters, vanes, forks, pods, damage) without another draw call.
+* Quality: `low`, `medium`, `high` (`SR.QUALITY`); `../autores.js` handles slow frames on top.
+* Saves: `localStorage` `stormrig:save` `{ v:1, ch, done:{ chapter: { t } }, best:{ open, paint, patrol }, livery, cpc, cp }` (`cpc`/`cp`: the
+  chapter and save point to carry on from), settings in `stormrig:settings`, the preview flag in `stormrig:preview`.
+* `?ch=1..5|patrol&cp=n` opens a chapter at a save point, `?q=low|medium|high` a quality, `?touch` the phone buttons. `?test` stops the
+  game's own clock and exposes `window.__sr`, for the checks in `tests/`.
+* The waits use the site's `../loadscreen.js`: the first one is set up at the top of `<body>` in index.html, the ones before chapters in `wait.js` (picture,
+  keys, tips). A chapter that is in memory already starts from black, and that screen only comes if it takes long.
+* Low draws straight to the canvas: no bloom, no HDR chain. Every effect shader ends in a step that maps its colour by itself there
+  (`OUT` in fx.js), so a new effect has to be looked at on Low too.
+* Everything a scene sets inside `scene(...)` must also hold when the player skips it: set the final state again after it.
+
+## Rules the game plays by
+
+* **Going down is never the end.** On foot you are marched back to the bench. The Kettle goes cold and the chapter carries on from its last
+  save point. In the bird the picture goes black for a second and you are back near the fight (`K.downs` in levels/coast.js). If nothing
+  has brought the player back after nine seconds (of the game's own clock: it must not overtake the story on a slow computer), menu.js does.
+* **The Breakwater has a blind side.** It turns nearly as fast as anybody can fly round it, so whoever gets past its shoulder it loses for about
+  five seconds (its masts are on its back); then it groans and swings round hard (`aimYaw`, `lost` and `swing` in breakwater.js).
+* **People are knocked out, never killed**: they slump, and the ones thrown into a wall slam into it, take more and slide down it
+  (`rag.js`, `splat` in foes.js). Men out cold are cleared away once nobody is looking.
+* **Paint** (`S.LIVERY` in suit.js, the Paint page in menu.js): Lifeboat for finishing chapter 4, Deep Water for chapter 5, Night Boat for 6
+  patrol lamps, Salvage for 15.
+* **Light is what gives you away** on foot (`P.lit`, 0 to 1). In the darkest corners a faint cold light shows Kit to the player only.
+* **Spanish** is in `js/es.js`: every word on the screen and every subtitle; the voices stay English. `tools/es-check.py` fails on a
+  string without Spanish.
+
+## Chapters 2 to 5, beat by beat
+
+The lines are in `js/lines.js` (ids in brackets) and already recorded.
+
+* **2 Boiling Point** (mine). Dark; "There's something here." The Kettle lights itself. Workshop fight (ram, slam), the gate comes off
+  its runners, the haulage way (rivets, hook), the cells, the iron door (charge it twice), the great stope: hold the lift (Boil Over),
+  the Hermit (legs first, then the fire behind its doors), the sea comes in, one shot of steam up the shaft. Then the coast by
+  night (levels/crown.js): out of the shaft like a cork, too high, into the storm. Lightning fills the rig and it has to go somewhere:
+  one lance of it, swept across the gunboats that are hunting the lifeboat. Then the boiler goes cold, it is a long way down, and the
+  lifeboat's crew get a line on Kit.
+* **3 The Penny Light** (coast, evening). Boathouse: Tern's forecast to nobody; Vane visits, kind, and says "forty" (nobody underlines it).
+  Three building jobs: press the shell, wind the coil, seat the lens. The long suit-up, feet to helmet, Tern calling the parts. The doors
+  open. Rise and hover; a flowing course of thirteen channel lights round the Sisters; boost; sparkcasters on old buoys; sprats; the Big Light on the wreck on
+  Gannet Rock; the storm comes; catch a bolt on purpose. A light at Porthveor where there is none.
+* **4 False Light** (coast, storm). Porthveor: the Wreckers have the harbour crew up on the sheerlegs in a fish cage. The brake is cut, so
+  get under it and set it down. Six rifles on the quay: mark all six and let go once. The square; three gunboats; push the *Marigold* off
+  the Teeth and, when the charge is gone, call the lightning through the rig and into her hull; chase the false light out among the stacks:
+  it is Vane's launch ("I sank eleven. Go home, dear."). Limping home, a bolt puts the Penny Light out with eleven boats running for it. Kit
+  takes the lens out of the breast and seats it in the great lamp, and they turn. Then the Breakwater comes up out of the sea and takes the
+  whole lantern off the tower. The boathouse: a bull's-eye off the old light, 140 years old and cracked ("I would give it ten minutes").
+  Drag the dead rig to the stand, seat the glass, fill it from the storm.
+* **5 The Eye** (coast, storm then eye). Through the storm wall; quiet; three masts; the Breakwater stands up. Arms (chains at the shoulders),
+  the feeding mast on her back, the lamp on top (our lens). Last blow: hold the other end of the bolt. Kit pulls Vane out of the sea.
+  Dawn on the quay: "That was me." Tern's last forecast.
+
+## The coast (tools/world/coast.py, assets/world/coast.*)
+
+One world for chapters 3 to 5, Patrol and the end of chapter 2. The land is on the **+Z** side, the open sea and the storms on **-Z**
+(the swell runs toward +Z). Sea level y = 0. Bounds x -1500..1500, z -1650..1350; the land carries on past them, only to be seen.
+
+| Place | Where (x, z) | What |
+|---|---|---|
+| Mainland | coastline near z 640..760 | cliffs 40..75 m, moor behind, coves, a beach or two |
+| **Porthveor** | harbour round (420, 640), quay along z 700, town up the valley to z 900 | mole, quay 3.2 m above the sea, fish market, crane, square, 45 to 60 houses climbing in terraces, church on the hill, lit windows |
+| **The Penny Light** | island at (-300, 120), about 170 x 120 m, top 24 m | white tower with a lantern gallery near y 58, cottage, wall, steps down to the **boathouse** |
+| Boathouse | at the foot, doors and slip facing -Z | 20 x 11 m inside, open rafters: bench, press, coil winder, lens stand, gantry the rig hangs in, the Kettle's corner, table, stove, bunk, lifeboat gear |
+| The Sisters | (-180,-180) (-120,-260) (-60,-210) | three stacks, 40 to 65 m |
+| The Needle's Eye | (-420,-330) | arch, about 55 m tall, hole 30 wide and 35 high |
+| Long Merrin | (-820,-250) | ridge 420 x 120 m, 60 m high, with the Gut, a slot 28 to 36 m wide, right through it lengthways |
+| Gannet Rock | (150,-470) | slab 38 m high with a wrecked coaster on its ledge (pieces that can fly) |
+| The Teeth | (640..760, 430..500) | two rows of rocks outside the harbour |
+| Wheal Sorrow | cliff at (-900, 760) | three engine houses, chimneys, the shaft's headframe |
+| **The Storm Engine** | reef round (150,-1150), radius 230, flat at y -6 | three masts (62 m) on rock bases at radius 125; the middle 70 m clear for the Breakwater |
+
+Skerries and small stacks between, so there is always something to fly past.

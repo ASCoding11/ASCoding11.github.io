@@ -1,0 +1,46 @@
+list: y_sp_warriors
+# Name a player who has played for the Golden State Warriors
+
+[said]
+Stephen Curry
+Klay Thompson
+Draymond Green
+--- 3
+Kevin Durant
+Andre Iguodala
+Jordan Poole
+Jimmy Butler
+Andrew Wiggins
+Wilt Chamberlain
+Chris Paul
+--- 10
+Jonathan Kuminga
+James Wiseman
+DeMarcus Cousins
+Kevon Looney
+Gary Payton II
+Shaun Livingston
+D'Angelo Russell
+Moses Moody
+Brandin Podziemski
+Chris Mullin
+JaVale McGee
+Monta Ellis
+Baron Davis
+Buddy Hield
+Harrison Barnes
+Al Horford
+Andrew Bogut
+Zaza Pachulia
+Jeremy Lin
+Leandro Barbosa
+--- 30
+
+[gem]
+Rick Barry
+Tim Hardaway
+Manute Bol
+Nate Thurmond
+Mitch Richmond
+Robert Parish
+Šarūnas Marčiulionis

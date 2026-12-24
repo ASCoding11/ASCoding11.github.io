@@ -1,0 +1,44 @@
+list: y_g_presplaces
+# Name a place named after a US president
+
+[said]
+Washington, D.C.
+Washington State
+Jefferson City
+--- 3
+Jackson
+Lincoln
+Madison
+Jacksonville
+Lincoln Memorial
+Washington Monument
+Kennedy Space Center
+--- 10
+JFK Airport
+Lincoln Park
+Jefferson Memorial
+Mount McKinley
+Hoover Dam
+Lincoln Center
+Lincoln Tunnel
+George Washington Bridge
+Madison Square Garden
+Mount Washington
+Reagan National Airport
+Lake Washington
+Monroe
+Clinton
+Roosevelt Island
+Fort Jackson
+Mount Jefferson
+Adams County
+Theodore Roosevelt National Park
+
+[gem]
+Monrovia
+Pierce County
+Polk County
+Garfield County
+Fillmore
+Fort Harrison
+Mount Eisenhower

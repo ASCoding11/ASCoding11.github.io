@@ -1,0 +1,36 @@
+list: y_g_ukraine
+# Name a city or town in Ukraine
+
+[said]
+Kyiv
+Odesa
+Lviv
+--- 3
+Kharkiv
+Dnipro
+Chernobyl
+Donetsk
+Zaporizhzhia
+Kherson
+Mariupol
+--- 10
+Sevastopol
+Yalta
+Pripyat
+Chernivtsi
+Poltava
+Simferopol
+Luhansk
+Vinnytsia
+Kryvyi Rih
+Sumy
+Chernihiv
+Uzhhorod
+Mykolaiv
+
+[gem]
+Kamianets-Podilskyi
+Ivano-Frankivsk
+Drohobych
+Bila Tserkva
+Mukachevo

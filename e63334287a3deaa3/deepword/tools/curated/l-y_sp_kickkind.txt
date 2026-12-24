@@ -1,0 +1,44 @@
+list: y_sp_kickkind
+# Name a kind of kick
+
+[said]
+roundhouse kick
+free kick
+corner kick
+--- 3
+penalty kick
+side kick
+high kick
+dropkick
+bicycle kick
+front kick
+karate kick
+--- 10
+kickoff
+goal kick
+spin kick
+scissor kick
+back kick
+flutter kick
+kick ball
+field goal
+dolphin kick
+onside kick
+frog kick
+toe kick
+punt
+donkey kick
+axe kick
+kickflip
+jump kick
+can-can kick
+
+[gem]
+squib kick
+crescent kick
+whip kick
+crane kick
+heel kick
+rabona
+placekick
+hitch kick

@@ -1,0 +1,52 @@
+list: y_lf_bang
+# Name something that burns, sparkles or goes bang
+
+[said]
+Fireworks
+Fire
+Firecracker
+--- 3
+Candle
+Sparkler
+Wood
+Match
+Bonfire
+Volcano
+Paper
+--- 10
+Balloon
+Sun
+Glitter
+Star
+Lighter
+Diamond
+Dynamite
+Gasoline
+Rocket
+Stove
+Oven
+Lava
+Coal
+Toast
+Drum
+Logs
+Lightning
+Bomb
+Thunder
+Explosion
+--- 30
+
+[lure]
+Roman candle
+Tinsel
+Torch
+Disco ball
+Popcorn
+
+[gem]
+Catherine wheel
+Flash paper
+Mentos and Coke
+Magnesium
+Sequins
+Marshmallow

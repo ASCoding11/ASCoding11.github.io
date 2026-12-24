@@ -1,0 +1,52 @@
+list: y_lf_policestation
+# Name something you'd find at a police station
+
+[said]
+Police officers
+Handcuffs
+Police car
+--- 3
+Jail cell
+Badge
+Criminals
+Donuts
+Guns
+Desks
+Dogs
+--- 10
+Phones
+Computers
+Uniforms
+Coffee
+Paperwork
+Keys
+Radio
+Bars
+Chairs
+Interrogation room
+Detective
+Bulletproof vest
+Lawyers
+Cameras
+Evidence
+Chief
+Hats
+Fingerprints
+Wanted posters
+Lights
+--- 30
+
+[lure]
+Baton
+Locker room
+Motorcycle
+American flag
+Parking tickets
+
+[gem]
+Evidence locker
+Two-way mirror
+Mug shots
+Lost property
+Dispatcher
+Lie detector

@@ -1,0 +1,54 @@
+list: y_lifen_unisex
+# Name a first name that can be for a boy or a girl (like Alex)
+
+[said]
+Taylor
+Jordan
+Sam
+--- 3
+Charlie
+Riley
+Alex
+Casey
+Avery
+Morgan
+Ryan
+--- 10
+Jamie
+Skylar
+Cameron
+Max
+Quinn
+Drew
+Parker
+Logan
+Bailey
+Dylan
+Blake
+Jessie
+Peyton
+Dakota
+Finley
+Harper
+Rowan
+Ashley
+Sydney
+Hayden
+--- 30
+
+[lure]
+Angel
+Pat
+River
+Sage
+Reese
+
+[gem]
+Marion
+Sasha
+Merle
+Phoenix
+Leslie
+Ellis
+Tatum
+Lennox

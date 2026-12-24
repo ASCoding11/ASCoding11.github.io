@@ -1,0 +1,57 @@
+list: y_lf_salon
+# Name something you'd find in a hair salon or barbershop
+
+[said]
+Scissors
+Hair
+Comb
+--- 3
+Chair
+Mirror
+Shampoo
+Hair dryer
+Brush
+Clippers
+Hair dye
+--- 10
+Razor
+Hairspray
+Barber
+People
+Conditioner
+Sink
+Magazines
+Gel
+Curling iron
+Nail polish
+Towels
+Cape
+Water
+Curlers
+Flat iron
+Wigs
+Broom
+TV
+Spray bottle
+Hair clips
+--- 30
+
+[lure]
+Gum in hair
+Shaving cream
+Bleach
+Talcum powder
+Hot towel
+Appointment book
+Wax
+Hair ties
+
+[gem]
+Red, white and blue pole
+Blue jar of combs
+Booster seat
+Lollipops
+Neck strip
+Highlights foil
+Gossip
+Hood dryer

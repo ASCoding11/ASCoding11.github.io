@@ -1,0 +1,44 @@
+prompt: 1422 | Name an animal with "fly" or "bug" in its name
+
+[said]
+Butterfly
+Dragonfly
+Fly
+--- 3
+Firefly
+Ladybug
+Fruit fly
+Horsefly
+Flying squirrel
+Flying fish
+Bedbug
+--- 10
+Stink bug
+June bug
+Mayfly
+Deer fly
+Damselfly
+Monarch butterfly
+Flying fox
+Pill bug
+Water bug
+Crane fly
+Black fly
+Spotted lanternfly
+Tsetse fly
+Potato bug
+Butterflyfish
+Kissing bug
+Sand fly
+Boxelder bug
+Flycatcher
+Robber fly
+--- 30
+
+[gem]
+Flying gurnard
+Hoverfly
+Fairyfly
+Flying lemur
+Sawfly
+Scorpionfly

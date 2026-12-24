@@ -37,7 +37,7 @@ def tone(i):   # the colour our tile has for it, as one of the row systems' own
     t = int(B[i][5][1]) - 8; return TONE.get(MATS[t], 'grey') if 0 <= t < len(MATS) else None
 own = set(); why = collections.Counter(); kinds = collections.Counter(); rows, blocks, lofts = [], [], []; left = []
 for x, z, r, _ in J('cuts.json'): own |= {int(i) for i in BT.query(sg.Point(x, z).buffer(r)) if np.hypot(*(B[i][1] - [x, z])) < r}
-TAKEN = [(-305, 18), (-1130, 190), (-412, 530), (-345.4, -705.4)]   # inside a building made by hand whose own point is another one (tests/landmarks-twice.js finds them)
+TAKEN = [(-305, 18), (-1130, 190), (-412, 530), (-345.4, -705.4), (-1140, 288), (-1162, 304), (-606.2, 825.2)]   # inside a building made by hand whose own point is another one (tests/landmarks-twice.js finds them)
 for x, z in TAKEN: own |= {int(i) for i in T.query(sg.Point(x, z), predicate='intersects')}
 short = lambda a: re.sub(r'(?<=\d)(St|Nd|Rd|Th)\b', lambda m: m.group(1).lower(), a.title()).replace(' Street', '').replace(' Avenue', ' Av')
 seen = set(); P0 = sorted((x for x in J('pluto.json') if 'longitude' in x), key=lambda x: (x['block'], int(x['lot'])))

@@ -1,0 +1,57 @@
+list: y_lf_stepon
+# Name something you might walk on (like a sidewalk)
+
+[said]
+Floor
+Sidewalk
+Grass
+--- 3
+Ground
+Carpet
+Dirt
+Sand
+Road
+Stairs
+Bridge
+--- 10
+Gum
+Mud
+Snow
+Leaves
+Rocks
+Lego
+Bugs
+Concrete
+Ice
+Path
+Dog poop
+Water
+Treadmill
+Glass
+Toes
+Wood
+Tightrope
+Beach
+Tile
+Scale
+--- 30
+
+[lure]
+Thumbtack
+Mat
+Crosswalk
+Ladder
+Stepping stones
+Toy
+Roof
+Balance beam
+
+[gem]
+Eggshells
+Hot coals
+Stage
+A rake
+Someone's shadow
+A banana peel
+Escalator
+Piano keys on the floor

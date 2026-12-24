@@ -1,0 +1,46 @@
+list: y_chipbrand
+# Name a brand of chips, pretzels, popcorn or crackers
+
+[said]
+lay's
+doritos
+pringles
+--- 3
+cheetos
+ruffles
+goldfish
+takis
+cheez-it
+fritos
+tostitos
+--- 10
+ritz
+sun chips
+funyuns
+hot cheetos
+snyder's
+skinnypop
+rold gold
+orville redenbacher
+pop secret
+wheat thins
+triscuit
+kettle
+utz
+cape cod
+act ii
+bugles
+smartfood
+veggie straws
+stacy's
+pirate's booty
+--- 30
+
+[gem]
+zapp's
+boulder canyon
+siete
+herr's
+better made
+old dutch
+late july

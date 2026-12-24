@@ -1,0 +1,47 @@
+list: y_trainable
+# Name an animal that people can train to do tricks or jobs
+
+[said]
+Dog
+Horse
+Cat
+--- 3
+Dolphin
+Elephant
+Parrot
+Monkey
+Seal
+Sea lion
+Lion
+--- 10
+Tiger
+Bird
+Orca
+Rat
+Bear
+Pig
+Pigeon
+Rabbit
+Goat
+Chicken
+Mouse
+Hawk
+Falcon
+Human
+German shepherd
+Fish
+Ferret
+Squirrel
+Whale
+Chimpanzee
+--- 30
+
+[gem]
+Cormorant
+Giant pouched rat
+Beluga whale
+Bee
+Capuchin monkey
+Octopus
+Llama
+Turkey

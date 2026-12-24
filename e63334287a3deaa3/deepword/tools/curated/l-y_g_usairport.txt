@@ -1,0 +1,47 @@
+list: y_g_usairport
+# Name an airport in the United States
+
+[said]
+LAX
+JFK
+O'Hare
+--- 3
+LaGuardia
+Newark
+Atlanta
+Dallas Fort Worth
+Logan
+Denver
+Orlando
+--- 10
+San Francisco
+Miami
+Midway
+Dulles
+Reagan
+Sea-Tac
+Las Vegas
+Phoenix Sky Harbor
+Philadelphia
+Houston Intercontinental
+Hobby
+Love Field
+Charlotte
+Minneapolis-Saint Paul
+Detroit
+San Diego
+Baltimore/Washington
+Tampa
+Salt Lake City
+Honolulu
+--- 30
+
+[gem]
+Louis Armstrong New Orleans
+Will Rogers
+John Wayne
+T. F. Green
+Bob Hope
+Teterboro
+General Mitchell
+Ted Stevens Anchorage

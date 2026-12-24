@@ -1,0 +1,47 @@
+list: y_nolegs
+# Name an animal with no legs
+
+[said]
+Snake
+Worm
+Fish
+--- 3
+Snail
+Slug
+Whale
+Dolphin
+Shark
+Jellyfish
+Eel
+--- 10
+Python
+Clam
+Cobra
+Seahorse
+Stingray
+Rattlesnake
+Anaconda
+Goldfish
+Leech
+Manatee
+Oyster
+Orca
+Garter snake
+Boa
+Sea cucumber
+Maggot
+Salmon
+Tuna
+Sponge
+Manta ray
+--- 30
+
+[gem]
+Slow worm
+Caecilian
+Glass lizard
+Narwhal
+Lamprey
+Dugong
+Coral
+Hagfish

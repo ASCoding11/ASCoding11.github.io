@@ -1,0 +1,47 @@
+list: y_g_ruins
+# Name an ancient city, ruin or place that archaeologists have dug up
+
+[said]
+Pompeii
+Machu Picchu
+Stonehenge
+--- 3
+Pyramids
+Rome
+Athens
+Troy
+Petra
+Colosseum
+Babylon
+--- 10
+Chichen Itza
+Sparta
+Acropolis
+Parthenon
+Easter Island
+Angkor Wat
+Jamestown
+Carthage
+Tenochtitlan
+Alexandria
+Teotihuacan
+Thebes
+Memphis
+Mesa Verde
+Tikal
+Constantinople
+Valley of the Kings
+Terracotta Army
+Knossos
+Delphi
+--- 30
+
+[gem]
+Gobekli Tepe
+Mohenjo-daro
+Catalhoyuk
+Persepolis
+Cahokia
+Skara Brae
+Herculaneum
+Great Zimbabwe

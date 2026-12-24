@@ -1,0 +1,54 @@
+list: y_lifen_tradwear
+# Name something people wear as traditional clothing somewhere in the world (like a kimono)
+
+[said]
+Kimono
+Sari
+Kilt
+--- 3
+Poncho
+Sombrero
+Hijab
+Turban
+Lederhosen
+Hanbok
+Toga
+--- 10
+Beret
+Dress
+Dashiki
+Moccasins
+Headdress
+Tunic
+Robe
+Burqa
+Clogs
+Lehenga
+Cowboy hat
+Sarong
+Hula skirt
+Kurta
+Cheongsam
+Dirndl
+Fez
+Headscarf
+Yukata
+Sandals
+--- 30
+
+[lure]
+Conical hat
+Mariachi suit
+Bindi
+Mukluks
+Lei
+
+[gem]
+Ao dai
+Serape
+Ushanka
+Kente cloth
+Huipil
+Geta
+Parka
+Keffiyeh

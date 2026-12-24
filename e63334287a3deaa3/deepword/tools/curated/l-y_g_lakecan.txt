@@ -1,0 +1,35 @@
+list: y_g_lakecan
+# Name a lake in Canada
+
+[said]
+Lake Ontario
+Lake Superior
+Lake Erie
+--- 3
+Lake Huron
+Lake Louise
+Lake Winnipeg
+Great Bear Lake
+Great Slave Lake
+Moraine Lake
+Lake Athabasca
+--- 10
+Lake Champlain
+Lake Simcoe
+Okanagan Lake
+Lake of the Woods
+Maligne Lake
+Emerald Lake
+Lake Nipissing
+Lake Manitoba
+Reindeer Lake
+Peyto Lake
+Lake Nipigon
+Lake St. Clair
+
+[gem]
+Lake Memphremagog
+Spotted Lake
+Lake Minnewanka
+Garibaldi Lake
+Lake Melville

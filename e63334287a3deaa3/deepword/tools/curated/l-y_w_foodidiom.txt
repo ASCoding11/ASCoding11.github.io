@@ -1,0 +1,47 @@
+list: y_w_foodidiom
+# Name a phrase or idiom with a food in it (like "piece of cake")
+
+[said]
+Piece of cake
+Couch potato
+Spill the beans
+--- 3
+Apple of my eye
+Easy as pie
+Cool as a cucumber
+Bring home the bacon
+An apple a day keeps the doctor away
+Icing on the cake
+Big cheese
+--- 10
+Don't cry over spilled milk
+In a pickle
+One smart cookie
+Bad apple
+Walking on eggshells
+Butter someone up
+Hot potato
+Go bananas
+Full of beans
+When life gives you lemons
+That's the way the cookie crumbles
+Not my cup of tea
+Selling like hotcakes
+Two peas in a pod
+Have your cake and eat it too
+Top banana
+Apples and oranges
+Put all your eggs in one basket
+Cherry on top
+Best thing since sliced bread
+--- 30
+
+[gem]
+Take it with a grain of salt
+Bread and butter
+Upset the apple cart
+Small potatoes
+Humble pie
+Use your noodle
+Salt of the earth
+Low-hanging fruit

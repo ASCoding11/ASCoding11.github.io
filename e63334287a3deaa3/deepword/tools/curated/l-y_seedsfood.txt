@@ -1,0 +1,46 @@
+list: y_seedsfood
+# Name something you eat that has seeds, pips or a pit
+
+[said]
+watermelon
+apples
+oranges
+--- 3
+strawberries
+grapes
+cherries
+peaches
+lemon
+pumpkin
+kiwi
+--- 10
+tomatoes
+avocado
+cucumber
+mango
+plums
+pears
+bananas
+peppers
+raspberries
+pomegranate
+olives
+blackberries
+bagels
+dragon fruit
+limes
+blueberries
+cantaloupe
+pickles
+papaya
+squash
+--- 30
+
+[gem]
+passion fruit
+figs
+persimmon
+eggplant
+okra
+loquat
+quince

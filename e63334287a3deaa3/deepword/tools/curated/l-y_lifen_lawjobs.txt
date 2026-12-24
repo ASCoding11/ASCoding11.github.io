@@ -1,0 +1,53 @@
+list: y_lifen_lawjobs
+# Name a job in a courtroom or with the law (like lawyer)
+
+[said]
+Lawyer
+Judge
+Jury
+--- 3
+Police officer
+Defense attorney
+Prosecutor
+Court reporter
+Bailiff
+Detective
+Sheriff
+--- 10
+Stenographer
+Witness
+Security guard
+Paralegal
+District attorney
+Secretary
+Clerk
+Sketch artist
+Criminal lawyer
+Divorce lawyer
+Probation officer
+Supreme Court justice
+Private investigator
+Legal assistant
+Police chief
+Correctional officer
+FBI agent
+Notary
+Marshal
+Officer
+--- 30
+
+[lure]
+Criminologist
+Bail bondsman
+Law professor
+Parole officer
+
+[gem]
+Magistrate
+Forensic scientist
+Barrister
+Arbitrator
+Jury consultant
+Process server
+Attorney general
+Court interpreter

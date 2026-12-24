@@ -1,0 +1,41 @@
+list: y_sc_lasers
+# Name something that uses a laser
+
+[said]
+laser pointer
+laser tag
+printer
+--- 3
+scanner
+DVD player
+light show
+eye surgery
+lightsaber
+surgery
+security system
+--- 10
+robot
+spaceship
+laser cutter
+computer mouse
+concert
+self-checkout
+Xbox
+thermometer
+police speed gun
+dentist
+level
+tape measure
+Buzz Lightyear
+Iron Man
+Star Wars blaster
+
+[gem]
+Moon distance measuring
+LIDAR
+Death Star
+fiber optic internet
+3D printer
+LIGO
+Mars rover
+James Bond's villain Goldfinger

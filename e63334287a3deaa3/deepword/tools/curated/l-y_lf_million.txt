@@ -1,0 +1,57 @@
+list: y_lf_million
+# Name something you'd do if you won a million dollars
+
+[said]
+Buy a house
+Buy a car
+Travel
+--- 3
+Save it
+Pay off debt
+Invest
+Donate to charity
+Quit my job
+Go on vacation
+Go shopping
+--- 10
+Buy a boat
+Give it to family
+Retire
+College
+Buy clothes
+Scream
+Party
+Put it in the bank
+Help the homeless
+Buy a mansion
+Buy my mom a house
+Buy a phone
+Share it
+Buy a dog
+Buy a Lamborghini
+Spend it
+Buy shoes
+Go to Disney World
+Buy a pool
+Cry
+--- 30
+
+[lure]
+Start a business
+Buy a horse
+Buy a farm
+Buy a jet
+Get a tattoo
+Build a school
+Tell nobody
+Pay off my mortgage
+
+[gem]
+Buy an island
+Fly to space
+Pay taxes
+Faint
+Swim in a pile of money
+Open an animal shelter
+Hire a butler
+Buy everyone in line lunch

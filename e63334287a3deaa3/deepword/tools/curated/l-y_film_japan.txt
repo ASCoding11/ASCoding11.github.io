@@ -1,0 +1,43 @@
+list: y_film_japan
+# Name a Japanese movie or anime film
+
+[said]
+Spirited Away
+My Neighbor Totoro
+Godzilla
+--- 3
+Howl's Moving Castle
+Pokémon: The First Movie
+Ponyo
+Kiki's Delivery Service
+Your Name
+Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train
+Princess Mononoke
+--- 10
+Demon Slayer: Infinity Castle
+Godzilla Minus One
+Akira
+One Piece Film: Red
+The Boy and the Heron
+Dragon Ball Super: Broly
+Suzume
+A Silent Voice
+Castle in the Sky
+Seven Samurai
+Jujutsu Kaisen 0
+Weathering with You
+My Hero Academia: Two Heroes
+Dragon Ball Super: Super Hero
+The Wind Rises
+Arrietty
+Grave of the Fireflies
+Mothra
+Pokémon: Lucario and the Mystery of Mew
+
+[gem]
+Porco Rosso
+The Tale of the Princess Kaguya
+Whisper of the Heart
+Tokyo Story
+Summer Wars
+Shin Godzilla

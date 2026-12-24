@@ -1,0 +1,45 @@
+list: y_n_david
+# Name a famous person called David, Dave or Davy
+
+[said]
+David Beckham
+David Bowie
+David Attenborough
+--- 3
+David Schwimmer
+David Tennant
+David Copperfield
+David Letterman
+David Guetta
+David Ortiz
+David Blaine
+--- 10
+David Hasselhoff
+David Harbour
+Dave Grohl
+Dave Chappelle
+David Robinson
+King David
+David Spade
+David Cameron
+Davy Crockett
+David Lynch
+David Fincher
+David Walliams
+Dave Bautista
+David Duchovny
+David Archuleta
+Dave Matthews
+David Lee Roth
+David Livingstone
+David Silva
+David Alaba
+--- 30
+
+[gem]
+David Hockney
+Jacques-Louis David
+David Farragut
+Davy Jones
+David Hume
+David Ben-Gurion

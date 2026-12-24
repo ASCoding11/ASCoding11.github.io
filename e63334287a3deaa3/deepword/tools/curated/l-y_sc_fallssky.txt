@@ -1,0 +1,47 @@
+list: y_sc_fallssky
+# Name something that falls from the sky
+
+[said]
+rain
+snow
+hail
+--- 3
+leaves
+meteor
+airplane
+birds
+sleet
+lightning
+skydiver
+--- 10
+star
+ice
+balloon
+parachute
+asteroid
+feather
+water
+satellite
+snowflake
+dust
+ash
+Santa
+drone
+acorns
+ball
+kite
+fireworks
+sun
+apple
+ufo
+--- 30
+
+[gem]
+Skylab
+Chicken Little's acorn
+frogs
+Icarus
+anvil
+Dorothy's house
+Mary Poppins
+confetti

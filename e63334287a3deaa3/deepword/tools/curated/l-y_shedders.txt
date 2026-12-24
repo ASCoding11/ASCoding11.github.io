@@ -1,0 +1,47 @@
+list: y_shedders
+# Name an animal that sheds its skin, its shell or its antlers
+
+[said]
+Snake
+Lizard
+Crab
+--- 3
+Deer
+Gecko
+Spider
+Moose
+Elk
+Lobster
+Cicada
+--- 10
+Frog
+Python
+Reindeer
+Iguana
+Cricket
+Bearded dragon
+Rattlesnake
+Scorpion
+Grasshopper
+Ball python
+Turtle
+Human
+Boa
+Caterpillar
+Cobra
+Shrimp
+Chameleon
+Cockroach
+Salamander
+Praying mantis
+--- 30
+
+[gem]
+Elephant seal
+Muntjac
+Horseshoe crab
+Pronghorn
+Axolotl
+Stick insect
+Whale
+Skink

@@ -1,0 +1,45 @@
+list: y_spooky
+# Name a spooky animal
+
+[said]
+Bat
+Black cat
+Spider
+--- 3
+Owl
+Rat
+Crow
+Snake
+Raven
+Wolf
+Cat
+--- 10
+Tarantula
+Frog
+Vampire bat
+Mouse
+Vulture
+Black widow
+Scorpion
+Lizard
+Coyote
+Shark
+Fox
+Hyena
+Centipede
+Cockroach
+Worm
+Moth
+Cobra
+Raccoon
+Crocodile
+
+[gem]
+Aye-aye
+Death's-head hawkmoth
+Vampire squid
+Goblin shark
+Anglerfish
+Ghost crab
+Ghost bat
+Barn owl

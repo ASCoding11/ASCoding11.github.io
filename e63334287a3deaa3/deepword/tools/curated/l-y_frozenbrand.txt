@@ -1,0 +1,47 @@
+list: y_frozenbrand
+# Name a brand of frozen, canned or boxed food
+
+[said]
+totino's
+digiorno
+eggo
+--- 3
+hot pockets
+kraft
+campbell's
+stouffer's
+chef boyardee
+birds eye
+tyson
+--- 10
+banquet
+ore-ida
+lean cuisine
+marie callender's
+hungry-man
+red baron
+velveeta
+tombstone
+bagel bites
+annie's
+hamburger helper
+progresso
+green giant
+spaghettios
+maruchan
+uncrustables
+healthy choice
+kid cuisine
+del monte
+bush's
+--- 30
+
+[gem]
+amy's
+hormel
+dinty moore
+zatarain's
+freschetta
+screamin' sicilian
+goya
+libby's

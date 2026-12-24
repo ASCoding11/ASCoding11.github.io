@@ -1,0 +1,53 @@
+list: y_lf_museum
+# Name something you'd see in a museum
+
+[said]
+Paintings
+Dinosaur bones
+Art
+--- 3
+Statues
+Sculptures
+Fossils
+People
+Mummies
+Artifacts
+Security guards
+--- 10
+Tour guide
+Bones
+Swords
+Rocks
+Mona Lisa
+Pottery
+Old clothes
+Coins
+Pictures
+Maps
+Armor
+Gift shop
+Books
+Planes
+Cars
+Wax figures
+Jewelry
+Animals
+Exhibits
+Glass cases
+--- 30
+
+[lure]
+Meteorite
+Hieroglyphics
+Benches
+Totem pole
+Space suit
+T. rex
+
+[gem]
+Rosetta Stone
+Sarcophagus
+Velvet rope
+Diorama
+Planetarium
+Suit of armor

@@ -1,0 +1,41 @@
+list: y_c_duo
+# Name a famous duo or a group of friends, real or made-up
+
+[said]
+Batman and Robin
+SpongeBob and Patrick
+Tom and Jerry
+--- 3
+Mario and Luigi
+Bert and Ernie
+Woody and Buzz
+Phineas and Ferb
+Timon and Pumbaa
+Harry, Ron and Hermione
+Lilo and Stitch
+--- 10
+Shrek and Donkey
+Mickey and Minnie
+Chip and Dale
+Han Solo and Chewbacca
+Scooby and Shaggy
+Sherlock Holmes and Watson
+The Three Musketeers
+Calvin and Hobbes
+Frog and Toad
+Romeo and Juliet
+Friends
+Key and Peele
+Pooh and Piglet
+Mike and Sulley
+Elsa and Anna
+Hansel and Gretel
+Jack and Jill
+
+[gem]
+Penn and Teller
+Abbott and Costello
+Wallace and Gromit
+The Three Stooges
+Lewis and Clark
+Statler and Waldorf

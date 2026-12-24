@@ -1,0 +1,45 @@
+prompt: 2217 | Name a science word that starts with H
+
+[said]
+hypothesis
+heart
+hydrogen
+--- 3
+helium
+heat
+habitat
+herbivore
+human
+hurricane
+humidity
+--- 10
+hormone
+host
+heredity
+humid
+hail
+Hubble telescope
+hibernation
+homeostasis
+heterotroph
+horsepower
+hemoglobin
+hydrate
+hydroelectric
+half-life
+hypothermia
+hip
+hand
+hybrid
+high pressure
+heart attack
+--- 30
+
+[gem]
+hydroponics
+humerus
+heliocentric
+hemisphere
+herpetology
+hydrophobic
+Higgs boson

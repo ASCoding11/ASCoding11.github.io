@@ -1,0 +1,57 @@
+prompt: 2389 | Name a science or school subject that ends in -ICS
+
+[said]
+physics
+mathematics
+genetics
+--- 3
+economics
+electronics
+robotics
+statistics
+politics
+gymnastics
+athletics
+--- 10
+linguistics
+mechanics
+astrophysics
+phonics
+ethics
+optics
+ceramics
+dynamics
+graphics
+acoustics
+aerobics
+aeronautics
+thermodynamics
+civics
+home economics
+pediatrics
+quantum mechanics
+electromagnetics
+kinetics
+biophysics
+--- 30
+
+[gem]
+hydroponics
+obstetrics
+genomics
+orthodontics
+ballistics
+semantics
+cryogenics
+
+[add]
+gymnastics
+athletics
+phonics
+ethics
+ceramics
+graphics
+aerobics
+civics
+home economics
+kinetics

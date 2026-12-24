@@ -1,0 +1,45 @@
+list: y_sp_yankees
+# Name a player who has played for the New York Yankees
+
+[said]
+Babe Ruth
+Derek Jeter
+Aaron Judge
+--- 3
+Mickey Mantle
+Lou Gehrig
+Alex Rodriguez
+Joe DiMaggio
+Yogi Berra
+Giancarlo Stanton
+Juan Soto
+--- 10
+Mariano Rivera
+Gerrit Cole
+Anthony Volpe
+Jazz Chisholm Jr
+Reggie Jackson
+CC Sabathia
+Don Mattingly
+Jorge Posada
+Bernie Williams
+Andy Pettitte
+Roger Maris
+Anthony Rizzo
+DJ LeMahieu
+Gleyber Torres
+Paul O'Neill
+Robinson Cano
+Max Fried
+Whitey Ford
+Cody Bellinger
+Mark Teixeira
+--- 30
+
+[gem]
+Thurman Munson
+Phil Rizzuto
+Hideki Matsui
+Catfish Hunter
+Bucky Dent
+Goose Gossage

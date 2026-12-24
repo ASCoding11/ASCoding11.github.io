@@ -1,0 +1,47 @@
+list: y_washfood
+# Name a food you should wash or rinse before you eat it
+
+[said]
+apples
+strawberries
+grapes
+--- 3
+lettuce
+vegetables
+fruit
+blueberries
+carrots
+potatoes
+tomatoes
+--- 10
+spinach
+broccoli
+celery
+cucumbers
+peaches
+raspberries
+rice
+pears
+oranges
+blackberries
+cherries
+bell peppers
+kale
+watermelon
+cauliflower
+plums
+lemons
+mushrooms
+green beans
+zucchini
+--- 30
+
+[gem]
+quinoa
+leeks
+cilantro
+canned beans
+lentils
+radishes
+beets
+artichokes

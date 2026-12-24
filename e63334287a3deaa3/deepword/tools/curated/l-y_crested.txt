@@ -1,0 +1,38 @@
+list: y_crested
+# Name a bird with a crest or fancy feathers on its head
+
+[said]
+Peacock
+Cockatoo
+Cardinal
+--- 3
+Blue jay
+Cockatiel
+Woodpecker
+Crowned crane
+Rockhopper penguin
+Quail
+Macaroni penguin
+--- 10
+Titmouse
+Rooster
+Hoopoe
+Turkey
+Kingfisher
+Cassowary
+Tufted puffin
+Great horned owl
+Secretary bird
+Victoria crowned pigeon
+Cedar waxwing
+Tufted duck
+Roadrunner
+
+[gem]
+Royal flycatcher
+Umbrellabird
+Crested caracara
+Polish chicken
+Himalayan monal
+Kagu
+Crested pigeon

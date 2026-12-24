@@ -1,0 +1,43 @@
+list: y_sc_limbs
+# Name a bone or muscle in your arm, hand, leg or foot
+
+[said]
+bicep
+tricep
+femur
+--- 3
+calf muscle
+hamstring
+quad
+tibia
+kneecap
+fibula
+humerus
+--- 10
+radius
+ulna
+ankle
+wrist
+forearm
+elbow
+phalanges
+toe bones
+heel bone
+knuckles
+shin
+thigh
+metatarsals
+metacarpals
+carpals
+tarsals
+deltoid
+
+[gem]
+sartorius
+brachioradialis
+soleus
+scaphoid
+calcaneus
+gastrocnemius
+pisiform
+gracilis

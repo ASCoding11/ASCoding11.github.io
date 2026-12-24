@@ -1,0 +1,44 @@
+list: y_sp_ath_china
+# Name an athlete from China, Hong Kong or Taiwan
+
+[said]
+Yao Ming
+Li Na
+Eileen Gu
+--- 3
+Zheng Qinwen
+Ma Long
+Liu Xiang
+Lin Dan
+Fan Zhendong
+Quan Hongchan
+Zhang Weili
+--- 10
+Wang Chuqin
+Pan Zhanle
+Sun Yingsha
+Ding Liren
+Guo Jingjing
+Zhou Guanyu
+Hsieh Su-wei
+Zhang Yufei
+Wu Lei
+Ding Junhui
+Li Ning
+Yang Hansen
+Su Bingtian
+Sun Wen
+Zhu Ting
+Li Haotong
+Tai Tzu-ying
+Hou Yifan
+
+[gem]
+Yi Jianlian
+Zheng Haohao
+Lang Ping
+Deng Yaping
+Fu Mingxia
+Zhang Shan
+Su Yiming
+Wu Minxia

@@ -1,0 +1,45 @@
+list: y_c_teacher
+# Name a teacher, principal, coach or professor from a story, movie, show or game
+
+[said]
+Albus Dumbledore
+Severus Snape
+Minerva McGonagall
+--- 3
+Miss Honey
+Miss Frizzle
+Miss Trunchbull
+Mrs. Puff
+Mr. Feeny
+Professor X
+Principal Skinner
+--- 10
+Hagrid
+Mr. Miyagi
+Professor Oak
+Yoda
+Mr. Ratburn
+Janine Teagues
+Ted Lasso
+Dewey Finn
+Professor Lupin
+Mrs. Krabappel
+Master Splinter
+Mr. Belding
+Principal Rooney
+Master Shifu
+Kakashi Hatake
+Will Schuester
+Dolores Umbridge
+Mr. Crocker
+Coach Carter
+Ava Coleman
+--- 30
+
+[gem]
+Miss Nelson
+Ichabod Crane
+Mr. Holland
+Charlie Brown's teacher
+Miss Viola Swamp
+The Nutty Professor

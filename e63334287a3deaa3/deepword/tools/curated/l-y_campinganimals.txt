@@ -1,0 +1,47 @@
+list: y_campinganimals
+# Name an animal you might see on a camping trip
+
+[said]
+Bear
+Deer
+Squirrel
+--- 3
+Raccoon
+Mosquito
+Bird
+Snake
+Rabbit
+Fox
+Wolf
+--- 10
+Owl
+Skunk
+Chipmunk
+Coyote
+Moose
+Frog
+Ant
+Fish
+Spider
+Tick
+Duck
+Mountain lion
+Mouse
+Bee
+Eagle
+Elk
+Beaver
+Turtle
+Hawk
+Dog
+--- 30
+
+[gem]
+Loon
+Firefly
+Bobcat
+Whip-poor-will
+Porcupine
+Marmot
+Jay
+Wild turkey

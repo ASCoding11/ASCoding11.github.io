@@ -1,0 +1,45 @@
+list: y_g_verbs
+# Name something you can do in a video game
+
+[said]
+jump
+run
+build
+--- 3
+fight
+race
+collect coins
+explore
+win
+level up
+craft
+--- 10
+swim
+fly
+mine
+dodge
+hide
+respawn
+talk to people
+farm
+trade
+fish
+lose
+swing
+climb
+crouch
+dance
+customize your character
+save
+unlock things
+beat a boss
+play with friends
+--- 30
+
+[gem]
+glitch
+grind
+double jump
+speedrun
+camp
+button-mash

@@ -1,0 +1,47 @@
+list: y_sc_techtrouble
+# Name something that can go wrong with a phone, a computer or the internet
+
+[said]
+virus
+cracked screen
+dead battery
+--- 3
+no Wi-Fi
+freezes
+lag
+hacked
+won't turn on
+crash
+glitch
+--- 10
+water damage
+won't charge
+overheating
+forgot password
+no service
+black screen
+lost phone
+out of storage
+blue screen
+broken keys
+stolen
+pop-ups
+no sound
+power outage
+broken button
+buffering
+malware
+update
+camera breaks
+broken charging port
+--- 30
+
+[gem]
+404 error
+spilled soda on the keyboard
+autocorrect fail
+no more data
+Safari can't find the server
+printer jam
+pinwheel of death
+loud fan

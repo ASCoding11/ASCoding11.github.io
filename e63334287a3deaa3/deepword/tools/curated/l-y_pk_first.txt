@@ -1,0 +1,45 @@
+list: y_pk_first
+# Name one of the first 151 Pokémon
+
+[said]
+Pikachu
+Charizard
+Bulbasaur
+--- 3
+Squirtle
+Charmander
+Mewtwo
+Mew
+Eevee
+Snorlax
+Gengar
+--- 10
+Jigglypuff
+Blastoise
+Gyarados
+Magikarp
+Dragonite
+Venusaur
+Raichu
+Psyduck
+Ditto
+Meowth
+Lapras
+Onix
+Vaporeon
+Jolteon
+Flareon
+Charmeleon
+Articuno
+Zapdos
+Moltres
+Machamp
+--- 30
+
+[gem]
+Farfetch'd
+Porygon
+Mr. Mime
+Tangela
+Omanyte
+Lickitung

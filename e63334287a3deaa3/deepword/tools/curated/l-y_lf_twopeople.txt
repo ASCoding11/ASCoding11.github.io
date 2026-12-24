@@ -1,0 +1,57 @@
+list: y_lf_twopeople
+# Name something you need at least two people to do
+
+[said]
+Seesaw
+Tennis
+Play catch
+--- 3
+Tag
+Hug
+Kiss
+Talk
+Chess
+Hide and seek
+Marriage
+--- 10
+Tug of war
+Fight
+Dance
+Checkers
+Basketball
+Board games
+Soccer
+High five
+Ping pong
+Baseball
+Football
+Handshake
+Argue
+Play cards
+Date
+Jump rope
+Volleyball
+Three-legged race
+Wrestle
+Move a couch
+--- 30
+
+[lure]
+Rock paper scissors
+Duet
+Badminton
+Boxing
+Patty cake
+Hockey
+Marco Polo
+Piggyback ride
+
+[gem]
+Arm wrestle
+Tandem bike
+Leapfrog
+Knock knock joke
+Staring contest
+Trust fall
+Wheelbarrow race
+Thumb war

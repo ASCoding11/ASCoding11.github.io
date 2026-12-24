@@ -1,0 +1,34 @@
+list: y_film_chan
+# Name a movie with Jackie Chan in it
+
+[said]
+Rush Hour
+The Karate Kid
+Kung Fu Panda
+--- 3
+Rush Hour 2
+The Spy Next Door
+Karate Kid: Legends
+Kung Fu Panda 2
+Shanghai Noon
+Rush Hour 3
+Around the World in 80 Days
+--- 10
+The Lego Ninjago Movie
+The Forbidden Kingdom
+Shanghai Knights
+The Tuxedo
+Drunken Master
+Kung Fu Panda 3
+Rumble in the Bronx
+Police Story
+The Medallion
+Kung Fu Yoga
+
+[gem]
+Who Am I?
+Armour of God
+Project A
+Wheels on Meals
+Snake in the Eagle's Shadow
+The Nut Job 2: Nutty by Nature

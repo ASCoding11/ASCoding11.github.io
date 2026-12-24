@@ -1,0 +1,38 @@
+list: y_jewish
+# Name a Jewish or Israeli food
+
+[said]
+matzo ball soup
+challah
+bagels
+--- 3
+latkes
+matzo
+brisket
+lox
+hummus
+falafel
+gefilte fish
+--- 10
+kosher pickles
+babka
+hamantaschen
+rugelach
+kugel
+jelly donuts
+pastrami
+shakshuka
+corned beef
+pita
+blintzes
+applesauce
+hot dog
+black and white cookie
+knish
+
+[gem]
+cholent
+charoset
+bialy
+sabich
+kreplach

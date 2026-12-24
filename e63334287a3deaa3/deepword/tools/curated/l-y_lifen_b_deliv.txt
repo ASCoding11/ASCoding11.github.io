@@ -1,0 +1,56 @@
+list: y_lifen_b_deliv
+# Name a company that delivers things or gives people rides (like FedEx)
+
+[said]
+Amazon
+FedEx
+UPS
+--- 3
+USPS
+DoorDash
+Uber
+Uber Eats
+Lyft
+Grubhub
+DHL
+--- 10
+Instacart
+Domino's
+Walmart
+Pizza Hut
+Postmates
+Greyhound
+Amtrak
+Papa Johns
+Shipt
+Target
+Prime
+U-Haul
+Delta
+Southwest
+Waymo
+Gopuff
+Enterprise
+Hertz
+Lime
+Bird
+--- 30
+
+[lure]
+Chewy
+Budget
+Yellow Cab
+Blue Apron
+Spirit
+Planet Express
+Kiki's Delivery Service
+
+[gem]
+Seamless
+Turo
+Pony Express
+OnTrac
+Penske
+Megabus
+Coach USA
+Schwan's

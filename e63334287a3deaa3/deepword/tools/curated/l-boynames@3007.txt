@@ -1,0 +1,40 @@
+prompt: 3007 | Name a boy's name that starts with A
+
+[said]
+Aiden
+Andrew
+Alex
+--- 3
+Adam
+Aaron
+Anthony
+Austin
+Asher
+Arthur
+Adrian
+--- 10
+Angel
+Alan
+Avery
+Arnold
+Axel
+Andre
+Albert
+Ali
+Antonio
+Abraham
+Ace
+August
+Ashton
+Alejandro
+Alfred
+Archer
+Arjun
+
+[gem]
+Ambrose
+Ansel
+Alaric
+
+[drop]
+Adolf

@@ -1,0 +1,44 @@
+list: y_famousbears
+# Name a famous bear, real or made up
+
+[said]
+Winnie the Pooh
+Yogi Bear
+Smokey Bear
+--- 3
+Paddington
+Baloo
+Po
+Fozzie Bear
+Freddy Fazbear
+Berenstain Bears
+Boo-Boo
+--- 10
+Corduroy
+Three Bears
+Care Bears
+Little Bear
+Ted
+Banjo
+Lotso
+Masha and the Bear
+Charmin bears
+Chicago Bear
+Ursa Major
+Gummy bear
+Baby Bear
+Kenai
+Ice Bear
+Coca-Cola polar bear
+Build-A-Bear
+Bear in the Big Blue House
+
+[gem]
+Rupert Bear
+Wojtek
+Iorek Byrnison
+Little John
+Kumamon
+Rilakkuma
+Bart the Bear
+Humphrey

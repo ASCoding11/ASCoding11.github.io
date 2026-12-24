@@ -1,0 +1,45 @@
+list: y_sp_ath_korea
+# Name an athlete from South Korea
+
+[said]
+Son Heung-min
+Yuna Kim
+Park Ji-sung
+--- 3
+Faker
+Kim Min-jae
+Hyun-jin Ryu
+Lee Kang-in
+Ha-Seong Kim
+Shin-Soo Choo
+An Se-young
+--- 10
+Chan Ho Park
+Tom Kim
+Jung Hoo Lee
+Hwang Hee-chan
+Kim Ye-ji
+Kim Yeon-koung
+Kim Woo-jin
+Chung Hyeon
+Lim Si-hyeon
+Sungjae Im
+Inbee Park
+An San
+Hwang Sun-woo
+Ko Jin-young
+Se Ri Pak
+Shin Yu-bin
+Hyeseong Kim
+Ji-Man Choi
+Park Tae-hwan
+
+[gem]
+Cha Bum-kun
+Lee Seung-yuop
+Hwang Young-cho
+Ki Bo-bae
+Yang Hak-seon
+Jin Jong-oh
+Kim Je-deok
+Byung-hyun Kim

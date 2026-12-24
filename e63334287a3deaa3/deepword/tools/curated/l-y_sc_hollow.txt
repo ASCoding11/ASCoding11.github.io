@@ -1,0 +1,43 @@
+list: y_sc_hollow
+# Name something that is hollow
+
+[said]
+straw
+tree
+pipe
+--- 3
+chocolate bunny
+box
+ball
+balloon
+drum
+egg
+bone
+--- 10
+cave
+pumpkin
+tunnel
+bamboo
+bottle
+can
+cup
+guitar
+bubble
+flute
+head
+ping pong ball
+cardboard box
+shell
+macaroni
+coconut
+water bottle
+igloo
+
+[gem]
+Trojan horse
+cream puff shell
+Statue of Liberty
+gourd
+pinata
+Russian nesting doll
+didgeridoo

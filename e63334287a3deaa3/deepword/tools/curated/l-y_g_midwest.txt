@@ -1,0 +1,41 @@
+list: y_g_midwest
+# Name a city or town in the Midwest (from Ohio across to Kansas and the Dakotas)
+
+[said]
+Chicago
+Detroit
+Cleveland
+--- 3
+Indianapolis
+Milwaukee
+St. Louis
+Minneapolis
+Columbus
+Cincinnati
+Kansas City
+--- 10
+Omaha
+Des Moines
+Green Bay
+Madison
+Fargo
+Ann Arbor
+Sioux Falls
+Grand Rapids
+Toledo
+Lincoln
+Wichita
+St. Paul
+Iowa City
+Akron
+Topeka
+Bismarck
+Rapid City
+Cedar Rapids
+
+[gem]
+What Cheer
+Deadwood
+Ottumwa
+Wall
+Devils Lake

@@ -1,0 +1,34 @@
+prompt: 2680 | Name a sport that starts with C
+
+[said]
+cricket
+curling
+cheerleading
+--- 3
+cycling
+climbing
+cross country
+croquet
+cornhole
+canoeing
+chess
+--- 10
+car racing
+cross country skiing
+crossfit
+cliff diving
+caving
+capoeira
+canoe polo
+capture the flag
+cliff jumping
+canadian football
+competitive eating
+camel racing
+canyoning
+
+[gem]
+camogie
+crokinole
+carrom
+coasteering

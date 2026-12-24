@@ -1,0 +1,38 @@
+list: y_portugal
+# Name a food from Portugal
+
+[said]
+egg tarts
+cod
+sardines
+--- 3
+piri piri chicken
+bread
+sausage
+chourico
+rice
+seafood
+soup
+--- 10
+octopus
+sweet bread
+olives
+olive oil
+fish
+malasadas
+shrimp
+clams
+francesinha
+rice pudding
+cheese
+custard
+steak sandwich
+potatoes
+pork sandwich
+
+[gem]
+ovos moles
+cataplana
+pasteis de belem
+serra da estrela cheese
+bolo de caco

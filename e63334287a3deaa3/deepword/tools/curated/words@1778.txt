@@ -1,0 +1,7 @@
+prompt: 1778 | Name a word that ends in -ette (like CASSETTE)
+
+[gem]
+statuette
+novelette
+vignette
+pipette

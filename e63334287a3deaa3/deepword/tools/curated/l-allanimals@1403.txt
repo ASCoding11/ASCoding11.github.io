@@ -1,0 +1,39 @@
+prompt: 1403 | Name an animal whose name ends in W or X
+
+[said]
+Fox
+Cow
+Crow
+--- 3
+Ox
+Lynx
+Sparrow
+Shrew
+Arctic fox
+Red fox
+Swallow
+--- 10
+Musk ox
+Minnow
+Fennec fox
+Ibex
+Barn swallow
+Highland cow
+Macaw
+Scarlet macaw
+Gray fox
+Oryx
+House sparrow
+Tree shrew
+Flying fox
+Sea cow
+
+[gem]
+Archaeopteryx
+Tree swallow
+Etruscan shrew
+Hyrax
+Blue-and-gold macaw
+Kit fox
+Cornish Rex
+Bat-eared fox

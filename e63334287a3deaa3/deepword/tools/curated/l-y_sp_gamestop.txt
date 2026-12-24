@@ -1,0 +1,47 @@
+list: y_sp_gamestop
+# Name a reason a game or match might be stopped, delayed or called off
+
+[said]
+rain
+lightning
+injury
+--- 3
+storm
+fight
+snow
+halftime
+time out
+foul
+tornado
+--- 10
+power outage
+referee whistle
+penalty
+fans on the field
+ball goes out
+too hot
+replay
+blood
+no referee
+animal on the field
+not enough players
+ball pops
+hurricane
+end of the game
+earthquake
+commercial
+fire
+goal
+covid
+sickness
+--- 30
+
+[gem]
+bees
+fog
+mercy rule
+squirrel
+smoke
+broken backboard
+it gets dark
+sprinklers come on

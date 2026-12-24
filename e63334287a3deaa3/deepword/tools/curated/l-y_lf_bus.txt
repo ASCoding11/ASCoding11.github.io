@@ -1,0 +1,53 @@
+list: y_lf_bus
+# Name something you'd see on a bus
+
+[said]
+People
+Seats
+Driver
+--- 3
+Windows
+Kids
+Backpacks
+Steering wheel
+Trash
+Poles
+Doors
+--- 10
+Gum
+Phones
+Homeless person
+Signs
+Seat belts
+Lights
+Button
+Radio
+Mirror
+Camera
+Emergency exit
+Wheels
+Stairs
+Books
+Money
+Map
+Ads
+Trash can
+Luggage
+Friends
+--- 30
+
+[lure]
+First aid kit
+Tickets
+Newspaper
+Tourists
+Horn
+Dog
+
+[gem]
+Fare box
+Pull cord
+Wheelchair ramp
+Emergency hammer
+Roof hatch
+Graffiti
