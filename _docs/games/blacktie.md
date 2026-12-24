@@ -33,7 +33,7 @@ reason to think about you. `m.own` (way, times caught and lost, book, who is dow
 In its last stand, while Nora opens the lock, a man with a lamp comes twice to signal to Halcyon's boat (`LAMPS`,
 `lampMan()`): stop him in time (`SIGNAL`: 8 s on Normal) and nothing comes of it; let him finish and three men land, two
 who shoot at you (one on Easy, one more after a second signal) and one for Nora, and whoever takes her must be stopped within 18 s
-instead of 48 (`SHORT`). Never an instant defeat: whoever stays beside her all the time can still win. A man who has
+instead of 48 (`SHORT`), with no second chance. Never an instant defeat: whoever stays beside her all the time can still win. A man who has
 given up on her does not call her out again for 20 s, so the lock can't be held up for ever.
 
 **Built** on three.js r187 from `/lib/three/r187/` (the r128 layer; colours are authored in sRGB and run through
@@ -578,7 +578,8 @@ for each job's medal). It is only read from the save, nothing new is kept.
 to do it (an extra goal, or silver or better in a job), the same for everybody that day by the player's own clock.
 Nothing is fetched and nothing is chance: the ten places take turns, each time round with another of their ways. It is
 done when a run of that mission begun that day is finished with the thing done in that same run, however long ago the
-goal itself was earned (`RP.Goals.did`; a checkpoint remembers it as `goals.did`). The card and the results show it with
+goal itself was earned (`RP.Goals.did`; a checkpoint remembers it as `goals.did`, and the day as `day`, so a run that goes
+past midnight still counts for the day it began on). The card and the results show it with
 the days in a row. It gives no look and does not count in the total. `tests/day-check.js`.
 
 The first minutes teach (`tests/first-check.js` plays them as somebody new). In Lemon Light the man at the service
