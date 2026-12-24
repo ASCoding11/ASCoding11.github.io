@@ -775,5 +775,11 @@
 {"area": "villages", "name": "The oxblood corner at Astor Place", "at": [958, 1.7, 2992, 45, 18]},
 {"area": "villages", "name": "Pointed windows and the thin white tower beside Grace Church", "at": [940, 1.7, 2708, 55, 24]},
 {"area": "villages", "name": "White iron arcades, Broadway and 11th Street", "at": [938, 1.7, 2712, 300, 20]},
+{"area": "eastside", "name": "The corner house at 14th Street and Second Avenue", "at": [1420, 1.8, 2466, 325, 16]},
+{"area": "eastside", "name": "Gramercy House's tiled door", "at": [1368, 1.8, 1843, 0, 8]},
+{"area": "eastside", "name": "The Bank for Savings on Park Avenue South", "at": [905, 1.8, 1828, 232, 14]},
+{"area": "eastside", "name": "300 Park Avenue South", "at": [912, 1.8, 1842, 300, 28]},
+{"area": "eastside", "name": "East Midtown Plaza's terraces on 23rd Street", "at": [1500, 1.8, 1757, 20, 14]},
+{"area": "eastside", "name": "19 Gramercy Park South", "at": [1040, 1.8, 1991, 122, 16]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

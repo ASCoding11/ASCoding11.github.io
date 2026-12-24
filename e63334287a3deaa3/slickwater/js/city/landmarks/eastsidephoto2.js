@@ -25,6 +25,8 @@
   }
   function walls(k, d, s, roof) { d.t.forEach(function (t) { k.prism(L.wound(t[2]), t[0], t[1], s, { top: roof || 'gravel' }); }); k.at(); E.solid(k, d.t, 185); }
 
+  O.photo = { at: at, rect: rect, half: half, hole: hole, walls: walls, tex: tex };   // (eastsidephoto3.js uses them too)
+
   // ------------------------------------------------------------------ the Epiphany library, 228 East 23rd Street: brownish limestone, four round arches, four tall windows under hoods, four square ones
   function library(k, d, near) {
     at(k, 'n', 1330.7, 1768); [-5.6, -1.87, 1.87, 5.6].forEach(function (x) { hole(k, near, x, 1.2, 2.3, 3.1, { round: 1, t: 'ehStoneT', g: 'vPane', bars: [3, 3] }); hole(k, near, x, 7.2, 2.1, 3.6, { t: 'ehStoneT', g: 'vPane', bars: [3, 2], hood: 1 }); hole(k, near, x, 12.7, 1.75, 2, { t: 'ehStoneT', g: 'vPane', bars: [2, 2] }); });
