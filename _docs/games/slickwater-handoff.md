@@ -11,9 +11,8 @@ page says only what is half done, what is left and how the pieces were put toget
   chelsea, streets, lowereast, downtown, landmarks, villages, light, life, action, rooms, parks, sound. Only the lead
   merges them. Each one's share is in `tools/letters.txt` (sent 24 December,
   16:40 UTC). Other `claude/gb-*` branches are from the first version: ignore them.
-- Pushed on part branches and **not merged into the lead branch yet** (seen 17:15 UTC, more may follow): cars, chelsea,
-  downtown, landmarks, lowereast, parks, people, rooms, screens, streets, yards.
-  `git rev-list --count claude/peaceful-cori-5rai6h..origin/claude/gb-<part>` counts them.
+- The part branches hold commits that are **not merged into the lead branch yet**. This lists them, with how many each has:
+  `for b in $(git branch -r | grep -oE 'origin/claude/gb-(action|cars|chelsea|downtown|eastside|landmarks|life|light|lowereast|mideast|parks|people|rooms|screens|shops|sound|story|streets|timessquare|villages|yards)$'); do echo "$(git rev-list --count origin/claude/peaceful-cori-5rai6h..$b) $b"; done`
 - Nothing is live for players. The preview opens only from the admin page.
 
 ## Half done: Houston Street over the FDR Drive
@@ -104,6 +103,10 @@ Tests: `node tests/traffic-check.js 2880,3360`, cars-lanes, fdr-check, joints, a
   (704c4b3b0, 555,938): merge that one first, then test again.
 - `tools/landmarks/lowereastwhere.py` (Lower East Side's branch) lists street photos by the place they were taken from; useful for
   houses `byaddress.py` has no photograph of.
+- People: at night in Times Square white crossings and pale shop fronts still burn out to white beside headlights and shop windows
+  (`js/night.js` adds the moving lights without a limit).
+- Villages: painted red walls are redder now in the shared `V.WALLS`, so the Lower East Side's houses that use that kit change too:
+  look at them once. About 20 houses it saw but did not mend are listed in `tools/landmarks/villages/README.md` on its branch.
 - Yards: the new ball field at East 15th Street has no floodlights, and its clay is buff where the real one is orange.
 
 ## Not tested on this state
