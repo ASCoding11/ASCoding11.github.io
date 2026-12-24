@@ -217,3 +217,16 @@ Looked at on Wikimedia Commons for facts only, as above:
 - Others: "Allerton Renaissance Lex 57 jeh.jpg" and "Hotel 57 (55273936555).jpg", "500 Park Avenue - Full (55282695182).jpg", "425 E58 The Sovereign jeh.jpg"
 
 Outlines and heights are the City's. Ours: the pattern of the coloured glass at 43rd and 44th Street, every shop, the sides no photograph shows, the round tower's south and east walls, where its balconies begin, and how many windows a wall has where a tree or a car hides it.
+
+## Nineteenth round: houses in the side streets after photographs (`mideast-streets.js`)
+
+Looked at on Wikimedia Commons for facts only, as above: "Sutton Place Synagogue (55273540956).jpg" and "Sutton Place Synagogue.JPG" (225 East 51st), "Hungary Consulate E52 jeh.jpg" and "Hungary Mission to UN E52 jeh.jpg" (227 East 52nd),
+"224 East 52nd Street, New York.jpg", "Royal Thai consulate 351 E52 St jeh.jpg", "Timekeeper Bldg 307 E53 jeh.jpg", "Verizon, 228 East 56th Street.jpg", "441 East 57th Street, New York City.jpg" (and its two brown neighbours).
+Outlines and heights are the City's. Ours: every back and side, the size and order of the rough stones on 51st, the exchange above its second floor. "Yeshiva on E 58 St jeh.jpg" could not be placed for certain, so nothing was built after it.
+
+Above the river drive (`mideast-river.js`, River House in `mideast-42.js`, the Campanile in `mideast-hand.js`): the terrace behind Beekman Place and the lawns of River House and the Campanile were measured in the States' aerial photographs (New York 2022, New Jersey
+2022); colours, belts, metal bays and both crowns after "River House Manhattan.jpg" on Wikimedia Commons. Ours: the stone of the terrace's wall, its benches and tubs, the garden house, and how far the balconies of 60 Sutton Place South go round.
+
+Tower skins put right after photographs on Wikimedia Commons (looked at only): "666 3rd Avenue.jpg" and "666 3rd Avenue Base (5962340343).jpg" (ours had been a white banded block: it is dark green glass with copper-coloured fins), "919 Third Avenue (55273671443).jpg",
+"56th St 3rd Av td 02 - 919 Third Avenue.jpg", "51st St 3rd Av td 05 - 845 Third Avenue.jpg", "277parkave.jpg", "299 Park Avenue (55284017955).jpg", "399 Park Avenue (55282695042).jpg", "52nd St Lex Av td 05 - 599 Lexington Avenue.jpg". The heights of the louvre bands
+on 919 Third Avenue are read off the photographs, not measured.
