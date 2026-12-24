@@ -263,7 +263,8 @@
     // ---- the bell, and the foreman's round of the workshop. Two things have to be right by then: the crawl shut, and Kit at the bench. true: they were
     function* inspection() {
       SR.hush(); snd('bell'); at('bell', vec(6, 2, 2)); yield say('c1_24'); var t = took ? 45 : 30, h = null, b = L.dyn.boardsN.position, hole = vec(b.x - 1.6, 1, b.z - .3), shut = null; SR.Hud.goal('Shut the crawl before the foreman comes'); SR.Hud.mark('goal', hole); shut = SR.Use.add({ pos: hole, r: 1.9, label: 'Shut the crawl', hold: .5, act: function () { shut = null; shutBoards('boardsN'); h = atBench('Look busy'); SR.Hud.goal('Get back to the bench before the foreman comes'); } });
-      yield function (dt) { t -= dt; SR.Hud.count = t; if (Math.floor(t) !== Math.floor(t + dt) && t < 11) snd('uiTick', { vol: .7 }); return h && h.done || t <= 0; }; SR.Hud.count = null; SR.Hud.unmark('goal'); if (shut) SR.Use.remove(shut);
+      yield function (dt) { if (busy) return false; t -= dt; SR.Hud.count = t; if (Math.floor(t) !== Math.floor(t + dt) && t < 11) snd('uiTick', { vol: .7 }); return h && h.done || t <= 0; }; if (hidden) unhide();   // (it stands still while a guard marches Kit back)
+      SR.Hud.count = null; SR.Hud.unmark('goal'); if (shut) SR.Use.remove(shut);
       if (!(h && h.done)) { // he has found it. The plate goes back where it came from
         took++; if (h) SR.Use.list.slice().forEach(function (u) { if (u.label === 'Look busy') SR.Use.remove(u); }); SR.Hud.goal(null); yield* scene(function* () {
           P.frozen = true; P.actor.root.visible = false; var q = SR.Foes.friend('foreman', 3.4, null, 2, { yaw: -HPI, weapon: null, say: 'fore' }); L.f2 = q; gateMove(true, .7); q.watch = vec(-13, 1.4, 7.4); q.go(-5.2, 2.6, 1.7, .4); shot(vec(-7.4, 1.42, -.9), head(q, -.05), 32); yield 1.1; yield say('c1_27', { now: 1 }); SR.Hud.lost(true); SR.Hud.card('', 'The foreman took the plate back', 2.4); yield .6; yield SR.fade(1, .5);

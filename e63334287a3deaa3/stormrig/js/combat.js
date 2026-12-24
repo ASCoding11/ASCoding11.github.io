@@ -47,7 +47,7 @@
   // ------------------------------------------------------------------ bolts: fast light that crosses the air
   // o: { p, d, speed, dmg, kind, r (thickness), life, col, w, len, blast, from, mine }
   C.shoot = function (o) {
-    o.p = o.p.clone(); o.d = o.d.clone(); o.t = 0; o.life = o.life || 2.2; o.r = o.r || .16; o.o = o.p.clone(); C.shots.push(o); if (C.shots.length > 120) C.shots.shift(); if (o.mine !== false && LINE[o.kind]) { if (lines.length > 23) lines.shift(); lines.push({ s: o, k: LINE[o.kind], b: o.p.clone(), end: 0 }); } return o;
+    o.p = o.p.clone(); o.d = o.d.clone(); o.t = 0; o.life = o.life || 2.2; o.r = o.r || .16; o.o = o.p.clone(); C.shots.push(o); if (C.shots.length > 120) C.shots.shift().gone = true; if (o.mine !== false && LINE[o.kind]) { if (lines.length > 23) lines.shift(); lines.push({ s: o, k: LINE[o.kind], b: o.p.clone(), end: 0 }); } return o;
   };
   // their rockets can be shot out of the air (a bolt that passes close will do), and a dash shakes them off
   function swat(o, d, len, r) { var best = -1, bm = null; for (var i = 0; i < C.missiles.length; i++) { var m = C.missiles[i]; if (m.mine || m.shot || m.t < .25) continue; _v.subVectors(m.p, o); var b = _v.dot(d); if (b < 0 || b > len + r) continue; if (_v.lengthSq() - b * b < r * r && (best < 0 || b < best)) { best = b; bm = m; } } if (bm) bm.shot = true; return best; }

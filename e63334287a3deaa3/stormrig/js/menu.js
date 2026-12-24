@@ -36,8 +36,10 @@
     document.body.classList.toggle('home', on); if (!on) { document.body.classList.remove('boot'); if (film) { film.pause(); film.removeAttribute('src'); film.load(); film.remove(); film = null; } return; }
     var c = navigator.connection; if (film || window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches || c && c.saveData) return; var v = film = h('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.disableRemotePlayback = true; v.addEventListener('playing', function () { v.classList.add('on'); }); v.src = 'assets/ui/title.mp4?v=' + SR.ASSET_V; document.getElementById('home').appendChild(v); var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
+  // whatever page held the sound back (pause, a fault), the way on from it brings the sound back too
+  function sound() { if (SR.Audio && SR.Audio.hold) SR.Audio.hold(document.hidden); }
   N.title = function () {
-    home(true); busy = true; SR.hush(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.unlock(); G.paused = false; if (!document.body.classList.contains('boot')) curtain(1); var go = function () { busy = false; curtain(0); draw(); setTimeout(function () { document.body.classList.remove('boot'); }, 700); };
+    home(true); busy = true; sound(); SR.hush(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.unlock(); G.paused = false; if (!document.body.classList.contains('boot')) curtain(1); var go = function () { busy = false; curtain(0); draw(); setTimeout(function () { document.body.classList.remove('boot'); }, 700); };
     if (SR.Levels.title) SR.Main.start(SR.Levels.title(), {}, bar).then(function () { G.cine = true; go(); }).catch(oops); else { SR.Main.clear(); go(); }
     function draw() {
       var b = h('div', 'ttl', mark()), l = h('div', 'list'), s = SR.save, any = s.done[1] || s.ch > 1 || s.cp, on = N.CH[s.cpc] ? s.cpc : Math.min(5, s.ch), over = s.done[5] && !s.cp; N.back = null; if (over) l.appendChild(patrol()); else if (any) l.appendChild(btn('Continue', function () { N.play(on, s.cpc === on ? s.cp : 0); }, 'go', N.CH[on][0])); l.appendChild(btn(any ? 'Start again' : 'Begin', function () { if (any) sure(); else N.play(1); }, any ? '' : 'go')); l.appendChild(btn('Chapters', N.chapters)); if (s.done[3] && !over) l.appendChild(btn('Patrol', function () { N.play('patrol'); }, '', 'Fly the coast')); if (s.done[3]) l.appendChild(btn('Paint', N.paint)); l.appendChild(btn('Settings', function () { N.settings(N.title2); })); l.appendChild(btn('Controls', function () { N.controls(N.title2); }));
@@ -59,7 +61,7 @@
 
   // fresh: from the opening on, seen or not (js/levels/opening.js); 'only': just that, and back to the title, with the story's own place kept
   N.play = function (id, cp, fresh) {
-    if (busy) return; busy = true; N.fresh = fresh || false; var mk = SR.Levels[id]; if (!mk) { busy = false; return; } if (N.tried === 1) N.tried = 2; else { N.tried = 0; N.seen = {}; } if (SR.Audio && SR.Audio.init) SR.Audio.init(); show(null); if (!cp || N.id !== id) { N.time = N.kos = 0; N.book = {}; } N.id = id; N.cp = cp || 0; SR.resetLines(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.lock(); var lv = mk(); home(false);
+    if (busy) return; busy = true; N.fresh = fresh || false; var mk = SR.Levels[id]; if (!mk) { busy = false; return; } if (N.tried === 1) N.tried = 2; else { N.tried = 0; N.seen = {}; } sound(); if (SR.Audio && SR.Audio.init) SR.Audio.init(); show(null); if (!cp || N.id !== id) { N.time = N.kos = 0; N.book = {}; } N.id = id; N.cp = cp || 0; SR.resetLines(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.lock(); var lv = mk(); home(false);
     if (typeof id === 'number' && fresh !== 'only') { SR.save.cpc = id; SR.save.cp = cp || 0; SR.writeSave(); } G.cine = false; G.noPause = false;
     return enter(id, lv, cp || 0);
   };
@@ -74,7 +76,7 @@
   N.checkpoint = function (i) { if (typeof N.id === 'number') { SR.save.cpc = N.id; SR.save.cp = i; SR.writeSave(); } N.cp = i; if (SR.Hud && i) SR.Hud.toast('Saved', 1); };
   // somewhere else in the same chapter, behind a picture that is already black. fresh: the clock starts again
   N.swap = function (cp, fresh) {
-    if (busy) return; busy = true; N.time = fresh ? 0 : (N.time || 0) + G.time; if (fresh) N.book = {}; N.cp = cp; if (typeof N.id === 'number') { SR.save.cpc = N.id; SR.save.cp = cp; SR.writeSave(); } SR.hush(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); }
+    if (busy) return; busy = true; N.time = fresh ? 0 : (N.time || 0) + G.time; if (fresh) { N.book = {}; N.tried = 0; N.seen = {}; } N.cp = cp; if (typeof N.id === 'number') { SR.save.cpc = N.id; SR.save.cp = cp; SR.writeSave(); } SR.hush(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); }
     setTimeout(function () { enter(N.id, SR.Levels[N.id](), cp, true); }, 0);   // not from inside a step: the world it is standing in goes away
   };
   // what the end card counts: the same numbers for the whole chapter, returns to a save point included
@@ -149,7 +151,7 @@
     SR.Cam.cine = { pos: eye, at: function () { return c; }, fov: st.fov || 34, cut: true }; SR.fade(0, 1.3);
   }
   N.done = function (rows, st) {
-    rows = rows || []; var id = N.id, t = book(rows), D = SR.save.done, all = 0; SR.In.unlock(); if (SR.Hud) SR.Hud.show(false); if (st && G.player) stage(st); else SR.Main.pause(true); if (id === 5) { [1, 2, 3, 4, 5].forEach(function (c) { all += D[c] && D[c].t || 0; }); rows.push(['All five chapters, best times', time(all)]); }
+    rows = rows || []; var id = N.id, t = book(rows), D = SR.save.done, all = 0; SR.In.unlock(); if (SR.Hud) SR.Hud.show(false); if (st && G.player) stage(st); else SR.Main.pause(true); if (id === 5 && [1, 2, 3, 4, 5].every(function (c) { all += D[c] && D[c].t || 0; return D[c] && D[c].t; })) rows.push(['All five chapters, best times', time(all)]);
     var b = h('div', 'pane end'); b.appendChild(h('small', '', typeof id === 'number' ? txt('Chapter {n}', { n: id }) : '')); b.appendChild(h('h2', '', txt(id === 'patrol' ? 'Patrol' : N.CH[id][0]))); var ul = h('div', 'rows'); rows.splice(got ? 1 : 0, 0, ['Time', time(t)]); rows.forEach(function (r) { ul.appendChild(h('div', 'row', '<span>' + txt(r[0]) + '</span><b>' + r[1] + '</b>')); }); b.appendChild(ul);
     if (got) { var n = got, w = btn('Wear it from now on', function () { SR.save.livery = n; SR.writeSave(); w.disabled = true; w.firstChild.textContent = SR.T('It is on the rig'); var g = b.querySelector('.go'); if (g) g.focus(); }, 'wear'); b.appendChild(w); }
     if (id === 5 || id === 'patrol') b.appendChild(patrol(id === 5 ? '' : 'Next night')); else b.appendChild(btn('Next chapter', function () { SR.In.lock(); N.play(id + 1); }, 'go', N.CH[id + 1][0])); if (id !== 'patrol') b.appendChild(btn('Play it again', function () { N.play(id); })); b.appendChild(btn('Quit to title', N.title)); b.querySelector('.go').setAttribute('data-first', ''); N.back = null; show('end', b); A('goal');

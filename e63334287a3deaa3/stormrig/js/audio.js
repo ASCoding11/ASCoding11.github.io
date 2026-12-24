@@ -24,7 +24,7 @@
   };
   function impulse(len, pw, pre, lpf) { var n = Math.floor(ctx.sampleRate * len), b = ctx.createBuffer(2, n, ctx.sampleRate); for (var c = 0; c < 2; c++) { var d = b.getChannelData(c), y = 0, p = Math.floor(pre * ctx.sampleRate); for (var i = p; i < n; i++) { var u = (i - p) / (n - p), f = lpf * (1 - .75 * u) + 200, k = 1 - Math.exp(-6.283 * f / ctx.sampleRate); y += ((Math.random() * 2 - 1) - y) * k; d[i] = y * Math.pow(1 - u, pw) * 1.6; } } return b; }
   A.space = function (s) { sp = s; if (!ctx) return; for (var k in rev) rev[k].gain.setTargetAtTime(k === s ? { cave: .5, sea: .34, room: .3 }[k] : 0, ctx.currentTime, .3); };
-  A.setVolume = function () { if (!ctx) return; var s = SR.settings, t = ctx.currentTime, q = function (n, v) { n.gain.setTargetAtTime(v * v, t, .03); }; q(master, s.volume * 1.02); q(bus.music, s.music * MUS); q(bus.voice, s.voice * 1.15); };
+  A.setVolume = function () { if (!ctx) return; var s = SR.settings, t = ctx.currentTime, q = function (n, v) { n.gain.setTargetAtTime(v * v, t, .03); }; q(master, s.volume * 1.02); q(bus.music, s.music * MUS); bus.music.gain._to = undefined; q(bus.voice, s.voice * 1.15); };
   A.hold = function (on) { held = !!on; if (!ctx) return; if (held) ctx.suspend(); else ctx.resume(); };
 
   // ---------------------------------------------------------------- banks: one fetch, many sounds, each unpacked when first wanted
