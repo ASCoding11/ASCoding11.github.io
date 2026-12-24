@@ -196,6 +196,7 @@
       city/landmarks/downtownbway
       city/landmarks/downtowncourts
       city/landmarks/downtownwest
+      city/landmarks/libertyplaza
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks

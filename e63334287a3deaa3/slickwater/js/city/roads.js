@@ -189,6 +189,7 @@
     R.E.forEach(function (e) {
       if (e.name !== 'Columbus Cir') return; R.N[e.a].circ = R.N[e.b].circ = true; var d = e.r.length ? -1 : 1, n = R.N[d < 0 ? e.b : e.a], b = null, m = 2.5; RINGS.at.forEach(function (q) { var l = Math.hypot(q[0] - n.x, q[1] - n.z); if (l < m) { m = l; b = q; } }); if (!b) return;
       var c = R.at(e, e.L / 2, 0, {}), r = Math.hypot(c.x - RINGS.x, c.z - RINGS.z), p = R.at(e, e.L / 2, 1, {}), out = Math.hypot(p.x - RINGS.x, p.z - RINGS.z) > r ? 1 : -1, L = b.slice(2).map(function (x) { return (x - r) * out; }); if (d < 0) e.r = L; else e.f = L;
+      e.wr = Math.max(e.wr, Math.max.apply(null, L) + 1.6); e.wl = Math.max(e.wl, 1.6 - Math.min.apply(null, L));   // (and the curbs lie outside of them)
     });
   };
   function circle() {

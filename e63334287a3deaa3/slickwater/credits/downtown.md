@@ -63,3 +63,5 @@ Heights, setbacks and roofs of the Downtown landmarks and loft rows were compare
 388 Greenwich Street (downtownwest.js) and Independence Plaza's three towers: shapes from the laser scan and the City's roofs, fronts from the same aerial photos.
 
 The old buildings outside the historic districts (downtownside.js): NYC Open Data, tax lots (PLUTO: address, year, storeys, class) and building footprints; wall colours measured on the government's aerial photos where a flight saw the wall, otherwise our guess, like the style of each front.
+
+The plaza round 28 Liberty Street (libertyplaza.js) and the tower's fronts (fidi.js): places of the sculpture, the round garden and the parasols from New York State's aerial photo of 2024 (NYS ITS, public), the sculpture's height and width from the laser scan of 2017, granite and aluminium after an open street photo looked at only (Panoramax, jg13, October 2025, Licence Ouverte 2.0). The sculpture that stands there is somebody's work, so ours is another one: clouds on four crooked legs, our own shapes and lines, only its size and its black and white are true. The garden's stones are ours too.
