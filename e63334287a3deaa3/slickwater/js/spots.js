@@ -94,14 +94,18 @@
     if (!b) return null; var s = Math.sin(b[3]), c = Math.cos(b[3]); return { x: b[0] + s * 0.42, y: b[1], z: b[2] + c * 0.42, sx: b[0], sz: b[2], yaw: b[3], pose: 'seat' };
   }
 
-  // Dinner in the street: the tables in the parking lane (js/city/dining.js), four chairs to a floor, by the hour; in the rain only where there is a roof.
+  // Dinner in the street: the tables in the parking lane (js/city/dining.js), four chairs to a floor, and the small ones along the houses (js/city/shops.js, table), two; by the hour; in the rain only where there is a roof.
   // They sit in twos, and nobody takes a chair in front of you; when the hour is over they get up and go, a few at a time
-  var DC = [[-1.27, 1], [-0.23, -1], [0.23, 1], [1.27, -1]], tabs = [], tx = 1e9, tz = 1e9, tt = 0, dk = null;
+  var DC = [[-1.27, 1], [-0.23, -1], [0.23, 1], [1.27, -1]], WC = [[-0.62, 1], [0.62, -1]], tabs = [], tx = 1e9, tz = 1e9, tt = 0, dk = null;
   function supper(h, r) { return mid(h, 18.5, 22) ? 0.62 : mid(h, 17, 18.5) || mid(h, 22, 23.5) ? 0.34 : r && mid(h, 11, 15) ? 0.5 : mid(h, 11.8, 14.2) ? 0.42 : mid(h, 11, 17) ? 0.14 : 0; }
   function tables() {
     var F = G.focus, P = RP.Pool, N = P && P.N; if (!P || !P.near || !P.id || G.time < tt && Math.hypot(F.x - tx, F.z - tz) < 12) return tabs; tt = G.time + 5; tx = F.x; tz = F.z; tabs = [];
-    if (!dk) { dk = {}; [0, 1, 2].forEach(function (k) { if (P.id['deck' + k] != null) dk[P.id['deck' + k]] = k + 1; }); } var rain = wet();
-    P.near(F.x, F.z, 80, function (S, i) { var a = S.a, j = i * N, k = dk[a[j + 7]]; if (!k || rain && k !== 2) return; var c = Math.cos(a[j + 3]), q = Math.sin(a[j + 3]); for (var n = 0; n < 4; n += 2) tabs.push([0, 1].map(function (e) { var l = DC[n + e], u = l[0] + l[1] * 0.42; return { x: a[j] + c * u + q * 0.95, y: a[j + 1] + 0.15, z: a[j + 2] - q * u + c * 0.95, sx: a[j] + c * l[0] + q * 0.95, sz: a[j + 2] - q * l[0] + c * 0.95, yaw: a[j + 3] + l[1] * PI / 2, pose: 'seat' }; })); });
+    if (!dk) { dk = {}; [0, 1, 2].forEach(function (k) { if (P.id['deck' + k] != null) dk[P.id['deck' + k]] = k + 1; }); [0, 1].forEach(function (k) { if (P.id['stable' + k] != null) dk[P.id['stable' + k]] = 9; }); } var rain = wet();
+    P.near(F.x, F.z, 80, function (S, i) {
+      var a = S.a, j = i * N, k = dk[a[j + 7]], n; if (!k || rain && k !== 2) return; var c = Math.cos(a[j + 3]), q = Math.sin(a[j + 3]), C = k === 9 ? WC : DC, z = k === 9 ? 0.62 : 0.95, y = a[j + 1] + (k === 9 ? 0 : 0.15);
+      function one(l) { var u = l[0] + l[1] * 0.42; return { x: a[j] + c * u + q * z, y: y, z: a[j + 2] - q * u + c * z, sx: a[j] + c * l[0] + q * z, sz: a[j + 2] - q * l[0] + c * z, yaw: a[j + 3] + l[1] * PI / 2, pose: 'seat' }; }
+      for (n = 0; n < C.length; n += 2) tabs.push([one(C[n]), one(C[n + 1])]);
+    });
     return tabs;
   }
   function had(q) { for (var i = 0; i < diners.m.length; i++) { var o = diners.m[i].spot; if (o && Math.abs(o.sx - q.sx) + Math.abs(o.sz - q.sz) < 0.4) return true; } return false; }

@@ -10,7 +10,7 @@ mara: Up, in, down. Up first.
   > Subir, entrar, bajar. Primero subir.
 ? 0
 {?f_lift} - The service elevator. We're cleaners -> plift
-  > El elevador de servicio. Somos de limpieza
+  > El ascensor de servicio. Somos de limpieza
 {?f_cradle} - Up the outside -> pout
   > Por afuera
 - The front door -> pfront
@@ -66,7 +66,7 @@ mara: And down.
 {?f_cradle} - The window cleaners' cradle -> dcradle
   > La canastilla de los limpiavidrios
 {?f_lift} - The elevator shaft, with Dov on the brake -> dshaft
-  > El cubo del elevador, con Dov en el freno
+  > El cubo del ascensor, con Dov en el freno
 - The front door. With the lights on -> dfront
   > La puerta principal. Con las luces prendidas
 [go planend]
@@ -122,9 +122,9 @@ fenn radio: He's got two cups out. That's either lovely or awful.
 jonah: Do you think he knew? Dad. That it'd be us?
   > ¿Tú crees que papá sabía? ¿Que íbamos a ser nosotros?
 mara: You were nine. You were scared of elevators.
-  > Tenías nueve años. Te daban miedo los elevadores.
+  > Tenías nueve años. Te daban miedo los ascensores.
 jonah: I'm STILL scared of elevators.
-  > TODAVÍA me dan miedo los elevadores.
+  > TODAVÍA me dan miedo los ascensores.
 [wait 1]
 mara: Then no. I think he hoped.
   > Entonces no. Creo que tenía la esperanza.
@@ -163,7 +163,7 @@ mara: Good.
 {?dncradle} mara: One new rope. That's fifty per cent new ropes.
   > Una cuerda nueva. Es decir, cincuenta por ciento de cuerdas nuevas.
 {?dnshaft} mara: Brake pads. Dov, they're for the ELEVATOR. No, not a car. The elevator.
-  > Balatas. Dov, son para el ELEVADOR. No, no para un carro. Para el elevador.
+  > Balatas. Dov, son para el ASCENSOR. No, no para un auto. Para el ascensor.
 {?dnfront} mara: Forty umbrellas. Trust me.
   > Cuarenta paraguas. Confía en mí.
 
@@ -273,7 +273,7 @@ jonah: That's all right. We're not staying.
   > No hay problema. No nos vamos a quedar.
 == front2 story
 mara: Elevator. Now. Top.
-  > Elevador. Ya. Hasta arriba.
+  > Ascensor. Ya. Hasta arriba.
 jonah: It's playing music. Why is it playing music?
   > Tiene musiquita. ¿Por qué tiene musiquita?
 
@@ -408,7 +408,7 @@ jonah: 116th Street. "Barber, ground floor. Has been told twice."
   > Calle 116. «Peluquero, planta baja. Ya se le avisó dos veces.»
 == box5 chat
 mara: Mott Street. "Eleven people. Elevator broken since spring."
-  > Mott Street. «Once personas. Elevador descompuesto desde la primavera.»
+  > Mott Street. «Once personas. Ascensor descompuesto desde la primavera.»
 == box6 chat
 jonah: Atlantic Avenue. "School. Very small."
   > Atlantic Avenue. «Escuela. Muy pequeña.»
@@ -496,12 +496,12 @@ mara: Forty pieces of paper. With his name on.
   > Cuarenta papeles. Con su nombre.
 [wait 1.6]
 marlow: He's just gone past me. In a very quick car. To the airport.
-  > Acaba de pasar. En un carro muy rápido. Al aeropuerto.
+  > Acaba de pasar. En un auto muy rápido. Al aeropuerto.
 jonah: And we're going very slowly. South.
   > Y nosotros vamos muy despacio. Al sur.
 [wait 2]
 marlow: ... I've only got the one car.
-  > ... Solo tengo un carro.
+  > ... Solo tengo un auto.
 == dawn story
 [wait 2]
 jonah: Is that the clock?

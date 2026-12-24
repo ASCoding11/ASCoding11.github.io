@@ -32,7 +32,7 @@
   V.split(V.IRON, 'iron');
   V.IRON.forEach(function (G, gi) {
     var cx = G[0][1], cz = G[0][2], fronts = function (k, q, near) { q[8].forEach(function (v, i) { if (i % 2) return; var o = front(q, v, i, gi); o.open = V.openShops; V.iron(k, o, near); }); };
-    L.add('iron' + gi, { local: true, rows: G, x: cx, z: cz, near: 105, high: 20, cut: G.map(function (q) { return [q[1], q[2], 0.8]; }),
+    L.add('iron' + gi, { local: true, rows: G, x: cx, z: cz, near: 62, high: 20, cut: G.map(function (q) { return [q[1], q[2], 0.8]; }),
       shell: function (k) { G.forEach(function (q) { k.at(); V.body(k, q[3], q[4], { fronts: q[8].filter(function (v, i) { return i % 2 === 0; }), top: q[9], par: 0.3 }); fronts(k, q, false); V.ironCorner(k, q[3], q[8].filter(function (v, i) { return i % 2 === 0; }), { H: q[4], st: q[5], g: q.g || 5, r: q.r, h: 1.25, c: q[7] }); }); },
       detail: G.map(function (q) { return function (k) { fronts(k, q, true); }; }) });
   });
@@ -56,7 +56,7 @@
   V.broken = broken; V.portico = portico;
   var KG = [747.7, 3965.1, 773.8, 3966.8, 772.3, 3989.4, 746.2, 3987.7], kg = { a: [747.7, 3965.1], b: [746.2, 3987.7], H: 23.7, h: 1.6, st: 5, g: 6.2, ys: [6.2, 10.6, 14.7, 18.7], n: 10, t: 'c', c: 'cream', e: 0.6, k: 4, q: true, cor: true }, kgY = [0.1, 6.2, 10.6, 14.7, 18.7, 22.6];
   kg.heavy = [0, 4, 6, 10]; V.GRAND.push(kg);
-  L.add('greene72', { local: true, x: 760, z: 3977, near: 150, cut: V.cut(760, 3977),
+  L.add('greene72', { local: true, x: 760, z: 3977, near: 90, cut: V.cut(760, 3977),
     shell: function (k) { V.body(k, KG, 23.7, { fronts: [V.facing(KG, 735, 3976)], par: 0.2, top: [[755.9, 3975.4, 10, 3.4, 3.7, -0.07]] }); V.iron(k, kg, false); portico(k, 9.2, 13.45, kgY, 0.95, 'icreamP', false); V.slab(k, 8.8, 13.85, 22.3, 23.7, 1.7, 'icreamP', { under: true }); broken(k, 11.33, 23.7, 5.4, 2.0, 1.6, 'icreamP', true); V.solid(k, 8.8, 9.6, 0, 1.3, 0, 6); V.solid(k, 13.1, 13.9, 0, 1.3, 0, 6); },
     detail: [function (k) { V.iron(k, kg, true); }, function (k) { V.front(k, kg.a, kg.b); portico(k, 9.2, 13.45, kgY, 0.95, 'icreamP', true, true); broken(k, 11.33, 6.25, 4.6, 1.3, 1.45, 'icreamP', true); k.lathe(11.33, 1.0, [[0.2, 24.0], [0.5, 24.5], [0.25, 25.1]], 8, 'icreamP');
       [6.3, 16.3].forEach(function (x) { V.slab(k, x - 1.2, x + 1.2, 10.25, 10.4, 1.0, 'icreamP', { under: true }); V.disc(k, x, 9.9, 0.24, 0.3, 'icreamP', 10); }); V.stoop(k, 11.33, 4.4, 0.75, { s: 'vIron', rail: false, land: 1.3 }); }]

@@ -61,6 +61,12 @@ takes pictures. Not good yet:
 - Backpacks (`actor.backpack` in `js/wear.js`, `h.pack` in `js/crowd.js`): about one walker in five, one shape in seven colours, measured to each body. Whoever sits or leans simply has none,
   so it goes when they do and comes back after. From far away it is a plain box. Check: `tests/packs-check.js`.
 
+- Two people with the same body (3.5% of the pairs within 15 m in a full Times Square) differ in the main garment and the hair, not in face, build or trousers; nyf15's suit can't be dyed (its cloth counts as skin).
+- `tests/people-check.js`, "no pose jumps", failed once in some fourteen runs (December 24) and never in 677 rounds of the same moves alone. Cause unknown; the check now says which move and joint.
+
+- Blank test pictures (only the HUD on the page's background) are not a fault of the game: `../autores.js` resizes the canvas when frames are slow, which empties it, and a test that steps by hand takes its picture before the next frame. `AutoRes.off()` at the start of the test stops it.
+- Short hair: the edge is soft from a metre on (Medium and High, `SOFT` in `furOf`), but still a little too even at 1.6 m, like the edge of a wig. Curly hair still shows light specks at its outline.
+
 ## Speed
 
 - `tests/crowd-check.js`, everybody and their dogs. Times Square in the rush: 30k triangles for about 68 people on Low, 228k to 246k

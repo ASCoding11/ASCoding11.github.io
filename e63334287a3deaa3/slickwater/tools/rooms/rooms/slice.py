@@ -1,7 +1,7 @@
 """A slice counter, as there is on every other corner: pies under glass, a deck oven behind them, a shelf to stand and eat at, a menu that hasn't changed but for the prices."""
 from kit import *; from stuff import *; from corner import *
 def make():
-    ZP, ZE = 6.9, 9.3; R = shell('slice', 5.0, ZP, ZE, ('check', '#d9d2c4'), ('whitetiles', '#f0ece0'), '#a8231d', '#ffffff', ['PIZZA', 'BIG FOLD PIZZA', 'MAMA KNOWS PIZZA', 'SLICE & SONS'], ['food', 'garage'], dside=1, stone=('out:paint', '#e6e0cf'), base='#7c1f1a', bd=1.35, title='Slice counter', dress=[('#a8231d', '#ffffff'), ('#1f5a34', '#fff3d6'), ('#1c1c1e', '#ffcf3a'), ('#efe4c8', '#a8231d')])
+    ZP, ZE = 6.9, 9.3; R = shell('slice', 5.0, ZP, ZE, ('check', '#d9d2c4'), ('whitetiles', '#f0ece0'), '#a8231d', '#ffffff', ['PIZZA', 'BIG FOLD PIZZA', 'MAMA KNOWS PIZZA', 'SLICE & SONS'], ['food', 'garage'], dside=1, stone=('out:paint', '#e6e0cf'), base='#7c1f1a', bd=1.35, title='Slice counter', dress=[('#a8231d', '#ffffff'), ('#1f5a34', '#fff3d6'), ('#1c1c1e', '#ffcf3a'), ('#5a1a16', '#f2dfb4')])
     a, b = R.a, R.b; cx = a + 2.0; counter(R, cx, 1.35, 5.3, glass=.34); R.box(cx, .3, 3.32, .63, .06, 3.9, 'paint', '#f0ece0', bevel=.002)
     for i in range(6): pie(R, cx - .02, .955, 1.75 + i * .5, .21, i)
     till(R, cx - .06, .95, 4.95, PI / 2 + PI); tips(R, cx + .1, .95, 5.17); [R.box(cx - .16, 1.302 + k * .045, 1.8 + k % 2 * .02, .4, .042, .4, 'paper', '#e6ddcb', yaw=.03 * (k % 3 - 1), bevel=.002) for k in range(7)]; [R.box(cx - .16, 1.302 + k * .045, 2.35, .4, .042, .4, 'paper', '#e6ddcb', yaw=.04 * (k % 2), bevel=.002) for k in range(4)]

@@ -47,8 +47,10 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 - Riders (`C.riders` in `js/cars.js`): a busload is one ready-made group in the cars' own draw call, 5 for the city bus and 3 for the tour bus, by hour. They sit still and
   nobody is seen to get off. The room for them is reserved (`RIDE`): 59,274 of 62,000 places used, so another busload needs a bigger number there.
 - Bus lines (`js/lines.js`): about a tenth of the wide streets has no line (FDR, E End Av, Pearl St, Broome St) and says NOT IN SERVICE.
-- Traffic (`js/traffic.js`, `js/city/roads.js`): Fifth Avenue at 53rd and E 96 St at the FDR flow (two ramp pieces are shut, `SHUT`; two phases, `ONE`). Columbus Circle
-  still leaves up to 9 cars in 5 minutes waiting 100 to 170 s with some seeds, and 600,-600 and 1200,3000 a few. What brushes still happen are where the map lays lanes on
+- Traffic (`js/traffic.js`, `js/city/roads.js`): Fifth Avenue at 53rd and E 96 St at the FDR flow (two ramp pieces are shut, `SHUT`; two phases, `ONE`). Columbus Circle:
+  a piece of it is a park road on the map, so the ring was open; `circle()` and `ring()` in `js/city/roads.js` close it and set its lanes (by place: `RINGS`). `n.circ` and `n.by`
+  turn on two rules of its own in `js/traffic.js`: all lanes turn side by side where there is one way on, and nobody enters a short street without a certain place in it. Used in the
+  whole city those two made it slightly worse. (`n.ring` is the lights' own field: don't write to it.) On its north side people still walk across the road. What brushes still happen are where the map lays lanes on
   each other: the FDR at Sutton Place (1942,-1134 to -1293: both directions on one line), 11th and 12th Avenue (-1106,1845), 10 Av and West St (-781,2845).
 - `ONE` and `SHUT` in `js/city/roads.js` go by place (x, z): if the map is made anew, look whether they still find their corners. The lamps' shader (`SIG` in `js/city/pool.js`)
   knows the same rounds by heart: change both or cars and lamps disagree.
@@ -57,8 +59,38 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 - The school bus is the short kind on a van's nose, not the long one. 
 - Lettering near a door's edge is cut on the fire engine ("ENGINE 54", "CITY FIRE").
 
+## 3b. What a driver of GTA V would miss
+
+From `tests/cars-drive.js`: a script drives saloon, cab, van and sports car through the city's traffic on real key presses or a made-up pad and measures. Nobody has held a real
+pad or sat at a real screen for this, so weight, grip and sound are judged by numbers (`tests/cars-feel.js`), not by feel.
+
+Mended:
+- Keys: W with A or D gave 71 % of the engine and 62 % of the wheel (the walking code shortens two keys at once). Now all of both.
+- The camera trailed a corner by 25 degrees, so the street you turn into was off the screen. Now 7 to 12 (nine in ten moments of a corner). It no longer swings round for a short reverse.
+- The horn only made a noise. Now who is in front moves over or gets going (13 to 17 of 20; `X.hoot` in `js/traffic.js`); one in four hoots back. People on foot don't mind it yet.
+- The tail swung on after you let go of the wheel: a quarter of a second of A at 100 km/h put a saloon 8 degrees sideways for 1.35 s, 2 to 3.5 s at 140. `firm` in `drive`
+  (`js/vehicles.js`) turns the car no more than the wheel asks: 0.6 s now. It lets go for the handbrake and beyond 9 to 18 degrees of slide, so drifts are as they were.
+- Kerbs: a knock in the picture, the pad and the ear, and up to 3.5 % of the speed.
+
+- Nothing hung or fell off. Now bumpers and bonnets do (`js/loose.js`, cut by `tools/cars/loose.mjs`; run it after `bake.mjs`): from about 45 km/h into a wall a bumper drags by one end with
+  sparks and the bonnet stands up; harder, they fly off, lie in the road and are kicked along. A part is two more places in the cars' own draw (its outside and, mirrored, its inside), so no
+  new draw call. A car that has lost one keeps six dents, not eight. Trucks, buses and two-wheelers lose nothing. The engine is painted on, flat; no part throws a shadow.
+
+Still missing, worst first:
+- Doors and boot lids don't come loose.
+- A nudge at walking pace makes the other driver stop and get out for ten seconds, and the queue behind waits. In GTA they mostly swear and drive on (`js/traffic.js`).
+- No look back over the shoulder on a button, and no choice of near or far camera at the wheel.
+- No tyre marks or smoke worth the name from a slide on Medium: not looked at closely.
+- Leaves close to the camera hide half the picture in narrow streets.
+
 ## 4. Wanted from other parts
 
+- **Buildings stand across the FDR (the city's).** In the real city they are built over it; here their walls go down to the road, so a player cannot drive up the East Side. Traffic goes
+  through them because it runs on rails. `Q=low node tests/play.js tests/cars-lanes.js` lists every one: the UN (z 39 to 221), Sutton Place (-731 to -871), E 63 St (-1437 to -1536),
+  E 66 to 71 St (-1671 to -2074), and small streets (Fletcher, Shinbone, Trinity Pl, E 17, W 79). The ground under them is still `kind` 0 (road), so the tile worker can tell: over road, a wall
+  should start 5.5 m up, with a ceiling and a few columns.
+- **A riverside walk lies on the FDR's northbound lanes** between z -50 and -155 (x 1849 to 1853): paving, benches, planters and two 50 m fences, on top of a road the map and the traffic use. The
+  list above leaves it out, because it counts buildings only.
 - HUD: height above the ground in the helicopter; no street turn card on the river or in the air.
 - Map: icons for `RP.Boats.AT` and `RP.Helis.AT`.
 - Police: something to do about a helicopter.
@@ -71,4 +103,5 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 `tests/cans.js`, `tests/couriers.js` (`ROUNDS=6`: short), `tests/stops.js` (`PLACE=x,z`; `BARE=1` is the control in which buses break the shelters), `tests/lines.js` (bus boards and the bus lane; `SHORT=1`, `HOUR=22`), `tests/joints.js` (cars don't swing round where lanes shift, 7 minutes),
 `tests/traffic-check.js x,z minutes seed` (plain node; `LOG=swing` says where cars swing), `tests/transit.js` (pictures with `LOOK=ferry,small,tram,train HOUR=21.5`), `tests/cars-load.js` (MB before the title, 5 minutes),
 `tests/riders.js` (`HOUR=22`), `tests/trunks.js` (trees in parked cars or lanes), `tests/cars-feel.js` (plain node: weight, slides, damage, a line a car), `tests/cars-touch.js` (`TOUCH=1 W=844 H=390` and `W=390 H=844`),
+`tests/cars-drive.js` (a drive as a player has it: `KIND=van PAD=1 LEG=blocks|village|fdr|down MIN=3`), `tests/cars-horn.js` (horn, two keys at once, kerbs), `tests/doors.js` (needs `js/board.js`), `tests/cars-loose.js` (`KIND=van`),
 `tests/cars-cost.js` (triangles the cars cost, `Q=low`), `tests/stand.js` (every kind stands on the road in a real street: run it whenever `RP.W.ground` changes). New materials go at the end of the table in `materials.mjs` only.

@@ -122,6 +122,6 @@
   V.BLOCKS.push(E.NEW.filter(function (r) { return !/school|fire|pray/.test(r[6]) && !/PRECINCT|HEALTH/.test(r[13]); }));      // (so that V.realShops looks for the City's shops at them; villageblocks.js has made its own by now)
   var G = {}; E.NEW.forEach(function (r) { var c = Math.floor(r[1] / 128) + '_' + Math.floor(r[2] / 128); (G[c] = G[c] || []).push(r); });
   Object.keys(G).forEach(function (c) { G[c].forEach(function (r, i) {
-    L.add('lenew' + c + '_' + i, { local: true, x: r[1], z: r[2], near: Math.max(36, Math.min(50, 30 + Math.sqrt(Math.abs(L.area(r[3]))) * 0.6)), high: Math.min(r[4], 14), cut: [[r[1], r[2], 0.8]], shell: function (k) { shell(k, r); }, detail: function (k) { detail(k, r); } });
+    L.add('lenew' + c + '_' + i, { local: true, x: r[1], z: r[2], near: Math.max(36, Math.min(50, 30 + Math.sqrt(Math.abs(L.area(r[3]))) * 0.6)), high: Math.min(r[4], 14), cut: [[r[1], r[2], 0.8]], outline: r[3], shell: function (k) { shell(k, r); }, detail: function (k) { detail(k, r); } });
   }); });
 })();

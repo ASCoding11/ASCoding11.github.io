@@ -17,12 +17,24 @@
   var FACE = { s: 0, e: PI / 2, n: PI, w: -PI / 2 };
   E.front = function (k, f, x, z, y) { return k.at(x, z, FACE[f], y || 0); };
   E.R = function (x0, z0, x1, z1) { return [x0, z0, x1, z0, x1, z1, x0, z1]; };
+  // the parts of an outline that are a roof's edge at height b: not where a tier above goes on in the same wall (a parapet there would hide its windows). null: all of it
+  function free(P, b, T) {
+    var U = T.filter(function (t) { return t[0] < b + 0.2 && t[1] > b + 0.3; }), n = P.length / 2, out = [], cur = null, hit = false, i; if (!U.length) return null;
+    for (i = 0; i < n; i++) {
+      var x = P[i * 2], z = P[i * 2 + 1], j = (i + 1) % n, dx = P[j * 2] - x, dz = P[j * 2 + 1] - z, len = Math.hypot(dx, dz), C = [], at = 0; if (len < 0.02) continue; dx /= len; dz /= len;
+      U.forEach(function (t) { [t[2]].concat(t[3] || []).forEach(function (q) { for (var e = 0; e < q.length; e += 2) { var f = (e + 2) % q.length, ax = q[e] - x, az = q[e + 1] - z, bx = q[f] - x, bz = q[f + 1] - z; if (Math.abs(ax * dz - az * dx) > 0.12 || Math.abs(bx * dz - bz * dx) > 0.12) continue; var u = ax * dx + az * dz, v = bx * dx + bz * dz, lo = Math.max(0, Math.min(u, v)), hi = Math.min(len, Math.max(u, v)); if (hi - lo > 0.05) C.push([lo, hi]); } }); });
+      if (C.length) hit = true; C.sort(function (p, q) { return p[0] - q[0]; }); C.push([len, len]);
+      C.forEach(function (c) { if (c[0] - at > 0.05) { if (!cur || at > 0.05) { cur = [x + dx * at, z + dz * at]; out.push(cur); } cur.push(x + dx * c[0], z + dz * c[0]); } if (c[1] > c[0]) cur = null; at = Math.max(at, c[1]); });
+    }
+    if (hit && out.length > 1) { var l = out[out.length - 1], f = out[0]; if (cur === l && Math.hypot(l[l.length - 2] - f[0], l[l.length - 1] - f[1]) < 0.06) { out[0] = l.concat(f.slice(2)); out.pop(); } }
+    return hit ? out : null;
+  }
   E.stack = function (k, T, style, o) {
     o = o || {}; T.forEach(function (t, i) {
       var a = t[0], b = t[1], q, s, w; if (o.to && b > o.to + 0.1 || o.from && b <= o.from) return; if (o.from) a = Math.max(a, o.from);
       q = typeof style === 'function' ? style(a, b, i, t) : style; if (!q) return; s = q instanceof Array ? q[0] : q; w = q instanceof Array ? q[1] : null; w = Object.assign({ t: Math.min(1.2, (b - a) * 0.15) }, w || {});
       k.prism(t[2], a, b, s, w); (t[3] || []).forEach(function (h) { var H = L.wound(h), n = H.length / 2, j; for (j = 0; j < n; j++) { var m = (j + 1) % n; k.wall(H[m * 2], H[m * 2 + 1], H[j * 2], H[j * 2 + 1], a, b, s, w); } });
-      k.cap(L.wound(t[2]), b, o.roof || 'gravel', { holes: t[3] }); if (o.par) { var par = typeof o.par === 'function' ? o.par(b) : o.par; if (!par) return; if (o.thin && t[2].length > 12) k.cornice(L.wound(t[2]), b, [[0.02, 0], [0.02, o.ph || 1], [-0.4, o.ph || 1]], par); else k.parapet(L.wound(t[2]), b, o.ph || 1, par); }   // thin: without its inner side, for heads with many corners
+      k.cap(L.wound(t[2]), b, o.roof || 'gravel', { holes: t[3] }); if (o.par) { var par = typeof o.par === 'function' ? o.par(b) : o.par; if (!par) return; var pr = o.thin && t[2].length > 12 ? [[0.02, 0], [0.02, o.ph || 1], [-0.4, o.ph || 1]] : null, F = free(L.wound(t[2]), b, T); if (F) F.forEach(function (c) { k.cornice(c, b, pr || [[0, 0], [0, o.ph || 1], [-0.4, o.ph || 1], [-0.4, 0]], par, { open: true }); }); else if (pr) k.cornice(L.wound(t[2]), b, pr, par); else k.parapet(L.wound(t[2]), b, o.ph || 1, par); }   // thin: without its inner side, for heads with many corners
     });
   };
   // an outline cut into boxes: strips along x, each as wide as the outline stays the same
@@ -218,23 +230,23 @@
     shell: function (k) {
       var zc = -455.9; k.flood = ['#ffdcae', 0.8, 0.5, 0, 44];
       // nave, aisles, transept, choir
-      k.prism(E.R(924, -466.4, 978.6, -445.3), 0, 15.5, 'sb', { fl: 1, b: 1 }); k.quad([926, 15.5, -445.3], [978, 15.5, -445.3], [978, 17.6, -450], [926, 17.6, -450], 'sbRoof', { plain: true }); k.quad([978, 15.5, -466.4], [926, 15.5, -466.4], [926, 17.6, -461.8], [978, 17.6, -461.8], 'sbRoof', { plain: true });
-      k.prism(E.R(926.8, -462.4, 978.6, -449.4), 15.5, 23, 'sbDrum', { fl: 1 }); k.at(0, zc, 0); k.gable(926.8, 978.6, -6.5, 6.5, 23, 27.6, 'sbRoof', 'sbP', 0.3); k.at();
-      k.prism(E.R(951.2, -472, 967.6, -439.8), 0, 23, 'sb', { fl: 1, b: 9 }); k.at(959.4, 0, PI / 2); k.gable(439.8, 472, -8.2, 8.2, 23, 28, 'sbRoof', 'sbP', 0.3); k.at();
+      // (heights by the laser scan of 2017: aisles and nave under one wide roof, eaves at 23.4 m, ridge at 28.5; transept 24.5 and 29)
+      k.prism(E.R(927.2, -467, 978.6, -446.4), 0, 23.4, 'sb', { fl: 2, b: 1 }); k.at(0, -456.7, 0); k.gable(927.2, 978.6, -10.3, 10.3, 23.4, 28.5, 'sbRoof', 'sbP', 0.3); k.at(); k.cornice(E.R(927.2, -467, 978.6, -446.4), 22.6, [[0, 0], [0.3, 0.2], [0.35, 0.7], [0, 0.9]], 'sbLP');
+      k.prism(E.R(951.2, -472, 967.6, -439.8), 0, 24.5, 'sb', { fl: 1, b: 9 }); k.at(959.4, 0, PI / 2); k.gable(439.8, 472, -8.2, 8.2, 24.5, 29, 'sbRoof', 'sbP', 0.3); k.at();
       k.lathe(978.6, zc, [[6, 0], [6, 19], [0, 23]], 12, 'sbP', { a0: 0, a1: PI });
       // the dome: an octagon of brick, round-headed windows, tiles in rings, a gilded cross
-      var X = 959.4, r = 8.9, i; k.box(X, zc, 17, 17, 23, 28.6, 'sbP', { plain: true, top: 'sbRoof' }); k.lathe(X, zc, [[r, 27], [r, 34]], 8, 'sbDrum', { flat: true, turn: PI / 8, win: 8 * 6.3, ru: r }); k.lathe(X, zc, [[r + 0.1, 33.6], [r + 0.6, 34], [r + 0.6, 34.6], [r - 0.3, 34.8]], 8, 'sbLP', { flat: true, turn: PI / 8 }); k.lathe(X, zc, [[r + 0.25, 28.2], [r + 0.25, 28.8], [r, 28.9]], 8, 'sbLP', { flat: true, turn: PI / 8 });
-      for (i = 0; i < 8; i++) { var a = PI / 8 + i * PI / 4; k.lathe(X + Math.sin(a) * r, zc + Math.cos(a) * r, [[0.75, 27], [0.75, 35.4], [0, 36.6]], 6, 'sbLP'); }
-      var P = [], m = 8, st = ['sbDome2', 'sbDome', 'sbDome3', 'sbDome', 'sbDome2', 'sbDome', 'sbDome3', 'gold']; for (i = 0; i <= m; i++) { var t = PI / 2 * i / m; P.push([Math.cos(t) * 8.4 + 0.02, 34.7 + Math.sin(t) * 7]); } for (i = 0; i < m; i++) k.lathe(X, zc, [P[i], P[i + 1]], 16, st[i]);
-      k.lathe(X, zc, [[1.1, 41.3], [1.1, 43], [0.5, 43.6], [0.12, 44.4], [0.12, 45]], 8, 'gold'); k.box(X, zc, 0.22, 0.22, 45, 47.6, 'gold', { plain: true }); k.box(X, zc, 0.22, 1.5, 46.4, 46.65, 'gold', { plain: true });
+      var X = 959.4, r = 8.9, i; k.box(X, zc, 17, 17, 23, 34.4, 'sbP', { plain: true, top: 'sbRoof' }); k.lathe(X, zc, [[r, 33.6], [r, 40.4]], 8, 'sbDrum', { flat: true, turn: PI / 8, win: 8 * 6.3, ru: r }); k.lathe(X, zc, [[r + 0.1, 40], [r + 0.6, 40.4], [r + 0.6, 41], [r - 0.3, 41.2]], 8, 'sbLP', { flat: true, turn: PI / 8 }); k.lathe(X, zc, [[r + 0.25, 34.4], [r + 0.25, 35], [r, 35.1]], 8, 'sbLP', { flat: true, turn: PI / 8 });
+      for (i = 0; i < 8; i++) { var a = PI / 8 + i * PI / 4; k.lathe(X + Math.sin(a) * r, zc + Math.cos(a) * r, [[0.75, 33.4], [0.75, 41.8], [0, 43]], 6, 'sbLP'); }
+      var P = [], m = 8, st = ['sbDome2', 'sbDome', 'sbDome3', 'sbDome', 'sbDome2', 'sbDome', 'sbDome3', 'gold']; for (i = 0; i <= m; i++) { var t = PI / 2 * i / m; P.push([Math.cos(t) * 8.4 + 0.02, 41 + Math.sin(t) * 5]); } for (i = 0; i < m; i++) k.lathe(X, zc, [P[i], P[i + 1]], 16, st[i]);
+      k.lathe(X, zc, [[1.1, 45.6], [1.1, 47.2], [0.5, 47.8], [0.12, 48.6], [0.12, 49.2]], 8, 'gold'); k.box(X, zc, 0.22, 0.22, 49.2, 51.6, 'gold', { plain: true }); k.box(X, zc, 0.22, 1.5, 50.4, 50.65, 'gold', { plain: true });
       // the west front: the gable with its great window, the porch in front
       E.front(k, 'w', 926.6, zc); k.face(-7.4, 0, 7.4, 0, 9, [0, 0, 14.8, 0, 14.8, 14.6, 7.4, 19.4, 0, 14.6], [k.arch(7.4, 2, 6.2, 6.6, 12)], 'sbP', { off: 0.4, deep: 0.5, fill: 'winBig' }); for (i = -1; i < 2; i += 2) { k.box(i * 8.1, -0.3, 1.5, 1.6, 0, 23.6, 'sbL', { plain: true }); k.lathe(i * 8.1, -0.3, [[1, 23.6], [0.8, 24.4], [0, 25]], 8, 'sbLP'); } k.at();
       E.front(k, 'w', 920.9, zc); k.face(-12.2, 0, 12.2, 0, 0, [0, 0, 24.4, 0, 24.4, 10.6, 0, 10.6], [k.arch(4.4, 0.7, 3.7, 3.7, 10), k.arch(12.2, 0.7, 5.2, 4.4, 12), k.arch(20, 0.7, 3.7, 3.7, 10)], 'sbL', { off: 0.2, deep: 2, noFoot: true }); k.prism(E.R(-12.2, -6, 12.2, -0.1), 0, 10.6, 'sbL', { sides: [1, 3] }); k.quad([-12.4, 10.6, 0.2], [12.4, 10.6, 0.2], [12.4, 12.2, -5.8], [-12.4, 12.2, -5.8], 'sbRoof', { plain: true }); k.cornice(E.R(-12.2, -6, 12.2, 0.2), 9.8, [[0, 0], [0.25, 0.2], [0.35, 0.7], [0, 0.85]], 'sbLP');
       [[-7.8, 3.7], [0, 5.2], [7.8, 3.7]].forEach(function (d) { E.pane(k, d[0] - d[1] / 2, d[0] + d[1] / 2, 0.7, 7.2, -1.9, 'bzDoor'); }); k.at(); k.flood = null;
       // the community house and its terrace on 50th Street
-      k.prism(E.R(957.1, -440.7, 983.5, -414.2), 0, 16.4, 'sbH', { b: 1 }); k.at(0, -427.4, 0); k.gable(957.1, 983.5, -13.2, 13.2, 16.4, 22.4, 'sbRoof', 'sbP', 0.4); k.at(); k.prism(E.R(922.4, -443.6, 957.1, -436.7), 0, 6.4, 'sb', { fl: 1, b: 0.6 }); k.quad([922.4, 6.4, -436.7], [957.1, 6.4, -436.7], [957.1, 8.6, -443.6], [922.4, 8.6, -443.6], 'sbRoof', { plain: true });
-      k.box(939.7, -425.5, 34.6, 22.4, 0, 1.2, 'sbL', { plain: true, top: 'pave' }); k.solid(939.7, -425.5, 17.3, 11.2, 0, 1.2); E.stair(k, 's', 939.7, -414.3, 0, 6, 1.2, 6); E.stair(k, 'w', 922.3, -425.5, 0, 5, 1.2, 6, 0.3);
-      k.solid(951, zc, 27.6, 10.6, 0, 18); k.solid(977, -454, 8, 7, 0, 18); k.solid(959.4, zc, 8.2, 16.1, 0, 25); k.solid(959.4, zc, 8.2, 8.2, 25, 40); k.solid(970.3, -427.4, 13.2, 13.3, 0, 18); k.solid(939.7, -440.1, 17.3, 3.5, 0, 7); k.solid(922, zc, 1, 0.6, 0, 9); [-12, -5.4, 5.4, 12].forEach(function (d) { k.solid(921.8, zc + d, 1.1, 1, 0, 9); });
+      k.prism(E.R(965, -440.7, 983.5, -414.2), 0, 21.6, 'sbH', { b: 1, fl: 3 }); k.at(0, -427.4, 0); k.gable(965, 983.5, -13.2, 13.2, 21.6, 27, 'sbRoof', 'sbP', 0.4); k.at(); k.prism(E.R(956.5, -428.6, 965, -414.2), 0, 17.2, 'sbH', { b: 1, fl: 2 }); k.cap(E.R(956.5, -428.6, 965, -414.2), 17.2, 'gravel'); k.parapet(E.R(956.5, -428.6, 965, -414.2), 17.2, 0.8, 'sbP'); k.prism(E.R(948.6, -428.6, 956.5, -414.2), 0, 10.4, 'sbH', { b: 1, fl: 1 }); k.cap(E.R(948.6, -428.6, 956.5, -414.2), 10.4, 'gravel'); k.parapet(E.R(948.6, -428.6, 956.5, -414.2), 10.4, 0.8, 'sbP'); k.prism(E.R(922.4, -443.6, 957.1, -436.7), 0, 6.4, 'sb', { fl: 1, b: 0.6 }); k.quad([922.4, 6.4, -436.7], [957.1, 6.4, -436.7], [957.1, 8.6, -443.6], [922.4, 8.6, -443.6], 'sbRoof', { plain: true });
+      k.box(935.5, -425.5, 26.2, 22.4, 0, 1.2, 'sbL', { plain: true, top: 'pave' }); k.solid(939.7, -425.5, 17.3, 11.2, 0, 1.2); E.stair(k, 's', 939.7, -414.3, 0, 6, 1.2, 6); E.stair(k, 'w', 922.3, -425.5, 0, 5, 1.2, 6, 0.3);
+      k.solid(951, zc, 27.6, 10.6, 0, 26); k.solid(977, -454, 8, 7, 0, 18); k.solid(959.4, zc, 8.2, 16.1, 0, 25); k.solid(959.4, zc, 8.2, 8.2, 25, 44); k.solid(974.2, -427.4, 9.3, 13.3, 0, 24); k.solid(960.8, -421.4, 4.3, 7.2, 0, 17.2); k.solid(952.5, -421.4, 4, 7.2, 0, 10.4); k.solid(939.7, -440.1, 17.3, 3.5, 0, 7); k.solid(922, zc, 1, 0.6, 0, 9); [-12, -5.4, 5.4, 12].forEach(function (d) { k.solid(921.8, zc + d, 1.1, 1, 0, 9); });
     },
     detail: [function (k) {
       var zc = -455.9, i; E.front(k, 'w', 920.9, zc); k.flood = ['#ffdcae', 1, 0.6, 0, 12]; k.steps(0, 0.2, 25, 0.7, 4, 'sbLP', 0.36); [-10.4, -5.4, -3.2, 3.2, 5.4, 10.4].forEach(function (x) { k.column(x, 0.5, 0.26, 0.7, 4.9, 'sbLP', { order: 1, n: 9 }); }); [[-7.8, 1.85], [0, 2.6], [7.8, 1.85]].forEach(function (d, j) { var P = [], y = j === 1 ? 5.1 : 4.4; for (i = 0; i <= 10; i++) { var a = PI * i / 10; P.push([d[0] + Math.cos(a) * (d[1] + 0.25), y + Math.sin(a) * (d[1] + 0.25), 0.3]); } k.tube(P, 0.24, 6, 'sbLP'); k.poly(P.map(function (p) { return [p[0], p[1], -1.86]; }), 'sbLP', { n: [0, 0, 1] }); });

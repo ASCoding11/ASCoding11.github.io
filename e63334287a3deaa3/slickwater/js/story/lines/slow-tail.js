@@ -221,7 +221,7 @@ fenn radio: I was looking at the radio.
 jonah: How do you know Odell?
   > ¿De dónde conoces a Odell?
 fenn radio: He fixed my mom's car and she couldn't pay. So he said I could answer his phone for a day.
-  > Le arregló el carro a mi mamá y ella no podía pagar. Me dijo que contestara su teléfono un día.
+  > Le arregló el auto a mi mamá y ella no podía pagar. Me dijo que contestara su teléfono un día.
 jonah: When was that?
   > ¿Cuándo fue eso?
 fenn radio: Four years ago. Nobody's told me to stop.

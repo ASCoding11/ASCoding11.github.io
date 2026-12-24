@@ -197,7 +197,7 @@ alma: Pull up beside the one in front, then back in. Mirrors are for looking in.
   > Ponte junto al de adelante y entra en reversa. Los espejos son para mirar.
 == talk1 chat
 alma: My husband got this car into a space on this street in 1998. It was beautiful.
-  > Mi esposo metió este coche en un lugar de esta calle en 1998. Fue hermoso.
+  > Mi esposo metió este auto en un lugar de esta calle en 1998. Fue hermoso.
 alma: We walked everywhere for eleven months.
   > Anduvimos once meses a pie.
 == tap bark cool=6
