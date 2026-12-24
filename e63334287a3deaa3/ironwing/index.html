@@ -117,6 +117,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .now .t{font-family:var(--f-stencil);font-weight:800;font-size:clamp(26px,3.4vw,38px);letter-spacing:.08em;line-height:1;text-transform:uppercase;color:var(--ink)}
 .now .l{font-size:16px;color:var(--ink-dim);max-width:400px}
 .pips{display:flex;gap:9px;margin-top:8px}
+.rank{font-size:15px;color:var(--ink-dim);margin-top:5px}.rank b{color:var(--ink);font-weight:700;letter-spacing:.04em;margin-right:6px}.rank.new{color:var(--brass)}
 .pips i{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid rgba(228,224,210,.28)}
 .pips i.done{background:var(--ink);border-color:var(--ink)}
 .pips i.gold{background:#d8ac4e;border-color:#e7c56a}.pips i.silver{background:#b8bec4;border-color:#d6dade}.pips i.bronze{background:#a8642e;border-color:#c98a56}
@@ -224,7 +225,7 @@ body.touch .nt,body:not(.touch) .ot{display:none!important}   /* shown only with
 .brief .facts{font-weight:700;letter-spacing:.02em}.brief .twist{border-top:1px solid rgba(38,35,26,.3);padding-top:10px}.brief .twist b{color:#8f2b1d}
 .say{font-size:19px;font-weight:600;margin:0 0 12px}.side{display:none;margin:0 0 10px;font-size:15px;color:var(--brass)}@media (orientation:portrait){body.touch .side{display:block}}
 /* there is more under the edge of a panel's middle (js/menus.js, see) */
-.panel.fx>.below{position:relative;z-index:1;align-self:center;height:28px;margin:-44px 0 16px;padding:0 14px;background:var(--slate-d);border:1px solid var(--brass);color:var(--brass);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}.panel.fx>.below::after{content:" ▾"}
+.panel.fx>.below{position:relative;z-index:1;align-self:center;height:26px;margin:-9px 0 9px;padding:0 14px;background:var(--slate-d);border:1px solid var(--brass);color:var(--brass);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}.panel.fx>.below::after{content:" ▾"}
 body.touch .foot a{padding:12px 0;margin:-6px 0}body.touch .set input[type=checkbox]{width:32px;height:32px}body.touch .set input[type=range]{min-height:36px}
 
 /* ---------------- Films (js/cine.js): two black bars, the place and time, the narrator's line, Skip ---------------- */
@@ -259,10 +260,11 @@ body.touch #cSkip kbd{display:none}
 /* a short screen (a phone held sideways): the title in less height, panels with less padding */
 @media (max-height:460px){
   .screen{padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
-  #title .col{gap:10px;width:min(480px,100%)}
+  #title .col{gap:7px;width:min(480px,100%)}
   #title .logo{font-size:clamp(40px,8vw,62px);white-space:nowrap}
   #title .tag,.now .l{display:none}
   .now .t{font-size:24px}
+  .rank{font-size:13px;line-height:1.2;margin-top:3px}
   #title .menu{margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
   #title .mi{font-size:19px;padding:7px 12px}
   #title .menu:is(.six.more,:not(.six,.more)) .mi.pri{grid-column:1/-1}
@@ -287,6 +289,7 @@ body.touch #cSkip kbd{display:none}
   #title .logo{font-size:38px}
   #title .mi{font-size:17px;padding:6px 10px}#title .mi small{font-size:13px}
   .now .t{font-size:20px}
+  .panel.fx>.scroll{min-height:58px}#results .panel #lkNote{margin-bottom:8px}#results .big-medal{margin:0 0 6px}      /* (the first win: the medal, the Locker's line, More below and the buttons, all in 320 px) */
 }
 #err{position:absolute;left:12px;right:12px;bottom:12px;background:#3a0f0a;color:#ffd9cf;padding:10px 14px;font:14px/1.4 monospace;white-space:pre-wrap;z-index:50}
 
@@ -303,6 +306,7 @@ body.touch.playing #touch{display:block}
 #tThr span{position:absolute;left:0;right:0;top:-20px;text-align:center;font:700 12px var(--f-ui);letter-spacing:.1em;text-shadow:0 0 3px #000,0 0 5px rgba(0,0,0,.8)}
 #tFire{right:calc(26px + env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:96px;height:96px;font-size:17px}
 #tBomb{right:calc(136px + env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:64px;height:64px}
+#tBomb,#tRkt{align-content:center;line-height:1.1}#tBomb::after,#tRkt::after{content:attr(data-n);font-size:17px;line-height:1}
 #tRkt{right:calc(40px + env(safe-area-inset-right,0px));bottom:calc(140px + env(safe-area-inset-bottom,0px));width:64px;height:64px}
 #tGear{right:calc(126px + env(safe-area-inset-right,0px));bottom:calc(112px + env(safe-area-inset-bottom,0px));width:52px;height:52px;font-size:12px}
 #tLand{right:calc(190px + env(safe-area-inset-right,0px));bottom:calc(112px + env(safe-area-inset-bottom,0px));width:52px;height:52px;font-size:12px}
@@ -425,7 +429,7 @@ if (!window.IW_LOCKED) {
   <div id="title" class="screen dim" hidden>
     <div class="col">
       <div><h1 class="logo" id="logo"></h1><p class="tag">Carrier fighters, the open sea and the islands. A WWII: Frontline story.</p></div>
-      <div class="now"><div class="k" id="tNowK"></div><div class="t" id="tNowT"></div><div class="l" id="tNowL"></div><div class="pips" id="tPips" aria-hidden="true"></div></div>
+      <div class="now"><div class="k" id="tNowK"></div><div class="t" id="tNowT"></div><div class="l" id="tNowL"></div><div class="pips" id="tPips" aria-hidden="true"></div><div class="rank" id="tRank" data-noi18n></div></div>
       <div class="menu" id="tMenu">
         <button class="mi pri" id="mContinue"><span id="mContinueLb">Deploy</span> <small id="mContinueTx"></small></button>
         <button class="mi" id="mScramble" hidden>Scramble <small id="mScrambleTx"></small></button>
@@ -458,7 +462,7 @@ if (!window.IW_LOCKED) {
       <p class="side ot">Best played with the phone held sideways.</p>
       <div class="brief" id="bText"></div>
       <ul class="crit" id="bCrit"></ul></div>
-      <div class="row"><button class="btn cta" id="bGo">Launch</button><button class="btn" id="bCp" hidden>From checkpoint</button><button class="btn" id="bFilm" hidden>Watch the film</button><button class="btn ghost" data-go="campaign">Back</button></div>
+      <div class="row"><button class="btn cta" id="bGo">Launch</button><button class="btn" id="bCp" hidden>From checkpoint</button><button class="btn" id="bFilm" hidden>Watch the film</button><button class="btn ghost" id="bBack">Back</button></div>
     </div>
   </div>
 
@@ -548,7 +552,7 @@ if (!window.IW_LOCKED) {
   <div id="results" class="screen dimc" hidden>
     <div class="panel fx">
       <h2 id="rTitle">Mission complete</h2>
-      <div class="big-medal"><div class="m" id="rMedal"></div><div><div id="rMedalTx" style="font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase"></div><div id="rDiff" style="color:var(--ink-dim)"></div></div>
+      <div class="big-medal"><div class="m" id="rMedal"></div><div><div id="rMedalTx" style="font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase"></div><div id="rDiff" style="color:var(--ink-dim)"></div><div class="rank" id="rRank" data-noi18n></div></div>
         <div class="score"><span class="k">Score</span><b id="rScore"></b><span id="rBest"></span></div></div>
       <div class="scroll"><p class="say" id="rSay" data-noi18n hidden></p><p class="opened" id="rOpen" hidden></p><ul class="crit" id="rCrit"></ul>
       <div class="tally" id="rTally"></div>
