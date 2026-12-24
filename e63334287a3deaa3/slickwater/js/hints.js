@@ -34,17 +34,17 @@
   Hi.add('map', { keys: ['map'], pad: ['map'], t: 'The whole map', touch: 'Tap the small map for the whole one', wait: 40, when: function () { return !!RP.Marks.route; }, done: function () { var m = document.getElementById('map'); return !!m && !m.hidden; } });
   Hi.add('wheel', { on: 'foot', keys: ['wheel'], pad: ['wheel'], t: 'Hold to choose a weapon', touch: 'Tap the gun to see everything you carry', wait: 4, when: function (p) { return guns(p) > 1 && (moved > 120 || !!part().done.sprint); }, done: function () { return RP.HUD.wheelOn; } });
 
-  // ---- a machine that can't keep up. ../autores.js has made the picture as coarse as it goes and it is still slow: say once in a visit that Graphics has a lower setting; the pause menu
-  // then has a button for it (js/menu.js). Counted in real time and only while playing: 20 slow seconds more than quick ones. Hi.lower(): the setting below, or ''. Hi.slow: it has been slow
+  // ---- a machine that can't keep up. ../autores.js has made the picture as coarse as it goes and it is still slow: say once, and never again, that Low is smoother; the pause menu
+  // then has a button for it (js/menu.js). Counted in real time and only while playing: a minute more of under 25 pictures a second than of better. Hi.lower(): 'low', or '' when it is on already. Hi.slow: it has been slow
   var was = 0, bad = 0, played = 0, one = 0, KEY = 'slickwater:slow'; Hi.slow = false; Hi.trial = false;
-  Hi.lower = function () { return { high: 'medium', medium: 'low' }[RP.R.qname] || ''; };
+  Hi.lower = function () { return RP.R.qname === 'low' ? '' : 'low'; };
   function pace(at) {
     var n = at || performance.now(), d = (n - was) / 1000; was = n; if (d <= 0 || d > 1 || document.hidden || RP.test && !Hi.trial) return; one += (d - one) * 0.08; if ((played += d) < 40) return;
-    bad = Math.max(0, Math.min(30, bad + (one > 1 / 26 && (!window.AutoRes || AutoRes.scale < 0.55 || one > 1 / 15) ? d : -d))); if (bad > 20 && !Hi.slow && Hi.lower()) Hi.slow = true;
+    bad = Math.max(0, Math.min(80, bad + (one > 1 / 25 && (!window.AutoRes || AutoRes.scale < 0.55 || one > 1 / 15) ? d : -d))); if (bad > 60 && !Hi.slow && Hi.lower()) Hi.slow = true;
   }
   Hi.pace = pace;   // (with a time: for the tests)
-  function saidSlow(on) { try { if (on) sessionStorage.setItem(KEY, '1'); return !!sessionStorage.getItem(KEY); } catch (e) { return !!Hi.told; } }
-  Hi.add('slow', { always: true, keys: ['pause'], pad: ['pause'], t: 'Running slowly? There is a smoother setting in the pause menu', touch: 'Running slowly? Pause: there is a smoother setting', wait: 0, when: function () { return Hi.slow && !Hi.told && !saidSlow(); }, done: function () { return false; } });
+  function saidSlow(on) { try { if (on) localStorage.setItem(KEY, '1'); return !!localStorage.getItem(KEY); } catch (e) { return !!Hi.told; } }
+  Hi.add('slow', { always: true, keys: ['pause'], pad: ['pause'], t: 'Running slowly? Low graphics are smoother: see the pause menu', touch: 'Running slowly? Pause, and try low graphics', wait: 0, when: function () { return Hi.slow && !Hi.told && !saidSlow(); }, done: function () { return false; } });
 
   function caps(h) {
     var I = RP.In, pad = I.lastDevice === 'pad'; return (pad ? h.pad : h.keys).map(function (a) { var s = typeof a === 'number' ? I.padName(a) : /^[A-Z]/.test(a) ? RP.t(a) : pad ? I.label(a, true) : RP.t(I.label(a, false)); return s ? '<kbd' + (pad ? ' class="pad"' : '') + '>' + esc(s) + '</kbd>' : ''; }).join('');

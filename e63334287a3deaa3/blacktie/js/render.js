@@ -39,12 +39,18 @@
     var n = navigator, u = n.userAgentData;
     return /\bCrOS\b/.test(n.userAgent) || !!u && /^(Chrome OS|Chromium OS)$/.test(u.platform) || n.deviceMemory <= 4 || n.hardwareConcurrency <= 2;
   }
+  // drawn by the processor, with no graphics card at work, or by something that won't say what it is
+  function soft(gl) {
+    var n = ''; try { var x = gl.getExtension('WEBGL_debug_renderer_info'); n = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''); } catch (e) {}
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(n) || /^\s*(webkit webgl|mozilla)?\s*$/i.test(n);
+  }
   R.init = function (canvas) {
+    var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: !!RP.test });
     var name = RP.settings.quality, qm = /[?&]q=(low|medium|high)/.exec(location.search);
     if (qm) name = qm[1];
-    if (!Q[name]) name = RP.touch || weak() ? 'low' : 'medium';   // (never chosen)
+    R.auto = !Q[name];   // (never chosen)
+    if (R.auto) name = RP.touch || weak() || soft(r.getContext()) || RP.settings.autoLow ? 'low' : 'medium';
     R.qname = name; R.q = Q[name];
-    var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: !!RP.test });
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));
     R.aniso = Math.min(r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 4, R.q.aniso);
     r.outputEncoding = T.sRGBEncoding;
@@ -89,6 +95,22 @@
   R.setQuality = function (name) {   // a new preset rebuilds shaders and targets: the page reloads with it
     RP.settings.quality = name; RP.saveSettings();
     location.reload();
+  };
+
+  // Medium that nobody chose, on a computer too slow for it (called every frame, `on` while a mission is being played):
+  // under about 40 frames a second for six seconds with autores.js already at its lowest resolution, or eight frames in a
+  // row over a quarter of a second, which autores.js leaves alone. The first seconds of play don't count, nor does one long
+  // pause. It is only remembered here: Low needs a reload, which waits for the next natural stop (Run.swap in main.js).
+  var wAvg = 16, wSlow = 0, wLong = 0, wPlay = 0;
+  R.slow = function () { return R.auto && R.qname === 'medium' && RP.settings.autoLow && !RP.settings.quality; };
+  R.watch = function (ms, on) {
+    if (!R.auto || R.qname !== 'medium' || RP.settings.quality || RP.settings.autoLow) return false;
+    if (!on || !(ms > 0)) { wAvg = 16; wSlow = wLong = wPlay = 0; return false; }
+    if ((wPlay += Math.min(ms, 1000)) < 4000) return false;
+    if (ms > 250) wLong++;
+    else { wLong = 0; wAvg += (ms - wAvg) * 0.05; wSlow = wAvg > 25 && (window.AutoRes ? AutoRes.scale : 0) < 0.55 ? wSlow + ms : Math.max(0, wSlow - ms * 0.5); }
+    if (wSlow < 6000 && wLong < 8) return false;
+    RP.settings.autoLow = true; RP.saveSettings(); return true;
   };
 
   R.resize = function () {
