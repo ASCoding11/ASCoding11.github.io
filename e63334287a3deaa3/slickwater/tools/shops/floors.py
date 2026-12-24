@@ -18,7 +18,7 @@ ONE = set('''restaurantRow mima west42 penn1 americas1221 s1177 sixth1230 e59_20
  seventhS156 seventhS179 seventhS82 threeTimes haleMeridian gilsey harvard fifth70 fifth401 fifth111 leonard56 broadway901 lincolnBuilding bway831 bway827 rooseveltBuilding lex541 pj mott25 bowery130 commodore bowery58 copper herald'''.split())
 LOW = {'herald': 3.9}   # (its awnings hang from there)
 # measured by eye and from the buildings' own files: long flat glass that bends a little or stands off the City's line [left x, z, right x, z, height of the floor, of the house, [from, to] without shops]; the length must be the front's in the City's list
-HAND = [[956.4, 222.12, 1038.5, 222.12, 4.6, 90],   # 42nd beside the terminal: the brown glass hotel
+HAND = [[956.4, 222.12, 1038.5, 222.12, 4.6, 90, [[25, 31], [36, 46], [51, 57]]],   # 42nd beside the terminal: the glass hotel, its three doors left alone (mideast-towers.js)
         [568.6, 702.9, 568.5, 664.6, 4.6, 191, [[0, 4], [14, 20]]]]   # Fifth and 37th
 NOT = {'vblock36', 'lofts331', 'christopher70'}   # a garage's sign over the shop; a wall across it; a street floor of its own on all sides
 out = []; seen = set()
@@ -66,6 +66,9 @@ for a in sys.argv[1:]:
         out.append([round(L[0] + nx * o, 2), round(L[1] + nz * o, 2), round(R[0] + nx * o, 2), round(R[1] + nz * o, 2), round(min(4.6, max(3.6, LOW.get(f['lm'], f['gh']))), 1), round(f['H'])])
 out += HAND
 # the floors made before stay: undrawn.py lists only what has none yet (start with an empty floors.json to make them all again)
+# looked at and refused: shops at the bottom of a back court, and the triangle's cigar shop, which has its own front
+NO = [[984, 3439], [94, 3493], [796, 2759], [18, 3088]]
 mid = lambda q: ((q[0] + q[2]) / 2, (q[1] + q[3]) / 2)
 out += [q for q in json.load(open(HERE + '/floors.json')) if not any(abs(mid(q)[0] - mid(o)[0]) < 4 and abs(mid(q)[1] - mid(o)[1]) < 4 for o in out)]
+out = [q for q in out if not any(abs(mid(q)[0] - x) < 2 and abs(mid(q)[1] - z) < 2 for x, z in NO)]
 json.dump(sorted(out), open(HERE + '/floors.json', 'w'), separators=(',', ':')); print(len(out), 'street floors')
