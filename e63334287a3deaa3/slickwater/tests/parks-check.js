@@ -21,8 +21,10 @@ const WAYS = {
   vaults: [440.9, 6440.3, -0.753, 900, r => r.d > 28, 1.9], wagroof: [455.8, 6476.1, -2.324, 1200, r => r.end > 7.6 && r.d > 30, 1.2],
   spur1: [-944, 1188.5, 2.2, 900, r => r.d > 5 && r.end > 8.5, 9], spur2: [-930, 1179, 1.57, 1200, r => r.d > 50 && r.end > 8.5, 9], spur3: [-812, 1189, 1.614, 1500, r => r.d > 85 && r.end > 8.5, 9], spur4: [-718.4, 1186, Math.PI, 2100, r => r.max > 8.8 && r.d > 95 && r.end < 0.6, 9],
   window10: [-815.6, 2236.8, Math.PI, 260, r => r.d > 8 && r.d < 14 && r.end > 6.5 && r.end < 7.4, 9],
-  // Union Square: from 14th Street up both flights to the general; and down among the lawns to the north without a step
-  unionsteps: [826, 2444, Math.PI, 420, r => r.d > 20 && r.max > 1 && r.max < 1.4], unionpath: [818.5, 2406, -2.9, 400, r => r.d > 15 && r.end > 0.2 && r.max < 1.4],
+  // Union Square, a terrace held by walls: from 14th Street up both flights to the general; on among the lawns to the north; up the seven steps behind the
+  // pavilion as far as the playground's railing; in from the west by the slope; and the wall, which stops you
+  unionsteps: [826, 2444, Math.PI, 420, r => r.d > 20 && r.max > 1.3 && r.max < 1.8], unionpath: [818.5, 2406, -2.9, 400, r => r.d > 15 && r.end > 1.2 && r.max < 2.4],
+  unionnorth: [843, 2272, 0, 260, r => r.max > 1 && r.d > 11 && r.d < 14], unionside: [784, 2287.3, 1.57, 520, r => r.max > 1.4 && r.d > 25], unionwall: [776, 2355, 1.57, 420, r => r.max < 0.8 && r.d < 16],
   // the zoo: along under the vines; from the court up the steps to the sea lions' pool, which stops you
   zoo: [496, -1575.4, -1.57, 460, r => r.d > 25 && r.max < 0.5], sealions: [483.5, -1510, Math.PI, 300, r => r.d > 3 && r.d < 9 && r.max < 0.8],
   // the Reservoir's railing stops you before the water
