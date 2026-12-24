@@ -16,10 +16,11 @@
   };
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   function mid(P) { var A = 0, x = 0, z = 0, n = P.length / 2, i, j, c; for (i = 0; i < n; i++) { j = (i + 1) % n; c = P[i * 2] * P[j * 2 + 1] - P[j * 2] * P[i * 2 + 1]; A += c; x += (P[i * 2] + P[j * 2]) * c; z += (P[i * 2 + 1] + P[j * 2 + 1]) * c; } return [x / 3 / A, z / 3 / A]; }
+  var GRID = { '463 7 Av': 1 };   // single windows in a plain grid on their photographs, though they are of the twenties
   // the row as V.loft wants it: the lowest part only (what stands on it is drawn here, so its own roof stays empty)
   function loft(c) {
     var h = hash(c[0]), home = /^[RDH]/.test(c[6]), st = Math.max(3, Math.round((c[4] - 1.6) / (home ? 3.4 : 3.85))), m = mid(c[3]), y = c[4] + 0.05;
-    return [c[0], c[1], c[2], c[3], c[4], c[5], c[4] < 24 ? 'plain' : c[7] < 1912 ? 'beaux' : h % 3 ? 'gothic' : 'plain', st, c[8], [[y, [m[0] + 1, m[1] - 1, m[0] + 1, m[1] + 1, m[0] - 1, m[1] + 1, m[0] - 1, m[1] - 1]]]];
+    return [c[0], c[1], c[2], c[3], c[4], c[5], c[4] < 24 ? 'plain' : c[7] < 1912 || GRID[c[0]] ? 'beaux' : h % 3 ? 'gothic' : 'plain', st, c[8], [[y, [m[0] + 1, m[1] - 1, m[0] + 1, m[1] + 1, m[0] - 1, m[1] + 1, m[0] - 1, m[1] - 1]]]];
   }
   V.GRAND = V.GRAND || [];
   V.CAKES.forEach(function (c, ci) {

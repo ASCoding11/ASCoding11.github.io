@@ -335,6 +335,7 @@
       city/landmarks/mideast-hand
       city/landmarks/garmenttalldata
       city/landmarks/garmenttall
+      city/landmarks/beside
       city/landmarks/garment-own
       city/landmarks/garment-park
       city/landmarks/eastside-own
