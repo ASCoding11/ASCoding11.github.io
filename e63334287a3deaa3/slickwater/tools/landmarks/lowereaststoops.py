@@ -6,14 +6,27 @@ from the laser scan of 2017 (tools/photos/scan.py), in front of the houses' stre
 For every wall the LOWEST point in each 25 cm square before it is what one could stand on (trees, awnings and people are above it). A stoop is a strip 1.25 m wide or
 wider that comes down steadily from 0.5 to 3 m at the wall to the sidewalk. Checked by eye on the numbers themselves (--show) for a dozen houses of West 20th and 21st Street.
 out: name -> [height of its top, its middle as a share of the wall, width,
-how far out it reaches, metres of area (over 0.5 m below the sidewalk), points per square] ; height 0: none seen; null: too few points to say.
+how far out it reaches, metres of area (over 0.5 m below the sidewalk), points per square, sure]
+sure: 1 a clean flight of steps, .5 something of that size only (a hedge can look like it), 0 none seen but part of the wall's foot is hidden, -1 surely none of 0.9 m or
+more (the ground is seen in the first 1.25 m before the wall along its whole length). null: too few points to say.
+hard: share of the laser's points there that lie on one surface: steps have much, a hedge little.
 """
 import json, os, sys, collections, warnings, numpy as np
 warnings.simplefilter('ignore')
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'photos')); import scan
 C = .25; DEEP = 6.
+def hard(u, v, y, l, r):       # how much of what the laser met on the steps lies on ONE surface (a hedge is met at every height) - and whether they come down
+    c, w = r[1] * l, max(1.2, min(2., r[2])); m = (abs(u - c) < w / 2 - .1) & (v > .2) & (v < r[3]) & (y < 3.3) & (y > -.4)
+    if m.sum() < 25: return 0
+    V, Y = v[m], y[m]; k = (V / .25).astype(int); med = {i: np.percentile(Y[k == i], 35) for i in set(k.tolist())}; return float(round((abs(Y - np.array([med[i] for i in k.tolist()])) < .24).mean(), 2))
 def look(P, a, b, show=False):
     a, b = np.array(a), np.array(b); l = np.hypot(*(b - a)); d = (b - a) / l; n = np.array([-d[1], d[0]])       # n: out, toward the street
+    r = _look(P, a, b, l, d, n, show)
+    if not r: return None
+    q = P[:, [0, 2]] - a; u, v, y = q @ d, q @ n, P[:, 1] - r.pop(); h = hard(u, v, y, l, r) if r[0] else 0
+    if r[0] and (h < .8 or r[0] < 1.1): r[0] = 0; r[6] = min(r[6], 0)      # 24 looked at in pictures: from .8 on 17 of 18 were steps, under it mostly bushes
+    return r + [h]
+def _look(P, a, b, l, d, n, show):
     q = P[:, [0, 2]] - a; u, v, y = q @ d, q @ n, P[:, 1]; w = (v > 4) & (v < 9) & (u > 0) & (u < l) & (P[:, 3] == 2)
     if w.sum() < 12: w = (v > 2.5) & (v < 9) & (u > -4) & (u < l + 4) & (P[:, 3] == 2)
     if w.sum() < 12: return None
@@ -24,6 +37,7 @@ def look(P, a, b, show=False):
     full = np.isfinite(M).mean(); den = m.sum() / (l * DEEP)
     if full < .55: return None
     if show: print()
+    A = M[1:5]; F = np.isfinite(A); bare = all(F[:, i:i + 5].mean() > .4 and (A[:, i:i + 5] > .5).sum() < .5 * F[:, i:i + 5].sum() for i in range(0, max(1, nu - 4)))      # a stoop of 0.9 m or more lifts the ground there, as wide as a door
     for _ in range(3):      # a square no point fell in takes its neighbours' middle
         q = np.pad(M, 1, constant_values=np.nan); k = np.stack([q[:-2, 1:-1], q[2:, 1:-1], q[1:-1, :-2], q[1:-1, 2:]]); M = np.where(np.isnan(M) & (np.isfinite(k).sum(0) > 1), np.nanmedian(k, 0), M)
     area = float((np.isfinite(M) & (M < -.5)).sum() * C * l / nu); W = 5; hit = []
@@ -48,14 +62,14 @@ def look(P, a, b, show=False):
                 K = np.array(K); h = M[K[:, 0], K[:, 1]]; col = np.bincount(K[:, 1], minlength=nu); wide = col >= max(2, .5 * col.max()); wd = wide.sum() * l / nu; near = h[K[:, 0] < 4]; far = h[K[:, 0] >= K[:, 0].max() - 2]
                 if len(K) < 10 or not .85 <= wd <= 3.7 or len(near) < 3 or np.median(near) < .9 or np.median(near) - np.median(far) < .25: continue
                 if best is None or len(K) > best[0]: best = (len(K), float(round(np.percentile(near, 75), 2)), float(round((np.nonzero(wide)[0].mean() + .5) / nu, 2)), float(round(wd, 1)), float((K[:, 0].max() + 1) * C))
-        return [*(best[1:] if best else (0, .5, 0, 0)), round(area, 1), round(float(den), 1)]
+        return [*(best[1:] if best else (0, .5, 0, 0)), round(area, 1), round(float(den), 1), -1 if bare else .5 if best else 0, float(g)]
     runs = []
     for q in hit:
         if runs and q[0] - runs[-1][-1][0] <= 2: runs[-1].append(q)
         else: runs.append([q])
     R = max(runs, key=lambda r: len(r) * np.median([q[1] for q in r])); c = l / nu; a0, a1 = R[0][0] + 1, R[-1][0] + W - 1
     best = (float(round(np.median([q[1] for q in R]) * 1.06, 2)), float(round((a0 + a1) / 2 / nu, 2)), float(round((a1 - a0) * c, 1)), float(round(np.median([q[2] for q in R]), 1)))
-    return [*best, round(area, 1), round(float(den), 1)]
+    return [*best, round(area, 1), round(float(den), 1), -1 if bare else 1, float(g)]
 if __name__ == '__main__':
     R = json.load(open(sys.argv[1])); G = collections.defaultdict(list); O = {}; show = '--show' in sys.argv
     for r in R: G[(int((r[1] + r[3]) / 2 // 64), int((r[2] + r[4]) / 2 // 64))].append(r)
