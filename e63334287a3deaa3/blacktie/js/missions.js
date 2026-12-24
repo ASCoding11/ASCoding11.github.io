@@ -12,11 +12,10 @@
   var T = THREE, M = RP.M, W = RP.W;
   var V = function (x, z, y) { return { x: x, z: z, y: y }; };
   function near(p, s, r) { return Math.hypot(p.pos.x - s.x, p.pos.z - s.z) < r && (s.y == null || Math.abs(p.pos.y - s.y) < 4); }
-  // the ledger on the study's desk: its own little mesh, so it can be gone once you have it
-  var BOOK = null;
+  // the ledger on the study's desk: its own little mesh, so it can be gone once you have it (the fixer sits at -z: he could read its title)
   function ledger(m) {
     if (m.book) return; var s = RP.map.spots.ledger;
-    m.book = new T.Mesh(BOOK || (BOOK = new T.BoxGeometry(0.5, 0.06, 0.36)), new T.MeshStandardMaterial({ color: RP.col('#6e1f24'), roughness: 0.6 })); m.book.position.set(-177.6, s.y - 0.02, 20.2); m.book.rotation.y = 0.2; RP.R.scene.add(m.book);
+    m.book = RP.Items.book('ledger'); m.book.position.set(-177.74, s.y, 20.38); m.book.rotation.y = Math.PI + 0.22; RP.R.scene.add(m.book);
   }
   function guard(type, x, z, yaw, opts) { return RP.AI.spawnGuard(type, { x: x, z: z, y: opts && opts.y, yaw: yaw || 0 }, opts); }   // (opts.y: a roof or tower top rather than the street)
   function pickup(kind, x, z, y) { RP.Run.pickup(kind, x, z, y); }
@@ -119,7 +118,8 @@
         enter: function (m) { nextWave(m, 2); },
         check: function (m, dt) { return waveDone(m, 2, dt); } },
       { text: 'Reach your contact in the cathedral porch', at: V(30, -20, 13),
-        enter: function (m) { m.contact = RP.AI.spawnCiv({ x: 31.2, z: -20, y: 13, yaw: -Math.PI / 2 }, { wander: 0 }); m.contact.scare = function () {}; },
+        enter: function (m) { m.contact = RP.AI.spawnCiv({ x: 31.2, z: -20, y: 13, yaw: -Math.PI / 2 }, { body: 'civm1', tint: '#8fa9bf', wander: 0 });   // (the same person as in the film, story.js)
+          m.contact.scare = function () {}; },
         check: function (m, dt) {
           if (m.met == null) { if (!near(RP.G.player, { x: 30, z: -20, y: 13 }, 3.5)) return false; m.met = 3.2; m.contact.talk = true; RP.G.objPos = null; RP.emit('sub', 'Contact: You took your time. Come on, there is a way out through the crypt.', 3.2); }
           m.met -= dt; return m.met <= 0;
