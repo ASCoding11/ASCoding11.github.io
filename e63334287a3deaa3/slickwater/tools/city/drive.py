@@ -253,11 +253,12 @@ RAMPS = {
     4809: ('park', '745:-12.2 733:-12.6 718:-13.3 b'), 3101: ('park', '915:-12.2 950:-12.4 1000:-13.2 b'), 7933: ('park', '393:-8.95 420:-9.4 440:-10.7 455:-13 468:-16.2 478:-19.6 b'),
     8560: ('park', '1412:-8.95 1402:-9.6 1385:-11.4'), 9774: ('park', '1385:-11.4 1365:-13.4 1345:-14.2 1315:-14.9 b'), 2238: ('park', 'a 1355:12.9 1372:11.6 1388:9.9 1400:8.95'),
     3781: ('kips', '65:-11.7 40:-11.8 20:-12.3 b'), 9084: ('kips', 'a 375:-22 350:-19.4 320:-16.9 290:-15.2 268:-14.4 235:-14.1 200:-13.9 175:-12.9 148:-11.75'), 3556: ('kips', '15:8.7 24:9.9 33:11.8 44:13.2 56:13.7 75:13.9 100:15.2 b'),
-    9549: ('un', 'a 738:-17.4 752:-14.6 768:-12.2 785:-10.9'), 9420: ('un', 'a 983:-17.5 990:-13.6 1000:-11.5 1015:-11.1'), 9422: ('un', '1015:-11.1 1043:-11.1'), 9592: ('un', '1034:5.7 1044:5.8 1056:6 1080:5.9 1128:5.9 1140:5.6 1164:5 1188:4.7 1212:4.3 1236:3.9 1260:3.5 1284:3.5 1310:2.9'),
+    9549: ('un', 'a 738:-17.4 752:-14.6 768:-12.2 785:-10.9'), 9566: ('un', 'a 680:-19.1 700:-19.2 b'), 9420: ('un', 'a 983:-17.5 990:-13.6 1000:-11.5 1015:-11.1'), 9422: ('un', '1015:-11.1 1043:-11.1'), 9592: ('un', '1034:5.7 1044:5.8 1056:6 1080:5.9 1128:5.9 1140:5.6 1164:5 1188:4.7 1212:4.3 1236:3.9 1260:3.5 1284:3.5 1310:2.9'),
     9912: ('un', '1043:-6.2 1056:-6.4 1068:-6 1080:-5.9 1104:-6 1128:-5.85 1140:-5.55 1152:-5.15 1164:-4.8 1188:-4.45 1212:-4.1 1236:-3.85 1260:-3.55 1284:-3.4 1310:-3.3'),
 }
 TWO = {9592: (-1.7, 1.7), 9912: (-1.7, 1.7)}   # (two lanes on what isn't a ramp: under Sutton Place)
 MOVED = {6345: ('park', 1385, -11.4), 6621: ('un', 1015, -11.1)}   # junctions between two pieces of a ramp
+ENDS = {5741: (2683.5, 2541.5), 5198: (2660, 2457.4)}   # streets that end at the drive's wall (E 13th, E 14th): where cars turn round, far enough from it
 
 
 def points(text, more=()): return np.array([[float(v) for v in p.split(':')] for p in text.split() if p not in ('a', 'b')])
@@ -315,6 +316,7 @@ def tidy(v): v = round(float(v), 1); return int(v) if v == int(v) else v
 def lay(D):   # every roadway and ramp into roads.json; gives back what paint, ground and barriers need: the ways, their middle lanes, the ramps' lanes
     lay.way, lay.ramp = [], {}; J = Net(); W = {n: Way(D, n) for n in D['guide']}; E = J.E; own = []
     for i, (w, s, o) in MOVED.items(): J.node(i, W[w].at(s, o))
+    for i, p in ENDS.items(): J.node(i, p)
     for q in ROADS:
         w = W[q['way']]; p = points(q['line']); s = np.arange(int(p[0, 0]), int(min(p[-1, 0], w.n - 1)) + 1); o = w.off(q['by'], s) + np.interp(s, p[:, 0], p[:, 1]); o = soft(o); n = list(q['nodes'].items())
         for (i, at), end in ((n[0], 0), (n[-1], 1)):   # a low end of the raised drive stays where it is: the line comes over to it on the last 60 m
@@ -339,7 +341,7 @@ def lay(D):   # every roadway and ramp into roads.json; gives back what paint, g
     for k, (name, text) in RAMPS.items():
         e = E[k]; w = W[name]; p = points(text); a, b = text.split()[0] == 'a', text.split()[-1] == 'b'; Q = w.at(p[:, 0], p[:, 1]); A, B = J.node(e[0]), J.node(e[1]); c = np.vstack(([A] if a else []) + [Q] + ([B] if b else [])); l = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]; c = curve(c, l)
         ends = [None if a else np.hypot(*(c[0] - A)) > .2, None if b else np.hypot(*(c[-1] - B)) > .2]; keep = thin(c, .03); Q = c[keep]; Q = Q[(1 if a or not ends[0] else 0):(len(Q) - 1 if b or not ends[1] else len(Q))]; J.line(k, Q); side = (1 if ends[0] else 0) | (2 if ends[1] else 0)
-        lay.ramp[k] = c; lanes = [round(v * 100) for v in TWO.get(k, (0,))]; e[16], e[17] = (lanes, []) if e[16] else ([], [-v for v in lanes]); e[5] = e[6] = 250 if k not in TWO else 420; own.append(k)
+        lay.ramp[k] = c; lanes = [round(v * 100) for v in TWO.get(k, (0,))]; e[16], e[17] = (lanes, []) if e[16] else ([], [-v for v in lanes]); e[5] = e[6] = 250 if k not in TWO else 420; e[7] = 0; own.append(k)
         for j, i in ((0, e[0]), (1, e[1])):
             if not (a, b)[j]: e[9 + j] = e[11 + j] = e[13 + j] = 0
         del e[19:]
@@ -431,8 +433,11 @@ def feet(C):   # the road goes right up to the foot of every wall beside it, and
 
 def rows(own, E):   # every piece of the drive has a line in paint.json, or the City's own marks stay on it: its place, its lanes, and no paint of its own
     F = os.path.join(GAME, 'assets/streets/paint.json'); D = json.load(open(F)); J = Net(); at = {q[0]: n for n, q in enumerate(D['R'])}
+    def mid(k): e = E[k]; P = np.vstack([J.node(e[0]), J.inner(k)[:, :2] / 10, J.node(e[1])]); side = e[19] if len(e) > 19 else 0; P = P[side & 1:len(P) - (side >> 1)]; l = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; return [round(np.interp(l[-1] / 2, l, P[:, i]) * 10) for i in (0, 1)]
+    for k, e in enumerate(E):
+        if k in at and (e[0] in ENDS or e[1] in ENDS): D['R'][at[k]][1:3] = mid(k)
     for k in own:
-        e = E[k]; P = np.vstack([J.node(e[0]), J.inner(k)[:, :2] / 10, J.node(e[1])]); side = e[19] if len(e) > 19 else 0; P = P[side & 1:len(P) - (side >> 1)]; l = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; m = [np.interp(l[-1] / 2, l, P[:, i]) for i in (0, 1)]; q = [k, round(m[0] * 10), round(m[1] * 10), e[16], e[17], 0, 0, []]
+        e = E[k]; q = [k] + mid(k) + [e[16], e[17], 0, 0, []]
         if k in at: D['R'][at[k]] = q
         else: D['R'].append(q)
     json.dump(D, open(F, 'w'), separators=(',', ':'), ensure_ascii=False)

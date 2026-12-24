@@ -85,4 +85,5 @@
       [[13.1, 'shows'], [18.3, 'film'], [23.5, 'big3']].forEach(function (s, i) { sg('s', [s[0] - 1.9, 0.9, s[0] + 1.9, 0.9], 7, 15.8, { ads: s[1], t: 8 + i }); });
     }
   });
+  L.ts.halve(['paramount'], 2, 31);
 })();

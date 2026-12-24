@@ -23,10 +23,11 @@ The quality lead answers to the director, never to the build lead: whoever makes
 
 ## Size
 
-As few as the work needs, and under ten unless the owner asks for more, since every agent uses up the owner's allowance.
-- **Usual:** build lead, quality lead, and two to four specialists.
-- **New game, or a new look:** add the design lead and up to three more specialists.
-- A lead with only one specialist isn't needed: the director leads that part directly.
+Ten agents for each game or application, not counting the director (Arjun, December 2026): the three leads and seven specialists. A usual
+seven: structure, behaviour or features, measuring, online play, speed and phones, playing it as a beginner, and a fresh reviewer. Change the
+seven to fit the project, and start each one when there is work for it, not before: ten on the team doesn't mean ten at once.
+- Small fixes, text changes and questions still get no team.
+- One team is working at a time on one machine, or two when neither is running browsers.
 
 ## How it runs
 
@@ -48,6 +49,30 @@ which also wakes an agent that has finished, with its memory intact.
    Faults go to the build lead, and only the parts that changed are tested again.
 7. **Director:** check the important claims again personally, run the final tests, then commit, open the one pull request and merge under
    the rules in `CLAUDE.md`.
+
+## Scores and cuts
+
+Arjun wants every specialist measured by their manager, and the worst one cut (December 2026).
+
+- **The meter:** 100 points. Finished 30 (complete, by the meaning of done they were given), correct 30 (holds up when the lead reads it and runs
+  the tests), little rework 15, honest report 15 (says what failed and what is unsure), kept to its job 10 (own files, rules, machine limits).
+- **Who scores:** each specialist's own lead, after the work is delivered and the lead has checked it, never before. Leads aren't scored or cut:
+  the director replaces one who isn't managing. Each score is saved in the project folder as `scores/<name>.json`
+  (`done`, `right`, `clean`, `report`, `lane`, and `why`: the evidence in a sentence or two).
+- **Fair:** every score points at something real. A fault reported honestly costs less than one the lead finds. The director reads the work behind
+  the lowest scores before acting. Workers are told to do the job well, not to aim for points.
+- **The cut:** at the end of each review the lowest scorer is cut. The director writes down who takes over its files, stops it, and never wakes it again.
+  On a tie, the lower "correct" goes. Good work it handed in stays. Nobody is cut in the middle of a task, or while they are the only one who can
+  finish a measurement. If its work isn't finished, a fresh agent gets a better brief: agents share the same abilities, so a poor result often means
+  a poor brief.
+
+## The board
+
+The owner watches the team on a private page, the "Agent team board" (find it with `list_artifacts`; it belongs to Arjun). It redraws itself when the
+data changes, so never publish the page again just to update it: write one document per project with `db_write`, path `projects/<project>`.
+Update it when someone starts, delivers, is scored or is cut, and at every new stage. The document: `name`, `goal`, `stage`, `updated` (UTC, ISO),
+`agents` (each `id`, `level` upper/middle/lower, `boss`, `name`, `task`, `files`, `status`, and once scored `score` with the five numbers, and `why`)
+and `log` (each `when`, `what`). Leave `score` out until a lead has really given one. If the page can't be reached, show the same as a table in the chat.
 
 ## Rules for everyone
 

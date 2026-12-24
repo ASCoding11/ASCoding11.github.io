@@ -54,7 +54,7 @@
   function hall(k, F, a, b, d, h) { H.doors(k, a, b, d + 0.06, h); F.sg([a, d, b, d], 0.12, h + 0.85, { kind: 'shops', ads: ['lobby'], b: 7, off: 0, rim: 0 }); }
 
   // ------------------------------------------------------------------ north side, first half: three theatres
-  L.add('fortysecondN', { x: -88, z: 207, near: 260, high: 30, cut: [[-67, 213, 3], [-91, 204, 3]],
+  L.add('fortysecondN', { local: true, x: -88, z: 207, near: 260, high: 30, cut: [[-67, 213, 3], [-91, 204, 3]],
     shell: function (k) {
       var i, F, e;
       // the old theatre of 1900 (ours: the New Triumph): a stoop from both sides up to a door with a carved gable, round windows under a dark iron cornice, its name in letters of gold on the roof
@@ -98,7 +98,7 @@
   });
 
   // ------------------------------------------------------------------ north side, second half: the studios, the cinema, the hotel's folded wing at Eighth Avenue
-  L.add('west42', { x: -190, z: 210, near: 280, high: 60, cut: [[-187.8, 203.8, 4], [-131, 213, 3]],
+  L.add('west42', { local: true, x: -190, z: 210, near: 280, high: 60, cut: [[-187.8, 203.8, 4], [-131, 213, 3]],
     shell: function (k) {
       var i, j, F, A = [-139.4, 192.7, -139.4, 221.9, -116.5, 221.9, -116.5, 192.7]; H.solid(k, A, 55); H.shops(k, A, 5.6, ['burger', 'lobby', 'coffee'], { b: 7.5 }); k.prism([-139.4, 192.7, -139.4, 219.6, -116.5, 219.6, -116.5, 192.7], 5.6, 54.6, 'fsStud', { top: 'tsRoof', fl: 11 }); k.box(-128, 201, 9, 12, 54.6, 58.4, 'tsLouvre', { top: 'tsRoof' }); k.prism([-139.4, 219.6, -139.4, 221.9, -116.5, 221.9, -116.5, 219.6], 5.6, 6.2, 'tsDark', { top: 'tsRoof' });
       // a net of steel blades before the glass, a floor of clear glass showing under each; at night every window its own colour
@@ -229,4 +229,5 @@
       blade(k, -185.6, 253.3, -1, 9.9, 1, 2.5, 9.6, 21, 'EMPIRE', 'fsIron', 'fsYelL', 1.36, 'fsNeonR'); k.flood = null; F.off();
     }
   });
+  L.ts.late([L.by.fortysecondN, L.by.west42]); L.ts.halve(['fortysecondS', 'fortysecondW'], 2);
 })();
