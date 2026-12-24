@@ -306,6 +306,40 @@
   } };
   P('RedD', 'brick', '#6a3f33');
 
+  // ------------------------------------------------------------------ 51st Street, the picture palace of 1930: almost no windows. At its east end, over the doors, a tower of grey-brown brick between two fluted pillars, dark stripes up it and squares on top; the long
+  // wall beside it has one great framed panel, a row of dark ovals between stepped corbels and a hood of green copper. The canopy is a black box with two edges of brass
+  P('Taupe', 'brickbuff', '#7f7566'); P('TaupeD', 'brickbuff', '#574e43'); P('Copper', 'stucco', '#43594f', { rough: 0.7 }); P('Brass', 'stucco', '#b98a45', { metal: 0.6, rough: 0.4 });
+  FR.HOLLOWAY = { base: 'tfTaupe', m: [0.83, 13], back: 1, canopy: function (k, h) { var b = bx(k), F = h.F, c = 16.5; b(c, F + 2, 15.6, 4, 4.6, 8, 'tfBlackP'); [[4.4, 4.65], [7.95, 8.3]].forEach(function (y) { b(c, F + 2, 16, 4.3, y[0], y[1], 'tfBrass'); }); h.bulbs(c - 7.6, c + 7.6, 4.4, 3.8); k.letters('HOLLOWAY', c, 6.05, F + 4.04, 1.05, 'tsWarm', { r: 0.55 });
+    [-6.3, 6.3].forEach(function (u) { [[1.5, 'tsWarm'], [1.1, 'tfBlackP'], [0.75, 'tsWarm']].forEach(function (q, i) { k.box(c + u, F + 4.02 + i * 0.02, q[0], 0.06, 6.3 - q[0] / 2, 6.3 + q[0] / 2, q[1], { plain: true }); }); }); }, draw: function (k, h) {
+    var b = bx(k), F = h.F, T = h.H, c = 16.5, i, u, y; if (!h.fine) {
+      k.wall(h.b, F, h.a, F, h.y0, T, 'tfTaupe', { plain: true }); close(k, h, 'tfTaupe', T); b(0, F - 0.1, h.W, 0.5, T - 0.2, T, 'tfTaupeD'); [2.2, 3.4].forEach(function (y) { b(-8, F + 0.03, 33.9, 0.1, y, y + 0.28, 'tfTaupeD'); });
+      // the tower
+      b(c, F + 0.2, 16.2, 0.6, h.y0, T + 1.7, 'tfTaupe'); [-3.1, 0, 3.1].forEach(function (u) { b(c + u, F + 0.52, 2.1, 0.12, 8.3, 17.1, 'tfTaupeD'); b(c + u, F + 0.56, 1.05, 0.12, 8.3, 16.5, 'tfTaupe'); b(c + u, F + 0.52, 1.8, 0.12, 18, 19.8, 'tfTaupeD'); b(c + u, F + 0.56, 1.05, 0.12, 18.4, 19.4, 'tfTaupe'); b(c + u, F + 0.6, 0.45, 0.12, 18.7, 19.1, 'tfTaupeD'); });
+      [-6.3, 6.3].forEach(function (u) { b(c + u, F + 0.55, 2.2, 0.5, 5, 18, 'tfLimeP'); b(c + u, F + 0.7, 2.5, 0.9, 18, 20.4, 'tfCarve'); b(c + u, F + 0.7, 2.1, 0.9, 20.4, 21.4, 'tfLimeP'); });
+      // the framed panel, the ovals, the copper hood
+      [[7, 7.3], [15, 15.3]].forEach(function (y) { b(-11.5, F + 0.05, 21, 0.14, y[0], y[1], 'tfTaupeD'); }); [-22, -1].forEach(function (u) { b(u, F + 0.05, 0.3, 0.14, 7, 15.3, 'tfTaupeD'); });
+      b(-11.5, F + 0.75, 23.2, 1.5, 19.1, 19.5, 'tfCopper'); k.quad([-23.1, 19.5, F + 1.5], [0.1, 19.5, F + 1.5], [0.1, 20.4, F], [-23.1, 20.4, F], 'tfCopper', { plain: true });
+      for (i = 0; i < 9; i++) { u = -21.6 + i * 2.53; if (i < 8) k.poly([[-0.35, 0], [0.35, 0], [0.6, 0.35], [0.6, 1.45], [0.35, 1.8], [-0.35, 1.8], [-0.6, 1.45], [-0.6, 0.35]].map(function (p) { return [u + 1.26 + p[0], 16.6 + p[1], F + 0.04]; }), 'tfIron'); b(u, F + 0.45, 0.6, 0.9, 17.6, 19.1, 'tfTaupeD'); }
+      [[5.6, 1.4], [9.2, 1.4], [12.8, 1.4], [-23.8, 0.7]].forEach(function (q, i) { b(i < 3 ? 4.6 : q[0], F + 0.03, q[1], 0.1, i < 3 ? q[0] : 9, (i < 3 ? q[0] : 9) + 2.1, 'tfIron'); if (i < 3) b(4.6, F + 0.1, 1.8, 0.3, q[0] - 0.25, q[0], 'tfTaupeD'); }); [6.9, 7.4, 7.9].forEach(function (u) { b(u, F + 0.05, 0.22, 0.2, 5, T - 0.4, 'tfLimeP'); }); [16, 19.2].forEach(function (y) { k.poly([0, 1, 2, 3, 4, 5, 6, 7].map(function (j) { return [4.6 + Math.cos(j * PI / 4) * 0.55, y + Math.sin(j * PI / 4) * 0.55, F + 0.08]; }), 'tfCopper'); });
+      b(-5.6, F + 0.04, 1.7, 0.12, 0, 2.9, 'tfIron'); b(3.6, F + 0.04, 1.7, 0.12, 0, 2.9, 'tfIron');
+    } else {
+      [-6.3, 6.3].forEach(function (u) { for (i = -3; i < 4; i++) b(c + u + i * 0.3, F + 0.85, 0.15, 0.14, 8.3, 17.9, 'tfLimeP'); k.lathe(c + u, F + 1.15, [[0, 18.2], [0.45, 18.7], [0.65, 19.5], [0.5, 20], [0.7, 20.2], [0, 20.3]], 8, 'tfLimeP'); }); for (i = 0; i < 9; i++) { u = -21.6 + i * 2.53; for (y = 0; y < 5; y++) b(u, F + 0.4 - y * 0.07, 0.62 - y * 0.05, 0.8 - y * 0.15, 17.35 - y * 0.3, 17.55 - y * 0.3, 'tfTaupeD'); }
+      teeth(k, c - 7.9, c + 7.9, F + 0.2, T + 1.7, T + 2, 'tfTaupeD', 0.8, 0.6); teeth(k, 0.6, 8.2, F, T, T + 0.3, 'tfTaupeD', 0.8, 0.5);
+    }
+  } };
+
+  // ------------------------------------------------------------------ the new wing beside the little palace on 48th (2022): dark panels set back, a pale box pushed out before them, a bay of glass in brass on its corner, a lit board and the name on edge
+  P('WingD', 'stucco', '#4b3a40', { jw: 2.4, jh: 0.9, rough: 0.5 }); P('WingP', 'stucco', '#b3a794', { jw: 1.6, jh: 2.2, rough: 0.6 }); S('tfBay', { kind: 1, bay: 2.8, fh: 2.15, w: 2.75, h: 2.05, sill: 0.05, n: 1, dep: 0.1, px: 1, py: 1, fr: 0.02, tex: 'stucco', wall: '#b98a45', mu: '#b98a45', gl: '#d8d2c4', bl: 0, e: 0, lit: 3 });
+  L.add('annex48', { local: true, x: 102, z: -235, near: 110, high: 19, cut: [],
+    shell: function (k) {
+      var b = bx(k), i; k.solid(102, -221, 5.7, 14.2, 0, 18.8); k.at(102, -235.3, PI); k.flood = H.WARM; k.prism([-5.7, -1.2, 5.7, -1.2, 5.7, -29, -5.7, -29], 0, 18.8, 'tfWingD', { top: 'tsRoof' }); b(1.6, -0.25, 8.2, 2, 3.7, 16.9, 'tfWingP'); b(1.6, -0.6, 8.2, 1.3, 0, 3.7, 'tfWingD');
+      b(-1.2, 0.35, 3.1, 1.4, 4.7, 16, 'tfBrass'); k.quad([-2.62, 4.95, 1.08], [0.22, 4.95, 1.08], [0.22, 15.75, 1.08], [-2.62, 15.75, 1.08], 'tfBay'); k.quad([-2.77, 4.95, -0.3], [-2.77, 4.95, 0.95], [-2.77, 15.75, 0.95], [-2.77, 15.75, -0.3], 'tfBay'); for (i = 0; i <= 5; i++) b(-1.2, 0.4, 3.2, 1.5, 4.8 + i * 2.18, 4.95 + i * 2.18, 'tfBrass');
+      b(3.3, 1.1, 3.7, 0.5, 7, 12, 'tfBlackP'); H.scr([102 - 1.55, -236.75, 102 - 5.05, -236.75], 7.1, 11.9, { kind: 'poster', ads: ['knock'], off: 0.02, rim: 0.1 });
+      for (i = 0; i < 3; i++) { b(-1.5 + i * 2.4, 0.08, 1.7, 0.12, 0.7, 3.1, 'tfBrass'); H.scr([102 + 1.5 - i * 2.4 + 0.75, -235.46, 102 + 1.5 - i * 2.4 - 0.75, -235.46], 0.8, 3, { kind: 'poster', ads: [['knock', 'duchess', 'automat'][i]], off: 0.02, rim: 0 }); } k.flood = null;
+      k.at(); H.bladeZ(k, 97.3, -236.05, -1, 12.6, 6.2, 'QUILL');
+    } });
+  H.late([L.by.annex48]);
+
   // ------------------------------------------------------------------ 165 West 46th Street, the actors' union: a narrow slice of marble with a long wedge of lit glass in it, point down, and steel hoods across
   S('tfAmber', { kind: 1, bay: 0.95, fh: 1.2, w: 0.9, h: 1.15, sill: 0.02, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#4a4236', mu: '#4a4236', gl: '#e0b878', bl: 0, e: 0, lit: 8 }); P('Marble', 'stone', '#a5988a', { jw: 3, jh: 1.35, rough: 0.5, grit: 0.25 }); P('Steel', 'stucco', '#9a9d9f', { metal: 0.7, rough: 0.35 });
   L.add('wedge165', { local: true, x: 70.5, z: -96, near: 130, high: 18, cut: [],

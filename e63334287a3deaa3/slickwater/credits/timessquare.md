@@ -337,3 +337,10 @@ playhouse front on 43rd Street (its name here is invented), compared with:
 - 52nd St 6th Av td 11 - 1285 Avenue of the Americas.jpg (Tdorante10, CC BY-SA 4.0)
 
 The street floors of 162 West 56th and 501 West 49th were not compared with a photograph.
+
+The playhouse on 51st Street (rebuilt: tower, pillars, panel, copper hood) and the new wing beside the one on 48th, compared with:
+
+- James Earl Jones Theater - 2025 (54816369318).jpg (ajay_suresh, CC BY 4.0)
+- Times Square Church (51494549693).jpg (ajay_suresh, CC BY 2.0)
+- Times Square Church Mar 2022 05.jpg (Epicgenius, CC BY-SA 4.0)
+- Times Square Church Mar 2022 06.jpg (Epicgenius, CC BY-SA 4.0)
