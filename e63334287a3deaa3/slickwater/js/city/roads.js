@@ -73,7 +73,7 @@
   function edge() {
     R.cuts = []; R.E.forEach(function (e) {
       if (e.P[0] < 1450 && e.P[e.P.length - 2] < 1450) return; var a = R.over(e.P[0], e.P[1]), b = R.over(e.P[e.P.length - 2], e.P[e.P.length - 1]); if (a > 0 && b > 0) { e.far = true; e.ok = false; return; }
-      if (a <= 0 && b > 0 && e.deck) { var s = 0, p = { x: 0, y: 0, z: 0, yaw: 0 }; while (s < e.L && R.over(R.at(e, s, 0, p).x, p.z) < 0) s += 2; e.shut = s; e.ok = false; R.cuts.push({ name: e.name, e: e, s: s, x: p.x, y: p.y, z: p.z, yaw: p.yaw, hw: e.deck.hw }); }
+      if (a <= 0 && b > 0 && e.deck) { var s = 0, p = { x: 0, y: 0, z: 0, yaw: 0 }; while (s < e.L && R.over(R.at(e, s, 0, p).x, p.z) < 0) s += 2; if (/^Manhattan Br/.test(e.name)) R.at(e, s = 846, 0, p); /* the line runs through its tower's gate, too narrow to turn a car in: shut before it */ e.shut = s; e.ok = false; R.cuts.push({ name: e.name, e: e, s: s, x: p.x, y: p.y, z: p.z, yaw: p.yaw, hw: e.deck.hw }); }
     }); RAMPS.forEach(function (i) { R.E[i].ok = false; });
   }
 
