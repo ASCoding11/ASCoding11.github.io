@@ -196,3 +196,4 @@ Corners where nothing gives cover within four steps on three sides or more (`tes
 ## Stuck with City Patrol behind you (`tests/stuck-check.js`)
 - A driver who hits a house, hesitates 0.8 to 2 s, then goes back and forth: before, 6 of 7 were arrested, some already 15 m away. Now none of 6. Whoever just sits there is still arrested, after 7.6 s.
 - In `js/police.js`: an officer at a car door needs 3 s (`A.door`; on foot still 1.35), and only a third as fast while you are on the pedals. Officers get out after 1.2 s next to a stopped car, not 0.4.
+- A locked car: "Hit" at its door breaks the window (`stepMelee` in `js/player.js`, `tests/window-check.js`), so a pad and a phone have the quick way in that F is on a keyboard. A hint says so, twice at most.

@@ -67,7 +67,8 @@
   // aim itself, so the round goes where the cross is. A thumb can't hold a third button, so on a touch screen it drifts much less instead.
   // Half a second in with nothing moved, it has grown to full: a quick shot is not punished
   var br = C.breath = { left: 4, held: false, out: false, k: 0, y: 0, p: 0, t: 0 };
-  RP.sys.add('breath', { order: 95, init: function () { if (RP.Hints) RP.Hints.add('breath', { on: 'foot', keys: ['sprint'], pad: ['sprint'], t: 'Hold your breath: the scope stays still', wait: 0.6, when: function () { return C.scoped; }, done: function () { return br.used; } }); } });   // (hints.js is loaded after this file)
+  var broke = false; RP.on('broke', function (o) { if (o.kind === 'window' && o.by === RP.G.player) broke = true; });
+  RP.sys.add('breath', { order: 95, init: function () { if (RP.Hints) RP.Hints.add('window', { on: 'foot', keys: ['enter'], pad: ['melee'], t: 'Break the window: quick, but loud', touch: 'Hit: break the window. Quick, but loud', wait: 1.2, when: function (p) { return !p.stealth && !!RP.Use.best && RP.Use.best.id === 'kerb'; }, done: function () { return broke; } }); if (RP.Hints) RP.Hints.add('breath', { on: 'foot', keys: ['sprint'], pad: ['sprint'], t: 'Hold your breath: the scope stays still', wait: 0.6, when: function () { return C.scoped; }, done: function () { return br.used; } }); } });   // (hints.js is loaded after this file)
   function breathe(p, dt) {
     var I = RP.In, y = 0, q = 0;
     if (C.scoped && p.alive) {
