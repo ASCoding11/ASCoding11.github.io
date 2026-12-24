@@ -56,6 +56,18 @@ breach: before, he saw you two to four seconds after you got control, even if yo
 Warzone builds its map from the same mission (Night Drop; Warzone ignores `light`). `fig` is what makes a man stand
 out at 30 m on Low: measure it with `tests/play.js --sight` after any change to a mood.
 
+**No last stand wins itself (24 December 2026):** a mission's `lean` (a share of the squad's usual aim, `squad.js`)
+applies once you have not fired or thrown for 15 s. Night Drop's rally point, Bridge at Dawn's hold, The Battery's
+roof and The Crossroads' first attack and yard have 0.25. Standing still through them on Regular used to win about
+half the time at Night Drop, always in the bridge's first attack, and always at the battery and in the yard. Now it
+loses most of the time at the first three (at the battery the stair and the grenades do it, not this) and about one
+time in three in the yard, where the second tank is still to come. Somebody who fights notices nothing.
+
+**Sound after leaving the page (24 December 2026; test: `tests/sound.js`):** `audio.js` itself stops the sound when the
+page is hidden and starts it again on the way back. An iPhone allows that only from inside a touch, and its context is
+then `interrupted`, not `suspended`, so every touch, click or key asks again until it runs, except behind the pause
+menu. Before, only Resume did, and a film, the death screen, the title and a Warzone match stayed silent.
+
 **Officers, grenadiers and runners (23 December 2026):** `js/jobs.js`, campaign only (index.html does not load it
 for Warzone, and `enemy.js` works without it). `MIX` says which mission has which, `N` holds the timings. The
 officer has the only cap, the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
@@ -205,7 +217,11 @@ nearest of them. Once the alarm is raised Hale and Marsh run in from the road to
 the enemy shells his own compound, so the run to the treeline is under fire. The generator is optional: blowing it
 kills the floodlights and the sweeping searchlight. The searchlight spots you if you stand in its beam for about
 half a second. Once the compound is alerted the radio calls the artillery: a 2:30 clock under the objective; if it
-runs out, a barrage lands on you and the mission fails. Since December 2026 it is the winter map (mood `snow`: see
+runs out, a barrage lands on you and the mission fails. The clock stands still while a charge burns on the
+transmitter, and coming back in gives at least 90 s of it (`BACK`; 45 s before 24 December 2026). The barrage is
+never carried over a checkpoint: until that day, blowing the mast as the barrage began saved a checkpoint that ended a
+second after every retry, for good, and `onBegin` also mends a save already caught in it (test: `play.js radiomast`).
+Since December 2026 it is the winter map (mood `snow`: see
 The worn world below), its yard crowded with a burning lorry, a burnt car, sandbags and craters, a knocked-out tank
 on the road in, and trees down in the woods.
 
@@ -334,7 +350,11 @@ spot at the foot of the stair, which `__mo.reach()` checks instead of a spot rou
 about 45 m, then sinks slowly and drifts for 48 s, and the sky's fill light goes up to half way to red while it
 burns (`tint()` in the map, on `MO.sky.hemi`). Then hold the roof for 60 s (`HOLD`, a "Hold" clock under the
 objective) against three counter-attacks, at 1, 21 and 41 s, up the road and along the trench line, the last the
-biggest. Meanwhile the ships' shells land two at a time every 4 to 7 s on the road, the fields and the trench line,
+biggest. From the second on, one man at a time comes up the stair after you (`comeUp`, with `enemy.js`'s `climb`, as at
+the Rail Yard), called out as he steps onto it, the next a few seconds after he is down; and grenadiers can reach the
+roof (`lob` aims at the floor you stand on, not at the ground under it). The minute runs only within 14 m of the post.
+Until 24 December 2026 nobody could get at you up there and standing in the middle of the roof won it every time.
+Meanwhile the ships' shells land two at a time every 4 to 7 s on the road, the fields and the trench line,
 never within 26 m of you, each with the falling whistle 1.1 s before it lands; a shell kills soldiers within 10 m
 and can hurt you within 9 m if nothing is in the way. When the minute is up, go down the stair and along the beach
 to the boat (`exitHold`): once you reach it the coxswain shouts you in, nothing can hurt you, and 2.5 s later the

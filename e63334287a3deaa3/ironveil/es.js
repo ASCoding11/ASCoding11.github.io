@@ -85,7 +85,7 @@
     'Lights out. That will make them jumpy, and half blind.': 'Sin luces. Eso los pondrá nerviosos y medio ciegos.',
     'We heard that from the treeline. Coming in!': 'Lo oímos desde la arboleda. ¡Vamos para allá!', 'They are shelling their own compound to get you. Do not stop.': 'Bombardean su propio recinto para darte. No te detengas.',
     'They are on the set. Calling the guns. You have two and a half minutes.': 'Están en la radio. Llaman a los cañones. Tienes dos minutos y medio.',
-    'Guns called: {t}': 'Cañones pedidos: {t}', 'Incoming!': '¡Obuses!', 'Spotted by the searchlight!': '¡Te vio el reflector!', 'The guns found you.': 'Los cañones te encontraron.',
+    'Guns called: {t}': 'Cañones pedidos: {t}', 'Incoming!': '¡Obuses!', 'Spotted by the searchlight!': '¡Te vio el reflector!', 'The clock ran out and the guns found you. Blow up the transmitter and the clock stops.': 'Se acabó el tiempo y los cañones te encontraron. Vuela el transmisor y el reloj se para.',
     'You go back in from your last charge.': 'Vuelves a entrar desde tu última carga.', 'You go back in from the woods.': 'Vuelves a entrar desde el bosque.',
     'The mast is down and the radio is silent. The guns stay blind until dawn.': 'El mástil cayó y la radio calla. Los cañones siguen ciegos hasta el amanecer.',
     // ---- mission 2, Bridge at Dawn
@@ -160,7 +160,7 @@
     // ---- mission 1, Night Drop: the trenches, the nests, the rally point
     'You came down three miles off the drop zone. The flak battery in this hamlet is tearing up the second wave. Fight through its trenches, spike its three guns, then hold the rally point.': 'Caíste a cinco kilómetros de la zona de salto. La batería antiaérea de esta aldea está destrozando a la segunda oleada. Ábrete paso por sus trincheras, inutiliza sus tres cañones y defiende el punto de reunión.',
     'Spike the gun in the farmyard': 'Inutiliza el cañón del corral', 'Spike the gun in the orchard': 'Inutiliza el cañón del huerto', 'Spike the gun by the church': 'Inutiliza el cañón junto a la iglesia',
-    'Hold the rally point': 'Defiende el punto de reunión', 'Hold: {t}': 'Aguanta: {t}', 'Stay near the cross': 'No te alejes de la cruz', 'Trench': 'Trinchera', 'Ruin': 'Ruina',
+    'Hold the rally point': 'Defiende el punto de reunión', 'Hold: {t}': 'Aguanta: {t}', 'Stay near the cross': 'No te alejes de la cruz', 'Stay near the post': 'No te alejes del puesto', 'One on the stair': 'Uno en la escalera', 'Trench': 'Trinchera', 'Ruin': 'Ruina',
     'Three guns, all dug in. The farmyard first, then the orchard, then the one by the church.': 'Tres cañones, todos atrincherados. Primero el corral, luego el huerto y después el de la iglesia.',
     'A machine gun covers the lane. Take the trench across the field: it runs into the farm.': 'Una ametralladora cubre el sendero. Ve por la trinchera que cruza el campo: llega hasta la granja.',
     'Machine gun! Get off the lane. Use the trench.': '¡Ametralladora! Sal del sendero. Usa la trinchera.',

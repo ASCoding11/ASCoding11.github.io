@@ -1178,11 +1178,12 @@
   };
 
   function init() {
-    if (ctx) { if (!paused && ctx.state === 'suspended') ctx.resume(); return; }
+    if (ctx) { wake(true); return; }
     const AC = W.AudioContext || W.webkitAudioContext;
     if (!AC) return;
     try { ctx = new AC({ latencyHint: 'interactive' }); } catch (e) { try { ctx = new AC(); } catch (e2) { ctx = null; return; } }
     if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.addEventListener) ctx.addEventListener('statechange', () => { if (ctx.state === 'running' && (paused || away)) hush(); });      // (a phone that starts it again by itself, behind the pause menu)
     // buses -> trim -> gentle compressor (it adds about 3 dB of its own to anything under its threshold) -> make-up -> tanh soft clip -> master volume
     const trim = ctx.createGain(); trim.gain.value = MIX_IN;
     const comp = ctx.createDynamicsCompressor();
@@ -1414,10 +1415,26 @@
     }
   }
 
-  function pause(on) {
-    paused = !!on;
-    if (!ctx) return;
-    if (paused) { if (ctx.state === 'running') ctx.suspend(); } else if (ctx.state !== 'running') ctx.resume();
+  function pause(on) { paused = !!on; if (on) hush(); else wake(true); }
+
+  /* Leaving the page and coming back (another app, a call, the lock screen, another tab). Away, the sound stops, whatever the game was doing.
+     Back, it has to be started again, and an iPhone allows that only from inside a touch: there the context is 'interrupted' (not
+     'suspended'), and a resume() from anywhere else is refused without a word. So it is asked for as you come back, and again at every
+     touch, click or key until it runs. After some calls the iPhone says 'running' while the clock stands still: then the next touch
+     stops it and starts it once more. Until 24 December 2026 only the Resume button did any of this, so after leaving during a film, on
+     the death screen or in a Warzone match the game stayed silent. Test: tests/sound.js */
+  let away = false, stuck = false, seenT = 0;
+  const quiet = (p) => { if (p && p.catch) p.catch(() => {}); return p; };
+  function hush() { if (ctx && ctx.state === 'running') quiet(ctx.suspend()); }
+  function wake(byHand) {
+    if (!ctx || paused || away || ctx.state === 'closed') return;
+    if (ctx.state !== 'running') { stuck = false; quiet(ctx.resume()); return; }
+    if (stuck && byHand) { stuck = false; const p = quiet(ctx.suspend()), go = () => { if (!paused && !away) quiet(ctx.resume()); }; if (p && p.then) p.then(go, go); else go(); check(); } }
+  function check() { if (!ctx) return; seenT = ctx.currentTime; setTimeout(() => { stuck = !paused && !away && ctx.state === 'running' && ctx.currentTime === seenT; }, 700); }      // is its clock really going?
+  if (W.document && document.addEventListener) {
+    const back = () => { const h = document.hidden; if (h) { away = true; hush(); } else { away = false; if (ctx) { wake(false); check(); } } };
+    document.addEventListener('visibilitychange', back); W.addEventListener('pagehide', () => { away = true; hush(); }); W.addEventListener('pageshow', back);
+    for (const n of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) W.addEventListener(n, () => { if (ctx && (stuck || ctx.state !== 'running')) wake(true); }, { capture: true, passive: true });
   }
 
   if (MO.on) MO.on('thunder', () => play('thunder', { delay: 1 + Math.random() * 2 }));
