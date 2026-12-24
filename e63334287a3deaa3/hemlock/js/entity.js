@@ -415,7 +415,7 @@
   // ------------------------------------------------------------------ getting hurt
   // quiet = true for slow drains (hunger, poison, fog): no flinch, no hit effect
   P.hurt = function (dmg, cl, quiet) {
-    if (!this.alive || dmg <= 0) return;
+    if (!this.alive || dmg <= 0 || HK.Match.phase === 'end') return;      // (once it is won nothing hurts anybody any more)
     this.hp -= dmg;
     if (cl && cl.aid != null) { this.lastHitBy = cl.aid; this.lastHitW = cl.w || ''; this.lastHitT = HK.now(); }
     if (cl && cl.kind) { this.ouchK = cl.kind; this.ouchT = HK.Match.time(); }                     // (what last hurt me: a bot learns from it)
@@ -428,6 +428,7 @@
   P.die = function (cl, clung) {
     if (!this.alive) return;
     clung = clung || !!this.climb;
+    if (this.sleeping && this.isLocal) HK.emit('sleep', false);       // (the dark over the screen goes: there is a match to watch)
     const perch = !clung && W.perchOf(this.pos.x, this.pos.z, this.pos.y, PF.up);     // (up a tree: see PF)
     this.alive = false; this.sleeping = false; this.climb = null; this.deadT = 0; this.pf = null;
     // falls away from whoever struck the blow (mostly): onto the back if it came from in front. Whoever dies sitting or

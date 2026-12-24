@@ -24,7 +24,7 @@ const look = id => async b => {
   ok(r.calls[0] <= CALLS, id + ': draw calls', r.calls); ok(r.tris[1] <= TRIS, id + ': triangles', r.tris); ok(r.over <= r.n * OVER, id + ': few views over the budget', r.over);
 };
 run({
-  villa: look('villa'), piazza: look('piazza'), chase: look('chase'), tail: look('tail'), free: look('free'),
+  villa: look('villa'), piazza: look('piazza'), chase: look('chase'), tail: look('tail'), door: look('door'), free: look('free'),
   // every plant and scanned rock in the picture is drawn, once, and the near ones in their finer shapes (flora.js)
   async crowns(b) {
     const p = await same(b), r = await p.evaluate(() => {

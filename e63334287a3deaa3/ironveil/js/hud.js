@@ -18,9 +18,10 @@
     MO.on('hit', (head, killed) => { const h = el.hitm; h.className = ''; void h.offsetWidth; h.className = 'on' + (killed ? ' kill' : '');
       MO.audio && MO.audio.play(killed ? 'killmark' : 'hitmark', { vol: 1, pitch: head ? 1.12 : 1 }); });      // (a tick you hear as well as see; higher for the head)
     MO.on('hurt', (n, fx, fz) => { const P = MO.player, a = Math.atan2(fx - P.pos.x, fz - P.pos.z), rel = MO.angDiff(P.yaw + Math.PI, a); const d = el.dmg[dmgI++ % 3]; d.style.transform = 'rotate(' + (-rel * 180 / Math.PI) + 'deg)'; d.className = ''; void d.offsetWidth; d.className = 'on'; });
-    MO.on('msg', (t) => H.msg(t));
+    MO.on('msg', (t) => H.msg(t)); el['h-wave'].addEventListener('animationend', () => { el['h-wave'].className = 'h-wave'; });      // (.on only while the red words are there)
     MO.on('capped', () => { const e = el['h-hp']; e.classList.remove('cap'); void e.offsetWidth; e.classList.add('cap'); });      // the cap just dropped (player.js, worn down): the lost end of the bar flashes
-    if (MO.touch) document.body.classList.add('touch');
+    document.body.classList.toggle('touch', MO.touch);
+    MO.on('touch', () => { document.body.classList.toggle('touch', MO.touch); MO.R.zoom(); rd.t = 0; if (hs.cur) hintReset(); if (mapOn) mapKey(); });      // (input.js: from fingers to the mouse and keys, or back)
   };
   H.show = (on) => { el.hud.classList.toggle('on', on); hintReset(); if (on) { rd.t = 0; rd.chk = 0; }      // (the radar: drawn on the first frame back)
     el.touch.classList.toggle('on', on); if (!on) { el.scope.style.opacity = 0; last.zk = 0; } if (!on) { mapOn = false; el.touch.classList.remove('map'); document.getElementById('h-map').classList.remove('on'); el.radio.classList.remove('under'); } if (!on) { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; } };
@@ -238,7 +239,7 @@
     radar(dt);
     // crosshair opens with spread, hides when aiming
     const g = 5 + (W.spread || 0.03) * 520; el.cross.style.opacity = P.aimK > 0.5 || P.sprintK > 0.6 || W.reloading || W.busy || !P.alive ? 0 : 0.85;
-    const ad = P.aimK > 0.6 && !W.reloading && P.alive && !W.scope ? 1 : 0; if (last.ad !== ad) { last.ad = ad; document.getElementById('ads').style.opacity = ad; }
+    const ad = P.aimK > 0.6 && !W.reloading && P.alive && !W.scope ? 1 : 0; if (last.ad !== ad) { last.ad = ad; const e = document.getElementById('ads'); e.style.opacity = ad; e.classList.toggle('line', !!W.line); }
     // the scope: the mask and reticle fade in as the eye reaches it; under it, how to steady it and how much breath is left
     const zk = Math.round(MO.smoother((W.scopeK - 0.25) / 0.6) * 50) / 50; if (last.zk !== zk) { last.zk = zk; el.scope.style.opacity = zk; el['t-steady'].classList.toggle('show', zk > 0.5); }
     if (zk > 0) { const hint = W.gasping ? MO.T('Catch your breath') : W.holding ? '' : MO.touch ? MO.T('Hold Steady to hold your breath') : MO.T('Hold {k} to hold your breath', { k: MO.settings.keys === 'mac' ? 'Control' : 'Shift' });
@@ -276,7 +277,7 @@
       v.set(m.x, m.y || 1.6, m.z).project(cam); const behind = v.z > 1;
       if (behind || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || dist < 3) { k.d.style.display = 'none'; continue; }
       if (m.cls !== undefined && k.cl !== m.cls) { k.cl = m.cls; k.d.classList.remove('f', 'e'); if (m.cls) k.d.classList.add(m.cls); }
-      const mx = (v.x * 0.5 + 0.5) * vw, hw = 9 + Math.max(m.label.length * 9.5, 30) / 2; let my = (-v.y * 0.5 + 0.5) * vh; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) my = bb.bottom > vh / 2 - 60 && Math.abs(mx - vw / 2) < 110 && !MO.mp ? bb.top - 22 : bb.bottom + 38;
+      const mx = (v.x * 0.5 + 0.5) * vw, hw = 9 + Math.max(m.label.length * 9.5, 30) / 2; let my = (-v.y * 0.5 + 0.5) * vh; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) my = bb.bottom > vh / 2 - 60 && Math.abs(mx - vw / 2) < 110 && !MO.mp ? bb.top - 28 : bb.bottom + 38;
       k.d.style.display = ''; k.d.style.transform = 'translate(' + (mx - 20).toFixed(1) + 'px,' + (my - 34).toFixed(1) + 'px)'; k.d.style.opacity = MO.clamp(dist / 14, 0.25, 0.9) * (1 - 0.7 * P.aimK);
       const ds = Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; }
       if (!m.col) seen.push({ k: k, x: mx, y: my, r: (m.opt ? 1e4 : 0) + dist, w: 9 + Math.max(m.label.length * 9.5, 30) }); }

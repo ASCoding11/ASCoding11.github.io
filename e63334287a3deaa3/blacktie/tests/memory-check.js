@@ -29,5 +29,5 @@ const starts = (q, ids, worn) => async b => {
   for (const id in r.out) { const c = r.out[id]; if (process.env.Q) console.log(q, worn || '', id, c.map(x => x.join('/')).join('  '));
     ok(c.length < 40, id + ' (' + q + (worn ? ', ' + worn : '') + '): starting it again leaves nothing behind', c.map(x => x.join('/')).join(' ')); }
 };
-run({ low: starts('low'), high: starts('high', ['villa', 'chase', 'tail', 'free', 'job-high', 'job-cases']),
+run({ low: starts('low'), high: starts('high', ['villa', 'chase', 'tail', 'door', 'free', 'job-high', 'job-cases']),
   worn: starts('high', ['villa', 'chase'], 's63f63g63c63'), worn2: starts('low', ['villa', 'chase'], 's64f63g63c64') });

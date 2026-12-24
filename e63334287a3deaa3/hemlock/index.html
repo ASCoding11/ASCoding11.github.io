@@ -403,7 +403,16 @@ body.touch.tips #msgs div:nth-child(n+3){display:none}
   body.touch #belt{left:calc(50% + 17px);gap:4px}body.touch .slot{width:40px;height:40px}body.touch .slot svg{width:29px;height:29px}
   body.touch #ammo{position:absolute;right:0;bottom:46px;height:24px;font-size:12px}
 }
-@media (orientation:portrait) and (max-height:720px){ body.touch:not(.tips) #big{top:342px!important} body.touch #open{top:calc(50% + 36px)}body.touch #ctext{top:calc(50% + 6px);font-size:20px} body.touch #msgs{left:72px!important;width:min(240px,calc(100vw - 150px))!important} }      /* (a short phone: the belt's column reaches up beside them) */
+@media (orientation:portrait) and (max-height:745px){      /* (a short phone upright: the column would reach down over Jump) */
+  body #tMore{top:calc(200px + env(safe-area-inset-top,0px));grid-template-columns:auto auto}
+  body.touch:not(.tips) #big{top:346px!important}
+  body.touch #msgs{left:72px!important;width:calc(100vw - 196px)!important}body.touch #msgs div{font-size:14px;line-height:1.2}      /* (between the belt and the two columns) */
+}
+@media (orientation:portrait) and (max-height:600px){      /* (shorter still, with the browser's own bars: smaller, and the belt under Menu) */
+  body #tMore{gap:4px}body #tMore .tb{width:40px;height:40px;font-size:12px}
+  body.touch .slot{width:40px;height:40px}body.touch .slot svg{width:29px;height:29px}
+}
+@media (orientation:portrait) and (max-height:720px){ body.touch #open{top:calc(50% + 36px)}body.touch #ctext{top:calc(50% + 6px);font-size:20px} }      /* (a short phone: the belt's column reaches up beside them) */
 @media (orientation:portrait){
   /* upright: bars and counts across the top, compass under them; belt above the stick and buttons */
   body.touch #top{top:calc(88px + env(safe-area-inset-top,0px));width:min(220px,60vw)}
