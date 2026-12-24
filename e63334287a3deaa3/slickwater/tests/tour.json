@@ -671,5 +671,8 @@
 {"area": "downtown", "name": "The footbridge over Trinity Place", "at": [668, 1.7, 5948, 20, 10]},
 {"area": "downtown", "name": "Trinity Church, the tower", "at": [778, 1.7, 5915, 235, 28]},
 {"area": "downtown", "name": "The Exchange's corner door, Wall and New Street", "at": [816, 1.7, 5938, 155, 16]},
-{"area": "downtown", "name": "The post office from Barclay Street", "at": [676, 1.7, 5370, 225, 22]}
+{"area": "downtown", "name": "The post office from Barclay Street", "at": [676, 1.7, 5370, 225, 22]},
+{"area": "downtown", "name": "The stepped gables of South William Street", "at": [1012, 1.7, 6212, 75, 20]},
+{"area": "downtown", "name": "The half-timbered club, South William Street", "at": [1006, 1.7, 6222, 75, 18]},
+{"area": "downtown", "name": "The walled substation, West Broadway and Leonard Street", "at": [552, 1.7, 4735, 30, 6]}
 ]
