@@ -319,3 +319,13 @@ builders' fence, huts, a digger and earth; what lies behind the fence is made up
 
 The steel bollards at both ends of every plaza, the Patrol's steel barriers and the flower bed round the songwriter's statue: from the pictures of the square listed above. The rows follow the City's kerb lines; how far
 apart the posts stand, and where the barriers happen to be left, is our guess.
+
+750 Seventh Avenue (the boards over the shops, the number over the door, bright metal slopes on every setback; which setbacks is the City's data, how steep is judged by eye), 165 West 46th, 33 West 46th and the old
+playhouse front on 43rd Street (its name here is invented), compared with:
+
+- 1 Bryant Park Sep 2021 50.jpg (Epicgenius, CC BY-SA 4.0)
+- 33 West 46th Street (4688640248).jpg (Tony Hisgett from Birmingham, UK, CC BY 2.0)
+- 7 Av Feb 2022 04.jpg (Epicgenius, CC BY-SA 4.0)
+- 7 Av Feb 2022 18.jpg (Epicgenius, CC BY-SA 4.0)
+- 7 Av Feb 2022 22.jpg (Epicgenius, CC BY-SA 4.0)
+- Actors Equity Building 165 W46 in 2021 jeh.jpg (Jim.henderson, CC BY 4.0)

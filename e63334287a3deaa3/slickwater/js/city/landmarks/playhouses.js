@@ -291,4 +291,44 @@
   } };
   S('tfWarmW', { kind: 4, tex: 'stucco', wall: '#fff4dc', sp: '#efe6d2', glow: 1.3, grit: 0, rough: 0.4 }); S('tfGoldL', { kind: 4, tex: 'stucco', wall: '#ffcf60', sp: '#c99a30', glow: 1.3, grit: 0, rough: 0.4 }); P('GoldS', 'stucco', '#c9a02c', { rough: 0.6 });
   S('tfNeon', { kind: 4, tex: 'stucco', wall: '#ff4030', sp: '#b82a20', glow: 1.7, grit: 0, rough: 0.3 });
+
+  // ------------------------------------------------------------------ 43rd Street east of the square: only the old front was kept when the bank's tower went up behind it. Red brick like a house of 1770,
+  // round windows with many panes, flat pillars of stone, a deep band with the name, at the right a small gable over a round relief and an urn
+  FR.MERRYWICK = { base: 'tfRedB', m: [0.42, 14.5], back: 1, canopy: function (k, h) { var b = bx(k), F = h.F; b(-2.1, F + 1.7, 17, 3.3, 4.75, 5.35, 'tfIron'); b(-2.1, F + 1.7, 17.3, 3.6, 5.35, 5.5, 'tfBlackP'); h.bulbs(-10.4, 6.2, 4.75, 3.2); k.letters('MERRYWICK', -2.1, 5.8, F + 3.1, 1.25, 'tsWarm', { r: 0.5 }); }, draw: function (k, h) {
+    var b = bx(k), F = h.F, T = h.H, X = [-10.6, -5.9, -1.2, 3.5], i, Q = []; if (!h.fine) {
+      X.forEach(function (u, i) { Q.push(hole(u, 7.1, 1.4, 1.8)); if (i < 3) Q.push(arch(k, u, 10, 2, 3.4, 10)); }); field(k, h, h.a, h.b, h.y0, T, Q, 'tfRedB', 'tfSash', 0.35);
+      X.forEach(function (u, i) { b(u, F + 0.08, 1.8, 0.25, 8.95, 9.2, 'tfWhiteP'); b(u, F + 0.12, 2.5, 0.35, 9.7, 9.98, 'tfWhiteP'); hood(k, u, 12.4, 2, 0.2, F + 0.06, 'tfWhiteP', 10); b(u, F + 0.12, 0.4, 0.3, 13.35, 14, 'tfWhiteP'); [-1.25, 1.25].forEach(function (e) { b(u + e, F + 0.05, 0.5, 0.15, 12.2, 12.45, 'tfWhiteP'); }); if (i === 3) { k.poly(k.arch(0, 0, 1.9, 3.3, 10).reduce(function (o, v, j, A) { if (!(j & 1)) o.push([u + v, 10.05 + A[j + 1], F + 0.03]); return o; }, []), 'tfRedD'); } });
+      [-12.9, -8.25, -3.55, 1.15, 5.9, 7.3, 12.7].forEach(function (u) { pil(k, u, F, 6.4, 14.6, 0.85, u > 6 || u < -12 ? 'tfRedB' : 'tfRedB'); b(u, F + 0.22, 1.15, 0.45, 6.2, 7, 'tfWhiteP'); });
+      b(0, F + 0.12, h.W, 0.4, 14.6, 16.1, 'tfWhiteP'); ledge(k, h.a, h.b, F, 16.8, 'tfWhiteP', 0.9, 0.7); k.letters('MERRYWICK', -8.2, 15, F + 0.33, 0.75, 'tfShade', { r: 0.5 }); k.letters('THEATRE', 0.6, 15, F + 0.33, 0.75, 'tfShade', { r: 0.5 }); k.pediment(10, 16.8, F + 0.1, 6.4, 1.7, 0.8, 'tfWhiteP'); b(0, F - 0.1, h.W, 0.5, T - 0.25, T, 'tfWhiteP');
+      eye(k, 10, 12.4, F); k.poly(k.arch(0, 0, 1.2, 2.2, 8).reduce(function (o, v, j, A) { if (!(j & 1)) o.push([10 + v, 7.6 + A[j + 1], F + 0.03]); return o; }, []), 'tfIron'); urn(k, 10, 7.6, F + 0.35, 'tfWhiteP', 0.42); hood(k, 10, 9.3, 1.2, 0.18, F + 0.05, 'tfWhiteP', 8); close(k, h, 'tfRedB', T);
+    } else { teeth(k, h.a + 0.3, h.b - 0.3, F + 0.5, 16.15, 16.4, 'tfWhiteP', 0.42, 0.55); }
+    balcony(k, h, -12.2, 5.2, 6.95, 0.95);
+  } };
+  P('RedD', 'brick', '#6a3f33');
+
+  // ------------------------------------------------------------------ 165 West 46th Street, the actors' union: a narrow slice of marble with a long wedge of lit glass in it, point down, and steel hoods across
+  S('tfAmber', { kind: 1, bay: 0.95, fh: 1.2, w: 0.9, h: 1.15, sill: 0.02, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#4a4236', mu: '#4a4236', gl: '#e0b878', bl: 0, e: 0, lit: 8 }); P('Marble', 'stone', '#a5988a', { jw: 3, jh: 1.35, rough: 0.5, grit: 0.25 }); P('Steel', 'stucco', '#9a9d9f', { metal: 0.7, rough: 0.35 });
+  L.add('wedge165', { local: true, x: 70.5, z: -96, near: 130, high: 18, cut: [],
+    shell: function (k) {
+      var b = bx(k); k.at(70.6, -95.8, 0); k.solid(0, 0.3, 3.05, 0.3, 0, 17.4); k.flood = H.WARM; k.face(-3.05, 0.55, 3.05, 0.55, 0, [0, 0, 6.1, 0, 6.1, 17.4, 0, 17.4], [[3.05, 5.4, 5.15, 14.6, 0.95, 14.6]], 'tfMarble', { deep: 0.5, fill: 'tfAmber', rim: false }); k.flood = null; [[3.05, 1], [-3.05, -1]].forEach(function (e) { if (e[1] > 0) k.quad([e[0], 0, 0.55], [e[0], 0, 0], [e[0], 17.4, 0], [e[0], 17.4, 0.55], 'tfMarble', { plain: true }); else k.quad([e[0], 0, 0], [e[0], 0, 0.55], [e[0], 17.4, 0.55], [e[0], 17.4, 0], 'tfMarble', { plain: true }); }); b(0, 0.2, 6.1, 0.75, 17.4, 17.6, 'tfMarble');
+      b(0, 0.85, 4.6, 0.8, 14.5, 15.1, 'tfSteel'); b(0, 0.85, 4.2, 0.8, 11.7, 12.2, 'tfSteel'); b(0, 1.1, 4.8, 1.3, 4.1, 5, 'tfSteel'); k.quad([-2.2, 4.08, 1.7], [-2.2, 4.08, 0.6], [2.2, 4.08, 0.6], [2.2, 4.08, 1.7], 'tsWarm', { plain: true, n: [0, -1, 0] }); k.quad([-2, 0.05, 0.6], [2, 0.05, 0.6], [2, 4.1, 0.6], [-2, 4.1, 0.6], 'tfAmber'); k.letters('1560 BROADWAY', 0, 4.4, 1.77, 0.32, 'tfIron', { r: 0.6 });
+    },
+    detail: function (k) { var b = bx(k); k.at(70.6, -95.8, 0); H.doors(k, -1.9, 1.9, 0.72, 2.9); k.at(); } });
+
+  // ------------------------------------------------------------------ 33 West 46th Street: loft floors in a frame of white glazed clay like a cathedral's, two broad bays, pointed windows on top, pinnacles on the three piers.
+  // It stands before the house siderows.js builds; the shops below stay as they are there
+  S('tfLoft', { kind: 1, bay: 5, fh: 3.95, w: 4.95, h: 3.9, sill: 0.02, n: 3, mw: 0.14, dep: 0.04, px: 1, py: 2, fr: 0.06, tex: 'stucco', wall: '#2b2723', mu: '#2f2a25', bl: 0.35, e: 0, lit: 1.4 });
+  function finial(k, u, y, d, w, up, s) { var b = bx(k); b(u, d, w, w, y, y + up * 0.55, s); b(u, d, w * 1.25, w * 1.25, y + up * 0.5, y + up * 0.58, s); k.lathe(u, d, [[w * 0.62, y + up * 0.58], [0, y + up]], 4, s, { flat: true, a0: PI / 4, a1: PI * 2.25 }); }
+  L.add('gothic33', { local: true, x: 444.8, z: -98, near: 150, high: 37, cut: [],
+    shell: function (k) {
+      var b = bx(k), Y = 5.6, T = 33.7, h = { F: 0.45, x: 444.75, z: -97 }, i, j, q, H2 = [], C = [-2.85, 2.85]; k.at(444.75, -97, 0);
+      for (i = 0; i < 5; i++) C.forEach(function (c) { H2.push(hole(c, Y + 0.7 + i * 3.95, 4.9, 2.95)); }); C.forEach(function (c) { for (q = 0; q < 4; q++) { H2.push(hole(c - 1.86 + q * 1.24, 26, 0.92, 1.9)); H2.push([c - 1.86 + q * 1.24 - 0.46, 28.5, c - 1.86 + q * 1.24 + 0.46, 28.5, c - 1.86 + q * 1.24 + 0.46, 30.4, c - 1.86 + q * 1.24, 31.2, c - 1.86 + q * 1.24 - 0.46, 30.4]); } });
+      field(k, h, -6.13, 6.13, Y, T, H2, 'tfWhite', 'tfLoft', 0.3); [[6.13, 1], [-6.13, -1]].forEach(function (e) { var A = [e[0], Y, 0.45], B = [e[0], Y, -0.1], D = [e[0], T, -0.1], E = [e[0], T, 0.45]; if (e[1] > 0) k.quad(A, B, D, E, 'tfWhite', { plain: true }); else k.quad(B, A, E, D, 'tfWhite', { plain: true }); }); b(0, 0.15, 12.26, 0.75, T - 0.2, T, 'tfWhiteP');
+      [-5.75, 0, 5.75].forEach(function (u) { b(u, 0.6, 0.75, 0.5, u ? 0.1 : 5.4, T + 0.4, 'tfWhiteP'); finial(k, u, T + 0.3, 0.55, 0.7, 2.4, 'tfWhiteP'); [8.3, 25].forEach(function (y) { b(u, 0.95, 1, 0.5, y, y + 0.35, 'tfWhiteP'); b(u, 0.95, 0.7, 0.4, y + 0.35, y + 1.5, 'tfCarve'); finial(k, u, y + 1.5, 0.95, 0.5, 1.4, 'tfWhiteP'); }); });
+      b(0, 0.6, 12.2, 0.5, Y - 0.25, Y + 0.15, 'tfWhiteP'); b(0, 0.6, 12.2, 0.5, 25.2, 25.7, 'tfWhiteP'); b(0, 0.55, 12.2, 0.35, 31.9, 32.3, 'tfWhiteP');
+    },
+    detail: function (k) {
+      var b = bx(k), i, j; k.at(444.75, -97, 0); [-2.85, 2.85].forEach(function (c) { for (i = 0; i <= 5; i++) for (j = 0; j < 9; j++) b(c - 2.2 + j * 0.55, 0.52, 0.3, 0.16, 5.75 + i * 3.95 - (i === 5 ? 0.5 : 0), 6.15 + i * 3.95 - (i === 5 ? 0.5 : 0), 'tfCarve');
+        for (j = 0; j < 5; j++) { b(c - 2.48 + j * 1.24, 0.58, 0.2, 0.3, 25.7, 33.9, 'tfWhiteP'); if (j < 4) { finial(k, c - 1.86 + j * 1.24, 33.6, 0.5, 0.26, 0.95, 'tfWhiteP'); b(c - 1.86 + j * 1.24, 0.5, 0.8, 0.16, 32.5, 33.2, 'tfCarve'); } } }); k.at();
+    } });
 })();
