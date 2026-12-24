@@ -602,5 +602,10 @@
 {"area": "eastside", "name": "Park Avenue South from 32nd Street", "at": [887, 1.7, 1048, 165, 10]},
 {"area": "eastside", "name": "Madison Avenue from 27th Street", "at": [731, 1.7, 1440, 15, 10]},
 {"area": "eastside", "name": "29th Street west of Park Avenue South", "at": [870, 1.7, 1277, 275, 8]},
+{"area": "downtown", "name": "Water Street's towers from the river", "at": [1480, 40, 6150, 300, 12]},
+{"area": "downtown", "name": "88 Pine and 100 Wall Street", "at": [1255, 2, 5935, 130, 25]},
+{"area": "downtown", "name": "Gateway Plaza", "at": [120, 2, 5700, 140, 30]},
+{"area": "downtown", "name": "The high school on Chambers Street", "at": [130, 2, 5075, 320, 15]},
+{"area": "downtown", "name": "The biplane on the roof at 77 Water Street", "at": [1190, 122, 6150, 95, -35]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

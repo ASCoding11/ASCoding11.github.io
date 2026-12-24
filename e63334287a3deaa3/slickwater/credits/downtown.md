@@ -63,3 +63,5 @@ Heights, setbacks and roofs of the Downtown landmarks and loft rows were compare
 388 Greenwich Street (downtownwest.js) and Independence Plaza's three towers: shapes from the laser scan and the City's roofs, fronts from the same aerial photos.
 
 The old buildings outside the historic districts (downtownside.js): NYC Open Data, tax lots (PLUTO: address, year, storeys, class) and building footprints; wall colours measured on the government's aerial photos where a flight saw the wall, otherwise our guess, like the style of each front.
+
+The office towers of downtownoffice.js: shapes from the laser scan (NOAA) and the City's roofs, addresses and years from the tax lots (NYC Open Data), fronts from the aerial photos (USDA, New York State, New Jersey); the high school on Chambers Street also after street photos on Panoramax (motocultrice, CC BY-SA 4.0), only looked at. The table in the file says for each tower whether its front was read off a photo or is our guess.
