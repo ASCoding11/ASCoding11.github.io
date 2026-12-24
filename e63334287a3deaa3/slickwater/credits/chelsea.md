@@ -76,3 +76,5 @@ Third round: "23rd St 6th Av 15 - Masonic Hall" (the hall's foot, its door, the 
 29th and 30th Street: "29th St 6th Av 01" (Sixth Avenue below 29th, the east side), "Magnet Theater 254 W29 St jeh", "The Paul Hotel (53153461576)" and "The Paul 32 W29 2015 jeh", "8th & 30th (50474076502)" (the round corner with the pub), "345 Seventh Avenue (51193014566)", "251 West 30th Street entrance", "330 W30 Société Française de Bienfaisance jeh" (the old French hospital). Not followed: "29th St 7th Av 01 - NY Noby", whose houses have made way for a tower.
 
 31st Street: "1255 Broadway & W31st Street jeh", "Con Ed substation 14-22 West 31st Street", "250 W31 New York Terminal Service Plant jeh" (the old station's power house).
+
+35th to 39th Street: "980 Sixth Av 36 Street dusk jeh", "38th St 6th Av td (2018-04-06) 03, 05 and 06" (the little houses below 38th, the charcoal tower, the hotel's granite boxes), "39th St 6th Av td (2018-04-06) 04", "Comfort Inn 42 West 35th Street".
