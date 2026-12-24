@@ -2,7 +2,8 @@
  * Traffic (RP.Traffic): bystanders' cars driving both ways along the coast road (RP.map.driveLine), keeping right.
  *   - They follow their lane by steering at a point ahead, slow for bends, and brake for anything in the lane ahead
  *     (you, other cars, guards, bystanders), with a toot of the horn when you stand in their way.
- *   - Cars appear and leave out of sight in a window around the player (how many depends on the quality preset).
+ *   - Cars appear and leave out of sight in a window around the player (how many depends on the quality preset). Where their
+ *     road ends in view (mission 3 begins beside its western end) they pull over at the kerb, one behind the other, and wait.
  *   - F by a slow or stopped one pulls the driver out: they run off (unhurt, like every bystander) and the car is yours.
  *   - Shooting a car, ramming it, or a fight nearby (alert 3+) makes the driver pull over to the edge of the road, get out
  *     and run along it, so that the road stays open.
@@ -14,7 +15,7 @@
   'use strict';
   var T = THREE, M = RP.M, W = RP.W;
   var TR = RP.Traffic = { list: [], on: false };
-  var COUNT = { low: 4, medium: 7, high: 10 }, LANE = 1.65, EDGE = 1.6, WINDOW = 260;   // (LANE: metres from the middle of the road; EDGE: how many times that when it pulls over)
+  var COUNT = { low: 4, medium: 7, high: 10 }, LANE = 1.65, EDGE = 1.6, WINDOW = 260, END = 26, ROOM = 8;   // (LANE: metres from the middle of the road; EDGE: how many times that when it pulls over; END: how far before the end of the road the first one stops, ROOM: from one to the next)
   var line = null, cum = null;
   var TYPES = ['city', 'city', 'berlina', 'spider'];
   var COLS = { city: ['#c8402f', '#e9e2cf', '#7fb2c4', '#e2b23a', '#3d6b4f', '#2d3f6b', '#9b9ea3'], berlina: ['#6b6e72', '#d9d4c6', '#4d5a50', '#7a3b2e', '#8a8f93'],   // (black ones are Halcyon's)
@@ -96,6 +97,13 @@
     TR.list.push(v);
     return v;
   }
+  // metres to the end of its road, and to the place at the kerb where it stops there: behind whoever has the places before it
+  function left(t) { return t.dir > 0 ? TR.len - t.s : t.s; }
+  function toKerb(v, t) {
+    var d = left(t); if (t.berth == null) { if (d > 90) return 1e9; for (t.berth = 0; TR.list.some(function (o) { return o !== v && o.traffic.dir === t.dir && o.traffic.berth === t.berth; }); t.berth++); }
+    return d - END - t.berth * ROOM;
+  }
+  function waiting(dir) { return TR.list.filter(function (o) { return o.traffic.dir === dir && o.traffic.berth != null; }).length; }
   function despawn(v) {
     var t = v.traffic;
     if (t && t.a) t.a.dispose();
@@ -133,7 +141,7 @@
     while (TR.list.length < n && tries++ < 40) {
       var s = sP + (Math.random() * 2 - 1) * WINDOW * 0.8;
       if (s < 25 || s > TR.len - 25 || Math.abs(s - sP) < (mission.quiet || 30)) continue;
-      spawnAt(s, Math.random() < 0.5 ? 1 : -1);
+      var dir = Math.random() < 0.5 ? 1 : -1; if (dir > 0 ? s > TR.len - 60 : s < 60) dir = -dir; spawnAt(s, dir);   // (nobody sets out for an end that is right there)
     }
     TR._spawnT = 0;
   };
@@ -145,8 +153,9 @@
     // leave: far along the road or at its ends, out of sight
     for (var i = TR.list.length - 1; i >= 0; i--) {
       var v = TR.list[i], t = v.traffic;
-      var gone = Math.abs(t.s - sP) > WINDOW + 20 || (t.dir > 0 ? t.s > TR.len - 12 : t.s < 12) || v.dead;
-      if (gone && !visible(v.pos.x, v.pos.y, v.pos.z)) despawn(v);
+      var seen = visible(v.pos.x, v.pos.y, v.pos.z), gone = Math.abs(t.s - sP) > WINDOW + 20 || v.dead;
+      if (t.berth != null && toKerb(v, t) < 25) { t.away = seen ? 0 : (t.away || 0) + dt; gone = gone || t.away > 6; }   // (at the end of its road: not because you look away for a moment)
+      if (gone && !seen) despawn(v);
     }
     // abandoned cars far behind are tidied away too
     for (i = TR.left.length - 1; i >= 0; i--) {
@@ -164,7 +173,8 @@
       var s = sP + (Math.random() < 0.5 ? -1 : 1) * (110 + Math.random() * (WINDOW - 110));
       if (s > 25 && s < TR.len - 25) {
         var lp = lanePoint(s, 1, _q);
-        if (!visible(lp.x, lp.y != null ? lp.y : p.pos.y, lp.z)) spawnAt(s, (s > sP ? -1 : 1) * (Math.random() < 0.65 ? 1 : -1));   // mostly coming toward the player
+        var way = (s > sP ? -1 : 1) * (Math.random() < 0.65 ? 1 : -1);   // mostly coming toward the player
+        if (waiting(way) < 2 && !visible(lp.x, lp.y != null ? lp.y : p.pos.y, lp.z)) spawnAt(s, way);
       }
     }
   };
@@ -222,19 +232,22 @@
     // a chase coming through: over to the side of the road, slower, one blast on the horn
     if ((t.chT = (t.chT || 0) - dt) <= 0) { t.chT = 0.15; var ch = chase(v); if (ch && !t.ch && !(t.hootT > RP.G.time)) { t.hootT = RP.G.time + 6; RP.Audio.horn(v.pos, 0.55, false, v.type); } t.ch = ch; }
     var gate = TR.shut ? (t.dir > 0 ? TR.shut[0] - t.s : t.s - TR.shut[1]) : 1e9, held = gate < 70 && gate > -30;   // (metres to a stretch closed to traffic)
-    t.aside = M.approach(t.aside || 0, t.ch || held ? 1 : 0, t.ch || held ? 1.8 : 0.4, dt);
-    var sp = Math.abs(v.v), look = 7 + sp * 0.7, lp = lanePoint(t.s + t.dir * look, t.dir, _p, t.passT > 0 ? -1 : 1 + 0.45 * t.aside);
+    var kerb = toKerb(v, t), stop = kerb < 40;   // (the end of its road)
+    t.aside = M.approach(t.aside || 0, t.ch || held || stop ? 1 : 0, t.ch || held ? 1.8 : 0.4, dt);
+    // the bend coming: heading change over the next 30 m. It steers for a point ahead in its lane, nearer in a bend, or it would cut the corner into the wall
+    var h0 = at(t.s, _q).yaw, h1 = at(t.s + t.dir * 30, _q).yaw, bend = Math.abs(M.wrap(h1 - h0)), hn = at(t.s - t.dir * 8, _q).yaw, near = Math.max(bend, Math.abs(M.wrap(h1 - hn)));
+    var sp = Math.abs(v.v), look = (7 + sp * 0.7) * (1 - 0.5 * M.clamp(near, 0, 1)), lp = lanePoint(t.s + t.dir * look, t.dir, _p, t.passT > 0 ? -1 : 1 + 0.45 * t.aside);
     var err = M.wrap(Math.atan2(lp.x - v.pos.x, lp.z - v.pos.z) - v.yaw);
-    // speed: cruise, less for the bend coming (heading change over the next 30 m), less again for anything ahead
-    var h0 = at(t.s, _q).yaw, h1 = at(t.s + t.dir * 30, _q).yaw, bend = Math.abs(M.wrap(h1 - h0));
+    // speed: cruise, less for the bend, less again for anything ahead
     var want = Math.min(t.cruise, M.clamp(16 - bend * 13, 5.5, 16), M.lerp(16, 6, t.aside));
     if (held) want = Math.min(want, Math.max(0, (gate - 2) * 0.4));
+    if (stop) want = Math.min(want, kerb < 0.5 ? 0 : 1 + kerb * 0.4);
     var gap = ahead(v, t, 6 + sp * 1.3);
     if (gap < Infinity) want = Math.min(want, Math.max(0, (gap - 2.2) * 0.85));
     // a car standing in the lane (abandoned, parked, the player's car nose to nose with us, a Halcyon car): after a
     // moment go round it in the other lane, backing off first if we are touching; a queue of traffic is waited out longer
     var blk = t.who ? t.whoObj : null;
-    if (gap < 10 && blk && blk.ty && Math.abs(blk.v) < 0.5 && t.passT <= 0) {
+    if (gap < 10 && blk && blk.ty && Math.abs(blk.v) < 0.5 && t.passT <= 0 && !stop) {
       t.blockT = (t.blockT || 0) + dt;
       if (t.blockT > (blk.traffic ? 5 : 2)) { t.passing = blk; t.passT = 6; t.blockT = 0; t.backT = gap < 2 ? 1.1 : 0; }
     } else if (t.passT <= 0) t.blockT = 0;
