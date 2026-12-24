@@ -1,4 +1,4 @@
-/* WWII: Frontline: input. Keyboard and mouse (pointer lock) on computers; two thumbs on touch screens: the left half
+/* WWII: Frontline: input. Keyboard and mouse (pointer lock) on computers; two thumbs on touch screens (a device with both changes over by itself: watch): the left half
    of the screen is a floating move stick, the right half looks, and the buttons sit in the corners. Arrow keys also
    look, for browsers that refuse pointer lock.
    Two key layouts (Settings): 'mac' (the default on Macs, for trackpads): hold Left Shift to aim, hold Left Control
@@ -38,7 +38,7 @@
       if (e.code.startsWith('Arrow') || e.code === 'Tab' || (mac() && e.ctrlKey)) e.preventDefault();
     });
     addEventListener('keyup', (e) => { keys[e.code] = false; if (e.code === 'KeyW') wRun = false; if (e.code === 'Enter') I.fire = false; if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : false; });
-    addEventListener('blur', () => { for (const k in keys) keys[k] = false; wRun = false; I.fire = false; I.aim = false; mouseAim = false; });
+    addEventListener('blur', () => { for (const k in keys) keys[k] = false; wRun = false; I.fire = false; I.aim = false; mouseAim = false; aimToggle = false; });      // (aimToggle: the Aim button goes out too)
     canvas.addEventListener('mousedown', (e) => { if (!I.active || MO.touch && !I.locked && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
       if (!I.locked) { I.lock(); return; } if (e.button === 0 || (e.button === 2 && e.ctrlKey && mac())) I.fire = true; else if (e.button === 2) mouseAim = true; });
     addEventListener('mouseup', (e) => { if (e.button === 0 || e.ctrlKey) I.fire = false; if (e.button === 2) { mouseAim = false; if (e.ctrlKey && mac()) I.fire = false; } });
@@ -52,7 +52,7 @@
       if (I.locked) selfExit = false;
       else if (selfExit) { selfExit = false; if (I.active) I.lock(); }
       else if (was && I.active) I.pauseP = true; });
-    if (MO.touch) touch();
+    if (MO.canTouch) { touch(); watch(); }
   };
   I.lock = () => { if (MO.touch) return; try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
   let selfExit = false;      // the game itself asked the browser to let the mouse go; the change it reports next is not the player's Esc
@@ -74,7 +74,19 @@
   I.endFrame = () => { I.lx = 0; I.ly = 0; I.jumpP = false; I.reloadP = false; I.pauseP = false; I.slideP = false; I.meleeP = false; I.nadeP = false; I.inspectP = false; I.mapP = false; I.pingP = false; I.swapP = false; I.slotP = 0; };
   I.reset = () => { I.fire = false; I.aim = false; I.steady = false; mouseAim = false; I.crouch = false; I.prone = false; I.use = false; I.status = false; aimToggle = false; I.endFrame(); };
 
+  /* A device that can be touched and also has a mouse or a keyboard: whichever is used last is what the game is played with. The buttons go when
+     the mouse moves or a key is pressed, and come back at a touch. Not while a finger is down, not for typing a name (a phone's own
+     keyboard sends key presses too), and not for the odd pixel a mouse moves by itself. */
+  function mode(on) { if (MO.touch === on) return; MO.touch = on; if (!on) letGo(); I.fire = false; I.aim = false; I.steady = false; I.use = false; I.status = false; I.sprint = false; mouseAim = false; aimToggle = false; if (on) I.unlock(); MO.emit('touch', on); }
+  function watch() { const down = new Set(); let moved = 0, at = 0, last = -1e4;
+    const real = (e) => e.isTrusted && e.pointerType === 'mouse' && !down.size && performance.now() - last > 500;
+    addEventListener('pointerdown', (e) => { if (e.isTrusted && e.pointerType === 'touch') { down.add(e.pointerId); last = performance.now(); mode(true); } else if (real(e) && MO.touch) { mode(false); if (I.active) I.lock(); } }, true);
+    for (const n of ['pointerup', 'pointercancel']) addEventListener(n, (e) => { if (down.delete(e.pointerId)) last = performance.now(); }, true);
+    addEventListener('pointermove', (e) => { if (!MO.touch || !real(e)) return; const t = performance.now(); if (t - at > 400) moved = 0; at = t; moved += Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0); if (moved >= 8) { moved = 0; mode(false); } }, true);
+    addEventListener('keydown', (e) => { if (!MO.touch || !e.isTrusted || down.size || !/^(Key|Digit|Arrow|Space|Enter|Tab|Shift|Control|CapsLock|Escape)/.test(e.code) || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; mode(false); if (I.active && e.code !== 'Escape') I.lock(); }, true); }
+
   // ---- touch
+  const letGo = () => { stick.id = look.id = -1; stick.on = false; I.mx = I.my = 0; document.getElementById('t-stick').classList.remove('on'); };
   const stick = { on: false, id: -1, ox: 0, oy: 0 }, look = { id: -1, x: 0, y: 0 };
   function touch() {
     const ui = document.getElementById('touch'), nub = document.getElementById('t-nub'), base = document.getElementById('t-stick');
@@ -87,7 +99,7 @@
     document.getElementById('t-fire').addEventListener('pointermove', (e) => { if (I.fire) { I.lx += (e.clientX - fx) * 2.2; I.ly += (e.clientY - fy) * 2.2; fx = e.clientX; fy = e.clientY; } });
     btn('t-aim', () => { aimToggle = !aimToggle; I.aim = aimToggle; });
     btn('t-reload', () => { I.reloadP = true; }); btn('t-jump', () => { I.jumpP = true; });
-    btn('t-crouch', () => { I.crouch = !I.crouch; });
+    btn('t-crouch', () => { if (MO.player.sprintK > 0.5 && Math.hypot(I.mx, I.my) > 0.3) I.slideP = true; else I.crouch = !I.crouch; });      // (as the C key does)
     btn('t-use', () => { I.use = true; }, () => { I.use = false; }); btn('t-steady', () => { I.steady = true; }, () => { I.steady = false; }); btn('t-nade', () => { I.nadeP = true; }); btn('t-hit', () => { I.meleeP = true; }); btn('t-map', () => { I.mapP = true; }); btn('t-swap', () => { I.swapP = true; }); btn('t-pause', () => { I.pauseP = true; });
     ui.addEventListener('pointerdown', (e) => {
       if (!I.active || e.target !== ui) return; e.preventDefault();

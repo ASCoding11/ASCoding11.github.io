@@ -282,7 +282,8 @@
       if (!st.cpIn && !st.alarm && !M.done && P.pos.z < WS - 2.5 && P.pos.z > TR[7] - 2 && !EN.list.some((s) => s.alive && Math.hypot(s.x - P.pos.x, s.z - P.pos.z) < 10)) {
         st.cpIn = true; M.checkpoint({ x: P.pos.x, z: P.pos.z, yaw: P.yaw }); }
       // --- the alarm: floodlights, the whistle, and the first of the help from outside
-      if (!st.alarm && EN.alerted) { st.alarm = true; setFloods(true); A.play('alarm', { x: 40, y: 5, z: -30, vol: 0.8 }); A.play('whistle', { x: P.pos.x + 20, y: 3, z: P.pos.z - 10, vol: 0.8, delay: 0.6 });
+      if (!st.alarm && EN.alerted && !st.blown) {      // (not once the train has gone up: that put the lights out, and who sees you after it is another matter, below)
+        st.alarm = true; setFloods(true); A.play('alarm', { x: 40, y: 5, z: -30, vol: 0.8 }); A.play('whistle', { x: P.pos.x + 20, y: 3, z: P.pos.z - 10, vol: 0.8, delay: 0.6 });
         MO.hud.msg(MO.T('Floodlights!')); EN.fetch(L.gates, () => EN.wave(2, 1, L.gates)); MO.hud.quiet(); M.say(WHO, 'They know you are in the yard. Keep the wagons between you and them.', 4.5); }
       // --- the fuse
       if (st.clockOn && !st.blown) { st.clock -= dt; const s = Math.max(0, Math.ceil(st.clock)), mm = Math.floor(s / 60), ss = s % 60;
