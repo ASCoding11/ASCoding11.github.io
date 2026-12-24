@@ -41,7 +41,7 @@
 
   function pic(n, w, h, bg, ink, lines) { Y.pic(n, w, h, function (c) { c.fillStyle = bg; c.fillRect(0, 0, w, h); c.strokeStyle = ink; c.lineWidth = 6; c.strokeRect(9, 9, w - 18, h - 18); c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle'; lines.forEach(function (l) { c.font = '900 ' + l[2] + 'px Arial, sans-serif'; c.fillText(l[0], w / 2, l[1] * h, w - 44); }); }); }
   pic('shutspan', 420, 260, '#8f1c1a', '#f0eee6', [['BRIDGE CLOSED', 0.22, 58], ['SPAN INSPECTION', 0.47, 40], ['No cars, bikes or walkers', 0.68, 27], ['past this fence · City Patrol', 0.82, 27]]);
-  pic('shutwalk', 260, 200, '#8f1c1a', '#f0eee6', [['WALKWAY', 0.27, 42], ['CLOSED', 0.52, 48], ['Please turn round', 0.78, 24]]);
+  pic('shutwalk', 260, 200, '#8f1c1a', '#f0eee6', [['WALKWAY', 0.27, 42], ['CLOSED', 0.52, 48], ['Please turn around', 0.78, 24]]);
 
   // ------------------------------------------------------------------ one line across: every roadway, upper road and walk of the bridge has its own fence (RP.Bridges.AT: which there are), the first of them has the patrol
   function line(c, i) {

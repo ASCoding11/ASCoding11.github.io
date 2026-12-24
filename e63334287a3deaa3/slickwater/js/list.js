@@ -225,6 +225,7 @@
       city/landmarks/timessquare-avenues
       city/landmarks/motorrow
       city/landmarks/sixthavenue
+      city/landmarks/sixthavenue2
       city/landmarks/sidestreets
       city/landmarks/sideown
       city/landmarks/garment

@@ -57,6 +57,6 @@ By hand after photos in *Daytonian in Manhattan* (looked at, nothing copied): th
 
 Fronts by hand after the photographs and descriptions in the landmark commission's report on the West Chelsea Historic District (LP-2302, 2008; looked at, nothing copied); outlines and heights from the City's 3D model. So they stand as they were painted in 2008: what changed since is not known. The names of the galleries and the pigeon on 554 West 28th are ours. The upper part of the glass tower at 543 West 25th leans less exactly than the real one.
 
-## Four houses between Fifth and Sixth Avenue (chelsea-four.js)
+## Five houses between Fifth and Sixth Avenue (chelsea-four.js)
 
-The Gerlach (49-55 West 27th), the hotel at 39-41 West 27th, the Von Hoffman (29 West 26th) and the Astor office (21 West 26th): by hand after photos in *Daytonian in Manhattan* (looked at, nothing copied); outlines and heights from the City's 3D model. No photo showed the street floor of the Von Hoffman: its shop is a guess. The hotel's and the shop's names and the plaque about Tesla are ours.
+The Gerlach (49-55 West 27th), the hotel at 39-41 West 27th, the Von Hoffman (29 West 26th) and the Astor office with its twin (21 and 23 West 26th): by hand after photos in *Daytonian in Manhattan* (looked at, nothing copied); outlines and heights from the City's 3D model. No photo showed the street floor of the Von Hoffman: its shop is a guess. The hotel's and the shop's names and the plaque about Tesla are ours.
