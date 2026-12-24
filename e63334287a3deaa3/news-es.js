@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Every game has its own web address": "Cada juego tiene su propia dirección web",
+    "Site": "Sitio",
+    "Open a game and the address bar shows its own address, like ascoding11.com/slipstream. Send it to a friend and the game opens straight away.": "Abre un juego y la barra de direcciones muestra su propia dirección, como ascoding11.com/slipstream. Mándasela a un amigo y el juego se abre al instante.",
+    "Reload the page and you're back in the same game, and bookmarks open the game you saved.": "Recarga la página y vuelves al mismo juego, y los marcadores abren el juego que guardaste.",
+    "Archived games have their own addresses too.": "Los juegos archivados también tienen su propia dirección.",
     "Games run smoother from the Back Room": "Los juegos van más fluidos desde la Back Room",
     "Back Room": "Back Room",
     "The Back Room now rests while a game is open, so your computer only has to run the game.": "La Back Room ahora descansa mientras hay un juego abierto, así tu computadora solo tiene que mover el juego.",

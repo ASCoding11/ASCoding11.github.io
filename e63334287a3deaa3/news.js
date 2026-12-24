@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.187.4', title: 'Every game has its own web address', kind: 'fix',
+     tags: ['Site'], items: [
+      'Open a game and the address bar shows its own address, like ascoding11.com/slipstream. Send it to a friend and the game opens straight away.',
+      'Reload the page and you\'re back in the same game, and bookmarks open the game you saved.',
+      'Archived games have their own addresses too.']},
     {date: '2026-12-24', version: '2.187.3', title: 'Games run smoother from the Back Room', kind: 'fix',
      tags: ['Back Room'], items: [
       'The Back Room now rests while a game is open, so your computer only has to run the game.',
