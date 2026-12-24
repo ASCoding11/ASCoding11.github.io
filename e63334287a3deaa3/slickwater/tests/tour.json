@@ -785,5 +785,15 @@
 {"area": "lowereast", "name": "Canal Street at Mulberry, the white and red corner", "at": [1205, 2.5, 4500, 10, 10]},
 {"area": "lowereast", "name": "The Bowery below Hester Street, red fronts of 1890", "at": [1462, 2.5, 4385, 115, 14]},
 {"area": "lowereast", "name": "East Broadway from the Manhattan Bridge", "at": [1705, 2.5, 4662, 200, 16]},
+{"area": "eastside", "name": "50 Lexington Avenue, glazed corner and balconies", "at": [1062, 1.8, 1650, 310, 28, 90]},
+{"area": "eastside", "name": "The corner house at 130 East 37th Street", "at": [1054, 1.8, 632, 225, 14, 75]},
+{"area": "eastside", "name": "300 East 34th Street", "at": [1428, 1.8, 872, 125, 25, 90]},
+{"area": "eastside", "name": "747 Third Avenue", "at": [1202, 1.8, -160, 135, 35, 95]},
+{"area": "eastside", "name": "750 Third Avenue", "at": [1212, 1.8, -160, 235, 35, 95]},
+{"area": "eastside", "name": "815 Second Avenue's fins", "at": [1428, 1.8, 160, 300, 22, 90]},
+{"area": "eastside", "name": "The comics corner, Lexington and 45th", "at": [1052, 1.8, -2, 50, 10, 75]},
+{"area": "eastside", "name": "451 Lexington Avenue", "at": [1052, 1.8, -12, 140, 30, 95]},
+{"area": "eastside", "name": "The stepped niche on East 44th Street", "at": [1528, 1.8, 76, 0, 12, 70]},
+{"area": "eastside", "name": "The railroad men's Y on East 47th Street", "at": [1322, 1.8, -172, 175, 10, 80]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
