@@ -63,9 +63,9 @@
           K.sit(lady(mm)); K.lock(true); mm.free = false; var go = function () { if (mm.free) return; mm.free = true; mm.t0 = mm.t; K.lock(false); K.bark('gate'); }; mm.go = go;
           K.say(mm, 'open', { do: { go: go, show: function () { mm.shown = true; RP.emit('scene', 'show'); }, catch: function () { RP.emit('scene', 'engine'); } }, then: go });
         },
-        check: function (mm) { if (!mm.free && mm.shown && RP.In && RP.In.move && RP.In.move.y > 0.5) { T.hush(); mm.go(); } return mm.free && K.to(CAR) > 60; } },
+        check: function (mm) { if (!mm.free && mm.shown && RP.In && RP.In.move && RP.In.move.y > 0.5) { T.hush(); mm.go(); } return mm.free && (K.to(CAR) > 60 || K.near(GATE, 8)); } },
 
-      { id: 'truck', text: 'Lose the Bastion truck', sub: 'It is heavy and slow. Any sharp corner beats it.', checkpoint: true,
+      { id: 'truck', text: 'Lose the Bastion truck', sub: 'It is heavy and slow. Any sharp corner beats it.', at: function () { return K.at(WASH); }, checkpoint: true,   // (the way to the wash from here on: outside the gate a new player sees only pavement)
         enter: function (mm) {
           back(mm, GATE); mm.truckT = 0; var t = K.car(mm, 'truck', 'bastionTruck', { x: 2685.6, z: 4591.8, yaw: -2.509 }, '#8d9094'); K.drive(mm, t, { to: function () { return RP.G.player; }, near: 9, speed: 17, wild: 0.35 }); K.say(mm, 'truck');
         },
