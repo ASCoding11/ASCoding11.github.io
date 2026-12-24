@@ -70,8 +70,10 @@ Tests: `node tests/traffic-check.js 2880,3360`, cars-lanes, fdr-check, joints, a
   fronts laid over East Side's buildings (`js/city/landmarks/eastsidelofts.js`), and East Side saw them look right together. Its
   three lines may go only once Chelsea draws the whole houses; before that nothing would stand behind the fronts.
 - Cars: the two places where cars drove through the drive's walls are mended (f769da1c2); the check counts none.
-- Rooms: blue sky shows above the brick wall in the Monarch's backstage passage. Screens: on a phone held sideways the police
-  alert overlaps the goal box by 6 px.
+- Rooms: blue sky shows above the brick wall in the Monarch's backstage passage.
+- Rooms, asked by Sound: The Cellar has no applause between songs, because only `cellar.js` knows when a song ends. One line in its
+  `next()`, when a song has just ended: `RP.emit('applause', { pos: <middle of the guests>, people: folk.length, room: 'cellar' })`.
+  The sound is ready on Sound's branch. A new room that really lies upstairs must be added to `UPSTAIRS` in `js/citysound.js`.
 
 ## Left, most important first
 
