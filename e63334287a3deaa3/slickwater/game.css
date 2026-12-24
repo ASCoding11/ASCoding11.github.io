@@ -435,3 +435,9 @@ body:not(.touch) #tel{height:min(606px,calc(100vh/var(--ui,1) - 40px));bottom:mi
 body:has(#choice.on) #radioBtn{visibility:hidden}
 /* driving with a phone on its side: the name of a neighborhood comes beside the gauge, over the steering thumb and not under it */
 @media (orientation:landscape) and (max-height:520px){ body.touch.driving #place{top:calc(var(--t) + 148px);margin-left:114px} }
+/* a phone, simply driving (js/hud.js, cruise): what you don't need now steps back, and still answers a thumb */
+body.touch #touch :is(#tAim,#tFire,#tUse){transition:opacity .35s} body.touch.cruise #touch :is(#tAim,#tFire):not(.on){opacity:.36} body.touch.cruise #touch #tUse:not(.on){opacity:.62} body.touch.cruise #touch #tWheel:not(.on){opacity:.4!important}
+/* Jobs on the phone: headings between the rows, medals, a job's own page */
+#tel h4{font:600 14.5px/1.2 var(--f);color:var(--lamp-2);margin:16px 0 5px} #tel .lr>em.md{display:flex;gap:3px;max-width:none} #tel .lr>em.md .medal{width:17px;height:17px}
+#tel .jm{list-style:none;margin:14px 0 10px;padding:0;display:grid;gap:10px} #tel .jm li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font:500 15px/1.38 var(--f);color:var(--dim)} #tel .jm b{color:var(--chalk);font-weight:600} #tel .jm .on{color:var(--chalk)} #tel .jm .medal{width:20px;height:20px;margin-top:1px} #tel .lr+.art,#tel .lr+.pic{margin-top:12px} #tel .pic+.say,#tel .say+.art{margin-top:10px}
+@media (max-height:520px){ #tel .pic:has(+.say){width:auto;height:138px;margin-left:0} }
