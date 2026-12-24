@@ -61,7 +61,8 @@
     maxHit: 200                 // no single hit takes more than this, whatever the message says
   };
   /* STRONGPOINTS (hold.js): three places to hold. */
-  const TH = MO.TUNE.hold = {
+  const TH = MO.TUNE.hold = { leave: 15,      // (seconds a place stands empty before somebody in a fight goes for it too: hold.js pull)
+   
     goal: 180, time: 540,       // points that win it, and the most seconds it lasts
     every: 4,                   // seconds between the points: one for each place a side holds
     r: 7,                       // metres: the ring
