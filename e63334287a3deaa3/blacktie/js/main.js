@@ -344,7 +344,7 @@
   function pauseText() { $('pObj').textContent = RP.again(RP.HUD.obj.text); $('pHint').textContent = RP.again(RP.HUD.obj.sub); if (RP.Goals) RP.Goals.paused(); }
   RP.on('wantPause', function () { pause(true); });
   // the EN | ES switch: lang.js turns the page's own text over; what was put together here is made again
-  document.addEventListener('backroom:lang', function () { offer(); listMissions(); if (G.running) { pauseText(); if (asked) ask.apply(null, asked); } });
+  document.addEventListener('backroom:lang', function () { offer(); listMissions(); tally(); if (G.running) { pauseText(); if (asked) ask.apply(null, asked); } });
 
   // the missions, with what has been done in each (made again whenever the screen opens)
   function listMissions() {
@@ -358,12 +358,13 @@
       html += '<button class="mcard" data-m="' + id + '"><span class="mnum">' + (m.free ? 'Open world' : RP.t('Mission {n}', { n: m.num })) + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' + RP.Goals.card(id) +
         (rec.done ? '<span class="mdone">' + RP.t('Completed') + (rec.ghost ? ' · ' + RP.t('Ghost') : '') + (rec.best > 0 && rec.best < 1e9 ? ' · ' + RP.t('Best {v}', { v: mmss(rec.best) }) : '') + '</span>' : '') + '</button>';
     });
-    list.innerHTML = html;
+    list.innerHTML = html; $('tally').textContent = RP.Goals.tally();
     list.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { RP.Audio.init(); Run.open(b.getAttribute('data-m')); }; });
   }
-  function toTitle(on) { RP.Audio.alarm(false); sound(); forget(); if (!on && Run.swap()) return; clearWorld(); menuScene(); showScreen('title'); }   // (on: only passing through)
+  function toTitle(on) { RP.Audio.alarm(false); sound(); forget(); if (!on && Run.swap()) return; clearWorld(); menuScene(); tally(); showScreen('title'); }   // (on: only passing through)
+  function tally() { var e = $('titleTally'); e.hidden = !RP.Goals.total()[0]; e.textContent = RP.Goals.tally(); }
   function buildMenus() {
-    listMissions();
+    listMissions(); tally();
     $('btnGoOn').onclick = function () { RP.Audio.init(); goOn(); }; offer();
     $('btnPlay').onclick = function () { RP.Audio.init(); listMissions(); showScreen('missions'); };
     $('btnFree').onclick = function () { RP.Audio.init(); Run.open('free'); };

@@ -22,9 +22,10 @@ seven small things to notice or decide on the way in `js/tailbeats.js` (a droppe
 you, two doorways, lane or garden, somebody who knows your face, two people out walking; a wrong one costs suspicion
 or time and counts as a mistake, a right one takes one off, and the third, or the fourth on Easy, loses him;
 checkpoints keep them in `m.own.b` and the count in `m.own.w`, which comes back as one at most); its people run on a
-`brain` that `guards.js` and `ai.js` call in place of their own, and `tests/tail-check.js` plays it through with the
-controls only (`TRIES`, `FPS`; parts `case`, `door`, `beats`, `missed`, `wary`, `careless`, `rate`, `who`, `keep`,
-`end`, `lines`, `fit`). Mission 5 is nearly all in `js/door.js`: Nora is a townswoman with a `brain` who walks where
+`brain` that `guards.js` and `ai.js` call in place of their own; its last scene plays in the court behind the
+cathedral (`js/court.js`; what must stay free there stands in `WORLD.md`), under a light of its own (`market` in
+`R.ATMOS`), and `tests/tail-check.js` plays it through with the controls only (`TRIES`, `FPS`; parts `case`,
+`door`, `beats`, `missed`, `wary`, `careless`, `rate`, `who`, `keep`, `end`, `lines`, `fit`). Mission 5 is nearly all in `js/door.js`: Nora is a townswoman with a `brain` who walks where
 you walked, stops short of anybody's view, waits or comes on one press of Use, and can be caught (a clock to free
 her; lost twice, the mission is over) but never hurt; the men after her are `brain`s too until you give them a
 reason to think about you. `m.own` (way, times caught and lost, book, who is down) is all a checkpoint keeps.
@@ -37,7 +38,8 @@ and leaves and photographed skies, all CC0, listed in `CREDITS.md`): `render.js`
 of the town, the land and the plants, on Low too), `shades.js` (those of people and cars on Low, worked out in the
 shader), `lamplight.js` (every lamp at the villa after sunset), `scans.js`, `maptex.js`, `landmat.js`, `build.js`,
 `openings.js`, `flora.js`, `grass.js` (real blades near the camera), `rocks.js`, `cars.js`, `craft.js`, `mapkit.js`,
-`houses.js`, `landmarks.js`, `rooms.js`, `roads.js`, `sea.js`, `far.js` and the map itself, `maps/amalfi.js` (a new
+`houses.js`, `landmarks.js`, `rooms.js`, `roads.js`, `court.js` (the court behind the cathedral), `sea.js`, `far.js`
+and the map itself, `maps/amalfi.js` (a new
 city is a new file calling `RP.maps.register`).
 
 **Before touching any of it read `blacktie/WORLD.md`**: what each file makes, the rules that keep the town from
@@ -563,6 +565,16 @@ when `more` is set). A wrecked car or launch ends a driving job with its own scr
 the launch waiting there is wrecked, and traffic nudged in a job drives on instead of being left in the lane.
 Clearing free roam is saved too, and its results, like the last mission's, lead to the jobs. `RP.Audio.hold`
 silences everything while paused, on the title and in a hidden tab.
+
+The title and the missions page show one total, goals and medals (`RP.Goals.total()`: every extra goal, and one to three
+for each job's medal). It is only read from the save, nothing new is kept.
+
+The first minutes teach (`tests/first-check.js` plays them as somebody new). In Lemon Light the man at the service
+gate (`gateman()` in `js/missions.js`) walks a short beat, turns his back on the steps for about 25 s and does not
+turn round on somebody sneaking up behind him (14 s at most, not on Hard); the radio names him before you can reach
+him, and says why if he sees you. In Saint's Square you take cover beside the archway once before the first shot;
+whoever walks past it isn't held up. Off Hard its second and third fights have one easier man each, two men firing at
+a time and worse aim. In free roam nobody sees you from afar until you set off.
 
 **The full map** (`js/map.js`, `RP.Map`): M, a tap on the small map on a phone (`#tMap` lies over it) or Map in the
 pause menu; `openMap` in `main.js` stops the game behind it. It is drawn from the small map's own shapes

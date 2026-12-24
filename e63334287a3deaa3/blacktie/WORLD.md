@@ -7,7 +7,7 @@ note on its own part; this page is the map of them, the rules that are easy to b
 
 | File | What it makes |
 |---|---|
-| `js/render.js` | the renderer, the three qualities (`RP.QUALITY`), the four times of day (`R.ATMOS`), the sharp shadows round the player, contact shading, the final grade |
+| `js/render.js` | the renderer, the three qualities (`RP.QUALITY`), the five kinds of light (`R.ATMOS`), the sharp shadows round the player, contact shading, the final grade |
 | `js/sky.js` | the photographed sky, and everything that reads it: reflections, the light in the shade, the haze, the light inside rooms and tunnels |
 | `js/sunmap.js` | the shadows the town, the land, the plants and everything parked throw, on all three qualities |
 | `js/shades.js` | the shadows of people, cars and launches, worked out without drawing: on land on Low, on water on all three |
@@ -23,6 +23,7 @@ note on its own part; this page is the map of them, the rules that are easy to b
 | `js/cars.js`, `js/craft.js` | the shapes of cars, the launch, small boats, scooters, van, coach, nets |
 | `js/mapkit.js` | the builders the map is written with (`RP.Kit`): land, stairs, lamps, tables, trees, planters |
 | `js/houses.js`, `js/landmarks.js`, `js/rooms.js`, `js/roads.js` | houses; cathedral, church, tower, fountains; the villa inside and out; roads, walls, terraces, tunnels, the bridge |
+| `js/court.js` | the court behind the cathedral, where mission 4 ends: the walk with its crossing arches, the two fountains, the niches, the sailors' shrine, the alley |
 | `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), boats' wakes (`S.wake`), the rings and froth of a splash (`S.ring`), pools, the net of light on the bottom |
 | `js/maps/amalfi.js` | the map itself: heights, roads, pads, and what stands where |
 | `js/far.js` | the coast past either end, the islets and the mountains behind: seen, never reached |
@@ -41,10 +42,16 @@ and plant after it moves. So:
   numbers the old code drew are used up. `K.skip(n)` just uses up `n`;
 - a house's own numbers depend on the ground under it, so levelling ground moves the town too. Pads and roads added
   after the town was laid out carry `late: true`, and `K.laidOut(bounds, pads, roads)` remembers the ground as it was there
-  (`K.was(x, z)`, `K.asWas(x, z, fn)`).
+  (`K.was(x, z)`, `K.asWas(x, z, fn)`);
+- rocks and wild plants are dealt out by the ground as well. To shape one place anew without moving a single one elsewhere, as was done for the
+  court behind the cathedral: mark its pads `anew: true` and list its outline (`COURT` in the map). `K.before` rebuilds the ground there as it was, the
+  main passes of rocks and plants run over that and put nothing into the outline (`F.keepOff`, `anew` in `Rk.clothe`), and then the place gets its
+  own builder and passes of its own. A house whose ground moved is named in `K.raiseHouses([[x, z, numbers it drew before], …])`, or the creepers on
+  every house after it move.
 
 **Colours.** `K.C('#hex')` hands back a shared colour: `clone()` it before changing it. Vertex colours in `build.js` stop at 1; a
-surface that must be brighter needs a `def` with a higher `mean`. The table in `maptex.js` has a fixed number of slots
+surface that must be brighter needs a `def` with a higher `mean`. Planks: `wood` has its boards standing upright on a wall, `board` (and `timber`, darker) lying down,
+  for slats, rails and beams; the wrong one shows a joint every few centimetres. `water` is for basins only: it ripples and mirrors walls, not the low sky. The table in `maptex.js` has a fixed number of slots
 (`IDS`); `def` throws when it is full or a name comes twice.
 
 **Low draws the same town more cheaply.** All of one kind of scenery (walls, small things, cloth, the shade under things, land) is one mesh for the
@@ -77,7 +84,7 @@ its landing (`W.tread` spans a small one), and a hollow beside a flight that one
 disc; `cut: true` only ever lowers; `post: metres` is laid again after the roads) and **roads** over it. The mesh splits each square along
 its flatter diagonal, so the drawn ground can stand a little above `W.terrainH`; `K.drawnY(x, z)` is its height as drawn, and
 `K.sinkLand` / `L.bed` lower it under floors and streets. `landColour` in the map says what the ground is at a point: tint, plants,
-dry-stone, lawn, beach; `K.pave(…)` lays setts, flagstones or asphalt by distance to a shape's edge.
+dry-stone, lawn, beach (in the towns a step in the ground is a dry-stone wall, but a drop of more than about six metres in four is the hill's own rock); `K.pave(…)` lays setts, flagstones or asphalt by distance to a shape's edge.
 
 Beyond the map (`far.js`) the coast carries on from the same formulas: 384 m on every landward side as real ground with rock
 and trees (4 m apart either end, 8 m behind; twice that on Low), then a coarse ring out to the mountains.
@@ -120,8 +127,9 @@ the ground by other means will have blades coming through it. People press them 
 
 ## Light
 
-Afternoon, `late`, `golden` and `dusk` (the villa, the only mission with `night: true`) are entries of `R.ATMOS`; `late` borrows the golden
-sky and stands the sun higher, so the square isn't all in shade. The shade is lit by the sky's own picture. Inside rooms and tunnels (`K.room` notes
+Afternoon, `market`, `late`, `golden` and `dusk` (the villa, the only mission with `night: true`) are entries of `R.ATMOS`. `late` borrows the golden
+sky and stands the sun higher, so the square isn't all in shade; `market` (mission 4) is the afternoon with the sun in the west, because with the usual
+one in the south-east the church keeps most of the court behind it in shade. The shade is lit by the sky's own picture. Inside rooms and tunnels (`K.room` notes
 them) that light is cut down, the shadows lose the sky's blue, and lamps take over. Haze takes the sky's colour in the direction looked along, from
 sixteen colours round the compass at two heights that `tools/sky/pack.py` prints.
 
@@ -169,6 +177,12 @@ its builder (`LP.KINDS` lists the kinds). What to know:
   (x 26.5): anything higher than 0.42 m there stops people. A wall and balustrades close its north edge and the end of its south one
   (one could step off there and walk down under the slab). The square's cover (boxes, flower troughs, planters, urns on the stair)
   stands where the three fights were measured; move a piece and measure again.
+- **The court behind the cathedral** (`js/court.js`; x 33..66, z -46..-6, floor 13) is mission 4's last scene, and an open one on purpose: nothing in it
+  is tall enough to hide behind. Keep z -45..-37 free from x 33 to 66 (the courier, the couple out walking and the player go along it), and east of x 59 anything that isn't tight against
+  a wall: the player listens at (61.4, -32.2), the two meet at (64.4, -20.6), and the woman leaves down the alley and west along z -7.6. The shrine
+  hangs right in front of where the courier stands, at z -21.6. The walk begins as far east as x 46 for a reason: from the top of the lane (x 22..32, z -55..-47) the player
+  has to see him all the way along it, so nothing in the corner before it (x 39..46, z -51..-45) may stand higher than 1.4 m, but for what is tight against the walls. A niche that holds something is built from real faces (`niche`): the blind arches
+  of `RP.Open` are a picture of depth on a flat wall. A cached shape (`K.mason.lathe`) is known by its name alone, so give a new one a new name.
 - **The harbour and the far pier:** the launch lies at (30.2, 52) and (1361.9, 40), beside a gap in the railing; `V.near` boards a boat
   from up to 2.6 m above it.
 - **Second town:** the last leg of the chase goes on foot from the square (1458, -56) down the stair lane whose head is at (1452.4, -49.8),

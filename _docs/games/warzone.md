@@ -148,7 +148,9 @@ and the lobby names whoever has an old copy. The bots split up over the places, 
 that is behind goes in groups (`goal()`). A place nobody holds is taken by the nearest who isn't taking another;
 somebody on his way counts only while he is nearer and not in a fight, and a bot bound for an empty place goes on
 towards it as he shoots (`pull()`), so none stands empty for long: in 240 matches never over 45 seconds at The
-Crossroads, and at The Hamlet 24 times in 360 over 45 seconds, 95 at the longest.
+Crossroads, and at The Hamlet 7 times in 360 over 45 seconds, 69 at the longest (it was 15 in 360 before the next
+two: `pull()` leads round the houses by the path grid, and a place empty for `TH.leave` seconds is also taken on by
+the nearest of each side while everybody is in a fight).
 
 **Fair ends:** `starts()` leaves out the start places nearest the places at the closer end, so both ends walk
 equally far; if you move a place or a start, measure again (bots against bots, 24 December 2026: 37 to 43 at The
@@ -177,11 +179,11 @@ people's own bot mates shoot badly on every level (`TB.mate`: they walk, shoot a
 player does decides it. With people on both sides all bots are the same and at full strength, as before, and the
 room says why. `tests/versus-odds.js` plays whole matches with a clumsy player or one who does nothing, on a clock
 of its own; measured on 24 December 2026, 40 matches a kind, the clumsy player won on Easy, Regular and Hard: four a
-side 78%, 35% and 13% at The Crossroads and 70%, 57% and 10% at The Hamlet, with about 30 to 37% of the side's kills
-his own; one against one 80%, 45% and 13%; Strongpoints 83%, 48% and 35% at The Crossroads and 78%, 43% and 13% at
-The Hamlet. (Aimed at: about 70 to 75, 45 to 50 and 20 to 25.) It is steep: a twentieth more on the other side's aim
-takes about 20 points off the share of wins at four a side, and 40 matches still swing by 8 points either way, so
-change a number only with a long run.
+side 78%, 35% and 13% at The Crossroads and 70%, 41% (182 matches; a first 40 had said 57%) and 10% at The Hamlet,
+with about 30 to 37% of the side's kills his own; one against one 80%, 45% and 13%; Strongpoints 83%, 48% and 35% at
+The Crossroads and 78%, 43% and 13% at The Hamlet. (Aimed at: about 70 to 75, 45 to 50 and 20 to 25.) It is steep: a
+twentieth more on the other side's aim takes about 20 points off the share of wins at four a side, and 40 matches
+still swing by 8 points either way, so change a number only with a long run.
 
 **What a level changes besides aim (`B.ways`; the other side's bots only, all the people on one side):** on Easy
 they wait a moment longer (`slow`), stop to look round (`gaze`) and never go to one strongpoint in twos (`alone`);
@@ -199,13 +201,15 @@ says why, and shows such a name from an older page as a plain one; `/namefilter.
 was.
 
 **Smaller things from the review (23 December 2026; test: `versus-small.js`):** somebody no bot of the other side
-has seen for `TB.lonely` (30) seconds is looked for by the two nearest (one in Strongpoints; `lone` in
-`js/bots.js`); the record and the last screen show the badge the next rank gives (`gives`, `js/record.js`), and a
-match in which you neither brought anybody down nor fell says that it does not count; "Nobody is in room ... yet"
-goes when somebody comes (`aloneNote`); the room's buttons stay at the bottom of a low window; a phone always has
-the Hit button, and Controls lists its buttons instead of keys there (`keyRows` in `js/main.js`, in the campaign
-too). "Under fire" (`EN.firedT`) is on only while shots come at you. In 1v1 and 2v2 you come back at the nearer half
-of the safe places. On a phone the list of who fell stands under the radar (sideways) or under A, B and C (upright).
+has seen for `TB.lonely` (30) seconds is looked for by the two nearest who are not in a fight (one in Strongpoints;
+`lone` in `js/bots.js`); the record and the last screen show the badge the next rank gives (`gives`,
+`js/record.js`), and a match in which you neither brought anybody down nor fell says that it does not count; "Nobody
+is in room ... yet" goes when somebody comes (`aloneNote`); the room's buttons stay at the bottom of a low window
+(on a touch screen its choices are 40 px high, 34 sideways, where the game's name makes room for who is in it;
+`phone.js warzone`); a phone always has the Hit button, and Controls lists its buttons instead of keys there
+(`keyRows` in `js/main.js`, in the campaign too). "Under fire" (`EN.firedT`) is on only while shots come at you. In
+1v1 and 2v2 you come back at the nearer half of the safe places. On a phone the list of who fell stands under the
+radar (sideways) or under A, B and C (upright).
 
 **On the real relay (22 December 2026):** `RELAY=live node …/ironveil/tests/versus.js` plays the whole match test
 through the site's own sign-in and relay, in a private room. The relay can close a room and open it again empty in

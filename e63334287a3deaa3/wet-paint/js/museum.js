@@ -33,7 +33,7 @@
     'Close': 'Cerrar', 'Map': 'Mapa', 'Behind the scenes': 'Tras bambalinas', 'Galleries': 'Salas',
     'Click, then move the mouse to look around. WASD to walk, Shift to run, M to pause: map and new game.': 'Haz clic y mueve el rat\u00f3n para mirar. WASD para caminar, May\u00fas para correr, M para la pausa: mapa y juego nuevo.', 'Map and menu': 'Mapa y men\u00fa',
     'Left thumb walks: push further to run. Right thumb looks around.': 'Pulgar izquierdo para caminar: empuja m\u00e1s para correr. Pulgar derecho para mirar.', 'EXIT': 'SALIDA',
-    'date unknown': 'fecha desconocida', 'Choose who you are': 'Elige quién eres', 'The base body': 'El cuerpo base', 'The tall museum models': 'Los modelos altos de museo', 'The workshop': 'El taller',
+    'date unknown': 'fecha desconocida', 'Choose who you are': 'Elige quién eres', 'The base body': 'El cuerpo base', 'The tall museum models': 'Los modelos altos de museo',
     'WET PAINT': 'PINTURA FRESCA', 'NEW WORKS': 'OBRAS NUEVAS', 'The museum': 'El museo'
   });
 
@@ -176,7 +176,7 @@
     // squeezed against a wall, it rises to look over the player's head instead of into their back
     var px = cam.x + dx * far, pz = cam.z + dz * far, squeeze = clamp((1.9 - far) / 1.4, 0, 1), up = Math.min(squeeze * 0.55, Math.max(0, low(px, pz) - 0.16 - HEAD - dy * far));
     camera.position.set(px, HEAD + dy * far + up, pz); tgt.set(cam.x - dx * 2.2, HEAD - dy * 2.2 + up - squeeze * 0.85, cam.z - dz * 2.2); camera.lookAt(tgt); camera.updateMatrixWorld();
-    var a = clamp((far + up * 0.5 - 0.42) / 0.3, 0, 1), through = lone() ? Math.min(job.hands ? 0.4 : 1, 0.4 + 0.6 * clamp((far - 1.1) / 0.5, 0, 1)) : 1; thin += (through - thin) * (dt === undefined ? 1 : 1 - Math.exp(-dt * 9)); a *= thin;       // and their own back and cap go see-through when they would hide somebody
+    var a = clamp((far + up * 0.5 - 0.42) / 0.3, 0, 1), through = lone() && !(job.pose && job.pose.two) ? Math.min(job.hands ? 0.4 : 1, 0.4 + 0.6 * clamp((far - 1.1) / 0.5, 0, 1)) : 1; thin += (through - thin) * (dt === undefined ? 1 : 1 - Math.exp(-dt * 9)); a *= thin;       // and their own back and cap go see-through when they would hide somebody
     me.root.visible = a > 0.02; me.mesh.material.opacity = a; if (me.ink) me.ink.material.opacity = a; ghost.visible = a > 0.9;
     world.lift(behind(px, camera.position.y, pz), dt); world.see(camera, here); clear.set(cam.x, MIDDLE, cam.z, 1); crowd.draw(dt || 0, camera, false, cam, dt === undefined);
   }
@@ -241,8 +241,8 @@
     marker(g, px, pz, 3.4 * dpr);
   }
   function drawMap() {
-    var c = $('mapC'), dpr = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth, P = plan(), h = Math.round(w * P.height / P.width);
-    c.style.height = h + 'px'; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    var c = $('mapC'), dpr = Math.min(window.devicePixelRatio || 1, 2), P = plan(), w, h; c.style.width = ''; w = c.clientWidth; if (window.innerHeight <= 520) w = Math.min(w, Math.floor((window.innerHeight - c.getBoundingClientRect().top - $('mapview').scrollTop - 12) * P.width / P.height)); h = Math.round(w * P.height / P.width);      // held sideways: the whole plan at once, down to the way out
+    c.style.width = w + 'px'; c.style.height = h + 'px'; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
     var g = c.getContext('2d'), s = c.width / P.width, m = function (x) { return (x - MAP.x0) * PLAN_S * s; }, mz = function (z) { return (z - MAP.z0) * PLAN_S * s; };
     g.drawImage(P, 0, 0, c.width, c.height);
     var rad = clamp(w / 44, 8, 13) * dpr;
@@ -320,7 +320,7 @@
     var grab = lone() && keys.act && job.hands, gy; if (grab) { gy = wrap(Math.atan2(grab.x - pos.x, grab.z - pos.z) - aimYaw); if (Math.abs(gy) > 0.5) aimYaw = wrap(aimYaw + (gy - (gy > 0 ? 0.5 : -0.5)) * (1 - Math.exp(-dt * 6))); }
     if (speed > 0 && !held && !grab && eye.id === null && clock - lastLook > 0.9) { var off = wrap(yaw - aimYaw); if (Math.abs(off) < 2.3) aimYaw = wrap(aimYaw + off * (1 - Math.exp(-dt * 1.1))); if (clock - lastLook > 2.5) tilt += (0.17 - tilt) * (1 - Math.exp(-dt * 0.6)); }      // drift round behind them
     if (pose && pose.yaw !== null) yaw = wrap(yaw + wrap(pose.yaw - yaw) * (1 - Math.exp(-dt * 12)));
-    if (pose && pose.anim === 'caught') { aimYaw = wrap(aimYaw + wrap(pose.yaw + (wrap(aimYaw - pose.yaw) > 0 ? 1.35 : -1.35) - aimYaw) * (1 - Math.exp(-dt * 4))); }        // round to the side, to see you both
+    if (pose && (pose.anim === 'caught' || pose.two) && pose.yaw !== null) { aimYaw = wrap(aimYaw + wrap(pose.yaw + (wrap(aimYaw - pose.yaw) > 0 ? 1 : -1) * (pose.two ? 1.1 : 1.35) - aimYaw) * (1 - Math.exp(-dt * 4))); }        // round to the side, to see you both
     if (pose) { me.play(pose.anim, 0.2); me.rate = 1; }
     else if (moving < 0.2) { me.play('idle', 0.25); me.rate = 1; }
     else if (moving < (WALK + RUN) / 2) { me.play('walk', 0.2); me.rate = clamp(moving / me.walkSpeed, 0.3, 2.6); }

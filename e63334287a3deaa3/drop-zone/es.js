@@ -15,7 +15,7 @@
     'Pick a room code and send friends the invite link: up to 30 players. A room you make starts in the mode picked above.':
       'Elige un código de sala y manda el enlace a tus amigos: hasta 30 jugadores. Una sala que creas empieza en el modo elegido arriba.',
     'Practice (offline)': 'Práctica (sin conexión)',
-    'Look sensitivity': 'Sensibilidad de la cámara', 'Graphics': 'Gráficos',
+    'Look sensitivity': 'Sensibilidad de la cámara', 'Sound volume': 'Volumen del sonido', 'Graphics': 'Gráficos',
     'Pretty (eases off by itself if frames drop)': 'Bonitos (se aligeran solos si baja la fluidez)', 'Fast': 'Rápidos',
     'Show other players’ drawn faces': 'Mostrar las caras dibujadas de los demás',
     'Edit on release: hold Edit, sweep over the tiles, let go to confirm (off: tap Edit, pick tiles, Edit again)':
