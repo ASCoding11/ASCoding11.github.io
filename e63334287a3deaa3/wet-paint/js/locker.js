@@ -10,20 +10,21 @@
  * hide among their doubles, so one would make them easier or harder to find.
  *
  * WHERE THE LOOKS COME FROM: the ones for sale are ../shop/catalog/wet-paint.js (names, colours, rarity, price), and they come out of the game's drops: the locker says the chance and opens the shop
- * (../gameshop.js), and sells nothing itself. The seven
- * in EARNED below can't be bought: this file counts what the player has done. Each needs its drawing here, by its name
+ * (../gameshop.js), and sells nothing itself.
+ * No look is earned by playing. Seven were, until 24 December 2026; they are in the drops now, and whoever had earned one keeps
+ * it: HAD reads what they had done by then, which is never added to. Each look needs its drawing here, by its name
  * in the id (wp-paint-<this>): PAINT, GETAWAY, OUTFIT, and a card class in locker.css. tests/locker.js checks that.
  *
- * WHO CAN WEAR WHAT: a captain, while nothing is on sale, everything (free()). Otherwise what they have earned, and what
- * the shop says they own. THE SHOP OWNS NOTHING HERE until it opens (README.md, "Opening the locker's shop").
+ * WHO CAN WEAR WHAT: a captain, while nothing is on sale, everything (free()). Otherwise what they earned while
+ * looks could be, and what the shop says they own. THE SHOP OWNS NOTHING HERE until it opens (README.md, "Opening the locker's shop").
  *
  * SAVED IN THIS BROWSER: 'wetpaint:looks' { v: 1, paint, getaway, card } ids worn; 'wetpaint:guard' the guards' outfit
- * (cast.html's too); 'wetpaint:career' { v: 1, all, clean, shook, cases, fast, works: [ids] }. Once the shop is open, a bought look
- * that is worn is kept by ../cosmetics.js instead. 'fast' is kept here and not read from
- * 'wetpaint:best', which may still hold a time from before copies had to be painted.
+ * (cast.html's too); 'wetpaint:career' { v: 1, out: 1 }: out says a round has gone
+ * well once (played, below); older saves also hold the counts all, clean, shook, cases, fast and works, which only HAD reads. Once
+ * the shop is open, a bought look that is worn is kept by ../cosmetics.js instead.
  *
  *   WP.locker.paint(runs)        colour a new fake's runs            .away(scene, pos), .step(dt)   the getaway
- *   WP.locker.done(result)       count a finished job                .access()                      who may see it changed
+ *   WP.locker.done(result)       a round has ended                   .access()                      who may see it changed
  */
 (function () {
   'use strict';
@@ -37,21 +38,10 @@
   function read(k) { try { var o = JSON.parse(localStorage.getItem(k)); return o && typeof o === 'object' && o.v === 1 ? o : {}; } catch (e) { return {}; } }
   function write(k, o) { o.v = 1; try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
 
-  // ==================================================================== the looks players earn
-  var EARNED = [
-    { slot: 'paint', key: 'forgers-green', name: 'Forger\u2019s Green', rarity: 'uncommon', stat: 'all', goal: 5, how: 'As the thief, get away with all three pictures 5 times.' },
-    { slot: 'paint', key: 'midnight-oil', name: 'Midnight Oil', rarity: 'epic', stat: 'fast', goal: 180, how: 'As the thief, get away with all three pictures in under 3:00.' },
-    { slot: 'paint', key: 'old-master', name: 'Old Master', rarity: 'legendary', stat: 'all', goal: 25, how: 'As the thief, get away with all three pictures 25 times.' },
-    { slot: 'getaway', key: 'paper-planes', name: 'Paper Planes', rarity: 'rare', stat: 'shook', goal: 5, how: 'Lose the guards after a chase and still get away with all three. Do it in 5 rounds.' },
-    { slot: 'getaway', key: 'grand-finale', name: 'Grand Finale', rarity: 'legendary', stat: 'works', goal: 45, how: 'Get away with every picture the list can ask for.' },
-    { slot: 'card', key: 'evidence-board', name: 'Evidence Board', rarity: 'rare', stat: 'cases', goal: 10, how: 'As the guard, catch both thieves in 10 rounds.' },
-    { slot: 'card', key: 'spotless', name: 'Spotless', rarity: 'epic', stat: 'clean', goal: 10, how: 'Get away clean 10 times: all three pictures, and no fake noticed.' }
-  ];
-  EARNED.forEach(function (e) { e.id = 'wp-' + e.slot + '-' + e.key; e.earned = true; });
-  EARNED[4].goal = M.job.fit.length;                                  // the real number of pictures, whatever the museum holds
+  // ==================================================================== the looks
   var SLOTS = [['guard', 'Guard outfits', 'What every guard in the museum wears, and you when you play as one.'], ['paint', 'Paint runs', 'The colour your fakes run in. They run just as soon, and are noticed just as easily.'],
     ['getaway', 'Getaways', 'What goes off when you get out of the museum.'], ['card', 'Cards', 'The paper your start card is printed on.']];
-  var ITEMS = C.catalogItems(GAME).map(function (it) { return { slot: it.slot, key: it.id.slice(('wp-' + it.slot + '-').length), id: it.id, name: it.name, rarity: it.rarity, c1: it.c1, c2: it.c2, shop: it }; }).concat(EARNED), BY = {};
+  var ITEMS = C.catalogItems(GAME).map(function (it) { return { slot: it.slot, key: it.id.slice(('wp-' + it.slot + '-').length), id: it.id, name: it.name, rarity: it.rarity, c1: it.c1, c2: it.c2, shop: it }; }), BY = {}, WAS = { 'wp-paint-forgers-green': 'wp-paint-forger-s-green' };      // (WAS: the id it had while it was earned)
   ITEMS.forEach(function (it) { BY[it.id] = it; });
 
   // ==================================================================== how each is drawn
@@ -65,7 +55,7 @@
     'starry-night': { cols: ['#24347a'], ink: function (g) { g.fillStyle = '#24347a'; g.fillRect(0, 0, 32, 32); g.fillStyle = '#ffe07a'; [[5, 5, 2.4], [15, 13, 1.7], [26, 4, 1.7], [23, 21, 2.4], [9, 25, 1.9], [30, 29, 1.4]].forEach(function (d) { dot(g, d[0], d[1], d[2]); }); } },
     'rainbow-row': { cols: ['#e2382d', '#f57c1a', '#f2c016', '#2f9e4f', '#2f7be0', '#7a3fd1', '#f0468a'] },
     'liquid-gold': { cols: ['#d89a1c'], ink: rows(['#b87812', '#d89a1c', '#f2c64a', '#fff0b0', '#f2c64a', '#d89a1c']) },
-    'forgers-green': { cols: ['#1f7a4d'], ink: rows(['#1f7a4d', '#1f7a4d', '#7cc79a', '#14583a', '#1f7a4d', '#1f7a4d', '#7cc79a', '#14583a']) },
+    'forger-s-green': { cols: ['#1f7a4d'], ink: rows(['#1f7a4d', '#1f7a4d', '#7cc79a', '#14583a', '#1f7a4d', '#1f7a4d', '#7cc79a', '#14583a']) },
     'midnight-oil': { cols: ['#1d1a2e'], ink: rows(['#1d1a2e', '#1d1a2e', '#5b2a9e', '#1f8fa8', '#3fbf8a', '#c23f9a', '#1d1a2e', '#1d1a2e']) },
     'old-master': { cols: ['#7a3b1c', '#b8862a', '#8e2f3a', '#2f5a52'] }
   };
@@ -106,26 +96,28 @@
   function outfitOf(it) { return WP.GUARDWEAR.filter(function (o) { return o.id === OUTFIT[it.key]; })[0]; }
 
   // ==================================================================== what has been done, what is owned, what is worn
-  function career() { var c = read('wetpaint:career'), n = function (v) { return v > 0 && isFinite(v) ? Math.floor(v) : 0; }; return { all: n(c.all), clean: n(c.clean), shook: n(c.shook), cases: n(c.cases), fast: c.fast > 0 && isFinite(c.fast) ? +c.fast : 0, works: Array.isArray(c.works) ? c.works.filter(function (x, i, a) { return ART.WORKS[x] && a.indexOf(x) === i; }) : [] }; }
-  function have(it) { var c = career(); return it.stat === 'works' ? c.works.length : c[it.stat]; }
-  function earned(it) { var n = have(it); return it.stat === 'fast' ? n > 0 && n < it.goal : n >= it.goal; }
-  // a round won as the guard on the first level (one thief) counts no case, but it has a best time
-  function played() { var c = career(), g = 0; try { g = parseFloat(localStorage.getItem('wetpaint:best-guard')); } catch (e) { } return c.all + c.cases + c.works.length > 0 || g > 0; }
+  var OLD = read('wetpaint:career'), HAD = (function () {              // which of the seven were earned while they could be
+    function n(v) { return v > 0 && isFinite(v) ? Math.floor(v) : 0; } var all = n(OLD.all), fast = OLD.fast > 0 && isFinite(OLD.fast) ? +OLD.fast : 0, works = Array.isArray(OLD.works) ? OLD.works.filter(function (x, i, a) { return ART.WORKS[x] && a.indexOf(x) === i; }).length : 0;
+    return { 'wp-paint-forger-s-green': all >= 5, 'wp-paint-midnight-oil': fast > 0 && fast < 180, 'wp-paint-old-master': all >= 25, 'wp-getaway-paper-planes': n(OLD.shook) >= 5, 'wp-getaway-grand-finale': works >= M.job.fit.length, 'wp-card-evidence-board': n(OLD.cases) >= 10, 'wp-card-spotless': n(OLD.clean) >= 10 };
+  })();
+  // a guard's best time counts too: it may be from before the locker
+  function played() { var c = OLD, g = 0; try { g = parseFloat(localStorage.getItem('wetpaint:best-guard')); } catch (e) { } return c.out > 0 || c.all > 0 || c.cases > 0 || Array.isArray(c.works) && c.works.length > 0 || g > 0; }
   function open() { return WP.LOCKER_PUBLIC && C.on() && C.gameItems(GAME).length > 0; }      // really on sale
   function shown() { return WP.lockerFree() || open(); }              // the locker is on this player's screen
   function free() { return !open() && WP.lockerFree(); }
-  function owns(it) { return !it ? false : free() ? true : it.earned ? earned(it) : open() && C.owned().items.indexOf(it.id) >= 0; }
+  function bought(it) { return open() && C.owned().items.indexOf(it.id) >= 0; }
+  function owns(it) { return !!it && (free() || !!HAD[it.id] || bought(it)); }
   function worn(slot) {
     if (!shown()) return null;
-    var id = slot === 'guard' && !open() ? guardId() : read('wetpaint:looks')[slot], it = BY[id];
+    var id = slot === 'guard' && !open() ? guardId() : read('wetpaint:looks')[slot], it = BY[WAS[id] || id];
     if (it && it.slot === slot && owns(it)) return it;
     it = open() ? C.gameEquipped(GAME)[slot] : null; return it && BY[it.id] || null;
   }
   function wear(slot, it) {
-    var o = read('wetpaint:looks'), shop = open(); if (it && !owns(it)) return false;
-    if (shop) { if (it && it.shop) C.equip(it.id); else C.unequip(GAME + ':' + slot); }
+    var o = read('wetpaint:looks'), shop = !!it && bought(it); if (it && !owns(it)) return false;
+    if (open()) { if (shop) C.equip(it.id); else C.unequip(GAME + ':' + slot); }
     if (slot === 'guard') { try { localStorage.setItem('wetpaint:guard', it ? wearOf(it.id) : 'uniform'); } catch (e) {} }
-    else { if (it && !(shop && it.shop)) o[slot] = it.id; else delete o[slot]; write('wetpaint:looks', o); }
+    else { if (it && !shop) o[slot] = it.id; else delete o[slot]; write('wetpaint:looks', o); }
     put(); return true;
   }
   // put(): the museum wears what is worn
@@ -156,14 +148,8 @@
     }
     show.m.instanceMatrix.needsUpdate = true; show.m.material.opacity = clamp((1 - k) * 4, 0, 1);
   }
-  // a finished round: count it, and say so on the card if it earned something
-  function done(r) {
-    note.hidden = true; if (!WP.lockerOn() || !r.ok) { button(); return; }
-    var was = EARNED.filter(earned), c = career();
-    if (r.side === 'guard') { if (r.both !== false) c.cases++; /* two thieves, not the lesson's one */ }
-    else { if (r.all) { c.all++; if (r.shook) c.shook++; if (!c.fast || r.time < c.fast) c.fast = +r.time.toFixed(1); } if (r.clean) c.clean++; r.ids.forEach(function (id) { if (c.works.indexOf(id) < 0) c.works.push(id); }); }
-    write('wetpaint:career', c); note.__won = EARNED.filter(function (it) { return earned(it) && was.indexOf(it) < 0; }); note.hidden = !shown() || !note.__won.length; tell(); button();
-  }
+  // a round has ended: once one has gone well the button is on the card (played, above)
+  function done(r) { if (WP.lockerOn() && r.ok && !played() && (r.side === 'guard' || r.ids.length)) { OLD.out = 1; write('wetpaint:career', OLD); } button(); }
 
   // ==================================================================== the pictures of them
   function coat(cv) { var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(40, Math.round(r.width * d)), h = Math.max(30, Math.round(r.height * d)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return cv.getContext('2d'); }
@@ -225,27 +211,21 @@
     'Guard outfits': 'Ropa de guardias', 'Paint runs': 'Chorreones', 'Getaways': 'Escapes', 'Job cards': 'Listas',
     'What every guard in the museum wears, and you when you play as one.': 'Lo que llevan todos los guardias del museo, y t\u00fa cuando juegas de guardia.', 'The colour your fakes run in. They run just as soon, and are noticed just as easily.': 'El color con que chorrean tus copias. Chorrean igual de pronto y se notan igual.',
     'What goes off when you get out of the museum.': 'Lo que estalla cuando sales del museo.', 'The paper your start card is printed on.': 'El papel de tu tarjeta de inicio.', 'Cards': 'Tarjetas',
-    'common': 'com\u00fan', 'uncommon': 'poco com\u00fan', 'rare': 'raro', 'epic': '\u00e9pico', 'legendary': 'legendario', 'to earn': 'por ganar', 'earned': 'ganado', 'on': 'puesto',
+    'common': 'com\u00fan', 'uncommon': 'poco com\u00fan', 'rare': 'raro', 'epic': '\u00e9pico', 'legendary': 'legendario', 'on': 'puesto',
     'Wear it': 'Usar', 'Take it off': 'Quitar', 'You are wearing this.': 'Lo llevas puesto.', 'Yours.': 'Es tuyo.', '{p}% chance in {drop}, {n} emeralds to open.': '{p} % de probabilidad en {drop}; abrirlo cuesta {n} esmeraldas.', 'Players will get it from this game\u2019s drops once the shop is open.': 'Los jugadores lo conseguir\u00e1n en los cofres de este juego cuando abra la tienda.', 'Open the shop': 'Abrir la tienda',
     'You have {n} emeralds.': 'Tienes {n} esmeraldas.', 'Not on sale yet.': 'Todav\u00eda no est\u00e1 a la venta.',
-    '{a} of {b}': '{a} de {b}', 'Best so far: {t}': 'Mejor tiempo: {t}', 'No full job yet': 'Todav\u00eda ning\u00fan golpe completo',
-    'As it comes': 'Como viene', 'Nothing extra. This is how the museum looks without a look on.': 'Nada extra. As\u00ed se ve el museo sin nada puesto.', 'Play it again': 'Verlo otra vez', 'You earned {name}. It is in your locker.': 'Ganaste {name}. Est\u00e1 en tu casillero.',
-    'As the thief, get away with all three pictures 5 times.': 'Como ladr\u00f3n, escapa con las tres obras 5 veces.', 'As the thief, get away with all three pictures in under 3:00.': 'Como ladr\u00f3n, escapa con las tres obras en menos de 3:00.', 'As the thief, get away with all three pictures 25 times.': 'Como ladr\u00f3n, escapa con las tres obras 25 veces.',
-    'Lose the guards after a chase and still get away with all three. Do it in 5 rounds.': 'Pierde a los guardias tras una persecuci\u00f3n y escapa con las tres. Hazlo en 5 rondas.', 'Get away with every picture the list can ask for.': 'Escapa con todas las obras que la lista puede pedir.',
-    'As the guard, catch both thieves in 10 rounds.': 'Como guardia, atrapa a los dos ladrones en 10 rondas.', 'Get away clean 10 times: all three pictures, and no fake noticed.': 'Haz 10 golpes perfectos: las tres obras, sin que noten una copia.',
+    'As it comes': 'Como viene', 'Nothing extra. This is how the museum looks without a look on.': 'Nada extra. As\u00ed se ve el museo sin nada puesto.', 'Play it again': 'Verlo otra vez',
     'Your fakes run in this paint, down the wall and onto the floor.': 'Tus copias chorrean con esta pintura, por la pared y hasta el suelo.', 'Goes off for a second and a half once you are out.': 'Dura segundo y medio cuando ya est\u00e1s fuera.', 'Your list and your result, on this paper.': 'Tu lista y tu resultado, en este papel.'
   });
-  var ES = { 'cobalt-blue': 'Azul cobalto', 'poppy-red': 'Rojo amapola', 'violet-ink': 'Tinta violeta', 'marigold': 'Cal\u00e9ndula', 'candy-stripe': 'Rayas de caramelo', 'starry-night': 'Cielo estrellado', 'rainbow-row': 'Arco\u00edris', 'liquid-gold': 'Oro l\u00edquido', 'forgers-green': 'Verde falsificador', 'midnight-oil': 'Aceite de medianoche', 'old-master': 'Viejo maestro',
+  var ES = { 'cobalt-blue': 'Azul cobalto', 'poppy-red': 'Rojo amapola', 'violet-ink': 'Tinta violeta', 'marigold': 'Cal\u00e9ndula', 'candy-stripe': 'Rayas de caramelo', 'starry-night': 'Cielo estrellado', 'rainbow-row': 'Arco\u00edris', 'liquid-gold': 'Oro l\u00edquido', 'forger-s-green': 'Verde falsificador', 'midnight-oil': 'Aceite de medianoche', 'old-master': 'Viejo maestro',
     'confetti-pop': 'Confeti', 'paint-splash': 'Salpicadura', 'rose-petals': 'P\u00e9talos de rosa', 'ticket-storm': 'Tormenta de boletos', 'golden-frames': 'Marcos dorados', 'paper-planes': 'Aviones de papel', 'grand-finale': 'Gran final', 'graph-paper': 'Papel cuadriculado', 'blueprint': 'Plano azul', 'gala-night': 'Noche de gala', 'vault-door': 'Puerta de b\u00f3veda', 'evidence-board': 'Tablero de pruebas', 'spotless': 'Impecable' };
   function nameOf(it) { return it.slot === 'guard' ? (es() ? outfitOf(it).es.name : it.name) : es() ? ES[it.key] : it.name; }
   function lineOf(it) { var o; if (it.slot === 'guard') { o = outfitOf(it); return es() ? o.es.line : o.line; } return it.slot === 'paint' ? t('Your fakes run in this paint, down the wall and onto the floor.') : it.slot === 'getaway' ? t('Goes off for a second and a half once you are out.') : t('Your list and your result, on this paper.'); }
   function money(m) { var n = Math.floor(m / 17), r = m % 17; return n.toLocaleString(es() ? 'es' : 'en-US') + (r ? ' ' + r + '/17' : ''); }       // mangos as emeralds, the way ../wallet.js writes them
-  function clock(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + s % 60; }
 
-  var btn = el('button'), note = el('p'), root = null, G = { tab: 'guard', sel: null, t: 0 }, ui = {}, loop = 0;
-  btn.type = 'button'; btn.id = 'lkOpen'; btn.setAttribute('data-noi18n', ''); note.id = 'lkWon'; note.hidden = true; note.setAttribute('data-noi18n', ''); note.setAttribute('role', 'status');
-  document.getElementById('browse').after(btn); document.getElementById('cardS').after(note); btn.addEventListener('click', function () { WP.sound.play('tap'); openLocker(); });
-  function tell() { note.textContent = (note.__won || []).map(function (it) { return t('You earned {name}. It is in your locker.', { name: nameOf(it) }); }).join(' '); }
+  var btn = el('button'), root = null, G = { tab: 'guard', sel: null, t: 0 }, ui = {}, loop = 0;
+  btn.type = 'button'; btn.id = 'lkOpen'; btn.setAttribute('data-noi18n', '');
+  document.getElementById('browse').after(btn); btn.addEventListener('click', function () { WP.sound.play('tap'); openLocker(); });
   // a player's first jobs are theirs: the button waits until they have got away once
   function button() { btn.hidden = !(WP.lockerFree() || shown() && played()); btn.textContent = t('Locker'); }
   function build() {
@@ -265,7 +245,7 @@
   function openLocker() { if (!shown()) return; if (!root) build(); root.hidden = false; document.getElementById('jobCard').inert = true; go(G.tab); ui.x.focus({ preventScroll: true }); }
   function shutLocker() { if (!root || root.hidden) return; root.hidden = true; cancelAnimationFrame(loop); loop = 0; document.getElementById('jobCard').inert = false; if (!btn.hidden) btn.focus({ preventScroll: true }); }
   function go(slot) { var w = worn(slot); G.tab = slot; G.sel = w ? w.id : null; draw(); root.scrollTop = 0; }
-  function sorted(slot) { var R = ['common', 'uncommon', 'rare', 'epic', 'legendary']; return ITEMS.filter(function (it) { return it.slot === slot; }).sort(function (a, b) { return (a.earned ? 1 : 0) - (b.earned ? 1 : 0) || R.indexOf(a.rarity) - R.indexOf(b.rarity); }); }
+  function sorted(slot) { var R = ['common', 'uncommon', 'rare', 'epic', 'legendary']; return ITEMS.filter(function (it) { return it.slot === slot; }).sort(function (a, b) { return R.indexOf(a.rarity) - R.indexOf(b.rarity); }); }
   function draw() {
     ui.t.textContent = t('Locker'); ui.x.textContent = t('Close'); ui.note.textContent = (free() ? t('Captains only for now. You can wear everything here; players see none of it.') + ' ' : '') + t('Looks only. Nothing here makes you faster or harder to spot.');
     ui.tabs.textContent = ''; SLOTS.forEach(function (s) { var b = el('button', '', t(s[1])); b.type = 'button'; b.dataset.slot = s[0]; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(s[0] === G.tab)); b.tabIndex = s[0] === G.tab ? 0 : -1; b.addEventListener('click', function () { go(s[0]); ui.tabs.querySelector('[aria-selected=true]').focus({ preventScroll: true }); }); ui.tabs.appendChild(b); });
@@ -279,7 +259,7 @@
     var on = worn(G.tab); ui.grid.textContent = '';
     [null].concat(sorted(G.tab)).forEach(function (it) {
       var b = el('button', 'lkTile'), pic = el('span', 'lkPic'), tag, wearing = it ? on === it : !on; b.type = 'button'; b.dataset.id = it ? it.id : ''; b.setAttribute('aria-pressed', String((it ? it.id : null) === G.sel)); b.appendChild(pic); b.appendChild(el('b', '', it ? nameOf(it) : t('As it comes')));
-      tag = el('span', 'lkTag' + (it ? ' r-' + it.rarity : ''), it ? t(it.rarity) + (it.earned ? ' \u00b7 ' + t(earned(it) ? 'earned' : 'to earn') : '') : '\u00a0'); b.appendChild(tag); if (wearing) b.appendChild(el('em', '', t('on')));
+      tag = el('span', 'lkTag' + (it ? ' r-' + it.rarity : ''), it ? t(it.rarity) : '\u00a0'); b.appendChild(tag); if (wearing) b.appendChild(el('em', '', t('on')));
       b.addEventListener('click', function () { G.sel = it ? it.id : null; Array.prototype.forEach.call(ui.grid.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); stage(); info(); if (root.scrollTop > ui.main.offsetTop) root.scrollTop = 0; }); ui.grid.appendChild(b); picture(pic, it);
     });
     stage();
@@ -291,13 +271,10 @@
   }
   function act(text, cls, fn) { var b = el('button', cls, text); b.type = 'button'; if (fn) b.addEventListener('click', function () { WP.sound.play('tap'); fn(); }); return b; }
   function info() {
-    var it = BY[G.sel], on = worn(G.tab), box = ui.info, a = el('div', 'lkAct'), W = window.BackRoomWallet, o = it && it.shop ? C.odds(it.id) : null, n, bar; box.textContent = '';
+    var it = BY[G.sel], on = worn(G.tab), box = ui.info, a = el('div', 'lkAct'), W = window.BackRoomWallet, o = it && it.shop ? C.odds(it.id) : null; box.textContent = '';
     ui.bal.textContent = open() && W ? t('You have {n} emeralds.', { n: W.format(null, true) }) : '';
     box.appendChild(el('h3', '', it ? nameOf(it) : t('As it comes'))); box.appendChild(el('p', '', it ? lineOf(it) : t('Nothing extra. This is how the museum looks without a look on.')));
-    if (it && it.earned) {
-      n = have(it); box.appendChild(el('p', 'lkHow', t(it.how))); bar = el('i', 'lkBar'); bar.style.setProperty('--k', it.stat === 'fast' ? (earned(it) ? 1 : 0) : clamp(n / it.goal, 0, 1)); box.appendChild(bar);
-      box.appendChild(el('p', 'lkNum', it.stat === 'fast' ? (n ? t('Best so far: {t}', { t: clock(n) }) : t('No full job yet')) : t('{a} of {b}', { a: Math.min(n, it.goal), b: it.goal })));
-    } else if (it && !open()) box.appendChild(el('p', 'lkNum', free() ? t('Players will get it from this game\u2019s drops once the shop is open.') : t('Not on sale yet.')));
+    if (it && !open() && !HAD[it.id]) box.appendChild(el('p', 'lkNum', free() ? t('Players will get it from this game\u2019s drops once the shop is open.') : t('Not on sale yet.')));
     else if (o && !owns(it)) box.appendChild(el('p', 'lkNum', t('{p}% chance in {drop}, {n} emeralds to open.', { p: o.pct, drop: o.name, n: money(o.price) })));
     if (on === (it || null)) { if (it) a.appendChild(act(t('Take it off'), '', function () { wear(G.tab, null); again(); })); }
     else if (!it || owns(it)) a.appendChild(act(t('Wear it'), 'go', function () { wear(G.tab, it || null); again(); }));
@@ -305,11 +282,11 @@
     if (G.tab === 'getaway' && it && !still.matches) a.appendChild(act(t('Play it again'), '', stage)); box.appendChild(a);
   }
   function again() { var id = G.sel; tiles(); G.sel = id; info(); focusAct(); }
-  function access() { if (!shown()) { shutLocker(); note.hidden = true; } button(); put(); }
+  function access() { if (!shown()) { shutLocker(); } button(); put(); }
 
   WP.locker = { paint: paint, away: away, step: step, done: done, access: access };
-  if (navigator.webdriver || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) WP.locker.test = { ITEMS: ITEMS, EARNED: EARNED, PAINT: PAINT, GETAWAY: GETAWAY, OUTFIT: OUTFIT, ES: ES, worn: worn, wear: wear, owns: owns, open: openLocker, shut: shutLocker, go: go, dip: dip, career: career, get showing() { return show; }, get dressed() { return dressed; } };
-  document.addEventListener('backroom:lang', function () { button(); tell(); if (root && !root.hidden) draw(); });
+  if (navigator.webdriver || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) WP.locker.test = { ITEMS: ITEMS, HAD: HAD, PAINT: PAINT, GETAWAY: GETAWAY, OUTFIT: OUTFIT, ES: ES, worn: worn, wear: wear, owns: owns, open: openLocker, shut: shutLocker, go: go, dip: dip, get showing() { return show; }, get dressed() { return dressed; } };
+  document.addEventListener('backroom:lang', function () { button(); if (root && !root.hidden) draw(); });
   document.addEventListener('backroom:cosmetics', function () { put(); });
   document.addEventListener('backroom:wallet', function () { if (root && !root.hidden) draw(); });        // back from the shop with something new
   document.addEventListener('gameshop:wear', function (e) {   // "Wear it" in the shop, just after a drop. (The wallet here may take a moment to hear of it.)

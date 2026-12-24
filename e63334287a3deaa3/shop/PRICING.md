@@ -117,7 +117,7 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | Game (folder) | Priced like | Currency | Slots | On sale | Not yet | Cheapest | Dearest |
 |---|---|---|---|---|---|---|---|
 | 2048 (`2048`) | 2048 (mobile) | usd | 5 | 8 | 42 | $0.29 | $2.49 |
-| Agent 00X (`blacktie`) | Hitman: World of Assassination | usd | 4 | 0 | 30 | $0.29 | $4.99 |
+| Agent 00X (`blacktie`) | Hitman: World of Assassination | usd | 4 | 0 | 44 | $0.29 | $4.99 |
 | Asteroid Run (`asteroid-run`) | Subway Surfers / Run 3 | usd | 6 | 59 | 72 | $0.29 | $2.99 |
 | Backrooms 1v1–4v4 (`backrooms-1v1`) | Fortnite (1v1 build fights) | vbucks | 9 | 77 | 85 | $0.59 | $12.99 |
 | Backrooms Escape (`backrooms-escape`) | Dead by Daylight | auric | 5 | 0 | 44 | $0.29 | $3.49 |
@@ -139,16 +139,16 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | Geometry Run (`beatvault`) | rhythm runners | usd | 5 | 0 | 62 | $0.29 | $1.99 |
 | Glidepuck (`glidepuck`) | mobile air hockey games | usd | 5 | 0 | 58 | $0.29 | $2.49 |
 | Golf Tour (`fairwild`) | Golf Clash | golfgems | 5 | 0 | 60 | $0.39 | $8.99 |
-| Grand Burglary (`slickwater`) | GTA Online | gta | 6 | 0 | 74 | $0.29 | $2.99 |
+| Grand Burglary (`slickwater`) | GTA Online | gta | 6 | 0 | 83 | $0.29 | $2.99 |
 | Gridpop (`gridpop`) | Block Blast / 1010! | usd | 5 | 8 | 42 | $0.29 | $2.49 |
 | Halfsky (`halfsky`) | mobile auto-runners | usd | 4 | 0 | 41 | $0.29 | $2.49 |
 | Hotspot (`hotspot`) | geography guessing apps | usd | 3 | 0 | 24 | $0.29 | $1.99 |
 | Hunch (`hunch`) | Wordle-style apps | usd | 3 | 0 | 24 | $0.29 | $1.99 |
-| Hunger Trials (`hemlock`) | Fortnite | vbucks | 5 | 0 | 53 | $1.49 | $12.99 |
+| Hunger Trials (`hemlock`) | Fortnite | vbucks | 5 | 0 | 61 | $1.49 | $12.99 |
 | Hype Cycle Exchange (`hype-cycle-exchange`) | class games | usd | 3 | 0 | 26 | $0.29 | $1.99 |
-| Idle Garage Tycoon (`gearhead`) | Roblox tycoons | robux | 3 | 0 | 11 | $0.59 | $5.99 |
-| Idle Mine Tycoon (`motherlode`) | Roblox tycoons | robux | 4 | 0 | 11 | $0.59 | $5.99 |
-| Idle Woodshop Tycoon (`heartwood`) | Roblox tycoons | robux | 3 | 0 | 11 | $0.59 | $5.99 |
+| Idle Garage Tycoon (`gearhead`) | Roblox tycoons | robux | 3 | 0 | 13 | $0.59 | $5.99 |
+| Idle Mine Tycoon (`motherlode`) | Roblox tycoons | robux | 4 | 0 | 15 | $0.59 | $6.99 |
+| Idle Woodshop Tycoon (`heartwood`) | Roblox tycoons | robux | 3 | 0 | 14 | $0.59 | $5.99 |
 | Leaf Sweep (`windrow`) | PowerWash Simulator | usd | 5 | 0 | 46 | $0.29 | $2.99 |
 | Lokop (`lunge-line`) | Brawlhalla | mammoth | 5 | 0 | 51 | $0.99 | $7.99 |
 | Mainstream (`mainstream`) | daily puzzle apps | usd | 3 | 0 | 22 | $0.29 | $1.99 |
@@ -186,10 +186,10 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | Tumble Trials (`tumble-trials`) | Fall Guys | showbucks | 13 | 126 | 130 | $0.59 | $7.99 |
 | Turbo Trail (`turbo-trail`) | Roblox speedrun obbies | robux | 7 | 37 | 77 | $0.29 | $5.99 |
 | Updraft (`updraft`) | Roblox tower climbs | robux | 9 | 76 | 104 | $0.39 | $5.99 |
-| Wet Paint (`wet-paint`) | Hitman: World of Assassination | usd | 4 | 0 | 22 | $0.29 | $2.99 |
-| WWII Frontline: Warzone (`warzone`) | Call of Duty | cod | 3 | 0 | 21 | $0.59 | $9.99 |
-| WWII: Frontline (`ironveil`) | Call of Duty | cod | 4 | 0 | 25 | $0.59 | $6.99 |
-| WWII: Ironwing (`ironwing`) | War Thunder | eagles | 4 | 0 | 30 | $0.39 | $4.99 |
+| Wet Paint (`wet-paint`) | Hitman: World of Assassination | usd | 4 | 0 | 29 | $0.29 | $2.99 |
+| WWII Frontline: Warzone (`warzone`) | Call of Duty | cod | 3 | 0 | 27 | $0.59 | $9.99 |
+| WWII: Frontline (`ironveil`) | Call of Duty | cod | 4 | 0 | 33 | $0.59 | $6.99 |
+| WWII: Ironwing (`ironwing`) | War Thunder | eagles | 4 | 0 | 39 | $0.39 | $4.99 |
 | Yardstick (`yardstick`) | daily puzzle apps | usd | 3 | 0 | 20 | $0.29 | $1.99 |
 
 75 games: 1766 game items on sale (when payments open), 4121 not on sale yet. All of them can only be won, in drops.

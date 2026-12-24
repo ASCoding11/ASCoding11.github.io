@@ -1,4 +1,5 @@
 // Grand Burglary: new items for later, not on sale yet. Drawn by slickwater/locker.js, by slot and number.
+// The second row of each slot, from 61, was earned by playing until 24 December 2026; now every look comes only out of the drops.
 // Priced like GTA Online; the price rows are in GTA$ (GTA Online, Tiger Shark Card).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
   game: 'slickwater', name: 'Grand Burglary', prefix: 'sl', like: 'GTA Online', bench: 'gta',
@@ -24,6 +25,11 @@
       ' | l: Golden Crown Wrap #FFC93C #7A1230'],
     ['horn', 'Horns',
       'c: Slide Whistle #FF7A59 #2F8F95 | u: Bicycle Bell #D8E2E8 #7D8B92 | r: Steel Drum #C4CED6 #D8433A | e: Fairground Organ #E2B23E #8A3FC0' +
-      ' | l: Grand Fanfare #FFC93C #7A1230']
+      ' | l: Grand Fanfare #FFC93C #7A1230'],
+    ['outfit', 'Outfits', 'u: Odell’s Overalls #3F6FA8 #F6F1E4 | r: Brine Diner Whites #F6F1E4 #2F8F95', 61],
+    ['mask', 'Hats and masks', 'r: Getaway Helmet #F6F1E4 #FF7A59 | e: Gull Lodger #F6F1E4 #C9A06A', 61],
+    ['paint', 'Paint', 'r: Tide Fade #E8D2A0 #2F8F95 | e: Midnight Shift #3A2470 #E6DEFF', 61],
+    ['livery', 'Liveries', 'r: Clean Sheet #F6F1E4 #14202A | e: Signal Flags #2F5FC0 #FFD23F', 61],
+    ['horn', 'Horns', 'e: Ferry Whistle #D09A3C #F6F1E4', 61]
   ]
 });
