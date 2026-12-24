@@ -24,7 +24,7 @@ H={ # known, or public knowledge; the others follow from the records
 # Union Square and below 23rd
 'ewUnionsquarewest15':'g #22262a #3a3f43 #6d7a82 #1c1f22 | Iron 6 | flats above=26:g','ewUnionsquare41':'l tan S | Show 5.5 | beaux tank','ewUnionsquare5':'l #7a5a48 V | Iron 5.5 | round','ewUnionsquare17':'l lime S | Show 5.5 | beaux','ewX69':'k pink WSW | Gran 5 | bal=ew:.2,.8','ew14e7':'k cream WSW | Black 5 |','ew15e111':'','ewIrving57':'g #7f8486 #5a6164 #c8d3d8 | Glass 5 | flats bal=e:.5g','ewIrving81':'k #8a745c SDS | Lime 5.5 | crown belt=2,-2 tank','ewIrving67':'l #8a745c S | Lime 5 | beaux','ewIrving21':'l lime W | Show 5.5 | beaux','ew16e105':'k tan N | Black 5 | belt=1',
 'ew22e111':'k tan D | Lime 5 | crown=.7 noshops belt=1','ew17e335':'k brown P | Grey 4 | blank office','ew22e12':'l buff S | Iron 5 | beaux flats','ew15e10':'d #8d9294 #4b5053 | Glass 5 | office','ewIrving14':'k brown P | Grey 4 | blank office','ew26e153':'k ash D | Lime 5 | crown=.8 belt=1'}
-SK={'ewThird167','ewFirst'}
+SK={'ewThird167','ewFirst','ewMadison35','ewPark471'}
 def line(i,r):
     x,z,h,A,ad,yr,fl,cls,fo,ma=r; k=hs(i); m=MATS[ma-8] if 8<=ma<8+len(MATS) else 'tan'; c=COL.get(m,'tan'); fo=FORMS[fo]; C=(cls or 'D')[0]; p=lambda *a:a[k%len(a)]; p2=lambda *a:a[(k//7)%len(a)]; p3=lambda *a:a[(k//49)%len(a)]
     if fl and h/fl>8: yr=2012   # (what stands there is newer than the record)
