@@ -86,3 +86,5 @@ Third round: "23rd St 6th Av 15 - Masonic Hall" (the hall's foot, its door, the 
 Irving Place, East 17th to 23rd and West 24th: "'Irving House' (4100633658)", "121 East 17th St The House", "73 Irving Place", "115-117 East 19th Street", "18 East 22nd Street", "20 East 22nd Street", "34 East 23rd Street", "40 East 23rd Street", "Wyndham Garden Hotel Manhattan".
 
 Park Avenue South and Irving Place, a second look: "220 Park Avenue South (10063830454)", "225 Park Avenue South - American Woolen Building (55635087553)", "215 Park Avenue South (10063825564)", "381 Park Ave South NYC", "78 Irving Place (4100643344)", "81 Irving Place (54190262560)".
+
+Tenth Avenue: "248 & 246 Tenth Avenue", "258-250 Tenth Avenue", "Abington House".
