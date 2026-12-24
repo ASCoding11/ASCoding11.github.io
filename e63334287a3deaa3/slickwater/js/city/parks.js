@@ -38,16 +38,15 @@
   row('brick', 6, ['herring', '#7c6256', 0.88, 0, 1]);
   row('sand', 11, ['dirt', '#c4b08a', 0.98, 0, 0.6]);
   row('pale', 6, ['pavers', '#b3ada1', 0.7, 0, 0.7]);           // granite, light
-  row('line', 13, ['pavers', '#c9c8c0', 0.8, 0, 3]);            // paint on a court
   row('yline', 5, ['pavers', '#c8a02c', 0.8, 0, 3]);           // the line down a bicycle path
   row('wline', 5, ['pavers', '#cfcec6', 0.8, 0, 3]);            // and the white ones along its edges
-  row('bike', 5, ['asphalt', '#4b4b4c', 0.92, 2, 1]);           // the bicycle path itself
   row('dark', 6, ['pavers', '#6b6a67', 0.7, 0, 0.8]);           // granite, dark
 
   row('ballast', 11, ['dirt', '#5f5a53', 0.98, 0, 0.6]);        // crushed stone of a railway, brown with rust
-  row('cinder', 11, ['dirt', '#81705c', 0.98, 0, 0.8]);         // the runners' track round the Reservoir
   row('ice', 13, ['walk', '#c3d3da', 0.12, 0, 3]);
-  row('pit', 14, ['pavers', '#414546', 0.16, 0, 1.2]);          // dark granite under a skin of water
+  row('basin', 14, ['stucco', '#46594f', 0.07, 4, 0]);          // a fountain's or pond's water, shallow over stone: not a swimming pool's blue
+  // the shader's table (ground.js) has room for 32 kinds, 19 of them the Ground's own: what comes after is drawn black. So these share one
+  MAT.line = [MAT.wline[0], 13]; MAT.bike = [0, 5]; MAT.cinder = [11, 11]; MAT.pit = MAT.basin; if (G.KINDS.length > 32) console.error('parks: more kinds of ground than the table holds: ' + G.KINDS.length);
 
   // ------------------------------------------------------------------ a park's data
   function Park(id, b) { this.id = id; this.b = b; this.off = b[4]; this.cut = b[5] || []; this.own = K.own[id] || {}; this.state = 0; this.boxes = []; this.live = false; this.near = this.own.near || 190; }
@@ -161,6 +160,7 @@
       }
     }
     function* piece(m, y, rings, raw) {
+      if (m === 'water' && p.id !== 'asser' && p.id !== 'hamiltonfish') m = 'basin';
       var c = MAT[m] || MAT.conc, k = c[0] * 256 + Math.round(ang / 90 * 252), outer = [], holes = [], all = [], base = n, Y = 0.15 + y + (raw ? 0 : 0.016);
       rings.forEach(function (r, j) { var q = []; for (var i = 0; i < r.length; i += 2) { var v = new T.Vector2(raw ? r[i] - cx : r[i] / 100 + b[0] - cx, raw ? r[i + 1] - cz : r[i + 1] / 100 + b[1] - cz); q.push(v); all.push(v); } if (j) holes.push(q); else outer = q; });
       if (p.own.scan) { yield* squares(outer, holes, all, Y, k); return; }
