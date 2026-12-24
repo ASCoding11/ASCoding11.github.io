@@ -49,7 +49,8 @@
 
   function fresh() {
     return {
-      v: VERSION, cash: 0, till: 0, life: 0, cycle: 0, rep: 0, fp: 0, fpUp: {}, built: {}, staff: { mechanic: 0, cashier: 0, valet: 0, detailer: 0, restorer: 0, sales: 0, foreman: 0, factory: 0 }, lv: {}, auto: { foreman: true, budget: 1, resto: true },
+      v: VERSION, cash: 0, till: 0, life: 0, cycle: 0, rep: 0, fp: 0, fpUp: {}, built: {}, staff: { mechanic: 0, cashier: 0, valet: 0, detailer: 0, restorer: 0, sales: 0, foreman: 0, factory: 0 }, lv: {}, auto: { foreman: false, asked: 0, budget: 1, resto: true },   // asked: the player said how the foreman may spend (core.foreAsk); until then he spends nothing
+     
       up: {}, cars: [{ uid: 1, id: 'kettle', c: Object.assign({}, LOOKS, { paint: -1 }), gal: false }], stock: [], seen: { kettle: 1 },
       resto: null, cust: [], buyers: [], kits: 0, washT: 0, shipT: 30, kitT: 0, arriveT: 0, buyT: 10, uidN: 10, time: 0,
       plans: {},   // buildings of earlier companies: D.PLANS
@@ -80,7 +81,10 @@
     if (o.staff) for (k in S.staff) S.staff[k] = Math.floor(num(o.staff[k]));
     if (o.up) for (k in o.up) if (UPG[k]) S.up[k] = Math.min(UPG[k].max, Math.floor(num(o.up[k])));
     if (o.lv) for (k in o.lv) if (STAFF[k] && num(o.lv[k]) >= 1) S.lv[k] = Math.min(D.TRAIN.max, Math.floor(num(o.lv[k])));
-    if (o.auto && typeof o.auto === 'object') { S.auto.foreman = o.auto.foreman !== false; S.auto.resto = o.auto.resto !== false; S.auto.budget = Math.max(0, Math.min(D.FOREMAN.budgets.length - 1, Math.floor(num(o.auto.budget, 1)))); }
+    if (o.auto && typeof o.auto === 'object') { S.auto.resto = o.auto.resto !== false; S.auto.budget = Math.max(0, Math.min(D.FOREMAN.budgets.length - 1, Math.floor(num(o.auto.budget, 1))));
+      // a save from before he asked: whoever had switched him off or picked another budget has answered already, the rest are asked once
+      S.auto.asked = o.auto.asked === undefined ? (o.auto.foreman === false || S.auto.budget !== 1 ? 1 : 0) : o.auto.asked ? 1 : 0;
+      S.auto.foreman = !!S.auto.asked && o.auto.foreman !== false; }
     // a helper already on the books (an older save) counts as its hire pad bought
     D.PADS.forEach(function (p) { if (p.hire && S.staff[p.hire] >= (p.n || 1)) S.built[p.id] = 1; });
     if (o.fpUp) for (k in o.fpUp) if (FOUND[k]) S.fpUp[k] = Math.min(FOUND[k].max, Math.floor(num(o.fpUp[k])));
@@ -377,7 +381,18 @@
       D.STAFF.forEach(function (st) { if (!(cnt(st.id) > 0) || (S.lv[st.id] || 0) >= D.TRAIN.max) return; var c = core.trainCost(st.id); if (!best || c < best.cost) best = { kind: 'train', id: st.id, cost: c }; });
       return best;
     };
-    core.foremanBudget = function () { return D.FOREMAN.budgets[S.auto.budget] * S.cash; };
+    /* What the foreman never touches: the price of the building you are working towards, the dearer of the one the goal box names
+       (core.aim) and the next one to build. { id, cost } or null when nothing is open. */
+    core.foreKeep = function () {
+      var a = core.aim(), g = core.nextBuild(), best = null;
+      [a && a.pad, g && g.open && g.id].forEach(function (id) { if (id && !S.built[id] && (!best || core.padCost(id) > best.cost)) best = { id: id, cost: core.padCost(id) }; });
+      return best;
+    };
+    // the most he may spend on one buy now: his share of the cash, and only what is over the price of that building
+    core.foremanBudget = function () { var k = core.foreKeep(); return Math.max(0, Math.min(D.FOREMAN.budgets[S.auto.budget] * S.cash, S.cash - (k ? k.cost : 0))); };
+    // true once, when he has been hired and nobody has told him yet how to spend (game.js asks)
+    core.foreAsk = function () { return cnt('foreman') > 0 && !S.auto.asked; };
+    core.foreAnswer = function (i) { S.auto.asked = 1; S.auto.foreman = i >= 0; if (i >= 0) core.setAuto('budget', i); };
     function foremanBuy() {
       var b = core.foremanPick(); if (!b || b.cost > core.foremanBudget()) return null;
       if (offAcc && offAcc.fore + b.cost > offAcc.total * D.FOREMAN.away) return null;
@@ -387,6 +402,7 @@
       return r.ok ? b : null;
     }
     core.setAuto = function (k, v) {
+      if (k !== 'resto') S.auto.asked = 1;
       if (k === 'budget') S.auto.budget = Math.max(0, Math.min(D.FOREMAN.budgets.length - 1, Math.floor(v) || 0));
       else if (k === 'foreman' || k === 'resto') S.auto[k] = !!v;
     };
@@ -617,7 +633,10 @@
     core.tierCap = function () { return has('hypershow') ? 7 : has('glass') ? 4 : 3; };   // buyers for cars above this don't come
     core.salePrice = function (c) {
       var mods = c.c ? (c.c.engine + c.c.brakes + c.c.tires) * 0.04 : 0;
-      return Math.max(CAR[c.id].price * (1 + mods) * core.saleMult(), D.TRADE.secs[CAR[c.id].tier] * (c.h ? D.TRADE.hand : 1) * (1 + mods) * core.shopRate());
+      return Math.max(CAR[c.id].price * (c.h ? D.TRADE.handList : 1) * (1 + mods) * core.saleMult(), D.TRADE.secs[CAR[c.id].tier] * (c.h ? D.TRADE.hand : 1) * (1 + mods) * core.shopRate());
+    };
+    // what a car sells for with and without your own work, as the restoration page and the job board say it
+    core.handPrice = function (id, hand) { return core.salePrice({ id: id, h: hand ? 1 : 0 });
     };
     function sell(b, byMe) {
       var i = S.stock.findIndex(function (c) { return c.uid === b.uid; });
@@ -937,7 +956,7 @@
         var can = open.filter(function (p) { return way[p.id]; }).sort(price)[0];
         if (can) return { pad: can.id, why: can.id === o.id && !GOALPAD[o.id] ? 'goal' : 'first' };
         for (var k in way) if (core.padState(k) === 'locked') shut = Math.max(shut, lvlOf(PAD[k]));
-        return { pad: open.length ? open[0].id : null, why: 'rep', lvl: shut };
+        return { pad: open.length ? open.sort(price)[0].id : null, id: id, why: 'rep', lvl: shut };
       }
       var g = core.nextBuild();
       return g ? { pad: g.open ? g.id : null, id: g.id, why: 'next', ready: g.open && S.cash >= core.padCost(g.id), lvl: g.lvl, n: g.n || 0 } : null;
@@ -1041,7 +1060,7 @@
     core.foundNeed = function () { return Math.max(0, lifeFor(S.fpAll + D.FOUND_MIN - S.fpOff) - S.life); };   // still to earn before founding is possible
     core.prestige = function () {
       var g = core.prestigeGain(); if (g < D.FOUND_MIN) return { ok: false, why: 'Earn more in this company first' };
-      var keep = { cars: S.cars.map(function (c) { c.gal = false; return c; }), seen: S.seen, ach: S.ach, races: S.races, fp: S.fp + g, fpAll: S.fpAll + g, fpOff: S.fpOff, cups: S.cups, objV: S.objV, fpUp: S.fpUp, plans: Object.assign({}, S.plans, S.built), stats: S.stats, life: S.life, redeemed: S.redeemed, boosts: S.boosts, gifts: S.gifts, set: S.set, uidN: S.uidN, obj: S.obj, steps: S.steps, achP: S.achP, cycleN: S.cycleN + 1, jobs: S.jobs, barn: S.barn, contracts: { offer: [], active: [], done: S.contracts.done } };
+      var keep = { cars: S.cars.map(function (c) { c.gal = false; return c; }), seen: S.seen, ach: S.ach, races: S.races, fp: S.fp + g, fpAll: S.fpAll + g, fpOff: S.fpOff, cups: S.cups, objV: S.objV, fpUp: S.fpUp, plans: Object.assign({}, S.plans, S.built), stats: S.stats, life: S.life, redeemed: S.redeemed, boosts: S.boosts, gifts: S.gifts, set: S.set, uidN: S.uidN, obj: S.obj, steps: S.steps, achP: S.achP, cycleN: S.cycleN + 1, jobs: S.jobs, barn: S.barn, auto: S.auto, contracts: { offer: [], active: [], done: S.contracts.done } };
       var n = fresh();
       for (var k in n) S[k] = n[k];
       for (k in keep) S[k] = keep[k];

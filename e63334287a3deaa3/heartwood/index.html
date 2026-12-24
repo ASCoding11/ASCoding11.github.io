@@ -105,12 +105,12 @@ h1,h2{font-family:var(--f-d);margin:0;font-weight:700}
 .flyc{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b0 0 18%,var(--sun) 40%,#e8a400 100%);border:2px solid var(--ink);transition:transform .55s cubic-bezier(.5,-0.3,.7,1),opacity .2s .5s}
 /* what you can do where you stand (the pad's button, and the shop's under it), always in one place */
 #act{position:absolute;left:50%;bottom:calc(26px + var(--sb));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 20px)}
-#padBtn{min-height:52px;padding:7px 20px 8px 16px;gap:12px;touch-action:none}
+:is(#padBtn,#smallBtn){min-height:52px;padding:7px 20px 8px 16px;gap:12px;touch-action:none}
 #padBtn.short{background:linear-gradient(160deg,#ffe066,#ff9f1c);color:var(--ink)}
-#padBtn span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
-#padBtn small{font:800 13px/1.2 var(--f-b)}
-#padBtn kbd,#goal kbd{font:800 15px/1 var(--f-b);color:var(--ink);background:#fff;border:2px solid var(--ink);border-bottom-width:4px;border-radius:7px;padding:3px 8px}
-body.touch #padBtn kbd,body.touch .pk kbd{display:none}
+:is(#padBtn,#smallBtn) span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
+:is(#padBtn,#smallBtn) small{font:800 13px/1.2 var(--f-b)}
+#padBtn kbd,#smallBtn kbd,#goal kbd{font:800 15px/1 var(--f-b);color:var(--ink);background:#fff;border:2px solid var(--ink);border-bottom-width:4px;border-radius:7px;padding:3px 8px}
+body.touch #padBtn kbd,body.touch #smallBtn kbd,body.touch .pk kbd{display:none}
 /* two or three things to choose from: a seed for a giant tree, the next big order */
 #picks{background:rgba(255,255,255,.94);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:5px 7px 9px;max-width:100%;position:relative}
 #pkT{margin:0 0 4px;font:800 13px/1.25 var(--f-b);color:var(--ink);text-align:center}
@@ -408,6 +408,7 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
     <div id="runBox" hidden data-noi18n><b id="rbT"></b><small id="rbS"></small></div>
     <div id="picks" hidden data-noi18n><p id="pkT"></p><div id="pkB"><button class="pk" id="pk0" type="button" data-no-ad-refresh><kbd aria-hidden="true">1</kbd><b></b><span></span><small></small></button><button class="pk" id="pk1" type="button" data-no-ad-refresh><kbd aria-hidden="true">2</kbd><b></b><span></span><small></small></button><button class="pk" id="pk2" type="button" data-no-ad-refresh><kbd aria-hidden="true">3</kbd><b></b><span></span><small></small></button></div><i id="pkI"></i></div>
     <button class="bigb" id="padBtn" type="button" hidden data-no-ad-refresh data-noi18n><kbd aria-hidden="true">E</kbd><span><b id="pbT"></b><small id="pbS" hidden></small></span></button>
+    <button class="bigb" id="smallBtn" type="button" hidden data-no-ad-refresh data-noi18n><kbd aria-hidden="true">U</kbd><span><b id="smT"></b><small id="smS"></small></span></button>
     <button class="bigb sun" id="getCash" type="button" hidden data-no-ad-refresh><span class="coinI">$</span><span>Get cash</span></button>
     <button class="bigb buy" id="buyNow" type="button" hidden data-no-ad-refresh><span>Buy now</span><span class="chip" id="buyNowP" data-noi18n></span></button>
     </div>

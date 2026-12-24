@@ -139,7 +139,7 @@
     { id: 'comet', name: 'Comet Crater', tune: { key: -5, beat: 0.4, minor: true }, mult: 5e23, cost: 8e28, unlockG: 53, old: 2e28, oldG: 34, rule: { load: 1.5 }, ruleTx: 'Low gravity: the lift and every wagon carry half as much again.', shafts: 10, ores: [3, 10, 10, 4, 11, 11, 6, 7, 11, 10], tree: 'boulder', flowers: false, night: true,
       pal: { sky: ['#101642', '#4b3fa6'], hill: '#5d6ed0', hill2: '#3d4a9a', grass: '#93a6f5', dirt: '#5a66b8',
              rock: ['#5f6cc8', '#4f5ab2', '#414a9a', '#343c82'], tunnel: '#131739', tunnel2: '#252c61', beam: '#ffd86a', accent: '#ffd21f' } },
-    { id: 'prism', name: 'Prism Deep', tune: { key: 7, beat: 0.32 }, mult: 5e33, cost: 1.2e41, unlockG: 72, old: 1e39, oldG: 60, rule: { every: 10, pays: 3 }, ruleTx: 'Crystal echo: every 10th sale pays 3 times as much.', shafts: 10, ores: [5, 6, 11, 11, 7, 12, 12, 7, 12, 12], tree: 'crystal', flowers: false,
+    { id: 'prism', name: 'Prism Deep', tune: { key: 7, beat: 0.32 }, mult: 5e33, cost: 4e42, mid: 1.2e41, unlockG: 80, midG: 72, old: 1e39, oldG: 60, rule: { every: 10, pays: 3 }, ruleTx: 'Crystal echo: every 10th sale pays 3 times as much.', shafts: 10, ores: [5, 6, 11, 11, 7, 12, 12, 7, 12, 12], tree: 'crystal', flowers: false,
       pal: { sky: ['#ff9ad5', '#b8f4ff'], hill: '#c9acff', hill2: '#a184f2', grass: '#b8ffe0', dirt: '#a5d6ff',
              rock: ['#b79cf5', '#a488ea', '#9274dc', '#8062cc'], tunnel: '#3a2470', tunnel2: '#5a3aa0', beam: '#fff07a', accent: '#ff6ad5' } }
   ];
@@ -156,13 +156,18 @@
   //   $5.8M -> 3 Stars (x1.3)   $1.3B -> 8 (x1.8)   $1T -> 18   $1aa -> 35   $1ad -> 169   $1ag -> 694   $1ak -> 4,355
   // old: the curve before December 2026, for saves from then (core.js sanitize).
   D.STAR = { unit: 1e5, k: 10, pow: 0.066, bonus: 0.1, min: 3, old: { unit: 1e5, k: 10, pow: 0.1 } };
-  D.BAL = 2;                                       // which price list a save was made with
+  D.BAL = 3;                                       // which price list a save was made with (core.js sanitize, oldRun)
   // What the shop's passes add to every sale past their name: Auto-Run, Express Lift, Deep Bins, each Extra Hands.
   D.PERK = { auto: 1.6, lift: 1.2, bins: 1.2, hands: 1.15 };
   // THE GOLDEN HEADFRAME: opens once every mine is open, one floor at a time, each +`per` on every sale for good. Never full.
   D.TOWER = { per: 0.1, c0: 5e52, g: 1.25, max: 999 };
   D.TROPHY = 0.02;                                 // each trophy: +2% income for good
-  D.FULL = 0.25;                                   // a mine whose every shaft has been built once sells for this much more, for good
+  // a mine whose every shaft has been built once sells for FULL more, and every other mine for FULL_ALL more, for good. That second part
+  // is why an old mine is worth finishing once a newer one earns everything. With it, a Foreman who saves
+  // for the next shaft and longer job prizes the long game came out up to two days shorter, so Prism Deep costs more to open and its shafts
+  // step by 80 in place of 72 (mid, midG: a run begun before keeps the old prices until it cashes in). Don't go much further: with
+  // steps of 92 or more its last shaft costs more than the first Headframe floor, and at 1e44 nobody ever opens it.
+  D.FULL = 0.25; D.FULL_ALL = 0.1;
 
   // THE DIG (dig.js): old bones to bring up with your own hands from under the mine, `first` of them to start with and another
   // every `every` hours. A patch of rock is w x h tiles; a bone lies there in `bits` pieces, at least `apart` tiles from each other.
@@ -218,8 +223,9 @@
   // over the first hours, cashing in at x1.5 there reaches the second mine about 9 minutes later than at x2.
   D.STAR_READY = 1.5; D.STAR_FIRST = 2;
   // About how many minutes of play a run needs to earn as much a second as the last one did, by how many shafts that one had in all:
-  // [up to so many shafts, minutes]. Measured with the test player of test.js pressing something every 4 seconds, cashing in on day 1 to 14.
-  D.BACK = [[30, 5], [44, 10], [48, 12], [53, 25], [99, 35]];
+  // [up to so many shafts, from, to]. "from" is the test player of test.js pressing something every 2.5 to 10 seconds, cashing in on
+  // day 1 to 14; "to" is about twice that, for somebody who reads, looks round and wakes sleepers (a player took 6 to 13 for the first row).
+  D.BACK = [[30, 5, 13], [36, 8, 16], [46, 10, 20], [50, 20, 40], [99, 35, 60]];
 
   // Goals, one at a time, in this order; each pays `pay` seconds of current income (at least `min`).
   // point: what the bouncing hand points at while the goal is open. Once the list is done, goals become "Earn $X".
@@ -252,7 +258,7 @@
     // after the first Stars: the long road (saves from before these goals pick up here, see core.js goalIndex)
     { id: 'pow', text: 'Buy a Star Power', kind: 'powers', n: 1, pay: 30, min: 500 },
     { id: 'hand', text: 'Hire a hired hand', kind: 'handsN', n: 1, pay: 20, min: 500 },
-    { id: 's6', text: 'Build Shaft 6', kind: 'shafts', n: 6, pay: 30, min: 1e6, point: 'build' },
+    { id: 's6', text: 'Build 6 shafts in a mine', kind: 'shafts', n: 6, pay: 30, min: 1e6, point: 'build' },
     { id: 'l100', text: 'Any shaft to level 100', kind: 'anyL', n: 100, pay: 30, min: 1e6 },
     { id: 'mine3', text: 'Open Frostfang Peak', kind: 'mines', n: 3, pay: 30, min: 1e9 },
     { id: 'p2', text: 'Cash in for Stars again', kind: 'prest', n: 2, pay: 0, min: 0 },

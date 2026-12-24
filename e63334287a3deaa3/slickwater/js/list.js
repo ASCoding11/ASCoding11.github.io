@@ -203,6 +203,8 @@
       city/landmarks/villagebig
       city/landmarks/villagesfinish
       city/landmarks/chelsea-own
+      city/landmarks/chelsea-gallery
+      city/landmarks/chelsea-four
       city/landmarks/chelsea-tall
       city/landmarks/chelsea-found
       city/landmarks/chelsea-churches
@@ -227,6 +229,7 @@
       city/landmarks/timessquare-avenues
       city/landmarks/motorrow
       city/landmarks/sixthavenue
+      city/landmarks/sixthavenue2
       city/landmarks/sidestreets
       city/landmarks/sideown
       city/landmarks/garment
@@ -287,6 +290,7 @@
       city/landmarks/garmenttalldata
       city/landmarks/garmenttall
       city/landmarks/garment-own
+      city/landmarks/garment-park
       city/landmarks/eastside-own
       city/landmarks/eastsidedoors
       city/landmarks/eastsidehospital

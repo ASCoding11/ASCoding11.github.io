@@ -107,7 +107,7 @@ def make(V, obs, a, spec, S_=1024):
     for p in parts:
         pos.append(p['P']); nr.append(p['N']); ut.append(p['U']); mt.append(p['mat']); tr.append(p['I'] + base); base += len(p['P'])
         for n in names: dP[n].append(D[n][p['vi']] if 'vi' in p else p['M'].get(n, np.zeros_like(p['P'])))
-    out = dict(pos=np.concatenate(pos), nrm=np.concatenate(nr), uv=np.concatenate(ut), mat=np.concatenate(mt), tri=np.concatenate(tr), tex=tex, nm=relief(r, tex, S_), nhead=len(vi), vi=vi, V=V, L=L, cheek=r['cheek'], eyes=[p['c'] for p in parts if 'c' in p], scalp=r['scalp'], kind=kind)
+    out = dict(pos=np.concatenate(pos), nrm=np.concatenate(nr), uv=np.concatenate(ut), mat=np.concatenate(mt), tri=np.concatenate(tr), tex=tex, nm=relief(r, tex, S_), nhead=len(vi), vi=vi, V=V, L=L, cheek=r['cheek'], paint=r['paint'], eyes=[p['c'] for p in parts if 'c' in p], scalp=r['scalp'], kind=kind)
     out['morphs'] = {}
     for n in names:
         d = np.concatenate(dP[n]); dn = np.zeros_like(d); dn[:len(vi)] = (mh.normals(V + D[n], T) - N)[vi]; dn[np.abs(dn) < .02] = 0; d[np.linalg.norm(d, axis=1) < 3e-5] = 0; out['morphs'][n] = (d, dn)

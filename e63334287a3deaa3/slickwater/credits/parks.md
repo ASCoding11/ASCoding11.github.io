@@ -42,7 +42,7 @@ City Hall Park's lattice lamps, two-armed lamp, barriers and shrubs: drawn after
 
 The memorial's pools: the dark stone, the thin veil of water and the trough behind the parapet follow an open photo of 25 October 2025 (Panoramax, by jg13, etalab-2.0; number 19 in tools/photos/pairs.json). No names are shown.
 
-Greenacre Park: the falls, the covered terrace, the gateway and the heights of the side walls were measured in the city's laser scan; the stones, beams and planting are our own.
+Greenacre Park: the falls, the terrace and the heights of the side walls were measured in the city's laser scan; the stones and planting are our own.
 
 No picture, map or 3D data of Google was used.
 
