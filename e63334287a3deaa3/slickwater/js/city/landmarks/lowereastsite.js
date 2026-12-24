@@ -41,4 +41,17 @@
     } k.at();
   }
   [['leSite156', 1384, 4042, [[1395.6, 4061.2], [1386.2, 4021.8]]], ['leSite188', 1216, 4202, [[1209.4, 4186.6], [1212, 4216.6], [1223.1, 4215.5]]]].forEach(function (q) { L.add(q[0], { local: true, x: q[1], z: q[2], near: 55, high: 2.5, cut: [], shell: function (k) { fence(k, q[3], false); }, detail: function (k) { fence(k, q[3], true); } }); });
+
+  // ------------------------------------------------------------------ 165 Essex Street, beside the car park: a public transit building without a shop or a window to speak of. Steps of the
+  // roof from the laser scan, the pale wall and two tall dark openings on Essex Street from the government's aerial photos; what the openings are filled with is a guess
+  S('lsTr', { kind: 0, tex: 'brickbuff', wall: '#989184', grit: 1 }); S('lsTrB', { kind: 0, tex: 'brickbuff', wall: '#7f796d', grit: 1.3 }); S('lsLouv', { kind: 2, bay: 0, fh: 0.22, h: 0.07, mw: 0, tex: 'stucco', wall: '#3d4344', sp: '#24292a', e: 0, rough: 0.6, grit: 0.5 }); S('lsCap', { kind: 0, tex: 'stone', wall: '#a9a294', rough: 0.9 });
+  var TL = [1840, 3593.1, 1867.1, 3589.5, 1869.2, 3605.4, 1842.1, 3608.9], TH = [1843.3, 3596.4, 1859.5, 3594.3, 1859.2, 3590.6, 1867.1, 3589.5, 1869.2, 3605.4, 1856.5, 3607, 1855.9, 3603.5, 1851.9, 3604, 1852.3, 3607.6, 1844.9, 3608.5], TA = [1869.2, 3605.4], TB = [1867.1, 3589.5];
+  L.add('leEssex165', { local: true, x: 1853.5, z: 3600.7, near: 60, high: 10, cut: [[1853.5, 3600.7, 0.8]], outline: TL, shell: function (k) {
+    [[TL, 0, 7], [TH, 6.8, 10.7]].forEach(function (q) { var P = L.wound(q[0]); k.at(); V.hard(k, P, q[1], q[2]); k.prism(P, q[1], q[2], 'lsTrB', { top: 'vTar' }); k.parapet(P, q[2], 0.5, 'lsTrB', 0.3); });
+    var f = V.front(k, TA, TB); V.slab(k, 0, f, 0, 11.2, 0.12, 'lsTr'); [0.27, 0.73].forEach(function (u) { var x = f * u; k.quad([x - 1.7, 0.1, 0.15], [x + 1.7, 0.1, 0.15], [x + 1.7, 6.6, 0.15], [x - 1.7, 6.6, 0.15], 'lsLouv'); });
+  }, detail: function (k) {
+    var f = V.front(k, TA, TB), i; V.slab(k, -0.05, f + 0.05, 10.95, 11.3, 0.3, 'lsCap', { under: true }); V.slab(k, 0, f, 8.1, 8.35, 0.22, 'lsCap', { under: true });
+    [0.27, 0.73].forEach(function (u) { var x = f * u; [-1, 1].forEach(function (e) { V.slab(k, x + e * 1.85 - 0.16, x + e * 1.85 + 0.16, 0, 6.6, 0.24, 'lsCap'); }); V.slab(k, x - 2, x + 2, 6.6, 7, 0.26, 'lsCap', { under: true }); V.slab(k, x - 1.7, x + 1.7, 3.3, 3.55, 0.2, 'lsFrame', { under: true }); V.stroke(k, x, 0.1, x, 3.3, 0.06, 0.18, 'vBlack'); });
+    V.slab(k, 0, f, 0, 0.6, 0.18, 'lsCap'); for (i = 0; i < 3; i++) V.slab(k, f * (0.02 + i * 0.44), f * (0.02 + i * 0.44) + 1.3, 0.6, 10.95, 0.17, 'lsTr');
+  } });
 })();
