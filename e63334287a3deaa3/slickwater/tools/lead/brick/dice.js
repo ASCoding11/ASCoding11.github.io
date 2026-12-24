@@ -1,0 +1,4 @@
+var K1=0.1031,K3=33.33; var src=require('fs').readFileSync('js/city/fronts.js','utf8'); var m=src.match(/K1 = ([0-9.]+)/), n=src.match(/K3 = ([0-9.]+)/); if(m)K1=+m[1]; if(n)K3=+n[1]; var fr=Math.fround;
+function h11(p) { p = fr(fr(p) * K1); p = fr(p - Math.floor(p)); p = fr(p * fr(p + K3)); p = fr(p * fr(p + p)); return fr(p - Math.floor(p)); }
+console.log('K',K1,K3);
+[['ER1',7,20],['ER2',7,36],['ER3',7,116],['ER4',7,84],['SP357',7,16|4],['SP409',7,49|4]].forEach(function(b){ var out=[]; for(var d=0;d<16;d++) for(var dk=0;dk<4;dk++){ var sd=d<<4|3|dk<<2, s=sd+b[1]*7+(b[2]>>4&7)*37, r=h11(s+91), k=h11(s+92); if(k>=.75) out.push('dice '+d+' dark '+dk+' r '+r.toFixed(2)+(r>=.4&&r<.65?' CORNERS':r<.4?' every 2nd':r<.85?' pairs':' all')); } console.log(b[0],out.filter(function(t){return /CORN|pairs/.test(t);}).join(' | ')); });
