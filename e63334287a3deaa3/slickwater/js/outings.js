@@ -123,7 +123,7 @@
     t.line = { id: key, m: [], x: 0, z: 1e6, line: true, slow: true, n: function (h, r) { return t.a ? X.hungry(h, r, RP.Traffic.district(t.a.x, t.a.z)) : 0; }, at: function (i) {   // one at the counter, the rest along the sidewalk, on the side with room
       if (!t.a || i > 9) return null; var f = t.a.deep + 0.45; if (t.side == null) { var u, a = 0, b = 0; for (u = 1; u < 7; u++) { if (fits(at(u * 1.05, -f - 0.35))) a++; if (fits(at(-u * 1.05, -f - 0.35))) b++; } t.side = a >= b ? 1 : -1; }
       var p = i < 1 ? at(0, -f) : at(t.side * i * 1.05, -f - 0.35 - 0.1 * Math.sin(i * 2.1)); if (!fits(p)) return null; p.yaw = i < 1 ? t.a.yaw : t.a.yaw - t.side * PI / 2; p.pose = i < 1 ? 'talk' : ['idle', 'text', 'idle', 'text', 'phone'][i % 5]; return p; } };
-    t.man = { id: key + ' man', one: true, m: [], x: 0, z: 1e6, n: function (h) { return t.a && t.a.open && !wet() && hump(h, 7.5, 21) ? 1 : 0; }, at: function (i) { if (!t.a || i) return null; var p = at(0, t.a.deep + 0.35); if (!fits(p)) return null; p.yaw = t.a.yaw + PI; p.pose = 'idle'; p.body = ['nym20', 'nym21', 'nym22', 'nym24', 'nyf17'][n % 5]; return p; } };
+    t.man = { id: key + ' man', one: true, m: [], x: 0, z: 1e6, n: function (h) { return t.a && t.a.open && !wet() && hump(h, 7.5, 21) ? 1 : 0; }, at: function (i) { if (!t.a || i) return null; var p = at(0, t.a.deep + 0.35); if (!fits(p)) return null; p.yaw = t.a.yaw + PI; p.pose = 'idle'; p.body = ['nym22', 'nym24', 'nym10', 'nyf11', 'nym12'][n % 5]; return p; } };
     RP.Spots.LIST.push(t.line, t.man);
   }
   for (var ci = 0; ci < 3; ci++) cart(ci);
