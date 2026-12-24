@@ -336,6 +336,21 @@ def main():
             rec.append((lk, w, sg))
         # signs that stand out or hang upstairs: the tall ones of the trades here, and trades one flight up
         res[i] = (rec[::-1], q[1])   # (here everything is measured from x0, which is a front's RIGHT end as you stand before it; the game lays the shops out from the left)
+    # a garage needs a way in that a car fits through: it takes the room from the widest shop beside it, or goes; and a house of 5 m with nothing but a garage door is a house again
+    GAR = look('garage')
+    for i, (rec, up) in res.items():
+        f = FR[i]; n = sum(r[1] for r in rec)
+        if square(f) or not any(r[0] == GAR for r in rec): continue
+        l = [list(r) for r in rec]; w = f.L / n; need = math.ceil(2.9 / w)
+        if len(l) == 1:
+            if f.L < 5.2: res[i] = ([(look('none'), n, 0)], up); stat['house fronts that were only a garage door'] += 1
+            continue
+        for j in range(len(l) - 1, -1, -1):
+            if l[j][0] != GAR or l[j][1] >= need or len(l) < 2: continue
+            b = max((m for m in (j - 1, j + 1) if 0 <= m < len(l)), key=lambda m: l[m][1]); more = need - l[j][1]
+            if l[b][1] - more >= 3: l[b][1] -= more; l[j][1] = need; stat['garages made wide enough'] += 1
+            elif l[b][1] + l[j][1] <= 250: l[b][1] += l[j][1]; del l[j]; stat['garages too narrow, gone'] += 1
+        res[i] = ([tuple(r) for r in l], up)
     # the game throws its dice (colours, awnings, gates) by a front's place in its tile: who was there keeps it, the new ones fill the holes, then the last ones do
     T = collections.defaultdict(list)
     for i in sorted(res): T[FR[i].tx, FR[i].tz].append(i)
