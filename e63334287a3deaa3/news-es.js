@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: hear where the shots come from": "Battle Royale: oye de dónde vienen los disparos",
+    "Battle Royale": "Battle Royale",
+    "Shots, building and reloads now come from the left or right, so you can tell where a fight is.": "Los disparos, las construcciones y las recargas ahora suenan a la izquierda o a la derecha, así sabes dónde hay pelea.",
+    "Anything far away or behind you sounds duller.": "Lo que está lejos o detrás de ti suena más apagado.",
+    "Set your own sound volume in the menu or while paused, all the way down to silent.": "Elige el volumen del sonido en el menú o en pausa, hasta el silencio total.",
+    "Each shot sounds a little different, and big fights stay clear.": "Cada disparo suena un poco distinto, y las grandes peleas se oyen con claridad.",
     "Boostball: Comet, Viper and Brick get their cleaner look back": "Boostball: Comet, Viper y Brick recuperan su aspecto más limpio",
     "Cleaner cars": "Coches más limpios",
     "Boostball": "Boostball",
