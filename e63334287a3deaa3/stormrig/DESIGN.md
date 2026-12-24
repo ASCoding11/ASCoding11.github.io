@@ -112,7 +112,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * The waits use the site's `../loadscreen.js`: the first one is set up at the top of `<body>` in index.html, the ones before chapters in `wait.js` (picture,
   keys, tips). A chapter that is in memory already starts from black, and that screen only comes if it takes long.
 * **The menu's pictures are photographs of the game**: the title's film and its first frame (`assets/ui/title.mp4`, `title.webp`), a poster for each chapter (`load1`…`load5`, `loadp`), the paint
-  tiles (`paint0`…`paint4`) and the admin card's `preview.jpg`. Each poster is one moment of its chapter, with the hero between the title (lower left) and the keys (lower right). A new look for a
+  tiles (`paint0`…`paint4`) and the card's `preview.jpg`
+  (480 × 300 of it is the admin page's `d06440218d1813a3/thumbs/stormrig.jpg`: the hero must stand clear of the giant, or at that size nobody finds them). Each poster is one moment of its chapter, with the hero between the title (lower left) and the keys (lower right). A new look for a
   suit or the giant means taking them again. After a new poster its tiny copy and its `spot` in `wait.js` change too (an upright phone shows a quarter of the picture's width, a sideways one
   loses a strip above and below), and the title's tiny copy stands in index.html as well.
 * Low draws straight to the canvas: no bloom, no HDR chain. Every effect shader ends in a step that maps its colour by itself there
