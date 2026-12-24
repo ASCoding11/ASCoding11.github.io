@@ -797,12 +797,26 @@ test('the later ladders: nursery, kiln and carving bench', () => {
   assert.ok(c.PAD.nursery.req.includes('hills') && c.PAD.kiln.req.includes('redwoods') && c.PAD.lodge.req.includes('star'));
 });
 
-test('the Great Lodge: +10% on sales a floor, never full, and it stands in every new camp', () => {
+test('the Great Lodge is drawn: every part of a floor adds something you can see, and past the last storey the rows turn gold', () => {
+  const vm = require('vm'), fs = require('fs'), ctx2 = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, data: [] }), set: (o, k, v) => (o[k] = v, true) });
+  const w = vm.createContext({ console, document: { createElement: () => ({ getContext: () => ctx2, style: {} }), addEventListener() {} } }); w.window = w; w.self = w;
+  [__dirname + '/../../lib/three/r187/three.min.js'].concat(['data', 'craft', 'models', 'trees', 'folk', 'yard'].map(f => __dirname + '/js/' + f + '.js')).forEach(f => vm.runInContext(fs.readFileSync(f, 'utf8'), w));
+  const look = n => { let v = 0, c = 0; w.HW.Models.lodge(6, 5, n).traverse(o => { if (!o.geometry) return; v += o.geometry.attributes.position.count; const q = o.geometry.attributes.color; if (q) for (let i = 0; i < q.array.length; i += 3) c += q.array[i] - q.array[i + 2]; }); return [v, c]; };
+  for (let n = 1; n < 24; n++) assert.ok(look(n + 1)[0] > look(n)[0], 'part ' + (n + 1));
+  for (let n = 24; n < 30; n++) assert.ok(look(n + 1)[1] !== look(n)[1] && look(n + 1)[0] === look(n)[0], 'gold ' + (n + 1));
+});
+
+test('the Great Lodge: +10% on sales a floor (three parts), never full, and it stands in every new camp', () => {
   const c = fresh(), v = c.saleValue(['plank', 1]); open(c, ['hills', 'star']);
   assert.ok(c.PAD.lodge.max >= 999); const c0 = c.padCost('lodge');
-  c.S.pads.lodge = { lv: 5, paid: 0 }; near(c.saleValue(['plank', 1]), v * 1.5); near(c.padCost('lodge') / c0, Math.pow(c.PAD.lodge.g, 5), 0.01);
-  c.S.run = 1e9; assert.ok(c.doLegacy() > 0); assert.strictEqual(c.padLv('lodge'), 5); assert.strictEqual(c.padLv('hills'), 0);
-  const d = fresh(); d.load(c.save()); assert.strictEqual(d.padLv('lodge'), 5, 'and in the save');
+  c.S.pads.lodge = { lv: 15, paid: 0 }; near(c.saleValue(['plank', 1]), v * 1.5); near(c.padCost('lodge') / c0, Math.pow(2.2, 5), 0.02);
+  c.S.run = 1e9; assert.ok(c.doLegacy() > 0); assert.strictEqual(c.padLv('lodge'), 15); assert.strictEqual(c.padLv('hills'), 0);
+  const d = fresh(); d.load(c.save()); assert.strictEqual(d.padLv('lodge'), 15, 'and in the save');
+  // a save from before the parts: its floors pay what they paid, and money put in for the next one is not lost
+  const s2 = c.save(); s2.bal = 2; [[0, 0], [0, 2.9e17], [4, 0], [4, 5e18], [6, 1.2e18]].forEach(q => { const o = JSON.parse(JSON.stringify(s2)); o.pads.lodge = q; const e = fresh(); e.load(o);
+    assert.ok(e.lodgeMult() >= 1 + 0.1 * q[0] - 1e-9 && e.padLv('lodge') >= q[0] * 3); let spent = e.S.pads.lodge ? e.S.pads.lodge.paid : 0; for (let l = q[0] * 3; l < e.padLv('lodge'); l++) spent += Math.ceil(c.PAD.lodge.c * Math.pow(c.PAD.lodge.g, l)); near(spent, q[1], 0.001);
+    const f = fresh(); f.load(e.save()); assert.strictEqual(f.padLv('lodge'), e.padLv('lodge'), 'and only once'); });
+  const old = i => 3e17 * Math.pow(2.2, i); for (let i = 0; i < 12; i++) { let sum = 0; for (let l = i * 3; l < i * 3 + 3; l++) sum += c.PAD.lodge.c * Math.pow(c.PAD.lodge.g, l); assert.ok(sum <= old(i) * 1.001, 'no floor is dearer than it was: ' + i); }
 });
 
 test('saves from before the new prices: nothing built is lost, and what you were saving for costs what it did', () => {
@@ -1440,6 +1454,37 @@ test('helpers find their way round the buildings and never stand inside one', ()
     const s = fs.readFileSync(__dirname + '/../tycoon-shop.js', 'utf8'), en = s.match(/crewHead = \{ heartwood: '([^']+)'/)[1]; assert.ok(!/free/i.test(en), en); const es = s.match(new RegExp("'" + en + "': '([^']+)'")); assert.ok(es && !/gratis|regal/i.test(es[1]), 'Spanish: ' + (es && es[1])); assert.ok(!/\btablas\b/i.test(s) && /tablones/.test(s));
   });
 }
+
+test('your own work: walking and felling brings a share of what the camp earns on top, standing about brings none, and it stays out of the average', () => {
+  const c = fresh(); c.S.inc = 1e6; c.S.incT = 300; const S = c.S, i = D.TREES.findIndex((t, i) => c.treeOn(i)), tr = D.TREES[i], sp = D.SPECIES[tr.sp]; S.tut = 5;
+  S.p.x = tr.x; S.p.z = tr.z + sp.r + 0.7; let v = 0, felled = 0; for (let t = 0; t < 30 && !felled; t += 0.1) { c.step(0.1, { mx: 0, mz: 0 }); c.ev.forEach(e => { if (e.e === 'hand') v += e.v; if (e.e === 'fell' && e.by === -1) felled = t; }); c.ev.length = 0; }
+  assert.ok(felled > 0 && v > S.inc * D.HAND.share * Math.min(felled, D.HAND.max) * 0.8 && v < 1e6 * D.HAND.share * (felled + 1), felled + ' s, ' + v);
+  assert.ok(S.inc < 1e6, 'not part of the average it is taken from'); const l = S.life; S.p.x = 0; S.p.z = 6; for (let k = 0; k < 600; k++) { c.step(0.1, { mx: 0, mz: 0 }); assert.ok(!c.ev.some(e => e.e === 'hand')); c.ev.length = 0; }
+});
+
+test('the first minutes: with a player who stops to think, something new (not one more level) every three minutes and a half at the most, and the Oak Forest in five and a half', () => {
+  const r0 = Math.random; let seed = 7919; Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  try {
+    const c = fresh(), P = () => c.S.p, news = [0]; let t = 0, think = 2.5, was = '', pr = 0, wood = 0;
+    while (t < 600) {
+      const g = c.goal(), k = g.kind + (g.id || '') + (g.i == null ? '' : g.i); if (k !== was) { was = k; think = 2.5 * (0.5 + Math.random()); } let mx = 0, mz = 0;
+      if (think > 0) think -= 0.1; else {
+        if (!g.here) { let tx = g.x, tz = g.z, stop = 0.4; if (g.kind === 'tree') { const dx = P().x - g.x, dz = P().z - g.z, d = Math.hypot(dx, dz) || 1; tx = g.x + dx / d * (g.r + 0.7); tz = g.z + dz / d * (g.r + 0.7); stop = 0.3; }
+          const w = steer(c, P().x, P().z, tx, tz), far = w[0] !== tx || w[1] !== tz; if (far) { tx = w[0]; tz = w[1]; stop = 0; } const dx = tx - P().x, dz = tz - P().z, d = Math.hypot(dx, dz); if (d > stop) { mx = dx / d; mz = dz / d; if (d < 1 && !far) { mx *= d; mz *= d; } } }
+        if (g.kind === 'pad' && g.here && !c.pouring()) { pr += 0.1; if (pr >= 0.8) { pr = 0; c.putIn(); } } else pr = 0; }
+      c.step(0.1, { mx, mz }); t += 0.1; c.ev.forEach(e => { if (e.e === 'unlock' && /trees1|jack1|carry|forest|sawyer|jack2|workshop/.test(e.pad)) { news.push(t); if (e.pad === 'forest') wood = t; } }); c.ev.length = 0;
+    }
+    const gap = Math.max(...news.slice(1).map((x, i) => x - news[i])); assert.ok(wood && wood < 330 && gap < 210, 'forest ' + (wood / 60).toFixed(1) + ' min, longest ' + (gap / 60).toFixed(1));
+  } finally { Math.random = r0; }
+});
+test('a pad that has become cheaper gives back what was put in too much', () => {
+  const o = JSON.parse(JSON.stringify(fresh().save())); o.cash = 10; o.pads = Object.assign({}, o.pads, { trees1: [1, 0], jack1: [1, 0], forest: [0, 200] });
+  const b = fresh(); b.load(o); assert.strictEqual(b.padLeft('forest'), 0); assert.strictEqual(b.S.cash, 10 + 200 - b.padCost('forest'));
+});
+test('a low screen: the order choice is up on its own, without the goal box, and one message at a time', () => {
+  const fs = require('fs'), h = fs.readFileSync(__dirname + '/index.html', 'utf8'), g = fs.readFileSync(__dirname + '/js/game.js', 'utf8'), b = h.split('@media (orientation:landscape) and (max-height:520px)')[1] || '';
+  assert.ok(/body\.pks #goal\{[^}]*(visibility:hidden|display:none)/.test(b.slice(0, 1800)) && /classList\.toggle\('pks', !!pickFor\)/.test(g));
+});
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

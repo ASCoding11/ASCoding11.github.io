@@ -53,7 +53,8 @@
     'Tree nursery: every level, trees grow back faster': 'Vivero: con cada nivel, los árboles vuelven a crecer más rápido',
     'Drying kiln: every level, everything sells for more': 'Secadero: con cada nivel, todo se vende más caro',
     'Carving bench: every level, furniture sells for more': 'Banco de tallado: con cada nivel, los muebles se venden más caros',
-    'The Great Lodge stands!': '¡El Gran Refugio está en pie!', 'Great Lodge: floor {n}': 'Gran Refugio: piso {n}',
+    'The Great Lodge stands!': '¡El Gran Refugio está en pie!', 'Great Lodge: walls for {r}': 'Gran Refugio: paredes para {r}', 'Great Lodge: windows for {r}': 'Gran Refugio: ventanas para {r}', 'Great Lodge: {r} is open!': 'Gran Refugio: ¡ya abre {r}!',
+    'the kitchen': 'la cocina', 'the library': 'la biblioteca', 'the music room': 'la sala de música', 'the toy room': 'la sala de juguetes', 'the flower room': 'la sala de flores', 'the star room': 'la sala de estrellas', 'the boat room': 'la sala de barcos', 'the bell room': 'la sala de la campana',
     'Every sale pays {p}% more now, for good': 'Ahora cada venta paga un {p}% más, para siempre',
 
     // toasts

@@ -421,7 +421,7 @@
     O.U.uSunW.value = RP.R.sunDir; O.U.uTrim.value = O.TRIM[RP.R.qname];
     function share(sh) {
       Object.keys(O.U).forEach(function (k) { sh.uniforms[k] = O.U[k]; });
-      sh.uniforms.tSky = RP.Sky.U.tSky; sh.uniforms.uSky = RP.Sky.U.uSky; sh.uniforms.uGround = RP.Sky.U.uGround; sh.uniforms.uSA = RP.Scans.uSA; sh.uniforms.uSB = RP.Scans.uSB;
+      sh.uniforms.tSky = RP.Sky.U.tSky; sh.uniforms.uSky = RP.Sky.U.uSky; sh.uniforms.uGround = RP.Sky.U.uGround; sh.uniforms.uAfter = RP.Sky.U.uAfter; sh.uniforms.uSA = RP.Scans.uSA; sh.uniforms.uSB = RP.Scans.uSB;
     }
     var frame = 'vec3 oNz = vec3(sin(oP.w), 0.0, cos(oP.w)), oTx = vec3(oNz.z, 0.0, -oNz.x); vec3 objectNormal = oNz;', LIT = '#include <lights_fragment_end>\n reflectedLight.indirectDiffuse *= oSky; reflectedLight.indirectSpecular *= oSky;';
     var code = frag(low).replace('float oRect(vec2 p, vec2 a, vec2 b)', LEAF + '\nfloat oRect(vec2 p, vec2 a, vec2 b)');

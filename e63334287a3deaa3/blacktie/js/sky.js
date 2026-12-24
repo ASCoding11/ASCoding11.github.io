@@ -32,15 +32,17 @@
   };
   var pics = {};
   // uSky: the sun's direction round the compass (in turns), strength, the brightest light kept, 1: the ground below
-  S.U = { tSky: { value: null }, uSky: { value: new T.Vector4(0, 1, 14, 0) }, uGround: { value: new T.Color() }, uHazeRing: { value: null }, uGrade: null };
+  S.U = { tSky: { value: null }, uSky: { value: new T.Vector4(0, 1, 14, 0) }, uAfter: { value: new T.Color(0, 0, 0) }, uGround: { value: new T.Color() }, uHazeRing: { value: null }, uGrade: null };
+  // uAfter: light low in the sky across from the sun (a.after): the picture of dusk was nearly black there, over the eastern sea
   // skyAt(direction, lod): the sky's light; a higher lod is a softer picture (rough reflections)
   S.GLSL = [
-    'uniform sampler2D tSky; uniform vec4 uSky; uniform vec3 uGround;',
+    'uniform sampler2D tSky; uniform vec4 uSky; uniform vec3 uGround, uAfter;',
     'vec3 skyAt(vec3 d, float lod){',
     '  float e = asin(clamp(d.y, 0.0, 1.0)) * 0.63662;',
-    '  vec2 uv = vec2(0.5 + atan(d.z, d.x) * 0.1591549 - uSky.x, (sqrt(0.3025 + 1.8 * e) - 0.55) / 0.9);',
+    '  float a = atan(d.z, d.x) * 0.1591549 - uSky.x, f = 0.5 - 0.5 * cos(a * 6.28318);',
+    '  vec2 uv = vec2(0.5 + a, (sqrt(0.3025 + 1.8 * e) - 0.55) / 0.9);',
     '  vec3 s = pow(textureLod(tSky, uv, lod).rgb, vec3(2.2));',
-    '  return min(s / (1.004 - s), vec3(uSky.z)) * uSky.y;',
+    '  return (min(s / (1.004 - s), vec3(uSky.z)) + uAfter * f * f * exp(-5.0 * e)) * uSky.y;',
     '}'
   ].join('\n');
 
@@ -161,12 +163,17 @@
     R.scene.add(S.dome);
     S.pmrem = new T.PMREMGenerator(R.renderer);
   };
+  // the ring of a time of day as it is seen: with the light across from the sun (uAfter), at the middle of its two heights
+  function ringOf(p, a, i) {
+    if (!a.after) return p.ring[i]; var f = 0.5 - 0.5 * Math.cos(((i / 3 | 0) % 16 - 8) / 8 * Math.PI);
+    return p.ring[i] + a.after[i % 3] * f * f * Math.exp(-5 * (i < 48 ? 0.05 : 0.28));
+  }
   // the time of day: a is an R.ATMOS entry. The sun's own light is R.sun; this sets everything the sky gives
   S.set = function (name, a) {
     var p = S.PIC[name], sun = R.sunDir, turn = Math.atan2(sun.z, sun.x), u = S.U, k = a.sky, i, c;
-    u.tSky.value = pics[name]; u.uSky.value.set(turn / (2 * Math.PI), k, 14, 0); u.uGround.value.setRGB(a.bounce[0], a.bounce[1], a.bounce[2]);
+    u.tSky.value = pics[name]; u.uSky.value.set(turn / (2 * Math.PI), k, 14, 0); u.uGround.value.setRGB(a.bounce[0], a.bounce[1], a.bounce[2]); u.uAfter.value.fromArray(a.after || [0, 0, 0]);
     var f = S.fogU.value, mean = [0, 0, 0];
-    for (i = 0; i < 96; i++) { f[i] = p.ring[i] * k * a.haze; if (i < 48) mean[i % 3] += f[i] / 16; }
+    for (i = 0; i < 96; i++) { f[i] = ringOf(p, a, i) * k * a.haze; if (i < 48) mean[i % 3] += f[i] / 16; }
     f[96] = a.fogD; f[97] = 1 / a.fogH; f[98] = a.veil == null ? 0.55 : a.veil; f[99] = turn / (2 * Math.PI);
     R.fog.color.setRGB(mean[0], mean[1], mean[2]); R.fog.density = a.fogD;
     R.hemi.color.setRGB(p.up[0] * k, p.up[1] * k, p.up[2] * k); R.hemi.groundColor.copy(u.uGround.value); R.hemi.intensity = a.fill * (a.amb || 1);
@@ -174,7 +181,7 @@
     // the reflection map: the same dome with the sun's glare held down (its light is R.sun's; twice would be too much)
     // and the ground below
     var em = S.mat.clone(), scene = new T.Scene(), m2 = new T.Mesh(S.dome.geometry, em);
-    em.uniforms = { tSky: u.tSky, uGround: u.uGround, uHazeRing: S.fogU, uSky: { value: new T.Vector4(u.uSky.value.x, k, 3, 1) } };
+    em.uniforms = { tSky: u.tSky, uGround: u.uGround, uAfter: u.uAfter, uHazeRing: S.fogU, uSky: { value: new T.Vector4(u.uSky.value.x, k, 3, 1) } };
     m2.scale.setScalar(100); scene.add(m2);
     if (S.rt) S.rt.dispose();
     S.rt = S.pmrem.fromScene(scene, 0);
@@ -185,7 +192,7 @@
   // rooms are lit and how brightly the lamps glow, 1 as at dusk. R.setAtmos undoes it (the last shot of mission 5, js/story.js)
   S.evening = function (k, lit, lamps) {
     var a = R.atmos, p = S.PIC[a.pic || R.atmosName], d = 1 - 0.56 * k, B = [1 - 0.42 * k, 1 - 0.22 * k, 1], f = S.fogU.value, i;
-    for (i = 0; i < 96; i++) f[i] = p.ring[i] * a.sky * a.haze * d * B[i % 3];
+    for (i = 0; i < 96; i++) f[i] = ringOf(p, a, i) * a.sky * a.haze * d * B[i % 3];
     R.sun.intensity = a.sunI * Math.pow(1 - k, 2); S.U.uSky.value.y = a.sky * d; R.scene.environmentIntensity = (a.amb || 1) * d;
     R.hemi.color.setRGB(p.up[0] * a.sky * B[0], p.up[1] * a.sky * B[1], p.up[2] * a.sky); R.hemi.intensity = a.fill * (a.amb || 1) * d;
     RP.Sea.atmos(); RP.MapTex.glowU.value = a.win * lamps; RP.Open.U.uLit.value = lit;
