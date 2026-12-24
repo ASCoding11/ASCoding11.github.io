@@ -146,7 +146,7 @@
       else if (!join(m)) { want = 0; }
     } else if (st === 'curb') { want = 0; var c0 = m.q[0]; if (!c0) { m.state = 'go'; } else { R().at(c0.e, c0.e.a === c0.n ? 3 : c0.e.L - 3, 0, _p); if (m.q[1]) turn(m, Math.atan2(m.q[1].x - p.x, m.q[1].z - p.z), dt, 4); if ((m.wt = (m.wt || 0) - dt) < 0) { m.wt = 0.3 + Math.random() * 0.3; if (clear(m, c0) || m.t > 100) { m.q.shift(); step(m); m.t = 0; } } } }
     else if (st === 'window') { if (m.t < 0) { want = m.top * 0.8; } else { want = 0; turn(m, m.look0, dt, 4); if (m.t > m.until) { m.state = 'go'; m.pose = 'idle'; } } if (m.t < 0 && m.t + dt >= 0) { R().at(m.w.e, m.s, 0, _p); m.look0 = _p.yaw - m.w.sd * PI / 2; m.pose = Math.random() < 0.3 ? 'text' : 'idle'; } }
-    else if (st === 'act') { want = 0; if (m.face) turn(m, Math.atan2(m.face.x - p.x, m.face.z - p.z), dt, 6); if (m.t > m.until) { m.pose = 'idle'; m.face = null; m.state = 'go'; if (m.call) hangUp(m, true); if (m.after) { var af = m.after; m.after = null; af(m); } else if (!m.w) join(m); } }
+    else if (st === 'act') { want = 0; if (m.face) turn(m, Math.atan2(m.face.x - p.x, m.face.z - p.z), dt, 6); if (m.t > m.until) { m.pose = 'idle'; m.face = null; m.state = 'go'; if (m.waits) { m.waits = 0; m.cab = null; } if (m.call) hangUp(m, true); if (m.after) { var af = m.after; m.after = null; af(m); } else if (!m.w) join(m); } }
     else if (st === 'to') { dx = m.gx - p.x; dz = m.gz - p.z; d = Math.hypot(dx, dz); tx = m.gx; tz = m.gz; want = Math.min(m.gs, 0.6 + d * 2); if (d < 0.35 || m.t > 14) { m.state = 'act'; m.until = 1e9; m.t = 0; want = 0; var th = m.then; m.then = null; if (th) th(m, d < 1.2); else { m.state = 'go'; join(m); } } }
     else if (st === 'angry') { var a = m.at && m.at.pos || m.at || G.player && G.player.pos; if (!a || m.t > m.until || Math.hypot(a.x - p.x, a.z - p.z) > 26) { calm(m); } else { dx = a.x - p.x; dz = a.z - p.z; d = Math.hypot(dx, dz); tx = a.x; tz = a.z; want = d > 2 ? m.top * 1.25 : 0; m.pose = 'talk'; if (want === 0) turn(m, Math.atan2(dx, dz), dt, 7); } }
     else if (st === 'film') { want = 0; var fr = m.from; if (fr) { dx = p.x - fr.x; dz = p.z - fr.z; d = Math.hypot(dx, dz); turn(m, Math.atan2(-dx, -dz), dt, 5); if (d < 9) { want = 1.3; tx = p.x + dx / d * 3; tz = p.z + dz / d * 3; } } if (m.t > m.until) calm(m); }
@@ -235,13 +235,15 @@
   }
   // out to the curb, a cab pulls over, in and away
   function hail(m) {
-    at(m.w, m.s, 0, _p); R().at(m.w.e, m.s, m.w.sd * (m.w.half + 0.45), _p); X.go(m, _p.x, _p.z, 1.6, function () {
-      m.pose = 'talk'; m.t = 0; m.until = 40; R().at(m.w ? m.w.e : R().near(m.pos.x, m.pos.z, 20)[0].e, m.s, 0, _p); m.face = { x: _p.x, z: _p.z }; m.cabT = 0; m.waits = 1;
+    // from the curb, not from beside the lane: on the avenues a bike lane and its painted strip lie between the two. And no more than two to a block
+    if (L.filter(function (o) { return (o.waits || o.hails) && Math.hypot(o.pos.x - m.pos.x, o.pos.z - m.pos.z) < 90; }).length > 1) return;
+    at(m.w, m.s, 0, _p); m.hails = 1; X.go(m, _p.x, _p.z, 1.6, function (_, there) {
+      m.hails = 0; if (!there || !WALK[kindAt(m.pos.x, m.pos.z)]) return calm(m); m.pose = 'talk'; m.t = 0; m.until = 40; R().at(m.w ? m.w.e : R().near(m.pos.x, m.pos.z, 20)[0].e, m.s, 0, _p); m.face = { x: _p.x, z: _p.z }; m.cabT = 0; m.waits = 1;
     });
   }
   function cabs(m, dt) {
     var v = m.cab; if (!v) { if ((m.cabT -= dt) > 0) return; m.cabT = 2; m.cab = RP.Traffic.hail(m.pos) || null; return; }
-    var c = v.traffic; if (!c || !c.task) { m.cab = null; return; } if (c.sp < 0.2 && Math.hypot(v.pos.x - m.pos.x, v.pos.z - m.pos.z) < 14) { m.waits = 0; m.keepT = 1; var s = Math.sin(v.yaw), k = Math.cos(v.yaw), q = v.ty.wid / 2 + 0.45, ax = v.pos.x - k * q - s * 0.8, az = v.pos.z + s * q - k * 0.8, bx = v.pos.x + k * q - s * 0.8, bz = v.pos.z - s * q - k * 0.8, near = Math.hypot(ax - m.pos.x, az - m.pos.z) < Math.hypot(bx - m.pos.x, bz - m.pos.z); X.go(m, near ? ax : bx, near ? az : bz, 1.7, function (_, ok) { if (ok && m.cab === v && v.traffic) { if (RP.Audio && RP.Audio.mech && m.near < 25) RP.Audio.mech('close', m.pos); if (c.task) c.task.t = 1.2; X.remove(m); } else calm(m); }); }
+    var c = v.traffic; if (!c || !c.task) { m.cab = null; return; } if (c.sp < 0.2 && Math.hypot(v.pos.x - m.pos.x, v.pos.z - m.pos.z) < 18) { m.waits = 0; m.keepT = 1; var s = Math.sin(v.yaw), k = Math.cos(v.yaw), q = v.ty.wid / 2 + 0.45, ax = v.pos.x - k * q - s * 0.8, az = v.pos.z + s * q - k * 0.8, bx = v.pos.x + k * q - s * 0.8, bz = v.pos.z - s * q - k * 0.8, near = Math.hypot(ax - m.pos.x, az - m.pos.z) < Math.hypot(bx - m.pos.x, bz - m.pos.z); X.go(m, near ? ax : bx, near ? az : bz, 1.7, function (_, ok) { if (ok && m.cab === v && v.traffic) { if (RP.Audio && RP.Audio.mech && m.near < 25) RP.Audio.mech('close', m.pos); if (c.task) c.task.t = 1.2; X.remove(m); } else calm(m); }); }
   }
 
   // ------------------------------------------------------------------ reactions
@@ -251,7 +253,7 @@
     m.fear = Math.max(m.fear, k); m.why = kind; m.from = { x: from.x, y: from.y || 0, z: from.z, pos: null }; if (m.react <= 0) m.react = rnd(A.react[0], A.react[1]) * (0.7 + 0.6 * m.bold);
   }
   function decide(m) {
-    var f = m.from; if (!f) return; if (m.lead || m.mate) part(m); if (m.waits) { m.waits = 0; m.cab = null; } var d = Math.hypot(f.x - m.pos.x, f.z - m.pos.z), k = m.fear, r = Math.random(); if (m.call) return;
+    var f = m.from; if (!f) return; if (m.lead || m.mate) part(m); m.hails = 0; if (m.waits) { m.waits = 0; m.cab = null; } var d = Math.hypot(f.x - m.pos.x, f.z - m.pos.z), k = m.fear, r = Math.random(); if (m.call) return;
     if (m.why === 'gun') { r < 0.55 ? cower(m) : run(m); if (Math.random() < 0.6) X.say(m, one(PLEA)); return; }
     if (k >= 3) { if (d > 26 && m.bold > 0.72) film(m); else if (d < 9 ? r < 0.35 : r < 0.18) cower(m); else run(m); if (d < 10) scream(m); }
     else if (k >= 2) { if (d > 7 && r < (m.why === 'shot' ? 0.2 : 0.55)) film(m); else run(m); } else { m.state = 'film'; m.pose = m.bold > 0.55 ? 'text' : 'idle'; m.t = 0; m.until = rnd(3, 8); }
@@ -340,16 +342,17 @@
   function hour() { return RP.Clock && RP.Clock.h != null ? RP.Clock.h : 13; }
   function district() { var f = G.focus; if (f.x > 540 && f.x < 1010 && f.z > 3480 && f.z < 4110) return 'soho'; return RP.Traffic && RP.Traffic.district ? RP.Traffic.district(f.x, f.z) : 'village'; }
   // who walks here at this hour. New Yorkers by what they wear (tools/people/who.py): suits, work clothes, scrubs, running things; the rest are everybody else
-  var WEAR = {}; 'nym14 nym15 nym16 nym17 nym18 nym19 nyf13 nyf14 nyf15 nyf16'.split(' ').forEach(function (n) { WEAR[n] = 'suit'; }); 'nym20 nym21 nym22 nym24 nyf17'.split(' ').forEach(function (n) { WEAR[n] = 'work'; }); WEAR.nym23 = WEAR.nyf18 = 'med'; 'scrubsm scrubsf medicm medicf'.split(' ').forEach(function (n) { WEAR[n] = 'duty'; }); WEAR.build1 = WEAR.build2 = 'build'; WEAR.parks1 = 'park'; WEAR.nym25 = WEAR.nyf19 = 'sport'; X.WEAR = WEAR;
+  var WEAR = {}; 'nym14 nym15 nym16 nym17 nym18 nym19 nyf13 nyf14 nyf15 nyf16'.split(' ').forEach(function (n) { WEAR[n] = 'suit'; }); WEAR.nym22 = WEAR.nym24 = 'work'; WEAR.nym20 = WEAR.nym21 = WEAR.nyf17 = 'site';   // (site: yellow vests, off a building site)
+  WEAR.nym23 = WEAR.nyf18 = 'med'; 'scrubsm scrubsf medicm medicf'.split(' ').forEach(function (n) { WEAR[n] = 'duty'; }); WEAR.build1 = WEAR.build2 = 'build'; WEAR.parks1 = 'park'; WEAR.nym25 = WEAR.nyf19 = 'sport'; X.WEAR = WEAR;
   function rest() { return RP.Traffic && RP.Traffic.rest ? RP.Traffic.rest() : 0; }
   // S: how likely each of them is, how many come in twos, how many stand about, how many of those are looking through a phone at the sights,
   // how fast they go, and which way the stream runs (1 downtown, -1 uptown). Made again every few seconds
-  var S = { suit: 1, work: 1, med: 1, duty: 1, build: 1, park: 1, sport: 1, pair: 0.2, stand: 0.12, film: 0, pace: 1, flow: 0, shop: 0 }, sT = 0; X.mix = S;
+  var S = { suit: 1, work: 1, site: 1, med: 1, duty: 1, build: 1, park: 1, sport: 1, pair: 0.2, stand: 0.12, film: 0, pace: 1, flow: 0, shop: 0 }, sT = 0; X.mix = S;
   // round the World Trade Center memorial it is quiet: people walk slowly, or stand; nobody poses, no scenes in the street (events.js)
   X.quiet = function (x, z) { return Math.abs(x - 450) < 150 && Math.abs(z - 5642) < 170; };
   function scene() {
     var k = district(), h = hour(), r = rest(), am = h > 6.5 && h < 9.8, pm = h > 16.3 && h < 19, rush = !r && (am || pm), late = h > 21 || h < 5, dawn = h >= 4.5 && h < 7.5;
-    S.suit = r ? 0.3 : late || dawn ? 0.5 : 1; S.work = dawn ? 3 : r ? 0.5 : h > 16 ? 0.7 : 1.2; S.med = late ? 0.25 : 0.6; S.duty = late ? 0.05 : 0.2; S.build = !r && h >= 5.5 && h < 16.5 ? h > 14 || h < 7.5 || h > 11.5 && h < 13 ? 1.2 : 0.5 : 0.01; S.park = h >= 7 && h < 16.5 ? 0.4 : 0.01; S.sport = dawn ? 4 : h < 10 ? 1.8 : late ? 0.3 : 0.9; S.pair = 0.2; S.stand = 0.12; S.film = 0; S.pace = 1; S.flow = 0; S.shop = 0;
+    S.suit = r ? 0.3 : late || dawn ? 0.5 : 1; S.work = dawn ? 3 : r ? 0.5 : h > 16 ? 0.7 : 1.2; S.site = h >= 5 && h < 18 ? r ? 0.3 : dawn ? 2.5 : 0.9 : h >= 18 && h < 19.5 && !r ? 0.4 : 0.02; S.med = late ? 0.25 : 0.6; S.duty = late ? 0.05 : 0.2; S.build = !r && h >= 5.5 && h < 16.5 ? h > 14 || h < 7.5 || h > 11.5 && h < 13 ? 1.2 : 0.5 : 0.01; S.park = h >= 7 && h < 16.5 ? 0.4 : 0.01; S.sport = dawn ? 4 : h < 10 ? 1.8 : late ? 0.3 : 0.9; S.pair = 0.2; S.stand = 0.12; S.film = 0; S.pace = 1; S.flow = 0; S.shop = 0;
     if (k === 'finance') { S.suit *= r ? 1 : 7.5; S.pair = r ? 0.3 : 0.14; S.film = r ? 0.4 : 0.12; if (rush) S.flow = am ? 0.45 : -0.45; }
     else if (k === 'midtown') { S.suit *= rush ? 2.4 : 1.1; S.pair = 0.24; S.stand = late ? 0.14 : 0.17; S.film = late && h < 5 ? 0 : 0.35; if (rush) S.flow = am ? 0.2 : -0.2; }
     else if (k === 'uptown') { S.suit *= 1.3; S.med *= 4; S.duty *= 5; S.sport *= 1.8; S.pair = 0.24; S.stand = 0.08; }

@@ -460,7 +460,7 @@
   };
   X.fright = function (x, z, r) { for (var i = 0; i < cars.length; i++) { var c = cars[i], d = Math.hypot(c.x - x, c.z - z); if (d < r && !c.v.siren && c.fear <= 0) { c.fear = rnd(6, 14); if (c.task) { c.task = null; c.lt = 0; } c.from = { x: x, y: 0, z: z }; if (d < 14 && c.sp < 1 && Math.random() < 0.35) c.flee = rnd(0.3, 1.2); } } };
   X.hail = function (pos) {
-    var b = null, bd = 70; cars.forEach(function (c) { if (!c.cab || c.task || c.p.kind === 1 || c.st) return; var dx = pos.x - c.x, dz = pos.z - c.z, f = dx * c.fx + dz * c.fz, d = Math.hypot(dx, dz); if (f < 14 || d > bd || Math.abs(dx * c.fz - dz * c.fx) > 12 || c.s + f > c.p.stop - 4) return; bd = d; b = c; b.hs = c.s + f - 3; });
+    var b = null, bd = 70; cars.forEach(function (c) { if (!c.cab || c.task || c.p.kind === 1 || c.st) return; var dx = pos.x - c.x, dz = pos.z - c.z, f = dx * c.fx + dz * c.fz, d = Math.hypot(dx, dz); if (f < 14 || d > bd || Math.abs(dx * c.fz - dz * c.fx) > 16 || c.s + f > c.p.stop - 4) return; bd = d; b = c; b.hs = c.s + f - 3; });
     if (b) { if (b.p.rank !== b.p.of - 1) { shift(b, 1); } pullover(b, b.hs, 14, null, false); } return b && b.v;
   };
   var calms = {}; X.calm = function (id, x, z, r) { if (x == null) delete calms[id]; else calms[id] = { x: x, z: z, r: r }; };
