@@ -20,7 +20,7 @@
  * tunnels are fast, and a crackling rock blows a hole when the drill touches it. All the pieces found make the bone whole; it
  * goes on the skeleton and pays +D.DIG.per on every sale for good, whatever is cashed in.
  *
- * WHEN. It opens with Cinder Gorge, the first time (its trophy says so, and trophies stay). Another bone turns up every
+ * WHEN. It opens with Frostfang Peak, the first time (its trophy says so, and trophies stay). Another bone turns up every
  * D.DIG.every hours, and they wait: three days away are nine bones to come back to. Nothing is lost, there is no streak, no
  * countdown, no fuel, and no way to fail. A clock turned back gives nothing twice. Nobody else digs for the player.
  * The same bone lies in the same place for everybody.
@@ -109,7 +109,7 @@
     var mv = { to: -1, p: 0 }, B0 = null, F0 = null;   // B0: the block being cleaned, F0: the pieces being fitted
     function st() { return core.S.dig; }
     function bit(s, i) { return (s.c[Math.floor(i / W)] >> (i % W)) & 1; }
-    api.open = function () { return !!core.S.troph.m4 || !!st(); };
+    api.open = function () { return !!core.S.troph.m3 || !!st(); };
     api.dug = function () { var s = st(); return s ? s.n : 0; };
     api.mult = function () { return 1 + G.per * api.dug(); };
     api.left = function () { var s = st(); return s ? Math.min(s.o, ALL) - s.n : 0; };

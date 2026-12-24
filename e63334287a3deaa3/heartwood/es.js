@@ -86,7 +86,9 @@
     'Start a new camp': 'Empezar un campamento nuevo',
     'A new camp earns ×{x}': 'Un campamento nuevo gana ×{x}', 'You keep your treehouse and presents. Stand on the star': 'Te quedas con tu casa del árbol y tus regalos. Ponte en la estrella',
     'You keep your treehouse. Stand on the star': 'Te quedas con tu casa del árbol. Ponte en la estrella', 'Everything sells for more. Stand on the star': 'Todo se vende más caro. Ponte en la estrella',
-    'New camp: +{p}%': 'Nuevo: +{p}%', 'Legacy {n}': 'Legado {n}', 'Legacy {p}%': 'Legado {p}%',
+    'New camp: ×{x}': 'Nuevo: ×{x}', 'New camp: sales ×{x}': 'Campamento nuevo: ventas ×{x}',
+    'It takes about {a} to {b} minutes of play until you sell as much as now. Then you go further.': 'Tardarás de {a} a {b} minutos de juego en vender tanto como ahora. Después llegarás más lejos.',
+    'Buy {n} small upgrades': 'Compra {n} mejoras pequeñas', '{n} upgrades bought!': '¡{n} mejoras compradas!', 'Legacy {n}': 'Legado {n}', 'Legacy {p}%': 'Legado {p}%',
     'Start a fresh camp and keep what this one taught you: every sale pays more, for good.':
       'Empieza un campamento nuevo y quédate con lo que este te enseñó: cada venta paga más, para siempre.',
     'Sales now': 'Ventas ahora', 'In a new camp': 'En un campamento nuevo',
