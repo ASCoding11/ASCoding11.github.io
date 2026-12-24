@@ -1,0 +1,35 @@
+238	527 9 AVENUE	matches as far as the photograph shows
+239	589 8 AVENUE	matches as far as the photograph shows
+246	452 5 AVENUE	matches as far as the photograph shows
+280	450 11 AVENUE	matches as far as the photograph shows
+284	333 WEST 34 STREET	matches as far as the photograph shows
+286	315 WEST 36 STREET	matches as far as the photograph shows
+288	481 8 AVENUE	matches as far as the photograph shows
+289	223 WEST 34 STREET	matches as far as the photograph shows
+290	450 7 AVENUE	matches as far as the photograph shows
+297	989 AVENUE OF THE AMERICAS	matches as far as the photograph shows
+298	960 AVENUE OF THE AMERICAS	matches as far as the photograph shows
+299	980 AVENUE OF THE AMERICAS	matches as far as the photograph shows
+302	40 WEST 35 STREET	matches as far as the photograph shows
+303	11 WEST 34 STREET	matches as far as the photograph shows
+304	7 WEST 34 STREET	matches as far as the photograph shows
+306	386 5 AVENUE	matches as far as the photograph shows
+307	402 5 AVENUE	matches as far as the photograph shows
+236	491 11 AVENUE	ventilation building made by hand (beside.js)
+240	558 7 AVENUE	old photograph: the building in it has been replaced
+245	424 5 AVENUE	right; the photograph is at night
+281	461 WEST 34 STREET	was tan brick, now blue glass
+282	336 WEST 37 STREET	only a doorway in the photograph
+283	346 WEST 36 STREET	right: the photograph shows the church house next door, gone since
+285	330 WEST 36 STREET	made by hand (beside.js)
+287	310 WEST 36 STREET	made by hand (beside.js)
+291	470 7 AVENUE	matches; its brick is a little browner in the photograph
+292	488 7 AVENUE	dark red brick over a white stone foot (beside.js)
+293	478 7 AVENUE	already made at its own lot (garment.js); the camera stands one house off
+294	463 7 AVENUE	single windows in a grid instead of dark bands
+295	1333 BROADWAY	dark brown brick over limestone; its Broadway side had no front
+296	1350 BROADWAY	paler; its Broadway side had no front
+300	1328 BROADWAY	greyer stone
+301	35 WEST 37 STREET	dark brown brick, wide windows
+305	1 WEST 34 STREET	grey stone, single windows
+308	358 5 AVENUE	grey stone; the photograph shows the bank that stood there before

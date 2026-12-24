@@ -28,7 +28,7 @@
     gdBn1384: 'l tan S | Show 5.4 | beaux', gd38w22: 'l red V | Iron 5.4 | round', gd38w48: 'l lime W | Iron 5.4 | beaux',
     gdBn1385: 'l buff S | Show 5.4 | beaux', gd38w60: 'l buff S | Iron 5.4 | beaux f=6', gdBn1372: 'l tan S | Show 5.4 | round',
     gd38w28: 'l #8a745c V | Iron 5.4 | round flats', gd38w34: 'k tan NW | Glass 5 | fresh', gd38w42: 'l cream W | Iron 5.4 | beaux',
-    gd38w8: 'l ash S | Lime 5.4 | beaux', gd38w66: 'k tan WNW | Gran 4.8 |', gd37w35: 'l lime V | Iron 5.4 | beaux',
+    gd38w8: 'l ash S | Lime 5.4 | beaux', gd38w66: 'k tan WNW | Gran 4.8 |', gd37w35: 'l #5f4c42 W | Iron 5.4 | gothic',
     gd37w11: 'd #6f7577 #3d4245 | Glass 5 | flats', gdBn1372b: 'l buff S | Show 5.4 | beaux', gd37w29: 'g #9aa3a5 #6f797c #d3dfe2 | Glass 5 | flats',
     gd37w1: 'l terra S | Show 5.4 | beaux', gdAv6n1001: 'k #474543 DSSD | Black 5.4 |', gd37w33: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats',
     gd37w21: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats', gd37w49: 'l #8a745c V | Iron 5.4 | beaux', gd37w13: 'l cream W | Iron 5.4 | beaux',
@@ -43,17 +43,17 @@
     gd36w7: 'l buff V | Iron 5.4 | beaux', gd36w25: 'l #8a745c W | Iron 5.4 | beaux', gd36w149: 'l buff V | Show 5.4 | beaux',
     gd36w15: 'l ash V | Iron 5.4 | beaux', gd36w53: 'l buff V | Iron 5.4 | beaux', gd36w142: 'l lime V | Show 5.4 | beaux',
     gd36w16: 'l cream N | Iron 5.4 | gothic', gd36w60: 'k tan N | Glass 5 | fresh', gd36w70: 'k lime SDS | Lime 5.6 | crown=.8 belt=2,-2',
-    gd36w48: 'g #868d91 #5d666a #c4cfd3 | Glass 5 | flats', gd36w38: 'g #9aa3a5 #6f797c #d3dfe2 | Glass 5 | flats', gdBn1350: 'l ash N | Show 5.4 | gothic',
+    gd36w48: 'g #868d91 #5d666a #c4cfd3 | Glass 5 | flats', gd36w38: 'g #9aa3a5 #6f797c #d3dfe2 | Glass 5 | flats', gdBn1350: 'l #c4bcab N | Show 5.4 | gothic',
     gd36w52: 'k tan NW | Glass 5 | fresh', gd36w206: 'l red V | Lime 5.4 | round f=13', gd36w152: 'l ash V | Show 5.4 | beaux f=9',
     gd36w28: 'l brown W | Iron 5.4 | beaux', gdAv5n384: 'l terra S | Show 5.4 | beaux', gd36w20: 'l cream W | Iron 5.4 | beaux',
-    gd36w132: 'l #8a745c N | Show 5.4 | gothic', gdBn1333: 'l lime V | Show 5.4 | beaux flats', gd35w9: 'o conc | Grey 4 | f=5',
+    gd36w132: 'l #8a745c N | Show 5.4 | gothic', gdBn1333: 'l #65513f S | Show 5.4 | beaux flats', gd35w9: 'o conc | Grey 4 | f=5',
     gdAv5n372: 'k buff SDS | Lime 5.6 | crown=.8 belt=2,-2', gd35w57: 'k tan NW | Glass 5 | fresh', gd35w63: 'g #aeb8bb #c6d0d2 #d8e4e8 | Glass 5 | flats',
     gd35w35: 'l lime W | Iron 5.4 | beaux', gd35w43: 'l tan W | Iron 5.4 | round', gd35w131: 'l cream S | Show 5.4 | beaux f=12',
     gd35w3: 'l cream W | Show 5.4 | beaux', gd35w29: 'l lime V | Iron 5.4 | beaux', gd35w147: 'l buff N | Show 5.4 | gothic',
     gdAv6n960: 'b white #596064 | Grey 4.6 |', gd35w36: 'k buff SDS | Lime 5 | crown=.8 belt=1', gdAv5n366: 'l ash W | Show 5.4 | beaux',
     gd34w31: 'l tan V | Iron 5.4 | round', gd34w31b: 'l cream V | Iron 5.4 | beaux',
-    gd34w7: 'l cream S | Iron 5.4 | beaux', gdBn1328: 'l cream S | Show 5.4 | beaux flats',
+    gd34w7: 'l cream S | Iron 5.4 | beaux', gdBn1328: 'l #7f7a71 S | Show 5.4 | beaux flats',
     gd34w43: 'l ash V | Iron 5.4 | beaux', gd34w31c: 'l lime V | Iron 5.4 | beaux f=5',
-    gd34w1: 'l cream S | Iron 5.4 | beaux', gdAv5n358: 'l cream V | Lime 5.4 | beaux'
+    gd34w1: 'l cream S | Iron 5.4 | beaux', gdAv5n358: 'l #a49e92 S | Lime 5.4 | beaux'
   });
 })();
