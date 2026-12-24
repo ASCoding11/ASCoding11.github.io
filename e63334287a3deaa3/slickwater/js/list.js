@@ -358,6 +358,7 @@
       garage
       cans
       cones
+      livery
       transit
       stops
       couriers

@@ -28,7 +28,7 @@ const names = await ev(async () => {
 });
 const pic = async n => { await ev(() => { RP._noDraw = false; __RP__.step(3); }); await shot('bridge_' + n).catch(() => 0); await ev(() => { RP._noDraw = true; }); };
 for (let i = 0; i < names.length; i++) {
-  if (process.env.ONE && !names[i].includes(process.env.ONE) || /no foot/.test(names[i])) { log('left out:', names[i]); continue; } const id = names[i].replace(/[^a-z0-9]+/gi, '_'); await ev(i => { B.k = i; return B.go(i); }, i);
+  if (process.env.ONE && !process.env.ONE.split(';').some(o => names[i].includes(o)) || /no foot/.test(names[i])) { log('left out:', names[i]); continue; } const id = names[i].replace(/[^a-z0-9]+/gi, '_'); await ev(i => { B.k = i; return B.go(i); }, i);
   let why = '', mid = 0; for (let t = 0; t < 420 && !why; t++) { const r = await ev(async () => { let r = ''; for (let n = 0; n < 60 && !r; n++) r = B.step(); await new Promise(f => setTimeout(f, 8)); return { r, m: B.m, leg: B.leg, turned: B.turned }; }); if (r.r === 'end') await pic(id + '_end'); else if (r.r) why = r.r; if (!mid && r.m > 330) { mid = 1; await pic(id + '_up'); } if (t === 5) await pic(id + '_foot'); if (mid === 1 && r.turned) { mid = 2; await pic(id + '_back'); } }
   const r = await ev(() => ({ far: Math.round(B.far), t: Math.round(B.t), turn: +(B.turned || 0).toFixed(1), backs: B.backs, by: B.who, hits: B.hits, lost: Math.round(100 - B.v.hp), off: B.offAt, at: [Math.round(B.v.pos.x), +B.v.pos.y.toFixed(1), Math.round(B.v.pos.z)] })); await pic(id + '_last'); ok(names[i] + ': out to the closure, round and back. ' + (why || 'time up') + ' ' + JSON.stringify(r), why === 'done' && !r.off && r.lost < 45)   /* (its hands are clumsy: it clips the steel when it turns) */;
 }
