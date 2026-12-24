@@ -914,5 +914,7 @@
 {"area": "chelsea", "name": "45 West 21st", "at": [342, 2, 1924, 40, 14]},
 {"area": "chelsea", "name": "119 West 22nd, the white arch", "at": [183, 2, 1846, 15, 18]},
 {"area": "chelsea", "name": "150 West 22nd", "at": [95, 2, 1829, 215, 30]},
+{"area": "chelsea", "name": "The painted wall over the garden, West 14th", "at": [70, 2, 2452, 60, 12]},
+{"area": "chelsea", "name": "The bronze hall, 45 West 14th", "at": [376, 2, 2456, 350, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
