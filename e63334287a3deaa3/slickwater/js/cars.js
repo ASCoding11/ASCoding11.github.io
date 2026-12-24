@@ -47,7 +47,7 @@
   C.load = function (all) {
     var v = 'v=' + (C.version || 3);
     return fetch(DIR + 'fleet.json?' + v + '.5').then(function (r) { return r.json(); }).then(function (F) {
-      C.kinds = F.kinds; C.mats = F.mats;
+      C.kinds = F.kinds; C.mats = F.mats; C.mats.push(['blind', '#262c2f', 0.06, 0, 1, 20]);   // (dark film with a little dust on it: the back windows of a van with a load in it, nothing to see through)
       function get(k) { return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) { F.kinds[k].raw = b; }); }
       return Promise.all(Object.keys(F.kinds).filter(function (k) {
         if (all === true || C.FIRST.indexOf(k) >= 0) return true; var n = NEXT.indexOf(k); RP.sys.later('car:' + k, function () { return get(k).then(function () { if (C.ready) build(k); }); }, n < 0 ? 60 : n < 5 ? 0.5 + n / 10 : 3 + n); return false;
@@ -61,10 +61,12 @@
       for (j = 0; j < 3; j++) step(P, j, n); for (j = 0; j < 3; j++) step(Q, j, n); for (j = 0; j < 4; j++) { for (i = 0; i < n; i++) A[i * 4 + j] = b[at + i]; at += n; }
       for (i = 0; i < m; i++) { e = b[at + i] << 8 | b[at + m + i]; X[i] = hi - e; if (e === 0) hi++; } at += m * 2;
       geo.setAttribute('position', new T.BufferAttribute(P, 3, true)); geo.setAttribute('normal', new T.BufferAttribute(Q, 3, true)); geo.setAttribute('aux', new T.BufferAttribute(A, 4, false)); geo.setIndex(new T.BufferAttribute(X, 1)); geo.computeBoundingBox(); geo.computeBoundingSphere(); L.push(geo);
-    }); K.raw = null; if (!K.air && !K.water) { plates(L[4]); plates(L[6]); } return L;
+    }); K.raw = null; if (!K.air && !K.water) { plates(L[4]); plates(L[6]); } if (/van$/i.test(k) && k !== 'minivan') blind(L); return L;
   }
   // From a distance the bodywork is plain, without the hollow the number plate sits in: it covered the plate but for two slivers. So the plate comes
   // forward to just before the skin, as far as a line along the car through its corners and its middle finds the skin before it
+  // a van's back windows are dark glass: through them one saw past its sides, which have no inside, into the street
+  function blind(L) { var name = function (n) { return C.mats.findIndex(function (m) { return m[0] === n; }); }, from = name('privacy'), to = name('blind'); [1, 3].forEach(function (l) { var A = L[l].attributes.aux.array; for (var i = 0; i < A.length; i += 4) if (A[i] === from) A[i] = to; }); }
   function plates(g) {
     var P = g.attributes.position.array, A = g.attributes.aux.array, I = g.index.array, U = 4096, e, i, j, on = function (v) { return A[v * 4] >= 46 && A[v * 4] <= 49; };
     for (e = -1; e < 2; e += 2) {
