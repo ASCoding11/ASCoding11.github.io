@@ -1547,7 +1547,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     var ht=document.createElement('script');ht.src=dir+'hot.js';document.body.appendChild(ht); // Hot right now (hot.js)
     // The seasonal look (seasons.js) is only for the Back Room, so the home page loads it once the Back Room is open.
     // It waits for games.css (which brings the Back Room's colours, pages.css), since it works out its tint from the page's colours.
-    var se=document.createElement('script');se.src=dir+'seasons.js?v=20261217a';
+    var se=document.createElement('script');se.src=dir+'seasons.js?v=20261224a';
     var gcss=document.querySelector('section.br-games link[rel="stylesheet"]'),seGo=function(){if(!se.isConnected)document.body.appendChild(se)};
     if(gcss&&!gcss.sheet){gcss.addEventListener('load',seGo);gcss.addEventListener('error',seGo);setTimeout(seGo,4000)}else seGo();
     // The Turkey Week switch (events.js) is a button in the Back Room's header, which was copied in above; this fills it in.
@@ -1597,10 +1597,11 @@ body:not(:has(.hero)) .hm-film{display:none}
       }catch(e){}
     });
     ov.append(bar,fr);document.body.appendChild(ov);document.body.style.overflow='hidden';
+    document.documentElement.classList.add('game-open');   // the page underneath stops moving while the game is open (games.css)
     history.pushState({g:1},'',location.href);
     return fr;
   }
-  function shut(){if(ov){ov.remove();ov=null;document.body.style.overflow=''}}
+  function shut(){if(ov){ov.remove();ov=null;document.body.style.overflow='';document.documentElement.classList.remove('game-open')}}
 
   window.addEventListener('popstate',function(){
     if(ov)return shut();

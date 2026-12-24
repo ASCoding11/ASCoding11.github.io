@@ -699,10 +699,11 @@
     fr.style.cssText = 'flex:1;width:100%;border:0;display:block;background:#000';
     fr.addEventListener('load', function () { try { fr.contentWindow.focus(); } catch (e) {} });
     own.append(bar, fr); document.body.appendChild(own); document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('game-open');   // the page underneath stops moving while the game is open (games.css)
     history.pushState({ pty: 1 }, '', location.href);
     return fr;
   }
-  if (!BR) addEventListener('popstate', function () { if (own) { own.remove(); own = null; document.body.style.overflow = ''; } });
+  if (!BR) addEventListener('popstate', function () { if (own) { own.remove(); own = null; document.body.style.overflow = ''; document.documentElement.classList.remove('game-open'); } });
   // On the Back Room page itself, the Play links of the games above open in this layer too (not in place of the page), so
   // the Online and Playing now panels keep running: you stay online, and people can join the game you're in (social.js).
   // A click with a modifier key (new tab or window) still follows the link.
