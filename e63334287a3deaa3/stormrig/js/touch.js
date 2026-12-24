@@ -25,7 +25,7 @@
     bird: [
       ['fire', 'bolt', 'Blast', 70, 74, 92, { show: can('fire') }], ['aim', 'heavy', 'Heavy', 158, 48, 64, { show: can('fire') }], ['sprat', 'fish', 'Sprats', 154, 122, 62, { show: can('sprat'), k: function (P) { return 1 - Math.max(0, P.spratT) / SR.TUNING.fly.spratCool; } }],
       ['beam', 'light', 'Light', 98, 172, 62, { show: can('beam'), k: function (P) { return P.charge; } }], ['melee', 'fist', 'Punch', 36, 158, 56, { show: can('melee'), label: function (P) { return P.height > 6 && P.mode !== 'ground' ? 'Dive' : 'Punch'; } }],
-      ['crouch', 'down', 'Down', 36, 222, 54, { show: can('fly') }], ['jump', 'up', 'Up', 36, 284, 54, {}],
+      ['crouch', 'down', 'Down', 36, 222, 54, { show: function (P) { return P.can.fly !== false && !P.lame; } }], ['jump', 'up', 'Up', 36, 284, 54, { show: function (P) { return (P.can.fly !== false || P.can.jump !== false) && !P.lame; } }],
       ['storm', 'storm', 'Catch', 166, 192, 58, { show: function (P) { return P.can.storm !== false && G.level && G.level.storm && !near(); }, k: function (P) { return 1 - Math.max(0, P.stormT) / SR.TUNING.fly.stormT; }, hot: function (P) { return P.stormT <= 0 && P.charge < 1 || P.pull; } }], USE ],
     kettle: [
       ['fire', 'fist', 'Ram', 70, 74, 94, { show: can('punch') }], ['aim', 'rivet', 'Rivets', 160, 48, 66, { show: can('rivet'), k: function (P) { return P.S.jam > 0 ? 0 : 1 - P.heat; } }], ['sprat', 'hook', 'Hook', 156, 124, 62, { show: can('hook'), k: function (P) { return 1 - Math.max(0, P.S.hookCool) / 1.4; } }],

@@ -65,7 +65,7 @@
   // that screen only comes if it takes long after all. Building a place holds the whole page, so on a computer that needs long for it the screen has to be up
   // before: took = how long each place took the last time. inside = a move to another place in the middle of a chapter: black too, if the computer is quick
   var took = {}, slow = 0, LONG = 2500; function enter(id, lv, cp, inside) {
-    var key = id + (lv.place || ''), was = took[key], t = 0, first = !SR.test && (was === undefined ? !inside || slow > LONG : was > LONG), cover = function () { return SR.Wait.show(id, lv.quiet); }, late = first ? 0 : setTimeout(function () { if (busy) cover(); }, 1500);
+    var key = id + (lv.place || ''), was = took[key], t = 0, first = !SR.test && (was === undefined ? !inside || slow > LONG : was > LONG), cover = function () { return SR.Wait.show(id, lv.quiet, inside && cp); }, late = first ? 0 : setTimeout(function () { if (busy) cover(); }, 1500);
     bar(0); curtain(1, typeof id === 'number' && !lv.quiet && SR.test ? id : '', SR.test ? lv.quiet ? SR.GAME_NAME : id === 'patrol' ? 'Patrol' : N.CH[id][0] : '');
     return (first ? cover() : Promise.resolve()).then(function () { t = performance.now(); return SR.Main.start(lv, { cp: cp }, bar); }).then(function () { clearTimeout(late); t = performance.now() - t; if (was === undefined) { slow = t; took[key] = 0; } else took[key] = t; busy = false; curtain(0); if (SR.Hud) SR.Hud.show(true); }).catch(function (e) { clearTimeout(late); oops(e); });
   }

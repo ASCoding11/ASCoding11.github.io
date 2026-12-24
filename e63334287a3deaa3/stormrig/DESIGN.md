@@ -115,6 +115,13 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **A flash overexposes, it does not fog.** `R.flash` multiplies the picture (last pass in render.js) and adds only a trace, so dark things stay dark and the
   suit can be seen in the middle of its own lightning. A light in a tunnel is held back to what that tunnel can take (`roomFor` in fx.js), or rock a
   few metres away burns white. The Kettle's lamp does the same with whatever is right in front of it.
+* **Lightning is threads, not a tube.** Look 3 of the ribbons in fx.js draws a wide strip and in it one hot thread that never runs straight, two thinner ones that leave
+  it and come back, and a glow; `F.bolt` gives it forks, and `back: 1` when it comes out of a hand (the forks then point away from it).
+* **A ship that breaks is cut up while the chapter loads.** `tear` (coast.js) clips a piece of the world's mesh along crumpled borders into sheets with an inside and an edge that glows;
+  `burst` throws them (`SR.Foes.toss`), `ablaze` burns them and lets the edges char. `_mat` and `_tint` are bytes read as 0..1: a glow of 112 is `112 / 255`, not 112.
+  `toss({sink: radius})`: a big thing splashes once and then goes under slowly. A thing that is thrown up from the ground has not landed yet.
+* **The sea from high up** (water.js, from 90 m on) bends its ripple pictures by a few smooth sines, or they lie there in rows; wakes are drawn into a picture that covers twice the ground
+  when the camera is above 74 m (wake.js).
 * **Beams and smoke know how deep the picture is.** The first see-through thing to be drawn (`first` in render.js) copies the depth of everything solid,
   and `solid()` in fx.js reads it (`R.see`): a lamp's beam ends at whoever stands in it, and smoke fades into a wall instead of being cut off by it. On Low
   there is no picture in between to copy from, and `solid()` answers "far away".
@@ -265,6 +272,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   plan told on the way to the press; after the lamp is lit Kit stands on the gallery for a few seconds with the player's own eyes.
 * **Steam is what the Kettle fights with.** 3.5 a second by itself, 7 for every blow that lands. The slam costs 15, a ram 14, Boil Over 45. Boil Over
   (130 within 9 m, and 60 back on the hull) is the reward for hitting people, not something that is simply there again.
+* **The gunboats under the falling Kettle** (crown.js) have gunners who allow for the target's speed (`sure`) and lamps that light the water round them (`lit`): from 200 m up a boat
+  without a pool of light is not there. The hero is moved by the level in that scene, so `P.step` is wrapped to tell the gunners how fast.
 * **Gunboats fire together.** A horn, half a second, then nine shells from three hulls: hear it, and be somewhere else.
 * **Nobody has to search for the last man.** When a fight in the mine stands still for six seconds with one or two left, they get a red mark
   (`to` in boil.js; in the air `K.marks` does it).
@@ -350,21 +359,24 @@ The lines are in `js/lines.js` (ids in brackets) and already recorded.
 * **2 Boiling Point** (mine). Dark; "There's something here." The Kettle lights itself. Workshop fight (ram, slam), the gate comes off
   its runners, the haulage way (rivets, hook), the cells, the iron door (charge it twice), the great stope: hold the lift (Boil Over),
   the Hermit (legs first, then the fire behind its doors). Its boiler goes up, the container it carried is blown through the mine's wall, sticks there while the cracks
-  begin to spray, and then the sea has it out again: that hole stays, and the level fills from it. One shot of steam up the shaft. Then the coast by
+  begin to spray, and then the sea has it out again: that hole stays, and the level fills from it. One shot of steam up the shaft, with
+  the mine's timber coming down it: steer round it, or lose hull and height. Then the coast by
   night (levels/crown.js): out of the shaft like a cork, too high, into the storm. Lightning fills the rig and it has to go somewhere:
-  one lance of it, swept across the gunboats that are hunting the lifeboat. Then the boiler goes cold, it is a long way down, and the
+  one lance of it, ten seconds long, swept across six gunboats that race in rings round the lifeboat and shoot back; from the one that goes down it jumps to
+  the next. A hit costs charge and height. Then the boiler goes cold, it is a long way down, and the
   lifeboat's crew get a line on Kit.
 * **3 The Penny Light** (coast, evening). Boathouse: Tern's forecast to nobody; Vane visits, kind, and says "forty" (nobody underlines it).
   Three building jobs: press the shell, wind the coil, seat the lens. Kit has the controls after about nine seconds (a microphone to try), and Tern tells the plan
   on the way to the press. The long suit-up, feet to helmet, Tern calling the parts. The doors
   open. Rise and hover; a flowing course of thirteen channel lights round the Sisters; boost; sparkcasters on old buoys; sprats; the Big Light on the wreck on
-  Gannet Rock; the storm comes; catch a bolt on purpose. A light at Porthveor where there is none.
+  Gannet Rock, which goes to pieces: glowing sheets of her fly off the ledge, splash and sink (there is one charge for it, and no more until the storm); the storm comes; catch a bolt on purpose. A light at Porthveor where there is none.
 * **4 False Light** (coast, storm). Porthveor: the Wreckers have the harbour crew up on the sheerlegs in a fish cage. The brake is cut, so
   get under it and set it down (miss it, and it hangs by one last strand for two and a half seconds; miss that, and it winds itself back, with nobody
   the worse for it). Six rifles on the quay: mark all six and let go once. The square; three gunboats; push the *Marigold* off
   the Teeth and, when the charge is gone, call the lightning through the rig and into her hull; chase the false light out among the stacks:
   it is Vane's launch ("I sank eleven. Go home, dear."). The launch can be stopped early by shooting it, and it can get away. Limping home, a bolt puts the Penny Light out with eleven boats running for it. Kit
-  takes the lens out of the breast and seats it in the great lamp, and they turn; Kit has a moment on the gallery to watch them. Then the Breakwater comes up out of the sea and takes the
+  takes the lens out of the breast, carries it round the gallery in both hands against the wind, the only light on the coast, sets it in the great lamp and winds that up by its
+  handle: the beams come up and go round as fast as the hand does. They turn; Kit has a moment on the gallery to watch them. Then the Breakwater comes up out of the sea and takes the
   whole lantern off the tower. The boathouse: a bull's-eye off the old light, 140 years old and cracked ("I would give it ten minutes").
   Drag the dead rig to the stand, seat the glass, fill it from the storm.
 * **5 The Eye** (coast, storm then eye). Through the storm wall; quiet; three masts; the Breakwater stands up. Arms (chains at the shoulders),

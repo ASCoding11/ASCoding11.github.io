@@ -1,7 +1,7 @@
 /*
  * The wait before a chapter (SR.Wait): the site's shared loading screen (../loadscreen.js) with the chapter's own picture (assets/ui/load*.webp),
  * the keys of the suit it is played in, and one thing worth knowing.
- *   Wait.show(id, quiet) → a promise that ends once it is on screen · Wait.part(0..1) how much has arrived · Wait.done() · Wait.fail(why) · Wait.up() ·
+ *   Wait.show(id, quiet, on) → a promise that ends once it is on screen · Wait.part(0..1) how much has arrived · Wait.done() · Wait.fail(why) · Wait.up() ·
  *   Wait.asks() there is a button on it (it did not load), so the mouse must be free
  * The very first wait, before any of the game's scripts are here, is at the top of <body> in index.html. With ?test in the address there is none.
  * The pictures are the game itself, 1440 wide, made small with .github/scripts/loadart.py, which also prints the tiny copy of each.
@@ -38,9 +38,10 @@
   };
   function say(l) { return l.map(function (r) { return [SR.T(r[0]), SR.T(r[1])]; }); }
 
-  W.show = function (id, quiet) {
+  // (on: the story is in the middle of something, so no name and no number)
+  W.show = function (id, quiet, on) {
     if (!LS) return Promise.resolve(); var a = ART[quiet ? 'quiet' : id], s = SUIT[quiet ? 'bird' : id === 1 ? 'foot' : id === 2 ? 'kettle' : 'bird'], tips = s === SUIT.bird && !(id > 3 || id === 'patrol') ? s.tips.slice(0, 3) : s.tips;   // (the storm and the rockets come later)
-    var r = LS.again({ name: quiet ? SR.GAME_NAME : SR.T(id === 'patrol' ? 'Patrol' : SR.Menu.CH[id][0]), line: quiet ? '' : id === 'patrol' ? SR.T('Fly the coast') : SR.T('Chapter {n}', { n: id }), art: 'assets/ui/' + a[0] + '.webp', spot: a[1], spotUp: a[1], tiny: 'data:image/webp;base64,' + a[2], keys: s.keys.map(function (r) { return [r[0], SR.T(r[1])]; }), touch: say(s.touch), tips: tips.map(function (t) { return SR.T(t); }) }), e = document.getElementById('ls');
+    var r = LS.again({ name: on ? '' : quiet ? SR.GAME_NAME : SR.T(id === 'patrol' ? 'Patrol' : SR.Menu.CH[id][0]), line: on || quiet ? '' : id === 'patrol' ? SR.T('Fly the coast') : SR.T('Chapter {n}', { n: id }), art: 'assets/ui/' + a[0] + '.webp', spot: a[1], spotUp: a[1], tiny: 'data:image/webp;base64,' + a[2], keys: s.keys.map(function (r) { return [r[0], SR.T(r[1])]; }), touch: say(s.touch), tips: tips.map(function (t) { return SR.T(t); }) }), e = document.getElementById('ls');
     if (e && window.MutationObserver) new MutationObserver(function () { if (W.asks()) SR.In.unlock(); }).observe(e, { attributes: true, attributeFilter: ['class'] }); return r;
   };
   W.part = function (k) { if (LS) LS.part(k); };

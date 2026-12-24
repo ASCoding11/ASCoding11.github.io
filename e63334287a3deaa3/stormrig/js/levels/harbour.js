@@ -340,7 +340,7 @@
     }
     // ================================================================ 5  the Penny Light
     // the island with nothing to run on: dark windows, a dark lamp, and what the baked light made of them
-    function power(on) { var k = on ? 1 : 0; L.penny = on ? true : false; night = k ? 0 : 1; SR.Mat.u.uGlowK.value = k ? 1 : .03; SR.R.vol.uVolK.value = k ? 1 : .16; var a = S('lantern'); L.halos.forEach(function (h) { if (h.k0 == null) h.k0 = h.k; if (Math.hypot(h.pos.x - a[0], h.pos.z - a[2]) < 160) h.k = k ? h.k0 : 0; }); L.lv.data.lamps.forEach(function (l) { if (l.name === 'penny') SR.Water.lamps.forEach(function (w) { if (Math.abs(w.p[0] - l.p[0]) < 1 && Math.abs(w.p[2] - l.p[2]) < 1) { if (w.k0 == null) w.k0 = w.k; w.k = k ? w.k0 : 0; } }); }); }
+    function power(on) { var k = +on; L.penny = on === true ? true : k ? .5 * k : false; night = k ? 0 : 1; SR.Mat.u.uGlowK.value = M.lerp(.03, 1, k); SR.R.vol.uVolK.value = M.lerp(.16, 1, k); var a = S('lantern'); L.halos.forEach(function (h) { if (h.k0 == null) h.k0 = h.k; if (Math.hypot(h.pos.x - a[0], h.pos.z - a[2]) < 160) h.k = h.k0 * k; }); L.lv.data.lamps.forEach(function (l) { if (l.name === 'penny') SR.Water.lamps.forEach(function (w) { if (Math.abs(w.p[0] - l.p[0]) < 1 && Math.abs(w.p[2] - l.p[2]) < 1) { if (w.k0 == null) w.k0 = w.k; w.k = w.k0 * k; } }); }); }
     function whole(on) { if (L.dyn.lantern) L.dyn.lantern.visible = on; if (L.dyn.lanternB) L.dyn.lanternB.visible = !on; }
     // eleven boats, running for a light that has gone out
     function setSail() {
@@ -360,7 +360,27 @@
     function makeLens() { var g = SR.Build.piece('kittiwake', ['core']); L.root.add(g); g.glow = g.mat.userData.u.uGlow.value[0]; g.glow.set(1, .72, .34, 6); g.halo = F.halo({ pos: vec(0, 0, 0), s: .6, col: [3.0, 2.0, .9], k: 1, far: .004, max: 1.4 }); g.lit = F.hold({ pos: g.halo.pos, k: .85, col: [1, .78, .45], r: 7 }); shell.push(g); return g; }
     function dropLens() { if (!lens) return; F.drop(lens.halo); F.drop(lens.lit); lens.dispose(); lens = null; }
 
-    function cradle() { var p = [[new T.TorusGeometry(.30, .022, 10, 40), 4, 0, 0, 0, 0, 0, 0, .7], [new T.TorusGeometry(.62, .030, 10, 48), 4, 0, 0, .03, 0, 0, 0, .7], [new T.TorusGeometry(.62, .012, 8, 48), 10, 0, 0, -.004, 0, 0, 0, .7]], i; for (i = 0; i < 6; i++) { var a = i * PI / 3 + .52, s = Math.sin(a), c = Math.cos(a); p.push(bar(vec(s * .30, c * .30, 0), vec(s * .62, c * .62, .03), .014, .018, 4, 8), [new T.SphereGeometry(.030, 10, 8), 4, s * .62, c * .62, 0, 0, 0, 0, .8], [new T.CylinderGeometry(.016, .016, .05, 6), 3, s * .30, c * .30, -.016, HPI, 0, 0, .8]); } var m = made(p); m.position.set(-332, 59.28, 128.80); L.root.add(m); shell.push(m); return m; }
+    // round the gallery with it, in both hands: the only light on the coast
+    // the middle of the lamp room; on its landward side, between two uprights, where the keeper's handle is (UX, UZ: the way out from the middle there)
+    var CX = -332, CZ = 130, UX = Math.sin(.262), UZ = Math.cos(.262), HX = CX + UX * 2.44, HZ = CZ + UZ * 2.44;
+    function rail() { var x = P.pos.x - CX, z = P.pos.z - CZ, d = Math.hypot(x, z); if (d > 3.95) { P.pos.x = CX + x / d * 3.95; P.pos.z = CZ + z / d * 3.95; } }     // the gallery's rail holds whoever limps along it
+    function out(r, y, side) { return vec(CX + UX * r + UZ * (side || 0), y, CZ + UZ * r - UX * (side || 0)); }     // side: to the right of whoever stands there and looks in
+    function* carry() {
+      var h = { l: { p: vec(0, 0, 0), w: 0, fd: vec(0, 0, 0), pm: vec(0, 0, 0) }, r: { p: vec(0, 0, 0), w: 0, fd: vec(0, 0, 0), pm: vec(0, 0, 0) } }, got = { done: false }, gust = 1.2, blow = 0, lx = P.suit.lens.clone(), c = vec(0, 0, 0); lens.at = c;
+      P.led = function () { var f = P.suit.chestF, sx = f.z, sz = -f.x, n; lx.copy(P.suit.lens); c.set(lx.x + f.x * .40, lx.y - .07, lx.z + f.z * .40); for (n in h) { var s = n === 'l' ? 1 : -1; h[n].p.set(c.x + sx * .125 * s - f.x * .03, c.y - .03, c.z + sz * .125 * s - f.z * .03); h[n].fd.set(f.x * .8 - sx * .25 * s, .25, f.z * .8 - sz * .25 * s); h[n].pm.set(-sx * s, .1, -sz * s); } };
+      P.watch = null; P.actor.face.mood = null; P.frozen = false; P.face = null; P.pose = null; P.reach = h; h.l.w = h.r.w = 1; P.dark = 1; P.lame = 1.35; P.place(-330.9, 57.18, 126.62, 1.75); Cam.snap(1.75, -.06); goal('Carry it to the lamp', out(2.55, 58.75), { label: 'The lamp', near: 1.5 }); lens.lit.r = 11;
+      SR.Use.add({ pos: vec(HX, 58.2, HZ), r: 1.55, h: 2, label: 'Set it in the lamp', act: function () { got.done = true; } });
+      // the wind has its own idea where the two of them should go
+      yield function (dt) { gust -= dt; if (gust <= 0) { gust = M.rnd(2.2, 3.4); blow = 1; snd('whoosh', { vol: .55, rate: .55 }); Cam.shake(.22); P.actor.flinch(.5, .8, .5); lens.halo.flick = .5; } blow = Math.max(0, blow - dt / 1.1); P.lame = 1.45 - .85 * M.smooth(blow); lens.halo.k = 1 - .35 * blow * Math.random(); lens.lit.k = 5 - 2.4 * blow * Math.random(); rail(); return got.done; };
+      goal(null); SR.Hud.tip(null);
+      // the lamp sees who brings it
+      yield* scene(function* () {
+        var a = out(2.80, 58.52), b = out(1.18, 59.52), k = 0; P.frozen = true; P.lame = 0; P.place(CX + UX * 3.22, 57.18, CZ + UZ * 3.22, PI + .262); P.watch = out(1.5, 59.3); lens.halo.k = .6; lens.lit.k = 1.1; P.led = null; lens.at = a.clone(); follow(out(1.36, 59.40, .02), out(1.30, 59.46, .02), function () { return P0.copy(out(3.1, 58.78)); }, 3, 44);
+        P.led = function () { lens.at = P1.copy(a).lerp(b, k).clone(); lens.at.y += .10 * Math.sin(PI * k); for (var n in h) { var s = n === 'l' ? -1 : 1, q = Math.min(k, .30); h[n].p.copy(out(M.lerp(2.83, 1.21, q), M.lerp(58.49, 59.49, q), .125 * s)); h[n].fd.set(-UX * .9 - UZ * .2 * s, .25, -UZ * .9 + UX * .2 * s); h[n].pm.set(-UZ * s, .1, UX * s); } }; yield .5; yield tween(1.25, function (x) { k = x; lens.lit.k = 1.1 + 9 * x * x; }); snd('lensRing'); if (SR.settings.flashes) SR.R.flash.set(.16, .11, .05); lens.lit.k = 14; yield .5;
+      });
+      P.led = null; P.reach = null; P.watch = null;
+    }
+    function cradle() { var p = [[new T.TorusGeometry(.30, .022, 10, 40), 4, 0, 0, 0, 0, 0, 0, .7], [new T.TorusGeometry(.62, .030, 10, 48), 4, 0, 0, .03, 0, 0, 0, .7], [new T.TorusGeometry(.62, .012, 8, 48), 10, 0, 0, -.004, 0, 0, 0, .7]], i; for (i = 0; i < 6; i++) { var a = i * PI / 3 + .52, s = Math.sin(a), c = Math.cos(a); p.push(bar(vec(s * .30, c * .30, 0), vec(s * .62, c * .62, .03), .014, .018, 4, 8), [new T.SphereGeometry(.030, 10, 8), 4, s * .62, c * .62, 0, 0, 0, 0, .8], [new T.CylinderGeometry(.016, .016, .05, 6), 3, s * .30, c * .30, -.016, HPI, 0, 0, .8]); } var m = made(p); m.position.copy(out(1.20, 59.52)); m.rotation.y = .262; L.root.add(m); shell.push(m); return m; }
     // the only good lamp left on the island goes where it was made to go
     function* relight() {
       var gx = -331.2, gz = 126.5, reach = { r: { p: vec(0, 0, 0), w: 0 } }, pull = 0; setSail(); if (night === 0) power(false); if (SR.Audio) { SR.Audio.through('tern', 'helm'); }
@@ -369,8 +389,11 @@
         // out it comes
         P.reach = reach; P.watch = own; var F0 = function () { return P.suit.chestF; }; shot(function () { var c = P.suit.lens, d = F0(); return P0.set(c.x + d.x * 1.5 - d.z * .62, c.y + .20, c.z + d.z * 1.5 + d.x * .62); }, function () { return P1.copy(P.suit.lens).setY(P.suit.lens.y + .17); }, 37); P.led = function () { reach.r.p.copy(P.suit.lens).addScaledVector(F0(), .07 + .34 * pull); reach.r.p.y += .10 * pull; }; yield tween(.8, function (k) { reach.r.w = k; }); snd('lensRing'); yield .35; lens = makeLens(); part(false); P.dark = .55; snd('suitPower', { rate: .55, vol: .7 }); yield tween(1.2, function (k) { pull = k; }); P.dark = 1; yield .5;
       });
-      // seat it. The oldest job there is on this island
-      P.frozen = true; P.dark = 1; part(false); P.led = null; P.reach = null; dropLens(); P.place(gx, 57.18, gz, 0); P.actor.root.visible = false; goal('Light the lamp'); cradle(); yield SR.Build.play('lens', { at: vec(-332, 59.28, 128.72), yaw: 0, noKit: true, eye: vec(-331.93, 59.72, 127.86), see: vec(-332, 59.58, 128.8), fov: 46, cut: true }); goal(null); P.actor.root.visible = true;
+      P.dark = 1; part(false); P.led = null; if (!lens) lens = makeLens(); cradle(); yield* carry();
+      // and wind it up. The oldest job there is on this island: the great glass goes round because somebody turns a handle
+      var arm = { r: { p: vec(0, 0, 0), w: 1, fd: vec(-.15, .1, -1), pm: vec(1, 0, -.1) } }; P.frozen = true; P.lame = 0; P2.copy(out(3.08, 57.18, -.40)); P.place(P2.x, 57.18, P2.z, PI + .262 - .25); P.reach = arm; lens.at = out(1.18, 59.52); lens.halo.k = .8; lens.lit.k = 1.2; goal('Wind it up');
+      yield SR.Build.play('turn', { at: vec(HX, 58.20, HZ), yaw: PI + .262, noKit: true, cut: true, eye: out(5.6, 59.35, 1.55), see: out(.9, 59.02, -.10), fov: 48, sec: 6, each: function (k, sp, dt, g) { arm.r.p.copy(g.knob); arm.r.p.x += UX * .05; arm.r.p.z += UZ * .05; arm.r.p.y -= .02; P.actor.shift.x = Math.sin(g.a) * -.05; P.actor.shift.y = Math.min(0, Math.cos(g.a) * .05 - .03); power(Math.max(.02, .9 * k * k)); L.penny = .06 + .55 * k; L.turnK = .15 * k + 2.2 * sp * (.25 + .75 * k); lens.halo.s = .6 + 1.5 * k; lens.lit.k = 1.2 + 5 * k; if (sp > .3 && Math.random() < dt * 5 * sp) F.sparks(HX, 58.2, HZ, UX, .3, UZ, 2, { speed: 2 }); } });
+      goal(null); P.actor.shift.set(0, 0, 0); P.reach = null; dropLens(); L.turnK = null;
       // and there it is
       power(true); L.penny = 1.25; hold1 = F.hold({ pos: C0, k: 26, col: [1, .84, .55], r: 60 }); if (SR.settings.flashes) SR.R.flash.set(.2, .17, .11); F.light(C0, 160, 1.2, [1, .85, .55], 120); snd('lampOn'); snd('bwLampOn', { vol: .7 }); snd('beamFire', { vol: .7 }); Cam.shake(.4); music('home', .5);
       yield* scene(function* () {
@@ -380,7 +403,7 @@
         drift(vec(b.p.x - 40, 34, b.p.z - 96), vec(b.p.x - 20, 40, b.p.z - 100), vec(b.p.x + 40, 0, b.p.z + 40), vec(b.p.x + 66, 0, b.p.z + 46), 5, 52); yield .9; snd('ferryHorn', { vol: .5, rate: 1.3 }); yield 1.3;
       });
       // and Kit has a moment to look at it: eleven lights, coming home
-      if (hold1) hold1.k = 7; P.face = null; P.pose = null; P.visor = 0; P.lame = 1.2; P.place(-328.45, 57.18, 130.9, 2.77); P.frozen = false; Cam.snap(2.77, -.06); if (SR.Audio) SR.Audio.through('tern', 'radio'); snd('ferryHorn', { vol: .25, rate: 1.62 }); yield .8; say('c4_45'); yield 4.4; P.lame = 0;
+      if (hold1) hold1.k = 7; P.face = null; P.pose = null; P.visor = 0; P.lame = 1.2; P.place(-328.45, 57.18, 130.9, 2.77); P.frozen = false; Cam.snap(2.77, -.06); if (SR.Audio) SR.Audio.through('tern', 'radio'); snd('ferryHorn', { vol: .25, rate: 1.62 }); var tw = 0; yield function (dt) { tw += dt; rail(); return tw > .8; }; say('c4_45'); yield function (dt) { tw += dt; rail(); return tw > 5.2; }; P.lame = 0;
     }
     // something has come up out of the sea to look at it
     function* claw() {
@@ -426,7 +449,9 @@
 
     // ---------------------------------------------------------------- and somewhere to fill it
     function* fill() {
-      wall.k = 1; all(false); P.can.fly = P.can.jump = P.can.dash = P.can.storm = true; P.sky = .0001; P.charge = .3; P.stormT = 1e6; L.storm = true; P.god = false; P.planted = false; music('fly', 2); heat(0); goal('Climb into the storm', vec(-300, 118, -30)); SR.Hud.tip('Hold {jump} to rise, {sprint} to fly', 6); var got = false; L.on('stormCatch', function () { got = true; });
+      wall.k = 1; all(false); P.sky = .0001; P.charge = .3; P.stormT = 1e6; L.storm = true; P.god = false; P.planted = false; music('fly', 2); heat(0);
+      // on foot as far as the slip: under this roof there is nowhere to fly to
+      goal('Out through the doors', vec(-300, 6.2, 55), { near: 2 }); yield function () { return P.pos.z < 59.5 || Math.abs(P.pos.x + 300) > 12; }; P.can.fly = P.can.jump = P.can.dash = P.can.storm = true; goal('Climb into the storm', vec(-300, 118, -30)); SR.Hud.tip('Hold {jump} to rise, {sprint} to fly', 6); var got = false; L.on('stormCatch', function () { got = true; });
       yield function () { return P.pos.y > 62; }; goal('Fill it up'); P.stormT = 0; SR.Hud.tip('Hold {storm}', 60, function () { return got; }); heat(1); yield function () { P.stormT = Math.min(P.stormT, .3); return got; }; goal(null);
       yield* scene(function* () {
         P.god = true; P.frozen = true; P.S.storm = 0; P.S.drink = 0; var p = P.cpos, a = Math.atan2(p.x + 300, p.z - 120) + .5; P.catchStorm(); P.S.stormT = .2; P.auto = { storm: 1 }; shot(function () { return P0.set(p.x + Math.sin(a) * 13, p.y - 5.5, p.z + Math.cos(a) * 13).clone(); }, function () { return P1.set(p.x, p.y + 2.2, p.z).clone(); }, 56); yield 1.0;
@@ -450,7 +475,7 @@
       al = al == null ? 1 : al; if (wall.k) wall.draw(dt); if (boat && boat.g.visible) { boat.draw(al); boat.lamp(dt); } else if (boat) boat.light.draw(dt);
       if (ferry) { ferry.draw(al); ferry.lit.forEach(function (h) { ferry.g.localToWorld(h.pos.set(4.0, 6.5, h.z)); h.k = M.damp(h.k, .5, 1.2, dt); }); }
       if (sheers) sheers.draw(al, dt); fleet.forEach(function (b) { b.draw(al); b.g.localToWorld(b.halo.pos.set(0, 5.4, .4)); }); if (P && P.led) P.led(); if (mor && mor.show) mor.show(); if (vane && vane.show) vane.show();
-      if (lens) { if (lens.fist && bw) { bw.hand(bw.arms.l, P0); lens.position.copy(P0); } else if (P.reach) { lens.position.copy(P.reach.r.p); P1.copy(lens.position).add(P.suit.chestF); lens.lookAt(P1); } lens.halo.pos.copy(lens.position); }
+      if (lens) { if (lens.fist && bw) { bw.hand(bw.arms.l, P0); lens.position.copy(P0); } else if (P.reach) { lens.position.copy(lens.at || P.reach.r.p); P1.copy(lens.position).add(P.suit.chestF); lens.lookAt(P1); } else if (lens.at) lens.position.copy(lens.at); lens.halo.pos.copy(lens.position); }
     }
     // two jets at full stretch, a man's height above the water
     function downwash(c, dt) { var x = c.p.x, z = c.p.z, y = sea(x, z); c.wash = (c.wash || 0) - dt; while (c.wash <= 0) { c.wash += .010; var a = Math.random() * 6.283, r = M.rnd(.5, 2.2); F.spray(x + Math.sin(a) * r, y + .2, z + Math.cos(a) * r, Math.sin(a) * M.rnd(7, 15), M.rnd(2, 6), Math.cos(a) * M.rnd(7, 15), 1.5, 1); if (Math.random() < .16) F.foam(x + Math.sin(a) * r * 2, y, z + Math.cos(a) * r * 2, 3.4); if (Math.random() < .10) F.ring(x, y + .12, z, .8, 8, .7, [.62, .7, .72], { look: 1, a: .35 }); } Cam.shake(dt * 1.6); }

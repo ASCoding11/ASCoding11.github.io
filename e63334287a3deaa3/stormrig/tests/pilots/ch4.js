@@ -14,6 +14,9 @@ var ob=window.Bot;window.__bot=function(dt){dt=dt||Z;var P=SR.G.player,G=SR.G,f=
  else if(/Mark all/.test(g)){var a=X.men.filter(function(m){return m.alive&&P.locks.indexOf(m)<0;});if(a.length&&P.locks.length<6){look(a[0].aim,9);f.sprat=1;}else if(P.locks.length>=6){sp+=dt;if(sp<.3)f.sprat=1;}}
  else if(/Hold her off|Everything we have/.test(g)&&X.hold){f.sprint=1;var h=X.hold,fw=SR.Cam.fwd,r=SR.Cam.right,y=X.ferry.yaw,e=M.clamp((h.s-h.u)*.7*Pil.sk,-1,1),fx=Math.sin(y)*e,fz=Math.cos(y)*e;f.stick=[fx*r.x+fz*r.z,fx*fw.x+fz*fw.z];}
  else if(/lightning/.test(g)){f.storm=1;}
+ // round the gallery with the lamp, and out of the boathouse on foot
+ else if(/Carry it/.test(g)&&p){if(SR.Use.near)f.use=(t%.6)<.2?1:0;else{var ga=Math.atan2(P.pos.x+332,P.pos.z-130)-.45;SR.Cam.yaw=M.dampAngle(SR.Cam.yaw,Math.atan2(-332+Math.sin(ga)*3.35-P.pos.x,130+Math.cos(ga)*3.35-P.pos.z),6,dt);f.stick=[0,1];}}
+ else if(/Out through/.test(g)&&p){SR.Cam.yaw=Math.atan2(p.x-P.pos.x,p.z-P.pos.z);f.stick=[0,1];}
  else if(/lens stand/.test(g)&&p){SR.Cam.yaw=Math.atan2(p.x-P.pos.x,p.z-P.pos.z);f.stick=[0,1];if(Math.hypot(p.x-P.pos.x,p.z-P.pos.z)<1.7){f.use=(t%.6)<.2?1:0;f.stick=[0,0];}}
  else if(/Fill it up|Hold the storm|Catch/.test(g)){f.storm=1;}
  else if(/square/.test(g)&&p){go(p,20);}

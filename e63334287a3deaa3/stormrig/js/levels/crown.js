@@ -1,6 +1,7 @@
 /*
  * The end of chapter 2 (the coast, by night): out of the top of the shaft like a cork, too high, and into the storm. Lightning finds
- * the rig, the rig fills up, and what fills up has to go somewhere. Then a long way down, and the lifeboat.
+ * the rig, the rig fills up, and what fills up has to go somewhere: six gunboats, spread round half the horizon, and they shoot back.
+ * Then a long way down, and the lifeboat.
  * SR.Levels[2] is this place when the save point is 7; levels/boil.js comes here with SR.Menu.swap(7).
  */
 (function () {
@@ -11,9 +12,13 @@
   var NIGHT = { sun: [-.62, .3, -.36], sunCol: '#8fb4dc', sunI: .8, zenith: '#0a121d', horizon: '#33485a', ground: '#070b10', hemiSky: '#5b7ba4', hemiGround: '#1c242d', hemiI: 1.0, fog: '#1d2a36', beams: .2,
     cloud: { cov: .07, soft: .45, scale: 1.25, k: 1, lit: [.10, .13, .175], dark: [.012, .018, .030] }, look: { exp: 1.36, lift: 1.12, sat: 1.02, cool: [-.02, .003, .04], warm: [1.04, 1, .92], con: 1.1, vig: .38, bloom: .17, glow: 1 } };
 
+  // the gunboats: where from, and which way round the lifeboat they go. The first two are the ones the scene shows, coming straight at it
+  var FLEET = [[-738, 556, -1], [-746, 634, 1], [-790, 462, -1], [-684, 690, 1], [-926, 482, 1], [-986, 572, -1]], ZAP = .8, CHARGE = 10,
+    CRAWL = [['upperarm_l', 'hand_l'], ['spine_03', 'upperarm_l'], ['spine_03', 'upperarm_r'], ['pelvis', 'calf_l'], ['pelvis', 'calf_r'], ['pelvis', 'spine_03'], ['calf_l', 'foot_l'], ['calf_r', 'foot_r'], ['Head', 'upperarm_l'], ['Head', 'spine_02']];
+
   Lv._crown = function () {
     var P, fl = null, boat = null, crew = [], guns = [], men = [], lid = [], rattle = 0, load = 0, zapT = 0, hook = null, shell = 0, sunk = false, boil = 0, spotW = null, key = null, SH = vec(-898, 67.3, 774), FALL = vec(-852, 0, 628), TOP = 187,
-      lan = { open: false, k: 1, on: false, d: vec(0, 0, 0), e: vec(0, 0, 0), fx: 0, used: false, hum: null, cv: new Float32Array(42) },
+      hitT = 0, last = null, downed = 0, lan = { open: false, k: 1, on: false, d: vec(0, 0, 0), e: vec(0, 0, 0), fx: 0, used: false, hum: null, cv: new Float32Array(42), nt: 0 },
       L = Lv._coast({ begin: begin, step: step, draw: draw, end: end, nav: false, level: { atmos: 'storm', people: ['hand', 'lampman', 'morwenna', 'jago'], rigs: ['kettle', 'gunboat', 'props'] } });
 
     function begin() {
@@ -25,7 +30,7 @@
     }
     function* story() {
       yield .15; yield* scene(function* () { yield* out(); yield* strike(); yield* boats(); }); ready(); yield* letGo(); yield* down(); yield* found();
-      SR.Menu.done([['Knocked cold', SR.Menu.kos || '–']]);
+      SR.Menu.done([['Gunboats, by lightning', downed + ' / ' + guns.length], ['Knocked cold', SR.Menu.kos || '–']]);
     }
 
     // ================================================================ out
@@ -61,33 +66,44 @@
     function place() {
       if (boat) return; boat = K.Hull(L, 'lifeboat', -796, 594, -1.2, 12, 1.7); boat.lamp = F.cone({ pos: vec(0, 0, 0), dir: vec(0, 0, 1), len: 120, spread: .06, col: [2.2, 2.0, 1.6], k: .7 }); boat.h = F.halo({ pos: boat.lamp.pos, s: 1.4, far: .014, max: 5, col: [5, 4.6, 3.8], k: 1 }); boat.look = vec(-840, 0, 622); boat.v = 5; boat.move = function (dt) { boat.p.x += Math.sin(boat.yaw) * boat.v * dt; boat.p.z += Math.cos(boat.yaw) * boat.v * dt; boat.step(dt); };
       crew = [['morwenna', 'mor', -.52, 1.50, 4.2], ['jago', 'jago', .48, 1.53, 4.4]].map(function (r) { var m = SR.Foes.friend(r[0], boat.p.x, 2, boat.p.z, { say: r[1] }); K.aboard(m, boat, r[2], r[3], r[4], 0); return m; }); spotW = { p: [boat.look.x, 1.5, boat.look.z], col: [1, .92, .74], k: 0 }; SR.Water.lamps.push(spotW);
-      guns = [[-738, 556, [[-806, 566], [-900, 600]]], [-746, 634, [[-808, 622], [-900, 640]]]].map(function (r) { return SR.Foes.boat(r[0], r[1], { yaw: Math.atan2(r[2][0][0] - r[0], r[2][0][1] - r[1]), route: r[2], hush: true, speed: 5.5, hp: 1 }); });
+      guns = FLEET.map(function (r, i) { var w = i < 2 ? [[-806, i ? 622 : 566], [-900, i ? 640 : 600]] : round(r[0], r[1], r[2]), g = SR.Foes.boat(r[0], r[1], { yaw: Math.atan2(w[0][0] - r[0], w[0][1] - r[1]), route: w, hush: true, speed: i < 2 ? 5.5 : 13, hp: 1, lit: 28 }); g.crew = i < 3 ? 1 : 0; return g; });
     }
+    // round and round it, like dogs: the next twelve marks of the ring somebody is on (and never up the beach)
+    function round(x, z, way) { var a = Math.atan2(z - 600, x + 836), r = M.clamp(Math.hypot(x + 836, z - 600), 84, 150), l = []; for (var i = 1; i < 13; i++) { var b = a + way * i * .52, q = M.lerp(r, 104, Math.min(1, i / 5)); l.push([-836 + Math.cos(b) * q, Math.min(690, 600 + Math.sin(b) * q)]); } return l; }
     function* boats() {
       place(); var b = boat.p; shot(function () { return boat.at(2.1, 3.3, 7.8, P0); }, function () { return P1.set(b.x + 30, 1.8, b.z - 5); }, 42); shell = .12; yield 1.9; shot(rel(1.3, 1.25, -2.5), rel(-.1, 1.62, 0), 30); yield .35; say('c2_43'); yield 1.35;
     }
     // their shells, walking up to the lifeboat
     function shells(dt) {
-      shell -= dt; if (shell > 0) return; var l = guns.filter(function (g) { return g.alive; }); if (!l.length) return; shell = M.rnd(.35, .8) * 2 / l.length; var g = l[Math.floor(Math.random() * l.length)], a = Math.random() * 6.28, r = M.rnd(5.5, 13); P0.set(g.c.x + Math.sin(g.yaw) * 5.2, g.c.y - .1, g.c.z + Math.cos(g.yaw) * 5.2); P1.set(boat.p.x + Math.cos(a) * r, 0, boat.p.z + Math.sin(a) * r); F.tracer(P0, P1, .12, [6, 3.6, 1.4]); F.glow(P0.x, P0.y, P0.z, 3, [7, 4, 1.4], .08); F.splash(P1.x, 0, P1.z, 2.6); at('boatGun', P0); at('splashM', P1); boat.heel = M.rnd(-.12, .12); SR.after(.25, function () { if (boat) boat.heel = 0; });
+      shell -= dt; if (shell > 0) return; var l = guns.filter(function (g) { return g.alive; }); if (!l.length) return; shell = M.rnd(.35, .8) * Math.max(.6, 2 / l.length); var g = l[Math.floor(Math.random() * l.length)], a = Math.random() * 6.28, r = M.rnd(5.5, 13); P0.set(g.c.x + Math.sin(g.yaw) * 5.2, g.c.y - .1, g.c.z + Math.cos(g.yaw) * 5.2); P1.set(boat.p.x + Math.cos(a) * r, 0, boat.p.z + Math.sin(a) * r); F.tracer(P0, P1, .12, [6, 3.6, 1.4]); F.glow(P0.x, P0.y, P0.z, 3, [7, 4, 1.4], .08); F.splash(P1.x, 0, P1.z, 2.6); at('boatGun', P0); at('splashM', P1); boat.heel = M.rnd(-.12, .12); SR.after(.25, function () { if (boat) boat.heel = 0; });
     }
 
     // ================================================================ it has to go somewhere
     function ready() {
       place(); men.forEach(function (m) { if (!m.gone) { m.dispose(); m.gone = true; } }); men = []; lid.forEach(function (b) { b.removeFromParent(); }); lid = []; rattle = 0; load = 1; zapT = 0; P.actor.root.visible = true; P.pose = null; fl = { m: 'fall', t: 0, v: -1, x: -878, y: TOP, z: 716, x0: -878, z0: 716, y0: TOP, jet: 0 }; P.pos.set(fl.x, fl.y, fl.z); P.pp.copy(P.pos); P.face = null; shell = Math.max(shell, .3); SR.fade(0, .2); SR.Hud.show(true); Cam.sideK = -2.4; Cam.distK = 1.3; Cam.snap(2.21, -.62); lan.open = true;
+      // (it is this script that moves the rig, not its own step: without this the gunners would aim at somebody who hangs still)
+      var own = P.step; P.step = function (dt) { own.call(P, dt); if (fl && fl.m === 'fall') P.v.set(0, fl.v, 0); };
+      // they shoot back. It does not break the rig, but every shell that finds it knocks some of the storm out of it, and the rig down
+      guns.forEach(function (g) { g.o.hush = false; g.o.sure = 1.6; g.fireT = M.rnd(.3, 1.6); if (g.o.speed < 13) { g.o.speed = 13; g.route = round(g.pos.x, g.pos.z, FLEET[guns.indexOf(g)][2]); g.ri = 0; } }); P.hurt = function (d, h) { if (!fl || fl.m !== 'fall' || G.cine || hitT > 0) return; hitT = 1.1; fl.v -= 5; lan.k = Math.max(0, lan.k - .03); Cam.shake(.5); R.hurt = Math.min(1, R.hurt + .3); P.actor.flinch(h && h.dir ? h.dir.x : 0, h && h.dir ? h.dir.z : 1, 1.4); snd('hurt', { vol: .7 }); SR.haptic('hurt', .5); F.sparks(P.cpos.x, P.cpos.y, P.cpos.z, 0, 1, 0, 10, { speed: 9 }); SR.emit('hurt', d, h); };
       if (SR.Audio) SR.Audio.music('fly', .4);
     }
     function left() { return guns.filter(function (g) { return g.alive; }).length; }
     function* letGo() {
-      SR.Hud.goal('Let it go'); SR.Hud.tip('Hold {fire}. Sweep it across the gunboats', 9, function () { return !left(); }); var t = 0; guns.forEach(function (g, i) { SR.Hud.mark('g' + i, function () { return SR.Hud.seen(g, 'c'); }, { kind: 'foe', up: 3 }); });
-      yield function (dt) { guns.forEach(function (g, i) { if (!g.alive) SR.Hud.unmark('g' + i); }); if (!left()) t += dt; return fl.y < 30 || t > .75; };
-      SR.Hud.goal(null); SR.Hud.tip(null); [0, 1].forEach(function (i) { SR.Hud.unmark('g' + i); }); lan.open = false;
+      SR.Hud.tip('Hold {fire}. Sweep it across the gunboats', 9, function () { return !left(); }); var t = 0, dry = 0, n = -1; guns.forEach(function (g, i) { SR.Hud.mark('g' + i, function () { return SR.Hud.seen(g, 'c'); }, { kind: 'foe', up: 3 }); });
+      yield function (dt) { hitT -= dt; if (left() !== n) { n = left(); SR.Hud.goal('Let it go', { n: guns.length - n, of: guns.length }); } guns.forEach(function (g, i) { if (!g.alive) SR.Hud.unmark('g' + i); }); if (!n) t += dt; if (lan.k <= 0) dry += dt; return fl.y < 30 || t > .75 || dry > .8; };
+      downed = guns.length - left(); SR.Hud.goal(null); SR.Hud.tip(null); guns.forEach(function (g, i) { SR.Hud.unmark('g' + i); g.o.hush = true; }); lan.open = false;
     }
     function lance(dt) {
       var on = lan.open && lan.k > 0 && (SR.In.down('fire') || SR.In.down('aim') || SR.In.down('beam')) && !G.cine, a = P.suit.fist.r; if (on && !lan.on) { lan.used = true; lan.d.copy(Cam.fwd); snd('lightningNear'); snd('beamFire', { rate: 1.2 }); Cam.punch(9); Cam.kick(.05); SR.hitstop(.04); SR.haptic('boom'); if (SR.settings.flashes) R.flash.set(.02, .026, .04); lan.hum = SR.Audio && SR.Audio.loop('beamLoop'); if (lan.hum) lan.hum.set(.9, 1.35); }
       if (!on && lan.on) { snd('beamEnd'); if (lan.hum) lan.hum.stop(); lan.hum = null; } lan.on = on; if (!on) return;
-      lan.k = Math.max(0, lan.k - dt / 3.6); load = lan.k; var A = C.aim, q = A.lock || A.foe; P1.subVectors(q ? q.c : A.p, a).normalize(); if (P1.dot(Cam.fwd) < .4) P1.copy(Cam.fwd); lan.d.lerp(P1, 1 - Math.exp(-15 * dt)).normalize();
-      var ex = C.pierce(P0.copy(a), lan.d, 700, 6.5, function (f) { f._z = (f._z || 0) + dt; if (Math.random() < .5) F.arcs(f.c.x + M.rnd(-2, 2), f.c.y, f.c.z + M.rnd(-4, 4), 1.6, 3); if (f._z > .3) f.hurt(1e5, { kind: 'arc', from: a.clone(), dir: lan.d.clone(), at: f.c.clone(), force: 9 }); }); lan.e.copy(a).addScaledVector(lan.d, ex.t); var e = lan.e; Cam.shake(dt * 2.2); SR.haptic('beam'); fl.v = M.damp(fl.v, 2.2, 2.2, dt);
+      lan.k = Math.max(0, lan.k - dt / CHARGE); load = .2 + .8 * lan.k; var A = C.aim, q = A.lock || A.foe; P1.subVectors(q ? q.c : A.p, a).normalize(); if (P1.dot(Cam.fwd) < .4) P1.copy(Cam.fwd); lan.d.lerp(P1, 1 - Math.exp(-15 * dt)).normalize();
+      var ex = C.pierce(P0.copy(a), lan.d, 700, 6.5, function (f) { f._z = (f._z || 0) + dt; f.shots = 0; f.fireT = Math.max(f.fireT, .9); if (Math.random() < .5) F.arcs(f.c.x + M.rnd(-2, 2), f.c.y, f.c.z + M.rnd(-4, 4), 1.6 + f._z, 3); if (f._z > ZAP && f.alive) { last = f; f.hurt(1e5, { kind: 'arc', from: a.clone(), dir: lan.d.clone(), at: f.c.clone(), force: 9 }); jump(f); } }); lan.e.copy(a).addScaledVector(lan.d, ex.t); var e = lan.e; Cam.shake(dt * 2.2); SR.haptic('beam'); fl.v = M.damp(fl.v, -1.5, 2.2, dt);
       lan.fx -= dt; if (lan.fx <= 0) { lan.fx = .05; F.steam(e.x, e.y, e.z, P2.set(0, 11, 0), 5, 4.2); if (ex.wet) F.splash(e.x, 0, e.z, 2.8); else F.sparks(e.x, e.y, e.z, 0, 1, 0, 12, { speed: 16, size: 1.6 }); F.light(e, 130, .12, [.62, .82, 1], 60); F.glow(e.x, e.y + .6, e.z, 11, [1.6, 2.4, 4.4], .07); for (var i = 0; i < 2; i++) { var an = Math.random() * 6.28, r = M.rnd(9, 24); F.bolt(P2.copy(e).setY(e.y + .5), P3.set(e.x + Math.cos(an) * r, e.y + .4, e.z + Math.sin(an) * r), { w: .35, life: .14, fork: 3, k: 1.1, jag: .22 }); } }
+    }
+
+    // and it does not stop at one: from a boat that goes up it jumps over the water to the next
+    function jump(f) {
+      var q = null, bd = 150; guns.forEach(function (g) { var d = g.alive ? g.c.distanceTo(f.c) : 1e9; if (d < bd) { bd = d; q = g; } }); if (!q) return; q._z = Math.min(ZAP * .9, (q._z || 0) + ZAP * .4); F.bolt(P2.copy(f.c), P3.copy(q.c), { w: 1.2, life: .45, fork: 6, k: 1.9, jag: .13, flick: .05 }); F.arcs(q.c.x, q.c.y, q.c.z, 3, 6); F.light(q.c, 70, .3, [.62, .82, 1], 60); at('zapFoe', q.c, { k: 3 });
     }
 
     // ================================================================ a long way down
@@ -100,7 +116,7 @@
     function* down() {
       Cam.sideK = null; Cam.distK = 1; var won = !left();
       yield* scene(function* () {
-        if (won) { fl.v = 0; var b = boat.p; shot(function () { return boat.at(2.1, 3.3, 7.8, P0); }, function () { return P1.set((guns[0].c.x + guns[1].c.x) / 2, 2.4, (guns[0].c.z + guns[1].c.z) / 2); }, 42); crew.forEach(function (m) { m.watch = function () { return guns[0].c; }; }); yield 1.5; }
+        if (won) { fl.v = 0; var q = last || guns[0]; shot(function () { return boat.at(2.1, 3.3, 7.8, P0); }, function () { return P1.set(q.c.x, 2.4, q.c.z); }, 42); crew.forEach(function (m) { m.watch = function () { return q.c; }; }); yield 1.5; }
         P.face = 2.4; if (!fl) fl = { m: 'fall' }; fl.m = 'fall'; fl.x0 = fl.x = FALL.x - 5; fl.z0 = fl.z = FALL.z + 14; fl.y0 = fl.y = 74; fl.v = -17; P.pos.set(fl.x, fl.y, fl.z); P.pp.copy(P.pos); if (SR.Audio) SR.Audio.music(null, 1.2); shot(rel(1.0, 6.2, 1.8), rel(-.2, -2, -.6), 58); yield function () { return fl.y < 36; };
         shot(vec(FALL.x + 19, 2.3, FALL.z - 12), function () { return P1.set(FALL.x, Math.max(2.2, P.actor.root.position.y * .82), FALL.z); }, 50); yield function () { return sunk; }; yield 2.0;
       }); splash(); P.actor.root.visible = false; SR.hush();
@@ -145,11 +161,14 @@
       var h = P.actor.handAt.r; if (lan.open || h.w > .01) { h.w = M.damp(h.w, lan.open ? lan.on ? 1 : .55 : 0, 10, dt || .001); P.actor.bones.upperarm_r.getWorldPosition(P0); P1.subVectors(C.aim.p, P0).normalize(); if (P1.dot(Cam.fwd) < .3) P1.copy(Cam.fwd); h.p.copy(P0).addScaledVector(P1, .56); h.pole.set(-.9, -.5, -.2); if (lan.open) P.face = Cam.yaw; }
       if (boat) { boat.draw(al); boat.g.localToWorld(boat.lamp.pos.set(0, 3.55, .9)); boat.lamp.dir.subVectors(boat.look, boat.lamp.pos).normalize(); if (key) boat.at(.1, 3.7, 5.7, key.pos); spotW.p[0] = boat.look.x; spotW.p[2] = boat.look.z; spotW.k = 9; }
       if (dt <= 0) return; lid.forEach(function (b, i) { b.position.copy(b.p0); if (rattle) { b.position.y += Math.abs(Math.sin(G.time * (31 + i * 3))) * .09 * rattle; b.rotation.z = Math.sin(G.time * (27 + i * 5)) * .03 * rattle; if (Math.random() < dt * 9 * rattle) F.steam(b.position.x + .3, SH.y + .1, SH.z + M.rnd(-2.8, 1.2), P1.set(0, 3.5 * rattle, 0), 1, .9); } });
-      if (load > 0) { var c = P.cpos, g = P.suit.mat.userData.u.uGlow.value[0], u = P.suit.mat.userData.u; g.x = M.lerp(1, .7, load); g.y = M.lerp(.7, 1.1, load); g.z = M.lerp(.35, 2.2, load); g.w = 3 + 5 * load + Math.random() * 2; u.uFlash.value = Math.max(u.uFlash.value, .10 * load * Math.random()); if (Math.random() < dt * 46 * load) F.arcs(c.x + M.rnd(-.5, .5), c.y + M.rnd(-.8, .9), c.z + M.rnd(-.5, .5), .55, 2); if (Math.random() < dt * 9 * load) { P0.set(c.x + M.rnd(-.4, .4), c.y + M.rnd(-.4, .9), c.z + M.rnd(-.4, .4)); F.bolt(P0, P1.copy(P0).add(P2.set(M.rnd(-2.6, 2.6), M.rnd(-1.8, 2.2), M.rnd(-2.6, 2.6))), { w: .07, life: .12, fork: 2, k: 1.2 }); } F.light(c, 7 * load, .06, [.6, .8, 1], 12); }
+      if (load > 0) { var c = P.cpos, g = P.suit.mat.userData.u.uGlow.value[0], u = P.suit.mat.userData.u; g.x = M.lerp(1, .7, load); g.y = M.lerp(.7, 1.1, load); g.z = M.lerp(.35, 2.2, load); g.w = 3 + 5 * load + Math.random() * 2; u.uFlash.value = Math.max(u.uFlash.value, .035 * load * Math.random()); if (Math.random() < dt * 16 * load) F.arcs(c.x + M.rnd(-.5, .5), c.y + M.rnd(-.8, .9), c.z + M.rnd(-.5, .5), .34, 1);
+        if (Math.random() < dt * 40 * load) { var bn = P.actor.bones, on = CRAWL[Math.floor(Math.random() * CRAWL.length)]; if (bn[on[0]] && bn[on[1]]) { bn[on[0]].getWorldPosition(P0); bn[on[1]].getWorldPosition(P1); P2.subVectors(R.camera.position, c).normalize().multiplyScalar(.34); P0.add(P2); P1.add(P2); F.bolt(P0, P1, { w: .045, life: .10, fork: 2, k: 1.1, jag: .26 }); } }   // it crawls over the rig from one place to the next
+        if (Math.random() < dt * 5 * load) { P0.set(c.x + M.rnd(-.4, .4), c.y + M.rnd(-.4, .9), c.z + M.rnd(-.4, .4)); F.bolt(P0, P1.copy(P0).add(P2.set(M.rnd(-2.6, 2.6), M.rnd(-1.8, 2.2), M.rnd(-2.6, 2.6))), { w: .06, life: .12, fork: 3, k: 1.1 }); } F.light(c, 4 * load, .06, [.6, .8, 1], 12); }
     }
     L.offR = SR.on('ribbons', function () {
       if (!lan.on) return; var a = P.suit.fist.r, e = lan.e, n = 14, i; for (i = 0; i < n; i++) { var u = i / (n - 1); u *= u; lan.cv[i * 3] = a.x + (e.x - a.x) * u; lan.cv[i * 3 + 1] = a.y + (e.y - a.y) * u; lan.cv[i * 3 + 2] = a.z + (e.z - a.z) * u; } var w = .34 + .10 * Math.sin(G.time * 83); F.strip(lan.cv, n, function (j) { return w * 3.0 * (.03 + .97 * M.smooth(j / 11)); }, [.16, .36, 1.1], .6, 0); F.strip(lan.cv, n, function (j) { return w * (.07 + .93 * M.smooth(j / 11)); }, [2.2, 3.1, 5.2], 1, 1); F.glow(a.x, a.y, a.z, .5, [1.6, 2.3, 4], .035, 1);
-      for (i = 0; i < 2; i++) F.bolt(a, P2.copy(e).add(P3.set(M.rnd(-5, 5), 0, M.rnd(-5, 5))), { w: .42, life: .06, fork: 4, k: 1.2, jag: .07, flick: .03 });
+      // the stroke itself, and what jumps about round it
+      if (G.time >= lan.nt || G.time < lan.nt - 1) { lan.nt = G.time + .032; F.bolt(P2.copy(e), a, { w: .40, life: .055, fork: 7, k: 1.35, jag: .035, near: 30, bend: .05, back: 1 }); for (i = 0; i < 3; i++) F.bolt(P2.copy(e).add(P3.set(M.rnd(-9, 9), 0, M.rnd(-9, 9))), a, { w: .15, life: .055, fork: 2, k: 1.1, jag: .075, near: 24, bend: .13, back: 1 }); }
     });
     function end() { L.offR(); SR.Hud.extra = null; if (lan.hum) lan.hum.stop(); if (hook && hook.reel) hook.reel.stop(); if (spotW) { var i = SR.Water.lamps.indexOf(spotW); if (i >= 0) SR.Water.lamps.splice(i, 1); } if (boat) { boat.end(); F.drop(boat.lamp); F.drop(boat.h); } }
     L.scenes = { out: out, strike: strike, boats: boats, found: found }; L.peek = function () { return { fl: fl, lan: lan, guns: guns, boat: boat, crew: crew, sunk: sunk, load: load }; }; return L;

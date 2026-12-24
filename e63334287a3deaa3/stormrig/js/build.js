@@ -2,10 +2,10 @@
  * Building by hand (SR.Build): short jobs at a bench, each one felt through the mouse, the stick or a finger. And the statue: a
  * rig standing on its own, put together plate by plate as the parts come in.
  *
- *   g = SR.Build.play('hammer' | 'weld' | 'bolts' | 'boil' | 'press' | 'wind' | 'lens', { at: Vector3, yaw, ... }) -> g.done when finished
+ *   g = SR.Build.play('hammer' | 'weld' | 'bolts' | 'boil' | 'press' | 'wind' | 'turn' | 'lens', { at: Vector3, yaw, ... }) -> g.done when finished
  *   st = SR.Build.statue('kettle', x, y, z, yaw) · st.show(['chest', ...], now) · st.hide(names) · st.group
  * hammer: strike when the ring closes on the mark · weld: hold and follow the chalk line · bolts, press: hold, let go in the gold ·
- * boil: keep the needle in the gold · wind: go round and round · lens: bring the two rings together and hold them there (make: fn -> the glass to seat)
+ * boil: keep the needle in the gold · wind: go round and round · turn: a handle on a wall, and something great behind it that starts to move (each: fn(how far, how fast), knob: where the hand is) · lens: bring the two rings together and hold them there (make: fn -> the glass to seat)
  */
 (function () {
   'use strict';
@@ -170,6 +170,23 @@
     },
     pose: function (g, dt) { this.hands(g, dt); g.spin.rotation.x = 0; g.core.rotation.x = g.a; g.cop.emissiveIntensity = .9 * g.fill * g.fill * (g.win ? 1.6 : .4 + .6 * g.sp); if (g.fill > .3 && Math.random() < dt * 9 * g.fill * g.sp) { g.p(M.rnd(-.15, .15), .24 + M.rnd(-.1, .1), M.rnd(-.1, .1), v0); F.arcs(v0.x, v0.y, v0.z, .25, 1); } }, after: function (g, dt) { g.sp = M.damp(g.sp, 1.4, 3, dt); g.a += dt * g.sp * 26; this.pose(g, dt); if (Math.random() < dt * 22) { g.p(M.rnd(-.2, .2), .24 + M.rnd(-.15, .15), M.rnd(-.15, .15), v0); F.arcs(v0.x, v0.y, v0.z, .5, 1); } },
     hud: function (g, c, W, H, U) { SR.Hud.proj(g.p(0, .24, 0, v0), v1); var R = 128 * U, x = v1.x, y = v1.y; ring(c, x, y, R, 4 * U, 'rgba(246,237,220,.3)'); ring(c, x, y, R, 8 * U, GOLD, -Math.PI / 2, -Math.PI / 2 + TAU * g.fill); var a = g.t * 3.2; c.fillStyle = ICE; c.beginPath(); c.arc(x + Math.cos(a) * R, y + Math.sin(a) * R, 9 * U, 0, TAU); c.fill(); for (var i = 1; i < 7; i++) { c.globalAlpha = .5 - i * .07; c.beginPath(); c.arc(x + Math.cos(a - i * .13) * R, y + Math.sin(a - i * .13) * R, (8 - i) * U, 0, TAU); c.fill(); } c.globalAlpha = 1; key(c, In.dev === 'touch' ? 'look' : In.dev === 'pad' ? 'move' : 'look', 'Round and round, as fast as you like', W / 2, low(.92, H, W), U); }
+  };
+
+  // ---- turn: a keeper's handle. It follows the hand that turns it, one round for one round, and what it drives (o.each) gathers way with it
+  games.turn = { tail: 1.0,
+    start: function (g) {
+      g.a = -.6; g.sp = 0; g.fill = 0; g.knob = new V3(); var iron = lit(new T.MeshStandardMaterial({ color: SR.col(0x262a2e), roughness: .5, metalness: .7 })), brass = lit(new T.MeshStandardMaterial({ color: SR.col(0xb98a3c), roughness: .3, metalness: 1 })), wood = lit(new T.MeshStandardMaterial({ color: SR.col(0x5a3a22), roughness: .6, metalness: 0 }));
+      function put(to, geo, mat, x, y, z, rx, rz) { var m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx || 0, 0, rz || 0); m.castShadow = true; to.add(m); g.junk.push(geo); return m; } var Q = Math.PI / 2, i;
+      put(g.grp, new T.CylinderGeometry(.20, .22, .10, 28), iron, 0, 0, -.02, Q); put(g.grp, new T.TorusGeometry(.20, .016, 8, 32), brass, 0, 0, -.07); g.gear = new T.Group(); g.gear.position.z = -.10; g.grp.add(g.gear); put(g.gear, new T.CylinderGeometry(.145, .145, .03, 28), brass, 0, 0, 0, Q); for (i = 0; i < 18; i++) { var t = i / 18 * TAU; put(g.gear, new T.BoxGeometry(.024, .034, .028), brass, Math.sin(t) * .155, Math.cos(t) * .155, 0, 0, -t); }
+      g.arm = new T.Group(); g.arm.position.z = -.16; g.grp.add(g.arm); put(g.arm, new T.CylinderGeometry(.034, .034, .14, 14), iron, 0, 0, .03, Q); put(g.arm, new T.BoxGeometry(.05, .30, .024), iron, 0, .135, 0); put(g.arm, new T.CylinderGeometry(.021, .026, .15, 14), wood, 0, .26, -.09, Q); put(g.arm, new T.SphereGeometry(.024, 12, 8), brass, 0, .26, -.17);
+      g.junk.push(iron, brass, wood); g.camP = g.o.eye || g.p(.9, .5, -2.2); g.camA = g.o.see || g.p(0, .6, 1); g.fov = 46; this.pose(g, 0); },
+    // any circling turns it, whichever way round; the button held turns it too, slowly
+    step: function (g, dt, on) {
+      var x = -In.look.x * 60, y = -In.look.y * 60, l = Math.hypot(x, y), w = 0; if (In.move.x || In.move.y) { x = In.move.x; y = In.move.y; l = Math.hypot(x, y) * 1.2; } if (l > .06) { var a = Math.atan2(y, x), d = M.wrap(a - (g.pa == null ? a : g.pa)); g.pa = a; w = Math.min(1, Math.abs(d) / Math.max(dt, .001) / 9); } if (on) w = Math.max(w, .5);
+      // it starts heavy, and gets lighter the faster the great weight behind it goes round
+      g.sp = M.damp(g.sp, w, w > g.sp ? 1.1 + 3 * g.fill : 1.2, dt); g.fill = M.sat(g.fill + dt * g.sp / (g.o.sec || 5.5)); var a0 = g.a; g.a += dt * g.sp * 10.5; if (Math.floor(g.a / .52) !== Math.floor(a0 / .52)) { snd('ratchet', { vol: .30 + .2 * g.sp, rate: .62 + g.sp * .45 }); if (Math.floor(g.a / 1.56) !== Math.floor(a0 / 1.56)) SR.haptic('tick', .6); } this.pose(g, dt); if (g.fill >= 1) { win(g); snd('hatch', { vol: .6, rate: .8 }); SR.haptic('boom'); } },
+    pose: function (g, dt) { g.arm.rotation.z = -g.a; g.gear.rotation.z = -g.a; g.p(Math.sin(g.a) * -.26, Math.cos(g.a) * .26, -.25, g.knob); g.knob.copy(g.arm.localToWorld(v0.set(0, .26, -.09))); if (g.o.each) g.o.each(g.fill, g.sp, dt, g); }, after: function (g, dt) { g.sp = M.damp(g.sp, .25, 2, dt); g.a += dt * g.sp * 10.5; this.pose(g, dt); },
+    hud: function (g, c, W, H, U) { SR.Hud.proj(g.p(0, 0, -.16, v0), v1); var R = 92 * U, x = v1.x, y = v1.y, a = g.t * 3.2; if (g.win) return; ring(c, x, y, R, 4 * U, 'rgba(246,237,220,.3)'); ring(c, x, y, R, 8 * U, GOLD, -Math.PI / 2, -Math.PI / 2 + TAU * g.fill); c.fillStyle = ICE; c.beginPath(); c.arc(x + Math.cos(a) * R, y + Math.sin(a) * R, 9 * U, 0, TAU); c.fill(); for (var i = 1; i < 7; i++) { c.globalAlpha = .5 - i * .07; c.beginPath(); c.arc(x + Math.cos(a - i * .13) * R, y + Math.sin(a - i * .13) * R, (8 - i) * U, 0, TAU); c.fill(); } c.globalAlpha = 1; key(c, In.dev === 'touch' ? 'look' : In.dev === 'pad' ? 'move' : 'look', 'Round and round, as fast as you like', W / 2, low(.92, H, W), U); }
   };
 
   // ---- lens: two rings of light; bring them together

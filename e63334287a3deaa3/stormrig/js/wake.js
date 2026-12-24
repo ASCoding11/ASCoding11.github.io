@@ -13,7 +13,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, M = SR.M, R = SR.R, F = SR.FX, H = SR.Water, MAX = 900, S = 24, FALL = 1.05, list = [], D, buf, sheetG, sheet, flatG, flat, scn, cam, rt, clear = new T.Color(), size, dirty = true;
+  var T = THREE, M = SR.M, R = SR.R, F = SR.FX, H = SR.Water, MAX = 900, S = 24, FALL = 1.05, list = [], D, buf, sheetG, sheet, flatG, flat, scn, cam, rt, clear = new T.Color(), size, dirty = true, up = false;
   // i0, i1: two places it passed, and when · i2, i3: which way it went there, how strong, how far along · i4: half, high, wide, life · i5: trail at first and at last, how white, a number of its own
   var DECL = 'attribute vec4 i0; attribute vec4 i1; attribute vec4 i2; attribute vec4 i3; attribute vec4 i4; attribute vec4 i5; uniform float uT;\n';
 
@@ -76,7 +76,8 @@
     for (pas = 0; pas < 2; pas++) { for (i = 0; i < list.length; i++) { w = list[i]; q = w.q; for (j = q.length; j > 0 && n < MAX; j--) { var a = q[j - 1], b = j === q.length ? w.head : q[j]; if (!b || b.cut || b.t < a.t || b.d - a.d < .02) continue; var young = w.high > 0 && t - b.t < FALL; if (young !== !pas) continue; if (young) { a.y = H.height(a.x, a.z); if (j === q.length) b.y = H.height(b.x, b.z); } put(n++, a, b, w); } } if (!pas) y = n; }
     if (sheet.parent !== R.scene) R.scene.add(sheet); sheet.visible = y > 0 && !H.hide; sheet.material.uniforms.uTall.value = R.camera.aspect < 1 ? 1 : 0;   // (an upright picture is half filled with what lies right under the eye)
     sheetG.instanceCount = y; flatG.instanceCount = n; H.wake.at.value.w = n ? 1 : 0; if (n) { buf.clearUpdateRanges(); buf.addUpdateRange(0, n * S); buf.needsUpdate = true; }
-    if (!n) return; var c = R.camera, f = c.matrixWorld.elements, L = Math.hypot(f[8], f[10]) || 1, m = size > 256 ? 280 : 220, px = m / size; H.wake.at.value.set(Math.round((c.position.x - f[8] / L * m * .36) / px) * px, Math.round((c.position.z - f[10] / L * m * .36) / px) * px, m, 1); pass();
+    if (!n) return; var c = R.camera, f = c.matrixWorld.elements, L = Math.hypot(f[8], f[10]) || 1; up = c.position.y > (up ? 62 : 74); var m = (size > 256 ? 280 : 220) * (up ? 2 : 1), px = m / size;   // (from high up one sees farther, and less closely)
+    H.wake.at.value.set(Math.round((c.position.x - f[8] / L * m * .36) / px) * px, Math.round((c.position.z - f[10] / L * m * .36) / px) * px, m, 1); pass();
   });
   SR.on('levelClear', function () { list.length = 0; H.wake.at.value.w = 0; if (sheet) { sheet.visible = false; sheetG.instanceCount = flatG.instanceCount = 0; sheet.removeFromParent(); } });
 })();

@@ -93,7 +93,10 @@
         ' else { vec2 n2 = tx.gb * 2.0 - 1.0; n2 = vec2(vR.x * n2.x - vR.y * n2.y, vR.y * n2.x + vR.x * n2.y); float nz = sqrt(max(0.0, 1.0 - dot(n2, n2))); float li = clamp(dot(vec3(n2, nz), uSunV) * 0.6 + 0.4, 0.0, 1.0); vec3 lit = uAmb + uSun * li + vL * (0.5 + 0.5 * nz);',
         '  if (vK.x < 1.5) { rgb = vC.rgb * lit; a = d; }',
         // fire: orange where it is thick, red where it thins, dark crust between; white only in its first moment; then only its smoke
-        '  else if (vK.x < 2.5) { float h = clamp(body * 1.18 - vK.y * vK.z * 0.92 + n2.y * 0.10, 0.0, 1.0); vec3 fire = (vec3(1.5, 0.22, 0.02) * smoothstep(0.03, 0.40, h) + vec3(2.7, 0.98, 0.10) * smoothstep(0.32, 0.86, h) + vec3(3.4, 2.7, 1.5) * smoothstep(0.55, 0.95, h) * smoothstep(0.15, 0.0, vK.y)) * uFire; float sm = 1.0 - smoothstep(0.03, 0.45, h); rgb = fire * (1.0 - f) + vC.rgb * lit * sm; a = mix(0.6, 1.0, sm); rgb *= d; rgb = mix(rgb, hazeC(vD) * a * d, f * sm); gl_FragColor = vec4(rgb, a * d);', OUT, ' return; }',
+        '  else if (vK.x < 2.5) { float h = clamp(body * 1.18 - vK.y * vK.z * 0.92 + n2.y * 0.10, 0.0, 1.0); vec3 fire = (vec3(1.5, 0.22, 0.02) * smoothstep(0.03, 0.40, h) + vec3(2.7, 0.98, 0.10) * smoothstep(0.32, 0.86, h) + vec3(3.4, 2.7, 1.5) * smoothstep(0.55, 0.95, h) * smoothstep(0.15, 0.0, vK.y)) * uFire; float sm = 1.0 - smoothstep(0.03, 0.45, h); a = mix(0.6, 1.0, sm);',
+        // (on the smallest setting there is no glow round it: it has to cover what is behind it, or by day it is a pink mist)
+        '#if defined( TONE_MAPPING )', ' fire *= vec3(1.3, 0.80, 0.35); a = mix(0.92, 1.0, sm);', '#endif',
+        ' rgb = fire * (1.0 - f) + vC.rgb * lit * sm; rgb *= d; rgb = mix(rgb, hazeC(vD) * a * d, f * sm); gl_FragColor = vec4(rgb, a * d);', OUT, ' return; }',
         '  else { rgb = vC.rgb * vN.x * (uAmb + uSun * li * 1.4 + vL * (0.16 + 0.30 * nz)); a = smoothstep(0.3, 0.6, tx.r) * step(0.01, vC.a); } rgb = mix(rgb, hazeC(vD), f) * a; }',
         ' gl_FragColor = vec4(rgb, a);', OUT, '}'].join('\n') }));
     PM = new T.Mesh(g, m); PM.frustumCulled = false; PM.renderOrder = 20; R.scene.add(PM); F.kit.sun = m.uniforms.uSun; F.kit.amb = m.uniforms.uAmb;
@@ -118,7 +121,7 @@
     var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() } }),
       vertexShader: ['attribute vec3 aDir; attribute vec4 aCol; attribute vec4 aSd; varying vec4 vC; varying vec4 vS; varying vec3 vD;', 'void main(){ vec4 mv = viewMatrix * vec4(position, 1.0); vec3 d = mat3(viewMatrix) * aDir; vec3 sd = cross(d, mv.xyz); float l = length(sd); sd = l > 1e-5 ? sd / l : vec3(1.0, 0.0, 0.0);',
         // (one end of a strip may be behind the eye, and it may be nothing wide there: 0 / 0 is no number, and one such pixel makes a black hole in the glow)
-        ' float w = max(max(aSd.w > 2.5 ? min(aSd.y, 0.012 - mv.z * 0.013) : aSd.y, -mv.z * 0.0018), 1e-4); mv.xyz += sd * aSd.x * w; vC = aCol; vS = aSd; vC.a *= min(4.0, aSd.y / w) * smoothstep(aSd.y * 1.2, aSd.y * 4.0 + 0.25, -mv.z); vD = position - cameraPosition; gl_Position = projectionMatrix * mv; }'].join('\n'),
+        ' float arc = step(2.5, aSd.w), w = max(max(arc > 0.5 ? min(aSd.y * 2.4, 0.020 - mv.z * 0.024) : aSd.y, -mv.z * 0.0018), 1e-4); mv.xyz += sd * aSd.x * w; vC = aCol; vS = aSd; if (arc > 0.5) vS.y = w / max(-mv.z, 0.05) * 720.0; vC.a *= min(mix(4.0, 1.4, arc), aSd.y * (1.0 + 1.4 * arc) / w) * smoothstep(aSd.y * 1.2, aSd.y * 4.0 + 0.25, -mv.z); vD = position - cameraPosition; gl_Position = projectionMatrix * mv; }'].join('\n'),
       fragmentShader: ['uniform float uT; uniform sampler2D tNoise; uniform vec3 uSun; uniform vec3 uAmb; varying vec4 vC; varying vec4 vS; varying vec3 vD;', HAZE,
         'void main(){ float u = min(1.0, abs(vS.x)), f = hazeF(vD), a = 0.0, al = max(0.0, vC.a); vec3 c;',      // (at the rim of a very thin one the middle of the pixel lies outside it)
         ' if (vS.w < 0.5) { float g = 1.0 - u; g *= g; c = vC.rgb * g * al * (1.0 - f); }',
@@ -130,7 +133,11 @@
         '  vec3 b = mix(mix(vC.rgb * vec3(0.12, 0.05, 0.022), vC.rgb * vec3(0.34, 0.22, 0.10), smoothstep(0.18, 0.52, h)), vC.rgb * 0.3 + 1.9, smoothstep(0.50, 0.86, h)) + (vC.rgb * vec3(0.5, 0.4, 0.25) + 0.7) * st;',
         '  c = mix(c, b * body + vC.rgb * g * 0.12 * (1.0 - body), k); a = 0.94 * body * k * min(1.0, al); } c *= al * (1.0 - f * 0.7); }',
         ' else if (vS.w < 2.5) { float ag = (vS.w - 2.0) * 2.22, n = texture2D(tNoise, vec2(vS.z * 0.09, vS.x * 0.18 + vS.z * 0.013)).r, m = texture2D(tNoise, vec2(vS.z * 0.034 + uT * 0.02, vS.x * 0.10 - vS.z * 0.021)).g; a = smoothstep(0.0, 0.75 - 0.2 * ag, (1.0 - u) - (1.0 - n) * (0.45 + 0.5 * ag) - max(0.0, 0.62 - m) * 2.4 * ag) * al; c = mix(vC.rgb * (uAmb + uSun * (0.55 + 0.3 * vS.x)) * (0.72 + 0.56 * n), hazeC(vD), f) * a; }',
-        ' else { float core = smoothstep(0.24, 0.05, u), g = 1.0 - u; g = g * g * g; c = (vC.rgb * g * 0.5 + (vC.rgb * 0.5 + 2.4) * core) * al * (1.0 - f * 0.6); }',
+        // lightning is no tube: one hot thread that never runs straight, two thinner ones that leave it and come back, and the air between them only glows. (vS.y: half its width in the picture, in dots)
+        ' else { float br = smoothstep(3.0, 10.0, vS.y), ed = max(0.055, 1.05 / max(vS.y, 1.0)); vec4 na = texture2D(tNoise, vec2(vS.z * 0.031, 0.137)), nb = texture2D(tNoise, vec2(vS.z * 0.113 + 0.31, 0.611));',
+        '  float t0 = abs(vS.x - ((na.r - 0.43) * 0.9 + (nb.r - 0.43) * 0.5) * br), t1 = abs(vS.x - (na.g - 0.53) * 2.3 - (nb.g - 0.53) * 1.0), t2 = abs(vS.x + (na.a - 0.46) * 2.5 - (nb.a - 0.46) * 1.2);',
+        '  float th = smoothstep(ed * 1.7, ed * 0.4, t0) * (0.62 + 0.75 * nb.b) + br * (smoothstep(ed * 0.9, ed * 0.2, t1) * smoothstep(0.22, 0.60, na.b) * 0.55 + smoothstep(ed * 0.8, ed * 0.2, t2) * smoothstep(0.20, 0.55, nb.b) * 0.40), g = max(0.0, 1.0 - t0 * 1.7), rim = 1.0 - u * u;',
+        '  g *= g; c = (vC.rgb * (g * g * 0.55 + g * 0.10) * rim + (vC.rgb * 0.5 + 2.2) * th * smoothstep(0.0, 0.12, rim)) * al * (1.0 - f * 0.6); }',
         ' gl_FragColor = vec4(c, a);', OUT, '}'].join('\n') }));
     RSM = new T.Mesh(RG, m); RSM.frustumCulled = false; RSM.renderOrder = 21; R.scene.add(RSM);
   }
@@ -184,17 +191,25 @@
     var n = (1 << lev) + 1, P = new Float32Array(n * 3), i, st; P[0] = a.x; P[1] = a.y; P[2] = a.z; P[(n - 1) * 3] = b.x; P[(n - 1) * 3 + 1] = b.y; P[(n - 1) * 3 + 2] = b.z; var L = a.distanceTo(b) * jag;
     for (st = n - 1; st > 1; st >>= 1, L *= 0.52) for (i = 0; i + st < n; i += st) { var m = i + (st >> 1), p0 = i * 3, p1 = (i + st) * 3; P[m * 3] = (P[p0] + P[p1]) / 2 + rnd(-L, L); P[m * 3 + 1] = (P[p0 + 1] + P[p1 + 1]) / 2 + rnd(-L, L); P[m * 3 + 2] = (P[p0 + 2] + P[p1 + 2]) / 2 + rnd(-L, L); } return P;
   }
-  F.bolt = function (a, b, o) { o = o || {}; if (bolts.length > 40) bolts.shift(); var B = { a: a.clone(), b: b.clone(), w: o.w || 0.16, life: o.life || 0.16, col: o.col || [1.1, 2.0, 4.2], jag: o.jag || 0.16, fork: o.fork || 0, flick: o.flick || 0.045, lev: o.lev || (a.distanceTo(b) > 60 ? 6 : 4), t: 0, nt: 0, S: [], k: o.k || 1, thin: o.thin, near: o.near == null ? a.distanceTo(b) > 110 ? 30 : 0 : o.near }; bolts.push(B); return B; };   // thin: how fine it is at the b end (a bolt held in a fist next to the eye)
-  // near: metres before its end from which the joints are small: out of the clouds in great strides, into a fist in short ones
+  F.bolt = function (a, b, o) { o = o || {}; if (bolts.length > 40) bolts.shift(); var B = { a: a.clone(), b: b.clone(), w: o.w || 0.16, life: o.life || 0.16, col: o.col || [1.1, 2.0, 4.2], jag: o.jag || 0.16, fork: o.fork || 0, flick: o.flick || 0.045, lev: o.lev || (a.distanceTo(b) > 60 ? 6 : 4), t: 0, nt: 0, S: [], k: o.k || 1, thin: o.thin, near: o.near == null ? a.distanceTo(b) > 110 ? 30 : 0 : o.near, bend: o.bend == null ? .22 : o.bend, back: o.back }; bolts.push(B); return B; };   // thin: how fine it is at the b end (a bolt held in a fist next to the eye)
+  // near: metres before its end from which the joints are small: out of the clouds in great strides, into a fist in short ones · bend: how far out of line it is where they begin
+  // back: it comes out of b (the fist), so its forks point away from there
   function fine(B) {
-    var L = B.a.distanceTo(B.b), k = B.near / L; if (k > .45) return jagged(B.a, B.b, B.jag, B.lev); _bp.lerpVectors(B.b, B.a, k); k = B.near * .22; _bp.x += rnd(-k, k); _bp.z += rnd(-k, k);
+    var L = B.a.distanceTo(B.b), k = B.near / L; if (k > .45) return jagged(B.a, B.b, B.jag, B.lev); _bp.lerpVectors(B.b, B.a, k); k = B.near * B.bend; _bp.x += rnd(-k, k); _bp.z += rnd(-k, k);
     var p = jagged(B.a, _bp, B.jag, B.lev), q = jagged(_bp, B.b, B.jag * 1.05, 5), P = new Float32Array(p.length + q.length - 3); P.set(p); P.set(q.subarray(3), p.length); return P;
   }
+  // a fork leaves its stem at a slant, never across it, and thins out to nothing
+  function fork(B, st, w) {
+    var P = st.P, n = P.length / 3, j = 1 + Math.floor(Math.random() * (n - 2)); _bp.set(P[j * 3], P[j * 3 + 1], P[j * 3 + 2]); _bq.subVectors(B.b, B.a); var L = _bq.length(), left = _br.subVectors(B.b, _bp).length(); if (B.back) _bq.negate();
+    _bq.normalize().add(_br.set(rnd(-.75, .75), rnd(-.6, .45), rnd(-.75, .75))).normalize().multiplyScalar(Math.min(L * rnd(0.10, 0.34), left * rnd(0.35, 0.8)) * (w < .4 ? .6 : 1)).add(_bp); B.S.push({ P: jagged(_bp, _bq, B.jag * 1.2, Math.max(2, B.lev - 2)), w: w, s: rnd(0, 90), k: Math.random() });
+  }
+  // thick and thin along the way
+  function knot(q, j) { var h = Math.sin(j * 12.99 + q.k * 78.2) * 437.5; return .62 + .66 * (h - Math.floor(h)); }
   function drawBolts(dt) {
     for (var i = bolts.length - 1; i >= 0; i--) {
       var B = bolts[i]; B.t += dt; if (B.t > B.life) { bolts.splice(i, 1); continue; }
-      if (B.t >= B.nt) { B.nt = B.t + B.flick; B.S = [{ P: B.near ? fine(B) : jagged(B.a, B.b, B.jag, B.lev), w: 1 }]; var P = B.S[0].P, n = P.length / 3; for (var f = 0; f < B.fork; f++) { var j = 1 + Math.floor(Math.random() * (n - 2)); _bp.set(P[j * 3], P[j * 3 + 1], P[j * 3 + 2]); _bq.subVectors(B.b, B.a); var L = _bq.length(), left = _br.subVectors(B.b, _bp).length(); _bq.normalize().add(_br.set(rnd(-1, 1), rnd(-0.7, 0.5), rnd(-1, 1))).normalize().multiplyScalar(Math.min(L * rnd(0.12, 0.34), left * rnd(0.45, 0.8))).add(_bp); B.S.push({ P: jagged(_bp, _bq, B.jag * 1.2, Math.max(2, B.lev - 2)), w: 0.45 }); } }
-      var al = B.k * (1 - B.t / B.life) * rnd(0.75, 1.1); for (var s = 0; s < B.S.length; s++) { var q = B.S[s], m = q.P.length / 3, fk = s > 0; strip(q.P, m, fk ? function (j) { return B.w * 0.5 * (1 - j / m * 0.8); } : B.thin ? function (j) { var u = 1 - j / (m - 1); return B.w * (B.thin + (1 - B.thin) * Math.min(1, u * u * 5)); } : B.w, B.col, fk ? function (j) { return al * 0.7 * (1 - j / m); } : B.thin ? function (j) { return al * (.4 + .6 * Math.min(1, (1 - j / (m - 1)) * 4)); } : al, 3); }
+      if (B.t >= B.nt) { B.nt = B.t + B.flick; B.S = [{ P: B.near ? fine(B) : jagged(B.a, B.b, B.jag, B.lev), w: 1, s: rnd(0, 90), k: Math.random() }]; for (var f = 0; f < B.fork; f++) fork(B, B.S[f > 2 && f % 2 ? 1 + f % (B.S.length - 1) : 0], f > 2 && f % 2 ? .28 : .5); }
+      var al = B.k * (1 - B.t / B.life) * rnd(0.75, 1.1); for (var s = 0; s < B.S.length; s++) { var q = B.S[s], m = q.P.length / 3, fk = s > 0; strip(q.P, m, fk ? function (j) { return B.w * q.w * knot(q, j) * (1 - j / (m - 1) * 0.92); } : B.thin ? function (j) { var u = 1 - j / (m - 1); return B.w * (B.thin + (1 - B.thin) * Math.min(1, u * u * 5)); } : function (j) { var u = j / (m - 1); return B.w * knot(q, j) * (1.1 - .3 * u) * Math.min(1, .2 + (1 - u) * 5); }, B.col, fk ? function (j) { return al * 0.85 * (1 - j / (m - 1) * .8); } : B.thin ? function (j) { return al * (.4 + .6 * Math.min(1, (1 - j / (m - 1)) * 4)); } : al, 3, q.s); }
     }
   }
   // ---- tracers: short bright darts that really cross the air
@@ -366,7 +381,7 @@
     for (i = 0; i < n; i++) { var s = sp * rnd(0.25, 1.15); p({ x: x, y: y, z: z, vx: (nx + rnd(-sprd, sprd)) * s, vy: (ny + rnd(-sprd * 0.6, sprd)) * s, vz: (nz + rnd(-sprd, sprd)) * s, life: rnd(0.18, 0.7) * (o.life || 1), s0: rnd(0.018, 0.045) * (o.size || 1), s1: 0.006, r: c[0], g: c[1], b: c[2], drag: 1.1, grav: o.grav == null ? 12 : o.grav, tile: STREAK, mode: 1, stretch: 0.028, floor: fl }); }
   };
   F.arcs = function (x, y, z, k, n) { // a crackle of electricity
-    k = k || 1; n = n || 3; for (i = 0; i < n; i++) p({ x: x + rnd(-0.2, 0.2) * k, y: y + rnd(-0.2, 0.2) * k, z: z + rnd(-0.2, 0.2) * k, life: rnd(0.05, 0.13), delay: i * 0.02, s0: rnd(0.6, 1.3) * k, r: 1.4, g: 2.7, b: 6, tile: ARC }); p({ x: x, y: y, z: z, life: 0.1, s0: 1.3 * k, s1: 0.5 * k, r: 0.9, g: 1.8, b: 4, tile: GLOW });
+    k = k || 1; n = n || 3; for (i = 0; i < n; i++) p({ x: x + rnd(-0.2, 0.2) * k, y: y + rnd(-0.2, 0.2) * k, z: z + rnd(-0.2, 0.2) * k, life: rnd(0.05, 0.13), delay: i * 0.02, s0: rnd(0.6, 1.3) * k, r: 1.4, g: 2.7, b: 6, tile: ARC }); p({ x: x, y: y, z: z, life: 0.1, s0: 1.1 * k, s1: 0.4 * k, r: 0.42, g: 0.85, b: 2.1, tile: GLOW });
   };
   F.puff = function (x, y, z, n, o) { // smoke, dust, steam: colour is what the light falls on
     o = o || {}; var c = o.col || [0.5, 0.48, 0.45], sp = o.speed || 1.2, d = o.dir; n = amt(n);
