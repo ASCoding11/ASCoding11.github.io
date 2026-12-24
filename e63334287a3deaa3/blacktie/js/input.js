@@ -129,7 +129,7 @@
   }
   function initTouch() {
     var tl = document.getElementById('touch'); if (!tl) return;
-    tEl = { stick: document.getElementById('tStick'), knob: document.getElementById('tKnob'), aim: document.getElementById('tAim') };
+    tEl = { stick: document.getElementById('tStick'), knob: document.getElementById('tKnob'), aim: document.getElementById('tAim'), go: document.getElementById('tGo') };
     tl.addEventListener('touchstart', function (e) {
       I.lastDevice = 'touch';
       for (var i = 0; i < e.changedTouches.length; i++) {
@@ -178,7 +178,7 @@
   I.reset = function () { keys = {}; fresh = {}; again = {}; kbSprint = padSprint = false; letGoOfAim(); dropTouches(); I.clearEdges(); };
 
   // ------------------------------------------------------------------ once a frame
-  var _sx = 0, _sy = 0;
+  var _sx = 0, _sy = 0, goT = 0;
   function deadZone(x, y) {   // a round dead zone on a stick as a whole: -> its push past the zone (0..1), direction in _sx, _sy
     var m = Math.hypot(x, y); if (m < 0.15) { _sx = _sy = 0; return 0; }
     var k = Math.min(1, (m - 0.15) / 0.85); _sx = x / m * k; _sy = y / m * k; return k;
@@ -204,8 +204,12 @@
       mx = l2 ? dx / l2 * m : 0; my = l2 ? -dy / l2 * m : 0;
       if (l2 > 75 && !touch.aim) now.sprint = true;   // (aiming, a thumb pushed too far just runs)
     }
-    // driving by touch: the stick only steers, the pedals are buttons
-    if (I.lastDevice === 'touch' && RP.G.player && RP.G.player.vehicle) { my = (now.go ? 1 : 0) - (now.stop ? 1 : 0); now.sprint = false; }
+    // driving by touch: the stick only steers, the pedals are buttons. A thumb that leaves Go for the trigger, the sights or a look round
+    // keeps its foot down; the brake, or lifting it for more than a moment, lets go (Go stays lit as long as the car is going by itself)
+    if (I.lastDevice === 'touch' && RP.G.player && RP.G.player.vehicle) {
+      var busy = now.fire || now.aim || !!touch.look; goT = now.stop ? 0 : now.go ? 0.7 : goT > 0 ? (busy ? 0.7 : goT - dt) : 0;
+      var by = !now.go && busy && goT > 0; my = (now.go || by ? 1 : 0) - (now.stop ? 1 : 0); now.sprint = false; if (tEl.go) tEl.go.classList.toggle('lit', by);
+    } else goT = 0;
 
     var pads = navigator.getGamepads ? navigator.getGamepads() : [], gp = null;
     for (var i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected) { gp = pads[i]; break; }

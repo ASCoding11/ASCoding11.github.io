@@ -27,9 +27,15 @@ mara: It's electric. It's cheating.
   > Es eléctrica. Es trampa.
 nell phone: It's fourteen lunches a day in August, that's what it is. Have you talked to him?
   > Son catorce almuerzos al día en agosto, eso es. ¿Hablaste con él?
-mara: I'm in traffic.
+{?sorry} mara: He said he was sorry.
+  > Me pidió perdón.
+{?sorry} nell phone: What for?
+  > ¿Por qué cosa?
+{?sorry} mara: Today. He's doing it in order.
+  > Por hoy. Va en orden.
+{?!sorry} mara: I'm in traffic.
   > Estoy en el tráfico.
-nell phone: You sound just like him.
+{?!sorry} nell phone: You sound just like him.
   > Suenas igualita a él.
 
 == mid1 chat

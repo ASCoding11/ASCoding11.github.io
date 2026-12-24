@@ -56,11 +56,15 @@
     rag.fPel0 = frame(rag.p.pelvis, rag.p.chest, rag.p.hiL.clone().sub(rag.p.hiR), new T.Quaternion());
     rag.fChe0 = frame(rag.p.pelvis, rag.p.chest, rag.p.shL.clone().sub(rag.p.shR), new T.Quaternion());
     rag.root0 = actor.root.position.clone();
+    // opts.from: the box he falls out of (a car). It lets him go: nothing of him bumps into it until all of him is out
+    rag.from = opts && opts.from || null;
+    // whoever goes at the speed of a car slides and rolls on over the road instead of stopping where he lands
+    rag.slide = !!actor._vel && Math.hypot(actor._vel.x, actor._vel.z) > 7;
     actor.rag = rag;
     actor.resetAnim();
     Rg.push(actor, impulse, at);
     Rg.list.push(rag);
-    rag.pose = function (a) { pose(rag, a); };
+    rag.pose = function (a) { pose(rag, a); if (a.held && b.hand_r) { a._handsFar(); a._gunDown(1); } if (a._back) a._placeBack(); };   // (and the guns on him: they hung in the air where he had stood)
     return rag;
   };
   // add velocity (m/s) to the joints, most near the point `at`
@@ -73,7 +77,7 @@
     });
   };
   var _nb = [];
-  function collide(p, o, rad) {
+  function collide(p, o, rad, slide) {
     var g = W.ground(p.x, p.z, p.y + 0.3, 0.6);
     var floor = g.y + rad;
     if (p.y < floor + 0.005) {
@@ -82,7 +86,7 @@
       // it the solver walks a body that rests on a few joints slowly across the floor and it never comes to rest),
       // and one that is sliding loses most of its motion along the ground
       if (dx * dx + dz * dz < 9e-6) { p.x = o.x; p.z = o.z; }
-      else if (p.y < floor) { o.x = p.x - dx * 0.55; o.z = p.z - dz * 0.55; }
+      else if (p.y < floor) { var keep = slide ? Math.max(0, 1 - 0.0011 / Math.sqrt(dx * dx + dz * dz)) : 0.55; o.x = p.x - dx * keep; o.z = p.z - dz * keep; }
       if (p.y < floor) { p.y = floor; if (o.y < p.y) o.y = p.y + (p.y - o.y) * 0.2; }
     }
     var l = W.near(p.x, p.z, 0.4, _nb), loc = _loc;
@@ -99,7 +103,16 @@
       p.x += w.x; p.z += w.z;
     }
   }
+  function inside(b, P) {
+    for (var i = 0; i < J.length; i++) { W.toLocal(b, P[J[i]].x, P[J[i]].z, _loc); if (Math.abs(_loc.x) < b.hx + 0.14 && Math.abs(_loc.z) < b.hz + 0.14) return true; }
+    return false;
+  }
   function step(rag, dt) {
+    var b0 = rag.from; if (!b0) { move(rag, dt); return; }
+    if (rag.t > 1.2 || !inside(b0, rag.p)) { rag.from = null; move(rag, dt); return; }
+    var off = b0.off; b0.off = true; move(rag, dt); b0.off = off;
+  }
+  function move(rag, dt) {
     var g = RP.TUNING.gravity * 0.75 * dt * dt, k, p, o, vx, vy, vz;
     var moving = 0;
     for (var i = 0; i < J.length; i++) {
@@ -122,7 +135,7 @@
         _v.subVectors(b, a); L = _v.length() || 1e-4;
         if (L < MINL[i][2]) { diff = (L - MINL[i][2]) / L * 0.5; a.addScaledVector(_v, diff); b.addScaledVector(_v, -diff); }
       }
-      for (i = 0; i < J.length; i++) { k = J[i]; collide(rag.p[k], rag.o[k], k === 'chest' ? RAD.chest - 0.035 * faceY : k === 'pelvis' ? RAD.pelvis - 0.02 * faceY : RAD[k]); }
+      for (i = 0; i < J.length; i++) { k = J[i]; collide(rag.p[k], rag.o[k], k === 'chest' ? RAD.chest - 0.035 * faceY : k === 'pelvis' ? RAD.pelvis - 0.02 * faceY : RAD[k], rag.slide); }
     }
     rag.still = moving < 1e-6 * J.length ? rag.still + dt : 0;
   }

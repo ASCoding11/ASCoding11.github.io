@@ -1,7 +1,8 @@
-// Sumo Duel: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Sumo Duel: every look here is drawn by ../../ringout/locker.js, so they are on sale (once payments open): never rename,
+// move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like Fall Guys (full costumes 800-1,200 Show-Bucks, emotes 300-500); the price rows are in Show-Bucks (Fall Guys).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'ringout', name: 'Sumo Duel', prefix: 'rg', like: 'Fall Guys', bench: 'showbucks',
+  game: 'ringout', name: 'Sumo Duel', prefix: 'rg', like: 'Fall Guys', bench: 'showbucks', live: true,
   prices: {
     wrestler: [500, 700, 800, 1000, 1200],
     belt: [200, 300, 400, 500, 700],

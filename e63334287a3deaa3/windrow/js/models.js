@@ -58,7 +58,7 @@
     vm.scene.add(hands);
 
     // the blower, with a hand on its handle. Its pipe is 1 m long along -z and gets stretched
-    var blower = vm.blower = new THREE.Group(), bb = new Builder(), H = KIT.motor(bb, { shell: '#d8651f', trim: '#f0c04a' }); blower.add(bb.mesh());
+    var blower = vm.blower = new THREE.Group(), bb = new Builder(), H = KIT.motor(bb, { shell: '#d8651f', trim: '#f0c04a' }); blower.add(vm.body = bb.mesh());
     var pb = new Builder(), pm = new THREE.Matrix4().makeRotationX(-PI / 2), pp = [[0.047, 0], [0.050, 0.004], [0.050, 0.075], [0.046, 0.085]]; for (var i = 0; i < 4; i++) { var z0 = 0.13 + i * 0.022; pp.push([0.0455, z0], [0.0485, z0 + 0.004], [0.0485, z0 + 0.012], [0.0452, z0 + 0.016]); } pp.push([0.044, 0.24], [0.036, 0.93], [0.039, 0.935], [0.039, 1]);
     pb.as('paint').turn(pp, 0, 0, 0, '#34363c', fine ? 24 : 12, pm); var pipe = vm.pipe = pb.mesh(); pipe.position.set(0, 0, -.085); blower.add(pipe);
     var tb = new Builder(); tb.as('paint').turn([[0.036, -0.030], [0.0425, -0.026], [0.0430, -0.012], [0.0475, 0.020], [0.0490, 0.026], [0.0445, 0.027], [0.0400, 0.000], [0.0360, -0.024]], 0, 0, 0, '#e6b83c', fine ? 24 : 12, pm).as(); var tip = vm.tip = tb.mesh(null, false); blower.add(tip);
@@ -69,6 +69,7 @@
     var air = vm.air = new THREE.Mesh(airG, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .05, side: THREE.DoubleSide, depthWrite: false, fog: false })); air.visible = false; scene.add(air);
     var sg = new THREE.PlaneGeometry(.03, 1); sg.rotateX(-Math.PI / 2); var streaks = [], tmpV = new THREE.Vector3();
     for (var i = 0; i < 14; i++) { var sm = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, fog: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); sm.visible = false; scene.add(sm); streaks.push({ m: sm, t: Math.random(), a: 0, b: 0, v: 1 }); }
+    vm.streaks = streaks;
     // called every frame: `on` = the blower is running; origin, direction, reach and half-angle of its cone
     vm.wind = function (dt, on, ox, oy, oz, dx, dy, dz, range, half) {
       for (var k = 0; k < streaks.length; k++) {
@@ -95,7 +96,7 @@
       var e = Math.min(.62, w * .36); [-1, 1].forEach(function (s) { b.pipe([[s * .012, HUB.y - .012, HUB.z - .015], [s * e * .34, .238, .235], [s * e * .78, .188, .130], [s * e, .148, .056]], .0068, metal, 6); if (S) b.rod(s * e, .150, .056, s * e, .164, .056, .010, .008, tine, 6); });
       b.pipe([[0, HUB.y - .014, HUB.z - .02], [0, .212, .180], [0, .150, .058]], .0068, metal, 6);
       b.rod(0, HUB.y - .024, HUB.z - .032, 0, HUB.y + .060, HUB.z + .082, .0225, .0205, metal, fine ? 12 : 7); if (S) b.rod(0, HUB.y + .048, HUB.z + .066, 0, HUB.y + .056, HUB.z + .077, .0235, .0235, tine, 12).ball(.0215, HUB.y + .02, HUB.z + .028, .005, .005, .005, tine, 6);
-      b.as(); headMesh = b.mesh(KIT.out); rake.add(headMesh);
+      b.as(); headMesh = vm.head = b.mesh(KIT.out); rake.add(headMesh);
     };
     // place the handle between the hands' end (a) and the head (at b), and the hands and forearms along it
     var q1 = V3(), q2 = V3(), hub = V3(), dir = V3();

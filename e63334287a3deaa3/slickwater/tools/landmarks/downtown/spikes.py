@@ -6,10 +6,12 @@
 import sys, os, json, math; H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H + '/..', H + '/../../city']
 import shapely, shapely.geometry as g
 from shapely.strtree import STRtree
+NEW = [(761, 5607), (922, 6308)]   # 185 Broadway (33 floors, 405 ft) and 11 Stone Street (283 ft): narrow towers of their own, not strips of a neighbour (heights: the City's footprints)
 def clean(B, rise=9):
     G = [[(float(y), g.Polygon(p).buffer(0), k) for k, (y, p) in enumerate(q[4]) if len(p) > 2] for q in B]; T = STRtree([shapely.union_all([p for _, p, _ in l]) if l else g.Polygon() for l in G]); out = {}
     parts = lambda u: [u] if u.geom_type == 'Polygon' else [q for q in getattr(u, 'geoms', []) if q.geom_type == 'Polygon']
     for n, l in enumerate(G):
+        if any(abs(B[n][1][0] - x) < 2 and abs(B[n][1][1] - z) < 2 for x, z in NEW): continue
         H = sorted({y for y, _, _ in l}); done = set()
         for y0 in H:                                  # everything that rises well above this roof, piece by piece: is a whole piece only a thin strip?
             up = [(y, p, k) for y, p, k in l if y > y0 + rise and k not in done]
