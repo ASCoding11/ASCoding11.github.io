@@ -456,3 +456,5 @@ body.touch #touch :is(#tAim,#tFire,#tUse){transition:opacity .35s} body.touch.cr
 /* the map's card grows upward when the way there comes into it: its button stands at the foot, so it stays under the finger that pressed it */
 @media (min-height:481px){ #mapPick #mapWay{grid-row:8;grid-column:1/-1;width:100%;margin-top:12px} #mapPick{padding-right:20px;padding-bottom:20px} #mpPic{width:calc(100% + 40px)} }
 @media (max-width:760px) and (min-height:481px){ #mapPick{padding:14px 16px 16px} #mpPic{width:calc(100% + 32px);margin:-14px -16px 8px} }
+/* on a phone the station's card belongs to the seat: whoever gets out at once takes nothing of it along */
+body.touch:not(.driving) #radioTag{opacity:0!important}
