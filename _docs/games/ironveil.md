@@ -932,7 +932,7 @@ not notice an objective walled off or a checkpoint inside something added later)
 
 **Speed (24 December 2026):** "insane lag". The script takes about 6 ms of a frame in the cloud workspace; the rest is
 the graphics card's, and half of that is the ground's and walls' shading. The picture is the same as before (compared
-shot by shot: 0.03 to 0.16 of 255 apart) and a frame takes about a third less to draw in the software renderer (High,
+shot by shot on six maps: at most 0.33 of 255 apart, but for a flickering fire) and a frame takes about a third less to draw in the software renderer (High,
 four views of Night Drop and The Clocktower: 935 to 628 ms, 590 to 366, 690 to 422, 856 to 576; a real graphics card
 was not measured):
 
