@@ -285,9 +285,9 @@
     const P = MO.player, A = MO.audio, L = MO.level;
     MO.fx.explosion(q.x, q.y, q.z, q.kind ? 1.25 : 0.9); A.play('explosion', { x: q.x, y: q.y + 1, z: q.z, vol: 1 });
     if (q.kind) { bellT = 0; bellA = q.kind === 'roof' ? 0.32 : 0.5; A.play('bell', { x: T.x, y: BELL + 2, z: T.z, vol: 1, pitch: q.kind === 'roof' ? 1 : 0.97 }); MO.fx.jolt(0.6); }
-    if (q.kind === 'roof') { if (P.pos.y > BELL - 1) P.damage(40, q.x, q.z); }      // the roof: anyone still in the belfry is knocked about
+    if (q.kind === 'roof') { if (P.pos.y > BELL - 1) P.damage(40, q.x, q.z, 'mortar'); }      // the roof: anyone still in the belfry is knocked about
     else if (q.kind === 'direct') { if (P.pos.y > 9) M.fail('The belfry took a direct hit.'); }
-    else { const d = Math.hypot(q.x - P.pos.x, q.y - P.pos.y, q.z - P.pos.z); if (d < 6.5 && MO.phys.los(q.x, q.y + 0.5, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(50 * (1 - d / 6.5), q.x, q.z); }
+    else { const d = Math.hypot(q.x - P.pos.x, q.y - P.pos.y, q.z - P.pos.z); if (d < 6.5 && MO.phys.los(q.x, q.y + 0.5, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(50 * (1 - d / 6.5), q.x, q.z, 'mortar'); }
     void L;
   }
   /* ---- the phases */

@@ -350,6 +350,19 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
   .steps{margin:8px 0 4px}.steps b{width:38px;height:38px;font-size:20px;border-radius:12px}
   #play{font-size:22px;padding:7px 36px;margin-top:6px}
 }
+/* a phone sideways: the middle is for the lumberjack. One message at a time up between the money and the buttons, a banner up there too, and while
+   there is something to choose (body.pks) the choice has the bottom to itself */
+@media (orientation:landscape) and (max-height:520px){
+  #toasts,body.bn #toasts{top:calc(8px + var(--st));left:calc(170px + var(--sl));right:calc(200px + var(--sr));width:auto;transform:none}
+  #toasts .toast:not(:last-child){display:none}
+  #toasts .toast{font-size:13px;line-height:1.15;padding:4px 10px 5px}
+  #banner{top:calc(54px + var(--st));padding:4px 14px 6px}
+  #banner b{font-size:19px;-webkit-text-stroke:3px var(--ink)}#banner span{font-size:12.5px;line-height:1.15}
+  body.bn #toasts{visibility:hidden}
+  body.pks #goal{visibility:hidden}
+  body.pks #act{left:50%;bottom:calc(8px + var(--sb))}
+  body.pks #picks{max-width:none}#picks p{margin:0 0 2px}
+}
 @media (max-width:720px),(max-height:520px),(pointer:coarse){.cBuy,.cMore,.head .btn{min-height:44px}}   /* big enough for a thumb */
 body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one is up */
 @media (max-width:480px){.lgChip{max-width:164px;font-size:12.5px;padding:3px 9px 3px 7px;gap:4px}#lgChipT{overflow:hidden;text-overflow:ellipsis}}

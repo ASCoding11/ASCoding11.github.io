@@ -109,11 +109,12 @@
     if (at >= 0) return at;
     var g = int(o.goal, 0, 1e6, 0);
     // '' = past the list. A save from before the long road (v2: 25 goals) picks up at the first new goal.
-    if (typeof o.gid === 'string') return o.gid ? g : ageOf(o) < 3 ? Math.min(D.GOALS_V2, D.GOALS.length) : Math.max(g, D.GOALS.length);
+    if (typeof o.gid === 'string') return o.gid ? g : ageOf(o) < 3 ? Math.min(D.GOALS_V2, D.GOALS.length) : Math.max(g - int(o.glen, 1, 1e4, D.GOALS_WAS) + D.GOALS.length, D.GOALS.length);   // past a list that has grown since: as far past the new one
     if (g >= OLD_GOALS.length) return Math.min(D.GOALS_V2, D.GOALS.length);
     return Math.max(0, ids.indexOf(OLD_GOALS[g]));
   }
 
+  var ONCE = {}; D.TROPHIES.forEach(function (t) { if (t.sec) ONCE[t.id] = 1; });
   var GOAL_MGR2 = D.GOALS.map(function (g) { return g.id; }).indexOf('mgr2');
 
   // STARS. All the Stars a company has earned by the time its mines have earned E dollars in all:
@@ -194,7 +195,7 @@
     var S = sanitize(saved);
     var rnd = typeof opts.random === 'function' ? opts.random : Math.random;
     var slackOn = opts.slack !== false;
-    var foreT = 0, planT = 0, restT = 0;
+    var foreT = 0, planT = 0, restT = 0, handTok = D.SHAFT.handPerSec;
     var perks = {}; PERKS.forEach(function (k) { perks[k] = false; });
     var subs = [];
     var ring = [], ringT = 0, ringAcc = 0;        // income in the last 10 seconds, for the "$/s" on the counter
@@ -252,10 +253,11 @@
     function isAuto(s) { return perks.auto || s.mgr; }
     function liftAuto(m) { return perks.auto || S.mines[m].lift.boss; }
     function yardAuto(m) { return perks.auto || S.mines[m].yard.boss; }
-    function trophies() { var n = 0; for (var k in S.troph) if (S.troph[k]) n++; return n; }
+    function trophies() { var n = 0; for (var k in S.troph) if (S.troph[k] && !ONCE[k]) n++; return n; }   // (the ones that pay for good)
+    core.trophiesAll = function () { return D.TROPHIES.filter(function (t) { return S.troph[t.id]; }).length; };
     function boostMult() { var x = 1; S.boosts.forEach(function (b) { if (b.t > 0) x *= b.m; }); return x; }
     function starMult(extra) { return 1 + starVal() * (S.stars + (extra || 0)); }
-    function saleMult() { return starMult() * (1 + D.TROPHY * trophies()) * (perks.x2 ? 2 : 1) * (perks.mega ? 2 : 1) * (perks.auto ? D.PERK.auto : 1) * (perks.lift ? D.PERK.lift : 1) * (perks.storage ? D.PERK.bins : 1) * Math.pow(D.PERK.hands, crewExtra()) * towerMult() * core.dig.mult() * boostMult(); }
+    function saleMult() { return starMult() * (1 + D.TROPHY * trophies()) * (perks.x2 ? 2 : 1) * (perks.mega ? 2 : 1) * (perks.auto ? D.PERK.auto : 1) * (perks.lift ? D.PERK.lift : 1) * (perks.offline ? D.PERK.pro : 1) * (perks.storage ? D.PERK.bins : 1) * Math.pow(D.PERK.hands, crewExtra()) * towerMult() * core.dig.mult() * boostMult(); }
     // a mine finished once (all shafts built) pays D.FULL more itself, and all the others D.FULL_ALL more for each such mine, for good
     function fullMult(m) { var n = 0, k; for (k in S.full) if (k !== MD(m).id) n++; return (S.full[MD(m).id] ? 1 + D.FULL : 1) * (1 + D.FULL_ALL * n); }
     core.isFull = function (m) { return !!S.full[MD(m).id]; };
@@ -540,6 +542,7 @@
         for (var i = 0; i < M.shafts.length; i++) stepShaft(m, i, dt);
         stepLift(m, dt); stepYard(m, dt);
       }
+      if (handTok < D.SHAFT.handPerSec) handTok = Math.min(D.SHAFT.handPerSec, handTok + D.SHAFT.handPerSec * dt);
       if (restT > 0) restT = Math.max(0, restT - dt);
       if (S.fore.L > 0 && S.fore.on) { foreT += dt; if (foreT >= D.HELP.fore.every[S.fore.L - 1]) { foreT = 0; foremanAct(); } }
       if (S.plan.L > 0 && S.plan.on) { planT += dt; if (planT >= 0.5) { planT = 0; plannerAct(); } }
@@ -555,19 +558,30 @@
     core.tick = function (real) { return stepper(real); };
 
     // ---------------------------------------------------------------- taps
+    core.handShare = function (l) { return D.SHAFT.hand + D.SHAFT.handArm * (l == null ? powL('arm') : l); };
     core.tapShaft = function (m, i) {
       var M = S.mines[m]; if (!M || !M.open || !M.shafts[i]) return 0;
       var s = M.shafts[i];
       S.stats.taps++;
       if (s.slk > 0) { wake(m, 'shaft', i, -1, false); return 0; }
-      s.burst = 1;
+      // (it also hurries the miners; not those of a manager from the first cash-in on: the deepest shaft earns most of all there is, so
+      // twice as fast there was twice the income before the nugget even counted)
+      if (!(S.stars > 0 && isAuto(s))) s.burst = 1;
       if (!isAuto(s)) { if (s.ph === 'idle' && s.q < 1) s.q = 1; else if (s.q < 1) s.q = 1; }
       var got = 0;
       if (s.tok >= 1) {
         s.tok -= 1;
         var v = Math.max(D.SHAFT.nuggetMin * MD(m).mult, rate(m, i, s.L) * D.SHAFT.nugget) * (rule(m).tap || 1) * (1 + powL('arm'));
         S.stats.nug += v;
-        got = earn(v * saleMult() * fullMult(m), m, 'nugget');
+        v *= saleMult() * fullMult(m);
+        // From the first cash-in on a tap is worth a share of what everything earns a second, on every shaft: at least D.SHAFT.hand
+        // (more with Strong Arm), so work by hand keeps paying, and at most D.SHAFT.handMax, so four taps a second never more than
+        // double it. Taps past handPerSec a second only get the small share. Before the first cash-in a tap is a nugget and no more
+        if (S.stars > 0) {
+          var own = handTok >= 1, lo = core.idleRate() * core.handShare(), hi = Math.max(core.fullRate() * (own ? D.SHAFT.handMax : D.SHAFT.hand), D.SHAFT.nuggetMin * MD(m).mult * (1 + powL('arm')) * saleMult());
+          if (own) handTok -= 1; v = Math.min(hi, own ? Math.max(v, lo) : v);
+        }
+        got = earn(v, m, 'nugget');
         emit({ k: 'nugget', m: m, i: i, cash: got });
       }
       return got;
@@ -613,7 +627,7 @@
       emit({ k: 'up', m: m, kind: kind, i: i, n: inf.n, L: d.L, ms: ms, cost: inf.cost, by: by });
       return inf.n;
     };
-    core.buildCost = function (m) { var M = S.mines[m]; if (!M || !M.open || M.shafts.length >= MD(m).shafts) return 0; var i = M.shafts.length; return MD(m).mult * D.SHAFT.unlock0 * Math.pow(S.oldRun === 1 && MD(m).oldG || S.oldRun === 2 && MD(m).midG || MD(m).unlockG || D.SHAFT.unlockG, i - 1) * dealMult(); };
+    core.buildCost = function (m) { var M = S.mines[m]; if (!M || !M.open || M.shafts.length >= MD(m).shafts) return 0; var i = M.shafts.length; if (m === 0 && i <= D.SHAFT.first.length) return D.SHAFT.first[i - 1] * dealMult(); return MD(m).mult * D.SHAFT.unlock0 * Math.pow(S.oldRun === 1 && MD(m).oldG || S.oldRun === 2 && MD(m).midG || MD(m).unlockG || D.SHAFT.unlockG, i - 1) * dealMult(); };
     core.build = function (m, by) {   // by: 'fore' when the Foreman builds
       var c = core.buildCost(m); if (!c || S.cash < c) return false;
       S.cash -= c; S.mines[m].shafts.push(newShaft()); applyCrew(m);
@@ -764,6 +778,8 @@
         case 'plan': return S.plan.L;
         case 'powers': return core.powerLevels();
         case 'handsN': return S.stats.hands;
+        case 'bones': return core.dig ? core.dig.dug() : 0;
+        case 'floors': return S.tower;
         case 'stars': return S.stars;
         case 'brk': S.mines.forEach(function (M) { if (M.open) best = Math.max(best, M.brk); }); return best;
         case 'lboss': S.mines.forEach(function (M) { if (M.open && M.lift.boss) best = 1; }); return perks.auto ? 1 : best;
@@ -806,13 +822,21 @@
       for (var guard = 0; guard < 1; guard++) {
         var g = core.goal();
         if (core.goalCount(g) < g.n) { if (g.kind === 'wakesG') sitSoon(); return; }
-        var r = core.goalReward(g);
-        S.cash += r; S.goal++; S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : '';
+        var r = core.goalReward(g), k = 1;
+        // past the list: every amount already passed at once, not one message after the other (it was 37 in a row on day 5)
+        if (g.endless && g.kind === 'earn') { k = Math.max(1, D.GOALS.length + earnStep(S.totalEarn) - S.goal); r *= Math.min(k, 10); g = Object.assign({}, g, { n: earnGoal(S.goal + k - 1 - D.GOALS.length) }); }
+        S.cash += r; S.goal += k; S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : '';
         emit({ k: 'goal', g: g, cash: r });
       }
     }
     function checkTrophies() {
-      D.TROPHIES.forEach(function (t) { if (!S.troph[t.id] && count(t.kind) >= t.n) { S.troph[t.id] = 1; emit({ k: 'trophy', t: t }); } });
+      var won = [];
+      D.TROPHIES.forEach(function (t) { if (S.troph[t.id] || count(t.kind) < t.n) return; S.troph[t.id] = 1; if (t.sec) won.push(t); else emit({ k: 'trophy', t: t }); });
+      if (!won.length) return;   // the ones that pay money come as one message (a save from before them wins a dozen the moment it opens), three times the money at most
+      // (right after a cash-in nothing earns yet, and that is when the ones for cashing in and for Stars are won: then they pay what
+      // Head Start gives, so the run starts with twice as much. The income of the old run would buy the whole new one at once)
+      var pay = Math.max(rateAll(false) * saleMult() * won[0].sec, core.headCash(), D.POWERS.head.cash[0]) * Math.min(3, won.length); S.cash += pay;
+      emit({ k: 'trophy', t: won[won.length - 1], n: won.length, cash: pay });
     }
     core.checkNow = function () { checkGoal(); checkTrophies(); };
 
@@ -934,7 +958,7 @@
     Object.defineProperty(core, 'redeemed', { get: function () { return S.redeemed.slice(); } });
     core.jobs = Jobs(core, Daily, emit);   // the three jobs a day; they listen to the events above
     core.dig = Dig(core, emit);            // the dig under the mine
-    core.save = function () { S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : ''; return S; };
+    core.save = function () { S.glen = D.GOALS.length; S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : ''; return S; };
     return core;
   }
 

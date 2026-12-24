@@ -69,7 +69,8 @@
     var root = new THREE.Group(); scene.add(root);
     var scen = new THREE.Group(); root.add(scen);   // scenery that never changes: folded into a few meshes at the end (M.bake)
     var hi = quality === 'high', lo = quality === 'low';
-    var boxes = [], circles = [], dynBoxes = {}, crowns = [];   // crowns: the round tops of the trees (x, y, z, radius), which only the camera minds
+    var boxes = [], circles = [], dynBoxes = {}, crowns = [], pots = [];   // crowns: the round tops of the trees (x, y, z, radius), which only the camera minds
+    function potted(k, kind) { var t = M.tree(k, kind); t.userData.k = k; pots.push(t); return t; }   // a tree that belongs to a building or a planter: the camera minds it too, while it stands
 
     // ---------- canvas textures
     function canvasTex(w, h, draw, rep) {
@@ -271,7 +272,7 @@
       [[-66, 30], [-30, 30], [10, 30], [64, 30], [-66, -6], [66, 8], [66, -40], [-66, -42]].forEach(function (p, i) {
         var g = new THREE.Group(); g.position.set(p[0], 0, p[1]); scen.add(g);
         g.add(mesh(box(4, 0.6, 4), plant, 0, 0.3, 0)); g.add(mesh(box(3.6, 0.1, 3.6), soil, 0, 0.62, 0, false));
-        var tr = M.tree(0.8, i % 2); tr.position.y = 0.6; g.add(tr);
+        var tr = potted(0.8, i % 2); tr.position.y = 0.6; g.add(tr);
         boxes.push({ x0: p[0] - 2, z0: p[1] - 2, x1: p[0] + 2, z1: p[1] + 2, h: 0.7 });
       });
       [[-50, 34.5], [-10, 34.5], [46, 34.5], [-69, 0], [69, -20]].forEach(function (p) { var l = M.lamp(); l.position.set(p[0], 0, p[1]); l.rotation.y = -Math.PI / 2; scen.add(l); circles.push({ x: p[0], z: p[1], r: 0.25 }); });
@@ -433,7 +434,7 @@
         [-7, 7].forEach(function (z) { g.add(mesh(box(0.6, 8, 0.6), white, 0, 4, z - 0)); }); g.add(mesh(box(0.8, 0.8, 15), white, 0, 8, 0));
         s.position.set(0.45, 7.0, 0); s.rotation.y = Math.PI / 2; var s2 = s.clone(); s2.rotation.y = -Math.PI / 2; s2.position.x = -0.45; g.add(s2);
         var lot = new THREE.Mesh(new THREE.PlaneGeometry(85, 70), std(0xe9e3d4, 0.8)); lot.rotation.x = -Math.PI / 2; lot.position.set(74, 0.025, -43); lot.receiveShadow = true; g.add(lot);
-        [[90, -60], [60, -10], [110, -5]].forEach(function (p) { var palm = M.tree(1.2, 2); palm.position.set(p[0], 0, p[1]); g.add(palm); });
+        [[90, -60], [60, -10], [110, -5]].forEach(function (p) { var palm = potted(1.2, 2); palm.position.set(p[0], 0, p[1]); g.add(palm); });
       },
       track: function (g) {
         var stand = new THREE.Group(); g.add(stand);
@@ -473,7 +474,7 @@
         g.add(mesh(box(9, 0.4, 3.6), white, 0, 4.25, 11.2)); g.add(mesh(box(9.2, 0.2, 3.8), goldM, 0, 4.5, 11.2)); [-4, 4].forEach(function (x) { var rod = mesh(cyl(0.07, 0.07, 3.7, 6), goldM, x, 5.3, 11, false); rod.rotation.x = -1.05; g.add(rod); });
         var hs = sign('TYCOON HQ', '#2f5bff', '#ffffff', 7.6, 1.3, '900'); hs.position.set(0, 5.25, 13); g.add(hs); g.add(mesh(box(7.8, 1.5, 0.2), goldM, 0, 5.25, 12.88));
         g.add(mesh(box(8, 0.12, 4.4), concrete, 0, 0.06, 11.7, false)); g.add(mesh(box(2.6, 0.06, 7), red, 0, 0.13, 13, false));
-        [-6.6, 6.6].forEach(function (x) { g.add(mesh(box(2, 0.8, 2), navy, x, 0.4, 11.4)); var tr = M.tree(0.55, 0); tr.position.set(x, 0.75, 11.4); g.add(tr); });
+        [-6.6, 6.6].forEach(function (x) { g.add(mesh(box(2, 0.8, 2), navy, x, 0.4, 11.4)); var tr = potted(0.55, 0); tr.position.set(x, 0.75, 11.4); g.add(tr); });
         return [{ x0: A.hq[0] - 9.7, z0: A.hq[1] - 9.7, x1: A.hq[0] + 9.7, z1: A.hq[1] + 9.7, h: 46 }];
       },
       hypershow: function (g) {
@@ -500,7 +501,7 @@
         g.position.y = 10;
         g.add(mesh(box(20, 4, 12), white, 0, 2, 0)); g.add(mesh(box(14, 3.6, 10), std(0x2f6bff, 0.5), 3, 5.8, -1));
         g.add(mesh(box(20.4, 3.2, 0.1), glassW, 0, 2, 6.05, false)); g.add(mesh(box(12, 0.3, 6), std(0x5fc3e8, 0.1, 0.2), -4, 0.2, 10));
-        var p = M.tree(1.1, 2); p.position.set(8, 0, 9); g.add(p);
+        var p = potted(1.1, 2); p.position.set(8, 0, 9); g.add(p);
         // the way up: a glass lift against the rock where the road ends (its pad is in front of the doors), and a bridge to the garden
         var lx = L.CLIFF.x - L.CLIFF.r + 3.4 - A.estate[0], lz = 18, lm = M.pbr(0x9fe0ff, 0.12, 0.5, { emissive: 0x2a78a8 });
         g.add(mesh(box(5.4, 14, 5.4), white, lx + 0.4, -3, lz)); g.add(mesh(box(5, 9.2, 4.2), lm, lx - 0.05, -0.8, lz, false)); g.add(mesh(box(6, 0.5, 6), goldM, lx + 0.4, 4.1, lz));
@@ -611,10 +612,11 @@
     };
     var sphLow = new THREE.SphereGeometry(0.2, 7, 5);
     // a gold cup with two handles, s high
-    function trophy(s) {
-      var c = new THREE.Group(), m = M.pbr(0xffc21f, 0.3, 0.8, { emissive: 0x9a6a00 });
-      c.add(mesh(box(0.56, 0.16, 0.56), dark, 0, 0.08, 0)); c.add(mesh(cyl(0.07, 0.17, 0.26, 10), m, 0, 0.28, 0)); c.add(mesh(cyl(0.32, 0.12, 0.5, 14), m, 0, 0.64, 0)); c.add(mesh(cyl(0.35, 0.35, 0.06, 14), m, 0, 0.9, 0));
-      [-1, 1].forEach(function (x) { var h = mesh(handleG, m, 0, 0.68, x * 0.32); h.rotation.y = Math.PI / 2; c.add(h); });
+    // (a gold one, or the n-th Grand Cup in its own colour, with gold handles and a gold band; the second twelve on a gold foot)
+    function trophy(s, n) {
+      var c = new THREE.Group(), gold = M.pbr(0xffc21f, 0.3, 0.8, { emissive: 0x9a6a00 }), k = n && D.CUPS[(n - 1) % D.CUPS.length].c, m = k ? M.pbr(k, 0.3, 0.55, { emissive: new THREE.Color(k).multiplyScalar(0.45).getHex() }) : gold;
+      c.add(mesh(box(0.56, 0.16, 0.56), n > D.CUPS.length ? gold : dark, 0, 0.08, 0)); c.add(mesh(cyl(0.07, 0.17, 0.26, 10), m, 0, 0.28, 0)); c.add(mesh(cyl(0.32, 0.12, 0.5, 14), m, 0, 0.64, 0)); c.add(mesh(cyl(0.35, 0.35, 0.06, 14), gold, 0, 0.9, 0));
+      [-1, 1].forEach(function (x) { var h = mesh(handleG, gold, 0, 0.68, x * 0.32); h.rotation.y = Math.PI / 2; c.add(h); });
       c.scale.setScalar(s); return c;
     }
     var handleG = new THREE.TorusGeometry(0.15, 0.035, 6, 12);
@@ -622,7 +624,7 @@
     W.setCups = function (n) {
       if (!W.cupG || W.cupN === n) return; W.cupN = n;
       while (W.cupG.children.length) { var o = W.cupG.children[0]; W.cupG.remove(o); if (o.isMesh) o.geometry.dispose(); }
-      [[-1.1, 2.05, 0, 1.7], [-0.9, 1.35, 1.2, 1.35], [-0.9, 1.35, -1.2, 1.35], [-0.6, 0.75, 2, 1.1], [-0.6, 0.75, -2, 1.1], [0.2, 0.75, 1.1, 0.9], [0.2, 0.75, -1.1, 0.9]].slice(0, n).forEach(function (q) { var c = trophy(q[3]); c.position.set(q[0], q[1], q[2]); W.cupG.add(c); });
+      [[-1.1, 2.05, 0, 1.7], [-0.9, 1.35, 1.2, 1.35], [-0.9, 1.35, -1.2, 1.35], [-0.6, 0.75, 2, 1.1], [-0.6, 0.75, -2, 1.1], [0.2, 0.75, 1.1, 0.9], [0.2, 0.75, -1.1, 0.9]].slice(0, n).forEach(function (q, i) { var c = trophy(q[3], n - i); c.position.set(q[0], q[1], q[2]); W.cupG.add(c); });
       M.bake(W.cupG);
       var old = W.cupBoard, T = window.BackRoomLang ? BackRoomLang.t('GRAND CUPS: {n}', { n: n }) : 'GRAND CUPS: ' + n, nb = sign(T, '#16204a', '#ffd21f', 6.4, 1.2, '900');
       old.material.map.dispose(); old.material.dispose(); old.material = nb.material; nb.geometry.dispose();
@@ -1001,13 +1003,21 @@
         if (take(p)) { for (var k = 0; k < 4; k++) { var m = (was + p) / 2; if (free(m) >= want - 1e-6) p = m; else was = m; } out.pitch = p; out.d = free(p); break; }
       }
       // and not in the leaves of a tree: just in front of them (you show through a tree in outline)
-      for (var i = 0; i < crowns.length; i++) {
-        var q = crowns[i], cx = tx + Math.sin(yaw) * Math.cos(out.pitch) * out.d - q[0], cy = ty + Math.sin(out.pitch) * out.d - q[1], cz = tz + Math.cos(yaw) * Math.cos(out.pitch) * out.d - q[2];
-        if (cx * cx + cy * cy + cz * cz >= q[3] * q[3]) continue;
-        var ux = Math.sin(yaw) * Math.cos(out.pitch), uy = Math.sin(out.pitch), uz = Math.cos(yaw) * Math.cos(out.pitch), h = -(cx * ux + cy * uy + cz * uz), dd = cx * cx + cy * cy + cz * cz - h * h, back = Math.sqrt(q[3] * q[3] - dd) - h;
-        if (out.d - back > 2.2) out.d -= back;
+      // nor so close behind one that leaves fill the picture
+      var ux = Math.sin(yaw) * Math.cos(out.pitch), uy = Math.sin(out.pitch), uz = Math.cos(yaw) * Math.cos(out.pitch), hit = [];
+      function crown(q) {
+        var cx = q[0] - tx, cy = q[1] - ty, cz = q[2] - tz, m = cx * ux + cy * uy + cz * uz, k = q[3] * q[3] - (cx * cx + cy * cy + cz * cz - m * m);
+        if (k > 0) { k = Math.sqrt(k); hit.push([m - k, m + k]); }
       }
+      W.leaves().forEach(function (q) { if (Math.abs(q[0] - tx) + Math.abs(q[2] - tz) < d * 1.5 + 6) crown(q); });
+      hit.sort(function (a, b) { return b[0] - a[0]; }).forEach(function (h) { if (h[0] > 2.2 && out.d > h[0] && out.d < h[1] + LEAF) out.d = h[0]; });
       return out;
+    };
+    var potV = new THREE.Vector3(), LEAF = 1.6, leafN = -1, leafL = [];
+    W.leaves = function () {   // every tree's round top; looked up again when a building with trees comes or goes, and once more when it has sprung up
+      var on = pots.filter(inScene); if (on.length === leafN) return leafL;
+      leafN = on.length; leafL = crowns.concat(on.map(function (t) { var k = t.userData.k; t.getWorldPosition(potV); return [potV.x, potV.y + 3.2 * k, potV.z, 1.8 * k + 0.3]; }));
+      return leafL;
     };
     var TOP = 1.5;   // almost straight down
     /* Where a car you call (Cars menu, Drive) stands: the nearest spot to x, z, on a road or the lot if there is one, that is clear from
@@ -1138,6 +1148,7 @@
         var e = k <= 0 ? 0.001 : k >= 1 ? 1 : 1 - Math.pow(2, -9 * k) * Math.cos(k * Math.PI * 3.2);
         a.g.scale.set(Math.max(0.001, 0.4 + 0.6 * e), Math.max(0.001, e), Math.max(0.001, 0.4 + 0.6 * e));
         if (k > 0 && !a.burst) { a.burst = true; var b = new THREE.Box3().setFromObject(a.g), c = b.getCenter(new THREE.Vector3()), wdt = Math.min(14, Math.max(3, b.max.x - b.min.x)); W.puff(c.x, 0.5, c.z, 24, 0xffffff, wdt); W.confetti(c.x, 2, c.z, lo ? 50 : 110, wdt); W.sparkle(c.x, 2, c.z, 30, null, 1.6); }
+        if (k >= 1) leafN = -1;   // its trees stand where they stay now (W.leaves)
         return k < 1;
       });
       spark.forEach(function (p) { if (p.t >= p.life) return; p.t += dt; var k = p.t / p.life; p.vy -= p.g * dt; p.s.position.x += p.vx * dt; p.s.position.y += p.vy * dt; p.s.position.z += p.vz * dt; p.s.scale.setScalar(p.sz * (1 - k * 0.6)); p.s.material.opacity = 1 - k * k; if (k >= 1) p.s.visible = false; });
