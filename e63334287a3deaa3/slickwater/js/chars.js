@@ -271,7 +271,10 @@
           '#include <lights_fragment_end>',
           '{ float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);',
           '  float skyK = 0.45 + 0.55 * clamp(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)) * 0.5 + 0.5, 0.0, 1.0);',
-          '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * clothK * 0.5; }'].join('\n'))
+          '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * clothK * 0.5;',
+          // (in the shade: what comes back out of skin is warmer than what went in, and chin and throat have the light of the pavement and of their own chest, or they are dead grey)
+          '  float skinS = skinK * (1.0 - eyeK), downK = 1.0 - (skyK - 0.45) / 0.55; float coolK = smoothstep(0.55, 1.0, uRim.b / max(uRim.r, 1e-4)); reflectedLight.indirectDiffuse *= mix(vec3(1.0), vec3(1.12, 0.985, 0.90), skinS * coolK);',
+          '  reflectedLight.indirectDiffuse += material.diffuseColor * uRim * mix(vec3(0.86, 0.80, 0.76), vec3(1.0, 0.76, 0.62), coolK) * (0.10 + 0.62 * downK * downK) * skinS; }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= mix(1.0, 0.72, skinK); material.specularF90 = mix(0.35, 1.0, max(eyeK, vMat.y));');
     };
     m.customProgramCacheKey = function () { return 'gb-person'; }; RP.Through.on(m);
