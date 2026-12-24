@@ -64,6 +64,9 @@
   // every shaft. Price of the next one: mine.mult * c0 * SHAFT.PG^i * g^hands. Saves keep any
   // hands they already have, even past the cap.
   D.HANDS = { max: 2, c0: 250, g: 8, bonus: 0.25, top: 8 };
+  // gold veins (vein.js): the first after `first` seconds of play, the next `every` after the last was open; `hp` taps, one on the bright spot
+  // counts `spot`; worth `sec` seconds of what the mines earn, `bit` of it at each of `bits` steps and the rest at the end
+  D.VEIN = { first: 75, every: 200, hp: 30, spot: 3, sec: 120, bits: 4, bit: 0.1 };
   D.TAPBURST = { sec: 2, mult: 2 };                // tapping a moving lift or minecart hurries it (2 s); a tapped shaft digs faster for 1 s
   // Manager abilities: double speed for a while, then a rest.
   D.ABILITY = { sec: 30, cd: 180, mult: 2 };
