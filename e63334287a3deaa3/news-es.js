@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Straight to the games on your phone": "Directo a los juegos en tu teléfono",
+    "Tap the new Games button at the top of the phone page to jump right to the search and the game covers.": "Toca el nuevo botón Juegos arriba de la página del teléfono para saltar directo al buscador y a las portadas de los juegos.",
     "Daily Puzzles tell you the whole story": "Los puzles diarios ahora se explican enteros",
     "Every puzzle's description on the Daily Puzzles page now shows in full instead of trailing off.": "La descripción de cada puzle en la página de puzles diarios ahora se ve completa en vez de quedar cortada.",
     "The links at the bottom of the main pages are easier to tap on a phone.": "Los enlaces al final de las páginas principales son más fáciles de tocar en un teléfono.",

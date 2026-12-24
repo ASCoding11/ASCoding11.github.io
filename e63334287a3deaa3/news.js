@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.8', title: 'Straight to the games on your phone', kind: 'fix',
+     items: [
+      'Tap the new Games button at the top of the phone page to jump right to the search and the game covers.']},
     {date: '2026-12-24', version: '2.188.7', title: 'Daily Puzzles tell you the whole story', kind: 'fix',
      items: [
       'Every puzzle\'s description on the Daily Puzzles page now shows in full instead of trailing off.',
