@@ -86,18 +86,21 @@
     }
   });
 
-  // ------------------------------------------------------------------ The way into the small park with the falls on East 51st Street (1971): a step of granite,
-  // a small house of brown brick with a hatch for coffee, and clear domes on the roof of the raised terrace along the west side (The Cultural Landscape Foundation).
-  // The gateway of beams, the terrace itself, the falls, chairs and trees are parks/pocket.js's; the City has a house here, which was a shop until now
-  S('gaBrick', { kind: 0, tex: 'brickold', wall: '#6d5142', rough: 0.9 }); S('gaGran', { kind: 0, tex: 'stone', wall: '#8e8a84', jw: 1.6, jh: 0.5, rough: 0.85 }); S('gaDome', { kind: 0, tex: 'stucco', wall: '#c9d2d4', rough: 0.12, f0: 0.3, grit: 0.05 });
+  // ------------------------------------------------------------------ The way into the small park with the falls on East 51st Street (1971): steps of granite under a trellis of rusty steel,
+  // walls of brown brick, a hatch for coffee, and along the west side a raised terrace under the same trellis with clear domes on it (The Cultural Landscape Foundation).
+  // The falls, chairs and trees are parks/pocket.js's; the City has a house here, which was a shop until now
+  S('gaSteel', { kind: 0, tex: 'stucco', wall: '#5e3c2a', rough: 0.85, metal: 0.2, grit: 0.8 }); S('gaBrick', { kind: 0, tex: 'brickold', wall: '#6d5142', rough: 0.9 }); S('gaGran', { kind: 0, tex: 'stone', wall: '#8e8a84', jw: 1.6, jh: 0.5, rough: 0.85 }); S('gaDome', { kind: 0, tex: 'stucco', wall: '#c9d2d4', rough: 0.12, f0: 0.3, grit: 0.05 });
   L.add('greenacreGate', {
     x: 1285, z: -497, near: 130, local: true, cut: [[1285, -497, 1.5]],
     shell: function (k) {
-      k.box(1283.3, -495.7, 2.6, 3.4, 0, 3, 'gaBrick', P0); k.solid(1283.3, -495.7, 1.3, 1.7, 0, 3);
+      function trellis(x0, z0, x1, z1, y) { var x, z; [x0, x1].forEach(function (a) { k.box(a, (z0 + z1) / 2, 0.16, z1 - z0, y - 0.3, y, 'gaSteel', P0); }); for (z = z0; z <= z1 + 0.01; z += (z1 - z0) / Math.round((z1 - z0) / 0.6)) k.box((x0 + x1) / 2, z, x1 - x0 + 0.5, 0.07, y, y + 0.16, 'gaSteel', P0); }
+      trellis(1282, -497.6, 1298.8, -493.8, 3.6); trellis(1282, -526, 1285, -498.4, 3.6); k.box(1283.3, -495.7, 2.6, 3.4, 0, 3, 'gaBrick', P0); k.solid(1283.3, -495.7, 1.3, 1.7, 0, 3);
+      [1288.2, 1298.7].forEach(function (x) { k.box(x, -495.7, 0.4, 3.6, 0, 2.2, 'gaBrick', P0); k.solid(x, -495.7, 0.2, 1.8, 0, 2.2); });
+      [[1290.8, -497.5], [1296, -497.5], [1290.8, -493.9], [1296, -493.9], [1285, -526], [1285, -519], [1285, -512], [1285, -505]].forEach(function (q) { k.box(q[0], q[1], 0.14, 0.14, 0, 3.4, 'gaSteel', P0); k.solid(q[0], q[1], 0.08, 0.08, 0, 3.4); });
     },
     detail: function (k) {
       E.front(k, 's', 1283.3, -494); E.pane(k, -0.9, 0.9, 1.05, 2.3, 0.03, 'lobby'); k.box(0, 0.25, 2, 0.5, 0.98, 1.05, 'gaGran', P0); k.at();
-      for (var z = -514.4; z < -498; z += 2.32) k.lathe(1283.1, z, [[0.95, 4.97], [0.85, 5.23], [0.5, 5.41], [0, 5.47]], 10, 'gaDome'); k.box(1293.4, -493.2, 9.6, 0.5, 0.1, 0.2, 'gaGran', P0);
+      for (var z = -524; z < -499; z += 2.4) k.lathe(1283.5, z, [[0.95, 3.76], [0.85, 4.02], [0.5, 4.2], [0, 4.26]], 10, 'gaDome'); k.box(1293.4, -493.2, 9.6, 0.5, 0.1, 0.2, 'gaGran', P0);
       [1289.2, 1297.7].forEach(function (x) { E.planter(k, x, -494.3, 1, 1, 0.65, 'gaGran', 'hedge'); });
     }
   });

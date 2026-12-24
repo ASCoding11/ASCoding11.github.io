@@ -7,7 +7,7 @@
  *
  * HOW MUCH. A job asks for about two and a half minutes of work at the player's own axe, stack and boots (work, below), so it stays
  * that long on day 30: a tree that takes one blow today counts for less than it did on day 1, and there are more of them to
- * fell. A wood the axe is still far too weak for (HARD seconds a tree) is never asked for.
+ * fell. But never more than 40 trees, 200 logs or 100 planks: players called 80 trees a chore (December 2026). A wood the axe is still far too weak for (HARD seconds a tree) is never asked for.
  *
  * THE PRIZES are three-minute boosts. Ten minutes of x2 three times a day opened the fourth lumberjack 22% sooner (scripted
  * players, eight seeds, twelve days); three minutes open it 14% sooner in minutes played, and everything else by less than 9%.
@@ -37,7 +37,7 @@
   function pick(c, day) { var w = woods(c); w = w.length > 3 ? w.slice(-4) : w; return w[day % w.length] || 'pine'; }   // one of the newest four
   function areas(c) { return D.AREAS.filter(function (a) { return D.TREES.some(function (t, i) { return t.a === a.id && c.treeOn(i) && can(c, t.sp); }); }).length; }
   function stack(c) { var sp = easy(c); return c.stackCap() / D.SPECIES[sp].logs * work(c, sp); }   // seconds to fill the stack and empty it
-  function logs(c, sp) { return between(20, 600, SEC / work(c, sp) * D.SPECIES[sp].logs, 5); }
+  function logs(c, sp) { return between(20, 200, SEC / work(c, sp) * D.SPECIES[sp].logs, 5); }
   function wood(map) { return function (c, j) { return { w: say(map[j.a] || '') }; }; }
   function isWood(e, j) { return e.sp === j.a; }
   // seconds for a tree in every area, walking a ring round the camp from one near tree to the next, with time to spare
@@ -54,22 +54,22 @@
     return 5 * Math.max(2, Math.ceil(1.6 * s / 5));
   }
   function stack(c) { var sp = easy(c); return c.stackCap() / D.SPECIES[sp].logs * work(c, sp); }   // seconds to fill the stack and empty it
-  function logs(c, sp) { return between(20, 600, SEC / work(c, sp) * D.SPECIES[sp].logs, 5); }
+  function logs(c, sp) { return between(20, 200, SEC / work(c, sp) * D.SPECIES[sp].logs, 5); }
   function wood(map) { return function (c, j) { return { w: say(map[j.a] || '') }; }; }
   function isWood(e, j) { return e.sp === j.a; }
 
   var LIST = [
     // the axe
-    { id: 'wood', g: 'chop', on: 'fell', a: pick, keep: can, hit: isWood, v: wood(TREES), n: function (c, sp) { return between(4, 90, SEC / work(c, sp)); }, t: 'Fell {n} {w}', how: 'With your own axe. The trees your lumberjacks fell do not count.' },
-    { id: 'fell', g: 'chop', on: 'fell', n: function (c) { return between(10, 120, SEC / work(c, easy(c))); }, t: 'Fell {n} trees yourself', how: 'Any wood. Empty your arms at the sawmill when they are full.' },
-    { id: 'kinds', g: 'chop', on: 'fell', key: function (e) { return e.sp; }, per: 12, n: function (c) { return Math.min(4, woods(c).length); }, ok: function (c) { return woods(c).length > 1; }, t: 'Fell {p} trees of each of {n} woods', how: 'Pick the woods you like, and fell enough of each with your own axe.' },
+    { id: 'wood', g: 'chop', on: 'fell', a: pick, keep: can, hit: isWood, v: wood(TREES), n: function (c, sp) { return between(4, 40, SEC / work(c, sp)); }, t: 'Fell {n} {w}', how: 'With your own axe. The trees your lumberjacks fell do not count.' },
+    { id: 'fell', g: 'chop', on: 'fell', n: function (c) { return between(10, 40, SEC / work(c, easy(c))); }, t: 'Fell {n} trees yourself', how: 'Any wood. Empty your arms at the sawmill when they are full.' },
+    { id: 'kinds', g: 'chop', on: 'fell', key: function (e) { return e.sp; }, per: 8, n: function (c) { return Math.min(4, woods(c).length); }, ok: function (c) { return woods(c).length > 1; }, t: 'Fell {p} trees of each of {n} woods', how: 'Pick the woods you like, and fell enough of each with your own axe.' },
     { id: 'quick', g: 'chop', on: 'fell', most: true, hit: function (e) { return e.quick; }, v: function () { return { q: QUICK }; }, n: function (c) { return rush(c); }, ok: function (c) { return rush(c) >= 4; }, t: 'Fell {n} trees within {q} seconds', how: 'Start with empty arms and trees that stand close together. You can try as often as you like.' },
     // the haul
     { id: 'logs', g: 'haul', on: 'log', n: function (c) { return logs(c, easy(c)); }, t: 'Take {n} logs to the sawmill', how: 'Any wood, carried by you. What your helpers bring does not count.' },
     { id: 'logsof', g: 'haul', on: 'log', a: pick, keep: can, hit: isWood, v: wood(LOGS), n: logs, ok: function (c) { return woods(c).length > 1; }, t: 'Take {n} {w} to the sawmill', how: 'Fell the trees, pick up the logs and carry them across the camp yourself.' },
     { id: 'full', g: 'haul', on: 'full', n: function (c) { return between(3, 12, SEC / stack(c)); }, t: 'Take {n} full stacks to the sawmill', how: 'Fill your arms with logs until no more fit, then walk to the sawmill.' },
     { id: 'fullrow', g: 'haul', on: 'full', gap: 75, n: function (c) { return between(3, 8, SEC / stack(c)); }, ok: function (c) { return stack(c) <= 45; }, t: 'Take {n} full stacks in a row', how: 'To the sawmill, each one within {s} seconds of the last. Too slow and the count starts again.' },
-    { id: 'planks', g: 'haul', on: 'plank', n: function (c) { return between(20, 200, 7 * c.stackCap(), 5); }, ok: function (c) { return c.stOpen('shop'); }, t: 'Take {n} planks to the workshop', how: 'Pick them up beside the sawmill and drop them off at the workshop yourself.' },
+    { id: 'planks', g: 'haul', on: 'plank', n: function (c) { return between(20, 100, 4 * c.stackCap(), 5); }, ok: function (c) { return c.stOpen('shop'); }, t: 'Take {n} planks to the workshop', how: 'Pick them up beside the sawmill and drop them off at the workshop yourself.' },
     // the counter
     { id: 'serve', g: 'camp', on: 'serve', n: 6, t: 'Serve {n} customers from your arms', how: 'Carry planks or furniture to the counter and stand there. A customer counts when nothing they take comes off the shelf.' },
     { id: 'own', g: 'camp', on: 'own', n: function (c) { return between(15, 100, 3 * c.stackCap(), 5); }, t: 'Sell {n} pieces from your own arms', how: 'Pick up planks or furniture and stand at the counter with them.' },

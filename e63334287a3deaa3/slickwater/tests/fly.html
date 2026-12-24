@@ -2,7 +2,7 @@
 <!--
   A camera in the city without the game round it, for looking at the map: fly.html?q=high&x=0&z=20&y=1.7&yaw=0&pitch=0
     q low|medium|high · reach: how far tiles come in (m) · fov · h: the hour (0 to 24) · weather: clear, rain … · wet, night, lit: 0 to 1
-    with: the lines of js/list.js to load (base light city streets landmarks)
+    with: the lines of js/list.js to load (base light city streets landmarks) · bare=1: no line of numbers in the picture
   yaw and pitch are the camera's own, in degrees: 0 looks uptown (-z), 90 looks east (+x). Drag to look, WASD to fly, Q and E down and up.
   window.__go({ x, y, z, yaw, pitch }) moves it; window.__ready is true once everything near it is in and drawn.
   at=7 Av & W 38 St, up, right, 20, 10 (also __go({ at: '…' })): on 7 Av by W 38 St, looking uptown (up down east west), on the right sidewalk
@@ -28,12 +28,17 @@
   }
   window.__cam = cam; window.__ready = false; window.__go = function (o) { if (o.at) { var w = where(o.at); delete o.at; for (var i in w) if (o[i] == null) o[i] = w[i]; } for (var k in o) cam[k] = k === 'yaw' || k === 'pitch' ? o[k] * Math.PI / 180 : o[k]; still = 0; window.__ready = false; };
   s.src = 'js/list.js'; s.setAttribute('data-with', P.get('with') || 'base light city streets landmarks'); s.onload = function () { SCRIPTS.then(go).catch(function (e) { console.error(e && e.stack || e); }); }; document.head.appendChild(s);
+  // does the camera stand in a house? (pictures from in there show roofs without walls, which look like mistakes and aren't)
+  function inside() {
+    if (cam.y > 60 || !RP.City.tiles) return false; if (cam.y < 4 && RP.City.kind(cam.x, cam.z) === 254) return true; if (RP.City.height(cam.x, cam.z) > cam.y + 0.3) return true;
+    return (RP.W && RP.W.boxes || []).some(function (b) { if (!b || b.y0 > cam.y || b.y1 < cam.y || b.hx < 1 || b.hz < 1) return false; var dx = cam.x - b.x, dz = cam.z - b.z, s = Math.sin(b.yaw || 0), c = Math.cos(b.yaw || 0); return Math.abs(dx * c - dz * s) < b.hx && Math.abs(dx * s + dz * c) < b.hz; });
+  }
   function go() {
     var R = RP.R; R.init(document.getElementById('view')); R.renderer.debug.checkShaderErrors = true; RP.G.focus = cam;
     return RP.sys.load().then(function () {
       if (P.get('at')) window.__go({ at: P.get('at') }); RP.sys.run('init'); if (P.get('h')) RP.Clock.set(+P.get('h')); if (P.get('weather')) RP.Weather.set(P.get('weather'), 0); if (P.get('wet')) RP.Weather.wet = +P.get('wet'); if (P.get('night')) RP.night = +P.get('night');
       R.camera.far = R.q.far; R.camera.near = 0.2; R.camera.fov = n('fov', 62); R.camera.updateProjectionMatrix(); if (P.get('reach')) RP.City.reach = [+P.get('reach'), 320]; RP.CityLight.now = true; if (RP.Landmarks) RP.Landmarks.now = true;
-      var last = performance.now(), info = document.getElementById('i'), t = 0;
+      var last = performance.now(), info = document.getElementById('i'), t = 0; if (P.get('bare')) info.style.opacity = 0;
       (function frame() {
         requestAnimationFrame(frame); var now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now; var v = (keys.ShiftLeft ? 90 : 18) * dt, f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0), r = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
         cam.x += (Math.sin(cam.yaw) * f + Math.cos(cam.yaw) * r) * v; cam.z += (-Math.cos(cam.yaw) * f + Math.sin(cam.yaw) * r) * v; cam.y = Math.max(window.RP && RP.Cuts && RP.Cuts.at(cam.x, cam.z) ? RP.City.floor(cam.x, cam.z) + 0.3 : 0.3, cam.y + ((keys.KeyE ? 1 : 0) - (keys.KeyQ ? 1 : 0)) * v);
@@ -41,7 +46,7 @@
         RP.sys.run('frame', dt, dt, false);
         if (P.get('test') && RP.City.missing) { window.__miss = RP.City.missing; return; }
         RP.Sky.dome.position.copy(R.camera.position); RP.Sky.dome.scale.setScalar(3500); R.followSun(R.camera.position); R.draw(dt);
-        info.textContent = 'x ' + cam.x.toFixed(0) + ' z ' + cam.z.toFixed(0) + ' y ' + cam.y.toFixed(1) + ' yaw ' + (cam.yaw * 57.3).toFixed(0) + ' | tiles ' + RP.City.count + ' calls ' + R.stats.calls + ' tris ' + (R.stats.tris / 1000 | 0) + 'k ' + (1000 / Math.max(1, dt * 1000) | 0) + ' fps' + (P.get('test') ? '' : '\nms of script, average/worst: ' + RP.sys.cost());
+        info.textContent = 'x ' + cam.x.toFixed(0) + ' z ' + cam.z.toFixed(0) + ' y ' + cam.y.toFixed(1) + ' yaw ' + (cam.yaw * 57.3).toFixed(0) + ' | tiles ' + RP.City.count + ' calls ' + R.stats.calls + ' tris ' + (R.stats.tris / 1000 | 0) + 'k ' + (1000 / Math.max(1, dt * 1000) | 0) + ' fps' + (window.__ready && inside() ? ' STANDS INSIDE A HOUSE' : '') + (P.get('test') ? '' : '\nms of script, average/worst: ' + RP.sys.cost());
         if (!RP.City.missing && !(RP.Landmarks && RP.Landmarks.busy && RP.Landmarks.busy(cam.x, cam.z, 420, 999)) && (!RP.Far || RP.Far.ready || P.get('far') === '0') && ++still > 3) window.__ready = true;   // (far=0: don't wait for the skyline)
       })();
     });
