@@ -638,5 +638,9 @@
 {"area": "chelsea", "name": "Tenth Avenue at 27th", "at": [-825, 1.7, 1430, 0, 10]},
 {"area": "chelsea", "name": "The galleries on 25th Street", "at": [-900, 1.7, 1593, 270, 10]},
 {"area": "chelsea", "name": "Tammany Hall's glass roof", "at": [895, 14, 2205, 125, 14]},
+{"area": "downtown", "name": "Battery Park City's north end from the river", "at": [-120, 40, 5200, 70, 8]},
+{"area": "downtown", "name": "Rector Place, looking at the river", "at": [300, 2, 6010, 250, 15]},
+{"area": "downtown", "name": "Southbridge Towers", "at": [1410, 60, 5480, 280, 0]},
+{"area": "downtown", "name": "Broadway's old towers over City Hall Park", "at": [700, 160, 5020, 120, -15]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
