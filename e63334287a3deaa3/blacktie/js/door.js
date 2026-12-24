@@ -41,7 +41,7 @@
   // the harbour's men, ordinary guards: [id, type, x, z, y or null, yaw]
   var HARBOUR = [['h1', 'sentry', -6, 13, null, 1.2], ['h2', 'sentry', 7.5, 15.5, null, -1.4], ['h4', 'sentry', 21, 25.5, null, -1.8], ['h5', 'sentry', 30, 26, null, -1.8]];
   var LATE = [['sentry', 32, 40], ['sentry', 33, 53]];   // (they come along the mole as you set out for it)
-  var LOCK = 84, COMERS = [4, 17, 30, 62], LAMPS = [39, 59], SIGNAL = { easy: 22, normal: 15, hard: 11 }, LANDED = [5, 9];   // s she needs for the lock on the launch's chain; when somebody comes for her meanwhile, when one comes to signal, how long his lamp has to burn, and when those he has called come
+  var LOCK = 84, COMERS = [4, 16, 28, 44, 62], LAMPS = [30, 56], SIGNAL = { easy: 16, normal: 11, hard: 8 }, LANDED = [5, 9], LATE = { easy: 34, normal: 24, hard: 18 };   // s she needs for the lock on the launch's chain; when somebody comes for her meanwhile, when one comes to signal, how long his lamp has to burn, and when those he has called come
   var OUTS = [V(-27, 12), V(-5, -66), V(62, -12, 13), V(8, -10), V(33, 30), V(18, -40), V(-36, -26)];   // where she would be led to: a car, a lane, a side door
   var SEA = { high: [V(-37, 54, 0), V(-36, 84, 0), V(-34, 230, 0)], harbour: [V(10, 74, 0), V(-15, 103, 0), V(-34, 230, 0)] };   // round the rocks off the beach, or round the end of the breakwater
   var _v = new T.Vector3(), _s = new T.Vector3();
@@ -264,16 +264,16 @@
     if (flat(g.pos, g.home) > 1 && !(g.stuckT > 3)) { mv = RP.AI.goTo(g, g.home.x, g.home.z, dt); RP.AI.moveBody(g, mv.dx, mv.dz, 1.6, dt, true); return; }
     g.speed = M.approach(g.speed, 0, 8, dt); if (g.looks) g.yaw = M.approachAngle(g.yaw, g.looks[Math.floor(g.lt / 4.6) % g.looks.length], 1.8, dt); else g.yaw += Math.sin(g.lt * 0.7) * 0.5 * dt;
   }
-  function giveUp(m, g) { if (m.tl.after === g) { m.tl.after = null; m.tl.meter = 0.25; m.tl.safe = G.time + 2.5; } unmark(g); g.mode = 'post'; g.path = null; g.stuckT = 0; g.sent = false; if (g.plain) { g.seeks = false; g.brain = null; } }
+  function giveUp(m, g) { if (m.tl.after === g) { m.tl.after = null; m.tl.meter = 0.25; m.tl.safe = G.time + 2.5; } unmark(g); g.blind = G.time + 20; g.mode = 'post'; g.path = null; g.stuckT = 0; g.sent = false; if (g.plain) { g.seeks = false; g.brain = null; } }
   // he is sure it is her
   function spotted(m, g, how) {
     var tl = m.tl; if (tl.after || tl.captor || m.losing) return; if (!g.brain) { if (!g.seeks) g.plain = true; RP.AI.release(g); g.state = 'idle'; g.sus = null; g.act = null; g.path = null; g.crouch = 0; hunter(m, g, 'call'); }
-    g.mode = 'call'; g.t = 0; tl.after = g; tl.nora.back = tl.nora.lead = null; tl.meter = 1; RP.Audio.ui('alert'); RP.emit('sub', 'Sentry: There! That is her!', 2.6, true); RP.emit('callout', 'He has seen Nora: get between them');
+    g.mode = 'call'; g.t = 0; if (tl.nora.mode === 'lock') g.sent = true; tl.after = g; tl.nora.back = tl.nora.lead = null; tl.meter = 1; RP.Audio.ui('alert'); RP.emit('sub', 'Sentry: There! That is her!', 2.6, true); RP.emit('callout', 'He has seen Nora: get between them');
     once(m, 'seen', function () { radio(m, 1.4, 'Radio: Stop him before he reaches her, or run, and take her with you.', 4, true); });
   }
   function grab(m, g) {
     var tl = m.tl, c = tl.nora; tl.after = null; tl.captor = g; g.mode = 'hold'; g.t = 0; g.path = null; c.mode = 'held'; c.alive = false; c.spot = c.lift = null; g.lift = null;   // (not alive: for as long as he has her no blow or bullet meant for him stops at her)
-    m.own.caught++; tl.total = tl.clock = RP.settings.difficulty === 'hard' ? HARD : CLOCK; if (RP.Goals.lose) RP.Goals.lose('safe');
+    m.own.caught++; tl.total = tl.clock = tl.called ? LATE[RP.settings.difficulty] || LATE.normal : RP.settings.difficulty === 'hard' ? HARD : CLOCK; if (RP.Goals.lose) RP.Goals.lose('safe');
     var P = G.player.pos, best = null, bs = -1e9; OUTS.forEach(function (o) { var d = flat(o, g.pos); if (d < 14 || d > 75) return; var s = flat(o, P) - d * 0.4; if (s > bs) { bs = s; best = o; } }); g.to = best;
     RP.Audio.ui('alert'); RP.HUD.objective('Free Nora', 'Stop the man who has her: from behind, with your fists, or any way you like.'); say('Nora: Let go! I have not finished the wages!', 3); once(m, 'held', function () { radio(m, 2.6, 'Radio: They have her. He is walking her to a car. Stop him.', 4, true); });
     g.sent = false;
@@ -297,7 +297,7 @@
     if (!up || tl.after) { if (!tl.after) tl.meter = Math.max(0, tl.meter - dt * 0.2); tl.spied = null; return; }
     if ((tl.eT -= dt) <= 0) {
       tl.eT = 0.1; tl.spy = 0; tl.spied = null; c.vis = c.low ? 0.6 : 1; c.stealth = c.low; c.aiming = c.fireHeld = false;
-      G.guards.forEach(function (g) { if (!calm(g) || g.mode === 'lamp' || far(g.pos, c.pos) > 20 || Math.abs(g.pos.y - c.pos.y) > 6) return; var k = RP.AI.sight(g, c); if (k > tl.spy) { tl.spy = k; tl.spied = g; } });
+      G.guards.forEach(function (g) { if (!calm(g) || g.mode === 'lamp' || g.blind > G.time || far(g.pos, c.pos) > 20 || Math.abs(g.pos.y - c.pos.y) > 6) return; var k = RP.AI.sight(g, c); if (k > tl.spy) { tl.spy = k; tl.spied = g; } });
       if (G.time < tl.safe) { tl.spy = 0; tl.spied = null; }
     }
     if (tl.spied) { tl.meter = Math.min(1, tl.meter + (0.16 + tl.spy * 0.95) * dt); tl.rise = true; if (tl.meter >= 1) spotted(m, tl.spied); } else tl.meter = Math.max(0, tl.meter - dt * 0.16);
@@ -353,7 +353,7 @@
     var tl = m.tl, g = tl.lampMan; if (tl.ashore && tl.ashore.length && G.time > tl.ashore[0] && m.step === 5 && send(m)) tl.ashore.shift(); if (!g) return; var on = g.alive && !g.down && g.brain && g.mode === 'lamp' && !(g.stagger > 0);
     if (!on) { tl.lampMan = null; tl.lamp.visible = false; unmark(g); if (!m.losing) RP.emit('callout', 'No signal: well done'); return; }
     var s = Math.sin(g.yaw), k = Math.cos(g.yaw); tl.lamp.visible = !!g.lit && (G.time * 1.6) % 1 < 0.6; tl.lamp.position.set(g.pos.x + s * 0.42, g.pos.y + 1.45, g.pos.z + k * 0.42);
-    if (g.lit && (tl.sig -= dt) <= 0) { tl.sig = 0; g.mode = 'post'; g.lit = false; tl.lampMan = null; tl.lamp.visible = false; unmark(g); tl.ashore = LANDED.map(function (t) { return G.time + t; }); RP.Audio.ui('alert'); RP.emit('callout', 'He has signalled: two more are coming'); RP.emit('sub', tl.did.lamp2 ? 'Radio: Another signal, and two more of them.' : 'Radio: Their boat has seen the lamp and put two men ashore. They will go for Nora. Next time, stop him before he is done.', 5.5, true); tl.did.lamp2 = 1; }
+    if (g.lit && (tl.sig -= dt) <= 0) { tl.sig = 0; tl.called = true; g.mode = 'post'; g.lit = false; tl.lampMan = null; tl.lamp.visible = false; unmark(g); tl.ashore = LANDED.map(function (t) { return G.time + t; }); RP.Audio.ui('alert'); RP.emit('callout', 'He has signalled: two more are coming'); RP.emit('sub', tl.did.lamp2 ? 'Radio: Another signal, and two more of them.' : 'Radio: Their boat has seen the lamp and put two men ashore. They will go for Nora. Next time, stop him before he is done.', 5.5, true); tl.did.lamp2 = 1; }
   }
   // somebody comes straight for her, from out of sight
   function send(m) {
