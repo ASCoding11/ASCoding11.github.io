@@ -7,9 +7,9 @@ const a = await ev(() => { const S = RP.Screens, M = RP.ScreenMap, L = RP.Landma
   const ids = new Set(Object.keys(RP.missions.list)), unknown = ids.size ? S.NEWS.filter(n => n[0] && !ids.has(n[0])).map(n => n[0]) : ['no list of missions'], es = document.documentElement.lang === 'es' || localStorage.getItem('backroom:lang') === 'es' ? S.NEWS.filter(n => RP.t(n[1]) === n[1]).length : 0;
   return { n: S.list.length, tris: S.tris, ads: M.ads.length, bad, unknown, es, big: L.list.filter(o => o.tris > 4000).map(o => o.id + ' ' + o.tris), land: L.tris }; });
 log(JSON.stringify(a)); ok('every screen has something to show', !a.bad.length); ok('headlines belong to missions', !a.unknown.length); ok('headlines are translated', !a.es); ok('screens under 12k triangles', a.tris < 12000);
-// a sign that a building asks for after the start stays black: what comes and goes with its square (local) must have had its signs listed before (L.ts.late in timessquare.js)
+// a sign that a building asks for after the start stays black: what comes and goes with its square (local) must have had its signs listed before (L.ts.late in timessquare.js; o.named: landmarks.js built it once before the start for that)
 const dark = await ev(() => { const S = RP.Screens, add = S.add, piece = S.piece, out = []; let n = 0; S.add = function () { n++; return add.apply(S, arguments); }; S.piece = function () { n++; return piece.apply(S, arguments); };
-  RP.Landmarks.list.filter(o => o.local).forEach(o => { n = 0; RP.Landmarks.weigh(o); if (n) out.push(o.id + ' ' + n); }); S.add = add; S.piece = piece; return out; });
+  RP.Landmarks.list.filter(o => o.local && !o.named).forEach(o => { n = 0; RP.Landmarks.weigh(o); if (n) out.push(o.id + ' ' + n); }); S.add = add; S.piece = piece; return out; });
 ok('no building that loads later has a dark sign' + (dark.length ? ': ' + dark.join(', ') : ''), !dark.length);
 // what a mission may ask of the screens, the light they report, and the red steps (climbed at a run, by the way that stays free between those who sit; the railing at the top holds)
 if (want.includes('square')) {

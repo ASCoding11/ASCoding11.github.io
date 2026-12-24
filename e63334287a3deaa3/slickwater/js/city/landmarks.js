@@ -495,7 +495,7 @@
     var only = /[?&]lm=([^&]+)/.exec(location.search); only = only && only[1].split(','); (L.before || []).forEach(function (f) { try { f(); } catch (e) { console.error('landmarks', e); } });
     // one mesh for each part of town and each bridge, so what is behind you costs nothing (o.group, o.seen: metres from which it is left out)
     // (screens.js wants to know every screen and shop window before the first picture, and they are named while a shell is built: so each of these is built once now and thrown away)
-    L.list.forEach(function (o) { if (HID.indexOf(o.id) < 0 || o.group || o.seen || only && only.indexOf(o.id) < 0) return; o.local = true; var k = new Kit(o, 0); try { k.at(); o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } });
+    L.list.forEach(function (o) { if (HID.indexOf(o.id) < 0 || o.group || o.seen || only && only.indexOf(o.id) < 0) return; o.local = o.named = true; var k = new Kit(o, 0); try { k.at(); o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } });
     var G = {}, C = RP.City; L.shells = []; L.tris = 0; L.squares = {};
     L.list.forEach(function (o, j) {
       o.j = j; if (only && only.indexOf(o.id) < 0) { o.off = true; return; } (o.cut || []).forEach(function (c, n) { var id = 'lm-' + o.id + n; C.cut(id, c[0], c[1], c[2] || 2, c[3]); if (o.local) C.cuts[id].local = true; });
