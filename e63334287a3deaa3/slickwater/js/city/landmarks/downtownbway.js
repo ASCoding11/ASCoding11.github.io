@@ -108,7 +108,7 @@
   town('b55', { h: 7, p: 'fdP', g: 'fdG', bay: 4.6, n: '55', to: [[770, 6085], [680, 6082]], shell: function (k) { shaft(k, 'b55', 7, function (l, i, a, b, c, d) { return l[0] > 100 ? 'fdP' : 'fdR'; }, 'fdP'); } });
 
   // 45 Broadway (1983): tan brick with small windows, its uptown corners stepped like a saw
-  T('feB', '#85735f', { bay: 2.3, fh: 3.75, w: 1.35, h: 1.8, sill: 1, mu: '#33302c' }, 'brickbuff'); F('feP', '#85735f', {}, 'brickbuff'); glassy('feG', '#85735f', '#2f2c29', {});
+  T('feB', '#776656', { bay: 1.6, fh: 3.75, w: 1.56, h: 1.9, sill: 1, mu: '#33302c', gl: '#93a9b6' }, 'brickbuff'); F('feP', '#776656', {}, 'brickbuff'); glassy('feG', '#776656', '#2f2c29', {});
   D.b45.l.forEach(function (l) { var c = D.b45.c; if (l[0] > 40 && l[0] < 45) l[2] = [-25.1, 15.6, 24.2, 16.3, 24.9, 5.3, 20.2, 5.2, 20.2, 0.7, 15.6, 0.6, 15.6, -4, 11.1, -4.1, 11.1, -8.4, -11.6, -8.8, -11.6, -4.3, -16.1, -4.4, -16.1, 0.2, -20.6, 0.1, -20.6, 4.7, -25, 4.6].map(function (v, i) { return v + c[i % 2]; }); });
   town('b45', { h: 6.4, p: 'feP', g: 'feG', bay: 4.6, n: '45', to: [[770, 6121], [670, 6119]], shell: function (k) { shaft(k, 'b45', 6.4, function (l, i, a, b, c, d) { return l[0] > 120 || len(a, b, c, d) < 2.2 ? 'feP' : 'feB'; }, 'feP'); } });
 

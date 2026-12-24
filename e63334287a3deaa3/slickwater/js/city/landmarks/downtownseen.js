@@ -38,7 +38,13 @@
     // ---- Nassau Street
     '63 Nassau': { k: 'i', t: 's', c: 'tan', st: 5, n: [2, 3] },   // weathered tan iron, tall arches
     '90 Nassau': { c: ['brickbuff', '#a5885c', '#43554d'], cor: 'dsIron', esc: 1 },   // honey-yellow brick and stone, green iron in the bays
-    '130 Fulton': { c: ['brickbuff', '#ad9670', '#3c4a44'] }, '85 Nassau': { k: 'i', t: 'c', c: 'black', st: 5 }   // tan brick over cream stone (its round corner is not built); a black front beside it
+    '130 Fulton': { c: ['brickbuff', '#ad9670', '#3c4a44'] }, '85 Nassau': { k: 'i', t: 'c', c: 'black', st: 5 },   // tan brick over cream stone (its round corner is not built); a black front beside it
+    '102 Fulton': { k: 'i', t: 'w', c: 'white', n: [1, 9], st: 8 },   // pale front, three broad bays of three
+    '26 Beaver': { k: 's', t: 'neo', c: ['stone', '#8f887c', '#3f3d3a'], arch: 0 },   // dark grey stone and brick
+    '64 Fulton': { k: 'b', t: 'loft', c: ['brickbuff', '#a5815c', '#3a3a36'], st: 11 },   // orange-tan brick (its two lower floors of dark green iron are not built)
+    '156 Front': { k: 'b', t: 'loft', c: ['brick', '#5e4038', '#3b3a38'], st: 6 },   // dark red-brown brick, windows in pairs
+    '84 William': { k: 's', t: 'neo', c: ['stone', '#b9ae97', '#4a4943'], arch: 0 },   // 2016: cream stone; its cut-stone foot and the round turret on the roof are not built
+    '62 William': { k: 'b', t: 'loft', c: ['brickbuff', '#857867', '#4a4a46'], n: [0, 2, 2, 8, 1, 1], st: 9 }   // 2024: the plain brown-grey house on the right
   };
   V.LOFTS.forEach(function (G) { G.forEach(function (r) {
     var o = W[r[0]], n; if (!o || r[2] < 4470) return; o.used = 1; if (o.k) r[5] = o.k; if (o.t) r[6] = o.t; if (o.st) r[8] = o.st; if (o.n) r[10] = o.n; if (o.H) r[4] = o.H; if (o.cor) r.cor = o.cor; if (o.arch != null) r[9] = r[9] & ~2 | (o.arch ? 2 : 0); if (o.esc != null) r[9] = r[9] & ~8 | (o.esc ? 8 : 0);

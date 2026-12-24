@@ -1,5 +1,5 @@
 /*
- * 388 Greenwich Street (1988), the big tower over the west of Tribeca: long fronts of beige stone in a tight grid of windows, both ends of ribbed dark glass, a shed of pale green copper in two
+ * 388 Greenwich Street (1988), the big tower over the west of Tribeca: long fronts of beige stone in a tight grid of windows, both ends of ribbed blue glass (a photo of 2024), a shed of pale green copper in two
  * halves on the roof; beside it the low wing with lawns on its roof. Shapes from the laser scan of 2017 and the City's roofs, fronts from the government's aerial photos (tools/photos/air.py).
  */
 (function () {
@@ -11,7 +11,7 @@
   });
   function T(id, wall, o) { S(id, Object.assign({ kind: 1, tex: 'stone', wall: wall, mu: '#33363a', n: 1, dep: 0.35, px: 1, py: 1, fr: 0.05, jw: 0, jh: 1.3, rough: 0.8, bl: 0.3, e: 0.9, bay: 4.05, fh: 3.95, w: 2.55, h: 2.65, sill: 0.7 }, o)); }
   T('gwS', '#a89a88', {}); T('gwB', '#a89a88', { fh: 7, w: 2.9, h: 5.6, sill: 0.4, py: 2, bl: 0, lit: 2 }); T('gwT', '#a89a88', { fh: 4.6, w: 3.3, h: 3.8, sill: 0.3, dep: 0.8, lit: 0.6 });
-  T('gwG', '#4e565b', { bay: 1.55, w: 1.44, h: 3.55, sill: 0.2, dep: 0.08, e: 0, mu: '#6d7376', gl: '#a7b0b5', f0: 0.1, bl: 0.15, jh: 0 }); T('gwW', '#3d444a', { bay: 3, fh: 4.4, w: 2.85, h: 3.6, sill: 0.4, dep: 0.1, e: 0.1, n: 2, mu: '#5f676b', gl: '#94a2ab', f0: 0.1, bl: 0.15, jh: 0 });
+  T('gwG', '#5b7688', { bay: 1.55, w: 1.44, h: 3.55, sill: 0.2, dep: 0.08, e: 0, mu: '#83939c', gl: '#a9c9dc', f0: 0.25, bl: 0.35, jh: 0 }); T('gwW', '#5b7688', { bay: 3, fh: 4.4, w: 2.85, h: 3.6, sill: 0.4, dep: 0.1, e: 0.1, n: 2, mu: '#83939c', gl: '#a9c9dc', f0: 0.25, bl: 0.35, jh: 0 });
   S('gwP', { kind: 0, tex: 'stone', wall: '#ab9e8c', jw: 1.6, jh: 1.3, rough: 0.8 }); S('gwC', { kind: 0, tex: 'stucco', wall: '#93ab9f', rough: 0.6 }); S('gwD', { kind: 0, tex: 'stucco', wall: '#3f4547', rough: 0.6 }); S('gwGr', { kind: 0, tex: 'meadow', wall: '#5f7440' });
   L.town('green388', { local: false, near: 0, high: 110, shell: function (k) {
     var l = D.green388.l, C = D.green388.c, i, U = [0.925, -0.38];
