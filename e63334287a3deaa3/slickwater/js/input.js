@@ -21,7 +21,7 @@
  *   Every key and button can be changed in Controls: I.bind, I.unbind, I.binds, and I.label(action, pad) for what to print in a prompt.
  * Gamepad (standard layout), before any change: left stick move, click it to sprint; right stick look, click it for stealth; LT aim,
  *   RT fire, A jump, B melee, X reload, Y use, LB wheel (a quick tap: the weapon before), RB cover, d-pad up phone / down throw / left Mara or Jonah /
- *   right camera, View map, Start pause. In a car: RT go, LT brake, RB handbrake, LB aim and fire, B weapons, left stick click horn, d-pad down radio. Drop is on nothing until you give it a button.
+ *   right camera, View map, Start pause. In a car: RT go, LT brake, RB handbrake, LB aim and fire, B weapons, left stick click horn, d-pad down radio, click the right stick: look back, d-pad right the view. Drop is on nothing until you give it a button.
  * Touch: a move stick on the left (push past its ring to sprint), drag on the right to look, and buttons; in a car the
  *   stick steers and Go and Brake are buttons (actions go and stop).
  */
@@ -217,7 +217,7 @@
   I.firstPad = firstPad;
   function val(gp, n) { var b = gp.buttons[n]; return b ? b.pressed ? Math.max(b.value || 0, 0.5) : b.value || 0 : 0; }
   // in a car these are the same for everyone: LB aims and fires, RB the handbrake, B the weapons, a click of the left stick the horn, d-pad down the next station; the triggers drive
-  var CAR = { 1: ['wheel'], 4: ['aim', 'fire'], 5: ['jump'], 6: [], 7: [], 10: ['horn'], 13: ['radio'] };
+  var CAR = { 1: ['wheel'], 4: ['aim', 'fire'], 5: ['jump'], 6: [], 7: [], 10: ['horn'], 11: ['stealth'], 13: ['radio'], 15: ['camera'] };   // (stealth at the wheel: look back)
   I.update = function (dt) {
     prev = now; now = I.now = {}; if (I.capture) { tapped = {}; fresh = {}; I.mouseDX = I.mouseDY = wheelAcc = 0; I.move.x = I.move.y = I.look.x = I.look.y = I.wheel = 0; return; }
     var k;

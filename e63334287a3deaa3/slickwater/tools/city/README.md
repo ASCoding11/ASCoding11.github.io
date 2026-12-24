@@ -52,3 +52,9 @@ Run these inside an **empty working folder** (they read and write the current fo
 ```
 
 It can also stand for a building that isn't there at all (`tiers`). Tiles are binary and don't merge, so a part commits only its list, not `assets/city`; the lead runs the script when the part comes in. Buildings everybody knows are made by hand instead (`js/city/landmarks/`).
+
+## Lanes put right (`middle.js`)
+
+`node tools/city/middle.js write` moves, narrows, shuts and joins lanes in `assets/city/roads.json` and writes `assets/streets/paint.json` to match, from the lists NARROW, SHUT and JOIN at its top (piece numbers). It must start from
+files it hasn't changed yet: put both back from the game's branch first. Then `node tools/parks/roadbeds.js` and `python3 tools/parks/offroad.py`, and look at `tests/roads-check.js` and `tests/cars-lanes.js`. Ground under a lane that isn't
+road is mended while the tile is unpacked: RELAY (a whole patch becomes road), STRIP (a strip along a line is cut out of the lawn) and GATE (an opening in a building over the road) in `js/city/worker.js`; raise WORK in `js/city/city.js` after any change there.
