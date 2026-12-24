@@ -5,6 +5,7 @@
   var store = function (o) { return { getItem: function (k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null; }, setItem: function (k, v) { o[k] = String(v); }, removeItem: function (k) { delete o[k]; }, clear: function () { for (var k in o) delete o[k]; }, key: function (i) { return Object.keys(o)[i] || null; }, get length() { return Object.keys(o).length; } }; };
   var px = function (o) { return new Proxy(store(o), { get: function (t, k) { return k in t ? t[k] : o[k]; }, set: function (t, k, v) { o[k] = String(v); return true; } }); };
   Object.defineProperty(window, 'localStorage', { configurable: true, value: px(C.local) }); Object.defineProperty(window, 'sessionStorage', { configurable: true, value: px(C.session) });
+  Object.defineProperty(window, 'RELAY_ROOMS', { configurable: true, get: function () { return function () { return false; }; }, set: function () {} });
   Object.defineProperty(navigator, 'webdriver', { configurable: true, get: function () { return true; } });
   Object.defineProperty(navigator, 'maxTouchPoints', { configurable: true, get: function () { return C.touch ? 5 : 0; } }); if (C.touch) window.ontouchstart = null;
   var mm = window.matchMedia.bind(window); window.matchMedia = function (q) { if (/pointer:\s*coarse/.test(q)) q = C.touch ? 'all' : 'not all'; else if (/any-pointer|any-hover|pointer:\s*fine|hover/.test(q)) q = C.touch ? 'not all' : 'all'; return mm(q); };
