@@ -1,4 +1,4 @@
-"""What stands in the shop windows: 48 pictures, all modelled here in code and rendered with Blender (Cycles). No outside models, pictures or brands.
+"""What stands in the shop windows: 52 pictures, all modelled here in code and rendered with Blender (Cycles). No outside models, pictures or brands.
 
   python -I tools/shops/windows.py <work>/win [numbers ...]      one 1024 x 512 PNG each, see-through where nothing stands (about 10 s each)
   python -I tools/shops/windows.py <work>/win pack assets/tex    windows.webp and windows.low.webp: 4 across, see-through where nothing stands
@@ -431,12 +431,47 @@ def casual():
     for i, (z, h) in enumerate(((0.35, 0.3), (0.62, 0.55), (0.35, 0.3))): box(1.55 + i * 0.32, 0.4, 0.05, 0.3, 0.34, z, WHITE, 0.6); shoe(1.55 + i * 0.32, 0.3, 0.05 + z, ['#1c6fc0', '#e8a01c', '#2a9a4a'][i], WHITE, False, 0.15, 0.85)
     dressed(2.62, 0.42, 0.05, 1.32, 'dress', '#c8407a', '#1c1c1e'); shirt(1.88, 0.62, 1.38, 0.4, '#e8e4da', ['NYC', 'ISH'], '#c8202a')
 
+def ring(x, y, z, m, stone, r=0.02):   # stands in its slot, the stone up
+    tube([(x + r * math.cos(a), y, z + r * math.sin(a)) for a in [k / 8 * 2 * pi for k in range(8)]], r * 0.16, m, 0.12, 1, cyc=True); ball(x, y, z + r * 1.35, r * 0.62, stone, 0.03, n=6, em=0.7)
+def chain(x, y, z, w, h, r, c, n=0, drop=None):   # hangs from two points w apart, h deep
+    n = n or int((w + 2 * h) / (r * 2.6)); [ball(x + w / 2 * math.sin(a), y - 0.01, z - h * (1 + math.cos(a)) / 2, r, c, 0.13, n=6, metal=1) for a in [(k + 0.5) / n * 2 * pi - pi for k in range(n)]]
+    if drop: ball(x, y - 0.02, z - h - r * 2.4, r * 2.4, drop, 0.05, (1, 0.5, 1.1), n=8, em=0.3)
+def bust(x, y, z, h, c): lathe(x, y, z, [(h * 0.21, 0), (h * 0.28, h * 0.28), (h * 0.24, h * 0.56), (h * 0.10, h * 0.75), (h * 0.09, h)], c, 0.85, sy=0.55)
+@d(49)
+def rings():   # a bank of trays from the sill up to the eyes, a ring in every slot
+    for j in range(7):
+        z, y = 0.03 + j * 0.155, 0.12 + j * 0.10; step(z + 0.02, y + 0.05, 0.13, '#5a1220' if j % 7 == 3 else '#23262e', 0.8)
+        for i in range(10):
+            x = 0.16 + i * 0.298; m = [GOLD, '#dfe3ea', '#dfe3ea', '#d89a78'][(i * 3 + j) % 4]; box(x, y, z + 0.02, 0.275, 0.08, 0.075, '#f4f0e6' if (i + j) % 5 else '#1c2a4a', 0.9, tilt=-0.35)
+            for k in range(6): ring(x + (k - 2.5) * 0.042, y - 0.025, z + 0.10, m, ['#f8fcff', '#f8fcff', '#f8fcff', ['#5a90ff', '#f8fcff', '#e03048', '#2ab070'][(i + j) % 4]][(k + i) % 4])
+    for x, w, s, c in [(0.64, 1.10, 'ENGAGEMENT RINGS', '#8a1f28'), (2.36, 0.92, 'WHOLESALE PRICES', '#18233c')]: box(x, 0.92, 1.2, w, 0.02, 0.17, c, 0.5); text(s, x, 0.905, 1.285, 0.075, '#fff0c8', 1.4)
+@d(50)
+def golds():   # chains by the yard on black velvet
+    box(1.5, 0.75, 0, 2.96, 0.03, 1.22, '#17161a', 0.95); step(0.10, 0.22, 0.42, '#17161a', 0.9)
+    for i in range(12): x = 0.18 + i * 0.24; chain(x, 0.72, 1.15, 0.15, 0.30 + 0.10 * (i % 3), [0.008, 0.012, 0.017][i * 5 % 3], GOLD if i % 4 else '#dfe3ea', drop=[None, GOLD, '#e8d070', '#d02040'][i % 4])
+    for i in range(7): x = 0.28 + i * 0.407; bust(x, 0.42, 0.10, 0.42, ['#ece6da', '#26262c'][i % 2]); chain(x, 0.31, 0.45, 0.13, 0.16, [0.010, 0.014][i % 2], GOLD, drop=['#f0c040', '#e8ecf4', '#d02040'][i % 3]); chain(x, 0.32, 0.44, 0.10, 0.09, 0.006, GOLD)
+    for i in range(16): x = 0.13 + i * 0.183; box(x, 0.12, 0.10, 0.16, 0.12, 0.03, '#ece6da', 0.9, tilt=-0.3); [tube([(x + dx + 0.026 * math.cos(a), 0.06, 0.16 + 0.026 * math.sin(a)) for a in [k / 8 * 2 * pi for k in range(8)]], 0.006, GOLD, 0.12, 1, cyc=True) for dx in (-0.04, 0.04)]
+@d(51)
+def watches():   # watches on cuffs, pearls, a clock
+    for j in range(4):
+        z, y = 0.05 + j * 0.24, 0.14 + j * 0.17; step(z, y + 0.05, 0.2, '#6a6e78', 0.8)
+        for i in range(11):
+            x = 0.17 + i * 0.266 + (j % 2) * 0.05; c = ['#dfe3ea', GOLD, '#2a2a2e', '#6a3a20'][(i * 3 + j) % 4]; lathe(x, y, z, [(0.05, 0), (0.055, 0.12)], '#f2eee4', 0.85, sy=0.7); lathe(x, y, z + 0.035, [(0.058, 0), (0.058, 0.04)], c, 0.2, 1 if (i * 3 + j) % 4 < 2 else 0, sy=0.74)
+            lathe(x, y - 0.036, z + 0.056, [(0.036, 0), (0.038, 0.010), (0.034, 0.013)], c if (i * 3 + j) % 4 < 2 else '#dfe3ea', 0.15, 1, tilt=(pi / 2, 0), n=20); lathe(x, y - 0.049, z + 0.056, [(0.030, 0), (0.030, 0.002)], [WHITE, '#14161c', '#16305a', '#f2ead2'][(i + j) % 4], 0.2, tilt=(pi / 2, 0), n=20)
+            [box(x + math.sin(a) * l / 2, y - 0.053, z + 0.056 + math.cos(a) * l / 2 - 0.002, 0.004 if abs(a) < 1 else l, 0.002, l if abs(a) < 1 else 0.004, GOLD if (i + j) % 4 in (1, 2) else DARK, bev=0) for a, l in ((0.0, 0.024), (1.57, 0.018))]
+    for i in range(6): x = 0.3 + i * 0.48; bust(x, 0.86, 0.80, 0.42, '#1c2438'); chain(x, 0.75, 1.14, 0.14, 0.17, 0.011, '#f6f0e4', drop=None if i % 2 else '#a8c8ff'); chain(x, 0.75, 1.13, 0.11, 0.10, 0.009, '#f6f0e4')
+@d(52)
+def bank():   # machines in the lobby, the rates, a plant
+    for x in (0.55, 1.25):
+        box(x, 0.62, 0, 0.56, 0.4, 1.30, '#c8ccd0', 0.4, bev=0.02); box(x, 0.415, 1.06, 0.5, 0.03, 0.19, '#1f4a78', 0.5, em=0.6); text('CASH', x, 0.395, 1.155, 0.1, WHITE, 1.4); box(x, 0.41, 0.70, 0.34, 0.03, 0.27, '#15181c', 0.3); box(x, 0.39, 0.725, 0.29, 0.01, 0.22, '#5aa0d8', 0.3, em=0.9); text('INSERT CARD', x, 0.38, 0.84, 0.03, WHITE, 1.5); box(x, 0.38, 0.55, 0.40, 0.14, 0.035, '#9aa0a6', 0.4)
+        [box(x - 0.06 + 0.045 * i, 0.33 + 0.03 * j, 0.587, 0.032, 0.02, 0.008, '#e8eaec') for i in range(4) for j in range(3)]; box(x, 0.41, 0.36, 0.28, 0.03, 0.05, '#2a2d31')
+    poster(2.02, 0.5, 0.30, 0.52, 0.92, '#f2f0ea', [('SAVINGS', 0.075, '#18233c'), ('4.01%', 0.15, '#2a7a4a'), ('SOME TERMS', 0.035, '#5a5a60'), ('MANY CONDITIONS', 0.035, '#5a5a60')]); poster(2.60, 0.5, 0.30, 0.46, 0.92, '#2a5a7a', [('FREE', 0.13, WHITE), ('PEN', 0.15, '#ffd060'), ('ON A CHAIN', 0.05, WHITE)]); [box(x, 0.52, 0, 0.03, 0.03, 0.32, STEEL, 0.3, 1) for x in (1.9, 2.14, 2.5, 2.7)]; plant(2.84, 0.75, 0, 0.8)
 def pack(work, out):
     import numpy as np
     from PIL import Image
-    n = 48; W, H = 512, 256
+    n = 52; W, H = 512, 256
     for low in (False, True):
-        w, h = (W // 2, H // 2) if low else (W, H); sheet = np.zeros((h * 12, w * 4, 4), 'uint8')
+        w, h = (W // 2, H // 2) if low else (W, H); sheet = np.zeros((h * n // 4, w * 4, 4), 'uint8')
         for i in range(n):
             a = np.asarray(Image.open(os.path.join(work, 'w%02d.png' % (i + 1))).convert('RGBA')).astype(float); f = a.shape[1] // w; a = a.reshape(h, f, w, f, 4); A = a[..., 3:] / 255; s = A.sum((1, 3)); c = (a[..., :3] * A).sum((1, 3)) / np.maximum(s, 1e-3); m = s[..., 0] / (f * f)
             k = (m > 0.02).astype(float)[..., None]; q = c * k   # the colour runs on past the edges, so nothing dark shows round them
