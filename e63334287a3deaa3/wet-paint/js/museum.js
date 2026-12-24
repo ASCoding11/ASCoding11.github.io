@@ -327,7 +327,7 @@
     me.root.position.set(pos.x, 0, pos.z); me.root.rotation.y = yaw; me.update(dt);
     if (job) { WP.gear.put(me, 'tube', job.gear.tube); WP.gear.put(me, 'pad', job.gear.pad); WP.gear.put(me, 'easel', job.gear.easel); WP.gear.follow(me); }
     blob.position.set(pos.x, 0.042, pos.z);
-    var by = crowd.step(dt, pos, RADIUS); if ((by.x || by.z) && !pen) MAP.move(pos, by.x, by.z, RADIUS);                  // people give way a little, and so do you
+    var by = crowd.step(dt, pos, RADIUS, vel); if ((by.x || by.z) && !pen) MAP.move(pos, by.x, by.z, RADIUS);                  // people give way a little, and so do you
     var kc = 1 - Math.exp(-dt * 16); cam.x += (pos.x - cam.x) * kc; cam.z += (pos.z - cam.z) * kc;
     feet(dt); setRoom(MAP.at(pos.x, pos.z)); if (job) job.step(dt); setWork(job && job.near() || nearWork()); drawMini(false);
   }
