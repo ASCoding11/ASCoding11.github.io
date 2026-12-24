@@ -1050,5 +1050,14 @@
 {"area": "downtown", "name": "The Corbin Building, John Street at Broadway", "at": [786, 1.7, 5614, 62, 28]},
 {"area": "downtown", "name": "8 Thomas Street's red gable", "at": [795, 1.7, 4878, 215, 22]},
 {"area": "downtown", "name": "287 Broadway's mansard", "at": [830, 1.7, 5030, 250, 20]},
+{"area": "eastside", "name": "857 Broadway, the yellow corner", "at": [768, 1.8, 2222, 318, 12]},
+{"area": "eastside", "name": "The black stable on 19th", "at": [1093, 1.7, 2062, 180, 6]},
+{"area": "eastside", "name": "The stable on 22nd", "at": [1142, 1.7, 1834, 180, 14]},
+{"area": "eastside", "name": "105 East 15th, two round bays", "at": [963, 1.8, 2381, 0, 22]},
+{"area": "eastside", "name": "The yellow house on 30th", "at": [1108, 1.8, 1192, 185, 10]},
+{"area": "eastside", "name": "125 East 24th, the residence", "at": [1008, 1.8, 1676, 0, 14]},
+{"area": "eastside", "name": "155 East 23rd, three great arches", "at": [1150, 1.8, 1762, 5, 14]},
+{"area": "eastside", "name": "The old jeweller's palace on Fifth", "at": [572, 1.8, 625, 135, 34]},
+{"area": "eastside", "name": "Lanier house", "at": [998, 1.8, 806, 0, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

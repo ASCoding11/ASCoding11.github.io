@@ -14,7 +14,7 @@
     ep26e215: 'k red S | Lime 4 | crown=.8 belt=1 f=5', ep26e223: 'k lime S | Lime 4.6 | crown=.6 noshops f=2', epFirst421: 'k brown S | Lime 4 | crown=.4 noshops f=2',
     epSecond411: 'k white WS | Gran 4.2 |', ep23e127: 'k #b9ae98 P | Glass 4 | blank noshops', ep23e158: 'k red SDS | Lime 4 | crown=.8 belt=1 f=4', epFirst375: 'k stonebrown DSD | Lime 4 | crown=.8 belt=1',
     epSecond373: 'k rust DSD | Rust 4.6 | crown=.8 belt=1 noshops', ep21e217: 'k ash WS | Black 4 | noshops', ep19e241: 'o conc | Grey 3.4 | f=4', epThird167: 'l buff W | Show 5.4 | round',
-    ep16e130: 'k red DSD | Lime 4 | crown=.8 belt=1 noshops', ep15e115: 'k #8a745c D | Lime 4.4 | belt=1 noshops', epIrving17: 'k red DS | Rust 5 | crown=.8 belt=1 noshops', epSecond236: 'k lime DSD | Rust 4.6 | crown=.8 belt=1 noshops',
+    ep16e130: 'k red DSD | Lime 4 | crown=.8 belt=1 noshops', ep15e115: 'k #8a745c D | Lime 4.4 | belt=1 noshops', epIrving17: 'k red DS | Rust 5 | crown=.8 belt=1 noshops', epSecond236: 'k red DSD | Rust 4.6 | crown=.8 belt=1 teeth noshops',
     ep14e321: 'k grey S | Lime 4 | crown=.8 belt=1'
   });
   S('epSteel', { kind: 0, tex: 'stucco', wall: '#23262a', rough: 0.35, metal: 0.4, grit: 0.15 }); S('epCream', { kind: 0, tex: 'stucco', wall: '#d2c9b4', rough: 0.6 }); S('epRed', { kind: 0, tex: 'stucco', wall: '#7a2f2b', rough: 0.45 });
