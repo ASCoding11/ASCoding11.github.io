@@ -54,6 +54,7 @@
       city/props
       city/dining
       city/carts
+      city/tenth
       city/busstops
       city/highway
       city/posts

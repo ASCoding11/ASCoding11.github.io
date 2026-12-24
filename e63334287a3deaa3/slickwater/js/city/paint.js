@@ -25,7 +25,7 @@
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
-    return Promise.all([fetch('assets/streets/paint.json?v=32').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
+    return Promise.all([fetch('assets/streets/paint.json?v=33').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
   };
   A.of = function (e) { return sec[e.i]; };
   // crossings of wide streets are painted 5 to 6 m deep, not the 3.3 m of a side street (measured on aerial photos): 1.4 m of it away from the junction, 1 m toward it. e.xa, e.xb: by how much an end was moved out
@@ -71,6 +71,7 @@
         'if (k == 29) { float e = min(min(l, L - l), hw - abs(x)); a = 0.96 * smoothstep(0.0, 0.03, e); c = vec3(0.205, 0.198, 0.182) * (0.72 + 0.22 * s.r / 0.0441 + 0.16 * vn(P.xz * 2.1)); c *= 1.0 - 0.5 * smoothstep(0.05, 0.015, e); wear = 0.0; gRough = 0.9; }',   // a square of concrete round a cover
         'else if (k == 34) { float e = min(min(l, L - l), hw - abs(x)); a = 1.0; float p = grid(l + x, 0.06, 0.012, w.x) * 0.3 + grid(l - x, 0.06, 0.012, w.x) * 0.3; c = mix(vec3(0.060, 0.056, 0.052), vec3(0.082, 0.062, 0.046), smoothstep(0.40, 0.90, vn(P.xz * 2.7 + 11.0) * 0.6 + vn(P.xz * 11.0) * 0.4) * 0.6) * (0.85 + 0.5 * p); c = mix(vec3(0.020), c, smoothstep(0.0, 0.07, e)); wear = 0.0; gRough = 0.5; gMetal = 0.5; }',   // a steel plate over a hole, asphalt smeared along its edge
         'else if (k == 35) { float d = hw - abs(x), ln = max(cov(d, 0.0, 0.11, w.y), cov(d, 0.24, 0.35, w.y)); a = cov(x, -hw, hw, w.y) * 0.96; c = vec3(0.335, 0.262, 0.180) * (0.66 + 0.34 * s.r / 0.0441) * (0.88 + 0.24 * vn(P.xz * 0.5 + 3.0)); c = mix(c, c * 0.55, smoothstep(0.62, 0.85, vn(P.xz * 1.3 + 77.0)) * 0.5); c = mix(c, vec3(0.66, 0.66, 0.63), ln); wear *= 0.45; gRough = 0.85; }',   // walking space painted on the road: beige gravel paint inside a double white line
+        'else if (k == 37) { a = cov(x, -hw, hw, w.y) * 0.96; c = vec3(0.175, 0.250, 0.375) * (0.70 + 0.30 * s.r / 0.0441) * (0.88 + 0.24 * vn(P.xz * 0.5 + 3.0)); c = mix(c, vec3(0.16, 0.18, 0.21), smoothstep(0.62, 0.85, vn(P.xz * 1.1 + 31.0)) * 0.45); wear *= 0.4; gRough = 0.8; }',   // a square painted blue (tenth.js)
         'else if (k == 36) { a = cov(x, -hw, hw, w.y); c = vec3(0.62, 0.36, 0.035); }',
         'else if (k == 19) c *= mix(0.62, 1.75, fract(vK.w * 0.137));',   // some patches are fresh and black, others grey with age
         'else if (k >= 20 && k < 30) { float d = abs(x), g = (s.r / 0.0441); bool field = k == 20 || k == 21 || k == 24 || k == 28; float ln = 0.0;',
@@ -239,6 +240,7 @@
     LATTICE.forEach(function (q) { if (q[0] < t.x0 || q[1] < t.z0 || q[0] >= t.x0 + TILE || q[1] >= t.z0 + TILE) return; for (i = 2; i < q.length; i += 4) top.push(0, q[0] + q[i] / 10, q[1] + q[i + 1] / 10, q[0] + q[i + 2] / 10, q[1] + q[i + 3] / 10, 0.3, 0, 180 + i); });
     if (RP.Drive) RP.Drive.paint(t, low, top);   // (the FDR Drive on the ground brings its own: js/city/drive.js)
     if (RP.Highway && t.x0 < -1290 && t.x0 > -1600 && t.z0 < -460 && t.z0 > -770) RP.Highway.net().forEach(function (q, i) { var x = (q[0] + q[2]) / 2, z = (q[1] + q[3]) / 2; if (x >= t.x0 && x < t.x0 + TILE && z >= t.z0 && z < t.z0 + TILE) top.push(0, q[0], q[1], q[2], q[3], 0.16, 0, 60 + i); });
+    if (RP.Tenth) RP.Tenth.paint(t, low, top);
     // the outlines and stripes of the islands that are only paint (flat.js, worker.js)
     var F = t.painted; if (F) { for (i = 0; i < F.length; i += 6) top.push(F[i + 5], F[i], F[i + 1], F[i + 2], F[i + 3], F[i + 4], 0, -1 - i / 6); t.painted = null; }
     top = top.concat(open, bay); var N = low.length / 8 + keep.length + top.length / 8, buf = new ArrayBuffer(N * 64), V = new Int16Array(buf), B = new Uint8Array(buf), X = new Uint16Array(N * 6), at = 0;
