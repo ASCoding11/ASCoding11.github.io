@@ -267,6 +267,7 @@
   // listener follows the camera
   var _f, _u, lookT = 0;
   A.listen = function (cam) {
+    if (RP.Rooms && RP.Rooms.here) A.indoor = true;      // (js/main.js looks at the zones of js/world.js only: the rooms of js/rooms.js aren't among them, and sounded like the street)
     if (!A.ok) return; _f = _f || new THREE.Vector3(); _u = _u || new THREE.Vector3();
     var e = ctx.listener, p = cam.position, f = _f.set(0, 0, -1).applyQuaternion(cam.quaternion), u = _u.set(0, 1, 0).applyQuaternion(cam.quaternion); L.x = p.x; L.y = p.y; L.z = p.z;
     if (e.positionX) { e.positionX.value = p.x; e.positionY.value = p.y; e.positionZ.value = p.z; e.forwardX.value = f.x; e.forwardY.value = f.y; e.forwardZ.value = f.z; e.upX.value = u.x; e.upY.value = u.y; e.upZ.value = u.z; }
