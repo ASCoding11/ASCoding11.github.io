@@ -1,14 +1,14 @@
-// The change from the crowd's simple figure (js/crowd.js) to a real body, and between the shapes of each: the same people a moment before and after, enlarged.   node tests/play.js tests/change-check.js   (picture: change.jpg; TINT=1..7: in other clothes; WHO=nym04,nym01,…: six others)
+// The change from the crowd's simple figure (js/crowd.js) to a real body, and between the shapes of each: the same people a moment before and after, enlarged.   node tests/play.js tests/change-check.js   (only so many real bodies stand near you, and passers-by take places too: the six get room of their own. Picture: change.jpg; TINT=1..7: in other clothes; WHO=nym04,nym01,…: six others)
 await ev(async who => { RP.Chars.only = who; await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.Events.off = true; RP.Clock.day = 3; RP.Clock.set(13); const s = RP.Roads.snap(0, 0); await RP.Chars.need(who); await __RP__.go(s.x, s.z, s.yaw); __RP__.sim(300); }, (process.env.WHO || 'nym02,nym17,nyf12,nym03,nyf03,nym12').split(','));
 const r = await ev(async ([tint, B]) => {
-  const cam = RP.R.camera, P = RP.G.player.pos, T = THREE, q = RP.Crowd.Q[RP.R.qname], out = {}, cv = document.createElement('canvas'), cx = cv.getContext('2d'); let at = null;
+  const cam = RP.R.camera, P = RP.G.player.pos, T = THREE, q = RP.Crowd.Q[RP.R.qname] = RP.Crowd.Q[RP.R.qname].map((v, i) => i ? v : v + 14), out = {}, cv = document.createElement('canvas'), cx = cv.getContext('2d'); let at = null;
   RP.sys.add('eye', { order: 2000, frame: () => { if (!at) return; cam.position.set(at[0], at[1], at[2]); cam.lookAt(at[3], at[4], at[5]); cam.fov = at[6]; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); } });
   for (let i = 0; i < 400 && !B.every(b => RP.Crowd.shapes[b]); i++) { __RP__.step(1); await new Promise(f => setTimeout(f, 60)); }
   const L = [['real', 12], ['real', q[1] - 1], ['far', q[1] - 1], ['far', q[4] - 1], ['far', q[4] + 1]]; cv.width = 1500; cv.height = 0; const im = [];
   for (const [how, d] of L) {
     RP.Crowd.list.slice().forEach(h => { if (Math.hypot(h.pos.x - P.x, h.pos.z - P.z) < 70) h.pos.y = -50; });
     const hs = []; for (let i = 0; i < 6; i++) { const h = RP.Crowd.add({ x: P.x + 3 + (i - 2.5) * 0.9, y: P.y, z: P.z - d, yaw: (i % 3 - 1) * 0.5, act: 'stand', body: B[i], tint: tint, carry: null, pack: i === 2 ? '#2b3a55' : null, style: 'own' }); h.size = 1; h.far = how === 'far'; hs.push(h); }
-    at = [P.x + 3, P.y + 1.6, P.z, P.x + 3, P.y + 1.42, P.z - d, 2 * Math.atan(1.55 / d) * 57.3 * (innerHeight / innerWidth) * 1.7]; for (let i = 0; i < 16; i++) { __RP__.step(1, 1e-4); } RP.R.scene.updateMatrixWorld(true);
+    at = [P.x + 3, P.y + 1.6, P.z, P.x + 3, P.y + 1.42, P.z - d, 2 * Math.atan(1.55 / d) * 57.3 * (innerHeight / innerWidth) * 1.7]; for (let i = 0; i < 90 && (i < 16 || how === 'real' && !hs.every(h => h.actor)); i++) { __RP__.step(1, 1e-4); } RP.R.scene.updateMatrixWorld(true);
     const u = await new Promise(f => { const c = RP.R.renderer.domElement; requestAnimationFrame(() => { __RP__.step(1, 1e-4); const k = document.createElement('canvas'); const w = c.width, h = c.height, m = w * 0.21; k.width = 1500; k.height = Math.round(1500 * m / w); k.getContext('2d').drawImage(c, 0, h / 2 - m * 0.5, w, m, 0, 0, k.width, k.height); f(k); }); }); im.push(u);
     out[how + d] = [how === 'real' ? hs.filter(h => h.actor).length : hs.filter(h => !h.actor && h.seen).length, hs.map(h => h.actor ? 'L' + h.actor.lodLevel : h.lod).join('')]; hs.forEach(h => RP.Crowd.remove(h));
   }

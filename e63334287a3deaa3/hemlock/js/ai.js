@@ -68,11 +68,13 @@
   }
   // What kind of contender this is (match.js: kindOf), and how it shows:
   //   lurker  now and then settles into a thick bush and waits there, for most of a minute, for someone to walk by
-  //   hunter  by day starts fights from twice as far off and goes looking for people sooner; by night keeps to itself
+  //   hunter  by day, whole and armed, starts fights from about twice as far off and goes after the nearest; by night keeps to itself
   //   keeper  goes to every supply crate from any distance, and stays by it for a minute and a half
   //   wader   walks the edge of the ponds, and lets go of anyone who gets well away from the water
   const kind = c => (HK.Match.kindOf && HK.Match.kindOf[c.id]) || '';
   const LEASH = 26, fit = c => c.hp >= 60 && c.belt.some(s => s && HK.ITEMS[s.type].kind === 'weapon' && HK.ITEMS[s.type].rank >= 2);      // (a hunter goes hunting whole and armed, or not at all)
+  // (lurkers and keepers don't go looking for a fight, until few are left)
+  const shy = c => kind(c) === 'lurker' || kind(c) === 'keeper';
   // how far it is to the edge of the nearest pond, and that pond
   function shore(x, z) { let b = null, bd = 1e9; for (const p of W.ponds) { const d = Math.hypot(x - p.x, z - p.z) - p.r; if (d < bd) { bd = d; b = p; } } return b ? { p: b, d: bd } : null; }
   AI.initBot = function (c, skill) {
@@ -349,7 +351,7 @@
       // (in the scramble at the start, the empty-handed running off are let go: there is gear to grab)
       // (and for the first 40 seconds most only fight whoever is in their way, so the match isn't half over by then)
       // (and after a minute without a fight, someone further off will do, or the middle of the match goes quiet)
-      const hunts = kind(c) === 'hunter' && tgt.isChar && !two ? (night ? 0.35 : fit(c) ? 2 : 1) : 1;
+      const hunts = kind(c) === 'hunter' && tgt.isChar && !two ? (night ? 0.35 : fit(c) ? (AI.gentle(c) > 0 ? 1.7 : 2.4) : 1) : shy(c) && tgt.isChar && !two && !late && c.lastHitBy !== tgt.id ? (kind(c) === 'lurker' ? 0.8 : 0.6) : 1;
       const quiet = hunts >= 1 && t > 60 && t - (ai.foughtAt || 0) > (two ? 45 : c.hp >= 55 ? 60 : 110);
       const engage = (tgt.isAnimal ? 8 : myR >= 2 ? (late || quiet ? 28 : t < 40 ? lv().brawl[tr >= 2 && ai.rush ? 1 : 0] : c.hp >= 55 ? 17 : 9) : t < 40 ? Math.min(4.5, lv().brawl[0]) : 4.5) * (tgt.isChar && !tgt.ai ? 1 - 0.35 * AI.gentle(c) : 1) * (t > 40 ? hunts : 1);
       if (td < (scared ? Math.min(9, engage) : engage) || (c.item === 'bow' && c.arrowsN > 0 && td < 55 && (late || c.hp >= 55))) { ai.state = 'fight'; return; }
@@ -417,7 +419,7 @@
     // one who lies in wait: into a thick bush near here, if there is one
     if (kind(c) === 'lurker' && t > 45 && !(t < ai.lurkCd) && M.aliveCount() > 2 && c.hunger > 25 && zone.nextIn > 20) {
       const b = W.bushNear(c.pos.x, c.pos.z, 26, W.HIDE_S); ai.lurkCd = t + 14;
-      if (b && Math.hypot(b.x - zone.nx, b.z - zone.nz) < zone.nr - 8 && !HK.Arena.unsafe(b.x, b.z, t, 4)) { ai.state = 'hide'; ai.hideWhy = 'lurk'; ai.bush = b; ai.hideAt = ai.seenAt = t; ai.lurkCd = t + 100; ai.item = null; ai.hasGoal = false; return; }
+      if (b && Math.hypot(b.x - zone.nx, b.z - zone.nz) < zone.nr - 8 && !HK.Arena.unsafe(b.x, b.z, t, 4)) { ai.state = 'hide'; ai.hideWhy = 'lurk'; ai.bush = b; ai.hideAt = ai.seenAt = t; ai.lurkCd = t + 125; ai.item = null; ai.hasGoal = false; return; }
     }
     if (ai.state !== 'roam' || !ai.hasGoal || Math.hypot(ai.gx - c.pos.x, ai.gz - c.pos.z) < 4) {
       ai.state = 'roam'; ai.hasGoal = false;
@@ -426,14 +428,14 @@
       // the last two or three from walking past each other for minutes.
       let sign = null;
       const last = M.aliveCount() <= 3;
-      const hu = kind(c) === 'hunter' && !last ? (night ? 1e9 : fit(c) ? 10 : 45) : 0;
-      if (t > 60 && t - (ai.foughtAt || 0) > (last ? 45 : hu || (c.hp >= 55 ? 45 : 90)) && !(kind(c) === 'wader' && !last)) {
+      const hu = kind(c) === 'hunter' && !last ? (night ? 1e9 : fit(c) ? 6 : 45) : 0, keen = hu === 6;      // (a hunter fit to hunt: after the nearest, and close on their heels)
+      if (t > 60 && t - (ai.foughtAt || 0) > (last ? 45 : hu || (c.hp >= 55 ? 45 : 90)) && !((kind(c) === 'wader' || shy(c)) && !last)) {
         const near = M.chars.filter(o => o !== c && o.alive && o.present && !o.concealed && (o.ai || !AI.gentle(c) || M.aliveCount() < 3 || o.aloneT > 60)).sort((p, q) => dist2(c, p) - dist2(c, q));
-        sign = near[Math.floor(Math.random() * Math.min(3, near.length))] || null;
+        sign = near[Math.floor(Math.random() * Math.min(keen ? 1 : 3, near.length))] || null;
       }
       for (let k = 0; k < 8; k++) {
         let gx, gz;
-        if (sign && k < 5) { const a = Math.random() * 6.283, d = Math.random() * 26; gx = sign.pos.x + Math.cos(a) * d; gz = sign.pos.z + Math.sin(a) * d; }
+        if (sign && k < 5) { const a = Math.random() * 6.283, d = Math.random() * (keen ? 12 : 26); gx = sign.pos.x + Math.cos(a) * d; gz = sign.pos.z + Math.sin(a) * d; }
         // (along the water: on round the edge of the pond they are at, or over to another now and then)
         else if (kind(c) === 'wader' && k < 6 && t > 40) {
           const s = shore(c.pos.x, c.pos.z), at = s && s.d < 30 && Math.random() < 0.85, near = W.ponds.filter(p => Math.hypot(p.x - zone.nx, p.z - zone.nz) < zone.nr);

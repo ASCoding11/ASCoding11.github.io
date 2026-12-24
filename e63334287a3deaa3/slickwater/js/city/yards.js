@@ -299,11 +299,13 @@
       else if (k === 'c') f.parked(x, z, e[3] * PI / 180); else if (k === 'h') f.put('hoop', x, z, e[3] * PI / 180, 0.2); else f.put({ g: 'climber', w: 'swings', j: 'springer', b: 'ybench', p: 'sprinkler' }[k], x, z, e[3], k === 'g' ? 2 : 0.8);
     });
   };
+  // (ground that is a park's, or that somebody asked to be kept clear: no fence of ours there)
+  function spoken(x, z) { var P = RP.Parks; return !!(P && P.at && P.at(x, z)) || !!(P && P.claims && P.claims.some(function (f) { return f(x, z, 0.5); })) || KEEP.some(function (v, i) { return !(i & 1) && Math.abs(v - x) < 3 && Math.abs(KEEP[i + 1] - z) < 3; }); }
   // where a paved yard meets a sidewalk: the chain link on its posts, with a way in
   function school(t, p) {
     var f = new Plan(t, [10, t.x0 + 128, t.z0 + 128, 0, 1, 1, 0]), i, j, gap = 0; f.yaw = 0; f.c = 1; f.s = 0; f.kind = 'schoolfence'; if (p[0] !== 7) return null;
     for (i = 1; i < p.length; i += 2) { var q = (i + 2 - 1) % (p.length - 1) + 1, ax = p[i] / 4, az = p[i + 1] / 4, dx = p[q] / 4 - ax, dz = p[q + 1] / 4 - az, l = Math.hypot(dx, dz), n = Math.floor(l / 1.5), run = -1; if (l < 5 || ax < 0.5 && dx === 0) continue; dx /= l; dz /= l;
-      for (j = 0; j <= n + 1; j++) { var u = Math.min(l, j * l / n), wx = t.x0 + ax + dx * u, wz = t.z0 + az + dz * u, ok = j <= n && [1, -1].some(function (s) { return [0.7, 1.6].some(function (o) { var k = kindAt(t, wx + dz * o * s, wz - dx * o * s); return k === 1 || k === 2; }); }) && wx > t.x0 && wz > t.z0 && wx < t.x0 + 256 && wz < t.z0 + 256;
+      for (j = 0; j <= n + 1; j++) { var u = Math.min(l, j * l / n), wx = t.x0 + ax + dx * u, wz = t.z0 + az + dz * u, ok = j <= n && [1, -1].some(function (s) { return [0.7, 1.6].some(function (o) { var k = kindAt(t, wx + dz * o * s, wz - dx * o * s); return k === 1 || k === 2; }); }) && !spoken(wx, wz) && wx > t.x0 && wz > t.z0 && wx < t.x0 + 256 && wz < t.z0 + 256;
         if (ok && run < 0) run = u; if (!ok && run >= 0) { var e = Math.min(l, (j - 1) * l / n); if (e - run > 4) { var g = !gap && e - run > 9 ? [[(e - run) * 0.4, (e - run) * 0.4 + 3.2]] : []; if (g.length) { gap = 1; f.way = [t.x0 + ax + dx * (run + g[0][0]), t.z0 + az + dz * (run + g[0][0]), dx, dz, 3.2]; } f.K.push(['fence', [[ax + dx * run - 128, az + dz * run - 128], [ax + dx * e - 128, az + dz * e - 128]], { h: 3.05, tint: '#7b837f', gaps: g }]); } run = -1; } } }
     return f.K.length && gap ? f : null;
   }
