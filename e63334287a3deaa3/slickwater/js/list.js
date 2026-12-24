@@ -152,6 +152,7 @@
       city/landmarks/chelseaplain
       city/landmarks/mideast-plain
       city/landmarks/garmentplain
+      city/parks/heraldfree
       city/landmarks/mideast-rows
       city/landmarks/midwest-rows
       city/landmarks/eastsidephoto

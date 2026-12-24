@@ -9,6 +9,7 @@
     near: 200, cut: [[690, 1698.5, 4]], ground: [['pale', 0.012, K.disc(PX, PZ, 9.6, 48), true], ['water', 0.24, K.disc(PX, PZ, 7.2, 40), true], ['pale', 0.012, K.disc(FX, FZ, 9.4, 48), true], ['water', 0.42, K.disc(FX, FZ, 5.0, 36), true], ['gravel', 0.014, [664, 1700, 672, 1696, 684, 1698, 694, 1706, 697, 1716, 684, 1725, 668, 1727, 655, 1722, 657, 1712], true]],
     noTree: function (x, z) { return Math.hypot(x - BX, z - BZ) < 9; },
     things: function (S, p, L) {
+      for (var v = 0; v < 8; v++) S.add(v & 1 ? 'bedPink' : 'bedWhite', FX + Math.sin(v * TAU / 8) * 5.35, Y + 1.2, FZ + Math.cos(v * TAU / 8) * 5.35, v, 0.42);
       var T = ['pkset0', 'pkset2', 'pkset1', 'pkset2'], keep = [[677, 1708, 9], [FX, FZ, 10]], i; K.scatter(p, S, T, 657, 1700, 696, 1725, 2.5, 0.72, null, keep); K.scatter(p, S, T, 624, 1690, 650, 1712, 2.7, 0.5, ['sand', 'gravel', 'hexa', 'dirt'], keep);
       // strings of small lamps over the tables, on poles
       [[657, 1702], [672, 1697], [688, 1702], [694, 1714], [680, 1725], [663, 1724]].forEach(function (q) { S.add('pkpost', q[0], Y, q[1], 0, 1.6, 3.2); });
@@ -20,7 +21,10 @@
   });
   function pool(k) { k.lathe(PX, PZ, [[7.9, Y - 0.1], [7.9, Y + 0.42], [7.2, Y + 0.42], [7.2, Y]], 48, 'pkGranite'); k.solid(PX, PZ, 7.3, 3.0, 0, Y + 0.42); k.solid(PX, PZ, 3.0, 7.3, 0, Y + 0.42); k.solid(PX, PZ, 5.3, 5.3, 0, Y + 0.42); }
   function fountain(k) {
-    K.basin(k, FX, FZ, 5.0, Y, 0.62, 0.55, 'pkGranite'); k.lathe(FX, FZ, [[0.95, Y], [0.95, Y + 0.7], [0.6, Y + 0.85], [0.34, Y + 1.1], [0.3, Y + 1.6], [0.5, Y + 1.85]], 16, 'pkIron'); K.bowl(k, FX, Y + 1.35, FZ, 1.45, 0.9, 'pkIron'); k.lathe(FX, FZ, [[0.22, Y + 2.1], [0.16, Y + 2.5], [0.3, Y + 2.7], [0, Y + 2.75]], 10, 'pkIron'); k.solid(FX, FZ, 5.2, 2.2, 0, Y + 0.62); k.solid(FX, FZ, 2.2, 5.2, 0, Y + 0.62); k.solid(FX, FZ, 3.8, 3.8, 0, Y + 0.62);
+    K.basin(k, FX, FZ, 5.0, Y, 0.62, 0.55, 'pkGranite'); k.lathe(FX, FZ, [[0.95, Y], [0.95, Y + 0.7], [0.6, Y + 0.85], [0.34, Y + 1.1], [0.3, Y + 1.6], [0.5, Y + 1.85]], 16, 'pkIron'); K.bowl(k, FX, Y + 1.35, FZ, 1.45, 0.9, 'pkIron'); k.lathe(FX, FZ, [[0.22, Y + 2.1], [0.16, Y + 2.5], [0.24, Y + 2.7]], 10, 'pkIron'); K.bowl(k, FX, Y + 2.35, FZ, 0.95, 0.65, 'pkIron'); k.lathe(FX, FZ, [[0.16, Y + 2.9], [0.12, Y + 3.3], [0.16, Y + 3.4]], 10, 'pkIron'); K.bowl(k, FX, Y + 3.15, FZ, 0.55, 0.45, 'pkIron'); k.lathe(FX, FZ, [[0.1, Y + 3.5], [0.07, Y + 3.9], [0.12, Y + 4.05], [0, Y + 4.25]], 8, 'pkIron');
+    // round the rim a low iron fence of hoops, and between its pieces eight vases on pedestals (after a photograph)
+    var i, j, top = Y + 0.62, P = function (a, r, y) { return [FX + Math.sin(a) * r, y, FZ + Math.cos(a) * r]; }; for (i = 0; i < 8; i++) { var a0 = i * TAU / 8, x = FX + Math.sin(a0) * 5.35, z = FZ + Math.cos(a0) * 5.35, L = [], H = []; k.lathe(x, z, [[0.36, Y - 0.05], [0.36, Y + 0.14], [0.26, Y + 0.2], [0.24, Y + 0.62], [0.32, Y + 0.7], [0.12, Y + 0.76], [0.1, Y + 0.9], [0.3, Y + 1.02], [0.38, Y + 1.24], [0.44, Y + 1.3], [0.38, Y + 1.3], [0.3, Y + 1.2], [0, Y + 1.18]], 12, 'pkIron'); k.solid(x, z, 0.35, 0.35, 0, Y + 1.3);
+      for (j = 0; j <= 6; j++) { var a = a0 + (0.09 + 0.82 * j / 6) * TAU / 8 + 0.0; L.push(P(a, 4.86, top + 0.08)); H.push(P(a, 4.86, top + 0.46)); k.tube([P(a, 4.86, top), P(a, 4.86, top + 0.58)], 0.016, 4, 'pkIron'); if (j) { var b = a - 0.82 / 6 * TAU / 8, A = []; for (var n = 0; n <= 6; n++) A.push(P(b + (a - b) * n / 6, 4.86, top + 0.46 - 0.3 * Math.sin(n / 6 * Math.PI))); k.tube(A, 0.012, 4, 'pkIron'); } } k.tube(L, 0.016, 4, 'pkIron'); k.tube(H, 0.018, 4, 'pkIron'); } k.solid(FX, FZ, 5.2, 2.2, 0, Y + 0.62); k.solid(FX, FZ, 2.2, 5.2, 0, Y + 0.62); k.solid(FX, FZ, 3.8, 3.8, 0, Y + 0.62);
   }
   // the admiral stands in the wind on a tall stone between two curved wings to sit on
   function admiral(k) {
