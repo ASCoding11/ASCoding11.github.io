@@ -679,9 +679,9 @@
     }
   });
 
-  // ------------------------------------------------------------------ the memorial: two square voids where the towers stood, water falling on all sides, bronze round the edge, oaks. Quiet: no names, nothing to climb, nothing to win
-  S('dBronze', { kind: 0, tex: 'stucco', wall: '#4d3f31', rough: 0.42, metal: 0.6, grit: 0.5 }); S('dPit', { kind: 0, tex: 'stone', wall: '#2f3234', rough: 0.35, jw: 2.4, jh: 1.2 });
-  var POOLS = [[425, 5576], [491, 5679]], fallMat = null;
+  // ------------------------------------------------------------------ the memorial: the museum's pavilion and the oaks round the two pools (js/city/parks/memorial.js)
+  S('dBronze', { kind: 0, tex: 'stucco', wall: '#4d3f31', rough: 0.42, metal: 0.6, grit: 0.5 });
+  var POOLS = [[425, 5576], [491, 5679]];
   function memorialGround(t) {   // the City draws the pools as flat squares: take them out of its ground, so that one can look down
     var d = t.ground && t.ground.geometry.attributes.aP; if (!d || t.tx !== 1 || t.tz !== 21 && t.tz !== 22) return; var I = d.data.array, U = new Uint16Array(I.buffer, I.byteOffset, I.length), i, cx = t.tx * 256 + 128, cz = t.tz * 256 + 128;
     for (i = 0; i < I.length; i += 6) { if (U[i + 3] >> 8 !== 13) continue; var x = cx + I[i] / 64, z = cz + I[i + 2] / 64; if (POOLS.some(function (p) { return Math.abs(x - p[0]) < 28 && Math.abs(z - p[1]) < 28; })) { I[i] = I[i + 2] = 0; I[i + 1] = -3000; } } d.data.needsUpdate = true;
@@ -694,29 +694,11 @@
       var X = x + (r() - 0.5) * 0.8, right = 506 + (z - 5538) * 0.247, left = z < 5640 ? 372 : 372 + (z - 5640) * 0.4; if (X > right - 4 || X < left + 4) continue; if (POOLS.some(function (p) { return Math.abs(X - p[0]) < 34.5 && Math.abs(z - p[1]) < 34.5; })) continue; if (X > 456 && X < 529 && z > 5590 && z < 5639 || X > 372 && X < 415 && z > 5660 && z < 5697 || X > 385 && X < 445 && z > 5612 && z < 5636) continue; if (r() < 0.06) continue; L1.push([X, z, r() * 6.28, 8.5 + r() * 3.4]); }
     return oakList = L1;
   }
-  (L.before = L.before || []).push(function () { RP.City.on('tile', function (t) { memorialGround(t); oaks(t); }); RP.City.on('drop', function (t) { if (RP.Pool && RP.Pool.drop && (t.tx === 1 || t.tx === 2) && (t.tz === 21 || t.tz === 22)) { RP.Pool.drop('oaks ' + t.k); RP.Pool.farDrop('oaks ' + t.k); } }); falls(); });
-  function falls() {   // the water: one mesh, a picture of falling strands that runs down
-    var T = THREE, pit = null, c = document.createElement('canvas'), g, r = RP.M.rng(54), i, P = [], U = [], N = [], X = []; c.width = 256; c.height = 256; g = c.getContext('2d'); g.clearRect(0, 0, 256, 256);
-    for (i = 0; i < 520; i++) { var x = r() * 256, y = r() * 256, h = 40 + r() * 150, w = 0.6 + r() * 1.6, a = 0.10 + r() * 0.32; [0, -256].forEach(function (o) { var q = g.createLinearGradient(0, y + o, 0, y + o + h); q.addColorStop(0, 'rgba(235,242,246,0)'); q.addColorStop(0.5, 'rgba(235,242,246,' + a + ')'); q.addColorStop(1, 'rgba(235,242,246,0)'); g.fillStyle = q; g.fillRect(x, y + o, w, h); }); }
-    var tex = new T.CanvasTexture(c); tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
-    var wall = function (x0, z0, x1, z1, y0, y1, nx, nz) { var b = P.length / 3, l = Math.hypot(x1 - x0, z1 - z0) / 5, v = (y1 - y0) / 7; P.push(x0, y0, z0, x1, y0, z1, x1, y1, z1, x0, y1, z0); U.push(0, 0, l, 0, l, v, 0, v); for (var q = 0; q < 4; q++) N.push(nx, 0.25, nz); X.push(b, b + 1, b + 2, b, b + 2, b + 3); };
-    POOLS.forEach(function (p) { [[26.4, 0.45, -8.95], [5.6, -9.05, -16]].forEach(function (s) { var h = s[0], e = 0.35, x = p[0], z = p[1]; wall(x - h, z - h + e, x + h, z - h + e, s[2], s[1], 0, 1); wall(x + h, z + h - e, x - h, z + h - e, s[2], s[1], 0, -1); wall(x - h + e, z + h, x - h + e, z - h, s[2], s[1], 1, 0); wall(x + h - e, z - h, x + h - e, z + h, s[2], s[1], -1, 0); }); });
-    var G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); G.setIndex(X); fallMat = new T.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xfff0d8, emissiveIntensity: 0, transparent: false, blending: T.CustomBlending, blendSrc: T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor, depthWrite: false, roughness: 0.5, side: T.DoubleSide });
-    var m = new T.Mesh(G, fallMat); m.name = 'memorial water'; m.matrixAutoUpdate = false; m.renderOrder = -8; m.onBeforeRender = function () { tex.offset.y = (performance.now() / 1000 * 0.62) % 1; fallMat.emissiveIntensity = RP.Facade.U.uNight.value * 0.35; }; RP.R.scene.add(m);
-    // the river is one flat sheet that lies higher than the bottom of the pools: once the pits are drawn (first of all), an unseen lid over each keeps the river out of them
-    var lid = new T.BufferGeometry(), V = []; POOLS.forEach(function (p) { var h = 26.9, a = [p[0] - h, 0.42, p[1] - h], b = [p[0] + h, 0.42, p[1] - h], c = [p[0] + h, 0.42, p[1] + h], d = [p[0] - h, 0.42, p[1] + h]; V.push.apply(V, a.concat(c, b, a, d, c)); }); lid.setAttribute('position', new T.Float32BufferAttribute(V, 3)); lid = new T.Mesh(lid, new T.MeshBasicMaterial({ colorWrite: false })); lid.renderOrder = -7; lid.matrixAutoUpdate = false; lid.name = 'memorial lid'; RP.R.scene.add(lid);
-    RP.sys.add('memorial', { order: 13, frame: function () { var f = RP.G.focus; if (!pit) (L.shells || []).forEach(function (o) { if (o.name === 'landmarks memorial') { pit = o; o.renderOrder = -9; } }); if (f) m.visible = lid.visible = Math.hypot(f.x - 458, f.z - 5628) < 700; } });
-  }
+  (L.before = L.before || []).push(function () { RP.City.on('tile', function (t) { memorialGround(t); oaks(t); }); RP.City.on('drop', function (t) { if (RP.Pool && RP.Pool.drop && (t.tx === 1 || t.tx === 2) && (t.tz === 21 || t.tz === 22)) { RP.Pool.drop('oaks ' + t.k); RP.Pool.farDrop('oaks ' + t.k); } }); });
   L.add('memorial', {
     x: 458, z: 5628, near: 170, local: true, group: 'memorial', cut: [[495.2, 5623.7, 1.5]],
     shell: function (k) {
-      POOLS.forEach(function (p) {
-        k.at(p[0], p[1]); var H = 27, i, q; k.flood = ['#ffe9c4', 0.9, 0.05, -9, 0]; [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(function (n, i) { k.at(p[0], p[1], i * PI / 2); k.quad([-26.8, -9.2, -26.8], [26.8, -9.2, -26.8], [26.8, 0.5, -26.8], [-26.8, 0.5, -26.8], 'dPit', { plain: true }); k.quad([-5.8, -17, -5.8], [5.8, -17, -5.8], [5.8, -9, -5.8], [-5.8, -9, -5.8], 'dPit', { plain: true }); void n; });
-        k.at(p[0], p[1]); k.cap(k.rect(-26.8, -26.8, 26.8, 26.8), -9, 'dPool', { holes: [k.rect(-5.7, -5.7, 5.7, 5.7)] }); k.cap(k.rect(-5.8, -5.8, 5.8, 5.8), -17, 'dPit'); k.flood = null;
-        // the trough the water spills from, and the leaning bronze over it, cut back at the corners
-        for (i = 0; i < 4; i++) { k.at(p[0], p[1], i * PI / 2); k.box(0, 27.6, 57, 2.4, 0, 0.5, 'dPit', { plain: true }); k.solid2(0, 28.1, 28.6, 0.75, 0, 1.08); q = 27.2; k.quad([-q, 0.92, 28.75], [q, 0.92, 28.75], [q - 0.4, 1.1, 27.5], [-q + 0.4, 1.1, 27.5], 'dBronze', { plain: true }); k.quad([-q, 0.72, 28.7], [q, 0.72, 28.7], [q, 0.92, 28.75], [-q, 0.92, 28.75], 'dBronze', { plain: true }); k.quad([q - 0.4, 0.86, 27.5], [-q + 0.4, 0.86, 27.5], [-q + 0.4, 1.1, 27.5], [q - 0.4, 1.1, 27.5], 'dBronze', { plain: true }); k.box(0, 28.15, 54, 0.5, 0.4, 0.8, 'dPit', { plain: true, top: null }); }
-        k.at(p[0], p[1]); k.solid2(0, 0, 27.4, 27.4, -1, 7);   // nobody goes in
-      });
+      // (the two pools, their falls and bronze: js/city/parks/memorial.js)
       OAKS().forEach(function (o) { k.solid(o[0], o[1], 0.17, 0.17, 0, 3); });
       // the pavilion: a bent box of striped steel and glass, higher at one end; two of the old steel columns stand behind the glass
       k.at(); var P = L.wound(D.pavilion.l[0][2]), c = D.pavilion.c, n = P.length / 2, i, y = function (x) { return 15 + (x - c[0]) * 0.13; }, R = []; k.hull(P, 0, 15); for (i = 0; i < n; i++) { var j = (i + 1) % n, a = [P[i * 2], P[i * 2 + 1]], b = [P[j * 2], P[j * 2 + 1]], nz = -(b[0] - a[0]) / Math.hypot(b[0] - a[0], b[1] - a[1]), glass = nz < -0.3 || a[0] < c[0] - 25 && b[0] < c[0] - 25; R.push([a[0], y(a[0]), a[1]]); k.poly([[b[0], 0, b[1]], [a[0], 0, a[1]], [a[0], y(a[0]), a[1]], [b[0], y(b[0]), b[1]]], glass ? 'wgGlass' : 'dScreen', { win: true }); }
@@ -724,7 +706,6 @@
     },
     detail: function (k) { var w = k.side(D.pavilion.l[0][2], 0.1, -1); void w; [-3.4, 3.4].forEach(function (x) { [-1.05, 0, 1.05].forEach(function (d) { k.quad([x + d - 0.34, 6, 0.06], [x + d + 0.34, 6, 0.06], [x + d + 0.34, 13.4, 0.06], [x + d - 0.34, 13.4, 0.06], 'dBrownA'); }); k.quad([x - 0.55, 0.1, 0.06], [x + 0.55, 0.1, 0.06], [x + 0.55, 4, 0.06], [x - 0.55, 4, 0.06], 'dBrownA'); k.quad([x - 0.55, 4, 0.06], [x + 0.55, 4, 0.06], [x + 1.39, 6, 0.06], [x - 1.39, 6, 0.06], 'dBrownA'); }); }
   });
-  S('dPool', { kind: 0, tex: 'stucco', wall: '#20282c', rough: 0.12, grit: 0.15 });
 
   // ------------------------------------------------------------------ Park Row, 1883 to 1899
   L.town('parkRow15', {   // for nine years the tallest offices in the world; two cupolas like chess pieces
