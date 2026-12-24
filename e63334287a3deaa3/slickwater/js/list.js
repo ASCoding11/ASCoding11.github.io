@@ -102,6 +102,7 @@
       city/landmarks/midwest5
       city/landmarks/midwest6
       city/landmarks/plaza
+      city/landmarks/lincoln
       city/landmarks/unsite
       city/landmarks/unflags
       city/landmarks/roofs
