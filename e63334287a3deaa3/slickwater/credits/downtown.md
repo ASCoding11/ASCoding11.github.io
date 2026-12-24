@@ -65,3 +65,5 @@ Heights, setbacks and roofs of the Downtown landmarks and loft rows were compare
 The old buildings outside the historic districts (downtownside.js): NYC Open Data, tax lots (PLUTO: address, year, storeys, class) and building footprints; wall colours measured on the government's aerial photos where a flight saw the wall, otherwise our guess, like the style of each front.
 
 The office towers of downtownoffice.js: shapes from the laser scan (NOAA) and the City's roofs, addresses and years from the tax lots (NYC Open Data), fronts from the aerial photos (USDA, New York State, New Jersey); the high school on Chambers Street also after street photos on Panoramax (motocultrice, CC BY-SA 4.0), only looked at. The table in the file says for each tower whether its front was read off a photo or is our guess. The last rows of the table (rest) follow a rule: year, use and height from the tax lots, the wall colour where a flight saw it in the sun.
+
+Eaves and ridges of Schermerhorn Row (downtownlofts.js): the laser scan of 2017 (NOAA).

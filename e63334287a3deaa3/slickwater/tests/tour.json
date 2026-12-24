@@ -611,5 +611,6 @@
 {"area": "downtown", "name": "Rector Place, looking at the river", "at": [300, 2, 6010, 250, 15]},
 {"area": "downtown", "name": "Southbridge Towers", "at": [1410, 60, 5480, 280, 0]},
 {"area": "downtown", "name": "Broadway's old towers over City Hall Park", "at": [700, 160, 5020, 120, -15]},
+{"area": "downtown", "name": "Schermerhorn Row's slate roofs", "at": [1440, 30, 5700, 150, -15]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
