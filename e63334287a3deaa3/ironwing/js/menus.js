@@ -100,7 +100,7 @@
   $('pRestart').onclick = () => IW.app.retry(false);
   $('pQuit').onclick = () => IW.app.quit();
   $('fCp').onclick = () => IW.app.retry(true);
-  $('fRestart').onclick = () => IW.app.retry(false);
+  $('fAir').onclick = () => IW.app.retry(false);
   $('rRetry').onclick = () => IW.app.retry(false);
   $('rNext').onclick = () => { if (IW.mission.def.daily) { UI.briefing(IW.mission.def); return; } const L = IW.missions.list, i = L.indexOf(IW.mission.def); const n = L[i + 1]; if (n) UI.briefing(n); else UI.show('story'); };
   UI.results = function (r) {
@@ -153,14 +153,16 @@
   UI.failed = function (why) {
     UI.show('failed'); const f = IW.debrief.lost(why), M = IW.mission, sc = M.def && M.def.endless && M.score; $('fOver').hidden = !sc;
     $('fTitle').textContent = sc ? T(sc.wave > 1 ? 'Scramble: {n} waves beaten' : sc.wave ? 'Scramble: one wave beaten' : 'Scramble: no wave beaten', { n: sc.wave }) : 'Mission failed'; if (sc) tally('f', sc, M.was);
-    $('fWhy').textContent = f.vars ? T(f.say, f.vars) : f.say; $('fTip').hidden = !f.tip; $('fTipTx').textContent = IW.words(f.tip); $('fCp').hidden = !IW.mission.cp; $('fRestart').textContent = M.def && M.def.again ? 'Restart in the air' : 'Restart';
+    $('fWhy').textContent = f.vars ? T(f.say, f.vars) : f.say; $('fTip').hidden = !f.tip; $('fTipTx').textContent = IW.words(f.tip); $('fCp').hidden = !IW.mission.cp;
+    // lost without ever having left the deck: the deck again comes first, for the launch is what is still to be learnt. In the air is offered beside it, in so many words
+    const deck = !!(M.def && M.def.again && !M.flew); $('fRestart').textContent = deck ? 'Restart from take-off' : M.def && M.def.again ? 'Restart in the air' : 'Restart'; $('fRestart').classList.toggle('cta', deck); $('fAir').hidden = !deck; $('fRestart').onclick = () => IW.app.retry(false, deck);
   };
 
   // ---------------------------------------------------------------- more below
   /* a panel whose middle goes on below its edge says so: a small button over the last line in sight, there until the end has been reached. Pressing it
      turns the page. (The orders used to stop in the middle of a sentence in a low window, with nothing to say that they scroll.) */
   const rolls = [...document.querySelectorAll('.panel.fx>.scroll')].map(s => { const b = document.createElement('button'); b.className = 'below'; b.hidden = true; b.textContent = 'More below'; s.after(b); b.onclick = () => s.scrollBy({ top: s.clientHeight * 0.8, behavior: S.motion ? 'auto' : 'smooth' }); s.addEventListener('scroll', () => see(), { passive: true }); return [s, b]; });
-  const see = () => { for (const [s, b] of rolls) if (s.offsetParent) b.hidden = s.scrollHeight - s.scrollTop - s.clientHeight < 20; }, seen = () => { requestAnimationFrame(see); setTimeout(see, 250); };
+  const see = () => { for (const [s, b] of rolls) if (s.offsetParent) b.hidden = s.scrollHeight - s.scrollTop - s.clientHeight < 6; }, seen = () => { requestAnimationFrame(see); setTimeout(see, 250); };
   IW.on('screen', seen); addEventListener('resize', seen); document.addEventListener('backroom:lang', seen); UI.see = see;
 
   // ---------------------------------------------------------------- settings

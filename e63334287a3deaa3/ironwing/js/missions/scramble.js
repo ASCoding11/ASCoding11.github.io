@@ -7,7 +7,7 @@
    save.missions.scramble = { wave: { d: n }, score: { d: n } } (js/debrief.js). */
 (function () {
   'use strict';
-  const V3 = THREE.Vector3, LULL = 30, JETS = 55, PATIENCE = 115, COST = 0.13;      // s between waves (less if you have landed: the next one comes as soon as you are rearmed); s the Wraiths stay; s before the next wave comes anyway, if you never went for this one; the share of her hull a wave costs when every bomber of it drops (her crew mends 5% between waves)
+  const V3 = THREE.Vector3, LULL = 30, FIT = 14, JETS = 55, PATIENCE = 115, COST = 0.13;      // s between waves, FIT if your aircraft is sound and has rounds to spare (and in any case the next one comes as soon as you are rearmed); s the Wraiths stay; s before the next wave comes anyway, if you never went for this one; the share of her hull a wave costs when every bomber of it drops (her crew mends 5% between waves)
   const SKIES = ['morning', 'dawn', 'noon', 'overcast', 'sunset'];
   let G = null, runs = 0, turn = 0;
   IW.on('torpedoHit', s => { const M = IW.mission; if (G && s === G.carrier && M.def && M.def.id === 'scramble') { M.flags.torpHit = 1; M.say('Resolute', 'Torpedo hit! We\'re still making way.'); } });
@@ -52,12 +52,12 @@
       M.obj('takeoff', 'Launch', {}); M.when(() => !P.grounded && P.pos.y > 50, () => M.done('takeoff'));
       M.obj('cv', 'Keep the Resolute afloat', { count: () => Math.max(0, Math.round(cv.hp / cv.maxHp * 100)) + '%', marker: null });
       const next = () => {
-        const n = ++F.wave, w = plan(n), skill = 1 + Math.min(0.4, n * 0.03), tag = 'w' + n, hull = cv.hp, R = U.newRaid(), mine = ++turn, a = Math.random() * Math.PI * 2, raid = (kind, count, ang, d, alt, esc) => { const p = at(ang, d, alt); return U.raid({ pos: p, dir: cv.pos.clone().sub(p).setY(0).normalize(), count, kind, role: kind, alt, target: cv, tag, escort: esc, escortTag: tag, wave: n, skill, raid: R }); };
+        const n = ++F.wave, near = n < 3 ? 0.72 : 1, w = plan(n), skill = 1 + Math.min(0.4, n * 0.03), tag = 'w' + n, hull = cv.hp, R = U.newRaid(), mine = ++turn, a = Math.random() * Math.PI * 2, raid = (kind, count, ang, d, alt, esc) => { const p = at(ang, d, alt); return U.raid({ pos: p, dir: cv.pos.clone().sub(p).setY(0).normalize(), count, kind, role: kind, alt, target: cv, tag, escort: esc, escortTag: tag, wave: n, skill, raid: R }); };
         M.row = better(IW.TUNING.diff[M.diff], n); const t0 = M.time, js = [];
         // the fighters fly in front of the bombers they came with, or by themselves where there are none
         R.cost = COST; if (w.d) raid('dive', w.d, a, 7500, 1600, w.t ? 0 : w.f);
         if (w.t) raid('torpedo', w.t, a + (w.d ? 2.4 : 0), 7500, 500, w.f);
-        if (!w.d && !w.t) M.bandits({ n: w.f, pos: at(a, 6500, 1300), toward: P.pos, tag, skill, raid: R });
+        if (!w.d && !w.t) M.bandits({ n: w.f, pos: at(a, 6500 * near, 1300 * near), toward: P.pos, tag, skill, raid: R });
         if (w.j) js.push(...M.bandits({ n: w.j, kind: 'ejet', pos: at(a + 1.2, 8500, 1700), toward: P.pos, tag, skill, raid: R }));
         IW.hud.toast(IW.t('Wave {n}', { n })); M.say('Resolute', w.call);
         const all = () => U.planes.filter(e => e.raid && e.alive && !e.quit), bombers = () => all().filter(e => e.role !== 'fighter' && e.st !== 'egress'), todo = () => all().filter(e => e.role === 'fighter' || e.st !== 'egress');
@@ -68,15 +68,17 @@
         M.when(() => mine !== turn || !todo().length && !IW.combat.torps.length && !R.falling(), () => {
           if (mine !== turn) return; R.end();
           F.beaten = n; const clean = cv.hp >= hull; if (clean) F.clean++;
-          M.say('Resolute', clean ? 'Wave beaten, and not a scratch on us. Rearm if you need to.' : 'Wave beaten. The fires are under control. Rearm if you need to.');
+          const fled = js.some(j => j.alive && j.quit);      // (the Wraiths went home by themselves: nobody beat them)
+          M.say('Resolute', fled ? clean ? 'That wave is over: the rest have gone home, and not a scratch on us. Rearm if you need to.' : 'That wave is over: the rest have gone home. The fires are under control. Rearm if you need to.' : clean ? 'Wave beaten, and not a scratch on us. Rearm if you need to.' : 'Wave beaten. The fires are under control. Rearm if you need to.');
           cv.hp = Math.min(cv.maxHp, cv.hp + cv.maxHp * 0.05);      // her crew at work between waves
-          IW.hud.toast(IW.t('Wave {n} beaten', { n })); reserves();
-          const go = M.time + LULL; M.obj('wave', 'Next wave', { count: () => Math.max(0, Math.ceil(go - M.time)) + ' s', marker: () => cv.toWorld(0, cv.deckY + 20, -60) }); F.fresh = 0; M.when(() => M.time >= go || F.fresh, next);
+          IW.hud.toast(IW.t(fled ? 'Wave {n} is over' : 'Wave {n} beaten', { n })); reserves();
+          const go = M.time + (P.state === 'fly' && P.hp > 60 && P.ammo > 600 ? FIT : LULL); M.obj('wave', 'Next wave', { count: () => Math.max(0, Math.ceil(go - M.time)) + ' s', marker: () => cv.toWorld(0, cv.deckY + 20, -60) }); F.fresh = 0; M.when(() => M.time >= go || F.fresh, next);
         });
       };
-      // someone new for a wingman you have lost
-      const reserves = () => { const up = U.byTag('wing').filter(w => w.alive && !w.falling); if (up.length > 1) return; const name = ['Hale', 'Okoro', 'Brandt', 'Ruiz'].find(x => !up.some(w => w.name === x) && x !== F.lastUp); F.lastUp = name; M.after(4, () => { if (!P.alive || P.grounded) return; const slot = up.length && up[0].slot[0] < 0 ? 1 : 0, w = M.wingmen(slot + 1, { pos: cv.toWorld(0, 260, 700), only: slot, name })[0]; if (w) M.say(name, 'Joining you, Kestrel lead.'); }); };
-      M.say('Resolute', 'Scramble! They are coming for us. Launch and stay close.'); M.after(9, next);
+      // someone for a wingman you have lost: whoever has not flown yet, and after that one of those who went into the sea, picked up (the one longest out of it)
+      const roster = ['Hale', 'Okoro', 'Brandt', 'Ruiz'], flown = ['Hale', 'Okoro'];
+      const reserves = () => { const up = U.byTag('wing').filter(w => w.alive && !w.falling), free = L => L.find(x => !up.some(w => w.name === x)); if (up.length > 1) return; const back = !free(roster.filter(x => !flown.includes(x))), name = back ? free(flown) : free(roster.filter(x => !flown.includes(x))); if (back) flown.splice(flown.indexOf(name), 1); flown.push(name); M.after(4, () => { if (!P.alive || P.grounded) return; const slot = up.length && up[0].slot[0] < 0 ? 1 : 0, w = M.wingmen(slot + 1, { pos: cv.toWorld(0, 260, 700), only: slot, name })[0]; if (w) M.say(name, back ? 'They fished me out of the sea. New Kestrel, same wing. I am back with you, lead.' : 'Joining you, Kestrel lead.'); }); };
+      M.say('Resolute', 'Scramble! They are coming for us. Launch and stay close.'); M.after(5, next);
       M.when(() => !cv.alive, () => M.fail('The Resolute was sunk.'));
     }
   });

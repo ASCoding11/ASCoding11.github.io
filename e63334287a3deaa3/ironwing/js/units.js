@@ -162,9 +162,10 @@
     }
     evade() { this.st = 'evade'; this.stT = 0; this.evDur = 2.2 + Math.random() * 2; const s = Math.random() < 0.5 ? 1 : -1; this.evAxis = new V3().crossVectors(this.dir, UPW).normalize().multiplyScalar(s).add(new V3(0, Math.random() - 0.4, 0)).normalize(); }
     pickTarget() {
+      if (this.sent) { if (this.sent.alive && !this.sent.safe && this.sent.pos.distanceTo(this.pos) > 1500) { this.tgt = this.sent; this.wait = false; this.retarget = 1; return; } this.sent = null; }      // on his way to meet somebody far off (M.behind)
       let best = null, bd = this.team === 'blue' ? 5200 : 6500; this.wait = false;
       // only so many fighters press home on you at once (TUNING.diff.onYou); the rest take your wingmen, or circle and wait
-      const full = this.team === 'red' && U.planes.filter(e => e !== this && e.alive && e.team === 'red' && e.role === 'fighter' && e.tgt === P && !e.wait).length >= diff().onYou;
+      const full = this.team === 'red' && U.planes.filter(e => e !== this && e.alive && e.team === 'red' && e.role === 'fighter' && e.tgt === P && !e.wait && !(e.sent && e.pos.distanceTo(P.pos) > 2600)).length >= diff().onYou;      // (one who is still on his way to you holds nobody else off)
       // your wingmen cover you (Recruit, Regular): fighters first, and only near you, so what they cripple is in your reach. They
       // leave you only for a bomber about to reach its target, for whoever is after an aircraft you are escorting, or while
       // you are on the deck
