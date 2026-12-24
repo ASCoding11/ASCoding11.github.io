@@ -120,7 +120,7 @@
     '  float spread = 0.0012, bias = -0.8 * smoothstep(34.0, 6.0, cameraPosition.y); vec2 sl = vec2(0.0); vec4 w;',
     '  w = texture2D(tWave, p * 0.047 + uTime * vec2(-0.0090, -0.0180), bias); sl += w.xy * 0.014; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0006; float crest = w.a;',
     // (the same once more, turned and at a size that never falls in step with the first: one picture alone shows its 85 m squares from a roof)
-    '  w = texture2D(tWave, vec2(p.x * 0.788 - p.y * 0.616, p.x * 0.616 + p.y * 0.788) * 0.0293 + uTime * vec2(0.0062, -0.0126)); { vec2 t = vec2(w.x * 0.788 + w.y * 0.616, w.y * 0.788 - w.x * 0.616); sl += t * 0.013; } spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0006;',
+    '  w = texture2D(tWave, vec2(p.x * 0.788 - p.y * 0.616, p.x * 0.616 + p.y * 0.788) * 0.0293 + uTime * vec2(0.0062, -0.0126)); crest = (crest + w.a) * 0.5; { vec2 t = vec2(w.x * 0.788 + w.y * 0.616, w.y * 0.788 - w.x * 0.616); sl += t * 0.013; } spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0006;',
     '  w = texture2D(tWave, vec2(p.y * 0.94 + p.x * 0.34, p.y * 0.34 - p.x * 0.94) * 0.163 + uTime * vec2(-0.041, 0.015), bias); sl += vec2(w.x * 0.34 - w.y * 0.94, w.x * 0.94 + w.y * 0.34) * 0.072; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0040;',
     // (the chop is two pictures at angles and sizes that never meet, stronger here and weaker there: one alone lay on the bay like woven cloth, seen from a bridge)
     '  w = texture2D(tWave, vec2(p.x * 0.515 + p.y * 0.857, p.y * 0.515 - p.x * 0.857) * 0.1069 + uTime * vec2(-0.012, 0.031), bias); sl += vec2(w.x * 0.515 - w.y * 0.857, w.x * 0.857 + w.y * 0.515) * 0.078; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0044; sl *= 0.62 + 0.76 * textureLod(tWave, p.yx * vec2(0.0071, 0.0043), 3.0).a;',
@@ -129,7 +129,7 @@
     '  #else', '  spread += 0.0038;', '  #endif',
     // (the harbour's chop is short and steep: waves of one to three metres, many small faces, some of them turned away from the sky and dark)
     // seen from high up a river is calm: single waves melt into a sheen, with broad streaks where the wind or the tide runs
-    '  float high = smoothstep(5.0, 110.0, cameraPosition.y), gust = (textureLod(tWave, p * vec2(0.00131, 0.00047), 6.0).a + textureLod(tWave, p.yx * vec2(0.00061, 0.00183) + 0.37, 6.0).a - 1.0) * 1.3; spread = mix(spread + dot(sl, sl) * high * 0.8, 0.0125, high * 0.92); sl *= 1.0 - 0.97 * high; spread *= max(0.5, 1.0 + 1.1 * gust * (0.35 + 0.65 * high));'
+    '  float high = smoothstep(5.0, 110.0, cameraPosition.y), gust = (textureLod(tWave, p * vec2(0.00131, 0.00047), 6.0).a + textureLod(tWave, p.yx * vec2(0.00061, 0.00183) + 0.37, 6.0).a - 1.0) * 1.3; spread = mix(spread + dot(sl, sl) * high * 0.8, 0.0125, high * 0.92); sl *= 1.0 - 0.97 * high; spread *= max(0.5, 1.0 + gust * mix(0.39, 0.32, high));'
   ].join('\n');
 
   S.build = function () {
@@ -174,12 +174,12 @@
         '  float up1 = smoothstep(4.0, 34.0, cameraPosition.y) * (1.0 - uUnder) * smoothstep(0.02, 0.25, uSunDir.y);',
         '  spread = mix(spread, 0.0125, 0.6 * uUnder * high); vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y) * vec3(1.0 + 0.5 * up1, 1.0, 1.0 + 0.5 * up1)); float rough = sqrt(spread);',
         '  vec3 Nv = normalize(N + vec3(V.x, 0.0, V.z) * rough * mix(1.6, 1.1, high) * (1.0 + 0.7 * up1) * (1.0 - V.y)); float cv = max(dot(Nv, V), 0.02), fres = 0.02 + 0.98 * pow(1.0 - cv, 5.0 * exp(-2.0 * rough)) / (1.0 + mix(18.0, 16.0 * (1.0 - uUnder), high) * pow(rough, 1.5));',
-        '  vec3 rf = reflect(-V, Nv); rf.y = abs(rf.y) + 0.01; rf = normalize(rf); vec3 refl = cityMirror(vW + vec3(0.0, 0.3, 0.0), rf, 1.5 + rough * 22.0 + 3.0 * up1); refl = mix(paneMirror(refl, 1.0), refl * vec3(0.84, 1.0, 1.20), 0.85 * up1);',
+        '  vec3 rf = reflect(-V, Nv); rf.y = abs(rf.y) + 0.01; rf = normalize(rf); vec3 refl = cityMirror(vW + vec3(0.0, 0.3, 0.0), rf, 1.5 + rough * 22.0 + 3.0 * up1); refl = mix(paneMirror(refl, 1.0), refl * vec3(0.84, 1.0, 1.20), up1 * mix(0.45, 0.85, smoothstep(100.0, 50.0, cameraPosition.y)));',
         // (in fog there is no sky to mirror, only the fog)
         '  refl = mix(refl, hazeAt(vec3(rf.x, 0.02, rf.z)), 1.0 - exp(-uHazeRing[32].x * 420.0));',
         // the river itself: silt and green, a little lighter where the light comes through a crest
-        '  float sun = cityOut(p) ? 1.0 : citySun(vW, vec3(0.0)), open = citySky(vW, vec3(0.0)); { vec2 e = abs((p - uCity.xy) * uCity.z - 0.5); open = mix(open, 1.0, smoothstep(0.30, 0.49, max(e.x, e.y))); } vec3 lit = uSunC * max(uSunDir.y, 0.0) * sun + uSkyC * open; vec3 body = lit * vec3(0.036, 0.047, 0.038) + lit * vec3(0.006, 0.013, 0.010) * smoothstep(0.45, 0.95, crest) * (1.0 - smoothstep(40.0, 260.0, dist)) * smoothstep(34.0, 6.0, cameraPosition.y);',
-        '  body *= (1.0 + vec3(5.6, 4.7, 4.6) * uUnder * high) * mix(vec3(1.0), vec3(0.88, 0.86, 0.94), up1); vec3 col = mix(body, refl, fres);',
+        '  float sun = cityOut(p) ? 1.0 : citySun(vW, vec3(0.0)), open = citySky(vW, vec3(0.0)); { vec2 e = abs((p - uCity.xy) * uCity.z - 0.5); open = mix(open, 1.0, smoothstep(0.30, 0.49, max(e.x, e.y))); } vec3 lit = uSunC * max(uSunDir.y, 0.0) * sun + uSkyC * open; vec3 body = lit * vec3(0.036, 0.047, 0.038) + lit * vec3(0.006, 0.013, 0.010) * smoothstep(0.42, 0.85, crest) * (1.0 - smoothstep(25.0, 140.0, dist)) * smoothstep(13.0, 3.0, cameraPosition.y);',
+        '  body *= (1.0 + vec3(5.6, 4.7, 4.6) * uUnder * high) * mix(vec3(1.0), vec3(0.88, 0.86, 0.94), up1); vec3 col = mix(body, refl, min(1.0, fres * (1.0 + 1.1 * up1 * smoothstep(90.0, 50.0, cameraPosition.y) * smoothstep(250.0, 1500.0, dist))));',
         '  vec3 H = normalize(uSunDir + V); vec2 hs = -H.xz / max(H.y, 0.05) - sl; float s2 = spread * 0.5 + 0.0030;',
         '  float gl = exp(-0.5 * dot(hs, hs) / s2) / (6.2832 * s2) * (0.02 + 0.98 * pow(1.0 - max(dot(H, V), 0.0), 5.0)) / (4.0 * pow(max(H.y, 0.2), 4.0) * max(V.y, 0.06)); col += uSunC * min(gl * 0.55, mix(5.0, 0.05, smoothstep(0.2, 0.55, uSunDir.y))) * sun;',
         '  col += lit * 0.13 * crown;',
