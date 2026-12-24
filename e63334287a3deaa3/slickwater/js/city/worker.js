@@ -324,7 +324,9 @@ function relay(t, m) {
 }
 // a roadway the City's map doesn't show, as something lies over it: the drive's southbound side by Carl Schurz Park is under the park's promenade, and here its lanes ran over the lawn.
 // The ground along the line becomes road [half its width, x, z, x, z ...]. Curbs come by themselves (seams)
-var STRIP = [[5, 2221.7, -3281, 2222, -3289.8, 2222.5, -3301.8, 2222.9, -3313.8, 2222.8, -3337.8, 2222.4, -3361.8, 2221.1, -3385.7, 2219, -3409.6, 2216.6, -3433.5, 2213.1, -3457.3, 2209.1, -3480.9, 2206.8, -3492.7, 2203.9, -3506.5, 2197.4, -3519.7, 2191.5, -3530.2, 2185.7, -3540.7]];
+// First Avenue before the United Nations, 42nd to 47th: the map has the lid of the tunnel under it as lots and lawns; measured on aerial photos
+var STRIP = [[9.8, 1649.9, -118, 1650.2, -87, 1650.2, 128], [10.2, 1650.2, 127, 1651.4, 140, 1651.6, 188], [4.2, 1657.4, 187, 1658.6, 199],
+  [5, 2221.7, -3281, 2222, -3289.8, 2222.5, -3301.8, 2222.9, -3313.8, 2222.8, -3337.8, 2222.4, -3361.8, 2221.1, -3385.7, 2219, -3409.6, 2216.6, -3433.5, 2213.1, -3457.3, 2209.1, -3480.9, 2206.8, -3492.7, 2203.9, -3506.5, 2197.4, -3519.7, 2191.5, -3530.2, 2185.7, -3540.7]];
 function strip(t, x0, z0) {
   STRIP.forEach(function (L) {
     var w = L[0], n = (L.length - 1) / 2, E = [], i, j, k, r; for (i = 0; i < n; i++) {   // both edges, mitred by the direction from the point before to the one after
