@@ -30,16 +30,19 @@ class Grid:
 
 
 def strands(n=512, cols=4):
-    """The picture every card carries: `cols` different locks side by side, roots at the top. RGB how light, A where there is hair."""
+    """The picture every card carries: `cols` different locks side by side, roots at the top. RGB how light, A where there is
+    hair. The first half of the locks are a mane's (thick most of the way down); the rest are a tail's, which thin from a
+    third of the way down, so a tail seen from behind frays instead of ending like a board."""
     rng = np.random.default_rng(11); cw = n // cols; A = np.zeros((n, n), np.float32); V = np.zeros((n, n), np.float32); ys = np.arange(n)
     for c in range(cols):
-        for k in range(46):
-            x0 = c * cw + rng.uniform(0.05, 0.95) * cw; ln = rng.uniform(0.55, 1.0) ** 0.7; w = rng.uniform(1.3, 2.6); sh = rng.uniform(0.55, 1.0); ph = rng.uniform(0, 6.28); amp = rng.uniform(1, 5); fr = rng.uniform(1.5, 4)
+        tail = c >= cols // 2
+        for k in range(64 if tail else 46):
+            x0 = c * cw + rng.uniform(0.05, 0.95) * cw; ln = rng.uniform(0.3, 1.0) if tail else rng.uniform(0.55, 1.0) ** 0.7; w = rng.uniform(1.3, 2.6); sh = rng.uniform(0.55, 1.0); ph = rng.uniform(0, 6.28); amp = rng.uniform(1, 5); fr = rng.uniform(1.5, 4)
             xs = x0 + amp * np.sin(ys / n * fr * 3 + ph) * (ys / n); xs = np.clip(xs, c * cw + 2, (c + 1) * cw - 3); t = ys / (n * ln); wid = w * np.clip(1.15 - t, 0, 1) ** 0.6
             for y in range(int(n * ln)):
                 xa = int(xs[y] - wid[y] - 1); xb = int(xs[y] + wid[y] + 2); px = np.arange(xa, xb); cov = np.clip(wid[y] + 0.5 - abs(px - xs[y]), 0, 1); m = cov > A[y, xa:xb]; A[y, xa:xb][m] = cov[m]; V[y, xa:xb][m] = sh
         # the lock is thick at the root: close its top
-        top = int(n * 0.22); f = np.clip(1 - ys[:top] / top, 0, 1)[:, None] ** 0.8; band = A[:top, c * cw:(c + 1) * cw]; edge = np.clip(np.minimum(np.arange(cw), cw - 1 - np.arange(cw)) / 5.0, 0, 1)[None, :]
+        top = int(n * (0.1 if tail else 0.22)); f = np.clip(1 - ys[:top] / top, 0, 1)[:, None] ** 0.8; band = A[:top, c * cw:(c + 1) * cw]; edge = np.clip(np.minimum(np.arange(cw), cw - 1 - np.arange(cw)) / 5.0, 0, 1)[None, :]
         A[:top, c * cw:(c + 1) * cw] = np.maximum(band, f * edge); grain = 0.62 + 0.3 * ndi.gaussian_filter(rng.random((top, cw)), (6, 0.8)); Vb = V[:top, c * cw:(c + 1) * cw]; Vb[band < 0.3] = grain[band < 0.3]
     V = np.where(A > 0.02, V, 0.75); u8 = lambda a: np.clip(a * 255 + 0.5, 0, 255).astype(np.uint8)
     return np.dstack([u8(V), u8(V), u8(V), u8(A)])
@@ -52,7 +55,7 @@ def build(body, seed=5):
     P, N, U, M, Wi = [], [], [], [], []; T = []
     def card(pts, nrm, sway, kind, col=None, flip=None, shade=None, w_at=None):
         """pts: rows of (left point, right point) from root to tip. w_at: per row, the body point whose bones the row follows."""
-        base = len(P); col = rng.integers(0, 4) if col is None else col; fl = rng.random() < 0.5 if flip is None else flip; sh = rng.uniform(0.75, 1.0) if shade is None else shade; r = rng.random(); n = len(pts)
+        base = len(P); col = (2 if kind else 0) + rng.integers(0, 2) if col is None else col; fl = rng.random() < 0.5 if flip is None else flip; sh = rng.uniform(0.75, 1.0) if shade is None else shade; r = rng.random(); n = len(pts)
         for j, (a, b) in enumerate(pts):
             v = j / (n - 1)
             for k, q in enumerate((a, b)):
@@ -101,6 +104,12 @@ def build(body, seed=5):
                 s = j / (rows - 1); fl = 0.07 * (1 - np.exp(-5 * s)) * (1 - 0.45 * s * s) * (0.5 + 0.5 * abs(np.cos(ph))); q = root + rad * fl + tang * 0.05 * np.exp(-4 * s) * s * 4 + np.array([0, -L * s, 0]); q[2] -= 0.03 * s * (1 - s) * 4
                 ww = w * (0.55 + 0.45 * np.sin(np.pi * min(s * 1.6 + 0.2, 1.0))) * (1 - 0.35 * s); pts.append([q - acr * ww / 2, q + acr * ww / 2]); nr.append(rad * 0.9 + np.array([0, 0.25, 0]))
             card(pts, nr, [min(1.0, s ** 1.2) for s in np.linspace(0, 1, rows)], 1, w_at=[None] * rows)
+        # a few locks inside the others, turned every way, so the tail has a middle from any side
+        for k in range(3 if t < 0.9 else 0):
+            ph = rng.uniform(-np.pi, np.pi); rad = np.array([np.sin(ph), 0, -np.cos(ph)]); acr = np.array([np.cos(ph), 0, np.sin(ph)]); root = c + rad * r0 * 0.3; L = root[1] - rng.uniform(0.4, 0.62); rows = 7; w = rng.uniform(0.07, 0.09); pts = []; nr = []
+            for j in range(rows):
+                sj = j / (rows - 1); q = root + tang * 0.05 * np.exp(-4 * sj) * sj * 4 + np.array([0, -L * sj, 0]); q[2] -= 0.03 * sj * (1 - sj) * 4; ww = w * (1 - 0.3 * sj); pts.append([q - acr * ww / 2, q + acr * ww / 2]); nr.append(np.array([0, 0.3, -0.95]))
+            card(pts, nr, [min(1.0, sj ** 1.2) for sj in np.linspace(0, 1, rows)], 1, shade=rng.uniform(0.6, 0.8), w_at=[None] * rows)
     P = np.array(P); N = np.array(N); N /= np.linalg.norm(N, axis=1, keepdims=True); U = np.array(U); M = np.array(M); T = np.array(T); nb = len(names); W = np.zeros((len(P), nb))
     # bones: mane and forelock follow the skin under them; the tail follows its chain by height
     q = np.array([Wi[i] for i in range(n_mane)]); _, near = tree.query(q); W[:n_mane] = wt[near]; ti = [names.index(n) for n in ('tail1', 'tail2', 'tail3', 'tail4', 'tail5')]

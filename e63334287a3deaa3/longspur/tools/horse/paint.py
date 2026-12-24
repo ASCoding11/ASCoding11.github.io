@@ -2,7 +2,8 @@
 becomes pictures the game can colour as any coat:
 
   detail  R how light the hair is against a plain coat (0.5 = as the coat), G roughness, B the painted white of the face
-  masks   R bare skin (muzzle, lips, nostrils, eyelids), G hoof horn, B the eye, A unused (kept 1)
+  masks   R bare skin (muzzle, lips, nostrils, eyelids), G hoof horn, B the eye (1) and the tail's dock, where long
+          hair grows (0.5), A unused (kept 1)
   normal  the source's normal map
 
 Every texel knows where on the finished horse it lies (see `raster`), so masks are drawn from the shape, not by hand."""
@@ -102,6 +103,6 @@ def paint(body, src_dir, S=2048):
     (ex, ey, es), (dx, dy, ds) = free_blocks(tri, [0.07, 0.05]); n = int(es * S); x0, y0 = int(ex * S), int(ey * S)
     detail[y0:y0 + n, x0:x0 + n] = eye_disc(n) * 2; eye[y0:y0 + n, x0:x0 + n] = 1; rough[y0:y0 + n, x0:x0 + n] = 0.06; skin[y0:y0 + n, x0:x0 + n] = 0; hoof[y0:y0 + n, x0:x0 + n] = 0; blaze[y0:y0 + n, x0:x0 + n] = 0; nrm[y0:y0 + n, x0:x0 + n] = (128, 128, 255)
     n = int(ds * S); x0, y0 = int(dx * S), int(dy * S); g = 1 + ndi.gaussian_filter(np.random.default_rng(5).normal(size=(n, n)), (3, 0.7)) * 0.5
-    detail[y0:y0 + n, x0:x0 + n] = g; rough[y0:y0 + n, x0:x0 + n] = 0.55; skin[y0:y0 + n, x0:x0 + n] = 0; hoof[y0:y0 + n, x0:x0 + n] = 0; blaze[y0:y0 + n, x0:x0 + n] = 0; nrm[y0:y0 + n, x0:x0 + n] = (128, 128, 255)
+    detail[y0:y0 + n, x0:x0 + n] = g; eye[y0:y0 + n, x0:x0 + n] = 0.5; rough[y0:y0 + n, x0:x0 + n] = 0.8; skin[y0:y0 + n, x0:x0 + n] = 0; hoof[y0:y0 + n, x0:x0 + n] = 0; blaze[y0:y0 + n, x0:x0 + n] = 0; nrm[y0:y0 + n, x0:x0 + n] = (128, 128, 255)
     u8 = lambda a: np.clip(a * 255 + 0.5, 0, 255).astype(np.uint8)
     return dict(detail=np.dstack([u8(detail / 2), u8(rough), u8(blaze)]), masks=np.dstack([u8(skin), u8(hoof), u8(eye)]), normal=nrm, eye=(ex, ey, es), dock=(dx, dy, ds), coat=Lc)

@@ -7,17 +7,20 @@
  *   LS.horse.adopt(A)      after LS.makeAnimals: A.Rig('horse_<coat>' | 'mustang_<coat>') now gives a HorseRig
  *
  * A HorseRig has what animals.js's Rig has (g, mesh, B, M.hit, size, phase, s, update(dt, s), dispose()) and more:
- * seat (where a rider sits), ride (where their ankles go), reins(to) and hitShapes(). Sizes are metres and size is 1:
- * the horse stands 1.66 m at the withers. It faces +z, its left is +x.
+ * seat (where a rider sits), ride (where their ankles go), hold (where the rein hand goes, when it wears tack), rider
+ * (set by folk.js while someone is in the saddle), lod(n) and hitShapes(). Sizes are metres and size is 1: the horse
+ * stands 1.66 m at the withers. It faces +z, its left is +x. Its saddle and bridle are made by tack.js.
  *
  * The coat is one set of pictures coloured here: detail.r how light the hair is against a plain coat, detail.g its
- * roughness, detail.b the white the source had painted down the face; masks.r bare skin, masks.g hoof, masks.b eye.
+ * roughness, detail.b the white the source had painted down the face; masks.r bare skin, masks.g hoof, masks.b eye
+ * (1) or the tail's dock, coloured as the long hair is (0.5).
  * Every coat is a few colours and markings (COATS); white socks and stars are drawn from where a point is on the horse
  * at rest, so each coat has its own. Mane, forelock and tail are cards carrying a picture of strands.
  *
  * It moves on a real horse's joints (shoulder blade, shoulder, elbow, knee, fetlock; hip, stifle, hock, fetlock) in four
  * gaits with their true footfalls: the four-beat walk, the two-beat trot, the three-beat canter and the four-beat gallop.
- * Each hoof is placed on the ground and the leg solved up from it, so hooves do not slide.
+ * Each hoof is placed on the ground and the leg solved up from it, so hooves do not slide. A soft dark under each hoof
+ * and under the belly (shadeMesh) sets it on the ground.
  */
 (function () {
 'use strict';
@@ -34,9 +37,9 @@ const ease = (a, b, k) => a + (b - a) * k, hex = (c) => { const a = MK.rgb(c); r
 // white star between the eyes; dapple: pale rings on the body. blanket + blanket2: the saddle blanket's stripes.
 const COATS = horse.COATS = {
   bay: { coat: '#7b4424', belly: '#8d5630', top: '#5c3219', point: '#15110f', pointK: 1, mane: '#16110e', sock: [0, 0, 0.2, 0], star: 0.034, blanket: '#8f2f25', blanket2: '#2b2f3a' },
-  chestnut: { coat: '#96542a', belly: '#a8683c', top: '#7f431e', point: '#7a421f', pointK: 0.35, mane: '#8a4a22', sock: [0.24, 0.2, 0.34, 0.37], blaze: 1, blanket: '#31506b', blanket2: '#d8cfb8' },
+  chestnut: { coat: '#96542a', belly: '#a8683c', top: '#7f431e', point: '#7a421f', pointK: 0.35, mane: '#6f3e20', sock: [0.24, 0.2, 0.34, 0.37], blaze: 1, blanket: '#31506b', blanket2: '#d8cfb8' },
   black: { coat: '#221d1a', belly: '#2c2622', top: '#181413', point: '#0e0c0b', pointK: 1, mane: '#0c0a09', sock: [0, 0, 0, 0], blanket: '#a8792e', blanket2: '#3a2417' },
-  palomino: { coat: '#c9995a', belly: '#d8b078', top: '#b78646', point: '#b98a50', pointK: 0.3, mane: '#f0e7d3', sock: [0.14, 0, 0.26, 0.22], star: 0.05, stripe: 1, blanket: '#4a5b3f', blanket2: '#d8cfb8' },
+  palomino: { coat: '#c9995a', belly: '#d8b078', top: '#b78646', point: '#b98a50', pointK: 0.3, mane: '#e4d8c0', sock: [0.14, 0, 0.26, 0.22], star: 0.05, stripe: 1, blanket: '#4a5b3f', blanket2: '#d8cfb8' },
   grey: { coat: '#aaa49b', belly: '#c4beb4', top: '#8d8780', point: '#3f3b38', pointK: 0.85, mane: '#cfcac0', sock: [0, 0, 0, 0], dapple: 1, skin: '#2e2a28', blanket: '#6b2f3a', blanket2: '#1f1c1a' }
 };
 
@@ -79,7 +82,7 @@ const coatMats = {};
 function coatMaterial(name) {
   if (coatMats[name]) return coatMats[name];
   const c = COATS[name], t = horse.tpl, at = t.at, u = {
-    uMasks: { value: t.masks }, uGrain: { value: gfx.noise }, uCoat: { value: hex(c.coat) }, uBelly: { value: hex(c.belly) }, uTop: { value: hex(c.top) }, uPoint: { value: hex(c.point) }, uSkinC: { value: hex(c.skin || '#3a3230') },
+    uMasks: { value: t.masks }, uGrain: { value: gfx.noise }, uCoat: { value: hex(c.coat) }, uBelly: { value: hex(c.belly) }, uTop: { value: hex(c.top) }, uPoint: { value: hex(c.point) }, uSkinC: { value: hex(c.skin || '#3a3230') }, uMane: { value: hex(c.mane) },
     uSock: { value: new T.Vector4(c.sock[0], c.sock[1], c.sock[2], c.sock[3]) }, uMark: { value: new T.Vector4(c.blaze || 0, c.star || 0, c.stripe || 0, c.dapple || 0) }, uPointK: { value: c.pointK || 0 },
     // the forehead (between and a little above the eyes) and the muzzle, which markings and dark points are measured from
     uBrow: { value: new T.Vector3().fromArray(t.info.brow) }, uMuz: { value: new T.Vector3().fromArray(t.info.muzzle) }, uEar: { value: new T.Vector3(0, t.info.height, at.earL.z + 0.03) }
@@ -88,12 +91,12 @@ function coatMaterial(name) {
   m.onBeforeCompile = function (s) {
     const q = m.userData.u, A = horse.A && horse.A.U; for (const k in q) s.uniforms[k] = q[k]; s.uniforms.uSkyC = LS.U.uSkyC; s.uniforms.uThermal = A ? A.uThermal : { value: 0 }; s.uniforms.uFill = A ? A.uFill : { value: new T.Vector3() };
     s.vertexShader = 'varying vec3 vRest;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vRest = position;');
-    s.fragmentShader = ['uniform sampler2D uMasks, uGrain; uniform vec3 uCoat, uBelly, uTop, uPoint, uSkinC, uBrow, uMuz, uEar, uSkyC, uFill; uniform vec4 uSock, uMark; uniform float uPointK, uThermal; varying vec3 vRest;',
+    s.fragmentShader = ['uniform sampler2D uMasks, uGrain; uniform vec3 uCoat, uBelly, uTop, uPoint, uSkinC, uMane, uBrow, uMuz, uEar, uSkyC, uFill; uniform vec4 uSock, uMark; uniform float uPointK, uThermal; varying vec3 vRest;',
       'float hsHoof = 0.0, hsEye = 0.0, hsSkin = 0.0, hsGloss = 0.0, hsDet = 1.0;'].join('\n') + '\n' + s.fragmentShader
       .replace('#include <map_fragment>', [
         '{ vec4 d = texture2D(map, vMapUv), mk = texture2D(uMasks, vMapUv); vec3 rp = vRest; float det = d.r * 2.0;',
         '  vec4 g1 = texture2D(uGrain, rp.zy * 1.7 + rp.x * vec2(0.9, 0.5)), g2 = texture2D(uGrain, rp.zy * 9.0 + rp.x * vec2(4.0, 2.0));',
-        '  float n = g1.r - 0.5, fine = g2.g - 0.5; hsSkin = mk.r; hsHoof = mk.g; hsEye = mk.b; hsGloss = d.g; hsDet = det;',
+        '  float n = g1.r - 0.5, fine = g2.g - 0.5; hsSkin = mk.r; hsHoof = mk.g; hsEye = smoothstep(0.75, 0.95, mk.b); hsGloss = d.g; hsDet = det; float dock = step(0.25, mk.b) * (1.0 - hsEye);',
         // the body: darker along the back, paler under the belly and between the legs
         '  vec3 coat = mix(uBelly, uCoat, smoothstep(0.85, 1.2, rp.y + n * 0.2)); coat = mix(coat, uTop, smoothstep(1.3, 1.62, rp.y + n * 0.15) * (1.0 - smoothstep(0.25, 0.7, rp.z)) * 0.7);',
         '  coat = mix(coat, uBelly, (1.0 - smoothstep(0.02, 0.1, abs(rp.x))) * (1.0 - smoothstep(0.75, 1.05, rp.y)) * 0.6);',
@@ -117,7 +120,7 @@ function coatMaterial(name) {
         '  vec3 skin = mix(uSkinC, vec3(0.6, 0.36, 0.33), max(white, pinkK) * head * 0.85) * (0.55 + 0.45 * det); col = mix(col, skin, hsSkin);',
         // horn: dark, pale under a white sock, with the fine upright grain a hoof wall has
         '  vec3 horn = mix(vec3(0.055, 0.047, 0.04), vec3(0.5, 0.42, 0.31), step(0.001, sh) * 0.9) * (0.72 + 0.5 * texture2D(uGrain, vec2(rp.x * 14.0 + rp.z * 14.0, rp.y * 1.5)).r) * (0.8 + 0.2 * det);',
-        '  col = mix(col, horn, hsHoof); col = mix(col, vec3(0.06, 0.028, 0.012) * det, hsEye);',
+        '  col = mix(col, horn, hsHoof); col = mix(col, uMane * (0.55 + 0.5 * det), dock); col = mix(col, vec3(0.06, 0.028, 0.012) * det, hsEye);',
         '  diffuseColor.rgb = col; }'].join('\n'))
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(mix(clamp(hsGloss * 0.85 + 0.2, 0.36, 0.9), 0.62, hsSkin), 0.42, hsHoof), 0.1, hsEye);')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.specularF90 = mix(mix(0.55, 1.0, hsHoof), 0.35, hsEye); material.specularColor *= 1.0 - hsSkin * (0.4 + 0.54 * (1.0 - smoothstep(0.25, 0.6, hsDet)));')
@@ -137,7 +140,7 @@ function coatMaterial(name) {
 // its own copy, because the wind in it is the horse's own speed (uGo: how fast 0..1, time).
 function hairMaterial(name) {
   const c = COATS[name], t = horse.tpl, u = { uHair: { value: hex(c.mane) }, uGo: { value: new T.Vector2(0, 0) } };
-  const m = new T.MeshStandardMaterial({ map: t.hair, alphaTest: 0.34, side: T.DoubleSide, roughness: 0.78, metalness: 0 }); m.userData.u = u;
+  const m = new T.MeshStandardMaterial({ map: t.hair, alphaTest: 0.34, side: T.DoubleSide, roughness: 0.86, metalness: 0 }); m.userData.u = u;
   m.onBeforeCompile = function (s) {
     s.uniforms.uHair = m.userData.u.uHair; s.uniforms.uGo = m.userData.u.uGo;
     s.vertexShader = 'attribute vec4 _mat; uniform vec2 uGo; varying vec4 vMat;\n' + s.vertexShader.replace('#include <begin_vertex>', ['#include <begin_vertex>',
@@ -145,11 +148,18 @@ function hairMaterial(name) {
       '   transformed.z -= sw * uGo.x * mane * (0.12 + 0.05 * sin(uGo.y * 11.0 + ph + position.z * 7.0)); transformed.y += sw * uGo.x * mane * (0.075 + 0.03 * sin(uGo.y * 13.0 + ph * 2.0));',
       '   transformed.x += sw * (0.004 + 0.03 * uGo.x) * sin(uGo.y * (1.6 + 7.0 * uGo.x) + ph * 3.0 + position.y * 5.0); }'].join('\n'));
     s.fragmentShader = 'uniform vec3 uHair; varying vec4 vMat;\n' + s.fragmentShader
-      .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb = uHair * (0.55 + 0.75 * sampledDiffuseColor.r) * vMat.w * (1.0 + 0.25 * vMat.x);')
+      .replace('#include <map_fragment>', '#include <map_fragment>\n float hsStrand = sampledDiffuseColor.r; diffuseColor.rgb = uHair * (0.42 + 0.95 * hsStrand) * vMat.w * (1.0 + 0.25 * vMat.x);')
       .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
-      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.3; material.specularF90 = 0.1;');
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.07; material.specularF90 = 0.03;')
+      // the shine of hair runs in a band across the strands, not in a spot: worked out from which way the strands lie on
+      // the card (the way the picture's v grows), brighter on the lighter strands, and only where the sun reaches
+      .replace('#include <lights_fragment_begin>', ['#include <lights_fragment_begin>', '#if NUM_DIR_LIGHTS > 0',
+        '{ vec3 q0 = dFdx(vViewPosition), q1 = dFdy(vViewPosition); vec2 s0 = dFdx(vMapUv), s1 = dFdy(vMapUv); vec3 along = normalize(q1 * s0.x - q0 * s1.x + vec3(1e-7));',
+        '  float th = dot(along, normalize(directionalLights[0].direction + geometryViewDir)), band = pow(max(0.0, 1.0 - th * th), 44.0);',
+        '  float sun = dot(reflectedLight.directDiffuse, vec3(0.3333)) / max(dot(diffuseColor.rgb, vec3(0.3333)), 1e-4);',
+        '  reflectedLight.directSpecular += mix(vec3(1.0), normalize(uHair + 0.02) * 1.5, 0.45) * (sun * band * hsStrand * hsStrand * 0.055); }', '#endif'].join('\n'));
   };
-  m.customProgramCacheKey = () => 'ls-horsehair';
+  m.customProgramCacheKey = () => 'ls-horsehair3';
   return gfx.lit(m);
 }
 
@@ -169,20 +179,38 @@ const strideAt = (v) => { for (let i = 1; i < SPEEDS.length; i++) if (v <= SPEED
 const rotY = (a, y, z) => y * Math.cos(a) - z * Math.sin(a), rotZ = (a, y, z) => y * Math.sin(a) + z * Math.cos(a), ang = (y, z) => Math.atan2(z, y);
 const wrapA = (a) => { while (a > PI) a -= TAU; while (a < -PI) a += TAU; return a; };
 
+// ---- the dark on the ground under each hoof and under the belly. The sun's shadow is too coarse to draw a leg, so
+// without this a standing horse looks as if it floats. One flat mesh of five soft-edged squares, moved every frame.
+// (The picture is drawn in bright light and toned down afterwards, so the dark has to be strong to show at all.)
+let shadeMat = null;
+function shadeMesh(sphere) {
+  shadeMat = shadeMat || new T.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: T.DoubleSide,
+    vertexShader: 'attribute float k; varying vec2 vU; varying float vK; void main() { vU = uv * 2.0 - 1.0; vK = k; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'varying vec2 vU; varying float vK; void main() { float a = max(0.0, 1.0 - dot(vU, vU)); gl_FragColor = vec4(0.03, 0.022, 0.016, vK * a * a); }' });
+  const g = new T.BufferGeometry(), uv = [], ix = []; for (let q = 0; q < 5; q++) { uv.push(0, 0, 1, 0, 1, 1, 0, 1); ix.push(q * 4, q * 4 + 2, q * 4 + 1, q * 4, q * 4 + 3, q * 4 + 2); }
+  g.setAttribute('position', new T.BufferAttribute(new Float32Array(60), 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('k', new T.BufferAttribute(new Float32Array(20), 1)); g.setIndex(ix); g.boundingSphere = sphere;
+  const m = new T.Mesh(g, shadeMat); m.renderOrder = 2; return m;
+}
+function shadeSet(m, q, cx, cz, rx, rz, k) { const P = m.geometry.attributes.position.array, K = m.geometry.attributes.k.array, o = q * 12, y = 0.014 + q * 0.0012; P[o] = cx - rx; P[o + 1] = y; P[o + 2] = cz - rz; P[o + 3] = cx + rx; P[o + 4] = y; P[o + 5] = cz - rz; P[o + 6] = cx + rx; P[o + 7] = y; P[o + 8] = cz + rz; P[o + 9] = cx - rx; P[o + 10] = y; P[o + 11] = cz + rz; K[q * 4] = K[q * 4 + 1] = K[q * 4 + 2] = K[q * 4 + 3] = k; }
+
 class HorseRig {
   constructor(id, low) {
     const t = horse.tpl, coat = id.replace(/^[a-z]+_/, ''), I = t.info; this.id = id; this.coat = coat; this.tack = /^horse_/.test(id); this.size = 1; this.real = true; this.low = !!low;
     this.g = new T.Group(); this.g.rotation.order = 'YXZ'; const B = this.B = {};
-    const bones = t.names.map((n, i) => { const b = new T.Bone(); b.name = n; b.position.copy(t.local[i]); B[n] = b; return b; }); t.up.forEach((p, i) => { if (p >= 0) bones[p].add(bones[i]); else this.g.add(bones[i]); });
-    const skel = this.skel = new T.Skeleton(bones, t.ibm.map((m) => m.clone())), sphere = new T.Sphere(new T.Vector3(0, 1.0, 0), 2.1), all = this.all = [];
+    const bones = t.names.map((n, i) => { const b = new T.Bone(); b.name = n; b.position.copy(t.local[i]); B[n] = b; return b; }), ibm = t.ibm.map((m) => m.clone()); t.up.forEach((p, i) => { if (p >= 0) bones[p].add(bones[i]); else this.g.add(bones[i]); });
+    // (a saddled horse has joints of its own for what hangs from the saddle: tack.js)
+    if (this.tack && horse.tack) { const own = {}; for (const e of horse.tack.bones(t)) { const b = new T.Bone(), pa = t.at[e.parent] || own[e.parent]; own[e.name] = { x: e.pos[0], y: e.pos[1], z: e.pos[2] }; b.name = e.name; b.position.set(e.pos[0] - pa.x, e.pos[1] - pa.y, e.pos[2] - pa.z); B[e.parent].add(b); B[e.name] = b; bones.push(b); ibm.push(new T.Matrix4().makeTranslation(-e.pos[0], -e.pos[1], -e.pos[2])); } }
+    const skel = this.skel = new T.Skeleton(bones, ibm), sphere = new T.Sphere(new T.Vector3(0, 1.0, 0), 2.1), all = this.all = [];
     const add = (geo, mat, cast) => { const m = new T.SkinnedMesh(geo, mat); m.bind(skel, IDENT); m.boundingSphere = sphere; m.castShadow = cast; m.receiveShadow = true; m.userData.cast = cast; this.g.add(m); all.push(m); return m; };
     const cm = coatMaterial(coat); this.hairMat = hairMaterial(coat);
     this.lods = [[add(t.geo.Body, cm, true)], [add(t.geo.LOD1, cm, true)], [add(t.geo.LOD2, cm, true)]]; this.mesh = this.lods[0][0];
     const hm = add(t.geo.Hair, this.hairMat, false); for (const l of this.lods) l.push(hm);
+    this.shade = shadeMesh(sphere); this.g.add(this.shade); all.push(this.shade); this.lods[0].push(this.shade); this.lods[1].push(this.shade);
     // where a rider sits and where their ankles go; the tack is built round the same numbers
     const back = t.at.back, sz = back.z + 0.04, top = topAt(I, sz); this.seat = new T.Object3D(); this.seat.position.set(0, top + 0.105 - back.y, sz - back.z); B.back.add(this.seat);
     this.ride = { lo: girthHalf(I, sz + 0.2) + 0.085, lz: 0.2, drop: 0.6 };
-    if (this.tack && horse.tack) { const tk = horse.tack(coat, this); if (tk) { const m = add(tk.geo, tk.mat, true); this.lods[0].push(m); this.lods[1].push(m); if (tk.far) { const f = add(tk.far, tk.mat, true); this.lods[2].push(f); } else this.lods[2].push(m); this.tackOn = tk; } }
+    if (this.tack && horse.tack) { const tk = horse.tack.make(coat, this); if (tk) { const m = add(tk.geo, tk.mat, true); this.lods[0].push(m); this.lods[1].push(m); if (tk.far) { const f = add(tk.far, tk.mat, true); this.lods[2].push(f); } else this.lods[2].push(m); this.tackOn = tk;
+      if (tk.hold) { this.hold = new T.Object3D(); this.hold.position.set(tk.hold[0] - back.x, tk.hold[1] - back.y, tk.hold[2] - back.z); B.back.add(this.hold); } } }
     // hit shapes, as animals.js gives them (model units = metres here)
     const h = t.at.head, n1 = t.at.neck1, ch = t.at.chest, rt = t.at.root;
     this.M = { hit: { vit: [0, ch.y - 0.12, ch.z + 0.1], vr: 0.17, body: [[0, rt.y - 0.02, rt.z + 0.22], [0, ch.y - 0.03, ch.z + 0.05]], br: 0.31, neck: [[0, n1.y + 0.1, n1.z + 0.08], [0, h.y - 0.16, h.z - 0.12]], nr: 0.17, head: [0, h.y - 0.22, h.z + 0.26], hr: 0.17, muz: I.muzzle.slice() },
@@ -226,11 +254,14 @@ class HorseRig {
     const bob = lerp(bobOf(G0), bobOf(G1), gf) * move, rock = lerp(rockOf(G0), rockOf(G1), gf) * move, flex = run * 0.07 * Math.sin(TAU * (ph - 0.3)) * move, lieY = c.lie * this.legLen * 0.66;
     const sway = (1 - run) * move * 0.012 * Math.sin(TAU * ph + 1.2);
     const gz = c.graze * (1 - move), rho = (rock + gz * 0.035) * up;
-    // the pelvis tucks under, turning about the loins, as the hind hooves reach forward at a canter and gallop, and tips back as they push off
+    // the pelvis tucks under as the hind hooves reach forward at a canter and gallop, and tips back as they push off. The bend
+    // is shared by the two joints of the loins (0.6 and 0.4), and the root is put where the back's joint stays still
     const hf = reach > 0.01 ? (this.L[2].fz + this.L[3].fz) / (2 * reach) : 0, tuck = -(0.3 * Math.max(0, hf) - 0.08 * Math.max(0, -hf)) * run * move * up;
-    const ry = R.root[0] + (bob - lieY - 0.015 * move) * up - (1 - up) * 0.06 + rotY(rho, R.loin[0], R.loin[1]) - rotY(rho + tuck, R.loin[0], R.loin[1]), rz = R.root[1] + rotZ(rho, R.loin[0], R.loin[1]) - rotZ(rho + tuck, R.loin[0], R.loin[1]);
-    B.root.position.set(this.root0.x + sway, ry, rz); B.root.rotation.set(rho + tuck, 0, sway * -1.5);
-    const aL = -flex * 0.5 * up - tuck, aB = -flex * 0.5 * up, aC = flex * 0.4 * up; B.loin.rotation.set(aL, c.turn * 0.06, 0); B.back.rotation.set(aB, c.turn * 0.08, 0); B.chest.rotation.set(aC, c.turn * 0.1, 0);
+    const aL0 = -flex * 0.5 * up, aL = aL0 - tuck * 0.6, aB = -flex * 0.5 * up - tuck * 0.4, aC = flex * 0.4 * up, rt = rho + tuck;
+    const ry = R.root[0] + (bob - lieY - 0.015 * move) * up - (1 - up) * 0.06 + rotY(rho, R.loin[0], R.loin[1]) + rotY(rho + aL0, R.back[0], R.back[1]) - rotY(rt, R.loin[0], R.loin[1]) - rotY(rt + aL, R.back[0], R.back[1]);
+    const rz = R.root[1] + rotZ(rho, R.loin[0], R.loin[1]) + rotZ(rho + aL0, R.back[0], R.back[1]) - rotZ(rt, R.loin[0], R.loin[1]) - rotZ(rt + aL, R.back[0], R.back[1]);
+    B.root.position.set(this.root0.x + sway + (s.side || 1) * 0.24 * smooth(0.3, 1, fall), ry, rz);      // (a horse on its side lies on the ground, not half in it: the game rolls it about its hooves' line)
+    B.root.rotation.set(rt, 0, sway * -1.5); B.loin.rotation.set(aL, c.turn * 0.06, 0); B.back.rotation.set(aB, c.turn * 0.08, 0); B.chest.rotation.set(aC, c.turn * 0.1, 0);
     const breathe = 1 + (0.006 + 0.012 * this.go) * Math.sin(t * (1.6 + 5 * this.go)); B.back.scale.set(breathe, 1, 1); B.chest.scale.set(1 / breathe, 1, 1);
     // where the chest and hips now are (ignoring the small turn of the spine)
     let a = rho + tuck, py = ry, pz = rz; const hipA = a, hipY = py, hipZ = pz;
@@ -256,7 +287,7 @@ class HorseRig {
       else { sw2 = Math.sin(PI * u); fy = liftH * Math.pow(sw2, 0.8) * (L.w === 'f' ? 1 : 0.8); hb = brk * (1 - smooth(0, 0.5, u)); }
       // (a hoof turning about its toe carries its joint up and forward)
       const st = on ? Math.sin(PI * u) : 0, tY = L.toe[0], tZ = L.toe[1], Hy = L.H0[0] + fy + tY - rotY(hb, tY, tZ), Hz = L.H0[1] + fz + bias * move + tZ - rotZ(hb, tY, tZ);
-      L.hy = Hy; L.hz = Hz;
+      L.hy = Hy; L.hz = Hz; { const off = Math.max(0, Hy - L.H0[0]); shadeSet(this.shade, i, L.x, Hz + 0.04, 0.2 + 0.6 * off, 0.22 + 0.6 * off, 0.92 * up * (1 - smooth(0, 0.2, off))); }
       // the pastern: sinks under the weight in the middle of the step, follows the heel up, folds back as the hoof is carried
       const om = on ? lerp(-sink * st * move, hb * 0.85, smooth(0.6, 1, u)) : lerp(hb * 0.85, L.can + 0.95 * sw2 * smooth(0, 0.3, move) * (0.6 + 0.4 * run), smooth(0, 0.18, sw2));
       if (!on) hw = om + 0.35 * sw2 + 0.15 * hb;
@@ -287,11 +318,12 @@ class HorseRig {
       for (let j = 0; j < b.length; j++) b[j].rotation.x = r[j];
       b[0].rotation.z = fall > 0 ? (L.sd * (s.side || 1) > 0 ? 0.05 : -0.18 * (s.side || 1)) * smooth(0.3, 1, fall) : 0;
     }
+    shadeSet(this.shade, 4, 0, -0.22, 0.62, 1.35, 0.4 * up); this.shade.geometry.attributes.position.needsUpdate = true; this.shade.geometry.attributes.k.needsUpdate = true;
     // how much of it to draw, by how far the camera is
     if (gfx.cam && dt > 0) { const d2 = this.g.position.distanceToSquared(gfx.cam.position); this.lod(d2 < 16 * 16 ? 0 : d2 < 52 * 52 ? 1 : 2); }
     if (this.tackOn && this.tackOn.step) this.tackOn.step(this, dt);
   }
-  dispose() { this.hairMat.dispose(); this.skel.dispose(); if (this.tackOn && this.tackOn.dispose) this.tackOn.dispose(this); }
+  dispose() { this.hairMat.dispose(); this.skel.dispose(); this.shade.geometry.dispose(); if (this.tackOn && this.tackOn.dispose) this.tackOn.dispose(this); }
 }
 horse.Rig = HorseRig;
 // the height of the back's middle line at z, and how far out the barrel's side is there, from the file's measurements

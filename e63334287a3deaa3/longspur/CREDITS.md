@@ -13,8 +13,8 @@ basin, the people and the story are invented.
 | Lettering | Rye and Zilla Slab, from Google Fonts | SIL Open Font License 1.1 |
 | Drawing | three.js r187 (`/lib/three/r187/`) | MIT |
 
-The 100STYLE and CMU licences ask that players can find these names: they are at the bottom of the Settings screen, in
-English and Spanish (`js/hud.js`, `es.js`). Which move each kind of person uses is in `js/motion.js` (`motion.TEXT` and
+The 100STYLE and CMU licences, and the horse's, ask that players can find these names: they are at the bottom of the
+Settings screen, in English and Spanish (`js/hud.js`, `es.js`). Which move each kind of person uses is in `js/motion.js` (`motion.TEXT` and
 `FALLS`); each clip's own source is its `src` in `../motionkit/clips/clips.json`.
 
 ## The horse (`assets/horse/`)
@@ -28,7 +28,10 @@ hooves and head, a lighter neck, the leg feathers trimmed, the hanging lower lip
 withers; it was given this game's own skeleton of 38 joints and new skin weights; its colour picture was turned into a
 picture of how light the hair is, so the game can colour five coats and their markings itself; eyes, a tail dock, and a
 mane, forelock and tail made of hair cards were added; two lower-detail copies and a half-size copy of the pictures were
-made. The saddle, bridle and the way the horse moves are made in code for this game.
+made. The saddle, bridle, the dark under its hooves and the way the horse moves are made in code for this game.
+
+The model's files were taken from a public copy on GitHub (github.com/yuhandemian/Web_MID_G-1, `myWebMid/models/horse/`,
+with the licence file Sketchfab puts in every download); the licence was checked against the model's own Sketchfab page.
 
 ## The people (`assets/people/`)
 

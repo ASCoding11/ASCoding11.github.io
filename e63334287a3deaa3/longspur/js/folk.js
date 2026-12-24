@@ -115,6 +115,8 @@ class Actor {
       g.updateMatrixWorld(true); const rd = m.rig.ride, lo = rd ? rd.lo : 0.322 * m.size, ct = Math.cos(tw * 0.75), st = Math.sin(tw * 0.75); g.getWorldQuaternion(Q2);
       for (let sd = 1; sd >= -1; sd -= 2) { const lx = sd * lo, lz = (rd ? rd.lz : 0.19) - 0.07 * gal, kn = sd > 0 ? B.knL : B.knR, ft = sd > 0 ? B.ftL : B.ftR; LS.motion.limb(rig, 'leg', sd > 0, V2.set(lx * ct - lz * st, rig.hipY - (rd ? rd.drop : 0.57) + 0.05 * gal, lx * st + lz * ct).applyMatrix4(g.matrixWorld), 1, 0.55);
         kn.updateWorldMatrix(true, false); kn.getWorldQuaternion(Q1).invert(); ft.quaternion.copy(Q1).multiply(Q2).multiply(Q3.setFromEuler(E1.set(-0.16, sd * 0.3 - tw * 0.75, 0))); }       // feet level, heels down, toes a little out
+      // on the sculpted horse the reins end at the saddle horn: the left hand holds them there, the right rests on the thigh
+      if (m.rig.hold) { m.rig.hold.getWorldPosition(V3); LS.motion.limb(rig, 'arm', true, V3, 1, 0.3, 0); LS.motion.limb(rig, 'arm', false, V3.set(-0.2 * H / 1.75, rig.hipY - 0.03, 0.2 * H / 1.75).applyMatrix4(g.matrixWorld), 1, 0.45, 0); }
       this.riding = true;
     } else {
       // on their own feet everything is a captured move (motion.js): the Mover follows where the game has put them
@@ -138,7 +140,7 @@ class Actor {
     }
     // the gun: on the aim line while aiming, carried in the hand otherwise
     const gm = this.gunMesh, held = !!gm && (this.drawn || this.aimK >= 0.05), long = this.gun !== 'revolver', k = this.aimK * this.aimK * (3 - 2 * this.aimK), two = held && long && k > 0.002;
-    rig.curl(false, held ? (long ? STOCK : GRIP) : LOOSE); if (two) { for (let i = 0; i < 5; i++) F5[i] = CUP[i] * k; rig.curl(true, F5); } else rig.curl(true, LOOSE);
+    rig.curl(false, held ? (long ? STOCK : GRIP) : LOOSE); if (two) { for (let i = 0; i < 5; i++) F5[i] = CUP[i] * k; rig.curl(true, F5); } else rig.curl(true, this.mount && this.mount.rig.hold ? GRIP : LOOSE);
     rig.holstered(!(held && !long)); if (!gm) return; if (!held) { gm.visible = false; return; }
     gm.visible = true; g.updateMatrixWorld(true);
     const hold = HOLD[long ? 1 : 0], grip = rig.hand(false);
@@ -209,7 +211,7 @@ class Mount {
     this.turn = turn;
   }
   anim(dt) {
-    const s = this.s, g = this.g; s.v = this.v; s.turn = clamp((this.turn || 0) * 0.5, -1, 1); s.fall = this.fall; s.alert = this.rider || this.mode !== 'stay' ? 0.6 : 0.15;
+    const s = this.s, g = this.g; s.v = this.v; this.rig.rider = !!this.rider; s.turn = clamp((this.turn || 0) * 0.5, -1, 1); s.fall = this.fall; s.alert = this.rider || this.mode !== 'stay' ? 0.6 : 0.15;
     s.graze = !this.rider && this.mode === 'stay' && this.v < 0.1 && Math.sin(this.t * 0.21 + this.home.x) > 0.25 ? 1 : 0;
     this.rig.update(dt, s);
     const e = 1.1, sl = (land.h(this.x + Math.sin(this.a) * e, this.z + Math.cos(this.a) * e) - land.h(this.x - Math.sin(this.a) * e, this.z - Math.cos(this.a) * e)) / (2 * e); this.pitch = lerp(this.pitch, this.floor ? 0 : -Math.atan(sl) * 0.85, ease(6, dt));

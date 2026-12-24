@@ -31,13 +31,15 @@ def main(src, raw):
     pos.append(P); nrm.append(N); uv.append(np.array(duv)); wt.append(W); idx.append(T + n)
     pos, nrm, uv, wt, idx = np.concatenate(pos), np.concatenate(nrm), np.concatenate(uv), np.concatenate(wt), np.concatenate(idx)
     # ---- measurements the game fits the tack and the rider to (metres; z forward, x the horse's left)
+    # the corner of the mouth on the near side: the hindmost point where the lips' edge meets the inside of the mouth
+    seam = (b['island'] == b['island'][b['inside']][0]) & ~b['inside'] & (b['pos'][:, 0] > 0.02); sp = b['pos'][seam]; corner = [float(v) for v in sp[np.argmin(sp[:, 2])]]
     mid = abs(b['pos'][:, 0]) < 0.03; P0 = b['pos']; top = lambda z: float(P0[mid & (abs(P0[:, 2] - z) < 0.03), 1].max()); zs = np.round(np.arange(-0.95, 0.31, 0.05), 3)
     half = lambda z, y: float(P0[(abs(P0[:, 2] - z) < 0.04) & (abs(P0[:, 1] - y) < 0.04), 0].max(initial=0.0))
     belly = lambda z: float(P0[mid & (abs(P0[:, 2] - z) < 0.03) & (P0[:, 1] > 0.6), 1].min()); gz = float(J[names.index('radL')][2]) - 0.14
     info = dict(withers=shape.WITHERS, height=float(P0[:, 1].max()), length=[float(P0[:, 2].min()), float(P0[:, 2].max())], width=float(P0[:, 0].max()),
                 topline=[[float(z), round(top(z), 4)] for z in zs], girth=dict(z=gz, top=top(gz), belly=belly(gz), half=max(half(gz, y) for y in np.arange(0.9, 1.5, 0.08))),
                 barrel=[[float(z), round(max(half(z, y) for y in np.arange(0.95, 1.5, 0.08)), 4)] for z in zs], eyes=[c.tolist() for *_, c in b['eyes']],
-                muzzle=[float(v) for v in P0[np.argmax(P0 @ np.array([0, -0.55, 0.83]) - 9 * (P0[:, 1] < 1.2))]], mouth=((np.array([0, shape.MOUTH[0], shape.MOUTH[1]]))).tolist(), mane=int(h['mane']), coat=pic['coat'])
+                muzzle=[float(v) for v in P0[np.argmax(P0 @ np.array([0, -0.55, 0.83]) - 9 * (P0[:, 1] < 1.2))]], mouth=corner, mane=int(h['mane']), coat=pic['coat'])
     # the middle of the forehead: where the line between the eyes meets the face (which slopes about 45 degrees)
     ey, ez = info['eyes'][0][1], info['eyes'][0][2]; mz = info['muzzle']
     ax = np.array([mz[1] - top(ez - 0.18), mz[2] - (ez - 0.18)]); ax /= np.linalg.norm(ax); zz = np.arange(ez - 0.05, ez + 0.12, 0.004)
