@@ -4,7 +4,7 @@ This site (ascoding11.github.io, also served at ascoding11.com) is co-owned by A
 
 ## Agent swarms
 
-Standing instruction from Arjun (December 2026): for every assignment Arjun gives, use a swarm of agents (the Agent tool, or a workflow; this counts as Arjun asking for one). Split the work into parts that don't depend on each other, run them at the same time, and have a separate agent check the result. Agents that edit files at the same time each get their own files or their own worktree. The main session puts the parts together, runs the tests and opens the one pull request. Every other rule here, including which changes wait for an owner's go-ahead, applies to the agents too.
+Standing instruction from Arjun (December 2026): for every major assignment Arjun gives (creating a new game, or substantial edits to a game or the site), use a swarm of agents (the Agent tool, or a workflow; this counts as Arjun asking for one). Small fixes, text changes and questions don't need one. Split the work into parts that don't depend on each other, run them at the same time, and have a separate agent check the result. Agents that edit files at the same time each get their own files or their own worktree. The main session puts the parts together, runs the tests and opens the one pull request. Every other rule here, including which changes wait for an owner's go-ahead, applies to the agents too.
 
 ## How the site is built
 
