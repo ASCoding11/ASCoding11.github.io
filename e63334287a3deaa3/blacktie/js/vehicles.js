@@ -465,6 +465,7 @@
       setLod(v, v.driver === p || (cd < farD && (!low || cd < 9 || v === _one)) ? 0 : cd < hideD ? 1 : 2); if (v.lod === 1) RP.Cars.size(v.g.userData.far, cd);
       if (v.gone) { /* lies where it fell */ }
       else if (v.fly) stepFly(v, dt);
+      else if (v.film) v.film(v, dt);   // (a film drives it, js/cine.js)
       else if (v.traffic && RP.Traffic) RP.Traffic.step(v, dt);
       else if (v.crew) RP.Pursuit.step(v, dt);
       else if (!v.driver && (Math.abs(v.v) > 0.05 || v.air || v.kx || v.kz || v.kw)) { drive(v, dt, 0, 0, true); hitPeople(v); v.hit = 0; }   // rolls to a stop

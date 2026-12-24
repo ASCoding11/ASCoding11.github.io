@@ -25,7 +25,7 @@
   RP.after = function (sec, fn) { later.push({ t: G.time + sec, fn: fn }); };
   function runLater() { for (var i = 0; i < later.length; i++) if (later[i].t <= G.time) { var f = later[i].fn; later.splice(i--, 1); f(); } }
   function clearWorld() {
-    later.length = 0; Run.due = null; RP.Audio.clear();
+    RP.Cine.stop(); later.length = 0; Run.due = null; RP.Audio.clear();
     G.ents.forEach(function (e) { if (e.actor) e.actor.dispose(); });
     if (G.mission && G.mission.def.clear) G.mission.def.clear();
     $('clock').hidden = true;
@@ -35,7 +35,8 @@
     RP.Rag.list = []; RP.FX.smokes = []; RP.FX.fires = []; RP.AI.forget();
   }
   // back: free roam's spot to get up at, with the run as it was (see again below)
-  Run.start = function (id, fromStep, back) {
+  // film: an opening film follows, which shows the mission's name itself
+  Run.start = function (id, fromStep, back, film) {
     var m = RP.missions.list[id]; if (!m || !back && Run.swap(id, fromStep)) return;
     clearWorld(); RP.HUD.reset(); RP.In.reset();
     G.mission = { def: m, id: id, step: fromStep || 0, reinforce: m.reinforce, spawns: m.spawns, from: fromStep || 0 };
@@ -78,7 +79,7 @@
     // and so are the posted ones you had dealt with, and the groups that had come for you
     if (was && was.down) { G.guards.forEach(function (g) { if (g.no != null && was.down.indexOf(g.no) >= 0) gone(g); }); RP.Alert.groups = was.groups || 0; }
     enterStep(mm);
-    if (!fromStep && !back) RP.HUD.card(m.free ? 'Free roam' : m.job ? 'Job' : RP.t('Mission {n}', { n: m.num }), m.title, m.where, 5.5);
+    if (!fromStep && !back && !film) RP.HUD.card(m.free ? 'Free roam' : m.job ? 'Job' : RP.t('Mission {n}', { n: m.num }), m.title, m.where, 5.5);
     RP.emit('alert', RP.Alert.level);
     R.followSun(G.player.pos); R.warm();
     RP.Music.start(); G.paused = false; G.running = true; sound(); keep(null, null, back);
@@ -94,8 +95,13 @@
   }
   // a start chosen in a menu: the loading screen (../loadscreen.js) with the mission's name on it while the start holds the page.
   // Only from the menus: trying again from a checkpoint goes straight back in
-  Run.open = function (id, step, back) {
-    var m = RP.missions.list[id]; if (!m) return; var go = function () { Run.start(id, step, back); if (back) RP.HUD.card('Free roam', m.title, 'The guards you took down stay down.', 5.5); }; if (RP.test) return go();   // (the checks step the game by hand, at once)
+  // A fresh start plays the mission's opening film the first time (js/cine.js), or when its card's little button asks for it (again)
+  Run.open = function (id, step, back, again) {
+    var m = RP.missions.list[id]; if (!m) return; var film = !step && !back && !RP.test && RP.Cine.wanted(id, again);
+    var go = function () {
+      Run.start(id, step, back, film); if (back) RP.HUD.card('Free roam', m.title, 'The guards you took down stay down.', 5.5);
+      if (film && G.running && G.mission.id === id) RP.Cine.play(id, function () { if (RP.Cine.lost && !RP.In.locked && !RP.touch) pause(true); });   // (Esc during the film let the mouse go: Resume takes it back)
+    }; if (RP.test) return go();   // (the checks step the game by hand, at once)
     window.LoadScreen.again({ line: m.title, say: 'Setting the scene' }).then(function () { go(); window.LoadScreen.done(); });
   };
   // what this run has done so far, and what is carried: for a checkpoint, and for getting up again in free roam
@@ -243,7 +249,9 @@
     // after the last mission, a job or free roam there are always the jobs to go on to
     var nx = won && !d.free && !d.job ? nextMission(d.id) : null; $('resNext').hidden = !won && !d.job; $('resNext').textContent = nx ? 'Next mission' : 'Jobs'; $('resNext').classList.toggle('primary', won); $('resRetry').classList.toggle('primary', !won);
     $('resNext').onclick = function () { if (nx) return Run.open(nx); G.running = false; toTitle(true); listMissions(); showScreen('missions'); var j = document.querySelector('#missionList .job'); if (j) { j.scrollIntoView({ block: 'nearest' }); j.focus({ preventScroll: true }); } };
-    RP.after(won ? 0.9 : 0, function () { G.paused = true; RP.Audio.alarm(false); sound(); showScreen('results'); unlockPointer(); });
+    // a won mission ends on a last shot, which runs on behind the results (js/cine.js)
+    var show = function () { RP.Audio.alarm(false); if (!RP.Cine.on) { G.paused = true; sound(); } showScreen('results'); unlockPointer(); };
+    RP.after(won ? 0.9 : 0, function () { if (!(won && !RP.test && RP.Cine.close(d.id, show))) show(); });
   }
   // the best so far: a time (less is better) or, for a job with `more`, a count
   function record(d, v) { var rec = RP.save.done[d.id] || {}, old = rec.best > 0 && rec.best < 1e9 ? rec.best : 0; rec.done = true; rec.best = !old ? v : d.more ? Math.max(old, v) : Math.min(old, v); RP.save.done[d.id] = rec; return rec; }
@@ -322,6 +330,7 @@
   function unlockPointer() { if (document.pointerLockElement) document.exitPointerLock(); }
   function pause(on) {
     if (!G.running || G.over) return;
+    if (RP.Cine.on) { if (on) RP.Cine.freed(); return; }   // (a film can be skipped, not paused)
     G.paused = on; sound();
     if (RP.HUD.wheelOn) RP.HUD.closeWheel(false);
     if (on) { ask(); pauseText(); }
@@ -358,9 +367,11 @@
       }
       html += '<button class="mcard" data-m="' + id + '"><span class="mnum">' + (m.free ? 'Open world' : RP.t('Mission {n}', { n: m.num })) + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' + RP.Goals.card(id) +
         (rec.done ? '<span class="mdone">' + RP.t('Completed') + (rec.ghost ? ' · ' + RP.t('Ghost') : '') + (rec.best > 0 && rec.best < 1e9 ? ' · ' + RP.t('Best {v}', { v: mmss(rec.best) }) : '') + '</span>' : '') + '</button>';
+      if (RP.Cine.has(id) && !RP.Cine.wanted(id)) html += '<button class="btn mfilm" data-f="' + id + '">Watch the opening</button>';
     });
     list.innerHTML = html; $('tally').textContent = RP.Goals.tally();
     list.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { RP.Audio.init(); Run.open(b.getAttribute('data-m')); }; });
+    list.querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { RP.Audio.init(); Run.open(b.getAttribute('data-f'), 0, null, true); }; });
   }
   function toTitle(on) { RP.Audio.alarm(false); sound(); forget(); if (!on && Run.swap()) return; clearWorld(); menuScene(); tally(); showScreen('title'); }   // (on: only passing through)
   function tally() { var e = $('titleTally'); e.hidden = !RP.Goals.total()[0]; e.textContent = RP.Goals.tally(); }
@@ -440,15 +451,16 @@
     tick(dt);
   }
   RP.watch = function (ms) {   // (the tests call it with made-up frame times)
-    if (R.watch(ms, G.running && !G.paused && !G.over && !document.hidden && !curScreen())) RP.emit('sub', 'The game is slow on this computer. At the next start or retry the graphics go to Low. You can change that in Settings.', 8, true);
+    if (R.watch(ms, G.running && !G.paused && !G.over && !RP.Cine.on && !document.hidden && !curScreen())) RP.emit('sub', 'The game is slow on this computer. At the next start or retry the graphics go to Low. You can change that in Settings.', 8, true);
   };
   function tick(dt) {
     if (Run.due) { var due = Run.due; Run.due = null; due(); }
     RP.In.update(dt);
     RP.In.edges();
     menuPad(dt);
-    var p = G.player;
-    if (G.running && p) {
+    var p = G.player, film = RP.Cine.on && RP.Cine.frame(dt);   // (a film: the game itself stands still)
+    if (film) acc = 0;
+    else if (G.running && p) {
       if (RP.In.take('pause')) { var sc = curScreen(); if (G.paused && sc && (sc.id === 'settings' || sc.id === 'controls' || sc.id === 'map' || asked)) goBack(); else pause(!G.paused); }   // (Esc in Settings goes back to the pause menu, not into the fight; and from its question to its menu)
       if (RP.In.take('map')) { var on = curScreen(); if (!on) openMap(null); else if (on.id === 'map') goBack(); else if (on.id === 'pause') openMap('pause'); }
       if (!G.paused) {
@@ -475,9 +487,9 @@
       menuCamera(dt); RP.FX.update(dt); RP.HUD.warmIcons();
       RP.W.navWarm(8);   // the path grid's edge checks (about a second of work in all) are done here, behind the title, not during play
     }
-    if (!G.running || G.paused) RP.In.clearEdges();
+    if (!G.running || G.paused || film) RP.In.clearEdges();
     RP.windU.value += dt;
-    var clock = G.time + (G.running ? 0 : performance.now() / 1000); RP.Sea.update(clock, R.camera); RP.Cars.stream(R.camera.position, clock);
+    var clock = film ? RP.Cine.clock() : G.time + (G.running ? 0 : performance.now() / 1000); RP.Sea.update(clock, R.camera); RP.Cars.stream(R.camera.position, clock);
     if (!RP._noDraw) R.draw(dt);
     perf(dt);
   }
@@ -518,7 +530,7 @@
     for (i = 0; i < PJ.length; i++) { e = PJ[i]; if (e.pp && e.m && !e.stuck && e.pp.distanceToSquared(e.p) < 9) e.m.position.lerpVectors(e.pp, e.p, a); }
     RP.Heli.blend(a);
   }
-  RP.blend = blend;
+  RP.blend = blend; RP.keepPrev = keepPrev;
   function simStep(dt) {
     G.time += dt;
     runLater();
