@@ -101,7 +101,7 @@
   }
   RP.sys.add('edges', {
     order: 9.5,   // (after the roads, before the traffic reads them)
-    load: function () { return fetch('assets/yards/edge.json?v=1').then(function (r) { return r.json(); }).then(function (d) { D = d; }); },
+    load: function () { return fetch('assets/yards/edge.json?v=2').then(function (r) { return r.json(); }).then(function (d) { D = d; }); },
     init: function () { if (RP.Roads && RP.Roads.E) D.block.forEach(function (i) { RP.Roads.E[i].ok = false; }); },
     start: function () { said = -99; for (var k in E.tiles) if (E.tiles[k].done) E.tiles[k].L.reset(); }, step: step, frame: frame
   });

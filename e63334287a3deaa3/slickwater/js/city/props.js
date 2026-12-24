@@ -76,10 +76,12 @@
     var C = RP.City, k = C.kind(x, z), i, d; if (k !== 1 && k !== 3 && k !== 5 && k !== 6) return false;
     for (i = 0; i < 12; i++) for (d = 1; d < 10; d++) { var X = x + Math.sin(i * TAU / 12) * d, Z = z + Math.cos(i * TAU / 12) * d; k = C.kind(X, Z); if (k === 0) break; if (k === 3 || k === 255 || C.height(X, Z) > 2) return true; } return false;
   }
+  B.clear = [];   // places a landmark keeps free of street things: [x, z, half the side]
   function tile(t) {
     var S = P.set(), T = t.props, R = M.rng((t.tx * 7919 + t.tz * 104729) & 0xffffff), C = RP.City, i, j, a; hh = RP.Flora.hash; RP.Subway.tile(t); if (RP.Records) { RP.Records.tile(t, free); RP.Paint.free(t); } t.stLamps = []; var lamps = [], busy = [];
     function each(k, fn) { var A = T[k]; if (A) for (var i = 0; i < A.length; i += 6) { if (k > 16 && A[i + 1] > 3 && C.height(A[i], A[i + 2]) < A[i + 1] - 3) continue; if (k > 4 && k < 16 && k !== 7 && k !== 13 && C.kind(A[i], A[i + 2]) === 4 && !taken(A[i], A[i + 2])) continue; if (k > 3 && k < 11 && k !== 7 && RP.Rooms && RP.Rooms.front && RP.Rooms.front(A[i], A[i + 2], 6)) continue; fn(A[i], A[i + 1], A[i + 2], A[i + 3], A[i + 4], A[i + 5]); } }   // (17 and up stand on roofs: gone with a building that a landmark took out)
-    function add(m, x, y, z, yaw, s, sy, tint, slot, way) { return S.add(m, x, y, z, yaw, s, sy, tint, slot, way); }
+    var no = B.clear.filter(function (c) { return c[0] > t.x0 - 9 && c[0] < t.x0 + 265 && c[1] > t.z0 - 9 && c[1] < t.z0 + 265; });
+    function add(m, x, y, z, yaw, s, sy, tint, slot, way) { for (var i = 0; i < no.length; i++) if (Math.abs(no[i][0] - x) < no[i][2] && Math.abs(no[i][1] - z) < no[i][2]) return -1; return S.add(m, x, y, z, yaw, s, sy, tint, slot, way); }
     // the junctions first: their posts carry the lamps that would stand next to them
     var near = RP.Roads.N.length ? junctions(t) : [], posts = [];
     near.forEach(function (n) { posts = posts.concat(corner(n, add)); });

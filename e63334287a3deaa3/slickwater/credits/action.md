@@ -182,3 +182,6 @@ Corners where nothing gives cover within four steps on three sides or more (`tes
 ## A house's ledge through a room's floor (one line in js/rooms.js `houses`, Rooms' file; `tests/slab-check.js`)
 - The hand-made front of 35th Street's precinct (`wpub`, landmarks/midwest11.js) has ledges that are solid across the whole house. One ran through the squad room 30 cm above its floor: whoever stood upstairs was pushed out into the street within a second, and the officers, with no floor to walk on, fell to the street when they noticed you. A room now switches such ledges off while it is in.
 - `tests/slab-check.js` looks for that in every room and stands on every floor for two seconds. Only the precinct had it.
+
+## The first time (`tests/first-check.js`)
+- Every gun taken out and fired, a hit, a ragdoll, a burning car, explosions, everything thrown, once each: 4 shaders are built at that moment, on Low and on Medium, none of them a gun's or an effect's. So there is no warm-up behind the loading screen, and none is needed. The test fails above 6.

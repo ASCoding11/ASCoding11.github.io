@@ -99,9 +99,9 @@
     } });
   // the park's fence there gives way
   if (RP.Parks && RP.Parks.add) ['hud1', 'hud2'].forEach(function (id) { RP.Parks.add(id, { noLine: function (l, x, z) { return l[0] === 'fence' && Math.abs(x(l[4][0]) + 1335.4) < 1 && z(l[4][1]) < -180 && z(l[4][1]) > -310; } }); });
-  // the cars parked behind the wall: ones you can take
-  RP.City.on('tile', function (t) {
+  // the cars parked behind the wall: ones you can take (after streets.js, which takes the city's own off a lot, and before parked.js looks)
+  RP.sys.add('terminal', { order: 13, init: function () { RP.City.on('tile', function (t) {
     if (t.x0 > -1336 || t.x0 + 256 < -1345 || t.z0 > -240 || t.z0 + 256 < -565) return; var r = [], o = t.props[3], q; WALLS.slice(0, 2).forEach(function (a) { for (var z = a[0] + 4.4, i = 0; z < a[1] - 4; z += 2.76, i++) { var h = Math.sin(z * 12.9 + i) * 43758.5; h -= Math.floor(h); if (h > 0.62 || Math.abs(z + 520) < 3 || Math.abs(z + 366) < 3 || z < t.z0 || z >= t.z0 + 256 || -1339.2 < t.x0 || -1339.2 >= t.x0 + 256) continue; r.push(-1339.2, 0.15, z, h < 0.2 ? -PI / 2 : PI / 2, 0, 0); } });
     if (!r.length) return; q = new Float32Array((o ? o.length : 0) + r.length); if (o) q.set(o); q.set(r, o ? o.length : 0); t.props[3] = q;
-  });
+  }); } });
 })();

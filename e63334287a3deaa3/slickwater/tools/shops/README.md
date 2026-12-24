@@ -36,7 +36,7 @@ which are empty; the kind comes from the restaurant list and Overture. Where not
 
 ## The goods in the windows
 
-`windows.py` models 48 shop displays in code (no outside models, pictures or brands), renders them with Blender's Cycles and packs them:
+`windows.py` models 52 shop displays in code (no outside models, pictures or brands), renders them with Blender's Cycles and packs them:
 
     python -I tools/shops/windows.py <work>/win [numbers ...]      # needs bpy, numpy, pillow; about 12 s a picture, DRY=1 only builds them
     python -I tools/shops/windows.py <work>/win pack assets/tex    # windows.webp, windows.low.webp
@@ -57,3 +57,5 @@ A picture is 3 m by 1.5; its number is the `display` of KINDS in `js/city/shopfr
 - When the tiles change, run `fronts.py` and then `build.py` again and raise `VERSION` in `js/city/shopfront.js`: a wall cut into pieces or moved has lost its shops until then. `fronts.py` also lists the fronts with another building between them and their street (`hidden`); those get no shops.
 - `shopfloors.json`: 16 hand-made houses on Canal, 14th and Mulberry Street whose floors the laser scan shows clearly, `[x, z, shop floor, storey, street]` in metres (x, z: the point the building goes by in the tiles). Nothing reads it yet: `tools/city/fixes` changes only the tiles, and these houses are drawn by `js/city/landmarks`.
 - `build.py` keeps what is there: a front that stands within a metre and a half of where one stood in `assets/city/shops.bin` keeps its shops, names and looks; only cut, moved and new fronts are dealt anew. So after a change to `kinds.py`, `byhand.json` or the rules in `build.py`, run it with `--new`: then the whole city is dealt again and many shops change their names. New signs, looks or kinds do that by themselves.
+
+**After a change of the rules or the names.** `build.py` keeps every shop that is in the game. `--again=w38st:300:560,14st` deals those streets anew (from x to x). Up to nine signs may be renamed in their own lines; shops whose sign now belongs to another trade get a right one by themselves, and a trade whose names all belong to other neighbourhoods borrows them.
