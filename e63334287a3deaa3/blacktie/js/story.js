@@ -78,7 +78,7 @@
           step: function (S, dt, t) { if (t > 1.3 && !v.saw) { v.saw = 1; v.two[0].talk = v.two[1].talk = false; S.turn(v.two[1], -2.6); S.turn(v.two[0], -2.5); } if (t > 2.5 && v.saw < 2) { v.saw = 2; S.walk(v.two[0], [[3.4, -19], [0.6, -15.6]], 1.5, { start: true, end: false }); S.walk(v.two[1], [[4.4, -18.4], [1.6, -14.8]], 1.5, { start: true, end: false }); } },
           cap: [[0.4, 5.6, 'Radio: Our contact asked to meet somewhere quiet. Halcyon heard about it first.']] },
         // up in the porch, behind a column
-        { t: 3.5, fov: 34, sharp: [2.6, 1], cam: [[32.3, 14.55, -15.6], [32.1, 14.65, -15.8]], look: [[29.4, 14.2, -18.6], [29.2, 14.15, -18.8]],
+        { t: 3.5, fov: 34, sharp: [2.6, 1], cam: [[31.75, 14.55, -15.05], [31.6, 14.65, -15.25]], look: [[29.4, 14.2, -18.6], [29.2, 14.15, -18.8]],
           on: function () { S.at(v.con, 29.95, -17.75, PI / 2, 13); v.con.pose = 'listen'; v.saw = 0; },
           step: function (S, dt, t) { if (t > 0.9 && !v.saw) { v.saw = 1; S.walk(v.con, [[30.05, -18.35]], 0.7, { start: true, face: -1.9 }); } },
           cap: [[0.2, 3.4, 'Radio: So they are up in the cathedral porch.']] },
@@ -119,7 +119,7 @@
           on: function () {
             if (!v.cars) { v.cars = [0, 1].map(function (i) { var c = S.car('berlina', i ? -126.5 : -115, i ? 29.6 : 35.4, i ? 1.05 : 1.45, i ? '#1b1c20' : '#15171c', i ? 19.8 : 15.6); S.crew(c, 'sentry', true); S.crew(c, 'enforcer', false); return c; }); }
             v.cars.forEach(function (c, i) { S.drive(c, (i ? [[-117, 34.8]] : []).concat([[-98, 36.6], [-85, 34.2], [-72, 29.6 - i * 0.8], [-60, 25.2 - i * 0.7], [-48, 21.4], [-28, 15.6], [-6, 16.6]]), 17); });
-          },
+          }, off: function () { v.cars.forEach(function (c) { S.gone(c); }); },
           cap: [[0.2, 4.3, 'Radio: The fixer has looked at his desk. Two cars have just left the villa.']] },
         // the Spider at the kerb
         { t: 5.4, fov: 38, sharp: [4.6, 0.8], cam: [[33.5, 3.5, 14.5], [32.3, 3.6, 14.7]], look: [[29.3, 3.35, 17.9], [28.5, 3.4, 17.8]],

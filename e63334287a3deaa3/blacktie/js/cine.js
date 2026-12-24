@@ -33,12 +33,13 @@
  *   S.hide(e), S.show(e)       not in the picture, and in it again; S.calm() after a fight: the fallen and their guns aren't there
  *   S.lend(e)                  one of the mission's own people: back where they were when the film is over; S.who(body or type) finds them
  *   S.car(type, x, z, yaw, hex, y), S.drive(v, [[x, z], ...], speed), S.crew(v, type, drive), S.wheel(v) the player at its wheel
+ *   S.gone(v)                  one of those cars has left the picture, with its crew
  *   S.road(x, z, seconds)      no traffic comes by there for so long
  *   S.gaze(e, yaw)             where the player or a guard looks, from straight ahead (to the left is more)
  *   S.v                        a film's own notes
  *
  * Skip: the button, or Enter, Space, Esc or the pad's A twice (the first press only lights the button, so a stray key doesn't
- * lose the film). An opening plays by itself the first time a mission is started from the menu (the save remembers: `seen`), and
+ * lose the film). An opening plays by itself the first time a mission is started from the menu (a note remembers: `seen`), and
  * again from the little button on its card. Trying again, checkpoints and ?test go without.
  */
 (function () {
@@ -112,8 +113,14 @@
       RP.Vehicles.drive(c, dt, end ? (c.v > 0.4 ? -0.7 : 0) : M.clamp((sp - c.v) * 0.6, -1, 1), M.clamp(err * 2.2, -1, 1), end && c.v < 1); c.hit = 0; c.s = s;
     };
   };
-  // the player in the driver's seat, as in play: nothing in his hands
+  // a car and its crew have driven out of the picture: gone at once, or they drive on unseen, into whatever stands there
+  function leave(e) { if (e.vehicle && e.seat) { e.seat.v.men = e.seat.v.crew = null; } e.actor.dispose(); }
+  SP.gone = function (v) {
+    var out = this.own.filter(function (e) { return e.vehicle === v; }), no = function (e) { return out.indexOf(e) < 0; }; out.forEach(leave);
+    this.own = this.own.filter(no); G.ents = G.ents.filter(no); G.guards = G.guards.filter(no); this.cars = this.cars.filter(function (c) { return c !== v; }); v.film = null; RP.Vehicles.remove(v);
+  };
   SP.gaze = function (e, yaw) { e.gaze = yaw; };
+  // the player in the driver's seat, as in play: nothing in his hands
   SP.wheel = function (v) {
     var p = this.p; this.stop(p); if (p.vehicle && p.vehicle !== v) p.vehicle.driver = null; if (p.vehicle !== v) { p.vehicle = v; v.driver = p; v.had = true; v.box.see = true; RP.Player.setState(p, 'drive'); }
     RP.Aboard.stop(p.actor); p.actor.playFull('sitIdle', { fade: 0, loop: true, hold: true }); p.speed = 0; p.cover = null; p.reload = null; p.melee = null; p.stealth = p.sprinting = p.aiming = false; p.busyT = 0; p.wheelW = 1; RP.Player.equip(p, 'fists', true); p.swap = null; RP.Vehicles.sit(p); p.ppos = p.rpos = null; p.ryaw = null;
@@ -123,7 +130,7 @@
   SP.step = function (dt) { this.walks.forEach(function (w) { stepWalk(w, dt); }); };
   SP.clear = function () {
     var own = this.own, no = function (e) { return own.indexOf(e) < 0; }, p = this.p;
-    own.forEach(function (e) { if (e.vehicle && e.seat) { e.seat.v.men = e.seat.v.crew = null; } e.actor.dispose(); }); G.ents = G.ents.filter(no); G.guards = G.guards.filter(no); G.civilians = G.civilians.filter(no);
+    own.forEach(leave); G.ents = G.ents.filter(no); G.guards = G.guards.filter(no); G.civilians = G.civilians.filter(no);
     this.cars.forEach(function (v) { v.film = null; RP.Vehicles.remove(v); });
     this.lent.forEach(function (w) { var e = w.e; e.film = null; e.pos.set(w.x, w.y, w.z); e.yaw = w.yaw; e.ppos = e.rpos = null; e.ryaw = null; if (e.g) { e.v = 0; e.ppitch = e.proll = null; return; } e.speed = w.speed; e.state = w.state; e.talk = w.talk; e.away = w.away; e.pose = null; });
     this.things.forEach(function (o) { if (o.parent) o.parent.remove(o); }); this.out.forEach(function (e) { e._put = false; });
@@ -155,7 +162,13 @@
   // ------------------------------------------------------------------ playing
   CN.film = function (id, def) { CN.films[id] = def; };
   // does the opening play by itself (the first time), or because it was asked for?
-  CN.wanted = function (id, asked) { var f = CN.films[id]; return !!(f && f.open && (asked || !(RP.save.seen && RP.save.seen[id]))); };
+  // which openings have been watched: a note of their own, the saved game has nothing to do with it
+  var NOTE = 'blacktie:films', saw = {};
+  function seen(id, now) {
+    try { var o = JSON.parse(localStorage.getItem(NOTE)); if (o && typeof o === 'object') saw = Object.assign({}, o, saw); if (now) { saw[id] = 1; localStorage.setItem(NOTE, JSON.stringify(saw)); } } catch (e) { if (now) saw[id] = 1; }
+    return !!saw[id];
+  }
+  CN.wanted = function (id, asked) { var f = CN.films[id]; return !!(f && f.open && (asked || !seen(id))); };
   CN.has = function (id, which) { return !!(CN.films[id] && CN.films[id][which || 'open']); };
   CN.play = function (id, done) { return begin(id, 'open', done); };
   CN.close = function (id, done) { return begin(id, 'close', done); };
@@ -235,7 +248,7 @@
   CN.freed = function () { CN.lost = true; CN.press(); };
   function finish() {
     var f = F.done, out = F.out, id = F.id, sh = F.shots[si]; if (out && sh && sh.off) sh.off(S); tidy();
-    (RP.save.seen = RP.save.seen || {})[id] = 1; RP.writeSave(); if (out) { el.dark.style.opacity = 1; el.dark.classList.add('go'); void el.dark.offsetWidth; el.dark.style.opacity = 0; }
+    seen(id, true); if (out) { el.dark.style.opacity = 1; el.dark.classList.add('go'); void el.dark.offsetWidth; el.dark.style.opacity = 0; }
     if (f) f(!!out); return false;
   }
   function tidy() {
