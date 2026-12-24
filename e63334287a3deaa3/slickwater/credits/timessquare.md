@@ -357,3 +357,12 @@ The theatre upstairs on 51st Street, the great one on Broadway at 53rd and the p
 - King Kong at the Broadway Theater (48047447453).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
 - Playwrights-horizons.jpg (Americasroof, CC BY-SA 3.0)
 - Playwrights Horizons (55283801874).jpg (Ajay Suresh, CC BY 4.0)
+
+The old front on 43rd Street and the dance hall on 54th, compared with:
+
+- 54-ny.jpg (Americasroof (talk), CC BY-SA 3.0)
+- Ny-lyric-theatre.jpg (Americasroof at en.wikipedia, CC BY-SA 3.0)
+- Studio 54 (48269674087).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
+- W 43 St Dec 2021 01.jpg (Epicgenius, CC BY-SA 4.0)
+- W 43 St Dec 2021 05.jpg (Epicgenius, CC BY-SA 4.0)
+- W 43 St Dec 2021 10.jpg (Epicgenius, CC BY-SA 4.0)

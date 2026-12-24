@@ -1025,7 +1025,7 @@ L.add('restaurantRow', { local: true, x: -430, z: -87, near: 230, high: 25, cut:
       var A = [-223.2, -711.6, -223.3, -685.4, -208.1, -685.4, -208, -711.6], B = [-219.3, -685.4, -219.3, -652, -185, -651.9, -184.9, -682.5, -208.1, -682.5, -208.1, -685.4]; solid(k, [-223.2, -712.8, -208, -685.4], 65); solid(k, [-219.3, -685.4, -185, -652], 18);
       k.prism(B, 0, 17.8, 'thBack', { top: 'tsRoof' }); k.prism([-196.7, -651.9, -185, -651.9, -185, -678.7, -195.9, -678.7], 17.8, 20.7, 'thBack', { top: 'tsRoof' });
       k.prism(A, 0, 16, 'thBack'); k.flood = WARM; k.prism([-223.2, -712.8, -223.3, -687.2, -208.1, -687.3, -208, -712.8], 15.6, 45, 'thTan', { top: 'tsRoof' }); k.cornice([-223.2, -712.8, -223.3, -689.9, -208.1, -689.9, -208, -712.8], 44.2, [[0, 0], [0.4, 0.3], [0.4, 0.8], [0, 1]], 'lime'); k.prism([-223.2, -709.1, -223.3, -689.9, -208.1, -689.9, -208.1, -709.2], 45, 58.7, 'thTan', { top: 'tsRoof' }); k.prism([-222, -706, -222, -692, -209.4, -692, -209.4, -706], 58.7, 65.4, 'thTan', { top: 'tsRoof' }); k.flood = null;
-      theatre(k, { s: 'GALLINA', bl: 'GALLINA', bu: 0.93, ad: 'baritone', f: -1, x0: -223.1, x1: -208.1, z: -712.7, h: 16, w: 'Lime', trim: 'White', o: 'arch', n: 3, m: [0.5, 12], c: '#14141a' });
+      theatre(k, { fr: 'GALLINA', s: 'GALLINA', ad: 'baritone', f: -1, x0: -223.1, x1: -208.1, z: -712.7, h: 16, w: 'Lime', trim: 'White', o: 'arch', n: 3, m: [0.5, 12], c: '#14141a' });
     }
   });
   // the Hellinger, 51st Street: the most splendid of the film palaces inside, plain outside, a church since 1989
