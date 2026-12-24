@@ -830,7 +830,7 @@
     return LG;
   }
   // something that gives light after sunset (what each kind gives: RP.Lamps.KINDS, lamplight.js)
-  K.light = function (x, y, z, kind) { var v = V3(x, y, z); v.kind = kind; K.LAMPS.push(v); };
+  K.light = function (x, y, z, kind, k) { var v = V3(x, y, z); v.kind = kind; v.k = k || 1; K.LAMPS.push(v); };
   K.lamp = function (x, z, y, opts) {
     y = y == null ? W.terrainH(x, z) : y;
     var dk = C('#1f1c1a'), G = lampGeos();

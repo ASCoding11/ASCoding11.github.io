@@ -512,8 +512,9 @@
     fbox('dressed', S, 0, y1 - 0.04, BL * 2, 0.18, 1.32, stn, 'shell', 0, { uvs: 2, bottom: true }); fbox('dressed', S, 0, y1 - 0.12, BL * 2 - 0.16, 0.08, 1.24, cream, 'detail', 0, { uvs: 2, bottom: true });
     [-4.6, -3.1, -1.6, 1.6, 3.1, 4.6].forEach(function (u) { fbox('dressed', S, u, y1 - 0.34, 0.24, 0.22, 1.0, cream, 'detail', 0, { bottom: true }); fbox('dressed', S, u, y1 - 0.56, 0.22, 0.22, 0.62, cream, 'detail', 0, { bottom: true }); fbox('dressed', S, u, y1 - 0.74, 0.2, 0.18, 0.3, cream, 'detail', 0, { bottom: true }); });
     K.balustrade(cx - BL + 0.17, z1 + 1.14, cx + BL - 0.17, z1 + 1.14, y1 + 0.14, { h: 0.92, noCol: true }); [-1, 1].forEach(function (e) { K.balustrade(cx + e * (BL - 0.17), z1 + 0.02, cx + e * (BL - 0.17), z1 + 1.0, y1 + 0.14, { h: 0.92, noCol: true, noEnds: true }); });
-    // downstairs: barred windows, and an arch of painted tiles in stone over each door to the terrace
-    [0, 2, 4, 6].forEach(function (k) { [S, N].forEach(function (F) { O.add(F, (k - 3) * bay, y + 0.95, 1.05, 1.6, 'grille', { edge: 3, wall: wl }); }); });
+    // downstairs: barred windows (those either side of the garden door the same way from it, the lanterns between), and an arch
+    // of painted tiles in stone over each door to the terrace
+    [0, 2, 4, 6].forEach(function (k) { [S, N].forEach(function (F) { O.add(F, F === N && k < 3 ? cx + 164 + (k - 1) * 3.6 : (k - 3) * bay, y + 0.95, 1.05, 1.6, 'grille', { edge: 3, wall: wl }); }); });
     [-2, 2].forEach(function (k) { [E, WF].forEach(function (F) { O.add(F, k * d / 5, y + 0.95, 1.05, 1.6, 'grille', { edge: 3, wall: wl }); }); });
     doors.forEach(function (u) {
       for (sd = -1; sd <= 1; sd += 2) { fbox('dressed', S, u + sd * 1.14, y - 0.04, 0.28, 2.66, 0.13, cream, 'detail', 0, { uvs: 2 }); fbox('dressed', S, u + sd * 1.14, y - 0.04, 0.34, 0.3, 0.17, stn, 'detail', 0, { uvs: 2 }); fbox('dressed', S, u + sd * 1.14, y + 2.6, 0.36, 0.16, 0.2, cream, 'detail', 0, { uvs: 2, bottom: true }); }

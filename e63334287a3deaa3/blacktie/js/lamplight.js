@@ -11,18 +11,19 @@
  *   people      throw a soft shadow away from where most of the light comes from
  *
  * Every lit material reads it (LP.lit, put into three's light chunk by sky.js), so nothing here costs a draw call or a shadow map, and
- * Low has the same light as High, only without the highlights. A new lamp needs K.light(x, y, z, kind) in its builder and no more.
+ * Low has the same light as High, only without the highlights. A new lamp needs K.light(x, y, z, kind, how strong) in its
+ * builder and no more.
  */
 (function () {
   'use strict';
   var T = THREE, M = RP.M, LP = RP.Lamps = { ready: false, ms: 0 };
-  var MAXL = 30, MAXB = 6, C = 0.5, SMAX = 6;
+  var MAXL = 36, MAXB = 6, C = 0.5, SMAX = 6;
   // power: how bright a white wall a metre away gets, as the sun's light is measured in R.ATMOS; and where it goes: above 0 more up and
   // down than sideways (a lamp with a shade), below 0 more down than up
   LP.KINDS = { candles: [2.6, -0.45], shade: [1.0, 0.85], desk: [0.8, -1], wall: [1.3, -0.35], street: [4.2, -0.7], hang: [2, -0.6], candle: [0.22, 0], bulb: [1.1, -0.3] };
   LP.colour = [1, 0.60, 0.285]; LP.colour2 = [1, 0.545, 0.225];   // as it leaves a lamp, and after a warm wall has sent it back
-  // [0] the grid's corner, and how strong the light is (0: no lamps lit); [1] its cells along x, y, z; [2..31] lamps: where, and power and
-  // spread in one number; [32..37] people near the camera: feet, height (0: none)
+  // [0] the grid's corner, and how strong the light is (0: no lamps lit); [1] its cells along x, y, z; [2..37] lamps: where, and power and
+  // spread in one number; [38..43] people near the camera: feet, height (0: none)
   LP.U = { value: new Float32Array((2 + MAXL + MAXB) * 4) };
   // three pictures one over the other (along y): how much of each of four lamps arrives; which four; the light from many sides
   // (towards it, how much of it). three copies the textures it finds in a material's uniforms: this one has to stay the same one for all

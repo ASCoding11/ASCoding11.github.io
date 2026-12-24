@@ -28,12 +28,12 @@
   // the inside of a wall len long: a panelled dado with its rail and skirting, plaster above. holes: [[u0, u1, height]...]
   // s: { up: [material, colour], low: [material, colour], wood: what its trim is made of, trim: colour, th: how thick the wall is }
   function lining(F, len, y, h, holes, s) {
-    var z = 0.012, D = 0.96, at = -len / 2, i, j, bU = B.bucket(s.up[0], F.x, F.z, 'shell'), bL = B.bucket(s.low[0], F.x, F.z, 'shell');
+    var z = 0.012, D = 0.96, top = holes && holes[0][2], at = -len / 2, i, j, bU = B.bucket(s.up[0], F.x, F.z, 'shell'), bL = B.bucket(s.low[0], F.x, F.z, 'shell');
     function sheet(bk, u0, u1, y0, y1, us, c) { B.quad(bk, fp(F, u0, y0, z), fp(F, u1, y0, z), fp(F, u1, y1, z), fp(F, u0, y1, z), [u0 / us, y0 / us, u1 / us, y0 / us, u1 / us, y1 / us, u0 / us, y1 / us], c); }
     (holes || []).concat([[len / 2, len / 2, 0]]).forEach(function (H) {
       var a = at, b = H[0], w = b - a; at = H[1];
       if (w > 0.04) {
-        sheet(bL, a, b, y, y + D, 1, s.low[1]); sheet(bU, a, b, y + D, y + h, 3, s.up[1]);
+        sheet(bL, a, b, y, y + D, 1, s.low[1]); if (top) sheet(bU, a, b, y + D, y + top, 3, s.up[1]); sheet(bU, a, b, y + (top || D), y + h, 3, s.up[1]);   // (cut at the height of the doors: where the plaster over a door meets the wall beside it, corner on corner, no thin line shows)
         fbox(s.wood, F, (a + b) / 2, y, w, 0.15, 0.028, s.trim, 'detail', 0, { uvs: 1 }); fbox(s.wood, F, (a + b) / 2, y + D, w, 0.05, 0.05, s.trim, 'detail', 0, { uvs: 1, bottom: true });
         var n = Math.max(1, Math.round((w - 0.1) / 0.85)), p = (w - 0.1) / n;
         if (w > 0.45) for (i = 0; i < n; i++) K.casing(s.low[0], F, [[a + 0.05 + i * p + 0.1, y + 0.27], [a + 0.05 + (i + 1) * p - 0.1, y + 0.27], [a + 0.05 + (i + 1) * p - 0.1, y + D - 0.12], [a + 0.05 + i * p + 0.1, y + D - 0.12]], PANEL.map(function (q) { return [q[0], q[1] + z]; }), s.low[1], true);
@@ -110,16 +110,26 @@
 
   // ------------------------------------------------------------------ lamps
   var FLAME = [[0, 0], [0.5, 0.18], [0.62, 0.42], [0.36, 0.8], [0, 1.15]];
-  // hangs from a ceiling at y: n candle arms r out from a turned stem
-  K.chandelier = function (x, y, z, r, n, drop) {
-    var arm = K.quiet(function () { return new T.TubeGeometry(new T.CatmullRomCurve3([V3(0.03, 0, 0), V3(0.35, -0.2, 0), V3(0.75, -0.16, 0), V3(1, 0.1, 0)]), B.lite ? 5 : 9, 0.022, B.lite ? 3 : 5); }), i, a, b = y - drop;
+  // one arm of a chandelier or a wall light, 1 long: bent brass, a candle on its pan at the end
+  var ARM; function arm(x, y, z, a, r) {
+    B.geo('metal', ARM || (ARM = K.quiet(function () { return new T.TubeGeometry(new T.CatmullRomCurve3([V3(0.03, 0, 0), V3(0.35, -0.2, 0), V3(0.75, -0.16, 0), V3(1, 0.1, 0)]), B.lite ? 5 : 9, 0.022, B.lite ? 3 : 5); })), x, y, z, a, r, r, r, BRASS, { cls: 'detail' });
+    var ex = x + Math.cos(a) * r, ez = z - Math.sin(a) * r, ey = y + 0.1 * r;
+    B.geo('metal', lathe('pan', [[0.2, 0], [0.8, 0.1], [1, 0.3], [0.3, 0.3]], 9), ex, ey, ez, 0, 0.05, 0.06, 0.05, BRASS, { cls: 'detail' }); B.geo('paint', B.geos.cyl6, ex, ey + 0.015, ez, 0, 0.028, 0.1, 0.028, CREAM, { cls: 'detail' }); B.geo('lamp', lathe('flame', FLAME, 6), ex, ey + 0.112, ez, 0, 0.022, 0.05, 0.022, WHITE, { cls: 'flat' });
+  }
+  // hangs from a ceiling at y: n candle arms r out from a turned stem; k: how bright
+  K.chandelier = function (x, y, z, r, n, drop, k) {
+    var i, b = y - drop;
     B.geo('metal', B.geos.cyl6, x, b + 0.4, z, 0, 0.018, drop - 0.4, 0.018, BRASS, { cls: 'detail' }); B.geo('metal', lathe('rose', [[0, -0.05], [0.5, -0.05], [0.9, -0.02], [1, 0]], 12), x, y, z, 0, 0.12, 0.8, 0.12, BRASS, { cls: 'detail' });
     B.geo('metal', lathe('stem', [[0, -0.16], [0.4, -0.12], [0.9, 0], [0.5, 0.12], [0.35, 0.2], [1, 0.36], [0.6, 0.5], [0.25, 0.62], [0.55, 0.8], [0.2, 1]], 10), x, b, z, 0, 0.075, 0.42, 0.075, BRASS, { cls: 'detail' });
-    for (i = 0; i < n; i++) {
-      a = i / n * 2 * PI; B.geo('metal', arm, x, b + 0.08, z, a, r, r, r, BRASS, { cls: 'detail' }); var ex = x + Math.cos(a) * r, ez = z - Math.sin(a) * r, ey = b + 0.08 + 0.1 * r;
-      B.geo('metal', lathe('pan', [[0.2, 0], [0.8, 0.1], [1, 0.3], [0.3, 0.3]], 9), ex, ey, ez, 0, 0.05, 0.06, 0.05, BRASS, { cls: 'detail' }); B.geo('paint', B.geos.cyl6, ex, ey + 0.015, ez, 0, 0.028, 0.1, 0.028, CREAM, { cls: 'detail' }); B.geo('lamp', lathe('flame', FLAME, 6), ex, ey + 0.112, ez, 0, 0.022, 0.05, 0.022, WHITE, { cls: 'flat' });
-    }
-    K.light(x, b + 0.1, z, 'candles');
+    for (i = 0; i < n; i++) arm(x, b + 0.08, z, i / n * 2 * PI, r);
+    K.light(x, b + 0.1, z, 'candles', k);
+  };
+  // on a wall: a brass plate, two candles on bent arms
+  K.sconce = function (F, u, y) {
+    var p = fp(F, u, y, 0.03), q = fp(F, u, y, 0.17), a = F.fyaw - PI / 2;   // (an arm at a points along x; the wall's way out is fyaw)
+    B.geo('metal', lathe('sconce', [[0, 0], [0.5, 0.04], [0.8, 0.16], [0.62, 0.3], [1, 0.52], [0.7, 0.78], [0.3, 0.9], [0, 1]], 9), p.x - F.nx * 0.02, y - 0.17, p.z - F.nz * 0.02, 0, 0.05, 0.34, 0.05, BRASS, { cls: 'detail' });
+    [-0.72, 0.72].forEach(function (e) { arm(p.x, y, p.z, a + e, 0.2); });
+    K.light(q.x, y + 0.14, q.z, 'candles', 0.3);
   };
   K.tableLamp = function (x, y, z, s, col) {
     B.geo('majolica', lathe('lampfoot', [[0.5, 0], [0.55, 0.06], [0.42, 0.1], [0.85, 0.4], [0.9, 0.62], [0.4, 0.95], [0.22, 1.05]], 12), x, y, z, 0, 0.13 * s, 0.26 * s, 0.13 * s, col || WHITE, { cls: 'detail', uScale: 3 }); B.geo('metal', B.geos.cyl6, x, y + 0.26 * s, z, 0, 0.02, 0.12 * s, 0.02, BRASS, { cls: 'detail' });
@@ -266,7 +276,7 @@
     var IVORY = C('#e6dcc6'), hall = { up: ['lime', C('#e2cfa6')], low: ['paint', C('#ddd2ba')], wood: 'paint', trim: IVORY }, study = { up: ['lime', C('#5d7a68')], low: ['timber', WALNUT], wood: 'timber', trim: DARK }, i, F, D = 2.35;
     var S = frame(-170, 35.8, 0, 0, 0, -1), N = frame(-165, 18.2, 0, 0, 0, 1), E = frame(-158.2, 27, 0, 0, -1, 0), P = frame(-171.8, 22, 0, 0, 1, 0), J = frame(-176.9, 26.2, 0, 0, 0, 1), WW = frame(-181.8, 31, 0, 0, 1, 0);
     lining(S, 23.6, y, h, [[-7, -5, 2.55], [-1, 1, 2.55], [5, 7, 2.55]], hall); lining(E, 17.6, y, h, [[-1.2, 1.2, D]], hall); lining(N, 13.6, y, h, [[-0.2, 2.2, D]], hall);
-    lining(P, 7.6, y, h, [[-3.8, -1.8, D]], hall); lining(J, 9.8, y, h, [[1.5, 3.5, D]], hall); lining(WW, 9.6, y, h, null, hall); lining(frame(-172, 26, 0, 0, 1, 0), 0.4, y, h, null, hall);
+    lining(P, 7.6, y, h, [[-3.8, -1.8, D]], hall); lining(J, 9.8, y, h, [[1.5, 3.5, D]], hall); lining(WW, 9.6, y, h, null, hall); lining(frame(-171.8, 26, 0, 0, 1, 0), 0.4, y, h, null, hall); lining(frame(-171.9, 26.2, 0, 0, 0, 1), 0.2, y, h, null, hall);
     var n = frame(-177, 18.2, 0, 0, 0, 1), e = frame(-172.2, 22, 0, 0, -1, 0), s = frame(-177, 25.8, 0, 0, 0, -1), w = frame(-181.8, 22, 0, 0, 1, 0);
     study.th = 0; lining(n, 9.6, y, h, null, study); lining(e, 7.6, y, h, [[1.8, 3.8, D]], study); lining(s, 9.6, y, h, [[-3.6, -1.6, D]], study); lining(w, 7.6, y, h, null, study);
     // ceilings: boards under dark beams, a cornice
@@ -277,7 +287,8 @@
     B.box('dressed', -165.1, y + h - 0.62, 26, 13.8, 0.62, 0.42, 0, { col: CREAM, ao: 0, cls: 'shell', bottom: true, noTop: true, uvs: 2 }); K.run('dressed', K.rect(-165.1, 26, 13.8, 0.42), y + h - 0.68, Q.fit(Q.STRING, 0.5), CREAM, {});
     [-167.3, -162.4].forEach(function (cx) { K.column(cx, y, 26, h - 0.62, 0.2); });
     // light
-    K.chandelier(-166, y + h, 28.4, 0.62, 8, 1.0); K.chandelier(-177, y + h, 22, 0.46, 6, 0.95); K.chandelier(-176.8, y + h, 31, 0.5, 6, 0.95); K.chandelier(-166.2, y + h, 22.3, 0.5, 6, 0.78); K.floorLamp(-158.85, y, 30.1);
+    K.chandelier(-166, y + h, 28.4, 0.62, 8, 1.0, 1.7); K.chandelier(-177, y + h, 22, 0.46, 6, 0.95); K.chandelier(-176.8, y + h, 31, 0.5, 6, 0.95, 1.55); K.chandelier(-166.2, y + h, 22.3, 0.5, 6, 0.78, 1.2); K.floorLamp(-158.85, y, 30.1);
+    [-3, 3].forEach(function (u) { K.sconce(S, u, y + 1.85); });
     // the hall: curtains on the terrace side, a rug under the sofa, a table with flowers in the middle of the north end
     [-6, 0, 6].forEach(function (u) { curtains(S, u, y, 2.3, 2.92, C('#e9d9b8')); });
     rug(-167.6, y + 0.008, 30, 6.2, 4.2); rug(-166.2, y + 0.008, 22.3, 2.6, 4.2, C('#b9c7d6')); rug(-176.2, y + 0.008, 31, 4.4, 6.2, C('#d6d9c8'));
