@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The games page loads faster": "La página de juegos carga más rápido",
+    "The games page downloads about half of what it used to, so it's ready much sooner on slow phone data.": "La página de juegos descarga cerca de la mitad que antes, así que está lista mucho antes con datos móviles lentos.",
+    "The New and Favorites tabs now wait to load their pictures until you open them.": "Las pestañas Nuevos y Favoritos ahora esperan a que las abras para cargar sus imágenes.",
+    "Deepword: 480,000 more answers count": "Deepword: 480.000 respuestas más cuentan",
+    "Answers for new prompts": "Respuestas para preguntas nuevas",
+    "Deepword": "Deepword",
+    "About 480,000 more right answers, mostly for the 2,000 new prompts, from winter sports gear to Texas wildlife.": "Unas 480.000 respuestas correctas más, sobre todo para las 2.000 preguntas nuevas, desde equipo de deportes de invierno hasta la fauna de Texas.",
+    "2,032 prompts now take 800 or more answers, up from 1,314.": "2.032 preguntas aceptan ahora 800 respuestas o más, frente a 1.314.",
+    "New answers are rare picks, so they score as deep dives.": "Las respuestas nuevas son poco comunes, así que puntúan como inmersiones profundas.",
     "Every game has its own web address": "Cada juego tiene su propia dirección web",
     "Site": "Sitio",
     "Open a game and the address bar shows its own address, like ascoding11.com/slipstream. Send it to a friend and the game opens straight away.": "Abre un juego y la barra de direcciones muestra su propia dirección, como ascoding11.com/slipstream. Mándasela a un amigo y el juego se abre al instante.",

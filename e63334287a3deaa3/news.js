@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.1', title: 'The games page loads faster', kind: 'fix',
+     items: [
+      'The games page downloads about half of what it used to, so it\'s ready much sooner on slow phone data.',
+      'The New and Favorites tabs now wait to load their pictures until you open them.']},
+    {date: '2026-12-24', version: '2.188', title: 'Deepword: 480,000 more answers count', kind: 'feature',
+     cover: 'Answers for new prompts', tags: ['Deepword'], items: [
+      'About 480,000 more right answers, mostly for the 2,000 new prompts, from winter sports gear to Texas wildlife.',
+      '2,032 prompts now take 800 or more answers, up from 1,314.',
+      'New answers are rare picks, so they score as deep dives.']},
     {date: '2026-12-24', version: '2.187.4', title: 'Every game has its own web address', kind: 'fix',
      tags: ['Site'], items: [
       'Open a game and the address bar shows its own address, like ascoding11.com/slipstream. Send it to a friend and the game opens straight away.',
