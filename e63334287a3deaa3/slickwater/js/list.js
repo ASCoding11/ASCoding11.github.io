@@ -158,10 +158,12 @@
       city/landmarks/midwest8
       city/landmarks/midwest9
       city/landmarks/midwest-towers
+      city/landmarks/midwest-rest
       city/landmarks/midwest10
       city/landmarks/midwest-public
       city/landmarks/midwest11
       city/landmarks/midwest12
+      city/landmarks/midwest14
       city/landmarks/arena
       city/landmarks/mideast-mission
       city/landmarks/sohofronts
