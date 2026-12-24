@@ -800,5 +800,14 @@
 {"area": "villages", "name": "1 Minetta on Sixth Avenue", "at": [290, 1.7, 3428, 55, 18]},
 {"area": "villages", "name": "power station Greenwich St", "at": [-292, 1.7, 3296, 85, 24]},
 {"area": "villages", "name": "656 Broadway from Bond St", "at": [975, 1.7, 3380, 215, 20]},
+{"area": "chelsea", "name": "The cinema with its name down a fin, West 23rd Street", "at": [-205, 2, 1746, 205, 22]},
+{"area": "chelsea", "name": "The smokehouse in blue neon, Eighth Avenue and 23rd", "at": [-272, 2, 1752, 300, 10]},
+{"area": "chelsea", "name": "Plain brick and the bank's blue band, Sixth Avenue and 23rd", "at": [285, 2, 1765, 305, 12]},
+{"area": "chelsea", "name": "The rusted corner and what stands behind it, Tenth Avenue and 23rd", "at": [-812, 2, 1772, 330, 16]},
+{"area": "chelsea", "name": "London Terrace's corner tower, Tenth Avenue", "at": [-818, 2, 1765, 45, 18]},
+{"area": "chelsea", "name": "One of London Terrace's ten doors", "at": [-687, 2, 1754, 10, 12]},
+{"area": "chelsea", "name": "Four old shoe shop fronts, West 34th Street", "at": [150, 2, 864, 190, 14]},
+{"area": "chelsea", "name": "Letters a floor high, West 34th Street", "at": [418, 2, 880, 350, 12]},
+{"area": "chelsea", "name": "A mirror by the big hotel, West 34th Street", "at": [-212, 2, 884, 340, 16]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
