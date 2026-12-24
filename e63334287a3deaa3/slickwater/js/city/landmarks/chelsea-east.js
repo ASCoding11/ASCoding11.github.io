@@ -174,13 +174,13 @@
   // ------------------------------------------------------------------ the two copper towers (2016): each has a knee, and a bridge a hundred metres up holds them together
   S('cu', { kind: 1, bay: 3.1, fh: 3.4, w: 1.75, h: 2.95, sill: 0.2, n: 1, dep: 0.12, px: 1, py: 1, fr: 0.04, tex: 'stucco', wall: '#6f5744', mu: '#4d4136', metal: 0.55, rough: 0.45, jw: 1.55, jh: 3.4, grit: 0.5, bl: 0.2, e: 0.2, f0: 0.2 }); S('cuG', { kind: 1, bay: 1.7, fh: 3.4, w: 1.62, h: 3.3, sill: 0.03, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#3d4648', mu: '#3d4648', f0: 0.24, bl: 0.2, e: 0, grit: 0.1 }); S('cuP', { kind: 0 }, 'cu');
   L.add('copper', {
-    x: 1712, z: 750, near: 250, high: 120, cut: [[1695.7, 736.7, 3], [1745.8, 766.7, 3]],
+    x: 1712, z: 750, near: 250, high: 120, cut: [[1695.7, 736.7, 3], [1745.8, 766.7, 3], [1726.1, 737.1, 1.5]],   // (the last: the bridge, which the City's model builds up from the ground)
     shell: function (k) {
       // o: how far each outline is pushed, at the foot, the knee and the top
       var tower = function (x0, z0, x1, z1, dx, dz, H, knee) { var lv = [[0, 0], [knee, 1], [H, -0.15]], at = function (q) { var a = dx * q[1], b = dz * q[1], y = q[0]; return [[x0 + a, y, z0 + b], [x1 + a, y, z0 + b], [x1 + a, y, z1 + b], [x0 + a, y, z1 + b]]; }, C = lv.map(at); [[0, 1, 'cu'], [1, 2, 'cuG'], [2, 3, 'cu'], [3, 0, 'cuG']].forEach(function (f) { k.loft(C.map(function (c) { return [c[f[1]], c[f[0]]]; }), f[2], { win: true, flat: true }); }); var t = C[2], P = [t[0][0], t[0][2], t[1][0], t[1][2], t[2][0], t[2][2], t[3][0], t[3][2]]; k.cap(P, H, 'gravel'); k.parapet(P, H, 1.8, 'cuP'); k.box((P[0] + P[2]) / 2, (P[1] + P[5]) / 2, (x1 - x0) * 0.6, (z1 - z0) * 0.55, H, H + 10.4, 'cuP', { top: 'gravel' }); };
       tower(1668.6, 727.5, 1720.5, 745.9, 5.6, 0, 155, 86); tower(1724.4, 757, 1768.4, 776.9, 0, -5.8, 133.5, 72);
-      // the bridge: three floors, bronze sides, from the south-east corner of one to the north-west corner of the other
-      k.box(1722.6, 748.6, 22, 13.4, 88, 99, 'cu', { fl: 3, under: true, top: 'gravel' }); k.solid(1694.6, 736.7, 26, 9.2, 0, 155); k.solid(1746.4, 767, 22, 10, 0, 133);
+      // the bridge: three floors, bronze sides, askew from the east side of one to the north side of the other (its outline and roof as the City measured them)
+      var B = [1723.4, 728.3, 1726.7, 728, 1741, 757.2, 1729.7, 757.2, 1723.4, 746.8]; k.prism(B, 84, 94.2, 'cu', { fl: 3 }); k.cap(B, 94.2, 'gravel'); k.cap(B, 84, 'cuP', { down: true }); k.solid(1694.6, 736.7, 26, 9.2, 0, 155); k.solid(1746.4, 767, 22, 10, 0, 133);
     }
   });
 

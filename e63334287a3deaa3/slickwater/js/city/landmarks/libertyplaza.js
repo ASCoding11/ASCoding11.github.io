@@ -12,7 +12,7 @@
   function plain(n, wall, o) { S(n, Object.assign({ kind: 0, tex: 'stucco', wall: wall, jw: 0, jh: 0, grit: 0.45 }, o)); }
   plain('lpWhite', '#d6d2c8', { rough: 0.7, grit: 0.6 }); plain('lpInk', '#121314', { rough: 0.55, grit: 0.1 }); plain('lpRed', '#b3202a', { rough: 0.85, grit: 0.2 }); plain('lpRedD', '#8e1720', { rough: 0.85, grit: 0.2 });
   plain('lpSteel', '#b9bcbd', { rough: 0.35, metal: 0.4, grit: 0.1 }); plain('lpRim', '#bdbab2', { tex: 'stone', rough: 0.7, jw: 1.4, jh: 0.6 }); plain('lpFloor', '#6d6b66', { tex: 'setts', rough: 0.8 }); plain('lpWave', '#a5a198', { tex: 'stone', rough: 0.8 }); plain('lpRock', '#34363a', { tex: 'rock', rough: 0.8, grit: 1 });
-  plain('lpGran', '#898987', { tex: 'asphalt', rough: 0.75, jw: 1.5, jh: 1.0, grit: 1.3 });
+  plain('lpGran', '#777774', { tex: 'asphalt', rough: 0.95, jw: 1.5, jh: 1.0, grit: 1.3 });
   var CX = 984.4, CZ = 5849.2, GX = 960.5, GZ = 5861.5, GR = 8.9;
   // the paving, from the City's plan of the plaza; inside it the glass of the lobby
   var PLAZA = [902.5, 5771, 895, 5833, 897, 5836, 941.5, 5845, 943, 5848.5, 939, 5880.5, 942.5, 5884, 1001, 5894, 1004, 5893, 1015, 5811, 1014.5, 5809], GLASS = [923.5, 5825.1, 1001.8, 5841, 1007.1, 5814.9, 928.8, 5799], TURN = -0.2007;

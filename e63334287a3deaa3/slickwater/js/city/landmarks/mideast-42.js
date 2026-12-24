@@ -172,7 +172,7 @@
   });
 
   // ------------------------------------------------------------------ One UN Plaza (1976): folded blue-green glass, no wall anywhere (the concrete tower north of it: mideast-mission.js)
-  S('unp', { kind: 1, bay: 1.42, fh: 1.63, w: 1.38, h: 1.58, sill: 0.03, n: 1, dep: 0.02, px: 1, py: 1, fr: 0.025, tex: 'stucco', wall: '#86a5ab', mu: '#c0ced1', gl: '#a4cedb', f0: 0.36, bl: 0.12, e: 0, metal: 0.4, rough: 0.25, grit: 0.1, lit: 0.6 }); S('unpP', { kind: 0, wall: '#93acb2' }, 'unp'); S('unM', { kind: 0, tex: 'stucco', wall: '#868f9b', jw: 2.4, jh: 1.05, cast: 1, metal: 0.2, rough: 0.55, grit: 0.5, e: 0 }); S('unW', { kind: 0, tex: 'stucco', wall: '#dfe2e2', rough: 0.4, grit: 0.1, e: 0 });
+  S('unp', { kind: 1, bay: 1.42, fh: 1.63, w: 1.38, h: 1.58, sill: 0.03, n: 1, dep: 0.02, px: 1, py: 1, fr: 0.025, tex: 'stucco', wall: '#8f9fa3', mu: '#c6cbcb', gl: '#adc8cf', f0: 0.36, bl: 0.12, e: 0, metal: 0.15, rough: 0.25, grit: 0.1, lit: 0.6 }); S('unpP', { kind: 0, wall: '#93acb2' }, 'unp'); S('unM', { kind: 0, tex: 'stucco', wall: '#868f9b', jw: 2.4, jh: 1.05, cast: 1, metal: 0.2, rough: 0.55, grit: 0.5, e: 0 }); S('unW', { kind: 0, tex: 'stucco', wall: '#dfe2e2', rough: 0.4, grit: 0.1, e: 0 });
   L.add('un1', {
     x: 1607, z: 48, near: 170, high: 60, cut: [[1612.2, 41.6, 3]],
     shell: function (k) {
