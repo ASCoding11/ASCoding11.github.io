@@ -275,6 +275,7 @@
       city/landmarks/lowereastown
       city/landmarks/lowereastbank
       city/landmarks/lowereastdispensary
+      city/landmarks/lowereastfield
       city/landmarks/lowereastneon
       city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch

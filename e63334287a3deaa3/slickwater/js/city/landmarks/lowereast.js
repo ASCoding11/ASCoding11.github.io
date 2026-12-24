@@ -244,6 +244,9 @@
     V.ROWS.forEach(function (G) { G.forEach(function (r) { if (r[0] === 'Bowery lamps 4111' && r[12].length === 1) r[12] = [1, 0, 15]; else if (r[0] === 'Bowery kitchens 3758' && r[12].length === 3) r[12] = r[12].concat(4, 3); }); });
     var hit = [], drop = function (o) { L.list.splice(L.list.indexOf(o), 1); delete L.by[o.id]; };
     (E.TAKE || []).forEach(function (q) { L.list.some(function (o) { if (!/^rows\d/.test(o.id) || !o.rows) return false; for (var i = 0; i < o.rows.length; i++) if (Math.hypot(o.rows[i][1] - q[0], o.rows[i][2] - q[1]) < 1) { o.rows.splice(i, 1); if (hit.indexOf(o) < 0) hit.push(o); return true; } return false; }); });
+    // (a wing goes with its house: left in the list it would count as the same house and keep ours out, and then go itself)
+    var kept = new Set(); L.list.concat(hit).forEach(function (o) { (o.rows || []).forEach(function (r) { kept.add(r); }); });
+    L.list.forEach(function (o) { if (!/^rows\d/.test(o.id) || !o.rows) return; var n = o.rows.filter(function (r) { return !r.wing || kept.has(r.wing); }); if (n.length === o.rows.length) return; o.rows = n; if (hit.indexOf(o) < 0) hit.push(o); });
     hit.forEach(drop); V.rows(hit.map(function (o) { return o.rows; }).filter(function (G) { return G.length; }), 'rowsb');      // (the rest of each row, made anew)
   })();
   // ------------------------------------------------------------------ the rows. They go into the Villages' list too, after V.rows() has made its own: so V.realShops finds the city's shops for them
