@@ -468,3 +468,5 @@ body:has(#card.on:not(.done)) #meters{opacity:0}
 #meters:has(>*){--mt:2px} #objective.calm~#meters:has(>*){--mt:-12px} body.touch #objective.calm~#meters:has(>*){--mt:0px} body.touch #meters:has(>*){margin-bottom:5px}
 body:not(.touch) #objective.calm~#meters{margin-top:-24px;transition:margin .25s .5s} body:not(.touch) #objective.calm~#meters:has(>*){--mt:-6px}
 #objective b,#objective span{text-wrap:balance}
+/* a phone held sideways: what City Patrol knows stays clear of the job's plate, four side by side and the rest under them */
+@media (orientation:landscape) and (max-height:520px){ body.touch #clues{gap:3px;flex-wrap:wrap;justify-content:flex-end;width:109px} body.touch #alert{grid-template-columns:auto;justify-items:end;gap:4px} body.touch #alert .cool{width:100%} }
