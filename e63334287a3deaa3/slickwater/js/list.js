@@ -132,6 +132,7 @@
       city/landmarks/midwest-rows
       city/landmarks/villages
       city/landmarks/villageswest
+      city/landmarks/fdr
       city/landmarks/villageseast
       city/landmarks/chelsearows
       city/landmarks/chelsea-houses

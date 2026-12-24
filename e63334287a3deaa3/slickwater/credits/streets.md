@@ -39,3 +39,5 @@ Which streets are granite block (`tools/tex/setts.json`, made by `tools/streets/
 Bus lanes of 42nd Street and Madison Avenue, how deep crossings are painted and Herald Square's crossing: measured on aerial photos of the National Agriculture Imagery Program (USDA, public domain, 2023). No picture is in the game.
 
 Islands that are only paint: "NYC Planimetric Database: Median" (City of New York, NYC Open Data, public domain), checked against "2017 NYC Topobathy Lidar" (NOAA, public domain).
+
+The deck over the FDR Drive at Sutton Place (`js/city/landmarks/fdr.js`): its outline, that it is level, and where the houses stand on it were measured on "2017 NYC Topobathy Lidar" (NOAA, public domain). Columns, wall, stair and planting are our own.
