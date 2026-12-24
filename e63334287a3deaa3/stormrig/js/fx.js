@@ -46,6 +46,7 @@
     'vec3 room(vec3 p){ vec3 l = vec3(0.0); if (uVolO.w > 0.5) { vec3 b = texture(tVolA, (p - uVolO.xyz) * uVolS).rgb; l += b * b * 2.6 * uVolK; }',
     ' for (int i = 0; i < ' + NL + '; i++) { vec3 d = uPL[i].xyz - p; float r2 = dot(d, d), w = max(0.0, 1.0 - r2 / (uPL[i].w * uPL[i].w)); l += uPC[i] * w * w / (1.5 + r2); }',
     ' if (uHL.w > 0.0) { vec3 d = p - uHL.xyz; float r2 = dot(d, d) + 1e-4, c = dot(d, uHD.xyz) / sqrt(r2); l += vec3(1.0, 0.86, 0.62) * uHL.w * smoothstep(uHD.w, uHD.w + 0.06, c) / (1.0 + r2 * 0.25); } return min(l, vec3(1.5)); }'].join('\n');
+  F.kit.ROOM = ROOM; F.kit.room = { uPL: PL, uPC: PC, uHL: HL, uHD: HD };   // (and R.vol)
   // eyes used to the dark are blinded by less: how bright fire burns in this air (an atmosphere's fireK)
   var FK = { value: 1 }; SR.on('atmos', function (a) { FK.value = (a.fireK || 1) * (R.post ? 1 : .4); });   // without the glow of the better settings, fire that hot is only white
   var ME = { value: new T.Vector4() }, _me = V();   // the hero as the eye sees them (w 0: nobody to keep clear)
@@ -75,7 +76,7 @@
         // whatever hangs between the eye and the hero goes thin: a fight is only fun while you can see yourself in it
         ' if (mode < 0.5 && uMe.w > 0.0 && s > 0.5) { vec4 c4 = viewMatrix * vec4(p, 1.0); float nearer = smoothstep(-0.3, 1.2, c4.z - uMe.z), at = uMe.z / min(-0.2, c4.z); nearK *= 1.0 - 0.75 * uMe.w * nearer * smoothstep(1.6, 0.2, length(c4.xy * at - uMe.xy) - s * 0.28 * at); }',
         ' float al = a2.w * min(1.0, a5.x > 0.0 ? t / a5.x : 1.0) * (look > 4.5 ? (0.4 + 0.6 * u) * min(1.0, (1.0 - u) * 14.0) : pow(1.0 - u, look > 3.5 ? 1.0 : look > 0.5 ? 0.8 : 1.5)); vC = vec4(a2.rgb, al * (look > 0.5 || s > 1.2 ? nearK : 1.0)); vK = vec4(look, u, look > 4.5 ? a5.w * 2.0 / max(s, 0.1) : a5.w, look > 4.5 ? 0.0 : look > 3.5 ? min(2.5, s * 0.05) : mode < 0.5 && (look > 0.5 || s > 0.6) ? min(1.2, s * 0.35) : 0.0); gl_Position = projectionMatrix * mv; }'].join('\n'),
-      fragmentShader: ['uniform sampler2D tMap; uniform float uFire; uniform vec3 uSun; uniform vec3 uAmb; uniform vec3 uSunV; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR; varying vec3 vL; varying vec2 vN; uniform sampler2D tNoise;', HAZE, SEE,
+      fragmentShader: ['uniform sampler2D tMap; uniform float uFire; uniform vec3 uSun; uniform vec3 uAmb; uniform vec3 uSunV; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR; varying vec3 vL; varying vec2 vN; uniform sampler2D tNoise; uniform float uLid;', HAZE, SEE,
         'void main(){ vec3 tx = texture2D(tMap, vUv).rgb; tx.r = max(0.0, tx.r * 1.024 - 0.024); float d = tx.r * vC.a, body = tx.r; if (vK.x < 3.5 && d < 0.002) discard;',
         // no two puffs alike, and none of them fades out like a slide: smoke, spray and fire are eaten away from their thin places
         ' vec4 ns = vec4(0.5); if (vK.x > 0.5 && (vK.x < 2.5 || vK.x > 3.5)) ns = texture2D(tNoise, vN); if (vK.x > 0.5 && vK.x < 2.5) { body = tx.r * (0.50 + 0.72 * ns.r + 0.30 * ns.g); float gone = vK.y * vK.y * 0.72; d = clamp((body - gone) / (1.0 - gone * 0.8), 0.0, 1.0) * vC.a; if (d < 0.002) discard; }',
@@ -84,7 +85,7 @@
         // a sign: a line as thick here as there, that does not fade but grows stronger until it is time
         '  if (vK.x > 4.5) { float px = fwidth(r), w = max(vK.z, px * 1.1), e = (r - 0.90) / w; d = (exp(-e * e) + 0.22 * exp(-abs(e) * 0.35)) * min(1.0, vK.z / (px * 1.1) + 0.35) * (0.62 + 0.76 * n) * smoothstep(0.99, 0.95, r) * vC.a; }',
         '  else { float th = mix(0.17, 0.045, sqrt(vK.y)) * (0.4 + n); d = smoothstep(0.985, 0.968, r) * pow(smoothstep(0.968 - th, 0.968, r), 2.4) * (0.10 + 1.15 * smoothstep(0.30, 0.78, n)) * vC.a; } if (d < 0.003) discard; }',
-        ' if (vK.w > 0.0) d *= clamp((solid() - 1.0 / gl_FragCoord.w) / vK.w, 0.0, 1.0); float f = hazeF(vD); vec3 rgb; float a;',
+        ' if (vK.w > 0.0) d *= clamp((solid() - 1.0 / gl_FragCoord.w) / vK.w, 0.0, 1.0) * (uLid > -1e3 ? clamp((cameraPosition.y + vD.y - uLid) / vK.w * 1.5, 0.0, 1.0) : 1.0); float f = hazeF(vD); vec3 rgb; float a;',
         ' if (vK.x < 0.5 || vK.x > 3.5) { rgb = vC.rgb * d * (1.0 - f); a = 0.0; }',
         ' else { vec2 n2 = tx.gb * 2.0 - 1.0; n2 = vec2(vR.x * n2.x - vR.y * n2.y, vR.y * n2.x + vR.x * n2.y); float nz = sqrt(max(0.0, 1.0 - dot(n2, n2))); float li = clamp(dot(vec3(n2, nz), uSunV) * 0.6 + 0.4, 0.0, 1.0); vec3 lit = uAmb + uSun * li + vL * (0.5 + 0.5 * nz);',
         '  if (vK.x < 1.5) { rgb = vC.rgb * lit; a = d; }',
@@ -198,9 +199,9 @@
     var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ uT: F.time }),
       vertexShader: ['attribute vec4 c0; attribute vec4 c1; attribute vec4 c2; varying vec3 vP; varying vec3 vN; varying vec3 vO; varying vec3 vC; varying vec3 vW; varying vec3 vA; varying vec2 vS;', 'void main(){ vec3 n = normalize(c1.xyz), b = normalize(cross(abs(n.y) > 0.95 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); float r = c1.w * (position.z + 0.004) * 1.004; vec3 o = (b * position.x + w * position.y); vec3 q = n * position.z + o * r; vec3 p = c0.xyz + q * c0.w;',
         ' vN = o - n * c1.w; vP = p - cameraPosition; vO = q; vA = n; vS = vec2(c1.w, c0.w); vC = c2.rgb; vW = p; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }'].join('\n'),
-      fragmentShader: ['varying vec3 vP; varying vec3 vN; varying vec3 vO; varying vec3 vC; varying vec3 vW; varying vec3 vA; varying vec2 vS; uniform sampler2D tNoise; uniform float uT;', HAZE, SEE,
+      fragmentShader: ['varying vec3 vP; varying vec3 vN; varying vec3 vO; varying vec3 vC; varying vec3 vW; varying vec3 vA; varying vec2 vS; uniform sampler2D tNoise; uniform float uT; uniform float uLid;', HAZE, SEE,
         'void main(){ vec3 d = normalize(vP), n = normalize(vA); if (dot(d, vN) > 0.0) discard; float K = 1.0 + vS.x * vS.x, dn = dot(d, n), on = dot(vO, n), A = 1.0 - K * dn * dn, B = dot(vO, d) - K * on * dn;',   // everything in lengths of the beam
-        ' float s = A > 1e-4 ? max(0.0, -2.0 * B / A) : 9.0; if (dn > 1e-3) s = min(s, (1.0 - on) / dn); s = min(s, 2.0); s = min(s, max(0.0, solid() / max(-(viewMatrix * vec4(d, 0.0)).z, 0.05) - length(vP)) / vS.y); float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5), sum = 0.0;',
+        ' float s = A > 1e-4 ? max(0.0, -2.0 * B / A) : 9.0; if (dn > 1e-3) s = min(s, (1.0 - on) / dn); s = min(s, 2.0); if (d.y < -1e-4 && uLid > -1e3) s = min(s, max(0.0, (uLid - cameraPosition.y) / d.y - length(vP)) / vS.y); s = min(s, max(0.0, solid() / max(-(viewMatrix * vec4(d, 0.0)).z, 0.05) - length(vP)) / vS.y); float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5), sum = 0.0;',
         ' for (int i = 0; i < 8; i++) { vec3 q = vO + d * s * (float(i) + 0.15 + 0.7 * j) / 8.0; float a = clamp(dot(q, n), 0.001, 1.0), r2 = max(0.0, dot(q, q) - a * a) / (vS.x * vS.x * a * a); float e = max(0.0, 1.0 - r2); float o = 1.0 - a; sum += e * sqrt(e) * o * o * smoothstep(0.0, 0.75, o) / (a * a + 0.05 * a + 0.004); }',
         ' float wd = smoothstep(0.10, 0.24, vS.x), k = sum / 8.0 * s / vS.x * 0.17 * (1.0 - (dn > 0.0 ? mix(0.93, 0.80, wd) * smoothstep(0.60, 0.98, dn) : 0.60 * (1.0 - wd) * smoothstep(0.70, 0.99, -dn))); k *= 1.0 - 0.97 * (1.0 - wd) * smoothstep(0.950, 0.9990, dn); k = k / (1.0 + k * 0.95); float w = texture2D(tNoise, vW.xz * 0.021 + vec2(uT * 0.013, vW.y * 0.03)).r; vec3 c = vC * k * (0.55 + 0.9 * w) * (1.0 - hazeF(vP) * 0.5); float m = max(c.r, max(c.g, c.b)); if (m > 0.34) c *= (0.34 + (m - 0.34) / (1.0 + (m - 0.34) * 3.6)) / m; gl_FragColor = vec4(c, 0.0);', OUT, '}'].join('\n') }));   // (whoever looks along a long beam from beside its lamp sees it run out, not end in a ball; and however strong the lamp, you can see through its light: past a third it grows slowly, and never to white)
     CMX = new T.Mesh(g, m); CMX.frustumCulled = false; CMX.renderOrder = 19; R.scene.add(CMX);
@@ -417,7 +418,7 @@
     F.blow = blow || null; if (blow) { blow.anisotropy = R.aniso; } F.sheet = sheet; sheet.minFilter = T.LinearMipmapLinearFilter; sheet.generateMipmaps = true; sheet.needsUpdate = true;
     buildParticles(); buildRibbons(); buildCones(); buildHalos(); buildMarks(); buildBlobs(); buildLights(); buildRain(); pLo = 1e9; pHi = -1; F.on = true;
   };
-  F.clear = function () { rN = rI = 0; for (var i = 0; i < PN; i++) PD[i * S + 3] = -99; pLo = 0; pHi = (PN - 1) * S; for (i = 0; i < MN; i++) MPb[i * 12 + 7] = -1e4; MG.buf.needsUpdate = true; trails.length = bolts.length = darts.length = cones.length = halos.length = flashes.length = holds.length = 0; F.spot = null; F.rain = 0; F.roof = 0; };
+  F.clear = function () { rN = rI = 0; for (var i = 0; i < PN; i++) PD[i * S + 3] = -99; pLo = 0; pHi = (PN - 1) * S; for (i = 0; i < MN; i++) MPb[i * 12 + 7] = -1e4; MG.buf.needsUpdate = true; trails.length = bolts.length = darts.length = cones.length = halos.length = flashes.length = holds.length = 0; R.see.uLid.value = -1e4; F.spot = null; F.rain = 0; F.roof = 0; };
   F.lists = function () { return { trails: trails.length, bolts: bolts.length, cones: cones.length, halos: halos.length, holds: holds.length }; };
   // dt: the game's own seconds since the last frame (0 when held) · real: the player's
   F.update = function (dt, real) {

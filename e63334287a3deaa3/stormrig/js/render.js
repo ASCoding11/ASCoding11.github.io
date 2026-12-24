@@ -22,7 +22,7 @@
     high:   { pr: 1.5,  shadow: 2048, post: true,  msaa: 4, sea: 2, far: 4600, lod: [15, 42], fx: 1,    small: false, rain: 3200, lights: 4, aniso: 12, coat: true, detail: 2 }
   };
   var R = SR.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), atmos: null, frame: 0, time: 0, stats: { calls: 0, tris: 0 },
-    see: { tDep: { value: null }, tCol: { value: null }, uDep: { value: new T.Vector4(0, 0, 1, 1) } }, flash: new T.Vector3(), hurt: 0, low: 0, speed: 0, speedK: 1, charge: 0, wet: { value: 0 }, bolts: [] };
+    see: { uLid: { value: -1e4 }, tDep: { value: null }, tCol: { value: null }, uDep: { value: new T.Vector4(0, 0, 1, 1) } }, flash: new T.Vector3(), hurt: 0, low: 0, speed: 0, speedK: 1, charge: 0, wet: { value: 0 }, bolts: [] };
 
   R.pick = function () {
     var qm = /[?&]q=(low|medium|high)/.exec(location.search), name = qm ? qm[1] : SR.settings.quality;

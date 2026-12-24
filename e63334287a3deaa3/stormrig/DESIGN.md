@@ -158,7 +158,22 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **The Penny Light's glass** is `SR.Fresnel` (fresnel.js): rings and bull's-eyes worked out in the shader, one mesh. Its flare swells when the beam comes round to the eye (`air` in coast.js).
   A light cone looked into from beside its lamp runs out softly; it never ends in a ball.
 * **A camera close to the sea rides over what passes**: `SR.Water.over(x, z)` is how much higher than the sea it has to be there.
-* **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands.
+* **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands. White water scatters light
+  in every direction, so its folds are painted (four sizes of foam, two more close up), not lit: with strong normals it turned into carved rock.
+* **Water in a room** is `SR.Pool` (pool.js): the clear pool of the dive store, and the sea once it stands in the mine (`from`: where it comes in; `loss` and `own`: how murky). It is the first
+  see-through thing to be drawn, and on Medium and High it gets a picture of all that is solid (`R.behind`, kept only while such water is in the level: `R.glass`). It bends that, and looks in
+  it for what it mirrors, walking back the way the light came. What is not in the picture it makes up: the room's light, the lamps, and a deck with its posts, given as plain shapes. On Low
+  that is all it has. **Its surface is not in the depth picture**, so where it covers a whole room say how high it stands (`R.see.uLid`): beams and smoke end there.
+* **What strikes stone breaks it, fire scorches it** (`F.mark`): `hot` below 0 is a blow, drawn from a relief of broken stone (`assets/fx/blow.webp`, made by `tools/fx/blow.py`) and lit in
+  the shader; above 0 it glows, cools in blotches and leaves soot. Wood, metal and cloth only get a smudge. A mark near an edge shrinks until it fits (`fits`). In the half-float picture an
+  alpha below 0 brightens what is there, which is how broken edges catch light; Low clamps it and shows the dark half.
+* **Smoke behind a rocket** (`F.trail`, `look: 2`) curls, frays, widens and thins out with age. One that comes at the hero has `near`, or it lies across them.
+* **Whoever stands on the ground has a shadow under them on every quality** (`F.blob`, one sheet for all): soft, on the side away from the light that is baked into that place.
+  `F.lying(bones, y)` for somebody on the floor.
+* **The coast's stone takes its colour from the weather**: `rock` in `R.ATMOS` is how much of its own warm colour it keeps, and how light it stays.
+* **Faces that point inward** are not drawn, and a hull closed by a script can have some: `heal` (mat.js) turns them by their normals.
+* **Things carried in both arms** are given by `P.carry({ mesh, hold })`: `at` from the breastbone, how it is turned, and for each hand where it is, where its fingers point and where its palm
+  faces. The mesh has its middle at 0. At the bench, `grip` (build.js) lays a bare hand on a wheel or a rim, and `hand` holds a tool.
 * **Lamps in the mine throw shadows** on Medium and High (`R.lampShadow`), one lamp at a time, because each means drawing the rock in its beam once more. In
   chapter 2 it is the Kettle's own. In chapter 1 it is the lamp of whichever guard is nearest (`SR.Guard.lamp`), so when he looks at Kit, Kit is lit and
   the shadow behind shows it; it goes out on one man before it comes on on the next. On Low a guard's lamp is only its beam. The
@@ -184,6 +199,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   and the Kettle remembers two blows on top of the one it is in the middle of, so three quick clicks are the whole combination.
 * **Esc is answered in one place** (`pauseKey` in menu.js), as are P and the pad's Start: play → pause → play, and one page back everywhere else. After an
   Esc a browser only gives the mouse back to a click, so going on from the pause that way asks for one ("Click to go on").
+* **A menu page fits every screen**: what stands between its heading and its last buttons goes into `div.mid` (`middle` in menu.js), and only that scrolls. While a page is open the display is hidden.
+* **The end card counts the whole chapter**, also what happened before a return to a save point: `SR.Menu.tally({ ko: 0 })` hands a level counters that live as long as the chapter.
 
 ## Rules the game plays by
 
