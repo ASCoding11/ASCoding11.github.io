@@ -1297,7 +1297,15 @@ divided by `MO.uiK`.
 **Words on a phone:** `.h-msg`, `.h-prompt` and `.h-wave` break over lines there and have places of their own,
 upright, sideways and on the smallest phones; `phone.js words` reads every message, thing to do, hint and red line
 out of the source and checks each in both languages at 390 x 844, 844 x 390 and 568 x 320, so a new one is checked
-by itself.
+by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time).
+
+**A long goal on a phone (24 December 2026; test: `phone.js words`).** The goal at the top left takes three or four
+lines there. `hud.js` measures where it ends (`--ob`) and the radar, the health bar, the clock, the bar of whoever you
+look after and, upright, the compass and the radio hang from `--ru` (`index.html`), which is never above that; they used
+to stand at fixed heights and the goal ran into the radar. Move them by `--rt` and `--rs`, not by a `top` of their own.
+The radio says a long line in parts on a phone (`short()`, `hud.js`): a sentence or two at a time, 100 letters at most
+on a narrow one and 150 on a wide one held sideways, each for its share of the line's time. A marker that would stand on
+the compass comes down under it, or is left out while the radio is there (the compass shows it).
 
 **A phone held sideways (24 December 2026):** the title's bars stand three by three in a window under 360 px high, so
 the name and the last bar both fit; Missions shows the missions first and the record under them; at 568 x 320 Duck is

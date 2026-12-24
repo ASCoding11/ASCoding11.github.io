@@ -1316,6 +1316,16 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     // a save stuck there for days comes out at a goal that fits it, in one go
     const d = mk(); buildAll(d, 'tower'); d.S.obj = at('drive'); run(d, 2); assert.ok(d.S.obj >= at('cars3'), D.OBJECTIVES[d.S.obj].id);
   });
+  test('next step: with nothing to buy the arrow leads to work you can do by hand, after a few seconds, never while you work or drive', () => {
+    const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), src = g.match(/  var bored = -1;\n  function workPlace\(\) \{[\s\S]*?\n  \}\n/)[0];
+    const S = { time: 100, staff: { foreman: 1 } }, P = { mode: 'walk', x: 0, z: 0 }, L = { BAYS: [{ x: 30, z: 0 }, { x: 10, z: 0 }, { x: 20, z: 0 }] }, core = { mine: '', set: true, bays: [0, 1, 2].map(i => ({ i, cust: null, staffed: true })), nap: [], settled: () => core.set, bayList: () => core.bays.slice(), slackers: () => core.nap }, him = { x: 5, z: 5 };
+    const w = new Function('S', 'P', 'L', 'core', 'life', src + 'return workPlace;')(S, P, L, core, { helperAt: () => him });
+    assert.strictEqual(w(), null, 'not at once'); S.time += 1; core.mine = 'bay:1'; w(); core.mine = ''; S.time += 7; assert.strictEqual(w(), null, 'seven seconds'); S.time += 2; assert.strictEqual(w().at, L.BAYS[1], 'the nearest bay');
+    core.nap = [{ key: 'x' }]; assert.strictEqual(w().at, L.BAYS[1], 'the foreman wakes them'); S.staff.foreman = 0; assert.strictEqual(w().at, him); core.nap = [];
+    core.bays[0].cust = { lucky: 1 }; assert.strictEqual(w().at, L.BAYS[1], 'a mechanic has it'); core.bays[0].staffed = false; assert.strictEqual(w().at, L.BAYS[0], 'the golden car first');
+    P.mode = 'drive'; assert.strictEqual(w(), null); P.mode = 'walk'; core.bays[0].cust = null; assert.strictEqual(w(), null, 'and it waits again'); P.x = 200; S.time += 20; assert.strictEqual(w(), null, 'far away');
+    assert.ok(/work = !t && !gb && !race\.run \? workPlace\(\)/.test(g), 'only when the arrow has nothing better'); assert.ok(/o\.k === 'barn' && core\.barn\.crates\(\) > 0\) t = world\.barnDoor/.test(g), 'a goal about the barn has the arrow at the barn');
+  });
   test('goals: from the contract on, a goal pays at least ten seconds of what the shop earns; the ones before it keep their own figure', () => {
     const o = id => D.OBJECTIVES[at(id)], c = mk(); assert.strictEqual(c.objCash(o('contract')), 800); assert.strictEqual(c.objCash(o('serve1')), o('serve1').cash);
     buildAll(c, 'hypershow'); run(c, 60); const r = c.steadyRate(), p = c.objCash(o('contract')); assert.ok(p > 800 && Math.abs(p / (r * D.OBJ_SECS) - 1) < 0.06, p + ' at ' + r + '/s'); assert.strictEqual(c.objCash(o('serve1')), o('serve1').cash, 'the opening is as it was');

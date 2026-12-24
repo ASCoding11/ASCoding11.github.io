@@ -80,6 +80,9 @@ input,select,textarea{font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink
 .steps h3{font-size:26px}
 .steps li>.row{margin-top:auto}
 #mark{background:var(--red);cursor:grab;font-size:18px}
+/* a phone or tablet can't do the steps, so it gets a button that sends the page's address on */
+#tocomp{display:none;margin-top:18px}#sendmsg:not(:empty){margin-top:10px}
+@media (hover:none) and (pointer:coarse){#tocomp{display:block}}
 textarea{height:88px;resize:vertical}
 .steps li:nth-child(3) .alt,.steps li:nth-child(3) :focus-visible{outline-color:#fff}
 #drop.over{box-shadow:inset 0 0 0 5px var(--yel)}
@@ -175,6 +178,7 @@ label.ck{margin:4px 0}#card{height:auto;max-height:calc(100dvh - 124px)}
 <section class="steps band" id="connect"><div class="in">
  <h2>Plug in your Canvas</h2>
  <p>Do this on a computer. It takes about a minute, with no password and no access token.</p>
+ <div id="tocomp"><button id="sendlink">Send the link to my computer</button><p id="sendmsg" class="msg" role="status"></p></div>
  <ol>
  <li><h3>Save the button</h3><p>Drag this onto your bookmarks bar. If the bar is hidden, press Ctrl+Shift+B, or Cmd+Shift+B on a Mac.</p>
   <a class="btn" id="mark" draggable="true">Wrap my Canvas</a>
@@ -429,6 +433,13 @@ addEventListener('keydown',e=>{if($('story').hidden||e.target.tagName==='SELECT'
 const src='('+String(collector).replace('__PAGE__',location.origin+location.pathname)+')()',href='javascript:'+encodeURIComponent(src);
 $('mark').href=href;$('code').textContent=src;
 $('mark').onclick=e=>{e.preventDefault();$('markmsg').textContent='Drag it up to your bookmarks bar, then click it in Canvas.'};
+// Only ever the page's own address: a story's data can be in the part after #, and must not be sent on.
+$('sendlink').onclick=async()=>{
+ const url=location.origin+location.pathname,say=$('sendmsg');
+ if(navigator.share)try{await navigator.share({title:'Canvas Wrapped',url});return}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);say.textContent='Link copied. Paste it in a message or email to yourself, then open it on your computer.'}
+ catch(e){say.textContent='On your computer, open '+url.replace(/^https?:\/\//,'')}
+};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(href);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copying was blocked'}};
 $('go').onclick=e=>{e.preventDefault();$('connect').scrollIntoView({behavior:still?'auto':'smooth'})};
 const school=()=>{let v=$('school').value.trim().replace(/^https?:\/\//i,'').split(/[/?#\s]/)[0];if(v&&!v.includes('.'))v+='.instructure.com';const ok=/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(v);$('open').hidden=!ok;if(ok)$('open').href='https://'+v;store('cw-school',$('school').value,'localStorage')};

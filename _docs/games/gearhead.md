@@ -295,7 +295,10 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     `core.js`): until December 2026 somebody who never drove still had "Drive your old Kettle, +$100" on day 11. A goal done on a button and not in the town (the first upgrade, the
     Staff panel, the gold button) makes that button pulse (`.here`, `goalButton`). The arrow and the chevrons lead
     round walls, on foot and at the wheel (`js/way.js`), and the metres are the length of that way. A job of today
-    has the arrow on foot too (`jobPlace`). With nowhere else to go it leads to a gift box and shows a 🎁.
+    has the arrow on foot too (`jobPlace`). With nowhere else to go it leads to a gift box and shows a 🎁, and
+    after eight seconds without one to work for your own hands (`workPlace`): the golden car (⭐), a helper asleep while there
+    is no foreman (💤), else the nearest bay (🔧); it used to point nowhere, for most of a late visit. A goal about the
+    barn's crates has the arrow at the barn while crates wait.
   - Until the first job is paid, the tool rack's price board and beam stay down, so nothing stands in front of the
     first car.
   - The HUD is kept small so the next action is obvious:

@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.10', title: 'Start Canvas Wrapped from your phone', kind: 'fix',
+     link: {text: 'Open Canvas Wrapped', href: '/canvas-wrapped/'}, items: [
+      'Found Canvas Wrapped on your phone? A new button sends the link to your computer, where you make your story.']},
     {date: '2026-12-24', version: '2.188.9', title: 'Easier taps on the main pages', kind: 'fix',
      items: [
       'The logo, the home page\'s See all links and the close button on tips are now easy to hit with a thumb.',
