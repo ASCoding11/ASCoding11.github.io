@@ -1,5 +1,7 @@
 # Grand Burglary: where the rebuild stands (24 December 2026)
 
+**Newest first: [slickwater-next.md](slickwater-next.md)**, written that evening: what is merged, tested and still open.
+
 Work was stopped on 24 December 2026, about 17:20 UTC, and handed to another account. The game itself is described in
 [slickwater.md](slickwater.md) and in `DESIGN.md`, `MANHATTAN.md` and `tools/*/README.md` in the game's folder. This
 page says only what is half done, what is left and how the pieces were put together. Delete it when it is used up.
@@ -31,9 +33,7 @@ the loop itself, and the park paths by the ramps end at the wall.
   three lines may go only once Chelsea draws the whole houses; before that nothing would stand behind the fronts.
 - Cars: the two places where cars drove through the drive's walls are mended (f769da1c2); the check counts none.
 - Rooms: blue sky shows above the brick wall in the Monarch's backstage passage.
-- Rooms, asked by Sound: The Cellar has no applause between songs, because only `cellar.js` knows when a song ends. One line in its
-  `next()`, when a song has just ended: `RP.emit('applause', { pos: <middle of the guests>, people: folk.length, room: 'cellar' })`.
-  The sound is ready on Sound's branch. A new room that really lies upstairs must be added to `UPSTAIRS` in `js/citysound.js`.
+- Rooms: a new room that really lies upstairs must be added to `UPSTAIRS` in `js/citysound.js`.
 
 ## Left, most important first
 
