@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* PREVIEW GATE. While SQ_PREVIEW is true the game opens only in a browser that holds the preview flag ('saysquish:preview' = '1',
+   set by the "Say Squish! (preview)" card on the admin page), or on localhost. Anyone else is sent to the Back Room before
+   anything loads. ONE WAY ROUND IT, the same as Wet Paint's: an invite link (this page with #sq-word-123 at the end) lets a friend without the
+   flag into that room, and only into that room (SQ_GUEST in game.js). To open the game to everyone, set this to false and do the rest of
+   the checklist in .claude/skills/new-game/SKILL.md. Page-only gating: it is not security. */
+window.SQ_PREVIEW = true;
+(function () {
+  if (!window.SQ_PREVIEW) return;
+  var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  try { ok = ok || sessionStorage.getItem('saysquish:preview') === '1' || localStorage.getItem('saysquish:preview') === '1'; } catch (e) {}
+  if (ok) return;
+  if (/^#sq-[a-z]{3,8}-\d{3}$/.test(location.hash)) { window.SQ_GUEST = true; return; }
+  window.SQ_LOCKED = true; location.replace('/e63334287a3deaa3/'); document.write('<style>body>*{display:none!important}</style>');
+})();
+</script>
+<script src="/namefilter.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Say Squish!</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#efe1c4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Titan+One&display=swap">
+<link rel="stylesheet" href="squish.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud" hidden>
+  <div id="tops"><div id="chips"></div><div id="say" aria-live="polite"><b id="sayWho"></b><span id="sayWhat"></span></div></div>
+  <div id="count" aria-hidden="true"></div>
+  <div id="me"><i id="meBar"></i><span id="meTxt"></span></div>
+  <div id="stick" hidden><i></i></div>
+  <button id="hop" type="button" data-no-ad-refresh>HOP</button>
+</div>
+<div id="flash"></div>
+<div id="card" hidden><div class="snap"><div class="pic" id="pic"></div><p id="cap"></p></div></div>
+<main id="menu" class="page">
+  <div class="sheet">
+    <h1><span>Say</span> <em>Squish!</em></h1>
+    <p class="lead">It's photo day. Shove your way into the picture, then hold still and smile.</p>
+    <button class="go" id="solo" type="button">Play</button>
+  </div>
+</main>
+<main id="end" class="page" hidden><div class="sheet"><h2 id="endT"></h2><div id="endL"></div><button class="go" id="again" type="button">Again</button></div></main>
+<script>
+if (!window.SQ_LOCKED) ['core.js', 'words.js', 'draw.js', 'game.js'].forEach(function (s) { document.write('<script src="' + s + '"><\/script>'); });
+</script>
+</body>
+</html>

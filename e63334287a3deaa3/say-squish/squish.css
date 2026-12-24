@@ -1,0 +1,45 @@
+/* Say Squish!: the page. The style brief is at the top of draw.js; the colours are SQDraw.C's. */
+:root{--ink:#2b2140;--ink2:#5d5275;--paper:#fff6e3;--paper2:#f3e3c3;--go:#f2492f;--goD:#b52d18;--star:#ffc22e;--starD:#c98506;--slate:#50658f;--wall:#efe1c4;
+  --d:'Titan One','Arial Black',system-ui,sans-serif;--h:'Patrick Hand','Comic Sans MS','Segoe Print',system-ui,sans-serif;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--wall);color:var(--ink);font:400 18px/1.3 var(--h);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0;font-weight:400}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #3f6fc0;outline-offset:2px}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:fixed;inset:0;pointer-events:none}
+#tops{position:absolute;left:var(--sl);right:var(--sr);top:calc(var(--st) + 8px);display:flex;flex-direction:column;align-items:center;gap:8px}
+#chips{display:flex;justify-content:center;gap:4px;width:100%;padding:0 52px 0 6px}
+.chip{flex:0 1 46px;min-width:0;background:var(--paper);border:2px solid var(--ink);border-radius:12px;text-align:center;font:400 15px/1 var(--d);padding:0 0 4px;position:relative;font-variant-numeric:tabular-nums}
+.chip canvas{display:block;width:100%;height:auto}.chip.me{background:var(--star)}.chip.top::after{content:'';position:absolute;right:-6px;top:-7px;width:20px;height:20px;background:var(--star);clip-path:polygon(50% 0,63% 34%,98% 36%,70% 58%,80% 93%,50% 72%,20% 93%,30% 58%,2% 36%,37% 34%);filter:drop-shadow(0 0 1px var(--ink)) drop-shadow(0 1px 0 var(--ink))}
+#say{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:6px 16px 7px;max-width:min(88%,430px);text-align:center;font-size:20px;line-height:1.15;position:relative}
+#say b{font:400 13px/1 var(--d);display:block;color:var(--ink2);margin-bottom:2px}#say b:empty{display:none}
+#say.pop{animation:pop .3s cubic-bezier(.2,1.7,.4,1)}
+@keyframes pop{from{transform:scale(.7)}}
+#count{position:absolute;left:0;right:0;text-align:center;font:400 96px/1 var(--d);color:var(--paper);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;transform-origin:50% 60%}
+#count.hit{animation:hit .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes hit{from{transform:scale(1.9);opacity:0}}
+#me{position:absolute;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:16px;min-width:150px;text-align:center;font-size:18px;line-height:1.1;padding:8px 14px 9px;overflow:hidden}
+#me i{position:absolute;left:0;top:0;bottom:0;width:0;background:#3f9d63}#me.bad i{background:#8a5a1c}#me.gone i{background:transparent}#me span{position:relative}
+#stick{position:absolute;width:124px;height:124px;margin:-62px;border-radius:50%;background:rgba(255,246,227,.4);border:3px solid rgba(43,33,64,.55)}
+#stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+#hop{position:absolute;right:calc(var(--sr) + 16px);bottom:calc(var(--sb) + 26px);width:112px;height:112px;border-radius:50%;background:var(--go);color:#fff;border:4px solid var(--ink);font:400 29px/1 var(--d);pointer-events:auto;box-shadow:0 7px 0 var(--ink);touch-action:none;letter-spacing:.02em}
+#hop.down{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}#hop.wait{background:#b9685a}
+#flash{position:fixed;inset:0;background:#fffdf2;opacity:0;pointer-events:none}
+#card{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;padding:calc(var(--st) + 118px) 16px calc(var(--sb) + 40px)}
+.snap{background:#fffdf7;padding:12px 12px 10px;border-radius:6px;box-shadow:0 14px 34px rgba(43,33,64,.45);width:min(100%,430px);transform:rotate(-1.6deg);animation:drop .42s cubic-bezier(.2,1.35,.4,1)}
+@keyframes drop{from{transform:translateY(70%) rotate(9deg) scale(.7);opacity:0}}
+.pic{position:relative;overflow:hidden;border-radius:3px;background:var(--slate)}.pic canvas{display:block;width:100%;height:auto}
+.snap p{font-size:22px;line-height:1.12;text-align:center;padding:9px 4px 2px;min-height:58px;display:grid;place-items:center}
+.pt{position:absolute;right:-6px;top:-18px;transform:rotate(7deg);background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:6px 13px 7px;font:400 27px/1 var(--d);text-align:center;animation:stamp .3s .75s cubic-bezier(.2,1.8,.4,1) backwards}
+.pt small{display:block;font:400 17px/1 var(--h);color:var(--ink2)}.pt.zero{background:#ded5e6}.pt.star{background:var(--star)}.pt.star small{color:var(--ink)}
+.chip i{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);background:var(--paper);border:2px solid var(--ink);border-radius:9px;font:400 14px/1 var(--d);padding:3px 5px;white-space:nowrap;animation:tick .25s cubic-bezier(.2,1.8,.4,1) backwards;z-index:2}.chip i.star{background:var(--star)}.chip i.zero{background:#ded5e6}
+@keyframes tick{from{transform:translate(-50%,-14px) scale(.4);opacity:0}}
+@keyframes stamp{from{transform:rotate(-8deg) scale(2.2);opacity:0}}
+.page{position:fixed;inset:0;overflow:auto;display:grid;place-items:center;padding:calc(var(--st) + 14px) 14px calc(var(--sb) + 14px);touch-action:pan-y}
+.sheet{width:min(100%,440px);background:var(--paper);border:4px solid var(--ink);border-radius:28px;padding:20px}
+h1{font:400 clamp(44px,14vw,66px)/.92 var(--d);letter-spacing:-.01em}h1 em{font-style:normal;color:var(--go);display:block}h2{font:400 32px/1 var(--d)}
+.lead{font-size:21px;line-height:1.2;margin:10px 0 16px}
+.go{display:block;width:100%;min-height:62px;border:4px solid var(--ink);border-radius:20px;background:var(--go);color:#fff;font:400 27px/1 var(--d);padding:12px;box-shadow:0 6px 0 var(--ink)}.go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
