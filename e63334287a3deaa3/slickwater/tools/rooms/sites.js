@@ -3,15 +3,23 @@
 const fs = require('fs'), zlib = require('zlib'), path = require('path'), D = path.join(__dirname, '../../');
 global.self = {}; global.importScripts = () => {};
 const { unpack } = new Function('self', 'fetch', fs.readFileSync(D + 'js/city/worker.js', 'utf8') + ';return {unpack};')({}, null);
-// cuts.json: Object.values(RP.City.cuts) of a running game: the city's own houses that a hand-made one stands in for. Those have fronts of their own and are left alone.
+// cuts.json (tools/rooms/cuts.js makes it): the city's own houses that a hand-made one stands in for. Those have fronts of their own and are left alone.
 const CUT = JSON.parse(fs.readFileSync(process.argv[2])), CG = {}, CB = {}; for (const c of CUT) if (c.k) CB[c.k + ':' + c.b] = 1; else (CG[Math.floor(c.x / 64) + '_' + Math.floor(c.z / 64)] = CG[Math.floor(c.x / 64) + '_' + Math.floor(c.z / 64)] || []).push(c);
-function handmade(k, b, x, z) { if (CB[k + ':' + b]) return true; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const c of CG[(Math.floor(x / 64) + i) + '_' + (Math.floor(z / 64) + j)] || []) if (Math.hypot(c.x - x, c.z - z) < c.r) return true; return false; }
+// 0: the city's own house. 1: one made by hand stands there. 2: that one is from a list and steps aside for a room whose middle (X, Z) lies in its outline (it must be the only one there, or the rest would stay without this house)
+function inside(P, x, z) { let y = false; for (let i = 0, j = P.length - 2; i < P.length; j = i, i += 2) if ((P[i + 1] > z) !== (P[j + 1] > z) && x < (P[j] - P[i]) * (z - P[i + 1]) / (P[j + 1] - P[i + 1]) + P[i]) y = !y; return y; }
+function handmade(k, b, x, z, X, Z) {
+  if (CB[k + ':' + b]) return 1; let got = 0;
+  for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const c of CG[(Math.floor(x / 64) + i) + '_' + (Math.floor(z / 64) + j)] || []) if (Math.hypot(c.x - x, c.z - z) < c.r) { if (!c.out || !inside(c.out, X, Z)) return 1; got = 2; }
+  return got;
+}
+// where a room may take a listed house's place: the Villages and the Lower East Side are made by hand from end to end, and would have no shop to walk into
+const HAND = [100, 1900, 2400, 4960];
 // pack: the shops it may stand for, the width of its front (m), how deep it goes, how high its front is, how many
-const PACKS = { slice: [['pizza'], 5.0, 9.5, 3.9, 26], grocer: [['deli', 'produce'], 5.6, 11, 3.9, 26], laundry: [['laundry'], 5.0, 11, 3.9, 20], cafe: [['cafe', 'bakery'], 5.0, 10, 3.9, 26],
-  barber: [['hair', 'barber'], 5.0, 9.5, 3.9, 18], books: [['books'], 5.0, 10, 3.9, 14],
-  pharmacy: [['pharmacy', 'herbs'], 5.6, 11.2, 3.9, 20], tavern: [['bar'], 5.0, 10.7, 3.9, 22],
+const PACKS = { slice: [['pizza'], 5.0, 9.5, 3.9, 26], grocer: [['deli', 'produce'], 5.6, 11, 3.9, 30], laundry: [['laundry'], 5.0, 11, 3.9, 20], cafe: [['cafe', 'bakery'], 5.0, 10, 3.9, 32],
+  barber: [['hair', 'barber'], 5.0, 9.5, 3.9, 18], books: [['books'], 5.0, 10, 3.9, 20],
+  pharmacy: [['pharmacy', 'herbs'], 5.6, 11.2, 3.9, 20], tavern: [['bar'], 5.0, 10.7, 3.9, 30],
   // one neighbourhood's own (x from, to, z from, to): whatever shop stands there now, and nearer to other rooms than the rest may be
-  bakery: [['bakery', 'cafe', 'chinese', 'juice', 'sweets', 'deli', 'rest', 'gourmet'], 5.0, 10, 3.9, 3, [1200, 1800, 4340, 4960]], vinyl: [['music', 'books', 'vintage', 'clothes', 'tattoo', 'smoke', 'cafe', 'bar', 'rest', 'hair'], 5.0, 10, 3.9, 3, [700, 1800, 2450, 3650]], buttons: [['fabric', 'supply', 'clothes', 'boutique', 'tailor'], 5.0, 10, 3.9, 3, [-650, 260, 380, 960]] };
+  bakery: [['bakery', 'cafe', 'chinese', 'juice', 'sweets', 'deli', 'rest', 'gourmet'], 5.0, 10, 3.9, 3, [1200, 1800, 4340, 4960]], vinyl: [['music', 'books', 'vintage', 'clothes', 'tattoo', 'smoke', 'cafe', 'bar', 'rest', 'hair', 'nails', 'juice', 'pizza', 'deli', 'boutique', 'shoes', 'gifts'], 5.0, 10, 3.9, 4, [100, 1900, 2400, 3700]], buttons: [['fabric', 'supply', 'clothes', 'boutique', 'tailor', 'shoes', 'deli', 'cafe', 'nails', 'jewel'], 5.0, 10, 3.9, 3, [-650, 260, 380, 960]] };
 const OWN = 125;   // (theirs: metres to any other room)
 const APART = 215, SHOPS = 180, SAME = 480, OUT = {};   // metres to a big room, to another of these shops, to another of its kind
 const KINDS = fs.readFileSync(D + 'js/city/shopfront.js', 'utf8').match(/S\.KINDS = \[([\s\S]*?)\n  \]/)[1].match(/'[^']+'/g).map(s => s.slice(1).split(' ')[0]);
@@ -24,7 +32,7 @@ console.log(L.length, 'shops of these kinds'); const good = [], why = {};
 // the bridges are shut: a shop past the line in the river would never have a customer (R.over in js/city/roads.js)
 const EDGE = JSON.parse('[' + fs.readFileSync(D + 'js/city/roads.js', 'utf8').match(/var EDGE = \[([\s\S]*?)\]/)[1] + ']'), over = (x, z) => { let i = 0; const n = EDGE.length - 4; while (i < n && z > EDGE[i + 2]) i += 2; const t = Math.max(0, Math.min(1, (z - EDGE[i]) / (EDGE[i + 2] - EDGE[i]))); return x - EDGE[i + 1] - (EDGE[i + 3] - EDGE[i + 1]) * t; };
 // hand-made houses that only clear their ground when you come near, so that cuts.json doesn't know them (tests/rooms-corner.js finds them: 'a hand-made house stands there'), and places where a neighbour's walls run through the back room (its 'backroom':0)
-const NEAR = [[1877.26, 4187.1], [1038.35, -947.08], [1607.5, 892.46], [-869.07, 222.67], [49.74, 1364.02]];   // (the last: under the flower market's awnings, js/city/landmarks/chelsea-street.js)
+const NEAR = [[1877.26, 4187.1], [1038.35, -947.08], [1607.5, 892.46], [-869.07, 222.67], [49.74, 1364.02], [1441.04, 3306.02], [-530.94, 2570.83]];   // (the third from the end: under the flower market's awnings, js/city/landmarks/chelsea-street.js)   // (the last: a pub's front looked glued on to a glass house)
 const no = (w) => { why[w] = (why[w] || 0) + 1; return false; };
 function fits(s) {
   const B = PACKS[s.p][5]; if (B && (s.x < B[0] || s.x > B[1] || s.z < B[2] || s.z > B[3])) return no('elsewhere');
@@ -32,8 +40,8 @@ function fits(s) {
   // the wall it's in: the front's middle lies on its line
   let best = null, bd = 1; for (const w of t.w) { if (w.y0 > .1 || (w.f & 3) !== 1) continue; const l = Math.hypot(w.x1 - w.x0, w.z1 - w.z0); if (l < W + .3) continue; const dx = (w.x0 - w.x1) / l, dz = (w.z0 - w.z1) / l, a = (s.x - w.x1) * dx + (s.z - w.z1) * dz, d = Math.abs((s.x - w.x1) * -dz + (s.z - w.z1) * dx); if (d > .4) continue; const u = a - s.len / 2 + s.u; if (u < W / 2 + .05 || u > l - W / 2 - .05) continue; if (d < bd) { bd = d; best = { w, l, dx, dz, u }; } }
   if (!best) return no('wall'); const { w, dx, dz, u } = best, nx = -dz, nz = dx; if (t.gh(w.b) < H - .05 || w.y1 < H + 2) return no('low');
-  if (handmade(s.k, w.b, ...t.mid(w.b))) return no('handmade');
   s.X = w.x1 + dx * u; s.Z = w.z1 + dz * u; s.yaw = Math.atan2(-nx, -nz);
+  const hm = handmade(s.k, w.b, ...t.mid(w.b), s.X + nx * -1.5, s.Z + nz * -1.5); if (hm === 1 || hm === 2 && !B && (s.X < HAND[0] || s.X > HAND[1] || s.Z < HAND[2] || s.Z > HAND[3])) return no('handmade');
   const ts = near(s.X, s.Z); for (const side of [-1, 0, 1]) { const px = s.X + dx * side * (W / 2 - .1) - nx * .3, pz = s.Z + dz * side * (W / 2 - .1) - nz * .3; for (const q of ts) for (const v of q.w) { if (v === w || v.y0 > 3) continue; const ex = v.x1 - v.x0, ez = v.z1 - v.z0, det = -nx * -ez - -nz * -ex; if (Math.abs(det) < 1e-6) continue; const rx = v.x0 - px, rz = v.z0 - pz, d = (rx * -ez - rz * -ex) / det, e = (-nx * rz - -nz * rx) / det; if (d > 0 && d < deep && e > 0 && e < 1) return no('shallow'); } }
   for (const q of ts) for (const v of q.w) if (v.y0 < 3 && v !== w) for (const e of [.15, .5, .85]) { const x = v.x0 + (v.x1 - v.x0) * e - s.X, z = v.z0 + (v.z1 - v.z0) * e - s.Z, a = x * dx + z * dz, b = x * nx + z * nz; if (Math.abs(a) < W / 2 && b > .2 && b < 5) return no('blocked'); }
   return true;
