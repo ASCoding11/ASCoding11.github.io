@@ -7,11 +7,11 @@
   'use strict';
   var K = RP.Story, T = RP.Talk;
   K.more.clock = { ida: [-0.95, 0, 1.75, -0.5] };       // beside the works, where whoever comes up the ladder sees her
-  var LOCKUP = { x: 2190, z: 4860 }, CREW = { x: 1640, z: 4180 }, SHOP = { x: 2140, z: 4770 }, YARD = 'bastionYard', YELLOW = '#e8b420', GREEN = '#4f7a4a', GREY = '#6f7680';
+  var LOCKUP = { x: 2190, z: 4860 }, CREW = { x: 2080, z: 4330 }, SHOP = { x: 2140, z: 4770 }, YARD = 'bastionYard', YELLOW = '#e8b420', GREEN = '#4f7a4a', GREY = '#6f7680';
   // Bastion's yard by the power station (js/sets/bastion.js); while it isn't built there (tests/story-check.js): the street beside it
   function yard(k) { var o = RP.Sets && RP.Sets.spot('bastion', k); if (o && Math.hypot(o.x - K.at(YARD).x, o.z - K.at(YARD).z) < 300) return o; var c = K.curb(YARD), f = k === 'start' ? -34 : k === 'van' ? 0 : 6 + k.slice(4) * 3; return { x: c.x + Math.sin(c.yaw) * f, z: c.z + Math.cos(c.yaw) * f, yaw: c.yaw }; }
   function lock() { return K.curb(LOCKUP); }
-  function route(i) { var R = [{ x: 1640, z: 4180 }, { x: 1640, z: 4330 }, { x: 1520, z: 4230 }]; return R[i % 3]; }
+  function route(i) { var R = [{ x: 2080, z: 4330 }, { x: 1990, z: 4390 }, { x: 2080, z: 4470 }]; return R[i % 3]; }
   function milk(mm) { if (mm.milk) return; K.use(mm, 'milk', K.spot('deli.counter', SHOP, 2, 5.5), 'Buy milk', 0, function () { mm.milk = true; T.set('milk'); RP.Cash.add(-2, 'milk'); K.bark('milk'); }); }
   function hurt(mm, v) { if (v) mm.worst = Math.min(mm.worst, v.hp == null ? 100 : v.hp / (v.maxHp || 100) * 100); }
   function hide(mm, id) { var v = mm.cars[id]; if (v) { K.halt(v); hurt(mm, v); if (K.in(v)) RP.Vehicles.exit(RP.G.player); RP.Vehicles.remove(v); delete mm.cars[id]; } }
@@ -52,7 +52,7 @@
         on: function (mm) { if (mm.stage && mm.t > mm.stage + 6 && mm.fare) K.once(mm, 'gus2', { do: { out: function () { mm.fare = false; delete T.as.gus; } } }); },
         done: function (mm) { if (!mm.fare) return true; if (T.busy(1) && !mm.said.gus2 && !mm.begun.gusend) T.hush(); K.halt(mm.cars.taxi); K.once(mm, 'gusend', { then: function () { mm.fare = false; } }); return !mm.fare; } }),
 
-      { id: 'crew', text: 'Get the garbage truck', sub: 'It is working its route, a few streets from the diner.', at: function () { var v = K.now.cars.truck; return v ? { x: v.pos.x, z: v.pos.z, r: 7 } : { x: CREW.x, z: CREW.z, r: 7 }; }, checkpoint: true,
+      { id: 'crew', text: 'Get the garbage truck', sub: 'It is on its route, by the library in Seward Park.', at: function () { var v = K.now.cars.truck; return v ? { x: v.pos.x, z: v.pos.z, r: 7 } : { x: CREW.x, z: CREW.z, r: 7 }; }, checkpoint: true,
         enter: function (mm) {
           mm.leg = 0; mm.met = mm.mine = false; K.patrol(false); if (!K.car0()) K.sit(K.car(mm, 'mine', 'hatch', lock(), '#3d6b8f')); milk(mm); var t = K.car(mm, 'truck', 'rubbishTruck', K.curb(CREW), GREEN); round(mm, t);
         },

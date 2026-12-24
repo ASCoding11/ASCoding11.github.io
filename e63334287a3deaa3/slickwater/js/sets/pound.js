@@ -28,7 +28,7 @@
   Y.pic('pier', 640, 150, function (c, w, h) { text(c, 'PIER 36', w / 2, h / 2 + 6, 168, '#ffffff', { max: 630, w: 800 }); });
   Y.pic('arrow', 96, 224, function (c) { c.fillStyle = '#ece8dc'; c.beginPath(); c.moveTo(48, 0); c.lineTo(92, 96); c.lineTo(62, 96); c.lineTo(62, 224); c.lineTo(34, 224); c.lineTo(34, 96); c.lineTo(4, 96); c.closePath(); c.fill(); });
 
-  var CARS = ['#8d9094', '#2b2d30', '#b9bcbe', '#e4e3de', '#7a1f1c', '#23344f', '#4a4f45', '#6d6250', '#a8a497', '#1f4a45', '#c9c6bd', '#39424b', '#94683a'], KINDS = ['saloon', 'saloon', 'saloon', 'wagon', 'wagon', 'coupe', 'van', 'pickup'];
+  var CARS = ['#8d9094', '#2b2d30', '#b9bcbe', '#e4e3de', '#7a1f1c', '#23344f', '#4a4f45', '#6d6250', '#a8a497', '#1f4a45', '#c9c6bd', '#39424b', '#94683a'], KINDS = ['saloon', 'saloon', 'saloon', 'wagon', 'wagon', 'wagon', 'van', 'pickup'];
   function lines(L, x, z0, n, p, len) { for (var i = 0; i <= n; i++) L.line(x - len / 2, z0 + i * p, x + len / 2, z0 + i * p, 0.1, { c: '#d8d3c2', wear: 0.52 }); }
   // a row of towed cars, side by side; face: +1 they look along +x. free: places left empty, own: something else stands there
   function row(L, letter, x, z0, n, face, free, own) {
@@ -69,7 +69,7 @@
       // ---- the rows. A and B stand along the way out, C and D back to back, E on the far fence
       row(L, 'A', 10.8, -8, 14, 1, [3], { 5: ['wagon', '#c98f1c'], 9: ['saloon', '#dba520'], 12: ['cart'] });
       row(L, 'B', 25.3, -10, 15, -1, [5, 11], { 0: ['van', '#e7e4da'], 8: ['icecream', '#f3eee2'], 13: ['saloon', '#dba520'] });
-      row(L, 'C', 30.7, -10, 15, 1, [2, 9], { 6: ['coupe', '#a01d1a'], 12: ['pickup', '#3e4d3c'] });
+      row(L, 'C', 30.7, -10, 15, 1, [2, 9], { 6: ['wagon', '#a01d1a'], 12: ['pickup', '#3e4d3c'] });
       row(L, 'D', 44.2, -10, 15, -1, [7], { 3: ['boat', '#eceae2'], 10: ['saloon', '#dba520'] });
       for (i = 0; i < 5; i++) { L.car(L.pick(KINDS), 5.0 + (L.rnd() - 0.5) * 0.3, -9.5 + i * 2.75 + (i > 2 ? 1 : 0), PI / 2 + (L.rnd() - 0.5) * 0.08, L.pick(CARS)); }
 

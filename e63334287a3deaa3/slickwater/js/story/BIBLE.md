@@ -97,7 +97,7 @@ A joke may return at most once a mission, and never in the same words.
 
 | # | id | Title | You are | The verb | Teaches | Pays | Where |
 |---|---|---|---|---|---|---|---|
-| 1 | `borrowed-time` | Borrowed Time | Jonah | getaway | driving, clues, the garage | $400 | Pier 36, City Hall, Trinity Church, South Street, the garage |
+| 1 | `borrowed-time` | Borrowed Time | Jonah | getaway | driving, clues, the garage | $400 | Pier 36, City Hall, the Woolworth Building, the Seaport, South Street, the garage |
 | 2 | `lunch-rush` | Lunch Rush | Mara | get in as nobody | on foot, disguise, locks, climbing | $600 | Lower East Side, Chinatown, City Hall |
 | 3 | `wedding-cake` | Wedding Cake | both | carry, then talk | switching, loot, choices | $900 | Diner to Washington Square |
 | 4 | `slow-tail` | Slow Tail | Jonah | be followed | radio, first guns, cover | $1,200 | Chinatown, Pier 36 |
@@ -131,17 +131,18 @@ A joke may return at most once a mission, and never in the same words.
 1. **Out of the pound.** As in part 4. You start in the driving seat. *Checkpoint: outside the gate.*
 2. **Lose Bastion's truck.** It is slow and it announces everything it's about to do. Any hard corner beats it. It's here so the first crash of the game is somebody else's.
 3. **Get away from City Patrol.** One car, on its easiest settings. The Duchess has stood in the pound for a month under so much dust that the report says "grey coupe". Three ways out: outrun it, get out of sight and stay there, or go through the car wash on Allen Street and come out dark green, which nobody's looking for. *Checkpoint: clean.*
-4. **Walter's way.** The garage is five minutes off, and that isn't the way they go: Walter wrote down the road for his own last ride. Past City Hall, where you hoot (he always did; hoot yourself, or Jonah does it for you). Down Broadway to Trinity. Round by the old fish market on South Street, and home along the river under the shut bridges. About 4 km, and Odell reads it out over the phone, one stop at a time. It's the breather, the first look at the city, and where Odell says why the car was taken: the debt. Jonah asks whether Mara is coming. A long pause. "She's here."
-5. **The garage.** Eleven people, folding chairs, sandwiches. Mara in the doorway. She looks at the car, not at him.
+4. **Walter's way.** Down Broadway from City Hall, past the Woolworth Building, left to the Seaport, up South Street under the raised road, home. About 4.4 km. It used to be eight minutes of driving and being talked to; now the drive fills up behind you. Sal's cab joins at City Hall, an ice-cream truck by the Woolworth Building (Walter mended its tune, and it never gets to the end), Pete on the way to the Seaport to apologize, Carmine's fish van on South Street. Whoever you lose catches up; lose nobody and there's a medal. Pete has to leave: somebody stole a car from the pound.
+5. **The garage.** You get out, and the game's own camera takes over for the only time in this mission (`K.shot`): Mara with a coffee tin in her hand, everybody on the sidewalk, the procession in a row behind the Duchess.
 
    > **Mara:** You're late.
-   > **Jonah:** There was a—
-   > **Mara:** Six years.
+   > **Jonah:** Traffic.
+   > *(They all sound their horns.)*
+   > **Mara:** Six years of it?
 
-   She puts the coffee tin on the back seat, and does up the belt. End.
+   Then the game's first answer of yours: say sorry, ask about the chair, or ask what she's holding. If you say sorry she brings it up in mission 2 (`sorry`). She belts the tin in. The ice-cream truck plays the last five notes. Odell: "Thirty years. It's never finished before."
 
 **Goes wrong:** nothing you can't fix; it's the first mission. If the Duchess is wrecked, that's the one way to fail ("You wrecked your father's hearse").
-**Medals:** *Presentable* (the Duchess hardly dented) · *Late, not that late* (under 9:00) · *Scenic route* (never touched by a Patrol car).
+**Medals:** *Presentable* (the Duchess hardly dented) · *Late, but not that late* (under 8:30) · *Scenic route* (never touched by a Patrol car) · *Nobody left behind* (never lost the others).
 **Changes:** the garage is yours. The Duchess stands in it. Car orders open.
 
 #### 2. Lunch Rush · Mara · about 9 minutes
@@ -530,6 +531,15 @@ Each kind asks a different question, takes 2 to 6 minutes, never runs out, and s
 
 **Mercy.** Every step that is lost gives more room the next time (`K.tries()` in `kit.js`): City Patrol starts looking later, with one unit fewer from the second loss on, the car shrugs off more, the tower has fewer guards, the others in a race are a little slower. Only real losses count, and once the step is behind you it is all as it was.
 
+**Nobody Home** (`papers.js`): after the last mission four envelopes come back, and Nell knows where the people are instead. All four open at once. Each has a verb of its own, and a turn.
+
+| Id | Where | What you do | The turn |
+|---|---|---|---|
+| `paper-bees` Ten Thousand Tenants | The High Line, 20th Street to the window over Tenth Avenue | Carry a beehive without making it angry | The queen moves out, onto you: stand still like a tree, then follow her |
+| `paper-taxi` Two Gentlemen, One Taxi | The UN gate to Rockefeller Center | Be the voice of an interpreter who has lost hers | The two ambassadors speak perfect English and are old friends. If they agree, they have to go home |
+| `paper-bus` On Your Left | Columbus Circle, Times Square, Madison Square Garden | Drive a tour bus full of ice cream gently | The passenger who corrects everything is Stroud. She gets the job |
+| `paper-ferry` The Five-Thirty | The Woolworth Building to the Whitehall ferry | Get Amos to his boat, or stop for the people he wants to help | Whoever he helped has called the captain, and the boat waited. If you stopped for nobody you're on time, and nobody says good night |
+
 ## 8. The city answers
 
 After each mission: one **call** (within two minutes, never while you're being chased), one **news** line on the radio and the screens in Times Square, one thing people in the street may **say**, and Nell's **bill**. Written per mission with the dialogue. The way you did it matters: loud, clever or quiet each gets its own.
@@ -583,7 +593,7 @@ Every main mission should have one such moment. Honest state:
 
 | Mission | The moment | State |
 |---|---|---|
-| 1 Borrowed Time | Walter's last ride: past City Hall with the horn, Trinity, down to the river | Built, but a drive like others |
+| 1 Borrowed Time | Walter's last ride: a funeral procession that grows behind you, with an ice-cream truck in it | Built |
 | 2 Lunch Rush | The lunch bike through Chinatown; the law office upstairs | No |
 | 3 The Wedding Cake | A speech at a stranger's wedding under the Washington Arch, while Mara opens the case behind the guests | Built |
 | 4 Slow Tail | A noodle shop's roof at night | A roof, but nobody knows it. The High Line would be the place, but it is 4.5 km away: five minutes of empty driving for one view. Not done, on purpose |
@@ -599,13 +609,39 @@ Every main mission should have one such moment. Honest state:
 | 14 Closing Time | The garage | On purpose: it is home |
 | 15, 16 The tower | The cradle outside at 1,250 feet | Built |
 
+### Every step and its place
+
+Could this step happen on any other street? *Only here*: no. *Could move*: honest, it could.
+
+| Mission | Steps and places | Verdict |
+|---|---|---|
+| 1 | The tow pound on Pier 36 · City Hall · past the Woolworth Building · the Seaport · South Street under the raised road · the garage under the Manhattan Bridge | Only here |
+| 2 | A loan office at Mott and Bayard · the records office by City Hall · a lawyer near Fulton Street · the barber's chair at the bend in Doyers Street | Doyers: only here. The lawyer's sixth floor: could move |
+| 3 | The diner · the Washington Square Arch | Only here |
+| 4 | Fenn's three ears: Seward Park, the arch of the Manhattan Bridge, the gate on Chatham Square (they were a noodle shop, a phone box and a roof on three unnamed corners) · a roof on Bayard Street · Pier 36 | Only here now; the roof could move |
+| 5 | The auction house on York Avenue · the tram on Second Avenue | The tram: only here |
+| 6 | A taxi from the diner · the garbage truck outside the Seward Park library (it was on an unnamed street, and further) · the clock of Grand Central · Bastion's yard by the power station, East 14th Street | Clock: only here |
+| 7 | The Stock Exchange · under the raised road · the benches at the Seaport | Only here |
+| 8 | Madison Square Garden · the precinct on 35th Street | The arrest: the Garden's crowd is the point |
+| 9 | 47th Street · the Public Library's steps | Only here |
+| 10 | SoHo to Gansevoort behind a garbage truck · the whispering arch under Grand Central | The arch: only here. The chase could move |
+| 11 | The closed station under City Hall | Only here |
+| 12 | A bank by Federal Hall on Wall Street · the raised road to the foot of the Williamsburg Bridge | Only here |
+| 13 | Tompkins Square, the Seaport or Little Italy, by what you told Odell | Three known places, but any three would do |
+| 14 | The garage | Only here |
+| 15, 16 | The tower on 57th Street · dawn down the river past the Battery | Only here |
+
+Below 59th Street no main mission has a step in Chelsea, Gramercy, Hell's Kitchen or by the UN. The favours fill two of those (High Line, UN), a race and a bounty a third (Union Square), and Hell's Kitchen has nothing written for it yet.
+
+**What still ends alike.** Nine of the sixteen (1, 4, 6, 8, 9, 13, 14, 15, 16) end with people talking in or outside the diner or the garage. It's their home, so that's partly right, but it's the pattern a tired player would name first.
+
 ## 11. Real distances
 
 Measured along the City's own streets with `RP.Roads.route`, at 14 m/s (what a hurried, fairly careful player averages). Check here before giving a mission a drive.
 
 | Way | Metres | Minutes |
 |---|---|---|
-| Pier 36 to the garage by Walter's way | about 5,700, chase included | 7 to 9 (mission 1) |
+| Pier 36 to the garage by Walter's way | about 6,000, chase included | 7 to 8.5 (mission 1) |
 | Diner to Chinatown · Chinatown to City Hall | 1,200 each | 1.5 each |
 | Diner to Washington Square | 2,800 | 3.3 |
 | Chinatown to Pier 36 | 1,800 | 2.1 |

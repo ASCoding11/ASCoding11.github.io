@@ -55,9 +55,9 @@
     es30e433e: 'g #a8b2b5 #c2cbcd #d6e6ec #7f8c91 | Glass 6 | office screen', esFirst516: 'b #5e7b7f #a3abaa | Grey 5 |', esThird425: 'k white WSW | Grey 4.4 |',
     // 30th to 26th Street
     es30e250: 'k salmon NW | Glass 5 |', es30e312: 'k beige WS | Gran 4.4 |', es30e226: 'k pink WSW | Gran 4.6 |', es30e350: 'k beige WSW | Grey 5.9 |',
-    es30e400: 'k red SDS | Lime 5 | crown belt=1,-2', es29e155: 'k pink NWN | Gran 5 |', es29e301: 'k beige T | Lime 5 | crown', es29e315: 'k #8f8379 W | Grey 4.4 |',
-    es29e430: 'g #8fa3ab #b8c4c8 #cfe4ee #6f8790 | Glass 7 | office screen=5', es29e430b: 'g #8fa3ab #b8c4c8 #cfe4ee #6f8790 | Glass 7 | office screen=5', es28e332: 'k brown WSWN | Grey 5.3 | f=16', esFirst462: 'k red S | Lime 5 | crown',
-    esFirst462b: 'k red S | Lime 5 | crown', esFirst462c: 'b #b3ab9b #6a7072 | Grey 6 |', esFirst462d: 'k red SDS | Lime 5 | crown belt=1,-1', esThird402: 'k white WSW | Gran 3.9 |',
+    es30e400: 'k red SDS | Lime 5 | crown belt=1,-2 trim=Copper', es29e155: 'k pink NWN | Gran 5 |', es29e301: 'k beige T | Lime 5 | crown', es29e315: 'k #8f8379 W | Grey 4.4 |',
+    es29e430: 'g #8fa3ab #b8c4c8 #cfe4ee #6f8790 | Glass 7 | office screen=5', es29e430b: 'g #8fa3ab #b8c4c8 #cfe4ee #6f8790 | Glass 7 | office screen=5', es28e332: 'k brown WSWN | Grey 5.3 | f=16', esFirst462: 'k red S | Lime 5 | crown trim=Copper',
+    esFirst462b: 'k red S | Lime 5 | crown trim=Copper', esFirst462c: 'b #b3ab9b #6a7072 | Grey 6 |', esFirst462d: 'k red SDS | Lime 5 | crown belt=1,-1', esThird402: 'k white WSW | Gran 3.9 |',
     esSecond500: 'k salmon WNW | Gran 5 |', esSecond500b: 'k salmon WNW | Gran 5 |', esSecond500c: 'k salmon WNW | Gran 5 |', esSecond500d: 'k salmon WNW | Gran 5 |',
     esSecond500e: 'k salmon WNW | Gran 5 |', esSecond500f: 'k salmon WNW | Gran 5 |', esSecond500g: 'k salmon WNW | Gran 5 |', esFirst485: 'k sand WSW | Grey 5 | bal=e:.1,.35,.65,.9b',
     es28e247: 'k beige WSW | Gran 3.5 | f=18', esThird407: 'k beige WSW | Black 4.6 |', es28e339: 'k red SDS | Rust 5 | crown belt=1,-2', es28e181: 'p lime N | Lime 5 | fresh bal=s:.2,.8g',

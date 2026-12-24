@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Canvas Wrapped: your school year, played back": "Canvas Wrapped: tu año escolar, contado de nuevo",
+    "See your top courses, your peak hour and your closest call before a deadline, from your own Canvas.": "Mira tus cursos principales, tu hora pico y tu entrega más justa antes de la fecha límite, desde tu propio Canvas.",
+    "Find out what kind of student you are, then save a picture to share.": "Descubre qué tipo de estudiante eres y guarda una imagen para compartir.",
     "Trailer: ivy climbs Nassau Hall": "Tráiler: la hiedra trepa por Nassau Hall",
     "Home page": "Página de inicio",
     "The trailer's Nassau Hall now wears the same green ivy as the Princeton you can walk around in Explore, climbing between its windows.": "El Nassau Hall del tráiler ahora luce la misma hiedra verde que el Princeton que puedes recorrer en Explore, trepando entre sus ventanas.",
