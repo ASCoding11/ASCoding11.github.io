@@ -1458,31 +1458,48 @@ body:not(:has(.hero)) .hm-film{display:none}
     // visitors can send a note before opening the games. reveal() loads it again later; it only draws the bar once.
     var fbs=document.createElement('script');fbs.src='/e63334287a3deaa3/feedback.js';document.body.appendChild(fbs);
   }
-  // Typed addresses: /backroom (or /backrooms) opens the Back Room here; /<game> (the game's name in lower case with
-  // dashes, like /driftfall, or its folder, like /drop-zone) opens the Back Room and then that game in the game layer,
-  // as if its card were clicked (on a phone, inside the phone version). The typed address is put back in the address
-  // bar while that page or game is open; ← Back returns to the home page's address, and clicking never changes it.
+  // Every game has its own address: while one is open, the address bar shows ascoding11.com/<word> and the tab shows its
+  // name (openGame, or m/index.html on a phone), and ← Back puts this page's address back. The word is the name on the
+  // game's card in lower case with dashes (/battle-royale), or the folder's name for the Daily Puzzles page and the
+  // archived games, which have no card; 404.html must know it (its GO list). games: the Back Room's cards, by address.
+  var games={};
+  function slug(s){return s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+  function readGames(d,dir){
+    var sec=d.querySelector('section');
+    (sec?sec.querySelectorAll('a[href]'):[]).forEach(function(a){
+      var p=new URL(a.getAttribute('href'),location.origin).pathname,f=p.indexOf(dir)===0&&/^([a-z0-9-]+)\/$/.exec(p.slice(dir.length));
+      if(!f||games[p])return;
+      var art=a.closest('article'),h=art&&art.querySelector('h3'),n=h?h.textContent.trim():'';
+      if(n||f[1]==='daily')games[p]={path:p,folder:f[1],name:n||'Daily Puzzles',word:n?slug(n):f[1]};
+    });
+  }
+  function gameAt(path){
+    var p=path.split(/[?#]/)[0],g=games[p],old=!g&&window.BackRoomFeedback&&BackRoomFeedback.archived||[];
+    old.forEach(function(a){if(p===base+a[0]+'/')g={path:p,folder:a[0],name:a[1],word:a[0]}});
+    return g||null;
+  }
+  // A game's address opened by itself (typed, reloaded or sent by a friend): the Back Room opens here, and then that
+  // game in the game layer, as if its card were clicked (on a phone, inside the phone version). The folder's name works
+  // too (/drop-zone). /backroom (or /backrooms) opens just the Back Room, and stays in the address bar.
   if(play){
-    var pdir='/e63334287a3deaa3/',typed='/'+play;
-    var slug=function(s){return s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')};
+    var pdir='/e63334287a3deaa3/';
     fetch(pdir,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(html){
       if(!html||shown)return;
-      var hit=null;
-      if(play!=='backroom'&&play!=='backrooms'){
-        var d=new DOMParser().parseFromString(html,'text/html'),sec=d.querySelector('section');
-        (sec?sec.querySelectorAll('a[href]'):[]).forEach(function(a){
-          if(hit)return;
-          var p=new URL(a.getAttribute('href'),location.origin).pathname,f=p.indexOf(pdir)===0&&/^([a-z0-9-]+)\/$/.exec(p.slice(pdir.length));
-          if(!f)return;
-          var art=a.closest('article'),h=art&&art.querySelector('h3'),n=h?h.textContent.trim():'';
-          if(f[1]===play||(n&&slug(n)===play))hit={path:p,folder:f[1],name:n};
-        });
+      var just=play==='backroom'||play==='backrooms',hit=null;
+      function go(){
+        if(shown)return;
+        var phone=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
+        if(hit&&phone)room='play='+hit.folder; // the phone version opens it (see m/index.html)
+        reveal(html,pdir);
+        if(hit&&!phone)openGame(hit.path,hit.name,hit.word);
+        if(just)history.replaceState(history.state,'','/'+play);
       }
-      var phone=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
-      if(hit&&phone)room='play='+hit.folder; // the phone version opens it (see m/index.html)
-      reveal(html,pdir);
-      if(hit&&!phone)openGame(hit.path,hit.name);
-      history.replaceState(history.state,'',typed);
+      if(just)return go();
+      readGames(new DOMParser().parseFromString(html,'text/html'),pdir);
+      Object.keys(games).forEach(function(k){var g=games[k];if(!hit&&(g.folder===play||g.word===play))hit=g});
+      if(hit)return go();
+      // an archived game has no card, but its folder is still there
+      return fetch(pdir+play+'/').then(function(r){if(r.ok)hit={path:pdir+play+'/',folder:play,name:'',word:play}},function(){}).then(go);
     }).catch(function(){});
   }
   // The button in the Games band above the footer opens the hidden page without the code (on a phone, the phone
@@ -1512,12 +1529,13 @@ body:not(:has(.hero)) .hm-film{display:none}
     try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe)
   }
 
-  // Show the hidden page's games right here, without changing the address.
+  // Show the hidden page's games right here, without changing the address (a game that opens from it has its own).
   // full: show the whole hidden page even on a phone (the #new Games band), instead of the phone version.
   function reveal(html,dir,full){
     if(!full&&matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches)return revealPhone(dir);
     var d=new DOMParser().parseFromString(html,'text/html');
     var hd=document.querySelector('header'),sec=document.querySelector('section[aria-label="Sections"]');
+    readGames(d,dir);
     hd.replaceWith(document.importNode(d.querySelector('header'),true));
     sec.replaceWith(document.importNode(d.querySelector('section'),true));
     document.querySelectorAll('.nav a[aria-current]').forEach(function(a){a.removeAttribute('aria-current')});
@@ -1547,7 +1565,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     var ht=document.createElement('script');ht.src=dir+'hot.js';document.body.appendChild(ht); // Hot right now (hot.js)
     // The seasonal look (seasons.js) is only for the Back Room, so the home page loads it once the Back Room is open.
     // It waits for games.css (which brings the Back Room's colours, pages.css), since it works out its tint from the page's colours.
-    var se=document.createElement('script');se.src=dir+'seasons.js?v=20261217a';
+    var se=document.createElement('script');se.src=dir+'seasons.js?v=20261224a';
     var gcss=document.querySelector('section.br-games link[rel="stylesheet"]'),seGo=function(){if(!se.isConnected)document.body.appendChild(se)};
     if(gcss&&!gcss.sheet){gcss.addEventListener('load',seGo);gcss.addEventListener('error',seGo);setTimeout(seGo,4000)}else seGo();
     // The Turkey Week switch (events.js) is a button in the Back Room's header, which was copied in above; this fills it in.
@@ -1562,8 +1580,15 @@ body:not(:has(.hero)) .hm-film{display:none}
     var an=document.createElement('script');an.src=dir+'account-nudge.js';document.body.appendChild(an);
   }
 
-  // Open a game in a full-screen layer over this page; the address bar stays the same.
-  function openGame(path,name){
+  // Open a game in a full-screen layer over this page, with the game's own address in the address bar and its name on
+  // the tab (word: the address, when the caller knows it; the shop and other pages that aren't games keep this page's).
+  var title=document.title,from='';
+  function showAddress(g){
+    if(!g)return;
+    if(g.word)history.replaceState(history.state,'','/'+g.word+location.search);
+    if(g.name)document.title=g.name+' – ASCoding';
+  }
+  function openGame(path,name,word){
     if(ov)return;
     ov=document.createElement('div');
     ov.style.cssText='position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:var(--ground)';
@@ -1582,8 +1607,9 @@ body:not(:has(.hero)) .hm-film{display:none}
         // The Daily Puzzles page (daily/) opens its games in the same layer; the Back Room page itself still closes it.
         var w=fr.contentWindow,gp=path.split(/[?#]/)[0],sc=gp===base+'daily/';
         var inside=function(p){return sc?p.indexOf(base)===0&&p!==base:p.indexOf(gp)===0};
-        if(!inside(w.location.pathname)){shut();return}
+        if(!inside(w.location.pathname)){history.replaceState(history.state,'',from);shut();return}
         if(!lbl.textContent)lbl.textContent=w.document.title.split(/\s[\u2013\u2014|-]\s/)[0];
+        showAddress(gameAt(w.location.pathname)||{name:word?lbl.textContent:''});   // a puzzle opened from the Daily Puzzles page has its own address too
         // Links that leave the game close this layer instead of loading inside it.
         w.document.addEventListener('click',function(e){
           var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;
@@ -1597,10 +1623,13 @@ body:not(:has(.hero)) .hm-film{display:none}
       }catch(e){}
     });
     ov.append(bar,fr);document.body.appendChild(ov);document.body.style.overflow='hidden';
-    history.pushState({g:1},'',location.href);
+    document.documentElement.classList.add('game-open');   // the page underneath stops moving while the game is open (games.css)
+    from=location.href;
+    history.pushState({g:1},'',from);
+    showAddress(gameAt(path)||{word:word,name:word?name:''});
     return fr;
   }
-  function shut(){if(ov){ov.remove();ov=null;document.body.style.overflow=''}}
+  function shut(){if(ov){ov.remove();document.title=title;ov=null;document.body.style.overflow='';document.documentElement.classList.remove('game-open')}}
 
   window.addEventListener('popstate',function(){
     if(ov)return shut();

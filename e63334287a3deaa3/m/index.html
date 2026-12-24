@@ -152,6 +152,8 @@ footer a{color:var(--ink-2)}
 @media (orientation:landscape){#turn{display:none}}
 #frame{flex:1;width:100%;border:0;display:block;background:var(--ground)}
 body.playing{overflow:hidden}
+/* nothing moves under an open game: it shares this page's thread */
+body.playing #home *,body.playing #home *::before,body.playing #home *::after{animation-play-state:paused!important}
 /* Party panel (party.js) and the other live panels: the home page's headings and buttons, as on the Back Room page (games.css). */
 body #party{padding-top:0;margin-bottom:18px}
 :is(#hotnow,#climbing,#playingnow,#party,#online,#leaderboards) h2{font-family:var(--head);font-weight:700;letter-spacing:-.03em;text-transform:none}
@@ -303,7 +305,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   function tile(g){
     var b=document.createElement('button');b.type='button';b.className='tile';if(g.url)b.setAttribute('data-path',g.url);   /* offline.js fades games not saved on this device while offline */
     var shot=document.createElement('span');shot.className='cv-shot';
-    var img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='';img.width=560;img.height=350;img.src='thumbs/'+g.id+'.jpg';   /* loading before src: a closed tab's pictures wait until it opens */
+    var img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='';img.width=560;img.height=350;img.src=B+'m/thumbs/'+g.id+'.jpg';   /* the whole path, since the address changes while a game is open; loading before src: a closed tab's pictures wait until it opens */
     shot.append(img);
     if(g.id!=='daily'){var cn=document.createElement('span');cn.className='cv-name';cn.setAttribute('aria-hidden','true');cn.textContent=g.name;shot.append(cn)}
     var t=document.createElement('span');t.className='t';
@@ -428,7 +430,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     if(!window.BackRoomNewest||!BackRoomNewest.ready)return;
     var names={};Object.keys(byId).forEach(function(id){names[byId[id].name.toLowerCase()]=id});
     // a game tile, not a daily puzzle's (the computer version's New has only game cards too)
-    function ok(id){return byId[id]&&id!=='daily'&&!document.querySelector('.grid.pz:not(.new) img[src="thumbs/'+id+'.jpg"]')?id:''}
+    function ok(id){return byId[id]&&id!=='daily'&&!document.querySelector('.grid.pz:not(.new) img[src$="/thumbs/'+id+'.jpg"]')?id:''}
     var a=BackRoomNewest.pick(ok,function(n){return ok(names[n.trim().toLowerCase()])});
     newGrid.textContent='';a.forEach(function(id){newGrid.append(tile(byId[id]))});
     newN.textContent=a.length+(a.length===1?' game':' games');
@@ -496,7 +498,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     var g=byId[store.get('m:last')],c=$('cont');
     if(!g){c.hidden=true;return}
     c.innerHTML='';
-    var img=document.createElement('img');img.src='thumbs/'+g.id+'.jpg';img.alt='';
+    var img=document.createElement('img');img.src=B+'m/thumbs/'+g.id+'.jpg';img.alt='';
     var t=document.createElement('div');var s=document.createElement('small');s.textContent='Keep playing';var n=document.createElement('strong');n.textContent=g.name;t.append(s,n);
     var go=document.createElement('span');go.className='go';go.textContent='▶';
     c.append(img,t,go);c.onclick=function(){openGame(g)};c.hidden=false;
@@ -514,13 +516,34 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   }
   $('tipX').onclick=function(){$('tip').hidden=true;store.set('m:tipHidden','1')};
 
+  // Every game has its own address, ascoding11.com/<word>: its name in lower case with dashes, or the folder's name for
+  // Daily Puzzles and the archived games (the same words as the home page's openGame; 404.html's GO list knows them).
+  // While a game is open the address bar shows it, and the tab its name. Inside the home page's frame (framed) the bar
+  // and the tab are the home page's (bar), so those are the ones changed here, and put back when the game closes.
+  var bar=window,was='',wasTitle='';
+  try{if(framed&&window.parent.location.origin===location.origin)bar=window.parent}catch(e){}
+  function gameAt(path){
+    var id='',p=path.split(/[?#]/)[0];
+    Object.keys(byId).forEach(function(k){if(byId[k].url===p)id=k});
+    if(id)return {name:byId[id].name,word:id==='daily'?id:byId[id].name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')};
+    var old=(window.BackRoomFeedback&&BackRoomFeedback.archived||[]).filter(function(a){return p===B+a[0]+'/'})[0];
+    return old?{name:old[1],word:old[0]}:null;
+  }
+  function showAddress(path){
+    var g=gameAt(path);if(!g)return;
+    try{bar.history.replaceState(bar.history.state,'','/'+g.word+bar.location.search);bar.document.title=g.name+' – ASCoding'}catch(e){}
+  }
+
   // Open a game full screen. Android browsers also hide their own bars and turn sideways games sideways.
   var cur=null;
   function openGame(g){
     if(cur)return;cur=g;if(!g.noLast)store.set('m:last',g.id);
     $('name').textContent=g.name;$('turn').hidden=!g.land;
     $('frame').src=g.url+(g.hash||'');$('play').hidden=false;document.body.classList.add('playing');
+    was=bar.location.href;wasTitle=bar.document.title;
+    if(bar!==window)showAddress(g.url);   // before the new history entry, so Back only has this page to change
     history.pushState({g:g.id},'',location.href);
+    if(bar===window)showAddress(g.url);
     var el=document.documentElement;
     if(!standalone&&el.requestFullscreen&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&matchMedia('(pointer: coarse)').matches){
       el.requestFullscreen({navigationUI:'hide'}).then(function(){
@@ -530,6 +553,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   }
   function closeGame(){
     if(!cur)return;cur=null;
+    try{if(bar!==window)bar.history.replaceState(bar.history.state,'',was);bar.document.title=wasTitle}catch(e){}
     $('play').hidden=true;$('frame').src='about:blank';document.body.classList.remove('playing');
     try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
     if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});
@@ -548,7 +572,13 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   // Party invites (#pt-<code>) don't open a game: they join the party in the Party panel below. Aisle invites (#xj-) open the Aisle window (aisles.js).
   // A typed game address (ascoding11.com/slipstream) opened on a phone arrives here from the home page as #play=<folder>.
   var typedGame=/^#play=([a-z0-9-]{1,40})$/.exec(location.hash);
-  if(typedGame){history.replaceState(null,'',location.pathname);var tg=byId[typedGame[1]];if(tg){if(tabs&&tg.mode)tabs.pick(tg.mode,{quiet:true});openGame({id:tg.id,name:tg.name,land:tg.land,url:tg.url,scope:tg.scope})}}
+  if(typedGame){
+    history.replaceState(null,'',location.pathname);var tg=byId[typedGame[1]];
+    if(tg){if(tabs&&tg.mode)tabs.pick(tg.mode,{quiet:true});openGame({id:tg.id,name:tg.name,land:tg.land,url:tg.url,scope:tg.scope})}
+    else document.addEventListener('DOMContentLoaded',function(){   // an archived game: its name comes from feedback.js, which loads after this
+      var u=B+typedGame[1]+'/',og=gameAt(u);if(og)openGame({id:typedGame[1],name:og.name,url:u,noLast:1});
+    });
+  }
   var inv=/^#([a-z0-9-]{1,20})$/.exec(location.hash),party='';
   if(inv){
     history.replaceState(null,'',location.pathname);
@@ -588,6 +618,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     try{
       var w=$('frame').contentWindow;
       if(!inside(w.location.pathname)){history.back();return}
+      showAddress(w.location.pathname);   // a puzzle opened from the Daily Puzzles page has its own address too
       w.document.addEventListener('click',function(e){
         var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;
         var u=new URL(a.href,w.location.href);if(u.origin!==location.origin)return;
@@ -602,7 +633,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
 })();
 </script>
 <script src="/analytics/tracker.js" data-site="phone-games" defer></script>
-<script src="/e63334287a3deaa3/seasons.js?v=20261217a" defer></script>
+<script src="/e63334287a3deaa3/seasons.js?v=20261224a" defer></script>
 <script src="/e63334287a3deaa3/events.js" defer></script>
 </body>
 </html>
