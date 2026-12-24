@@ -66,6 +66,7 @@
       city/parks/corners
       city/parks/downtown
       city/parks/village
+      city/parks/pieces
       city/parks/pocket
       city/parks/little
       city/parks/highline
