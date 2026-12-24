@@ -217,6 +217,7 @@
       city/landmarks/eastsidelofts
       city/landmarks/eastside-own
       city/landmarks/mideast-corners
+      city/landmarks/mideast-faith
       city/landmarks/walls`,
 
     sound: `

@@ -602,5 +602,9 @@
 {"area": "downtown", "name": "John Street, the old stores", "at": [880, 2, 5622, 100, 10]},
 {"area": "downtown", "name": "Maiden Lane toward Broadway", "at": [845, 2, 5677, 290, 8]},
 {"area": "downtown", "name": "Warren Street", "at": [470, 2, 5160, 275, 8]},
+{"area": "midtown east", "name": "St Agnes, E 43rd", "at": [1124, 1.7, 152, 50, 14]},
+{"area": "midtown east", "name": "Holy Family, E 47th", "at": [1545, 1.7, -158, 310, 14]},
+{"area": "midtown east", "name": "Swedish church, E 48th", "at": [640.7, 1.7, -240, 0, 20]},
+{"area": "midtown east", "name": "St Bartholomew's, Park Av", "at": [884, 1.7, -470, 85, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
