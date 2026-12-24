@@ -20,7 +20,7 @@
 
   // ------------------------------------------------------------------ colours and skins
   var C = { red: ['brick', '#75503f'], deep: ['brick', '#5c433b'], rust: ['brick', '#845944'], brown: ['brick', '#58473d'], tan: ['brickbuff', '#94816a'], buff: ['brickbuff', '#a8987c'], beige: ['brickbuff', '#b0a48f'], pink: ['brickbuff', '#a08478'], white: ['brickbuff', '#c4c1b8'], grey: ['brickbuff', '#8b8a86'], dark: ['brickbuff', '#4b4a49'],
-    gold: ['brickbuff', '#a98c5c'], maroon: ['brick', '#4e322b'], salmon: ['brick', '#94674f'], sand: ['brickbuff', '#9f8a68'], lime: ['stone', '#b9ae9a'], rough: ['stone', '#a39678'], ash: ['stone', '#a8a294'], terra: ['stucco', '#c6c1b3'], stonebrown: ['stone', '#665248'], pale: ['stone', '#cbc6ba'], conc: ['concrete', '#a39c90'], cream: ['stucco', '#c0b69f'] };
+    gold: ['brickbuff', '#a98c5c'], maroon: ['brick', '#4e322b'], salmon: ['brick', '#94674f'], sand: ['brickbuff', '#9f8a68'], lime: ['stone', '#b9ae9a'], rough: ['stone', '#a39678'], ash: ['stone', '#a8a294'], terra: ['stucco', '#c6c1b3'], stonebrown: ['stone', '#665248'], pale: ['stone', '#cbc6ba'], conc: ['concrete', '#a39c90'], cream: ['stucco', '#c0b69f'], lilac: ['stucco', '#98908f'], mulb: ['brick', '#634548'] };
   // (what each window of a rhythm is: how wide its bay, its opening, how high it sits, panes; two last: panes across and up)
   var W = { W: [3.9, 2.75, 1.55, 0.82, 3, 0.07], D: [3.1, 1.95, 1.65, 0.8, 2, 0.12], S: [2.35, 1.1, 1.7, 0.78, 1, 0.1], T: [3.7, 2.55, 1.7, 0.75, 3, 0.09], N: [3.5, 2.75, 2.35, 0.3, 2, 0.07], B: [1.7, 0.62, 1.05, 1.35, 1, 0.1], P: [3, 0, 0, 0, 1, 0] }, have = {};
   function tone(c) { return C[c] || ['brickbuff', c]; }

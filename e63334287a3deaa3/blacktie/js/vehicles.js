@@ -462,7 +462,7 @@
     for (var i = 0; i < V.list.length; i++) {
       var v = V.list[i]; if (v.gone && !v.g.visible) continue;
       var cd = cam.position.distanceTo(v.pos);
-      setLod(v, v.driver === p || (cd < farD && (!low || cd < 9 || v === _one)) ? 0 : cd < hideD ? 1 : 2);
+      setLod(v, v.driver === p || (cd < farD && (!low || cd < 9 || v === _one)) ? 0 : cd < hideD ? 1 : 2); if (v.lod === 1) RP.Cars.size(v.g.userData.far, cd);
       if (v.gone) { /* lies where it fell */ }
       else if (v.fly) stepFly(v, dt);
       else if (v.traffic && RP.Traffic) RP.Traffic.step(v, dt);
@@ -482,7 +482,8 @@
       if (!v.fly && !v.gone) syncBox(v);
     }
     // prompt
-    if (p && p.alive && p.state === 'move' && !RP.HUD.interact) { var nv = V.near(p); V._near = nv; if (nv) RP.HUD.interact = RP.t(nv.ty.water || nv.traffic ? 'Take the {v}' : 'Drive the {v}', { v: RP.t(nv.ty.name) }); } else V._near = null;
+    if (p && p.alive && (p.state === 'move' || p.state === 'swim') && !RP.HUD.interact) { var nv = V.near(p); if (nv && p.state === 'swim' && !nv.ty.water) nv = null; V._near = nv;   // (swimming, a launch alongside)
+      if (nv) RP.HUD.interact = RP.t(nv.ty.water || nv.traffic ? 'Take the {v}' : 'Drive the {v}', { v: RP.t(nv.ty.name) }); } else V._near = null;
     // a driver who was killed or thrown out leaves the car
     V.list.forEach(function (v) { if (v.driver && (v.driver.state !== 'drive' || !v.driver.alive)) { v.driver.vehicle = null; v.driver = null; v.box.see = false; } });
   };

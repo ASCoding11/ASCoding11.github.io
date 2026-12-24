@@ -53,14 +53,19 @@ await ev(async draw => { await __RP__.start('new'); __RP__.sim(30); if (RP.Run.c
 // the whole High Line: a body is pushed along the middle of the walk, 120 m at a time (PART=0/2: the first half); it must never fall behind or leave the deck
 if (only.includes('line')) {
   const [part, of] = process.env.PART ? process.env.PART.split('/').map(Number) : share[1] ? [share[0] - 1, share[1]] : [0, 1], n = await ev(() => RP.Parks.lineWalk().length), bad = [];
-  for (let a = Math.floor(n * part / of); a < Math.floor(n * (part + 1) / of) - 1; a += 60) bad.push(...await ev(async a => {
-    const Q = RP.Parks.lineWalk(), m = Q[Math.min(Q.length - 1, a + 30)], out = []; await RP.Game.go({ x: m[0], y: 9, z: m[1], yaw: 0 }); for (let i = 0; i < 120 && (RP.Parks.busy || i < 12); i++) { __RP__.sim(2); await new Promise(f => setTimeout(f, 15)); }
-    const p = { x: Q[a][0], y: Q[a][2], z: Q[a][1] };
-    for (let i = a + 1; i <= Math.min(Q.length - 1, a + 60); i++) {
-      for (let k = 0; k < 12; k++) { const dx = Q[i][0] - p.x, dz = Q[i][1] - p.z, l = Math.hypot(dx, dz); if (l < 0.05) break; const s = Math.min(0.25, l); RP.W.move(p, dx / l * s, dz / l * s, 0.32, 1.8, 0.45); }
-      const g = RP.W.ground(p.x, p.z, p.y, 0.6), off = Math.hypot(Q[i][0] - p.x, Q[i][1] - p.z); p.y = g.y; if (off > 0.6 || Math.abs(g.y - Q[i][2]) > 0.3) { p.y = Q[i][2]; out.push([i, Q[i][0].toFixed(1), Q[i][1].toFixed(1), 'off ' + off.toFixed(1), 'y ' + g.y.toFixed(2)].join(' ')); p.x = Q[i][0]; p.z = Q[i][1]; }
-    } return out;
-  }, a));
+  // walked both ways; and at every point how wide the way is (a body 20 cm thick goes out to both sides until something stops it)
+  let thin = [99];
+  for (let a = Math.floor(n * part / of); a < Math.floor(n * (part + 1) / of) - 1; a += 60) { const r = await ev(async a => {
+    const Q = RP.Parks.lineWalk(), e = Math.min(Q.length - 1, a + 60), m = Q[Math.min(Q.length - 1, a + 30)], out = []; let thin = [99]; await RP.Game.go({ x: m[0], y: 9, z: m[1], yaw: 0 }); for (let i = 0; i < 120 && (RP.Parks.busy || i < 12); i++) { __RP__.sim(2); await new Promise(f => setTimeout(f, 15)); }
+    for (const way of [1, -1]) { const s0 = way > 0 ? a : e, p = { x: Q[s0][0], y: Q[s0][2], z: Q[s0][1] };
+      for (let i = s0 + way; way > 0 ? i <= e : i >= a; i += way) {
+        for (let k = 0; k < 12; k++) { const dx = Q[i][0] - p.x, dz = Q[i][1] - p.z, l = Math.hypot(dx, dz); if (l < 0.05) break; const s = Math.min(0.25, l); RP.W.move(p, dx / l * s, dz / l * s, 0.32, 1.8, 0.45); }
+        const g = RP.W.ground(p.x, p.z, p.y, 0.6), off = Math.hypot(Q[i][0] - p.x, Q[i][1] - p.z); p.y = g.y; if (off > 0.6 || Math.abs(g.y - Q[i][2]) > 0.3) { p.y = Q[i][2]; out.push([way > 0 ? 'out ' : 'back', i, Q[i][0].toFixed(1), Q[i][1].toFixed(1), 'off ' + off.toFixed(1), 'y ' + g.y.toFixed(2)].join(' ')); p.x = Q[i][0]; p.z = Q[i][1]; }
+      } }
+    for (let i = a + 1; i < e; i++) { const dx = Q[i + 1][0] - Q[i - 1][0], dz = Q[i + 1][1] - Q[i - 1][1], l = Math.hypot(dx, dz) || 1; let w = 0.2; for (const s of [1, -1]) { const p = { x: Q[i][0], y: Q[i][2], z: Q[i][1] }; for (let k = 0; k < 50; k++) { const x = p.x, z = p.z; RP.W.move(p, -dz / l * s * 0.1, dx / l * s * 0.1, 0.1, 1.8, 0.2); if ((p.x - x) * -dz / l * s + (p.z - z) * dx / l * s < 0.05) break; w += 0.1; } } if (w < thin[0]) thin = [+w.toFixed(1), Q[i][0].toFixed(1), Q[i][1].toFixed(1)]; }
+    return { out, thin };
+  }, a); bad.push(...r.out); if (r.thin[0] < thin[0]) thin = r.thin; }
+  log('  narrowest ' + thin[0] + ' m at ' + thin.slice(1).join(', '));
   bad.slice(0, 20).forEach(b => log('  blocked', b)); ok('line ' + bad.length + ' of ' + n, !bad.length);
 }
 // places to sit (ONLY=seats): how many RP.Parks.seats has in each square, all of them with a floor under them

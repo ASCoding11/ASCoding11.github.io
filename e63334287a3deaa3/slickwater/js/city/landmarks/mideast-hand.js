@@ -1,6 +1,6 @@
 /*
  * Midtown East, list `mideast`: single buildings people know between Fifth Avenue and the river, 50th to 59th Street, that the generator (tools/landmarks/mideastplain.py) made too plain:
- * 1 Sutton Place South, 450 East 52nd Street, the studios at 322 East 57th Street and the way into the park with the falls on East 51st. Outlines and heights: the City's and the
+ * 1 Sutton Place South, 450 East 52nd Street, the studios at 322 East 57th Street, India's mission on East 43rd and the way into the park with the falls on East 51st. Outlines and heights: the City's and the
  * laser scan's (tiers, as in mideast-talldata.js); what was read where stands with each, and in credits/mideast.md, round sixteen.
  */
 (function () {
@@ -61,6 +61,37 @@
       [-2.1, 2.1].forEach(function (u) { k.box(u, 0.25, 0.1, 0.4, 2.7, 2.8, 'haIron', P0); k.lathe(u, 0.42, [[0.05, 2.1], [0.16, 2.25], [0.18, 2.65], [0.04, 2.85], [0, 2.9]], 6, 'haLamp', { flat: true }); });
       // small balls of stone along the edge of the roof line, like the corbels of its models
       for (var x = -5.2; x < 5.4; x += 0.95) k.box(x, 0.18, 0.34, 0.36, 52.5, 53.2, 'caTrim', P0); k.at(); E.front(k, 'e', 1856.3, -540.6); for (x = -13; x < 13.2; x += 0.95) k.box(x, 0.18, 0.34, 0.36, 52.5, 53.2, 'caTrim', P0); k.at();
+    }
+  });
+
+  // ------------------------------------------------------------------ India's mission to the United Nations, 235 East 43rd Street (1993): a wall of dark red granite with one great opening,
+  // a slim red tower behind it and a crown of open beams. The heights are the scan's, the openings were read off photographs on Commons. The porch is painted in the flag's three
+  // colours here, in plain waves of our own: the real painting in it is an artist's work and isn't copied, nor is the State emblem in the disc
+  D.inMission = [[0, 14.9, [1368.2, 81.7, 1368.2, 98.2, 1370.4, 98.2, 1370.4, 117.8, 1375.8, 117.8, 1375.8, 81.7]], [18, 28.5, [1369.5, 117.8, 1369.5, 136.9, 1381.8, 136.9, 1381.8, 117.8]], [28.5, 78.4, [1369.5, 120.3, 1369.5, 136.9, 1381.8, 136.9, 1381.8, 120.3]]];
+  S('hiGran', { kind: 0, tex: 'stone', wall: '#55342e', jw: 1.5, jh: 1.1, rough: 0.5 }); S('hiPan', { kind: 1, bay: 2.9, fh: 2.95, w: 1.05, h: 1.1, sill: 0.95, dep: 0.1, px: 1, py: 1, tex: 'stucco', wall: '#75493f', mu: '#9fb0b6', jw: 1.45, jh: 1.47, bl: 0.3, e: 0.9, rough: 0.55 }); S('hiSide', { kind: 0, tex: 'stucco', wall: '#75493f', jw: 1.45, jh: 1.47, rough: 0.6 });
+  S('hiDot', { kind: 0, tex: 'stone', wall: '#b9958a', jw: 9, jh: 9, rough: 0.6 }); S('hiBeam', { kind: 0, tex: 'stucco', wall: '#b3aea6', rough: 0.7 }); S('hiRed', { kind: 0, tex: 'stucco', wall: '#a2452c', rough: 0.85 }); S('hiWhite', { wall: '#cbc9c2' }, 'hiRed'); S('hiGreen', { wall: '#2f7350' }, 'hiRed'); S('hiGold', { kind: 0, tex: 'stucco', wall: '#a07a33', rough: 0.35, metal: 0.6 }); S('hiSky', { kind: 4, tex: 'stucco', wall: '#e4ecf2', sp: '#b8c4cc', glow: 0.9, grit: 0 });
+  L.add('inMission', {
+    x: 1375.6, z: 122, near: 150, local: true, cut: [[1373.7, 121.1, 2]],
+    shell: function (k) {
+      var T = D.inMission, F = [1369.5, 117.8, 1369.5, 142.4, 1381.8, 142.4, 1381.8, 117.8], Z = 142.4, front = function (x, z) { return z > Z - 0.1; };
+      k.prism(F, 0, 18, 'hiGran', { sides: walls(F, function (x, z) { return !front(x, z); }) }); k.cap(F, 18, 'gravel'); k.prism(T[0][2], 0, 14.9, 'hiSide', {}); k.cap(T[0][2], 14.9, 'gravel');
+      k.prism(T[1][2], 18, 28.5, 'hiPan', { fl: 3, sides: walls(T[1][2], function (x, z) { return z > 136 || z < 119; }) }); k.prism(T[1][2], 18, 28.5, 'hiSide', { sides: walls(T[1][2], function (x, z) { return z < 136 && z > 119; }) }); k.cap(T[1][2], 28.5, 'gravel');
+      k.prism(T[2][2], 28.5, 78.4, 'hiPan', { fl: 17, sides: walls(T[2][2], function (x, z) { return z > 136 || z < 121; }) }); k.prism(T[2][2], 28.5, 78.4, 'hiSide', { sides: walls(T[2][2], function (x, z) { return z < 136 && z > 121; }) }); k.cap(T[2][2], 78.4, 'gravel');
+      // the crown: posts at the corners, a rim and a lid of beams
+      [[1370, 120.8], [1381.3, 120.8], [1370, 136.4], [1381.3, 136.4]].forEach(function (p) { k.box(p[0], p[1], 1, 1, 78.4, 82, 'hiSide', P0); }); [120.8, 136.4].forEach(function (z) { k.box(1375.65, z, 12.3, 1, 81.2, 82.2, 'hiSide', { plain: true, under: true }); }); [1370, 1381.3].forEach(function (x) { k.box(x, 128.6, 1, 14.6, 81.2, 82.2, 'hiSide', { plain: true, under: true }); }); for (var i = 1; i < 8; i++) k.box(1375.65, 120.8 + i * 1.95, 10.3, 0.35, 81.3, 81.9, 'hiBeam', { plain: true, under: true }); k.box(1375.65, 128.6, 0.4, 14.6, 81.3, 82, 'hiBeam', { plain: true, under: true }); k.box(1377.5, 127, 4, 5, 78.4, 80.6, 'hiBeam', P0);
+      E.front(k, 's', 1375.65, Z); k.face(-6.15, 0, 6.15, 0, 0, [0, 0, 12.3, 0, 12.3, 18, 0, 18], [[0.75, 0.05, 2.75, 0.05, 2.75, 3, 0.75, 3], [4.5, 0.05, 6.8, 0.05, 6.8, 5.1, 4.5, 5.1], [9.8, 0.05, 11, 0.05, 11, 2.9, 9.8, 2.9], [1.9, 9.2, 9.4, 9.2, 9.4, 16.3, 1.9, 16.3]], 'hiGran', { deep: 0.45 });
+      // the porch: 5 metres deep, painted
+      var a = -4.25, b = 3.25, y0 = 9.2, y1 = 16.3, d = -5.2, n = 12; k.quad([a, y0, -0.4], [b, y0, -0.4], [b, y0, d], [a, y0, d], 'hiGran', P0); k.quad([a, y1, d], [b, y1, d], [b, y1, -0.4], [a, y1, -0.4], 'hiBeam', P0);
+      function wall(P, Q, ph) { for (var i = 0; i < n; i++) { var s = [i / n, (i + 1) / n], X = s.map(function (t) { return [P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t]; }), g = s.map(function (t) { return 11.5 + 0.8 * Math.sin(ph + t * 5); }), h = s.map(function (t) { return 13.9 + 0.7 * Math.sin(ph + 2 + t * 4); }), e = [[[y0, y0], g, 'hiGreen'], [g, h, 'hiWhite'], [h, [y1, y1], 'hiRed']]; e.forEach(function (r) { k.quad([X[0][0], r[0][0], X[0][1]], [X[1][0], r[0][1], X[1][1]], [X[1][0], r[1][1], X[1][1]], [X[0][0], r[1][0], X[0][1]], r[2], P0); }); } }
+      wall([a, -0.4], [a, d], 0); wall([a, d], [b, d], 5); wall([b, d], [b, -0.4], 10); k.at();
+      E.solid(k, [[0, 18, F], T[0], T[1], T[2]]);
+    },
+    detail: function (k) {
+      E.front(k, 's', 1375.65, 142.4); function dot(u, y, r) { k.poly(Array.apply(null, Array(r > 0.5 ? 24 : 10)).map(function (_, i, A) { var a = i * 2 * PI / A.length; return [u + Math.cos(a) * r, y + Math.sin(a) * r, 0.02]; }), 'hiDot', { n: [0, 0, 1] }); } var i;
+      for (i = 0; i < 17; i++) { dot(-4.72 + i * 0.527, 8.75, 0.13); dot(-4.72 + i * 0.527, 16.75, 0.13); } for (i = 1; i < 16; i++) { dot(-4.72, 8.75 + i * 0.5, 0.13); dot(3.71, 8.75 + i * 0.5, 0.13); } for (i = 0; i < 10; i++) { dot(-1.98, 0.5 + i * 0.55, 0.14); dot(0.98, 0.5 + i * 0.55, 0.14); } for (i = 1; i < 5; i++) dot(-1.98 + i * 0.592, 5.45, 0.14); dot(-0.5, 7.1, 0.75);
+      // bronze doors in squares, a car's door, a small one with a grille
+      k.box(-0.5, -0.4, 2.3, 0.1, 0.05, 5.1, 'hiGold', P0); for (i = 0; i < 6; i++) for (var j = 0; j < 14; j++) k.box(-1.44 + i * 0.36 + (i > 2 ? 0.08 : 0), -0.32, 0.27, 0.08, 0.2 + j * 0.345, 0.47 + j * 0.345, 'hiGold', P0); k.box(-4.4, -0.4, 2, 0.1, 0.05, 3, 'hiGran', P0); k.box(4.25, -0.4, 1.2, 0.1, 0.05, 2.9, 'haIron', P0);
+      [-2.5, 0.9].forEach(function (u) { k.box(u, -2.8, 2.6, 1.7, 16.2, 16.28, 'hiSky', { plain: true, under: true }); for (var q = -4; q < 5; q++) k.box(u + q * 0.29, -2.8, 0.06, 1.7, 16.05, 16.2, 'hiRed', { plain: true, under: true }); }); [-3.4, 2.2].forEach(function (u) { k.shrub(u, -0.9, 9.2, 0.45, 0.8, 'hedge'); }); k.at();
     }
   });
 

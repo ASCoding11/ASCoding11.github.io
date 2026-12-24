@@ -433,6 +433,7 @@
   function tailRow() {
     var e = H.el.tail, m = RP.G.mission, s = m && m.tl, on = !!(s && s.line && m.step > 0 && s.bye == null && !RP.Cam.scoped); if (on !== H._tail) { H._tail = on; H._rects = null; } cls(e, 'on', on); if (!on) return;
     css(e.children[1].firstChild, 'transform', 'scaleX(' + s.meter.toFixed(3) + ')'); txt(e.children[2], again(s.line));
+    var w = s.w || 0, box = e.children[3].children, full = w ? RP.TailBeats.full() : 3; cls(e, 'marks', w > 0); for (var i = 0; i < 4; i++) { cls(box[i], 'x', i < w); cls(box[i], 'no', i >= full); }   // (mistakes: a cross for each, an empty box for each still to spare)
     cls(e, 'hot', s.meter > 0.66); cls(e, 'good', s.good); cls(e, 'up', !!s.rise); cls(e, 'half', s.eye === 1); cls(e, 'open', s.eye === 2);
   }
   // Where the objective is: a gold diamond over it with the distance; off screen it waits at the edge with a pointer the
