@@ -65,7 +65,9 @@ wider than their tiles, since they're zoomed in, so if that grid's layout change
 JPEG or PNG is only for browsers without WebP. When a preview is retaken, make its two copies again (for example
 with Python's Pillow: `im = Image.open(f).convert('RGB')`, then
 `im.resize((1280, 800), Image.LANCZOS).save('preview-1280.webp', quality=85, method=6)` and
-`im.save('preview-1920.webp', quality=85, method=6)`). Only the first preview (Hype Cycle Exchange) comes with the
+`im.save('preview-1920.webp', quality=85, method=6)`). The Engineering
+tiles give a phone the 1280 copy outright (their first `<source media>`; at least two dots per pixel there), because
+their `sizes` alone made it fetch the full-size one. Only the first preview (Hype Cycle Exchange) comes with the
 page: the other three (their addresses in `data-src` and `data-srcset`) and the Engineering pictures load once the
 page has finished loading and the browser has a quiet moment, or at once when a row or the tab bar is pointed at, so
 on a slow connection the first screen gets the connection to itself. *Experiments* lists our other sites (Movi,
