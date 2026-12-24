@@ -268,3 +268,8 @@ Seven shaders were built in the middle of a fight. Two were the skid marks (made
 
 ## One floor up was out of the world (`tests/roofdoor-check.js`, December 2026)
 In the precinct (Evidence, `inside`) you begin on the stair to the roof door. That second flight was missing from the room's list (`flights` in `js/rooms/precinct.js`), so nobody but the player knew a way up: the guards crowded on the spot right under you, searched there and went back to doing nothing with you in plain view above them. Now they know the way and fire up the stairs from its foot. The careful bot won 6 of 11 goes before (22 to 50 s) and 4 of 4 after, in 8 to 10 s and without a scratch: it looks down on them. That is likely too easy now.
+
+## The Quiet Room's front door: no fight that hangs (`tests/mission-fights.js`)
+- `uplift` and `upfront` had ended with guards left. They are one fight: the test doesn't set this mission's plan, so asking for `uplift` (a ride in an elevator, no fight) starts at the front door too.
+- 18 goes on Low with up to 120 or 180 s: 14 won, 1 lost, 3 without an end. Two of those were traced or read at the end: the test's player had fired all its rounds and has no second gun, or kept backing off at half health until it stood 60 m away. The guards were changing cover, flanking and firing all the while. Nothing changed in the game.
+- The test kept hold of the lead it began with; this mission swaps to the other one. It asks again now.
