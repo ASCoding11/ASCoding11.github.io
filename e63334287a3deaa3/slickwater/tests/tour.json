@@ -848,5 +848,10 @@
 {"area": "fdr", "name": "Exit 9 over the drive, from below", "at": [1816, 1.7, 470, 340, 12]},
 {"area": "fdr", "name": "The drive at Kips Bay from the E 25th footbridge", "at": [1936, 7.4, 1576, 3, 1]},
 {"area": "fdr", "name": "The Stuyvesant curve from the E 25th footbridge", "at": [1936, 7.4, 1576, 192, -3]},
+{"area": "lowereast", "name": "Bayard Street under its paper lanterns", "at": [1395, 1.8, 4631, 278, 12]},
+{"area": "lowereast", "name": "Eldridge Street, the arched row at 42 to 48", "at": [1700, 2.5, 4400, 75, 22]},
+{"area": "lowereast", "name": "218 Grand Street, grey-blue and red", "at": [1332.4, 2.2, 4221, 20, 26]},
+{"area": "lowereast", "name": "The stepped glass hotel on Mulberry Street", "at": [1255, 2.2, 4733, 49, 26]},
+{"area": "lowereast", "name": "The old dispensary at 75 Essex Street", "at": [1948, 2.2, 4042, 315, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
