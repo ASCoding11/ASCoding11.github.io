@@ -1029,5 +1029,15 @@
 {"area": "parks", "name": "The playground in the Battery", "at": [895, 1.75, 6650, 60, 2]},
 {"area": "parks", "name": "Bryant Park's corner at 42nd Street and Sixth Avenue", "at": [281, 1.75, 251, 125, 6]},
 {"area": "parks", "name": "The flagstaff on Union Square", "at": [845, 3.5, 2339, -45, 6]},
+{"area": "chelsea", "name": "675 Sixth Avenue, the block of arches", "at": [278, 2, 1912, 300, 18]},
+{"area": "chelsea", "name": "650 Sixth Avenue, the shoe store", "at": [268, 2, 1990, 140, 16]},
+{"area": "chelsea", "name": "695 Sixth Avenue's iron front", "at": [276, 2, 1836, 320, 16]},
+{"area": "chelsea", "name": "The library on West 20th", "at": [363, 2, 1984, 180, 14]},
+{"area": "chelsea", "name": "Six small houses, Broadway at Union Square", "at": [752, 2, 2184, 75, 12]},
+{"area": "chelsea", "name": "929 to 933 Broadway", "at": [666, 2, 1872, 285, 10]},
+{"area": "chelsea", "name": "16 and 18 East 16th", "at": [680, 2, 2278, 185, 18]},
+{"area": "chelsea", "name": "5 and 7 on East 16th and 15th", "at": [650, 2, 2292, 0, 10]},
+{"area": "chelsea", "name": "The raspberry house, East 21st", "at": [733, 2, 1921, 0, 18]},
+{"area": "chelsea", "name": "129 Fifth, the black and white arches", "at": [576, 2, 2000, 115, 22]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

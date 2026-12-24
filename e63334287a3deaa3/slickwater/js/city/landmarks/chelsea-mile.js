@@ -35,14 +35,14 @@
   S('poGlassy', { kind: 1, bay: 1.6, fh: 4.6, w: 1.5, h: 4, sill: 0.3, n: 1, dep: 0.1, tex: 'stucco', wall: '#6d7577', mu: '#7d8588', bl: 0.2, e: 0.2 });
 
   // ------------------------------------------------------------------ the long iron front on Sixth Avenue at 23rd (1889)
-  S('eh', { kind: 1, bay: 3.2, fh: 5.0, w: 2.5, h: 3.8, sill: 0.6, n: 1, dep: 0.4, px: 1, py: 2, tex: 'stucco', wall: '#bdb49f', mu: '#4b4c48', bl: 0.2, e: 0.9, rough: 0.6, grit: 0.55 }); S('ehA', { kind: 5, fh: 5.2, h: 4.4 }, 'eh'); S('ehP', { kind: 0 }, 'eh'); S('ehShop', { bay: 6.4, w: 5.6, fh: 5.6, h: 4.7, sill: 0.4, n: 2, py: 1, bl: 0, lit: 6 }, 'eh');
+  S('eh', { kind: 1, bay: 3.2, fh: 5.0, w: 2.5, h: 3.8, sill: 0.6, n: 1, dep: 0.4, px: 1, py: 2, tex: 'stucco', wall: '#c2c1ba', mu: '#4b4c48', bl: 0.2, e: 0.9, rough: 0.6, grit: 0.55 }); S('ehA', { kind: 5, fh: 5.2, h: 4.4 }, 'eh'); S('ehP', { kind: 0 }, 'eh'); S('ehB', { kind: 5, bay: 1.6, w: 1.05, h: 3.2, sill: 0.9 }, 'eh'); S('ehK', { kind: 0, wall: '#6f5f4e' }, 'eh'); S('ehShop', { wall: '#262524', bay: 6.4, w: 5.6, fh: 5.6, h: 4.7, sill: 0.4, n: 2, py: 1, bl: 0, lit: 6 }, 'eh');
   L.add('ehrich', {
     x: 228, z: 1802, local: true, near: 200, cut: [[228, 1800, 3]],
     shell: function (k) {
-      var B = [212.4, 1768.6, 239.2, 1768.6, 239.2, 1776.7, 257.7, 1776.7, 257.7, 1828.8, 194.7, 1828.8, 194.7, 1803.4, 229.7, 1803.4, 229.7, 1790.5, 212.4, 1790.5]; k.prism(B, 0, 5.7, 'ehShop', { fl: 1 }); k.prism(B, 5.7, 20.7, 'eh', { fl: 3 }); k.prism(B, 20.7, 26, 'ehA', { fl: 1 }); [5.4, 10.4, 15.4, 20.4].forEach(function (y) { D.band(k, B, y, 'ehP', 0.3); }); D.crown(k, B, 25.2, 'ehP', 1.1); k.cap(B, 26.8, 'gravel'); k.box(240.8, 1824, 5.4, 9, 26.8, 29.6, 'ehP', { top: 'gravel' }); D.tank(k, 236, 1819, 26.8, 2.1);
+      var B = [212.4, 1768.6, 239.2, 1768.6, 239.2, 1776.7, 257.7, 1776.7, 257.7, 1828.8, 194.7, 1828.8, 194.7, 1803.4, 229.7, 1803.4, 229.7, 1790.5, 212.4, 1790.5]; k.prism(B, 0, 5.7, 'ehShop', { fl: 1 }); k.prism(B, 5.7, 15.7, 'eh', { fl: 2 }); k.prism(B, 15.7, 20.9, 'ehA', { fl: 1 }); k.prism(B, 20.9, 26, 'ehB', { fl: 1 }); [5.4, 10.4, 15.4, 20.4].forEach(function (y, i) { D.band(k, B, y, i ? 'ehP' : 'ehK', 0.3); }); D.crown(k, B, 25.2, 'ehP', 1.1); k.cap(B, 26.8, 'gravel'); k.box(240.8, 1824, 5.4, 9, 26.8, 29.6, 'ehP', { top: 'gravel' }); D.tank(k, 236, 1819, 26.8, 2.1);
       k.at(257.7, 1802.7, PI / 2); [-13.2, 13.2].forEach(function (x) { k.box(x, -0.4, 7, 1.6, 26.8, 29.4, 'ehP', { plain: true }); k.pediment(x, 29.4, 0.4, 7.4, 1.9, 0.9, 'ehP'); }); k.at(); k.solid(243.7, 1802.7, 14, 26, 0, 26); k.solid(212, 1816, 17.6, 12.8, 0, 26); k.prism([212.4, 1790.5, 229.7, 1790.5, 229.7, 1803.4, 212.4, 1803.4], 0, 16.7, 'vRear', { sides: [3], top: 'gravel' }); k.solid(221, 1797, 8.7, 6.5, 0, 16.7); k.solid(226, 1779.5, 13.5, 11, 0, 26);
     },
-    detail: function (k) { var B = [257.7, 1776.7, 257.7, 1828.8, 194.7, 1828.8]; for (var f = 0; f < 4; f++) half(k, B, [0, 1], 3.2, 6.05 + f * 5, 10.3 + f * 5, 0.26, 'ehP', { e: 0.9 }); D.along(k, B, 6.4, function (u, i) { k.box(0, 0.35, 5.4, 0.6, 4.6, 5.5, ['awnG', 'awnR', 'awnK', 'awnN'][i % 4], { under: true, plain: true }); }, { e: 0.9, only: [0] }); }
+    detail: function (k) { var B = [257.7, 1776.7, 257.7, 1828.8, 194.7, 1828.8]; for (var f = 0; f < 3; f++) half(k, B, [0, 1], 3.2, 6.05 + f * 5, 10.3 + f * 5, 0.26, 'ehP', { e: 0.9 });  }
   });
 
   // ------------------------------------------------------------------ the Church of the Holy Communion (1846), later a night club, now shops
