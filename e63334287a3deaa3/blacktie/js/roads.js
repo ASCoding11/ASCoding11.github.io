@@ -541,7 +541,7 @@
       B.geo('metal', B.geos.beam, a[0], a[2] + clear - 0.1, a[1], dir, 0.06, 0.05, Math.hypot(Ln, b[2] - a[2]), C('#4a4c4d'), { pitch: -Math.atan2(b[2] - a[2], Ln), cls: 'detail' });
       for (var q = 0; q < nl; q++) {
         var t = (q + 0.5) / nl, lx = a[0] + (b[0] - a[0]) * t, lz = a[1] + (b[1] - a[1]) * t, ly = a[2] + (b[2] - a[2]) * t + clear;
-        B.box('metal', lx, ly - 0.24, lz, 0.4, 0.15, 1.5, dir, { col: C('#3b3d3e'), cls: 'detail', ao: 0 }); B.box('lamp', lx, ly - 0.3, lz, 0.32, 0.07, 1.4, dir, { cls: 'flat', ao: 0, bottom: true }); K.LAMPS.push(V3(lx, ly - 0.5, lz));
+        B.box('metal', lx, ly - 0.24, lz, 0.4, 0.15, 1.5, dir, { col: C('#3b3d3e'), cls: 'detail', ao: 0 }); B.box('lamp', lx, ly - 0.3, lz, 0.32, 0.07, 1.4, dir, { cls: 'flat', ao: 0, bottom: true }); K.light(lx, ly - 0.5, lz, 'tunnel');
       }
       // the lid: the hill as it was before the trench, as a strip of terrain (with a cut face over each mouth), and boxes
       // to stand on and stop bullets

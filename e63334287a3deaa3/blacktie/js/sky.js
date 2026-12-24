@@ -84,10 +84,10 @@
     var SC = T.ShaderChunk;
     SC.fog_pars_vertex = '#ifdef USE_FOG\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n#endif\n#define fogDepth vFogDepth\n';
     SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
-    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n' + RP.Searchlight.GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
+    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n' + RP.Searchlight.GLSL + '\n' + RP.Lamps.GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
     SC.lights_fragment_maps += [
       '', '#ifdef USE_FOG', '\tfloat roomK = roomLight( cameraPosition + vFogDir );',
-      '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif', RP.Searchlight.LIT].join('\n');
+      '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif', RP.Lamps.lit(R.q.post), RP.Searchlight.LIT].join('\n');
     SC.fog_fragment = [
       '#ifdef USE_FOG',
       '\tvec3 fCol = hazeAt( normalize( vFogDir ) );',
@@ -98,8 +98,8 @@
       '\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fCol, hazeOver( vFogDir ) );',
       '#endif'
     ].join('\n');
-    for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) { T.ShaderLib[k].uniforms.uHazeRing = S.fogU; T.ShaderLib[k].uniforms.uRooms = S.roomU; T.ShaderLib[k].uniforms.uBeam = RP.Searchlight.U; }
-    T.UniformsLib.fog.uHazeRing = S.fogU; T.UniformsLib.fog.uRooms = S.roomU; T.UniformsLib.fog.uBeam = RP.Searchlight.U;
+    for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) { T.ShaderLib[k].uniforms.uHazeRing = S.fogU; T.ShaderLib[k].uniforms.uRooms = S.roomU; T.ShaderLib[k].uniforms.uBeam = RP.Searchlight.U; T.ShaderLib[k].uniforms.uLamps = RP.Lamps.U; T.ShaderLib[k].uniforms.tLamps = { value: RP.Lamps.tex() }; }
+    T.UniformsLib.fog.uHazeRing = S.fogU; T.UniformsLib.fog.uRooms = S.roomU; T.UniformsLib.fog.uBeam = RP.Searchlight.U; T.UniformsLib.fog.uLamps = RP.Lamps.U; T.UniformsLib.fog.tLamps = { value: RP.Lamps.tex() };
     // a material lit by the reflection map takes all its shade light from there: the hemisphere light is for the rest
     var lf = SC.lights_fragment_begin, key = '#if ( NUM_HEMI_LIGHTS > 0 )';
     if (lf.indexOf(key) >= 0) SC.lights_fragment_begin = lf.replace(key, '#if ( NUM_HEMI_LIGHTS > 0 ) && ! ( defined( STANDARD ) && defined( USE_ENVMAP ) )');
@@ -140,16 +140,17 @@
     return 1;
   }
   S.rooms = function (cam, dt) {
-    var U = S.roomU.value, L = (RP.map && RP.map.rooms) || [], near = [], doors = [], i;
+    var U = S.roomU.value, L = (RP.map && RP.map.rooms) || [], near = [], doors = [], i; S.lit = RP.Lamps.U.value[3] > 0;
     for (i = 0; i < L.length; i++) { var r = L[i], d = Math.hypot(r.x - cam.x, r.z - cam.z) - Math.max(r.hx, r.hz); if (d < (r.lamp ? 130 : 70)) near.push([d, r]); }
     U[56] = near.length ? 1 : 0; U[58] = 0;
     if (near.length) {
-      near.sort(function (a, b) { return a[0] - b[0]; }); near.length = Math.min(4, near.length); U[57] = near[0][1].dark;
+      near.sort(function (a, b) { return a[0] - b[0]; }); near.length = Math.min(4, near.length); U[57] = near[0][1].dark * (S.lit && !near[0][1].lamp ? 0.35 : 1);   // (by lamplight the evening outside counts for little)
+     
       for (i = 0; i < 4; i++) { var q = near[i] && near[i][1], o = i * 8; U[60 + i] = q ? q.lamp : 0; if (!q) { U[o + 4] = U[o + 5] = -1; continue; } if (q.lamp) U[58] = 1; U[o] = q.x; U[o + 1] = q.z; U[o + 2] = q.c; U[o + 3] = q.s; U[o + 4] = q.hx; U[o + 5] = q.hz + (q.lamp ? 0.35 : 0); U[o + 6] = q.y0; U[o + 7] = q.y1; q.doors.forEach(function (D) { if (doors.indexOf(D) < 0) doors.push(D); }); }
       doors.sort(function (a, b) { return Math.hypot(a[0] - cam.x, a[2] - cam.z) - Math.hypot(b[0] - cam.x, b[2] - cam.z); });
       for (i = 0; i < 6; i++) { var D = doors[i]; o = 32 + i * 4; if (D) { U[o] = D[0]; U[o + 1] = D[1]; U[o + 2] = D[2]; U[o + 3] = D[3]; } else { U[o + 1] = -1e4; U[o + 3] = 1; } }
     }
-    var to = 1 - roomLight(cam); S.inside += (to - S.inside) * (dt > 0.2 ? 1 : 1 - Math.exp(-dt * 2.2));   // the eye takes a moment to get used to it
+    var to = (1 - roomLight(cam)) * (S.lit && U[58] < 0.5 ? 0.45 : 1); S.inside += (to - S.inside) * (dt > 0.2 ? 1 : 1 - Math.exp(-dt * 2.2));   // the eye takes a moment to get used to it
   };
 
   // ------------------------------------------------------------------ the dome and the reflection map

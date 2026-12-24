@@ -64,7 +64,8 @@
     ((RP.map && RP.map.vehicles) || [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, -Math.PI / 2], ['boat', 30, 52, Math.PI / 2]]).concat(m.vehicles || []).forEach(function (v) { RP.Vehicles.spawn(v[0], v[1], v[2], v[3], v[4]); });
     if (RP.Locker) RP.Locker.start();
     if (m.traffic) RP.Vehicles.prewarm();
-    if (G.night) RP.Searchlight.prepare();
+    if (G.night) { RP.Searchlight.prepare(); RP.Lamps.prepare(); }
+    RP.Lamps.set(G.night);
     RP.RoadBlock.start(m.blocks);
     RP.Traffic.start(m);   // bystanders' cars on the coast road (missions with traffic: true)
     // skip to a checkpoint: run the earlier steps' enter() so the world matches, put the player where they were
@@ -386,7 +387,7 @@
 
   // the title screen shows a slow drift over the town
   var menuT = 0;
-  function menuScene() { R.setAtmos('golden'); G.night = false; }
+  function menuScene() { R.setAtmos('golden'); G.night = false; RP.Lamps.set(false); }
   function menuCamera(dt) {
     menuT += dt * 0.04;
     var a = menuT, c = R.camera;
@@ -425,7 +426,7 @@
         blend(acc / STEP);
         RP.Cam.update(dt, p);
         RP.Player.frame(p, sdt);
-        RP.AI.frame(sdt); RP.Heli.frame(sdt); RP.Aboard.frame(sdt); RP.Marks.frame(sdt); RP.Map.watch(sdt);
+        RP.AI.frame(sdt); RP.Heli.frame(sdt); RP.Lamps.frame(); RP.Aboard.frame(sdt); RP.Marks.frame(sdt); RP.Map.watch(sdt);
         RP.FX.update(sdt);
         RP.HUD.update(dt, p);
         RP.Audio.frame(dt, p, R.camera);

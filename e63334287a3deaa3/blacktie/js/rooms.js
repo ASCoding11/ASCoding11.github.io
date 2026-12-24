@@ -119,12 +119,19 @@
       a = i / n * 2 * PI; B.geo('metal', arm, x, b + 0.08, z, a, r, r, r, BRASS, { cls: 'detail' }); var ex = x + Math.cos(a) * r, ez = z - Math.sin(a) * r, ey = b + 0.08 + 0.1 * r;
       B.geo('metal', lathe('pan', [[0.2, 0], [0.8, 0.1], [1, 0.3], [0.3, 0.3]], 9), ex, ey, ez, 0, 0.05, 0.06, 0.05, BRASS, { cls: 'detail' }); B.geo('paint', B.geos.cyl6, ex, ey + 0.015, ez, 0, 0.028, 0.1, 0.028, CREAM, { cls: 'detail' }); B.geo('lamp', lathe('flame', FLAME, 6), ex, ey + 0.112, ez, 0, 0.022, 0.05, 0.022, WHITE, { cls: 'flat' });
     }
-    K.LAMPS.push(V3(x, b + 0.2, z));
+    K.light(x, b + 0.1, z, 'candles');
   };
   K.tableLamp = function (x, y, z, s, col) {
     B.geo('majolica', lathe('lampfoot', [[0.5, 0], [0.55, 0.06], [0.42, 0.1], [0.85, 0.4], [0.9, 0.62], [0.4, 0.95], [0.22, 1.05]], 12), x, y, z, 0, 0.13 * s, 0.26 * s, 0.13 * s, col || WHITE, { cls: 'detail', uScale: 3 }); B.geo('metal', B.geos.cyl6, x, y + 0.26 * s, z, 0, 0.02, 0.12 * s, 0.02, BRASS, { cls: 'detail' });
     B.geo('shade', lathe('lampshade', [[1, 0], [0.62, 1]], 16), x, y + 0.34 * s, z, 0, 0.19 * s, 0.24 * s, 0.19 * s, WHITE, { cls: 'flat' }); B.geo('shade', lathe('lampshade', null), x, y + 0.34 * s, z, 0, 0.187 * s, 0.24 * s, 0.187 * s, WHITE, { cls: 'flat', inside: true });
-    K.LAMPS.push(V3(x, y + 0.6 * s, z));
+    K.light(x, y + 0.5 * s, z, 'shade');
+  };
+
+  // stands on the floor: a round foot, a pole, a wide shade at head height
+  K.floorLamp = function (x, y, z) {
+    B.geo('metal', lathe('lampbase', [[0, 0.1], [0.12, 0.09], [0.3, 0.045], [0.96, 0.03], [1, 0.015], [1, 0]].reverse(), 16), x, y, z, 0, 0.16, 1, 0.16, BRASS, { cls: 'detail' }); B.geo('metal', B.geos.cyl6, x, y + 0.08, z, 0, 0.022, 1.42, 0.022, BRASS, { cls: 'detail' });
+    B.geo('shade', lathe('lampshade', [[1, 0], [0.62, 1]], 16), x, y + 1.36, z, 0, 0.25, 0.27, 0.25, WHITE, { cls: 'flat' }); B.geo('shade', lathe('lampshade', null), x, y + 1.36, z, 0, 0.247, 0.27, 0.247, WHITE, { cls: 'flat', inside: true });
+    K.light(x, y + 1.52, z, 'shade'); B.shade(x, y, z, 0.24);
   };
 
   // ------------------------------------------------------------------ hard things
@@ -270,7 +277,7 @@
     B.box('dressed', -165.1, y + h - 0.62, 26, 13.8, 0.62, 0.42, 0, { col: CREAM, ao: 0, cls: 'shell', bottom: true, noTop: true, uvs: 2 }); K.run('dressed', K.rect(-165.1, 26, 13.8, 0.42), y + h - 0.68, Q.fit(Q.STRING, 0.5), CREAM, {});
     [-167.3, -162.4].forEach(function (cx) { K.column(cx, y, 26, h - 0.62, 0.2); });
     // light
-    K.chandelier(-166, y + h, 28.4, 0.62, 8, 1.0); K.chandelier(-177, y + h, 22, 0.46, 6, 0.95); K.chandelier(-176.8, y + h, 31, 0.5, 6, 0.95);
+    K.chandelier(-166, y + h, 28.4, 0.62, 8, 1.0); K.chandelier(-177, y + h, 22, 0.46, 6, 0.95); K.chandelier(-176.8, y + h, 31, 0.5, 6, 0.95); K.chandelier(-166.2, y + h, 22.3, 0.5, 6, 0.78); K.floorLamp(-158.85, y, 30.1);
     // the hall: curtains on the terrace side, a rug under the sofa, a table with flowers in the middle of the north end
     [-6, 0, 6].forEach(function (u) { curtains(S, u, y, 2.3, 2.92, C('#e9d9b8')); });
     rug(-167.6, y + 0.008, 30, 6.2, 4.2); rug(-166.2, y + 0.008, 22.3, 2.6, 4.2, C('#b9c7d6')); rug(-176.2, y + 0.008, 31, 4.4, 6.2, C('#d6d9c8'));

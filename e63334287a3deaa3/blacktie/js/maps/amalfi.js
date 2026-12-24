@@ -273,6 +273,7 @@
     buildGreen();
     K.growClimbers(); B.finish(); RP.Flora.finish(); RP.Grass.build();
     RP.map.lamps = K.LAMPS.slice(); RP.map.rooms = K.ROOMS.slice();
+    RP.map.lit = { x: -194, y: 19, z: 2, nx: 136, ny: 24, nz: 136 };   // where lamps light things after sunset: the villa and its grounds, in cells of half a metre (lamplight.js)
     W.buildNav(1);
     W.buildCover();
     RP.map.hf = hf; RP.map.seaBed = RP.Far.depths(hf);
@@ -548,6 +549,10 @@
     var cx = (hx0 + hx1) / 2, cz = (hz0 + hz1) / 2, top = y + fh * 2 + 0.3, trimC = C('#f4efe4');
     var bx0 = hx0 - t / 2, bx1 = hx1 + t / 2, bz0 = hz0 - t / 2, bz1 = hz1 + t / 2;
     B.box('stucco', cx, y + fh * 2, cz, hx1 - hx0 + 0.9, 0.3, hz1 - hz0 + 0.9, 0, { col: trimC, ao: 0, cls: 'shell', uvs: 3, topMat: 'paving', topCol: C('#c98d6a'), topUvs: 1.2, collide: 'stone', kind: 'floor' });
+    // the insides of the upper floor. Nobody sees them, but shadows are drawn from the faces turned away from the sun: without these
+    // it shone through that floor, and in along the ceiling of the rooms below
+    [[hx0, hz1, hx0, hz0], [hx1, hz0, hx1, hz1], [hx0, hz0, hx1, hz0], [hx1, hz1, hx0, hz1]].forEach(function (q) { B.quad(B.bucket('lime', cx, cz, 'shell'), V3(q[0], y + fh, q[1]), V3(q[2], y + fh, q[3]), V3(q[2], y + fh * 2, q[3]), V3(q[0], y + fh * 2, q[1]), [0, 0, 1, 0, 1, 1, 0, 1], C('#ffffff')); });
+    B.quad(B.bucket('lime', cx, cz, 'shell'), V3(hx0, y + fh * 2, hz0), V3(hx1, y + fh * 2, hz0), V3(hx1, y + fh * 2, hz1), V3(hx0, y + fh * 2, hz1), [0, 0, 1, 0, 1, 1, 0, 1], C('#ffffff'));
     K.balustrade(bx0, bz1, bx1, bz1, top, { h: 0.9, noCol: true }); K.balustrade(bx0, bz0, bx1, bz0, top, { h: 0.9, noCol: true });
     K.balustrade(bx0, bz0, bx0, bz1, top, { h: 0.9, noCol: true, noEnds: true }); K.balustrade(bx1, bz0, bx1, bz1, top, { h: 0.9, noCol: true, noEnds: true });
     var shx = -178.6, shz = 27, domeG = K.villaDome || (K.villaDome = K.quiet(function () { return new T.SphereGeometry(0.5, 24, 7, 0, Math.PI * 2, 0, Math.PI / 2); }));
@@ -582,7 +587,7 @@
     var brass = C('#b08a3e');
     B.box('lime', cx, y + fh - 0.05, cz, hx1 - hx0 - 0.3, 0.05, hz1 - hz0 - 0.3, 0, { col: C('#e9e0cd'), ao: 0, uvs: 3, cls: 'shell', bottom: true, noTop: true, noSides: true });
     K.keepDraws(0, function () { K.villaRooms(y + 0.05, fh - 0.1); }, 0.43);
-    [[-168, 31.75, 0.65, 0.33, 0.4, 'wood'], [-160.6, 32.75, 1.1, 0.85, 1.0, 'wood'], [-181.25, 29.2, 0.45, 0.5, 0.85, 'cloth'], [-181.25, 32.8, 0.45, 0.5, 0.85, 'cloth'], [-181.42, 31, 0.3, 0.45, 0.7, 'wood'], [-158.5, 22.2, 0.24, 0.75, 0.9, 'wood'], [-167.1, 18.75, 0.2, 0.2, 1.5, 'stone'], [-160.8, 18.75, 0.2, 0.2, 1.5, 'stone'], [-173.6, 18.55, 0.65, 0.25, 0.9, 'wood'], [-167.3, 26, 0.27, 0.27, 3.5, 'stone'], [-162.4, 26, 0.27, 0.27, 3.5, 'stone'], [-167.1, 33.35, 0.75, 0.28, 0.48, 'cloth'], [-166.2, 22.3, 0.5, 0.5, 0.78, 'wood'], [-159.05, 19.1, 0.25, 0.25, 0.9, 'stone'], [-159.1, 34.95, 0.25, 0.25, 0.9, 'stone'], [-181, 27, 0.25, 0.25, 0.9, 'stone'], [-181, 35, 0.25, 0.25, 0.9, 'stone'], [-171.1, 27, 0.25, 0.25, 0.9, 'stone'], [-174, 21.9, 0.45, 0.45, 0.85, 'cloth']].forEach(function (q) {
+    [[-168, 31.75, 0.65, 0.33, 0.4, 'wood'], [-160.6, 32.75, 1.1, 0.85, 1.0, 'wood'], [-181.25, 29.2, 0.45, 0.5, 0.85, 'cloth'], [-181.25, 32.8, 0.45, 0.5, 0.85, 'cloth'], [-181.42, 31, 0.3, 0.45, 0.7, 'wood'], [-158.5, 22.2, 0.24, 0.75, 0.9, 'wood'], [-167.1, 18.75, 0.2, 0.2, 1.5, 'stone'], [-160.8, 18.75, 0.2, 0.2, 1.5, 'stone'], [-173.6, 18.55, 0.65, 0.25, 0.9, 'wood'], [-167.3, 26, 0.27, 0.27, 3.5, 'stone'], [-162.4, 26, 0.27, 0.27, 3.5, 'stone'], [-167.1, 33.35, 0.75, 0.28, 0.48, 'cloth'], [-166.2, 22.3, 0.5, 0.5, 0.78, 'wood'], [-159.05, 19.1, 0.25, 0.25, 0.9, 'stone'], [-159.1, 34.95, 0.25, 0.25, 0.9, 'stone'], [-181, 27, 0.25, 0.25, 0.9, 'stone'], [-181, 35, 0.25, 0.25, 0.9, 'stone'], [-171.1, 27, 0.25, 0.25, 0.9, 'stone'], [-174, 21.9, 0.45, 0.45, 0.85, 'cloth'], [-158.85, 30.1, 0.1, 0.1, 1.6, 'metal']].forEach(function (q) {
       W.addBox({ x: q[0], z: q[1], y0: y, y1: y + q[4], hx: q[2], hz: q[3], yaw: 0, mat: q[5], cover: false, kind: 'furniture', see: true });
     });
     // the study desk (the objective): a top on two pedestals of drawers, a green-shaded brass lamp, a chair behind it
@@ -599,7 +604,7 @@
     B.box('metal', -178.75, y + 0.82, 20.0, 0.022, 0.26, 0.022, 0, { col: brass, ao: 0, cls: 'detail' });
     B.box('paint', -178.75, y + 1.06, 20.06, 0.3, 0.09, 0.15, 0, { col: C('#2f6b4a'), ao: 0, cls: 'detail' });
     B.box('lamp', -178.75, y + 1.045, 20.06, 0.24, 0.015, 0.1, 0, { cls: 'flat', ao: 0, bottom: true });
-    K.LAMPS.push(V3(-178.7, y + 1.0, 20.2));
+    K.light(-178.7, y + 1.0, 20.2, 'desk');
     B.box('paint', -178, y + 0.42, 19.3, 0.5, 0.06, 0.48, 0, { col: C('#2f4a3a'), ao: 0, cls: 'detail', bottom: true });   // chair: seat, back, legs
     B.box('paint', -178, y + 0.48, 19.08, 0.5, 0.55, 0.05, 0, { col: C('#2f4a3a'), ao: 0, cls: 'detail' });
     [[-0.21, -0.2], [0.21, -0.2], [-0.21, 0.2], [0.21, 0.2]].forEach(function (l) { B.box('timber', -178 + l[0], y, 19.3 + l[1], 0.045, 0.42, 0.045, 0, { col: dk2, ao: 0, cls: 'detail', noTop: true }); });
