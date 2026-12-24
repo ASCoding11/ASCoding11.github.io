@@ -154,7 +154,7 @@
     k = Math.pow(Math.max(0.08, (amt[0] + amt[1] + amt[2]) / 3), -L.EYE); k = 1 + (Math.min(k, 2.4) - 1) * Math.max(0, 1 - 1.5 * (RP.Sky.lampK || 0)) * Math.max(0, Math.min(1, (90 - c.y) / 55));   // (from a roof or a tower one looks over the sunny city, not into the street below)
     return L.open = L.now || !seen++ ? k : L.open + (k - L.open) * (1 - Math.exp(-(dt || 0.016) * 1.6));
   };
-  L.EYE = 0.58;
+  L.EYE = 0.46;
   var sx = 0, sz = 0;
   function run(k) {   // k strips a frame, so a new shadow picture never costs a hitch; the old one stays up until it is ready
     var r = R.renderer, D = step ? dir : dir.copy(R.sunDir), h = Math.hypot(D.x, D.z) || 1e-3, old = r.getRenderTarget(), ac = r.autoClear, n = NS / ROWS, u = march.uniforms; r.autoClear = false;

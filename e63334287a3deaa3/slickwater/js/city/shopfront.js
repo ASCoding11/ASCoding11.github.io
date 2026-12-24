@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 39;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 41;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
@@ -120,7 +120,7 @@
   S.rnd = rnd;
 
   // ------------------------------------------------------------------ shops.bin: tiles[key] = { q: DataView, o: where its fronts begin, n }
-  var tiles = null, head = null, view = null, U = S.U = { tShop: { value: null }, tSigns: { value: null }, tWin: { value: null } };
+  var tiles = null, head = null, view = null, U = S.U = { tShop: { value: null }, tSigns: { value: null }, tWin: { value: null }, uGone: { value: new Float32Array(48) }, uGoneN: { value: 0 } };   // uGone: panes that have been shot out (js/scars.js): middle and half width in world metres, half height in the same number (width + 100 x height, in cm)
   S.head = function () { return head; }; S.rnd = rnd; S.hex = hex;
   S.every = function (fn) { for (var k in tiles) list(tiles[k], true).forEach(function (f) { f.shops.forEach(function (s) { fn(f, s); }); }); };   // all of them
   function front(t) {   // a tile's fronts, with every shop's place, width and dice: once a tile, from the bytes
@@ -316,8 +316,10 @@
     '          vec3 day = uSkyC * 0.42 + 0.02, lit = day + lc * mix(0.05, mix(0.34, 1.05, uHr.y), open) * (0.75 + 0.35 * clamp(wp.y, 0.0, 1.0)); if (g2.y < base) cGlass = mix(cGlass, mix(vec3(0.62, 0.60, 0.55), mix(cS, vec3(0.30, 0.20, 0.12), 0.6), step(0.5, r1)) * lit * (0.55 + 0.45 * smoothstep(0.0, base, g2.y)), inW2);',
     '          else if (wp.y < 1.0 && inW2 > 0.0 && !(sB.w == 26.0 && open < 0.5)) { float wi = floor((g2.x - seg.x) / W * wn), wd = altOf(sB.w, r2, wi); vec3 wq = vec3(clamp(wp.x, 0.002, 0.998), 1.0 - wp.y, wd - 1.0); vec2 da = dX * wk * vec2(1.0, -1.0), db = dY * wk * vec2(1.0, -1.0); vec4 gd = textureGrad(tWin, wq, da, db); float sh = near > 0.0 ? textureGrad(tWin, wq + vec3(-0.012, -0.02, 0.0), da * 5.0, db * 5.0).a : gd.a; cGlass *= 1.0 - 0.45 * sh * inW2; cGlass = mix(cGlass, dye(gd.rgb, wp, wd, r2 + 0.31 * wi) * lit, gd.a * inW2); } }'].join('\n');
 
+  // is the glass gone here (js/scars.js)? p: the point on the glass, in the world
+  S.GONE = 'uniform vec4 uGone[12]; uniform int uGoneN; float goneAt(vec3 p){ for (int i = 0; i < 12; i++) { if (i >= uGoneN) break; vec3 d = p - uGone[i].xyz; float h = floor(uGone[i].w); if (abs(d.y) < h * 0.01 && length(d.xz) < (uGone[i].w - h) * 10.0) return 1.0; } return 0.0; }';
   S.HEAD = [
-    'uniform highp sampler2D tShop; uniform mediump sampler2DArray tSigns, tWin; flat varying vec2 vE;',
+    'uniform highp sampler2D tShop; uniform mediump sampler2DArray tSigns, tWin; flat varying vec2 vE;', S.GONE,
     'vec4 shopT(float i){ return floor(texelFetch(tShop, ivec2(int(mod(i, 1024.0)), int(i / 1024.0)), 0) * 255.0 + 0.5); }',
     // how far a point is inside a letter, in sheet points (64 to a sign's height); id: the sign, p: 0 to 1 across its cell and up
     'float letter(float id, vec2 p, vec2 dx, vec2 dy){ vec2 c = vec2(mod(id, 4.0), mod(floor(id * 0.25), 32.0)), k = vec2(0.25, -0.03125); p = clamp(p, vec2(0.004, 0.02), vec2(0.996, 0.98)); return (textureGrad(tSigns, vec3((c.x + p.x) * 0.25, (c.y + 1.0 - p.y) * 0.03125, floor(id / 128.0)), dx * k, dy * k).r - 0.5) * 18.0; }',
@@ -375,21 +377,23 @@
     // the gate that comes down at night: slats with paint on them, or a grille you see through
     '        float shut = gate > 0.5 && open < 0.5 ? 1.0 : 0.0; if (openF && open < 0.5) shut = 1.0; if (shut > 0.5) { float s = inS * step(y, sy0); if (gate < 1.5) { float sl = sin(y * 78.0) * smoothstep(0.05, 0.015, w.y); front = mix(front, (r1 < 0.6 ? vec3(0.25, 0.26, 0.26) : cS * 0.6 + 0.05) * (0.72 + 0.28 * sl) * (0.5 + 0.3 * big + 0.25 * streak) * (0.65 + 0.35 * smoothstep(0.0, 0.7, y)), s); if (near > 0.0 && r2 < 0.55 * age + 0.35) front = over(front, paint(vec2(sx - sw * (0.38 + 0.24 * r3), y - 1.45), min(2.1, sw * 0.7), h11(a1.w + 14.0), dX, dY), s * 0.92 * near * (0.88 + 0.12 * sl)); glz = 0.0; roughF = mix(roughF, 0.5, s); nt.y += s * 0.4 * cos(y * 78.0) * smoothstep(0.05, 0.015, w.y); }',
     '          else { float ba = max(grid(sx, 0.11, 0.012, w.x), grid(y + 0.05 * step(0.5, fract(sx / 0.22)), 0.16, 0.012, w.y)); front = mix(front, vec3(0.24), ba * s); glz *= 1.0 - ba; } }',
-    '        wGlass = glz * inS; f0 = 0.05;',
+    // where the pane has been shot out nothing hangs on it any more: no papers, no letters, no tubes, no boards, and nothing mirrors
+    '        float gone = uGoneN > 0 && !openF ? goneAt(cameraPosition + vFogDir * (1.0 + dg / max(0.05, v.z * length(vFogDir)))) : 0.0, nr = near * (1.0 - gone);',
+    '        wGlass = glz * inS; f0 = 0.05 * (1.0 - gone);',
     '        vec3 lc = mix(vec3(1.0, 0.80, 0.55), vec3(0.94, 0.97, 1.0), step(0.5, sB.w > 11.5 && sB.w < 32.0 ? 0.6 : r2)), s3 = vec3(inW, g, lob ? 11.0 : 6.5 + 2.0 * r3); cGlass = photo(vec2(clamp(q.x - pier, 0.02, s3.x - 0.02), clamp(q.y, 0.02, g - 0.02)), vec3(-v.x, -v.y, v.z), s3, sB.z, r3 < 0.5 ? 1.0 : -1.0, lc * max(uHr.y, tall ? 0.4 : 0.0) * mix(0.10, 1.45, open));',
-    '        if (papered) { float n1 = big, seam = grid(sx + 0.3 * r2, 0.92, 0.012, w.x); vec3 pp = r1 < 0.55 ? vec3(0.40, 0.27, 0.15) : r1 < 0.8 ? vec3(0.62, 0.62, 0.58) : vec3(0.10); cGlass = pp * (0.75 + 0.3 * n1) * (1.0 - 0.3 * seam) * (uSkyC * 0.30 + 0.02); if (mode == 4.0) cGlass = mix(cGlass, sg * (uSkyC * 0.32 + 0.03), bw); }',
+    '        if (papered) { float n1 = big, seam = grid(sx + 0.3 * r2, 0.92, 0.012, w.x); vec3 pp = r1 < 0.55 ? vec3(0.40, 0.27, 0.15) : r1 < 0.8 ? vec3(0.62, 0.62, 0.58) : vec3(0.10); cGlass = pp * (0.75 + 0.3 * n1) * (1.0 - 0.3 * seam) * (uSkyC * 0.30 + 0.02); if (mode == 4.0) cGlass = mix(cGlass, sg * (uSkyC * 0.32 + 0.03), bw); cGlass = mix(cGlass, vec3(0.02) * uSkyC, gone); }',
     '#ifdef SHOPWIN', 'SHOPWINDOW', '#endif',
     // on the glass: the trade's picture in white or gold, and OPEN in red and blue tubes
-    '        if (near > 0.0 && glz > 0.0 && !lob && !openF && !papered) { vec2 pi2 = vec2(q.x - doorX, q.y - 1.62) / 0.42 + 0.5; if (ic < 62.0 && r2 < 0.6) { float d = icon(ic, pi2, dX / 0.42, dY / 0.42) * 0.42 / 128.0, a = clamp(d / w.y + 0.5, 0.0, 1.0) * near; cGlass = mix(cGlass, (r1 < 0.4 ? vec3(0.65, 0.46, 0.16) : vec3(0.72)) * (uSkyC * 0.35 + 0.05), a * 0.9); }',
-    '          if (ownC && r3 < 0.26 && sw > 3.5) { float ox = doorX + (doorX < sw * 0.5 ? 1.0 : -1.0) * 1.25; vec2 po = vec2(q.x - ox, q.y - 1.95) / 0.52 + 0.5; float d = icon(28.0, po, dX / 0.52, dY / 0.52) * 0.52 / 128.0, tb = exp(-pow((d - 0.006) / max(0.006, w.y * 0.5), 2.0)), ov = abs(length((po - 0.5) * vec2(1.0, 1.7)) - 0.5) * 0.52, rg2 = exp(-pow(ov / max(0.008, w.y * 0.5), 2.0)); cGlass += (vec3(2.0, 0.10, 0.06) * tb + vec3(0.06, 0.20, 1.9) * rg2) * open * near * (0.45 + 0.55 * uHr.y); } }',
+    '        if (nr > 0.0 && glz > 0.0 && !lob && !openF && !papered) { vec2 pi2 = vec2(q.x - doorX, q.y - 1.62) / 0.42 + 0.5; if (ic < 62.0 && r2 < 0.6) { float d = icon(ic, pi2, dX / 0.42, dY / 0.42) * 0.42 / 128.0, a = clamp(d / w.y + 0.5, 0.0, 1.0) * nr; cGlass = mix(cGlass, (r1 < 0.4 ? vec3(0.65, 0.46, 0.16) : vec3(0.72)) * (uSkyC * 0.35 + 0.05), a * 0.9); }',
+    '          if (ownC && r3 < 0.26 && sw > 3.5) { float ox = doorX + (doorX < sw * 0.5 ? 1.0 : -1.0) * 1.25; vec2 po = vec2(q.x - ox, q.y - 1.95) / 0.52 + 0.5; float d = icon(28.0, po, dX / 0.52, dY / 0.52) * 0.52 / 128.0, tb = exp(-pow((d - 0.006) / max(0.006, w.y * 0.5), 2.0)), ov = abs(length((po - 0.5) * vec2(1.0, 1.7)) - 0.5) * 0.52, rg2 = exp(-pow(ov / max(0.008, w.y * 0.5), 2.0)); cGlass += (vec3(2.0, 0.10, 0.06) * tb + vec3(0.06, 0.20, 1.9) * rg2) * open * nr * (0.45 + 0.55 * uHr.y); } }',
     // papers on the inside of the glass (sB.x of 128 and more): a price in figures or the trade's picture under a band of colour, and lines of small print
-    '        if (near > 0.0 && glz > 0.0 && sB.x > 127.5 && !lob && !openF && !papered) { vec2 cs = vec2(0.46, 0.50), pq = vec2(q.x - pier, q.y - max(0.62, kick + 0.1)), pc2 = floor(pq / cs); float h = h11(pc2.x * 13.0 + pc2.y * 7.0 + a1.w * 1.7 + 5.0), h2 = h11(h * 91.0 + 3.0), h3 = h11(h * 57.0 + 9.0), hi = pc2.y == 2.0 ? 0.42 : pc2.y == 0.0 ? 0.30 : 0.18;',
+    '        if (nr > 0.0 && glz > 0.0 && sB.x > 127.5 && !lob && !openF && !papered) { vec2 cs = vec2(0.46, 0.50), pq = vec2(q.x - pier, q.y - max(0.62, kick + 0.1)), pc2 = floor(pq / cs); float h = h11(pc2.x * 13.0 + pc2.y * 7.0 + a1.w * 1.7 + 5.0), h2 = h11(h * 91.0 + 3.0), h3 = h11(h * 57.0 + 9.0), hi = pc2.y == 2.0 ? 0.42 : pc2.y == 0.0 ? 0.30 : 0.18;',
     '          if (pc2.y >= 0.0 && pc2.y < 3.0 && !(isD > 0.5 && ic < 62.0 && r2 < 0.6) && h < hi * (0.7 + 0.8 * r3)) { vec2 ps = vec2(0.27 + 0.14 * h2, 0.30 + 0.14 * h3), pp = (pq - (pc2 + 0.5) * cs - vec2(h3 - 0.5, h2 - 0.5) * 0.05) / ps; pp += vec2(pp.y, -pp.x) * (h2 - 0.5) * 0.09; pp += 0.5; float pin = cov(pp.x, 0.0, 1.0, w.x / ps.x) * cov(pp.y, 0.0, 1.0, w.y / ps.y);',
     '            float hc = h11(h * 33.0 + 1.0); vec3 pa = hc < 0.38 ? vec3(0.78, 0.77, 0.73) : hc < 0.60 ? vec3(0.86, 0.68, 0.04) : hc < 0.72 ? vec3(0.80, 0.20, 0.02) : hc < 0.82 ? vec3(0.62, 0.03, 0.03) : hc < 0.92 ? vec3(0.40, 0.66, 0.06) : vec3(0.03, 0.13, 0.48), ik = hc > 0.72 && hc < 0.82 || hc > 0.92 ? vec3(0.85) : h2 < 0.5 ? vec3(0.55, 0.02, 0.02) : vec3(0.02);',
     '            float band = cov(pp.y, 0.80, 1.0, w.y / ps.y), txt = step(0.45, h11(floor(pp.x * 16.0) + floor(pp.y * 14.0) * 5.0 + h * 40.0)) * cov(pp.x, 0.10, 0.90, w.x / ps.x) * cov(fract(pp.y * 14.0), 0.25, 0.75, w.y / ps.y * 14.0) * cov(pp.y, 0.07, 0.28, w.y / ps.y); pa = mix(pa, ik, max(band, txt * 0.75)); vec2 bx = vec2(pp.x - 0.10, pp.y - 0.32) / vec2(0.80, 0.44);',
     '            if (bx.x > 0.0 && bx.x < 1.0 && bx.y > 0.0 && bx.y < 1.0) { if (h3 < 0.62) { float dn = floor(bx.x * 3.0), dg = dn < 0.5 ? 1.0 + floor(h2 * 8.99) : dn < 1.5 ? 9.0 : h > 0.12 ? 9.0 : 5.0; vec2 dp2 = vec2(fract(bx.x * 3.0), bx.y), kk = vec2(0.25 / (ps.x * 0.80 / 3.0), 0.33 / (ps.y * 0.44)); vec4 mk = mark(vec2((mod(dg, 4.0) + dp2.x) * 0.25, 1.0 - floor(dg / 4.0) * 0.33 - 0.33 * (1.0 - dp2.y)), vec2(3.0), 1.0, dX * kk, dY * kk); pa = mix(pa, ik, mk.a); pa = mix(pa, ik, cov(abs(bx.x - 0.333), -1.0, 0.032, w.x / ps.x * 1.25) * cov(bx.y, 0.08, 0.20, w.y / ps.y * 2.3)); }',
     '              else if (ic < 62.0) { float d = icon(ic, vec2((bx.x - 0.5) * 0.80 * ps.x / (0.44 * ps.y) + 0.5, bx.y), dX / (0.44 * ps.y), dY / (0.44 * ps.y)) * 0.44 * ps.y / 128.0; pa = mix(pa, ik, clamp(d / w.y + 0.5, 0.0, 1.0)); } }',
-    '            cGlass = mix(cGlass, pa * (uSkyC * 0.34 + 0.02 + lc * uHr.y * open * 0.35), pin * near); } }',
+    '            cGlass = mix(cGlass, pa * (uSkyC * 0.34 + 0.02 + lc * uHr.y * open * 0.35), pin * nr); } }',
     '        fSun *= mix(1.0, sk > 0.0 ? cov(y, 0.0, sy0 - sn.y * sk * dg, w.y + 0.02) : 1.0, inS * step(y, sy0));',
     '        if (openF) { wGlass = 0.0; front *= 1.0 - glz; fEmi += cGlass * glz * inS; } if (hd * near > 0.01) roughF = mix(roughF, 0.3, hd);',
     '        wall = mix(wall, front, inS * cov(y, -1.0, sy1 + 0.10, w.y)); { float m = inS * cov(y, -1.0, sy1 + 0.10, w.y); fRough = mix(fRough, roughF, m); fMetal = mix(fMetal, metalF, m); if (ownC || y < sy0) nt *= 1.0 - m * 0.9; } fOcc *= mix(1.0, 0.8, inS * step(y, sy0)); }',

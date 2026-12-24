@@ -43,6 +43,8 @@ const { chromium } = require('playwright'), q = process.argv[2] || 'low';
     ok('signals, names and one way signs came from the street network', near('sighead') && near('blade') && near('pedhead'));
     B.frame(0.6, 0.6); await wait(300); const bl = near('blade'), w = bl[2] * N; ok('the nearest street name is written', bl[1].a[w + 8] > 0);
     for (let i = 0; i < 100 && !Object.keys(C.tiles).some(k => C.tiles[k].stBoxes && C.tiles[k].stBoxes.length); i++) await wait(100); ok('solid things are in the world', W.boxes.length > 100, W.boxes.length + ' boxes');
+    // (from here on the Lower East Side: at 46th Street every house round the first place is built by hand and needs no fronts)
+    window.__ready = false; window.__go({ x: 2150, z: 3300, yaw: 30 }); await wait(500); window.__ready = false; for (let i = 0; i < 900 && !window.__ready; i++) await wait(100);
     // the fronts: worked out for every tile, on their walls, facing out, solid where you could walk into them
     for (let i = 0; i < 200 && RP.Fronts.busy(); i++) RP.Fronts.work(200); ok('the fronts of every tile are done', !RP.Fronts.busy());
     let off = 0, inn = 0, nF = 0, kinds = {}; for (const k in P.sets) if (k.indexOf('front ') === 0) { const s = P.sets[k]; for (let i = 0; i < s.n; i++) { const o = i * N, a = s.a, m = P.models[a[o + 7]].name, X = Math.sin(a[o + 3]), Z = Math.cos(a[o + 3]); kinds[m] = 1; if (!/^(fe2|awn|canopy|steps|shed)/.test(m)) continue; nF++; if (C.height(a[o] + X * 2.2, a[o + 2] + Z * 2.2) > 2) off++; const c = Math.cos(a[o + 3]), h = m === 'shed' ? 1.5 : 0; if (C.height(a[o] - X * 0.8 + c * h, a[o + 2] - Z * 0.8 - Math.sin(a[o + 3]) * h) < 2) inn++; } }

@@ -435,7 +435,7 @@
   // leaning so that the corners come out rounded
   K.hedge = function (x, y0, z, len, h, d, yaw) {
     var c = Math.cos(yaw || 0), s = Math.sin(yaw || 0), r = M.rng(Math.floor(M.hash2(x, z) * 1e9)), nx = Math.max(1, Math.round(len / 0.95)), ny = Math.max(1, Math.round(h / 0.8)), w = len / nx, i, j;
-    B.box('paint', x, y0, z, len - 0.24, h - 0.12, d - 0.24, yaw || 0, { col: C('#141c0c'), cls: 'shell', ao: 0.4 });
+    B.box('hedge', x, y0, z, len - 0.24, h - 0.12, d - 0.24, yaw || 0, { col: C('#141c0c'), cls: 'shell', ao: 0.4 });
     function put(lx, y, lz, ax, ay, az, pw, ph) { FL.patch('hedge', x + lx * c + lz * s, y, z - lx * s + lz * c, ax * c + az * s, ay, -ax * s + az * c, pw * (r() < 0.5 ? 1.12 : -1.12), ph * 1.12, 0.9 + r() * 0.4, tone(r, 0.12)); }
     for (i = 0; i < nx; i++) {
       var lx = -len / 2 + (i + 0.5) * w;
@@ -829,6 +829,8 @@
       ring: new T.CylinderGeometry(0.1, 0.1, 0.07, 8).translate(0, 0.035, 0), knob: new T.ConeGeometry(0.035, 0.16, 5).translate(0, 0.03, 0) };
     return LG;
   }
+  // something that gives light after sunset (what each kind gives: RP.Lamps.KINDS, lamplight.js)
+  K.light = function (x, y, z, kind, k) { var v = V3(x, y, z); v.kind = kind; v.k = k || 1; K.LAMPS.push(v); };
   K.lamp = function (x, z, y, opts) {
     y = y == null ? W.terrainH(x, z) : y;
     var dk = C('#1f1c1a'), G = lampGeos();
@@ -838,7 +840,7 @@
     B.geo('lamp', G.glass, x, y + 3.57, z, 0.26, 1, 1, 1, C('#ffffff'), { cls: 'flat' });
     B.geo('metal', G.cap, x, y + 3.93, z, 0.26, 1, 1, 1, dk, { cls: 'detail' });
     if (!B.lite) B.geo('metal', G.knob, x, y + 4.15, z, 0, 1, 1, 1, dk, { cls: 'detail' });
-    K.LAMPS.push(V3(x, y + 3.8, z));
+    K.light(x, y + 3.75, z, 'street');
     B.shade(x, y, z, 0.42);
     W.addBox({ x: x, z: z, y0: y, y1: y + 3.8, hx: 0.09, hz: 0.09, mat: 'metal', see: true });
   };

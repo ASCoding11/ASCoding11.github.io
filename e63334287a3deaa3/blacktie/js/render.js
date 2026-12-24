@@ -103,6 +103,7 @@
   // material as three's custom tone mapping: a few sums a pixel, no extra pass
   function lowToneMapping() {
     var tm = [
+      'float toneCool = 1.0;',   // (how much blue the shadows get: that is the sky's, so sky.js takes most of it away in rooms)
       'vec3 CustomToneMapping( vec3 color ) {',
       '\tvec3 x = color * toneMappingExposure;',
       '\tfloat l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );',
@@ -110,7 +111,7 @@
       '\tvec3 c = clamp( ( x * ( 2.51 * x + 0.03 ) ) / ( x * ( 2.43 * x + 0.59 ) + 0.14 ), 0.0, 1.0 );',
       '\tfloat l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );',
       '\tc = mix( vec3( l ), c, 1.1 );',
-      '\tc += vec3( -0.012, 0.003, 0.024 ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) );',
+      '\tc += vec3( -0.012, 0.003, 0.024 ) * ( toneCool * ( 1.0 - smoothstep( 0.0, 0.35, l ) ) );',
       '\tc *= mix( vec3( 1.0 ), vec3( 1.05, 1.0, 0.92 ), smoothstep( 0.45, 1.0, l ) );',
       '\treturn clamp( c, 0.0, 1.0 );',
       '}'].join('\n');
@@ -133,6 +134,8 @@
       '\t\tdirectLight.color *= SUN_SHADE;',
       '\t#elif defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0',
       '\t\tif ( receiveShadow ) directLight.color *= sunShade();',
+      '\t#elif defined( USE_FOG )',   // (no shadows on Low: the sun would shine through the walls, so it stays out of rooms and tunnels but for the first steps behind their doors)
+      '\t\tdirectLight.color *= roomSun( roomK );',
       '\t#endif',
       '\t#ifdef SUN_PART',
       '\t\tdirectLight.color *= SUN_PART;',
@@ -161,19 +164,24 @@
   // little higher than in the photograph, or everything would be in shadow) · sunCol (sRGB), sunI: its light · sky: the
   // photograph's strength · amb: how much more light it gives than it shows (a street is also lit by the houses across
   // it) · fill: how much of the sky's average light plants get · bounce: light off the ground (linear) ·
-  // lit: how many rooms have a light on (0 to 1) · haze: how bright it is against the sky · fogD: haze per metre at sea level · fogH: the height over which it thins.
+  // lit: how many rooms have a light on (0 to 1) · win: how strongly those windows and the street lamps glow · pic: which
+  // photograph, if not the one by its own name · haze: how bright it is against the sky · fogD: haze per metre at sea level · fogH: the height over which it thins.
   // Together they are set so that a grey card (18%) in the sun comes out near 165 of 255, a white wall (60%) near 235
   // and a dark leaf (6%) near 85, as in a well exposed photograph.
   // look: the final pass's grade (Midnight Ops' moods in daylight): exp exposure, lift how much the dark part of the
   // picture is raised, sat saturation, cool added to the shadows, warm multiplied into the highlights, con contrast,
   // vig vignette, bloom (its strength) and glow (how bright a thing must be, in sunlit-white-walls, to bloom)
   R.ATMOS = {
-    afternoon: { sun: [0.55, 0.66, 0.62], sunCol: '#fff0dc', sunI: 1.27, sky: 0.95, amb: 1.85, fill: 0.75, bounce: [0.28, 0.235, 0.175], haze: 0.92, fogD: 0.00046, fogH: 200,
+    afternoon: { sun: [0.55, 0.66, 0.62], sunCol: '#fff0dc', sunI: 1.27, win: 0.015, sky: 0.95, amb: 1.85, fill: 0.75, bounce: [0.28, 0.235, 0.175], haze: 0.92, fogD: 0.00046, fogH: 200,
       look: { exp: 0.84, lift: 1.05, sat: 1.1, cool: [-0.004, 0.002, 0.01], warm: [1.04, 1.0, 0.95], con: 1.1, vig: 0.2, bloom: 0.1, glow: 1.6 } },
-    golden: { sun: [-0.62, 0.23, 0.56], sunCol: '#ffd3a4', sunI: 1.32, lit: 0.2, sky: 1, amb: 1.35, fill: 0.9, bounce: [0.20, 0.145, 0.105], haze: 1, fogD: 0.0006, fogH: 180,
+    // the square's: the sun still clears the houses on its west side, so the paving lies half in sun, half in shade, and
+    // the cathedral and its steps are lit (with golden's low sun the whole square was one even grey)
+    late: { pic: 'golden', sun: [-0.75, 0.6, 0.2], sunCol: '#ffdcb4', sunI: 1.32, lit: 0.1, win: 0.12, sky: 1, amb: 1.4, fill: 0.85, bounce: [0.23, 0.18, 0.13], haze: 1, fogD: 0.0006, fogH: 180,
+      look: { exp: 0.92, lift: 1.1, sat: 1.07, cool: [-0.005, 0.003, 0.013], warm: [1.05, 1.0, 0.94], con: 1.1, vig: 0.23, bloom: 0.11, glow: 1.55 } },
+    golden: { sun: [-0.62, 0.23, 0.56], sunCol: '#ffd3a4', sunI: 1.32, lit: 0.2, win: 0.3, sky: 1, amb: 1.35, fill: 0.9, bounce: [0.20, 0.145, 0.105], haze: 1, fogD: 0.0006, fogH: 180,
       look: { exp: 0.96, lift: 1.12, sat: 1.06, cool: [-0.005, 0.003, 0.013], warm: [1.05, 1.0, 0.94], con: 1.09, vig: 0.24, bloom: 0.12, glow: 1.5 } },
     // dusk: the sun almost in the sea in the west, warm and low, the shade a soft violet blue
-    dusk: { sun: [-0.74, 0.18, 0.44], sunCol: '#ffb780', sunI: 1.1, lit: 1, sky: 0.8, amb: 1.3, fill: 0.95, bounce: [0.12, 0.095, 0.085], haze: 0.6, fogD: 0.00058, fogH: 180,
+    dusk: { sun: [-0.74, 0.18, 0.44], sunCol: '#ffb780', sunI: 1.1, lit: 1, win: 1, sky: 0.8, amb: 1.3, fill: 0.95, bounce: [0.12, 0.095, 0.085], haze: 0.6, fogD: 0.00058, fogH: 180,
       look: { exp: 1.26, lift: 1.18, sat: 1.05, cool: [-0.006, 0.002, 0.018], warm: [1.06, 1.0, 0.91], con: 1.08, vig: 0.34, bloom: 0.16, glow: 1.35 } }
   };
 
@@ -182,7 +190,7 @@
     var a = R.atmos = R.ATMOS[name]; R.atmosName = name;
     R.sunDir.set(a.sun[0], a.sun[1], a.sun[2]).normalize();
     R.sun.color.copy(RP.col(a.sunCol)); R.sun.intensity = a.sunI;
-    RP.Sky.set(name, a);
+    RP.Sky.set(a.pic || name, a);
     R.renderer.toneMappingExposure = a.look.exp * 0.8;   // (Low: with no shadows everything stands in full sun)
     if (R.post) R.post.look(a.look);
     if (RP.Open) RP.Open.U.uLit.value = a.lit || 0;
@@ -394,7 +402,7 @@
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
     RP.Sky.rooms(R.camera.position, dt);
-    var eye = R.atmos ? R.atmos.look.exp * (1 + 0.55 * RP.Sky.inside) : 1; if (P) P.fin.uniforms.uExp.value = eye; else r.toneMappingExposure = eye * 0.8;
+    var eye = R.atmos ? R.atmos.look.exp * (1 + 0.55 * RP.Sky.inside) : 1; if (P) { P.fin.uniforms.uExp.value = eye; if (R.atmos) P.fin.uniforms.uCool.value.fromArray(R.atmos.look.cool).multiplyScalar(1 - 0.75 * RP.Sky.within); } else r.toneMappingExposure = eye * 0.8;
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
       // ../autores.js changes the drawing size by itself when frames drop: the targets follow it

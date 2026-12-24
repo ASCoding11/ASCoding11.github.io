@@ -115,3 +115,25 @@ One Times Square. Published: roof 110.6 m ([Skyscraper Center](https://www.skysc
 which wall the lifts run up (here 42nd Street), how many screens there are and where, the glass top's shape, the height of the pole. The deck's glass is shown by its posts and rails only.
 
 The 41st Street side of the glass tower's wing was not seen in any photo: it is made like the 40th Street side.
+
+## The walk of December 2026: Seventh Avenue and Broadway, 34th to 59th Street, a picture every 60 m both ways
+
+Ten weak spots were built anew or put right:
+
+- **463, 469, 491, 501 and 729 Seventh Avenue**: their walls on 35th, 36th, 37th, 38th and 48th Street were bare down to the sidewalk, because `tools/landmarks/westcakes.py` looks for streets only up to x = 150. `garment-sides.js` gives them their second street front.
+- **478 Seventh Avenue**: after the photo [478 Seventh Avenue.jpg](https://commons.wikimedia.org/wiki/File:478_Seventh_Avenue.jpg) by Beyond My Ken, Wikimedia Commons, CC BY-SA 4.0 (looked at only). Its street floor isn't in the photo and is a guess; the height is the City's.
+- **1407 Broadway**: bands of green brick and ribbons of windows, streamlined shopfronts, after the [Historic Districts Council](https://hdc.org/ely-jacques-kahn-skyscraper-throwing-out-its-windows). The windows of 1950 were being replaced in 2007; what the new ones look like, the shade of the green and the steel hood over the shops are guesses.
+- **790 Seventh Avenue** and **230 W 55th Street**: outlines and steps are the City's, the brick's colour comes from the government's aerial photos (`tools/photos/air.py`, public domain); how the windows are grouped is a guess.
+- **The Winter Garden's back on Seventh Avenue**: piers, posters and the iron balcony are guesses; no open photo was found.
+
+## The walk at 21:00, and two houses of Automobile Row (December 2026)
+
+All 132 pictures along Seventh Avenue and Broadway (34th to 59th, every 60 m, both ways) looked at again at 21:00. Made anew from them, `js/city/landmarks/motorrow.js`: **1760 Broadway** and **1790 Broadway**, which had shown a wall with small holes and no shops to Broadway. From the City's own landmark reports, LP-2082 (Jay Shockley, 2000) and LP-2078 (Virginia Kurshan, 2000), New York City Landmarks Preservation Commission: only the facts, no text or picture. Our guesses: the heights of the single floors, the shades, how far the piers and the oriel stand out; the carved shields, lions and gargoyles are left out.
+
+## The side streets between Fifth and Eighth Avenue, 42nd to 59th (December 2026)
+
+About 270 houses in four generated files (`sidehouses.js`, `siderows.js`, `sidecakes.js`, `sidetowers.js`, made by `tools/landmarks/siderows.py`): place, outline, height and setbacks from the City's 3D model, use, year and number of floors from the City's tax lots (PLUTO, NYC Open Data, public). Colour is our tile's; ornament, fire stairs and which shop is where are chance within what is usual for that kind and age, so a single house is right in its bulk but not in its face.
+
+By hand, `js/city/landmarks/sideown.js`, 19 houses, among them **214 W 43rd** (the theatre front of 1903), **4 W 43rd** and **227 W 46th** (two clubhouses that the City's model had given church windows), **556 Fifth Avenue**, **1567 Broadway** and the 44th Street side of the old newspaper building. Outlines and steps are the City's. That 556 Fifth is white with three windows a floor was seen in the government's aerial photos (`tools/photos/air.py`). No open street photo was compared for any of them: the order of arches, piers and doors is from general knowledge and the ornament is a guess.
+
+**The electricity yard on 41st Street** (`substation42`): built again after the State's laser scan of 2017 and the aerial photos (`tools/photos/scan.py`, `air.py`, public domain): three high blocks of bays of 15 m, gaps between them, a spine of 12 m behind and a brick house round a court. The first version was an open yard, which was wrong. Louvres, gates and posters are guesses.

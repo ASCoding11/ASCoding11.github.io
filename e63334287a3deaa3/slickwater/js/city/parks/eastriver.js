@@ -56,6 +56,8 @@
     [[18.3, G, 36.4, W, -4.25, 0], [18.3, G, 36.4, W, -1.65, 0], [76.1, E, 64.4, W, -21, E], [76.1, E, 64.4, W, -18.8, E], [93.2, G, 84.1, E, -24.7, 0], [93.2, G, 84.1, E, -22.3, 0]].forEach(function (s, n) { side(k, s[0], s[1], s[2], s[3], s[4], s[5], n & 1 ? 1 : -1); slope(k, s[0], s[1], s[2], s[3], s[4]); });
     g = at(64.6, -10); k.box(g[0], g[1], 0.3, 17.6, E, W - 0.4, 'pkTeak', { yaw: YAW, plain: true, top: null }); solid(k, 64.4, -18.8, 64.7, -1.2, E, W);
   }
+  // (the City's map has a bench of the street where the long ramp runs)
+  if (RP.Props && RP.Props.clear) RP.Props.clear.push([1499.4, 5866.3, 1.5]);
   K.add('pier15', { near: 260, bench: 'bench', cut: [[1544.5, 5895.5, 12]], forms: [{ q: q4(8, -25, 84.1, -22.2), y: function (x, z) { return ramp(inn(x, z)[0]); }, hid: true, k: 6 }],
     build: [decks, posts, rooms, ways],
     things: function (S, p) {

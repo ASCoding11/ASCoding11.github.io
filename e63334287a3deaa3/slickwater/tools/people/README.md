@@ -58,7 +58,7 @@ made and moved in `js/dogs.js` (no model file). Both say at the top how other pa
 
 ## People further off, and people of whom there are two
 
-`pack.mjs` thins each body twice. `LOD1` is what a player sees most (2 to 17 m): the head keeps 1,300 triangles (1,700 for the cast), everything else is thinned further; the eyeballs are thinned by themselves (110 triangles) and the rims of the lids held, or the lids fall shut. `LOD2` (from 17 m on Medium, drawn by
+`pack.mjs` thins each body twice. `LOD1` is what a player sees most (2 to 17 m): the head keeps 1,300 triangles (1,700 for the cast), everything else is thinned further; the eyeballs are thinned by themselves (110 triangles) and the rims of the lids held, or the lids fall shut. `brow` evens out the directions of the surface over the forehead first, or the noon sun draws a line above the brows. `LOD2` (from 17 m on Medium, drawn by
 `js/crowd.js`) keeps 300 for the head and holds the picture fast (`UVW`), or the dark of an eye's corner is pulled over the cheek. Hair is two layers of the fur there, not the outermost (`groom.py`, `far`), and
 in the crowd a dome with rows going down from it (`shell` in `js/crowd.js`). `tests/change-check.js` shows six people just before and just after each change, enlarged.
 
@@ -68,3 +68,5 @@ in the crowd a dome with rows going down from it (`shell` in `js/crowd.js`). `te
 The finest body casts no shadow of its own: `C.show` in `js/chars.js` keeps `LOD1` there as well, on layer 2, which only the sun's shadow camera sees. `RP.Chars.LEAN = false` turns that off, to compare.
 
 Shaders: `ready` in `js/chars.js` builds what a body needs as soon as it is loaded, `C.also` in `js/wear.js` names what is put on later (pack, hat). A new material for people goes into one of the two; `tests/hitch-check.js` fails if one is first built when somebody is seen.
+
+**Noses, necks and hairlines.** `pack.mjs` brings back noses that stand out too far (`nose()`: a fit to a picture from the front can't see it) and rounds every tip; `neck()` gives the neck the chest's normals where the two skins cross, or the light draws the crossing. `skin.py` paints the hairline soft and takes the photograph's own locks off forehead and temple; `build.py` `even()` takes straight steps out of the body's skin with a median. `tones` in the GLB (skin, then hair paint, linear) let `shadeOwn` in `js/chars.js` tell how far a point of the scalp is painted: the picture's alpha can't say it, `js/squeeze.js` drops it. Changing `skin.py` or `build.py` means building all 77 again (about 10 minutes, four at a time).

@@ -64,8 +64,9 @@
   /* What a car sells for: its price times core.saleMult, or if that is more a share of what the shop earns: secs[tier] seconds of it, so a
      full lot stays about a fifth of the income however big the business is (dearer cars find buyers more rarely). cost: what the dealer asks for
      stock and wrecks grows with it: their list price is at least this share of that. hand: that many
-     times more for a car you restored yourself from the first stage to the last (your time, not a restorer's). */
-  D.TRADE = { secs: [0, 0.25, 0.34, 0.5, 0.7, 1.05, 1.6, 2.4], hand: 10, cost: 0.5 };
+     times more for a car you restored yourself from the first stage to the last (your time, not a restorer's); and while a car still sells
+     for its plain price, handList times that: the bonus is there from the first car you do, not only once the business is big. */
+  D.TRADE = { secs: [0, 0.25, 0.34, 0.5, 0.7, 1.05, 1.6, 2.4], hand: 10, handList: 2, cost: 0.5 };
 
   /* Service jobs. work: seconds of work at speed 1 (the player, before tools); pay before multipliers; rep: rep
      points; need: a pad that must be built; lvl: reputation level. A customer asks for one of the jobs open to the
@@ -218,10 +219,11 @@
   // more hands stop mattering once the divisions earn most of the money (measured in shop/PRICING.md). hands: each Extra Hands.
   // auto: Auto-Collect; with 1.5 or more, every pass together mostly finishes the game in under 1.7 days.
   D.PERK = { auto: 1.4, speed: 1.4, vip: 1.2, hands: 1.35 };
-  // The foreman buys the cheapest upgrade or training every `every` seconds, for at most a share of your cash (budgets). While you
+  // The foreman buys the cheapest upgrade or training every `every` seconds, for at most a share of your cash (budgets), once you have told him
+  // how to spend (core.foreAsk), and never out of the price of the building you are working towards (core.foreKeep). While you
   // are away he spends at most `away` of what comes in and never touches what you left, and once you are back you have `first` seconds
   // to spend before he goes on. (Nothing at all while you are away opened the Estate 57% and Motor Valley 44% sooner.)
-  D.FOREMAN = { every: 5, budgets: [0.1, 0.25, 0.5], first: 60, away: 0.8 };
+  D.FOREMAN = { every: 5, budgets: [0.1, 0.25, 0.5], first: 60, away: 0.25 };
 
   /* Upgrades with levels (bought with x1, x10, x25, x100, next milestone or max). Each level multiplies by
      (1 + per); every milestone doubles it. */
@@ -270,7 +272,7 @@
      WRECKS: the cars in the order they come, and their jobs: [kind, bits]. The bits of engine, bed and wheels are the parts
      wrecks.js draws for that car (and one more to start the engine), those of clear its junk and then the six sides to hose down, those of rust,
      paint (primer, then color) and shine the sides, those of dents the dents, and those of the seat its seams and then six buttons. */
-  D.BARN = { need: 'resto', first: 3, every: [[30, 5], [41, 10]], per: 0.01, prize: 120, least: 5000, seats: ['#8a3b22', '#f3e7cf', '#c22f3d', '#1f5f8f', '#2b2f3a', '#e8a63a'], at: [-87, -22] };
+  D.BARN = { need: 'resto', first: 3, every: [[30, 5], [41, 10]], per: 0.05, prize: 120, least: 5000, seats: ['#8a3b22', '#f3e7cf', '#c22f3d', '#1f5f8f', '#2b2f3a', '#e8a63a'], at: [-87, -22] };
   D.WRECKS = [
     { id: 'wren', jobs: [['clear', 15], ['rust', 6], ['engine', 8], ['paint', 12], ['wheels', 8]] },
     { id: 'magpie', jobs: [['clear', 16], ['dents', 8], ['rust', 6], ['engine', 9], ['paint', 12], ['bed', 7], ['wheels', 8]] },
