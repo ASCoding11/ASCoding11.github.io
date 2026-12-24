@@ -33,10 +33,15 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       of helper (`STAFF`, with training costs), `TRAIN`, `PAYROLL`, `BARN` and `WRECKS` (the old barn), `STAGE_PAY`,
       `CHANGE`, `CASHIER`, `DETAIL`, `SLACK`, `FOREMAN`, `OFFLINE`, upgrades, restoration stages, customization, 2
       races, contracts, 9 Founder upgrades (with `LEGACY`, `FOUND_POW` and `FOUND_MIN` for the Founder bonus), `CUP`
-      (the Grand Cups), `PERK` (what each pass adds to sales), 71 objectives with rewards (after `aurora` the long way to the end of the game: late buildings and things you count, `k` and `n`, `core.objCount`; they pay `OBJ_LATE` seconds of income, one done early goes by without a word, and no car goal may ask for more than the 29 cars there are without a pass; `opt`: only a suggestion,
+      (the Grand Cups), `PERK` (what each pass adds to sales), 71 objectives with rewards (after `aurora` the long way
+      to the end of the game: late buildings and things you count, `k` and `n`, `core.objCount`; they pay `OBJ_LATE`
+      seconds of income, one done early goes by without a word, and no car goal may ask for more than the 29 cars
+      there are without a pass; `opt`: only a suggestion,
       dropped once the one after it is done; `ready`: what the founding goal says while the gold button shows),
       `CAR_STEPS`, `CAR_BONUS` and `TRADE` (what a car of your own adds, what a sold one brings),
-      `WORTH`/`BACK`/`PLANS` (when a new company is worth it, how a big building or Cup you can pay for within `FIRST` seconds goes before it, `core.foundFirst`: the gold button and its banner wait ten minutes at most and the card says so, how long it takes to catch up, the half-price
+      `WORTH`/`BACK`/`PLANS` (when a new company is worth it, how a big building or Cup you can pay for within `FIRST`
+      seconds goes before it, `core.foundFirst`: the gold button and its banner wait ten minutes at most and the card
+      says so, how long it takes to catch up, the half-price
       buildings), `CON_GROUP`/`CON_PAY`/`CON_REST`/`CON_SERVE` (contracts), `OBJ_SECS`, `ACH_FP`, 22 achievements,
       and the rush settings `COMBO`, `LUCKY` and `GIFT`. Adding a car or pad needs no other change; a new pad also
       wants a place in `world.js`'s `PADPOS`.
@@ -72,7 +77,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       ground you can reach. `test.js` builds the whole town pad by pad and walks to every pad, helper, wreck, job
       and gift at each step, so a place nobody can reach fails there. It also draws the neon pads with bouncing
       price cards, beams and arrows, bunting, balloons, the coin pile and price tag on the register, gift boxes, the
-      chevron trail, sparkles, confetti, and the bouncy pop-in of new buildings. `W.leaves()` lists every tree's round top (make trees with `potted()`, not `M.tree`), which `W.camPlace` keeps the camera out of and away from.
+      chevron trail, sparkles, confetti, and the bouncy pop-in of new buildings. `W.leaves()` lists every tree's round
+      top (make trees with `potted()`, not `M.tree`), which `W.camPlace` keeps the camera out of and away from.
     - `way.js` (`GH.Way`): the way the arrow and the chevrons follow. A 1 m map of what `W.collide` says (one for
       walking, one for a car, which prefers roads and in a race hardly leaves them) and A* over it, a few
       milliseconds a frame at most, again only when the place moves, the town changes or you leave the way;
@@ -112,7 +118,9 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       behind you, over the wall if that is enough, and pulls in only as far as it must; fast in, slow out; where a
       building is still in front of you, a flat blue outline of you shows through it, `M.ghost` on the player and
       `M.solid` on every building) and the player eases into a run and squashes on landing; screen shake is
-      trauma-based (the amount squared, summed sines) and Settings can turn it off. On a phone held sideways (landscape, 500 px and less) the goal box, race clock, messages and speedometer all keep to the edges, clear of you and the car in the middle; the next building (`#gNext`) then shows only when you can pay for it.
+      trauma-based (the amount squared, summed sines) and Settings can turn it off. On a phone held sideways
+      (landscape, 500 px and less) the goal box, race clock, messages and speedometer all keep to the edges, clear of
+      you and the car in the middle; the next building (`#gNext`) then shows only when you can pay for it.
 - **Look.**
   - The renderer has no sRGB output and no tone mapping, so the colours in the code reach the screen as written.
     Both had washed the palette out to pastel.
@@ -136,9 +144,11 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     pavilion, car elevator tower, cliffside estate, private marina, then Motor Valley: the valley and its toll road,
     design studio, engine plant, wind tunnel, motor museum, gigaplant and, last, the Grand Arena (stands with a
     crowd, a gate with two towers and a gold cup over the sign).
-  - **Grand Cups** (`D.CUP`), the goal that never runs out: once the Grand Arena stands, its pad sells a cup for
-    11.2ac x 1.4 a cup. Each adds 10% to all income for good and is kept when you found a new company (`S.cups`);
-    the arena's board and trophies count them.
+  - **Grand Cups** (`D.CUP`), the goal that never runs out: once the Grand Arena stands, its pad sells the next cup:
+    four that lead up (`first`), then 500ac x 1.18 a cup, about one a visit (until `D.BAL` 5 it was 11.2ac x 1.4, six
+    in one visit; a company begun under those prices keeps whichever is lower, `was` and `S.midRun` 3). Each has a
+    name and a colour (`D.CUPS`, twelve, then again as II, III). Each adds 10% to all income for good and is kept when
+    you found a new company (`S.cups`); the arena's board and trophies count them.
   - Departments:
     - Service: bays and jobs.
     - Restoration: 5 stages, each buys its parts when it starts. Keep the car or send it to the showroom. Do every
@@ -188,11 +198,21 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     company once), the six of the old barn, eight late ones that come with the last buildings (Duchess with the
     tower, Longfellow the limousine with the estate, Barnacle the boat car, Thunderfoot the monster truck, Firebrand
     the hot rod, Comet the rocket car, Slipstream the racing car and the Golden Kettle; `late: true`: never a
-    customer's, never a prize, never a wreck), and the Founder 01 (a look, see the shop). Names and shapes are invented; there are
+    customer's, never a prize, never a wreck), and the Founder 01 (a look, see the shop). Names and shapes are
+    invented; there are
     no real brands.
 - **The rush.**
   - **Combo** (`D.COMBO`): each car you finish yourself within 9 s of the last adds x0.1 to its pay, up to x2.0. A
-  - **Work by hand** (`D.HAND`, December 2026). Beside a shop that earns a trillion a second your own repairs used to be worth nothing from day 4 on, so everything you do yourself has a floor that is a share of the current income. Repairs: a fifth of what the shop earns in the seconds you worked, times the combo. Restoring a whole car takes at least 30 s with any tools and pays three minutes of income on the spot; that prize grows back in about 3 hours, away or not (`S.handW`). Contracts: 16 to 50 s of income more for your own part (`a.m`; races count whole). The crew steps back from the bay you stand at, also when a mechanic is hired for it, and comes back after 8 s without work. This money is `'hand'` in `earn`: it stays out of the averages it is sized by. Measured in ten minutes from saves of days 2 to 14, against somebody who only watches: repairs x1.3, restoring x1.1 to x1.3, contracts x1.2 to x1.7 (before: x1.00, x1.00, x1.2). With somebody who works like that all the time the Grand Arena stands on day 9.7 (9.4 to 10.4, six seeds; 10.3 before).
+  - **Work by hand** (`D.HAND`, December 2026). Beside a shop that earns a trillion a second your own repairs used to
+    be worth nothing from day 4 on, so everything you do yourself has a floor that is a share of the current income.
+    Repairs: a fifth of what the shop earns in the seconds you worked, times the combo. Restoring a whole car takes at
+    least 30 s with any tools and pays three minutes of income on the spot; that prize grows back in about 3 hours,
+    away or not (`S.handW`). Contracts: 16 to 50 s of income more for your own part (`a.m`; races count whole). The
+    crew steps back from the bay you stand at, also when a mechanic is hired for it, and comes back after 8 s without
+    work. This money is `'hand'` in `earn`: it stays out of the averages it is sized by. Measured in ten minutes from
+    saves of days 2 to 14, against somebody who only watches: repairs x1.3, restoring x1.1 to x1.3, contracts x1.2 to
+    x1.7 (before: x1.00, x1.00, x1.2). With somebody who works like that all the time the Grand Arena stands on day
+    9.7 (9.4 to 10.4, six seeds; 10.3 before).
     chip with a draining bar shows it, and a banner appears at x1.5 and x2.0. Staff work never combos. The objective
     is separate (`core.combo.row`): 3 cars in a row by yourself, each within 25 s of the last, and it passes by
     itself once a mechanic holds every bay.
@@ -556,8 +576,10 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     - The percentages (`D.PERK`) are there because late on most income comes from the divisions, which crew, speed
       and customers don't touch: without them those passes did nothing after day 2.
     - offline makes away time 100% with a 6 h cap.
-    - car adds the Founder 01 (black and gold whatever its paint, gold rims, `founderTrim` in `models.js`, never
-      sellable).
+    - car adds the Founder 01 (gold rims, `founderTrim` in `models.js`). It is no longer sold: since 24 December 2026
+      the car is a Legendary look, `gh-car-founder-car`, that comes only out of the Garage's drops
+      (`shop/catalog/gearhead.js`, `js/looks.js`, `core.lookCar`), and whoever has the old pass keeps it (`GONE` in
+      `tycoon-shop.js`). It drives like the best of your own cars (`core.driveStats`), so it is only a look.
   - `core.addBoost(id, mult, seconds)`: saved; the same id extends it. The HUD shows the time left, and it counts
     down while away.
   - `core.cashFor(seconds)` = seconds x max(`core.steadyRate()`, 0.5 + this company's earnings / 3000). The steady

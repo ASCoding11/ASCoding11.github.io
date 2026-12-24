@@ -33,7 +33,9 @@ three.js (the site's r187 build, `/lib/three/r187/three.min.js` with its r128 la
 for bright colours), then `../autores.js`, `../tycoon.js`, `../wallet.js`, `../tycoon-shop.js` and
 `../tycoon-ads.js`. There is no Firebase and no rooms; `stats.js` (`data-game="heartwood"`) tracks play time, with
 its board in the Settings card (`data-board-in="#boardHost"`). The title card is for the first visit; a player who
-is back goes straight to the camp (`startGame(true)`), and the sound starts with their first tap or key. On a low screen (landscape, 520 px and less) the order choice hides the goal box (`body.pks`) and messages show one at a time at the top, so you always see your character.
+is back goes straight to the camp (`startGame(true)`), and the sound starts with their first tap or key. On a low
+screen (landscape, 520 px and less) the order choice hides the goal box (`body.pks`) and messages show one at a time
+at the top, so you always see your character.
 
 - **Files.** `index.html` holds the markup, styles, HUD and the title, welcome-back, Crew, Legacy, Makers' House and
   settings cards. Scripts, all from `js/`: `data.js` (everything tunable in `HW.DATA`: woods, areas, trees,
@@ -98,7 +100,10 @@ is back goes straight to the camp (`startGame(true)`), and the sound starts with
   unlocks (`D.UPG`, `D.SHEDS`; `world.js drawSheds`): the Tree nursery (Autumn Hills, trees grow back 5% faster a
   level), the Drying kiln (Redwoods, +5% on every sale) and the Carving bench (Ember Canyon, +8% on furniture). Once
   starwood is planted the **Great Lodge** pad opens in the Autumn Hills: each floor is +10% on every sale for good,
-  costs 2.2 times the last, never runs out, comes in three parts since December 2026 (`D.LODGE.parts`: walls, windows, then its room, one of eight in turn, with something of it on the balcony, `balcony` in `yard.js`; a level of the pad is one part, and `lodgeParts` in `core.js` turns an older save's floors into three each), is drawn on top of the others and stays up in every new camp.
+  costs 2.2 times the last, never runs out, comes in three parts since December 2026 (`D.LODGE.parts`: walls, windows,
+  then its room, one of eight in turn, with something of it on the balcony, `balcony` in `yard.js`; a level of the pad
+  is one part, and `lodgeParts` in `core.js` turns an older save's floors into three each), is drawn on top of the
+  others and stays up in every new camp.
 - **The Makers' House** (`D.MAKERS`, `D.HALL`, `core.hall`, saved as `hall`), between the Autumn Hills and the Giant
   Redwoods, in the east of the Oak Forest: three floors, $20M, $44.7M and $100M, and on each one maker moves in, out
   of five. Who is the player's choice, and it lasts until the next camp, which chooses again: the Carver (furniture
@@ -156,7 +161,10 @@ is back goes straight to the camp (`startGame(true)`), and the sound starts with
   - The 24 presents stand in the camp for good, in every new camp too, and each is +1% on every sale (`per`). Each
     does something when you come near (`near`, 1.7 m unless it says otherwise): the drum drums, the jumping sheet
     throws you up, the hens run. Add new ones only at the end of `gifts`, away from pads and paths (`test.js`
-    checks). `Tycoon.labels()` puts the screen-reader names and hints of buttons inside `data-noi18n` into the player's language; call it once at the end of a game's start. In Spanish text for these games write thousands without a point (1000T), because the money is drawn with a point for tenths. Events: `boatNew`, `boatWish`, `load`, `boatNo` (the wrong goods, said once a visit), `boatOff`,
+    checks). `Tycoon.labels()` puts the screen-reader names and hints of buttons inside `data-noi18n` into the
+    player's language; call it once at the end of a game's start. In Spanish text for these games write thousands
+    without a point (1000T), because the money is drawn with a point for tenths. Events: `boatNew`, `boatWish`,
+    `load`, `boatNo` (the wrong goods, said once a visit), `boatOff`,
     `boatIn`, `gift`.
   - In a scripted fortnight all 24 are there after about eight days (30 minutes of loading in all).
 - **Over the river** (`js/river.js`, `js/bank.js`, `D.FAR`, `core.river`, saved as `far`). Two things for your own
@@ -231,7 +239,10 @@ is back goes straight to the camp (`startGame(true)`), and the sound starts with
   - Pass a label's priority as `label(id, cls, html, x, y, z, pri)`: under 2 is always shown, -1 takes no part, and
     the default is 10 + its distance from you.
 - **Chopping.** A sideways swing at the trunk, like a real lumberjack, not an overhead chop: both hands out front
-- **Your own work** (`D.HAND`, December 2026). The seconds you walk and chop, and up to 40 s of serving after your last step, are paid with a third of the camp's average income (`S.inc`) the moment they lead to something: a tree felled, wood handed in, a customer served (`handPay`, event `hand`). It is on top of what the wood brings and out of the average it is taken from.
+- **Your own work** (`D.HAND`, December 2026). The seconds you walk and chop, and up to 40 s of serving after your
+  last step, are paid with a third of the camp's average income (`S.inc`) the moment they lead to something: a tree
+  felled, wood handed in, a customer served (`handPay`, event `hand`). It is on top of what the wood brings and out of
+  the average it is taken from.
   and angled down, the axe turned flat (`u.axe.rotation` z = π while chopping, back to its carry angle otherwise),
   the shoulders wind the axe round behind the axe-hand side, then sweep it flat into the trunk with the blade
   leading, a short follow-through, feet planted and the head kept on the tree; contact is at the end of the swing
