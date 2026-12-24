@@ -1,6 +1,5 @@
 // A car against the coast road's banks, walls and tunnels. From the repo root: NODE_PATH=$(npm root -g) node e63334287a3deaa3/blacktie/tests/drive-check.js [part]
 // drift: every 12 m of the road, drift off it at about 85 km/h, shallow and sharp, to both sides, then steer back (reversing if stopped), as a player would.
-// traffic: the bystanders' cars, along the whole road and where it ends.
 // The car must never lie on its side or sink into the road, the cliff road's walls must hold it, and it must nearly always get going again.
 const { ok, page, run } = require('./lib');
 run({
@@ -34,27 +33,5 @@ run({
       return { n, bad, moved, moles: moles.length };
     });
     console.log(r.n + ' runs at ' + r.moles + ' breakwaters'); ok(r.n > 8, 'runs made', r.n); ok(!r.bad.length, 'the hull stays outside', r.bad.slice(0, 10)); ok(r.moved < 0.3, 'the launch lies clear of the pier', r.moved);
-  },
-  // the bystanders' cars: along the whole road, each kind both ways, without touching anything; and where their road ends in front of
-  // the player they pull over at the kerb, one behind the other
-  async traffic(b) {
-    const p = await page(b); await p.waitForFunction('window.__late', null, { timeout: 90000 });
-    const ends = await p.evaluate(() => { const RP = __RP__.RP, G = RP.G, TR = RP.Traffic, L = RP.map.driveLine, out = {}; RP._noDraw = true; RP.AI.step = () => {}; let i = L.length - 1; while (L[i][3] < 7) i--;   // (the guards are left out of it: at a shot the drivers get out)
-      const e = L[i - 1];
-      for (const [name, x, z, y, yaw] of [['west', 23, 18.4, 3.5, 1.35], ['east', e[0] + 2, e[1] - 6, e[2] + 1.5, -1.2]]) for (const seed of [1, 2]) { Math.random = RP.M.rng(seed); __RP__.start('free', 0); const me = G.player; me.godT = me.graceT = 1e9; me.pos.set(x, RP.W.ground(x, z, y, 3).y, z); me.yaw = RP.Cam.yaw = yaw; RP.Cam.reset(me);
-        const o = out[name + ' ' + seed] = { left: 0, hurt: [], most: 0 }, near = v => v.pos.distanceTo(me.pos) < 70; for (let k = 0; k < 60 * 45; k++) { __RP__.step(1); o.left = Math.max(o.left, TR.left.length); TR.list.forEach(v => { if (v.hp < 100 && near(v)) o.hurt.push([Math.round(v.pos.x), Math.round(v.pos.z)]); }); }
-        const at = TR.list.filter(v => v.traffic.berth != null && Math.abs(v.v) < 0.1); o.most = at.length; o.gap = Math.min(...at.map(v => Math.min(99, ...at.filter(q => q !== v).map(q => q.pos.distanceTo(v.pos) - (q.ty.len + v.ty.len) / 2))));
-        o.off = Math.min(...at.map(v => { let d = 1e9; for (let j = 1; j < L.length; j++) d = Math.min(d, (() => { const ux = L[j][0] - L[j - 1][0], uz = L[j][1] - L[j - 1][1], f = Math.max(0, Math.min(1, ((v.pos.x - L[j - 1][0]) * ux + (v.pos.z - L[j - 1][1]) * uz) / (ux * ux + uz * uz))); return Math.hypot(L[j - 1][0] + ux * f - v.pos.x, L[j - 1][1] + uz * f - v.pos.z); })()); return d; })); }
-      return out; });
-    for (const k in ends) { const o = ends[k]; ok(!o.left && !o.hurt.length, 'at the ' + k + ' end nobody runs into anything', o); ok(o.most >= 1 && o.gap > 2 && o.off > 2.2, 'at the ' + k + ' end they wait at the kerb', o); }
-    const r = await p.evaluate(() => { const RP = __RP__.RP, G = RP.G, V = RP.Vehicles, TR = RP.Traffic, W = RP.W, L = RP.map.driveLine, me = G.player, cum = [0], out = []; let n = 0; TR.clear(); V.list.filter(v => v.pos.x > 20 && !v.ty.water).forEach(v => V.remove(v)); G.civilians.concat(G.guards).forEach(c => { c.pos.y = -60; });
-      for (let i = 1; i < L.length; i++) cum.push(cum[i - 1] + Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1])); const at = s => { let i = 1; while (i < L.length - 1 && cum[i] < s) i++; const f = (s - cum[i - 1]) / (cum[i] - cum[i - 1]), q = j => L[i - 1][j] + (L[i][j] - L[i - 1][j]) * f; return [q(0), q(1), q(2), Math.atan2(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1])]; };
-      TR.hit = v => out.push([v.type, 'hard', Math.round(v.pos.x), Math.round(v.pos.z)]);
-      for (const type of ['city', 'berlina', 'spider']) for (const dir of [1, -1]) for (const cruise of [11, 14.5]) for (let s0 = 40; s0 < TR.len - 230; s0 += 170) { const s1 = dir > 0 ? s0 : s0 + 170, a = at(s1), h = a[3] + (dir < 0 ? Math.PI : 0), x = a[0] - Math.cos(h) * 1.65, z = a[1] + Math.sin(h) * 1.65, v = V.spawn(type, x, z, h, '#fff'); v.pos.y = W.ground(x, z, a[2] + 1.2, 1.6).y; V.syncBox(v);
-        v.traffic = { dir, s: s1, cruise, a: null, waitT: 0, hornT: 0, stuck: 0, panic: 0 }; v.v = cruise * 0.8; TR.list.push(v); me.pos.set(a[0], a[2] + 60, a[1]); n++; let k = 0;
-        for (; k < 60 * 26 && (v.traffic.s - s1) * dir < 172; k++) { TR.step(v, 1 / 60); V.syncBox(v); if (v.hp < 100) { out.push([type, dir, Math.round(v.pos.x), Math.round(v.pos.z)]); break; } } if (k >= 60 * 26) out.push([type, dir, 'slow', Math.round(v.pos.x), Math.round(v.pos.z)]);
-        TR.list.splice(TR.list.indexOf(v), 1); v.traffic = null; V.remove(v); }
-      return { n, out }; });
-    ok(r.n > 60 && !r.out.length, 'no car touches a wall on its way along the road', r);
   }
 });

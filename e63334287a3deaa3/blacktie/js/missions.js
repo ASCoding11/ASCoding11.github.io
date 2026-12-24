@@ -241,7 +241,7 @@
       guard('sentry', 8, -30, -2.4); guard('sentry', -12, -8, 2.6, { patrol: [V(-12, -8), V(6, -8), V(6, -34), V(-12, -34)] });
       guard('sentry', 28.5, 27.2, Math.PI); guard('enforcer', 18, 30, 2.8, { patrol: [V(18, 30), V(34, 30), V(35, 70), V(18, 30)] });
       guard('sentry', -134, 11, Math.PI / 2); guard('sentry', -134, 15.5, Math.PI / 2); guard('enforcer', -168, 50, 0, { patrol: [V(-180, 50), V(-155, 52)] }); guard('elite', -170, 30, Math.PI);
-      guard('enforcer', 97.2, 25.1, -1.6); guard('sentry', 93.6, 24.1, -0.9);   // (on the verge: traffic would wait behind a man in the lane)
+      guard('enforcer', 96, 27, -1.6); guard('sentry', 92, 25, -1.6);
       m.high = guard('marksman', 138.4, 52.4, -2.2, { y: W.terrainH(140, 54) + 13 });   // on the Saracen tower's top (he used to hang in the air beside it)
       guard('sentry', -9, -84, 0, { patrol: [V(-9, -84), V(-12, -118), V(-9, -84)] });
       for (var i = 0; i < 8; i++) RP.AI.spawnCiv({ x: -13 + (i % 2) * 2.5, z: -32 + i * 3 }, { talk: i % 3 !== 0, wander: 4 });

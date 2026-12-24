@@ -4,8 +4,7 @@
  *   careless     one who runs at him, one who stands still, one who walks away, and one who loses him and picks up the trail: each ends, with a reason
  *   beats        the seven things between the arch and the cathedral (tailbeats.js): each done wrong by itself, and it is still won; each costs what it
  *                should; their clocks agree at 60, 30 and 15 frames a second; a checkpoint keeps them
- *   missed       a choice left open by losing him still counts once he is found again (unseeded: far behind after that, the bot now and then loses him
- *                once more by itself further on, `all`, which is no fault)
+ *   missed       a choice left open by losing him still counts once he is found again
  *   wary         mistakes add up: two and then right wins, three loses and says why in both languages, a retry comes back at one and can be won from every
  *                checkpoint, and somebody who is always wrong never finishes, however often they try; one slip is paid for once; four on Easy; by the clock
  *   rate         the meter, the time out of sight and the listening come to the same numbers at 60, 30 and 15 frames a second
@@ -81,8 +80,8 @@ run({
   async missed(b) {
     const p = await open(b);
     for (const id of ['paper', 'twin', 'shade', 'door', 'cut', 'hail', 'walk']) {
-      const r = await p.evaluate(id => { let hit = 0, end = null, lost = 0; RP.Run.cp = 0; RP.Run.cpPos = null; RP.Run.cpS = null; __RP__.start('tail');
-        const r = BOT.run({ fps: 30, wrong: [id], max: 420, at: (S, tl) => { if (!hit && tl.bt[id] === 0 && S < 4 && !tl.cold) { hit = 1; RP.Tail.chill(RP.G.mission); lost = tl.lost; } if (S === 4 && !end) end = tl.bt[id]; } }); return { hit, end, most: r.most, lost, all: r.lost, won: r.won }; }, id);
+      const r = await p.evaluate(id => { let hit = 0, end = null; RP.Run.cp = 0; RP.Run.cpPos = null; RP.Run.cpS = null; __RP__.start('tail');
+        const r = BOT.run({ fps: 30, wrong: [id], max: 420, at: (S, tl) => { if (!hit && tl.bt[id] === 0 && S < 4 && !tl.cold) { hit = 1; RP.Tail.chill(RP.G.mission); } if (S === 4 && !end) end = tl.bt[id]; } }); return { hit, end, most: r.most, lost: r.lost }; }, id);
       console.log('missed', id, JSON.stringify(r)); ok(r.hit && r.end === -1 && r.most >= 1 && r.lost === 1, id + ': he is lost while it is asked, found again, and it still counts as a mistake', r);
     }
   },
@@ -243,7 +242,7 @@ run({
     for (const lang of ['en', 'es']) for (const [w, h, touch] of [[1366, 768, 0], [844, 390, 1], [667, 375, 1], [390, 844, 1]]) {
       const p = await page(b, { w, h, touch, init: `localStorage.setItem('lang:v1','${lang}')` }), at = `${w}x${h} ${lang}: `, shot = async n => { if (!SHOTS) return; await p.evaluate(() => { RP._noDraw = false; if (RP.G.running && !RP.G.paused) __RP__.step(1); RP._noDraw = true; }); await p.screenshot({ path: `${SHOTS}/tail-${n}-${w}-${lang}.png`, timeout: 120000 }); };
       await p.addStyleTag({ content: '*{transition:none!important}' }); await p.waitForTimeout(1500);   // (the loading screen has gone)
-      let r = await p.evaluate(() => { RP._noDraw = true; document.getElementById('btnPlay').click(); const L = document.getElementById('missionList'), c = [...L.querySelectorAll('.mcard')], k = c.map(e => e.dataset.m), out = []; c.forEach(e => { e.scrollIntoView({ block: 'nearest' }); const q = e.getBoundingClientRect(); if (q.left < -1 || q.right > innerWidth + 1 || e.scrollWidth > e.clientWidth + 1) out.push(e.dataset.m); }); L.scrollTop = 0; return { k, out }; });
+      let r = await p.evaluate(() => { RP._noDraw = true; document.getElementById('btnPlay').click(); const L = document.getElementById('missionList'), c = [...L.querySelectorAll('.mcard:not(.day)')], k = c.map(e => e.dataset.m), out = []; c.forEach(e => { e.scrollIntoView({ block: 'nearest' }); const q = e.getBoundingClientRect(); if (q.left < -1 || q.right > innerWidth + 1 || e.scrollWidth > e.clientWidth + 1) out.push(e.dataset.m); }); L.scrollTop = 0; return { k, out }; });
       ok(!r.out.length && r.k.slice(0, 6).join() === 'villa,piazza,chase,tail,door,free', at + 'five missions in the list', r); await shot('list');
       for (const [n, step] of [['who', 0], ['follow', 1], ['cold', 2], ['meet', 4], ['choice', 5]]) {
         r = await p.evaluate(([n, step]) => {
