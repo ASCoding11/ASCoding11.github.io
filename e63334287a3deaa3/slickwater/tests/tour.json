@@ -817,6 +817,8 @@
 {"area": "lowereast", "name": "The Stanton substation on Essex Street", "at": [1880, 2, 3602, 270, 8, 60]},
 {"area": "lowereast", "name": "Tenth Avenue and 18th Street from the High Line: yellow corner, black and white tower, blue folded glass", "at": [-836, 9, 2146, 62, 8, 55]},
 {"area": "lowereast", "name": "Ludlow Street: the side of the old Canal Street cinema", "at": [1900, 2, 4350, 120, 15, 85]},
+{"area": "lowereast", "name": "Seward Park: the Hester Street arch and the iron fence", "at": [1972, 2, 4279, 95, 5, 75]},
+{"area": "lowereast", "name": "Seward Park: the climbing frames with teal roofs", "at": [2016, 2.2, 4334, 40, 4, 75]},
 {"area": "villages", "name": "tavern Hudson and West 11th", "at": [-303, 1.7, 2985, 240, 10]},
 {"area": "villages", "name": "111 Perry at Hudson", "at": [-289, 1.7, 3062, 295, 18]},
 {"area": "villages", "name": "Washington Sq E and W 4th", "at": [704, 1.7, 3208, 60, 14]},
