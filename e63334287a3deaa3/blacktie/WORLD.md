@@ -189,7 +189,7 @@ Measured in this repo's test browser (software drawing, so only counts are meani
 The first start of the villa also works out its lamplight, once a page: about 0.7 s in that browser.
 
 Low has a budget, about 115 draw calls and 285,000 triangles for most views, and `tests/draw-check.js` holds it to that. Run it after adding
-anything to the map. The squares of the sun's shadows come on top: at most one a picture, 24 calls and 60,000 triangles at the worst on Low along
+anything to the map. The squares of the sun's shadows come on top: at most one a picture, 27 calls and 60,000 triangles at the worst on Low along
 the coast road (34 and 156,000 on Medium), and most pictures need none. `tests/sun-check.js` holds them to that, and checks that whatever something
 solid stands in front of is in the shade, and that people's and cars' shadows on Low have the shape their own triangles would throw.
 
