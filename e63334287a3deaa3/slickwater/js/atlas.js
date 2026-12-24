@@ -434,9 +434,11 @@
     var p = RP.G.player && RP.G.player.pos, b = null, bd = 1e9; if (o.sort !== 'u' || !RP.Subway || !RP.Subway.stops) return null;
     RP.Subway.stops().forEach(function (s) { if (Math.hypot(s.x - o.x, s.z - o.z) > 320 || !s.lines.some(function (l) { return (o.lines || '').indexOf(l) >= 0; })) return; s.ways.forEach(function (w) { var d = Math.hypot(w[0] - o.x, w[1] - o.z); if (d > 260) return; d += p ? Math.hypot(w[0] - p.x, w[1] - p.z) * 0.5 : 0; if (d < bd) { bd = d; b = w; } }); }); return b;
   };
+  // doors that aren't on the side of the nearest street (as in js/rooms/daisys.js, longshelf.js and chromediner.js)
+  var DOORS = { littleIsland: [-903, 2587], bigStore: [172, 866], strand: [924.5, 2611], empireDiner: [-812.5, 1804.7] };
   A.foot = function (o) {
     var w = A.stairs(o); if (w) return [w[0], w[1]];
-    var g = o.key === 'littleIsland' ? { door: [-903, 2587] } : RP.PLACES[o.key]; if (g && g.door) return [g.door[0], g.door[1]]; var L = R.near(o.x, o.z, 170).filter(function (h) { return h.e.kind !== 'ramp' && h.e.kind !== 'highway' && h.e.kind !== 'deck'; }), h = L[0]; if (!h) return [o.x, o.z]; var p = R.at(h.e, h.s, 0, {}), d = h.d || 1, k = Math.min(d, h.e.w / 2 + 1.5); return [p.x + (o.x - p.x) / d * k, p.z + (o.z - p.z) / d * k];
+    var g = DOORS[o.key] ? { door: DOORS[o.key] } : RP.PLACES[o.key]; if (g && g.door) return [g.door[0], g.door[1]]; var L = R.near(o.x, o.z, 170).filter(function (h) { return h.e.kind !== 'ramp' && h.e.kind !== 'highway' && h.e.kind !== 'deck'; }), h = L[0]; if (!h) return [o.x, o.z]; var p = R.at(h.e, h.s, 0, {}), d = h.d || 1, k = Math.min(d, h.e.w / 2 + 1.5); return [p.x + (o.x - p.x) / d * k, p.z + (o.z - p.z) / d * k];
   };
   RP.on('start', function () { setTimeout(function () { A.load().catch(function () {}); }, 9000); });
 })();
