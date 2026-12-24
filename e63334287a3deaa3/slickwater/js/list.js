@@ -269,6 +269,7 @@
       city/landmarks/eastsideturtle
       city/landmarks/eastsidepublic
       city/landmarks/eastsidecut
+      city/landmarks/eastsideflags
       city/landmarks/chelseatalldata
       city/landmarks/chelseatall
       city/landmarks/mideast-talldata
