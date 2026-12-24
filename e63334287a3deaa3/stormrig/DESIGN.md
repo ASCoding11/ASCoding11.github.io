@@ -159,6 +159,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   themselves. One draw for all of them. An effect with a file of its own takes its light, blending and depth test from `F.kit` (`F.HAZE` for the haze), so it sits in the picture like the rest.
 * **Whoever is fast on the water leaves a wake** (`SR.Wake`, wake.js): two torn sheets thrown up beside them, and a white trail that is not laid on the sea but read by it, from a small
   picture seen from above (`tWake` in water.js). So it rides the waves and never cuts through a crest. `SR.Wake.boat(long, half)` is the same for a boat, whose bow throws more when it meets a wave.
+  In a picture higher than it is wide the sheets thin out from 9 m on (`uTall`): half of such a picture is what lies right under the eye, and it was all white.
 * **The Penny Light's glass** is `SR.Fresnel` (fresnel.js): rings and bull's-eyes worked out in the shader, one mesh. Its flare swells when the beam comes round to the eye (`air` in coast.js).
   A light cone looked into from beside its lamp runs out softly; it never ends in a ball.
 * **A camera close to the sea rides over what passes**: `SR.Water.over(x, z)` is how much higher than the sea it has to be there.
