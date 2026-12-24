@@ -49,6 +49,12 @@
   function own(m, id) { var o = RP.save.goals; return obj(o) && Object.prototype.hasOwnProperty.call(o, m) && Array.isArray(o[m]) ? o[m].indexOf(id) >= 0 : false; }
   G.has = own;
   G.count = function (m) { return LIST[m].filter(function (g) { return own(m, g.id); }).length; };
+  // everything there is to earn: each extra goal, and each job's bronze, silver and gold. Only read from the save, never kept in it
+  G.total = function () {
+    var a = 0, b = 0; for (var m in LIST) { a += G.count(m); b += LIST[m].length; }
+    RP.missions.order.forEach(function (id) { var d = RP.missions.list[id], r = RP.save.done[id], v = r && r.best; if (!d.job) return; b += 3; if (v > 0 && v < 1e9) a += { Bronze: 1, Silver: 2, Gold: 3 }[RP.Jobs.medal(d, v)] || 0; }); return [a, b];
+  };
+  G.tally = function () { var n = G.total(); return RP.t('Goals and medals: {a} of {b}', { a: n[0], b: n[1] }); };
   function put(m, id) {
     if (own(m, id)) return false;
     if (!obj(RP.save.goals)) RP.save.goals = {};

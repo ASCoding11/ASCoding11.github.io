@@ -566,6 +566,9 @@ the launch waiting there is wrecked, and traffic nudged in a job drives on inste
 Clearing free roam is saved too, and its results, like the last mission's, lead to the jobs. `RP.Audio.hold`
 silences everything while paused, on the title and in a hidden tab.
 
+The title and the missions page show one total, goals and medals (`RP.Goals.total()`: every extra goal, and one to three
+for each job's medal). It is only read from the save, nothing new is kept.
+
 The first minutes teach (`tests/first-check.js` plays them as somebody new). In Lemon Light the man at the service
 gate (`gateman()` in `js/missions.js`) walks a short beat, turns his back on the steps for about 25 s and does not
 turn round on somebody sneaking up behind him (14 s at most, not on Hard); the radio names him before you can reach

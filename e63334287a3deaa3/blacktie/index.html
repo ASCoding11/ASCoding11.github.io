@@ -72,7 +72,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a.btn:focus-visibl
 .btn.primary{background:var(--gold);color:#1d1a10;border-color:var(--gold)}
 .btn.primary:hover{background:#f2d27f}
 h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 14px}
-.shead{display:flex;align-items:center;gap:18px;margin-bottom:16px} .shead h2{margin:0}
+.shead{display:flex;align-items:center;gap:18px;margin-bottom:16px} .shead h2{margin:0} .tally{font:600 15px/1.25 var(--f-ui);color:var(--gold)} .shead .tally{margin-left:auto;text-align:right} @media (max-width:640px) and (orientation:portrait){ .shead{gap:12px} .shead .tally{font-size:13px} } #titleTally:not([hidden]){display:block;margin:0 0 14px}
 #missions .wrap{width:min(1240px,100%);max-height:100%;display:flex;flex-direction:column}
 #missionList{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;grid-auto-rows:max-content;overflow:auto;min-height:0;padding:3px;margin:-3px;scrollbar-width:thin;scrollbar-color:rgba(246,241,231,.3) transparent}
 .mcard{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-height:44px}
@@ -408,7 +408,7 @@ if (!window.BT_LOCKED) LoadScreen.open({
 </div></div>
 
 <div class="screen" id="title" hidden><div class="title">
-  <div><h1><em>A Lantern Bureau file</em><span>Agent</span><b>00X</b></h1>
+  <div><h1><em>A Lantern Bureau file</em><span>Agent</span><b>00X</b></h1><span class="tally" id="titleTally" data-noi18n hidden></span>
   <p>Amalfi, late summer. A fixer for the Halcyon Group is laundering money through a villa above the sea. Get in, get the ledger, get out.</p></div>
   <div class="menu">
     <p id="swapNote" hidden>The graphics are now on Low, because the game was slow on this computer. You can change that in Settings.</p>
@@ -421,7 +421,7 @@ if (!window.BT_LOCKED) LoadScreen.open({
   </div>
 </div></div>
 
-<div class="screen" id="missions" hidden><div class="wrap"><div class="shead"><button class="btn" id="missionsBack">Back</button><h2>Missions</h2></div><div id="missionList"></div></div></div>
+<div class="screen" id="missions" hidden><div class="wrap"><div class="shead"><button class="btn" id="missionsBack">Back</button><h2>Missions</h2><span class="tally" id="tally" data-noi18n></span></div><div id="missionList"></div></div></div>
 
 <div class="screen" id="map" hidden><canvas id="mapView"></canvas>
   <div id="mapTop"><div><h2>Map</h2><p id="mapGoal" data-noi18n></p></div><button class="btn primary" id="mapBack">Close</button></div>
