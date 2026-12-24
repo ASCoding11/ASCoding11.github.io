@@ -8,7 +8,7 @@
   let G = null, deckT = 0, call = 0;
   const flotAt = t => FLOT.clone().add(new V3(Math.sin(FH), 0, Math.cos(FH)).multiplyScalar(FS * t));
   IW.missions.register({
-    id: 'dawnstrike', num: 1, strike: true, teach: 'rockets', aa: 0.75, regular: IW.GENTLE, veteran: { aiAim: 0.71, aiTurn: 0.67, hitYou: 1.55 }, title: 'Dawn Strike', kind: 'Carrier strike', mood: 'dawn',
+    id: 'dawnstrike', num: 1, strike: true, teach: 'rockets', aa: 0.75, regular: Object.assign({}, IW.GENTLE, { dmgTaken: 0.6 }), veteran: { aiAim: 0.71, aiTurn: 0.67, hitYou: 1.55 }, title: 'Dawn Strike', kind: 'Carrier strike', mood: 'dawn',
     line: 'Two destroyers and a cruiser, steaming east. Sink the destroyers.',
     briefing: [
       'A scout found an enemy flotilla at first light, about seven kilometres north of us and heading east to shell our landing beaches. Two destroyers screen a cruiser.',
@@ -21,7 +21,7 @@
     medals: [
       { text: 'Sink the cruiser too', ok: (s, M) => M.isDone('cruiser') },
       { text: 'Bring both wingmen home', ok: s => s.wingLost === 0 },
-      { text: 'Finish in under 11 minutes', ok: s => s.time < 660 }
+      { text: 'Finish in under 3 minutes', ok: s => s.time < 180 }
     ],
     /* the attack does not wait for a pilot who stays on the deck (at the start, or after rearming): the radio asks for you after a minute
        and again after two and a half, and after four it is over */
