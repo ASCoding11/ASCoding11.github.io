@@ -1,0 +1,44 @@
+list: y_nestmaterial
+# Name something a bird, a mouse or a squirrel might use to build its nest
+
+[said]
+Sticks
+Leaves
+Grass
+--- 3
+Mud
+Feathers
+Straw
+Hay
+String
+Hair
+Fur
+--- 10
+Paper
+Moss
+Dirt
+Cotton
+Yarn
+Pine needles
+Wood
+Branches
+Plastic
+Bark
+Spider web
+Cloth
+Pebbles
+Flowers
+Tissue
+Toilet paper
+Spit
+Ribbon
+
+[gem]
+Dryer lint
+Lichen
+Cattail fluff
+Snakeskin
+Horsehair
+Dog hair
+Dandelion fluff
+Tinsel

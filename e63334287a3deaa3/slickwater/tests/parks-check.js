@@ -1,4 +1,5 @@
 // Walks over what the parks built: stairs, bridges, rocks, an arcade (node tests/play.js tests/parks-check.js).  ONLY=bow,rock  just those
+// The whole of it takes more than 15 minutes: SHARE=1/4 to SHARE=4/4 are four runs of 5 to 6 minutes that together do everything
 // each: from x, z toward yaw (0 downtown, 1.57 east) for so many steps of 1/60 s; what must be true of the way: { max, end: highest and last y; d: metres gone }
 const AX = 0.225, B = (a, b) => [203.4 + a * Math.cos(AX) + b * Math.sin(AX), -2197 - a * Math.sin(AX) + b * Math.cos(AX)];
 const WAYS = {
@@ -31,11 +32,13 @@ const WAYS = {
   // up to the garden on the roof; out of a skate bowl; from the shore onto the barge; over the rocks' deck
   acre: [1234.7, 6340.5, 2.81, 700, r => r.max > 10.2 && r.end > 10.2 && r.d > 30], bowl: [-1283, 1866, 1.57, 420, r => r.max > 1.0 && r.d > 15], barge: [-1366, 1516.5, -1.57, 1080, r => r.end > 0.3 && r.d > 60], tide: [-272, 4777.6, -0.73, 260, r => r.d > 12 && r.end > 0]
 };
-const only = process.env.ONLY ? process.env.ONLY.split(',') : Object.keys(WAYS).concat('line');
-await ev(async () => { await __RP__.start('new'); __RP__.sim(30); if (RP.Run.cur) RP.Run.quit(); });
+const share = (process.env.SHARE || '').split('/').map(Number), all = Object.keys(WAYS), cut = i => Math.round(all.length * i / share[1]);
+if (process.env.SHARE && !(share[0] >= 1 && share[0] <= share[1])) throw new Error('SHARE=1/4 to 4/4');
+const only = process.env.ONLY ? process.env.ONLY.split(',') : (share[1] ? all.slice(cut(share[0] - 1), cut(share[0])) : all).concat('line');
+await ev(async draw => { await __RP__.start('new'); __RP__.sim(30); if (RP.Run.cur) RP.Run.quit(); if (!draw) Object.defineProperty(RP, '_noDraw', { get: () => true, set: () => {} }); }, !!process.env.OUT);   // (nothing is drawn while they walk, unless somebody wants pictures: OUT)
 // the whole High Line: a body is pushed along the middle of the walk, 120 m at a time (PART=0/2: the first half); it must never fall behind or leave the deck
 if (only.includes('line')) {
-  const [part, of] = (process.env.PART || '0/1').split('/').map(Number), n = await ev(() => RP.Parks.lineWalk().length), bad = [];
+  const [part, of] = process.env.PART ? process.env.PART.split('/').map(Number) : share[1] ? [share[0] - 1, share[1]] : [0, 1], n = await ev(() => RP.Parks.lineWalk().length), bad = [];
   for (let a = Math.floor(n * part / of); a < Math.floor(n * (part + 1) / of) - 1; a += 60) bad.push(...await ev(async a => {
     const Q = RP.Parks.lineWalk(), m = Q[Math.min(Q.length - 1, a + 30)], out = []; await RP.Game.go({ x: m[0], y: 9, z: m[1], yaw: 0 }); for (let i = 0; i < 120 && (RP.Parks.busy || i < 12); i++) { __RP__.sim(2); await new Promise(f => setTimeout(f, 15)); }
     const p = { x: Q[a][0], y: Q[a][2], z: Q[a][1] };

@@ -1,0 +1,47 @@
+list: y_sp_marathon
+# Name a marathon or road race
+
+[said]
+Boston Marathon
+New York City Marathon
+Chicago Marathon
+--- 3
+London Marathon
+Los Angeles Marathon
+Berlin Marathon
+Tokyo Marathon
+Turkey Trot
+Paris Marathon
+Marine Corps Marathon
+--- 10
+Olympic marathon
+Walt Disney World Marathon
+Houston Marathon
+Philadelphia Marathon
+Twin Cities Marathon
+San Francisco Marathon
+Honolulu Marathon
+Color Run
+Peachtree Road Race
+Big Sur Marathon
+Sydney Marathon
+Athens Marathon
+Dublin Marathon
+Great North Run
+Detroit Marathon
+Las Vegas Marathon
+Amsterdam Marathon
+Rome Marathon
+Toronto Marathon
+Bay to Breakers
+--- 30
+
+[gem]
+Great Wall Marathon
+Marathon des Sables
+Comrades Marathon
+Antarctic Ice Marathon
+Lake Biwa Marathon
+Two Oceans Marathon
+Hood to Coast
+Monument Avenue 10K

@@ -1,0 +1,41 @@
+list: y_g_weatherplaces
+# Name a place with a kind of weather or a season in its name (like Sunnyvale or Winter Park)
+
+[said]
+Sunnyvale
+Iceland
+Snowdonia
+--- 3
+Sun Valley
+Winter Park
+Sunset Boulevard
+Winter Haven
+Mount Rainier
+Sunrise
+Sunny Isles
+--- 10
+Snow Hill
+Snowmass
+St. Cloud
+Thunder Bay
+Summerville
+Sun City
+Snowbird
+Sun Prairie
+Windy Hill
+Sunnyside
+Spring Lake
+Rainbow Bridge
+Sunshine Coast
+Foggy Bottom
+Winter Garden
+Sunland Park
+
+[gem]
+Snowflake
+Storm Lake
+Frostburg
+Hurricane
+Cloudcroft
+Thunder Basin
+Frostproof

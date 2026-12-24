@@ -1,0 +1,46 @@
+list: y_sprinklefood
+# Name something you sprinkle or shake onto food
+
+[said]
+salt
+pepper
+sprinkles
+--- 3
+sugar
+cheese
+parmesan
+garlic powder
+cinnamon
+powdered sugar
+seasoning
+--- 10
+red pepper flakes
+paprika
+chocolate chips
+oregano
+hot sauce
+bacon bits
+parsley
+onion powder
+sesame seeds
+chili powder
+tajin
+nuts
+taco seasoning
+lemon pepper
+brown sugar
+basil
+everything bagel seasoning
+ranch seasoning
+cilantro
+croutons
+--- 30
+
+[gem]
+furikake
+msg
+sumac
+za'atar
+nutritional yeast
+old bay
+dukkah

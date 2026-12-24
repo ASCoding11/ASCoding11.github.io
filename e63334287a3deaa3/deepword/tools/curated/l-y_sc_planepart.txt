@@ -1,0 +1,47 @@
+list: y_sc_planepart
+# Name a part of an airplane, or something you'd see inside one
+
+[said]
+wing
+engine
+seat
+--- 3
+window
+cockpit
+tail
+wheels
+bathroom
+pilot
+propeller
+--- 10
+door
+seat belt
+landing gear
+tray table
+nose
+exit
+oxygen mask
+overhead bin
+passengers
+flight attendant
+snacks
+TV
+aisle
+jet engine
+steering wheel
+controls
+lights
+food
+first class
+luggage
+--- 30
+
+[gem]
+black box
+barf bag
+flaps
+aileron
+life vest
+fuselage
+armrest
+fuel tank

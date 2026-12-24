@@ -1,0 +1,47 @@
+list: y_sc_compost
+# Name something you can put in a compost pile
+
+[said]
+banana peel
+apple core
+eggshells
+--- 3
+leaves
+vegetables
+coffee grounds
+grass
+orange peel
+dirt
+food scraps
+--- 10
+potato peels
+paper
+flowers
+lettuce
+fruit
+worms
+carrot peels
+onion skins
+tea bags
+cardboard
+manure
+corn cobs
+watermelon rind
+bread
+sticks
+weeds
+sawdust
+plants
+pumpkin
+avocado skin
+--- 30
+
+[gem]
+hair
+dryer lint
+wood ash
+pencil shavings
+paper egg carton
+pine needles
+coffee filter
+feathers

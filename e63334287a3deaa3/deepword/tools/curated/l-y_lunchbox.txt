@@ -1,0 +1,44 @@
+list: y_lunchbox
+# Name something you pack in a lunch box
+
+[said]
+sandwich
+apple
+chips
+--- 3
+juice box
+water
+cookies
+grapes
+fruit snacks
+pb&j
+banana
+--- 10
+yogurt
+lunchables
+string cheese
+carrots
+goldfish
+crackers
+granola bar
+pretzels
+capri sun
+strawberries
+oranges
+pudding
+salad
+soup
+napkin
+ice pack
+chicken nuggets
+fork
+pasta
+brownie
+--- 30
+
+[gem]
+thermos
+bento
+note from mom
+onigiri
+roasted seaweed

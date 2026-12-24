@@ -1,0 +1,53 @@
+list: y_lf_pull
+# Name something you pull
+
+[said]
+Rope
+Wagon
+Door
+--- 3
+Hair
+String
+Tooth
+Lever
+Weeds
+Drawer
+Handle
+--- 10
+Leg
+Sled
+Muscle
+Plug
+Trailer
+Tail
+Car
+Cord
+Curtains
+Dog
+Suitcase
+Chain
+Zipper
+Tug of war rope
+Trigger
+Cart
+Ear
+Toy
+Chair
+Candy
+--- 30
+
+[lure]
+Boat
+Wool over your eyes
+Plow
+Wisdom teeth
+Pull-ups
+
+[gem]
+A hamstring
+Fire alarm
+Rickshaw
+Parachute cord
+Bow string
+An all-nighter
+Rabbit out of a hat

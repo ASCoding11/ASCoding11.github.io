@@ -1,0 +1,45 @@
+list: y_sp_naturesurname
+# Name an athlete whose last name is, or sounds like, a color, an animal or something in nature
+
+[said]
+Larry Bird
+Tiger Woods
+Randy Moss
+--- 3
+Draymond Green
+Tony Hawk
+Jaylen Brown
+Jim Brown
+AJ Brown
+Mike Trout
+Shaun White
+--- 10
+Jalen Green
+Derrick Rose
+Reggie White
+Jason Kidd
+Grant Hill
+Chris Wood
+Jerry Rice
+Sky Brown
+CeeDee Lamb
+Sue Bird
+Arthur Ashe
+Philip Rivers
+John Stones
+Bart Starr
+Christian Wood
+Kerry Wood
+Glen Rice
+Coby White
+James White
+
+[gem]
+De'Aaron Fox
+Mark Fish
+Nellie Fox
+Joe Hart
+Bret Hart
+Jimmy White
+Ed Reed
+Willis Reed

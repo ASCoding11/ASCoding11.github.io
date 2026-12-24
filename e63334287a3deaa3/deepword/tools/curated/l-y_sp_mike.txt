@@ -1,0 +1,47 @@
+list: y_sp_mike
+# Name an athlete whose first name is Michael, Mike, Mick or Mickey
+
+[said]
+Michael Jordan
+Michael Phelps
+Mike Trout
+--- 3
+Michael Schumacher
+Michael Johnson
+Mike Evans
+Mickey Mantle
+Michael Strahan
+Mike Piazza
+Michael Irvin
+--- 10
+Mike Conley
+Michael Owen
+Mike Williams
+Mike Tomlin
+Michael Thomas
+Michael Porter Jr
+Michael Penix Jr
+Mike Alstott
+Mike Modano
+Mike Singletary
+Michael Ballack
+Mike Ditka
+Michael Bennett
+Michael Carrick
+Mike Miller
+Michael Beasley
+Michael Bisping
+Michael Pittman Jr
+Michael Cooper
+Mike Schmidt
+--- 30
+
+[gem]
+Michael Chang
+Mike Mussina
+Mike Eruzione
+Michael Laudrup
+Mickey Rivers
+Mike Weir
+Mike Bossy
+Michael Essien

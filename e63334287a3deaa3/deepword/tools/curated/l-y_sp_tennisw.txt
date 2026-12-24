@@ -1,0 +1,39 @@
+list: y_sp_tennisw
+# Name a woman who plays, or played, professional tennis
+
+[said]
+Serena Williams
+Venus Williams
+Coco Gauff
+--- 3
+Naomi Osaka
+Maria Sharapova
+Billie Jean King
+Aryna Sabalenka
+Iga Swiatek
+Emma Raducanu
+Steffi Graf
+--- 10
+Martina Navratilova
+Chris Evert
+Madison Keys
+Sloane Stephens
+Anna Kournikova
+Jessica Pegula
+Simona Halep
+Ashleigh Barty
+Elena Rybakina
+Caroline Wozniacki
+Monica Seles
+Mirra Andreeva
+Kim Clijsters
+Emma Navarro
+Bianca Andreescu
+
+[gem]
+Li Na
+Ons Jabeur
+Garbiñe Muguruza
+Suzanne Lenglen
+Virginia Wade
+Leylah Fernandez

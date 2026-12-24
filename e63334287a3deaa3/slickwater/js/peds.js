@@ -20,7 +20,7 @@
 (function () {
   'use strict';
   var G = RP.G, M = RP.M, X = RP.Peds = { list: [], road: [], density: 1, came: 0, went: 0 }, L = X.list, PI = Math.PI;
-  var A = X.A = { many: { low: 50, medium: 122, high: 165 }, actors: { low: 6, medium: 13, high: 20 }, actorR: { low: 14, medium: 24, high: 34 }, far: { low: 70, medium: 105, high: 130 }, calm: 1.38, react: [0.1, 0.6] };
+  var A = X.A = { many: { low: 50, medium: 122, high: 165 }, actors: { low: 6, medium: 10, high: 20 }, actorR: { low: 14, medium: 24, high: 34 }, far: { low: 70, medium: 105, high: 130 }, calm: 1.38, react: [0.1, 0.6] };
   function R() { return RP.Roads; }
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function qn() { return RP.R && RP.R.qname || 'medium'; }
@@ -32,9 +32,16 @@
   function side(e, sd) { var k = e.i * 2 + (sd > 0 ? 1 : 0), w = sides.get(k); if (!w) sides.set(k, w = { e: e, sd: sd, r: [], half: sd > 0 ? e.wr : e.wl, okT: -1e9, ok: false }); return w; }
   // from how far to how far beyond the curb one can walk at s (metres), measured from the city's own ground, every five metres
   var few = 0; function fronts(w, i, r) { if (few <= 0) return;   // shop fronts, stoops and what stands along them come further out than the lots do: known once their walls are there
-    R().at(w.e, M.clamp(i * 5, 0, w.e.L), w.sd * (w.half + r[1]), _o); if (!RP.Collide || !RP.Collide.ready(_o.x, _o.z) || Math.hypot(_o.x - G.focus.x, _o.z - G.focus.z) > 90) return; r[3] = 1; few--; if (r[2] < 1) return; var lo = r[0], hi = r[1], j, d, k = 9;
+    R().at(w.e, M.clamp(i * 5, 0, w.e.L), w.sd * (w.half + r[1]), _o); if (!RP.Collide || !RP.Collide.ready(_o.x, _o.z) || Math.hypot(_o.x - G.focus.x, _o.z - G.focus.z) > 90) return; r[3] = 1; few--; if (full(w, i, r) || r[2] < 1) return; var lo = r[0], hi = r[1], j, d, k = 9;
     for (j = -1; j < 2; j++) { var open = false; for (d = lo; d < hi + 0.15; d += 0.2) { R().at(w.e, M.clamp(i * 5 + j * 2.2, 0, w.e.L), w.sd * (w.half + d), _o); var y = floor(_o.x, _o.z); if (!RP.W.blocked(_o.x, (y == null ? 0.15 : y) + 0.25, _o.z, 0.3, 1.3)) open = true; else if (open && d > lo + (hi - lo) * 0.45) { k = Math.min(k, d - 0.2); break; } } }   // (from the curb outward: the walls are thin, and behind them it is free again)
     if (k < hi) { r[1] = Math.max(k, lo); if (r[0] > r[1]) r[0] = r[1]; }
+  }
+  // Does something fill the whole width here, from the curb to the houses (a stoop does, on some old streets)? Then the way leads round it, a step
+  // down into the gutter, between it and the parked cars; r[4]: so it is here
+  function free(w, s, d) { R().at(w.e, M.clamp(s, 0, w.e.L), w.sd * (w.half + d), _o); return !RP.W.blocked(_o.x, 0.4, _o.z, 0.28, 1.2); }
+  function full(w, i, r) {
+    var j, d, s, shut = false, hi = Math.max(r[1], 2.4), b; for (j = -2; j < 3 && !shut; j++) { s = i * 5 + j * 1.1; if (s < 1 || s > w.e.L - 1) continue; R().at(w.e, s, w.sd * (w.half + 1), _o); if (!WALK[kindAt(_o.x, _o.z)]) continue; for (d = 0.3; d <= hi; d += 0.3) if (free(w, s, d)) break; shut = d > hi; }
+    if (!shut) return false; for (d = -0.5; d > -1.9; d -= 0.2) { for (b = 0, j = -2; j < 3; j++) if (!free(w, i * 5 + j * 1.1, d)) b++; if (!b) { r[0] = r[1] = d; r[2] = Math.max(r[2], 0.5); r[4] = 1; return true; } } r[2] = 0; return true;   // (no way at all: r[2] 0)
   }
   function range(w, s) {
     var i = Math.max(0, Math.round(s / 5)), r = w.r[i]; if (r) { if (!r[3]) fronts(w, i, r); return r; } var a = -1, n = 0, wide = 0, first = -1, d, j, k, ok;
@@ -44,7 +51,8 @@
     if (a < 0) r = null; else { var b = a + wide, in0 = a > first ? 0.45 : 1.5; r = wide > 2.9 ? [a + in0, b - 0.45] : wide > 1.2 ? [a + Math.min(in0, 0.55), b - 0.4] : [a + wide / 2, a + wide / 2]; if (r[1] < r[0]) r[1] = r[0] = (r[0] + r[1]) / 2; r[2] = wide; }
     r = r || [0.9, 0.9, 0]; if (!RP.City || !RP.City.at || RP.City.at(_o.x, _o.z)) w.r[i] = r; return r;
   }
-  function good(w) { if (w.okT > G.time - 20) return w.ok; var e = w.e; R().at(e, e.L / 2, 0, _o); w.ok = false; if (RP.City && RP.City.at && !RP.City.at(_o.x, _o.z)) return false; w.okT = G.time; if (e.kind !== 'street' && e.kind !== 'park' || e.deck || e.far || e.L < 5) return false; var n = 0, k = 0; for (var s = e.L > 30 ? 10 : 3; s < e.L - (e.L > 30 ? 8 : 0); s += Math.max(5, e.L / 6)) { k++; if (range(w, s)[2] >= 0.5) n++; } return (w.ok = n / k > 0.7); }
+  function good(w) { if (w.okT > G.time - 20) return w.ok; var e = w.e; R().at(e, e.L / 2, 0, _o); w.ok = false; if (RP.City && RP.City.at && !RP.City.at(_o.x, _o.z)) return false; w.okT = G.time; if (e.kind !== 'street' && e.kind !== 'park' || e.deck || e.far || e.L < 5) return false; var n = 0, k = 0, s0 = Math.min(ringAt(e.a, e, true) + 6, e.L * 0.4), s1 = Math.max(e.L - ringAt(e.b, e, false) - 6, e.L * 0.6); for (var s = s0; s <= s1; s += Math.max(5, (s1 - s0) / 5.01)) { k++;   // (between the crossings: an avenue is wide)
+    if (range(w, s)[2] >= 0.5) n++; } return (w.ok = n / k > 0.7); }
   function at(w, s, f, out) { var i = M.clamp(s / 5, 0, w.e.L / 5), a = range(w, Math.floor(i) * 5), b = range(w, Math.ceil(i) * 5), t = i - Math.floor(i), lo = a[0] + (b[0] - a[0]) * t, hi = a[1] + (b[1] - a[1]) * t; return R().at(w.e, M.clamp(s, 0, w.e.L), w.sd * (w.half + lo + (hi - lo) * f), out); }
   // the streets that meet at a junction, in order round it (each next one is to the right of the one before, as seen going out)
   function ring(n) {
@@ -144,6 +152,8 @@
     for (a = Math.floor((x - r) / 8); a <= Math.floor((x + r) / 8); a++) for (b = Math.floor((z - r) / 8); b <= Math.floor((z + r) / 8); b++) if ((k = g[a + ',' + b])) for (i = 0; i < k.length; i += 2) fn(k[i], k[i + 1]); }
   X.inBags = function (x, z, r) { var hit = false; bags(x, z, 2, function (a, b) { if (Math.hypot(a - x, b - z) < BAG + r) hit = true; }); return hit; };
   var BAG = 0.6; X.dodge = true;
+  // no farther out than a step or two from the curb
+  function gutter(x, z) { for (var i = 0; i < 8; i++) if (WALK[kindAt(x + Math.sin(i * PI / 4) * 1.7, z + Math.cos(i * PI / 4) * 1.7)]) return true; return false; }
   function dodge(m, tx, tz) {
     m.dg = false; var W = RP.W, p = m.pos; if (!X.dodge || !W || !W.near || m.fy != null || m.door) return; var lane = m.w && !m.q.length && (m.state === 'go' || m.state === 'flee' || m.state === 'mate'), dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz), ux, uz, look = m.speed > 3 ? 6.5 : 4.2, n = 0, i, j; if (d < 0.9) return;
     if (lane) { var y = R().at(m.w.e, M.clamp(m.s, 0, m.w.e.L), 0, _k).yaw + (m.dir < 0 ? PI : 0); ux = Math.sin(y); uz = Math.cos(y); if (dx * ux + dz * uz < 0.3) lane = false; } if (!lane) { ux = dx / d; uz = dz / d; look = Math.min(look, d); }
@@ -151,15 +161,33 @@
     function add(f, l, ef, el) { if (f + ef < -0.1 || f - ef > look) return; if (l - el > 5 || l + el < -5) return; var o = _iv[n] || (_iv[n] = [0, 0, 0]); n++; o[0] = l - el - half; o[1] = l + el + half; o[2] = f - ef; }
     var l = W.near(p.x + ux * look / 2, p.z + uz * look / 2, look / 2 + 1, _nb), ln = W.nearN; for (i = 0; i < ln; i++) { var b = l[i]; if (b.nocol || b.kind !== 'street' && (b.hx > 3 || b.hz > 3) || b.y0 > m.y + 1.4 || b.y1 < m.y + 0.25) continue; var bx = b.x - p.x, bz = b.z - p.z, a1 = b.c * ux - b.s * uz, a2 = b.s * ux + b.c * uz; add(bx * ux + bz * uz, bx * nx + bz * nz, b.hx * Math.abs(a1) + b.hz * Math.abs(a2), b.hx * Math.abs(a2) + b.hz * Math.abs(a1)); }
     bags(p.x + ux * look / 2, p.z + uz * look / 2, look / 2 + 1, function (x, z) { x -= p.x; z -= p.z; add(x * ux + z * uz, x * nx + z * nz, BAG, BAG); }); if (!n) return;
-    for (var pass = 0; pass < 2; pass++) {
+    for (var pass = 0; pass < 3; pass++) {   // (0 past all of it, 1 past what is close, 2 the same with a step down into the gutter: some stoops leave no other way)
       var best = null, bc = 1e9; for (i = -1; i < n * 2; i++) { var o = i < 0 ? null : _iv[i >> 1], c = !o ? L0 : i & 1 ? o[1] + 0.02 : o[0] - 0.02, q = Math.abs(c - L0) + 0.35 * Math.abs(c); if (o && pass && o[2] > 1.8 || q >= bc || c > 5 || c < -5) continue; for (j = 0; j < n; j++) if (c > _iv[j][0] && c < _iv[j][1] && !(pass && _iv[j][2] > 1.8)) break; if (j < n) continue;
-        if (o) { var k = kindAt(p.x + ux * 1.2 + nx * c, p.z + uz * 1.2 + nz * c); if (!WALK[k] && !(m.state === 'cross' && k === 0)) continue; } best = c; bc = q; }
+        if (o) { var k = kindAt(p.x + ux * 1.2 + nx * c, p.z + uz * 1.2 + nz * c); if (!WALK[k] && !(k === 0 && (m.state === 'cross' || pass > 1 && gutter(p.x + ux * 1.2 + nx * c, p.z + uz * 1.2 + nz * c)))) continue; } best = c; bc = q; }
       if (best != null) break; }
     if (best == null || best === L0) return; for (j = 0; j < n; j++) if (_iv[j][2] < f0 && L0 > _iv[j][0] && L0 < _iv[j][1]) f0 = _iv[j][2]; var fw = M.clamp(f0, 0.5, 2.4); m.dg = true; m.dx = p.x + ux * fw + nx * best; m.dz = p.z + uz * fw + nz * best;
   }
+  // Held up for more than a second: look for the way round, square by square (half a metre each, at most 8 m off), and walk it. One search at a time
+  var GN = 33, GH = 0.5, _g = new Int16Array(GN * GN), _gq = new Int16Array(GN * GN), wayT = 0; X.ways = [0, 0, 0];
+  function sync(m) { if (!m.w) return; for (var i = 0; i < 2; i++) { var o = R().at(m.w.e, M.clamp(m.s, 0, m.w.e.L), 0, _k); m.s = M.clamp(m.s + (m.pos.x - o.x) * Math.sin(o.yaw) + (m.pos.z - o.z) * Math.cos(o.yaw), 0, m.w.e.L); } }
+  function wayRound(m, tx, tz) {
+    var p = m.pos, h = GN >> 1, i, j, c, n = 0, a = 0, best = h * GN + h, bd = 1e9, t0 = performance.now(), road = m.state === 'cross', deep = wall(p.x, p.z, m.y); if (m.w && !m.q.length) { sync(m); at(m.w, M.clamp(m.s + m.dir * 7, 0, m.w.e.L), m.f, _k); tx = _k.x; tz = _k.z; }
+    _g.fill(-1); _g[best] = best; _gq[n++] = best;
+    while (a < n && a < 700) { c = _gq[a++]; i = c % GN; j = (c - i) / GN; var x = p.x + (i - h) * GH, z = p.z + (j - h) * GH, d = Math.hypot(tx - x, tz - z); if (d < bd) { bd = d; best = c; if (d < 0.5) break; }
+      for (var k = 0; k < 4; k++) { var u = i + (k === 0) - (k === 1), v = j + (k === 2) - (k === 3), e = v * GN + u; if (u < 0 || v < 0 || u >= GN || v >= GN || _g[e] >= 0 || _g[e] === -2) continue; var X1 = p.x + (u - h) * GH, Z1 = p.z + (v - h) * GH, q = kindAt(X1, Z1); if (!WALK[q] && !(q === 0 && (road || gutter(X1, Z1))) || wall(X1, Z1, m.y) && !(deep && Math.hypot(X1 - p.x, Z1 - p.z) < 1.1)) { _g[e] = -2; continue; } _g[e] = c; _gq[n++] = e; } }
+    var L1 = []; for (c = best; _g[c] !== c; c = _g[c]) L1.push(p.x + (c % GN - h) * GH, p.z + (Math.floor(c / GN) - h) * GH); X.ways[0]++; X.ways[2] = Math.max(X.ways[2], performance.now() - t0);
+    if (L1.length < 4 || bd > Math.hypot(tx - p.x, tz - p.z) - 0.7) return null; X.ways[1]++; var out = []; for (i = L1.length - 2; i >= 0; i -= 2) out.push({ x: L1[i], z: L1[i + 1] }); return out;
+  }
+  function straight(m, a) { var p = m.pos, d = Math.hypot(a.x - p.x, a.z - p.z), n = Math.ceil(d / 0.3); for (var i = 1; i <= n; i++) if (wall(p.x + (a.x - p.x) * i / n, p.z + (a.z - p.z) * i / n, m.y)) return false; return true; }
+  // are they getting on? If not, m.way: the squares to walk over
+  function getOn(m, tx, tz, want, dt) {
+    if (m.way) { var W1 = m.way, a = W1[0]; m.wayT -= dt; if (Math.hypot(a.x - m.pos.x, a.z - m.pos.z) < 0.3) W1.shift(); else if ((m.wayL = (m.wayL || 0) - dt) < 0) { m.wayL = 0.25; for (var i = Math.min(W1.length - 1, 5); i > 0; i--) if (straight(m, W1[i])) { W1.splice(0, i); break; } } if (!W1.length || m.wayT < 0) { m.way = null; m.hT = 0; if (!m.q.length) { sync(m); aim(m); } } return; }
+    if (want < 0.4 || m.lead || m.near > 65) { m.hT = 0; return; } if (!m.hT || Math.hypot(m.pos.x - m.hx, m.pos.z - m.hz) > 0.6) { m.hT = G.time; m.hx = m.pos.x; m.hz = m.pos.z; return; }
+    if (G.time - m.hT < 1.1 || wayT > G.time && wayT < G.time + 1) return; wayT = G.time + 0.15; m.way = wayRound(m, tx, tz); m.wayT = 14; m.hT = G.time + (m.way ? 0 : 2); if (m.way) m.stuck = 0; else m.lost = (m.lost || 0) + 1;   // (no way: they go once nobody looks)
+  }
   // a step towards (tx, tz): round others, and for those near you round what stands in the way
   function go(m, tx, tz, want, dt) {
-    if (want > 0.1 && m.near < 65) { if ((m.av = (m.av || 0) - dt) < 0) { m.av = m.near < 30 ? 0.22 : 0.45; dodge(m, tx, tz); } if (m.dg) { tx = m.dx; tz = m.dz; } } else m.dg = false;
+    if (!m.door) getOn(m, tx, tz, want, dt); if (m.way && want > 0.1) { tx = m.way[0].x; tz = m.way[0].z; want = Math.min(want, 1.5); m.dg = false; } else if (want > 0.1 && m.near < 65) { if ((m.av = (m.av || 0) - dt) < 0) { m.av = m.near < 30 ? 0.22 : 0.45; dodge(m, tx, tz); } if (m.dg) { tx = m.dx; tz = m.dz; } } else m.dg = false;
     var p = m.pos, dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz); m.speed = M.approach(m.speed, want, want > m.speed ? 4 : 6, dt); if (m.speed < 0.02) { m.speed = 0; settle(m, dt); return; }
     if (d > 0.05) turn(m, Math.atan2(dx / d + m.px, dz / d + m.pz), dt, m.speed > 3 ? 9 : 6);
     var s = m.speed * dt, x = p.x + Math.sin(m.yaw) * s, z = p.z + Math.cos(m.yaw) * s; x += m.px * dt * 0.7; z += m.pz * dt * 0.7;
@@ -385,7 +413,7 @@
   X.scare = function (x, z, r, k, kind) { var f = { x: x, y: 0, z: z }; X.near(x, z, r, function (m, d) { if (!m.keep || m.wild) fright(m, f, d > r * 0.6 ? Math.max(1, k - 1) : k, kind); }); };
   X.act = function (m, p, secs, face) { m.state = 'act'; m.pose = p || 'idle'; m.t = 0; m.until = secs || 5; m.face = face || null; };
   X.go = function (m, x, z, sp, then) { m.state = 'to'; m.pose = 'idle'; m.gx = x; m.gz = z; m.gs = sp || m.top; m.then = then || null; m.t = 0; m.face = null; };
-  X.angry = function (m, secs, at) { mad(m, secs, at); }; X.flee = run; X.down = knock; X.join = join; X.side = side; X.at = at; X.good = good;
+  X.angry = function (m, secs, at) { mad(m, secs, at); }; X.flee = run; X.down = knock; X.join = join; X.range = range; X.side = side; X.at = at; X.good = good;
 
   function going(m) {
     var F = G.focus, far = A.far[qn()] || 90, d = Math.hypot(m.pos.x - F.x, m.pos.z - F.z); m.near = d; m.seen = !RP.Traffic || !RP.Traffic.sees || RP.Traffic.sees(m.pos.x, m.y + 1.3, m.pos.z); m.fr = m.seen && inView(m.pos.x, m.y, m.pos.z, d); if (m.keep) return false; m.off = m.seen ? 0 : m.off + L.length / 60 / 3; m.nf = m.fr || d > NEAR ? 0 : (m.nf || 0) + L.length / 60 / 3; if (m.waits || m.call || m.due > G.time && d < 50) return false; return d > far * 1.18 || m.off > 5 && d > far * 0.8 || m.off > 6 && d > 35 && (back > wantN * 0.55 || L.length > room() + 2) || m.off > 3 && d > 25 && back > wantN * (front < wantF || close < wantC ? 0.25 : 0.36) && leaving(m) || (close < wantC || front < wantF) && L.length > room() - 6 && m.nf > 4 && d > 26 && leaving(m) && m.state !== 'curb' && m.state !== 'cross';   // (no room, and too few before you: whoever is on their way out of the picture makes room, even just outside its edge)

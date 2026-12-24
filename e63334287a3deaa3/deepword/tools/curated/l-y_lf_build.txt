@@ -1,0 +1,50 @@
+list: y_lf_build
+# Name something you build or put together
+
+[said]
+House
+Legos
+Puzzle
+--- 3
+Furniture
+Sandcastle
+Snowman
+Fort
+Tower
+Car
+Bridge
+--- 10
+Robot
+Treehouse
+Model
+Computer
+Bookshelf
+Table
+Building
+Bed
+Birdhouse
+Chair
+Desk
+Boat
+Wall
+Blocks
+Ship
+Fence
+Toy
+Fire
+Bike
+Dollhouse
+--- 30
+
+[lure]
+Gingerbread house
+Muscles
+Sandwich
+Tent
+
+[gem]
+Ship in a bottle
+Rube Goldberg machine
+Igloo
+Wind turbine
+Dry stone wall

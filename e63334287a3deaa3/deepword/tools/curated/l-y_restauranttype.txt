@@ -1,0 +1,47 @@
+list: y_restauranttype
+# Name a kind of restaurant or place to eat
+
+[said]
+fast food
+diner
+cafe
+--- 3
+buffet
+pizza place
+steakhouse
+mexican
+chinese
+italian
+sushi
+--- 10
+bakery
+food truck
+seafood
+burger place
+ice cream shop
+fancy restaurant
+barbecue
+deli
+sandwich shop
+indian
+cafeteria
+drive-thru
+sit down
+thai
+breakfast
+food court
+family restaurant
+greek
+japanese
+bar and grill
+--- 30
+
+[gem]
+bistro
+trattoria
+taqueria
+automat
+brasserie
+izakaya
+crab shack
+pop-up

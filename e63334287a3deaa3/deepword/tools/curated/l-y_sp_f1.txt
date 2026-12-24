@@ -1,0 +1,47 @@
+list: y_sp_f1
+# Name a Formula 1 driver, past or present
+
+[said]
+Lewis Hamilton
+Max Verstappen
+Charles Leclerc
+--- 3
+Lando Norris
+Carlos Sainz
+Daniel Ricciardo
+Sebastian Vettel
+Michael Schumacher
+Ayrton Senna
+Fernando Alonso
+--- 10
+George Russell
+Oscar Piastri
+Sergio Pérez
+Valtteri Bottas
+Lance Stroll
+Pierre Gasly
+Kimi Räikkönen
+Mick Schumacher
+Yuki Tsunoda
+Alex Albon
+Niki Lauda
+Logan Sargeant
+James Hunt
+Jenson Button
+Kimi Antonelli
+Esteban Ocon
+Nico Rosberg
+Kevin Magnussen
+Zhou Guanyu
+Franco Colapinto
+--- 30
+
+[gem]
+Juan Manuel Fangio
+Alain Prost
+Mario Andretti
+Damon Hill
+Jackie Stewart
+Nigel Mansell
+Lella Lombardi
+Graham Hill

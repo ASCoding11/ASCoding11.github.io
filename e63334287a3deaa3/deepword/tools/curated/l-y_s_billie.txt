@@ -1,0 +1,38 @@
+list: y_s_billie
+# Name a Billie Eilish, Olivia Rodrigo or Sabrina Carpenter song
+
+[said]
+Bad Guy
+Birds of a Feather
+Drivers License
+--- 3
+Good 4 U
+Lovely
+Vampire
+Ocean Eyes
+Everything I Wanted
+Happier Than Ever
+What Was I Made For?
+--- 10
+Deja Vu
+Traitor
+Wildflower
+Bad Idea Right?
+When the Party's Over
+Therefore I Am
+Brutal
+Get Him Back!
+Happier
+Your Power
+Chihiro
+Favorite Crime
+Bellyache
+Idontwannabeyouanymore
+Obsessed
+
+[gem]
+All I Want
+No Time to Die
+Skinny
+Jealousy, Jealousy
+Ballad of a Homeschooled Girl

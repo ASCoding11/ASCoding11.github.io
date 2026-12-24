@@ -1,0 +1,47 @@
+list: y_sp_martialword
+# Name a karate, judo or martial arts word
+
+[said]
+kick
+punch
+black belt
+--- 3
+belt
+karate
+block
+sensei
+chop
+dojo
+white belt
+--- 10
+bow
+hi-ya
+mat
+roundhouse kick
+spar
+gi
+throw
+master
+nunchucks
+ninja
+flip
+stance
+yellow belt
+board break
+kata
+fight
+discipline
+self defense
+judo
+takedown
+--- 30
+
+[gem]
+kihon
+obi
+ippon
+ukemi
+randori
+dan
+kiai
+seiza

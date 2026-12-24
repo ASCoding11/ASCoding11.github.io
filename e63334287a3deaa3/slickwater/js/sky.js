@@ -150,9 +150,9 @@
     SC.fog_pars_vertex = '#ifdef USE_FOG\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n#endif\n#define fogDepth vFogDepth\n';
     SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
     SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n' + RP.CityLight.GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
-    // (bounceK: houses that hide the sky, and the sunlit street itself, send on some of the light that falls on them, so shade is never black)
+    // (bounceK: houses that hide the sky, and the sunlit street itself, send on some of the light that falls on them, so shade is never black. Deep in a court little sun gets in to be sent on)
     SC.lights_fragment_maps += [
-      '', '#ifdef USE_FOG', '\tvec3 roomK = vec3( roomLight( cameraPosition + vFogDir ) ), bounceK; { float cityK = citySky( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); bounceK = roomK * ( 1.15 - cityK ) * vec3( 1.0, 0.90, 0.74 ) * ( uSunC * max( uSunDir.y, 0.0 ) * 0.46 + uSkyC * 0.16 ); roomK *= cityK * mix( vec3( 1.22, 1.0, 0.74 ), vec3( 1.0 ), cityK ); }',
+      '', '#ifdef USE_FOG', '\tvec3 roomK = vec3( roomLight( cameraPosition + vFogDir ) ), bounceK; { float cityK = citySky( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); bounceK = roomK * ( 1.15 - cityK ) * mix( 0.45, 1.0, smoothstep( 0.10, 0.65, cityK ) ) * vec3( 1.0, 0.90, 0.74 ) * ( uSunC * max( uSunDir.y, 0.0 ) * 0.46 + uSkyC * 0.16 ); roomK *= cityK * mix( vec3( 1.22, 1.0, 0.74 ), vec3( 1.0 ), cityK ); }',
       '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + bounceK + cityLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ) + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif'].join('\n');
     // rain on everything that doesn't do its own (walls, ground and landmarks do: MIRROR_N): what is rough soaks it up and darkens, all of it shines more, tops more than sides, nothing indoors
     SC.lights_physical_fragment += [
@@ -297,7 +297,7 @@
     S.domeU = { uSunD: { value: new T.Vector3(0, 1, 0) }, uSunK: { value: new T.Vector3() }, uMoonD: { value: new T.Vector3(0, 1, 0) }, uMoonC: { value: new T.Vector3() }, uStar: { value: 0 }, uFl: { value: 0 }, tN: { value: nt.texture }, uSize: { value: new T.Vector2(W, H) } };
     var mat = S.mat = new T.ShaderMaterial({
       uniforms: Object.assign({}, S.U, S.domeU), side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
-      vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
+      vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.999999; }',   // (behind everything as far as 11 km; with one nine less it lay before the city beyond 7 km)
       fragmentShader: 'precision highp sampler3D;\n' + S.GLSL + '\n' + S.HAZE_GLSL + [
         '', 'uniform vec3 uSunD; uniform vec3 uSunK; uniform vec3 uMoonD; uniform vec3 uMoonC; uniform float uStar; uniform float uFl; uniform sampler3D tN; uniform vec2 uSize; varying vec3 vD;',
         'vec4 at(vec2 uv){ vec2 p = uv * uSize - 0.5, i = floor(p), f = p - i; vec2 a = f * f, b = a * f, w0 = (1.0 - 3.0 * f + 3.0 * a - b) / 6.0, w1 = (4.0 - 6.0 * a + 3.0 * b) / 6.0, w3 = b / 6.0, w2 = 1.0 - w0 - w1 - w3, g0 = w0 + w1, g1 = w2 + w3, h0 = (i - 0.5 + w1 / g0) / uSize, h1 = (i + 1.5 + w3 / g1) / uSize;',

@@ -1,0 +1,47 @@
+list: y_sp_cyclist
+# Name a famous cyclist
+
+[said]
+Tadej Pogačar
+Jonas Vingegaard
+Chris Froome
+--- 3
+Bradley Wiggins
+Mark Cavendish
+Greg LeMond
+Eddy Merckx
+Peter Sagan
+Chris Hoy
+Geraint Thomas
+--- 10
+Remco Evenepoel
+Wout van Aert
+Mathieu van der Poel
+Egan Bernal
+Laura Kenny
+Jason Kenny
+Primož Roglič
+Miguel Induráin
+Kristen Faulkner
+Bernard Hinault
+Alberto Contador
+Nairo Quintana
+Fabian Cancellara
+Sepp Kuss
+Marianne Vos
+Danny MacAskill
+Victoria Pendleton
+Tom Pidcock
+Vincenzo Nibali
+Cadel Evans
+--- 30
+
+[gem]
+Jacques Anquetil
+Fausto Coppi
+Marshall Taylor
+Gino Bartali
+Annemiek van Vleuten
+Biniam Girmay
+Kristin Armstrong
+Beryl Burton

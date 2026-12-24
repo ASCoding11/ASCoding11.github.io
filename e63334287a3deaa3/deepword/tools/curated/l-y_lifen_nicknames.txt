@@ -1,0 +1,55 @@
+list: y_lifen_nicknames
+# Name a nickname that is short for a longer first name (like Liz)
+
+[said]
+Alex
+Sam
+Matt
+--- 3
+Mike
+Ben
+Joe
+Nick
+Will
+Tom
+Bob
+--- 10
+Dan
+Chris
+Bill
+Max
+Jake
+Josh
+Kate
+Liz
+Jen
+Rob
+Abby
+Beth
+Tim
+Andy
+Katie
+Zach
+Tony
+Jim
+Dave
+Ella
+--- 30
+
+[lure]
+Jack
+Gus
+Meg
+Tori
+Addy
+Ollie
+
+[gem]
+Hank
+Peggy
+Bart
+Mitzi
+Topher
+Ted
+Trixie
+Libby

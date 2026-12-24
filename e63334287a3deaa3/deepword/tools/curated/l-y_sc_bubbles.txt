@@ -1,0 +1,47 @@
+list: y_sc_bubbles
+# Name something with bubbles in it, or something that makes bubbles
+
+[said]
+soda
+bubble bath
+soap
+--- 3
+gum
+bubble wand
+sparkling water
+bath
+bubble machine
+fish
+Coke
+--- 10
+dish soap
+hot tub
+boiling water
+shampoo
+Sprite
+bubble wrap
+boba
+Alka-Seltzer
+water
+pool
+fizzy drink
+carbonated drink
+ginger ale
+dishwasher
+sink
+Aero bar
+Pepsi
+baking soda and vinegar
+lava lamp
+snorkel
+--- 30
+
+[gem]
+Glinda
+level (the tool)
+car wash
+humpback whale
+fermentation
+La Croix
+witch's cauldron
+geyser

@@ -1,0 +1,42 @@
+list: y_sp_soc_belgium
+# Name a soccer player from Belgium
+
+[said]
+Kevin De Bruyne
+Eden Hazard
+Romelu Lukaku
+--- 3
+Thibaut Courtois
+Jérémy Doku
+Vincent Kompany
+Youri Tielemans
+Dries Mertens
+Jan Vertonghen
+Axel Witsel
+--- 10
+Marouane Fellaini
+Leandro Trossard
+Toby Alderweireld
+Yannick Carrasco
+Thorgan Hazard
+Divock Origi
+Michy Batshuayi
+Thomas Vermaelen
+Amadou Onana
+Loïs Openda
+Charles De Ketelaere
+Christian Benteke
+Adnan Januzaj
+Mousa Dembélé
+Simon Mignolet
+Thomas Meunier
+Radja Nainggolan
+Koen Casteels
+
+[gem]
+Enzo Scifo
+Jean-Marie Pfaff
+Jan Ceulemans
+Paul Van Himst
+Eric Gerets
+Tessa Wullaert

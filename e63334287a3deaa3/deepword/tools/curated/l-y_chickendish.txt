@@ -1,0 +1,39 @@
+list: y_chickendish
+# Name a chicken dish
+
+[said]
+chicken nuggets
+fried chicken
+chicken wings
+--- 3
+chicken noodle soup
+chicken tenders
+chicken parmesan
+orange chicken
+chicken alfredo
+grilled chicken
+chicken sandwich
+--- 10
+chicken pot pie
+rotisserie chicken
+chicken tacos
+chicken and rice
+chicken salad
+chicken and waffles
+chicken curry
+chicken teriyaki
+barbecue chicken
+chicken caesar salad
+butter chicken
+chicken tikka masala
+roast chicken
+general tso's chicken
+chicken quesadilla
+chicken and dumplings
+
+[gem]
+coq au vin
+chicken kiev
+chicken marengo
+chicken cacciatore
+galinhada

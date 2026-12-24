@@ -1,0 +1,47 @@
+list: y_w_strong
+# Name a word that means STRONG
+
+[said]
+Powerful
+Muscular
+Buff
+--- 3
+Tough
+Mighty
+Sturdy
+Ripped
+Fit
+Brave
+Jacked
+--- 10
+Stable
+Swole
+Solid
+Hard
+Bold
+Firm
+Athletic
+Healthy
+Durable
+Built
+Fierce
+Hercules
+Brawny
+Confident
+Beefy
+Strength
+Intense
+Resilient
+Independent
+Rock-solid
+--- 30
+
+[gem]
+Burly
+Robust
+Stalwart
+Strapping
+Brawn
+Indestructible
+Hale
+Sinewy

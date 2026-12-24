@@ -1,0 +1,53 @@
+list: y_lf_cut
+# Name something you cut
+
+[said]
+Paper
+Hair
+Grass
+--- 3
+Cake
+Food
+Meat
+Wood
+Bread
+Pizza
+Vegetables
+--- 10
+Fruit
+Finger
+Nails
+Cheese
+Carrots
+Apple
+Onions
+String
+Tree
+Fabric
+Sandwich
+Tomatoes
+Tape
+Cucumber
+Watermelon
+Rope
+Wire
+Coupons
+Ribbon
+Class
+--- 30
+
+[lure]
+Wrapping paper
+Metal
+Glass
+Cardboard
+Potatoes
+
+[gem]
+Cards
+Diamond
+Umbilical cord
+A rug
+Ribbon at a grand opening
+Losses
+Corners

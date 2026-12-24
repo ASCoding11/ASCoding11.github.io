@@ -1,0 +1,45 @@
+list: y_meltfood
+# Name a food that melts
+
+[said]
+ice cream
+chocolate
+cheese
+--- 3
+butter
+popsicles
+marshmallows
+ice
+chocolate chips
+s'mores
+snow cone
+--- 10
+slushie
+frosting
+cotton candy
+hershey's
+milkshake
+ice cream sandwich
+frozen yogurt
+caramel
+reese's
+grilled cheese
+jello
+mozzarella
+kit kat
+cheddar
+whipped cream
+american cheese
+gummy bears
+queso
+fudge
+sherbet
+--- 30
+
+[gem]
+raclette
+fondue
+lard
+velveeta
+coconut oil
+gruyere

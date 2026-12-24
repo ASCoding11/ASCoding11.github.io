@@ -1,0 +1,54 @@
+list: y_lf_ship
+# Name something you'd see on a ship or boat
+
+[said]
+Captain
+Anchor
+Sail
+--- 3
+Life jackets
+People
+Water
+Steering wheel
+Lifeboat
+Mast
+Deck
+--- 10
+Ropes
+Fish
+Pirates
+Flag
+Crew
+Fishing pole
+Oars
+Swimming pool
+Food
+Windows
+Motor
+Chairs
+Beds
+Cannon
+Seagulls
+Treasure
+Horn
+Life ring
+Compass
+Kitchen
+--- 30
+
+[lure]
+Telescope
+Bow
+Rats
+Buffet
+Ladder
+Lights
+
+[gem]
+Crow's nest
+Plank
+Barnacles
+Bilge pump
+Galley
+Figurehead
+Ship's bell

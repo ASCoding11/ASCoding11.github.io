@@ -1,0 +1,45 @@
+list: y_tv_cn
+# Name a show from Cartoon Network
+
+[said]
+Adventure Time
+The Amazing World of Gumball
+Regular Show
+--- 3
+Teen Titans Go!
+Ben 10
+Steven Universe
+Scooby-Doo, Where Are You!
+Total Drama Island
+The Powerpuff Girls
+Teen Titans
+--- 10
+Ed, Edd n Eddy
+We Bare Bears
+Dexter's Laboratory
+Courage the Cowardly Dog
+Tom and Jerry
+Johnny Bravo
+Craig of the Creek
+Samurai Jack
+Foster's Home for Imaginary Friends
+Codename: Kids Next Door
+Star Wars: The Clone Wars
+The Grim Adventures of Billy & Mandy
+Camp Lazlo
+Chowder
+Lego Ninjago: Masters of Spinjitzu
+The Flintstones
+Uncle Grandpa
+Clarence
+Pokémon
+Over the Garden Wall
+--- 30
+
+[gem]
+Cow and Chicken
+The Marvelous Misadventures of Flapjack
+My Gym Partner's a Monkey
+Infinity Train
+Generator Rex
+Mike, Lu & Og

@@ -1,0 +1,54 @@
+list: y_lifen_stagejobs
+# Name a job in music, dance or theater (like drummer)
+
+[said]
+Singer
+Dancer
+Actor
+--- 3
+Drummer
+Guitarist
+Musician
+Pianist
+Director
+Choreographer
+Conductor
+--- 10
+Rapper
+Ballerina
+Stage manager
+DJ
+Songwriter
+Producer
+Backup dancer
+Backup singer
+Violinist
+Composer
+Stagehand
+Dance teacher
+Music teacher
+Costume designer
+Bassist
+Makeup artist
+Lighting technician
+Set designer
+Band director
+Opera singer
+--- 30
+
+[lure]
+Usher
+Puppeteer
+Piano tuner
+Lead singer
+Beatboxer
+
+[gem]
+Understudy
+Playwright
+Luthier
+Lyricist
+Roadie
+Prop master
+Accompanist
+Concertmaster

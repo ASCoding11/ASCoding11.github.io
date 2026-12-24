@@ -1,0 +1,38 @@
+list: y_b_ya
+# Name a book for teenagers
+
+[said]
+The Hunger Games
+Divergent
+The Fault in Our Stars
+--- 3
+Twilight
+The Maze Runner
+The Outsiders
+The Giver
+Percy Jackson
+Six of Crows
+Shadow and Bone
+--- 10
+City of Bones
+Catching Fire
+Mockingjay
+Heartstopper
+To All the Boys I've Loved Before
+The Summer I Turned Pretty
+One of Us Is Lying
+Red Queen
+The Selection
+The Book Thief
+The Princess Diaries
+A Good Girl's Guide to Murder
+Paper Towns
+Uglies
+
+[gem]
+Monster
+The Sisterhood of the Traveling Pants
+Ender's Game
+I Capture the Castle
+Hatchet
+The Ballad of Songbirds and Snakes

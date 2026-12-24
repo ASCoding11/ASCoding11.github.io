@@ -1,0 +1,41 @@
+list: y_film_kungfu
+# Name a martial-arts movie, or one with karate or kung fu in it
+
+[said]
+The Karate Kid
+Kung Fu Panda
+Rush Hour
+--- 3
+Mulan
+Shang-Chi and the Legend of the Ten Rings
+Enter the Dragon
+Ip Man
+Teenage Mutant Ninja Turtles
+Crouching Tiger, Hidden Dragon
+Kung Fu Panda 2
+--- 10
+The Last Airbender
+3 Ninjas
+Drunken Master
+Kung Fu Panda 3
+Fist of Fury
+Rumble in the Bronx
+Karate Kid: Legends
+Shanghai Noon
+The Forbidden Kingdom
+The Karate Kid Part II
+Kung Fu Panda 4
+The Spy Next Door
+Kung Fu Hustle
+The Next Karate Kid
+Way of the Dragon
+Beverly Hills Ninja
+The Lego Ninjago Movie
+
+[gem]
+Once Upon a Time in China
+Shaolin Soccer
+Fearless
+House of Flying Daggers
+Hero
+The 36th Chamber of Shaolin

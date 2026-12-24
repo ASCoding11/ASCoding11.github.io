@@ -1,0 +1,38 @@
+list: y_pastadish
+# Name a pasta dish
+
+[said]
+spaghetti
+mac and cheese
+lasagna
+--- 3
+fettuccine alfredo
+ravioli
+penne alla vodka
+spaghetti bolognese
+baked ziti
+carbonara
+pasta salad
+--- 10
+shrimp scampi
+pesto pasta
+tortellini
+stuffed shells
+gnocchi
+chicken parmesan
+cacio e pepe
+manicotti
+linguine
+tuna casserole
+beef stroganoff
+spaghettios
+hamburger helper
+
+[gem]
+puttanesca
+spaghetti alle vongole
+pastitsio
+amatriciana
+pasta e fagioli
+orecchiette with broccoli rabe
+aglio e olio

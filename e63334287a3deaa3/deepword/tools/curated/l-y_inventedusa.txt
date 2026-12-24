@@ -1,0 +1,38 @@
+list: y_inventedusa
+# Name a dish or food that was invented in America
+
+[said]
+hamburger
+hot dog
+buffalo wings
+--- 3
+apple pie
+corn dog
+deep dish pizza
+chocolate chip cookies
+philly cheesesteak
+mac and cheese
+potato chips
+--- 10
+fried chicken
+peanut butter and jelly
+popsicle
+s'mores
+california roll
+barbecue
+chicken nuggets
+brownies
+cornbread
+fortune cookie
+pop tarts
+tater tots
+cereal
+root beer float
+clam chowder
+
+[gem]
+chimichanga
+crab rangoon
+bananas foster
+cotton candy
+german chocolate cake

@@ -1,0 +1,47 @@
+list: y_sc_natsounds
+# Name a sound you might hear out in nature
+
+[said]
+birds
+wind
+thunder
+--- 3
+rain
+crickets
+waves
+frog
+river
+waterfall
+bees buzzing
+--- 10
+leaves rustling
+owl
+wolf howling
+coyote
+bear
+lion
+woodpecker
+snake
+dog barking
+rooster
+squirrel
+tree falling
+cicadas
+crow
+duck
+footsteps
+mosquito
+deer
+cow
+howling wind
+--- 30
+
+[gem]
+loon call
+elk bugling
+ice cracking
+whale song
+babbling brook
+grasshopper
+hail
+bullfrog

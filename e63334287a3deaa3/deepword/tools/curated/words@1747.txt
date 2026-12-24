@@ -1,0 +1,7 @@
+prompt: 1747 | Name a word with CAR hiding inside it (like sCARf)
+
+[gem]
+caracal
+caryatid
+pericardium
+mascara

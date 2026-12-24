@@ -1,0 +1,45 @@
+list: y_sp_chris
+# Name an athlete whose first name starts with CHRIS, CRIS or KRIS, like Christian or Kristi
+
+[said]
+Cristiano Ronaldo
+Christian McCaffrey
+Chris Paul
+--- 3
+Christian Pulisic
+Chris Jones
+Chris Bosh
+Kristi Yamaguchi
+Kris Bryant
+Chris Sale
+Chris Evert
+--- 10
+Christian Wood
+Chris Olave
+Christian Yelich
+Chris Godwin
+Christian Watson
+Christian Eriksen
+Christine Sinclair
+Chris Jericho
+Chris Froome
+Chris Webber
+Christian Gonzalez
+Christian Kirk
+Chris Mullin
+Cris Carter
+Christen Press
+Chris Andersen
+Christian Coleman
+Kris Jenkins
+Chris Weidman
+
+[gem]
+Christy Mathewson
+Christian Laettner
+Chris Hoy
+Chris Chelios
+Chris Smalling
+Kristine Lilly
+Christian Vieri
+Christian Benteke

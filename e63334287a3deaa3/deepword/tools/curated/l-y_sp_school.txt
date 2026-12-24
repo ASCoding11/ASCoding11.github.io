@@ -1,0 +1,49 @@
+list: y_sp_school
+# Name a sport that lots of high schools have a team for
+
+[said]
+basketball
+football
+soccer
+--- 3
+baseball
+volleyball
+track
+swimming
+tennis
+softball
+wrestling
+--- 10
+cross country
+golf
+lacrosse
+cheerleading
+hockey
+gymnastics
+water polo
+dance
+badminton
+bowling
+rugby
+flag football
+cricket
+esports
+diving
+skiing
+rowing
+chess
+fencing
+netball
+--- 30
+
+[lure]
+ultimate frisbee
+table tennis
+pom
+
+[gem]
+riflery
+marching band
+pickleball
+archery
+rodeo

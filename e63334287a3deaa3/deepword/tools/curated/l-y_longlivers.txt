@@ -1,0 +1,42 @@
+list: y_longlivers
+# Name an animal that can live a really long time
+
+[said]
+Tortoise
+Turtle
+Whale
+--- 3
+Elephant
+Shark
+Human
+Parrot
+Lobster
+Jellyfish
+Crocodile
+--- 10
+Eagle
+Koi
+Cockatoo
+Horse
+Gorilla
+Bird
+Clam
+Orca
+Sponge
+Fish
+Chimpanzee
+Carp
+Lizard
+Rhino
+Dolphin
+Hippo
+
+[gem]
+Ocean quahog
+Tuatara
+Rougheye rockfish
+Kakapo
+Sea urchin
+Laysan albatross
+Andean condor
+Lake sturgeon

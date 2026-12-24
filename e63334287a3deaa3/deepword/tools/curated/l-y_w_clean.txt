@@ -1,0 +1,47 @@
+list: y_w_clean
+# Name a word that means CLEAN
+
+[said]
+Spotless
+Neat
+Tidy
+--- 3
+Sparkling
+Fresh
+Shiny
+Pure
+Washed
+Hygienic
+Organized
+--- 10
+Sanitized
+Wash
+Scrub
+Spick and span
+Wipe
+Mop
+Clear
+Polished
+Clorox
+Sterile
+Nice
+Soap
+Sweep
+Vacuum
+Disinfect
+Squeaky clean
+White
+Scrubbed
+Dust
+Swept
+--- 30
+
+[gem]
+Immaculate
+Pristine
+Unsullied
+Launder
+Unsoiled
+Cleanse
+Stainless
+Swab

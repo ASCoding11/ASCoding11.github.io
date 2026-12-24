@@ -21,7 +21,9 @@ changing `agent` or `civf1`, bake the library again (`../anims/README.md`).
 
 - `cast.py`: who is in the cast. Per kind: the avatar, texture sizes, parts left off (`skip`: a holstered pistol), whether
   the arms or legs are bare, and `ops`, small functions that recolour cloth or paint something out of a texture (the
-  agent's suit to near-black and his tie to black silk, name tapes, flags and lettering to blank cloth). Nothing on
+  agent's suit to near-black, his tie to black silk and his hair to dark brown, the guards' clothes to Halcyon's petrol, slate and
+  grey with its orange badge over whatever was sewn on there, name tapes, flags and lettering to blank cloth). `hair` says where hair
+  is painted on the head, `sleeves` how the jacket's sleeves are cut to the arm (`taper` in `people.py`). Nothing on
   anyone may read as police or carry a real name, flag or brand.
 - `people.py`: one avatar to `raw.json` and `raw.bin` (mesh, skin weights, joints) and its texture atlas. The mesh is never re-posed:
   each game joint takes its Biped bone's place, turned the way the game's joint would be in that same pose (the notes at

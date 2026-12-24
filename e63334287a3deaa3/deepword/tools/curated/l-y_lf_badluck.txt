@@ -1,0 +1,57 @@
+list: y_lf_badluck
+# Name something that is supposed to bring bad luck
+
+[said]
+Black cat
+Broken mirror
+Walking under a ladder
+--- 3
+Number 13
+Opening an umbrella inside
+Friday the 13th
+Stepping on a crack
+Spilling salt
+666
+Crow
+--- 10
+Curse
+Jinx
+Raven
+Owl
+Penny on tails
+Seeing the bride before the wedding
+Voodoo doll
+Witch
+Spider
+Broken glass
+Mummy
+Killing a spider
+A rainy day
+Saying Macbeth in a theater
+Haunted house
+Three-leaf clover
+Ghost
+Upside-down horseshoe
+Shoes on the table
+The 13th floor
+--- 30
+
+[lure]
+Itchy palm
+Number 4
+Monday
+Ouija board
+Three on a match
+Vulture
+Full moon
+Stepping on a grave
+
+[gem]
+Whistling indoors
+Opal
+Albatross
+Bananas on a boat
+Peacock feathers
+Hat on a bed
+Saying good luck to an actor
+The Hope Diamond

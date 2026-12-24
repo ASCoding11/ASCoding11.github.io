@@ -1,0 +1,47 @@
+list: y_g_islands_s
+# Name an island that starts with S
+
+[said]
+Sicily
+Staten Island
+Singapore
+--- 3
+Sri Lanka
+Santorini
+Sardinia
+Sumatra
+Samoa
+Saint Lucia
+Seychelles
+--- 10
+Saint Thomas
+Saint Croix
+Saint John
+Saint Kitts
+Saint Martin
+Sanibel
+Skye
+Svalbard
+Sulawesi
+Saipan
+Shetland
+Saint Vincent
+Saint Helena
+Saint Barts
+San Juan Island
+Samos
+Solomon Islands
+Sao Tome
+Shelter Island
+Sea Island
+--- 30
+
+[gem]
+Socotra
+Sakhalin
+Skiathos
+South Georgia
+Shikoku
+Spitsbergen
+Sark
+Sentosa

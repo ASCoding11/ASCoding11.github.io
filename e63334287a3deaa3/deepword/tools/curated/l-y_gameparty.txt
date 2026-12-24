@@ -1,0 +1,47 @@
+list: y_gameparty
+# Name a food for a big game party or a Super Bowl party
+
+[said]
+wings
+pizza
+chips
+--- 3
+nachos
+hot dogs
+burgers
+guacamole
+soda
+queso
+ribs
+--- 10
+salsa
+popcorn
+pigs in a blanket
+subs
+buffalo chicken dip
+cookies
+brownies
+french fries
+tacos
+mozzarella sticks
+chili
+pretzels
+meatballs
+pulled pork
+cake
+ranch
+chicken tenders
+doritos
+bbq
+veggie tray
+--- 30
+
+[gem]
+potato skins
+rotel dip
+cocktail weenies
+deviled eggs
+cowboy caviar
+cheese ball
+snack stadium
+buffalo cauliflower

@@ -1,0 +1,45 @@
+list: y_p_kidauthor
+# Name an author who writes books for kids or teenagers
+
+[said]
+Dr. Seuss
+J. K. Rowling
+Roald Dahl
+--- 3
+Rick Riordan
+Dav Pilkey
+Jeff Kinney
+Raina Telgemeier
+Suzanne Collins
+Eric Carle
+Shel Silverstein
+--- 10
+Beverly Cleary
+Judy Blume
+R. L. Stine
+Mo Willems
+Lemony Snicket
+C. S. Lewis
+Mary Pope Osborne
+Maurice Sendak
+Kate DiCamillo
+E. B. White
+Beatrix Potter
+Lois Lowry
+Louis Sachar
+John Green
+Barbara Park
+R. J. Palacio
+James Patterson
+Stan Berenstain
+Tui T. Sutherland
+Stephenie Meyer
+--- 30
+
+[gem]
+Laura Ingalls Wilder
+Chris Van Allsburg
+Tomie dePaola
+Astrid Lindgren
+Jason Reynolds
+Ezra Jack Keats

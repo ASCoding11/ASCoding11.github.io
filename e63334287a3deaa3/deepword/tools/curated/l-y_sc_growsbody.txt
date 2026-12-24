@@ -1,0 +1,42 @@
+list: y_sc_growsbody
+# Name something that grows on or in your body
+
+[said]
+hair
+nails
+teeth
+--- 3
+bones
+muscles
+toenails
+beard
+skin
+baby
+pimple
+--- 10
+wart
+mustache
+eyelashes
+bacteria
+mole
+eyebrows
+feet
+brain
+fungus
+mold
+ears
+cells
+leg hair
+blister
+wisdom teeth
+fat
+
+[gem]
+goosebumps
+bunion
+callus
+ingrown toenail
+nose
+ear wax
+cyst
+scab

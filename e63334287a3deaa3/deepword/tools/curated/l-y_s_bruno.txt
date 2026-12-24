@@ -1,0 +1,37 @@
+list: y_s_bruno
+# Name a Bruno Mars or Maroon 5 song
+
+[said]
+Uptown Funk
+Just the Way You Are
+Grenade
+--- 3
+The Lazy Song
+APT.
+Die with a Smile
+24K Magic
+Treasure
+Locked Out of Heaven
+That's What I Like
+--- 10
+When I Was Your Man
+Count on Me
+Marry You
+Leave the Door Open
+Finesse
+Talking to the Moon
+It Will Rain
+Smokin Out the Window
+Versace on the Floor
+Runaway Baby
+Skate
+Billionaire
+Nothin' on You
+Risk It All
+I Just Might
+
+[gem]
+Chunk
+The Other Side
+Moonshine
+Somewhere in Brooklyn

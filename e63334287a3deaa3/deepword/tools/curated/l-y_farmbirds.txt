@@ -1,0 +1,43 @@
+list: y_farmbirds
+# Name a farm bird or a game bird (turkeys, chickens, ducks, quail and so on)
+
+[said]
+Turkey
+Chicken
+Duck
+--- 3
+Goose
+Rooster
+Hen
+Quail
+Pheasant
+Wild turkey
+Guinea fowl
+--- 10
+Peacock
+Pigeon
+Grouse
+Ostrich
+Partridge
+Emu
+Chick
+Rhode Island Red
+Dove
+Leghorn
+Swan
+Plymouth Rock
+Silkie
+Bantam
+Mallard
+Muscovy duck
+Cornish hen
+
+[gem]
+Bourbon Red
+Ptarmigan
+Buff Orpington
+Araucana
+Bobwhite quail
+Narragansett turkey
+Capercaillie
+Ayam Cemani

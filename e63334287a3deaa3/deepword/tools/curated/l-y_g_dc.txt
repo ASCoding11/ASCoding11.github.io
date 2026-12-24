@@ -1,0 +1,43 @@
+list: y_g_dc
+# Name a famous sight in Washington, D.C.
+
+[said]
+White House
+Lincoln Memorial
+Washington Monument
+--- 3
+Capitol
+Smithsonian
+Jefferson Memorial
+Vietnam Veterans Memorial
+National Mall
+Supreme Court
+Library of Congress
+--- 10
+Air and Space Museum
+Pentagon
+Arlington National Cemetery
+Martin Luther King Jr. Memorial
+World War II Memorial
+National Zoo
+Ford's Theatre
+Reflecting Pool
+Natural History Museum
+Georgetown
+Korean War Memorial
+National Archives
+International Spy Museum
+Kennedy Center
+Tidal Basin
+National Cathedral
+National Gallery of Art
+Nationals Park
+Potomac River
+
+[gem]
+Tomb of the Unknown Soldier
+Dumbarton Oaks
+Hirshhorn Museum
+National Arboretum
+Theodore Roosevelt Island
+Ben's Chili Bowl

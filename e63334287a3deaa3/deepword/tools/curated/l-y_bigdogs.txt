@@ -1,0 +1,47 @@
+list: y_bigdogs
+# Name a big dog breed
+
+[said]
+Great Dane
+German shepherd
+Golden retriever
+--- 3
+Labrador
+Rottweiler
+Saint Bernard
+Husky
+Bernese mountain dog
+Mastiff
+Doberman
+--- 10
+Newfoundland
+Pit bull
+Irish wolfhound
+Great Pyrenees
+Boxer
+Greyhound
+Cane Corso
+Alaskan malamute
+Bullmastiff
+Bloodhound
+Tibetan mastiff
+Akita
+Australian shepherd
+Dalmatian
+Goldendoodle
+Standard poodle
+Collie
+Old English sheepdog
+Bulldog
+Weimaraner
+--- 30
+
+[gem]
+Leonberger
+Komondor
+Boerboel
+Scottish deerhound
+Kangal
+Borzoi
+Neapolitan mastiff
+Bouvier des Flandres

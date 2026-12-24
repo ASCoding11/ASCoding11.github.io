@@ -54,20 +54,23 @@
   RP.City.on('drop', function (q) { delete tiles[q.k]; if (done[q.k]) done[q.k].cv.width = 1; delete done[q.k]; });
   function apart(q) { var f = G.focus; return f ? Math.max(Math.abs(q.x0 + 128 - f.x), Math.abs(q.z0 + 128 - f.z)) : 0; }
   function isNear(q) { return apart(q) < 620; }
-  var img = null;
+  var img = null, askedFor = false, At = RP.Atlas;
   function paint(q) {
-    var o = done[q.k], cv = o && o.cv || document.createElement('canvas'), N = 256, x, own = q.own, kinds = q.kinds, h = q.h, U, i, j, n, c; if (!cv.width || cv.width !== N) cv.width = cv.height = N; x = cv.getContext('2d'); img = img || x.createImageData(N, N); U = new Uint32Array(img.data.buffer);
+    var o = done[q.k], cv = o && o.cv || document.createElement('canvas'), N = 256, x, own = q.own, kinds = q.kinds, h = q.h, U, i, j, n, c, all = At.blocks(null, q.x0, q.z0); if (!cv.width || cv.width !== N) cv.width = cv.height = N; x = cv.getContext('2d'); img = img || x.createImageData(N, N); U = new Uint32Array(img.data.buffer);
     for (j = 0; j < N; j++) for (i = 0; i < N; i++) {
       var a = j * N + i, id = own[a];
-      if (id) {
+      if (id && !all) {
         n = h[a] / 64; c = C32[n > 90 ? 7 : n > 25 ? 6 : 5];
         if (i < N - 1 && own[a + 1] !== id || j < N - 1 && own[a + N] !== id) c = edge; else if (i && own[a - 1] !== id || j && own[a - N] !== id) c = lit;
-      } else { n = kinds[j * 2 * 512 + i * 2]; c = n === 255 ? C32[0] : n === 254 ? C32[5] : C32[OF[n]]; }
+      } else { n = kinds[j * 2 * 512 + i * 2]; c = all && (id || n === 254) ? C32[1] : n === 255 ? C32[0] : n === 254 ? C32[5] : C32[OF[n]]; }
       U[a] = c;
     }
-    x.putImageData(img, 0, 0); done[q.k] = { cv: cv, x: q.x0, z: q.z0, x0: q.x0, z0: q.z0 }; P.stamp++;
+    x.putImageData(img, 0, 0); if (all) At.blocks(x, q.x0, q.z0, [INK[5], INK[6], INK[7]], '#1c242b');   // (every house there is, hand-made ones too: the tile itself has a gap where one of those stands)
+    done[q.k] = { cv: cv, x: q.x0, z: q.z0, x0: q.x0, z0: q.z0 }; P.stamp++;
   }
+  P.again = function () { for (var k in done) done[k].old = true; };
   P.step = function () {
+    if (!askedFor && G.running && G.time > 6) { askedFor = true; At.houses(); }   // (once you are in the street: nothing more to wait for at the start)
     var b = null, bd = 560, k, d; for (k in tiles) { if (done[k] && !done[k].old) continue; d = apart(tiles[k]); if (d < bd) { bd = d; b = tiles[k]; } } if (b) paint(b);
     for (k in done) if (!isNear(done[k])) { done[k].cv.width = 1; delete done[k]; }
   };

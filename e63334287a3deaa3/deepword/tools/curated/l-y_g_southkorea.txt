@@ -1,0 +1,33 @@
+list: y_g_southkorea
+# Name a city or town in South Korea
+
+[said]
+Seoul
+Busan
+Incheon
+--- 3
+Daegu
+Pyeongchang
+Daejeon
+Gwangju
+Ulsan
+Suwon
+Jeju
+--- 10
+Gangneung
+Jeonju
+Seongnam
+Changwon
+Gyeongju
+Sejong
+Goyang
+Yongin
+Pohang
+Cheongju
+
+[gem]
+Andong
+Sokcho
+Yeosu
+Tongyeong
+Gimhae

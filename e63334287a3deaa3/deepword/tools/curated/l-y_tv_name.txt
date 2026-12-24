@@ -1,0 +1,45 @@
+list: y_tv_name
+# Name a TV show with a person's name in its title
+
+[said]
+Everybody Loves Raymond
+Young Sheldon
+Jessie
+--- 3
+Drake & Josh
+Hannah Montana
+Dora the Explorer
+iCarly
+Lizzie McGuire
+Good Luck Charlie
+Everybody Hates Chris
+--- 10
+That's So Raven
+Henry Danger
+Phineas and Ferb
+George Lopez
+Bob the Builder
+Tom and Jerry
+Sam & Cat
+Curious George
+Ted Lasso
+Hey Arnold!
+Arthur
+The Suite Life of Zack & Cody
+I Love Lucy
+Kim Possible
+Ben 10
+Steven Universe
+Danny Phantom
+Daniel Tiger's Neighborhood
+Sherlock
+Sofia the First
+--- 30
+
+[gem]
+Pippi Longstocking
+Murphy Brown
+Mork & Mindy
+Dharma & Greg
+Heidi, Girl of the Alps
+Postman Pat

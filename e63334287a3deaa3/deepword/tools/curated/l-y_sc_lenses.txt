@@ -1,0 +1,44 @@
+list: y_sc_lenses
+# Name something with a lens
+
+[said]
+camera
+glasses
+telescope
+--- 3
+microscope
+eye
+phone
+binoculars
+magnifying glass
+sunglasses
+contacts
+--- 10
+projector
+flashlight
+goggles
+video camera
+reading glasses
+lighthouse
+webcam
+security camera
+GoPro
+laptop
+drone
+monocle
+car headlight
+laser pointer
+scope
+periscope
+peephole
+tablet
+
+[gem]
+DVD player
+barcode scanner
+traffic light
+Hubble Space Telescope
+spyglass
+octopus eye
+kaleidoscope
+View-Master

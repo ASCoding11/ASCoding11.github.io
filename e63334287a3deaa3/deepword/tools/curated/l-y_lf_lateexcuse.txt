@@ -1,0 +1,57 @@
+list: y_lf_lateexcuse
+# Name an excuse for being late
+
+[said]
+Traffic
+Overslept
+Alarm didn't go off
+--- 3
+Car broke down
+Missed the bus
+Sick
+Flat tire
+My dog ate my homework
+Car accident
+Bathroom
+--- 10
+Doctor's appointment
+I forgot
+Bad weather
+Lost my keys
+Family emergency
+Snow
+Train
+Bus was late
+Ran out of gas
+Dentist
+Couldn't find my shoes
+Got lost
+My mom
+The kids
+Construction
+Forgot my homework
+Breakfast
+Power went out
+Couldn't find parking
+Tired
+--- 30
+
+[lure]
+My watch stopped
+I couldn't decide what to wear
+My locker was jammed
+I spilled something on my shirt
+My phone died
+Another class
+Dog ran away
+Long line at Starbucks
+
+[gem]
+Daylight saving time
+Ducks were crossing the road
+I had to help an old lady cross the street
+The elevator got stuck
+I got abducted by aliens
+Bad hair day
+The cat was sleeping on me
+I got pulled over

@@ -1,0 +1,33 @@
+list: y_owls
+# Name a kind of owl
+
+[said]
+Barn owl
+Snowy owl
+Great horned owl
+--- 3
+Barred owl
+Screech owl
+Burrowing owl
+Tawny owl
+Elf owl
+Long-eared owl
+Great gray owl
+--- 10
+Eagle owl
+Pygmy owl
+Spotted owl
+Short-eared owl
+Little owl
+Hawk owl
+Brown owl
+Saw-whet owl
+Hoot owl
+Masked owl
+
+[gem]
+Boreal owl
+Blakiston's fish owl
+Spectacled owl
+Laughing owl
+Morepork

@@ -1,0 +1,41 @@
+list: y_film_cali
+# Name a movie set in California
+
+[said]
+La La Land
+Back to the Future
+E.T.
+--- 3
+The Karate Kid
+Clueless
+Inside Out
+San Andreas
+Mrs. Doubtfire
+Finding Dory
+Legally Blonde
+--- 10
+Big Hero 6
+Bumblebee
+Ant-Man
+Iron Man
+The Princess Diaries
+Space Jam
+Freaky Friday
+Who Framed Roger Rabbit
+The Parent Trap
+Good Burger
+Pretty Woman
+Barbie
+Star Trek IV: The Voyage Home
+Bring It On
+Singin' in the Rain
+Hotel for Dogs
+Grease
+Herbie Fully Loaded
+
+[gem]
+Bill & Ted's Excellent Adventure
+Vertigo
+Lords of Dogtown
+The Love Bug
+Stand and Deliver

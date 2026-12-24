@@ -1,0 +1,56 @@
+list: y_lifen_b_furn
+# Name a brand or store that sells furniture, mattresses or things for the home (like IKEA)
+
+[said]
+IKEA
+Ashley
+Wayfair
+--- 3
+Target
+Walmart
+Amazon
+La-Z-Boy
+Mattress Firm
+Casper
+HomeGoods
+--- 10
+Pottery Barn
+Rooms To Go
+Home Depot
+Lowe's
+Bob's Discount Furniture
+Purple
+Sleep Number
+Tempur-Pedic
+Costco
+West Elm
+Bed Bath & Beyond
+Crate & Barrel
+Big Lots
+Serta
+Sealy
+Overstock
+Raymour & Flanigan
+Ethan Allen
+Pier 1
+Kirkland's
+--- 30
+
+[lure]
+Williams Sonoma
+The Container Store
+Michaels
+Yogibo
+Nectar
+Marshalls
+At Home
+
+[gem]
+Herman Miller
+Restoration Hardware
+Haverty's
+World Market
+Rent-A-Center
+Simmons
+Saatva
+Living Spaces

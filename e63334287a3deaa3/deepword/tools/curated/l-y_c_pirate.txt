@@ -1,0 +1,41 @@
+list: y_c_pirate
+# Name a famous pirate, real or made-up
+
+[said]
+Captain Hook
+Captain Jack Sparrow
+Blackbeard
+--- 3
+Smee
+Captain Barbossa
+Davy Jones
+Long John Silver
+Monkey D. Luffy
+Elizabeth Swann
+Jake
+--- 10
+Captain Kidd
+Izzy
+Cubby
+Captain Morgan
+Anne Bonny
+Dread Pirate Roberts
+Roronoa Zoro
+Red Beard
+LeChuck
+Sanji
+Nami
+One-Eyed Willy
+Patchy the Pirate
+Francis Drake
+Black Bart
+Calico Jack
+Billy Bones
+
+[gem]
+Mary Read
+Grace O'Malley
+Captain Flint
+Captain Harlock
+Ching Shih
+Captain Feathersword

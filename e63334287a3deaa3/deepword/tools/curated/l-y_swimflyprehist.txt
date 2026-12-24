@@ -1,0 +1,42 @@
+list: y_swimflyprehist
+# Name a prehistoric creature that swam or flew
+
+[said]
+Pterodactyl
+Megalodon
+Pteranodon
+--- 3
+Plesiosaur
+Mosasaur
+Spinosaurus
+Archaeopteryx
+Ichthyosaur
+Quetzalcoatlus
+Pterosaur
+--- 10
+Trilobite
+Elasmosaurus
+Liopleurodon
+Dunkleosteus
+Ammonite
+Sarcosuchus
+Kronosaurus
+Coelacanth
+Basilosaurus
+Microraptor
+Sea turtle
+Rhamphorhynchus
+Nautilus
+Dimorphodon
+Sea scorpion
+Giant dragonfly
+Leedsichthys
+
+[gem]
+Helicoprion
+Tiktaalik
+Anomalocaris
+Hatzegopteryx
+Ophthalmosaurus
+Tylosaurus
+Shonisaurus

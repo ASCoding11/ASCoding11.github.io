@@ -1,0 +1,36 @@
+list: y_g_argentina
+# Name a city or town in Argentina
+
+[said]
+Buenos Aires
+Cordoba
+Mendoza
+--- 3
+Rosario
+Ushuaia
+Bariloche
+Salta
+La Plata
+Santa Fe
+Mar del Plata
+--- 10
+Tucuman
+San Juan
+Neuquen
+Bahia Blanca
+Posadas
+El Calafate
+Puerto Madryn
+Santa Rosa
+Corrientes
+Parana
+San Luis
+Jujuy
+Quilmes
+
+[gem]
+El Chalten
+Trelew
+Cafayate
+Puerto Iguazu
+Rio Gallegos

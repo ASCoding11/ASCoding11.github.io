@@ -1,0 +1,54 @@
+list: y_lifen_g_ja
+# Name a Japanese first name (like Hiro)
+
+[said]
+Yuki
+Sakura
+Hiro
+--- 3
+Naruto
+Kenji
+Akira
+Haruto
+Aiko
+Hana
+Kenshin
+--- 10
+Yoko
+Hinata
+Takeshi
+Hiroshi
+Yuji
+Mei
+Satoshi
+Ren
+Emi
+Shohei
+Ichiro
+Tanjiro
+Akiko
+Keiko
+Daiki
+Sora
+Rin
+Misaki
+Naomi
+Ayaka
+--- 30
+
+[lure]
+Mika
+Izumi
+Sasuke
+Yoshi
+Kaito
+
+[gem]
+Takumi
+Shigeru
+Asuka
+Hayao
+Kazuki
+Chiyo
+Toshiro
+Nanami

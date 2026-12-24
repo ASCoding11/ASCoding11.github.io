@@ -1,0 +1,45 @@
+list: y_longneck
+# Name an animal with a long neck
+
+[said]
+Giraffe
+Ostrich
+Swan
+--- 3
+Flamingo
+Llama
+Goose
+Camel
+Emu
+Alpaca
+Turtle
+--- 10
+Horse
+Brachiosaurus
+Heron
+Crane
+Stork
+Duck
+Turkey
+Snake
+Brontosaurus
+Vulture
+Egret
+Pelican
+Peacock
+Zebra
+Deer
+Dinosaur
+Diplodocus
+Cassowary
+Ibis
+
+[gem]
+Gerenuk
+Plesiosaur
+Okapi
+Snake-necked turtle
+Anhinga
+Vicuna
+Giraffe weevil
+Guanaco

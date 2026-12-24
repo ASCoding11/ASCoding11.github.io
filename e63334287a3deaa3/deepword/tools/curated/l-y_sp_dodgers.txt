@@ -1,0 +1,45 @@
+list: y_sp_dodgers
+# Name a player who has played for the Los Angeles or Brooklyn Dodgers
+
+[said]
+Shohei Ohtani
+Jackie Robinson
+Mookie Betts
+--- 3
+Clayton Kershaw
+Freddie Freeman
+Sandy Koufax
+Yoshinobu Yamamoto
+Justin Turner
+Max Muncy
+Will Smith
+--- 10
+Cody Bellinger
+Roki Sasaki
+Fernando Valenzuela
+Enrique Hernandez
+Teoscar Hernandez
+Tyler Glasnow
+Mike Piazza
+Corey Seager
+Yasiel Puig
+Walker Buehler
+Blake Snell
+Manny Ramirez
+Kenley Jansen
+Tommy Edman
+Chris Taylor
+Kirk Gibson
+Orel Hershiser
+Don Drysdale
+Roy Campanella
+Trea Turner
+--- 30
+
+[gem]
+Pee Wee Reese
+Duke Snider
+Hideo Nomo
+Maury Wills
+Dazzy Vance
+Chan Ho Park

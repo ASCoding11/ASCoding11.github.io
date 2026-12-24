@@ -1,0 +1,42 @@
+list: y_c_tvchar
+# Name a character from a TV show
+
+[said]
+SpongeBob SquarePants
+Homer Simpson
+Bart Simpson
+--- 3
+Patrick Star
+Eleven
+Scooby-Doo
+Squidward Tentacles
+Wednesday Addams
+Michael Scott
+Dora
+--- 10
+Elmo
+Perry the Platypus
+Joey Tribbiani
+Rachel Green
+Dwight Schrute
+Sheldon Cooper
+Lisa Simpson
+Shaggy Rogers
+Big Bird
+Aang
+Phineas
+Bluey
+Steve Urkel
+Fred Flintstone
+Sherlock Holmes
+The Doctor
+Kermit the Frog
+Charlie Brown
+Ron Swanson
+
+[gem]
+Fonzie
+Gilligan
+Mr. Feeny
+Columbo
+Lucy Ricardo

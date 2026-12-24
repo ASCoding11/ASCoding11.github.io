@@ -1,0 +1,41 @@
+list: y_film_disaster
+# Name a disaster, survival or big-weather movie
+
+[said]
+Titanic
+Twister
+San Andreas
+--- 3
+2012
+The Day After Tomorrow
+Geostorm
+Cast Away
+The Martian
+Godzilla
+Armageddon
+--- 10
+Volcano
+The Impossible
+Independence Day
+The Poseidon Adventure
+Greenland
+Dante's Peak
+The Perfect Storm
+Deep Impact
+Gravity
+Life of Pi
+Sully
+Apollo 13
+Pompeii
+World War Z
+Moonfall
+The Wave
+The Towering Inferno
+
+[gem]
+Airport
+The Quake
+Poseidon
+The Core
+Alive
+Earthquake

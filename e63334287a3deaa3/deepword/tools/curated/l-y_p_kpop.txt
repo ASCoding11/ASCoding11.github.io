@@ -1,0 +1,43 @@
+list: y_p_kpop
+# Name a K-pop group
+
+[said]
+BTS
+Blackpink
+Stray Kids
+--- 3
+Twice
+NewJeans
+Seventeen
+TXT
+Enhypen
+Aespa
+Le Sserafim
+--- 10
+Red Velvet
+EXO
+Itzy
+NCT
+Ateez
+(G)I-dle
+IVE
+Illit
+NCT 127
+Big Bang
+Girls' Generation
+GOT7
+Monsta X
+BabyMonster
+Super Junior
+SHINee
+Mamamoo
+NCT Dream
+2NE1
+
+[gem]
+Wonder Girls
+Loona
+Fifty Fifty
+Riize
+f(x)
+ZeroBaseOne

@@ -1,0 +1,54 @@
+list: y_lf_writeon
+# Name something you can write on
+
+[said]
+Paper
+Whiteboard
+Notebook
+--- 3
+Chalkboard
+Wall
+Book
+Desk
+Hand
+Sticky notes
+Cardboard
+--- 10
+Computer
+Notepad
+Arm
+Index cards
+Poster
+Skin
+Phone
+Tablet
+Card
+Napkin
+Wood
+Sidewalk
+Construction paper
+T-shirt
+Envelope
+Folder
+Journal
+Cast
+Window
+Canvas
+--- 30
+
+[lure]
+Stone
+Receipt
+Leaf
+Tree
+Smartboard
+
+[gem]
+Papyrus
+Fogged-up mirror
+Sand
+Cake
+Cast on a broken arm
+Clay tablet
+Parchment
+Etch A Sketch

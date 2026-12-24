@@ -1,0 +1,47 @@
+list: y_sc_layers
+# Name something with layers
+
+[said]
+onion
+cake
+Earth
+--- 3
+lasagna
+clothes
+atmosphere
+skin
+sandwich
+tree
+ogre
+--- 10
+ozone
+parfait
+hamburger
+croissant
+rock
+sun
+dirt
+dip
+hair
+pie
+bed
+cabbage
+paint
+jacket
+snow
+ocean
+pizza
+winter clothes
+brownies
+rainbow
+--- 30
+
+[gem]
+baklava
+pearl
+plywood
+puff pastry
+Photoshop file
+Grand Canyon
+tooth
+rainforest

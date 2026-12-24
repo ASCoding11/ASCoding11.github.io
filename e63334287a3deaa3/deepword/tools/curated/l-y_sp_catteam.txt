@@ -1,0 +1,47 @@
+list: y_sp_catteam
+# Name a sports team, from any league or school, named after a cat (lions and tigers count)
+
+[said]
+Detroit Lions
+Carolina Panthers
+Detroit Tigers
+--- 3
+Cincinnati Bengals
+Jacksonville Jaguars
+Florida Panthers
+LSU Tigers
+Clemson Tigers
+Auburn Tigers
+Kentucky Wildcats
+--- 10
+Penn State Nittany Lions
+Arizona Wildcats
+Kansas State Wildcats
+Missouri Tigers
+BYU Cougars
+Houston Cougars
+Pittsburgh Panthers
+Villanova Wildcats
+Memphis Tigers
+Minnesota Lynx
+Washington State Cougars
+Charlotte Bobcats
+Princeton Tigers
+Northwestern Wildcats
+Cincinnati Bearcats
+BC Lions
+London Lions
+Leicester Tigers
+British and Irish Lions
+East High Wildcats
+--- 30
+
+[gem]
+Hanshin Tigers
+Columbia Lions
+Vermont Catamounts
+Quinnipiac Bobcats
+Tigres UANL
+Hamilton Tiger-Cats
+Ottawa Lynx
+Grambling State Tigers

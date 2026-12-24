@@ -1,0 +1,46 @@
+list: y_g_egypt_s
+# Name a famous sight or place to visit in Egypt
+
+[said]
+Great Pyramid
+Sphinx
+Nile
+--- 3
+Cairo
+Valley of the Kings
+Tutankhamun's Tomb
+Luxor
+Alexandria
+Abu Simbel
+Sahara Desert
+--- 10
+Red Sea
+Egyptian Museum
+Suez Canal
+Luxor Temple
+Karnak
+Giza
+Mount Sinai
+Library of Alexandria
+Sharm El Sheikh
+Aswan
+Aswan Dam
+Grand Egyptian Museum
+Lighthouse of Alexandria
+Temple of Hatshepsut
+Lake Nasser
+Step Pyramid
+Valley of the Queens
+Memphis
+Hurghada
+Sinai
+--- 30
+
+[gem]
+Philae
+Bent Pyramid
+Colossi of Memnon
+Siwa Oasis
+Khan el-Khalili
+White Desert
+Saint Catherine's Monastery

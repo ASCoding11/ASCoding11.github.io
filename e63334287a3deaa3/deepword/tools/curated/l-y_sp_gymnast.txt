@@ -1,0 +1,47 @@
+list: y_sp_gymnast
+# Name a famous gymnast
+
+[said]
+Simone Biles
+Suni Lee
+Gabby Douglas
+--- 3
+Aly Raisman
+Jordan Chiles
+Nadia Comaneci
+Olivia Dunne
+Mary Lou Retton
+Nastia Liukin
+Shawn Johnson
+--- 10
+Laurie Hernandez
+Stephen Nedoroscik
+McKayla Maroney
+Rebeca Andrade
+Jade Carey
+Kerri Strug
+Dominique Dawes
+Kyla Ross
+Hezly Rivera
+Jordyn Wieber
+MyKayla Skinner
+Madison Kocian
+Frederick Richard
+Kohei Uchimura
+Max Whitlock
+Paul Hamm
+Katelyn Ohashi
+Shannon Miller
+Brody Malone
+Danell Leyva
+--- 30
+
+[gem]
+Olga Korbut
+Larisa Latynina
+Beth Tweddle
+Carlos Yulo
+Dipa Karmakar
+Věra Čáslavská
+Bart Conner
+Oksana Chusovitina

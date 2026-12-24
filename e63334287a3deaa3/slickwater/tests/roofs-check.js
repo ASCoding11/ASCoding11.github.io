@@ -9,11 +9,11 @@ let r = await ev(() => { const bad = []; let lost = 0; for (const n of ['noodle'
 if (leg !== 'down') {
 await go('up the alley stairs', () => route([[1254.5, 4661.5]].concat(up(1266.52, 4659.42, 0.1566, 5)), 0.2), 17.3);
 await go("over the wall to Fenn's roof", () => route([nd(2.4, 0.6), nd(2.4, -1.6), nd(-1, -8), nd(-6.2, -8), nd(-7.2, -7.6)]), 17.1);
-await go('east over two roofs and up', () => route([nd(-6.2, -8), nd(-1, -8), nd(0, -6), [1267.6, 4652.92], [1271.2, 4652.32], [1280, 4651], [1282.3, 4652.3], [1286.5, 4651.8], [1287.5, 4654], [1290.6, 4656.6]].concat(up(1292.98, 4659.2, 1.675 - Math.PI, 2))), 21.6);
+await go('east over two roofs and up', () => route([nd(-6.2, -8), nd(-1, -8), nd(0, -6), [1267.6, 4652.92], [1271.2, 4652.32], [1280, 4651], [1282.3, 4652.3], [1286.5, 4651.8], [1287.5, 4654], [1290.6, 4656.6]].concat(up(1292.43, 4659.2, 1.675 - Math.PI, 2))), 23.9);
 }
 if (leg !== 'up') {
-await go('over the planks', () => route([[1294.6, 4656.6], [1296, 4659.6], [1297.2, 4660.6], [1298.2, 4660.75], [1303.3, 4661.2], [1305, 4661.4], [1309, 4660.6]], 20.8), 17.6);
-await go('down to the low roof', () => route(up(1311.5, 4658.33, 0.104 - Math.PI, 3).reverse().concat([[1312.5, 4652], [1313.3, 4647.6]])), 8.0);
+await go('over the planks', () => route([[1294.6, 4656.6], [1296.3, 4656.5], [1299.2, 4656.2], [1299.7, 4660.9], [1302.85, 4660.6], [1305.3, 4660.35], [1306.5, 4660.6], [1309, 4660.6]], 23.1), 17.6);
+await go('down to the low roof', () => route(up(1311.5, 4658.06, 0.104 - Math.PI, 3).reverse().concat([[1312.5, 4652], [1313.3, 4647.6]])), 8.0);
 await go('and down to the sidewalk', () => route(up(1314.92, 4650, 1.677, 3).reverse().concat([[1316.4, 4655]])), 0.15);
 }
 r = await ev(() => { const S = RP.Sets.get('noodle'), n = S.L.lit.length; RP.emit('lights', 'noodle', false); const off = S.L.lit.length; S.start(S); return { n, off, on: S.L.lit.length }; }); log(JSON.stringify(r)); ok('the fuses put the lamps out, a new start lights them', r.off < r.n && r.on === r.n);

@@ -1,0 +1,41 @@
+list: y_furryswimmers
+# Name a seal, a sea lion, an otter or another furry swimmer
+
+[said]
+Harbor seal
+Elephant seal
+Sea otter
+--- 3
+River otter
+Beaver
+Walrus
+Sea lion
+Harp seal
+Leopard seal
+Platypus
+--- 10
+Polar bear
+Monk seal
+Fur seal
+Muskrat
+Gray seal
+Dog
+Spotted seal
+Bearded seal
+Ringed seal
+Capybara
+Steller sea lion
+Giant otter
+Weddell seal
+Mink
+Asian small-clawed otter
+
+[gem]
+Hooded seal
+Crabeater seal
+Water vole
+Nutria
+Ribbon seal
+Ross seal
+Desman
+Yapok

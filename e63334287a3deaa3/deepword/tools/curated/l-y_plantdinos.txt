@@ -1,0 +1,38 @@
+list: y_plantdinos
+# Name a dinosaur that ate plants
+
+[said]
+Triceratops
+Stegosaurus
+Brachiosaurus
+--- 3
+Brontosaurus
+Ankylosaurus
+Diplodocus
+Apatosaurus
+Parasaurolophus
+Iguanodon
+Pachycephalosaurus
+--- 10
+Argentinosaurus
+Stygimoloch
+Styracosaurus
+Gallimimus
+Protoceratops
+Corythosaurus
+Hadrosaurus
+Therizinosaurus
+Edmontosaurus
+Maiasaura
+Titanosaur
+Sauropod
+
+[gem]
+Kentrosaurus
+Dreadnoughtus
+Mamenchisaurus
+Psittacosaurus
+Ouranosaurus
+Einiosaurus
+Amargasaurus
+Euoplocephalus

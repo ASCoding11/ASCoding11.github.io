@@ -1,0 +1,45 @@
+list: y_b_christie
+# Name an Agatha Christie book or a Sherlock Holmes story
+
+[said]
+Murder on the Orient Express
+And Then There Were None
+Death on the Nile
+--- 3
+The Hound of the Baskervilles
+A Study in Scarlet
+The Adventures of Sherlock Holmes
+The Mousetrap
+The Murder of Roger Ackroyd
+A Scandal in Bohemia
+The A.B.C. Murders
+--- 10
+The Sign of the Four
+The Body in the Library
+The Speckled Band
+The Red-Headed League
+Evil Under the Sun
+The Mysterious Affair at Styles
+The Final Problem
+A Murder Is Announced
+The Murder at the Vicarage
+Crooked House
+Hercule Poirot's Christmas
+The Valley of Fear
+The Blue Carbuncle
+Hallowe'en Party
+The Mystery of the Blue Train
+Peril at End House
+The Secret Adversary
+Sleeping Murder
+4.50 from Paddington
+The Pale Horse
+--- 30
+
+[gem]
+Five Little Pigs
+Cat Among the Pigeons
+Crooked Man
+Curtain
+The Adventure of the Dancing Men
+Silver Blaze

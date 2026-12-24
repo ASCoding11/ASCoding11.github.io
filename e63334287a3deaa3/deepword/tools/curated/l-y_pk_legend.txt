@@ -1,0 +1,45 @@
+list: y_pk_legend
+# Name a legendary or mythical Pokémon
+
+[said]
+Mewtwo
+Mew
+Rayquaza
+--- 3
+Lugia
+Articuno
+Zapdos
+Moltres
+Ho-Oh
+Groudon
+Kyogre
+--- 10
+Arceus
+Dialga
+Palkia
+Giratina
+Celebi
+Jirachi
+Deoxys
+Darkrai
+Suicune
+Entei
+Raikou
+Latias
+Latios
+Reshiram
+Zekrom
+Kyurem
+Zacian
+Koraidon
+Miraidon
+Xerneas
+--- 30
+
+[gem]
+Phione
+Regigigas
+Meltan
+Uxie
+Shaymin
+Ogerpon

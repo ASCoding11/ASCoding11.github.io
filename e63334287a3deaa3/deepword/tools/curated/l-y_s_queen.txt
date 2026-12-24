@@ -1,0 +1,34 @@
+list: y_s_queen
+# Name a song by Queen (the band)
+
+[said]
+Bohemian Rhapsody
+We Will Rock You
+We Are the Champions
+--- 3
+Don't Stop Me Now
+Another One Bites the Dust
+Somebody to Love
+Under Pressure
+Radio Ga Ga
+Crazy Little Thing Called Love
+I Want to Break Free
+--- 10
+Killer Queen
+The Show Must Go On
+Who Wants to Live Forever
+You're My Best Friend
+Fat Bottomed Girls
+Bicycle Race
+A Kind of Magic
+Love of My Life
+Hammer to Fall
+One Vision
+
+[gem]
+Seven Seas of Rhye
+'39
+Princes of the Universe
+Flash
+Good Old-Fashioned Lover Boy
+Tie Your Mother Down

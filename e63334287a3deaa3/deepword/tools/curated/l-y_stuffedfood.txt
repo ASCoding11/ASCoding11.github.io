@@ -1,0 +1,46 @@
+list: y_stuffedfood
+# Name a food that is stuffed or filled
+
+[said]
+turkey
+taco
+burrito
+--- 3
+peppers
+donuts
+ravioli
+oreos
+stuffed crust pizza
+twinkies
+dumplings
+--- 10
+pie
+mushrooms
+hot pockets
+cannoli
+egg rolls
+shells
+pop tarts
+calzone
+chicken
+tortellini
+enchiladas
+empanadas
+sandwich
+eclairs
+quesadilla
+croissants
+pizza rolls
+potatoes
+cupcakes
+french toast
+--- 30
+
+[gem]
+grape leaves
+manicotti
+haggis
+pierogi
+chicken cordon bleu
+turducken
+chicken kiev

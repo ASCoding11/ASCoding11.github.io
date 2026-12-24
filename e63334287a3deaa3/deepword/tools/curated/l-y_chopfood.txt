@@ -1,0 +1,45 @@
+list: y_chopfood
+# Name a food you chop, slice or dice
+
+[said]
+onions
+carrots
+tomatoes
+--- 3
+potatoes
+apples
+cucumbers
+lettuce
+peppers
+chicken
+celery
+--- 10
+garlic
+steak
+strawberries
+bananas
+watermelon
+broccoli
+cheese
+bread
+mushrooms
+cabbage
+pineapple
+meat
+zucchini
+ham
+cilantro
+mango
+jalapenos
+pickles
+lemons
+avocado
+--- 30
+
+[gem]
+shallots
+fennel
+bok choy
+leeks
+ginger
+mirepoix

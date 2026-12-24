@@ -1,0 +1,44 @@
+list: y_sc_boxes
+# Name something shaped like a box or a cube
+
+[said]
+box
+dice
+Rubik's Cube
+--- 3
+ice cube
+present
+house
+TV
+refrigerator
+sugar cube
+Minecraft block
+--- 10
+block
+book
+microwave
+crate
+cheese cube
+toaster
+shoebox
+oven
+Lego
+brick
+caramel
+cereal box
+bouillon cube
+room
+safe
+locker
+juice box
+butter
+
+[gem]
+Borg cube
+ottoman
+hay bale
+Companion Cube
+tofu
+pirate's treasure chest
+Kaaba
+croutons

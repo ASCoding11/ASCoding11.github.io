@@ -1,0 +1,36 @@
+list: y_g_wa
+# Name a city or town in Washington (the state)
+
+[said]
+Seattle
+Tacoma
+Spokane
+--- 3
+Olympia
+Bellevue
+Redmond
+Everett
+Vancouver
+Forks
+Walla Walla
+--- 10
+Bellingham
+Yakima
+Renton
+Kirkland
+Kent
+Pullman
+Federal Way
+Leavenworth
+Issaquah
+Bremerton
+Puyallup
+Kennewick
+Port Angeles
+
+[gem]
+Humptulips
+Sequim
+Friday Harbor
+Snoqualmie
+Cle Elum

@@ -1,0 +1,46 @@
+list: y_growfood
+# Name a food you can grow in a garden at home
+
+[said]
+tomatoes
+carrots
+strawberries
+--- 3
+lettuce
+potatoes
+cucumbers
+corn
+peppers
+apples
+onions
+--- 10
+watermelon
+basil
+broccoli
+beans
+blueberries
+pumpkins
+spinach
+cabbage
+peas
+squash
+mint
+zucchini
+jalapenos
+kale
+garlic
+lemons
+celery
+radishes
+cilantro
+herbs
+--- 30
+
+[gem]
+microgreens
+tomatillos
+rhubarb
+kohlrabi
+okra
+edible flowers
+ground cherries
