@@ -41,6 +41,30 @@
     return { x: lerp(s.x0, s.x1, k), z: lerp(s.z0, s.z1, k), r: lerp(s.r0, s.r1, k), idx: s.i, shrinking: moving && t >= s.t0, nextIn, nx, nz, nr };
   };
 
+  // Each match its own: what kind of contender each bot is, and which side of the forest is the wild one. Worked out from
+  // the seed, the same on every page, when the page that runs the match knows about it (nw; online it says so in the match
+  // state, net.js: an older host plays neither, and then nothing is said about them).
+  //   kinds  lurker: waits in bushes; hunter: after people by day, up a tree by night; keeper: makes for every supply crate
+  //          and stays by it; wader: keeps to the water. What each does is in ai.js (KIND), what is said of it in ui.js.
+  //   wild   an angle (atan2(x, z)): most dangers break out on that side of the ring the fog is closing to, and the
+  //          supply crates land there (arena.js: choose). The other side is quieter, and poorer.
+  M.KINDS = ['lurker', 'hunter', 'keeper', 'wader'];
+  function ownWays(o) {
+    const r = HK.rng(o.seed + 331), bots = o.roster.filter(p => p.bot).map(p => p.id).sort((a, b) => (a < b ? -1 : 1));
+    M.wild = o.nw ? Math.floor(r() * 8) * Math.PI / 4 : null;
+    M.kindOf = {};
+    if (!o.nw) return;
+    for (let i = bots.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), t = bots[i]; bots[i] = bots[j]; bots[j] = t; }
+    bots.forEach((id, i) => { M.kindOf[id] = M.KINDS[i % 4]; });
+  }
+  // kinds met so far, kept while the page is open: seen from close by, or after they have struck you or you them
+  M.met = {};
+  M.meet = function (c) {
+    const k = M.kindOf && M.kindOf[c.id];
+    if (!k || M.met[k]) return;
+    M.met[k] = true;
+    HK.emit('met', k, c);
+  };
   // Few left: the fog hurries. From this moment (seconds into play) it stands still for no more than HURRY[0] seconds at a
   // time and closes HURRY[1] times as fast; where it is heading stays the same. Only the host says so, once, a few
   // seconds ahead (in the match state online, "hu": net.js), and every page works the rest out from that one number.
@@ -73,6 +97,7 @@
     for (let i = f.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), t = f[i]; f[i] = f[j]; f[j] = t; }
     M.toxic = {}; M.toxic[f[0]] = 2; M.toxic[f[1]] = 2; M.toxic[f[2]] = 1;
     M.zones = buildZones(o.seed); M.hurryAt = null;
+    ownWays(o);
     M.level = HK.LEVELS[o.level] ? o.level : HK.levelOf(o.roster.filter(p => p.bot).map(p => p.skill));
     Items.genLoot(o.seed);
     HK.FX.clear(); C.arrows.length = 0;
@@ -214,6 +239,7 @@
     if (!M.log.some(e => e.id === c.id)) M.log.push({ id: c.id, name: c.name, color: c.color, place: left + 1, t: Math.max(0, M.time()), say });
     HK.emit('feed', text, left);
     HK.emit('bell', left);
+    if (c.isLocal && k && k.isChar) M.meet(k);
     if (c.isLocal) { M.place(left + 1); M.spec = k && k.isChar && k.alive ? k.id : null; HK.emit('died', text, left + 1, say); }
     if (k && k.isLocal && k !== c) HK.emit('kill', c.name);
     M.checkWin();
@@ -330,6 +356,11 @@
           M.mine.slept = (M.mine.slept || 0) + 0.5;
           if (c.aloneT > 45 && !M.mine.toldNap) { M.mine.toldNap = true; HK.emit('msg', HK.t('The longer you sleep unseen, the less it heals you.')); }
         }
+      }
+      // who the local player has met: near enough to make out, in plain sight and in front of them
+      if (M.stepN % 30 === 7 && M.me && M.me.alive && !M.me.sleeping && t > 20) for (const c of chars) if (c.isBot && c.alive && !c.concealed) {
+        const dx = c.pos.x - M.me.pos.x, dz = c.pos.z - M.me.pos.z, d = Math.hypot(dx, dz);
+        if (d < 14 && (d < 3 || Math.abs(HK.angDiff(Math.atan2(dx, dz), M.me.inp.yaw)) < 0.8) && W.clear(M.me.eye, c.eye, 0)) M.meet(c);
       }
       // three or fewer left, and past the scramble: the fog hurries (M.hurry)
       if (M.isHost && M.phase === 'play' && M.hurryAt == null && t > 90 && M.chars.length > 3 && M.aliveCount() <= 3 && !(M.net && !M.net.canHurry())) { M.hurry(Math.round((t + 3) * 10) / 10); if (M.net) M.net.hurry(M.hurryAt); }

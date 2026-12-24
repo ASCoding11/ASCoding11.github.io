@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* WWII: Ironwing: does a mission need its player? Every mission on Recruit, Regular and Veteran is started and nothing is pressed:
    nobody takes off, nobody fires. None may end in a win. The two that defend something (Hold the Atoll, Fleet Shield) must be lost
-   within ten minutes, and a raid may not be called stopped while one of its bombs or torpedoes is still on the way. In Scramble,
+   within ten minutes, Dawn Strike after four (it does not wait for somebody who stays on the deck), and a raid may not be called stopped while one of its bombs or torpedoes is still on the way. In Scramble,
    sitting on the deck beats no wave and ends with the ship. Nobody parked is told to finish anything off. Every mission is also begun
    at each of its checkpoints, in the air, hands off (the two that defend are lost from there as well), and the two are flown once in circles
    over the field or the ship, steering all the time but never firing (and never hurt): those are lost too. Where a failure starts you again in the air (def.again), that start is flown hands off as well, and so are the
@@ -42,7 +42,7 @@ let bad = 0, n = 0; const NAME = ['Recruit', 'Regular', 'Veteran'];
       return { over: M.finished || M.failed || M.time >= lim, won: M.finished, why: M.failReason, t: Math.round(M.time), left: s ? 'ship ' + hp([s]) + '%' : base.length ? 'base ' + hp(base) + '%' : '', waves: M.def.id === 'scramble' ? M.flags.beaten : M.objs.filter(o => /^wave/.test(o.id) && o.state === 'done').length, down: U.targets.length, early: EARLY, medal: (IW.save.missions[M.def.id] || {}).medal, score: M.score && M.score.total, off: M.objs.some(o => o.id === 'takeoff' && o.state === 'done'), air: M.flew, finish: SAID.filter(t => /finish it/.test(t)).length };
     }, LIMIT); while (!r.over);
     const defend = DEFEND.includes(id), end = r.won ? 'WON' + (r.medal ? ' (' + r.medal + ', ' + r.score + ' points)' : '') : r.why ? 'lost: ' + r.why : 'never won';
-    const good = !r.won && !r.early.length && !errs.length && (!defend || !!r.why) && (cp !== 'air' || r.off) && (id !== 'scramble' || !r.waves && !r.score) && (r.air || !r.finish); n++; if (!good) bad++;
+    const good = !r.won && !r.early.length && !errs.length && (!defend || !!r.why) && (id !== 'dawnstrike' || cp || r.why && r.t <= 245) && (cp !== 'air' || r.off) && (id !== 'scramble' || !r.waves && !r.score) && (r.air || !r.finish); n++; if (!good) bad++;
     console.log((good ? '  ok   ' : '  FAIL ') + id.padEnd(12) + NAME[d].padEnd(8) + (cp === 'circling' ? ' circling, never firing:' : cp === 'air' ? ' again, from the air:' : id === 'daily' ? ' of ' + cp + ':' : cp ? ' from checkpoint ' + cp + ':' : '') + ' ' + end + ' at ' + r.t + ' s' + (r.left ? ', ' + r.left : '') + (defend ? ', stopped: ' + r.waves : '') + (r.score && !r.won ? ', ' + r.score + ' points' : '') + (r.finish ? ', "finish it" ' + r.finish + ' times' : '') + (r.early.length ? ', called stopped with ' + r.early.join(', ') + ' in the air' : '') + (errs.length ? ' ' + errs[0] : ''));
     await p.close();
   }

@@ -6,6 +6,12 @@
   const V3 = THREE.Vector3;
   let G = null;
   const through = () => [0, 1, 2].filter(i => IW.mission.flags['through' + i]).length;
+  const HIT = 'That\'s the last of them. All three attacks broken up, though a few of them hit us. All aircraft, come aboard.';
+  // what the ship says when an attack is over: nothing that the torpedo just gone into her side makes a lie of
+  const say = (R, held) => {
+    if (held) return !R.hits ? 'Attack beaten off. Radar shows more forming. Rearm if you need to.' : R.dropped * 2 < R.n ? R.hits < 2 ? 'Most of them are down or turned back, but one hit us. More are forming. Rearm if you need to.' : 'Most of them are down or turned back, but some hit us. More are forming. Rearm if you need to.' : R.hits < 2 ? 'Half of them are down or turned back, but one hit us. More are forming. Rearm if you need to.' : 'Half of them are down or turned back, but some hit us. More are forming. Rearm if you need to.';
+    return !R.hits ? 'They got through, but every one of them missed. More are forming.' : R.paid >= R.dropped ? 'They got through and hit us, but not one of those is flying home. We are still afloat. More are forming.' : 'They got through and hit us, but we are still afloat. More are forming.';
+  };
   const LAST = ['That\'s the last of them, and not one attack got through. All aircraft, come aboard.', 'That\'s the last of them. One attack got through, and we are still afloat. All aircraft, come aboard.', 'That\'s the last of them. Two attacks got through, but we are still afloat. All aircraft, come aboard.', 'That\'s the last of them. Every attack got through, and we are only just afloat. All aircraft, come aboard.'];
   IW.on('torpedoHit', s => { const M = IW.mission; if (G && s === G.carrier && M.def && M.def.id === 'fleetshield') { M.flags.torpHit = 1; M.say('Resolute', 'Torpedo hit! We\'re still making way.'); } });
   IW.missions.register({
@@ -24,7 +30,7 @@
       { text: 'Break up the dive bombers', ok: (s, M) => M.isDone('wave1') },
       { text: 'Break up the last attack', ok: (s, M) => M.isDone('wave2') }
     ],
-    verdict: () => { const n = through(), left = Math.max(0, Math.round(G.carrier.hp / G.carrier.maxHp * 100)); return { held: n === 3 && 'Fleet Shield: the ship held', say: n === 3 ? 'All three attacks got through. The Resolute is at {p}%.' : n === 2 ? 'Two of the three attacks got through. The Resolute is at {p}%.' : n ? 'One of the three attacks got through. The Resolute is at {p}%.' : 'Not one attack got through. The Resolute is at {p}%.', vars: { p: left } }; },
+    verdict: () => { const n = through(), left = Math.max(0, Math.round(G.carrier.hp / G.carrier.maxHp * 100)); return { held: n === 3 && 'Fleet Shield: the ship held', say: n === 3 ? 'All three attacks got through. The Resolute is at {p}%.' : n === 2 ? 'Two of the three attacks got through. The Resolute is at {p}%.' : n ? 'One of the three attacks got through. The Resolute is at {p}%.' : left < 100 ? 'All three attacks were broken up. The Resolute is at {p}%.' : 'Not one attack got through. The Resolute is at {p}%.', vars: { p: left } }; },
     again: () => ({ pos: G.carrier.toWorld(0, 800, 1500), dir: G.carrier.dir.clone(), t: 25 }),
     build(M, data) {
       const t = data.time || 0;
@@ -49,10 +55,10 @@
         M.obj('wave' + wave, 'Stop attack ' + (wave + 1) + ' of 3', { count: () => !left() && R.falling() ? (IW.combat.torps.length ? 'torpedoes running' : 'bombs falling') : left() + (left() === 1 ? ' bomber' : ' bombers'), marker: R.coming });
         M.when(() => !left() && !R.falling(), () => {
           const held = R.stopped(); R.end();
-          if (held) M.done('wave' + wave); else { M.lose('wave' + wave); M.flags['through' + wave] = 1; } wave++;
-          if (wave >= 3) { M.say('Resolute', LAST[through()]); M.obj('land', 'Land on the Resolute', { marker: () => cv.toWorld(0, cv.deckY + 20, -60) }); M.when(() => P.state === 'rearm', () => { M.done('land'); M.after(2, () => M.complete()); }); return; }
+          if (held) M.done('wave' + wave); else { M.lose('wave' + wave); M.flags['through' + wave] = 1; } if (R.hits) M.flags.hit = 1; wave++;
+          if (wave >= 3) { M.say('Resolute', !through() && M.flags.hit ? HIT : LAST[through()]); M.obj('land', 'Land on the Resolute', { marker: () => cv.toWorld(0, cv.deckY + 20, -60) }); M.when(() => P.state === 'rearm', () => { M.done('land'); M.after(2, () => M.complete()); }); return; }
           if (held || R.fought) M.checkpoint(wave, { carrierHp: cv.hp });      // (no place to begin again from: a ship bombed while you were elsewhere)
-          M.say('Resolute', held ? 'Attack beaten off. Radar shows more forming. Rearm if you need to.' : 'They got through and hit us, but we are still afloat. More are forming.');
+          M.say('Resolute', say(R, held));
           M.lull(12, 34, WAVES[wave]);
         });
       }

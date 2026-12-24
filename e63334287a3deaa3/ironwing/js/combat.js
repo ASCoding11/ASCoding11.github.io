@@ -28,8 +28,8 @@
   C.guns = function (P, dt) {
     P.gunT = (P.gunT || 0) + dt; P.gunN = P.gunN || 0;
     const G = T.guns, step = 1 / (G.rate * G.count);
-    if (P.ammo <= 0) { if (P.isPlayer && !P._dry) { IW.hud.toast('Out of ammunition'); P._dry = true; } return; }
-    P._dry = false; if (P.isPlayer) IW.units.fought();
+    if (P.ammo <= 0) return;      // (flight.js, dry, says so)
+    if (P.isPlayer) IW.units.fought();
     const fwd = new V3(0, 0, 1).applyQuaternion(P.q), conv = P.pos.clone().addScaledVector(fwd, G.converge);
     let assistDir = null;
     if (P.isPlayer) assistDir = C.assist(P, fwd);

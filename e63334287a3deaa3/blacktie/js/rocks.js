@@ -97,6 +97,16 @@
       }
       return up;
     }
+    // does any of it come out of the ground in a place that is to stay clear? clear(x, z, r): that place, r metres wider
+    function into(name, cx, cy, cz, s) {
+      if (!o.clear || !o.clear(cx, cz, 5.2 * s)) return false;
+      var k = SHAPE[name], L = k.lods[1], p = new Int16Array(k.buf, k.base + L.p, L.n * 3);
+      for (var i = 0; i < L.n * 3; i += 3) {
+        var a = p[i] * L.s * s, c = p[i + 1] * L.s * s, d = p[i + 2] * L.s * s, wx = cx + _x.x * a + _y.x * c + _z.x * d, wz = cz + _x.z * a + _y.z * c + _z.z * d;
+        if (o.clear(wx, wz, 0) && cy + _x.y * a + _y.y * c + _z.y * d > W.terrainH(wx, wz) - 0.1) return true;
+      }
+      return false;
+    }
     function ledges(name, cx, cy, cz, s, grow, mute) {
       var k = SHAPE[name], L = k.lods[2], p = new Int16Array(k.buf, k.base + L.p, L.n * 3), q = new Int8Array(k.buf, k.base + L.q, L.n * 3), want = Math.round(grow * s * 3.4 + r());
       for (var t = 0; t < 40 && want > 0; t++) {
@@ -131,7 +141,7 @@
           if (!fits(name, cx, cy, cz, s)) continue;
           // one that comes up through a road is let down until it doesn't, or left out where that would bury it
           var over = pokes(name, cx, cy, cz, s), dn = 0, col = tint(cx, cy, cz, r, big ? 0.13 : 0.26); while (over > 0 && dn < 1.6 * s) { dn += over + 0.15; over = pokes(name, cx, cy - dn, cz, s); }
-          if (!over) F.set(name, cx, cy - dn, cz, _x, _y, _z, s, col); ledges(name, cx, cy, cz, s, o.green(px, pz, h), dn > 0); if (dn) moved++;
+          var no = over || into(name, cx, cy - dn, cz, s); if (!no) F.set(name, cx, cy - dn, cz, _x, _y, _z, s, col); ledges(name, cx, cy, cz, s, o.green(px, pz, h), dn > 0 || no); if (dn) moved++;
           var key = Math.floor(px / 24) * 4096 + Math.floor(pz / 24); (done[key] || (done[key] = [])).push(px, h, pz, s); faces++; return true;
         }
       }

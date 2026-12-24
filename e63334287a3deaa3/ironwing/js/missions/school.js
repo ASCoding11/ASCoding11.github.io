@@ -20,7 +20,7 @@
       IW.byTouch('On deck: hold W for full throttle and keep straight. The Kestrel lifts off past about 140 km/h. Gear up once you are climbing (G).',
         'On deck: push the throttle bar all the way up and keep straight. The Kestrel lifts off past about 140 km/h. Once you are climbing, tap Gear to bring the wheels up.'),
       IW.byTouch('With a mouse, point where you want to go: the aircraft follows the camera. The small cross is where your guns hit: fire with the left button or Space. Practice bombs drop with B or right click: the ring on the water shows where they will land.',
-        'The stick on the left flies the aircraft: pull it down to climb. The small cross is where your guns hit: hold Fire. Tap Bomb to drop a practice bomb: the ring on the water shows where it will land.'),
+        'The stick on the left flies the aircraft: sideways turns, down climbs, up dives. Let go and she flies level. The small cross is where your guns hit: hold Fire. Tap Bomb to drop a practice bomb: the ring on the water shows where it will land.'),
       IW.byTouch('To land, lower the gear (G), slow down and come in from behind the carrier, or hold L and the landing officer will land her for you.',
         'To land, tap Gear, slow down and come in from behind the carrier, or hold Land and the landing officer will land her for you.')
     ],
