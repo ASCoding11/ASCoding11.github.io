@@ -24,7 +24,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 19, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
+  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 20, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
   K.add = function (id, o) { K.own[id] = Object.assign(K.own[id] || {}, o); };
 
   // ------------------------------------------------------------------ what lies there
@@ -295,17 +295,17 @@
   function terrace(k, H, q, hh, w, st, closed, kerb) {
     var P = [], i, j; if (closed && Math.hypot(q[0] - q[q.length - 2], q[1] - q[q.length - 1]) > 0.02) q = q.concat([q[0], q[1]]);
     for (i = 0; i + 3 < q.length; i += 2) { var L = Math.hypot(q[i + 2] - q[i], q[i + 3] - q[i + 1]), n = Math.max(1, Math.ceil(L / 6)); if (L < 0.02) continue; for (j = 0; j < n; j++) P.push([q[i] + (q[i + 2] - q[i]) * j / n, q[i + 1] + (q[i + 3] - q[i + 1]) * j / n]); } P.push([q[q.length - 2], q[q.length - 1]]);
-    var run = null, len = 0; function put() { if (!run) return; K.wall(k, run.q, run.lo, run.hi, w, st, false, kerb ? 0 : 0.05); if (!kerb) for (var i = 0; i + 3 < run.q.length; i += 2) { var dx = run.q[i + 2] - run.q[i], dz = run.q[i + 3] - run.q[i + 1]; k.solid(run.q[i] + dx / 2, run.q[i + 1] + dz / 2, Math.hypot(dx, dz) / 2 + w * 0.7, w, run.lo, run.hi, Math.atan2(-dz, dx)); } run = null; }
+    var run = null, len = 0; function put() { if (!run) return; K.wall(k, run.q, run.lo, run.hi, w, run.st, false, kerb ? 0 : 0.05); if (!kerb) for (var i = 0; i + 3 < run.q.length; i += 2) { var dx = run.q[i + 2] - run.q[i], dz = run.q[i + 3] - run.q[i + 1]; k.solid(run.q[i] + dx / 2, run.q[i + 1] + dz / 2, Math.hypot(dx, dz) / 2 + w * 0.7, w, run.lo, run.hi, Math.atan2(-dz, dx)); } run = null; }
     for (i = 0; i + 1 < P.length; i++) {
       var A = P[i], B = P[i + 1], l = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / l, uz = (B[1] - A[1]) / l, lo = 9, hi = -9; [0.05, 0.5, 0.95].forEach(function (t) { [-0.75, 0.75].forEach(function (s) { var y = H(A[0] + ux * l * t - uz * s, A[1] + uz * l * t + ux * s); lo = Math.min(lo, y); hi = Math.max(hi, y); }); });
       var top = Math.ceil((hi + (kerb ? hh : hi - lo > 0.6 ? 0.25 : Math.min(hh, 0.5))) / 0.15 - 0.2) * 0.15 + 0.15; if (kerb) top = 0.15 + hi + hh; lo = 0.15 + lo - 0.35;
-      if (run && Math.abs(run.hi - top) < (kerb ? 0.04 : 0.01) && len < 14) { run.q.push(B[0], B[1]); run.lo = Math.min(run.lo, lo); len += l; } else { put(); run = { q: [A[0], A[1], B[0], B[1]], lo: lo, hi: top }; len = l; }
+      var sty = typeof st === 'function' ? st(A[0] / 2 + B[0] / 2, A[1] / 2 + B[1] / 2) : st; if (run && run.st === sty && Math.abs(run.hi - top) < (kerb ? 0.04 : 0.01) && len < 14) { run.q.push(B[0], B[1]); run.lo = Math.min(run.lo, lo); len += l; } else { put(); run = { q: [A[0], A[1], B[0], B[1]], lo: lo, hi: top, st: sty }; len = l; }
     } put();
   }
   function walls(k, p) {
     var J = p.J, b = J.b, own = p.own, st = own.stone || 'pkGranite';
     p.walls.forEach(function (l) {
-      var q = l[4].map(function (v, i) { return b[i & 1] + v / 100; }), hh = l[1] / 100, y = 0.15 + l[2] / 100, kerb = l[0] === 'kerb', w = kerb ? 0.075 : hh > 1.4 ? 0.22 : 0.2; if (own.scan) { terrace(k, own.h, q, hh, w, kerb ? 'pkKerb' : st, l[3], kerb); return; } if (kerb && own.follow) y += own.h(q[0], q[1]); K.wall(k, q, y - 0.3, y + hh, w, kerb ? 'pkKerb' : st, !!l[3], kerb ? 0 : 0.05);
+      var q = l[4].map(function (v, i) { return b[i & 1] + v / 100; }), hh = l[1] / 100, y = 0.15 + l[2] / 100, kerb = l[0] === 'kerb', w = kerb ? 0.075 : hh > 1.4 ? 0.22 : 0.2; if (own.scan) { terrace(k, own.h, q, hh, w, kerb ? 'pkKerb' : own.stoneOf || st, l[3], kerb); return; } if (kerb && own.follow) y += own.h(q[0], q[1]); K.wall(k, q, y - 0.3, y + hh, w, kerb ? 'pkKerb' : st, !!l[3], kerb ? 0 : 0.05);
       if (hh > 0.32) for (var i = 0; i + 3 < q.length; i += 2) { var dx = q[i + 2] - q[i], dz = q[i + 3] - q[i + 1]; k.solid(q[i] + dx / 2, q[i + 1] + dz / 2, Math.hypot(dx, dz) / 2 + w * 0.7, w, y - 0.3, y + hh, Math.atan2(-dz, dx)); }
     });
     J.s.forEach(function (s) { K.stairs(k, b[0] + s[0] / 100, b[1] + s[1] / 100, b[0] + s[2] / 100, b[1] + s[3] / 100, s[4] / 100, 0.15 + s[5] / 100, 0.15 + s[6] / 100, s[7], st); });
@@ -341,7 +341,7 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
   };
   // the small houses the map has in a park: a comfort station of brick under a hipped roof, or a kiosk
   function houses(k, p) {
-    var b = p.J.b; (p.J.h || []).forEach(function (h) {
+    var b = p.J.b; if (!p.own.noHouse) (p.J.h || []).forEach(function (h) {
       var x = b[0] + h[0] / 100, z = b[1] + h[1] / 100, w = h[2] / 50, d = h[3] / 50, yaw = h[4] / 57.2958, y = p.y(x, z), H = h[5] / 10, i; if (!h[6]) { K.shed(k, x, z, yaw, w, d, Math.max(2.9, H), y, { roof: Math.min(w, d) > 2.5 ? 'hip' : '', wall: 'pkGreen', awn: w > 3 ? 'pkCream' : '', counter: w > 3 }); return; }
       if (w < 4.5) { K.shed(k, x, z, yaw, w, d, 2.9, y, { wall: 'pkSteel', top: 'pkSteel' }); return; }
       k.at(x, z, yaw, y); k.box(0, 0, w + 0.16, d + 0.16, -0.2, 0.7, 'pkGranite', { plain: true }); k.box(0, 0, w, d, 0.7, H, 'pkBrick', { plain: true, top: null }); k.box(0, 0, w + 0.2, d + 0.2, H - 0.32, H, 'limeP', { plain: true, under: true }); [-1, 1].forEach(function (e) { k.box(e * w * 0.3, d / 2 + 0.03, 1.3, 0.12, 0, 2.5, 'limeP', { plain: true }); k.box(e * w * 0.3, d / 2 + 0.08, 0.95, 0.1, 0, 2.15, 'pkGreen', { plain: true }); });
@@ -362,8 +362,8 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
   function dist(p, f) { var b = p.b; return Math.hypot(Math.max(0, b[0] - f.x, f.x - b[2]), Math.max(0, b[1] - f.z, f.z - b[3])); }
   function tilesIn(p) { for (var x = Math.floor(p.b[0] / 256); x * 256 < p.b[2]; x++) for (var z = Math.floor(p.b[1] / 256); z * 256 < p.b[3]; z++) if (C.listed(x * 256 + 1, z * 256 + 1) && !C.at(x * 256 + 1, z * 256 + 1) && far(x * 256, z * 256) < C.reach[0]) return false; return true; }
   function far(x, z) { var f = RP.G.focus; return Math.hypot(Math.max(0, x - f.x, f.x - x - 256), Math.max(0, z - f.z, f.z - z - 256)); }   // (a tile out of reach never comes)
-  function up(J, h) { J.g.forEach(function (g) { g[1] += h; }); J.l.forEach(function (l) { l[2] += h; }); J.s.forEach(function (s) { s[5] += h; s[6] += h; }); }   // (own.lift: a park on a roof, metres over the sidewalk)
-  function fetchIt(p) { p.state = 1; p.own = K.own[p.id] || {}; if (p.own.J) { p.J = p.own.J; raster(p); return; } fetch(DIR + p.id + '.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (J) { p.J = J; p.own = K.own[p.id] || {}; if (p.own.lift) up(J, p.own.lift * 100); if (J.H) { p.own.scan = K.scanned(J); p.own.h = p.own.h || p.own.scan; p.own.follow = true; } raster(p); }, function (e) { p.state = 9; console.error('park ' + p.id, e); }); }
+  function up(J, h) { J.g.forEach(function (g) { g[1] += h; }); J.l.forEach(function (l) { l[2] += h; }); J.s.forEach(function (s) { s[5] += h; s[6] += h; }); }   // (own.lift: a park on a roof, metres over the sidewalk; own.prep(J): puts right what the map has wrong, once; own.scan = own.h: a ground of its own that is cut fine where it bends)
+  function fetchIt(p) { p.state = 1; p.own = K.own[p.id] || {}; if (p.own.J) { p.J = p.own.J; raster(p); return; } fetch(DIR + p.id + '.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (J) { p.J = J; p.own = K.own[p.id] || {}; if (p.own.prep) p.own.prep(J); if (p.own.scan && !J.H) p.own.follow = true; if (p.own.lift) up(J, p.own.lift * 100); if (J.H) { p.own.scan = K.scanned(J); p.own.h = p.own.h || p.own.scan; p.own.follow = true; } raster(p); }, function (e) { p.state = 9; console.error('park ' + p.id, e); }); }
   function away(p) {   // its drawn part; the data stay
     if (p.ground) { C.root.remove(p.ground); p.ground.geometry.dispose(); p.ground = null; } P.drop('pk ' + p.id); P.farDrop('pk ' + p.id); undo(p); for (var i = 0; i < p.cells.length; i++) if (p.cells[i].on) RP.W.drop(p.cells[i].on); p.cells = []; p.boxes = []; p.seats = []; p.state = 2;
     for (var k in C.tiles) if (C.tiles[k].gbLit) delete C.tiles[k].gbLit[p.id];

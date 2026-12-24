@@ -215,6 +215,7 @@
     if (RP.Shopfront.at(t, i)) return;   // shops (their awnings and signs: shops.js)
     // (a house you can go into, js/rooms.js, brings its own stoop, door and railing)
     if (RP.Rooms && RP.Rooms.front && RP.Rooms.front(q.x0 + q.dx * q.wl / 2, q.z0 + q.dz * q.wl / 2)) return;
+    if (q.si === 14) { var cu = RP.Facade.church(o, q.L, H, q.bf, q.wf); if (cu >= 0 && at(cu) && clear(1.4, 1.6)) { S.add('steps', q.px, 0, q.pz, q.yaw, 1.9, 1, C.trim); solid(j, q.px + q.nx * 0.42, q.pz + q.nz * 0.42, 1.6, 0.42, -0.2, 0.35, q.yaw, 'stone'); solid(j, q.px + q.nx * 1.04, q.pz + q.nz * 1.04, 1.6, 0.2, -0.2, 0.18, q.yaw, 'stone'); } return; }
     // the front door
     var D = RP.Facade.street(q.si, q.bf, q.wf, q.L, o, q.seed, DR); if (D.dk < 0) return; var du = D.du, here = at(du), rise = D.rise;
     if (here && s.base === 2 && (q.si === 4 || q.si === 5 || q.si === 40 || q.si === 41) && !shed && hh(q.sd, q.b, 9) < 0.5 && !(RP.Rooms && RP.Rooms.front(q.px, q.pz)) && clear(3.9, 1.3)) { S.add('canopy', q.px, 0.15, q.pz, q.yaw, 1, 1, CLOTH[Math.floor(hh(q.sd, q.b, 10) * 4)]); S.add('poles', q.px, 0.15, q.pz, q.yaw); [-1.1, 1.1].forEach(function (o) { solid(j, q.px + q.nx * 3.48 + q.dx * o, q.pz + q.nz * 3.48 + q.dz * o, 0.05, 0.05, 0.15, 2.5, q.yaw, 'metal'); }); }

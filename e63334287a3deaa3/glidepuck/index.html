@@ -266,7 +266,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   --kb-backdrop:rgba(10,8,18,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:520px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="glidepuck" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="glidepuck" data-name="Glidepuck" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="glidepuck" data-name="Glidepuck" data-looks="../look2d.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) and its Locker (locker.js) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body class="inmenu">
@@ -1137,6 +1137,13 @@ var TABLES = [
     s0: '#ffcf8a', s1: '#ff7f6e', s2: '#9a5fd0', hole: 'rgba(70,20,60,.16)', line: '#fff1dc', ring: '#fff1dc', crease: 'rgba(255,241,220,.12)', slot: '#160a1c', puck: '#22142a', puckRing: '#ffcf8a', streak: '#4a1450', sun: true }
 ];
 var RIM = 0.075;
+// Looks (locker.js, only for someone who may see the Locker; null is the game's own drawing, and none of it is read by the
+// rules): puck(c, t, b) and mallet(seat) -> null or draw(c, col, t) draw a circle of radius 1, upright on the screen;
+// table: a TABLES row that may also paint (floor, edge, art) and move (over); trail(c, b); goal(seat, x, y); over(c)
+var LOOK = { puck: null, mallet: null, table: null, trail: null, goal: null, over: null, wire: null, others: null, offTable: null };
+function TB() { return LOOK.table || TABLES[G.table]; }
+function upright() { return (V.por ? 0 : -Math.PI / 2) + (V.flip ? Math.PI : 0); }
+function mineSeat(i) { var m = !G.demo && G.cfg ? G.cfg.mode : ''; return m === '2p' || i === (m === 'online' ? ON.seat : 0); }
 
 // ---------------------------------------------------------------- view
 // Upright screens show the table standing up with P1 at the bottom; wide ones lay it on its side with P1 on the left.
@@ -1186,7 +1193,7 @@ function tableXf(c, k, ox, oy) {
   if (V.por) c.setTransform(a, 0, 0, a, (V.cx + ox) * k, (V.cy + oy) * k);
   else c.setTransform(0, a, -a, 0, (V.cx + ox) * k, (V.cy + oy) * k);
 }
-function bgKey() { return G.table + ':' + V.W + 'x' + V.H + ':' + V.dpr + ':' + (V.flip ? 1 : 0); }
+function bgKey() { return (LOOK.table ? LOOK.table.id : G.table) + ':' + V.W + 'x' + V.H + ':' + V.dpr + ':' + (V.flip ? 1 : 0); }
 function mkCanvas(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
 function rr(b, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); b.beginPath(); b.moveTo(x + r, y); b.arcTo(x + w, y, x + w, y + h, r); b.arcTo(x + w, y + h, x, y + h, r); b.arcTo(x, y + h, x, y, r); b.arcTo(x, y, x + w, y, r); b.closePath(); }
 function circ(b, x, y, r) { b.beginPath(); b.arc(x, y, Math.max(0.0001, r), 0, Math.PI * 2); }
@@ -1194,11 +1201,12 @@ function rng(seed) { return function () { seed = (seed + 0x6D2B79F5) | 0; var t 
 
 // The still parts (room, rim, surface, markings, slots) are painted once into one picture, redone on resize or a new table.
 function buildBg() {
-  var T = TABLES[G.table], k = V.dpr, c = mkCanvas(V.W * k, V.H * k), b = c.getContext('2d'), r = rng(7 + G.table);
+  var T = TB(), k = V.dpr, c = mkCanvas(V.W * k, V.H * k), b = c.getContext('2d'), r = rng(7 + G.table);
   // the room: a dim floor with a pool of light under the table
   b.setTransform(1, 0, 0, 1, 0, 0);
   var gr = b.createRadialGradient(V.cx * k, V.cy * k, 0, V.cx * k, V.cy * k, Math.max(V.W, V.H) * 0.75 * k);
   gr.addColorStop(0, T.bg0); gr.addColorStop(1, T.bg1); b.fillStyle = gr; b.fillRect(0, 0, c.width, c.height);
+  if (T.floor) { b.save(); T.floor(b, r, c.width, c.height, V.s * k); b.restore(); }
   var hw = C.hw, hl = C.hl, ow = hw + RIM, ol = hl + RIM;
   // a soft shadow under the table
   tableXf(b, k);
@@ -1218,6 +1226,7 @@ function buildBg() {
     }
     b.restore();
   }
+  if (T.edge) { b.save(); rr(b, -ow, -ol, ow * 2, ol * 2, 0.08); b.clip(); T.edge(b, r); b.restore(); }
   // a lit cap along the rim's inner edge
   b.strokeStyle = T.cap; b.lineWidth = 0.012; rr(b, -hw - 0.012, -hl - 0.012, (hw + 0.012) * 2, (hl + 0.012) * 2, 0.04); b.stroke();
   b.strokeStyle = 'rgba(255,255,255,.18)'; b.lineWidth = 0.004; rr(b, -ow + 0.008, -ol + 0.008, (ow - 0.008) * 2, (ol - 0.008) * 2, 0.07); b.stroke();
@@ -1252,6 +1261,7 @@ function buildBg() {
       b.beginPath(); b.arc(ax, ay, len * 2, ang, ang + len / (len * 2)); b.stroke();
     }
   }
+  if (T.art) { b.save(); T.art(b, r); b.restore(); }
   // the air holes
   b.fillStyle = T.hole;
   for (var hx = -hw + 0.035; hx < hw - 0.02; hx += 0.05) for (var hy = -hl + 0.035; hy < hl - 0.02; hy += 0.05) { circ(b, hx, hy, 0.0045); b.fill(); }
@@ -1313,9 +1323,11 @@ function canReplay() { return !G.demo && G.cfg && G.cfg.mode !== 'online' && G.c
 
 // ---------------------------------------------------------------- drawing
 function shadowOff() { var f = FL(); return V.por ? { x: 0.01 * f, y: 0.016 * f } : { x: 0.016 * f, y: -0.01 * f }; }
-function drawMallet(c, m, col) {
+function drawMallet(c, m, col, seat) {
   var x = m.x, y = m.y, r = C.mr, so = shadowOff();
   c.fillStyle = 'rgba(0,0,0,.28)'; circ(c, x + so.x, y + so.y, r * 1.02); c.fill();
+  var L = LOOK.mallet && LOOK.mallet(seat);
+  if (L) { c.save(); c.translate(x, y); c.rotate(upright()); c.scale(r, r); L(c, col, G.T); c.restore(); return; }
   // the base, then the raised top and the knob, lit from the top left of the screen
   c.fillStyle = shade(col, 0.55); circ(c, x, y, r); c.fill();
   var lx = -0.4 * FL(), ly = (V.por ? -0.4 : 0.4) * FL(), ar = V.flip ? Math.PI : 0;
@@ -1338,7 +1350,7 @@ function shade(hex, k) {
 function drawPuck(c, b, T) {
   var so = shadowOff(), r = C.pr, sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
   // a streak behind a fast puck, in one tapering piece so the eye can follow it even at top speed
-  var n = G.trail.length; c.fillStyle = T.streak || T.puckRing;
+  var n = LOOK.trail ? 0 : G.trail.length; c.fillStyle = T.streak || T.puckRing;
   for (var i = 0; i < n; i++) {
     var p = G.trail[i], q = i + 1 < n ? G.trail[i + 1] : b, a = (i + 1) / (n + 1), k = clamp((p.sp - 1.3) / 1.8, 0, 1);
     if (k <= 0) continue;
@@ -1348,11 +1360,15 @@ function drawPuck(c, b, T) {
     c.moveTo(p.x - dy * w0, p.y + dx * w0); c.lineTo(q.x - dy * w1, q.y + dx * w1); c.lineTo(q.x + dy * w1, q.y - dx * w1); c.lineTo(p.x + dy * w0, p.y - dx * w0); c.fill();
   }
   c.globalAlpha = 1;
+  if (LOOK.trail) LOOK.trail(c, b);
   c.fillStyle = 'rgba(0,0,0,.3)'; circ(c, b.x + so.x * 0.6, b.y + so.y * 0.6, r); c.fill();
-  c.fillStyle = T.puck; circ(c, b.x, b.y, r); c.fill();
-  c.strokeStyle = T.puckRing; c.lineWidth = 0.006; circ(c, b.x, b.y, r * 0.64); c.stroke();
-  var ar = V.flip ? Math.PI : 0;
-  c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 0.004; c.beginPath(); c.arc(b.x, b.y, r * 0.88, Math.PI * 1.1 + ar, Math.PI * 1.6 + ar); c.stroke();
+  if (LOOK.puck) { c.save(); c.translate(b.x, b.y); c.rotate(upright()); c.scale(r, r); LOOK.puck(c, G.T, b); c.restore(); }
+  else {
+    c.fillStyle = T.puck; circ(c, b.x, b.y, r); c.fill();
+    c.strokeStyle = T.puckRing; c.lineWidth = 0.006; circ(c, b.x, b.y, r * 0.64); c.stroke();
+    var ar = V.flip ? Math.PI : 0;
+    c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 0.004; c.beginPath(); c.arc(b.x, b.y, r * 0.88, Math.PI * 1.1 + ar, Math.PI * 1.6 + ar); c.stroke();
+  }
   if (G.S && G.S.phase === 'face') {
     // a face-off: a ring round the puck, gone when it drops
     c.strokeStyle = '#ffcc33'; c.lineWidth = 0.008; c.globalAlpha = 0.55 + 0.35 * Math.sin(G.T * 9);
@@ -1448,11 +1464,12 @@ function drawScores(c) {
 }
 function render(dt) {
   if (BG.key !== bgKey()) buildBg();
-  var k = V.dpr, S = G.S, T = TABLES[G.table];
+  var k = V.dpr, S = G.S, T = TB();
   V.sx = V.shake > 0 ? (Math.random() - 0.5) * 10 * V.shake : 0; V.sy = V.shake > 0 ? (Math.random() - 0.5) * 10 * V.shake : 0;
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
   g.fillStyle = T.bg1; g.fillRect(0, 0, cv.width, cv.height);
   g.drawImage(BG.c, V.sx * k, V.sy * k);
+  if (T.over) { tableXf(g, k, V.sx, V.sy); g.save(); rr(g, -C.hw, -C.hl, C.hw * 2, C.hl * 2, 0.035); g.clip(); T.over(g, G.T); g.restore(); }
   if (!S) return;
   drawScores(g);
   tableXf(g, k, V.sx, V.sy);
@@ -1461,9 +1478,10 @@ function render(dt) {
     if (G.flashSide) { g.globalAlpha = G.flash; g.fillStyle = G.flashC; rr(g, -C.gw, G.flashSide > 0 ? C.hl : -C.hl - RIM * 0.8, C.gw * 2, RIM * 0.8, 0.02); g.fill(); g.globalAlpha = 1; }
   }
   if (REP.t >= 0 || (S.phase !== 'goal' && S.phase !== 'break' && !(S.drill && S.phase === 'done' && Math.abs(S.puck.y) > C.hl)) || S.pt < 0.1) drawPuck(g, VW.b, T);
-  drawMallet(g, VW.m[0], SEAT[0]);
-  drawMallet(g, VW.m[1], SEAT[1]);
+  drawMallet(g, VW.m[0], SEAT[0], 0);
+  drawMallet(g, VW.m[1], SEAT[1], 1);
   drawFX(g);
+  if (LOOK.over) LOOK.over(g);
   drawMsgs(g);
   g.setTransform(1, 0, 0, 1, 0, 0);
 }
@@ -1501,7 +1519,7 @@ var toastT = 0;
 function toast(m, ms) { var el = $('toast'); el.textContent = m; el.hidden = false; el.style.opacity = 1; clearTimeout(toastT); toastT = setTimeout(function () { el.style.opacity = 0; toastT = setTimeout(function () { el.hidden = true; }, 300); }, ms || 2000); }
 
 function onEvents(evs) {
-  var S = G.S, T = TABLES[G.table];
+  var S = G.S;
   for (var i = 0; i < evs.length; i++) {
     var e = evs[i];
     if (e.k === 'hit') {
@@ -1517,7 +1535,8 @@ function onEvents(evs) {
     } else if (e.k === 'goal') {
       if (S.drill) { drillGoal(e); continue; }
       sfx('goal'); G.flash = 1; G.flashC = SEAT[e.i]; G.flashSide = e.i === 0 ? -1 : 1; V.shake = Math.min(1, V.shake + 0.6);
-      fxBurst(e.x, e.y, 26, 1.4, SEAT[e.i], 0.5); flashScore(e.i);
+      if (!LOOK.goal || !LOOK.goal(e.i, e.x, e.y)) fxBurst(e.x, e.y, 26, 1.4, SEAT[e.i], 0.5);
+      flashScore(e.i);
       if (!G.demo) {
         var mine = G.cfg.mode === '2p' || e.i === (G.cfg.mode === 'online' ? ON.seat : 0);
         var who = mine ? (e.bank ? TX('BANK SHOT!') : TX('GOAL!')) : G.cfg.mode === 'bot' ? TX('BOT SCORES') : TX('{n} SCORES', { n: oppName().toUpperCase() });
@@ -1578,7 +1597,7 @@ function onNext(first) {
   for (i = 0; i < 2; i++) { var m = G.S.P[i]; if (two || i === 0) { fxRing(m.x, m.y, SEAT[i], 0.16, 0.9); fxRing(m.x, m.y, SEAT[i], 0.1, 1.3); } }
 }
 function drillGoal(e) {
-  G.flash = 0.7; G.flashC = SEAT[e.i]; G.flashSide = e.i === 0 ? -1 : 1; fxBurst(e.x, e.y, 22, 1.4, SEAT[e.i], 0.5); sfx('goal');
+  G.flash = 0.7; G.flashC = SEAT[e.i]; G.flashSide = e.i === 0 ? -1 : 1; if (!LOOK.goal || !LOOK.goal(e.i, e.x, e.y)) fxBurst(e.x, e.y, 22, 1.4, SEAT[e.i], 0.5); sfx('goal');
 }
 function drillRes(e) {
   var D = G.S.drill, save_ = D.kind === 'save';
@@ -1797,7 +1816,8 @@ var Net = {
   },
   stateOf: function () {
     // the shared rules want n, c (a colour), x, z, h (numbers) and ts on every player record; x, z, h mean nothing here
-    var o = { n: myName, c: netGame() ? SEAT[ON.seat] : '#ffb347', x: 0, z: 0, h: 0, j: this.j, ts: Math.round(this.now()), rd: ON.rd }, S = G.S;
+    var o = { n: myName, c: netGame() ? SEAT[ON.seat] : '#ffb347', x: 0, z: 0, h: 0, j: this.j, ts: Math.round(this.now()), rd: ON.rd }, S = G.S, lk = LOOK.wire && LOOK.wire();
+    if (lk) o.lk = lk;                  // the looks worn (locker.js), left out when that's none
     if (netGame() && S) {
       var m = S.P[ON.seat]; o.mid = ON.mid; o.m = [r3(m.x), r3(m.y)];
       if (ON.seat === 0) {
@@ -1831,7 +1851,7 @@ var Net = {
 function onNode(uid, v) {
   if (!v || typeof v !== 'object') return;
   var ts = num(v.ts), was = Net.others[uid];
-  Net.others[uid] = { n: cleanName(v.n) || 'Guest', j: num(v.j) || ts, ts: ts, rd: num(v.rd), mid: num(v.mid) };
+  Net.others[uid] = { n: cleanName(v.n) || 'Guest', j: num(v.j) || ts, ts: ts, rd: num(v.rd), mid: num(v.mid), lk: typeof v.lk === 'string' ? v.lk.slice(0, 24) : '' };
   if (!was && G.mode === 'lobby') sfx('serve');
   if (uid !== ON.oppUid || !netGame()) { if (v.g && v.g.n === Net.uid && uid === hostUid() && uid !== Net.uid) guestNode(v, ts); return; }
   // their mallet, for netsmooth
@@ -2243,7 +2263,7 @@ segInit('lvlSeg', function () { return save.lvl; }, function (v) { save.lvl = v;
 segInit('toSeg', function () { return save.to; }, function (v) { save.to = +v; store(); });
 segInit('gamesSeg', function () { return save.games; }, function (v) { save.games = +v; store(); refreshMenu(); });
 segInit('endsSeg', function () { return save.ends; }, function (v) { save.ends = +v; store(); });
-segInit('tableSeg', function () { return save.table; }, function (v) { save.table = +v; G.table = save.table; store(); BG.key = ''; });
+segInit('tableSeg', function () { return save.table; }, function (v) { save.table = +v; G.table = save.table; store(); BG.key = ''; if (LOOK.offTable) LOOK.offTable(); });
 function refreshMenu() {
   var r = save.rec[save.lvl];
   $('botRec').textContent = r[0] + r[1] ? TX('Record vs {l}: {w}–{o}', { l: TX(LVN[save.lvl]), w: r[0], o: r[1] }) : TX('No games against {l} yet', { l: TX(LVN[save.lvl]) });
@@ -2353,10 +2373,29 @@ function frame(now) {
 var rz = 0;
 addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(layout); });
 
+// For locker.js: the game's own drawing, and a table painted by it onto a canvas of its own (T: a TABLES row; s: pixels a metre)
+window.GlideLooks = { LOOK: LOOK, G: G, V: V, ON: ON, Net: Net, C: C, TABLES: TABLES, RIM: RIM, SEAT: SEAT, circ: circ, rr: rr, shade: shade, mineSeat: mineSeat, drawPuck: drawPuck, drawMallet: drawMallet,
+  tableSeg: function (on) { segDraw('tableSeg', on ? save.table : ''); BG.key = ''; },
+  onto: function (T, o, f) {            // o: { w, h, s, cx, cy, por }: f(the picture of the table) with the page's view set to o
+    var was = {}, bg = [BG.c, BG.key], t = LOOK.table, q = { W: o.w, H: o.h, dpr: 1, s: o.s, cx: o.cx, cy: o.cy, por: o.por, flip: false };
+    for (var i in q) { was[i] = V[i]; V[i] = q[i]; }
+    LOOK.table = T;
+    try { if (o.pic) BG.c = o.pic; else buildBg(); return f(BG.c); } finally { for (i in was) V[i] = was[i]; LOOK.table = t; BG.c = bg[0]; BG.key = bg[1]; }
+  } };
 // a test hook for automated checks and screenshots (only under webdriver)
 if (TEST) window.__gp = { G: G, R: R, V: V, save: save, start: startMatch, cfgFor: cfgFor, menu: showMenu, over: showOver, layout: layout,
   keys: function () { return keys; }, ptr: function () { return PTR; },
-  toTable: toTable, SX: SX, SY: SY, VW: VW, REP: REP, CO: CO, ON: ON, Net: Net, ladder: ladder, practice: practice, ladderCfg: ladderCfg, setFlip: setFlip, freeze: function (on) { G.frozen = on !== false; }, msg: msg };
+  toTable: toTable, SX: SX, SY: SY, VW: VW, REP: REP, CO: CO, ON: ON, Net: Net, ladder: ladder, practice: practice, ladderCfg: ladderCfg, setFlip: setFlip, freeze: function (on) { G.frozen = on !== false; }, msg: msg, onEvents: onEvents,
+  // two bots, the same every time for one seed, drawn as it goes: how the match stands after secs (for kitlooks.test.mjs)
+  run: function (seed, secs, hz) {
+    newDemo(); var S = G.S = R.newMatch({ to: 99, bots: ['hard', 'normal'], seed: seed }), o = []; resetScene();
+    for (var f = 0, n = 0; f < secs * hz; f++) {
+      G.T += 1 / hz; while (n < (f + 1) * 120 / hz) { mark(S); R.step(S, null, null); if (S.ev.length) { onEvents(S.ev); S.ev.length = 0; } n++; }
+      setView(S, 1); trail(); if (S.phase !== 'live') G.trail.length = 0; stepFX(1 / hz); render(1 / hz);
+      if (f % hz === 0) o.push([S.puck.x, S.puck.y, S.P[0].x, S.P[1].y].map(function (v) { return v.toFixed(5); }).join(','));
+    }
+    return o.join(' ') + ' ' + S.score.join('-') + ' ' + n;
+  } };
 
 layout();
 setMute(muted);

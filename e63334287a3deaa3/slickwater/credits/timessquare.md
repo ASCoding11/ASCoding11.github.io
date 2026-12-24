@@ -91,9 +91,27 @@ Outlines, heights and lots: the City of New York's building footprints and lot r
 |---|---|---|
 | 7 Bryant Park | Two cones cut out of the corner, steel along the floors, round steel canopy of 46 feet ([Vitro](https://projects.vitroglazings.com/7-bryant-park?lang=en), [AISC](https://www.aisc.org/globalassets/modern-steel/archives/2015/10/park.pdf)); shape of the cones and the canopy's place: the laser scan | width of the panes on the curve |
 | World's Tower, 110 W 40th | White Gothic terracotta and windows on all four sides, gold bronze windows, sea creatures under the canopy ([Daytonian in Manhattan](https://daytoninmanhattan.blogspot.com/2012/09/the-1913-worlds-tower-building-no-110-w.html)) | the rhythm of the windows, the arches and the pinnacles at the top |
-| 452 Fifth Avenue, the tower | Green glass to 40th Street, bronze to Fifth, no bars outside ([Wikipedia](https://en.wikipedia.org/wiki/452_Fifth_Avenue)) | green on the south and west sides; the strip beside the Knox Building stands further back than the outline says; the granite staircase shape of the old shop at its foot is left out |
+| 452 Fifth Avenue, the tower | Green glass to 40th Street, bronze to Fifth, no bars outside ([Wikipedia](https://en.wikipedia.org/wiki/452_Fifth_Avenue)) | green on the south and west sides; the granite staircase shape of the old shop at its foot is left out |
 | 16 W 40th | Posts and beams of polished concrete with marble chips ([Wikipedia](https://en.wikipedia.org/wiki/The_Bryant)) | width of the bays |
 | 1375 Broadway | Four floors of stone, upright piers, patterned brick under the windows, even steps ([Skyscraper Museum](https://old.skyscraper.org/EXHIBITIONS/URBAN_FABRIC/wall02.php); that its page means this house is our reading) | colours |
 | 1400 and 1410 Broadway, 1411 and 1430 Broadway, 25 W 39th, 1 W 37th | only year, use and height | the walls and their colours |
 
 Hearst Tower (8 m too high before) and Carnegie Hall's roofs were set to the laser scan.
+
+## Third round, December 2026: compared with street photos spot by spot, and One Times Square after its rebuilding
+
+Photos (looked at only; none is in the game or the repository), all on [Panoramax](https://panoramax.xyz/):
+
+| Where | Whose, when, licence | What was put right after them |
+|---|---|---|
+| W 40th Street, Seventh to Ninth Avenue, 67 pictures | iragersh1 (uploaded as "motocultrice"), March 2024, CC BY-SA 4.0 | the low wing of the glass tower on Eighth: dark steel, storeys of glass behind grey screens of rods, lattice posts, a canopy; the hoop fences with hedges and the round granite bollards at its foot. The bus terminal's side was already built after them |
+| Broadway and Seventh Avenue, 45th to 47th Street, 3 pictures | jg13, 2018, Etalab 2.0 | only to see the square as it was before the rebuilding |
+| Sixth Avenue and 53rd Street, 10 pictures | spork_in_the_road, April 2026, CC BY-SA 4.0 | 1330 Sixth: grid of grey aluminium, bronze glass, stone piers two floors high; its small square on 53rd Street, where the blue walker now stands (he stood on the wrong side of the avenue) |
+| Sixth Avenue near 48th Street, 2 pictures | thetornado76, CC BY-SA 4.0 | nothing: they show one sculpture and a wall |
+
+One Times Square. Published: roof 110.6 m ([Skyscraper Center](https://www.skyscrapercenter.com/building/wd/15984)); mirror glass with screens built into it, the deck on the 19th floor reaching 55 feet out, the glass lift shaft outside
+([ENR](https://www.enr.com/articles/64164-best-renovation-restoration-one-times-square), [DeSimone](https://www.desimone.com/pages/projects/one-times-square-redevelopment)); the deck's size to every side, its glass of 8 feet and the ribbon of light
+([AIA New York](https://www.aiany.org/news/in-the-news-april-22-2026/)). The north half's 69 m: the City's laser scan of 2017. Guesses, because no open photo of it as it is now was found: that the deck lies over the north half and the screens end under it,
+which wall the lifts run up (here 42nd Street), how many screens there are and where, the glass top's shape, the height of the pole. The deck's glass is shown by its posts and rails only.
+
+The 41st Street side of the glass tower's wing was not seen in any photo: it is made like the 40th Street side.

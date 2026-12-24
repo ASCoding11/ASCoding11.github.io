@@ -96,12 +96,15 @@ for (const game of Object.keys(GAMES)) {
     const { ctx, page, errors, got } = await open(game, { later: ALICE, pay: true, live: true, vp: { width: 390, height: 780 }, touch: true });
     await page.waitForFunction(() => TycoonShop.available()); await page.evaluate(() => TycoonShop.open()); await page.waitForSelector('.ts-it'); await page.waitForSelector('.tl-it'); await page.waitForTimeout(600);
     const seen = await page.evaluate(g => { const C = TycoonShop.CATALOG, t = q => (document.querySelector(q) || {}).textContent || ''; return {
-      want: C.PASSES[g].map(p => ['pass:' + p.id, TycoonShop.price(p.id)]).concat(C.PRODUCTS.map(p => ['prod:' + p.id, TycoonShop.price(p.id)])).filter(x => t('.ts-b[data-a="buy"][data-k="' + x[0] + '"]').trim() !== x[1]), sign: t('.ts-sign'), looks: document.querySelectorAll('.tl-it [data-v="drop"]').length, msg: t('#ts-msg'), wide: document.documentElement.scrollWidth - innerWidth, bal: !!document.querySelector('.ts-bal') }; }, game);
-    assert.deepEqual(seen.want, [], 'each at its price'); assert.match(seen.sign, /Sign in with Google/); assert.ok(seen.looks >= 7, 'looks: ' + seen.looks); assert.equal(seen.msg, '', 'no warning on opening'); assert.ok(seen.wide <= 0); assert.equal(seen.bal, false, 'no balance to show');
-    const b = '.ts-b[data-a="buy"][data-k="pass:mega"]'; await page.click(b); assert.equal((await page.textContent(b)).trim(), 'Sign in to buy'); assert.equal(await page.evaluate(() => window.asked || 0), 0, 'one tap only says so');
+      want: C.PASSES[g].filter(p => !p.need).map(p => ['pass:' + p.id, TycoonShop.price(p.id)]).concat(C.PRODUCTS.map(p => ['prod:' + p.id, TycoonShop.price(p.id)])).filter(x => t('.ts-b[data-a="buy"][data-k="' + x[0] + '"]').trim() !== x[1]),
+      steps: C.PASSES[g].filter(p => p.need).map(p => { const b = document.querySelector('[data-sec="' + p.id + '"] .ts-b'); return [p.id, b.disabled && !b.dataset.a && b.textContent.trim() === TycoonShop.price(p.id), t('[data-sec="' + p.id + '"] .ts-need')]; }), sign: t('.ts-sign'), looks: document.querySelectorAll('.tl-it [data-v="drop"]').length, msg: t('#ts-msg'), wide: document.documentElement.scrollWidth - innerWidth, bal: !!document.querySelector('.ts-bal') }; }, game);
+    assert.deepEqual(seen.want, [], 'each at its price');
+    assert.deepEqual(seen.steps, [['crew2', true, 'Get Extra Hands I first'], ['crew3', true, 'Get Extra Hands II first'], ['mega', true, 'Get 2x Profits first']], 'a step up shows its price and waits for the pass below it');
+    assert.match(seen.sign, /Sign in with Google/); assert.ok(seen.looks >= 7, 'looks: ' + seen.looks); assert.equal(seen.msg, '', 'no warning on opening'); assert.ok(seen.wide <= 0); assert.equal(seen.bal, false, 'no balance to show');
+    const b = '.ts-b[data-a="buy"][data-k="pass:crew1"]'; await page.click(b); assert.equal((await page.textContent(b)).trim(), 'Sign in to buy'); assert.equal(await page.evaluate(() => window.asked || 0), 0, 'one tap only says so');
     await page.click(b); await page.waitForSelector('.ts-bal'); assert.equal(await page.evaluate(() => window.asked), 1); await page.waitForTimeout(400);
-    assert.equal((await page.textContent(b)).trim(), await page.evaluate(() => TycoonShop.price('mega')), 'the price again, to tap once more'); assert.equal(await page.locator('.ts-sign').count(), 0);
-    assert.ok(await page.evaluate(() => { const r = document.querySelector('[data-sec="mega"]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), 'back at what was tapped');
+    assert.equal((await page.textContent(b)).trim(), await page.evaluate(() => TycoonShop.price('crew1')), 'the price again, to tap once more'); assert.equal(await page.locator('.ts-sign').count(), 0);
+    assert.ok(await page.evaluate(() => { const r = document.querySelector('[data-sec="crew1"]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), 'back at what was tapped');
     assert.equal(bal(ALICE), 5000); assert.ok(!got.some(u => /wallet\/(buy|tycoon)/.test(u)), 'nothing was bought');
     CATALOG.PUBLIC = false; assert.deepEqual(errors, []); await ctx.close();
   });
