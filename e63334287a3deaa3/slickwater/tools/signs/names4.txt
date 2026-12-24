@@ -53,8 +53,8 @@ leather|les|Ludlow Hide & Seek|LEATHER GOODS|k|p|brown/cream/cream
 leather|*|Bag Lady|HANDBAGS|t|c|white/black/black
 luggage|*|Discount Baggage Claim|LUGGAGE · BAGS · SCARVES|a|b|orange/white/yellow
 luggage|*|Emotional Baggage|LUGGAGE|c|c|red/white/white
-underwear|*|Unmentionables|LINGERIE|i|c|pink/white/white
-underwear|les|Orchard Corset Closet|FITTINGS|l|p|pink/maroon/maroon
+fabric|*|Yards & Yards Behind|CLOTH · REMNANTS|c|p|darkgreen/yellow/white
+trims|*|Button Up, Buttercup|BUTTONS · RIBBON|l|p|yellow/maroon/maroon
 hats|*|Mad As A Hatter|HATS · CAPS|y|p|black/gold/gold
 hats|garment|Millinery Row Supply|FELTS · FEATHERS · FORMS|f|p|cream/maroon/maroon
 kids|*|Small Fry Outfitters|CHILDREN'S WEAR|r|c|yellow/blue/red

@@ -7,7 +7,7 @@
  * of about a metre and a half it has. A front that isn't found gets a street floor without shops.
  *
  *   tShop, 1024 wide: first the cells, a texel each [shop low, shop high, cells back to the shop's first, its cells], then the shops, 8 texels each (PACK)
- *   tWin: 48 pictures of goods for the windows (tools/shops/windows.py), one for each `display`
+ *   tWin: 52 pictures of goods for the windows (tools/shops/windows.py), one for each `display`
  *   tSigns: six sheets of distances to the edge of a letter (tools/signs/pack.py), so the letters stay sharp and can be lit, raised or made of neon
  *
  *   S.of(t)            a tile's fronts as this file sees them, for whatever else hangs there (shops.js, fronts.js, night.js):
@@ -23,12 +23,12 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 25;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 28;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
     'door a 0-24 d 0 - 0',
-    'lobby GJ 0-24 l 0 - 0',
+    'lobby DHDJDG 0-24 l 0 - 0',
     'garage m 0-24 c 0 - 0',
     'empty o 0-0 aap 0 - 1',
     'deli mj 0-24,6-24,6-25,7-23 aaxxo 1 28 3',
@@ -51,7 +51,7 @@
     'super m 7-24,0-24,7-23 aaxa 12 28 3',
     'gourmet mi 9-20,8-21 ppia 13 - 3',
     'pharmacy kj 0-24,8-22,8-21 aaaa 14 21 2',
-    'bank Gk 9-18,9-17 bbag 0 29 0',
+    'bank DGk 0-24 bbag 52 29 0',
     'nails nt 10-20,10-19.5 aaxa 15 - 5',
     'hair nt 10-20,9-19 apax 15 2 5',
     'barber dn 9-20,9-19 papa 15 2 5',
@@ -289,9 +289,9 @@
   S.lay = function (o, s, out) { var p = s.F.p, q = out || {}, w = s.c * o.cw; q.u = s.at * o.cw; q.w = w; q.pier = Math.min(p[0], w * 0.16); q.sy1 = o.gh - 0.18; q.signH = S.signH(o, s); q.sy0 = q.sy1 - q.signH; q.kick = p[2]; q.door = q.pier + 0.55 + s.door * Math.max(0, w - 2 * q.pier - 1.1); q.panes = Math.max(1, Math.floor((w - 2 * q.pier) / (p[3] * (o.tall ? 1.7 : 1)) + 0.3)); return q; };
 
   S.HOURS = 'float shopHours(float t, float o, float c){ t += 12.0; return max(step(o, t) * step(t, c), step(o, t - 24.0) * step(t - 24.0, c)); }';   // t: hours since noon, o c: opens and closes
-  // the goods: 48 layers, cut out of one sheet (4 across) that is decoded in the background, a layer at a time
+  // the goods: 52 layers, cut out of one sheet (4 across) that is decoded in the background, a layer at a time
   function goods() {
-    var low = RP.R.qname === 'low', w = low ? 256 : 512, h = w / 2, NG = 48, O = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }, A = RP.Squeeze && RP.Squeeze.array(w, h, NG, 'a', { aniso: Math.min(4, RP.R.aniso || 1) });
+    var low = RP.R.qname === 'low', w = low ? 256 : 512, h = w / 2, NG = 52, O = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }, A = RP.Squeeze && RP.Squeeze.array(w, h, NG, 'a', { aniso: Math.min(4, RP.R.aniso || 1) });
     var sheet = function () { return fetch('assets/tex/windows' + (low ? '.low' : '') + '.webp?v=' + VERSION).then(function (q) { if (!q.ok) throw new Error('windows'); return q.blob(); }).then(function (B) { return createImageBitmap(B, O); }); }, each = function (all, one) { var p = Promise.resolve(), i; for (i = 0; i < NG; i += 4) p = p.then(function (i) { return Promise.all([0, 1, 2, 3].map(function (k) { return one(i + k); })); }.bind(null, i)); return p.then(function () { all.close(); }); };
     if (A) return sheet().then(function (all) { return each(all, function (i) { return createImageBitmap(all, i % 4 * w, (i >> 2) * h, w, h, O).then(function (m) { return A.lay(i, { bmp: m }); }); }); }).then(function () { U.tWin.value = A.tex; });   // (packed: a quarter of the room)
     var t = new T.DataArrayTexture(null, w, h, NG); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, RP.R.aniso || 1); t.source.dataReady = false; t.needsUpdate = true;
@@ -303,11 +303,11 @@
   }
   // the same few figures in other clothes: c a point of window picture `disp`, p where in it (up), h the window's dice. 24: gown, coat and bag, each dyed by itself; 23: only what has a strong colour
   S.DYE = ['vec3 dyeOf(float h){ h = fract(h * 7.13); return h < 0.16 ? vec3(0.03) : h < 0.30 ? vec3(0.55, 0.50, 0.42) : h < 0.42 ? vec3(0.40, 0.03, 0.04) : h < 0.55 ? vec3(0.03, 0.06, 0.20) : h < 0.67 ? vec3(0.05, 0.16, 0.09) : h < 0.78 ? vec3(0.42, 0.20, 0.06) : h < 0.89 ? vec3(0.62, 0.30, 0.34) : vec3(0.28, 0.33, 0.38); }',
-    // which picture window n of a shop with dice h has: the two of clothes take turns with two more each, so no two side by side are the same
-    'float altOf(float disp, float h, float n){ if (disp != 23.0 && disp != 24.0) return disp; float m = mod(floor(fract(h * 3.7) * 3.0) + n, 3.0); return m < 0.5 ? disp : (disp > 23.5 ? 44.0 : 46.0) + floor(m + 0.5); }',
+    // which picture window n of a shop with dice h has: the two of clothes take turns with two more each, the jeweller's with three, so no two side by side are the same
+    'float altOf(float disp, float h, float n){ if (disp == 26.0) { float j = mod(floor(fract(h * 3.7) * 4.0) + n, 4.0); return j < 0.5 ? disp : 48.0 + floor(j + 0.5); } if (disp != 23.0 && disp != 24.0) return disp; float m = mod(floor(fract(h * 3.7) * 3.0) + n, 3.0); return m < 0.5 ? disp : (disp > 23.5 ? 44.0 : 46.0) + floor(m + 0.5); }',
     'vec3 dye(vec3 c, vec2 p, float disp, float h){ float l = dot(c, vec3(0.3, 0.6, 0.1));',
     '  if (disp == 24.0) { if (p.x < 0.32) return mix(c, dyeOf(h) * clamp(l / 0.035, 0.35, 2.2), smoothstep(0.14, 0.07, l) * step(0.09, p.y) * step(p.y, 0.80)); if (p.x < 0.58) return mix(c, dyeOf(h + 0.37) * clamp(l / 0.62, 0.0, 1.3), smoothstep(0.92, 0.80, c.b / max(c.r, 0.01)) * smoothstep(0.12, 0.25, l) * step(0.33, p.y)); return mix(c, dyeOf(h + 0.71) * clamp(c.r / 0.32, 0.0, 1.8), smoothstep(2.0, 3.5, c.r / max(c.g, 0.005)) * step(0.05, c.r)); }',
-    '  if (disp == 45.0 && p.x > 0.45 && p.x < 0.70 || disp == 47.0 && p.x < 0.57 && p.y < 0.28) return c; if (disp == 23.0 || disp > 44.5) { float a = max(c.r, max(c.g, c.b)), s = (a - min(c.r, min(c.g, c.b))) / max(a, 0.01), k = fract(h * 5.77); return k < 0.34 ? c : mix(c, k < 0.67 ? c.gbr : c.brg, smoothstep(0.55, 0.75, s)); } return c; }'].join('\n');
+    '  if (disp == 45.0 && p.x > 0.45 && p.x < 0.70 || disp == 47.0 && p.x < 0.57 && p.y < 0.28) return c; if (disp == 23.0 || disp > 44.5 && disp < 48.5) { float a = max(c.r, max(c.g, c.b)), s = (a - min(c.r, min(c.g, c.b))) / max(a, 0.01), k = fract(h * 5.77); return k < 0.34 ? c : mix(c, k < 0.67 ? c.gbr : c.brg, smoothstep(0.55, 0.75, s)); } return c; }'].join('\n');
   // what stands in the windows: a picture (3 m by 1.5) for each `display` of KINDS, on a plane WIN metres behind the glass, so it slides behind the frames as you walk by.
   // A window narrower than the picture shows a part of it, a wide one shows it again and again; either side of the door is a window of its own.
   S.WINDOW = [
