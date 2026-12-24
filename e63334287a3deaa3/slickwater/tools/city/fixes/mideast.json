@@ -24,5 +24,6 @@
  {"name":"50 Sutton Place South (tan brick; street photographs of 2024)","at":[1836.4,-762.5],"mat":"tan","keep":1},
  {"name":"401 E 60 St (tower of 2000: cream walls, broad bands of windows; street photograph of 2015 and air photographs of 2019)","at":[1689.0,-1257.2],"form":"condo","mat":"cream"},
  {"name":"801 First Avenue, the corner of 45th Street (1951: smooth limestone, five floors, plain steel windows, no balconies; street photograph of 2024)","at":[1614.1,-22.5],"form":"civic","mat":"limegrey","floors":5,"ground":4.6,"shop":"","bal":0},
- {"name":"809 First Avenue (dark brick at the sides, the avenue front dark metal and glass, no balconies; street photograph of 2024)","at":[1622,-46.3],"form":"intl","mat":"blackmetal","floors":13,"ground":4.6,"bal":0}
+ {"name":"809 First Avenue (dark brick at the sides, the avenue front dark metal and glass, no balconies; street photograph of 2024)","at":[1622,-46.3],"form":"intl","mat":"blackmetal","floors":13,"ground":4.6,"bal":0},
+ {"name":"The house behind Lexington Avenue between E 49 and 50 St (pale in the aerial photographs of 2023 and 2024, not green)","at":[1097.1,-458.5],"mat":"cream"}
 ]

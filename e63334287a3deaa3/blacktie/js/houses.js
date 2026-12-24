@@ -502,9 +502,9 @@
   function hang(G, x, y, z, yaw) { B.geo('metal', G.iron, x, y, z, yaw, 1, 1, 1, C('#1f1c1a'), { cls: 'detail' }); B.geo('lamp', G.glass, x, y, z, yaw, 1, 1, 1, WHITE, { cls: 'flat' }); }
   K.wallLamp = function (F, u, y) {
     var p = fp(F, u, y + 0.42, 0), q = fp(F, u, y + 0.15, 0.36);
-    hang(lantern(1), p.x, p.y, p.z, F.fyaw); K.LAMPS.push(new T.Vector3(q.x, q.y, q.z));
+    hang(lantern(1), p.x, p.y, p.z, F.fyaw); K.light(q.x, q.y, q.z, 'wall');
   };
-  K.hangLamp = function (x, y, z) { hang(lantern(0), x, y - 0.44, z, 0); K.LAMPS.push(new T.Vector3(x, y - 0.72, z)); };   // from a ceiling at y
+  K.hangLamp = function (x, y, z) { hang(lantern(0), x, y - 0.44, z, 0); K.light(x, y - 0.72, z, 'hang'); };   // from a ceiling at y
 
   // rooms over a passage, from y0 up to top; the passage itself is the caller's. kind: of its collision box
   K.rooms = function (x, z, w, d, yaw, y0, top, kind, o) {

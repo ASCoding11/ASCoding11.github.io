@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.187.1', title: 'Boostball: Comet, Viper and Brick get their cleaner look back', kind: 'fix',
+     cover: 'Cleaner cars', tags: ['Boostball'], items: [
+      'Comet, Viper and Brick have their smooth, rounded shapes again.',
+      'They drive and hit exactly as before.']},
     {date: '2026-12-23', version: '2.187', title: 'Canvas Wrapped: your school year, played back', kind: 'feature',
      items: [
       'See your top courses, your peak hour and your closest call before a deadline, from your own Canvas.',

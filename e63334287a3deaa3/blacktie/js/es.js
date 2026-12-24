@@ -378,6 +378,7 @@
     'Tip: guards are much slower to notice you when you sneak, and quicker when you aim a gun.': 'Consejo: si vas agachado, los guardias tardan mucho más en notarte. Si apuntas un arma, mucho menos.',
     'Tip: the first guard to see you needs a moment to call it in. Stop him in time and nobody else will know.': 'Consejo: el primer guardia que te ve tarda un momento en dar el aviso. Detenlo a tiempo y nadie más se enterará.',
     'Tip: guards can\'t see through leaves or smoke. Neither can you, so check the small map.': 'Consejo: los guardias no ven a través de las hojas ni del humo. Tú tampoco, así que mira el mapa pequeño.',
+    'Tip: keep out of the lamplight. In the dark, guards take longer to notice you.': 'Consejo: aléjate de las luces. En la oscuridad, los guardias tardan más en notarte.',
     'Tip: shoot from cover, then duck back to reload. Your armour does not stop everything.': 'Consejo: dispara desde la cobertura y vuelve a esconderte para recargar. El blindaje no lo detiene todo.',
     'Tip: a grenade moves men who will not leave their cover.': 'Consejo: una granada hace salir a los que no dejan su cobertura.',
     'Tip: first aid and armour lie at the edges of the square.': 'Consejo: hay botiquines y blindaje en los bordes de la plaza.',
@@ -412,6 +413,7 @@
     'Control: we have lost them. Search the area.': 'Control: los perdimos. Registren la zona.', 'Control: sweep the area, stay sharp.': 'Control: registren la zona, ojos abiertos.', 'Control: all clear, back to posts.': 'Control: todo despejado, a sus puestos.',
     'Team in position.': 'Equipo en posición.', 'Response team arriving.': 'Llega el equipo de respuesta.', 'Second squad on site.': 'Segunda escuadra en el lugar.', 'Elite squad deployed.': 'Escuadra de élite desplegada.',
     'Air unit inbound. Keep them pinned.': 'Unidad aérea en camino. No lo dejen moverse.', 'Air unit in position. They are in the tunnel now.': 'Unidad aérea en posición. Ya entró al túnel.', 'Air unit, lining up on the road. Stand clear!': 'Unidad aérea, en línea con la ruta. ¡Despejen!',
+    'Air unit has them in the light.': 'La unidad aérea ya lo tiene en la luz.', 'Air unit has lost them. Searching.': 'La unidad aérea lo perdió. Sigue buscando.',
     'Our gunner is hit! He has gone out of the door!': '¡Le dieron a nuestro artillero! ¡Cayó por la puerta!', 'We have lost the air unit!': '¡Perdimos la unidad aérea!', 'Air unit breaking off.': 'La unidad aérea se retira.',
     // the places they name (each comes after "hacia")
     // the full map

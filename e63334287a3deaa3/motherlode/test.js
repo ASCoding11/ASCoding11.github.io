@@ -1022,6 +1022,7 @@ function longGame(perks, seed, days) {
     const none = [...new Set(say)].filter(s => s && s !== 'Finished' && !ES[s]); ok(!none.length, 'Spanish for every line of the screen and the dig' + (none.length ? ', not: ' + none.slice(0, 4).join(' | ') : '')); }
 
   // the page: in the right order, the dig above the ad breaks, and ways in
+  ok(/function other\(e\) \{ return down && e\.pointerId !== finger; \}/.test(v) && (v.match(/other\(e\)/g) || []).length === 4, 'the dig follows one finger at a time: down, move and up all ask whose it is');
   { const pos = f => h.indexOf('<script src="js/' + f + '.js">'); ok(pos('data') > 0 && pos('dig') > pos('data') && pos('dig') < pos('core') && pos('bones') > pos('art') && pos('digjobs') > pos('bones') && pos('digjobs') > pos('audio') && pos('digview') > pos('digjobs') && pos('digview') > pos('bones') && pos('digview') > pos('audio') && pos('digview') < pos('game'), 'dig: the page loads it');
     ok(/<section id="dig" hidden[^>]*data-no-ad-refresh/.test(h) && /if \(dv\.isOpen\(\)\) dv\.frame\(dt\); else draw\(dt\);/.test(g) && /if \(w === 'jobs'\) openJobs\(\); else if \(w === 'dig'\) openDig\(\)/.test(g) && /q\('#gTwo'\)\.addEventListener\('click', function \(\) \{ AU\.play\('click'\); openDig\(\)/.test(g) && /drawCave\(cr\)/.test(g), 'dig: from the box, the menu and the cave at the bottom of the mine'); }
 }

@@ -115,6 +115,9 @@ def paint(V, obs, a, S=1024, skin=None, hair=None, bald=False, stubble=0.0, deli
     # the neck takes one plain tone, the same as the body's skin is brought to (build.py), a little darker close under the jaw
     chin = V[FT_.MK['v'][int(man)][152]].mean(0); jaw = V[FT_.MK['v'][int(man)][234]].mean(0); line = np.interp(pos[..., 2], [jaw[2] - .03, jaw[2] + .01, chin[2] - .03, chin[2]], [jaw[1] - .035, jaw[1] - .05, chin[1] - .002, chin[1] - .006]); under = smooth(line - pos[..., 1], -.004, .020) * (pos[..., 1] > 0); tone = lg(cheek * NECK)
     base = base * (1 - under[..., None]) + (tone - .07 * np.exp(-np.clip(line - pos[..., 1] - .012, 0, 1) / .016)[..., None]) * under[..., None]; back = np.exp(base + det * (.8 + .5 * wear[..., None])); wall = wall * (1 - under)
+    brow_ = (V[FT_.MK['v'][int(man)]] * FT_.MK['w'][int(man)][..., None]).sum(1)[[105, 334], 1].mean()
+    # (a lock of the photograph's own hair on the forehead under the hairline, or on the temple above the brow, is no skin)
+    wall = wall * (1 - smooth(-ndimage.gaussian_filter(np.where(wall > .01, dl, 0), 1.5), .30, .55) * np.maximum(smooth(scalp(pos, V, a, raw=True), -.034, -.020) * (s_ < .12), smooth(pos[..., 1], brow_ + .003, brow_ + .009) * smooth(s_, .09, .11) * (s_ < .22)))
     SC = scalp(pos, V, a) * (1 - wear); out = back * (1 - wall[..., None]) + ph * wall[..., None]
     # at the sides, what broad light and dark is left is evened out toward the cheek's own tone
     s = np.abs((np.arange(S) + .5) / S - .5)[None] * np.ones((S, 1)); side = smooth(s, .13, .25) * (kd == 0) * (1 - under); lo = soft(lg(out), m * 1. + 1e-4, S / 80); out = out * np.exp((lg(cheek * [.97, .94, .93]) + wear[..., None] * np.array([.03, -.05, -.05]) - lo) * (.92 * side)[..., None]); hc = np.array(hair if hair is not None else (.02, .014, .01))
@@ -128,9 +131,9 @@ def paint(V, obs, a, S=1024, skin=None, hair=None, bald=False, stubble=0.0, deli
             mv, mw = FT_.MK['v'][int(man)], FT_.MK['w'][int(man)]; L_ = (V[mv] * mw[..., None]).sum(1); br = L_[[105, 334], 1].mean(); ez = (L_[234, 2] + L_[454, 2]) / 2; Q_ = pos - np.array([0, br + knoty, ez - .105])
             an = (np.arctan2(Q_[..., 0], Q_[..., 1]) * .075 if comb == 'tied' else pos[..., 0] if comb == 'back' else pos[..., 2]) / .16 + .5; g1 = np.random.default_rng(7); rw = [ndimage.gaussian_filter1d(g1.normal(0, 1, 4096), s_) for s_ in (1.3, 5)]; ln_ = sum(np.interp(np.clip(an, 0, 1) * 4095, np.arange(4096), r_ / r_.std()) * w_ for r_, w_ in zip(rw, (.75, .5))); wob = np.interp(np.clip(an, 0, 1) * 4095, np.arange(4096), rw[1] / rw[1].std())
             SC = np.clip(smooth(scalp(pos - np.stack([0 * wob, .0022 * wob + .0012 * ln_, 0 * wob], -1), V, a), .05, .95), 0, 1) * (1 - wear); st = np.clip(ln_, -1.4, 1.4)
-        cover = np.clip(SC * density + (st * .55) * (SC > .02) * (1.15 - .95 * SC * density), 0, .98); out = out * (1 - cover[..., None]) + hc * (.8 if hc.mean() < .12 else .5) * np.exp(.4 * st)[..., None] * cover[..., None]
+        cover = np.clip(SC * density + (st * .55) * smooth(SC, 0, .55) * (1.15 - .95 * SC * density), 0, .98); out = out * (1 - cover[..., None]) + hc * (.8 if hc.mean() < .12 else .5) * np.exp(.4 * st)[..., None] * cover[..., None]
     ix = ndimage.distance_transform_edt(~m, return_distances=False, return_indices=True); out = out[ix[0], ix[1]]      # carried on past the edges, so no seam shows
-    return dict(col=out, m=m, w=wall, pos=pos, nrm=nrm, nv=nv, kd=kd, scalp=SC, ph=ph, cheek=cheek, hairm=hairm, P=P, ouv=ouv)
+    return dict(paint=hc * (.8 if hc.mean() < .12 else .5), col=out, m=m, w=wall, pos=pos, nrm=nrm, nv=nv, kd=kd, scalp=SC, ph=ph, cheek=cheek, hairm=hairm, P=P, ouv=ouv)
 
 def eartex(S):
     Q, uv, kind, q = LAY; T = np.concatenate([np.arange(len(Q))[:, None] * 4 + [0, 1, 2], np.arange(len(Q))[:, None] * 4 + [0, 2, 3]]); C = Q.reshape(-1); ib, bc, _ = mh.raster(np.c_[uv.reshape(-1, 2) * S, np.zeros(len(C))], T, S, S); o = np.zeros((S, S)); k = ib >= 0; o[k] = (EAR[C[T[ib[k]]]] * bc[k]).sum(1); return np.clip(o, 0, 1)
@@ -145,7 +148,7 @@ def scalp(pos, V, a, raw=False):
     k = np.array([front - .165, front - .135, front - .105, ear[2] - .012, ear[2] + .004, ear[2] + .016, ear[2] + .024, front - .012, front + .03]); h = np.array([brow[1] - .085, brow[1] - .075, brow[1] - .055, brow[1] - .012, brow[1] - .004, brow[1] - .018, brow[1] + .018, brow[1] + H * .52, brow[1] + H * .5])
     i = np.argsort(k); line = np.interp(z, k[i], h[i])
     if raw: return y - line
-    n = ndimage.gaussian_filter(np.random.default_rng(4).normal(0, 1, pos.shape[:2]), pos.shape[0] / 300); n /= n.std(); return smooth(y - line + n * .0022, -.004, .007) * (y > 0)
+    n = ndimage.gaussian_filter(np.random.default_rng(4).normal(0, 1, pos.shape[:2]), pos.shape[0] / 300); n /= n.std(); return smooth(y - line + n * .0014, -.007, .013) * (y > 0)
 
 if __name__ == '__main__':
     import time

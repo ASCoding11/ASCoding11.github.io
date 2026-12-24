@@ -116,22 +116,25 @@
   // how the water leans at p: sl, the slope of the waves seen one by one; spread, of those too small to see; crest, how high (also for the lamps' streaks, night.js)
   S.SLOPE = [
     '  float spread = 0.0012; vec2 sl = vec2(0.0); vec4 w;',
-    '  w = texture2D(tWave, p * 0.0117 + uTime * vec2(-0.0031, -0.0062)); sl += w.xy * 0.024; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0006; float crest = w.a;',
+    '  w = texture2D(tWave, p * 0.047 + uTime * vec2(-0.0090, -0.0180), -0.8); sl += w.xy * 0.014; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0006; float crest = w.a;',
     // (the same once more, turned and at a size that never falls in step with the first: one picture alone shows its 85 m squares from a roof)
-    '  w = texture2D(tWave, vec2(p.x * 0.788 - p.y * 0.616, p.x * 0.616 + p.y * 0.788) * 0.00723 + uTime * vec2(0.0021, -0.0043)); { vec2 t = vec2(w.x * 0.788 + w.y * 0.616, w.y * 0.788 - w.x * 0.616); sl += t * 0.024; } spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0006;',
-    '  w = texture2D(tWave, vec2(p.y, -p.x) * 0.043 + uTime * vec2(-0.017, 0.006)); sl += vec2(-w.y, w.x) * 0.052; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0027;',
+    '  w = texture2D(tWave, vec2(p.x * 0.788 - p.y * 0.616, p.x * 0.616 + p.y * 0.788) * 0.0293 + uTime * vec2(0.0062, -0.0126)); { vec2 t = vec2(w.x * 0.788 + w.y * 0.616, w.y * 0.788 - w.x * 0.616); sl += t * 0.013; } spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0006;',
+    '  w = texture2D(tWave, vec2(p.y * 0.94 + p.x * 0.34, p.y * 0.34 - p.x * 0.94) * 0.163 + uTime * vec2(-0.041, 0.015), -0.8); sl += vec2(w.x * 0.34 - w.y * 0.94, w.x * 0.94 + w.y * 0.34) * 0.072; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0040;',
+    // (the chop is two pictures at angles and sizes that never meet, stronger here and weaker there: one alone lay on the bay like woven cloth, seen from a bridge)
+    '  w = texture2D(tWave, vec2(p.x * 0.515 + p.y * 0.857, p.y * 0.515 - p.x * 0.857) * 0.1069 + uTime * vec2(-0.012, 0.031), -0.8); sl += vec2(w.x * 0.515 - w.y * 0.857, w.x * 0.857 + w.y * 0.515) * 0.078; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0044; sl *= 0.62 + 0.76 * textureLod(tWave, p.yx * vec2(0.0071, 0.0043), 3.0).a;',
     '  #ifdef SEA_FINE',
-    '  w = texture2D(tWave, p.yx * 0.19 + uTime * vec2(-0.041, -0.052)); sl += w.yx * 0.062; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0038;',
+    '  w = texture2D(tWave, p.yx * 0.39 + uTime * vec2(-0.062, -0.078), -0.8); sl += w.yx * 0.062; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0038;',
     '  #else', '  spread += 0.0038;', '  #endif',
+    // (the harbour's chop is short and steep: waves of one to three metres, many small faces, some of them turned away from the sky and dark)
     // seen from high up a river is calm: single waves melt into a sheen, with broad streaks where the wind or the tide runs
-    '  float high = smoothstep(12.0, 140.0, cameraPosition.y), gust = (textureLod(tWave, p * vec2(0.00131, 0.00047), 6.0).a + textureLod(tWave, p.yx * vec2(0.00061, 0.00183) + 0.37, 6.0).a - 1.0) * 1.3; spread += dot(sl, sl) * high * 0.8; sl *= 1.0 - 0.9 * high; spread *= max(0.5, 1.0 + 1.1 * gust * (0.35 + 0.65 * high));'
+    '  float high = smoothstep(5.0, 110.0, cameraPosition.y), gust = (textureLod(tWave, p * vec2(0.00131, 0.00047), 6.0).a + textureLod(tWave, p.yx * vec2(0.00061, 0.00183) + 0.37, 6.0).a - 1.0) * 1.3; spread = mix(spread + dot(sl, sl) * high * 0.8, 0.0125, high * 0.92); sl *= 1.0 - 0.97 * high; spread *= max(0.5, 1.0 + 1.1 * gust * (0.35 + 0.65 * high));'
   ].join('\n');
 
   S.build = function () {
     var q = R.q.sea, seg = q === 2 ? 200 : q === 1 ? 140 : 12, g = new T.PlaneGeometry(2, 2, seg, seg), INNER = 420, OUTER = 9000, gi; g.rotateX(-Math.PI / 2);   // fine under the camera, out past the horizon
     var gp = g.attributes.position; for (gi = 0; gi < gp.count; gi++) { var ux = gp.getX(gi), uz = gp.getZ(gi); gp.setX(gi, ux * INNER + Math.pow(Math.abs(ux), 4) * ux * (OUTER - INNER)); gp.setZ(gi, uz * INNER + Math.pow(Math.abs(uz), 4) * uz * (OUTER - INNER)); }
     var tex = new T.DataTexture(PLAN || new Uint8Array(2), PLAN ? NX * PN : 1, PLAN ? NZ * PN : 1, T.RGFormat, T.UnsignedByteType); tex.anisotropy = 4; tex.magFilter = T.LinearFilter; tex.minFilter = T.LinearMipmapLinearFilter; tex.generateMipmaps = true; tex.unpackAlignment = 1; tex.needsUpdate = true;
-    var u = Object.assign(T.UniformsUtils.clone(T.UniformsLib.fog), { uTime: { value: 0 }, tLand: { value: tex }, tWave: { value: wavePicture(q ? 512 : 256) }, uSwell: { value: q > 0 ? 1 : 0 }, tWake: { value: null }, uWake: { value: new T.Vector4(0, 0, 1, 0) } }, RP.Sky.U, RP.CityLight.U, { uHazeRing: RP.Sky.fogU, uRain: RP.Facade.U.uRain });
+    var u = Object.assign(T.UniformsUtils.clone(T.UniformsLib.fog), { uTime: { value: 0 }, tLand: { value: tex }, tWave: { value: wavePicture(q ? 512 : 256) }, uSwell: { value: q > 0 ? 1 : 0 }, tWake: { value: null }, uWake: { value: new T.Vector4(0, 0, 1, 0) } }, RP.Sky.U, RP.CityLight.U, { uHazeRing: RP.Sky.fogU, uRain: RP.Facade.U.uRain, uUnder: RP.Sky.underU });
     if (RP.Sky.roomU) u.uRooms = RP.Sky.roomU;
     var wv = WAVES.map(function (w) { return 'vec4(' + w.map(function (n) { return n.toFixed(3); }).join(',') + ')'; });
     S.mat = new T.ShaderMaterial({
@@ -143,7 +146,7 @@
         '  h *= uSwell * (1.0 - smoothstep(150.0, 400.0, length(p.xz - cameraPosition.xz))); w.y += h; vW = w.xyz; vH = h;',   // (the grid is too coarse for it further out)
         '  vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;', '#include <fog_vertex>', '}'].join('\n'),
       fragmentShader: [
-        RP.Sky.GLSL, 'uniform float uRain; uniform float uTime; uniform sampler2D tLand; uniform sampler2D tWave; uniform sampler2D tWake; uniform vec4 uWake; varying vec3 vW; varying float vH;', '#include <fog_pars_fragment>', RP.CityLight.MIRROR,
+        RP.Sky.GLSL, 'uniform float uRain; uniform float uUnder; uniform float uTime; uniform sampler2D tLand; uniform sampler2D tWave; uniform sampler2D tWake; uniform vec4 uWake; varying vec3 vW; varying float vH;', '#include <fog_pars_fragment>', RP.CityLight.MIRROR,
         'float net(vec2 p){ vec2 i = floor(p), f = p - i; float a = 8.0, b = 8.0; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { vec2 g = vec2(float(x), float(y)), c = mod(i + g, 289.0), d = g + fract(sin(vec2(dot(c, vec2(12.71, 31.17)), dot(c, vec2(26.95, 18.33)))) * 4375.85) - f; float l = dot(d, d); if (l < a) { b = a; a = l; } else if (l < b) b = l; } return sqrt(b) - sqrt(a); }',
         // rain on it: each drop leaves a ring that widens and dies, one to a square of the grid (xy: slope, z: the bright crown of the first moment)
         'vec4 h4(vec2 c){ return fract(sin(vec4(dot(c, vec2(12.71, 31.17)), dot(c, vec2(26.95, 18.33)), dot(c, vec2(7.13, 41.9)), dot(c, vec2(19.7, 3.3)))) * 4375.85); }',
@@ -151,7 +154,7 @@
         'void main(){',
         '  vec3 V = cameraPosition - vW; float dist = length(V); V /= dist; vec2 p = vW.xz; vec2 lu = (p - vec2(' + X0 + '.0, ' + Z0 + '.0)) / vec2(' + NX * PX + '.0, ' + NZ * PX + '.0), lo = step(vec2(0.0), lu) * step(lu, vec2(1.0));',
         '  vec2 plan = texture2D(tLand, lu).rg; float land = plan.r * lo.x * lo.y;',
-        '  vec3 light = uSunC * 0.8 + uSkyC * 0.6;',
+        '  vec3 light = uSunC * 0.8 + uSkyC * 0.6 * (1.0 + 2.2 * uUnder * smoothstep(60.0, 240.0, cameraPosition.y));',
         // land that isn't in yet: flat ground in the haze
         '  if (land > 0.75 && dist > 160.0) { float street = smoothstep(0.55, 0.95, plan.g), park = smoothstep(0.40, 0.10, plan.g); vec3 g = mix(mix(vec3(0.115, 0.11, 0.105), vec3(0.092, 0.090, 0.088), street), vec3(0.050, 0.070, 0.024), park); vec3 lt = light;',
         '    if (uNK.x > 0.0) { float w = max(length(dFdx(p)), length(dFdy(p))); vec2 c = floor(p / 27.0), d = p - (c + 0.5) * 27.0 - (fract(sin(vec2(dot(c, vec2(12.71, 31.17)), dot(c, vec2(26.95, 18.33)))) * 4375.85) - 0.5) * 11.0; float k = mix(2.6 * exp(-dot(d, d) / 90.0) + 0.35, 1.0, smoothstep(5.0, 16.0, w)); lt += cityLamps(vec3(p.x, 0.0, p.y), vec3(0.0, 1.0, 0.0)) * mix(0.25, 1.0, street) * (1.0 - 0.85 * park) * k; }',
@@ -159,18 +162,29 @@
         '  else {',
         S.SLOPE,
         '  float wk = 0.0; if (uWake.w > 0.0) { vec2 q = (p - uWake.xy) / uWake.z + 0.5; if (q.x > 0.002 && q.x < 0.996 && q.y > 0.002 && q.y < 0.996) { vec4 c = texture2D(tWake, q); wk = c.r; sl += (vec2(texture2D(tWake, q + vec2(0.002, 0.0)).g, texture2D(tWake, q + vec2(0.0, 0.002)).g) - c.g) * 1.3; } }',
+        // what ferries far off leave behind: a few low waves in a row that cross the chop, seen from low down
+        '  if (cameraPosition.y < 90.0) for (int i = 0; i < 2; i++) { vec2 n = i == 0 ? vec2(0.81, 0.586) : vec2(-0.42, 0.907); float s = dot(p, n) + 22.0 * sin(dot(p, vec2(-n.y, n.x)) * 0.004 + float(i)) - uTime * 2.2, c = mod(s, i == 0 ? 520.0 : 760.0) - 200.0, k = exp(-c * c / 260.0) * (1.0 - smoothstep(300.0, 700.0, dist)); if (k > 0.01) sl += n * 0.075 * k * cos(s * 0.95) * (0.4 + crest); }',
         '  float crown = 0.0; if (uRain > 0.02) { spread += 0.0035 * uRain; float px = max(length(dFdx(p)), length(dFdy(p))), k = smoothstep(0.10, 0.03, px); if (k > 0.0) { vec3 a = drops(p * 2.3, px * 2.3), b = drops(p.yx * 3.7 + 11.3, px * 3.7); sl += (a.xy * 1.5 + b.yx * 1.1) * k; crown = (a.z + b.z * 0.7) * k; } }',
-        '  vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y)); float rough = sqrt(spread);',
-        '  vec3 Nv = normalize(N + vec3(V.x, 0.0, V.z) * rough * 1.1 * (1.0 - V.y)); float cv = max(dot(Nv, V), 0.02), fres = 0.02 + 0.98 * pow(1.0 - cv, 5.0 * exp(-2.0 * rough)) / (1.0 + 16.0 * pow(rough, 1.5));',
+        // (a wave's back leans away from a low eye, and the crest before it hides most of that: left alone it shone like foam)
+        '  { vec2 hv = V.xz / max(length(V.xz), 1e-3); float aw = min(-dot(sl, hv) - 0.02, 0.0); sl += hv * aw * smoothstep(0.7, 0.2, V.y); }',
+        '  spread = mix(spread, 0.0125, 0.6 * uUnder * high); vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y)); float rough = sqrt(spread);',
+        '  vec3 Nv = normalize(N + vec3(V.x, 0.0, V.z) * rough * mix(1.6, 1.1, high) * (1.0 - V.y)); float cv = max(dot(Nv, V), 0.02), fres = 0.02 + 0.98 * pow(1.0 - cv, 5.0 * exp(-2.0 * rough)) / (1.0 + mix(18.0, 16.0 * (1.0 - uUnder), high) * pow(rough, 1.5));',
         '  vec3 rf = reflect(-V, Nv); rf.y = abs(rf.y) + 0.01; rf = normalize(rf); vec3 refl = paneMirror(cityMirror(vW + vec3(0.0, 0.3, 0.0), rf, 1.5 + rough * 22.0), 1.0);',
+        // (in fog there is no sky to mirror, only the fog)
+        '  refl = mix(refl, hazeAt(vec3(rf.x, 0.02, rf.z)), 1.0 - exp(-uHazeRing[32].x * 420.0));',
         // the river itself: silt and green, a little lighter where the light comes through a crest
         '  float sun = cityOut(p) ? 1.0 : citySun(vW, vec3(0.0)), open = citySky(vW, vec3(0.0)); { vec2 e = abs((p - uCity.xy) * uCity.z - 0.5); open = mix(open, 1.0, smoothstep(0.30, 0.49, max(e.x, e.y))); } vec3 lit = uSunC * max(uSunDir.y, 0.0) * sun + uSkyC * open; vec3 body = lit * vec3(0.036, 0.047, 0.038) + lit * vec3(0.006, 0.013, 0.010) * smoothstep(0.45, 0.95, crest) * (1.0 - smoothstep(40.0, 260.0, dist));',
-        '  vec3 col = mix(body, refl, fres);',
-        '  vec3 H = normalize(uSunDir + V); vec2 hs = -H.xz / max(H.y, 0.05) - sl; float s2 = spread * 0.5 + 0.0009;',
-        '  float gl = exp(-0.5 * dot(hs, hs) / s2) / (6.2832 * s2) * (0.02 + 0.98 * pow(1.0 - max(dot(H, V), 0.0), 5.0)) / (4.0 * pow(max(H.y, 0.2), 4.0) * max(V.y, 0.06)); col += uSunC * min(gl * 0.55, 9.0) * sun;',
+        '  body *= 1.0 + vec3(5.6, 4.7, 4.6) * uUnder * high; vec3 col = mix(body, refl, fres);',
+        '  vec3 H = normalize(uSunDir + V); vec2 hs = -H.xz / max(H.y, 0.05) - sl; float s2 = spread * 0.5 + 0.0030;',
+        '  float gl = exp(-0.5 * dot(hs, hs) / s2) / (6.2832 * s2) * (0.02 + 0.98 * pow(1.0 - max(dot(H, V), 0.0), 5.0)) / (4.0 * pow(max(H.y, 0.2), 4.0) * max(V.y, 0.06)); col += uSunC * min(gl * 0.55, mix(5.0, 0.05, smoothstep(0.2, 0.55, uSunDir.y))) * sun;',
         '  col += lit * 0.13 * crown;',
-        // it laps at the walls and piers: a thin, broken line of foam
-        '  if (land > 0.02 && dist < 110.0) { float f1 = (texture2D(tWave, p * 0.31 + uTime * 0.02).a + texture2D(tWave, p.yx * 0.47 - uTime * 0.017).a + texture2D(tWave, vec2(p.x + p.y, p.x - p.y) * 0.19 + uTime * 0.011).a) / 3.0; col = mix(col, lit * 0.26, smoothstep(0.30, 0.55, land) * smoothstep(0.53, 0.68, f1) * 0.35 * (1.0 - smoothstep(30.0, 110.0, dist))); }',
+        // at night the lit windows and lamps of the far shore lie on the water as long broken streaks that point at you (those of the near lamps: night.js)
+        '  if (uNK.x > 0.02) { vec2 hv = -V.xz / max(length(V.xz), 1e-3), org = vec2(' + X0 + '.0, ' + Z0 + '.0), sz = vec2(' + NX * PX + '.0, ' + NZ * PX + '.0); float city = 0.35; for (int i = 0; i < 3; i++) { vec2 q = (p + hv * (350.0 + 900.0 * float(i)) - org) / sz, e = step(vec2(0.0), q) * step(q, vec2(1.0)); city = max(city, mix(0.35, textureLod(tLand, q, 3.0).r, e.x * e.y) * (1.0 - 0.22 * float(i))); }',
+        '    float a = atan(hv.y, hv.x) * 89.9225 + 282.5 + dot(sl, vec2(-hv.y, hv.x)) * 9.0, n = floor(a); vec4 h = mix(h4(vec2(mod(n, 565.0), 3.0)), h4(vec2(mod(n + 1.0, 565.0), 3.0)), smoothstep(0.0, 1.0, a - n)); float face = smoothstep(-0.07, 0.09, dot(sl, hv));',
+        '    col += mix(vec3(1.0, 0.72, 0.42), vec3(0.75, 0.85, 1.0), h.y * h.y) * (0.05 + 0.75 * h.x * h.x * h.x) * city * exp(-V.y * 11.0) * mix(0.12, 1.0, face) * uNK.x * 0.16 * (1.0 - 0.8 * high); }',
+        // it laps at the walls, rocks and piers: broken foam that runs in and slides back, some metres wide
+        '  if (dist < 160.0) { float sh = textureLod(tLand, lu, 1.4).r * lo.x * lo.y; if (sh > 0.03) { vec2 o = p + texture2D(tWave, p * 0.09).xy * 0.5; float t = texture2D(tWave, p * 0.021).a, in1 = 0.5 + 0.5 * sin(uTime * 0.75 + t * 14.0 - sh * 7.0), w = smoothstep(0.22 + 0.20 * in1, 0.70, sh) * (0.30 + 0.70 * in1) * smoothstep(0.25, 0.65, t + 0.12), op = w * 0.42;',
+        '    float n = (1.0 - smoothstep(op * 0.45, op + 0.07, min(net(o * 0.9), 0.05 + net(o * 2.3) * 0.8))) * smoothstep(0.02, 0.3, w); col = mix(col, lit * 0.30, n * 0.7 * (1.0 - smoothstep(50.0, 160.0, dist))); } }',
         '  if (wk > 0.01) { vec2 o = p + texture2D(tWave, p * 0.11).xy * 0.16; float n = min(net(o * 1.15), 0.06 + net(o * 2.9) * 0.8), op = wk * 0.62; n = (1.0 - smoothstep(op * 0.45, op + 0.07, n)) * smoothstep(0.01, 0.22, wk);',
         '    col = mix(col, lit * vec3(0.06, 0.12, 0.11), smoothstep(0.0, 0.8, wk) * 0.6); col = mix(col, lit * (0.42 + 0.20 * smoothstep(0.0, 0.55, net(o * 0.62 + 7.3)) + 0.10 * smoothstep(0.0, 0.5, net(o * 2.3 + 3.1))), n * 0.92); }',
         '  gl_FragColor = vec4(col, 1.0); }',
@@ -187,7 +201,7 @@
     S.mesh.geometry = near(cam.position.x, cam.position.z) ? fine : flat;
   }
   S.update = function (t, cam) {
-    if (!S.mesh) return; pick(cam); S.mat.uniforms.uTime.value = S.t = t; if (!RP._noDraw) wakes(); var st = S.step; S.mesh.position.set(Math.round(cam.position.x / st) * st, RP.City.SEA, Math.round(cam.position.z / st) * st);
+    if (!S.mesh) return; pick(cam); S.mat.uniforms.uTime.value = S.t = t; if (!RP._noDraw) wakes(); var st = S.step; S.mesh.position.set(Math.round(cam.position.x / st) * st + 0.4137, RP.City.SEA, Math.round(cam.position.z / st) * st + 0.3719);   // (off the round numbers: a row of corners exactly beside the eye, looking due north, was clipped wrong and lay over the street)
   };
   RP.sys.add('water', { order: 12, load: mask, init: S.build, clear: S.calm, frame: function () { S.update(RP.G.time + (RP.G.running ? 0 : performance.now() / 1000 % 3600), R.camera); } });
 })();

@@ -41,3 +41,14 @@ The ground heights come from the U.S. Geological Survey in one picture (keep it 
     [[150,-2235,262,-2105],[200,-2050,345,-1965],[22,-2325,90,-2272],[255,-2400,345,-2280],[355,-1385,402,-1330],[92,-1614,134,-1570],[240,-1455,322,-1370],[495,-1600,530,-1562],[205,-1196,316,-1143],[416,-1776,432,-1758],[470,-2455,494,-2432],[416,-2348,432,-2332],[-160,-2160,-130,-2130]]
 
 Run it again when a building or a rock is added there. `js/city/parks/hills.js` reads the file and lifts the floor, the lawn, the trees and the undergrowth.
+
+## Highways that run through a park
+
+OpenStreetMap's outline of a park beside a highway often reaches across it. After `bake.py`, or after lanes moved in `assets/city/roads.json`, with the parks concerned:
+
+```
+node tools/parks/roadbeds.js /tmp/roads.json ungarden east0 corlears vietnam eastway0 hud14
+python3 tools/parks/offroad.py /tmp/roads.json
+```
+
+The first lists the asphalt and lanes in those parks, the second takes ground, trees and benches off them. It can run twice. Raise VERSION in `js/city/parks.js` afterwards.

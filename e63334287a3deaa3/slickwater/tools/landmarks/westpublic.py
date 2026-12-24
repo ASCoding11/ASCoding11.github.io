@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hell's Kitchen's churches, schools, firehouses, stages and clubs, 34th to 59th Street west of Eighth Avenue -> js/city/landmarks/midwest-public.js, drawn by midwest11.js.
 Which: the City's tax lots of class I J M N P W Y that nobody has made yet (cuts.json from tests/cuts.js); what kind of front each gets stands in KIND (else by its class). Outlines and
-heights: our tiles; wall: the material measured in the aerial photos.   python3 -B westpublic.py <folder with pluto.json> <cuts.json, taken without midwest-public>"""
+heights: our tiles; wall: the material measured in the aerial photos.   python3 -B westpublic.py <folder with pluto.json> <cuts.json, taken without midwest-public> <top.npy>"""
 import json, os, re, sys, collections, numpy as np, shapely.geometry as sg
 here = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [here, os.path.join(here, '..', 'city')]; from common import wll; import plans, tile
 from shapely import STRtree
@@ -37,6 +37,28 @@ for x in sorted((x for x in json.load(open(os.path.join(sys.argv[1], 'pluto.json
     seen.add(tuple(c)); t = int(bi[0][1]) - 8; m = MAT[t] if 0 <= t < len(MAT) else MAT[7]; k = KIND.get(a, ({'I': 'c', 'J': 'o' if cl == 'J6' else 't', 'M': 'g' if len(out) % 3 else 'r', 'N': 'c', 'P': 'c', 'W': 's', 'Y': 'f'}[cl[0]], ''))
     if a not in KIND and cl in ('M3', 'M9', 'M4', 'W4', 'W6', 'W9'): k = ('c', '')
     S.sort(key=lambda s: -s[4] * (3 if abs(s[0] - s[2]) > abs(s[1] - s[3]) else 1)); out.append([a, round(float(c[0]), 1), round(float(c[1]), 1), k[0], k[1], int(x.get('yearbuilt') or 0), m[0].split(':')[0], (re.search('brick|stone|stucco', m[0].split(': ')[1]) or ['stone'])[0], m[1], T, S])
+# How high things really are (a third argument: top.npy of tools/photos/compare.py, the laser scan of 2017): a church's eaves, ridge and tower, and any step whose roof lies clearly elsewhere
+if len(sys.argv) > 3:
+    import shapely; from shapely.ops import unary_union
+    TOP = np.load(sys.argv[3], mmap_mode='r')
+    def vals(p):
+        p = p.buffer(-.7)
+        if p.is_empty or p.area < 4: return np.array([])
+        x0, z0, x1, z1 = p.bounds; X, Z = np.meshgrid(np.arange(np.floor(x0 * 2) / 2 + .25, x1, .5), np.arange(np.floor(z0 * 2) / 2 + .25, z1, .5)); m = shapely.contains_xy(p, X, Z); v = TOP[((Z[m] + 1300) * 2).astype(int), ((X[m] + 1500) * 2).astype(int)]; return v[v > -32000] / 50.
+    for o in out:
+        P = [sg.Polygon(np.array(q).reshape(-1, 2)).buffer(0) for _, _, q in o[9]]; most = max(q[1] for q in o[9])
+        if o[5] >= 2014: continue
+        if o[3] in 'g2 r':
+            v = vals(P[0]); e, r, h = np.percentile(v, [15, 88, 98.5]); h = min(h, most * 1.25); o.append([round(float(e), 1), round(float(min(max(r, e + 1.5), h)), 1), round(float(max(h, most if o[10][0][4] > 14 else 0)), 1)]); continue
+        was = [list(q[:2]) for q in o[9]]
+        for i, q in enumerate(o[9]):
+            on = [P[j] for j, u in enumerate(was) if u[0] >= was[i][1] - .01]; v = vals(P[i].difference(unary_union(on)) if on else P[i])
+            if len(v) < 100: continue
+            a, b, c = np.percentile(v, [15, 50, 85])
+            if c - a < 4 and 1.2 < abs(b - was[i][1]) < 8 and b > was[i][0] + 2:
+                q[1] = round(float(b), 1); print('step', o[0], was[i][1], '->', q[1])
+                for j, u in enumerate(o[9]):
+                    if abs(was[j][0] - was[i][1]) < .01 and P[j].intersection(P[i]).area > 1: u[0] = q[1]; u[1] = max(u[1], u[0] + 1)
 open(os.path.join(LM, 'midwest-public.js'), 'w').write("/* Made by tools/landmarks/westpublic.py from the City's 3D model and tax lots and the aerial photos. Don't edit. */\n(function () {\n  'use strict';\n  // [address, x, z, kind, name, year, wall, its scan, its colour, [[from, to, outline] ...], street sides, the main one first [[left x, z, right x, z, length] ...]]\n  RP.Villages.WPUBLIC = [\n" + ',\n'.join('    ' + json.dumps(o, separators=(',', ':')) for o in out) + "\n  ];\n})();\n")
 print(len(out), collections.Counter(o[3] for o in out))
 for o in out: print(o[0], o[3], o[4], o[5], o[6], 'h', max(t[1] for t in o[9]), 'front', o[10][0][4], len(o[10]))

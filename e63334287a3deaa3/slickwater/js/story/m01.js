@@ -4,6 +4,7 @@
   var K = RP.Story, T = RP.Talk, DUST = '#77756f', GREEN = '#1f3d2e';
   var CAR = { x: 2693.7, z: 4605.7, yaw: -2.509 }, GATE = { x: 2664.2, z: 4565.4, yaw: -2.509, r: 8 }, PETE = { x: 2688.5, z: 4604, yaw: 1.23 }, WASH = 'carWash';
   function lady(mm) { var v = K.car(mm, 'duchess', 'duchess', CAR, mm.washed ? GREEN : DUST); v.tough = 0.9; return v; }   // (the first drive of the game: nobody should lose it to a taxi)
+  function bare(on) { var b = typeof document !== 'undefined' && document.body; if (b && b.classList) b.classList.toggle('shot', on); }   // (black, and two voices: no map or speedometer over it)
   function wreck(mm) { var d = mm.cars.duchess; return d && d.dead ? "You wrecked your father's hearse" : mm.left > 40 ? 'You left the Duchess behind' : null; }
   // away from her for long: she's not a bicycle
   function mind(mm, dt) { var d = mm.cars.duchess; if (!d || K.in(d) || K.off(d) < 45) { mm.left = 0; return; } mm.left = (mm.left || 0) + dt; if (mm.left > 6) K.bark('away'); }
@@ -39,9 +40,10 @@
     (pop ? POP : SONG).forEach(function (n) { var t = t0 + n[1] * 0.145; [1, 2.76].forEach(function (m, k) { var o = c.createOscillator(), g = c.createGain(); o.type = k ? 'sine' : 'triangle'; o.frequency.value = 784 * Math.pow(2, n[0] / 12) * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(k ? 0.05 : 0.2, t + 0.006); g.gain.exponentialRampToValueAtTime(0.001, t + (k ? 0.25 : 0.9)); o.connect(g); g.connect(out); o.start(t); o.stop(t + 1); }); });
   }
 
+  var GUESTS = ['nym13', 'nyf12', 'nym24', 'nyf05', 'nym16', 'nyf10'];   // (fetched on the way there: the opening shouldn't wait for them)
   function leg(o) {
     return { id: o.id, sights: o.sights, text: o.text, sub: o.sub, at: function () { return K.at(o.at); }, checkpoint: true,
-      enter: function (mm) { if (mm.retry) mm.washed = true; back(mm, o.from); mm.chat = mm.t + 3; mm.still = 0; hoots = 0; K.patrol(false); if (mm.retry) o.line.forEach(function (id) { join(mm, id); }); },     // (they have lost her: from here on it's a drive with your father's list, and a dent in a taxi doesn't end it)
+      enter: function (mm) { if (RP.Chars && RP.Chars.need) RP.Chars.need.apply(RP.Chars, GUESTS).catch(function () {}); if (mm.retry) mm.washed = true; back(mm, o.from); mm.chat = mm.t + 3; mm.still = 0; hoots = 0; K.patrol(false); if (mm.retry) o.line.forEach(function (id) { join(mm, id); }); },     // (they have lost her: from here on it's a drive with your father's list, and a dent in a taxi doesn't end it)
       check: function (mm, dt) { mind(mm, dt); along(mm, dt); if (K.in(mm.cars.duchess) && K.heat() === 0 && mm.t > mm.chat) o.talk(mm, dt); return o.done ? o.done(mm, dt) : K.in(mm.cars.duchess) && K.near(o.at, 24); }, fail: wreck };
   }
   // after so many quiet seconds somebody else turns up behind you, and it's talked about
@@ -55,26 +57,32 @@
     if (RP.Parked && RP.Parked.clearAt) { RP.Parked.clearAt(g.x, g.z, 9); for (i = 1; i < 5; i++) { var q = at(-i * 8, 0); RP.Parked.clearAt(q.x, q.z, 7); } }
     ['cab', 'ice', 'fish'].forEach(function (id, n) { join(mm, id); var v = mm.cars[id], w; if (!v || v.dead) return; w = at(-9 - n * 8.5, 0); w.yaw = g.yaw; v.waits = 0; K.put(v, w); K.halt(v); K.unmark(mm, id); });
     K.put(d, g); K.halt(d); K.person(mm, 'mara', at(5.4, 2.7)); K.person(mm, 'nell', at(6.6, 3.7)); K.person(mm, 'odell', at(6.9, 2.2));
-    for (i = 0; i < 8; i++) K.person(mm, 'mourner' + i, at(8.6 + (i >> 2) * 1.4 + (i % 3) * 0.3, 2 + (i % 4) * 0.8), 'guest');
+    for (i = 0; i < 8; i++) K.person(mm, 'mourner' + i, at(8.6 + (i >> 2) * 1.4 + (i % 3) * 0.3, 2 + (i % 4) * 0.8), GUESTS[i] || 'guest');
     var me = at(3, 2.6); me.yaw = g.yaw; K.be('jonah', me);
     if (typeof THREE !== 'undefined' && THREE.CylinderGeometry && RP.R && RP.R.scene) { var t = mm.tin = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.17, 20), new THREE.MeshStandardMaterial({ color: '#9c2f25', roughness: 0.45, metalness: 0.5 })); t.castShadow = true; RP.R.scene.add(t); }
     var her = function () { return at(5.4, 2.7, 1.28); }, wide = function () { K.shot(at(-1.4, 2.1, 1.95), at(5.2, 2.6, 1.15), 42, 0.12); }, close = function () { K.shot(at(2.3, 3.35, 1.62), her, 37, 0.05); }, row = function () { K.shot(at(7.2, 0.4, 1.75), at(-8, 0.6, 1.0), 44, 0.1); };
     wide(); K.say(mm, 'arrive', { do: { mara: close, honk: function () { row(); honk(mm); }, her: close, tin: function () { if (mm.tin) mm.tin.visible = false; wide(); }, pop: function () { row(); if (mm.cars.ice) tune(mm.cars.ice.pos, true); }, odell: function () { K.shot(at(5, 1.5, 1.6), at(6.9, 2.2, 1.5), 30, 0.04); } }, then: function () { K.shot(null); K.lock(false); mm.over = true; } });
   }
+  // afterwards they don't vanish: the Duchess and the procession stay at the curb, hers to take and theirs for as long as you're about, and the guests stand and talk till you have gone
+  function linger(mm) {
+    ['duchess', 'cab', 'ice', 'fish'].forEach(function (id) { var v = mm.cars[id]; if (!v || v.dead) return; delete mm.cars[id]; if (id === 'duchess') K.paint(v, GREEN); K.halt(v); v.ctl = { throttle: 0, brake: 1, steer: 0 }; v.mission = null; v.keep = v.waits = false; v.left = true; });
+    var men = {}, k, spot = K.curb('garage'); for (k in mm.men) if (/^mourner/.test(k)) { men[k] = mm.men[k]; delete mm.men[k]; }
+    RP.after(4, function look() { var p = RP.G.player; if (p && Math.hypot(p.pos.x - spot.x, p.pos.z - spot.z) < 70 && !K.now) return RP.after(4, look); for (var i in men) K.gone({ men: men }, i); });
+  }
   // Pete has to go: somebody has stolen a car
   function bye(mm) { var v = mm.cars.pete; if (!v || mm.bye) return; mm.bye = true; if (!v.dead) { K.once(mm, 'bye'); K.drive(mm, v, { to: 'pier36', speed: 13, wild: 0.2 }); } }
 
   K.mission({
-    id: 'borrowed-time', num: 1, title: 'Borrowed Time', kind: 'story', who: 'jonah', giver: 'odell', at: 'pier36', needs: [], pay: 400,
-    people: ['nell', 'nym22', 'odell'],
+    id: 'borrowed-time', num: 1, title: 'Borrowed Time', kind: 'story', who: 'jonah', giver: 'odell', at: 'pier36', needs: [], pay: 400, reward: function () { return T.flag('blamed') ? 300 : 400; },
+    people: ['nell', 'nym22', 'odell'], later: GUESTS,
     blurb: "It is Walter's funeral, and he wanted one last ride in his own car. His car is in the tow pound.",
-    clear: function (mm) { if (mm.tin) { RP.R.scene.remove(mm.tin); mm.tin = null; } },
+    clear: function (mm) { bare(false); if (mm.over) linger(mm); if (mm.tin) { RP.R.scene.remove(mm.tin); mm.tin = null; } },
     setup: function (mm) { mm.dirt = 0; mm.touched = false; lady(mm); K.person(mm, 'pete', PETE, 'guard', { calm: false }); },
     steps: [
       { id: 'out', text: 'Get the Duchess out of the pound', sub: { keys: 'Go! The gate is closing: go through it, or through the fence.', pad: 'Right trigger to go. The gate is closing: go through it, or through the fence.', touch: 'Hold Go. The gate is closing: go through it, or through the fence.' }, at: GATE,
         enter: function (mm) {
-          K.sit(lady(mm)); K.lock(true); mm.free = false; var go = function () { if (mm.free) return; mm.free = true; mm.t0 = mm.t; K.lock(false); K.bark('gate'); }; mm.go = go;
-          K.say(mm, 'open', { do: { go: go, show: function () { mm.shown = true; RP.emit('scene', 'show'); }, catch: function () { RP.emit('scene', 'engine'); } }, then: go });
+          K.sit(lady(mm)); K.lock(true); mm.free = false; var go = function () { if (mm.free) return; mm.free = true; mm.t0 = mm.t; bare(false); K.lock(false); K.bark('gate'); }; mm.go = go; bare(true);
+          K.say(mm, 'open', { do: { go: go, show: function () { mm.shown = true; bare(false); RP.emit('scene', 'show'); }, catch: function () { RP.emit('scene', 'engine'); } }, then: go });
         },
         check: function (mm) { if (!mm.free && mm.shown && RP.In && RP.In.move && RP.In.move.y > 0.5) { T.hush(); mm.go(); } return mm.free && (K.to(CAR) > 60 || K.near(GATE, 8)); } },
 
@@ -89,12 +97,17 @@
 
       { id: 'patrol', text: 'Get away from City Patrol', sub: 'They are looking for a gray coupe. Get out of sight, or wash her on Allen Street.', at: null, checkpoint: true,
         enter: function (mm) {
-          back(mm, GATE); mm.washing = false; mm.hint = mm.t + 40; K.wanted({ level: 1, easy: true, car: { kind: 'coupe', color: DUST } }); K.say(mm, 'patrol'); K.mark(mm, 'wash', WASH, 'Car wash', 'wash');
+          back(mm, GATE); mm.washing = false; mm.hint = mm.t + 40; var to = T.flag('named') ? RP.PLACES.tompkins : T.flag('blamed') ? K.curb('garage') : {};   // (where Pete sent them)
+          mm.tells = to.x == null ? 25 : 0; mm.tellT = 5; K.wanted({ level: 1, easy: true, x: to.x, z: to.z, wait: to.x == null ? 0 : 20, car: { kind: 'coupe', color: DUST } }); K.say(mm, 'patrol'); K.mark(mm, 'wash', WASH, 'Car wash', 'wash');
         },
         check: function (mm, dt) {
           mind(mm, dt); var d = mm.cars.duchess; if (K.seen()) { mm.touched = true; K.bark('seen'); } if (mm.t > mm.hint) { mm.hint = mm.t + 35; K.bark('nag'); }
           if (!mm.washed && !mm.washing && K.in(d) && K.near(WASH, 7) && K.speed() < 5) {
             mm.washing = true; K.lock(true); K.say(mm, 'wash', { do: { wash: function () { mm.washed = true; K.paint(d, GREEN); K.forget('car'); RP.emit('scene', 'wash'); } }, then: function () { mm.washing = false; K.lock(false); } });
+          }
+          // nobody gave him a name, so he makes himself useful: he reads out where you are
+          if (mm.tells > 0 && !mm.washing && !mm.washed && K.heat() > 0) {
+            mm.tells -= dt; var P = RP.Police, h = RP.G.player.pos; if (P && P.where) { P.hid = 0; if ((mm.tellT -= dt) <= 0) { mm.tellT = 5; P.where.x = h.x; P.where.z = h.z; P.where.t = RP.G.time; } } K.bark('tells');
           }
           if (mm.washing || K.heat() > 0) return false; K.unmark(mm, 'wash'); if (!mm.washed) K.say(mm, 'lost'); return true;
         }, fail: wreck },
@@ -118,7 +131,7 @@
         done: function (mm) { if (!K.near(K.curb('garage'), 11)) return false; if (K.heat() > 0) { K.bark('heat'); return false; } return K.in(mm.cars.duchess) && K.speed() < 3; } }),
 
       { id: 'arrive', text: '', checkpoint: true,
-        enter: function (mm) { if (mm.retry) mm.washed = true; back(mm, 'garage'); mm.hp = mm.cars.duchess.hp; if (mm.hp < 75) T.set('dented'); mm.tuneT = 1e9; K.lock(true); T.hush(); K.fade(function () { if (K.now === mm) stage(mm); }); },
+        enter: function (mm) { if (mm.retry) mm.washed = true; back(mm, 'garage'); mm.hp = mm.cars.duchess.hp; if (mm.hp < 75) T.set('dented'); T.set('dusty', !mm.washed); mm.tuneT = 1e9; K.lock(true); T.hush(); K.fade(function () { if (K.now === mm) stage(mm); }); },
         check: function (mm, dt) {
           var t = mm.tin, b = mm.men.mara && mm.men.mara.actor && mm.men.mara.actor.bones; if (t && b && b.hand_r) { b.hand_r.getWorldPosition(t.position); t.position.y -= 0.12; }
           return mm.over; } }

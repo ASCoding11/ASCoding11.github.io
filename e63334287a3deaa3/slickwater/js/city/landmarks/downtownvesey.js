@@ -3,28 +3,34 @@
  *   90 Church Street (1935), the post office: a block of 41 m, windows in pairs every 8.99 m, four storeys of 6.1 m over a nearly blank ground floor, a frieze of round
  *   medallions between small windows; over it two towers of 77 m where every other pair of windows runs up in one dark strip.
  *   The lot where the second tower is still to come: a painted wall 3.5 m high along the west, one tall painted box at the corner, ducts and dark boxes behind, a small plaza with
- *   blue parasols and painted tubs before it. All paintings are our own (V.mural: downtownplaces.js). What the photo doesn't show (the sides on Church and Barclay Street) follows the south side.
+ *   blue parasols and painted tubs before it. All paintings are our own (V.mural: downtownplaces.js). Church Street after a second photo of the same day, from the corner of Barclay Street; the west side is a guess.
  */
 (function () {
   'use strict';
   var L = RP.Landmarks, V = RP.Villages, S = L.style, D = L.D, PI = Math.PI, PU = { plain: true, under: true };
   S('c9P', { kind: 0, tex: 'stone', wall: '#a39c91', jw: 1.5, jh: 0.76, rough: 0.85 }); S('c9R', { kind: 0, tex: 'stucco', wall: '#82796b', jw: 0, jh: 0 }); S('c9I', { kind: 0, tex: 'stucco', wall: '#8d958f', jw: 0, jh: 0 });
   S('c9W', { kind: 1, tex: 'stone', wall: '#a39c91', bay: 3.5, fh: 6.1, w: 1.85, h: 2.9, sill: 1.6, n: 1, dep: 0.45, px: 2, py: 2, mu: '#5d645f', fr: 0.07, bl: 0.35, e: 0, jw: 1.5, jh: 0.76, rough: 0.85 });
-  S('c9L', { fh: 9.05, w: 2.1, h: 3.1, sill: 4.1 }, 'c9W'); S('c9F', { bay: 3, fh: 7.85, w: 1.1, h: 2.2, sill: 1.35 }, 'c9W'); S('c9D', { fh: 9.05, w: 2.6, h: 7.6, sill: 0.1, py: 4, mu: '#4b4437', bl: 0, lit: 2 }, 'c9W');
+  S('c9L', { fh: 9.05, w: 2.1, h: 3.1, sill: 4.1 }, 'c9W'); S('c9F', { bay: 3, fh: 7.85, w: 1.1, h: 2.2, sill: 1.35 }, 'c9W'); S('c9X', { bay: 2.8, w: 2.45, px: 4 }, 'c9W'); S('c9K', { kind: 0, tex: 'stucco', wall: '#3a3732', rough: 0.6, jw: 0, jh: 0 });
   S('c9S', { bay: 3.6, fh: 3.94, w: 1.45, h: 2, sill: 0.95 }, 'c9W'); S('c9V', { bay: 2.55, fh: 3.94, w: 1.35, h: 2, sill: 0.95, span: 1, sp: '#5b5a54', dep: 0.35 }, 'c9W');
   var B = 41.3, T = 77;
   function wall(k, x0, x1, y0, y1, s, o) { if (x1 - x0 > 0.05) k.wall(x1, 0, x0, 0, y0, y1, s, Object.assign({ t: 0.6 }, o)); }
   function each(P, fn) { P = L.wound(P); for (var i = 0, n = P.length; i < n; i += 2) { var j = (i + 2) % n; fn([P[j], P[j + 1]], [P[i], P[i + 1]], Math.hypot(P[j] - P[i], P[j + 1] - P[i + 1])); } }
   function pairs(l) { var n = Math.max(1, Math.round((l - 24) / 8.99) + 1), m = (l - (n - 1) * 8.99) / 2, r = []; while (n--) r.push(m + n * 8.99); return r.reverse(); }
+  function onChurch(a, b) { return Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]) && a[0] > D.church90.c[0]; }
+  // a stone eagle at the corner of the base: our own, plain and square, half of it on each street
+  function eagle(k, x) { k.box(x, -0.7, 1.7, 1.7, 36.4, 42.2, 'c9P', { plain: true }); k.box(x, -0.55, 1.1, 1.5, 42.2, 43.5, 'c9P', { plain: true }); var q = x < 2 ? 1 : -1; [[4.4, 38.2, 39.5, 0.34], [3.6, 39.5, 40.7, 0.42], [2.7, 40.7, 41.8, 0.5], [1.8, 41.8, 42.8, 0.58]].forEach(function (f) { k.box(x + q * (0.6 + f[0] / 2), f[3] / 2 - 0.2, f[0], f[3] + 0.4, f[1], f[2], 'c9P', { plain: true }); }); }
   L.town('church90', { local: true, near: 190, high: 90, shell: function (k) {
     var d = D.church90.l, P = d[0][2], U = d[1][2]; k.hull(P, 0, B); k.flood = ['#ffe9c8', 0.35, 0.25, 0, 40];
     each(P, function (a, b, l) {
-      V.front(k, a, b); var C = pairs(l), x = 0, church = Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]) && a[0] > D.church90.c[0];
-      [[C[0] - 7.3, 1, 3.5]].concat(C.map(function (c) { return [c, 2, 7]; }), [[C[C.length - 1] + 7.3, 1, 3.5]]).forEach(function (q) {
-        var x0 = q[0] - q[2] / 2, x1 = q[0] + q[2] / 2; wall(k, x, x0, 0, 33.45, 'c9P'); wall(k, x0, x1, 0, 9.05, q[1] === 2 ? church ? 'c9D' : 'c9L' : 'c9P', { n: q[1], fl: 1 }); wall(k, x0, x1, 9.05, 33.45, 'c9W', { n: q[1], fl: 4 }); x = x1;
+      V.front(k, a, b); var ch = onChurch(a, b), g = ch ? 6.1 : 8.99, C = ch ? [-3, -2, -1, 0, 1, 2, 3].map(function (q) { return l / 2 + q * g; }) : pairs(l), x = 0, n = ch ? 1 : 2, W = ch ? 2.8 : 7, z = C[C.length - 1], e = ch ? 5.2 : C[0] - 7.3;
+      [[e, 1, 3.5]].concat(C.map(function (c) { return [c, n, W]; }), [[l - e, 1, 3.5]]).forEach(function (q, i) {
+        var x0 = q[0] - q[2] / 2, x1 = q[0] + q[2] / 2, end = i === 0 || i > C.length; wall(k, x, x0, 0, 33.45, 'c9P'); wall(k, x0, x1, 0, 9.05, end || ch ? 'c9P' : 'c9L', { n: q[1], fl: 1 }); wall(k, x0, x1, 9.05, 33.45, ch && !end ? 'c9X' : 'c9W', { n: q[1], fl: 4 }); x = x1;
       }); wall(k, x, l, 0, 33.45, 'c9P');
-      wall(k, 0, C[0] - 4.5, 33.45, B, 'c9P'); wall(k, C[0] - 4.5, C[C.length - 1] + 4.5, 33.45, B, 'c9F', { n: C.length * 3, fl: 1 }); wall(k, C[C.length - 1] + 4.5, l, 33.45, B, 'c9P');
-      C.slice(1).forEach(function (c, i) { var m = (c + C[i]) / 2; V.slab(k, m - 0.8, m + 0.8, 10.2, 32.6, 0.28, 'c9P'); });
+      wall(k, 0, C[0] - g / 2, 33.45, B, 'c9P'); wall(k, C[0] - g / 2, z + g / 2, 33.45, B, 'c9F', { n: C.length * (ch ? 2 : 3), fl: 1 }); wall(k, z + g / 2, l, 33.45, B, 'c9P');
+      // the piers stand out between the windows, each with a flat capital (an open street photo of the corner of Barclay Street, 2025)
+      C.slice(1).forEach(function (c, i) { var m = (c + C[i]) / 2, h = 1.55, d = ch ? 0.6 : 0.4; V.slab(k, m - h, m + h, 10.2, 31.4, d, 'c9P'); V.slab(k, m - h - 0.12, m + h + 0.12, 31.4, 32.9, d + 0.12, 'c9P'); });
+      if (ch) [C[1], C[5]].forEach(function (c) { k.quad([c - 2.3, 0.1, 0.05], [c + 2.3, 0.1, 0.05], [c + 2.3, 5, 0.05], [c - 2.3, 5, 0.05], 'c9K'); });
+      if (l > 50) eagle(k, 0.9); if (l > 50) eagle(k, l - 0.9);
     }); k.at();
     k.cornice(P, 9.7, [[0, 0], [0.22, 0.1], [0.22, 0.45], [0, 0.55]], 'c9P'); k.cornice(P, 33.4, [[0, 0], [0.45, 0.25], [0.5, 0.7], [0, 0.8]], 'c9P'); k.cornice(P, 38, [[0, 0], [0.3, 0.2], [0.3, 0.5], [0, 0.6]], 'c9P'); k.cap(P, B - 0.8, 'gravel'); k.parapet(P, B - 0.8, 0.9, 'c9P', 0.5); k.flood = null;
     each(U, function (a, b, l) {
@@ -35,10 +41,17 @@
     }); k.at(); k.cap(U, T - 0.9, 'gravel'); k.cornice(U, 74.4, [[0, 0], [0.18, 0.1], [0.18, 0.4], [0, 0.5]], 'c9P'); k.parapet(U, T - 0.9, 0.95, 'c9P', 0.45);
     d.slice(2).forEach(function (l) { if (l[1] < 84) return; k.prism(l[2], T - 1, l[1], 'c9P', { plain: true }); k.cap(l[2], l[1], 'gravel'); });
   }, detail: function (k) {
-    each(D.church90.l[0][2], function (a, b, l) { V.front(k, a, b); pairs(l).forEach(function (c) {
-      [-1.5, 1.5].forEach(function (u) { k.disc(c + u, 35.95, 0.05, 0.86, 'c9R', 12); k.disc(c + u, 35.95, 0.09, 0.66, 'c9P', 12); k.disc(c + u * 0.8, 39.6, 0.05, 0.55, 'c9R', 8); });
-      [-1.75, 1.75].forEach(function (u) { var y = 10.65, q; k.box(c + u, 0.12, 2, 0.12, y, y + 0.1, 'c9I', PU); k.box(c + u, 0.12, 2, 0.12, y + 0.95, y + 1.05, 'c9I', PU); [-0.95, 0, 0.95].forEach(function (x) { k.box(c + u + x, 0.12, 0.08, 0.1, y, y + 1, 'c9I', PU); }); for (q = -1; q < 2; q += 2) k.quad([c + u - 0.9, y + (q < 0 ? 0.92 : 0.08), 0.14], [c + u - 0.9, y + (q < 0 ? 0.84 : 0), 0.14], [c + u + 0.9, y + (q < 0 ? 0.08 : 0.92), 0.14], [c + u + 0.9, y + (q < 0 ? 0.16 : 1), 0.14], 'c9I'); });
-    }); }); k.at();
+    each(D.church90.l[0][2], function (a, b, l) { V.front(k, a, b); var ch = onChurch(a, b), C = ch ? [-3, -2, -1, 0, 1, 2, 3].map(function (q) { return l / 2 + q * 6.1; }) : pairs(l), g = ch ? 3.05 : 4.5, T = C.map(function (c) { return c - g; }).concat([C[C.length - 1] + g]);
+      if (l < 50) return;
+      T.forEach(function (x) { [-0.52, 0, 0.52].forEach(function (u) { k.box(x + u, 0.04, 0.26, 0.1, 34.4, 37.4, 'c9R', PU); }); });   // three flutes between the bays of the frieze
+      C.forEach(function (c) {
+        (ch ? [0] : [-1.5, 1.5]).forEach(function (u) { var R = ch ? 1.15 : 0.92; k.disc(c + u, 35.95, 0.05, R, 'c9R', 14); k.disc(c + u, 35.95, 0.1, R * 0.8, 'c9P', 14); k.disc(c + u * 0.8, 39.6, 0.05, 0.55, 'c9R', 8); });
+        (ch ? [0] : [-1.75, 1.75]).forEach(function (u) { var y = 10.65, q, w = ch ? 2.6 : 2; k.box(c + u, 0.12, w, 0.12, y, y + 0.1, 'c9I', PU); k.box(c + u, 0.12, w, 0.12, y + 0.95, y + 1.05, 'c9I', PU); [-0.47, 0, 0.47].forEach(function (x) { k.box(c + u + x * w, 0.12, 0.08, 0.1, y, y + 1, 'c9I', PU); }); for (q = -1; q < 2; q += 2) k.quad([c + u - w * 0.45, y + (q < 0 ? 0.92 : 0.08), 0.14], [c + u - w * 0.45, y + (q < 0 ? 0.84 : 0), 0.14], [c + u + w * 0.45, y + (q < 0 ? 0.08 : 0.92), 0.14], [c + u + w * 0.45, y + (q < 0 ? 0.16 : 1), 0.14], 'c9I'); });
+      });
+      if (!ch) return; k.letters('FEDERAL OFFICE BUILDING', l / 2, 7.1, 0.05, 1.05, 'c9R'); k.letters('POST OFFICE', C[1] + 5.4, 3.2, 0.05, 0.42, 'c9R');
+      [5.2, l - 5.2].forEach(function (x) { k.disc(x, 6.6, 0.06, 1.5, 'c9R', 20); k.disc(x, 6.6, 0.1, 1.32, 'c9P', 20); k.poly([[x - 0.8, 6.1, 0.14], [x, 5.6, 0.14], [x + 0.8, 6.1, 0.14], [x + 0.8, 7.3, 0.14], [x, 7, 0.14], [x - 0.8, 7.3, 0.14]], 'c9R', { n: [0, 0, 1] }); });   // round seals: ours show a shield
+      [C[1], C[5]].forEach(function (c) { k.box(c, 0.2, 5, 0.4, 5, 5.35, 'c9P', PU); [-1.8, -0.9, 0, 0.9, 1.8].forEach(function (u) { k.box(c + u, 0.12, 0.16, 0.14, 0.1, 5, 'c9I', { plain: true }); }); k.box(c, 0.12, 4.6, 0.14, 2.6, 2.8, 'c9I', PU); });
+    }); k.at();
   } });
 
   // ------------------------------------------------------------------ the lot of the tower to come

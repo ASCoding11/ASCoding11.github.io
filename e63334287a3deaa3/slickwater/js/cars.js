@@ -30,7 +30,7 @@
   // how far each level of detail is used, in metres (0, 1, 2, 3)
   var REACH = C.REACH = { low: [3.2, 11, 30, 180], medium: [4.2, 17, 36, 300], high: [8, 36, 66, 420] };
   var FAR = C.FAR = { low: 48, medium: 65, high: 135 }, DOT = 130;   // from here to the end of level 3 a car is its shell: about a hundred triangles; from DOT on (twice as far on High) half of that
-  var N, O, G, S, car, tCar, tMat, GEO = {}, free = [], used = [], togo = 0;
+  var N, O, G, S, car, tCar, tMat, tCut, GEO = {}, free = [], used = [], togo = 0;
 
   // ------------------------------------------------------------------ files
   // Before the title only what fills the first street; the rest one after the other (RP.sys.later 'car:<kind>'), what is seen most first,
@@ -45,7 +45,7 @@
   C.stand = function (k) { if (GEO[k]) return k; var s = LIKE[k] == null ? (GEO.van ? 'van' : 'crossover') : LIKE[k]; return s && GEO[s] ? s : null; };
   C.load = function (all) {
     var v = 'v=' + (C.version || 2);
-    return fetch(DIR + 'fleet.json?' + v + '.3').then(function (r) { return r.json(); }).then(function (F) {
+    return fetch(DIR + 'fleet.json?' + v + '.4').then(function (r) { return r.json(); }).then(function (F) {
       C.kinds = F.kinds; C.mats = F.mats;
       function get(k) { return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) { F.kinds[k].raw = b; }); }
       return Promise.all(Object.keys(F.kinds).filter(function (k) {
@@ -195,13 +195,17 @@
   var HOLLOW = DENT.split('\n')[0] + '\nfloat hollow(vec3 p, int row, int n){ float h = 0.0; for (int i = 0; i < 8; i++) { if (i >= n) break; vec4 q = texelFetch(tCar, ivec2(4 + i, row), 0); float dirn = floor(q.w), dep = fract(q.w), r = 0.28 + dep * 1.5; vec3 e = p - q.xyz; if (dirn < 1.5) { e.x *= 0.62; e.z = max(0.0, abs(e.z) - 0.35) * 0.6; } else if (dirn < 3.5) { e.z *= 0.62; e.x = max(0.0, abs(e.x) - 0.25) * 0.8; } else e.y = max(0.0, abs(e.y) - 0.2) * 0.8; float k = clamp(1.0 - dot(e, e) / (r * r), 0.0, 1.0); k = k * k * (3.0 - 2.0 * k); h -= k * (dep * 1.15 + min(dep * 0.6, 0.12) * crumple(p, dirn)); } return h; }';
   // what came off in a crash (js/loose.js): 1 front bumper, 2 rear bumper, 4 bonnet. A car keeps its cuts in its last two dents' places. The body shows what was behind
   // them, sunk in and dark; the part itself is the same shape once more, only that part of it, and a third time mirrored, for its inside
-  var OFF = ['int offAt(vec3 p, vec4 a, vec4 b){ if (p.z > a.x && p.y < a.y) return 1; if (p.z < a.z && p.y < a.w) return 2; float x = abs(p.x) / max(b.z, 0.1); if (x < 1.0 && p.z > b.x && p.z < b.y - 0.13 * x * x * x && p.y > b.w) return 4; return 0; }'].join('\n');
+  // 8 the boot lid, 16 and 32 the front doors, left and right. Where each kind is cut is in tCut, a row a kind: bumpers, bonnet, lid, door (how far out its skin begins below and above the belt, seat, belt), the door's outline
+  var OFF = ['uniform highp sampler2D tCut;', 'vec4 cutAt(int kind, int i){ return texelFetch(tCut, ivec2(i, kind), 0); }',
+    'int offAt(vec3 p, int kind, int which){ vec4 a = cutAt(kind, 0), b = cutAt(kind, 1), c = cutAt(kind, 2); if ((which & 48) > 0) { vec4 d = cutAt(kind, 3); float x = abs(p.x); if (((p.x > 0.0 ? 16 : 32) & which) > 0 && d.x > 0.0 && x > mix(d.x, d.y, clamp((p.y - d.w) / 0.45, 0.0, 1.0))) { bool k = false; vec2 q = p.zy, m = cutAt(kind, 8).zw;',
+    '    for (int i = 0; i < 10; i++) { vec4 t = cutAt(kind, 4 + i / 2); vec2 n = (i & 1) == 0 ? t.xy : t.zw; if ((n.y > q.y) != (m.y > q.y) && q.x < (m.x - n.x) * (q.y - n.y) / (m.y - n.y) + n.x) k = !k; m = n; } if (k || x > c.w) return p.x > 0.0 ? 16 : 32; } }',
+    '  if (p.z > a.x && p.y < a.y) return 1; if (p.z < a.z && p.y < a.w) return 2; float x = abs(p.x) / max(b.z, 0.1); if (x < 1.0 && p.z > b.x && p.z < b.y - 0.13 * x * x * x && p.y > b.w) return 4; if (p.z < c.x && p.y > c.y && abs(p.x) < c.z) return 8; return 0; }'].join('\n');
   function vert(sh, clear) {
     sh.vertexShader = '#define FARG ' + C.mats.findIndex(function (m) { return m[0] === 'farglass'; }) + '\n' + HEAD + '\n' + GLOW + '\n' + DENT + '\n' + OFF + '\n' + sh.vertexShader
       .replace('#include <begin_vertex>', ['#include <begin_vertex>',
         '  int row = int(getIndirectIndex(gl_DrawID)), mi = int(aux.x + 0.5); ivec2 mr = ivec2(0, mi); vec4 m0 = texelFetch(tMat, mr, 0), m1 = texelFetch(tMat, mr + ivec2(1, 0), 0), c0 = carAt(row, 0), c3 = carAt(row, 3);',
-        '  vec3 lp = position * ' + SC.toFixed(6) + '; float dam = 0.0; int nd = int(c3.w + 0.5); if (nd > 0) { bool pl = m1.z > 12.5 && m1.z < 16.5; vec3 at = pl ? vec3(0.0, lp.yz) : lp; float mx = int(c3.z + 0.5) >> 14 == 1 ? -1.0 : 1.0; at.x *= mx; vec3 dd = dented(at, row, nd, dam) - at, dp = lp + vec3(dd.x * mx, dd.yz); if (pl) dp.z += sign(lp.z) * 0.035 * dam; transformed = dp / ' + SC.toFixed(6) + '; }',
-        '  int bits = int(c3.z + 0.5), off = bits >> 10; if (off > 0 && off < 8) { vec4 ca = carAt(row, 11), cb = carAt(row, 10); int w = offAt(lp, ca, cb); if ((w & off) > 0) { vec3 dq = w == 1 ? vec3(-0.05 * lp.x, 0.0, -0.10 * smoothstep(0.0, 0.25, lp.z - ca.x)) : w == 2 ? vec3(-0.05 * lp.x, 0.0, 0.10 * smoothstep(0.0, 0.25, ca.z - lp.z)) : vec3(0.0, -0.11, 0.0); transformed += dq / ' + SC.toFixed(6) + '; } }',
+        '  vec3 lp = position * ' + SC.toFixed(6) + '; float dam = 0.0; int nd = int(c3.w + 0.5); if (nd > 0) { bool pl = m1.z > 12.5 && m1.z < 16.5; vec3 at = pl ? vec3(0.0, lp.yz) : lp; float mx = int(c3.z + 0.5) >> 17 == 1 ? -1.0 : 1.0; at.x *= mx; vec3 dd = dented(at, row, nd, dam) - at, dp = lp + vec3(dd.x * mx, dd.yz); if (pl) dp.z += sign(lp.z) * 0.035 * dam; transformed = dp / ' + SC.toFixed(6) + '; }',
+        '  int bits = int(c3.z + 0.5), off = bits >> 10; if (off > 0 && off < 64) { int kd = int(carAt(row, 11).x + 0.5), w = offAt(lp, kd, off); if ((w & off) > 0) { vec4 ca = cutAt(kd, 0); vec3 dq = w > 8 ? vec3(0.0) : w == 8 ? vec3(0.0, lp.y > cutAt(kd, 2).y + 0.10 ? -0.24 * smoothstep(0.0, 0.12, cutAt(kd, 2).x - lp.z) : 0.0, 0.10) : w == 1 ? vec3(-0.05 * lp.x, 0.0, -0.10 * smoothstep(0.0, 0.25, lp.z - ca.x)) : w == 2 ? vec3(-0.05 * lp.x, 0.0, 0.10 * smoothstep(0.0, 0.25, ca.z - lp.z)) : vec3(0.0, -0.11, 0.0); transformed += dq / ' + SC.toFixed(6) + '; } }',
         '  int part = int(aux.w + 0.5); bool gone = part > 0 && ((int(c3.z + 0.5) >> part) & 1) == 1;',
         '  vCol = vec4(mi == 0 ? c0.rgb : m0.rgb, mi == 0 ? m1.z - 1.0 : m1.z); vON = normal; vSurf = vec4(m0.a, m1.x, m1.y, aux.y / 255.0); vPos = vec4(lp, aux.z / 255.0); vDent = vec2(dam, fract(c0.a)); vNum = floor(c0.a); vHit = ivec2(row, nd + off * 16);',
         '  bool burnt = ((bits >> 9) & 1) == 1; if (burnt) { vDent.y = -1.0; vSurf.yz = vec2(0.0); if (vCol.a > 12.5 && vCol.a < 15.5) { vCol.a = 0.0; vSurf.w = 1.0; } }',
@@ -217,6 +221,15 @@
     'float ch(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }',
     'float cn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(ch(i), ch(i + vec3(1,0,0)), f.x), mix(ch(i + vec3(0,1,0)), ch(i + vec3(1,1,0)), f.x), f.y), mix(mix(ch(i + vec3(0,0,1)), ch(i + vec3(1,0,1)), f.x), mix(ch(i + vec3(0,1,1)), ch(i + vec3(1,1,1)), f.x), f.y), f.z); }'
   ].join('\n');
+  // Through a doorway without its door: a cabin of boxes (floor, two seats, the bench behind, the tunnel, the dashboard), met by the line of sight. That line in the car's own metres comes
+  // from how the skin's place changes across the screen, in the car's metres and in the camera's
+  var WAY = ['void slab(vec3 o, vec3 id, vec3 c, vec3 h, vec3 col, inout float t, inout vec3 r, inout float l){ vec3 m = (c - o) * id, k = abs(id) * h, a = m - k, b = m + k; float n = max(a.x, max(a.y, a.z)), f = min(b.x, min(b.y, b.z)); if (n < f && n > 0.0 && n < t) { t = n; r = col; l = a.y > max(a.x, a.z) ? 1.0 : a.x > a.z ? 0.6 : 0.42; } }',
+    'vec3 doorway(vec3 p, vec3 e, vec3 c){ vec4 cd = cutAt(gKind, 3); vec3 ax = dFdx(p), ay = dFdy(p), bx = dFdx(e), by = dFdy(e), na = cross(ax, ay), nb = cross(bx, by); float la = length(na), lb = length(nb); if (la < 1e-9 || lb < 1e-9) return c; na /= la; nb /= lb;',
+    '  vec3 v = normalize(e); float g = dot(v, nb); vec3 q = v - nb * g; float xx = dot(bx, bx), yy = dot(by, by), xy = dot(bx, by), det = xx * yy - xy * xy, qx = dot(q, bx), qy = dot(q, by); vec3 d = normalize((ax * (qx * yy - qy * xy) + ay * (qy * xx - qx * xy)) / max(det, 1e-12) + na * g);',
+    '  float s = sign(p.x), be = cd.w, z = cd.z, t = 1e5, l = 1.0; vec3 id = 1.0 / (d + vec3(1e-5)), r = vec3(0.0), cloth = vec3(0.072, 0.071, 0.070), far = (vec3(-s * 0.72, d.y < 0.0 ? be - 0.71 : be + 0.4, d.z < 0.0 ? z - 1.05 : z + 1.25) - p) * id; if (d.x * s > 0.0) far.x = 1e5; t = min(far.x, min(far.y, far.z)); r = t == far.y ? vec3(0.060, 0.058, 0.055) : vec3(0.050); l = t == far.y ? 1.0 : 0.6;',
+    '  for (int i = 0; i < 2; i++) { float x = i == 0 ? s * 0.37 : -s * 0.37; slab(p, id, vec3(x, be - 0.50, z + 0.06), vec3(0.24, 0.10, 0.25), cloth, t, r, l); slab(p, id, vec3(x, be - 0.14, z - 0.25), vec3(0.23, 0.30, 0.075), cloth, t, r, l); }',
+    '  slab(p, id, vec3(0.0, be - 0.60, z + 0.1), vec3(0.09, 0.16, 1.1), vec3(0.070), t, r, l); slab(p, id, vec3(0.0, be - 0.16, z + 0.86), vec3(0.70, 0.17, 0.20), vec3(0.055, 0.057, 0.060), t, r, l); slab(p, id, vec3(0.0, be - 0.50, z - 0.85), vec3(0.66, 0.11, 0.24), cloth, t, r, l);',
+    '  vec3 h = p + d * t; float in0 = clamp((s * p.x - s * h.x) / 1.2, 0.0, 1.0); return r * (0.45 + 0.75 * l) * mix(1.0, 0.45, in0) * (0.85 + 0.3 * cn(h * 60.0)) * smoothstep(-0.02, 0.10, h.y - (be - 0.71) + (l > 0.9 ? 0.1 : 0.0)); }'].join('\n');
   // what the player's own car wears (C.dress, js/garage.js): paint that shifts, fades and glitters, and a livery laid on from the side and the
   // top in the car's own metres. One car at a time, by its row
   var OWN = { uOwn: { value: -1 }, tOwn: { value: null } }; ['A', 'B', 'C', 'D', 'K', 'F', 'S', 'U', 'L'].forEach(function (k) { OWN['uO' + k] = { value: new T.Vector4() }; });
@@ -243,8 +256,8 @@
   var BUMP = 'vec3 bumped(vec3 n, vec3 vp, float h){ vec3 sx = dFdx(vp), sy = dFdy(vp), r1 = cross(sy, n), r2 = cross(n, sx); float d = dot(sx, r1); vec3 g = sign(d) * (dFdx(h) * r1 + dFdy(h) * r2); return normalize(abs(d) * n - g); }';
   function frag(sh, clear) {
     var q = RP.R.qname, mirror = q !== 'low' && RP.CityLight.MIRROR;
-    sh.fragmentShader = FHEAD + '\n' + (clear ? '' : WEAR0 + '\nint gOff = 0;\n' + OFF + '\n') + HOLLOW + '\n' + BUMP + '\n' + sh.fragmentShader
-      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>' + (clear ? '' : '\n int nDent = vHit.y & 15; { int off = vHit.y >> 4; if (off > 0) { int w = offAt(vPos.xyz, texelFetch(tCar, ivec2(11, vHit.x), 0), texelFetch(tCar, ivec2(10, vHit.x), 0)); if (off > 7) { if ((off & 7) != w) discard; if (off > 15) gOff = 8; } else gOff = w & off; } }'))
+    sh.fragmentShader = FHEAD + '\n' + (clear ? '' : WEAR0 + '\nint gOff = 0, gKind = 0;\n') + OFF + '\n' + (clear ? '' : WAY + '\n') + HOLLOW + '\n' + BUMP + '\n' + sh.fragmentShader
+      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>' + (clear ? '\n { int off = vHit.y >> 4; if ((off & 48) > 0 && (offAt(vPos.xyz, int(texelFetch(tCar, ivec2(11, vHit.x), 0).x + 0.5), off) & off) > 8) discard; }' : '\n int nDent = vHit.y & 15; { int off = vHit.y >> 4; if (off > 0) { gKind = int(texelFetch(tCar, ivec2(11, vHit.x), 0).x + 0.5); int w = offAt(vPos.xyz, gKind, off & 63); if (off > 63) { if ((off & 63) != w) discard; if (off > 127) gOff = 64; } else { gOff = w & off; if (gOff > 8 && vPos.y > cutAt(gKind, 3).w - 0.02) discard; } } }'))
       .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + (mirror ? RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR : ''))
       .replace('#include <color_fragment>', clear ? '#include <color_fragment>\n diffuseColor.rgb = vCol.rgb;' : ['#include <color_fragment>',
         '  { float w = max(fwidth(vSurf.w), 1e-4), g = vSurf.w * 0.012; cGap = clamp((0.17 - vSurf.w) / w + 0.5, 0.0, 1.0) * min(1.0, 0.7 / w); float soft = 1.0 - smoothstep(0.1, 0.9, vSurf.w);',
@@ -253,8 +266,11 @@
         // burnt out: bare metal, rusting in patches, soot above the windows and the wheels
         '    if (burnt) { float a = cn(lp * 5.0) * 0.65 + cn(lp * 19.0) * 0.35, b = cn(lp * 41.0); cDirt = 1.0; diffuseColor.rgb = mix(vec3(0.022, 0.019, 0.017), mix(vec3(0.062, 0.036, 0.024), vec3(0.085, 0.078, 0.072), smoothstep(0.35, 0.8, cn(lp * 3.1 + 7.0))), smoothstep(0.30, 0.85, a + (lp.y - 0.9) * 0.22)) * (0.8 + 0.4 * b) * (1.0 - 0.85 * cGap); }',
         // behind a bumper: a steel beam, foam and dark plastic; under the bonnet: the lid of an engine, hoses, a battery; the inside of a part is bare plastic or primer
-        '    if (gOff > 0) { cDirt = 0.35; cGap = 0.0; float n = cn(lp * 9.0), m = cn(lp * 31.0); vec3 c = vec3(0.016, 0.017, 0.018) * (0.6 + 0.8 * m); if (gOff == 8) c = vec3(0.030, 0.031, 0.033) * (0.7 + 0.6 * m) * (0.75 + 0.25 * step(0.12, abs(fract(lp.x * 2.6) - 0.5))); else if (gOff < 3) { vec4 ca = texelFetch(tCar, ivec2(11, vHit.x), 0); float y0 = (gOff == 1 ? ca.y : ca.w) - 0.13, b = smoothstep(0.065, 0.055, abs(lp.y - y0)); c = mix(c, vec3(0.16, 0.165, 0.17) * (0.75 + 0.35 * m), b * step(abs(lp.x), 0.72)); }',
-        '      else { vec4 cb = texelFetch(tCar, ivec2(10, vHit.x), 0); vec2 q = vec2(lp.x / cb.z, (lp.z - cb.x) / (cb.y - cb.x)); float e = step(abs(q.x), 0.52) * step(abs(q.y - 0.50), 0.26), r = step(0.18, abs(fract(q.x * 5.0) - 0.5)); c *= 0.5 + n; c = mix(c, vec3(0.045, 0.047, 0.050) * (0.55 + 0.6 * r), e); c = mix(c, vec3(0.10, 0.012, 0.010), step(abs(q.x - 0.78), 0.05) * step(abs(q.y - 0.30), 0.05)); c = mix(c, vec3(0.022, 0.024, 0.03), step(abs(q.x - 0.74), 0.17) * step(abs(q.y - 0.58), 0.13)); c = mix(c, vec3(0.14), step(abs(q.y - 0.93), 0.035) * step(abs(q.x), 0.9)); }',
+        '    if (gOff > 0) { cDirt = 0.35; cGap = 0.0; float n = cn(lp * 9.0), m = cn(lp * 31.0); vec3 c = vec3(0.016, 0.017, 0.018) * (0.6 + 0.8 * m); if (gOff == 64) c = vec3(0.030, 0.031, 0.033) * (0.7 + 0.6 * m) * (0.75 + 0.25 * step(0.12, abs(fract(lp.x * 2.6) - 0.5))); else if (gOff < 3) { vec4 ca = cutAt(gKind, 0); float y0 = (gOff == 1 ? ca.y : ca.w) - 0.13, b = smoothstep(0.065, 0.055, abs(lp.y - y0)); c = mix(c, vec3(0.16, 0.165, 0.17) * (0.75 + 0.35 * m), b * step(abs(lp.x), 0.72)); }',
+        // the open boot: carpet, a bag and the lip; a doorway: `doorway` looks into the cabin
+        '      else if (gOff == 8) { vec4 cc = cutAt(gKind, 2); c = vec3(0.020, 0.020, 0.021) * (0.55 + 0.7 * m); vec2 q = vec2(lp.x / cc.z, cc.x - lp.z); c = mix(c, vec3(0.055, 0.040, 0.026) * (0.7 + 0.5 * n), step(abs(q.x - 0.35), 0.28) * step(abs(q.y - 0.35), 0.17)); c = mix(c, vec3(0.05), step(0.93, abs(q.x))); }',
+        '      else if (gOff > 8) c = doorway(lp, -vViewPosition, c);',
+        '      else { vec4 cb = cutAt(gKind, 1); vec2 q = vec2(lp.x / cb.z, (lp.z - cb.x) / (cb.y - cb.x)); float e = step(abs(q.x), 0.52) * step(abs(q.y - 0.50), 0.26), r = step(0.18, abs(fract(q.x * 5.0) - 0.5)); c *= 0.5 + n; c = mix(c, vec3(0.045, 0.047, 0.050) * (0.55 + 0.6 * r), e); c = mix(c, vec3(0.10, 0.012, 0.010), step(abs(q.x - 0.78), 0.05) * step(abs(q.y - 0.30), 0.05)); c = mix(c, vec3(0.022, 0.024, 0.03), step(abs(q.x - 0.74), 0.17) * step(abs(q.y - 0.58), 0.13)); c = mix(c, vec3(0.14), step(abs(q.y - 0.93), 0.035) * step(abs(q.x), 0.9)); }',
         '      diffuseColor.rgb = c; } }'].join('\n'))
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(vSurf.x, 0.92, ' + (clear ? '0.0' : 'max(cGap, cDirt * 0.8)') + ');')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vSurf.y' + (clear ? '' : ' * (1.0 - 0.8 * cDirt)') + ';' + (clear ? '' : ' if (gOff > 0) { metalnessFactor = 0.0; roughnessFactor = 0.78; }'))
@@ -281,7 +297,7 @@
     var m = new T.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.035, specularIntensity: clear ? 1 : 0.5 }); m.name = clear ? 'car-glass' : 'car';
     if (clear) { m.transparent = true; m.depthWrite = false; m.clearcoat = 0; m.premultipliedAlpha = true; }
     m.onBeforeCompile = function (sh) {
-      Object.assign(sh.uniforms, RP.Sky.U, { tCar: { value: tCar }, tMat: { value: tMat }, tGlyph: { value: glyphs() }, uNight: RP.nightU }, clear ? null : OWN, clear ? null : { uOwnT: RP.windU }); vert(sh, clear); frag(sh, clear);
+      Object.assign(sh.uniforms, RP.Sky.U, { tCut: { value: tCut }, tCar: { value: tCar }, tMat: { value: tMat }, tGlyph: { value: glyphs() }, uNight: RP.nightU }, clear ? null : OWN, clear ? null : { uOwnT: RP.windU }); vert(sh, clear); frag(sh, clear);
       // glass: what it mirrors is added over the car behind it, and it hides as much as it is dark. The shade on the road is only dark
       if (clear) sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', [
         '  float c1 = clamp(abs(dot(geometryNormal, geometryViewDir)), 0.0, 1.0), fr = 0.04 + 0.96 * pow(1.0 - c1, 5.0), kind = vCol.a, al;',
@@ -299,7 +315,7 @@
     var q = RP.R.qname, no = 0, io = 0, nc = 0, ic = 0, ns = 0, is = 0, k, i; N = MAX[q]; REACH = C.REACH[q] || REACH.medium;
     for (k in C.kinds) C.kinds[k].geo.forEach(function (g, i) { if (i < 8 && i % 2) { nc += g[0]; ic += g[1]; } else { no += g[0]; io += g[1]; } if (i === 4 || i === 6) { ns += g[0]; is += g[1]; } }); no += Object.keys(C.kinds).length * 520; io += Object.keys(C.kinds).length * 780; for (k in men) men[k].forEach(function (g) { no += g.attributes.position.count; io += g.index.count; }); no += RIDE[0]; io += RIDE[1];
     car = new Float32Array(N * ROW * 4); tCar = new T.DataTexture(car, ROW, N, T.RGBAFormat, T.FloatType); tCar.needsUpdate = true;
-    var mt = new Float32Array(C.mats.length * 8); C.mats.forEach(function (m, j) { var c = RP.col(m[1]); mt.set([c.r, c.g, c.b, m[2], m[3] ? 1 : 0, m[4], m[5], 0], j * 8); if (m[5] >= 20) mt[j * 8 + 4] = m[4]; }); tMat = new T.DataTexture(mt, 2, C.mats.length, T.RGBAFormat, T.FloatType); tMat.needsUpdate = true;
+    cutting(); var mt = new Float32Array(C.mats.length * 8); C.mats.forEach(function (m, j) { var c = RP.col(m[1]); mt.set([c.r, c.g, c.b, m[2], m[3] ? 1 : 0, m[4], m[5], 0], j * 8); if (m[5] >= 20) mt[j * 8 + 4] = m[4]; }); tMat = new T.DataTexture(mt, 2, C.mats.length, T.RGBAFormat, T.FloatType); tMat.needsUpdate = true;
     O = new T.BatchedMesh(N, no, io, material(false)); G = new T.BatchedMesh(N, nc, ic, material(true)); [O, G].forEach(function (b) { b.sortObjects = false; b.frustumCulled = false; b.receiveShadow = true; }); O.name = 'cars'; G.name = 'cars glass'; G.renderOrder = 2; G.receiveShadow = true;
     if (RP.R.q.shadow) { S = new T.BatchedMesh(160, ns, is, new T.MeshBasicMaterial()); S.sortObjects = false; S.frustumCulled = false; S.castShadow = true; S.layers.set(2); S.name = 'cars shade'; }
     togo = Object.keys(C.kinds).length; for (k in C.kinds) if (C.kinds[k].raw) build(k);
@@ -371,16 +387,22 @@
   var LN = { head: 0, tail: 1, brake: 2, reverse: 3, left: 4, right: 5, inside: 6 /* 2: a bus lit inside at night */, sign: 7, red: 8, blue: 9 };
   C.lamps = function (h, o) { var ch = false; for (var k in o) { var i = LN[k]; if (i != null && h.l[i] !== o[k]) { h.l[i] = o[k]; ch = true; } } if (!ch) return; var l = h.l; row(h.i, 1, l[0], l[1], l[2], l[3]); row(h.i, 2, l[4], l[5], l[6], l[7]); if (h.r >= 0) row(h.r, 2, 0, 0, l[6], 0); row(h.i, 3, l[8], l[9], h.bits, h.dents); };
   // parts come off (js/loose.js): which are gone is in the broken bits from 1 << 10 on (4: the cuts are there too). piece: the part w itself, two places in the pool
-  function cuts(i, L) { var b = L.b || [9, 9, 0.1, 9]; row(i, 11, L.f[0], L.f[1], L.r[0], L.r[1]); row(i, 10, b[0], b[1], b[2], b[3]); }
+  function cuts(i, K) { row(i, 11, K.cut || 0, 0, 0, 0); }
+  function cutting() {   // tCut, once
+    var N = Object.keys(C.kinds), a = new Float32Array(N.length * 36); N.forEach(function (k, i) {
+      var K = C.kinds[k], L = K.loose; K.cut = i; if (!L) return; var b = L.b || [9, 9, 0.1, 9], t = L.t || [-99, 99, 0], o = i * 36, W = K.W / 2, D = K.door, be = K.belt || K.H * 0.66, j; a.set([L.f[0], L.f[1], L.r[0], L.r[1], b[0], b[1], b[2], b[3], t[0], t[1], t[2], W + 0.02], o);
+      if (D && D.length <= 10) { a.set([W * 0.74, W * 0.5, K.seat ? K.seat[2] : 0, be], o + 12); for (j = 0; j < 10; j++) { var p = D[Math.min(j, D.length - 1)]; a[o + 16 + j * 2] = p[0]; a[o + 17 + j * 2] = p[1]; } }
+    }); tCut = new T.DataTexture(a, 9, N.length, T.RGBAFormat, T.FloatType); tCut.needsUpdate = true;
+  }
   C.OFF = 10; C.pieceOf = function (h, w) {
-    if (!h || h.i < 0 || !h.K.loose || free.length < C.KEPT) return null; var P = { i: free.pop(), j: free.pop(), kind: h.kind, w: w, lvl: -1 }; [P.i, P.j].forEach(function (i, n) { for (var k = 0; k < 10; k++) { var o = (h.i * ROW + k) * 4; row(i, k, car[o], car[o + 1], car[o + 2], car[o + 3]); } row(i, 1, 0, 0, 0, 0); row(i, 2, 0, 0, 0, 0); cuts(i, h.K.loose); row(i, 3, 0, 0, (w | 8 | (n ? 16 : 0)) << 10 | h.bits & 1023, Math.min(6, h.dents)); O.setMatrixAt(i, _m.makeScale(0, 0, 0)); }); return P;
+    if (!h || h.i < 0 || !h.K.loose || free.length < C.KEPT) return null; var P = { i: free.pop(), j: free.pop(), kind: h.kind, w: w, lvl: -1 }; [P.i, P.j].forEach(function (i, n) { for (var k = 0; k < 10; k++) { var o = (h.i * ROW + k) * 4; row(i, k, car[o], car[o + 1], car[o + 2], car[o + 3]); } row(i, 1, 0, 0, 0, 0); row(i, 2, 0, 0, 0, 0); cuts(i, h.K); var w1 = n && w > 8 ? 48 - w : w; row(i, 3, 0, 0, (w1 | 64 | (n ? 128 : 0)) << 10 | h.bits & 1023, Math.min(6, h.dents)); O.setMatrixAt(i, _m.makeScale(0, 0, 0)); }); return P;
   };
   C.piecePut = function (P, m, d) {   // m: where the whole car would stand for the part to be there
     var l = d < 12 ? 1 : d < 40 ? 2 : d < 90 ? 3 : 4; if (l !== P.lvl) { P.lvl = l; var D = GEO[P.kind]; [P.i, P.j].forEach(function (i, n) { if (l < 4) O.setGeometryIdAt(i, D.o[l]); O.setVisibleAt(i, l < (n ? 3 : 4)); }); } if (l > 3) return;
     _m.copy(m).scale(_s); O.setMatrixAt(P.i, _m); _s.x = -SC; _m.copy(m).scale(_s); _s.x = SC; O.setMatrixAt(P.j, _m); O._matricesTexture.needsUpdate = true;
   };
   C.pieceFree = function (P) { [P.i, P.j].forEach(function (i) { O.setVisibleAt(i, false); free.push(i); }); P.i = -1; };
-  C.broken = function (h, bits) { if (bits >> 10 && !(h.bits >> 10) && h.K.loose) { if (h.dent && h.dent.length > 6) { h.dent.length = 6; h.dents = 6; } cuts(h.i, h.K.loose); } h.bits = bits; row(h.i, 3, h.l[8], h.l[9], bits, h.dents); };
+  C.broken = function (h, bits) { if (bits >> 10 && !(h.bits >> 10) && h.K.loose) { if (h.dent && h.dent.length > 6) { h.dent.length = 6; h.dents = 6; } cuts(h.i, h.K); } h.bits = bits; row(h.i, 3, h.l[8], h.l[9], bits, h.dents); };
   C.dent = function (h, x, y, z, depth, dir) {
     var D = h.dent = h.dent || [], i, best = -1, bd = 0.35; for (i = 0; i < D.length; i++) { var d = Math.hypot(D[i][0] - x, D[i][1] - y, D[i][2] - z); if (d < bd && D[i][4] === dir) { bd = d; best = i; } }
     if (best >= 0) D[best][3] = Math.min(0.34, D[best][3] + depth * 0.6); else if (D.length < (h.bits >> 10 ? 6 : 8)) { D.push([x, y, z, Math.min(0.34, depth), dir]); best = D.length - 1; } else { best = 0; for (i = 1; i < D.length; i++) if (D[i][3] < D[best][3]) best = i; if (depth <= D[best][3]) return; D[best] = [x, y, z, Math.min(0.34, depth), dir]; }

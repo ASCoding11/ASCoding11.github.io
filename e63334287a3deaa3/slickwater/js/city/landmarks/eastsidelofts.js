@@ -74,11 +74,11 @@
     ewPark239: 'k buff SDS | Lime 5.6 | crown=1 belt=2,-2', ew19e105: 'k cream DSD | Lime 5 | crown=.8 belt=1', ewPark235: 'l lime W | Iron 5.4 | beaux f=11', ewPark240: 'g #8f989c #6d777c #d1dde2 #8c9296 | Lime 5 | flats belt=5',
     ewIrving81: 'k #8a745c SDS | Lime 5.5 | crown belt=2,-2', ewThird220: 'l lime W | Show 5.4 | beaux flats', ew19e106: 'k #8a745c SDDS | Lime 5.6 | crown=1 belt=2,-2', ew19e112: 'k brown S | Lime 5.6 | crown=.8 belt=2,-2',
     ewPark233: 'l ash W | Iron 5.4 | beaux', ewPark230: 'l ash W | Lime 9 | beaux', ewIrving67: 'l #8a745c S | Lime 5 | beaux', ewPark222: 'k buff S | Lime 5.6 | crown=.8 belt=2,-2',
-    ewPark220: 'k tan DSD | Rust 4.6 | crown=.8 belt=1', ewIrving61: 'k grey WSW | Black 4.6 |', ewIrving57: 'g #7f8486 #5a6164 #c8d3d8 | Glass 5 | flats bal=e:.5g', ew17e335: 'k brown P | Grey 4 | blank office',
+    ewPark220: 'k tan DSD | Rust 4.6 | crown=.8 belt=1', ewIrving61: 'k grey WSW | Black 4.6 |', ewIrving57: 'g #7f8486 #5a6164 #c8d3d8 | Glass 5 | flats bal=e:.5g', ew17e335: 'k brown S | Grey 4 |',
     ewUnionsquare41: 'l tan S | Show 5.5 | beaux', ewUnionsquare37: 'l cream W | Show 5.4 | beaux', ew16e105: 'k tan N | Black 5 | belt=1', ewUnionsquare21: 'k tan NWN | Gran 4.8 |',
     ew16e116: 'l tan S | Iron 5.4 | beaux', ew16e112: 'o conc | Grey 4 | f=10', ewUnionsquare32: 'l ash W | Show 5.4 | beaux', ewIrving21: 'l lime W | Show 5.5 | beaux',
     ewUnionsquare21b: 'k #8a745c NWN | Gran 4.8 |', ew15e105: 'k #8a745c SDS | Rust 4.6 | crown=.8 belt=1', ewUnionsquare17: 'l lime S | Show 5.5 | beaux', ewUnionsquare21c: 'k cream NWN | Gran 4.8 |',
-    ewIrving14: 'k brown P | Grey 4 | blank office', ew15e20: 'l buff W | Show 5.4 | beaux', ewUnionsquarewest15: 'g #22262a #3a3f43 #6d7a82 #1c1f22 | Iron 6 | flats above=26:g', ew15e10: 'd #8d9294 #4b5053 | Glass 5 | office',
+    ewIrving14: 'k brown DSSD | Grey 4 | office', ew15e20: 'l buff W | Show 5.4 | beaux', ewUnionsquarewest15: 'g #22262a #3a3f43 #6d7a82 #1c1f22 | Iron 6 | flats above=26:g', ew15e10: 'd #8d9294 #4b5053 | Glass 5 | office',
     ew15e220: 'k cream S | Rust 4.6 | crown=.8 belt=1 f=4', ewUnionsquare5: 'l #7a5a48 V | Iron 5.5 | round', ewX69: 'k pink WSW | Gran 5 | bal=ew:.2,.8', ew14e7: 'k cream WSW | Black 5 |'
   });
 })();
