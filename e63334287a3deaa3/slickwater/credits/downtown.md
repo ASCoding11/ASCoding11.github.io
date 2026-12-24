@@ -61,3 +61,5 @@ Heights, setbacks and roofs of the Downtown landmarks and loft rows were compare
 80 and 111 Centre Street, 125 Worth Street and the Family Court (downtowncourts.js): shapes from the laser scan of 2017 (NOAA) and the City's roofs, windows and colours read off the aerial photos of 2015, 2019 and 2023 (USDA); doors and street floors are our own reading. No picture used in the game.
 
 388 Greenwich Street (downtownwest.js) and Independence Plaza's three towers: shapes from the laser scan and the City's roofs, fronts from the same aerial photos.
+
+The old buildings outside the historic districts (downtownside.js): NYC Open Data, tax lots (PLUTO: address, year, storeys, class) and building footprints; wall colours measured on the government's aerial photos where a flight saw the wall, otherwise our guess, like the style of each front.
