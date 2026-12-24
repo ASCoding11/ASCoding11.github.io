@@ -10,7 +10,7 @@
   D.enX453 = { c: [628.4, 430.8], f: 6, y: 1914, a: '455 5 Avenue', t: [[0, 30, [598.7, 409.1, 652.7, 409.1, 652.7, 469.9, 645.1, 469.9, 645.1, 444.1, 598.7, 444.1]]], s: [['n', 625.7, 409.1, 54, -1, 0, 0], ['w', 598.7, 426.6, 35, -1, 0, 0], ['s', 649, 469.9, 7.8, -1, 0, 0]] };
   O.towers({
     enX501: 'l terra V | Show 6 | beaux', enX487: 'b #4c4640 #3a3835 | Black 6 |', enX479: 'l lime W | Show 6 | beaux', enX473: 'l lime V | Show 6 | beaux', en41e8: 'l lime S | Show 5 | beaux', en40e13: 'l ash S | Iron 5 | beaux',
-    enX461: 'd #cdc8bc #5f6f76 | Arch 11 | office copper=9', en40e3: 'k cream D | Lime 6 |', enX453: 'l lime V | Show 6.5 | beaux', enX445: 'b #4a4f4f #343a3c | Gran 6 | flats', enLexington331: 'k red SDS | Rust 4.6 | crown=.8 belt=1',
+    enX461: 'd #8a8071 #5f6f76 | Arch 11 | office copper=9', en40e3: 'k cream D | Lime 6 |', enX453: 'l lime V | Show 6.5 | beaux', enX445: 'b #4a4f4f #343a3c | Gran 6 | flats', enLexington331: 'k red SDS | Rust 4.6 | crown=.8 belt=1',
     enX437: 'l cream S | Show 5.4 | beaux', en39e322: 'k red DSD | Rust 4.6 | crown=.8 belt=1', enX435: 'l terra S | Show 5.4 | beaux', enX433: 'l ash W | Iron 5 | plain', en38e24: 'k buff S | Lime 5 | crown=.8 belt=1',
     enX415: 'l lime W | Show 6 | beaux', en37e13: 'l lime S | Show 5 | beaux', enX411: 'l cream V | Show 6 | beaux', enX391: 'l terra S | Show 5.4 | beaux', enX389: 'l tan V | Show 6 | round', en707z700: 'k buff S | Lime 5 | crown=.8 belt=2,-2 f=12',
     enX385: 'l lime V | Show 5.4 | beaux', enSecond655: 'k red S | Rust 4.6 | f=8', en35e1: 'k salmon W | Lime 8 | fresh flats', enX373: 'l lime S | Show 5.4 | beaux', en35e150: 'k cream SDS | Lime 5 | crown=.8 belt=1,-2', enFirst: 'k #978a7c P | Rust 1 | blank bare noshops f=6',

@@ -343,7 +343,7 @@
   });
 
   // ------------------------------------------------------------------ 345 Park (1969)
-  S('p345', { kind: 1, bay: 1.62, fh: 3.8, w: 1.1, h: 2.2, sill: 0.8, n: 1, span: 0, dep: 0.4, px: 1, py: 1, fr: 0.04, tex: 'concrete', wall: '#c4baa8', sp: '#58514a', mu: '#4b4743', gl: '#cdbb9f', bl: 0.4, e: 0.6, grit: 0.5 }); S('p345P', { kind: 0 }, 'p345'); S('p345D', { kind: 0, tex: 'stucco', wall: '#3b3632', rough: 0.7 }); S('p345B', { bay: 5.6, fh: 4.75, w: 4.1, h: 3, sill: 0.9, n: 4, span: 0, dep: 0.7, mu: '#3d3732' }, 'p345'); S('brickPlz', { kind: 0, tex: 'herring', wall: '#9a6350', rough: 0.85 });
+  S('p345', { kind: 1, bay: 1.62, fh: 3.8, w: 1.1, h: 2.2, sill: 0.8, n: 1, span: 0, dep: 0.4, px: 1, py: 1, fr: 0.04, tex: 'concrete', wall: '#bcbbb5', sp: '#58554f', mu: '#4b4a47', gl: '#a9b6be', bl: 0.4, e: 0.6, grit: 0.5 }); S('p345P', { kind: 0 }, 'p345'); S('p345D', { kind: 0, tex: 'stucco', wall: '#3b3632', rough: 0.7 }); S('p345B', { bay: 5.6, fh: 4.75, w: 4.1, h: 3, sill: 0.9, n: 4, span: 0, dep: 0.7, mu: '#3d3732' }, 'p345'); S('brickPlz', { kind: 0, tex: 'herring', wall: '#9a6350', rough: 0.85 });
   L.add('park345', {
     x: 987, z: -529, near: 190, high: 60, cut: [[982.4, -522.7, 3]],
     shell: function (k) {
