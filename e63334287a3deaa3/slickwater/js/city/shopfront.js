@@ -7,7 +7,7 @@
  * of about a metre and a half it has. A front that isn't found gets a street floor without shops.
  *
  *   tShop, 1024 wide: first the cells, a texel each [shop low, shop high, cells back to the shop's first, its cells], then the shops, 8 texels each (PACK)
- *   tWin: 48 pictures of goods for the windows (tools/shops/windows.py), one for each `display`
+ *   tWin: 52 pictures of goods for the windows (tools/shops/windows.py), one for each `display`
  *   tSigns: six sheets of distances to the edge of a letter (tools/signs/pack.py), so the letters stay sharp and can be lit, raised or made of neon
  *
  *   S.of(t)            a tile's fronts as this file sees them, for whatever else hangs there (shops.js, fronts.js, night.js):
@@ -23,12 +23,12 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 22;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 28;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
     'door a 0-24 d 0 - 0',
-    'lobby GJ 0-24 l 0 - 0',
+    'lobby DHDJDG 0-24 l 0 - 0',
     'garage m 0-24 c 0 - 0',
     'empty o 0-0 aap 0 - 1',
     'deli mj 0-24,6-24,6-25,7-23 aaxxo 1 28 3',
@@ -51,7 +51,7 @@
     'super m 7-24,0-24,7-23 aaxa 12 28 3',
     'gourmet mi 9-20,8-21 ppia 13 - 3',
     'pharmacy kj 0-24,8-22,8-21 aaaa 14 21 2',
-    'bank Gk 9-18,9-17 bbag 0 29 0',
+    'bank DGk 0-24 bbag 52 29 0',
     'nails nt 10-20,10-19.5 aaxa 15 - 5',
     'hair nt 10-20,9-19 apax 15 2 5',
     'barber dn 9-20,9-19 papa 15 2 5',
@@ -239,13 +239,14 @@
   // wall, just before the building's own.
   var floor = null;
   function floors() {
-    if (floor || !head) return floor || []; floor = []; (head.floors || []).forEach(function (o) { var a = [o[0], o[1]], b = [o[2], o[3]], q = S.near(a, b); if (!q) return; var one = function (a, b, f) { floor.push({ r: ['', 0, 0, 0, o[5], 'grey'], a: a, b: b, f: f, t: q.t, g: o[4], front: false }); };
+    if (floor || !head) return floor || []; floor = []; (head.floors || []).forEach(function (o) { var a = [o[0], o[1]], b = [o[2], o[3]], q = S.near(a, b); if (!q) return; var one = function (a, b, f) { floor.push({ r: ['', 0, 0, 0, o[5], 'grey'], a: a, b: b, f: f, t: q.t, g: o[4], front: false, tall: !!o[7] }); };
       if (!o[6]) return one(a, b, q.f);
       // o[6]: [[from, to], …] in metres from a, where the building keeps its own doors: the shops that would stand there are left out, the others stand in rows to either side
       var f = q.f, L = Math.hypot(b[0] - a[0], b[1] - a[1]), w = L / f.nc, run = [], k = 0, at = function (c) { return [a[0] + (b[0] - a[0]) * c / f.nc, a[1] + (b[1] - a[1]) * c / f.nc]; };
       var end = function () { var c = run[0] && run[0].at, n = 0; run.forEach(function (s) { n += s.c; if (/^(none|door|lobby|garage)$/.test(s.K.name) === false) k |= 1; }); if (n * w > 3.4 && k & 1) one(at(c), at(c + n), Object.assign({}, f, { id: f.id + 100000 * ((k >> 1) + 1), base: f.base + c, nc: n, ups: [], shops: run.map(function (s) { return Object.assign({}, s, { at: s.at - c }); }) })); k = (k >> 1) + 1 << 1; run = []; };
       f.shops.forEach(function (s) { if (o[6].some(function (g) { return s.at * w < g[1] && (s.at + s.c) * w > g[0]; })) end(); else run.push(s); }); end(); }); return floor;
   }
+  function late(s) { return Object.assign({}, s, { hours: [Math.min(s.hours[0], 10), Math.max(s.hours[1], 24.5)] }); }   // Times Square's shops: open until past midnight, and no gates (the shader has the same hours)
   var BRICK = { red: 0, orange: 1, deep: 2, pink: 3, buff: 4, tan: 4, brown: 6, lime: 7, white: 7, cream: 7, grey: 5, dark: 2 };
   function houses(t, D, A, W, I, U, B) {
     var V = RP.Villages, w = 0, n = B.length / 32, has = {}; t.fronts.forEach(function (f) { has[f.id] = 1; });
@@ -254,8 +255,8 @@
       var ox = t.x0 + 128, oz = t.z0 + 128, f = h.f, L = Math.hypot(h.b[0] - h.a[0], h.b[1] - h.a[1]), dx = (h.b[0] - h.a[0]) / L, dz = (h.b[1] - h.a[1]) / L, a = w * 16, e = w * 32, G = h.g || V.G, g = Math.round(G * 64), sd = Math.floor(rnd(f.id, 91) * 255);
       I[a] = Math.round((h.b[0] - ox) * 64); I[a + 1] = Math.round((h.b[1] - oz) * 64); I[a + 2] = Math.round((h.a[0] - ox) * 64); I[a + 3] = Math.round((h.a[1] - oz) * 64); U[a + 5] = U[a + 6] = U[a + 7] = g; U[a + 13] = Math.round(L * 64);
       B[e + 17] = BRICK[h.r[5]] || 0; B[e + 18] = sd; B[e + 19] = 128; B[e + 20] = 60; B[e + 21] = Math.round(G * 10); B[e + 22] = 1; B[e + 23] = 1 | 128; B[e + 29] = 3; B[e + 31] = sd ^ 85;   // (128 in 19: no scaffold)
-      A[w * 2] = f.base; A[w * 2 + 1] = f.nc; W[w] = t.fronts.length;
-      t.fronts.push({ x: h.a[0] - ox, z: h.a[1] - oz, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: G, H: h.r[4], b: 0, si: 0, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: h.g ? [] : f.ups, id: f.id, wall: w, n: 1, house: true, cellar: L >= 5 && h.r[11] & 1 && h.r[1] * 10 % 3 < 1.6 && h.front }); w++;
+      A[w * 2] = f.base + (h.tall ? 0.5 : 0); A[w * 2 + 1] = f.nc; W[w] = t.fronts.length;
+      t.fronts.push({ x: h.a[0] - ox, z: h.a[1] - oz, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: G, H: h.r[4], b: 0, si: 0, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: h.tall ? f.shops.map(late) : f.shops, ups: h.g ? [] : f.ups, id: f.id, wall: w, n: 1, house: true, tall: h.tall, cellar: L >= 5 && h.r[11] & 1 && h.r[1] * 10 % 3 < 1.6 && h.front }); w++;
     });
   }
 
@@ -282,13 +283,15 @@
     var l = []; S.of(t).forEach(function (o) { o.shops.forEach(function (s) { var p = s.F.p[6]; if (!s.k || p & 4 || s.K.name === 'empty') return; var u = s.at * o.cw, x = t.x0 + 128 + o.x, z = t.z0 + 128 + o.z, v = u + s.c * o.cw; l.push(x + o.dx * u, z + o.dz * u, x + o.dx * v, z + o.dz * v, s.hours[0], s.hours[1], s.K.disp > 11 && s.K.disp < 32 ? 0.85 : s.r > 0.5 ? 0.8 : 0.1, p & 16 ? 0.35 : p & 8 ? 0.7 : 1); }); }); return l;
   };
   S.open = function (s) { var h = RP.Clock ? RP.Clock.h : 15, o = s.hours[0], c = s.hours[1]; return h >= o && h < c || h + 24 >= o && h + 24 < c; };
+  // the height of a shop's sign. Times Square's (o.tall; to the shader: half a cell more in aShop.x): street floors 5 to 9 m high, with big signs that are lit by day too
+  S.signH = function (o, s) { return o.tall ? Math.max(1.3, Math.min(2.2, o.gh * 0.26)) : Math.min(s.signH, o.gh * 0.27); };
   // where the glass, the door and the sign of a shop are, as the shader below has them (metres from the shop's left end, heights from the street)
-  S.lay = function (o, s, out) { var p = s.F.p, q = out || {}, w = s.c * o.cw; q.u = s.at * o.cw; q.w = w; q.pier = Math.min(p[0], w * 0.16); q.sy1 = o.gh - 0.18; q.signH = Math.min(s.signH, o.gh * 0.27); q.sy0 = q.sy1 - q.signH; q.kick = p[2]; q.door = q.pier + 0.55 + s.door * Math.max(0, w - 2 * q.pier - 1.1); q.panes = Math.max(1, Math.floor((w - 2 * q.pier) / p[3] + 0.3)); return q; };
+  S.lay = function (o, s, out) { var p = s.F.p, q = out || {}, w = s.c * o.cw; q.u = s.at * o.cw; q.w = w; q.pier = Math.min(p[0], w * 0.16); q.sy1 = o.gh - 0.18; q.signH = S.signH(o, s); q.sy0 = q.sy1 - q.signH; q.kick = p[2]; q.door = q.pier + 0.55 + s.door * Math.max(0, w - 2 * q.pier - 1.1); q.panes = Math.max(1, Math.floor((w - 2 * q.pier) / (p[3] * (o.tall ? 1.7 : 1)) + 0.3)); return q; };
 
   S.HOURS = 'float shopHours(float t, float o, float c){ t += 12.0; return max(step(o, t) * step(t, c), step(o, t - 24.0) * step(t - 24.0, c)); }';   // t: hours since noon, o c: opens and closes
-  // the goods: 48 layers, cut out of one sheet (4 across) that is decoded in the background, a layer at a time
+  // the goods: 52 layers, cut out of one sheet (4 across) that is decoded in the background, a layer at a time
   function goods() {
-    var low = RP.R.qname === 'low', w = low ? 256 : 512, h = w / 2, NG = 48, O = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }, A = RP.Squeeze && RP.Squeeze.array(w, h, NG, 'a', { aniso: Math.min(4, RP.R.aniso || 1) });
+    var low = RP.R.qname === 'low', w = low ? 256 : 512, h = w / 2, NG = 52, O = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }, A = RP.Squeeze && RP.Squeeze.array(w, h, NG, 'a', { aniso: Math.min(4, RP.R.aniso || 1) });
     var sheet = function () { return fetch('assets/tex/windows' + (low ? '.low' : '') + '.webp?v=' + VERSION).then(function (q) { if (!q.ok) throw new Error('windows'); return q.blob(); }).then(function (B) { return createImageBitmap(B, O); }); }, each = function (all, one) { var p = Promise.resolve(), i; for (i = 0; i < NG; i += 4) p = p.then(function (i) { return Promise.all([0, 1, 2, 3].map(function (k) { return one(i + k); })); }.bind(null, i)); return p.then(function () { all.close(); }); };
     if (A) return sheet().then(function (all) { return each(all, function (i) { return createImageBitmap(all, i % 4 * w, (i >> 2) * h, w, h, O).then(function (m) { return A.lay(i, { bmp: m }); }); }); }).then(function () { U.tWin.value = A.tex; });   // (packed: a quarter of the room)
     var t = new T.DataArrayTexture(null, w, h, NG); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, RP.R.aniso || 1); t.source.dataReady = false; t.needsUpdate = true;
@@ -300,16 +303,16 @@
   }
   // the same few figures in other clothes: c a point of window picture `disp`, p where in it (up), h the window's dice. 24: gown, coat and bag, each dyed by itself; 23: only what has a strong colour
   S.DYE = ['vec3 dyeOf(float h){ h = fract(h * 7.13); return h < 0.16 ? vec3(0.03) : h < 0.30 ? vec3(0.55, 0.50, 0.42) : h < 0.42 ? vec3(0.40, 0.03, 0.04) : h < 0.55 ? vec3(0.03, 0.06, 0.20) : h < 0.67 ? vec3(0.05, 0.16, 0.09) : h < 0.78 ? vec3(0.42, 0.20, 0.06) : h < 0.89 ? vec3(0.62, 0.30, 0.34) : vec3(0.28, 0.33, 0.38); }',
-    // which picture window n of a shop with dice h has: the two of clothes take turns with two more each, so no two side by side are the same
-    'float altOf(float disp, float h, float n){ if (disp != 23.0 && disp != 24.0) return disp; float m = mod(floor(fract(h * 3.7) * 3.0) + n, 3.0); return m < 0.5 ? disp : (disp > 23.5 ? 44.0 : 46.0) + floor(m + 0.5); }',
+    // which picture window n of a shop with dice h has: the two of clothes take turns with two more each, the jeweller's with three, so no two side by side are the same
+    'float altOf(float disp, float h, float n){ if (disp == 26.0) { float j = mod(floor(fract(h * 3.7) * 4.0) + n, 4.0); return j < 0.5 ? disp : 48.0 + floor(j + 0.5); } if (disp != 23.0 && disp != 24.0) return disp; float m = mod(floor(fract(h * 3.7) * 3.0) + n, 3.0); return m < 0.5 ? disp : (disp > 23.5 ? 44.0 : 46.0) + floor(m + 0.5); }',
     'vec3 dye(vec3 c, vec2 p, float disp, float h){ float l = dot(c, vec3(0.3, 0.6, 0.1));',
     '  if (disp == 24.0) { if (p.x < 0.32) return mix(c, dyeOf(h) * clamp(l / 0.035, 0.35, 2.2), smoothstep(0.14, 0.07, l) * step(0.09, p.y) * step(p.y, 0.80)); if (p.x < 0.58) return mix(c, dyeOf(h + 0.37) * clamp(l / 0.62, 0.0, 1.3), smoothstep(0.92, 0.80, c.b / max(c.r, 0.01)) * smoothstep(0.12, 0.25, l) * step(0.33, p.y)); return mix(c, dyeOf(h + 0.71) * clamp(c.r / 0.32, 0.0, 1.8), smoothstep(2.0, 3.5, c.r / max(c.g, 0.005)) * step(0.05, c.r)); }',
-    '  if (disp == 45.0 && p.x > 0.45 && p.x < 0.70 || disp == 47.0 && p.x < 0.57 && p.y < 0.28) return c; if (disp == 23.0 || disp > 44.5) { float a = max(c.r, max(c.g, c.b)), s = (a - min(c.r, min(c.g, c.b))) / max(a, 0.01), k = fract(h * 5.77); return k < 0.34 ? c : mix(c, k < 0.67 ? c.gbr : c.brg, smoothstep(0.55, 0.75, s)); } return c; }'].join('\n');
+    '  if (disp == 45.0 && p.x > 0.45 && p.x < 0.70 || disp == 47.0 && p.x < 0.57 && p.y < 0.28) return c; if (disp == 23.0 || disp > 44.5 && disp < 48.5) { float a = max(c.r, max(c.g, c.b)), s = (a - min(c.r, min(c.g, c.b))) / max(a, 0.01), k = fract(h * 5.77); return k < 0.34 ? c : mix(c, k < 0.67 ? c.gbr : c.brg, smoothstep(0.55, 0.75, s)); } return c; }'].join('\n');
   // what stands in the windows: a picture (3 m by 1.5) for each `display` of KINDS, on a plane WIN metres behind the glass, so it slides behind the frames as you walk by.
   // A window narrower than the picture shows a part of it, a wide one shows it again and again; either side of the door is a window of its own.
   S.WINDOW = [
-    '        if (sB.w > 0.5 && !lob && !papered && shut * step(gate, 1.5) < 0.5) { float wd = openF ? 0.10 : 0.42; vec2 g2 = q - v.xy / v.z * wd, seg = isDoor || openF ? vec2(pier, sw - pier) : g2.x < doorX ? vec2(pier, doorX - dw - 0.10) : vec2(doorX + dw + 0.10, sw - pier); float W = seg.y - seg.x, wn = max(1.0, floor(W / 3.0 + 0.4)), base = max(kick + 0.02, openF ? 0.12 : 0.34);',
-    '          vec2 wp = vec2(W < 3.0 ? (g2.x - seg.x + (3.0 - W) * floor(r2 * 2.99) * 0.5) / 3.0 : fract((g2.x - seg.x) / W * wn), (g2.y - base) / 1.5); if (wn > 2.5 && h11(floor((g2.x - seg.x) / W * wn) * 3.7 + a1.w) < 0.38) wp.y = 2.0; vec2 wk = vec2(W < 3.0 ? 0.33333 : wn / W, 0.66667); float inW2 = cov(g2.x, seg.x, seg.y, w.x) * step(0.55, W) * (1.0 - isD * (openF ? 0.0 : 1.0));',
+    '        if (sB.w > 0.5 && !lob && !papered && shut * step(gate, 1.5) < 0.5) { float gz = tall ? 1.35 : 1.0, G3 = 3.0 * gz, wd = openF ? 0.10 : 0.42; vec2 g2 = q - v.xy / v.z * wd, seg = isDoor || openF ? vec2(pier, sw - pier) : g2.x < doorX ? vec2(pier, doorX - dw - 0.10) : vec2(doorX + dw + 0.10, sw - pier); float W = seg.y - seg.x, wn = max(1.0, floor(W / G3 + 0.4)), base = max(kick + 0.02, openF ? 0.12 : 0.34);',
+    '          vec2 wp = vec2(W < G3 ? (g2.x - seg.x + (G3 - W) * floor(r2 * 2.99) * 0.5) / G3 : fract((g2.x - seg.x) / W * wn), (g2.y - base) / (1.5 * gz)); if (wn > 2.5 && h11(floor((g2.x - seg.x) / W * wn) * 3.7 + a1.w) < 0.38) wp.y = 2.0; vec2 wk = vec2(W < G3 ? 1.0 / G3 : wn / W, 0.66667 / gz); float inW2 = cov(g2.x, seg.x, seg.y, w.x) * step(0.55, W) * (1.0 - isD * (openF ? 0.0 : 1.0));',
     '          vec3 day = uSkyC * 0.42 + 0.02, lit = day + lc * mix(0.05, mix(0.34, 1.05, uHr.y), open) * (0.75 + 0.35 * clamp(wp.y, 0.0, 1.0)); if (g2.y < base) cGlass = mix(cGlass, mix(vec3(0.62, 0.60, 0.55), mix(cS, vec3(0.30, 0.20, 0.12), 0.6), step(0.5, r1)) * lit * (0.55 + 0.45 * smoothstep(0.0, base, g2.y)), inW2);',
     '          else if (wp.y < 1.0 && inW2 > 0.0 && !(sB.w == 26.0 && open < 0.5)) { float wi = floor((g2.x - seg.x) / W * wn), wd = altOf(sB.w, r2, wi); vec3 wq = vec3(clamp(wp.x, 0.002, 0.998), 1.0 - wp.y, wd - 1.0); vec2 da = dX * wk * vec2(1.0, -1.0), db = dY * wk * vec2(1.0, -1.0); vec4 gd = textureGrad(tWin, wq, da, db); float sh = near > 0.0 ? textureGrad(tWin, wq + vec3(-0.012, -0.02, 0.0), da * 5.0, db * 5.0).a : gd.a; cGlass *= 1.0 - 0.45 * sh * inW2; cGlass = mix(cGlass, dye(gd.rgb, wp, wd, r2 + 0.31 * wi) * lit, gd.a * inW2); } }'].join('\n');
 
@@ -328,9 +331,9 @@
     '    if (shop) {',
     '      float q0 = SHOPROW * 1024.0 + (sA.x + sA.y * 256.0) * 8.0, cw = L / vE.y, sw = sA.w * cw, sx = u - sA.z * cw; vec4 a1 = shopT(q0 + 1.0), a2 = shopT(q0 + 2.0), a3 = shopT(q0 + 3.0), a4 = shopT(q0 + 4.0), a5 = shopT(q0 + 5.0), a6 = shopT(q0 + 6.0), a7 = shopT(q0 + 7.0);',
     '      int fl0 = int(sB.y), mb = int(a1.y); float sid = a1.x + float(mb & 7) * 256.0 - 1.0, mode = float((mb >> 3) & 7), sty = a1.z, r1 = a1.w / 255.0, r2 = h11(a1.w + 7.3), r3 = h11(a1.w + 3.1); bool small = (mb & 64) != 0, isDoor = (fl0 & 4) != 0, lob = (fl0 & 8) != 0, car = (fl0 & 16) != 0, papered = (fl0 & 128) != 0, openF = (fl0 & 1) != 0, ownC = a5.w < 99.5;',
-    '      float pier = min(mod(a5.w, 100.0) * 0.01, sw * 0.16), signH = min(a4.w * 0.01, g * 0.27), sy1 = g - 0.18, sy0 = sy1 - signH, kick = a6.w * 0.01, trans = a7.y * 0.02, doorX = pier + 0.55 + a7.z / 255.0 * max(0.0, sw - 2.0 * pier - 1.1), inW = sw - 2.0 * pier, panes = max(1.0, floor(inW / (a7.x * 0.04) + 0.3)); if (trans > sy0 - 0.25) trans = 0.0;',
+    '      bool tall = fract(vE.x) > 0.25; if (tall && mode > 2.5) mode = 0.0; float pier = min(mod(a5.w, 100.0) * 0.01, sw * 0.16), signH = tall ? clamp(g * 0.26, 1.3, 2.2) : min(a4.w * 0.01, g * 0.27), sy1 = g - 0.18, sy0 = sy1 - signH, kick = a6.w * 0.01, trans = a7.y * 0.02, doorX = pier + 0.55 + a7.z / 255.0 * max(0.0, sw - 2.0 * pier - 1.1), inW = sw - 2.0 * pier, panes = max(1.0, floor(inW / (a7.x * (tall ? 0.068 : 0.04)) + 0.3)); if (trans > sy0 - 0.25) trans = 0.0;',
     '      vec3 cG = a2.rgb / 255.0, cI = a3.rgb / 255.0, c2 = a4.rgb / 255.0, cF = a6.rgb / 255.0, cS = ownC ? a5.rgb / 255.0 : vec3(0.0); cG *= cG; cI *= cI; c2 *= c2; cF *= cF; cS *= cS; if (!ownC) cS = cT * tS; else cS *= (0.78 + 0.26 * big) * mix(1.0, 0.75 + 0.25 * smoothstep(0.0, 0.9, y), age);',
-    '      float open = shopHours(uHr.x, a3.w * 0.125, a2.w * 0.125), gate = floor(a7.w / 64.0), ic = mod(a7.w, 64.0), lampK = uHr.y * mix(0.07, 1.0, open);',
+    '      float open = tall ? shopHours(uHr.x, min(a3.w * 0.125, 10.0), max(a2.w * 0.125, 24.5)) : shopHours(uHr.x, a3.w * 0.125, a2.w * 0.125), gate = tall ? 0.0 : floor(a7.w / 64.0), ic = mod(a7.w, 64.0), lampK = max(uHr.y, tall ? 0.5 : 0.0) * mix(0.07, 1.0, open);',
     '      float inS = cov(sx, pier, sw - pier, w.x), below = cov(y, 0.0, sy0, w.y), dw = lob ? 1.0 : 0.5, dh = min(2.35, sy0 - 0.12);',
     '      vec3 front = cS; float metalF = 0.0, roughF = ownC ? 0.5 : fRough, fp = 1.0 - inS;',
     // the piers: the building's stone, or in a front of its own a pilaster with a base and a cap
@@ -373,7 +376,7 @@
     '        float shut = gate > 0.5 && open < 0.5 ? 1.0 : 0.0; if (openF && open < 0.5) shut = 1.0; if (shut > 0.5) { float s = inS * step(y, sy0); if (gate < 1.5) { float sl = sin(y * 78.0) * smoothstep(0.05, 0.015, w.y); front = mix(front, (r1 < 0.6 ? vec3(0.25, 0.26, 0.26) : cS * 0.6 + 0.05) * (0.72 + 0.28 * sl) * (0.5 + 0.3 * big + 0.25 * streak) * (0.65 + 0.35 * smoothstep(0.0, 0.7, y)), s); if (near > 0.0 && r2 < 0.55 * age + 0.35) front = over(front, paint(vec2(sx - sw * (0.38 + 0.24 * r3), y - 1.45), min(2.1, sw * 0.7), h11(a1.w + 14.0), dX, dY), s * 0.92 * near * (0.88 + 0.12 * sl)); glz = 0.0; roughF = mix(roughF, 0.5, s); nt.y += s * 0.4 * cos(y * 78.0) * smoothstep(0.05, 0.015, w.y); }',
     '          else { float ba = max(grid(sx, 0.11, 0.012, w.x), grid(y + 0.05 * step(0.5, fract(sx / 0.22)), 0.16, 0.012, w.y)); front = mix(front, vec3(0.24), ba * s); glz *= 1.0 - ba; } }',
     '        wGlass = glz * inS; f0 = 0.05;',
-    '        vec3 lc = mix(vec3(1.0, 0.80, 0.55), vec3(0.94, 0.97, 1.0), step(0.5, sB.w > 11.5 && sB.w < 32.0 ? 0.6 : r2)), s3 = vec3(inW, g, lob ? 11.0 : 6.5 + 2.0 * r3); cGlass = photo(vec2(clamp(q.x - pier, 0.02, s3.x - 0.02), clamp(q.y, 0.02, g - 0.02)), vec3(-v.x, -v.y, v.z), s3, sB.z, r3 < 0.5 ? 1.0 : -1.0, lc * uHr.y * mix(0.10, 1.45, open));',
+    '        vec3 lc = mix(vec3(1.0, 0.80, 0.55), vec3(0.94, 0.97, 1.0), step(0.5, sB.w > 11.5 && sB.w < 32.0 ? 0.6 : r2)), s3 = vec3(inW, g, lob ? 11.0 : 6.5 + 2.0 * r3); cGlass = photo(vec2(clamp(q.x - pier, 0.02, s3.x - 0.02), clamp(q.y, 0.02, g - 0.02)), vec3(-v.x, -v.y, v.z), s3, sB.z, r3 < 0.5 ? 1.0 : -1.0, lc * max(uHr.y, tall ? 0.4 : 0.0) * mix(0.10, 1.45, open));',
     '        if (papered) { float n1 = big, seam = grid(sx + 0.3 * r2, 0.92, 0.012, w.x); vec3 pp = r1 < 0.55 ? vec3(0.40, 0.27, 0.15) : r1 < 0.8 ? vec3(0.62, 0.62, 0.58) : vec3(0.10); cGlass = pp * (0.75 + 0.3 * n1) * (1.0 - 0.3 * seam) * (uSkyC * 0.30 + 0.02); if (mode == 4.0) cGlass = mix(cGlass, sg * (uSkyC * 0.32 + 0.03), bw); }',
     '#ifdef SHOPWIN', 'SHOPWINDOW', '#endif',
     // on the glass: the trade's picture in white or gold, and OPEN in red and blue tubes

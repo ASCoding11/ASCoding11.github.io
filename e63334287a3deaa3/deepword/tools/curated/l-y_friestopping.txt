@@ -1,0 +1,47 @@
+list: y_friestopping
+# Name something people put on french fries or tater tots
+
+[said]
+ketchup
+cheese
+salt
+--- 3
+ranch
+chili
+bacon
+mustard
+gravy
+mayo
+bbq sauce
+--- 10
+vinegar
+sour cream
+hot sauce
+honey mustard
+garlic
+parmesan
+pepper
+cajun seasoning
+chick-fil-a sauce
+jalapenos
+onions
+fry sauce
+queso
+chives
+cheddar
+seasoned salt
+aioli
+buffalo sauce
+animal sauce
+raising cane's sauce
+--- 30
+
+[gem]
+cheese curds
+truffle oil
+curry sauce
+tartar sauce
+kimchi
+furikake
+feta
+za'atar

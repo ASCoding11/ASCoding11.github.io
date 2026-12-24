@@ -34,6 +34,7 @@
       { text: 'Finish in under 12 minutes', ok: s => s.time < 720 },
       { text: 'Take less than 50 damage', ok: s => s.damage < 50 }
     ],
+    again: () => ({ pos: new V3(ISL.x - 1500, 1000, ISL.z - 6200), dir: new V3(0.25, 0, 1).normalize(), t: 30 }),
     build(M, data) {
       const W = IW.world, U = IW.units, t = data.time || 0;
       W.addIsland({ x: ISL.x, z: ISL.z, r: 1700, h: 140, seed: 11, grass: '#5a7a3a', jungle: '#2c4a26', flats: [{ x: RW.x, z: RW.z, hx: 280, hz: 700, rot: RW.heading, y: RW.y, blend: 100 }] });

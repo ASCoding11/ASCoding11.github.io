@@ -1,0 +1,47 @@
+list: y_sp_horseword
+# Name a horse-riding or horse-racing word
+
+[said]
+saddle
+jockey
+reins
+--- 3
+gallop
+trot
+jump
+derby
+stirrups
+canter
+bridle
+--- 10
+hooves
+helmet
+race
+stable
+horseshoe
+boots
+mane
+pony
+triple crown
+bit
+track
+whip
+halter
+carrot
+hay
+stallion
+mare
+finish line
+roses
+polo
+--- 30
+
+[gem]
+furlong
+photo finish
+half-halt
+girth
+dressage
+farrier
+martingale
+piaffe

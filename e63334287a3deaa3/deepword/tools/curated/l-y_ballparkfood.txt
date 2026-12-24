@@ -1,0 +1,45 @@
+list: y_ballparkfood
+# Name something people eat or drink at a ballpark or stadium
+
+[said]
+hot dog
+popcorn
+peanuts
+--- 3
+nachos
+soda
+pretzel
+pizza
+burger
+cracker jacks
+french fries
+--- 10
+ice cream
+cotton candy
+water
+chicken tenders
+chips
+candy
+sunflower seeds
+lemonade
+corn dog
+wings
+dippin dots
+gatorade
+ice cream in a helmet
+sausage
+popsicle
+barbecue
+tacos
+churros
+snow cone
+hot chocolate
+--- 30
+
+[gem]
+garlic fries
+dodger dog
+bratwurst
+fenway frank
+crab fries
+toasted grasshoppers

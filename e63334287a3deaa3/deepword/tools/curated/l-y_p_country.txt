@@ -1,0 +1,45 @@
+list: y_p_country
+# Name a country singer or country band
+
+[said]
+Dolly Parton
+Morgan Wallen
+Luke Combs
+--- 3
+Taylor Swift
+Carrie Underwood
+Johnny Cash
+Blake Shelton
+Luke Bryan
+Garth Brooks
+Chris Stapleton
+--- 10
+Zach Bryan
+Keith Urban
+Willie Nelson
+Tim McGraw
+Shania Twain
+Reba McEntire
+George Strait
+Kane Brown
+Lainey Wilson
+Miranda Lambert
+Jelly Roll
+Shaboozey
+Faith Hill
+Kenny Chesney
+Florida Georgia Line
+Jason Aldean
+Dan + Shay
+Lady A
+Thomas Rhett
+Kacey Musgraves
+--- 30
+
+[gem]
+Patsy Cline
+Glen Campbell
+Conway Twitty
+Tanya Tucker
+The Judds
+Charley Pride

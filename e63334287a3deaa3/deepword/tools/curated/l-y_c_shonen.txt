@@ -1,0 +1,44 @@
+list: y_c_shonen
+# Name a character, place or thing from Naruto, One Piece or Dragon Ball
+
+[said]
+Naruto Uzumaki
+Goku
+Monkey D. Luffy
+--- 3
+Sasuke Uchiha
+Vegeta
+Roronoa Zoro
+Kakashi Hatake
+Sakura Haruno
+Gohan
+Sanji
+--- 10
+Nami
+Piccolo
+Itachi Uchiha
+Frieza
+Hinata Hyuga
+Krillin
+Usopp
+Trunks
+Bulma
+Tony Tony Chopper
+Gaara
+Rock Lee
+Cell
+Nico Robin
+Boruto Uzumaki
+Majin Buu
+Shanks
+Madara Uchiha
+Beerus
+Jiraiya
+--- 30
+
+[gem]
+Shenron
+Pakkun
+Buggy
+Killer Bee
+Konohamaru Sarutobi

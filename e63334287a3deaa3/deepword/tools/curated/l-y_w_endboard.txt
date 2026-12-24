@@ -1,0 +1,46 @@
+list: y_w_endboard
+# Name a word or phrase that ends with BOARD (like SKATEBOARD)
+
+[said]
+Skateboard
+Snowboard
+Keyboard
+--- 3
+Surfboard
+Whiteboard
+Chalkboard
+Clipboard
+Cardboard
+Cupboard
+Blackboard
+--- 10
+Billboard
+Hoverboard
+Cutting board
+Dartboard
+Diving board
+Ironing board
+Poster board
+Scoreboard
+Chessboard
+Bulletin board
+Dashboard
+Game board
+Motherboard
+Paddle board
+Longboard
+Bodyboard
+Aboard
+Ouija board
+Smart board
+Backboard
+--- 30
+
+[gem]
+Sandwich board
+Pegboard
+Springboard
+Skirting board
+Emery board
+Floorboard
+Starboard

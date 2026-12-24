@@ -1,0 +1,47 @@
+list: y_horseparts
+# Name a part of a horse
+
+[said]
+Mane
+Tail
+Hoof
+--- 3
+Legs
+Head
+Nose
+Ears
+Eyes
+Teeth
+Back
+--- 10
+Mouth
+Neck
+Hair
+Muzzle
+Heart
+Belly
+Knee
+Feet
+Hind legs
+Front legs
+Butt
+Tongue
+Chest
+Nostrils
+Shoulder
+Coat
+Lips
+Ankle
+Ribs
+Fur
+--- 30
+
+[gem]
+Withers
+Fetlock
+Croup
+Forelock
+Pastern
+Hock
+Flank
+Coronet

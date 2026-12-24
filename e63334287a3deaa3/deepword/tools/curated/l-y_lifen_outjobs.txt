@@ -1,0 +1,53 @@
+list: y_lifen_outjobs
+# Name a job where you work outdoors (like park ranger)
+
+[said]
+Farmer
+Construction worker
+Lifeguard
+--- 3
+Gardener
+Landscaper
+Park ranger
+Lawn mower
+Mailman
+Lumberjack
+Dog walker
+--- 10
+Garbage man
+Firefighter
+Zookeeper
+Fisherman
+Police officer
+Roofer
+Builder
+Camp counselor
+Football player
+Soccer player
+Truck driver
+Rancher
+Archaeologist
+Tree trimmer
+Crossing guard
+Baseball player
+Window washer
+Pool cleaner
+Marine biologist
+Tour guide
+--- 30
+
+[lure]
+Cowboy
+Geologist
+Ice cream truck driver
+Surf instructor
+
+[gem]
+Arborist
+Forester
+Beekeeper
+Groundskeeper
+Ski patrol
+Wildlife biologist
+Volcanologist
+Surveyor

@@ -1,0 +1,44 @@
+list: y_sleepoversnack
+# Name a snack for a sleepover
+
+[said]
+popcorn
+pizza
+chips
+--- 3
+ice cream
+candy
+cookies
+doritos
+takis
+oreos
+soda
+--- 10
+chocolate
+brownies
+pretzels
+gummy bears
+pancakes
+hot cheetos
+s'mores
+cookie dough
+goldfish
+chicken nuggets
+nachos
+ramen
+donuts
+m&ms
+pizza rolls
+sour patch kids
+cupcakes
+fruit
+mozzarella sticks
+quesadilla
+--- 30
+
+[gem]
+puppy chow
+mug cake
+pigs in a blanket
+monkey bread
+bagel bites

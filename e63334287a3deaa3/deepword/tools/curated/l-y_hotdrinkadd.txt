@@ -1,0 +1,46 @@
+list: y_hotdrinkadd
+# Name something you stir into or put on top of hot chocolate, coffee or tea
+
+[said]
+marshmallows
+sugar
+milk
+--- 3
+whipped cream
+creamer
+honey
+cinnamon
+cream
+caramel
+lemon
+--- 10
+chocolate syrup
+peppermint
+vanilla
+ice
+sprinkles
+oat milk
+almond milk
+chocolate chips
+half and half
+hazelnut
+cookies
+splenda
+nutmeg
+pumpkin spice
+cocoa powder
+sweetener
+mocha
+water
+cold foam
+ginger
+--- 30
+
+[gem]
+cardamom
+marshmallow fluff
+star anise
+butter
+condensed milk
+cayenne
+salt

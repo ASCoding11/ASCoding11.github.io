@@ -1,0 +1,38 @@
+list: y_southasia
+# Name a food from Pakistan, Bangladesh, Nepal or Sri Lanka
+
+[said]
+biryani
+curry
+naan
+--- 3
+rice
+roti
+samosas
+lentils
+momos
+kebabs
+butter chicken
+--- 10
+chai
+tikka
+nihari
+haleem
+mango
+paratha
+pakora
+lassi
+seekh kebab
+chicken karahi
+kheer
+halwa
+gulab jamun
+tandoori chicken
+fish curry
+
+[gem]
+kottu roti
+chapli kebab
+dal bhat
+hilsa curry
+egg hopper

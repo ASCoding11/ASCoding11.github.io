@@ -112,7 +112,7 @@
   var LP = P.LAYER.print2;
   function prints(c, n) {
     c.scale(n / 512, n / 512); var i, j, r = rng(77), t = function (s, x, y, px, col, f, al) { c.font = (f || 'bold ') + px + 'px "Comic Sans MS", "Segoe Print", "Chalkboard SE", cursive, sans-serif'; c.fillStyle = col; c.textAlign = al || 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y, 116); }, R = function (x, y, w, h, col) { c.fillStyle = col; c.fillRect(x, y, w, h); };
-    [['#15171a', ['TODAY', 'Soup of the Day:', 'Yesterday’s', 'COFFEE $3', 'ALSO COFFEE', '$7']], ['#14110f', ['HAPPY', 'HOUR', '4 to 7', '(it’s a long', 'hour)', 'COME IN']], ['#f1ead8', ['LUNCH', 'Special', '$12.95', 'Soup + Main', '+ an opinion', 'No Swaps']], ].forEach(function (m, k) { var x = k * 128, L = k === 2; R(x, 0, 128, 192, m[0]); m[1].forEach(function (s, q) { t(s, x + 64, 24 + q * 27, q < 2 && k !== 0 ? 27 : q ? 17 : 29, L ? (q % 3 === 2 ? '#a3201c' : '#23211f') : ['#f3efe4', '#f7d560', '#f3efe4', '#ff9d8a', '#9fdcf0', '#f3efe4'][q]); }); c.strokeStyle = L ? '#a3201c' : '#f3efe4'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x + 24, 180); c.quadraticCurveTo(x + 64, 172, x + 104, 180); c.stroke(); });
+    [['#15171a', ['TODAY', 'Soup of the Day:', 'Yesterday’s', 'COFFEE $3', 'ALSO COFFEE', '$7']], ['#14110f', ['HAPPY', 'HOUR', '4 to 7', '(it’s a long', 'hour)', 'COME IN']], ['#f1ead8', ['LUNCH', 'Special', '$12.95', 'Soup + Main', '+ an opinion', 'No Swaps']], ['#f2c21c', ['WE BUY', 'GOLD', 'DIAMONDS', 'Cash today,', 'tears tomorrow', 'UPSTAIRS']]].forEach(function (m, k) { var x = k * 128, L = k > 1; R(x, 0, 128, 192, m[0]); m[1].forEach(function (s, q) { t(s, x + 64, 24 + q * 27, q < 2 && k !== 0 ? 27 : q ? 17 : 29, L ? (q % 3 === 2 ? '#a3201c' : '#23211f') : ['#f3efe4', '#f7d560', '#f3efe4', '#ff9d8a', '#9fdcf0', '#f3efe4'][q]); }); c.strokeStyle = L ? '#a3201c' : '#f3efe4'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x + 24, 180); c.quadraticCurveTo(x + 64, 172, x + 104, 180); c.stroke(); });
     R(256, 192, 128, 192, '#d8d5cc'); for (j = 0; j < 7; j++) for (i = 0; i < 3; i++) { var x = 260 + i * 41, y = 196 + j * 27, h = r() * 360; R(x, y, 38, 24, 'hsl(' + h + ',55%,62%)'); R(x, y + 14, 38, 10, 'hsl(' + (h + 180) + ',30%,28%)'); for (var b = 0; b < 6; b++) { var bh = 4 + r() * 11; R(x + 3 + b * 6, y + 18 - bh, 5, bh, 'hsl(' + (h + 200) + ',25%,20%)'); } }
     c.save(); c.beginPath(); c.rect(384, 192, 64, 192); c.clip(); R(384, 192, 64, 192, '#f4f2ee'); for (i = -2; i < 8; i++) { ['#c4121e', '#14347e'].forEach(function (k, q) { c.fillStyle = k; var y = 192 + i * 64 + q * 32; c.beginPath(); c.moveTo(384, y); c.lineTo(448, y - 64); c.lineTo(448, y - 48); c.lineTo(384, y + 16); c.fill(); }); } c.restore();
     R(256, 384, 128, 76, '#ffe04a'); t('T-SHIRTS', 320, 404, 24, '#c4121e'); t('5 for $20', 320, 436, 24, '#111'); R(384, 384, 128, 56, '#fffdf2'); t('$1.99', 420, 412, 21, '#c4121e'); R(384, 440, 128, 60, '#f3ead2'); t('ANY BOOK', 448, 457, 19, '#333'); t('$2', 448, 482, 24, '#a3201c'); R(256, 460, 128, 52, '#1565b0'); t('ICE', 320, 486, 42, '#fff');
@@ -120,7 +120,7 @@
   O.jobs = function () {
     var q = RP.R.qname, k = q === 'high' ? 1.4 : q === 'low' ? 0.55 : 1, near = [11, 28, 80], two = [12, 70];
     return [function () { P.print('print2', prints); }].concat([['sfruit0', 'fruit', 0, near], ['sfruit1', 'fruit', 1, near], ['sfruit2', 'fruit', 2, near], ['sfish', 'fish', 0, near], ['sflow0', 'flowers', 0, near], ['sflow1', 'flowers', 1, near], ['srack0', 'clothes', 0, near], ['srack1', 'clothes', 1, near], ['srack2', 'clothes', 2, near],
-      ['seasel0', 'easel', 0, two], ['seasel1', 'easel', 1, two], ['seasel2', 'easel', 2, two], ['scards', 'cards', 0, two], ['scases', 'cases', 0, two], ['sboxes0', 'boxes', 0, two], ['sboxes1', 'boxes', 1, two], ['sbolts', 'bolts', 0, two], ['sbrooms', 'brooms', 0, two], ['sbooks', 'books', 0, near], ['spole', 'pole', 0, [14, 70]], ['slantern', 'lantern', 0, [16, 90]],
+      ['seasel0', 'easel', 0, two], ['seasel1', 'easel', 1, two], ['seasel2', 'easel', 2, two], ['seasel3', 'easel', 3, two], ['scards', 'cards', 0, two], ['scases', 'cases', 0, two], ['sboxes0', 'boxes', 0, two], ['sboxes1', 'boxes', 1, two], ['sbolts', 'bolts', 0, two], ['sbrooms', 'brooms', 0, two], ['sbooks', 'books', 0, near], ['spole', 'pole', 0, [14, 70]], ['slantern', 'lantern', 0, [16, 90]],
       ['stable0', 'table', 0, near], ['stable1', 'table', 1, near], ['shedge', 'hedge', 0, [12, 30, 90]], ['sstall0', 'stall', 0, near], ['sstall1', 'stall', 1, near], ['sstall2', 'stall', 2, near], ['sropes', 'ropes', 0, two], ['ssteel', 'steel', 0, [16, 60, 220]], ['sice', 'ice', 0, two], ['sbag', 'bag', 0, [20, 90]], ['splants', 'plants', 0, near]
     ].map(function (d) { return function () { P.model(d[0], { levels: J[d[1]](d[2]), lines: d[3].map(function (v) { return v * k; }), rad: 1.6, cy: 0.8, cast: q === 'low' ? -1 : 1 }); }; }));
   };
@@ -230,13 +230,13 @@
     f.shops.forEach(function (s, k) {
       var K = s.K.name, w = WANT[K], u0 = s.at * f.cw, sw = s.c * f.cw, F0 = s.F.p, q = function (i) { return S.rnd(f.id * 53 + k * 19 + 5, i); }, cols = [s.ground, s.ink, s.second]; if (!s.k || K === 'door' || K === 'empty' || K === 'lobby') return;
       var lost = gaps.reduce(function (m, g) { return Math.max(m, Math.min(u0 + sw, g[1]) - Math.max(u0, g[0])); }, 0); if (lost > sw * 0.5) return;
-      var pier = Math.min(F0[0], sw * 0.16), sy1 = f.gh - 0.18, sH = Math.min(s.signH, f.gh * 0.27), sy0 = sy1 - sH, mid = u0 + sw / 2, sg = s.s >= 0 ? S.head().signs[s.s] : null, wide = sg ? sg[3] / 512 : 0;
+      var pier = Math.min(F0[0], sw * 0.16), sy1 = f.gh - 0.18, sH = S.signH(f, s), sy0 = sy1 - sH, mid = u0 + sw / 2, sg = s.s >= 0 ? S.head().signs[s.s] : null, wide = sg ? sg[3] / 512 : 0;
       if (shed) {   // the name again on the scaffold's front
         if (sg && sw > 3 && q(1) < 0.8) { var hh = Math.min(0.72, sw * 0.8 / (8 * wide + 0.6)); sign(mid, 2.75, 3.27, hh * 8 * wide + 0.35, hh * 1.05, 0.03, 0, line(s, hh * 0.92), cols, s.hours); } return;
       }
-      if (K === 'hotel' && sw > 3.4 && !iron && f.H > 14 && q(34) < 0.7) { var hd = Math.max(u0 + 1.6, Math.min(u0 + sw - 1.6, u0 + pier + 0.55 + s.door * Math.max(0, sw - 2 * pier - 1.1))); if (clear(hd, 2.8, 1.5)) { var hp = at(hd, 0); out.th.push({ m: 'ssteel', x: hp[0], y: Math.max(2.85, sy0 - 0.04), z: hp[1], s: 1 }); } }   // a hotel's steel marquee over its doors
+      if (K === 'hotel' && sw > 3.4 && !iron && f.H > 14 && q(34) < 0.7) { var hd = Math.max(u0 + 1.6, Math.min(u0 + sw - 1.6, u0 + pier + 0.55 + s.door * Math.max(0, sw - 2 * pier - 1.1))); if (clear(hd, 2.8, 1.5)) { var hp = at(hd, 0); out.th.push({ m: 'ssteel', x: hp[0], y: f.tall ? 3.5 : Math.max(2.85, sy0 - 0.04), z: hp[1], s: 1 }); } }   // a hotel's steel marquee over its doors
       if (!w) { if (!iron) return; w = [0, 0, []]; }   // (nothing to put out; but between iron columns the name hangs here)
-      var pa = w[0], awn = false; if (sg && sg[1] === 'a') pa = 0.95; if (fifth) pa = Math.max(pa, 0.3); if (mad) pa = Math.max(pa, 0.8); if (area === 'li' && EAT.test(K)) pa = Math.max(pa, 0.85); if (K === 'deli' && (area === 'les' || area === 'eastv' || area === 'har')) pa = 0.85; if (china) pa *= 0.5;
+      var pa = w[0], awn = false; if (sg && sg[1] === 'a') pa = 0.95; if (fifth) pa = Math.max(pa, 0.3); if (mad) pa = Math.max(pa, 0.8); if (area === 'li' && EAT.test(K)) pa = Math.max(pa, 0.85); if (K === 'deli' && (area === 'les' || area === 'eastv' || area === 'har')) pa = 0.85; if (china) pa *= 0.5; if (f.tall) pa = 0;
       var office = iron && !iron.loft && !iron.meat && (iron.gap || f.H > 32 || area === 'can') && !/^(soho|nolita|trib|vil|les|li)$/.test(area);   // the foot of an office block, or Canal Street, where nobody spares the old iron: every shop has a lit board in its own colours, as wide as it is
       if (office && sg && s.k > 2) { var oh = Math.min(0.66, (sw - 0.9) / (8 * wide + 0.6)), own = s.style === 7 ? 0 : 1; if (oh > 0.14) sign(mid, 0.03, f.gh - 0.98, own && !s.posh ? sw - 0.5 : oh * 8 * wide + 0.6, 0.84, 0.32, 0, line(s, oh), cols, s.hours); }
       if (iron) { pa *= iron.meat ? 0 : 0.3; if (!iron.loft && !office && sg && s.k > 2) { var ih = Math.min(0.36, (sw - 0.7) / (8 * wide + 0.4)); if (ih > 0.12) sign(mid, 0.03, f.gh - 0.70, ih * 8 * wide + 0.4, 0.40, 0.30, 0, line(s, ih), ironCols(iron.c), s.hours); } }   // its name on a plate before the iron beam (which stands out up to 0.25 m)
@@ -267,7 +267,7 @@
       // ---- what is put out in front, between the door and the shop's ends
       var cafe = walk && walk[k];
       var door = u0 + pier + 0.55 + s.door * Math.max(0, sw - 2 * pier - 1.1), zones = [[u0 + pier + 0.05, door - 0.65], [door + 0.65, u0 + sw - pier - 0.05]].sort(function (a, b) { return (b[1] - b[0]) - (a[1] - a[0]); });
-      (cafe ? [[/cafe|bakery|pizza|juice|deli/.test(K) ? 'stable0' : 'stable1', 1, 1.7, 1.1, 1]].concat(w[2].filter(function (g) { return !/stable/.test(g[0]); })) : area === 'garment' && /^(fabric|wholesale|tailor)$/.test(K) ? [['srack' + Math.floor(q(18) * 3), 0.55, 1.7, 0.8]].concat(w[2]) : area === 'can' && STALLS[K] ? w[2].concat(CANAL) : (mad || fifth) && s.posh && !w[2].length && q(17) < 0.4 ? [['shedge', 1, 1.3, 0.5]] : w[2]).forEach(function (g, gi) {
+      (cafe ? [[/cafe|bakery|pizza|juice|deli/.test(K) ? 'stable0' : 'stable1', 1, 1.7, 1.1, 1]].concat(w[2].filter(function (g) { return !/stable/.test(g[0]); })) : area === 'garment' && /^(fabric|wholesale|tailor)$/.test(K) ? [['srack' + Math.floor(q(18) * 3), 0.55, 1.7, 0.8]].concat(w[2]) : area === 'j47' && K === 'jewelry' ? [['seasel3', 0.4, 0.8, 0.5]] : area === 'can' && STALLS[K] ? w[2].concat(CANAL) : (mad || fifth) && s.posh && !w[2].length && q(17) < 0.4 ? [['shedge', 1, 1.3, 0.5]] : w[2]).forEach(function (g, gi) {
         var pr = g[1]; if (walk && /stable/.test(g[0]) && !cafe) pr = 0; if (K === 'clothes' && !CHEAP[area] && (s.posh || iron || q(33) > 0.3)) return; if (!s.posh && /rack|box|ice|fruit|flow|plants/.test(g[0])) pr *= 1.45; if (s.posh && /rack|box|ice|fruit/.test(g[0])) pr *= 0.2; if (g[0] === 'shedge' && (mad || fifth)) pr = 0.7; if (g[0] === 'stable1' && (area === 'li' || area === 'vil') && !walk) pr = 0.85; if (mk && g[0] !== 'bike' && !/easel/.test(g[0])) return; if (q(20 + gi) > pr) return;
         var got = false, ov = /stall/.test(g[0]) ? pier : cafe && /stable/.test(g[0]) ? pier + 0.35 : 0; zones.forEach(function (z, zi) {   // (a stall or a licensed table may stand in front of the piers too)
           while (z[1] - z[0] + ov >= g[2] && (g[4] || !got)) {
@@ -332,6 +332,64 @@
       out.g.push(X0 + f.dx * u + f.nx * o, y0, Z0 + f.dz * u + f.nz * o, yaw, w, gh, plain ? 0.5 : u - w / 2 - s.at * f.cw, Math.max(bw, plain ? 4 : s.c * f.cw), plain ? 32 + Math.floor(S.rnd(f.id, 71) * 4) : s.room, plain ? 0 : s.posh && s.K.disp === 23 ? 24 : s.K.disp, s.r, k === 'empty' ? 1 : 0, plain ? 7 : s.hours[0], plain ? 23 : s.hours[1], c, S.rnd(f.id * 7 + i, 72));
     }
   }
+  // Goods in the windows of buildings that keep their own street floor (stone arches, great bays): nothing is built, a pane with a lit room and its display hangs just before
+  // the glass that is there. One line a wall: [left end x, z, right end x, z (seen from the street), windows, blank at each end, share of a bay that is glass, foot, height,
+  // how far before the wall, round head (its rise, 0 none), windows left out, trades from left to right]. The sizes are those of the building's own file.
+  var OWN = [
+    // the store on Fifth from 57th to 58th Street (midwest3.js, bergdorf): arches 5.4 m apart, doors in the middle and at both ends
+    [568, -982.95, 568, -1042.35, 11, 0, 0.6, 0.45, 5.15, 0.17, 1.9, [0, 5, 10], 'boutique boutique shoes cosmetics boutique'],
+    [527.7, -982.1, 566.9, -982.1, 7, 0, 0.58, 0.45, 5.25, 0.17, 1.9, [3], 'boutique shoes boutique'], [566.9, -1043.2, 527.7, -1043.2, 7, 0, 0.58, 0.45, 5.25, 0.17, 1.9, [3], 'boutique leather boutique'],
+    // Rockefeller Center's two low houses on Fifth, with the gardens between them (midtown.js, rockShop)
+    [566.6, -334.4, 566.6, -355, 4, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'leather clothes'], [566.6, -374.4, 566.6, -395, 4, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'toys sweets'],
+    [507.2, -374.4, 566.6, -374.4, 13, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'books shoes clothes sweets toys'], [566.6, -355, 507.2, -355, 13, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'cosmetics boutique optician cafe books'],
+    // the old department store at 38th Street, to both sides of its arch (midwest3.js, fifth424)
+    [570.2, 544.9, 570.2, 528.7, 3, 0, 0.77, 0.64, 4.12, 0.14, 0, [], 'boutique'], [570.2, 518.3, 570.2, 502.1, 3, 0, 0.77, 0.64, 4.12, 0.14, 0, [], 'leather clothes'],
+    // the one at 34th, a university and a library now: books and pictures between its columns (mideast-5th.js, fifth365)
+    [598.8, 802.45, 598.8, 822.25, 3, 0, 0.636, 0.52, 4.36, 0.1, 0, [], 'gallery books'], [598.8, 842.05, 598.8, 861.85, 3, 0, 0.636, 0.52, 4.36, 0.1, 0, [], 'books'],
+    // the hotel at 59th and Fifth, under its green awnings (mideast-5th.js)
+    [598.2, -1154.9, 598.2, -1142.4, 2, 0, 0.84, 0.52, 4.3, 0.1, 0, [], 'boutique leather'],
+    // the Empire State Building, to both sides of its doors on Fifth (towers.js, esbShop)
+    [567.25, 952.1, 567.25, 893.9, 11, 1.6, 0.82, 0.46, 5.05, 0.03, 0, [3, 4, 5, 6, 7], 'cafe souvenir'],
+    // Broadway below Canal Street and round City Hall (downtownbway.js: 401, One Walker, 100 Church, 39, 45, 55, 52, 50, 42, 32, and 88 Greenwich); the bays by the doors stay as they are
+    [849.4, 4500.4, 849.9, 4484.9, 3, 0, 0.826, 0.5, 3.9, 0.04, 0, [1], 'deli furniture'],
+    [803.2, 4498.8, 849.4, 4500.4, 10, 0, 0.826, 0.5, 3.9, 0.04, 0, [6, 7], 'deli tailor gallery'],
+    [626.2, 4512.7, 652.2, 4556.7, 10, 0, 0.82, 0.41, 3.92, 0.04, 0, [4, 5], 'cafe bar cafe diner bar'],
+    [664.2, 4555.3, 665.8, 4513, 8, 0, 0.82, 0.41, 3.92, 0.04, 0, [3, 4], 'hair cafe'],
+    [637.6, 5363.3, 639.2, 5315.7, 10, 0, 0.804, 0.44, 4.6, 0.04, 0, [4, 5], 'electronics cafe'],
+    [745, 6160.8, 746.8, 6134.2, 6, 0, 0.804, 0.4, 4.5, 0.04, 0, [2, 3], 'cafe diner'],
+    [746.8, 6134.2, 748.4, 6109.7, 5, 0, 0.804, 0.43, 4.6, 0.04, 0, [2], 'barber deli'],
+    [749.5, 6089.6, 750.5, 6076.4, 3, 0, 0.804, 0.47, 4.6, 0.04, 0, [1], 'cafe'],
+    [774.6, 6066.9, 772.1, 6104.6, 8, 0, 0.935, 0.47, 4.6, 0.04, 0, [3, 4], 'cafe bank'],
+    [772, 6104.6, 771.2, 6128.9, 5, 0, 0.804, 0.4, 5.1, 0.04, 0, [2], 'cafe deli'],
+    [771.2, 6128.9, 770.4, 6164.4, 8, 0, 0.804, 0.4, 4.5, 0.04, 0, [3, 4], 'deli cafe clothes phone'],
+    [770.4, 6164.4, 769.2, 6180.7, 4, 0, 0.804, 0.4, 4.5, 0.04, 0, [1, 2], 'bakery pizza'],
+    [554.9, 6009.6, 563.5, 6048.2, 9, 0, 0.804, 0.35, 3.97, 0.04, 0, [4], 'bar cleaner pets diner gallery']
+  ];
+  // The corners of the Ladies' Mile and Park Avenue South (chelsea-fifth.js, chelsea-gramercy.js): what is sold behind each name over the glass, bay after bay from the left;
+  // the lines for them are worked out from the building's own list of fronts and tiers (V.tierFloors). A name of several bays, or none: the shop before goes on
+  var TIERS = { telegraph186: 'books shoes', dome141: 'bakery boutique sweets', druggist874: 'pharmacy phone cosmetics', bookMethod: 'books books furniture clothes', shellGable: 'jewelry', humour110: 'toys toys shoes shoes',
+    carpets880: 'furniture furniture furniture', cabinet876: 'furniture furniture', warren903: 'boutique toys', wool160: 'clothes clothes fabric', fifth111: 'vintage shoes herbs', ladies91: 'boutique leather', fork935: 'cosmetics boutique clothes',
+    masons71: 'juice supply gourmet leather', crest27: 'cosmetics books supply', through149: 'boutique optician', corner79: 'florist fabric', goelet894: 'furniture jewelry boutique', boards156: 'clothes boutique leather', park257: 'boutique bakery supply', park225: 'fabric fabric', park215: 'clothes gourmet',
+    collegeHotel: 'supply cafe', steppedHotel: 'books' };
+  function tiers() {
+    var V = RP.Villages, B = V && V.tierFloors, k; if (!B) return; tiers = function () {};
+    for (k in TIERS) if (B[k]) (function (o, K) {
+      var t = o.T[0], c = (t[1] - t[0]) / 5, g = /G$/.test(t[2]) ? [0.8, 0.57 * c, 3.46 * c] : /[LB]$/.test(t[2]) ? [0.74, 0.42, 3.85] : null; if (!g) return;   // (these shop windows: 4.4 m of glass in a bay of 5.4, 3.5 m high on a sill of 0.55, in a floor of 5; under a great arch the lowest 4 m)
+      o.F.forEach(function (f) { if (!f[1]) return; var s = V.side(o.P, f[0]); OWN.push([s[0][0], s[0][1], s[1][0], s[1][1], f[1], 0.4, g[0], g[1], g[2], 0.03, 0, [], K]); });
+    })(B[k], TIERS[k]);
+  }
+  O.OWN = OWN;   // (the windows stay lit until midnight, whatever hours the shop keeps)
+  function own(t, out) {
+    tiers();
+    OWN.forEach(function (o, m) {
+      var mx = (o[0] + o[2]) / 2, mz = (o[1] + o[3]) / 2; if (mx < t.x0 || mx >= t.x0 + 256 || mz < t.z0 || mz >= t.z0 + 256) return;
+      var L = Math.hypot(o[2] - o[0], o[3] - o[1]), dx = (o[2] - o[0]) / L, dz = (o[3] - o[1]) / L, nx = -dz, nz = dx, bw = (L - 2 * o[5]) / o[4], w = bw * o[6], K = o[12].split(' '), i, yaw = Math.atan2(nx, nz);
+      for (i = 0; i < o[4]; i++) {
+        if (o[11].indexOf(i) >= 0) continue; var j = Math.floor(i * K.length / o[4]), k = S.KINDS.filter(function (q) { return q.name === K[j]; })[0], id = 700000 + m * 50 + j, u = o[5] + (i + 0.5) * bw, h = k.hours[0], from = o[5] + Math.ceil(j * o[4] / K.length) * bw;
+        out.g.push(o[0] + dx * u + nx * o[9], o[7], o[1] + dz * u + nz * o[9], yaw, w, o[8], u - w / 2 - from, Math.max(4, o[4] / K.length * bw), k.name === 'boutique' ? 35 : k.rooms[Math.floor(S.rnd(id, 5) * k.rooms.length)], k.name === 'boutique' ? 24 : k.disp, S.rnd(id, 3), o[10] ? 1 + o[10] : 0, h[0], Math.max(24, h[1]), 0x4a4338, S.rnd(id * 7 + i, 72));
+      }
+    });
+  }
   function glazing() {
     var g = new T.InstancedBufferGeometry(), m = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 }), base = RP.Landmarks.mat; g.setAttribute('position', new T.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3)); g.setAttribute('normal', new T.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     gbuf = new T.InstancedInterleavedBuffer(new Float32Array(PANES * GN), GN); gbuf.setUsage(T.DynamicDrawUsage); ['aP', 'aD', 'aE', 'aC'].forEach(function (k, i) { g.setAttribute(k, new T.InterleavedBufferAttribute(gbuf, 4, i * 4)); }); g.instanceCount = 0;
@@ -350,12 +408,12 @@
     'float h11(float p){ p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }',
     'float cov(float x, float a, float b, float w){ return clamp((min(x + w * 0.5, b) - max(x - w * 0.5, a)) / w, 0.0, 1.0); }'].join('\n'),
     ['{ vec3 N = gN, Tn = vec3(N.z, 0.0, -N.x), P = cameraPosition + vFogDir, V = -vFogDir; V /= length(V); vec3 v = vec3(dot(V, Tn), V.y, max(dot(V, N), 0.02));',
-      '  float hw = gD.x * 0.5; vec2 e = gW.xy, w = max(fwidth(e), vec2(1e-4)), q = e - v.xy / v.z * 0.16; vec3 ci = vec3(floor(gC.z / 65536.0), mod(floor(gC.z / 256.0), 256.0), mod(gC.z, 256.0)) / 255.0; ci *= ci;',
+      '  float hw = gD.x * 0.5; if (gE.w > 1.5) { vec2 a = vec2(gW.x / hw, (gW.y - gD.y + gE.w - 1.0) / (gE.w - 1.0)); if (a.y > 0.0 && dot(a, a) > 1.0) discard; } vec2 e = gW.xy, w = max(fwidth(e), vec2(1e-4)), q = e - v.xy / v.z * 0.16; vec3 ci = vec3(floor(gC.z / 65536.0), mod(floor(gC.z / 256.0), 256.0), mod(gC.z, 256.0)) / 255.0; ci *= ci;',
       '  float pane = cov(q.x, -hw, hw, w.x) * cov(q.y, 0.0, gD.y, w.y), gl = cov(q.x, -hw + 0.055, hw - 0.055, w.x) * cov(q.y, 0.055, gD.y - 0.055, w.y) * (1.0 - cov(q.y, gD.y - 0.85, gD.y - 0.79, w.y)), open = shopHours(uHr.x, gC.x, gC.y);',
       '  vec3 lc = mix(vec3(1.0, 0.82, 0.58), vec3(0.96, 0.97, 1.0), step(0.45, gE.z)), lit = lc * (0.20 * open + uHr.y * mix(0.08, 1.25, open)), sz = vec3(gD.w, 4.9, 8.0);',
       '  vec3 c = photo(vec2(clamp(q.x + hw + gD.z, 0.02, sz.x - 0.02), clamp(q.y + 0.5, 0.02, 4.8)), vec3(-v.x, -v.y, v.z), sz, gE.x, gE.z < 0.5 ? 1.0 : -1.0, lit);',
-      '  if (gE.w > 0.5) c = mix(vec3(0.40, 0.27, 0.15), vec3(0.62, 0.62, 0.58), step(0.5, gE.z)) * (uSkyC * 0.30 + 0.02);',
-      '  else if (gE.y > 0.5) { vec2 g2 = q - v.xy / v.z * 0.42; float s = (g2.x + hw + gD.z) / 3.0 + floor(gC.w * 7.0) * 0.37, fl = gC.w < 0.5 ? 1.0 : -1.0, y = (g2.y - 0.14) / 1.5; vec2 k = vec2(0.33333, -0.66667), dx = dFdx(gW.xy) * k, dy = dFdy(gW.xy) * k; vec3 l2 = uSkyC * 0.42 + 0.02 + lc * mix(0.05, mix(0.30, 1.05, uHr.y), open);',
+      '  if (gE.w > 0.5 && gE.w < 1.5) c = mix(vec3(0.40, 0.27, 0.15), vec3(0.62, 0.62, 0.58), step(0.5, gE.z)) * (uSkyC * 0.30 + 0.02);',
+      '  else if (gE.y > 0.5) { vec2 g2 = q - v.xy / v.z * 0.42; float s = (g2.x + hw + gD.z) / 3.0 + floor(gC.w * 7.0) * 0.37, fl = gC.w < 0.5 || gE.y < 22.5 || gE.y > 25.5 ? 1.0 : -1.0, y = (g2.y - 0.14) / 1.5; vec2 k = vec2(0.33333, -0.66667), dx = dFdx(gW.xy) * k, dy = dFdy(gW.xy) * k; vec3 l2 = uSkyC * 0.42 + 0.02 + lc * mix(0.05, mix(0.30, 1.05, uHr.y), open);',
       '    if (y < 0.0) c = vec3(0.60, 0.58, 0.54) * l2 * 0.8; else if (y < 1.0 && h11(floor(s) * 3.7 + gE.z * 91.0) > 0.25 && !(gE.y == 26.0 && open < 0.5)) { float wd = altOf(gE.y, gE.z, floor(s)); vec4 t = textureGrad(tWin, vec3(clamp(fract(s * fl), 0.002, 0.998), 1.0 - y, wd - 1.0), dx * vec2(fl, 1.0), dy * vec2(fl, 1.0)); c = mix(c, dye(t.rgb, vec2(clamp(fract(s * fl), 0.0, 1.0), y), wd, gE.z + 0.31 * floor(s)) * l2, t.a); } }',
       '  float Fr = 0.05 + 0.95 * pow(1.0 - clamp(v.z, 0.0, 1.0), 5.0); vec3 m = cityMirror(P, reflect(-V, N), 0.0); gEm = pane * gl * mix(c, m, Fr); diffuseColor.rgb = mix(ci * 0.5, vec3(0.035), pane) * (1.0 - pane * gl); }'].join('\n')];
 
@@ -378,7 +436,7 @@
     if (jobs.length) {
       var best = 0, bd = 1e18; for (i = 0; i < jobs.length; i++) { var d = Math.pow(jobs[i].x - e.x, 2) + Math.pow(jobs[i].z - e.z, 2) - (jobs[i].i ? 3e4 : 0); if (d < bd) { bd = d; best = i; } }
       var o = jobs[best], l = o.t.fronts; while (o.i < l.length) { var f = l[o.i++], n = o.th.length, y = Math.atan2(f.nx, f.nz); work(o.t, f, o); for (; n < o.th.length; n++) o.th[n].yaw = y; if (performance.now() > end) break; }
-      if (o.i >= l.length) { jobs.splice(best, 1); o.signs = new Float32Array(o.s); o.s = null; o.old = true; stale = true; }
+      if (o.i >= l.length) { jobs.splice(best, 1); own(o.t, o); o.signs = new Float32Array(o.s); o.s = null; o.old = true; stale = true; }
     } else for (k in sets) if (sets[k].old && !sets[k].s) { sets[k].old = false; put(sets[k]); if (!now) break; }
     if (stale || Math.abs(e.x - last.x) + Math.abs(e.z - last.z) > 16) { stale = false; last.copy(e); gather(e); }
   };

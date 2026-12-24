@@ -1,0 +1,44 @@
+list: y_sp_noball
+# Name a sport that doesn't use a ball
+
+[said]
+swimming
+hockey
+running
+--- 3
+boxing
+gymnastics
+wrestling
+skiing
+karate
+ice skating
+cycling
+--- 10
+badminton
+skateboarding
+snowboarding
+surfing
+cheerleading
+archery
+fencing
+NASCAR
+dance
+judo
+rowing
+horse riding
+frisbee
+diving
+rock climbing
+marathon
+weightlifting
+cross country
+high jump
+mma
+--- 30
+
+[gem]
+curling
+disc golf
+parkour
+shuffleboard
+orienteering

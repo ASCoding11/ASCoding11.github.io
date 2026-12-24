@@ -1,0 +1,9 @@
+prompt: 1803 | Name a word that ends in -tch (like CATCH)
+
+[gem]
+eldritch
+nuthatch
+wristwatch
+hopscotch
+butterscotch
+vetch

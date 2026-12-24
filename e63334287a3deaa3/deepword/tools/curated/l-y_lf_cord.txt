@@ -1,0 +1,54 @@
+list: y_lf_cord
+# Name something with a cord or a wire
+
+[said]
+Phone charger
+Lamp
+TV
+--- 3
+Computer
+Headphones
+Toaster
+Hair dryer
+Microwave
+Vacuum
+Phone
+--- 10
+Keyboard
+Mouse
+Refrigerator
+Blender
+Xbox
+Iron
+Fan
+Printer
+Guitar
+Curling iron
+Straightener
+Blinds
+Toaster oven
+Radio
+Christmas lights
+Microphone
+Speaker
+Washing machine
+Coffee maker
+Alarm clock
+--- 30
+
+[lure]
+Hoodie
+Monitor
+Air conditioner
+Oven
+Router
+Power tools
+
+[gem]
+Parachute
+Bungee jumper
+Extension cord
+Power strip
+Electric blanket
+Umbilical cord
+Sewing machine

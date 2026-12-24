@@ -1,0 +1,41 @@
+prompt: 3013 | Name a girl's name that ends in Y or IE (like Emily)
+
+[said]
+Ashley
+Lily
+Molly
+--- 3
+Sophie
+Kelly
+Katie
+Abby
+Lucy
+Amy
+Ruby
+--- 10
+Kylie
+Brittany
+Audrey
+Maddie
+Annie
+Zoey
+Sally
+Stacy
+Kimmy
+Sadie
+Mary
+Lacey
+Valerie
+Natalie
+Daisy
+Hailey
+Bailey
+Penny
+Callie
+Lindsay
+--- 30
+
+[gem]
+Elodie
+Marjorie
+Bryony

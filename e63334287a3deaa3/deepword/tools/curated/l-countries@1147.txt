@@ -1,0 +1,43 @@
+prompt: 1147 | Name a country where English is an official or main language
+
+[said]
+United States
+United Kingdom
+Canada
+--- 3
+Australia
+New Zealand
+Ireland
+Scotland
+Jamaica
+India
+South Africa
+--- 10
+Bahamas
+Nigeria
+Wales
+Singapore
+Philippines
+Kenya
+Ghana
+Belize
+Barbados
+Trinidad and Tobago
+Northern Ireland
+Uganda
+Zimbabwe
+Guyana
+Liberia
+Malta
+Pakistan
+Tanzania
+Zambia
+Fiji
+--- 30
+
+[gem]
+Vanuatu
+Lesotho
+Kiribati
+Grenada
+Antigua and Barbuda

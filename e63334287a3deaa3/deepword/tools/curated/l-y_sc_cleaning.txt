@@ -1,0 +1,47 @@
+list: y_sc_cleaning
+# Name something people use to clean
+
+[said]
+soap
+mop
+broom
+--- 3
+sponge
+vacuum
+water
+bleach
+Windex
+paper towels
+rag
+--- 10
+Lysol
+bucket
+duster
+Clorox wipes
+dish soap
+Swiffer
+washing machine
+dishwasher
+scrub brush
+towel
+Febreze
+detergent
+dustpan
+gloves
+vinegar
+hose
+Mr. Clean
+Magic Eraser
+baking soda
+Pledge
+--- 30
+
+[gem]
+squeegee
+steel wool
+toothbrush
+feather duster
+lint roller
+chamois
+pressure washer
+microfiber cloth

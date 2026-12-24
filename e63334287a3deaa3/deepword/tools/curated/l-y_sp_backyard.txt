@@ -1,0 +1,44 @@
+list: y_sp_backyard
+# Name a sport or game you can play in a backyard
+
+[said]
+soccer
+basketball
+tag
+--- 3
+catch
+football
+cornhole
+badminton
+baseball
+hide and seek
+volleyball
+--- 10
+frisbee
+swimming
+wiffle ball
+croquet
+kickball
+trampoline
+horseshoes
+bocce
+spikeball
+tetherball
+cricket
+ladder toss
+pickleball
+dodgeball
+ring toss
+golf
+ping pong
+can jam
+capture the flag
+freeze tag
+--- 30
+
+[gem]
+molkky
+kubb
+washers
+swingball
+manhunt

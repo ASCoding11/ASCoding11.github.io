@@ -1,0 +1,47 @@
+list: y_g_iandsd
+# Name a city or town in Iowa, Nebraska, North Dakota or South Dakota
+
+[said]
+Omaha
+Des Moines
+Fargo
+--- 3
+Lincoln
+Sioux Falls
+Bismarck
+Rapid City
+Cedar Rapids
+Iowa City
+Sioux City
+--- 10
+Pierre
+Ames
+Davenport
+Grand Forks
+Dubuque
+Deadwood
+Minot
+Council Bluffs
+North Platte
+Kearney
+Waterloo
+Mitchell
+Sturgis
+Grand Island
+Aberdeen
+Dickinson
+Bellevue
+Williston
+Keystone
+Watertown
+--- 30
+
+[gem]
+What Cheer
+Valentine
+Wall
+Medora
+Le Mars
+Pella
+Zap
+Ogallala

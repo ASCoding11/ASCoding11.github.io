@@ -1,0 +1,45 @@
+list: y_w_hellobye
+# Name a way to say hello or goodbye
+
+[said]
+Hi
+Hey
+Bye
+--- 3
+Hello
+Good morning
+What's up
+See you later
+Good night
+Goodbye
+Howdy
+--- 10
+Yo
+Bye bye
+Later
+Peace
+Good afternoon
+How are you
+Bonjour
+Hola
+See you soon
+Have a good day
+Adios
+Take care
+Talk to you later
+Greetings
+Farewell
+Aloha
+Ciao
+Good evening
+Hiya
+
+[gem]
+Toodle-oo
+Salutations
+Cheerio
+Au revoir
+Top of the morning
+Bon voyage
+G'day
+Konnichiwa

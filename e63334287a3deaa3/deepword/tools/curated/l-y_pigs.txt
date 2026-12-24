@@ -1,0 +1,39 @@
+list: y_pigs
+# Name a kind of pig, wild or farm
+
+[said]
+Pot-bellied pig
+Wild boar
+Warthog
+--- 3
+Piglet
+Teacup pig
+Hog
+Sow
+Pink pig
+Hampshire
+Berkshire
+--- 10
+Yorkshire
+Duroc
+Wild pig
+Peccary
+Black pig
+Spotted pig
+Pig
+Landrace
+Swine
+Miss Piggy
+Chester White
+Razorback
+Tamworth
+
+[gem]
+Kunekune
+Babirusa
+Mangalica
+Red river hog
+Gloucestershire Old Spot
+Ossabaw Island hog
+Bushpig
+Meishan

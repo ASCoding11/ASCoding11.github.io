@@ -1,0 +1,47 @@
+list: y_planteaters
+# Name an animal that eats only plants
+
+[said]
+Cow
+Rabbit
+Giraffe
+--- 3
+Elephant
+Horse
+Goat
+Sheep
+Deer
+Koala
+Panda
+--- 10
+Gorilla
+Zebra
+Hippo
+Kangaroo
+Sloth
+Rhino
+Llama
+Moose
+Guinea pig
+Bison
+Camel
+Alpaca
+Tortoise
+Manatee
+Antelope
+Caterpillar
+Iguana
+Gazelle
+Donkey
+Capybara
+--- 30
+
+[gem]
+Dugong
+Wombat
+Takin
+Okapi
+Howler monkey
+Leaf insect
+Hyrax
+Marine iguana

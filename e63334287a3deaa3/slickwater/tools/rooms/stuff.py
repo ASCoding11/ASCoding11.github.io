@@ -116,8 +116,8 @@ def radiator(R, x, z, yaw, L=.9, h=.62, tint='#d6d0c2'):
         R.tube([(L / 2, .11, .095), (L / 2 + .09, .11, .095), (L / 2 + .09, 0, .095)], .012, 'brass', n=7)
     q = rot(yaw) @ np.array([0, 0, .1]); R.solid(x + q[0], 0, z + q[2], L, h, .16, yaw, 'metal', True)
 # ------------------------------------------------------------------ doors: hung on the +x side of the opening seen from the side it looks to (yaw), opening away from it
-def door(R, name, x, z, yaw, w=.92, h=2.08, style='panel', tint='#6b4a33', surf='paint', y=0, side=1, lock=None, both=True, th=.044, swing=None, sign=None, **what):
-    """x, z: the middle of the opening; its leaf turns round the edge on `side`. style: panel, flush, glazed, steel, wired, street (a shop's glass door)"""
+def door(R, name, x, z, yaw, w=.92, h=2.08, style='panel', tint='#6b4a33', surf='paint', y=0, side=1, lock=None, both=True, th=.044, swing=None, sign=None, skin=None, **what):
+    """x, z: the middle of the opening; its leaf turns round the edge on `side`. style: panel, flush, glazed, steel, wired, street (a shop's glass door). skin: a colour: its +z side is out in the street's light"""
     with R.frame(x, y, z, yaw), R.part(name, (side * w / 2, 0, 0), kind='door', w=w, h=h, side=side, swing=swing or 1.55, **({'lock': lock} if lock else {}), **what):
         s_ = lambda *a, **k: R.box(*a, **k); g = style in ('glazed', 'wired', 'street')
         if style in ('flush', 'steel'):
@@ -133,6 +133,7 @@ def door(R, name, x, z, yaw, w=.92, h=2.08, style='panel', tint='#6b4a33', surf=
             else: y0 = lo
             if g: a = w / 2 - st; R.glass((-a, y0, 0), (a, y0, 0), (a, h - st, 0), (-a, h - st, 0), 'wired' if style == 'wired' else 'pane')
             if sign is not None: R.decal(sign, (-w / 2 + st + .1, 1.45, th * .5), (w / 2 - st - .1, 1.45, th * .5), (w / 2 - st - .1, 1.68, th * .5), (-w / 2 + st + .1, 1.68, th * .5))
+        if skin: R.box(0, .01, th / 2 + .003, w - .006, h - .014, .004, 'out:paint', skin, bevel=0)
         hx = -side * (w / 2 - .07)
         for sz in ((1, -1) if both else (1,)):
             if style == 'street': R.tube([(hx, .95, sz * th / 2), (hx, .95, sz * .07), (hx, 1.35, sz * .07), (hx, 1.35, sz * th / 2)], .012, 'chrome', n=8)

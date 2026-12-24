@@ -1,0 +1,56 @@
+list: y_lifen_b_makeup
+# Name a brand of makeup, skin care, perfume or hair products (like Sephora)
+
+[said]
+Sephora
+Maybelline
+MAC
+--- 3
+CoverGirl
+e.l.f.
+Ulta
+L'Oréal
+Neutrogena
+Drunk Elephant
+CeraVe
+--- 10
+Fenty Beauty
+NYX
+Rare Beauty
+Glossier
+Revlon
+Dove
+Cetaphil
+Sol de Janeiro
+Kylie Cosmetics
+Glow Recipe
+Too Faced
+Tarte
+Clinique
+Bath & Body Works
+Chanel
+Olay
+Estée Lauder
+Pantene
+Aveeno
+Burt's Bees
+--- 30
+
+[lure]
+Rhode
+Summer Fridays
+The Ordinary
+Proactiv
+Bubble
+Milk Makeup
+EOS
+
+[gem]
+Bobbi Brown
+Benefit
+Mary Kay
+Avon
+Charlotte Tilbury
+Laneige
+Wet n Wild
+Anastasia Beverly Hills

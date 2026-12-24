@@ -1,0 +1,47 @@
+list: y_sc_rusts
+# Name something that can rust
+
+[said]
+car
+metal
+nail
+--- 3
+bike
+iron
+pipe
+boat
+fence
+steel
+screw
+--- 10
+Tin Man
+can
+truck
+bridge
+knife
+swing set
+key
+old car
+wrench
+hammer
+chain
+gate
+bolt
+lawn mower
+railing
+shovel
+washer
+barbecue grill
+bike chain
+tractor
+--- 30
+
+[gem]
+Statue of Liberty's frame
+Mars
+Titanic
+mailbox
+Tow Mater
+barbed wire
+anchor
+Eiffel Tower

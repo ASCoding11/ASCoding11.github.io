@@ -1,0 +1,47 @@
+list: y_sc_healthy
+# Name a healthy habit
+
+[said]
+exercise
+brush your teeth
+eating vegetables
+--- 3
+sleeping
+drinking water
+washing your hands
+showering
+running
+walking
+flossing
+--- 10
+stretching
+eating fruit
+yoga
+meditation
+reading
+going outside
+bathing
+eating breakfast
+taking vitamins
+going to the doctor
+journaling
+biking
+playing sports
+swimming
+wearing sunscreen
+going to the dentist
+no smoking
+limiting screen time
+making your bed
+jogging
+--- 30
+
+[gem]
+covering your mouth when you cough
+laughing
+petting a dog
+taking the stairs
+deep breathing
+good posture
+wearing a helmet
+gratitude

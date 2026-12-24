@@ -1,0 +1,54 @@
+list: y_lifen_wordnames
+# Name a first name that is also an everyday word (like Will or Joy)
+
+[said]
+Hope
+Grace
+Faith
+--- 3
+Rose
+Lily
+Summer
+Daisy
+Autumn
+Mark
+Joy
+--- 10
+Will
+Jack
+Hunter
+Bill
+Hazel
+Angel
+Ruby
+Ivy
+Olive
+Robin
+Drew
+Chase
+Violet
+April
+Dawn
+Destiny
+Rob
+Sky
+Frank
+River
+--- 30
+
+[lure]
+Art
+Pat
+Rich
+Chuck
+Rusty
+
+[gem]
+Prudence
+Wade
+Clay
+Mercy
+Tucker
+Sterling
+Gale
+Lance

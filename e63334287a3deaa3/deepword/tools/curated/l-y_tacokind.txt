@@ -1,0 +1,46 @@
+list: y_tacokind
+# Name a kind of taco, burrito or quesadilla
+
+[said]
+beef
+chicken
+steak
+--- 3
+bean
+cheese
+fish
+breakfast
+hard shell
+soft
+shrimp
+--- 10
+pork
+birria
+doritos locos
+al pastor
+street
+veggie
+barbacoa
+walking taco
+california burrito
+crunchwrap
+taco salad
+steak quesadilla
+chicken quesadilla
+taco supreme
+wet burrito
+choco taco
+potato
+double decker
+mini
+cheesy gordita crunch
+--- 30
+
+[gem]
+lengua
+cochinita pibil
+mission
+quesabirria
+huitlacoche
+suadero
+navajo taco

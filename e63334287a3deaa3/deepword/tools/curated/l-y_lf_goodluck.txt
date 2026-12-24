@@ -1,0 +1,57 @@
+list: y_lf_goodluck
+# Name something that is supposed to bring good luck
+
+[said]
+Four-leaf clover
+Rabbit's foot
+Horseshoe
+--- 3
+Penny
+Shooting star
+Wishing well
+Lucky socks
+Rainbow
+Number seven
+Ladybug
+--- 10
+Fortune cookie
+Crossed fingers
+Dice
+Knock on wood
+Wishbone
+Dream catcher
+Lucky charm
+Coin
+Leprechaun
+Birthday candles
+Necklace
+Praying
+Break a leg
+Eyelash
+Buddha
+Star
+Pot of gold
+11:11
+Elephant
+Dandelion
+--- 30
+
+[lure]
+Cricket
+Dragon
+Jade
+Red envelope
+Koi fish
+Troll doll
+Pajamas inside out
+Lucky underwear
+
+[gem]
+Lucky bamboo
+Maneki-neko
+Something borrowed, something blue
+Black-eyed peas
+Acorn
+Evil eye bead
+Chimney sweep
+Fuzzy dice

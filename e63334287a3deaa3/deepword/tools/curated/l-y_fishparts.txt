@@ -1,0 +1,46 @@
+list: y_fishparts
+# Name a part of a fish, a shark or a whale
+
+[said]
+Fin
+Gills
+Tail
+--- 3
+Scales
+Eyes
+Teeth
+Mouth
+Dorsal fin
+Head
+Blowhole
+--- 10
+Heart
+Tail fin
+Jaw
+Bones
+Skin
+Fluke
+Stomach
+Flippers
+Blubber
+Brain
+Tongue
+Lungs
+Nose
+Spine
+Pectoral fin
+Guts
+Fishbone
+Back
+Cartilage
+Lips
+--- 30
+
+[gem]
+Swim bladder
+Lateral line
+Baleen
+Operculum
+Barbel
+Melon
+Gill slits

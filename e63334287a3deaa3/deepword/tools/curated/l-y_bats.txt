@@ -1,0 +1,39 @@
+list: y_bats
+# Name a kind of bat (the flying kind)
+
+[said]
+Vampire bat
+Fruit bat
+Brown bat
+--- 3
+Flying fox
+Bulldog bat
+Horseshoe bat
+Albino bat
+Mexican free-tailed bat
+Ghost bat
+Long-eared bat
+--- 10
+Cave bat
+Red bat
+Black bat
+Hoary bat
+Egyptian fruit bat
+Spotted bat
+Giant golden-crowned flying fox
+Bumblebee bat
+Pallid bat
+Leaf-nosed bat
+Hammer-headed bat
+House bat
+Tricolored bat
+
+[gem]
+Pipistrelle
+Honduran white bat
+Fishing bat
+Townsend's big-eared bat
+Noctule
+Wrinkle-faced bat
+Tube-nosed bat
+Disk-winged bat

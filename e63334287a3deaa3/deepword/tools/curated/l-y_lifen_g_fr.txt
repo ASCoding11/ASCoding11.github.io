@@ -1,0 +1,53 @@
+list: y_lifen_g_fr
+# Name a French first name (like Pierre)
+
+[said]
+Pierre
+Jacques
+Marie
+--- 3
+Louis
+Jean
+Francois
+Antoine
+Claire
+Charlotte
+Henri
+--- 10
+Gabrielle
+Amelie
+Philippe
+Camille
+Juliette
+Chloe
+Sophie
+Genevieve
+Jean-Luc
+Colette
+Luc
+Isabelle
+Andre
+Celine
+Michel
+Claude
+Nicolas
+Josephine
+Adele
+Marcel
+--- 30
+
+[lure]
+Fifi
+Napoleon
+Belle
+Remy
+
+[gem]
+Thierry
+Delphine
+Guillaume
+Solange
+Gaston
+Yves
+Fleur
+Clothilde

@@ -211,6 +211,20 @@
     if (f.w > 14) { f.bench(-w * 0.4, d + 0.55, 0); f.bench(w * 0.4, d + 0.55, 0); } if (f.area > 900) f.streetlamp(0, d + 0.6, 0);
   };
 
+  // a garden court under trees that really stand there (f.trees: where, in the lot's frame): ivy and shrubs round the trunks, a path where there is room for one, benches along it
+  USE.grove = function (f) {
+    var along = f.w >= f.d, A = along ? f.w : f.d, V = along ? f.d : f.w, i, j, k, p, v = 0, best = -1; function at(u, q) { return along ? [u, q] : [q, -u]; }
+    f.slab('lawn', 0, 0, f.w, f.d, 0, { c: f.pick(['#4c5c33', '#56643a', '#495a36']) }); f.trees.slice(0, 24).forEach(function (t) { if (Math.abs(t[0]) < f.w / 2 - 1.2 && Math.abs(t[1]) < f.d / 2 - 1.2) f.paint('dirt', t[0], t[1], 2.4, 2.4, 0, { c: '#6e6049', p: 0.9 }); });
+    var T = f.trees.map(function (t) { return along ? [t[0], t[1]] : [-t[1], t[0]]; });
+    for (i = -4; i < 5; i++) { p = i / 4 * (V / 2 - 1.1); var m = 9; for (j = 0; j < T.length; j++) m = Math.min(m, Math.abs(T[j][1] - p)); m -= Math.abs(i) * 0.05; if (m > best) { best = m; v = p; } }
+    var walk = V > 5 && best > 1.0; if (walk) { k = at(0, v); f.slab(f.seed < 0.5 ? 'pavers' : 'brickold', k[0], k[1], along ? A : 1.7, along ? 1.7 : A, 0, { c: f.seed < 0.5 ? '#a9a59a' : '#8a7d74', y: 0.014 }); }
+    if (walk) for (i = -A / 2 + 3.5; i < A / 2 - 2; i += 8 + f.rnd() * 3) { var s = v > 0 ? -1 : 1; k = at(i, v + s * 1.3); if (f.free(k[0], k[1], 0.8)) f.bench(k[0], k[1], along ? (s > 0 ? PI : 0) : (s > 0 ? -HP : HP)); }
+    function plant(x, z, big) { if (Math.abs(x) > f.w / 2 - 0.4 || Math.abs(z) > f.d / 2 - 0.4 || walk && Math.abs((along ? z : x) - v) < 1.25 || !f.free(x, z, 0.3)) return; f.K.push(['add', f.pick(['ivybed', 'ivybed', 'bush']), x, z, f.rnd() * 6, { s: (big ? 0.8 : 0.55) + f.rnd() * 0.5 }]); }
+    f.trees.slice(0, 24).forEach(function (t) { for (j = 0; j < 4; j++) { var a = f.rnd() * 6.28, r = 0.9 + f.rnd() * 1.3; plant(t[0] + Math.cos(a) * r, t[1] + sin(a) * r); } });
+    for (i = 0; i < Math.min(44, (f.w + f.d) / 1.4); i++) { p = f.rnd() < f.w / (f.w + f.d) ? [(f.rnd() - 0.5) * f.w, (f.rnd() < 0.5 ? -1 : 1) * (f.d / 2 - 0.6)] : [(f.rnd() < 0.5 ? -1 : 1) * (f.w / 2 - 0.6), (f.rnd() - 0.5) * f.d]; plant(p[0], p[1], true); }
+    if (f.F === 1) { var g = !along && walk ? v : 0, w = f.w / 2; f.iron(-w, f.d / 2 - 0.1, g - 1, f.d / 2 - 0.1); f.iron(g + 1, f.d / 2 - 0.1, w, f.d / 2 - 0.1); } if (f.area > 260 && walk) { k = at(0, v + (v > 0 ? -1.4 : 1.4)); if (f.free(k[0], k[1], 0.4)) f.streetlamp(k[0], k[1], 0); } f.weeds(Math.min(50, f.area / 7), 0.4);
+  };
+
   // courts for basketball, tennis and handball; side by side where there's room
   USE.court10 = function (f) {
     var along = f.w >= f.d, A = along ? f.w : f.d, V = along ? f.d : f.w, T = along ? HP : 0, k = f.rnd(), i; function at(u, v) { return along ? [u, v] : [v, u]; }
@@ -260,7 +274,12 @@
     if (f.d < 5.4 || f.w < 7.5 || f.area < 48 || f.w > f.d * 5.5 || f.L === 3 || f.R === 3 || f.B === 3 || f.B === 1 || f.roofed(0, 0) || entrance(f)) return null; var k = hash(f.x + 3.1, f.z + 5.7);
     if (f.tall > 36) return k < 0.45 ? 'boarded' : null; return k < 0.42 ? 'boarded' : k < 0.58 ? 'vacant' : k < 0.82 && f.d > 7 ? 'parking' : f.d > 7 ? 'garden' : 'boarded';
   }
+  // the real trees in a lot (laser scan of 2017), in its own frame
+  function trees(f) { var B = f.t.real && f.t.props[0], o = [], i; if (B) for (i = 0; i < B.length; i += 6) { var dx = B[i] - f.x, dz = B[i + 2] - f.z, x = dx * f.c - dz * f.s, z = dx * f.s + dz * f.c; if (Math.abs(x) < f.w / 2 && Math.abs(z) < f.d / 2) o.push([x, z]); } return o; }
   function use(f) {
+    var u = use1(f); if (f.cls === 3 && /^(court|works|vacant|boarded|site|parking)$/.test(u)) { f.trees = trees(f); if (f.trees.length > 2 && f.area / f.trees.length < 130 && Math.min(f.w, f.d) > 3.5) u = 'grove'; } return u;
+  }
+  function use1(f) {
     var u = use0(f); if (f.cls === 3 && f.F === 1 && !f.estate) { if (/front|vacant|works|garden|site|court|parking/.test(u) && driven(f)) { (U.driven = U.driven || []).push([Math.round(f.x), Math.round(f.z), u, f.w, f.d]); return null; } if (u === 'front') u = blind(f) || u; else if (u === 'vacant' && hash(f.z, f.x + 9) < 0.45 && !entrance(f)) u = 'boarded'; } return u;
   }
   function use0(f) {
@@ -360,7 +379,7 @@
   U.at = function (x, z) { var t = C.at(x, z), o = t && U.tiles[t.k]; if (o) for (var i = 0; i < o.plans.length; i++) { var f = o.plans[i], dx = x - f.x, dz = z - f.z; if (Math.abs(dx * f.c - dz * f.s) < f.w / 2 && Math.abs(dx * f.s + dz * f.c) < f.d / 2) return f; } return null; };
   RP.sys.add('yards', {
     order: 5,   // (its list has to be there before the first tile is)
-    load: function () { return fetch('assets/yards/lots.json?v=1').then(function (r) { return r.json(); }).then(function (d) { DATA = d; KEEP = U.keep = d.keep || []; delete d.keep; }); },
+    load: function () { return fetch('assets/yards/lots.json?v=2').then(function (r) { return r.json(); }).then(function (d) { DATA = d; KEEP = U.keep = d.keep || []; delete d.keep; }); },
     start: function () { for (var k in U.tiles) if (U.tiles[k].done) U.tiles[k].L.reset(); },
     frame: frame
   });

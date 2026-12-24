@@ -1,0 +1,41 @@
+list: y_film_a
+# Name a movie that starts with the letter A (not counting The)
+
+[said]
+Aladdin
+Avatar
+Avengers: Endgame
+--- 3
+Annie
+Ant-Man
+Aquaman
+Alice in Wonderland
+Avengers: Infinity War
+Air Bud
+Atlantis: The Lost Empire
+--- 10
+An American Tail
+Apollo 13
+Abominable
+Alvin and the Chipmunks
+Anastasia
+Antz
+Armageddon
+Airplane!
+Avatar: The Way of Water
+Akira
+Alexander and the Terrible, Horrible, No Good, Very Bad Day
+Around the World in 80 Days
+Arthur
+Addams Family Values
+Ace Ventura: Pet Detective
+All Dogs Go to Heaven
+Artemis Fowl
+Alita: Battle Angel
+
+[gem]
+Amadeus
+Arrietty
+An American in Paris
+Agent Cody Banks
+Arrival

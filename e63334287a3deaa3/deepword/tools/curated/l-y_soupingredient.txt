@@ -1,0 +1,39 @@
+list: y_soupingredient
+# Name something you would put in soup
+
+[said]
+chicken
+noodles
+carrots
+--- 3
+celery
+potatoes
+onions
+salt
+broth
+beef
+crackers
+--- 10
+tomatoes
+pepper
+corn
+beans
+rice
+cheese
+garlic
+mushrooms
+broccoli
+peas
+pasta
+spinach
+ham
+cabbage
+cream
+bread
+
+[gem]
+barley
+bay leaves
+parmesan rind
+matzo balls
+leeks

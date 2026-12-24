@@ -8,7 +8,7 @@
   'use strict';
   var L = RP.Landmarks, S = L.style, D = L.D, V = RP.Villages, P0 = { plain: true };
   function stack(id, o) {
-    L.add(id, { local: !o.sky, x: o.x, z: o.z, near: o.near || 150, high: o.high, cut: [[o.x, o.z, 1.5]],
+    L.add(id, { local: !o.sky, x: o.x, z: o.z, near: o.near || 150, high: o.high, cut: o.cut || [[o.x, o.z, 1.5]],
       shell: function (k) {
         o.T.forEach(function (t, i) { t[3].forEach(function (l, j) { k.prism(t[2], l[0], l[1], l[2], { fl: l[3] || 1, top: j === t[3].length - 1 ? 'gravel' : null, each: o.pick ? function (q, x0, z0, x1, z1) { var n = Math.hypot(x1 - x0, z1 - z0), s = o.pick(l[2], (z1 - z0) / n, (x0 - x1) / n, n, l, i); return s ? { s: s } : null; } : null }); }); });
         (o.bands || []).forEach(function (b) { D.band(k, o.T[b[0]][2], b[1], b[2], b[3]); }); (o.crowns || []).forEach(function (b) { D.crown(k, o.T[b[0]][2], b[1], b[2], b[3]); });

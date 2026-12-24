@@ -1,0 +1,45 @@
+list: y_film_80s
+# Name a movie from the 1980s
+
+[said]
+Back to the Future
+E.T.
+Ghostbusters
+--- 3
+The Karate Kid
+The Little Mermaid
+The Goonies
+The Empire Strikes Back
+Return of the Jedi
+Top Gun
+Raiders of the Lost Ark
+--- 10
+Ferris Bueller's Day Off
+Footloose
+The Princess Bride
+Batman
+Beetlejuice
+Honey, I Shrunk the Kids
+Big
+Annie
+Back to the Future Part II
+Indiana Jones and the Temple of Doom
+Who Framed Roger Rabbit
+The NeverEnding Story
+Labyrinth
+A Christmas Story
+Indiana Jones and the Last Crusade
+Tron
+Gremlins
+My Neighbor Totoro
+Flashdance
+Short Circuit
+--- 30
+
+[gem]
+Willow
+Time Bandits
+WarGames
+Flight of the Navigator
+Explorers
+Batteries Not Included

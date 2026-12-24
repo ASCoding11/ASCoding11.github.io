@@ -1,0 +1,38 @@
+list: y_texas
+# Name a food you would eat in Texas
+
+[said]
+barbecue
+brisket
+tacos
+--- 3
+steak
+chili
+ribs
+burgers
+breakfast tacos
+tex mex
+fajitas
+--- 10
+queso
+nachos
+texas toast
+enchiladas
+chicken fried steak
+tamales
+sausage
+pecan pie
+corn dogs
+beef
+kolaches
+cornbread
+frito pie
+burritos
+salsa
+
+[gem]
+king ranch chicken
+texas sheet cake
+cowboy caviar
+texas hash
+ruby red grapefruit

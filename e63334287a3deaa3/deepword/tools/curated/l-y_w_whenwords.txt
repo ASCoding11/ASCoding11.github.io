@@ -1,0 +1,47 @@
+list: y_w_whenwords
+# Name a word or phrase that says WHEN something happens (like SOON)
+
+[said]
+Later
+Now
+Today
+--- 3
+Tomorrow
+Yesterday
+Soon
+Never
+Always
+Before
+After
+--- 10
+Tonight
+Next week
+Then
+Sometimes
+Early
+Next year
+In a minute
+Right now
+Last week
+Midnight
+Noon
+Morning
+Night
+Weekend
+Monday
+Daily
+Afternoon
+Forever
+Last year
+Immediately
+--- 30
+
+[gem]
+Eventually
+Meanwhile
+Annually
+Once in a blue moon
+Fortnightly
+Previously
+Hitherto
+Simultaneously

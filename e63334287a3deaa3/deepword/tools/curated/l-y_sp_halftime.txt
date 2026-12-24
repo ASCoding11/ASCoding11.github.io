@@ -1,0 +1,47 @@
+list: y_sp_halftime
+# Name a singer, band or star who has performed at a Super Bowl halftime show or sung the national anthem there
+
+[said]
+Beyoncé
+Rihanna
+Bruno Mars
+--- 3
+Kendrick Lamar
+Usher
+Lady Gaga
+Katy Perry
+Michael Jackson
+Shakira
+Jennifer Lopez
+--- 10
+Prince
+Justin Timberlake
+Maroon 5
+The Weeknd
+Eminem
+Snoop Dogg
+Dr. Dre
+Coldplay
+Bad Bunny
+SZA
+Black Eyed Peas
+Janet Jackson
+Madonna
+Whitney Houston
+Mary J. Blige
+50 Cent
+Alicia Keys
+Red Hot Chili Peppers
+Paul McCartney
+U2
+--- 30
+
+[gem]
+Up with People
+Lenny Kravitz
+Chris Stapleton
+The Blues Brothers
+New Kids on the Block
+Left Shark
+Tom Petty
+Renée Fleming

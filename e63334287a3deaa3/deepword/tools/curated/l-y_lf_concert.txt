@@ -1,0 +1,52 @@
+list: y_lf_concert
+# Name something you'd see at a concert
+
+[said]
+Singer
+Band
+People
+--- 3
+Stage
+Microphone
+Lights
+Guitar
+Drums
+Speakers
+Dancers
+--- 10
+Phones
+Security
+Instruments
+Piano
+Taylor Swift
+Music
+Screens
+T-shirts
+Food
+Drinks
+Fireworks
+Smoke
+Glow sticks
+Tickets
+Dancing
+Celebrities
+Drummer
+Guitarist
+Signs
+Confetti
+--- 30
+
+[lure]
+Friendship bracelets
+Violin
+Lighters
+DJ
+Smoke machine
+
+[gem]
+Mosh pit
+Crowd surfer
+Setlist
+Roadie
+Opening act
+Encore

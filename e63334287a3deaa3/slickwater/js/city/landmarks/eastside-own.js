@@ -130,4 +130,48 @@
     k.at(); k.tube([[1841, 0.1, 918.5], [1841, 6, 918.5]], 0.07, 6, 'esWhite'); k.tube([[1841, 5.9, 918.5], [1841.8, 5.8, 919], [1843, 5.4, 919.8]], 0.26, 8, 'clothR'); k.solid(1841, 918.5, 0.12, 0.12, 0, 6);
     k.at(1822, 917.2, 0); V.rails(k, -8, 6, 0, 0.1, 1.2, { gap: 0.6 }); for (var i = 0; i < 5; i++) { k.at(); k.box(1842.6, 922 + i * 7, 0.25, 0.25, 0.1, 0.5, 'esGlowG', P0); }
   } });
+
+  // ------------------------------------------------------------------ 470 Park Avenue South, 31st to 32nd Street: the silk trade's two lofts of 1912, a foot painted white, and the bronze clock on it.
+  // The figures and the relief on the clock are our own; outlines and heights from the tiles, i.e. the scan of 2017
+  S('esSilk', { kind: 1, bay: 5.4, fh: 3.7, w: 4.1, h: 2.45, sill: 0.8, n: 3, mw: 0.16, dep: 0.3, px: 1, py: 2, fr: 0.05, tex: 'brickbuff', wall: '#9b8a70', mu: '#3f423f', bl: 0.35, e: 0.9 }); S('esSilkP', { kind: 0, tex: 'stucco', wall: '#b3a68e', rough: 0.8 });
+  S('esMilk', { kind: 1, bay: 5.4, fh: 8.6, w: 4, h: 6.6, sill: 0.5, n: 1, px: 3, py: 3, fr: 0.07, dep: 0.45, tex: 'stucco', wall: '#cbcac4', mu: '#2c2f30', bl: 0, lit: 2.4, e: 0.9, rough: 0.6, grit: 0.4 }); S('esMilkP', { kind: 0 }, 'esMilk'); S('esClock', { kind: 0, tex: 'stucco', wall: '#5b4e3c', metal: 0.55, rough: 0.42, grit: 0.5 }); S('esClockF', { kind: 0, tex: 'stucco', wall: '#8d7a5c', metal: 0.4, rough: 0.5, grit: 0.3 });
+  L.add('silk470', { local: true, x: 866, z: 1080, near: 150, high: 50, cut: [[865.1, 1067.5, 2], [859.8, 1096.2, 2]],
+    shell: function (k) {
+      var N = [854, 1049.7, 880.2, 1049.7, 880.2, 1083.5, 862.5, 1083.5, 862.5, 1080.5, 854, 1080.5], Q = [852.1, 1083.5, 880.2, 1083.5, 880.2, 1110, 849.2, 1110, 849.2, 1094, 852.1, 1094];
+      k.wall(880.2, 1049.7, 880.2, 1056.6, 0, 8.6, 'esMilkP', P0); k.wall(880.2, 1056.6, 880.2, 1083.5, 0, 8.6, 'esMilk', { fl: 1 }); k.prism(N, 0, 8.6, 'esMilk', { fl: 1, sides: [0, 2, 3, 4, 5] }); k.prism(Q, 0, 8.6, 'esMilk', { fl: 1 });
+      [[N, 46, 10], [Q, 61, 14]].forEach(function (b) { k.prism(b[0], 8.6, b[1], 'esSilk', { fl: b[2] }); k.cornice(b[0], 8.3, [[0, 0], [0.25, 0.1], [0.35, 0.5], [0.95, 0.8], [1.05, 1.15], [0, 1.4]], 'esMilkP'); k.cornice(b[0], b[1] - 4, [[0, 0], [0.3, 0.1], [0.3, 0.4], [0, 0.5]], 'esSilkP'); k.cornice(b[0], b[1] - 1.3, [[0, 0], [0.25, 0.2], [1, 0.9], [1.1, 1.3], [0, 1.6]], 'esSilkP'); k.cap(b[0], b[1], 'gravel'); });
+      k.box(858.4, 1057.1, 8.6, 14.8, 46, 49.9, 'esSilkP', { top: 'gravel' }); k.box(871.3, 1076.4, 17, 13, 46, 48.7, 'esSilkP', { top: 'gravel' }); k.box(862.5, 1096, 24, 20, 61, 64.1, 'esSilkP', { top: 'gravel' }); k.box(858.7, 1099.2, 9.6, 10.4, 64.1, 71.9, 'esSilkP', { top: 'gravel' });
+      // the clock's box, so that it is there from down the avenue
+      k.at(880.2, 1053.2, PI / 2); k.box(0, 0.55, 2.1, 0.9, 4.3, 6.6, 'esClock', P0); k.at();
+      k.solid(867.1, 1066.6, 13.1, 16.9, 0, 46); k.solid(865.4, 1096.7, 14.8, 13.2, 0, 61);
+    },
+    detail: function (k) {
+      k.at(880.2, 1053.2, PI / 2); var i, z = 1.0; V.slab(k, -1.15, 1.15, 6.55, 6.72, 1.12, 'esClock', { under: true }); V.slab(k, -1.15, 1.15, 4.2, 4.36, 1.12, 'esClock', { under: true }); V.slab(k, -0.8, 0.8, 3.95, 4.2, 0.95, 'esClock', { under: true });
+      V.disc(k, 0, 5.5, 0.84, z + 0.05, 'esClock', 28); V.disc(k, 0, 5.5, 0.74, z + 0.08, 'esClockF', 28); for (i = 0; i < 12; i++) { var a = i * PI / 6, r = i % 3 ? 0.56 : 0.5; V.stroke(k, Math.sin(a) * r, 5.5 + Math.cos(a) * r, Math.sin(a) * 0.67, 5.5 + Math.cos(a) * 0.67, i % 3 ? 0.05 : 0.08, z + 0.1, 'esDark'); }
+      V.stroke(k, 0, 5.5, -0.3, 5.75, 0.08, z + 0.12, 'esDark'); V.stroke(k, 0, 5.5, 0.12, 6.05, 0.06, z + 0.13, 'esDark'); V.disc(k, 0, 5.5, 0.07, z + 0.15, 'esDark', 10);
+      // leaves and berries in the corners, a braid below
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { var x = c[0] * 0.84, y = 5.45 + c[1] * 0.86; V.disc(k, x, y, 0.13, z + 0.07, 'esClockF', 8); [[0.3, 0.02], [0.04, 0.3], [0.2, 0.17]].forEach(function (d) { V.stroke(k, x, y, x - c[0] * d[0], y - c[1] * d[1], 0.08, z + 0.06, 'esClockF'); }); });
+      for (i = 0; i < 9; i++) V.disc(k, -0.96 + i * 0.24, 4.28, 0.08, 1.15, 'esClockF', 6);
+      // a spinner and a weaver, sitting back to back
+      [-1, 1].forEach(function (s) { var x = s * 0.62; k.box(x, 0.55, 0.42, 0.4, 6.72, 6.98, 'esClock', P0); k.lathe(x, 0.55, [[0.2, 6.98], [0.22, 7.15], [0.15, 7.45], [0.19, 7.62], [0.07, 7.72]], 8, 'esClock'); k.lathe(x, 0.55, [[0.02, 7.7], [0.11, 7.78], [0.12, 7.88], [0.02, 8]], 8, 'esClock');
+        k.tube([[x, 7.08, 0.62], [x + s * 0.34, 7.1, 0.66], [x + s * 0.4, 6.76, 0.66]], 0.09, 6, 'esClock'); k.tube([[x + s * 0.1, 7.56, 0.62], [x + s * 0.3, 7.36, 0.72], [x + s * 0.46, 7.46, 0.68]], 0.055, 5, 'esClock'); });
+      k.tube([[0.1, 6.75, 0.6], [1.12, 8.1, 0.62]], 0.03, 4, 'esClockF'); V.ring(k, -1.02, 7.44, 0.42, 0.06, 0.68, 'esClockF', { n: 12, inner: false }); k.at();
+    }
+  });
+
+  S('esCrystal', { kind: 1, bay: 1.5, fh: 3.6, w: 1.46, h: 3.5, sill: 0.05, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.03, wall: '#8d9ba3', mu: '#a9b6bc', gl: '#c6d8e1', tex: 'stucco', bl: 0.1, e: 0, lit: 0.8, f0: 0.22, metal: 0.4, rough: 0.25, grit: 0.1 });
+
+  // ------------------------------------------------------------------ the dark tower at 23rd and Lexington (121 East 22nd, 2019): a grid of deep windows that breaks up at the corner into folded glass
+  M.ew23e122 = { body: function (k, d, q) {
+    var c = 7.5, x = 1039.9, z = 1768.3, H = 77.7, P = [993.9, z, x - c, z, x - c, z + c, x, z + c, x, 1798, 1016.8, 1798, 1016.8, 1828.7, 993.9, 1828.7], i, n = 7, R = [], s = q.s.st;
+    O.eachWall(P, function (a, b, e, f) { if (Math.abs(a - x + c) < 0.1 && Math.abs(e - x + c) < 0.1 || Math.abs(b - z - c) < 0.1 && Math.abs(f - z - c) < 0.1) return; k.wall(a, b, e, f, 0, 5.5, 'esfGlass', { fl: 1 }); k.wall(a, b, e, f, 5.5, H, s, { fl: 21 }); }); k.cap(L.wound(P), H, 'gravel'); k.parapet(L.wound(P), H, 1, q.plain);
+    for (i = 0; i <= n; i++) { var o = i % 2 ? 0.2 : 5; R.push([[x - c, H * i / n, z], [x - o, H * i / n, z + o], [x, H * i / n, z + c]]); }
+    for (i = 0; i < n; i++) { var a = R[i], b = R[i + 1]; [[a[0], a[1], b[1]], [a[0], b[1], b[0]], [a[1], a[2], b[1]], [a[2], b[2], b[1]]].forEach(function (t) { var m = L.norm(L.cross([t[1][0] - t[0][0], t[1][1] - t[0][1], t[1][2] - t[0][2]], [t[2][0] - t[0][0], t[2][1] - t[0][1], t[2][2] - t[0][2]])); if (m[0] - m[2] < 0) { t = [t[0], t[2], t[1]]; m = [-m[0], -m[1], -m[2]]; } k.poly(t, 'esCrystal', { n: m, win: true }); }); }
+    k.poly([[x - c, H, z], [x - c, H, z + c], [x, H, z + c], R[n][1]], 'gravel', { n: [0, 1, 0] }); E.solid(k, [[0, H, d.t[0][2]]], 60);
+  } };
+
+  // ------------------------------------------------------------------ 15 Union Square West: the jeweler's cast-iron arches of 1870 stand behind black glass since 2008
+  M.ewUnionsquarewest15 = { detail: function (k, d) {
+    d.s.forEach(function (s) { if (s[3] < 14) return; O.front(k, s); var n = Math.round(s[3] / 4), w = (s[3] - 1) / n; for (var i = 0; i < n; i++) for (var f = 0; f < 4; f++) { var x = -s[3] / 2 + 0.5 + (i + 0.5) * w, y = 6.6 + f * 4.7; V.ring(k, x, y + 2.6, w - 1, 0.32, 0.07, 'esfMarbP', { n: 6, inner: false }); [-1, 1].forEach(function (e) { V.slab(k, x + e * (w / 2 - 0.34) - 0.16, x + e * (w / 2 - 0.34) + 0.16, y, y + 2.6, 0.07, 'esfMarbP', { noEnds: true, top: false }); }); } });
+  } };
 })();

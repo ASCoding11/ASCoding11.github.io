@@ -1,0 +1,43 @@
+list: y_sc_slippery
+# Name something slippery
+
+[said]
+ice
+banana peel
+soap
+--- 3
+fish
+water slide
+wet floor
+oil
+floor
+snow
+butter
+--- 10
+slide
+water
+eel
+mud
+slime
+ice skates
+bathtub
+pool deck
+lotion
+frog
+snake
+seaweed
+bowling alley
+rocks
+shampoo
+marble floor
+socks on wood floor
+
+[gem]
+black ice
+ball bearings
+Slip 'N Slide
+hagfish
+moss
+Teflon pan
+oyster
+otter

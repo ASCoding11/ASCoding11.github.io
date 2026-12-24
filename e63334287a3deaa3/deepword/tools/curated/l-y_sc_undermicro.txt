@@ -1,0 +1,47 @@
+list: y_sc_undermicro
+# Name something you might look at under a microscope
+
+[said]
+cells
+bacteria
+blood
+--- 3
+hair
+germs
+skin
+leaf
+plant cell
+bug
+onion skin
+--- 10
+pond water
+water
+ant
+dirt
+DNA
+amoeba
+animal cell
+salt
+cheek cells
+mold
+virus
+dust
+spit
+fingernail
+sand
+feather
+fly
+snowflake
+sugar
+flower
+--- 30
+
+[gem]
+tardigrade
+paramecium
+chromosomes
+dust mite
+lice
+yeast
+hydra
+euglena

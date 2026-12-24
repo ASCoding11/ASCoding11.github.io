@@ -1,0 +1,47 @@
+list: y_sc_makecry
+# Name something that can make you cry
+
+[said]
+onion
+sad movie
+pain
+--- 3
+death
+breakup
+laughing
+pet dying
+bully
+sad song
+stubbing your toe
+--- 10
+funeral
+losing
+broken bone
+bad grade
+wedding
+spicy food
+fear
+getting yelled at
+happiness
+book
+falling
+getting in trouble
+mean words
+saying goodbye
+stress
+allergies
+parents fighting
+friend moving away
+dust
+math
+--- 30
+
+[gem]
+Bing Bong
+Mufasa dying
+soldier coming home
+eyelash in your eye
+the start of Up
+Lego
+Old Yeller
+wind

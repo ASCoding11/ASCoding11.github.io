@@ -1,0 +1,42 @@
+list: y_song_90s
+# Name a hit song from the 1990s
+
+[said]
+My Heart Will Go On
+Wannabe
+...Baby One More Time
+--- 3
+I Want It That Way
+All Star
+I Will Always Love You
+Macarena
+Smells Like Teen Spirit
+All I Want for Christmas Is You
+Barbie Girl
+--- 10
+Wonderwall
+No Scrubs
+Believe
+Livin' la Vida Loca
+Everybody (Backstreet's Back)
+Waterfalls
+Man! I Feel Like a Woman!
+Torn
+MMMBop
+U Can't Touch This
+Ice Ice Baby
+You've Got a Friend in Me
+Genie in a Bottle
+Fantasy
+I Don't Want to Miss a Thing
+Vogue
+Gettin' Jiggy wit It
+What Is Love
+
+[gem]
+Cotton Eye Joe
+Blue (Da Ba Dee)
+Tubthumping
+Mambo No. 5
+Achy Breaky Heart
+Ironic

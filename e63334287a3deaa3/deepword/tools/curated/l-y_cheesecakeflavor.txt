@@ -1,0 +1,46 @@
+list: y_cheesecakeflavor
+# Name a cheesecake flavor
+
+[said]
+strawberry
+chocolate
+plain
+--- 3
+new york
+oreo
+blueberry
+cherry
+vanilla
+raspberry
+caramel
+--- 10
+pumpkin
+key lime
+turtle
+white chocolate raspberry
+lemon
+chocolate chip
+cookie dough
+red velvet
+reese's
+peanut butter
+godiva
+mango
+snickers
+banana
+tiramisu
+birthday cake
+s'mores
+brownie
+peach
+coffee
+--- 30
+
+[gem]
+basque
+japanese
+ube
+matcha
+pistachio
+goat cheese
+ricotta

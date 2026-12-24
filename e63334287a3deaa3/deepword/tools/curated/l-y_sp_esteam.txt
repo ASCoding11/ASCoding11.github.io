@@ -1,0 +1,47 @@
+list: y_sp_esteam
+# Name an esports team or gaming organization
+
+[said]
+FaZe Clan
+100 Thieves
+T1
+--- 3
+TSM
+Cloud9
+OpTic Gaming
+G2 Esports
+Team Liquid
+Sentinels
+Fnatic
+--- 10
+NRG
+Evil Geniuses
+Natus Vincere
+Dignitas
+Ghost Gaming
+Gen.G
+Luminosity Gaming
+XSET
+Paper Rex
+DRX
+LOUD
+Astralis
+Team Vitality
+Complexity
+Atlanta FaZe
+Spacestation Gaming
+Counter Logic Gaming
+Ninjas in Pyjamas
+Edward Gaming
+Golden Guardians
+--- 30
+
+[gem]
+Rogue
+London Spitfire
+San Francisco Shock
+Boston Uprising
+Mousesports
+Karmine Corp
+KT Rolster
+Team Secret

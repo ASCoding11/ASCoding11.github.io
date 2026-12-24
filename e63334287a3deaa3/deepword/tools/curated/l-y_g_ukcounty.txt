@@ -1,0 +1,46 @@
+list: y_g_ukcounty
+# Name a county in England, Scotland, Wales or Ireland
+
+[said]
+Kent
+Yorkshire
+Essex
+--- 3
+Cork
+Kerry
+Cornwall
+Devon
+Dublin
+Sussex
+Lancashire
+--- 10
+Surrey
+Norfolk
+Galway
+Suffolk
+Somerset
+Hampshire
+Dorset
+Derbyshire
+Cheshire
+Oxfordshire
+Donegal
+Berkshire
+Gloucestershire
+Mayo
+Worcestershire
+Wiltshire
+Nottinghamshire
+Limerick
+Cambridgeshire
+Hertfordshire
+--- 30
+
+[gem]
+Rutland
+Clackmannanshire
+Leitrim
+Carmarthenshire
+Offaly
+Northumberland
+Merionethshire

@@ -1,0 +1,44 @@
+list: y_g_pvz
+# Name a plant or a zombie from Plants vs. Zombies
+
+[said]
+Peashooter
+Sunflower
+Wall-nut
+--- 3
+Potato Mine
+Cherry Bomb
+Gargantuar
+Snow Pea
+Conehead Zombie
+Repeater
+Buckethead Zombie
+--- 10
+Chomper
+Squash
+Football Zombie
+Cabbage-pult
+Jalapeño
+Crazy Dave
+Zomboni
+Dr. Zomboss
+Torchwood
+Flag Zombie
+Melon-pult
+Lily Pad
+Puff-shroom
+Threepeater
+Cactus
+Tall-nut
+Bungee Zombie
+Corn-pult
+Zombie
+Pole Vaulting Zombie
+--- 30
+
+[gem]
+Dancing Zombie
+Marigold
+Gatling Pea
+Cob Cannon
+Imp

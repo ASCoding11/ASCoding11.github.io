@@ -1,0 +1,45 @@
+list: y_longnose
+# Name an animal with a trunk, a snout or a really long nose
+
+[said]
+Elephant
+Anteater
+Tapir
+--- 3
+Aardvark
+Mole
+Monkey
+Pig
+Dog
+Elephant seal
+Armadillo
+--- 10
+Mosquito
+Swordfish
+Horse
+Wolf
+Shrew
+Crocodile
+Moose
+Mouse
+Platypus
+Fox
+Seahorse
+Hedgehog
+Bear
+Rat
+Woodpecker
+Mammoth
+Warthog
+Toucan
+Camel
+
+[gem]
+Saiga antelope
+Echidna
+Gharial
+Solenodon
+Coati
+Bilby
+Bandicoot
+Elephantnose fish

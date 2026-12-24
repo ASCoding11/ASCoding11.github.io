@@ -1,0 +1,46 @@
+list: y_sp_realmadrid
+# Name a player who has played for Real Madrid
+
+[said]
+Cristiano Ronaldo
+Kylian Mbappé
+Vinícius Júnior
+--- 3
+Jude Bellingham
+Karim Benzema
+Luka Modrić
+Sergio Ramos
+Zinedine Zidane
+Gareth Bale
+Toni Kroos
+--- 10
+David Beckham
+Rodrygo
+Marcelo
+Iker Casillas
+Kaká
+Casemiro
+Trent Alexander-Arnold
+Thibaut Courtois
+Federico Valverde
+Endrick
+Arda Güler
+Eden Hazard
+Ronaldo Nazário
+Roberto Carlos
+Raúl
+Eduardo Camavinga
+James Rodríguez
+Raphaël Varane
+Antonio Rüdiger
+Ángel Di María
+--- 30
+
+[gem]
+Alfredo Di Stéfano
+Ferenc Puskás
+Hugo Sánchez
+Emilio Butragueño
+Clarence Seedorf
+Míchel Salgado
+Samuel Eto'o

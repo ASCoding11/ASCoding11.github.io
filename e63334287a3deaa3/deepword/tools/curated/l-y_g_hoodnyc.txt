@@ -1,0 +1,47 @@
+list: y_g_hoodnyc
+# Name a neighborhood in Brooklyn, Queens, the Bronx or Staten Island
+
+[said]
+Williamsburg
+Coney Island
+Flushing
+--- 3
+Bushwick
+Park Slope
+Astoria
+Bedford-Stuyvesant
+DUMBO
+Brooklyn Heights
+Long Island City
+--- 10
+Greenpoint
+Jamaica
+Forest Hills
+Crown Heights
+Bay Ridge
+Brighton Beach
+Flatbush
+Jackson Heights
+Riverdale
+Red Hook
+Fort Greene
+Bensonhurst
+Brownsville
+Sunset Park
+Fordham
+Far Rockaway
+Bayside
+Canarsie
+Sheepshead Bay
+Cobble Hill
+--- 30
+
+[gem]
+Gowanus
+Vinegar Hill
+Throgs Neck
+Tottenville
+Broad Channel
+Spuyten Duyvil
+Gerritsen Beach
+Dyker Heights

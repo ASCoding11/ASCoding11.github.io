@@ -1,0 +1,47 @@
+list: y_kidshate
+# Name a food that lots of kids refuse to eat
+
+[said]
+broccoli
+brussels sprouts
+spinach
+--- 3
+carrots
+vegetables
+peas
+asparagus
+green beans
+salad
+kale
+--- 10
+fish
+cauliflower
+mushrooms
+onions
+tomatoes
+celery
+liver
+eggplant
+cabbage
+beets
+olives
+pickles
+eggs
+meatloaf
+lima beans
+zucchini
+avocado
+beans
+sushi
+spicy food
+--- 30
+
+[gem]
+okra
+anchovies
+sardines
+sauerkraut
+blue cheese
+parsnips
+turnips
+rutabaga

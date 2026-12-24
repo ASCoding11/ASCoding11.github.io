@@ -1,0 +1,45 @@
+list: y_sp_pongword
+# Name a ping pong or badminton word
+
+[said]
+paddle
+net
+ball
+--- 3
+serve
+table
+racket
+shuttlecock
+smash
+rally
+spin
+--- 10
+backhand
+forehand
+point
+court
+topspin
+return
+backspin
+hit
+ping pong
+doubles
+singles
+slice
+game point
+drop shot
+white line
+rubber
+volley
+ace
+lob
+sidespin
+--- 30
+
+[gem]
+penhold grip
+expedite rule
+pimples
+hairpin net shot
+thomas cup
+loop

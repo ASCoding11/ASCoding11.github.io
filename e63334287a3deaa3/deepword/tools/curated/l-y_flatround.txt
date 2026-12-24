@@ -1,0 +1,43 @@
+list: y_flatround
+# Name an animal that is flat or round
+
+[said]
+Stingray
+Pufferfish
+Flounder
+--- 3
+Turtle
+Starfish
+Pig
+Hedgehog
+Manta ray
+Ladybug
+Jellyfish
+--- 10
+Sand dollar
+Penguin
+Fish
+Armadillo
+Hippo
+Crab
+Owl
+Hamster
+Pill bug
+Panda
+Bedbug
+Seal
+Halibut
+Guinea pig
+Tick
+Platypus
+Chick
+
+[gem]
+Ocean sunfish
+Pancake tortoise
+Sole
+Horseshoe crab
+Sea urchin
+Flatworm
+Discus
+Skate

@@ -1,0 +1,47 @@
+list: y_bearfood
+# Name something a bear eats
+
+[said]
+Honey
+Fish
+Berries
+--- 3
+Meat
+People
+Deer
+Bugs
+Nuts
+Fruit
+Rabbit
+--- 10
+Trash
+Plants
+Blueberries
+Grass
+Squirrel
+Leaves
+Bees
+Ants
+Seal
+Moose
+Acorns
+Picnic food
+Trout
+Apples
+Bamboo
+Marshmallows
+Mice
+Elk
+Hot dogs
+Birds
+--- 30
+
+[gem]
+Moths
+Grubs
+Pine nuts
+Dandelions
+Huckleberries
+Skunk cabbage
+Termites
+Sedges

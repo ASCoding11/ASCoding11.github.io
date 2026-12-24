@@ -1,0 +1,57 @@
+list: y_lf_ticket
+# Name something you need a ticket for
+
+[said]
+Movie
+Concert
+Football game
+--- 3
+Airplane
+Amusement park
+Disney World
+Baseball game
+Train
+Basketball game
+Bus
+--- 10
+Zoo
+Play
+Museum
+Raffle
+Super Bowl
+Circus
+Roller coaster
+Fair
+Sports
+Cruise
+Lottery
+Soccer game
+Opera
+Water park
+Hockey game
+Broadway show
+Festival
+Aquarium
+Parking
+Comedy show
+--- 30
+
+[lure]
+Ferry
+Magic show
+Olympics
+Taylor Swift concert
+Comic-Con
+Haunted house
+Ice skating rink
+Ferris wheel
+
+[gem]
+The coat check
+The deli counter
+Willy Wonka's factory
+The Polar Express
+The Hogwarts Express
+Space flight
+The World's Fair
+Hot air balloon ride

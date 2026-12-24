@@ -1,0 +1,47 @@
+list: y_sc_windmoves
+# Name something the wind can move or blow away
+
+[said]
+leaves
+kite
+hat
+--- 3
+paper
+hair
+trash
+umbrella
+flag
+tree
+clouds
+--- 10
+dust
+sand
+sailboat
+feather
+windmill
+balloon
+plastic bag
+seeds
+grass
+trash can
+dirt
+tumbleweed
+wind chimes
+tent
+snow
+money
+smoke
+napkin
+house
+plane
+--- 30
+
+[gem]
+weather vane
+toupee
+patio umbrella
+inflatable Santa
+homework
+trampoline
+Dorothy's house
+pinwheel

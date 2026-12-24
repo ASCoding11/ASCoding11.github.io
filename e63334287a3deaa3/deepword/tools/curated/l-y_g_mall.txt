@@ -1,0 +1,47 @@
+list: y_g_mall
+# Name a shopping mall or shopping center
+
+[said]
+Mall of America
+King of Prussia
+American Dream
+--- 3
+Galleria
+Dubai Mall
+West Edmonton Mall
+Rockefeller Center
+Hudson Yards
+The Grove
+Woodbury Common
+--- 10
+Disney Springs
+Tysons Corner
+Roosevelt Field
+South Coast Plaza
+Aventura Mall
+Westfield
+Harrods
+Garden State Plaza
+Mall at Millenia
+Lenox Square
+Sawgrass Mills
+Fashion Show Mall
+Caesars Forum
+Water Tower Place
+Copley Place
+Beverly Center
+Queens Center
+Woodfield Mall
+NorthPark Center
+Houston Galleria
+--- 30
+
+[gem]
+Galleria Vittorio Emanuele II
+Mall of the Emirates
+GUM
+Ala Moana Center
+Trafford Centre
+Bluewater
+Siam Paragon
+SM Mall of Asia

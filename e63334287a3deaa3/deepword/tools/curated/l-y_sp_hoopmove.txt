@@ -1,0 +1,46 @@
+list: y_sp_hoopmove
+# Name a basketball move, shot or play
+
+[said]
+slam dunk
+layup
+three-pointer
+--- 3
+crossover
+free throw
+dribble
+pass
+alley-oop
+fadeaway
+jump shot
+--- 10
+pick and roll
+euro step
+step back
+hook shot
+block
+steal
+behind the back
+spin move
+bounce pass
+chest pass
+between the legs
+rebound
+half-court shot
+pump fake
+finger roll
+bank shot
+reverse layup
+fast break
+ankle breaker
+tomahawk dunk
+--- 30
+
+[gem]
+sky hook
+dream shake
+shammgod
+give and go
+no-look pass
+tear drop
+windmill dunk

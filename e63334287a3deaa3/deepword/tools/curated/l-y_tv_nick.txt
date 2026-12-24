@@ -1,0 +1,45 @@
+list: y_tv_nick
+# Name a show from Nickelodeon or Nick Jr.
+
+[said]
+SpongeBob SquarePants
+iCarly
+Drake & Josh
+--- 3
+Victorious
+The Loud House
+PAW Patrol
+Dora the Explorer
+Avatar: The Last Airbender
+The Fairly OddParents
+Rugrats
+--- 10
+Henry Danger
+The Thundermans
+Blue's Clues
+Jimmy Neutron
+Danny Phantom
+Big Time Rush
+Zoey 101
+Hey Arnold!
+Sam & Cat
+Go, Diego, Go!
+Kenan & Kel
+Ned's Declassified School Survival Guide
+Bubble Guppies
+Wonder Pets
+The Backyardigans
+All That
+Game Shakers
+Peppa Pig
+The Casagrandes
+Ni Hao, Kai-Lan
+--- 30
+
+[gem]
+Rocko's Modern Life
+Aaahh!!! Real Monsters
+The Angry Beavers
+Clarissa Explains It All
+Legends of the Hidden Temple
+ChalkZone

@@ -1,0 +1,37 @@
+list: y_g_ma
+# Name a city or town in Massachusetts
+
+[said]
+Boston
+Cambridge
+Salem
+--- 3
+Worcester
+Springfield
+Plymouth
+Lexington
+Concord
+Quincy
+Lowell
+--- 10
+Foxborough
+Newton
+Amherst
+Brookline
+Framingham
+Gloucester
+New Bedford
+Fall River
+Somerville
+Waltham
+Provincetown
+Nantucket
+Lynn
+Brockton
+
+[gem]
+Marblehead
+Sturbridge
+Stockbridge
+Chicopee
+Belchertown

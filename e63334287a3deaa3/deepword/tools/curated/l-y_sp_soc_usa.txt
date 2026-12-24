@@ -1,0 +1,46 @@
+list: y_sp_soc_usa
+# Name a soccer player from the United States
+
+[said]
+Christian Pulisic
+Alex Morgan
+Megan Rapinoe
+--- 3
+Mia Hamm
+Weston McKennie
+Tyler Adams
+Clint Dempsey
+Landon Donovan
+Tim Howard
+Gio Reyna
+--- 10
+Folarin Balogun
+Timothy Weah
+Hope Solo
+Carli Lloyd
+Trinity Rodman
+Matt Turner
+Rose Lavelle
+Sergiño Dest
+Abby Wambach
+Antonee Robinson
+Freddy Adu
+Ricardo Pepi
+Yunus Musah
+Sophia Smith
+Brenden Aaronson
+Mallory Swanson
+Jozy Altidore
+Cavan Sullivan
+Michael Bradley
+Alexi Lalas
+--- 30
+
+[gem]
+Cobi Jones
+Brian McBride
+Eric Wynalda
+Joe Gaetjens
+Kasey Keller
+Kristine Lilly
+Tab Ramos

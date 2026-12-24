@@ -1,0 +1,3 @@
+/* Deepword answer data for the year's questions: hand-written answers and free data (see tools/SOURCES.md). */
+DW_EXT.add("y_w_twoletters","Hi;No;Me;We;Go;Up;Be;Is;It;In;On;At;As;If;My;He;So;To;Do;Of;Or;By;Us;An;Am;Oh;OK;Ox;Ad;Yo;Qi;Za;Xi;Ex;Aa;Jo;Ow;Pi;Ab;Ae;Ag;Ah;Ai;Al;Ar;Aw;Ax;Ay;Ba;Bi;Bo;Da;De;Di;Ea;Ed;Ee;Ef;Eh;El;Em;En;Er;Es;Et;Ew;Fa;Fe;Fi;Fy;Gi;Gu;Ha;Hm;Ho;Id;Io;Ja;Ka;Ki;Ko;Ky;La;Li;Lo;Ma;Mi;Mm;Mu;Na;Ne;Nu;Ny;Ob;Od;Oe;Oi;Om;Op;Os;Ou;Oy;Pa;Pe;Po;Re;Sh;Si;St;Ta;Te;Ti;Uh;Um;Un;Ur;Ut;Wo;Xu;Ya;Ye;Yu;Zo;mo","");
+DW_EXT.rank&&DW_EXT.rank("y_w_twoletters",{v:1,s:"hi;no;me;we;go;up;be;is;it;in;on;at;as;if;my;he;so;to;do;of;or;by;us;an;am;oh;ok;ox;ad;yo",g:"qi;za;xi;ex;aa;jo;ow;pi"});

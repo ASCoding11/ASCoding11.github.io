@@ -1,0 +1,47 @@
+list: y_sc_always
+# Name something that is always moving
+
+[said]
+Earth
+ocean
+heart
+--- 3
+water
+clock
+sun
+time
+blood
+river
+waves
+--- 10
+planets
+Moon
+shark
+clouds
+wind
+air
+lungs
+eyes
+brain
+little kids
+cars
+people
+wheels
+stars
+ants
+space
+satellites
+galaxy
+fish
+hands of a clock
+--- 30
+
+[gem]
+tectonic plates
+comet
+Niagara Falls
+the hamster in the middle of the night
+New York City
+electrons
+Milky Way
+tide

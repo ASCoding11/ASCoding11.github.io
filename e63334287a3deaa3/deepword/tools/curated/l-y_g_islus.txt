@@ -1,0 +1,46 @@
+list: y_g_islus
+# Name an island in the United States
+
+[said]
+Maui
+Oahu
+Hawaii
+--- 3
+Long Island
+Manhattan
+Ellis Island
+Kauai
+Alcatraz
+Staten Island
+Liberty Island
+--- 10
+Key West
+Catalina Island
+Nantucket
+Martha's Vineyard
+Galveston
+Mackinac Island
+Roosevelt Island
+Kodiak Island
+Molokai
+Lanai
+Rikers Island
+Coney Island
+Hilton Head
+Block Island
+Puerto Rico
+Guam
+Marco Island
+Governors Island
+Roanoke Island
+Whidbey Island
+--- 30
+
+[gem]
+Assateague
+Niihau
+Isle Royale
+Chincoteague
+Sanibel
+Mount Desert Island
+Plum Island

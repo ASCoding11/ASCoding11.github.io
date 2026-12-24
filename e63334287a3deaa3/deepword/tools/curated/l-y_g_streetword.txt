@@ -1,0 +1,47 @@
+list: y_g_streetword
+# Name a word for a kind of street or road (like Avenue or Lane)
+
+[said]
+Street
+Road
+Avenue
+--- 3
+Lane
+Boulevard
+Drive
+Court
+Way
+Place
+Highway
+--- 10
+Circle
+Alley
+Freeway
+Terrace
+Parkway
+Trail
+Path
+Cul-de-sac
+Route
+Square
+Interstate
+Expressway
+Turnpike
+Broadway
+Crescent
+Loop
+Driveway
+Bridge
+Dead End
+Plaza
+--- 30
+
+[gem]
+Causeway
+Mews
+Esplanade
+Promenade
+Cartway
+Roundabout
+Byway
+Autobahn

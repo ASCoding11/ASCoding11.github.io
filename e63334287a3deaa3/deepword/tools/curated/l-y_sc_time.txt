@@ -1,0 +1,45 @@
+list: y_sc_time
+# Name something people use to measure time, or a unit of time
+
+[said]
+clock
+hour
+minute
+--- 3
+second
+watch
+day
+year
+month
+week
+decade
+--- 10
+stopwatch
+century
+timer
+millisecond
+phone
+sundial
+hourglass
+alarm clock
+millennium
+calendar
+Apple Watch
+wristwatch
+season
+nanosecond
+New Year's Eve ball
+Sun
+grandfather clock
+fortnight
+weekend
+
+[gem]
+Stonehenge
+Big Ben
+jiffy
+eon
+water clock
+leap year
+atomic clock
+metronome

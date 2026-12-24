@@ -1,0 +1,46 @@
+list: y_sp_soc_netherlands
+# Name a soccer player from the Netherlands
+
+[said]
+Virgil van Dijk
+Memphis Depay
+Cody Gakpo
+--- 3
+Frenkie de Jong
+Arjen Robben
+Johan Cruyff
+Robin van Persie
+Matthijs de Ligt
+Xavi Simons
+Wesley Sneijder
+--- 10
+Nathan Aké
+Donny van de Beek
+Denzel Dumfries
+Ruud Gullit
+Edwin van der Sar
+Marco van Basten
+Ryan Gravenberch
+Dennis Bergkamp
+Tijjani Reijnders
+Klaas-Jan Huntelaar
+Jurriën Timber
+Dirk Kuyt
+Ruud van Nistelrooy
+Georginio Wijnaldum
+Micky van de Ven
+Clarence Seedorf
+Wout Weghorst
+Jeremie Frimpong
+Vivianne Miedema
+Daley Blind
+--- 30
+
+[gem]
+Frank Rijkaard
+Patrick Kluivert
+Edgar Davids
+Johan Neeskens
+Lieke Martens
+Rafael van der Vaart
+Jaap Stam

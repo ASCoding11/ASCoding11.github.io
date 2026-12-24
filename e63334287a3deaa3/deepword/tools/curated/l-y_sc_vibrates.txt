@@ -1,0 +1,47 @@
+list: y_sc_vibrates
+# Name something that vibrates, buzzes or shakes
+
+[said]
+phone
+bee
+electric toothbrush
+--- 3
+earthquake
+massager
+guitar
+washing machine
+alarm clock
+speaker
+dog
+--- 10
+game controller
+car
+drum
+blender
+milkshake
+doorbell
+razor
+tambourine
+maraca
+buzzer
+hands
+leaf
+fly
+mosquito
+tuning fork
+plane
+Jell-O
+massage chair
+lawn mower
+dryer
+--- 30
+
+[gem]
+hummingbird
+cat purring
+jackhammer
+rattlesnake
+vocal cords
+cicada
+electric football game
+Etch A Sketch

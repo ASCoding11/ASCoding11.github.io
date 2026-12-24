@@ -1,0 +1,6 @@
+prompt: 1773 | Name a word with a short day name hiding inside it (MON, TUE, WED, THU, FRI, SAT or SUN), like MONkey
+
+[gem]
+frigate
+satsuma
+refried

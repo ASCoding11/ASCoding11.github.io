@@ -1,0 +1,47 @@
+list: y_woodsanimals
+# Name an animal that lives in the woods
+
+[said]
+Deer
+Bear
+Squirrel
+--- 3
+Fox
+Wolf
+Owl
+Rabbit
+Raccoon
+Bird
+Moose
+--- 10
+Chipmunk
+Skunk
+Coyote
+Snake
+Hedgehog
+Mouse
+Frog
+Mountain lion
+Elk
+Bobcat
+Woodpecker
+Porcupine
+Badger
+Opossum
+Turkey
+Spider
+Wild boar
+Beaver
+Tick
+Lynx
+--- 30
+
+[gem]
+Pine marten
+Fisher
+Dormouse
+Wood thrush
+Woodcock
+Salamander
+Stag beetle
+Ruffed grouse

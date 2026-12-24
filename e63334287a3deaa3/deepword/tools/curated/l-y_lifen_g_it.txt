@@ -1,0 +1,56 @@
+list: y_lifen_g_it
+# Name an Italian first name (like Giovanni)
+
+[said]
+Mario
+Luigi
+Giovanni
+--- 3
+Antonio
+Marco
+Leonardo
+Lorenzo
+Isabella
+Vincenzo
+Maria
+--- 10
+Luca
+Francesca
+Angelo
+Sofia
+Matteo
+Giuseppe
+Francesco
+Alessandro
+Romeo
+Roberto
+Dante
+Paolo
+Gianna
+Giorgio
+Pietro
+Nico
+Enzo
+Carlo
+Bianca
+Gabriella
+--- 30
+
+[lure]
+Michelangelo
+Donatello
+Fabio
+Gino
+Rocco
+Bella
+Alfredo
+
+[gem]
+Raffaello
+Ludovico
+Guido
+Ottavia
+Fiorella
+Umberto
+Donatella
+Giacomo

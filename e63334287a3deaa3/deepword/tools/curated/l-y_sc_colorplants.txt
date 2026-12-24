@@ -1,0 +1,44 @@
+list: y_sc_colorplants
+# Name a plant or flower with a color in its name
+
+[said]
+bluebell
+lavender
+violet
+--- 3
+bluebonnet
+blueberry
+blackberry
+redwood
+black-eyed Susan
+blue spruce
+white oak
+--- 10
+goldenrod
+orange tree
+red maple
+African violet
+rose
+white pine
+silver maple
+red oak
+yellow rose
+red rose
+greenbrier
+marigold
+pink lady's slipper
+black walnut
+golden barrel cactus
+white clover
+purple coneflower
+red clover
+
+[gem]
+blue-eyed grass
+black locust
+golden rain tree
+silver dollar plant
+yellow lady's slipper
+blackthorn
+bluestem
+whitebeam

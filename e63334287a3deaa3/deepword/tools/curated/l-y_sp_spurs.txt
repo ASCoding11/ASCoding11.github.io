@@ -1,0 +1,47 @@
+list: y_sp_spurs
+# Name a player who has played for Tottenham Hotspur
+
+[said]
+Harry Kane
+Son Heung-min
+Gareth Bale
+--- 3
+Dele Alli
+Hugo Lloris
+James Maddison
+Christian Eriksen
+Cristian Romero
+Richarlison
+Luka Modrić
+--- 10
+Micky van de Ven
+Dejan Kulusevski
+Lucas Moura
+Pedro Porro
+Jan Vertonghen
+Eric Dier
+Brennan Johnson
+Clint Dempsey
+Peter Crouch
+Kieran Trippier
+Toby Alderweireld
+Guglielmo Vicario
+Jermain Defoe
+Dominic Solanke
+Xavi Simons
+Ben Davies
+Rafael van der Vaart
+Oliver Skipp
+Robbie Keane
+Pierre-Emile Højbjerg
+--- 30
+
+[gem]
+Jimmy Greaves
+Glenn Hoddle
+Ossie Ardiles
+Jürgen Klinsmann
+Ledley King
+Danny Blanchflower
+David Ginola
+Ricky Villa

@@ -1,0 +1,52 @@
+list: y_lf_drugstore
+# Name something you'd buy at a drugstore or pharmacy
+
+[said]
+Medicine
+Band-Aids
+Candy
+--- 3
+Vitamins
+Cough drops
+Toothpaste
+Toothbrush
+Shampoo
+Tylenol
+Makeup
+--- 10
+Soap
+Cough syrup
+Tissues
+Gum
+Deodorant
+Snacks
+Chapstick
+Allergy medicine
+Pads
+Cards
+Toilet paper
+Lotion
+Sunscreen
+Water
+Nail polish
+Thermometer
+Razors
+Hand sanitizer
+Magazines
+Diapers
+--- 30
+
+[lure]
+Eye drops
+Neosporin
+Gift cards
+Photo prints
+Vicks
+
+[gem]
+Reading glasses
+Cotton balls
+Epsom salt
+Heating pad
+Crutches
+Antacid

@@ -1,0 +1,46 @@
+list: y_syrupsweet
+# Name a kind of syrup, or a sweetener
+
+[said]
+maple syrup
+sugar
+honey
+--- 3
+chocolate syrup
+brown sugar
+strawberry syrup
+caramel
+corn syrup
+powdered sugar
+agave
+--- 10
+stevia
+blueberry syrup
+splenda
+vanilla syrup
+cane sugar
+white sugar
+pancake syrup
+molasses
+sweet n low
+simple syrup
+cough syrup
+equal
+raspberry syrup
+mrs. butterworth's
+coconut sugar
+cinnamon sugar
+artificial sweetener
+hazelnut syrup
+boysenberry syrup
+sugar free syrup
+--- 30
+
+[gem]
+birch syrup
+date syrup
+sorghum
+muscovado
+turbinado
+golden syrup
+jaggery

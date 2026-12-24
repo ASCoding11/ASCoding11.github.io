@@ -1,0 +1,53 @@
+list: y_lf_incar
+# Name something you'd find inside a car
+
+[said]
+Steering wheel
+Seats
+Radio
+--- 3
+Seat belt
+Brake
+Gas pedal
+People
+Trash
+Windows
+Keys
+--- 10
+Mirror
+Engine
+Phone
+Cup holder
+Food
+Air freshener
+Glove box
+Sunglasses
+Air bag
+Dashboard
+Trunk
+Doors
+Water bottle
+Umbrella
+Money
+Tissues
+Insurance card
+GPS
+Air conditioner
+Gear shift
+--- 30
+
+[lure]
+Ice scraper
+Reusable bags
+Napkins
+Sun visor
+Floor mats
+Horn
+
+[gem]
+Fuzzy dice
+Owner's manual
+Sunroof
+Jumper cables
+Parking pass
+Hula girl

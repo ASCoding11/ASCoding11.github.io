@@ -1,0 +1,57 @@
+list: y_lf_badhabit
+# Name a bad habit
+
+[said]
+Biting nails
+Smoking
+Swearing
+--- 3
+Picking your nose
+Lying
+Procrastinating
+Overeating
+Staying up late
+Cracking knuckles
+Being late
+--- 10
+Eating junk food
+Interrupting
+Too much screen time
+Chewing with your mouth open
+Not brushing teeth
+Spending too much money
+Stealing
+Being lazy
+Gossiping
+Burping
+Spitting
+Talking with your mouth full
+Biting your lip
+Not washing hands
+Leaving the toilet seat up
+Not cleaning up
+Slouching
+Snacking
+Thumb sucking
+Chewing on pencils
+--- 30
+
+[lure]
+Doomscrolling
+Tapping your foot
+Littering
+Not listening
+Oversleeping
+Bragging
+Skipping school
+Complaining
+
+[gem]
+Double dipping
+Hitting the snooze button
+Twirling your hair
+Skipping breakfast
+Drinking from the carton
+Texting and driving
+Talking during movies
+Peeling scabs

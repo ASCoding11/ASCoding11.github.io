@@ -1,0 +1,43 @@
+list: y_sc_bodymakes
+# Name something your body makes
+
+[said]
+blood
+sweat
+spit
+--- 3
+tears
+snot
+hair
+earwax
+skin
+babies
+gas
+--- 10
+energy
+heat
+cells
+burps
+hormones
+oil
+bile
+insulin
+bones
+nails
+stomach acid
+antibodies
+noise
+drool
+dandruff
+adrenaline
+red blood cells
+
+[gem]
+eye boogers
+vitamin D
+melatonin
+carbon dioxide
+keratin
+goosebumps
+hiccups
+plasma

@@ -1,0 +1,53 @@
+list: y_lifen_restjobs
+# Name a job in a restaurant or kitchen (like waiter)
+
+[said]
+Waiter
+Chef
+Cook
+--- 3
+Host
+Dishwasher
+Manager
+Cashier
+Busboy
+Baker
+Janitor
+--- 10
+Owner
+Sous chef
+Barista
+Delivery driver
+Pastry chef
+Pizza maker
+Line cook
+Greeter
+Fry cook
+Food runner
+Sushi chef
+Head chef
+Drive-thru worker
+Burger flipper
+Caterer
+Ice cream scooper
+Head waiter
+Prep cook
+Butcher
+Customer service
+--- 30
+
+[lure]
+Valet
+Food critic
+Sandwich maker
+Table wiper
+
+[gem]
+Maître d'
+Saucier
+Carhop
+Expediter
+Soda jerk
+Hibachi chef
+Short-order cook
+Garde manger

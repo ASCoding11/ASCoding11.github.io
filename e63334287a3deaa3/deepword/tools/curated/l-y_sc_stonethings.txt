@@ -1,0 +1,44 @@
+list: y_sc_stonethings
+# Name something made of stone, brick or concrete
+
+[said]
+house
+castle
+statue
+--- 3
+wall
+pyramid
+sidewalk
+chimney
+driveway
+bridge
+road
+--- 10
+Great Wall of China
+school
+building
+fireplace
+Mount Rushmore
+dam
+tombstone
+Stonehenge
+parking lot
+skate park
+fountain
+church
+swimming pool
+stairs
+tower
+well
+basement
+path
+
+[gem]
+Easter Island head
+Sphinx
+curling stone
+millstone
+Machu Picchu
+gargoyle
+pizza oven
+obelisk

@@ -1,0 +1,44 @@
+list: y_sp_john
+# Name an athlete whose first name is John, Jon, Johnny, Jack, Jackie or Sean (however it is spelled)
+
+[said]
+John Cena
+Jackie Robinson
+Jack Nicklaus
+--- 3
+John McEnroe
+John Stockton
+Shaun White
+John Elway
+Jon Rahm
+John Wall
+John Terry
+--- 10
+Jack Grealish
+Jack Johnson
+Jackie Joyner-Kersee
+John Madden
+Shawn Johnson
+Johnny Unitas
+Johnny Weir
+John Daly
+Shawn Michaels
+Jack Hughes
+John Stones
+Sean O'Malley
+Shawn Kemp
+John Riggins
+Jack Lambert
+Johnny Bench
+John Tavares
+Shaun Alexander
+
+[gem]
+John Smoltz
+Jackie Stewart
+Jack Dempsey
+John Starks
+Shawn Marion
+John Havlicek
+Johnny Damon
+Jon Lester

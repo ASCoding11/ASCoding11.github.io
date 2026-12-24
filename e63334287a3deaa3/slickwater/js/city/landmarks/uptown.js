@@ -98,7 +98,8 @@
     shell: function (k) {
       k.prism([-258.5, 1000, -240, 982, -130, 982, -112, 1000, -83.4, 1000, -83.4, 1090, -258.5, 1100], 0, 7.4, 'drumGlass', { fl: 1, t: 1 }); k.cap([-258.5, 1000, -240, 982, -130, 982, -112, 1000, -83.4, 1000, -83.4, 1090, -258.5, 1100], 7.4, 'gravel');
       k.at(-185.5, 1041, 0); k.flood = ['#cfe0ff', 0.35, 0.5, 6, 46]; k.lathe(0, 0, [[62, 7.4], [62, 12]], 64, 'drumGlass', { win: 390 }); k.lathe(0, 0, [[62, 12], [66.5, 12], [66.5, 13]], 64, 'drumP'); k.lathe(0, 0, [[66.5, 13], [66.5, 41]], 64, 'drum', { win: 4.35 * 96 }); k.lathe(0, 0, [[66.5, 41], [67.3, 41], [67.3, 45.6], [64, 45.6], [64, 44.4]], 64, 'drumP'); k.lathe(0, 0, [[64, 44.4], [30, 42.4], [0, 42]], 48, 'gravel'); for (var i = 0; i < 48; i++) { var a = i / 48 * PI * 2; k.box(Math.sin(a) * 64.6, Math.cos(a) * 64.6, 1.1, 1.3, 7.4, 13, 'drumP', { yaw: a, plain: true }); }
-      k.flood = null; for (i = 0; i < 6; i++) k.solid(-185.5, 1041, 64.5 * Math.cos(PI / 12), 64.5 * Math.sin(PI / 12), 0, 44, i * PI / 6); k.solid(-172, 1041, 86, 40, 0, 7.4);
+      k.flood = null; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { var x = c[0] * 49.6, z = c[1] * 48.6, yaw = c[0] * c[1] > 0 ? PI / 4 : -PI / 4; k.box(x, z, 23, 15, 0, 40.2, 'drumP', { yaw: yaw, top: 'gravel' }); k.solid(-185.5 + x, 1041 + z, 11.5, 7.5, 0, 40.2, yaw); });   // the four corners with the stairs in them, seen in the laser scan
+      for (i = 0; i < 6; i++) k.solid(-185.5, 1041, 64.5 * Math.cos(PI / 12), 64.5 * Math.sin(PI / 12), 0, 44, i * PI / 6); k.solid(-172, 1041, 86, 40, 0, 7.4);
     }
   });
 

@@ -1,0 +1,41 @@
+list: y_g_mtus
+# Name a mountain in the United States
+
+[said]
+Mount Rushmore
+Denali
+Mount Rainier
+--- 3
+Mount St. Helens
+Pikes Peak
+Mount Hood
+Mount Washington
+Mauna Kea
+Mauna Loa
+Mount Whitney
+--- 10
+Half Dome
+El Capitan
+Grand Teton
+Stone Mountain
+Mount Shasta
+Mount Mitchell
+Mount Elbert
+Old Rag
+Clingmans Dome
+Mount Baker
+Longs Peak
+Mount Marcy
+Lookout Mountain
+Kilauea
+Camelback Mountain
+Mount Katahdin
+Diamond Head
+
+[gem]
+Mount Mansfield
+Devils Tower
+Humphreys Peak
+Cadillac Mountain
+Maroon Bells
+Mount Greylock

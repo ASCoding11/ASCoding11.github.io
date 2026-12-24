@@ -1,0 +1,43 @@
+list: y_pinkpurple
+# Name a pink or purple animal
+
+[said]
+Pig
+Flamingo
+Fish
+--- 3
+Worm
+Jellyfish
+Dolphin
+Shrimp
+Octopus
+Axolotl
+Bird
+--- 10
+Starfish
+Butterfly
+Squid
+Naked mole rat
+Spoonbill
+Cat
+Betta fish
+Frog
+Parrot
+Snake
+Crab
+Coral
+Galah
+Mouse
+Sea anemone
+Sea urchin
+Beetle
+
+[gem]
+Pink fairy armadillo
+Purple martin
+Orchid mantis
+Dumbo octopus
+Pygmy seahorse
+Purple finch
+Hairy squat lobster
+Pink pigeon

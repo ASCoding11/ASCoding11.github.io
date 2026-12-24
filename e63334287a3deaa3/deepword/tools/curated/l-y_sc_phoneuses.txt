@@ -1,0 +1,47 @@
+list: y_sc_phoneuses
+# Name something you can do with a smartphone besides calling someone
+
+[said]
+text
+play games
+take pictures
+--- 3
+watch videos
+listen to music
+take selfies
+browse the internet
+watch TikTok
+use the calculator
+email
+--- 10
+FaceTime
+set an alarm
+use maps
+check the weather
+use the flashlight
+check the time
+order food
+shop online
+record video
+watch Netflix
+read
+do homework
+use social media
+set a timer
+pay for things
+take notes
+Google something
+use Snapchat
+look up answers
+edit photos
+--- 30
+
+[gem]
+measure something
+translate a sign
+unlock a car
+identify a song
+find a lost phone
+count your steps
+board a plane
+scan a QR code

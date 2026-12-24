@@ -1,0 +1,54 @@
+list: y_lifen_s_de
+# Name a German last name (like Schmidt)
+
+[said]
+Schmidt
+Muller
+Schneider
+--- 3
+Fischer
+Weber
+Wagner
+Becker
+Hoffman
+Schultz
+Klein
+--- 10
+Schwartz
+Zimmerman
+Bauer
+Meyer
+Kaiser
+Schumacher
+Schroeder
+Schafer
+Koch
+Einstein
+Keller
+Wolf
+Kruger
+Beethoven
+Bach
+Braun
+Schweitzer
+Lang
+Schubert
+Merkel
+--- 30
+
+[lure]
+Klum
+Neumann
+Steinbeck
+Schwarzenegger
+Schrute
+
+[gem]
+Steinmetz
+Gutenberg
+Oppenheimer
+Zuckerberg
+Kohler
+Messerschmidt
+Baumgartner
+Roentgen

@@ -1,0 +1,57 @@
+list: y_lf_sizes
+# Name something that comes in different sizes
+
+[said]
+Shoes
+Clothes
+Shirts
+--- 3
+Pants
+Drinks
+Cups
+Socks
+Hats
+Boxes
+Beds
+--- 10
+Dress
+Rings
+People
+Dogs
+Pizza
+Underwear
+Batteries
+Paper
+Coffee
+TVs
+Fries
+Diapers
+Balls
+Bags
+Bowls
+Cars
+Trees
+Jackets
+Eggs
+Bottles
+--- 30
+
+[lure]
+Ice cream cones
+Popcorn at the movies
+Leashes
+Gloves
+Bikes
+Belts
+Pots and pans
+Envelopes
+
+[gem]
+Russian nesting dolls
+Screwdrivers
+Planets
+Halloween candy bars
+Knitting needles
+Bowling balls
+Fonts
+Measuring spoons

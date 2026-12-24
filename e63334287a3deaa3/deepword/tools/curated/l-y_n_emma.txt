@@ -1,0 +1,29 @@
+list: y_n_emma
+# Name a famous person called Emma, Emily or Emilia
+
+[said]
+Emma Watson
+Emma Stone
+Emma Roberts
+--- 3
+Emily Blunt
+Emily Dickinson
+Emma Chamberlain
+Emma Thompson
+Emilia Clarke
+Emma Myers
+Emma Raducanu
+--- 10
+Emily Brontë
+Emma Mackey
+Emma Corrin
+Emily Deschanel
+Emma Bunton
+Emily Post
+Emma Lazarus
+
+[gem]
+Emily Davison
+Emma Kenney
+Emma Coburn
+Emily Mortimer

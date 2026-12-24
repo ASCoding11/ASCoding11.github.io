@@ -1,0 +1,42 @@
+list: y_rabbits
+# Name a rabbit or hare (wild kinds, pet breeds and famous bunnies all count)
+
+[said]
+Easter Bunny
+Bugs Bunny
+Bunny
+--- 3
+Jackrabbit
+Hare
+Cottontail
+Peter Rabbit
+Lop
+Snowshoe hare
+Thumper
+--- 10
+Energizer Bunny
+Flemish Giant
+Judy Hopps
+White Rabbit
+Roger Rabbit
+Arctic hare
+Dutch rabbit
+March Hare
+Trix Rabbit
+Velveteen Rabbit
+Angora
+Dwarf rabbit
+Mini Lop
+Lola Bunny
+Lionhead
+Snowball
+
+[gem]
+Velveteen Lop
+Harlequin rabbit
+Miffy
+Volcano rabbit
+Lagomorph
+Checkered Giant
+English Spot
+Pygmy rabbit

@@ -1,0 +1,36 @@
+list: y_g_greece
+# Name a city or town in Greece
+
+[said]
+Athens
+Sparta
+Thessaloniki
+--- 3
+Corinth
+Olympia
+Delphi
+Patras
+Heraklion
+Thebes
+Rhodes
+--- 10
+Marathon
+Argos
+Piraeus
+Chania
+Corfu
+Mykonos
+Oia
+Fira
+Larissa
+Volos
+Kalamata
+Ioannina
+Santorini
+
+[gem]
+Nafplio
+Kavala
+Rethymno
+Monemvasia
+Kalabaka

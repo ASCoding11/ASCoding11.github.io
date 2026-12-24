@@ -1,0 +1,6 @@
+prompt: 1776 | Name a word that ends in -ic (like MAGIC)
+
+[gem]
+quixotic
+laconic
+formic

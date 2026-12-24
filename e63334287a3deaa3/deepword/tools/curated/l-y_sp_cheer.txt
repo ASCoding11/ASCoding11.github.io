@@ -1,0 +1,45 @@
+list: y_sp_cheer
+# Name something a cheerleader does, says or uses
+
+[said]
+pom poms
+flips
+cheer
+--- 3
+jump
+kick
+pyramid
+megaphone
+splits
+cartwheel
+skirt
+--- 10
+uniform
+yell
+dance
+bow
+back handspring
+toe touch
+chant
+tumble
+smile
+go team
+stunt
+clap
+spirit
+sign
+routine
+flyer
+give me a
+ribbon
+lift
+hands on hips
+--- 30
+
+[gem]
+herkie
+basket toss
+liberty
+round-off
+scorpion
+ready okay

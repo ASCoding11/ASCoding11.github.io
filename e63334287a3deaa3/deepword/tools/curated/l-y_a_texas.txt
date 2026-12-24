@@ -1,0 +1,47 @@
+list: y_a_texas
+# Name an animal that lives in Texas
+
+[said]
+Longhorn
+Armadillo
+Snake
+--- 3
+Deer
+Coyote
+Cow
+Horse
+Bull
+Scorpion
+Raccoon
+--- 10
+Bobcat
+Dog
+Opossum
+Lizard
+Rabbit
+Squirrel
+Hog
+Mockingbird
+Bat
+Skunk
+Mountain lion
+Fire ant
+Roadrunner
+Turtle
+Alligator
+Cat
+Bird
+Spider
+Vulture
+Mosquito
+--- 30
+
+[gem]
+Horned lizard
+Javelina
+Ocelot
+Pronghorn
+Whooping crane
+Ringtail
+Nilgai
+Scissor-tailed flycatcher

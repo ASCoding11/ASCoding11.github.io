@@ -1,0 +1,44 @@
+list: y_sp_extreme
+# Name an extreme sport
+
+[said]
+skydiving
+bungee jumping
+snowboarding
+--- 3
+skateboarding
+surfing
+base jumping
+motocross
+rock climbing
+parkour
+bmx
+--- 10
+scuba diving
+mountain biking
+white water rafting
+skiing
+hang gliding
+cliff diving
+paragliding
+free climbing
+wingsuit flying
+ice climbing
+kitesurfing
+ziplining
+wakeboarding
+bull riding
+big wave surfing
+street luge
+mountain climbing
+car racing
+mma
+volcano boarding
+--- 30
+
+[gem]
+highlining
+heli skiing
+cave diving
+speed flying
+ice cross downhill

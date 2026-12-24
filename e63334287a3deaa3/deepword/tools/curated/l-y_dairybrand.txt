@@ -1,0 +1,47 @@
+list: y_dairybrand
+# Name a brand of milk, yogurt, cheese or butter
+
+[said]
+chobani
+yoplait
+kraft
+--- 3
+dannon
+philadelphia
+fairlife
+horizon
+go-gurt
+land o'lakes
+great value
+--- 10
+sargento
+activia
+oikos
+babybel
+danimals
+velveeta
+tillamook
+borden
+silk
+oatly
+lactaid
+laughing cow
+country crock
+trumoo
+hiland
+dean's
+organic valley
+daisy
+cabot
+nesquik
+--- 30
+
+[gem]
+siggi's
+noosa
+stonyfield
+cracker barrel
+boursin
+breakstone's
+challenge
+vermont creamery

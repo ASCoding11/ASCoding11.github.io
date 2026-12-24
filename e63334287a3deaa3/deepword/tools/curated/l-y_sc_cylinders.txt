@@ -1,0 +1,44 @@
+list: y_sc_cylinders
+# Name something shaped like a cylinder or a tube
+
+[said]
+can
+straw
+pipe
+--- 3
+candle
+toilet paper roll
+bottle
+pencil
+battery
+tube
+cup
+--- 10
+pole
+log
+drum
+marker
+barrel
+trash can
+paper towel roll
+Pringles can
+tunnel
+hot dog
+test tube
+pen
+crayon
+rolling pin
+chapstick
+glue stick
+flashlight
+tower
+
+[gem]
+grain silo
+oil tanker truck
+hockey puck
+Leaning Tower of Pisa
+telescope
+Tootsie Roll
+didgeridoo
+fire extinguisher

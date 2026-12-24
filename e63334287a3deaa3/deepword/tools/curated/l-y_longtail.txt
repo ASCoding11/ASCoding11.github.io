@@ -1,0 +1,45 @@
+list: y_longtail
+# Name an animal with a really long tail
+
+[said]
+Monkey
+Cat
+Lemur
+--- 3
+Kangaroo
+Peacock
+Dog
+Lizard
+Snake
+Horse
+Cow
+--- 10
+Fox
+Lion
+Mouse
+Rat
+Dinosaur
+Alligator
+Stingray
+Squirrel
+Giraffe
+Raccoon
+Tiger
+Zebra
+Whale
+Snow leopard
+Cheetah
+Iguana
+Spider monkey
+Leopard
+Komodo dragon
+
+[gem]
+Thresher shark
+Red panda
+Pangolin
+Quetzal
+Long-tailed widowbird
+Whip-tailed lizard
+Long-tailed weasel
+Jerboa
