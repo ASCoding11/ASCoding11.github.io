@@ -199,7 +199,14 @@
   function packs(n, h) { if (RP.Chars.BODIES[n].job || h.style === 'office' || h.style === 'old' || h.carry === 'duffel' || h.carry === 'case' || h.carry === 'stroller') return null; return Math.random() < (h.style === 'young' ? 0.42 : h.style === 'tourist' ? 0.36 : 0.14) * FIT[area(h.pos.x, h.pos.z)].pack ? PACK[Math.floor(Math.random() * PACK.length)] : null; }
   function worn(h) { return h.pack && h.act !== 'sit' && h.act !== 'lean' && h.act !== 'leanText' ? h.pack : null; }     // (not against a wall or the back of a bench)
   // the colours that fewest of the same body have near here
-  function wash(n, x, z) { var S = [], i, b = 0; for (i = 0; i < C.TINTS.length; i++) S[i] = Math.random() * 0.2; C.list.forEach(function (h) { if (h.body === n) S[h.tint] += 40 / (8 + Math.hypot(h.pos.x - x, h.pos.z - z)); }); for (i = 1; i < S.length; i++) if (S[i] < S[b]) b = i; return b; }
+  // (two dyes that look alike count as the same clothes: the dark suits had five colours of which three were navy)
+  var LIKE = {};
+  function likes(n) {
+    if (LIKE[n]) return LIKE[n]; var q = SHAPE[n].coat, f = function (v) { return Math.pow(Math.max(0, v), 1 / 2.2); }, L = C.TINTS.map(function (t, i) { if (!i) return [f(q[0]), f(q[1]), f(q[2])]; var c = RP.col(RP.Chars.dyeOf(n, t)); return [f(c.r), f(c.g), f(c.b)]; });
+    return LIKE[n] = L.map(function (a) { return L.map(function (b) { return M.clamp(1.25 - Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) / 0.16, 0, 1); }); });
+  }
+  function wash(n, x, z) { var S = [], K = likes(n), i, b = 0; for (i = 0; i < C.TINTS.length; i++) S[i] = Math.random() * 0.2; C.list.forEach(function (h) { if (h.body === n) { var w = 40 / (8 + Math.hypot(h.pos.x - x, h.pos.z - z)), k = K[h.tint]; for (var j = 0; j < S.length; j++) S[j] += w * k[j]; } }); for (i = 1; i < S.length; i++) if (S[i] < S[b]) b = i; return b; }
+  C.likes = likes;
   C.add = function (o) {
     if (!mesh || C.list.length >= C.MAX) return null; var n = o.body && SHAPE[o.body] ? o.body : pick(o.kind, o.x, o.z); if (!n) return null;
     // (somebody asked for a kind of look that is already standing here: another one like it, but the one who was a passer-by a moment ago stays who they are)

@@ -1914,7 +1914,7 @@
   C.KINDS = KINDS; C.BODIES = BODIES; C.palmOf = palmOf; C.template = function (n) { return TEMPLATES[n] || null; };
   // People of whom there are two (js/crowd.js): the jacket or shirt of the second in another of these colours, and the hair too, dark for dark and fair for fair
   C.CLOTH = ['#2b3242', '#56343a', '#50543f', '#8a7659', '#7e8084', '#232427', '#bdb6a8'];
-  var SUIT = ['#2a3144', '#3c3e43', '#58595d', '#3a312b', '#1c1d20', '#3a4350', '#6d6d70'];      // (a suit is blue, grey, brown or black)
+  var SUIT = ['#2a3144', '#4b4d53', '#77797e', '#54402f', '#17181b', '#40536c', '#8c806e'];      // (a suit is navy, blue, grey, brown, tan or black, each far enough from the others to be told apart across a street)
   C.dyeOf = function (name, hex) { var i = C.CLOTH.indexOf(hex); return i >= 0 && RP.Motion && RP.Motion.suited(name) ? SUIT[i] : hex; };
   var DARK = ['#33231a', '#15110f', '#46301f', '#38241a', '#15110f', '#4a3527', '#2a201c'], FAIR = ['#4a3021', '#8f7248', '#33231a', '#5e4230', '#6b5138', '#a08a66', '#5b4630'], GREY = ['#8d8a86', '#55504c', '#a9a59e', '#6d6a67', '#3a3532', '#96928c', '#b5b1aa'];
   C.hairOf = function (name, hex) {
