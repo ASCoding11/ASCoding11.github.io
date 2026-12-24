@@ -103,6 +103,7 @@
   // material as three's custom tone mapping: a few sums a pixel, no extra pass
   function lowToneMapping() {
     var tm = [
+      'float toneCool = 1.0;',   // (how much of the evening's blue the shadows get: sky.js takes most of it away in a room lit by lamps)
       'vec3 CustomToneMapping( vec3 color ) {',
       '\tvec3 x = color * toneMappingExposure;',
       '\tfloat l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );',
@@ -110,7 +111,7 @@
       '\tvec3 c = clamp( ( x * ( 2.51 * x + 0.03 ) ) / ( x * ( 2.43 * x + 0.59 ) + 0.14 ), 0.0, 1.0 );',
       '\tfloat l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );',
       '\tc = mix( vec3( l ), c, 1.1 );',
-      '\tc += vec3( -0.012, 0.003, 0.024 ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) );',
+      '\tc += vec3( -0.012, 0.003, 0.024 ) * ( toneCool * ( 1.0 - smoothstep( 0.0, 0.35, l ) ) );',
       '\tc *= mix( vec3( 1.0 ), vec3( 1.05, 1.0, 0.92 ), smoothstep( 0.45, 1.0, l ) );',
       '\treturn clamp( c, 0.0, 1.0 );',
       '}'].join('\n');
@@ -133,6 +134,8 @@
       '\t\tdirectLight.color *= SUN_SHADE;',
       '\t#elif defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0',
       '\t\tif ( receiveShadow ) directLight.color *= sunShade();',
+      '\t#elif defined( USE_FOG )',   // (no shadows on Low: the sun would shine through the walls, so it stays out of rooms and tunnels but for the first steps behind their doors)
+      '\t\tdirectLight.color *= roomSun( roomK );',
       '\t#endif',
       '\t#ifdef SUN_PART',
       '\t\tdirectLight.color *= SUN_PART;',
@@ -399,7 +402,7 @@
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
     RP.Sky.rooms(R.camera.position, dt);
-    var eye = R.atmos ? R.atmos.look.exp * (1 + 0.55 * RP.Sky.inside) : 1; if (P) P.fin.uniforms.uExp.value = eye; else r.toneMappingExposure = eye * 0.8;
+    var eye = R.atmos ? R.atmos.look.exp * (1 + 0.55 * RP.Sky.inside) : 1; if (P) { P.fin.uniforms.uExp.value = eye; if (R.atmos) P.fin.uniforms.uCool.value.fromArray(R.atmos.look.cool).multiplyScalar(1 - 0.75 * RP.Sky.lamplit); } else r.toneMappingExposure = eye * 0.8;
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
       // ../autores.js changes the drawing size by itself when frames drop: the targets follow it

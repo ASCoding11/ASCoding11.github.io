@@ -85,8 +85,9 @@
     SC.fog_pars_vertex = '#ifdef USE_FOG\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n#endif\n#define fogDepth vFogDepth\n';
     SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
     SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n' + RP.Searchlight.GLSL + '\n' + RP.Lamps.GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
+    SC.lights_fragment_begin = '#ifdef USE_FOG\n\tfloat roomK = roomLight( cameraPosition + vFogDir );\n#endif\n' + SC.lights_fragment_begin;   // (1 outdoors; the sun on Low asks for it too, see patchSun)
     SC.lights_fragment_maps += [
-      '', '#ifdef USE_FOG', '\tfloat roomK = roomLight( cameraPosition + vFogDir );',
+      '', '#ifdef USE_FOG', R.q.post ? '' : '\t#if defined( TONE_MAPPING )\n\t\ttoneCool = uLamps[ 0 ].w > 0.0 ? mix( 0.25, 1.0, roomSun( roomK ) ) : 1.0;\n\t#endif',
       '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif', RP.Lamps.lit(R.q.post), RP.Searchlight.LIT].join('\n');
     SC.fog_fragment = [
       '#ifdef USE_FOG',
@@ -111,7 +112,7 @@
   // [0..7] four rooms as (x, z, cos, sin), (half width, half depth, bottom, top); [8..13] doors as (x, y, z, how far
   // their light reaches); [14] (1: any at all, how much light there is away from the doors, 1: any with lamps); [15] how
   // far apart the lamps are in each of the four (0: none)
-  S.roomU = { value: new Float32Array(64) }; S.inside = 0;
+  S.roomU = { value: new Float32Array(64) }; S.inside = S.lamplit = 0;
   S.ROOM_GLSL = [
     'uniform vec4 uRooms[16];',
     // the light of the lamp before and the lamp behind, on a face that looks along n (they shine mostly down; the vault round them gets a sixth)
@@ -131,7 +132,8 @@
     '      float g = 0.0; for (int j = 8; j < 14; j++) { vec3 e = p - uRooms[j].xyz; float q = max(0.0, 1.0 - dot(e, e) / (uRooms[j].w * uRooms[j].w)); g += q * q; }',
     '      return mix(uRooms[14].y, 1.0, min(1.0, g)); } }',
     '  return 1.0;',
-    '}'
+    '}',
+    'float roomSun(float k){ return uRooms[14].x < 0.5 ? 1.0 : smoothstep(0.55, 1.0, (k - uRooms[14].y) / (1.0 - uRooms[14].y)); }'   // from roomLight's answer: 1 outdoors and in a doorway, 0 a few steps further in
   ].join('\n').replace('LAMP_K', '46.0');
   function roomLight(p) {   // the same sum, for the eye of the camera
     var U = S.roomU.value, i, j; if (U[56] < 0.5) return 1;
@@ -145,12 +147,12 @@
     U[56] = near.length ? 1 : 0; U[58] = 0;
     if (near.length) {
       near.sort(function (a, b) { return a[0] - b[0]; }); near.length = Math.min(4, near.length); U[57] = near[0][1].dark * (S.lit && !near[0][1].lamp ? 0.35 : 1);   // (by lamplight the evening outside counts for little)
-     
       for (i = 0; i < 4; i++) { var q = near[i] && near[i][1], o = i * 8; U[60 + i] = q ? q.lamp : 0; if (!q) { U[o + 4] = U[o + 5] = -1; continue; } if (q.lamp) U[58] = 1; U[o] = q.x; U[o + 1] = q.z; U[o + 2] = q.c; U[o + 3] = q.s; U[o + 4] = q.hx; U[o + 5] = q.hz + (q.lamp ? 0.35 : 0); U[o + 6] = q.y0; U[o + 7] = q.y1; q.doors.forEach(function (D) { if (doors.indexOf(D) < 0) doors.push(D); }); }
       doors.sort(function (a, b) { return Math.hypot(a[0] - cam.x, a[2] - cam.z) - Math.hypot(b[0] - cam.x, b[2] - cam.z); });
       for (i = 0; i < 6; i++) { var D = doors[i]; o = 32 + i * 4; if (D) { U[o] = D[0]; U[o + 1] = D[1]; U[o + 2] = D[2]; U[o + 3] = D[3]; } else { U[o + 1] = -1e4; U[o + 3] = 1; } }
     }
-    var to = (1 - roomLight(cam)) * (S.lit && U[58] < 0.5 ? 0.45 : 1); S.inside += (to - S.inside) * (dt > 0.2 ? 1 : 1 - Math.exp(-dt * 2.2));   // the eye takes a moment to get used to it
+    var in_ = 1 - roomLight(cam), lamps = S.lit && U[58] < 0.5, k = dt > 0.2 ? 1 : 1 - Math.exp(-dt * 2.2);   // the eye takes a moment to get used to it
+    S.inside += (in_ * (lamps ? 0.45 : 1) - S.inside) * k; S.lamplit += ((lamps ? in_ : 0) - S.lamplit) * k;
   };
 
   // ------------------------------------------------------------------ the dome and the reflection map

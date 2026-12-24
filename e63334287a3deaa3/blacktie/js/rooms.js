@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   var T = THREE, B = RP.B, M = RP.M, K = RP.Kit, C = K.C, fp = K.fp, fbox = K.fbox, PI = Math.PI, Q = K.mason, frame = Q.frame, lathe = Q.lathe;
-  var WHITE = C('#ffffff'), CREAM = C('#fbf3e4'), GOLD = C('#b89447'), BRASS = C('#b08a3e'), WALNUT = C('#7a4a2e'), DARK = C('#4a2d1d');
+  var WHITE = C('#ffffff'), CREAM = C('#fbf3e4'), GOLD = C('#b89447'), BRASS = C('#b08a3e'), WALNUT = C('#7a4a2e'), DARK = C('#4a2d1d'), OAK = C('#8f6a48');
   function V3(x, y, z) { return new T.Vector3(x, y, z); }
 
   // ------------------------------------------------------------------ joinery
@@ -281,13 +281,13 @@
     study.th = 0; lining(n, 9.6, y, h, null, study); lining(e, 7.6, y, h, [[1.8, 3.8, D]], study); lining(s, 9.6, y, h, [[-3.6, -1.6, D]], study); lining(w, 7.6, y, h, null, study);
     // ceilings: boards under dark beams, a cornice
     K.run('lime', [[-181.8, 35.8], [-181.8, 26.2], [-171.8, 26.2], [-171.8, 18.2], [-158.2, 18.2], [-158.2, 35.8]], y + h - 0.3, Q.fit(Q.STRING, 1.02), CREAM, {}); K.run('timber', [[-181.8, 25.8], [-181.8, 18.2], [-172.2, 18.2], [-172.2, 25.8]], y + h - 0.24, Q.fit(Q.STRING, 0.8), DARK, {});
-    for (i = 0; i < 10; i++) { var bz = 19.3 + i * 1.75; B.box('timber', bz < 26 ? -165 : -170, y + h - 0.2, bz, bz < 26 ? 13.5 : 23.5, 0.2, 0.2, 0, { col: DARK, ao: 0, cls: 'detail', bottom: true, noTop: true, uvs: 1 }); }
+    for (i = 0; i < 10; i++) { var bz = 19.3 + i * 1.75; B.box('timber', bz < 26 ? -165 : -170, y + h - 0.2, bz, bz < 26 ? 13.5 : 23.5, 0.2, 0.2, 0, { col: OAK, ao: 0, cls: 'detail', bottom: true, noTop: true, uvs: 1 }); }
     for (i = 0; i < 5; i++) B.box('timber', -177, y + h - 0.16, 19.3 + i * 1.6, 9.5, 0.16, 0.18, 0, { col: DARK, ao: 0, cls: 'detail', bottom: true, noTop: true, uvs: 1 });
     // two stone columns under a beam part the hall in two, on the line of the study's south wall
     B.box('dressed', -165.1, y + h - 0.62, 26, 13.8, 0.62, 0.42, 0, { col: CREAM, ao: 0, cls: 'shell', bottom: true, noTop: true, uvs: 2 }); K.run('dressed', K.rect(-165.1, 26, 13.8, 0.42), y + h - 0.68, Q.fit(Q.STRING, 0.5), CREAM, {});
     [-167.3, -162.4].forEach(function (cx) { K.column(cx, y, 26, h - 0.62, 0.2); });
     // light
-    K.chandelier(-166, y + h, 28.4, 0.62, 8, 1.0, 1.7); K.chandelier(-177, y + h, 22, 0.46, 6, 0.95); K.chandelier(-176.8, y + h, 31, 0.5, 6, 0.95, 1.55); K.chandelier(-166.2, y + h, 22.3, 0.5, 6, 0.78, 1.2); K.floorLamp(-158.85, y, 30.1);
+    K.chandelier(-166, y + h, 28.4, 0.62, 8, 1.0, 1.7); K.chandelier(-177, y + h, 22, 0.46, 6, 0.95, 1.3); K.chandelier(-176.8, y + h, 31, 0.5, 6, 0.95, 1.55); K.chandelier(-166.2, y + h, 22.3, 0.5, 6, 0.78, 1.2); K.floorLamp(-158.85, y, 30.1);
     [-3, 3].forEach(function (u) { K.sconce(S, u, y + 1.85); });
     // the hall: curtains on the terrace side, a rug under the sofa, a table with flowers in the middle of the north end
     [-6, 0, 6].forEach(function (u) { curtains(S, u, y, 2.3, 2.92, C('#e9d9b8')); });

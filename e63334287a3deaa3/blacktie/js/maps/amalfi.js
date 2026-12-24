@@ -521,25 +521,25 @@
     K.occMark(-168, 40, 70, 64, 0, 0);
     // the house: hollow ground floor with rooms (hall, salon, study), solid upper floor and roof terrace
     var hx0 = -182, hx1 = -158, hz0 = 18, hz1 = 36, t = 0.4, fh = 3.6, wc = C('#ebbd9d');
-    function hw(x0, z0, x1, z1) {   // straight wall with collision
+    function hw(x0, z0, x1, z1, inner) {   // straight wall with collision (inner: its ends are behind the rooms' panelling, so they aren't drawn: seen exactly edge-on they shone through as a hairline)
       var L = Math.hypot(x1 - x0, z1 - z0), yaw = Math.atan2(x1 - x0, z1 - z0) + Math.PI / 2;
-      B.box('aged', (x0 + x1) / 2, y - 0.6, (z0 + z1) / 2, L, fh + 0.6, t, yaw, { col: wc, collide: 'plaster', kind: 'wall', uvs: 3, cover: true, cls: 'shell' });
+      B.box('aged', (x0 + x1) / 2, y - 0.6, (z0 + z1) / 2, L, fh + 0.6, t, yaw, { col: wc, collide: 'plaster', kind: 'wall', uvs: 3, cover: true, cls: 'shell', noEnds: inner });
     }
     B.box('stone', (hx0 + hx1) / 2, y - 6, (hz0 + hz1) / 2, hx1 - hx0, 6.05, hz1 - hz0, 0, { col: C('#cfc3ae'), collide: 'stone', uvs: 1.5, cls: 'shell', topMat: 'tiles', topUvs: 1.5, topCol: C('#d8d2c4') });   // floor
     // south front (toward the terrace): three tall French doors open onto the party
     var doors = [-176, -170, -164];
     var xs = [hx0].concat([].concat.apply([], doors.map(function (d) { return [d - 1, d + 1]; }))).concat([hx1]);
     for (i = 0; i < xs.length; i += 2) hw(xs[i], hz1, xs[i + 1], hz1);
-    doors.forEach(function (d) { B.box('aged', d, y + 2.6, hz1, 2, fh - 2.6, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell' }); });
+    doors.forEach(function (d) { B.box('aged', d, y + 2.6, hz1, 2, fh - 2.6, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell', noEnds: true }); });
     // north wall with a service door at x -164; west and east walls
     hw(hx0, hz0, -165.2, hz0); hw(-162.8, hz0, hx1, hz0);
-    B.box('aged', -164, y + 2.4, hz0, 2.4, fh - 2.4, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell' });
+    B.box('aged', -164, y + 2.4, hz0, 2.4, fh - 2.4, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell', noEnds: true });
     hw(hx0, hz0, hx0, hz1); hw(hx1, hz0, hx1, 25.8); hw(hx1, 28.2, hx1, hz1);   // east door at z 27
-    B.box('aged', hx1, y + 2.4, 27, t, fh - 2.4, 2.4, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell' });
+    B.box('aged', hx1, y + 2.4, 27, t, fh - 2.4, 2.4, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell', noEnds: 'z' });
     // interior: the study in the north-west corner (x -182..-172, z 18..26) with a door from the hall
-    hw(-172, hz0, -172, 23.8); hw(-182, 26, -175.4, 26); hw(-173.4, 26, -172, 26);
-    B.box('aged', -172, y + 2.4, 24.9, t, fh - 2.4, 2.2, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell' });
-    B.box('aged', -174.4, y + 2.4, 26, 2, fh - 2.4, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell' });
+    hw(-172, hz0, -172, 23.8, true); hw(-182, 26, -175.4, 26, true); hw(-173.4, 26, -172, 26, true);
+    B.box('aged', -172, y + 2.4, 24.9, t, fh - 2.4, 2.2, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell', noEnds: 'z' });
+    B.box('aged', -174.4, y + 2.4, 26, 2, fh - 2.4, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell', noEnds: true });
     // ceiling and the solid upper floor, cornice, roof terrace parapet
     B.box('aged', (hx0 + hx1) / 2, y + fh, (hz0 + hz1) / 2, hx1 - hx0 + 0.4, 3.6, hz1 - hz0 + 0.4, 0, { col: wc, collide: 'plaster', kind: 'house', cls: 'shell', uvs: 3, topMat: 'paving' });
     B.box('aged', (hx0 + hx1) / 2, y - 0.6, (hz0 + hz1) / 2, hx1 - hx0 + 0.4, 7.8, hz1 - hz0 + 0.4, 0, { col: wc, uvs: 3, cls: 'far', topCol: C('#c08a6c') });
