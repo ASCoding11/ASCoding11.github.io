@@ -14,16 +14,30 @@
   G('cpMi', '#15181a', '#15181a', { bay: 1.8, fh: 1.9, w: 1.72, h: 1.82, sill: 0.04, dep: 0.03, fr: 0.03, f0: 0.55, gl: '#e6f0f4', lit: 0.6 }); G('cpCu', '#8f9599', '#a3a8aa', { bay: 2, fh: 1.75, w: 1.92, h: 1.67, sill: 0.04, dep: 0.03, fr: 0.03, f0: 0.18, lit: 1.6 }); S('cpDk', { kind: 0, tex: 'stucco', wall: '#33373b', rough: 0.8, grit: 0.4 }); S('cpGy', { kind: 0, tex: 'stucco', wall: '#6c7073', rough: 0.8, grit: 0.4 });
   S('cpP1', { kind: 0, tex: 'stucco', wall: '#2d5e8c' }); S('cpP2', { kind: 0, tex: 'stucco', wall: '#9c4a3a' }); S('cpP3', { kind: 0, tex: 'stucco', wall: '#5e7f58' }); S('cpBz', { kind: 0, tex: 'stucco', wall: '#54401f', rough: 0.5 }); S('cpBl', { kind: 0, tex: 'stucco', wall: '#1f5b9a', rough: 0.5 });
 
-  function W(k, a, b, y0, y1, s, n, fl, z) { k.wall(b, z || 0, a, z || 0, y0, y1, s, { n: n || 1, fl: fl || 1, e: 0 }); }
+  // the lit room behind the glass (shops.js): every shop window at the sidewalk, 'cpSh' in a building's first pass, takes the trade of the name that hangs over it in the second
+  var REC = null, SEEN = null, TRADE = [['PIZZA', /SLICE|CRUST/], ['JEWEL', /BLING|TIARA|GEM AND|PEARL|CLASP|LOCKET|CHAIN RE/], ['CAKES', /BUNDT|NEST EGG/], ['SHOE', /KICKS|BUNION|HEELS|SOLE /], ['HARDWARE', /PARQUET|KEYS|HIP REPL|OXIDE|STOREHOUSE|STORE$/], ['FLOWER', /GREEN IMP/], ['CANDLE', /SCENTS/], ['HAT', /FAUX|WHY AND|SURFER/], ['LEATHER', /TOTE|CASE BY/], ['WIG WAM', /HAIR|WIG|LASH/], ['NAILS', /NAIL/], ['YOGA', /SWEAT/], ['RECORD', /SPIN DOC|NOTE W/], ['PARK & BARK', /PAWS AND|WAG/], ['BOOK', /SHELF/], ['PILLOW', /SLEEPER|SPRING/], ['BAR', /HARP|BRICK/], ['NOODLE', /WOK|PHO |NOODLES/], ['PHONE HOME', /PHONE/], ['BANK OF', /BANK/], ['GUITAR', /GUITARS/], ['FRAMES', /FRAMES/], ['ICE', /JUICE/], ['CAFE', /EXPRESSO|SALADS|FOOD/], ['TAILOR', /TAILOR|TIES|BUTTON/]];
+  function rooms(k, f, T, D) {
+    var S0 = RP.Shops; if (!S0 || !S0.behind || !T.length || !f.rec) return;
+    f.rec.forEach(function (w) {
+      var n = Math.max(1, w[3]), b = (w[1] - w[0]) / n, y1 = Math.min(w[2] - 0.1, 3.3), g = [], l, i; if (y1 < 2) return;
+      for (i = 0; i < n; i++) { var x0 = w[0] + i * b, x1 = x0 + b, m = (x0 + x1) / 2, q = null, d = 2.5; T.forEach(function (t) { var e = Math.max(0, t[0] - m, m - t[1]); if (e < d) { d = e; q = t[2]; } }); if (!q) { l = null; continue; } if (!l || l[0] !== q) g.push(l = [q, []]); l[1].push([x0 + 0.05, x1 - 0.05, D.some(function (u) { return u > x0 && u < x1; })]); }
+      var a = f[0], c = f[1], L0 = Math.hypot(c[0] - a[0], c[1] - a[1]), o = (w[4] || 0) + 0.02, nx = -(c[1] - a[1]) / L0 * o, nz = (c[0] - a[0]) / L0 * o; V.front(k, [a[0] + nx, a[1] + nz], [c[0] + nx, c[1] + nz]);
+      g.forEach(function (t) { S0.behind(k, t[1], w[5] + 0.5, y1, (TRADE.filter(function (e) { return e[1].test(t[0]); })[0] || [t[0]])[0]); });
+    }); k.at();
+  }
+  function W(k, a, b, y0, y1, s, n, fl, z) { if (REC && s === 'cpSh' && y0 < 1 && (fl || 1) === 1) REC.push([a, b, y1, n || 1, z || 0, y0]); k.wall(b, z || 0, a, z || 0, y0, y1, s, { n: n || 1, fl: fl || 1, e: 0 }); }
   function R(k, a, b, y0, y1, z, s) { k.quad([a, y0, z], [b, y0, z], [b, y1, z], [a, y1, z], s, P0); }
   function belt(k, a, b, y, h, d, s) { V.slab(k, a, b, y, y + h, d, s, { under: true }); }
   function up(k, P, y0, y1, s) { k.at(); k.prism(P, y0, y1, s, P0); k.cap(P, y1, 'vTar'); V.hard(k, P, y0, y1); }
   // a picture in a shop's poster frame: three shapes of colour, nobody's advertisement
   function poster(k, a, b, y0, y1, z, i) { var c = ['cpP1', 'cpP2', 'cpP3'], w = b - a, h = y1 - y0; R(k, a, b, y0, y1, z, c[i % 3]); R(k, a + w * 0.15, a + w * 0.55, y0, y0 + h * 0.62, z + 0.01, c[(i + 1) % 3]); V.disc(k, a + w * 0.68, y0 + h * 0.66, Math.min(w, h) * 0.2, z + 0.02, i % 2 ? 'vGold' : 'vCream', 12); }
-  function doors(k, x, w, y) { R(k, x - w / 2, x + w / 2, 0.1, y, 0.12, 'vDoor'); [-0.5, 0, 0.5].forEach(function (d) { V.slab(k, x + d * w - 0.04, x + d * w + 0.04, 0.1, y, 0.17, 'vSteel'); }); }
+  function doors(k, x, w, y) { if (SEEN) SEEN.d.push(x); R(k, x - w / 2, x + w / 2, 0.1, y, 0.12, 'vDoor'); [-0.5, 0, 0.5].forEach(function (d) { V.slab(k, x + d * w - 0.04, x + d * w + 0.04, 0.1, y, 0.17, 'vSteel'); }); }
   // o.P, o.H, o.cut; fronts F: [a, b, shell(k, l), detail(k, l)]
   function add(id, o) {
-    var P = L.wound(o.P); function each(k, n) { o.F.forEach(function (f) { var l = V.front(k, f[0], f[1]); if (f[n]) f[n](k, l); k.at(); }); }
+    var P = L.wound(o.P); function each(k, n) { o.F.forEach(function (f) {
+      var l = V.front(k, f[0], f[1]), sign = V.sign; if (!f[n]) { k.at(); return; } if (n === 2) { REC = f.rec = []; f[2](k, l); REC = null; k.at(); return; }
+      SEEN = { t: [], d: [] }; V.sign = function (K, x0, x1, y0, y1, z, board, words) { if (y0 > 1.5 && y0 < 5.6) SEEN.t.push([x0, x1, words]); return sign.apply(V, arguments); }; try { f[3](k, l); } finally { V.sign = sign; } k.at(); rooms(k, f, SEEN.t, SEEN.d); SEEN = null;
+    }); }
     L.add(id, { local: true, x: o.cut[0][0], z: o.cut[0][1], near: o.near || 130, high: o.high || o.H, cut: o.cut.map(function (c) { return [c[0], c[1], 1.5]; }),
       shell: function (k) { V.body(k, P, o.H, { fronts: o.F.map(function (f) { var a = f[0], b = f[1], x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, w = Math.hypot(b[0] - a[0], b[1] - a[1]); return V.facing(P, x - (b[1] - a[1]) / w * 4, z + (b[0] - a[0]) / w * 4); }), par: o.par == null ? 0.4 : o.par, s: o.s, roof: o.roof }); if (o.more) { o.more(k); k.at(); } each(k, 2); },
       detail: function (k) { each(k, 3); if (o.near2) { o.near2(k); k.at(); } } });

@@ -901,5 +901,8 @@
 {"area": "chelsea", "name": "The round pub corner, Eighth Avenue and 30th", "at": [-284, 2, 1204, 40, 10]},
 {"area": "chelsea", "name": "The joke theater with green awnings, West 29th Street", "at": [-219, 2, 1274, 215, 8]},
 {"area": "chelsea", "name": "The blue and yellow door, West 30th Street", "at": [-190, 2, 1206, 350, 4]},
+{"area": "chelsea", "name": "Red brick and white corners, Broadway and 31st", "at": [352, 2, 1115, 285, 18]},
+{"area": "chelsea", "name": "The old station's power house, West 31st Street", "at": [-150, 2, 1108, 220, 8]},
+{"area": "chelsea", "name": "Shop windows, West 28th Street", "at": [372, 2, 1350, 200, 2]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
