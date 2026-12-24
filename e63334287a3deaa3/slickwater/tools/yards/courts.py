@@ -62,10 +62,10 @@ from concurrent.futures import ThreadPoolExecutor
 with ThreadPoolExecutor(6) as ex:
     for c, p in zip(todo, ex.map(colors, todo)): CO['%.0f,%.0f' % (c[1], c[2])] = p
 json.dump(CO, open(f, 'w')); out = {}; import collections; tally = collections.Counter()
-EYE = json.load(open(H + '/courts-seen.json')); WAY = {'n': (0, -1), 's': (0, 1), 'e': (1, 0), 'w': (-1, 0)}
+EYE = json.load(open(H + '/courts-seen.json')); mine = lambda D, x, z: next((v for k, v in D.items() if math.hypot(float(k.split(',')[0]) - x, float(k.split(',')[1]) - z) < 1.1), None); WAY = {'n': (0, -1), 's': (0, 1), 'e': (1, 0), 'w': (-1, 0)}
 for c in L:
-    key = '%.0f,%.0f' % (c[1], c[2]); p = CO.get(key) or [-1, -1]; k, x, z, yaw, l, w = c[:6]; e = EYE['seen'].get(key); n = 1 if k == 'b' and l < 17.2 else 2
-    if key in EYE['gone']: continue
+    key = '%.0f,%.0f' % (c[1], c[2]); p = CO.get(key) or [-1, -1]; k, x, z, yaw, l, w = c[:6]; e = mine(EYE['seen'], x, z); n = 1 if k == 'b' and l < 17.2 else 2
+    if mine({g: 1 for g in EYE['gone']}, x, z): continue
     if e:
         p = [e[0], e[1], e[2], e[3]]; x += e[5] if len(e) > 5 else 0; z += e[6] if len(e) > 6 else 0; yaw = e[7] if len(e) > 7 else yaw
         if e[4] == 'f': n = 2
@@ -74,4 +74,7 @@ for c in L:
     else: p = [p[0], -1, -1, p[1]]
     tally[k, p[0]] += 1; yaw = (yaw + math.pi) % (2 * math.pi) - math.pi
     out.setdefault('%d_%d' % (x // 256, z // 256), []).append([k, round(x, 1), round(z, 1), round(yaw, 3), round(l, 1), round(w, 1), *p, n])
+SCH = json.load(open(H + '/schools.json')); num = lambda c: [c[0], c[1], c[2], round(math.radians(c[3]), 3)] + c[4:]
+for c in SCH['courts']: out.setdefault('%d_%d' % (c[1] // 256, c[2] // 256), []).append(num(c))          # (school yards' own courts, which the Parks' list doesn't have)
+json.dump({y[0]: y[1:] for y in SCH['yards']}, open(R + '/assets/yards/schools.json', 'w'), separators=(',', ':'))
 json.dump(out, open(R + '/assets/yards/courts.json', 'w'), separators=(',', ':')); print(len(L), 'courts,', len(LOW), 'below 59th;', tally.most_common(24))
