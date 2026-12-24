@@ -891,5 +891,9 @@
 {"area": "chelsea", "name": "The general mail building, Ninth Avenue and 30th", "at": [-535, 2, 1190, 235, 16]},
 {"area": "chelsea", "name": "The mail building from the High Line's spur", "at": [-835, 11, 1190, 110, 6]},
 {"area": "downtown", "name": "The dark brick club house at the end of Stone Street, from the plaza", "at": [1022, 1.7, 6254, 25, 16]},
+{"area": "downtown", "name": "The turquoise hotel on Warren Street", "at": [448, 1.7, 5157, 325, 42]},
+{"area": "downtown", "name": "The law school's arches, Church and Worth Street", "at": [690, 1.7, 4770, 262, 24]},
+{"area": "downtown", "name": "39 Whitehall's green mirrors and the grey telephone building, from Peter Minuit Plaza", "at": [922, 1.7, 6502, 38, 28]},
+{"area": "downtown", "name": "The towers beside the ballfields", "at": [170, 1.7, 5190, 222, 24]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
