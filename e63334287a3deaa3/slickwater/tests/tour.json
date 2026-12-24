@@ -785,5 +785,9 @@
 {"area": "lowereast", "name": "Canal Street at Mulberry, the white and red corner", "at": [1205, 2.5, 4500, 10, 10]},
 {"area": "lowereast", "name": "The Bowery below Hester Street, red fronts of 1890", "at": [1462, 2.5, 4385, 115, 14]},
 {"area": "lowereast", "name": "East Broadway from the Manhattan Bridge", "at": [1705, 2.5, 4662, 200, 16]},
+{"area": "downtown", "name": "Battery Park City from the river: 200 Rector Place, 99 and 70 Battery Place", "at": [98, 3, 6248, 69, 14]},
+{"area": "downtown", "name": "200 Rector Place's red crown and the curved glass of 70 Battery Place", "at": [145, 3, 6342, 56, 16]},
+{"area": "downtown", "name": "10 Little West Street, its glass sail, from Pier A", "at": [520, 2, 6590, 338, 20]},
+{"area": "downtown", "name": "49 Chambers Street and its blind red wall", "at": [850, 30, 5150, 45, 5]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
