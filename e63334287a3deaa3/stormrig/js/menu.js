@@ -5,14 +5,19 @@
  */
 (function () {
   'use strict';
-  var G = SR.G, N = SR.Menu = { at: 'boot' }, root, t0 = 0, load, busy = false; SR.Levels = SR.Levels || {};
+  var G = SR.G, N = SR.Menu = { at: 'boot' }, root, load, busy = false; SR.Levels = SR.Levels || {};
   N.CH = [null, ['Wheal Sorrow', 'Held under the sea, with a bench, a hammer and an idea.'], ['Boiling Point', 'A tonne and a half of boiler plate stands up.'], ['The Penny Light', 'Home. Build the one that flies.'], ['False Light', 'Somebody is lighting ships onto the rocks.'], ['The Eye', 'Through the storm wall, to whoever is making it.']];
   var ORDER = [1, 2, 3, 4, 5];
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function txt(s, v) { return SR.T(s, v).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function btn(label, fn, cls, sub) { var b = h('button', cls || '', '<span>' + txt(label) + '</span>' + (sub ? '<em>' + txt(sub) + '</em>' : '')); b.type = 'button'; b.addEventListener('click', function () { A('uiOk'); fn(); }); b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') b.focus({ preventScroll: true }); }); b.addEventListener('focus', function () { A('uiTick', .4); }); return b; }
   function A(n, v) { if (SR.Audio) SR.Audio.play(n, { vol: v || .7 }); }
-  function show(name, el) { root.innerHTML = ''; N.at = name; root.className = name || ''; if (el) { root.appendChild(el); var f = el.querySelector('[data-first],button'); if (f && !SR.touch) setTimeout(function () { f.focus({ preventScroll: true }); }, 40); } document.body.classList.toggle('menu', !!name); }
+  // a pane that is too tall for the screen: its heading and its buttons stay, what is between them scrolls and fades out where it goes on
+  function middle(el) {
+    var k = Array.prototype.slice.call(el.children), a = 0, z = k.length; k.forEach(function (e, i) { if (e.tagName === 'H2') a = i + 1; }); while (z > a && k[z - 1].tagName === 'BUTTON') z--; if (!el.classList.contains('pane') || z <= a || z === k.length) return;
+    var m = h('div', 'mid'), f = function () { m.style.minHeight = Math.min(110, m.scrollHeight) + 'px'; m.classList.toggle('more', m.scrollHeight > m.clientHeight + (m.classList.contains('more') ? 34 : 4)); }; el.insertBefore(m, k[a]); k.slice(a, z).forEach(function (e) { m.appendChild(e); }); if (window.ResizeObserver) new ResizeObserver(f).observe(m); setTimeout(f, 0);
+  }
+  function show(name, el) { root.innerHTML = ''; N.at = name; root.className = name || ''; if (el) { middle(el); root.appendChild(el); var f = el.querySelector('[data-first],button'); if (f && !SR.touch) setTimeout(function () { f.focus({ preventScroll: true }); }, 40); } document.body.classList.toggle('menu', !!name); }
   N.init = function (host) {
     root = host; load = document.getElementById('load');
     // Esc, P or Start: one step back, always, and only here (main.js calls it once a press). lost: the Esc that took the mouse away has already opened the menu
@@ -52,8 +57,8 @@
 
   // fresh: from the opening on, seen or not (js/levels/opening.js); 'only': just that, and back to the title, with the story's own place kept
   N.play = function (id, cp, fresh) {
-    if (busy) return; busy = true; N.fresh = fresh || false; var mk = SR.Levels[id]; if (!mk) { busy = false; return; } if (N.tried === 1) N.tried = 2; else { N.tried = 0; N.seen = {}; N.downs = 0; } if (SR.Audio && SR.Audio.init) SR.Audio.init(); show(null); N.id = id; N.cp = cp || 0; SR.resetLines(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.lock(); var lv = mk(); home(false);
-    if (typeof id === 'number' && fresh !== 'only') { SR.save.cpc = id; SR.save.cp = cp || 0; SR.writeSave(); } t0 = cp && N.time ? t0 : 0; N.time = cp ? N.time || 0 : 0; N.kos = cp ? N.kos || 0 : 0; G.cine = false; G.noPause = false;
+    if (busy) return; busy = true; N.fresh = fresh || false; var mk = SR.Levels[id]; if (!mk) { busy = false; return; } if (N.tried === 1) N.tried = 2; else { N.tried = 0; N.seen = {}; } if (SR.Audio && SR.Audio.init) SR.Audio.init(); show(null); if (!cp || N.id !== id) { N.time = N.kos = 0; N.book = {}; } N.id = id; N.cp = cp || 0; SR.resetLines(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.lock(); var lv = mk(); home(false);
+    if (typeof id === 'number' && fresh !== 'only') { SR.save.cpc = id; SR.save.cp = cp || 0; SR.writeSave(); } G.cine = false; G.noPause = false;
     return enter(id, lv, cp || 0);
   };
   // the way into a chapter. The first time there is a lot to fetch: the loading screen (js/wait.js). After that most of it is in memory, so it stays black and
@@ -67,9 +72,11 @@
   N.checkpoint = function (i) { if (typeof N.id === 'number') { SR.save.cpc = N.id; SR.save.cp = i; SR.writeSave(); } N.cp = i; if (SR.Hud && i) SR.Hud.toast('Saved', 1); };
   // somewhere else in the same chapter, behind a picture that is already black. fresh: the clock starts again
   N.swap = function (cp, fresh) {
-    if (busy) return; busy = true; N.time = fresh ? 0 : (N.time || 0) + G.time; N.cp = cp; if (typeof N.id === 'number') { SR.save.cpc = N.id; SR.save.cp = cp; SR.writeSave(); } SR.hush(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); }
+    if (busy) return; busy = true; N.time = fresh ? 0 : (N.time || 0) + G.time; if (fresh) N.book = {}; N.cp = cp; if (typeof N.id === 'number') { SR.save.cpc = N.id; SR.save.cp = cp; SR.writeSave(); } SR.hush(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); }
     setTimeout(function () { enter(N.id, SR.Levels[N.id](), cp, true); }, 0);   // not from inside a step: the world it is standing in goes away
   };
+  // what the end card counts: the same numbers for the whole chapter, returns to a save point included
+  N.tally = function (d) { var b = N.book || (N.book = {}); for (var k in d) if (b[k] == null) b[k] = d[k]; return b; };
   SR.on('ko', function (f) { if (f.D && !f.friend) N.kos = (N.kos || 0) + 1; });   // everyone laid out since the chapter began, falls included
   // nobody picks the player up (a chapter that did not think of it): back to the last save point after nine seconds. By the game's own clock: by the wall's, a
   // slow computer got here before the story did
@@ -102,7 +109,7 @@
 
   // the end of a chapter
   N.done = function (rows, last) {
-    var id = N.id, t = N.time + G.time, d = SR.save.done[id] || {}; if (typeof id === 'number') { d.t = d.t ? Math.min(d.t, t) : t; SR.save.done[id] = d; SR.save.ch = Math.max(SR.save.ch, Math.min(5, id + 1)); SR.save.cp = 0; SR.save.cpc = Math.min(5, id + 1); SR.writeSave(); } SR.Main.pause(true); SR.In.unlock(); if (SR.Hud) SR.Hud.show(false); N.cp = 0; rows = rows || []; var B = SR.save.best, had = B.paint || [0]; SR.Suit.LIVERY.forEach(function (p, i) { if (SR.Suit.open(i) && had.indexOf(i) < 0) { had = had.concat(i); rows.push(['New paint', txt(p.name)]); } }); if (had !== B.paint) { B.paint = had; SR.writeSave(); }
+    var id = N.id, t = N.time + G.time, d = SR.save.done[id] || {}; if (typeof id === 'number') { d.t = d.t ? Math.min(d.t, t) : t; SR.save.done[id] = d; SR.save.ch = Math.max(SR.save.ch, Math.min(5, id + 1)); SR.save.cp = 0; SR.save.cpc = Math.min(5, id + 1); SR.writeSave(); } N.time = N.kos = 0; N.book = {}; SR.Main.pause(true); SR.In.unlock(); if (SR.Hud) SR.Hud.show(false); N.cp = 0; rows = rows || []; var B = SR.save.best, had = B.paint || [0]; SR.Suit.LIVERY.forEach(function (p, i) { if (SR.Suit.open(i) && had.indexOf(i) < 0) { had = had.concat(i); rows.push(['New paint', txt(p.name)]); } }); if (had !== B.paint) { B.paint = had; SR.writeSave(); }
     var b = h('div', 'pane end'); b.appendChild(h('small', '', typeof id === 'number' ? txt('Chapter {n}', { n: id }) : '')); b.appendChild(h('h2', '', txt(id === 'patrol' ? 'Patrol' : N.CH[id][0]))); var ul = h('div', 'rows'); [['Time', time(t)]].concat(rows || []).forEach(function (r) { ul.appendChild(h('div', 'row', '<span>' + txt(r[0]) + '</span><b>' + r[1] + '</b>')); }); b.appendChild(ul);
     if (typeof id === 'number' && id < 5) b.appendChild(btn('Next chapter', function () { SR.In.lock(); N.play(id + 1); }, 'go', N.CH[id + 1][0])); b.appendChild(btn('Play it again', function () { N.play(id); })); b.appendChild(btn('Quit to title', N.title)); N.back = null; show('end', b); A('goal');
   };

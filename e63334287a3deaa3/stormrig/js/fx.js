@@ -118,17 +118,17 @@
         'void main(){ float u = min(1.0, abs(vS.x)), f = hazeF(vD), a = 0.0; vec3 c;',      // (at the rim of a very thin one the middle of the pixel lies outside it)
         ' if (vS.w < 0.5) { float g = 1.0 - u; g *= g; c = vC.rgb * g * vC.a * (1.0 - f); }',
         ' else if (vS.w < 1.5) { float n = texture2D(tNoise, vec2(vS.z * 0.013 - uT * 2.1, vS.x * 0.22 + uT * 0.13)).r, n2 = texture2D(tNoise, vec2(vS.z * 0.04 - uT * 4.7, vS.x * 0.5 - uT * 0.31)).g; float core = smoothstep(0.42 + n * 0.12, 0.10, u), g = pow(max(0.0, 1.0 - u), 2.2); c = (vC.rgb * g * (0.45 + 1.1 * n * n2 * 2.0) + (vC.rgb * 0.45 + 3.2) * core * (0.75 + 0.5 * n2)) * vC.a * (1.0 - f * 0.7); }',
-        ' else if (vS.w < 2.5) { float n = texture2D(tNoise, vec2(vS.z * 0.09, vS.x * 0.18 + vS.z * 0.013)).r; a = smoothstep(0.0, 0.75, (1.0 - u) - (1.0 - n) * 0.45) * vC.a; c = mix(vC.rgb * (uAmb + uSun * (0.55 + 0.3 * vS.x)), hazeC(vD), f) * a; }',
+        ' else if (vS.w < 2.5) { float ag = (vS.w - 2.0) * 2.22, n = texture2D(tNoise, vec2(vS.z * 0.09, vS.x * 0.18 + vS.z * 0.013)).r, m = texture2D(tNoise, vec2(vS.z * 0.034 + uT * 0.02, vS.x * 0.10 - vS.z * 0.021)).g; a = smoothstep(0.0, 0.75 - 0.2 * ag, (1.0 - u) - (1.0 - n) * (0.45 + 0.5 * ag) - max(0.0, 0.62 - m) * 2.4 * ag) * vC.a; c = mix(vC.rgb * (uAmb + uSun * (0.55 + 0.3 * vS.x)) * (0.72 + 0.56 * n), hazeC(vD), f) * a; }',
         ' else { float core = smoothstep(0.24, 0.05, u), g = 1.0 - u; g = g * g * g; c = (vC.rgb * g * 0.5 + (vC.rgb * 0.5 + 2.4) * core) * vC.a * (1.0 - f * 0.6); }',
         ' gl_FragColor = vec4(c, a);', OUT, '}'].join('\n') }));
     RSM = new T.Mesh(RG, m); RSM.frustumCulled = false; RSM.renderOrder = 21; R.scene.add(RSM);
   }
   // strip(points, n, width(i) or number, colour [r,g,b], alpha(i) or number, look): points is a flat array x,y,z,x,y,z...
   function strip(P, n, w, col, al, look, s0) {
-    if (n < 2 || rN + n * 2 > RV) return; var b = rN, len = s0 || 0, wf = typeof w === 'function', af = typeof al === 'function';
+    if (n < 2 || rN + n * 2 > RV) return; var b = rN, len = s0 || 0, wf = typeof w === 'function', af = typeof al === 'function', lf = typeof look === 'function';
     for (var i = 0; i < n; i++) {
       var a = Math.max(0, i - 1) * 3, c = Math.min(n - 1, i + 1) * 3, k = i * 3, dx = P[c] - P[a], dy = P[c + 1] - P[a + 1], dz = P[c + 2] - P[a + 2], ww = wf ? w(i) : w, aa = af ? al(i) : al; if (i) len += Math.hypot(P[k] - P[k - 3], P[k + 1] - P[k - 2], P[k + 2] - P[k - 1]);
-      for (var s = -1; s < 2; s += 2) { var o = rN * RS, d = RD; d[o] = P[k]; d[o + 1] = P[k + 1]; d[o + 2] = P[k + 2]; d[o + 3] = dx; d[o + 4] = dy; d[o + 5] = dz; d[o + 6] = col[0]; d[o + 7] = col[1]; d[o + 8] = col[2]; d[o + 9] = aa; d[o + 10] = s; d[o + 11] = ww; d[o + 12] = len; d[o + 13] = look; rN++; }
+      for (var s = -1; s < 2; s += 2) { var o = rN * RS, d = RD; d[o] = P[k]; d[o + 1] = P[k + 1]; d[o + 2] = P[k + 2]; d[o + 3] = dx; d[o + 4] = dy; d[o + 5] = dz; d[o + 6] = col[0]; d[o + 7] = col[1]; d[o + 8] = col[2]; d[o + 9] = aa; d[o + 10] = s; d[o + 11] = ww; d[o + 12] = len; d[o + 13] = lf ? look(i) : look; rN++; }
       if (i) { var v = b + i * 2; RX[rI++] = v - 2; RX[rI++] = v - 1; RX[rI++] = v; RX[rI++] = v - 1; RX[rI++] = v + 1; RX[rI++] = v; }
     }
   }
@@ -147,17 +147,21 @@
   // ---- trails: a line left behind something. t = F.trail({ col, w, life, n, look, a }); t.add(x, y, z, k); t.end() lets it fade away
   var trails = [];
   F.trail = function (o) {
-    var n = o.n || 26, t = { P: new Float32Array(n * 3), B: new Float32Array(n), K: new Float32Array(n), c: 0, n: n, o: o, live: true, gap: o.gap || 0.02, last: -9, x: 0, y: 0, z: 0 };
+    var n = o.n || 26, t = { P: new Float32Array(n * 3), B: new Float32Array(n), K: new Float32Array(n), c: 0, s0: 0, sd: rnd(0, 40), n: n, o: o, live: true, gap: o.gap || 0.02, last: -9, x: 0, y: 0, z: 0 };
     t.add = function (x, y, z, k) { // the newest point always sits on the thing itself; a new one is kept when the last is old enough
-      if (t.c && Math.abs(t.P[t.c * 3 - 3] - x) + Math.abs(t.P[t.c * 3 - 2] - y) + Math.abs(t.P[t.c * 3 - 1] - z) > 22) t.c = 0; var keep = time - t.last > t.gap || !t.c; if (keep) { if (t.c >= n) { t.P.copyWithin(0, 3); t.B.copyWithin(0, 1); t.K.copyWithin(0, 1); t.c--; } t.c++; t.last = time; } var i = t.c - 1; t.P[i * 3] = x; t.P[i * 3 + 1] = y; t.P[i * 3 + 2] = z; t.B[i] = time; t.K[i] = k == null ? 1 : k; };
+      if (t.c && Math.abs(t.P[t.c * 3 - 3] - x) + Math.abs(t.P[t.c * 3 - 2] - y) + Math.abs(t.P[t.c * 3 - 1] - z) > 22) t.c = 0; var keep = time - t.last > t.gap || !t.c; if (keep) { if (t.c >= n) lose(t); t.c++; t.last = time; } var i = t.c - 1; t.P[i * 3] = x; t.P[i * 3 + 1] = y; t.P[i * 3 + 2] = z; t.B[i] = time; t.K[i] = k == null ? 1 : k; };
     t.end = function () { t.live = false; }; t.cut = function () { t.c = 0; }; trails.push(t); return t;
   };
+  // its oldest point goes; how long it was is kept, or the pattern along it would slide
+  function lose(t) { var P = t.P; if (t.c > 1) t.s0 += Math.hypot(P[3] - P[0], P[4] - P[1], P[5] - P[2]); P.copyWithin(0, 3); t.B.copyWithin(0, 1); t.K.copyWithin(0, 1); t.c--; }
+  // smoke does not stay where it was laid: it curls, a little more every moment, and rises
+  var curl = new Float32Array(180); function curled(t, L, w) { var P = t.P, n = t.c, i, j, u, a, h; if (curl.length < n * 3) curl = new Float32Array(n * 3); for (i = 0; i < n; i++) { j = i * 3; u = Math.min(1, (time - t.B[i]) / L); a = w * 2.3 * u * (1.2 - .4 * u); h = t.B[i] * 5.2 + t.sd; curl[j] = P[j] + Math.sin(h * 1.7 + u * 2) * a; curl[j + 1] = P[j + 1] + Math.sin(h * 1.13 + 1.3 - u) * a * .8 + u * u * w * 1.6; curl[j + 2] = P[j + 2] + Math.cos(h * 1.41 + u) * a; } return curl; }
   // (o.near: metres from the eye within which it thins out: what runs past the camera is not to stand before the one who makes it)
   function away(t, j, n) { var c = R.camera.position, x = t.P[j * 3] - c.x, y = t.P[j * 3 + 1] - c.y, z = t.P[j * 3 + 2] - c.z; return M.smooth((Math.sqrt(x * x + y * y + z * z) - .5) / n); }
   function drawTrails() {
     for (var i = trails.length - 1; i >= 0; i--) {
-      var t = trails[i], o = t.o, L = o.life; while (t.c && time - t.B[0] > L) { t.P.copyWithin(0, 3); t.B.copyWithin(0, 1); t.K.copyWithin(0, 1); t.c--; } if (!t.c && !t.live) { trails.splice(i, 1); continue; } if (t.c < 2) continue;
-      strip(t.P, t.c, function (j) { var u = (time - t.B[j]) / L; return o.look === 2 ? o.w * (0.35 + 1.9 * u) : o.w * (1 - u * 0.75) * (0.3 + 0.7 * t.K[j]); }, o.col, function (j) { var u = (time - t.B[j]) / L; return (o.a == null ? 1 : o.a) * t.K[j] * (1 - u) * (o.look === 2 ? Math.min(1, u * 14) : 1) * (o.near ? away(t, j, o.near) : 1); }, o.look || 0);
+      var t = trails[i], o = t.o, L = o.life; while (t.c && time - t.B[0] > L) lose(t); if (!t.c && !t.live) { trails.splice(i, 1); continue; } if (t.c < 2) continue;
+      strip(o.look === 2 ? curled(t, L, o.w) : t.P, t.c, function (j) { var u = (time - t.B[j]) / L; return o.look === 2 ? o.w * (0.35 + 2.3 * Math.sqrt(u)) : o.w * (1 - u * 0.75) * (0.3 + 0.7 * t.K[j]); }, o.col, function (j) { var u = (time - t.B[j]) / L; return (o.a == null ? 1 : o.a) * t.K[j] * (1 - u) * (o.look === 2 ? Math.min(1, u * 14) : 1) * (o.near ? away(t, j, o.near) : 1); }, o.look === 2 ? function (j) { return 2 + .45 * Math.min(1, (time - t.B[j]) / L); } : o.look || 0, t.s0);
     }
   }
 
@@ -224,22 +228,65 @@
   var MN = 96, MG, MPb, MM, mI = 0;
   function buildMarks() {
     var g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); MPb = new Float32Array(MN * 12); for (var i = 0; i < MN; i++) MPb[i * 12 + 7] = -1e4; var b = new T.InstancedInterleavedBuffer(MPb, 12); b.setUsage(T.DynamicDrawUsage); for (i = 0; i < 3; i++) g.setAttribute('m' + i, new T.InterleavedBufferAttribute(b, 4, i * 4)); g.instanceCount = MN; MG = g; MG.buf = b;
-    var m = blend(new T.ShaderMaterial({ polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, uniforms: uni({ tMap: { value: F.sheet }, uT: F.time }),
-      vertexShader: ['attribute vec4 m0; attribute vec4 m1; attribute vec4 m2; uniform float uT; varying vec2 vU; varying vec4 vK; varying vec3 vD; varying vec2 vP;', 'void main(){ float t = uT - m1.w; vec3 n = normalize(m1.xyz), b = normalize(cross(abs(n.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); float c = cos(m2.x), s = sin(m2.x); vec2 q = vec2(c * position.x - s * position.y, s * position.x + c * position.y); vec3 p = m0.xyz + (b * q.x + w * q.y) * m0.w; float tile = m2.y; vU = (vec2(mod(tile, 4.0), 3.0 - floor(tile / 4.0)) + position.xy * 0.96 + 0.5) * 0.25; vK = vec4(t, m2.z, m2.w, 0.0); vP = q * m0.w + m2.x * 7.0; vD = p - cameraPosition; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); if (t < 0.0 || t > m2.z) gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }'].join('\n'),
-      // the heat is one flash that draws back into the cracks and goes out there; what is left is soot
-      fragmentShader: ['uniform sampler2D tMap; varying vec2 vU; varying vec4 vK; varying vec3 vD; varying vec2 vP;', HAZE, 'vec2 h2(vec2 p){ p = fract(p * vec2(0.1031, 0.1130)); p += dot(p, p.yx + 33.33); return fract(vec2(p.x + p.y, p.x * 3.7 + p.y) * vec2(p.y * 95.7, p.x * 71.3)); }',
-        'float crack(vec2 p){ vec2 i = floor(p), f = fract(p); float a = 8.0, b = 8.0; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { vec2 g = vec2(float(x), float(y)), r = g + h2(i + g) - f; float q = dot(r, r); if (q < a) { b = a; a = q; } else if (q < b) b = q; } return sqrt(b) - sqrt(a); }',
-        'void main(){ float d = texture2D(tMap, vU).r, z = max(0.0, vK.z), life = (1.0 - smoothstep(0.7, 1.0, vK.x / vK.y)) * (1.0 - hazeF(vD)), a = d * (vK.z < 0.0 ? -vK.z : 0.82) * life; vec3 hot = vec3(0.0); if (z > 0.0 && d > 0.03) { float e = crack(vP * 1.9 + 0.35 * sin(vP.yx * 3.1)), k = d * exp(-vK.x * 0.95), w = 0.03 + 0.13 * k; float c = 1.0 - smoothstep(w * 0.25, w, e); hot = (vec3(6.5, 1.75, 0.26) * c * k * (0.6 + 0.8 * d) + vec3(3.4, 0.9, 0.14) * d * d * exp(-vK.x * 5.5)) * z; a = max(a, (1.0 - smoothstep(0.02, 0.09, e)) * smoothstep(0.03, 0.3, d) * 0.7 * life); } gl_FragColor = vec4(hot + vec3(0.008, 0.007, 0.006) * a, a);', OUT, '}'].join('\n') }));
+    var m = blend(new T.ShaderMaterial({ polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, uniforms: uni({ tMap: { value: F.sheet }, tBlow: { value: F.blow }, uT: F.time }),
+      // (drawn a hand's breadth toward the eye, or the stones that stand proud of a wall would cut it off)
+      vertexShader: ['attribute vec4 m0; attribute vec4 m1; attribute vec4 m2; uniform float uT; varying vec2 vU; varying vec4 vK; varying vec3 vD; varying vec4 vP; varying vec2 vL;',
+        'void main(){ float t = uT - m1.w; vec3 n = normalize(m1.xyz), b = normalize(cross(abs(n.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); float c = cos(m2.x), s = sin(m2.x); vec2 q = vec2(c * position.x - s * position.y, s * position.x + c * position.y); vec3 p = m0.xyz + (b * q.x + w * q.y) * m0.w; float tile = floor(m2.y);',
+        ' vU = (vec2(mod(tile, 4.0), 3.0 - floor(tile / 4.0)) + position.xy * 0.96 + 0.5) * 0.25; vK = vec4(t, m2.z, m2.w, fract(m2.y)); vP = vec4(position.xy * 2.0, m0.w * 0.5, m2.x * 7.0); vD = p - cameraPosition; vec3 l = abs(n.y) > 0.9 ? vec3(-0.4, 0.0, 0.8) : vec3(0.25, 0.9, 0.0); vec2 lq = vec2(dot(l, b), dot(l, w)); vL = vec2(c * lq.x + s * lq.y, c * lq.y - s * lq.x);',
+        ' vec4 e = viewMatrix * vec4(p, 1.0); float L = length(e.xyz); e.xyz *= 1.0 - min(mix(0.22, 0.07, abs(n.y)), L * 0.2) / L; gl_Position = projectionMatrix * e; if (t < 0.0 || t > m2.z) gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }'].join('\n'),
+      // two kinds. Fire: the place glows, cools from its rim inward in blotches, a few embers outlive it, and what is left is soot. A blow (hot below 0): broken stone,
+      // from assets/fx/blow.webp (tools/fx/blow.py), lit from above. (Paler than what it lies on is a cover of less than nothing; the plain screen of Low cannot do
+      // that, and has the dark half of it alone.) On wood and iron a blow leaves only its smudge
+      fragmentShader: ['uniform sampler2D tMap; uniform sampler2D tNoise; uniform sampler2D tBlow; uniform float uT; varying vec2 vU; varying vec4 vK; varying vec3 vD; varying vec4 vP; varying vec2 vL;', HAZE, 'vec2 h2(vec2 p){ p = fract(p * vec2(0.1031, 0.1130)); p += dot(p, p.yx + 33.33); return fract(vec2(p.x + p.y, p.x * 3.7 + p.y) * vec2(p.y * 95.7, p.x * 71.3)); }',
+        'void main(){ float d = texture2D(tMap, vU).r, t = vK.x, life = (1.0 - smoothstep(0.7, 1.0, t / vK.y)) * (1.0 - hazeF(vD)), a = 0.0; vec2 P = vP.xy * vP.z + vP.w; vec4 n = texture2D(tNoise, P * 0.21), m = texture2D(tNoise, P * 0.83 + 0.37); vec3 hot = vec3(0.0); float px = 0.7 * length(fwidth(P));',
+        ' if (vK.z >= 0.0) { a = d * 0.82 * life; float k = min(1.0, vK.z * 1.5) * (d * 1.45 - 0.30 + (n.g - 0.5) * 1.3 + (m.g - 0.5) * 1.1) * exp(-t * 1.6) - 0.10 * t, g = max(0.0, k - 0.22); hot = mix(vec3(2.6, 0.30, 0.03), vec3(7.5, 2.5, 0.42), min(1.0, g * 1.4)) * g * g * 1.1 * d;',
+        '  if (vK.z > 0.0 && t < 9.0) { vec2 c = floor(P * 2.6), h = h2(c), e = c + 0.15 + 0.7 * h2(c + 17.0); float r = max(0.012 + 0.012 * h.y, px), on = step(0.62, h.x + (n.g - 0.5) * 0.9) * smoothstep(0.0, 1.0, (0.8 + 6.0 * h.y * h.y - t) * 0.7) * (0.65 + 0.35 * sin(uT * (3.0 + 6.0 * h.y) + h.x * 40.0)); hot += vec3(6.0, 1.35, 0.17) * on * min(1.0, 0.016 / r) * (1.0 - smoothstep(r * 0.4, r, length(P * 2.6 - e) / 2.6)) * smoothstep(0.25, 0.6, d) * min(1.0, vK.z * 1.6) * life; } }',
+        ' else if (vK.w > 0.25) a = d * -vK.z * life;',
+        ' else { vec3 q = texture2D(tBlow, vec2(0.25 + 0.25 * vP.x + 0.5 * step(0.5, fract(vP.w * 0.473)), 0.5 + 0.5 * vP.y)).rgb * 2.0 - 1.0; a = (1.0 - max(0.12, 1.0 + 2.1 * dot(q.xy, vL)) * (1.0 + q.z * (q.z < 0.0 ? 0.92 : 0.85))) * min(1.0, -vK.z * 1.9) * life;', '#ifdef TONE_MAPPING', ' a *= 1.3;', '#endif', ' }',
+        ' float s = max(a, 0.0); gl_FragColor = vec4(hot + vec3(0.008, 0.007, 0.006) * s, s);', OUT, '#ifndef TONE_MAPPING', ' if (a < 0.0) gl_FragColor = vec4(0.0, 0.0, 0.0, a);', '#endif', '}'].join('\n') }));
     MM = new T.Mesh(g, m); MM.frustumCulled = false; MM.renderOrder = 3; R.scene.add(MM);
   }
-  F.mark = function (x, y, z, nx, ny, nz, size, hot, life) { var o = mI * 12, d = MPb; mI = (mI + 1) % MN; d[o] = x + nx * 0.02; d[o + 1] = y + ny * 0.02; d[o + 2] = z + nz * 0.02; d[o + 3] = size; d[o + 4] = nx; d[o + 5] = ny; d[o + 6] = nz; d[o + 7] = time; d[o + 8] = Math.random() * 6.28; d[o + 9] = SCORCH; d[o + 10] = life || 26; d[o + 11] = hot == null ? 1 : hot; MG.buf.needsUpdate = true; };
+  // a big one is no larger than what it is on: soot does not hang in the air past the edge of a wall
+  var _mn = V(), _mb = V(), _mw = V(), MNW = { noWater: true };
+  function fits(x, y, z, size) { _mb.set(Math.abs(_mn.y) > .9 ? 1 : 0, Math.abs(_mn.y) > .9 ? 0 : 1, 0).cross(_mn).normalize(); _mw.crossVectors(_mn, _mb); for (var k = 0; k < 4; k++, size *= .74) { for (var i = 0, r = size * .4; i < 4; i++) { var a = i < 2 ? _mb : _mw, s = i & 1 ? r : -r; if (!SR.W.ray(x + _mn.x * .5 + a.x * s, y + _mn.y * .5 + a.y * s, z + _mn.z * .5 + a.z * s, -_mn.x, -_mn.y, -_mn.z, 1.1, MNW)) break; } if (i === 4) break; } return size; }
+  // F.mark(place, way up, size, hot, life, mat): hot 0…1 for fire, below 0 for a blow; mat = what it is on, if that is known
+  F.mark = function (x, y, z, nx, ny, nz, size, hot, life, mat) { if (size > 1.1 && SR.W) { _mn.set(nx, ny, nz).normalize(); size = fits(x, y, z, size); } var o = mI * 12, d = MPb; mI = (mI + 1) % MN; d[o] = x + nx * 0.02; d[o + 1] = y + ny * 0.02; d[o + 2] = z + nz * 0.02; d[o + 3] = size; d[o + 4] = nx; d[o + 5] = ny; d[o + 6] = nz; d[o + 7] = time; d[o + 8] = Math.random() * 6.28; d[o + 9] = SCORCH + (!F.blow || mat === 'wood' || mat === 'metal' || mat === 'cloth' ? .5 : 0); d[o + 10] = life || 26; d[o + 11] = hot == null ? 1 : hot; MG.buf.needsUpdate = true; };
 
-  // ---- a soft shadow under whoever is near the ground (Low has no sun shadow; in the air it says how high you are)
-  var BN = 40, BM, _bm = new T.Matrix4(), _bqn = new T.Quaternion(), _bs = V(); F.blobs = [];
-  function buildBlobs() { var g = new T.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.55, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); BM = new T.InstancedMesh(g, new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, opacity: R.q.shadow ? 0.34 : 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }), BN); BM.count = 0; BM.frustumCulled = false; BM.renderOrder = 2; R.scene.add(BM); }
-  // F.blob(x, y (ground), z, size, k): asked for every frame by whoever wants one
-  F.blob = function (x, y, z, s) { F.blobs.push(x, y, z, s); };
-  function drawBlobs() { var n = Math.min(BN, F.blobs.length / 4); for (var i = 0; i < n; i++) { _bm.compose(_bs.set(F.blobs[i * 4], F.blobs[i * 4 + 1] + 0.03, F.blobs[i * 4 + 2]), _bqn, _bp.set(F.blobs[i * 4 + 3], 1, F.blobs[i * 4 + 3])); BM.setMatrixAt(i, _bm); } BM.count = n; BM.visible = n > 0; if (n) BM.instanceMatrix.needsUpdate = true; F.blobs.length = 0; }
+  // ---- the ground under whoever is near it: a soft dark patch where they touch it and, wherever there is baked light (the mine, the boathouse, the quays), the shadow
+  // their body throws away from it. The box of baked light knows for every spot which way its light comes from, so this costs one look into it for each person and no
+  // shadow map: it works on Low too, turns and grows as they walk past a lamp, and has their own two feet in it. (In the air the patch says how high you are.)
+  var BN = 96, BM, bP, bH, bF; F.blobs = [];
+  function buildBlobs() {
+    var g = new T.InstancedBufferGeometry(), pl = new T.PlaneGeometry(2, 2); pl.rotateX(-Math.PI / 2); g.index = pl.index; g.setAttribute('position', pl.attributes.position);
+    [['iP', 4], ['iH', 2], ['iF', 4]].forEach(function (q, i) { var at = new T.InstancedBufferAttribute(new Float32Array(BN * q[1]), q[1]); at.setUsage(T.DynamicDrawUsage); g.setAttribute(q[0], at); if (i === 0) bP = at; else if (i === 1) bH = at; else bF = at; });
+    var m = new T.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, uniforms: Object.assign({ uK: { value: new T.Vector2(R.q.shadow ? .62 : .8, R.post ? 1 : .68) } }, R.vol),
+      vertexShader: ['precision highp sampler3D; uniform sampler3D tVolA, tVolB; uniform vec4 uVolO; uniform vec3 uVolS; uniform float uVolK; attribute vec4 iP, iF; attribute vec2 iH;',
+        'varying vec2 vC; varying vec4 vS; varying vec4 vF;',
+        'void main(){ vec3 q = iP.xyz + vec3( 0.0, iH.x * 0.5, 0.0 ), v = ( q - uVolO.xyz ) * uVolS; float k = 0.0, L = 0.0, r = iP.w * 0.5, w = r; vec2 aw = vec2( 0.0, 1.0 );',
+        ' if ( iH.x > 0.0 && uVolO.w > 0.5 && v == clamp( v, 0.0, 1.0 ) ) { vec3 d = texture( tVolB, v ).xyz * 2.0 - 1.0, c = texture( tVolA, v ).rgb; c *= c * 4.0 * uVolK; float h = length( d.xz );',
+        '  k = ( 1.0 - pow( 1.0 - clamp( length( d ), 0.0, 1.0 ), 2.6 ) ) * smoothstep( 0.006, 0.06, dot( c, vec3( 0.3, 0.59, 0.11 ) ) ); if ( h > 1e-3 ) aw = - d.xz / h; L = iH.x * min( 1.7, 1.3 * h / max( d.y, 0.05 ) ); w = max( r, 0.62 * iH.y ); }',
+        ' vec2 sd = vec2( aw.y, - aw.x ), u = vec2( position.x * w, mix( - r, max( r, L * 0.95 + 0.35 ), position.z * 0.5 + 0.5 ) ); vC = u; vS = vec4( r, L, iH.y, k ); vF = vec4( dot( iF.xy, sd ), dot( iF.xy, aw ), dot( iF.zw, sd ), dot( iF.zw, aw ) );',
+        ' vec4 e = viewMatrix * vec4( iP.x + sd.x * u.x + aw.x * u.y, iP.y + 0.03, iP.z + sd.y * u.x + aw.y * u.y, 1.0 ); vS.w *= 1.0 - smoothstep( 22.0, 42.0, - e.z ); gl_Position = projectionMatrix * e; }'].join('\n'),
+      fragmentShader: ['uniform vec2 uK; varying vec2 vC; varying vec4 vS; varying vec4 vF;',
+        'float seg( vec2 p, vec2 a, vec2 b ){ p -= a; b -= a; return length( p - b * clamp( dot( p, b ) / max( dot( b, b ), 1e-4 ), 0.0, 1.0 ) ); }',
+        'void main(){ float q = clamp( 1.0 - length( vC ) / vS.x, 0.0, 1.0 ), a = uK.x * q * ( 1.5 - 0.5 * q );',
+        ' if ( vS.w > 0.01 ) { float L = vS.y, z = vS.z, d = min( seg( vC, vF.xy, vec2( 0.09 * z, L * 0.5 ) ), seg( vC, vF.zw, vec2( - 0.09 * z, L * 0.5 ) ) ) - 0.085 * z;',
+        '  d = min( d, seg( vC, vec2( 0.0, L * 0.55 ), vec2( 0.0, L * 0.76 ) ) - 0.21 * z ); d = min( d, length( vC - vec2( 0.0, L * 0.93 ) ) - 0.12 * z );',
+        '  float t = clamp( vC.y / max( L, 0.3 ), 0.0, 1.0 ), s = ( 0.05 + 0.17 * t ) * z; a = 1.0 - ( 1.0 - a ) * ( 1.0 - vS.w * ( 0.86 - 0.42 * t ) * ( 1.0 - smoothstep( - s, s, d ) ) ); }',
+        ' if ( a < 0.004 ) discard; gl_FragColor = vec4( 0.0, 0.0, 0.0, 1.0 - pow( 1.0 - a, uK.y ) ); }'].join('\n') });
+    BM = new T.Mesh(g, m); BM.frustumCulled = false; BM.renderOrder = 2; g.instanceCount = 0; R.scene.add(BM);
+  }
+  // F.blob(x, y (ground), z, width of the patch, height of whoever stands there (none: only the patch), how broad (1: a person), their body): asked for every frame by whoever wants one
+  F.blob = function (x, y, z, s, tall, wide, body) {
+    var b = F.blobs, B = body && body.bones, l = B && B.foot_l, r = B && B.foot_r, o = body && body.root; b.push(x, y, z, s, tall || 0, wide || 1);
+    if (tall && l && r && o) { l = l.matrixWorld.elements; r = r.matrixWorld.elements; o = o.matrixWorld.elements; b.push(l[12] - o[12], l[14] - o[14], r[12] - o[12], r[14] - o[14]); } else b.push(.1, 0, -.1, 0);
+  };
+  // someone lying there: three patches along the body
+  F.lying = function (B, y) { ['Head', 'pelvis', 'foot_l', 'foot_r'].forEach(function (n, i) { if (!B[n]) return; var e = B[n].matrixWorld.elements; F.blob(e[12], y, e[14], [.62, 1.25, .5, .5][i]); }); };
+  function drawBlobs() {
+    var b = F.blobs, n = Math.min(BN, b.length / 10), i, j; for (i = 0, j = 0; i < n; i++, j += 10) { bP.setXYZW(i, b[j], b[j + 1], b[j + 2], b[j + 3]); bH.setXY(i, b[j + 4], b[j + 5]); bF.setXYZW(i, b[j + 6], b[j + 7], b[j + 8], b[j + 9]); }
+    BM.geometry.instanceCount = n; BM.visible = n > 0; if (n) bP.needsUpdate = bH.needsUpdate = bF.needsUpdate = true; b.length = 0;
+  }
 
   // ================================================================== moving lights: a few, shared
   var lamps = [], flashes = [], holds = [];
@@ -366,8 +413,8 @@
 
   // ================================================================== the frame
   F.time = { value: 0 }; F.fogD = { value: 0.001 };
-  F.init = function (sheet) {
-    F.sheet = sheet; sheet.minFilter = T.LinearMipmapLinearFilter; sheet.generateMipmaps = true; sheet.needsUpdate = true;
+  F.init = function (sheet, blow) {
+    F.blow = blow || null; if (blow) { blow.anisotropy = R.aniso; } F.sheet = sheet; sheet.minFilter = T.LinearMipmapLinearFilter; sheet.generateMipmaps = true; sheet.needsUpdate = true;
     buildParticles(); buildRibbons(); buildCones(); buildHalos(); buildMarks(); buildBlobs(); buildLights(); buildRain(); pLo = 1e9; pHi = -1; F.on = true;
   };
   F.clear = function () { rN = rI = 0; for (var i = 0; i < PN; i++) PD[i * S + 3] = -99; pLo = 0; pHi = (PN - 1) * S; for (i = 0; i < MN; i++) MPb[i * 12 + 7] = -1e4; MG.buf.needsUpdate = true; trails.length = bolts.length = darts.length = cones.length = halos.length = flashes.length = holds.length = 0; F.spot = null; F.rain = 0; F.roof = 0; };

@@ -91,7 +91,7 @@
   }
 
   Lv[4] = function () {
-    var P, boat = null, ferry = null, hold = null, hoot = null, men = [], boats = [], wisps = [], crew = [], strikes = K.strikes(), stat = { ko: 0, boats: 0, gap: 0 }, vane = null, mor = null, ket = null, lens = null, lantern = null, sheers = null, fleet = [], bw = null, night = 0, shell = [], wall = null, more = null;
+    var P, boat = null, ferry = null, hold = null, hoot = null, men = [], boats = [], wisps = [], crew = [], strikes = K.strikes(), stat = SR.Menu.tally({ ko: 0, boats: 0, gap: 0 }), vane = null, mor = null, ket = null, lens = null, lantern = null, sheers = null, fleet = [], bw = null, night = 0, shell = [], wall = null, more = null;
     var L = Lv._coast({ begin: begin, step: step, draw: draw, end: end, level: { atmos: 'storm', storm: true, people: ['morwenna', 'vane', 'tamsin', 'denzil', 'jago', 'hand', 'lampman', 'stoker', 'foreman'], rigs: ['kittiwake', 'kettle', 'wisp', 'gunboat', 'props', 'breakwater'], makes: ['lit', 'rock', 'glass', 'marigold', function (add) { add(lump()); }] } });
     var S = function (n) { return L.spots[n]; }, sp = function (n, up) { var s = S(n); return vec(s[0], s[1] + (up || 0), s[2]); };
 

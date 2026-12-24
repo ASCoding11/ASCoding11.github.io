@@ -140,7 +140,7 @@
   // ================================================================== 5  THE EYE
   K.tower = Tower;   // patrol has one of them running again
   Lv[5] = function () {
-    var P, wall = null, road = null, junk = null, posts = null, cloud = null, spare = null, strikes = K.strikes(), towers = [], guards = [], b = null, fleet = [], glow = null, vane = null, crew = [], boat = null, where = 'sea', next = 0, bolt = 0, tubeT = 0, tube = false, stat = { ko: 0, down: 0, junk: 0, t0: 0 }, said = {}, shell = [], call = 0, last5 = 0;
+    var P, wall = null, road = null, junk = null, posts = null, cloud = null, spare = null, strikes = K.strikes(), towers = [], guards = [], b = null, fleet = [], glow = null, vane = null, crew = [], boat = null, where = 'sea', next = 0, bolt = 0, tubeT = 0, tube = false, stat = SR.Menu.tally({ ko: 0, down: 0, junk: 0, t0: 0 }), said = {}, shell = [], call = 0, last5 = 0;
     var L = Lv._coast({ begin: begin, step: step, draw: draw, end: end, nav: false, level: { atmos: 'storm', storm: true, people: ['kit', 'morwenna', 'vane', 'tamsin', 'denzil', 'jago', 'hand', 'lampman'], rigs: ['kittiwake', 'kettle', 'wisp', 'gunboat', 'props', 'breakwater'] } });
     var S = function (n) { return L.spots[n]; }, sp = function (n, up) { var s = S(n); return vec(s[0], s[1] + (up || 0), s[2]); };
 
@@ -338,7 +338,7 @@
         shot(function () { var t = Math.max(0, G.time - t0), d = 4.4 + 2.6 * t + .55 * t * t; return P0.set(P.cpos.x - sx * d * .97 + sz * .5, P.cpos.y - d * .17 + .9, P.cpos.z - sz * d * .97 - sx * .5).clone(); }, function () { var t = Math.max(0, G.time - t0), d = 4.4 + 2.6 * t + .55 * t * t; return P1.set(P.cpos.x, P.cpos.y + d * .16, P.cpos.z); }, 46); yield 1.3; SR.Hud.card('', 'Stormrig', 5); yield 3.4; SR.fade(1, 1.4); yield 1.5;
       });
       if (line) { lineH(); line.end(); } SR.Hud.show(false);
-      SR.fade(1, .02); P.auto = null; P.frozen = true; P.god = true; yield .4; SR.Menu.done([['Out cold, sunk or in pieces', stat.ko], ['Shot out of the wind', stat.junk], ['Times down', stat.down + (SR.Menu.downs || 0)]]);
+      SR.fade(1, .02); P.auto = null; P.frozen = true; P.god = true; yield .4; SR.Menu.done([['Out cold, sunk or in pieces', stat.ko], ['Shot out of the wind', stat.junk], ['Times down', stat.down]]);
     }
 
     // ================================================================ every step, every frame

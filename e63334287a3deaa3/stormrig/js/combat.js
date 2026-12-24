@@ -85,7 +85,7 @@
   // ------------------------------------------------------------------ missiles: sprats (ours) and rockets (theirs)
   // o: { p, v, foe or to, dmg, r, mine, turn, speed, col }
   C.launch = function (o) {
-    var m = Object.assign({ t: 0, turn: 7, speed: 95, dmg: 34, r: 3.4, life: 6, mine: true, wob: Math.random() * 9, delay: .16 }, o); m.p = o.p.clone(); m.at = o.p.clone(); m.v = o.v.clone(); m.trail = F.trail(m.mine ? { col: [.85, .84, .82], w: .17, life: .95, n: 20, look: 2, a: .62, gap: .045 } : { col: [.62, .6, .58], w: .5, life: 1.9, n: 34, look: 2, a: .85, gap: .055 }); m.glow = F.halo({ pos: m.at, s: m.mine ? 1.3 : 2.4, far: m.mine ? .012 : .02, col: m.mine ? [5, 2.6, .8] : [6, 1.2, .3], k: 1 }); C.missiles.push(m); return m;
+    var m = Object.assign({ t: 0, turn: 7, speed: 95, dmg: 34, r: 3.4, life: 6, mine: true, wob: Math.random() * 9, delay: .16 }, o); m.p = o.p.clone(); m.at = o.p.clone(); m.v = o.v.clone(); m.trail = F.trail(m.mine ? { col: [.85, .84, .82], w: .17, life: .95, n: 20, look: 2, a: .62, gap: .045, near: 4 } : { col: [.40, .385, .38], w: .62, life: 1.9, n: 34, look: 2, a: .9, gap: .055, near: 14 }); m.glow = F.halo({ pos: m.at, s: m.mine ? 1.3 : 2.4, far: m.mine ? .012 : .02, col: m.mine ? [5, 2.6, .8] : [6, 1.2, .3], k: 1 }); C.missiles.push(m); return m;
   };
   // our sprats find their way round rock: they look ahead some twenty times a second, and run along the face of whatever is there
   function dodge(m, dt) {

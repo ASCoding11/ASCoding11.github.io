@@ -19,7 +19,7 @@
   'use strict';
   var T = THREE, M = SR.M, Mt = SR.Mat = {}, R = SR.R, COLS = 4, S = 512;
   Mt.N = ['ROCK', 'CLIFF', 'MUD', 'GRAVEL', 'GRASS', 'TURF', 'PLANKS', 'TIMBER', 'PAINTWOOD', 'BRICK', 'STONE', 'ASHLAR', 'PLASTER', 'SLATE', 'COBBLES', 'CONCRETE', 'RUST', 'PLATE', 'CORRUG', 'PAINT']; Mt.L = {}; Mt.N.forEach(function (n, i) { Mt.L[n] = i; });
-  var U = Mt.u = { tAlb: { value: null }, tNR: { value: null }, uGlowK: { value: 1 }, uTime: { value: 0 }, uLit: { value: .55 } }, url = 'assets/world/', got = null;
+  var U = Mt.u = { tAlb: { value: null }, tNR: { value: null }, uGlowK: { value: 1 }, uTime: { value: 0 }, uLit: { value: .55 }, uRock: { value: new THREE.Vector2(1, 1) } }, url = 'assets/world/', got = null;
   function bitmap(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }); }
   Mt.pixels = function (u, w, h) { return bitmap(u).then(function (im) { var c = document.createElement('canvas'); c.width = w || im.width; c.height = h || im.height; var g = c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' }); g.drawImage(im, 0, 0, c.width, c.height); if (im.close) im.close(); return g.getImageData(0, 0, c.width, c.height); }); };
   Mt.load = function (prog) {
@@ -28,7 +28,7 @@
       var t = new T.DataArrayTexture(out, s, s, n); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = R.q.aniso || 4; t.needsUpdate = true; t.onUpdate = function () { t.image.data = null; t.onUpdate = null; }; if (prog) prog(.5); return t; }); }
     return got = Promise.all([arr('world.alb.webp'), arr('world.nr.webp')]).then(function (a) { U.tAlb.value = a[0]; U.tNR.value = a[1]; });
   };
-  var HEAD = ['uniform highp sampler2DArray tAlb; uniform highp sampler2DArray tNR; uniform sampler2D tNoise; uniform float uWetW; uniform float uGlowK; uniform float uTime;',
+  var HEAD = ['uniform highp sampler2DArray tAlb; uniform highp sampler2DArray tNR; uniform sampler2D tNoise; uniform float uWetW; uniform float uGlowK; uniform float uTime; uniform vec2 uRock;',
     'vec3 lin(vec3 c){ return c * (c * (c * 0.305306011 + 0.682171111) + 0.012522878); }',
     // bump a normal by a tile\'s slope, from how position and tile move across the screen
     'vec3 bumped(vec3 N, vec3 p, vec2 uv, vec2 b){ vec3 dpx = dFdx(p), dpy = dFdy(p); vec2 dx = dFdx(uv), dy = dFdy(uv); vec3 a = cross(dpy, N), c = cross(N, dpx); vec3 Tn = a * dx.x + c * dy.x, Bn = a * dx.y + c * dy.y; float k = inversesqrt(max(max(dot(Tn, Tn), dot(Bn, Bn)), 1e-12)); return normalize(N + (Tn * b.x + Bn * b.y) * k); }'].join('\n');
@@ -60,6 +60,7 @@
   };
 
   // ---------------------------------------------------------------- rock and turf, textured by position
+  SR.on('atmos', function (a) { var k = a.rock || [1, 1]; U.uRock.value.set(k[0], k[1]); });
   Mt.rock = function (o) {
     o = o || {}; var L = Mt.L, cave = !!o.cave, lite = !cave && R.q.detail === 0; return wire(std(o.mat), 'rock' + (cave ? 'c' : lite ? 'l0' : 'l'), function (sh) {
       sh.vertexShader = 'attribute vec4 _tint; varying vec4 vTint; varying vec3 vNw;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vTint = _tint; vNw = normalize( mat3( modelMatrix ) * normal );');
@@ -106,6 +107,8 @@
           ' float st = texture2D( tNoise, vec2( ( vWp.x * 0.83 + vWp.z * 0.71 ) * 0.031 + jw.x * 0.12, vWp.y * 0.0095 + jw.y * 0.05 ) ).g * 0.6',
           '#ifdef LITE', ' + nz.r * 0.4;', '#else', ' + texture2D( tNoise, vec2( ( vWp.x * 0.62 - vWp.z * 0.88 ) * 0.0127 + jw.y * 0.07, vWp.y * 0.0041 + 0.3 ) ).r * 0.4;', '#endif',
           ' float up_ = smoothstep( - 0.25, 0.35, Rn.y ); tx *= mix( 1.0, 0.56, smoothstep( 0.52, 0.72, st ) * side ); tx = mix( tx, lum * vec3( 1.75, 0.88, 0.40 ), smoothstep( 0.60, 0.80, 1.0 - st + ( nz.b - 0.5 ) * 0.4 ) * side * 0.42 );',
+          // under a storm the warm stone goes the colour of slate (an atmosphere's rock: how much of its own colour it keeps, and how light it stays)
+          ' tx = mix( dot( tx, vec3( 0.3, 0.55, 0.15 ) ) * vec3( 0.94, 0.99, 1.08 ), tx, uRock.x ) * uRock.y;',
           '#ifdef LITE', ' float lic = nz2.g * 0.78', '#else', ' float lic = nz2.g * 0.42 + texture2D( tNoise, vWp.xz * 0.43 + vWp.y * 0.31 ).g * 0.36', '#endif',
           ' + l0 * 0.75 * ( 1.0 - 0.6 * farK ); tx = mix( tx, vec3( 0.36, 0.215, 0.035 ) * ( 0.6 + lic ), smoothstep( 0.55, 0.74, lic ) * smoothstep( 3.2, 5.0, vWp.y + jw.x * 3.0 ) * smoothstep( 17.0, 8.0, vWp.y + jw.y * 8.0 ) * up_ * 0.60 ); tx = mix( tx, vec3( 0.26, 0.29, 0.21 ) * ( 0.5 + lic ), smoothstep( 0.52, 0.72, 1.0 - lic + ( nz.r - 0.5 ) * 0.5 ) * smoothstep( 7.0, 15.0, vWp.y ) * up_ * 0.50 );',
           '#ifndef LITE',
@@ -223,6 +226,7 @@
         p.e.lods.forEach(function (n, i) { if (!n) return; var h = new T.BufferGeometry(); for (var k in g.attributes) h.setAttribute(k, g.attributes[k]); h.setIndex(new T.BufferAttribute(g.index.array.subarray(at, at + n), 1)); h.boundingBox = g.boundingBox; h.boundingSphere = g.boundingSphere; at += n; var m = new T.Mesh(h, out.world); m.position.fromArray(p.o); m.scale.setScalar(p.s); m.receiveShadow = true; m.castShadow = sh && i !== 1; m.userData.lod = i; m.visible = i < 2; m.updateMatrix(); m.matrixAutoUpdate = false; grp.add(m); });
         grp.position.fromArray(p.e.piv); grp.rotation.y = p.e.yaw || 0; if (p.e.hide) grp.visible = false; if (grp.children.some(function (m) { return m.userData.lod === 2; })) { out.tpl[id] = grp; if (id === 'marigold') SR.Rooms(grp, [2.62, 5.27, 7.77]); } else out.root.add(grp); out.dyn[id] = grp; });
       d.masts.forEach(function (q, i) { var g = Mt.make(out, 'mast'); g.position.set(q[0], q[1], q[2]); g.rotation.y = q[3]; g.name = 'mast' + i; out.dyn['mast' + i] = g; out.root.add(g); });
+      ['smack0', 'smack1', 'smack2', 'smack3'].forEach(function (id) { if (out.tpl[id]) heal(out.tpl[id]); });
       out.boats = d.moored.map(function (q) { var g = Mt.make(out, q[0]); g.position.set(q[1], 0, q[2]); g.rotation.set(0, q[3], 0, 'YXZ'); g.userData.at = q; out.root.add(g); return g; });
       // ---- what stops you
       var f = d.hf, H = new Float32Array(f.nx * f.nz), s = a[4].data; for (var i = 0; i < H.length; i++) H[i] = (s[i * 4] * 256 + s[i * 4 + 1]) * .05 - 40; f.h = H;
@@ -250,6 +254,15 @@
     var A = E.sets[a], B = b < 0 ? null : E.sets[b]; for (var i = 0, n = E.m.length; i < n; i++) { var w = i >> 5, q = 1 << (i & 31), lit = b >= 0 && (!B || !!(B[w] & q)); E.m[i].visible = !A || !!(A[w] & q) || lit; E.m[i].castShadow = E.cast[i] && (lit || b < 0); }
   };
   // a copy of a template that looks after its own detail
+  // the fishing boats' sterns were built facing inward, so nobody ever saw them: whatever lies against its own normals is turned round
+  function heal(o) {
+    var a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), q = new T.Vector3();
+    o.traverse(function (m) {
+      var g = m.isMesh && m.geometry, x = g && g.index, p, n, i, i0, i1, i2; if (!x || !g.attributes.normal || g.userData.healed) return; g.userData.healed = true; p = g.attributes.position; n = g.attributes.normal;
+      for (i = 0; i < x.count; i += 3) { i0 = x.getX(i); i1 = x.getX(i + 1); i2 = x.getX(i + 2); a.fromBufferAttribute(p, i0); b.fromBufferAttribute(p, i1).sub(a); c.fromBufferAttribute(p, i2).sub(a); b.cross(c); q.fromBufferAttribute(n, i0); c.fromBufferAttribute(n, i1); q.add(c); c.fromBufferAttribute(n, i2); q.add(c); if (b.dot(q) < 0) { x.setX(i + 1, i2); x.setX(i + 2, i1); } }
+      x.needsUpdate = true;
+    });
+  }
   Mt.make = function (lv, id) { var g = lv.tpl[id].clone(); g.userData.lod = -1; lv.moving.push(g); return g; };
   var _mp = new T.Vector3(), LODK = { low: .62, medium: 1, high: 1.35 };
   function detail(g, d) { var l = d < (g.userData.near || 55) ? 0 : d < (g.userData.far || 190) ? 1 : 2; if (l === g.userData.lod) return; g.userData.lod = l; g.children.forEach(function (m) { var k = m.userData.lod; if (k === 0) m.visible = l < 2; else if (k === 1) m.visible = l === 0; else if (k === 2) m.visible = l === 2; }); }

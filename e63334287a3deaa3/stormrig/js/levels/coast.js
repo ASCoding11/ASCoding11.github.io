@@ -127,7 +127,7 @@
   // Kit in the air somewhere, for a scene
   K.pose = function (P, x, y, z, yaw) { P.place(x, y, z, yaw); Cam.snap(yaw, 0); P.vel.set(0, 0, 0); };
   // What going down costs. On Hard: back to the save point (true: the menu has taken over). Otherwise one of the three charges
-  K.toll = function (P) { if (SR.settings.difficulty === 'hard') { SR.Menu.downs = (SR.Menu.downs || 0) + 1; SR.Menu.fail('The rig is down', 1.6); return true; } P.charge = Math.max(0, P.charge - 1); return false; };
+  K.toll = function (P) { if (SR.settings.difficulty === 'hard') { SR.Menu.fail('The rig is down', 1.6); return true; } P.charge = Math.max(0, P.charge - 1); return false; };
   // The rig goes down, and gets back up: a breath of black, then near the fight again.
   // back() says where: [x, y, z, yaw, speed]; more() is what the other side has made of the time. If a scene has begun meanwhile it has already picked Kit up
   K.downs = function (L, stat, back, more) {
@@ -143,7 +143,7 @@
   var SHELL = ['boot*', 'toe*', 'ankle*', 'shin*', 'calf*', 'flapin*', 'flapout*', 'knee*', 'thigh*', 'seat*', 'belt', 'prow', 'hip0*', 'hip1*', 'small2', 'flank2*', 'belly2', 'small1', 'flank1*', 'belly1', 'small0', 'flank0*', 'belly0', 'back*', 'rib*', 'chest*', 'uparm*', 'elbow*', 'fore*'], COIL = ['spine', 'pod*', 'vane0*', 'vane1*', 'sprat*', 'feather0*', 'feather1*', 'feather2*', 'forka*', 'forkb*', 'knuckle*', 'hand*'], LENS = ['core', 'shade*', 'collar', 'helm', 'brow', 'cheek*', 'chin'];
   function both(l) { var o = []; l.forEach(function (n) { if (/\*/.test(n)) o.push(n.replace('*', '_l'), n.replace('*', '_r')); else o.push(n); }); return o; }
   Lv[3] = function () {
-    var P, st, su, ket, mor, vane, tern, gates = null, buoys = [], wreck = [], wisps = [], ferry = null, fl = null, stat = { gates: 0, ko: 0 }, L = Lv._coast({ begin: begin, nav: false, step: step, draw: draw, end: function () { if (gates) gates.end(); }, level: { people: ['kit', 'kitsuit', 'morwenna', 'vane'], rigs: ['kittiwake', 'kettle', 'wisp'], makes: ['sheet', 'lit', 'lots', 'arms', 'gates', 'chanlight', 'marigold'] } });
+    var P, st, su, ket, mor, vane, tern, gates = null, buoys = [], wreck = [], wisps = [], ferry = null, fl = null, stat = SR.Menu.tally({ gates: 0, ko: 0 }), L = Lv._coast({ begin: begin, nav: false, step: step, draw: draw, end: function () { if (gates) gates.end(); }, level: { people: ['kit', 'kitsuit', 'morwenna', 'vane'], rigs: ['kittiwake', 'kettle', 'wisp'], makes: ['sheet', 'lit', 'lots', 'arms', 'gates', 'chanlight', 'marigold'] } });
 
     function begin() {
       var cp = L.opts.cp || 0, k = L.spots.kettle; SR.Hud.show(true); SR.Guard.on = false; L.on('ko', function (f) { if (f.kind === 'wisp') stat.ko++; }); K.downs(L, stat, function () { return [P.pos.x, Math.max(50, P.pos.y + 24), P.pos.z, Cam.yaw]; }); L.on('line', function (id, w) { who = w; });

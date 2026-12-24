@@ -48,13 +48,14 @@
     for (y = 0; y < n; y++) for (x = 0; x < n; x++) { var k = (y * n + x) * 4, hx = (h[y * n + (x + 1) % n] - h[y * n + (x + n - 1) % n]) * n / 256 * 2.1, hy = (h[((y + 1) % n) * n + x] - h[((y + n - 1) % n) * n + x]) * n / 256 * 2.1; d[k] = M.clamp(.5 - hx, 0, 1) * 255; d[k + 1] = M.clamp(.5 - hy, 0, 1) * 255; d[k + 2] = (h[y * n + x] - mn) / (mx - mn) * 255; var q = (Math.floor(y * nn / n) * nn + Math.floor(x * nn / n)) * 4; d[k + 3] = lace ? lace[k] : M.sat(1 - src.data[q + 2] / 255 * 2.2 + (src.data[q + 1] / 255 - .5) * .9) * 255; }
     var t = new T.DataTexture(d, n, n, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = R.aniso; t.needsUpdate = true; return t;
   }
+  H.picture = function () { return tex || (tex = ripples(R.q.small ? 256 : 512)); };
   function rings(detail) {
     var nr = [70, 100, 128][detail], na = [96, 144, 192][detail], v = new Float32Array((nr * na + 1) * 3), ix = [], i, j, r = .6, g = [1.115, 1.08, 1.063][detail], o = 3; for (i = 0; i < nr; i++) { for (j = 0; j < na; j++, o += 3) { var a = (j + (i & 1) * .5) / na * 6.2832; v[o] = Math.cos(a) * r; v[o + 1] = 0; v[o + 2] = Math.sin(a) * r; } r = Math.max(r * g, r + .5); }
     for (j = 0; j < na; j++) ix.push(0, 1 + (j + 1) % na, 1 + j); for (i = 0; i < nr - 1; i++) for (j = 0; j < na; j++) { var p = 1 + i * na + j, q = 1 + i * na + (j + 1) % na, s = p + na, t = q + na; ix.push(p, q, s, q, t, s); }
     var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(v, 3)); geo.setIndex(ix); geo.userData.step = 6.2832 / na; return geo;
   }
   H.build = function (o) {
-    o = o || {}; H.on = true; H.level = o.level || 0; H.swell = o.swell == null ? 1 : o.swell; W.water = H.level; if (!tex) tex = ripples(R.q.small ? 256 : 512);
+    o = o || {}; H.on = true; H.level = o.level || 0; H.swell = o.swell == null ? 1 : o.swell; W.water = H.level; H.picture();
     // what the sea is like near land, one picture: metres deep (up to 25), how open to the swell, how white
     var hf = W.hf, sh = null, th = null, sm = H.map = hf && hf.sea || null, i, x, y, n, d; H.lamps = o.lamps || (sm && sm.lamps) || []; H.brk = sm && sm.brk || [];
     if (sm && o.shore !== false) {

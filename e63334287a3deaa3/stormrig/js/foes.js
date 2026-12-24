@@ -128,6 +128,7 @@
   MP.out = function (h, quiet) { if (!this.alive) return; this.alive = false; this.hp = 0; drop(tokens, this); if (this.cone) { F.drop(this.cone); F.drop(this.halo); this.cone = null; } if (this.gun) { this.gun.getWorldPosition(v2); this.gun.getWorldQuaternion(q0); this.a.hold(null); SR.R.scene.add(this.gun); this.gun.position.copy(v2); this.gun.quaternion.copy(q0); E.toss(this.gun, v1.copy(h && h.dir || v1.set(0, 1, 0)).multiplyScalar(5).setY(4).add(this.vel), 14); this.gun = null; } if (this.a.rag) this.a.rag.alive = false; if (!quiet) snd('grunt', this.pos); SR.emit('ko', this, h); this.goneT = 26; bodies.push(this); if (bodies.length > (SR.R.q.small ? 8 : 14)) { var b = bodies.shift(); b.goneT = 0; } };
   var bodies = [];
 
+  var _fl = {};
   // ------------------------------------------------------------------ drawn
   MP.draw = function (al, dt) {
     var a = this.a, P = G.player; if (this.goneT != null) { this.goneT -= dt; if (this.goneT < -5 || this.goneT < 0 && (!inView(this.c) || this.c.distanceTo(SR.R.camera.position) > 90)) { this.dispose(); return; } }
@@ -138,7 +139,7 @@
       a.drive({ speed: this.speed || 0, dir: M.wrap(mv - this.yaw), strafe: this.strafe ? 1 : 0, ready: this.armed > .3 ? 1 : 0, stealth: this.crouch, sprint: this.speed > 4 ? 1 : 0, turnRate: 0, accel: 0 });
       if (this.ranged) { a.setUpper(this.aimT > 0 || this.burst > 0 || this.level ? 'aimRifle' : this.speed > 3.4 ? 'sprintRifle' : this.armed > .3 || this.wn === 'lance' ? 'holdRifle' : 'holdRifle', .22); } a.setAim(M.clamp(this.aimP, -.95, 1.0), M.clamp(this.aimYaw, -1.1, 1.1));
     } else if (this.a.rag && !this.a.rag.frozen) { /* the ragdoll poses it */ }
-    a.update(dt); if (this.gone) return; if (this.line) F.blob(a.root.position.x, this.line.y0, a.root.position.z, 1); else if (!this.a.rag || !this.a.rag.frozen) F.blob(a.root.position.x, a.root.position.y, a.root.position.z, 1); else F.blob(this.c.x, a.root.position.y, this.c.z, 1.4);
+    a.update(dt); if (this.gone) return; if (this.line) F.blob(a.root.position.x, this.line.y0, a.root.position.z, 1); else if (!this.a.rag) F.blob(a.root.position.x, a.root.position.y, a.root.position.z, 1, 1.78 * (1 - .32 * this.crouch), 1, a); else { if (!this.a.rag.frozen || this.lieY == null) { var gy = SR.W.floor(this.c.x, this.c.y + .3, this.c.z, _fl); this.lieY = gy && gy.y > -1e3 ? gy.y : a.root.position.y; } if (SR.R.camera.position.distanceToSquared(this.c) < 2500) F.lying(a.bones, this.lieY); }
     if (this.cone) { var h = a.bones.Head; h.getWorldPosition(this.cone.pos); h.getWorldQuaternion(q0); this.cone.dir.copy(a._headFwd).applyQuaternion(q0).normalize(); this.cone.pos.addScaledVector(this.cone.dir, .135); v2.set(0, 1, 0); this.cone.pos.addScaledVector(v2, .175); this.cone.dir.y -= .12; this.cone.dir.normalize(); }
   };
   // the hands stay on the rope: one over the other, slipping a little

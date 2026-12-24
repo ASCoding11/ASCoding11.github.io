@@ -11,8 +11,8 @@
   window.addEventListener('error', function (e) { __sr.err = (e.error && e.error.stack) || e.message; });
   function pic(name) { return new Promise(function (ok, no) { new T3.TextureLoader().load('assets/fx/' + name + '.webp?v=' + SR.ASSET_V, ok, undefined, no); }); }
   function maybe(name) { return pic(name).catch(function () { return null; }); }
-  Promise.all([pic('atlas'), maybe('foam'), maybe('cloud')]).then(function (t) {
-    if (t[1]) SR.Water.pic = t[1].image; if (t[2]) SR.R.cloudPic(t[2].image); SR.FX.init(t[0]); var ch = q.get('ch'); __sr.ready = true; SR.Main.go();   // (the title needs the loop too: Esc, and a pad)
+  Promise.all([pic('atlas'), maybe('foam'), maybe('cloud'), maybe('blow')]).then(function (t) {
+    if (t[1]) SR.Water.pic = t[1].image; if (t[2]) SR.R.cloudPic(t[2].image); SR.FX.init(t[0], t[3]); var ch = q.get('ch'); __sr.ready = true; SR.Main.go();   // (the title needs the loop too: Esc, and a pad)
     if (ch && (SR.Levels[ch] || SR.Levels[+ch])) return SR.Menu.play(+ch || ch, +q.get('cp') || 0); SR.Menu.title();
   }).catch(fail);
 })();

@@ -192,7 +192,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   has brought the player back after nine seconds (of the game's own clock: it must not overtake the story on a slow computer), menu.js does.
   A fail clears the glass: `SR.Hud.lost` leaves nothing but the card, and the touch buttons go too.
 * **Each time you go down, it gets a little easier there.** Between the same two save points every knock-out (or being caught) takes 12% off what
-  hits you, up to four times (8% on Hard), and guards notice you that much later: `SR.ease()` in core.js. It is never mentioned. The Kettle cannot
+  hits you, until it is half (9% on Hard), and guards notice you that much later: `SR.ease()` in core.js. It is never mentioned. The Kettle cannot
   step aside, so its plates take most of a flame, a bullet or a wrench (`PLATE` in kettle.js), and Hard raises what hits it by 25%, not 50%.
   Measured with a test player that never dodges, on its first try: at the lift it holds every time on Normal and on Hard (lowest hull on Hard 78 to
   169 of 300); the Hermit knocks it out 1 time in 6 on Normal and every other time on Hard. Those are a machine's numbers: nobody has played it with these yet.
