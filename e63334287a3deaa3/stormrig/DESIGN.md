@@ -215,6 +215,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Our shots are drawn for the eye behind them** (`drawLines` and `strike` in combat.js). Seen from behind, a bolt is a dot that shrinks: so every bolt and charged blast leaves a line of light
   from the fist that fades from the moment it was there, carries a glow that never gets smaller than a few pixels, and what it does where it hits is drawn larger the farther away that is
   (and smaller at arm's length, where it would fill the picture).
+* **Chips of stone are lit like the rock they came out of** (look 3 in fx.js): they tumble, thin when seen edge-on, turn light and dark, come to rest with their flight, and shrink close to
+  the eye. Before, they were flat shapes brighter than the wall: confetti.
 * **The flier's punch lands when the arm does** (`melee` and `stepLunge` in bird.js; the poses `blowAR`, `blowBR`, `blowCR` in poses.js, drawn back, landed and swung on through; the left's are
   made from the right's). The way there takes at least .11 s, so wind-up, contact and the frozen moment fall on the same step from any distance: `S.blow` counts down to it and on from it. It
   comes round wide and ends across the body, because from behind a straight punch cannot be seen.
