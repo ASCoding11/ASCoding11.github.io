@@ -98,10 +98,18 @@
 
   // whose street floor is shopfront.js's: the ones marked in the list, and Canal Street's south side from Broadway to Lafayette Street
   function shops(r) { return r[9] & 16 && r[6] !== 'ware' || /Canal$/.test(r[0]) && r[1] > 870 && r[1] < 960; }
+  // Schermerhorn Row (1811-12): four storeys of brick under one tall slate roof. Eaves and ridge as the laser scan has them: the City's model gives a flat roof between the two
+  var ROOF = { '18 Fulton': [13.2, 19.1], '12 Fulton': [13.3, 19.4], '10 Fulton': [13.4, 19.1], '8 Fulton': [13.7, 19.2], '6 Fulton': [13.9, 19.4], '4 Fulton': [14, 19.3], '195 Front': [13.6, 19.1], '91 South': [13.9, 19.2], '2 Fulton': [15.6, 0, 5], '92 South': [15.9, 0, 5] };   // (the corner's two were raised a storey later: their roof is low)
+  V.LOFTS.forEach(function (G) { G.forEach(function (r) { var q = ROOF[r[0]]; if (q && r[2] > 5650 && r[2] < 5790) { r[4] = q[0]; r[8] = q[2] || 4; r[11] = []; r.ridge = q[1]; } }); });
+  function steep(k, r, f) {   // over one house: two slopes, brick gables, a dormer or two, chimneys at the party wall
+    var l = V.front(k, f.a, f.b), H = r[4], y = r.ridge, D = 0, P = 'h' + f.c + 'P', PU = { plain: true, under: true }, i, m = k.m; for (i = 0; i < r[3].length; i += 2) D = Math.max(D, -((r[3][i] - m[0]) * m[3] + (r[3][i + 1] - m[1]) * m[2])); m = -D / 2;
+    k.quad([0, H - 0.05, 0.2], [l, H - 0.05, 0.2], [l, y, m], [0, y, m], 'vSlate', PU); k.quad([l, H, -D], [0, H, -D], [0, y, m], [l, y, m], 'vSlate', PU); k.poly([[l, H, 0], [l, H, -D], [l, y, m]], P); k.poly([[0, H, -D], [0, H, 0], [0, y, m]], P);
+    var n = l > 8 ? 2 : 1; for (i = 0; i < n; i++) V.dormer(k, l * (i + 0.5) / n, H + 0.9, 1.3, 1.4, -1.5, 'tblack', { d: 2.4, ped: 0.45 }); k.box(num(r[0]) % 2 ? 0.45 : l - 0.45, m + 1, 0.8, 2.2, y - 1.2, y + 1.7, P, PU);
+  }
   function fronts(r) {   // one line of the list as fronts
     var h = num(r[0]), F = [], i, kind = r[5]; for (i = 0; i < r[10].length; i += 2) {
       var e = V.side(r[3], r[10][i]), n = r[10][i + 1], l = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]), main = !i;
-      if (r[8] < 2) continue; if (kind === 'h') F.push({ a: e[0], b: e[1], H: r[4], c: r[7], t: r[6], n: n, st: r[8], bh: 0, door: 0, seed: h + i, side: !main && l < 9, dorm: main && r[9] & 1 ? 1 + (l > 8) : 0, depth: Math.min(11, Math.sqrt(Math.abs(L.area(r[3])))), tr: pick(['white', 'cream', 'black', 'green'], h >> 2), stone: 'tstone', esc: false, six: true,
+      if (r[8] < 2) continue; if (kind === 'h') F.push({ a: e[0], b: e[1], H: r[4], c: r[7], t: r[6], n: n, st: r[8], bh: 0, door: 0, seed: h + i, side: !main && l < 9, dorm: main && r[9] & 1 && !r.ridge ? 1 + (l > 8) : 0, depth: Math.min(11, Math.sqrt(Math.abs(L.area(r[3])))), tr: pick(['white', 'cream', 'black', 'green'], h >> 2), stone: 'tstone', esc: false, six: true,
         shop: { c: r[9] & 4 ? 'gran' : pick(['black', 'green', 'red', 'navy', 'wood'], h), name: main ? pick(r[2] > 5300 ? PORT : NAMES, (h >> 1) + i) : null, ink: r[9] & 4 ? 'vBlack' : null, aw: main && h % 3 === 0 ? pick(['Red', 'Green', 'Navy', 'Black'], h >> 5) : null } });
       else if (kind === 'i') F.push({ a: e[0], b: e[1], H: r[4], st: r[8], g: 4.8, n: n, t: r[6], c: r[7], d: h, k: n > 5 ? 3 : 0, esc: main && h % 3 === 0, iron: true });
       else F.push({ a: e[0], b: e[1], H: r[4], st: r[8], n: n, t: r[6], c: r[7], arch: r[9] & 2, esc: main && r[9] & 8, side: !main, h: h, sf: shops(r), v: r[2] < 4480 });
@@ -128,7 +136,7 @@
   V.LOFTS.forEach(function (G, gi) {
     var fs = function (r) { return r.F || (r.F = fronts(r)); };   // (by the house, not by its number: landmarks.js takes houses out of G that somebody has made by hand)
     L.add('dlofts' + gi, { local: true, rows: G, x: G[0][1], z: G[0][2], near: 78, high: 30, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
-      shell: function (k) { G.forEach(function (o) { [o].concat(wings(o)).forEach(function (r) { k.at(); var F = fs(r), pitched = r[5] === 'h' && F[0] && F[0].dorm; V.body(k, r[3], r[4], { fronts: F.length ? r[10].filter(function (v, j) { return j % 2 === 0; }) : [], par: pitched ? 0 : 0.45, s: r[5] === 'h' ? 'vParty' : / Laight$/.test(r[0]) && r[7] === 'pale' ? 'vRearL' : 'vRear', top: r[11] }); F.forEach(function (f) { draw(k, r, f, false); }); k.at(); if (!r.wing) tank(k, r, F[0]); }); }); },
+      shell: function (k) { G.forEach(function (o) { [o].concat(wings(o)).forEach(function (r) { k.at(); var F = fs(r), pitched = r[5] === 'h' && F[0] && (F[0].dorm || r.ridge); V.body(k, r[3], r[4], { fronts: F.length ? r[10].filter(function (v, j) { return j % 2 === 0; }) : [], par: pitched ? 0 : 0.45, s: r[5] === 'h' ? 'vParty' : / Laight$/.test(r[0]) && r[7] === 'pale' ? 'vRearL' : 'vRear', top: r[11] }); F.forEach(function (f) { draw(k, r, f, false); }); if (r.ridge && F[0] && !r.wing) steep(k, r, F[0]); k.at(); if (!r.wing) tank(k, r, F[0]); }); }); },
       detail: G.map(function (r) { return function (k) { [r].concat(wings(r)).forEach(function (q) { fs(q).forEach(function (f) { draw(k, q, f, true); }); }); if (r[12] && r[12].length) { k.at(); ghost(k, r); } }; }) });
   });
 })();

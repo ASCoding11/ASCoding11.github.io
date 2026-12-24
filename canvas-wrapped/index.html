@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canvas Wrapped – Your School Year in Review</title>
+<meta name="description" content="A year in review for Canvas students. Click a bookmark in Canvas and see your top courses, peak hour, closest deadline and busiest week as a story, with a picture to share. Free, and it runs entirely in your browser.">
+<link rel="canonical" href="https://ascoding11.github.io/canvas-wrapped/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASCoding">
+<meta property="og:title" content="Canvas Wrapped – Your School Year in Review">
+<meta property="og:description" content="Your year of assignments, late nights and close calls, played back as a story.">
+<meta property="og:url" content="https://ascoding11.github.io/canvas-wrapped/">
+<meta property="og:image" content="https://ascoding11.github.io/canvas-wrapped/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ascoding11.github.io/canvas-wrapped/preview.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Canvas Wrapped",
+ "url": "https://ascoding11.github.io/canvas-wrapped/",
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "description": "A year in review for Canvas students: top courses, peak hour, closest deadline and busiest week, played as a story.",
+ "author": {"@type": "Organization", "name": "ASCoding", "url": "https://ascoding11.github.io/"}
+}
+</script>
+<script>
+/* Canvas data arrives in the URL hash. Take it out of the address bar before anything else runs,
+   so it never lands in history, bookmarks or analytics. It never reaches a server: hashes aren't sent. */
+window.__cwIn = null;
+if (/^#canvas=/.test(location.hash)) { window.__cwIn = location.hash.slice(8); history.replaceState(null, '', location.pathname + location.search); }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--yel:#ffc52e;--pink:#ff9db0;--grn:#0f4a3a;--blue:#2443e6;--red:#e8372c;--pap:#fffaf0;--ink:#16130e;--big:"Bagel Fat One","Arial Black",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--yel);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--big);font-weight:400;line-height:1.02;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+p{margin:0;max-width:60ch}
+a{color:inherit}
+button,.btn{font:600 17px/1.2 Figtree,system-ui,sans-serif;min-height:48px;padding:12px 22px;border:0;border-radius:99px;background:var(--ink);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+input,select,textarea{font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:11px 14px;min-height:48px;width:100%}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+[hidden]{display:none!important}
+
+/* landing */
+.site{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:12px max(5vw,16px);font-weight:600;font-size:16px}
+.site a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}.site a:hover{text-decoration:underline;text-underline-offset:4px}
+.site b{font-weight:800;font-size:20px;margin-right:auto}
+.privacy footer{grid-column:1/-1;font-size:15px;line-height:2}
+.hero{min-height:min(calc(100vh - 68px),780px);display:grid;align-items:center;overflow:clip}
+.hero .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,96px);line-height:.92}
+.hero p{margin:20px 0 26px;font-size:19px;max-width:36ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fan{position:relative;height:clamp(320px,44vw,520px)}
+.fan>div{position:absolute;left:50%;top:50%;width:44%;aspect-ratio:9/14;margin:-34% 0 0 -22%;border-radius:22px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;font-weight:600;line-height:1.25}
+.fan .b b{font-size:clamp(23px,3.5vw,44px)!important}.fan b{font:400 clamp(30px,4.3vw,54px)/.95 var(--big);display:block}
+.fan .a{background:var(--grn);transform:translate(-60%,5%) rotate(-10deg)}
+.fan .b{padding-left:17%;background:var(--pink);color:var(--ink);transform:translate(61%,8%) rotate(9deg)}
+.fan .c{background:var(--red);transform:translateY(-3%) rotate(-1deg)}
+.fan svg{width:100%;display:block}
+.steps{background:var(--pap)}
+.steps h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:12px}
+.steps ol{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.steps li{border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.steps li:nth-child(1){background:var(--pink)}.steps li:nth-child(2){background:var(--yel)}.steps li:nth-child(3){background:var(--blue);color:#fff}
+.steps h3{font-size:26px}
+.steps li>.row{margin-top:auto}
+#mark{background:var(--red);cursor:grab;font-size:18px}
+textarea{height:88px;resize:vertical}
+.steps li:nth-child(3) .alt,.steps li:nth-child(3) :focus-visible{outline-color:#fff}
+#drop.over{box-shadow:inset 0 0 0 5px var(--yel)}
+.msg{font-weight:600}
+.privacy{background:var(--grn);color:#fff}
+.privacy .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}
+.privacy h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+pre{overflow:auto;max-height:340px;background:#08291f;padding:16px;border-radius:14px;font-size:13px;line-height:1.45;margin:0}
+.privacy small{grid-column:1/-1;font-size:14px}
+
+/* story */
+#story{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr);background:var(--ink);z-index:5}
+#bar{position:absolute;z-index:2;inset:0 0 auto;padding:12px max(3vw,14px);display:grid;gap:8px}
+#segs{display:flex;gap:5px}
+#segs button{all:unset;flex:1;height:22px;cursor:pointer;display:flex;align-items:center}
+#segs button::before{content:"";height:5px;width:100%;border-radius:9px;background:currentColor;opacity:.28}
+#segs button.done::before{opacity:1}
+#segs button:focus-visible{outline:3px solid currentColor}
+#tools{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#tools select{width:auto;max-width:210px;border-radius:99px;min-height:44px;padding:8px 14px;font-weight:600}
+#tools button{min-height:44px;padding:8px 18px}
+#rail{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}
+#rail::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:112px max(6vw,20px) 96px;display:grid;align-items:center;background:var(--b);color:var(--f)}
+.s>div{width:100%;max-width:1120px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,80px);align-items:center}
+.s h2{font-size:clamp(34px,5vw,64px)}
+.s .n{font:400 clamp(96px,19vw,250px)/.82 var(--big);display:block;margin-bottom:.1em}
+.s .n.t{font-size:clamp(64px,11vw,150px);line-height:.88}
+.s p{font-size:clamp(17px,1.5vw,20px);margin-top:16px}
+.s svg{display:block;width:100%;height:auto;max-height:62vh}
+.s text{font:600 13px Figtree,sans-serif;fill:currentColor}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.list li{display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;font-weight:600}
+.list i{font:400 28px/1 var(--big)}
+.list em{font:400 22px/1 var(--big);white-space:nowrap}
+.list span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.list small{display:block;font-size:14px;font-weight:400}
+.list u{grid-column:2/4;height:12px;border-radius:9px;background:currentColor;transform-origin:left}
+.wk{display:flex;align-items:flex-end;gap:2px;height:min(38vh,320px)}
+.wk b{flex:1;background:var(--ink);border-radius:3px 3px 0 0;min-height:2px;transform-origin:bottom}.wk b.top{background:var(--red)}
+.mo{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-top:8px}
+.wide{grid-column:1/-1}
+.facts{display:flex;flex-wrap:wrap;gap:16px 44px;margin-top:24px}
+.facts div{max-width:220px;line-height:1.3}.facts b{font:400 40px/1 var(--big);display:block}
+#nav{position:absolute;z-index:2;inset:auto 0 0;padding:14px max(3vw,14px);display:flex;justify-content:space-between;pointer-events:none}
+#nav button{pointer-events:auto}
+#card{display:block;height:min(66vh,680px);max-width:100%;object-fit:contain;margin:auto;border-radius:18px}
+label.ck{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px;margin:10px 0}
+label.ck input{width:22px;height:22px;min-height:0;accent-color:var(--ink)}
+.on .pop{animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
+.on u{animation:gx .8s cubic-bezier(.2,.8,.2,1) both}.on .wk b{animation:gy .8s cubic-bezier(.2,.8,.2,1) both}
+.on .spin{animation:spin .9s cubic-bezier(.2,.9,.2,1) both;transform-origin:center;transform-box:fill-box}
+@keyframes pop{from{transform:scale(.82) rotate(-3deg)}}@keyframes gx{from{transform:scaleX(0)}}@keyframes gy{from{transform:scaleY(0)}}@keyframes spin{from{transform:rotate(-50deg) scale(.8)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){
+.hero .in,.steps ol,.privacy .in{grid-template-columns:minmax(0,1fr)}
+.hero{min-height:0}.fan{height:340px}.fan{height:270px!important}.fan>div{width:40%;max-width:170px;margin:-120px 0 0 -20%;padding:12px;font-size:14px;border-radius:16px}
+.fan b{font-size:clamp(25px,7.6vw,36px)}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:15px}.facts b{font-size:28px}.s svg.w{max-height:27vh}
+.s>div{grid-template-columns:minmax(0,1fr)}.s svg{max-height:40vh}#card{height:auto;max-height:50vh}
+}
+</style></head><body>
+<div id="home">
+<nav class="site" aria-label="Site"><b><a href="../">ASCoding</a></b><a href="../productivity/">Productivity</a><a href="../docket/">Docket</a></nav>
+<main>
+<section class="hero band"><div class="in">
+ <div><h1>Canvas Wrapped</h1>
+ <p>Your year of assignments, late nights and close calls, played back as a story. It reads your own Canvas, and nobody else sees it.</p>
+ <div class="row"><a class="btn" href="#connect" id="go">Connect my Canvas</a><button class="alt" id="demo">Play a sample</button></div></div>
+ <div class="fan" aria-hidden="true">
+  <div class="a"><span>Your peak hour</span><svg viewBox="0 0 100 100" id="mini"></svg><b>11 PM</b></div>
+  <div class="b"><span>You are</span><b>The Night Shift</b><span>Sample results</span></div>
+  <div class="c"><span>Your closest call</span><b>2 min</b><span>before the deadline, and it still counted</span></div>
+ </div>
+</div></section>
+
+<section class="steps band" id="connect"><div class="in">
+ <h2>Plug in your Canvas</h2>
+ <p>Do this on a computer. It takes about a minute, with no password and no access token.</p>
+ <ol>
+ <li><h3>Save the button</h3><p>Drag this onto your bookmarks bar. If the bar is hidden, press Ctrl+Shift+B, or Cmd+Shift+B on a Mac.</p>
+  <a class="btn" id="mark" draggable="true">Wrap my Canvas</a>
+  <p id="markmsg" class="msg" role="status"></p>
+  <details><summary>Dragging doesn't work</summary><p>Copy the code, add any new bookmark, then paste the code in as its address (URL).</p><div class="row" style="margin-top:12px"><button id="copy" class="alt">Copy the code</button></div></details></li>
+ <li><h3>Click it in Canvas</h3><p>Open Canvas, sign in as usual, then click the bookmark. It counts up your courses in a corner of the page.</p>
+  <label for="school" style="font-weight:600">Your school's Canvas address</label>
+  <input id="school" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourschool.instructure.com">
+  <div class="row"><a class="btn" id="open" target="_blank" rel="noopener" hidden>Open my Canvas</a></div></li>
+ <li id="drop"><h3>Press play</h3><p>Press “Play my Wrapped” and your story opens here by itself. If it doesn’t, press “Copy my data” there and paste it in this box.</p>
+  <textarea id="paste" aria-label="Paste your Canvas data" placeholder="Paste here"></textarea>
+  <p id="err" class="msg" role="alert"></p>
+  <div class="row"><button class="alt" id="pick">Choose a file</button><input type="file" id="file" accept=".json,application/json" hidden></div></li>
+ </ol></div></section>
+
+<section class="privacy band"><div class="in">
+ <div><h2>What it reads</h2><p>Your first name, your courses, and for each assignment its title, points, score, due date, when you turned it in, and how many comments you got. It leaves out what you wrote and what the comments say.</p>
+ <details><summary>See the exact code it runs</summary><pre id="code" tabindex="0"></pre></details></div>
+ <div><h2>Where it goes</h2><p>Straight from your Canvas tab to this one, in the part of the web address that browsers never send to a server. Nothing is uploaded, nothing in Canvas is changed, and closing the tab clears it.</p></div>
+ <footer>© 2026 ASCoding · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a> · Canvas Wrapped isn't affiliated with Instructure, Canvas or Spotify.</footer>
+</div></section>
+</main></div>
+<noscript><p class="band">Canvas Wrapped needs JavaScript turned on.</p></noscript>
+
+<div id="story" hidden role="region" aria-label="Your Canvas Wrapped">
+ <div id="bar"><div id="segs"></div><div id="tools"><select id="period" aria-label="Time period"></select><button id="close" class="alt">Close</button></div></div>
+ <div id="rail" tabindex="-1"></div>
+ <div id="nav"><button id="prev">Back</button><button id="next">Next</button></div>
+</div>
+
+<script>
+/* Runs inside Canvas, on the student's own signed-in page. Read-only: every request is a GET to the same site. */
+async function collector(){
+  const ID='canvas-wrapped-box';
+  document.getElementById(ID)?.remove();
+  const el=(tag,css,text,to)=>{const e=document.createElement(tag);e.style.cssText=css;if(text)e.textContent=text;to?.append(e);return e};
+  const box=el('div','position:fixed;z-index:2147483647;right:20px;top:20px;width:320px;max-width:calc(100vw - 40px);box-sizing:border-box;padding:22px;border-radius:20px;background:#ffc52e;color:#16130e;font:16px/1.45 system-ui,sans-serif;box-shadow:0 12px 40px #0006','',document.body);
+  box.id=ID;
+  el('div','font-weight:800;font-size:22px;margin-bottom:6px','Canvas Wrapped',box);
+  const say=el('div','margin-bottom:12px','Finding your courses…',box);
+  say.setAttribute('role','status');
+  const btns=el('div','display:flex;flex-wrap:wrap;gap:8px','',box);
+  const btn=(t,f)=>{const b=el('button','font:600 15px system-ui,sans-serif;padding:11px 16px;border:0;border-radius:99px;background:#16130e;color:#fff;cursor:pointer',t,btns);b.type='button';b.onclick=f;return b};
+  const page=async url=>{
+    for(let n=0;;n++){
+      const r=await fetch(url,{credentials:'same-origin',headers:{Accept:'application/json'}});
+      const text=await r.text();
+      if((r.status===429||(r.status===403&&/rate limit/i.test(text)))&&n<4){await new Promise(k=>setTimeout(k,1500*(n+1)));continue}
+      if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{status:r.status});
+      return{data:JSON.parse(text.replace(/^while\(1\);/,'')),next:(r.headers.get('Link')||'').match(/<([^>]+)>;\s*rel="next"/)?.[1]};
+    }
+  };
+  const all=async url=>{const out=[];while(url){const p=await page(url);out.push(...p.data);url=p.next}return out};
+  try{
+    let me;
+    try{me=(await page('/api/v1/users/self')).data}catch(e){throw new Error('This page isn’t a signed-in Canvas. Open your school’s Canvas, sign in, and click the bookmark there.')}
+    const q='/api/v1/courses?per_page=100&include[]=term&include[]=total_scores&enrollment_state=';
+    const found=new Map();
+    for(const st of['active','completed'])for(const c of await all(q+st)){
+      const en=(c.enrollments||[]).find(e=>e.type==='student');
+      if(en&&c.name)found.set(c.id,{id:c.id,n:c.name,term:c.term?.name||'',score:en.computed_current_score??null});
+    }
+    const courses=[...found.values()],subs=[];let done=0,skipped=0;
+    if(!courses.length)throw new Error('No courses found where you are a student.');
+    const queue=courses.map((c,i)=>[c,i]);
+    const work=async()=>{for(let job;job=queue.shift();){
+      const[c,i]=job;
+      try{
+        for(const s of await all('/api/v1/courses/'+c.id+'/students/submissions?per_page=50&include[]=assignment&include[]=submission_comments')){
+          const a=s.assignment||{};
+          if(!s.submitted_at&&!s.missing&&s.score==null)continue;
+          subs.push({c:i,n:a.name||'Untitled',p:a.points_possible??null,s:s.excused?null:s.score??null,t:s.submitted_at||null,d:s.cached_due_date||a.due_at||null,late:!!s.late,miss:!!s.missing&&!s.excused,k:s.submission_type||'',m:(s.submission_comments||[]).filter(x=>x.author_id!==me.id).length});
+        }
+      }catch(e){skipped++}
+      say.textContent='Read '+(++done)+' of '+courses.length+' courses…';
+    }};
+    await Promise.all([work(),work(),work()]);
+    if(skipped===courses.length)throw new Error('Canvas wouldn’t share the assignments for any of your courses.');
+    const json=JSON.stringify({app:'canvas-wrapped',v:1,name:(me.short_name||me.name||'').split(' ')[0],at:new Date().toISOString(),courses:courses.map(({n,term,score})=>({n,term,score})),subs});
+    say.textContent='Done. Found '+subs.length+' assignments in '+(courses.length-skipped)+' course'+(courses.length-skipped===1?'':'s')+'.'+(skipped?' '+skipped+(skipped===1?' closed or restricted course was skipped.':' closed or restricted courses were skipped.'):'')+' Ready when you are.';
+    /* packed small, then handed over after the "#" of the address, which browsers never send to a server */
+    let h;
+    const b64=bytes=>{let t='';for(const b of bytes)t+=String.fromCharCode(b);return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+    if(window.CompressionStream)h='z'+b64(new Uint8Array(await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()));
+    else h='j'+b64(new TextEncoder().encode(json));
+    btn('Play my Wrapped',()=>{const w=window.open('__PAGE__#canvas='+h,'canvas-wrapped');if(!w)say.textContent='Your browser blocked the new tab. Allow pop-ups here, or copy your data and paste it into Canvas Wrapped.'});
+    const c=btn('Copy my data',async()=>{try{await navigator.clipboard.writeText(json);c.textContent='Copied'}catch(e){say.textContent='Your browser blocked copying. Use the download instead.'}});
+    btn('Download',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download='canvas-wrapped.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
+  }catch(e){say.textContent=e.message||'Something went wrong. Reload Canvas and try again.'}
+  btn('Close',()=>box.remove());
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store=(k,v,s='sessionStorage')=>{try{if(v===undefined)return window[s].getItem(k);v===null?window[s].removeItem(k):window[s].setItem(k,v)}catch(e){return null}};
+const H=36e5,D=864e5,MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const plural=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
+const hour=h=>(h%12||12)+(h<12?' AM':' PM');
+const span=ms=>{const m=Math.round(ms/6e4);if(m<1)return'under 1 min';if(m<60)return m+' min';const h=ms/H;return h<48?plural(Math.round(h),'hour'):plural(Math.round(h/24),'day')};
+const dayNo=t=>Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/D),weekNo=t=>Math.floor((dayNo(t)+3)/7);
+const weekStart=w=>{const d=new Date((w*7-3)*D);return MON[d.getUTCMonth()]+' '+d.getUTCDate()};
+const termOf=t=>{const m=t.getMonth();return(m<5?'Spring ':m<7?'Summer ':'Fall ')+t.getFullYear()};
+
+/* ---------- reading the data ---------- */
+function load(text){
+  let j;try{j=JSON.parse(text)}catch(e){throw Error('That isn’t the full Canvas data. Press “Copy my data” in Canvas again, then paste.')}
+  if(j?.app!=='canvas-wrapped'||!Array.isArray(j.courses)||!Array.isArray(j.subs))throw Error('That file didn’t come from the Canvas Wrapped bookmark.');
+  const num=v=>typeof v==='number'&&isFinite(v)?v:null,date=v=>{const d=v?new Date(v):null;return d&&!isNaN(d)?d:null};
+  const r={name:String(j.name||'').slice(0,40),sample:!!j.sample,courses:j.courses.map(c=>({n:String(c.n||'Course'),score:num(c.score)})),
+    subs:j.subs.filter(s=>j.courses[s.c]).map(s=>({c:s.c,n:String(s.n||'Untitled'),p:num(s.p),s:num(s.s),t:date(s.t),d:date(s.d),late:!!s.late,miss:!!s.miss,k:String(s.k||''),m:num(s.m)||0}))};
+  if(!r.subs.some(s=>s.t))throw Error('No online submissions were found, so there is nothing to wrap yet.');
+  return r;
+}
+function periods(d){
+  const ys=new Set,ts=new Map;
+  d.subs.forEach(s=>{if(s.t){ys.add(s.t.getFullYear());const k=termOf(s.t);ts.set(k,Math.max(ts.get(k)||0,+s.t))}});
+  return[...[...ys].sort((a,b)=>b-a).map(String),...[...ts].sort((a,b)=>b[1]-a[1]).map(x=>x[0]),'All time'];
+}
+const inside=(t,p)=>p==='All time'||(/^\d+$/.test(p)?t.getFullYear()===+p:termOf(t)===p);
+
+const TYPES={
+ buzzer:['The Buzzer Beater','A deadline is not a threat to you. It is a starting pistol.',x=>`${x}% of your work landed in the final hour.`],
+ night:['The Night Shift','The library closed. You did not.',x=>`${x}% of your work came in between 10 PM and 5 AM.`],
+ early:['The Early Finisher','You were done while everyone else was asking when it was due.',x=>`You typically finished ${x} ahead.`],
+ dawn:['The First Bell','Homework before breakfast. Some people just live like this.',x=>`${x}% of your work came in between 5 and 10 AM.`],
+ weekend:['The Weekend Warrior','Monday to Friday was the warm-up.',x=>`${x}% of your work came in on a Saturday or Sunday.`],
+ late:['The Fashionably Late','The due date was more of a conversation starter.',x=>`${x}% of your work arrived after the deadline.`],
+ steady:['The Steady Hand','No panic, no all-nighters, no single bad habit to report.',x=>`You handed work in during ${x}.`]};
+
+function stats(d,p){
+  const subs=d.subs.filter(s=>s.t&&inside(s.t,p)),N=subs.length,o={p,N,name:d.name,sample:d.sample};
+  const per=d.subs.filter(s=>{const t=s.t||s.d;return t&&inside(t,p)});
+  o.missing=per.filter(s=>s.miss&&!s.t).length;o.comments=per.reduce((a,s)=>a+s.m,0);
+  const tally=(f)=>{const m=new Map;subs.forEach(s=>m.set(f(s),(m.get(f(s))||0)+1));return[...m].sort((a,b)=>b[1]-a[1])};
+  o.courses=tally(s=>s.c).map(([c,n])=>({n:d.courses[c].n,v:n}));
+  const K={online_upload:'File uploads',online_quiz:'Quizzes',online_text_entry:'Typed answers',discussion_topic:'Discussions',external_tool:'Outside tools',basic_lti_launch:'Outside tools',online_url:'Links',media_recording:'Recordings'};
+  o.kinds=tally(s=>K[s.k]||'Everything else').slice(0,5);
+  o.hours=Array(24).fill(0);subs.forEach(s=>o.hours[s.t.getHours()]++);
+  o.peak=o.hours.indexOf(Math.max(...o.hours));
+  const share=f=>N?subs.filter(f).length/N:0,h=s=>s.t.getHours();
+  o.small=subs.filter(s=>h(s)<5).length;
+  const due=subs.filter(s=>s.d),lead=due.map(s=>s.d-s.t).sort((a,b)=>a-b);
+  o.med=lead.length?lead[lead.length>>1]:null;
+  o.close=due.filter(s=>s.d>=s.t&&!s.late).sort((a,b)=>(a.d-a.t)-(b.d-b.t))[0];
+  if(o.close)o.closeC=d.courses[o.close.c].n;
+  o.late=subs.filter(s=>s.late).length;o.due=due.length;
+  o.last=due.filter(s=>s.d>=s.t&&s.d-s.t<=H).length;
+  const wk=new Map;subs.forEach(s=>{const w=weekNo(s.t);wk.set(w,(wk.get(w)||0)+1)});
+  const ws=[...wk.keys()].sort((a,b)=>a-b);
+  o.weeks=[];for(let w=ws[0];w<=ws.at(-1);w++)o.weeks.push([w,wk.get(w)||0]);
+  o.top=o.weeks.reduce((a,b)=>b[1]>a[1]?b:a,[0,0]);
+  o.streak=0;let run=0;o.weeks.forEach(([,n])=>{run=n?run+1:0;o.streak=Math.max(o.streak,run)});
+  const day=tally(s=>dayNo(s.t))[0];if(day){const t=new Date(day[0]*D);o.day=[MON[t.getUTCMonth()]+' '+t.getUTCDate(),day[1]]}
+  const gr=per.filter(s=>s.s!=null&&s.p>0);
+  o.avg=gr.length?gr.reduce((a,s)=>a+s.s,0)/gr.reduce((a,s)=>a+s.p,0)*100:null;o.graded=gr.length;
+  o.best=gr.map(s=>({n:s.n,c:d.courses[s.c].n,v:s.s/s.p*100,p:s.p})).sort((a,b)=>b.v-a.v||b.p-a.p).slice(0,5);
+  o.full=gr.filter(s=>s.s>=s.p).length;
+  const of=due.length||1,pc=x=>Math.round(x*100),v={
+    buzzer:[o.last/of,.3],night:[share(s=>h(s)>=22||h(s)<5),.35],early:[(o.med||0)/H,48],
+    dawn:[share(s=>h(s)>=5&&h(s)<10),.3],weekend:[share(s=>[0,6].includes(s.t.getDay())),.42],late:[o.late/N,.25]};
+  const win=Object.entries(v).map(([k,[x,t]])=>[k,x/t,x]).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1])[0]||['steady'];
+  const T=TYPES[win[0]];o.type=win[0];
+  o.who=[T[0],T[1],T[2](win[0]==='early'?span(o.med):win[0]==='steady'?plural(wk.size,'different week'):pc(win[2]))];
+  return o;
+}
+
+/* ---------- drawings ---------- */
+const dial=(hs,peak,label=1)=>{const m=Math.max(...hs)||1,P=(r,a)=>(150+r*Math.sin(a)).toFixed(1)+' '+(150-r*Math.cos(a)).toFixed(1);
+  return`<g class="spin">${hs.map((n,i)=>{const a=i*Math.PI/12-.115,b=i*Math.PI/12+.115,r=46+n/m*74;return`<path d="M${P(42,a)}L${P(r,a)}A${r} ${r} 0 0 1 ${P(r,b)}L${P(42,b)}A42 42 0 0 0 ${P(42,a)}Z" fill="${i===peak?'#ffc52e':'#ff9db0'}"/>`}).join('')}</g>`+(label?`<text x="150" y="14" text-anchor="middle">Midnight</text><text x="150" y="296" text-anchor="middle">Noon</text><text x="298" y="155" text-anchor="end">6 AM</text><text x="2" y="155">6 PM</text>`:'')};
+const PENCIL=`<svg viewBox="0 0 420 420" class="pop" aria-hidden="true"><rect x="150" y="150" width="250" height="250" fill="#ff9db0" transform="rotate(8 275 275)"/><path d="M196 214h150M192 248h150M188 282h110" stroke="#16130e" stroke-width="7" stroke-linecap="round" transform="rotate(8 275 275)"/><g transform="rotate(-42 210 210)"><rect x="70" y="172" width="250" height="76" fill="#e8372c"/><rect x="70" y="172" width="250" height="25" fill="#ff6a55"/><rect x="70" y="223" width="250" height="25" fill="#b8221a"/><rect x="28" y="172" width="42" height="76" fill="#c9ced6"/><path d="M40 172v76M55 172v76" stroke="#8b929e" stroke-width="4"/><path d="M28 172h-14a26 26 0 0 0-26 26v24a26 26 0 0 0 26 26h14z" fill="#2443e6"/><path d="M320 172l86 38-86 38z" fill="#fbe3b8"/><path d="M379 198l27 12-27 12z" fill="#16130e"/></g></svg>`;
+const WATCH=`<svg viewBox="0 0 320 340" class="pop w" aria-hidden="true"><rect x="138" y="4" width="44" height="40" fill="#16130e"/><rect x="120" y="0" width="80" height="20" rx="8" fill="#16130e"/><rect x="258" y="58" width="34" height="26" rx="6" transform="rotate(42 275 71)" fill="#16130e"/><circle cx="160" cy="190" r="146" fill="#16130e"/><circle cx="160" cy="190" r="122" fill="#fffaf0"/><path d="M160 190V68A122 122 0 0 0 112 78Z" fill="#ffc52e"/>${[...Array(12)].map((_,i)=>`<path d="M160 78v${i%3?12:24}" stroke="#16130e" stroke-width="7" transform="rotate(${i*30} 160 190)"/>`).join('')}<path d="M160 208L118 90" stroke="#e8372c" stroke-width="10" stroke-linecap="round"/><circle cx="160" cy="190" r="13" fill="#16130e"/></svg>`;
+const burst=(fill)=>`<path fill="${fill}" d="M${[...Array(32)].map((_,i)=>{const r=i%2?122:150,a=i*Math.PI/16;return(160+r*Math.sin(a)).toFixed(1)+' '+(160-r*Math.cos(a)).toFixed(1)}).join('L')}Z"/>`;
+const ICON={
+ night:'<path d="M196 82a84 84 0 1 0 46 124a70 70 0 0 1-46-124z" fill="#16130e"/><path d="M226 104l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="#e8372c"/>',
+ buzzer:'<circle cx="160" cy="168" r="72" fill="#16130e"/><rect x="146" y="72" width="28" height="22" fill="#16130e"/><circle cx="160" cy="168" r="54" fill="#fffaf0"/><path d="M160 168l-14-44" stroke="#e8372c" stroke-width="10" stroke-linecap="round"/>',
+ early:'<path d="M112 82v156" stroke="#16130e" stroke-width="12" stroke-linecap="round"/><path d="M118 88h104l-24 34 24 34H118z" fill="#e8372c"/>',
+ dawn:'<path d="M88 196a72 72 0 0 1 144 0z" fill="#e8372c"/><path d="M76 214h168M100 234h120M160 104V82M94 130l-15-15M226 130l15-15" stroke="#16130e" stroke-width="11" stroke-linecap="round"/>',
+ weekend:'<rect x="88" y="94" width="144" height="136" rx="12" fill="#fffaf0"/><path d="M88 130h144v-24a12 12 0 0 0-12-12H100a12 12 0 0 0-12 12z" fill="#e8372c"/><rect x="106" y="148" width="48" height="60" fill="#16130e"/><rect x="166" y="148" width="48" height="60" fill="#16130e"/>',
+ late:'<path d="M160 84a58 58 0 0 1 58 58v48l16 24H86l16-24v-48a58 58 0 0 1 58-58z" fill="#e8372c"/><circle cx="160" cy="228" r="16" fill="#16130e"/>',
+ steady:'<path d="M84 172l48 48 104-112" fill="none" stroke="#e8372c" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>'};
+$('mini').setAttribute('viewBox','20 20 260 260');$('mini').innerHTML=dial([9,5,2,0,0,0,0,1,2,3,4,4,5,4,5,6,6,5,5,7,9,12,15,18],23,0);
+
+/* ---------- slides ---------- */
+const bars=(rows)=>{const m=rows[0]?.v||1;return`<ol class="list">${rows.map((r,i)=>`<li><i>${i+1}</i><span>${esc(r.n)}</span><em>${r.v}</em><u style="width:${r.v/m*100}%"></u></li>`).join('')}</ol>`};
+function slides(o){
+  const S=[],add=(b,f,html)=>S.push([b,f,html]),label=/^\d|^A/.test(o.p)?o.p:o.p,hi=o.name?esc(o.name)+', your':'Your';
+  add('--yel','--ink',`<div><h2 style="font-size:clamp(46px,7.5vw,100px)">${o.p==='All time'?hi+' whole Canvas history, wrapped':`${hi} ${esc(o.p)}, wrapped`}</h2><p>${o.sample?'This is a made-up student, so you can see how it plays.':'Everything here comes from your own Canvas.'} Swipe, tap, or use the arrow keys.</p></div>${PENCIL}`);
+  if(o.N<3){add('--pap','--ink',`<div class="wide"><h2>Not much happened here</h2><p>Only ${plural(o.N,'submission')} in this period. Pick a different one at the top.</p></div>`);return S}
+  add('--blue','#fff',`<div><b class="n pop" data-n="${o.N}">${o.N.toLocaleString()}</b><h2>things turned in</h2><p>Across ${plural(o.courses.length,'course')}.${o.day&&o.day[1]>1?` Your biggest single day was ${o.day[0]}, with ${o.day[1]}.`:''}</p></div><div style="color:var(--pink)">${bars(o.kinds.map(([n,v])=>({n,v})))}</div>`);
+  add('--pink','--ink',`<div><h2>${o.courses.length>1?'The course that got the most of you':'The only course you needed'}</h2><p>${esc(o.courses[0].n)} took ${Math.round(o.courses[0].v/o.N*100)}% of everything you turned in.</p></div><div style="color:var(--red)">${bars(o.courses.slice(0,5)).replaceAll('<li>','<li style="--c:1">').replaceAll('<span>','<span style="color:var(--ink)">')}</div>`);
+  add('--grn','#fff',`<div><h2>Your hour was</h2><b class="n t pop" style="color:var(--yel);margin-top:14px">${hour(o.peak)}</b><p>You turned in ${o.hours[o.peak]} of ${o.N} between ${hour(o.peak)} and ${hour((o.peak+1)%24)}.${o.small?` ${o.small} arrived after midnight and before 5 AM.`:' Nothing at all came in between midnight and 5 AM.'}</p></div><svg viewBox="0 0 300 300" role="img" aria-label="Submissions by hour of the day, busiest at ${hour(o.peak)}">${dial(o.hours,o.peak)}</svg>`);
+  if(o.close)add('--red','#fff',`<div><h2>Your closest call</h2><b class="n t pop" style="margin-top:14px">${span(o.close.d-o.close.t)}</b><p>to spare on <b>${esc(o.close.n)}</b> for ${esc(o.closeC)}.</p><div class="facts"><div><b>${o.last}</b>turned in during the final hour</div><div><b>${o.late}</b>turned in late</div>${o.med>0?`<div><b>${span(o.med)}</b>ahead is your typical finish</div>`:''}</div></div>${WATCH}`);
+  const byM=o.weeks.length>60,B=byM?Object.values(o.weeks.reduce((a,[w,n])=>{const t=new Date((w*7-3)*D),k=t.getUTCFullYear()*12+t.getUTCMonth();(a[k]??=[w,0])[1]+=n;return a},{})):o.weeks,mx=Math.max(...B.map(b=>b[1])),tick=[0,.25,.5,.75,1].map(x=>B[Math.round(x*(B.length-1))][0]);
+  add('--pap','--ink',`<div class="wide"><h2>The week of ${weekStart(o.top[0])} was a lot</h2><p>${plural(o.top[1],'thing')} turned in within seven days. Your longest run was ${plural(o.streak,'week')} in a row with something handed in.</p></div><div class="wide"><div class="wk" role="img" aria-label="Submissions per ${byM?'month':'week'}">${B.map(b=>`<b class="${b[1]===mx?'top':''}" style="height:${b[1]/mx*100}%"></b>`).join('')}</div><div class="mo">${[...new Set(tick)].map(w=>`<span>${weekStart(w)}</span>`).join('')}</div></div>`);
+  if(o.best.length)add('--yel','--ink',`<div><h2>Your greatest hits</h2><p>${o.full?`You got full marks ${plural(o.full,'time')}. `:''}Across ${plural(o.graded,'graded assignment')} you earned ${o.avg.toFixed(0)}% of the points.${o.comments?` You also got ${plural(o.comments,'comment')} back.`:''}</p></div><ol class="list">${o.best.map((r,i)=>`<li><i>${i+1}</i><span>${esc(r.n)}<small>${esc(r.c)}</small></span><em>${Math.round(r.v)}%</em></li>`).join('')}</ol>`);
+  add('--pink','--ink',`<div><h2 style="font-size:clamp(24px,3vw,36px)">You are</h2><b class="n t pop" style="margin-top:10px">${o.who[0]}</b><p><b>${o.who[1]}</b></p><p>${o.who[2]}</p></div><svg viewBox="0 0 320 320" aria-hidden="true"><g class="spin">${burst('#ffc52e')}</g>${ICON[o.type]}</svg>`);
+  add('--blue','#fff',`<div><h2>That's a wrap</h2><p>Here is the one to show people.</p><label class="ck" for="grade"><input type="checkbox" id="grade">Include my average</label><div class="row"><button id="save" style="background:var(--yel);color:var(--ink)">Save the picture</button><button id="again" class="alt">Start over</button></div></div><img id="card" alt="Summary card: ${esc(o.who[0])}, ${o.N} turned in, peak hour ${hour(o.peak)}">`);
+  return S;
+}
+
+/* ---------- share card ---------- */
+async function card(o,grade){
+  try{await Promise.all(['400 80px "Bagel Fat One"','600 40px Figtree'].map(f=>document.fonts.load(f)))}catch(e){}
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),I='#16130e',big='"Bagel Fat One","Arial Black",sans-serif';
+  const T=(s,X,Y,size,col,fam=big,max=920,al='left')=>{x.textAlign=al;x.fillStyle=col;s=String(s);do{x.font=(fam===big?'400 ':'600 ')+size+'px '+fam;size-=2}while(fam===big&&x.measureText(s).width>max&&size>30);if(x.measureText(s).width>max){while(x.measureText(s+'…').width>max)s=s.slice(0,-1);s=s.trim()+'…'}x.fillText(s,X,Y)};
+  const F='Figtree,system-ui,sans-serif';
+  x.fillStyle='#ffc52e';x.fillRect(0,0,1080,1920);
+  x.fillStyle='#ff9db0';x.fillRect(0,0,1080,800);
+  x.save();x.translate(640,20);x.scale(1.45,1.45);x.fillStyle='#ffc52e';x.fill(new Path2D(burst('').match(/ d="([^"]+)"/)[1]));x.restore();
+  const img=new Image;await new Promise(r=>{img.onload=img.onerror=r;img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="464" height="464" viewBox="0 0 320 320">'+ICON[o.type]+'</svg>')});try{x.drawImage(img,640,20,464,464)}catch(e){}
+  T((o.name?o.name+'’s ':'My ')+(o.p==='All time'?'Canvas':o.p),80,130,54,I,F,540);
+  const w=o.who[0].split(' '),two=w.slice(1).length>1?[w[0]+' '+w[1],w.slice(2).join(' ')]:[w[0],w.slice(1).join(' ')];
+  T(two[0],76,570,150,I);T(two[1],76,715,150,I);
+  const cell=(X,Y,v,l)=>{T(v,X,Y,118,I,big,430);T(l,X,Y+54,36,I,F,440)};
+  cell(80,960,o.N.toLocaleString(),'things turned in');cell(570,960,hour(o.peak),'peak hour');
+  cell(80,1190,o.close?span(o.close.d-o.close.t):plural(o.streak,'week'),o.close?'closest call':'longest streak');
+  grade&&o.avg!=null?cell(570,1190,o.avg.toFixed(0)+'%','of points earned'):cell(570,1190,o.top[1],'in the busiest week');
+  x.fillStyle='#2443e6';x.fillRect(0,1320,1080,600);
+  T('Top courses',80,1420,56,'#fff');
+  o.courses.slice(0,5).forEach((k,i)=>{T(i+1,80,1500+i*66,46,'#ff9db0');T(k.n,140,1498+i*66,38,'#fff',F,860)});
+  T('Canvas Wrapped',80,1868,44,'#ffc52e');
+  return c;
+}
+
+/* ---------- player ---------- */
+let data,cur=0,o,cardC;
+const rail=$('rail'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const goTo=(i,smooth=true)=>{i=Math.max(0,Math.min(rail.children.length-1,i));rail.scrollTo({left:i*rail.clientWidth,behavior:smooth&&!still?'smooth':'instant'});mark(i)};
+function mark(i){cur=i;[...rail.children].forEach((s,k)=>{const on=k===i;if(on&&!s.classList.contains('on')){const n=s.querySelector('[data-n]');if(n&&!still)count(n)}s.classList.toggle('on',on);s.inert=!on});
+  [...$('segs').children].forEach((b,k)=>{b.classList.toggle('done',k<=i);b.setAttribute('aria-current',k===i)});
+  const f=rail.children[i].style.getPropertyValue('--f');$('bar').style.color=f;$('prev').disabled=!i;$('next').hidden=i===rail.children.length-1}
+function count(n){const v=+n.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/900));n.textContent=Math.round(v*(1-(1-k)**3)).toLocaleString();k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
+const draw=async()=>{const me=o,c=await card(me,$('grade').checked);if(me!==o)return;cardC=c;$('card').src=c.toDataURL('image/png')};
+function build(){
+  o=stats(data,$('period').value);const S=slides(o),v=c=>c[0]==='-'?`var(${c})`:c;
+  rail.innerHTML=S.map(([b,f,h])=>`<section class="s" style="--b:${v(b)};--f:${v(f)}"><div>${h}</div></section>`).join('');
+  $('segs').innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1} of ${S.length}"></button>`).join('');
+  goTo(0,false);
+  if($('card')){draw();$('grade').onchange=draw;$('again').onclick=()=>goTo(0);$('save').onclick=()=>cardC?.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canvas-wrapped.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)})}
+}
+function play(d){data=d;$('period').innerHTML=periods(d).map(p=>`<option>${esc(p)}</option>`).join('');$('home').inert=true;$('story').hidden=false;build();rail.focus({preventScroll:true})}
+function shut(){$('story').hidden=true;$('home').inert=false;store('cw-data',null)}
+let tick;rail.addEventListener('scroll',()=>{clearTimeout(tick);tick=setTimeout(()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth);if(i!==cur)mark(i)},90)});
+const fit=new ResizeObserver(()=>{if(!$('story').hidden&&rail.children.length)rail.scrollTo({left:cur*rail.clientWidth,behavior:'instant'})});fit.observe(rail);
+rail.addEventListener('click',e=>{if(e.target.closest('button,a,input,label,img')||String(getSelection()))return;goTo(cur+(e.clientX<innerWidth*.3?-1:1))});
+$('segs').onclick=e=>{const i=[...$('segs').children].indexOf(e.target);if(i>=0)goTo(i)};
+$('prev').onclick=()=>goTo(cur-1);$('next').onclick=()=>goTo(cur+1);$('close').onclick=shut;$('period').onchange=build;
+addEventListener('keydown',e=>{if($('story').hidden||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'||(e.key===' '&&!e.target.closest('button,input'))){e.preventDefault();goTo(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();goTo(cur-1)}else if(e.key==='Escape')shut()});
+
+/* ---------- connecting ---------- */
+const src='('+String(collector).replace('__PAGE__',location.origin+location.pathname)+')()',href='javascript:'+encodeURIComponent(src);
+$('mark').href=href;$('code').textContent=src;
+$('mark').onclick=e=>{e.preventDefault();$('markmsg').textContent='Drag it up to your bookmarks bar, then click it in Canvas.'};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(href);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copying was blocked'}};
+$('go').onclick=e=>{e.preventDefault();$('connect').scrollIntoView({behavior:still?'auto':'smooth'})};
+const school=()=>{let v=$('school').value.trim().replace(/^https?:\/\//i,'').split(/[/?#\s]/)[0];if(v&&!v.includes('.'))v+='.instructure.com';const ok=/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(v);$('open').hidden=!ok;if(ok)$('open').href='https://'+v;store('cw-school',$('school').value,'localStorage')};
+$('school').value=store('cw-school',undefined,'localStorage')||'';school();$('school').oninput=school;
+const take=text=>{$('err').textContent='';try{const d=load(text);store('cw-data',text);$('paste').value='';play(d)}catch(e){$('err').textContent=e.message;$('connect').scrollIntoView()}};
+addEventListener('paste',e=>{if(e.target.id==='school'||!$('story').hidden)return;const t=e.clipboardData.getData('text');if(t.trim()){e.preventDefault();take(t)}});
+$('paste').oninput=()=>{const t=$('paste').value.trim();if(t.endsWith('}'))take(t)};
+$('pick').onclick=()=>$('file').click();
+const read=async f=>f&&take(await f.text());
+$('file').onchange=e=>{read(e.target.files[0]);e.target.value=''};
+addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files')){e.preventDefault();$('drop').classList.add('over')}});
+addEventListener('dragleave',()=>$('drop').classList.remove('over'));
+addEventListener('drop',e=>{if(e.dataTransfer.files.length){e.preventDefault();$('drop').classList.remove('over');read(e.dataTransfer.files[0])}});
+
+/* ---------- a made-up student ---------- */
+function sample(){
+  let z=7;const R=()=>(z=z*16807%2147483647)/2147483647,pick=a=>a[Math.floor(R()*a.length)];
+  const C=[['Intro to Psychology','Reading quiz,Discussion,Case study,Reflection'],['Calculus II','Problem set,WebWork,Quiz,Practice exam'],['World Literature','Close reading,Essay draft,Discussion,Response'],['General Chemistry','Lab report,Pre-lab quiz,Problem set'],['Intro to Programming','Project,Lab,Checkpoint'],['Art History','Slide ID quiz,Museum visit,Short paper']],subs=[];
+  const K={Quiz:'online_quiz',quiz:'online_quiz',Discussion:'discussion_topic',Response:'online_text_entry',Reflection:'online_text_entry',WebWork:'external_tool'};
+  C.forEach(([,a],c)=>{const start=c<3?[0,18]:[7,31],names=a.split(',');
+    for(let i=0;i<(c===1?46:c===3?34:24-c);i++){
+      const w=Math.floor(i*14/(c===1?46:c===3?34:24-c)),kind=names[i%names.length],due=new Date(2026,start[0],start[1]+w*7+Math.floor(R()*5)+(i%5===0&&w>8?-7*(w-9):0),23,59);
+      const r=R(),lead=r<.24?R()*50+4:r<.8?R()*300:R()*3500,late=R()<.05,t=new Date(+due-(late?-R()*2000:lead)*6e4);if(t.getHours()>=3&&t.getHours()<8)t.setHours(20);
+      const p=pick([10,20,50,100]);subs.push({c,n:kind+' '+(Math.floor(i/names.length)+1),p,s:Math.round(p*Math.min(1,.78+R()*.28)),t:t.toISOString(),d:due.toISOString(),late:t>due,k:K[kind.split(' ').pop()]||'online_upload',m:R()<.2?1:0})}});
+  Object.assign(subs[60],{n:'Problem set 4',t:new Date(2026,2,12,23,56).toISOString(),d:new Date(2026,2,12,23,59).toISOString(),late:false});
+  return{app:'canvas-wrapped',v:1,sample:true,name:'Sam',courses:C.map(c=>({n:c[0]})),subs};
+}
+$('demo').onclick=()=>play(load(JSON.stringify(sample())));
+async function arrive(h){
+  try{
+    const bytes=Uint8Array.from(atob(h.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    take(h[0]==='z'?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(bytes));
+  }catch(e){$('err').textContent='That link was cut short. In Canvas, press “Copy my data”, then paste it here.';$('connect').scrollIntoView()}
+}
+const kept=store('cw-data');
+if(window.__cwIn){const h=window.__cwIn;window.__cwIn=null;arrive(h)}
+else if(kept)try{play(load(kept))}catch(e){store('cw-data',null)}
+/* the bookmark reuses an open Canvas Wrapped tab, so data can also arrive like this */
+addEventListener('hashchange',()=>{if(/^#canvas=/.test(location.hash)){const h=location.hash.slice(8);history.replaceState(null,'',location.pathname+location.search);arrive(h)}});
+}
+</script>
+<script src="/analytics/tracker.js" data-site="canvas-wrapped" defer></script>
+</body></html>

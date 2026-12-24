@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.187', title: 'Canvas Wrapped: your school year, played back', kind: 'feature',
+     items: [
+      'See your top courses, your peak hour and your closest call before a deadline, from your own Canvas.',
+      'Find out what kind of student you are, then save a picture to share.']},
     {date: '2026-12-23', version: '2.186.1', title: 'Trailer: ivy climbs Nassau Hall', kind: 'fix',
      tags: ['Home page'], items: [
       'The trailer\'s Nassau Hall now wears the same green ivy as the Princeton you can walk around in Explore, climbing between its windows.',
