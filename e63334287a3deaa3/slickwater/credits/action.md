@@ -198,3 +198,9 @@ Corners where nothing gives cover within four steps on three sides or more (`tes
 - In `js/police.js`: an officer at a car door needs 3 s (`A.door`; on foot still 1.35), and only a third as fast while you are on the pedals. Officers get out after 1.2 s next to a stopped car, not 0.4.
 - A locked car: "Hit" at its door breaks the window (`stepMelee` in `js/player.js`, `tests/window-check.js`), so a pad and a phone have the quick way in that F is on a keyboard. A hint says so, twice at most.
 - Safe Deposit from start to end (Low, December 2026): the arrests were the test driver's own manners. `K.drive` waits 5 s behind a queue at a light, with an officer at the door. Told to wait 1 s when City Patrol is after it, it got away 2 of 2 times from the last checkpoint and played the whole mission through, with two wrecked cars and no arrest. The second wreck: the last step began with the car at 9 of 100 after a long drive and shots while getting in.
+
+## What goes with a broken pane (js/scars.js `beside`, `hung`, `tell`; `goneAt` in js/city/shopfront.js)
+- The papers, letters, OPEN tubes and boards in a shop window are painted into the wall's shader, so they stayed when the glass went. The wall now gets the last twelve panes that broke (`uGone`) and leaves all of that out there, and the mirror with it. The goods stay: they stand behind the glass. A window broken before the last twelve shows its papers again.
+- A shop with one big pane used to break across its own door. Now a pane ends at the door: left, right, or the light over it.
+- SoHo's shop windows (the panes of js/city/shops.js, also in many hand-made houses) were stone to a bullet: no pane was ever found there. Now 148 of 148 tried on Greene Street are glass, crack and go.
+- Test: `PART=glass,iron tests/scars-check.js`.

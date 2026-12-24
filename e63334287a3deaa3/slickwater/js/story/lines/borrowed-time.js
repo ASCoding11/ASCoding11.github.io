@@ -69,17 +69,62 @@ pete loud: You're making me spill things!
 == truckdone chat
 pete loud: Okay. I've hit a— I'm going to stay here. Form four.
   > Bueno. Le di a un... Yo me quedo aquí. Formulario cuatro.
+pete loud: It wants a name. The form does. Whose car is that?
+  > Pide un nombre. El formulario. ¿De quién es ese auto?
+? 10
+- Tell him the truth -> named
+  > Dile la verdad
+- Blame Odell -> blamed
+  > Échale la culpa a Odell
+* Say nothing and drive -> nameless
+  > No digas nada y maneja
+
+== named
+[save named]
+[save !blamed]
+jonah: Walter Quill's! It's his funeral today!
+  > ¡De Walter Quill! ¡Hoy es su funeral!
+pete loud: Oh, no. And I shouted at him.
+  > Ay, no. Y yo gritándole.
+pete loud: I'll tell them you went the other way. Uptown. It's all I've got.
+  > Les diré que se fue para el otro lado. Al norte. Es lo único que puedo hacer.
+stroud radio: Unit nine. How do you spell Quill?
+  > Unidad nueve. ¿Cómo se escribe Quill?
+
+== blamed
+[save blamed]
+[save !named]
+jonah: Odell Price! He's got a garage under the bridge!
+  > ¡De Odell Price! ¡Tiene un taller debajo del puente!
+pete loud: Is he sorry?
+  > ¿Está arrepentido?
+jonah: He will be!
+  > ¡Lo va a estar!
+odell phone: I'm still on the phone, Jonah.
+  > Sigo en el teléfono, Jonah.
+
+== nameless
+[save !named]
+[save !blamed]
+pete loud: I'll put "gray". That's nearly a name.
+  > Voy a poner «gris». Es casi un nombre.
 jonah: Take care of yourself, buddy.
   > Cuídate, amigo.
 
 # --- City Patrol
 == patrol story
-scanner radio: All cars, stolen vehicle on South Street. An old coupe. Gray.
+{?named} scanner radio: All cars, stolen vehicle, last seen going uptown. An old coupe. Gray.
+  > A todas las unidades, vehículo robado, visto rumbo al norte. Un cupé viejo. Gris.
+{?blamed} scanner radio: All cars, stolen vehicle. Try a garage under the bridge. An old coupe. Gray.
+  > A todas las unidades, vehículo robado. Busquen en un taller debajo del puente. Un cupé viejo. Gris.
+{?!named !blamed} scanner radio: All cars, stolen vehicle on South Street. An old coupe. Gray.
   > A todas las unidades, vehículo robado en South Street. Un cupé viejo. Gris.
 jonah: Gray?
   > ¿Gris?
 odell phone: She's not gray. That's a month of dust.
   > No es gris. Es un mes de polvo.
+{?blamed} odell phone: There's an officer looking under my sink. He's asking for you by my name.
+  > Hay un oficial mirando debajo de mi fregadero. Pregunta por ti con mi nombre.
 odell phone: Get out of their sight and stay out. Or give her a wash.
   > Sal de su vista y quédate fuera. O dale una lavada.
 [do hint]
@@ -89,6 +134,16 @@ scanner radio: Old gray coupe, last seen on the East Side.
   > Cupé gris viejo, visto por última vez en el lado este.
 jonah: Still gray. Good.
   > Sigue gris. Qué bien.
+
+== tells bark any cool=8
+pete radio: He's on the street! The street with the trees!
+  > ¡Va por la calle! ¡La que tiene árboles!
+== tells~2
+pete radio: He's passing a man with a dog! It's a big dog!
+  > ¡Está pasando a un hombre con un perro! ¡Un perro grande!
+== tells~3
+pete radio: He turned! Or I turned my map!
+  > ¡Dobló! ¡O yo volteé el mapa!
 
 == seen bark any cool=16
 scanner radio: That's it! That's the gray coupe!
@@ -224,14 +279,18 @@ odell phone: It's always stopped before the end. He said he'd get to it.
   > Siempre se ha parado antes del final. Él decía que ya lo iba a ver.
 
 == pete story
-pete loud: Attention, car! Pull over! ... Excuse me. Is this a funeral?
+{?!named} pete loud: Attention, car! Pull over! ... Excuse me. Is this a funeral?
   > ¡Atención, auto! ¡Deténgase! ... Disculpe. ¿Esto es un funeral?
-jonah: My father's.
+{?!named} jonah: My father's.
   > El de mi papá.
-pete loud: Oh, no. Oh, I'm so sorry. I was going to arrest somebody.
+{?!named} pete loud: Oh, no. Oh, I'm so sorry. I was going to arrest somebody.
   > Ay, no. Ay, cuánto lo siento. Yo venía a detener a alguien.
-jonah: Maybe after?
+{?!named} jonah: Maybe after?
   > ¿Tal vez después?
+{?named} pete loud: Attention, funeral! It's me! I sent them to the park!
+  > ¡Atención, funeral! ¡Soy yo! ¡Los mandé al parque!
+{?named} jonah: You didn't have to come, buddy.
+  > No tenías que venir, amigo.
 pete loud: No, no. Take your time. I'll put my lights on. Is that respectful? I'm putting them on.
   > No, no. Con calma. Voy a prender las luces. ¿Es respetuoso? Las prendo.
 odell phone: Who's that now?
@@ -333,6 +392,12 @@ odell: You brought her back in one piece.
   > La trajiste en una pieza.
 {?dented} odell: Two pieces. We'll say one.
   > Dos piezas. Digamos que una.
+{?blamed} odell: They fined me a hundred dollars. For the sink. It's coming out of yours.
+  > Me multaron. Cien dólares. Por el fregadero. Sale de tu parte.
+{?dusty} odell: She's gray, Jonah.
+  > Está gris, Jonah.
+{?dusty} jonah: That's a disguise.
+  > Es un disfraz.
 jonah: She did the work.
   > Ella hizo todo.
 [do mara]

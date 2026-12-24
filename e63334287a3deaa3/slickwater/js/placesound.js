@@ -104,7 +104,7 @@
   RP.on('hour', function (h) { h = Math.floor(h); if (S.on && P && h >= 8 && h <= 22) S.toll(h % 12 || 12, h === 12 || h === 18); });
 
   // ------------------------------------------------------------------ trains on the two bridges that carry them: the ones js/transit.js draws, each heard where it is
-  var OUT = { manhattan: [575, 1485], williamsburg: [305, 1690] };      // (metres along the deck between the mouths of the tunnels: LINES in js/transit.js)
+  var OUT = { manhattan: [430, 1756], williamsburg: [240, 2203] };      // (metres along the deck between the mouths of the tunnels: LINES in js/transit.js)
   function trains(x, y, z, dt) {
     var T = S.train, X = RP.Transit, L = X && X.trains, i, o, b = null, bd, R = RP.Roads; if (!L || !R) return;
     if (T) {

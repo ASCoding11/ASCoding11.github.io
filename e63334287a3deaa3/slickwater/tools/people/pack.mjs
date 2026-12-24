@@ -15,10 +15,20 @@ function view(src, count, stride, mode, filter, target) {
   if (mode === 'ATTRIBUTES') v.byteStride = stride; if (target) v.target = target; if (filter) v.extensions.EXT_meshopt_compression.filter = filter;
   fall += Math.ceil(count * stride / 4) * 4; views.push(v); return views.length - 1;
 }
+// The brow ridge of a scanned head turns so sharply within a centimetre that the sun at noon draws a line across the forehead: the directions of the surface
+// (not the surface) are evened out there, from under the brows to the hairline, over a centimetre and a half
+function brow(n, pos, nrm, mat) {
+  let ey = 0, c = 0; for (let i = 0; i < n; i++) if (mat[i * 4 + 2] > 0.5) { ey += pos[i * 3 + 1]; c++; } if (!c) return; ey /= c; let ez = -9; for (let i = 0; i < n; i++) if (mat[i * 4 + 2] > 0.5) ez = Math.max(ez, pos[i * 3 + 2]);
+  const near = [], old = nrm.slice(); for (let i = 0; i < n; i++) { const y = pos[i * 3 + 1] - ey; if (mat[i * 4 + 2] <= 0.5 && y > 0.006 && y < 0.105 && pos[i * 3 + 2] > ez - 0.06) near.push(i); }
+  const s = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); };
+  for (const i of near) { const y = pos[i * 3 + 1] - ey, k = s(0.010, 0.022, y) * (1 - s(0.085, 0.10, y)); if (k <= 0) continue; const a = [0, 0, 0]; for (const j of near) { const d = Math.hypot(pos[i * 3] - pos[j * 3], pos[i * 3 + 1] - pos[j * 3 + 1], pos[i * 3 + 2] - pos[j * 3 + 2]); if (d > 0.03) continue; const w = Math.exp(-d * d / 0.00032); for (let q = 0; q < 3; q++) a[q] += old[j * 3 + q] * w; }
+    const l = Math.hypot(...a) || 1; for (let q = 0; q < 3; q++) a[q] = old[i * 3 + q] * (1 - k) + a[q] / l * k; const m = Math.hypot(...a) || 1; for (let q = 0; q < 3; q++) nrm[i * 3 + q] = a[q] / m; }
+}
 const u8 = a => new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
 const meshes = [], nodes = [], info = [];
 for (const m of man.meshes) {
   const n = m.n, pos = at(m.at.pos, n * 3, Float32Array), nrm = at(m.at.nrm, n * 3, Float32Array), uv = at(m.at.uv, n * 2, Float32Array), mat = at(m.at.mat, n * 4, Float32Array), jnt = at(m.at.jnt, n * 4, Uint32Array), wgt = at(m.at.wgt, n * 4, Float32Array), idx = at(m.at.idx, m.tris * 3, Uint32Array);
+  if (m.name === 'Far' || m.name === 'Face') brow(n, pos, nrm, mat);
   const lists = [idx];
   if (m.name === 'Far') {
     // simplify on position, normal and texture position together, so seams and lapels hold

@@ -4,7 +4,7 @@
    B  the sidewalk, times 64, plus which way the nearest street runs (0 to 63 for half a turn from +x towards +z): 0 concrete flags, 1 bluestone here and there (the Villages, Chelsea's and Gramercy's old rows), 2 granite slabs (SoHo, Tribeca), 3 dark tinted concrete (Midtown, the Financial District)
 Fetch first: curl -G https://data.cityofnewyork.us/resource/6yyb-pb25.json --data-urlencode "$select=systemrating,inspection,the_geom"
   --data-urlencode "$where=boroughname='Manhattan' and inspection>'2023-01-01'" --data-urlencode '$order=inspection' --data-urlencode '$limit=50000' -o pave.json
-Then: python3 paving.py pave.json      (numpy, pillow, pyproj, shapely)      Without pave.json only R is made again, G and B stay as they are."""
+Then: python3 paving.py pave.json      (numpy, pillow, pyproj, shapely)      Without pave.json G and the direction in B stay as they are."""
 import json, math, os, sys
 import numpy as np, pyproj, shapely, shapely.ops, shapely.geometry as sg
 from PIL import Image, ImageDraw
@@ -26,7 +26,7 @@ BLOCK = {'Mercer St': (0, 9e9, 3603, 4400), 'Greene St': (0, 9e9, 3598, 4400), '
 SAID = json.load(open(os.path.join(H, 'setts.json'))); ST = shapely.STRtree([sg.Point(a / 10, b / 10) for a, b, _ in SAID])
 WALK = [(3, [(-277, 877), (1204, 876), (1203, -1500), (-277, -1500)]), (3, [(560, 5530), (800, 5380), (1100, 5440), (1350, 5657), (1420, 5900), (1290, 6230), (1040, 6580), (750, 6400), (640, 6200)]),
   (1, [(-880, 2456), (860, 2451), (964, 2931), (919, 3603), (305, 3575), (-313, 3826), (-700, 3030), (-830, 2800)]), (1, [(-850, 1780), (-277, 1780), (-277, 2030), (-850, 2030)]), (1, [(860, 1890), (1205, 1890), (1205, 2230), (860, 2230)]),
-  (2, [(600, 3590), (1003, 3602), (952, 4430), (550, 4330)]), (2, [(-140, 4228), (483, 4311), (867, 4406), (822, 5096), (170, 5072)])]
+  (2, [(600, 3590), (1003, 3602), (952, 4430), (550, 4330)]), (2, [(255, 4300), (483, 4311), (867, 4406), (822, 4960), (285, 4960)])]
 
 rate = {}
 for r in json.load(open(sys.argv[1])) if len(sys.argv) > 1 else []:                                     # oldest first: the last one stays
@@ -63,6 +63,6 @@ g[g == 0] = 188
 walk = Image.new('L', (W, D), 0); dw = ImageDraw.Draw(walk)
 for k, p in WALK: dw.polygon(px(p), fill=k * 64)
 out = np.dstack([np.clip(128 + setts * 8, 0, 255), g, np.array(walk) + np.maximum(y - 1, 0)]).astype(np.uint8)
-if len(sys.argv) < 2: old = np.array(Image.open(os.path.join(G, 'tex', 'paving.png')).convert('RGB')); print('dots of granite block before', int((old[..., 0] > 112).sum()), 'now', int((out[..., 0] > 112).sum())); out[..., 1:] = old[..., 1:]
+if len(sys.argv) < 2: old = np.array(Image.open(os.path.join(G, 'tex', 'paving.png')).convert('RGB')); print('dots of granite block before', int((old[..., 0] > 112).sum()), 'now', int((out[..., 0] > 112).sum())); out[..., 1] = old[..., 1]; out[..., 2] = np.array(walk) + (old[..., 2] & 63)
 Image.fromarray(out).save(os.path.join(G, 'tex', 'paving.png'), optimize=True)
 print('blocks', tried, 'with a rating of their own', hit, '| Belgian block, not found:', sorted(set(BLOCK) - used), '|', os.path.getsize(os.path.join(G, 'tex', 'paving.png')) // 1024, 'KB')

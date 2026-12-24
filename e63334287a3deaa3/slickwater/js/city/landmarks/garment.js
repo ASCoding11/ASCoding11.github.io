@@ -64,6 +64,35 @@
   };
   for (var id in H) L.avenueHouse(id, H[id]);
 
+  // 478 Seventh Avenue: a front of pale stone hardly six metres wide with a big arched window, ropes of stone round it, seven thin twisted columns to a bay above and four heads looking down.
+  // After a photo (credits/timessquare.md). Its street floor isn't in the photo: a plain shop here. The dress in the window is ours too
+  P0('gdJ', '#b9a68e', { jw: 0.9, jh: 0.42 }); P0('gdJd', '#8f7d68', { jw: 0, jh: 0 }); P0('gdJg', '#7d8a74', { jw: 0, jh: 0 }); P0('gdOak', '#8a5a34', { tex: 'planks', jw: 0, jh: 0, rough: 0.6 }); P0('gdCurt', '#a9c4b8', { tex: 'stucco', jw: 0, jh: 0 }); W('gdJs', { bay: 2.7, fh: 3.2, w: 2.5, h: 2.8, sill: 0.25, n: 2, dep: 0.12, tex: 'stucco', wall: '#2c2b2a', mu: '#2c2b2a', gl: '#d9d2c2', bl: 0, e: 0, lit: 4, f0: 0.08 }); P0('gdDress', '#e3b32e', { tex: 'stucco', jw: 0, jh: 0 }); P0('gdSkin', '#c9a07c', { tex: 'stucco', jw: 0, jh: 0 });
+  L.add('sv478', { x: -26, z: 732.7, near: 110, high: 12, local: true, cut: [[-17.2, 729.9, 1.5]], shell: function (k) {
+    k.prism([-35.6, 729.9, -35.6, 735.6, -17.35, 735.6, -17.35, 729.9], 0, 12, 'gdJ', { top: 'tar', plain: true }); k.solid(-26.4, 732.7, 9.1, 2.85, 0, 12);
+    k.at(-17.35, 732.75, PI / 2); [-1, 1].forEach(function (d) { k.box(d * 2.45, 0.12, 0.8, 0.26, 4.1, 12.5, 'gdJ', { plain: true }); }); k.at();
+  }, detail: [function (k) {
+    var i, d, a, arch = function (x) { return 9.35 + 0.55 * Math.cos(x / 2.05 * PI / 2); }, rope = function (x, y0, y1, z, r, tw) { [0, PI].forEach(function (p) { var R = [], n = Math.max(8, Math.round((y1 - y0) / r * 0.7)); for (var q = 0; q <= n; q++) { var t = q / n * tw * 2 * PI + p; R.push([x + Math.cos(t) * r * 0.55, y0 + (y1 - y0) * q / n, z + Math.sin(t) * r * 0.55]); } k.tube(R, r * 0.62, 5, 'gdJd'); }); };
+    k.at(-17.35, 732.75, PI / 2);
+    // the street floor
+    k.box(0, 0.1, 5.7, 0.2, 3.3, 4.1, 'avBlk', { plain: true, under: true }); k.wall(2.75, 0.08, -2.75, 0.08, 0.1, 3.3, 'gdJs', { fl: 1, n: 2 }); k.letters('THREAD & BUTTER', 0, 3.5, 0.21, 0.36, 'gdJ', { r: 0.5 });
+    // the lower window: oak, sea-green curtains, a yellow dress
+    k.box(0, 0.22, 4.7, 0.44, 4.1, 4.3, 'gdJd', { plain: true, under: true }); k.quad([-2.02, 4.3, 0.03], [2.02, 4.3, 0.03], [2.02, 6.6, 0.03], [-2.02, 6.6, 0.03], 'gdCurt', { plain: true });
+    [-2.0, -1.15, 1.15, 2.0].forEach(function (x) { k.box(x, 0.13, 0.13, 0.22, 4.3, 6.7, 'gdOak', { plain: true }); }); k.box(0, 0.13, 4.1, 0.22, 6.58, 6.76, 'gdOak', { plain: true, under: true });
+    for (i = 0; i < 9; i++) { a = -0.96 + i * 0.24; k.tube([[a, 6.55, 0.06], [a * 1.02, 4.35, 0.07]], 0.05, 4, 'gdCurt'); } [-1.55, 1.55].forEach(function (x) { for (i = -1; i < 2; i++) k.tube([[x + i * 0.22, 6.5, 0.07], [x + i * 0.14 + (x > 0 ? 0.12 : -0.12), 5.3, 0.1], [x + i * 0.2, 4.35, 0.07]], 0.07, 4, 'gdCurt'); });
+    k.lathe(0, 0.24, [[0.16, 4.31], [0.16, 4.35], [0.03, 4.37], [0.03, 5]], 8, 'avBlk'); k.lathe(0, 0.24, [[0.4, 4.86], [0.36, 4.98], [0.24, 5.2], [0.13, 5.42], [0.15, 5.58], [0.18, 5.72], [0.1, 5.8]], 12, 'gdDress'); k.lathe(0, 0.24, [[0.1, 5.79], [0.05, 5.84], [0.045, 5.92], [0.085, 6.0], [0.09, 6.09], [0.05, 6.17], [0.01, 6.19]], 8, 'gdSkin');
+    [-1, 1].forEach(function (d) { k.tube([[d * 0.17, 5.74, 0.24], [d * 0.3, 5.5, 0.27], [d * 0.22, 5.3, 0.4]], 0.035, 5, 'gdSkin'); });
+    // the band of five blind arches between the windows
+    k.box(0, 0.16, 4.2, 0.32, 6.9, 7.05, 'gdJd', { plain: true, under: true }); for (i = 0; i < 5; i++) { a = -1.64 + i * 0.82; var R = []; for (d = 0; d <= 8; d++) R.push([a - 0.3 * Math.cos(d / 8 * PI), 7.45 + 0.3 * Math.sin(d / 8 * PI), 0.08]); k.tube([[a - 0.3, 7.1, 0.08]].concat(R, [[a + 0.3, 7.1, 0.08]]), 0.045, 4, 'gdJd'); } for (i = 0; i < 6; i++) k.box(-2.05 + i * 0.82, 0.1, 0.14, 0.2, 7.05, 7.85, 'gdJ', { plain: true }); k.box(0, 0.16, 4.3, 0.32, 7.85, 8, 'gdJd', { plain: true, under: true });
+    // the arched window
+    var P = []; for (i = 0; i <= 10; i++) { a = 2.05 - i * 0.41; P.push([a, arch(a), 0.03]); } k.poly([[-2.05, 8, 0.03], [2.05, 8, 0.03]].concat(P), 'avFootD'); [-2.0, -1.05, 1.05, 2.0].forEach(function (x) { k.box(x, 0.12, 0.13, 0.2, 8, arch(x) - 0.03, 'gdOak', { plain: true }); }); k.box(0, 0.12, 4.1, 0.2, 8, 8.1, 'gdOak', { plain: true }); k.tube(P.map(function (p) { return [p[0], p[1], 0.12]; }), 0.07, 4, 'gdOak');
+    [0.2, 0.42].forEach(function (u) { k.tube(P.map(function (p) { return [p[0] * 1.03, p[1] + u, 0.14]; }), 0.055, 5, 'gdJd'); }); for (i = 0; i < 9; i++) { a = -1.84 + i * 0.46; k.box(a, 0.08, 0.2, 0.18, arch(a) + 0.22, arch(a) + 0.4, 'gdJd', { plain: true }); } [-1, 1].forEach(function (x) { k.lathe(x * 0.95, 0.12, [[0.02, arch(0.95) + 0.12], [0.2, arch(0.95) + 0.2], [0.2, arch(0.95) + 0.42], [0.02, arch(0.95) + 0.5]], 10, 'gdJ'); });
+    [-2.12, 2.12].forEach(function (x) { rope(x, 4.3, 9.4, 0.12, 0.09, 13); });
+    // above: four square posts with a head each, thin twisted columns and shields between them
+    for (i = 0; i < 5; i++) { a = -1.64 + i * 0.82; [-0.22, 0, 0.22].forEach(function (u) { rope(a + u, arch(a + u) + 0.5, 11.15, 0.09, 0.05, 5); }); k.box(a, 0.08, 0.66, 0.2, 11.15, 11.3, 'gdJd', { plain: true, under: true }); k.poly([[a - 0.2, 11.85, 0.1], [a - 0.2, 11.55, 0.1], [a, 11.38, 0.1], [a + 0.2, 11.55, 0.1], [a + 0.2, 11.85, 0.1]], 'gdJg'); }
+    for (i = 0; i < 4; i++) { a = -1.23 + i * 0.82; k.box(a, 0.14, 0.2, 0.28, arch(a) + 0.5, 12.1, 'gdJ', { plain: true }); k.lathe(a, 0.2, [[0.13, 12.1], [0.16, 12.2], [0.07, 12.3], [0.12, 12.4], [0.13, 12.52], [0.08, 12.64], [0.01, 12.67]], 8, 'gdJ'); }
+    k.box(0, 0.12, 4.2, 0.3, 11.92, 12.1, 'gdJd', { plain: true, under: true }); [-1, 1].forEach(function (x) { k.box(x * 2.45, 0.14, 0.9, 0.34, 12.35, 12.6, 'gdJd', { plain: true, under: true }); k.poly([[x * 2.45 - 0.28, 12.15, 0.28], [x * 2.45 - 0.28, 11.75, 0.28], [x * 2.45, 11.5, 0.28], [x * 2.45 + 0.28, 11.75, 0.28], [x * 2.45 + 0.28, 12.15, 0.28]], 'gdJg'); }); k.at();
+  }] });
+
   // 7 Bryant Park (2015): two cones cut out of the corner that looks at the park, tip to tip, so what is left has a waist like an hourglass; bright steel along every floor, a round steel roof over the door
   glass('gdSev', { bay: 3.05, fh: 4.1, w: 3, h: 3.05, sill: 0.65, span: 1, dep: 0.03, wall: '#a9b1b5', sp: '#b4bcbf', mu: '#8f9a9f', gl: '#a9c0c9', f0: 0.38 }); W('gdSevC', { bay: 1, w: 0.985, e: 0, dep: 0.03, px: 1, py: 1, bl: 0.22, fr: 0.03, mu: '#a9b4b8' }, 'gdSev'); P0('gdSevP', '#bcc3c6', { tex: 'stucco', jw: 3.05, jh: 0, rough: 0.28, metal: 0.6 });
   L.add('gdSeven', { x: 240, z: 440, near: 190, high: 146, local: true, cut: [[240, 440, 3]], shell: function (k) {

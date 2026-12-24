@@ -11,7 +11,7 @@ street floor: ANY are the rows and lofts built by the hundred, ONE the single bu
 import sys, os, json, re, statistics
 HERE = os.path.dirname(os.path.abspath(__file__))
 ANY = re.compile(r'(dlofts|lofts|rows|oldRows|vblock)\d+$')
-NEW = re.compile(r'(ft[a-z]+\d+w?|cwBn\d+|w52_31|green388w|gcS)$')   # downtown's houses from their own measures: as strict as for the single ones. (Most of the Lower East Side's, lenew…, have names and doors of their own: the few that haven't are in ONE)
+NEW = re.compile(r'(ft[a-z]+\d+w?|cwBn\d+|vbig\d+|w52_31|green388w|gcS)$')   # downtown's houses from their own measures: as strict as for the single ones. (Most of the Lower East Side's, lenew…, have names and doors of their own: the few that haven't are in ONE)
 ONE = set('''restaurantRow mima west42 penn1 americas1221 s1177 sixth1230 e59_200 eighth700 osborne s1166 park2 hudson675 circleSquare fifth200 lex750 s1095 fifth666 fifth425 zeckendorf lex731 manhattanWest1
  newYorker americas1335 manhattanPlaza w57_140 mall33 s1185 fifth500 chambers273 park425 rodin east45 seventh787 meader154 s1120 siegel stuyTown67 stuyTown68 stuyTown69 bank14West recruiting east48 fifth727 fifth365 park30 third780 atelier columbus2 eighth34 w250_55
  demarest broadway1717 s1345 greenwich310 martinique gemTower fifth510 madison383 madisonOne broadway770 shelton hotelLexington elevenTimes west57_217 w57_130 s1133 greenwich sixth378 homeLife canal54 seventhS115 hudsonSq7 s1155 heraldGlass
@@ -68,7 +68,7 @@ for a in sys.argv[1:]:
 out += HAND
 # the floors made before stay: undrawn.py lists only what has none yet (start with an empty floors.json to make them all again)
 # looked at and refused: shops at the bottom of a back court, and the triangle's cigar shop, which has its own front
-NO = [[984, 3439], [94, 3493], [796, 2759], [18, 3088], [868, 2516]]   # (the last: old names in stone over it)
+NO = [[984, 3439], [94, 3493], [796, 2759], [18, 3088], [868, 2516], [698, 3434], [1476, 2472], [1702, 3105]]   # (the last: old names in stone over it)
 mid = lambda q: ((q[0] + q[2]) / 2, (q[1] + q[3]) / 2)
 out += [q for q in json.load(open(HERE + '/floors.json')) if not any(abs(mid(q)[0] - mid(o)[0]) < 4 and abs(mid(q)[1] - mid(o)[1]) < 4 for o in out)]
 out = [q for q in out if not any(abs(mid(q)[0] - x) < 2 and abs(mid(q)[1] - z) < 2 for x, z in NO)]

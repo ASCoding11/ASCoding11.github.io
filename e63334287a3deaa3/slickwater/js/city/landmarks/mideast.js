@@ -69,6 +69,7 @@
   // ------------------------------------------------------------------ the street floor
   S('brass', { kind: 0, tex: 'stucco', wall: '#a98a4c', rough: 0.35, metal: 0.9, grit: 0.4 });
   S('chrome', { kind: 0, tex: 'stucco', wall: '#c3c7c8', rough: 0.25, metal: 1, grit: 0.25 });
+  S('steelDoor', { kind: 2, bay: 0, fh: 0.12, h: 0.03, mw: 0, wall: '#868c8f', sp: '#5d6366', tex: 'stucco', grit: 0.5, e: 0 });
   S('glassDoor', { bay: 1.05, fh: 3, w: 1.0, h: 2.9, sill: 0.05, fr: 0.06, wall: '#3a3c3d', mu: '#54585a', metal: 0.4 }, 'door');
   S('lobby', { kind: 1, bay: 3, fh: 7, w: 2.92, h: 6.7, sill: 0.15, n: 1, mw: 0.08, dep: 0.06, px: 2, py: 2, fr: 0.05, tex: 'stucco', wall: '#4a4c4d', mu: '#55595b', bl: 0, e: 0, lit: 4, f0: 0.07, grit: 0.2, rough: 0.4 });
   S('lobbyBz', { wall: '#3b3027', mu: '#4a3b2c' }, 'lobby');
@@ -341,7 +342,9 @@
       // the blades
       k.flood = ['#fff2df', 1.3, 1.6, 212, 262]; [-10.6, 0, 10.6].forEach(function (d) { k.box(941.5, z + d, 24, 0.8, 214, 262, 'p425S', { plain: true }); [930, 953].forEach(function (x) { k.box(x, z + d, 1.5, 2.6, 214, 262, 'p425S', { plain: true }); }); k.box(941.5, z + d, 24, 2.6, 260.8, 262, 'p425S', { plain: true, under: true }); }); k.flood = null;
     },
-    detail: function (k) { E.front(k, 'w', 915.5, -841.7); for (var x = -30; x <= 30; x += 10) k.box(x, 0.1, 0.9, 0.7, 0, 13, 'p425S', { plain: true }); for (x = -30; x < 30; x += 10) E.pane(k, x + 0.4, x + 9.6, 0.1, 12.8, 0.05, 'lobby'); E.canopy(k, 0, 9, 3, 4.4, 'p425S', { t: 0.3 }); E.doors(k, 0, 6, 3.2, 'glassDoor', 0.12); }
+    detail: function (k) { E.front(k, 'w', 915.5, -841.7); for (var x = -30; x <= 30; x += 10) k.box(x, 0.1, 0.9, 0.7, 0, 13, 'p425S', { plain: true }); for (x = -30; x < 30; x += 10) E.pane(k, x + 0.4, x + 9.6, 0.1, 12.8, 0.05, 'lobby'); E.canopy(k, 0, 9, 3, 4.4, 'p425S', { t: 0.3 }); E.doors(k, 0, 6, 3.2, 'glassDoor', 0.12); 
+      // both side streets: the same tall glass, a smaller door, and steel shutters at the back for deliveries
+      [['s', -811.5], ['n', -871.9]].forEach(function (d) { var e = d[0] === 's' ? 1 : -1; E.front(k, d[0], 934.8, d[1]); for (var j = 0; j <= 4; j++) k.box(-19 + j * 9.5, 0.1, 0.9, 0.7, 0, 13, 'p425S', { plain: true }); for (j = 0; j < 4; j++) { var a = -19 + j * 9.5 + 0.45, back = e * (j - 1.5) > 1; E.pane(k, a, a + 8.6, back ? 5.2 : 0.1, 12.8, 0.05, 'lobby'); if (back) { k.box(a + 4.3, 0.1, 8.6, 0.3, 4.8, 5.2, 'p425S', { plain: true }); E.doors(k, a + 4.3, 5, 4.4, 'steelDoor', 0.12); } } E.canopy(k, e * -4.75, 5, 2, 4, 'p425S', { t: 0.25 }); E.doors(k, e * -4.75, 3.4, 3, 'glassDoor', 0.12); }); }
   });
 
   // ------------------------------------------------------------------ the middle of Park Avenue, 46th to 60th Street: clipped hedges and beds of flowers under the trees

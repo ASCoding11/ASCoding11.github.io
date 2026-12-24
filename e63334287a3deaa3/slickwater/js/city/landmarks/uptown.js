@@ -95,7 +95,7 @@
   S('bronzeL', { kind: 0, tex: 'stucco', wall: '#9a6a43', metal: 0.7, rough: 0.35, grit: 0.4 });
   // A honeycomb of stairs, open to the sky: every landing sends a flight up to either side, and the next ring takes them half a step on. Copper outside and
   // underneath, pale stone underfoot, wider at the top than at the foot. Our own plan (six sides, fourteen rings), not the real one's
-  S('hiveC', { kind: 0, tex: 'stucco', wall: '#a87350', rough: 0.3, metal: 0.85, grit: 0.25 }); S('hiveI', { kind: 0, tex: 'stucco', wall: '#8d8a85', rough: 0.5, metal: 0.2, grit: 0.3 });
+  S('hiveC', { kind: 0, tex: 'stucco', wall: '#a5826a', rough: 0.3, metal: 0.85, grit: 0.25 }); S('hiveI', { kind: 0, tex: 'stucco', wall: '#3b3e44', rough: 0.5, metal: 0.2, grit: 0.3 });
   L.add('hudsonLantern', {
     x: -1005, z: 1077, near: 200, high: 50, cut: [[-1007.3, 1079.3, 3], [-993.4, 1097.1, 1]],
     shell: function (k) {
@@ -142,8 +142,8 @@
       // the white hall over the stern, a vault of cloth
       for (i = 0; i <= 5; i++) { z = -127 + i * 14; var R = []; for (j = 0; j <= 12; j++) { var a = j / 12 * PI; R.push([1.5 + Math.cos(a) * 13, 17.4 + Math.pow(Math.sin(a), 0.7) * 15, z]); } C.push(R); } k.loft(C, 'navyH'); [0, 5].forEach(function (q) { k.poly(q ? C[q] : C[q].slice().reverse(), 'navyH', { n: [0, 0, q ? 1 : -1] }); });
       // the welcome hall of glass at the head of the pier, two stair towers up to the deck
-      k.at(); k.prism([-1409, -83, -1365, -83, -1365, -57, -1409, -57], 0, 10, 'navyV', { fl: 2 }); k.box(-1387, -70, 47, 29, 10, 10.9, 'navyW', { plain: true, under: true }); [-1440, -1568].forEach(function (x) { k.box(x, -73, 9, 6, 0, 19.6, 'navyV'); k.box(x, -73, 9.8, 6.8, 19.6, 20.2, 'navyW', { plain: true, under: true }); k.box(x, -64, 2.6, 18, 15.5, 15.9, 'navyP', { plain: true, under: true }); k.solid(x, -73, 4.5, 3, 0, 19); });
-      k.solid(-1500, -38, 133, 13, -3, 15.5); k.solid(-1490, -22.6, 20, 3.5, 15, 27); k.solid(-1592, -39.5, 35, 13, 15, 30); k.solid(-1387, -70, 22, 13, 0, 10);
+      k.at(); k.prism([-1409, -83, -1365, -83, -1365, -65, -1377, -65, -1377, -57, -1409, -57], 0, 10, 'navyV', { fl: 2 }); k.box(-1387, -74.4, 47, 20, 10, 10.9, 'navyW', { plain: true, under: true }); k.box(-1393.2, -60.4, 34.6, 8, 10, 10.9, 'navyW', { plain: true, under: true }); [-1440, -1568].forEach(function (x) { k.box(x, -73, 9, 6, 0, 19.6, 'navyV'); k.box(x, -73, 9.8, 6.8, 19.6, 20.2, 'navyW', { plain: true, under: true }); k.box(x, -64, 2.6, 18, 15.5, 15.9, 'navyP', { plain: true, under: true }); k.solid(x, -73, 4.5, 3, 0, 19); });
+      k.solid(-1500, -38, 133, 13, -3, 15.5); k.solid(-1490, -22.6, 20, 3.5, 15, 27); k.solid(-1592, -39.5, 35, 13, 15, 30); k.solid(-1387, -74, 22, 9, 0, 10); k.solid(-1393, -61, 16, 4, 0, 10);
       sub(k); liner(k);
     },
     detail: function (k) {
