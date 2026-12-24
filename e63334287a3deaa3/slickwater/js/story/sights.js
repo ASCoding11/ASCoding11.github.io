@@ -27,7 +27,7 @@
   RP.sys.add('sights', { order: 86,
     clear: function () { quiet = 0; tick = 0; on = ''; },
     step: function (dt) {
-      var p = G.player; if (!p || !p.alive || G.over || G.loading || hush() || T.busy() || T.choice || RP.Story.locked || RP.Alert && RP.Alert.level > 0) { quiet = 0; return; }
+      var p = G.player; if (!p || !p.alive || G.over || G.loading || hush() || T.busy() || T.choice || RP.Story.locked || RP.Alert && RP.Alert.level > 0 || RP.Rooms && RP.Rooms.at && RP.Rooms.at(p.pos.x, p.pos.y || 0, p.pos.z)) { quiet = 0; return; }   // (nor indoors: nobody points at the street from a vault)
       quiet += dt; if (quiet < QUIET || (tick -= dt) > 0) return; tick = 0.5; if (p.vehicle && Math.abs(p.vehicle.v || 0) < 3) return;
       if (Math.abs(p.pos.y || 0) > 12) return;                                    // (up a tower they've other things to think about)
       var k = RP.Story.sights.next(p); if (!k || !T.S['sights/' + k]) { if (p.vehicle && !p.vehicle.ty.water && !p.vehicle.ty.air && quiet > (RP.Run && RP.Run.cur ? WAY : WAY * 2) && way(p)) return; if (quiet > LONG && p.vehicle && RP.Run && RP.Run.cur) road(p); return; } said()[k] = 1; quiet = 0; T.play('sights/' + k, { prio: 0 });
