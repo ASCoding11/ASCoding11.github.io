@@ -179,6 +179,9 @@ ROOMS = [q for l in json.loads(re.search(r'RP\.CORNERS = (\{.*\});?', open(ROOT 
 FLOWERS = {-1: [(59.5, 135.1), (151.1, 166.2), (177.3, 207.6)], 1: [(45.3, 89), (112.9, 127.6), (143.5, 182.6), (184.8, 190.5)]}
 def flowers(f): return f.name == 'w28st' and any(a < f.x < b for a, b in FLOWERS[-1 if f.z < 1354 else 1])
 def typical(f): return ['florist'] if flowers(f) else (STREET.get(street(f)) or next((TYPICAL[a] for a in f.ar if a in TYPICAL), TYPICAL['*'])).split()
+# the foot of a glass tower (a street floor of floors.py under more than 130 m): a wide lobby and a few large shops, no row of small ones. --towers deals them anew
+TOWER = [((q[0] + q[2]) / 2, (q[1] + q[3]) / 2) for q in json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/floors.json')) if q[5] > 130]
+def tower(f): return any(math.hypot(f.x - x, f.z - z) < 3 for x, z in TOWER)
 def lay(f, i):
     ar = area(f, LAT[i], LON[i]); sd = h(round(f.x * 4), round(f.z * 4), 7); seed = int(sd * 1e9); f.ar = ar; typ = typical(f)
     if f.stoop or f.L < 2.6 or f.gh < 2.5 or id(f) in HID: return None
@@ -208,7 +211,9 @@ def lay(f, i):
     while n < len(got) and (got[n][4] == 'r' and f.L / (n + 1) > 4.4 or got[n][0] > 1.2 and f.L / (n + 1) > 5.4): n += 1   # (nor does it stop a place that is known for certain, where the house is wide enough: an avenue's shops are 4 to 6 m wide)
     if {'ct', 'can', 'j47', 'curryhill', 'whole'} & set(ar): n = max(n, min(int(room / 5.0), len(got)))
     if street(f) in BIG and always(f, ar, LAT[i]) and not f.flag: n = max(n, round(room / 8))   # (the big crosstown streets: more shops than the lists of restaurants know of)
-    n = min(n, most); live = got[:n]
+    n = min(n, most)
+    if tower(f): n = max(1, min(n, round(f.L / 11))); typ = 'bank clothes pharmacy coffee sandwich cosmetics coffee'.split(); got = [q for q in got if K[q[1]][0] not in ('barber', 'nails', 'tailor', 'laundry', 'hardware', 'cleaner', 'phone', 'smoke', 'dollar')]
+    live = got[:n]
     # what is missing: empty shops as the register has them, then upstairs trades that may well be downstairs, then what is usual here
     e = 0
     while len(live) < n:
@@ -220,7 +225,7 @@ def lay(f, i):
     if f.nf > 2 and nc >= 4 and f.L < 13: door = 1
     elif f.nf > 4 and f.L >= 13: door = 2 if f.L < 22 else 3 if f.L < 45 else 4
     if 'j47' in ar and f.L < 13: door = 0
-    want = [min(WIDE.get(K[q[1]][0], 6.5), THIN.get(K[q[1]][0], 99)) if not f.L < 11 else 5 for q in live]; room = nc - door; k = room * CELL / sum(want); w = [max(2, x * min(k, 1.25) / CELL) for x in want]; w = [int(x) for x in w]; left = room - sum(w)
+    want = [min(WIDE.get(K[q[1]][0], 6.5), THIN.get(K[q[1]][0], 99)) if not f.L < 11 else 5 for q in live]; room = nc - door; k = room * CELL / sum(want); w = [max(2, x * min(k, 2 if tower(f) else 1.25) / CELL) for x in want]; w = [int(x) for x in w]; left = room - sum(w)
     while left < 0:
         i2 = w.index(max(w)); w[i2] -= 1; left += 1
         if max(w) <= 1: break
@@ -287,7 +292,7 @@ def main():
     for i in lays:   # a front that stands where one stood (the tiles may be made again half a metre further on) keeps everything
         for o in round_about(WAS, FR[i].x, FR[i].z):
             d = math.hypot(o[0] - FR[i].x, o[1] - FR[i].z) + abs(o[2] - FR[i].L)
-            if d < 1.6 and not getattr(FR[i], 'civ', False) and (not any(FR[i].name == a and b < FR[i].x < c for a, b, c in AGAIN) or corner(FR[i])) and (not square(FR[i]) or [r[1] for r in o[3]] == [r[1] for r in lays[i][0]][::-1]): pairs.append((d, i, o))   # (Times Square's follow `grand`)
+            if d < 1.6 and not getattr(FR[i], 'civ', False) and not ('--towers' in sys.argv and tower(FR[i])) and (not any(FR[i].name == a and b < FR[i].x < c for a, b, c in AGAIN) or corner(FR[i])) and (not square(FR[i]) or [r[1] for r in o[3]] == [r[1] for r in lays[i][0]][::-1]): pairs.append((d, i, o))   # (Times Square's follow `grand`)
     for d, i, o in sorted(pairs, key=lambda q: q[:2]):
         if o[5] or i in res: continue
         f = FR[i]; o[5] = True; SLOT[i] = o[6]; res[i] = (o[3], o[4]); kept += 1; u = 0; n = sum(r[1] for r in o[3])
