@@ -5,7 +5,7 @@
  *                                 kind: b the railway's bed, d its bank, g grass, a a paved lane, r a street (height 0 is street level, so a piece of r at 0 takes an island away)
  *                                 lid: more pieces [[x, z] ...] of which you see the inside from the hole though the ground goes on over them (tunnels, the dark under a street's bridge)
  *                                 C: like Q, but with a street's bridge over it: the ground above stays as it is, and only who asks from down there gets this floor (ramps.js draws it)
- *   RP.Cuts.at(x, z, low)         the hole there, or null (low: under a bridge too) · deep(c, x, z, low) how high its floor is there, or null
+ *   RP.Cuts.at(x, z, low)         the hole there, or null (low: how high whoever asks is, true for the lowest there is; without it only the open holes) · deep(c, x, z, low) how high its floor is there, or null
  *
  * A hole is cut out of the tiles' ground, triangle by triangle, and out of their paint; City.floor and the kinds know of it. The river's surface lies under the whole city, higher than these
  * floors: a lid nobody sees keeps it out for whoever looks in, and while you (or a car near you) are down there the game takes the water to be far below (RP.W.water).
@@ -22,18 +22,25 @@
     return c;
   };
   // ------------------------------------------------------------------ the floor
-  function find(c, x, z, low) {
-    if (x < c.b[0] || x > c.b[2] || z < c.b[1] || z > c.b[3]) return null;
-    for (var i = 0, n0 = c.F.length, n1 = low ? n0 + c.U.length : n0; i < n1; i++) { var f = i < n0 ? c.F[i] : c.U[i - n0], a = f[1], b = f[2], d = f[3], n = (b[0] - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (b[1] - a[1]), u = ((x - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (z - a[1])) / n, v = ((b[0] - a[0]) * (z - a[1]) - (x - a[0]) * (b[1] - a[1])) / n; if (u >= -1e-4 && v >= -1e-4 && u + v <= 1.0001) { find.f = f; return a[2] + (b[2] - a[2]) * u + (d[2] - a[2]) * v; } }
+  // (low: how high whoever asks is, or true for the lowest there is; a covered piece counts for him if he is no more than HEAD over it. part: 1 the covered pieces only, 2 the open ones only)
+  var HEAD = 3.3;
+  function find(c, x, z, low, part) {
+    if (x < c.b[0] || x > c.b[2] || z < c.b[1] || z > c.b[3]) return null; var y;
+    if (low != null && low !== false && part !== 2 && (y = among(c.U, x, z, low === true ? -1e9 : low - HEAD)) !== null) return y; return part === 1 ? null : among(c.F, x, z, -1e9);
+  }
+  function among(L, x, z, least) {
+    for (var i = 0; i < L.length; i++) { var f = L[i], a = f[1], b = f[2], d = f[3], n = (b[0] - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (b[1] - a[1]), u = ((x - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (z - a[1])) / n, v = ((b[0] - a[0]) * (z - a[1]) - (x - a[0]) * (b[1] - a[1])) / n; if (u >= -1e-4 && v >= -1e-4 && u + v <= 1.0001) { var y = a[2] + (b[2] - a[2]) * u + (d[2] - a[2]) * v; if (y < least) continue; find.f = f; return y; } }
     return null;
   }
   O.deep = find;
-  O.at = function (x, z, low) { var L = grid.get(key(x, z)), i; if (L) for (i = 0; i < L.length; i++) if (find(L[i], x, z, low) !== null) return L[i]; return null; };
+  // (first what runs under something else, then the open holes: a road can lie over a road that lies under a street)
+  function both(x, z, low, f) { var L = grid.get(key(x, z)), i, y; if (!L) return null; if (low != null && low !== false) for (i = 0; i < L.length; i++) if ((y = find(L[i], x, z, low, 1)) !== null) return f ? L[i] : y; for (i = 0; i < L.length; i++) if ((y = find(L[i], x, z, low, 2)) !== null) return f ? L[i] : y; return null; }
+  O.at = function (x, z, low) { return both(x, z, low, true); };
   var floor0 = C.floor;
-  C.floor = function (x, z) { var L = grid.get(key(x, z)), i, y; if (L) for (i = 0; i < L.length; i++) if ((y = find(L[i], x, z, down)) !== null) return y; return floor0(x, z); };
+  C.floor = function (x, z) { var y = both(x, z, down); return y !== null ? y : floor0(x, z); };
   // two floors one over the other: whoever asks tells the world how high he is, and below the bridges he gets the lower one. Who doesn't say (the camera): as the player
-  var W0 = RP.W, down = false, UNDER = -1.2;
-  function level(k, at) { var f = W0[k]; W0[k] = function () { var was = down, r; down = at(arguments) < UNDER; r = f.apply(this, arguments); down = was; return r; }; }
+  var W0 = RP.W, UP = 1e6, down = UP;
+  function level(k, at) { var f = W0[k]; W0[k] = function () { var was = down, r; down = at(arguments); if (!(down < UP)) down = was; r = f.apply(this, arguments); down = was; return r; }; }
   level('ground', function (a) { return a[2]; }); level('blocked', function (a) { return a[1]; }); level('move', function (a) { return a[0].y; }); level('ray', function (a) { return a[1]; });
 
   // ------------------------------------------------------------------ the hole in the ground
@@ -64,7 +71,7 @@
     // a level piece that lies lower than the sidewalk beside it gets a curb there
     L.forEach(function (c) { c.Q.forEach(function (q) { var P = q.slice(1), n = P.length, i, k; if (q[0] !== 'r' || P.some(function (p) { return p[2] !== 0; })) return;
       for (i = 0; i < n; i++) { var a = P[i], b = P[(i + 1) % n], o = P[(i + 2) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = (b[0] - a[0]) / l, v = (b[1] - a[1]) / l, s = (o[0] - a[0]) * -v + (o[1] - a[1]) * u > 0 ? 1 : -1, nx = -v * s, nz = u * s, m = Math.ceil(l / 0.5);   // (nx, nz: inward)
-        for (k = 0; k < m; k++) { var x = a[0] + u * l * (k + 0.5) / m, z = a[1] + v * l * (k + 0.5) / m, X1 = x - nx * 0.4, Z1 = z - nz * 0.4; if (x < t.x0 || x >= t.x0 + 256 || z < t.z0 || z >= t.z0 + 256 || find(c, X1, Z1) !== null || floor0(X1, Z1) < 0.1) continue;
+        for (k = 0; k < m; k++) { var x = a[0] + u * l * (k + 0.5) / m, z = a[1] + v * l * (k + 0.5) / m, X1 = x - nx * 0.4, Z1 = z - nz * 0.4; if (x < t.x0 || x >= t.x0 + 256 || z < t.z0 || z >= t.z0 + 256 || L.some(function (e) { return find(e, X1, Z1) !== null; }) || floor0(X1, Z1) < 0.1) continue;
           var K = 2 * 256, w0 = (Math.round(nx * 127) & 255), w1 = Math.round(nz * 127) & 255, I = [[k, 0], [k + 1, 0], [k + 1, 1], [k, 1]].map(function (e) { return vert([(a[0] + u * l * e[0] / m - mx) * 64, e[1] * 9.6, (a[1] + v * l * e[0] / m - mz) * 64, K, w0, w1]); }); if (s > 0) N.push(I[0], I[1], I[2], I[0], I[2], I[3]); else N.push(I[1], I[0], I[3], I[1], I[3], I[2]); } } }); });
     var n = base + V.length / 6, buf = new ArrayBuffer(n * 12), all = new Int16Array(buf); all.set(D); all.set(V, D.length); var bb = g.boundingBox.clone(); L.forEach(function (c) { bb.expandByPoint(new T.Vector3(c.b[0] - mx, -9, c.b[1] - mz)); bb.expandByPoint(new T.Vector3(c.b[2] - mx, 0, c.b[3] - mz)); });
     var m = RP.Ground.ground({ v: buf, i: n > 65535 ? new Uint32Array(N) : new Uint16Array(N), n: n }, bb); t.ground.geometry = m.geometry; g.dispose();
@@ -89,7 +96,7 @@
 
   // ------------------------------------------------------------------ the river stays out
   var lid = null, inn = false;
-  function low(p) { return p.y < -0.4 && !!O.at(p.x, p.z, p.y < UNDER); }
+  function low(p) { return p.y < -0.4 && !!O.at(p.x, p.z, p.y); }
   RP.sys.add('cuts', { order: 12.9,
     init: function () {
       C.on('tile', paint);   // (here: after streets.js, which lays the paint anew)
@@ -97,10 +104,10 @@
       O.list.forEach(function (c) { c.F.forEach(function (f) { tri(f[1], f[2], f[3]); }); c.U.forEach(function (f) { tri(f[1], f[2], f[3]); }); (c.lid || []).forEach(function (p) { for (var i = 2; i < p.length; i++) tri(p[0], p[i - 1], p[i]); }); });
       var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setIndex(X); lid = new T.Mesh(g, new T.MeshBasicMaterial({ colorWrite: false })); lid.name = 'cut lid'; lid.renderOrder = 1.5; lid.matrixAutoUpdate = false; RP.R.scene.add(lid);
     },
-    clear: function () { down = false; if (inn) { inn = false; RP.W.water = C.SEA; } },
+    clear: function () { down = UP; if (inn) { inn = false; RP.W.water = C.SEA; } },
     // (a car that is down there while you aren't doesn't drown either; you may be swimming only much further away)
-    step: function () { var p = RP.G.player; down = !!(p && p.pos && p.pos.y < UNDER && O.at(p.pos.x, p.pos.z, true)); var on = false, i, V = RP.Vehicles && RP.Vehicles.list || []; if (p && p.pos) { on = low(p.pos); if (!on) for (i = 0; i < V.length && !on; i++) on = Math.abs(V[i].pos.x - p.pos.x) < 200 && Math.abs(V[i].pos.z - p.pos.z) < 200 && low(V[i].pos); } if (on === inn) return; inn = on; RP.W.water = on ? -1e9 : C.SEA; },
-    frame: function () { var p = RP.R.camera.position; if (lid) lid.visible = O.list.some(function (c) { return Math.abs(p.x - c.x) < 900 && Math.abs(p.z - c.z) < 900; }); if (RP.Sea && RP.Sea.mesh) { var c = p.y < 0.6 && O.at(p.x, p.z, p.y < UNDER), under = !!c && find(c, p.x, p.z, p.y < UNDER) < -0.3;   // (from under the lid the river would show)
+    step: function () { var p = RP.G.player; down = p && p.pos && p.pos.y < -0.4 ? p.pos.y : UP; var on = false, i, V = RP.Vehicles && RP.Vehicles.list || []; if (p && p.pos) { on = low(p.pos); if (!on) for (i = 0; i < V.length && !on; i++) on = Math.abs(V[i].pos.x - p.pos.x) < 200 && Math.abs(V[i].pos.z - p.pos.z) < 200 && low(V[i].pos); } if (on === inn) return; inn = on; RP.W.water = on ? -1e9 : C.SEA; },
+    frame: function () { var p = RP.R.camera.position; if (lid) lid.visible = O.list.some(function (c) { return Math.abs(p.x - c.x) < 900 && Math.abs(p.z - c.z) < 900; }); if (RP.Sea && RP.Sea.mesh) { var c = p.y < 0.6 && O.at(p.x, p.z, p.y), under = !!c && find(c, p.x, p.z, p.y) < -0.3;   // (from under the lid the river would show)
       if (under !== O.under) { O.under = under; RP.Sea.mesh.visible = !under; } } }
   });
 })();

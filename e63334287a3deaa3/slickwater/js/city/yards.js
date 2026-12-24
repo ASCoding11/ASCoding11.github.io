@@ -301,6 +301,8 @@
   };
   // (ground that is a park's, or that somebody asked to be kept clear: no fence of ours there)
   function spoken(x, z) { var P = RP.Parks; return !!(P && P.at && P.at(x, z)) || !!(P && P.claims && P.claims.some(function (f) { return f(x, z, 0.5); })) || KEEP.some(function (v, i) { return !(i & 1) && Math.abs(v - x) < 3 && Math.abs(KEEP[i + 1] - z) < 3; }); }
+  // (a lot that reaches over a ramp to a tunnel, js/city/ramps.js: no yard on it)
+  function gone(f) { var K = RP.Cuts, n = Math.ceil(f.w / 3), m = Math.ceil(f.d / 3), i, j, c; if (!K) return false; for (i = 0; i <= n; i++) for (j = 0; j <= m; j++) { var u = (i / n - 0.5) * f.w, v = (j / m - 0.5) * f.d; if ((c = K.at(f.wx(u, v), f.wz(u, v))) && c.R) return true; } return false; }
   // where a paved yard meets a sidewalk: the chain link on its posts, with a way in
   function school(t, p) {
     var f = new Plan(t, [10, t.x0 + 128, t.z0 + 128, 0, 1, 1, 0]), i, j, gap = 0; f.yaw = 0; f.c = 1; f.s = 0; f.kind = 'schoolfence'; if (p[0] !== 7) return null;
@@ -438,6 +440,7 @@
     (ASPH[t.k] || []).forEach(function (p) { if (p.length > 8) { var q = school(t, p); if (q) o.plans.push(q); } });
     for (i = 0; i < A.length; i += 7) {
       f = new Plan(t, [A[i], t.x0 + A[i + 1] / 4, t.z0 + A[i + 2] / 4, A[i + 3] / 500, A[i + 4] / 4, A[i + 5] / 4, A[i + 6]]); f.green = GREEN[t.k] ? GREEN[t.k][i / 7] : -1; f.full = FULL[t.k] && FULL[t.k][i / 7]; var over = BUILT[t.k] && BUILT[t.k][i / 7]; if (over === 1) continue; if (over) f.O = over.slice();   // (a house of Landmarks' stands on it)
+      if (gone(f)) continue;
       var RC = near(t, f.x, f.z, Math.hypot(f.w, f.d) / 2), cov = 0; if (RC.length) for (j = 0; j < 100; j++) { var gx = f.wx(((j % 10) / 9 - 0.5) * f.w, ((j / 10 | 0) / 9 - 0.5) * f.d), gz = f.wz(((j % 10) / 9 - 0.5) * f.w, ((j / 10 | 0) / 9 - 0.5) * f.d); if (RC.some(function (c) { return on(c, gx, gz, 0); })) cov++; } if (!dug(f) && spoken(f.x, f.z, Math.min(f.w, f.d) / 2, null, f.cls === 3 && (f.area > 250 || f.F !== 1)) || RP.Play && RP.Play.on(f.x, f.z, f.c, f.s, f.w, f.d)) continue; k = dug(f) ? 'site' : use(f); if (cov > (k === 'playground' ? 30 : 8) || cov && k === 'court10') { f.real = RC; k = f.cls === 10 || /playground|field|diamond|dogrun/.test(k || '') ? 'court10' : k && 'court'; } else if (cov) f.real = RC; if (!k) continue; for (j = 0; j < WALLED.length; j += 4) if (Math.abs(WALLED[j] - f.x) < WALLED[j + 2] && Math.abs(WALLED[j + 1] - f.z) < WALLED[j + 3]) break; if (j < WALLED.length) continue;
       // a place a mission needs is in it, or at its edge: nothing that shuts it off
       for (j = 0; j < KEEP.length; j += 2) { var kx = KEEP[j] - f.x, kz = KEEP[j + 1] - f.z; if (Math.abs(kx * f.c - kz * f.s) < f.w / 2 + 3 && Math.abs(kx * f.s + kz * f.c) < f.d / 2 + 3) { f.kept = true; if (/site|vacant|boarded|works|garden|estate|backyards|front/.test(k)) k = 'court'; break; } } f.kind = k;
