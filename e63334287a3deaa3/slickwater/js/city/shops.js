@@ -409,7 +409,12 @@
     [772, 6104.6, 771.2, 6128.9, 5, 0, 0.804, 0.4, 5.1, 0.04, 0, [2], 'cafe deli', -5.6],
     [771.2, 6128.9, 770.4, 6164.4, 8, 0, 0.804, 0.4, 4.5, 0.04, 0, [3, 4], 'deli cafe clothes phone', -5.0],
     [770.4, 6164.4, 769.2, 6180.7, 4, 0, 0.804, 0.4, 4.5, 0.04, 0, [1, 2], 'bakery pizza', -5.0],
-    [554.9, 6009.6, 563.5, 6048.2, 9, 0, 0.804, 0.35, 3.97, 0.04, 0, [4], 'bar cleaner pets diner gallery', -4.4]
+    [554.9, 6009.6, 563.5, 6048.2, 9, 0, 0.804, 0.35, 3.97, 0.04, 0, [4], 'bar cleaner pets diner gallery', -4.4],
+    // Broadway at Bond Street and at East 4th (villagesbway.js: 670, a clothing store since 1874, and 700): one shop to a side, not one to a bay
+    [949.9, 3342.7, 948, 3369.2, 7, 0.3, 0.71, 0.35, 4.3, 0.05, 0, [], 'clothes', 5.4], [948, 3369.2, 988, 3372, 10, 0.3, 0.71, 0.35, 4.3, 0.05, 0, [], 'clothes bar cafe', 5.4],
+    // 750 Broadway at Astor Place (villagesbway.js), two sides and a bend
+    [974.7, 2956.9, 974.1, 2980, 5, 0.3, 0.81, 0.3, 4.6, 0.05, 0, [], 'clothes cafe', 5.5], [976.9, 2982.2, 992, 2979.6, 3, 0.3, 0.81, 0.3, 4.6, 0.05, 0, [], 'cafe', 5.5], [992, 2979.6, 1005.7, 2974.7, 3, 0.3, 0.81, 0.3, 4.6, 0.05, 0, [], 'bank', 5.5],
+    [960.4, 3188.8, 958.9, 3210.6, 4, 0.3, 0.66, 0.3, 4.4, 0.05, 0, [], 'clothes', 5.6], [958.9, 3210.6, 1000.6, 3213.3, 8, 0.3, 0.66, 0.3, 4.4, 0.05, 0, [], 'clothes cafe bar', 5.6]
   ];
   // The corners of the Ladies' Mile and Park Avenue South (chelsea-fifth.js, chelsea-gramercy.js): what is sold behind each name over the glass, bay after bay from the left;
   // the lines for them are worked out from the building's own list of fronts and tiers (V.tierFloors). A name of several bays, or none: the shop before goes on
@@ -446,7 +451,10 @@
   }
   // Shop fronts that a hand-made house draws itself, with a name of its own on the board (V.shop in villagehouse.js, the raised shops of villagesmarks.js): the room behind the
   // glass and what lies in the window come from here, by what the name says is sold. k: its frame, P: the panes [[left, right, a door]…], y0 and y1: foot and top of the glass
-  var SAYS = [[/TATTOO|PIERC/, 'tattoo'], [/BARBER/, 'barber'], [/LAUNDR/, 'laundry'], [/LAMP|LIGHT|CHANDEL|BULB|CRYSTAL/, 'lighting'], [/SUPPLY|SINKS|STEEL|POTS|OVENS|SLICERS|COOLER|CHINA|KNIVES|STOOLS|PIZZA PAN|HARDWARE|PAPER/, 'supply'], [/BOOK|POETS|COMIC|CHESS|GAMES/, 'books'],
+  var SAYS = [[/FLORIST|PLANT|FERN GULLY|POTTED|TULIP|PETAL|DAISY|ROSES|THORN$/, 'florist'], [/OPTICS|COLORED GLASSES/, 'optician'], [/PILLOW|MATTRESS|BEDDING|RUG OF|ANGLES/, 'furniture'], [/SOUVENIR/, 'souvenir'], [/WIG WAM/, 'hair'], [/PHONE HOME/, 'phone'], [/KEYS (CUT|TO)/, 'hardware'], [/LUGGAGE|UMBRELLA/, 'leather'],
+    [/SOCK|DRESS REH/, 'clothes'], [/BANK OF|ACTUARY/, 'bank'], [/JACK & BOX|YO-YO|WIND-UP|TIN SOLDIER|BUTTON EYES|MARBLES/, 'toys'], [/GELATO/, 'sweets'], [/ DELI$/, 'deli'], [/FINE PRINT|CAPITAL LETTERS/, 'books'], [/THREAD COUNT/, 'fabric'], [/KETTLE|SAUCER|TABLEWARE|GLUE STICK|COPIES/, 'supply'], [/^NAILS$/, 'nails'],
+    [/FIFTH WHEEL/, 'sports'], [/PARK & BARK/, 'pets'], [/HALF PRICE|FLEA CIRCUS/, 'vintage'], [/SHARD OF|WAX & WICK/, 'antiques'], [/LAST STRAW|TRACK NINETEEN/, 'bar'], [/BY THE POUND|HELPING/, 'diner'],
+    [/TATTOO|PIERC/, 'tattoo'], [/BARBER/, 'barber'], [/LAUNDR/, 'laundry'], [/LAMP|LIGHT|CHANDEL|BULB|CRYSTAL/, 'lighting'], [/SUPPLY|SINKS|STEEL|POTS|OVENS|SLICERS|COOLER|CHINA|KNIVES|STOOLS|PIZZA PAN|HARDWARE|PAPER/, 'supply'], [/BOOK|POETS|COMIC|CHESS|GAMES/, 'books'],
     [/RECORD|GUITAR|TAPES|MUSIC$/, 'music'], [/TAROT|PALMS|CURIO|CANDLE|FRAMES/, 'antiques'], [/HAT|VINTAGE|SHADES/, 'vintage'], [/LEATHER|STUDS|BOOTS/, 'leather'], [/SHOE/, 'shoes'], [/TAILOR|SUITS|ROBES|SHIRT|LINEN|TOWEL/, 'clothes'], [/FABRIC/, 'fabric'], [/JEWEL/, 'jewelry'], [/FLOWER/, 'florist'], [/YOGA/, 'gym'],
     [/PIZZA|SLICE/, 'pizza'], [/WINE & SPIRITS|SPIRITS|LIQUOR/, 'liquor'], [/BAGEL|BREAD|PASTIC|CUPCAKE|BIALY|OVEN|CAKES/, 'bakery'], [/CANDY|SWEETS|EGG CREAM|BUBBLE|ICE/, 'sweets'], [/CHEESE|PICKLES|SMOKED|HERRING|KNISH/, 'gourmet'], [/FALAFEL|FRIES|HOT DOG/, 'fast'], [/CAFE|CAFF|COFFEE|ESPRESSO|TEA/, 'cafe'], [/DINER|24 HOURS/, 'diner'],
     [/RAMEN|SOBA|SUSHI|YAKITORI/, 'sushi'], [/NOODLE|DUMPLING/, 'chinese'], [/\bBAR\b|TAP|JAZZ|BLUES|KARAOKE|MIKE|HORN|DARTS|POOL|CELLAR|BEER|TAVERN|HALL/, 'bar']], behind = {};

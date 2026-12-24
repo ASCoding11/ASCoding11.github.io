@@ -20,7 +20,14 @@
   function shops(k, a, b, N, y, post, sign) {
     var l = V.front(k, a, b), n = N.length, w = l / n, i; for (i = 0; i <= n; i++) V.slab(k, Math.max(0, i * w - 0.35), Math.min(l, i * w + 0.35), 0, y, 0.22, post); V.slab(k, 0, l, 0, 0.45, 0.14, post);
     N.forEach(function (s, j) { var m = (j + 0.5) * w; if (s === '*') { V.slab(k, m - w * 0.36, m + w * 0.36, y - 1.5, y - 1.2, 2.4, 'vBlack', { under: true }); k.quad([m - 1.7, 0.1, 0.1], [m + 1.7, 0.1, 0.1], [m + 1.7, y - 1.6, 0.1], [m - 1.7, y - 1.6, 0.1], 'vDoor'); [-0.85, 0, 0.85].forEach(function (d) { V.slab(k, m + d - 0.04, m + d + 0.04, 0.1, y - 1.6, 0.16, 'vGold'); }); return; }
-      V.slab(k, m - w / 2 + 0.45, m + w / 2 - 0.45, y - 1.25, y - 0.35, 0.18, sign || 'vBlack'); if (s) V.text(k, s, m, y - 1.02, Math.min(0.46, (w - 1.6) / V.width(s, 1)), 0.2, 'vCream'); }); k.at();
+      V.slab(k, m - w / 2 + 0.45, m + w / 2 - 0.45, y - 1.25, y - 0.35, 0.18, sign || 'vBlack'); if (s) V.text(k, s, m, y - 1.02, Math.min(0.46, (w - 1.6) / V.width(s, 1)), 0.2, 'vCream'); });
+    // behind the glass: the room and the goods of the shop whose name is over it (shops.js). A bay without a name belongs to the one before it (at the beginning: to the next); a bay is cut into panes about 2 m wide, a door in the middle
+    if (RP.Shops && RP.Shops.behind) for (i = 0; i < n; i = e) {
+      var e = i + 1, P = [], nm, q, c, h = y - 1.28, b, j; if (N[i] === '*') continue; nm = N[i]; while (e < n && N[e] !== '*' && (!N[e] || !nm)) { nm = nm || N[e]; e++; } if (!nm) continue;
+      c = Math.max(1, Math.round((w - 0.8) / 2)); q = (w - 0.8) / c; b = Math.floor((e - i) * c / 2); for (j = 0; j < (e - i) * c; j++) { var x = (i + Math.floor(j / c)) * w + 0.4 + (j % c) * q; P.push([x + 0.03, x + q - 0.03, j === b]); if (j % c) V.slab(k, x - 0.04, x + 0.04, 0.45, h, 0.1, post); if (j === b) V.slab(k, x, x + q, 2.35, 2.45, 0.1, post), V.slab(k, x + q - 0.3, x + q - 0.24, 0.9, 1.6, 0.14, 'vGold'); }
+      RP.Shops.behind(k, P, 0.45, h, nm);
+    }
+    k.at();
   }
   V.bigStack = stack; V.bigShops = shops;   // (chelsea-sky.js)
   // ------------------------------------------------------------------ the toy makers' second house on Madison Square (1915), Broadway from 24th to 25th: sixteen pale floors under a green copper cornice, and since 2015 a stepped pale crown of flats
