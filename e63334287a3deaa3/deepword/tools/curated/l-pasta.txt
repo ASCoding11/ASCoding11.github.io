@@ -720,6 +720,51 @@ Tagghiarini
 Cavateddi
 Fusiddi
 
+# third pass: more real shapes and regional names
+Lumache rigate
+Tagliatelle nere|squid ink tagliatelle
+Tordelli
+Chicche
+Manfricoli
+Mostaccioli rigati
+Ziti spezzati|broken ziti
+Tubetti rigati
+Fenescecchie
+Mischiglio
+Fusilli lunghi bucati
+Trenette avvantaggiate
+Spaghetti grossi
+Capelvenere
+Ricciutelle
+Semini
+Diavoletti
+Blecs
+Mlinci
+Krpice
+Zlikrofi
+Struklji|štruklji
+Bombardoni
+Cannarozzi
+Tria
+Cavatellucci
+Pizzicarieddi
+Pennette rigate
+Sen chan
+Yee mee|e fu noodles|yi mian
+Longevity noodles
+Dragon beard noodles
+Shanghai noodles
+Cumian
+Ise udon
+Mizusawa udon
+Himokawa udon
+Chow mein noodles
+Mee tai mak
+Wheat noodles
+Alkaline noodles
+Kasnudeln
+Egg barley
+fregola|fregula
 [drop]
 # Dishes, brands, labels and whole categories that came in with the data, not shapes.
 egg pasta

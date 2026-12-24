@@ -1311,6 +1311,68 @@ GameKing 3|Timetop GameKing 3
 Game Axe Color
 Giga Pets|Tiger Giga Pets
 VideoBrain Family Computer|VideoBrain|Video Brain
+PS5 Digital Edition|PlayStation 5 Digital Edition
+PSP-E1000|PSP E1000|PSP Street
+PS Vita 2000|PlayStation Vita 2000|PS Vita Slim
+PS Vita 1000|PlayStation Vita 1000
+Sony Bravia KDL-22PX300|KDL-22PX300
+Xbox 360 Arcade
+Xbox 360 Core
+Xbox 360 Pro
+Sega Genesis 2|Genesis Model 2
+Mega Drive 2|Sega Mega Drive 2
+Sega CD Model 2|Sega CD 2
+Mega-CD 2|Mega CD 2
+Sega Genesis Mini 2|Genesis Mini 2
+Sega SF-7000|SF-7000
+Wondermega M2
+Aiwa Mega-CD CSD-G1|CSD-G1
+Pioneer LaserActive CLD-A100|CLD-A100
+Atari 1040STE|Atari 1040 STE
+Atari 520STFM|Atari 520 STFM
+Atari 520STE
+Atari Falcon030|Falcon030|Atari Falcon 030
+Atari VCS 800
+Atari 800XE
+Atari Flashback 8 Gold
+Atari Flashback 9 Gold
+Super CD-ROM2|Super CD ROM2
+Arcade CD-ROM2|Arcade CD ROM2
+GPD Win Mini 2024
+OneXPlayer 2 Pro
+Retroid Pocket 4
+AYN Odin 2 Max|Odin 2 Max
+Anbernic RG35XX 2024|RG35XX 2024
+Anbernic RG35XX Pro|RG35XX Pro
+Anbernic RG476H|RG476H
+Miyoo Mini V4
+Powkiddy RGB10X|RGB10X
+Powkiddy RGB20SX|RGB20SX
+Powkiddy X28|X28
+Powkiddy RGB10 Max 2|RGB10 Max 2
+Powkiddy X39 Pro|X39 Pro
+Powkiddy A12
+Powkiddy A13
+R36H
+AOKZOE A1X
+Amiga 2500|Commodore Amiga 2500
+Spectrum +2A|ZX Spectrum +2A
+THEC64 Maxi|C64 Maxi
+Micro Genius IQ-701|IQ-701
+Micro Genius IQ-2000|IQ-2000
+GP2X F-100|GP2X F100
+GP2X F-200|GP2X F200
+Dingoo A320|Dingoo A-320
+Dingoo A380
+Nintendo 3DS LL|3DS LL
+New Nintendo 3DS LL|New 3DS LL
+Nintendo 2DS LL|2DS LL
+NES-101|NES 101|NES top loader
+SNES-101|SNES 101|SNES Jr
+AV Famicom HVC-101|HVC-101|AV Famicom
+Game Boy Advance SP AGS-101|AGS-101
+Wii Family Edition RVL-101|RVL-101
+
 
 [drop]
 # Page titles that are a kind of machine or a whole family, not a machine.

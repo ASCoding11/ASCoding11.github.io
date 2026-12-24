@@ -43,3 +43,222 @@ walnut oil
 suet
 mustard oil
 flaxseed oil
+
+[add]
+Kerrygold
+President butter
+Plugra
+Challenge butter
+Tillamook butter
+Kirkland butter
+Lurpak
+Echire butter
+Bordier butter
+Amul butter
+California olive ranch
+Colavita
+Filippo berio
+Carapelli
+Kirkland olive oil
+Graza
+Lucini
+Monini
+Cobram estate
+Vegetable shortening|shortening
+Spry
+Trex
+Flora
+Benecol
+Promise margarine
+Imperial margarine
+Fleischmanns margarine
+Olivio
+Brummel and brown
+Miyokos butter
+Flora plant butter
+Utterly butterly
+Vitalite
+Blue band
+Rama margarine
+High oleic sunflower oil
+High oleic canola oil
+Refined coconut oil
+Virgin coconut oil
+Fractionated coconut oil
+Cold pressed oil
+Expeller pressed canola oil
+Roasted peanut oil
+Virgin olive oil
+Pure olive oil
+Extra light olive oil
+Spanish olive oil
+Italian olive oil
+Tuscan olive oil
+Koroneiki olive oil
+Picual olive oil
+Hojiblanca olive oil
+Lebanese olive oil
+Tunisian olive oil
+Moroccan olive oil
+California olive oil
+Olio nuovo
+Unfiltered olive oil
+Flavored olive oil
+Blood orange olive oil
+Rosemary olive oil
+Chili olive oil
+Garlic olive oil
+Black truffle oil
+White truffle oil
+Porcini oil
+Lobster oil
+Shrimp oil
+Chicken oil
+Leaf lard
+Caul fat
+Bone marrow
+Beef dripping|dripping
+Pan drippings
+Lamb fat
+Mutton tallow|mutton fat
+Sheep tail fat
+Bear fat
+Seal oil
+Horse fat
+Bison tallow
+Wagyu fat
+Manteca
+Salo
+Lardo
+Chorizo oil
+Desi ghee
+Cow ghee
+Buffalo ghee
+Vanaspati
+Dalda
+Samneh|samna
+Mango butter
+Kokum butter
+Illipe butter
+Sal butter
+Palm shortening
+Palm olein
+Palm stearin
+Butter flavored shortening
+Baking spray
+Cooking spray
+Olive oil spray
+Coconut oil spray
+Avocado oil spray
+Canola oil spray
+Frylight
+Deep fryer oil|frying oil
+Blended oil
+Cashew oil
+Brazil nut oil
+Pine nut oil
+Black seed oil|nigella oil
+Chia seed oil
+Oat oil
+Tigernut oil
+Baobab oil
+Moringa oil
+Rayu|la yu
+Lao gan ma
+Mala oil
+Hong you|red oil
+Confit oil
+Duck confit fat
+European butter
+French butter
+Danish butter
+Normandy butter
+Amish butter
+Goat butter
+Sheep butter
+Buffalo butter
+Raw butter
+Grass fed butter
+Sweet cream butter
+Light butter
+Stick butter
+Compound butter
+Herb butter
+Truffle butter
+Cinnamon butter
+Smoked butter
+Sea salt butter
+Plant butter
+Vegetable suet
+Atora
+Oleo|oleomargarine
+Louana
+Planters peanut oil
+Spectrum oil
+Chosen foods avocado oil
+Primal kitchen avocado oil
+Nutiva coconut oil
+Carrington farms coconut oil
+Kadoya sesame oil
+Dhara oil
+Fortune oil
+Saffola
+Sundrop oil
+Amul ghee
+Patanjali ghee
+Fourth and heart ghee
+Fatworks lard
+Goya olive oil
+La tourangelle
+Cottonseed shortening
+Hydrogenated oil
+Partially hydrogenated oil
+Interesterified fat
+Vegetable ghee
+Tub margarine
+Spreadable margarine
+Butter blend
+Olive oil spread
+Becel olive
+Flora light
+Clover butter
+Anchor spreadable
+Bertolli spread
+Country crock plant butter
+Land o lakes light
+Lurpak spreadable
+Pork lard
+Bacon fat
+Chicken schmaltz
+Duck dripping
+Goose dripping
+Turkey fat
+Turkey drippings
+Rendered beef fat
+Rendered chicken fat
+Brisket fat
+Pork belly fat
+Anchovy oil
+Furikake butter
+Kimchi butter
+Gochujang butter
+Beurre noisette
+Smoked olive oil
+Lemon infused oil
+Orange infused oil
+Chive oil
+Cilantro oil
+Mint oil
+Parsley oil
+Dill oil
+Tarragon oil
+Thyme oil
+Sage butter
+Rosemary butter
+Parmesan butter
+Blue cheese butter
+Tomato butter
+Sriracha butter
+Cajun butter
+Old bay butter
+Lime butter

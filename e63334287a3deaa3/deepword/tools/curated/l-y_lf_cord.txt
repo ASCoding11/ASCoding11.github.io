@@ -52,3 +52,640 @@ Power strip
 Electric blanket
 Umbilical cord
 Sewing machine
+
+[add]
+Electric guitar
+Acoustic guitar|guitar strings
+Bass guitar
+Mandolin
+Sitar
+Lute
+Zither
+Dulcimer
+Hammered dulcimer
+Autoharp
+Harpsichord
+Clavichord
+Bouzouki
+Balalaika
+Erhu
+Koto
+Shamisen
+Viola
+Double bass
+Pedal steel guitar
+Lap steel guitar
+Electric violin
+Synthesizer
+Drum machine
+Keytar
+Electric drum kit|electronic drums
+Snare drum
+Theremin
+Mixing board|mixing desk
+DJ controller
+Turntable
+Audio interface
+Studio monitors
+PA system
+Megaphone
+Wired earbuds|earbuds
+Earphones
+Gaming headset
+Hearing loop
+Pager
+Fax machine
+Answering machine
+Telegraph
+Typewriter|electric typewriter
+Desktop computer
+Laptop
+Tablet
+Smartphone
+Smartwatch charger
+Fitness tracker charger
+E-reader
+Router cable
+Network switch
+Server rack
+Mainframe
+Raspberry Pi
+Arduino
+Breadboard
+Circuit board
+USB cable
+USB hub
+USB drive
+External hard drive
+Flash drive
+Lightning cable
+USB-C cable
+Micro USB cable
+VGA cable
+DVI cable
+DisplayPort cable
+Coaxial cable
+Fiber optic cable
+Phone cord
+Power cord
+Power cable
+Speaker wire
+Patch cable
+Guitar cable
+XLR cable
+MIDI cable
+RCA cable
+Jumper wire
+Surge protector
+Uninterruptible power supply|UPS
+Power bank
+Laptop charger
+Wireless charger
+Charging dock
+Charging station
+EV charger|electric vehicle charger
+Electric bike|e-bike
+Golf cart
+Forklift
+Electric train
+Model train
+Slot car
+Toy train
+Remote control car charger
+Drone charger
+Kite
+Kite string
+Yo-yo string
+Spinning top
+Marionette
+Pull-string doll
+Talking doll
+Chatter telephone
+Pull-along toy
+Tin can telephone
+Etch A Sketch
+Bead maze
+Wind chime
+Mobile
+Dreamcatcher
+Bow and arrow
+Crossbow
+Slingshot
+Fishing rod
+Fishing line
+Fishing net
+Fishing reel
+Trot line
+Crab trap
+Lobster trap
+Snare
+Leash
+Dog leash
+Retractable leash
+Lead rope
+Horse halter
+Reins
+Bridle
+Lasso
+Lariat
+Hammock
+Swing
+Tire swing
+Rope swing
+Rope ladder
+Rope bridge
+Cargo net
+Climbing rope
+Climbing harness
+Belay device
+Rappelling rope
+Abseiling
+Bungee cord
+Bungee jumping
+Ski tow|rope tow
+T-bar lift
+Chairlift
+Funicular
+Aerial tramway
+Cable railway
+Cable-stayed bridge
+Golden Gate Bridge
+Brooklyn Bridge
+Clothesline
+Washing line
+Laundry line
+Flagpole
+Window blind cord|blind cord
+Venetian blinds
+Roman shade
+Curtain cord
+Curtain wire
+Ceiling fan pull chain
+Pull-chain light
+Light switch
+Dimmer switch
+Electrical outlet|power outlet
+Plug
+Wall plug
+Junction box
+Breaker box|circuit breaker
+Electrical panel
+Light fixture
+Pendant light
+Track lighting
+String lights
+Rope lights
+LED strip
+Neon sign
+Lighted sign
+Scoreboard
+Jumbotron
+Traffic signal
+Railroad crossing signal
+Electric fence
+Barbed wire fence
+Chain-link fence
+Razor wire
+Wire fence
+Chicken wire
+Wire mesh
+Wire basket
+Wire rack
+Wire shelf
+Wire whisk
+Egg slicer
+Cheese slicer
+Cheese wire
+Clay cutter
+Wire cutter
+Pipe cleaner
+Twist tie
+Bread tie
+Paper clip
+Spiral notebook
+Spiral-bound book
+Hooded sweatshirt
+Jacket hood
+Parka
+Windbreaker
+Raincoat
+Board shorts
+Swim trunks
+Pajama pants
+Joggers
+Track pants
+Gym bag
+Drawstring bag
+Sackpack
+Laundry bag
+Duffel bag
+Trash bag|drawstring trash bag
+Tea bag
+Shoelace|shoelaces
+Sneakers
+Corset
+Ballet slippers
+Pointe shoes
+Sun hat chin strap|sun hat
+Badge holder
+ID badge
+Whistle on a lanyard|whistle
+Eyeglass chain|glasses strap
+Rosary
+Friendship bracelet
+Wire jewelry
+Earring hooks
+Tassel
+Graduation cap
+Party hat
+Piñata
+Balloon
+Helium balloon
+Hot air balloon
+Weather balloon
+Parasail
+Paraglider
+Hang glider
+Sailboat
+Rigging
+Anchor line
+Harpoon
+Tow rope
+Tow truck
+Winch
+Pulley
+Block and tackle
+Hoist
+Tower crane
+Elevator cable
+Escalator
+Dumbwaiter
+Garage door opener
+Garage door
+Doorbell camera
+Video doorbell
+Gate opener
+Automatic door
+Smart TV
+Smart display
+Smart plug
+Smart light
+Echo Dot
+Google Home
+Apple TV
+Roku
+Chromecast
+Fire TV Stick
+Cable modem
+DSL modem
+Set-top box
+DVR
+TiVo
+Blu-ray player
+Laserdisc player
+Cassette player
+Tape recorder
+Reel-to-reel
+8-track player
+CD player
+Radio scanner
+CB radio
+Ham radio
+Walkie-talkie charger
+Two-way radio
+Shortwave radio
+Transistor radio
+Car stereo
+Car battery
+Spark plug
+Alternator
+Starter motor
+Dashcam
+Car GPS
+Backup camera
+Block heater
+Trickle charger
+Jump starter
+Electric car charger
+Trailer hitch wiring|trailer lights
+RV hookup
+Generator
+Portable generator
+Solar panel
+Wind turbine
+Transformer
+Utility pole
+Overhead power line
+Telephone wire
+Telegraph line
+Cable TV
+Trolleybus
+Streetcar|tram
+Electric locomotive
+Subway third rail
+Bumper cars
+Pinball machine
+Claw machine
+Photo booth
+Kiosk
+Self-checkout
+Card reader
+Barcode scanner
+Receipt printer
+Label maker
+Laminator
+Paper cutter
+Electric stapler
+Electric pencil sharpener
+Pencil sharpener
+Overhead fan
+Desk fan
+Box fan
+Pedestal fan
+Window fan
+Exhaust fan
+Bathroom fan
+Hand dryer
+Electric hand dryer
+Towel dryer
+Clothes dryer|dryer
+Tumble dryer
+Washer
+Washer dryer
+Steam iron
+Clothes steamer
+Sewing machine pedal
+Serger
+Embroidery machine
+Knitting machine
+Spinning wheel
+Electric spinning wheel
+Hot knife
+Wood burner|pyrography pen
+Glue gun
+Heat gun
+Rotary tool|Dremel
+Jigsaw
+Table saw
+Miter saw
+Band saw
+Scroll saw
+Chainsaw
+Electric chainsaw
+Angle grinder
+Bench grinder
+Planer
+Jointer
+Drill press
+Lathe
+Belt sander
+Orbital sander
+Nail gun
+Staple gun
+Impact driver
+Hammer drill
+Jackhammer
+Concrete mixer
+Tile saw
+Wet saw
+Paint sprayer
+Wallpaper steamer
+String trimmer
+Edger
+Lawn edger
+Tiller
+Snow blower
+Electric snow shovel
+Pool cleaner
+Pool vacuum
+Robot vacuum
+Robot lawn mower
+Stick vacuum
+Upright vacuum
+Canister vacuum
+Handheld vacuum
+Dustbuster
+Wet-dry vacuum
+Steam cleaner
+Window vacuum
+Floor buffer
+Electric broom
+Electric pressure cooker
+Instant Pot
+Crock-Pot
+Stand mixer
+Hand mixer
+KitchenAid mixer
+Bullet blender|NutriBullet
+Vitamix
+Electric grill
+George Foreman grill
+Sandwich maker
+Quesadilla maker
+Crepe maker
+Pancake maker
+Electric wok
+Electric frying pan
+Chocolate fountain
+Hot pot
+Electric hot pot
+Bun warmer
+Food warmer
+Warming tray
+Chafing dish
+Bottle sterilizer
+Baby food maker
+Formula maker
+Electric pump
+Kettle
+Electric samovar
+Tea maker
+Keurig
+Nespresso machine
+Drip coffee maker
+Cold brew maker
+Water cooler
+Water filter pitcher
+Refrigerator ice maker
+Wine fridge|wine cooler
+Beverage cooler
+Chest freezer
+Freezer
+Deep freezer
+Kegerator
+Soda fountain
+Slushie machine
+Frozen yogurt machine
+Soft serve machine
+Hot dog roller
+Nacho cheese dispenser
+Popcorn popper
+Electric meat grinder|meat grinder
+Electric slicer|meat slicer
+Bread slicer
+Electric pasta maker
+Tortilla maker
+Roti maker
+Electric griddle
+Hair crimper
+Hot brush
+Blow dryer brush
+Flat iron
+Curling wand
+Beard trimmer
+Nose hair trimmer
+Epilator
+Electric shaver
+Facial steamer
+Makeup mirror with lights|lighted mirror
+Nail dryer
+UV lamp
+Foot spa
+Massage gun charger
+Massager
+Heated seat
+Heated mattress pad
+Electric heating pad
+Heated vest
+Heated gloves
+Electric foot warmer
+Oil heater
+Baseboard heater
+Fireplace insert
+Wood stove fan
+Swamp cooler
+Evaporative cooler
+Mini split
+Central air
+Ductless AC
+Portable AC|portable air conditioner
+Air cooler
+Fan heater
+Infrared heater
+Patio heater
+Electric grill smoker|electric smoker
+Pellet grill
+Rotisserie
+Spit roaster
+Electric fire pit
+Sauna heater
+Steam shower
+Hot tub heater
+Pool heater
+Aquarium pump
+Air pump
+Fish tank light
+Terrarium heat lamp|heat lamp
+Reptile heat mat
+Incubator
+Egg incubator
+Brooder lamp
+Electric dog fence
+Pet water fountain
+Automatic pet feeder
+Electric blanket for pets|heated pet bed
+Dog clippers
+Grooming dryer
+Nebulizer
+Oxygen concentrator
+Defibrillator
+Blood pressure monitor
+Heart monitor
+Ultrasound machine
+MRI machine
+CT scanner
+Dialysis machine
+Ventilator
+IV pump
+Feeding pump
+Electric toothbrush base
+Water flosser
+TENS machine
+Hearing aid charger
+Cochlear implant
+Electric bed
+Lift chair
+Stairlift
+Mobility scooter
+Power wheelchair
+Puppet strings
+String puppet
+Jumping jack toy
+Kendama
+Diabolo
+Cat toy wand|cat teaser
+Tug toy
+Rope toy
+Remote control car
+Corded drill
+Corded vacuum
+Corded mouse
+Corded keyboard
+Corded headset
+Light-up sign
+Lightsaber toy
+Toy piano
+Karaoke microphone
+Lavalier microphone|lav mic
+Boom mic
+Podcast microphone
+Condenser microphone
+Softbox
+Studio lights
+Spotlight
+Floodlight
+Work light
+Shop light
+Headlamp charger
+Flashlight charger
+Bug light
+Mosquito trap
+Electric fly swatter
+Ultrasonic pest repeller
+Salt lamp
+Himalayan salt lamp
+Plasma ball
+Fiber optic lamp
+Disco ball
+Fog machine
+Bubble machine
+Laser projector
+Strobe light
+Black light
+Christmas tree
+Light-up reindeer
+Inflatable decoration
+Halloween animatronic
+Animatronic
+Talking skeleton
+Singing fish|Big Mouth Billy Bass
+Train set
+Race track set
+Electric fence charger
+Doorbell transformer
+Hardwired smoke alarm
+Carbon monoxide detector
+Burglar alarm
+Motion sensor light
+Security system
+Baby swing
+Bouncer
+White noise machine
+Sound machine
+Night-light projector
+Digital photo frame
+Digital clock
+Grandfather clock
+Weight-driven clock
+Shredder
+Adding machine
+Cash drawer
+Credit card terminal
+Point of sale
+POS system
+Lottery machine
+Bingo machine
+Ticket machine
+Parking meter
+Gas pump
+Charging pad

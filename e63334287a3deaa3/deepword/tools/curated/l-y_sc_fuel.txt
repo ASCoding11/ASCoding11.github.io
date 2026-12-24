@@ -45,3 +45,630 @@ corn
 beeswax
 old Christmas tree
 lava log
+
+[add]
+Black locust
+Honey locust
+Black cherry
+Silver maple
+Box elder
+Basswood
+Catalpa
+Tamarack
+Hemlock
+White pine
+Red pine
+Ponderosa pine
+Lodgepole pine
+Jack pine
+Black walnut
+Butternut
+Chestnut|sweet chestnut
+Horse chestnut
+Olive wood
+Applewood
+Pear wood|pear
+Plum wood|plum
+Peach wood|peach
+Orange wood|citrus wood
+Almond wood
+Hophornbeam
+Madrone|madrona
+Manzanita
+Live oak
+Post oak
+Bur oak
+Pin oak
+Blackjack oak
+Persimmon
+Hazel|hazelwood
+Rowan
+Holly
+Yew
+Lilac
+Buckthorn
+Russian olive
+Tree of heaven
+Acacia
+Mopane
+Camelthorn
+Mallee root|mallee
+Ironbark
+Jarrah
+Red gum
+Blue gum
+She-oak|sheoak
+Wattle
+Gidgee
+Mulga
+Teak
+Mango wood
+Rubberwood
+Neem
+Tamarind
+Babul
+Driftwood
+Deadfall|dead wood
+Tree stumps|stumps
+Wood shavings
+Excelsior
+Wood bricks|compressed wood bricks
+Torrefied wood
+Lump charcoal
+Charcoal briquettes
+Binchotan
+Coconut charcoal
+Hardwood charcoal
+Smokeless coal
+Petroleum coke|petcoke
+Oil shale
+Oil sands|tar sands
+Bitumen
+Shale oil
+Shale gas
+Coal bed methane
+LNG|liquefied natural gas
+LPG|liquefied petroleum gas
+CNG|compressed natural gas
+Autogas
+Ethanol
+E85
+Methanol
+Butanol
+Biomethane|renewable natural gas
+Renewable diesel
+Sustainable aviation fuel
+Avgas|aviation gasoline
+White gas|coleman fuel
+Naphtha
+Isobutane
+Gel fuel
+Chafing fuel
+Fuel tablets|esbit|hexamine
+Fatwood
+Char cloth
+Tinder
+Birch bark
+Dry grass
+Cattail fluff
+Steel wool
+Rocket fuel
+Liquid hydrogen
+RP-1
+Hydrazine
+Solid rocket fuel|solid propellant
+Nitromethane
+Racing fuel
+Bunker fuel|marine fuel
+Heavy fuel oil
+Used cooking oil|waste vegetable oil
+Waste oil|used motor oil
+Tallow
+Lard
+Ghee
+Mustard oil
+Sesame oil
+Castor oil
+Palm oil
+Rapeseed oil|canola oil|colza oil
+Camphor
+Soy wax
+Palm wax
+Bayberry wax
+Seal oil
+Fish oil
+Shark liver oil
+Spermaceti
+Tallow candle
+Rushlight|rush light
+Pine torch
+Yak dung
+Camel dung
+Buffalo chips|bison chips
+Horse manure
+Chicken litter
+Sewage sludge
+Municipal solid waste
+Refuse derived fuel
+Tire derived fuel
+Sawmill waste|wood waste
+Bagasse
+Olive pits
+Cherry pits
+Peach pits
+Walnut shells
+Almond shells
+Cashew shells
+Palm kernel shells
+Coffee grounds|coffee logs
+Straw
+Switchgrass
+Miscanthus
+Elephant grass
+Hemp
+Cotton stalks
+Sunflower hulls
+Corn stover
+Sorghum
+Jatropha
+Algae fuel|algae
+Wood gas
+Syngas
+Producer gas
+Alcohol
+Rubbing alcohol|isopropyl alcohol
+Denatured alcohol
+Fondue fuel
+Doritos
+Cheetos
+Cashews
+Taper candles
+Pillar candles
+Votive candles
+Soy candles
+Scented candles
+Shabbat candles
+Hanukkah candles|menorah candles
+Diya
+Yahrzeit candle
+Advent candles
+Prayer candles
+Church candles
+Emergency candles
+Luminarias
+Sky lanterns
+Hurricane lamp
+Kerosene lamp
+Gas lamp|gaslight
+Coleman lantern
+Carbide|calcium carbide
+Acetylene
+Thermite
+Ammonia
+Duraflame log|duraflame
+Enviro-Log
+Kingsford charcoal
+Zippo fluid
+Yankee Candle
+Old clothes|rags
+Scrap wood
+Fence posts
+Railroad ties
+Palm fronds
+Pine straw
+Wheat
+Dung cakes|gobar|cow patties
+Turf|irish turf
+Bones
+Suet
+Bacon grease
+Grape pomace
+Olive pomace
+Sugar beet pulp
+Rice straw
+Kelp
+Gasoline|petrol
+Coal oil
+Camp stove fuel
+Fire starter cubes
+Wax melts
+Chimney logs
+Firewood
+Hardwood
+Softwood
+Seasoned wood
+Kiln dried firewood
+Mesquite charcoal
+Hickory chips
+Smoking chips
+Wood bundle
+Christmas wreath
+Corn stalks
+Pumpkin seeds
+Peanut shells
+Bamboo charcoal
+Charcoal pellets
+Hydrogen gas
+Coal briquettes
+Anthracite pellets
+Hay bales
+Brown coal
+Black coal
+Sub-bituminous coal
+Ethanol fuel
+Oil lamp wick
+Menorah
+Kinara candles
+Jack-o'-lantern candle|pumpkin candle
+Lamp fuel
+Torch fuel|tiki torch fuel
+Citronella oil
+Lighter fuel
+Flint and steel
+Shagbark hickory
+Bitternut hickory
+Pignut hickory
+White ash
+Green ash
+Black ash
+Red elm
+American elm
+Siberian elm
+Slippery elm
+Sugarberry
+Black gum|tupelo
+Sourwood
+Serviceberry
+Crabapple
+Black birch
+Paper birch
+River birch
+Gray birch
+White birch
+Eastern red cedar
+Western red cedar
+Incense cedar
+Cypress
+Bald cypress
+Grand fir
+Balsam fir
+Noble fir
+White fir
+Sitka spruce
+Norway spruce
+Blue spruce
+White spruce
+Black spruce
+Pitch pine
+Loblolly pine
+Longleaf pine
+Slash pine
+Scots pine
+Austrian pine
+Pinyon pine|pinon wood|pinon
+Alligator juniper
+Chestnut oak
+Water oak
+Scarlet oak
+Black oak
+Swamp white oak
+Gambel oak
+Oregon white oak
+Holm oak
+Cork oak
+English oak
+Turkey oak
+Norway maple
+Bigleaf maple
+Hard maple
+Soft maple
+Palo verde
+Desert ironwood
+Palm wood
+Avocado wood
+Apricot wood
+Nectarine wood
+Fig wood
+Guava wood
+Kiawe
+Mangrove wood
+Red alder
+Buckeye
+Kentucky coffeetree
+Blackthorn
+Laurel
+Heather
+Gorse|furze
+Broom
+Bracken
+Sagebrush
+Creosote bush
+Greasewood
+Chamise
+Saxaul
+Tamarisk
+Brushwood
+Grapevine cuttings|vine prunings
+Olive prunings
+Jute sticks
+Mustard stalks
+Coffee husks
+Cocoa shells
+Peanut hulls
+Llama dung
+Sheep dung
+Goat dung
+Candlefish|eulachon
+Butter lamp|yak butter
+Peanut oil
+Sunflower oil
+Corn oil
+Soybean oil
+Linseed oil|flaxseed oil
+Neem oil
+Mineral oil
+Ethane
+Propylene
+MAPP gas
+Jet A
+JP-8
+Marine diesel
+E10
+E15
+Alcohol stove fuel
+Charcoal lighter fluid
+K-1 kerosene
+Paper logs|newspaper logs
+Paper briquettes
+Signal flares
+Gunpowder|black powder
+Coal dust
+Coal slurry
+Lignite briquettes
+Wood bark chips
+Pine bark
+Cork
+Corn kernels|shelled corn
+Barley
+Oats
+Rye straw
+Flax straw
+Cardboard egg cartons
+Phone books
+Old newspapers
+Paper towels
+Tissue paper
+Wax paper
+Pine pitch
+Copal
+Palo santo
+Sandalwood
+Agarwood|oud
+Cedar incense
+Smudge sticks
+Sweetgrass
+Joss sticks
+Candle stubs
+Crayon candles
+Bacon fat candle
+Orange peel candle
+Ghee lamp|diya ghee
+Peat bricks
+Pea coal
+Nut coal
+Stove coal
+Rice coal
+Buckwheat coal
+Hard coal
+Soft coal
+Metallurgical coal|coking coal
+Thermal coal
+Camelina oil
+Pongamia oil|karanja oil
+Mahua oil
+Shea butter
+Candlenut|kukui nut
+Chinese tallow
+Stearin
+Ozokerite
+Montan wax
+Japan wax
+Carnauba wax
+Candelilla wax
+Rice bran wax
+Gel candles
+Tulip poplar|yellow poplar
+Magnolia
+London plane|plane tree
+Giant sequoia
+Monterey pine
+Virginia pine
+Shortleaf pine
+Eastern white pine
+Sugar pine
+Jeffrey pine
+Western larch
+Tanoak
+Coast live oak
+Blue oak
+California black oak
+Valley oak
+Canyon live oak
+Manuka
+Kanuka
+Pohutukawa
+Yellow box
+Grey box
+Spotted gum
+Stringybark
+Wandoo
+Brigalow
+Belah
+Lancewood
+Rooikrans
+Sekelbos
+Leadwood
+Knobthorn
+Sal tree|sal wood
+Casuarina
+Subabul|leucaena
+Gliricidia
+Sessile oak
+Field maple
+Sycamore maple
+Wild cherry
+Silver birch
+Black liquor
+Blast furnace gas
+Coke oven gas
+Refinery gas
+Flare gas
+Associated gas
+Sour gas
+Hog fuel
+Pyrolysis oil|bio oil
+Biocrude
+Green hydrogen
+Blue hydrogen
+E-fuel|synthetic fuel|synfuel
+Dimethyl ether
+Biobutanol
+Renewable propane
+UDMH
+Aerozine 50
+MMH|monomethylhydrazine
+Liquid methane
+APCP|ammonium perchlorate propellant
+Orimulsion
+Vaseline|petroleum jelly
+Potato chips
+Jute twine
+Hemp rope
+Bear grease
+Buffalo tallow
+Mutton fat
+Goose grease
+Duck fat
+Schmaltz|chicken fat
+Pork fat
+Beef dripping
+Cholla skeleton
+Yucca stalks
+Agave stalks
+Sotol
+Ocotillo
+Cotton bolls
+Coconut fronds
+Banana leaves
+Sugarcane trash
+Wheat straw
+Barley straw
+Bean stalks
+Pigeon pea stalks
+Cassava stems
+Millet stalks
+Tobacco stalks
+Flax shives
+Date pits
+Avocado pits
+Mango seeds
+Argan shells
+Pistachio shells
+Hazelnut shells
+Pecan shells
+Macadamia shells
+Shea nut shells
+Spent grain|brewers grain
+Grape seeds
+Apple pomace
+Tea waste
+Sawdust bricks
+Water hyacinth briquettes
+Royal Oak charcoal
+Weber briquettes
+Traeger pellets
+Pit Boss pellets
+Pine Mountain firelog
+Java-Log|java log
+Heet
+Bic lighter
+Matchsticks
+Strike anywhere matches
+Safety matches
+Waterproof matches
+Storm matches
+Fire starter sticks
+Fire starter squares
+Wax fire starters
+Egg carton fire starters
+Pine cone fire starters
+Sawdust fire starters
+Amadou
+Horse hoof fungus
+Chaga
+Punk wood
+Cedar bark
+Juniper bark
+Cottonwood bark
+Inner bark
+Dry pine needles
+Spanish moss
+Old man's beard|usnea
+Cattail heads
+Milkweed fluff
+Thistle down
+Dandelion fluff
+Fireweed fluff
+Wood wool
+Jute fiber
+Cotton wool
+Gauze
+Duct tape
+Bicycle inner tube
+Old tires
+Alcohol wipes
+Pine sap|tree sap
+Spruce gum
+Birch tar
+Pine tar
+Creosote bush resin
+Myrrh resin
+Benzoin
+Dragon's blood resin
+Mastic
+Dammar
+Amber
+Coal tar
+Asphalt
+Bitumen blocks
+Whale blubber
+Walrus blubber
+Seal blubber
+Driftwood logs
+Beach wood
+Pallet wood
+Construction scraps
+Plywood scraps
+Oak barrel staves|whiskey barrel wood
+Wine barrel staves
+Christmas tree branches
+Pruned branches
+Hedge trimmings
+Fallen limbs
+Canola biodiesel
+Soy biodiesel
+Algae biodiesel
+Cellulosic ethanol
+Sugarcane ethanol
+Corn ethanol
+Wood alcohol
+Grain alcohol
+Moonshine
+Fuel gel cans
+Tealight wax
+Candle wax
+Log bundles
+Split logs
+Rounds of wood
+Billets
+Bundled sticks|stick bundles

@@ -42,3 +42,890 @@ elbow
 doggy door
 cuckoo clock
 waffle iron
+
+[add]
+Front door
+Back door
+Side door
+Patio door
+French doors|french door
+Dutch door
+Pocket door
+Bifold door|bi-fold door
+Swinging door
+Double doors
+Kitchen door
+Bedroom door
+Bathroom door
+Closet door
+Cabinet door
+Kitchen cabinet
+Bathroom cabinet
+Filing cabinet
+Gun safe
+Wall safe
+Hotel safe
+Strongbox
+Cash box
+Lockbox
+Key box
+Trinket box
+Keepsake box
+Cigar box
+Humidor
+Tea caddy
+Butter dish
+Sugar bowl with a lid
+Teapot
+Coffee pot
+Beer stein
+Tankard
+Flip top bottle
+Swing top bottle
+Mason jar with clamp lid|clamp jar
+Kilner jar
+Hinged lid jar
+Spice tin
+Mint tin
+Altoids tin
+Tobacco tin
+Lunch pail
+Bento box
+Thermos
+Sippy cup
+Tic tac box
+Lighter
+Zippo lighter
+Cigarette case
+Card case
+Business card case
+Wallet
+Coin purse
+Clutch purse
+Handbag
+Doctor's bag
+Tool chest
+Toy box|toy chest
+Hope chest
+Blanket chest
+Storage chest
+Sea chest
+Pirate chest
+Coffin|casket
+Mausoleum
+Crypt
+Vault door
+Bank
+Shop
+Grocery store
+Supermarket
+Mall
+Restaurant
+Cafe
+Diner
+Bakery
+Pharmacy
+Post office
+Fire station
+Police station
+Train station
+Bus station
+Airport
+Gas station
+Garage door
+Carport shed
+Barn stall
+Horse stall
+Stable
+Kennel
+Doghouse
+Cat flap
+Birdhouse
+Bird feeder with lid
+Beehive
+Greenhouse
+Garden shed
+Potting shed
+Playhouse
+Fort
+Log cabin
+Cabin
+Cottage
+Bungalow
+Mansion
+Palace
+Yurt
+Houseboat
+Trailer
+Camper
+Caravan
+Food truck
+Delivery truck
+Moving truck
+Box truck
+Semi truck|18 wheeler|big rig
+Armored car|armored truck
+Hearse
+Jeep
+Sedan
+Coupe
+Hatchback
+Station wagon
+Sports car
+Race car
+Muscle car
+Snowcat
+Tuk tuk
+Rickshaw
+Horse carriage|carriage
+Stagecoach
+Wagon
+Covered wagon
+Sleigh
+Cable car
+Gondola
+Ski lift gondola
+Ferris wheel car
+Roller coaster car
+Train car
+Caboose
+Boxcar
+Freight car
+Sleeper car
+Dining car
+Double decker bus
+Coach bus
+Party bus
+Shuttle bus
+Airplane door
+Cockpit
+Private jet
+Glider
+Blimp
+Hot air balloon basket
+Spacecraft
+Lunar module
+Capsule
+Escape pod
+Airlock
+Hatch
+Manhole cover
+Porthole
+Ship
+Cruise ship
+Ferry
+Yacht
+Sailboat cabin
+Tugboat
+Battleship
+Aircraft carrier
+Bathysphere
+Diving bell
+Mine shaft elevator
+Dumbwaiter
+Freight elevator
+Lift
+Ticket gate
+Toll booth
+Guard booth
+Ticket booth
+Kiosk
+Photo booth
+Voting booth
+Confessional
+Changing room|fitting room
+Dressing room
+Locker room
+Gym locker
+School locker
+Mailbox slot|mail slot
+Letterbox
+Post box
+Drop box
+Ballot box
+Book return
+Newspaper box
+Parcel locker
+Package locker
+Lock box for keys
+Fridge freezer
+Wine fridge
+Mini fridge
+Chest freezer
+Ice box
+Lunch cooler
+Cool box
+Bread maker
+Rice cooker
+Pressure cooker
+Slow cooker
+Instant pot
+Panini press
+Sandwich press
+George Foreman grill
+Contact grill
+Pizza oven
+Wood stove
+Fireplace door
+Furnace
+Water heater access door
+Boiler
+Kiln
+Incubator
+Autoclave
+Sterilizer
+Fume hood
+Lab oven
+Server rack
+Computer case|pc case
+Tower computer
+Laptop lid
+Notebook computer
+Netbook
+Chromebook
+Game Boy Advance SP
+Nintendo 3DS
+Nintendo Switch case
+Flip watch
+Clamshell phone
+Razr phone|motorola razr
+Galaxy Z Fold
+Pixel Fold
+Tablet case
+Folio case
+Kindle cover
+Book light
+Hardcover book
+Diary with lock
+Journal with clasp
+Scrapbook
+Portfolio
+Briefcase with latches
+Attache case
+Camera
+Film camera back
+Polaroid camera
+Instant camera
+Disposable camera
+Camera battery door
+Battery compartment
+Remote control battery door
+Calculator cover
+Graphing calculator cover
+Compact powder
+Eyeshadow palette
+Pill box
+Pill case
+Contact lens case
+Retainer case
+Denture case
+Earbud case
+AirPods case|airpods
+Glasses case hard
+Watch case
+Ring case
+Necklace box
+Lipstick case
+Tobacco pipe lid
+Harmonica case
+Flute case
+Trumpet case
+Saxophone case
+Clarinet case
+Cello case
+Accordion
+Keyboard cover
+Grand piano
+Upright piano
+Harpsichord
+Organ
+Music stand
+Toilet lid
+Toilet tank lid
+Bathtub door
+Shower door
+Medicine chest
+Vanity
+Linen closet
+Walk-in closet
+Coat closet
+Hall closet
+Broom closet
+Utility closet
+Pantry door
+Cellar
+Basement door
+Storm cellar
+Bunker
+Panic room
+Saferoom|safe room
+Secret door
+Hidden door
+Bookcase door
+Secret passage
+Trapdoor in a stage
+Stage door
+Box office
+Movie theater
+Concert hall
+Opera house
+Stadium
+Arena
+Gym
+Swimming pool building
+Barn loft door
+Hayloft
+Silo
+Windmill
+Lighthouse
+Castle gate
+Portcullis
+Tower
+Fortress
+Prison
+Jail
+Courtroom
+Classroom
+Lunchroom
+Cafeteria
+Office
+Cubicle
+Conference room
+Boardroom
+Elevator car
+Stairwell door
+Fire door
+Emergency exit
+Exit door
+Revolving door at a hotel
+Automatic door
+Sliding glass door
+Screen window
+Casement window
+Awning window
+Hopper window
+Skylight
+Roof hatch
+Attic hatch
+Attic ladder
+Loft hatch
+Window shutters|shutters
+Storm shutters
+Dormer window
+Bay window
+Oriel window
+Gate latch
+Picket fence gate
+Farm gate
+Cattle gate
+Security gate
+Driveway gate
+Wrought iron gate
+Lych gate
+Pearly gates
+Gates of heaven
+Starting gate
+Stall gate
+Cage
+Pet carrier
+Animal trap
+Mousetrap
+Lobster trap
+Crab pot
+Fish trap
+Bird trap
+Rat trap
+Venus flytrap
+Clamshell
+Mussel
+Scallop
+Cockle
+Quahog
+Geoduck
+Razor clam
+Jaw
+Finger joint
+Knuckle
+Ankle
+Mouth
+Pez dispenser
+Snow globe music box
+Jack-in-the-box toy
+Pop-up book
+Lift-the-flap book
+Card with a flap
+Advent house
+Gingerbread house door
+Lego house
+Dollhouse door
+Barbie car
+Toy car
+Toy garage
+Toy oven
+Play kitchen
+Toy box with lid
+Lunchbox with latch
+Pencil box
+Crayon box
+Paint box
+Watercolor set
+Art box
+Sewing box
+Sewing basket
+Picnic basket
+Laundry hamper
+Clothes hamper
+Wicker basket with lid
+Shoe cabinet
+Shoe rack with doors
+Tv cabinet
+Entertainment center
+Media cabinet
+Sideboard
+Buffet cabinet
+Hutch
+Credenza
+Curio cabinet
+Display cabinet
+Trophy case
+Gun cabinet
+Liquor cabinet
+Bar cabinet
+Nightstand
+Bedside table
+Dresser
+Chest of drawers
+Vanity table
+Secretary desk
+Roll top desk
+Writing desk
+Flip top desk
+Lap desk
+Drafting table
+Easel
+Folding screen
+Room divider
+Folding bed
+Rollaway bed
+Sofa sleeper
+Ottoman with storage
+Storage bench
+Window seat
+Deck box
+Toy chest bench
+Wheelchair footrest
+Walker
+Playpen
+Pack n play
+Diaper bin
+Diaper genie
+Trash compactor
+Pedal bin
+Kitchen trash can with lid
+Garbage bin
+Wheelie bin
+Compost bin
+Septic tank lid
+Well cover
+Hot tub cover
+Pool gate
+Sauna
+Steam room
+Shower stall
+Phone box
+Telephone booth
+Police box
+Gas meter box
+Water meter cover
+Electrical panel
+Breaker box
+Circuit breaker panel
+Junction box
+Control panel
+Access panel
+Panel door
+Hood of a car
+Tailgate
+Hatchback door
+Sunroof
+Moonroof
+Gull wing doors|gullwing door
+Butterfly doors
+Scissor doors
+Suicide doors
+Sliding van door
+Fuel door
+Charge port door
+Console lid
+Center console
+Armrest
+Visor
+Sun visor
+Vanity mirror
+Ashtray
+Cup holder lid
+Truck bed cover|tonneau cover
+Toolbox in a truck
+Camper shell
+Horse trailer
+Cattle trailer
+Boat trailer
+Ice cream freezer
+Display fridge
+Bakery case
+Deli case
+Jukebox
+Arcade machine
+Pinball machine
+Claw machine
+Gumball machine
+Slot machine
+Scanner
+Fax machine
+Laminator
+Paper shredder
+3D printer
+Sewing machine
+Washer dryer
+Front loader
+Top loader
+Dish drawer
+Range hood
+Double oven
+Wall oven
+Convection oven
+Microwave oven
+Toaster
+Popcorn machine
+Brick oven
+Smoker
+Charcoal grill
+Gas grill
+Kettle grill
+Kamado grill|big green egg
+Dutch oven
+Pot with lid
+Lidded pan
+Kettle
+Electric kettle
+Coffee maker
+Keurig
+Garlic press
+Citrus press
+Lemon squeezer
+Can crusher
+Bottle opener with hinge
+Corkscrew waiter's friend
+Folding knife
+Switchblade|flick knife
+Butterfly knife|balisong
+Folding saw
+Folding shovel
+Folding ladder
+Extension ladder
+Folding stool
+Camp chair
+Director's chair
+Beach chair
+Lawn chair
+Deck chair
+Tanning bed
+Ironing table
+Drying rack
+Clothes horse
+Fold up table
+Picnic table
+Drop leaf table
+Gateleg table
+Butterfly table
+Laptop stand
+Tablet stand
+Phone stand
+Book stand
+Pulpit
+Ark
+Ark of the Covenant
+Noah's ark
+Reliquary
+Triptych
+Diptych
+Altar piece
+Folding mirror
+Tri-fold mirror
+Hand mirror
+Locket necklace
+Pocket compass
+Hunter pocket watch
+Cuckoo clock door
+Mantel clock
+Binoculars
+Camera lens cap
+Bellows camera
+Bellows
+Accordion file
+Clipboard
+Spring clip
+Bulldog clip
+Binder clip
+Alligator clip
+Crocodile clip
+Chip clip
+Hair claw
+Barrette
+Hair straightener iron
+Curling iron
+Crimping iron
+Eyelash curler
+Garlic crusher
+Salad tongs
+Grill tongs
+Ice tongs
+Sugar tongs
+Forceps
+Hemostat
+Speculum
+Calipers
+Dividers
+Drawing compass
+Protractor arm
+Folding ruler
+Carpenter's rule
+Staple gun
+Paper cutter
+Guillotine
+Bolt cutters
+Loppers
+Pruners
+Garden shears
+Hedge clippers
+Wire cutter
+Tin snips
+Vise grips
+Locking pliers
+Crimpers
+Toolbox lid
+Tackle box with trays
+Fishing box
+Ammo box
+Ammo can
+Gun case
+Rifle case
+Bow case
+Pelican case
+Hard case
+Road case
+Flight case
+Camera case
+Drone case
+Instrument case
+Laptop case
+Pencil tin
+Mint box
+Snuff box
+Pill tin
+Watch tin
+Gift box with hinge
+Wooden box
+Puzzle box
+Magic box
+Secret box
+Ballot box with lid
+Tip jar lid
+Donation box
+Collection box
+Poor box
+Offering box
+Safe deposit box
+Deposit box
+Night deposit box
+Drive-thru window
+Drive-thru
+Pass-through window
+Serving hatch
+Hatch door
+Coal chute
+Laundry chute
+Mail chute
+Trash chute
+Dog door flap
+Doggie door
+Chicken door
+Duck house
+Goat shed
+Pig sty
+Horse barn
+Pole barn
+Machine shed
+Grain bin
+Workshop
+Garage workshop
+Studio
+Art studio
+Recording studio
+Broadcast booth
+Sound booth
+Isolation booth
+Spray booth
+Paint booth
+Tanning booth
+Shower booth
+Cabana
+Gazebo screen door
+Screened porch
+Sunroom
+Porch
+Mudroom
+Foyer
+Vestibule
+Entryway
+Hallway
+Corridor
+Bedroom
+Bathroom
+Kitchen
+Living room
+Dining room
+Den
+Study
+Library room
+Nursery
+Playroom
+Game room
+Laundry room
+Utility room
+Boiler room
+Mechanical room
+Storage room
+Store room
+Stockroom
+Walk-in freezer
+Walk-in cooler
+Meat locker
+Cold storage
+Warehouse
+Factory
+Plant
+Mill
+Hangar
+Boathouse
+Pump house
+Guardhouse
+Gatehouse
+Coach house
+Carriage house
+Outhouse
+Privy
+Port-a-john
+Restroom
+Washroom
+Lavatory
+Airplane bathroom
+Train bathroom
+Bus bathroom
+Cabin door
+Stateroom
+Berth
+Capsule hotel pod
+Sleeping pod
+Pod
+Isolation pod
+Hyperbaric chamber
+Iron lung
+Ambulance doors
+Hospital room
+Operating room
+Emergency room
+Waiting room
+Doctor's office
+Dentist's office
+Vet clinic
+School bus emergency door
+Emergency hatch
+Escape hatch
+Ejection seat canopy
+Canopy
+Fighter jet
+Bomber
+Cargo plane
+Bomb bay doors
+Landing gear doors
+Cargo door
+Ramp door
+Loading dock door
+Roll-up door
+Rolling shutter
+Overhead door
+Hangar door
+Blast door
+Bulkhead door
+Watertight door
+Submarine hatch
+Space station hatch
+Rocket hatch
+Capsule hatch
+Stargate
+Portal
+Magic door
+Door to Wonderland
+Secret garden door
+Hobbit hole door|hobbit door
+Fairy door
+Elf door
+Gnome door
+Hobbit house
+Gingerbread house
+Witch's house
+Haunted mansion
+Castle door
+Dungeon door
+Holding cell
+Cell door
+Jail door
+Iron maiden
+Coffin lid
+Sarcophagus
+Mummy case
+Tomb door
+Pyramid chamber
+Treasure room
+Vault room
+Gold vault
+Fort Knox
+Bank safe
+Safety deposit vault
+Time lock vault
+Combination safe
+Fireproof safe
+Fire safe
+Key safe
+Lock box
+Cash drawer
+Register drawer
+Tip box
+Ticket machine
+Parking meter
+Pay phone
+Newspaper vending machine
+Snack machine
+Soda machine
+Candy machine
+Ice machine
+Fire alarm box
+Fire hose cabinet
+First aid kit
+First aid box
+Emergency kit
+Medical kit
+Tool kit
+Sewing kit
+Craft kit
+Science kit
+Chemistry set
+Magic kit
+Fishing tackle box
+Lure box
+Bait box
+Fly box
+Lunch tote
+Bait cooler
+Cooler box

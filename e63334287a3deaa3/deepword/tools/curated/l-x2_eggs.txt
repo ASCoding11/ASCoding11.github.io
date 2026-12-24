@@ -50,7 +50,6 @@ Hard boiled|hard boiled eggs|hardboiled
 Medium boiled
 Jammy eggs|jammy egg
 Sous vide eggs|sous vide egg
-Baked eggs
 Oeufs en cocotte|eggs en cocotte
 Microwaved egg|microwave eggs
 Air fried eggs
@@ -66,11 +65,8 @@ Poached eggs on toast
 Gyeran ppang|korean egg bread
 Advocaat|eierlikor
 Rompope
-Sabayon
 Creme anglaise
-Creme caramel
 Pastry cream|creme patissiere
-Custard tart
 Egg tart|pastel de nata|portuguese custard tart|pasteis de nata
 Leche flan
 Quesillo
@@ -87,9 +83,7 @@ Chocolate souffle
 Souffle omelette
 Floating island|ile flottante|oeufs a la neige
 Bearnaise sauce|bearnaise
-Cheese omelette
 Ham and cheese omelette
-Western omelette
 French omelette
 Mushroom omelette
 Spinach omelette
@@ -140,7 +134,6 @@ Egg and cress sandwich
 Tamago sando|tamago sandwich
 Stracciatella soup|stracciatella
 Avgolemono
-Chawanmushi
 Dashimaki tamago
 Datemaki
 Kinshi tamago
@@ -210,21 +203,17 @@ Egg drop sandwich
 Prairie oyster
 Egg in a nest
 Eggs in a basket
-Breakfast sandwich
 Egg and bacon roll
 Telur balado
 Telur pindang
 Martabak telur
 Murtabak
-Turkish eggs
 Eggs a la russe
 Kuku|kuku sabzi|persian herb frittata|kookoo
 Tortilla espanola|tortilla de patatas|spanish tortilla
 Egg foo young|egg fu yung|egg foo yong
 Century egg|thousand year egg|pidan|preserved egg
-Salted duck egg
 Egg roll Kolkata|kolkata egg roll
-Anda bhurji
 Anda curry
 Egg chaat
 Egg 65
@@ -740,3 +729,49 @@ Egg flan|flan aux oeufs
 Savoury egg custard
 Egg toast
 Egg in a hole|toad in a hole|one eyed jack|gashouse eggs|eggs in a frame|hole in one|popeye eggs|rocky mountain toast|egyptian eye|hen in a nest|frog in a hole
+Crab cake benedict
+Smoked salmon benedict|eggs hemingway
+Short rib benedict
+Pulled pork benedict
+Curried egg salad
+Avocado egg salad
+Clafoutis
+Frozen custard
+Ramekin eggs
+Pressure cooker eggs|instant pot eggs
+Atsuyaki tamago
+Egg pulao
+Egg bhurji pav
+Egg do pyaza
+Egg malai curry
+Egg chettinad
+Huevos reales
+Jam omelette
+Egg halwa|anda halwa
+Hash and eggs|corned beef hash and eggs
+Bell pepper egg rings
+Shallow fried egg
+Marbled eggs
+Egg custard tart
+Lemon meringue
+Sweet omelette
+Huevos a la riojana
+Huevos con pisto|pisto con huevo
+Spiegelei
+Ruhrei
+Aggrora
+Shrimp and eggs|scrambled eggs with shrimp|slippery eggs with shrimp
+Hong Kong scrambled eggs
+Banh mi trung
+Egg drop curry
+Mutta curry
+Kodi guddu kura
+Egg pulusu
+Raspberry souffle
+Steamed egg with minced pork
+Telur asin
+Ostrich egg omelette
+Duck egg omelette
+Quail eggs
+Eggs diavolo
+Huevos con salsa verde

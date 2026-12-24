@@ -189,7 +189,29 @@ rick the door technician
 # Nothing to write: every hand-written answer of weight 3 or more is on the said list.
 
 [add]
+Ood Bnar
+Bardan Jusik
+Boss|rc 1138|ras 1138
+Besany Wennen
+Taborr Val-Kor|taborr
+Wrobie Tyce
 BB-9E|bb9e
+Blevin|lieutenant blevin
+Blue Leader
+Ochi of Bestoon|ochi
+Baron Papanoida|papanoida
+BL-17
+Melvosh Bloo
+Bespin Wing Guard
+Huff Darklighter
+Raaba
+Zorba the Hutt
+Torbin
+Brutus
+B1 battle droid|b1
+Hyena bomber
+Bink Otauna
+Karbin
 Bobbajo
 Jemboc
 Bolla Ropal

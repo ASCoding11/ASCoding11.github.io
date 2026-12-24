@@ -45,3 +45,823 @@ Half Moon Cay
 Civitavecchia
 Kotor
 Roatan
+
+[add]
+Labadee
+Amber Cove
+Harvest Caye
+Perfect Day at CocoCay
+Royal Beach Club
+Lookout Cay
+Bimini Beach Club
+Isla Mujeres
+Mahahual
+Puerto Chiapas
+Puerto Quetzal
+Santo Tomas de Castilla
+Puerto Limon
+Puntarenas
+Puerto Caldera
+Corinto
+San Juan del Sur
+Fuerte Amador
+Panama Canal
+Gatun Lake
+Colon Panama
+Bocas del Toro
+San Blas Islands
+Aruba Oranjestad|oranjestad
+Willemstad
+Kralendijk
+Philipsburg
+Marigot
+Charlotte Amalie
+Christiansted
+Frederiksted
+Road Town
+Basseterre
+Charlestown
+Saint John's|st johns antigua
+Roseau
+Pointe-a-Pitre
+Fort-de-France
+Castries
+Soufriere
+Kingstown
+Bequia
+Mustique
+Union Island
+Tobago Cays
+Saint George's|st georges grenada
+Bridgetown
+Port of Spain
+Tobago
+Scarborough
+Carriacou
+Isla Margarita
+Gustavia
+Saba
+Sint Eustatius
+Montserrat
+Turks Islands
+Grand Turk
+Providenciales
+Half Moon Cay|relay bay
+George Town
+Cayman Islands
+Little Cayman
+Exuma
+Eleuthera
+Harbour Island
+Abaco
+Grand Bahama
+Long Island Bahamas
+Ponce
+Culebra
+Vieques
+Samana Bay
+Cap-Haitien
+Montego Bay Jamaica
+Port Antonio
+Havana
+Santiago de Cuba
+Cienfuegos
+Varadero
+Punta Cana Dominican Republic
+Key Largo
+Saint Petersburg Florida
+Port Everglades
+PortMiami
+Port Canaveral Florida
+Palm Beach
+Pensacola
+Norfolk
+Cape Liberty|bayonne
+Brooklyn
+Manhattan Cruise Terminal
+Philadelphia
+Portland Maine
+Bar Harbor Maine
+Newport Rhode Island
+Martha's Vineyard
+Nantucket
+Provincetown
+Gloucester
+Saint John New Brunswick
+Sydney Nova Scotia
+Corner Brook
+Saint John's Newfoundland
+Gaspe
+Saguenay
+Baie-Comeau
+Sept-Iles
+Iles de la Madeleine
+Trois-Rivieres
+Toronto
+Thousand Islands
+Mackinac Island
+Chicago
+Milwaukee
+Detroit
+Cleveland
+Duluth
+Thunder Bay
+Sault Ste Marie
+Houghton
+Memphis
+Saint Louis
+Natchez
+Baton Rouge
+Vicksburg
+Nashville
+Portland Oregon
+Astoria Oregon
+San Juan Islands
+Friday Harbor
+Juneau Alaska
+Wrangell
+Petersburg
+Hoonah
+Valdez
+College Fjord
+Tracy Arm
+Misty Fjords
+Kenai Fjords
+Dutch Harbor
+Nome
+Homer
+Prince William Sound
+Ketchikan Alaska
+Nanaimo
+Campbell River
+Alert Bay
+Kauai Nawiliwili|nawiliwili
+Lahaina
+Kahului
+Fanning Island
+Kiribati
+Christmas Island
+Marshall Islands
+Majuro
+Palau
+Yap
+Saipan
+Chuuk
+Pohnpei
+Kosrae
+Papua New Guinea
+Rabaul
+Alotau
+Port Moresby
+Solomon Islands
+Honiara
+Port Vila
+Mystery Island
+Lifou
+Mare
+Isle of Pines
+Noumea
+Suva
+Lautoka
+Savusavu
+Dravuni Island
+Yasawa Islands
+Apia
+Pago Pago
+Nuku'alofa
+Vava'u
+Niue
+Rarotonga
+Aitutaki
+Papeete
+Raiatea
+Huahine
+Taha'a
+Rangiroa
+Fakarava
+Nuku Hiva
+Marquesas Islands
+Tuamotu Islands
+Norfolk Island
+Lord Howe Island
+Newcastle Australia
+Eden
+Port Arthur
+Burnie
+Kangaroo Island
+Port Lincoln
+Albany
+Esperance
+Fremantle
+Broome
+Exmouth
+Kimberley
+Whitsunday Islands
+Airlie Beach
+Townsville
+Port Douglas
+Thursday Island
+Cooktown
+Moreton Island
+Gladstone
+Sydney Harbour
+Circular Quay
+Napier
+Picton
+Christchurch
+Lyttelton
+Timaru
+Oamaru
+Port Chalmers
+Stewart Island
+Doubtful Sound
+Dusky Sound
+Fiordland
+Nelson
+Gisborne
+Waiheke Island
+Russell
+Bali Benoa|benoa
+Lombok
+Komodo
+Surabaya
+Semarang
+Probolinggo
+Kuching
+Kota Kinabalu
+Sandakan
+Brunei
+Muara
+Puerto Princesa
+Palawan
+Coron
+Cebu
+Bohol
+Subic Bay
+Kaohsiung
+Keelung
+Xiamen
+Guangzhou
+Sanya
+Hainan
+Qingdao
+Dalian
+Incheon
+Sokcho
+Yokohama
+Shimizu
+Nagoya
+Hiroshima Japan
+Miyajima
+Kagoshima
+Fukuoka
+Hakata
+Beppu
+Kanazawa
+Sakaiminato
+Maizuru
+Aomori
+Otaru
+Kushiro
+Hokkaido
+Ishigaki
+Miyakojima
+Naha
+Vladivostok
+Sakhalin
+Kamchatka
+Petropavlovsk-Kamchatsky
+Halong Bay
+Nha Trang
+Phu My
+Chan May
+Hoi An
+Sihanoukville
+Cambodia
+Koh Kood
+Laem Chabang
+Pattaya
+Krabi
+Koh Samui Thailand
+Phang Nga Bay
+Malacca
+Port Klang
+Yangon
+Myanmar
+Chennai
+Cochin
+Mangalore
+Mormugao
+New Mangalore
+Andaman Islands
+Port Blair
+Trincomalee
+Galle
+Hambantota
+Male
+Sri Lanka
+Salalah
+Khasab
+Fujairah
+Sir Bani Yas Island
+Ras al Khaimah
+Kuwait
+Dammam
+Yanbu
+Sharm el Sheikh
+Hurghada
+Port Ghalib
+Luxor
+Cairo
+Eilat
+Djibouti
+Eritrea
+Massawa
+Socotra
+Lamu
+Dar es Salaam
+Nosy Be
+Antsiranana
+Tamatave
+Toamasina
+Port Louis
+Mahe
+Praslin
+La Digue
+Saint Helena
+Ascension Island
+Tristan da Cunha
+Luderitz
+Port Elizabeth|gqeberha
+East London
+Richards Bay
+Mossel Bay
+Maputo
+Inhambane
+Pemba
+Mayotte
+Comoros
+Banjul
+The Gambia
+Freetown
+Sierra Leone
+Abidjan
+Accra
+Takoradi
+Lome
+Cotonou
+Lagos
+Sao Tome
+Principe
+Bioko
+Libreville
+Luanda
+Namibia
+Mindelo
+Praia
+Sal
+Boa Vista
+Santa Cruz de Tenerife
+Las Palmas
+Arrecife
+Fuerteventura
+La Palma
+La Gomera
+El Hierro
+Funchal
+Porto Santo
+Ponta Delgada
+Horta
+Angra do Heroismo
+Lisbon Portugal
+Portimao
+Leixoes
+Seville
+Huelva
+Almeria
+Cartagena Spain
+Alicante
+Tarragona
+Palamos
+Mallorca
+Mahon
+Formentera
+Motril
+Ceuta
+Melilla
+Oran
+Algiers
+Annaba
+Bizerte
+La Goulette
+Sousse
+Djerba
+Tripoli
+Benghazi
+Valletta
+Gozo
+Lampedusa
+Pantelleria
+Trapani
+Palermo
+Siracusa|syracuse
+Taormina
+Lipari
+Aeolian Islands
+Stromboli
+Reggio Calabria
+Crotone
+Taranto
+Brindisi
+Monopoli
+Otranto
+Gallipoli
+Ancona
+Rimini
+Chioggia
+Pula
+Rovinj
+Opatija
+Rijeka
+Zadar Croatia
+Sibenik
+Trogir
+Makarska
+Brac
+Vis
+Mljet
+Cavtat
+Budva
+Bar
+Tivat
+Durres
+Vlore
+Saranda
+Albania
+Igoumenitsa
+Paxos
+Lefkada
+Kefalonia
+Zakynthos
+Ithaca
+Patras
+Kalamata
+Pylos
+Monemvasia
+Gythio
+Nafplio
+Hydra
+Aegina
+Poros
+Spetses
+Piraeus
+Lavrio
+Syros
+Paros
+Naxos
+Milos
+Ios
+Folegandros
+Amorgos
+Tinos
+Andros
+Delos
+Heraklion
+Chania
+Agios Nikolaos
+Rethymno
+Karpathos
+Symi
+Kalymnos
+Leros
+Samos
+Chios
+Lesbos
+Mytilene
+Lemnos
+Thessaloniki
+Kavala
+Volos
+Skiathos
+Skopelos
+Alonissos
+Corinth Canal
+Dardanelles
+Canakkale
+Gallipoli peninsula
+Marmaris
+Fethiye
+Antalya
+Alanya
+Kas
+Kemer
+Dikili
+Cesme
+Bosphorus
+Sinop
+Trabzon
+Samsun
+Varna
+Burgas
+Nessebar
+Constanta
+Odessa
+Yalta
+Sevastopol
+Sochi
+Batumi
+Larnaca
+Limassol
+Paphos
+Famagusta
+Beirut
+Lebanon
+Tel Aviv
+Jaffa
+Port Said Egypt
+Ismailia
+Suez
+Aqaba Jordan
+Muscat Oman
+Kish Island
+Abu Dhabi UAE
+Doha Qatar
+Manama
+Hamad Port
+Dubai Marina
+Jeddah Saudi Arabia
+Norwegian fjords
+Geirangerfjord
+Sognefjord
+Hardangerfjord
+Nordfjord
+Lysefjord
+Eidfjord
+Olden
+Skjolden
+Molde
+Kristiansund
+Trondheim
+Bodo
+Lofoten Islands
+Leknes
+Svolvaer
+Narvik
+Harstad
+Hammerfest
+Honningsvag
+Kirkenes
+Longyearbyen
+Spitsbergen
+Bear Island
+Jan Mayen
+Kristiansand
+Arendal
+Haugesund
+Flaam Norway
+Gothenburg
+Visby
+Gotland
+Helsingborg
+Malmo
+Ystad
+Karlskrona
+Kalmar
+Mariehamn
+Aland Islands
+Turku
+Kotka
+Saint Petersburg Russia
+Kaliningrad
+Saaremaa
+Ventspils
+Liepaja
+Gdynia
+Sopot
+Szczecin
+Rostock
+Lubeck
+Travemunde
+Bremerhaven
+Wismar
+Sassnitz
+Rugen
+Bornholm
+Ronne
+Skagen
+Fredericia
+Odense
+Esbjerg
+Frederikshavn
+Helsingor
+Elsinore
+Thorshavn
+Klaksvik
+Reykjavik
+Isafjordur
+Seydisfjordur
+Grundarfjordur
+Djupivogur
+Husavik
+Heimaey
+Westman Islands
+Nuuk
+Qaqortoq
+Ilulissat
+Sisimiut
+Kangerlussuaq
+Narsarsuaq
+Paamiut
+Disko Bay
+Northwest Passage
+Baffin Island
+Iqaluit
+Pond Inlet
+Resolute
+Churchill
+Lerwick
+Kirkwall
+Stornoway
+Isle of Skye
+Portree
+Tobermory
+Oban
+Iona
+Fort William
+Inverness
+Invergordon
+Aberdeen
+Dundee
+Rosyth
+Leith
+South Queensferry
+Greenock
+Glasgow
+Isle of Arran
+Belfast Northern Ireland
+Bangor
+Holyhead
+Fishguard
+Milford Haven
+Cardiff
+Bristol
+Falmouth England
+Fowey
+Plymouth
+Torquay
+Dartmouth
+Portland England
+Weymouth
+Isle of Wight
+Cowes
+Portsmouth
+Dover
+Harwich
+Tilbury
+Greenwich
+Newcastle
+North Shields
+Hull
+Scilly Isles|isles of scilly
+Saint Mary's
+Jersey
+Saint Helier
+Saint Peter Port
+Sark
+Alderney
+Galway
+Killybegs
+Foynes
+Bantry Bay
+Dingle
+Waterford
+Dun Laoghaire
+Dublin Ireland
+Cork
+Kinsale
+Glengarriff
+Saint Malo
+Brest
+Honfleur
+Rouen
+Paris
+Dunkirk
+Zeebrugge
+Antwerp
+Ghent
+Brussels
+IJmuiden
+Cologne
+Koblenz
+Rudesheim
+Mainz
+Basel
+Strasbourg
+Budapest
+Vienna
+Bratislava
+Passau
+Melk
+Durnstein
+Nuremberg
+Regensburg
+Belgrade
+Bucharest
+Dresden
+Prague
+Berlin
+Cochem
+Bernkastel
+Trier
+Lyon
+Avignon
+Arles
+Douro Valley
+Porto Portugal
+Danube Delta
+Moscow
+Chongqing
+Three Gorges
+Aswan
+Manaus
+Iquitos
+Belem
+Santarem
+Parintins
+Ilhabela
+Buzios
+Angra dos Reis
+Ilha Grande
+Paraty
+Florianopolis
+Porto Belo
+Itajai
+Maceio
+Natal
+Ilheus
+Fernando de Noronha
+Puerto Madryn
+Ushuaia Argentina
+Beagle Channel
+Chilean fjords
+Puerto Chacabuco
+Castro
+Chiloe Island
+Puerto Natales
+Strait of Magellan
+Pio XI Glacier
+Arica
+Iquique
+Antofagasta
+Coquimbo
+La Serena
+San Antonio Chile
+Callao
+Paracas
+Pisco
+Salaverry
+Trujillo
+Manta
+Puerto Ayora
+Baltra
+San Cristobal Galapagos
+Isla de la Plata
+Cocos Island
+Isla del Coco
+Golfito
+Quepos
+Manuel Antonio
+Playa del Coco
+Guanacaste
+Puerto Vallarta Mexico
+Manzanillo
+Zihuatanejo
+Ixtapa
+Loreto
+La Paz
+Topolobampo
+Guaymas
+Todos Santos
+Isla Espiritu Santo
+Catalina
+Avalon
+Santa Cruz California
+Monterey
+Half Moon Bay
+Sausalito
+Ensenada Mexico
+Antarctic Peninsula
+Deception Island
+Paradise Bay
+Port Lockroy
+Lemaire Channel
+Neko Harbour
+Half Moon Island
+Elephant Island
+South Shetland Islands
+South Georgia
+Grytviken
+Stanley Falklands|port stanley
+Macquarie Island
+Campbell Island
+Auckland Islands

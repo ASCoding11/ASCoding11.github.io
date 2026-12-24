@@ -55,3 +55,26 @@ aerobics
 civics
 home economics
 kinetics
+classics
+acrobatics
+calisthenics|callisthenics
+dramatics
+animatronics
+logistics
+numismatics
+sphragistics
+diplomatics
+metaphysics
+aesthetics|esthetics
+hermeneutics
+dialectics
+further mathematics|further maths
+additional mathematics|additional maths
+business ethics
+media ethics
+sabermetrics
+poetics
+heuristics
+eurhythmics|eurythmics
+rhythmics
+mnemonics

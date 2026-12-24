@@ -40,3 +40,182 @@ Dolphin kick
 Funky chicken
 Spider crawl
 Scorpion
+
+[add]
+# Yoga poses.
+Crow pose|crow|bakasana
+Side crow|side crow pose
+Flying crow|flying crow pose
+Baby crow
+Half pigeon|half pigeon pose
+Sleeping pigeon
+Flying pigeon
+Bird of paradise|bird of paradise pose
+Horse stance|horse pose|horse riding stance
+Tiger pose
+Gorilla pose
+Seal pose
+Caterpillar pose
+Hummingbird pose
+Partridge pose
+King cobra
+Lion's breath|lions breath
+Cat camel|cat camel stretch
+# Exercises and gym moves.
+Dead bug
+Frog pump|frog pumps
+Frog crunch
+Frog press
+Frog burpee
+Clamshell|clam|clams
+Spider curl
+Gorilla row
+Seal row
+Pelican curl
+Penguin crunch
+Starfish jump|starfish
+Kangaroo jump
+Shrimp squat
+Dragon pistol squat
+Dolphin push up|dolphin push-up
+Dragon walk
+Bear hold
+Crab hold
+Pilates seal
+Monkey vault|kong vault
+Cat balance
+Skin the cat
+# Gymnastics, skating, cheer and ballet.
+Stag leap|stag jump|stag
+Wolf jump
+Wolf turn
+Sheep jump
+Flying camel
+Butterfly twist
+Saut de chat
+Saut de biche
+Pas de poisson
+Cabriole
+# Dances.
+Roger Rabbit
+Penguin|the penguin
+The Horse
+The Frog
+The Alligator|the gator
+Bunny hug
+Kangaroo dip
+Eagle rock
+# Martial arts.
+Crane stance
+Tiger claw
+Snake fist
+Eagle claw
+Leopard style|leopard fist
+Dragon style
+Crane style
+Dragon claw
+Bear paw
+Crane's beak|cranes beak
+Phoenix eye fist
+White crane spreads its wings
+Grasp the bird's tail|grasp the birds tail|grasp the sparrows tail
+Snake creeps down
+Golden rooster stands on one leg|golden rooster
+Repulse the monkey|repulse monkey
+Part the wild horse's mane|part the wild horses mane
+Embrace tiger return to mountain
+Five animal frolics
+Macaco
+Rabo de arraia
+Voo do morcego
+Crocodile sweeps its tail
+Kani basami|crab scissors
+Tsubame gaeshi|swallow counter
+# Wrestling and grappling.
+Bear hug|bearhug
+Boston crab
+Monkey flip
+Tiger suplex
+Tiger driver
+Tiger bomb
+Dragon suplex
+Dragon sleeper
+Dragon screw
+Butterfly suplex
+Octopus hold
+Cobra clutch
+Cobra twist
+Scorpion deathlock
+Snake eyes
+Cattle mutilation
+Liontamer|lion tamer
+Gator roll
+Crab ride
+Duck under
+Spider guard
+Spider web
+Octopus guard
+Worm guard
+Anaconda choke
+Turtle position
+Dogfight
+# Other sports.
+Duck dive
+Turtle roll
+Pig dog|pigdog
+Flea flicker
+Spider 2 Y banana|spider 2y banana
+Bear front|46 bear
+Snake dribble
+Seal dribble
+Duck hook
+Worm burner
+Birdie
+Condor
+Turkey
+Bulldogging|steer wrestling
+Goat tying
+Mutton busting
+Brass monkey
+Iguana mount
+Bird's nest|birds nest
+Chicken salad
+Walk the dog
+Centipede
+Scorpion freeze
+# More animal-named moves.
+Flying lizard
+Peacock feather pose|pincha mayurasana
+Tadpole pose
+Ostrich walk
+Butterfly crunch
+Funky Penguin
+Swallow dive
+Half Boston crab|half crab
+Tiger stance
+White snake spits venom
+Black tiger steals heart
+Tiger tail kick
+Dragon tail sweep
+Leopard paw
+Monkey fist
+Snake hand
+Tiger mouth
+Macaquinho
+Gazelle
+Bat hang
+Eagle defense
+Tamedog
+Herringbone
+Snaking
+Capriole
+Pas de biche
+Cat's cradle|cats cradle
+Dog bite
+Golden duck
+Ostrich
+Buzzard
+Crab crawl
+Seal push-up|seal push up
+Shrimp escape
+Goose step

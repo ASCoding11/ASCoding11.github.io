@@ -37,3 +37,216 @@ furikake
 old bay
 truffle
 brown butter
+
+[add]
+Buffalo|buffalo sauce
+Sour cream and chive
+Honey mustard
+Sweet and salty
+Butter toffee
+Cheddar ranch
+Key lime pie|key lime
+Lemon
+Orange
+Watermelon
+Blueberry
+Banana
+Mango
+Pineapple
+Cherry cola
+Root beer
+Cream soda
+Butterscotch
+Praline|pecan praline
+Almonds
+Hazelnut
+Pistachios
+Cashews
+Macadamia nuts
+Walnuts
+Sunflower seeds
+Pumpkin seeds
+Chia seeds
+Hemp seeds
+Trail mix
+Dried cranberries
+Raisins
+Butterscotch chips
+Mocha
+Coffee
+Espresso
+Matcha
+Chai
+Vanilla
+Cake batter
+Cheesecake
+Banana split
+Apple pie
+Caramel apple
+Candy apple
+Churro
+Snickerdoodle
+Sugar cookie
+Doritos
+Flamin Hot
+Takis
+Crushed potato chips|potato chips
+Honey BBQ
+Sweet chili
+Teriyaki
+Kimchi
+Gochujang
+Ghost pepper
+Habanero
+Chipotle
+Carolina Reaper
+Salsa
+Mac and cheese
+Pepperoni
+Garlic parmesan
+Garlic butter
+Sour cream
+Cool ranch
+Jalapeno popper
+Buffalo ranch
+Smoked salt
+Maple bacon
+Bacon cheddar
+Hot honey
+Honey roasted
+Cracker Jack
+Fiddle Faddle
+Poppycock
+Moose Munch
+Crunch 'n Munch|crunch n munch
+Smartfood
+Popcorn salt|butter salt
+Canola oil
+Avocado oil
+Bacon grease
+Duck fat
+Lard
+Margarine
+Clarified butter
+Lawry's|lawrys seasoned salt
+Mrs. Dash|mrs dash
+Cheese powder
+Kernel Season's|kernel seasons
+MSG
+Chaat masala
+Masala
+Peri peri
+Salted egg
+Seaweed|nori
+Sesame oil
+Miso butter
+Ube
+Pandan
+Black sesame
+Yuzu
+Chamoy
+Lucas|lucas candy powder
+Tapatio
+Valentina
+Cholula
+Frank's RedHot|franks red hot
+Tabasco
+Ketchup
+Sweet and sour
+Pickle juice
+Sun-dried tomato|sun dried tomato
+Pesto
+Garlic herb
+Rosemary garlic
+Lemon herb
+Elote|street corn
+Jalapeno ranch
+Spicy cheddar
+Brie
+Rice Krispie treat|rice krispie treats
+Hot chocolate
+Eggnog
+Candy corn
+Pumpkin
+Funfetti
+Unicorn
+Zebra popcorn|zebra
+White chocolate drizzle
+Dark chocolate drizzle
+Butterfinger
+Heath bar|heath
+Rolo
+Milky Way
+3 Musketeers|three musketeers
+Sour Patch Kids
+Swedish Fish
+Sno-Caps|sno caps
+Goobers
+Whoppers
+Hot Tamales
+Mike and Ike|mike and ikes
+Jelly Belly|jelly beans
+Starburst
+Lemonheads
+Peanut M&Ms|peanut m and ms
+Fritos
+Cheez-Its|cheez its
+Goldfish
+Bugles
+Chex
+Froot Loops
+Lucky Charms
+Golden Grahams
+Cocoa Puffs
+Dried fruit
+Freeze-dried strawberries|freeze dried strawberries
+Vanilla bean
+Bourbon caramel
+Maple pecan
+Molasses
+Corn syrup
+Jell-O|jello|jello powder
+Kool-Aid|kool aid
+Pixy Stix
+Smoked cheddar
+Cheddar bacon ranch
+Ghost pepper cheddar
+Movie butter topping
+Caramel corn
+Almond Roca
+Pecan pie
+Sweet potato pie
+Lemon zest
+Orange zest
+Lime zest
+Fresh herbs
+Scallions|green onion
+Bacon bits
+Crushed nuts
+Chopped peanuts
+Brown sugar cinnamon
+Apple cinnamon
+Strawberry shortcake
+Mint chocolate chip|mint chip
+Birthday sprinkles
+Cocoa nibs
+Malt powder|malted milk
+Ovaltine
+Milo
+Horlicks
+Whoppers malted milk balls
+Kettle corn spice
+Chili crisp
+Lao Gan Ma
+Shichimi
+Ranch powder
+Hidden Valley ranch
+Cheetos dust|cheeto dust
+Hot Cheetos dust
+Chili oil
+Harissa
+Berbere
+Dukkah
+Ras el hanout
+Baharat
+Chimichurri

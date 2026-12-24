@@ -47,6 +47,11 @@ kyrgyzstan
 # too. That is 4 of 26.
 
 [add]
+Hayastan
+Cymru
+Hrvatska
+Druk Yul
+Misr
 # Bharat is the other official name of India (its constitution opens "India, that is Bharat") and is used in
 # English there. Only A.
 Bharat

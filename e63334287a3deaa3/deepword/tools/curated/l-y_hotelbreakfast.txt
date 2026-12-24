@@ -42,3 +42,376 @@ hard boiled eggs
 smoked salmon
 english muffin
 muesli
+
+[add]
+scrambled eggs
+egg station
+boiled eggs
+sunny side up eggs
+over easy eggs
+egg whites
+liquid eggs
+powdered eggs
+breakfast potatoes
+roasted potatoes
+pork sausage links
+sausage patties
+chicken sausage
+veggie sausage
+breakfast links
+sliced ham
+salami
+prosciutto
+smoked turkey
+pastrami
+roast beef
+sliced cheese
+swiss cheese
+cheddar cheese
+brie
+gouda
+edam
+camembert
+cheese platter
+cheese cubes
+string cheese
+babybel
+butter pats
+margarine
+jam packets
+marmalade
+strawberry jam
+grape jelly
+apricot jam
+honey packets
+honeycomb
+syrup packets
+maple syrup cups
+peanut butter cups
+nutella packets
+cream cheese packets
+whipped butter
+white toast
+whole wheat toast
+sourdough toast
+rye toast
+multigrain bread
+white bread
+brown bread
+pumpernickel
+bread rolls
+kaiser rolls
+dinner rolls
+pretzel rolls
+croissant
+mini croissants
+pain au chocolat
+pain aux raisins
+almond croissant
+danish pastries
+cheese danish
+apple turnover
+cinnamon swirl
+bear claw
+cruller
+glazed donuts
+mini muffins
+blueberry muffins
+banana muffins
+corn muffins
+lemon poppy seed muffin
+pound cake
+loaf cake
+cereal dispenser
+cereal bar
+granola bar
+breakfast bar
+nature valley bar
+yogurt cups
+greek yogurt cups
+yoplait yogurt
+activia
+vanilla yogurt
+strawberry yogurt
+plain yogurt
+yogurt toppings
+chia pudding
+overnight oats
+steel cut oats
+instant oatmeal packets
+oatmeal toppings
+brown sugar oatmeal
+cream of rice
+farina
+grits bar
+fresh fruit
+fruit bowl
+whole fruit
+sliced fruit
+cut fruit
+melon slices
+berries
+fruit cocktail
+canned peaches
+canned pears
+stewed prunes
+dried fruit
+dried apricots
+dried cranberries
+nuts
+almonds
+walnuts
+pecans
+sunflower seeds
+pumpkin seeds
+chia seeds
+flax seeds
+coconut flakes
+chocolate chips
+sprinkles
+waffle batter
+waffle iron
+belgian waffle
+pancake batter
+mini pancakes
+silver dollar pancakes
+pancake toppings
+blueberry pancakes
+chocolate chip pancakes
+french toast casserole
+french toast sticks
+crepe station
+egg white omelette
+western omelette
+cheese omelette
+veggie omelette
+ham and cheese omelette
+breakfast tacos
+breakfast quesadilla
+breakfast bowl
+egg sandwich
+sausage biscuit
+bacon biscuit
+biscuits
+sausage gravy
+country gravy
+chicken fried steak
+corned beef
+breakfast steak
+grilled tomatoes
+fried tomatoes
+fried mushrooms
+sauteed mushrooms
+sauteed spinach
+black pudding
+white pudding
+bubble and squeak
+hash brown patties
+potato wedges
+fried rice
+steamed rice
+noodles
+fried noodles
+udon
+soba
+pho
+dumplings
+bao
+spring rolls
+pickles
+pickled vegetables
+kimchi
+natto
+grilled fish
+grilled salmon
+tamagoyaki
+nori sheets
+tofu
+seaweed salad
+umeboshi
+rice porridge
+curry
+dal
+idli
+dosa
+sambar
+chutney
+paratha
+poori
+upma
+poha
+roti
+naan
+chapati
+beans
+refried beans
+black beans
+tortillas
+salsa verde
+pico de gallo
+guacamole
+sour cream
+chilaquiles
+tamales
+empanadas
+arepas
+plantains
+fried plantains
+cuban bread
+churros
+pan dulce
+conchas
+cheese blintzes
+pierogi
+cucumber
+sliced cucumbers
+sliced tomatoes
+tomato slices
+olives
+hummus
+feta
+labneh
+pita
+falafel
+halloumi
+baba ganoush
+salad bar
+green salad
+lettuce
+peppers
+onions
+jalapenos
+shredded cheese
+salsa cups
+hot sauce bottles
+tabasco
+sriracha
+ketchup packets
+mustard packets
+salt and pepper
+sugar packets
+sweetener packets
+splenda
+equal
+sweet n low
+stevia
+creamer
+coffee creamer
+half and half
+non dairy creamer
+almond milk
+oat milk
+soy milk
+skim milk
+whole milk
+2 percent milk
+lactose free milk
+coffee machine
+coffee urn
+espresso machine
+decaf
+espresso
+cappuccino
+latte
+americano
+iced coffee
+cold brew
+tea bags
+green tea
+black tea
+herbal tea
+chamomile tea
+earl grey
+english breakfast tea
+peppermint tea
+hot water
+iced tea
+juice dispenser
+orange juice machine
+grapefruit juice
+pineapple juice
+tomato juice
+v8
+grape juice
+cranberry juice cocktail
+fruit punch
+lemonade
+water pitcher
+infused water
+lemon water
+cucumber water
+sparkling water
+smoothie station
+green smoothie
+protein shake
+plates
+bowls
+cups
+mugs
+saucers
+silverware
+forks
+knives
+spoons
+napkins
+trays
+tongs
+ladle
+serving spoons
+sneeze guard
+chafing dishes
+heat lamps
+sterno
+warming trays
+toaster oven
+conveyor toaster
+egg cooker
+microwave
+ice machine
+juice glasses
+coffee cups
+to go cups
+lids
+stir sticks
+straws
+paper plates
+plastic utensils
+syrup dispenser
+batter dispenser
+waffle cups
+tables and chairs
+booths
+tv
+news on tv
+newspaper
+usa today
+breakfast hours sign
+room number
+meal voucher
+breakfast ticket
+hostess
+server
+chef
+omelette chef
+cook
+staff
+bus boy
+cleaner
+other guests
+kids
+families
+business travelers
+tourists
+long line
+crowded room
+empty trays
+refills
+seconds
+to go box
+continental breakfast
+full breakfast
+buffet line
+hot breakfast
+cold breakfast
+free breakfast
+complimentary breakfast

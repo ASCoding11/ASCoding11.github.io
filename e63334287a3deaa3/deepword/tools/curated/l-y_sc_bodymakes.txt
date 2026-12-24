@@ -41,3 +41,168 @@ keratin
 goosebumps
 hiccups
 plasma
+
+[add]
+Urine|pee
+Poop|feces|stool|poo
+Mucus
+Breast milk|milk|mothers milk
+Colostrum
+Estrogen|oestrogen
+Testosterone
+Progesterone
+Thyroid hormone
+Triiodothyronine|t3
+Aldosterone
+Erythropoietin|epo
+Parathyroid hormone|pth
+Somatostatin
+Cholecystokinin|cck
+Motilin
+GLP-1|glucagon like peptide
+Peptide YY
+Adiponectin
+Resistin
+Orexin|hypocretin
+Enkephalins
+Anandamide
+Endocannabinoids
+Prostaglandins
+Leukotrienes
+Bradykinin
+Heparin
+Surfactant
+Cerumen
+Intestinal juice
+Chyme
+Chyle
+Cerebrospinal fluid|csf
+Aqueous humor|aqueous humour
+Vitreous humor|vitreous humour
+Amniotic fluid
+Pleural fluid
+Pericardial fluid
+Peritoneal fluid
+Ketones|ketone bodies
+Pyruvate
+Hydrogen peroxide
+Hydrogen sulfide
+Biliverdin
+Urobilin
+Stercobilin
+Bile salts|bile acids
+Creatine
+Carnitine
+Coenzyme Q10|coq10
+Glutathione
+Heme|haem
+Ferritin
+Transferrin
+Hepcidin
+C-reactive protein|crp
+Complement proteins
+Cytokines
+Interleukins
+Tumor necrosis factor|tnf
+Immunoglobulin A|iga
+Immunoglobulin G|igg
+Immunoglobulin M|igm
+Immunoglobulin E|ige
+Lysozyme
+Defensins
+Mucin
+Pepsinogen
+Chymotrypsin
+Elastase
+Maltase
+Sucrase
+Nuclease
+Lipoproteins
+HDL|good cholesterol
+LDL|bad cholesterol
+Triglycerides
+Fatty acids
+Glycerol
+Steroids
+Calcitriol
+Substance P
+Neuropeptide Y
+BDNF|brain derived neurotrophic factor
+Nerve growth factor
+Growth factors
+IGF-1|insulin like growth factor
+HCG|human chorionic gonadotropin
+Relaxin
+FSH|follicle stimulating hormone
+LH|luteinizing hormone
+TSH|thyroid stimulating hormone
+ACTH|adrenocorticotropic hormone
+Melanocyte stimulating hormone
+Atrial natriuretic peptide|anp
+Angiotensin
+Kisspeptin
+Thymosin
+DHEA
+Pregnenolone
+Androgens
+Glucocorticoids
+Glycine
+Neurons|nerve cells
+Skin cells
+Fat cells
+Osteoblasts
+Osteoclasts
+Keratinocytes
+Melanocytes
+Natural killer cells
+Plasma cells
+Memory cells
+Dendritic cells
+Mast cells
+Scar tissue
+Corns
+Blood vessels
+Capillaries
+Muscle fibers
+Body hair
+Arm hair
+Leg hair
+Peach fuzz
+Lanugo
+Blackheads
+Whiteheads
+Cysts
+Gallstones
+Tonsil stones
+Sputum
+Water
+Chemicals
+Bicarbonate
+Placenta
+Fever
+Inflammation
+Swelling
+Immunity
+Dentin
+Connective tissue
+Ligaments
+Tendons
+Brain cells
+Electrical signals
+Lactate
+Gastric mucus
+Goose bumps
+Zits
+Earwax|ear wax
+Cortisone
+Hyaluronic acid
+Bone cells
+Baby teeth
+Adult teeth
+Wisdom teeth
+Body fat
+Belly fat
+Muscle mass
+Calcium deposits
+Blood sugar
+Heat energy

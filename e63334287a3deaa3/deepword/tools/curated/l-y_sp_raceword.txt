@@ -45,3 +45,580 @@ paddock
 brickyard
 oversteer
 drs
+
+[add]
+Pace lap
+Cool down lap
+Out lap
+In lap
+Installation lap
+Hot lap
+Flying lap
+Push lap
+Banker lap
+Qualifying lap
+Q2
+Pole sitter
+Polesitter
+Front row lockout
+Grid penalty
+Grid girl
+Pit entry
+Pit exit
+Pit lane speed limit
+Pit limiter
+Pit window
+Pit box
+Pit stall
+Double stack
+Tire warmers|tyre blankets
+Compound
+Tire compound
+Inters
+Full wets
+Treaded tires
+Bias ply
+Radials
+Pick up
+Blistering
+Tire wear
+Tire pressure
+Camber
+Toe
+Caster
+Ride height
+Rake
+Plank
+Skid block
+Porpoising
+Bouncing
+Ground effect
+Venturi tunnels
+Beam wing
+Endplate
+Gurney flap
+Bargeboard
+Turning vanes
+Air intake
+Airbox
+Engine cover
+Shark fin
+T wing
+Wheel tether
+Wheel nut
+Center lock
+Rim
+Brake disc
+Brake caliper
+Brake pads
+Brake bias
+Brake balance
+Brake fade
+Carbon brakes
+Brake by wire
+Engine mapping
+Engine modes
+Fuel mix
+Lift and coast
+Fuel saving
+Fuel load
+Fuel flow
+Fuel cell
+Fuel rig
+Fuel mileage
+Short shifting
+Heel and toe
+Double clutching
+Launch control
+Traction control
+Anti lock brakes|ABS
+Power steering
+Steering rack
+Sequential gearbox
+Dog box
+Limited slip differential|differential
+Diff
+Drive shaft
+Axle
+Wheelbase
+Track width
+Weight distribution
+Ballast
+Minimum weight
+Wind tunnel
+CFD
+Aero package
+High downforce
+Low downforce
+Drag reduction system
+DRS zone
+DRS detection point
+Push to pass
+Overtake button
+Attack mode
+Fan boost
+Boost
+Nitrous|nitrous oxide|NOS
+Supercharger
+Turbocharger
+Wastegate
+Blow off valve
+Intercooler
+Turbo lag
+Anti lag
+Backfire
+Flames
+Rev limiter
+Redline
+Torque
+Power to weight
+Top speed
+Speed trap
+Terminal velocity
+Elapsed time
+Reaction time
+Burnout box
+Staging
+Pre stage
+Tree
+Red light
+Bracket racing
+Dial in
+Breakout
+Holeshot
+Wheelie bar
+Parachute
+Nitromethane
+Top Fuel
+Pro Stock
+Funny car body
+Pro Mod
+Eighth mile
+Drag strip
+Dragstrip
+Burn out
+Smoky burnout
+Drift car
+Handbrake turn|handbrake
+E brake
+Clutch kick
+Feint
+Scandinavian flick
+Pendulum turn
+Power slide
+Tandem drift
+Angle
+Counter steer|countersteer
+Opposite lock
+Four wheel drift
+Late apex
+Early apex
+Turn in point
+Braking point
+Brake marker
+Trail braking
+Threshold braking
+Exit speed
+Corner entry
+Mid corner
+Corner exit
+Racing line ideal
+Line
+Inside line
+Outside line
+Cutback
+Switchback
+Crossover move
+Slingshot
+Bump draft
+Tandem draft
+Push draft
+Side draft
+Aero push
+Loose
+Tight
+Wedge
+Track bar
+Spring rubber
+Round of wedge
+Stage one
+Stage two
+Stage points
+Playoffs
+Chase for the Cup
+Championship 4
+Cup Series
+Xfinity Series
+Truck Series
+Busch Series
+Winston Cup
+Sprint Cup
+Monster Energy Cup
+Next Gen car
+Car of Tomorrow
+Restrictor plate
+Plate racing
+Superspeedway racing
+Short track
+Intermediate track
+Tri oval
+Dogleg
+Frontstretch
+Backstretch
+Turn four
+Infield
+Infield care center
+Garage area
+Hauler
+Transporter
+Motorhome lot
+Team owner
+Owner points
+Charter
+Rookie
+Rookie stripe
+Rookie of the year
+Yellow stripe
+Lucky dog
+Free pass
+Wave around
+Beneficiary rule
+Green white checkered
+Overtime line
+Choose rule
+Cone
+Bump and run
+Crash and burn
+Rollover
+Barrel roll
+Flip
+Airborne
+Into the wall
+Kissed the wall
+Wall riding
+Hail Melon
+Spun
+Stall
+Tank slapper
+Highside
+Lowside
+Crash out
+Out of fuel
+Blowout
+Puncture
+Flat tire
+Slow puncture
+Debris
+Oil on track
+Track position
+Clean air
+Dirty air wake
+Gap
+Interval
+Delta
+Delta time
+Laps down
+Lap down
+Photo finish
+Dead heat
+Margin of victory
+Checkers
+Win the pole
+Pole award
+Second row
+Back of the grid
+Last row
+Pit lane start
+Start from the pits
+Penalty points
+Super license
+Superlicence
+Reprimand
+Five second penalty
+Ten second penalty
+Grid drop
+Disqualified|DSQ
+DNS
+DNQ
+Classified
+Unclassified
+Mechanical failure
+Gearbox failure
+Hydraulics
+Power unit
+ICE
+Turbo failure
+Battery failure
+Electrical failure
+Brake failure
+Suspension failure
+Fuel pressure
+Water pressure
+Oil pressure
+Engine temperature
+Coolant
+Antifreeze
+Racing fuel
+Ethanol
+E85
+Methanol
+Avgas
+Octane
+Leaded fuel
+Fuel injection
+Carburetor
+Intake manifold
+Headers
+Muffler
+Straight pipes
+Cams
+Pistons
+Crankshaft
+Valve
+Valve float
+Camshaft
+Flywheel
+Spark plug
+Ignition
+Kill switch
+Starter
+Push start
+Bump start
+Cold tires
+Weaving
+Tire scrub
+Tire fire
+Rubbered in
+Green track
+Track evolution
+Grip level
+Track temperature
+Ambient temperature
+Weather radar
+Rain delay
+Rain out
+Wet race
+Dry line
+Standing water
+Aquaplaning|hydroplaning
+Spray
+Night race
+Twilight race
+Floodlights
+Endurance race
+24 hour race
+Stint
+Double stint
+Triple stint
+Driver change
+Co driver change
+Night stint
+Hypercar
+LMP1
+LMP2
+LMP3
+GTE
+GT3
+GT4
+GTP
+DPi
+Prototype
+Sports car
+Sportscar
+Supercars
+Super GT
+Super Formula
+DTM
+BTCC
+WTCC
+WEC
+IMSA
+WRC
+Rallycross race
+Dakar
+Special stage
+Stage rally
+Liaison
+Service park
+Time control
+Shakedown
+Power stage
+Recce
+Hairpin bend
+Jump
+Yump
+Crest
+Ford crossing
+Water splash
+Gravel stage
+Tarmac stage
+Snow stage
+Studded tires
+Joker lap
+Superpole
+Hyperpole
+Shootout
+Fast Five
+Firestone Fast Six
+Bump day
+Bubble
+Last row party
+Carb day
+Indy 500 milk
+Borg Warner
+Baby Borg
+Victory circle
+Winner's circle
+Champagne spray
+Champagne shower
+Rosewater
+Shoey
+Laurel wreath
+Garland
+Checkered flag wave
+Flagman
+Flag stand
+Starter's stand
+Race control
+Clerk of the course
+Race director
+Stewards' room
+FIA
+NASCAR officials
+Tech inspection
+Scrutineering
+Parc ferme
+Weigh in
+Tire allocation
+Engine allocation
+Cost cap
+Budget cap
+Aero testing
+Testing ban
+Pre season testing
+Shakedown day
+Simulator driver
+Reserve driver
+Test driver
+Development driver
+Third driver
+Sim racing
+Go karting
+Kart track
+Rental kart
+Shifter kart
+Arrive and drive
+Sprint
+Feature race
+Heat race
+Main event
+Last chance qualifier
+Dash
+Trophy dash
+Dirt track
+Clay oval
+Late model
+Modified
+Micro sprint
+Winged sprint car
+Wingless sprint
+Slide job
+Cushion
+Rim riding
+Running the top
+Running the bottom
+High groove
+Low groove
+Second groove
+Groove
+Multi groove track
+Degree of banking
+Superspeedway draft
+Big One crash
+Sponsor decals
+Car number
+Paint scheme
+Throwback scheme
+Hood sponsor
+Primary sponsor
+Pit sign
+Fuel can
+Gas man
+Catch can man
+Jackman
+Tire changer
+Tire carrier
+Front tire changer
+Rear tire changer
+Over the wall crew
+Pit crew coach
+Hand signals
+Radio check
+Engineer
+Data engineer
+Performance engineer
+Chief mechanic
+Car chief
+Crew
+Team manager
+Factory team
+Works team
+Customer team
+Privateer
+Satellite team
+Engine supplier
+Power unit supplier
+Constructor team
+Midfield
+Top team
+Midfield battle
+Battle for the lead
+Wheel to wheel
+Side by side
+Three wide
+Four wide
+Door to door
+Nose to tail
+Bumper to bumper
+Tenths
+Split times
+Timing screen
+Transponder
+Timing loop
+Live timing
+Leaderboard
+Standings
+Points leader
+Championship leader
+Title fight
+Title decider
+Clinch
+Season finale
+Season opener
+Triple header
+Double header
+Race weekend
+Practice session
+FP1
+FP2
+FP3
+Sprint qualifying
+Sprint shootout
+Race day
+Lights to flag
+Grand slam
+Hat trick
+Maiden win
+Rookie win
+Podium finish
+Top five
+Top ten
+Points finish
+Bonus point
+Fastest lap point
+Driver of the day
+Hard charger
+Most laps led
+Laps led
+Leader circle
+Wire to wire

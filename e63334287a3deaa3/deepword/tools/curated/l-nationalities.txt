@@ -721,6 +721,249 @@ Khanty
 Mansi
 Gozitan
 
+# ---- third pass: more peoples, regional and state demonyms, and short names people give
+Arab|arabian
+Persian
+Bedouin
+Druze
+Copt|coptic
+Yazidi|yezidi
+Swahili
+Tigrinya|tigrinya people
+Luo
+Luhya
+Kalenjin
+Kamba
+Tutsi
+Hutu
+Herero
+Himba
+San|bushmen
+Khoikhoi|khoekhoe
+Ovambo|owambo
+Bemba
+Chewa
+Sukuma
+Chaga|chagga
+Kanuri
+Tiv
+Ijaw
+Efik
+Ibibio
+Edo|bini
+Fon
+Mossi
+Dogon
+Bambara
+Serer
+Soninke
+Temne
+Mende
+Kpelle
+Bakongo|kongo
+Luba
+Lunda
+Ovimbundu
+Makua|makhuwa
+Tagalog
+Visayan|bisaya
+Ilocano
+Cebuano
+Kapampangan
+Igorot
+Dayak
+Iban
+Minangkabau
+Bugis
+Batak
+Sundanese
+Madurese
+Toraja
+Lao
+Mon
+Rakhine|arakanese
+Chin
+Isan
+Gujarati
+Marathi
+Telugu
+Kannadiga
+Malayali
+Odia|oriya
+Bihari
+Rajasthani
+Haryanvi
+Garhwali
+Kumaoni
+Dogra
+Konkani
+Manipuri|meitei
+Mizo
+Khasi
+Bodo
+Newar
+Sherpa
+Gurkha|gorkha
+Tharu
+Muhajir
+Brahui
+Saraiki
+Hakka
+Hokkien
+Teochew
+Sichuanese
+Hunanese
+Taishanese
+Han|han chinese
+Zhuang
+Hui
+Miao
+Yi
+Bai
+Dai
+Garifuna
+Miskito
+Taino
+Arawak
+Carib|kalinago
+Guna|kuna
+Embera
+Wayuu
+Yanomami
+Shipibo
+Ashaninka
+Kichwa
+Mixtec
+Zapotec
+Nahua|nahuatl
+Otomi
+Purepecha|tarascan
+Raramuri|tarahumara
+Yaqui
+Huichol|wixarika
+Tzotzil
+Kiche|k'iche
+Kaqchikel
+Comanche
+Cheyenne
+Blackfoot
+Crow
+Pawnee
+Osage
+Shoshone
+Ute
+Paiute
+Pueblo
+Zuni
+Tlingit
+Haida
+Yupik
+Aleut|unangan
+Dene
+Mi'kmaq|mikmaq
+Algonquin
+Wendat|huron
+Oneida
+Seneca
+Onondaga
+Cayuga
+Tuscarora
+Lenape|delaware people
+Shawnee
+Potawatomi
+Menominee
+Ho-Chunk|winnebago
+Dakota
+Arapaho
+Kiowa
+Nez Perce
+Salish
+Chinook
+Tohono O'odham|tohono oodham
+Aboriginal Australian|aboriginal|aborigine
+Torres Strait Islander
+Marquesan
+Futunan
+Alabamian
+Alaskan
+Arizonan
+Arkansan
+Californian
+Coloradan
+Delawarean
+Floridian
+Idahoan
+Illinoisan
+Hoosier|indianan
+Iowan
+Kansan
+Kentuckian
+Louisianian|louisianan
+Mainer
+Marylander
+Michigander|michiganian
+Minnesotan
+Mississippian
+Missourian
+Montanan
+Nebraskan
+Nevadan
+New Hampshirite
+New Jerseyan|new jerseyite
+New Mexican
+New Yorker
+North Carolinian
+North Dakotan
+Ohioan
+Oklahoman
+Oregonian
+Pennsylvanian
+Rhode Islander
+South Carolinian
+South Dakotan
+Tennessean
+Utahn|utahan
+Vermonter
+Virginian
+Washingtonian
+West Virginian
+Wisconsinite
+Wyomingite
+Albertan
+British Columbian
+Manitoban
+New Brunswicker
+Nova Scotian
+Ontarian
+Prince Edward Islander
+Saskatchewanian
+Yukoner
+Nunavummiut
+Labradorian
+Queenslander
+Tasmanian
+Victorian
+Western Australian
+South Australian
+Territorian
+Carioca
+Paulista
+Gaucho
+Porteño|porteno
+Kiwi
+Scot|scots
+Yank|yankee
+Canuck
+Scouser|liverpudlian
+Geordie
+Cockney
+Londoner
+Parisian
+Dubliner
+Glaswegian
+Viennese
+Berliner
+
 [drop]
 # Country names from the data that duplicate a nationality the list has (their names move to it under [add]), and
 # two that are not nationalities at all.

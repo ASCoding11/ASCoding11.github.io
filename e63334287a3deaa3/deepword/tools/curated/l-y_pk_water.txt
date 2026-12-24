@@ -41,3 +41,25 @@ Corsola
 Dondozo
 Barboach
 Clamperl
+
+[add]
+Urshifu|Rapid Strike Urshifu|Urshifu Rapid Strike
+Castform|Rainy Castform|Castform Rainy Form
+Wash Rotom|Rotom Wash
+Paldean Tauros|Aqua Breed Tauros|Tauros Aqua Breed
+Wellspring Mask Ogerpon|Ogerpon Wellspring|Wellspring Ogerpon
+Hisuian Samurott
+Mega Blastoise
+Mega Gyarados
+Mega Swampert
+Mega Slowbro
+Mega Sharpedo
+Primal Kyogre
+Origin Palkia|Palkia Origin Forme
+Ash-Greninja|Ash Greninja
+Gigantamax Blastoise
+Gigantamax Lapras
+Gigantamax Kingler
+Gigantamax Inteleon
+Gigantamax Drednaw
+Hero Palafin|Palafin Hero Form

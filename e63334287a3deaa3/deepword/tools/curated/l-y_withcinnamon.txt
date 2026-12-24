@@ -36,3 +36,504 @@ babka
 monkey bread
 speculaas
 cincinnati chili
+
+[add]
+moussaka
+pastitsio
+stifado
+kokkinisto
+galaktoboureko
+baklava
+kataifi
+diples
+melomakarona
+loukoumades
+bougatsa
+soutzoukakia
+yiouvetsi
+kapama
+Cincinnati-style chili
+Skyline Chili
+Gold Star Chili
+chili con carne
+mole poblano
+picadillo
+chiles en nogada
+arroz con leche
+capirotada
+marranitos
+cajeta
+atole
+champurrado de chocolate
+Mexican hot chocolate
+Abuelita
+Ibarra chocolate
+ponche navideño
+canelazo
+colada morada
+api morado
+mazamorra morada
+arroz zambito
+picarones
+leche asada
+suspiro limeño
+arroz con dulce
+tembleque
+coquito
+majarete
+arroz con coco
+habichuelas con dulce
+mazamorra
+natilla
+aguapanela con canela
+torrejas
+torrijas
+leche frita
+crema catalana
+mantecados
+polvorones
+roscos
+pestiños
+rosquillas
+sangria
+pastéis de nata|pastel de nata
+arroz doce
+filhoses
+sonhos
+rabanadas
+canjica
+quentão
+vinho quente
+mulled wine
+glühwein
+glogg
+bisschopswijn
+wassail
+hot toddy
+hot buttered rum
+Tom and Jerry
+eggnog latte
+Fireball whisky
+Goldschläger
+Hot Damn
+cinnamon schnapps
+Aftershock
+Jägermeister
+Becherovka
+spiced rum
+Captain Morgan
+Kraken rum
+Sailor Jerry
+apple cider sangria
+apple pie moonshine
+apple pie shot
+cinnamon toast crunch shot
+churro shot
+Zombie cocktail
+Don's Spices
+cinnamon syrup
+cinnamon simple syrup
+falernum
+Jamaican sorrel
+sorrel drink
+mauby
+Jamaican spice bun
+bun and cheese
+Jamaican Easter bun
+Jamaican curry
+jerk chicken
+jerk seasoning
+curry powder
+Jamaican rum cake
+black cake
+Caribbean black cake
+fruit cake
+Christmas cake
+Christmas pudding
+plum pudding
+figgy pudding
+mince pies
+mincemeat
+hot cross buns
+Chelsea bun
+lardy cake
+Eccles cake
+Banbury cake
+simnel cake
+bara brith
+Welsh cakes
+teacakes
+bread and butter pudding
+apple crumble
+apple charlotte
+apple turnover
+mulled cider punch
+apple cider donuts
+cider donuts
+apple fritters
+apple dumplings
+apple strudel
+Apfelstrudel
+Apfelkuchen
+Zimtschnecken
+Franzbrötchen
+Lebkuchen
+Spekulatius
+Printen
+Aachener Printen
+Dominosteine
+Stollen
+Christstollen
+Elisenlebkuchen
+Gewürzkuchen
+Milchreis
+Linzer torte
+Zwetschgenkuchen
+Pflaumenkuchen
+plum cake
+Bratapfel
+kanelsnegle
+wienerbrød
+lefse
+kanelbolle
+skillingsboller
+korvapuusti
+piparkakut
+pepparkakor
+kanelknut
+mjukpepparkaka
+pryaniki
+Tula pryanik
+sbiten
+charlotka
+szarlotka
+piernik
+pierniczki
+perník
+trdelník|trdelnik
+chimney cake
+kürtőskalács|kurtoskalacs
+baklava turkish
+sütlaç
+aşure|ashure
+Noah's pudding
+salep
+sahlep
+boza
+tavuk göğsü
+kazandibi
+iç pilav
+meghli
+qatayef
+umm ali
+koshari
+kofta
+kibbeh
+kafta
+mujaddara
+maqluba
+kabsa
+machboos
+mandi
+Hyderabadi biryani
+pulao
+pilaf
+shirin polo
+fesenjan
+harira
+lamb tagine
+chicken tagine with apricots
+seffa
+sellou
+chebakia
+mrouzia
+berbere
+doro wat
+niter kibbeh
+pilau
+pilau masala
+Zanzibar pilau
+koeksisters
+melktert
+milk tart
+cape malay curry
+pumpkin fritters
+masala chai
+rogan josh
+korma
+butter chicken
+vindaloo
+nihari
+haleem
+dum aloo
+rajma
+keema
+malai kofta
+shahi paneer
+paneer butter masala
+yakhni pulao
+bisi bele bath
+Sri Lankan curry
+black curry
+lamprais
+nasi briyani
+kari kambing
+massaman curry
+char siu
+lu rou fan
+master stock
+lu wei
+tea eggs
+Sichuan hot pot
+peking duck
+five spice chicken
+lo bak
+bo kho|Vietnamese beef stew
+yakgwa
+hotteok
+yaksik
+cinnamon tea Korean|gyepi-cha
+yatsuhashi
+nikki ame|Japanese nikki
+cinnamon mochi
+bandrek
+snickerdoodle bars
+cinnamon bars
+apple bars
+pumpkin bars
+carrot cake bars
+spice bars
+molasses cookies
+oatmeal raisin cookies
+oatmeal cookies
+hermits
+joe froggers
+Moravian cookies
+shoofly pie
+apple pan dowdy
+apple brown betty
+apple slump
+apple cobbler
+peach pie
+pear crisp
+blackberry cobbler
+bread pudding
+Indian pudding
+cinnamon raisin bread
+cinnamon swirl bread
+cinnamon raisin bagel
+cinnamon raisin English muffin
+Cinnabon
+Cinnabon roll
+Cinnabon Delights
+Cinnamon Melts
+cinnamon pretzel bites
+cinnamon Toaster Strudel
+Brown Sugar Cinnamon Pop-Tarts
+Frosted Brown Sugar Cinnamon Pop-Tarts
+Cinnamon Crunch
+Cinnamon Burst Cheerios
+Apple Jacks
+Cinnamon Frosted Flakes
+Cracklin' Oat Bran
+Mini-Wheats cinnamon
+apples and cinnamon oatmeal
+baked oatmeal
+cinnamon smoothie
+banana bread smoothie
+apple pie smoothie
+cinnamon granola
+cinnamon almond butter
+Biscoff spread
+cookie butter
+cinnamon sugar
+cinnamon honey butter
+cinnamon whipped cream
+cinnamon whipped butter
+cinnamon roll icing
+cinnamon cream cheese frosting
+cinnamon glaze
+cinnamon streusel
+snickerdoodle cupcakes
+cinnamon roll pancakes
+cinnamon roll waffles
+cinnamon roll French toast
+French toast sticks
+French toast casserole
+monkey bread muffins
+cinnamon pull-apart bread
+cinnamon swirl coffee cake
+sour cream coffee cake
+Entenmann's crumb cake
+Hostess cinnamon streusel cake
+Teddy Grahams
+Annie's cinnamon bunnies
+Big Red gum
+Trident cinnamon
+Dentyne Fire
+Orbit cinnamint
+cinnamon jelly beans
+cinnamon toothpicks
+cinnamon hard candy
+cinnamon lollipops
+cinnamon imperials
+cinnamon apples
+dried apples with cinnamon
+cinnamon almonds
+candied pecans
+glazed walnuts
+Nuts 4 Nuts
+spiced pumpkin seeds
+cinnamon pita chips
+cinnamon tortilla chips
+dessert nachos
+cinnamon crisps
+sopaipilla chips
+fruit salsa with cinnamon chips
+cinnamon chips
+cinnamon roll dip
+pumpkin dip
+cinnamon yogurt
+cinnamon cream liqueur
+RumChata
+Bailey's Apple Pie
+Kahlua Pumpkin Spice
+horchata liqueur
+cinnamon whiskey
+Jack Daniel's Tennessee Fire
+cinnamon vodka
+Smirnoff Cinna-Sugar Twist
+apple pie vodka
+spiced punch
+caramel apple cider
+cinnamon dolce latte
+Chestnut Praline Latte
+Pumpkin Cream Cold Brew
+Brown Sugar Oatmilk Shaken Espresso
+Apple Crisp Oatmilk Macchiato
+Dunkin' Pumpkin Swirl
+Dunkin' Cinnamon Sugar Pumpkin Latte
+McDonald's Apple Pie
+Arby's apple turnover
+Dairy Queen Cinnamon Roll Blizzard
+Cinnamon Toast Crunch Blizzard
+Pumpkin Pie Blizzard
+cinnamon dessert pizza
+Papa John's Cinnamon Pull Aparts
+Little Caesars Cinnamon Loaded Crazy Bread
+IHOP Cinn-A-Stack pancakes
+Denny's Cinnamon Roll Pancakes
+Texas Roadhouse cinnamon butter
+cinnamon sugar bagel
+zucchini muffins
+carrot muffins
+morning glory muffins
+pumpkin muffins
+apple muffins
+snickerdoodle muffins
+cinnamon sugar muffins
+doughnut muffins
+cinnamon swirl muffins
+pumpkin scones
+apple scones
+chai scones
+cinnamon chip scones
+cinnamon roll bread
+cinnamon babka buns
+cardamom buns
+cinnamon knots
+cinnamon twist bread
+cinnamon star bread
+cinnamon sugar pull apart
+cinnamon sugar pie crust cookies
+pie crust cookies
+cinnamon pinwheels
+elephant ears pastry
+cinnamon crisps pastry
+cinnamon kringle
+cannoli cream
+panforte
+pan pepato
+cartellate
+mostaccioli
+pastiera
+cassata
+butternut squash soup
+pumpkin soup
+mulligatawny
+Moroccan lentil soup
+Moroccan chickpea stew
+Moroccan carrot salad
+Greek tomato sauce
+Cincinnati spaghetti
+three-way chili
+kotopoulo kokkinisto
+sweet potato fries with cinnamon
+cranberry sauce
+mango chutney
+apple chutney
+pear chutney
+tomato chutney
+mole sauce
+pickled beets
+pickled peaches
+spiced peaches
+watermelon rind pickles
+pickling spice
+tzimmes
+carrot tzimmes
+noodle kugel
+charoset
+haroset
+mandelbrot
+honey cake
+lekach
+apple cake Jewish
+cinnamon challah
+kabuli pulao
+cinnamon lassi
+masala milk
+cinnamon kombucha
+cinnamon apple water
+cinnamon honey water
+Yogi tea
+Tazo chai
+Oregon Chai
+cinnamon rooibos
+mulled tea
+Russian tea
+friendship tea
+spiced tea
+rizogalo|ryzogalo
+ginger snaps|gingersnaps
+sholeh zard|shole zard|sholezard
+kashmiri kahwa|kahwa
+chicken tikka masala|tikka masala
+chana masala|chole
+pav bhaji masala|pav bhaji
+watalappan|wattalappam
+beef rendang|rendang
+couscous tfaya|tfaya
+pastilla|bastilla|b'stilla
+spekkoek|lapis legit
+red-cooked pork|hong shao rou
+palo|kai palo
+Chinese five spice|five spice powder
+Taiwanese beef noodle soup|niu rou mian
+coney sauce|Coney Island hot dog sauce
+fried apples|Cracker Barrel fried apples
+cinnamon crunch bagel|Panera cinnamon crunch bagel
+pumpkin loaf|Starbucks pumpkin loaf
+honey buns|Little Debbie Honey Buns
+Oatmeal Creme Pie|Little Debbie Oatmeal Creme Pies
+Cini Minis|Burger King Cini Minis
+Cinna Stix|Domino's Cinna Stix
+red hot cinnamon apples
+golden milk|haldi doodh
+turmeric latte|golden latte
+Bengal Spice tea|Celestial Seasonings Bengal Spice
+Hot Cinnamon Spice tea|Harney & Sons Hot Cinnamon Spice
+Pizza Hut Cinnabon Mini Rolls
+Pillsbury cinnamon rolls
+Moravian sugar cake
+Good Earth Original|Good Earth tea

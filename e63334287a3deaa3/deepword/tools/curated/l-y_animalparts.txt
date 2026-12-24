@@ -45,3 +45,247 @@ Mandibles
 Swim bladder
 Exoskeleton
 Baleen
+
+[add]
+Ossicones
+Horn sheath
+Antler velvet
+Pedicle
+Throat pouch
+Vocal sac
+Parotoid gland
+Toe pads
+Lamellae
+Chromatophores
+Fin rays
+Ventral fin
+Finlets
+Keel
+Electroreceptors
+Labyrinth organ
+Weberian apparatus
+Gas bladder|air bladder
+Rostrum
+Saw
+Sword
+Cephalofoil
+Gill slits
+Gill filaments
+Illicium
+Denticles|dermal denticles
+Ocelli
+Corbicula|pollen basket
+Honey stomach
+Wax glands
+Tympanum|tympanal organ
+Cerci
+Maxillary palps
+Labial palps
+Prolegs
+Hind wings
+Forewings
+Wing scales
+Tarsal claws
+Pulvilli
+Arolium
+Stridulatory organ
+Malpighian tubules
+Chelae
+Antennules
+Uropods
+Pleopods
+Walking legs
+Maxillipeds
+Gastric mill
+Tail fan
+Cephalopod beak
+Hectocotylus
+Funnel
+Gladius|squid pen
+Cuttlebone
+Statocysts
+Water vascular system
+Madreporite
+Aristotle's lantern|aristotles lantern
+Pedicellariae
+Bell
+Pneumatophore
+Float
+Uropygial gland|preen gland
+Pygostyle
+Alula
+Flight feathers
+Contour feathers
+Secondary feathers
+Zygodactyl feet
+Brood pouch
+Train
+Ear tufts
+Facial disc
+Throat sac
+Salt glands
+Carpal pad
+Retractable claws
+Vibrissae
+Osteoderms
+Bony plates
+Flukes|tail flukes
+Cloven hooves
+Chestnut
+Ergot
+Dock
+Forelock
+Stifle
+Gaskin
+Coronet band
+Rhinarium
+Nose leaf
+Epipubic bones
+Reticulum
+Omasum
+Abomasum
+Prehensile tongue
+Ischial callosities
+Tail tuft
+Hood
+Spectacle|brille
+Parietal eye|third eye
+Detachable tail
+External gills
+Venom spur
+Duck bill
+Castor glands
+Flat tail|paddle tail
+Temporal gland|musth gland
+Dewlap fan|throat fan
+Crusher claw
+Pectines
+Book gills
+Three hearts
+Six legs
+Eight arms
+Wing claws
+Bushy tail
+Undercoat
+Guard hairs
+Head crest
+Tail spikes
+Dorsal spines
+Venomous spines
+Stingray barb
+Suction disc
+Bioluminescent organs
+Rhino horn
+Narwhal tusk
+Ever growing incisors
+Sticky tongue
+Pollen sacs
+Feathery antennae
+Clubbed antennae
+Beetle horn
+Fish scales
+Snake fangs
+Hyoid horns
+Crop milk gland
+Gills on the outside
+Shell plates
+Molting skin
+Swim fins
+Bat wings
+Insect wings
+Bird wings
+Ram horns|curled horns
+Bull horns
+Goat horns
+Antelope horns
+Buffalo horns
+Horn buds
+Moose antlers
+Elk antlers
+Deer antlers
+Reindeer antlers
+Fluffy tail
+Rat tail
+Scaly tail
+Fish tail
+Peacock tail
+Kangaroo tail
+Beaver tail
+Curly tail|corkscrew tail
+Stumpy tail
+Saber teeth|sabre teeth
+Multiple rows of teeth
+Pharyngeal teeth
+Pharyngeal jaws
+Hinged fangs
+Venom fangs
+Slime coat|mucus coat
+Poison glands
+Thick hide
+Winter coat
+Slit pupils
+Horizontal pupils
+W shaped pupils
+Eyeshine
+Eight eyes
+Hundreds of legs
+Opposable big toe
+Grasping feet
+Suction toes
+Rete mirabile
+Hepatopancreas
+Green gland
+Siphuncle
+Chambered shell
+Crystalline style
+Fat body
+Nephridia
+Five hearts
+Hemolymph
+Pyloric caeca
+Spiral valve
+Topknot
+Hooked beak
+Cheek flanges
+Star nose
+Crochets
+Osmeterium
+Urticating hairs
+Raptorial forelegs
+Digging claws
+Stag beetle mandibles
+Sucker mouth
+Hollow bones
+Lobed toes
+Filoplumes
+Powder down
+Semiplumes
+Prehensile lips
+Callosities
+Interdigital glands
+Preorbital glands
+Tarsal glands
+Metatarsal glands
+Tail flag
+Movable ears
+Armor plates|armadillo shell
+Regenerating tail|regrowing tail
+Turret eyes
+Projectile tongue|ballistic tongue
+Muscular foot
+Five arms
+Eversible stomach
+Body segments
+Spicules
+Osculum
+Bioluminescent lure
+Glowing spots
+Long snout
+Scaly skin
+Sticky feet
+Suction cups
+Ten arms
+Spiky skin
+Webbed wings
+Feathered tail
+Pincer claws

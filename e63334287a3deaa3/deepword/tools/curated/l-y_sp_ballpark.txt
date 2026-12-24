@@ -45,3 +45,325 @@ Field of Dreams
 Forbes Field
 Tokyo Dome
 Doubleday Field
+
+[add]
+Crosley Field
+League Park
+Griffith Stadium
+Cleveland Municipal Stadium|cleveland stadium
+Metropolitan Stadium
+Milwaukee County Stadium|county stadium
+Riverfront Stadium|cinergy field
+Veterans Stadium|the vet
+Kingdome
+Astrodome
+Exhibition Stadium
+Olympic Stadium|montreal olympic stadium
+Jarry Park
+Arlington Stadium
+Globe Life Park|ballpark in arlington|rangers ballpark in arlington
+Hubert H Humphrey Metrodome|metrodome
+Turner Field
+Atlanta Fulton County Stadium|fulton county stadium
+Hiram Bithorn Stadium
+Seals Stadium
+Los Angeles Memorial Coliseum|la coliseum
+Colt Stadium
+Kansas City Municipal Stadium
+Baker Bowl
+Hilltop Park
+Huntington Avenue Grounds
+South End Grounds
+Bennett Park
+Washington Park
+West Side Grounds|west side park
+Redland Field
+Sicks Stadium
+Mile High Stadium
+Sutter Health Park|raley field
+Monterrey Baseball Stadium|estadio de beisbol monterrey
+Estadio Latinoamericano
+Estadio Quisqueya
+Estadio Cibao
+Estadio Tetelo Vargas
+Estadio Francisco Micheli
+Estadio Rod Carew
+Estadio Nacional de Panama
+Estadio Hermanos Serdan
+Estadio Panamericano
+Estadio Fernando Valenzuela|estadio sonora
+Estadio Chevron
+Estadio Teodoro Mariscal
+Estadio Emilio Ibarra
+Estadio Luis Aparicio
+Estadio Jose Bernardo Perez
+Estadio Antonio Herrera Gutierrez
+Estadio Alfonso Chico Carrasquel
+Estadio Isidoro Garcia
+Estadio Francisco Montaner
+Estadio Roberto Clemente
+Estadio Yldefonso Sola Morales
+Estadio Juan Ramon Loubriel
+Nagoya Dome|vantelin dome
+Kyocera Dome Osaka|osaka dome
+Fukuoka PayPay Dome|fukuoka dome
+Belluna Dome|seibu dome
+Mazda Stadium|mazda zoom zoom stadium hiroshima
+Yokohama Stadium
+Rakuten Mobile Park Miyagi|miyagi stadium
+Sapporo Dome
+ZOZO Marine Stadium|chiba marine stadium
+Hotto Motto Field Kobe
+Hiroshima Municipal Stadium
+Osaka Stadium
+Nishinomiya Stadium
+Fujiidera Stadium
+Kawasaki Stadium
+Heiwadai Stadium
+Tokyo Stadium
+Jamsil Baseball Stadium
+Sajik Baseball Stadium
+Incheon SSG Landers Field|munhak baseball stadium
+Suwon KT Wiz Park
+Daejeon Hanbat Baseball Stadium
+Mokdong Baseball Stadium
+Dongdaemun Stadium
+Taipei Dome
+Tianmu Baseball Stadium
+Taipei Municipal Baseball Stadium
+Chengcing Lake Baseball Stadium
+Douliu Baseball Stadium
+Hsinchu Municipal Baseball Stadium
+Neptunus Familiestadion
+Peoria Sports Complex
+Salt River Fields at Talking Stick
+Scottsdale Stadium
+Hohokam Stadium
+Ed Smith Stadium
+CoolToday Park
+Hammond Stadium
+Roger Dean Chevrolet Stadium|roger dean stadium
+Clover Park
+CACTI Park of the Palm Beaches|ballpark of the palm beaches
+TD Ballpark
+BayCare Ballpark|spectrum field|bright house field
+Publix Field at Joker Marchant Stadium|joker marchant stadium
+Charlotte Sports Park
+Osceola County Stadium
+Holman Stadium
+Space Coast Stadium
+Chain of Lakes Park
+Fort Lauderdale Stadium
+Coca Cola Park
+PNC Field
+NBT Bank Stadium
+Innovative Field|frontier field
+Huntington Park
+Fifth Third Field
+Victory Field
+AutoZone Park
+Truist Field|bbt ballpark
+Durham Bulls Athletic Park
+Harbor Park
+Polar Park
+Principal Park|sec taylor stadium
+Werner Park
+Rio Grande Credit Union Field|isotopes park
+Southwest University Park
+Dell Diamond
+Constellation Field
+Chickasaw Bricktown Ballpark
+Greater Nevada Field
+Chukchansi Park
+Prince Georges Stadium
+Peoples Natural Gas Field
+UPMC Park
+Dunkin Park
+Delta Dental Stadium
+Hadlock Field
+Mirabito Stadium
+TD Bank Ballpark
+Dickey Stephens Park
+ONEOK Field
+Hammons Field
+Riders Field|dr pepper ballpark
+Whataburger Field
+Nelson W Wolff Municipal Stadium|wolff stadium
+AT&T Field
+Trustmark Park
+Blue Wahoos Stadium
+Regions Field
+Montgomery Riverwalk Stadium|riverwalk stadium
+Fluor Field
+Dow Diamond
+Parkview Field
+Four Winds Field
+ABC Supply Stadium
+Neuroscience Group Field at Fox Cities Stadium|fox cities stadium
+Modern Woodmen Park
+Classic Park
+Joseph L Bruno Stadium
+Gesa Stadium
+LoanMart Field
+Excite Ballpark
+Banner Island Ballpark
+Recreation Park
+John Thurman Field
+Lake Elsinore Diamond
+Grainger Stadium
+Five County Stadium
+Segra Stadium
+Segra Park
+Joseph P Riley Jr Park|the joe
+Bowman Field
+Dodd Stadium
+Ballpark at Harbor Yard
+Arvest Ballpark
+Momentum Bank Ballpark
+Lindquist Field
+Lawrence Dumont Stadium
+Coolray Field
+Daniel S Frawley Stadium
+Arthur W Perdue Stadium|perdue stadium
+Harry Grove Stadium
+Leidos Field at Ripken Stadium|ripken stadium
+Carilion Clinic Field|salem memorial ballpark
+Bank of the James Stadium|lynchburg city stadium
+Municipal Stadium Hagerstown
+Maimonides Park|mcu park|keyspan park
+Richmond County Bank Ballpark
+Heritage Financial Park|dutchess stadium
+Medlar Field at Lubrano Park|medlar field
+FirstEnergy Stadium|first energy stadium reading
+Clipper Magazine Stadium
+WellSpan Park
+Regency Furniture Stadium
+Grayson Stadium|historic grayson stadium
+Bosse Field
+Hamtramck Stadium
+Luther Williams Field
+War Memorial Stadium
+Jack Russell Memorial Stadium
+Bowen Field
+Calfee Park
+League Stadium
+Joe W Davis Stadium
+Hinchliffe Stadium
+Bush Stadium
+Lane Field
+Gilmore Field
+Oaks Park
+Multnomah Stadium
+Ponce de Leon Park
+Russwood Park
+Sulphur Dell
+Hartwell Field
+Greenlee Field
+Dyckman Oval
+Alex Box Stadium
+Dudy Noble Field
+Swayze Field
+Baum Walker Stadium
+Lindsey Nelson Stadium
+Foley Field
+Sewell Thomas Stadium
+Founders Park
+Doug Kingsmore Stadium
+Jackie Robinson Stadium
+Dedeaux Field
+Sunken Diamond
+Evans Diamond
+Goss Stadium
+Husky Ballpark
+Blair Field
+Goodwin Field
+Anteater Ballpark
+UFCU Disch Falk Field|disch falk field
+Olsen Field at Blue Bell Park|olsen field
+Dan Law Field
+Reckling Park
+Lupton Stadium
+Baylor Ballpark
+L Dale Mitchell Park
+Tointon Family Stadium
+Hoglund Ballpark
+Bart Kaufman Field
+Ray Fisher Stadium
+Bill Davis Stadium
+Siebert Field
+Haymarket Park
+Boshamer Stadium
+Doak Field
+David F Couch Ballpark
+Russ Chandler Stadium
+Frank Eck Stadium
+Shipley Field
+Bainton Field
+Illinois Field
+Rocky Miller Park
+Duane Banks Field
+Eck Stadium
+Smith Wills Stadium
+Pete Taylor Park
+Eddie Stanky Field
+Volunteer Stadium
+Carl E Stotz Field
+ShoreTown Ballpark|firstenergy park lakewood
+Provident Bank Park|palisades credit union park
+Skylands Stadium
+Ozinga Field
+Wintrust Field
+GCS Ballpark
+Truist Stadium
+Hank Aaron Stadium
+LP Frans Stadium
+Keesler Federal Park|mgm park
+Atlantic Union Bank Park
+121 Financial Ballpark|vystar ballpark|baseball grounds of jacksonville
+Valley Strong Ballpark
+Funko Field
+Ron Tonkin Field
+Kindrick Legion Field
+Elfstrom Stadium
+Yakima County Stadium
+Pelicans Ballpark
+Fifth Third Ballpark
+Day Air Ballpark|fifth third field dayton
+Cooley Law School Stadium|jackson field lansing
+Whitaker Bank Ballpark
+Bowling Green Ballpark
+Lake Olmstead Stadium
+SRP Park
+State Mutual Stadium
+AdventHealth Stadium
+Russell C King Field
+Joe L Reed Field
+Hunter Wright Stadium
+Heritage Park Colonie
+Damaschke Field
+Muzzy Field
+New Britain Stadium
+Beehive Field
+Yale Field
+Fraser Field
+Dozer Park
+Corn Crib
+Cashman Field
+Tucson Electric Park|kino veterans memorial stadium
+Pohlman Field
+Warner Park
+Simmons Field
+Point Stadium
+Dwyer Stadium
+Falcon Park
+Bill Meyer Stadium
+Herschel Greer Stadium|greer stadium
+Tim McCarver Stadium
+Cobb Field
+Dehler Park
+Ogren Park Allegiance Field
+Melaleuca Field
+Brent Brown Ballpark
+Pringles Park
+Billy Hebert Field
+Kokomo Municipal Stadium

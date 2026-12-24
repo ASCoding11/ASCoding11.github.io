@@ -78,8 +78,8 @@ omuras whale
 
 [add]
 # Missing whales
-Pygmy killer whale|pigmy killer whale
-Cuvier's beaked whale|cuviers beaked whale|goose-beaked whale|cuvier's whale|cuvier beaked whale
+Pygmy killer whale|pigmy killer whale|feresa
+Cuvier's beaked whale|cuviers beaked whale|goose-beaked whale|cuvier's whale|cuvier beaked whale|ziphius
 # Well-known fossil whales (the data has Basilosaurus only under its translated name, King Lizard)
 King Lizard|basilosaurus
 Livyatan|livyatan melvillei|leviathan melvillei
@@ -113,6 +113,254 @@ amazon river dolphin|pink dolphin|amazon dolphin
 baiji|chinese river dolphin
 ganges river dolphin|ganges dolphin
 harbour porpoise|common porpoise
+
+# Third pass: fossil whale genera and families, orca ecotypes, regional populations and subspecies, old names
+Aetiocetus
+Janjucetus
+Mammalodon
+Cetotherium
+Squalodon
+Kentriodon
+Zygorhiza
+Protocetus
+Maiacetus
+Remingtonocetus
+Kutchicetus
+Georgiacetus
+Eurhinodelphis
+Odobenocetops
+Brygmophyseter
+Acrophyseter
+Zygophyseter
+Aulophyseter
+Orycterocetus
+Scaldicetus
+Llanocetus
+Mystacodon
+Coronodon
+Fucaia
+Herpetocetus
+Piscobalaena
+Pelocetus
+Eobalaenoptera
+Balaenula
+Eschrichtioides
+Albicetus
+Ankylorhiza
+Waipatia
+Xiphiacetus
+Pachycetus
+Cynthiacetus
+Saghacetus
+Chrysocetus
+Ocucajea
+Babiacetus
+Gaviacetus
+Takracetus
+Qaisracetus
+Artiocetus
+Dalanistes
+Andrewsiphius
+Attockicetus
+Ichthyolestes
+Nalacetus
+Himalayacetus
+Peregocetus
+Eomysticetus
+Micromysticetus
+Tokarahia
+Kekenodon
+Notocetus
+Squalodelphis
+Prosqualodon
+Agorophius
+Simocetus
+Ashleycetus
+Olympicetus
+Echovenator
+Cotylocara
+Xenorophus
+Albertocetus
+Inermorostrum
+Parapontoporia
+Pliopontos
+Brachydelphis
+Isthminia
+Ischyrorhynchus
+Zarhachis
+Pomatodelphis
+Hemisyntrachelus
+Etruridelphis
+Astadelphis
+Australodelphis
+Messapicetus
+Ninoziphius
+Nazcacetus
+Archaeoziphius
+Tusciziphius
+Globicetus
+Ziphirostrum
+Choneziphius
+Africanacetus
+Hoplocetus
+Physeterula
+Diaphorocetus
+Idiorophus
+Placoziphius
+Kogiopsis
+Scaphokogia
+Aegyptocetus
+Carolinacetus
+Natchitochia
+Eocetus
+Pappocetus
+Supayacetus
+Basiloterus
+Basilotritus
+Platyosphys
+Mirocetus
+Maiabalaena
+Sitsqwayk
+Morawanocetus
+Chonecetus
+Borealodon
+Salishicetus
+Metopocetus
+Parietobalaena
+Diorocetus
+Thinocetus
+Cophocetus
+Isanacetus
+Pinocetus
+Aglaocetus
+Tiphyocetus
+Mixocetus
+Plesiocetus
+Herentalia
+Uranocetus
+Archaebalaenoptera
+Protororqualus
+Diunatans
+Fragilicetus
+Incakujira
+Miobalaenoptera
+Balaenella
+Morenocetus
+Peripolocetus
+Titanocetus
+Joumocetus
+Nannocetus
+Cetotheriopsis
+Yamatocetus
+Waharoa
+Mauicetus
+Horopeta
+Whakakai
+Tohoraata
+Matapanui
+Otekaikea
+Papahu
+Awamokoa
+Austrosqualodon
+Phoberodon
+Sachalinocetus
+Delphinodon
+Atocetus
+Liolithax
+Rudicetus
+Lophocephalus
+Lamprolithax
+Hadrodelphis
+Macrokentriodon
+Albireo
+Semirostrum
+Brabocetus
+Numataphocoena
+Haborophocoena
+Piscolithax
+Septemtriocetus
+Salumiphocaena
+Auroracetus
+Indocetus
+Rayanistes
+Archaeocete|archaeoceti|ancient whale
+Squalodont|shark-toothed dolphin|shark toothed whale
+Cetothere|cetotheriid
+Protocetid|protocetid whale
+Remingtonocetid
+Pakicetid
+Ambulocetid
+Basilosaurid
+Aetiocetid
+Mammalodontid
+Kentriodontid
+Eurhinodelphinid
+Toothed mysticete
+Bigg's killer whale|transient killer whale|transient orca|biggs orca
+Resident killer whale|resident orca|southern resident orca|southern resident killer whale
+Offshore killer whale|offshore orca
+Type D killer whale|type d orca|subantarctic killer whale
+Type A killer whale
+Type B killer whale|pack ice killer whale
+Type C killer whale|ross sea killer whale
+Antarctic blue whale|true blue whale
+Northern blue whale
+Chilean blue whale
+Northern Indian Ocean blue whale
+Northern fin whale
+Southern fin whale
+Patagonian fin whale
+North Pacific fin whale
+Northern sei whale
+Eden's whale|edens whale
+Dwarf minke whale
+Common minke whale|north atlantic minke whale|northern minke whale
+North Pacific minke whale
+North Atlantic right whale
+North Atlantic humpback whale
+Western Pacific gray whale|western gray whale|korean gray whale
+Eastern Pacific gray whale|california gray whale
+Atlantic gray whale
+Okhotsk bowhead
+Spitsbergen bowhead
+Dwarf spinner dolphin
+Central American spinner dolphin
+Gray's spinner dolphin|hawaiian spinner dolphin
+Long-snouted spinner dolphin
+Lahille's bottlenose dolphin|lahilles bottlenose dolphin
+Mesoplodont|mesoplodon|mesoplodont beaked whale
+Spotted dolphin|stenella
+Lagenorhynchus
+Cephalorhynchus
+Sotalia
+Cook Inlet beluga|cook inlet beluga whale
+St Lawrence beluga
+Bristol Bay beluga
+narwhal|narwhale
+rorqual|rorqual whale|balaenoptera
+right whale dolphin|rightwhale dolphin
+tropical bottlenose whale|longmans beaked whale|indopacetus
+beluga|white whale|sea canary|delphinapterus
+rissos dolphin|grampus
+amazon river dolphin|boto|inia|boutu
+la plata dolphin|franciscana|pontoporia
+pilot whale|blackfish|pothead whale|pothead|globicephala
+blue whale|sulphur bottom whale|sulphur bottom
+bowhead whale|arctic whale|ice whale|balaena
+ganges river dolphin|ganges susu|susu
+indus river dolphin|bhulan|indus susu
+indo pacific humpback dolphin|chinese white dolphin
+humpback|megaptera
+gray whale|eschrichtius|grey whale
+killer whale|orcinus
+sperm whale|physeter
+narwhal|monodon
+pygmy right whale|caperea
+false killer whale|pseudorca
+melon headed whale|peponocephala
+baiji|lipotes
+right whale|eubalaena
+harbour porpoise|herring hog|puffing pig
 
 [drop]
 # Cuvier's beaked whale is its own whale (added above), not a spelling of the family name

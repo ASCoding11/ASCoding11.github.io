@@ -45,3 +45,587 @@ Scotch pine|Scots pine
 cedar of Lebanon
 magnolia
 eucalyptus
+palm
+olive
+lemon
+orange
+mango
+avocado
+coconut palm
+date palm
+silver wattle
+acai palm
+camphor laurel
+betel palm
+rainbow eucalyptus
+toddy palm
+cherry laurel
+blue gum
+cabbage palmetto
+african oil palm
+parlor palm
+california fan palm
+raffia palm
+golden wattle
+chinese windmill palm
+mangrove palm
+areca palm
+canary island date palm
+yellow butterfly palm
+saw palmetto
+wattle
+fan palm
+river redgum
+cuban royal palm
+black wattle
+kentia palm
+mexican fan palm
+sugar palm
+portugal laurel
+oil palm
+dwarf date palm
+palmetto
+queen palm
+peach palm
+borassus palm
+lemonscented gum
+loneliest palm
+fishtail palm
+doum palm
+sago palm
+talipot palm
+redflower gum
+wax palm
+dwarf palmetto
+chile cocopalm
+wild date palm
+cootamundra wattle
+manna gum
+moriche palm
+royal palm
+alexandra palm
+flooded gum
+orange wattle
+carnauba palm
+south american jelly palm
+nikau palm
+sydney golden wattle
+palmyra palm
+senegal date palm
+redgum
+bottle palm
+burmese fishtail palm
+cretan date palm
+american oil palm
+australian fan palm
+african olive
+grosse licuala palm
+nut palm
+green wattle
+coastal wattle
+azores laurel
+attalea palm
+assai palm
+cabbage palm
+triangle palm
+needle palm
+butterfly palm
+bactris palm
+arecoid palms
+white gum
+snow gum
+water wattle
+leafless rock wattle
+puerto rico palmetto
+imperial palm
+latan palm
+everglades palm
+yatay palm
+tasmanian snow gum
+broadleaf peppermint gum
+narrow leaf peppermint gum
+sydney bluegum
+forest redgum
+tagua palm
+alphonso mango
+carpentaria palm
+ceroxylon palm
+arenga palm
+himalayan mango
+red latan palm
+thatch palm
+ivory nut palm
+shining gum
+mountain graygum
+barbel palm
+screw pod wattle
+fringed wattle
+salmon gum
+wights sago palm
+manila palm
+rio grande palmetto
+majestic palm
+myrtle wattle
+giant fishtail palm
+scrub palmetto
+ambositra palm
+majesty palms
+woolly butia palm
+onilahy palm
+wedge leaf wattle
+scribbly gum
+guadalupe palm
+jam wattle
+smiths eucalyptus
+bahia piassaba palm
+manarano palm
+gray gum
+silver palm
+silver leaved mountain gum
+kumaon fan palm
+fiji fan palm
+lago yojoa palm
+khasia hills fan palm
+puerto rico royal palm
+silver dollar eucalyptus
+roundleaf gum
+cedar wattle
+river peppermint gum
+glory wattle
+cloeziana gum
+ouricury palm
+two nerved wattle
+argun palm
+jumagua palm
+white eucalyptus
+thai mountain fan palm
+raosy palm
+sunkha palm
+broom wattle
+black palm
+central australian cabbage palm
+smithton peppermint gum
+bullhorn wattle
+candelabra wattle
+drummonds wattle
+sticky wattle
+wallangarra wattle
+whipstick cinnamon wattle
+western wheatbelt wattle
+deanes wattle
+downy wattle
+sinaloa hesper palm
+hainan fan palm
+maya palm
+dominican cherry palm
+alexander palm
+west african piassava palm
+blue latan palm
+mangrove date palm
+princess palm
+samoan palm
+drummonds gum
+foxtail palm
+pemba palm
+malcombers palm
+cocosoid palms
+johnstons gum
+ivory coast raphia palm
+grugru palm
+rock palm
+spinning gum
+cabbage gum
+early wattle
+goldenrain wattle
+marquesas palm
+florida silver palm
+florida thatch palm
+macarthur palm
+tumbledown gum
+wyalong wattle
+graceful wattle
+mallee wattle
+south wales wattle
+bower wattle
+tibetan sugar palm
+puerto rico silver palm
+pumbo wax palm
+manambe palm
+slaty gum
+kybean gum
+lemon flower gum
+morass cabbage palm
+yagua palm
+hop wattle
+quorn wattle
+juniper wattle
+large fruited tammin wattle
+newry golden wattle
+hills tabletop wattle
+coonavittra wattle
+creek wattle
+burdett gum
+balladonia gum
+schaffners wattle
+marble gum
+cyphosperma palm
+florida cherry palm
+risdon peppermint gum
+millstream fan palm
+urn gum
+imbricate wattle
+narrow leaf wattle
+notable wattle
+barrier range wattle
+ipot palm
+listers palm
+myola palm
+cascade palm
+tingiringi gum
+morrisbys gum
+coral gum
+joannis palm
+carossier palm
+red lemur palm
+red leaf wattle
+stony ridge wattle
+tableland wattle
+cliff date palm
+kona palm
+pondoland palm
+thief palm
+sri lankan mango
+chonta palm
+drooping wattle
+cue york gum
+weeping gum
+scarlett pear gum
+stricklands gum
+hyden blue gum
+walking stick palm
+big mountain palm
+carpoxylon palm
+fuschia gum
+red wattle
+aiphanes palm
+nicobar palm
+ghost gum
+basedows wattle
+thorn wattle
+manna wattle
+hass avocado
+vegetable ivory palms
+awl leaf wattle
+western cherry laurel
+blackbrush wattle
+silver stem wattle
+pineland wattle
+frosty wattle
+grampians gum
+sierran palm
+ramo palm
+guyana manicole palm
+kepang palm
+petermann wattle
+calappa palm
+round leaf fountain palm
+spineless wattle
+winged wattle
+solitary palm
+rattan palm
+milfoil wattle
+schotts wattle
+tasmanian bluegum
+european olive
+atherton palm
+bee wattle
+coast wattle
+prairie wattle
+montgomery palm
+feather palm
+grapefruit
+tangerine
+kumquat
+pomelo
+citron
+yuzu
+bitter orange
+lychee
+mangosteen
+loquat
+carob
+travellers palm
+bismarck palm
+texas mountain laurel
+european fan palm
+moro orange
+tarocco orange
+cara cara orange
+hamlin orange
+jaffa orange
+pineapple orange
+honey tangerine
+dancy tangerine
+temple orange
+meyer lemon
+eureka lemon
+lisbon lemon
+ponderosa lemon
+variegated pink lemon
+rough lemon
+ruby red grapefruit
+haden mango
+tommy atkins mango
+kent mango
+keitt mango
+ataulfo mango
+kesar mango
+langra mango
+dasheri mango
+chaunsa mango
+carabao mango
+nam dok mai mango
+kensington pride mango
+francis mango
+fuerte avocado
+bacon avocado
+reed avocado
+pinkerton avocado
+zutano avocado
+lamb hass avocado
+gwen avocado
+mexicola avocado
+choquette avocado
+lula avocado
+mission olive
+manzanilla olive
+kalamata olive
+arbequina olive
+picual olive
+koroneiki olive
+frantoio olive
+leccino olive
+castelvetrano olive
+picholine olive
+button mangosteen
+lemondrop mangosteen
+bush mango
+japanese loquat
+chilean wine palm
+babassu palm
+honeydew mango
+valencia pride mango
+glenn mango
+mallika mango
+banganapalli mango
+totapuri mango
+neelam mango
+himsagar mango
+sindhri mango
+anwar ratol mango
+fazli mango
+julie mango
+graham mango
+east indian mango
+bombay mango
+manila mango
+philippine mango
+irwin mango
+palmer mango
+lemon zest mango
+pickering mango
+mahachanok mango
+sweet tart mango
+coconut cream mango
+r2e2 mango
+calypso mango
+thai mango
+okrong mango
+sein ta lone mango
+sugar mango
+femminello lemon
+verna lemon
+interdonato lemon
+villafranca lemon
+primofiori lemon
+bush lemon
+sweet lemon
+ruby grapefruit
+star ruby grapefruit
+rio red grapefruit
+marsh grapefruit
+duncan grapefruit
+flame grapefruit
+thompson grapefruit
+chandler pomelo
+honey pomelo
+lane late orange
+trovita orange
+parson brown orange
+midknight orange
+salustiana orange
+shamouti orange
+pera orange
+sanguinelli orange
+acidless orange
+kishu mandarin
+gold nugget mandarin
+tango mandarin
+w murcott mandarin
+page mandarin
+fairchild mandarin
+pixie mandarin
+owari satsuma
+cleopatra mandarin
+kinnow mandarin
+nagpur orange
+nagami kumquat
+meiwa kumquat
+marumi kumquat
+hong kong kumquat
+fukushu kumquat
+grafted avocado
+brogdon avocado
+monroe avocado
+hall avocado
+simmonds avocado
+russell avocado
+sharwil avocado
+ettinger avocado
+wurtz avocado
+holiday avocado
+stewart avocado
+carmen avocado
+jim bacon avocado
+mexican avocado
+guatemalan avocado
+west indian avocado
+medjool date palm
+shasta gold mandarin
+ojai pixie tangerine
+corsican citron
+volkamer lemon
+sorrento lemon
+amalfi lemon
+femminello st teresa lemon
+improved meyer lemon
+pink eureka lemon
+bearss lemon
+yen ben lemon
+genoa lemon
+pirie mango
+rosigold mango
+nam doc mai mango
+florigon mango
+edward mango
+carrie mango
+zill mango
+badami mango
+raspuri mango
+mulgoba mango
+pairi mango
+vanraj mango
+chausa mango
+safeda mango
+gulab khas mango
+malgova mango
+imam pasand mango
+ice cream mango
+cogshall mango
+pina colada mango
+bolt mango
+fairchild mango
+duncan mango
+choc anan mango
+gem avocado
+lamb avocado
+maluma avocado
+hass variegated avocado
+sir prize avocado
+mexicola grande avocado
+del rio avocado
+day avocado
+joey avocado
+opal avocado
+puebla avocado
+kampong avocado
+catalina avocado
+pollock avocado
+booth avocado
+arbosana olive
+hojiblanca olive
+cornicabra olive
+empeltre olive
+gordal olive
+aglandau olive
+lucques olive
+taggiasca olive
+coratina olive
+moraiolo olive
+pendolino olive
+nocellara olive
+biancolilla olive
+cerasuola olive
+bella di cerignola olive
+ascolana olive
+itrana olive
+gaeta olive
+ogliarola olive
+carolea olive
+amfissa olive
+chalkidiki olive
+throumba olive
+megaritiki olive
+souri olive
+nabali olive
+barnea olive
+galega olive
+cobrancosa olive
+chemlali olive
+picholine marocaine olive
+ayvalik olive
+gemlik olive
+memecik olive
+sevillano olive
+ascolano olive
+tanche olive
+grossane olive
+oblica olive
+istarska bjelica olive
+leucocarpa olive
+chinese olive
+advance loquat
+big jim loquat
+champagne loquat
+gold nugget loquat
+mcbeth loquat
+christmas loquat
+tanaka loquat
+mogi loquat
+vista white loquat
+benlehr loquat
+wild mango
+african mango
+mauritius lychee
+brewster lychee
+hak ip lychee
+kaimana lychee
+sweetheart lychee
+emperor lychee
+groff lychee
+no mai tsze lychee
+yellow mangosteen
+seashore mangosteen
+attap palm
+buri palm
+kitul palm
+coyol palm
+macauba palm
+tucum palm
+seje palm
+bacaba palm
+jucara palm
+pejibaye palm
+sylvester date palm
+silver date palm
+wild loquat

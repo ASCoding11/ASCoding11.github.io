@@ -50,3 +50,264 @@ Skycap
 Immigration officer
 Dispatcher
 De-icer
+
+
+[add]
+Steward
+Stewardess
+Air hostess
+Cabin crew
+Cabin crew member
+Lead flight attendant
+Senior flight attendant
+Flight purser
+In-flight chef
+Galley attendant
+Sommelier
+Second officer
+Relief first officer
+Flight dispatcher
+Aircraft dispatcher
+Load controller
+Load planner
+Weight and balance agent
+Ramp supervisor
+Ramp controller
+Apron controller
+Ground controller
+Tower controller
+Approach controller
+Clearance delivery controller
+Flight data assistant
+Air traffic assistant
+Flight service specialist
+Aeronautical information officer
+Airfield operations specialist
+Airside operations officer
+Wildlife control officer
+Falconer
+Aircraft mechanic
+Airframe and powerplant mechanic|A&P mechanic
+Aircraft maintenance engineer
+Line maintenance technician
+Engine mechanic
+Sheet metal technician
+Aircraft painter
+Aircraft cabin cleaner
+Aircraft interior technician
+Upholsterer
+Avionics engineer
+Aircraft inspector
+Quality inspector
+Non-destructive testing technician
+Hydraulics technician
+Tire technician
+Composite technician
+Aircraft welder
+Aircraft refueler
+Fuel attendant
+Into-plane fueler
+Fuel farm operator
+Lavatory service agent|lav truck driver
+Water service agent
+Aircraft cleaner
+Aircraft groomer
+De-icing technician
+Deicer truck driver
+Catering truck driver
+Caterer
+Airline caterer
+Flight kitchen chef
+Baggage screener
+Baggage scanner operator
+Bag tagger
+Baggage service agent
+Baggage runner
+Lost luggage agent
+Ticket counter agent
+Airline agent
+Customer service representative
+Passenger service agent
+Transfer desk agent
+Special assistance agent
+Unaccompanied minor escort
+Ticketing agent
+Sales agent
+Revenue manager
+Airline marketer
+Frequent flyer agent
+Call center agent
+Kiosk attendant
+Queue attendant
+Line attendant
+Cart driver
+Electric cart driver
+Jet bridge operator
+Jetway operator
+Aircraft tow driver
+Tug operator
+Airstair driver
+Shuttle driver
+Shuttle bus driver
+Train operator
+People mover operator
+Parking enforcement officer
+Traffic controller
+Curbside agent
+Curbside check-in agent
+Porter
+Luggage porter
+Cart collector
+Trolley collector
+Airport police
+Airport firefighter
+Crash rescue firefighter
+Aircraft rescue firefighter
+Security officer
+Bomb technician
+Explosive detection dog handler
+K9 officer
+Customs agent
+Border officer
+Border agent
+Immigration agent
+Passport control officer
+Federal air marshal
+Sky marshal
+Agriculture specialist
+Health inspector
+Quarantine officer
+Veterinarian
+Animal handler
+Livestock handler
+Bartender
+Server
+Chef
+Line cook
+Dishwasher
+Food court worker
+Bookstore clerk
+Newsstand clerk
+Salesclerk
+Retail worker
+Store manager
+Pharmacist
+Currency exchange clerk
+Bank teller
+Hairdresser
+Barber
+Manicurist
+Spa therapist
+Nail technician
+Shoeshiner
+Housekeeper
+Hotel clerk
+Chaplain
+Doctor
+Airport doctor
+Plumber
+Carpenter
+HVAC technician
+Painter
+Baggage system technician
+Conveyor technician
+Locksmith
+Groundskeeper
+Landscaper
+Mower operator
+Runway lighting technician
+Airfield electrician
+Paving worker
+Snow removal operator
+Airport engineer
+Airport planner
+Airport director
+Terminal manager
+Duty manager
+Operations agent
+Operations controller
+Station agent
+Crew chief
+Ramp lead
+Flight operations officer
+Pilot trainer
+Simulator instructor
+Check pilot
+Ferry pilot
+Corporate pilot
+Air ambulance pilot
+Seaplane pilot
+Glider pilot
+Airline captain
+Cargo handler supervisor
+Freight forwarder
+Customs broker
+Mail handler
+Postal worker
+Courier
+Warehouse worker
+Ground handling agent
+Aircraft loader
+Cargo agent
+Dangerous goods inspector
+Security supervisor
+Checkpoint officer
+Bag checker
+Body scanner operator
+Metal detector operator
+ID checker
+Document checker
+Translator
+Public address announcer
+Information officer
+Photographer
+Window washer
+Trash collector
+Recycling worker
+Sanitation worker
+Pest controller
+Air quality technician
+Weather observer
+Flight planner
+Aviation meteorologist
+Safety officer
+Safety manager
+Security manager
+Accident investigator
+IT specialist
+Network engineer
+Software engineer
+Data analyst
+Network technician
+Lounge host
+Lounge bartender
+Airline lounge agent
+VIP host
+Greeter
+Meet and greet agent
+Customer experience agent
+Airport ambassador
+Volunteer guide
+Wheelchair pusher
+Cleaning supervisor
+Restroom attendant
+Toilet cleaner
+Recruiter
+Pilot recruiter
+Cabin service agent
+Seat mechanic
+Galley technician
+Aircraft electrician
+Propeller technician
+Rigger
+Crane operator
+Air cargo pilot
+Banner tow pilot
+Aerial photographer
+Flight medic
+Flight paramedic
+Hot air balloon pilot
+Air show pilot
+Wing walker
+Skydiver
+Smokejumper

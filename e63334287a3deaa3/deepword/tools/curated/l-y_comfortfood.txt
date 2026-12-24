@@ -43,3 +43,625 @@ shepherd's pie
 poutine
 matzo ball soup
 khichdi
+
+[add]
+Spaghetti and meatballs
+Spaghetti
+Chicken alfredo
+Chicken casserole
+Chicken spaghetti
+King ranch chicken
+Chicken tetrazzini
+Chicken divan
+Chicken cordon bleu
+Chicken kiev
+Chicken tikka masala
+Chicken korma
+Chicken curry
+Japanese curry|kare raisu
+Katsu curry
+Tonkatsu
+Chicken katsu
+Oyakodon
+Katsudon
+Gyudon
+Omurice
+Onigiri
+Okonomiyaki
+Takoyaki
+Nikujaga
+Oden
+Sukiyaki
+Shabu shabu
+Hot pot
+Mapo tofu
+Jook
+Zongzi
+Baozi|bao
+Char siu bao
+Xiaolongbao
+Potstickers
+Gyoza
+Wontons
+Mandu
+Tteokbokki
+Kimchi fried rice
+Kimchi jjigae
+Sundubu jjigae
+Doenjang jjigae
+Samgyetang
+Budae jjigae|army stew
+Japchae
+Bulgogi
+Kimbap
+Ramyeon
+Congee with egg
+Rice porridge
+Arroz caldo
+Lugaw
+Sinigang
+Tinola
+Pancit
+Lumpia
+Sopas
+Champorado
+Silog|tapsilog
+Kare kare
+Nasi goreng
+Mie goreng
+Soto ayam
+Rendang
+Nasi lemak
+Chicken rice|hainanese chicken rice
+Bak kut teh
+Khao soi
+Khao man gai
+Jok
+Tom kha gai
+Green curry
+Massaman curry
+Pad see ew
+Pad kra pao
+Bun bo hue
+Banh mi
+Com tam
+Chao ga
+Dal makhani
+Dal chawal
+Rajma chawal
+Chole bhature
+Chana masala
+Aloo paratha
+Paratha
+Naan
+Roti
+Biryani
+Pulao
+Upma
+Poha
+Idli
+Dosa
+Sambar
+Rasam rice
+Curd rice
+Pongal
+Halwa
+Gajar halwa
+Kheer
+Payasam
+Samosa
+Pakora
+Vada pav
+Pav bhaji
+Maggi noodles
+Palak paneer
+Paneer butter masala
+Aloo gobi
+Dhokla
+Kadhi chawal
+Sheera
+Haleem
+Nihari
+Korma
+Kebab and rice
+Shakshuka
+Ful medames
+Koshari
+Mujaddara
+Lentil stew
+Harira
+Tagine
+Couscous
+Fattah
+Manti
+Borek
+Lahmacun
+Kofta
+Moussaka
+Pastitsio
+Spanakopita
+Avgolemono
+Stifado
+Gemista
+Arancini
+Lasagna bolognese
+Eggplant parmesan|eggplant parm
+Chicken parm
+Gnocchi
+Polenta with ragu
+Osso buco
+Pasta fagioli|pasta e fagioli
+Ribollita
+Stracciatella soup
+Tortellini en brodo
+Pastina
+Focaccia
+Garlic knots
+Pizza rolls
+Bagel bites
+Hot pockets
+Pigs in a blanket
+Sausage rolls
+Cornish pasty|pasty
+Steak and kidney pie
+Steak pie
+Fish pie
+Chicken and mushroom pie
+Pork pie
+Scotch egg
+Bubble and squeak
+Full english breakfast
+Fry up
+Crumpets
+Scones
+Jacket potato
+Cheese on toast
+Welsh rarebit
+Cawl
+Irish stew
+Soda bread
+Boxty
+Coddle
+Stovies
+Haggis neeps and tatties
+Cullen skink
+Sticky toffee pudding
+Jam roly poly
+Treacle tart
+Apple crumble
+Crumble and custard
+Bread and butter pudding
+Christmas pudding
+Mince pies
+Trifle with custard
+Eton mess
+Rhubarb crumble
+Yorkshire pudding
+Sunday roast
+Roast dinner
+Toad in the hole with gravy
+Cassoulet
+Coq au vin
+Boeuf bourguignon|beef bourguignon
+Pot au feu
+Gratin dauphinois
+Croque monsieur
+Quiche lorraine
+Ratatouille
+Blanquette de veau
+Tartiflette
+Raclette
+Fondue
+Cheese fondue
+Rosti
+Spaetzle|kasespatzle
+Schnitzel
+Wiener schnitzel
+Sauerbraten
+Bratwurst
+Currywurst
+Kartoffelsalat
+Knodel|dumplings and gravy
+Goulash soup
+Chicken paprikash
+Stuffed cabbage|cabbage rolls|golabki
+Halushki
+Bigos
+Zurek
+Barszcz
+Placki
+Kielbasa and sauerkraut
+Kasha
+Blini
+Pelmeni
+Vareniki
+Syrniki
+Solyanka
+Shchi
+Okroshka
+Plov
+Lagman
+Khachapuri
+Khinkali
+Kugel
+Noodle kugel
+Brisket and potatoes
+Challah
+Shakshuka with bread
+Bourekas
+Sabich
+Jachnun
+Chicken schnitzel
+Arroz con pollo
+Arroz con leche
+Arepas
+Empanadas
+Pupusas
+Tostones
+Mofongo
+Ropa vieja
+Picadillo
+Sancocho
+Feijoada
+Pao de queijo
+Brigadeiro
+Coxinha
+Moqueca
+Feijao
+Locro
+Milanesa
+Choripan
+Dulce de leche
+Alfajores
+Caldo de pollo
+Caldo de res
+Sopa de fideo|fideo
+Albondigas
+Chilaquiles
+Huevos rancheros
+Migas
+Birria tacos
+Carne asada
+Carnitas
+Barbacoa
+Sopes
+Gorditas
+Elote
+Champurrado
+Atole
+Arroz con frijoles
+Tortilla espanola|spanish omelette
+Patatas bravas
+Croquetas
+Fabada
+Cocido
+Lentejas
+Gazpacho
+Churros con chocolate
+Pastel de nata
+Bacalhau
+Caldo verde
+Francesinha
+Jamaican beef patty
+Curry goat
+Oxtail stew
+Rice and peas
+Ackee and saltfish
+Jerk chicken
+Plantains
+Fried plantains
+Fufu
+Egusi soup
+Pepper soup
+Groundnut stew|peanut stew
+Bobotie
+Bunny chow
+Pap
+Chakalaka
+Injera
+Doro wat
+Shiro
+Ugali
+Chapati
+Mandazi
+Mac salad
+Loco moco
+Spam musubi
+Saimin
+Kalua pork
+Poke bowl
+Chicken long rice
+Tuna casserole
+Hamburger helper
+Frito pie
+Walking taco
+Taco casserole
+Tater tot hotdish|hotdish
+Chicken pot pie casserole
+Cheesy potatoes casserole|funeral potatoes
+Chicken fried rice
+Beef and broccoli
+Chow mein
+Egg foo young
+Kung pao chicken
+Sesame chicken
+Orange beef
+Crab rangoon
+Egg rolls
+Cheese grits
+Biscuits
+Sausage gravy
+Country fried steak
+Smothered pork chops
+Smothered chicken
+Red beans and rice
+Dirty rice
+Boudin
+Crawfish etouffee
+Muffuletta
+Po boy
+Fried catfish
+Hoppin john
+Mac and cheese bites
+Pimento cheese sandwich
+Banana bread
+Zucchini bread
+Pumpkin bread
+Cornbread muffins
+Blueberry muffins
+Muffins
+Coffee and donuts
+Danish
+Croissant
+Pain au chocolat
+Cinnamon toast
+Buttered toast
+Toast and jam
+Toast with butter
+Bread and butter
+Buttered noodles
+Egg noodles
+Ramen with cheese
+Cup noodles
+Instant noodles
+Instant ramen
+Kraft dinner
+Easy mac
+Box mac and cheese
+Campbell's soup
+Chicken and stars
+Tomato soup and grilled cheese
+Grilled cheese and tomato soup
+Cereal
+Bowl of cereal
+Frosted flakes
+Cheerios
+Lucky charms
+Cinnamon toast crunch
+Froot loops
+Cocoa puffs
+Pop tarts
+Eggo waffles
+Toaster strudel
+Scrambled eggs
+Fried eggs
+Eggs and toast
+Soft boiled egg
+Egg in a hole
+Eggs benedict
+Omelet
+Breakfast burrito
+Breakfast for dinner
+Bacon and eggs
+Sausage and eggs
+Pancakes and syrup
+Dutch baby
+Chocolate chip pancakes
+Belgian waffles
+Hot cereal
+Malt o meal
+Cream of rice
+Rice with butter
+Rice with soy sauce
+Rice and egg|egg rice
+Tamago kake gohan
+Ochazuke
+Fried bologna sandwich
+Bologna sandwich
+Fluffernutter
+Peanut butter toast
+Peanut butter banana sandwich
+Elvis sandwich
+Ants on a log
+Cheese and crackers
+Crackers and cheese
+Ritz crackers
+Goldfish crackers
+Saltines
+Animal crackers
+Graham crackers
+Oreos
+Chips ahoy
+Milk and cookies
+Cookies and milk
+Snickerdoodles
+Oatmeal raisin cookies
+Peanut butter cookies
+Shortbread
+Gingerbread
+Blondies
+Lemon bars
+Seven layer bars
+Magic bars
+Puppy chow
+Chex mix
+Cracker jack
+Caramel corn
+Kettle corn
+Movie popcorn
+Pretzels
+Soft pretzel
+Cheez its
+Doritos
+Cheetos
+Pringles
+Potato chips
+French onion dip
+Mac and cheese pizza
+Deep dish pizza
+Chicago deep dish
+New york pizza
+Pizza rolls bites
+Cheese fries
+Chili cheese fries
+Chili dog
+Coney dog
+Corn dog
+Philly cheese steak sub
+Patty melt
+Smash burger
+Cheeseburger
+Bacon cheeseburger
+Double cheeseburger
+Big mac
+Whopper
+Happy meal
+Chicken strips
+Popcorn chicken
+Buffalo wings
+Hot wings
+Nashville hot chicken
+Chicken biscuit
+Chick fil a
+Kfc
+Mcdonalds fries
+Taco bell
+Crunchwrap
+Chalupa
+Burrito supreme
+Cinnamon twists
+Frosty
+Blizzard
+Shake
+Chocolate milkshake
+Vanilla ice cream
+Chocolate ice cream
+Cookie dough ice cream
+Rocky road
+Mint chocolate chip
+Ben and jerry's
+Haagen dazs
+Pint of ice cream
+Hot fudge sundae
+Brownie sundae
+Warm brownie
+Fudge brownies
+Warm cookies
+Fresh baked cookies
+Pie a la mode
+Apple pie
+Peach cobbler
+Blackberry cobbler
+Cherry cobbler
+Sweet potato pie
+Chess pie
+Buttermilk pie
+Shoofly pie
+Pecan pralines
+Pralines
+Hot cocoa
+Hot chocolate with marshmallows
+Warm milk
+Chai
+Hot tea
+Tea and toast
+Coffee
+Hot apple cider
+Eggnog
+Chicken broth
+Bone broth
+Beef barley soup
+Chicken tortilla soup
+Lasagna soup
+Stuffed pepper soup
+Cheeseburger soup
+Loaded potato soup
+Clam chowder bread bowl
+Bread bowl
+Chili con carne
+White chicken chili
+Turkey chili
+Vegetarian chili
+Cincinnati chili
+Chili mac
+Beef chili
+Frito chili pie
+Stew
+Lamb stew
+Chicken stew
+Brunswick stew
+Burgoo
+Mulligatawny
+Pea soup
+Ham and bean soup
+Navy bean soup
+Bean soup
+Chicken and dumpling soup
+Chicken gnocchi soup
+Zuppa toscana
+Egg noodle soup
+Avgolemono soup
+Matzo brei
+Blintzes
+Knishes
+Bagel and lox
+Bagel with cream cheese
+Sweet potato casserole
+Corn casserole
+Broccoli casserole
+Broccoli rice casserole
+Chicken broccoli casserole
+Breakfast casserole
+Shepherd's pie with lamb
+Cottage pie with beef
+Salisbury steak
+Swedish meatballs
+Meatball sandwich
+Cheesy garlic bread
+Pull apart bread
+Monkey bread
+Sticky buns
+Cinnamon buns
+Kanelbullar
+Hot cross buns
+Dinner rolls
+Parker house rolls
+Pretzel rolls
+Hawaiian rolls
+Mashed sweet potatoes
+Sweet potato
+Roast potatoes
+Potato skins
+Twice baked potatoes
+Fried potatoes
+Home fries
+Potato croquettes
+Duchess potatoes
+Hasselback potatoes
+Pierogies with onions
+Potato knish
+Rice pilaf
+Rice a roni
+Spanish rice
+Risotto alla milanese
+Mushroom risotto
+Paella valenciana
+Jambalaya pasta
+Cajun pasta
+Shrimp scampi
+Lobster mac and cheese
+Crab mac and cheese
+Truffle mac and cheese
+Baked mac and cheese
+Stovetop mac and cheese
+Velveeta shells and cheese|shells and cheese

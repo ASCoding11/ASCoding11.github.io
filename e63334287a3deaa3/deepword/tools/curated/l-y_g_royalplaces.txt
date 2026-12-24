@@ -37,3 +37,300 @@ Isle Royale
 King George Island
 Queen Charlotte Islands
 Kingsford
+
+[add]
+# Towns and cities.
+Regina
+Kingman
+Kingwood
+Kingfisher
+Kingstree
+Kingsley
+Kingsbridge
+Kingsbarns
+Kingstanding
+Kingscliff
+Kingsclear
+Kingscourt
+Queensferry|south queensferry|north queensferry
+Queenscliff
+Princetown
+Montreal
+King William's Town|king williams town
+Villarreal|villareal
+Vila Real
+Ciudad Real
+Real de Catorce
+Monreale
+La Reina
+Los Reyes
+Konigsberg
+Konigstein
+Konigswinter
+Konigs Wusterhausen
+Kaiserslautern
+Kongsberg
+Kongsvinger
+Kongens Lyngby
+Kungsbacka
+Kungalv
+Sao Tome and Principe
+Principe
+# Streets, squares and neighborhoods.
+King's Road|kings road
+Kingsway
+Queensway
+Princes Street
+Queen's Road Central|queens road central
+Prince Edward (Hong Kong)
+Kongens Nytorv
+Kungsholmen
+Kungstradgarden
+Prinsengracht
+Keizersgracht
+Konigsplatz
+Place Royale
+Plaza Real
+Earls Court|earl's court
+Barons Court
+Prince's Bay|princes bay
+Kings Plaza
+Duke of York Square
+Queen Anne Hill
+# Roads, bridges and tunnels.
+Queensboro Bridge
+Queens-Midtown Tunnel|queens midtown tunnel
+Queen Elizabeth Way|qew
+Queen Elizabeth II Bridge
+Prince of Wales Bridge
+Royal Albert Bridge
+Royal Border Bridge
+Kingsway Tunnel
+Queensway Tunnel
+Princes Bridge
+Princes Highway
+King Hussein Bridge
+El Camino Real|camino real
+Royal Road
+King's Highway|kings highway
+Royal Canal
+Regent's Canal|regents canal
+# Palaces, castles and royal sites.
+Royal Palace of Brussels
+Royal Palace of Laeken
+Royal Greenhouses of Laeken
+Real Alcazar of Seville|alcazar of seville
+Venaria Reale
+Palazzo Reale
+Villa Reale
+Kaiserburg
+Kaiser Wilhelm Memorial Church
+Kyoto Imperial Palace
+Imperial City of Hue|imperial city
+Queen Emma Summer Palace
+Royal Hawaiian Hotel
+Imperial Hotel Tokyo
+Royal York Hotel
+King's Chamber|kings chamber
+Queen's Chamber|queens chamber
+King Tut's Tomb|king tuts tomb
+Royal Tombs of Ur
+Tomb of the Kings
+King David's Tomb|king davids tomb
+Rani ki Vav
+Raja Ampat
+Rajasthan
+# Museums, colleges and theatres.
+Royal Botanic Gardens Kew|kew gardens
+Royal Botanic Garden Edinburgh
+Royal Botanic Garden Sydney
+Royal Courts of Justice
+Royal Hospital Chelsea
+Royal Hospital Kilmainham
+Royal Festival Hall
+Royal Academy of Arts
+Royal Mint
+Royal Armouries
+Royal Air Force Museum
+Royal BC Museum
+Royal Museums of Fine Arts of Belgium
+Royal Arsenal
+Royal Naval Dockyard
+Royal William Yard
+Royal Victoria Dock
+Royal Albert Dock
+Royal Military College
+Queen's Gallery|queens gallery
+Queen Elizabeth Hall
+Queen Elizabeth Olympic Park
+Queen Victoria Market
+Queen Victoria Building
+Queens Wharf
+Reina Sofia Museum|museo reina sofia
+Imperial War Museum
+Imperial College London
+King's College London|kings college london
+King's College Cambridge|kings college cambridge
+Queens' College Cambridge|queens college cambridge
+Queen's College Oxford|queens college oxford
+Queen's University Belfast|queens university
+Royal Holloway
+Duke University
+Queens College
+King Saud University
+King's Inns|kings inns
+Theatre Royal Drury Lane
+Theatre Royal Haymarket
+Royal Court Theatre
+Royal Shakespeare Theatre
+Prince Edward Theatre
+Prince of Wales Theatre
+Queen's Theatre|queens theatre
+Princess Theatre
+Palace Theatre
+Duke of York's Theatre|duke of yorks theatre
+Prince Charles Cinema
+Regent Theatre
+# Airports, stadiums and golf courses.
+King Abdulaziz International Airport
+King Fahd International Airport
+King Khalid International Airport
+Queen Alia International Airport
+King Shaka International Airport
+Kingsford Smith Airport
+King Abdullah Economic City
+King Fahd's Fountain|king fahds fountain
+King Power Stadium
+King Baudouin Stadium
+King Fahd International Stadium
+Kingdome
+Palace of Auburn Hills|the palace
+Kingsmead
+Queen's Club|queens club
+Royal Randwick
+Royal Birkdale
+Royal Troon
+Royal Lytham and St Annes|royal lytham
+Royal St George's|royal st georges
+Royal Liverpool
+Royal Portrush
+Royal County Down
+Royal Dornoch
+Royal Melbourne Golf Club
+Crown Melbourne
+Kings Dominion
+Animal Kingdom
+Queen Mary 2
+Queen Sirikit National Convention Center
+King Street Station
+# Seas, islands and wild places.
+Prince William Sound
+Queen Charlotte Sound
+Queen Charlotte Strait
+Queen Maud Gulf
+Prince Regent Inlet
+Prince of Wales Strait
+King Sound
+King George Sound
+Princess Louise Inlet
+King Edward VII Land
+Queen Mary Land
+Princess Elizabeth Land
+Princess Astrid Coast
+Princess Ragnhild Coast
+King Leopold Ranges
+Kong Oscar Fjord
+Royal Arches
+Emperor Falls
+Queen's Bath|queens bath
+Queen's Garden Trail|queens garden trail
+Queen Elizabeth Country Park
+Monarch Pass
+Monarch Beach
+Monarch Butterfly Biosphere Reserve
+Prince William Forest Park
+Konigssee
+Kaiserstuhl
+Kungsleden
+Imperial Valley
+Prince Regent River
+# More towns and places.
+Kingsteignton
+Kingsclere
+Kingswood
+Kingswinford
+Kingsdown
+Kingsthorpe
+Kingskerswell
+Kingsnorth
+Kingsholm
+Kingsmill
+Queensbridge
+Queenborough
+Queensland Museum
+Queen Square
+Prince's Square
+Princes Gate
+Prince Consort Road
+King Charles Street
+King William Street
+Royal Victoria Park
+Royal Quays
+Royal Arcade
+Regent Arcade
+Queen Elizabeth Park
+Prince's Wharf
+King's Wharf
+Kingsbrae Garden
+Kings Landing Historical Settlement|kings landing
+Port Royal National Historic Site
+Annapolis Royal
+Royal Gorge Railroad
+Royalton
+Konigsallee
+Kaiserswerth
+Kaiser Wilhelm Canal
+Kongsfjorden
+Kongsoya
+Kong Karls Land
+Kronborg
+Kronstadt
+Kronoberg
+Kroonstad
+Prince Christian Sound
+King Frederik VIII Land
+Queen Louise Land
+Isla del Rey
+Valle Gran Rey
+Empire Theatre
+Empire Stadium
+Palace Pier
+Royal Hawaiian Center
+Kingdom of the Netherlands
+Kingdom of Spain
+Kingdom of Thailand
+Kingdom of Norway
+Kingdom of Sweden
+Kingdom of Denmark
+Kingdom of Morocco
+Kingdom of Saudi Arabia
+Kingdom of Jordan|hashemite kingdom of jordan
+Kingdom of Belgium
+Kingdom of Tonga
+Kingdom of Bhutan
+Kingdom of Lesotho
+Kingdom of Eswatini
+Kingdom of Cambodia
+Principality of Monaco
+Principality of Liechtenstein
+Principality of Andorra
+Grand Duchy of Luxembourg
+Empire of Japan
+Holy Roman Empire
+Roman Empire
+Ottoman Empire
+British Empire
+Mughal Empire
+Kingdom of Hawaii
+Kingdom of Scotland
+Kingdom of England

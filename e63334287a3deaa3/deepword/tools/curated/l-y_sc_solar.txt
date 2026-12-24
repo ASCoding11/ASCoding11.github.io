@@ -45,3 +45,279 @@ electric fence
 trash compactor
 bird bath fountain
 speed limit sign
+
+[add]
+Vanguard 1
+Tiangong|chinese space station
+Mir
+Skylab
+Rosetta
+Philae
+Dawn spacecraft
+Parker Solar Probe
+Solar Orbiter
+SOHO
+Kepler space telescope
+TESS
+Gaia
+Spitzer
+MESSENGER
+Magellan probe
+Mars Odyssey
+Mars Reconnaissance Orbiter
+Mars Express
+MAVEN
+InSight lander
+Phoenix lander
+Sojourner|mars pathfinder
+Zhurong rover
+Yutu rover
+Lunar Reconnaissance Orbiter
+Psyche spacecraft
+Lucy spacecraft
+Europa Clipper
+JUICE
+BepiColombo
+Hayabusa
+Hayabusa2
+Akatsuki
+Mangalyaan|mars orbiter mission
+Chandrayaan
+Vikram lander
+Pragyan rover
+Deep Impact
+Stardust probe
+Genesis probe
+DART spacecraft
+Starlink satellites|starlink
+GPS satellites
+Iridium satellites
+Landsat
+Sentinel satellites
+GOES weather satellite
+Telstar
+CubeSat
+Crew Dragon
+Orion capsule
+Soyuz
+Tianwen 1
+Lunar Gateway
+IKAROS
+LightSail 2
+Project Loon balloons|project loon
+Aquila drone
+Airbus Zephyr|zephyr drone
+NASA Helios
+Solar Challenger
+Gossamer Penguin
+Sunseeker plane
+solar plane|solar airplane
+solar airship
+solar car|solar race car
+World Solar Challenge cars
+Sunraycer
+Lightyear 0
+Aptera
+Sono Sion
+Stella solar car
+Nuna solar car
+Sunswift
+Prius solar roof
+Fisker Karma
+PlanetSolar|turanor planetsolar
+solar ferry|aditya ferry
+solar train|byron bay solar train
+solar rickshaw
+solar bike|solar e bike
+solar wheelchair
+solar tricycle
+solar sailboat
+robot lawn mower
+Citizen Eco Drive
+Casio Tough Solar
+Seiko solar watch
+G Shock solar
+Garmin Instinct Solar
+Garmin Fenix Solar
+TI 30 calculator
+Logitech K750 keyboard
+Samsung SolarCell remote|solar remote control
+Samsung Blue Earth phone
+solar alarm clock
+Luci lantern
+solar spotlight
+solar floodlight
+solar wall light
+solar step lights
+deck lights
+fence lights
+solar post cap lights
+solar flagpole light
+solar house numbers
+solar umbrella lights
+solar stake lights
+solar mushroom lights
+solar firefly lights
+solar butterfly ornaments
+solar hula dancer|solar bobblehead
+solar grasshopper toy
+solar car kit
+model solar airplane
+solar balloon
+radiometer|crookes radiometer
+solar fountain pump|solar fountain
+solar pond aerator
+Solar Breeze pool skimmer|solar pool skimmer
+solar pool ionizer
+solar ice maker
+solar freezer
+solar deer feeder
+solar trail camera
+solar animal repeller
+solar food dehydrator|solar dryer
+solar kiln
+salt evaporation pond|sea salt pans
+sun dried tomatoes
+sundial
+magnifying glass
+solar fire starter
+solar cooker|parabolic cooker|box cooker
+solar still
+SODIS|solar water disinfection
+solar kettle
+solar air heater
+solar chimney|solar updraft tower
+Trombe wall
+passive solar house
+cold frame
+solar collector
+solar furnace|odeillo solar furnace
+solar power tower
+concentrated solar power
+Stirling dish
+solar farm|solar park
+solar roof|solar shingles|tesla solar roof
+Powerwall
+solar cell tower|cell tower
+solar repeater
+solar bench|smart bench
+BigBelly bin|solar trash can
+solar road studs|cats eyes
+radar speed sign
+variable message sign
+arrow board
+light tower
+solar warning beacon
+aircraft warning light
+marine lantern
+dock lights
+solar kiosk
+solar air quality sensor
+seismometer
+river gauge
+tide gauge
+ocean buoy
+solar irrigation pump
+solar milk chiller
+grain mill
+solar sterilizer
+solar tablet
+solar mobile phone
+solar charger
+solar battery bank
+solar boat charger
+solar water purifier
+cyanobacteria
+phytoplankton
+seaweed
+kelp
+moss
+fern
+cactus
+sunflower
+coral
+lichen
+Elysia chlorotica|solar powered sea slug|lettuce sea slug
+spotted salamander eggs
+oriental hornet
+Euglena
+diatoms
+giant clam
+upside down jellyfish|cassiopea
+green hydra
+snake
+turtle
+tortoise
+crocodile
+alligator
+iguana
+butterfly
+water cycle
+wind
+weather
+photosynthesis
+evaporation
+food chain
+rice paddy
+wheat field
+cornfield
+vineyard
+orchard
+vegetable garden
+houseplant
+Masdar City
+Noor Ouarzazate
+Ivanpah
+Bhadla Solar Park
+Topaz Solar Farm
+Kamuthi Solar Park
+Tengger Desert Solar Park
+Benban Solar Park
+Mohammed bin Rashid Solar Park
+Cochin Airport
+Gemasolar
+Andasol
+PS10 solar tower
+Solar Decathlon house
+tiny house
+cabin
+shed
+yurt
+houseboat
+caravan
+food truck
+outdoor shower
+hot tub
+cattle water trough
+livestock waterer
+fish pond
+aquarium pump
+pond fountain
+waterfall pump
+garden lights
+patio heater
+bird bath heater
+chicken coop door|automatic coop door
+chicken coop light
+beehive monitor
+egg incubator
+flagpole light
+signpost
+mailbox light
+gate light
+outdoor clock
+parking lot light
+highway sign
+school zone sign
+pedestrian beacon
+crossing signal
+railway crossing
+bike share station
+e scooter dock
+EV charger|electric car charger
+golf course sprinkler
+irrigation controller
+garage light
+shed light
+landscape lighting
+pathway markers

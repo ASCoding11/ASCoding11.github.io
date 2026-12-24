@@ -36,3 +36,348 @@ chapli kebab
 dal bhat
 hilsa curry
 egg hopper
+
+[add]
+Chicken tikka
+Malai boti
+Boti kebab
+Tikka boti
+Chicken handi
+Mutton handi
+Daal chawal
+Aloo keema
+Aloo palak
+Bhindi masala
+Karela gosht
+Shalgam gosht
+Saag gosht
+Murgh cholay|chicken cholay
+Chana chaat
+Pani puri|golgappay
+Anda shami burger
+Chicken corn soup
+Dum pukht
+Namkeen gosht
+Kunna gosht|kunna
+Gola kebab
+Bihari boti
+Nalli nihari
+Maghaz masala|brain masala
+Kaleji|kaleji fry
+Puri cholay
+Anda paratha
+Aloo paratha
+Mooli paratha
+Qeema paratha
+Lachha paratha
+Kachori
+Khasta kachori
+Dahi phulki
+Gajrela
+Firni
+Kalakand
+Patisa|sohan papdi
+Habshi halwa
+Gulgulay
+Meethe chawal
+Doodh jalebi
+Peshawari ice cream
+Kulfi falooda
+Gola ganda
+Sulaimani chai
+Balushahi
+Imarti
+Nimko
+Daal moth
+Papad|papar
+Chicken jalfrezi
+White karahi
+Shinwari karahi
+Namak mandi
+Aloo bukhara chutney
+Imli chutney
+Hari chutney|green chutney
+Chicken tikka masala
+Balti
+Tikka roll
+Khausa|khow suey
+Chicken haleem
+Daal mash|mash ki daal
+Daal makhni
+Chana daal
+Masoor daal
+Aloo gobi
+Gobi gosht
+Aloo matar
+Aloo baingan
+Bhindi gosht
+Arvi gosht
+Lauki chana daal
+Tinday
+Daal gosht
+Kofta curry
+Nargisi kofta
+Achar gosht
+Hunter beef
+Bhuna gosht
+Masala machli
+Saag paneer
+Kaddi kebab
+Chapshuro
+Mamtu
+Gyaling
+Hunza bread
+Kala bhuna
+Rezala|chicken rezala
+Shutki bhorta
+Shutki
+Aloo bhorta
+Begun bhorta
+Dal bhorta
+Chingri bhuna
+Macher jhol|rui macher jhol
+Ilish bhaja
+Bhapa ilish
+Pabda mach
+Koi mach
+Chital macher muitha
+Lau chingri
+Kachki mach
+Kalojam|kalo jam
+Lalmohan
+Jilapi
+Narkel naru
+Til er naru
+Patishapta pitha|patishapta
+Puli pitha
+Nakshi pitha
+Tel pitha
+Pakan pitha
+Malpua
+Payesh
+Lebu sharbat
+Haji biryani
+Khichuri
+Ghugni
+Fuchka
+Samucha
+Piaju
+Aloo chop
+Nehari
+Chui jhal
+Gorur mangsho
+Khashir rezala
+Biye barir roast
+Chicken roast
+Jali kabab
+Bogurar doi|bogra doi
+Muri
+Chira
+Khoi
+Murir moa
+Paan
+Kwati
+Bhatmas sadeko
+Kachila
+Takhaa
+Sapu mhicha
+Aloo achar
+Khasi ko masu
+Kukhura ko masu
+Thakali khana|Thakali set
+Gorkhali lamb
+Wai Wai
+Sukuti sadeko
+Kodo ko roti
+Makai bhatmas
+Chiura|beaten rice
+Lakhamari
+Anarasa
+Jeri swari
+Malpuwa
+Sikarni
+Rikikur
+Shyaphaley|sha phaley
+Tingmo
+Sisnu soup
+Mohi
+Yak cheese
+Tongba
+Butter tea|po cha
+Jhol achar
+Gwaramari
+Haku chhoyala
+Pustakari
+Lapsi
+Mula ko achar
+Newari khaja|khaja set
+Hoppers|appa
+Lunu miris
+Seeni sambol
+Katta sambol
+Mallung|mallum
+Kukul mas curry
+Black pork curry
+Jaffna crab curry
+Devilled chicken
+Devilled prawns
+Wambatu moju|brinjal moju
+Kiri hodi
+Coconut roti
+Kalu dodol
+Dodol
+Aluwa
+Thala guli
+Bibikkan
+Konda kavum
+Athirasa
+Aasmi
+Pani pol
+Kithul treacle
+Thambili
+Ginger beer
+Maldive fish
+Jaffna kool|odiyal kool
+Vadai|ulundu vadai
+Masala vadai
+Dosai|thosai
+Idiyappam
+Puttu
+Mutton rolls
+Patties
+Malu paan
+Kimbula banis
+Short eats
+Kos curry
+Breadfruit curry|del curry
+Beetroot curry
+Cashew curry
+Kadala curry
+Mung kiribath
+Pumpkin curry
+Kankun mallum
+Ash plantain curry
+Rice and curry
+Buriyani
+Pol pani
+Milk toffee
+Coconut toffee
+Jaggery
+Sweet potato curry
+Dal curry
+Fish ambul
+Prawn curry
+Squid curry|cuttlefish curry
+Crab curry
+Chicken curry
+Egg curry
+Potato curry
+Green bean curry
+Okra curry
+Lotus root curry
+Murunga curry|drumstick curry
+Vegetable roti
+Chicken kottu
+Cheese kottu
+Dolphin kottu
+Biscuit pudding
+Ice palam
+Woodapple juice|woodapple
+Rambutan
+Jackfruit
+Chaas
+Masala chaas
+Kahwa tea
+Pink tea|noon chai
+Rooh afza sharbat
+Jam-e-shirin
+Falsa sharbat
+Sattu sharbat
+Gur|jaggery block
+Shakkar
+Panjiri
+Murmura
+Sooji halwa
+Badam halwa
+Anday ka halwa
+Lauki halwa
+Dhodha|dodha
+Khoya
+Rabri falooda
+Sheer chai
+Rusk|cake rusk
+Khatai biscuit
+Zeera biscuit
+Nan khatai
+Gur wali roti
+Tandoori paratha
+Roghni naan
+Kalonji naan
+Afghani naan
+Tandoori kulcha
+Kulcha cholay
+Taka tak
+Tawa chicken
+Murgh musallam
+Peshawari karahi
+Dumba karahi
+Mutton karahi
+Beef karahi
+Fish karahi
+Kadhi pakora
+Dahi baray
+Aloo tikki
+Shami tikki
+Chicken samosa
+Keema samosa
+Patti samosa
+Roll paratha
+Behari kebab roll
+Bun kabab
+Chicken broast
+Chicken cheese paratha
+Papri chaat
+Dahi chana chaat
+Aloo chaat
+Lobia
+Rajma chawal
+Kala chana
+Sindhi seyal
+Seyal mani
+Sindhi dal pakwan|dal pakwan
+Pallo machi
+Sindhi bhugal gosht
+Dal bati
+Mithi koki
+Lola
+Kaak bread
+Khaddi kebab
+Landi
+Chapli burger
+Peshawari kahwa
+Peshawari chappal kebab
+Swati pulao
+Mantu
+Aushak
+Chitrali bread
+Chitrali cheese
+Daodo
+Molida
+Gundruk soup
+Dal bhat tarkari
+Saag bhaji
+Tama bodi
+Kurilo
+Niguro
+Chhurpi candy
+Batuk
+Sukuti momo
+Buff choila
+Samay baji set
+Bara with egg
+Nepali thali
+Gorkhali chicken
+Nepali chicken curry
+Kalo dal
+Masyaura
+Momo achar

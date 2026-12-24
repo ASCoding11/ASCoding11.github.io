@@ -41,3 +41,335 @@ Gregory's Girl
 Pollyanna
 Kiki's Delivery Service
 What's Eating Gilbert Grape
+
+[add]
+Jerry Maguire
+Rambo
+Ben-Hur|ben hur
+Patton
+Ali
+Capote
+Milk
+Jackie
+Oppenheimer
+JFK
+W.
+Dolittle
+Doctor Dolittle|Dr Dolittle
+Bambi
+Dumbo
+Paddington
+Paddington 2
+Paddington in Peru
+Babe
+Marley and Me|marley & me
+Hachi A Dog's Tale
+Lassie
+Lassie Come Home
+Edward Scissorhands
+Ed Wood
+Donnie Brasco
+Donnie Darko
+Dirty Harry
+Cool Hand Luke
+Bonnie and Clyde
+Thelma and Louise|thelma & louise
+Harold and Maude
+Kramer vs Kramer
+When Harry Met Sally
+Sophie's Choice
+Educating Rita
+Mrs Miniver
+Mr Smith Goes to Washington
+Mr Deeds Goes to Town
+Mr Deeds
+Mr Holland's Opus
+Mr Bean's Holiday
+Johnny Mnemonic
+Joe Versus the Volcano
+John Wick
+John Wick Chapter 2
+John Wick Chapter 3 Parabellum
+John Wick Chapter 4
+Jason X
+Jason Goes to Hell
+Freddy vs Jason
+Bride of Chucky
+Seed of Chucky
+Cult of Chucky
+Curse of Chucky
+Annabelle
+Annabelle Creation
+Annabelle Comes Home
+M3GAN|Megan
+Christine
+Rebecca
+Laura
+Gilda
+Marnie
+Rosemary's Baby
+Alfie
+Hannibal
+Hannibal Rising
+Norbit
+Dave
+Bob Roberts
+What About Bob
+The Assassination of Jesse James by the Coward Robert Ford
+Wyatt Earp
+Doc Hollywood
+Buffalo Bill
+Annie Oakley
+Annie Get Your Gun
+Cat Ballou
+Hondo
+Josey Wales|The Outlaw Josey Wales
+Hud
+El Cid
+Spartacus
+Cleopatra
+Antony and Cleopatra
+Julius Caesar
+Hamlet
+Macbeth
+Othello
+Romeo + Juliet|romeo and juliet 1996
+King Lear
+Richard III
+Coriolanus
+Titus
+Joan of Arc
+The Messenger The Story of Joan of Arc
+Catherine the Great
+Nicholas and Alexandra
+Rasputin
+Lawrence of Arabia
+Michael Collins
+Michael Clayton
+Michael
+Michael Jackson's This Is It|this is it
+Harry Potter and the Order of the Phoenix
+Harry Brown
+Indiana Jones and the Temple of Doom
+Indiana Jones and the Last Crusade
+Indiana Jones and the Kingdom of the Crystal Skull
+Indiana Jones and the Dial of Destiny
+Alice Doesn't Live Here Anymore
+Charlie's Angels
+Charlie's Angels Full Throttle
+Charlie Wilson's War
+Matilda the Musical
+Fantastic Mr Fox
+Kill Bill Volume 1|kill bill vol 1
+Kill Bill Volume 2|kill bill vol 2
+Jackie Brown
+Django Unchained
+Django
+Austin Powers in Goldmember
+Ace Ventura Pet Detective
+Ace Ventura When Nature Calls
+Bruce Almighty
+Ted
+Ted 2
+Fred Claus
+Ernest Scared Stupid
+Pee-wee's Big Adventure|pee wees big adventure
+Big Top Pee-wee
+Wayne's World
+Wayne's World 2
+Jojo Rabbit
+Frances Ha
+Priscilla
+Spencer
+Tolkien
+Tess
+Nicholas Nickleby
+Huckleberry Finn
+The Adventures of Huck Finn
+Gulliver's Travels
+Don Quixote
+Dracula
+Bram Stoker's Dracula
+Dr Jekyll and Mr Hyde
+The Legend of Zorro
+Conan the Barbarian
+Conan the Destroyer
+Beowulf
+Ivanhoe
+Rob Roy
+Tristan and Isolde
+Sinbad Legend of the Seven Seas
+Hansel and Gretel Witch Hunters
+Maleficent
+Mufasa The Lion King
+Belle
+Max Keeble's Big Move
+Max Payne
+Max Steel
+Mad Max
+Mad Max Fury Road
+Mad Max Beyond Thunderdome
+Furiosa A Mad Max Saga
+Eddie the Eagle
+Eddie and the Cruisers
+Amadeus
+Chaplin
+Buddy Holly Story|the buddy holly story
+Tina
+Whitney Houston I Wanna Dance with Somebody
+Bob Marley One Love
+Maria
+Neruda
+Pollock
+Basquiat
+Surviving Picasso
+Goya's Ghosts
+Mr Turner
+Rembrandt
+Vincent and Theo
+Tesla
+Jobs
+Ford v Ferrari
+Ferrari
+Lamborghini The Man Behind the Legend
+Tucker The Man and His Dream
+Hoffa
+Gotti
+Capone
+Dillinger
+Bugsy
+Bugsy Malone
+Escobar Paradise Lost
+Lucky Luciano
+Ed Gein
+Dahmer
+Charlie Says
+Ma Rainey's Black Bottom
+Marshall
+Loving
+Thurgood
+Seabiscuit
+Secretariat
+Phar Lap
+I Tonya
+Rambo First Blood Part II
+Rambo III
+Rambo Last Blood
+Muriel's Wedding
+Gigi
+Hello Dolly
+Mame
+Auntie Mame
+Sweet Charity
+Evita
+Fanny and Alexander
+Jules and Jim
+Pierrot le Fou
+Lola Montes
+Run Lola Run
+Lola
+Nana
+Cleo from 5 to 7
+Leon
+Leon The Professional
+Nikita|La Femme Nikita
+Valerian and the City of a Thousand Planets
+Jeanne Dielman
+Mouchette
+Zazie dans le Metro
+Belle de Jour
+Viridiana
+Tristana
+Nazarin
+Marcelino Pan y Vino
+Pedro Paramo
+Carlota Joaquina
+Macunaima
+Antonio das Mortes
+Pixote
+Sanjuro
+Zatoichi
+Akira
+Totoro|My Neighbor Totoro
+Ponyo
+Nausicaa of the Valley of the Wind
+Porco Rosso
+When Marnie Was There
+Arrietty|The Secret World of Arrietty
+Suzume
+Mirai
+Josee the Tiger and the Fish
+Lu Over the Wall
+Paprika
+Ip Man
+Ip Man 2
+Ip Man 3
+Ip Man 4 The Finale
+Ferdinand
+Horton Hears a Who
+Dr Seuss' The Grinch|the grinch
+How the Grinch Stole Christmas
+Garfield
+Garfield A Tail of Two Kitties
+The Garfield Movie
+Scooby-Doo
+Scooby-Doo 2 Monsters Unleashed
+Scoob
+Alvin and the Chipmunks
+Alvin and the Chipmunks The Squeakquel
+Alvin and the Chipmunks Chipwrecked
+Alvin and the Chipmunks The Road Chip
+Yogi Bear
+Sonic the Hedgehog
+Sonic the Hedgehog 2
+Sonic the Hedgehog 3
+The Super Mario Bros Movie
+Super Mario Bros
+Pokemon Detective Pikachu|Detective Pikachu
+Pete's Dragon
+The Curious Case of Benjamin Button|Benjamin Button
+The Secret Life of Walter Mitty|Walter Mitty
+Julie and Julia
+George of the Jungle
+Life of Brian|Monty Python's Life of Brian
+Life of Pi
+Ronia the Robber's Daughter
+Becoming Astrid
+Anne of Green Gables
+The Diary of Anne Frank
+Ruby Sparks
+Hector and the Search for Happiness
+Mr Popper's Penguins
+Mr Peabody and Sherman
+Mr Magorium's Wonder Emporium
+Mrs Harris Goes to Paris
+Mrs Henderson Presents
+Mrs Parker and the Vicious Circle
+Mrs Lowry and Son
+Miss Sloane
+Miss Peregrine's Home for Peculiar Children
+Miss Pettigrew Lives for a Day
+Miss Julie
+Uncle Drew
+Cousin Bette
+Madea's Family Reunion
+Tyler Perry's A Madea Christmas|A Madea Christmas
+Boo! A Madea Halloween
+Antigone
+Oedipus Rex
+Orpheus
+Ulysses
+Jason and the Argonauts
+Noah
+Samson and Delilah
+Samson
+Solomon and Sheba
+Esther and the King
+The Story of Ruth
+Mary Magdalene
+Judas and the Black Messiah
+Jesus Christ Superstar
+Jesus of Montreal
+Jesus Revolution
+Barabbas
+Joseph King of Dreams
