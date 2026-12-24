@@ -266,12 +266,14 @@
       // the surface's own direction, from whichever neighbours lie on it
       '  vec3 l = p - pos(c - vec2(uPx.x, 0.0)), r = pos(c + vec2(uPx.x, 0.0)) - p, d = p - pos(c - vec2(0.0, uPx.y)), u = pos(c + vec2(0.0, uPx.y)) - p;',
       '  vec3 n = normalize(cross(abs(d.z) < abs(u.z) ? d : u, abs(l.z) < abs(r.z) ? l : r));',
-      '  float R = uR.x + uR.y * p.z, rp = min(R / (p.z * 2.0 * uV.y * uHp.y), 90.0), bias = 0.008 + 0.0016 * p.z, sum = 0.0, R2 = R * R;',
+      // (R: how far round it looks, in metres. Close to the camera that would be half the picture, so there it looks less far, and
+      // must count with what it looked at: with the full R every corner within 8 m came out up to three times too dark)
+      '  float px = p.z * 2.0 * uV.y * uHp.y, R = min(uR.x + uR.y * p.z, min(0.32 / uHp.y, 140.0) * px), rp = R / px, bias = 0.008 + 0.0016 * p.z, sum = 0.0, R2 = R * R;',
       '  float a0 = 6.2832 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));',
       '  for (int i = 0; i < AO_N; i++) {',
       '    float t = (float(i) + 0.6) / float(AO_N), a = a0 + float(i) * 2.39996; vec2 q = c + vec2(cos(a), sin(a)) * (rp * t * sqrt(t) + 1.0) * uHp;',
       '    vec3 v = pos(q) - p; float vv = dot(v, v), f = max(R2 - vv, 0.0) / R2;',
-      '    sum += f * f * max((dot(v, n) - bias) / (0.02 + vv), 0.0);',
+      '    sum += f * f * max((dot(v, n) - bias) / (0.0055 * R2 + vv), 0.0);',
       '  }',
       '  float ao = 1.0 - uK * R * sum / float(AO_N); ao = ao > 0.5 ? ao : 0.5 * exp((ao - 0.5) * 2.0);',   // (never quite black)
       '  gl_FragColor = vec4(mix(ao, 1.0, smoothstep(180.0, 420.0, p.z)), p.z, 0.0, 1.0);',
