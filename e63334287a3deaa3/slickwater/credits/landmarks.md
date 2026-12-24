@@ -38,3 +38,8 @@
 - Its round wall, roof, glass escalator towers, the wing toward Seventh Avenue and the block on Eighth Avenue: outlines and heights read off the public laser scan of 2017 (NOAA data set 9306, public domain); colours of roof and walls from the State's aerial photographs.
 - The 48 dark slabs with a light behind every gap, the glowing ring under the rim, the boards, doors and what the walls are made of: looked up in three open street photographs of 11 September 2018 on [Panoramax](https://panoramax.ign.fr/) (IGN, Licence Ouverte / etalab-2.0; pictures 666e8d34, d3c04d8a and 78e789b0). Facts only: no picture is in the game, and the boards carry our own adverts.
 - What stands on the roof in detail, the lobby and the sides toward 31st and 33rd Street that no photo shows are our guess.
+
+## The United Nations' edge and the US Mission (unsite.js, midtown.js)
+
+- Fence, stone piers, guards' booths, steel posts, wedge barriers, the visitors' tent, the library's marble ends and sagging roof, the deep south porch of the Assembly, and the US Mission's concrete tower, dark stair shaft, slate wall and curved hall: seen in open street photos of 2024 by motocultrice (Panoramax, CC BY-SA 4.0). They were looked at, not copied; no photo is in the game. Outlines and heights: the City's 3D model and the laser scan of 2017 (NOAA, public domain).
+- Our own: where exactly each gate, booth and cabinet stands, the lifting arms, the flags (nobody's in particular), the back and north sides of the Mission.
