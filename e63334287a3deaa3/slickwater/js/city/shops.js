@@ -182,7 +182,7 @@
     var R = { low: 90, medium: 170, high: 260 }[RP.R.qname] || 170, k, A = ibuf.array, n = 0, C = RP.City.tiles || {}; org.value.set(Math.round(e.x), 0, Math.round(e.z)); mesh.position.copy(org.value); mesh.updateMatrixWorld();
     for (k in sets) { var t = sets[k], a = t.signs, i; if (!a || Math.abs(t.x - e.x) > 128 + R || Math.abs(t.z - e.z) > 128 + R) continue; for (i = 0; i < a.length; i += N) { var dx = a[i] - e.x, dz = a[i + 2] - e.z, r = a[i + 5] * a[i + 4] < 0.7 ? R * 0.55 : R; if (dx * dx + dz * dz > r * r || n >= cap) continue; A.set(a.subarray(i, i + N), n * N); n++; } }
     if (!gmesh && RP.Landmarks && RP.Landmarks.mat) glazing();   // (its material is made after this file has started)
-    if (gmesh) { var G = gbuf.array, gn = 0, a2; for (k in sets) { a2 = sets[k].signs && sets[k].g; if (a2) for (i = 0; i < a2.length && gn < PANES; i += GN) if (Math.hypot(a2[i] - e.x, a2[i + 2] - e.z) < R * 1.2) { for (var j = 0; j < GN; j++) G[gn * GN + j] = a2[i + j]; gn++; } } gmesh.position.copy(org.value); gmesh.updateMatrixWorld(); gmesh.geometry.instanceCount = gn; gmesh.visible = gn > 0; gbuf.needsUpdate = true; gbuf.clearUpdateRanges && gbuf.clearUpdateRanges(); gbuf.addUpdateRange && gbuf.addUpdateRange(0, gn * GN); O.panes = gn; }
+    if (gmesh) { var G = gbuf.array, gn = 0, some = function (a2) { for (var i = 0; i < a2.length && gn < PANES; i += GN) if (Math.hypot(a2[i] - e.x, a2[i + 2] - e.z) < R * 1.2) { for (var j = 0; j < GN; j++) G[gn * GN + j] = a2[i + j]; gn++; } }; for (k in sets) if (sets[k].signs && sets[k].g) some(sets[k].g); for (k in behind) some(behind[k]); gmesh.position.copy(org.value); gmesh.updateMatrixWorld(); gmesh.geometry.instanceCount = gn; gmesh.visible = gn > 0; gbuf.needsUpdate = true; gbuf.clearUpdateRanges && gbuf.clearUpdateRanges(); gbuf.addUpdateRange && gbuf.addUpdateRange(0, gn * GN); O.panes = gn; }
     shown = O.shown = n; mesh.geometry.instanceCount = n; ibuf.needsUpdate = true; ibuf.clearUpdateRanges && ibuf.clearUpdateRanges(); ibuf.addUpdateRange && ibuf.addUpdateRange(0, n * N); mesh.visible = n > 0;
   }
 
@@ -252,7 +252,8 @@
       }
       if (K === 'hotel' && sw > 3.4 && !iron && f.H > 14 && q(34) < 0.7) { var hd = Math.max(u0 + 1.6, Math.min(u0 + sw - 1.6, u0 + pier + 0.55 + s.door * Math.max(0, sw - 2 * pier - 1.1))); if (clear(hd, 2.8, 1.5)) { var hp = at(hd, 0); out.th.push({ m: 'ssteel', x: hp[0], y: f.tall ? 3.5 : Math.max(2.85, sy0 - 0.04), z: hp[1], s: 1 }); } }   // a hotel's steel marquee over its doors
       if (!w) { if (!iron) return; w = [0, 0, []]; }   // (nothing to put out; but between iron columns the name hangs here)
-      var pa = w[0], awn = false; if (sg && sg[1] === 'a') pa = 0.95; if (fifth) pa = Math.max(pa, 0.3); if (mad) pa = Math.max(pa, 0.8); if (area === 'li' && EAT.test(K)) pa = Math.max(pa, 0.85); if (K === 'deli' && (area === 'les' || area === 'eastv' || area === 'har')) pa = 0.85; if (china) pa *= 0.5; if (f.tall) pa = 0;
+      var pa = w[0], awn = false; if (sg && sg[1] === 'a') pa = 0.95; if (fifth) pa = Math.max(pa, 0.3); if (mad) pa = Math.max(pa, 0.8); if (area === 'li' && EAT.test(K)) pa = Math.max(pa, 0.85); if (K === 'deli' && (area === 'les' || area === 'eastv' || area === 'har')) pa = 0.85; if (china) pa *= 0.5; if (f.tall || f.house && f.H > 130) pa = 0;   // (Times Square's great stores, and the foot of a glass tower: letters on the glass's own band, no canvas
+     
       var office = iron && !iron.loft && !iron.meat && (iron.gap || f.H > 32 || area === 'can') && !/^(soho|nolita|trib|vil|les|li)$/.test(area);   // the foot of an office block, or Canal Street, where nobody spares the old iron: every shop has a lit board in its own colours, as wide as it is
       if (office && sg && s.k > 2) { var oh = Math.min(0.66, (sw - 0.9) / (8 * wide + 0.6)), own = s.style === 7 ? 0 : 1; if (oh > 0.14) sign(mid, 0.03, f.gh - 0.98, own && !s.posh ? sw - 0.5 : oh * 8 * wide + 0.6, 0.84, 0.32, 0, line(s, oh), cols, s.hours); }
       if (iron) { pa *= iron.meat ? 0 : 0.3; if (!iron.loft && !office && sg && s.k > 2) { var ih = Math.min(0.36, (sw - 0.7) / (8 * wide + 0.4)); if (ih > 0.12) sign(mid, 0.03, f.gh - 0.70, ih * 8 * wide + 0.4, 0.40, 0.30, 0, line(s, ih), ironCols(iron.c), s.hours); } }   // its name on a plate before the iron beam (which stands out up to 0.25 m)
@@ -416,6 +417,7 @@
     collegeHotel: 'supply cafe', steppedHotel: 'books' };
   var OWNDOOR = { dome1414: [0], steppedHotel1: [3] };   // the house's own entrance (its name and which of its walls: the bay from the left)
   function tiers() {
+    if (S.head() && !O.bays0) { O.bays0 = OWN.length; (S.head().bays || []).forEach(function (o) { OWN.push(o); }); }   // (tools/shops/bays.py)
     var V = RP.Villages, B = V && V.tierFloors, k; if (!B) return; tiers = function () {};
     for (k in TIERS) if (B[k]) (function (o, K) {
       var t = o.T[0], c = (t[1] - t[0]) / 5, g = /G$/.test(t[2]) ? [0.8, 0.57 * c, 3.46 * c] : /[LB]$/.test(t[2]) ? [0.74, 0.42, 3.85] : null; if (!g) return;   // (these shop windows: 4.4 m of glass in a bay of 5.4, 3.5 m high on a sill of 0.55, in a floor of 5; under a great arch the lowest 4 m)
@@ -440,6 +442,17 @@
       }
     });
   }
+  // Shop fronts that a hand-made house draws itself, with a name of its own on the board (V.shop in villagehouse.js, the raised shops of villagesmarks.js): the room behind the
+  // glass and what lies in the window come from here, by what the name says is sold. k: its frame, P: the panes [[left, right, a door]…], y0 and y1: foot and top of the glass
+  var SAYS = [[/TATTOO|PIERC/, 'tattoo'], [/BARBER/, 'barber'], [/LAUNDR/, 'laundry'], [/LAMP|LIGHT|CHANDEL|BULB|CRYSTAL/, 'lighting'], [/SUPPLY|SINKS|STEEL|POTS|OVENS|SLICERS|COOLER|CHINA|KNIVES|STOOLS|PIZZA PAN|HARDWARE|PAPER/, 'supply'], [/BOOK|POETS|COMIC|CHESS|GAMES/, 'books'],
+    [/RECORD|GUITAR|TAPES|MUSIC$/, 'music'], [/TAROT|PALMS|CURIO|CANDLE|FRAMES/, 'antiques'], [/HAT|VINTAGE|SHADES/, 'vintage'], [/LEATHER|STUDS|BOOTS/, 'leather'], [/SHOE/, 'shoes'], [/TAILOR|SUITS|ROBES|SHIRT|LINEN|TOWEL/, 'clothes'], [/FABRIC/, 'fabric'], [/JEWEL/, 'jewelry'], [/FLOWER/, 'florist'], [/YOGA/, 'gym'],
+    [/PIZZA|SLICE/, 'pizza'], [/WINE & SPIRITS|SPIRITS|LIQUOR/, 'liquor'], [/BAGEL|BREAD|PASTIC|CUPCAKE|BIALY|OVEN|CAKES/, 'bakery'], [/CANDY|SWEETS|EGG CREAM|BUBBLE|ICE/, 'sweets'], [/CHEESE|PICKLES|SMOKED|HERRING|KNISH/, 'gourmet'], [/FALAFEL|FRIES|HOT DOG/, 'fast'], [/CAFE|CAFF|COFFEE|ESPRESSO|TEA/, 'cafe'], [/DINER|24 HOURS/, 'diner'],
+    [/RAMEN|SOBA|SUSHI|YAKITORI/, 'sushi'], [/NOODLE|DUMPLING/, 'chinese'], [/\bBAR\b|TAP|JAZZ|BLUES|KARAOKE|MIKE|HORN|DARTS|POOL|CELLAR|BEER|TAVERN|HALL/, 'bar']], behind = {};
+  O.behind = function (k, P, y0, y1, name) {
+    var m = k.m; if (!m || !P.length || y1 - y0 < 0.6) return false; var w = SAYS.filter(function (q) { return q[0].test(name || ''); })[0], n = w ? w[1] : 'rest', K = S.KINDS.filter(function (q) { return q.name === n; })[0], x0 = P[0][0], x1 = P[P.length - 1][1], id = Math.abs(Math.round(m[0] * 7 + m[1] * 13 + x0 * 31 + (m[4] + y0) * 17)), r = S.rnd(id, 3), g = [];
+    P.forEach(function (p, i) { var u = (p[0] + p[1]) / 2; g.push(m[0] + u * m[2] + 0.04 * m[3], m[4] + y0, m[1] - u * m[3] + 0.04 * m[2], Math.atan2(m[3], m[2]), p[1] - p[0], y1 - y0, p[0] - x0, Math.max(4, x1 - x0), K.rooms[Math.floor(S.rnd(id, 5) * K.rooms.length)], p[2] ? 0 : K.disp, r, 0, Math.min(K.hours[0][0], 11), Math.max(24, K.hours[0][1]), 0x2a2724, S.rnd(id * 7 + i, 72)); });
+    behind[[m[0].toFixed(1), m[1].toFixed(1), x0.toFixed(1), (m[4] + y0).toFixed(1)]] = g; stale = true; return true;
+  };
   function glazing() {
     var g = new T.InstancedBufferGeometry(), m = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 }), base = RP.Landmarks.mat; g.setAttribute('position', new T.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3)); g.setAttribute('normal', new T.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     gbuf = new T.InstancedInterleavedBuffer(new Float32Array(PANES * GN), GN); gbuf.setUsage(T.DynamicDrawUsage); ['aP', 'aD', 'aE', 'aC'].forEach(function (k, i) { g.setAttribute(k, new T.InterleavedBufferAttribute(gbuf, 4, i * 4)); }); g.instanceCount = 0;

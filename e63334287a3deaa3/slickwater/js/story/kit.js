@@ -323,9 +323,13 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     shot = { from: from, to: to, fov: fov || 40, drift: drift || 0, t: 0 }; document.body.classList.add('shot');
   };
   // somebody you talk to, from the first side with nothing in the way
+  function free(a, b) {   // no car and not the player between them
+    function by(o, r) { var dx = b.x - a.x, dz = b.z - a.z, t = Math.max(0, Math.min(1.15, ((o.x - a.x) * dx + (o.z - a.z) * dz) / (dx * dx + dz * dz))); return Math.hypot(a.x + dx * t - o.x, a.z + dz * t - o.z) < r; }
+    if (RP.Parked && RP.Parked.clearAt) RP.Parked.clearAt(b.x, b.z, 3.5); return !(G.player && by(G.player.pos, 0.7)) && !(RP.Vehicles && RP.Vehicles.list || []).some(function (v) { return by(v.pos, 1.7); });
+  }
   K.look = function (e, far) {
     if (!e || !e.pos) return; far = far || 2.5; var y = e.yaw || 0, a = [0.35, -0.35, 0.8, -0.8, 1.3, -1.3, 0], i, q, dx, dz, h = { x: e.pos.x, y: e.pos.y + 1.42, z: e.pos.z };
-    for (i = 0; i < a.length; i++) { dx = Math.sin(y + a[i]); dz = Math.cos(y + a[i]); q = { x: h.x + dx * far, y: h.y + 0.2, z: h.z + dz * far }; if (!RP.W || !RP.W.ray || !RP.W.ray(h.x + dx * 0.4, h.y, h.z + dz * 0.4, dx, 0.05, dz, far, {})) break; }
+    for (i = 0; i < a.length; i++) { dx = Math.sin(y + a[i]); dz = Math.cos(y + a[i]); q = { x: h.x + dx * far, y: h.y + 0.2, z: h.z + dz * far }; if (free(h, q) && (!RP.W || !RP.W.ray || !RP.W.ray(h.x + dx * 0.4, h.y, h.z + dz * 0.4, dx, 0.05, dz, far, {}))) break; }
     K.shot(q, h, 38, 0.05);
   };
   K.lock = function (on) { K.locked = !!on; if (G.player) G.player.locked = !!on; };
