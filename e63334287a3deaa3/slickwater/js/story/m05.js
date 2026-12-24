@@ -87,7 +87,7 @@
         },
         check: function (mm, dt) { if (!mm.have) { mm.left -= dt; K.meter('Paperwork', Math.max(0, mm.left / mm.most), mm.left < 12); if (mm.left < 0) mm.alarm = true; } else K.meter(null); return mm.swapped; } },
       { id: 'walk', plan: 'clever', text: 'Walk out with it', sub: 'Walk.', at: function () { return K.now && K.now.cars.van ? { x: K.now.cars.van.pos.x, z: K.now.cars.van.pos.z, r: 5 } : park(); }, checkpoint: true,
-        enter: function (mm) { drop(mm); van(mm); K.put(mm.cars.van, park()); K.be('mara', sp('lift', 0, 5)); hands(mm); K.vest(); crew(mm, Math.max(1, 3 - K.tries()), { calm: true, passive: !mm.alarm }); K.say(mm, mm.alarm ? 'noticed' : 'walk'); },
+        enter: function (mm) { drop(mm); if (K.tries()) mm.alarm = mm.told = false; van(mm); K.put(mm.cars.van, park()); K.be('mara', sp('lift', 0, 5)); hands(mm); K.vest(); crew(mm, Math.max(1, 3 - K.tries()), { calm: true, passive: !mm.alarm }); K.say(mm, mm.alarm ? 'noticed' : K.tries() === 1 ? 'walktip' : 'walk'); },
         check: function (mm) {
           if (!mm.alarm && K.speed() > WALK && !K.car0()) for (var k in mm.men) if (Math.hypot(mm.men[k].pos.x - RP.G.player.pos.x, mm.men[k].pos.z - RP.G.player.pos.z) < 9) { mm.alarm = true; K.say(mm, 'noticed'); break; }
           if (mm.alarm && !mm.told) { mm.told = true; for (var j in mm.men) { mm.men[j].passive = false; if (RP.AI.alertGuard) RP.AI.alertGuard(mm.men[j], RP.G.player.pos, false); } } return K.off(mm.cars.van) < 5;
