@@ -75,7 +75,7 @@
     'Carry in the cake': 'Mete el pastel',
     'Keep them looking at Jonah until Mara has the case open': 'Jonah distrae; Mara abre el maletín',
     'Change over: {switch}. As Mara, hold {interact} at the lock. She is safe while the room is more than half full.': 'Cambiar: {switch}. Con Mara, mantén {interact} junto a la cerradura. Está a salvo con la barra a más de la mitad.',
-    'Change over with the button with the two heads. She is safe while the room is more than half full.': 'Cambia con el botón de las dos cabezas. Mara está a salvo con la barra a más de la mitad.',
+    'The button with two heads changes over. She is safe above half.': 'Cambia con el botón de las dos cabezas. A salvo: más de media barra.',
     'Take the wedding car and get away': 'Toma el auto de los novios y escapa',
     'Say no to the groom on Great Jones Street': 'Dile que no al novio en Great Jones Street', 'His ushers are waiting. All three of them.': 'Te esperan sus acomodadores. Los tres.',
     'It has eleven tin cans tied to it. Everyone can hear you.': 'Trae once latas amarradas. Todos te oyen.',

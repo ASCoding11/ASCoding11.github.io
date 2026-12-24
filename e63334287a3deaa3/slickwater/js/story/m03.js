@@ -70,7 +70,7 @@
         },
         check: function (mm) { return mm.down; } },
 
-      { id: 'speech', text: 'Keep them looking at Jonah until Mara has the case open', sub: { keys: 'Change over: {switch}. As Mara, hold {interact} at the lock. She is safe while the room is more than half full.', pad: 'Change over: {switch}. As Mara, hold {interact} at the lock. She is safe while the room is more than half full.', touch: 'Change over with the button with the two heads. She is safe while the room is more than half full.' }, at: null, checkpoint: true,
+      { id: 'speech', text: 'Keep them looking at Jonah until Mara has the case open', sub: { keys: 'Change over: {switch}. As Mara, hold {interact} at the lock. She is safe while the room is more than half full.', pad: 'Change over: {switch}. As Mara, hold {interact} at the lock. She is safe while the room is more than half full.', touch: 'The button with two heads changes over. She is safe above half.' }, at: null, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { ['cole', 'philippa', 'guest'].forEach(function (k, i) { K.person(mm, k, plaza(30 + i, i * 1.4), 'guest'); }); }
           mm.room = 0.55; mm.sus = 0; mm.pins = 0; mm.pin = 0; mm.n = 0; mm.pause = 0; mm.talkT = 0; mm.over3 = null; mm.run = false; mm.low = 1; mm.speaking = false;
