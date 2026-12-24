@@ -290,6 +290,14 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   hot it is, with creases from the same relief that shades the smoke, and a blast warms the air round it with one wide faint glow.
 * **How sharp a phone's picture is** goes by a number of dots (`dots` in render.js), not by a share of the screen: .85 of a phone's 844×390 was a picture 330 dots high, blown up four times over.
   Phones get smoothed edges as well. `../autores.js` takes from both where a phone is too slow for them.
+* **The stick comes along with the thumb** (`LEASH`, `RUN`, `WALK` in input.js). It runs, or flies, from 66 pixels out, and only stops below 42: before, both were at 72 from where the thumb came
+  down, and a thumb that slid back by a hair dropped the hero out of a flight. The flier's buttons for all the time (Blast, Up, Down, Punch) lie where the thumb is, and those that have to charge
+  first (Light, Catch) farther out. Every one of the flier's buttons also turns the view while it is held, or going up would mean flying blind.
+* **Speed shows in the air on Low** (the streaks in bird.js): there is no blur there, so there are two and a half times as many, wider, brighter and nearer.
+* **Above a hundred knots the suit goes straight through a storm lantern** (`through` in bird.js, a hit of kind `ram`, which also sends out `ram`): one pass, one lantern, next to no speed lost and a
+  little charge gained. Chapter 5 says so once the first two are down.
+* **A new goal is said out loud first**: larger and in gold for a second and a half, then it settles into its corner (`told` in game.css; not for those who asked for less motion).
+* **A lump of burning slag fades as it comes past the lens** (combat.js): on Low one of them filled half the picture.
 * **Chips of stone are lit like the rock they came out of** (look 3 in fx.js): they tumble, thin when seen edge-on, turn light and dark, come to rest with their flight, and shrink close to
   the eye. Before, they were flat shapes brighter than the wall: confetti.
 * **The flier's punch lands when the arm does** (`melee` and `stepLunge` in bird.js; the poses `blowAR`, `blowBR`, `blowCR` in poses.js, drawn back, landed and swung on through; the left's are
