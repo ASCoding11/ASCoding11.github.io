@@ -163,7 +163,8 @@ Corners where nothing gives cover within four steps on three sides or more (`tes
 
 ## Glass in rooms (js/scars.js `roomPane`, `K.open`; js/combat.js `flight`; `tests/panes-check.js`)
 - Windows, partitions and door panes in a room crack, go on the third round (or one heavy and one more), and let the next round through, for guards too. Teeth stay round the frame, except on a door, which swings. The glass is whole again when the room is next loaded. Mirrors and cooler doors that are not glass quads stay; the cases of js/rooms/rob.js break as before.
-- What is painted or hung on a pane (a poster, a neon sign) stays where it was when the pane has gone. The hole is for rounds only: nobody climbs through yet.
+- What hangs on a pane goes with it (`strip`): the deli's posters and its OPEN and COLD, the diner's OPEN, notices on a door. Papers count within 3 cm of the glass, what glows within 10; frames, lock plates and the lamp in a jeweller's case stay, and so do the goods. The search is spread over a few pictures (up to 1.7 ms each on Low). `tests/hung-check.js`.
+- The hole is for rounds only: nobody climbs through yet.
 - The event is `broke` with kind `pane`, not `glass`: js/rooms/auction.js takes any `glass` for the gull's case.
 - In the diner only 3 of 11 windows let a round through since the hand-made houses of the Lower East Side came in: `le13` has a solid wall right behind them (js/city/landmarks/lowereast.js; the same with `le208` at the loan office and `le140` at the garage). Nothing to mend here: when that wall opens for the room, the check passes again.
 - `tests/thumb-check.js` still fails now and then (2 of 8 runs): one aimed fight in eight can take 17 to 20 seconds, when the second sentry stays behind something.
@@ -200,10 +201,10 @@ Corners where nothing gives cover within four steps on three sides or more (`tes
 - Safe Deposit from start to end (Low, December 2026): the arrests were the test driver's own manners. `K.drive` waits 5 s behind a queue at a light, with an officer at the door. Told to wait 1 s when City Patrol is after it, it got away 2 of 2 times from the last checkpoint and played the whole mission through, with two wrecked cars and no arrest. The second wreck: the last step began with the car at 9 of 100 after a long drive and shots while getting in.
 
 ## What goes with a broken pane (js/scars.js `beside`, `hung`, `tell`; `goneAt` in js/city/shopfront.js)
-- The papers, letters, OPEN tubes and boards in a shop window are painted into the wall's shader, so they stayed when the glass went. The wall now gets the last twelve panes that broke (`uGone`) and leaves all of that out there, and the mirror with it. The goods stay: they stand behind the glass. A window broken before the last twelve shows its papers again.
+- The papers, letters, OPEN tubes and boards in a shop window are painted into the wall's shader, so they stayed when the glass went. The wall now gets twelve of the panes that broke, those nearest the camera (`uGone`), and leaves all of that out there, and the mirror with it. The goods stay: they stand behind the glass. With more than twelve broken in one place, the thirteenth nearest and beyond show their papers until you come closer (`PART=many`: 16 broken, the first is still bare; when it was the last twelve, it was not).
 - A shop with one big pane used to break across its own door. Now a pane ends at the door: left, right, or the light over it.
 - SoHo's shop windows (the panes of js/city/shops.js, also in many hand-made houses) were stone to a bullet: no pane was ever found there. Now 148 of 148 tried on Greene Street are glass, crack and go.
-- Test: `PART=glass,iron tests/scars-check.js`.
+- Test: `PART=glass,many,iron tests/scars-check.js`.
 
 ## A chase that ends in the river (`js/police.js` `harbor`, `eyes`, `X.nab`; `js/shore.js`; `tests/swim-check.js`)
 - Before: jump in, tread water, and City Patrol was gone after 42 to 56 s, every time, with no boat. Now, from two stars on, a patrol boat comes after 10 s in the water. It arrests whoever lets it lie within 6.5 m for 2.5 s, and says so first: "Get ashore, or they'll haul you in!"
