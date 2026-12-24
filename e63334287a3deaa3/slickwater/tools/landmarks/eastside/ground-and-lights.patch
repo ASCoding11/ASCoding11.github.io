@@ -1,0 +1,107 @@
+diff --git a/js/city/city.js b/js/city/city.js
+index 547d21b5..cacee504 100644
+--- a/js/city/city.js
++++ b/js/city/city.js
+@@ -43,7 +43,7 @@
+     var f = (n - 32768) * 3, k = (t.tx + t.from[f]) + '_' + (t.tz + t.from[f + 1]), u = C.tiles[k] || null, b = t.from[f + 2]; return { t: u, k: k, b: b, style: u ? u.bI[b * 8] : 0, top: u ? u.bH[b * 2 + 1] / 64 : C.height(x, z) };
+   };
+   var cuts = C.cuts = {};
+-  C.cut = function (id, x, z, r) { cuts[id] = { x: x, z: z, r: r }; again(cuts[id]); };
++  C.cut = function (id, x, z, r, gone) { cuts[id] = { x: x, z: z, r: r, gone: gone }; again(cuts[id]); };
+   C.cutAt = function (id, x, z) { var o = C.building(x, z); if (!o) return false; cuts[id] = { k: o.k, b: o.b }; again(cuts[id]); return true; };
+   C.uncut = function (id) { var c = cuts[id]; if (!c) return; delete cuts[id]; again(c); };
+   function again(c) { for (var k in C.tiles) if (touches(k, c)) ask(k); }
+@@ -58,7 +58,7 @@
+   }
+   function cutsOf(t) {
+     var l = [], ox = t[0] * TILE + TILE / 2, oz = t[1] * TILE + TILE / 2;
+-    for (var id in cuts) { var c = cuts[id]; if (c.k) { var q = list[c.k]; if (Math.abs(q[0] - t[0]) < 2 && Math.abs(q[1] - t[1]) < 2) l.push({ x: q[0] - t[0], z: q[1] - t[1], b: c.b }); } else if (Math.abs(c.x - ox) < TILE * 1.5 + c.r && Math.abs(c.z - oz) < TILE * 1.5 + c.r) l.push({ x: c.x - ox, z: c.z - oz, r: c.r, b: null }); }
++    for (var id in cuts) { var c = cuts[id]; if (c.k) { var q = list[c.k]; if (Math.abs(q[0] - t[0]) < 2 && Math.abs(q[1] - t[1]) < 2) l.push({ x: q[0] - t[0], z: q[1] - t[1], b: c.b }); } else if (Math.abs(c.x - ox) < TILE * 1.5 + c.r && Math.abs(c.z - oz) < TILE * 1.5 + c.r) l.push({ x: c.x - ox, z: c.z - oz, r: c.r, b: null, gone: c.gone }); }
+     return l;
+   }
+   C.height = function (x, z) { var t = C.at(x, z); if (!t) return 0; var i = Math.floor(x - t.x0), j = Math.floor(z - t.z0); return t.h[j * 256 + i] / 64; };
+diff --git a/js/city/landmarks.js b/js/city/landmarks.js
+index 13b6426c..7fba0369 100644
+--- a/js/city/landmarks.js
++++ b/js/city/landmarks.js
+@@ -486,7 +486,7 @@
+     // one mesh for each part of town and each bridge, so what is behind you costs nothing (o.group, o.seen: metres from which it is left out)
+     var G = {}, C = RP.City; L.shells = []; L.tris = 0; L.squares = {};
+     L.list.forEach(function (o, j) {
+-      o.j = j; if (only && only.indexOf(o.id) < 0) { o.off = true; return; } (o.cut || []).forEach(function (c, n) { var id = 'lm-' + o.id + n; C.cut(id, c[0], c[1], c[2] || 2); if (o.local) C.cuts[id].local = true; });
++      o.j = j; if (only && only.indexOf(o.id) < 0) { o.off = true; return; } (o.cut || []).forEach(function (c, n) { var id = 'lm-' + o.id + n; C.cut(id, c[0], c[1], c[2] || 2, c[3]); if (o.local) C.cuts[id].local = true; });
+       if (o.local) { var q = C.key(o.x, o.z); (L.squares[q] = L.squares[q] || { k: q, x: o.x, z: o.z, list: [], state: 0, mesh: null, cells: [] }).list.push(o); return; }
+       var key = o.group || Math.floor(o.x / 2600 + 0.5) + '_' + Math.floor(o.z / 2000), g = G[key] || (G[key] = { seen: 0, list: [] }); g.seen = Math.max(g.seen, o.seen || 1e9); g.list.push(o);
+     });
+diff --git a/js/city/pool.js b/js/city/pool.js
+index 50f0f5b5..21915f86 100644
+--- a/js/city/pool.js
++++ b/js/city/pool.js
+@@ -225,7 +225,7 @@
+   // which lamp is lit (roads.js, R.signal and R.walk, as a shader), and the stairs down to the subway: a flat opening through which
+   // you see steps, tiled walls and the light of the station (u: metres from its middle, v: metres from the top step; the corner's colour holds half its width and a quarter of its length)
+   var M0 = P.MID.sigR, MS = P.MID.stair, SIG = [
+-    'float sigOn(int m, float slot){ if (slot < 50.0 || slot > 1000.0) return 0.0; float c = floor(slot / 100.0), k = mod(uSig - (slot - c * 100.0), 90.0); bool one = c < 1.5;',
++    'float sigOn(int m, float slot){ if (slot < 50.0 || slot > 1000.0) return 0.0; slot += 0.05; float c = floor(slot / 100.0), k = mod(uSig - (slot - c * 100.0), 90.0); bool one = c < 1.5;',
+     '  if (c > 2.5) { one = c < 3.5; if (m == ' + M0 + ') return one ? step(65.0, k) : 1.0 - step(67.0, k) * step(k, 88.0); if (m == ' + (M0 + 1) + ') return one ? step(62.0, k) * step(k, 65.0) : step(85.0, k) * step(k, 88.0); if (m == ' + (M0 + 2) + ') return one ? step(k, 62.0) : step(67.0, k) * step(k, 85.0);',
+     '    float w = one ? step(67.0, k) * step(k, 74.0) : step(k, 44.0), f = one ? step(74.0, k) * step(k, 85.0) : step(44.0, k) * step(k, 62.0); if (m == ' + (M0 + 3) + ') return w; return f > 0.5 ? step(0.5, fract(k)) : 1.0 - w; }',   // (a circle)
+     '  if (m == ' + M0 + ') return one ? step(48.0, k) : 1.0 - step(50.0, k) * step(k, 88.0); if (m == ' + (M0 + 1) + ') return one ? step(45.0, k) * step(k, 48.0) : step(85.0, k) * step(k, 88.0); if (m == ' + (M0 + 2) + ') return one ? step(k, 45.0) : step(50.0, k) * step(k, 85.0);',
+diff --git a/js/city/worker.js b/js/city/worker.js
+index 2d924df2..e88c6a6d 100644
+--- a/js/city/worker.js
++++ b/js/city/worker.js
+@@ -49,10 +49,10 @@ function half(v) {
+ // the whole run, so they line up.
+ // (a building that a hand-made one stands in for, D.cut, keeps its place in the list but gets no walls and no roof. A cut is one
+ // building, { x, z: its tile from this one, b: its number }, or every building whose middle (bX, its footprint's) is in a circle, { x, z, r }, from this tile's middle)
+-function gone(D, dx, dz, b, x, z) { for (var i = 0; i < D.cut.length; i++) { var c = D.cut[i]; if (c.b == null ? Math.hypot(c.x - x, c.z - z) < c.r : c.b === b && c.x === dx && c.z === dz) return true; } return false; }
++function gone(D, dx, dz, b, x, z) { for (var i = 0; i < D.cut.length; i++) { var c = D.cut[i]; if (c.b == null ? Math.hypot(c.x - x, c.z - z) < c.r : c.b === b && c.x === dx && c.z === dz) return c.gone ? 2 : 1; } return 0; }   // (2: nothing stands there now, it shades nobody)
+ function skipped(t, D) {
+   var S = null, b; if (!D.cut || !D.cut.length) return null;
+-  for (b = 0; b < t.n_bI; b++) if (gone(D, 0, 0, b, t.bX[b * 2] * Q, t.bX[b * 2 + 1] * Q)) (S = S || {})[b] = 1;
++  for (b = 0; b < t.n_bI; b++) if (gone(D, 0, 0, b, t.bX[b * 2] * Q, t.bX[b * 2 + 1] * Q)) (S = S || {})[b] = gone(D, 0, 0, b, t.bX[b * 2] * Q, t.bX[b * 2 + 1] * Q);
+   return S;
+ }
+ // the roofs of what a hand-made one stands in for, so that it gets the same: eight numbers each: x, z of its middle, height, m2, what it is covered with, its colour (landmarks.js)
+@@ -222,7 +222,7 @@ function heights(t, D) {
+           p = s === 0 ? ax : s === 1 ? bx : cx; y0 = s === 0 ? az : s === 1 ? bz : cz; q = s === 0 ? bx : s === 1 ? cx : ax; y1 = s === 0 ? bz : s === 1 ? cz : az;
+           if ((y0 <= z && y1 >= z) || (y1 <= z && y0 >= z)) { if (Math.abs(y1 - y0) < 1e-6) { lo = Math.min(lo, p, q); hi = Math.max(hi, p, q); } else { var w = p + (q - p) * (z - y0) / (y1 - y0); lo = Math.min(lo, w); hi = Math.max(hi, w); } }
+         }
+-        for (x = Math.max(0, Math.ceil(lo)), hi = Math.min(255, hi); x <= hi; x++) { if (out) { cut[z * 256 + x] = 1; L = L || new Uint16Array(65536); if (L[z * 256 + x] < y) L[z * 256 + x] = y; } else if (H[z * 256 + x] < y) { H[z * 256 + x] = y; own[z * 256 + x] = h + 1; } }
++        for (x = Math.max(0, Math.ceil(lo)), hi = Math.min(255, hi); x <= hi; x++) { if (out) { cut[z * 256 + x] = 1; if (out === 2) continue; L = L || new Uint16Array(65536); if (L[z * 256 + x] < y) L[z * 256 + x] = y; } else if (H[z * 256 + x] < y) { H[z * 256 + x] = y; own[z * 256 + x] = h + 1; } }
+       }
+     }
+     rv += n; ri += m;
+@@ -232,7 +232,7 @@ function heights(t, D) {
+     for (r = V.getUint16(0, true); r > 0; r--) {
+       out = D.cut && D.cut.length && gone(D, V.getInt8(o), V.getInt8(o + 1), V.getUint16(o + 2, true), V.getInt16(o + 4, true) / 8, V.getInt16(o + 6, true) / 8); y = V.getUint16(o + 8, true); n = V.getUint16(o + 10, true); o += 12;
+       if (out && !cut) cut = new Uint8Array(65536); h = 32768 + from.length / 3; from.push(V.getInt8(o - 12), V.getInt8(o - 11), V.getUint16(o - 10, true));
+-      for (; n > 0; n--, o += 3) for (j = O[o] * 256 + O[o + 1], x = j + O[o + 2]; j <= x; j++) { if (out) { cut[j] = 1; L = L || new Uint16Array(65536); if (L[j] < y) L[j] = y; } else if (H[j] < y) { H[j] = y; own[j] = h; } }
++      for (; n > 0; n--, o += 3) for (j = O[o] * 256 + O[o + 1], x = j + O[o + 2]; j <= x; j++) { if (out) { cut[j] = 1; if (out === 2) continue; L = L || new Uint16Array(65536); if (L[j] < y) L[j] = y; } else if (H[j] < y) { H[j] = y; own[j] = h; } }
+     }
+   }
+   var F = new Uint16Array(65536); for (j = 0; j < 65536; j++) { y = L && L[j] > H[j] ? L[j] : H[j]; if (y) F[j] = half(y * Q); }
+@@ -270,8 +270,22 @@ function lift(t, K, x0, z0) {
+ // ------------------------------------------------------------------ what the ground is: 512 x 512, half a metre a step, the class at each (254: under a building, 255: water)
+ // ground the City's map has wrong: the piece that holds a point becomes another kind [x, z, was, is]
+ var RELAY = [[-845, -2137.5, 4, 1]];   // the island round 72nd Street's subway house: paved, no lawn
++// road inside a rectangle, whatever the City's map has there [x0, z0, x1, z1]
++var ROADS = [[1410.9, 645, 1431.95, 669.6]];   // Second Avenue between 36th and 37th runs over the tunnel's road: lots, medians and curbs of the road below lay across it
++function roads(t, ox, oz) {
++  ROADS.forEach(function (f) {
++    if (f[2] < ox - 128 || f[0] > ox + 128 || f[3] < oz - 128 || f[1] > oz + 128) return; var r, i, j, v, rv = 0, ri = 0, X = [], I = [];
++    for (r = 0; r < t.n_gC; r++) { var n = t.gC[r * 2], c = t.gC[r * 2 + 1], k = t.gK[r * 2]; if (k && k !== 1) for (j = 0; j < c; j += 3) {
++      var x = 0, z = 0; for (i = 0; i < 3; i++) { v = (rv + t.gI[ri + j + i]) * 2; x += t.gX[v] / 192; z += t.gX[v + 1] / 192; } x += ox; z += oz; if (x < f[0] || x > f[2] || z < f[1] || z > f[3]) continue;
++      for (i = 0; i < 3; i++) { v = (rv + t.gI[ri + j + i]) * 2; I.push(X.length / 2); X.push(t.gX[v], t.gX[v + 1]); t.gI[ri + j + i] = 0; } } rv += n; ri += c; }
++    // (the faces of its curbs are strips of their own)
++    for (i = 0; i < t.n_cX; i++) { x = (t.cX[i * 4] + t.cX[i * 4 + 2]) / 128 + ox; z = (t.cX[i * 4 + 1] + t.cX[i * 4 + 3]) / 128 + oz; if (x > f[0] + 0.1 && x < f[2] - 0.1 && z > f[1] - 0.3 && z < f[3]) { t.cX[i * 4 + 2] = t.cX[i * 4]; t.cX[i * 4 + 3] = t.cX[i * 4 + 1]; } }
++    if (!I.length) return; function more(A, B) { var o = new A.constructor(A.length + B.length); o.set(A); o.set(B, A.length); return o; }
++    t.gC = more(t.gC, [X.length / 2, I.length]); t.gK = more(t.gK, [0, 0]); t.gX = more(t.gX.subarray(0, rv * 2), X); t.gI = more(t.gI.subarray(0, ri), I); t.n_gC++;
++  });
++}
+ function relay(t, m) {
+-  var ox = m.tx * 256 + 128, oz = m.tz * 256 + 128; RELAY.forEach(function (f) {
++  var ox = m.tx * 256 + 128, oz = m.tz * 256 + 128; roads(t, ox, oz); RELAY.forEach(function (f) {
+     var x = (f[0] - ox) * 64, z = (f[1] - oz) * 64, r, j, rv = 0, ri = 0; if (Math.abs(x) > 8192 || Math.abs(z) > 8192) return;
+     for (r = 0; r < t.n_gC; r++) { var n = t.gC[r * 2], c = t.gC[r * 2 + 1]; if (t.gK[r * 2] === f[2]) for (j = 0; j < c; j += 3) {
+       var a = (rv + t.gI[ri + j]) * 2, b = (rv + t.gI[ri + j + 1]) * 2, d = (rv + t.gI[ri + j + 2]) * 2, s = function (p, q) { return (t.gX[q] - t.gX[p]) * (z - t.gX[p + 1]) - (t.gX[q + 1] - t.gX[p + 1]) * (x - t.gX[p]) >= 0; }, u = s(a, b); if (u === s(b, d) && u === s(d, a)) { t.gK[r * 2] = f[3]; break; } }

@@ -683,5 +683,9 @@
 {"area": "midtown east", "name": "821 First Avenue on its pale base", "at": [1665, 1.7, -60, 270, 18]},
 {"area": "midtown east", "name": "Tiled vault under the Queensboro Bridge, First Av", "at": [1649, 1.7, -1170, 350, 12]},
 {"area": "midtown east", "name": "Red church door, E 55th", "at": [1477, 1.7, -808, 0, 14]},
+{"area": "eastside", "name": "Irving Hall's marquee, Irving Place at 15th", "at": [1054, 1.8, 2356, 285, 10]},
+{"area": "eastside", "name": "Gramercy Park Theatre, 23rd Street", "at": [1010, 1.8, 1752, 15, 14]},
+{"area": "eastside", "name": "511 Third Avenue from 34th Street", "at": [1240, 1.8, 885, 0, 25]},
+{"area": "eastside", "name": "The tunnel's open cuts at Second Avenue", "at": [1450, 25, 720, 340, -20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

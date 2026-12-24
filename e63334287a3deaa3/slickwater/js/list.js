@@ -246,6 +246,7 @@
       city/landmarks/eastsidedata2
       city/landmarks/eastsidedata3
       city/landmarks/eastsidedata4
+      city/landmarks/eastsidedata5
       city/landmarks/eastsidebays
       city/landmarks/eastside
       city/landmarks/eastsideshapes
@@ -253,6 +254,8 @@
       city/landmarks/eastsidelofts
       city/landmarks/eastsidefifth
       city/landmarks/eastsideturtle
+      city/landmarks/eastsidepublic
+      city/landmarks/eastsidecut
       city/landmarks/chelseatalldata
       city/landmarks/chelseatall
       city/landmarks/eastside-own
