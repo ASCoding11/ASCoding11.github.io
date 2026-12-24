@@ -296,6 +296,8 @@ mara: Drive like you're bored.
   > Maneja como si te aburrieras.
 jonah: I've never done that.
   > Nunca lo he hecho.
+mara: The Duchess is in Hell's Kitchen. Forty-Sixth Street. Nobody there looks up from the menu.
+  > La Duquesa está en Hell's Kitchen. Calle 46. Allá nadie levanta la vista del menú.
 
 == wave bark any cool=8
 officer: Night, Ed!
@@ -356,8 +358,21 @@ jonah: I took two.
   > Agarré dos.
 
 == end story
+jonah: She's got a ticket! I was in a CELL, and SHE got a ticket!
+  > ¡Le pusieron una multa! ¡Yo en una CELDA, y la multa es para ELLA!
+[do ticket]
+mara: Who signed it?
+  > ¿Quién la firmó?
+[wait 0.6]
+jonah: ... Ed.
+  > ... Ed.
+mara: He's good.
+  > Es bueno.
+[wait 0.8]
+[do book]
 mara: A door. Two locks, thirty feet apart. You'd need two people.
   > Una puerta. Dos cerraduras, a nueve metros una de otra. Hacen falta dos personas.
+[do both]
 jonah: At the same time?
   > ¿Al mismo tiempo?
 mara: He's written "together", and underlined it. He never underlined anything.
@@ -369,10 +384,12 @@ mara: A clock. Ten past four.
   > Un reloj. Las cuatro y diez.
 [wait 1.4]
 [do torch]
+[wait 1]
 mara: Jonah. It isn't stuck.
   > Jonah. No está descompuesto.
 jonah: What isn't?
   > ¿Qué cosa?
+[do face]
 mara: The clock in the car. He soldered it.
   > El reloj del auto. Lo soldó.
 `);

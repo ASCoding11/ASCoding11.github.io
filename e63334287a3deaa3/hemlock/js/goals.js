@@ -18,8 +18,8 @@
     { id: 'crate', of: 3, say: 'Reach 3 supply crates after they land', title: 'the Quick' },
     { id: 'wild', of: 3, say: 'Eat 3 kinds of safe wild food in one match', title: 'the Forager' },
     { id: 'night', of: 1, say: 'Live from dusk to dawn in one match', title: 'the Nightwatcher' },
-    { id: 'quiet', of: 1, say: 'Finish in the top five without felling anyone', title: 'the Unseen' },
-    { id: 'edge', of: 1, say: 'Finish in the top five without stepping inside the starting ring', title: 'the Wayfarer' },
+    { id: 'quiet', of: 1, say: 'Walk 300 m, find or use 3 things, and finish in the top five without felling anyone', title: 'the Unseen' },
+    { id: 'edge', of: 1, say: 'Walk 300 m, find or use 3 things, and finish in the top five without stepping inside the starting ring', title: 'the Wayfarer' },
     { id: 'nobow', of: 1, say: 'Win without ever holding a bow', title: 'the Close Hand' },
     { id: 'levels', of: 3, say: 'Win a solo match on Easy, on Normal and on Hard', title: 'the Proven', bits: true }
   ];
@@ -66,7 +66,9 @@
   // you are out, in this place, or have won it (place 1)
   G.over = function (place) {
     if (!counts() || !M.me) return;
-    const did = M.tookPart();      // (as for "best place yet": sitting the match out earns nothing)
+    // (the two for a high place are for people who were out there: a walk, and three things done, each kind of thing picked up
+    // counting once so that dropping it and taking it again is nothing, and every meal, crate, and blow landed or stopped)
+    const s = M.mine || {}, did = s.dist >= 300 && Object.keys(s.got || {}).length + (s.ate || 0) + f.crates.length + s.hits + s.blocks + s.parries >= 3;
     if (place <= 5 && did && !M.me.kills) add('quiet', 1);
     if (place <= 5 && did && !f.middle) add('edge', 1);
     if (place === 1) { if (!f.bow) add('nobow', 1); if (f.level) add('levels', f.level); }

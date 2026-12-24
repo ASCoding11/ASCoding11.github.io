@@ -109,7 +109,7 @@ publicTheater|e||Teatro Público|It was built as a library. The plays in the par
 colonnade|h|||Four houses left of nine, with columns worn soft by the weather.|Quedan cuatro casas de nueve, con columnas gastadas por el tiempo.
 broadway770|w|The Great Store|El Gran Almacén|A department store that took the whole block.|Un almacén que ocupó toda la manzana.
 grace|c|||The white spire you see from half a mile off, because Broadway bends here.|La aguja blanca que se ve de lejos, porque aquí Broadway se tuerce.
-strand|s|Eighteen Miles|Dieciocho Millas|Used books to the ceiling and carts of them on the sidewalk.|Libros usados hasta el techo y carritos llenos en la acera.
+strand|s|The Long Shelf|The Long Shelf, librería|Used books to the ceiling and carts of them on the sidewalk. Come in by the red door.|Libros usados hasta el techo y carritos llenos en la acera. Entra por la puerta roja.
 stMarksChurch|c|||Stuyvesant's own farm chapel stood here. He is still in the wall.|Aquí estaba la capilla de la granja de Stuyvesant. Él sigue en el muro.
 merchant|m||Casa del Comerciante|One family's rooms, left as they were in the 1800s.|Las habitaciones de una familia, tal como estaban en el siglo XIX.
 bowery330|e|||A bank that became a playhouse.|Un banco que se volvió teatro.
@@ -222,7 +222,7 @@ farley|r|The Train Hall|La Sala de Trenes|Two blocks of columns. The post office
 newYorker|l|The Red Letters Hotel|El Hotel de las Letras Rojas|Nikola Tesla lived on the 33rd floor, with pigeons.|Nikola Tesla vivió en el piso 33, con palomas.
 penn1|w|||A black slab over the busiest station in the country.|Un bloque negro sobre la estación más concurrida del país.
 penn2|w|||Glass and columns, where the commuters pour out.|Cristal y columnas, por donde sale la marea de viajeros.
-bigStore|s|The Biggest Store|La Tienda Más Grande|Some of the escalators are still wooden.|Algunas escaleras mecánicas todavía son de madera.
+bigStore|s|Daisy's, the World's Biggest Store|Daisy's, la tienda más grande del mundo|Fitting rooms on the street floor. In by the old door on 34th Street, from eight.|Probadores en la planta baja. Se entra por la puerta vieja de la calle 34, desde las ocho.
 martinique|l|The Mansard on Broadway|La Mansarda de Broadway|A French roof with a great many little windows.|Un techo francés con muchísimas ventanitas.
 herald|h|||It was the largest hotel in the world for a while.|Durante un tiempo fue el hotel más grande del mundo.
 mall33|s|The Mall on Herald Square|El Centro Comercial de Herald Square|Glass, neon and somewhere warm to wait.|Cristal, neón y un lugar tibio para esperar.

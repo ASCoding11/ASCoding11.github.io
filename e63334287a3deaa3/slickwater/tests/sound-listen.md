@@ -18,6 +18,7 @@ Twelve things, the most doubtful first:
 11. **The new neighborhood sounds** (`js/signature.js`), all played by code: the guitar in Washington Square and the fiddle in Columbus Park above all (musicians, or a toy?), the cleaver on Mott Street, sewing machines on West 37th, somebody practising the piano on West 73rd, steel plates on Canal Street, crickets in the Village after half past eight. Which one gets on your nerves after two minutes?
 12. **Rooms.** Until now every shop sounded like the open street. Is it too quiet inside now? Stand behind the clock at Grand Central: is the tick too loud?
 13. New, all made in code, so your ears decide: under the Manhattan Bridge on Division Street (do the tyres sing, or drone?); the courts at West 4th Street and Sixth Avenue about 6 pm (a ball game, or just knocking?); inside the brownstone at 7 am (steam pipes that knock); any shopping street at 8 am (roll gates going up: too many?).
+14. South Street under the FDR Drive: cars rush over your head and thump at the joints. Is it a road, or drums? Do your own steps echo off the lid? And West 37th Street at 11 am: are the sewing machines sewing machines?
 
 &nbsp;
 
