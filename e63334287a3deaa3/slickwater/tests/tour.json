@@ -1012,5 +1012,9 @@
 {"area": "villages", "name": "The tavern on Minetta Lane, MacDougal Street", "at": [404, 2, 3318, 220, 14]},
 {"area": "villages", "name": "116-120 MacDougal Street", "at": [396, 2, 3358, 60, 16]},
 {"area": "villages", "name": "The banded corner, Avenue C and 7th Street", "at": [2322, 2, 3012, 300, 14]},
+{"area": "downtown", "name": "The turquoise hotel on Warren Street", "at": [448, 1.7, 5157, 325, 42]},
+{"area": "downtown", "name": "The law school's arches, Church and Worth Street", "at": [690, 1.7, 4770, 262, 24]},
+{"area": "downtown", "name": "39 Whitehall's green mirrors and the grey telephone building, from Peter Minuit Plaza", "at": [922, 1.7, 6502, 38, 28]},
+{"area": "downtown", "name": "The towers beside the ballfields", "at": [170, 1.7, 5190, 222, 24]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
