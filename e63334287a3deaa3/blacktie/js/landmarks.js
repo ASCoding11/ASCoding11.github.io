@@ -303,7 +303,7 @@
     B.geo('roof', K.hipGeo(31.4, 23.4, 5), 47, yN + 0.72, zc, 0, 1, 1, 1, WHITE, { cls: 'shell' });
     [frame(47, zc, 0, 11, 0, 1), frame(47, zc, 0, -11, 0, -1), frame(47, zc, 15, 0, 1, 0)].forEach(function (F, k) {
       var w = k < 2 ? 15 : 11, n = k < 2 ? 6 : 4, s = 2 * w / n, j;
-      for (j = 0; j <= n; j++) fbox('stucco', F, -w + j * s + (j ? j === n ? -0.42 : 0 : 0.42), yT + 0.9, 0.84, 17, 0.22, C('#f4efe4'), 'detail', 0, { uvs: 3 });
+      for (j = 0; j <= n; j++) { u = -w + j * s + (j ? j === n ? -0.42 : 0 : 0.42); fbox('stucco', F, u, yT + 0.9, 0.84, 17, 0.22, C('#f4efe4'), 'detail', 0, { uvs: 3 }); fbox('dressed', F, u, yT, 1.06, 0.94, 0.33, C('#e9e0d0'), 'detail', 0, { uvs: 1.5 }); }
       for (j = 0; j < n; j++) { u = -w + (j + 0.5) * s; O.add(F, u, yT + 10, 1.35, 4.2, 'lead', { rise: 0.675, edge: 1, deep: 0.5, wall: nl }); O.add(F, u, yT + 2.9, 1.0, 2.6, j === 1 && k === 0 ? 'blind' : 'lead', { rise: 0.5, edge: 1, deep: 0.45, wall: nl }); for (var q = 0; q < 4; q++) K.rib('stucco', F, u + (q - 1.5) * 1.02, yN - 0.95, 0.82, 0.41, 0.12, 0.2, C('#f4efe4'), { n: 6 }); }
     });
     K.cupola(59, yT + 18.4, zc, 4.4, { n: 12, h: 3.5, dh: 4.0, mat: st, wall: '#ece4d5', trim: '#f6f1e6', win: [0.8, 1.7] });
@@ -569,5 +569,5 @@
     B.geo('metal', lathe('bucket', [[0.8, 0], [0.84, 0.04], [1, 1.5], [1.06, 1.54], [1, 1.56], [0.94, 1.5], [0.78, 0.2], [0, 0.2]], 18), x - 0.12, top, z + 1.05, 0, 0.13, 0.15, 0.13, C('#d9d4c8'), { cls: 'detail' }); for (i = 0; i < 3; i++) B.geo('glass', lathe('bottle', bottle, 9), x - 0.12 + Math.sin(i * 2.1) * 0.05, top + 0.08, z + 1.05 + Math.cos(i * 2.1) * 0.05, i, 0.036, 0.04, 0.036, C('#2f4f34'), { cls: 'detail', pitch: 0.2 });
     B.geo('majolica', B.geos.hemi, x - 0.15, top + 0.13, z - 1.5, 0, 0.36, -0.26, 0.36, WHITE, { cls: 'detail', uScale: 4, vScale: 1 }); for (i = 0; i < 9; i++) { var a = i * 2.4, q = i < 6 ? 0.1 : 0.04; B.geo('paint', B.geos.sphere, x - 0.15 + Math.cos(a) * q, top + (i < 6 ? 0.13 : 0.18), z - 1.5 + Math.sin(a) * q, a, 0.085, 0.075, 0.075, C('#f0cb3a'), { cls: 'detail' }); }
   };
-  K.mason = { frame: frame, arc: arc, soffit: soffit, jamb: jamb, lathe: lathe, fit: fit, PLINTH: PLINTH, STRING: STRING, CORNICE: CORNICE };   // for rooms.js, roads.js
+  K.mason = { frame: frame, arc: arc, soffit: soffit, jamb: jamb, lathe: lathe, fit: fit, tone: tone, seen: seen, rect: rect, lunette: lunette, ring: ring, pilaster: pilaster, urn: urn, PLINTH: PLINTH, STRING: STRING, CORNICE: CORNICE };   // for rooms.js, roads.js, court.js
 })();

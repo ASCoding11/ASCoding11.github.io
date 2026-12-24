@@ -158,7 +158,7 @@
     // ---- open stone, and two people out for a walk
     if (next && bt.walk === null && bt.hail !== 0 && bt.hail !== null && a.pos.x > 40 && i >= AT.crest) {
       tl.pair = G.civilians.filter(function (e) { return e.talk && e.state === 'idle' && Math.hypot(e.pos.x - 44, e.pos.z + 39.6) < 2; });
-      if (tl.pair.length < 2) bt.walk = 2; else begin(m, 'walk', 'Keep beside the two walking', 'There is nothing else to hide behind up here, and he will look round.', 'Radio: Bare stone from here on. Those two are out for a walk. So are you.');
+      if (tl.pair.length < 2) bt.walk = 2; else begin(m, 'walk', 'Keep beside the two walking', 'Nothing up here is tall enough to hide behind, and he will look round.', 'Radio: Open ground from here on. Those two are out for a walk. So are you.');
     }
     // (he stands about at the terrace, his back to you, until you have had time to get there: a caller ignored is not the walkers missed as well)
     if (i === AT.terrace && a.pos.x > 40 && a.mode === 'stop' && a.t < 0.9 && (tl.hold || 0) < 36 && (own(m, 'hail') || own(m, 'walk') && tl.saw < 2.5 && tl.bT < 22 || bt.walk === null && bt.hail !== null && bt.hail !== 2)) { tl.hold = (tl.hold || 0) + dt; a.t = Math.min(a.t, 0.6); }

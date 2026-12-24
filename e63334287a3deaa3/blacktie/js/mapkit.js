@@ -495,8 +495,8 @@
   }
   // a big terracotta pot with a small lemon tree, an oleander or an agave in it, or two ordinary ones side by side
   var BIGPOT = [[0, 0], [0.62, 0], [0.66, 0.04], [0.86, 0.6], [0.91, 0.62], [0.91, 0.68], [0.875, 0.7], [0.94, 0.88], [1.05, 0.9], [1.09, 0.95], [1.06, 1], [0.96, 1], [0.93, 0.92], [0, 0.9]];
-  K.pot = function (x, y, z, r) {
-    var k = r(), s = 0.9 + r() * 0.25, clay = tone(r, 0.12), col = C('#a9664a').clone(); col.r *= clay[0]; col.g *= clay[1]; col.b *= clay[2];
+  K.pot = function (x, y, z, r, what) {   // what: that plant, whatever the dice say
+    var k = r(); if (what) k = { lemon: 0.1, oleander: 0.5, agave: 0.6 }[what]; var s = 0.9 + r() * 0.25, clay = tone(r, 0.12), col = C('#a9664a').clone(); col.r *= clay[0]; col.g *= clay[1]; col.b *= clay[2];
     if (k > 0.7) { K.planter(x, y, z, 0, { pot: true }); return; }
     B.geo('clay', K.mason.lathe('bigpot', BIGPOT, 18), x, y - 0.02, z, r() * 6, 0.4 * s, 0.62 * s, 0.4 * s, col, { cls: 'detail', uScale: 2.4, vScale: 1.2, aoY: y, ao: 0.25 });
     if (k < 0.36) FL.plant('lemon', x, y + 0.5 * s, z, r() * 6, 0.44 * s, 1.05, tone(r, 0.1)); else if (k < 0.56) FL.plant('oleander', x, y + 0.5 * s, z, r() * 6, 0.6 * s, 1.1, tone(r, 0.1)); else FL.plant('agave', x, y + 0.56 * s, z, r() * 6, 0.62 * s, 1, tone(r, 0.1));
