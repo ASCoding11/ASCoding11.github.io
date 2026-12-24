@@ -61,7 +61,8 @@
     maxHit: 200                 // no single hit takes more than this, whatever the message says
   };
   /* STRONGPOINTS (hold.js): three places to hold. */
-  const TH = MO.TUNE.hold = {
+  const TH = MO.TUNE.hold = { leave: 15,      // (seconds a place stands empty before somebody in a fight goes for it too: hold.js pull)
+   
     goal: 180, time: 540,       // points that win it, and the most seconds it lasts
     every: 4,                   // seconds between the points: one for each place a side holds
     r: 7,                       // metres: the ring
@@ -734,7 +735,7 @@ body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touc
 .h-mark.f{color:#8cc8ff}.h-mark.f i{border-color:#8cc8ff;background:#2f6fb4}.h-mark.e{color:#ff9d86}.h-mark.e i{border-color:#ff9d86;background:#b5432c}
 #mp-net{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 112px);transform:translateX(-50%);z-index:60;background:var(--solid);border:1px solid var(--line);color:var(--brass-hot);font-family:var(--f-ui);font-size:14px;letter-spacing:.08em;padding:7px 14px;white-space:nowrap;display:none}#mp-net.on{display:block}
 #mp-note{color:var(--brass-hot);margin:0 0 10px}.mp-quick[hidden]{display:none!important}.mp-quick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 10px;font-family:var(--f-ui);font-size:13px;letter-spacing:.12em;color:var(--dim)}
-body.touch:has(#mp-board.on) #touch{opacity:.15}
+body:has(#mp-board.on) #intro{opacity:0}body.touch:has(#mp-board.on) #touch .tb:not(#t-board):not(#t-pause){opacity:.15}body.touch:has(#mp-board.on) #t-board{border-color:var(--brass);color:var(--brass)}      /* (the button that shuts the table again stays in sight) */
 @media (max-width:560px){.mp-teams{grid-template-columns:1fr}#mp-lobby .card>h2:has(~ #mp-room:not([hidden]))+p,#mp-lobby .mp-r.open~.mp-r.open{display:none}#mp-lobby .mp-r.open[data-n]::after{content:attr(data-n);margin-left:6px}
 body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;top:calc(var(--gt) + 28px);font-size:20px;text-align:left}
 #mp-score,body.touch #mp-score{font-size:20px;gap:7px}#mp-feed,body.touch #mp-feed{right:var(--gr);top:calc(var(--gt) + 162px)}body.touch.mp #h-hint{top:calc(var(--gt) + 214px);left:var(--gl);transform:none;width:calc(100vw - 92px)}#mp-feed div{font-size:13px}#mp-feed div:nth-last-child(n+3){display:none}
@@ -753,6 +754,13 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
 @media (max-height:860px),(max-width:599px){#mp-room .t-btns{box-shadow:0 24px 0 #0b0d0f}}
 @media (max-height:460px){#mp-room .t-btns{bottom:-10px;margin:4px -4px -10px;padding:4px 4px 8px}#mp-lobby #mp-room .t-btns .btn{min-height:34px;padding:0 9px}}
 @media (max-height:299px),(max-width:329px){#mp-room .t-btns{position:static;box-shadow:none}}
+/* fingers (24 December 2026): the room's choices were 28 to 34 px high. And what goes under the row of buttons fades instead of being cut through */
+body.touch #mp-lobby #mp-room .mp-size .btn,body.touch #mp-lobby #mp-room .mp-code .btn{min-height:40px}body.touch #mp-lobby #mp-room .t-btns .btn{min-height:44px}
+@media (max-height:460px){body.touch #mp-lobby #mp-room .mp-size .btn,body.touch #mp-lobby #mp-room .mp-code .btn{min-height:34px}body.touch #mp-lobby #mp-room .t-btns .btn{min-height:40px}body.touch #mp-lobby #mp-room .mp-size{margin-bottom:4px}
+  body.touch #mp-lobby .card h2:has(~ #mp-room:not([hidden])){display:none}body.touch #mp-lobby #mp-room .mp-gun{top:0;margin:0}body.touch #mp-lobby #mp-room .mp-code{margin:0 0 4px}body.touch #mp-lobby #mp-room .mp-code .btn{letter-spacing:.02em;padding:0 10px}      /* (the room's own number stands where the game's name was: a row more for who is in it) */
+  body.touch #mp-lobby #mp-room .t-btns{flex-wrap:nowrap;gap:4px}body.touch #mp-lobby #mp-room .t-btns .btn{flex:0 1 auto;font-size:11.5px;letter-spacing:0;padding:0 8px}}
+@media (max-height:460px) and (max-width:700px){body.touch #mp-lobby #mp-room .mp-code{gap:8px}body.touch #mp-lobby #mp-room .mp-code>*{letter-spacing:0}body.touch #mp-lobby #mp-room .mp-code .btn{padding:0 7px;font-size:11.5px}body.touch #mp-lobby #mp-room .mp-code b{font-size:22px}}
+@media (max-height:860px) and (min-height:300px) and (min-width:330px){#mp-room .t-btns::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:20px;background:linear-gradient(rgba(11,13,15,0),#0b0d0f);pointer-events:none}}
 @media (max-width:480px){#mp-bots span,#mp-room .mp-size:has(#mp-sz1) span{flex-basis:100%}#mp-bots .btn,#mp-room .mp-size:has(#mp-sz1) .btn{flex:1 1 auto;padding:0 6px}}
 /* the tables: a name is shown whole, and the words of the rank give way first */
 @media (min-width:800px){#mp-over .card{width:min(780px,100%)}#mp-board{width:min(760px,86vw)}}

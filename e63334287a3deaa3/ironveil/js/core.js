@@ -71,7 +71,11 @@
   MO.applyFeel = () => { const k = { full: 1, half: 0.5, off: 0 }[S.settings.shake]; MO.shakeK = k === undefined ? 1 : k; MO.flashK = S.settings.flash ? 0.35 : 1; };
   MO.applyFeel();
   MO.store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-  MO.touch = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && !P.has('notouch');
+  /* Fingers or a mouse. A laptop with a touch screen (many school Chromebooks) has both, so having a touch screen is not enough: the page goes by what the
+     device mainly points with, and input.js changes over at the first real touch, mouse movement or key press. canTouch: it could be touched at all;
+     startTouch: how it was when the page opened (render.js chooses the graphics by it, once) */
+  MO.canTouch = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && !P.has('notouch');
+  MO.touch = MO.startTouch = MO.canTouch && (!window.matchMedia || matchMedia('(pointer: coarse)').matches || matchMedia('(pointer)').media === 'not all');
   MO.errors = [];
   window.addEventListener('error', (e) => { MO.errors.push(String(e.message || e)); });
 })();
