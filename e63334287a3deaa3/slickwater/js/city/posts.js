@@ -18,5 +18,10 @@
       var s = Math.sin(p[2]), c = Math.cos(p[2]);
       for (var k = 0; k < 6; k++) for (var o = 0; o < 4; o += 0.4) { var f = k * 1.2, x = p[0] + s * f - c * o, z = p[1] + c * f + s * o; if (!B.walk(x, z) || !B.walk(x + c * 0.4, z - s * 0.4)) continue; if (free(x, z, 0.4)) { S.add('callbox', x, RP.City.floor(x, z), z, p[2] + Math.PI / 2, 1, 1); t.alarms++; return; } break; }
     });
+    // the green vents over the gas and steam vaults: nobody publishes where they stand, so one at every ninth of those crossings or so, a little way up the block by the curb
+    if (G) (G[t.x0 / 256 + '_' + t.z0 / 256] || []).forEach(function (p) {
+      if (RP.Flora.hash(p[0], p[1], 9) > 0.11) return; var s = Math.sin(p[2]), c = Math.cos(p[2]);
+      for (var f = 26; f < 48; f += 1.5) for (var o = 0; o < 4; o += 0.4) { var x = p[0] + s * f - c * o, z = p[1] + c * f + s * o; if (Math.floor(x / 256) !== t.x0 / 256 || Math.floor(z / 256) !== t.z0 / 256 || !B.walk(x, z) || !B.walk(x + c * 0.4, z - s * 0.4)) continue; if (free(x, z, 0.75)) { S.add('gasvent', x, RP.City.floor(x, z), z, p[2] + Math.PI / 2, 1, 1); return; } break; }
+    });
   });
 })();
