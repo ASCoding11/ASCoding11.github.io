@@ -28,7 +28,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   check(o.m === 1 && o.w === 1 && o.d === 1 && o.p === 240 + 150 * got, 'the match: a win, 100 + 100 + 10 for each man down, and 150 for each challenge (' + got + ' done): ' + o.p, o);
   const r2 = await txt(a, 'mp-rc2'); check(r2.indexOf('+' + o.p + ' points') >= 0 && (o.p < 300 || /Promoted to Private/i.test(r2)), 'the last screen says what it was worth', r2);
   // --- leaving early, sitting it out, and ending twice
-  await a.evaluate(() => document.getElementById('mp-back').click()); await sleep(1500); await match(a); await over(a); check((await rec(a)).m === 1 && await a.evaluate(() => document.getElementById('mp-rc2').hidden), 'a match in which you did nothing adds nothing, and the last screen says nothing about it', await rec(a));
+  await a.evaluate(() => document.getElementById('mp-back').click()); await sleep(1500); await match(a); await over(a); check((await rec(a)).m === 1 && await a.evaluate(() => { const e = document.getElementById('mp-rc2'); return !e.hidden && /count/.test(e.textContent) && !/\+\d/.test(e.textContent); }), 'a match in which you did nothing adds nothing, and the last screen says that it does not count', [await rec(a), await txt(a, 'mp-rc2')]);
   await a.evaluate(() => { MO.mp.record.finish({ k: 9, d: 0, won: true, map: 'hamlet', real: true }); }); check((await rec(a)).m === 1, 'the same match cannot count twice');
   await a.evaluate(() => { const R = MO.mp.record; R.start(); R.finish({ k: 5, d: 1, won: true, map: 'hamlet', real: false }); }); check((await rec(a)).m === 1, 'practice alone adds no match');
   // --- another day, a broken save, the ladder
