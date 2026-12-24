@@ -364,9 +364,9 @@
         if (!jobs) { jobs = true; html += '<h3 class="mhead">Jobs <span>Play them again for a better medal</span></h3>'; }
         html += '<button class="mcard job" data-m="' + id + '"><span class="mnum">' + m.kind + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' + RP.Goals.card(id) + RP.Jobs.line(m, rec) + '</button>'; return;
       }
-      html += '<button class="mcard" data-m="' + id + '"><span class="mnum">' + (m.free ? 'Open world' : RP.t('Mission {n}', { n: m.num })) + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' + RP.Goals.card(id) +
-        (rec.done ? '<span class="mdone">' + RP.t('Completed') + (rec.ghost ? ' · ' + RP.t('Ghost') : '') + (rec.best > 0 && rec.best < 1e9 ? ' · ' + RP.t('Best {v}', { v: mmss(rec.best) }) : '') + '</span>' : '') + '</button>';
-      if (RP.Cine.has(id) && !RP.Cine.wanted(id)) html += '<button class="btn mfilm" data-f="' + id + '">Watch the opening</button>';
+      html += '<div class="mwrap"><button class="mcard" data-m="' + id + '"><span class="mnum">' + (m.free ? 'Open world' : RP.t('Mission {n}', { n: m.num })) + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' + RP.Goals.card(id) +
+        (rec.done ? '<span class="mdone">' + RP.t('Completed') + (rec.ghost ? ' · ' + RP.t('Ghost') : '') + (rec.best > 0 && rec.best < 1e9 ? ' · ' + RP.t('Best {v}', { v: mmss(rec.best) }) : '') + '</span>' : '') + '</button>' +
+        (RP.Cine.has(id) && !RP.Cine.wanted(id) ? '<button class="mfilm" data-f="' + id + '">Watch the opening</button>' : '') + '</div>';
     });
     list.innerHTML = html;
     list.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { RP.Audio.init(); Run.open(b.getAttribute('data-m')); }; });
