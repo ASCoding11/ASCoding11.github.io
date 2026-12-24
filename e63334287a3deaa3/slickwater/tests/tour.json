@@ -829,5 +829,18 @@
 {"area": "midtown east", "name": "The church centre at First and 44th", "at": [1664, 1.7, 62, 232, 24]},
 {"area": "midtown east", "name": "Lexington and 57th, the pale pavilion of the brown hotel", "at": [1060, 1.7, -985, 205, 22]},
 {"area": "midtown east", "name": "500 Park Avenue's tower, glass toward the avenue", "at": [912, 1.7, -1160, 235, 34]},
+{"area": "villages", "name": "The club on the point, Christopher and Seventh Avenue South", "at": [36, 1.7, 3064, 35, 10]},
+{"area": "villages", "name": "The iron lace porch on MacDougal Street", "at": [394, 1.7, 3298, 60, 8]},
+{"area": "villages", "name": "Stacked glass, Broadway and 11th Street", "at": [985, 1.7, 2690, 245, 16]},
+{"area": "villages", "name": "The slate witch's hat, Seventh Avenue South and Perry", "at": [18, 1.7, 2814, 232, 20]},
+{"area": "villages", "name": "Terracotta corner, West 4th and Mercer", "at": [860, 1.7, 3206, 140, 24]},
+{"area": "villages", "name": "The pink studio house on Waverly Place", "at": [358, 1.7, 3021, 195, 16]},
+{"area": "villages", "name": "The beer bar at Bleecker and Jones", "at": [112, 1.7, 3276, 330, 8]},
+{"area": "villages", "name": "White lace on orange brick, Sixth Avenue at 10th Street", "at": [272, 1.7, 2742, 80, 18]},
+{"area": "villages", "name": "The little iron theatre front, 406 Sixth Avenue", "at": [274, 1.7, 2914, 65, 14]},
+{"area": "villages", "name": "Yellow and dark red rows, Sixth Avenue at 10th Street", "at": [283, 1.7, 2752, 280, 8]},
+{"area": "villages", "name": "Striped flats on Sixth Avenue below Bleecker", "at": [304, 1.7, 3484, 80, 18]},
+{"area": "villages", "name": "Bell tower flats, Waverly Place and Sixth Avenue", "at": [281, 1.7, 2985, 215, 36]},
+{"area": "villages", "name": "Dormers on King Street", "at": [318, 1.7, 3662, 320, 12]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
