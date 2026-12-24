@@ -739,5 +739,7 @@
 {"area": "chelsea", "name": "The hotel where Tesla lived, West 27th Street", "at": [350, 14, 1447, 320, 18]},
 {"area": "chelsea", "name": "The blue hotel, West 27th Street", "at": [383, 2, 1441, 345, 20]},
 {"area": "chelsea", "name": "Columns on a narrow house, West 26th Street", "at": [398, 2, 1518, 0, 22]},
+{"area": "midwest", "name": "The giant hotel, Sixth and 54th", "at": [286, 1.6, -742, 226, 30]},
+{"area": "midwest", "name": "The black tower and its globe fountains, Sixth and 55th", "at": [272, 1.7, -790, 262, 6]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
