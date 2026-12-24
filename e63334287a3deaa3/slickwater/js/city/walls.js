@@ -6,7 +6,7 @@
  *   name: scan of the surface (scans.js) | wall | trim: stone round the windows, base, bands, cornice, one or up to four to choose from | dark: frames, iron,
  *         panels, one or up to four | joints: length x height in m, 0 = none | rough | metal | how much its glass mirrors (glass only)
  * For the glass forms the wall is the metal between the panes, the trim is the colour of the glass and the dark is the panel between two floors.
- * Colours are what a camera sees on a dull day: brick and mortar together, soot and all.
+ * Brick and brown stone: the colour of the brick itself; its joints and the dust of a hundred years come on top by themselves (W.worn below). All others: what a camera sees on a dull day.
  */
 (function () {
   'use strict';
@@ -103,15 +103,32 @@
     'bluemirror: stucco | #6d7f8d | #85a9c6 #7a9ebb #90b4d1 #6f93b0 | #5a7c97 #64869f | 0 | .2 | .8 | .42',
     'goldglass: stucco | #7a6338 | #c9a558 #be9a4d #d4b063 #b38f42 | #8a6d35 #957840 | 0 | .3 | .8 | .45',
     'copperglass: stucco | #7a5140 | #b98a6c #ae7f61 #c49577 #a37456 | #5f3f32 #6a4a3d | 0 | .4 | .6 | .38',
-    // ---- the brick of the big housing estates, bricks of several colours mixed, patches of newer ones (after street photographs of 2019 to 2024)
-    'estatered: brickmix | #98756a | #c4b79e #cfc8ba #b9ab90 #84645a | #dedfda #c9cac6 #2b2f30 #26292c | 0 | .9 | 0',
-    'estatetan: brickmix | #b08e72 | #cfc4ad #d5ccb8 #c4b79e #b9ab90 | #2b2f30 #3a3630 #26292c #dedfda | 0 | .9 | 0',
-    'estatebrown: brickmix | #7d685a | #b9ab90 #a99b82 #c4b79e #8a7560 | #26231f #2b2f30 #302a26 #c9cac6 | 0 | .9 | 0'
+    // ---- the brick of the big housing estates, bricks of several colours mixed, patches of newer ones (after street photographs of 2019 to 2024: whole walls of #98756a, #b08e72, #7d685a)
+    'estatered: brickmix | #916458 | #c4b79e #cfc8ba #b9ab90 #84645a | #dedfda #c9cac6 #2b2f30 #26292c | 0 | .9 | 0',
+    'estatetan: brickmix | #af8664 | #cfc4ad #d5ccb8 #c4b79e #b9ab90 | #2b2f30 #3a3630 #26292c #dedfda | 0 | .9 | 0',
+    'estatebrown: brickmix | #6e5241 | #b9ab90 #a99b82 #c4b79e #8a7560 | #26231f #2b2f30 #302a26 #c9cac6 | 0 | .9 | 0'
   ];
   W.id = {}; W.list = W.MAT.map(function (t, i) {
     var q = t.split('|').map(function (s) { return s.trim(); }), a = q[0].split(':'), col = function (s) { return s.split(' '); }, j = q[4] === '0' ? [0, 0] : q[4].split('x').map(Number); W.id[a[0].trim()] = i;
     return { name: a[0].trim(), tex: a[1].trim(), wall: q[1], trim: col(q[2]), dark: col(q[3]), jw: j[0], jh: j[1], rough: +q[5], metal: +q[6], f0: +q[7] || 0 };
   });
+  // A wall as a street photograph shows it. The colours in the lists are the brick's own; but a brick of 203 by 57 mm has 10 mm of old mortar round it, 18 % of the wall, and brown stone wears a dusty skin.
+  // Measured on 209 open photographs of houses we know by their address, against their pale trim: red brick is 1.8 times as much red as green and 1.1 times as much green as blue (as light, not as numbers) and a third
+  // as bright as the trim; ours came out at 2.8, 1.4 and a fifth. So all masonry goes through here once, the ordinary walls' (facade.js, fronts.js) and the hand-made ones' (landmarks.js): nobody else mixes it in.
+  // c: { r, g, b } as light, tex: its surface (scans.js). Painted brick has painted joints and keeps more of its colour; what is grey, white or painted metal stays as it is
+  W.MORTAR = [0.451, 0.413, 0.352]; function rise(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  W.worn = function (c, tex) {
+    if (c.g < c.b * 0.9 || c.g <= 0) return c; var q = c.r / c.g, l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722, m = Math.max(0.7, Math.min(1, 0.55 + 4 * l)), k = 0;
+    if (/^brick/.test(tex)) k = W.JOINT * rise(1.03, 1.2, q) * (1 - 0.55 * rise(3.4, 4.8, q)); else if (/^(stone|ashlar)$/.test(tex)) k = W.SKIN * rise(1.35, 1.7, q); else if (tex === 'stucco') k = W.SKIN * 0.8 * rise(1.35, 1.7, q) * (1 - rise(3, 4, q)) * rise(0.06, 0.09, l);
+    if (k <= 0) return c; return { r: c.r + (W.MORTAR[0] * m - c.r) * k, g: c.g + (W.MORTAR[1] * m - c.g) * k, b: c.b + (W.MORTAR[2] * m - c.b) * k };
+  };
+  W.JOINT = 0.18; W.SKIN = 0.15;
+  // The other way round, for a wall whose colour was measured on a photograph, bricks and joints together: the hex to write down so that it comes out as that one (wall: RP.Walls.brick('#98756a')).
+  // In the list above and in data files, where nothing can be called, write what `node tools/looks/brick.js '#98756a' [surface]` says
+  W.brick = function (hex, tex) {
+    var w = RP.col(hex), c = { r: w.r, g: w.g, b: w.b }, i, o; for (i = 0; i < 14; i++) { o = W.worn(c, tex || 'brick'); c = { r: Math.max(0.002, c.r + w.r - o.r), g: Math.max(0.002, c.g + w.g - o.g), b: Math.max(0.002, c.b + w.b - o.b) }; }
+    return '#' + [c.r, c.g, c.b].map(function (v) { v = Math.min(1, v); return ('0' + Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055)).toString(16)).slice(-2); }).join('');
+  };
   // the material a tile's number stands for, or null when it is one of the form's own eight colours
   W.of = function (tint) { return tint > 7 ? W.list[tint - 8] || null : null; };
 })();

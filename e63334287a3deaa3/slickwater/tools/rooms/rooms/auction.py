@@ -125,4 +125,4 @@ def make():
     for n_, x, z, q_, k in (('door', 0, 1.3, 0, 'stand'), ('in', 0, 2.6, 0, 'stand'), ('outside', 0, -1.8, 0, 'street'), ('out', 0, -1.4, PI, 'street'), ('desk', gx, gz - .85, 0, 'stand'), ('clerk', gx + .2, gz + .75, PI, 'stand'), ('till', gx - .6, gz + .7, PI, 'till'), ('counter', gx + .3, gz - .8, 0, 'stand'), ('list', lx, lz - .55, 0, 'stand'), ('bay', 13.2, 7.4, 0, 'stand'), ('bayout', 13.3, -4.0, 0, 'street'), ('shutter', 11.0 - .3, 1.3, PI, 'switch'), ('seat', xm + .55, 14.5 - .5, PI, 'stand'), ('row', xm - 1.3, 13.8, PI, 'stand'), ('stage', rx, rz + .0, 0, 'stand'), ('guard3', 7.0, 13.2, PI, 'stand'), ('liftdown', lc, 10.3, 0, 'stand'), ('fuse', 10.45, 13.0 - 2.6, -PI / 2, 'switch')): R.point(n_, x, .22 if n_ == 'stage' else 0, z, q_, kind=k)
     R.prop('power_box_01', B0 + .02, 1.4, 10.4, PI / 2, foot=False); switch(R, 11.0 - .3, 1.3, .3, 0)
     for n_, x, z, q_ in (('roof', 6.5, 30.0, PI), ('parapet', 8.5, 33.0, PI), ('skylight', 0.0, 26.0, PI)): R.point(n_, x, ROOF, z, q_, kind='roof')
-    return R
+    sill(R, 3.48, 17.06, 0.15, 1.25, 'smoothfloor', '#8d8a80'); return R

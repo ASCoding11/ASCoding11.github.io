@@ -64,7 +64,7 @@
       if (o.fresh) begin({ x: x, y: y, z: z, yaw: yaw }, 'retry'); look(x, y, z); return wait(x, z);
     }).then(function () { if (o.wait) tellHow(3); return o.wait && Promise.race([o.wait, sleep(12000)]); }).then(function () {
       p = G.player; y = W.ground(x, z, (at.y == null ? 0 : at.y) + 1.6).y; if (o.car && v && !o.fresh) { v.pos.set(x, y, z); v.yaw = yaw; v.v = 0; if (v.vel && v.vel.set) v.vel.set(0, 0, 0); v.ppos = null; } else if (p && p.vehicle) RP.Vehicles.exit(p);
-      if (p) { p.pos.set(x, y, z); p.vel.set(0, 0, 0); p.yaw = yaw; p.ppos = null; p.onGround = true; p.fallStart = y; p.graceT = G.time + 3; RP.Cam.reset(p); }
+      if (p) { RP.Player.loose(p); p.pos.set(x, y, z); p.vel.set(0, 0, 0); p.yaw = yaw; p.ppos = null; p.onGround = true; p.fallStart = y; p.graceT = G.time + 3; RP.Cam.reset(p); }
       W.navStale = true; if (!o.warm) return; warmed = true; return R.warm(function (n, all) { tellHow(4, n / all, n, all); });
     }).then(function () {
       p = G.player; G.over = false; if (o.then) o.then(p); G.loading = false; acc = 0; if (RP.test && !RP.live) tick(1 / 60); dark(false); return p;

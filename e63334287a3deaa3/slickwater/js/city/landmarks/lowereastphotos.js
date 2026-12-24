@@ -20,6 +20,8 @@
     ['102 Mulberry', 'cream', 'flat', 'gone', 'e', 'cream'], ['106 Mulberry', 'cream', 'flat', 'gone', 'bpe', 'lime', { es: 'red' }], ['110 Mulberry', 'white', 'flat', 'gone', 'e', 'stone'], ['119 Mulberry', 'mint', 'cap', 'ped', 'e', 'stone'],
     ['121 Mulberry', 'pink', 'flat', 'arch', 'e', 'cream', { tin: 'cream' }], ['123 Mulberry', 'red', 'flat', 'gone', 'e', 'cream'], ['131 Mulberry', 'deep', 'flat', 'brac', 'e', 'brown', { tin: 'brown' }], ['133 Mulberry', '', '', '', null, '', { es: 'red' }],
     ['132 Mulberry', 'yellow', 'jack', 'deep', 'e', 'cream', { tin: 'cream' }], ['140 Mulberry', 'orange', '', 'ped', null, '', { es: 'cream' }], ['142 Mulberry', 'red', '', 'step'], ['167 Mulberry', 'red', 'jack', '', 'qe', 'cream'],
+    // Tenth Avenue at 18th Street
+    ['136 10 Av', 'phil', 'flat', 'simp', 'e', 'stone', { tin: 'black', es: 'black' }],
     // Grand Street
     ['186 Grand', 'red', 'band', 'corb', 'be', 'lime'], ['218 Grand', 'slate', 'round', 'gone', 'be', 'red', { es: 'red' }], ['339 Grand', 'phil', 'flat', 'simp', 'd', 'brown', { tin: 'white', H: 11.6, st: 3, n: 3, sides: [0], side: 'le_slateP', bare: 1 }], ['343 Grand', 'slate'], ['345 Grand', 'iron', 'round', 'ped', '', '', { tin: 'blue', t: 'loft', n: 6 }],
     // Essex, Ludlow
@@ -39,7 +41,9 @@
     ['22 Mott', 'red', 'seg', 'step', 'ce', 'white', { es: 'green' }], ['24 Mott', 'brown', 'flat', 'brac', 'qe', 'cream', { tin: 'black', es: 'green' }], ['26 Mott', 'yellow', 'none', 'gone', 'e', 'stone', { es: 'cream' }], ['28 Mott', 'red', 'flat', 'ped', 'e', 'brown', { tin: 'green', es: 'green' }],
     ['30 Mott', 'white', 'cap', 'dent', 'e', 'red', { es: 'red' }], ['32 Mott', 'tan', 'cap', 'brac', 'te', 'brown', { tin: 'black', es: 'green', side: 'le_yellowP' }], ['121 Mott', 'phil', 'jack', 'gone', 'te', 'lime', { es: 'green' }], ['123 Mott', 'red', 'cap', 'brac', 'e', 'gold', { tin: 'green', es: 'green' }],
     ['109 Mott', 'red', 'flat', 'gone', 'e', 'brown', { es: 'cream' }], ['46 Mulberry', '', '', '', null, '', { es: 'cream' }], ['54 Mulberry', 'buff', 'cap', 'gone', 'te', 'cream', { es: 'green' }], ['214 Centre', 'yellow', 'seg', 'gone', '', 'red'],
-    ['173 Hester', 'tan', 'round', 'deep', 'be', 'cream', { tin: 'black', es: 'green' }], ['34 Eldridge', 'brown', 'band', 'step', 'b', 'cream', { t: 'loft', n: 4 }], ['203 Canal', 'barn', 'flat', 'brac', 'e', 'red', { tin: 'black' }], ['207 Canal', 'white', 'flat', 'brac', 'e', 'stone', { tin: 'black' }], ['209 Canal', 'white', 'flat', 'brac', '', 'stone', { tin: 'cream' }], ['219 Canal', 'red', 'flat', 'simp', '', 'brown', { tin: 'black' }], ['102 Canal', 'barn']
+    ['173 Hester', 'tan', 'round', 'deep', 'be', 'cream', { tin: 'black', es: 'green' }], ['34 Eldridge', 'brown', 'band', 'step', 'b', 'cream', { t: 'loft', n: 4 }], ['203 Canal', 'barn', 'flat', 'brac', 'e', 'red', { tin: 'black' }], ['207 Canal', 'white', 'flat', 'brac', 'e', 'stone', { tin: 'black' }], ['209 Canal', 'white', 'flat', 'brac', '', 'stone', { tin: 'cream' }], ['219 Canal', 'red', 'flat', 'simp', '', 'brown', { tin: 'black' }], ['102 Canal', 'barn'],
+    ['9 Delancey', 'barn', 'flat', 'brac', 'ne', 'cream', { tin: 'green', es: 'green' }], ['47 Delancey', 'deep', 'cap', 'deep', 'qe', 'white', { tin: 'cream' }], ['55 Delancey', 'phil', 'cap', 'deep', 'te', 'cream', { tin: 'brown' }], ['61 Delancey', 'red', 'cap', 'brac', 'qe', 'brown', { tin: 'black' }],
+    ['80 Delancey', 'yellow', 'cap', 'deep', 'e', 'cream', { tin: 'cream', es: 'cream' }],
   ].forEach(function (q) {
     var o = F[q[0]] || (F[q[0]] = {}), k, X = q[6]; if (q[1]) o.c = q[1]; if (q[2]) o.hd = q[2]; if (q[3]) o.cn = q[3]; if (q[4] != null) o.fx = q[4]; if (q[5]) o.tr = q[5]; for (k in X) o[k] = X[k];
   });

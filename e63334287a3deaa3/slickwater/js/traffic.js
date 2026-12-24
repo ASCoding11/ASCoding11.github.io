@@ -495,8 +495,9 @@
   var PAINT = { cab: ['#f0b01e', '#eeb127', '#f2b522'], cabSuv: ['#f0b01e', '#eeb127'], black: ['#0d0e10', '#121315'], van: ['#e9e9e6', '#dcdcd8', '#c9ccce', '#3f5a78'], truck: ['#e9e9e6', '#d8d3c8'], any: ['#17181b', '#1b1c1f', '#e8e8e6', '#dfe0e0', '#8d9298', '#a4a8ac', '#5b6067', '#5b6067', '#2a3345', '#6d1f22', '#33413a', '#8c7f6a'] };
   var has = {}; function kind(k) { if (has[k] !== undefined) return has[k]; var V = RP.Vehicles, l = KIND[k]; for (var i = 0; i < l.length; i++) if (V.type ? V.type(l[i]) : V.TYPES[l[i]]) return (has[k] = l[i]); return (has[k] = null); }
   var N96 = -4120;   // 96th Street
+  // (Midtown after some 70 vehicles counted in photographs of 2018 to 2024: a good fifth yellow cabs, a fifth SUVs, nearly a tenth buses; a few more cabs here, they are what people look for)
   X.MIX = {
-    midtown: { patrol: 1.6, cab: 28, cabSuv: 12, sedan: 10, suv: 10, black: 16, big: 6, van: 8, truck: 6, hatch: 2, bus: 4, minivan: 2, pickup: 1, sport: 1, moto: 1, tour: 1.5, ice: 0.6, tagged: 1.5, school: 0.6, scooter: 1 },
+    midtown: { patrol: 1.6, cab: 18, cabSuv: 10, sedan: 12, suv: 17, black: 16, big: 9, van: 9, truck: 6, hatch: 2, bus: 6, minivan: 3, pickup: 1, sport: 1, moto: 1, tour: 1.5, ice: 0.6, tagged: 1.5, school: 0.6, scooter: 1 },
     uptown: { patrol: 1.6, cab: 18, cabSuv: 8, sedan: 20, suv: 20, black: 18, big: 9, van: 4, truck: 3, hatch: 4, bus: 3, minivan: 4, sport: 2, school: 1.5, ice: 0.6 },
     village: { patrol: 1.6, cab: 9, cabSuv: 4, sedan: 24, suv: 18, black: 6, big: 5, van: 9, truck: 5, hatch: 12, minivan: 4, pickup: 3, sport: 2, moto: 4, tagged: 3, ice: 0.6, school: 0.6, scooter: 3 },
     finance: { patrol: 1.6, cab: 14, cabSuv: 7, sedan: 16, suv: 13, black: 24, big: 8, van: 9, truck: 7, hatch: 3, bus: 2, tour: 1.5, tagged: 1 },

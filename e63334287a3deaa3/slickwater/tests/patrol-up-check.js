@@ -1,6 +1,6 @@
 // City Patrol follows you up a fire escape (node tests/play.js tests/patrol-up-check.js; AT=x,z;x,z PICS=1): two of them climb, the others wait below; over the edge, over the roofs, an arrest
 // up there, down again and back to the car; one hit on the ladder falls; with three stars and a gun they shoot; a gap of 2.5 m is now and then jumped, and only from three stars on
-const AT = (process.env.AT || '-327,-4627;446,2299').split(';').map(s => s.split(',').map(Number)), PICS = !!process.env.PICS; let n = 0;
+const AT = (process.env.AT || '-327,-4627;-810,-2544').split(';').map(s => s.split(',').map(Number)), PICS = !!process.env.PICS; let n = 0;
 await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.sys.list.filter(s => /^(traffic|crowd|crowdview|citysound|sound|gps|night)$/.test(s.name)).forEach(s => { s.off = true; });
   window.F = { put(e, u, o, y) { const p = RP.G.player, v = RP.Escape.at(e, u, o, y); p.pos.copy(v); p.vel.set(0, 0, 0); p.fallStart = v.y; if (p.rpos) p.rpos.copy(v); },
     clear() { RP.G.guards.slice().forEach(g => { g.alive = false; if (g.actor.dispose) g.actor.dispose(); }); RP.G.ents = RP.G.ents.filter(e => e.team === 'player'); RP.G.guards.length = 0; RP.G.player.hp = 100; RP.Alert.reset(true); },

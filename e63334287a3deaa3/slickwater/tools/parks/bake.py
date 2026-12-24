@@ -140,6 +140,9 @@ def main():
             q = q.difference(h).intersection(O)
             if q.area > 0.5 and not (m == 'water' and c.get('river') and h.area + q.area > 3000): L.append((tier, -q.area, m, q))
         if c.get('long'): long(c, O, L, LAND)
+        HAND = None
+        if c.get('hand'):                      # drawn by hand: a module with lay()
+            import importlib.util as iu; sp0 = iu.spec_from_file_location(c['hand'], os.path.join(os.path.dirname(os.path.abspath(__file__)), c['hand'] + '.py')); md = iu.module_from_spec(sp0); sp0.loader.exec_module(md); l2, *HAND = md.lay(O, LAND, W); L = l2
         SYM = []
         if BIKE is not None and not BIKE.is_empty:
             L.append((12, 0, 'bike', BIKE.intersection(O)))
@@ -190,6 +193,8 @@ def main():
             H += [(m, 0, q) for q in polys(p) if q.area > 0.1]
         if c.get('grid'):                      # a hilly one: its ground in small pieces, so that it can follow
             e = c['grid']; C2 = [sg.box(x, z, x + e, z + e) for x in np.arange(x0, x1, e) for z in np.arange(z0, z1, e)]; H = [(m, y, r) for m, y, q in H for b in C2 if q.intersects(b) for r in polys(q.intersection(b)) if r.area > 0.03]
+        if c.get('gridIn'):                    # ... or only where it bends: [x0, z0, x1, z1, size]
+            a0, b0, a1, b1, e = c['gridIn']; R0 = sg.box(a0, b0, a1, b1); C2 = [sg.box(x, z, x + e, z + e) for x in np.arange(a0, a1 - 0.01, e) for z in np.arange(b0, b1 - 0.01, e)]; H = [(m, y, r) for m, y, q in H for r in polys(q.difference(R0)) if r.area > 0.03] + [(m, y, r) for m, y, q in H for b in C2 if q.intersects(b) for r in polys(q.intersection(b)) if r.area > 0.03]
         for x, z, r in c.get('rings', []):     # ... and cut along circles, where steps begin and end
             D2 = sg.Point(x, z).buffer(r, 48); H = [(m, y, k) for m, y, q in H for h in ((q.intersection(D2), q.difference(D2)) if q.intersects(D2.exterior) else (q,)) for k in polys(h) if k.area > 0.03]
         def yat(x, z):
@@ -226,6 +231,7 @@ def main():
             if not kind: continue
             h = c.get('high', {}).get(kind, h) or {'fence': 1.2, 'low': 0.45, 'wall': 0.5, 'hedge': 0.9, 'kerb': 0.15, 'chain': 0.7, 'link': 3.0, 'iron': 2.2, 'post': 0.9, 'bal': 0.9}[kind]
             F.append((kind, h, q))
+        for k, h, g in (HAND[3] if HAND else []): F.append((k, h, g))
         for k, h, g in c.get('lines', []): F.append((k, h, sg.LineString(np.array(g, float).reshape(-1, 2))))
         have = so.unary_union([q for k, h, q in F] or [sg.Polygon()]).buffer(0.9)
         if c.get('river') and c.get('shore', 'rail'): F.append((c.get('shore', 'rail'), 1.1, SHORE.boundary.intersection(O.buffer(1.6)).difference(have.buffer(1)).difference(so.unary_union([sg.box(*q) for q in c.get('norail', [])]))))
@@ -284,7 +290,7 @@ def main():
                 if not OB.contains(q.centroid): continue
                 m = max(1, round(q.length / 2.1))
                 for j in range(m): p = q.interpolate((j + 0.5) / m, normalized=True); bench(p.x, p.y, facing(p.x, p.y, t))
-        edge = shapely.simplify(green, 0.1).boundary.intersection(O.buffer(-1)) if not green.is_empty else sg.Polygon(); far = lambda l, x, z, d: all((x - a) ** 2 + (z - b) ** 2 > d * d for a, b in l)
+        edge = shapely.simplify(green, 0.1).boundary.intersection(O.buffer(-1)) if not green.is_empty else sg.Polygon(); edge = edge.difference(HAND[1].buffer(0.6)) if HAND else edge; far = lambda l, x, z, d: all((x - a) ** 2 + (z - b) ** 2 > d * d for a, b in l)
         def along(step, d, put, lst):
             for q in lines(edge):
                 for j in range(int(q.length / step) + 1):
@@ -295,19 +301,32 @@ def main():
         if c.get('lamps') and len(LP) < 3: along(3, c['lamps'], lambda x, z: (LP.append((x, z)), thing('lamp', x, z)), LP)
         if c.get('benches'):
             e = green.buffer(0.45)
-            for q in lines(shapely.simplify(e, 0.1).boundary.intersection(O.buffer(-2.2))):
+            for q in lines(shapely.simplify(e, 0.1).boundary.intersection(O.buffer(-2.2)).difference(HAND[1].buffer(1) if HAND else sg.Polygon())):
                 L2 = q.length; j = 1.5
                 while j < L2 - 1:
                     p = q.interpolate(j); a, b = q.interpolate(j - 0.9), q.interpolate(j + 0.9); dx, dz = b.x - a.x, b.y - a.y; l = math.hypot(dx, dz) or 1; nx, nz = -dz / l, dx / l
                     if green.contains(sg.Point(p.x + nx * 0.8, p.y + nz * 0.8)): nx, nz = -nx, -nz
                     if l > 1.7 and not any(q[0] < p.x < q[2] and q[1] < p.y < q[3] for q in c.get('nobench', [])) and far(LP, p.x, p.y, 1.6) and far(B, p.x, p.y, 1.9) and j % 22 < 22 * c['benches'] and not green.contains(sg.Point(p.x + nx * 2.2, p.y + nz * 2.2)): bench(p.x, p.y, math.degrees(math.atan2(nx, nz)))
                     j += 2.15
+        if HAND:                               # its own trees: a wood close together, rows and groups further apart, young ones
+            solid = so.unary_union([q for m, y, q in H if m in ('lawn', 'bed')]).difference(HAND[1].buffer(1.5)) if H else sg.Polygon(); hard = so.unary_union([q for m, y, q in H if m == 'asph'])
+            for kind, g, step in HAND[2]:
+                if kind == 'at':
+                    for x, z in g:
+                        if far(T, x, z, 5) and not HAND[1].buffer(1).contains(sg.Point(x, z)) and O.contains(sg.Point(x, z)): tree(x, z)
+                    continue
+                g = g.intersection(solid if kind != 'row' else solid.union(hard.intersection(g) if g.area < 4000 else sg.Polygon())).buffer(-0.7)
+                if g.is_empty: continue
+                a = g.bounds
+                for _ in range(int((a[2] - a[0]) * (a[3] - a[1]) / step / step * 9)):
+                    x, z = rng.uniform(a[0], a[2]), rng.uniform(a[1], a[3])
+                    if g.contains(sg.Point(x, z)) and far(T, x, z, step): tree(x, z)
         if c.get('ring'):                      # a row of trees inside the edge
             for q in lines(O.buffer(-c.get('ringIn', 2.4)).boundary):
                 for j in range(int(q.length / c['ring'])):
                     p = q.interpolate(j * c['ring'])
                     if not gates.contains(p) and far(T, p.x, p.y, 4): tree(p.x, p.y)
-        if c.get('plant') or (c.get('plant') is None and green.area > 60 and len(T) < green.area / 150):       # (where nobody has mapped the trees)
+        if not HAND and (c.get('plant') or c.get('plant') is None and green.area > 60 and len(T) < green.area / 150):       # (where nobody has mapped the trees)
             step = c.get('plant') or 8.5; g = green.buffer(-0.9)
             if not g.is_empty:
                 a = g.bounds
@@ -321,7 +340,7 @@ def main():
         for i in near:
             w, t, k = W[i]; L3 = t.get('leisure')
             if len(w) < 4 or not np.allclose(w[0], w[-1]) or k in c.get('drop', []) or t.get('layer', '0').startswith('-') or not O.contains(sg.Point(*poly(w).centroid.coords[0])): continue
-            if L3 in ('pitch', 'playground', 'fitness_station') or t.get('playground'):
+            if not HAND and L3 in ('pitch', 'playground', 'fitness_station') or t.get('playground'):
                 (mx, mz), d, hl, hw = rect(w); J['f'].append([t.get('sport', 'any').split(';')[0] if L3 == 'pitch' else L3 or 'playground', n(mx - x0), n(mz - z0), int(round(math.degrees(math.atan2(-d[1], d[0])))), n(hl), n(hw)])
             if ('building' in t or t.get('amenity') in ('toilets', 'kiosk')) and 6 < poly(w).area < 420 and k not in c.get('noHouse', []) and c.get('houses', True):
                 (mx, mz), d, hl, hw = rect(w); q = so.nearest_points(sg.Point(mx, mz), so.unary_union([g for g, _ in walks] or [sg.Point(mx, mz + 1)]))[1]
@@ -331,6 +350,8 @@ def main():
                 except ValueError: hh = 3.6
                 if hh > 9: continue
                 J['h'].append([n(mx - x0), n(mz - z0), n(hl), n(hw), int(round(yaw)) % 360, int(max(3, min(hh, 5)) * 10), int(t.get('amenity') == 'toilets' or t.get('building') == 'toilets')]); cuts.append([round(mx, 1), round(mz, 1), 4])
+        for w, x, z, yaw, hl, hw in (HAND[0] if HAND else []):
+            if O.contains(sg.Point(x, z)): J['f'].append([w, n(x - x0), n(z - z0), int(round(yaw)), n(hl), n(hw)])
         J['off'] = [] if c.get('over') else c.get('off') or ([[x0, z0, x1, z1]] if O.area / ((x1 - x0) * (z1 - z0)) > 0.72 else boxes(O, x0, z0, x1, z1))
         for k in ('species', 'bed', 'lampAs'):
             if c.get(k): J[k] = c[k]

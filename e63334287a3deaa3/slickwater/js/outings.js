@@ -159,8 +159,9 @@
     var p = side(k, d, off, {}), m; if (!room(p) || !RP.Spots.swap()) return null; m = RP.Peds.add({ x: p.x, y: p.y, z: p.z, yaw: Math.atan2(LN[k][0] - LN[k - d][0], LN[k][1] - LN[k - d][1]) }, { keep: true, mood: 'stand', body: body || null }); if (!m) return null;
     m.fy = p.y; hold(m, { line: true, L: LN, k: k, d: d, off: off, sp: sp }); resume(m); return m.gone ? null : m;
   }
+  function shown(k, d, off) { var p = side(k, d, off, {}); return far(p.x, p.z) < 80 && RP.Traffic.sees(p.x, p.y + 1.3, p.z); }   // (where they would stand, not the middle of the walk: beside a tower that is another view)
   function stroll(fresh) {
-    var k = on + Math.round((Math.random() - 0.5) * 100), d = Math.random() < 0.5 ? 1 : -1, sp = 0.85 + Math.random() * 0.4, a = LN[k]; if (!a || !LN[k - d] || !LN[k + d] || far(a[0], a[1]) > 100 || !fresh && far(a[0], a[1]) < 80 && RP.Traffic.sees(a[0], a[2] + 1.3, a[1])) return;
+    var k = on + Math.round((Math.random() - 0.5) * 100), d = Math.random() < 0.5 ? 1 : -1, sp = 0.85 + Math.random() * 0.4, a = LN[k]; if (!a || !LN[k - d] || !LN[k + d] || far(a[0], a[1]) > 100 || !fresh && (shown(k, d, 0.35) || shown(k, d, 1))) return;
     if (place(k, d, 0.35, sp) && Math.random() < 0.55) place(k, d, 1, sp);      // (two side by side go at one pace)
   }
   function walks(fresh) {
