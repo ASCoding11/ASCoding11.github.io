@@ -33,3 +33,25 @@ between `chelsealofts` and `chelsea-lofts`. `byhand.json`: the points it leaves 
 `off.py`: how far our roofs are from the scan, worst first. `OUT=/tmp/heights Q=low node tests/play.js tools/landmarks/heights.js`, then `python3 -B tools/landmarks/villages/off.py /tmp/heights 100`. Right to differ: churches with spires and pitched roofs, and what was built after 2017 (550 Washington Street, 181 Mercer Street).
 
 `ironstoreys.py`: how fast the storeys of SoHo's iron fronts get lower toward the top, from the raw scan -> `villageironstoreys.js`. 49 of the 140 fronts were clear enough to measure; the others have the middle of those, each storey 0.925 of the one below.
+
+## Where the photo check stands (24 December 2026, stopped with the rest of the rebuild)
+
+`tools/photos/byaddress.py`, the boxes `(-1200, 2456, 583, 3500)` and `(583, 2456, 1190, 3500)`: numbers 870 to 1154 are judged (`tools/photos/checked.txt`). The numbers
+1155 to 1260 were looked at and **not yet put right**; everything after them in those boxes is not looked at.
+New houses by hand from this check are in `js/city/landmarks/villagesbeside.js`, colours by address in `HOUSE` (`villagesaddress.js`), blocks in `PAINT` (`villagesturn.js`).
+
+Wrong in the game, most important first:
+
+- 86 Bedford Street (1254): grey plaster, two dormers, a blank wall with one small door and no sign. Ours has a steak house's shop window.
+- 39 and 41 Commerce Street (1255, 1251): twin red houses with grey slate mansards round a garden court. Ours are pale brick with cream mansards.
+- 392 West Street (1232): a tiny old wooden house, grey shingles above, white boards and a blue door below. Ours is a stone front.
+- 396 West Street (1230): dark red corner house, round-headed windows, a round oriel on the corner, orange awnings. 398 (1229): blue-grey with a slate mansard. 394 (1231): sand-coloured paint.
+  391 (1233): dark red with white windows and a green shop. 388 (1234): one floor of brick.
+- 77 Bedford Street (1258): white boards with a gable to the side street, its windows bricked up. 95 Bedford (1247): orange brick over three wide arches.
+- 34 Commerce Street (1257): an old brick house of two floors up a few steps. Ours is a garage.
+- 70 Barrow Street (1249): dark red, big round-headed windows, no engine doors any more. 185 Christopher (1238): cream paint over dark red, no cornice brackets.
+- 18 Grove (1246): rough grey plaster, not cream. 81 Barrow (1248): orange-red with grey shutters. 59 Morton (1250): orange brick. 72 Bedford (1260): yellow brick, dark cornice.
+- 18 Jones (1160): old dark red brick, a purple door; ours grey. 140 West 4th (1169): red with white bands. 108 Waverly (1172): rough grey stone. 2 Cornelia (1166): greyer, wide windows.
+
+Left from before it: 154 West 14th's corner bays at Sixth Avenue (918), white corner stones on 607 Hudson Street (1008), Greenwich Avenue and West 12th, the lofts of Broadway 693 to 834,
+Avenues C and D (almost no usable photographs), 88 measured heights, painted walls of our own on party walls.
