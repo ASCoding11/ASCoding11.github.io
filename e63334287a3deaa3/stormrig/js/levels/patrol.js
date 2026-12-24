@@ -38,8 +38,8 @@
 
     function begin() {
       SR.Hud.show(true); SR.Guard.on = false; if (SR.Audio) { SR.Audio.through('mor', 'radio'); SR.Audio.through('den', 'radio'); }
-      L.on('ko', function () { stat.ko++; }); L.on('playerDown', function () { SR.run(down, 'down'); });
-      P = G.player = SR.Bird(); all(true); if (L.opts.cp) { P.place(-330, 30, 40, PI); Cam.snap(PI, 0); now = L.opts.cp - 2; } SR.Hud.extra = lamps; SR.Hud.below(20); SR.run(story, 'story');
+      L.on('ko', function () { stat.ko++; }); K.praise(L); L.on('playerDown', function () { SR.run(down, 'down'); });
+      P = G.player = SR.Bird(); all(true); if (L.opts.cp) { P.place(-330, 30, 40, PI); Cam.snap(PI, 0); now = L.opts.cp - 2; } SR.Hud.extra = lamps; SR.Hud.below(34); SR.run(story, 'story');
     }
     function end() { if (gates) gates.end(); if (tr) tr.end(); if (ferry) ferry.end(); tower.forEach(function (t) { t.end(); }); SR.Hud.extra = null; }
 
@@ -51,10 +51,11 @@
       }
       yield* home();
     }
-    // every call has its lamp. k: what is left in it, 1 .. 0; the call says how fast it goes
-    function light(par) { lamp = { k: 1, par: par || 0, on: false, t: 0 }; }
+    // every call has its lamp. k: what is left in it, 1 .. 0. par: its seconds (none: the call itself says how fast it goes, and what stands in it: n). lost: seconds that going down has cost. why: what put it out
+    function light(par) { lamp = { k: 1, par: par || 0, on: false, t: 0, n: par || null, lost: 0, why: null }; }
+    function dark(why) { if (!lamp || lamp.why) return; lamp.k = 0; lamp.why = why; snd('lampsOut', { vol: .6 }); SR.Hud.toast('The lamp went out'); SR.Hud.toast(why, 1); }
     function done() {
-      var won = lamp && lamp.k > 0; kept[now] = won ? 1 : -1; goal(null); heat(0); snd(won ? 'lampOn' : 'lampsOut', { vol: .8 }); if (won) { SR.Hud.toast('Lamp kept', 1); if (kept.filter(function (x) { return x > 0; }).length === 1) say('x_p21', { soft: 1 }); } else { SR.Hud.toast('The lamp went out'); say('x_p19', { soft: 1 }); } lamp = null; list = []; strikes.list.length = 0; sky = 0;
+      var won = lamp && lamp.k > 0; kept[now] = won ? 1 : -1; goal(null); heat(0); if (won) { snd('lampOn', { vol: .8 }); var spare = lamp.par - lamp.t; SR.Hud.toast(!lamp.par ? 'Lamp kept' : spare < 2 ? 'Lamp kept, only just' : SR.t('Lamp kept, {n} seconds to spare', { n: Math.floor(spare) }), 1); if (kept.filter(function (x) { return x > 0; }).length === 1) say('x_p21', { soft: 1 }); } else { var late = lamp && lamp.par ? Math.ceil(lamp.t - lamp.par) : 0; if (late > 0) SR.Hud.toast(late < 2 ? 'One second too late' : SR.t('{n} seconds too late', { n: late }), 1); say('x_p19', { soft: 1 }); } lamp = null; list = []; strikes.list.length = 0; sky = 0;
     }
 
     // ================================================================ off the gallery
@@ -91,7 +92,7 @@
       boats = []; for (var i = 0; i < n; i++) { var o = (i - (n - 1) / 2) * 34, back = (i % 2) * 40, rt = q.m ? [[q.m[0] - uz * o * .3, q.m[1] + ux * o * .3], q.z] : [[q.z[0] - uz * o * .8, q.z[1] + ux * o * .8]]; boats.push(SR.Foes.boat(q.a[0] - uz * o - ux * back, q.a[1] + ux * o - uz * back, { yaw: Math.atan2(rt[0][0] - q.a[0], rt[0][1] - q.a[1]), route: rt, speed: 10.5 })); }
       var alive = function () { return boats.filter(function (x) { return x.alive; }); }, c = vec(0, 0, 0), left = n; goal('Sink the gunboats', function () { var a = alive(); if (!a.length) return null; c.set(0, 0, 0); a.forEach(function (x) { c.add(x.c); }); return c.multiplyScalar(1 / a.length).setY(8); }, { n: { n: 0, of: n }, near: 200 }); SR.Hud.mark('home', vec(q.z[0], 12, q.z[1]), { label: q.what, col: '#a9dcec' });
       if (num) SR.after(6, function () { if (alive().length) lanterns(2, c.x, 40, c.z, 30); }); heat(.5);
-      yield function () { var a = alive(), d = 1e9; a.forEach(function (x) { d = Math.min(d, Math.hypot(x.pos.x - q.z[0], x.pos.z - q.z[1])); }); if (a.length) lamp.k = lamp.k > 0 ? M.sat((d - 45) / (len - 45)) : 0; if (a.length !== left) { left = a.length; SR.Hud.goal('Sink the gunboats', { n: n - left, of: n }); } K.marks(a.concat(list), 420); return !left; };
+      yield function () { var a = alive(), d = 1e9; a.forEach(function (x) { d = Math.min(d, Math.hypot(x.pos.x - q.z[0], x.pos.z - q.z[1])); }); if (a.length && lamp.k > 0) { lamp.k = M.sat((d - 45) / (len - 45)); lamp.n = Math.min(lamp.n || 1e3, Math.max(0, d - 45) / 10.5); if (!lamp.k) dark(SR.t('They got to {place}', { place: SR.T(q.what) })); } if (a.length !== left) { left = a.length; SR.Hud.goal('Sink the gunboats', { n: n - left, of: n }); } K.marks(a.concat(list), 420); return !left; };
       SR.Hud.unmark('home'); if (lamp.k > 0) say('x_p17', { soft: 1 }); goal(null); yield* K.rest(list, 14); yield 1.2;
     }
     // storm lanterns, down out of the cloud
@@ -102,7 +103,7 @@
     var LANE = { a: [560, -300], z: [425, 520] };
     function spiked() { var p = [[new T.SphereGeometry(.95, 16, 11), 9, 0, 0, 0, 0, 0, 0, .5], [new T.CylinderGeometry(.985, .985, .13, 18), 10, 0, 0, 0, 0, 0, 0, .7]], d = vec(0, 0, 0), i; for (i = 0; i < 12; i++) { var a = i * 2.4, y = 1 - (i + .5) / 6, s = Math.sqrt(1 - y * y); d.set(Math.cos(a) * s, y, Math.sin(a) * s); p.push([new T.CylinderGeometry(.075, .11, .34, 7), i & 1 ? 9 : 3, d.x * 1.06, d.y * 1.06, d.z * 1.06, new T.Quaternion().setFromUnitVectors(vec(0, 1, 0), d), 0, 0, .6]); } return SR.Rig.bake(p); }
     function* escort() {
-      var dx = LANE.z[0] - LANE.a[0], dz = LANE.z[1] - LANE.a[1], len = Math.hypot(dx, dz), ux = dx / len, uz = dz / len, hits = 0, n = 0, i, j, geo = spiked(), mat = K.made([[new T.BoxGeometry(.01, .01, .01), 9, 0, 0, 0]]).material, off = SR.on('levelClear', function () { off(); geo.dispose(); }); say('x_p8', { soft: 1 }); SR.after(6.5, function () { say('x_p9', { soft: 1 }); }); light(); lamp.on = true;
+      var dx = LANE.z[0] - LANE.a[0], dz = LANE.z[1] - LANE.a[1], len = Math.hypot(dx, dz), ux = dx / len, uz = dz / len, hits = 0, n = 0, i, j, geo = spiked(), mat = K.made([[new T.BoxGeometry(.01, .01, .01), 9, 0, 0, 0]]).material, off = SR.on('levelClear', function () { off(); geo.dispose(); }); say('x_p8', { soft: 1 }); SR.after(6.5, function () { say('x_p9', { soft: 1 }); }); light(); lamp.on = true; lamp.two = true;
       if (ferry) ferry.end(); ferry = K.Hull(L, 'marigold', LANE.a[0], LANE.a[1], Math.atan2(ux, uz), 48, 4.6); ferry.s = 0; ferry.v = 9.5; ferry.lit = [-15, -9, -3, 3, 9].map(function (z) { return F.halo({ pos: vec(0, 0, 0), s: .9, far: .006, col: [3.2, 2.0, .8], k: .6, max: 3, z: z }); }); var e0 = ferry.end; ferry.end = function () { e0(); ferry.lit.forEach(function (h) { F.drop(h); }); };
       ferry.move = function (dt) { ferry.s += ferry.v * dt; if (ferry.s > len - 30) ferry.v = Math.max(0, ferry.v - dt * 1.2); ferry.p.x = LANE.a[0] + ux * ferry.s; ferry.p.z = LANE.a[1] + uz * ferry.s; ferry.heel = M.damp(ferry.heel, 0, 1.2, dt); ferry.step(dt); };
       // five patches of them across her way, close enough together that one sets off the next
@@ -110,7 +111,7 @@
       n = mines.length; var left = function () { return mines.filter(function (m) { return m.alive; }); }, last = n, bar = { alive: true, hpK: function () { return 1 - hits / 4; } }, half = false; SR.Hud.boss(bar, 'The Marigold', true); goal('Clear the mines', function () { var l = left(), m = null, d = 1e9; l.forEach(function (x) { if (x.d < d) { d = x.d; m = x; } }); return m ? P3.copy(m.c).setY(6) : null; }, { n: { n: 0, of: n }, near: 60 }); SR.Hud.tip('Hold {sprat} and sweep it across the mines, then let go', 9, function () { return left().length < n - 5; });
       heat(.4); safe = function () { return [ferry.p.x + uz * 40, 34, ferry.p.z - ux * 40]; };
       yield function (dt) {
-        var l = left(); l.forEach(function (m) { var rx = m.c.x - ferry.p.x, rz = m.c.z - ferry.p.z, a = rx * ux + rz * uz, c = Math.abs(rx * uz - rz * ux); m.d = a; if (a < 27 && a > -26 && c < 7.2) { m.go(.01); hits++; lamp.k = Math.max(0, 1 - hits / 2); ferry.heel = (rx * uz - rz * ux > 0 ? 1 : -1) * .2; ferry.v = Math.max(5, ferry.v - 1.5); at('ferryGroan', m.c, { k: 4 }); snd('ferryHorn', { vol: .5 }); } else if (a < -30) { m.pass = true; } });
+        var l = left(); l.forEach(function (m) { var rx = m.c.x - ferry.p.x, rz = m.c.z - ferry.p.z, a = rx * ux + rz * uz, c = Math.abs(rx * uz - rz * ux); m.d = a; if (a < 27 && a > -26 && c < 7.2) { m.go(.01); hits++; if (lamp.k > 0) { lamp.k = Math.max(0, 1 - hits / 2); if (!lamp.k) dark('Two mines have hit her'); } ferry.heel = (rx * uz - rz * ux > 0 ? 1 : -1) * .2; ferry.v = Math.max(5, ferry.v - 1.5); at('ferryGroan', m.c, { k: 4 }); snd('ferryHorn', { vol: .5 }); } else if (a < -30) { m.pass = true; } });
         l = l.filter(function (m) { return m.alive && !m.pass; }); if (l.length !== last) { last = l.length; SR.Hud.goal('Clear the mines', { n: n - last, of: n }); } if (!half && last < n * .55) { half = true; if (num) shoal(Math.min(12, 7 + num), ferry.p.x + ux * 130, 60, ferry.p.z + uz * 130); else lanterns(4, ferry.p.x + ux * 60, 34, ferry.p.z + uz * 60, 34); } K.marks(list, 420); return !last;
       };
       mines.forEach(function (m) { if (m.alive) m.go(M.rnd(.1, 1)); }); goal(null); SR.Hud.boss(null); yield* K.rest(list, 16); if (!hits) say('x_p18', { soft: 1 }); else snd('ferryHorn', { vol: .4 }); yield 1.6;
@@ -126,7 +127,7 @@
     function* swarm() {
       var c = [vec(20, 78, -330), vec(-600, 80, -90), vec(260, 74, 120)][(num + now) % 3], waves = [5, 10, 11 + Math.min(4, num)], w, n = 0, of = waves.reduce(function (a, x) { return a + x; }, 0); goal('Storm lanterns', c, { n: { n: 0, of: of }, near: 40 }); say('x_p10', { soft: 1 }); light(78); yield function () { return near(c, 150); }; SR.Hud.unmark('goal'); lamp.on = true; sky = 1; heat(.8); var caught = false; L.on('stormCatch', function () { caught = true; }); SR.Hud.tip('Hold {storm} and let the lightning find you: it jumps to everything near', 9, function () { return caught; }, 'once'); safe = function () { return [c.x, c.y, c.z]; };
       for (w = 0; w < waves.length; w++) { if (w) { var a = Cam.yaw + M.rnd(-.5, .5); shoal(10, P.pos.x + Math.sin(a) * 125, P.pos.y + 38, P.pos.z + Math.cos(a) * 125); heat(1); } lanterns(waves[w] - (w ? 10 : 0), P.pos.x + P.vel.x, P.pos.y + 12, P.pos.z + P.vel.z, M.rnd(56, 84)); var base = n, tot = n + waves[w], was = -1; yield function () { var l = K.marks(list), d = tot - l; if (d !== was) { was = d; SR.Hud.goal('Storm lanterns', { n: Math.max(0, d), of: of }); } return l <= (w < waves.length - 1 ? 1 : 0); }; n = tot; }
-      lamp.on = false; say(Math.random() < .5 ? 'x_multi1' : 'x_multi2', { soft: 1 }); yield 1.4;
+      lamp.on = false; yield 1.4;
     }
 
     // ================================================================ a storm mast, where the engine was
@@ -168,23 +169,37 @@
 
     // down, and straight back up
     // what it costs: one charge, and a third of the lamp's time. On Hard, the lamp
-    function toll() { P.charge = Math.max(0, P.charge - 1); if (!lamp || !lamp.on || !(lamp.k > 0)) return; if (SR.settings.difficulty === 'hard') { lamp.k = 0; lamp.t = 1e6; snd('lampsOut', { vol: .5 }); } else if (lamp.par) lamp.t += lamp.par / 3; }
+    function toll() { P.charge = Math.max(0, P.charge - 1); if (!lamp || !lamp.on || !(lamp.k > 0)) return; if (SR.settings.difficulty === 'hard') dark('On Hard, going down puts it out'); else if (lamp.par) { lamp.t += lamp.par / 3; lamp.lost += lamp.par / 3; if (lamp.t < lamp.par) SR.Hud.toast(SR.t('Going down cost {n} seconds', { n: Math.round(lamp.par / 3) }), 1); } }
     function* down() {
       stat.down++; SR.Hud.tip(null); SR.Hud.lost(true); SR.Hud.card('', 'The rig is down', 2.2); say(stat.down % 2 ? 'x_down1' : 'x_down2', { soft: 1 }); G.noPause = true; yield 1.0; if (!P.dead) { G.noPause = false; SR.Hud.lost(false); return; } SR.fade(1, .9); yield 1.15; P.revive(); toll(); P.S.stun = 0; C.missiles.length = 0; strikes.list.length = 0; if (b && b.stage !== 'dead') { if (b.stage === 'last') { b.strikes.length = b.waves.length = 0; b.mt = 0; b.L.m = 'seek'; } else b.again(); }
       var q = safe ? safe() : [P.pos.x, 46, P.pos.z], c = SR.Hud.marks.goal, m = c && (typeof c.pos === 'function' ? c.pos() : c.pos), g = W.floor(q[0], 300, q[2], {}); put(q[0], Math.max(q[1], g ? g.y + 12 : 0), q[2], m ? Math.atan2(m.x - q[0], m.z - q[2]) : b ? Math.atan2(b.pos.x - q[0], b.pos.z - q[2]) : P.yaw); P.vel.set(0, 0, 0); P.safe = 3; P.stormT = 0; G.noPause = false; SR.Hud.lost(false); SR.fade(0, .5);
     }
 
-    // the night's lamps along the top of the glass: kept, gone out, burning, still to come
+    // the night's lamps along the top of the glass: kept, gone out, burning, still to come. The one that burns is large, with the seconds it has left inside (the Marigold's: in two halves, one for each mine she can take)
     function lamps(g, w, h, U) {
-      var n = night.length, u = Math.max(.8, U), bos = SR.Hud.kl && /bos/.test(SR.Hud.kl), y = (bos ? 72 : 60) * u + (w < 760 && h > 480 ? 14 : 0), i; for (i = 0; i < n; i++) {
-        var x = w / 2 + (i - (n - 1) / 2) * 30 * u, r = 5.5 * u, on = i === now && lamp, a = kept[i]; g.lineWidth = 1.8 * u; g.beginPath(); g.arc(x, y, r, 0, 6.284); if (a > 0) { g.globalAlpha = 1; g.fillStyle = '#ffc65c'; g.fill(); g.globalAlpha = .25; g.beginPath(); g.arc(x, y, r * 2.1, 0, 6.284); g.fill(); } else { g.globalAlpha = a < 0 ? .30 : on ? .9 : .45; g.strokeStyle = a < 0 ? '#c4543a' : '#f6eddc'; g.stroke(); if (a < 0) { g.beginPath(); g.moveTo(x - r * .6, y + r * .6); g.lineTo(x + r * .6, y - r * .6); g.stroke(); } }
-        if (!on) continue; var k = M.sat(lampK), low = lamp.on && k < .28; g.globalAlpha = lamp.k <= 0 ? .2 : .55 + .35 * (low ? Math.abs(Math.sin(G.time * 7)) : .5 + .5 * Math.sin(G.time * 11) * Math.sin(G.time * 4.3)); g.fillStyle = '#ffc65c'; g.beginPath(); g.arc(x, y, r * .62, 0, 6.284); g.fill(); if (k > .003) { g.globalAlpha = 1; g.strokeStyle = low ? '#ff7a45' : '#ffc65c'; g.lineWidth = 3 * u; g.beginPath(); g.arc(x, y, r + 5.5 * u, -HPI, -HPI + 6.283 * k); g.stroke(); }
+      var n = night.length, u = Math.max(.8, U), bos = SR.Hud.kl && /bos/.test(SR.Hud.kl), y = (bos ? 80 : 66) * u + (w < 760 && h > 480 ? 14 : 0), cur = lamp && now >= 0 && now < n ? now : -1, i; for (i = 0; i < n; i++) {
+        var on = i === cur, x = w / 2 + (i - (n - 1) / 2) * 27 * u + (cur < 0 || on ? 0 : i < cur ? -15 * u : 15 * u), r = (on ? 14.5 : 5) * u, a = on && lamp.k <= 0 ? -1 : kept[i]; g.lineWidth = 1.8 * u; if (on) { clock(g, x, y, r, u); continue; }
+        g.beginPath(); g.arc(x, y, r, 0, 6.284); if (a > 0) { g.globalAlpha = 1; g.fillStyle = '#ffc65c'; g.fill(); g.globalAlpha = .25; g.beginPath(); g.arc(x, y, r * 2.1, 0, 6.284); g.fill(); } else { g.globalAlpha = a < 0 ? .75 : .5; g.strokeStyle = a < 0 ? '#d8583c' : '#f6eddc'; g.stroke(); if (a < 0) { g.beginPath(); g.moveTo(x - r * .6, y + r * .6); g.lineTo(x + r * .6, y - r * .6); g.stroke(); } }
       } g.globalAlpha = 1;
+    }
+    function clock(g, x, y, r, u) {
+      var k = M.sat(lampK), out = lamp.k <= 0, low = !out && lamp.on && (lamp.n != null ? lamp.n < 10 : k < .6), wait = !lamp.on, R0 = r + 3.2 * u, c = out ? '#d8583c' : low ? '#ff7a45' : '#ffc65c', t = G.time, s;
+      g.globalAlpha = .58; g.fillStyle = '#0a1013'; g.beginPath(); g.arc(x, y, r + 5.6 * u, 0, 6.284); g.fill(); g.globalAlpha = .28; g.strokeStyle = '#f6eddc'; g.lineWidth = 4 * u; g.beginPath(); g.arc(x, y, R0, 0, 6.284); g.stroke();
+      if (!out) { g.globalAlpha = (wait ? .13 : .24) + .08 * Math.sin(t * 11) * Math.sin(t * 4.3); g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 6.284); g.fill(); g.globalAlpha = wait ? .5 : low ? .72 + .28 * Math.abs(Math.sin(t * 7)) : 1; g.strokeStyle = c; g.beginPath(); if (lamp.two) for (s = 0; s < 2; s++) { if (s && k < .75) break; g.moveTo(x + Math.cos(HPI + .2 + s * PI) * R0, y + Math.sin(HPI + .2 + s * PI) * R0); g.arc(x, y, R0, HPI + .2 + s * PI, HPI - .2 + PI + s * PI); } else g.arc(x, y, R0, -HPI, -HPI + 6.283 * k); g.stroke(); }
+      s = out ? lamp.par && lamp.t > lamp.par ? '+' + Math.min(99, Math.ceil(lamp.t - lamp.par)) : '' : lamp.n != null ? String(Math.ceil(lamp.n)) : '';
+      if (s) { g.globalAlpha = wait ? .62 : 1; g.fillStyle = out || low ? c : '#fff6e2'; g.font = '700 ' + Math.round((s.length > 2 ? 16 : 20) * u) + "px 'Barlow Condensed',sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y + u); }
+      else if (out) { g.globalAlpha = .9; g.strokeStyle = c; g.lineWidth = 2.4 * u; g.beginPath(); g.moveTo(x - r * .5, y + r * .5); g.lineTo(x + r * .5, y - r * .5); g.stroke(); }
+      else { g.globalAlpha = .8 + .2 * Math.sin(t * 11) * Math.sin(t * 4.3); g.fillStyle = '#ffd98a'; g.beginPath(); g.moveTo(x, y - 8.5 * u); g.quadraticCurveTo(x + 7 * u, y + u, x + 4.6 * u, y + 4.6 * u); g.quadraticCurveTo(x, y + 9 * u, x - 4.6 * u, y + 4.6 * u); g.quadraticCurveTo(x - 7 * u, y + u, x, y - 8.5 * u); g.fill(); }
     }
 
     // ================================================================ every step, every frame
+    // the clock of a lamp. It runs on when the lamp is out, to say how late it was; the last ten seconds can be heard
+    function tick(dt) {
+      if (!lamp || !lamp.on) return; var was = lamp.was; if (lamp.par) { lamp.t += dt; lamp.n = Math.max(0, lamp.par - lamp.t); if (lamp.k > 0) { lamp.k = lamp.n / lamp.par; if (!lamp.k) dark(lamp.t - lamp.lost < lamp.par ? SR.t('Going down cost {n} seconds', { n: Math.round(lamp.lost) }) : 'Out of time'); } }
+      if (lamp.k > 0 && was != null && lamp.n < 10 && Math.ceil(lamp.n) < Math.ceil(was)) snd('uiTick', { vol: .7 }); lamp.was = lamp.n;
+    }
     function step(L_, dt) {
-      strikes.step(dt); tower.forEach(function (t) { t.step(dt); }); mines.forEach(function (m) { m.move(dt); }); if (ferry) ferry.move(dt); if (gates && P && !P.dead && !gates.off) gates.step(P); if (lamp && lamp.on && lamp.par && lamp.k > 0) { lamp.t += dt; lamp.k = Math.max(0, 1 - lamp.t / lamp.par); if (!lamp.k) { snd('lampsOut', { vol: .5 }); } }
+      strikes.step(dt); tower.forEach(function (t) { t.step(dt); }); mines.forEach(function (m) { m.move(dt); }); if (ferry) ferry.move(dt); if (gates && P && !P.dead && !gates.off) gates.step(P); tick(dt);
       // the sky joins in where the lanterns are
       if (sky && L.storm && P && !P.dead && !G.cine) { call -= dt; if (call <= 0) { call = M.rnd(2.4, 4.2) / sky; strikes.call(P.cpos.x + P.v.x * .9 + M.rnd(-34, 34), P.cpos.z + P.v.z * .9 + M.rnd(-34, 34), { t: 1.25, dmg: 18 }); } }
     }

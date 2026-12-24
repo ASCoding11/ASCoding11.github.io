@@ -18,20 +18,20 @@
     patrol: ['loadp', '44% 62%', 'UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoYAA4APxFwsFAsJiSisAgBgCIJQBOgA9j/FIKmAcZ2UnVI0AD930Wg+QPwku2gNI0Rheyh2ho5GePUvFsbrRhmQMFD1ktVZVWSIwzuE293G4Q0EqaRQ1xoAAA='],
     quiet: ['title', '79% 50%', 'UklGRnoAAABXRUJQVlA4IG4AAACQAwCdASoYAA4APxF0sVAsJySisAgBgCIJYgCsAAaYQWRbgr8gAP7LxcGx/sn0zIBDdRidYuZDBPoF9MMdwMA9rNOy4D96HPvNVI7Ds0YYfL88LHujaHQ551+1wPC5845s78cUtyMj4jFNCIAAAA==']
   };
-  // what is on the keys (short: there is room for a few words), what is on the buttons of a touch screen, and what helps
+  // what is on the keys (short: there is room for a few words; third, the actions, for a player who has changed them), what is on the buttons of a touch screen, and what helps
   var SUIT = {
     foot: {
-      keys: [['W A S D', 'Move'], ['C', 'Crouch'], ['Shift', 'Run: loud'], ['Left_click', 'Hold, let go: throw a bolt'], ['E', 'Use, take, climb in']],
+      keys: [['W A S D', 'Move', 'up left down right'], ['C', 'Crouch', 'crouch'], ['Shift', 'Run: loud', 'sprint'], ['Left_click', 'Hold, let go: throw a bolt', 'fire'], ['E', 'Use, take, climb in', 'use']],
       touch: [['Left thumb', 'Move'], ['Right thumb', 'Look'], ['Duck', 'Quieter, harder to see'], ['Throw', 'Throw a bolt'], ['Use', 'Use, take, climb in']],
       tips: ['Guards see you by light. Keep to the dark and wait for backs to turn.', 'Throw a bolt and guards go to look at the noise. Then go the other way.', 'Running is loud. Crouching is quiet, and much harder to see.']
     },
     kettle: {
-      keys: [['W A S D', 'Move'], ['Left_click', 'Ram'], ['Right_click', 'Rivets'], ['Q', 'Hook'], ['V', 'Slam the floor'], ['Shift', 'Charge'], ['F', 'Boil Over']],
+      keys: [['W A S D', 'Move', 'up left down right'], ['Left_click', 'Ram', 'fire'], ['Right_click', 'Rivets', 'aim'], ['Q', 'Hook', 'sprat'], ['V', 'Slam the floor', 'melee'], ['Shift', 'Charge', 'sprint'], ['F', 'Boil Over', 'beam']],
       touch: [['Left thumb', 'Move'], ['Right thumb', 'Look'], ['Ram', 'Three in a row throws them'], ['Hook', 'Reel them in'], ['Boil', 'Steam on everyone near']],
       tips: ['Ram three times in a row. The third one throws them.', 'Throw them at a wall. It hurts more than the floor does.', 'A charge does the most damage. Take a run at it.', 'When they are all round you, open every valve at once.']
     },
     bird: {
-      keys: [['Shift', 'Fly: point where you look'], ['Space C', 'Up, down'], ['Left_click', 'Blast'], ['Right_click', 'Hold: heavy blast'], ['Q', 'Hold, let go: sprats'], ['F', 'The Big Light'], ['V', 'Punch, or dive strike'], ['R', 'Catch the lightning']],
+      keys: [['Shift', 'Fly: point where you look', 'sprint'], ['Space C', 'Up, down', 'jump crouch'], ['Left_click', 'Blast', 'fire'], ['Right_click', 'Hold: heavy blast', 'aim'], ['Q', 'Hold, let go: sprats', 'sprat'], ['F', 'The Big Light', 'beam'], ['V', 'Punch, or dive strike', 'melee'], ['R', 'Catch the lightning', 'storm']],
       touch: [['Left thumb', 'Move. Push right out to fly'], ['Right thumb', 'Look'], ['Blast', 'Hold to keep firing'], ['Sprats', 'Hold, look across them, let go'], ['Light', 'The Big Light'], ['Dive', 'Come down on top of them']],
       tips: ['Look where you want to go, and the suit follows.', 'The longer you fly without stopping, the faster you go.', 'Punch from high up and you come down on top of them.', 'A dash to the side shakes off rockets.', 'Under a storm you can catch the lightning. It fills every charge you have.', 'Get round behind anything big. It turns more slowly than you do.']
     }
@@ -41,7 +41,7 @@
   // (on: the story is in the middle of something, so no name and no number)
   W.show = function (id, quiet, on) {
     if (!LS) return Promise.resolve(); var a = ART[quiet ? 'quiet' : id], s = SUIT[quiet ? 'bird' : id === 1 ? 'foot' : id === 2 ? 'kettle' : 'bird'], tips = s === SUIT.bird && !(id > 3 || id === 'patrol') ? s.tips.slice(0, 3) : s.tips;   // (the storm and the rockets come later)
-    var r = LS.again({ name: on ? '' : quiet ? SR.GAME_NAME : SR.T(id === 'patrol' ? 'Patrol' : SR.Menu.CH[id][0]), line: on || quiet ? '' : id === 'patrol' ? SR.T('Fly the coast') : SR.T('Chapter {n}', { n: id }), art: 'assets/ui/' + a[0] + '.webp', spot: a[1], spotUp: a[1], tiny: 'data:image/webp;base64,' + a[2], keys: s.keys.map(function (r) { return [r[0], SR.T(r[1])]; }), touch: say(s.touch), tips: tips.map(function (t) { return SR.T(t); }) }), e = document.getElementById('ls');
+    var r = LS.again({ name: on ? '' : quiet ? SR.GAME_NAME : SR.T(id === 'patrol' ? 'Patrol' : SR.Menu.CH[id][0]), line: on || quiet ? '' : id === 'patrol' ? SR.T('Fly the coast') : SR.T('Chapter {n}', { n: id }), art: 'assets/ui/' + a[0] + '.webp', spot: a[1], spotUp: a[1], tiny: 'data:image/webp;base64,' + a[2], keys: s.keys.map(function (r) { return [r[0], SR.T(r[1]), r[2]]; }), touch: say(s.touch), tips: tips.map(function (t) { return SR.T(t); }) }), e = document.getElementById('ls');
     if (e && window.MutationObserver) new MutationObserver(function () { if (W.asks()) SR.In.unlock(); }).observe(e, { attributes: true, attributeFilter: ['class'] }); return r;
   };
   W.part = function (k) { if (LS) LS.part(k); };

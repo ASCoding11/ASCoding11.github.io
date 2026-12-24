@@ -381,7 +381,11 @@
 
   // ================================================================== recipes
   var amt = function (n) { n *= R.q.fx; return Math.floor(n) + (Math.random() < n % 1 ? 1 : 0); }, i;
-  F.glow = function (x, y, z, size, col, life, grow) { p({ x: x, y: y, z: z, life: life || 0.12, s0: size, s1: size * (grow || 1.4), r: col[0], g: col[1], b: col[2], tile: GLOW }); };
+  // light, not a ball: a big strong glow is a small hot heart in a faint wide shine (in one piece it saturates out to its edge). What is lit anew in every picture (life under .05) says itself how it wants to look
+  F.glow = function (x, y, z, size, col, life, grow) {
+    var l = life || 0.12, k = grow || 1.4, top = Math.max(col[0], col[1], col[2]), big = size >= 1.4 && l >= 0.05 && top > 1.2, h = big ? 0.52 : 1, f = 0.36 / top;
+    p({ x: x, y: y, z: z, life: l, s0: size * h, s1: size * h * k, r: col[0], g: col[1], b: col[2], tile: GLOW }); if (big) p({ x: x, y: y, z: z, life: l * 1.35, s0: size * 1.6, s1: size * 1.6 * k, r: col[0] * f, g: col[1] * f, b: col[2] * f, tile: GLOW });
+  };
   F.sparks = function (x, y, z, nx, ny, nz, n, o) { // hot metal: gold by default, falls and bounces
     o = o || {}; var c = o.col || [9, 4.4, 1.3], sp = o.speed || 9, sprd = o.spread == null ? 0.7 : o.spread; n = n || 12; n = amt(n * (n < 10 ? 2 : 1.4)); var fl = o.floor == null ? (SR.W && SR.W.bounds ? SR.W.floor(x, y + 0.5, z).y : -999) : o.floor;
     for (i = 0; i < n; i++) { var s = sp * rnd(0.25, 1.15), h = rnd(0.45, 1); h *= h; p({ x: x, y: y, z: z, vx: (nx + rnd(-sprd, sprd)) * s, vy: (ny + rnd(-sprd * 0.6, sprd)) * s, vz: (nz + rnd(-sprd, sprd)) * s, life: rnd(0.18, 0.7) * (o.life || 1), s0: rnd(0.018, 0.045) * (o.size || 1), s1: 0.006, r: c[0] * h, g: c[1] * h, b: c[2] * h, drag: 1.1, grav: o.grav == null ? 12 : o.grav, tile: STREAK, mode: 1, stretch: 0.028, floor: fl }); }
@@ -452,7 +456,7 @@
     o = o || {}; var x = pos.x, y = pos.y, z = pos.z, k = r / 5, g = SR.W && SR.W.bounds ? SR.W.floor(x, y + 1, z) : { y: y, water: false }, low = y - g.y < r * 0.8, n, a, s, e, h;
     var nk = (0.25 + 0.75 * M.sat((R.camera.position.distanceTo(pos) - r * 0.3) / (r * 1.1))) * Math.sqrt(FK.value); crowd = crowd * Math.exp(-(time - crowdT) * 5); crowdT = time; nk /= 1 + crowd * 0.8; crowd += M.sat(1 - R.camera.position.distanceTo(pos) / (r * 9)); // going off in your face, or one on top of another, they must not blank the picture
     // white for the blink of an eye, and then never again: what you see is fire, and soon only its smoke
-    p({ x: x, y: y, z: z, life: 0.07, s0: r * 0.9, s1: r * 1.5, r: 8 * nk, g: 5.6 * nk, b: 2.9 * nk, tile: FLASH }); p({ x: x, y: y, z: z, life: 0.2, s0: r * 1.8, s1: r * 2.8, r: 2.4 * nk, g: 0.98 * nk, b: 0.25 * nk, tile: GLOW });
+    p({ x: x, y: y, z: z, life: 0.07, s0: r * 0.9, s1: r * 1.5, r: 8 * nk, g: 5.6 * nk, b: 2.9 * nk, tile: FLASH }); p({ x: x, y: y, z: z, life: 0.13, s0: r * 0.8, s1: r * 1.25, r: 3 * nk, g: 1.35 * nk, b: 0.4 * nk, tile: GLOW }); p({ x: x, y: y, z: z, life: 0.24, s0: r * 2.6, s1: r * 3.8, r: 0.42 * nk, g: 0.17 * nk, b: 0.045 * nk, tile: GLOW });   // (a hot heart and a faint wide shine: one strong glow is a ball with a rim)
     // the ball: thrown out hard, stopped at once by the air, then rolling up
     n = amt(9 + 6 * Math.min(2, k)); for (i = 0; i < n; i++) { a = rnd(0, 6.28); s = rnd(0.2, 1); e = rnd(-0.35, 1); h = Math.sqrt(1 - e * e * 0.8); p({ x: x, y: y, z: z, vx: Math.cos(a) * s * h * 17 * k, vy: e * s * 15 * k + 2 * k, vz: Math.sin(a) * s * h * 17 * k, life: rnd(0.75, 1.7) * (0.75 + 0.3 * k), s0: rnd(1.1, 1.9) * k, s1: rnd(4.2, 7) * k * (1.15 - 0.45 * s), r: 0.075, g: 0.069, b: 0.064, a: 1, drag: 6, grav: -2.8, tile: BILLOW + (i & 1), look: 2, spin: rnd(-0.9, 0.9), cool: rnd(1.5, 3.1), wind: 0.5 }); }
     // fingers: a few burning pieces fly on and leave their own fire and smoke behind them

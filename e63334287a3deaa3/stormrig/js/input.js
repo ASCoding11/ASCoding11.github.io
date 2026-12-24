@@ -11,6 +11,8 @@
  *   C crouch, come down · left mouse fire (punch in the Kettle, throw on foot) · right mouse charged blast (rivets in the Kettle)
  *   Q sprats (hook in the Kettle) · F Big Light (Boil Over) · V punch, dive strike (slam) · R storm catch · E use · Tab objective
  *   Esc or P pause. (Ctrl is never used: Ctrl+W closes the tab.)
+ *   These are only what they start as: the Controls page has "Change keys" (the site's own helper, ../keybinds.js: SR.In.keys). Text on the screen
+ *   never names a key itself but asks for it by its action: SR.Hud.key('melee'), or '{melee}' in a tip.
  * Gamepad: left stick, click to run or cruise · right stick look · RT fire · LT charged blast · A up · B down · X punch
  *   Y use, storm catch · LB sprats · RB Big Light · d-pad down objective · Start pause
  * Touch: a stick on the left (pushed past its ring: run, cruise), drag on the right to look, and buttons (#touch in index.html;
@@ -19,10 +21,26 @@
 (function () {
   'use strict';
   var I = SR.In = { move: { x: 0, y: 0 }, look: { x: 0, y: 0 }, mouseDX: 0, mouseDY: 0, locked: false, pad: false, dev: 'kbm', clock: 0, hitAt: -9 };   // clock: seconds since the page opened; hitAt: when anything was last pressed
-  var KEYS = {
-    KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
-    ShiftLeft: 'sprint', ShiftRight: 'sprint', Space: 'jump', KeyC: 'crouch', KeyX: 'crouch', KeyQ: 'sprat', KeyF: 'beam', KeyV: 'melee', KeyR: 'storm', KeyE: 'use', Tab: 'objective', Escape: 'pause', KeyP: 'pause', Enter: 'ok'
-  };
+  // Saved in this browser as keybinds:stormrig. Enter and Esc stay what they are, and Ctrl, Alt and Cmd are the browser's
+  var KB = I.keys = Keybinds.create({
+    game: 'stormrig', title: 'Change keys', mouse: true, reserved: ['Enter', 'ControlLeft', 'AltLeft', 'MetaLeft'], reservedWhy: 'belongs to the browser or to the menus, so it stays as it is.',
+    actions: [
+      { id: 'up', group: 'Moving', label: 'Forward', keys: ['KeyW', 'ArrowUp'] }, { id: 'down', group: 'Moving', label: 'Backward', keys: ['KeyS', 'ArrowDown'] },
+      { id: 'left', group: 'Moving', label: 'Left', keys: ['KeyA', 'ArrowLeft'] }, { id: 'right', group: 'Moving', label: 'Right', keys: ['KeyD', 'ArrowRight'] },
+      { id: 'sprint', group: 'Moving', label: 'Run', note: 'The Kettle: charge. Kittiwake: fly', keys: ['ShiftLeft'] },
+      { id: 'jump', group: 'Moving', label: 'Roll', note: 'The Kettle: hop. Kittiwake: rise', keys: ['Space'] },
+      { id: 'crouch', group: 'Moving', label: 'Crouch', note: 'Kittiwake: come down', keys: ['KeyC', 'KeyX'] },
+      { id: 'fire', group: 'Fighting', label: 'Blast', note: 'The Kettle: ram. On foot: throw a bolt', keys: ['Mouse0'] },
+      { id: 'aim', group: 'Fighting', label: 'Heavy blast', note: 'The Kettle: rivets', keys: ['Mouse2'] },
+      { id: 'sprat', group: 'Fighting', label: 'Sprats', note: 'The Kettle: hook', keys: ['KeyQ'] },
+      { id: 'beam', group: 'Fighting', label: 'The Big Light', note: 'The Kettle: Boil Over', keys: ['KeyF', 'Mouse1'] },
+      { id: 'melee', group: 'Fighting', label: 'Punch, or dive strike', note: 'The Kettle: slam the floor', keys: ['KeyV'] },
+      { id: 'storm', group: 'Fighting', label: 'Catch the lightning', keys: ['KeyR'] },
+      { id: 'use', group: 'The rest', label: 'Use, take, climb in', keys: ['KeyE'] }, { id: 'objective', group: 'The rest', label: 'Where to go', keys: ['Tab'] },
+      { id: 'pause', group: 'The rest', label: 'Pause', keys: ['KeyP'], lock: ['Escape'], mouse: false }
+    ]
+  });
+  function acts(code) { return code === 'Enter' || code === 'NumpadEnter' ? ['ok'] : KB.actionsFor(code); }
   var PAD = { 0: 'jump', 1: 'crouch', 2: 'melee', 3: 'use', 4: 'sprat', 5: 'beam', 6: 'aim', 7: 'fire', 9: 'pause', 13: 'objective' };
   var asked = {}, clock = 0, keys = {}, now = {}, prev = {}, edgeP = {}, edgeR = {}, since = {}, tapped = {}, padRun = false;
 
@@ -42,19 +60,20 @@
   I.unlock = function () { if (document.pointerLockElement) document.exitPointerLock(); };
 
   function press(a) { keys[a] = true; tapped[a] = true; }
+  function lift(a) { keys[a] = false; }
   I.init = function (canvas) {
     I.canvas = canvas;
     window.addEventListener('keydown', function (e) {
-      var a = KEYS[e.code]; if (!a || e.ctrlKey || e.metaKey || e.altKey) return; var t = e.target && e.target.tagName; if (e.code !== 'Escape' && (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA')) return; I.lastKey = e.code;
-      if (!SR.G.paused && (e.code === 'Tab' || e.code === 'Space' || /Arrow/.test(e.code))) e.preventDefault(); I.dev = 'kbm'; if (SR.G.paused && a !== 'pause' && a !== 'ok') return; if (e.repeat) return; press(a);
+      var l = acts(e.code), t = e.target && e.target.tagName; if (!l.length || e.ctrlKey || e.metaKey || e.altKey) return; if (e.code !== 'Escape' && (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA')) return; I.lastKey = e.code;
+      if (!SR.G.paused && !SR.Menu.at && e.code !== 'Escape') e.preventDefault(); I.dev = 'kbm'; if (!e.repeat) l.forEach(function (a) { if (!SR.G.paused || a === 'pause' || a === 'ok') press(a); });
     });
-    window.addEventListener('keyup', function (e) { var a = KEYS[e.code]; if (a) keys[a] = false; });
+    window.addEventListener('keyup', function (e) { acts(e.code).forEach(lift); });
     window.addEventListener('blur', function () { keys = {}; });
     canvas.addEventListener('mousedown', function (e) {
       if (SR.touch && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return; if (!SR.G.paused && !I.locked) { I.lock(); if (!SR.test) return; }
-      I.dev = 'kbm'; if (e.button === 0) press('fire'); else if (e.button === 2) press('aim'); else if (e.button === 1) { press('beam'); e.preventDefault(); }
+      I.dev = 'kbm'; if (e.button) e.preventDefault(); acts('Mouse' + e.button).forEach(press);
     });
-    window.addEventListener('mouseup', function (e) { if (e.button === 0) keys.fire = false; else if (e.button === 2) keys.aim = false; else if (e.button === 1) keys.beam = false; });
+    window.addEventListener('mouseup', function (e) { if (e.button > 2) e.preventDefault(); acts('Mouse' + e.button).forEach(lift); });   // (the buttons at the side would turn the page back)
     canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     // (some mice and browsers now and then report one enormous jump: ignore it rather than spin the player round)
     window.addEventListener('mousemove', function (e) { if (I.locked || (SR.test && !SR.G.paused)) { var x = e.movementX || 0, y = e.movementY || 0; if (Math.abs(x) > 600 || Math.abs(y) > 600) return; I.mouseDX += x; I.mouseDY += y; } });
@@ -118,7 +137,8 @@
     if (I.fake && I.fake.look) { I.look.x += I.fake.look[0]; I.look.y += I.fake.look[1]; } if (I.fake && I.fake.stick) { I.move.x = I.fake.stick[0]; I.move.y = I.fake.stick[1]; }
     for (k in now) { since[k] = prev[k] ? (since[k] || 0) + dt : 0; if (!prev[k]) { edgeP[k] = true; asked[k] = clock; times[k] = (times[k] || 0) + 1; I.hitAt = clock; } } I.clock = clock; for (k in prev) if (!now[k]) edgeR[k] = true;
   };
-  // what to call a key on screen, for the device in the player's hands
-  var NAMES = { kbm: { use: 'E', jump: 'Space', crouch: 'C', sprint: 'Shift', fire: 'Left mouse', aim: 'Right mouse', sprat: 'Q', beam: 'F', melee: 'V', storm: 'R', objective: 'Tab', move: 'W A S D' }, pad: { use: 'Y', jump: 'A', crouch: 'B', sprint: 'L3', fire: 'RT', aim: 'LT', sprat: 'LB', beam: 'RB', melee: 'X', storm: 'Y', objective: 'D-pad down', move: 'Left stick' } };
-  I.name = function (a) { return I.dev === 'touch' || (SR.touch && I.dev !== 'pad') ? null : (NAMES[I.dev] || NAMES.kbm)[a] || a; };
+  // what the key for an action is called, in the player's language: the player's own choice, by the letters on the player's own keyboard. (Buttons of a pad and of a touch screen: hud.js)
+  var called = {}; function renamed() { called = {}; keys = {}; SR.emit('keys'); } KB.onChange(renamed); SR.on('lang', renamed);
+  I.name = function (a) { if (called[a]) return called[a]; var s = function (k) { return SR.T(KB.short(k)); };
+    return called[a] = a === 'look' ? SR.T('Mouse') : a === 'move' ? ['up', 'left', 'down', 'right'].map(s).join(' ') : a === 'skip' ? KB.keys('jump').length ? s('jump') : 'Enter' : a === 'dash' ? SR.t('{a} + {b}, {c} or {d}', { a: s('sprint'), b: s('left'), c: s('right'), d: s('down') }) : s(a); };
 })();

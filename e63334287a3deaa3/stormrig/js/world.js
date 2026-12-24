@@ -305,7 +305,7 @@
     var h = W.ray(ax, ay, az, dx / L, dy / L, dz / L, L - 0.05, { noWater: true, skip: skipSoft });
     return !h;
   };
-  function skipSoft(b) { return b.see; }   // see-through boxes (railings, foliage) don't block sight
+  function skipSoft(b) { return b.see || b.lattice; }   // see-through boxes (railings, foliage, the ironwork of the storm masts) don't block sight
 
   // ------------------------------------------------------------------ navigation grid (1 m cells) + A*
   var NAV_RISE = 0.72;   // m between neighbouring cells that can still be walked: stepped lanes and stairs climb about 0.6 per metre

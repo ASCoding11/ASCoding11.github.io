@@ -31,7 +31,7 @@ window.SR_PREVIEW = true;
 if (!window.SR_LOCKED && !/[?&]test\b/.test(location.search)) LoadScreen.open({
   game: 'stormrig', name: 'Stormrig', art: 'assets/ui/title.webp', spot: '79% 50%', tiny: 'data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQAwCdASoYAA4APxF0sVAsJySisAgBgCIJYgCsAAaYQWRbgr8gAP7LxcGx/sn0zIBDdRidYuZDBPoF9MMdwMA9rNOy4D96HPvNVI7Ds0YYfL88LHujaHQ551+1wPC5845s78cUtyMj4jFNCIAAAA==',
   kb: 800, say: 'Fetching the storm', steps: 1,
-  keys: [['Shift', 'Fly: point where you look'], ['Space C', 'Up, down'], ['Left_click', 'Blast'], ['Right_click', 'Hold: heavy blast'], ['Q', 'Hold, let go: sprats'], ['F', 'The Big Light'], ['V', 'Punch, or dive strike'], ['R', 'Catch the lightning']],
+  keys: [['Shift', 'Fly: point where you look', 'sprint'], ['Space C', 'Up, down', 'jump crouch'], ['Left_click', 'Blast', 'fire'], ['Right_click', 'Hold: heavy blast', 'aim'], ['Q', 'Hold, let go: sprats', 'sprat'], ['F', 'The Big Light', 'beam'], ['V', 'Punch, or dive strike', 'melee'], ['R', 'Catch the lightning', 'storm']],
   touch: [['Left thumb', 'Move. Push right out to fly'], ['Right thumb', 'Look'], ['Blast', 'Hold to keep firing'], ['Sprats', 'Hold, look across them, let go'], ['Light', 'The Big Light']],
   tips: ['Look where you want to go, and the suit follows.', 'The longer you fly without stopping, the faster you go.'],
   css: '#ls{--ls-bg:#0a1013;--ls-ink:#f6eddc;--ls-dim:rgba(246,237,220,.84);--ls-hot:#ffc65c;--ls-track:rgba(246,237,220,.24);--ls-big:"Big Shoulders Display",Impact,sans-serif;--ls-text:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--ls-size:clamp(56px,8.4vw,128px);--ls-r:3px;--ls-bar-r:0;--ls-key:rgba(10,16,19,.66);--ls-key-line:rgba(246,237,220,.4)}#ls .ls-name{font-weight:900;line-height:.86;text-transform:uppercase}#ls .ls-line,#ls .ls-tip,#ls .ls-ctl div{font-size:clamp(17px,1.5vw,22px)}#ls .ls-line{color:#ffc65c}@media (max-height:480px){#ls .ls-line,#ls .ls-tip,#ls .ls-ctl div{font-size:15px}}',
@@ -55,8 +55,8 @@ if (!window.SR_LOCKED && !/[?&]test\b/.test(location.search)) LoadScreen.open({
 <script>
 if (window.SR_LOCKED) { document.getElementById('app').remove(); document.getElementById('locked').style.display = 'flex'; }
 else {
-  /* Load order matters: three.js, the shared slow-computer helper, then one file per system (see DESIGN.md), the levels, and boot.js. */
-  ['/lib/three/r187/three.min.js', '/lib/three/r187/three-addons.min.js', '../autores.js'].concat(
+  /* Load order matters: three.js, the shared slow-computer helper and the shared page for changing keys, then one file per system (see DESIGN.md), the levels, and boot.js. */
+  ['/lib/three/r187/three.min.js', '/lib/three/r187/three-addons.min.js', '../autores.js', '../keybinds.js'].concat(
     ['core', 'render', 'world', 'mat', 'rooms', 'input', 'anim', 'rag', 'poses', 'chars', 'mouths', 'face', 'rig', 'suit', 'fx', 'flame', 'water', 'pool', 'wake', 'cam', 'combat', 'props', 'foes', 'hatch', 'dig', 'machine', 'use', 'foot', 'kettle', 'guard', 'bird', 'audio', 'hud', 'way', 'lines', 'story', 'main', 'wait', 'menu', 'touch', 'build', 'suitup', 'hermit', 'pour', 'fresnel', 'breakwater', 'breach', 'levels/mine', 'levels/boil', 'levels/coast', 'levels/harbour', 'levels/eye', 'levels/crown', 'levels/patrol', 'levels/opening', 'boot'].map(function (s) { return 'js/' + s + '.js'; })
   ).forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
 }

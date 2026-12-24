@@ -267,7 +267,7 @@
       if (!(h && h.done)) { // he has found it. The plate goes back where it came from
         took++; if (h) SR.Use.list.slice().forEach(function (u) { if (u.label === 'Look busy') SR.Use.remove(u); }); SR.Hud.goal(null); yield* scene(function* () {
           P.frozen = true; P.actor.root.visible = false; var q = SR.Foes.friend('foreman', 3.4, null, 2, { yaw: -HPI, weapon: null, say: 'fore' }); L.f2 = q; gateMove(true, .7); q.watch = vec(-13, 1.4, 7.4); q.go(-5.2, 2.6, 1.7, .4); shot(vec(-7.4, 1.42, -.9), head(q, -.05), 32); yield 1.1; yield say('c1_27', { now: 1 }); SR.Hud.lost(true); SR.Hud.card('', 'The foreman took the plate back', 2.4); yield .6; yield SR.fade(1, .5);
-        }); away(L.f2); P.actor.root.visible = true; L.dyn.gate.position.y = 0; L.solid.gate.off = false; SR.fade(1, .02); P.frozen = true; openBoards('boardsN'); reset(); P.crouch = false; P.place(-11.0, null, 2.6, -HPI); Cam.snap(-HPI + .4, -.1); yield 1.2; SR.Hud.lost(false); P.frozen = false; SR.fade(0, .7); say('c1_70'); SR.after(.05, function () { SR.Way.face(); }); return false;
+        }); away(L.f2); P.actor.root.visible = true; L.dyn.gate.position.y = 0; L.solid.gate.off = false; SR.fade(1, .02); P.frozen = true; openBoards('boardsN'); reset(); P.crouch = false; P.place(-11.0, null, 2.6, -HPI); Cam.snap(-HPI + .4, -.1); yield 1.2; SR.Hud.lost(false); P.frozen = false; SR.fade(0, .7); say(caughtN ? 'c1_72' : 'c1_70'); SR.after(.05, function () { SR.Way.face(); }); return false;
       }
       // he talks while he walks: in, one look round, and out again
       SR.Hud.goal(null); yield* scene(function* () {

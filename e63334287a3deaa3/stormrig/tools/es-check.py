@@ -4,7 +4,7 @@ compares them with es.js; spoken lines are compared by id. Prints nothing but a 
 import glob, os, re, sys
 JS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'js')
 SKIP = {'es.js', 'lines.js', 'render.js', 'water.js', 'mat.js', 'audio.js', 'anim.js', 'chars.js', 'rig.js', 'fx.js', 'cam.js', 'poses.js', 'props.js', 'rag.js', 'world.js'}
-NOT_WORDS = {'BUTTON', 'scaleX(', '(prefers-reduced-motion: reduce)', '(prefers-reduced-motion:reduce)', 'Condensed', 'W A S D', 'LB', 'RB', 'LT', 'RT', 'L3', 'INPUT', 'SELECT', 'TEXTAREA', 'Stone', 'aQ', 'YXZ', 'Left_click', 'Right_click', 'Space C', 'Head', '\n', ',0px) + ', 'calc(env(safe-area-inset-right,0px) + '}
+NOT_WORDS = {'BUTTON', 'ControlLeft', 'AltLeft', 'MetaLeft', 'scaleX(', '(prefers-reduced-motion: reduce)', '(prefers-reduced-motion:reduce)', 'Condensed', 'W A S D', 'LB', 'RB', 'LT', 'RT', 'L3', 'INPUT', 'SELECT', 'TEXTAREA', 'Stone', 'aQ', 'YXZ', 'Left_click', 'Right_click', 'Space C', 'Head', '\n', ',0px) + ', 'calc(env(safe-area-inset-right,0px) + '}
 
 
 def strings(s):

@@ -22,10 +22,13 @@
     if (!out) return null; _r.t = best; _r.foe = out; return _r;
   }
   C.rayFoes = rayFoes;
+  // the first solid thing before len. Ironwork is open (the storm masts: boxes with .lattice): a shot goes through it to somebody close behind it, and rings on it otherwise
+  var THRU = { noWater: true, skip: function (b) { return b.lattice; } }, _q = new V3();
+  function solid(o, d, len, extra) { var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, len, NW); if (h && h.box && h.box.lattice && rayFoes(_q.set(h.x, h.y, h.z), d, 18, extra)) h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, len, THRU); return h; }
   // where the view's middle points: the first solid thing or foe. Starts past the player so nothing behind their back counts
   C.aim = { p: new V3(), dir: new V3(0, 0, 1), foe: null, t: 0 };
   C.sight = function (P, maxT) {
-    var Cm = SR.Cam, o = _o.copy(Cm.pos), d = Cm.fwd, st = Math.max(.4, _v.subVectors(P.cpos, o).dot(d) + .5), A = C.aim; maxT = maxT || 900; o.addScaledVector(d, st); var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, maxT, NW), t = h ? h.t : maxT; if (SR.Water && SR.Water.on && d.y < 0) { var tw = (o.y - SR.Water.level) / -d.y; if (tw > 0 && tw < t) t = tw; }
+    var Cm = SR.Cam, o = _o.copy(Cm.pos), d = Cm.fwd, st = Math.max(.4, _v.subVectors(P.cpos, o).dot(d) + .5), A = C.aim; maxT = maxT || 900; o.addScaledVector(d, st); var h = solid(o, d, maxT, .15), t = h ? h.t : maxT; if (SR.Water && SR.Water.on && d.y < 0) { var tw = (o.y - SR.Water.level) / -d.y; if (tw > 0 && tw < t) t = tw; }
     var f = rayFoes(o, d, t, .15); A.foe = f ? f.foe : null; A.part = f ? f.part : null; if (f) t = f.t; A.p.copy(o).addScaledVector(d, t); A.t = t; A.dir.copy(d);
     if (f && f.foe.pick && !(A.part && A.part.weak) && SR.In.assist()) { var q = A.foe.pick(o, d, SR.In.dev === 'kbm' ? .010 : .045); if (q) { A.part = q; A.p.copy(q.c); } }      // near enough to the place that counts is on it
     // a little help: the nearest foe to the middle of the view within a few degrees takes the shot
@@ -54,7 +57,7 @@
       var s = C.shots[i], len = s.speed * dt; s.t += dt; var dead = s.t > s.life;
       if (s.home && s.home.alive) { _v.subVectors(s.home.aim || s.home.c, s.p); if (_v.dot(s.d) > 0) { _v.normalize(); s.d.lerp(_v, 1 - Math.exp(-(s.homeK || 5) * dt)).normalize(); } }
       if (s.grav) { s.vy = (s.vy || 0) - s.grav * dt; _v.copy(s.d).multiplyScalar(s.speed); _v.y -= s.grav * dt; s.speed = _v.length(); s.d.copy(_v).divideScalar(s.speed); }
-      var h = W.ray(s.p.x, s.p.y, s.p.z, s.d.x, s.d.y, s.d.z, len, NW), t = h ? h.t : len, wet = false, foe = null, n = null; if (h) n = _w.set(h.nx, h.ny, h.nz).clone(); if (SR.Water && SR.Water.on && s.d.y < 0) { var tw = (s.p.y - SR.Water.height(s.p.x, s.p.z)) / -s.d.y; if (tw >= 0 && tw < t) { t = tw; wet = true; n = new V3(0, 1, 0); } }
+      var h = s.mine === false ? W.ray(s.p.x, s.p.y, s.p.z, s.d.x, s.d.y, s.d.z, len, NW) : solid(s.p, s.d, len, s.r), t = h ? h.t : len, wet = false, foe = null, n = null; if (h) n = _w.set(h.nx, h.ny, h.nz).clone(); if (SR.Water && SR.Water.on && s.d.y < 0) { var tw = (s.p.y - SR.Water.height(s.p.x, s.p.z)) / -s.d.y; if (tw >= 0 && tw < t) { t = tw; wet = true; n = new V3(0, 1, 0); } }
       if (s.mine === false) { var P = G.player; if (P && !P.dead && P.hittable !== false) { _v.subVectors(P.cpos, s.p); var b = _v.dot(s.d), q = _v.lengthSq() - b * b; if (b > 0 && b < t + P.hitR && q < P.hitR * P.hitR) { t = Math.max(0, b - P.hitR * .6); foe = P; } } }
       else { var f = rayFoes(s.p, s.d, t, s.r); if (f) { t = f.t; foe = f.foe; s.part = f.part; } if (C.missiles.length && (s.kind === 'bolt' || s.kind === 'heavy')) { var sw = swat(s.p, s.d, t, s.heavy ? 4 : 2.3); if (sw >= 0) { s.gone = true; C.shots.splice(i, 1); continue; } } }
       s.p.addScaledVector(s.d, t);
@@ -120,7 +123,7 @@
     }
   }
   // the Big Light and anything like it: what a thick ray meets, all of it (it goes through people, not through stone)
-  C.pierce = function (o, d, len, r, cb) { if (C.missiles.length) for (var z = 0; z < 4 && swat(o, d, len, 3.5 + r) >= 0; z++); var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, len, NW), t = h ? h.t : len, wet = false; if (SR.Water && SR.Water.on && d.y < 0) { var tw = (o.y - SR.Water.level) / -d.y; if (tw > 0 && tw < t) { t = tw; wet = true; h = null; } } for (var i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (!f.alive || f.ghost) continue; var ft = -1, part = null; if (f.trace) { var q = f.trace(o, d, t, r); if (q) { ft = q.t; part = q.part; if (f.stops && q.t + r * 1.3 < t) { t = q.t + r * 1.3; h = null; wet = false; } } } else { _v.subVectors(f.c, o); var b = _v.dot(d); if (b > 0 && b < t + f.r && _v.lengthSq() - b * b < (f.r + r) * (f.r + r)) ft = b; } if (ft >= 0) cb(f, ft, part); } return { t: t, wall: h, wet: wet }; };
+  C.pierce = function (o, d, len, r, cb) { if (C.missiles.length) for (var z = 0; z < 4 && swat(o, d, len, 3.5 + r) >= 0; z++); var h = solid(o, d, len, r), t = h ? h.t : len, wet = false; if (SR.Water && SR.Water.on && d.y < 0) { var tw = (o.y - SR.Water.level) / -d.y; if (tw > 0 && tw < t) { t = tw; wet = true; h = null; } } for (var i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (!f.alive || f.ghost) continue; var ft = -1, part = null; if (f.trace) { var q = f.trace(o, d, t, r); if (q) { ft = q.t; part = q.part; if (f.stops && q.t + r * 1.3 < t) { t = q.t + r * 1.3; h = null; wet = false; } } } else { _v.subVectors(f.c, o); var b = _v.dot(d); if (b > 0 && b < t + f.r && _v.lengthSq() - b * b < (f.r + r) * (f.r + r)) ft = b; } if (ft >= 0) cb(f, ft, part); } return { t: t, wall: h, wet: wet }; };
 
   C.step = function (dt) { stepShots(dt); stepMissiles(dt); };
   // From behind, where the player stands, a bolt is a dot that goes away. What shows where it goes is the line of light it leaves in the air, from the fist to where it is; every point

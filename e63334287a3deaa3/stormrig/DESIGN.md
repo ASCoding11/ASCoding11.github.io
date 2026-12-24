@@ -153,12 +153,14 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   leaves the lens thin and only widens some metres on (`beamShape`, `ramp`), has two bright threads wound round it (`threads`), and lights the sea it runs over with the sea's own
   lamps (`along`; `unlit` takes them out again). The last blow against the Breakwater is seen from beside the hero (`BW.fromSide`): the beam is locked on the lamp by then.
 * **Light has a small hot heart and a wide faint shine.** A glow drawn as one disc is a solid ball that hides who stands in it; so is a halo. Both are drawn that way in fx.js (look 0, `F.halo`):
-  make them bigger or stronger only after looking at what is behind them. A shock front (look 4) is thin, torn and uneven: an even ring looks like a wire hoop.
+  make them bigger or stronger only after looking at what is behind them. `F.glow` splits every big strong glow into the two by itself, except what is lit anew in every picture (life
+  under .05). A shock front (look 4) is thin, torn and uneven: an even ring looks like a wire hoop.
 * **A spark is a needle, not a match** (tile STREAK in fx.js): the shader draws it, with a small hot head and a tail that runs out to nothing. It is never thinner than 1.7 dots of the
   picture, only fainter (`uPx`), or a hail of sparks flickers.
 * **Trim a few millimetres wide crawls** when the suit moves: dots and dashes along every edge. So the rims round a plate have a paint zone of their own (`RIM` in tools/rigs/hs.py, 16 in
   rig.js), and with `opts.fine` whatever is narrower than a dot of the picture runs into the dark of the under-plates. A suit's own lamp stands inside the suit and lit those edges from
-  behind: it is marked `own` (`F.hold`), and the paint next to it takes no light from it.
+  behind: it is marked `own` (`F.hold`), and the paint next to it takes no light from it. What is red-hot lights whoever stands over it (the plate in `games.hammer`, build.js): one held
+  light, marked `first` so that it gets a place among the few real ones, and the hot iron itself takes no light back.
 * **A broad beam is not a white bar.** Where one is broad in the picture (ribbon look 1 in fx.js: from the side in the last blow, near the eye) its light runs in
   streaks from its own deep colour to white-hot, two strands wind round it, and it covers the glow drawn under it, because added up it was flat white again.
   Far off it stays a white-hot line. It swells out of the lens over the first hand's breadth (`LENS`, `nr`, `out` in bird.js). The Breakwater's burning beam runs
@@ -285,6 +287,16 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   yaw, c })`. The eye looks past them, so that they stand beside the words, or above them on an upright phone. A paint that was won is already on the suit; "Wear it from now on" keeps it
   (`SR.Suit.repaint` changes the colours of a suit that is already made). Without the second argument the game just stops behind the card.
 * **After the story comes Patrol**: it is the first button on the last card and, from then on, on the title.
+* **Every key can be changed** with the site's shared panel (`../keybinds.js`; `KB` in input.js lists the actions, their groups and their first keys; kept in `keybinds:stormrig`). Nothing on the
+  screen may name a key by hand: tips and prompts write `{fire}`, and `SR.In.name(action)` says what that is right now. When a key or the language changes, input.js emits 'keys' and what is
+  on the screen writes itself anew. Enter, Ctrl, Alt and the system key cannot be taken.
+* **The Controls page has a tab for each body** (`CTL` in menu.js: Kit, the Kettle, Kittiwake), opens at the one being played, and says what each move does in a few words. The three lists lie on
+  each other, so the page keeps its height from tab to tab.
+* **A lamp on Patrol says how long and why** (`light`, `tick`, `dark`, `clock` in patrol.js). The one that burns is drawn large with its seconds in it: the time of a run, or the time until the
+  first gunboat is there. Too late, it counts on in red. When it goes out it says why, once ("Out of time", "Two mines have hit her"), and the end of a call says by how much.
+* **A mark behind something solid is faint** (`hid`, `veil` in hud.js): a place to go that is more than sixty metres off, with a rock well in front of it, drops to a good third. A tip over a
+  foe turns to a thin veil until the foe is out from behind it.
+* **First how to fly, then how to shoot** (opening.js): the second lesson waits until the first has been done, or for seven seconds.
 
 ## Rules the game plays by
 
@@ -297,6 +309,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   step aside, so its plates take most of a flame, a bullet or a wrench (`PLATE` in kettle.js), and Hard raises what hits it by 25%, not 50%.
   Measured with a test player that never dodges, on its first try: at the lift it holds every time on Normal and on Hard (lowest hull on Hard 78 to
   169 of 300); the Hermit knocks it out 1 time in 6 on Normal and every other time on Hard. Those are a machine's numbers: nobody has played it with these yet.
+* **Ironwork is open.** Boxes with `lattice` (the storm masts) let my shots through to somebody close behind them and ring otherwise (`solid` in combat.js), and nobody's view stops at them.
+  Without that a quarter of the places round a mast could not hit one or another of its coils.
+* **Praise is earned** (`K.praise` in levels/coast.js): Tern has a word for several at once only when three or more go down within a second, and not again for forty.
+* **A window has a pane** (`see: true`, mat 'glass' in penny.py). The camera stops at it; without one it backs out through the hole and films the room through the bars.
 * **Losing costs something, and less than a restart.** In the bird a knock-out takes one charge and gives the other side a breath (`more` in
   `K.downs`): three more men up from the quay in the square, the gunboats and the storm masts half mended, the launch's boiler a bit. On Patrol a
   timed lamp loses a third of its time. On Hard you are back at the save point (`K.toll`), and a Patrol lamp is lost. The chase can be lost (more
@@ -371,7 +387,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   It hangs over the head, never on the body, and fades for somebody close by in plain sight; of those outside the picture only the nearest three get an
   arrow, and distances are only written while few are left (`marks()` in hud.js). A mark on a part that is out of reach just now is hollow (`dim`).
 * **Shots that do nothing say so.** A part that is only armour answers with grey sparks and a clank and sets `h.blocked`: the crosshair then shows a grey
-  ring and "Armour", and after eight in a row the event `dull` lets the chapter say what to hit instead (`K.apart` for the Breakwater). The aim help and
+  ring and "Armour", and after eight in a row the event `dull` lets the chapter say what to hit instead (`K.apart` for the Breakwater, at most three times in a fight: a tip that never leaves is not read). The aim help and
   the lock only take parts that can be hurt and be seen (`BW.sees`).
 * **Never shot at without a goal.** Whoever is left when a part of the chapter is over is counted in the goal (`K.rest` in coast.js), and flees after a while.
 * **The iron door takes blows from the first moment**, also while somebody is still talking about it.

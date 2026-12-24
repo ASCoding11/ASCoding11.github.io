@@ -16,7 +16,7 @@
       build: function () {
         L.lv.nav = o.nav; SR.Mat.use(L.lv); if (SR.Audio) SR.Audio.space('sea');
         // the boathouse doors: shut until somebody opens them
-        L.door = [-302.4, -297.6].map(function (x) { return W.addBox({ x: x, z: 61.6, y0: 3.6, y1: 11.5, hx: 2.5, hz: .16, mat: 'wood' }); }); L.doors(o.doors ? 1 : 0);
+        L.door = [-302.4, -297.6].map(function (x) { return W.addBox({ x: x, z: 62.28, y0: 3.6, y1: 11.5, hx: 2.5, hz: .16, mat: 'wood' }); }); L.doors(o.doors ? 1 : 0);
         // the lamp room is round: eight sides, where one square box had its corners out over the gallery
         L.lv.boxes.forEach(function (b) { if (b.y0 > 56.5 && b.hx > 1.9 && b.hx < 2.1 && Math.hypot(b.x + 332, b.z - 130) < .2) b.off = true; }); for (var i8 = 0; i8 < 4; i8++) W.addBox({ x: -332, z: 130, y0: 57.18, y1: 63.2, hx: .957, hz: 2.31, yaw: i8 * PI / 4, mat: 'metal' });
         L.gantry(o.gantry == null ? 0 : o.gantry);
@@ -145,7 +145,7 @@
   };
   // Taking the Breakwater apart: every part that can be hurt gets its mark, a word when shots only ring on the hull. What comes back says what is left to do
   K.apart = function (L, b) {
-    b.tagged = true; L.on('dull', function (f) { if (f === b && b.stage === 'body') SR.Hud.tip('The hull is armour. Hit what is marked', 5); });
+    var told = 0, when = -99; b.tagged = true; L.on('dull', function (f) { if (f !== b || b.stage !== 'body' || told > 2 || G.time - when < 25) return; told++; when = G.time; SR.Hud.tip('The hull is armour. Hit what is marked', 5); });   // (three times in a fight: what never leaves is not read. The crosshair goes on saying it)
     return function () { var l = b.live(), m = b.mastsUp(); SR.Hud.goal(l && m ? 'Break its arms at the shoulders, and the masts on its back' : l ? 'Break its arms at the shoulders' : m ? 'Break the masts on its back' : 'Put out her light', l + m ? { n: 5 - l - m, of: 5 } : null); };
   };
   // Kit in the air somewhere, for a scene
@@ -154,6 +154,13 @@
   K.toll = function (P) { if (SR.settings.difficulty === 'hard') { SR.Menu.fail('The rig is down', 1.6); return true; } P.charge = Math.max(0, P.charge - 1); return false; };
   // The rig goes down, and gets back up: a breath of black, then near the fight again.
   // back() says where: [x, y, z, yaw, speed]; more() is what the other side has made of the time. If a scene has begun meanwhile it has already picked Kit up
+  // Tern has a word for three or more who really go down together, and now and then only. All of them: when nobody is left anywhere near
+  K.praise = function (L) {
+    var l = [], last = -99; L.on('ko', function (f) {
+      if (G.cine || f && f.friend) return; var t = G.time; l = l.filter(function (x) { return t - x < 1; }); l.push(t); if (l.length !== 3 || t - last < 40) return; last = t;
+      SR.after(.9, function () { var P = G.player; say(l.length > 3 && P && !G.foes.some(function (q) { return q.alive && !q.ghost && q.team !== 'none' && (q.aim || q.c).distanceTo(P.cpos) < 320; }) ? 'x_multi2' : 'x_multi1', { soft: 1 }); });
+    });
+  };
   K.downs = function (L, stat, back, more) {
     L.on('playerDown', function () { SR.run(function* () {
       var P = G.player; stat.down = (stat.down || 0) + 1; SR.Hud.tip(null); SR.Hud.lost(true); SR.Hud.card('', 'The rig is down', 2.2); say(stat.down % 2 ? 'x_down1' : 'x_down2', { soft: 1 }); G.noPause = true; yield 1.0; if (!P.dead) { G.noPause = false; SR.Hud.lost(false); return; }
@@ -170,7 +177,7 @@
     var P, st, su, ket, mor, vane, tern, gates = null, buoys = [], wreck = [], wisps = [], ferry = null, fl = null, stat = SR.Menu.tally({ gates: 0, ko: 0 }), L = Lv._coast({ begin: begin, nav: false, step: step, draw: draw, end: function () { if (gates) gates.end(); }, level: { people: ['kit', 'kitsuit', 'morwenna', 'vane'], rigs: ['kittiwake', 'kettle', 'wisp'], makes: ['sheet', 'lit', 'lots', 'arms', 'gates', 'chanlight', 'marigold'] } });
 
     function begin() {
-      var cp = L.opts.cp || 0, k = L.spots.kettle; SR.Hud.show(true); SR.Guard.on = false; L.on('ko', function (f) { if (f.kind === 'wisp') stat.ko++; }); K.downs(L, stat, function () { return [P.pos.x, Math.max(50, P.pos.y + 24), P.pos.z, Cam.yaw]; }); L.on('line', function (id, w) { who = w; });
+      var cp = L.opts.cp || 0, k = L.spots.kettle; SR.Hud.show(true); SR.Guard.on = false; L.on('ko', function (f) { if (f.kind === 'wisp') stat.ko++; }); K.praise(L); K.downs(L, stat, function () { return [P.pos.x, Math.max(50, P.pos.y + 24), P.pos.z, Cam.yaw]; }); L.on('line', function (id, w) { who = w; });
       ket = SR.Build.statue('kettle', k[0], k[1], k[2], k[3], { whole: true, pose: false }); tern = [0, 1, 2, 3].map(function (i) { return F.halo({ pos: vec(-296.13 - i * .08, 6.10, 82.33), s: .17, col: i === 2 ? [2.6, 1.6, .6] : [.8, 2.0, 2.6], k: .15, far: .004, max: .5 }); }); mor = SR.Foes.friend('morwenna', -297.35, 4.6, 81.35, { yaw: .75, say: 'mor' });
       wreck = [0, 1, 2, 3, 4].map(function (i) { return hulk(L.dyn['wreck' + i], i); });
       if (cp < 2) { P = G.player = SR.Foot({ body: 'kit' }); st = SR.Build.statue('kittiwake', -300, 4.6, 74.2, PI, {}); if (cp === 1) st.show(both(SHELL.concat(COIL, LENS)), 1); P.place(-298.2, 4.6, 78.2, .4); Cam.snap(.6, -.05); }
@@ -282,7 +289,7 @@
       // and something in the storm has been watching
       SR.Hud.toast('Full charge'); if (SR.Audio) SR.Audio.music('fight', .8); yield .6; say('x_p2'); swarm(5); var all = 15, was = -1, till = function (k) { return function () { var l = K.marks(wisps) + (all - wisps.length); if (l !== was) { was = l; SR.Hud.goal('Bring down the storm lanterns', { n: all - l, of: all }); } return l <= k; }; }; SR.Hud.goal('Bring down the storm lanterns', { n: 0, of: all }); SR.Hud.tip('{storm} catches another bolt when the storm is ready', 8, SR.In.tried('storm'), 'once'); yield till(11);
       // and then ten of them with one mind between them
-      wisps = wisps.concat(K.shoal(10, 125)); say('x_p10', { soft: 1 }); SR.Hud.tip('Hold {sprat}, sweep it across all of them, and let go', 9, SR.In.tried('sprat')); yield till(0); K.unmark(); say(Math.random() < .5 ? 'x_multi1' : 'x_multi2', { soft: 1 }); SR.Hud.goal(null); if (SR.Audio) SR.Audio.music('home', 3); yield 2.4;
+      wisps = wisps.concat(K.shoal(10, 125)); say('x_p10', { soft: 1 }); SR.Hud.tip('Hold {sprat}, sweep it across all of them, and let go', 9, SR.In.tried('sprat')); yield till(0); K.unmark(); SR.Hud.goal(null); if (SR.Audio) SR.Audio.music('home', 3); yield 2.4;
     }
     function swarm(n) { var a = Math.random() * 6; for (var i = 0; i < n; i++) { a += 6.28 / n; wisps.push(SR.Foes.wisp(P.pos.x + Math.sin(a) * M.rnd(70, 105), Math.max(26, P.pos.y + M.rnd(4, 26)), P.pos.z + Math.cos(a) * M.rnd(70, 105), {})); } }
 

@@ -99,7 +99,7 @@
 
     function begin() {
       var cp = L.opts.cp || 0, k = S('kettle'); SR.Hud.show(true); SR.Guard.on = false; if (SR.Audio) { SR.Audio.through('mor', cp > 5 ? 'room' : 'radio'); }
-      L.on('ko', function (f) { if (f.kind === 'gunboat') { stat.boats++; if (stat.boats < 3) say('x_boat', { soft: 1 }); } else if (f.D && !f.friend) stat.ko++; }); K.downs(L, stat, function () { var a = function (b) { return b.alive; }; strikes.list.length = 0; if (boat && boat.run && !boat.stopped) return [boat.p.x - Math.sin(boat.yaw) * 140, 36, boat.p.z - Math.cos(boat.yaw) * 140, boat.yaw, 55]; return boats.some(a) ? [420, 30, 655, PI] : [408, 26, 676, .5]; }, function () { if (more) more(); });
+      K.praise(L); L.on('ko', function (f) { if (f.kind === 'gunboat') { stat.boats++; if (stat.boats < 3) say('x_boat', { soft: 1 }); } else if (f.D && !f.friend) stat.ko++; }); K.downs(L, stat, function () { var a = function (b) { return b.alive; }; strikes.list.length = 0; if (boat && boat.run && !boat.stopped) return [boat.p.x - Math.sin(boat.yaw) * 140, 36, boat.p.z - Math.cos(boat.yaw) * 140, boat.yaw, 55]; return boats.some(a) ? [420, 30, 655, PI] : [408, 26, 676, .5]; }, function () { if (more) more(); });
       ket = SR.Build.statue('kettle', k[0], k[1], k[2], k[3], { whole: true, pose: false }); ket.suit.want.port = 0;
       sheers = Sheers(L, 420, 703.8); if (cp > 0) { sheers.mode = 'set'; sheers.p.set(403, 3.2, 707.4); sheers.yaw = .2; sheers.open = 1; cageBox(); }
       if (cp < 5) { boat = Launch(L); boat.light.on = 1; }
@@ -115,7 +115,7 @@
     function man(kind, s, o) { var y = s[1]; if (y == null || y < 4) y = W.ground(s[0], s[2], y == null ? 1e3 : 4.4, .5).y; var m = SR.Foes.man(kind, s[0], y, s[2], Object.assign({ yaw: s[3] || 0 }, o)); men.push(m); return m; }
     function near(p, d) { return Math.hypot(P.pos.x - p.x, P.pos.z - p.z) < d; }
     // everybody in a list, down to so many left, with the count on the goal
-    function until(list, left, text, of) { var last = -1; return function () { var n = K.marks(list()); if (n !== last) { last = n; if (text) SR.Hud.goal(text, { n: of - n, of: of }); } return n <= left; }; }
+    function until(list, left, text, of) { var last = -1; return function () { var l = list(), n = K.marks(l), all = of || l.length; if (n !== last) { last = n; if (text) SR.Hud.goal(text, { n: all - n, of: all }); } return n <= left; }; }   // of: how many there are in all (none: as many as are on the list)
 
     // ================================================================ 0  the fish cage
     // three of the harbour crew, sixty feet over the water, and six men who think that settles it
@@ -204,10 +204,10 @@
     function* square() {
       if (!ten) town(); var first = ten;   // (the nearest wake first, the others one after another)
       var c = sp('square', 1.5), wake = function () { first.slice().sort(function (a, b) { return a.pos.distanceTo(P.pos) - b.pos.distanceTo(P.pos); }).forEach(function (m, i) { if (i < 4) m.o.hush = false; else SR.after(1.6 + (i - 4) * 1.5, function () { m.o.hush = false; }); }); }; goal('Clear the square', c, { n: { n: 0, of: 10 } }); music('fight'); heat(.6); var dived = false; L.on('landed', function (v, d) { if (d) dived = true; }); SR.Hud.tip('{melee} from the air: come down on top of them', 10, function () { return dived; }, 'once'); var hurt = false; first.forEach(function (m) { m.onHurt = function () { hurt = true; }; });
-      yield function () { return hurt || near(c, 34); }; wake(); SR.Hud.unmark('goal'); if (first[7].alive) SR.emit('bark', first[7], 'fight'); yield until(reserve(first), 3, 'Clear the square', 10);
+      yield function () { return hurt || near(c, 34); }; wake(); SR.Hud.unmark('goal'); if (first[7].alive) SR.emit('bark', first[7], 'fight'); yield until(reserve(first), 3, 'Clear the square');
       // and the rest of them, up from the quay and down off the hill, with lanterns over their heads
-      var second = [['lampman', [358, null, 712, HPI]], ['hand', [362, null, 709, HPI], true], ['stoker', [366, null, 713, HPI]], ['lampman', [506, null, 713, -HPI]], ['hand', [503, null, 709, -HPI], true], ['hand', [508, null, 706, -HPI]], ['lampman', S('roof3')], ['lampman', S('roof0')]].map(function (q) { var s = q[1], roof = s[1] > 6; return man(q[0], s, { hatch: q[2], area: roof ? { x0: s[0] - 1, x1: s[0] + 1, z0: s[2] - 1, z1: s[2] + 1 } : null }); }); second.forEach(function (m) { m.fireT = M.rnd(3.5, 6.5); }); swarm(3, 50); say('x_multi1', { soft: 1 }); heat(1);
-      var every = first.filter(function (m) { return m.alive; }).concat(second, wisps); yield until(reserve(every), 0, 'The second wave', every.length); more = null; K.unmark(); SR.slow(.25, .7); goal(null); heat(0); yield 1.6; SR.Menu.checkpoint(2);
+      var second = [['lampman', [358, null, 712, HPI]], ['hand', [362, null, 709, HPI], true], ['stoker', [366, null, 713, HPI]], ['lampman', [506, null, 713, -HPI]], ['hand', [503, null, 709, -HPI], true], ['hand', [508, null, 706, -HPI]], ['lampman', S('roof3')], ['lampman', S('roof0')]].map(function (q) { var s = q[1], roof = s[1] > 6; return man(q[0], s, { hatch: q[2], area: roof ? { x0: s[0] - 1, x1: s[0] + 1, z0: s[2] - 1, z1: s[2] + 1 } : null }); }); second.forEach(function (m) { m.fireT = M.rnd(3.5, 6.5); }); swarm(3, 50); SR.Hud.toast('The second wave'); snd('whistle', { vol: .6 }); heat(1);
+      var every = first.concat(second, wisps); yield until(reserve(every), 0, 'Clear the square'); more = null;   // (one count for both of them: nobody is counted anew) K.unmark(); SR.slow(.25, .7); goal(null); heat(0); yield 1.6; SR.Menu.checkpoint(2);
     }
     // while Kit is down three more come running up from the quay (as many as are out of it, at most)
     function reserve(l) { more = function () { var n = Math.min(3, l.filter(function (m) { return !m.alive; }).length); for (var i = 0; i < n; i++) l.push(man(['hand', 'lampman', 'hand'][i], [404 + i * 3, null, 700.5, .6])); }; return function () { return l; }; }
