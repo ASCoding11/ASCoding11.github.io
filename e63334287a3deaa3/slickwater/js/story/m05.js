@@ -29,6 +29,7 @@
     id: 'golden-gull', num: 5, title: 'The Golden Gull', kind: 'heist', who: 'mara', giver: 'odell', at: A, needs: ['slow-tail'], pay: 9000,
     people: ['hale', 'marlow', 'nell', 'nyf07', 'nyf13', 'nyf14', 'nyf15', 'nym10', 'nym14', 'nym16', 'nym17', 'nym18', 'nym20', 'odell', 'sentry'],
     blurb: 'Lot 47: a brass seagull Odell lost at cards in 1998. Walter hid something in it first. Hale is selling it to himself.',
+    wear: function (mm, step) { return mm.plan === 'clever' && (step === 'errand' ? mm.ready : !/scout|plan/.test(step)) ? { jonah: { outfit: 'suit', velvet: !!T.flag('velvet') } } : null; },
     setup: function (mm) { var m = mem(); mm.plan = m.plan; mm.price = 0; mm.nerve = 5; mm.eyes = 0; mm.creaks = 0; mm.clock = CLOCK; mm.pics = {}; K.be('mara'); },
     steps: [
       { id: 'scout', text: 'Photograph three things at the viewing', sub: 'What you photograph is what you can use.', at: function () { return sp('door', 0, 4.5); },
