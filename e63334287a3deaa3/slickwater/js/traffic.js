@@ -213,7 +213,7 @@
   // What is first in the way of c, going on along its pieces with a sideways offset that goes from c.lat to `to`: free metres in front of the bumper
   var hit = { g: 0, v: 0, o: null }, near = [];
   function scan(c, to, range, only) {
-    var i, o, x = c.x, z = c.z, r = range + c.hl + 9, q = c.q, k = 0, p = c.p, s = c.s + c.hl, d = 0, lat = c.lat, step = 1.6, slope = 0.3 * step, n = 0, px = 0, pz = 0; hit.g = range; hit.v = 0; hit.o = null;
+    var i, o, x = c.x, z = c.z, r = range + c.hl + 9, q = c.q, k = 0, p = c.p, s = c.s + c.hl, d = 0, lat = c.lat, step = 1.6, slope = (c.lock || 0.3) * step, n = 0, px = 0, pz = 0; hit.g = range; hit.v = 0; hit.o = null;
     for (i = 0; i < obN; i++) { o = OB[i]; if (o.car === c || o.ref === c.v || only && !only(o) || c.go > 0 && o.car && c.knots.indexOf(o.car) >= 0) continue; var dx = o.x - x, dz = o.z - z; if (dx * dx + dz * dz > r * r || Math.abs(o.y - c.y) > 3.2 || dx * c.fx + dz * c.fz < -c.hl) continue; near[n++] = o; } if (!n) return range;
     for (; d <= range; d += step) {
       while (s > p.L && k < q.length - 1) { s -= p.L; p = q[++k]; } if (s > p.L + 0.5) break; var f = Math.min(s / p.h, p.m - 1.0001), j = f | 0, t = f - j, h = p.H[j]; lat += M.clamp(to - lat, -slope, slope);
@@ -293,11 +293,13 @@
   function mind(c, dt) {
     plan(c); var q = c.q, i, d, p = c.p, a = A.acc, why = '', v = c.sp; c.fear -= dt;
     var limit = 1.0 * c.pace; if (c.fear > 0) limit = 1.65;
+    // (stuck behind something: at a crawl the wheel goes to its stop, or a car that stands three metres behind another never gets round it)
+    c.lock = c.p.kind !== 1 && (c.block > 1.5 && v < 2 || c.lock > 0.3 && Math.abs(c.lt - c.lat) > 0.3) ? 0.75 : 0.3;
     // sirens: over to the right, and slower
     var give = 0; if (sirens.length && !c.v.siren) give = siren(c); else c.shoo = 0; if (give) { c.give = 2.4; } else c.give -= dt;
     // how fast here, and for the bends that come
     c.top = p.C[Math.min(p.m - 1, (c.s / p.h) | 0)] * limit; d = p.L - c.s; for (i = 1; i < q.length && d < 45; i++) { var w = Math.sqrt(Math.pow(q[i].C[0] * (c.fear > 0 ? 1.3 : c.pace), 2) + 2 * 1.9 * Math.max(0, d)); if (w < c.top) c.top = w; d += q[i].L; }
-    if (c.give > 0 && c.fear <= 0 && !(c.shoo > 0)) c.top *= 0.35; if (c.haste > G.time) c.top *= 1.25; a = A.acc * (c.fear > 0 ? 1.8 : 1) * (1 - Math.pow(v / Math.max(0.5, c.top), 4));
+    if (c.give > 0 && c.fear <= 0 && !(c.shoo > 0)) c.top *= 0.35; if (c.haste > G.time) c.top *= 1.25; if (c.lock > 0.3) c.top = Math.min(c.top, 3); a = A.acc * (c.fear > 0 ? 1.8 : 1) * (1 - Math.pow(v / Math.max(0.5, c.top), 4));
     // the junctions ahead
     d = -c.s; for (i = 0; i < q.length && d < 55; i++) {
       var o = q[i]; if (o.kind === 1 || o.plain || !q[i + 1]) { d += o.L; continue; } var g = d + o.stop - c.hl; if (holds(c, q[i + 1])) {
@@ -319,7 +321,7 @@
     if (ho && hv < 0.6 && hg < 22 && (!ho.car || ho.car.task || ho.car.st || ho.car.why === 'block' || dead > 1 && c.wait > 2 + dead) && !(why === 'light')) {
       c.block += dt; if (c.block > A.honk && v < 1.5 && (c.honkT -= dt) <= 0 && ho.car !== c) { honk(c, ho.man ? 0.2 : 0.45); c.honkT = rnd(2.5, 7); }
       if (c.task && !c.task.on && c.block > 4) { c.task = null; c.lt = 0; }   // (its place is taken: never mind)
-      if (!c.task && (!ho.man || c.block > A.dodge * 1.6) && !(c.p.kind === 1)) if (!shift(c, -1, true) && !shift(c, 1, true) && c.block > (ho.car && !ho.car.task ? 5 : 0.8)) around(c, ho);
+      if (!c.task && (!ho.man || c.block > A.dodge * 1.6) && !(c.p.kind === 1)) if (!shift(c, -1, true) && !shift(c, 1, true) && c.block > (ho.car && !ho.car.task ? 5 : 0.8)) { var l0 = c.lt; around(c, ho); if (c.lt === l0 && c.block > 4 && hg < 5 && v < 0.2 && !(c.back > 0) && roomBack(c) > 3.2) c.back = 1.8; }   // (no way past from so close: back a bit, if there is room)
     } else if (!ho || hv > 1) { c.block = Math.max(0, c.block - dt * 2); }
     var hm = home(c); if (c.lt !== hm && !c.task && (c.give <= 0 || hm)) { scan(c, hm, 9 + c.hl, null); if (!hit.o && c.p.kind !== 1) c.lt = hm; }
     if (c.give > 0 && !c.p.kind && !hm) { c.lt = Math.min(1.3, edge(c, 1)); } 
@@ -395,18 +397,21 @@
 
   // ------------------------------------------------------------------ moving, 60 times a second
   function gone(p, c) { var i = p.cars.indexOf(c); if (i >= 0) { p.cars[i] = p.cars[p.cars.length - 1]; p.cars.pop(); } }
+  // free metres behind the back bumper, up to 9
+  function roomBack(c) { var g = 9; for (var i = 0; i < obN; i++) { var o = OB[i]; if (o.car === c || o.ref === c.v) continue; var dx = o.x - c.x, dz = o.z - c.z, f = -(dx * c.fx + dz * c.fz), l = Math.abs(dx * c.fz - dz * c.fx); if (f > 0 && f < 9 + c.hl + o.hl && l < c.hw + o.hw + 0.4 && Math.abs(o.y - c.y) < 3) g = Math.min(g, f - c.hl - o.hl); } return g; }
   function move(c, dt) {
+    if (c.back > 0) { c.back -= dt; c.sp = 0; if (c.s > c.hl + 1 && roomBack(c) > 1) { c.s -= 1.1 * dt; c.gap += 1.1 * dt; place(c, dt, 0, 0); } else c.back = 0; return; }
     c.sp = Math.max(0, c.sp + c.a * dt); var ds = c.sp * dt; c.gap += (c.lead - c.sp) * dt; if (c.before && c.gap < 0.6 && ds > 0) { ds = Math.min(ds, Math.max(0, c.gap - 0.25)); if (c.gap < 0.35) c.sp = Math.min(c.sp, c.lead); }
     c.s += ds; c.went += ds;
     while (c.s > c.p.L && c.q.length > 1) { gone(c.p, c); c.s -= c.p.L; c.q.shift(); c.last = c.p; c.p = c.q[0]; c.p.cars.push(c); if (c.p.jump) { c.ox += c.p.jump.x; c.oz += c.p.jump.z; } if (c.p.kind !== 1) { c.halted = null; c.lineT = 1e9; } if (c.task && c.task.p !== c.p) { c.task = null; c.lt = 0; } }
     if (c.s > c.p.L) { c.s = c.p.L; c.sp = 0; }
     if (c.holds.length && c.s > c.hl + 0.3) { for (var i = c.holds.length - 1; i >= 0; i--) if (c.q.indexOf(c.holds[i]) < 0) free(c, c.holds[i]); }
-    var r = (0.05 + 0.3 * ds / Math.max(dt, 1e-3)) * dt, l0 = c.lat; if (c.p.kind === 1) c.lt = home(c); if (c.sp > 0.15 && !c.held) c.lat += M.clamp(c.lt - c.lat, -Math.min(r, 1.9 * dt), Math.min(r, 1.9 * dt)); place(c, dt, ds, ds > 1e-4 ? (c.lat - l0) / ds : 0);
+    var r = (0.05 + (c.lock || 0.3) * ds / Math.max(dt, 1e-3)) * dt, l0 = c.lat; if (c.p.kind === 1) c.lt = home(c); if (c.sp > 0.15 && !c.held) c.lat += M.clamp(c.lt - c.lat, -Math.min(r, 1.9 * dt), Math.min(r, 1.9 * dt)); place(c, dt, ds, ds > 1e-4 ? (c.lat - l0) / ds : 0);
   }
   var _q = { x: 0, y: 0, z: 0, yaw: 0, slope: 0 };
   function NEW() { return !!RP.Vehicles.place; }                 // (the Cars part's vehicles: v.rail, v.owner, V.place)
   function place(c, dt, ds, side) {
-    at(c.p, c.s, _q); var sn = Math.sin(_q.yaw), cs = Math.cos(_q.yaw), far = Math.hypot(c.ox, c.oz), rate = far > 0.02 ? Math.min(0.16, 0.26 / far) : 0.16, k = Math.exp(-rate * ds), to = far > 0.02 ? Math.atan(M.clamp(rate * (c.ox * cs - c.oz * sn), -0.5, 0.5)) : 0; c.ox *= k; c.oz *= k; var x = _q.x - cs * c.lat + c.ox, z = _q.z + sn * c.lat + c.oz, yaw = _q.yaw - Math.atan(M.clamp(side, -0.5, 0.5)) - to, v = c.v, was = v.yaw;
+    at(c.p, c.s, _q); var sn = Math.sin(_q.yaw), cs = Math.cos(_q.yaw), far = Math.hypot(c.ox, c.oz), rate = far > 0.02 ? Math.min(0.16, 0.26 / far) : 0.16, k = Math.exp(-rate * ds), to = far > 0.02 ? Math.atan(M.clamp(rate * (c.ox * cs - c.oz * sn), -0.5, 0.5)) : 0; c.ox *= k; c.oz *= k; var x = _q.x - cs * c.lat + c.ox, z = _q.z + sn * c.lat + c.oz, yaw = _q.yaw - Math.atan(M.clamp(side, -0.75, 0.75)) - to, v = c.v, was = v.yaw;
     var ny = ds > 0 ? M.dampAngle(v.yaw, yaw, 1.1 * c.sp + 1.5, dt) : v.yaw, most = 1.75 * dt; ny = v.yaw + M.clamp(M.wrap(ny - v.yaw), -most, most); if (NEW()) RP.Vehicles.place(v, x, _q.y, z, ny, c.sp); v.yaw = ny; c.x = x; c.z = z; c.y = _q.y; c.fx = Math.sin(v.yaw); c.fz = Math.cos(v.yaw);
     v.pos.x = x; v.pos.z = z; v.pos.y = _q.y; v.v = c.sp; if (v.vel) { v.vel.x = c.fx * c.sp; v.vel.z = c.fz * c.sp; }
     v.pitch = M.damp(v.pitch || 0, -Math.atan(_q.slope) - M.clamp(c.a, -6, 3) * 0.006, 5, dt); v.braking = c.a < -0.7 || c.sp < 0.1; if (c.sp > 0.3 && !NEW()) v.steer = M.damp(v.steer || 0, M.clamp(M.wrap(v.yaw - was) / dt / c.sp * (v.ty.wb || 2.6), -0.6, 0.6), 8, dt); v.roll = M.damp(v.roll || 0, -M.clamp(M.wrap(v.yaw - was) / dt * c.sp * 0.008, -0.05, 0.05), 5, dt); v.slip = 0; v.air = false;
