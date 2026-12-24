@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Trailer: ivy climbs Nassau Hall": "Tráiler: la hiedra trepa por Nassau Hall",
+    "Home page": "Página de inicio",
+    "The trailer's Nassau Hall now wears the same green ivy as the Princeton you can walk around in Explore, climbing between its windows.": "El Nassau Hall del tráiler ahora luce la misma hiedra verde que el Princeton que puedes recorrer en Explore, trepando entre sus ventanas.",
+    "The trailer's picture on the home page is a new still, with the tiger at full gallop.": "La imagen del tráiler en la página de inicio es un fotograma nuevo, con el tigre a pleno galope.",
     "Deepword: a darker, sharper sea": "Deepword: un mar más oscuro y nítido",
     "Into darker water": "Hacia aguas más oscuras",
     "Deepword": "Deepword",

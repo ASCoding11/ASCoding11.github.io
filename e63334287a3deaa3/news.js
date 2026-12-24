@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.186.1', title: 'Trailer: ivy climbs Nassau Hall', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The trailer\'s Nassau Hall now wears the same green ivy as the Princeton you can walk around in Explore, climbing between its windows.',
+      'The trailer\'s picture on the home page is a new still, with the tiger at full gallop.']},
     {date: '2026-12-23', version: '2.186', title: 'Deepword: a darker, sharper sea', kind: 'feature',
      cover: 'Into darker water', tags: ['Deepword'], items: [
       'The sea is darker and drawn in much finer pixels, with a depth ruler down the side.',
