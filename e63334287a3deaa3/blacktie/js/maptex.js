@@ -552,12 +552,12 @@
           'bool tTn = vD2.y < 0.0; vec2 tUv = (tTn ? vUvm.yx : vUvm) * abs(vD2.y), tDx = dFdx(tUv), tDy = dFdy(tUv);',   // (before any discard or branch: derivatives need every pixel of the quad to run them)
           'vec4 tTx = vD0.x > 0.5 ? texture(tArr, vec3(vUvm, vD0.x)) : vec4(1.0);',
           '#ifdef TOWN_VEIL', 'if (tTx.a < 0.01) discard; diffuseColor.a = tTx.a * (1.0 - smoothstep(uVeil * 0.7, uVeil, length(vViewPosition)));', '#else', 'if (tCut == 1 && tTx.a < 0.5) discard;', '#endif',
-          // thin things (beams, poles, railings, lamp posts) dissolve within a metre of the camera: a third-person camera
-          // that ends up among a pergola's beams sees past them instead of through a screen of brown bars
-          'if ((tFl & 4) != 0) ' + RP.NEAR_FADE_GLSL(0.3, 1.1),
-          // awnings, umbrellas and washing hang just where the camera flies, and it goes through cloth: they melt away round it
-          // and across the line to the player, like leaves (flora.js)
-          'if ((tFl & 80) != 0) { vec3 nP = -vViewPosition; float nT = dot(nP, uFoc.xyz) / max(dot(uFoc.xyz, uFoc.xyz), 1e-3), nK = smoothstep(1.0, 2.6, length(nP)); if (nT < 0.95) nK = min(nK, mix(1.0, smoothstep(0.45, 1.1, length(nP - uFoc.xyz * clamp(nT, 0.0, 1.0))), uFoc.w));',
+          // thin things (beams, poles, railings, lamp posts) dissolve within a metre of the camera, and where they cross the line
+          // to the player: a third-person camera that ends up among a pergola's beams, or with a lamp post right in front of
+          // the player's back, sees past them instead of through a screen of brown bars. Awnings, umbrellas and washing hang
+          // just where the camera flies, and it goes through cloth: they melt away in a wider round, like leaves (flora.js)
+          'if ((tFl & 84) != 0) { bool nC = (tFl & 80) != 0; vec3 nP = -vViewPosition; float nT = dot(nP, uFoc.xyz) / max(dot(uFoc.xyz, uFoc.xyz), 1e-3), nK = nC ? smoothstep(1.0, 2.6, length(nP)) : smoothstep(0.3, 1.1, length(nP));',
+          '  if (nT < (nC ? 0.95 : 0.8)) { vec3 nQ = nP - uFoc.xyz * clamp(nT, 0.0, 1.0); if (!nC) nQ.y *= 0.3; float nD = length(nQ); nK = min(nK, mix(1.0, nC ? smoothstep(0.45, 1.1, nD) : smoothstep(0.24, 0.42, nD), uFoc.w)); }',   // (a post: from the feet to over the head)
           '  if (nK < 1.0 && fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) > nK - 0.001) discard; }',
           'float tGl = tCut == 2 ? 1.0 - tTx.a : 0.0;',
           'tRough = vD0.y; tMetal = mix(vD0.z, 0.9, tGl); tEmis = vD0.w;',
@@ -622,7 +622,7 @@
         ].join('\n'))
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += tGw;');
     };
-    town.customProgramCacheKey = function () { return 'town10' + (tArrN ? 'N' : '') + (veil ? 'V' : ''); };
+    town.customProgramCacheKey = function () { return 'town11' + (tArrN ? 'N' : '') + (veil ? 'V' : ''); };
     return town;
     }
     // the town's shadows: a depth material that cuts out what the town shader cuts out (railings)
