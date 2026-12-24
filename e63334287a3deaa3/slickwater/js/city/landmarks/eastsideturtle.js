@@ -23,11 +23,11 @@
     et43e211: 'l ash V | Iron 5.4 | beaux', et43e225: 'k brown WS | Black 4.6 | noshops', et43e235: 'k red NWN | Gran 4.8 |', et43e231: 'd #55595b #34383a | Glass 5 | flats', et43e315: 'k rust DS | Lime 5.6 | crown=1 belt=2,-2',
     etFirst763: 'k buff S | Rust 4.6 | crown=.8 belt=1', et42e219: 'b #8f9a97 #56625f | Glass 5 | office f=9'
   });
-  [['Blue', '#38507f'], ['Ruby', '#8a3a3c'], ['Amber', '#b98a45'], ['Sea', '#4b7f7c'], ['Clear', '#aeb4ad']].forEach(function (c) { S('et' + c[0], { kind: 0, tex: 'stucco', wall: c[1], rough: 0.2, grit: 0.05 }); });
+  [['Blue', '#2f3f5e'], ['Ruby', '#5f3133'], ['Amber', '#87683c'], ['Sea', '#3f5f5e'], ['Clear', '#7f8782']].forEach(function (c) { S('et' + c[0], { kind: 0, tex: 'stucco', wall: c[1], rough: 0.2, grit: 0.05 }); });
   // the church centre of 1963 across from the United Nations: a chapel on the street floor with a high wall of coloured glass toward 44th Street (the pattern is ours)
   O.more.etFirst777 = { detail: function (k) {
     E.front(k, 'n', 1628.6, 81.5); var i, j, G = ['etBlue', 'etRuby', 'etAmber', 'etSea', 'etClear']; V.slab(k, -5.1, 5.1, 0.5, 7.1, 0.14, 'esBronze', { under: true });
-    for (i = 0; i < 14; i++) for (j = 0; j < 6; j++) V.slab(k, -4.95 + i * 0.71, -4.95 + i * 0.71 + 0.64, 0.68 + j * 1.05, 1.66 + j * 1.05, 0.17, G[(i * 3 + j * 7 + i * j) % 5], { under: true });
+    for (i = 0; i < 14; i++) for (j = 0; j < 6; j++) V.slab(k, -4.95 + i * 0.71, -4.95 + i * 0.71 + 0.64, 0.68 + j * 1.05, 1.66 + j * 1.05, 0.17, G[(i * i * 3 + j * j * 5 + i * j * 7 + i + j * 2) % 5], { under: true });
     k.at(); E.front(k, 'e', 1634.6, 89.1); V.text(k, 'CHURCH CENTER', 0, 5.3, 0.5, 0.2, 'vGold', { w: 1 }); k.at();
   } };
   O.more.et47e230 = { detail: function (k) { E.front(k, 'n', 1326.4, -157); V.text(k, 'VANDERBILT BRANCH', 0, 4.75, 0.7, 0.42, 'esBronze', { w: 1 }); k.at(); } };
