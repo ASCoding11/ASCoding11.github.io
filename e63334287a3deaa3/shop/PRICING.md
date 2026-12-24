@@ -224,6 +224,8 @@ Every pass and product is priced in Robux, like a Roblox tycoon, and turned into
 | 2x Boost, 30 minutes | 99 R$ | **$0.74** | 89 mangos | $1.24 |
 | 2x Boost, 2 hours | 299 R$ | **$2.24** | 16 emeralds | $3.73 |
 
+Extra Hands II, III and Mega Profits are steps up: the shop keeps each one shut ("Get 2x Profits first") until the player owns the one below. Bought alone, Mega Profits would be 2x Profits for $2.62 more, and Extra Hands III would be Extra Hands I at twice the price.
+
 A bigger pack is never worse value: a dollar buys 26 minutes of income as a Cash Bag, 29 as a Crate, 32 as a Truck and 43 as a Vault (`tycoon-test.js` checks it). The Crate was 79 R$ until December 2026, dearer than three Bags.
 
 ### What the tycoon passes are worth
