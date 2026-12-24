@@ -141,7 +141,9 @@
     if (!T && o.local) { T = []; for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) if ((k = c.tiles[c.key(o.x + i * c.TILE, o.z + j * c.TILE)]) && k.tops) for (d = 0; d < k.tops.length; d += 8) if ((o.cut || []).some(function (q) { return Math.hypot(q[0] - k.tops[d], q[1] - k.tops[d + 1]) < 70; })) for (var n = 0; n < 8; n++) T.push(k.tops[d + n]); o.cityRoofs = T; }
     if (!T) { var b = c.seen && c.seen['127_127'] || new Uint8Array(0), V = new DataView(b.buffer, b.byteOffset, b.byteLength); T = BIG = []; for (i = 0; i + 11 < b.length; i += 12) T.push(V.getInt16(i, true) / 4, V.getInt16(i + 2, true) / 4, V.getUint16(i + 4, true) / 16, V.getUint16(i + 6, true), b[i + 8], b[i + 9], b[i + 10], b[i + 11]); }
     for (i = 0; i < T.length; i += 8) { d = Math.max(0, Math.hypot(T[i] - x, T[i + 1] - z) - 0.6 * Math.sqrt(T[i + 3])) + 0.4 * Math.abs(T[i + 2] - y); if (d < cost) { cost = d; best = i; } }
-    return best == null ? null : [T[best + 5], T[best + 6], T[best + 7], T[best + 4]];
+    if (best == null) return null; var cr = T[best + 5], cg = T[best + 6], cb = T[best + 7];
+    // (one roof in five was photographed in the shade of a tower, where only the blue sky lights it: a little blue is that, not paint, and goes back to grey; what is really blue is far bluer)
+    if (cb > cr + 4 && cb < cr * 1.6) { d = (cr + cg + cb) / 3; cr = Math.round(d * 1.02); cg = Math.round(d); cb = Math.round(d * 0.95); } return [cr, cg, cb, T[best + 4]];
   }
   K.cap = function (P, y, s, o) {
     var w = null, m = this.m, t, x = 0, z = 0, j; if (this.lm && this.style(s).top && !(o && o.down)) {

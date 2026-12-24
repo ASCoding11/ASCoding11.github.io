@@ -721,5 +721,7 @@
 {"area": "villages", "name": "The Lasso Room, Hudson and West 10th", "at": [-233, 1.7, 3190, 240, 12]},
 {"area": "villages", "name": "Slim Pickings, Washington and Bank", "at": [-514, 1.7, 3036, 30, 12]},
 {"area": "villages", "name": "Deuces, Avenue A and 2nd Street", "at": [1868, 1.7, 3399, 245, 10]},
+{"area": "midtown west", "name": "605 West 42nd from Eleventh Av", "at": [-1075, 1.7, 250, 300, 34]},
+{"area": "midtown west", "name": "Roofs at Eleventh Av and 43rd", "at": [-1290, 90, 120, 115, -30]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
