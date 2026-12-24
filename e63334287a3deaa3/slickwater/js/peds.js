@@ -73,7 +73,7 @@
   var ACT = { idle: 'stand', text: 'text', talk: 'chat', listen: 'chat', phone: 'phone', cower: 'cower', sit: 'cower', hide: 'cower', seat: 'sit', film: 'film', lean: 'lean', leanText: 'leanText' }, DO = { seat: 'sit', film: 'film', lean: 'lean', leanText: 'leanText' };   // (DO: js/motion.js's acts, for those near you)
   var bodyT = 0;
   function look(m) {
-    var C = RP.Crowd, o = { x: m.pos.x, y: m.y, z: m.pos.z, yaw: m.yaw, kind: 'guest' }, h; if (!C || !C.add || C.ready() < 6 && G.time < bodyT) return; if (m.wantF != null) { var B = RP.Chars.KINDS.guest.filter(function (n) { return !!RP.Chars.BODIES[n].fem === m.wantF; }); o.body = B[Math.floor(Math.random() * B.length)]; } if (m.body) o.body = m.body; else if (m.wantF == null) o.body = dress(m);
+    var C = RP.Crowd, o = { x: m.pos.x, y: m.y, z: m.pos.z, yaw: m.yaw, kind: 'guest' }, h; if (!C || !C.add || C.ready() < 6 && G.time < bodyT) return; if (m.wantF != null) { var B = RP.Chars.KINDS.guest.filter(function (n) { return !!RP.Chars.BODIES[n].fem === m.wantF; }); o.body = B[Math.floor(Math.random() * B.length)]; } if (m.body) o.body = m.body; else if (m.wantF == null) o.body = outfit(m);
     h = C.add(o); if (!h) return; h.far = true; m.h = h; morning(m, h); var n = C.TINTS.length, best = 0, bs = 1e9, t, i, q, d; for (t = 0; t < n; t++) { var sc = Math.random() * 0.2; for (i = 0; i < L.length; i++) { q = L[i].h; if (!q || q === h || q.body !== h.body || q.tint !== t) continue; d = Math.abs(q.pos.x - h.pos.x) + Math.abs(q.pos.z - h.pos.z); sc += d < 90 ? 2 - d / 60 : 0.1; } if (sc < bs) { bs = sc; best = t; } } h.tint = best;
      m.hn = C.ready(); m.scale = h.size; m.fem = !!RP.Chars.BODIES[h.body].fem;
   }
@@ -334,7 +334,7 @@
     if (rush) { S.pace = 1.12; S.stand *= 0.6; S.pair *= 0.7; } else if (r) { S.pace = 0.92; S.pair += 0.08; } if (h >= 2.5 && h < 5) { S.stand = 0.06; S.film = 0; } if (X.quiet(G.focus.x, G.focus.z)) { S.pace = 0.82; S.film = 0; S.stand = Math.max(S.stand, 0.2); }
   }
   // three to choose from: the one whose clothes are seen least round here
-  function dress(m) { var b = null, bs = 1e9, t, i, q; for (t = 0; t < 3; t++) { var n = wears(), k = Math.random() * 0.3; for (i = 0; i < L.length; i++) { q = L[i]; if (q.h && q.h.body === n && Math.abs(q.pos.x - m.pos.x) + Math.abs(q.pos.z - m.pos.z) < 80) k++; } if (k < bs) { bs = k; b = n; } } return b; }
+  function outfit(m) { var b = null, bs = 1e9, t, i, q; for (t = 0; t < 3; t++) { var n = wears(), k = Math.random() * 0.3; for (i = 0; i < L.length; i++) { q = L[i]; if (q.h && q.h.body === n && Math.abs(q.pos.x - m.pos.x) + Math.abs(q.pos.z - m.pos.z) < 80) k++; } if (k < bs) { bs = k; b = n; } } return b; }
   function wears() { var Z = RP.Crowd && RP.Crowd.shapes || {}, B = RP.Chars.KINDS.guest.filter(function (n) { return Z[n]; }), t = 0, i, w; if (!B.length) return null; for (i = 0; i < B.length; i++) t += S[WEAR[B[i]]] || 1; t *= Math.random(); for (i = 0; i < B.length; i++) { w = S[WEAR[B[i]]] || 1; if ((t -= w) <= 0) return B[i]; } return B[0]; }
   function square() { var F = G.focus; return RP.touch ? 0 : M.clamp(1.8 - Math.hypot((F.x + 8) * 1.6, F.z + 40) / 130, 0, 1); }   // (how much this is Times Square)
   function reach() { return (A.far[qn()] || 90) * (1 - 0.2 * square()); }
