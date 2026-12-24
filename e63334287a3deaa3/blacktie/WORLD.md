@@ -133,6 +133,8 @@ sky and stands the sun higher, so the square isn't all in shade; `market` (missi
 one in the south-east the church keeps most of the court behind it in shade. The shade is lit by the sky's own picture. Inside rooms and tunnels (`K.room` notes
 them) that light is cut down, the shadows lose the sky's blue, and lamps take over. Haze takes the sky's colour in the direction looked along, from
 sixteen colours round the compass at two heights that `tools/sky/pack.py` prints.
+`after` in an entry is light added low in the sky across from the sun (`uAfter` and `ringOf` in `sky.js`: the dome, the haze, the sea and the
+reflection map all have it). Dusk uses it: its picture is nearly black there, and that is the whole eastern sea in missions 1 and 5.
 
 **The sun's shadows** come from three places:
 

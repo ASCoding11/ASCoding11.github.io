@@ -206,7 +206,7 @@
     golden: { sun: [-0.62, 0.23, 0.56], sunCol: '#ffd3a4', sunI: 1.32, lit: 0.2, win: 0.3, sky: 1, amb: 1.35, fill: 0.9, bounce: [0.20, 0.145, 0.105], haze: 1, fogD: 0.0006, fogH: 180,
       look: { exp: 0.96, lift: 1.12, sat: 1.06, cool: [-0.005, 0.003, 0.013], warm: [1.05, 1.0, 0.94], con: 1.09, vig: 0.24, bloom: 0.12, glow: 1.5 } },
     // dusk: the sun almost in the sea in the west, warm and low, the shade a soft violet blue
-    dusk: { sun: [-0.74, 0.18, 0.44], sunCol: '#ffb780', sunI: 1.1, lit: 1, win: 1, sky: 0.8, amb: 1.3, fill: 0.95, bounce: [0.12, 0.095, 0.085], haze: 0.6, fogD: 0.00058, fogH: 180,
+    dusk: { sun: [-0.74, 0.18, 0.44], sunCol: '#ffb780', sunI: 1.1, after: [0.25, 0.185, 0.215], lit: 1, win: 1, sky: 0.8, amb: 1.3, fill: 0.95, bounce: [0.12, 0.095, 0.085], haze: 0.6, fogD: 0.00058, fogH: 180,
       look: { exp: 1.26, lift: 1.18, sat: 1.05, cool: [-0.006, 0.002, 0.018], warm: [1.06, 1.0, 0.91], con: 1.08, vig: 0.34, bloom: 0.16, glow: 1.35 } }
   };
 
