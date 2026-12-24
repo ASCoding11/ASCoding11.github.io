@@ -127,7 +127,7 @@
     board(g, v, drive); g.fromCar = true; return g;
   }
   function board(g, v, drive) {
-    g.seat = { v: v, drive: drive, side: drive ? 1 : -1, lean: 0, back: false, shown: 0, burst: 0, duckT: 0, spell: rng(TN.gun.out), out: 0, wait: 0, turn: 0, look: 0, slump: 0 };
+    g.seat = { v: v, drive: drive, side: drive ? 1 : -1, lean: 0, back: false, shown: 0, burst: 0, duckT: 0, spell: rng(TN.gun.out), wait: 0, turn: 0, look: 0, slump: 0 };
     g.vehicle = v; g.state = 'combat'; g.aware = 1; g.act = null; g.speed = 0; g.crouch = 0; g.path = null; g.react = 0;
     if (drive) { g.hp = g.maxHp = TN.driver * RP.diff().hp; g.armour = 0; }
     g.actor.root.rotation.order = 'YXZ'; g.actor.playFull('sitIdle', { fade: 0, loop: true, hold: true }); g.actor.airborne = true; if (g.model) g.model.visible = !drive;
@@ -296,7 +296,10 @@
       q.lag = sp < 0.8 ? (q.lag || 0) + dt : 0;
       if (q.lag > (rem < 6 ? 0.12 : 1.6) || rem < -8 && sp < 2) { role(q, 'leave'); say(v.crew[0], 'out'); v.crew.forEach(function (g, i) { g.seat.wait = i * 0.28; }); }
     },
-    leave: function (v, q, p, dt) { V.drive(v, dt, 0, 0, true); v.crew.slice().forEach(function (g) { var s = g.seat; if (s.wait > 0) { s.wait -= dt; return; } if (s.lean > 0.05) return; s.out += dt / 0.5; if (s.out >= 1) onFoot(g); }); if (!v.crew || !v.crew.length) done(v, true); }
+    leave: function (v, q, p, dt) {   // (one door for two: one after the other)
+      V.drive(v, dt, 0, 0, true); v.crew.slice().forEach(function (g) { var s = g.seat; if (s.wait > 0) { s.wait -= dt; return; } if (s.lean > 0.05) return;
+      var w = door(v, s.side) ? s.side : door(v, -s.side) ? -s.side : s.side, T0 = RP.G.time; q.gate = q.gate || {}; if (q.gate[w] > T0) return; q.gate[w] = T0 + 0.8; onFoot(g, w); });
+      if (!v.crew || !v.crew.length) done(v, true); }
   };
   // is that lane beside you free for the next few seconds? (traffic coming the other way, or in the way)
   function open(side) {
@@ -418,21 +421,24 @@
   }
   // nobody drives it any more
   function done(v, out) { v.crew = null; if (v.ai) v.ai.out = true; v.box.see = false; if (D.turn === v) endTurn(); }
-  // the man at the door, on his own feet
-  function onFoot(g) {
-    var s = g.seat, v = s.v, d = door(v, s.side) || door(v, -s.side) || { x: v.pos.x - Math.sin(v.yaw) * 3, y: v.pos.y, z: v.pos.z - Math.cos(v.yaw) * 3 }, a = g.actor, p = RP.G.player;
-    unseat(g); g.pos.set(d.x, d.y, d.z); g.ppos = null; g.yaw = Math.atan2(p.pos.x - d.x, p.pos.z - d.z); a.airborne = false; a.root.rotation.set(0, g.yaw, 0); a.stopFull(0.2); if (g.model) g.model.visible = true;
-    g.post.x = d.x; g.post.z = d.z; g.state = 'idle'; g.act = null; g.think = 0; if (!s.told) RP.Audio.getOut(v); RP.AI.alertGuard(g, p.pos, true);
+  // out by that door, and from then on he is on his own feet beside it (seen climbing out meanwhile: Aboard). Out of a car that
+  // still rolls he throws himself clear, and picks himself up
+  function onFoot(g, way) {
+    var s = g.seat, v = s.v, sd = way || s.side, d = door(v, sd) || door(v, sd = -sd), a = g.actor, p = RP.G.player, sp = Math.abs(v.v);
+    if (!d) { d = { x: v.pos.x - Math.sin(v.yaw) * 3, y: v.pos.y, z: v.pos.z - Math.cos(v.yaw) * 3 }; sd = 0; }
+    unseat(g); g.pos.set(d.x, d.y, d.z); g.ppos = null; g.yaw = Math.atan2(p.pos.x - d.x, p.pos.z - d.z); if (g.model) g.model.visible = true;
+    g.post.x = d.x; g.post.z = d.z; g.state = 'idle'; g.act = null; g.think = 0; RP.AI.alertGuard(g, p.pos, true);
+    if (sd && sp > 2.5 && a.lodLevel < 2) {
+      RP.Aboard.swing(v, sd, true); a.airborne = false; a._vel = new T.Vector3(Math.sin(v.yaw) * v.v * 0.8, 0, Math.cos(v.yaw) * v.v * 0.8); RP.Rag.start(a, new T.Vector3(sd * Math.cos(v.yaw) * 2.8, 1.4, -sd * Math.sin(v.yaw) * 2.8), null, { from: v.box }); g.down = true; g.downT = 1 + Math.random() * 0.6;
+    } else if (sd) g.outT = RP.Aboard.leave(a, v, sd, g, { keep: true, gun: !s.drive, seat: s.side });
+    else { a.airborne = false; a.root.rotation.set(0, g.yaw, 0); a.stopFull(0.2); }
   }
-  function door(v, side) {
-    var c = Math.cos(v.yaw), s = Math.sin(v.yaw), lx = side * (v.ty.wid / 2 + 0.55), lz = v.ty.doorZ - 0.1, x = v.pos.x + lx * c + lz * s, z = v.pos.z - lx * s + lz * c, y = W.ground(x, z, v.pos.y + 0.9, 0.6).y, off = v.box.off; if (Math.abs(y - v.pos.y) > 0.9) return null;
-    v.box.off = true; var b = W.blocked(x, y + 0.1, z, 0.33, 1.5); v.box.off = off; return b ? null : { x: x, y: y, z: z };
-  }
+  var door = RP.Aboard.place;
   // the car is done for (V.kill, V.fling). Going slowly, they jump out and leave it to burn; at speed it goes over
   PU.lost = function (v, how) {
     var q = v.ai, men = (v.crew || []).slice(), by = v.by; D.lost++; D.next = Math.max(D.next, rng(TN.again[level()])); if (D.turn === v) endTurn();
     if (how === 'blast') return;   // (V.blow is next: burnt)
-    if (how !== 'edge' && how !== 'crash' && Math.abs(v.v) < 9 && men.length) { v.fuse = 4.6; men.forEach(function (g) { g.seat.told = true; g.seat.lean = 0; onFoot(g); }); RP.Audio.getOut(v); done(v); return; }
+    if (how !== 'edge' && how !== 'crash' && Math.abs(v.v) < 9 && men.length) { v.fuse = 4.6; men.forEach(function (g) { g.seat.lean = 0; onFoot(g); }); done(v); return; }
     men.forEach(function (g) { die(g, { from: by || null, car: true, dir: new T.Vector3(0, 1, 0) }); });
     if (how !== 'edge') { v.fuse = rnd(1.5, 2.6); if (Math.abs(v.v) > 7) V.roll(v, v.kw + v.steer + (Math.random() - 0.5) * 0.2 > 0 ? -1 : 1, Math.abs(v.v) > 20 ? 3 : Math.random() < 0.5 ? 1 : 2); }
     done(v);
@@ -457,13 +463,12 @@
   }
   PU.frame = function (g, dt) {
     var s = g.seat, v = s.v, a = g.actor, p = RP.G.player, show = v.lod !== 2 && !v.gone && !s.hid; a.setVisible(show); if (!show) return;
-    var k = M.smooth(s.lean), se = v.ty.seat, hh = 0.63 * (a.height / 1.8) * 1.04, sd = s.side, o = M.smooth(s.out);
+    var k = M.smooth(s.lean), se = v.ty.seat, hh = 0.63 * (a.height / 1.8) * 1.04, sd = s.side;
     v.g.updateMatrixWorld(true); v.g.matrixWorld.decompose(_c, _q, _s);
     s.turn = M.dampAngle(s.turn, s.drive ? 0 : s.back ? sd * 2.6 : sd * M.clamp(Math.abs(Math.min(0, s.rel || 0)) * 0.4, 0, 0.6) * k, 9, dt);
     _q1.setFromAxisAngle(AX, -sd * 0.58 * k); _q2.setFromAxisAngle(UP, s.turn); _q1.multiply(_q2);   // (over the sill, then round in the seat)
     _a.set(sd * (se[0] + 0.17 * k), se[1] + 0.25 * k, se[2] + (s.back ? -0.1 : 0.06) * k); _b.set(0, -hh, 0).applyQuaternion(_q1); _a.add(_b);
     a.root.quaternion.copy(_q).multiply(_q1); a.root.position.copy(_a).applyQuaternion(_q).add(_c);
-    if (o > 0) { var d = door(v, sd) || door(v, -sd); if (d) { a.root.position.lerp(_b.set(d.x, d.y, d.z), o); if (a.fullName) a.stopFull(0.3); } }
     var hot = g.alive && p && !s.drive && k > 0.55, up = null, yaw = 0, pitch = 0;
     if (g.alive && p) {
       a.chest(_a); p.actor.chest(_b); yaw = M.wrap(Math.atan2(_b.x - _a.x, _b.z - _a.z) - a.root.rotation.y); pitch = M.clamp(Math.atan2(_b.y - _a.y, Math.max(0.5, Math.hypot(_b.x - _a.x, _b.z - _a.z))), -0.9, 0.9);
@@ -472,7 +477,7 @@
     a.setUpper(up, 0.16); a.weaponAim = hot ? 1 : 0; a.weaponPitch = hot ? pitch : 0; a.reloadU = -1; a.airborne = true;
     a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
     if (g.alive) a.setAim(hot ? pitch : 0, hot ? M.clamp(yaw, -1.5, 1.5) : M.clamp(yaw, -1, 1) * (s.drive ? 0.45 : 0.6)); else a.setAim(-1.15 * s.slump, sd * 0.25 * s.slump);
-    a.update(dt); if (o > 0 || a.lodLevel > 1 || a._acc) return;
+    a.update(dt); if (a.lodLevel > 1 || a._acc) return;
     if (s.drive && g.alive) { fake.vehicle = v; fake.actor = a; V.pose(fake); } else legs(v, a, sd, k, s.back);
   };
 })();

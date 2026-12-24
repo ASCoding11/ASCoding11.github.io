@@ -30,7 +30,7 @@
     if (G.mission && G.mission.def.clear) G.mission.def.clear();
     $('clock').hidden = true;
     G.ents = []; G.guards = []; G.civilians = []; G.player = null;
-    Run.interact = null; R.hurt = R.low = 0; RP.Items.clear(); RP.RoadBlock.clear(); RP.Traffic.clear(); RP.Vehicles.clear(); RP.Heli.clear();
+    Run.interact = null; R.hurt = R.low = 0; RP.Items.clear(); RP.RoadBlock.clear(); RP.Traffic.clear(); RP.Vehicles.clear(); RP.Aboard.clear(); RP.Heli.clear();
     RP.Combat.projs.forEach(function (p) { R.scene.remove(p.m); }); RP.Combat.projs = []; RP.Combat.noises = [];
     RP.Rag.list = []; RP.FX.smokes = []; RP.FX.fires = []; RP.AI.forget();
   }
@@ -424,7 +424,7 @@
         blend(acc / STEP);
         RP.Cam.update(dt, p);
         RP.Player.frame(p, sdt);
-        RP.AI.frame(sdt); RP.Heli.frame(sdt); RP.Map.watch(sdt);
+        RP.AI.frame(sdt); RP.Heli.frame(sdt); RP.Aboard.frame(sdt); RP.Map.watch(sdt);
         RP.FX.update(sdt);
         RP.HUD.update(dt, p);
         RP.Audio.frame(dt, p, R.camera);

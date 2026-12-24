@@ -1532,7 +1532,7 @@
     return this._armM;
   };
   AP._armLen = function () { return this._armL || (this._armL = (this.bones.lowerarm_l.position.length() + this.bones.hand_l.position.length())); };
-  // far away: the weapon simply in the hand
+  // far away, and whenever the hand has been put somewhere else since (on a ledge): the weapon simply in the hand
   AP._handsFar = function () {
     var held = this.held; if (!held || !this.bones.hand_r) return;
     var g = gripOf(this), hb = this.bones.hand_r;

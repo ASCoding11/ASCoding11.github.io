@@ -363,10 +363,15 @@
     F._wsh = (F._wsh || 0) + dt * 60 * R.q.particles * (1 - h / 17); var y = p.y - h + 0.15, q = R.qname === 'low' ? 1.3 : 1;
     while (F._wsh >= 1) { F._wsh--; var a = Math.random() * 6.283, r = rnd(3, 6.5), v = rnd(5, 11), c = Math.cos(a), s = Math.sin(a); emit(F.alpha, { x: p.x + c * r, y: y, z: p.z + s * r, vx: c * v, vy: rnd(0.4, 1.8), vz: s * v, max: rnd(0.7, 1.4), size0: rnd(0.4, 0.8) * q, size1: rnd(1.8, 3.4) * q, r: sea ? 0.86 : 0.6, g: sea ? 0.9 : 0.54, b: sea ? 0.93 : 0.46, a0: sea ? 0.3 : 0.2, a1: 0, drag: 1.7, fadeIn: 0.12, tile: 2, spin: rnd(-0.8, 0.8), soft: y - 0.1, lit: 1 }); }
   };
+  // something falls into the water or strikes it (k 1: a person jumping in; .6 a bullet; 7 a helicopter): white water thrown up
+  // out of the middle, a crown of drops that fall back, and a ring of foam that runs out over the surface (sea.js)
   F.splash = function (x, y, z, k) {
-    k = k || 1;
-    for (var i = 0; i < 14 * R.q.particles * k; i++) emit(F.alpha, { x: x, y: y, z: z, vx: rnd(-1, 1) * k, vy: rnd(2, 5) * k, vz: rnd(-1, 1) * k, max: rnd(0.4, 0.8), size0: 0.08 * k, size1: 0.25 * k, r: 0.85, g: 0.92, b: 0.95, a0: 0.8, a1: 0, grav: 9.8, drag: 0.5 });
-    emit(F.alpha, { x: x, y: y + 0.05, z: z, vx: 0, vy: 0, vz: 0, max: 0.9, size0: 0.3 * k, size1: 1.6 * k, r: 0.9, g: 0.95, b: 0.97, a0: 0.5, a1: 0, rot: 0 });
+    k = k || 1; var q = Math.sqrt(k), n = Math.min(46, 9 + 15 * k) * R.q.particles, i, a, v, s; if (Math.abs(y - RP.W.water) < 0.4) RP.Sea.ring(x, z, k);
+    for (i = 0; i < n; i++) {
+      a = Math.random() * 6.283; v = rnd(0.25, 1.15) * q; s = rnd(0.018, 0.045) * (0.7 + 0.5 * q);
+      emit(F.alpha, { x: x + Math.cos(a) * 0.14 * k / q, y: y + 0.03, z: z + Math.sin(a) * 0.14 * k / q, vx: Math.cos(a) * v, vy: rnd(1.7, 4.3) * q, vz: Math.sin(a) * v, max: rnd(0.5, 0.85) * q, size0: s, size1: s * 0.8, r: 0.92, g: 0.97, b: 1, a0: 0.9, a1: 0.5, grav: 9.8, drag: 0.25, stretch: 2.2, align: true, soft: y - s });
+    }
+    for (i = 0; i < Math.min(12, 2 + 2.2 * k) * Math.min(1, R.q.particles * 1.4); i++) emit(F.alpha, { x: x + rnd(-0.12, 0.12) * k / q, y: y + 0.05, z: z + rnd(-0.12, 0.12) * k / q, vx: rnd(-0.35, 0.35) * q, vy: rnd(0.9, 2.7) * q, vz: rnd(-0.35, 0.35) * q, max: rnd(0.45, 0.8) * q, size0: 0.1 * k / q, size1: rnd(0.32, 0.55) * k / q, r: 0.9, g: 0.95, b: 0.98, a0: 0.5, a1: 0, hold: 0.25, grav: 7, drag: 0.8, tile: 2, spin: rnd(-1, 1), soft: y });
   };
   F.glassBurst = function (x, y, z, nx, nz) {
     for (var i = 0; i < 20 * R.q.particles; i++) emit(F.add, { x: x, y: y, z: z, vx: nx * rnd(0.5, 3) + rnd(-1, 1), vy: rnd(-0.5, 2.5), vz: nz * rnd(0.5, 3) + rnd(-1, 1), max: rnd(0.5, 1.1), size0: rnd(0.025, 0.06), size1: 0.02, r: 1.2, g: 1.4, b: 1.5, a0: 0.9, a1: 0.4, grav: 9.8, spin: rnd(-12, 12), floor: RP.W.terrainH(x, z), tile: 3 });

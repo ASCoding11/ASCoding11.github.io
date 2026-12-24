@@ -892,6 +892,7 @@
         if (g.downT > 0 || !RP.Rag.settled(g.actor)) continue;
         var r = RP.Rag.release(g.actor); g.pos.set(r.x, W.ground(r.x, r.z, g.pos.y + 1).y, r.z); g.yaw = r.yaw; g.actor.move('getUp'); g.down = false; g.stagger = 1; g.speed = 0; if (g.state !== 'combat') { guess(p.pos, 4); rouse(g, 0.3); alarm(g, TN.call); }
       }
+      if (g.outT > 0) { g.outT -= dt; g.speed = 0; continue; }   // (still climbing out of a car)
       g.think -= dt; g.fireCd -= dt; g.meleeCd -= dt; g.stagger = Math.max(0, g.stagger - dt); g.dodgeT = Math.max(0, g.dodgeT - dt); g.blockT = Math.max(0, g.blockT - dt); g.openT = Math.max(0, g.openT - dt); g.limpT = Math.max(0, g.limpT - dt); g.supp = Math.max(0, g.supp - TN.supp.fall * dt);
       var dP = g.pos.distanceTo(p.pos); g.close = g.sees && dP < TN.fire.close;   // (right in front of you nobody waits for a turn)
       if (g.brain) { if (!(g.stagger > 0)) g.brain(g, dt); continue; }   // (one with orders of his own, tail.js: he watches, and never fights)
@@ -923,6 +924,7 @@
     RP.G.guards.forEach(function (g) {
       if (g.seat) return RP.Pursuit.frame(g, dt);
       var a = g.actor; if (RP.Rag.atRest(a)) return;   // a body lying still stays as it was last posed
+      if (a.way) { if (a.rag || !g.alive || g.down) RP.Aboard.stop(a); else if (RP.Aboard.moving(a, dt)) return; }
       a.root.position.copy(g.rpos || g.pos); a.root.rotation.y = g.ryaw != null ? g.ryaw : g.yaw;
       if (!g.alive || g.down) { if (a.rag || a.dead || g.ko) a.update(dt); return; }
       var hot = g.state === 'combat', fist = hot && g.slung, up = a._up || 'holdRifle', aim, low = g.crouch && g.speed < 0.3, blind = hot && g.blindN > 0 && g.act === 'hide';

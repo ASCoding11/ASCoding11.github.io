@@ -74,11 +74,15 @@
     if (!tr) { if (!k || TR.length >= WTR) return; tr = v.trail = { v: v, len: v.ty.len, hw: v.ty.wid / 2, lines: [{ P: [] }, { P: [], stern: true }] }; TR.push(tr); }
     follow(tr.lines[0], v.pos.x + s * hl * 0.8, v.pos.z + c * hl * 0.8, k); follow(tr.lines[1], v.pos.x - s * hl * 0.96, v.pos.z - c * hl * 0.96, k);
   };
-  S.calm = function () { TR.forEach(function (tr) { tr.v.trail = null; }); TR.length = 0; };
+  S.calm = function () { TR.forEach(function (tr) { tr.v.trail = null; }); TR.length = RINGS.length = 0; };
+  // something struck the water there: a ring of foam runs out over it (k: how hard, 1 for a person jumping in)
+  var RINGS = [], RMAX = 16, RLIFE = 2.4;
+  S.ring = function (x, z, k) { if (RINGS.length >= RMAX) RINGS.shift(); RINGS.push({ x: x, z: z, k: k, t: S.t }); };
   function wakes() {
     var U = S.mat.uniforms, i, j;
     for (i = TR.length - 1; i >= 0; i--) { var tr = TR[i]; tr.lines.forEach(function (o) { while (o.P.length && !(S.t - o.P[0].t >= 0 && S.t - o.P[0].t < 6.5)) o.P.shift(); }); if (!tr.lines[0].P.length || !tr.lines[1].P.length) { tr.v.trail = null; TR.splice(i, 1); } }
-    if (!TR.length) { U.uWake.value.w = 0; return; }
+    for (i = RINGS.length - 1; i >= 0; i--) { var ag = S.t - RINGS[i].t; if (!(ag >= 0 && ag < RLIFE * Math.sqrt(Math.max(1, RINGS[i].k)))) RINGS.splice(i, 1); }
+    if (!TR.length && !RINGS.length) { U.uWake.value.w = 0; return; }
     if (!WK) {
       var g = new T.BufferGeometry(), ix = []; g.setAttribute('position', new T.BufferAttribute(new Float32Array(WROWS * 6), 3).setUsage(T.DynamicDrawUsage)); g.setAttribute('aQ', new T.BufferAttribute(new Float32Array(WROWS * 8), 4).setUsage(T.DynamicDrawUsage));
       for (i = 0; i < WROWS - 1; i++) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); g.setIndex(ix);
@@ -90,7 +94,12 @@
           '  else { float mid = smoothstep(0.0, 0.5, -s) * (1.0 - smoothstep(0.35, 1.0, x / (uB.y * 0.74 - 0.075 * s))); foam = mid * exp(-a / 2.6); high = mid * 0.3 * exp(-a / 1.5); }',
           '  gl_FragColor = vec4(vec2(foam, high) * vQ.w, 0.0, 1.0); }'].join('\n') });
       var b = new T.Mesh(g, m), sc = new T.Scene(); b.frustumCulled = false; sc.add(b);
-      WK = { g: g, m: m, sc: sc, cam: new T.Camera(), rt: new T.WebGLRenderTarget(512, 512, { depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }) }; U.tWake.value = WK.rt.texture;
+      // the rings: a square each. vQ: metres from the middle, seconds old, how hard it was struck
+      var rg = new T.BufferGeometry(), rx = []; rg.setAttribute('position', new T.BufferAttribute(new Float32Array(RMAX * 12), 3).setUsage(T.DynamicDrawUsage)); rg.setAttribute('aQ', new T.BufferAttribute(new Float32Array(RMAX * 16), 4).setUsage(T.DynamicDrawUsage)); for (i = 0; i < RMAX; i++) rx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3); rg.setIndex(rx);
+      var rm = m.clone(); rm.uniforms.uW = m.uniforms.uW; rm.fragmentShader = ['varying vec4 vQ;', 'void main(){ float r = length(vQ.xy), a = vQ.z, k = vQ.w, q = sqrt(max(k, 1.0)), R = k * 0.22 + (0.5 + 0.75 * k / q) * (1.0 - exp(-a * 1.5 / q)) + a * 0.35, w = 0.10 + 0.05 * k + 0.13 * a, e = (r - R) / w, ring = exp(-e * e);',
+        '  float old = exp(-a * 1.9 / q), mid = (1.0 - smoothstep(R * 0.25, R, r)) * exp(-a * 2.3 / q);', '  gl_FragColor = vec4(min(1.0, 0.45 + 0.4 * k) * max(ring * old * 0.8, mid * 0.9), ring * exp(-a * 1.1 / q) * 0.55 * min(1.0, 0.4 + 0.5 * k), 0.0, 1.0); }'].join('\n');
+      var rb = new T.Mesh(rg, rm); rb.frustumCulled = false; sc.add(rb);
+      WK = { g: g, m: m, b: b, rg: rg, rb: rb, sc: sc, cam: new T.Camera(), rt: new T.WebGLRenderTarget(512, 512, { depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }) }; U.tWake.value = WK.rt.texture;
     }
     var P = WK.g.attributes.position.array, Q = WK.g.attributes.aQ.array, n = 0, x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
     function row(x, z, nx, nz, s, t, k) { var B = 2.2 + Math.abs(s) * 0.24; for (var e = -1; e < 2; e += 2) { P[n * 3] = x + nx * B * e; P[n * 3 + 2] = z + nz * B * e; Q[n * 4] = B * e; Q[n * 4 + 1] = s; Q[n * 4 + 2] = t; Q[n * 4 + 3] = k; n++; } }
@@ -102,10 +111,14 @@
         x0 = Math.min(x0, a.x); x1 = Math.max(x1, a.x); z0 = Math.min(z0, a.z); z1 = Math.max(z1, a.z);
       }
     }); });
-    var tx = WSIZE / 512, U3 = WK.m.uniforms, was = R.renderer.getRenderTarget(); U3.uW.value.set(Math.round((x0 + x1) / 2 / tx) * tx, Math.round((z0 + z1) / 2 / tx) * tx, WSIZE); U3.uB.value.set(TR[0].len, TR[0].hw);
+    // rings alone are drawn in a finer picture, round the newest one
+    var size = TR.length ? WSIZE : 34, tx = size / 512, U3 = WK.m.uniforms, was = R.renderer.getRenderTarget(), RP3 = WK.rg.attributes.position, RQ = WK.rg.attributes.aQ, c = RINGS[RINGS.length - 1]; if (!TR.length) { x0 = x1 = c.x; z0 = z1 = c.z; }
+    RINGS.forEach(function (o, i) { var B = 1.2 + 2.4 * o.k / Math.sqrt(Math.max(1, o.k)) + 0.9; for (var e = 0; e < 4; e++) { var ex = e === 1 || e === 2 ? B : -B, ez = e > 1 ? B : -B; RP3.setXYZ(i * 4 + e, o.x + ex, 0, o.z + ez); RQ.setXYZW(i * 4 + e, ex, ez, S.t - o.t, o.k); } });
+    RP3.needsUpdate = RQ.needsUpdate = true; WK.rg.setDrawRange(0, RINGS.length * 6); WK.rb.visible = RINGS.length > 0; WK.b.visible = TR.length > 0;
+    U3.uW.value.set(Math.round((x0 + x1) / 2 / tx) * tx, Math.round((z0 + z1) / 2 / tx) * tx, size); if (TR.length) U3.uB.value.set(TR[0].len, TR[0].hw);
     WK.g.attributes.position.needsUpdate = WK.g.attributes.aQ.needsUpdate = true; WK.g.setDrawRange(0, (n / 2 - 1) * 6);
     R.renderer.setRenderTarget(WK.rt); R.renderer.render(WK.sc, WK.cam); R.renderer.setRenderTarget(was);
-    U.uWake.value.set(U3.uW.value.x, U3.uW.value.y, WSIZE, 1);
+    U.uWake.value.set(U3.uW.value.x, U3.uW.value.y, size, 1);
   }
 
   // hf: the land's heights; reef: rocks standing in the water, [x, z, half size, top] four numbers each

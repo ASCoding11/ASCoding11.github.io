@@ -103,13 +103,14 @@
     var i = TR.list.indexOf(v); if (i >= 0) TR.list.splice(i, 1);
   }
   // the driver gets out on their side and runs; the car is left where it stands, ready to take
-  TR.eject = function (v, from) {
+  // (taken: the side the one who takes it comes in by; the driver leaves by the other door if there is room)
+  TR.eject = function (v, from, taken) {
     var t = v.traffic; if (!t) return;
-    var c = Math.cos(v.yaw), s = Math.sin(v.yaw), lx = v.ty.wid / 2 + 0.6, lz = v.ty.doorZ - 0.6;
-    var x = v.pos.x + lx * c + lz * s, z = v.pos.z - lx * s + lz * c;
-    t.a.stopFull(0.15);
-    var cv = RP.AI.spawnCiv({ x: x, z: z, y: v.pos.y, yaw: v.yaw + Math.PI / 2 }, { actor: t.a, wander: 0 });
+    var AB = RP.Aboard, sd = taken && AB.place(v, -taken) ? -taken : taken || 1, d = AB.place(v, sd) || AB.place(v, sd = -sd) || { x: v.pos.x - Math.sin(v.yaw) * 2.8, y: v.pos.y, z: v.pos.z - Math.cos(v.yaw) * 2.8, none: true };
+    var cv = RP.AI.spawnCiv({ x: d.x, z: d.z, y: d.y, yaw: v.yaw + sd * Math.PI / 2 }, { actor: t.a, wander: 0 });
+    if (d.none || !cv) t.a.stopFull(0.15);
     if (cv) {
+      if (!d.none) cv.outT = AB.leave(t.a, v, sd, cv, { keep: !taken });
       cv.scare(from || v.pos, 5);
       // along the edge of the road, away from the trouble, and down there
       var f = from || v.pos, on = (v.pos.x - f.x) * Math.sin(at(t.s, _q).yaw) + (v.pos.z - f.z) * Math.cos(_q.yaw), e = lanePoint(t.s + (on >= 0 ? 1 : -1) * (10 + Math.random() * 6), t.dir, _q, EDGE + 0.2), way = W.navOk(e.x, e.z) && W.path(cv.pos.x, cv.pos.z, e.x, e.z, 3000, v.pos.y);

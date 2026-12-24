@@ -272,6 +272,7 @@
     var p = RP.G.player;
     RP.G.civilians.slice().forEach(function (c) {
       if (c.brain) return c.brain(c, dt);   // (somebody in the story, tail.js)
+      if (c.outT > 0) { c.outT -= dt; return; }   // (still climbing out of a car)
       c.think -= dt;
       if (c.hopT > 0) {   // (jumping out of a car's way)
         c.hopT -= dt; W.move(c.pos, c.hopX * dt, c.hopZ * dt, c.radius, 1.7); c.pos.y = M.damp(c.pos.y, W.tread(c.pos.x, c.pos.z, c.pos.y, 0.5, 0.5).y, 18, dt); return;
@@ -334,7 +335,7 @@
   AI.frame = function (dt) {
     AI.frameGuards(dt);
     RP.G.civilians.forEach(function (c) {
-      var a = c.actor; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;
+      var a = c.actor; if (a.way && RP.Aboard.moving(a, dt)) return; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;
       a.root.visible = !c.away && RP.R.camera.position.distanceTo(_cc.set(a.root.position.x, a.root.position.y + 1.5, a.root.position.z)) > 1.1;   // (a head right in front of the camera filled the screen)
       a.setIdle(c.state === 'cower' ? 'cower' : c.talk && c.state === 'idle' ? 'chat' : null);
       a.drive({ speed: c.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: c.speed > 4 ? 1 : 0 });

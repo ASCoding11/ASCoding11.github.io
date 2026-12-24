@@ -148,7 +148,7 @@
     // ---- aim (hold); assisted lock-on handled in camera/aim
     var wantAim = I.down('aim') && !p.wheelOpen && p.state !== 'roll' && p.state !== 'vault' && p.state !== 'climb' && p.state !== 'ragdoll' && p.state !== 'getup' && p.state !== 'takedown' && !p.swap;
     if (d.melee) wantAim = wantAim && p.state === 'move';
-    p.aiming = wantAim;
+    p.aiming = wantAim && !(RP.G.time < p.busyT);
     p.aimW = M.approach(p.aimW, p.aiming ? 1 : 0, 1 / Math.max(0.08, d.aimTime || 0.15), dt);
     // ---- weapon switching (holster -> draw)
     if (p.swap) {
@@ -158,7 +158,8 @@
     }
     // ---- states
     switch (p.state) {
-      case 'move': stepMove(p, dt); break;
+      case 'move':   // (busyT: getting out of a car; then: what he does straight after)
+        if (RP.G.time < p.busyT) { p.speed = 0; p.sprinting = false; groundSnap(p, dt); } else if (p.then) { var th = p.then; p.then = null; th(); } else stepMove(p, dt); break;
       case 'air': stepAir(p, dt); break;
       case 'vault': case 'climb': stepTraverse(p, dt); break;
       case 'roll': case 'dodge': stepRoll(p, dt); break;
@@ -337,6 +338,8 @@
     p.reload = null;
     RP.Audio.step('cloth', p.pos, 2.4); RP.Audio.mech('rustle', p.pos, 3);
   }
+  // up onto a quay from a launch's deck: n towards it, its top, and how far its edge is
+  P.climb = function (p, n, top, face) { var H = top - p.pos.y; startTraverse(p, H <= TU.vaultMax ? 'climbLow' : 'climb', n, p.pos.clone().addScaledVector(n, face + 0.45), top, 0.6, null, face); };
   function seg(u, a, b) { return M.smooth(M.clamp((u - a) / (b - a), 0, 1)); }
   function stepTraverse(p, dt) {
     var t = p.trav, u = Math.min(1, p.st / t.dur);
@@ -689,7 +692,7 @@
     }
     if (p.sprinting && I.down('fire')) { p.sprinting = false; }
     var c = p.cover;
-    var canFire = !p.sprinting && (p.state === 'move' || p.state === 'air' || p.state === 'drive' || (p.state === 'cover' && !c.entering && (p.aiming || !c.low ? c.peek > (c.low ? 0.5 : 0.7) : c.blind)));
+    var canFire = !p.sprinting && !(RP.G.time < p.busyT) && (p.state === 'move' || p.state === 'air' || p.state === 'drive' || (p.state === 'cover' && !c.entering && (p.aiming || !c.low ? c.peek > (c.low ? 0.5 : 0.7) : c.blind)));
     var trig = d.auto ? I.down('fire') && !p.dryT : I.pressed('fire');
     if (trig && canFire && p.fireCd <= 0) {
       if (inv.mag <= 0) {
@@ -961,12 +964,12 @@
     else if (info && info.melee && info.force > 1.2 && p.state === 'move') { p.actor.playFull('stagger', { fade: 0.08, speed: 1.4 }); p.speed = 0; }
     else if (info && info.melee && p.state === 'move' && !p.melee) p.actor.playFull('hitHead', { fade: 0.05, speed: 1.3 });
   }
-  P.tumble = function (p, imp) { startRagdoll(p, imp); };
-  function startRagdoll(p, imp) {
+  P.tumble = function (p, imp, from) { startRagdoll(p, imp, from); };   // from: the box of the car he falls out of
+  function startRagdoll(p, imp, from) {
     if (p.cover) p.cover = null;
     p.melee = null; p.reload = null;
     p.actor._vel = p.vel.clone().add(fwdOf(p.yaw).multiplyScalar(p.speed));
-    RP.Rag.start(p.actor, imp || new T.Vector3(), p.actor.chest());
+    RP.Rag.start(p.actor, imp || new T.Vector3(), p.actor.chest(), from ? { from: from } : null);
     setState(p, 'ragdoll');
     RP.Audio.thud(p.pos, 1);
   }
@@ -1010,10 +1013,12 @@
     for (var i = 0; i < order.length; i++) { var id = RP.Items.slotOf(p, order[i]); if (id && id !== p.cur && !(p.swap && !p.swap.drawn && p.swap.to === id)) return id; }
     return null;
   }
+  var _gm = new T.Matrix4(), _gm2 = new T.Matrix4(), _gs = new T.Vector3();
   P.frame = function (p, dt) {
     var a = p.actor, d = def(p);
-    a.setBack(backGun(p), p.ownGun); a.holdLeft(p.lob && p.lob.w > 0.06 ? p.lob.id : null);
+    var way = a.way; a.setBack(p.state === 'drive' || (way && (!way.out || way.t < way.lead + way.dur * 0.6)) ? null : backGun(p), p.ownGun); a.holdLeft(p.lob && p.lob.w > 0.06 ? p.lob.id : null);
     if (RP.Rag.atRest(a)) return;
+    if (way) { if (a.rag || p.state !== (way.out ? 'move' : 'drive')) RP.Aboard.stop(a); else if (RP.Aboard.moving(a, dt)) return; }   // getting into or out of a car
     a.root.position.copy(p.rpos || p.pos); a.root.rotation.y = p.ryaw != null ? p.ryaw : p.yaw;   // drawn between simulation steps (main.js blend)
     // in cover the body is drawn a little nearer the wall than the collision circle allows, so the back rests on it,
     // but never so near that the slung gun or an arm goes into the wall (`coverClear` measures it after posing)
@@ -1037,12 +1042,15 @@
       // at the wheel: seated, hands on the wheel; a one-handed gun comes up over the door when aimed or fired
       var shooting = p.aiming || p.hipT > 0;
       a.setUpper(shooting && p.model ? 'aimPistol' : null, 0.15);
-      a.weaponAim = shooting ? 1 : 0; a.weaponPitch = RP.Cam.pitch; a.reloadU = -1; a.airborne = true; a.setBack(null);
+      a.weaponAim = shooting ? 1 : 0; a.weaponPitch = RP.Cam.pitch; a.reloadU = -1; a.airborne = true;
       a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
       // (shooting behind the car: over the door as far as the arm goes across, otherwise the other way round, over the seat beside)
       var ay = M.wrap(RP.Cam.yaw - p.yaw); p.overR = shooting && (ay < 0 || ay > (p.overR ? 2.6 : 2.85)); if (shooting && ay > 0 && p.overR) ay -= Math.PI * 2;
       a.setAim(shooting ? RP.Cam.pitch : 0, shooting ? M.clamp(ay, -2.85, 2.25) : M.clamp(ay, -1, 1) * 0.4);
-      a.update(dt); RP.Vehicles.pose(p);
+      // the gun hand goes up from the wheel and back to it, and the gun with it; at rest both hands are the wheel's and it is put by
+      p.wheelW = M.approach(p.wheelW == null ? 1 : p.wheelW, shooting ? 0 : 1, shooting ? 9 : 4.5, dt); a.update(dt);
+      var g = a.held, h = a.bones.hand_r, mv = g && p.wheelW > 0 && p.wheelW < 0.8; if (g) { g.visible = p.wheelW < 0.8; if (mv) { a.root.updateMatrixWorld(true); _gm.copy(h.matrixWorld).invert().multiply(g.matrixWorld); } }
+      RP.Vehicles.pose(p); if (mv) { a.root.updateMatrixWorld(true); _gm2.copy(a.root.matrixWorld).invert().multiply(h.matrixWorld).multiply(_gm).decompose(g.position, g.quaternion, _gs); }
       return;
     }
     var aimingPose = p.aiming || p.hipT > 0 || (p.cover && (p.cover.peek > 0.3 || p.cover.blind));
@@ -1140,6 +1148,7 @@
       b['upperarm_' + sd].getWorldPosition(_gP); _gP.x += fz * s * 0.45 - fx * 0.35; _gP.z += -fx * s * 0.45 - fz * 0.35; _gP.y -= 0.2;
       RP.Chars.ikPole(b['upperarm_' + sd], b['lowerarm_' + sd], b['hand_' + sd], _gT, _gP, w);
     }
+    if (a.held) a._handsFar();   // (the gun goes with the hand: it hung in the air where the hand had been)
   }
   // first person: the run and sprint clips pump the hands up to face height, right in front of the eye; keep them
   // below the chest (arm IK onto the same point, lowered) so the view stays clear. Aiming, fighting and reloads are left alone.

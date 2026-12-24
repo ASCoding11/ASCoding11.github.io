@@ -69,7 +69,7 @@
     var v = { type: type, ty: ty, g: g, pos: new T.Vector3(x, y, z), yaw: yaw || 0, v: 0, slip: 0, steer: 0, vy: 0, pitch: 0, roll: 0, air: false, driver: null, hp: 100, spinA: 0, bobT: Math.random() * 6, kx: 0, kz: 0, kw: 0 };
     g.position.copy(v.pos); g.rotation.set(0, v.yaw, 0, 'YXZ');
     RP.R.scene.add(g);
-    v.box = W.addBox({ x: x, z: z, y0: y - (ty.water ? 0.5 : 0), y1: y + ty.h, hx: ty.wid / 2, hz: ty.len / 2, yaw: v.yaw, mat: 'car', cover: !ty.water, kind: 'car', dyn: true });
+    v.box = W.addBox({ x: x, z: z, y0: y - (ty.water ? 0.5 : 0), y1: y + (ty.water ? DECK : ty.h), hx: ty.wid / 2, hz: ty.len / 2, yaw: v.yaw, mat: 'car', cover: !ty.water, kind: 'car', dyn: true });
     v.box._cells = cellsOf(v.box); v.box.veh = v;
     // bullets on the bodywork: sparks, damage; a finished car smokes and its engine dies
     v.box.onHit = function (hit, dir, def, who, k) {
@@ -101,7 +101,7 @@
   V.blow = function (v) {
     if (v.burnt || v.ty.water) return; v.dead = v.burnt = true; v.hp = 0; v.fuse = null;
     var p = v.driver, at = new T.Vector3(v.pos.x, v.pos.y + 0.7, v.pos.z), s = Math.random() < 0.5 ? 1 : -1, c = Math.cos(v.yaw) * s, d = -Math.sin(v.yaw) * s;
-    if (p) { V.exit(p, false); if (p.vehicle) { p.vehicle = null; v.driver = null; } if (p.alive) RP.Player.tumble(p, new T.Vector3(c * 4, 4, d * 4)); }
+    if (p) { V.exit(p, false); if (p.vehicle) { p.vehicle = null; v.driver = null; } if (p.alive) RP.Player.tumble(p, new T.Vector3(c * 4, 4, d * 4), v.box); }
     if (v.men) RP.Pursuit.burnt(v);
     v.box.off = true; RP.Combat.explode(at, 5.5, 105, v.by || null, v); v.box.off = !!v.fly;
     char(v); if (!v.fly) { v.vy = 4.4; v.air = true; v.pos.y += 0.27; v.kx += (Math.random() - 0.5) * 2.4; v.kz += (Math.random() - 0.5) * 2.4; v.kw += s * 0.9; }
@@ -209,7 +209,7 @@
   // move the vehicle's RP.W box (through the broad-phase grid when it crosses cells)
   function syncBox(v) {
     var b = v.box; b.x = v.pos.x; b.z = v.pos.z; b.yaw = v.yaw; b.c = Math.cos(v.yaw); b.s = Math.sin(v.yaw);
-    b.y0 = v.pos.y - (v.ty.water ? 0.5 : 0); b.y1 = v.pos.y + v.ty.h;
+    b.y0 = v.pos.y - (v.ty.water ? 0.5 : 0); b.y1 = v.pos.y + (v.ty.water ? DECK : v.ty.h);
     var cells = cellsOf(b), old = b._cells;
     if (cells.join('|') === old.join('|')) return;
     old.forEach(function (k) { var l = W.grid[k]; if (l) { var i = l.indexOf(b); if (i >= 0) l.splice(i, 1); } });
@@ -218,6 +218,7 @@
   }
 
   // ------------------------------------------------------------------ getting in and out
+  var DECK = 0.56;   // the launch's deck above the water: what one stands on (it was as high as the screen, and whoever stood on board stood in the air)
   function doorPoint(v, out) { var c = Math.cos(v.yaw), s = Math.sin(v.yaw), lx = v.ty.wid / 2 + 0.55, lz = v.ty.doorZ; return out.set(v.pos.x + lx * c + lz * s, v.pos.y, v.pos.z - lx * s + lz * c); }
   var _dp = new T.Vector3(), _a = new T.Vector3(), _b = new T.Vector3();
   V.near = function (p) {
@@ -233,8 +234,8 @@
   V.fits = function (id) { var d = RP.Weapons.DEFS[id]; return !!d && (d.oneHand && !d.melee || d.cat === 'smg' || !!d.unarmed); };
   V.enter = function (p, v) {
     if (p.state !== 'move' || v.driver || p.st < 0.3) return false;   // (not on the frame you got out)
-    var cold = !v.traffic && !v.ai; if (v.men) RP.Pursuit.empty(v);
-    if (v.traffic && RP.Traffic) RP.Traffic.eject(v, p.pos);           // the driver is pulled out and runs
+    var cold = !v.traffic && !v.ai, side = RP.Aboard.side(v, p.pos), from = p.pos.clone(); if (v.men) RP.Pursuit.empty(v);
+    if (v.traffic && RP.Traffic) RP.Traffic.eject(v, p.pos, side);     // the driver is thrown out and runs
     v.driver = p; v.had = true; p.vehicle = v; RP.Player.setState(p, 'drive');
     v.box.see = true;   // sight passes through the glass to the driver (bullets still hit the bodywork; see onHit)
     p.speed = 0; p.cover = null; p.reload = null; p.melee = null; p.stealth = false; p.sprinting = false; RP.Player.dropThrow(p);
@@ -242,29 +243,34 @@
       var alt = RP.Items.slotOf(p, 'pistol') || RP.Items.slotOf(p, 'smg');
       RP.Player.equip(p, alt || 'fists', true);
     }
-    p.actor.playFull('sitIdle', { fade: 0.2, loop: true, hold: true });
-    RP.Audio.getIn(v, cold);
+    p.busyT = RP.G.time + RP.Aboard.enter(p.actor, v, from, side);     // (seen getting in; nothing at the wheel answers before he has it in his hands)
+    if (!p.actor.way) p.actor.playFull('sitIdle', { fade: 0.2, loop: true, hold: true });
+    RP.Audio.getIn(v, cold, p.busyT - RP.G.time);
     RP.emit('toast', v.ty.name);
     return true;
   };
   V.exit = function (p, bail) {
     var v = p.vehicle; if (!v) return;
-    var c = Math.cos(v.yaw), s = Math.sin(v.yaw), ok = false, y = v.pos.y;
-    // out of the driver's side if there is room, else the other side, else over the back
-    [[1, v.ty.doorZ], [-1, v.ty.doorZ], [0, -v.ty.len / 2 - 0.8]].some(function (o) {
-      var lx = o[0] * (v.ty.wid / 2 + 0.6), lz = o[1], x = v.pos.x + lx * c + lz * s, z = v.pos.z - lx * s + lz * c;
-      var g = W.ground(x, z, v.pos.y + 1.2);
-      if (v.ty.water ? (g.y > W.water - 0.25 && g.y < v.pos.y + 1.6) : (!g.water && Math.abs(g.y - v.pos.y) < 1.3)) {
-        v.box.off = true; var free = !W.blocked || !W.blocked(x, z, 0.35, g.y); v.box.off = false;
-        if (free) { p.pos.set(x, g.y, z); ok = true; return true; }
-      }
-      return false;
-    });
-    if (!ok) { if (v.ty.water) { RP.emit('callout', 'Get alongside a quay first'); return; } p.pos.set(v.pos.x + (v.ty.wid / 2 + 0.6) * c, y, v.pos.z - (v.ty.wid / 2 + 0.6) * s); }
-    v.driver = null; p.vehicle = null; p.yaw = v.yaw; v.box.see = false;
-    p.actor.stopFull(0.2); RP.Player.setState(p, 'move');
-    p.vel.set(Math.sin(v.yaw) * v.v, 0, Math.cos(v.yaw) * v.v);
-    if (bail && Math.abs(v.v) > 5.5 && RP.Player.tumble) RP.Player.tumble(p, p.vel.clone().multiplyScalar(0.6));
+    var c = Math.cos(v.yaw), s = Math.sin(v.yaw), side = 0, slow = Math.abs(v.v) <= 5.5 && !v.dead, AB = RP.Aboard, at = null, up = null, w = v.ty.wid / 2, hl = v.ty.len / 2;
+    var spot = function (lx, lz, most) {   // room to stand there?
+      var x = v.pos.x + lx * c + lz * s, z = v.pos.z - lx * s + lz * c, off = v.box.off; v.box.off = true;
+      var g = W.ground(x, z, v.pos.y + most, 0.3), y = g.y, ok = (v.ty.water ? y > W.water - 0.25 && y < v.pos.y + most : !g.water && Math.abs(y - v.pos.y) < most) && !W.blocked(x, y + 0.1, z, 0.3, 1.5); v.box.off = off; return ok ? { x: x, y: y, z: z } : null;
+    };
+    if (v.ty.water) {   // onto a quay or a beach alongside; onto a high quay it is a climb, from the deck
+      [1, -1].some(function (sd) { return [0.35, 0.6, 0.9, 1.25].some(function (d) { var q = spot(sd * (w + d), v.ty.doorZ, 2.5); if (!q) return false; side = sd; at = q; if (q.y - v.pos.y - DECK > 0.55) up = { q: q, d: d }; return true; }); });
+      if (!at) { RP.emit('callout', 'Get alongside a quay first'); return; }
+    } else {   // by the driver's door if there is room, else by the other one, else over the back or the bonnet
+      [1, -1].some(function (sd) { at = AB.place(v, sd); if (at) side = sd; return !!at; });
+      if (!at) at = spot(0, -hl - 0.8, 1.3) || spot(0, hl + 0.8, 1.3); if (!at) { var n = W.navSnap(v.pos.x + (w + 0.6) * c, v.pos.z - (w + 0.6) * s, 6, v.pos.y); at = n ? { x: n.x, y: n.y, z: n.z } : { x: v.pos.x + (w + 0.6) * c, y: v.pos.y, z: v.pos.z - (w + 0.6) * s }; }
+    }
+    if (up) { var nx = side * c, nz = -side * s, lz0 = v.ty.doorZ; at = { x: v.pos.x + side * (w - 0.2) * c + lz0 * s, y: v.pos.y + DECK, z: v.pos.z - side * (w - 0.2) * s + lz0 * c }; }
+    p.pos.set(at.x, at.y, at.z); v.driver = null; p.vehicle = null; p.yaw = v.yaw; v.box.see = false;
+    RP.Player.setState(p, 'move'); p.actor.way = null; p.busyT = 0; p.wheelW = 1;
+    if (slow && side) {
+      p.vel.set(0, 0, 0); if (up) p.yaw = Math.atan2(nx, nz); p.busyT = RP.G.time + AB.leave(p.actor, v, side, p);
+      if (up) p.then = function () { RP.Player.climb(p, new T.Vector3(nx, 0, nz), up.q.y, up.d + 0.15); };
+    } else { p.actor.stopFull(0.2); p.vel.set(Math.sin(v.yaw) * v.v, 0, Math.cos(v.yaw) * v.v); }
+    if (bail && Math.abs(v.v) > 5.5 && RP.Player.tumble) RP.Player.tumble(p, p.vel.clone().multiplyScalar(0.6), v.box);
     RP.Audio.getOut(v);
   };
 
@@ -425,7 +431,7 @@
   // the driver each frame (called from the player's state machine)
   V.stepDriver = function (p, dt) {
     var v = p.vehicle, I = RP.In;
-    var thr = I.move.y, st = -I.move.x, hb = I.down('jump');
+    var thr = I.move.y, st = -I.move.x, hb = I.down('jump'), busy = RP.G.time < p.busyT; if (busy) { thr = st = 0; hb = false; }
     drive(v, dt, thr, st, hb); hitPeople(v);
     if (v.hit > 3) { RP.Cam.shake(Math.min(0.9, v.hit * 0.05)); RP.Audio.crash(v.pos, v.hit * 0.11); if (v.hit > 15) p.takeDamage(Math.min(20, (v.hit - 12) * 1.1), {}); }   // (a big smash hurts; scrapes and knocks don't)
     v.hit = 0;
@@ -434,7 +440,7 @@
     p.pos.set(v.pos.x + se[0] * c + se[2] * s, v.pos.y + se[1] - 0.63 * (p.actor.height / 1.8) * 1.04, v.pos.z - se[0] * s + se[2] * c);   // seat height is where the hips sit (the sitting clip's hips are 0.63 m above its root)
     p.yaw = v.yaw; p.speed = 0; p.vel.set(Math.sin(v.yaw) * v.v, 0, Math.cos(v.yaw) * v.v); p.onGround = true;
     p.noise = Math.abs(v.v) > 2 ? 22 : 8;
-    if (I.pressed('enter') || I.pressed('interact')) V.exit(p, true);
+    if (!busy && (I.pressed('enter') || I.pressed('interact'))) V.exit(p, true);
   };
   // level of detail by camera distance: 0 the full car, 1 one mesh, 2 not drawn. A full car is some 16,000 triangles: beyond
   // 9 m Low draws only the nearest one so (_one, given up only to one that is clearly nearer)
@@ -497,6 +503,6 @@
       RP.Chars.ikPole(b['thigh_' + sd], b['calf_' + sd], b['foot_' + sd], _hl, _pl, 1);
     });
     w.updateMatrixWorld(true); _hl.set(0.16, 0.02, 0).applyMatrix4(w.matrixWorld);
-    if (!p.aiming && !(p.hipT > 0)) { b.upperarm_r.getWorldPosition(_pl).add(_a.set(-0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_r, b.lowerarm_r, b.hand_r, _hr, _pl, 1); }
+    if (p.wheelW != null ? p.wheelW > 0.01 : !p.aiming && !(p.hipT > 0)) { b.upperarm_r.getWorldPosition(_pl).add(_a.set(-0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_r, b.lowerarm_r, b.hand_r, _hr, _pl, p.wheelW == null ? 1 : M.smooth(p.wheelW)); }
   };
 })();

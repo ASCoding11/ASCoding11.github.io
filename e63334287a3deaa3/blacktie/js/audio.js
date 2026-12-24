@@ -326,9 +326,11 @@
     if (h && h.pos) loop('rotor', 'rotor', h.pos, { vol: 1, rate: h.state === 'down' ? 0.86 : 1 + 0.05 * Math.sin(RP.G.time * 0.7), slow: 0.3 });
     for (i = 0; i < pr.length; i++) if (pr[i].kind === 'rocket') loop('m' + (pr[i].sid || (pr[i].sid = ++ids)), 'motor', pr[i].p, { vol: 1 });
   }
-  // getting in: the door, then the starter if it stood there cold; getting out: the door
-  A.getIn = function (v, cold) { if (!A.ok) return; if (v.ty.water) A.step('wood', v.pos, 1.2); else { start('door.open', v.pos, { pull: 2.6 }); start('door.shut', v.pos, { at: 0.55, pull: 2.6 }); } if (cold) start('starter', v.pos, { at: v.ty.water ? 0.25 : 0.7, pull: 2.6 }); };
-  A.getOut = function (v) { if (!A.ok) return; if (v.ty.water) A.step('wood', v.pos, 1.2); else start('door.shut', v.pos, { at: 0.15, pull: 2.6 }); };
+  // a car's door (aboard.js, as it swings); getting in: a hand on the bodywork of an open car or a foot on the deck, and the starter
+  // if it stood there cold, once he sits (t); getting out: the same again
+  A.door = function (v, open) { start(open ? 'door.open' : 'door.shut', v.pos, { pull: 2.6 }); };
+  A.getIn = function (v, cold, t) { if (!A.ok) return; if (v.ty.water) A.step('wood', v.pos, 1.2); else if (v.ty.open) { A.mech('rustle', v.pos, 3); A.step('cloth', v.pos, 2.2); } if (cold) start('starter', v.pos, { at: Math.max(0.1, (t || 0.5) - 0.25), pull: 2.6 }); };
+  A.getOut = function (v) { if (!A.ok) return; if (v.ty.water) A.step('wood', v.pos, 1.2); else if (v.ty.open) { A.mech('rustle', v.pos, 3); A.step('cloth', v.pos, 2.2); } };
   A.horn = function (pos, len, twice, type) { if (!A.ok) return; var n = 'horn.' + (type || 'city'), v = len > 0.35 ? 1 : 0; start(n, pos, { v: v, pull: 2.6 }); if (twice) start(n, pos, { v: 0, at: v ? 1.3 : 0.32, pull: 2.6 }); };
 
   // ------------------------------------------------------------------ the place itself
