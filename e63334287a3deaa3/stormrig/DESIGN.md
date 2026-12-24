@@ -275,6 +275,20 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **The gunboats under the falling Kettle** (crown.js) have gunners who allow for the target's speed (`sure`) and lamps that light the water round them (`lit`): from 200 m up a boat
   without a pool of light is not there. The hero is moved by the level in that scene, so `P.step` is wrapped to tell the gunners how fast.
 * **Gunboats fire together.** A horn, half a second, then nine shells from three hulls: hear it, and be somewhere else.
+* **Every weapon has its own work.** The left button alone used to win everything. Now it is the quick one for whatever is light, and three things tell
+  it so, each with a clank, a dull crosshair and, after a while, a tip (`dull` in hatch.js):
+  * **The hatch man** (js/hatch.js, `man('hand', …, { hatch: true })`) comes on behind a ship's watertight door. Bolts and rivets ring on it. A heavy blast, a
+    dive, the third ram, a slam, sprats, the Big Light or the winch hook take it off him, and the door knocks down whoever it flies into. From the side and
+    from behind, and while he strikes, he is open. Against someone in the air he stands in front of the nearest man with a gun.
+  * **Gunboats** wear plate: bolts only count on the gun on the bow, until it is shot out (`ring`, `unship` in machine.js). A dive or a punch tears it out.
+  * **Shoals of lanterns** (`SR.Foes.shoal`, `K.shoal`): eight to twelve with one mind. They ring you at forty metres, draw together and glow for a second,
+    all spit at once, and sweep past. One by one they are too many; sprats, a heavy blast while they glow, the Big Light or caught lightning (it leaps from
+    lamp to lamp, `leap` in bird.js) take the lot. Under four left, they are ordinary lanterns again.
+  Measured with the test player: the square 19 to 32 s with everything, not won after 70 s with the left button alone; three gunboats 20 s and 32 s.
+* **A lesson only counts what it teaches.** The black buoys of chapter 3 are iron: bolts ring their bells, a heavy blast or sprats sink them, and the sprats' lesson
+  ends when sprats have been sent.
+* **The first fight in the mine comes in three lots** (`wakes` in boil.js), so that there is somebody left to try each blow on: three who run at you, one with a door, and then
+  three through the boards behind you (`breakIn`: each plank its own way; the hole is too low for the Kettle, and in the walkers' map only while they come through).
 * **Nobody has to search for the last man.** When a fight in the mine stands still for six seconds with one or two left, they get a red mark
   (`to` in boil.js; in the air `K.marks` does it).
 * **Nobody turns up out of thin air.** Whoever is in a room or a street is there before the player can see it: squads are made asleep (`squad(l, true)`

@@ -95,6 +95,7 @@
       SR.Hud.unmark('home'); if (lamp.k > 0) say('x_p17', { soft: 1 }); goal(null); yield* K.rest(list, 14); yield 1.2;
     }
     // storm lanterns, down out of the cloud
+    function shoal(n, x, y, z) { list = list.concat(SR.Foes.shoal(n, x, Math.max(40, y), z).list); }
     function lanterns(n, x, y, z, r) { for (var i = 0; i < n; i++) { var a = i / n * 6.283 + M.rnd(-.3, .3); list.push(SR.Foes.wisp(x + Math.cos(a) * r * 1.5, Math.max(16, y) + M.rnd(70, 96), z + Math.sin(a) * r * 1.5, {})); } }
 
     // ================================================================ the Marigold, and what is in front of her
@@ -110,7 +111,7 @@
       heat(.4); safe = function () { return [ferry.p.x + uz * 40, 34, ferry.p.z - ux * 40]; };
       yield function (dt) {
         var l = left(); l.forEach(function (m) { var rx = m.c.x - ferry.p.x, rz = m.c.z - ferry.p.z, a = rx * ux + rz * uz, c = Math.abs(rx * uz - rz * ux); m.d = a; if (a < 27 && a > -26 && c < 7.2) { m.go(.01); hits++; lamp.k = Math.max(0, 1 - hits / 2); ferry.heel = (rx * uz - rz * ux > 0 ? 1 : -1) * .2; ferry.v = Math.max(5, ferry.v - 1.5); at('ferryGroan', m.c, { k: 4 }); snd('ferryHorn', { vol: .5 }); } else if (a < -30) { m.pass = true; } });
-        l = l.filter(function (m) { return m.alive && !m.pass; }); if (l.length !== last) { last = l.length; SR.Hud.goal('Clear the mines', { n: n - last, of: n }); } if (!half && last < n * .55) { half = true; lanterns(Math.min(7, 4 + num), ferry.p.x + ux * 60, 34, ferry.p.z + uz * 60, 34); } K.marks(list, 420); return !last;
+        l = l.filter(function (m) { return m.alive && !m.pass; }); if (l.length !== last) { last = l.length; SR.Hud.goal('Clear the mines', { n: n - last, of: n }); } if (!half && last < n * .55) { half = true; if (num) shoal(Math.min(12, 7 + num), ferry.p.x + ux * 130, 60, ferry.p.z + uz * 130); else lanterns(4, ferry.p.x + ux * 60, 34, ferry.p.z + uz * 60, 34); } K.marks(list, 420); return !last;
       };
       mines.forEach(function (m) { if (m.alive) m.go(M.rnd(.1, 1)); }); goal(null); SR.Hud.boss(null); yield* K.rest(list, 16); if (!hits) say('x_p18', { soft: 1 }); else snd('ferryHorn', { vol: .4 }); yield 1.6;
     }
@@ -123,8 +124,8 @@
 
     // ================================================================ storm lanterns
     function* swarm() {
-      var c = [vec(20, 78, -330), vec(-600, 80, -90), vec(260, 74, 120)][(num + now) % 3], waves = [5, 6, 7 + Math.min(4, num)], w, n = 0, of = waves.reduce(function (a, x) { return a + x; }, 0); goal('Storm lanterns', c, { n: { n: 0, of: of }, near: 40 }); say('x_p10', { soft: 1 }); light(78); yield function () { return near(c, 150); }; SR.Hud.unmark('goal'); lamp.on = true; sky = 1; heat(.8); SR.Hud.tip('Hold {storm} and let the lightning find you: it jumps to everything near', 9); safe = function () { return [c.x, c.y, c.z]; };
-      for (w = 0; w < waves.length; w++) { lanterns(waves[w], P.pos.x + P.vel.x, P.pos.y + 12, P.pos.z + P.vel.z, M.rnd(56, 84)); if (w) heat(1); var base = n, tot = n + waves[w], was = -1; yield function () { var l = K.marks(list), d = tot - l; if (d !== was) { was = d; SR.Hud.goal('Storm lanterns', { n: Math.max(0, d), of: of }); } return l <= (w < waves.length - 1 ? 1 : 0); }; n = tot; }
+      var c = [vec(20, 78, -330), vec(-600, 80, -90), vec(260, 74, 120)][(num + now) % 3], waves = [5, 10, 11 + Math.min(4, num)], w, n = 0, of = waves.reduce(function (a, x) { return a + x; }, 0); goal('Storm lanterns', c, { n: { n: 0, of: of }, near: 40 }); say('x_p10', { soft: 1 }); light(78); yield function () { return near(c, 150); }; SR.Hud.unmark('goal'); lamp.on = true; sky = 1; heat(.8); SR.Hud.tip('Hold {storm} and let the lightning find you: it jumps to everything near', 9); safe = function () { return [c.x, c.y, c.z]; };
+      for (w = 0; w < waves.length; w++) { if (w) { var a = Cam.yaw + M.rnd(-.5, .5); shoal(10, P.pos.x + Math.sin(a) * 125, P.pos.y + 38, P.pos.z + Math.cos(a) * 125); heat(1); } lanterns(waves[w] - (w ? 10 : 0), P.pos.x + P.vel.x, P.pos.y + 12, P.pos.z + P.vel.z, M.rnd(56, 84)); var base = n, tot = n + waves[w], was = -1; yield function () { var l = K.marks(list), d = tot - l; if (d !== was) { was = d; SR.Hud.goal('Storm lanterns', { n: Math.max(0, d), of: of }); } return l <= (w < waves.length - 1 ? 1 : 0); }; n = tot; }
       lamp.on = false; say(Math.random() < .5 ? 'x_multi1' : 'x_multi2', { soft: 1 }); yield 1.4;
     }
 
@@ -139,7 +140,7 @@
     // ================================================================ on foot, or nearly
     function* shore() {
       var s = function (n) { return L.spots[n]; }, c = vec(s('square')[0], 5, s('square')[2]), area = { x0: 392, x1: 462, z0: 704, z1: 752 }, who = [['lampman', 'sq0'], ['hand', 'sq1'], ['stoker', 'sq2'], ['lampman', 'sq3'], ['hand', 'sq4'], ['stoker', 'sq5'], ['hand', 'sq6'], ['foreman', 'sq7'], ['lampman', 'roof1'], ['lampman', 'roof2']]; say('x_p12', { soft: 1 }); light(70); goal('Clear the quay', c, { n: { n: 0, of: who.length }, near: 30 });
-      list = who.map(function (r) { var q = s(r[1]), roof = /roof/.test(r[1]); return SR.Foes.man(r[0], q[0], roof ? q[1] : W.ground(q[0], q[2], 4.5, 3) == null ? q[1] : q[1], q[2], { yaw: q[3], hush: true, area: roof ? { x0: q[0] - 1, x1: q[0] + 1, z0: q[2] - 1, z1: q[2] + 1 } : area }); }); safe = function () { return [430, 26, 664]; };
+      list = who.map(function (r) { var q = s(r[1]), roof = /roof/.test(r[1]); return SR.Foes.man(r[0], q[0], roof ? q[1] : W.ground(q[0], q[2], 4.5, 3) == null ? q[1] : q[1], q[2], { yaw: q[3], hush: true, hatch: r[0] === 'hand', area: roof ? { x0: q[0] - 1, x1: q[0] + 1, z0: q[2] - 1, z1: q[2] + 1 } : area }); }); safe = function () { return [430, 26, 664]; };
       var hurt = false; list.forEach(function (m) { m.onHurt = function () { hurt = true; }; }); yield function () { return hurt || near(c, 44); }; lamp.on = true; heat(.9); SR.Hud.unmark('goal'); list.forEach(function (m) { m.o.hush = false; }); SR.emit('bark', list[7], 'fight'); SR.Hud.tip('{melee} from the air: come down on top of them', 7); var n = who.length, first = list.slice(); yield function () { K.marks(list); var l = first.filter(function (m) { return m.alive; }).length; if (l !== n) { n = l; SR.Hud.goal('Clear the quay', { n: first.length - l, of: first.length }); } return !l; };
       lamp.on = false; SR.slow(.25, .7); yield 1.5;
     }

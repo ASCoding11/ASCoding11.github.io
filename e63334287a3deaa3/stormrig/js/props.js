@@ -13,7 +13,7 @@
   }
   P.setup = function () {
     if (P.ready || !Rig.protos.props) return; P.ready = true; var R = Rig.protos.props, step = R.extra.step || 3; R.plates.forEach(function (p, i) { defs[p.name] = p; geos[p.name] = R.lods.map(function (g) { return cut(g, i, i * step); }); });
-    mat = P.mat = Rig.material({ coat: false, dirt: .45, key: 'p', patch: SR.R.light, zones: { 0: { c: 0x5b3a22, r: .62, k: 0, w: .5, u: 0x8a6242 }, 1: { c: 0x2a2620, r: .9, k: 0, w: .3 }, 11: { c: 0x4d4435, r: .9, w: .2, u: 0x6a5f4c, p: 2 }, 2: { c: 0xb8431d, r: .5, k: 0 } } }); mat.userData.keep = true; mat.userData.u.uWet = SR.R.wet;
+    mat = P.mat = Rig.material({ coat: false, dirt: .45, key: 'p', patch: SR.R.light, zones: { 0: { c: 0x5b3a22, r: .62, k: 0, w: .5, u: 0x8a6242 }, 1: { c: 0x2a2620, r: .9, k: 0, w: .3 }, 11: { c: 0x4d4435, r: .9, w: .2, u: 0x6a5f4c, p: 2 }, 2: { c: 0xb8431d, r: .5, k: 0 }, 10: { c: 0x8f9a86, r: .55, k: 0, w: 1, u: 0x3f3a35, p: 1 } } }); mat.userData.keep = true; mat.userData.u.uWet = SR.R.wet;
   };
   P.make = function (name, o) {
     P.setup(); o = o || {}; var d = defs[name], m = new T.Mesh(geos[name][o.far ? 1 : 0], o.mat || mat), u = m.userData; m.name = name; m.castShadow = true; m.receiveShadow = true;

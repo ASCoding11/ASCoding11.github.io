@@ -1,5 +1,5 @@
 """Things held in a hand, one plate each: the Wreckers' carbine, spanner, steam lance and flare pistol, Kit's hammer, cutting
-torch and the bolts Kit throws. Barrel or head along +Z, up +Y, the origin where the right hand closes.
+torch and the bolts Kit throws, and the ship's door some Wreckers carry as a shield. Barrel or head along +Z, up +Y, the origin where the right hand closes.
 js/props.js cuts the file into separate meshes.   python props.py <out dir>"""
 import sys
 import hs
@@ -85,7 +85,29 @@ def boltnut():
     return m, dict()
 
 
-ALL = dict(carbine=carbine, lance=lance, flare=flare, wrench=wrench, hammer=hammer, torch=torch, bolt=boltnut)
+def hatch():
+    """A watertight door off some wreck, hinges and all, carried on the left arm. It faces +Z; the origin is the middle of its back."""
+    m = []; F = np.column_stack([V(1, 0, 0), V(0, 1, 0), V(0, 0, 1), V(0, 0, 0)]); W, H, py = .32, .57, .285; near = not hs.DETAIL; S = Plane(np.column_stack([F[:, 0], F[:, 1], F[:, 2], V(0, 0, .016)]))
+    R = lambda w, h, y=0: [(-w, y - h), (w, y - h), (w, y + h), (-w, y + h)]; ring = lambda r, y, n: [(math.cos(a) * r, y + math.sin(a) * r) for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]; at = lambda x, y, z, f=1: frame((x, y, z), (0, 0, f), (0, 1, 0))
+    slab = lambda poly, h, zone, step, **k: panel(Plane(F), poly, h=h, d=0., zone=zone, step=step, **k)
+    m.append(slab(R(W, H), .016, PATCH, S_(.16, .4), r=.10, b=.004, holes=[ring(.098, py, S_(20, 8))], wall=IRON, back=True))    # the plate
+    m.append(slab(R(W, H), .030, IRON, .3, r=.10, b=.006, holes=[[(x, y) for x, y in rounded(Polygon(R(W - .034, H - .034)), .072).exterior.coords[:-1]]]))     # its rim, standing up
+    m.append(lathe(S_([(.100, -.004), (.128, 0), (.130, .012), (.118, .022), (.104, .020), (.096, .008), (.096, -.006)], [(.128, 0), (.124, .018), (.096, .014)]), at(0, py, .014), BRASS, S_(22, 9), S_(.002, 0)))   # the porthole
+    m.append(lathe(S_([(.099, 0), (.05, .0035), (0, .0045)], [(.099, 0), (0, 0)]), at(0, py, .010), GLASS, S_(20, 9), 0)); m.append(lathe([(.099, 0), (0, 0)], at(0, py, .009, -1), GLASS, S_(20, 9), 0))
+    for y in (.03, -.40): m.append(slab(R(W - .036, .020, y), .030, IRON, .4, r=.004, b=.006))             # two stiffeners across it
+    m.append(slab([(-.262, -.375), (-.185, -.375), (.262, .005), (.262, .007), (.185, .007), (-.262, -.372)], .0168, TRIM, .3, r=0, b=.0002, wear=1.4))       # a stripe somebody painted
+    m.append(tube([(-.075, .115, -.002), (-.075, .108, -.050), (-.075, .085, -.062), (-.075, .015, -.062), (-.075, -.008, -.050), (-.075, -.015, -.002)], .0105, IRON, seg=S_(7, 3), n=S_(3, 1)))      # behind: a bar for the fist
+    if near:
+        for a in np.arange(6) * math.pi / 3 + .52: m.append(bolt((math.cos(a) * .115, py + math.sin(a) * .115, .034), (0, 0, 1), .0095, .007, STEEL))
+        m.append(text(S, 'MIND YOUR', (-.215, -.150), .034, UNDER, base=.0012, w=.30)); m.append(text(S, 'HEAD', (-.112, -.245), .044, UNDER, base=.0012, w=.30))
+        for a, b in (((-W + .055, -.47), (-W + .055, .47)), ((W - .055, -.47), (W - .055, .47)), ((-.17, H - .055), (.17, H - .055)), ((-.17, .055 - H), (.17, .055 - H))): m.append(rivets(S, [a, b], .115, .008, .005, 0, IRON))
+        for x, y in ((-1, -.30), (-1, .10), (-1, .44), (1, .10)):                                                               # the clips that held it shut
+            m += [cyl(.017, .022, at(x * (W - .026), y, .024), STEEL, .003, seg=9), tube([(x * (W - .026), y, .048), (x * (W - .042), y - .035, .054), (x * (W - .048), y - .105, .050)], .010, STEEL, seg=6, n=2)]
+        for y in (.36, -.36): m += [box(.070, .058, .016, frame((W + .010, y, .012)), IRON, r=.008, b=.004), cyl(.016, .072, frame((W + .048, y - .036, .012), (0, 1, 0), (0, 0, 1)), IRON, .003, seg=9)]     # two hinges, torn off the wall
+        m.append(tube([(.115, .125, 0), (.115, .118, -.070), (.115, .050, -.105), (.115, -.018, -.070), (.115, -.025, 0)], .007, STRAP, seg=6, n=4, flat=4., up=(1, 0, 0)))                                    # and a strap for the arm
+    return m, dict(gripL=[-.075, .050, -.062], strap=[.115, .050, -.05])
+
+ALL = dict(carbine=carbine, lance=lance, flare=flare, wrench=wrench, hammer=hammer, torch=torch, bolt=boltnut, hatch=hatch)
 
 
 def build():

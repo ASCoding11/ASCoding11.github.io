@@ -237,7 +237,7 @@
       while (up().length) {
         var n = up().length; yield function () { return up().length < n; }; n = up().length; if (!n) names(); SR.Hud.goal('Break the storm masts', { n: 3 - n, of: 3 }); wall.fury = [6, 3.6, 2, 1][n]; heat([1, .75, .4][n]); var t = towers.filter(function (q) { return q.state === 1; })[0]; for (var i = 0; i < 5; i++) wall.flick(null, null, 1.2);
         if (first && t) { first = false; yield .5; yield* scene(function* () { var o = t.out, s = vec(o.z, 0, -o.x), c = t.foot.clone().addScaledVector(o, 34).addScaledVector(s, 74).setY(9); P.god = true; P.frozen = true; shot(c, function () { t.g.localToWorld(P1.set(0, 40, 0)); return P1.lerp(P2.copy(t.foot).addScaledVector(o, 30), .35); }, 58); yield function () { return t.state === 2 && t.tm > 1.5; }; }); P.god = false; P.frozen = false; }
-        if (n === 2) { say('c5_07', { soft: 1 }); boats(2); call = 6; } else if (n === 1) { say('c5_08', { soft: 1 }); wisps(5, 150, 70, -1150, 60); call = 4; } else { SR.Hud.goal(null); yield function () { return t.state === 2 && t.tm > 1.2; }; }
+        if (n === 2) { say('c5_07', { soft: 1 }); boats(2); call = 6; } else if (n === 1) { say('c5_08', { soft: 1 }); guards = guards.concat(SR.Foes.shoal(9, 150, 84, -1150).list); call = 4; } else { SR.Hud.goal(null); yield function () { return t.state === 2 && t.tm > 1.2; }; }
       }
     }
 

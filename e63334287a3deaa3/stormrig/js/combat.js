@@ -27,6 +27,7 @@
   C.sight = function (P, maxT) {
     var Cm = SR.Cam, o = _o.copy(Cm.pos), d = Cm.fwd, st = Math.max(.4, _v.subVectors(P.cpos, o).dot(d) + .5), A = C.aim; maxT = maxT || 900; o.addScaledVector(d, st); var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, maxT, NW), t = h ? h.t : maxT; if (SR.Water && SR.Water.on && d.y < 0) { var tw = (o.y - SR.Water.level) / -d.y; if (tw > 0 && tw < t) t = tw; }
     var f = rayFoes(o, d, t, .15); A.foe = f ? f.foe : null; A.part = f ? f.part : null; if (f) t = f.t; A.p.copy(o).addScaledVector(d, t); A.t = t; A.dir.copy(d);
+    if (f && f.foe.pick && !(A.part && A.part.weak) && SR.In.assist()) { var q = A.foe.pick(o, d, SR.In.dev === 'kbm' ? .010 : .045); if (q) { A.part = q; A.p.copy(q.c); } }      // near enough to the place that counts is on it
     // a little help: the nearest foe to the middle of the view within a few degrees takes the shot
     A.lock = A.foe ? null : C.near(SR.In.dev === 'kbm' ? .035 : .085); return A;
   };
@@ -70,7 +71,7 @@
     if (s.kind === 'slag') { F.slag(at, 1.15); if (wet) F.splash(at.x, at.y, at.z, 2.2); if (SR.Audio) SR.Audio.at('boomS', at, { rate: SR.M.rnd(.7, .9), vol: .7 }); return; }
     if (s.kind === 'flare' || s.kind === 'shell') { F.boom(at, (s.blast || 1.5) * .8, { noMark: !n || wet }); return; }
     if (wet) { F.splash(at.x, at.y, at.z, s.heavy ? 1.3 : .5); if (SR.Audio) SR.Audio.at('splashS', at, { vol: .5 }); return; }
-    if (s.kind === 'bolt' || s.kind === 'heavy') { var k = s.heavy ? 1.9 : 1; strike(s, at, nn, k); if (!foe && n) F.mark(at.x, at.y, at.z, n.x, n.y, n.z, .55 * k, .4, 9); if (SR.Audio) SR.Audio.at(s.heavy ? 'heavyHit' : foe ? 'zapFoe' : 'zapWall', at); if (!foe && n && s.heavy) F.chips(at.x, at.y, at.z, n.x, n.y, n.z, 9, [.2, .18, .16]); }
+    if (s.kind === 'bolt' || s.kind === 'heavy') { var k = s.heavy ? 1.9 : 1, gl = foe && hit.glance; strike(s, at, nn, gl ? .45 : k); if (!foe && n) F.mark(at.x, at.y, at.z, n.x, n.y, n.z, .55 * k, .4, 9); if (SR.Audio && !gl) SR.Audio.at(s.heavy ? 'heavyHit' : foe ? 'zapFoe' : 'zapWall', at); if (!foe && n && s.heavy) F.chips(at.x, at.y, at.z, n.x, n.y, n.z, 9, [.2, .18, .16]); }
     else { F.sparks(at.x, at.y, at.z, nn.x, nn.y, nn.z, 5, { speed: 6 }); if (!foe && n) { F.puff(at.x, at.y, at.z, 1, { s0: .08, s1: .6, a: .4, life: .6 }); } if (SR.Audio && Math.random() < .6) SR.Audio.at(foe ? 'clank' : 'ricochet', at, { vol: .5 }); }
   }
 
