@@ -40,7 +40,7 @@
       W.addIsland({ x: ISL.x, z: ISL.z, r: 1700, h: 140, seed: 11, grass: '#5a7a3a', jungle: '#2c4a26', flats: [{ x: RW.x, z: RW.z, hx: 280, hz: 700, rot: RW.heading, y: RW.y, blend: 100 }] });
       W.addIsland({ x: -2600, z: 8200, r: 600, h: 70, seed: 17 });
       U.airfield({ x: RW.x, z: RW.z, y: RW.y, heading: RW.heading, len: RW.len, width: 44, team: 'red', name: 'Kalder' });
-      for (const [k, lx, lz, tag, uid] of SITES) { const p = L(lx, lz); M.structure({ kind: k, team: 'red', pos: p, y: Math.max(RW.y, W.landAt(p.x, p.z)), yaw: RW.heading, tag, uid }); }
+      for (const [k, lx, lz, tag, uid] of SITES) { const p = L(lx, lz); M.structure({ kind: k, team: 'red', pos: p, y: Math.max(RW.y, W.landAt(p.x, p.z)), yaw: RW.heading, tag, uid, wide: M.diff < 1 && (k === 'radar' || k === 'flak') ? 8 : 0 }); }      // (thin things: on Recruit a near shot counts)
       G = M.carrierGroup({ pos: new V3(0, 0, 2900 + 5 * t), heading: 0, speed: 5 });
       M.ship({ kind: 'destroyer', team: 'red', pos: new V3(ISL.x + 2200, 0, ISL.z - 1500), heading: 2.5, speed: 6, zigzag: 50, tag: 'picket', uid: 'p1' });
     },
@@ -54,7 +54,7 @@
       };
       if (cp === 0) { M.launch(G.deck); M.wingmen(2); }
       else { M.airStart(isl.clone().add(new V3(-1500, 1100, -4200)), new V3(0.3, 0, 1).normalize(), 130); M.wingmen(2); }
-      cap(cp ? 2 : 3, 1500);
+      cap(cp || M.diff < 1 ? 2 : 3, 1500);
       M.obj('takeoff', 'Take off', {}); if (cp) M.done('takeoff');
       const left = tag => U.alive(tag);
       // the first Wraiths: two jets come down out of the north-east as you turn for home, make their pass and are gone
@@ -93,7 +93,7 @@
         });
       };
       if (cp) jobs(); else M.when(() => !P.grounded && P.pos.y > 50, () => { M.done('takeoff'); jobs(); M.say('Strike lead', 'Kalder Reef bears north, eight kilometres. Stay low until the last minute.'); });
-      M.when(() => P.pos.distanceTo(isl) < 5200, () => scramble(3));
+      M.when(() => P.pos.distanceTo(isl) < 5200, () => scramble(M.diff > 1 ? 3 : 2));
       M.when(() => M.isDone('fuel') && !M.flags.second, () => { M.flags.second = 1; M.after(30, () => { M.say('Resolute', 'More fighters coming in from the north-east. They want revenge.'); for (let i = 0; i < 3; i++) U.spawnPlane({ kind: 'raider', team: 'red', role: 'fighter', pos: isl.clone().add(new V3(-6000, 1600 + i * 90, 3000 + i * 100)), dir: new V3(1, 0, -0.5).normalize(), tag: 'cap', skill: 1.1 }); }); });
       M.when(() => !G.carrier.alive, () => M.fail('The Resolute was sunk.'));
     }

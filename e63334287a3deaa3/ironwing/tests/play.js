@@ -79,6 +79,10 @@
              height in the Narrows told as the ceiling is; a horizon inside a cloud.
    taps      everything that opens on a phone (390x844, 844x390, 568x320, both languages), by real taps only: what shuts it is in sight without scrolling,
              on top of everything and works, also after you have read to the end.
+   phone     by touch: your own aircraft small and low, no mark under the stick, a stick that is finer in the middle and near an enemy, whom the nose is drawn to.
+   total     the medals' total and the name that goes with it; Back goes to where you came from; two short paragraphs before the first flight; "More below"
+             under the text; how many Herons came home; how many of the ferry flight are left and must land.
+   (tests/pilot.js, beside this, flies the missions like a person and says how often he wins: how hard they are.)
    */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765', want = process.argv[2]; let bad = 0, n = 0;
@@ -117,6 +121,54 @@ const approach = (p, o) => p.evaluate(o => {
 }, o);
 
 const PARTS = {
+  /* by touch: your own aircraft and the panel leave what is ahead in view, no mark lies under the stick, and small corrections are possible */
+  async phone(b) {
+    for (const [w, h] of [[844, 390], [568, 320], [390, 844]]) {
+      const p = await open(b, { touch: true, vp: { width: w, height: h } }); await p.evaluate(() => { IW.touchUI.upright = true; }); await start(p, 'dawnstrike', 1);
+      const r = await p.evaluate(() => {
+        const P = IW.player, V = THREE.Vector3, U = IW.units; __IW__.god(true); __IW__.teleport(0, 500, 3000, 0, 0, 1, 110); __IW__.step(90); __IW__.render();
+        const cam = IW.world.camera, at = v => { const q = v.clone().project(cam); return [(q.x / 2 + 0.5) * innerWidth, (-q.y / 2 + 0.5) * innerHeight]; };
+        const c = at(P.render), side = new V(6.5, 0, 0).applyQuaternion(cam.quaternion).add(P.render), wide = Math.abs(at(side)[0] - c[0]) * 2;
+        // whatever is drawn on the canvas, caught as it is drawn: a mark for an enemy ship behind the stick must not be there
+        const S = document.getElementById('tStick').getBoundingClientRect(), g = document.getElementById('hudc').getContext('2d'), seen = [], tx = g.fillText; let on = true;
+        const mv = g.moveTo; g.moveTo = function (x, y) { if (on && x > S.left && x < S.right && y > S.top && y < S.bottom && g.getTransform().b === 0) seen.push([Math.round(x), Math.round(y)]); return mv.apply(this, arguments); };
+        const sx = (S.left + S.right) / 2 / innerWidth * 2 - 1, sy = 1 - (S.top + S.bottom) / 2 / innerHeight * 2, ray = new V(sx, sy, 0.5).unproject(cam).sub(cam.position).normalize(), M = IW.mission, spot = cam.position.clone().addScaledVector(ray, 900);
+        M.objs.length = 0; M.obj('t', 'Mark', { marker: () => spot }); IW.hud.frame(0.6); IW.hud.frame(0.016); const under = seen.length; on = false; g.moveTo = mv; return { w: wide / innerWidth, y: c[1] / innerHeight, under };
+      });
+      ok(r.w < (w > h ? 0.25 : 0.72) && r.y > (w > h ? 0.68 : 0.5), `${w}x${h}: your own aircraft is small and low on the screen, clear of what is ahead`, r); ok(r.under === 0, `${w}x${h}: a mark that would lie under the stick is an arrow beside it`, r); ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+    }
+    const p = await open(b, { touch: true, vp: { width: 844, height: 390 } }); await start(p, 'dawnstrike', 1);
+    const r = await p.evaluate(() => {
+      const P = IW.player, U = IW.units, I = IW.input, V = THREE.Vector3, c = IW.touchUI.curve, o = { some: c(0.25), full: c(1), back: c(-0.25), far: c(0.25, 0.9) }; __IW__.god(true);
+      for (const e of U.planes.slice()) if (!e.isPlayer) { e.alive = false; e.gone = true; } __IW__.step(2);
+      const go = (off, x) => {      // an enemy flying straight on ahead, off degrees to the right: 1.5 s with the thumb a little that way, or none there at all
+        __IW__.teleport(-9000, 900, -9000, 0, 0, 1, 90); __IW__.step(30); let e = null; if (off != null) { const a = off * Math.PI / 180, f = P.fwd(new V()); e = U.spawnPlane({ kind: 'raider', team: 'red', role: 'drone', pos: P.pos.clone().add(new V(-Math.sin(a) * 400, 0, Math.cos(a) * 400)), dir: new V(0, 0, 1), home: new V(-9000, 0, 90000), ring: 90000, alt: 900, droneSpeed: 90, tag: 'x' }); }
+        I.stick.active = true; I.stick.x = x; I.stick.y = 0; const h0 = Math.atan2(P.fwd().x, P.fwd().z); __IW__.step(12); const t = P.thumb().x; __IW__.step(78); const f = P.fwd(), turn = -(Math.atan2(f.x, f.z) - h0) * 57.3, left = e ? e.pos.clone().sub(P.pos).normalize().angleTo(f) * 57.3 : 0; I.stick.x = 0; I.stick.active = false; if (e) { e.alive = false; e.gone = true; } __IW__.step(2); return { t: +t.toFixed(3), turn: +turn.toFixed(1), left: +left.toFixed(1) };
+      };
+      o.free = go(null, 0.2); o.near = go(5, 0.2); o.hard = go(5, 1); return o;
+    });
+    ok(r.some < 0.11 && r.full === 1 && Math.abs(r.some + r.back) < 1e-9 && r.far > 0.17, 'a quarter of the way the stick gives a tenth, all the way all of it, the same to both sides; with the thumb far over a little sideways counts as before', r);
+    ok(r.near.t < r.free.t * 0.8 && r.hard.t === 1, 'with an enemy close in front a small push counts for less, a full one for as much', r); ok(r.near.left < 3, 'and the nose comes round to him and stays there', r); ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  /* the total on the title, Back, the two short paragraphs, "More below" beside the text and not over it, how many Herons came home, and what the ferry flight has left */
+  async total(b) {
+    const p = await open(b, { vp: { width: 1366, height: 768 } });
+    let r = await p.evaluate(() => {
+      const $ = id => document.getElementById(id), L = IW.missions.list, o = {}; IW.save.missions = {}; IW.menus.title(); o.none = $('tRank').textContent; L.forEach((d, i) => { IW.save.missions[d.id] = { done: true, medal: ['gold', 'silver', 'bronze', ''][i % 4] }; }); IW.menus.title(); o.some = $('tRank').textContent; o.n = IW.menus.goals();
+      IW.menus.briefing(IW.daily.pick(IW.daily.today())); $('bBack').click(); o.daily = IW.menus.cur; IW.menus.show('campaign'); IW.menus.briefing(L[1]); IW.menus.briefing(L[2]); $('bBack').click(); o.plan = IW.menus.cur;
+      o.school = L[0].briefing.map(s => s.length); IW.menus.briefing(L[1]); IW.save.missions[L[3].id].medal = 'gold'; IW.save.missions[L[7].id].medal = 'gold'; IW.mission.def = L[3]; IW.menus.results({ medal: 'gold', crit: [], verdict: null, stats: { time: 200, kills: 1, sunk: 0, destroyed: 0, shots: 1, hits: 1, damage: 0, landedByHand: 0 } }); o.up = $('rRank').textContent; return o;
+    });
+    ok(/^Cadet 0 of 30 medal goals · Pilot at 3$/.test(r.none) && r.n === 17 && /^Section leader 17 of 30 medal goals · Squadron leader at 20$/.test(r.some), 'the title says what your medals add up to, the name that goes with it and where the next one is', r);
+    ok(/^You are now: Squadron leader · 23 of 30/.test(r.up), 'and the results say when the name changes', r); ok(r.daily === 'title' && r.plan === 'campaign', 'Back from the orders goes to where you came from', r); ok(r.school.length === 2 && Math.max(...r.school) < 260, 'the first briefing is two short paragraphs', r.school);
+    await start(p, 'longreach', 1); r = await p.evaluate(() => { const M = IW.mission, H = IW.units.byTag('heron'), o = []; for (let i = 0; i < 4; i++) { const v = M.def.verdict(); o.push([IW.t(v.say, v.vars), M.def.medals[0].ok(M.stats, M)]); H[i].alive = false; } return o; });
+    ok(/^All four/.test(r[0][0]) && /^3 of/.test(r[1][0]) && /^2 of/.test(r[2][0]) && /^Only one/.test(r[3][0]) && r.map(x => x[1]).join() === 'true,true,false,false', 'Long Reach says how many Herons came home, and three are enough for the goal', r);
+    await start(p, 'thunderhead', 1); r = await p.evaluate(() => { const g = document.getElementById('hudc').getContext('2d'), tx = g.fillText, L = [], M = IW.mission, J = IW.units.byTag('ferry'), o = {}, toasts = [], tt = IW.hud.toast; g.fillText = function (t) { L.push(t); return tx.apply(this, arguments); }; IW.hud.toast = function (t) { toasts.push(t); return tt.apply(this, arguments); }; __IW__.step(30); IW.hud.frame(0.016); o.start = L.filter(t => /must land|Ferry (One|Four)|FERRY/.test(t));
+      for (let i = 0; i < 3; i++) { J[i].hp = 0; J[i].alive = false; __IW__.step(5); } o.toasts = toasts; o.why = M.failReason; g.fillText = tx; IW.hud.toast = tt; return o; });
+    ok(r.start.includes('Two must land') && r.start.includes('Ferry One') && r.start.includes('Ferry Four'), 'Thunderhead: the four jets, what is left of each and how many must land are on the screen from the start', r); ok(r.toasts.length >= 2 && /Two of the other three/.test(r.toasts[0]) && /Both the others/.test(r.toasts[1]) && /Three of the four jets/.test(r.why), 'each one lost is told with what that leaves, and the end says why', r);
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+    const q = await open(b, { touch: true, vp: { width: 568, height: 320 } }); r = []; for (const s of ['settings', 'briefing']) { await q.evaluate(s => s === 'settings' ? IW.menus.show(s) : IW.menus.briefing(IW.missions.list[1]), s); await q.waitForTimeout(400); r.push(await q.evaluate(s => { const P = document.querySelector('#' + s + ' .panel'), a = P.querySelector('.scroll').getBoundingClientRect(), m = P.querySelector('.below'), c = m.getBoundingClientRect(), d = P.querySelector('.row:last-child, .btn.cta').getBoundingClientRect(); return { s, shown: !m.hidden, gap: Math.round(c.top - a.bottom), under: Math.round(d.top - c.bottom) }; }, s)); }
+    ok(r.every(x => x.shown && x.gap >= 0 && x.under >= 0), 'at 568x320 "More below" stands under the text and the sliders, not on them', r); await q.context().close();
+  },
   async landing(b) {
     let p = await open(b); const land = async o => { await start(p, 'school'); const r = await approach(p, o); await p.waitForTimeout(r.end === 'landed' ? 0 : 2400); return r; };
     for (const o of [{ slope: 3.5 }, { slope: 6, v: 62 }, { x: 120, v: 54 }]) { const r = await land(o); ok(r.end === 'landed' && r.vy > -6 && r.byHand === 1, 'mouse: a hand landing ' + JSON.stringify(o), r); }
@@ -648,12 +700,12 @@ const PARTS = {
       for (const st of ['deck', 'rearm', 'autoland', 'wires', 'roll', 'gear', 'land']) { await say(st => { const P = IW.player, M = IW.mission, d = IW.units.decks()[0]; P.state = st === 'rearm' || st === 'autoland' ? st : 'fly'; P.grounded = ['deck', 'wires', 'roll'].includes(st); P.throttle = 0.4; P.speed = st === 'wires' ? 40 : st === 'roll' ? 30 : st === 'deck' ? 0 : 60; P.landed = st === 'wires'; P.arrest = null; P.deck = d; P.gear = P.gearWant = 1; P.vel.copy(d.dir).multiplyScalar(60); if (!P.grounded) P.pos.copy(d.toWorld(0, d.y + 70, d.touchdown().z - 1200)); if (st === 'gear') { P.pos.y = 900; P.pos.x += 9000; }
         M.objs = st === 'gear' ? [] : [{ id: 'land', text: 'Land on the Resolute', state: 'active' }]; const pl = IW.units.planes; IW.units.planes = pl.filter(e => e.team === 'blue'); IW.hud.frame(0.01); IW.units.planes = pl; }, st); await look(l + ' prompt ' + st); }
       // the school's orders name buttons that are there, under the names they have
-      const names = await say(l => { const T = IW.t, B = ['Fire', 'Bomb', 'Gear', 'Land'].map(t => T(t)); return ['Fire. ', 'Tap Bomb ', 'tap Gear', 'hold Land'].map((t, i) => IW.missions.byId.school.briefing.map(x => T(IW.words(x))).join(' ').includes(l === 'es' ? B[i] : t.trim())); }, l);
+      const names = await say(l => { const T = IW.t, B = ['Fire', 'Bomb', 'Gear', 'Land'].map(t => T(t)); const S = IW.missions.byId.school; return ['hold Fire', 'tap Bomb', 'Tap Gear to raise it', 'Hold Land'].map((t, i) => S.briefing.concat(S.orders, 'Tap Gear to raise it').map(x => T(IW.words(x))).join(' ').includes(l === 'es' ? B[i] : t)); }, l);
       ok(names.every(Boolean), l + ': Flight School\'s orders name Fire, Bomb, Gear and Land', names);
     }
     ok(!wrong.length && n > 1500, 'no key is named on a phone', wrong.length ? [...new Set(wrong)].slice(0, 30) : n);
-    await say(() => { BackRoomLang.set('en'); IW.touchUI.enable(false); IW.menus.briefing(IW.missions.byId.school); }); const keys = await say(() => document.getElementById('bText').innerText); await say(() => IW.menus.show('controls'));
-    ok(/hold L and/.test(keys) && await say(() => document.querySelectorAll('#controls kbd').length === [...document.querySelectorAll('#controls kbd')].filter(e => e.checkVisibility()).length && !document.querySelector('#controls .ot').checkVisibility()), 'with keys and a mouse the keys are named as before'); ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+    await say(() => { BackRoomLang.set('en'); IW.touchUI.enable(false); IW.menus.briefing(IW.missions.byId.school); }); const keys = await say(() => document.getElementById('bText').innerText + ' ' + IW.missions.byId.school.orders.map(IW.words).join(' ')); await say(() => IW.menus.show('controls'));
+    ok(/hold W for/.test(keys) && /drop a bomb \(B\)/.test(keys) && /Hold L if/.test(keys) && await say(() => document.querySelectorAll('#controls kbd').length === [...document.querySelectorAll('#controls kbd')].filter(e => e.checkVisibility()).length && !document.querySelector('#controls .ot').checkVisibility()), 'with keys and a mouse the keys are named as before'); ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
   /* what stands on the ground is there to be seen from the height you attack from: past 700 m each thing is drawn from one simple copy,
      which must be as big as the thing itself, and from 1,000 m each kind changes the picture; the guns also stand on trodden ground */
@@ -702,10 +754,10 @@ const PARTS = {
     await back(old(0.3, ['f3']), { left: '2,1,3', objs: /fuel:active radar:active flak:active/, menu: 'Checkpoint 1 is saved.', what: 'one kept when there were three tanks, with the third burnt: both are still to do' });
     await back(old(2, ['f1', 'f2', 'f3', 'r1', 'k1', 'k2', 'k3']), { left: '0,0,0', objs: /land:active/, menu: 'Checkpoint 2 is saved.', what: 'an older checkpoint 2: only the way home is left' });
     // the time medals: the words and the clock agree, the shortened missions ask for the shorter time, and a medal once won is kept
-    const m = await p.evaluate(() => { const o = { bad: [], min: {} }; for (const d of IW.missions.list) for (const g of d.medals) { const t = (g.text.match(/under (\d+) minutes/) || [])[1]; if (!t) continue; o.min[d.id] = +t; if (!g.ok({ time: t * 60 - 1 }) || g.ok({ time: t * 60 })) o.bad.push(d.id); }
+    const m = await p.evaluate(() => { const o = { bad: [], min: {} }; for (const d of IW.missions.list) for (const g of d.medals) { let t = g.text.match(/under (\d+)( and a half)? minutes/); if (!t) continue; t = +t[1] + (t[2] ? 0.5 : 0); o.min[d.id] = +t; if (!g.ok({ time: t * 60 - 1 }) || g.ok({ time: t * 60 })) o.bad.push(d.id); }
       IW.save.missions.dawnstrike = { done: true, medal: 'gold', best: 800, diff: 1 }; return o; });
     await start(p, 'dawnstrike'); m.kept = await p.evaluate(() => { IW.mission.time = 5000; IW.mission.flew = true; IW.mission.complete(); return IW.save.missions.dawnstrike; });
-    ok(!m.bad.length && m.min.dawnstrike === 11 && m.min.blackwater === 9 && m.min.lastlight === 9 && m.min.reefraid === 12 && m.kept.medal === 'gold' && m.kept.best === 800, 'the time medals ask for what they say; gold won under the older times is kept', m);
+    ok(!m.bad.length && m.min.school === 3.5 && m.min.dawnstrike === 3 && m.min.blackwater === 4 && m.min.lastlight === 9 && m.min.reefraid === 12 && m.kept.medal === 'gold' && m.kept.best === 800, 'the time medals ask for what they say; gold won under the older times is kept', m);
     ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
   async low(b) {
@@ -1060,8 +1112,8 @@ const PARTS = {
       await visit('#mLocker', 'locker', '#lkBack', 'title');
       await go('#mLocker', 'locker'); bad.push(...await p.evaluate(() => { const out = []; for (const b of document.querySelectorAll('#lkList .lk b')) for (const m of b.textContent.matchAll(/\S+/g)) { const r = document.createRange(), t = b.firstChild; if (!t || t.nodeType !== 3) continue; r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length); if (r.getClientRects().length > 1) out.push('Locker: "' + m[0] + '" is broken over two lines'); } return out; })); for (let i = 0; i < 4; i++) await tap('#lkTabs button', i); await go('#lkBack', 'title');
       for (const [s, shut] of [['story', '#story .row [data-go=title]'], ['settings', '#settings .row button'], ['controls', '#controls .row button'], ['campaign', '#campaign .diffs [data-go=title]']]) await visit('#title [data-go=' + s + ']', s, shut, 'title');
-      await visit('#mScramble', 'briefing', '#briefing [data-go=campaign]', 'campaign'); await go('#campaign .diffs [data-go=title]', 'title'); await visit('#mDaily', 'briefing', '#briefing [data-go=campaign]', 'campaign');
-      await visit('#missionList .ms:not([disabled])', 'briefing', '#briefing [data-go=campaign]', 'campaign', 1); for (const i of [2, 1, 0]) await tap('#campaign [data-diff]', i); ok(!bad.length, at + 'the gate, the title, Locker, Story, Settings, Controls, the flight plan and the orders: each opens and shuts by a tap on what is in sight', bad); bad.length = 0;
+      await visit('#mScramble', 'briefing', '#bBack', 'title'); await visit('#mDaily', 'briefing', '#bBack', 'title'); await go('#title [data-go=campaign]', 'campaign');
+      await visit('#missionList .ms:not([disabled])', 'briefing', '#bBack', 'campaign', 1); for (const i of [2, 1, 0]) await tap('#campaign [data-diff]', i); ok(!bad.length, at + 'the gate, the title, Locker, Story, Settings, Controls, the flight plan and the orders: each opens and shuts by a tap on what is in sight', bad); bad.length = 0;
       // into the air: launch, the film skipped, Pause and all that hangs on it
       await p.evaluate(() => { __IW__.pauseLoop(false); IW.save.seen = { atoll: 1 }; IW.menus.briefing(IW.missions.byId.atoll); }); await p.waitForTimeout(100); await tap('#bFilm'); try { await p.waitForFunction(() => IW.state() === 'film', null, { timeout: 120000 }); await p.waitForTimeout(700); await tap('#cSkip'); if (await p.evaluate(() => IW.state() === 'film')) await tap('#cSkip'); await p.waitForFunction(() => IW.state() !== 'film', null, { timeout: 60000 }); } catch (e) { bad.push('launch and skip: ' + await p.evaluate(() => IW.state())); }
       await p.waitForTimeout(300); if (h > w) await tap('#portraitGo'); await p.waitForFunction(() => IW.state() === 'play'); await p.evaluate(() => __IW__.god(true));

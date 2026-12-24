@@ -26,7 +26,7 @@
     flak: 'Shot down by flak from the ground.', guns: 'Shot down by light guns on the ground.', rim: 'Shot down by the big guns on the rim.', other: 'Shot down.' };
   const REASON = D.REASON = {
     'Shot down.': 'other', 'Hit the sea.': 'sea', 'Flew into the ground.': 'ground', 'Hit a structure.': 'solid', 'Landed with the gear up.': 'gear', 'Came down too hard.': 'hard', 'Caught a wingtip.': 'wing', 'Too fast for the deck.': 'fast', 'Touched down nose first.': 'nose',
-    'The Resolute was sunk.': 'carrier', 'Kestrel Field was flattened.': 'field', 'The strike was broken up before it reached Tern Rock.': 'strike', 'Every Heron was lost.': 'herons', 'Too few of the jets got through.': 'jets', 'They got through.': 'raid', 'Time ran out.': 'clock', 'A scout got home.': 'scout', 'You left it to your wingmen.': 'idle', 'You never took off.': 'deck', 'The attack went in without you.': 'stay'
+    'The Resolute was sunk.': 'carrier', 'Kestrel Field was flattened.': 'field', 'The strike was broken up before it reached Tern Rock.': 'strike', 'Every Heron was lost.': 'herons', 'Three of the four jets are lost. Two had to land.': 'jets', 'They got through.': 'raid', 'Time ran out.': 'clock', 'A scout got home.': 'scout', 'You left it to your wingmen.': 'idle', 'You never took off.': 'deck', 'The attack went in without you.': 'stay'
   };
   const WEAVE = 'Big guns aim at where you will be in a few seconds. Change direction every two seconds on the way in, and they keep missing.';
   const TIPS = D.TIPS = {
