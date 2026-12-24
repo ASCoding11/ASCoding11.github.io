@@ -35,10 +35,21 @@ at the top of Missions and on the last screen. For looking at only: it opens not
 stronger. Only your own kills count (the third value of the `hit` event says one was silent). Checked by
 `tests/service.js`.
 
+**When you fall (24 December 2026; test: `play.js --menus`):** the death screen names tanks (shell, machine gun, run
+down), mortars and shells too: whatever hurts the player passes its cause as the last argument of `P.damage`, and
+`BY` in `js/mission.js` has the words. On Regular, the second fall at one checkpoint or the third in a mission also
+shows "Try again on Recruit" (`#b-easy`), which changes the setting and comes back in at the checkpoint. Men who fell
+after your last checkpoint and stand up again when you fall are not counted twice in "Enemies down" (`sure`); one
+whose post stays empty when you come back (`downs`) still counts.
+
 **The Château's quiet way in (23 December 2026):** an old clipped hedge walk (`clip` in `js/maps/chateau.js`, 1.2 m,
 tagged `leaf`, so it blocks sight) from the breach to behind the man at the kitchen door, x -21.5 to -18.3, z -57.5
 to -36.5. The two patrols' beats end short of it and the first man in the kitchen faces away from the door; keep it
-that way if you move a post. `st.alarm` decides which line Dunning says as you get in.
+that way if you move a post. `st.alarm` decides which line Dunning says as you get in. Since 24 December 2026 nobody on
+the lawn makes you out while you are still in the woods north of the wall (`shade` in the mission, read by `enemy.js`
+for a man on his beat or at his post more than 9 m away), and the first patrol starts out walking away from the
+breach: before, he saw you two to four seconds after you got control, even if you stood still. Checked by
+`play.js chateau`.
 
 **A light for each mission (23 December 2026):** the moods under "A light of its own for each mission" in
 `js/sky.js` (`storm`, `fire`, `sea`, `grey`, `moon`, `blizzard`), named by a mission as `mood`, or as `light` where
@@ -152,7 +163,10 @@ a machine-gun nest, so the way to the farm is a head-high trench across the glid
 farm wall into a small walled court (a checkpoint). The only way on from the court is through the farmhouse, which
 is held: in by its west door, through two lamp-lit rooms, out by the door on the yard where the gun is
 (`PR.farmhouse` in `props.js`: stone walls, a plank floor, a beamed ceiling, doorways 2 m wide so the path grid gets
-through, and windows with a sill you can kneel behind and shoot over; no rain falls inside). Its windows look onto
+through, and windows with a sill you can kneel behind and shoot over; no rain falls inside). Two more men used to come
+from the barn as you reach the court; since 24 December 2026 both come only on Veteran, one on the other levels, and
+none once you have fallen there (`barn()`; a page opened again has forgotten the fall): a scripted beginner on Regular fell 2.3 times before the first gun, and
+now 0.5 times. The farmhouse's windows look onto
 the gun pit and its east window onto the side of the machine-gun nest, which cannot turn that far; gun B sits at the
 end of a trench that fills the only gap in the orchard wall; the lane north of the crossroads is covered by a second
 nest, and the way round is a roofless ruined cottage whose back is the breached wall of gun C's yard. More soldiers
@@ -369,7 +383,9 @@ more wide and centred on whole metres, so the path grid gets through them, and t
 than the roads and lanes, so only the hollows listed in `PUDDLES` hold water.
 
 **How it plays** (the phases, `PH`, are `setup`, `w1`, `w2`, `tank1`, `fall`, `hold`, `tank2` and `relief`): you get
-down to the barricade with Abbott and Reyes (the first attack starts when you get near it, or after 45 s), and the
+down to the barricade with Abbott and Reyes (the first attack starts when you get near it, or after 45 s; `lean`:
+during it, when you have not fired or thrown anything for 15 s, your own men hit a quarter as often, because they
+used to beat that attack without you), and the
 attack comes up the street and through the gardens and the orchard either side. When it is beaten (a checkpoint)
 there is a breath, with ammunition behind the barricade, then a second attack by the east road under mortar fire
 (`mortar()`: a whistle, then a burst 1.15 s later on open ground 8 to 22 m from you, every 2.6 to 5.4 s). When that
@@ -1282,6 +1298,11 @@ divided by `MO.uiK`.
 upright, sideways and on the smallest phones; `phone.js words` reads every message, thing to do, hint and red line
 out of the source and checks each in both languages at 390 x 844, 844 x 390 and 568 x 320, so a new one is checked
 by itself.
+
+**A phone held sideways (24 December 2026):** the title's bars stand three by three in a window under 360 px high, so
+the name and the last bar both fit; Missions shows the missions first and the record under them; at 568 x 320 Duck is
+below Fire, Nade above Load and Hit low in the middle, so nothing lies on the crosshair, and the radio's words stand
+where the red words go while there are none.
 
 **The way out of a page:** the buttons of Missions, Settings, Controls, Story and Pause stay at the bottom of the
 card while the rest scrolls; `phone.js pages` and `warzone` open and shut everything by taps, so add a new page

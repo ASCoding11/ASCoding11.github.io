@@ -38,7 +38,8 @@
   M.objective = setObjective;
   /* men down, rounds fired and rounds that hit, over the whole mission: this life's and every one before it (until December 2026 the last
      screen and the grade counted only the last life, so dying wiped out bad shooting) */
-  let before = [0, 0, 0], resumed = null, sure = 0;      // sure: the men down as the last checkpoint was made. Those after it stand up again when you fall, so they are not counted twice (until 24 December 2026 they were)
+  let before = [0, 0, 0], resumed = null, sure = 0; const downs = new Set();      // sure: the men down as the last checkpoint was made. Those after it stand up again when you fall, so they are not counted twice (until 24 December 2026 they were); downs: the posts emptied since, for the few whose men stay down
+  MO.on('kill', (s) => { if (s.post) downs.add(s.post.x + ',' + s.post.z); });
   M.tally = () => ({ k: before[0] + MO.enemies.kills, s: before[1] + MO.player.shots, h: before[2] + MO.player.hits });
   /* (re)start: from the top, or from the last checkpoint */
   M.begin = (fromCp) => {
@@ -53,7 +54,8 @@
     st = cp ? Object.assign({}, cp.st) : {};
     if (!fromCp) { M.time = 0; M.retries = 0; P.reset(L.spawn); } else { P.reset(cp ? cp.pos : L.spawn); M.retries++; }
     MO.weapon.reset(); MO.actions.reset(); MO.hud.clock(''); MO.hud.escort('');
-    for (const p of L.posts) { if (def.skipPost && def.skipPost(p, st)) continue; if (cp && L.targets.some((t) => t.planted && Math.hypot(t.x - p.x, t.z - p.z) < 16)) continue; if (Math.hypot(p.x - P.pos.x, (p.perch || 0) - P.pos.y, p.z - P.pos.z) < 14) continue; MO.enemies.spawn(p.k, p.x, p.z, p); }      // (skipPost: a mission leaves out the posts of parts already behind you)
+    for (const p of L.posts) { if (def.skipPost && def.skipPost(p, st)) continue; if (cp && L.targets.some((t) => t.planted && Math.hypot(t.x - p.x, t.z - p.z) < 16)) continue; if (Math.hypot(p.x - P.pos.x, (p.perch || 0) - P.pos.y, p.z - P.pos.z) < 14) continue; downs.delete(p.x + ',' + p.z); MO.enemies.spawn(p.k, p.x, p.z, p); }      // (skipPost: a mission leaves out the posts of parts already behind you)
+    if (fromCp) for (const p of L.posts) if (downs.has(p.x + ',' + p.z) && !(def.skipPost && def.skipPost(p, st))) { sure++; before[0]++; } downs.clear();      // (he fell after the checkpoint and nobody takes his post again: he counts)
     if (def.onBegin) def.onBegin(M, st, !!cp);
     if (def.exitWhen ? def.exitWhen(M) : M.done >= L.targets.filter((t) => !t.optional).length) exitOn = true;
     setObjective(); MO.level.relight();
@@ -67,7 +69,7 @@
   /* a checkpoint: what is done so far, where to come back in, and the mission's own state */
   let fell = 0;      // how often you have fallen since the last checkpoint (a mission's cpHint: what it tells somebody who keeps falling at the same place)
   M.fell = () => fell;
-  M.checkpoint = (pos) => { fell = 0; sure = M.tally().k; cp = { ids: MO.level.targets.filter((q) => q.planted && q.destroyed).map((q) => q.id), pos: pos, st: Object.assign({}, st) }; cpT = 1.8; if (!MO.mp) MO.player.mend(); keep(); };      // (a moment later the HUD says so)
+  M.checkpoint = (pos) => { fell = 0; sure = M.tally().k; downs.clear(); cp = { ids: MO.level.targets.filter((q) => q.planted && q.destroyed).map((q) => q.id), pos: pos, st: Object.assign({}, st) }; cpT = 1.8; if (!MO.mp) MO.player.mend(); keep(); };      // (a moment later the HUD says so)
   /* the last checkpoint is also kept in the save (`cp`), so a reload, a closed lid or Quit does not lose the mission: the
      title then offers Continue. One is kept, whichever mission it is from; the next one made replaces it, and finishing
      that mission or resetting the story clears it. saved(): it, if it is for this mission and in one piece; resume():
@@ -143,7 +145,7 @@
     document.getElementById('d-head').textContent = T(failLine ? 'Mission failed' : 'Killed in action');      // (Marcel shot, or the clock run out: nobody killed you)
     const def = D(); document.getElementById('d-line').textContent = failLine ? T(failLine) + ' ' : killer();
     fell = failLine ? 0 : fell + 1; const tip = fell >= 2 && def.cpHint; document.getElementById('d-line').textContent += (tip ? T(tip) + ' ' : '') + (cp ? T(def.cpLine) : T(def.startLine));
-    { const easy = MO.settings.diff === 'regular' && (fell >= 2 || M.retries >= 2); document.getElementById('d-easy').hidden = document.getElementById('b-easy').hidden = !easy; }      // (the second time at the same place, or the third in all: Recruit, one press away. Until 24 December 2026 nothing said it was there)
+    { const easy = !failLine && MO.settings.diff === 'regular' && (fell >= 2 || M.retries >= 2); document.getElementById('d-easy').hidden = document.getElementById('b-easy').hidden = !easy; }      // (the second time at the same place, or the third in all: Recruit, one press away. Until 24 December 2026 nothing said it was there)
     setTimeout(() => { if (M.state === 'dead') MO.emit('state', 'dead'); }, 1500); });      // (only if you are still down: never put the death screen over a mission that has started again)
   M.hasCp = () => !!cp;
 })();

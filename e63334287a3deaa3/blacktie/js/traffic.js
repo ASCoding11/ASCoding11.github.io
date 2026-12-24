@@ -79,6 +79,11 @@
   TR.shut = null;
   function shut(s, by) { return !!TR.shut && s > TR.shut[0] - by && s < TR.shut[1] + by; }
   TR.empty = function () { TR.list.slice().forEach(function (v) { if (shut(v.traffic.s, 20) && !visible(v.pos.x, v.pos.y, v.pos.z)) despawn(v); }); };
+  // whoever would come by a place in the next t seconds isn't there (a film's camera stands in the road, js/cine.js)
+  TR.keepOff = function (x, z, t) {
+    if (!line || !TR.list.length) return; var s = sOf(x, z);
+    TR.list.slice().forEach(function (v) { var q = v.traffic, d = (s - q.s) * q.dir; if (d > -14 && d < q.cruise * 1.2 * t + 14) despawn(v); });
+  };
   function spawnAt(s, dir) {
     if (shut(s, 45)) return null;
     var lp = lanePoint(s, dir, _p);

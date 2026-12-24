@@ -150,6 +150,22 @@
   var LEDGES = [[40, -48, 48, -48, 12.9], [42, -52, 48, -50, 12.9], [50, -50, 66, -48, 18.3], [50, -52, 50, -50, 18.3], [68, -48, 68, -6, 12.7], [68, -4, 68, 2, 18.3]];
   var COURT = [[26.4, -47, 70, -5.8], [50.5, -6, 70, 3], [28, -60, 42, -46], [41, -54, 70, -46]];
   function inCourt(x, z, r) { r = r || 0; return COURT.some(function (q) { return x + r > q[0] && x - r < q[2] && z + r > q[1] && z - r < q[3]; }); }
+  // Below the villa: between its lemon terraces, its garden and the road the hill used to be left standing as a needle of bare rock
+  // sixty metres high, and a second, pointed one leant on the garden wall by the service gate. Now a spur comes down from the ridge,
+  // and a stone wall holds up the garden (K.gardenWall, court.js). SPUR, along its crest: x; the crest's z and height; where the
+  // road's bank starts on the south side, and how high that is. FOOT: [x0, z0, x1, z1, height] at the wall's foot, and behind it.
+  // Both only take away, once everything stands that asks the old land (see build)
+  var SPUR = [[-144, 3.8, 24.2, 6.4, 23.9], [-140, 3.0, 25.8, 6.6, 23.9], [-136, 2.2, 28.4, 7.0, 23.9], [-132, 1.6, 31.0, 8.4, 23.7], [-128, 2.0, 33.8, 15, 22.4], [-124, 3.4, 36.8, 23, 20.8], [-120, 5.0, 39.8, 26, 19.4], [-116, 6.2, 43.2, 27.5, 18.6], [-112, 6.8, 47, 28.5, 17.8], [-106, 7, 53, 29.5, 17.2], [-100, 7, 62, 30, 17]];
+  var FOOT = [[-162, 4, -162, 4, 19.3], [-160, 4, -160, 4, 18.6], [-158, 4, -158, 4, 17.8], [-156, 4, -156, 4, 17.1], [-154, 4, -146, 4, 16.6], [-162, 2, -162, 2, 19], [-160, 2, -160, 2, 18.3], [-158, 2, -158, 2, 17.6], [-156, 2, -156, 2, 17], [-154, 2, -148, 2, 16.6], [-146, 2, -146, 2, 17.2], [-160, 0, -160, 0, 18.2], [-158, 0, -158, 0, 17.5], [-156, 0, -156, 0, 16.8]];
+  function spur(x, z) {
+    for (var i = 0; i < SPUR.length - 2 && x > SPUR[i + 1][0]; i++);
+    var a = SPUR[i], b = SPUR[i + 1], t = M.clamp((x - a[0]) / (b[0] - a[0]), 0, 1), q = a.map(function (v, k) { return v + (b[k] - v) * t; }), d = z - q[1], w = M.smooth((x + 143) / 8), top = q[2] + (M.fbm(x * 0.11 + 4, z * 0.11, 3) - 0.5) * 7 * w, h, f, fl;
+    if (d < 0) h = Math.max(M.lerp(16.4, 14.6, M.clamp((x + 128) / 24, 0, 1)), top - 1.6 * Math.max(0, -d - 1));
+    else h = q[4] + (top - q[4]) * Math.pow(1 - M.clamp((d - 1) / (q[3] - q[1] - 1), 0, 1), 0.75);
+    f = h / 3.3 + M.noise2(x * 0.05 + 3, z * 0.05) * 1.3; fl = Math.floor(f); return M.lerp(h, (fl + M.smooth((f - fl - 0.3) / 0.36) - (f - h / 3.3)) * 3.3, 0.5 * w);   // (in ledges, like the rest of the coast)
+  }
+  // how far the land has come down there since the plants of the whole map were given their places (was: the land then)
+  function lowered(was, x, z) { if (x < -164 || x > -98 || z < -14 || z > 32) return 0; var now = W.hf, y; W.hf = was; y = W.terrainH(x, z); W.hf = LAND.hf; y -= W.terrainH(x, z); W.hf = now; return y; }
   var ROADS = [
     // 0 coast road west, up to the villa gate
     { w: 7, mat: 'asphalt', pts: [[-28, 16, 2.6], [-48, 22, 3.2], [-72, 30, 6], [-98, 37, 11.5], [-118, 35, 16.5], [-129, 27, 20.5], [-134.5, 18, 23], [-140, 13.2, 23.9], [-150, 12.6, 23.9]] },
@@ -261,6 +277,11 @@
     LEDGES.forEach(function (q) { for (var z = q[1]; z <= q[3]; z += 2) for (var x = q[0]; x <= q[2]; x += 2) { var k = (z - hf.z0) / 2 * hf.nx + (x - hf.x0) / 2; hf.h[k] = Math.min(hf.h[k], q[4]); } });
     buildNature();
     K.holdRoads(); K.raiseHouses([[62, 8, 20], [41.8, -55.1, 57]]); K.raiseWalls();   // (the two that came down to the court behind the cathedral)
+    (function () {
+      function cut(x, z, y) { var k = (z - hf.z0) / 2 * hf.nx + (x - hf.x0) / 2; hf.h[k] = Math.min(hf.h[k], y); }
+      for (var z = -12; z <= 30; z += 2) for (var x = -144; x <= -100; x += 2) cut(x, z, spur(x, z));
+      FOOT.forEach(function (q) { for (var z = q[1]; z <= q[3]; z += 2) for (var x = q[0]; x <= q[2]; x += 2) cut(x, z, q[4]); });
+    })();
     // the lemon terraces' walls: as far up as anybody sees them from the road
     K.keepDraws(0, function () {
       K.terraces(LAND, { x0: 556, z0: -76, x1: 836, z1: 16, step: 3.4, where: function (x, z) { return z > coast0(x) - OFF - 74 ? terrAt(x, z) : 0; },
@@ -280,9 +301,11 @@
       wild: function (x, z) { return (x < -70 || x > 100) && Math.abs(x - 1420) > 92 && Math.abs(x + 178) > 16 && z < 200; },
       green: function (x, z, h) { return M.clamp(0.25 + M.noise2(x * 0.02 + 3, z * 0.02) * 0.9, 0, 1) * (h > 6 ? 1 : 0.2); },
       clear: function (x, z, r) { return x + r > -196 && x - r < -138.2 && z + r > 5.75 && z - r < 60; },   // (the villa's garden: they came through its wall)
-      onStone: function (x, z, s, top) { reef.push(x, z, s, top); }, anew: inCourt, ground: function (x, z) { W.hf = hf; var y = W.terrainH(x, z); W.hf = before; return y; } };
-    W.hf = before; RP.Flora.keepOff = inCourt; K.WILD = K.WILD.filter(function (w) { return !inCourt(w[1], w[2]); });
-    RP.Rocks.clothe(stone); var beside = RP.Rocks.placed.beside;
+      onStone: function (x, z, s, top) { reef.push(x, z, s, top); }, anew: function (x, z, r) { return inCourt(x, z, r) || (r ? x + r > -164 && x - r < -98 && z + r > -14 && z - r < 32 : lowered(before, x, z) > 0.04); }, ground: function (x, z) { W.hf = hf; var y = W.terrainH(x, z); W.hf = before; return y; } };
+    function moved(x, z) { return inCourt(x, z) || lowered(before, x, z) > 0.04; }
+    W.hf = before; RP.Flora.keepOff = moved; K.WILD = K.WILD.filter(function (w) { return !moved(w[1], w[2]); });
+    stone.not = function (x, z) { return Math.abs(x + 216.3) < 0.5 && Math.abs(z - 15.1) < 0.5; };   // (it hung off the spur above the villa like a bell)
+    RP.Rocks.clothe(stone); stone.not = null; var beside = RP.Rocks.placed.beside;
     RP.Far.dress(reef);
     buildGreen(4207, BOUNDS);
     // the court behind the cathedral, on its own ground: what is built there, then its rocks and plants
@@ -291,6 +314,12 @@
     K.keepDraws(0, function () { K.court(13); }, 0.53);
     RP.Rocks.clothe(stone);
     buildGreen(1332, { x0: 22, z0: -66, x1: 76, z1: 8 }, inCourt);
+    // and the hillside below the villa, likewise
+    K.keepDraws(0, function () { K.gardenWall(24); }, 0.37);
+    var fell = function (x, z) { return lowered(before, x, z) > 0.04; }, wall = function (x, z) { return x > -163.5 && x < -144 && z > -0.5 && z < 7; };
+    Object.assign(stone, { bounds: { x0: -152, z0: -20, x1: -92, z1: 38 }, seed: 1441, close: 0.8, bare: false, skip: function (x, z) { return !fell(x, z) || wall(x, z); } });
+    RP.Rocks.clothe(stone);
+    buildGreen(1442, { x0: -152, z0: -17, x1: -96, z1: 35 }, function (x, z) { return fell(x, z) && !wall(x, z); });
     K.growClimbers(); B.finish(); RP.Flora.finish(); RP.Grass.build();
     RP.map.lamps = K.LAMPS.slice(); RP.map.rooms = K.ROOMS.slice();
     RP.map.lit = { x: -194, y: 19, z: 2, nx: 136, ny: 24, nz: 136 };   // where lamps light things after sunset: the villa and its grounds, in cells of half a metre (lamplight.js)
@@ -614,30 +643,15 @@
     K.room(cx, cz, 11.95, 8.95, 0, y - 0.5, y + fh, 0.34, [[-176, y + 1.4, 36.4, 5.5], [-170, y + 1.4, 36.4, 5.5], [-164, y + 1.4, 36.4, 5.5], [-164, y + 1.3, 17.6, 4.6], [-157.6, y + 1.3, 27, 4.8]]);
     // ---- inside the house: the hall and the study (what they look like: rooms.js). What stops you: the study's desk and
     // shelves, the hall's sofa, low table, sideboard and piano, and what stands along the walls
-    var brass = C('#b08a3e');
     B.box('lime', cx, y + fh - 0.05, cz, hx1 - hx0 - 0.3, 0.05, hz1 - hz0 - 0.3, 0, { col: C('#e9e0cd'), ao: 0, uvs: 3, cls: 'shell', bottom: true, noTop: true, noSides: true });
     K.keepDraws(0, function () { K.villaRooms(y + 0.05, fh - 0.1); }, 0.43);
     [[-168, 31.75, 0.65, 0.33, 0.4, 'wood'], [-160.6, 32.75, 1.1, 0.85, 1.0, 'wood'], [-181.25, 29.2, 0.45, 0.5, 0.85, 'cloth'], [-181.25, 32.8, 0.45, 0.5, 0.85, 'cloth'], [-181.42, 31, 0.3, 0.45, 0.7, 'wood'], [-158.5, 22.2, 0.24, 0.75, 0.9, 'wood'], [-167.1, 18.75, 0.2, 0.2, 1.5, 'stone'], [-160.8, 18.75, 0.2, 0.2, 1.5, 'stone'], [-173.6, 18.55, 0.65, 0.25, 0.9, 'wood'], [-167.3, 26, 0.27, 0.27, 3.5, 'stone'], [-162.4, 26, 0.27, 0.27, 3.5, 'stone'], [-167.1, 33.35, 0.75, 0.28, 0.48, 'cloth'], [-166.2, 22.3, 0.5, 0.5, 0.78, 'wood'], [-159.05, 19.1, 0.25, 0.25, 0.9, 'stone'], [-159.1, 34.95, 0.25, 0.25, 0.9, 'stone'], [-181, 27, 0.25, 0.25, 0.9, 'stone'], [-181, 35, 0.25, 0.25, 0.9, 'stone'], [-171.1, 27, 0.25, 0.25, 0.9, 'stone'], [-174, 21.9, 0.45, 0.45, 0.85, 'cloth'], [-158.85, 30.1, 0.1, 0.1, 1.6, 'metal']].forEach(function (q) {
       W.addBox({ x: q[0], z: q[1], y0: y, y1: y + q[4], hx: q[2], hz: q[3], yaw: 0, mat: q[5], cover: false, kind: 'furniture', see: true });
     });
-    // the study desk (the objective): a top on two pedestals of drawers, a green-shaded brass lamp, a chair behind it
-    var dk = C('#7a4a2e'), dk2 = C('#5f3823');
+    // the study desk (the objective), and what stands on it and behind it: rooms.js
     W.addBox({ x: -178, z: 20.2, y0: y, y1: y + 0.8, hx: 1.1, hz: 0.55, yaw: 0, mat: 'wood', cover: true, kind: 'desk' });
-    B.box('timber', -178, y + 0.74, 20.2, 2.2, 0.06, 1.1, 0, { col: dk, ao: 0, cls: 'detail', bottom: true, uvs: 1 });
-    [-0.78, 0.78].forEach(function (o) {
-      B.box('timber', -178 + o, y + 0.06, 20.2, 0.56, 0.68, 0.98, 0, { col: dk2, ao: 0.2, cls: 'detail', uvs: 1 });
-      for (var d = 0; d < 3; d++) { B.box('timber', -178 + o, y + 0.12 + d * 0.21, 20.2 + 0.495, 0.48, 0.17, 0.02, 0, { col: dk, ao: 0, cls: 'detail', uvs: 1 }); B.box('metal', -178 + o, y + 0.19 + d * 0.21, 20.2 + 0.51, 0.1, 0.02, 0.02, 0, { col: brass, ao: 0, cls: 'detail' }); }
-    });
-    B.box('timber', -178, y + 0.3, 19.72, 1.0, 0.44, 0.03, 0, { col: dk2, ao: 0, cls: 'detail', uvs: 1 });   // modesty panel
-    B.box('paint', -178, y + 0.801, 20.25, 0.9, 0.006, 0.55, 0, { col: C('#27402f'), ao: 0, cls: 'detail', noSides: true });   // blotter
-    B.box('metal', -178.75, y + 0.8, 20.0, 0.14, 0.02, 0.1, 0, { col: brass, ao: 0, cls: 'detail' });
-    B.box('metal', -178.75, y + 0.82, 20.0, 0.022, 0.26, 0.022, 0, { col: brass, ao: 0, cls: 'detail' });
-    B.box('paint', -178.75, y + 1.06, 20.06, 0.3, 0.09, 0.15, 0, { col: C('#2f6b4a'), ao: 0, cls: 'detail' });
-    B.box('lamp', -178.75, y + 1.045, 20.06, 0.24, 0.015, 0.1, 0, { cls: 'flat', ao: 0, bottom: true });
-    K.light(-178.7, y + 1.0, 20.2, 'desk');
-    B.box('paint', -178, y + 0.42, 19.3, 0.5, 0.06, 0.48, 0, { col: C('#2f4a3a'), ao: 0, cls: 'detail', bottom: true });   // chair: seat, back, legs
-    B.box('paint', -178, y + 0.48, 19.08, 0.5, 0.55, 0.05, 0, { col: C('#2f4a3a'), ao: 0, cls: 'detail' });
-    [[-0.21, -0.2], [0.21, -0.2], [-0.21, 0.2], [0.21, 0.2]].forEach(function (l) { B.box('timber', -178 + l[0], y, 19.3 + l[1], 0.045, 0.42, 0.045, 0, { col: dk2, ao: 0, cls: 'detail', noTop: true }); });
+    W.addBox({ x: -177.94, z: 19.18, y0: y, y1: y + 0.9, hx: 0.27, hz: 0.27, yaw: 0.42, mat: 'cloth', cover: false, kind: 'furniture', see: true });   // his chair
+    K.keepDraws(0, function () { K.fixersDesk(-178, y + 0.05, 20.2); }, 0.71); K.light(-178.72, y + 1.08, 20.08, 'desk');
     // bookshelves along the west wall: a case with six shelves of books
     W.addBox({ x: -181.5, z: 22, y0: y, y1: y + 2.4, hx: 0.25, hz: 3, yaw: 0, mat: 'wood', cover: false, kind: 'shelf' });
     var sh = C('#6b4229');
@@ -766,7 +780,7 @@
     // the lower terrace (16.5 to 18 m, rising westward), by the stair path: its frame follows the ground, posts
     // between the trees (which stand on a 6 x 5 m grid)
     (function (p) {
-      for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) { var mid = a === 1 && b === 1; K.tree('lemon', p[0] - 6 + a * 6 - (mid ? 2.6 : 0), p[1] - 5 + b * 5 - (mid ? 2.6 : 0), p[2]); }   // (the middle one clear of the foot of the steps)
+      for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) { var mid = a === 1 && b === 1, by = a === 2 && b === 0; K.tree('lemon', p[0] - 6 + a * 6 - (mid ? 2.6 : by ? -0.9 : 0), p[1] - 5 + b * 5 - (mid ? 2.6 : by ? -1.7 : 0), p[2]); }   // (the middle one clear of the foot of the steps; the one by the start out of the camera's face: it's the first picture of the game)
       K.wall(p[0] - 12, p[1] + 9, p[0] + 12, p[1] + 9, p[2] - 3, 3.1, 0.7, '#b9ac96', { mat: 'rubble', cmat: 'stone', uvs: 2 });
       K.pergola(p[0], p[1] - 0.8, 18, 15, p[2], 0, { h: 3.0, cols: 3, rows: 2, col: '#6d5a45', follow: true, lemons: true, draws: 0 });   // (0.8: no post stands on the steps)
     })([-150, -10, 16.5]);
