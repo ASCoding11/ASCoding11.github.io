@@ -1,0 +1,44 @@
+list: y_p_child
+# Name a child star or a Disney or Nickelodeon star
+
+[said]
+Miley Cyrus
+Selena Gomez
+Ariana Grande
+--- 3
+Zendaya
+Jenna Ortega
+Jennette McCurdy
+Miranda Cosgrove
+Sabrina Carpenter
+Dove Cameron
+Olivia Rodrigo
+--- 10
+Raven-Symoné
+Demi Lovato
+Hilary Duff
+Zac Efron
+Justin Timberlake
+Josh Peck
+Kenan Thompson
+Vanessa Hudgens
+Cole Sprouse
+Dylan Sprouse
+Nick Jonas
+Joe Jonas
+Kevin Jonas
+Victoria Justice
+Macaulay Culkin
+Millie Bobby Brown
+Finn Wolfhard
+Walker Scobell
+Ross Lynch
+JoJo Siwa
+--- 30
+
+[gem]
+Shirley Temple
+Annette Funicello
+Judy Garland
+Ryan Gosling
+Mara Wilson

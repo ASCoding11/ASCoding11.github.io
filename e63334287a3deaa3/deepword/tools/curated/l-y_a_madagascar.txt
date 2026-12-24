@@ -1,0 +1,42 @@
+list: y_a_madagascar
+# Name an animal that lives in Madagascar
+
+[said]
+Lemur
+Fossa
+Chameleon
+--- 3
+Aye-aye
+Gecko
+Frog
+Snake
+Sifaka
+Crocodile
+Bat
+--- 10
+Hissing cockroach
+Bird
+Mouse lemur
+Lizard
+Tortoise
+Turtle
+Butterfly
+Red ruffed lemur
+Spider
+Panther chameleon
+Zebu
+Tomato frog
+Leaf-tailed gecko
+Flamingo
+Boa
+Mosquito
+
+[gem]
+Tenrec
+Indri
+Radiated tortoise
+Giraffe weevil
+Ploughshare tortoise
+Darwin's bark spider
+Comet moth
+Brookesia

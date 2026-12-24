@@ -1,0 +1,34 @@
+prompt: 1400 | Name an animal whose name ends in P or M
+
+[said]
+Sheep
+Shrimp
+Worm
+--- 3
+Clam
+Chimp
+Wasp
+Earthworm
+Carp
+Possum
+Bighorn sheep
+--- 10
+Mountain sheep
+Tapeworm
+Inchworm
+Mantis shrimp
+Silkworm
+Giant clam
+Hookworm
+Mealworm
+Koi carp
+Glowworm
+Heartworm
+Brine shrimp
+
+[gem]
+Polyp
+Bloodworm
+Barbary sheep
+Salp
+Bristle worm

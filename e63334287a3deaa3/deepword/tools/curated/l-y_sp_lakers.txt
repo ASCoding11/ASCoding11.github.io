@@ -1,0 +1,43 @@
+list: y_sp_lakers
+# Name a player who has played for the Los Angeles Lakers
+
+[said]
+LeBron James
+Kobe Bryant
+Shaquille O'Neal
+--- 3
+Magic Johnson
+Kareem Abdul-Jabbar
+Anthony Davis
+Luka Doncic
+Austin Reaves
+Wilt Chamberlain
+Russell Westbrook
+--- 10
+Jerry West
+Pau Gasol
+Bronny James
+Dwight Howard
+Alex Caruso
+Lonzo Ball
+D'Angelo Russell
+Lamar Odom
+Derek Fisher
+Kyle Kuzma
+Steve Nash
+Carmelo Anthony
+James Worthy
+Rui Hachimura
+Dennis Rodman
+Brandon Ingram
+Julius Randle
+Robert Horry
+Metta World Peace
+
+[gem]
+Elgin Baylor
+George Mikan
+Vlade Divac
+Byron Scott
+Nick Van Exel
+Nick Young

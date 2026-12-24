@@ -1,0 +1,46 @@
+list: y_g_treeplaces
+# Name a place with a tree or plant in its name (like Oakland or Palm Beach)
+
+[said]
+Oakland
+Palm Beach
+Palm Springs
+--- 3
+Hollywood
+Cherry Hill
+Orange County
+Aspen
+Joshua Tree
+Pine Bluff
+Cedar Rapids
+--- 10
+Palm Bay
+Thousand Oaks
+Rose Bowl
+Oak Park
+Maple Grove
+Roseville
+Royal Oak
+Elmhurst
+Palmdale
+Walnut Creek
+Orange
+Magnolia
+Cedar Falls
+Grapevine
+Ashland
+Laurel
+Sequoia National Park
+Redwood City
+Holly Springs
+Palm Desert
+--- 30
+
+[gem]
+Twentynine Palms
+Rosewood
+Poplar Bluff
+Elm Grove
+Cypress Hills
+Hazelwood
+Olive Branch

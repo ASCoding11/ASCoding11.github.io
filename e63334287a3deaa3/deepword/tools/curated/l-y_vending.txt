@@ -1,0 +1,45 @@
+list: y_vending
+# Name something you could buy from a vending machine
+
+[said]
+chips
+soda
+candy
+--- 3
+water
+snickers
+doritos
+m&ms
+cookies
+gum
+gatorade
+--- 10
+skittles
+cheetos
+kit kat
+pretzels
+twix
+hot cheetos
+granola bar
+pop tarts
+reese's
+lays
+juice
+crackers
+pepsi
+sprite
+sour patch kids
+fritos
+trail mix
+popcorn
+energy drink
+cheez-its
+--- 30
+
+[gem]
+headphones
+funyuns
+grandma's cookies
+toothbrush
+umbrella
+hot soup

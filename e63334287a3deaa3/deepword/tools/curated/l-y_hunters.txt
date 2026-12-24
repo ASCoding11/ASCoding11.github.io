@@ -1,0 +1,45 @@
+list: y_hunters
+# Name an animal that hunts other animals
+
+[said]
+Lion
+Tiger
+Wolf
+--- 3
+Cat
+Shark
+Bear
+Dog
+Cheetah
+Eagle
+Hawk
+--- 10
+Fox
+Leopard
+Snake
+Owl
+Crocodile
+Hyena
+Coyote
+Human
+Jaguar
+Spider
+Orca
+Mountain lion
+Bobcat
+Falcon
+Polar bear
+Panther
+Komodo dragon
+Praying mantis
+Lynx
+
+[gem]
+Fossa
+Wolverine
+Leopard seal
+Honey badger
+Stoat
+Harpy eagle
+African wild dog
+Caracal

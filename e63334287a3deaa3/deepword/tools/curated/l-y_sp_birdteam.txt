@@ -1,0 +1,47 @@
+list: y_sp_birdteam
+# Name a sports team, from any league or school, named after a bird
+
+[said]
+Philadelphia Eagles
+Baltimore Ravens
+Atlanta Falcons
+--- 3
+Seattle Seahawks
+Arizona Cardinals
+St. Louis Cardinals
+Toronto Blue Jays
+Baltimore Orioles
+Pittsburgh Penguins
+Anaheim Ducks
+--- 10
+New Orleans Pelicans
+Atlanta Hawks
+Oregon Ducks
+Kansas Jayhawks
+Iowa Hawkeyes
+Louisville Cardinals
+Boston College Eagles
+South Carolina Gamecocks
+Temple Owls
+Rice Owls
+Florida Atlantic Owls
+Georgia Southern Eagles
+Adelaide Crows
+Air Force Falcons
+Creighton Bluejays
+Crystal Palace Eagles
+Delaware Fightin' Blue Hens
+Brighton Seagulls
+Newcastle Magpies
+Norwich Canaries
+--- 30
+
+[gem]
+Toledo Mud Hens
+Saint Joseph's Hawks
+Miami RedHawks
+Youngstown State Penguins
+Oral Roberts Golden Eagles
+Swansea Swans
+Rakuten Golden Eagles
+Ospreys

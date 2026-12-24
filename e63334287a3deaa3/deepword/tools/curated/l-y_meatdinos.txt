@@ -1,0 +1,36 @@
+list: y_meatdinos
+# Name a dinosaur that ate meat
+
+[said]
+T. rex
+Velociraptor
+Spinosaurus
+--- 3
+Allosaurus
+Dilophosaurus
+Carnotaurus
+Giganotosaurus
+Utahraptor
+Compsognathus
+Baryonyx
+--- 10
+Deinonychus
+Megalosaurus
+Albertosaurus
+Carcharodontosaurus
+Coelophysis
+Ceratosaurus
+Troodon
+Microraptor
+Dromaeosaurus
+Archaeopteryx
+
+[gem]
+Tarbosaurus
+Yutyrannus
+Cryolophosaurus
+Gorgosaurus
+Suchomimus
+Majungasaurus
+Daspletosaurus
+Herrerasaurus

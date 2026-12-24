@@ -1,0 +1,7 @@
+prompt: 1763 | Name a word with KEY hiding inside it (like monKEY)
+
+[gem]
+flunkey
+keystone
+lackey
+hokey

@@ -1,0 +1,47 @@
+list: y_sc_telescope
+# Name something you could look at through a telescope
+
+[said]
+stars
+Moon
+planets
+--- 3
+Saturn
+Mars
+Jupiter
+comet
+Venus
+constellation
+Big Dipper
+--- 10
+galaxy
+sun (with a filter)
+meteor
+Milky Way
+asteroid
+satellite
+space station
+Neptune
+birds
+Uranus
+nebula
+Mercury
+Pluto
+craters
+Saturn's rings
+black hole
+ship
+neighbors
+Orion
+Little Dipper
+--- 30
+
+[gem]
+Andromeda Galaxy
+Great Red Spot
+Io
+double star
+Orion Nebula
+supernova
+Halley's Comet
+sunspots

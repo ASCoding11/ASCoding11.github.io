@@ -1,0 +1,44 @@
+list: y_sp_judged
+# Name a sport where judges give out scores
+
+[said]
+gymnastics
+figure skating
+diving
+--- 3
+cheerleading
+dance
+boxing
+snowboarding
+skateboarding
+surfing
+synchronized swimming
+--- 10
+ice dance
+bodybuilding
+halfpipe
+dressage
+freestyle skiing
+mma
+breakdancing
+ballroom dancing
+rhythmic gymnastics
+trampoline
+bmx
+ski jumping
+martial arts forms
+dog show
+slopestyle
+karate
+competitive eating
+synchronized skating
+aerials
+bull riding
+--- 30
+
+[gem]
+baton twirling
+acrobatic gymnastics
+moguls
+artistic cycling
+equestrian vaulting

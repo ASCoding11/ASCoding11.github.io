@@ -1,0 +1,47 @@
+list: y_sp_skatepark
+# Name something you would see at a skate park
+
+[said]
+skateboard
+ramp
+helmet
+--- 3
+rail
+scooters
+half pipe
+bikes
+skaters
+knee pads
+graffiti
+--- 10
+kids
+bowl
+stairs
+people
+elbow pads
+tricks
+bench
+quarter pipe
+concrete
+music
+roller skates
+ollie
+water bottle
+vans
+blood
+phone
+hoodie
+lights
+fence
+trash can
+--- 30
+
+[gem]
+funbox
+coping
+grip tape
+vert ramp
+manual pad
+pyramid
+wrist guards
+hubba

@@ -1,0 +1,47 @@
+list: y_sc_ouch
+# Name something that would hurt to step on with bare feet
+
+[said]
+Lego
+nail
+glass
+--- 3
+rock
+thumbtack
+cactus
+fire
+hot sand
+knife
+bee
+--- 10
+thorn
+hot pavement
+toy
+screw
+stick
+coal
+lava
+ice
+plug
+pine cone
+shells
+crab
+gravel
+pin
+acorn
+snake
+staple
+scissors
+bed of nails
+snow
+--- 30
+
+[gem]
+sea urchin
+jacks
+D4
+Hot Wheels car
+gumballs from a sweet gum tree
+hairbrush
+burr
+earring

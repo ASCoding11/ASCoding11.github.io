@@ -1,0 +1,47 @@
+list: y_sc_swings
+# Name something that swings back and forth
+
+[said]
+swing
+door
+pendulum
+--- 3
+grandfather clock
+baseball bat
+monkey
+hammock
+tire swing
+rope
+golf club
+--- 10
+wrecking ball
+arms
+tree branch
+hammer
+Tarzan
+gate
+saloon doors
+porch swing
+Spider-Man
+tennis racket
+tail
+windshield wipers
+metronome
+chandelier
+pinata
+ax
+baby swing
+pirate ship ride
+trapeze
+vine
+--- 30
+
+[gem]
+Newton's cradle
+wind chimes
+cat flap
+swing dancer
+Foucault pendulum
+earrings
+hypnotist's watch
+Miley Cyrus

@@ -1,0 +1,45 @@
+list: y_regrowers
+# Name an animal that can grow back a part of its body
+
+[said]
+Lizard
+Starfish
+Gecko
+--- 3
+Salamander
+Axolotl
+Worm
+Deer
+Octopus
+Crab
+Shark
+--- 10
+Newt
+Lobster
+Spider
+Iguana
+Frog
+Skink
+Bird
+Moose
+Human
+Jellyfish
+Sea cucumber
+Rat
+Alligator
+Fish
+Elk
+Turtle
+Sponge
+Anole
+Squid
+
+[gem]
+Planarian
+Hydra
+Spiny mouse
+Zebrafish
+Stick insect
+Sea squirt
+Stag
+Crayfish

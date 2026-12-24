@@ -1,0 +1,46 @@
+list: y_jamkind
+# Name a kind of jam, jelly or fruit spread
+
+[said]
+strawberry
+grape
+raspberry
+--- 3
+blueberry
+blackberry
+peach
+apricot
+orange
+cherry
+fig
+--- 10
+apple
+mixed berry
+pepper
+plum
+mint
+cranberry
+mango
+lemon
+boysenberry
+pineapple
+concord grape
+pumpkin
+black cherry
+bacon jam
+elderberry
+strawberry rhubarb
+jalapeno
+seedless raspberry
+pomegranate
+triple berry
+--- 30
+
+[gem]
+quince
+lingonberry
+damson
+loganberry
+mayhaw
+rose
+cloudberry

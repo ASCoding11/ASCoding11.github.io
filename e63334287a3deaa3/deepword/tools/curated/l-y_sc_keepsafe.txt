@@ -1,0 +1,47 @@
+list: y_sc_keepsafe
+# Name something that keeps a house, a phone or a computer safe
+
+[said]
+password
+lock
+alarm
+--- 3
+phone case
+security camera
+dog
+screen protector
+fence
+key
+antivirus
+--- 10
+Ring doorbell
+fingerprint
+Face ID
+door
+gate
+smoke detector
+police
+firewall
+fire extinguisher
+ADT
+passcode
+doorbell
+safe
+deadbolt
+laptop case
+roof
+security guard
+motion sensor
+windows locked
+garage door
+--- 30
+
+[gem]
+two-factor authentication
+peephole
+VPN
+Beware of Dog sign
+surge protector
+webcam cover
+moat
+carbon monoxide detector

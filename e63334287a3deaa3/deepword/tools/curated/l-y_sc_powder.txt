@@ -1,0 +1,47 @@
+list: y_sc_powder
+# Name a powder, or something that comes as a powder
+
+[said]
+flour
+baby powder
+sugar
+--- 3
+baking powder
+baking soda
+salt
+cocoa powder
+protein powder
+Kool-Aid
+pepper
+--- 10
+chalk dust
+snow
+makeup
+cinnamon
+chili powder
+dirt
+garlic powder
+cornstarch
+sand
+laundry detergent
+curry powder
+gunpowder
+Fun Dip
+paprika
+ash
+milk powder
+gelatin
+Pixy Stix
+Gatorade
+matcha
+--- 30
+
+[gem]
+talc
+Holi colors
+plaster of Paris
+ranch powder
+sawdust
+fingerprint powder
+pollen
+ginger

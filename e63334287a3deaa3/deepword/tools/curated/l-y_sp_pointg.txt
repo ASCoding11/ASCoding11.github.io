@@ -1,0 +1,46 @@
+list: y_sp_pointg
+# Name a basketball player who is, or was, a point guard
+
+[said]
+Stephen Curry
+Magic Johnson
+Chris Paul
+--- 3
+Kyrie Irving
+Damian Lillard
+Ja Morant
+Russell Westbrook
+Trae Young
+John Wall
+Steve Nash
+--- 10
+Allen Iverson
+Luka Doncic
+Derrick Rose
+LaMelo Ball
+Jason Kidd
+John Stockton
+Tony Parker
+Isiah Thomas
+De'Aaron Fox
+Jalen Brunson
+Tyrese Haliburton
+Rajon Rondo
+Lonzo Ball
+Shai Gilgeous-Alexander
+Gary Payton
+Caitlin Clark
+Oscar Robertson
+Kyle Lowry
+Kemba Walker
+Jrue Holiday
+--- 30
+
+[gem]
+Bob Cousy
+Muggsy Bogues
+Walt Frazier
+Pete Maravich
+Sue Bird
+Earl Boykins
+Ricky Rubio

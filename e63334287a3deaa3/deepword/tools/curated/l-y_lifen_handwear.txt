@@ -1,0 +1,56 @@
+list: y_lifen_handwear
+# Name something you'd wear on your hands, wrists or arms
+
+[said]
+Gloves
+Bracelet
+Watch
+--- 3
+Ring
+Mittens
+Nail polish
+Bangle
+Friendship bracelet
+Hair tie
+Smartwatch
+--- 10
+Wedding ring
+Sleeves
+Wristband
+Fitbit
+Fake nails
+Charm bracelet
+Baseball glove
+Oven mitts
+Engagement ring
+Boxing gloves
+Handcuffs
+Arm warmers
+Sweatband
+Cast
+Tattoo
+Bandage
+Rubber band
+Fingerless gloves
+Henna
+Armband
+--- 30
+
+[lure]
+Lotion
+Hand sanitizer
+Rainbow Loom bracelet
+Temporary tattoo
+Arm sleeve
+Puppet
+Garden gloves
+
+[gem]
+Signet ring
+Cufflinks
+Gauntlets
+Thimble
+Corsage
+Muff
+Wrist brace
+Mood ring

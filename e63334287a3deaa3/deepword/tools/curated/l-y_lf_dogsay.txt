@@ -1,0 +1,57 @@
+list: y_lf_dogsay
+# Name something people say to a dog
+
+[said]
+Sit
+Good boy
+Stay
+--- 3
+Fetch
+Roll over
+Come
+Bad dog
+No
+Walk
+Lay down
+--- 10
+Shake
+Treat
+Speak
+Drop it
+Heel
+Stop
+Outside
+Who's a good boy
+I love you
+Play dead
+Off
+Hi puppy
+Go potty
+Stop barking
+You're so cute
+High five
+Leave it
+Hungry
+Go get it
+Bath time
+--- 30
+
+[lure]
+Go for a ride
+Where's your ball
+Beg
+Up
+Wait
+Easy
+Go find it
+Jump
+
+[gem]
+Squirrel
+You want a belly rub
+Mush
+Who's there
+Go lie down in your bed
+Does this look like your toy
+How did you get out
+You stink

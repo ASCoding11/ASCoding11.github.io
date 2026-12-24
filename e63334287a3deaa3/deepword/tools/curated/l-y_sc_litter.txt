@@ -1,0 +1,45 @@
+list: y_sc_litter
+# Name something you might pick up at a park or beach cleanup
+
+[said]
+plastic bottle
+trash
+can
+--- 3
+plastic bag
+wrapper
+paper
+straw
+glass
+plastic
+chip bag
+--- 10
+gum
+cup
+shells
+napkin
+toy
+cardboard
+sticks
+fork
+food
+bottle cap
+balloon
+rocks
+shoe
+juice box
+fishing line
+newspaper
+tire
+glove
+leaves
+
+[gem]
+fishing net
+six-pack rings
+sock
+beach toy
+lost ring
+sunglasses
+kite string
+Popsicle stick

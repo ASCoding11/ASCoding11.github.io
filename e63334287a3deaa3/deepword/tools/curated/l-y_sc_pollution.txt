@@ -1,0 +1,45 @@
+list: y_sc_pollution
+# Name something that causes pollution
+
+[said]
+cars
+trash
+factories
+--- 3
+plastic
+smoke
+oil
+planes
+plastic bags
+gas
+people
+--- 10
+trucks
+burning coal
+buses
+power plants
+chemicals
+fire
+plastic bottles
+exhaust
+ships
+plastic straws
+factory smoke
+sewage
+pesticides
+motorcycle
+fireworks
+cows
+landfill
+noise
+nuclear waste
+
+[gem]
+fast fashion
+microplastics
+fertilizer
+balloons
+light bulbs
+volcano
+leaf blowers
+gum

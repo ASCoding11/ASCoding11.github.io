@@ -1,0 +1,45 @@
+list: y_xmastreat
+# Name a Christmas cookie, candy or treat
+
+[said]
+gingerbread
+sugar cookies
+candy canes
+--- 3
+chocolate chip cookies
+hot chocolate
+fudge
+peppermint bark
+snickerdoodles
+brownies
+chocolate
+--- 10
+shortbread
+fruitcake
+oreos
+gingerbread house
+eggnog
+cookies
+pie
+peanut butter blossoms
+cake
+cupcakes
+yule log
+marshmallows
+gingersnaps
+oatmeal cookies
+peanut brittle
+m&m cookies
+rice krispies treats
+caramels
+cinnamon rolls
+peppermint
+--- 30
+
+[gem]
+linzer cookies
+panettone
+stollen
+pfeffernusse
+pizzelle
+buche de noel

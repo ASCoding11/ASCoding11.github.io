@@ -1,0 +1,44 @@
+list: y_p_duo
+# Name a famous duo in music, or a brother or sister act
+
+[said]
+Daft Punk
+The Chainsmokers
+Simon & Garfunkel
+--- 3
+Sonny & Cher
+Twenty One Pilots
+Dan + Shay
+Jonas Brothers
+The White Stripes
+OutKast
+Wham!
+--- 10
+Billie Eilish and Finneas
+Florida Georgia Line
+The Black Keys
+Hall & Oates
+Haim
+Silk Sonic
+Brooks & Dunn
+Macklemore & Ryan Lewis
+The Carpenters
+Eurythmics
+LMFAO
+Bee Gees
+Pet Shop Boys
+Tears for Fears
+Chloe x Halle
+Aly & AJ
+Jedward
+Rae Sremmurd
+Tegan and Sara
+Salt-N-Pepa
+--- 30
+
+[gem]
+Captain & Tennille
+The Proclaimers
+Roxette
+Tenacious D
+MGMT

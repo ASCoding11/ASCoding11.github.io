@@ -1,0 +1,47 @@
+list: y_g_uniworld
+# Name a university that is not in the US or the UK
+
+[said]
+McGill
+University of Toronto
+University of British Columbia
+--- 3
+Sorbonne
+University of Tokyo
+Trinity College Dublin
+University of Sydney
+University of Melbourne
+Waterloo
+Peking University
+--- 10
+Tsinghua
+ETH Zurich
+National University of Singapore
+Queen's University
+University of Hong Kong
+Western University
+McMaster
+York University
+University College Dublin
+Seoul National University
+Heidelberg University
+University of Copenhagen
+University of Bologna
+University of Amsterdam
+University of Barcelona
+University of Alberta
+Hebrew University
+University of Cape Town
+Technion
+University of Vienna
+--- 30
+
+[gem]
+Leiden University
+Uppsala University
+Yonsei
+Charles University
+Al-Azhar University
+KU Leuven
+Coimbra
+Waseda

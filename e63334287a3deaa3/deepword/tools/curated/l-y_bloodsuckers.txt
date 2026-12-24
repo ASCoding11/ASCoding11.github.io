@@ -1,0 +1,40 @@
+list: y_bloodsuckers
+# Name an animal that sucks blood or lives on other animals
+
+[said]
+Mosquito
+Tick
+Flea
+--- 3
+Leech
+Vampire bat
+Bedbug
+Lice
+Tapeworm
+Fly
+Worm
+--- 10
+Lamprey
+Mite
+Deer tick
+Dog tick
+Remora
+Roundworm
+Heartworm
+Chigger
+Dust mite
+Barnacle
+Deer fly
+Dog flea
+Body louse
+Wasp
+
+[gem]
+Kissing bug
+Vampire finch
+Cookiecutter shark
+Candiru
+Tongue-eating louse
+Tsetse fly
+Oxpecker
+Botfly

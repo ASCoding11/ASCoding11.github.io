@@ -1,0 +1,41 @@
+list: y_sp_club_nordic
+# Name a soccer club from Sweden, Norway, Denmark, Finland or Iceland
+
+[said]
+FC Copenhagen
+Malmö FF
+Bodø/Glimt
+--- 3
+Rosenborg
+Molde
+Midtjylland
+Brøndby
+AIK
+Hammarby
+Djurgården
+--- 10
+IFK Göteborg
+HJK Helsinki
+Häcken
+Brann
+Nordsjælland
+AGF
+Vålerenga
+Viking
+Elfsborg
+Lillestrøm
+Randers
+AaB
+Silkeborg
+Helsingborg
+Norrköping
+
+[gem]
+Östersund
+Stjarnan
+Valur
+KR Reykjavik
+Kuopion Palloseura
+Víkingur
+Rosengård
+Tromsø

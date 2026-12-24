@@ -1,0 +1,47 @@
+list: y_sc_tropicalplants
+# Name a plant that lives in a rainforest or jungle, or another tropical plant
+
+[said]
+palm tree
+banana tree
+vine
+--- 3
+orchid
+fern
+coconut tree
+bamboo
+hibiscus
+Venus flytrap
+mango
+--- 10
+pineapple
+moss
+bird of paradise
+rubber tree
+cacao tree
+monstera
+papaya
+rafflesia
+kapok tree
+mahogany
+bromeliad
+mangrove
+coffee
+lily pad
+elephant ear
+pitcher plant
+avocado
+plumeria
+fig tree
+passion flower
+--- 30
+
+[gem]
+heliconia
+Brazil nut tree
+vanilla orchid
+giant Amazon water lily
+ylang-ylang
+banyan
+air plant
+walking palm

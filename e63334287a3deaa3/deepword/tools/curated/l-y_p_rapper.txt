@@ -1,0 +1,45 @@
+list: y_p_rapper
+# Name a rapper
+
+[said]
+Drake
+Eminem
+Kendrick Lamar
+--- 3
+Snoop Dogg
+Jay-Z
+Travis Scott
+Cardi B
+Nicki Minaj
+50 Cent
+Megan Thee Stallion
+--- 10
+Lil Nas X
+Lil Wayne
+Post Malone
+Tupac Shakur
+Ice Cube
+The Notorious B.I.G.
+J. Cole
+Tyler, the Creator
+Doja Cat
+Ice Spice
+Lil Baby
+Future
+Will Smith
+Pitbull
+Dr. Dre
+Jack Harlow
+Lil Uzi Vert
+LL Cool J
+Missy Elliott
+Macklemore
+--- 30
+
+[gem]
+MC Hammer
+Queen Latifah
+Vanilla Ice
+Salt-N-Pepa
+Grandmaster Flash
+Sir Mix-a-Lot

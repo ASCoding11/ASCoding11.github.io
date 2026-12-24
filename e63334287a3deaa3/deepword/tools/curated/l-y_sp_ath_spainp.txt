@@ -1,0 +1,47 @@
+list: y_sp_ath_spainp
+# Name an athlete from Spain who is not a soccer player
+
+[said]
+Rafael Nadal
+Carlos Alcaraz
+Fernando Alonso
+--- 3
+Carlos Sainz
+Pau Gasol
+Marc Gasol
+Jon Rahm
+Garbiñe Muguruza
+Ricky Rubio
+Marc Márquez
+--- 10
+Sergio Garcia
+Seve Ballesteros
+David Ferrer
+Paula Badosa
+Miguel Induráin
+Alberto Contador
+Rudy Fernández
+Juancho Hernangómez
+Santi Aldama
+Willy Hernangómez
+Carolina Marín
+Jorge Lorenzo
+Dani Pedrosa
+Alejandro Valverde
+Serge Ibaka
+Sergio Llull
+Ilia Topuria
+Conchita Martínez
+Arantxa Sánchez Vicario
+Mireia Belmonte
+--- 30
+
+[gem]
+Kilian Jornet
+Javier Fernández
+José Calderón
+Lydia Valentín
+Saúl Craviotto
+Ruth Beitia
+Álex Corretja
+Juan Carlos Ferrero

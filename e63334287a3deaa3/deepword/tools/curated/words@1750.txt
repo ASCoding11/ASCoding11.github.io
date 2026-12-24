@@ -1,0 +1,8 @@
+prompt: 1750 | Name a word with PIG hiding inside it (like PIGeon)
+
+[gem]
+unpigmented
+pigweed
+epigenetic
+depigmented
+piggeries

@@ -1,0 +1,47 @@
+list: y_w_eat
+# Name a word that means EAT
+
+[said]
+Chew
+Consume
+Munch
+--- 3
+Devour
+Dine
+Bite
+Swallow
+Snack
+Gobble
+Chomp
+--- 10
+Nibble
+Feast
+Chow down
+Ingest
+Taste
+Digest
+Scarf
+Food
+Lunch
+Dinner
+Inhale
+Feed
+Lick
+Slurp
+Stuff
+Pig out
+Crunch
+Demolish
+Breakfast
+Yum
+--- 30
+
+[gem]
+Masticate
+Wolf down
+Nosh
+Graze
+Polish off
+Gorge
+Scoff
+Gormandize

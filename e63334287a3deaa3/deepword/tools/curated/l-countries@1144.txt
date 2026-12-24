@@ -1,0 +1,43 @@
+prompt: 1144 | Name a country whose flag has blue on it
+
+[said]
+United States
+United Kingdom
+France
+--- 3
+Greece
+Russia
+Israel
+Australia
+Argentina
+Sweden
+Ukraine
+--- 10
+Netherlands
+Finland
+New Zealand
+Norway
+Iceland
+Cuba
+Brazil
+Philippines
+South Korea
+Honduras
+Colombia
+Chile
+North Korea
+Romania
+Panama
+Thailand
+Venezuela
+Guatemala
+Ecuador
+South Africa
+--- 30
+
+[gem]
+Nauru
+Palau
+Lesotho
+Saint Lucia
+Cape Verde

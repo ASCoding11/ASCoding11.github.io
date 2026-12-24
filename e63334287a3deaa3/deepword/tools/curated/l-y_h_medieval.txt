@@ -1,0 +1,43 @@
+list: y_h_medieval
+# Name something from the Middle Ages: castles, knights and Vikings
+
+[said]
+castle
+knight
+king
+--- 3
+queen
+armor
+moat
+shield
+horse
+drawbridge
+princess
+--- 10
+Viking
+helmet
+peasant
+jester
+prince
+tower
+catapult
+throne
+crown
+joust
+feast
+church
+dungeon
+plague
+lord
+blacksmith
+farmer
+longship
+King Arthur
+
+[gem]
+portcullis
+tapestry
+monastery
+Magna Carta
+chivalry
+coat of arms

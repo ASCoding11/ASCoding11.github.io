@@ -1,0 +1,47 @@
+list: y_sp_icerink
+# Name something you would see at an ice rink
+
+[said]
+ice
+skates
+zamboni
+--- 3
+people
+hockey players
+hockey sticks
+puck
+people falling
+figure skaters
+hockey net
+--- 10
+gloves
+coats
+helmets
+benches
+snack bar
+hot chocolate
+hats
+walls
+railing
+music
+kids
+scoreboard
+lockers
+bleachers
+scarves
+coach
+rental counter
+lights
+penguin helper
+cold air
+--- 30
+
+[gem]
+penalty box
+center line
+plexiglass
+curling stones
+skate sharpener
+disco ball
+rubber mats
+cones

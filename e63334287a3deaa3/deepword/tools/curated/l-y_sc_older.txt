@@ -1,0 +1,47 @@
+list: y_sc_older
+# Name something older than your grandparents
+
+[said]
+Earth
+Sun
+dinosaurs
+--- 3
+Moon
+pyramids
+Bible
+universe
+stars
+United States
+mountains
+--- 10
+fossils
+ocean
+trees
+Statue of Liberty
+Declaration of Independence
+Great Wall of China
+Mona Lisa
+George Washington
+White House
+mummy
+rocks
+wheel
+Rome
+light bulb
+car
+Eiffel Tower
+train
+Coca-Cola
+Big Bang
+castle
+--- 30
+
+[gem]
+Liberty Bell
+Stonehenge
+Rosetta Stone
+sharks
+Dead Sea Scrolls
+Oxford University
+Greenland shark
+baseball

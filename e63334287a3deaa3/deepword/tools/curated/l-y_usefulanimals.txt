@@ -1,0 +1,47 @@
+list: y_usefulanimals
+# Name an animal whose milk, eggs, wool, fur or feathers people use
+
+[said]
+Cow
+Sheep
+Chicken
+--- 3
+Goat
+Duck
+Llama
+Alpaca
+Goose
+Ostrich
+Rabbit
+--- 10
+Turkey
+Camel
+Fox
+Horse
+Quail
+Peacock
+Mink
+Bear
+Beaver
+Lamb
+Yak
+Buffalo
+Merino
+Deer
+Hen
+Fish
+Silkworm
+Raccoon
+Seal
+Emu
+--- 30
+
+[gem]
+Angora rabbit
+Cashmere goat
+Musk ox
+Vicuna
+Eider duck
+Chinchilla
+Donkey
+Reindeer

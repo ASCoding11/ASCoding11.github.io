@@ -1,0 +1,36 @@
+list: y_sp_teamcolor
+# Name a sports team with a color in its name
+
+[said]
+Boston Red Sox
+Toronto Blue Jays
+Cleveland Browns
+--- 3
+Cincinnati Reds
+Golden State Warriors
+Detroit Red Wings
+Vegas Golden Knights
+Chicago White Sox
+St. Louis Blues
+New York Red Bulls
+--- 10
+Columbus Blue Jackets
+Green Bay Packers
+Chicago Blackhawks
+Red Bull Racing
+Red Star Belgrade
+Chicago Red Stars
+New Zealand All Blacks
+Golden State Valkyries
+Winnipeg Blue Bombers
+Salford Red Devils
+
+[gem]
+Pensacola Blue Wahoos
+Rochester Red Wings
+Homestead Grays
+St. Louis Browns
+Wilmington Blue Rocks
+Cincinnati Red Stockings
+Henderson Silver Knights
+Delaware Blue Coats

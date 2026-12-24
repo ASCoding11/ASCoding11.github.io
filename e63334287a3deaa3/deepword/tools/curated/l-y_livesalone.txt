@@ -1,0 +1,47 @@
+list: y_livesalone
+# Name an animal that mostly lives alone
+
+[said]
+Tiger
+Bear
+Sloth
+--- 3
+Leopard
+Polar bear
+Snake
+Owl
+Cat
+Panda
+Spider
+--- 10
+Snow leopard
+Shark
+Koala
+Moose
+Fox
+Jaguar
+Octopus
+Skunk
+Raccoon
+Porcupine
+Orangutan
+Rhino
+Hawk
+Hedgehog
+Mole
+Platypus
+Squirrel
+Badger
+Cougar
+Hamster
+--- 30
+
+[gem]
+Wolverine
+Aardvark
+Praying mantis
+Anteater
+Chameleon
+Tapir
+Solitary sandpiper
+Okapi

@@ -1,0 +1,47 @@
+list: y_fruitnuteaters
+# Name an animal that loves eating fruit, nuts or seeds
+
+[said]
+Squirrel
+Monkey
+Bird
+--- 3
+Parrot
+Bat
+Chipmunk
+Bear
+Mouse
+Human
+Hamster
+--- 10
+Rat
+Elephant
+Raccoon
+Fruit fly
+Gorilla
+Chimpanzee
+Lemur
+Rabbit
+Deer
+Toucan
+Horse
+Pig
+Orangutan
+Blue jay
+Sparrow
+Finch
+Turtle
+Goat
+Possum
+Macaw
+--- 30
+
+[gem]
+Kinkajou
+Cassowary
+Cedar waxwing
+Agouti
+Flying fox
+Hornbill
+Clark's nutcracker
+Dormouse

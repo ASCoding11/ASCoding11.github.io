@@ -1,0 +1,44 @@
+list: y_sc_wireless
+# Name something that sends or receives a wireless signal
+
+[said]
+phone
+radio
+Wi-Fi router
+--- 3
+satellite
+TV
+walkie-talkie
+computer
+Bluetooth speaker
+remote control
+cell tower
+--- 10
+tablet
+car
+GPS
+airplane
+drone
+Apple Watch
+Alexa
+garage door opener
+game controller
+antenna
+car keys
+baby monitor
+wireless mouse
+Nintendo Switch
+radio station
+remote control car
+Wii remote
+spaceship
+
+[gem]
+AirTag
+International Space Station
+tap-to-pay credit card
+whale tag
+doorbell camera
+Mars rover
+pager
+hotel room key

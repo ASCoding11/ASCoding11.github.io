@@ -1,0 +1,39 @@
+prompt: 1397 | Name an animal whose name ends in L
+
+[said]
+Owl
+Squirrel
+Seal
+--- 3
+Snail
+Camel
+Eel
+Seagull
+Gerbil
+Bull
+Barn owl
+--- 10
+Cocker spaniel
+Weasel
+Snowy owl
+Flying squirrel
+Harbor seal
+Quail
+Jackal
+Elephant seal
+Harp seal
+Krill
+Electric eel
+Foal
+Cockatiel
+Pit bull
+Mussel
+Cardinal
+Great horned owl
+
+[gem]
+Rorqual
+ringed seal
+weddell seal
+sewellel
+american kestrel

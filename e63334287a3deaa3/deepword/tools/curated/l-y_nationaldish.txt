@@ -1,0 +1,38 @@
+list: y_nationaldish
+# Name a national dish of any country
+
+[said]
+pizza
+tacos
+sushi
+--- 3
+hamburger
+pasta
+curry
+paella
+fish and chips
+poutine
+kimchi
+--- 10
+pho
+pad thai
+croissant
+ramen
+schnitzel
+apple pie
+hot dog
+dumplings
+mole
+feijoada
+ceviche
+jerk chicken
+bulgogi
+goulash
+pierogi
+
+[gem]
+haggis
+momo
+pastel de nata
+bobotie
+plov

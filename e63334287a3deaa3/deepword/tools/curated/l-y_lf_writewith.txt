@@ -1,0 +1,55 @@
+list: y_lf_writewith
+# Name something you can write or draw with
+
+[said]
+Pencil
+Pen
+Marker
+--- 3
+Crayon
+Chalk
+Paintbrush
+Colored pencil
+Highlighter
+Sharpie
+Finger
+--- 10
+Stick
+Computer
+Phone
+Charcoal
+Quill
+Blood
+Stylus
+Pastels
+Dry erase marker
+Ink
+Gel pen
+Mechanical pencil
+Lipstick
+Typewriter
+Mouse
+Fountain pen
+Eyeliner
+Spray paint
+Hand
+Rock
+--- 30
+
+[lure]
+Nail polish
+Glue
+Laser
+Tablet
+Watercolors
+Mud
+
+[gem]
+Soap
+Sparkler
+Calligraphy brush
+Icing
+Ketchup
+Lemon juice
+Chisel
+Skywriting plane

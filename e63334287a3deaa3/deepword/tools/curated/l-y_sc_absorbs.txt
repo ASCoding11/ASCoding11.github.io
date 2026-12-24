@@ -1,0 +1,47 @@
+list: y_sc_absorbs
+# Name something that soaks up water or another liquid
+
+[said]
+sponge
+paper towel
+towel
+--- 3
+napkin
+cloth
+bread
+cotton
+shirt
+mop
+tissue
+--- 10
+rice
+toilet paper
+plants
+dirt
+rag
+cotton ball
+paper
+sand
+hair
+washcloth
+tree
+roots
+carpet
+blanket
+socks
+cereal
+jeans
+kitty litter
+Orbeez
+cookie
+--- 30
+
+[gem]
+ShamWow
+chia seeds
+silica gel
+loofah
+sawdust
+ramen noodles
+tofu
+French toast

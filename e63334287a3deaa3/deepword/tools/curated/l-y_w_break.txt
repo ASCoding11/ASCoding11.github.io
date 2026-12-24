@@ -1,0 +1,47 @@
+list: y_w_break
+# Name a word that means BREAK
+
+[said]
+Smash
+Shatter
+Crack
+--- 3
+Snap
+Destroy
+Split
+Crush
+Rip
+Tear
+Fracture
+--- 10
+Demolish
+Bust
+Burst
+Ruin
+Crash
+Damage
+Wreck
+Rest
+Broken
+Pause
+Recess
+Chip
+Cut
+Bend
+Separate
+Fall apart
+Collapse
+Explode
+Pop
+Stop
+--- 30
+
+[gem]
+Splinter
+Obliterate
+Pulverize
+Rupture
+Fragment
+Dismantle
+Sever
+Shiver

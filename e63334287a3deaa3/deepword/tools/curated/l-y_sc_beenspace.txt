@@ -1,0 +1,47 @@
+list: y_sc_beenspace
+# Name an astronaut, or an animal or a thing that has been to space
+
+[said]
+Neil Armstrong
+astronaut
+monkey
+--- 3
+rocket
+dog
+satellite
+Buzz Aldrin
+spaceship
+Laika
+food
+--- 10
+Yuri Gagarin
+Sally Ride
+John Glenn
+Mars rover
+American flag
+Hubble Space Telescope
+spacesuit
+International Space Station
+car
+chimpanzee
+Katy Perry
+William Shatner
+water
+Jeff Bezos
+camera
+Mae Jemison
+fruit flies
+Michael Collins
+Snoopy
+Voyager
+--- 30
+
+[gem]
+tardigrades
+Buzz Lightyear toy
+Starman
+Félicette
+golf ball
+Dennis Tito
+turtle
+Luke Skywalker's lightsaber

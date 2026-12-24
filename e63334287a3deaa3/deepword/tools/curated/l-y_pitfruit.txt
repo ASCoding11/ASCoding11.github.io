@@ -1,0 +1,37 @@
+list: y_pitfruit
+# Name a fruit with a big pit or stone in the middle
+
+[said]
+peach
+avocado
+mango
+--- 3
+plum
+cherry
+apricot
+nectarine
+olive
+date
+coconut
+--- 10
+lychee
+prune
+pluot
+donut peach
+bing cherry
+black olive
+green olive
+rainier cherry
+white peach
+red plum
+black plum
+
+[gem]
+rambutan
+longan
+loquat
+jujube
+damson
+mamey
+greengage
+sour cherry

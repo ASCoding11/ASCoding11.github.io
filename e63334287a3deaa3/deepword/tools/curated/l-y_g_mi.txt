@@ -1,0 +1,36 @@
+list: y_g_mi
+# Name a city or town in Michigan
+
+[said]
+Detroit
+Grand Rapids
+Lansing
+--- 3
+Ann Arbor
+Flint
+Kalamazoo
+Dearborn
+Traverse City
+Battle Creek
+Saginaw
+--- 10
+Holland
+Pontiac
+Novi
+Warren
+Troy
+Marquette
+Livonia
+East Lansing
+Southfield
+Royal Oak
+Mackinac Island
+Muskegon
+Jackson
+
+[gem]
+Frankenmuth
+Sault Ste. Marie
+Ypsilanti
+Petoskey
+Bad Axe

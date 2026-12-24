@@ -1,0 +1,57 @@
+list: y_lf_movehouse
+# Name something people do when they move to a new house
+
+[said]
+Pack
+Unpack
+Rent a truck
+--- 3
+Clean
+Paint
+Hire movers
+Decorate
+Buy furniture
+Meet the neighbors
+Sell their old house
+--- 10
+Change their address
+Move furniture
+Throw things away
+Housewarming party
+Explore
+Label boxes
+Change the locks
+Say goodbye
+Pick a room
+Buy a house
+Sign papers
+Cry
+Get new keys
+Order pizza
+Donate old stuff
+Get boxes
+Lift heavy things
+Tape boxes
+Set up the Wi-Fi
+Mow the lawn
+--- 30
+
+[lure]
+Make new friends
+Change schools
+Register for a new school
+Turn on the electricity
+Hang pictures
+Hang curtains
+Build IKEA furniture
+Plant a garden
+
+[gem]
+Forward their mail
+Find old stuff behind the couch
+Have a garage sale
+Sleep on the floor
+Carry the bride over the threshold
+Wrap dishes in newspaper
+Fight over bedrooms
+Forget which box has the toilet paper

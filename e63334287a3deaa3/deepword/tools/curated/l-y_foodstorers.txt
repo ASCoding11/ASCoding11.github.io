@@ -1,0 +1,45 @@
+list: y_foodstorers
+# Name an animal that stores food for later or builds up fat for winter
+
+[said]
+Squirrel
+Bear
+Chipmunk
+--- 3
+Hamster
+Camel
+Mouse
+Bee
+Ant
+Human
+Beaver
+--- 10
+Raccoon
+Rat
+Groundhog
+Polar bear
+Hedgehog
+Dog
+Bird
+Fox
+Skunk
+Seal
+Whale
+Penguin
+Woodpecker
+Walrus
+Mole
+Prairie dog
+Crow
+Badger
+Leopard
+
+[gem]
+Pika
+Shrike
+Clark's nutcracker
+Honeypot ant
+Chickadee
+Pack rat
+Fat-tailed dwarf lemur
+Gila monster

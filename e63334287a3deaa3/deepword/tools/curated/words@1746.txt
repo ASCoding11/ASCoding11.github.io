@@ -1,0 +1,8 @@
+prompt: 1746 | Name a word with HAND, LEFT or RIGHT in it (like HANDSHAKE)
+
+[gem]
+wainwright
+underhanded
+rightward
+righting
+backhand

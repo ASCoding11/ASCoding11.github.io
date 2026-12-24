@@ -1,0 +1,52 @@
+list: y_lf_trainstation
+# Name something you'd see at a train station
+
+[said]
+Trains
+People
+Tracks
+--- 3
+Conductor
+Tickets
+Luggage
+Benches
+Clock
+Ticket booth
+Platform
+--- 10
+Signs
+Security
+Map
+Ticket machine
+Food
+Stairs
+Vending machine
+Schedule
+Workers
+Bathroom
+Trash cans
+Rats
+Newspaper
+Lights
+Coffee
+Homeless people
+Subway
+Tunnel
+Bridge
+Dogs
+--- 30
+
+[lure]
+Street musician
+Pigeons
+Wheelchair ramp
+Backpacks
+Taxi
+
+[gem]
+Departure board
+Yellow line
+Locomotive
+Ticket punch
+Lost and found
+Platform 9 3/4

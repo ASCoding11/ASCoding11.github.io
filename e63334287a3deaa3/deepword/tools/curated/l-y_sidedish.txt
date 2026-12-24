@@ -1,0 +1,45 @@
+list: y_sidedish
+# Name a side dish
+
+[said]
+french fries
+mashed potatoes
+mac and cheese
+--- 3
+salad
+corn
+broccoli
+rice
+green beans
+coleslaw
+baked potato
+--- 10
+onion rings
+beans
+garlic bread
+bread
+carrots
+potato salad
+chips
+soup
+vegetables
+asparagus
+tater tots
+cornbread
+peas
+fruit
+pasta salad
+sweet potato fries
+potatoes
+stuffing
+brussels sprouts
+biscuits
+--- 30
+
+[gem]
+succotash
+creamed spinach
+collard greens
+rice pilaf
+ratatouille
+hasselback potatoes

@@ -1,0 +1,44 @@
+list: y_sp_nhl
+# Name a famous ice hockey player
+
+[said]
+Wayne Gretzky
+Sidney Crosby
+Alexander Ovechkin
+--- 3
+Connor McDavid
+Auston Matthews
+Mario Lemieux
+Bobby Orr
+Gordie Howe
+Jaromir Jagr
+Patrick Kane
+--- 10
+Nathan MacKinnon
+Connor Bedard
+Henrik Lundqvist
+Martin Brodeur
+Jack Hughes
+Leon Draisaitl
+Steven Stamkos
+Mark Messier
+Cale Makar
+Evgeni Malkin
+Mitch Marner
+Matthew Tkachuk
+Carey Price
+Jonathan Toews
+Patrick Roy
+Quinn Hughes
+David Pastrnak
+Brad Marchand
+Nikita Kucherov
+Marc-Andre Fleury
+--- 30
+
+[gem]
+Maurice Richard
+Teemu Selanne
+Hayley Wickenheiser
+Willie O'Ree
+Dominik Hasek

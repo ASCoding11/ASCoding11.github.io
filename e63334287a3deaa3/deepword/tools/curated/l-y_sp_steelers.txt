@@ -1,0 +1,45 @@
+list: y_sp_steelers
+# Name a player who has played for the Pittsburgh Steelers
+
+[said]
+Ben Roethlisberger
+TJ Watt
+Troy Polamalu
+--- 3
+Aaron Rodgers
+JuJu Smith-Schuster
+Terry Bradshaw
+Le'Veon Bell
+Najee Harris
+Hines Ward
+Kenny Pickett
+--- 10
+George Pickens
+Russell Wilson
+Justin Fields
+Franco Harris
+Minkah Fitzpatrick
+Jerome Bettis
+DK Metcalf
+James Harrison
+Mean Joe Greene
+Cameron Heyward
+Chase Claypool
+James Conner
+Jalen Ramsey
+Diontae Johnson
+Pat Freiermuth
+Chris Boswell
+Ryan Shazier
+Heath Miller
+Mike Wallace
+Lynn Swann
+--- 30
+
+[gem]
+Jack Lambert
+John Stallworth
+Mel Blount
+Kordell Stewart
+Rocky Bleier
+Rod Woodson

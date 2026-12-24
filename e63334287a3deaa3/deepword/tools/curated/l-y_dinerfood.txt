@@ -1,0 +1,45 @@
+list: y_dinerfood
+# Name something on the menu at a diner
+
+[said]
+pancakes
+burger
+eggs
+--- 3
+milkshake
+french fries
+bacon
+waffles
+coffee
+french toast
+grilled cheese
+--- 10
+sausage
+omelette
+toast
+hash browns
+pie
+hot dog
+chicken
+steak
+sandwich
+soup
+salad
+club sandwich
+biscuits and gravy
+chicken tenders
+orange juice
+meatloaf
+blt
+mac and cheese
+steak and eggs
+onion rings
+--- 30
+
+[gem]
+patty melt
+disco fries
+corned beef hash
+monte cristo
+egg cream
+blue plate special

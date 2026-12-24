@@ -1,0 +1,39 @@
+list: y_withstrawberry
+# Name a food or drink made with strawberries or strawberry flavor
+
+[said]
+strawberry shortcake
+strawberry ice cream
+strawberry milk
+--- 3
+strawberry jam
+chocolate covered strawberries
+strawberry milkshake
+strawberry smoothie
+strawberry lemonade
+strawberry cake
+strawberry pie
+--- 10
+strawberry cheesecake
+strawberry yogurt
+fruit salad
+strawberry pop tarts
+strawberry starburst
+strawberry donut
+strawberries and cream
+strawberry cupcake
+strawberry parfait
+strawberry popsicle
+strawberry fanta
+strawberry salad
+strawberry acai refresher
+strawberry syrup
+twizzlers
+strawberry nesquik
+
+[gem]
+eton mess
+fraisier
+strawberry pretzel salad
+ichigo daifuku
+strawberry rhubarb pie

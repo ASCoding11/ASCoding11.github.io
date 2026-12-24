@@ -1,0 +1,43 @@
+list: y_g_oneword
+# Name a video game with just one word in its title (not counting The)
+
+[said]
+Minecraft
+Fortnite
+Tetris
+--- 3
+Roblox
+Terraria
+Splatoon
+Portal
+Undertale
+Overwatch
+Cuphead
+--- 10
+Snake
+Wordle
+Kirby
+Pong
+Minesweeper
+Celeste
+Asteroids
+Frogger
+Solitaire
+Galaga
+Bejeweled
+Overcooked
+Sims
+Subnautica
+Spore
+Centipede
+Uncharted
+Deltarune
+Factorio
+
+[gem]
+Lemmings
+Myst
+Breakout
+Joust
+Unpacking
+Peggle

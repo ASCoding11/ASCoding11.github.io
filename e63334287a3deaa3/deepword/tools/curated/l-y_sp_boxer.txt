@@ -1,0 +1,47 @@
+list: y_sp_boxer
+# Name a famous boxer or fighter
+
+[said]
+Muhammad Ali
+Manny Pacquiao
+George Foreman
+--- 3
+Sugar Ray Leonard
+Tyson Fury
+Joe Frazier
+Canelo Alvarez
+Sugar Ray Robinson
+Evander Holyfield
+Rocky Marciano
+--- 10
+Anthony Joshua
+Ryan Garcia
+Joe Louis
+Oscar De La Hoya
+Deontay Wilder
+Ronda Rousey
+Khabib Nurmagomedov
+Terence Crawford
+Lennox Lewis
+Oleksandr Usyk
+Israel Adesanya
+Laila Ali
+Claressa Shields
+Katie Taylor
+Jake LaMotta
+Marvin Hagler
+Roy Jones Jr
+Julio Cesar Chavez
+
+[lure]
+Georges St-Pierre
+Anderson Silva
+Amanda Nunes
+Naoya Inoue
+
+[gem]
+Vasyl Lomachenko
+Nicola Adams
+Teofilo Stevenson
+Archie Moore
+Amanda Serrano

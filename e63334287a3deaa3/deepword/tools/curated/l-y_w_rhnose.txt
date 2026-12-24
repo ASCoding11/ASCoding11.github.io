@@ -1,0 +1,43 @@
+list: y_w_rhnose
+# Name a word that rhymes with NOSE
+
+[said]
+Rose
+Toes
+Clothes
+--- 3
+Those
+Hose
+Goes
+Knows
+Shows
+Pose
+Froze
+--- 10
+Chose
+Bows
+Snows
+Grows
+Suppose
+Blows
+Flows
+Throws
+Rows
+Foes
+Prose
+Woes
+Tiptoes
+Rainbows
+Pros
+Glows
+Crows
+Oppose
+Compose
+
+[gem]
+Primrose
+Buffaloes
+Tuberose
+Decompose
+Mistletoes
+Volcanoes

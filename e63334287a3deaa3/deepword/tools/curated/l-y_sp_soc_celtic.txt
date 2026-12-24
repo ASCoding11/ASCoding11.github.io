@@ -1,0 +1,47 @@
+list: y_sp_soc_celtic
+# Name a soccer player from Scotland, Wales or Ireland
+
+[said]
+Gareth Bale
+Andrew Robertson
+Scott McTominay
+--- 3
+Aaron Ramsey
+Ryan Giggs
+George Best
+Roy Keane
+Robbie Keane
+John McGinn
+Kenny Dalglish
+--- 10
+Daniel James
+Ben Davies
+Kieran Tierney
+Billy Gilmour
+Séamus Coleman
+Darren Fletcher
+Ian Rush
+Harry Wilson
+Brennan Johnson
+Neco Williams
+Evan Ferguson
+Alex Ferguson
+Erin Cuthbert
+Katie McCabe
+Denis Law
+Joe Allen
+Caoimhín Kelleher
+Matt Doherty
+Che Adams
+Craig Gordon
+--- 30
+
+[gem]
+Billy Bremner
+John Charles
+Jim Baxter
+Pat Jennings
+Liam Brady
+Archie Gemmill
+Neville Southall
+Graeme Souness

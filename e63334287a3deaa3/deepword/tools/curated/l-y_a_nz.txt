@@ -1,0 +1,47 @@
+list: y_a_nz
+# Name an animal that lives in New Zealand
+
+[said]
+Kiwi
+Sheep
+Kea
+--- 3
+Penguin
+Dolphin
+Cow
+Bird
+Kakapo
+Seal
+Tuatara
+--- 10
+Dog
+Cat
+Weta
+Whale
+Duck
+Possum
+Deer
+Rabbit
+Gecko
+Shark
+Horse
+Goat
+Pig
+Frog
+Eel
+Sea lion
+Spider
+Sandfly
+Owl
+Lizard
+--- 30
+
+[gem]
+Takahe
+Moa
+Pukeko
+Tui
+Maui's dolphin
+Kaka
+Kereru
+Giant weta

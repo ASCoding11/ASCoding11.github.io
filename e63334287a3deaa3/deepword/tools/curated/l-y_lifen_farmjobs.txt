@@ -1,0 +1,53 @@
+list: y_lifen_farmjobs
+# Name a job someone can have on a farm or ranch
+
+[said]
+Farmer
+Rancher
+Farmhand
+--- 3
+Cowboy
+Milker
+Tractor driver
+Shepherd
+Beekeeper
+Dairy farmer
+Vet
+--- 10
+Egg collector
+Fruit picker
+Milkmaid
+Sheep shearer
+Animal feeder
+Harvester
+Planter
+Pig farmer
+Chicken farmer
+Horse trainer
+Stable boy
+Butcher
+Mechanic
+Gardener
+Farm manager
+Cattle rancher
+Crop picker
+Corn farmer
+Wheat farmer
+Manure shoveler
+--- 30
+
+[lure]
+Blacksmith
+Horseback riding instructor
+Scarecrow maker
+Truck driver
+
+[gem]
+Farrier
+Agronomist
+Crop duster
+Swineherd
+Ranch hand
+Combine operator
+Apiarist
+Cattle drover

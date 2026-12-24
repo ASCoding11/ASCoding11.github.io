@@ -1,0 +1,43 @@
+prompt: 3009 | Name a boy's name with five letters
+
+[said]
+James
+David
+Aiden
+--- 3
+Jacob
+Mason
+Jason
+Logan
+Lucas
+Tyler
+Brian
+--- 10
+Kevin
+Aaron
+Henry
+Caleb
+Ethan
+Peter
+Oscar
+Jesse
+Chris
+Simon
+Frank
+Isaac
+Harry
+Billy
+Brody
+Diego
+Danny
+Louis
+Bobby
+
+[gem]
+Hamza
+kenji
+aarav
+emile
+
+[drop]
+Adolf

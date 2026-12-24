@@ -1,0 +1,42 @@
+list: y_b_mystery
+# Name a mystery, detective or spooky book
+
+[said]
+Sherlock Holmes
+Nancy Drew
+The Hardy Boys
+--- 3
+Goosebumps
+Murder on the Orient Express
+And Then There Were None
+Coraline
+The Westing Game
+Scary Stories to Tell in the Dark
+The Boxcar Children
+--- 10
+Encyclopedia Brown
+The Hound of the Baskervilles
+A to Z Mysteries
+A Good Girl's Guide to Murder
+From the Mixed-Up Files of Mrs. Basil E. Frankweiler
+Cam Jansen
+Dracula
+The 39 Clues
+Harriet the Spy
+Holes
+The Mysterious Benedict Society
+Enola Holmes
+Death on the Nile
+Small Spaces
+Nate the Great
+One of Us Is Lying
+The Graveyard Book
+Murder Most Unladylike
+
+[gem]
+Chasing Vermeer
+The Egypt Game
+Bunnicula
+Wait Till Helen Comes
+The Thursday Murder Club
+Three Investigators

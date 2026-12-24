@@ -1,0 +1,45 @@
+list: y_endangered
+# Name an animal that is endangered or very rare
+
+[said]
+Panda
+Tiger
+Rhino
+--- 3
+Elephant
+Polar bear
+Gorilla
+Sea turtle
+Snow leopard
+Orangutan
+Whale
+--- 10
+Leopard
+Red panda
+Lion
+Cheetah
+Penguin
+Axolotl
+Koala
+White rhino
+Manatee
+Chimpanzee
+Jaguar
+Black-footed ferret
+California condor
+Pangolin
+Sloth
+Whooping crane
+Dolphin
+Monkey
+Sea otter
+
+[gem]
+Vaquita
+Kakapo
+Saola
+Aye-aye
+Okapi
+Gharial
+Hellbender
+Tasmanian devil

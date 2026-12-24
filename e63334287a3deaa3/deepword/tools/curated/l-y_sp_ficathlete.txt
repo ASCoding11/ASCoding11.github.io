@@ -1,0 +1,47 @@
+list: y_sp_ficathlete
+# Name a sportsperson or athlete from a movie, TV show, cartoon, book or game who is not real
+
+[said]
+Rocky Balboa
+Ted Lasso
+Lightning McQueen
+--- 3
+Happy Gilmore
+Harry Potter
+Forrest Gump
+Ricky Bobby
+Daniel LaRusso
+Adonis Creed
+Bobby Boucher
+--- 10
+Troy Bolton
+Hinata
+Apollo Creed
+Mario
+Air Bud
+Johnny Lawrence
+Charlie Conway
+Benny the Jet Rodriguez
+Isagi
+Kuroko
+Ivan Drago
+Bend It Like Beckham Jess
+Jamie Tartt
+Kageyama
+Roy Kent
+Little Mac
+Punch-Out King Hippo
+Smalls
+Charlie Brown
+Captain Tsubasa
+--- 30
+
+[gem]
+Roy Hobbs
+Casey at the Bat
+Sakuragi
+Willie Beamen
+Crash Davis
+Roy of the Rovers
+Clubber Lang
+Ginny Weasley

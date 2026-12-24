@@ -1,0 +1,45 @@
+list: y_a_oldtoy
+# Name a toy or game kids played with long ago, before video games
+
+[said]
+marbles
+yo-yo
+jacks
+--- 3
+jump rope
+doll
+hopscotch
+spinning top
+checkers
+Slinky
+teddy bear
+--- 10
+hula hoop
+chess
+ball
+kite
+rocking horse
+wooden blocks
+dominoes
+cards
+toy soldiers
+train set
+tag
+hide-and-seek
+jack-in-the-box
+Lincoln Logs
+Etch A Sketch
+dollhouse
+tic-tac-toe
+paper dolls
+Mr. Potato Head
+tiddlywinks
+--- 30
+
+[gem]
+whirligig
+hoop and stick
+cat's cradle
+Jacob's ladder
+cup and ball
+blind man's bluff

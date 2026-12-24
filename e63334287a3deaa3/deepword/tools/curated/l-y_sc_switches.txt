@@ -1,0 +1,44 @@
+list: y_sc_switches
+# Name something with a switch, a dial or a lever
+
+[said]
+light
+lamp
+TV
+--- 3
+car
+toaster
+fan
+stove
+radio
+flashlight
+oven
+--- 10
+airplane
+computer
+slot machine
+bathroom
+thermostat
+train
+washing machine
+microwave
+drill
+Xbox
+clock
+blender
+vacuum
+hair dryer
+robot
+power strip
+toilet
+crane
+
+[gem]
+safe
+submarine
+parking meter
+music box
+gumball machine
+Frankenstein's lab
+nuclear power plant
+railroad track

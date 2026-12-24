@@ -1,0 +1,47 @@
+list: y_sc_goldsilver
+# Name something made of gold or silver, or covered in it
+
+[said]
+ring
+necklace
+jewelry
+--- 3
+coin
+crown
+trophy
+medal
+watch
+earrings
+bracelet
+--- 10
+chain
+gold bar
+tooth
+spoon
+Oscar
+silverware
+treasure
+fork
+statue
+cup
+gold brick
+mask
+King Tut's mask
+quarter
+plate
+sword
+locket
+goblet
+belt buckle
+tiara
+--- 30
+
+[gem]
+leprechaun's pot of gold
+golden goose egg
+C-3PO
+Voyager Golden Record
+astronaut visor
+Fort Knox bars
+World Cup trophy
+gold leaf

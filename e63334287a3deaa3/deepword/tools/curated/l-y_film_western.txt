@@ -1,0 +1,42 @@
+list: y_film_western
+# Name a western movie or a movie with cowboys in it
+
+[said]
+Toy Story
+The Lone Ranger
+The Good, the Bad and the Ugly
+--- 3
+Rango
+Home on the Range
+True Grit
+Butch Cassidy and the Sundance Kid
+Toy Story 2
+Cowboys & Aliens
+Back to the Future Part III
+--- 10
+Spirit: Stallion of the Cimarron
+An American Tail: Fievel Goes West
+Tombstone
+The Magnificent Seven
+A Fistful of Dollars
+City Slickers
+Wild Wild West
+High Noon
+Dances with Wolves
+Shanghai Noon
+The Searchers
+For a Few Dollars More
+Stagecoach
+Annie Get Your Gun
+Once Upon a Time in the West
+The Shootist
+Calamity Jane
+Shane
+Rio Bravo
+
+[gem]
+Cat Ballou
+The Man Who Shot Liberty Valance
+Support Your Local Sheriff!
+Hidalgo
+Westworld

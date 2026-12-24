@@ -1,0 +1,46 @@
+prompt: 2235 | Name a rock, mineral or gem that starts with A, S or G
+
+[said]
+granite
+gold
+silver
+--- 3
+sandstone
+amethyst
+sapphire
+slate
+salt
+shale
+garnet
+--- 10
+geode
+gypsum
+aquamarine
+amber
+graphite
+agate
+gneiss
+schist
+soapstone
+sulfur
+andesite
+sunstone
+selenite
+gravel
+smoky quartz
+sedimentary rock
+galena
+alexandrite
+aluminum
+siltstone
+--- 30
+
+[gem]
+aventurine
+amazonite
+sodalite
+schorl
+goshenite
+greensand
+anthracite
+snowflake obsidian

@@ -1,0 +1,43 @@
+list: y_sp_wrestler
+# Name a pro wrestler
+
+[said]
+John Cena
+The Rock
+Roman Reigns
+--- 3
+The Undertaker
+Hulk Hogan
+Stone Cold Steve Austin
+Rey Mysterio
+Randy Orton
+Triple H
+Seth Rollins
+--- 10
+Cody Rhodes
+Ric Flair
+Kane
+Shawn Michaels
+Andre the Giant
+CM Punk
+AJ Styles
+Big Show
+Batista
+Becky Lynch
+Rhea Ripley
+The Miz
+Bret Hart
+Edge
+Randy Savage
+Bianca Belair
+Kofi Kingston
+Charlotte Flair
+
+[gem]
+Sting
+Mankind
+Iron Sheik
+Ricky Steamboat
+Yokozuna
+Goldust
+Rikishi

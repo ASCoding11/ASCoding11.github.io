@@ -1,0 +1,44 @@
+list: y_migratebirds
+# Name a bird that migrates (flies far away for the winter)
+
+[said]
+Goose
+Duck
+Robin
+--- 3
+Hummingbird
+Swallow
+Crane
+Swan
+Stork
+Arctic tern
+Snow goose
+--- 10
+Flamingo
+Pelican
+Eagle
+Hawk
+Falcon
+Warbler
+Oriole
+Finch
+Starling
+Seagull
+Osprey
+Penguin
+Albatross
+Sandpiper
+Heron
+Bluebird
+Cuckoo
+Swift
+
+[gem]
+Bar-tailed godwit
+Red knot
+Bobolink
+Amur falcon
+Bar-headed goose
+Sooty shearwater
+Blackpoll warbler
+Northern wheatear

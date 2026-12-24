@@ -1,0 +1,46 @@
+list: y_w_laugh
+# Name a word that means LAUGH
+
+[said]
+Giggle
+LOL
+Chuckle
+--- 3
+Haha
+Snicker
+Cackle
+LMAO
+Funny
+Joke
+Smile
+--- 10
+Snort
+Happy
+Hehe
+Crack up
+Cry
+Howl
+ROFL
+Tickle
+Grin
+Humor
+Roar
+Hilarious
+Dying
+Scream
+Smirk
+Cracking up
+Comedy
+Joy
+Wheeze
+Guffaw
+--- 30
+
+[gem]
+Chortle
+Titter
+Split your sides
+Cachinnate
+Whoop
+Bust a gut
+Hoot

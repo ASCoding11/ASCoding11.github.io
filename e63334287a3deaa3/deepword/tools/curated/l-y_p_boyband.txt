@@ -1,0 +1,41 @@
+list: y_p_boyband
+# Name a boy band or a girl group
+
+[said]
+One Direction
+BTS
+Backstreet Boys
+--- 3
+NSYNC
+Blackpink
+Spice Girls
+Jonas Brothers
+Little Mix
+Big Time Rush
+Fifth Harmony
+--- 10
+New Kids on the Block
+Destiny's Child
+The Jackson 5
+Stray Kids
+5 Seconds of Summer
+Twice
+Why Don't We
+TLC
+NewJeans
+The Wanted
+Boyz II Men
+98 Degrees
+The Supremes
+Katseye
+Westlife
+New Edition
+The Cheetah Girls
+
+[gem]
+The Monkees
+The Shirelles
+Menudo
+S Club 7
+Bananarama
+En Vogue

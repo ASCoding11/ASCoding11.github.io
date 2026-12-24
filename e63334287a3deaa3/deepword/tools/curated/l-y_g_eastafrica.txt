@@ -1,0 +1,37 @@
+list: y_g_eastafrica
+# Name a city or town in East Africa (like Kenya, Ethiopia or Tanzania)
+
+[said]
+Nairobi
+Addis Ababa
+Mogadishu
+--- 3
+Kampala
+Dodoma
+Dar es Salaam
+Mombasa
+Kigali
+Arusha
+Zanzibar
+--- 10
+Djibouti
+Asmara
+Juba
+Entebbe
+Bujumbura
+Kisumu
+Nakuru
+Eldoret
+Moshi
+Lalibela
+Malindi
+Hargeisa
+Gondar
+Jinja
+
+[gem]
+Lamu
+Axum
+Dire Dawa
+Massawa
+Iten

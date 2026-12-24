@@ -1,0 +1,41 @@
+list: y_sc_claythings
+# Name something made of clay, china or pottery
+
+[said]
+pot
+bowl
+plate
+--- 3
+mug
+vase
+flower pot
+brick
+teapot
+tile
+toilet
+--- 10
+sink
+tea cup
+piggy bank
+pottery
+statue
+dish
+doll
+ornament
+figurine
+pitcher
+cookie jar
+garden gnome
+beads
+jar
+pinch pot
+bathtub
+
+[gem]
+terracotta army
+cuneiform tablet
+clay pigeon
+ocarina
+roof tile
+mosaic
+amphora

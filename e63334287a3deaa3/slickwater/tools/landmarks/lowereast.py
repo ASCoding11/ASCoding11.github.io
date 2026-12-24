@@ -124,6 +124,8 @@ def tint(g):
         if m in seen.KIND and seen.KIND[m] < 7: v.setdefault(GROUP[seen.KIND[m]], []).append(l[i])
     q = {a: math.exp(np.mean(sorted(b)[-3:]) - l.max()) * USUAL[a] for a, b in v.items()}; t = sum(q.values()); a = max(q, key=q.get); return a, q[a] / t, bool(SR[k[0]][2]), q
 seenC = collections.Counter()
+# houses the City's lots call a church: the owner's name says Buddhist (PLUTO, `ownername`). They are old houses with a hall on the street floor (LE.TEMPLES draws it)
+TEMPLE = {'235 8', '271 55', '277 13', '279 62', '281 22', '282 78', '293 7', '293 17', '299 35', '310 38'}
 CHURCH = {'206 1', '470 13', '164 37', '292 8', '344 60'}      # real ones: Baxter, Broome, Mott, Forsyth and Pitt Street (lowereastchurch.js has four of them)
 
 # ---- the tiers of every building as the laser scan of 2017 measured them: [height, outline]; so a house steps down to its wings and courts at the back
@@ -164,7 +166,7 @@ for i, q in enumerate(B):
     f = read(TXT[lot]) if lot in TXT else None; hm = float(q[6][0]); year = int(p.get('yearbuilt') or 0)
     if f and f['new']: why['new, by the nomination'] += 1; continue
     # a tenement with a temple or a synagogue in it is a church to the City's list, and would be drawn as one tall blind window
-    pray = form == 'church' and float(p.get('numfloors') or 0) >= 3 and U[i].area < 420 and hm > 12 and lot not in CHURCH
+    pray = lot in TEMPLE or form == 'church' and float(p.get('numfloors') or 0) >= 3 and U[i].area < 420 and hm > 12 and lot not in CHURCH
     if pray: form = 'tenement'
     if form not in OLD and not (f and form not in ('church', 'school', 'theatre', 'civic', 'firehouse')) or re.search('glass|metal|panel', mat): why['form ' + form] += 1; continue
     if not pray and not f and (year > 1945 or p.get('bldgclass', 'C')[0] in 'MWYPQEGU'): why['late or public'] += 1; continue
@@ -180,7 +182,14 @@ for i, q in enumerate(B):
         P1 = plain(k0[1], 20); m0 = (P[F[0][1]] + P[(F[0][1] + 1) % len(P)]) / 2; F1 = fronts(P1, sk); F1 = [v for v in F1 if v[3] == F[0][3]] and F1
         near = [v for v in F1 or [] if v[3] == F[0][3] and v[2] > F[0][2] * .7 and np.hypot(*((P1[v[1]] + P1[(v[1] + 1) % len(P1)]) / 2 - m0)) < 2.5]
         if near: hm, P, F, more = k0[0], P1, [near[0]] + [v for v in F1 if v is not near[0]], k0[2]; seenC['stepped'] += bool(more)
-        else: hm = k0[0] if abs(k0[0] - hm) > 1.5 else hm; seenC['front lost'] += 1
+        else:       # its outline lost the front: a plain block behind the front, as deep as the part that has this height
+            a0, b0 = P[F[0][1]], P[(F[0][1] + 1) % len(P)]; e0 = (b0 - a0) / max(.1, np.hypot(*(b0 - a0))); n0 = np.array([-e0[1], e0[0]]); n0 = n0 if U[i].buffer(.3).contains(sg.Point((a0 + b0) / 2 + n0 * .8)) else -n0
+            best = max(((lambda R: (R.intersection(k0[1]).area * 2 - R.area - .5 * R.difference(U[i]).area, d, R))(sg.Polygon([a0, b0, b0 + n0 * d, a0 + n0 * d])) for d in np.arange(3, 45, 1.)), key=lambda q: q[0]); R = best[2]
+            if best[0] > .45 * k0[1].area:
+                P1 = ring(R); F1 = [v for v in fronts(P1, sk) or [] if v[3] == F[0][3]]; F1 = sorted(F1, key=lambda v: np.hypot(*((P1[v[1]] + P1[(v[1] + 1) % len(P1)]) / 2 - m0)))
+                if F1 and np.hypot(*((P1[F1[0][1]] + P1[(F1[0][1] + 1) % len(P1)]) / 2 - m0)) < .5: hm, P, F, more = k0[0], P1, F1[:1] + [v for v in fronts(P1, sk) if v[1] != F1[0][1]], [[y0, y1, q] for y0, y1, g in k0[2] for q in pieces(g.intersection(R) if y0 else g.difference(R))]; seenC['squared off'] += 1
+                else: hm = k0[0] if abs(k0[0] - hm) > 1.5 else hm; seenC['front lost'] += 1
+            else: hm = k0[0] if abs(k0[0] - hm) > 1.5 else hm; seenC['front lost'] += 1
     if not 6.5 < hm < 34: why['height'] += 1; continue
     w = F[0][2]
     if w > 46 or w < 3.2: why['wide' if w > 46 else 'narrow'] += 1; continue
@@ -239,7 +248,7 @@ for i, q in enumerate(B):
             e['b'].append([round(float(y0), 1), round(float(y1), 1), [round(float(v), 1) for a in Q1 for v in a], see])
     if nm: e['nm'] = nm
     if f.get('yr'): e['yr'] = f['yr']
-    out.append(dict(c=(c.x, c.y), s=F[0][3], blk=lot and lot.split()[0], w=n * fl, known=lot in TXT, r=[addr, round(float(q[1][0]), 1), round(float(q[1][1]), 1), [round(float(v), 1) for a in P for v in a], round(hm, 1), cc, fam, n, fl, 0, n // 2, 1, sides, hd, cn, fx, trim, y, rear, e]))
+    out.append(dict(i=i, c=(c.x, c.y), s=F[0][3], blk=lot and lot.split()[0], w=n * fl, known=lot in TXT, r=[addr, round(float(q[1][0]), 1), round(float(q[1][1]), 1), [round(float(v), 1) for a in P for v in a], round(hm, 1), cc, fam, n, fl, 0, n // 2, 1, sides, hd, cn, fx, trim, y, rear, e]))
 print(len(B), 'buildings,', len(out), 'houses,', sum(o['known'] for o in out), 'of them described in a nomination; left out:', dict(why))
 GR = collections.defaultdict(list)
 for o in out: GR[(int(o['r'][1] // 256), int(o['r'][2] // 256), o['s'], o['blk'])].append(o)
@@ -255,18 +264,15 @@ f = open(G + 'js/city/landmarks/lowereastdata.js', 'w')
 f.write("/* Made by tools/landmarks/lowereast.py from the City's lots and 3D model and the National Register's nominations. Don't edit: hand corrections stand in lowereast.js (LE.FIX). */\n(function () {\n  'use strict';\n  // [address, x, z of its cut, outline, height, wall, family, windows, storeys, 0, 0, 1, [front side, another side, its windows ..], window heads, cornice, extras, trim, year, sides on the yard, { nm: name in the cornice, yr: year in it }]\n  RP.LowerEast = { ROWS: [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ], TAKE: ' + json.dumps(got) + ' };      // TAKE: houses taken over from the older rows\n})();\n'); f.close()
 for k in (5, 6, 13, 14, 16): print(collections.Counter(o['r'][k] for o in out).most_common())
 
-def miss(f):      # how much of each house's ground is more than 2 m off the scan, seen from above
+shape = lambda a: sg.Polygon(np.array(a).reshape(-1, 2)).buffer(0)
+def miss():      # how much of each house's ground is more than 2 m off the scan, seen from above
     r = []
     for o in out:
-        i = int(shapely.STRtree(U).nearest(sg.Point(o['r'][1], o['r'][2]))); bad = tot = 0
-        for y, g in TIER[i]:
-            q = g.representative_point(); tot += g.area; bad += g.area * (abs(f(o, q) - y) > 2)
-        r.append(bad / max(tot, 1))
+        P = [(o['r'][4], shape(o['r'][3]))] + [(b[1], shape(b[2])) for b in o['r'][19].get('b', [])]; P.sort(key=lambda q: -q[0]); seen = sg.Polygon(); tot = good = 0
+        see = []
+        for y, g in P: see.append((y, g.difference(seen))); seen = seen.union(g)
+        for y, g in TIER[o['i']]: tot += g.area; good += sum(v.intersection(g).area for h, v in see if abs(h - y) <= 2)
+        r.append(1 - good / max(tot, 1))
     return np.array(r)
-def ours(o, q):
-    v = o['r'][4] if sg.Polygon(np.array(o['r'][3]).reshape(-1, 2)).buffer(0).contains(q) else 0.
-    for y0, y1, g, s in o['r'][19].get('b', []):
-        if sg.Polygon(np.array(g).reshape(-1, 2)).buffer(0).contains(q): v = max(v, y1)
-    return v
-k = miss(ours); print('of the houses\' ground', round(100 * k.mean()), '% is over 2 m off the scan; houses with more than a third off:', int((k > .33).sum())); print('worst:', [(o['r'][0], round(float(v), 2)) for v, o in sorted(zip(k, out), key=lambda q: -q[0])[:12]])
+k = miss(); print('of the houses\' ground', round(100 * k.mean()), '% is over 2 m off the scan; houses with more than a third off:', int((k > .33).sum())); print('worst:', [(o['r'][0], round(float(v), 2), o['r'][4], [(round(y, 1), round(g.area)) for y, g in TIER[o['i']]]) for v, o in sorted(zip(k, out), key=lambda q: -q[0])[:12]])
 print(dict(seenC)); print(len(Q), 'groups', os.path.getsize(G + 'js/city/landmarks/lowereastdata.js') // 1024, 'KB'); 

@@ -1,0 +1,47 @@
+list: y_sp_tourney
+# Name a tennis or golf tournament
+
+[said]
+Wimbledon
+US Open
+French Open
+--- 3
+Australian Open
+The Masters
+PGA Championship
+The Open
+Ryder Cup
+Miami Open
+Davis Cup
+--- 10
+Indian Wells
+Laver Cup
+The Players Championship
+Italian Open
+Madrid Open
+Cincinnati Open
+Canadian Open
+Presidents Cup
+Billie Jean King Cup
+Waste Management Phoenix Open
+Solheim Cup
+ATP Finals
+Arnold Palmer Invitational
+Monte-Carlo Masters
+WTA Finals
+Tour Championship
+Shanghai Masters
+Queen's Club Championships
+US Women's Open
+LIV Golf
+--- 30
+
+[gem]
+United Cup
+Six Kings Slam
+Citi Open
+Pebble Beach Pro-Am
+Halle Open
+Walker Cup
+Paris Masters
+Dubai Desert Classic

@@ -1,0 +1,43 @@
+list: y_pk_fire
+# Name a Fire-type or Dragon-type Pokémon
+
+[said]
+Charizard
+Charmander
+Rayquaza
+--- 3
+Charmeleon
+Dragonite
+Moltres
+Flareon
+Vulpix
+Arcanine
+Ninetales
+--- 10
+Ponyta
+Cyndaquil
+Garchomp
+Entei
+Torchic
+Blaziken
+Ho-Oh
+Reshiram
+Infernape
+Litten
+Fennekin
+Growlithe
+Dratini
+Chimchar
+Magmar
+Rapidash
+Scorbunny
+Typhlosion
+Fuecoco
+
+[gem]
+Torkoal
+Slugma
+Applin
+Litwick
+Druddigon
+Goomy

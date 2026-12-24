@@ -1,0 +1,46 @@
+list: y_colddrink
+# Name a drink you would have cold on a hot day
+
+[said]
+water
+lemonade
+soda
+--- 3
+iced tea
+slushie
+gatorade
+milkshake
+smoothie
+juice
+sprite
+--- 10
+iced coffee
+root beer
+kool-aid
+popsicle juice
+sparkling water
+dr pepper
+frappuccino
+pepsi
+powerade
+milk
+coconut water
+mountain dew
+fruit punch
+ginger ale
+capri sun
+arnold palmer
+boba
+pink lemonade
+arizona
+limeade
+--- 30
+
+[gem]
+horchata
+agua fresca
+ramune
+granita
+mango lassi
+egg cream
+switchel

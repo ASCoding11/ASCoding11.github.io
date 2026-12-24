@@ -1,0 +1,54 @@
+list: y_lifen_schooljobs
+# Name a job someone can have at a school (like teacher)
+
+[said]
+Teacher
+Principal
+Janitor
+--- 3
+Lunch lady
+Counselor
+Nurse
+Librarian
+Coach
+Bus driver
+Substitute teacher
+--- 10
+Vice principal
+Secretary
+Gym teacher
+Math teacher
+Art teacher
+Security guard
+Music teacher
+Science teacher
+Dean
+English teacher
+Teacher's aide
+Superintendent
+Receptionist
+History teacher
+Band teacher
+Crossing guard
+Tutor
+Spanish teacher
+Psychologist
+Office worker
+--- 30
+
+[lure]
+Hall monitor
+Professor
+Cook
+Athletic director
+IT guy
+
+[gem]
+Registrar
+Speech therapist
+Occupational therapist
+Choir director
+Groundskeeper
+School resource officer
+Truant officer
+Headmaster

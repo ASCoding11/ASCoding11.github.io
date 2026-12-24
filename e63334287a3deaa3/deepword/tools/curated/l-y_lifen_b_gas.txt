@@ -1,0 +1,56 @@
+list: y_lifen_b_gas
+# Name a brand or company you'd see at a gas station or a car shop: gas, oil, tires or car parts (like Shell)
+
+[said]
+Shell
+Exxon
+BP
+--- 3
+Chevron
+Mobil
+7-Eleven
+Michelin
+Goodyear
+AutoZone
+Speedway
+--- 10
+Circle K
+Texaco
+Citgo
+Sunoco
+Wawa
+Marathon
+Buc-ee's
+Jiffy Lube
+Firestone
+Valvoline
+Sheetz
+Love's
+Valero
+Pennzoil
+O'Reilly
+Bridgestone
+QuikTrip
+Phillips 66
+Casey's
+Conoco
+--- 30
+
+[lure]
+Cumberland Farms
+Arco
+Gulf
+AAA
+Advance Auto Parts
+Costco
+Maaco
+
+[gem]
+Sinclair
+WD-40
+Quaker State
+Kwik Trip
+Castrol
+Pilot
+Midas
+Meineke

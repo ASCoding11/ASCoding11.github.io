@@ -1,0 +1,47 @@
+list: y_w_waymove
+# Name a way to move from place to place (a verb, like RUN)
+
+[said]
+Walk
+Jump
+Skip
+--- 3
+Hop
+Crawl
+Jog
+Swim
+Fly
+Drive
+Dance
+--- 10
+Gallop
+Roll
+Climb
+Sprint
+Skate
+Slide
+Bike
+Leap
+Glide
+Ride
+Slither
+March
+Tiptoe
+Sneak
+Ski
+Hike
+Dash
+Stroll
+Dive
+Surf
+--- 30
+
+[gem]
+Saunter
+Amble
+Scamper
+Mosey
+Waddle
+Traipse
+Lope
+Somersault

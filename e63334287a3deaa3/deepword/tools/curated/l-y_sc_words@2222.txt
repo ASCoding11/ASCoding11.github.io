@@ -1,0 +1,49 @@
+prompt: 2222 | Name a science word that ends in -tion
+
+[said]
+evolution
+solution
+evaporation
+--- 3
+precipitation
+condensation
+radiation
+pollination
+reaction
+mutation
+reproduction
+--- 10
+adaptation
+acceleration
+friction
+respiration
+observation
+pollution
+conduction
+convection
+motion
+population
+digestion
+absorption
+reflection
+germination
+refraction
+combustion
+vaccination
+infection
+function
+extinction
+--- 30
+
+[gem]
+echolocation
+transpiration
+levitation
+hibernation
+sublimation
+crystallization
+constellation
+
+[add]
+conclusion
+hypertension
