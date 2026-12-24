@@ -175,6 +175,99 @@
     put('cloth', pad(0.62, 0.09, 0.34, 0.03, 0.01), 0, 0.48, 1.22, blk); for (i = 0; i < 4; i++) put('gloss', B.geos.cyl6, (i % 2 ? 1 : -1) * 0.27, 0, 1.22 + (i > 1 ? 1 : -1) * 0.13, blk, 0, { s: [0.04, 0.44, 0.04] });
     B.shade(x, y, z, 0.95, 1.15, yaw);
   };
+  // ------------------------------------------------------------------ the fixer's desk
+  // A banker's lamp, lit: a loaf of green glass lying along x over a brass stem. Its glass is paler over the bulb
+  var LOAF, NECK;
+  K.bankersLamp = function (x, y, z, yaw) {
+    var put = on(x, y, z, yaw), na = B.lite ? 5 : 12, nt = B.lite ? 6 : 14;
+    if (!LOAF) LOAF = K.quiet(function () {   // half a tube closed over at its ends, 1 long and 1 across, open below
+      var P = [], U = [], Q2 = [], I = [], i, j;
+      for (j = 0; j <= nt; j++) for (i = 0; i <= na; i++) {
+        var s = j / nt * 2 - 1, t = Math.sin(s * PI / 2), a = (i / na - 0.5) * PI, r = Math.pow(1 - Math.pow(Math.abs(t), 5), 0.5) * 0.5, g = 0.34 + 0.66 * Math.exp(-t * t * 2.4) * (0.35 + 0.65 * Math.cos(a));
+        P.push(t * 0.5, Math.cos(a) * r, Math.sin(a) * r); U.push(0, 0); Q2.push(g, g, g);
+        if (i < na && j < nt) { var o = j * (na + 1) + i, b = o + na + 1; I.push(o, o + 1, b + 1, o, b + 1, b); }
+      }
+      var g2 = new T.BufferGeometry(); g2.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g2.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g2.setAttribute('color', new T.Float32BufferAttribute(Q2, 3)); g2.setIndex(I); g2.computeVertexNormals(); return g2;
+    });
+    if (!NECK) NECK = K.quiet(function () { return new T.TubeGeometry(new T.CatmullRomCurve3([V3(0, 0.02, 0), V3(0, 0.15, -0.012), V3(0, 0.27, -0.004), V3(0, 0.335, 0.03), V3(0, 0.352, 0.062)]), B.lite ? 5 : 12, 0.0085, B.lite ? 4 : 7); });
+    put('metal', lathe('bfoot', [[0.9, 0], [1, 0.1], [0.98, 0.3], [0.72, 0.5], [0.4, 0.62], [0.24, 0.85], [0.2, 1]], 22), 0, 0, 0, BRASS, 0, { s: [0.088, 0.045, 0.088] }); put('metal', NECK, 0, 0, 0, BRASS);
+    put('metal', B.geos.sphere, 0, 0.352, 0.066, BRASS, 0, { s: [0.026, 0.022, 0.026] });
+    var o = { s: [0.275, 0.17, 0.15], pitch: 0.14, cls: 'flat' }; put('shade', LOAF, 0, 0.262, 0.07, C('#138f62'), 0, o); put('shade', LOAF, 0, 0.262, 0.07, WHITE, 0, { s: [0.269, 0.164, 0.144], pitch: 0.14, cls: 'flat', inside: true });
+    put('lamp', B.geos.cyl6, 0.07, 0.287, 0.068, WHITE, 0, { s: [0.026, 0.14, 0.026], roll: PI / 2, cls: 'flat' });
+    if (!B.lite) { put('metal', B.geos.cyl6, 0.06, 0.185, 0.085, BRASS, 0, { s: [0.003, 0.09, 0.003] }); put('metal', B.geos.sphere, 0.06, 0.182, 0.085, BRASS, 0, { s: [0.011, 0.014, 0.011] }); }
+  };
+  // a telephone with a dial, its handset across the cradle; its dial looks along yaw
+  var TEL;
+  K.telephone = function (x, y, z, yaw) {
+    var put = on(x, y, z, yaw), blk = C('#17130f'), i, a, s = 0.61; if (!TEL) TEL = K.quiet(function () {
+      // the body: rounded squares one over the other, each [up, half its width, half its depth, how far back]
+      var R = [[0, 0.097, 0.107, 0], [0.004, 0.104, 0.114, 0], [0.016, 0.104, 0.114, 0], [0.024, 0.098, 0.106, 0], [0.045, 0.09, 0.088, -0.012], [0.07, 0.075, 0.066, -0.026], [0.09, 0.064, 0.05, -0.036], [0.1, 0.057, 0.041, -0.04], [0.104, 0.046, 0.03, -0.04], [0.105, 0, 0, -0.04]], n = B.lite ? 12 : 28, P = [], U = [], I = [], j;
+      if (B.lite) R = [R[0], R[2], R[3], R[5], R[7], R[9]]; R.forEach(function (r) { for (j = 0; j < n; j++) { var q = j / n * 2 * PI, c = Math.cos(q), e = Math.sin(q); P.push(Math.sign(c) * Math.pow(Math.abs(c), 0.55) * r[1], r[0], r[3] + Math.sign(e) * Math.pow(Math.abs(e), 0.55) * r[2]); U.push(0, 0); } });
+      for (i = 0; i < R.length - 1; i++) for (j = 0; j < n; j++) { var o = i * n + j, p = i * n + (j + 1) % n; I.push(o, o + n, p + n, o, p + n, p); }
+      var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals();
+      return [g, new T.TubeGeometry(new T.CatmullRomCurve3([V3(-0.092, 0.128, 0), V3(-0.06, 0.148, 0), V3(0, 0.153, 0), V3(0.06, 0.148, 0), V3(0.092, 0.128, 0)]), B.lite ? 5 : 14, 0.0125, B.lite ? 5 : 9)];
+    });
+    put('gloss', TEL[0], 0, 0, 0, blk); put('gloss', TEL[1], 0, 0, -0.04, blk); if (!B.lite) [-1, 1].forEach(function (e) { put('gloss', pad(0.016, 0.05, 0.05, 0.007), e * 0.04, 0.12, -0.04, blk); });
+    [-1, 1].forEach(function (e) { put('gloss', lathe('telcup', [[0.6, 0], [0.96, 0.08], [1, 0.3], [0.8, 0.8], [0.45, 1]], 14), e * 0.094, 0.1, -0.04, blk, 0, { s: [0.028, 0.038, 0.028] }); });
+    var up = Math.cos(s), out = Math.sin(s), cy = 0.0585, cz = 0.0585, tilt = function (r, h) { return { pitch: s, s: [r, h, r] }; };   // (the dial's middle on the sloping front; up and out: the way that front looks)
+    put('gloss', lathe('teldial', [[1, 0], [1, 1], [0.96, 1.4], [0, 1.4]], 24), 0, cy, cz, blk, 0, tilt(0.043, 0.005)); put('paint', lathe('teldisc', [[1, 0], [1, 1], [0, 1]], 14), 0, cy + 0.007 * up, cz + 0.007 * out, CREAM, 0, tilt(0.0165, 0.0012));
+    for (i = 0; i < 10; i++) { a = (i + 1.4) / 12 * 2 * PI; var u = Math.sin(a) * 0.0308, v = Math.cos(a) * 0.0308; put('paint', B.geos.cyl6, u, cy + 0.0068 * up + v * out, cz + 0.0068 * out - v * up, C('#d9cfb8'), 0, tilt(0.0112, 0.0008)); }
+  };
+  // Polished wood has no joints: a piece's front lies inside one board of the planks' picture (LAID: where the good ones begin, metres).
+  // w along the grain, h across it (a wider piece shows its board a little larger), n: which board
+  var LAID = [0.121, 0.336, 0.559, 0.787, 1.682];
+  function oneBoard(w, h, n, o) { var k = Math.min(1, 0.196 / h), r = { uScale: w, vScale: h * k, uOff: M.hash2(n, 7) * 2, vOff: LAID[n % 5] + (0.218 - h * k) / 2 }, i; for (i in o) r[i] = o[i]; return r; }
+  // A partners' desk for the study: a leather top on two pedestals of drawers, front and back. The fixer sits at -z and looks at his
+  // door; his ledger lies beyond the blotter (it can be taken, so it is the mission's own: RP.Items.book)
+  K.fixersDesk = function (x, y, z) {
+    var put = on(x, y, z, 0), W1 = C('#8a5232'), W2 = C('#6d3f27'), LEA = C('#5d2a1c'), GRN = C('#1f4a37'), i, s, k = B.lite, bail = CU.bail || (CU.bail = K.quiet(function () { return new T.TorusGeometry(0.5, 0.085, k ? 3 : 5, k ? 5 : 11, PI); }));
+    function wood(w, h, d, r, lx, ly, lz, col, n, o) { put('timber', pad(w, h, d, r), lx, ly, lz, col, 0, oneBoard(w, h, n, o)); }
+    var PANE = [[0, 0.002], [0.012, 0.014], [0.05, 0.014], [0.056, 0]], big = { cls: 'shell' };
+    for (s = -1; s <= 1; s += 2) {
+      wood(0.63, 0.085, 1.05, 0.012, s * 0.78, 0.042, 0, W2, 0, big); wood(0.6, 0.026, 1.02, 0.01, s * 0.78, 0.096, 0, W1, 1); wood(0.565, 0.55, 0.985, 0.012, s * 0.78, 0.375, 0, W2, 2 + s, big);
+      K.casing('timber', frame(x, z, s * 1.0625, 0, s, 0), [[-0.4, y + 0.19], [0.4, y + 0.19], [0.4, y + 0.56], [-0.4, y + 0.56]], PANE, W1, true);
+    }
+    wood(2.16, 0.125, 1.04, 0.01, 0, 0.7, 0, W2, 2, big); wood(2.2, 0.018, 1.09, 0.008, 0, 0.642, 0, W1, 3);
+    wood(1.02, 0.45, 0.025, 0.006, 0, 0.42, 0.26, W2, 1); K.casing('timber', frame(x, z, 0, 0.2725, 0, 1), [[-0.4, y + 0.28], [0.4, y + 0.28], [0.4, y + 0.57], [-0.4, y + 0.57]], PANE, W1, true);   // (what hides his knees)
+    // the top: a moulded edge round four boards and the leather
+    K.run('timber', K.rect(x, z, 2.24, 1.13), y + 0.757, [[-0.03, 0], [0.006, 0.002], [0.016, 0.01], [0.022, 0.02], [0.022, 0.03], [0.014, 0.038], [0, 0.041]], W1, { cls: 'shell' });
+    for (s = -1; s <= 1; s += 2) {   // (one board before the leather and one behind it, one across each end)
+      var bk = B.bucket('timber', x, z, 'shell'), yt = y + 0.798, za = z + (s > 0 ? 0.565 : -0.395), zb = za - 0.17, xa = x + (s > 0 ? 0.895 : -1.12), xb = xa + 0.225, v0 = LAID[s + 1] + 0.024; B.quad(bk, V3(x - 1.12, yt, za), V3(x + 1.12, yt, za), V3(x + 1.12, yt, zb), V3(x - 1.12, yt, zb), [0.3, v0, 2.5, v0, 2.5, v0 + 0.17, 0.3, v0 + 0.17], W1);
+      v0 = LAID[s + 2] + 0.008; B.quad(bk, V3(xa, yt, z + 0.396), V3(xb, yt, z + 0.396), V3(xb, yt, z - 0.396), V3(xa, yt, z - 0.396), [0.2, v0, 0.2, v0 + 0.205, 1, v0 + 0.205, 1, v0], W1);
+    }
+    B.box('paint', x, y + 0.7985, z, 1.8, 0.0022, 0.8, 0, { col: GRN, ao: 0, cls: 'detail', noSides: true }); [[0, 0.37, 1.74, 0.006], [0, -0.37, 1.74, 0.006], [0.867, 0, 0.006, 0.734], [-0.867, 0, 0.006, 0.734]].forEach(function (q) { B.box('gold', x + q[0], y + 0.8002, z + q[1], q[2], 0.0012, q[3], 0, { ao: 0, cls: 'detail', noSides: true }); });   // green leather, a gilt line round it
+    for (s = -1; s <= 1; s += 2) {   // drawers: three in each pedestal, three in the frieze, a drop handle on each
+      var F = frame(x, z, 0, s * 0.4925, 0, s), G2 = frame(x, z, 0, s * 0.52, 0, s), L = [];
+      [-0.78, 0.78].forEach(function (u) { L.push([F, u, 0.118, 0.5, 0.182], [F, u, 0.312, 0.5, 0.16], [F, u, 0.484, 0.5, 0.142]); }); L.push([G2, -0.78, 0.66, 0.5, 0.085], [G2, 0, 0.66, 0.92, 0.085], [G2, 0.78, 0.66, 0.5, 0.085]);
+      L.forEach(function (q, n) {
+        var f = q[0], u = q[1], yy = y + q[2], w = q[3], h = q[4], c = W1.clone().multiplyScalar(0.94 + 0.12 * M.hash2(n, s + 3)), m = fp(f, u, yy + h / 2, 0.006), o = oneBoard(w, h, n + 9 + s); o.cls = 'detail'; B.geo('timber', pad(w, h, 0.024, 0.005), m.x, m.y, m.z, f.fyaw, 1, 1, 1, c, o);
+        if (!k) K.casing('timber', f, [[u - w / 2 + 0.014, yy + 0.014], [u + w / 2 - 0.014, yy + 0.014], [u + w / 2 - 0.014, yy + h - 0.014], [u - w / 2 + 0.014, yy + h - 0.014]], [[0, 0.017], [0.002, 0.0205], [0.006, 0.0205], [0.008, 0.017]], W2, true);
+        (w > 0.7 ? [-0.22, 0.22] : [0]).forEach(function (e) {
+          m = fp(f, u + e, yy + h * 0.6, 0.026); B.geo('metal', bail, m.x, m.y, m.z, f.fyaw, 0.062, 0.05, 0.05, BRASS, { roll: PI, cls: 'detail' });
+          [-1, 1].forEach(function (d) { var r = fp(f, u + e + d * 0.031, yy + h * 0.6, 0.021); B.geo('metal', B.geos.sphere, r.x, r.y, r.z, 0, 0.016, 0.016, 0.018, BRASS, { cls: 'detail' }); });
+        });
+      });
+    }
+    // his chair, pushed back and turned as he left it: buttoned leather, bent arms, a turned post on five feet
+    var ch = on(x + 0.06, y, z - 1.02, 0.42), o1 = oneBoard(0.6, 0.68, 3, { pitch: -0.13, cls: 'shell' });
+    ch('timber', pad(0.57, 0.05, 0.55, 0.02), 0, 0.395, 0, DARK, 0, oneBoard(0.57, 0.05, 1, big)); ch('paint', pad(0.55, 0.12, 0.53, 0.05, 0.03), 0, 0.465, 0, LEA, 0, { cls: 'shell' }); ch('timber', pad(0.6, 0.68, 0.075, 0.022), 0, 0.86, -0.318, DARK, 0, o1); ch('paint', pad(0.55, 0.62, 0.1, 0.045, 0.028), 0, 0.86, -0.252, LEA, 0, { pitch: -0.13, cls: 'shell' });
+    if (!k) for (i = 0; i < 11; i++) { var r0 = i < 4 ? 0 : i < 7 ? 1 : 2, n0 = r0 === 1 ? 3 : 4, c0 = i - [0, 4, 7][r0], hy = 1.0 - r0 * 0.13; ch('paint', B.geos.sphere, (c0 - (n0 - 1) / 2) * 0.125, hy, -0.252 - (hy - 0.86) * 0.131 + 0.071 - Math.pow((c0 - (n0 - 1) / 2) * 0.4, 2) * 0.024, C('#33150e'), 0, { s: [0.022, 0.022, 0.014], pitch: -0.13 }); }
+    var arm = CU.armrest || (CU.armrest = K.quiet(function () { return new T.TubeGeometry(new T.CatmullRomCurve3([V3(0, 0.76, -0.3), V3(0, 0.735, -0.18), V3(0, 0.7, 0.06), V3(0, 0.665, 0.17), V3(0, 0.58, 0.19), V3(0, 0.44, 0.12)]), k ? 7 : 18, 0.021, k ? 4 : 7); })); [-1, 1].forEach(function (e) { ch('timber', arm, e * 0.312, 0, 0, DARK, e * 0.03, { uScale: 1, vScale: 0.13, vOff: 0.38 }); ch('paint', pad(0.062, 0.034, 0.24, 0.015), e * 0.315, 0.738, -0.05, LEA, 0, { pitch: 0.14 }); });
+    ch('metal', lathe('cpost', [[0.7, 0], [0.72, 0.4], [1, 0.45], [1, 0.62], [0.6, 0.7], [0.55, 0.92], [1.7, 1]], 12), 0, 0.12, 0, C('#6d5326'), 0, { s: [0.045, 0.26, 0.045] });
+    var ft = CU.cfoot || (CU.cfoot = K.quiet(function () { return new T.TubeGeometry(new T.CatmullRomCurve3([V3(0, 0.2, 0), V3(0, 0.19, 0.1), V3(0, 0.13, 0.22), V3(0, 0.075, 0.3)]), k ? 3 : 8, 0.024, k ? 4 : 7); })); for (i = 0; i < 5; i++) { s = i * 1.2566 + 0.3; ch('timber', ft, 0, 0, 0, DARK, s, { uScale: 0.35, vScale: 0.15, vOff: 0.37 }); ch('metal', B.geos.sphere, Math.sin(s) * 0.3, 0.034, Math.cos(s) * 0.3, C('#6d5326'), 0, { s: [0.04, 0.068, 0.05] }); }
+    B.shade(x, y, z, 1.25, 0.66); B.shade(x + 0.06, y, z - 1.02, 0.42);
+    // what lies on it: his lamp, his telephone, a blotter with a letter begun, a pen, post, two more account books, his keys
+    var T0 = y + 0.8, top = on(x, T0, z, 0), cy8 = B.geos.cyl8;
+    function flat(u, v, w, d, a, h, t, c) { top('paint', B.geos.beam, u - Math.sin(a) * d / 2, h, v - Math.cos(a) * d / 2, c, a, { s: [w, t, d] }); }   // (its middle at u, v)
+    K.bankersLamp(x - 0.75, T0, z - 0.2, 0.12); K.telephone(x + 0.8, T0, z - 0.14, PI - 0.5);
+    flat(0, -0.2, 0.52, 0.37, 0.02, 0, 0.004, C('#a9b79b')); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { flat(q[0] * 0.225, -0.2 + q[1] * 0.15, 0.075, 0.075, 0.02, 0, 0.0055, LEA); });
+    [[-0.045, -0.2, 0.21, 0.297, 0.1, 0.0045], [0.5, 0.17, 0.215, 0.3, -0.35, 0], [0.485, 0.155, 0.21, 0.297, -0.12, 0.0018], [0.51, 0.16, 0.225, 0.115, 0.32, 0.0036, '#e3d3ae'], [0.47, 0.2, 0.225, 0.115, -0.7, 0.0054]].forEach(function (q) { flat(q[0], q[1], q[2], q[3], q[4], q[5], 0.0016, C(q[6] || '#efe7d2')); });
+    [['#274055', 0.05, 0.31, 0.235, 0.16], ['#5b4a2a', 0.038, 0.29, 0.215, -0.1]].forEach(function (b, n) { var h = n ? 0.05 : 0, c = C(b[0]); flat(-0.56, 0.24, b[2], b[3], b[4], h, 0.004, c); flat(-0.556, 0.24, b[2] - 0.014, b[3] - 0.012, b[4], h + 0.004, b[1] - 0.008, C('#e4d9bf')); flat(-0.56, 0.24, b[2], b[3], b[4], h + b[1] - 0.004, 0.004, c); });
+    top('gloss', lathe('pen', [[0.12, 0], [0.55, 0.08], [0.9, 0.3], [1, 0.55], [1, 0.95], [0.7, 1], [0, 1]], 8), 0.085, 0.0115, -0.12, C('#20120d'), 0.7, { s: [0.0062, 0.142, 0.0062], pitch: -PI / 2 }); top('gold', cy8, 0.085 - Math.sin(0.7) * 0.076, 0.0115, -0.12 - Math.cos(0.7) * 0.076, WHITE, 0.7, { s: [0.0136, 0.007, 0.0136], pitch: -PI / 2 });
+    top('metal', cy8, 0.4, 0, -0.3, BRASS, 0, { s: [0.075, 0.008, 0.075] }); top('gloss', cy8, 0.4, 0.008, -0.3, C('#1a2430'), 0, { s: [0.05, 0.036, 0.05] }); top('metal', cy8, 0.4, 0.044, -0.3, BRASS, 0, { s: [0.03, 0.01, 0.03] });
+    if (k) return;
+    top('metal', CU.key || (CU.key = K.quiet(function () { return new T.TorusGeometry(0.5, 0.05, 4, 14); })), 0.66, 0.002, 0.27, BRASS, 0, { s: [0.034, 0.034, 0.034], pitch: PI / 2 }); [0.5, 0.9, 1.5].forEach(function (a) { flat(0.66 + Math.sin(a) * 0.04, 0.27 + Math.cos(a) * 0.04, 0.007, 0.052, a, 0.0025, 0.002, C('#8b8a86')); });
+  };
   var VASE = [[0.42, 0], [0.5, 0.03], [0.4, 0.08], [0.78, 0.4], [0.95, 0.72], [0.82, 1], [0.48, 1.2], [0.44, 1.28], [0.62, 1.38], [0.56, 1.36]];
   function vase(x, y, z, s, kind, mat, col) { B.geo(mat || 'majolica', lathe('vase2', VASE, 16), x, y, z, 0, 0.17 * s, 0.24 * s, 0.17 * s, col || WHITE, { cls: 'detail', uScale: 4, vScale: 1.3 }); if (kind) RP.Flora.plant(kind, x, y + 0.29 * s, z, 1, 0.62 * s, 1.1, [1, 1, 1]); }
   function pedestal(x, y, z, h, kind) { fboxAt('dressed', x, y, z, 0.4, 0.12, CREAM); fboxAt('dressed', x, y + 0.12, z, 0.3, h - 0.2, CREAM); fboxAt('dressed', x, y + h - 0.08, z, 0.38, 0.08, CREAM); vase(x, y + h, z, 1.15, kind, 'dressed', CREAM); B.shade(x, y, z, 0.32); }

@@ -642,30 +642,15 @@
     K.room(cx, cz, 11.95, 8.95, 0, y - 0.5, y + fh, 0.34, [[-176, y + 1.4, 36.4, 5.5], [-170, y + 1.4, 36.4, 5.5], [-164, y + 1.4, 36.4, 5.5], [-164, y + 1.3, 17.6, 4.6], [-157.6, y + 1.3, 27, 4.8]]);
     // ---- inside the house: the hall and the study (what they look like: rooms.js). What stops you: the study's desk and
     // shelves, the hall's sofa, low table, sideboard and piano, and what stands along the walls
-    var brass = C('#b08a3e');
     B.box('lime', cx, y + fh - 0.05, cz, hx1 - hx0 - 0.3, 0.05, hz1 - hz0 - 0.3, 0, { col: C('#e9e0cd'), ao: 0, uvs: 3, cls: 'shell', bottom: true, noTop: true, noSides: true });
     K.keepDraws(0, function () { K.villaRooms(y + 0.05, fh - 0.1); }, 0.43);
     [[-168, 31.75, 0.65, 0.33, 0.4, 'wood'], [-160.6, 32.75, 1.1, 0.85, 1.0, 'wood'], [-181.25, 29.2, 0.45, 0.5, 0.85, 'cloth'], [-181.25, 32.8, 0.45, 0.5, 0.85, 'cloth'], [-181.42, 31, 0.3, 0.45, 0.7, 'wood'], [-158.5, 22.2, 0.24, 0.75, 0.9, 'wood'], [-167.1, 18.75, 0.2, 0.2, 1.5, 'stone'], [-160.8, 18.75, 0.2, 0.2, 1.5, 'stone'], [-173.6, 18.55, 0.65, 0.25, 0.9, 'wood'], [-167.3, 26, 0.27, 0.27, 3.5, 'stone'], [-162.4, 26, 0.27, 0.27, 3.5, 'stone'], [-167.1, 33.35, 0.75, 0.28, 0.48, 'cloth'], [-166.2, 22.3, 0.5, 0.5, 0.78, 'wood'], [-159.05, 19.1, 0.25, 0.25, 0.9, 'stone'], [-159.1, 34.95, 0.25, 0.25, 0.9, 'stone'], [-181, 27, 0.25, 0.25, 0.9, 'stone'], [-181, 35, 0.25, 0.25, 0.9, 'stone'], [-171.1, 27, 0.25, 0.25, 0.9, 'stone'], [-174, 21.9, 0.45, 0.45, 0.85, 'cloth'], [-158.85, 30.1, 0.1, 0.1, 1.6, 'metal']].forEach(function (q) {
       W.addBox({ x: q[0], z: q[1], y0: y, y1: y + q[4], hx: q[2], hz: q[3], yaw: 0, mat: q[5], cover: false, kind: 'furniture', see: true });
     });
-    // the study desk (the objective): a top on two pedestals of drawers, a green-shaded brass lamp, a chair behind it
-    var dk = C('#7a4a2e'), dk2 = C('#5f3823');
+    // the study desk (the objective), and what stands on it and behind it: rooms.js
     W.addBox({ x: -178, z: 20.2, y0: y, y1: y + 0.8, hx: 1.1, hz: 0.55, yaw: 0, mat: 'wood', cover: true, kind: 'desk' });
-    B.box('timber', -178, y + 0.74, 20.2, 2.2, 0.06, 1.1, 0, { col: dk, ao: 0, cls: 'detail', bottom: true, uvs: 1 });
-    [-0.78, 0.78].forEach(function (o) {
-      B.box('timber', -178 + o, y + 0.06, 20.2, 0.56, 0.68, 0.98, 0, { col: dk2, ao: 0.2, cls: 'detail', uvs: 1 });
-      for (var d = 0; d < 3; d++) { B.box('timber', -178 + o, y + 0.12 + d * 0.21, 20.2 + 0.495, 0.48, 0.17, 0.02, 0, { col: dk, ao: 0, cls: 'detail', uvs: 1 }); B.box('metal', -178 + o, y + 0.19 + d * 0.21, 20.2 + 0.51, 0.1, 0.02, 0.02, 0, { col: brass, ao: 0, cls: 'detail' }); }
-    });
-    B.box('timber', -178, y + 0.3, 19.72, 1.0, 0.44, 0.03, 0, { col: dk2, ao: 0, cls: 'detail', uvs: 1 });   // modesty panel
-    B.box('paint', -178, y + 0.801, 20.25, 0.9, 0.006, 0.55, 0, { col: C('#27402f'), ao: 0, cls: 'detail', noSides: true });   // blotter
-    B.box('metal', -178.75, y + 0.8, 20.0, 0.14, 0.02, 0.1, 0, { col: brass, ao: 0, cls: 'detail' });
-    B.box('metal', -178.75, y + 0.82, 20.0, 0.022, 0.26, 0.022, 0, { col: brass, ao: 0, cls: 'detail' });
-    B.box('paint', -178.75, y + 1.06, 20.06, 0.3, 0.09, 0.15, 0, { col: C('#2f6b4a'), ao: 0, cls: 'detail' });
-    B.box('lamp', -178.75, y + 1.045, 20.06, 0.24, 0.015, 0.1, 0, { cls: 'flat', ao: 0, bottom: true });
-    K.light(-178.7, y + 1.0, 20.2, 'desk');
-    B.box('paint', -178, y + 0.42, 19.3, 0.5, 0.06, 0.48, 0, { col: C('#2f4a3a'), ao: 0, cls: 'detail', bottom: true });   // chair: seat, back, legs
-    B.box('paint', -178, y + 0.48, 19.08, 0.5, 0.55, 0.05, 0, { col: C('#2f4a3a'), ao: 0, cls: 'detail' });
-    [[-0.21, -0.2], [0.21, -0.2], [-0.21, 0.2], [0.21, 0.2]].forEach(function (l) { B.box('timber', -178 + l[0], y, 19.3 + l[1], 0.045, 0.42, 0.045, 0, { col: dk2, ao: 0, cls: 'detail', noTop: true }); });
+    W.addBox({ x: -177.94, z: 19.18, y0: y, y1: y + 0.9, hx: 0.27, hz: 0.27, yaw: 0.42, mat: 'cloth', cover: false, kind: 'furniture', see: true });   // his chair
+    K.keepDraws(0, function () { K.fixersDesk(-178, y + 0.05, 20.2); }, 0.71); K.light(-178.72, y + 1.08, 20.08, 'desk');
     // bookshelves along the west wall: a case with six shelves of books
     W.addBox({ x: -181.5, z: 22, y0: y, y1: y + 2.4, hx: 0.25, hz: 3, yaw: 0, mat: 'wood', cover: false, kind: 'shelf' });
     var sh = C('#6b4229');

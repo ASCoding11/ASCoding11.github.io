@@ -12,11 +12,10 @@
   var T = THREE, M = RP.M, W = RP.W;
   var V = function (x, z, y) { return { x: x, z: z, y: y }; };
   function near(p, s, r) { return Math.hypot(p.pos.x - s.x, p.pos.z - s.z) < r && (s.y == null || Math.abs(p.pos.y - s.y) < 4); }
-  // the ledger on the study's desk: its own little mesh, so it can be gone once you have it
-  var BOOK = null;
+  // the ledger on the study's desk: its own little mesh, so it can be gone once you have it (the fixer sits at -z: he could read its title)
   function ledger(m) {
     if (m.book) return; var s = RP.map.spots.ledger;
-    m.book = new T.Mesh(BOOK || (BOOK = new T.BoxGeometry(0.5, 0.06, 0.36)), new T.MeshStandardMaterial({ color: RP.col('#6e1f24'), roughness: 0.6 })); m.book.position.set(-177.6, s.y - 0.02, 20.2); m.book.rotation.y = 0.2; RP.R.scene.add(m.book);
+    m.book = RP.Items.book('ledger'); m.book.position.set(-177.74, s.y, 20.38); m.book.rotation.y = Math.PI + 0.22; RP.R.scene.add(m.book);
   }
   function guard(type, x, z, yaw, opts) { return RP.AI.spawnGuard(type, { x: x, z: z, y: opts && opts.y, yaw: yaw || 0 }, opts); }   // (opts.y: a roof or tower top rather than the street)
   function pickup(kind, x, z, y) { RP.Run.pickup(kind, x, z, y); }
