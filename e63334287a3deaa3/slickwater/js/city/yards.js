@@ -78,14 +78,14 @@
   // the bus companies' yards on the far West Side: buses wall to wall, nose to the fence
   USE.buses = function (f) {
     var along = f.w >= f.d, A = along ? f.w : f.d, V = along ? f.d : f.w, full = f.full[0] / 100, n = Math.floor((A - 2) / 3.45), rows = V < 27 ? [[-V / 2 + 7.2, 0]] : V < 42 ? [[-V / 2 + 7.2, 0], [V / 2 - 7.2, PI]] : [[-V / 2 + 7.2, 0], [-V / 2 + 20.2, 0], [V / 2 - 7.2, PI]], f1 = f;
-    f.slab('asphalt', 0, 0, f.w, f.d, 0, { c: '#838c98' }); f.paint('cracks', 0, 0, f.w * 0.9, f.d * 0.9, 0, { p: 0.5 }); f.around({ h: 3.05, top: 'barb' }, 9, 0);
+    f.slab('asphalt', 0, 0, f.w, f.d, 0, { c: '#888d93' }); f.paint('cracks', 0, 0, f.w * 0.9, f.d * 0.9, 0, { p: 0.5 }); f.around({ h: 3.05, top: 'barb' }, 9, 0);
     rows.forEach(function (r, k) { for (var i = 0; i < n; i++) { var u = -A / 2 + 1 + (i + 0.5) * (A - 2) / n, p = along ? [u, r[0]] : [r[0], u], e = along ? [0, 1] : [1, 0], yaw = (along ? 0 : HP) + r[1]; if (f1.rnd() > (k === 1 && rows.length > 2 ? full * 0.6 : full) || [-5.4, 0, 5.4].some(function (m) { return !f1.free(p[0] + e[0] * m, p[1] + e[1] * m, 1.5); })) { f1.paint('oil', p[0], p[1], 1.6, 2.4, 0, { p: 0.6 }); continue; } f1.prop(3, p[0], p[1], yaw, 0, 0); f1.K.push(['low', p[0], p[1], 'bus']); } });
   };
   USE.parking = function (f) {   // (few: the yard beside the Arsenal in Central Park, for a handful of official cars: no booth, no signs)
     if (f.full && f.full[2] === 2) return USE.buses(f);
     var know = f.full, along = (f.w >= f.d) !== !!(know && know[1] && Math.min(f.w, f.d) > 8), A = along ? f.w : f.d, V = along ? f.d : f.w, T = along ? 0 : HP, few = Math.hypot(f.x - 474.5, f.z + 1432.5) < 12, full = few ? 0.2 : know ? know[0] / 100 : 0.35 + 0.55 * f.seed, rows = [], i, j, m, self = f, PB = 2.65;
     function at(u, v) { return along ? [u, v] : [v, u]; }
-    f.slab(f.seed < 0.5 ? 'patchy' : 'asphalt', 0, 0, f.w, f.d, 0, { c: f.seed < 0.5 ? '#8d929a' : '#838c98' });
+    f.slab(f.seed < 0.5 ? 'patchy' : 'asphalt', 0, 0, f.w, f.d, 0, { c: f.seed < 0.5 ? '#8d929a' : '#888d93' });
     if (V < 5.6) rows.push([0, 0, true]); else if (V < 11) rows.push([(along ? f.B : f.L) === 2 || (along ? f.F === 1 : f.R === 1) ? -V / 2 + 2.7 : V / 2 - 2.7, 1]); else if (V < 15.6) rows.push([-V / 2 + 2.7, 1]); else { m = Math.floor((V + 0.6) / 16); for (i = 0; i < m; i++) { var c = -V / 2 + (i + 0.5) * V / m, e = V / m / 2; rows.push([m > 1 && i ? c - e + 2.6 : -V / 2 + 2.7, 1], [m > 1 && i < m - 1 ? c + e - 2.6 : V / 2 - 2.7, -1]); } }
     var ends = f.F === 1 && !along ? 5.5 : 0, n = Math.floor((A - 1 - ends) / PB), u0 = -A / 2 + 0.5 + ((A - 1 - ends) - n * PB) / 2;
     rows.forEach(function (r, k) {
@@ -277,8 +277,10 @@
 
   // What the map calls grass and the flights show paved: school yards and playgrounds (assets/yards/paved.json, tools/yards/paved.py). The tile's ground takes the other kind before anything is planned
   function regrade(t) {
-    var A = ASPH[t.k], g = t.ground && t.ground.geometry; if (!A || !g) return; var D = g.attributes.aP.data.array, i, j, n = 0;
-    A.forEach(function (p) {
+    var A = ASPH[t.k], g = t.ground && t.ground.geometry; if (!g) return; var D = g.attributes.aP.data.array, i, j, n = 0;
+    // what is left between the walk and what stands on a lot is flags in New York, not tar (the parking lots, yards and sites bring their own ground)
+    for (i = 0; i < D.length; i += 6) if (D[i + 3] >> 8 === 3) { D[i + 3] = 256 + (D[i + 3] & 255); n++; }
+    (A || []).forEach(function (p) {
       var P = [], b = [1e9, 1e9, -1e9, -1e9], K = p[0]; for (i = 1; i < p.length; i += 2) { P.push([p[i] / 4, p[i + 1] / 4]); b = [Math.min(b[0], p[i] / 4), Math.min(b[1], p[i + 1] / 4), Math.max(b[2], p[i] / 4), Math.max(b[3], p[i + 1] / 4)]; }
       function inside(x, z, m) { if (x < b[0] - m || z < b[1] - m || x > b[2] + m || z > b[3] + m) return false; var c = false, k, l; for (k = 0, l = P.length - 1; k < P.length; l = k++) { var a = P[k], e = P[l]; if (a[1] > z !== e[1] > z && x < (e[0] - a[0]) * (z - a[1]) / (e[1] - a[1]) + a[0]) c = !c; if (m) { var dx = e[0] - a[0], dz = e[1] - a[1], u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(a[0] + dx * u - x, a[1] + dz * u - z) < m) return true; } } return c; }
       for (i = 0; i < D.length; i += 6) if ((D[i + 3] >> 8 === 4 || D[i + 3] >> 8 === 10) && inside(D[i] / 64 + 128, D[i + 2] / 64 + 128, 0.45)) { D[i + 3] = K * 256 + (D[i + 3] & 255); n++; }
