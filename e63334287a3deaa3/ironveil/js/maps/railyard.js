@@ -24,8 +24,12 @@
   const SET = [1, 3, 5];      // the tank wagons the charges go on (A, B, C)
   const CS = { x0: 53, x1: 59.4, z0: -42.5, z1: -38.5, top: 4.5, foot: { x: 50.3, z: -43.3 } };      // the coal stage: its deck, and the foot of its stair (up the north side, out of sight of the yard)
   /* where the men who come running end up once they have been to the fire: spread over the north yard, between you and the truck.
-     Most of them stare at the fire; one stands by the north wall with his back to whoever comes along it, and two watch the shed */
-  const HUNT = [[-16, -30.5, 0.4], [27, -36.8, 0.3], [-6, -36.5, 0.2], [11, -30, 0.1], [-28, -48.5, -1.6], [17, -36, 0.1], [3, -31, 0.2], [-36, -35.5, 1.5], [-50, -36, 1.2]];
+     They stare at the fire: whoever goes behind them low is noticed late */
+  const HUNT = [[-16, -30.5, 0.4], [27, -36.8, 0.3], [-6, -36.5, 0.2], [11, -30, 0.1], [17, -36, 0.1], [3, -31, 0.2]];
+  /* and the three who do not run to it: one walks the passage between the shed and the north wall, one the shed's south aisle (the cold
+     engine is between him and whoever takes the north one), one goes round the truck. Each walks away from you half the time. */
+  const KEEP = [['r', [[-32, -49.2], [-45, -49.2]]], ['r', [[-28, -35.6], [-49, -35.6]]], ['s', [[-47, -47.4], [-60.5, -47.2]]]];
+  const GLARE = 11;      // s after the last wagon has gone when nobody who is not already fighting sees further than a few metres: they have been looking into the blaze
   const FROM = [[-31, 27], [27, 28], [-31, 30], [29, 30], [-60, 20]];      // the breach, the gate, the west end
   let sent = [], shells = [], godByMe = false;      // not part of the saved state
   const inRect = (x, z, x0, z0, x1, z1, f) => Math.min(MO.smooth(x0 - f, x0, x), MO.smooth(x1 + f, x1, x), MO.smooth(z0 - f, z0, z), MO.smooth(z1 + f, z1, z));
@@ -73,29 +77,34 @@
      look round it, then spread out over the north yard. In the dark a man kept low is noticed later (drowsy) */
   function toTheFire(M, st) {
     const EN = MO.enemies, P = MO.player, go = (s, i) => { s.state = 'alert'; s.aware = 0; s.path = null; s.cover = null; s.seen.x = tankX(i % 6); s.seen.z = FT + (s.z > FT ? 3 : -3); s.searchT = 11 + (i % 5) * 2.5; s.dash = true; };
-    EN.queue.length = 0; let k = 0;
+    EN.queue.length = 0; EN.glareT = MO.time + GLARE; let k = 0; const kept = [];
     for (const s of EN.list) if (s.alive && s.mg) { s.state = 'idle'; s.aware = 0; }
-    for (const s of EN.list) if (s.alive && !s.mg) { s.post.drowsy = 0.55; if (Math.hypot(s.x - P.pos.x, s.z - P.pos.z) > 6) go(s, k++); }
-    for (let i = 0; i < HUNT.length && EN.alive() < 13; i++) { const f = FROM[i % FROM.length], h = HUNT[i], s = EN.spawn(i % 4 === 3 ? 's' : 'r', f[0] + (i % 3) - 1, f[1] + (i % 2), { face: h[2], drowsy: 0.55 }); s.post.x = h[0]; s.post.z = h[1]; go(s, i); }
+    for (const [kind, way] of KEEP) { const [x, z] = way[0], at = (s) => Math.hypot(s.x - x, s.z - z); if (at(P.pos) < 20) continue;      // (one who is there anyway, else a new man)
+      let s = EN.list.filter((q) => q.alive && !q.mg && q.kind === kind && !(q.downT >= 0) && kept.indexOf(q) < 0 && at(q) < 16).sort((a, c) => at(a) - at(c))[0] || EN.spawn(kind, x, z, { path: way, plain: true });
+      s.post.drowsy = 0.35; s.sharp = true; s.route = way; s.ri = 1; s.wait = 0; s.state = 'patrol'; s.aware = 0; s.path = null; s.cover = null; s.dash = false; kept.push(s); }
+    for (const s of EN.list) if (s.alive && !s.mg && kept.indexOf(s) < 0) { s.post.drowsy = 0.55; if (Math.hypot(s.x - P.pos.x, s.z - P.pos.z) > 6) go(s, k++); }
+    for (let i = 0; i < HUNT.length && EN.alive() < 12; i++) { const f = FROM[i % FROM.length], h = HUNT[i], s = EN.spawn(i % 4 === 3 ? 's' : 'r', f[0] + (i % 3) - 1, f[1] + (i % 2), { face: h[2], drowsy: 0.55 }); s.post.x = h[0]; s.post.z = h[1]; go(s, i); }
     EN.alerted = false; EN.inCombat = 0; for (const f of MO.squad.list) { f.target = null; f.scanT = 0.5; }      // (and ours hold their fire again until you are seen)
   }
   /* the checkpoint comes with the blast itself, wherever you stand, so nobody lays the third charge twice. Somewhere bad to come back in
      (near the fire or an enemy, in the lanes, off the ground) it is the foot of the coal stage instead */
   function safe(M, st) {
     const p = MO.player.pos, deck = p.y > CS.top - 0.3 && p.x > CS.x0, ok = deck || p.y < 0.3 && p.z < -29 && MO.phys.walkable(p.x, p.z) && !MO.enemies.list.some((s) => s.alive && Math.hypot(s.x - p.x, s.z - p.z) < 16);
+    MO.weapon.refill();      // (dying gives full ammunition, so living through it does too: Hale hands his over)
     M.checkpoint(ok ? { x: p.x, y: deck ? CS.top : 0, z: p.z, yaw: MO.player.yaw } : { x: CS.foot.x, z: CS.foot.z, yaw: 1.4 });
   }
   /* waiting on the coal stage has an end: two men are sent to its foot, then climb it (both called out first). Shoot them and two more
      are sent. Come down while they are on the stair and they turn round. enemy.js's `climb` walks them where the path grid has nothing */
+  const nearStage = (p) => p.x > CS.x0 - 9 && p.z < CS.z1 + 3 && p.z > WN;
   const STAIR = [[CS.foot.x, CS.foot.z], [58.4, CS.foot.z], [58.2, -41.4]];
   function comeUp(M, st, dt) {
-    const P = MO.player, up = P.pos.y > CS.top - 1, w = st.wait || 0, at = (t) => w < t && st.wait >= t, off = (q) => Math.hypot(q.x - CS.foot.x, q.z - CS.foot.z); if (up) st.wait = w + dt;
-    if (at(40) && !st.seen) M.say(WHO, 'We cannot stay up here. The truck will not wait all night.', 4);
-    if (at(90)) { sent = MO.enemies.list.filter((q) => q.alive && !q.mg && q.perch === undefined && !(q.downT >= 0)).sort((a, c) => off(a) - off(c)).slice(0, 2);
+    const P = MO.player, up = P.pos.y > CS.top - 1, w = st.wait || 0, still = up || nearStage(P.pos), at = (t) => w < t && st.wait >= t, off = (q) => Math.hypot(q.x - CS.foot.x, q.z - CS.foot.z); if (still) st.wait = w + dt;
+    if (still && at(30) && !st.seen) M.say(WHO, 'We cannot stay here. Go to the truck, behind the engine shed. Keep low.', 4.5);
+    if (still && at(90)) { sent = MO.enemies.list.filter((q) => q.alive && !q.mg && q.perch === undefined && !(q.downT >= 0)).sort((a, c) => off(a) - off(c)).slice(0, 2);
       sent.forEach((q, i) => { q.state = 'alert'; q.path = null; q.cover = null; q.aware = 0; q.dash = true; q.seen.x = CS.foot.x - 1.5 - i; q.seen.z = CS.foot.z + (i ? 1.5 : -1.5); q.searchT = 200; }); if (sent.length) M.say('Pvt. Hale', 'Two of them are coming this way.', 3.5); }
-    if (at(126) && sent.some((q) => q.alive)) { M.say('Pvt. Hale', 'They are coming up the stair!', 3.5); MO.audio.play('whistle', { x: CS.foot.x, y: 1.5, z: CS.foot.z, vol: 0.7 }); }
+    if (still && at(126) && up && sent.some((q) => q.alive)) { M.say('Pvt. Hale', 'They are coming up the stair!', 3.5); MO.audio.play('whistle', { x: CS.foot.x, y: 1.5, z: CS.foot.z, vol: 0.7 }); }
     if (st.wait >= 130 && up) for (const q of sent) if (q.alive && !q.climb && !(q.downT >= 0) && off(q) < 9) { q.climb = true; q.perch = CS.top; q.nade = 0; q.dash = false; q.path = null; q.cover = null; }
-    for (const q of sent) if (q.alive && q.climb && !q.path && !q.los) {      // the rest of the stair, up to you or back down
+    for (const q of sent) if (q.alive && q.climb && !q.path && (!q.los || !up)) {      // the rest of the stair, up to you or back down
       const k = q.y < 0.1 && q.x < CS.foot.x + 0.6 ? 0 : q.x < 57.8 ? 1 : 2;
       if (up) { if (k < 2 || Math.hypot(q.x - STAIR[2][0], q.z - STAIR[2][1]) > 0.6) { q.path = STAIR.slice(k).map((a) => ({ x: a[0], z: a[1] })); q.pi = 0; } }
       else if (k) { q.path = STAIR.slice(0, k).reverse().map((a) => ({ x: a[0], z: a[1] })); q.pi = 0; } else { q.climb = false; q.perch = undefined; q.searchT = 0; } }
@@ -131,7 +140,7 @@
     id: 'railyard', num: 3, light: 'fire', seed: 7212, title: 'Rail Yard', place: 'Normandy, 7 June 1944', stamp: 'Normandy, France. 7 June 1944, 01:20',
     line: 'A fuel train with steam up, bound for their tanks. Three charges on one fuse: the first one you set starts it burning. Then get to the truck.',
     views: [[-21, 1.7, -4.6, 40, 2.6, -6.8], [61, 1.9, 2.5, 47, 3.0, -8], [-27, 1.75, -35.5, -52, 2.2, -41]],
-    paint: paint, flow: [0, 0], get exitLabel() { return MO.mission.state_().blown ? 'Truck' : 'Coal stage'; }, get exitTitle() { return MO.mission.state_().blown ? 'Get to the truck behind the engine shed' : 'Climb the coal stage by the north gate'; }, exitHold: true, par: [540, 720],
+    paint: paint, flow: [0, 0], get exitLabel() { return MO.mission.state_().phase === 'out' ? 'Truck' : 'Coal stage'; }, get exitTitle() { const st = MO.mission.state_(); return st.phase === 'out' ? 'Get to the truck behind the engine shed' : st.foot && !st.blown ? 'Climb the stair' : 'Climb the coal stage by the north gate'; }, exitHold: true, par: [540, 720],
     via: [[-35, 26], [27, 24], [-26, -8], [-24, -39], [-44, -45]],
     mapNotes: [[-41, -39, 'Engine shed'], [TRUCK.x, TRUCK.z, 'Truck'], [22, -10, 'Fuel train'], [-46, 20.6, 'Signal box'], [27, 25.5, 'Gate'], [-31, 25.5, 'Breach'], [-18, -43.5, 'Water tower'], [47, -54, 'North gate'], [56, -36.5, 'Coal stage'], [-35, 67, 'Start']],
     build: (b, L, rnd) => {
@@ -172,14 +181,14 @@
       PR.lamp(b, -38.5, 21.8, Math.PI, 5.0); PR.crates(b, -20, 21.5, 0.1, 4); PR.sleeperStack(b, 2, 21, 0.2, 5); PR.barrel(b, 14, 22.5); PR.barrel(b, 14.6, 22.0, 'paint_red'); PR.jerry(b, 15.2, 22.8, 0.6);
       PR.brazier(b, -12, 7);
       PR.lamp(b, 4, 7.2, 0, 5.2); PR.lamp(b, 40, 1.2, 0, 5.2); PR.lamp(b, -36, -10.8, Math.PI, 5.2); PR.lamp(b, 22, -17.2, 0, 5.2); PR.lamp(b, 50.5, -11.5, Math.PI, 5.2);
-      // --- the north side: water tower, engine shed, coal, the foreman's hut, a parked truck
+      // --- the north side: water tower, engine shed, coal, the foreman's hut, two piles of sleepers (a parked truck until 23 December 2026: it was taken for THE truck)
       PR.waterTower(b, -18, -43.5, Math.PI);
       PR.shed(b, SHED[0], SHED[1], SHED[2], SHED[3], 6.6, [['e', -39, 4.6, 5.2], ['n', -44, 2, 2.4], ['s', -48, 2, 2.4]], [[-30, -39], [-41, -39], [-52, -39]]);
       for (let i = 0; i < 3; i++) PR.table(b, -33 - i * 7, -43.6, 0);
       PR.crates(b, -55.5, -35, 0.2, 4); PR.barrel(b, -26.6, -44); PR.barrel(b, -27.3, -43.6, 'paint_red'); PR.sleeperStack(b, -30.5, -35.2, 0, 4);
       PR.loco(b, -42, -39, {});      // a cold engine in for repairs: the shed's two aisles run either side of it
       PR.coalHeap(b, 2, -40, 2.6); PR.coalHeap(b, 9, -41, 2.2); PR.coalHeap(b, 15.5, -40.5, 2.4);
-      PR.hut(b, 30, -41, 0, 7, 4.5, [0]); PR.truck(b, 38, -46.5, Math.PI / 2 + 0.1); PR.sleeperStack(b, 22, -33, 0.3, 6); PR.crates(b, 44, -36, 0.4, 5);
+      PR.hut(b, 30, -41, 0, 7, 4.5, [0]); PR.sleeperStack(b, 37, -46.4, 0.12, 6); PR.sleeperStack(b, 40, -46.2, -0.2, 4); PR.sleeperStack(b, 22, -33, 0.3, 6); PR.crates(b, 44, -36, 0.4, 5);
       PR.lamp(b, -21, -33.2, 0, 4.0); PR.lamp(b, 8.5, -35.5, Math.PI, 5.2);
       coalStage(b);
       // --- floodlights round the yard: dark until the alarm
@@ -254,7 +263,8 @@
       const L = MO.level, P = MO.player; shells.length = 0; sent = []; if (godByMe) { P.god = false; godByMe = false; }
       for (const n of L.mg) n.s = MO.enemies.list.find((s) => s.mg && Math.hypot(s.x - n.x, s.z - n.z) < 1.5) || null;
       ['Hale', 'Marsh'].forEach((n, i) => MO.squad.add(n, P.pos.x + 1.6 + i * 1.4, P.pos.z + 1.6));
-      st.blown = !!st.blown && M.done >= 3; scorch(st.blown, TANKS.map((_, i) => i)); st.go = 0; st.failT = 0; st.cut = false; st.seen = false; st.wait = 0; st.outT = st.blown ? 0.1 : 0; st.phase = st.blown ? 'out' : 'set'; L.exit = st.blown ? { x: TRUCK.x + 3.9, z: TRUCK.z } : { x: CS.foot.x, z: CS.foot.z };
+      st.blown = !!st.blown && M.done >= 3; scorch(st.blown, TANKS.map((_, i) => i)); st.go = 0; st.failT = 0; st.cut = false; st.eyes = false; st.busy = 0; st.calm = 0; st.seen = false; st.wait = 0; st.outT = st.blown ? 0.1 : 0; st.phase = st.blown ? 'out' : 'set'; st.foot = false; L.exit = st.blown ? { x: TRUCK.x + 3.9, z: TRUCK.z } : { x: 56.6, z: -40.4, y: CS.top, foot: CS.foot };      // (the way out is up on the deck; its foot is what the path grid knows)
+     
       if (st.clockOn && !st.blown) st.clock = Math.max(st.clock || 0, 90);      // back from a checkpoint with the fuse burning: a fair minimum
       setFloods(!!st.alarm && !st.blown); MO.hud.clock('');
     },
@@ -273,24 +283,37 @@
         st.cpIn = true; M.checkpoint({ x: P.pos.x, z: P.pos.z, yaw: P.yaw }); }
       // --- the alarm: floodlights, the whistle, and the first of the help from outside
       if (!st.alarm && EN.alerted) { st.alarm = true; setFloods(true); A.play('alarm', { x: 40, y: 5, z: -30, vol: 0.8 }); A.play('whistle', { x: P.pos.x + 20, y: 3, z: P.pos.z - 10, vol: 0.8, delay: 0.6 });
-        MO.hud.msg(MO.T('Floodlights!')); EN.fetch(L.gates, () => EN.wave(2, 1, L.gates)); M.say(WHO, 'They know you are in the yard. Keep the wagons between you and them.', 4.5); }
+        MO.hud.msg(MO.T('Floodlights!')); EN.fetch(L.gates, () => EN.wave(2, 1, L.gates)); MO.hud.quiet(); M.say(WHO, 'They know you are in the yard. Keep the wagons between you and them.', 4.5); }
       // --- the fuse
       if (st.clockOn && !st.blown) { st.clock -= dt; const s = Math.max(0, Math.ceil(st.clock)), mm = Math.floor(s / 60), ss = s % 60;
         if (!st.go) MO.hud.clock(MO.T('Fuse: {t}', { t: mm + ':' + (ss < 10 ? '0' : '') + ss }));
         if (st.clock <= 0) { const all = M.done >= 3; blast(M, st, all); if (!all) { st.failT = 1.6; }
           else { MO.hud.quiet(); M.say('Pvt. Hale', 'There she goes!', 3); st.phase = 'boom'; st.outT = 4.5; safe(M, st); } } }
+      // --- at the foot of the coal stage and not climbing: said again, and what to do comes up
+      if (M.done >= 3 && !st.up && !st.blown && P.alive) { const near = Math.hypot(P.pos.x - CS.foot.x, P.pos.z - CS.foot.z) < 6 || nearStage(P.pos) && P.pos.y > 0.3; if (near !== !!st.foot) { st.foot = near; M.objective(); } const w = st.footT || 0; if (near) st.footT = w + dt;
+        if (near && (w < 3 && st.footT >= 3 || w < 15 && st.footT >= 15 || w < 35 && st.footT >= 35)) M.say(WHO, 'Climb the stair! Up on the deck, all of you.', 3.5); }
       // --- all three set and up on the coal stage: a moment to turn round and watch
       if (M.done >= 3 && !st.up && !st.blown && P.alive && P.pos.y > CS.top - 0.3 && P.pos.x > CS.x0 - 1 && P.pos.z < CS.z1 + 1) { st.up = true; MO.hud.quiet(); st.clock = Math.min(st.clock, 5);
         M.say(WHO, 'Heads down and look south. Any second now.', 3.5); }
       // --- the last wagon has gone: the lights are out, and the truck is at the other end of the yard
       if (st.outT > 0) { st.outT -= dt; if (st.outT <= 0) { st.phase = 'out'; st.wait = 0; L.exit = { x: TRUCK.x + 3.9, z: TRUCK.z }; if (st.alarm) MO.hud.msg(MO.T('The floodlights are out')); toTheFire(M, st); M.objective(); MO.hud.quiet();
-        M.say(WHO, 'They are all running to the fire, and it is dark. Stay low along the north wall and walk out past them. The truck is behind the engine shed.', 7); } }
-      if (st.phase === 'out' && !st.seen && EN.alerted) { st.seen = true; EN.wave(3, 1, [{ x: -31, z: 27 }, { x: 27, z: 28 }]); MO.hud.wave(MO.T('Reinforcements')); M.say(WHO, 'They have seen you! More of them at the south wall. Get to that truck!', 4.5); }
+        M.say(WHO, 'They are looking into the fire: for a few seconds they cannot see you. Down the stair and go! The truck is behind the engine shed.', 6.5); } }
+      if (st.phase === 'out' && !st.eyes && EN.glareT && MO.time > EN.glareT) { st.eyes = true; if (!EN.alerted) M.say(WHO, 'They can see in the dark again. Keep low, and wait till a man turns his back.', 4.5); }
+      if (st.phase === 'out' && !st.seen && EN.alerted) { st.seen = true; EN.wave(2, 1, [{ x: -58.6, z: -30.6, r: 0.7 }]); EN.wave(1, 0, [{ x: -31, z: 27 }]);      // (round the shed's west end, to the truck; one from the town)
+        MO.hud.wave(MO.T('Reinforcements')); M.say(WHO, Math.hypot(P.pos.x - TRUCK.x, P.pos.z - TRUCK.z) < 50 ? 'They have seen you! Get behind something and shoot the men by the truck!' : 'They have seen you! Get behind something!', 4.5); }
       if (st.failT > 0) { st.failT -= dt; if (st.failT <= 0) M.fail('The fuse burned down before all three charges were set.'); }
       // --- somebody who stays up there: a word after 40 s; after 90 two of them are sent to look; 40 s later those two come up
       if (st.phase === 'out' && P.alive) comeUp(M, st, dt);
       // --- the truck: reach it and it goes, the yard burning behind you
-      if (st.phase === 'out' && P.alive && !st.go && Math.hypot(L.exit.x - P.pos.x, L.exit.z - P.pos.z) < 2.8) {
+      const there = st.phase === 'out' && P.alive && !st.go && Math.hypot(L.exit.x - P.pos.x, L.exit.z - P.pos.z) < 2.8;
+      /* not with men shooting at it: whoever is fighting within 14 m of it, or within 30 m and has just had you in sight, holds it up (for 45 s in all at most) */
+      const busy = there && st.busy < 45 && EN.list.some((s) => { const d = Math.hypot(s.x - L.exit.x, s.z - L.exit.z); return s.alive && s.state === 'combat' && !s.mg && !(s.downT >= 0) && (d < 14 || d < 30 && MO.time - s.seen.t < 2.5); });
+      if (busy) { if (!st.busy) M.say(DRV, 'I cannot drive with them shooting at us! Stop them first!', 3.5);
+        /* whoever is close by with the truck between you comes round it (23 December 2026: two of them stood behind it firing at Hale and Marsh till the wait was over, and you got well again beside it) */
+        if (Math.floor(st.busy / 2.5) !== Math.floor((st.busy + dt) / 2.5)) for (const s of EN.list) if (s.alive && s.state === 'combat' && !s.mg && !s.los && !(s.downT >= 0) && Math.hypot(s.x - P.pos.x, s.z - P.pos.z) < 16) { s.cover = null; s.dash = false; s.seen.x = P.pos.x; s.seen.z = P.pos.z; s.seen.t = MO.time; s.onto = MO.time + 2.7; s.goTo(P.pos.x, P.pos.z); }
+        if (st.busy < 9 && st.busy + dt >= 9) EN.wave(2, 1, [{ x: -58.6, z: -30.6, r: 0.7 }]);      // (standing there and leaving the shooting to the others does not get you away: two more)
+        st.busy += dt; st.calm = 3; } else if (there && st.calm > 0) st.calm -= dt;      // (and once there has been shooting, three quiet seconds before it goes)
+      if (there && !busy && !(st.calm > 0)) {
         st.go = 6.2; if (!P.god) { P.god = true; godByMe = true; } MO.hud.clock(''); M.say(DRV, 'In! Get in, go!', 2.5); }
       /* the way out (December 2026): the last thing you see is the yard from above its north side, burning, drawing away */
       if (st.go > 0 || st.cut) { const u = 6.2 - Math.max(0, st.go), f = document.getElementById('fade'), k = MO.sat((u - 1.7) / 4.5), c = MO.R.camera; f.classList.toggle('on', u > 0.9 && u < 1.8);
@@ -299,7 +322,7 @@
       // --- the blast's bombs, one after another along the train
       for (let i = shells.length - 1; i >= 0; i--) { const q = shells[i]; q.t -= dt; if (q.t > 0) continue; shells.splice(i, 1);
         fireball(q.x, q.z); A.play('explosion', { x: q.x, y: 2, z: q.z, vol: 1 });
-        const d = Math.hypot(q.x - P.pos.x, q.z - P.pos.z); if (d < 15) P.damage(230 * (1 - d / 15), q.x, q.z);
+        const d = Math.hypot(q.x - P.pos.x, q.z - P.pos.z); if (d < 15) P.damage(230 * (1 - d / 15), q.x, q.z, 'blast');
         for (const s of EN.list) { const ds = Math.hypot(s.x - q.x, s.z - q.z); if (s.alive && ds < 11) s.hit(300, false, s.x - q.x, s.z - q.z, false, { x: q.x, y: 1, z: q.z, f: 6 + 5 * (1 - ds / 11), kind: 'blast' }); } }
     },
     ambient: (M, dt, st) => {      // the engine idles with steam up: smoke from the chimney, wisps at the cylinders, now and then a hiss
@@ -311,9 +334,9 @@
         if (Math.random() < 0.3) { const c = s.cyl[Math.random() < 0.5 ? 0 : 1];
           MO.fx.smoke.add({ x: c.x, y: c.y, z: c.z, vx: (Math.random() - 0.5) * 0.6, vy: 0.4 + Math.random() * 0.4, vz: (c.z - FT) * 0.8, life: 2 + Math.random() * 1.5, size: 0.35, grow: 0.8, r: 0.16, g: 0.17, b: 0.18, a: 0.32, drag: 0.8, spin: (Math.random() - 0.5) * 0.6, fade: 1 }); } }
       if (st.hissT <= 0) { st.hissT = 5 + Math.random() * 5; if (!st.blown) MO.audio.play('fuse', { x: s.cyl[0].x, y: 1, z: s.cyl[0].z, vol: 0.45, pitch: 0.55 }); }
-      const g = L.mg[0].s; if (g && g.alive && g.mg && !st.mgSaid && g.state === 'combat') { st.mgSaid = true; M.say(WHO, 'Machine gun at the engine end, right down that lane! Use the sleeper piles and the gaps.', 4.5); }
+      const g = L.mg[0].s; if (g && g.alive && g.mg && !st.mgSaid && !st.blown && g.state === 'combat') { st.mgSaid = true; M.say(WHO, 'Machine gun at the engine end, right down that lane! Use the sleeper piles and the gaps.', 4.5); }
     },
-    cpLine: 'You go back in from your last charge.', startLine: 'You go back in from the gardens.',
+    get cpLine() { const M = MO.mission; return M.done >= 3 && M.state_().blown ? 'You come back in just after the blast.' : M.done ? 'You go back in from your last charge.' : 'You go back in from inside the wall.'; }, startLine: 'You go back in from the gardens.',
     doneLine: 'The fuel train burned until morning. Whatever tanks were waiting for it are going nowhere.'
   });
 })();
