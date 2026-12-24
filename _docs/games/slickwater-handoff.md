@@ -107,6 +107,14 @@ Tests: `node tests/traffic-check.js 2880,3360`, cars-lanes, fdr-check, joints, a
   (`js/night.js` adds the moving lights without a limit).
 - Villages: painted red walls are redder now in the shared `V.WALLS`, so the Lower East Side's houses that use that kit change too:
   look at them once. About 20 houses it saw but did not mend are listed in `tools/landmarks/villages/README.md` on its branch.
+- Midtown East and East Side: `byaddress.py` writes "city" under many houses that a landmark draws, and an entry in
+  `tools/city/fixes/` does nothing for such a house (269 of East Side's 271). Check who draws a house before correcting it, and
+  whether corrections already put there took effect.
+- Midtown East: the walk over the Brooklyn Bridge in `landmarks-check` fails now and then by chance: run it again first.
+- East Side: 425 Fifth, 10 East 40th and 275 Madison are still wrong; they are in Midtown East's files (`mideast-towers`).
+- Story: City Patrol can't arrest a player in the garbage truck (`arrest()` in `js/police.js` measures from the vehicle's middle).
+- Streets: its branch mends open water along Fulton Street beside the Memorial, which the lead branch still has. It already raises
+  `roads.js` to 34, `WORK` to 22, `paint.json` to 35 and `paving.png` to 6.
 - Yards: the new ball field at East 15th Street has no floodlights, and its clay is buff where the real one is orange.
 
 ## Not tested on this state
