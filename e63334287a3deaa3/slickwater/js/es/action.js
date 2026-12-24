@@ -10,7 +10,7 @@
     'Smoke Canister': 'Bote de humo', 'Flash Can': 'Lata cegadora', 'Door Charge': 'Carga para puertas', 'Brick': 'Ladrillo',
     'Suppressor': 'Silenciador',
     'None left: {w}': 'No queda: {w}', 'Nothing to throw': 'Nada que lanzar',
-    '+ {w}': '+ {w}', '+ {w} ammo': '+ munición: {w}', 'Swap {a} for {b}': 'Cambiar {a} por {b}',
+    'Out of ammo': 'Sin munición', '+ {w}': '+ {w}', '+ {w} ammo': '+ munición: {w}', 'Swap {a} for {b}': 'Cambiar {a} por {b}',
     // what guards and robbers shout (js/ai.js)
     'Hey! Hands where I can see them!': '¡Eh! ¡Las manos donde pueda verlas!',
     'Stop! Bastion Security!': '¡Alto! ¡Seguridad Bastion!',

@@ -219,3 +219,36 @@ Five guards at 12 to 24 m, once hiding, once shooting with a mouse-like aim. Num
 - **Washington Square**: the plaza is as open as the real one, the nearest cover 17 to 22 m away. A fight there starts badly for whoever stands in the middle.
 - SoHo and Mott Street: parked cars, cover within 3 m on every side. A player who hides behind one car and never moves loses 180 to 280 health in 25 s there, because guards come round it.
 - Grand Central's main hall can't be entered, and the closed station and the whispering arch are only there in their missions.
+
+## What is worth carrying to the other two games (read again from their newest code, late December 2026)
+Smallest first in each list. Nothing in either game was changed. "Checked" means read in their code today, not played.
+
+**Already there, take it off the older lists above.** Agent 00X now shows one tracer in three of your own (`F.tracer`), keeps the rounds of a reload broken off after the magazine is in (`stopReload`), and pushes the view back at a shot (`C.punch`).
+
+### To Agent 00X (`blacktie/js/`)
+| | What | Where there | Ours to copy | Size |
+|---|---|---|---|---|
+| 1 | Hits on an upright wall fly upward: `h.ny \|\| 1` turns a wall's 0 into 1 | `fx.js` `F.impact`, first line | `h.ny == null ? 1 : h.ny` | one word |
+| 2 | A stick or thumb pushed part way crawls: the push picks walk or jog and then multiplies it again (`target *= ... * mag`) | `player.js` `stepMove` (three lines from `var target`) | `pace` in `player.js` | 5 lines |
+| 3 | The aim help lets go of a guard who shows only his head over cover | `camera.js` `targets` and `C.magnet` | `shows`, `targets`, `C.magnet` | 10 lines |
+| 4 | A trembling thumb counts as moving off, which shuts the aim help out | `camera.js`, the touch part of the assist | `leaving`, `_net` | 10 lines |
+| 5 | The shake at a shot turns the camera, and rounds go where the camera points (`C.aimRay`), so shake moves rounds | `camera.js` `C.aimRay`; `player.js` `shoot` (`C.shake`) | `C.aimRay` (from the look), `C.jolt` | 20 lines, run its aim test after |
+| 6 | Reloading takes as long with a round still in as from empty | `player.js` `startReload` | `r.empty` in `stepReload` | 5 lines |
+| 7 | Sideways recoil is a sine with a random start each burst, so its way can't be learnt | `player.js` `shoot`, `var side` | `WP.path` in `weapons.js` | one function and a number for each gun |
+| 8 | One hole for every surface | `fx.js` `F.decal` | `js/scars.js`, `js/tex.js` | large |
+| 9 | Panes that crack, then fall | `fx.js` `F.glassBurst` | `js/scars.js` | large, and only where its walls have panes |
+
+Numbers 1 to 4 are clear mistakes and the best value. In our measured fights, number 3 alone took a thumb from 32 to 42 wins of 60.
+
+### To WWII: Frontline (`ironveil/js/`)
+| | What | Where there | Ours to copy | Size |
+|---|---|---|---|---|
+| 1 | A reload counts only at its very end; broken off just before, everything is lost | `weapon.js`, `if (t >= rDur)` | `r.in` in `stepReload` (`player.js`) | 3 lines |
+| 2 | Every shot has the outdoor tail, indoors too | `audio.js`, the gunshot recipes (tail baked into the sound) | `SPACE`, `tail` in `audio.js` | medium: the tail must come out of the recipe first |
+| 3 | A pane takes marks but never falls | `fx.js`, style 5 (glass) | `js/scars.js` | large |
+
+Frontline has little to gain from us in how it shoots. It is still the better one at recoil you feel, hands and falls.
+
+### And the other way: what we took this time
+- **An empty gun brings up a loaded one** (Agent 00X, `loaded`, `spent`). Ours clicked for as long as you pulled. Here with one difference: a quiet gun is followed by another quiet one, or none, until somebody shoots at you. Test: `PART=empty tests/guns-check.js`.
+- Not taken: Frontline's hands on bolt and shells, Agent 00X's `readyPistol`. Both are motion, which is on hold.
