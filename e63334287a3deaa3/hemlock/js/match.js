@@ -91,7 +91,7 @@
     M.winner = null; M.spec = null; M.stop = 0; M.endT = 0;
     // for the end screen: who went out when and how (from the deaths every browser hears about, so it reads the same
     // online), and the local player's own tally
-    M.log = []; M.endAt = 0; M.mine = { hits: 0, blocks: 0, parries: 0, dist: 0, ate: 0 }; M.placed = null; HK.Goals.start();
+    M.log = []; M.endAt = 0; M.mine = { hits: 0, blocks: 0, parries: 0, dist: 0, ate: 0, got: {} }; M.placed = null; HK.Goals.start();
     // which three forage foods are bad this time: two deadly, one that makes you sick
     const r = HK.rng(o.seed + 17), f = HK.FORAGE.slice();
     for (let i = f.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), t = f[i]; f[i] = f[j]; f[j] = t; }
@@ -149,6 +149,7 @@
     if (left > 0) c.dropStack({ type, n: left }, 1.4);
     if (left < n) {
       if (c.act.type === 'idle') C.setAct(c, 'pickup', { dur: 0.26, at, armed, got: type, inHand });
+      if (c.isLocal && M.mine && M.phase === 'play') M.mine.got[type] = 1;
       if (c.isLocal) { HK.emit('sfx', 'pick'); HK.emit('msg', HK.t('Picked up {what}.', { what: d.kind === 'ammo' ? HK.t(n > 1 ? '{n} arrows' : '1 arrow', { n }) : HK.t(d.name).toLowerCase() })); }
     } else if (c.isLocal) HK.emit('msg', d.kind === 'pack' ? HK.t('You already carry a backpack.') : HK.t(HK.isTouch ? 'No room for the {item}. Drop something first.' : 'No room for the {item}. Drop something first (Q).', { item: HK.t(d.name).toLowerCase() }));
   };
