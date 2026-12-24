@@ -32,7 +32,7 @@
     if (e[1]) piece([[0.34, 0.5], [0.5, 0.24], [0.66, 0.5], [0.5, 0.76]], e[1], 0.022);
   }
   function row(k, from, to) {
-    for (var i = from; i < to; i++) { var a = AT[i], x = a[0], z = a[1]; k.tube([[x, 0.1, z], [x, TOP + 0.12, z]], [0.055, 0.035], 4, 'ufPole'); k.box(x, z, 0.3, 0.3, 0, 0.22, 'marbleP', { plain: true }); if (LIST[i]) flag(k, x, z, LIST[i], i); }
+    for (var i = from; i < to; i++) { var a = AT[i], x = a[0], z = a[1]; k.tube([[x, 0.1, z], [x, TOP + 0.12, z]], [0.055, 0.035], 4, 'ufPole'); k.box(x, z, 0.3, 0.3, 0, 0.22, 'marbleP', { plain: true }); k.solid(x, z, 0.08, 0.08, 0, TOP); if (LIST[i]) flag(k, x, z, LIST[i], i); }
   }
   // in stretches, so that each comes in when you are near it
   var N = Math.min(AT.length, LIST.length), PART = 3, m; for (m = 0; m < PART; m++) (function (a, b) {

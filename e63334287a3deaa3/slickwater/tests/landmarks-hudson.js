@@ -1,4 +1,4 @@
-// The Hudson's edge at Midtown (node tests/play.js tests/landmarks-hudson.js): you can walk the cruise terminal's upper deck from loop to loop, and the footbridge at West 46th Street from both stairs
+// The Hudson's edge at Midtown (node tests/play.js tests/landmarks-hudson.js): you can walk the cruise terminal's upper deck from loop to loop, and the footbridge at West 46th Street from both stairs. Slow: up to a quarter of an hour without a graphics card
 await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); });
 const at = (x, z) => ev(async a => { await __RP__.go(a[0], a[1], 0, { fresh: true }); RP._noDraw = true; for (let i = 0; i < 40; i++) { __RP__.step(4); await new Promise(f => setTimeout(f, 10)); } RP._noDraw = false; }, [x, z]);
 // from point to point, always facing the next one; how far it got
