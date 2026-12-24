@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Games run smoother from the Back Room": "Los juegos van más fluidos desde la Back Room",
+    "Back Room": "Back Room",
+    "The Back Room now rests while a game is open, so your computer only has to run the game.": "La Back Room ahora descansa mientras hay un juego abierto, así tu computadora solo tiene que mover el juego.",
+    "3D games now help very slow computers too: if one is really choppy, it draws a softer picture to catch up.": "Los juegos en 3D ahora también ayudan a las computadoras muy lentas: si uno va a tirones, dibuja una imagen más suave para ponerse al día.",
+    "The snow behind the games goes easier on computers that struggle with it.": "La nieve detrás de los juegos exige menos a las computadoras a las que les cuesta.",
     "Battle Royale: hear where the shots come from": "Battle Royale: oye de dónde vienen los disparos",
     "Battle Royale": "Battle Royale",
     "Shots, building and reloads now come from the left or right, so you can tell where a fight is.": "Los disparos, las construcciones y las recargas ahora suenan a la izquierda o a la derecha, así sabes dónde hay pelea.",

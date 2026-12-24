@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.187.3', title: 'Games run smoother from the Back Room', kind: 'fix',
+     tags: ['Back Room'], items: [
+      'The Back Room now rests while a game is open, so your computer only has to run the game.',
+      '3D games now help very slow computers too: if one is really choppy, it draws a softer picture to catch up.',
+      'The snow behind the games goes easier on computers that struggle with it.']},
     {date: '2026-12-24', version: '2.187.2', title: 'Battle Royale: hear where the shots come from', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Shots, building and reloads now come from the left or right, so you can tell where a fight is.',
