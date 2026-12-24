@@ -981,5 +981,7 @@
 {"area": "chelsea", "name": "45 West 21st", "at": [342, 2, 1924, 40, 14]},
 {"area": "chelsea", "name": "119 West 22nd, the white arch", "at": [183, 2, 1846, 15, 18]},
 {"area": "chelsea", "name": "150 West 22nd", "at": [95, 2, 1829, 215, 30]},
+{"area": "lowereast", "name": "Tenth Avenue and 18th Street from the High Line: yellow corner, black and white tower, blue folded glass", "at": [-836, 9, 2146, 62, 8, 55]},
+{"area": "lowereast", "name": "Ludlow Street: the side of the old Canal Street cinema", "at": [1900, 2, 4350, 120, 15, 85]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

@@ -296,6 +296,7 @@
       city/landmarks/lowereastdelancey
       city/landmarks/lowereastnorfolk
       city/landmarks/lowereastbroadway
+      city/landmarks/lowereasteighteenth
       city/landmarks/lowereastneon
       city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch
