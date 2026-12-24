@@ -44,5 +44,12 @@ RP.Roads.load().then(() => {
     D.E[9721][16] = [-55, 265, 585]; const q = PA.R.find(r => r[0] === 9721); if (q) { q[3] = D.E[9721][16]; q[7] = [[1, 105, 13, 0], [1, 425, 13, 0], [17, -55, 192, 1], [17, 265, 192, 1], [17, 585, 192, 1]]; }
     [9692, 8759, 8693, 9888, 8688, 9602, 8753, 8718, 9411, 8802, 3431, 10697, 10687, 10549].forEach(i => { D.E[i][4] = 1; });
   }
+  // HOUSTON: the ramp that let uptown cars back to downtown across the drive is shut, so the drive's own lanes meet nobody there and need no light; the one crossing left (from Houston Street uptown) has both its lights in step
+  [[9448, 'E Houston St'], [9463, 'E Houston St'], [6487, 'FDR Drive']].forEach(q => { if (same(...q)) D.E[q[0]][4] = 0; });
+  [5438, 6636].forEach(n => { D.N[n * 4 + 3] = 0; D.E.forEach(e => { if (e[0] === n) e[9] = 0; if (e[1] === n) e[10] = 0; }); }); D.N[6642 * 4 + 3] = D.N[6641 * 4 + 3];
+  // the ramp up to 96th Street crosses the drive's downtown lanes on the level, with nothing to say who goes first: both sides waited for good. It has a light, in step with the one behind it
+  if (same(8276, 'FDR Drive') && same(8683, 'FDR Drive')) { D.N[6277 * 4 + 3] = D.N[6282 * 4 + 3]; D.E[8276][10] = 2; D.E[8683][9] = 1; }
+  // NORTH: the drive goes on to where the map ends (E 111th Street), and traffic leaves the map there (js/traffic.js): with the drive shut at 96th Street all of it had to turn into that street and stood
+  [9823, 9781, 8726, 8691, 9758].forEach(i => { if (same(i, 'FDR Drive')) D.E[i][4] = 1; });
   if (WRITE) { fs.writeFileSync('assets/city/roads.json', JSON.stringify(D)); fs.writeFileSync('assets/streets/paint.json', JSON.stringify(PA)); }
 });

@@ -55,6 +55,6 @@ It can also stand for a building that isn't there at all (`tiers`). Tiles are bi
 
 ## Lanes put right (`middle.js`)
 
-`node tools/city/middle.js write` moves, narrows, shuts and joins lanes in `assets/city/roads.json` and writes `assets/streets/paint.json` to match, from the lists NARROW, SHUT and JOIN at its top (piece numbers). It must start from
-files it hasn't changed yet: put both back from the game's branch first. Then `node tools/parks/roadbeds.js` and `python3 tools/parks/offroad.py`, and look at `tests/roads-check.js` and `tests/cars-lanes.js`. Ground under a lane that isn't
+`node tools/city/middle.js write` moves, narrows, shuts and joins lanes in `assets/city/roads.json` and writes `assets/streets/paint.json` to match, from the lists NARROW, SHUT and JOIN at its top (piece numbers); HOUSTON and NORTH further down take lights away and open the drive as far as E 111th Street, where traffic leaves the map (`c.out` in `js/traffic.js`). It must start from
+files it hasn't changed yet: put both back from the game's branch first. Then run `roadbeds.js` and `offroad.py` (`tools/parks/README.md`), and look at `tests/roads-check.js` and `tests/cars-lanes.js`. Ground under a lane that isn't
 road is mended while the tile is unpacked: RELAY (a whole patch becomes road), STRIP (a strip along a line is cut out of the lawn) and GATE (an opening in a building over the road) in `js/city/worker.js`; raise WORK in `js/city/city.js` after any change there.
