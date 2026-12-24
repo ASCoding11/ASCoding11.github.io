@@ -303,6 +303,7 @@
       city/landmarks/eastsidephoto2
       city/landmarks/eastsidephoto3
       city/landmarks/eastsidephoto4
+      city/landmarks/eastsidephoto5
       city/landmarks/eastsidedoors
       city/landmarks/eastsidehospital
       city/landmarks/mideast-corners

@@ -19,7 +19,7 @@
     es39e312: 'k tan WSW | Gran 5 | belt=3', es39e16: 'k white N | Glass 6 | fresh office', esPark80: 'k beige WSWS | Marb 4.4 |', es39e130: 'k red SSD | Lime 5 | crown',
     es39e224: 'k brown WS | Gran 4.4 |', es39e330: 'k white NSN | Gran 5 | bal=nsw:.1,.35,.65,.9', esLexington327: 'g #7a9b98 #56716f #cfe8e6 #5f8583 | Glass 5 |', esSecond713: 'k red WSW | Gran 4.4 |',
     esThird591: 'k tan W | Black 5 | fresh', es38e5: 'p lime W | Lime 7 | crown belt=2,-3 tank', esMadison260: 'b #b9b4a5 #84898a | Marb 5 |', es38e7: 'k buff W | Lime 7 | crown belt=2,-3 tank',
-    esMadison261: 'b #c2beb1 #878c8d | Marb 5 |', es38e311: 'k beige WSW | Gran 5 | bal=e:.2,.8', esFirst673: 'k beige W | Black 5 | office fresh', es38e155: 'k white WSW | Gran 4.4 |',
+    esMadison261: 'b #c2beb1 #878c8d | Marb 5 |', es38e311: 'k beige WSW | Gran 5 | bal=e:.2,.8', esFirst673: 'k #8d7459 D | Black 5 | office fresh', es38e155: 'k white WSW | Gran 4.4 |',
     es38e310: 'k pink SDS | Rust 4.3 | crown belt=2,-3 tank', es38e137: 'k red SDDS | Rust 5 | belt=-2 tank',
     // 38th to 34th Street
     esLexington315: 'p salmon S | Lime 6 | belt=-3', esPark67: 'k tan SDS | Lime 8 | crown belt=6,-2 tank', es38e35: 'k beige WNW | Marb 4.4 |', esPark70: 'k beige SSD | Lime 6 | crown belt=3,-3',
