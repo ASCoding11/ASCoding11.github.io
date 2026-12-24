@@ -753,5 +753,8 @@
 {"area": "lowereast", "name": "Canal Street at Mulberry, the white and red corner", "at": [1205, 2.5, 4500, 10, 10]},
 {"area": "lowereast", "name": "The Bowery below Hester Street, red fronts of 1890", "at": [1462, 2.5, 4385, 115, 14]},
 {"area": "lowereast", "name": "East Broadway from the Manhattan Bridge", "at": [1705, 2.5, 4662, 200, 16]},
+{"area": "lowereast", "name": "The bank tower at 72 Second Avenue", "at": [1422, 2.5, 3240, 45, 26]},
+{"area": "lowereast", "name": "First Avenue at 9th Street, the sky-blue corner", "at": [1650, 2.5, 2856, 300, 14]},
+{"area": "lowereast", "name": "Avenue A at 13th Street, red with cream bands", "at": [1862, 2.5, 2545, 310, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
