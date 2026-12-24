@@ -199,6 +199,8 @@
       city/landmarks/villagebig
       city/landmarks/villagesfinish
       city/landmarks/chelsea-own
+      city/landmarks/chelsea-gallery
+      city/landmarks/chelsea-four
       city/landmarks/chelsea-tall
       city/landmarks/chelsea-found
       city/landmarks/chelsea-churches
@@ -283,6 +285,7 @@
       city/landmarks/garmenttalldata
       city/landmarks/garmenttall
       city/landmarks/garment-own
+      city/landmarks/garment-park
       city/landmarks/eastside-own
       city/landmarks/eastsidedoors
       city/landmarks/eastsidehospital
@@ -426,6 +429,8 @@
       city/riverside
       city/edges
       city/play
+      city/landmarks/villagesgreensdata
+      city/landmarks/villagesgreens
       city/wayout
       es/yards`,
 

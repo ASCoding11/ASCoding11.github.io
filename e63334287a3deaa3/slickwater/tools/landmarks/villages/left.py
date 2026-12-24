@@ -26,7 +26,7 @@ def fronts(P, i):
             if h: S.append((l, *[float(round(v, 1)) for v in m + n * 1.2], L[h[0]][0])); break
     return S
 O = []
-J = 'js/city/landmarks/villagesleft'; KEEP = set(re.findall(r"church\('(\w+)'", open(J + '.js').read())) | {'jones16'}; OLD = {m[0]: json.loads(m[1]) for m in re.findall(r'^\s*"?(\w+)"?: ?(\[.*\]),?$', open(J + 'data.js').read(), re.M)}
+J = 'js/city/landmarks/villagesleft'; KEEP = set(re.findall(r"church\('(\w+)'", open(J + '.js').read())) | {'jones16', 'fifth2', 'carmineBaths'}; OLD = {m[0]: json.loads(m[1]) for m in re.findall(r'^\s*"?(\w+)"?: ?(\[.*\]),?$', open(J + 'data.js').read(), re.M)}
 shapes = {'__file__': os.path.abspath('tools/landmarks/villages/shapes.py'), '__name__': 'shapes'}; argv, sys.argv = sys.argv, ['shapes', '--dry']; exec(compile(open('tools/landmarks/villages/shapes.py').read().split('for f in FILES:\n')[0], 'shapes.py', 'exec'), shapes); sys.argv = argv
 for k, (x, z, *own) in W.items():   # (two more numbers: a point before its front, where the road data has no street, as in the bend of Commerce Street)
     i = min(range(len(B)), key=lambda j: abs(B[j][1][0] - x) + abs(B[j][1][1] - z)); Q = [(float(y), sg.Polygon(p).buffer(0)) for y, p in B[i][4] if len(p) > 2]
