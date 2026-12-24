@@ -136,14 +136,16 @@
     { id: 'jack6',    kind: 'jack',   name: 'Hire a lumberjack',   x: -18.6, z: -22.6, a: 'ember',   req: ['ember'],    c: 7e14,  g: 8,     max: 3, grove: 'ember' },
     { id: 'carve',    kind: 'carve',  name: 'Carving bench',      x: -18.6, z: -28,  a: 'ember',    req: ['ember'],    c: 7e14, g: 1.5,  max: 80 },
     { id: 'star',     kind: 'wood',   name: 'Plant starwood trees', x: -18.6, z: -33.4, a: 'ember',  req: ['ember'],    c: 1.4e17 },
-    // the one that never ends: a floor at a time, for good (see D.LODGE)
-    { id: 'lodge',    kind: 'lodge',  name: 'Great Lodge',        x: -35.5, z: -1.4,  a: 'hills',    req: ['star'],     c: 3e17,  g: 2.2, max: 999 }
+    // the one that never ends: a third of a floor at a time, for good (see D.LODGE)
+    { id: 'lodge',    kind: 'lodge',  name: 'Great Lodge',        x: -35.5, z: -1.4,  a: 'hills',    req: ['star'],     c: 7.5e16,  g: 1.3006, max: 2997 }
   ];
   // What these pads cost until December 2026, when the whole camp could be built by the second day (core.js oldPrices).
   D.OLDC = { hills: 20000, jack3: 150000, cherry: 600000, fork: 200000, redwoods: 4e6, jack4: 3e7, golden: 4e7, frost: 2e8, jack5: 1.5e8, ember: 2.5e9, jack6: 2e9, star: 2e10 };
-  // THE GREAT LODGE, in the west of the Autumn Hills, once starwood is planted: each floor is +`per` on every sale. It
-  // keeps its floors in a new camp, and there is always a next one. `body`: where it stands. world.js draws it.
-  D.LODGE = { per: 0.1, body: [-38.6, -32.4, -9.6, -4] };
+  // THE GREAT LODGE, in the west of the Autumn Hills, once starwood is planted: each floor is +10% on every sale. It
+  // keeps its floors in a new camp, and there is always a next one. `body`: where it stands. world.js draws it. Since December 2026
+  // (D.BAL 3) a floor comes in `parts`: its walls, its windows, and then its room, one of `rooms` in turn, with something of it out on
+  // the balcony (yard.js). A level of the pad is one part and pays `per`; the three cost what the floor did (3e17, x2.2 a floor).
+  D.LODGE = { per: 0.1 / 3, parts: 3, rooms: ['the kitchen', 'the library', 'the music room', 'the toy room', 'the flower room', 'the star room', 'the boat room', 'the bell room'], body: [-38.6, -32.4, -9.6, -4] };
   // the small buildings of the ladders that have one: where each stands once its pad is level 1 (solid, core.js solids)
   D.SHEDS = { nursery: [-26, -23, 8.2, 10.6], kiln: [-14.6, -11.9, -15.7, -13.2], carve: [-23.6, -21.2, -32.4, -30.6], lodge: D.LODGE.body, makers: [33.8, 38.2, -1.2, 2.6] };
 
@@ -291,7 +293,7 @@
   // who only stands there, in a grown camp too (measured: 1.07 to 1.23 without it)
   D.HAND = { share: 0.33, max: 20, rest: 40 };   // rest: standing at the counter counts for so long after your last step
   D.INC = 300;            // S.inc, the average income: over how many seconds of play
-  D.BAL = 2;              // the price list saves are stamped with (core.js oldPrices)
+  D.BAL = 3;              // the price list saves are stamped with (core.js oldPrices)
 
   if (typeof module !== 'undefined' && module.exports) module.exports = D;
   else { root.HW = root.HW || {}; root.HW.DATA = D; }

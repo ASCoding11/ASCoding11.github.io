@@ -146,8 +146,13 @@
   ];
 
   /* The Grand Cups: the goal that never runs out. Once the Grand Arena stands, its pad hosts a cup: per more on every job, sale
-     and division for good, kept when you found a new company. Each costs g times the last. The arena shows them (world.js). */
-  D.CUP = { id: 'cup', name: 'Grand Cup', stage: 7, need: ['arena'], cost: 11200e18, last: 5600e18, mid: 400e18, g: 1.4, per: 0.1, big: true, district: 'valley', desc: 'All income +10% for good, even after you found a new company.' };
+     and division for good, kept when you found a new company. The first cost what `first` says and lead up to `cost`, which
+     each one after that is g times more than: about one a visit (until D.BAL 5 five or six fell in one visit and four in the
+     next). was: the prices until then, which a company begun under them keeps: `cost`, or in an older one still last or mid,
+     and g (core.cupCost). The arena shows them (world.js), each in the colour of its name; after the twelfth the names come round again. */
+  D.CUP = { id: 'cup', name: 'Grand Cup', stage: 7, need: ['arena'], first: [11200e18, 30000e18, 80000e18, 200000e18], cost: 500000e18, g: 1.18, was: { cost: 11200e18, last: 5600e18, mid: 400e18, g: 1.4 }, per: 0.1, big: true, district: 'valley', desc: 'All income +10% for good, even after you found a new company.' };
+  D.CUPS = [{ name: 'Copper Cup', c: 0xd9773a }, { name: 'Silver Cup', c: 0xc9d3e6 }, { name: 'Gold Cup', c: 0xffc21f }, { name: 'Emerald Cup', c: 0x1fc878 }, { name: 'Ruby Cup', c: 0xff3355 }, { name: 'Sapphire Cup', c: 0x2f6bff },
+    { name: 'Amethyst Cup', c: 0xa04dff }, { name: 'Rose Cup', c: 0xff7ab8 }, { name: 'Ice Cup', c: 0x7fe4ff }, { name: 'Midnight Cup', c: 0x2a2f78 }, { name: 'Sunset Cup', c: 0xff8a1f }, { name: 'Diamond Cup', c: 0xf4fbff }];
 
   /* Divisions: big buildings that pay by themselves, all day, into the register. A division pays its pad's list price
      every `pay` seconds (from the tower on each is 7 to 100 times dearer than the last and pays back in about twice the time, so it
@@ -172,7 +177,7 @@
   D.LEGACY = 0.02;
   D.FOUND_POW = 0.2;            // Founder Points in all = 10 x (everything ever earned / $1M) ^ this
   D.FOUND_OLD = 0.25;           // the same, for one company's earnings, before the longer game (core.js sanitize)
-  D.BAL = 4;                    // the save's balance version: 2 = the longer game of December 2026, 3 = the car collection (dearer last buildings that pay the same), 4 = the foreman's pot (the same again)
+  D.BAL = 5;                    // the save's balance version: 2 = the longer game of December 2026, 3 = the car collection (dearer last buildings that pay the same), 4 = the foreman's pot (the same again), 5 = the Grand Cups further apart
   D.FLOW = 240;                 // seconds the steady income of core.steadyRate is averaged over
   D.WORTH = 2;                  // the income bonus has to grow this many times before the game calls a new company worth it (core.foundInfo)
   D.BACK = [15, 25, 30, 30, 30, 35, 45];   // minutes of play until a new company earns as much a second as the last one did: your second company, your third... (measured with the test player founding at x2; the last figure goes for all later ones)
@@ -374,8 +379,42 @@
     { id: 'ridge', opt: 1, text: 'If you like racing: try the Ridge Circuit', cash: 150000 },
     { id: 'cars9', cars: 9, text: 'Own 9 different cars and get the {c} free' },
     { id: 'hypershow', text: 'Build the hypercar pavilion', cash: 1000000 },
-    { id: 'aurora', text: 'Win the Aurora Zero: own 12 different cars', cash: 0 }
+    { id: 'aurora', text: 'Win the Aurora Zero: own 12 different cars', cash: 0 },
+    /* The long way after that, to the end of the game (December 2026; the list used to stop here): the late buildings with, in
+       between, things you count (k and n: core.objCount), in the order a player with three visits a day comes to them, so there
+       is one or so a day. They pay OBJ_LATE seconds of what the shop earns. One you have done before you get to it goes by without a word. There are 29 cars without a pass or a drop, so no goal may ask for more. */
+    { id: 'tower', text: 'Build the car elevator tower', cash: 1e6 },
+    { id: 'own16', k: 'cars', n: 16, text: 'Own 16 different cars', cash: 1e6 },
+    { id: 'found2', k: 'found', n: 2, text: 'Start your second new company', cash: 1e6 },
+    { id: 'marina', text: 'Build the private marina', cash: 1e6 },
+    { id: 'valley', text: 'Open Motor Valley', cash: 1e6 },
+    { id: 'own22', k: 'cars', n: 22, text: 'Own 22 different cars', cash: 1e6 },
+    { id: 'barn22', k: 'barn', n: 22, text: 'Empty 22 crates in the old barn', cash: 1e6 },
+    { id: 'studio', text: 'Build the design studio', cash: 1e6 },
+    { id: 'plant', text: 'Build the engine plant', cash: 1e6 },
+    { id: 'found4', k: 'found', n: 4, text: 'Start your fourth new company', cash: 1e6 },
+    { id: 'tunnel', text: 'Build the wind tunnel', cash: 1e6 },
+    { id: 'gifts200', k: 'gifts', n: 200, text: 'Open 200 gifts', cash: 1e6 },
+    { id: 'museum', text: 'Build the motor museum', cash: 1e6 },
+    { id: 'con30', k: 'contracts', n: 30, text: 'Complete 30 contracts', cash: 1e6 },
+    { id: 'own28', k: 'cars', n: 28, text: 'Own 28 different cars', cash: 1e6 },
+    { id: 'giga', text: 'Build the Gigaplant', cash: 1e6 },
+    { id: 'barn39', k: 'barn', n: 39, text: 'Empty 39 crates in the old barn', cash: 1e6 },
+    { id: 'arena', text: 'Build the Grand Arena', cash: 1e6 },
+    { id: 'cup1', k: 'cups', n: 1, text: 'Win your first Grand Cup', cash: 1e6 },
+    { id: 'cup4', k: 'cups', n: 4, text: 'Win 4 Grand Cups', cash: 1e6 },
+    { id: 'con40', k: 'contracts', n: 40, text: 'Complete 40 contracts', cash: 1e6 },
+    { id: 'cup8', k: 'cups', n: 8, text: 'Win 8 Grand Cups', cash: 1e6 },
+    { id: 'found9', k: 'found', n: 9, text: 'Start your ninth new company', cash: 1e6 },
+    { id: 'cup12', k: 'cups', n: 12, text: 'Win all 12 Grand Cups, from Copper to Diamond', cash: 1e6 },
+    { id: 'gifts450', k: 'gifts', n: 450, text: 'Open 450 gifts', cash: 1e6 },
+    { id: 'cup16', k: 'cups', n: 16, text: 'Win 16 Grand Cups', cash: 1e6 },
+    { id: 'con60', k: 'contracts', n: 60, text: 'Complete 60 contracts', cash: 1e6 },
+    { id: 'cup20', k: 'cups', n: 20, text: 'Win 20 Grand Cups', cash: 1e6 },
+    { id: 'gifts600', k: 'gifts', n: 600, text: 'Open 600 gifts', cash: 1e6 },
+    { id: 'cup24', k: 'cups', n: 24, text: 'Win 24 Grand Cups: every one of them twice', cash: 1e6 }
   ];
+  D.OBJ_LATE = 300;
 
   /* Your collection pays in cars: 3, 6 and 9 different ones each win another (12 wins the Aurora Zero, core.js stepGoals). The prize
      is the car named here, or the next dearer one you don't have; it counts as one more of your own and can't be sold. */

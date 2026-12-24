@@ -797,12 +797,26 @@ test('the later ladders: nursery, kiln and carving bench', () => {
   assert.ok(c.PAD.nursery.req.includes('hills') && c.PAD.kiln.req.includes('redwoods') && c.PAD.lodge.req.includes('star'));
 });
 
-test('the Great Lodge: +10% on sales a floor, never full, and it stands in every new camp', () => {
+test('the Great Lodge is drawn: every part of a floor adds something you can see, and past the last storey the rows turn gold', () => {
+  const vm = require('vm'), fs = require('fs'), ctx2 = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, data: [] }), set: (o, k, v) => (o[k] = v, true) });
+  const w = vm.createContext({ console, document: { createElement: () => ({ getContext: () => ctx2, style: {} }), addEventListener() {} } }); w.window = w; w.self = w;
+  [__dirname + '/../../lib/three/r187/three.min.js'].concat(['data', 'craft', 'models', 'trees', 'folk', 'yard'].map(f => __dirname + '/js/' + f + '.js')).forEach(f => vm.runInContext(fs.readFileSync(f, 'utf8'), w));
+  const look = n => { let v = 0, c = 0; w.HW.Models.lodge(6, 5, n).traverse(o => { if (!o.geometry) return; v += o.geometry.attributes.position.count; const q = o.geometry.attributes.color; if (q) for (let i = 0; i < q.array.length; i += 3) c += q.array[i] - q.array[i + 2]; }); return [v, c]; };
+  for (let n = 1; n < 24; n++) assert.ok(look(n + 1)[0] > look(n)[0], 'part ' + (n + 1));
+  for (let n = 24; n < 30; n++) assert.ok(look(n + 1)[1] !== look(n)[1] && look(n + 1)[0] === look(n)[0], 'gold ' + (n + 1));
+});
+
+test('the Great Lodge: +10% on sales a floor (three parts), never full, and it stands in every new camp', () => {
   const c = fresh(), v = c.saleValue(['plank', 1]); open(c, ['hills', 'star']);
   assert.ok(c.PAD.lodge.max >= 999); const c0 = c.padCost('lodge');
-  c.S.pads.lodge = { lv: 5, paid: 0 }; near(c.saleValue(['plank', 1]), v * 1.5); near(c.padCost('lodge') / c0, Math.pow(c.PAD.lodge.g, 5), 0.01);
-  c.S.run = 1e9; assert.ok(c.doLegacy() > 0); assert.strictEqual(c.padLv('lodge'), 5); assert.strictEqual(c.padLv('hills'), 0);
-  const d = fresh(); d.load(c.save()); assert.strictEqual(d.padLv('lodge'), 5, 'and in the save');
+  c.S.pads.lodge = { lv: 15, paid: 0 }; near(c.saleValue(['plank', 1]), v * 1.5); near(c.padCost('lodge') / c0, Math.pow(2.2, 5), 0.02);
+  c.S.run = 1e9; assert.ok(c.doLegacy() > 0); assert.strictEqual(c.padLv('lodge'), 15); assert.strictEqual(c.padLv('hills'), 0);
+  const d = fresh(); d.load(c.save()); assert.strictEqual(d.padLv('lodge'), 15, 'and in the save');
+  // a save from before the parts: its floors pay what they paid, and money put in for the next one is not lost
+  const s2 = c.save(); s2.bal = 2; [[0, 0], [0, 2.9e17], [4, 0], [4, 5e18], [6, 1.2e18]].forEach(q => { const o = JSON.parse(JSON.stringify(s2)); o.pads.lodge = q; const e = fresh(); e.load(o);
+    assert.ok(e.lodgeMult() >= 1 + 0.1 * q[0] - 1e-9 && e.padLv('lodge') >= q[0] * 3); let spent = e.S.pads.lodge ? e.S.pads.lodge.paid : 0; for (let l = q[0] * 3; l < e.padLv('lodge'); l++) spent += Math.ceil(c.PAD.lodge.c * Math.pow(c.PAD.lodge.g, l)); near(spent, q[1], 0.001);
+    const f = fresh(); f.load(e.save()); assert.strictEqual(f.padLv('lodge'), e.padLv('lodge'), 'and only once'); });
+  const old = i => 3e17 * Math.pow(2.2, i); for (let i = 0; i < 12; i++) { let sum = 0; for (let l = i * 3; l < i * 3 + 3; l++) sum += c.PAD.lodge.c * Math.pow(c.PAD.lodge.g, l); assert.ok(sum <= old(i) * 1.001, 'no floor is dearer than it was: ' + i); }
 });
 
 test('saves from before the new prices: nothing built is lost, and what you were saving for costs what it did', () => {

@@ -175,6 +175,16 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   c.S.goal = D.GOALS.length; ok(c.goal().endless && c.goal().n === 1e7, 'after the list, goals are "Earn $X"');
   c.S.stats.taps = 100; c.checkNow(); ok(trophies.indexOf('tap100') >= 0 && c.trophies() === 1, 'a trophy is won once');
   const m1 = c.saleMult(); c.S.troph.e1k = 1; ok(near(c.saleMult(), m1 * 1.04 / 1.02), 'each trophy is +2% income');
+  { // the second half: money once, not income for good; a save that has earned many of them gets one message, and only once
+    const e = fresh(), got = []; e.on(x => { if (x.k === 'trophy' && x.cash) got.push(x); }); e.S.mines[0].shafts[0].L = 30; e.S.mines[0].shafts[0].mgr = e.S.mines[0].lift.boss = e.S.mines[0].yard.boss = true;
+    const once = D.TROPHIES.filter(t => t.sec); ok(D.TROPHIES.length === 64 && once.length === 32, 'thirty-two and thirty-two');
+    e.S.stats.taps = 16000; e.S.stats.wakes = 180; e.checkNow(); const m = e.saleMult(), n = e.trophies(), all = e.trophiesAll(); e.S.stats.wakes = 200; const c0 = e.S.cash; e.checkNow();
+    ok(got.length === 2 && got[0].n === 4 && got[1].n === 1 && got[1].cash > 0 && e.S.cash - c0 >= got[1].cash, 'one message for four, then one for one, each with its money: ' + got.map(x => x.n));
+    ok(got[0].cash / got[1].cash < 3.01 && e.saleMult() === m && e.trophies() === n && e.trophiesAll() === all + 1, 'no more income for good, and never a pile of money');
+    const f = MLCore.create(JSON.parse(JSON.stringify(e.S))); let more = 0; f.on(x => { if (x.k === 'trophy') more++; }); f.checkNow(); ok(!more, 'not again after loading'); }
+  { // past the list, the amounts already earned are one message
+    const e = fresh(); let n = 0, last; e.on(x => { if (x.k === 'goal') { n++; last = x; } }); e.S.goal = D.GOALS.length; e.S.totalEarn = 5e40; for (let i = 0; i < 5; i++) e.checkNow();
+    ok(n === 1 && near(last.g.n, 1e40) && near(e.goal().n, 1e41), 'one message for all of them: ' + n + ' ' + (last && last.g.n)); }
   // goal saves: by id now; an old save's index is mapped through the old list
   ok(MLCore.create({ goal: 9 }).goal().id === 'mgr2' && MLCore.create({ goal: 10 }).goal().id === 'e5k', 'an old save keeps its goal (index mapped to the new list)');
   ok(MLCore.create({ goal: 21 }).goal().id === D.GOALS[D.GOALS_V2].id && MLCore.create({ v: 2, gid: '', goal: 99 }).S.goal === D.GOALS_V2, 'an old save that had finished the list starts on the goals added since');

@@ -612,10 +612,11 @@
     };
     var sphLow = new THREE.SphereGeometry(0.2, 7, 5);
     // a gold cup with two handles, s high
-    function trophy(s) {
-      var c = new THREE.Group(), m = M.pbr(0xffc21f, 0.3, 0.8, { emissive: 0x9a6a00 });
-      c.add(mesh(box(0.56, 0.16, 0.56), dark, 0, 0.08, 0)); c.add(mesh(cyl(0.07, 0.17, 0.26, 10), m, 0, 0.28, 0)); c.add(mesh(cyl(0.32, 0.12, 0.5, 14), m, 0, 0.64, 0)); c.add(mesh(cyl(0.35, 0.35, 0.06, 14), m, 0, 0.9, 0));
-      [-1, 1].forEach(function (x) { var h = mesh(handleG, m, 0, 0.68, x * 0.32); h.rotation.y = Math.PI / 2; c.add(h); });
+    // (a gold one, or the n-th Grand Cup in its own colour, with gold handles and a gold band; the second twelve on a gold foot)
+    function trophy(s, n) {
+      var c = new THREE.Group(), gold = M.pbr(0xffc21f, 0.3, 0.8, { emissive: 0x9a6a00 }), k = n && D.CUPS[(n - 1) % D.CUPS.length].c, m = k ? M.pbr(k, 0.3, 0.55, { emissive: new THREE.Color(k).multiplyScalar(0.45).getHex() }) : gold;
+      c.add(mesh(box(0.56, 0.16, 0.56), n > D.CUPS.length ? gold : dark, 0, 0.08, 0)); c.add(mesh(cyl(0.07, 0.17, 0.26, 10), m, 0, 0.28, 0)); c.add(mesh(cyl(0.32, 0.12, 0.5, 14), m, 0, 0.64, 0)); c.add(mesh(cyl(0.35, 0.35, 0.06, 14), gold, 0, 0.9, 0));
+      [-1, 1].forEach(function (x) { var h = mesh(handleG, gold, 0, 0.68, x * 0.32); h.rotation.y = Math.PI / 2; c.add(h); });
       c.scale.setScalar(s); return c;
     }
     var handleG = new THREE.TorusGeometry(0.15, 0.035, 6, 12);
@@ -623,7 +624,7 @@
     W.setCups = function (n) {
       if (!W.cupG || W.cupN === n) return; W.cupN = n;
       while (W.cupG.children.length) { var o = W.cupG.children[0]; W.cupG.remove(o); if (o.isMesh) o.geometry.dispose(); }
-      [[-1.1, 2.05, 0, 1.7], [-0.9, 1.35, 1.2, 1.35], [-0.9, 1.35, -1.2, 1.35], [-0.6, 0.75, 2, 1.1], [-0.6, 0.75, -2, 1.1], [0.2, 0.75, 1.1, 0.9], [0.2, 0.75, -1.1, 0.9]].slice(0, n).forEach(function (q) { var c = trophy(q[3]); c.position.set(q[0], q[1], q[2]); W.cupG.add(c); });
+      [[-1.1, 2.05, 0, 1.7], [-0.9, 1.35, 1.2, 1.35], [-0.9, 1.35, -1.2, 1.35], [-0.6, 0.75, 2, 1.1], [-0.6, 0.75, -2, 1.1], [0.2, 0.75, 1.1, 0.9], [0.2, 0.75, -1.1, 0.9]].slice(0, n).forEach(function (q, i) { var c = trophy(q[3], n - i); c.position.set(q[0], q[1], q[2]); W.cupG.add(c); });
       M.bake(W.cupG);
       var old = W.cupBoard, T = window.BackRoomLang ? BackRoomLang.t('GRAND CUPS: {n}', { n: n }) : 'GRAND CUPS: ' + n, nb = sign(T, '#16204a', '#ffd21f', 6.4, 1.2, '900');
       old.material.map.dispose(); old.material.dispose(); old.material = nb.material; nb.geometry.dispose();

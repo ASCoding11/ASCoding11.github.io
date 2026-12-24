@@ -20,6 +20,7 @@
   var saved = store.load();
   var core = GH.makeCore(saved);
   var S = core.S;
+  PAD.cup.name = cupName(S.cups + 1);
   var touchDev = matchMedia('(pointer:coarse)').matches;
   var SET = Object.assign({ q: touchDev ? 'low' : 'medium', sfx: 0.8, music: 0.45, sci: false, walk: true, mute: false }, S.set || {});
   S.set = SET; T.sci = !!SET.sci;
@@ -509,19 +510,21 @@
     var p = PAD[id], cost = core.padCost(id);
     if (S.cash < cost) { Au.sfx('deny'); if (!offerFor('pad', id)) toast(tr('You need {m} more: {p}', { m: money(cost - S.cash), p: tr(p.name) })); return; }   // with Buy now under the prompt, no toast
     if (p.big) {
-      confirmDlg((window.BackRoomLang && BackRoomLang.get() === 'es' ? '¿' : '') + tr(p.name) + '?', esc(padDesc(p)) + '<br><br><b>' + money(cost) + '</b>', tr('Build it'), function () { buyNow(id); });
+      confirmDlg(id === D.CUP.id ? tr('Win the {c}?', { c: p.name }) : (window.BackRoomLang && BackRoomLang.get() === 'es' ? '¿' : '') + tr(p.name) + '?', esc(padDesc(p)) + '<br><br><b>' + money(cost) + '</b>', tr(id === D.CUP.id ? 'Win it' : 'Build it'), function () { buyNow(id); });
       return;
     }
     buyNow(id);
   }
+  // the name of the n-th Grand Cup, in the player's language already: twelve of them, then again as II, III and so on
+  function cupName(n) { var k = D.CUPS.length, r = Math.floor((n - 1) / k); return tr(D.CUPS[(n - 1) % k].name) + (r ? ' ' + (['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][r - 1] || r + 1) : ''); }
   function buyNow(id) {
     var r = core.buy(id), big = !!PAD[id].big, dv = id === D.CUP.id ? 0 : core.divisionRate(id);
     if (!r.ok) { Au.sfx('deny'); toast(tr(r.why)); return; }
     if (id === D.CUP.id) {   // a Grand Cup: fireworks over the arena, and one more gold cup on its steps
-      world.sync(core, 0.2); var aa = world.A.arena; Au.sfx('fanfare'); buzz([20, 40, 60]); save(); dirtyPanel = true;
+      var won = cupName(S.cups); PAD.cup.name = cupName(S.cups + 1); world.sync(core, 0.2); var aa = world.A.arena; Au.sfx('fanfare'); buzz([20, 40, 60]); save(); dirtyPanel = true;
       for (var q = 0; q < 5; q++) setTimeout(function () { world.confetti(aa[0] + (Math.random() - 0.5) * 16, 12 + Math.random() * 6, aa[1] + (Math.random() - 0.5) * 16, 50, 7); Au.sfx('pop'); }, 200 + q * 260);
       if (P.mode === 'walk' && !anyOverlay()) swoop = { t: 0, dur: 2.4, x: aa[0], z: aa[1], h: 9, d: 34 };
-      banner(tr('Grand Cup {n}', { n: S.cups }), tr('All income x{n}, for good', { n: fmtX(1 + D.CUP.per * S.cups) }), 'gold'); return;
+      banner(won, tr('All income x{n}, for good', { n: fmtX(1 + D.CUP.per * S.cups) }), 'gold'); return;
     }
     // the party: the building springs up after a beat while the camera swoops round to watch, confetti, fanfare
     world.lastBuilt = null; world.sync(core, 0.45);
@@ -703,9 +706,9 @@
     var c = o.cars ? core.stepCar() : null, fi = o.ready ? core.foundInfo() : null;
     return tr(fi && fi.worth ? o.ready : touchUI() && o.touch ? o.touch : o.text, { c: c ? CAR[c.id].name : '', n: fi ? fmtX(fi.gain) : '' });
   }
-  function carsOf(o) { var n = o.cars || (o.id === 'aurora' ? 12 : 0); return n ? Math.min(n, core.distinctOwned()) + '/' + n : ''; }
+  function carsOf(o) { var n = o.cars || o.n || (o.id === 'aurora' ? 12 : 0); return n ? Math.min(n, o.k ? core.objCount(o) : core.distinctOwned()) + '/' + n : ''; }
   function drawObjectives() {
-    var o = core.objective(), bit = !o ? '' : o.cash ? '+' + money(core.objCash(o)) : carsOf(o);
+    var o = core.objective(), bit = !o ? '' : o.cash && !o.k ? '+' + money(core.objCash(o)) : carsOf(o);
     $('objList').innerHTML = o ? '<div class="o cur"><i></i><span>' + esc(goalText(o)) + '</span>' + (bit ? '<b>' + bit + '</b>' : '') + '</div>' : '';
     $('obj').title = tr('Next step') + ' ' + Math.min(S.obj + 1, D.OBJECTIVES.length) + ' / ' + D.OBJECTIVES.length;
   }
@@ -721,7 +724,7 @@
     if (barnNew()) return 'barn';   // the barn has just opened and you have not been in: that first, for a minute and a half
     if (core.barn.crates() > 0 && !(a && S.cash + core.income() * 60 >= a) && !(job && barnMute > 90)) return 'barn';   // crates wait: say so, for a minute and a half of a visit if one of today's jobs waits too
     if (aim && (!job || (a && S.cash + core.income() * 60 >= a))) return 'pad';
-    return job ? 'job' : S.obj >= D.OBJECTIVES.length - 1 ? 'pad' : '';
+    return job ? 'job' : S.obj >= core.objLate ? 'pad' : '';
   }
   function barnNew() { var b = core.barn.now(); return core.barn.crates() > 0 && !!b && !b.m && !b.job && !b.nth && barnMute <= 90; }
   // how long, in words short enough for the box; '' when it is too long to be of any use
@@ -737,7 +740,6 @@
     var pp = !can && a.pad && padPlace(); if (pp && pp.what === 'fix') return { tx: tr('{p}, {m}: fix cars, {l} to go', v), pct: w };
     if (a.why === 'goal') return { tx: can ? tr('Costs {m}: step on its pad', v) : t ? tr('Costs {m}, ready in {t}', v) : tr('Costs {m}, {l} to go', v), pct: w, can: can };
     if (a.why === 'first') return { tx: can ? tr('First: {p}, {m}', v) : t ? tr('First: {p}, {m}, ready in {t}', v) : tr('First: {p}, {m}, {l} to go', v), pct: w, can: can };
-    if (a.n) return { tx: can ? tr('Next: Grand Cup {n}, {m}', v) : t ? tr('Next: Grand Cup {n}, {m}, ready in {t}', v) : tr('Next: Grand Cup {n}, {m}, {l} to go', v), pct: w, can: can };
     if (!a.pad) return { tx: tr('Next: {p}, {m}, at reputation level {n}', v), pct: Math.min(1, S.rep / D.REP_LEVELS[a.lvl - 1]) };
     return { tx: can ? tr('Next: {p}, {m}', v) : t ? tr('Next: {p}, {m}, ready in {t}', v) : tr('Next: {p}, {m}, {l} to go', v), pct: w, can: can };
   }

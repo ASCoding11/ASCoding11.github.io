@@ -114,6 +114,7 @@
     return Math.max(0, ids.indexOf(OLD_GOALS[g]));
   }
 
+  var ONCE = {}; D.TROPHIES.forEach(function (t) { if (t.sec) ONCE[t.id] = 1; });
   var GOAL_MGR2 = D.GOALS.map(function (g) { return g.id; }).indexOf('mgr2');
 
   // STARS. All the Stars a company has earned by the time its mines have earned E dollars in all:
@@ -252,7 +253,8 @@
     function isAuto(s) { return perks.auto || s.mgr; }
     function liftAuto(m) { return perks.auto || S.mines[m].lift.boss; }
     function yardAuto(m) { return perks.auto || S.mines[m].yard.boss; }
-    function trophies() { var n = 0; for (var k in S.troph) if (S.troph[k]) n++; return n; }
+    function trophies() { var n = 0; for (var k in S.troph) if (S.troph[k] && !ONCE[k]) n++; return n; }   // (the ones that pay for good)
+    core.trophiesAll = function () { return D.TROPHIES.filter(function (t) { return S.troph[t.id]; }).length; };
     function boostMult() { var x = 1; S.boosts.forEach(function (b) { if (b.t > 0) x *= b.m; }); return x; }
     function starMult(extra) { return 1 + starVal() * (S.stars + (extra || 0)); }
     function saleMult() { return starMult() * (1 + D.TROPHY * trophies()) * (perks.x2 ? 2 : 1) * (perks.mega ? 2 : 1) * (perks.auto ? D.PERK.auto : 1) * (perks.lift ? D.PERK.lift : 1) * (perks.storage ? D.PERK.bins : 1) * Math.pow(D.PERK.hands, crewExtra()) * towerMult() * core.dig.mult() * boostMult(); }
@@ -769,6 +771,8 @@
         case 'plan': return S.plan.L;
         case 'powers': return core.powerLevels();
         case 'handsN': return S.stats.hands;
+        case 'bones': return core.dig ? core.dig.dug() : 0;
+        case 'floors': return S.tower;
         case 'stars': return S.stars;
         case 'brk': S.mines.forEach(function (M) { if (M.open) best = Math.max(best, M.brk); }); return best;
         case 'lboss': S.mines.forEach(function (M) { if (M.open && M.lift.boss) best = 1; }); return perks.auto ? 1 : best;
@@ -811,13 +815,19 @@
       for (var guard = 0; guard < 1; guard++) {
         var g = core.goal();
         if (core.goalCount(g) < g.n) { if (g.kind === 'wakesG') sitSoon(); return; }
-        var r = core.goalReward(g);
-        S.cash += r; S.goal++; S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : '';
+        var r = core.goalReward(g), k = 1;
+        // past the list: every amount already passed at once, not one message after the other (it was 37 in a row on day 5)
+        if (g.endless && g.kind === 'earn') { k = Math.max(1, D.GOALS.length + earnStep(S.totalEarn) - S.goal); r *= Math.min(k, 10); g = Object.assign({}, g, { n: earnGoal(S.goal + k - 1 - D.GOALS.length) }); }
+        S.cash += r; S.goal += k; S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : '';
         emit({ k: 'goal', g: g, cash: r });
       }
     }
     function checkTrophies() {
-      D.TROPHIES.forEach(function (t) { if (!S.troph[t.id] && count(t.kind) >= t.n) { S.troph[t.id] = 1; emit({ k: 'trophy', t: t }); } });
+      var won = [];
+      D.TROPHIES.forEach(function (t) { if (S.troph[t.id] || count(t.kind) < t.n) return; S.troph[t.id] = 1; if (t.sec) won.push(t); else emit({ k: 'trophy', t: t }); });
+      if (!won.length) return;   // the ones that pay money come as one message (a save from before them wins a dozen the moment it opens), three times the money at most
+      var pay = rateAll(false) * saleMult() * won[0].sec * Math.min(3, won.length); S.cash += pay;
+      emit({ k: 'trophy', t: won[won.length - 1], n: won.length, cash: pay });
     }
     core.checkNow = function () { checkGoal(); checkTrophies(); };
 

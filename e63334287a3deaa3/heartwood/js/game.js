@@ -223,6 +223,11 @@
     hall: 'One more floor: you choose who moves in and what they are good at',
     bridge: 'Cross the river and grow giant trees', logrun: 'Ring the bell, then catch the logs from the bridge'
   };
+  // which part of which room of the Great Lodge that was
+  function lodgeLine(lv) {
+    var L = D.LODGE, f = Math.floor((lv - 1) / L.parts), r = { r: t(L.rooms[f % L.rooms.length]) };
+    return lv === 1 ? t('The Great Lodge stands!') : [t('Great Lodge: walls for {r}', r), t('Great Lodge: windows for {r}', r), t('Great Lodge: {r} is open!', r)][(lv - 1) % L.parts];
+  }
   function padDesc(p) {
     if (p.kind === 'area') { var w = areaWood(p.area); return w ? woodLine(w) : ''; }
     if (p.kind === 'wood') return woodLine(p.id);
@@ -834,7 +839,7 @@
         else if (p.kind === 'fork') toast(esc(t('A forklift driver joined your camp!')), true);
         else if (p.kind === 'boss') toast(esc(t('A foreman joined your camp: no more slacking!')), true);
         else if (p.kind === 'wood') banner(t('New wood: {w}!', { w: t(D.SPECIES[p.id].name) }), woodLine(p.id));
-        else if (p.kind === 'lodge') banner(e.lv === 1 ? t('The Great Lodge stands!') : t('Great Lodge: floor {n}', { n: e.lv }), t('Every sale pays {p}% more now, for good', { p: Math.round(D.LODGE.per * 100 * e.lv) }));
+        else if (p.kind === 'lodge') banner(lodgeLine(e.lv), t('Every sale pays {p}% more now, for good', { p: Math.round(D.LODGE.per * 100 * e.lv) }));
         // (the card to choose with opens a moment later, if you are still standing there)
         else if (p.kind === 'hall') { hallT = 1.1; toast(esc(t(e.lv === 1 ? "The Makers' House stands!" : "The Makers' House has a new floor!")), true); }
         else if (p.kind === 'bridge') banner(t('The bridge is open!'), t('Cross the river and plant a giant tree. It grows even while you are away'), '', 5);

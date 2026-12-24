@@ -157,6 +157,7 @@
       S = f; core.S = S; revBuckets.length = 0; revAcc = 0; core.river.halt();
       f.hall.length = Math.min(f.hall.length, padLv('makers'));
       if (!(o.bal >= 2)) oldPrices();
+      if (!(o.bal >= 3)) lodgeParts(num(((o.pads || {}).lodge || [])[1], 0));
       // Bigger Yards may not be on yet when a save loads (signed out, a new browser): keep what its double piles held
       var full = 2 / storeMult();
       if (o.p && typeof o.p === 'object') {
@@ -201,6 +202,14 @@
       });
       S.lg0 = S.run >= D.LEGACY.unit ? T.prestige(S.run, D.LEGACY.unit) : 0;
       S.bal = D.BAL;
+    }
+    // A save from before the Great Lodge came in parts: its floors are three levels each now, and what was put in for the next one
+    // buys as many parts of it as it is enough for (the rest stays in the pad).
+    function lodgeParts(paid) {
+      var r = S.pads.lodge; S.bal = D.BAL; if (!r) return;
+      r.lv = Math.min(PAD.lodge.max, r.lv * D.LODGE.parts);
+      while (r.lv < PAD.lodge.max && paid >= padCostAt(PAD.lodge, r.lv)) paid -= padCostAt(PAD.lodge, r.lv++);
+      r.paid = Math.max(0, paid);
     }
     core.save = function () {
       var o = {};

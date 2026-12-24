@@ -33,7 +33,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       of helper (`STAFF`, with training costs), `TRAIN`, `PAYROLL`, `BARN` and `WRECKS` (the old barn), `STAGE_PAY`,
       `CHANGE`, `CASHIER`, `DETAIL`, `SLACK`, `FOREMAN`, `OFFLINE`, upgrades, restoration stages, customization, 2
       races, contracts, 9 Founder upgrades (with `LEGACY`, `FOUND_POW` and `FOUND_MIN` for the Founder bonus), `CUP`
-      (the Grand Cups), `PERK` (what each pass adds to sales), 41 objectives with rewards (`opt`: only a suggestion,
+      (the Grand Cups), `PERK` (what each pass adds to sales), 71 objectives with rewards (after `aurora` the long way to the end of the game: late buildings and things you count, `k` and `n`, `core.objCount`; they pay `OBJ_LATE` seconds of income, one done early goes by without a word, and no car goal may ask for more than the 29 cars there are without a pass; `opt`: only a suggestion,
       dropped once the one after it is done; `ready`: what the founding goal says while the gold button shows),
       `CAR_STEPS`, `CAR_BONUS` and `TRADE` (what a car of your own adds, what a sold one brings),
       `WORTH`/`BACK`/`PLANS` (when a new company is worth it, how long it takes to catch up, the half-price

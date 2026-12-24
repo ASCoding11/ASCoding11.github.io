@@ -272,7 +272,7 @@
         var gb = q('#goal'); gb.classList.remove('done'); void gb.offsetWidth; gb.classList.add('done');
         flyCoins((WW / 2), camY + 200 / SC, 8);
         break;
-      case 'trophy': AU.play('trophy'); toast('🏆 ' + L('Trophy: {n}', { n: L(e.t.name) }), L('+2% income for good'), 'pink'); break;
+      case 'trophy': AU.play('trophy'); toast('🏆 ' + (e.n > 1 ? L('{n} new trophies', { n: e.n }) : L('Trophy: {n}', { n: L(e.t.name) })), e.cash ? '+' + money(e.cash) : L('+2% income for good'), 'pink'); break;
       case 'mine':
         // large: the camera cuts to the new mine under a flash, and the banner says what it is worth
         AU.play('welcome'); AU.play('build'); buzz(40); kick(0.8); party(140, null, null, true);
@@ -1361,10 +1361,11 @@
   function openTrophies() {
     var gl = goalNow(), pay = goalPay(gl);
     var html = '<div class="card" style="margin-bottom:12px"><b>🎯 ' + esc(goalTx(gl)) + '</b>' + (pay ? '<span>' + esc(L('Reward: {c}', { c: pay.replace('+', '') })) + '</span>' : '') + '</div>' +
-      '<p class="note" style="margin:0 0 10px">' + esc(L('Each trophy adds 2% to all your income, for good. You have {n}: +{p}%.', { n: core.trophies(), p: core.trophies() * 2 })) + '</p>' +
-      '<div class="grid">' + D.TROPHIES.map(function (t) {
-        var got = !!S().troph[t.id];
-        return '<div class="card troph' + (got ? ' got' : '') + '"><div class="ti">' + (got ? '🏆' : '🔒') + '</div><div><b>' + esc(L(t.name)) + '</b><br>' + esc(L(t.text)) + '</div></div>';
+      '<p class="note" style="margin:0 0 10px">' + esc(L('You have {n} of {m}. The first 32 add 2% to all your income each, for good: +{p}% now. The others pay 10 minutes of income, once.', { n: core.trophiesAll(), m: D.TROPHIES.length, p: core.trophies() * 2 })) + '</p>' +
+      // the next ones first, the nearest on top, with how far you are; then the ones you have
+      '<div class="grid">' + D.TROPHIES.map(function (t) { var n = core.count(t.kind) / t.n; return { t: t, k: S().troph[t.id] ? -1 : t.kind === 'earn' ? n / 1e3 : Math.min(1, n) }; }).sort(function (a, b) { return b.k - a.k; }).map(function (x) {
+        var t = x.t, got = !!S().troph[t.id], at = got || t.kind === 'earn' || t.n < 2 ? '' : ' <b class="tn">' + Math.floor(core.count(t.kind)) + '/' + t.n + '</b>';
+        return '<div class="card troph' + (got ? ' got' : '') + '"><div class="ti">' + (got ? '🏆' : '🔒') + '</div><div><b>' + esc(L(t.name)) + '</b><br>' + esc(L(t.text)) + at + '</div></div>';
       }).join('') + '</div>';
     openModal(L('Trophies'), html);
   }
@@ -1376,13 +1377,13 @@
   }
   // The menu: everything that isn't the mine itself, in one place.
   function openMenu() {
-    var can = core.canPrestige(), nt = core.trophies(), ready = core.starReady();
+    var can = core.canPrestige(), nt = core.trophiesAll(), ready = core.starReady();
     var item = function (id, ic, name, line, hot) { return '<button class="mi' + (hot ? ' hot' : '') + '" data-mi="' + id + '"><span class="ci">' + ic + '</span><span class="cn"><b>' + esc(name) + '</b><span>' + esc(line) + '</span></span></button>'; };
     var jd = core.jobs.today(), html = '<div class="menu">' +
       (core.jobs.ready() ? item('jobs', '📋', L("Today's jobs") + ' · ' + jd.filter(function (j) { return j.d; }).length + '/' + jd.length, core.jobs.kept() ? core.jobs.keptTx() : L('Three small jobs, each with a prize')) : '') +
       (S().dig ? item('dig', '🦴', L('The dig') + ' · ' + core.dig.dug() + '/' + core.dig.all, core.dig.left() > 1 ? L('{n} bones waiting', { n: core.dig.left() }) : core.dig.left() ? L('A bone is waiting') : L('Every bone: +{p}% on every sale, for good', { p: Math.round(D.DIG.per * 100) })) : '') +
       item('stars', '⭐', L('Stars') + ' · ' + T.fmt(S().stars), can ? L('Cash in: +{n} Stars, income x{x}', { n: T.fmt(core.starsFor()), x: multTx(core.starGainMult()) }) : L('Each Star: +{p}% income for good', { p: Math.round(core.starVal() * 100) }), ready) +
-      item('troph', '🏆', L('Trophies') + ' · ' + nt + '/' + D.TROPHIES.length, L('Each trophy: +2% income for good')) +
+      item('troph', '🏆', L('Trophies') + ' · ' + nt + '/' + D.TROPHIES.length, L('For things you do: income for good, or money')) +
       item('mines', '🗺️', L('Mines'), L('{n} of {t} open', { n: S().mines.filter(function (M) { return M.open; }).length, t: D.MINES.length })) +
       item('set', '⚙', L('Settings'), store.ok ? L('Sound, graphics, language, save code') : L('This browser isn’t saving your game: copy your save code here'), !store.ok) +
       item('mute', set.mute ? '🔇' : '🔊', set.mute ? L('Sound is off') : L('Sound is on'), set.mute ? L('Tap to turn it on') : L('Tap to turn it off')) +

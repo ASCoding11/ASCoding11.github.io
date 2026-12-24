@@ -98,7 +98,7 @@ is back goes straight to the camp (`startGame(true)`), and the sound starts with
   unlocks (`D.UPG`, `D.SHEDS`; `world.js drawSheds`): the Tree nursery (Autumn Hills, trees grow back 5% faster a
   level), the Drying kiln (Redwoods, +5% on every sale) and the Carving bench (Ember Canyon, +8% on furniture). Once
   starwood is planted the **Great Lodge** pad opens in the Autumn Hills: each floor is +10% on every sale for good,
-  costs 2.2 times the last, never runs out, is drawn on top of the others and stays up in every new camp.
+  costs 2.2 times the last, never runs out, comes in three parts since December 2026 (`D.LODGE.parts`: walls, windows, then its room, one of eight in turn, with something of it on the balcony, `balcony` in `yard.js`; a level of the pad is one part, and `lodgeParts` in `core.js` turns an older save's floors into three each), is drawn on top of the others and stays up in every new camp.
 - **The Makers' House** (`D.MAKERS`, `D.HALL`, `core.hall`, saved as `hall`), between the Autumn Hills and the Giant
   Redwoods, in the east of the Oak Forest: three floors, $20M, $44.7M and $100M, and on each one maker moves in, out
   of five. Who is the player's choice, and it lasts until the next camp, which chooses again: the Carver (furniture

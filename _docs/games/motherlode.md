@@ -151,7 +151,7 @@ the Foreman, the break room and the Supervisor; then 14 for after the first cash
 an endless "Earn $X in all" goal ("Cash in for Stars" is never the big line: the box names the cheapest thing left
 to build and in which mine, `goalNow` in `game.js`, and once cashing in is worth it that is the second line,
 `starLine`, so somebody who never does it is not stuck), and once every shaft is built the next floor of the Golden
-Headframe; Auto-Run counts as done the goals to hire things it replaces, `core.goalCount`; 32 trophies (including
+Headframe; Auto-Run counts as done the goals to hire things it replaces, `core.goalCount`; 64 trophies: the first 32 (including
 Rise and shine, Full crew, Clipboard king and Autopilot).
 
 **Prestige (Stars):** Stars come from everything the mines have ever earned (`starEarn`, never bought cash):

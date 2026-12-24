@@ -317,7 +317,42 @@
     { id: 'pw15', name: 'Constellation', text: 'Own 15 Star Power levels', kind: 'powers', n: 15 },
     { id: 'hands10', name: 'Many hands', text: 'Hire 10 hired hands', kind: 'handsN', n: 10 },
     { id: 'st1k', name: 'Stargazer', text: 'Earn 1,000 Stars', kind: 'stars', n: 1000 },
-    { id: 'e1aa', name: 'Off the charts', text: 'Earn $1aa', kind: 'earn', n: 1e15 }
+    { id: 'e1aa', name: 'Off the charts', text: 'Earn $1aa', kind: 'earn', n: 1e15 },
+    // the second half (December 2026), for day 4 and on, when a visit is often only building up again: things you do and collect that a
+    // cash-in does not take away. Spread so that most of those visits win one (measured with test.js's long game).
+    // sec: they pay so many seconds of income once, not 2% for good, which made the whole game a day and a half shorter
+    { id: 'wk100', name: 'Alarm clock', text: 'Wake up 100 slackers', kind: 'wakes', n: 100, sec: 600 },
+    { id: 'wk170', name: 'No naps here', text: 'Wake up 170 slackers', kind: 'wakes', n: 170, sec: 600 },
+    { id: 'wk220', name: 'Morning bell', text: 'Wake up 220 slackers', kind: 'wakes', n: 220, sec: 600 },
+    { id: 'wk300', name: 'Loudest boss', text: 'Wake up 300 slackers', kind: 'wakes', n: 300, sec: 600 },
+    { id: 'tap30k', name: 'Woodpecker', text: 'Tap 30,000 times', kind: 'taps', n: 30000, sec: 600 },
+    { id: 'tap45k', name: 'Thunder hands', text: 'Tap 45,000 times', kind: 'taps', n: 45000, sec: 600 },
+    { id: 'l500', name: 'Hot ground', text: 'Any shaft to level 500', kind: 'anyL', n: 500, sec: 600 },
+    { id: 'l600', name: 'Earth’s belly', text: 'Any shaft to level 600', kind: 'anyL', n: 600, sec: 600 },
+    { id: 'l700', name: 'Lava line', text: 'Any shaft to level 700', kind: 'anyL', n: 700, sec: 600 },
+    { id: 'l800', name: 'The very bottom', text: 'Any shaft to level 800', kind: 'anyL', n: 800, sec: 600 },
+    { id: 'lf230', name: 'Rocket cage', text: 'Lift to level 230', kind: 'liftL', n: 230, sec: 600 },
+    { id: 'yd225', name: 'Mountain express', text: 'Minecart to level 225', kind: 'yardL', n: 225, sec: 600 },
+    { id: 'p12', name: 'Twelve starts', text: 'Cash in for Stars 12 times', kind: 'prest', n: 12, sec: 600 },
+    { id: 'p14', name: 'Never the same mine', text: 'Cash in for Stars 14 times', kind: 'prest', n: 14, sec: 600 },
+    { id: 'p16', name: 'Old friend of the Stars', text: 'Cash in for Stars 16 times', kind: 'prest', n: 16, sec: 600 },
+    { id: 'pw30', name: 'Milky way', text: 'Own 30 Star Power levels', kind: 'powers', n: 30, sec: 600 },
+    { id: 'pw36', name: 'Whole sky', text: 'Own 36 Star Power levels', kind: 'powers', n: 36, sec: 600 },
+    { id: 'st4k', name: 'Star collector', text: 'Have 4,000 Stars', kind: 'stars', n: 4000, sec: 600 },
+    { id: 'st10k', name: 'Galaxy', text: 'Have 10,000 Stars', kind: 'stars', n: 10000, sec: 600 },
+    { id: 'wk150', name: 'Cold water', text: 'Wake up 150 slackers', kind: 'wakes', n: 150, sec: 600 },
+    { id: 'tap15k', name: 'Golden finger', text: 'Tap 15,000 times', kind: 'taps', n: 15000, sec: 600 },
+    { id: 'wk190', name: 'Rooster', text: 'Wake up 190 slackers', kind: 'wakes', n: 190, sec: 600 },
+    { id: 'bn12', name: 'A strange tooth', text: 'Dig up 12 bones', kind: 'bones', n: 12, sec: 600 },
+    { id: 'bn16', name: 'Long tail', text: 'Dig up 16 bones', kind: 'bones', n: 16, sec: 600 },
+    { id: 'bn24', name: 'Big foot', text: 'Dig up 24 bones', kind: 'bones', n: 24, sec: 600 },
+    { id: 'bn28', name: 'Rib by rib', text: 'Dig up 28 bones', kind: 'bones', n: 28, sec: 600 },
+    { id: 'bn33', name: 'Head of the class', text: 'Dig up 33 bones', kind: 'bones', n: 33, sec: 600 },
+    { id: 'bn38', name: 'Museum helper', text: 'Dig up 38 bones', kind: 'bones', n: 38, sec: 600 },
+    { id: 'bn20', name: 'Bone finder', text: 'Dig up 20 bones', kind: 'bones', n: 20, sec: 600 },
+    { id: 'bn42', name: 'The whole herd', text: 'Dig up all 42 bones', kind: 'bones', n: 42, sec: 600 },
+    { id: 'tw1', name: 'Going up', text: 'Build a floor of the Golden Headframe', kind: 'floors', n: 1, sec: 600 },
+    { id: 'tw10', name: 'Touch the clouds', text: 'Build 10 floors of the Golden Headframe', kind: 'floors', n: 10, sec: 600 }
   ];
 
   if (typeof module !== 'undefined' && module.exports) module.exports = D;

@@ -99,7 +99,7 @@
     // the old division pay (oldRun; old and oldNeed in data.js) until it founds the next one.
     if (num(o.bal) >= 2) { S.fpOff = typeof o.fpOff === 'number' && isFinite(o.fpOff) ? o.fpOff : 0; S.oldRun = o.oldRun ? 1 : 0; }
     else { S.fpOff = S.fpAll + 10 * Math.pow(S.cycle / 1e6, D.FOUND_OLD) - pointsAt(S.life); S.oldRun = 1; }
-    S.midRun = num(o.bal) === 2 ? 1 : num(o.bal) === 3 ? (o.midRun ? 1 : 2) : [0, 1, 2].indexOf(o.midRun) > 0 ? o.midRun : 0;   // (1: mid, 2: last in data.js: the last buildings keep the price they had when this company began)
+    S.midRun = num(o.bal) === 2 ? 1 : num(o.bal) === 3 ? (o.midRun ? 1 : 2) : num(o.bal) === 4 ? ([1, 2].indexOf(o.midRun) >= 0 ? o.midRun : 3) : [1, 2, 3].indexOf(o.midRun) >= 0 ? o.midRun : 0;   // (1: mid, 2: last in data.js: the last buildings keep the price they had when this company began; 3: only the Grand Cups do)
     var uids = {};
     function car(c) {
       if (!c || !CAR[c.id] || CAR[c.id].perk) return null;
@@ -207,8 +207,11 @@
     // your collection: every different car after the Kettle adds D.CAR_BONUS to all income
     core.carMult = function () { return 1 + D.CAR_BONUS * Math.max(0, core.distinctOwned() - 1); };
     core.repMult = function () { return 1 + 0.1 * fpl('repute'); };
-    function listPrice(id) { var p = PAD[id]; return S.oldRun && p.old || S.midRun === 1 && p.mid || S.midRun && p.last || p.cost; }   // (a company from before December 2026 keeps its prices)
-    core.cupCost = function () { return Math.round((S.midRun === 1 ? D.CUP.mid : S.midRun ? D.CUP.last : D.CUP.cost) * Math.pow(D.CUP.g, S.cups)); };
+    function listPrice(id) { var p = PAD[id]; return S.oldRun && p.old || S.midRun === 1 && p.mid || (S.midRun === 1 || S.midRun === 2) && p.last || p.cost; }   // (a company from before December 2026 keeps its prices)
+    core.cupCost = function () {
+      var u = D.CUP, w = u.was, n = S.cups, now = n < u.first.length ? u.first[n] : u.cost * Math.pow(u.g, n - u.first.length);
+      return Math.round(S.midRun ? Math.min(now, (S.midRun === 1 ? w.mid : S.midRun === 2 ? w.last : w.cost) * Math.pow(w.g, n)) : now);   // (a company begun under the old prices never pays more than they were)
+    };
     core.padCost = function (id) { return id === D.CUP.id ? core.cupCost() : Math.round(listPrice(id) * (1 - 0.05 * fpl('build')) * (S.plans[id] ? D.PLANS : 1)); };
 
     // ---------- helpers: training, and slacking (runtime only: a reload wakes everyone)
@@ -945,14 +948,18 @@
     };
     var OBJ_FROM = D.OBJECTIVES.map(function (o) { return o.id; }).indexOf(D.OBJ_FROM), STEP = {};   // STEP: the 3, 6 and 9 car goals: their places in the list
     D.OBJECTIVES.forEach(function (o, i) { if (o.cars) { STEP[o.cars] = i; OBJ[o.id] = function () { return S.steps >= D.CAR_STEPS.length || S.gifts.aurora || core.distinctOwned() >= o.cars; }; } });
+    var LATE = D.OBJECTIVES.map(function (o) { return o.id; }).indexOf('aurora'), objSeen = -1;   // the goals after this one: the long way (data.js)
+    core.objLate = LATE;
+    core.objCount = function (o) { return o.k === 'cars' ? core.distinctOwned() : o.k === 'found' ? S.stats.prestige : o.k === 'barn' ? core.barn.done() : o.k === 'cups' ? S.cups : S.stats[o.k] || 0; };
+    D.OBJECTIVES.forEach(function (o, i) { if (i > LATE) OBJ[o.id] = o.k ? function () { return core.objCount(o) >= o.n; } : function () { return has(o.id) || S.cups > 0; }; });
     // a save that was past them when they came in meets the ones it has not won before the last goal, 12 cars
     core.objective = function () {
       var o = D.OBJECTIVES[S.obj] || null, s = D.CAR_STEPS[S.steps];
-      return s && S.obj >= D.OBJECTIVES.length - 1 && !S.gifts.aurora ? D.OBJECTIVES[STEP[s.n]] : o;
+      return s && S.obj >= LATE && !S.gifts.aurora ? D.OBJECTIVES[STEP[s.n]] : o;
     };
     // what a goal pays: the figure in the list, or, from D.OBJ_FROM on, a few seconds of what the shop earns (two figures, so the words hold still)
     function two(v) { var p = v > 100 ? Math.pow(10, Math.floor(Math.log(v) / Math.LN10) - 1) : 1; return Math.round(v / p) * p; }
-    core.objCash = function (o) { if (o && D.OBJECTIVES.indexOf(o) < OBJ_FROM) return o.cash || 0; return o && o.cash ? Math.max(o.cash, two(D.OBJ_SECS * core.steadyRate())) : 0; };
+    core.objCash = function (o) { if (o && D.OBJECTIVES.indexOf(o) < OBJ_FROM) return o.cash || 0; return o && o.cash ? Math.max(o.cash, two((D.OBJECTIVES.indexOf(o) > LATE ? D.OBJ_LATE : D.OBJ_SECS) * core.steadyRate())) : 0; };
     // the car the next step wins: the one it names, or the next dearer you don't have, or the best of the others
     core.stepCar = function () {
       var s = D.CAR_STEPS[S.steps]; if (!s) return null;
@@ -1019,9 +1026,10 @@
         S.gifts.aurora = 1; winCar('aurora'); emit({ t: 'gift', id: 'aurora' });
       }
       var guard = 0;
-      while (S.obj < D.OBJECTIVES.length && guard++ < 30) {
+      while (S.obj < D.OBJECTIVES.length && guard++ < 60) {
         var o = D.OBJECTIVES[S.obj], after = D.OBJECTIVES[S.obj + 1];
-        if (!OBJ[o.id]()) { if (o.opt && after && OBJ[after.id]()) { S.obj++; continue; } break; }   // (opt: only a suggestion, so it goes once you have done the one after it)
+        if (!OBJ[o.id]()) { if (o.opt && after && OBJ[after.id]()) { S.obj++; continue; } objSeen = S.obj; break; }   // (opt: only a suggestion, so it goes once you have done the one after it)
+        if (S.obj > LATE && objSeen !== S.obj) { S.obj++; continue; }   // done before you got to it
         S.obj++;
         var oc = core.objCash(o); if (oc) { S.cash += oc; if (offAcc) offAcc.goals += oc; }
         emit({ t: 'obj', id: o.id, cash: oc });
