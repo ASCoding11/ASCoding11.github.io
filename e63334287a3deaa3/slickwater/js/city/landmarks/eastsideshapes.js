@@ -1,0 +1,39 @@
+/*
+ * Newer houses of the East Side whose shape the City's outline doesn't tell: round corners, and tops that step or lean back (built after the laser scan of 2017). Changes RP.EastData before
+ * eastsidetowers.js reads it. THAT a corner is round or a top set back is from published descriptions; how far, and at which floor, is judged (credits/eastside.md).
+ */
+(function () {
+  'use strict';
+  var L = RP.Landmarks, D = RP.EastData, O = RP.East, M = O.more, E = L.E, PI = Math.PI, V = RP.Villages;
+  L.style('esArc', { kind: 1, bay: 1, fh: 3.2, w: 0.94, h: 2.6, sill: 0.35, n: 1, px: 1, py: 1, dep: 0.05, fr: 0.04, tex: 'stucco', wall: '#6d5138', mu: '#5a432f', gl: '#c4d2d8', bl: 0.15, e: 0.2, lit: 0.9, f0: 0.16, metal: 0.3, rough: 0.4, grit: 0.2 });
+  L.style('esArcF', { fh: 3.5, h: 3.4, sill: 0.05, bl: 0, lit: 3, f0: 0.09, wall: '#3a3f42', mu: '#3a3f42' }, 'esArc');
+  // the corner of an outline nearest to (x, z) becomes a quarter circle of radius r; the shop fronts beside it get shorter by as much
+  function round(id, x, z, r) {
+    var d = D[id], c = null; d.t.forEach(function (t) {
+      var P = L.wound(t[2]), n = P.length / 2, b = -1, bd = 2.5, i, Q = []; for (i = 0; i < n; i++) { var q = Math.hypot(P[i * 2] - x, P[i * 2 + 1] - z); if (q < bd) { bd = q; b = i; } } if (b < 0) return;
+      var p = [P[b * 2], P[b * 2 + 1]], to = function (j) { var u = P[(j * 2 + n * 2) % (n * 2)] - p[0], v = P[(j * 2 + 1 + n * 2) % (n * 2)] - p[1], l = Math.hypot(u, v); return [u / l, v / l]; }, u = to(b - 1), v = to(b + 1), m = [p[0] + (u[0] + v[0]) * r, p[1] + (u[1] + v[1]) * r]; c = c || { m: m, p: p };
+      for (i = 0; i < n; i++) if (i !== b) Q.push(P[i * 2], P[i * 2 + 1]); else for (var a = 0; a <= 5; a++) { var g = a * PI / 10; Q.push(m[0] - v[0] * r * Math.cos(g) - u[0] * r * Math.sin(g), m[1] - v[1] * r * Math.cos(g) - u[1] * r * Math.sin(g)); } t[2] = Q;
+    });
+    d.bend = [c.m[0], c.m[1], r];
+    M[id] = { shell: function (k, D0, q) { var P = L.wound(d.t[0][2]); O.eachWall(P, function (x0, z0, x1, z1) { var l = Math.hypot(x1 - x0, z1 - z0), mx = (x0 + x1) / 2 - c.m[0], mz = (z0 + z1) / 2 - c.m[1], g = 1 + 0.12 / r; if (l < 2.4 && Math.abs(Math.hypot(mx, mz) - r) < 0.25) k.wall(c.m[0] + (x0 - c.m[0]) * g, c.m[1] + (z0 - c.m[1]) * g, c.m[0] + (x1 - c.m[0]) * g, c.m[1] + (z1 - c.m[1]) * g, 0.45, q.gh - 0.7, 'esArcF', { fl: 1, n: 1 }); }); } };   // (the shop's glass goes round with it)
+    d.s.forEach(function (s) { var h = s[0] === 'n' || s[0] === 's', w = h ? 1 : 2, o = h ? 2 : 1, away = Math.sign(s[w] - c.p[w - 1]); if (Math.abs(s[o] - c.p[o - 1]) > 1.5 || Math.abs(Math.abs(s[w] - c.p[w - 1]) - s[3] / 2) > 2) return;
+      var left = { n: 1, s: -1, e: 1, w: -1 }[s[0]] * -away > 0; s[w] += away * r / 2; s[3] -= r; if (s[4] >= 0) s[4] = Math.max(1.5, Math.min(s[3] - 1.5, s[4] - (left ? r : 0))); });
+  }
+  round('es25e250', 1406.8, 1599, 4); round('es20e200', 1222, 1999.6, 6);
+  // 350 East 18th: the City measured it half built (32 m); 13 floors make about 41, the last three set back from 18th Street
+  D.es18e350.t = [[0, 31.8, D.es18e350.t[0][2]], [31.8, 41.2, [1613.4, 2151.2, 1613.4, 2175.4, 1635.8, 2175.4, 1635.8, 2151.2]]]; round('es18e350', 1635.8, 2147.4, 4.2);
+  // 201 East 23rd: steps back near the top, not the same on both streets
+  D.es23e201.t = [[0, 45, D.es23e201.t[0][2]], [45, 54.6, [1223.5, 1734.6, 1243, 1734.6, 1243, 1727.8, 1239.5, 1727.8, 1239.5, 1714.8, 1223.5, 1714.8]], [54.6, 64, [1226.4, 1732, 1239.5, 1732, 1239.5, 1714.8, 1226.4, 1714.8]]];
+  // 150 East 23rd: from the 14th floor the walls lean back in big flat facets
+  var A = D.es23e150, F = [[44, [1123.2, 1768.5, 1145.9, 1768.3, 1145.9, 1798.4, 1123.2, 1798.4]], [54, [1125.8, 1770.4, 1144.2, 1773.6, 1145.2, 1795.2, 1124, 1797]], [64, [1129.4, 1776.2, 1141.4, 1774.6, 1143, 1791.4, 1127, 1793]]]; A.t = [[0, 44, A.t[0][2]]]; A.f = 13;
+  function ring(f) { return [0, 1, 2, 3].map(function (i) { return [f[1][i * 2], f[0], f[1][i * 2 + 1]]; }); }
+  L.style('esFacet', { kind: 1, bay: 1.7, fh: 3.3, w: 1.62, h: 3.1, sill: 0.1, n: 1, px: 1, py: 1, dep: 0.03, fr: 0.03, tex: 'stucco', wall: '#a9b0b1', mu: '#b9bfc0', gl: '#c8d8df', bl: 0.12, e: 0, lit: 0.9, f0: 0.2, metal: 0.3, rough: 0.3, grit: 0.1 });
+  M.es23e150 = { shell: function (k) {
+    for (var j = 0; j < 2; j++) { var a = ring(F[j]), b = ring(F[j + 1]); for (var i = 0; i < 4; i++) { var n = (i + 1) % 4; (i + j) % 2 ? (tri(k, a[i], a[n], b[i]), tri(k, a[n], b[n], b[i])) : (tri(k, a[i], a[n], b[n]), tri(k, a[i], b[n], b[i])); } }
+    k.poly(ring(F[2]), 'gravel', { n: [0, 1, 0] }); E.solid(k, [[44, 54, F[1][1]], [54, 64, F[2][1]]]);
+  } };
+  function tri(k, a, b, c) { var n = L.norm(L.cross([b[0] - a[0], b[1] - a[1], b[2] - a[2]], [c[0] - a[0], c[1] - a[1], c[2] - a[2]])), o = (n[0] * (a[0] - 1134.5) + n[2] * (a[2] - 1783.5)) < 0 ? -1 : 1; k.poly([a, b, c], 'esFacet', { n: [n[0] * o, n[1] * o, n[2] * o], win: true }); }
+  // 250 East 21st: the last two floors under a steep slate roof
+  var B = D.es21e250; B.t = [[0, 37.4, B.t[0][2]]]; B.f = 11;
+  M.es21e250 = { shell: function (k, d) { var P = L.wound(d.t[0][2]); k.loft([[37.4, -0.5], [42.6, -1.9], [44.2, -3.2]].map(function (c) { var g = L.grow(P, c[1]), R = []; for (var i = 0; i < g.length; i += 2) R.push([g[i], c[0], g[i + 1]]); return R; }), 'slate', { flat: true, close: true, flip: true }); k.cap(L.grow(P, -3.2), 44.2, 'gravel'); O.eachWall(P, function (x0, z0, x1, z1) { if (!O.faces(d, x0, z0, x1, z1)) return; var l = O.stand(k, x0, z0, x1, z1), n = Math.floor((l - 3) / 3.6), i, x; for (i = 0; i < n; i++) { x = (i - (n - 1) / 2) * (l - 3) / n; k.box(x, -1.6, 2, 2, 38.2, 41.3, 'slate', { plain: true }); k.quad([x - 0.75, 38.5, -0.56], [x + 0.75, 38.5, -0.56], [x + 0.75, 40.9, -0.56], [x - 0.75, 40.9, -0.56], 'esPane'); } }); k.at(); E.solid(k, [[37.4, 44.2, L.grow(P, -1.5)]]); } };
+})();
