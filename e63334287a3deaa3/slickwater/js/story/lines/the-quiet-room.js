@@ -395,14 +395,14 @@ mara: Yes.
 fenn radio: Eight armfuls. That's all you've got time for. I'm not saying of what.
   > Ocho cargas. No les da tiempo de más. No digo de qué.
 == box1 chat
-mara: Water Street, and the diner. "Garage, one family."
-  > Water Street, y la fonda. «Taller, una familia.»
+mara: Madison Street, under the bridge. "Garage, one family." And the diner.
+  > Madison Street, debajo del puente. «Taller, una familia.» Y la fonda.
 == box2 chat
 jonah: Orchard Street. "Third floor, Mrs. Abello, and a parrot."
   > Orchard Street. «Tercer piso, la señora Abello, y un perico.»
 == box3 chat
-mara: Bedford Avenue. "Six flats. A piano nobody can get out."
-  > Bedford Avenue. «Seis departamentos. Un piano que nadie puede sacar.»
+mara: The Bowery. "Six flats. A piano nobody can get out."
+  > El Bowery. «Seis departamentos. Un piano que nadie puede sacar.»
 == box4 chat
 jonah: 116th Street. "Barber, ground floor. Has been told twice."
   > Calle 116. «Peluquero, planta baja. Ya se le avisó dos veces.»
@@ -410,8 +410,8 @@ jonah: 116th Street. "Barber, ground floor. Has been told twice."
 mara: Mott Street. "Eleven people. Elevator broken since spring."
   > Mott Street. «Once personas. Ascensor descompuesto desde la primavera.»
 == box6 chat
-jonah: Atlantic Avenue. "School. Very small."
-  > Atlantic Avenue. «Escuela. Muy pequeña.»
+jonah: Amsterdam Avenue. "School. Very small."
+  > Amsterdam Avenue. «Escuela. Muy pequeña.»
 == box7 chat
 mara: Bleecker Street. "He says his wife planted the tree."
   > Bleecker Street. «Dice que su esposa plantó el árbol.»
