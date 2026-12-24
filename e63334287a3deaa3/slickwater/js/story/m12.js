@@ -137,7 +137,7 @@
 
       { id: 'off', sights: false, text: 'Up the river. Together', at: function () { return K.curb(OVER); }, checkpoint: true,
         enter: function (mm) {
-          if (mm.retry) { K.be('jonah'); K.put(wheels(mm), K.curb(B)); K.sit(mm.cars.duchess); } out(mm); var v = K.car0() || wheels(mm); T.as.mara = v; v.car = v; mm.stopped = false;
+          if (mm.retry) { K.be('jonah'); K.put(wheels(mm), K.curb(B)); K.sit(mm.cars.duchess); } out(mm); var v = K.car0() || wheels(mm); if (v.hp < 60 && !v.dead) v.hp = 60; T.as.mara = v; v.car = v; mm.stopped = false;
           [0, 1, 2].forEach(function (i) { var c = K.car(mm, 'van' + i, 'bastionVan', wrong(i * 25 - 50, 45), '#8d9094'); K.put(c, wrong(i * 25 - 50, 45)); K.drive(mm, c, { to: function () { return v; }, near: 6, speed: 14 + i, wild: 0.6 }); });
           K.patrol(false); mm.start = 12 + 12 * K.tries() + (T.flag('drove') ? 10 : 0);   // (City Patrol is a few streets behind Bastion: time to get out of this one. Every time they catch you, they start later)
         },
