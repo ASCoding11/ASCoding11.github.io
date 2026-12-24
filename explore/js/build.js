@@ -120,7 +120,7 @@
         const tx = dx / L, ty = dy / L, N = [ty, 0, tx], isParty = party[ri + '_' + i];   // out of the wall, in the world
         const gmin = Math.min(T.ground(p[0], p[1]), T.ground(q[0], q[1]), T.ground((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)) - base, low = Math.min(-0.6, gmin - 1.0);
         const at = (s, v) => [p[0] + tx * s, base + v, -(p[1] + ty * s)];
-        const slab = (s0, s1, v0, v1, o, LL) => { const l = LL === undefined ? s1 - s0 : LL; w.poly([at(s0, v0), at(s1, v0), at(s1, v1), at(s0, v1)], N, [[s0 - o, v0, l, top], [s1 - o, v0, l, top], [s1 - o, v1, l, top], [s0 - o, v1, l, top]], st, seed, tint); };
+        const slab = (s0, s1, v0, v1, o, LL) => { const l = LL === undefined ? s1 - s0 : LL; if (B.vine && !isParty) B.vine.push([p[0], p[1], tx, ty, L, s0, s1, v0, v1, o, l, top]); w.poly([at(s0, v0), at(s1, v0), at(s1, v1), at(s0, v1)], N, [[s0 - o, v0, l, top], [s1 - o, v0, l, top], [s1 - o, v1, l, top], [s0 - o, v1, l, top]], st, seed, tint); };
         const ops = opens.filter(e => e.ri === ri && e.i === i).sort((a, d) => a.s - d.s);
         let s0 = 0;
         const blank = isParty || L < 1.4;
@@ -134,6 +134,7 @@
           const m = 12, pt = stone ? 0.34 : 0; let pr = null;
           for (let k = 0; k <= m; k++) { const u = k / m * 2 - 1, cu = [e.s + u * e.w / 2, e.gy + (modern ? e.ht : archY(u, e.ht, e.w, pt))]; if (pr) w.poly([at(pr[0], pr[1]), at(cu[0], cu[1]), at(cu[0], hi), at(pr[0], hi)], N, [[pr[0], pr[1], 0, top], [cu[0], cu[1], 0, top], [cu[0], hi, 0, top], [pr[0], hi, 0, top]], st, seed, tint); pr = cu; }
           if (hi < top) slab(l0, l1, hi, top, l0, l1 - l0);
+          if (B.vine) B.vine.push([p[0], p[1], tx, ty, L, e.s, e.w, e.gy + e.ht]);
           // a moulding round it
           b.push(); b.move(p[0] + tx * e.s, base + e.gy, -(p[1] + ty * e.s)); b.turn(Math.atan2(N[0], N[2])); b.set(modern ? 'concrete' : 'trim'); b.tint(...A.trim);
           const inn = [], out = []; inn.push([-e.w / 2, -0.6]); out.push([-e.w / 2 - 0.34, -0.6]);
@@ -352,8 +353,11 @@
     const plain = !tower && !q.w && (modern || q.h - h < 4.5);
     for (let i = 0; i < n; i++) {
       const a = p[i], c = p[(i + 1) % n], L = Math.hypot(c[0] - a[0], c[1] - a[1]), N = [(c[1] - a[1]) / L, 0, (c[0] - a[0]) / L];
-      const LL = plain ? 0 : L; w.poly([[a[0], base + v0, -a[1]], [c[0], base + v0, -c[1]], [c[0], base + top, -c[1]], [a[0], base + top, -a[1]]], N, [[0, v0, LL, top], [L, v0, LL, top], [L, top, LL, top], [0, top, LL, top]], st, seed, modern && plain ? [0.9, 0.9, 0.9] : tint);
-      if (tower) T_push(this, a, c);
+      const LL = plain ? 0 : L, tx = (c[0] - a[0]) / L, ty = (c[1] - a[1]) / L, part = (s0, s1, lo) => { if (s1 - s0 > 0.01) w.poly([[a[0] + tx * s0, base + lo, -(a[1] + ty * s0)], [a[0] + tx * s1, base + lo, -(a[1] + ty * s1)], [a[0] + tx * s1, base + top, -(a[1] + ty * s1)], [a[0] + tx * s0, base + top, -(a[1] + ty * s0)]], N, [[s0, lo, LL, top], [s1, lo, LL, top], [s1, top, LL, top], [s0, top, LL, top]], st, seed, modern && plain ? [0.9, 0.9, 0.9] : tint); };
+      // a tower stands open where an archway goes through its foot
+      let way = null; if (tower) this.passages.forEach(q => { const ex = q[2] - q[0], ey = q[3] - q[1], D = tx * ey - ty * ex; if (q.length < 6 || Math.abs(D) < 1e-6) return; const s = ((q[0] - a[0]) * ey - (q[1] - a[1]) * ex) / D, v = ((q[0] - a[0]) * ty - (q[1] - a[1]) * tx) / D; if (s > q[4] / 2 && s < L - q[4] / 2 && v > -0.12 && v < 1.12) way = [s - q[4] / 2, s + q[4] / 2, q[5] - base]; });
+      if (way) { part(0, way[0], v0); part(way[0], way[1], way[2]); part(way[1], L, v0); T_push(this, a, [a[0] + tx * way[0], a[1] + ty * way[0]]); T_push(this, [a[0] + tx * way[1], a[1] + ty * way[1]], c); }
+      else { part(0, L, v0); if (tower) T_push(this, a, c); }
       b.push(); b.move(a[0], base + top, -a[1]); b.turn(Math.atan2(N[0], N[2])); b.set(stone ? A.wall : 'trim'); b.tint(...(stone ? tint.map(v => v * 0.8) : A.trim));
       if (tower && stone) { b.battlement(L, 0.4, {}); }
       else { b.box(-0.05, 0, -0.35, L + 0.05, 0.5, 0.05); }
@@ -376,7 +380,7 @@
       for (let k = 1; k < n; k++) { const p0 = mid(k - 1, f - d, 0.93), p1 = mid(k, f - d, 0.93), p2 = mid(k, f + d, 0.93), p3 = mid(k - 1, f + d, 0.93), o0 = mid(k - 1, f - d, 1), o1 = mid(k, f - d, 1), o2 = mid(k, f + d, 1), o3 = mid(k - 1, f + d, 1); b.quad(...p1, ...p0, ...p3, ...p2); b.quad(...o1, ...o0, ...p0, ...p1); b.quad(...o3, ...o2, ...p2, ...p3); }
     }
     const e = (p, q) => this.solidWalls.push([p[0], -p[2], q[0], -q[2]]); e(ra[0], rz[0]); e(ra[n - 1], rz[n - 1]);
-    this.passages.push([a.x, a.y, z.x, z.y, a.w]);
+    this.passages.push([a.x, a.y, z.x, z.y, a.w, base + Math.max(a.gy + a.ht, z.gy + z.ht)]);
   };
 
   /* ---------- doors ---------- */
@@ -519,6 +523,7 @@
   /* ---------- the whole place ---------- */
   EX.buildPlace = function (place, ground, detail, onStep) {
     const T = new EX.Town(place, ground, detail), list = place.buildings;
+    if (place.vines) T.vined();   // plants on the walls: vines.js
     list.forEach((B, no) => {
       const f = B.hand && EX.landmarks[B.hand];
       if (f) f(T, B, no); else T.building(B, no);
@@ -526,15 +531,16 @@
     });
     (EX.landmarks.extra || []).forEach(f => f(T, place));
     if (place.far) T.beyond(place.far.b, place.far.br || []);
-    T.doorways(); T.flights();
+    T.doorways(); T.flights(); if (place.vines) T.vines();
     const cells = [], transfer = [];
     Object.keys(T.cells).forEach(id => {
       const c = T.cells[id], w = c.w.i.length ? c.w.done() : null, s = c.lace ? c.lace.done() : c.raw ? c.raw.done() : EX.joinSolid(c.b); cells.push({ id, far: c.far, walls: w, solid: s });
       [w, s].forEach(o => { if (o) for (const k in o) transfer.push(o[k].buffer); });
     });
+    (T.grown || []).forEach(o => { for (const k in o) transfer.push(o[k].buffer); });
     const solid = new Float32Array(T.solidWalls.length * 4); T.solidWalls.forEach((e, i) => solid.set(e.slice(0, 4), i * 4)); transfer.push(solid.buffer);
     // a wall may say from what height to what height it stands ([x0, y0, x1, y1, low, high]): then you can pass under it, or over
     const some = T.solidWalls.some(e => e.length > 4), solidH = some ? new Float32Array(T.solidWalls.length * 2) : null; if (some) T.solidWalls.forEach((e, i) => { solidH[i * 2] = e.length > 4 ? e[4] : -1e5; solidH[i * 2 + 1] = e.length > 5 ? e[5] : 1e5; });
-    return { cells, solid, solidH, passages: T.passages, doors: T.doors, lamps: T.lamps || [], decks: T.decks || [], labels: T.labels || [], flags: T.flags || [], jets: T.jets || [], transfer };
+    return { cells, solid, solidH, passages: T.passages, doors: T.doors, lamps: T.lamps || [], decks: T.decks || [], labels: T.labels || [], flags: T.flags || [], jets: T.jets || [], vines: T.grown || [], transfer };
   };
 })(typeof self !== 'undefined' ? self : this);

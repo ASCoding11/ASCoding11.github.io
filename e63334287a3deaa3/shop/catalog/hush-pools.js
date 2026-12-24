@@ -1,7 +1,8 @@
-// Dark Splash: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Dark Splash: every look here is drawn by ../../hush-pools/locker.js, so they are on sale (once payments open): never
+// rename, move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like Dead by Daylight; the price rows are in Auric Cells (Dead by Daylight).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'hush-pools', name: 'Dark Splash', prefix: 'hp', like: 'Dead by Daylight', bench: 'auric',
+  game: 'hush-pools', name: 'Dark Splash', prefix: 'hp', like: 'Dead by Daylight', bench: 'auric', live: true,
   prices: {
     outfit: [270, 270, 675, 1080, 1485],
     head: [50, 100, 250, 400, 550],

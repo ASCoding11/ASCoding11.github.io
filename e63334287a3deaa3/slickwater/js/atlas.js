@@ -381,6 +381,16 @@
   // how well a name answers: 0 the very thing … 4 not at all
   function fit(k, q) { if (k === q) return 0; if (k.indexOf(q) === 0) return k[q.length] === ' ' ? 0.6 : 1; var i = k.indexOf(' ' + q); if (i >= 0) return k.length === i + 1 + q.length || k[i + 1 + q.length] === ' ' ? 1.5 : 2; var w = q.split(' '); if (w.length > 1 && w.every(function (a) { return (' ' + k).indexOf(' ' + a) >= 0; })) return 2.4; return q.length > 3 && k.indexOf(q) >= 0 ? 3 : 4; }
   function near(a, b) { if (Math.abs(a.length - b.length) > 1 || a.replace(/\D/g, '') !== b.replace(/\D/g, '')) return false; var i = 0, j = 0, e = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a[i] === b[j + 1] && a[i + 1] === b[j]) { i += 2; j += 2; } else if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } } return e + a.length - i + b.length - j <= 1; }
+  // words that ask for a kind of place and not for one of them: the nearest first (being famous counts for about two kilometres). Which sort they mean, when there is one
+  var KIND = {}; [['hotel', 'l'], ['church iglesia', 'c'], ['museum museo', 'm'], ['theater theatre teatro show', 'e'], ['restaurant restaurante food comida eat comer', 'f'], ['shop store tienda shopping', 's'], ['park parque', 'p'], ['subway metro station estacion subte train tren', 'u'],
+    ['pharmacy farmacia drugstore pizza pizzeria diner cafe coffee bar deli bakery panaderia bank banco library biblioteca school escuela garage taller playground market mercado synagogue sinagoga gym laundry supermarket grocery bookstore', '']].forEach(function (k) { k[0].split(' ').forEach(function (w) { KIND[w] = k[1] || 1; }); });
+  var SAME = { drugstore: 'pharmacy', pizzeria: 'pizza', theatre: 'theater' };
+  function kinds(q, x, z) {
+    var s = KIND[q], out = []; q = SAME[q] || q; index.forEach(function (o) {
+      var f = o.q.street ? 4 : s === 'u' ? 4 : fit(o.k, q); if (f >= 3) { if (o.q.sort !== s) return; f = s === 'u' ? 0 : 3; }
+      out.push({ s: Math.hypot(o.q.x - x, o.q.z - z) / 2900 + o.w * 0.5 + (f === 3 ? 0.35 : 0) - (o.also && !f ? 0.5 : 0), q: o.q });
+    }); return out;
+  }
   A.find = function (txt, x, z) {
     if (!D || !txt.trim()) return []; if (!index || said !== (es() ? 'es' : 'en')) build(); var out = [], had = {}, raw = txt, m = /^\s*(?:(?:the|el) )?(?:(?:line|l[ií]nea|train|tren) ([1-7a-z])|([1-7a-z]) (?:line|train|l[ií]nea|tren))\s*$/i.exec(txt);
     // 'L train': its stops, the nearest first
@@ -391,8 +401,9 @@
       cross.forEach(function (n) { var b = 9; n.k.forEach(function (a, i) { n.k.forEach(function (c, j) { if (i !== j) b = Math.min(b, fit(a, two[0]) + fit(c, two[1])); }); }); if (b >= 4) return; var i = 0, j = 1, bb = 9; n.k.forEach(function (a, p) { n.k.forEach(function (c, r) { if (p !== r && fit(a, two[0]) + fit(c, two[1]) < bb) { bb = fit(a, two[0]) + fit(c, two[1]); i = p; j = r; } }); });
         var m = n.L[i] + ' & ' + n.L[j]; out.push({ s: b + Math.hypot(n.x - x, n.z - z) / 20000, q: { key: 'b' + m, sort: 'b', name: m, line: '', x: n.x, z: n.z } }); });
     }
+    var many = KIND[norm(raw)] ? kinds(norm(raw), x, z) : []; if (many.length) { out = many; q = ''; two = []; }
     if (two.length !== 2 && !sub) numbered(q).forEach(function (o) { out.push(o); });
-    if (q) index.forEach(function (o) { var f = fit(o.k, q); if (f < 4) out.push({ s: f + (o.also && !f ? -1 : 0) + o.w * 0.5 + o.k.length / 200 + (/^\d+$/.test(q) && !o.q.street ? 2 : 0) + (sub && o.q.sort !== 'u' ? 5 : 0), q: o.q }); });
+    if (q) index.forEach(function (o) { var f = fit(o.k, q); if (f < 4) out.push({ s: f + (o.also && !f ? -1 : 0) + o.w * 0.5 + o.k.length / 200 + (o.q.street ? 0 : Math.min(1, Math.hypot(o.q.x - x, o.q.z - z) / 12000) * 0.01) + (/^\d+$/.test(q) && !o.q.street ? 2 : 0) + (sub && o.q.sort !== 'u' ? 5 : 0), q: o.q }); });
     if (!out.length && q.length > 3) { var qa = q.split(' '); index.forEach(function (o) { var k = o.k.split(' '); if (near(o.k, q) || qa.every(function (a) { return k.some(function (b) { return a === b || a.length > 3 && near(a, b.length > a.length + 1 ? b.slice(0, a.length) : b); }); })) out.push({ s: 5 + o.w * 0.5 + o.k.length / 200, q: o.q }); }); }
     out.sort(function (a, b) { return a.s - b.s; }); var r = [];
     for (var i = 0; i < out.length && r.length < 12; i++) { var o = out[i].q, nm = norm(A.words(o)[0]) + (o.sort === 'u' ? 'u' : ''); if (had[o.key] || r.some(function (b) { return b.nm === nm && Math.hypot(b.x - o.x, b.z - o.z) < 400; })) continue; had[o.key] = 1; o.nm = nm; if (o.street) place(o, x, z); r.push(o); } return r;

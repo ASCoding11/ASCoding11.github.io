@@ -7,7 +7,7 @@ FAM = [('cream|buff|travertine|champagne|beige|irontan', '#c0b299'), ('white|mar
 BY = {'glass': ['#8b9aa0', '#6f7d84', '#9aa7a9'], 'stone': ['#bdb29c', '#b3a78f', '#c5bfb0'], 'brick': ['#a08672', '#957468', '#b09a80'], 'flats': ['#a68c78', '#9c7a6c', '#b5a58f'], 'white': ['#c4c1b6', '#b8b1a2', '#a9a89f'], 'deck': ['#b4b0a4']}
 HAND = {'52 BEEKMAN STREET': ('white', '#b7a58d'), '411 PEARL STREET': ('slit', '#a08a74'), '56 GREENWICH STREET': ('deck', '#b4b0a4'), '25 WEST STREET': ('deck', '#b4b0a4'), '71 WEST STREET': ('brick', '#a98f74'), '50 BROAD STREET': ('stone', '#c6baa1'),
         '126 NASSAU ST': ('glass', '#8d8c84'), '291 BROADWAY': ('stone', '#c0baaa'), '343 BROADWAY': ('flats', '#b9ab95'), '345 SOUTH END AVENUE': ('flats', '#94826f'), '80 GOLD STREET': ('flats', '#9b8a7a')}
-SKIP = ('2 BROADWAY', '310 GREENWICH STREET', '17 BATTERY PLACE', '20 MADISON STREET', '25 JAMES STREET', '24 JAMES STREET', '185 PARK ROW')   # (another part's, or fine as it is)
+SKIP = ('2 BROADWAY', '310 GREENWICH STREET', '17 BATTERY PLACE', '20 MADISON STREET', '25 JAMES STREET', '24 JAMES STREET', '185 PARK ROW', '128 PARK ROW')   # (another part's, or fine as it is)
 if __name__ == '__main__':
     seen = {}
     for size, x, z, h, area, adr, year, cl, look in json.load(open(sys.argv[1])):

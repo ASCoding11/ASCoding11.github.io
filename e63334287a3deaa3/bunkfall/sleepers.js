@@ -3,7 +3,8 @@
  *   const F = BBSleepers({ THREE, MK, PK, TEAMS })
  *   F.avatar(team, id)    -> a group facing -z with feet on y = 0; userData has the parts drawEnt() in index.html moves:
  *                            body (turns at the hips; head and arms ride on it), head, arms [left, right], legs [left, right],
- *                            hand (holds the item), blob, held, armor(tier), hurt(on), free() when it's gone for good
+ *                            hand (holds the item), blob, held, armor(tier), hurt(on), free() when it's gone for good,
+ *                            wear(geometry, material, hurt material): an outfit on the same bones, in place of pajamas and nightcap (locker.js); wear() takes it off
  *   F.fist(team, id)      -> geometry of the first-person arm (use PK.mat)
  *   F.pat(team, u, v)     -> the team's pajama pattern, one colour per pixel (the bed, the stall and the banner use it too)
  *   F.patch(team, u, v)   -> the team's icon as a 7 x 7 pixel patch, or null outside it
@@ -30,7 +31,7 @@
     const hash = (id) => { let h = 2166136261; for (const ch of String(id)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); return (h ^ (h >>> 15)) >>> 0; };
     const look = (seed) => ({ skin: seed % 6, hair: (seed >>> 3) % 6, style: (seed >>> 6) % 4, eyes: (seed >>> 9) % 3, lean: (seed >>> 13) & 1 ? 1 : -1 });
     const EYE = ['#3b6fb0', '#4a7d3c', '#7a4a2c'];
-    function head(t, L) {   // 10 x 9 x 9, its joint at the neck
+    function head(t, L, bare) {   // 10 x 9 x 9, its joint at the neck
       const T = TEAMS[t], skin = SKIN[L.skin], hair = HAIR[L.hair], shade = mix(skin, '#6a2f4a', 0.24), blush = mix(skin, '#ff5a6a', 0.3), long = L.style === 1 || L.style === 3, k = [L.skin, L.hair, L.style, L.eyes, L.lean].join();
       const H = (x, y) => speck(hair, x, y, 0.09, 5);
       const G = [box(10, 9, 9, 0, 0, 0, (f, x, y, w, h) => {
@@ -49,6 +50,7 @@
         return y === 8 ? mix(skin, shade, 0.45) : speck(skin, x, y, 0.035);
       }, { key: 'head' + k })];
       if (L.style === 3) for (const q of [-1, 1]) G.push(box(2, 6, 2, q * 5.4, -3, 1, (f, x, y) => y === 4 ? T.col : H(x, y), { key: 'plait' + L.hair + t }));
+      if (bare) return G;
       // the nightcap: a cream roll, then steps that lean over to one side and end in a bobble
       const cap = (f, x, y) => speck((y + (f === 't' ? 0 : 1)) % 3 ? T.dark : mix(T.dark, T.col, 0.75), x, y, 0.05, 9), q = L.lean, K = { key: 'cap' + t };
       G.push(box(10, 2, 9, 0, 7.6, 0, (f, x, y) => speck(mix(CREAM, T.col, x % 2 ? 0.1 : 0.24), x, y, 0.04), { grow: 0.8, key: 'brim' + t }), box(10, 2, 9, 0, 9.6, 0, cap, K), box(7, 2, 7, q * 1.2, 11.2, 0.8, cap, K), box(3, 3, 4, q * 5.6, 9.8, 1.4, cap, K), box(3, 3, 3, q * 6, 7.2, 1.4, (f, x, y) => speck('#ffe19a', x, y, 0.08), { key: 'bobble', grow: 0.2 }));
@@ -84,9 +86,9 @@
 
     const cache = new Map(), once = (k, fn) => { if (!cache.has(k)) cache.set(k, fn()); return cache.get(k); };
     const sphere = new THREE.Sphere(new THREE.Vector3(0, 0.95, 0), 1.5);
-    const whole = (t, L, n) => once(['w', t, n, L.skin, L.hair, L.style, L.eyes, L.lean].join(), () => {
+    const whole = (t, L, n, bare) => once(['w', t, n, L.skin, L.hair, L.style, L.eyes, L.lean, bare ? 'bare' : ''].join(), () => {   // bare: only the head and the armour, for under an outfit
       const G = [], B = [], add = (list, b) => { for (const g of list) { G.push(g); B.push(b); } };
-      add(body(t), 0); add(head(t, L), 1); add(arm(t, L, -1), 2); add(arm(t, L, 1), 3); add(leg(t), 4); add(leg(t), 5); for (const [g, b] of armour(n)) add([g], b);
+      if (!bare) add(body(t), 0); add(head(t, L, bare), 1); if (!bare) { add(arm(t, L, -1), 2); add(arm(t, L, 1), 3); add(leg(t), 4); add(leg(t), 5); } for (const [g, b] of armour(n)) add([g], b);
       const g = join(G, B); g.boundingSphere = sphere; return g;
     });
     const blobGeo = new THREE.PlaneGeometry(0.8, 0.8), blobMat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, color: 0x141020, opacity: 0.26 });
@@ -96,12 +98,13 @@
       const m = new THREE.SkinnedMesh(whole(team, L, 0), PK.mat); g.add(m); m.boundingSphere = sphere; m.receiveShadow = true;
       m.bind(new THREE.Skeleton([bd, hd, ...arms, ...legs], Array.from({ length: 6 }, () => new THREE.Matrix4())), new THREE.Matrix4());
       const blob = new THREE.Mesh(blobGeo, blobMat); blob.rotation.x = -Math.PI / 2; blob.position.y = 0.02; g.add(blob);
-      let worn = 0;
-      g.userData = { body: bd, head: hd, arms, legs, hand, blob, held: '', armor(n) { if (n !== worn) { worn = n; m.geometry = whole(team, L, n); } }, hurt(on) { m.material = on ? PK.hurt : PK.mat; }, free() { m.skeleton.dispose(); } };
+      let worn = 0, over = null;
+      g.userData = { body: bd, head: hd, arms, legs, hand, blob, held: '', armor(n) { if (n !== worn) { worn = n; m.geometry = whole(team, L, n, !!over); } }, hurt(on) { m.material = on ? PK.hurt : PK.mat; if (over) over.material = over.userData.mats[on ? 1 : 0]; }, free() { m.skeleton.dispose(); },
+        look: L, wear(geo, mat, hurt) { if (over) { g.remove(over); over = null; } if (geo) { over = new THREE.SkinnedMesh(geo, mat); over.userData.mats = [mat, hurt]; over.boundingSphere = sphere; over.receiveShadow = true; over.bind(m.skeleton, m.bindMatrix); g.add(over); } m.geometry = whole(team, L, worn, !!over); } };
       return g;
     }
     // your own arm: the same sleeve, long enough to run out of the picture; the hand is at the origin and the arm runs back and down
     const fist = (team, id) => { const L = look(hash(id)); return once('fist' + team + L.skin, () => { const g = join([box(4, 14, 4, 0, -2, 0, sleeve(team, L, 0), { key: 'fp' + team + L.skin })]); return MK.at(g, 0, 0, 0, Math.PI / 2 + 0.55, 0, -0.42, 0.62); }); };
-    return { avatar, fist, pat, patch, hash, SKIN };
+    return { avatar, fist, pat, patch, hash, SKIN, look };
   };
 })();
