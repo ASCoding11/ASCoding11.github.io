@@ -590,14 +590,14 @@
     K.courses(F, -ends[0], ends[1], y - 1, top, 0.6, a, b, { mat: 'stone', arch: { u: 0, y: ys, w: hw * 2, rise: rise } });
     [-1, 1].forEach(function (sd, si) {
       var E = ends[si];
-      Q.jamb('stone', F, sd * hw, y - 1, ys, -sd, -0.5, 0, b, 'shell', 1.5);
+      Q.jamb('stone', F, sd * hw, y - 1, ys, -sd, -0.635, 0, b, 'shell', 1.5);   // (as deep as the tunnel's own lining begins, .62 behind: no slit of sky between the two)
       Q.jamb('stone', F, sd * E, y - 1, top, sd, -1.3, 0, b, 'shell', 1.5);
       fbox('dressed', F, sd * (hw + 0.36), y - 1, 0.72, ys - y + 1, 0.14, ring, 'shell', 0, { uvs: 1.5, ao: 0.25 });
       fbox('dressed', F, sd * (hw + 0.33), ys - 0.14, 0.92, 0.28, 0.24, ring, 'shell', 0, { uvs: 1.5, ao: 0, bottom: true });
       fbox('stone', F, sd * (E - 0.55), y - 1, 1.1, top - y + 1, 0.22, a, 'shell', 0, { uvs: 1.5, ao: 0.25 });   // the corners stand forward
       fbox('dressed', F, sd * (E - 0.55), y - 1, 1.24, 1.55, 0.3, ring, 'shell', 0, { uvs: 1.5, ao: 0.25 });
     });
-    Q.soffit('dressed', F, 0, ys, Q.arc(hw * 2, rise, 16), -0.5, 0, b, 'shell', 1.5);
+    Q.soffit('dressed', F, 0, ys, Q.arc(hw * 2, rise, 16), -0.635, 0, b, 'shell', 1.5);
     K.rib('dressed', F, 0, ys, hw * 2, rise, 0.7, 0.14, ring, { n: 21, alt: Cv('#bdb5a4', 0.95), cls: 'shell' });
     fbox('dressed', F, 0, ys + rise - 0.1, 0.62, 0.98, 0.26, ring, 'shell', 0, { uvs: 1.5, ao: 0, bottom: true });
     var L = fp(F, -ends[0] - 0.1, 0, 0), R = fp(F, ends[1] + 0.1, 0, 0), up = Q.fit(Q.CORNICE, 0.8);

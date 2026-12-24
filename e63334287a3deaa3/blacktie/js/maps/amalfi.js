@@ -579,8 +579,8 @@
       var X = q[0], Z = q[1], sx = q[2], sz = q[3];
       for (var c = 0; c < 16; c++) {   // (the blocks stop short of the end shutters: 0.6 m in on the long faces, 0.45 m on the short)
         var yb = y - 0.6 + c * 0.475, l1 = c % 2 ? 0.32 : 0.55, l2 = c % 2 ? 0.42 : 0.26;
-        B.box('stone', X + sx * (0.04 - l1) / 2, yb, Z + sz * 0.01, l1 + 0.04, 0.44, 0.06, 0, { col: qc, ao: 0, cls: 'detail', uvs: 1.5 });
-        B.box('stone', X + sx * 0.01, yb, Z - sz * (0.02 + l2) / 2, 0.06, 0.44, l2 - 0.02, 0, { col: qc, ao: 0, cls: 'detail', uvs: 1.5 });
+        B.box('stone', X + sx * (0.04 - l1) / 2, yb, Z + sz * 0.01, l1 + 0.04, 0.44, 0.06, 0, { col: qc, ao: 0, cls: 'detail', uvs: 1.5, bottom: c > 3 });
+        B.box('stone', X + sx * 0.01, yb, Z - sz * (0.02 + l2) / 2, 0.06, 0.44, l2 - 0.02, 0, { col: qc, ao: 0, cls: 'detail', uvs: 1.5, bottom: c > 3 });
       }
     });
     K.keepDraws(0, function () { K.villaFront(cx, cz, hx1 - hx0 + 0.4, hz1 - hz0 + 0.4, y, fh, [-6, 0, 6], '#ebbd9d'); }, 0.61);   // windows, doors, balcony, mouldings: landmarks.js

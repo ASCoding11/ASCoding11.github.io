@@ -111,9 +111,13 @@
   // ------------------------------------------------------------------ lamps
   var FLAME = [[0, 0], [0.5, 0.18], [0.62, 0.42], [0.36, 0.8], [0, 1.15]];
   // one arm of a chandelier or a wall light, 1 long: bent brass, a candle on its pan at the end
-  var ARM; function arm(x, y, z, a, r) {
-    B.geo('metal', ARM || (ARM = K.quiet(function () { return new T.TubeGeometry(new T.CatmullRomCurve3([V3(0.03, 0, 0), V3(0.35, -0.2, 0), V3(0.75, -0.16, 0), V3(1, 0.1, 0)]), B.lite ? 5 : 9, 0.022, B.lite ? 3 : 5); })), x, y, z, a, r, r, r, BRASS, { cls: 'detail' });
+  var ARM, SPARK; function arm(x, y, z, a, r) {
+    B.geo('metal', ARM || (ARM = K.quiet(function () { return new T.TubeGeometry(new T.CatmullRomCurve3([V3(0.03, 0, 0), V3(0.35, -0.2, 0), V3(0.75, -0.16, 0), V3(1, 0.1, 0)]), B.lite ? 4 : 9, 0.022, B.lite ? 3 : 5); })), x, y, z, a, r, r, r, BRASS, { cls: 'detail' });
     var ex = x + Math.cos(a) * r, ez = z - Math.sin(a) * r, ey = y + 0.1 * r;
+    if (B.lite) {   // (there are thirty of them in the house: on Low a cone, a tube and an eight-sided flame)
+      B.geo('metal', lathe('panLow', [[0.2, 0], [1, 0.3]], 6), ex, ey, ez, 0, 0.05, 0.06, 0.05, BRASS, { cls: 'detail' }); B.geo('paint', lathe('candleLow', [[1, 0], [1, 1]], 6), ex, ey + 0.015, ez, 0, 0.014, 0.1, 0.014, CREAM, { cls: 'detail' });
+      B.geo('lamp', SPARK || (SPARK = K.quiet(function () { return new T.OctahedronGeometry(1, 0); })), ex, ey + 0.138, ez, 0, 0.0135, 0.029, 0.0135, WHITE, { cls: 'flat' }); return;
+    }
     B.geo('metal', lathe('pan', [[0.2, 0], [0.8, 0.1], [1, 0.3], [0.3, 0.3]], 9), ex, ey, ez, 0, 0.05, 0.06, 0.05, BRASS, { cls: 'detail' }); B.geo('paint', B.geos.cyl6, ex, ey + 0.015, ez, 0, 0.028, 0.1, 0.028, CREAM, { cls: 'detail' }); B.geo('lamp', lathe('flame', FLAME, 6), ex, ey + 0.112, ez, 0, 0.022, 0.05, 0.022, WHITE, { cls: 'flat' });
   }
   // hangs from a ceiling at y: n candle arms r out from a turned stem; k: how bright
@@ -277,6 +281,8 @@
     var S = frame(-170, 35.8, 0, 0, 0, -1), N = frame(-165, 18.2, 0, 0, 0, 1), E = frame(-158.2, 27, 0, 0, -1, 0), P = frame(-171.8, 22, 0, 0, 1, 0), J = frame(-176.9, 26.2, 0, 0, 0, 1), WW = frame(-181.8, 31, 0, 0, 1, 0);
     lining(S, 23.6, y, h, [[-7, -5, 2.55], [-1, 1, 2.55], [5, 7, 2.55]], hall); lining(E, 17.6, y, h, [[-1.2, 1.2, D]], hall); lining(N, 13.6, y, h, [[-0.2, 2.2, D]], hall);
     lining(P, 7.6, y, h, [[-3.8, -1.8, D]], hall); lining(J, 9.8, y, h, [[1.5, 3.5, D]], hall); lining(WW, 9.6, y, h, null, hall); lining(frame(-171.8, 26, 0, 0, 1, 0), 0.4, y, h, null, hall); lining(frame(-171.9, 26.2, 0, 0, 0, 1), 0.2, y, h, null, hall);
+    // the study's outside corner: a painted guard up its edge, and a block where the rail goes round it
+    B.box('paint', -171.801, y, 26.201, 0.062, h - 0.66, 0.062, 0, { col: IVORY, ao: 0, cls: 'detail', uvs: 1 }); B.box('paint', -171.776, y + 0.958, 26.224, 0.056, 0.054, 0.056, 0, { col: IVORY, ao: 0, cls: 'detail', uvs: 1, bottom: true });
     var n = frame(-177, 18.2, 0, 0, 0, 1), e = frame(-172.2, 22, 0, 0, -1, 0), s = frame(-177, 25.8, 0, 0, 0, -1), w = frame(-181.8, 22, 0, 0, 1, 0);
     study.th = 0; lining(n, 9.6, y, h, null, study); lining(e, 7.6, y, h, [[1.8, 3.8, D]], study); lining(s, 9.6, y, h, [[-3.6, -1.6, D]], study); lining(w, 7.6, y, h, null, study);
     // ceilings: boards under dark beams, a cornice
