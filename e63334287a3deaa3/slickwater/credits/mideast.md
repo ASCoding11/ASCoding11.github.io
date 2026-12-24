@@ -140,7 +140,7 @@ Ninth round: **whole bodies from the laser scan**, not only heights. 183 table t
 - **575 Madison** was missing: it had been taken for 432 Park's shops. Stepped, 25 floors, 1950 ([Skyscraper Center](https://www.skyscrapercenter.com/building/575-madison-avenue/11676), [PropertyShark](https://www.propertyshark.com/mason/Property/933287/575-Madison-Ave-New-York-NY-10022/), [Columbia University Libraries](https://dlc.library.columbia.edu/catalog/cul:9kd51c5cbc)). Its mass is measured; pale stone was seen in the photographs; window sizes and shop fronts are ours.
 - By hand from the scan: 432 Park's part on 57th Street, 550 Madison's lower back, the market under the slanted-roof tower on Lexington, the GM Building's base, 345 Park's low wing, the tower at 305 East 51st, 1 UN Plaza's low part, the Palace tower's crown, 500 Park Tower's east side, the store at Fifth and 50th; and, in other files, the United Nations' assembly hall and conference building, St Patrick's Cathedral (its roof stood 10 m too low; the rose window's and gallery's new heights are an estimate), the University Club, the store on Fifth at 58th, and the rooftop floors beside the tower over Grand Central.
 - 550 Madison's garden is narrower than before to make room for the tower's back; its width is an estimate, since the scan shows what stood there before it.
-- Still wrong: Grand Central's roof (its rim about 5 m too low, its middle 6 to 9 m too high), St Bartholomew's crossing (about 5 m too low), the United Nations library (seems about 6 m too high; the ground under it is uncertain). Row houses on the side streets are up to 3 m off, a few up to 6 m.
+- Row houses on the side streets are up to 3 m off, a few up to 6 m.
 
 Tenth round, after the City's rebuilt houses had been put half a metre further east and three quarters of a metre further downtown:
 
@@ -156,3 +156,8 @@ Tenth round, after the City's rebuilt houses had been put half a metre further e
 - New from the same sources: 52 Vanderbilt Avenue, 5 East 42nd, 485 Park. No photograph shows 5 East 42nd's street front well: its look is a guess from its year (1968).
 - About 115 towers have new outlines from the City's repaired model (roofs with a hole had lost a piece), each taken only where the laser scan agrees better with it than with the old one.
 - 2 Park Avenue's colours (muted brown brick, sand-coloured base on a dark granite foot, softer terracotta) after an open street photograph of March 2026 by jmapb on Panoramax (CC BY-SA 4.0), looked at only; no picture is in the game.
+
+## Twelfth round
+
+- **625 Madison Avenue** (at 59th Street) came down in 2025, so the game shows a fenced, dug-up building site there instead of an empty plaza ([New York YIMBY](https://newyorkyimby.com/2025/12/demolition-complete-for-1264-foot-supertall-at-625-madison-avenue-in-midtown-east-manhattan.html), [Hush Street](https://hushstreet.com/625-madison-avenue/), and the public aerial photographs of 2024 and 2025). The hoarding and the crane are ours.
+- St Bartholomew's roofs, crossing and community house, and the United Nations library, by the City's model and the laser scan of 2017.
