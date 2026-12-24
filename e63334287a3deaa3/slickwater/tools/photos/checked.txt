@@ -1,0 +1,36 @@
+1323	141 EAST HOUSTON STREET	fixed: the photograph shows the old cinema that was here; the dark glass office built in its place stands now
+1328	223 EAST HOUSTON STREET	fixed: built by hand
+1402	222 BOWERY	fixed: built by hand
+1405	227 BOWERY	fixed: red, green bay with coloured glass
+1406	199 CHRYSTIE STREET	fixed: concrete frame and bronze balconies
+1408	143 ALLEN STREET	fixed: built by hand
+1503	11 SPRING STREET	fixed: built by hand
+1504	218 GRAND STREET	fixed: built by hand
+1505	190 BOWERY	fixed: built by hand
+1507	124 BOWERY	fixed: built by hand
+1508	153 BOWERY	fixed: built by hand
+1517	345 GRAND STREET	fixed: blue iron, built by hand
+1400	264 BOWERY	photograph shows something else, nothing to compare
+1401	232 BOWERY	photograph shows another house
+1409	164 ORCHARD STREET	photograph shows something else
+1510	103 ALLEN STREET	photograph shows something else
+1509	135 BOWERY	photograph of a house that is gone; its successor is not checked
+1518	500 GRAND STREET	photograph is of the church across the street
+1566	141 MOTT STREET	old photograph, nothing to compare
+1567	103 BOWERY	old photograph (1935), nothing to compare
+1511	101 ORCHARD STREET	ok, roughly
+1412	100 NORFOLK STREET	ok, roughly
+1413	140 DELANCEY STREET	ok, roughly
+1514	339 GRAND STREET	ok, roughly
+1516	56 LUDLOW STREET	ok, roughly
+1577	83 HESTER STREET	old photograph of people
+1578	55 HESTER STREET	old photograph of a shop window
+1584	621 WATER STREET	old photograph, house gone
+1615	81 MOTT STREET	photograph of a shop window only
+1616	61 MOTT STREET	drawing of 1893
+1621	16 MOTT STREET	drawing of 1893
+1623	46 BOWERY	drawing of a theatre that is gone
+1625	12 BOWERY	old painting
+1627	125 MADISON STREET	photograph is a view down the street
+1628	113 DIVISION STREET	old photograph of a shop
+1658	47 MONROE STREET	photograph shows roofs seen from the bridge

@@ -306,6 +306,9 @@
       city/landmarks/lowereasthenry
       city/landmarks/lowereastshul
       city/landmarks/lowereasttowers
+      city/landmarks/lowereastfronts
+      city/landmarks/lowereastbowery
+      city/landmarks/lowereastcorners
       city/landmarks/lowereastneon
       city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch

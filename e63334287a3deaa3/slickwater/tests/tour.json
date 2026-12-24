@@ -1024,5 +1024,9 @@
 {"area": "villages", "name": "The tavern on Minetta Lane, MacDougal Street", "at": [404, 2, 3318, 220, 14]},
 {"area": "villages", "name": "116-120 MacDougal Street", "at": [396, 2, 3358, 60, 16]},
 {"area": "villages", "name": "The banded corner, Avenue C and 7th Street", "at": [2322, 2, 3012, 300, 14]},
+{"area": "lowereast", "name": "The Bowery Mission and its red neighbours", "at": [1352, 1.7, 3783, 80, 10]},
+{"area": "lowereast", "name": "222 Bowery, the old young men's institute", "at": [1378, 1.7, 3800, 290, 14]},
+{"area": "lowereast", "name": "The bank at Bowery and Grand", "at": [1448, 1.7, 4218, 300, 14]},
+{"area": "lowereast", "name": "345 Grand Street, blue iron", "at": [1896, 1.7, 4142, 150, 10]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
