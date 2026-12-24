@@ -35,3 +35,5 @@ No picture, map or 3D data of Google was used.
 Heights and places of Belvedere Castle's terrace, hall, block, towers and pavilion: measured in NOAA's laser scan of New York of 2017 (data set 9306, public domain). The East River walk at 53rd to 60th Street was compared with open photos by motocultrice on Panoramax (CC BY-SA 4.0), looked at only; none is in the game.
 
 The East River walk's edges, its square and the bridge at 54th Street were read off New York's public air photographs of 2025. The Hudson greenway between 46th and 55th Street (its lines, its strip of granite blocks, the planted wall) was compared with open photos by motocultrice on Panoramax (May 2024, CC BY-SA 4.0), looked at only. The signs painted on the bicycle path are our own drawing.
+
+Bethesda Terrace's height, and the size, place and depth of the Memorial's two pools: measured in the same laser scan (NOAA, data set 9306, public domain).
