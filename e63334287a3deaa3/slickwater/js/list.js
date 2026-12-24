@@ -51,6 +51,8 @@
       city/paint
       city/props
       city/dining
+      city/busstops
+      city/posts
       city/curbside
       city/fronts
       city/park
@@ -83,7 +85,8 @@
       city/parks/eastriver
       city/parks/eastwalk
       city/parks/hills
-      city/parks/upper`,
+      city/parks/upper
+      city/greenway`,
 
     landmarks: `
       city/landmarks
