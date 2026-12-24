@@ -469,6 +469,8 @@
       sets/marina
       sets/landings
       sets/westpads
+      sets/pads34
+      sets/switchyard
       sets/sights
       sets/terminal
       sets/slips
