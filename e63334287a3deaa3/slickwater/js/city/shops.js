@@ -331,7 +331,7 @@
       s3 = upstairs(['korean', 'hair', 'karaoke', 'spa', 'korean', 'clinic', 'nails', 'korean'][Math.floor(r(kq + 100) * 8)], area, r(kq + 200)); if (!s3) continue;
       var w3 = S.head().signs[s3.s][3] / 512, h4 = Math.min(0.66, (kw - 0.7) / (8 * w3 + 0.6)); if (h4 > 0.2) sign(ku, 0.02, f.gh + kf * fh + 0.02, h4 * 8 * w3 + 0.4, h4 * 1.12, 0.3, 0, line(s3, h4), [s3.ground, s3.ink, s3.second], s3.hours);
     }
-    var word = !china && !(f.house && f.H > 130) && WORDS[area];   // elsewhere in the loud streets one word, a trade that is really there: BAR, PIZZA, DIAMONDS
+    var word = !china && !f.tall && !(f.house && f.H > 130) && WORDS[area];   // elsewhere in the loud streets one word, a trade that is really there: BAR, PIZZA, DIAMONDS (not over Times Square's great stores: there the screens begin right above them)
     if ((china || kt || area === 'can' || area === 'bow' || word) && f.L > 4 && fl > 1) {
       var tl = TALL.filter(function (t) { return t.areas.indexOf(china ? 'ct' : word ? '*' : area) >= 0; }); [0.32, f.L - 0.32].concat(kc > 2 ? Array.apply(null, { length: kc - 1 }).map(function (z, j) { return (j + 1) * f.L / kc; }) : []).forEach(function (u, side) {
         if (!tl.length || r(80 + side) > (word ? word : kt ? 0.6 : china ? 0.5 : 0.3) || used.some(function (e) { return Math.abs(e - u) < 1.6; }) || !clear(Math.max(0.4, Math.min(f.L - 0.4, u)), 1.3, 0.2)) return;
@@ -412,6 +412,17 @@
     [554.9, 6009.6, 563.5, 6048.2, 9, 0, 0.804, 0.35, 3.97, 0.04, 0, [4], 'bar cleaner pets diner gallery', -4.4],
     // Broadway at Bond Street and at East 4th (villagesbway.js: 670, a clothing store since 1874, and 700): one shop to a side, not one to a bay
     [949.9, 3342.7, 948, 3369.2, 7, 0.3, 0.71, 0.35, 4.3, 0.05, 0, [], 'clothes', 5.4], [948, 3369.2, 988, 3372, 10, 0.3, 0.71, 0.35, 4.3, 0.05, 0, [], 'clothes bar cafe', 5.4],
+    // the great store on Herald Square (chelsea-herald.js, bigStore): its famous show windows under the red awnings, all one shop's; the doors stay free
+    [231, 852, 212.5, 803.2, 9, 1.6, 0.839, 0.5, 4.5, 0.06, 0, [4], 'cosmetics clothes leather toys'], [110, 862.6, 231, 862.6, 21, 1.6, 0.839, 0.5, 4.5, 0.06, 0, [9, 10, 11], 'furniture clothes toys shoes clothes cosmetics'], [206.9, 802.4, 110, 802.4, 17, 1.6, 0.839, 0.5, 4.5, 0.06, 0, [8], 'shoes clothes furniture'],
+    [14, 809, 14, 862.5, 9, 1.6, 0.839, 0.5, 4.5, 0.06, 0, [4], 'clothes cosmetics'], [14, 862.5, 110, 862.5, 17, 1.6, 0.839, 0.5, 4.5, 0.06, 0, [8], 'leather clothes supply furniture'],
+    // Broadway: 1333 at 35th (a great clothing store, garmenttall.js), the old hotel at 32nd (chelsea-herald.js), 1240 at 31st (chelseatall.js), 381 at White Street, 270 at Chambers (downtownlofts.js, downtownoffice.js)
+    [203.9, 780.2, 182.4, 723.8, 11, 0.6, 0.806, 0.55, 4.1, 0.3, 0, [], 'clothes', 5.4], [142.8, 783.4, 201.8, 783.4, 11, 0.6, 0.806, 0.55, 4.1, 0.3, 0, [1], 'pizza clothes clothes', 5.4],
+    [323.2, 1005.5, 332.8, 1029.2, 5, 1, 0.79, 0.4, 4.9, 0.06, 0, [], 'diner', 6], [335.4, 1031.6, 371.1, 1031.6, 7, 1, 0.79, 0.4, 4.9, 0.06, 0, [3], 'bank korean', 6],
+    [353.4, 1073.6, 365.2, 1105, 7, 0.6, 0.727, 0.75, 3.1, 0.3, 0, [3], 'sushi korean', 4.8],
+    // the cinema at 13th Street (chelsea-union.js) and what stands beside it
+    [878.7, 2471.8, 901, 2534.2, 19, 0, 0.97, 0.15, 4.7, 0.08, 0, [], 'bank pharmacy cafe theatre theatre', 5.4], [901, 2534.2, 976.9, 2534.2, 22, 0, 0.97, 0.15, 4.7, 0.08, 0, [], 'theatre gym cafe clothes', 5.4],
+    [844.5, 4580.1, 845.4, 4565.4, 7, 0.3, 0.7, 0.5, 3.3, 0.1, 0, [5], 'shoes cafe', -4.9], [819.9, 4579.3, 844.5, 4580.1, 12, 0.3, 0.7, 0.5, 3.3, 0.1, 0, [3], 'gallery pizza shoes', 4.9],
+    [807.2, 5119.8, 807.8, 5104.7, 3, 0.3, 0.83, 0.1, 4.8, 0.06, 0, [], 'bank', 5.9], [807.8, 5104.7, 735.7, 5102, 16, 0.3, 0.83, 0.1, 4.8, 0.06, 0, [7, 8], 'bank fast cafe pharmacy', 5.9],
     // 750 Broadway at Astor Place (villagesbway.js), two sides and a bend
     [974.7, 2956.9, 974.1, 2980, 5, 0.3, 0.81, 0.3, 4.6, 0.05, 0, [], 'clothes cafe', 5.5], [976.9, 2982.2, 992, 2979.6, 3, 0.3, 0.81, 0.3, 4.6, 0.05, 0, [], 'cafe', 5.5], [992, 2979.6, 1005.7, 2974.7, 3, 0.3, 0.81, 0.3, 4.6, 0.05, 0, [], 'bank', 5.5],
     [960.4, 3188.8, 958.9, 3210.6, 4, 0.3, 0.66, 0.3, 4.4, 0.05, 0, [], 'clothes', 5.6], [958.9, 3210.6, 1000.6, 3213.3, 8, 0.3, 0.66, 0.3, 4.4, 0.05, 0, [], 'clothes cafe bar', 5.6]
