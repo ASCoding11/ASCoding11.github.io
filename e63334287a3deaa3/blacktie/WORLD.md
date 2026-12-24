@@ -9,6 +9,7 @@ note on its own part; this page is the map of them, the rules that are easy to b
 |---|---|
 | `js/render.js` | the renderer, the three qualities (`RP.QUALITY`), the four times of day (`R.ATMOS`), the sun's two shadow maps, contact shading, the final grade |
 | `js/sky.js` | the photographed sky, and everything that reads it: reflections, the light in the shade, the haze, the light inside rooms and tunnels |
+| `js/lamplight.js` | the light of every lamp, chandelier and candle at the villa after sunset, on all three qualities |
 | `js/scans.js` | loads the scanned surfaces (`assets/tex/`) |
 | `js/maptex.js` | the town's one material: every wall, floor, sign and cloth is a line in its table (`def`) |
 | `js/landmat.js` | the land's one material: ground, cliffs, beaches, paving, loose rock |
@@ -115,10 +116,22 @@ the ground by other means will have blades coming through it. People press them 
 Afternoon, `late`, `golden` and `dusk` (the villa, the only mission with `night: true`) are entries of `R.ATMOS`; `late` borrows the golden
 sky and stands the sun higher, so the square isn't all in shade. One sun with two shadow maps: a sharp one round the player, and a wide one over the whole neighbourhood, redrawn only when the player has
 gone 45 m or the time of day changes (layer 1 is what goes into it; layer 2 holds simple stand-ins that only throw shadows). The shade is lit
-by the sky's own picture. Inside rooms and tunnels (`K.room` notes them) that light is cut down and lamps take over. Haze takes the
+by the sky's own picture. Inside rooms and tunnels (`K.room` notes them) that light is cut down, the shadows lose the sky's blue, and lamps take over. Haze takes the
 sky's colour in the direction looked along, from sixteen colours round the compass at two heights that `tools/sky/pack.py` prints.
 Contact shading (Medium and High) darkens corners and the ground under things. Low has none of this: no shadows, no contact shading,
-no final pass.
+no final pass. So on Low the sun is simply switched off inside rooms and tunnels, but for the first steps behind a door (`roomSun` in `sky.js`).
+
+**Lamps after sunset** (`js/lamplight.js`; only `night: true` missions, only inside `RP.map.lit`). Each lamp is lit at every pixel from where it
+hangs; what stands in its way, and the light that comes back off walls and ceilings, is worked out once, behind the loading screen, on a grid of
+half a metre. It costs no draw calls and no shadow maps, and Low gets the same light. To add a lamp, call `K.light(x, y, z, kind, how strong)` in
+its builder (`LP.KINDS` lists the kinds). What to know:
+
+- Walls keep their lamplight in because they run along the grid's own lines (whole and half metres); a wall that crosses a cell leaks into it.
+- At most 36 lamps get a light of their own, and four at any one place; the rest (the candles on the party's tables) only add to the soft light.
+- Shadows are drawn from the faces turned away from the sun, so a hollow building needs faces inside its walls (`core` in `maps/amalfi.js`), or the
+  low sun shines in along the ceiling and down the corners. A wall's hidden ends are left out (`noEnds` in `B.box`): seen exactly edge-on they
+  showed through the plaster in front of them as a thin line. Two linings that meet at an outside corner need something over the joint.
+- `tests/dusk-check.js lamps` checks that the rooms are lit, that the garden is dark and that nothing shines through a wall.
 
 ## Places gameplay leans on
 
@@ -146,6 +159,8 @@ Measured in this repo's test browser (software drawing, so only counts are meani
 | draw calls | 140 | 320 | 355 |
 | triangles | 300,000 | 1.57 million | 2.13 million |
 | scenery downloaded | 1.6 MB | 5.0 MB | 11.5 MB |
+
+The first start of the villa also works out its lamplight, once a page: about 0.7 s in that browser.
 
 Low has a budget, about 115 draw calls and 285,000 triangles for most views, and `tests/draw-check.js` holds it to that. Run it after adding
 anything to the map.

@@ -3,6 +3,8 @@
  *   light   the helicopter's searchlight finds somebody in the open and holds them; its gunner fires only at somebody it has; out of sight
  *           for a moment, they are lost; no light by day, and none left when it has gone
  *   air     round the villa and the town the helicopter stays near, in the open air, and doesn't fly through the rock
+ *   lamps   the villa's lamps light its rooms and terrace, not the garden in the dark or what lies behind a wall; you are harder to see
+ *           where none reaches; they are out by day; on Low, where nothing throws a shadow, the sun doesn't shine through the walls
  *   grass   blades on the lawns, none on floors, paths or in the house, and not more of them than the budget allows (Low, then Medium)
  *   crowd   shots in the square: everybody ducks and gets away, and nobody ends up cowering in the open beside whoever is shooting
  */
@@ -46,6 +48,24 @@ run({
       }), L));
     }
     all.forEach(a => { ok(a.came != null && a.near > 0.85, 'near you: ' + a.at, a); ok(a.sees > 0.45, 'it sees you about half the time or more: ' + a.at, a); ok(a.clear > 1.5, 'never in the rock: ' + a.at, a); });
+  },
+  async lamps(b) {
+    for (const q of ['low', 'medium']) {
+      const p = await page(b, { q }); await p.evaluate(`(${ALONE})('villa')`);
+      const r = await p.evaluate(() => {
+        const t = __RP__, RP = t.RP, G = RP.G, P = G.player, L = RP.Lamps, gl = RP.R.renderer.getContext(), o = { on: [L.ready, L.U.value[3], L.lamps.length], ms: L.ms, at: {}, vis: {} };
+        const AT = { hall: [-168, 28.5, 24.5], study: [-177, 23, 24.5], terrace: [-165, 48, 25], gate: [-137, 13, 25], garden: [-165, 11, 24], grove: [-146, -14, 20], outside: [-186, 22, 26] };
+        for (const k in AT) { const [x, z, y] = AT[k]; put(x, z, y); o.at[k] = +L.at(x, P.pos.y + 1.1, z).toFixed(3); t.step(90); o.vis[k] = +P.vis.toFixed(2); }
+        // how bright the picture is, somewhere in the house, looking along a yaw
+        const see = (x, z, yaw) => { put(x, z, 24.5); P.yaw = RP.Cam.yaw = yaw; RP.Cam.pitch = 0; RP._noDraw = true; t.step(40); return () => { RP.B.stream(RP.R.camera); RP.R.draw(0); const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, d = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, d); let n = 0; for (let i = 0; i < d.length; i += 4) n += d[i] + d[i + 1] + d[i + 2]; return n / (d.length / 4 * 3); }; };
+        let look = see(-177, 23.5, 2.62); o.study = [look()]; L.set(false); o.study.push(look());
+        look = see(-168, 27.5, 3.14); const sun = RP.R.sun.intensity; o.sun = [look()]; RP.R.sun.intensity = 0; o.sun.push(look()); RP.R.sun.intensity = sun; L.set(true); return o;
+      });
+      ok(r.on[0] && r.on[1] > 0 && r.on[2] > 20, q + ': the lamps are lit', r.on); ok(r.at.hall > 0.3 && r.at.study > 0.4 && r.at.terrace > 0.15 && r.at.gate > 0.15, q + ': in the rooms, on the terrace and at the gate', r.at);
+      ok(r.at.garden < 0.03 && r.at.grove < 0.03 && r.at.outside < 0.05, q + ': not in the garden, the grove or behind the wall', r.at); ok(r.vis.garden < 0.65 && r.vis.grove < 0.65 && r.vis.hall > 0.95, q + ': the dark hides you, the lamplight does not', r.vis);
+      ok(r.study[0] > r.study[1] * 1.4, q + ': the study is dark without them', r.study); if (q === 'low') ok(Math.abs(r.sun[0] - r.sun[1]) < 1.5, 'low: no sun through the walls of the hall', r.sun);
+      await p.evaluate(`(${ALONE})('piazza')`); const d = await p.evaluate(() => { const RP = __RP__.RP; put(0, 14, 4); __RP__.step(60); return [RP.Lamps.U.value[3], RP.Lamps.at(-168, 25, 28.5), RP.G.player.vis]; }); ok(d[0] === 0 && d[1] === 0 && d[2] === 1, q + ': by day they are out', d); await p.context().close();
+    }
   },
   async grass(b) {
     for (const [q, most] of [['low', 26000], ['medium', 260000]]) {
