@@ -820,5 +820,14 @@
 {"area": "eastside", "name": "451 Lexington Avenue", "at": [1052, 1.8, -12, 140, 30, 95]},
 {"area": "eastside", "name": "The stepped niche on East 44th Street", "at": [1528, 1.8, 76, 0, 12, 70]},
 {"area": "eastside", "name": "The railroad men's Y on East 47th Street", "at": [1322, 1.8, -172, 175, 10, 80]},
+{"area": "midtown east", "name": "Second and 52nd, the striped brick corner", "at": [1430, 1.7, -545, 302, 16]},
+{"area": "midtown east", "name": "815 Second Avenue, fins over thin vaults", "at": [1434, 1.7, 160, 308, 24]},
+{"area": "midtown east", "name": "Second and 49th, round balconies on a tower a house wide", "at": [1406, 1.7, -296, 35, 18]},
+{"area": "midtown east", "name": "First and 50th, the swelling parapet and the red restaurant", "at": [1663, 1.7, -393, 310, 14]},
+{"area": "midtown east", "name": "First and 51st, grey and terracotta plaster", "at": [1664, 1.7, -498, 235, 12]},
+{"area": "midtown east", "name": "First and 53rd, brown brick beside white", "at": [1666, 1.7, -636, 305, 12]},
+{"area": "midtown east", "name": "The church centre at First and 44th", "at": [1664, 1.7, 62, 232, 24]},
+{"area": "midtown east", "name": "Lexington and 57th, the pale pavilion of the brown hotel", "at": [1060, 1.7, -985, 205, 22]},
+{"area": "midtown east", "name": "500 Park Avenue's tower, glass toward the avenue", "at": [912, 1.7, -1160, 235, 34]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
