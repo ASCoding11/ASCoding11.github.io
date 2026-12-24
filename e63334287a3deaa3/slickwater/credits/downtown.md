@@ -59,3 +59,5 @@ Aerial photos of the National Agriculture Imagery Program (USDA, public domain; 
 Heights, setbacks and roofs of the Downtown landmarks and loft rows were compared with the laser scan of 2017 (NOAA, public domain) and corrected where they differed; no scan data is in the game. Colours of a further fifteen loft fronts and houses (Hudson, Laight, Walker, Church, Front and South Streets, Broadway, Canal Street) were read off the aerial photos of the National Agriculture Imagery Program (USDA, public domain).
 
 80 and 111 Centre Street, 125 Worth Street and the Family Court (downtowncourts.js): shapes from the laser scan of 2017 (NOAA) and the City's roofs, windows and colours read off the aerial photos of 2015, 2019 and 2023 (USDA); doors and street floors are our own reading. No picture used in the game.
+
+388 Greenwich Street (downtownwest.js) and Independence Plaza's three towers: shapes from the laser scan and the City's roofs, fronts from the same aerial photos.

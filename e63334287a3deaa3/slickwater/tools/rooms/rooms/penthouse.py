@@ -8,12 +8,14 @@ def citykey(R):   # the key to the city, as big as a forearm: he bought it back 
 X, D, H = 9.1, 13.9, 4.2; CX, C0, C1 = 2.1, 4.3, 7.5; T = .07; BZ = '#7a6440'; DK = '#23211f'; WAL = '#5b3d29'; IV = '#d6d0c3'
 def keywall(R, L, n, m, y0, dy):   # rows of hooks along the frame's x, on its wall, facing +z: brass and steel, paper tags; one place is empty
     r = np.random.default_rng(88); R.box(0, y0 - .2, .02, L, n * dy + .3, .04, 'walnut', WAL, bevel=.006)
+    n0 = len(R.F)
     for j in range(n):
         R.box(0, y0 + j * dy + .1, .05, L - .1, .018, .012, 'brass', '#a5813e', bevel=0)
         for i in range(m):
             if (i, j) == (m // 2 + 1, 2): continue
             x = -L / 2 + .12 + (L - .24) * i / (m - 1); y = y0 + j * dy; c = ('#e0b85c', '#c3c8c9', '#d09a4a', '#9a7f50')[int(r.integers(4))]; q = r.uniform(-.12, .12)
             with R.frame(x, y, .06): R.box(q * .02, .055, 0, .026, .034, .004, 'enamel', c, bevel=0, tilt=0); R.box(q * .04, -.005, 0, .008, .062, .004, 'enamel', c, bevel=0); R.box(q * .04 + .006, -.003, 0, .01, .014, .003, 'steel', c, bevel=0); R.box(-.014, -.03, .004, .022, .06, .001, 'paper', '#e9dfc6', bevel=0)
+    for f in R.F[n0:]: f.air = True
 def make():
     R = Room('penthouse', at=(210.6, -1018.95, PI), props=['home', 'food'], h=H, name=''); R.hole = dict(w=.02, h=.02); R.inside = (np.array([-X + .05, .05, .25]), np.array([X - .05, H - .05, D - .25])); R.probe = (0, 1.7, 10.2); R.glassy = 16
     kw = dict(h=H, th=T, skirt=(.09, DK)); ST = ('marble', '#b9b2a4'); PL = ('plaster', '#c9c2b4'); GN = ('paint', '#2c3b36')
