@@ -150,7 +150,7 @@
         '  gP = vec3(p.x, y - 0.012, p.y) + vec3(bend.x, 0.0, bend.y) * (H * h * h) + vec3(sd.x, 0.0, sd.y) * (aB.x * w * (1.0 - 0.35 * h)); gP.y += H * h * (1.0 - 0.32 * bl * h);',
         '  gN = normalize(ln + vec3(sd.x, 0.0, sd.y) * (aB.x * 0.4) + vec3(bend.x, 0.0, bend.y) * (0.35 * h));',
         '  float odd = fract(rank * 91.7 + aB.z * 13.0); if (odd < 0.04) col = mix(col, ' + v3(TN.STRAW) + ', 0.25);',   // (a dead one here and there)
-        '  vGc = col * lc.rgb * 2.0 * mix(vec3(0.82, 0.88, 0.94), vec3(1.26, 1.15, 0.94), aB.w * aB.w) * mix(vec3(1.18), mix(vec3(0.38, 0.4, 0.44), vec3(2.2, 2.1, 1.75), h), ' + (q.plain ? '0.62' : 'mix(1.0, 0.3, lawn * smoothstep(4.0, 12.0, d))') + '); vGh = h;',
+        '  vGc = col * lc.rgb * 2.0 * mix(vec3(0.82, 0.88, 0.94), vec3(1.26, 1.15, 0.94), aB.w * aB.w) * mix(vec3(1.18), mix(vec3(0.38, 0.4, 0.44), vec3(2.2, 2.1, 1.75), h), ' + (q.plain ? '0.62' : 'mix(1.0, 0.3, lawn * smoothstep(4.0, 12.0, d))') + ')' + (q.plain ? ' * mix(1.0, 0.8, lawn)' : '') + '; vGh = h;',
         '}'
       ].join('\n') + '\n' + sh.vertexShader
         .replace('#include <beginnormal_vertex>', 'blade(); vec3 objectNormal = gN;')

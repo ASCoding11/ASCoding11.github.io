@@ -45,7 +45,9 @@ def page(folder, title, hops=3):   # -> {'t': name, 'sub': [categories], 'files'
 
 
 def picture(folder, file, wide):
-    name = file[0]; d = folder + '/pic'; os.makedirs(d, exist_ok=True); f = '%s/%d_%s' % (d, wide, re.sub(r'[^A-Za-z0-9_.()-]', '~', name)[-120:])
+    name = file[0]; d = folder + '/pic'; os.makedirs(d, exist_ok=True); s = re.sub(r'[^A-Za-z0-9_.()-]', '~', name)
+    if len(s) > 120: s = hashlib.md5(name.encode()).hexdigest()[:6] + '_' + s[-110:]   # (series of photos often differ in the first words only)
+    f = '%s/%d_%s' % (d, wide, s)
     if not name.lower().endswith(('.jpg', '.jpeg', '.png')): return None
     if not os.path.exists(f):
         u = name.replace(' ', '_'); h = hashlib.md5(u.encode()).hexdigest(); q = urllib.parse.quote(u, safe="(),_-.!'"); b = fetch('https://thumb.wikimedia.org/wikipedia/commons/thumb/%s/%s/%s/%dpx-%s' % (h[0], h[:2], q, wide, q if len(u.encode()) <= 160 else 'thumbnail.jpg'), 0.5)

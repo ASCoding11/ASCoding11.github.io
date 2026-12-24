@@ -66,7 +66,7 @@
   var LINE = { 1: '#d8292f', 2: '#d8292f', 3: '#d8292f', 4: '#00863a', 5: '#00863a', 6: '#00863a', 7: '#a8329a', A: '#0a3fa0', C: '#0a3fa0', E: '#0a3fa0', B: '#f26a21', D: '#f26a21', F: '#f26a21', M: '#f26a21', G: '#6cbe45', J: '#8c5a2a', Z: '#8c5a2a', L: '#9a9c9f', N: '#f7c81e', Q: '#f7c81e', R: '#f7c81e', W: '#f7c81e', S: '#70757a' };
   F.word = function (s) {
     return function (c, w, h) {
-      if (s.indexOf('|') < 0) { rect(c, 0, 0, w, h, s[0] === '~' ? '#5a3418' : '#0b6b3c'); s = s.replace('~', ''); c.strokeStyle = '#eef2ec'; c.lineWidth = 2.5; c.strokeRect(3, 3, w - 6, h - 6); var m = /^(.*?) (St|Av|Pl|Blvd|Sq|Rd|Dr|Ln|Ter|Pkwy|Ct|Hwy|Alley)( [NSEW])?$/.exec(s); if (m) { c.font = 'bold 40px Arial, Helvetica, sans-serif'; var a = Math.min(c.measureText(m[1]).width, w - 62), t = a + 38, x = (w - t) / 2; text(c, m[1], x, h / 2 + 2, 40, '#f4f6f2', { a: 'left', max: w - 62 }); text(c, m[2] + (m[3] || ''), x + a + 5, h / 2 - 4, 22, '#f4f6f2', { a: 'left', max: 34 }); } else text(c, s, w / 2, h / 2 + 2, 38, '#f4f6f2', { max: w - 20 }); return; }
+      if (s.indexOf('|') < 0) { rect(c, 0, 0, w, h, { '~': '#5a3418', '#': '#121416', '*': '#152a5c' }[s[0]] || '#0b6b3c'); s = s.replace(/^[~#*]/, ''); c.strokeStyle = '#eef2ec'; c.lineWidth = 2.5; c.strokeRect(3, 3, w - 6, h - 6); var m = /^(.*?) (St|Av|Pl|Blvd|Sq|Rd|Dr|Ln|Ter|Pkwy|Ct|Hwy|Alley)( [NSEW])?$/.exec(s); if (m) { c.font = 'bold 40px Arial, Helvetica, sans-serif'; var a = Math.min(c.measureText(m[1]).width, w - 62), t = a + 38, x = (w - t) / 2; text(c, m[1], x, h / 2 + 2, 40, '#f4f6f2', { a: 'left', max: w - 62 }); text(c, m[2] + (m[3] || ''), x + a + 5, h / 2 - 4, 22, '#f4f6f2', { a: 'left', max: 34 }); } else text(c, s, w / 2, h / 2 + 2, 38, '#f4f6f2', { max: w - 20 }); return; }
       if (s[0] === '^') return board(c, s, w, h);
       if (s[0] === '=') {   // the plate at a bus stop: its lines, and the street it is at
         var a = s.slice(1).split('|'), l = a[0].split(' '), two = l.length > 4, i, n = two ? Math.ceil(l.length / 2) : l.length; rect(c, 0, 0, w, h, '#123a7c'); rect(c, 0, 39, w, 25, '#e9ebe8'); text(c, a[1], w / 2, 52, 22, '#15181c', { max: w - 12 });
@@ -180,6 +180,7 @@
       [-1, 1].forEach(function (s) {
         function disc(r, c, z) { var q = [], m; for (i = 0; i < n; i++) { var a = i / n * TAU * s; q.push([Math.cos(a) * r, Y + Math.sin(a) * r, s * z]); } for (m = 1; m + 2 < n; m += 2) S.panel(g, q[0], q[m], q[m + 1], q[m + 2], c, 'gloss', L.paint); }
         disc(0.31, [0.8, 0.8, 0.78], 0.042); disc(0.285, BL, 0.046); function p(x, y, w, h, c) { var z = s * 0.05, a = [[x - w / 2, y], [x + w / 2, y], [x + w / 2, y + h], [x - w / 2, y + h]]; if (s < 0) a.reverse(); S.panel(g, [a[0][0], a[0][1], z], [a[1][0], a[1][1], z], [a[2][0], a[2][1], z], [a[3][0], a[3][1], z], c, 'gloss', L.paint); }
+        var R = [], m0 = l ? 3 : 5; for (i = 0; i <= m0; i++) { var a = -Math.PI + 0.72 + (Math.PI - 1.44) * i / m0; R.push([Math.cos(a) * 0.285 * s, Y + Math.sin(a) * 0.285, s * 0.048]); } for (i = 1; i < R.length - 1; i += 2) S.panel(g, R[0], R[i], R[i + 1], R[Math.min(i + 2, R.length - 1)], [0.5, 0.02, 0.025], 'gloss', L.paint);   // (the red foot that says nobody else may stop)
         p(0, Y - 0.12, 0.3, 0.27, [0.8, 0.8, 0.78]); if (l < 2) { [-0.105, 0.105].forEach(function (x) { p(x, Y - 0.17, 0.055, 0.05, [0.8, 0.8, 0.78]); }); }
       });
       if (l < 2) [-1, 1].forEach(function (s) { function p(x, y, w, h, c) { var z = s * 0.054, a = [[x - w / 2, y], [x + w / 2, y], [x + w / 2, y + h], [x - w / 2, y + h]]; if (s < 0) a.reverse(); S.panel(g, [a[0][0], a[0][1], z], [a[1][0], a[1][1], z], [a[2][0], a[2][1], z], [a[3][0], a[3][1], z], c, 'gloss', L.paint); } p(0, Y - 0.03, 0.25, 0.12, BL); [-0.1, 0.1].forEach(function (x) { p(x, Y - 0.1, 0.045, 0.035, BL); }); });
@@ -201,6 +202,23 @@
       box(g, 0, 1.755, 0, 0.36, 0.03, 0.36, K, 'gloss'); [-1, 1].forEach(function (s) { box(g, 0, 1.3, s * 0.162, 0.25, 0.35, 0.012, [0.23, 0.013, 0.014], 'gloss'); if (!l) box(g, 0.1, 1.46, s * 0.17, 0.02, 0.05, 0.015, [0.2, 0.01, 0.01], 'steel'); });
       S.lathe(g, 0, 0, [[0.14, 1.78], [0.12, 1.81], [0.06, 1.83], [0.075, 1.86], [0.035, 1.89], [0.055, 2.02], [0.07, 2.04], [0.05, 2.06], [0.055, 2.1], [0.035, 2.15], [0.002, 2.2]], l ? 6 : 10, K, 'gloss');
       if (!l) for (var i = 0; i < 12; i++) { var a = i / 12 * TAU; S.tube(g, [[Math.sin(a) * 0.155, 0.34, Math.cos(a) * 0.155], [Math.sin(a) * 0.155, 0.88, Math.cos(a) * 0.155]], 0.009, 4, K, 'gloss'); }
+    });
+  };
+  // the green iron vent of a vault under the street: a square shaft that narrows upward, a pierced gable, a stub box on either side, a guard post
+  J.gasvent = function () {
+    return lv(3, function (g, l) {
+      var K = [0.062, 0.118, 0.1], D = [0.012, 0.03, 0.025], R = [0.16, 0.07, 0.03], q = Math.SQRT1_2 * 2, i;
+      S.lathe(g, 0, 0, [[0.165 * q, l ? 0 : 0.1], [0.145 * q, 2.12]], 4, K, 'paint', null, 1, { flat: true, turn: TAU / 8 });
+      [-1, 1].forEach(function (w) {   // (the gable's ends and slopes)
+        S.panel(g, [-0.145 * w, 2.12, 0.145 * w], [0.145 * w, 2.12, 0.145 * w], [0, 2.27, 0.145 * w], [0, 2.27, 0.145 * w], K, 'paint');
+        S.panel(g, [0.175 * w, 2.09, 0.17 * w], [0.175 * w, 2.09, -0.17 * w], [0, 2.285, -0.17 * w], [0, 2.285, 0.17 * w], K, 'paint'); S.panel(g, [0.175 * w, 2.088, -0.17 * w], [0.175 * w, 2.088, 0.17 * w], [0, 2.283, 0.17 * w], [0, 2.283, -0.17 * w], D, 'paint');
+        if (!l) for (i = -2; i <= 2; i++) box(g, i * 0.04, 2.145 + 0.018 * (2 - Math.abs(i)), 0.146 * w, 0.022, 0.03, 0.004, D, 'dull');
+        if (l > 1) return; var a = 0.155 * w, b = 0.3 * w, z = 0.12, h0 = 0.55, h1 = 0.44, f = w > 0;   // (a stub box, its top sloping away from the shaft)
+        S.panel(g, f ? [a, 0, z] : [b, 0, z], f ? [b, 0, z] : [a, 0, z], f ? [b, h1, z] : [a, h0, z], f ? [a, h0, z] : [b, h1, z], K, 'paint'); S.panel(g, f ? [b, 0, -z] : [a, 0, -z], f ? [a, 0, -z] : [b, 0, -z], f ? [a, h0, -z] : [b, h1, -z], f ? [b, h1, -z] : [a, h0, -z], K, 'paint');
+        S.panel(g, [b, 0, z * w], [b, 0, -z * w], [b, h1, -z * w], [b, h1, z * w], K, 'paint'); S.panel(g, [b, h1, z * w], [b, h1, -z * w], [a, h0, -z * w], [a, h0, z * w], K, 'paint'); if (!l) box(g, 0.235 * w, 0, 0, 0.14, 0.07, 0.25, R, 'dull', { skip: 'b' });
+      });
+      if (!l) { box(g, 0, 0, 0, 0.35, 0.1, 0.35, K, 'paint', { skip: 'b' }); box(g, 0, 1.93, 0, 0.302, 0.02, 0.302, D, 'dull'); }
+      if (l < 2) box(g, -0.62, 0, 0.12, 0.1, 1.05, 0.1, K, 'paint', { skip: 'b' });
     });
   };
   J.steelpost = function () { return lv(2, function (g, l) { S.lathe(g, 0, 0, [[0.155, 0], [0.155, 1.05], [0.145, 1.08], [0.001, 1.1]], l ? 8 : 18, [0.66, 0.66, 0.65], 'steel'); }); };

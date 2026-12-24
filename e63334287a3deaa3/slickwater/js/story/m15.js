@@ -25,6 +25,7 @@
     people: ['dov', 'fenn', 'hale', 'marlow', 'nell', 'sentry'],
     blurb: 'Mara Quill has nine dollars. Madame Ottoline Elevata, of Zurich, has rather more, and would like to see the top floor.',
     setup: function (mm) { K.be('jonah'); mm.found = {}; mm.belief = 0.5; mm.caught = 0; mm.away = 0; mm.busy = false; mm.rough = 0; if (RP.Clock) RP.Clock.set(17); T.set('smooth', false); T.set('said', false); T.set('seven', false); },
+    wear: function (mm, step) { return step === 'board' ? null : { mara: { outfit: 'suit', glasses: 'dark' }, jonah: { outfit: 'suit', hat: 'door' } }; },   // (madame, and her driver)
     clear: function () { K.tower.clear(); },
     steps: [
       { id: 'arrive', sights: false, text: 'Drive Madame Elevata to the tower', sub: 'Gently. Rich people never brake.', at: function () { return K.curb(H); },

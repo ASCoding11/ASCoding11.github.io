@@ -39,7 +39,7 @@ await ev(async ([kind, pad, legs]) => {
 let n = 0, last = 0, nextM = every;
 for (let k = 0; k < min * 60; k++) {
   const r = await ev(() => { let go = true; for (let i = 0; i < 60 && go; i++) { go = D.step(); if (D.off > 18 && D.off > D.worst + 3 && D.log.t > 5) { D.worst = D.off; return { go, pic: 'corner' }; } if (D.crash) { const c = D.crash; D.crash = null; return { go, pic: 'hit' }; } } return { go }; });
-  if (every) { const p = await ev(() => { const v = D.v, e = (RP.Roads.near(v.pos.x, v.pos.z, 12)[0] || { e: {} }).e; return [D.log.m, v.pos.x | 0, v.pos.z | 0, e.name + ' ' + e.kind, Math.round(Math.hypot(v.vx, v.vz) * 3.6), Math.round(v.hp), Math.round(D.log.t)]; }); if (p[0] >= nextM) { const id = String(nextM).padStart(5, '0'); nextM += every; await ev(() => { __RP__.step(1); }); await shot('go_' + id).catch(() => log('no picture at ' + id)); log(id, p.slice(1).join(' ')); } }
+  if (every) { const p = await ev(() => { const v = D.v, e = (RP.Roads.near(v.pos.x, v.pos.z, 12)[0] || { e: {} }).e; return [D.log.m, v.pos.x | 0, v.pos.z | 0, e.name + ' ' + e.kind, Math.round(Math.hypot(v.vx, v.vz) * 3.6), Math.round(v.hp), Math.round(D.log.t)]; }); if (p[0] >= nextM) { const id = String(nextM).padStart(5, '0'); nextM += every; await ev(() => { __RP__.step(1); }); await shot('go_' + id).catch(() => shot('go_' + id)).catch(() => log('no picture at ' + id)); log(id, p.slice(1).join(' ')); } }
   if (r.pic && n < 12 && k - last > 4) { last = k; await ev(() => { __RP__.step(1); }); await shot('drive_' + kind + '_' + (n++) + '_' + r.pic).catch(() => 0); } if (k % 60 === 59) log(JSON.stringify(await ev(() => D.sum()))); if (!r.go) break;
 }
 log(kind, pad ? 'pad' : 'keys', leg, JSON.stringify(await ev(() => D.sum())));

@@ -14,9 +14,9 @@
     '656-666 Broadway': false, '668-674 Broadway': false, '684 Broadway': false, '696-702 Broadway': false, '708 Broadway': false, '710 Broadway': false, '4 Av 2686': false, 'Broadway 2680': false,
     '628-630 Broadway': false, '648 Broadway': false, '650 Broadway': false, '653 Broadway': false, '657-659 Broadway': false, 'Broadway 2684': false, '836-838 Broadway': false,
     // villagesspot.js
-    '281 Sixth Avenue': false, 'Washington Sq E 735': false
+    'E 9 St 2119': false, 'Varick St 3767': false, 'Hudson St 3533': false, 'Varick St 3794': false, 'Hudson St 3885': false, 'Varick St 4012': false, 'Varick St 4062': false, '281 Sixth Avenue': false, 'Washington Sq E 735': false, '7 Av S 3041': false, '132 MacDougal': false, '452 Sixth Avenue': false
   };
-  var PAINT = { '716 Broadway': ['deep', 'round'], '54 Bleecker': ['grey'], '21 Bond': ['red'], '676 Broadway': ['brown', 'round'], '55 West 11th': ['tan'], '59 West 12th': ['tan'], 'Broadway 2609': ['terra', 'round'] };
+  var PAINT = { '375-379 Sixth Avenue': ['tan'], '2 Cornelia': ['lime'], '716 Broadway': ['deep', 'round'], '54 Bleecker': ['grey'], '21 Bond': ['red'], '676 Broadway': ['brown', 'round'], '55 West 11th': ['tan'], '59 West 12th': ['tan'], 'Broadway 2609': ['terra', 'round'] };
   // lofts whose lower parts are buildings of their own (661 and 750 Broadway), and one that is three: a white tower, a low iron front (villagesseen.js), a red block with a corner on 3rd Street
   var ALONE = { '663-665 Broadway': 1, '754 Broadway': 1 }, THREE = { '687-691 Broadway': [
     ['691 Broadway', 902.6, 3252.1, [900.4, 3223.7, 935.7, 3226, 934.1, 3252.2, 904.4, 3251, 904.8, 3245.5, 899, 3245.1], 62.4, 'lime', 'round', 17, [1, 0], [[68, [905, 3232.4, 928.3, 3232, 928.1, 3235, 918.5, 3240.5, 904.8, 3235.5]]], 0, [[23.1, [899.9, 3236.9, 883, 3235.6, 878.7, 3233.5, 879.5, 3223.8, 900.3, 3225.1], [3], [6], 6], [30.4, [882, 3249.1, 883.2, 3235.8, 899.9, 3236.9, 899, 3245.1, 904.8, 3245.6, 904.4, 3251, 905.2, 3274.6, 869.5, 3272.5, 871, 3249]]]],

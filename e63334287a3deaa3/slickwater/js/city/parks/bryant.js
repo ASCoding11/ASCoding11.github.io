@@ -20,7 +20,8 @@
       K.scatter(p, S, ['pkchair1', 'pkchair2'], 330, 295, 414, 345, 4.5, 0.16, ['lawn'], null, { r: 0.4 });
       // parasols on Sixth Avenue's side
       [[299, 303], [302.4, 306], [298.6, 309.6], [303, 312.4], [306.6, 307.6], [299.4, 329], [303, 332.2], [299, 335.4], [306, 336.4], [307, 330.6]].forEach(function (q, j) { S.add('pkumb', q[0], 1.65, q[1], j, 1.05, 1.05, RP.Pool.tint(0.92, 0.86, 0.72)); S.add('pkset2', q[0], 1.65, q[1], j * 1.7); K.solid(p, { x: q[0], z: q[1], hx: 0.3, hz: 0.3, y0: 1.6, y1: 2.4, mat: 'metal' }); });
-      p.own.lamp = 'pkglobe'; [[322.6, 281.6], [349.8, 281.6], [379.6, 281.6], [404, 281.6], [322.6, 357.6], [349.8, 357.6], [379.6, 357.6], [404, 357.6], [308, 301], [308, 338.6], [424.4, 302], [424.4, 336.6], [438, 302], [438, 336.6]].forEach(function (q) { K.lampAt(S, p, L, q[0], q[1], 0.5); });
+      p.own.lamp = 'pklantern'; [[322.6, 281.6], [349.8, 281.6], [379.6, 281.6], [404, 281.6], [322.6, 357.6], [349.8, 357.6], [379.6, 357.6], [404, 357.6], [308, 301], [308, 338.6]].forEach(function (q) { K.lampAt(S, p, L, q[0], q[1], 0.5); }); p.own.lamp = 'pkglobe'; [[424.4, 302], [424.4, 336.6], [438, 302], [438, 336.6]].forEach(function (q) { K.lampAt(S, p, L, q[0], q[1], 0.5); });
+      for (i = 0; i < 34; i++) { S.add('pklow', 446.6 - 6.35, 7.0, 334.6 + i * 0.97, i, 1.1); if (i % 3 !== 1) S.add('pkhosta', 446.6 - 7.4, 2.15, 334.6 + i * 0.97, i * 2, 1.0); }
       p.own.lamp = 'parklamp'; for (i = 0; i < 7; i++) { a = 305 + i * 18.4; K.lampAt(S, p, L, a, 268.4); K.lampAt(S, p, L, a, 370.9); } [272, 288, 352, 366].forEach(function (z) { K.lampAt(S, p, L, 305.4, z); K.lampAt(S, p, L, 435.4, z); });
       [[297.6, 301], [297.6, 339], [345, 280.4], [382.5, 280.4], [345, 358.8], [382.5, 358.8], [424.8, 320.6], [437, 326], [437, 311], [320, 283], [320, 357]].forEach(function (q) { var y = p.y(q[0], q[1]); S.add('basket', q[0], y, q[1], 0); K.solid(p, { x: q[0], z: q[1], hx: 0.28, hz: 0.28, y0: y, y1: y + 0.86, mat: 'metal' }); });
       // planters on the steps' cheeks, benches along the promenades
@@ -69,8 +70,14 @@
   // the restaurant: a long pavilion of glass between limestone piers under trellises, a garden on its roof
   function grill(k) {
     var x = 446.6, z = 350.6, w = 33, d = 12.6, y = 2.15, s = 'limeP', i; k.at(x, z, W, y); k.box(0, 0, w, d, -0.2, 0.45, s, { plain: true }); k.box(0, 0, w - 0.8, d - 0.8, 0.45, 4.3, 'pkGlass', { e: 0, top: null }); k.box(0, 0, w + 0.1, d + 0.1, 4.3, 4.95, s, { plain: true, top: 'pkSlate', under: true }); k.cornice([-w / 2, -d / 2, w / 2, -d / 2, w / 2, d / 2, -w / 2, d / 2], 4.7, [[0, 0], [0.15, 0], [0.28, 0.14], [0.28, 0.26], [0, 0.3]], s);
-    for (i = 0; i <= 8; i++) { var u = -w / 2 + 0.4 + (w - 0.8) * i / 8; k.box(u, d / 2 - 0.2, 0.8, 0.5, 0.45, 4.3, s, { plain: true, top: null }); k.box(u, -d / 2 + 0.2, 0.8, 0.5, 0.45, 4.3, s, { plain: true, top: null }); k.tube([[u, 0.4, d / 2 + 0.1], [u, 4.2, d / 2 + 0.1]], 0.04, 5, 'pkGreen'); } for (i = 1; i < 9; i++) k.tube([[-w / 2, 0.45 * i, d / 2 + 0.12], [w / 2, 0.45 * i, d / 2 + 0.12]], 0.012, 4, 'pkGreen');
-    k.balustrade(-w / 2, w / 2, d / 2 - 0.3, 4.95, 0.9, s); for (i = 0; i < 5; i++) { u = -12 + i * 6; k.lathe(u, 1.5, [[0.03, 4.95], [0.03, 7.0]], 5, 'pkTeak'); k.lathe(u, 1.5, [[1.7, 6.9], [0, 7.5]], 8, 'pkCream', { flat: true }); k.lathe(u, 1.5, [[0, 7.48], [1.7, 6.88]], 8, 'pkCream', { flat: true }); }
+    // dark timber all round: bundles of posts with lattice between them, a crown of slats, boxes of green along the roof (after photographs)
+    var t = 'pkSleeper', u, n; [[d / 2, w, 0, 8], [-d / 2, w, 0, 8], [w / 2, d, 1, 3], [-w / 2, d, 1, 3]].forEach(function (e) {
+      var B = function (a, o, l, h, y0, y1) { var q = e[0] + (e[0] > 0 ? o : -o); if (e[2]) k.box(q, a, h, l, y0, y1, t, { plain: true }); else k.box(a, q, l, h, y0, y1, t, { plain: true }); }, T = function (a, y0, b, y1) { var q = e[0] + (e[0] > 0 ? 0.42 : -0.42); k.tube([e[2] ? [q, y0, a] : [a, y0, q], e[2] ? [q, y1, b] : [b, y1, q]], 0.018, 4, t); };
+      for (i = 0; i <= e[3]; i++) { u = -e[1] / 2 + 0.75 + (e[1] - 1.5) * i / e[3]; [-0.6, 0.6].forEach(function (a) { B(u + a, 0.42, 0.13, 0.13, 0.2, 4.35); B(u + a, 0.0, 0.13, 0.13, 0.45, 4.3); }); B(u, 0.42, 1.2, 0.08, 1.0, 1.1); B(u, 0.42, 1.2, 0.08, 3.3, 3.4); for (n = 0; n < 6; n++) { T(u - 0.55, 1.1 + n * 0.37, u + 0.55, 1.1 + n * 0.37 + (n < 5 ? 0.37 : 0.3)); T(u + 0.55, 1.1 + n * 0.37, u - 0.55, 1.1 + n * 0.37 + (n < 5 ? 0.37 : 0.3)); } }
+      B(0, 0.3, e[1] + 0.9, 0.5, 4.3, 4.42); B(0, 0.42, e[1] + 1.0, 0.1, 4.95, 5.05); n = Math.round(e[1] / 0.5); for (i = 0; i <= n; i++) B(-e[1] / 2 + e[1] * i / n, 0.42, 0.07, 0.07, 4.42, 4.95);
+    });
+    k.box(0, d / 2 + 0.9, 3.2, 1.7, 3.0, 3.55, 'pkGreen', { plain: true, under: true }); K.face(k, [[-1.6, 4.1, d / 2 + 0.1], [1.6, 4.1, d / 2 + 0.1], [1.6, 3.55, d / 2 + 1.75], [-1.6, 3.55, d / 2 + 1.75]], 'pkGreen', [0, 1, 1], true);
+    for (i = 0; i < 5; i++) { u = -12 + i * 6; k.lathe(u, 1.5, [[0.03, 4.95], [0.03, 7.0]], 5, 'pkTeak'); k.lathe(u, 1.5, [[1.7, 6.9], [0, 7.5]], 8, 'pkGreen', { flat: true }); k.lathe(u, 1.5, [[0, 7.48], [1.7, 6.88]], 8, 'pkGreen', { flat: true }); }
     k.at(); k.solid(x, z, w / 2, d / 2, y - 0.3, y + 5, W);
   }
   // the little stone house on 42nd Street
