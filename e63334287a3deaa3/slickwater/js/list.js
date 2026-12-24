@@ -216,6 +216,7 @@
       city/landmarks/eastsidedata2
       city/landmarks/eastsidebays
       city/landmarks/eastside
+      city/landmarks/eastsideshapes
       city/landmarks/eastsidetowers
       city/landmarks/eastsidelofts
       city/landmarks/eastside-own
