@@ -171,17 +171,17 @@
     }
   });
 
-  // ------------------------------------------------------------------ One and Two UN Plaza (1976, 1983): folded blue-green glass, no wall anywhere
+  // ------------------------------------------------------------------ One UN Plaza (1976; its neighbour at 45th Street, the US Mission, is in midtown.js): folded blue-green glass, no wall anywhere
   S('unp', { kind: 1, bay: 1.42, fh: 1.63, w: 1.38, h: 1.58, sill: 0.03, n: 1, dep: 0.02, px: 1, py: 1, fr: 0.025, tex: 'stucco', wall: '#7fa7a3', mu: '#b9cfcd', gl: '#a7ddd6', f0: 0.36, bl: 0.12, e: 0, metal: 0.4, rough: 0.25, grit: 0.1, lit: 0.6 }); S('unpP', { kind: 0, wall: '#8fb0ad' }, 'unp');
   L.add('un1', {
-    x: 1607, z: 48, near: 170, high: 60, cut: [[1612.2, 41.6, 3], [1616.9, 21, 3]],
+    x: 1607, z: 48, near: 170, high: 60, cut: [[1612.2, 41.6, 3]],
     shell: function (k) {
       // the City's shape, and the slanted folds between its tiers
-      var A = D.un1, B = D.un2; E.stack(k, A.slice(1), 'unp', { par: 'unpP', ph: 0.4 }); E.stack(k, B.slice(1), function (a) { return a > 110 ? 'unpP' : 'unp'; }, { par: 'unpP', ph: 0.4 }); k.prism(A[0][2], 0, 8.1, 'lobby', { fl: 1 }); k.prism(B[0][2], 0, 11.9, 'lobby', { fl: 1 });
-      [[49.8, 37.2, 41.7, 1607, 1602.6], [108.9, 41.7, 44.9, 1610.1, 1607]].forEach(function (f) { k.poly([[1634.6, f[0] - 7, f[1] - 0.05], [f[4], f[0] - 7, f[1] - 0.05], [f[3], f[0] + 7, f[2] - 0.05], [1634.6, f[0] + 7, f[2] - 0.05]], 'unp', { win: true }); }); E.solid(k, A, 150); E.solid(k, B, 110); [[1599, 36.5, 1637.5, 63, 8.6], [1600, 3.5, 1637.5, 36.5, 9.2]].forEach(function (b) { var P = E.R(b[0], b[1], b[2], b[3]); k.prism(P, 0, b[4], 'unp', { fl: 2 }); k.cap(P, b[4], 'gravel'); E.solid(k, [[0, b[4], P]]); });   // the low part that carries both towers
+      var low = function (y) { return Math.abs(y - 49.8) < 0.2 || Math.abs(y - 108.9) < 0.2 ? y - 7 : y; }, A = D.un1.map(function (t) { return [low(t[0]), low(t[1])].concat(t.slice(2)); }); E.stack(k, A.slice(1), 'unp', { par: 'unpP', ph: 0.4 }); k.prism(A[0][2], 0, 8.1, 'lobby', { fl: 1 });
+      [[49.8, 37.2, 41.7, 1607, 1602.6], [108.9, 41.7, 44.9, 1610.1, 1607]].forEach(function (f) { k.poly([[1634.6, f[0] - 7, f[1] - 0.05], [f[4], f[0] - 7, f[1] - 0.05], [f[3], f[0] + 7, f[2] - 0.05], [1634.6, f[0] + 7, f[2] - 0.05]], 'unp', { win: true }); k.poly([[1634.6, f[0] - 7, f[1]], [1634.6, f[0] - 7, f[2]], [1634.6, f[0] + 7, f[2]]], 'unpP', { n: [1, 0, 0] }); k.poly([[f[4], f[0] - 7, f[1]], [f[4], f[0] - 7, f[2]], [f[3], f[0] + 7, f[2]]], 'unpP', { n: [-1, 0, 0] }); }); E.solid(k, A, 150); [[1599, 36.5, 1637.5, 63, 8.6]].forEach(function (b) { var P = E.R(b[0], b[1], b[2], b[3]); k.prism(P, 0, b[4], 'unp', { fl: 2 }); k.cap(P, b[4], 'gravel'); E.solid(k, [[0, b[4], P]]); });   // the low part that carries the tower
     },
     detail: function (k) { // the glass skirt over the sidewalk
-      E.front(k, 's', 1608, 63.1); k.poly([[-26, 3.4, 4], [26, 3.4, 4], [26, 8.2, 0], [-26, 8.2, 0]], 'unp', { win: true }); k.poly([[-26, 3.35, 4], [26, 3.35, 4], [26, 8.1, 0], [-26, 8.1, 0]], 'unpP', { n: [0, -1, 0] }); for (var x = -26; x <= 26; x += 6.5) k.tube([[x, 0, 3.8], [x, 3.4, 3.8]], 0.09, 6, 'chrome'); E.doors(k, 0, 6, 3, 'glassDoor'); E.front(k, 'e', 1634.6, 20); E.canopy(k, 0, 9, 5, 4, 'chrome', { posts: 'chrome' }); }
+      E.front(k, 's', 1608, 63.1); k.poly([[-26, 3.4, 4], [26, 3.4, 4], [26, 8.2, 0], [-26, 8.2, 0]], 'unp', { win: true }); k.poly([[-26, 3.35, 4], [26, 3.35, 4], [26, 8.1, 0], [-26, 8.1, 0]], 'unpP', { n: [0, -1, 0] }); for (var x = -26; x <= 26; x += 6.5) k.tube([[x, 0, 3.8], [x, 3.4, 3.8]], 0.09, 6, 'chrome'); E.doors(k, 0, 6, 3, 'glassDoor'); }
   });
 
   // ------------------------------------------------------------------ 845 UN Plaza (2001), 262 m of bronze glass
