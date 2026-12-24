@@ -18,7 +18,7 @@
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
-    return Promise.all([fetch('assets/streets/paint.json?v=23').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
+    return Promise.all([fetch('assets/streets/paint.json?v=24').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
   };
   A.of = function (e) { return sec[e.i]; };
   // crossings of wide streets are painted 5 to 6 m deep, not the 3.3 m of a side street (measured on aerial photos): 1.4 m of it away from the junction, 1 m toward it. e.xa, e.xb: by how much an end was moved out
@@ -92,9 +92,12 @@
   A.free = function (t) {
     var C = t.props && t.props[3], H = t.props && t.props[1] || [], W = t.props && t.props[6] || [], out = [], i, j; if (!C || !C.length) return;
     function rel(Q, i, x, z, along) { var dx = x - Q[i], dz = z - Q[i + 2], s = Math.sin(Q[i + 3]), c = Math.cos(Q[i + 3]), f = dx * s + dz * c, a = dx * c - dz * s; return f > 0 && f < 5 && Math.abs(a) < along; }
-    for (j = 0; j < C.length; j += 6) { var x = C[j], z = C[j + 2], g = RP.City.kind(x, z), no = g === 1 || g === 2 || g === 4 || g === 5 || g === 6 || g === 8; for (i = 0; i < H.length && !no; i += 6) no = Math.hypot(H[i] - x, H[i + 2] - z) < 4.6; for (i = 0; i < W.length && !no; i += 6) no = rel(W, i, x, z, 15); if (!no) no = onCross(x, z); if (!no) for (i = 0; i < 6; i++) out.push(C[j + i]); }
+    for (j = 0; j < C.length; j += 6) { var x = C[j], z = C[j + 2], g = RP.City.kind(x, z), no = g === 1 || g === 2 || g === 4 || g === 5 || g === 6 || g === 8; for (i = 0; i < H.length && !no; i += 6) no = Math.hypot(H[i] - x, H[i + 2] - z) < 4.6; for (i = 0; i < W.length && !no; i += 6) no = rel(W, i, x, z, 15); if (!no) no = onCross(x, z) || turning(x, z); if (!no) for (i = 0; i < 6; i++) out.push(C[j + i]); }
     if (out.length < C.length) t.props[3] = new Float32Array(out);
   };
+  // where the last 30 m before the signal are a lane for turning right instead of a row of parked cars: which way they drive on which street, seen on photographs
+  var RIGHT = { 9508: 1 };   // (Chambers Street, down to West Street)
+  function turning(x, z) { for (var i in RIGHT) { var e = RP.Roads.E[i], o = sec[i], w = RIGHT[i]; if (!e || !o || !on(e, x, z) || Math.abs(_p.o - (w > 0 ? o.pr : o.pl)) > 1.6) continue; if ((w > 0 ? e.L - _p.s : _p.s) < (w > 0 ? e.sb || e.db : e.sa || e.da) + 32) return true; } return false; }
   // the middle of a car within 4.6 m of a crossing painted by us (half of the car, half of the stripes, a step)
   function onCross(x, z) {
     for (var a = -1; a < 2; a++) for (var b = -1; b < 2; b++) { var l = cross.get((Math.floor(x / TILE) + a) + '_' + (Math.floor(z / TILE) + b)); if (l) for (var i = 0; i < l.length; i++) { var q = l[i], hx = q[2] / 10 - q[0] / 10, hz = q[3] / 10 - q[1] / 10, hl = Math.hypot(hx, hz) || 1, dx = x - q[0] / 10, dz = z - q[1] / 10, u = (dx * hx + dz * hz) / hl; if (u > -1 && u < hl + 1 && Math.abs(dx * hz - dz * hx) / hl < 4.6) return true; } }
@@ -161,6 +164,7 @@
       [[e.f, 1], [e.r, -1]].forEach(function (h) {
         var l = h[0], way = h[1]; if (!l.length) return; var T = null, by = l.slice().sort(function (a, b) { return (a - b) * way; });
         if (o && !(e.f.length && e.r.length)) { var p = way > 0 ? o.pl : o.pr; if (p && float(o, p)) { T = turns(e, way); if (long > 34) { if (T.l) { sign(9, e, way, 11, p, 1.5, 3); sign(31, e, way, 6, p, 1.8, 2.4); } else strip(top, 26, e, way > 0 ? s1 - 7 : s0, way > 0 ? s1 : s0 + 7, p, 2.0, way); } } }
+        if (RIGHT[e.i] === way) { var c0 = way > 0 ? o.pr : o.pl; for (var s = 6; s < 24; s += 13) { sign(31, e, way, s, c0 - way * 0.35, 1.8, 2.4); sign(10, e, way, s + 5, c0 - way * 0.35, 1.5, 3); } }
         if (l.length < 3 || long < 45) return; var first = !T; T = T || turns(e, way); by.forEach(function (c, j) { sign(j === 0 && T.l && first ? 9 : j === by.length - 1 && T.r ? 10 : 8, e, way, 11, c, 1.5, 3); });
       });
     });
