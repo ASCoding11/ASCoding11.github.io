@@ -86,8 +86,8 @@
     }
   };
   AB.clear = function () { MOVE.length = 0; };
-  // cut the doors of this kind of car now, while the map loads, not when the first one opens
-  AB.prepare = function (v) { var o = OUT[v.type]; if (o) KIND.forEach(function (s) { var m = v.g.userData[s]; if (m) { split(m.geometry, o, 1); split(m.geometry, o, -1); } }); };
+  // cut the doors of this kind of car now (either one open, and both), not when the first one opens
+  AB.prepare = function (type, g) { var o = OUT[type]; if (o) KIND.forEach(function (s) { var m = g.userData[s]; if (m) { split(split(m.geometry, o, 1).rest, o, -1); split(m.geometry, o, -1); } }); };
 
   // ------------------------------------------------------------------ people
   // everything in the car's own frame: x to its left, y up, z forward

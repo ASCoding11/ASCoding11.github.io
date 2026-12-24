@@ -11,14 +11,15 @@
   var F = RP.FX = {};
   var R = RP.R;
 
-  // One sheet of six particle shapes (2 x 3 tiles): 0 a soft round blob (glow, dust), 1 a muzzle flash (a hot core
+  // One sheet of eight particle shapes (2 x 4 tiles): 0 a soft round blob (glow, dust), 1 a muzzle flash (a hot core
   // with ragged spikes), 2 a billowing puff (smoke, plaster dust), 3 a hard-edged chip (splinters, stone, glass),
-  // 4 and 5 tongues of flame (the top is the tip).
+  // 4 and 5 tongues of flame (the top is the tip), 6 water thrown up (streaks and drops out of a thick foot, torn at the
+  // top), 7 a handful of drops.
   // Alpha is the shape; red and green are which way the surface faces there (for the light), blue how open it lies
   function atlas() {
-    var N = 256, c = document.createElement('canvas'); c.width = N * 2; c.height = N * 3;
+    var N = 256, c = document.createElement('canvas'); c.width = N * 2; c.height = N * 4;
     var x = c.getContext('2d', { willReadFrequently: true }), rr = M.rng(77), g, i, j;
-    function at(t) { return [(t % 2) * N + N / 2, (2 - Math.floor(t / 2)) * N + N / 2]; }   // tile centre (canvas y runs down, v runs up)
+    function at(t) { return [(t % 2) * N + N / 2, (3 - Math.floor(t / 2)) * N + N / 2]; }   // tile centre (canvas y runs down, v runs up)
     var o = at(0); g = x.createRadialGradient(o[0], o[1], 0, o[0], o[1], N / 2 - 4);
     g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.5, 'rgba(255,255,255,0.5)'); g.addColorStop(1, 'rgba(255,255,255,0)');
     x.fillStyle = g; x.fillRect(o[0] - N / 2, o[1] - N / 2, N, N);
@@ -34,7 +35,14 @@
     o = at(3); x.fillStyle = 'rgba(255,255,255,1)'; x.beginPath();
     [[-0.3, -0.12], [-0.05, -0.34], [0.32, -0.16], [0.24, 0.2], [-0.1, 0.33], [-0.34, 0.14]].forEach(function (q, k) { if (k) x.lineTo(o[0] + q[0] * N, o[1] + q[1] * N); else x.moveTo(o[0] + q[0] * N, o[1] + q[1] * N); });
     x.closePath(); x.fill();
-    var W2 = N * 2, H2 = N * 3, src = x.getImageData(0, 0, W2, H2).data, D = new Uint8Array(W2 * H2 * 4);
+    function drop(t, px, py, len, wid, turn, al) { var o = at(t); x.save(); x.translate(o[0] + px * N / 2, o[1] - py * N / 2); x.rotate(turn); x.fillStyle = 'rgba(255,255,255,' + al.toFixed(3) + ')'; x.beginPath(); x.ellipse(0, 0, wid * N / 2, len * N / 2, 0, 0, 6.283); x.fill(); x.restore(); }
+    o = at(6); x.save(); x.translate(o[0], o[1] + N * 0.46); x.scale(1, 0.62); g = x.createRadialGradient(0, 0, 0, 0, 0, N * 0.34); g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(0.55, 'rgba(255,255,255,0.6)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(-N * 0.36, -N * 0.5, N * 0.72, N * 0.5); x.restore();
+    for (i = 0; i < 900; i++) {   // (bs: where it leaves the water; th: which way it flies, off the vertical; far: how high the water got on that side; the first of them the mist between)
+      var bs = (rr() + rr() - 1) * 0.44, th = bs * 0.85 + (rr() + rr() - 1) * 0.3, far = (0.42 + 0.72 * M.noise2(th * 7 + 40, 7.3)) * Math.cos(th), dd = Math.pow(rr(), 0.8) * far, up = dd / Math.max(0.1, far), fog = i < 170;
+      drop(6, bs + Math.sin(th) * dd * 1.4, -0.94 + Math.cos(th) * dd * 1.86, fog ? 0.1 + 0.16 * rr() * (1 - up) : 0.018 + 0.13 * rr() * (1.05 - up), fog ? 0.05 + 0.07 * rr() * (1 - up) : 0.007 + 0.024 * rr() * (1.1 - up), th, fog ? 0.09 * (1 - 0.6 * up) : (0.3 + 0.6 * rr()) * (1 - 0.35 * up));
+    }
+    for (i = 0; i < 46; i++) { var ra = rr() * 6.283, rd = Math.pow(rr(), 0.7) * 0.84, rs = 0.012 + 0.042 * rr() * rr() * (1.2 - rd); drop(7, Math.cos(ra) * rd, Math.sin(ra) * rd, rs * (1 + rr() * 0.7), rs, ra, 0.65 + 0.35 * rr()); }
+    var W2 = N * 2, H2 = N * 4, src = x.getImageData(0, 0, W2, H2).data, D = new Uint8Array(W2 * H2 * 4);
     for (j = 0; j < H2; j++) for (i = 0; i < W2; i++) {   // (the canvas's rows run the other way)
       var p = (j * W2 + i) * 4, q = ((H2 - 1 - j) * W2 + i) * 4; D[p] = D[p + 1] = 128; D[p + 2] = 255; D[p + 3] = src[q + 3];
       if (i > N && j > N && j < N * 2 && (i - N * 1.5) * 0.5 + (j - N * 1.5) > N * 0.02) D[p + 2] = 178;   // a chip's darker facet
@@ -64,7 +72,7 @@
           var wd = q[3] * (t < 0.24 ? Math.sqrt(1 - Math.pow(1 - t / 0.24, 2)) : Math.pow(1 - (t - 0.24) / 0.76, 0.85)), cx = q[0] + (Math.sin(q[5] + t * 4.2) - Math.sin(q[5])) * q[4] * t + (M.fbm(t * 4 + q[5] * 7, col * 9 + k * 3) - 0.5) * 0.5 * t, d = (u - cx) / Math.max(0.01, wd);
           no *= 1 - Math.max(0, 1 - d * d) * (1 - 0.4 * t);
         }
-        var a = 1 - no; a = M.clamp((a - (M.fbm(u * 4 + 3 + col * 7, v * 5 + 8) - 0.36) * (0.3 + 1.1 * v)) * 1.35, 0, 1) * M.clamp((1 - Math.abs(u)) * 8, 0, 1) * M.clamp((1 - v) * 8, 0, 1) * M.clamp(v * 14, 0, 1);
+        var a = 1 - no; if (a > 0) a = M.clamp((a - (M.fbm(u * 4 + 3 + col * 7, v * 5 + 8) - 0.36) * (0.3 + 1.1 * v)) * 1.35, 0, 1) * M.clamp((1 - Math.abs(u)) * 8, 0, 1) * M.clamp((1 - v) * 8, 0, 1) * M.clamp(v * 14, 0, 1);
         D[((N * 2 + j) * W2 + col * N + i) * 4 + 3] = Math.round(a * a * (3 - 2 * a) * 255);
       }
     });
@@ -110,7 +118,7 @@
       transparent: true, depthWrite: false, blending: additive ? T.CustomBlending : T.NormalBlending, blendSrc: additive ? T.OneFactor : T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor,
       vertexShader: [
         'attribute vec4 iPos; attribute vec4 iCol; attribute vec4 iSt; attribute vec2 iFl; varying vec2 vUv; varying vec4 vCol; varying vec3 vAt; varying vec4 vTurn; varying float vHot; varying float vTile; uniform float uPix;',
-        'void main(){ vUv = (uv * 0.94 + 0.03 + vec2(mod(iSt.z, 2.0), floor(iSt.z * 0.5))) * vec2(0.5, 1.0 / 3.0); vCol = iCol; vTile = iSt.z + (iSt.z < 0.5 && iPos.w > 1.0 ? 0.5 : 0.0);',   // (.5: a glow metres wide)
+        'void main(){ vUv = (uv * 0.94 + 0.03 + vec2(mod(iSt.z, 2.0), floor(iSt.z * 0.5))) * vec2(0.5, 0.25); vCol = iCol; vTile = iSt.z + (iSt.z < 0.5 && iPos.w > 1.0 ? 0.5 : 0.0);',   // (.5: a glow metres wide)
         '  vec4 mv = viewMatrix * vec4(iPos.xyz, 1.0);',
         '  float c = cos(iSt.x), s = sin(iSt.x); vec2 p = position.xy * vec2(1.0, iSt.y) * iPos.w;',
         additive ? '  float w = max(iPos.w, -mv.z * uPix * 2.2); if (w > iPos.w) { p = position.xy * max(vec2(w), vec2(1.0, iSt.y) * iPos.w); vCol.a *= max(0.4, iPos.w / w); }' : '',   // (a spark never falls between the pixels)
@@ -355,23 +363,30 @@
     var s = Math.sin(v.yaw), c = Math.cos(v.yaw), hl = v.ty.len / 2, y = v.g.position.y + 0.12;
     for (var sd = -1; sd < 2; sd += 2) for (var i = 0; i < 2; i++) {
       var f = hl * rnd(0.42, 0.72), w = v.ty.wid * 0.5 * (1 - (f / hl - 0.4) * 1.1) + 0.08, o = rnd(1.2, 3.4) * k, d = v.v * rnd(0.45, 0.8);
-      emit(F.alpha, { x: v.pos.x + s * f + c * sd * w, y: y, z: v.pos.z + c * f - s * sd * w, vx: s * d + c * sd * o, vy: rnd(0.7, 2.3) * k, vz: c * d - s * sd * o, max: rnd(0.3, 0.6), size0: rnd(0.05, 0.12), size1: rnd(0.16, 0.42), r: 0.88, g: 0.93, b: 0.96, a0: 0.75, a1: 0, grav: 9.8, drag: 0.8, tile: 0 });
+      emit(F.alpha, { x: v.pos.x + s * f + c * sd * w, y: y, z: v.pos.z + c * f - s * sd * w, vx: s * d + c * sd * o, vy: rnd(0.7, 2.3) * k, vz: c * d - s * sd * o, max: rnd(0.3, 0.6), size0: rnd(0.12, 0.26), size1: rnd(0.4, 0.9), r: 0.82, g: 0.91, b: 0.98, a0: 0.95, a1: 0, hold: 0.4, grav: 9.8, drag: 0.8, tile: 7, spin: rnd(-3, 3) });
     }
   };
   // the air a helicopter blows down: a ring of spray off the sea, dust off the ground. h: how high over it
   F.wash = function (p, h, sea, dt) {
     F._wsh = (F._wsh || 0) + dt * 60 * R.q.particles * (1 - h / 17); var y = p.y - h + 0.15, q = R.qname === 'low' ? 1.3 : 1;
-    while (F._wsh >= 1) { F._wsh--; var a = Math.random() * 6.283, r = rnd(3, 6.5), v = rnd(5, 11), c = Math.cos(a), s = Math.sin(a); emit(F.alpha, { x: p.x + c * r, y: y, z: p.z + s * r, vx: c * v, vy: rnd(0.4, 1.8), vz: s * v, max: rnd(0.7, 1.4), size0: rnd(0.4, 0.8) * q, size1: rnd(1.8, 3.4) * q, r: sea ? 0.86 : 0.6, g: sea ? 0.9 : 0.54, b: sea ? 0.93 : 0.46, a0: sea ? 0.3 : 0.2, a1: 0, drag: 1.7, fadeIn: 0.12, tile: 2, spin: rnd(-0.8, 0.8), soft: y - 0.1, lit: 1 }); }
+    while (F._wsh >= 1) { F._wsh--; var a = Math.random() * 6.283, r = rnd(3, 6.5), v = rnd(5, 11), c = Math.cos(a), s = Math.sin(a); emit(F.alpha, { x: p.x + c * r, y: y, z: p.z + s * r, vx: c * v, vy: rnd(0.4, 1.8), vz: s * v, max: rnd(0.7, 1.4), size0: rnd(0.4, 0.8) * q, size1: rnd(1.8, 3.4) * q, r: sea ? 0.86 : 0.6, g: sea ? 0.9 : 0.54, b: sea ? 0.93 : 0.46, a0: sea ? 0.3 : 0.2, a1: 0, drag: 1.7, fadeIn: 0.12, tile: 2, spin: rnd(-0.8, 0.8), soft: y - 0.1, lit: 1 });
+      if (sea && a > 3.6) emit(F.alpha, { x: p.x + c * r, y: y, z: p.z + s * r, vx: c * v * 1.2, vy: rnd(1, 3), vz: s * v * 1.2, max: rnd(0.5, 0.9), size0: 0.5, size1: rnd(1.4, 2.4), r: 0.84, g: 0.92, b: 1, a0: 0.8, a1: 0, hold: 0.3, grav: 6, drag: 1.2, tile: 7, spin: rnd(-2, 2), soft: y - 0.1, lit: 1 }); }
   };
-  // something falls into the water or strikes it (k 1: a person jumping in; .6 a bullet; 7 a helicopter): white water thrown up
-  // out of the middle, a crown of drops that fall back, and a ring of foam that runs out over the surface (sea.js)
+  // something falls into the water or strikes it (k 1: a person jumping in; .6 a bullet; 7 a helicopter): sheets of white
+  // water that go up out of the surface and fall back into it, drops thrown out all round, and on the water froth and
+  // ripples (sea.js)
   F.splash = function (x, y, z, k) {
-    k = k || 1; var q = Math.sqrt(k), n = Math.min(46, 9 + 15 * k) * R.q.particles, i, a, v, s; if (Math.abs(y - RP.W.water) < 0.4) RP.Sea.ring(x, z, k);
-    for (i = 0; i < n; i++) {
-      a = Math.random() * 6.283; v = rnd(0.25, 1.15) * q; s = rnd(0.018, 0.045) * (0.7 + 0.5 * q);
-      emit(F.alpha, { x: x + Math.cos(a) * 0.14 * k / q, y: y + 0.03, z: z + Math.sin(a) * 0.14 * k / q, vx: Math.cos(a) * v, vy: rnd(1.7, 4.3) * q, vz: Math.sin(a) * v, max: rnd(0.5, 0.85) * q, size0: s, size1: s * 0.8, r: 0.92, g: 0.97, b: 1, a0: 0.9, a1: 0.5, grav: 9.8, drag: 0.25, stretch: 2.2, align: true, soft: y - s });
+    k = k || 1; var q = Math.sqrt(k), H = 0.85 * k, W = 0.16 * k, many = R.q.particles, e = R.camera.matrixWorld.elements, i, a, v, s, h, w;
+    if (Math.abs(y - RP.W.water) < 0.4) RP.Sea.ring(x, z, k);
+    for (i = 0; i < (k < 0.5 ? 2 : 4); i++) {
+      h = H * [1, 0.74, 0.62, 0.45][i] * rnd(0.85, 1.12); w = H * [0.5, 0.62, 0.8, 1.1][i]; a = [0, -0.26, 0.3, -0.04][i] * w;
+      emit(F.alpha, { x: x + e[0] * a, y: y - h * 0.46, z: z + e[2] * a, vx: 0, vy: Math.sqrt(19.6 * h), vz: 0, grav: 9.8, max: 2 * Math.sqrt(2 * h / 9.8), size0: w * 0.65, size1: w * 1.3, stretch: h / w, rot: -a / w * 0.7 + rnd(-0.08, 0.08),
+        r: 0.8, g: 0.91, b: 1, a0: 0.95, a1: 0, hold: 0.5, tile: 6, soft: y - w * 0.03 });
     }
-    for (i = 0; i < Math.min(12, 2 + 2.2 * k) * Math.min(1, R.q.particles * 1.4); i++) emit(F.alpha, { x: x + rnd(-0.12, 0.12) * k / q, y: y + 0.05, z: z + rnd(-0.12, 0.12) * k / q, vx: rnd(-0.35, 0.35) * q, vy: rnd(0.9, 2.7) * q, vz: rnd(-0.35, 0.35) * q, max: rnd(0.45, 0.8) * q, size0: 0.1 * k / q, size1: rnd(0.32, 0.55) * k / q, r: 0.9, g: 0.95, b: 0.98, a0: 0.5, a1: 0, hold: 0.25, grav: 7, drag: 0.8, tile: 2, spin: rnd(-1, 1), soft: y });
+    for (i = 0; i < Math.min(16, 3 + 4 * k) * many; i++) {   // handfuls of drops
+      a = Math.random() * 6.283; v = rnd(0.3, 1.1) * q; s = rnd(0.13, 0.26) * q;
+      emit(F.alpha, { x: x + Math.cos(a) * W, y: y + 0.03, z: z + Math.sin(a) * W, vx: Math.cos(a) * v, vy: rnd(1.6, 4) * q, vz: Math.sin(a) * v, max: rnd(0.5, 0.85) * q, size0: s, size1: s * 2.2, r: 0.82, g: 0.92, b: 1, a0: 0.95, a1: 0, hold: 0.5, grav: 9.8, drag: 0.3, tile: 7, spin: rnd(-1, 1), soft: y - s * 0.3 });
+    }
   };
   F.glassBurst = function (x, y, z, nx, nz) {
     for (var i = 0; i < 20 * R.q.particles; i++) emit(F.add, { x: x, y: y, z: z, vx: nx * rnd(0.5, 3) + rnd(-1, 1), vy: rnd(-0.5, 2.5), vz: nz * rnd(0.5, 3) + rnd(-1, 1), max: rnd(0.5, 1.1), size0: rnd(0.025, 0.06), size1: 0.02, r: 1.2, g: 1.4, b: 1.5, a0: 0.9, a1: 0.4, grav: 9.8, spin: rnd(-12, 12), floor: RP.W.terrainH(x, z), tile: 3 });

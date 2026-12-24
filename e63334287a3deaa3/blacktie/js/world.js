@@ -526,6 +526,7 @@
   // neighbouring cells connect if the rise between them is walkable, or if both are on the same flight of stairs (the
   // villa's cliff steps fall 1.3 m per metre, steeper than any lane, and the walker goes down them all the same)
   function riseOk(a, b) { var N = W.nav; return Math.abs(N.h[b] - N.h[a]) <= NAV_RISE || (N.ramp[a] !== 0 && N.ramp[a] === N.ramp[b]); }
+  W.navPt = cellPt;   // (the middle of a cell that W.navSnap found)
   function cellPt(c) { var N = W.nav; return { x: N.x0 + ((c % N.nx) + 0.5) * N.cell, z: N.z0 + (((c / N.nx) | 0) + 0.5) * N.cell, y: N.h[c] }; }
   // can a walker go straight from cell a's centre to cell b's? The line is swept with the walker's width (every
   // cell under a 0.7-cell square at quarter-cell steps), so a shortcut never grazes a wall the cells only just clear

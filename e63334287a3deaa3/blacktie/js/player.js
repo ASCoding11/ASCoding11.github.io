@@ -192,7 +192,7 @@
     if (I.pressed('drop') && p.state === 'move' && !p.swap && !p.reload) RP.Items.playerDrop(p);
   };
 
-  function setState(p, s) { p.state = s; p.st = 0; }
+  function setState(p, s) { p.state = s; p.st = 0; if (s !== 'move') p.then = null; if (s !== 'move' && s !== 'drive') p.busyT = 0; }   // (knocked over on his way out of a car: what was to come after it is off)
   P.setState = setState;
 
   // ---- ground

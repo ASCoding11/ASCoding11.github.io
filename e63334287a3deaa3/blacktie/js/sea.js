@@ -75,8 +75,9 @@
     follow(tr.lines[0], v.pos.x + s * hl * 0.8, v.pos.z + c * hl * 0.8, k); follow(tr.lines[1], v.pos.x - s * hl * 0.96, v.pos.z - c * hl * 0.96, k);
   };
   S.calm = function () { TR.forEach(function (tr) { tr.v.trail = null; }); TR.length = RINGS.length = 0; };
-  // something struck the water there: a ring of foam runs out over it (k: how hard, 1 for a person jumping in)
-  var RINGS = [], RMAX = 16, RLIFE = 2.4;
+  // something struck the water there: it leaves a patch of froth and ripples run out from it (k: how hard, 1 for a
+  // person jumping in)
+  var RINGS = [], RMAX = 16, RLIFE = 3;
   S.ring = function (x, z, k) { if (RINGS.length >= RMAX) RINGS.shift(); RINGS.push({ x: x, z: z, k: k, t: S.t }); };
   function wakes() {
     var U = S.mat.uniforms, i, j;
@@ -94,10 +95,13 @@
           '  else { float mid = smoothstep(0.0, 0.5, -s) * (1.0 - smoothstep(0.35, 1.0, x / (uB.y * 0.74 - 0.075 * s))); foam = mid * exp(-a / 2.6); high = mid * 0.3 * exp(-a / 1.5); }',
           '  gl_FragColor = vec4(vec2(foam, high) * vQ.w, 0.0, 1.0); }'].join('\n') });
       var b = new T.Mesh(g, m), sc = new T.Scene(); b.frustumCulled = false; sc.add(b);
-      // the rings: a square each. vQ: metres from the middle, seconds old, how hard it was struck
+      // the rings: a square each. vQ: metres from the middle, seconds old, how hard it was struck. In blue: the froth
       var rg = new T.BufferGeometry(), rx = []; rg.setAttribute('position', new T.BufferAttribute(new Float32Array(RMAX * 12), 3).setUsage(T.DynamicDrawUsage)); rg.setAttribute('aQ', new T.BufferAttribute(new Float32Array(RMAX * 16), 4).setUsage(T.DynamicDrawUsage)); for (i = 0; i < RMAX; i++) rx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3); rg.setIndex(rx);
-      var rm = m.clone(); rm.uniforms.uW = m.uniforms.uW; rm.fragmentShader = ['varying vec4 vQ;', 'void main(){ float r = length(vQ.xy), a = vQ.z, k = vQ.w, q = sqrt(max(k, 1.0)), R = k * 0.22 + (0.5 + 0.75 * k / q) * (1.0 - exp(-a * 1.5 / q)) + a * 0.35, w = 0.10 + 0.05 * k + 0.13 * a, e = (r - R) / w, ring = exp(-e * e);',
-        '  float old = exp(-a * 1.9 / q), mid = (1.0 - smoothstep(R * 0.25, R, r)) * exp(-a * 2.3 / q);', '  gl_FragColor = vec4(min(1.0, 0.45 + 0.4 * k) * max(ring * old * 0.8, mid * 0.9), ring * exp(-a * 1.1 / q) * 0.55 * min(1.0, 0.4 + 0.5 * k), 0.0, 1.0); }'].join('\n');
+      var rm = m.clone(); rm.uniforms.uW = m.uniforms.uW; rm.fragmentShader = ['varying vec4 vQ; uniform vec3 uW;', 'void main(){ float r = length(vQ.xy), a = vQ.z, k = vQ.w, q = sqrt(max(k, 1.0)), m = min(1.0, 0.3 + 0.6 * k), end = 1.0 - smoothstep(0.7, 1.0, a / (3.0 * q));',
+        '  float R = k * 0.16 + 0.55 * k / q * (1.0 - exp(-a * 2.6 / q)) + a * 0.10, e = (r - R) / (0.09 * q + 0.10 * a);',
+        '  float froth = max((1.0 - smoothstep(R * 0.45, R * 1.08, r)) * exp(-a * 1.0 / q), 0.75 * exp(-e * e) * exp(-a * 1.7 / q));',
+        '  float L = max(0.36 * q, uW.z * 0.0068), F = k * 0.16 + 0.95 * sqrt(q) * a, env = smoothstep(F - 3.4 * L, F - 1.3 * L, r) * (1.0 - smoothstep(F - 0.4 * L, F + 0.5 * L, r));',
+        '  gl_FragColor = vec4(0.0, (0.5 + 0.5 * cos(6.2832 * (r - F) / L)) * env * exp(-a * 0.8 / q) * 0.15 * m * end, froth * m * end, 1.0); }'].join('\n');
       var rb = new T.Mesh(rg, rm); rb.frustumCulled = false; sc.add(rb);
       WK = { g: g, m: m, b: b, rg: rg, rb: rb, sc: sc, cam: new T.Camera(), rt: new T.WebGLRenderTarget(512, 512, { depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }) }; U.tWake.value = WK.rt.texture;
     }
@@ -111,9 +115,10 @@
         x0 = Math.min(x0, a.x); x1 = Math.max(x1, a.x); z0 = Math.min(z0, a.z); z1 = Math.max(z1, a.z);
       }
     }); });
-    // rings alone are drawn in a finer picture, round the newest one
-    var size = TR.length ? WSIZE : 34, tx = size / 512, U3 = WK.m.uniforms, was = R.renderer.getRenderTarget(), RP3 = WK.rg.attributes.position, RQ = WK.rg.attributes.aQ, c = RINGS[RINGS.length - 1]; if (!TR.length) { x0 = x1 = c.x; z0 = z1 = c.z; }
-    RINGS.forEach(function (o, i) { var B = 1.2 + 2.4 * o.k / Math.sqrt(Math.max(1, o.k)) + 0.9; for (var e = 0; e < 4; e++) { var ex = e === 1 || e === 2 ? B : -B, ez = e > 1 ? B : -B; RP3.setXYZ(i * 4 + e, o.x + ex, 0, o.z + ez); RQ.setXYZW(i * 4 + e, ex, ez, S.t - o.t, o.k); } });
+    // rings alone are drawn in a finer picture, round the one nearest the camera
+    var size = TR.length ? WSIZE : 34, tx = size / 512, U3 = WK.m.uniforms, was = R.renderer.getRenderTarget(), RP3 = WK.rg.attributes.position, RQ = WK.rg.attributes.aQ, eye = R.camera.position, nd = 1e9;
+    if (!TR.length) RINGS.forEach(function (o) { var d = Math.hypot(o.x - eye.x, o.z - eye.z); if (d < nd) { nd = d; x0 = x1 = o.x; z0 = z1 = o.z; } });
+    RINGS.forEach(function (o, i) { var q = Math.sqrt(Math.max(1, o.k)), B = o.k * 0.16 + 0.95 * Math.sqrt(q) * (S.t - o.t) + o.k * 0.6 / q + 0.8 * q; for (var e = 0; e < 4; e++) { var ex = e === 1 || e === 2 ? B : -B, ez = e > 1 ? B : -B; RP3.setXYZ(i * 4 + e, o.x + ex, 0, o.z + ez); RQ.setXYZW(i * 4 + e, ex, ez, S.t - o.t, o.k); } });
     RP3.needsUpdate = RQ.needsUpdate = true; WK.rg.setDrawRange(0, RINGS.length * 6); WK.rb.visible = RINGS.length > 0; WK.b.visible = TR.length > 0;
     U3.uW.value.set(Math.round((x0 + x1) / 2 / tx) * tx, Math.round((z0 + z1) / 2 / tx) * tx, size); if (TR.length) U3.uB.value.set(TR[0].len, TR[0].hw);
     WK.g.attributes.position.needsUpdate = WK.g.attributes.aQ.needsUpdate = true; WK.g.setDrawRange(0, (n / 2 - 1) * 6);
@@ -167,8 +172,7 @@
         'uniform float uTime; uniform sampler2D tLand; uniform sampler2D tWave; uniform vec4 uHF; uniform vec3 uSunDir; uniform vec3 uSun; uniform vec3 uFill; uniform sampler2D tWake; uniform vec4 uWake; varying vec3 vW; varying float vH;',
         '#include <fog_pars_fragment>',
         'float land(vec2 p){ vec2 uv = (p - uHF.xy) / uHF.zw; vec2 o = step(vec2(0.0), uv) * step(uv, vec2(1.0)); return mix(-40.0, texture2D(tLand, uv).r, o.x * o.y); }',
-        // foam: how far from the lines between cells scattered at random (0 on them)
-        'float net(vec2 p){ vec2 i = floor(p), f = p - i; float a = 8.0, b = 8.0; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { vec2 g = vec2(float(x), float(y)), c = mod(i + g, 289.0), d = g + fract(sin(vec2(dot(c, vec2(12.71, 31.17)), dot(c, vec2(26.95, 18.33)))) * 4375.85) - f; float l = dot(d, d); if (l < a) { b = a; a = l; } else b = min(b, l); } return sqrt(b) - sqrt(a); }',
+        'float cloud(vec2 p){ vec2 i = floor(p), f = p - i; i = mod(i, 289.0); f = f * f * (3.0 - 2.0 * f); vec4 h = fract(sin(vec4(dot(i, vec2(12.71, 31.17)), dot(i + vec2(1.0, 0.0), vec2(12.71, 31.17)), dot(i + vec2(0.0, 1.0), vec2(12.71, 31.17)), dot(i + 1.0, vec2(12.71, 31.17)))) * 4375.85); return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y); }',
         'void main(){',
         '  vec3 V = cameraPosition - vW; float dist = length(V); V /= dist;',
         // the waves: slope, and the spread of the slopes this pixel is too large to show
@@ -181,7 +185,7 @@
         '  spread += 0.0072;',
         '  #endif',
         // a boat's wake: its waves tilt the water, its foam lies on it (further down)
-        '  float wk = 0.0; if (uWake.w > 0.0) { vec2 q = (p - uWake.xy) / uWake.z + 0.5; if (q.x > 0.002 && q.x < 0.996 && q.y > 0.002 && q.y < 0.996) { vec4 c = texture2D(tWake, q); wk = c.r; sl += (vec2(texture2D(tWake, q + vec2(0.002, 0.0)).g, texture2D(tWake, q + vec2(0.0, 0.002)).g) - c.g) * 1.3; } }',
+        '  float fz = 0.0; if (uWake.w > 0.0) { vec2 q = (p - uWake.xy) / uWake.z + 0.5; if (q.x > 0.002 && q.x < 0.996 && q.y > 0.002 && q.y < 0.996) { vec4 c = texture2D(tWake, q); fz = max(c.r * 0.92, c.b); sl += (vec2(texture2D(tWake, q + vec2(0.002, 0.0)).g, texture2D(tWake, q + vec2(0.0, 0.002)).g) - c.g) * 1.3 * (104.0 / uWake.z); } }',
         '  vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y)); float rough = sqrt(spread);',
         '  float depth = max(0.0, vH - land(p));',
         // the mirror: seen from low down the wave sides turned toward us are what shows, so the ray goes up by the spread
@@ -207,10 +211,10 @@
         '  if (depth < 2.2) { float f1 = texture2D(tWave, p * 0.31 + uTime * 0.02).a, f2 = texture2D(tWave, p.yx * 0.83 - uTime * 0.03).a, lace = smoothstep(0.36, 0.62, f1 * 0.55 + f2 * 0.45);',
         '    float foam = (1.0 - smoothstep(0.0, reach, depth)) * (0.35 + 0.65 * lace) + (1.0 - smoothstep(0.0, 0.22, abs(depth - reach - 0.75))) * lace * 0.55;',
         '    col = mix(col, lit * 0.62, clamp(foam, 0.0, 0.92)); }',
-        // fresh it is nearly solid, then the holes in it grow until only a net of thin lines is left; the water under it is
-        // full of air, and paler
-        '  if (wk > 0.01) { vec2 o = p + texture2D(tWave, p * 0.11).xy * 0.16; float n = min(net(o * 1.15), 0.06 + net(o * 2.9) * 0.8), open = wk * 0.62; n = (1.0 - smoothstep(open * 0.45, open + 0.07, n)) * smoothstep(0.01, 0.22, wk);',
-        '    col = mix(col, lit * vec3(0.07, 0.20, 0.23), smoothstep(0.0, 0.8, wk) * 0.6); col = mix(col, lit * (0.42 + 0.20 * smoothstep(0.0, 0.55, net(o * 0.62 + 7.3)) + 0.10 * smoothstep(0.0, 0.5, net(o * 2.3 + 3.1))), n * 0.92); }',
+        // froth, a wake's or a splash's: nearly solid while it is fresh, then the holes in it grow until only flecks and thin
+        // streaks are left; the water under it is full of air, and paler
+        '  if (fz > 0.01) { vec2 o = p * 2.9; o += vec2(cloud(o * 0.8 + 3.1), cloud(o * 0.8 + 47.7)) * 1.5; float f = 0.46 * (1.0 - abs(cloud(o) * 2.0 - 1.0)) + 0.32 * (1.0 - abs(cloud(o * 2.4 + 5.3) * 2.0 - 1.0)) + 0.22 * cloud(o * 6.7 + 9.1), T = 0.86 - fz * 0.72;',
+        '    col = mix(col, lit * vec3(0.07, 0.20, 0.23), smoothstep(0.0, 0.7, fz) * 0.65); col = mix(col, lit * (0.30 + 0.36 * f), smoothstep(T, T + 0.22, f) * smoothstep(0.0, 0.15, fz) * 0.92); }',
         '  float alpha = mix(0.35, 1.0, smoothstep(0.0, 1.8, depth)); alpha = max(alpha, fres);',
         '  gl_FragColor = vec4(col, alpha);',
         '  #include <tonemapping_fragment>',

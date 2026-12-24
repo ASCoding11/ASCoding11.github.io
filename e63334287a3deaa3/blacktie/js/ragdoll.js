@@ -64,7 +64,7 @@
     actor.resetAnim();
     Rg.push(actor, impulse, at);
     Rg.list.push(rag);
-    rag.pose = function (a) { pose(rag, a); };
+    rag.pose = function (a) { pose(rag, a); if (a.held && b.hand_r) { a._handsFar(); a._gunDown(1); } if (a._back) a._placeBack(); };   // (and the guns on him: they hung in the air where he had stood)
     return rag;
   };
   // add velocity (m/s) to the joints, most near the point `at`

@@ -59,8 +59,9 @@
   V.model = function (type, hex) { return RP.Cars.model(type, hex || V.TYPES[type].cols[0]); };
   // with the light shape shown past FAR_D, and the one that casts the shadow
   function modelCopy(type, hex) { var g = V.model(type, hex), far = g.userData.far = RP.Cars.far(type, hex); g.add(far); g.add(g.userData.shade = RP.Cars.shade(type)); return g; }
-  // make every road vehicle's shapes ahead of time (at a mission's start, behind the fade), so none is built mid-drive
-  V.prewarm = function () { for (var k in V.TYPES) if (!V.TYPES[k].water) V.TYPES[k].cols.forEach(modelCopy.bind(null, k)); };
+  // make every road vehicle's shapes ahead of time (at a mission's start, behind the fade), so none is built mid-drive; and
+  // cut their doors, or the first one to open costs a stutter
+  V.prewarm = function () { for (var k in V.TYPES) if (!V.TYPES[k].water) V.TYPES[k].cols.forEach(function (hex, i) { var g = modelCopy(k, hex); if (!i) RP.Aboard.prepare(k, g); }); };
   V.spawn = function (type, x, z, yaw, hex, yNear) {   // yNear: the road's height there, where a bridge or viaduct is above the land
     var ty = V.TYPES[type]; if (!ty) return null;
     hex = hex || ty.cols[Math.floor(Math.random() * ty.cols.length)];
@@ -261,7 +262,7 @@
       if (!at) { RP.emit('callout', 'Get alongside a quay first'); return; }
     } else {   // by the driver's door if there is room, else by the other one, else over the back or the bonnet
       [1, -1].some(function (sd) { at = AB.place(v, sd); if (at) side = sd; return !!at; });
-      if (!at) at = spot(0, -hl - 0.8, 1.3) || spot(0, hl + 0.8, 1.3); if (!at) { var n = W.navSnap(v.pos.x + (w + 0.6) * c, v.pos.z - (w + 0.6) * s, 6, v.pos.y); at = n ? { x: n.x, y: n.y, z: n.z } : { x: v.pos.x + (w + 0.6) * c, y: v.pos.y, z: v.pos.z - (w + 0.6) * s }; }
+      if (!at) at = spot(0, -hl - 0.8, 1.3) || spot(0, hl + 0.8, 1.3); if (!at) { var n = W.navSnap(v.pos.x + (w + 0.6) * c, v.pos.z - (w + 0.6) * s, 6, v.pos.y); at = n >= 0 ? W.navPt(n) : { x: v.pos.x + (w + 0.6) * c, y: v.pos.y, z: v.pos.z - (w + 0.6) * s }; }
     }
     if (up) { var nx = side * c, nz = -side * s, lz0 = v.ty.doorZ; at = { x: v.pos.x + side * (w - 0.2) * c + lz0 * s, y: v.pos.y + DECK, z: v.pos.z - side * (w - 0.2) * s + lz0 * c }; }
     p.pos.set(at.x, at.y, at.z); v.driver = null; p.vehicle = null; p.yaw = v.yaw; v.box.see = false;
@@ -270,7 +271,7 @@
       p.vel.set(0, 0, 0); if (up) p.yaw = Math.atan2(nx, nz); p.busyT = RP.G.time + AB.leave(p.actor, v, side, p);
       if (up) p.then = function () { RP.Player.climb(p, new T.Vector3(nx, 0, nz), up.q.y, up.d + 0.15); };
     } else { p.actor.stopFull(0.2); p.vel.set(Math.sin(v.yaw) * v.v, 0, Math.cos(v.yaw) * v.v); }
-    if (bail && Math.abs(v.v) > 5.5 && RP.Player.tumble) RP.Player.tumble(p, p.vel.clone().multiplyScalar(0.6), v.box);
+    if (bail && Math.abs(v.v) > 5.5 && RP.Player.tumble) RP.Player.tumble(p, new T.Vector3((side || 1) * c * 2.6 - s * v.v * 0.1, 1.3, -(side || 1) * s * 2.6 - c * v.v * 0.1), v.box);   // (as fast as the car was going, and a push away from it)
     RP.Audio.getOut(v);
   };
 
