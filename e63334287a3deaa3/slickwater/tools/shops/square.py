@@ -29,4 +29,6 @@ for q in json.load(open(HERE + '/square.json')) if os.path.exists(HERE + '/squar
     if near(q, out): continue
     if on(q): out.append(q); long += math.hypot(q[2] - q[0], q[3] - q[1])
     else: print('no wall any more', q[:5])
+# left out by hand: half a front on 11 Times Square's round corner, whose name was cut off by its neighbour
+NO = {(-255.47, 297.05)}; out = [q for q in out if (q[0], q[1]) not in NO]
 json.dump(sorted(out), open(HERE + '/square.json', 'w'), separators=(',', ':')); print(len(out), 'street floors,', round(long), 'm')

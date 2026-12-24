@@ -359,7 +359,7 @@
   function glass(f, X0, Z0, yaw, out, held) {
     var I = f.iron, bw = (f.L - 2 * I.e) / I.n, w = bw * 0.84, i, c = parseInt(PAINT[I.c] || PAINT.cream, 16), y0 = 0.1 * f.gh, gh = 0.74 * f.gh, v; if (I.loft) { w = bw - 1.4; y0 = 0.5; gh = I.top - 1.4; }
     for (i = 0; i < I.n; i++) {
-      var u = I.e + (i + 0.5) * bw, s = shopAt(f, u), k = s.K.name, plain = !s.k || k === 'door' || k === 'lobby' || k === 'garage', o = 0.015;
+      var u = I.e + (i + 0.5) * bw, s = shopAt(f, u), k = s.K.name, plain = !s.k || k === 'door' || k === 'lobby' || k === 'garage', o = I.out || 0.015;   // (out: Midtown East's rows, mideast.js E.shopRow: their walls' outlines are rounded to 10 cm, and stood up to 2 cm before these panes)
       if (I.gap && I.gap.some(function (g) { return u > g[0] && u < g[1]; })) continue;
       if (I.loft) { v = I.loft[i]; if (v.k === 'gate') continue; held.push([v.k === 'door' ? u : u - (bw - 1) / 2 + 0.1 + (v.d + 0.5) * (bw - 1.2) / Math.max(2, Math.round((bw - 1) / 1.75)), 1.8]); if (v.k === 'door') continue; c = parseInt(LOFT[v.c], 16); o = 0.05; }
       else if ((i + I.d) % 3 === 1 || I.n < 3 && i === I.n - 1) held.push([u, 2.0]);   // (villagekit.js puts a door and an iron step there)
@@ -415,6 +415,10 @@
     // the great store on Herald Square (chelsea-herald.js, bigStore): its famous show windows under the red awnings, all one shop's; the doors stay free
     [231, 852, 212.5, 803.2, 9, 1.6, 0.839, 0.5, 4.5, 0.06, 0, [4], 'cosmetics clothes leather toys'], [110, 862.6, 231, 862.6, 21, 1.6, 0.839, 0.5, 4.5, 0.06, 0, [9, 10, 11], 'furniture clothes toys shoes clothes cosmetics'], [206.9, 802.4, 110, 802.4, 17, 1.6, 0.839, 0.5, 4.5, 0.06, 0, [8], 'shoes clothes furniture'],
     [14, 809, 14, 862.5, 9, 1.6, 0.839, 0.5, 4.5, 0.06, 0, [4], 'clothes cosmetics'], [14, 862.5, 110, 862.5, 17, 1.6, 0.839, 0.5, 4.5, 0.06, 0, [8], 'leather clothes supply furniture'],
+    // 42nd Street: 500 Fifth's side (midwest2.js), and the lit halls of three office towers where the lists know no shop: 300 Madison, Third's and Second's corner (mideast-towers.js)
+    [505.6, 222.2, 519.4, 222.2, 3, 0.2, 0.84, 0.4, 4.3, 0.06, 0, [], 'cafe', 5.1], [524.8, 222.2, 563.2, 222.2, 6, 0, 0.844, 0.4, 4.4, 0.13, 0, [], 'jewelry clothes clothes', 5.1],
+    [723.4, 253.4, 662.7, 253.4, 20, 0, 0.96, 0.25, 4.2, 0.08, 0, [], 'lobby'], [723.4, 253.4, 662.7, 253.4, 20, 0, 0.96, 4.7, 4, 0.08, 0, [], 'lobby'],
+    [1159.5, 222, 1189.9, 222, 5, 0.5, 0.88, 0.35, 5.2, 0.16, 0, [], 'lobby'], [1436.9, 221.9, 1461, 221.9, 4, 0.5, 0.88, 0.35, 4.75, 0.16, 0, [], 'lobby'],
     // Broadway: 1333 at 35th (a great clothing store, garmenttall.js), the old hotel at 32nd (chelsea-herald.js), 1240 at 31st (chelseatall.js), 381 at White Street, 270 at Chambers (downtownlofts.js, downtownoffice.js)
     [203.9, 780.2, 182.4, 723.8, 11, 0.6, 0.806, 0.55, 4.1, 0.3, 0, [], 'clothes', 5.4], [142.8, 783.4, 201.8, 783.4, 11, 0.6, 0.806, 0.55, 4.1, 0.3, 0, [1], 'pizza clothes clothes', 5.4],
     [323.2, 1005.5, 332.8, 1029.2, 5, 1, 0.79, 0.4, 4.9, 0.06, 0, [], 'diner', 6], [335.4, 1031.6, 371.1, 1031.6, 7, 1, 0.79, 0.4, 4.9, 0.06, 0, [3], 'bank korean', 6],
@@ -456,7 +460,7 @@
       for (i = 0; i < o[4]; i++) {
         if (o[11].indexOf(i) >= 0) continue; var ru = o[5] + (i + 0.5) * bw; if (RP.Rooms && RP.Rooms.front && RP.Rooms.front(o[0] + dx * ru + nx * 0.4, o[1] + dz * ru + nz * 0.4)) continue; var way = 0, j = Math.floor(i * K.length / o[4]), k = S.KINDS.filter(function (q) { return q.name === K[j]; })[0], id = 700000 + m * 50 + j, u = o[5] + (i + 0.5) * bw, h = k.hours[0], from = o[5] + Math.ceil(j * o[4] / K.length) * bw, a = Math.ceil(j * o[4] / K.length), b = Math.ceil((j + 1) * o[4] / K.length), first = i === a || o[11].indexOf(i - 1) >= 0 && i === a + 1;
         if (o[13]) { way = o[13] > 0 && i === a + Math.floor((b - a) / 2) ? 0.5 : 0; if (first) board2(o, m, j, k, dx, dz, nx, nz, o[5] + (a + Math.floor((b - a) / 2) + 0.5) * bw, bw * 0.94, yaw, out); }
-        out.g.push(o[0] + dx * u + nx * o[9], way ? 0.02 : o[7], o[1] + dz * u + nz * o[9], yaw, w, way ? o[8] + o[7] - 0.02 : o[8], u - w / 2 - from, Math.max(4, o[4] / K.length * bw), k.name === 'boutique' ? 35 : k.rooms[Math.floor(S.rnd(id, 5) * k.rooms.length)], (k.name === 'boutique' ? 24 : k.disp) + way, S.rnd(id, 3), o[10] ? 1 + o[10] : 0, h[0], Math.max(24, h[1]), 0x4a4338, S.rnd(id * 7 + i, 72));
+        out.g.push(o[0] + dx * u + nx * o[9], way ? 0.02 : o[7], o[1] + dz * u + nz * o[9], yaw, w, way ? o[8] + o[7] - 0.02 : o[8], u - w / 2 - from, Math.max(4, o[4] / K.length * bw), k.name === 'boutique' ? 35 : k.name === 'lobby' ? 32 + (Math.floor(S.rnd(id, 71) * 4) + (o[7] > 3 ? 1 : 0)) % 4 : k.rooms[Math.floor(S.rnd(id, 5) * k.rooms.length)], (k.name === 'boutique' ? 24 : k.disp) + way, S.rnd(id, 3), o[10] ? 1 + o[10] : 0, h[0], Math.max(24, h[1]), 0x4a4338, S.rnd(id * 7 + i, 72));
       }
     });
   }
