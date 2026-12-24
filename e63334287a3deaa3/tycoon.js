@@ -243,6 +243,54 @@
     try { b.focus(); } catch (e) {}
   }
 
+  /* MENUS THAT STAY FRESH. m = T.menu(box) looks after a panel that is drawn as one piece of HTML.
+     m.patch(html) puts what changed (prices, grey or live buttons, bars, countdowns) into what is already there and gives true; no
+       button is replaced, so the place scrolled to, the keyboard's button and a tap under way are safe. When a row came or went it
+       changes nothing and gives false: then use
+     m.redraw(fn), where fn fills the box again: it keeps the place scrolled to and the button the keyboard was on.
+     m.held() is true while a finger or a mouse button is down in the box, and for a moment after that or after scrolling: wait. */
+  T.menu = function (box) {
+    var doc = box.ownerDocument, win = doc.defaultView, IDS = ['data-do', 'data-a', 'data-b', 'data-tj', 'data-buy', 'data-more', 'data-lup', 'data-mk', 'data-pick', 'id'], GO = ['disabled', 'hidden', 'title', 'aria-pressed', 'aria-disabled'];
+    var down = false, at = -1e9, lost = null, now = function () { return win.performance.now(); };
+    box.addEventListener('pointerdown', function () { down = true; at = now(); }, true);
+    ['pointerup', 'pointercancel', 'blur'].forEach(function (k) { win.addEventListener(k, function () { if (down) { down = false; at = now(); } }, true); });
+    box.addEventListener('scroll', function () { at = now(); }, { passive: true, capture: true });
+    function key(e) { return IDS.map(function (k) { return e.getAttribute(k) || ''; }).join('|'); }
+    function same(a, b) {
+      var x = a.childNodes, y = b.childNodes, i; if (x.length !== y.length) return false;
+      for (i = 0; i < x.length; i++) if (x[i].nodeName !== y[i].nodeName || (x[i].nodeType === 1 && (key(x[i]) !== key(y[i]) || !same(x[i], y[i])))) return false;
+      return true;
+    }
+    function put(a, b) {
+      for (var i = 0; i < a.childNodes.length; i++) {
+        var p = a.childNodes[i], q = b.childNodes[i], j, k;
+        if (p.nodeType !== 1) { if (p.nodeValue !== q.nodeValue) p.nodeValue = q.nodeValue; continue; }
+        for (j = 0; j < q.attributes.length; j++) { k = q.attributes[j]; if (p.getAttribute(k.name) !== k.value) p.setAttribute(k.name, k.value); }
+        for (j = 0; j < GO.length; j++) if (p.hasAttribute(GO[j]) && !q.hasAttribute(GO[j])) p.removeAttribute(GO[j]);
+        put(p, q);
+      }
+    }
+    function buttons() { return Array.prototype.slice.call(box.querySelectorAll('button')); }
+    return {
+      held: function () { return down || now() - at < 300; },
+      patch: function (html) {
+        var t = doc.createElement('template'), on = doc.activeElement; t.innerHTML = html;
+        if (!same(box, t.content)) return false;
+        put(box, t.content);
+        if (on && on !== doc.body && box.contains(on) && on.disabled) lost = on;   // a button that turned grey lets go of the keyboard: give it back when it is live again
+        else if (lost && !lost.disabled) { if (doc.activeElement === doc.body && box.contains(lost)) lost.focus({ preventScroll: true }); lost = null; }
+        return true;
+      },
+      redraw: function (fn) {
+        var on = doc.activeElement, had = on && on !== box && box.contains(on), l = had ? buttons() : [], n = l.indexOf(on), k = had ? key(on) : '', y = box.scrollTop;
+        lost = null; fn(); box.scrollTop = y; if (!had) return;
+        var m = buttons(), e = m.filter(function (b) { return key(b) === k; })[0];
+        if (!e || e.disabled) e = m.slice(Math.max(0, n)).concat(m.slice(0, Math.max(0, n)).reverse()).filter(function (b) { return !b.disabled; })[0];
+        if (e) e.focus({ preventScroll: true });
+      }
+    };
+  };
+
   if (typeof module !== 'undefined' && module.exports) module.exports = T;
   else root.Tycoon = T;
 })(typeof window !== 'undefined' ? window : globalThis);

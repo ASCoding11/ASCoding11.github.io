@@ -143,6 +143,7 @@
   Object.defineProperty(ctx, 'tool', { get: function () { return tool; } });
   Object.defineProperty(ctx, 'touch', { get: function () { return touchUI; } });
   Object.defineProperty(ctx, 'area', { get: function () { return curArea; } });
+  ctx.redraw = function () { needRender = true; };
   Object.defineProperty(ctx, 'playing', { get: function () { return playing(); } });
   applyQuality(); resize(); addEventListener('resize', resize); addEventListener('orientationchange', function () { setTimeout(resize, 200); });
 
@@ -747,6 +748,7 @@
     requestAnimationFrame(frame);
     var ms = now - last, dt = Math.min(0.05, ms / 1000); last = now; frameN++;
     if (document.hidden || dt <= 0) return; WR.surf.tick(now / 1000 % 3600);
+    if (WR.onFrame) WR.onFrame(dt);   // looks that move (locker.js)
     if (playing()) {
       update(dt); if (PLAN.animate) PLAN.animate(dt, ctx); draw();
       avgMs += (ms - avgMs) * 0.03;

@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Explore: ivy on Princeton's walls": "Explore: hiedra en los muros de Princeton",
+    "Explore": "Explore",
+    "Visit East Pyne in autumn: its ivy turns bright red. Switch the season and the leaves change with it.": "Visita East Pyne en otoño: su hiedra se pone de un rojo vivo. Cambia la estación y las hojas cambian con ella.",
+    "East Pyne's west archway is open now, so you can walk through to the courtyard.": "El arco oeste de East Pyne ya está abierto, así que puedes cruzarlo hasta el patio.",
+    "Nassau Hall, East Pyne and four more Princeton buildings now wear the ivy they have in real life.": "Nassau Hall, East Pyne y otros cuatro edificios de Princeton ya lucen la hiedra que tienen en la vida real.",
+    "Go to Princeton": "Ir a Princeton",
     "Explore: walk into the Colosseum": "Explore: entra en el Coliseo",
     "Explore": "Explore",
     "Go to the Colosseum": "Ir al Coliseo",

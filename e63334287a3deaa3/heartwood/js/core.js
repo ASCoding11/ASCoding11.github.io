@@ -62,6 +62,7 @@
   var Daily = root.TycoonJobs || (typeof require === 'function' ? require('../../tycoon-jobs.js') : null), Jobs = root.HWJobs || (typeof require === 'function' ? require('./jobs.js') : null);
   var House = root.HWHouse || (typeof require === 'function' ? require('./house.js') : null);
   var Boat = root.HWBoat || (typeof require === 'function' ? require('./boat.js') : null);
+  var River = root.HWRiver || (typeof require === 'function' ? require('./river.js') : null);
   var DT = 0.1, KIND_ORDER = ['log', 'plank', 'furn'];
   var EXTRA_KIND = { jack: 1, carry: 1, fork: 1, boss: 1 };   // hires an Extra Hands pass adds one more of
 
@@ -69,6 +70,8 @@
   function dist(ax, az, bx, bz) { var dx = ax - bx, dz = az - bz; return Math.sqrt(dx * dx + dz * dz); }
   var PAD = {}; D.PADS.forEach(function (p) { PAD[p.id] = p; });
   var AREA = {}; D.AREAS.forEach(function (a) { AREA[a.id] = a; });
+  AREA.far = { id: 'far', name: 'The far bank', rect: D.FAR.rect, pad: 'bridge' };   // over the river: not one of the camp's areas (no fences, no more customers)
+  var FOREVER = ['lodge', 'bridge', 'logrun'];   // pads a new camp keeps
   // the wood an item is made of, from its value: the dearest wood whose log value is not above it
   function spOf(v) { var w = D.WOODS[0]; for (var i = 0; i < D.WOODS.length; i++) if (D.SPECIES[D.WOODS[i]].v <= v * 1.0001) w = D.WOODS[i]; return w; }
 
@@ -87,17 +90,19 @@
       var s = {
         v: 1, cash: 0, counter: 0, run: 0, life: 0, legacy: 0, legacyEver: 0, prestiges: 0,
         seeds: 0, lup: {}, runT: 0, lastT: 0,   // Legacy: seeds to spend, upgrade levels, this camp's play time and the one before's
-        p: { x: D.PLAYER.start[0], z: D.PLAYER.start[1], vx: 0, vz: 0, fx: 0, fz: 1, stack: [], sw: 0, xt: 0, pad: '', padT: 0, chop: -1, far: -1, farT: 0, star: -1, door: -1 },
+        p: { x: D.PLAYER.start[0], z: D.PLAYER.start[1], vx: 0, vz: 0, fx: 0, fz: 1, stack: [], sw: 0, xt: 0, pad: '', padT: 0, chop: -1, far: -1, farT: 0, star: -1, door: -1, giant: -1 },
         trees: D.TREES.map(function (t) { return { st: 0, hp: D.SPECIES[t.sp].hp, left: 0, t: 0 }; }),
         pads: {}, sts: {}, boosts: {},
         stats: { sold: 0, felled: 0, logs: 0, pads: 0, banked: 0, woken: 0, served: 0, orders: 0 },
         tut: 0, lastSeen: 0, redeemed: [], playTime: 0, tips: 0,
         mk: { stock: [], n: 0, line: D.SHOP.start, t: 0, sv: 0 },
-        ord: null,   // the big order (D.ORDER): { w: whose, n: pieces, got, t: seconds of play it has taken, pay }
+        ord: null,   // the big order (D.ORDER): { w: whose, n: pieces, got, t: seconds of play it has taken, pay }, and from the second choice on what newOrder says
+        shops: [],   // how many orders each shop of D.ORDER.who has had
         bal: D.BAL, lg0: 0, inc: 0, incT: 0,   // which price list this save was made with (see oldPrices), Legacy already earned under the old one, average income and the seconds behind it
         jobs: null,   // today's three jobs (../tycoon-jobs.js); null = new today
         th: null,     // the treehouse (house.js); null = not begun
         boat: null,   // the river boat and its presents (boat.js); null = not heard of yet
+        far: null,    // the far bank: giant trees and the log run (river.js); null = not there yet
         hall: [],     // who lives in the Makers' House (ids of D.MAKERS), in the order they moved in
         set: { q: '', sfx: 0.8, mus: 0.45, mute: false, sci: false }
       };
@@ -107,8 +112,9 @@
     core.reset = function (keepLegacy) {
       var old = S;
       S = fresh();
-      if (keepLegacy && old) ['life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'lastT', 'set', 'redeemed', 'boosts', 'playTime', 'tut', 'tips', 'jobs', 'th', 'boat'].forEach(function (k) { S[k] = old[k]; });
-      if (keepLegacy && old && old.pads.lodge) S.pads.lodge = { lv: old.pads.lodge.lv, paid: 0 };   // the Great Lodge stands for good
+      if (keepLegacy && old) ['life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'lastT', 'set', 'redeemed', 'boosts', 'playTime', 'tut', 'tips', 'jobs', 'th', 'boat', 'far', 'shops'].forEach(function (k) { S[k] = old[k]; });
+      if (keepLegacy && old) FOREVER.forEach(function (id) { if (old.pads[id]) S.pads[id] = { lv: old.pads[id].lv, paid: 0 }; });   // the Great Lodge and the far bank stand for good
+      core.river.halt();
       core.S = S; woodRev = {}; kindRev = { furn: 0, plank: 0, you: 0, crew: 0, sec: 0 };
       H.length = 0; syncHelpers(true); lineUp();
       return S;
@@ -136,7 +142,9 @@
       if (o.set && typeof o.set === 'object') { f.set.q = /^(low|medium|high)$/.test(o.set.q) ? o.set.q : ''; f.set.sfx = Math.min(1, num(o.set.sfx, 0.8)); f.set.mus = Math.min(1, num(o.set.mus, 0.45)); f.set.mute = o.set.mute === true; f.set.sci = !!o.set.sci; }
       if (o.boosts && typeof o.boosts === 'object') for (var b in o.boosts) { var x = o.boosts[b]; if (x && num(x.t, 0) > 0 && num(x.mult, 0) > 0) f.boosts[b] = { mult: x.mult, t: x.t }; }
       if (o.ord && typeof o.ord === 'object' && num(o.ord.n, 0) >= 1) f.ord = { w: Math.floor(num(o.ord.w, 0)) % D.ORDER.who.length, n: Math.min(D.ORDER.max, Math.floor(o.ord.n)), got: Math.floor(num(o.ord.got, 0)), t: num(o.ord.t, 0), pay: num(o.ord.pay, 0) };
-      f.jobs = Daily.clean(o.jobs); f.th = House.clean(o.th); f.boat = Boat.clean(o.boat);
+      if (f.ord) moreOrder(f.ord, o.ord);
+      if (Array.isArray(o.shops) && o.shops.length) f.shops = D.ORDER.who.map(function (w, i) { return Math.floor(num(o.shops[i], 0)); });
+      f.jobs = Daily.clean(o.jobs); f.th = House.clean(o.th); f.boat = Boat.clean(o.boat); f.far = River.clean(o.far);
       if (Array.isArray(o.hall)) o.hall.forEach(function (id) { if (MAKER[id] && f.hall.indexOf(id) < 0) f.hall.push(id); });
       if (Array.isArray(o.redeemed)) f.redeemed = o.redeemed.filter(function (s) { return typeof s === 'string'; }).slice(-200);
       if (o.pads && typeof o.pads === 'object') D.PADS.forEach(function (p) {
@@ -145,7 +153,7 @@
         var lv = Math.min((p.max || 1) + (EXTRA_KIND[p.kind] ? D.EXTRA : 0), Math.floor(num(v[0], 0))), paid = num(v[1], 0);
         if (lv > 0 || paid > 0) f.pads[p.id] = { lv: lv, paid: Math.min(paid, padCostAt(p, lv)) };
       });
-      S = f; core.S = S; revBuckets.length = 0; revAcc = 0;
+      S = f; core.S = S; revBuckets.length = 0; revAcc = 0; core.river.halt();
       f.hall.length = Math.min(f.hall.length, padLv('makers'));
       if (!(o.bal >= 2)) oldPrices();
       // Bigger Yards may not be on yet when a save loads (signed out, a new browser): keep what its double piles held
@@ -195,7 +203,7 @@
     }
     core.save = function () {
       var o = {};
-      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'runT', 'lastT', 'tut', 'lastSeen', 'playTime', 'tips', 'stats', 'set', 'boosts', 'redeemed', 'bal', 'lg0', 'inc', 'incT', 'ord', 'jobs', 'th', 'boat', 'hall'].forEach(function (k) { o[k] = S[k]; });
+      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'runT', 'lastT', 'tut', 'lastSeen', 'playTime', 'tips', 'stats', 'set', 'boosts', 'redeemed', 'bal', 'lg0', 'inc', 'incT', 'ord', 'shops', 'jobs', 'th', 'boat', 'far', 'hall'].forEach(function (k) { o[k] = S[k]; });
       o.p = { x: +S.p.x.toFixed(2), z: +S.p.z.toFixed(2), stack: S.p.stack.map(function (it) { return [it[0], it[1]]; }) };
       o.trees = S.trees.map(function (t) { var a = [t.st, +t.hp.toFixed(2), t.left, +t.t.toFixed(1)]; if (t.g) a.push(1); return a; });
       o.pads = {}; D.PADS.forEach(function (p) { var v = S.pads[p.id]; if (v) o.pads[p.id] = [v.lv, v.paid]; });
@@ -235,7 +243,7 @@
     core.canExtra = function (id) { var p = PAD[id]; return !!p && !!EXTRA_KIND[p.kind]; };
     function padCostAt(p, lv) { return Math.ceil(p.c * Math.pow(p.g || 1, lv)); }
     function padDone(id) { return padLv(id) > 0; }
-    function areaOpen(id) { var a = AREA[id]; return !!a && (!a.pad || padDone(a.pad)); }
+    function areaOpen(id) { var a = AREA[id]; return !!a && (!a.pad || padDone(a.pad)) && (id !== 'far' || padDone('forest')); }
     function stOpen(k) { var sd = D.STATIONS[k]; return areaOpen(sd.area) && (!sd.req || padDone(sd.req)); }
     function treeOn(i) { var t = D.TREES[i]; return areaOpen(t.a) && (!t.req || padDone(t.req)); }
     function padVisible(p) {
@@ -287,7 +295,8 @@
         return { carver: t ? k.furn / t : null, fiddler: sv ? k.you / sv : null, guard: core.offlineEff(), garden: [off, on], clerk: S.ord && S.ord.pay > 0 ? S.ord.pay : null };
       }
     };
-    core.orderPay = function () { return S.ord ? Math.ceil(S.ord.pay * maker('clerk')) : 0; };   // what the order you are filling pays
+    // what an order pays (the one you are filling, or o): more with a Clerk, more for a shop that has had orders before, and less for one that is late
+    core.orderPay = function (o) { o = o || S.ord; return o ? Math.ceil((o.secs && S.ord === o && o.t > o.secs ? o.late : o.pay) * maker('clerk') * (1 + D.ORDER.loyal * Math.min(D.ORDER.most, S.shops[o.w] || 0))) : 0; };
     function saleValue(it) { return it[1] * D.KINDS[it[0]].mult * (it[0] === 'furn' ? (1 + D.UPG.carve * padLv('carve')) * maker('carver') : 1) * priceMult() * paidMult(); }
     function autoBank() { return perks.auto || padDone('cashier'); }
     core.padLv = padLv; core.padDone = padDone; core.areaOpen = areaOpen; core.stOpen = stOpen; core.treeOn = treeOn; core.padVisible = padVisible;
@@ -312,6 +321,7 @@
         if ((x >= r[0] + M || openAt(x - 1, z, a)) && (x <= r[1] - M || openAt(x + 1, z, a)) &&
             (z >= r[2] + M || openAt(x, z - 1, a)) && (z <= r[3] - M || openAt(x, z + 1, a))) return true;
       }
+      if (areaOpen('far')) { r = D.FAR.walk; if (inRect(r, x, z)) return true; r = D.FAR.rect; return x > r[0] + M && x < r[1] - M && z > r[2] + M && z < r[3] - M; }
       return false;
     }
     core.walkable = walkable;
@@ -342,6 +352,7 @@
           } else { P.x = cx + dx / d * R; P.z = cz + dz / d * R; }
         }
       }
+      core.river.solids().forEach(function (q) { var x = P.x - q[0], z = P.z - q[1], l = Math.sqrt(x * x + z * z), rg = D.FAR.r + 0.35; if (l < rg && l > 1e-6) { P.x = q[0] + x / l * rg; P.z = q[1] + z / l * rg; } });
       for (i = 0; i < D.TREES.length; i++) {
         if (S.trees[i].st !== 0 || !treeOn(i)) continue;
         var t = D.TREES[i], rr = D.SPECIES[t.sp].r + 0.35, ddx = P.x - t.x, ddz = P.z - t.z, dd = Math.sqrt(ddx * ddx + ddz * ddz);
@@ -505,24 +516,55 @@
       if (offlineMode) { offTally += v; offBase += v / paidMult(); }
       else S.counter += v;
       S.run += v; S.life += v; S.stats.sold++;
-      if (!offlineMode && S.ord) S.ord.got++;
+      if (!offlineMode && S.ord) { var od = S.ord; od.a = (od.a || 0) + 1; if (it[0] === 'furn') od.f = (od.f || 0) + 1; if (!od.k || od.k === it[0]) od.got++; }
       revAcc += v;
       var wsp = spOf(it[1]); woodRev[wsp] = (woodRev[wsp] || 0) + v;
       if (!offlineMode) { var e = { e: 'sell', v: v, k: it[0], who: who }; e.sp = spOf(it[1]); if (info) { e.c = info.c; e.from = info.from; e.n = info.n; } ev.push(e); }
       return v;
     }
-    // the next big order: what the last one's pace sells in D.ORDER.secs, never more than 3 times or less than a third of it
+    // the next big order: what the last one's pace sells in D.ORDER.secs, never more than 3 times or less than a third of it.
+    // More fields than the ones above, all optional: a, f everything and the furniture sold since it began; k only this kind of thing
+    // counts; secs, late it pays `late` when it took longer; b how many pieces it would be without anything special; r whose turn
+    // it was; alt the other shop's wish while there is still time to change to it (D.ORDER.pick), pk 1 once you did
     function newOrder(last) {
-      var O = D.ORDER, n = last ? last.n / Math.max(1, last.t) * O.secs : O.first;
-      if (last) n = Math.max(last.n / 3, Math.min(last.n * 3, n));
-      n = Math.max(O.min, Math.min(O.max, Math.round(n / 5) * 5));
-      return { w: last ? (last.w + 1) % O.who.length : 0, n: n, got: 0, t: 0, pay: Math.ceil(core.cashFor(O.pay)) };
+      var O = D.ORDER, W = O.who.length, was = last && (last.b || last.n), all = last ? last.a || last.n : 0, n = last ? all / Math.max(1, last.t) * O.secs : O.first;
+      if (last) n = Math.max(was / 3, Math.min(was * 3, n));
+      function five(v) { return Math.max(O.min, Math.min(O.max, Math.round(v / 5) * 5)); }
+      var o = { w: last ? ((last.r == null ? last.w : last.r) + 1) % W : 0, n: five(n), got: 0, t: 0, pay: Math.ceil(core.cashFor(O.pay)) };
+      if (!last || !areaOpen('hills')) return o;
+      var c = S.stats.orders, q = O.kinds[c % O.kinds.length], part = q.k ? (q.k === 'furn' ? last.f || 0 : all - (last.f || 0)) / Math.max(1, all) : 1;
+      if (n * part < O.min) { q = O.kinds[2]; part = 1; }   // hardly any of that kind is sold here
+      o.b = o.n; o.r = o.w; o.a = o.f = 0;
+      o.alt = { w: (o.w + 2 + c * 3 % (W - 3)) % W, n: five(n * part * q.x), pay: Math.ceil(core.cashFor(q.pay)), k: q.k };
+      if (q.secs) { o.alt.secs = q.secs; o.alt.late = Math.ceil(core.cashFor(q.late)); }
+      return o;
     }
+    // the fields a saved order may have (x: what was saved)
+    function moreOrder(o, x) {
+      ['a', 'f', 'b'].forEach(function (k) { if (num(x[k], 0) > 0) o[k] = Math.floor(x[k]); });
+      if (typeof x.r === 'number' && D.ORDER.who[x.r]) o.r = x.r;
+      function special(to, q) { if (q.k === 'furn' || q.k === 'plank') to.k = q.k; if (num(q.secs, 0) > 0) { to.secs = q.secs; to.late = num(q.late, 0); } }
+      special(o, x); if (x.pk === 1) o.pk = 1;
+      var q = x.alt; if (q && typeof q === 'object' && D.ORDER.who[q.w] && num(q.n, 0) >= 1) { o.alt = { w: q.w, n: Math.min(D.ORDER.max, Math.floor(q.n)), pay: num(q.pay, 0), k: '' }; special(o.alt, q); }
+    }
+    // who is next: the two that ask, while there is still time to choose, or null
+    core.orderPick = function () { var o = S.ord; return o && o.alt ? { a: o, b: o.alt, left: Math.max(0, D.ORDER.pick - o.t) } : null; };
+    // yes: change to the second one. What was sold meanwhile counts for either
+    core.orderChoose = function (other) {
+      var o = S.ord, q = o && o.alt; if (!q) return false; delete o.alt;
+      if (other) { o.w = q.w; o.n = q.n; o.pay = q.pay; o.k = q.k; o.pk = 1; if (q.secs) { o.secs = q.secs; o.late = q.late; } o.got = q.k === 'furn' ? o.f || 0 : q.k === 'plank' ? (o.a || 0) - (o.f || 0) : o.a || 0; }
+      ev.push({ e: 'orderGo', w: o.w, other: !!other }); return true;
+    };
+    // how good a friend a shop is: 0 to D.ORDER.signs.length (its sign over the river)
+    core.shopSign = function (w) { var n = S.shops[w] || 0; return D.ORDER.signs.filter(function (q) { return n >= q; }).length; };
     function stepOrder(dt) {
       if (!S.ord) { if (padDone('workshop')) S.ord = newOrder(null); return; }
-      S.ord.t += dt; if (S.ord.got < S.ord.n) return;
-      var o = S.ord; S.stats.orders++; S.ord = newOrder(o);
-      var pay = Math.ceil(o.pay * maker('clerk')); core.grant(pay, 'order'); ev.push({ e: 'order', w: o.w, n: o.n, pay: pay });
+      var o = S.ord; o.t += dt; if (o.alt && o.t >= D.ORDER.pick) delete o.alt;
+      if (o.got < o.n) return;
+      var pay = core.orderPay(), late = !!o.secs && o.t > o.secs, sg = core.shopSign(o.w);
+      S.stats.orders++; for (var i = 0; i < D.ORDER.who.length; i++) S.shops[i] = S.shops[i] || 0; S.shops[o.w]++;
+      S.ord = newOrder(o); core.grant(pay, 'order'); ev.push({ e: 'order', w: o.w, n: o.n, pay: pay, late: late, sign: core.shopSign(o.w) > sg ? sg + 1 : 0 });
+      if (S.ord.alt) ev.push({ e: 'orderPick', a: S.ord.w, b: S.ord.alt.w });
     }
     function bank(by) {
       if (offlineMode || !(S.counter > 0)) return 0;
@@ -684,12 +726,34 @@
       }
       return best;
     }
-    // the second you stand still before a pad takes your money: 0 to 1, or -1 when there is no such wait
-    core.padWait = function () { var P = S.p; return P.pad && P.padLock !== P.pad && P.padT > 0 && P.padT < D.PAY.still && S.cash > 0 ? P.padT / D.PAY.still : -1; };
+    // PADS NEVER TAKE MONEY BY THEMSELVES. On one the page has a button: core.putIn() puts in what the level still costs, or all
+    // the cash there is when that is less, and what is in a pad stays in it. Only small change (core.small: a level under D.PAY.share
+    // of your cash) is bought by standing still, one level after the other for as long as that holds.
+    var pour = null;   // money on its way into a pad: { id, lv, to: what will be in it, r: $ a second }. It gets there even if you walk off
+    core.small = function (id) { var l = core.padLeft(id); return isFinite(l) && l <= S.cash * D.PAY.share; };
+    function pourIn(p, amt, secs) {
+      var rec = S.pads[p.id] || (S.pads[p.id] = { lv: 0, paid: 0 });
+      pour = { id: p.id, lv: rec.lv, to: rec.paid + amt, r: amt / secs };
+    }
+    core.putIn = function () {
+      var p = padAt(S.p), amt = p && !pour ? Math.min(core.padLeft(p.id), S.cash) : 0; if (!(amt > 0)) return 0;
+      pourIn(p, amt, D.PAY.time); return amt;
+    };
+    core.pouring = function () { return pour ? pour.id : ''; };
+    function stepPour(P, dt) {
+      var p = PAD[pour.id], rec = S.pads[pour.id], cost = core.padCost(pour.id);
+      if (!rec || rec.lv !== pour.lv || !isFinite(cost)) { pour = null; return; }   // bought another way meanwhile
+      var amt = Math.max(0, Math.min(pour.to - rec.paid, pour.r * dt, S.cash));
+      if (amt > 0) { S.cash -= amt; rec.paid += amt; P.paying = 0.3; ev.push({ e: 'pay', pad: p.id, v: amt }); }
+      if (cost - rec.paid <= cost * 1e-9) { pour = null; rec.paid = 0; rec.lv++; S.stats.pads++; unlocked(p); }
+      else if (pour.to - rec.paid <= cost * 1e-9 || !(S.cash > 0)) pour = null;
+    }
+    // the second you stand still before small change goes in: 0 to 1, or -1 when there is no such wait
+    core.padWait = function () { var P = S.p; return P.pad && !pour && P.padT > 0 && P.padT < D.PAY.still && core.small(P.pad) ? P.padT / D.PAY.still : -1; };
     core.closer = function () { return S.p.far >= 0 && S.p.farT > 0.7 ? S.p.far : -1; };
     function stepPlayer(dt, inp) {
       var P = S.p, cap = stackCap();
-      core.boat.step(dt); if (core.house.step(dt)) return;   // on the zip line
+      core.boat.step(dt); core.river.step(dt); P.giant = -1; if (core.house.step(dt)) return;   // on the zip line
       // move: ease towards the wanted velocity, then slide along walls
       var mx = (inp && inp.mx) || 0, mz = (inp && inp.mz) || 0, m = Math.sqrt(mx * mx + mz * mz);
       if (m > 1) { mx /= m; mz /= m; m = 1; }
@@ -704,23 +768,14 @@
       if (m > 0.05) { P.fx = mx / m; P.fz = mz / m; }
       var moving = Math.abs(P.vx) + Math.abs(P.vz) > 0.4;
 
-      // pads
-      // (it starts once you have stood still on it for D.PAY.still seconds, so walking across one, or stopping on it for a
-      // moment, costs nothing; any step starts the wait again. After a level is bought you step off and on again for the next)
+      // pads (see putIn): any step starts the wait for small change again
       var speed = Math.sqrt(P.vx * P.vx + P.vz * P.vz), still = m < 0.1 && speed < 0.6;
       var pad = padAt(P);
-      if (!pad || pad.id !== P.pad) { P.pad = pad ? pad.id : ''; P.padT = 0; P.padLock = ''; P.paying = 0; }
+      if (!pad || pad.id !== P.pad) { P.pad = pad ? pad.id : ''; P.padT = 0; P.paying = 0; }
       if (P.paying) P.paying = Math.max(0, P.paying - dt);
-      if (!still) P.padT = 0;
-      else if (pad && P.padLock !== pad.id) {
-        P.padT += dt;
-        if (P.padT >= D.PAY.still - 1e-9) {
-          var cost = core.padCost(pad.id), rec = S.pads[pad.id] || (S.pads[pad.id] = { lv: 0, paid: 0 });
-          var amt = Math.min(cost - rec.paid, Math.max(cost / D.PAY.time, D.PAY.min) * dt, S.cash);
-          if (amt > 0) { S.cash -= amt; rec.paid += amt; P.paying = 0.3; ev.push({ e: 'pay', pad: pad.id, v: amt }); }
-          if (rec.paid >= cost - 1e-6) { rec.paid = 0; rec.lv++; P.padT = 0; P.padLock = pad.id; S.stats.pads++; unlocked(pad); }
-        }
-      }
+      if (!still) P.padT = 0; else if (pad) P.padT += dt;
+      if (!pour && pad && P.padT >= D.PAY.still - 1e-9 && core.small(pad.id)) pourIn(pad, core.padLeft(pad.id), D.PAY.next);
+      if (pour) stepPour(P, dt);
 
       // a pile you run past with something else in your arms is left alone: stop there and you mean it
       function wanted(k) { return speed < 1.5 || !P.stack.some(function (it) { return it[0] !== k; }); }
@@ -778,6 +833,7 @@
 
       // trees: pick up logs from a stump, else swing at the nearest tree in reach
       P.chop = -1;
+      if (!busy) { P.giant = core.river.inReach(); if (P.giant >= 0 && core.river.chop(dt)) busy = true; }   // a giant tree over the river
       if (!busy && P.stack.length < cap) {
         var sti = treeInReach(P, true);
         if (sti >= 0) {
@@ -1148,7 +1204,7 @@
         if (z.kind === 'sell' && C.length && (topIndex(P.stack, D.MARKET.take) >= 0 || !core.nextPad(true)) && (haveFor(C[0].k, -1, null) || S.mk.stock.length >= 5 || (!C[0].ok && (topIndex(P.stack, D.MARKET.take) >= 0 || S.mk.stock.length)))) return { kind: 'sell', x: P.x, z: P.z, here: true };
       }
       var here = padAt(P);
-      if (here && S.cash > 0 && P.padLock !== here.id && P.paying > 0) return { kind: 'pad', id: here.id, x: here.x, z: here.z, here: true };
+      if (here && (pour || P.paying > 0 || P.padT > 0.3 && core.small(here.id))) return { kind: 'pad', id: here.id, x: here.x, z: here.z, here: true };
       // money on the counter
       if (S.counter > 0 && !autoBank()) return { kind: 'cash', x: D.MARKET.cash[0], z: D.MARKET.cash[1] };
       // a helper slacking (and no foreman on the way): go and wake them
@@ -1161,7 +1217,7 @@
       // a pad you can finish now (the cheapest)
       // (builds, helpers and new areas first; an upgrade only while it is cheap next to the next of those)
       var best = core.nextPad(true);
-      if (best) return { kind: 'pad', id: best.id, x: best.x, z: best.z };
+      if (best) return { kind: 'pad', id: best.id, x: best.x, z: best.z, here: best === here };
       // a full stack goes where it's wanted
       var dest = n ? deliverDest(P.stack) : null;
       if (n >= cap && dest) return dest;
@@ -1224,11 +1280,23 @@
     }
     // more than about four minutes' income away
     core.farOff = function (left, min) { return left - S.cash > Math.max(80, core.income() * 60 * (min || 4)); };
-    core.aim = function () {
+    // (it keeps its word: two pads that cost nearly the same would take turns with every sale and every coin spent, so it stays
+    // with one until that is bought, until you can pay for the other and not for this one, or for half a minute)
+    var aimed = null;
+    function pickAim() {
       var c = cheapest(), key = c.key, up = c.up;
       if (key && key.left <= S.cash) return key.p;
       if (up && (!key || up.left <= key.left * 0.3 || up.left < key.left && core.farOff(key.left) && core.legacyBoost() < 1)) return up.p;
       return key ? key.p : null;
+    }
+    core.aim = function () {
+      var p = pickAim(), a = aimed;
+      if (a && p && p !== a.p && a.s === S && padVisible(a.p) && a.lv === padLv(a.p.id)) {
+        var can = core.padLeft(p.id) <= S.cash, had = core.padLeft(a.p.id) <= S.cash;
+        if (had ? !can || !isKey(p) || isKey(a.p) : !can && S.playTime - a.t < 30 && !(isKey(p) && !isKey(a.p) && core.legacyBoost() >= 1)) return a.p;
+      }
+      if (!a || a.p !== p || a.s !== S || !p || a.lv !== padLv(p.id)) aimed = p ? { p: p, lv: padLv(p.id), t: S.playTime, s: S } : null;
+      return p;
     };
     // with afford: the next pad if you can pay it off now, else null (what the arrow leads to); without: the next build,
     // helper or area to save for, whatever upgrades come before it
@@ -1350,7 +1418,7 @@
     }
     core.offline = function (now) {
       var secs = T.away(S.lastSeen, now, core.offlineCap()), real = S.lastSeen > 0 ? Math.max(secs, (now - S.lastSeen) / 1000) : secs;
-      S.lastSeen = now; core.boat.pass(real);
+      S.lastSeen = now; core.boat.pass(real); core.river.pass(real);
       if (secs < 60) return null;
       var r = away(secs, core.offlineEff());
       r.real = real;   // how long you were really gone (r.away is what was counted, up to r.cap)
@@ -1382,6 +1450,7 @@
     core.dev = function (cash) { S.cash += T.safe(cash); };
     core.house = House(core, Daily);   // the treehouse (js/house.js)
     core.boat = Boat(core, Daily);   // the river boat (js/boat.js)
+    core.river = River(core);   // the far bank (js/river.js)
     core.reset(false);
     core.jobs = Jobs(core, Daily);   // the three jobs a day (js/jobs.js)
     return core;

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Press+Start+2P&family=Silkscreen&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="deepword" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="deepword" data-name="Deepword" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="deepword" data-name="Deepword" data-looks="../look2d.js ../pagelooks.js locker.js" data-locker="#lockerBtn" data-after="#lockerBtn|#menu label.sel" data-class="ghost" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/elo.js" data-game="deepword" defer></script>
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <style>
@@ -1697,7 +1697,8 @@ const Sea={
     home(g);
     // the dark closing in at the edges the deeper it gets
     const vA=clamp(.1+d/3200,0,.92);if(vA>0){raw(g);g.globalAlpha=vA;g.drawImage(Px.vig,0,0);g.globalAlpha=1;home(g)}
-    if(!this.menu)drawDiver(g,this,t,dt);
+    this.vy=vy;
+    if(!this.menu){if(LK)LK.pal(g,DPR,{x:this.ax,y:this.ay,s:clamp(H/620,.82,1.25),t,dt,go:this.tilt});drawDiver(g,this,t,dt)}
     home(g);
   },
   // Far shoals in the lit water: a cloud of specks that wheels as one, darker than the water, with a silver glint
@@ -2017,6 +2018,8 @@ function drawDiver(g,S,t,dt){
   const torch=clamp((d-420)/480,0,1),ca=Math.cos(a),sa=Math.sin(a);
   if(torch>0){const b=beamSpr(),bx=x+(ca*30+sa*14)*s,by=y+(sa*30-ca*14)*s;g.globalCompositeOperation='lighter';g.globalAlpha=torch*.85;at(g,bx,by,s,s,a+.2);g.drawImage(b.c,0,-75,230,150);
     home(g);g.globalAlpha=torch*.5;glow(g,'#fff3c4',x,y,74*s,.6);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+  // the trail the player won (locker.js), behind the diver, in place of the bubbles
+  const trail=LK&&S===Sea&&LK.trail(g,DPR,{x:x+(ca*24+sa*12)*s,y:y+(sa*24-ca*12)*s,fx:x-ca*36*s,fy:y-sa*36*s,t,dt,go:S.tilt,cam:S.vy*dt});
   at(g,x,y,s,s,a);g.lineCap='round';g.lineJoin='round';g.lineWidth=7;
   const sw=Math.sin(k)*.42;
   g.strokeStyle='#c9563c';g.fillStyle='#2fb59a';limb(g,-15,-2,-.05-sw,-.05-sw*1.5+.1,12,12,Math.cos(k)*.5||.01); // far leg
@@ -2027,6 +2030,7 @@ function drawDiver(g,S,t,dt){
   const hx2=9-Math.cos(ar)*9-Math.cos(ar+.6)*9,hy=4+Math.sin(ar)*9+Math.sin(ar+.6)*9;g.fillStyle='#ffe9c7';disc(g,hx2,hy,3.3);
   home(g);
   // bubbles from the helmet, more of them on the way down
+  if(trail)return;
   const bs=bubSpr();
   for(const b of S.bub){if(b.a<=0)continue;b.y-=b.v*dt;b.x+=Math.sin(b.y*.05)*.3;b.a-=dt*.5;const r=b.r*Math.min(1,b.a*3)*1.25;putR(g,bs,b.x,b.y,r)}
   S.bubT-=dt;if(S.bubT<=0){S.bubT=(.5+Math.random()*.4)/(1+S.tilt*4);const b=S.bub.find(q=>q.a<=0);if(b){b.a=1;b.x=x+(ca*24+sa*12)*s;b.y=y+(sa*24-ca*12)*s;b.r=2+Math.random()*4;b.v=50+Math.random()*40}}
@@ -2037,6 +2041,7 @@ function confetti(){if(REDUCED)return;for(const p of conf){p.a=1+Math.random()*.
 function drawFx(dt){
   fx.setTransform(DPR,0,0,DPR,0,0);fx.clearRect(0,0,W,H);let any=false;
   for(const p of conf){if(p.a<=0)continue;any=true;p.a-=dt*.6;p.vy+=700*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;fx.save();fx.globalAlpha=clamp(p.a,0,1);fx.translate(p.x,p.y);fx.rotate(p.rot);fx.fillStyle=p.c;fx.fillRect(-p.r,-p.r*.6,p.r*2,p.r*1.2);fx.restore()}
+  if(LK)LK.fx(fx,DPR,dt);
   return any;
 }
 
@@ -2044,6 +2049,26 @@ function drawFx(dt){
 //  App state
 // =====================================================================
 const G={scene:'menu',mode:null,paused:false,hidden:false};
+// Won looks: LK is what locker.js draws with. That file is only fetched for someone who may see the Locker (gameshop.js), so
+// for everybody else LK stays null and everything is plain. Looks only: nothing here is read by the scoring or the Brawl's rules.
+// A diver's looks travel as a short string, lk, in their own node; em is when they last pressed Emote (server time).
+let LK=null,lkSent='',sayT=-1e9;
+const PLAIN_LOOK={fish:0,tile:0,trail:0,pop:0,emote:0};
+const lookOf=id=>!LK||isBot(id)?PLAIN_LOOK:id===Net.uid?LK.worn():LK.parse((Net.others.get(id)||{}).lk||'');
+function showEmote(id){
+  const w=lookOf(id),rs=B.rs,on=G.scene;if(!w.emote||['lobby','brawl','over'].indexOf(on)<0)return;
+  LK.act(id,w.emote,w.fish,colorOf(id),on==='brawl'&&rs?Math.min(2,rs.pf[id]||0):0,!!rs&&(on==='over'?id!==rs.win:on==='brawl'&&rs.out.indexOf(id)>=0));
+}
+window.DWHost={app:()=>$('app'),color:()=>myColor,bubble:kind=>seatGrid(kind),flat:col=>fishGrid(col,0,true,0),dpr:()=>DPR,calm:()=>REDUCED,
+  seat:id=>document.querySelector('.screen:not([hidden]) [data-u="'+id+'"] .fpx'),
+  diver(g,x,y,t){drawDiver(g,{ax:x,ay:y,tilt:0,kick:t*3.2,d:0,bub:[],bubT:1e9},t,0)},
+  attach(on){LK=on},
+  changed(){ // this player put something else on
+    const w=LK?LK.wire():'';if(Net.refs&&w!==lkSent){lkSent=w;Net.upd({lk:w||null})}
+    $('fishrow').dataset.key='';if(B.on&&G.scene==='lobby')renderLobby();if(G.scene==='brawl')renderFish();
+  },
+  say(){const n=performance.now();if(n-sayT<2800||!lookOf(Net.uid).emote)return false;sayT=n;showEmote(Net.uid);if(Net.refs)Net.upd({em:Math.round(Net.now())});return true}
+};
 // The name lives under its own key, 'deepword-name' (party.js reads and restores it there).
 const NAME_KEY='deepword-name';
 function loadName(){try{const v=localStorage.getItem(NAME_KEY);if(v!=null)return cleanName(v.charAt(0)==='"'?JSON.parse(v):v)}catch(e){}return cleanName(store.get('name',''))}
@@ -2302,6 +2327,7 @@ function reveal(e,raw,pts,ri,k,n,typed){
   const p=curPrompt(),R=ri.R;
   $('askBox').hidden=true;$('reveal').hidden=false;
   const a=$('rAns');a.className='rAns'+(e?'':' miss');a.textContent=e?e.raw:(raw.trim()?raw.trim().slice(0,30):TR('Out of air'));
+  if(LK){if(e)LK.tiles(a,e.raw);if(R>=90)LK.cheer();else if(!e)LK.miss()}
   const t=tierOf(R),tb=$('rTier');
   tb.hidden=!e;if(e){tb.textContent=t.n;tb.style.setProperty('--tc',t.c);tb.className='rTier t'+TIERS.indexOf(t)}
   // the catch: the tier's creature, and a ladder of the six tiers lit up to this one
@@ -2617,7 +2643,7 @@ const Net={
     this.db.ref('.info/serverTimeOffset').on('value',s=>{this.offset=s.val()||0});
     this.ready=true;
   },
-  base(){return{n:myName||'Diver',c:myColor,x:0,z:0,h:0,ts:Math.round(this.now()),j:this.j||Math.round(this.now())}},
+  base(){const o={n:myName||'Diver',c:myColor,x:0,z:0,h:0,ts:Math.round(this.now()),j:this.j||Math.round(this.now())};lkSent=LK?LK.wire():'';if(lkSent)o.lk=lkSent;return o},
   async count(room){
     const s=await this.db.ref('rooms/'+room+'/players').once('value');let n=0;
     s.forEach(c=>{const v=c.val();if(c.key!==this.uid&&v&&this.now()-(+v.ts||0)<LIVE_MS)n++});
@@ -2684,7 +2710,7 @@ function cleanRS(p){
 function onNode(uid,v){
   if(!v||typeof v!=='object')return;
   const prev=Net.others.get(uid);
-  const o={n:cleanName(v.n)||'Diver',c:hexOk(v.c)?v.c:'#888888',j:+v.j||+v.ts||0,ts:+v.ts||0,he:(typeof v.he==='number'&&isFinite(v.he)&&v.he>=0&&v.he<1e6)?v.he|0:0,rs:typeof v.rs==='string'&&v.rs.length<20000?v.rs:'',rsOk:false,a:typeof v.a==='string'?v.a.slice(0,80):'',rm:(typeof v.rm==='number'&&isFinite(v.rm))?v.rm|0:-1};
+  const o={n:cleanName(v.n)||'Diver',c:hexOk(v.c)?v.c:'#888888',j:+v.j||+v.ts||0,ts:+v.ts||0,he:(typeof v.he==='number'&&isFinite(v.he)&&v.he>=0&&v.he<1e6)?v.he|0:0,rs:typeof v.rs==='string'&&v.rs.length<20000?v.rs:'',rsOk:false,a:typeof v.a==='string'?v.a.slice(0,80):'',rm:(typeof v.rm==='number'&&isFinite(v.rm))?v.rm|0:-1,lk:typeof v.lk==='string'?v.lk.slice(0,60):'',em:+v.em||0};
   if(o.rs){if(prev&&prev.rs===o.rs)o.rsOk=prev.rsOk;else{let p=null;try{p=JSON.parse(o.rs)}catch(e){}o.parsed=cleanRS(p);o.rsOk=!!o.parsed}}
   if(o.rsOk&&!o.parsed&&prev)o.parsed=prev.parsed;
   Net.others.set(uid,o);
@@ -2692,6 +2718,7 @@ function onNode(uid,v){
   if(!prev&&B.on&&performance.now()-B.joinedAt>2500&&Net.now()-o.ts<LIVE_MS)toast(o.n+' joined',1400);
   if(o.rsOk&&!B.host&&(uid===B.hostUid||!B.hostUid)&&o.rs!==B.rsSeen){B.rsSeen=o.rs;B.lastRS=o.parsed;applyRS(o.parsed)}
   B.dirty=true;
+  if(LK&&prev&&o.em&&o.em!==prev.em&&Math.abs(Net.now()-o.em)<8000)showEmote(uid);
 }
 function onNodeGone(uid){Net.others.delete(uid);if(uid===B.hostUid)B.hostUid=null;B.dirty=true}
 
@@ -3040,22 +3067,22 @@ function burstURL(col){
   return u;
 }
 (function seatArt(){const st=document.documentElement.style;[['--bub',''],['--bub-me','me'],['--bub-ok','ok'],['--bub-pop','pop']].forEach(q=>{const u=pxURL(20,20,1,()=>seatGrid(q[1]));if(u)st.setProperty(q[0],'url('+u+')')})})();
-function fishHTML(col,puffs,popped,burst){
+function fishHTML(col,puffs,popped,burst,skin){
   let pips='<span class="pips">';for(let i=0;i<3;i++)pips+='<i'+(i<(popped?3:puffs)?' class="on"':'')+'></i>';pips+='</span>';
-  const u=fishURL(col,puffs,popped);
-  return '<i class="fpx" style="background-image:url('+u+')"></i>'+(burst?'<b class="burst" style="background-image:url('+burstURL(col)+')"></b>':'')+pips;
+  const w=skin&&LK?LK.fish(skin,col,puffs,popped):null,u=w?w.u:fishURL(col,puffs,popped);
+  return '<i class="fpx'+(w&&w.n>2?' f8':'')+'" style="background-image:url('+u+')"></i>'+(burst?'<b class="burst" style="background-image:url('+burstURL(col)+')"></b>':'')+pips;
 }
 function renderFish(){
   const rs=B.rs,row=$('fishrow');if(!rs||G.scene!=='brawl')return;
-  const ids=rs.pl.slice();const key=ids.join()+JSON.stringify(rs.pf)+rs.out.join()+JSON.stringify(rs.res)+JSON.stringify(rs.ans)+JSON.stringify(rs.bd)+rs.ph+rs.rn;
+  const ids=rs.pl.slice();const key=ids.join()+JSON.stringify(rs.pf)+rs.out.join()+JSON.stringify(rs.res)+JSON.stringify(rs.ans)+JSON.stringify(rs.bd)+rs.ph+rs.rn+(LK?ids.map(u=>lookOf(u).fish).join():'');
   if(row.dataset.key===key)return;row.dataset.key=key;
   const seen=new Set();
   ids.forEach((u,ui)=>{seen.add(u);let el=fishEls.get(u);const puffs=rs.pf[u]||0,popped=rs.out.indexOf(u)>=0,burst=popped&&rs.el[u]===rs.rn&&rs.ph==='reveal';
-    if(!el){el=document.createElement('div');el.className='fish';el.innerHTML='<div class="fsvg"></div><div class="fn"></div><div class="fa"></div>';el.style.setProperty('--i',ui);fishEls.set(u,el)}
+    if(!el){el=document.createElement('div');el.className='fish';el.innerHTML='<div class="fsvg"></div><div class="fn"></div><div class="fa"></div>';el.style.setProperty('--i',ui);el.dataset.u=u;fishEls.set(u,el)}
     if(el.parentNode!==row)row.appendChild(el);
-    const sig=colorOf(u)+puffs+popped+burst;if(el.dataset.sig!==sig){el.dataset.sig=sig;el.firstChild.innerHTML=fishHTML(colorOf(u),Math.min(2,puffs),popped,burst)}
+    const skin=lookOf(u).fish,sig=colorOf(u)+puffs+popped+burst+skin;if(el.dataset.sig!==sig){el.dataset.sig=sig;el.firstChild.innerHTML=fishHTML(colorOf(u),Math.min(2,puffs),popped,burst,skin)}
     el.className='fish'+(puffs?' puff'+Math.min(2,puffs):'')+(popped?' popped':'')+(u===Net.uid?' me':'')+(rs.ph==='round'&&(rs.ans[u]||rs.bd[u])?' done':'');
-    if(rs.el[u]===rs.rn&&rs.ph==='reveal'&&!el.dataset.popAnim){el.dataset.popAnim='1';el.classList.add('pop')}
+    if(rs.el[u]===rs.rn&&rs.ph==='reveal'&&!el.dataset.popAnim){el.dataset.popAnim='1';el.classList.add('pop');if(LK)LK.pop(el.firstChild,lookOf(isBot(u)?Net.uid:u).pop)}
     if(rs.ph!=='reveal')delete el.dataset.popAnim;
     el.children[1].textContent=nameOf(u);
     const fa=el.children[2];const r=rs.ph==='reveal'?rs.res[u]:null;fa.className='fa'+(r?' '+r.w:'');fa.textContent=r?(r.a||(r.w==='left'?TR('left'):'—')):(rs.ph==='round'&&(rs.ans[u]||rs.bd[u])?'✓':'');
@@ -3064,7 +3091,7 @@ function renderFish(){
 }
 function renderLobby(){
   const ul=$('lbPlayers');ul.innerHTML='';const ids=liveIds();
-  for(const id of ids){const li=document.createElement('li'),dot=document.createElement('span'),nm=document.createElement('span'),sm=document.createElement('small');dot.className='dot';dot.innerHTML=fishHTML(colorOf(id),0,false).split('<span')[0];nm.className='nm';nm.setAttribute('data-noi18n','');nm.textContent=nameOf(id)+(id===Net.uid?' '+TR('(you)'):'');sm.textContent=id===B.hostUid?'host':'';li.append(dot,nm,sm);ul.appendChild(li)}
+  for(const id of ids){const li=document.createElement('li'),dot=document.createElement('span'),nm=document.createElement('span'),sm=document.createElement('small');dot.className='dot';li.dataset.u=id;dot.innerHTML=fishHTML(colorOf(id),0,false,false,lookOf(id).fish).split('<span')[0];nm.className='nm';nm.setAttribute('data-noi18n','');nm.textContent=nameOf(id)+(id===Net.uid?' '+TR('(you)'):'');sm.textContent=id===B.hostUid?'host':'';li.append(dot,nm,sm);ul.appendChild(li)}
   const rs=B.rs,n=ids.length;
   const party=partyRoom(),bots=!party&&(rs?!!rs.set.bots:true);
   if(!B.host||party){$('botsChk').checked=bots}
@@ -3082,7 +3109,7 @@ function renderOver(rs){
   const win=rs.win;setText('oTitle',win?(win===Net.uid?TR('You win!'):TR('{p} wins!',{p:nameOf(win)})):TR('Everyone popped!'));
   const ol=$('oList');ol.innerHTML='';
   const order=rs.pl.slice().sort((a,b)=>{const ea=a===win?1e9:(rs.el[a]||0),eb=b===win?1e9:(rs.el[b]||0);return eb-ea});
-  order.forEach((u,i)=>{const li=document.createElement('li');if(u===Net.uid)li.className='me';const rk=document.createElement('span'),q=document.createElement('span'),p=document.createElement('span');const fi=document.createElement('span');fi.className='dot';fi.innerHTML=fishHTML(colorOf(u),0,u!==win).split('<span')[0];rk.className='rk'+(u===win?' crown':'');rk.textContent=u===win?'★':String(i+1);q.className='a';q.style.maxWidth='none';q.setAttribute('data-noi18n','');q.textContent=nameOf(u);p.className='pc';p.textContent=u===win?'last one swimming':rs.el[u]?'popped in round '+rs.el[u]:'';li.append(rk,fi,q,p);ol.appendChild(li)});
+  order.forEach((u,i)=>{const li=document.createElement('li');if(u===Net.uid)li.className='me';const rk=document.createElement('span'),q=document.createElement('span'),p=document.createElement('span');const fi=document.createElement('span');fi.className='dot';li.dataset.u=u;fi.innerHTML=fishHTML(colorOf(u),0,u!==win,false,lookOf(u).fish).split('<span')[0];rk.className='rk'+(u===win?' crown':'');rk.textContent=u===win?'★':String(i+1);q.className='a';q.style.maxWidth='none';q.setAttribute('data-noi18n','');q.textContent=nameOf(u);p.className='pc';p.textContent=u===win?'last one swimming':rs.el[u]?'popped in round '+rs.el[u]:'';li.append(rk,fi,q,p);ol.appendChild(li)});
   $('rematch').textContent=B.host?'Rematch':'Ask for a rematch';$('oMsg').textContent=Net.isPublic?'The next match starts in a moment.':'';
   if(win===Net.uid){confetti();Snd.win()}else Snd.tick();
 }
@@ -3162,7 +3189,7 @@ requestAnimationFrame(frame);
 // Test hook: only for automated browsers.
 if(navigator.webdriver)window.__dw={norm,check,nearMiss,oneOff,score,rarityOf,pointsFor,tierOf,ranksOf,fullEntries,loadExt,EXT,suggest,canon,coreCount,shareText,openAnswers,picksFor,randomPicks,dayKey,P,BANK,listEntries,entriesOf,mapOf,judge,cleanRS,onNode,applyRS,makePrompt,pickBrawlPrompt,safeRe,brawlCandidates,streakFrom,D,B,G,Net,Sea,Daily,store,startDive,submitDive,nextPrompt,joinBrawl,toMenu,zoneOf,depthOf,SQ,rematch,startMatch,
   rankInfo,said,known,extFull,gemPool,seafloorFind,tailPending,byN,dlev,foldA,absBand,sendBrawl,liveCheck,TIERS,CATS,RANK,MORE,DAILY_POOLS,
-  bestOf,deepestR,shownBest,standingText,showStanding,slotEntry,answerOrder,finishDive,showResultsOfToday,extGaveUp,RULES_FROM,fishHTML,
+  bestOf,deepestR,shownBest,standingText,showStanding,slotEntry,answerOrder,finishDive,showResultsOfToday,extGaveUp,RULES_FROM,fishHTML,fishGrid,lookOf,showEmote,
   setDay(d){D.day=d},setToday(k){DAY_TEST=/^\d{8}$/.test(k)?k:''},setAir(ms){D.deadline=performance.now()+ms},
   // setSeed: the dive's seed (which gem is the Seafloor find); setPools: swap the Daily eras, [['YYYYMMDD',[prompt indices]],…]
   setSeed(s){return D.seed=setSeed(s)},setPools(a){DAILY_POOLS.length=0;for(const x of a||[])DAILY_POOLS.push(x);return DAILY_POOLS}};

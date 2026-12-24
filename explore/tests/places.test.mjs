@@ -36,6 +36,10 @@ for (const id of places) {
     assert.ok(Math.hypot(s.x - s.go[0], s.y - s.go[1]) < Math.max(110, (s.tall || 0) * 0.7, s.r * 1.5), `${id}/${s.id}: you arrive too far from it`);   // tall: how high it is in metres, for something you can only see whole from further back
     if (s.fly) for (const p of s.fly.from) assert.ok(within(p, 60) && p[2] > (place.level ? lie(p[0], p[1]) : 0) + 1, `${id}/${s.id}: its flight leaves the map or the air`);
   }
+  for (const v of place.vines || []) {   // plants on the walls
+    assert.ok(P.buildings.some(b => b.n === v.n), `${id}: ivy on ${v.n}, which the map doesn't have`); assert.ok(['english', 'boston', 'hydrangea'].includes(v.kind) && v.cover > 0 && v.cover <= 1, `${id}: what grows on ${v.n}`);
+  }
+  assert.equal(!!place.vines, page.includes('js/vines.js'), `${id}: loads vines.js when it has ivy, and only then`);
   for (const l of place.lifts || []) {   // doors that lead up or down inside something tall
     assert.ok(l.at.length === 4 && l.at.every(Number.isFinite) && within(l.at, 0), `${id}: a lift stands off the map`);
     for (const t of l.to) assert.ok(typeof t[0] === 'string' && t.length === 6 && t.slice(1).every(Number.isFinite) && within(t.slice(1), 0) && place.lifts.some(m => Math.hypot(m.at[0] - t[1], m.at[1] - t[2]) < 25 && Math.abs(m.at[3] - t[5]) < 2), `${id}: the lift to ${t[0]} leaves you where there is no way back`);

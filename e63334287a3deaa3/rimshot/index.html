@@ -498,7 +498,7 @@ body.touch.playing #touch{display:block}
   --kb-backdrop:rgba(9,10,22,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:520px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="rimshot" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="rimshot" data-name="Rimshot" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="rimshot" data-name="Rimshot" data-looks="../look2d.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js); locker.js (the looks it draws) is fetched only for someone who may wear them -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
@@ -2176,6 +2176,11 @@ var COURTS = [
   { id: 'hq', bg: '#080a16', floorFar: '#121829', floorNear: '#1c2442', apron: '#0b0e1a', paint: '#3a1f8a', line: 'rgba(130,240,255,.95)', pad: '#6a3df0', pole: '#1c2134', glass: 'rgba(150,230,255,.26)', speck: 'rgba(120,200,255,.05)', gloss: 0.34, neon: true, jumbo: true,
     pools: [[7.5, '120,200,255', 0.16]] }
 ];
+// Looks from the shop (locker.js, fetched only for someone who may wear them; null for everyone else, and nothing else here
+// changes). Looks only: the core never sees them. dress(p, i): a copy of his ballers entry in other colours, with .lk (what
+// he wears) for the hooks in drawPlayer(); ball(): draws the ball instead, or false; court(): a court of its own (its
+// colours like COURTS, paint(), live()); cel(): his pose after a basket and when he wins; wire(): what to send online.
+var LKS = { dress: null, shoe: null, shoeOn: null, jersey: null, shorts: null, jerseyOn: null, arm: null, leg: null, neck: null, head: null, prop: null, ball: null, court: null, cel: null, over: null, wire: null };
 var K = 0.115;                      // how flat the floor looks (depth squeezed onto the screen)
 var VIEW0 = 0.3, VIEW1 = 15.95;     // the stretch of court a landscape screen always shows
 var VIEW1T = 16.9;                  // ... and with touch buttons (they sit past the baseline, where the ball never goes)
@@ -2552,6 +2557,7 @@ function paintFloor(b, Q, T, r) {
       b.save(); b.beginPath(); b.rect(0, yF, x1, yN - yF); b.clip(); b.translate(0, bz(-1)); b.scale(1, 0.3); b.translate(0, -bz(-1)); b.fillStyle = pl; b.fillRect(0, bz(-1) - 8 * s, x1, 16 * s); b.restore();
     });
   }
+  if (T.deco) T.deco(b, Q, r, yF, yN, x1);   // a shop court's own floor
   // paint (the key)
   b.fillStyle = T.paint; b.fillRect(bx(C.ft), bz(-2.45), x1 - bx(C.ft), bz(2.45) - bz(-2.45));
   // lines (glowing on a neon court)
@@ -2604,16 +2610,18 @@ function paintHoop(b, Q, T) {
   b.fillStyle = '#0b0b0f'; b.fillRect(bx(13.42), by(4.3), 0.3 * s, 0.22 * s);
 }
 
+var PAINTERS = [paintRoof, paintPark, paintGym, paintBlacktop, paintSkyline, paintHQ];
 function buildBg() {
-  var court = clamp((G.cfg ? G.cfg.court : save.court) | 0, 0, COURTS.length - 1), T = COURTS[court];
+  var court = clamp((G.cfg ? G.cfg.court : save.court) | 0, 0, COURTS.length - 1), T = COURTS[court], lc = LKS.court && LKS.court();
+  if (lc) T = lc;
   var x0 = Math.min(V.x0, -2.4), x1 = Math.max(V.x0 + V.vw, 16.9), s = V.s, w = Math.ceil((x1 - x0) * s), H = V.H;
   var c = BG.c && BG.c.width === Math.round(w * V.dpr) && BG.c.height === Math.round(H * V.dpr) ? BG.c : mkCanvas(w * V.dpr, H * V.dpr);
   var b = c.getContext('2d'); b.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); b.clearRect(0, 0, w, H);
   var Q = { s: s, w: w, H: H, bx: function (x) { return (x - x0) * s; }, by: function (y) { return V.fy - y * s; }, bz: function (z) { return V.fy + z * K * s; } };
   Q.yW = Q.bz(-9);
   var r = rng(17 + court * 101);
-  [paintRoof, paintPark, paintGym, paintBlacktop, paintSkyline, paintHQ][court](b, Q, r);
-  BG.people = placePeople(court, Q, r);
+  if (lc) lc.wall(b, Q, r); else PAINTERS[court](b, Q, r);
+  BG.people = placePeople(lc ? lc.crowd : court, Q, r);
   paintFloor(b, Q, T, r);
   paintHoop(b, Q, T);
   BG.c = c; BG.x0 = x0; BG.w = w; BG.court = court; BG.T = T;
@@ -2635,7 +2643,7 @@ function jumbo(word, col) { LOOK.jw = word; LOOK.jc = col || '#fff'; LOOK.jt = 1
 // ---------------------------------------------------------------- ballers: poses
 // Every pose is worked out in metres around the feet: x forward (the way the player faces), y up.
 function poseOf(p, i, S, T) {
-  var h = p.h, st = p.st, t = p.t, f = p.face, an = AN[i] || AN[0];
+  var h = p.h, st = p.st, t = p.t, f = p.face, an = p.an || AN[i] || AN[0];
   var b = S && S.ball, hold = !!(b && b.mode === 'hold' && b.hold === p.i);
   var o = S ? S.P[1 - p.i] : null; if (o && o.off) o = null;
   var J = { rot: 0, hy: 0.49 * h, lean: 0.04, fF: [0.07 * h, 0], fB: [-0.06 * h, 0], hF: [0.04 * h, 0.46 * h], hB: [-0.03 * h, 0.46 * h], look: 0, mouth: 0, toeF: 0, toeB: 0, brow: 0 };
@@ -2753,6 +2761,7 @@ function poseOf(p, i, S, T) {
       else { J.hy = 0.43 * h; J.lean = 0.55; J.hF = [0.2 * h, 0.27 * h]; J.hB = [0.14 * h, 0.28 * h]; J.look = 0.25; }
     }
   }
+  if (LKS.cel && !hold) LKS.cel(J, p, i, S, T, h, mv);
   if (p.landT !== undefined && p.landT < 0.12) J.hy -= 0.06 * h * (1 - p.landT / 0.12);
   return J;
 }
@@ -2947,7 +2956,7 @@ function sprite(key, x0, y0, x1, y1, k, draw) {   // the box (x0, y0)-(x1, y1) i
 function stamp(c, s) { c.save(); c.scale(1 / s.k, -1 / s.k); c.drawImage(s.c, -s.x, -s.y); c.restore(); }
 function lookKey(ch) {               // everything about a baller's look that a stamp depends on
   return ch.id + ch.skin + ch.hair + ch.hc + (ch.beard ? 'b' : '') + (ch.cap || '') + (ch.band || '') + ch.jersey + ch.trim + ch.shorts +
-    ch.shoe + ch.sole + ch.num + (ch.mask || '') + (ch.emblem || '') + (ch.glow || '') + (ch.cape || '') + (ch.bulk || 1);
+    ch.shoe + ch.sole + ch.num + (ch.mask || '') + (ch.emblem || '') + (ch.glow || '') + (ch.cape || '') + (ch.bulk || 1) + (ch.lk ? ch.lk.key : '');
 }
 // ---- the head, in profile, in units of its radius r around its middle (x toward the face, y up); the shapes are
 // lists of 'M' x y, 'L' x y, 'Q' x y x y, 'C' x y x y x y and 'Z', made into paths once for each head size
@@ -3161,7 +3170,8 @@ var BUCKLE = ['M', 0.044, 0.014, 'L', 0.092, 0.014, 'L', 0.092, -0.029, 'L', 0.0
 // draws one baller with the feet at screen point (sx, sy) and sc pixels per metre; mid() runs between the head and the
 // near arm, so a held ball sits under the hand.
 function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
-  var J = poseOf(p, i, S, T), ch = p.ch, h = p.h, f = p.face, an = AN[i] || AN[0];
+  var J = poseOf(p, i, S, T), ch = LKS.dress ? LKS.dress(p, i) : p.ch, lk = ch.lk, h = p.h, f = J.f ? p.face * J.f : p.face, an = p.an || AN[i] || AN[0];
+  if (J.up) sy -= J.up * sc; if (J.dx) sx += J.dx * sc * p.face;
   var B = ch.bulk || 1, hero = !!ch.hero, det = sc > 30, pq = PQ, fine = FINE, m = c.getTransform();
   if (V.fxLow) PQ = 0;
   var dev = sc * Math.sqrt(m.a * m.a + m.b * m.b);   // real pixels per metre
@@ -3169,7 +3179,8 @@ function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
   var lw = Math.max(1.4 / sc, 0.011), K = Math.max(8, Math.round(dev * SSF));
   var LK = lookKey(ch) + '|' + h + '|' + K + '|' + Math.round(lw * 1e4) + (PQ ? 'q' : '') + (FINE ? 'f' : '') + (det ? 'd' : '') + '|';
   LX = 0.0035 * h; LY = 0.0095 * h; LD = 0.5 * Math.sqrt(LX * LX + LY * LY);
-  var tSk = pal(ch.skin, 1), tJ = pal(ch.jersey), tSo = pal(ch.shorts), tTr = pal(ch.trim), tSh = pal(ch.shoe);
+  var tSk = pal(ch.skin, 1), tJ = pal(ch.jersey), tSo = pal(ch.shorts), tTr = pal(ch.trim), tSh = pal(ch.shoe), tS = tJ, tT = tSo;
+  if (lk) { tS = pal(p.ch.jersey); tT = pal(p.ch.shorts); }   // a hero in a shop jersey keeps his own sleeves and tights
   var hy = J.hy, ca = Math.cos(J.lean), sa = Math.sin(J.lean);
   // a point in the torso's frame (v forward, u up, in heights) → the baller's frame (metres from the feet)
   function TX(v, u) { return (ca * v + sa * u) * h; }
@@ -3204,12 +3215,14 @@ function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
   var elB = ik(shB[0], shB[1], J.hB[0], J.hB[1], aL1, aL2, -1), elF = ik(shF[0], shF[1], J.hF[0], J.hF[1], aL1, aL2, -1);
   var knB = ik(hipB[0], hipB[1], J.fB[0], J.fB[1] + ank, lL1, lL2, 1), knF = ik(hipF[0], hipF[1], J.fF[0], J.fF[1] + ank, lL1, lL2, 1);
   // ballers: bare arms and legs, white socks; heroes: sleeves in the suit colour, gloves, tights and tall boots
-  var tArm = hero ? tJ : tSk, tHand = hero ? tTr : tSk, tLeg = hero ? tSo : tSk, tSock = hero ? tSh : pal('#f3f1ec'), sockT = hero ? 0.56 : 0.36;
+  var tArm = hero ? tS : tSk, tHand = hero ? tTr : tSk, tLeg = hero ? tT : tSk, tSock = hero ? tSh : pal('#f3f1ec'), sockT = hero ? 0.56 : 0.36;
   var acc = ch.sole, wT = TX(0.088 * B, 0.0), wTy = TY(0.088 * B, 0.0), wB = TX(-0.086 * B, 0.0), wBy = TY(-0.086 * B, 0.0);
+  // what the shop's looks are drawn with (locker.js)
+  var Q = lk ? { c: c, ch: ch, p: p, lk: lk, h: h, B: B, lw: lw, T: T, f: f, hero: hero, det: det, J: J, an: an, hr: hr, ank: ank, TX: TX, TY: TY, tpath: tpath, torso: TORSO } : null;
   function frame() { c.translate(sx, sy); c.scale(sc * f, -sc); if (J.rot) c.rotate(J.rot); c.lineCap = 'round'; c.lineJoin = 'round'; }
   function shoe(k, toe, far) {
     var key = 'S' + LK + far, S_ = SPR[key] || sprite(key, -0.064 * h - lw, -0.003 * h - lw, 0.118 * h + lw, 0.094 * h + lw, K, function (g) { var c0 = c; c = g; shoeArt(far); c = c0; });
-    c.save(); c.translate(k[2], k[3] - ank); c.rotate(toe || 0); stamp(c, S_); c.restore();
+    c.save(); c.translate(k[2], k[3] - ank); c.rotate(toe || 0); stamp(c, S_); if (lk && lk.shoes) LKS.shoeOn(Q, far); c.restore();
   }
   function shoeArt(far) {
     part(c, shoePath(h), tSh, far, lw, function () {
@@ -3217,6 +3230,7 @@ function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
       c.fillStyle = far ? mix(ch.sole, '#22183e', 0.25) : ch.sole; c.fillRect(-0.08 * u, -0.01 * u, 0.22 * u, 0.0285 * u);
       c.fillStyle = '#2a2531'; c.fillRect(-0.08 * u, -0.01 * u, 0.22 * u, 0.0158 * u);
       c.fillStyle = OL; c.fillRect(-0.08 * u, 0.0175 * u, 0.22 * u, lw);
+      if (lk && lk.shoes) { Q.c = c; LKS.shoe(Q, far); return; }
       if (!det) return;
       c.fillStyle = far ? mix(acc, '#22183e', 0.25) : acc;            // heel panel
       c.beginPath(); c.moveTo(-0.08 * u, 0.018 * u); c.lineTo(-0.018 * u, 0.018 * u); c.quadraticCurveTo(-0.022 * u, 0.06 * u, -0.034 * u, 0.09 * u); c.lineTo(-0.08 * u, 0.09 * u); c.fill();
@@ -3243,7 +3257,7 @@ function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
   }
   function shorts(hp_, k, far) {
     var s = shortsPath([wT, wTy], [wB, wBy], hp_, k, h, B);
-    part(c, s.P, tSo, far, lw, function () {
+    part(c, s.P, tSo, far, lw, lk && lk.jersey ? function () { Q.c = c; LKS.shorts(Q, s, far); } : function () {
       var tc = far ? tTr.fb : ch.trim;
       c.strokeStyle = tc; c.lineWidth = 0.024 * h * B; c.beginPath(); c.moveTo(TX(0.0, 0.03), TY(0.0, 0.03)); c.lineTo(s.ex, s.ey); c.stroke();
       c.lineWidth = 0.011 * h; c.beginPath();
@@ -3261,6 +3275,7 @@ function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
       c.moveTo(s[0], s[1] + 0.03 * h); c.lineTo(e[0], e[1]); c.lineTo(e[2], e[3]); c.stroke();
     }
     if (hero) glove(e, far);
+    if (lk && lk.accessory) { Q.c = c; LKS.arm(Q, s, e, far); }
     limb(c, handQ(e, h, hero ? B * 0.9 : B), tHand, far, lw);   // a glove a touch smaller: white reads bigger
   }
   c.save(); frame();
@@ -3268,15 +3283,18 @@ function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
   // the far side: arm, leg, shoe and that leg of the shorts, all a shade darker
   arm(shB, elB, 1);
   limb(c, [legQ(hipB, knB, h, B)], tLeg, 1, lw);
+  if (lk && lk.accessory) { Q.c = c; LKS.leg(Q, hipB, knB, 1); }
   sock(knB, 1); shoe(knB, J.toeB, 1);
   shorts(hipB, knB, 1);
   // neck, then the torso and jersey over it
-  limb(c, [[TX(0.0, 0.27), TY(0.0, 0.27), 0.042 * h * B, hdx - 0.2 * hr * cH - 0.55 * hr * sH, hdy + 0.2 * hr * sH - 0.55 * hr * cH, 0.036 * h]], hero ? tJ : tSk, 0, lw);
+  limb(c, [[TX(0.0, 0.27), TY(0.0, 0.27), 0.042 * h * B, hdx - 0.2 * hr * cH - 0.55 * hr * sH, hdy + 0.2 * hr * sH - 0.55 * hr * cH, 0.036 * h]], hero ? tS : tSk, 0, lw);
   torsoStamp('T' + LK + f + (sc > 18 ? 'n' : ''), -0.112 * B, -0.03, 0.1 * B, 0.34, function () {
   part(c, tpath(TORSO), tJ, 0, lw, hero ? function () {
+    if (lk && lk.jersey) { Q.c = c; LKS.jersey(Q); stroke(HCOL, ch.trim, 0.02 * h); return; }
     c.fillStyle = PQ ? tSo.s : tSo.b; c.fill(tpath(SIDE)); c.strokeStyle = OL; c.lineWidth = lw; c.stroke(tpath(SIDE));
     stroke(HCOL, ch.trim, 0.02 * h);
   } : function () {
+    if (lk && lk.jersey) { Q.c = c; LKS.jersey(Q); }
     var nk = tpath(NECKO); c.fillStyle = tSk.s; c.fill(nk);
     stroke(COLLAR, ch.trim, 0.016 * h);
     c.fillStyle = tSk.s; c.fill(tpath(HOLE_F)); stroke(HOLE_F, ch.trim, 0.014 * h);
@@ -3292,7 +3310,7 @@ function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
   if (sc > 18) {
     c.save(); c.translate(TX(0.03 * B, 0.155), TY(0.03 * B, 0.155)); c.scale(f / K, -1 / K);
     var fs = 0.088 * h * K;
-    if (ch.emblem) emblem(c, ch.emblem, fs * 0.7, ch.trim, ch.emblem === 'flake' || ch.emblem === 'star' ? sh(ch.jersey, 0.6) : ch.jersey, ch.glow);
+    if (ch.emblem) emblem(c, ch.emblem, fs * 0.7, p.ch.trim, ch.emblem === 'flake' || ch.emblem === 'star' ? sh(p.ch.jersey, 0.6) : p.ch.jersey, ch.glow);
     else {
       c.scale(0.86, 1); c.font = fs + 'px "Lilita One",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.lineWidth = Math.max(2 * K / sc, fs * 0.2); c.strokeStyle = tJ.fs; c.lineJoin = 'round'; c.strokeText(String(ch.num), 0, 0);
@@ -3301,8 +3319,10 @@ function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
     c.restore();
   }
   });
+  if (lk) { Q.c = c; if (lk.jersey) LKS.jerseyOn(Q); if (lk.accessory) LKS.neck(Q); }
   // the near side: leg, shoe, that leg of the shorts, then the waistband over both
   limb(c, [legQ(hipF, knF, h, B)], tLeg, 0, lw);
+  if (lk && lk.accessory) LKS.leg(Q, hipF, knF, 0);
   sock(knF, 0); shoe(knF, J.toeF, 0);
   shorts(hipF, knF, 0);
   torsoStamp('W' + LK, -0.1 * B, -0.032, 0.1 * B, 0.02, function () {
@@ -3315,14 +3335,17 @@ function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
   if (ch.mask) maskTails(c, hr, ch, an, lw);
   var hk = 'H' + LK + (an.bl > 0 ? 1 : 0) + (J.mouth ? 1 : 0) + (J.brow ? 1 : 0) + (J.dizzy ? 1 : 0) + (J.look < -0.1 ? 1 : 0);
   stamp(c, SPR[hk] || sprite(hk, -1.95 * hr - lw, -1.12 * hr - lw, 1.3 * hr + lw, 1.7 * hr + lw, K, function (g) { headDraw(g, hr, ch, J, an, lw, tSk, det); }));
+  if (lk && lk.accessory) LKS.head(Q);
   c.restore();
   if (mid) { c.restore(); mid(); c.save(); frame(); }
   arm(shF, elF, 0);
+  if (J.prop) { if (Q) Q.c = c; LKS.prop(c, J, h, lw, T, shF, elF, shB, elB); }
   c.restore(); PQ = pq; FINE = fine;
   return J;
 }
 
 function drawBall(c, x, y, r, rot, gold) {
+  if (LKS.ball && !gold && LKS.ball(c, x, y, r, rot)) return;   // the gold ball and the money ball always look like themselves
   c.save(); c.translate(x, y);
   c.fillStyle = OL; c.beginPath(); c.arc(0, 0, r + Math.max(1, r * 0.13), 0, 6.2832); c.fill();
   var gr = c.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.1, 0, 0, r * 1.05);
@@ -3704,7 +3727,7 @@ function drawScene(T, dt) {
     g.beginPath(); g.ellipse(X(C.rimX), Y(0), R3 * s, R3 * K * s, 0, Math.PI - 0.5, Math.PI + 0.5); g.stroke(); g.globalAlpha = 1;
   }
   drawReflections(S, T);
-  for (i = 0; i < 2; i++) if (!S.P[i].off) shadow(S.P[i].x, S.P[i].y, 0.34);
+  for (i = 0; i < 2; i++) if (!S.P[i].off) shadow(S.P[i].x + (LKS.slide ? LKS.slide(S.P[i], i, S) : 0), S.P[i].y, 0.34);
   if (b.mode !== 'dead' || b.y < C.rimY + 1) shadow(b.x, b.y, 0.15);
   rimBack(S, T);
   var hot = (b.mode === 'hold' && S.P[b.hold].hot > 0) || (b.mode === 'shot' && b.hot) || onFireBall(S), gold = S.gold || moneyBall();
@@ -3728,6 +3751,7 @@ function drawScene(T, dt) {
   for (i = 0; i < 2; i++) if (!S.P[i].off) heroOver(S, S.P[i], T);
   drawBeam();
   drawFX();
+  if (LKS.over) LKS.over(S, T);
   for (i = 0; i < 2; i++) if (!S.P[i].off) drawMeter(S.P[i], i);
   if (!G.demo && !S.prac) for (i = 0; i < 2; i++) drawTag(S.P[i], i);
   if (V.follow) for (i = 0; i < 2; i++) if (!S.P[i].off) edgeArrow(S.P[i], i);
@@ -3748,6 +3772,7 @@ function render(dt) {
   if (BG.court !== court) buildBg();
   g.fillStyle = BG.T.bg; g.fillRect(0, 0, V.W, V.H);
   g.drawImage(BG.c, (BG.x0 - V.x0) * V.s + V.ox, V.oy, BG.w, V.H);
+  if (BG.T.live) BG.T.live(g, X, Y, V.s, T);
   drawJumbo(S, T);
   drawPeople(T);
   if (S) drawScene(T, dt);
@@ -4800,7 +4825,7 @@ function people() {
     var v = NET.others[k]; if (!fresh(v)) continue;
     var ch = clamp(v.ch | 0, 0, CH.length - 1), cc = ch === CUSTOM ? mkClean(v.cc) : null; if (cc) cc.made = 1;
     if (ch === CUSTOM && !cc) ch = 0;           // their own baller didn't come through right: play Jax
-    a.push({ uid: k, j: +v.j || +v.ts, n: cleanName(v.n) || 'Baller', ch: ch, cc: cc, rd: v.rd ? 1 : 0, v: v });
+    a.push({ uid: k, j: +v.j || +v.ts, n: cleanName(v.n) || 'Baller', ch: ch, cc: cc, rd: v.rd ? 1 : 0, v: v, lk: typeof v.lk === 'string' && v.lk.length <= 24 ? v.lk : '' });
   }
   return a.sort(function (p, q) { return p.j - q.j || (p.uid < q.uid ? -1 : 1); }).slice(0, 2);
 }
@@ -4813,6 +4838,7 @@ function roomRules(opp) {
 function nodeOf() {
   var o = { n: myName(), c: SEAT[NET.amHost ? 0 : 1], x: 0, z: 0, h: 0, ts: Math.round(netNow()), j: NET.j, ch: save.c1, rd: NET.rd, rv: RULES_V };
   if (save.c1 === CUSTOM) o.cc = custom;
+  if (LKS.wire) { var lw = LKS.wire(); if (lw) o.lk = lw; }   // the looks he wears (at most 24 characters)
   var on = isNet();
   if (NET.amHost) {
     o.cf = roomRules(people().filter(function (p) { return !p.me; })[0]);
@@ -5227,6 +5253,11 @@ function frame(now) {
 }
 var rz = 0;
 addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(function () { layout(); render(0); }); });      // resizing empties the canvas: draw it again at once, or it blinks
+
+// what locker.js draws with (nothing in the game reads it)
+window.RimLooks = { LOOK: LKS, R: R, C: C, G: G, V: V, NET: NET, CH: CH, COURTS: COURTS, PAINTERS: PAINTERS, OL: OL, BR: BR, SEAT: SEAT, save: save, X: X, Y: Y, get g() { return g; }, get anim() { return AN; },
+  part: part, limb: limb, pal: pal, mix: mix, mixHex: mixHex, sprite: sprite, stamp: stamp, lum: lum, armQ: armQ, legQ: legQ, shoePath: shoePath, chains: chains, headPath: hp, skyline: skyline, stringLights: stringLights, cloud: cloud, tree: tree, mesh: mesh, grad: grad, circ: circ, rr: rr,
+  paintFloor: paintFloor, paintHoop: paintHoop, drawPlayer: drawPlayer, drawBall: drawBall, mkAnim: mkAnim, people: people, isNet: isNet, pickable: pickable, publish: netPublish, redo: function () { BG.court = -1; SPR = {}; SPRN = 0; } };
 
 // a test hook for automated checks and screenshots (only under webdriver)
 if (TEST) window.__rs = { G: G, R: R, V: V, save: save, start: startMatch, menu: showMenu, tour: tour, openTour: openTour, tourCfg: tourCfg, onEvents: onEvents, hud: hud, render: render, sel: openSel, over: showOver, layout: layout, keys: keys, EDGE: EDGE, TCH: TCH, FX: FX, POPS: POPS,
