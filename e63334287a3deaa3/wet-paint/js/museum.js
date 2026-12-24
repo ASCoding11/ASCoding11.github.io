@@ -226,7 +226,7 @@
   var miniAt = { x: -99, z: -99, a: 9 };
   function drawMini(force) {
     var c = $('miniC'); if (!c) return;
-    var tip = !!(job && job.tip && job.tip.till > job.time); if (tip !== miniAt.tip) { miniAt.tip = tip; force = true; }
+    var tip = !!(job && job.tip && job.tip.till > job.time); if (tip !== miniAt.tip) { miniAt.tip = tip; force = true; } tip = job && side === 'guard' ? job.clues.map(function (c) { return Math.round(c.p.x) + ',' + Math.round(c.p.z); }).join() : ''; if (tip !== miniAt.asks) { miniAt.asks = tip; force = true; }
     if (!force && Math.abs(miniAt.x - pos.x) + Math.abs(miniAt.z - pos.z) + Math.abs(wrap(miniAt.a - aimYaw)) * 2 < 0.25) return;
     miniAt.x = pos.x; miniAt.z = pos.z; miniAt.a = aimYaw;
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth || 132, h = c.clientHeight || 126;
@@ -284,12 +284,13 @@
   }
   // Walking on into a plinth, a pot or a stand, the player goes round it: past the nearer side that is clear within ROUND metres. Never along a wall, or
   // somebody who stands at a painting would drift off, and always the same way until they are past, or they would dither in the middle.
-  var ROUND = 1.1, round = 0, probe = { x: 0, z: 0 };
+  var ROUND = 1.6, round = 0, probe = { x: 0, z: 0 };
   function rounded(ix, iz) {
     var best = 0, bd = 9, s, d, n, x, z;
     function ahead(d) { probe.x = pos.x; probe.z = pos.z; for (var i = 0; i < 3; i++) MAP.move(probe, ix * d / 3, iz * d / 3, RADIUS); return (probe.x - pos.x) * ix + (probe.z - pos.z) * iz; }
     if (ahead(0.18) > 0.09 || (shownWork && ix * shownWork.nx + iz * shownWork.nz < -0.7)) return 0;      // (clear ahead, or up to the rope in front of a picture: stay)
-    for (d = RADIUS; d < RADIUS + 0.4; d += 0.12) for (n = -1; n < 2; n++) if (MAP.kind[MAP.cj(pos.z + iz * d + ix * n * 0.2) * MAP.W + MAP.ci(pos.x + ix * d - iz * n * 0.2)] === 1) return 0;
+    var walls = 0; for (n = -1; n < 2; n++) for (d = RADIUS * 0.6; d < RADIUS + 0.4; d += 0.08) { x = pos.x + ix * d - iz * n * 0.2; z = pos.z + iz * d + ix * n * 0.2; if (MAP.blocked(x, z)) { if (MAP.kind[MAP.cj(z) * MAP.W + MAP.ci(x)] === 1) walls++; break; } }
+    if (walls > 1) return 0;                  // what is in the way is mostly wall
     for (s = -1; s < 2; s += 2) {
       x = pos.x; z = pos.z; probe.x = x; probe.z = z;
       for (d = 0.1; d <= ROUND; d += 0.1) {

@@ -30,6 +30,22 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
   });
   ok(r.stuck < 45, 'walking on into furniture leads round it (main before: 120 of 1,480 walks stuck for a second or more)', r); ok(r.drift < 0.35, 'and nobody drifts away from a picture they walk up to', r.drift);
 
+  // ---- along every piece of furniture, running, 45 degrees off square, a second at a time: how often that ends in a dead stop
+  r = await p.evaluate(() => {
+    const A = WP.MAP, out = { walks: 0, stops: 0, where: {} }, R = 0.4, key = (i, j) => j * A.W + i, free = (x, z) => { for (let a = 0; a < 6.28; a += 0.39) if (A.blocked(x + Math.sin(a) * R, z + Math.cos(a) * R)) return false; return !!A.at(x, z); };
+    const seen = new Uint8Array(A.W * A.D), todo = [key(A.ci(22.5), A.cj(31))]; seen[todo[0]] = 1; const at = c => [A.x0 + (c % A.W + 0.5) * A.CELL, A.z0 + (Math.floor(c / A.W) + 0.5) * A.CELL];
+    while (todo.length) { const c = todo.pop(); [c - 1, c + 1, c - A.W, c + A.W].forEach(n => { if (n >= 0 && n < seen.length && !seen[n] && free(...at(n))) { seen[n] = 1; todo.push(n); } }); }
+    for (let j = 0; j < A.D; j++) for (let i = 0; i < A.W; i++) {
+      const x = A.x0 + (i + 0.5) * A.CELL, z = A.z0 + (j + 0.5) * A.CELL; if (!seen[key(i, j)]) continue;
+      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        let hit = false; for (let d = 1; d < 4 && !hit; d++) { const c = key(i + dx * d, j + dz * d); if (A.kind[c] === 1) break; hit = A.blocked(x + dx * d * A.CELL, z + dz * d * A.CELL); } if (!hit) continue;
+        for (const s of [-1, 1]) { const a = Math.atan2(dx, dz) + s * Math.PI / 4; M.put(x, z, a); M.keys.up = M.keys.run = true; let went = 0; for (let k = 0; k < 20; k++) { const px = M.pos.x, pz = M.pos.z; M.face(a, 0.2); M.step(0.05); if (k > 11) went += Math.hypot(M.pos.x - px, M.pos.z - pz); } M.keys.up = M.keys.run = false; out.walks++; if (went < 0.15) { let wall = 0; for (const o of [-0.25, 0, 0.25]) for (let d = 0.2; d < 1; d += 0.08) { const wx = M.pos.x + Math.sin(a) * d + Math.cos(a) * o, wz = M.pos.z + Math.cos(a) * d - Math.sin(a) * o; if (A.blocked(wx, wz)) { if (A.kind[key(A.ci(wx), A.cj(wz))] === 1 || !A.at(wx, wz)) wall++; break; } } if (wall > 1) { out.walls = (out.walls || 0) + 1; continue; } out.stops++; const q = A.at(M.pos.x, M.pos.z), n = q ? q.id : '?'; out.where[n] = (out.where[n] || 0) + 1; } }
+      }
+    }
+    return out;
+  });
+  ok(r.stops < 175, 'running along furniture at 45 degrees seldom ends in a dead stop (main before: 222 of 2,842; what is left are corners of rooms and gaps too narrow for a body)', r);
+
   // ---- the arrest prompt
   r = await p.evaluate(() => {
     const out = {}, put = (q, a, d) => { q.x = M.pos.x + Math.sin(a) * d; q.z = M.pos.z + Math.cos(a) * d; }; begin('sideGuard', 2); empty(); M.put(22.5, 29, Math.PI); const q = M.crowd.people.filter(v => !v.guard && !J.rogues().of(v))[0];
@@ -47,14 +63,14 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
   });
   ok(r.two === 'Find the two thieves' && r.caught && r.after === 'Find the other thief' && !r.tip, 'one of two caught: the card stops sending you after them', r); ok(/thief/.test(r.call) && !/Radio/.test(r.call), 'no radio on the level without one', r.call);
   r = await p.evaluate(() => {      // running out of arrests with one of two caught
-    begin('sideGuard', 1); empty(); const R = J.rogues(), a = R.list[0], seize = q => { for (let k = 0; k < 120 && !(q.ctl && q.ctl.anim === 'caught'); k++) { q.x = 22.5; q.z = 28; q.go = 0; M.pos.x = 22.5; M.pos.z = 29; M.face(Math.PI, 0.2); M.keys.act = true; M.step(0.05); } M.keys.act = false; for (let k = 0; k < 60; k++) M.step(0.05); q.x = 5; q.z = 6; }; seize(a.p); M.crowd.people.filter(v => !v.guard && !R.of(v)).slice(0, 2).forEach(seize); for (let k = 0; k < 80 && !J.card; k++) M.step(0.05); return { t: text('#cardT'), s: text('#cardS'), left: J.arrests };
+    begin('sideGuard', 1); empty(); const R = J.rogues(), a = R.list[0], seize = q => { for (let k = 0; k < 120 && !(q.ctl && q.ctl.anim === 'caught'); k++) { q.x = 22.5; q.z = 28; q.go = 0; M.pos.x = 22.5; M.pos.z = 29; M.face(Math.PI, 0.2); M.keys.act = true; M.step(0.05); } M.keys.act = false; for (let k = 0; k < 60; k++) M.step(0.05); q.x = 5; q.z = 6; }; seize(a.p); M.crowd.people.filter(v => !v.guard && !R.of(v) && !(v.sit > 0) && !v.trip).slice(0, 2).forEach(seize); for (let k = 0; k < 80 && !J.card; k++) M.step(0.05); return { t: text('#cardT'), s: text('#cardS'), left: J.arrests };
   });
   ok(r.t === 'Out of arrests' && /You caught one of the two/.test(r.s), 'the end card says that one was caught', r);
   r = await p.evaluate(() => {
-    const out = {}; begin('sideThief', 0); empty(); M.put(22.5, 29, Math.PI); J.wanted[0].step = 3; J.hud(); M.step(0.001); out.one = [text('.goal b'), text('.gsub')]; J.wanted[1].step = 3; J.hud(); M.step(0.001); out.both = text('.goal b'); J.wanted[2].step = 3; J.hud(); M.step(0.001); out.all = [text('.goal b'), text('.gsub')];
+    const out = {}; begin('sideThief', 0); empty(); M.put(22.5, 29, Math.PI); J.wanted[0].step = 3; J.hud(); M.step(0.001); const lead = () => { M.frame(0.001); return document.querySelector('#pin use').getAttribute('href') === '#i-out' ? 'out' : 'next'; }; out.to = [lead()]; out.one = [text('.goal b'), text('.gsub')]; J.fakes.push({ k: 1, age: 0, holds: 9, done: false, free() {}, group: {} }); J.hud(); out.to.push(lead()); out.hurry = [text('.goal b'), text('.gsub')]; J.fakes.length = 0; J.wanted[1].step = 3; J.hud(); M.step(0.001); out.both = text('.goal b'); J.wanted[2].step = 3; J.hud(); M.step(0.001); out.to.push(lead()); out.all = [text('.goal b'), text('.gsub')];
     const g = J.guards[0]; g.p.gone = false; M.crowd.take(g.p); g.p.x = 22.5; g.p.z = 29.6; J.caught(g); M.step(0.03); out.caught = [text('#toast'), document.getElementById('toast').classList.contains('on')]; return out;
   });
-  ok(r.one[0] === 'Take it outside' && /come back/.test(r.one[1]) && r.both === 'Take them outside' && r.all[0] === 'Get out!', 'with pictures left, the card says to come back for them', r); ok(r.caught[0] === 'Caught!' && r.caught[1], '"Caught!" the moment it happens', r.caught); await p.context().close();
+  ok(r.one[0] === 'Bank it, or go on' && r.to[0] !== 'out' && r.both === 'Bank them, or go on' && r.hurry[0] === 'Take it outside' && r.to[1] === 'out' && r.all[0] === 'Get out!' && r.to[2] === 'out', 'with pictures left, the card and the arrows go on to the next one, unless a fake is running', r); ok(r.caught[0] === 'Caught!' && r.caught[1], '"Caught!" the moment it happens', r.caught); await p.context().close();
 
   // ---- the boxes of everything on the screen at a picture, with the longest message: alone, watched, and chased; then on the painting page
   for (const [w, h, t] of [[1366, 768], [1280, 600], [1024, 700], [820, 620], [640, 360], [844, 390, 1], [667, 375, 1], [568, 320, 1], [390, 844, 1], [360, 640, 1]]) for (const lang of ['en', 'es']) {
@@ -73,6 +89,17 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
       return { out, seen: ['alone#do', 'alone#toast', 'watched#watch', 'chased#watch'].filter(k => !seen[k]), buttons: n, toast: !!m };
     });
     ok(!r.out.length && !r.seen.length && r.toast && r.buttons, w + 'x' + h + ' ' + lang + ': nothing covers a message, the prompt, a label or a button', r); await p.context().close();
+  }
+  // ---- the guard's screen with two clues each about two thieves: the pictures to protect stay, and a far witness says how far
+  for (const [w, h, t] of [[1366, 768], [640, 360], [844, 390, 1], [667, 375, 1], [568, 320, 1], [390, 844, 1], [360, 640, 1]]) for (const lang of ['en', 'es']) {
+    p = await open(w, h, t, lang);
+    r = await p.evaluate(async () => {
+      begin('sideGuard', 1); empty(); J.book.files.forEach(f => { f.look = true; f.where = { room: 'antiq', from: '', at: 1, gone: 0 }; f.deed = { what: 'back', work: 'x', room: '', at: 1, gone: 0 }; }); M.put(22.5, 30, Math.PI); J.clues = [{ p: { x: 22, z: 20 }, id: 'sam', file: J.book.files[0], t: J.time }]; J.toast('Somebody saw something. Walk up to them.'); M.frame(0.001); M.frame(0.001); await new Promise(q => setTimeout(q, 450));
+      const IDS = ['#toast', '.goal', '.files', '.chips3', '#plate', '#mini', '#shutsIn'], out = [], B = IDS.map(k => { const e = document.querySelector(k), c = getComputedStyle(e), q = e.getBoundingClientRect(); return +c.opacity < 0.1 || c.visibility === 'hidden' || !q.width ? null : q; });
+      IDS.forEach((k, i) => { for (let j = i + 1; j < IDS.length; j++) { const a = B[i], c = B[j]; if (a && c && a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1) out.push(k + ' over ' + IDS[j]); } }); const ask = document.querySelector('.badge.ask.on');
+      return { out, chips: [...document.querySelectorAll('.chip')].filter(e => e.offsetWidth > 0).length, far: ask && ask.getAttribute('data-far') };
+    });
+    ok(!r.out.length && r.chips === 3 && /^\d+ m$/.test(r.far || ''), w + 'x' + h + ' ' + lang + ': clues and all three pictures fit, and the witness says how far', r); await p.context().close();
   }
   await b.close(); console.log(bad ? bad + ' FAILED' : 'all passed'); process.exit(bad ? 1 : 0);
 })();
