@@ -280,7 +280,8 @@
       p.go += (Math.sqrt((p.x - x) * (p.x - x) + (p.z - z) * (p.z - z)) / Math.max(dt, 1e-4) - p.go) * k; if (p.go > 0.3) face(g, Math.atan2(g.vx, g.vz), dt);
     }
     function face(g, a, dt) { g.p.yaw = wrap(g.p.yaw + clamp(wrap(a - g.p.yaw) * (1 - Math.exp(-dt * 10)), -8 * dt, 8 * dt)); }
-    function set(g, mode) { if (g.mode === mode) return; if (g.mode === 'round') { crowd.take(g.p); g.vx = g.p.vx || 0; g.vz = g.p.vz || 0; } g.mode = mode; g.path = null; g.ask = 0; g.wait = 0; g.p.ctl.anim = null; if (mode === 'round') { g.stops = []; g.sus = Math.min(g.sus, 0.2); crowd.back(g.p); } }
+    // (their speed is kept, but never more than a run: somebody just put in another place, js/crowd.js, seems to have flown there, and slid on for ten metres)
+    function set(g, mode) { if (g.mode === mode) return; if (g.mode === 'round') { crowd.take(g.p); g.vx = clamp(g.p.vx || 0, -3, 3); g.vz = clamp(g.p.vz || 0, -3, 3); } g.mode = mode; g.path = null; g.ask = 0; g.wait = 0; g.p.ctl.anim = null; if (mode === 'round') { g.stops = []; g.sus = Math.min(g.sus, 0.2); crowd.back(g.p); } }
     function spot(g) {                                  // that is the one!
       broke.unseen = true; if (heat <= 0) job.gave = g.why === 'They know your face' && !job.fakes.some(function (f) { return f.noticed; }) ? 'known' : g.why;      // what started this chase, for the card at the end
       if (g.mode !== 'chase') { WP.sound.play('seen'); set(g, 'chase'); g.wait = (rules.start || 1) + clamp(4.5 - Math.sqrt(near(g)), 0, 3.5) * BESIDE; }
@@ -768,7 +769,7 @@
     };
     job.doors = doors; job.start = start; job.turn = turn; job.today = tell; job.lasting = lasting; job.dog = function () { return dog; }; job.list = list; job.wander = wander; job.guards = guards; job.OUT = OUT; job.LOOKS = LOOKS; job.fit = fit; job.hud = hud; job.alarm = alarm; job.toast = toast; job.noted = noted; job.barsUp = barsUp;
     job.side = function (s) { if (s) { side = s; if (job.state === 'list') words(); } return side; }; job.rogues = function () { return rogues; }; job.nab = nab; job.caught = caught; job.hang = hang;
-    job.join = join; job.part = part; job.grabbed = grabbed; job.putBack = putBack; job.open = open; job.shut = shut; job.thumb = thumb; job.shown = shown; job.pick = pick; job.witness = witness; job.forget = function () { job.known = []; job.clues = []; job.heard = null; }; job.tell = tip; job.line = line; job.go = o.go; job.put = o.put; job.become = o.become; job.fade = fade;
+    job.join = join; job.part = part; job.grabbed = grabbed; job.lockUp = lockUp; job.putBack = putBack; job.open = open; job.shut = shut; job.thumb = thumb; job.shown = shown; job.pick = pick; job.witness = witness; job.forget = function () { job.known = []; job.clues = []; job.heard = null; }; job.tell = tip; job.line = line; job.go = o.go; job.put = o.put; job.become = o.become; job.fade = fade;
     job.near = function () { var w = side === 'thief' && !job.card && !job.pen && target(); return w ? w.p : null; };       // the work the button is about, for the label
     job.act = function () { return act; }; job.at = function () { return act === 'swap' || act === 'sketch' ? job.wanted.indexOf(target()) : act === 'paint' ? job.wanted.filter(function (w) { return w.copy && w.copy === WP.easel.now(); }).map(function (w) { return job.wanted.indexOf(w); })[0] : -1; };
     job.finish = function () { o.closeMap(); end('done', 0, null); next = null; hud(); };
