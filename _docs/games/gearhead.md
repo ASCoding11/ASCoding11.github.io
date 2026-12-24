@@ -290,7 +290,9 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     cheapest open one, else the next that waits for a reputation level, else the next Grand Cup) is always named
     with its price, and while you save for it with the time that takes at the present income (`core.timeTo`). The
     arrow goes there once you can pay. A race is only a suggestion: it has the arrow while there is no pad you can
-    pay for, and the list goes on without it. A goal done on a button and not in the town (the first upgrade, the
+    pay for, and the list goes on without it. A goal that only asks you to try something (drive, train, a gift box, sell or
+    restore a car …) goes by too, unpaid, once four pads from further down the list stand (`D.OBJ_GONE`, `outgrown` in
+    `core.js`): until December 2026 somebody who never drove still had "Drive your old Kettle, +$100" on day 11. A goal done on a button and not in the town (the first upgrade, the
     Staff panel, the gold button) makes that button pulse (`.here`, `goalButton`). The arrow and the chevrons lead
     round walls, on foot and at the wheel (`js/way.js`), and the metres are the length of that way. A job of today
     has the arrow on foot too (`jobPlace`). With nowhere else to go it leads to a gift box and shows a 🎁.

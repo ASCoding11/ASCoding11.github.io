@@ -1305,6 +1305,17 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     let paid = c.ev.length; c.S.cash = 1e5; assert.ok(c.buy('expand').ok); run(c, 1.2); assert.ok(c.S.obj > at('expand')); assert.ok(!c.ev.slice(paid).some(e => e.t === 'obj' && e.id === 'sprint'), 'skipped, not paid'); assert.ok(c.ev.slice(paid).some(e => e.t === 'obj' && e.id === 'expand'));
     const d = mk(); buildAll(d, 'parking'); d.S.obj = at('sprint'); d.S.races.sprint = { best: 60 }; run(d, 1.2); assert.ok(d.ev.some(e => e.t === 'obj' && e.id === 'sprint' && e.cash === 300)); assert.strictEqual(d.objective().id, 'expand');
   });
+  test('goals: something you never try goes by once four later pads stand, unpaid, and never sooner', () => {
+    const trys = ['upgrade', 'combo', 'drive', 'wake', 'gift', 'train', 'lucky', 'restore1', 'sell1', 'custom'];
+    D.OBJECTIVES.slice(0, at('aurora') + 1).forEach(o => { if (D.PADS.some(p => p.id === o.id) && o.id !== 'custom') assert.ok(!trys.includes(o.id), o.id); });   // ('custom' is to customize a car, in the studio of the same name)
+    trys.forEach(id => {
+      const later = D.OBJECTIVES.slice(at(id) + 1).filter(o => D.PADS.some(p => p.id === o.id)).map(o => o.id), c = mk(); c.S.staff.mechanic = 0; c.S.obj = at(id);
+      later.slice(0, D.OBJ_GONE - 1).forEach(p => { c.S.built[p] = 1; }); run(c, 1.2); assert.strictEqual(c.objective().id, id, id + ' with ' + (D.OBJ_GONE - 1));
+      const from = c.ev.length; c.S.built[later[D.OBJ_GONE - 1]] = 1; run(c, 1.2); assert.ok(c.S.obj > at(id), id + ' goes by'); assert.ok(!c.ev.slice(from).some(e => e.t === 'obj' && e.id === id), id + ' unpaid');
+    });
+    // a save stuck there for days comes out at a goal that fits it, in one go
+    const d = mk(); buildAll(d, 'tower'); d.S.obj = at('drive'); run(d, 2); assert.ok(d.S.obj >= at('cars3'), D.OBJECTIVES[d.S.obj].id);
+  });
   test('goals: from the contract on, a goal pays at least ten seconds of what the shop earns; the ones before it keep their own figure', () => {
     const o = id => D.OBJECTIVES[at(id)], c = mk(); assert.strictEqual(c.objCash(o('contract')), 800); assert.strictEqual(c.objCash(o('serve1')), o('serve1').cash);
     buildAll(c, 'hypershow'); run(c, 60); const r = c.steadyRate(), p = c.objCash(o('contract')); assert.ok(p > 800 && Math.abs(p / (r * D.OBJ_SECS) - 1) < 0.06, p + ' at ' + r + '/s'); assert.strictEqual(c.objCash(o('serve1')), o('serve1').cash, 'the opening is as it was');
