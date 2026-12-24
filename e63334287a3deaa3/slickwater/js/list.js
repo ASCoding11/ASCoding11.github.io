@@ -52,6 +52,7 @@
       city/props
       city/dining
       city/busstops
+      city/posts
       city/curbside
       city/fronts
       city/park

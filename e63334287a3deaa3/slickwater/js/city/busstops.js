@@ -12,10 +12,15 @@
   };
   function round(t, d) { var o = [], i = t.x0 / 256, j = t.z0 / 256; for (var a = -d; a <= d; a++) for (var b = -d; b <= d; b++) o = o.concat(G[(i + a) + '_' + (j + b)] || []); return o; }
   function walk(x, z) { var k = RP.City.kind(x, z); return k === 1 || k === 6 || k === 3 || k === 5 || k === 4; }
+  // is there room at a place, among this tile's things and trees?
+  U.free = function (t, S) {
+    var A = S.l, N = RP.Pool.N, T = RP.Pool.sets['tree ' + t.k]; return function (x, z, r) { var i, w; for (i = 0; i < A.length; i += N) if (Math.abs(A[i] - x) < 3 && Math.abs(A[i + 2] - z) < 3 && !/^(grate|hatch|bag|pipe|vent)/.test(RP.Pool.models[A[i + 7]].name) && Math.hypot(A[i] - x, A[i + 2] - z) < r + (/^(shelter|newsstand|subway|vault|kiosk)/.test(RP.Pool.models[A[i + 7]].name) ? 2.2 : 0.35)) return false; if (T) for (i = 0; i < T.n; i++) { w = i * N; if (Math.hypot(T.a[w] - x, T.a[w + 2] - z) < r + 0.4) return false; } return true; };
+  };
+  U.walk = walk;
   RP.Props.more.push(function (t, S) {
-    if (!G) return; var N = RP.Pool.N, C = t.props[3], T = RP.Pool.sets['tree ' + t.k], i;
+    if (!G) return; var C = t.props[3], i;
     if (C && C.length) { var L = round(t, 1), out = []; for (i = 0; i < C.length; i += 6) { var gone = L.some(function (p) { var dx = C[i] - p.x, dz = C[i + 2] - p.z, s = Math.sin(p.yaw), c = Math.cos(p.yaw), f = dx * s + dz * c, r = -dx * c + dz * s; return f > -LEN && f < 3.4 && r < 0.6 && r > -3.4; }); if (!gone) for (var j = 0; j < 6; j++) out.push(C[i + j]); } if (out.length < C.length) t.props[3] = new Float32Array(out); }
-    var A = S.l, n = A.length / N; function free(x, z, r) { var i, w; for (i = 0; i < A.length; i += N) if (Math.abs(A[i] - x) < 3 && Math.abs(A[i + 2] - z) < 3 && !/^(grate|hatch|bag|pipe|vent)/.test(RP.Pool.models[A[i + 7]].name) && Math.hypot(A[i] - x, A[i + 2] - z) < r + (/^(shelter|newsstand|subway|vault|kiosk)/.test(RP.Pool.models[A[i + 7]].name) ? 2.2 : 0.35)) return false; if (T) for (i = 0; i < T.n; i++) { w = i * N; if (Math.hypot(T.a[w] - x, T.a[w + 2] - z) < r + 0.4) return false; } return true; }
+    var free = U.free(t, S);
     t.stops = 0; (G[t.x0 / 256 + '_' + t.z0 / 256] || []).forEach(function (p) {
       var s = Math.sin(p.yaw), c = Math.cos(p.yaw);   // ahead (s, c), to the right (-c, s)
       function put(f, side, r) { for (var o = 0; o < 6; o += 0.4) { var x = p.x + s * f - c * (side + o), z = p.z + c * f + s * (side + o); if (walk(x, z) && walk(x + c * 0.4, z - s * 0.4)) return free(x, z, r) && RP.City.kind(x, z) !== 4 ? [x, z] : null; } return null; }
