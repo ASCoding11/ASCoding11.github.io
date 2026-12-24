@@ -236,6 +236,13 @@ to stop); the map is top right. Practice (offline) is the same match against 11 
 own clock that stops while paused. A slow frame is played in steps of at most 1/20 s (up to a quarter of a second),
 since the Drifter and the storm run on the clock.
 
+**The sound mix (December 2026):** sounds go into `sfxBus`, and wind, storm, thunder and the plane into `ambBus`; both feed
+`master` (the player's volume) and then a limiter that stops a big fight from crackling. New sounds connect to `sOut()` or
+`ambBus`, never straight to the speakers. A sound that happens somewhere is wrapped in `sndAt(point)` and `sndAt()`: it comes
+from that side of the camera, and is duller far off or behind you. Your own sounds stay in the middle. `vary` makes each shot,
+pump, bolt, build and break a little different. The **Sound volume** slider (menu and pause) is saved as `driftfall:vol`, 0 to 1,
+0.8 by default, which is the loudness the game had before; 0 is silent. Nothing about sound is sent to other players.
+
 **Keeping it smooth (November 2026 audit):** every shader is compiled while the page loads (`warmShaders`, with the
 hidden meshes shown for a moment; the storm wall's used to compile, and freeze a frame, the first time it closed
 in), and the minimap's island picture is drawn during the menu rather than on a match's first frame (it takes about

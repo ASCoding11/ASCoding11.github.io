@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.187.2', title: 'Battle Royale: hear where the shots come from', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Shots, building and reloads now come from the left or right, so you can tell where a fight is.',
+      'Anything far away or behind you sounds duller.',
+      'Set your own sound volume in the menu or while paused, all the way down to silent.',
+      'Each shot sounds a little different, and big fights stay clear.']},
     {date: '2026-12-24', version: '2.187.1', title: 'Boostball: Comet, Viper and Brick get their cleaner look back', kind: 'fix',
      cover: 'Cleaner cars', tags: ['Boostball'], items: [
       'Comet, Viper and Brick have their smooth, rounded shapes again.',
