@@ -666,5 +666,7 @@
 {"area": "downtown", "name": "Schermerhorn Row's slate roofs", "at": [1440, 30, 5700, 150, -15]},
 {"area": "eastside", "name": "The three glass pyramids beside the Chrysler Building", "at": [1122, 1.8, 240, 45, 12]},
 {"area": "eastside", "name": "The library with the green roof, Fifth Avenue at 40th", "at": [575, 1.8, 427, 90, 14]},
-{"end": "add your views above this line, one a line, each with a comma"}
+{"end": "add your views above this line, one a line, each with a comma"},
+{"area": "downtown", "name": "The old post office over the painted lot, Vesey Street", "at": [512, 1.7, 5512, 30, 12]},
+{"area": "downtown", "name": "The footbridge over Trinity Place", "at": [668, 1.7, 5948, 20, 10]}
 ]
