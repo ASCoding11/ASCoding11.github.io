@@ -85,7 +85,7 @@
 {"area": "downtown", "name": "City Hall", "at": [916, 1.7, 5270, 8, 10]},
 {"area": "downtown", "name": "The Municipal Building at the end of Chambers Street", "at": [930, 1.7, 5108, 92, 22]},
 {"area": "downtown", "name": "Woolworth and Broadway", "at": [806, 1.7, 5486, 352, 32]},
-{"area": "downtown", "name": "Brooklyn Bridge, the walk", "at": [1635, 31.6, 5394, 107, 5]},
+{"area": "downtown", "name": "Brooklyn Bridge, the walk", "at": [1635, 33.8, 5394, 107, 5]},
 {"area": "downtown", "name": "World Trade Center", "at": [505, 1.7, 5741, 345, 26]},
 {"area": "downtown", "name": "The Oculus", "at": [500, 1.7, 5610, 63, 12]},
 {"area": "downtown", "name": "Wall Street to Trinity", "at": [999.5, 1.7, 5982.3, 281, 8]},
@@ -865,5 +865,8 @@
 {"area": "villages", "name": "Gothic crown and arches, Varick at Dominick Street", "at": [282, 1.7, 4010, 240, 20]},
 {"area": "villages", "name": "Varick Street from Charlton Street, looking uptown", "at": [180, 1.7, 3812, 320, 18]},
 {"area": "downtown", "name": "The Seaport and the towers behind it, from the middle of the Brooklyn Bridge", "at": [2027.4, 44.7, 5536, 258.4, 2.2]},
+{"area": "midtown west", "name": "The music hall's corner", "at": [272, 2, -388, 28, 20]},
+{"area": "midtown east", "name": "Rockefeller Center from Fifth", "at": [578, 2, -364, 270, 16]},
+{"area": "downtown", "name": "The merry-go-round on Brooklyn's shore", "at": [2330, 4, 5420, 125, 3]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
