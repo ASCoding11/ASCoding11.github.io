@@ -3,7 +3,7 @@
 <pre id="out">running</pre>
 <script>
 var Q = new URLSearchParams(location.search), out = document.getElementById('out'), lines = [], good = 0, bad = 0, CT = [];
-var log = function () { lines.push([].map.call(arguments, function (a) { return typeof a === 'string' ? a : JSON.stringify(a); }).join(' ').slice(0, +Q.get('max') || 700)); out.textContent = lines.join('\n'); };
+var log = function () { lines.push([].map.call(arguments, function (a) { return typeof a === 'string' ? a : JSON.stringify(a); }).join(' ').slice(0, +Q.get('max') || 260)); out.textContent = lines.join('\n'); };
 console.log = log;
 window.__CTX = function (w) { return CT.filter(function (c) { return c.f && c.f.contentWindow === w; })[0]; };
 var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
@@ -23,7 +23,7 @@ function Page(o, ctx) {
   var key = function (t) { return async function (k) { var w = W(), code = k.length === 1 ? (/\d/.test(k) ? 'Digit' + k : 'Key' + k.toUpperCase()) : k; (w.document.activeElement || w.document.body).dispatchEvent(new w.KeyboardEvent(t, { key: k, code: code, bubbles: true, cancelable: true })); }; };
   P.keyboard = { down: key('keydown'), up: key('keyup') }; P.keyboard.press = async function (k) { await P.keyboard.down(k); await P.keyboard.up(k); };
   P.$ = async function (s) { return W().document.querySelector(s); };
-  P.open = async function (q) { var l = loaded(); f.src = '/e63334287a3deaa3/blacktie/?test&q=' + q; document.body.appendChild(f); await l; await P.waitForFunction('window.__ready'); return P; };
+  P.open = async function (q) { var l = loaded(); f.src = '/e63334287a3deaa3/blacktie/?test&q=' + q; document.body.appendChild(f); await l; await P.waitForFunction('window.__ready'); for (var i = 0; i < 160 && W().document.getElementById('ls'); i++) await sleep(50); return P; };
   return P;
 }
 var lib = { ok: ok, page: async function (b, o) { o = o || {}; var P = Page(o); if (o.init) P.c.init.push(typeof o.init === 'string' ? o.init : '(' + o.init + ')(' + JSON.stringify(o.arg) + ')'); return P.open((o.q || 'low') + (o.query || '')); },
