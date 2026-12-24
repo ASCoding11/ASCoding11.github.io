@@ -223,7 +223,7 @@ What each part of the site is, in the order it was written.
 - `terms/` [notes](_docs/site/terms.md): the Terms of use, a plain reading page like About, linked from the footer of every public page next to the privacy policy and from the top of `privacy.html`
 - `contact/` [notes](_docs/site/contact.md): the contact page, linked from the footer of every public page, from About and from the privacy policy
 - **Faster opens** [notes](_docs/site/faster-opens.md): `prefetch.js`, the card pictures and `.github/scripts/previews.py`
-- **Typed game addresses** [notes](_docs/site/typed-game-addresses.md): ascoding11.com/<name> opens a game (`404.html`)
+- **Game addresses** [notes](_docs/site/typed-game-addresses.md): every game's own address, ascoding11.com/<name> (`404.html`)
 - `404.html` [notes](_docs/site/404.md): the "Page not found" page
 - `docket/` [notes](_docs/site/docket.md): Docket, a study planner for Canvas students
 - `prompted/` [notes](_docs/site/prompted.md): Prompted, a supplemental essay tracker for college applicants

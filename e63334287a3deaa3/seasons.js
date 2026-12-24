@@ -29,8 +29,8 @@
  * changes size, so the moving canvas still only draws a few dozen small sprites a frame. The scene keeps to the empty
  * margins either side of the page's column where there are any, and shrinks into the corners where there aren't
  * (phones). Everything is drawn in code: no image files. It takes no space,
- * ignores the pointer, pauses when the tab is hidden or a game covers the page, runs at 30 fps on phones, and with
- * prefers-reduced-motion shows the tint and a few still shapes only.
+ * ignores the pointer, pauses when the tab is hidden or a game covers the page, runs at 30 fps on phones and on
+ * computers that can't keep up, and with prefers-reduced-motion shows the tint and a few still shapes only.
  *
  * A small 🍂 / 🌴 / ❄ button in the footer turns it all off (or back on) for this browser: localStorage "season:off" = "1".
  * Testing: add ?season=fall, ?season=sunset, ?season=holiday (winter with the holidays), ?season=winter (winter without them) or
@@ -954,9 +954,13 @@
     g.setTransform(dpr,0,0,dpr,0,0);drawGround(g);g.globalAlpha=1;
   }
 
+  // Computers get every frame until one can't keep up (frames over 22 ms for a second and a half); then 30 a second, like phones.
+  var easy=false,seen=0,gap=16,slowFor=0;
   function frame(now){
     raf=requestAnimationFrame(frame);
-    if(phone&&now-last<31)return;
+    var d=now-seen;seen=now;
+    if(!phone&&!easy&&d>0&&d<1000){gap+=(d-gap)*.05;slowFor=gap>22?slowFor+d:0;if(slowFor>1500)easy=true}
+    if((phone||easy)&&now-last<31)return;
     var dt=Math.min(.05,(now-last)/1000);last=now;
     step(dt);draw();
   }
