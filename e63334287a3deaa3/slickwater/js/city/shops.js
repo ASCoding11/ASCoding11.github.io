@@ -385,7 +385,7 @@
     // the green and white house at 49th, the two old stores at 37th (midwest4.js, mideast-5th.js)
     [567.41, -294.72, 567.36, -315.98, 5, 0, 0.84, 0.4, 4, 0.05, 0, [], 'boutique jewelry cafe', 5.1],
     [567.97, 664.55, 567.77, 644.8, 3, 0, 0.76, 0.4, 3.9, 0.12, 0, [], 'cosmetics clothes shoes', 4.95],
-    [596.98, 643.83, 597.02, 680.72, 6, 0.3, 0.64, 0.4, 3.9, 0.06, 0, [2], 'furniture clothes cafe', -4.95],
+    [596.98, 643.83, 597.02, 680.72, 6, 0.3, 0.64, 0.4, 3.9, 0.06, 0, [2], 'furniture bank cafe', -4.95],
     // the old department store at 38th Street, to both sides of its arch (midwest3.js, fifth424)
     [570.2, 544.9, 570.2, 528.7, 3, 0, 0.77, 0.64, 4.12, 0.14, 0, [], 'boutique'], [570.2, 518.3, 570.2, 502.1, 3, 0, 0.77, 0.64, 4.12, 0.14, 0, [], 'leather clothes'],
     // the one at 34th, a university and a library now: books and pictures between its columns (mideast-5th.js, fifth365)

@@ -136,6 +136,7 @@
       var m = o.material; if (done.indexOf(m) >= 0) return; done.push(m);
       if (low) { m.normalMap = null; if (jobs.indexOf(m.map) < 0) jobs.push(m.map); }
       m.map.anisotropy = low ? 2 : 6; if (m.normalMap) m.normalScale.set(1, 1);
+      m.userData.near = name !== 'agent' && !low;
       if (hair) shadeHair(m); else shade(m);
     });
     TEMPLATES[name] = root;
@@ -146,13 +147,15 @@
   // tint). Skin gets a little sheen and a warm edge where the light falls off, so a face does not look like painted
   // plastic; cloth a soft sheen in the sky's colour where it turns away from the eye, so a black suit keeps its shape
   // (lapels, sleeves, the line of the back) instead of being one dark cut-out; shoes, belts and visors their shine.
+  // (near: whoever comes between the camera and the player dissolves instead of filling the screen; on Low they are hidden, AI.frame)
+  var NEAR = [1.0, 2.4];
   function shade(m) {
-    m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) };
+    var near = m.userData.near ? RP.NEAR_FADE_GLSL(NEAR[0], NEAR[1]) : ''; m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) };
     m.onBeforeCompile = function (sh) {
       sh.uniforms.uRim = RP.R.rimU; sh.uniforms.uTint = m.userData.tint;
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
       sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; varying vec4 vMat;\n' + sh.fragmentShader
-        .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);')
+        .replace('#include <map_fragment>', near + '\n#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);')
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(roughnessFactor, 0.1, vMat.z);')
         .replace('#include <lights_fragment_end>', [
           '#include <lights_fragment_end>',
@@ -165,24 +168,24 @@
           '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55; }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, vMat.z), vMat.y));');
     };
-    m.customProgramCacheKey = function () { return 'rp-person'; };
+    m.customProgramCacheKey = function () { return near ? 'rp-person-near' : 'rp-person'; };
   }
   // Hair is a few layers of cut-out cards. They are lit as one round head of hair: the mesh carries normals pointing out
   // of the skull, which must not flip on a card seen from behind. And they cast no shadow, because at a shadow map's
   // resolution each card drew a hard black patch on the next one and on the forehead (the head under them still does).
   function shadeHair(m) {
-    m.alphaTest = 0.36; m.roughness = 0.7; m.envMapIntensity = 0.3; m.alphaToCoverage = !!(RP.R.q && RP.R.q.msaa);
+    var near = m.userData.near ? RP.NEAR_FADE_GLSL(NEAR[0], NEAR[1]) : ''; m.alphaTest = 0.36; m.roughness = 0.7; m.envMapIntensity = 0.3; m.alphaToCoverage = !!(RP.R.q && RP.R.q.msaa);
     m.onBeforeCompile = function (sh) {
-      sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
+      sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', near + '\n#include <map_fragment>').replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35; material.specularF90 = 0.12;');   // (a flat card's glancing sheen is what turned dark hair grey)
     };
-    m.customProgramCacheKey = function () { return 'rp-hair'; };
+    m.customProgramCacheKey = function () { return near ? 'rp-hair-near' : 'rp-hair'; };
   }
   // the same body with its clothes in another colour (one material per body and tint, shared by everyone wearing it)
   var TINTED = {};
   function tinted(name, m, hex) {
     var k = name + hex; if (TINTED[k]) return TINTED[k];
-    var c = m.clone(); c.userData = { tint: { value: RP.col(hex) } }; shade(c); return (TINTED[k] = c);
+    var c = m.clone(); c.userData = { tint: { value: RP.col(hex) }, near: m.userData.near }; shade(c); return (TINTED[k] = c);
   }
 
   // ------------------------------------------------------------------ bone helpers
@@ -516,7 +519,9 @@
     if (this._idleAsk === name) return; this._idleAsk = name;
     var n = name === 'chat' ? CHAT[this.sex][Math.floor(Math.random() * CHAT[this.sex].length)] : name;
     this._ovs.forEach(function (o) { o.to = 0; });
-    if (n && A.clips[n]) this._ovs.push({ c: A.clips[n], t: name === 'chat' ? Math.random() * A.clips[n].dur : 0, w: fade === 0 ? 1 : 0, to: 1, rate: 1 / Math.max(0.05, fade || 0.35) });
+    // (cowering: right down on the heels, knees together, and the captured arms over the head on top of that)
+    var up = n === 'cower' && A.clips.hide ? A.clips.cower : null, c = up ? A.clips.hide : A.clips[n];
+    if (n && c) this._ovs.push({ c: c, up: up, t: name === 'chat' || up ? Math.random() * c.dur : 0, w: fade === 0 ? 1 : 0, to: 1, rate: 1 / Math.max(0.05, fade || 0.35) });
   };
   AP.move = function (name, o) {
     if (name === 'gunWhip' && this.held && !this.held.userData.oneHand && !this.held.userData.oneHandMelee) name = 'gunButt';
@@ -945,7 +950,10 @@
       if (iw * set[0] > 0.001) A.add(P, A.sample(A.clips[this._idleN] || A.clips.idle, this._idleT, T1), iw * set[0]);
       if (iw * set[1] > 0.001) A.add(P, A.sample(A.clips.aimIdle, this._idleT, T1), iw * set[1]);
       if (iw * set[2] > 0.001) A.add(P, A.sample(A.clips.crouch, this._idleT, T1), iw * set[2]);
-      for (i = 0; i < ov.length; i++) A.add(P, A.sample(ov[i].c, ov[i].t, T1), (1 - mW) * ov[i].w / Math.max(1, ot));
+      for (i = 0; i < ov.length; i++) {
+        A.sample(ov[i].c, ov[i].t, T1); if (ov[i].up) mixUpper(T1, A.sample(ov[i].up, ov[i].t, T2), 1);
+        A.add(P, T1, (1 - mW) * ov[i].w / Math.max(1, ot));
+      }
     }
     if (mW > 0.001) for (i = 0; i < gl.length; i += 2) A.add(P, A.sample(gl[i], this.phase * gl[i].dur, T1), gl[i + 1] * mW);
     A.norm(P);

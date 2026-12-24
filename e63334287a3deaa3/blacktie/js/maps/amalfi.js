@@ -232,7 +232,7 @@
       if (r === COAST && a[0] > 455 && b[0] < 484) return false;                    // the belvedere has its own
       if (r === COAST && a[0] > 997 && b[0] < 1023) return false;                   // so has the bus lay-by
       if (r === COAST && a[0] >= 1252 && a[0] < 1630) return a[0] < 1340 || a[0] > 1545;   // houses line the road round the bowl
-    }, stop: function (x, z) { return Math.hypot(x - 1458, z + 56) < 9.5; } });
+    }, stop: function (x, z) { return Math.hypot(x - 1458, z + 56) < 9.5 || (x < -133.6 && x > -153 && z > 5 && z < 23); } });   // (the piazzetta; the villa's forecourt: K.forecourt)
 
     K.laidOut({ x0: 4, z0: -58, x1: 78, z1: 20 }, early(PADS), early(ROADS)); K.laidOut({ x0: -8, z0: -66, x1: 18, z1: -44 }, early(PADS), early(ROADS)); K.laidOut({ x0: 842, z0: -34, x1: 872, z1: 18 }, early(PADS), early(ROADS));
     buildPiazza();
@@ -267,11 +267,13 @@
       skip: function (x, z, h) { return (terrAt(x, z) > 0.25 && h > 7) || (x > -206 && x < -130 && z > 5 && z < 75) || (Math.abs(x) < 62 && z > 10) || (Math.abs(x - 1420) < 80 && z > 0) || (Math.abs(x - 880) < 19 && z > -56 && h < 6); },
       wild: function (x, z) { return (x < -70 || x > 100) && Math.abs(x - 1420) > 92 && Math.abs(x + 178) > 16 && z < 200; },
       green: function (x, z, h) { return M.clamp(0.25 + M.noise2(x * 0.02 + 3, z * 0.02) * 0.9, 0, 1) * (h > 6 ? 1 : 0.2); },
+      clear: function (x, z, r) { return x + r > -196 && x - r < -138.2 && z + r > 5.75 && z - r < 60; },   // (the villa's garden: they came through its wall)
       onStone: function (x, z, s, top) { reef.push(x, z, s, top); } });
     RP.Far.dress(reef);
     buildGreen();
-    K.growClimbers(); B.finish(); RP.Flora.finish();
+    K.growClimbers(); B.finish(); RP.Flora.finish(); RP.Grass.build();
     RP.map.lamps = K.LAMPS.slice(); RP.map.rooms = K.ROOMS.slice();
+    RP.map.lit = { x: -194, y: 19, z: 2, nx: 136, ny: 24, nz: 136 };   // where lamps light things after sunset: the villa and its grounds, in cells of half a metre (lamplight.js)
     W.buildNav(1);
     W.buildCover();
     RP.map.hf = hf; RP.map.seaBed = RP.Far.depths(hf);
@@ -288,7 +290,7 @@
     // Villa Calcara's estate is marked occupied only to keep houses off it: inside its walls the garden is a watered
     // lawn (it read as grey trodden earth), and outside them the headland keeps its own scrub
     var villa = x > -204 && x < -132 && z > 7 && z < 73;
-    if (x > -196.5 && x < -137.5 && z > 5.5 && z < 66) { lawn = 1; veg = 1; dry = 1; }
+    if (x > -196.5 && x < -137.5 && z > 5.5 && z < 66) { lawn = 1; veg = 1; }   // (where it gets steep the headland's own rock shows)
     else if (occ && !villa) { r = 0.98; g = 0.94; b = 0.88; veg = 0.12; }
     else if (te > 0.3 && h > 9) { veg = 0.7; dry = z > coast0(x) - OFF - 72 ? 0 : 1; }   // (lower down the walls are real)
     else {
@@ -519,25 +521,25 @@
     K.occMark(-168, 40, 70, 64, 0, 0);
     // the house: hollow ground floor with rooms (hall, salon, study), solid upper floor and roof terrace
     var hx0 = -182, hx1 = -158, hz0 = 18, hz1 = 36, t = 0.4, fh = 3.6, wc = C('#ebbd9d');
-    function hw(x0, z0, x1, z1) {   // straight wall with collision
+    function hw(x0, z0, x1, z1, inner) {   // straight wall with collision (inner: its ends are behind the rooms' panelling, so they aren't drawn: seen exactly edge-on they shone through as a hairline)
       var L = Math.hypot(x1 - x0, z1 - z0), yaw = Math.atan2(x1 - x0, z1 - z0) + Math.PI / 2;
-      B.box('aged', (x0 + x1) / 2, y - 0.6, (z0 + z1) / 2, L, fh + 0.6, t, yaw, { col: wc, collide: 'plaster', kind: 'wall', uvs: 3, cover: true, cls: 'shell' });
+      B.box('aged', (x0 + x1) / 2, y - 0.6, (z0 + z1) / 2, L, fh + 0.6, t, yaw, { col: wc, collide: 'plaster', kind: 'wall', uvs: 3, cover: true, cls: 'shell', noEnds: inner });
     }
     B.box('stone', (hx0 + hx1) / 2, y - 6, (hz0 + hz1) / 2, hx1 - hx0, 6.05, hz1 - hz0, 0, { col: C('#cfc3ae'), collide: 'stone', uvs: 1.5, cls: 'shell', topMat: 'tiles', topUvs: 1.5, topCol: C('#d8d2c4') });   // floor
     // south front (toward the terrace): three tall French doors open onto the party
     var doors = [-176, -170, -164];
     var xs = [hx0].concat([].concat.apply([], doors.map(function (d) { return [d - 1, d + 1]; }))).concat([hx1]);
     for (i = 0; i < xs.length; i += 2) hw(xs[i], hz1, xs[i + 1], hz1);
-    doors.forEach(function (d) { B.box('aged', d, y + 2.6, hz1, 2, fh - 2.6, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell' }); });
+    doors.forEach(function (d) { B.box('aged', d, y + 2.6, hz1, 2, fh - 2.6, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell', noEnds: true }); });
     // north wall with a service door at x -164; west and east walls
     hw(hx0, hz0, -165.2, hz0); hw(-162.8, hz0, hx1, hz0);
-    B.box('aged', -164, y + 2.4, hz0, 2.4, fh - 2.4, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell' });
+    B.box('aged', -164, y + 2.4, hz0, 2.4, fh - 2.4, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell', noEnds: true });
     hw(hx0, hz0, hx0, hz1); hw(hx1, hz0, hx1, 25.8); hw(hx1, 28.2, hx1, hz1);   // east door at z 27
-    B.box('aged', hx1, y + 2.4, 27, t, fh - 2.4, 2.4, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell' });
+    B.box('aged', hx1, y + 2.4, 27, t, fh - 2.4, 2.4, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell', noEnds: 'z' });
     // interior: the study in the north-west corner (x -182..-172, z 18..26) with a door from the hall
-    hw(-172, hz0, -172, 23.8); hw(-182, 26, -175.4, 26); hw(-173.4, 26, -172, 26);
-    B.box('aged', -172, y + 2.4, 24.9, t, fh - 2.4, 2.2, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell' });
-    B.box('aged', -174.4, y + 2.4, 26, 2, fh - 2.4, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell' });
+    hw(-172, hz0, -172, 23.8, true); hw(-182, 26, -175.4, 26, true); hw(-173.4, 26, -172, 26, true);
+    B.box('aged', -172, y + 2.4, 24.9, t, fh - 2.4, 2.2, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell', noEnds: 'z' });
+    B.box('aged', -174.4, y + 2.4, 26, 2, fh - 2.4, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell', noEnds: true });
     // ceiling and the solid upper floor, cornice, roof terrace parapet
     B.box('aged', (hx0 + hx1) / 2, y + fh, (hz0 + hz1) / 2, hx1 - hx0 + 0.4, 3.6, hz1 - hz0 + 0.4, 0, { col: wc, collide: 'plaster', kind: 'house', cls: 'shell', uvs: 3, topMat: 'paving' });
     B.box('aged', (hx0 + hx1) / 2, y - 0.6, (hz0 + hz1) / 2, hx1 - hx0 + 0.4, 7.8, hz1 - hz0 + 0.4, 0, { col: wc, uvs: 3, cls: 'far', topCol: C('#c08a6c') });
@@ -547,6 +549,14 @@
     var cx = (hx0 + hx1) / 2, cz = (hz0 + hz1) / 2, top = y + fh * 2 + 0.3, trimC = C('#f4efe4');
     var bx0 = hx0 - t / 2, bx1 = hx1 + t / 2, bz0 = hz0 - t / 2, bz1 = hz1 + t / 2;
     B.box('stucco', cx, y + fh * 2, cz, hx1 - hx0 + 0.9, 0.3, hz1 - hz0 + 0.9, 0, { col: trimC, ao: 0, cls: 'shell', uvs: 3, topMat: 'paving', topCol: C('#c98d6a'), topUvs: 1.2, collide: 'stone', kind: 'floor' });
+    // the insides of the upper floor. Nobody sees them, but shadows are drawn from the faces turned away from the sun: without these
+    // it shone through that floor, and in along the ceiling of the rooms below. And down the middle of the three outer walls it
+    // ever shines on: their inner faces alone stand too close to the plaster beside them, and a strip of sun ran down the rooms' corners
+    function core(x0, z0, x1, z1, y0, y1) { B.quad(B.bucket('lime', cx, cz, 'shell'), V3(x0, y0, z0), V3(x1, y0, z1), V3(x1, y1, z1), V3(x0, y1, z0), [0, 0, 1, 0, 1, 1, 0, 1], C('#ffffff')); }   // (it looks to the left as you go from the first end to the second)
+    [[hx0, hz1, hx0, hz0], [hx1, hz0, hx1, hz1], [hx0, hz0, hx1, hz0], [hx1, hz1, hx0, hz1]].forEach(function (q) { core(q[0], q[1], q[2], q[3], y + fh, y + fh * 2); });
+    core(hx0, hz1, hx0, hz0, y, y + fh); [[hz0, 25.8, 0], [25.8, 28.2, 2.4], [28.2, hz1, 0]].forEach(function (q) { core(hx1, q[0], hx1, q[1], y + q[2], y + fh); });
+    for (i = 0; i < xs.length - 1; i++) core(xs[i + 1], hz1, xs[i], hz1, y + (i % 2 ? 2.6 : 0), y + fh);
+    B.quad(B.bucket('lime', cx, cz, 'shell'), V3(hx0, y + fh * 2, hz0), V3(hx1, y + fh * 2, hz0), V3(hx1, y + fh * 2, hz1), V3(hx0, y + fh * 2, hz1), [0, 0, 1, 0, 1, 1, 0, 1], C('#ffffff'));
     K.balustrade(bx0, bz1, bx1, bz1, top, { h: 0.9, noCol: true }); K.balustrade(bx0, bz0, bx1, bz0, top, { h: 0.9, noCol: true });
     K.balustrade(bx0, bz0, bx0, bz1, top, { h: 0.9, noCol: true, noEnds: true }); K.balustrade(bx1, bz0, bx1, bz1, top, { h: 0.9, noCol: true, noEnds: true });
     var shx = -178.6, shz = 27, domeG = K.villaDome || (K.villaDome = K.quiet(function () { return new T.SphereGeometry(0.5, 24, 7, 0, Math.PI * 2, 0, Math.PI / 2); }));
@@ -569,8 +579,8 @@
       var X = q[0], Z = q[1], sx = q[2], sz = q[3];
       for (var c = 0; c < 16; c++) {   // (the blocks stop short of the end shutters: 0.6 m in on the long faces, 0.45 m on the short)
         var yb = y - 0.6 + c * 0.475, l1 = c % 2 ? 0.32 : 0.55, l2 = c % 2 ? 0.42 : 0.26;
-        B.box('stone', X + sx * (0.04 - l1) / 2, yb, Z + sz * 0.01, l1 + 0.04, 0.44, 0.06, 0, { col: qc, ao: 0, cls: 'detail', uvs: 1.5 });
-        B.box('stone', X + sx * 0.01, yb, Z - sz * (0.02 + l2) / 2, 0.06, 0.44, l2 - 0.02, 0, { col: qc, ao: 0, cls: 'detail', uvs: 1.5 });
+        B.box('stone', X + sx * (0.04 - l1) / 2, yb, Z + sz * 0.01, l1 + 0.04, 0.44, 0.06, 0, { col: qc, ao: 0, cls: 'detail', uvs: 1.5, bottom: c > 3 });
+        B.box('stone', X + sx * 0.01, yb, Z - sz * (0.02 + l2) / 2, 0.06, 0.44, l2 - 0.02, 0, { col: qc, ao: 0, cls: 'detail', uvs: 1.5, bottom: c > 3 });
       }
     });
     K.keepDraws(0, function () { K.villaFront(cx, cz, hx1 - hx0 + 0.4, hz1 - hz0 + 0.4, y, fh, [-6, 0, 6], '#ebbd9d'); }, 0.61);   // windows, doors, balcony, mouldings: landmarks.js
@@ -581,7 +591,7 @@
     var brass = C('#b08a3e');
     B.box('lime', cx, y + fh - 0.05, cz, hx1 - hx0 - 0.3, 0.05, hz1 - hz0 - 0.3, 0, { col: C('#e9e0cd'), ao: 0, uvs: 3, cls: 'shell', bottom: true, noTop: true, noSides: true });
     K.keepDraws(0, function () { K.villaRooms(y + 0.05, fh - 0.1); }, 0.43);
-    [[-168, 31.75, 0.65, 0.33, 0.4, 'wood'], [-160.6, 32.75, 1.1, 0.85, 1.0, 'wood'], [-181.25, 29.2, 0.45, 0.5, 0.85, 'cloth'], [-181.25, 32.8, 0.45, 0.5, 0.85, 'cloth'], [-181.42, 31, 0.3, 0.45, 0.7, 'wood'], [-158.5, 22.2, 0.24, 0.75, 0.9, 'wood'], [-167.1, 18.75, 0.2, 0.2, 1.5, 'stone'], [-160.8, 18.75, 0.2, 0.2, 1.5, 'stone'], [-173.6, 18.55, 0.65, 0.25, 0.9, 'wood'], [-167.3, 26, 0.27, 0.27, 3.5, 'stone'], [-162.4, 26, 0.27, 0.27, 3.5, 'stone'], [-167.1, 33.35, 0.75, 0.28, 0.48, 'cloth'], [-166.2, 22.3, 0.5, 0.5, 0.78, 'wood'], [-159.05, 19.1, 0.25, 0.25, 0.9, 'stone'], [-159.1, 34.95, 0.25, 0.25, 0.9, 'stone'], [-181, 27, 0.25, 0.25, 0.9, 'stone'], [-181, 35, 0.25, 0.25, 0.9, 'stone'], [-171.1, 27, 0.25, 0.25, 0.9, 'stone'], [-174, 21.9, 0.45, 0.45, 0.85, 'cloth']].forEach(function (q) {
+    [[-168, 31.75, 0.65, 0.33, 0.4, 'wood'], [-160.6, 32.75, 1.1, 0.85, 1.0, 'wood'], [-181.25, 29.2, 0.45, 0.5, 0.85, 'cloth'], [-181.25, 32.8, 0.45, 0.5, 0.85, 'cloth'], [-181.42, 31, 0.3, 0.45, 0.7, 'wood'], [-158.5, 22.2, 0.24, 0.75, 0.9, 'wood'], [-167.1, 18.75, 0.2, 0.2, 1.5, 'stone'], [-160.8, 18.75, 0.2, 0.2, 1.5, 'stone'], [-173.6, 18.55, 0.65, 0.25, 0.9, 'wood'], [-167.3, 26, 0.27, 0.27, 3.5, 'stone'], [-162.4, 26, 0.27, 0.27, 3.5, 'stone'], [-167.1, 33.35, 0.75, 0.28, 0.48, 'cloth'], [-166.2, 22.3, 0.5, 0.5, 0.78, 'wood'], [-159.05, 19.1, 0.25, 0.25, 0.9, 'stone'], [-159.1, 34.95, 0.25, 0.25, 0.9, 'stone'], [-181, 27, 0.25, 0.25, 0.9, 'stone'], [-181, 35, 0.25, 0.25, 0.9, 'stone'], [-171.1, 27, 0.25, 0.25, 0.9, 'stone'], [-174, 21.9, 0.45, 0.45, 0.85, 'cloth'], [-158.85, 30.1, 0.1, 0.1, 1.6, 'metal']].forEach(function (q) {
       W.addBox({ x: q[0], z: q[1], y0: y, y1: y + q[4], hx: q[2], hz: q[3], yaw: 0, mat: q[5], cover: false, kind: 'furniture', see: true });
     });
     // the study desk (the objective): a top on two pedestals of drawers, a green-shaded brass lamp, a chair behind it
@@ -598,7 +608,7 @@
     B.box('metal', -178.75, y + 0.82, 20.0, 0.022, 0.26, 0.022, 0, { col: brass, ao: 0, cls: 'detail' });
     B.box('paint', -178.75, y + 1.06, 20.06, 0.3, 0.09, 0.15, 0, { col: C('#2f6b4a'), ao: 0, cls: 'detail' });
     B.box('lamp', -178.75, y + 1.045, 20.06, 0.24, 0.015, 0.1, 0, { cls: 'flat', ao: 0, bottom: true });
-    K.LAMPS.push(V3(-178.7, y + 1.0, 20.2));
+    K.light(-178.7, y + 1.0, 20.2, 'desk');
     B.box('paint', -178, y + 0.42, 19.3, 0.5, 0.06, 0.48, 0, { col: C('#2f4a3a'), ao: 0, cls: 'detail', bottom: true });   // chair: seat, back, legs
     B.box('paint', -178, y + 0.48, 19.08, 0.5, 0.55, 0.05, 0, { col: C('#2f4a3a'), ao: 0, cls: 'detail' });
     [[-0.21, -0.2], [0.21, -0.2], [-0.21, 0.2], [0.21, 0.2]].forEach(function (l) { B.box('timber', -178 + l[0], y, 19.3 + l[1], 0.045, 0.42, 0.045, 0, { col: dk2, ao: 0, cls: 'detail', noTop: true }); });
@@ -695,7 +705,7 @@
     // (the booth stands inside the gateway on its south side, on level ground and clear of the pool)
     B.box('aged', -142.8, by, 11.6, 2.2, 2.6, 2.2, 0, { col: C('#efe6d6'), collide: 'plaster', cover: true, kind: 'booth', cls: 'shell', uvs: 3 });
     B.geo('roof', K.hipGeo(2.8, 2.8, 0.8), -142.8, by + 2.6, 11.6, 0, 1, 1, 1, C('#ffffff'), { cls: 'shell' });
-    K.lamp(-136, 8.6, null); K.lamp(-136, 17.4, null);
+    K.lamp(-136, 8.6, null); K.lamp(-137.1, 18.2, null);
     // gardens inside the walls: cypress avenue, umbrella pines, hedges (block sight), lemon trees
     for (i = 0; i < 6; i++) { K.tree('cypress', -192, 10 + i * 4.4); }
     K.tree('pine', -150, 12); K.tree('pine', -186, 66); K.tree('pine', -142, 52);
@@ -706,7 +716,7 @@
       var hb = Math.min(W.terrainH(hx2 - 2, 11.6), W.terrainH(hx2 + 2, 11.6), W.terrainH(hx2, 12.4)) - 0.25;
       K.hedge(hx2, hb, 12, 4.4, 1.25, 1.0, 0); K.skip(i ? 2 : 6);   // (6: the first of the old hedges also made its shape)
     }
-    K.keepDraws(0, function () { K.villaGarden(y); }, 0.29);
+    K.keepDraws(0, function () { K.forecourt(y); K.villaGarden(y); }, 0.29);
     // things to hide behind where the grounds are open. On the terrace: flowers in stone troughs between the doors and at
     // the head of the cliff steps, a lemon tree in a stone bed where two of the inlaid bands cross. On the lawns: more of
     // the clipped hedge. By the service gate, inside and out: the caterers' delivery, still in its crates
@@ -720,7 +730,7 @@
       K.crate(-166.9, 2.5, 0.1, 1.1, null, g(-166.9, 2.5)); K.crate(-165.7, 2.2, -0.24, 1.0, '#8f7253', g(-165.7, 2.2)); K.box(-166.85, 2.45, g(-166.9, 2.5) + 1.1, 0.35, '#e9c93a', 1);
       K.crate(-175.2, 8.4, -0.08, 1.05, '#8f7253', g(-175.2, 8.4)); K.crate(-176.4, 8.2, 0.2, 1.1, null, g(-176.4, 8.2)); K.box(-174.2, 8.5, g(-174.2, 8.5), 1.3, '#e9c93a', 2);
     }, 0.47);
-    [[-153.5, 37.6], [-146.5, 37.8], [-141, 37.6], [-141, 14.5]].forEach(function (t) { K.tree('lemon', t[0], t[1], y); });   // round the pool, not in it
+    [[-153.5, 37.6], [-146.5, 37.8], [-141, 37.6], [-147.2, 8.1]].forEach(function (t, i) { K.tree('lemon', t[0], t[1], i < 3 ? y : null); });   // round the pool, not in it; by the forecourt
     // lemon terraces below the villa (stealth route): dry-stone retaining walls and pergolas
     // the upper terrace (20 m): a grove of nine lemons under a pergola of chestnut poles, west of the stair path's last
     // flight up to the service gate. (It used to run through the garden wall, with a retaining wall buried in the lawn.)

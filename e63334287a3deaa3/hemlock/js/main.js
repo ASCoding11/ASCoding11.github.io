@@ -126,7 +126,7 @@
     const roster = [{ id: 'me', name: name || 'Contender', color: M.COLORS[0], owned: true, local: true, look: HK.settings.look }];
     for (let i = 0; i < n; i++) roster.push({ id: 'bot' + i, name: names[i], color: M.COLORS[(i + 1) % M.COLORS.length], bot: true, owned: true, skill: HK.botSkill(r()) });
     const skip = HK.params.has('t') ? +HK.params.get('t') : 0;
-    M.start({ seed, roster, t0: HK.now() + (skip ? -skip : T.COUNTDOWN) * 1000, isHost: true, mode: 'solo' });
+    M.start({ nw: true, seed, roster, t0: HK.now() + (skip ? -skip : T.COUNTDOWN) * 1000, isHost: true, mode: 'solo' });
     G.lastName = name;
     enter();
   };

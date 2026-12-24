@@ -71,7 +71,7 @@
         M.obj('ca', 'Sink the cruiser', { optional: true, marker: () => U.byTag('ca').filter(s => s.alive) });
         if (!U.byTag('ca').length) M.done('ca'); else M.when(() => U.alive('ca') === 0, () => { M.done('ca'); M.say('Hale', 'The cruiser is going over!'); });
         // she scrambles what she has left the first time she is hit
-        M.when(() => had.hp < had.maxHp - 60 && !M.flags.scramble, () => { M.flags.scramble = 1; M.say('Hale', 'She is launching! Two more Wraiths off her deck!'); M.bandits({ n: 2, kind: 'ejet', pos: had.toWorld(0, had.deckY + 60, 160), dir: had.dir, tag: 'cap2', home: had.pos, skill: 1.1 }); });
+        M.when(() => had.alive && had.hp < had.maxHp - 60 && !M.flags.scramble, () => { M.flags.scramble = 1; M.say('Hale', 'She is launching! Two more Wraiths off her deck!'); M.bandits({ n: 2, kind: 'ejet', pos: had.toWorld(0, had.deckY + 60, 160), dir: had.dir, tag: 'cap2', home: had.pos, skill: 1.1 }); });
         if (cp < 2) M.when(() => had.alive && had.hp < had.maxHp * 0.5, () => { M.say('Heron One', 'She is burning from end to end and still under way. Hit her again!'); M.checkpoint(2, { hadrunHp: had.hp }); });
         // the first wave spent and she still floats: the second wave comes
         M.when(() => loaded(herons) === 0 && had.alive && !M.flags.second, () => {
@@ -90,8 +90,13 @@
       else {
         cap(3, 'ejet', new V3(300, 1300, -600)); cap(3, 'raider', new V3(-500, 1000, 300));
         M.say('Hale', 'Whistler flight, burners. The Herons are two minutes behind us: her fighters have to be gone by then.');
-        M.when(() => P.pos.distanceTo(had.pos) < 7000, () => M.say('Hale', 'There she is, against the sun. Wraiths coming up!'));
-        M.when(() => U.alive('cap') === 0, () => { M.done('cap'); M.say('Heron One', 'That is a clear sky. Herons running in. Thank you, Whistler.'); M.checkpoint(1, { hadrunHp: had.hp }); });
+        M.when(() => had.alive && P.pos.distanceTo(had.pos) < 7000, () => M.say('Hale', U.byTag('cap').some(e => e.jet && e.alive) ? 'There she is, against the sun. Wraiths coming up!' : 'There she is, against the sun.'));
+        // (she may be sunk before her fighters are: then nobody is running in any more)
+        M.when(() => U.alive('cap') === 0, () => {
+          M.done('cap'); const h = live(herons)[0], who = h ? h.name : 'Resolute';
+          if (!had.alive) { M.say(who, h ? 'That is the last of her fighters too. The Herons are going home. Thank you, Whistler.' : 'That is the last of her fighters too. Come home, Whistler.'); return; }
+          M.say(who, loaded(herons) ? 'That is a clear sky. Herons running in. Thank you, Whistler.' : 'That is a clear sky. Thank you, Whistler. Now finish her.'); M.checkpoint(1, { hadrunHp: had.hp });
+        });
       }
       if (cp >= 2) M.flags.second = 0;
       sink();

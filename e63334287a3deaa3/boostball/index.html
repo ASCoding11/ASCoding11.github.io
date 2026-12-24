@@ -464,7 +464,7 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
-<script src="../modelkit.js"></script> <!-- shapes for the cars and wheels (see README) -->
+<script src="../modelkit.js"></script> <!-- shapes for the wheels (see README) -->
 <script src="../carkit.js"></script>
 <script src="../keybinds.js"></script>
 <script src="../events.js"></script>
@@ -1922,18 +1922,28 @@ function carKit(inner,mats){
   return k;
 }
 const BODY_SHAPES=[
-  // car: what ../carkit.js builds it from (metres, wheels on the ground, so CAR_Y below the middle of the car here)
+  // low, cab, roof: the painted body, the glass and the roof, each a row of cross-sections for loft() (see there)
+  // wing: [width, thickness, depth, y, z, how tall its posts are]; nose/back: heights of the head and tail lights
   { // Comet: the all-rounder
-    car:{kind:'coupe',L:2.6,W:1.84,H:1.12,wb:[.72,-.78],wr:.33,ww:.27,wing:1,lip:false},
-    wheels:[[.71,.72,.92],[-.71,.72,.92],[.75,-.78,.92],[-.75,-.78,.92]],glow:[.62,-.03,1.26,.02,-1.5]
+    low:[[-1.25,.66,-.2,.1],[-1.14,.76,-.29,.19],[-.78,.82,-.3,.21],[-.3,.775,-.3,.2],[.3,.775,-.3,.17],[.78,.82,-.3,.11],[1.1,.76,-.29,.01],[1.24,.66,-.24,-.05]],
+    cab:[[-1.0,.5,.02,.12],[-.72,.6,.02,.4],[-.4,.63,.02,.55],[.12,.61,.02,.55],[.5,.57,.02,.3],[.78,.5,.0,.06]],
+    roof:[[-.6,.41,.49,.55],[-.42,.475,.5,.595],[.1,.475,.5,.595],[.24,.42,.48,.56]],
+    wing:[1.5,.05,.3,.5,-1.08,.32],nose:-.08,back:.02,lx:.46,
+    wheels:[[.76,.78,.95],[-.76,.78,.95],[.76,-.78,.95],[-.76,-.78,.95]],glow:[.46,-.08,1.29,.02,-1.3]
   },
   { // Viper: long and low
-    car:{kind:'hyper',L:2.68,W:1.88,H:1,wb:[.72,-.8],wr:.33,ww:.27,wing:2,fin:false},
-    wheels:[[.68,.72,.92],[-.68,.72,.92],[.75,-.8,.92],[-.75,-.8,.92]],glow:[.62,-.13,1.3,.02,-1.52]
+    low:[[-1.27,.68,-.21,.05],[-1.14,.79,-.29,.13],[-.78,.83,-.3,.14],[-.2,.775,-.3,.11],[.4,.775,-.3,.05],[.8,.82,-.3,-.01],[1.12,.75,-.29,-.09],[1.27,.64,-.25,-.15]],
+    cab:[[-1.02,.46,-.04,.06],[-.72,.56,-.04,.28],[-.4,.58,-.04,.4],[.0,.56,-.04,.39],[.34,.52,-.04,.2],[.58,.46,-.08,-.02]],
+    roof:[[-.56,.37,.34,.395],[-.4,.435,.35,.415],[-.02,.435,.35,.41],[.1,.38,.33,.385]],
+    wing:[1.56,.05,.32,.36,-1.12,.25],nose:-.16,back:-.03,lx:.47,
+    wheels:[[.76,.78,.95],[-.76,.78,.95],[.76,-.78,.95],[-.76,-.78,.95]],glow:[.47,-.16,1.32,-.03,-1.32]
   },
   { // Brick: tall and boxy
-    car:{kind:'offroad',L:2.5,W:1.84,H:1.42,wb:[.74,-.78],wr:.35,ww:.28,rails:true,bar:true,spare:false},
-    wheels:[[.73,.74,.97],[-.73,.74,.97],[.75,-.78,.97],[-.75,-.78,.97]],glow:[.62,.12,1.24,.1,-1.46]
+    low:[[-1.23,.72,-.24,.2],[-1.12,.79,-.3,.29],[-.78,.83,-.3,.3],[0,.795,-.3,.3],[.56,.795,-.3,.28],[.8,.83,-.3,.26],[1.1,.79,-.3,.18],[1.23,.72,-.27,.08]],
+    cab:[[-1.14,.62,.16,.3],[-1.0,.71,.16,.7],[-.6,.72,.16,.77],[.36,.71,.16,.77],[.58,.69,.16,.5],[.76,.64,.16,.26]],
+    roof:[[-1.0,.52,.7,.765],[-.86,.6,.71,.79],[.3,.6,.71,.79],[.44,.53,.69,.76]],roofAccent:1,
+    bar:1,nose:.0,back:.06,lx:.5,
+    wheels:[[.78,.78],[-.78,.78],[.78,-.78],[-.78,-.78]],glow:[.5,.0,1.28,.06,-1.28]
   }
 ];
 // ---- the hidden garage bodies (see garageOn) ----
@@ -1973,7 +1983,7 @@ BODY_SHAPES.push(
         k.patch(low,H,{z:[.98,1.2],a:s*.64-.2,b:s*.64+.2,m:3});
       }
       k.patch2(low,D,{z:[-.62,-.3],a:-.3,b:.35});
-      k.box(1.56,.05,.36,0,.5,-1.08,A,-.08);k.box2(.05,.16,.4,.78,.52,-1.08,A);k.box2(.07,.34,.12,.42,.33,-1.04,D); // wing
+      k.box(1.5,.05,.32,0,.46,-1.08,A,-.08);k.box2(.05,.13,.35,.75,.48,-1.08,A);k.box2(.07,.34,.12,.42,.33,-1.04,D); // wing
       k.box(.8,.09,.05,0,-.21,1.25,D);k.box(1.3,.04,.22,0,-.31,1.16,D);k.box2(.05,.07,1,.8,-.29,0,D);k.box(1.42,.1,2.2,0,-.33,0,D);
       k.box(1,.06,.03,0,0,-1.262,T);k.box(1.1,.1,.1,0,-.2,-1.23,D);
     }
@@ -2001,7 +2011,7 @@ BODY_SHAPES.push(
       k.patch(cab,G,{z:[-.26,.48],a:-.86,b:.86});k.patch(cab,G,{z:[-.96,-.76],a:-.7,b:.7});k.patch2(cab,G,{z:[-.66,.3],a:.27,b:.44,abs:1});
       for(const s of[-1,1])k.patch(low,H,{z:[.98,1.12],a:s*.56-.2,b:s*.56+.2,s:2});
       k.patch2(low,D,{z:[-.8,-.34],a:-.3,b:.5,shear:.12});
-      k.box(1.6,.06,.34,0,.74,-1.08,A);k.box2(.06,.3,.44,.8,.66,-1.08,B);k.box2(.08,.46,.16,.46,.5,-1.04,D,.25); // the tall wing
+      k.box(1.5,.05,.32,0,.62,-1.08,A);k.box2(.05,.18,.38,.75,.6,-1.08,B);k.box2(.07,.36,.14,.46,.43,-1.05,D,.2); // the tall wing
       k.box(1.46,.04,.2,0,-.31,1.2,D);k.box2(.05,.07,1,.8,-.29,0,D);k.box(1.42,.1,2.2,0,-.33,0,D);
       k.box(1.2,.07,.03,0,.02,-1.245,T);k.box(1.2,.1,.08,0,-.2,-1.22,D);
     }
@@ -2044,7 +2054,7 @@ BODY_SHAPES.push(
       const cab=k.loft([[-1.12,.6,.2,.34],[-.96,.66,.2,.62],[-.5,.68,.2,.68],[0,.67,.2,.66],[.32,.62,.2,.4],[.52,.56,.18,.24]],B,{n:4.2,taper:.18,s:18});
       k.patch(cab,G,{z:[.05,.48],a:-.82,b:.82,s:8,m:6});k.patch(cab,G,{z:[-1.1,-.98],a:-.75,b:.75,m:6,fwd:-.012});
       k.patch2(cab,G,{z:[-.88,-.42],a:.36,b:.6,abs:1});k.patch2(cab,G,{z:[-.34,.26],a:.36,b:.6,abs:1});
-      k.box(1.36,.05,.26,0,.8,-1.06,B,-.1);k.box2(.05,.14,.3,.68,.8,-1.06,B);k.box2(.07,.2,.1,.4,.7,-1.02,B,.3);   // roof wing
+      k.box(1.28,.05,.26,0,.77,-1.06,B,-.1);k.box2(.05,.11,.29,.64,.77,-1.06,B);k.box2(.07,.2,.1,.4,.7,-1.02,B,.3);   // roof wing
       k.loft([[.5,.2,.15,.2],[.62,.24,.15,.25],[.86,.24,.14,.24]],B,{n:5,lin:1,m:16});k.box(.4,.06,.02,0,.2,.865,D); // bonnet vent
       k.patch2(low,A,{z:[-.3,-.16],a:-.5,b:.72,shear:.24});k.patch2(low,A,{z:[-.08,0],a:-.5,b:.72,shear:.24});      // side stripes
       k.box2(.3,.12,.05,.48,-.06,1.235,H);k.box(.6,.1,.04,0,-.06,1.24,D);k.box(1.1,.08,.04,0,-.22,1.235,D);k.box(1.4,.04,.2,0,-.31,1.16,D);
@@ -2087,7 +2097,7 @@ BODY_SHAPES.push(
       k.box2(.2,.1,.02,.5,-.2,.285,D);k.patch(fus,D,{z:[-.32,.14],a:-.62,b:.62,off:.014});                                 // the cockpit
       k.loft([[-1,.1,.1,.18],[-.66,.15,.1,.44],[-.42,.16,.1,.47],[-.34,.14,.1,.3]],B,{n:4,s:10,m:14});k.box(.2,.14,.02,0,.22,-.332,D);
       k.box(1.74,.04,.3,0,-.44,1.2,M);k.box2(.04,.16,.34,.86,-.38,1.2,M);k.box2(.04,.2,.1,.07,-.34,1.22,D);k.box2(.5,.03,.14,.56,-.37,1.12,M,-.3); // front wing
-      k.box(1.4,.05,.34,0,.52,-1.12,B,-.1);k.box2(.05,.4,.44,.72,.38,-1.12,B);k.box(1.4,.04,.2,0,.22,-1.14,D);k.box(.1,.5,.24,0,.22,-1.06,D);       // rear wing
+      k.box(1.4,.05,.34,0,.52,-1.12,B,-.1);k.box2(.05,.34,.36,.72,.38,-1.12,B);k.box(1.4,.04,.2,0,.22,-1.14,D);k.box(.1,.5,.24,0,.22,-1.06,D);       // rear wing
       for(const s of[-1,1])k.patch(fus,A,{z:[.14,1.29],a:s*.34-.2,b:s*.34+.2,s:10,m:2});
       k.tube2([.14,-.2,.74],[.72,-.28,.84],.03,D);k.tube2([.14,-.2,.94],[.72,-.28,.84],.03,D);k.tube2([.3,-.1,-.7],[.66,-.22,-.8],.035,D);k.tube2([.3,-.1,-.92],[.66,-.22,-.8],.035,D);
       k.box2(.07,.05,.05,.13,-.17,1.02,H);k.box(.14,.1,.04,0,0,-1.1,T);k.box(.9,.05,1.7,0,-.33,-.1,D);
@@ -2123,8 +2133,8 @@ BODY_SHAPES.push(
       k.patch(cab,G,{z:[-.04,.2],a:-.8,b:.8});k.patch2(cab,G,{z:[-.5,-.02],a:.54,b:.7,abs:1});k.patch(cab,G,{z:[-.95,-.78],a:-.6,b:.6});
       k.box(.96,.04,.56,0,.32,.64,M,.123);for(const z of[.42,.86])k.box2(.05,.03,.05,.4,.385-.123*z,z,D);                   // bonnet plate and its bolts
       k.box2(.04,.3,.62,.83,.14,-.3,M);for(const z of[-.54,-.06])for(const y of[.04,.24])k.box2(.03,.04,.04,.855,y,z,D);    // door plates
-      k.box2(.04,.2,.4,.65,.56,-.72,M,0,0,.1);k.box(.9,.03,.5,0,.775,-.42,M);
-      k.box(1.56,.14,.12,0,-.08,1.24,M);k.box2(.1,.12,.3,.5,-.08,1.12,M);for(const x of[-.57,-.19,.19,.57])k.box(.2,.34,.1,x,-.24,1.27,M,-.5); // the ram
+      k.box(.9,.03,.5,0,.775,-.42,M);
+      k.box(1.56,.14,.12,0,-.08,1.24,M);k.box2(.1,.12,.3,.5,-.08,1.12,M);for(const x of[-.57,-.19,.19,.57])k.box(.2,.2,.1,x,-.18,1.26,M,-.4); // the ram
       k.box2(.28,.1,.04,.5,.08,1.17,H);k.box(.4,.08,.03,0,.08,1.165,D);
       k.box(.86,.1,.12,0,.83,-.2,D);k.box2(.06,.06,.08,.3,.78,-.2,D);for(const x of[-.3,-.1,.1,.3])k.box(.15,.09,.04,x,.835,-.13,H); // roof lights
       k.arch2(.84,-.18,.8,.53,.07,D,2.2,.45,2.24);k.arch2(.84,-.18,-.8,.53,.07,D,2.2,.45,2.24);
@@ -2134,16 +2144,35 @@ BODY_SHAPES.push(
 );
 // the pieces of one of the first three bodies, by material; made once each for Pretty and Fast graphics
 const partCache={};
-const JET_Y=[-.06,-.12,-.06]; // how high the rocket at the back of each sits (the garage bodies: .02)
+const JET_Y=[-.13,-.17,-.1]; // how high the boost nozzle at the back of each sits (the garage bodies: .02)
 function carParts(body,gl){
   const key=body+(gl?'g':'');if(partCache[key])return partCache[key];
-  const B=BODY_SHAPES[body].car,ac='#80807e'; // (a stand-in: whatever is this colour gets the accent material)
-  const extra=(put,o)=>{ // the rocket the boost flame comes out of, and for the Brick a bull bar
-    put(MK.at(MK.wheelTurn([[.07,.16],[.1,-.06],[.17,-.02],[.2,.1],[.19,.15],[.165,.15],[.14,.075],[0,.07]],gl?20:10),0,JET_Y[body]+CAR_Y,o.zR+.03,0,Math.PI/2),'#8b93a3',{r:.3,m:.8});
-    if(body===2){const y=.62;put(MK.tube([[-.56,y-.2,o.zF+.03],[-.5,y+.12,o.zF+.09],[.5,y+.12,o.zF+.09],[.56,y-.2,o.zF+.03]],.035,gl?8:5),ac,o.PM);put(MK.tube([[-.52,y-.04,o.zF+.08],[.52,y-.04,o.zF+.08]],.028,gl?8:5,{straight:true}),ac,o.PM)}
-  };
-  const c=MK.car(Object.assign({paint:'#7e8080',second:ac,wingC:ac,roof:body===2?ac:null,trim:'#161a28',glass:'#0b1222',detail:gl?1:0,parts:true,extra},B)),P=c.parts;P.tail=c.tail;
-  for(const k in P){P[k].translate(0,-CAR_Y,0);SHARED_G.add(P[k])}return (partCache[key]=P);
+  const B=BODY_SHAPES[body],tmp=new THREE.Group(),M={},k=n=>M[n]||(M[n]=new THREE.MeshBasicMaterial()),zN=B.low[B.low.length-1][0],zT=B.low[0][0];
+  loft(tmp,B.low,k('paint'),{n:4.5,taper:.07});
+  loft(tmp,B.cab,k('glass'),{n:3.2,taper:.2,s:24});
+  loft(tmp,B.roof,k(B.roofAccent?'second':'paint'),{n:4,taper:.06,s:10,m:20});
+  const D=k('trim'),A=k('second');
+  box(tmp,1.42,.1,2.2,0,-.33,0,D);                                  // underbody
+  box(tmp,1.4,.05,.2,0,-.3,zN-.1,D);                                // front splitter
+  box(tmp,1.2,.09,.1,0,-.24,zT+.03,D);                              // rear diffuser
+  for(const sx of [-1,1]){
+    box(tmp,.3,.06,.05,sx*B.lx,B.nose,zN-.012,k('lamp'));
+    box(tmp,.04,.07,.86,sx*.785,-.29,0,D);                          // side skirts
+  }
+  box(tmp,1.1,.05,.04,0,B.back,zT-.004,k('tail'));                  // tail light bar
+  if(B.wing){
+    const [ww,wh,wd,wy,wz,sh]=B.wing;
+    box(tmp,ww,wh,wd,0,wy,wz,A);
+    for(const sx of [-1,1]){box(tmp,.05,.13,wd+.03,sx*ww/2,wy+.02,wz,A);box(tmp,.06,sh,.12,sx*.46,wy-sh/2,wz+.02,D)}
+  }
+  if(B.bar){box(tmp,1.4,.08,.07,0,-.16,zN+.03,A);box(tmp,.9,.05,.5,0,.82,-.3,D)} // the Brick's bumper and roof box
+  const jet=new THREE.CylinderGeometry(.1,.08,.14,gl?20:10);jet.rotateX(-Math.PI/2);
+  const j=new THREE.Mesh(jet,D);j.position.set(0,JET_Y[body],zT-.03);tmp.add(j); // where the boost flame comes out
+  const P={};
+  for(const m of joinMeshes(tmp))for(const n in M)if(M[n]===m.material)P[n]=m.geometry;
+  MK.paint(P.trim,'#161a28',{r:.7,m:.1});
+  for(const n in P)SHARED_G.add(P[n]);for(const n in M)M[n].dispose();
+  return (partCache[key]=P);
 }
 // the materials that read a part's colour (and on Pretty its shine) from the shape itself
 const partGloss=()=>matCache.partG||(matCache.partG=MK.mat({env:1,more:{envMap:stadiumEnv()}})),trimFlat=()=>matCache.trimL||(matCache.trimL=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true}));
@@ -2171,7 +2200,7 @@ function buildCarModel(team,body,accent,kit){
   // Everything so far is fixed to the body: weld it into one mesh per material (see joinMeshes). The lights don't cast a
   // shadow (they sit flush on the body, inside its outline).
   for(const m of joinMeshes(inner))m.castShadow=m.material!==head&&m.material!==tail;
-  if(B.car){ // the three bodies everyone has: one shape per material already, shared by every car that wears it
+  if(B.low){ // the three bodies everyone has: one shape per material already, shared by every car that wears it
     const C=carParts(body,gl),add=(k,mat,sh)=>{if(!C[k])return;const m=new THREE.Mesh(C[k],mat);m.castShadow=sh;inner.add(m)};
     const mTr=gl?partGloss():trimFlat();
     add('paint',mB,true);add('second',mA,true);add('glass',mG,true);add('trim',mTr,true);add('lamp',head,false);add('tail',tail,false);
@@ -2194,7 +2223,7 @@ function buildCarModel(team,body,accent,kit){
     inner.add(w);wheels.push({g:w,spin,front:z>0,y0:w.position.y,sz});
   }
   const flame=new THREE.Mesh(new THREE.ConeGeometry(.24,1.4,10),new THREE.MeshBasicMaterial({color:T.flame[0],transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));
-  flame.rotation.x=-Math.PI/2;const jy=B.car?JET_Y[body]:.02;flame.position.set(0,jy,-1.6);flame.visible=false;inner.add(flame);
+  flame.rotation.x=-Math.PI/2;const jy=B.low?JET_Y[body]:.02;flame.position.set(0,jy,-1.6);flame.visible=false;inner.add(flame);
   let boostGlow=null;
   if(gl){
     const [hx,hy,hz,ty,tz]=B.glow; // where the head and tail lights glow

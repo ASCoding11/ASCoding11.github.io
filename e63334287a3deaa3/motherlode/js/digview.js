@@ -19,7 +19,7 @@
   var HEAT = ['#5a6a8a', '#58b7ff', '#7de0c0', '#ffd21f', '#ff9a2e', '#ff4f5e'], WORD = ['', 'Cold', 'Cool', 'Warm', 'Hot', 'Right beside it!'];
   window.MLDigView = function (h) {
     var L = h.L, q = function (s) { return document.querySelector(s); }, el = q('#dig'), cv = q('#digC'), g = cv.getContext('2d'), pc = document.createElement('canvas'), pg = pc.getContext('2d');
-    var api = {}, on = false, t = 0, W = 0, H = 0, dpr = 1, R = {}, dirty = true, cam = 0, keys = [], down = false, goal = null, bitsFx = [], blast = null, win = null, look = -1, lampWas = 0, shakeT = 0, roar = 0, drill = 0, no = 0, texts = '', cardKey = '', known = {};
+    var api = {}, on = false, t = 0, W = 0, H = 0, dpr = 1, R = {}, dirty = true, cam = 0, keys = [], down = false, finger = null, goal = null, bitsFx = [], blast = null, win = null, look = -1, lampWas = 0, shakeT = 0, roar = 0, drill = 0, no = 0, texts = '', cardKey = '', known = {};
     var jv = window.MLDigJobs({ g: g, R: R, L: L, dig: dig, calm: h.calm, spray: spray, pal: pal, time: function () { return t; } });
     function dig() { return h.core().dig; }
     function money() { return Math.round(G.per * dig().dug() * 100); }
@@ -224,14 +224,17 @@
       var a = tile(e); if (a[0] < 0 || a[0] >= G.w || a[1] < 0 || a[1] >= G.h) return; if (goal && goal[0] === a[0] && goal[1] === a[1]) return;
       dig().go(a[0], a[1]); goal = a; if (!dig().going()) { goal = null; var m = dig().digger(); if (m.x !== a[0] || m.y !== a[1]) no = 1; }
     }
+    // one finger at a time: a second one on the screen neither moves nor drops what the first one has
+    function other(e) { return down && e.pointerId !== finger; }
     cv.addEventListener('pointerdown', function (e) {
+      if (other(e) && !e.isPrimary) return; finger = e.pointerId;
       AU.start(); if (win) { if (win.t > 0.4 && win.t < 1.55) win.t = 1.55; return; }
       if (inside(e, R.rock) && dig().now() && dig().now().job !== 'dig') { down = true; if (cv.setPointerCapture) try { cv.setPointerCapture(e.pointerId); } catch (x) {} jv.down(e); }
       else if (inside(e, R.rock) && dig().now()) { down = true; goal = null; if (cv.setPointerCapture) try { cv.setPointerCapture(e.pointerId); } catch (x) {} point(e); }
       else if (inside(e, R.cave)) { var k = look >= 0 ? look : current(); if (have(k) === PARTS) { if (roar < 0.4) roarNow(); } else AU.play('pick', 0.5); }
     });
-    cv.addEventListener('pointermove', function (e) { if (!down || win || !dig().now()) return; if (dig().now().job !== 'dig') jv.move(e); else point(e); });
-    ['pointerup', 'pointercancel'].forEach(function (ev) { cv.addEventListener(ev, function () { down = false; jv.up(ev === 'pointercancel'); }); });
+    cv.addEventListener('pointermove', function (e) { if (!down || other(e) || win || !dig().now()) return; if (dig().now().job !== 'dig') jv.move(e); else point(e); });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { cv.addEventListener(ev, function (e) { if (other(e)) return; down = false; jv.up(ev === 'pointercancel'); }); });
     function turn(by) { AU.play('click'); var k = look >= 0 ? look : current(); look = (k + by + G.list.length) % G.list.length; roar = 0; }
     q('#digL').addEventListener('click', function () { turn(-1); }); q('#digR').addEventListener('click', function () { turn(1); });
     q('#digX').addEventListener('click', function () { AU.play('click'); api.close(); }); q('#digBack').addEventListener('click', function () { AU.play('click'); api.close(); });

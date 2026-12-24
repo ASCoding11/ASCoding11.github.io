@@ -56,16 +56,25 @@
   AI.waits = (c, o) => (c.ai && c.isChar && o.isChar && !o.ai && c.ai.again && c.ai.again[o.id] ? (c.ai.again[o.id] - HK.now()) / 1000 : 0);
   AI.landed = function (c, o, cl, out) { if (c.ai && c.isChar && o.isChar && !o.ai && cl.kind === 'melee' && (out === 'hit' || out === 'break')) (c.ai.again || (c.ai.again = {}))[o.id] = HK.now() + lv().again * 1000; };
   // Every bot leaves a person alone for the first moments (HK.LEVELS: leave) unless they have just struck it. A gentle one
-  // also leaves someone be who is getting going in the first minute, or has a fight on their hands or has just had one,
-  // unless they come right up.
+  // (and any, on a level with `fair`: HK.LEVELS) also leaves someone be who is getting going in the first minute, or has a
+  // fight on their hands or has just had one, unless they come right up.
   function letBe(c, o, d, t) {
     if (o.ai || !o.isChar || (c.lastHitBy === o.id && HK.now() - c.lastHitT < 8000)) return false;
     if (t < lv().leave) return true;
-    if (!(AI.gentle(c) > 0)) return false;
-    if (d > 3.5 && (t < 60 || (o.lastHitBy !== c.id && HK.now() - o.lastHitT < 15000))) return true;
+    if (!(AI.gentle(c) > 0) && !lv().fair) return false;
+    if (d > 3.5 && (t < (AI.gentle(c) > 0 ? 60 : lv().fair) || (o.lastHitBy !== c.id && HK.now() - o.lastHitT < 15000))) return true;
     if (d > 2.5) for (const p of HK.Match.chars) if (p !== c && p.alive && p.ai && p.ai.target === o && p.ai.state === 'fight' && dist2(p, o) < 6) return true;
     return false;
   }
+  // What kind of contender this is (match.js: kindOf), and how it shows:
+  //   lurker  now and then settles into a thick bush and waits there, for most of a minute, for someone to walk by
+  //   hunter  by day starts fights from twice as far off and goes looking for people sooner; by night keeps to itself
+  //   keeper  goes to every supply crate from any distance, and stays by it for a minute and a half
+  //   wader   walks the edge of the ponds, and lets go of anyone who gets well away from the water
+  const kind = c => (HK.Match.kindOf && HK.Match.kindOf[c.id]) || '';
+  const LEASH = 26, fit = c => c.hp >= 60 && c.belt.some(s => s && HK.ITEMS[s.type].kind === 'weapon' && HK.ITEMS[s.type].rank >= 2);      // (a hunter goes hunting whole and armed, or not at all)
+  // how far it is to the edge of the nearest pond, and that pond
+  function shore(x, z) { let b = null, bd = 1e9; for (const p of W.ponds) { const d = Math.hypot(x - p.x, z - p.z) - p.r; if (d < bd) { bd = d; b = p; } } return b ? { p: b, d: bd } : null; }
   AI.initBot = function (c, skill) {
     c.ai = { skill: skill == null ? 0.25 + Math.random() * 0.65 : skill, state: 'roam', think: Math.random() * 0.3, target: null, gx: 0, gz: 0, hasGoal: false, item: null, pickT: 0,
       strafe: Math.random() < 0.5 ? 1 : -1, strafeT: 0, atkCd: 0.4 + Math.random(), guardAt: -1, guardUntil: -1, seenSeq: -1, backT: 0, avoidT: 0, avoidDir: 0, stuckT: 0, lastX: 0, lastZ: 0,
@@ -232,10 +241,10 @@
     // the bush without knowing I'm in it gets a blade first.
     // (Or, at night, to sleep in one.)
     if (ai.state === 'hide') {
-      const b = ai.bush, there = b && Math.hypot(b.x - c.pos.x, b.z - c.pos.z) < b.s * 0.6, nap = ai.hideWhy === 'sleep';
+      const b = ai.bush, there = b && Math.hypot(b.x - c.pos.x, b.z - c.pos.z) < b.s * 0.6, nap = ai.hideWhy === 'sleep', lurk = ai.hideWhy === 'lurk';
       if (tgt) ai.seenAt = t;
       const unaware = tgt && tgt.isChar && tgt.ai ? tgt.ai.target !== c : tgt && tgt.isChar;
-      if (!b || mustMove || c.hunger < 18 || t - ai.hideAt > 45 || (!nap && !tgt && t - ai.seenAt > 9) || (!there && t - ai.hideAt > (nap ? 20 : 9)) || !!HK.Arena.unsafe(b.x, b.z, t, 3)) { ai.state = 'roam'; ai.hasGoal = false; ai.bush = null; }
+      if (!b || mustMove || c.hunger < 18 || t - ai.hideAt > 45 || (!nap && !lurk && !tgt && t - ai.seenAt > 9) || (!there && t - ai.hideAt > (nap || lurk ? 20 : 9)) || !!HK.Arena.unsafe(b.x, b.z, t, 3)) { ai.state = 'roam'; ai.hasGoal = false; ai.bush = null; }
       else if (tgt && td < 3.2 && (!unaware || myR >= 2)) { ai.state = 'fight'; ai.bush = null; return; }
       else {
         if (there && c.act.type === 'idle' && (!tgt || td > 9)) {
@@ -249,6 +258,8 @@
       if (tgt || t > ai.searchT || mustMove) { ai.state = 'roam'; ai.hasGoal = false; }       // found them (what follows takes over), or gave it up
       else return;
     }
+    // (one who keeps to the water doesn't follow anyone away from it, unless there is nowhere else to be)
+    if (tgt && tgt.isChar && kind(c) === 'wader' && zone.r > 60 && td > 4 && M.aliveCount() > 3) { const s = shore(c.pos.x, c.pos.z); if (s && s.d > LEASH && s.d < LEASH + 45) { ai.target = tgt = null; td = 1e9; if (ai.state === 'fight') { ai.state = 'roam'; ai.hasGoal = false; } } }
     // don't follow anyone out into the fog
     if (tgt && Math.hypot(tgt.pos.x - zone.x, tgt.pos.z - zone.z) > zone.r - 2 && td > 3) { ai.target = tgt = null; td = 1e9; }
     // a pack (or a boar) on my heels and a tree close by: up it, out of their reach
@@ -338,8 +349,9 @@
       // (in the scramble at the start, the empty-handed running off are let go: there is gear to grab)
       // (and for the first 40 seconds most only fight whoever is in their way, so the match isn't half over by then)
       // (and after a minute without a fight, someone further off will do, or the middle of the match goes quiet)
-      const quiet = t > 60 && t - (ai.foughtAt || 0) > (two ? 45 : c.hp >= 55 ? 60 : 110);
-      const engage = (tgt.isAnimal ? 8 : myR >= 2 ? (late || quiet ? 28 : t < 40 ? lv().brawl[tr >= 2 && ai.rush ? 1 : 0] : c.hp >= 55 ? 17 : 9) : t < 40 ? Math.min(4.5, lv().brawl[0]) : 4.5) * (tgt.isChar && !tgt.ai ? 1 - 0.35 * AI.gentle(c) : 1);
+      const hunts = kind(c) === 'hunter' && tgt.isChar && !two ? (night ? 0.35 : fit(c) ? 2 : 1) : 1;
+      const quiet = hunts >= 1 && t > 60 && t - (ai.foughtAt || 0) > (two ? 45 : c.hp >= 55 ? 60 : 110);
+      const engage = (tgt.isAnimal ? 8 : myR >= 2 ? (late || quiet ? 28 : t < 40 ? lv().brawl[tr >= 2 && ai.rush ? 1 : 0] : c.hp >= 55 ? 17 : 9) : t < 40 ? Math.min(4.5, lv().brawl[0]) : 4.5) * (tgt.isChar && !tgt.ai ? 1 - 0.35 * AI.gentle(c) : 1) * (t > 40 ? hunts : 1);
       if (td < (scared ? Math.min(9, engage) : engage) || (c.item === 'bow' && c.arrowsN > 0 && td < 55 && (late || c.hp >= 55))) { ai.state = 'fight'; return; }
     }
     if (ai.state === 'flee' && ai.fleeT > 0) return;
@@ -371,16 +383,19 @@
     if (ai.toWall) { goIn(); return; }
     // a supply crate on its way down not far off (arena.js): be there when it opens, unless too hurt (or too timid) to
     // fight for it. Waiting a few steps off until it lands; once it is down, what it threw out is ordinary loot.
-    const gift = HK.Arena.gift(c.pos.x, c.pos.z, t, 30);
-    if (gift && c.hp > 50 && !c.poison && c.hunger > 25 && ai.greed > 0.25 && Math.hypot(gift.x - zone.nx, gift.z - zone.nz) < zone.nr - 6) {
+    const keeps = kind(c) === 'keeper', gift = HK.Arena.gift(c.pos.x, c.pos.z, t, keeps ? 90 : 30);
+    if (gift && c.hp > (keeps ? 34 : 50) && !c.poison && c.hunger > 25 && (keeps || ai.greed > 0.25) && Math.hypot(gift.x - zone.nx, gift.z - zone.nz) < zone.nr - 6) {
       const d = Math.hypot(gift.x - c.pos.x, gift.z - c.pos.z), down = t >= gift.ts + 0.6;
-      if (d < 70 + 70 * ai.greed && d > (down ? 13 : 8.2)) {
+      if (d < (keeps ? 1e3 : 70 + 70 * ai.greed) && d > (down ? 13 : 8.2)) {
         const a = Math.atan2(c.pos.z - gift.z, c.pos.x - gift.x);
         ai.gx = gift.x + Math.cos(a) * (down ? 3 : 5.2); ai.gz = gift.z + Math.sin(a) * (down ? 3 : 5.2);
         ai.hasGoal = true; ai.state = 'drop'; ai.wait = false; ai.item = null; return;
       }
-      // (waiting for it: slowly round where it will land, rather than stood there)
-      if (!down && d <= 8.2) {
+      // (waiting for it: slowly round where it will land, rather than stood there; and one who keeps it stays on after
+      // taking what it wants)
+      let more = false;
+      if (down && keeps && d <= 13) for (const it of Items.list.values()) if (Math.hypot(it.pos.x - gift.x, it.pos.z - gift.z) < 9 && wantItem(c, it, false) > 3) more = true;
+      if ((!down && d <= 8.2) || (down && keeps && d <= 13 && !more)) {
         if (!ai.hasGoal || !ai.wait) { const a = Math.atan2(c.pos.z - gift.z, c.pos.x - gift.x) + ai.strafe * 0.8; ai.gx = gift.x + Math.cos(a) * 5.4; ai.gz = gift.z + Math.sin(a) * 5.4; ai.hasGoal = true; }
         ai.state = 'drop'; ai.wait = true; ai.item = null; return;
       }
@@ -399,6 +414,11 @@
     }
     ai.item = bi;
     if (bi) { ai.state = 'loot'; return; }
+    // one who lies in wait: into a thick bush near here, if there is one
+    if (kind(c) === 'lurker' && t > 45 && !(t < ai.lurkCd) && M.aliveCount() > 2 && c.hunger > 25 && zone.nextIn > 20) {
+      const b = W.bushNear(c.pos.x, c.pos.z, 26, W.HIDE_S); ai.lurkCd = t + 14;
+      if (b && Math.hypot(b.x - zone.nx, b.z - zone.nz) < zone.nr - 8 && !HK.Arena.unsafe(b.x, b.z, t, 4)) { ai.state = 'hide'; ai.hideWhy = 'lurk'; ai.bush = b; ai.hideAt = ai.seenAt = t; ai.lurkCd = t + 100; ai.item = null; ai.hasGoal = false; return; }
+    }
     if (ai.state !== 'roam' || !ai.hasGoal || Math.hypot(ai.gx - c.pos.x, ai.gz - c.pos.z) < 4) {
       ai.state = 'roam'; ai.hasGoal = false;
       // no fight for a while: go by the signs people leave (smoke, tracks, a call), which bring you to within a few
@@ -406,13 +426,21 @@
       // the last two or three from walking past each other for minutes.
       let sign = null;
       const last = M.aliveCount() <= 3;
-      if (t > 60 && t - (ai.foughtAt || 0) > (last ? 45 : c.hp >= 55 ? 45 : 90)) {
+      const hu = kind(c) === 'hunter' && !last ? (night ? 1e9 : fit(c) ? 10 : 45) : 0;
+      if (t > 60 && t - (ai.foughtAt || 0) > (last ? 45 : hu || (c.hp >= 55 ? 45 : 90)) && !(kind(c) === 'wader' && !last)) {
         const near = M.chars.filter(o => o !== c && o.alive && o.present && !o.concealed && (o.ai || !AI.gentle(c) || M.aliveCount() < 3 || o.aloneT > 60)).sort((p, q) => dist2(c, p) - dist2(c, q));
         sign = near[Math.floor(Math.random() * Math.min(3, near.length))] || null;
       }
       for (let k = 0; k < 8; k++) {
         let gx, gz;
         if (sign && k < 5) { const a = Math.random() * 6.283, d = Math.random() * 26; gx = sign.pos.x + Math.cos(a) * d; gz = sign.pos.z + Math.sin(a) * d; }
+        // (along the water: on round the edge of the pond they are at, or over to another now and then)
+        else if (kind(c) === 'wader' && k < 6 && t > 40) {
+          const s = shore(c.pos.x, c.pos.z), at = s && s.d < 30 && Math.random() < 0.85, near = W.ponds.filter(p => Math.hypot(p.x - zone.nx, p.z - zone.nz) < zone.nr);
+          const p = at ? s.p : near[Math.floor(Math.random() * near.length)]; if (!p) continue;
+          const a = Math.atan2(c.pos.z - p.z, c.pos.x - p.x) + (at ? ai.side * (0.6 + Math.random() * 0.7) : (Math.random() - 0.5) * 2);
+          for (let r = p.r * 0.7; r < p.r + 16; r += 1.5) { gx = p.x + Math.cos(a) * r; gz = p.z + Math.sin(a) * r; if (W.h(gx, gz) > 0.45) break; }
+        }
         else if (Math.random() < 0.5 && W.caches.length) { const cc = W.caches[Math.floor(Math.random() * W.caches.length)]; gx = cc.x; gz = cc.z; if (Math.hypot(gx - c.pos.x, gz - c.pos.z) > 170) continue; }
         else { const a = Math.random() * 6.283, d = 35 + Math.random() * 80; gx = c.pos.x + Math.cos(a) * d; gz = c.pos.z + Math.sin(a) * d; }
         if (Math.hypot(gx - zone.nx, gz - zone.nz) > zone.nr * 0.85 || W.h(gx, gz) < 0.4 || Math.hypot(gx, gz) > 285 || HK.Arena.unsafe(gx, gz, t, 10)) continue;

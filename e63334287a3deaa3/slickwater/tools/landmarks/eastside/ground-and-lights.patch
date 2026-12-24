@@ -1,7 +1,16 @@
 diff --git a/js/city/city.js b/js/city/city.js
-index 547d21b5..cacee504 100644
+index eea819bc..3af68058 100644
 --- a/js/city/city.js
 +++ b/js/city/city.js
+@@ -18,7 +18,7 @@
+ (function () {
+   'use strict';
+   var T = THREE, R = RP.R, C = RP.City = { tiles: {}, count: 0, root: null };
+-  var DIR = 'assets/city/', TILE = 256, VERSION = 5, WORK = 11, LOOKS = 5, list = {}, asked = {}, nAsk = 0, W = null, subs = { tile: [], drop: [], near: [], far: [] }, ids = 0, wait = {}, OVER = {}, SEEN = C.seen = {}, GROWN = {}, WOOD = 1;   // (SEEN: materials put right after the tiles were made, tools/city/seenbin.py; GROWN: the real trees, tools/city/treesbin.py)
++  var DIR = 'assets/city/', TILE = 256, VERSION = 5, WORK = 12, LOOKS = 5, list = {}, asked = {}, nAsk = 0, W = null, subs = { tile: [], drop: [], near: [], far: [] }, ids = 0, wait = {}, OVER = {}, SEEN = C.seen = {}, GROWN = {}, WOOD = 1;   // (SEEN: materials put right after the tiles were made, tools/city/seenbin.py; GROWN: the real trees, tools/city/treesbin.py)
+   // how far whole tiles reach, and how far road paint is drawn (m), by quality
+   var REACH = { low: [420, 90], medium: [900, 200], high: [1400, 320] };
+   C.TILE = TILE;
 @@ -43,7 +43,7 @@
      var f = (n - 32768) * 3, k = (t.tx + t.from[f]) + '_' + (t.tz + t.from[f + 1]), u = C.tiles[k] || null, b = t.from[f + 2]; return { t: u, k: k, b: b, style: u ? u.bI[b * 8] : 0, top: u ? u.bH[b * 2 + 1] / 64 : C.height(x, z) };
    };
@@ -21,10 +30,10 @@ index 547d21b5..cacee504 100644
    }
    C.height = function (x, z) { var t = C.at(x, z); if (!t) return 0; var i = Math.floor(x - t.x0), j = Math.floor(z - t.z0); return t.h[j * 256 + i] / 64; };
 diff --git a/js/city/landmarks.js b/js/city/landmarks.js
-index 13b6426c..7fba0369 100644
+index 2ad65ffc..fca57620 100644
 --- a/js/city/landmarks.js
 +++ b/js/city/landmarks.js
-@@ -486,7 +486,7 @@
+@@ -488,7 +488,7 @@
      // one mesh for each part of town and each bridge, so what is behind you costs nothing (o.group, o.seen: metres from which it is left out)
      var G = {}, C = RP.City; L.shells = []; L.tris = 0; L.squares = {};
      L.list.forEach(function (o, j) {
@@ -34,7 +43,7 @@ index 13b6426c..7fba0369 100644
        var key = o.group || Math.floor(o.x / 2600 + 0.5) + '_' + Math.floor(o.z / 2000), g = G[key] || (G[key] = { seen: 0, list: [] }); g.seen = Math.max(g.seen, o.seen || 1e9); g.list.push(o);
      });
 diff --git a/js/city/pool.js b/js/city/pool.js
-index 50f0f5b5..21915f86 100644
+index cf102bf3..2c54ff18 100644
 --- a/js/city/pool.js
 +++ b/js/city/pool.js
 @@ -225,7 +225,7 @@
@@ -47,7 +56,7 @@ index 50f0f5b5..21915f86 100644
      '    float w = one ? step(67.0, k) * step(k, 74.0) : step(k, 44.0), f = one ? step(74.0, k) * step(k, 85.0) : step(44.0, k) * step(k, 62.0); if (m == ' + (M0 + 3) + ') return w; return f > 0.5 ? step(0.5, fract(k)) : 1.0 - w; }',   // (a circle)
      '  if (m == ' + M0 + ') return one ? step(48.0, k) : 1.0 - step(50.0, k) * step(k, 88.0); if (m == ' + (M0 + 1) + ') return one ? step(45.0, k) * step(k, 48.0) : step(85.0, k) * step(k, 88.0); if (m == ' + (M0 + 2) + ') return one ? step(k, 45.0) : step(50.0, k) * step(k, 85.0);',
 diff --git a/js/city/worker.js b/js/city/worker.js
-index 2d924df2..e88c6a6d 100644
+index 1dff6662..064788f8 100644
 --- a/js/city/worker.js
 +++ b/js/city/worker.js
 @@ -49,10 +49,10 @@ function half(v) {
@@ -63,7 +72,7 @@ index 2d924df2..e88c6a6d 100644
    return S;
  }
  // the roofs of what a hand-made one stands in for, so that it gets the same: eight numbers each: x, z of its middle, height, m2, what it is covered with, its colour (landmarks.js)
-@@ -222,7 +222,7 @@ function heights(t, D) {
+@@ -223,7 +223,7 @@ function heights(t, D) {
            p = s === 0 ? ax : s === 1 ? bx : cx; y0 = s === 0 ? az : s === 1 ? bz : cz; q = s === 0 ? bx : s === 1 ? cx : ax; y1 = s === 0 ? bz : s === 1 ? cz : az;
            if ((y0 <= z && y1 >= z) || (y1 <= z && y0 >= z)) { if (Math.abs(y1 - y0) < 1e-6) { lo = Math.min(lo, p, q); hi = Math.max(hi, p, q); } else { var w = p + (q - p) * (z - y0) / (y1 - y0); lo = Math.min(lo, w); hi = Math.max(hi, w); } }
          }
@@ -72,7 +81,7 @@ index 2d924df2..e88c6a6d 100644
        }
      }
      rv += n; ri += m;
-@@ -232,7 +232,7 @@ function heights(t, D) {
+@@ -233,7 +233,7 @@ function heights(t, D) {
      for (r = V.getUint16(0, true); r > 0; r--) {
        out = D.cut && D.cut.length && gone(D, V.getInt8(o), V.getInt8(o + 1), V.getUint16(o + 2, true), V.getInt16(o + 4, true) / 8, V.getInt16(o + 6, true) / 8); y = V.getUint16(o + 8, true); n = V.getUint16(o + 10, true); o += 12;
        if (out && !cut) cut = new Uint8Array(65536); h = 32768 + from.length / 3; from.push(V.getInt8(o - 12), V.getInt8(o - 11), V.getUint16(o - 10, true));
@@ -81,10 +90,10 @@ index 2d924df2..e88c6a6d 100644
      }
    }
    var F = new Uint16Array(65536); for (j = 0; j < 65536; j++) { y = L && L[j] > H[j] ? L[j] : H[j]; if (y) F[j] = half(y * Q); }
-@@ -270,8 +270,22 @@ function lift(t, K, x0, z0) {
+@@ -314,8 +314,22 @@ function lift(t, K, x0, z0) {
  // ------------------------------------------------------------------ what the ground is: 512 x 512, half a metre a step, the class at each (254: under a building, 255: water)
  // ground the City's map has wrong: the piece that holds a point becomes another kind [x, z, was, is]
- var RELAY = [[-845, -2137.5, 4, 1]];   // the island round 72nd Street's subway house: paved, no lawn
+ var RELAY = [[-845, -2137.5, 4, 1], [2878, 3353, 8, 0], [1876, -3820, 8, 0], [1190, 5290, 8, 0], [2786, 3150, 8, 0], [1868, -3819, 8, 0], [2976, 3691, 8, 0], [2012, -1536, 8, 0], [2073, -2085, 8, 0], [2802, 3186, 8, 0], [2889, 3351, 8, 0], [2786, 3119, 8, 0], [2998, 3792, 8, 0]];   // the island round 72nd Street's subway house: paved, no lawn; and islands right across the lanes of the FDR Drive and its ramps (found by where lanes run over them): road
 +// road inside a rectangle, whatever the City's map has there [x0, z0, x1, z1]
 +var ROADS = [[1410.9, 645, 1431.95, 669.6]];   // Second Avenue between 36th and 37th runs over the tunnel's road: lots, medians and curbs of the road below lay across it
 +function roads(t, ox, oz) {

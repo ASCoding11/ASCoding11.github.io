@@ -10,6 +10,7 @@
 | `solve.py` | **Where a photograph was taken**, from a few corners whose place is known, and then where everything else in it lies: heights, window rows, doors (how to at its top) | any street photo we may look at |
 | `airbox.py` | The State's newest aerial photo of a block or a square, with a grid of the game's metres | New York State, 2024 |
 | `near.py` | Street photographs near a point, with who took them and under which licence | Panoramax, CC BY-SA 4.0 or etalab 2.0; name the photographer in `credits/` when a building follows one |
+| `commons.py` | **Photographs of a building, a corner or a street by its name**: "37 West 22nd Street (Manhattan)", "14th Street and 7th Avenue", "Broadway from Canal to 14th Streets". `find` searches the list of categories (`commons.txt`), `show` puts a category's pictures on a sheet, `one` fetches a bigger one | Wikimedia Commons: public domain or a Creative Commons licence, by file. We only look; name the files that helped in `credits/` |
 | `colour/` | The colour of 11,600 buildings' walls, measured in the eight flights | as `air.py` |
 
 Not usable: Google Maps, Street View and its 3D buildings, Bing, Apple (their terms forbid copying from them), 1940s.nyc, 80s.nyc, Flickr without a licence. No picture goes into the repo, only what was read off it.

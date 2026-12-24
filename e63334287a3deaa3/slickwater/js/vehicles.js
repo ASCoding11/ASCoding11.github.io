@@ -140,7 +140,8 @@
     if (sp < 0.25 && !thr && !v.air) { v.vx *= 0.7; v.vz *= 0.7; Ff = Fl = 0; }
     v.vx += (Ff * s + Fl * c) * dt; v.vz += (Ff * c - Fl * s) * dt; v.ax += (Ff - v.ax) * Math.min(1, 14 * dt); v.ay += (Fl - v.ay) * Math.min(1, 14 * dt);
     v.yaw = M.wrap(v.yaw + v.w * dt); v.slip = beta; v.v = v.vx * Math.sin(v.yaw) + v.vz * Math.cos(v.yaw);
-    var sc = v.air || sp < 3 ? 0 : M.clamp(Math.max(ar - 0.20, af - 0.30, hand && sp > 3 ? 0.35 : 0, br > 0.92 && sp > 6 ? 0.12 : 0, spin * 0.03) * 3.2, 0, 1); v.screech += (sc - v.screech) * Math.min(1, 14 * dt); var sk = v.air || sp < 1.5 && !(spin > 1) ? 0 : 1, lock = br > 0.92 && sp > 6 ? 0.085 : 0; v.skF = sk * M.clamp(Math.max(af - 0.30, lock) * 3.2, 0, 1); v.skR = sk * M.clamp(Math.max(ar - 0.20, hand && sp > 3 ? 0.35 : 0, lock, spin * 0.05) * 3.2, 0, 1);   // (what js/skids.js draws: each pair on its own)
+    var sc = v.air || sp < 3 ? 0 : M.clamp(Math.max(ar - 0.20, af - 0.30, hand && sp > 3 ? 0.35 : 0, br > 0.92 && sp > 6 ? 0.12 : 0, spin * 0.03) * 3.2, 0, 1); v.screech += (sc - v.screech) * Math.min(1, 14 * dt); var off = t.drive === 'r' && t.a0 > 6.5 && thr > 0.95 && !v.air && vf > -0.2 && vf < 8 && v.load > 0.5 && V.play(v) && !(v.soft < 1) ? 0.62 * (1 - vf / 8) : 0; if (off > v.screech) v.screech = off;   // (a strong car pulls away with its back wheels spinning: to be seen and heard, the push is the same)
+    var sk = v.air || sp < 1.5 && !(spin > 1) ? 0 : 1, lock = br > 0.92 && sp > 6 ? 0.085 : 0; v.skF = sk * M.clamp(Math.max(af - 0.30, lock) * 3.2, 0, 1); v.skR = Math.max(off, sk * M.clamp(Math.max(ar - 0.20, hand && sp > 3 ? 0.35 : 0, lock, spin * 0.05) * 3.2, 0, 1));   // (what js/skids.js draws: each pair on its own)
   }
 
   // ------------------------------------------------------------------ bumping into things

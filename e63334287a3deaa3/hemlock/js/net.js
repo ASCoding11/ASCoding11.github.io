@@ -253,7 +253,7 @@
     const l = roster(), r = HK.rng((Net.now() | 0) + 7), names = M.BOT_NAMES.slice().sort(() => r() - 0.5), bl = [];
     if (bots) for (let i = l.length; i < HK.MAX_PLAYERS; i++) bl.push(['bot' + i, names[i], i % M.COLORS.length, r2(HK.botSkill(r()))]);
     if (l.length + bl.length < 2) { UI.lobbyWarn('It takes at least two. Wait for someone, or fill the places with bots.'); return; }
-    const ms = { id: Math.round(Net.now()), ph: 'play', t0: Math.round(Net.now() + (T.COUNTDOWN + 1.5) * 1000), seed: (Math.random() * 1e9) | 0, ro: l.map(p => p.uid), bots: bl, win: '' };
+    const ms = { id: Math.round(Net.now()), ph: 'play', t0: Math.round(Net.now() + (T.COUNTDOWN + 1.5) * 1000), seed: (Math.random() * 1e9) | 0, ro: l.map(p => p.uid), bots: bl, win: '', nw: 1 };      // (nw: this host knows the kinds of contender and the wild side: match.js)
     Net.lastMS = ms;
     // (np: the bots and animals of the match before go, or someone who joined since would take them for these)
     A.update({ ms, np: null });
@@ -306,7 +306,7 @@
     const bots = ms.bots.map(b => ({ id: b[0], name: b[1], color: M.COLORS[b[2] % M.COLORS.length], bot: true, owned: Net.isHost, skill: b[3] }));
     M.net = Net; M.mode = 'online';
     HK.clockOffset = A.offset || 0;
-    M.start({ seed: ms.seed, roster: players.concat(bots), t0: ms.t0, isHost: Net.isHost, mode: 'online', id: ms.id, level });
+    M.start({ seed: ms.seed, roster: players.concat(bots), t0: ms.t0, isHost: Net.isHost, mode: 'online', id: ms.id, level, nw: ms.nw === 1 });
     for (const c of M.chars) if (!c.owned) c.net = { snaps: [], last: 0 };
     npSent = {}; claims = []; lastSend = 0;
     HK.Game.enter();
@@ -320,6 +320,7 @@
     for (const u of list(m.ro)) if (typeof u === 'string' && u && u.length <= 64 && !ids[u] && ro.length < HK.MAX_PLAYERS) { ids[u] = 1; ro.push(u); }
     for (const b of list(m.bots)) if (Array.isArray(b) && /^bot\d{1,2}$/.test(b[0]) && !ids[b[0]] && ro.length + bots.length < HK.MAX_PLAYERS) { ids[b[0]] = 1; bots.push([b[0], cleanName(b[1]), Math.abs(b[2] | 0), HK.clamp(+b[3] || 0, 0, 1)]); }
     const o = { id, ph: m.ph, t0, seed: seed | 0, ro, bots, win: typeof m.win === 'string' ? m.win.slice(0, 64) : '' };
+    if (m.nw === 1) o.nw = 1;
     if (+m.hu > 0 && +m.hu < 1200) o.hu = +m.hu;
     if (m.az && typeof m.az === 'object') {
       o.az = {};
