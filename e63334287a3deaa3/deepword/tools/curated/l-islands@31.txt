@@ -67,6 +67,34 @@ bequia
 isla de mona
 
 [add]
+Round Rock
+Gasparillo Island
+Cronstadt Island
+Cabarita Island
+Gardi Sugdub|carti sugtupu
+Water Cay
+North Bimini
+South Bimini
+East Bimini
+Little Stirrup Cay
+Cistern Cay
+Pipe Cay
+Bitter Guana Cay
+Great Farmers Cay
+Fortune Island
+Spanish Cay
+Powell Cay
+Big Wood Cay
+Bonds Cay
+Steven Cay
+Isla de Cabras
+Isla Palominito
+Cayo Anclitas
+Cayo Caguama
+Cayo Cinco Balas
+Cayo Grande
+Pelican Cayes
+Cayo Hueso
 st thomas
 st croix
 saint martin

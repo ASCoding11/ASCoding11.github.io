@@ -42,3 +42,495 @@ Plankton
 Pascal
 Cosmo
 Blanka
+
+[add]
+Skaar
+Totally Awesome Hulk
+Leader
+Kyle Rayner
+Guy Gardner
+Jessica Cruz
+Simon Baz
+Alan Scott
+Abin Sur
+Tomar Re
+Oliver Queen
+Connor Hawke
+Martian Manhunter J'onn J'onzz|jonn jonzz
+Garfield Logan
+Edward Nygma
+Green Hornet
+Hulkling
+Lizard Curt Connors|curt connors
+Norman Osborn
+Harry Osborn
+Jade
+Doozer
+Shrek's babies|shrek babies
+Farkle
+Fergus
+Felicia
+Ogre
+Troll
+Gremlin
+Stripe
+Wicked Witch of the West
+Hook's crocodile
+Merry Men
+Deku Scrub
+Deku Link
+Business Scrub
+Kokiri
+Fado
+Makar
+Hestu
+Lizalfos
+Deku Baba
+Green Chuchu
+Baby Luigi
+Mr L
+Weegee
+Baby Yoshi
+Koopa Paratroopa
+Green Toad
+Green Shy Guy
+Spike
+Petey Piranha
+Frog Suit Mario
+1 Up Mushroom|1up mushroom
+Klump
+Kritter
+Kaptain K Rool
+Kremling Krew
+Scourge the Hedgehog
+Manic the Hedgehog
+Aliens Toy Story|toy story aliens
+Army men|green army men
+Heimlich
+Molt
+Gex
+Frogger
+Piccolo Jr
+Nail
+Guru
+Lord Slug
+Namekian
+Cell Jr
+Perfect Cell
+Imperfect Cell
+Zarbon
+Guldo
+Saibaman
+Guy Sensei
+Metal Lee
+Froppy|tsuyu asui
+Sailor Jupiter Makoto|makoto kino
+Michiru Kaioh
+Sailor Pluto
+Plankton Spongebob
+Bubble Bass
+Kevin the Sea Cucumber
+Tak
+Almighty Tallest
+Purple Tallest
+Red Tallest
+Skoodge
+Pickle Rick
+Ben 10
+Upgrade
+Wildvine
+Diamondhead
+Stinkfly
+Goop
+Earth King Kuei
+Haru
+Long Feng
+Jet Avatar
+The Boulder
+King Bumi
+Suyin Beifong
+Bolin
+Baby Yoda
+Yaddle
+Barriss Offee
+Rotta the Huttlet
+Rodian
+Gamorrean guard
+Oola
+Trandoshan
+Onaconda Farr
+Nute Gunray
+Neimoidian
+Mirialan
+Orion
+Vina
+Brainiac 5
+Changeling
+Sodam Yat
+Arisia
+Katma Tui
+Salaak
+Ch'p
+Mogo
+Green Lantern Corps
+Man-Thing|man thing
+Glob
+Heap
+Lyra
+Kang the Conqueror
+Annihilus
+Victor von Doom
+Talos
+Veranke
+Teen Groot
+Enchantress
+Grundgetta
+Mr. Dinosaur|mr dinosaur
+Emily
+Oliver
+Daisy
+BoCo
+Paxton
+Peter Sam
+Luke
+Duke
+Metapod
+Spinarak
+Electrike
+Breloom
+Cacturne
+Gardevoir
+Kirlia
+Ralts
+Gallade
+Budew
+Roserade
+Yanmega
+Bellossom
+Lombre
+Vibrava
+Swadloon
+Cottonee
+Fraxure
+Quilladin
+Fomantis
+Lurantis
+Dartrix
+Applin
+Dipplin
+Hydrapple
+Dolliv
+Arboliva
+Capsakid
+Iron Leaves
+Sinistcha
+Poltchageist
+Xatu
+Alolan Grimer
+Alolan Muk
+Solosis
+Duosion
+Reuniclus
+Trubbish
+Garbodor
+Charjabug
+Zarude
+Iron Thorns
+Palmon
+Togemon
+Terriermon
+Numemon
+Betamon
+Wormmon
+Stingmon
+Lalamon
+Goblimon
+Ogremon
+Tanemon
+Master Chief
+Gnorc
+Gnasty Gnorc
+Murfy
+Gruntilda
+Klungo
+Captain Qwark
+Keira
+Samos
+Bentley
+Metroid
+Kraid
+Cosmo the Seedrian
+Reptile
+Genji
+Lucio|lúcio
+Peashooter
+Repeater
+Gatling Pea
+Threepeater
+Squash
+Bonk Choy
+Pig|angry birds pigs
+King Pig
+Minion Pig
+Corporal Pig
+Foreman Pig
+Hal
+Om Nom
+Croc
+Yooka
+Bub
+Battletoads
+Rash
+Mondo Gecko
+Leatherhead
+Slash
+Venus de Milo
+Teenage Mutant Ninja Turtles|ninja turtles|tmnt
+Ariel
+Brutus and Nero
+Louis
+Fauna
+Sour Bill
+Vanellope von Schweetz|vanellope
+Te Fiti
+Valentino
+Clod
+Chick Hicks
+Fillmore
+Professor Z
+Acer
+Cookie
+Brogan
+Gretched
+The Missing Link
+Michigan J. Frog|michigan j frog
+Instant Martians
+Ed
+Mojo Jojo
+Gangreen Gang
+Ace
+Big Billy
+Grubber
+Lil Arturo
+Tree Trunks
+BMO
+Huntress Wizard
+Fern
+Muscle Man
+Starla
+Malachite
+Centipeetle|nephrite
+Emerald
+Numbuh 3|kuki sanban
+Technus
+Skulker
+Doug Funnie
+Ed Bighead
+Bev Bighead
+King Goobot
+Ooblar
+Wendy Corduroy
+Amity Blight
+Bushroot
+Lexington
+Professor Hulk
+Maestro
+Savage Hulk
+Immortal Hulk
+Alligator Loki
+Kid Loki
+Rogue
+Mesmero
+Ronan the Accuser
+Jackal
+Doctor Octopus
+Medphyll
+G'nort|gnort
+Soranik Natu
+Spectre
+Ra's al Ghul|ras al ghul
+Cheshire
+Mera
+M'gann M'orzz|megan morse
+Kryptonite Man
+Zam Wesell
+Frog Lady
+D'Vana Tendi|tendi
+Slitheen
+Silurian
+Ice Warrior
+Madame Vastra
+Abzorbaloff
+Zelena
+Medusa
+Lucky the Leprechaun
+Saint Patrick|st patrick
+Sprout|little green sprout
+Mr. Yuk|mr yuk
+Mr. Mucus|mr mucus
+Sparty
+Oregon Duck
+Stomper
+Very Hungry Caterpillar|the very hungry caterpillar
+Zak and Wheezie
+Treelo
+Brobee
+Rocky Paw Patrol
+Rex Paw Patrol
+Marjory the Trash Heap
+Hatsune Miku
+C.C.|cc code geass
+Mitsuri Kanroji
+Dimple
+Bartolomeo
+Kawamatsu
+Cilan
+Drew
+Jaken
+Hierophant Green
+Noriaki Kakyoin|kakyoin
+Envy
+Zaku
+Keroro|sgt frog
+Zac
+Thresh
+Octane
+Caustic
+Drowned
+Palutena
+Lyn
+Rhea
+Seteth
+Flayn
+Ezlo
+Ribbot
+Boomerang Bro
+Sledge Bro
+Greenie
+Wart
+Rolento
+Riptor
+Dorothy the Dinosaur
+Tommy Oliver
+Adam Park
+Wallace
+Smeagol
+Salazar Slytherin
+Basilisk
+Grindylow
+Common Welsh Green
+Ned Flanders
+Krusty the Clown
+Kif Kroker|kif
+Hypnotoad
+Louise Belcher
+Kyle Broflovski
+Glootie
+Buff Frog
+Carapace
+Wayzz
+Viperion
+Hound
+Bulkhead
+Springer
+Brawl
+Long Haul
+Devastator
+Constructicons
+Waspinator
+Lyra Heartstrings
+Granny Smith
+Good Luck Bear
+Lime Chiffon
+Lloyd Garmadon|green ninja
+Lewa
+Green Man
+Kappa
+Al-Khidr|khidr
+Osiris
+Jenny Greenteeth
+Frog Prince
+Albert the Alligator
+Captain Planet
+Larry the Cucumber
+Junior Asparagus
+Archibald Asparagus
+Drizella
+Lemmings
+Fygar
+Space Invaders
+Toad Man
+Snake Man
+Wood Man
+Search Man
+Tornado Man
+Bubble Man
+Sting Chameleon
+Harpuia
+Green Dragon
+Bullywug
+Green Hag
+Buddy the Elf
+Statue of Liberty
+Simisage
+Comfey
+Gossifleur
+Eldegoss
+Cyclizar
+Squawkabilly
+Iron Valiant
+Cradily
+Wormadam
+Tornadus
+Hawlucha
+Celesteela
+Dreepy
+Drakloak
+Dragapult
+Basculegion
+Komodo Joe
+Komodo Moe
+Nitros Oxide
+Terra Branford
+Rydia
+Cactuar
+Tonberry
+Malboro
+Bubble slime
+Rathian
+Argonian
+Thrall
+Murloc
+Ysera
+Ork
+Doomguy|doom slayer
+Vortigaunt
+Princess Fiona
+Swamp monster
+Lizard man
+Green alien
+Green fairy
+Green M&M Ms. Green|ms green
+Green Fury
+Plucky Duck
+Count Duckula
+Snott
+Toadwart
+Man-At-Arms|man at arms
+Mer-Man|merman
+Trap Jaw
+Battle Cat
+Cringer
+Kobra Khan
+Moss Man
+Slithe
+Theodore
+Beetlejuice
+Winifred Sanderson
+Blobby
+Frankie Stein
+Mr. Nosey|mr nosey
+Snufkin
+Roley
+Thunderbird 2
+Dhelmise

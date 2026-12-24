@@ -40,3 +40,723 @@ penuche
 scotcheroos
 congo bar
 millionaire's shortbread
+
+[add]
+raspberry brownies
+raspberry blondies
+raspberry bars
+strawberry brownies
+strawberry blondies
+strawberry fudge
+strawberry bars
+blueberry brownies
+blueberry blondies
+blueberry fudge
+blueberry bars
+orange brownies
+orange blondies
+orange fudge
+orange bars
+lemon blondies
+lemon fudge
+lime blondies
+lime fudge
+lime bars
+peppermint brownies
+peppermint blondies
+peppermint fudge
+mint chip brownies
+mint chip blondies
+mint chip fudge
+espresso brownies
+espresso blondies
+mocha brownies
+hazelnut brownies
+hazelnut blondies
+hazelnut fudge
+hazelnut bars
+Nutella brownies
+Nutella blondies
+Nutella fudge
+Nutella bars
+almond brownies
+almond blondies
+almond bars
+pecan brownies
+pecan blondies
+pecan bars
+walnut blondies
+walnut bars
+pistachio brownies
+pistachio blondies
+pistachio bars
+macadamia brownies
+macadamia blondies
+macadamia fudge
+macadamia bars
+white chocolate macadamia brownies
+white chocolate macadamia blondies
+white chocolate macadamia fudge
+peanut butter cup brownies
+peanut butter cup blondies
+peanut butter cup fudge
+peanut butter cup bars
+Reese's brownies
+Reese's blondies
+Reese's fudge
+Oreo brownies
+Oreo blondies
+Oreo fudge
+Oreo bars
+Biscoff brownies
+Biscoff blondies
+Biscoff fudge
+Biscoff bars
+cookie butter bars
+s'mores blondies
+s'mores fudge
+s'mores bars
+marshmallow brownies
+marshmallow blondies
+marshmallow fudge
+marshmallow bars
+rocky road brownies
+rocky road blondies
+rocky road bars
+toffee brownies
+toffee blondies
+toffee bars
+Heath brownies
+Heath blondies
+Heath fudge
+butterscotch brownies
+butterscotch blondies
+butterscotch fudge
+butterscotch bars
+caramel bars
+salted caramel bars
+dulce de leche brownies
+dulce de leche blondies
+dulce de leche fudge
+dulce de leche bars
+maple brownies
+maple blondies
+maple fudge
+maple pecan brownies
+maple pecan blondies
+maple pecan fudge
+maple pecan bars
+pumpkin spice brownies
+pumpkin spice blondies
+pumpkin spice fudge
+pumpkin spice bars
+gingerbread blondies
+gingerbread fudge
+gingerbread bars
+eggnog blondies
+eggnog fudge
+eggnog bars
+candy cane brownies
+candy cane blondies
+candy cane fudge
+red velvet brownies
+red velvet blondies
+red velvet fudge
+red velvet bars
+birthday cake brownies
+birthday cake blondies
+birthday cake fudge
+birthday cake bars
+funfetti brownies
+funfetti blondies
+funfetti fudge
+funfetti bars
+cheesecake blondies
+cheesecake fudge
+cheesecake bars
+cream cheese blondies
+cream cheese fudge
+cream cheese bars
+tiramisu brownies
+tiramisu blondies
+banana brownies
+banana blondies
+banana split brownies
+banana split blondies
+coconut bars
+German chocolate brownies
+German chocolate fudge
+Mexican chocolate brownies
+Mexican chocolate fudge
+chili chocolate brownies
+chili chocolate fudge
+sea salt brownies
+sea salt blondies
+sea salt fudge
+olive oil brownies
+brown butter brownies
+brown butter blondies
+brown butter fudge
+brown butter bars
+bourbon brownies
+bourbon blondies
+bourbon fudge
+rum brownies
+rum fudge
+Baileys brownies
+Baileys fudge
+Kahlua brownies
+Kahlua fudge
+Guinness brownies
+Guinness fudge
+stout brownies
+stout fudge
+cherry bars
+black forest brownies
+cranberry fudge
+cranberry bars
+date blondies
+date bars
+fig blondies
+fig bars
+apricot blondies
+apricot bars
+peach blondies
+peach bars
+mango blondies
+mango bars
+matcha brownies
+matcha blondies
+matcha fudge
+matcha bars
+ube brownies
+ube blondies
+ube fudge
+black sesame blondies
+tahini blondies
+miso blondies
+chai bars
+cinnamon bars
+snickerdoodle blondies
+snickerdoodle fudge
+snickerdoodle bars
+pretzel brownies
+pretzel blondies
+pretzel bars
+potato chip brownies
+potato chip blondies
+M&M brownies
+M&M blondies
+M&M fudge
+M&M bars
+Snickers brownies
+Snickers blondies
+Twix brownies
+Twix blondies
+Twix fudge
+Kit Kat brownies
+Kit Kat blondies
+Kit Kat fudge
+Milky Way brownies
+Milky Way fudge
+Mars bar brownies
+Mars bar fudge
+Rolo brownies
+Rolo blondies
+Rolo fudge
+Butterfinger brownies
+Butterfinger blondies
+Butterfinger fudge
+Andes mint brownies
+Andes mint fudge
+Junior Mint brownies
+Junior Mint fudge
+York peppermint pattie brownies
+York peppermint pattie fudge
+Cadbury Creme Egg brownies
+Cadbury Creme Egg blondies
+Cadbury Creme Egg fudge
+Mini Egg brownies
+Mini Egg blondies
+Mini Egg fudge
+Toblerone brownies
+Toblerone fudge
+Ferrero Rocher brownies
+Ferrero Rocher blondies
+Ferrero Rocher fudge
+Kinder brownies
+Kinder blondies
+Kinder fudge
+Lotus brownies
+Lotus blondies
+Lotus fudge
+graham cracker brownies
+graham cracker blondies
+graham cracker bars
+cereal blondies
+Fruity Pebbles blondies
+Fruity Pebbles bars
+Cocoa Puffs brownies
+Cocoa Puffs blondies
+Cocoa Puffs bars
+Cinnamon Toast Crunch blondies
+Cinnamon Toast Crunch bars
+Lucky Charms blondies
+Lucky Charms bars
+avocado brownies
+zucchini brownies
+black bean brownies
+protein brownies
+protein blondies
+keto brownies
+keto fudge
+vegan brownies
+vegan blondies
+vegan fudge
+gluten-free brownies
+gluten-free blondies
+Irish cream brownies
+Irish cream blondies
+Irish cream fudge
+amaretto brownies
+amaretto blondies
+amaretto fudge
+orange chocolate brownies
+orange chocolate fudge
+Terry's chocolate orange brownies
+Terry's chocolate orange fudge
+marbled brownies
+marbled blondies
+swirled brownies
+layered brownies
+triple layer brownies
+triple layer fudge
+fudge-topped brownies
+frosted brownies
+frosted blondies
+ganache brownies
+mousse brownies
+lava brownies
+molten brownies
+brown sugar brownies
+brown sugar blondies
+brown sugar fudge
+brown sugar bars
+honey blondies
+honey fudge
+sesame blondies
+peanut brownies
+peanut blondies
+peanut fudge
+cashew brownies
+cashew blondies
+cashew fudge
+cashew bars
+chestnut fudge
+pear blondies
+pear bars
+apple blondies
+apple bars
+apple cinnamon blondies
+apple cinnamon bars
+carrot cake blondies
+carrot cake bars
+zebra brownies
+zebra fudge
+cookies and cream bars
+mint Oreo brownies
+mint Oreo blondies
+mint Oreo fudge
+peanut butter Oreo brownies
+peanut butter Oreo blondies
+peanut butter Oreo fudge
+caramel pecan brownies
+caramel pecan blondies
+caramel pecan fudge
+caramel pecan bars
+turtle blondies
+turtle fudge
+turtle bars
+praline brownies
+praline blondies
+praline fudge
+praline bars
+pecan praline brownies
+pecan praline blondies
+pecan praline fudge
+bacon blondies
+maple bacon blondies
+lavender blondies
+lavender bars
+cardamom blondies
+cardamom fudge
+earl grey brownies
+cold brew brownies
+dark chocolate sea salt brownies
+dark chocolate sea salt fudge
+white chocolate raspberry brownies
+white chocolate raspberry blondies
+white chocolate raspberry fudge
+white chocolate raspberry bars
+white chocolate cranberry brownies
+white chocolate cranberry blondies
+white chocolate cranberry fudge
+white chocolate cranberry bars
+pumpkin cheesecake brownies
+pumpkin cheesecake blondies
+pumpkin cheesecake fudge
+pumpkin cheesecake bars
+raspberry cheesecake brownies
+raspberry cheesecake blondies
+raspberry cheesecake fudge
+raspberry cheesecake bars
+strawberry cheesecake brownies
+strawberry cheesecake blondies
+strawberry cheesecake fudge
+strawberry cheesecake bars
+key lime blondies
+key lime fudge
+lemon blueberry blondies
+lemon blueberry fudge
+lemon blueberry bars
+lemon raspberry blondies
+lemon raspberry fudge
+lemon raspberry bars
+orange cranberry brownies
+orange cranberry blondies
+orange cranberry fudge
+orange cranberry bars
+magic cookie bars|magic bars
+hello dolly bars
+seven layer magic bars
+lemon squares
+raspberry squares
+apricot squares
+matrimonial squares
+Nanaimo squares
+butter tarts squares|butter tart squares
+Rice Krispie squares
+puffed wheat squares
+Special K bars
+O Henry bars
+scotchie bars
+haystack bars
+no-bake cookie bars
+oatmeal fudge bars
+revel bars
+oatmeal revel bars
+dream bars
+Hello Dolly
+Congo squares
+pan cookies
+sheet pan cookies
+cookie bars
+shortbread bars
+millionaire bars
+twix bars|homemade twix bars
+caramel shortbread
+chocolate caramel slice
+hedgehog slice
+lemon slice
+vanilla slice
+coconut slice
+peppermint slice
+Weet-Bix slice
+fudge slice
+ginger slice
+Louise slice
+Louise cake
+Belgian slice
+caramel crunch slice
+tiffin bars
+rocky road slab
+traybake
+millionaire's traybake
+Mars bar squares
+Mars bar slice
+Malteser traybake
+Rocky road traybake
+fifteens
+tablet fudge
+Scottish tablet
+vanilla tablet
+Mackinac fudge
+sea foam fudge
+penuche fudge
+peanut butter marshmallow fudge
+fantasy fudge
+five-minute fudge
+two-ingredient fudge
+condensed milk fudge
+microwave fudge
+old-fashioned fudge
+cooked fudge
+beaten fudge
+fudge squares
+marshmallow creme fudge
+Velveeta fudge
+potato candy
+opera fudge
+Needhams
+buckeye bars
+scotcheroo bars
+monster cookie bars
+cowboy cookie bars
+Kitchen sink bars
+everything bars
+chocolate chunk blondies
+pumpkin blondies
+white chocolate blondies
+peanut butter blondies
+chocolate chip blondie bars
+brownie cups
+brownie cookies
+brownie brittle
+brownie pops
+brownie sundae
+brownie à la mode
+brownie in a mug|mug brownie
+skillet brownie
+pan brownie
+edge brownie
+middle brownie
+fudge brownie
+cake brownie
+chewy brownie
+gooey brownie
+crackly-top brownie
+shiny-top brownie
+underbaked brownie
+Katharine Hepburn brownies
+Palmer House brownie
+Ghirardelli brownies
+Little Debbie Cosmic Brownies
+Duncan Hines brownies
+Betty Crocker brownies
+Pillsbury brownies
+boxed brownies
+Fat Witch brownies
+Brooklyn Blackout brownies
+blackout brownies
+cheesecake swirl brownies
+peanut butter swirl brownies
+raspberry swirl brownies
+salted caramel swirl brownies
+marshmallow swirl brownies
+Nutella swirl brownies
+pumpkin swirl brownies
+Biscoff swirl brownies
+cookie dough stuffed brownies
+Oreo stuffed brownies
+Reese's stuffed brownies
+brownie trifle
+brownie cake
+brownie pie
+brownie cheesecake
+brownie batter fudge
+brownie batter dip
+mint chocolate chip brownies
+Grasshopper brownies
+crème de menthe brownies|creme de menthe brownies
+Mississippi mud bars
+Mississippi mud brownies
+Texas sheet cake brownies
+zucchini fudge brownies
+Hershey's syrup brownies
+cocoa brownies
+whiskey brownies
+wine brownies
+beer brownies
+pot de crème brownies
+flourless brownies
+almond flour brownies
+coconut flour brownies
+oat flour brownies
+tofu brownies
+date brownies
+applesauce brownies
+Greek yogurt brownies
+low-sugar brownies
+sugar-free brownies
+paleo brownies
+eggless brownies
+dairy-free brownies
+allergy-free brownies
+air fryer brownies
+microwave brownies
+no-bake brownies
+raw brownies
+mochi brownies
+Korean brownies
+Japanese brownies
+blondie bars
+pecan pie brownies
+peanut butter bars
+lunch lady peanut butter bars
+lunch lady brownies
+Scotchies
+chess bars
+gooey butter cake bars
+ooey gooey butter bars
+lemon chess bars
+Texas chess squares
+lemon curd bars
+lemon meringue bars
+lemon cheesecake bars
+grapefruit bars
+blood orange bars
+passion fruit bars
+yuzu bars
+raspberry oat bars
+strawberry oat bars
+blueberry crumble bars
+cherry crumble bars
+apple pie bars
+peach cobbler bars
+rhubarb bars
+strawberry rhubarb bars
+cranberry bliss bars
+Starbucks cranberry bliss bars
+Fig Newton bars
+oatmeal date bars
+raisin bars
+sour cream raisin bars
+mincemeat bars
+pumpkin pie bars
+sweet potato pie bars
+chess pie bars
+pecan pie squares
+butter pecan bars
+almond joy bars
+coconut macaroon bars
+macaroon bars
+seven-layer cookies
+rainbow cookies
+Italian rainbow cookies
+Linzer bars
+jam bars
+jam squares
+crumb bars
+streusel bars
+Hungarian walnut bars|Hungarian jam bars
+kolache bars
+baklava bars
+halva bars
+nut bars
+caramel nut bars
+salted nut roll bars
+Payday bars
+chocolate peanut butter no-bake bars
+Special K peanut butter bars
+Rice Krispie peanut butter bars
+Fluffernutter bars
+Funfetti cookie bars
+shortbread cookie bars
+molasses bars
+spice bars
+zucchini bars
+banana bread bars
+chocolate chip banana bars
+s'more bars
+chocolate oatmeal bars
+oatmeal chocolate chip bars
+oatmeal caramel bars
+oatmeal raisin bars
+Cheerio bars
+Corn Flake bars
+Golden Grahams bars|S'mores Golden Grahams bars
+Lucky Charms treats
+Fruity Pebbles treats
+Cocoa Krispies treats
+brown butter Rice Krispies treats
+cinnamon roll bars
+coffee cake bars
+New York cheesecake bars
+Oreo cheesecake bars
+turtle cheesecake bars
+key lime pie bars
+lemon icebox bars
+icebox bars
+eclair bars
+tiramisu bars
+cannoli bars
+churro bars
+sopapilla cheesecake bars
+tres leches bars
+alfajor bars
+nanaimo
+Puffed rice bars
+Cornflake crunchies
+chocolate crunch bars
+crunch bars
+Millionaire's slice
+chocolate fudge
+milk chocolate fudge
+white chocolate fudge
+peppermint bark fudge
+Christmas fudge
+pumpkin pie fudge
+maple cream fudge
+burnt sugar fudge
+coconut ice
+coconut ice fudge
+rum raisin fudge
+whiskey fudge
+Jack Daniel's fudge
+champagne fudge
+root beer float fudge
+orange cream fudge
+strawberries and cream fudge
+cherry vanilla fudge
+cherry chocolate fudge
+chocolate cherry fudge
+mango fudge
+peanut butter chocolate swirl fudge
+chocolate swirl fudge
+tiger butter fudge
+cookie dough fudge
+unicorn fudge
+rainbow fudge
+galaxy fudge
+mermaid fudge
+candy corn fudge
+Halloween fudge
+Valentine's fudge
+Easter fudge
+York fudge
+almond joy fudge
+English toffee fudge
+cappuccino fudge
+maple bacon fudge
+bacon fudge
+sugar-free fudge
+dairy-free fudge
+avocado fudge
+sweet potato fudge
+almond butter fudge
+tahini fudge
+halva fudge
+Indian fudge
+Mysore pak
+kaju katli
+pista barfi
+badam barfi
+mawa barfi
+kalakand
+peda
+milk peda
+doodh peda
+burfi
+milk cake
+Mexican fudge
+jamoncillo
+dulce de leche fudge Mexican|dulce de leche candy
+cajeta fudge
+Brazilian fudge|brigadeiro
+Polish fudge|krówki
+Irish fudge
+Cornish clotted cream fudge
+Devon fudge
+Isle of Man fudge
+See's fudge
+Murdick's fudge

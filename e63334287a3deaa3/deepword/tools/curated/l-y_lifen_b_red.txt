@@ -55,3 +55,297 @@ Radio Flyer
 Jell-O
 Ace Hardware
 Colgate
+
+[add]
+Huawei
+7up
+Budweiser
+Heineken
+Stella artois
+Nabisco
+Chips ahoy
+Maltesers
+Wrigley
+Tabasco
+Franks redhot
+Old el paso
+Chipotle
+Zaxbys
+El pollo loco
+Ihop
+Bob evans
+Freddys
+Noodles and company
+Pei wei
+Marcos pizza
+Pizza inn
+Nandos
+Costa coffee
+Wimpy
+Wagamama
+Telepizza
+Lotteria
+Mos burger
+Sukiya
+Swiss chalet
+Harveys
+St hubert
+Texas chicken
+Hungry jacks
+Friendlys
+Smashburger
+Fatburger
+Boston market
+Sizzler
+Muji
+Coles
+Bunnings
+Tesco
+Aldi
+Lidl
+Carrefour
+Auchan
+Intermarche
+Spar
+Rewe
+Mediamarkt
+Kaufland
+Penny
+Rossmann
+Hamleys
+Argos
+Air france
+Iberia
+Norwegian air|norwegian
+Air china
+China eastern
+Malaysia airlines
+Korean air
+Jet2
+Tap air portugal
+Air india
+Spicejet
+Virgin australia
+Abarth
+Mahindra
+Holden
+Vauxhall
+Kenworth
+Case ih
+Farmall
+Einhell
+Lincoln electric
+Diablo
+Coleman
+Igloo
+Victorinox
+Zippo
+Fujifilm
+Leica
+Tcl
+Msi
+Namco
+Zomato
+Rakuten
+Jd com
+Pinduoduo
+Weibo
+Xiaohongshu|rednote
+Netease
+Microsoft
+Adobe acrobat
+Last fm
+Redfin
+Realtor com
+Travelers
+Axa
+Generali
+Mapfre
+Walgreens
+Rite aid
+Tractor supply
+Harbor freight
+Petsmart
+Friskies
+Milk bone
+Bjs wholesale|bjs
+Jewel osco
+Price chopper
+Frys food
+Smiths food
+Stater bros
+Iga
+Super 8
+Motel 6
+Citi|citibank
+Scotiabank
+Cibc
+Bmo
+Bank of china
+Icbc
+Ocbc
+Dbs
+Uob
+Cimb
+Virgin money
+Ubs
+Sparkasse
+Societe generale
+Bradesco
+Westpac
+Nab
+Unionpay
+Moneygram
+Airtel
+Ooredoo
+Claro
+Digicel
+China unicom
+Ntt docomo
+Virgin media
+Taylormade
+Evian
+San pellegrino
+Diesel
+Ellesse
+Intersport
+Bata
+Aquafresh
+Excedrin
+Arm and hammer
+Crock pot
+T fal|tefal
+Zwilling
+Hormel
+Smuckers
+Ocean spray
+V8
+Jimmy dean
+Johnsonville
+Hillshire farm
+Barilla
+Cup noodles
+Shin ramyun
+Nongshim
+Indomie
+Maggi
+Mccormick
+Capn crunch
+Post cereal
+Pepperidge farm
+Utz
+Hostess
+Wonder bread
+Sara lee
+Coke zero
+Illy
+Segafredo
+Walls ice cream
+Beats|beats by dre
+Swatch
+Tissot
+Tag heuer
+Omega
+Wenger
+Sbb
+Deutsche bahn
+London underground
+Royal mail
+Dhl
+Canada post
+Australia post
+Japan post
+India post
+Aramex
+Dpd
+Purolator
+Dollar rent a car
+Chevron
+Sunoco
+Arco
+Totalenergies|total
+Repsol
+Agip
+Equinor
+Petro canada
+Loves
+Pilot flying j
+Sinopec
+Petrochina
+Food network
+Newsweek
+Readers digest
+Rolling stone
+The sun
+Daily mirror
+Daily star
+Daily express
+Showtime
+Amc theatres
+Angry birds
+Valorant
+Kodak
+Red crescent
+Doctors without borders|msf
+Save the children
+American heart association
+Toys for tots
+Ronald mcdonald house
+Lotte
+Daihatsu
+Calbee
+Pocky
+Meiji
+Li ning
+Anta
+Mixue
+Haidilao
+Want want
+Amul
+Parle
+Britannia
+Haldirams
+Kingfisher
+Hero motocorp
+Tvs
+Kotak
+Hdfc bank
+Campari
+Martini
+Unicredit
+Pirelli
+Henkel
+Persil
+Wurth
+Miele
+Prosieben
+Rtl
+Der spiegel
+Bonne maman
+Darty
+Sfr
+British airways
+Wilko
+Iceland foods
+Tk maxx
+Walkers
+Mcvities
+Typhoo
+Canadian tire
+Home hardware
+Cbc
+Tsn
+Boston pizza
+Lululemon
+Red rooster
+Harvey norman
+Arnotts
+Vegemite
+Supercheap auto
+Ampol
+The warehouse
+Bimbo
+Oxxo
+Banorte
+Tecate
+Sabritas

@@ -843,6 +843,38 @@ Pektis
 Magadis
 Nabla
 
+Jing erhu
+Tsugaru shamisen
+saung
+Fretless bass guitar
+Mandolinetto
+Pianino
+Giraffe piano
+Pyramid piano
+Claviharp
+Symphonia
+organistrum
+sanfona
+barrel piano
+nickelodeon
+Toy guitar
+Mandolin family
+Sarangi tar
+Electric harpsichord
+Electric piano with strings|electric grand
+Steinway grand
+Sargija|šargija
+Ciftelia|çifteli|cifteli
+Qopuz|kopuz
+Mejorana
+Socavon|socavón
+Guitarrilla
+Noordse balk
+Gheychak
+Bandoura
+Cobza
+Tambura
+Saraswati vina
 [drop]
 # A keytar is a keyboard worn like a guitar: it has no strings.
 keytar

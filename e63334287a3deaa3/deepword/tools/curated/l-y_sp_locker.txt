@@ -43,3 +43,772 @@ laundry cart
 shower curtain
 ice bath
 name plates
+
+[add]
+Locker
+Gym bag|duffel bag|duffle bag
+Sports bag
+Hockey bag
+Equipment bag
+Bat bag
+Tennis bag
+Golf bag
+Golf clubs
+Tennis racket
+Badminton racket
+Squash racket
+Baseball glove|mitt
+Catcher's mitt
+Football
+Basketball
+Soccer ball
+Baseball
+Volleyball
+Tennis balls
+Rugby ball
+Lacrosse stick
+Field hockey stick
+Puck
+Shoulder pads
+Knee pads
+Elbow pads
+Thigh pads
+Hip pads
+Chest protector
+Hockey gloves
+Batting gloves
+Goalie gloves
+Boxing gloves
+Hand wraps
+Jockstrap|jock strap
+Athletic cup|cup
+Compression shorts
+Compression shirt
+Socks
+Athletic socks
+Tube socks
+Knee socks
+Sneakers
+Running shoes
+Basketball shoes
+Spikes|track spikes
+Turf shoes
+Skate guards
+Skate sharpener
+Hockey tape
+Stick tape
+Grip tape
+Pre wrap
+Kinesio tape
+Ankle brace
+Knee brace
+Wrist brace
+Mouth guard case
+Face mask
+Visor
+Chin strap
+Batting helmet
+Hockey helmet
+Bike helmet
+Headgear
+Wrestling shoes
+Singlet
+Leotard
+Tutu
+Ballet shoes
+Dance bag
+Spandex
+Leggings
+Yoga pants
+Yoga mat
+Jump rope
+Resistance bands
+Dumbbells
+Kettlebell
+Medicine ball
+Stretching mat
+Massage gun
+Ice tub
+Cold plunge
+Steam room
+Showering
+Changing room
+Towel rack
+Towel bin
+Towel service
+Clean towels
+Wet towels
+Dirty towels
+Bath towel
+Hand towel
+Robe|bathrobe
+Slippers
+Shower shoes
+Shower sandals
+Shower caddy
+Toiletry bag|toiletries
+Bar of soap
+Body scrub
+Loofah
+Washcloth
+Sponge
+Face wash
+Mouthwash
+Dental floss
+Hairbrush
+Hair spray
+Hair straightener
+Curling iron
+Blow dryer
+Makeup
+Mascara
+Lipstick
+Foundation
+Moisturizer
+Body lotion
+Perfume
+Aftershave
+Baby powder
+Foot spray
+Antifungal cream
+Tampons
+Electric razor
+Nail clippers
+Tweezers
+Cotton swabs|q tips
+Contact lens case
+Glasses
+Earrings
+Necklace
+Ring
+Bracelet
+Wedding ring
+Lanyard
+Key card
+Padlock
+Combination lock
+Key lock
+Locker key
+Locker number
+Locker door
+Locker shelf
+Locker hook
+Clothes hook
+Wooden bench
+Metal bench
+Stools
+Shower drain
+Floor drain
+Rubber mats
+Floor mats
+Wet floor
+Slippery floor
+Shower tiles
+Grout
+Shower wall
+Partition
+Bathroom stall
+Toilet stall
+Bathroom
+Restroom
+Sink basin
+Counter
+Full length mirror
+Vanity
+Hairdryer station
+Electrical outlet
+Paper towel dispenser
+Toilet paper roll
+Trash bin|garbage can
+Recycling bin
+Laundry bag
+Laundry bin
+Hamper
+Dryer
+Clothes dryer
+Drying rack
+Detergent
+Bleach
+Disinfectant
+Cleaning spray
+Spray bottle
+Squeegee
+Broom
+Cleaning cart
+Air conditioning
+Ventilation
+Exhaust fan
+Heater
+Radiator
+Pipes
+Water heater
+Lights
+Fluorescent lights
+Light switch
+Exit sign
+Fire extinguisher
+Smoke detector
+Defibrillator|aed
+Emergency phone
+Rules sign
+No phones sign
+No glass sign
+Lockers sign
+Bulletin board
+Schedule
+Roster
+Depth chart
+Lineup card
+Game plan
+Chalkboard
+Eraser
+Tactics board
+Film session
+Tv screen
+Music
+Stereo
+Bluetooth speaker
+Earbuds
+Tablet
+Laptop
+Notebook
+Pen
+Homework
+Textbooks
+Lunch
+Lunch box
+Protein shake
+Protein bar
+Shaker bottle
+Bottle of water
+Orange slices
+Bananas
+Energy drink
+Pre workout
+Supplements
+Vitamins
+Painkillers|ibuprofen
+Pain relief cream|icy hot|bengay
+Muscle rub
+Heat pack
+Heating pad
+Ice bag
+Cooler
+Ice chest
+Stretcher
+Splint
+Sling
+Scissors
+Tape cutter
+Gauze
+Ointment
+Antiseptic
+Medical kit
+Athletic trainer
+Team doctor
+Physical therapist
+Physio
+Massage therapist
+Head coach
+Assistant coach
+Captain
+Quarterback
+Goalie
+Rookie
+Veteran
+Star player
+Team
+Squad
+Mascot
+Mascot costume
+Referee
+Umpire
+Media
+Camera crew
+Cameras
+Microphone
+Interview
+Press conference
+Owner
+Agent
+Ball boy
+Water boy
+Kit man
+Custodian
+Cleaner
+Attendant
+Lifeguard
+Gym members
+Students
+Kids
+Classmates
+Wrestlers
+Runners
+Gymnasts
+Football players
+Basketball players
+Hockey players
+Soccer players
+Baseball players
+Cheerleaders
+Pom poms
+Megaphone
+Cheer uniform
+Hair bow
+Band uniform
+Gym uniform
+Gym clothes
+Practice jersey
+Jerseys
+Pinnies|bibs|scrimmage vest
+Warm up suit
+Tracksuit
+Track jacket
+Hoodie
+Windbreaker
+Raincoat
+Winter coat
+Scarf
+Gloves and hat
+Beanie
+Baseball cap
+Headband
+Sweatbands
+Wristbands
+Arm sleeve
+Leg sleeve
+Shorts
+Tank tops
+Polo shirt
+Dress shirt
+Suit
+Tie
+Jeans
+Khakis
+Dress shoes
+Boots
+Sandals
+Slides
+Crocs
+Bra
+Boxers
+Briefs
+Undershirt
+Pajamas
+Change of clothes
+Spare clothes
+Wet clothes
+Wet swimsuit
+Smelly clothes
+Sweaty clothes
+Dirty socks
+Sweaty shirt
+Muddy cleats
+Grass stains
+Old shoes
+Forgotten clothes
+Lost items
+Lost sock
+Water bottle cap
+Gum wrapper
+Candy wrapper
+Empty cans
+Banana peel
+Tape balls
+Old bandages
+Used towel
+Dust
+Cobwebs
+Mildew
+Soap scum
+Hair in the drain
+Bugs
+Cockroach
+Spider
+Stink
+Foot odor
+Sweaty smell
+Humid air
+Fog on the mirror
+Water on the floor
+Wet footprints
+Pranks
+Towel snap|towel snapping
+Gossip
+Chatter
+Laughter
+Yelling
+Cheering
+Singing
+Celebration
+Champagne
+Champagne shower
+Trophy case
+Banner
+Championship banner
+Pennant
+Plaque
+Team motto
+Quotes on the wall
+Mural
+Logo on the floor
+Name tags
+Jersey numbers
+Stall lockers
+Wooden lockers
+Metal lockers
+Cubby
+Shelves
+Storage room
+Equipment room
+Laundry room
+Training room
+Weight room
+Office
+Coach's office
+Shower room
+Sauna room
+Pool deck
+Hallway
+Tunnel
+Benches and lockers
+Showers and toilets
+Football helmet
+Football pads
+Football cleats
+Soccer cleats
+Baseball cleats
+Baseball bat
+Softball bat
+Softball
+Baseball cap rack
+Catcher's gear
+Shin pads
+Hockey skates
+Figure skates
+Ice skates
+Roller skates
+Skateboard
+Hockey jersey
+Hockey socks
+Hockey pants
+Goalie pads
+Goalie mask
+Blocker
+Neck guard
+Elbow guard
+Rib protector
+Football jersey
+Basketball jersey
+Basketball shorts
+Warmup jacket
+Shooting shirt
+Swim bag
+Swim fins|flippers
+Kickboard
+Pull buoy
+Nose clip
+Ear plugs
+Swim towel
+Chamois towel
+Sweat suit
+Rain jacket
+Fleece
+Vest
+Puffer jacket
+Thermal shirt
+Base layer
+Long johns
+Running tights
+Cycling shorts
+Cycling shoes
+Bike gloves
+Golf shoes
+Golf glove
+Golf balls
+Golf tees
+Tennis shoes
+Tennis skirt
+Volleyball knee pads
+Wrestling headgear
+Boxing shorts
+Boxing robe
+Mouthpiece
+Speed bag
+Punching bag
+Gym gloves
+Lifting belt
+Wrist wraps
+Chalk
+Chalk bag
+Climbing shoes
+Harness
+Fencing mask
+Fencing foil
+Karate gi|gi
+Black belt
+Martial arts belt
+Ski boots
+Snowboard boots
+Ski jacket
+Goggle case
+Sunscreen spray
+Bug spray
+Eye black
+Face paint
+Hair elastic
+Nail polish
+Nail file
+Hand cream
+Lip gloss
+Chapstick
+Concealer
+Makeup bag
+Makeup remover
+Cotton pads
+Hair mousse
+Hair wax
+Pomade
+Beard trimmer
+Hair clippers
+Shaving kit
+Aftershave balm
+Body spray can
+Roll on deodorant
+Antiperspirant
+Foot cream
+Blister pads
+Moleskin
+Elastic bandage|ace bandage
+Cold spray
+Freeze spray
+Smelling salts
+Tongue depressor
+Thermometer
+Blood pressure cuff
+Stethoscope
+Ice cups
+Ice wrap
+Whirlpool tub
+Hydrotherapy pool
+Plunge pool
+Hot pool
+Jacuzzi
+Steam shower
+Rain shower
+Handheld shower
+Shower knob
+Shower door
+Shower bench
+Grab bar
+Soap dish
+Shampoo dispenser
+Shampoo bottle
+Conditioner bottle
+Shower gel
+Water puddles
+Bathmat|bath mat
+Toilet brush
+Plunger
+Urinal cake
+Toilet seat
+Hand soap
+Mirror light
+Wall clock
+Shot clock
+Scoreboard
+Game ball
+Signed ball
+Retired jersey
+Jersey on the wall
+Framed photos
+Championship ring
+Medals
+Ribbons
+Certificates
+Team schedule
+Practice schedule
+Workout chart
+Weight chart
+Height chart
+Whistle
+Stopwatch
+Cones
+Agility ladder
+Hurdles
+Tackling dummy
+Blocking sled
+Pitching machine
+Ball bag
+Ball rack
+Ball cart
+Air pump
+Needle for the ball
+Equipment cart
+Uniform rack
+Clothes rack
+Clothes hangers
+Coat rack
+Shoe rack
+Boot dryer
+Glove dryer
+Helmet rack
+Stick rack
+Ski rack
+Bike rack
+Lockers with fans
+Locker vents
+Locker magnet
+Locker mirror
+Locker organizer
+Locker shelf liner
+Locker decorations
+Photo in the locker
+Sticky notes
+Stickers
+Graffiti on the lockers
+Dents in the lockers
+Broken lock
+Cut lock
+Lock cutters
+Master lock
+Smart lock
+Keypad lock
+Wristband locker key
+Key fob
+Membership card
+Gym pass
+Hand stamp
+Sign in sheet
+Front desk
+Towel desk
+Vending
+Snack bar
+Juice bar
+Water fountain
+Bottle filler
+Ice dispenser
+Coffee maker
+Fridge
+Microwave
+Couch
+Sofa
+Armchair
+Recliner
+Ping pong table
+Pool table
+Video game console
+Dartboard
+Card table
+Deck of cards
+Board games
+Magazines
+Newspaper
+Phone chargers
+Power strip
+Extension cord
+Laptop charger
+Tablet stand
+Gym membership
+Coin locker
+Quarters
+Coins
+Money
+Credit card
+Car keys
+House keys
+Bus pass
+Student id
+Hall pass
+Gym permission slip
+Doctor's note
+Medical form
+Waiver
+Notes
+Pencil case
+Calculator
+Binder
+Folders
+Paper
+School bag
+Lunch bag
+Sandwich
+Apple
+Granola bar
+Chips
+Candy
+Cookies
+Leftovers
+Pizza boxes
+Sunflower seeds
+Bubble gum
+Mints
+Cough drops
+Tissues
+Kleenex
+Lint roller
+Sewing kit
+Safety pins
+Shoe laces
+Shoe polish
+Shoe horn
+Insoles
+Orthotics
+Heel cups
+Spare laces
+Umbrella
+Rain boots
+Sunglasses
+Watch strap
+Fitness tracker
+Heart rate monitor
+Smartwatch
+Gps watch
+Clipboard and whistle
+Bench press
+Weights
+Treadmill
+Exercise bike
+Rowing machine
+Pull up bar
+Stretching
+Warming up
+Getting dressed|changing
+Getting changed
+Halftime speech
+Team huddle
+Team meeting
+Film review
+Prayer
+Superstitions
+Lucky socks
+Lucky charm
+Good luck charm
+Tape on the floor
+Showers running
+Dripping faucet
+Leaky shower
+Squeaky door
+Slamming lockers
+Shouting coach
+Silence before the game
+Nervous players
+Victory song
+Dance party
+Ice bucket challenge
+Gatorade bucket
+Ice bucket
+Cooler of water
+Paper cups
+Water cups
+Cup dispenser
+Straws
+Bottle opener
+Pizza
+Cake
+Balloons
+Streamers
+Party hats
+Birthday cake
+Goggles for champagne
+Plastic sheeting

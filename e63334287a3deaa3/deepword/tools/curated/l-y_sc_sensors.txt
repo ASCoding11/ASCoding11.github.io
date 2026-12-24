@@ -43,3 +43,483 @@ burglar alarm
 Fitbit
 touch lamp
 tire
+
+[add]
+Smartphone
+iPhone
+Android phone
+Apple Watch
+Smartwatch
+Garmin watch
+Oura ring
+Whoop band
+iPad
+Kindle
+E-reader
+Smart TV
+Roku remote
+TV remote|remote control
+Nest thermostat
+Ring doorbell
+Amazon Echo|alexa
+Google Home|google nest hub
+Smart display
+Smart fridge
+Smart oven
+Smart smoke alarm
+Smart sprinkler
+Smart blinds
+Smart thermostat
+Smart doorbell
+Smart scale
+Smart mattress
+Smart bed
+Sleep tracker
+Smart glasses
+Meta Quest|oculus quest
+PlayStation VR
+Apple Vision Pro
+PlayStation controller|dualsense
+Xbox controller
+Joy-Con
+Wii Balance Board
+Nintendo DS
+Nintendo 3DS
+Steering wheel controller
+Light gun
+Stylus
+Apple Pencil
+Touchscreen
+Trackpad|touchpad
+Webcam
+Microphone
+Headphones
+AirPods|earbuds
+Noise-cancelling headphones
+Cochlear implant
+Insulin pump
+Continuous glucose monitor|cgm
+Smart inhaler
+ECG machine|ekg machine
+MRI machine
+CT scanner
+X-ray machine
+Ultrasound machine
+Hospital bed
+Infusion pump
+Ventilator
+Defibrillator|aed
+Thermal camera
+Infrared thermometer
+Ear thermometer
+Forehead thermometer
+Baby thermometer
+Breathalyzer
+Ignition interlock
+Lie detector|polygraph
+Body cam|body camera
+Police radar
+Red light camera
+License plate reader
+Traffic counter
+Toll transponder|e-zpass
+Parking lot sensor
+Smart parking meter
+Electric scooter
+E-bike|electric bike
+Bike computer
+Cycling power meter
+Heart rate strap|chest strap
+Running watch
+Pedometer
+Step counter
+Golf launch monitor
+Smart basketball
+Smart soccer ball
+Tennis racket sensor
+Goal-line technology
+Hawk-Eye
+VAR camera
+Photo finish camera
+Starting blocks
+Fencing scoring system
+Taekwondo body protector
+Timing chip
+Self-driving car
+Waymo
+Cruise control|adaptive cruise control
+Lane assist
+Blind spot monitor
+Tire pressure monitor|tpms
+Oxygen sensor
+Engine
+Car alarm
+Rain-sensing wipers
+Automatic headlights
+Rearview mirror
+Keyless entry
+Push button start
+Motorcycle
+Golf cart
+Forklift
+Excavator
+Combine harvester
+Autonomous tractor
+Crop sprayer
+Irrigation system
+Soil moisture meter
+Hygrometer
+Barometer
+Anemometer
+Weather vane
+Lightning detector
+Air quality monitor
+Radon detector
+Gas detector
+Water leak detector
+Flood sensor
+Sump pump
+Water heater
+Boiler
+Heat pump
+Dehumidifier
+Humidifier
+Air purifier
+Smart fan
+Range hood
+Induction cooktop
+Air fryer
+Rice cooker
+Instant Pot|pressure cooker
+Coffee maker
+Espresso machine
+Bread maker
+Kettle
+Meat thermometer
+Sous vide
+Ice maker
+Wine fridge
+Pool cleaner
+Robot lawn mower
+Robot mop
+Window cleaning robot
+Pool robot
+Security light
+Motion light
+Porch light
+Automatic sliding door
+Revolving door
+Turnstile
+Subway gate
+Metal detector gate
+Body scanner
+Baggage scanner
+Bomb-sniffing machine
+Smoke alarm
+Heat detector
+Fire sprinkler
+Flame detector
+Gas stove
+Fire truck
+Ambulance
+Police car
+Fighter jet
+Stealth bomber
+Missile
+Guided missile
+Torpedo
+Tank
+Military drone
+Sonar
+Fish finder
+Depth finder
+Boat
+Cruise ship
+Aircraft carrier
+Autopilot
+Air traffic control
+Weather radar
+Doppler radar
+Hubble Space Telescope
+James Webb Space Telescope
+Curiosity rover
+Perseverance rover
+Voyager
+Lander
+Moon lander
+Weather satellite
+GPS satellite
+GPS
+Rover
+Nuclear reactor
+Power plant
+Wind turbine
+Solar panel
+Smart meter
+Electric meter
+Circuit breaker
+GFCI outlet
+Surge protector
+Battery charger
+Power bank
+Laptop charger
+Server
+Data center
+Hard drive
+Graphics card
+CPU
+Motherboard
+Computer
+Desktop computer
+Gaming PC
+Chromebook
+MacBook
+Drawing tablet
+3D printer
+Laser cutter
+CNC machine
+Robotic arm
+Industrial robot
+Conveyor belt
+Packaging machine
+Car wash
+Gas pump
+EV charger
+Charging station
+Self-service kiosk
+Ticket machine
+Photo booth
+Claw machine
+Arcade game
+Skee-Ball
+Air hockey table
+Slot machine
+Coin counter
+Cash register
+Card reader
+Contactless payment terminal
+Money counter
+Bill validator
+Change machine
+Reverse vending machine
+Library book scanner
+Security tag
+Anti-theft gate
+Shopping cart
+Smart shopping cart
+Amazon Go store
+Hotel key card lock
+Key card reader
+Keypad lock
+Fingerprint lock
+Medical alert button|life alert
+Fall detector
+Baby camera
+Smart crib
+Owlet sock
+Bottle warmer
+Pet camera
+Pet door
+Dog collar
+GPS dog collar
+Electric fence
+Invisible fence
+AirTag|tile tracker
+Bluetooth tracker
+Luggage tracker
+Toy robot
+Furby
+Tamagotchi
+Talking doll
+Remote control car
+Robot dog
+Sphero
+Lego Mindstorms
+Micro:bit
+Arduino
+Raspberry Pi
+Smart toothbrush
+Smart water bottle
+Smart pillbox
+Pill dispenser
+Smart clothing
+Smart shoe
+Nike self-lacing shoe
+Light-up shoes
+Smart helmet
+Spacesuit
+Diving computer
+Scuba gauge
+Altimeter
+Avalanche beacon
+Personal locator beacon
+Fitness bike
+Peloton
+Rowing machine
+Elliptical
+Smart mirror
+Exercise machine
+Gym equipment
+Scoreboard
+Pinsetter
+Animatronic
+Theme park ride
+Roller coaster
+Water park
+Escape room
+Laser maze
+Museum exhibit
+Interactive exhibit
+Smart classroom
+Smartboard|interactive whiteboard
+Projector
+Document camera
+Vending kiosk
+Microscope
+Spectrometer
+Particle detector
+Large Hadron Collider
+Neutrino detector
+Gravitational wave detector|ligo
+Seismometer
+Tide gauge
+Stream gauge
+Snow gauge
+Ocean buoy
+Argo float
+Weather drone
+Hurricane hunter plane
+Storm chaser vehicle
+Bridge
+Smart building
+Smart city
+Smart grid
+Pipeline
+Oil rig
+Coal mine
+Spacecraft
+Ion thruster
+Magnetometer
+Gyroscope
+Accelerometer
+Infrared camera
+Night vision goggles
+Thermal imaging camera
+Rangefinder
+Laser rangefinder
+Golf rangefinder
+Lidar
+Speedometer
+Odometer
+Tachometer
+Fuel gauge
+Thermostat valve
+Smart lightswitch|smart switch
+Dimmer switch
+Occupancy sensor
+Smart shower
+Bidet
+Smart toilet
+Urinal
+Hand sanitizer dispenser
+Trash compactor
+Self-cleaning litter box
+Fish tank
+Terrarium
+Incubator
+Egg incubator
+Beehive monitor
+Bird feeder camera
+Animal tracking collar
+Bloodhound
+Cockroach antennae
+Moth antennae
+Butterfly feet
+Fly
+Spider
+Cricket
+Catfish whiskers
+Shark
+Electric eel
+Pit viper
+Rattlesnake
+Star-nosed mole
+Mole
+Dolphin
+Whale
+Elephant trunk
+Elephant feet
+Rat whiskers
+Seal whiskers
+Bird
+Pigeon
+Honeybee
+Cockroach
+Octopus
+Human body
+Eye
+Hand
+Lips
+Retina
+Inner ear
+Plant
+Sunflower
+Mimosa plant|sensitive plant
+Octopus arms
+Robot arm
+Prosthetic arm|bionic arm
+Prosthetic leg
+Exoskeleton
+Wheelchair
+Electric wheelchair
+Stairlift
+Mobility scooter
+Smart cane
+Guide robot
+Delivery robot
+Starship robot
+Drone delivery
+Package locker
+Amazon locker
+Mailbox sensor
+Smart mailbox
+Smart garden
+Plant sensor
+Grow light
+Hydroponic system
+Smart window
+Self-tinting glasses|transition lenses
+Auto-dimming mirror
+Automatic sunroof
+Heated seats
+Massage chair
+Hospital monitor
+Fetal monitor
+Apnea monitor
+CPAP machine
+Sleep apnea machine
+Dialysis machine
+Heart-lung machine
+Pacemaker monitor
+Robotic surgery|da vinci robot
+Endoscope
+Smart pill
+Water meter
+Gas meter
+Thermocouple
+Black box|flight recorder
+Pitot tube
+Autopilot system
+Railroad crossing
+Railroad signal
+Bullet train
+Subway train
+Monorail
+Elevator door
+Moving walkway
+Automatic toilet flusher
+Automatic light switch
+Automatic pool cover
+Automatic car wash
+Automatic watering system
+Automatic transmission

@@ -223,4 +223,22 @@ DERIC
 Airman Diaz|diaz
 Featheringhamstan
 
+# pass 3: the peas, Bo's sheep, Forky's friend, Sid's dad, and Buzz Lightyear of Star Command
+Peatey
+Peatrice
+Peanelope
+Billy
+Goat
+Gruff
+Knifey
+Sids dad
+Warp Darkmatter
+Gravitina
+Shiv Katall
+Ty Parsec
+Wirewolf
+XL
+Torque
+Grubs
+
 [drop]

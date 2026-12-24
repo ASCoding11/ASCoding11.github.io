@@ -45,3 +45,374 @@ jollibee
 lee's
 fatburger
 swensons
+
+[add]
+Rinderwahn
+Big Brother Burger
+Bun Meat Bun
+Holy Burger
+Holy Cow Switzerland|holy cow
+Burgermeester
+Lombardo
+Manhattn's
+Fat Phill's
+Burgerlijk
+Febo
+Kwalitaria
+Thunderbird Fried Chicken
+Wingmans
+Mac and Wild
+Bread Meats Bread
+Burger Meats Bun
+Ox Burger
+Ed's Easy Diner|eds easy diner
+Frankie and Benny's
+Sibylla
+Frasses
+Flippin Burgers
+Bioburger
+Burger Fermier
+Ellis Gourmet Burger
+Burger Ranch Spain
+La Pepita Burger
+New York Burger Madrid
+Le Ruisseau
+Dumbo Paris
+Red Dog Saloon
+Wingers
+Chick'n
+Rax Roast Beef
+Checkers Drive In
+Bob's Giant Burgers
+Bun Boy Restaurant
+Bill's Hamburgers
+Five Guys Burgers
+25 Degrees
+Rainbow Drive In
+Cheeseburger Waikiki
+Big Island Burger
+Square Burger
+Yeah Burger
+The Vortex
+Bocado Burger
+Grindhouse Killer Burgers
+Flip Burger
+Rally's Hamburgers
+Lion's Choice
+Skyway Drive In
+Telway Hamburgers
+Bates Hamburgers
+Brown Bag Burgers
+Cozy Inn
+Miller's Bar
+Hunter House Hamburgers
+Holsten's
+Kroll's West
+Small Cheval
+Edzo's
+Redhot Ranch
+Top Notch Beefburgers
+Workingman's Friend
+Mickey's Diner
+Stub and Herbs
+Red Cow
+Burger Dive
+Carl's Drive In
+O'Connell's Pub
+Hodak's
+Owl Bar and Cafe
+Sparky's
+Monroe's
+Caliburger|cali burger
+Plan Check
+Belcampo
+The Golden State
+Lucky Boy
+Burgers Never Say Die
+Love Hour
+Goldburger
+Joe's Cable Car
+Roam Artisan Burgers
+Red Mill Totem House
+Lil Woody's
+Two Bits
+Slim's Last Chance
+Arctic Circle
+Iceberg Drive Inn
+Hires Big H
+Spangles
+NuWay Cafe|nu way
+Bellaire Broiler Burger
+Stanton's City Bites
+Hubcap Grill
+Pappas Burger
+Keller's Drive In
+Maple and Motor
+Swenson's Drive In
+Hamburger Inn Diner
+Bobbie's Dairy Dip
+Bolton's Spicy Chicken
+Jack Pirtle's Chicken|jack pirtles
+Chirping Chicken
+Daddy's Chicken Shack
+Brozers
+Golden Brown
+Munch's Burger Shack
+Baker Bounce
+Sasa Burger
+Pappas Bros
+Mr Hero
+Hamburger Inn
+Teddy's Burgers
+Kahala Burger
+Del Taco
+Eat'n Park
+Le Burger Joint|burger joint new york
+JG Melon
+Corner Bistro
+Peter Luger
+Minetta Tavern
+Au Cheval
+Kuma's Corner
+Billy Goat Tavern
+Miller's Pub
+Matt's Bar
+Kronnerburger
+Father's Office
+Apple Pan
+Pie 'n Burger
+Cassell's
+Irv's Burgers
+Hinano Cafe
+Bill's Burgers
+Hodad's
+Rocky's Crown Pub
+Ruby's Diner
+Holeman and Finch
+Ann's Snack Bar
+Bobcat Bite
+Buckhorn Tavern
+Santa Fe Bite
+Owl Bar
+Dyer's Burgers
+Kincaid's
+Hut's Hamburgers
+Christian's Tailgate
+Lankford Grocery
+Becks Prime
+Twisted Root
+Kenny's Burger Joint
+Rodeo Goat
+Mighty Fine Burgers
+Hopdoddy Burger Bar
+Casino El Camino
+Dirty Martin's
+Top Notch
+Burgatory
+Burger Republic
+Burger Up
+Gabby's Burgers
+Rotier's
+R.F. O'Sullivan's|r f osullivans
+Meathead's
+Kewpee Hamburgers
+Five Napkin Burger
+Paul's Da Burger Joint
+Prime Burger
+Raoul's
+Gotham Burger
+Superiority Burger
+Harlem Shake
+Hamburger America
+Ray's Hell Burger
+Good Stuff Eatery
+Duke's Grocery
+Kooper's Tavern
+Abbey Burger Bistro
+Max's Burgers
+Ruby Tuesday
+Applebee's
+TGI Fridays|tgi fridays|fridays
+Chili's
+Twin Peaks
+Dog Haus
+Freddy's Frozen Custard
+Kopp's Frozen Custard
+Solly's Grille
+Dick's Drive In|dicks drive in
+Kidd Valley
+Red Mill
+Killer Burger
+Stanich's
+Bun Boy
+Mel's Diner
+Juicy Lucy
+5-8 Club|5 8 club
+Blue Door Pub
+Kroll's
+Burger Den
+Holsteins
+Bachi Burger
+Gordon Ramsay Burger
+Stripburger
+Fukuburger
+Kona Grill
+Islands Restaurant
+Kua Aina
+Super Duper Burgers
+Gott's Roadside
+Mr Charlie's
+Bobby Flay Burger Palace
+Krystal Burger
+Grill'd|grilld
+Lord of the Fries
+Huxtaburger
+8bit Burgers
+Royal Stacks
+Mary's Burgers
+Bar Luca
+Burger Project
+Down N' Out
+Easey's
+Oporto
+Chargrill Charlie's
+El Jannah
+Velvet Burger
+Honest
+Patty and Bun
+MEATliquor|meat liquor
+Dirty Burger
+Black Bear Burger
+Burger and Beyond
+Haché
+Lucky Chip
+Mother Flipper
+Almost Famous
+Absurd Bird
+Chick 'n' Sours|chick n sours
+Butchies
+Mother Clucker
+Coqfighter
+Morley's|morleys
+Perfect Fried Chicken|pfc
+Favourite Chicken
+Hollywood Fried Chicken
+Tennessee Fried Chicken
+Bluebird Hot Chicken
+400 Degrees Hot Chicken
+Bolton's Spicy Chicken and Fish
+Party Fowl
+Pepperfire
+Gus's World Famous Fried Chicken
+Willie Mae's Scotch House
+Dooky Chase
+Mama Dip's
+Mary Mac's Tea Room
+Busy Bee Cafe
+Paschal's
+Arnold's Country Kitchen
+Sweetie Pie's
+Stroud's
+Babe's Chicken
+Charles' Country Pan Fried Chicken
+Mrs Wilkes Dining Room
+Price's Chicken Coop
+Martha Lou's Kitchen
+Bertha's Kitchen
+Grandy's
+Chick fil A Dwarf House|dwarf house
+Truett's Grill
+Colonel Sanders' Cafe|sanders cafe
+Chicken Kitchen
+Pollo Regio
+Pollo Granjero
+Pollo Brujo
+Super Pollo
+Pío Pío|pio pio
+Norky's
+Kokorikó
+Barcelos
+Steers
+Spur
+Hungry Lion
+Mr Biggs
+Al Baik|albaik
+Kudu
+Herfy
+Broasted Express
+Burgerizzr
+Max's Restaurant
+Andok's
+Baliwag Lechon Manok
+Bonchon Chicken
+BBQ Olive Chicken
+Goobne
+Nene
+Mexicana
+Kkanbu Chicken
+Mom's Touch
+No Brand
+First Kitchen
+Becker's
+Dom Dom
+Karayama
+Ji Guang
+Dicos
+Wallace|huashi
+Marrybrown
+Ayamas
+Richeese Factory
+D'Besto
+Sabana
+Hisana
+Olive Chicken
+Ayam Goreng Fatmawati
+Ayam Goreng Suharti
+Ayam Penyet Ria
+Five Star Chicken Thailand
+Chester's Grill
+Wat-A-Burger|wat a burger
+Biggies Burger
+Al Farooj
+Roadster Diner
+Salt|salt burger
+Pickl Dubai
+Black Bar n Burger
+Vitrina
+Max Burgers
+Phil's Burger
+Brödernas|brodernas
+Friends and Brgrs
+Goiko|goiko grill
+Bacoa
+Tommy Mel's
+Foster's Hollywood
+Quick
+Big Fernand
+Blend
+Paris New York
+Le Camion qui Fume
+Burger Lab
+Peter Pane
+Hans im Glück|hans im gluck
+Jim Block
+Burgermeister
+Wienerwald
+Big Kahuna Burger
+Paunch Burger
+Krusty Burger
+Gino's Giant
+Sandy's
+Henry's
+Carrol's
+Minnie Pearl's
+Famous Recipe
+Wetson's
+Red Barn
+Little Tavern
+Royal Castle
+White Tower
+White Mana
+White Manna
+Hamburger Stand
+Town Topic

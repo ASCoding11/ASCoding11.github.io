@@ -45,3 +45,498 @@ Kwakiutl
 Haida
 Lumbee
 Tohono O'odham
+
+[add]
+Aztec|mexica
+Maya|mayan
+Inca
+Taino
+Arawak
+Carib|kalinago
+Mapuche
+Guarani
+Quechua
+Aymara
+Tupi
+Yanomami
+Kayapo
+Mixtec
+Zapotec
+Huichol|wixarika
+Tarahumara|raramuri
+Seri|comcaac
+Tzotzil
+Tzeltal
+Purepecha|tarascan
+Otomi
+Totonac
+Mazatec
+Lacandon
+Kuna|guna
+Miskito
+Embera
+Wayuu
+Shuar
+Kichwa
+Innu
+Naskapi
+Beothuk
+Dene
+Chipewyan
+Tlicho|dogrib
+Slavey
+Sekani
+Dakelh|carrier
+Tahltan
+Tagish
+Tutchone
+Han
+Kaska
+Tsilhqotin|chilcotin
+Nuxalk|bella coola
+Heiltsuk|bella bella
+Nuu chah nulth
+Stolo
+Squamish
+Musqueam
+Tsleil Waututh
+Secwepemc|shuswap
+Nlakapamux|thompson
+Syilx|okanagan
+Ktunaxa
+Stoney Nakoda|stoney
+Tsuutina|sarcee|sarsi
+Siksika
+Kainai|blood tribe
+Piikani|peigan
+Saulteaux
+Oji Cree
+Atikamekw
+Wendat
+Mississauga
+Nipissing
+Wolastoqiyik
+Wabanaki
+Haudenosaunee|six nations
+Anishinaabe
+Odawa
+Inupiat|inupiaq
+Alutiiq|sugpiaq
+Eyak
+Koyukon
+Tanana
+Ahtna
+Deg Hitan
+Holikachuk
+Cupik
+Siberian Yupik
+Unangan
+Inuvialuit
+Kalaallit
+Sicangu
+Miniconjou
+Two Kettles|oohenunpa
+Sans Arc|itazipco
+Sihasapa
+Wahpeton
+Sisseton
+Wahpekute
+Yanktonai
+Meskwaki|mesquakie
+Munsee
+Unami
+Stockbridge Munsee|stockbridge
+Brothertown
+Mattabesic
+Quinnipiac
+Wangunk
+Paugussett
+Schaghticoke
+Mashpee
+Aquinnah
+Nauset
+Pennacook
+Pocasset
+Sakonnet
+Niantic
+Podunk
+Tunxis
+Matinecock
+Setauket
+Rockaway
+Wappinger
+Esopus
+Raritan
+Hackensack
+Tappan
+Conoy
+Patuxent
+Accohannock
+Assateague
+Pocomoke
+Nottoway
+Meherrin
+Saponi
+Occaneechi
+Tutelo
+Sappony
+Haliwa Saponi
+Coharie
+Waccamaw Siouan
+Pee Dee
+Wateree
+Congaree
+Edisto
+Cusabo
+Guale
+Mocama
+Apalachicola
+Tequesta
+Ais
+Jaega
+Mayaimi
+Ocale
+Taensa
+Bayogoula
+Chawasha
+Ofo
+Koroa
+Yazoo
+Pascagoula
+Mobile people|mobilian
+Tohome
+Pensacola people
+Chakchiuma
+Adai
+Natchitoches
+Hasinai
+Kadohadacho
+Bidai
+Akokisa
+Aranama
+Coahuiltecan
+Jumano
+Tawakoni
+Kichai
+Taovaya
+Anadarko
+Nabedache
+Skidi
+Chaui
+Kitkehahki
+Pitahawirata
+Winnebago
+Mascouten
+Piankashaw
+Wea
+Cahokia
+Tamaroa
+Michigamea
+Neutral Nation|attawandaron
+Petun|tionontati
+Wenro
+Plains Cree
+Atsina
+Sutaio
+Uncompahgre Ute
+Weeminuche
+Capote Ute
+Muache
+Uintah Ute
+Pahvant
+Southern Paiute
+Northern Paiute
+Owens Valley Paiute
+Mono
+Kawaiisu
+Panamint
+Western Shoshone
+Lemhi Shoshone
+Shoshone Bannock
+Northern Shoshone
+Wanapum
+Wenatchi
+Chelan
+Entiat
+Methow
+Sanpoil
+Nespelem
+Sinixt
+Okanogan
+Kittitas
+Klickitat
+Wasco
+Wishram
+Tenino
+Molala
+Cowlitz
+Chehalis
+Squaxin
+Skokomish|twana
+Snohomish
+Stillaguamish
+Sauk Suiattle
+Swinomish
+Samish
+Nooksack
+Jamestown Sklallam
+Port Gamble Sklallam
+Klallam|sklallam
+Chimakum
+Kalapuya
+Siuslaw
+Umpqua
+Takelma
+Tututni
+Chetco
+Tolowa
+Shasta
+Wiyot
+Wailaki
+Cahto
+Yuki
+Wappo
+Nomlaki
+Patwin
+Yana
+Yahi
+Konkow
+Nisenan
+Esselen
+Salinan
+Tataviam
+Serrano
+Cupeno
+Kitanemuk
+Acjachemen|juaneno
+Ipai
+Tipai
+Kamia
+Tiwa
+Towa
+Keres
+Piro
+Tompiro
+Manso
+Suma
+Akimel Oodham
+Hia Ced Oodham
+Sobaipuri
+Halchidhoma
+Tonto Apache
+San Carlos Apache
+Western Apache
+Mimbreno Apache
+Bedonkohe
+Nednhi
+Chihenne
+Pascua Yaqui
+San Ildefonso Pueblo
+Hopi Tewa
+Muscogee
+Grand Ronde
+Yakama Nation
+Colville Confederated Tribes
+Confederated Salish and Kootenai Tribes
+Bitterroot Salish
+Pend dOreille|pend oreille
+Fort Peck Tribes
+Fort Belknap Indian Community
+Rocky Boy
+Crow Creek Sioux Tribe
+Lower Brule Sioux Tribe
+Rosebud Sioux Tribe
+Oglala Sioux Tribe
+Cheyenne River Sioux Tribe
+Standing Rock Sioux Tribe
+MHA Nation|three affiliated tribes
+Leech Lake Band of Ojibwe
+Red Lake Band of Chippewa
+White Earth Nation
+Mille Lacs Band of Ojibwe
+Fond du Lac Band
+Bois Forte Band
+Grand Portage Band
+Lower Sioux Indian Community
+Upper Sioux Community
+Bad River Band
+Forest County Potawatomi
+Prairie Band Potawatomi Nation
+Pokagon Band of Potawatomi
+Little Traverse Bay Bands of Odawa
+Grand Traverse Band
+Saginaw Chippewa Indian Tribe
+Keweenaw Bay Indian Community
+Nottawaseppi Huron Band
+Gun Lake Tribe
+Seneca Nation of Indians
+Tonawanda Seneca Nation
+Saint Regis Mohawk Tribe
+Cayuga Nation
+Narragansett Indian Tribe
+Aroostook Band of Micmacs
+Houlton Band of Maliseet
+Catawba Indian Nation
+Eastern Shawnee Tribe
+Shawnee Tribe
+Delaware Nation
+Muscogee Creek Nation|muscogee nation
+Thlopthlocco Tribal Town
+Miami Tribe of Oklahoma
+Peoria Tribe
+Ottawa Tribe of Oklahoma
+Quapaw Nation
+Osage Nation
+Kaw Nation
+Tonkawa Tribe
+Wichita and Affiliated Tribes
+Caddo Nation
+Comanche Nation
+Kiowa Tribe
+Apache Tribe of Oklahoma
+Citizen Potawatomi Nation
+Kickapoo Tribe of Oklahoma
+Euchee
+Hopi Tribe
+Zuni Tribe
+San Carlos Apache Tribe
+Tonto Apache Tribe
+Hualapai Tribe
+Havasupai Tribe
+Pascua Yaqui Tribe
+Fort Mojave Indian Tribe
+Southern Ute Indian Tribe
+Ute Mountain Ute Tribe
+Ute Indian Tribe of the Uintah and Ouray
+Northern Arapaho Tribe
+Shoshone Bannock Tribes
+Shoshone Paiute Tribes of Duck Valley
+Pyramid Lake Paiute Tribe
+Fallon Paiute Shoshone Tribe
+Te Moak Tribe
+Duckwater Shoshone Tribe
+Yomba Shoshone Tribe
+Las Vegas Paiute Tribe
+Hopland Band of Pomo Indians
+Round Valley Indian Tribes
+Hoopa Valley Tribe
+Yurok Tribe
+Smith River Rancheria
+Elk Valley Rancheria
+Blue Lake Rancheria
+Bear River Band of Rohnerville Rancheria
+Trinidad Rancheria
+Graton Rancheria
+Pechanga Band
+Morongo Band of Mission Indians
+San Manuel Band of Mission Indians
+Soboba Band of Luiseno Indians
+Pala Band of Mission Indians
+Barona Band of Mission Indians
+Viejas Band of Kumeyaay Indians
+Sycuan Band of the Kumeyaay Nation
+Jamul Indian Village
+Campo Band of Mission Indians
+La Jolla Band of Luiseno Indians
+Cabazon Band of Mission Indians
+Torres Martinez Desert Cahuilla Indians
+Augustine Band of Cahuilla Indians
+Tule River Tribe
+Table Mountain Rancheria
+Chukchansi|picayune rancheria of chukchansi indians
+Bishop Paiute Tribe
+Lone Pine Paiute Shoshone Tribe
+Tuolumne Band of Me Wuk Indians
+Jackson Rancheria
+Shingle Springs Band of Miwok Indians
+United Auburn Indian Community
+Enterprise Rancheria
+Berry Creek Rancheria
+Mooretown Rancheria
+Greenville Rancheria
+Susanville Indian Rancheria
+Cedarville Rancheria
+Fort Bidwell Indian Community
+Resighini Rancheria
+Big Lagoon Rancheria
+Sherwood Valley Rancheria
+Coyote Valley Band of Pomo Indians
+Dry Creek Rancheria
+Lytton Rancheria
+Kashia Band of Pomo Indians
+Nez Perce Tribe
+Coeur dAlene Tribe
+Spokane Tribe
+Kalispel Tribe
+Makah Tribe
+Lummi Nation
+Puyallup Tribe
+Nisqually Indian Tribe
+Quileute Tribe
+Swinomish Indian Tribal Community
+Tulalip
+Stillaguamish Tribe
+Confederated Tribes of the Umatilla Indian Reservation
+Confederated Tribes of the Chehalis Reservation
+Cowlitz Indian Tribe
+Samish Indian Nation
+Nooksack Indian Tribe
+Sauk Suiattle Indian Tribe
+Skokomish Indian Tribe
+Jamestown Sklallam Tribe
+Central Council of Tlingit and Haida
+Metlakatla Indian Community
+Ketchikan Indian Community
+Sitka Tribe of Alaska
+Knik Tribe
+Chickaloon Native Village
+Native Village of Eyak
+Kenaitze Indian Tribe
+Seldovia Village Tribe
+Ninilchik Village
+Nome Eskimo Community
+King Island Native Community
+Tsimshian Nation
+Gitxsan
+Wetsuweten
+Haisla Nation
+Kwakwakawakw
+Ditidaht
+Pacheedaht
+Cowichan
+Snuneymuxw
+Songhees
+Esquimalt Nation
+Tsawout
+Lheidli Tenneh
+Nadleh Whuten
+Ktunaxa Nation
+Mohawks of Kahnawake|kahnawake
+Akwesasne
+Kanesatake
+Six Nations of the Grand River
+Tyendinaga Mohawk
+Walpole Island First Nation
+Chippewas of the Thames
+Moose Cree
+Attawapiskat
+Kashechewan
+Mushkegowuk
+Lac Seul First Nation
+Peguis First Nation
+Norway House Cree Nation
+Opaskwayak Cree Nation
+Fisher River Cree Nation
+Muskeg Lake Cree Nation
+Onion Lake Cree Nation
+Samson Cree Nation
+Enoch Cree Nation
+Beaver First Nation|dane zaa
+Mikisew Cree
+Athabasca Chipewyan
+Smith's Landing|smiths landing first nation
+Yellowknives Dene
+Gwichya Gwichin
+Vuntut Gwitchin
+Teslin Tlingit
+Carcross Tagish

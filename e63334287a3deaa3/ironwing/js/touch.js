@@ -15,12 +15,13 @@
   st.addEventListener('pointermove', e => { if (e.pointerId === sid) move(e); });
   const end = e => { if (e.pointerId !== sid) return; sid = null; I.stick.x = I.stick.y = 0; I.stick.active = false; knob.style.transform = ''; };
   st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  TC.curve = (v, push = Math.abs(v)) => v * IW.lerp(0.35 + 0.65 * v * v, 0.6 + 0.4 * Math.abs(v), IW.sstep(0.25, 0.6, push));      // how much stick a push gives, -1..1. Near the middle little, so that a small correction stays small; with the thumb further out (push: how far, in any direction) as much as ever, or a turning dive would hardly turn
   function move(e) {
     let dx = e.clientX - sx, dy = e.clientY - sy; const R = 62, l = Math.hypot(dx, dy); if (l > R) { dx *= R / l; dy *= R / l; }
     knob.style.transform = `translate(${dx}px,${dy}px)`;
     let x = dx / R, y = dy / R; const m = Math.hypot(x, y);
     if (m < 0.1) x = y = 0; else { const kk = (m - 0.1) / 0.9 / m; x *= kk; y *= kk; }
-    I.stick.x = Math.sign(x) * x * x * 0.4 + x * 0.6; I.stick.y = (Math.sign(y) * y * y * 0.4 + y * 0.6) * (IW.S.invert ? -1 : 1);   // pull back (down) = nose up
+    const far = Math.hypot(x, y); I.stick.x = TC.curve(x, far); I.stick.y = TC.curve(y, far) * (IW.S.invert ? -1 : 1);   // pull back (down) = nose up
   }
   // throttle bar
   const th = $('tThr'), fill = th.querySelector('i'); let tid = null;
@@ -47,6 +48,7 @@
   TC.frame = function () {
     const P = IW.player;
     $('tBomb').style.opacity = P.bombs > 0 ? 1 : 0.35; $('tRkt').style.opacity = P.rockets > 0 ? 1 : 0.35;
+    for (const [id, n, of] of [['tBomb', P.bombs, P.loadout.bombs], ['tRkt', P.rockets, P.loadout.rockets]]) { const v = of ? String(n) : ''; if ($(id).dataset.n !== v) $(id).dataset.n = v; }      // (how many are left, on the button itself)
     $('tGear').classList.toggle('on', P.gearWant > 0.5);
     const d = P.state === 'fly' && P.canAutoland(); $('tLand').style.opacity = d && d !== 'enemy' ? 1 : 0.35;
     if (tid == null && I.throttle != null && Math.abs(I.throttle - P.throttle) > 0.02) TC.syncThrottle();   // a relaunch or auto-land changed it

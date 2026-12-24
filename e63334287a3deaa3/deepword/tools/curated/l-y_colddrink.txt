@@ -44,3 +44,246 @@ granita
 mango lassi
 egg cream
 switchel
+
+[add]
+Coca-Cola|coke|coca cola
+Fanta
+Schweppes
+Canada Dry
+A&W|a and w root beer
+Mug root beer
+IBC root beer
+Stewart's|stewarts
+Irn-Bru|irn bru
+Vimto
+Lucozade
+Ribena
+Tango
+Lilt
+Orangina
+Ting
+Kola Champagne
+Guarana Antarctica
+Pony Malta
+Malta Goya
+Sidral Mundet
+Manzanita Sol
+Sangria Senorial
+Penafiel
+Boing
+Postobon
+Colombiana
+Pepsi Max
+Mirinda
+Limca
+Maaza
+Frooti
+Slice
+Appy Fizz
+Paper Boat
+Rasna
+Rooh Afza
+Glucon-D|glucon d
+Nimbu pani
+Jaljeera|jal jeera
+Aam panna
+Sattu sharbat
+Sharbat
+Thandai
+Sol kadhi|solkadhi
+Buttermilk|chaas
+Falooda
+Badam milk
+Rose milk
+Nannari sherbet
+Bandung
+Cendol
+Es teler
+Teh ais|iced teh tarik
+Milo dinosaur
+Chrysanthemum tea
+Barley water
+Soy milk
+Grass jelly drink
+Winter melon tea
+Hong Kong lemon tea
+Sikhye
+Misutgaru latte
+Banana milk
+Milkis
+Pocari Sweat
+Aquarius
+Mugicha|barley tea
+CC Lemon
+Mitsuya Cider
+Chilsung Cider
+Wong Lo Kat|wanglaoji
+Vitasoy
+Arctic Ocean soda
+Nuoc mia
+Sinh to
+Nam manao
+Thai pink milk|nom yen
+Sago't gulaman|sago at gulaman
+Buko juice
+Mango shake
+Ayran
+Doogh
+Jallab
+Qamar al-din|qamar al din
+Limonana
+Laban
+Sobia
+Karkade
+Bissap
+Zobo
+Kunu
+Ginger beer
+Mauby
+Sorrel
+Sea moss drink
+Agua de jamaica
+Agua de pepino
+Tejuino
+Tepache
+Mangonada|chamoyada
+Licuado
+Chicha morada
+Morir sonando|morir soñando
+Malta
+Coco frio
+Guarapo
+Limonada de coco
+Lulada
+Champus
+Salpicon
+Avena
+Apfelschorle|apple spritzer
+Spezi
+Almdudler
+Fassbrause
+Kvass
+Kompot
+Mors
+Sinalco
+Bionade
+Fritz-Kola|fritz kola
+Chinotto
+Aranciata
+Limonata
+Crodino
+Sanbitter
+Diabolo menthe
+Sirop a l'eau|sirop
+Elderflower cordial|elderflower presse
+Rose lemonade
+Tizer
+Dandelion and burdock
+Shloer
+J2O
+Appletiser
+Rubicon
+Um Bongo
+Robinsons squash|robinsons
+Panda Pops
+Fentimans
+Fever-Tree|fever tree
+Belvoir
+Bottlegreen
+Barr
+All Sport
+Gatorlyte
+Gatorade Zero
+Nuun
+BioSteel
+Electrolyte water
+Smartwater
+Essentia
+Fiji Water
+Evian
+Voss
+Dasani
+Aquafina
+Poland Spring
+Deer Park
+Ozarka
+Zephyrhills
+Crystal Geyser
+Ice Mountain
+Lifewtr
+Volvic
+Highland Spring
+Acqua Panna
+Gerolsteiner
+Mountain Valley
+Saratoga
+Reign
+C4 energy drink|c4
+NOS energy drink
+Full Throttle
+Zoa
+Honest Tea
+Teavana
+Bai
+Vita Coco
+Zico
+Harmless Harvest
+Odwalla
+Bolthouse Farms
+Suja
+Evolution Fresh
+Welch's|welchs
+Mott's|motts
+Apple and Eve
+Tampico
+Little Hug
+Kern's nectar|kerns
+Jumex
+Del Monte juice
+Dole juice
+Lakewood
+R.W. Knudsen|knudsen
+Hawaiian Punch
+Tum-E Yummies|tum e yummies
+Squeezit
+Fruitopia
+Clearly Canadian
+Mistic
+Nantucket Nectars
+SoBe
+Turkey Hill iced tea
+Muscle Milk
+Premier Protein
+Fairlife
+TruMoo
+Starbucks Doubleshot
+Coolatta
+Slurpee
+ICEE|icee
+Sonic slush
+Jamba Juice|jamba
+Smoothie King
+Chick-fil-A frosted lemonade|frosted lemonade
+Sweet tea
+Unsweet tea
+Sun tea
+Roy Rogers
+Virgin mojito|nojito
+Virgin pina colada
+Virgin margarita
+Mocktail
+Birch beer
+Sarsaparilla
+Spruce beer
+Phosphate|cherry phosphate
+Lime rickey
+Black cow
+Boston cooler
+Purple cow
+Frozen Coke
+Raspado
+Ice water
+Chilled water
+Spring water
+Mineral water
+Seltzer

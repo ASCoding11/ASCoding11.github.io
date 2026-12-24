@@ -37,3 +37,94 @@ Limpkin
 Black-winged stilt
 Kori bustard
 Hamerkop
+
+[add]
+Brolga
+Grey crowned crane
+Eurasian crane
+Manchurian crane
+Great blue heron
+Great white heron
+Black crowned night heron
+Eurasian bittern|great bittern
+Swinhoe's egret|swinhoes egret
+Eastern reef heron
+Intermediate egret
+Pacific heron
+Sumatran heron
+Imperial heron
+Japanese crested ibis
+American flamingo|caribbean flamingo
+Lesser rhea
+Common ostrich
+Red-necked ostrich
+Elephant bird|aepyornis
+Vorombe
+Pied avocet|eurasian avocet
+Hawaiian stilt
+Ruff
+Dunlin
+Red knot
+Willet
+Short-billed dowitcher
+Long-billed dowitcher
+Dowitcher
+Wilson's phalarope|wilsons phalarope
+Bar-tailed godwit
+Wandering tattler
+Grey-tailed tattler
+Crab plover
+Ibisbill
+Killdeer
+Cream-colored courser|cream coloured courser
+Temminck's courser
+Double-banded courser
+Indian courser
+Bronze-winged courser
+Jerdon's courser
+Courser
+Northern lapwing
+Purple swamphen
+Pukeko
+Purple gallinule
+Common moorhen
+Clapper rail
+King rail
+Water rail
+Giant wood rail
+Grey-necked wood rail
+Grey-winged trumpeter
+Pale-winged trumpeter
+Dark-winged trumpeter
+Trumpeter bird
+Kagu
+Great bustard
+Lesser florican
+Macqueen's bustard
+Lesser roadrunner
+Greater roadrunner
+Long-legged buzzard
+Burrowing owl
+Crested caracara
+African harrier-hawk
+Crane hawk
+Barn owl
+Malay chicken
+Modern Game chicken
+Shamo chicken
+Terror bird
+Kelenken
+Titanis
+Phorusrhacos
+Dromornis|mihirung
+Genyornis
+Bullockornis
+Cuban giant owl
+Seriema
+Blue heron
+White heron
+Woolly-necked stork
+Adjutant stork
+Grey-headed stork
+Hammerhead stork|hammerkop
+Whale-headed stork

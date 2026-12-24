@@ -49,3 +49,600 @@ Chaise longue
 Grandfather clock
 Mantelpiece
 Magazine rack
+
+[add]
+Recliner|la z boy|lazy boy
+Couch cushions
+Throw pillows|throw pillow
+Throw blanket|throw
+Afghan
+Quilt
+Sofa table
+Side table
+Coffee table
+Accent table
+Lamp table
+Corner table
+Glass table
+Floor lamp
+Table lamp
+Reading lamp
+Lava lamp
+Salt lamp|himalayan salt lamp
+Torchiere lamp
+Arc lamp
+String lights|fairy lights
+Christmas lights
+Led strip lights|led lights
+Chandelier
+Pendant light
+Track lighting
+Recessed lights
+Sconces|wall sconce
+Dimmer switch
+Light switch
+Ceiling fan
+Box fan
+Tower fan
+Space heater
+Radiator
+Baseboard heater
+Pellet stove
+Gas fireplace
+Electric fireplace
+Fire screen
+Fireplace tools
+Fire grate
+Andirons
+Log holder|log rack
+Kindling
+Matches
+Lighter
+Hearth
+Mantel clock
+Cuckoo clock
+Wall clock
+Digital clock
+Alarm clock
+Flat screen tv|flat screen
+Smart tv
+Projector
+Projector screen
+Soundbar|sound bar
+Surround sound
+Subwoofer
+Stereo
+Amplifier
+Receiver
+Turntable
+Vinyl records|records
+Cassette tapes
+Boombox
+Jukebox
+Bluetooth speaker
+Smart speaker
+Google home
+Echo dot
+Apple tv
+Roku
+Fire stick
+Chromecast
+Cable tv
+Satellite dish receiver
+Dvr
+Blu ray player
+Dvds
+Vhs tapes
+Movie collection
+Video games
+Xbox
+Playstation
+Nintendo switch
+Wii
+Gaming chair
+Joysticks
+Universal remote
+Batteries
+Charger
+Phone charger
+Charging station
+Smart thermostat
+Security camera
+Baby monitor
+Landline phone
+Cordless phone
+Computer
+Desktop computer
+Monitor
+Printer
+Bookshelf|bookcase
+Bookends
+Encyclopedias
+Dictionary
+Bible
+Novels
+Cookbooks
+Comic books
+Picture books
+Atlas
+Magazines on the table
+Remote caddy
+Shelves|shelf
+Floating shelves
+Display cabinet
+China cabinet
+Curio cabinet
+Hutch
+Armoire
+Entertainment center
+Media console
+Tv cabinet
+Corner cabinet
+Liquor cabinet
+Wine rack
+Mini fridge
+Storage ottoman
+Footstool
+Pouf
+Floor cushion
+Floor pillows
+Bean bag chair
+Rocking horse
+Kids table
+Play mat
+Toy chest
+Building blocks
+Legos
+Dolls
+Action figures
+Stuffed animals|teddy bear
+Toy cars
+Train tracks
+Play kitchen
+Baby gate
+Bouncer
+Baby walker
+Pack n play
+Crib
+Diaper bag
+Stroller
+Car seat
+Dog toys
+Cat toys
+Chew toy
+Scratching post
+Litter box
+Dog crate
+Dog leash
+Pet bowl
+Fishbowl
+Aquarium
+Hamster cage
+Bird
+Cat
+Puppy
+Kitten
+Goldfish
+Turtle tank
+Houseplants|house plant|houseplant
+Plant stand
+Hanging plant
+Snake plant
+Spider plant
+Pothos
+Monstera
+Fiddle leaf fig
+Peace lily
+Rubber plant
+Jade plant
+Aloe plant
+Succulents
+Air plant
+Ficus
+Palm tree
+Fake flowers|artificial flowers
+Fresh flowers|flowers
+Bouquet
+Dried flowers
+Potpourri
+Diffuser
+Reed diffuser
+Humidifier
+Candle holder
+Candlesticks
+Tea lights
+Lantern
+Hurricane lamp
+Bowl
+Decorative bowl
+Decorative pillows
+Decorative tray
+Centerpiece
+Sculpture
+Bust
+Knick knacks
+Souvenirs
+Collectibles
+Hummel figurines
+Snowman decorations
+Nativity scene
+Menorah
+Advent calendar
+Christmas village
+Stockings on the mantel
+Wreath
+Garland
+Tinsel
+Christmas presents|presents
+Tree skirt
+Tree topper
+Easter decorations
+Halloween decorations
+Pumpkins
+Thanksgiving decorations
+Birthday balloons
+Balloons
+Party streamers
+Banner
+Sign
+Wall art
+Canvas print
+Framed art
+Prints
+Picture frames|photo frames
+Family photos
+Portraits
+Family portrait
+Graduation photos
+Senior picture
+Kids drawings
+Artwork
+Paintings
+Watercolors
+Oil painting
+Mounted deer head|deer head|mounted head
+Antlers
+Taxidermy
+Stuffed fish
+Mounted fish
+Bear skin rug
+Cowhide rug
+Area rug
+Persian rug
+Oriental rug
+Runner rug
+Shag rug
+Rug pad
+Hardwood floor
+Laminate floor
+Carpeting
+Wall to wall carpet
+Tile floor
+Floor tiles
+Wainscoting
+Crown molding
+Chair rail
+Built in shelves
+Window seat
+Nook
+Reading nook
+Alcove
+Arch|archway
+Doorway
+Columns
+Pillars
+French doors
+Patio door
+Screen door
+Storm door
+Door stop
+Doorbell
+Peephole
+Mail slot
+Draft stopper
+Window blinds
+Roller shades
+Roman shades
+Shutters
+Valance
+Drapes
+Sheer curtains
+Curtain rod
+Tiebacks
+Windowsill plants
+Window boxes
+Window ac unit
+Ac vent
+Heating vent
+Air return
+Ceiling medallion
+Exposed beams
+Light fixture
+Wall plates
+Cords
+Surge protector
+Cable cord
+Tv mount
+Wall mount
+Nails in the wall
+Hooks
+Coat hooks
+Key holder
+Key bowl
+Mail organizer
+Letter opener
+Bills
+Calendar
+Wall calendar
+Bulletin board
+Chalkboard
+Whiteboard
+Notepad
+Pens
+Pencils
+Cup of pens
+Stapler
+Tape
+Scissors
+Glue
+Remote holder
+Tv tray|tv trays
+Snack tray
+Popcorn bowl
+Popcorn
+Candy dish
+Nut bowl
+Mints
+Gum
+Chips and dip
+Soda can
+Coffee mug|mug
+Tea cup
+Teapot
+Wine glass
+Beer
+Water bottle
+Juice box
+Sippy cup
+Baby bottle
+Pacifier
+Leftover pizza
+Pizza box
+Takeout boxes
+Napkins
+Paper plates
+Silverware
+Fork
+Spoon
+Crumbs in the couch
+Lost socks
+Socks
+Shoes by the door
+Shoe rack
+Boots
+Sneakers
+Hat
+Jacket
+Sweater
+Hoodie
+Scarf
+Gloves
+Laundry basket
+Clean laundry
+Folded clothes
+Ironing board
+Vacuum cleaner
+Broom
+Dustpan
+Duster|feather duster
+Swiffer
+Mop
+Lint roller
+Air freshener spray
+Febreze
+Tissues
+Hand sanitizer
+Lotion
+Lip balm
+Remote batteries
+Glasses
+Reading glasses
+Sunglasses
+Wallet
+Phone
+Cell phone
+Earbuds
+Ipod
+Kindle
+E reader
+Laptop bag
+Briefcase
+School bag
+Homework
+Textbooks
+Notebooks
+Crayons
+Markers
+Coloring book
+Sticker book
+Puzzle pieces
+Jigsaw puzzle
+Monopoly
+Scrabble
+Uno cards
+Checkers
+Dominoes
+Backgammon
+Jenga
+Twister
+Connect four
+Clue
+Card games
+Video game controllers
+Nintendo ds
+Game boy
+Gaming headset
+Gaming pc
+Tv remote
+Dvd remote
+Dad
+Mom
+Grandma
+Grandpa
+Brother
+Sister
+Kids
+Family
+Friends
+Visitors
+Company
+Dog sleeping
+Cat sleeping
+Cat on the couch
+Dog on the couch
+Pet hair
+Dog toys on the floor
+Mess
+Clutter
+Dust bunnies
+Cobwebs
+Stains
+Coffee stains
+Scuff marks
+Crayon on the walls
+Fingerprints
+Smudges
+Wallpaper border
+Paint swatches
+Moving boxes
+Boxes
+Storage bins
+Magazine holder
+Blanket ladder
+Blanket basket
+Quilt rack
+Coat closet
+Closet
+Hall closet
+Under stairs closet
+Piano bench
+Sheet music
+Grand piano
+Upright piano
+Keyboard
+Organ
+Guitar
+Guitar stand
+Violin
+Ukulele
+Drum set
+Music stand
+Microphone
+Karaoke
+Harp
+Accordion
+Bookshelf speakers
+Floor speakers
+Fireplace mantel decor
+Fireplace insert
+Ash bucket
+Chimney
+Flue
+Woodpile
+Fireguard
+Bellows
+Smoke alarm
+Thermostat dial
+Window fan
+Air vent
+Window latch
+Window lock
+Window screen
+Curtain tie
+Blackout curtains
+Lace curtains
+Bamboo blinds
+Venetian blinds
+Vertical blinds
+Mini blinds
+Cellular shades
+Plantation shutters
+Stained glass
+Glass doors
+Mirror wall
+Wall mirror
+Round mirror
+Sunburst mirror
+Floor mirror
+Full length mirror
+Gallery wall
+Shadow box
+Display case
+Trophy case
+Medals
+Awards
+Plaques
+Certificates
+Flag case
+American flag
+Sports memorabilia
+Signed baseball
+Jersey on the wall
+Movie posters
+Concert posters
+Maps
+World map
+Globe bar
+Hourglass
+Barometer
+Thermometer
+Weather station
+Telescope
+Binoculars
+Antique clock
+Antiques
+Heirlooms
+Old trunk
+Hope chest
+Chest
+Steamer trunk
+Sea chest
+Writing table
+Secretary desk
+Roll top desk
+Corner desk
+Computer desk
+Desk chair
+Office chair
+Stool
+Bar stools
+Counter stools
+Dining chairs
+Accent chair
+Club chair
+Slipper chair
+Barrel chair
+Chaise
+Futon
+Sleeper sofa
+Pull out couch
+Sectional sofa
+Modular sofa
+Love seat recliner
+Couch arm
+Armrest cover
+Couch throw
+Sofa cover
+Couch protector
+Pillow covers
+Cushion covers
+Seat cushions
+Lumbar pillow
+Bolster pillow
+Body pillow
+Heated blanket|electric blanket
+Weighted blanket
+Fleece blanket
+Knit blanket
+Baby blanket
+Snuggie

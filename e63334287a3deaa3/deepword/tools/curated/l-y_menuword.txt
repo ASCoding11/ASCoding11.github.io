@@ -45,3 +45,503 @@ hors d'oeuvres
 al fresco
 happy hour
 chef's choice
+
+[drop]
+discourse of cutlery
+
+[add]
+# Menu words
+Starters
+Mains
+Main course
+First course
+Second course
+Antipasti
+Primi
+Secondi
+Contorni
+Dolci
+Tapas
+Mezze|meze
+Amuse-bouche|amuse bouche
+Tasting menu
+Chef's tasting|degustation
+Wine list
+Wine pairing
+By the glass
+By the bottle
+Draft beer|draught beer
+Bottled beer
+Cocktails
+Mocktails
+Spirits
+Wine
+Beer
+Red wine
+White wine
+Rosé|rose wine
+Sparkling wine
+Champagne
+Prosecco
+House wine
+Corkage fee
+Bottomless mimosas
+Refills
+Free refills
+Fountain drinks
+Soft drinks
+Hot drinks
+Beverages
+Smoothies
+Shakes
+Floats
+Root beer float
+Kids' drinks
+Kids eat free
+Early bird special
+Lunch special
+Dinner special
+Weekend brunch
+Late night menu
+All day breakfast
+Breakfast served all day
+Catch of the day
+Soup of the day
+Soup and salad
+Pie of the day
+Chef's recommendation
+Customer favorite
+Fan favorite
+Best seller
+Most popular
+Award-winning
+Famous
+World famous
+Spicy level
+Mild
+Hot
+Extra hot
+Heat level
+Medium rare
+Medium well
+Well done
+Blue rare
+Sunny side up
+Over easy
+Over medium
+Over hard
+Scrambled
+Poached
+Hard boiled
+Soft boiled
+Steamed
+Sautéed|sauteed
+Braised
+Seared
+Pan-seared|pan seared
+Charbroiled
+Char-grilled|chargrilled
+Wood-fired|wood fired
+Smoked
+Slow-cooked|slow cooked
+Slow-roasted
+Oven-baked
+Deep-fried|deep fried
+Pan-fried|pan fried
+Stir-fried
+Battered
+Breaded
+Beer-battered|beer battered
+Glazed
+Marinated
+Stuffed
+Topped with
+Drizzled
+Tossed
+Garnished
+Infused
+Crusted
+Herb-crusted
+Panko-crusted
+Caramelized
+Candied
+Pickled
+Cured
+Aged
+Dry-aged|dry aged
+Grass-fed|grass fed
+Wild-caught|wild caught
+Farm-raised
+Farm to table
+Locally sourced
+Sustainable
+Heirloom
+House-made|house made
+Scratch-made
+Hand-tossed|hand tossed
+Hand-cut|hand cut
+Hand-breaded
+Hand-pulled
+Freshly baked
+Freshly squeezed
+Artisan
+Gourmet
+Premium
+Deluxe
+Supreme
+Jumbo
+Regular
+Kids size
+Petite
+Single
+Double
+Triple
+Junior
+Mini
+Bites
+Snacks
+Nibbles
+For the table
+To share
+Sharing platter
+Feast
+Family meal
+Meal deal
+Bundle
+Value meal
+Dollar menu
+Kids meal
+Happy Meal
+Senior menu
+Light fare
+Lighter options
+Healthy choices
+Low calorie
+Low carb
+Keto
+Paleo
+Dairy-free|dairy free
+Nut-free|nut free
+Contains nuts
+Halal
+Kosher
+Plant-based|plant based
+Vegan option
+Allergens
+Shellfish
+Consuming raw or undercooked meats warning|raw or undercooked
+Undercooked
+Raw bar
+Oysters
+Clams
+Mussels
+Raw oysters
+Oysters on the half shell
+Shrimp cocktail
+Calamari
+Ceviche
+Crudo
+Tartare
+Carpaccio
+Charcuterie
+Charcuterie board
+Cheese board
+Cheese plate
+Bruschetta
+Crostini
+Flatbread
+Focaccia
+Antipasto
+Spinach artichoke dip
+Buffalo wings
+Boneless wings
+Potato skins
+Loaded fries
+Poutine
+Truffle fries
+Garlic fries
+Chili cheese fries
+Fried calamari
+Coconut shrimp
+Popcorn shrimp
+Fried mozzarella
+Stuffed mushrooms
+Pot stickers
+Gyoza
+Wontons
+Crab rangoon
+Lettuce wraps
+Bisque
+Lobster bisque
+Minestrone
+Gazpacho
+Chowder
+Wedding soup
+Matzo ball soup
+Pho
+Miso soup
+Hot and sour soup
+Egg drop soup
+Wonton soup
+Tortilla soup
+Greek salad
+House salad
+Garden salad
+Wedge salad
+Spinach salad
+Kale salad
+Waldorf salad
+Nicoise salad
+Taco salad
+Asian salad
+Dressing choices
+Ranch
+Blue cheese
+Thousand Island
+Italian dressing
+Honey mustard
+Balsamic vinaigrette
+Vinaigrette
+Oil and vinegar
+Croutons
+Bacon bits
+Shredded cheese
+Sour cream
+Guacamole
+Salsa
+Pico de gallo
+Jalapeños|jalapenos
+Onions
+Lettuce
+Tomato
+Pickles
+Mayo
+Ketchup
+Mustard
+Hot sauce
+BBQ sauce
+Aioli
+Chipotle mayo
+On the side
+Dressing on the side
+Hold the
+No ice
+Ice
+Lemon
+Lime wedge
+Upgrade
+Make it a combo
+Add a side
+Add bacon
+Add avocado
+Add chicken
+Add shrimp
+Add egg
+Upcharge
+Additional charge
+Substitute
+Swap
+Choice of
+Your choice
+Build your own
+Create your own
+Pick two
+Choose any
+Bottomless
+All you can eat
+Unlimited
+Refillable
+Free
+Complimentary
+Complimentary bread
+Bread basket
+Dine in
+Takeout|take out
+Delivery
+Curbside pickup
+Drive-thru|drive thru
+Order online
+Order at the counter
+Please wait to be seated
+Seat yourself
+Reservations
+Party of six or more
+Automatic gratuity
+Service charge
+Tip
+Cash only
+Credit cards accepted
+Prices subject to change
+Plus tax
+Per person
+Per pound
+By the pound
+Each
+Half order
+Full order
+Half rack
+Full rack
+Half dozen
+Dozen
+Slice
+Whole pie
+Personal pizza
+Large pizza
+Thin crust
+Deep dish
+Stuffed crust
+Gluten-free crust
+Pizza toppings
+Pepperoni
+Black olives
+Green peppers
+Extra sauce
+Margherita
+Hawaiian pizza
+Supreme pizza
+Meat lovers
+Veggie pizza
+White pizza
+BBQ chicken pizza
+Buffalo chicken pizza
+Garlic knots
+Cinnamon sticks
+Pasta primavera
+Penne alla vodka
+Carbonara
+Bolognese
+Linguine
+Rigatoni
+Gnocchi
+Tortellini
+Manicotti
+Chicken alfredo
+Shrimp alfredo
+Chicken marsala
+Chicken piccata
+Veal parmesan
+Eggplant parmesan
+Osso buco
+Cioppino
+Surf and turf
+Porterhouse
+T-bone
+Sirloin
+Flat iron
+Skirt steak
+Tomahawk
+Wagyu
+Chateaubriand
+Rack of lamb
+Lamb shank
+Pork belly
+Pork tenderloin
+Short ribs
+Baby back ribs
+Spare ribs
+Burnt ends
+Smoked brisket
+Rotisserie chicken
+Half chicken
+Chicken fried steak
+Country fried steak
+Salisbury steak
+Fried catfish
+Grilled salmon
+Mahi mahi
+Tilapia
+Cod
+Halibut
+Sea bass
+Swordfish
+Tuna steak
+Ahi tuna
+Scallops
+Lobster tail
+Snow crab
+King crab
+Crawfish
+Shrimp and grits
+Low country boil
+Sushi roll
+California roll
+Spicy tuna roll
+Sashimi
+Nigiri
+Tempura
+Teriyaki
+Bento box
+Katsu
+Udon
+Bibimbap
+Bulgogi
+Korean BBQ
+Kung pao chicken
+Beef and broccoli
+Sesame chicken
+Mongolian beef
+Chow mein
+Dim sum
+Peking duck
+Butter chicken
+Tikka masala
+Naan
+Samosa
+Biryani
+Tandoori chicken
+Vindaloo
+Palak paneer
+Dal
+Pad see ew
+Green curry
+Red curry
+Massaman curry
+Tom yum
+Banh mi
+Carne asada
+Al pastor
+Chimichanga
+Tamales
+Tostada
+Taco Tuesday
+Elote
+Empanadas
+Arepas
+Cuban sandwich
+Panini
+Croque monsieur
+Patty melt
+Monte Cristo
+Po' boy
+Muffuletta
+Hoagie
+Grinder
+Wrap
+Pita wrap
+Shawarma
+Kofta
+Tabbouleh
+Baba ganoush
+Dolmas
+Moussaka
+Souvlaki
+Spanakopita
+Pierogi
+Schnitzel
+Bratwurst
+Sauerkraut
+Pretzel
+Fish fry
+Clam strips
+Tots
+Side of fries
+Side of rice
+Side of beans
+Seasonal vegetables
+Vegetable of the day
+Rice pilaf
+Garlic mashed potatoes
+Loaded baked potato
+Sweet potato
+Fries
+Slider|sliders

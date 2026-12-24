@@ -39,3 +39,131 @@ jianzi
 footvolley
 teqball
 shin kicking
+
+[add]
+Front crawl|freestyle swimming|freestyle
+Backstroke
+Sidestroke
+Elementary backstroke
+Artistic swimming|synchronized swimming|synchronised swimming
+Underwater hockey|octopush
+Freediving|free diving
+Bodyboarding|boogie boarding
+Bodysurfing
+Scuba diving
+Snorkeling|snorkelling
+Monofin swimming
+Triathlon
+Aquathlon
+Swimrun
+Open water swimming
+Marathon swimming
+Lifesaving|surf lifesaving
+Skateboarding
+Longboarding
+Scootering|freestyle scootering|kick scooter
+Footbiking|kickbike racing|kickbike
+Cross-country skiing|classic skiing|cross country skiing
+Hurling
+Camogie
+Lacrosse
+Speedball
+Matball
+Professional wrestling|pro wrestling
+Lucha libre
+Pankration
+Tricking|martial arts tricking
+Extreme martial arts|xma
+Sport karate|point karate|point fighting
+Wado ryu
+Uechi ryu
+Isshin ryu
+Shorin ryu
+Kenpo|kempo|kenpo karate
+Seido karate
+Shidokan
+Chito ryu
+Okinawan karate
+Shorinji kempo
+Nippon kempo
+ITF taekwondo
+Olympic taekwondo|wt taekwondo
+K-1|k1 kickboxing
+Dutch kickboxing
+Japanese kickboxing
+Low kick kickboxing
+Hung gar|hung ga
+Northern shaolin
+Eagle claw kung fu|eagle claw
+Tan tui
+Long fist|changquan
+Nanquan|southern fist
+Monkey kung fu
+Drunken boxing|drunken fist
+Baguazhang|bagua
+Xingyiquan|xingyi
+Tai chi|tai chi chuan|taiji
+Chuojiao
+Mizongquan
+Kuk sool won
+Hwa rang do
+Han mu do
+Hankido
+Gongkwon yusul
+Systema
+Krabi krabong
+Muay Chaiya
+Kun Lbokator
+Silat|silat melayu
+Kuntao
+Kali|eskrima|arnis
+Engolo
+Danmye|ladja
+Zipota
+Chausson
+Moringue
+Dambe
+Bando
+Sport jujitsu|ju-jitsu fighting|jujitsu
+Coreeda
+Aqsaqtuk
+Pasuckuakohowog
+Woggabaliri
+Lelo burti
+Episkyros
+Harpastum
+Da cau|vietnamese shuttlecock
+Panna|panna football
+Keepie uppie|keepy uppy|juggling a soccer ball
+Small-sided football
+Six-a-side football|six a side
+Nine-a-side football
+Eleven-a-side football
+Sunday league football
+College football
+High school football
+Youth soccer|kids soccer
+Tackle football
+Nine-man football
+Kick-to-kick
+Ballet
+Irish dancing|irish dance
+Breakdancing|breaking
+Field goal kicking|place kicking
+Punting
+Beach football
+Paralympic football
+Frame football
+Powerchair football
+Wheelchair taekwondo
+Thai boxing
+Lao boxing
+Khmer boxing
+Kickboxing aerobics|cardio kickboxing
+Tae bo
+Body combat
+Karate kumite|kumite
+Kata
+Savate boxe francaise|boxe francaise
+Taekkyeon
+Ninjutsu

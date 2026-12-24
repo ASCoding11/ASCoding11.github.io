@@ -45,3 +45,188 @@ Medellin
 Nuremberg
 Samara
 Baku
+
+[add]
+Liverpool
+Sunderland
+Gateshead
+Stuttgart
+Cologne
+Düsseldorf|dusseldorf
+Dortmund
+Essen
+Hanover|hannover
+Bochum
+Duisburg
+Gelsenkirchen
+Bielefeld
+Mülheim an der Ruhr|mulheim
+Bonn
+Granada
+Alicante
+Espoo
+Minsk
+Kryvyi Rih
+Volgograd
+Pittsburgh
+St. Louis|saint louis
+Hoboken
+Arlington
+Bethesda
+Silver Spring
+Alexandria
+Cambridge
+Somerville
+Brookline
+Quincy
+Braintree
+Malden
+Medford
+Revere
+Berkeley
+Daly City
+Fremont
+Hayward
+Walnut Creek
+Richmond
+Evanston
+Oak Park
+Skokie
+Camden
+Upper Darby
+Decatur
+East Point
+College Park
+Hialeah
+Manhattan
+Queens
+The Bronx|bronx
+Edmonton
+Ottawa
+Laval
+Longueuil
+Surrey
+Burnaby
+Coquitlam
+New Westminster
+Vaughan
+Scarborough
+Valparaíso|valparaiso
+Tunis
+Haifa
+Tel Aviv
+Patna
+Gandhinagar
+Faridabad
+Ghaziabad
+Bahadurgarh
+Howrah
+Secunderabad
+Nonthaburi
+Samut Prakan
+Petaling Jaya
+Subang Jaya
+Putrajaya
+Kajang
+Quezon City
+Makati
+Pasay
+Mandaluyong
+Caloocan
+Parañaque|paranaque
+Marikina
+Antipolo
+Suwon
+Seongnam
+Goyang
+Bucheon
+Gimpo
+Uijeongbu
+Yongin
+Gimhae
+Cheonan
+Ansan
+Gwangmyeong
+Yangsan
+Gyeongsan
+Banqiao
+Xindian
+Tamsui
+Zhonghe
+Kowloon
+Taizhou
+Xianyang
+Kunshan
+Saint-Denis
+Boulogne-Billancourt
+Montreuil
+Créteil|creteil
+Vincennes
+Saint-Ouen
+Issy-les-Moulineaux
+Roubaix
+Tourcoing
+Villeneuve-d'Ascq
+Villeurbanne
+Vaulx-en-Velin
+Getafe
+Leganés|leganes
+Alcorcón|alcorcon
+Móstoles|mostoles
+Fuenlabrada
+Alcobendas
+L'Hospitalet de Llobregat|hospitalet
+Badalona
+Santa Coloma de Gramenet
+Barakaldo
+Getxo
+Amadora
+Odivelas
+Vila Nova de Gaia|gaia
+Matosinhos
+Sesto San Giovanni
+Solna
+Frederiksberg
+Piraeus
+Kawaguchi
+Funabashi
+Ichikawa
+Mitaka
+Urayasu
+Wako
+Sakai
+Higashiosaka
+Suita
+Toyonaka
+Moriguchi
+Yao
+Nisshin
+Lusail
+Al Wakrah
+Giza
+Helwan
+Shubra El Kheima
+Nezahualcóyotl|nezahualcoyotl
+Ecatepec
+Zapopan
+Tlaquepaque
+San Nicolás de los Garza|san nicolas de los garza
+Guadalupe
+Puente Alto
+Maipú|maipu
+Jaboatão dos Guararapes|jaboatao
+Camaragibe
+Canoas
+São Leopoldo|sao leopoldo
+Novo Hamburgo
+Contagem
+Lauro de Freitas
+Maracanaú|maracanau
+Taguatinga
+Ceilândia|ceilandia
+Samambaia
+Águas Claras|aguas claras
+Bello
+Itagüí|itagui
+Envigado
+San Miguelito

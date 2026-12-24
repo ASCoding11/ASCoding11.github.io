@@ -41,3 +41,216 @@ Fulmar
 Sea hare
 Zorilla
 Guanaco
+
+
+[add]
+Archerfish|archer fish
+Spitting cobra
+Cobra
+Zebra spitting cobra|western barred spitting cobra
+Black spitting cobra
+Philippine cobra
+Samar cobra
+Sumatran spitting cobra
+Indochinese spitting cobra
+Large brown spitting cobra|Ashe's spitting cobra
+Monocled cobra
+Bombardier beetle
+Horned lizard|horny toad|horned toad
+Short-horned lizard
+Spitting spider
+Spittlebug|froghopper
+Sharpshooter
+Glassy-winged sharpshooter
+Leafhopper
+Nasute termite
+Wood ant
+Weaver ant
+Carpenter ant
+Exploding ant
+Hornet
+Yellowjacket
+Paper wasp
+Stink beetle|pinacate beetle
+Oil beetle
+Devil's coach horse
+Ground beetle
+Two-striped walkingstick|devil rider
+Peruvian firestick
+Puss moth caterpillar
+Swallowtail caterpillar
+Lubber grasshopper
+Koppie foam grasshopper
+Scorpion
+Spitting scorpion|Parabuthus
+Fattail scorpion
+Harvestman
+Whip scorpion
+Fire salamander
+Cane toad
+Common toad
+Spiny-tailed gecko
+Hognose snake
+Garter snake
+Grass snake
+Cottonmouth
+Stinkpot
+Mud turtle
+Snapping turtle
+Giant petrel
+Storm petrel
+Shearwater
+Albatross
+Prion
+Vulture
+Black vulture
+Stoat|ermine
+Marten
+Fisher
+Sable
+Otter
+Honey badger
+Stink badger
+Striped weasel|African striped weasel
+Mongoose
+Banded mongoose
+Tomcat
+Jaguar
+Cheetah
+Cougar|puma|mountain lion
+Bobcat
+Lynx
+Snow leopard
+Serval
+Caracal
+Ocelot
+Clouded leopard
+Fox
+Red fox
+Wolf
+Coyote
+Goat
+Billy goat
+Elk
+Moose
+White-tailed deer
+Red deer
+Black rhino
+White rhino
+Indian rhino
+Chinchilla
+African elephant
+Asian elephant
+Beluga
+Narwhal
+Gray whale
+Right whale
+Fin whale
+Minke whale
+Bowhead whale
+Sei whale
+Bryde's whale
+Pilot whale
+Bottlenose dolphin
+Killer whale
+Harbor porpoise
+Baboon
+Macaque
+Triggerfish
+Pufferfish
+Sea anemone
+Salp
+Dragonfly nymph
+Dragonfly larva
+Deep-sea shrimp
+Sea firefly
+Ostracod
+Snapping shrimp
+Razor clam
+Quahog
+Soft-shell clam|steamer clam
+Littleneck clam
+Cockle
+Oyster
+Mussel
+Pismo clam
+Surf clam
+Manila clam
+Tunicate
+Ascidian
+Sea pork
+Sea tulip
+Light-bulb sea squirt
+Day octopus
+Algae octopus
+Wunderpus
+Atlantic pygmy octopus
+Maori octopus
+Gloomy octopus
+Southern keeled octopus
+Musky octopus
+Veined octopus
+Big blue octopus
+Two-spot octopus
+Red octopus
+Giant octopus
+East Pacific octopus
+Mediterranean octopus
+Caribbean two-spot octopus
+Jumbo squid
+Glass squid
+Strawberry squid
+Jewel squid
+Market squid
+Ram's horn squid
+Dana octopus squid
+Arrow squid
+Japanese common squid
+Southern calamari
+Veined squid
+Northern shortfin squid
+Purpleback flying squid
+Cockatoo squid
+Warty squid
+Octopus squid
+Sharpear enope squid
+Flying squid
+Reef squid
+Pygmy squid
+Mourning cuttlefish
+Reaper cuttlefish
+Broadclub cuttlefish
+Leopard sea cucumber
+Sea apple
+Prickly redfish
+Lollyfish
+Chocolate chip sea cucumber
+Tigertail sea cucumber
+Curryfish
+Pineapple sea cucumber
+Black teatfish
+White teatfish
+Giant red sea cucumber
+Spotted sea hare
+Black sea hare
+Ragged sea hare
+Wedge sea hare
+Harlequin bug
+Spined soldier bug
+Shield bug|shieldbug
+Green shield bug
+Forest bug
+Hawthorn shieldbug
+Kudzu bug
+Bagrada bug
+Assassin bug
+Spitting assassin bug
+Giant African millipede
+Flat-backed millipede
+Cyanide millipede
+Spotted millipede
+Termite soldier
+Hippopotamus
+Hoopoe nestling
+Wild camel
+Dromedary camel

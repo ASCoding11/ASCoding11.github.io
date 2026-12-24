@@ -55,3 +55,272 @@ Ammonia
 Low tide
 Porta potty
 Landfill
+
+[add]
+Polecat
+Zorilla|striped polecat
+Wolverine
+Tasmanian devil
+Stink badger
+Musk turtle|stinkpot
+Hyena
+Mink
+Weasel
+Billy goat
+Musk deer
+Civet
+Bat guano|guano
+Bat cave
+Penguin colony
+Sea lion colony
+Elephant seal beach
+Walrus
+Whale carcass|beached whale|rotting whale
+Bed bugs
+Cockroach
+Rat
+Mouse urine|mouse pee
+Guinea pig cage
+Rabbit hutch
+Bird cage
+Tomcat spray|cat spray
+Fish guts
+Bait|fishing bait|chum
+Shrimp shells
+Lobster shells
+Dead jellyfish
+Rafflesia|stinking corpse lily
+Dead horse arum
+Voodoo lily
+Carrion flower
+Stinking iris|gladdon
+Stinking hellebore
+Tree of heaven
+Paperwhites
+Red trillium|stinking benjamin
+Jimsonweed|stinkweed
+Stinking chamomile
+Noni fruit|noni
+Kiviak
+Lutefisk
+Century egg|pidan
+Hongeohoe|fermented skate
+Kusaya
+Shrimp paste|belacan|bagoong
+Cheonggukjang
+Casu marzu
+Epoisses
+Vieux Boulogne
+Munster cheese
+Taleggio
+Camembert
+Stinking Bishop
+Roquefort
+Stilton
+Pont l'Eveque|pont leveque
+Maroilles
+Harzer cheese
+Olomoucke tvaruzky
+Asafoetida|hing
+Cooked cauliflower
+Collard greens cooking
+Sulfur water|well water
+Sour milk|curdled milk|spoiled milk
+Rancid butter
+Rancid oil
+Spoiled chicken|raw chicken gone bad
+Bad meat
+Microwaved fish
+Old coffee|burnt coffee
+Stale beer
+Corked wine
+Halitosis|bad breath
+Sweaty feet
+Athletes foot|athlete's foot
+Gangrene
+Infected wound
+Tonsil stones
+Beer breath
+Smokers breath|smoker's breath
+Tuna breath
+Unbrushed teeth
+Oily scalp
+Laundry hamper|hamper
+Washing machine mildew|front loader smell
+Sour laundry
+Musty clothes
+Moldy shower curtain
+Shower drain
+Hair clog|drain clog
+Kitchen sink drain|sink drain
+Dishwasher filter
+Freezer after a power outage|freezer after power outage
+Vacuum cleaner bag
+Burning dust
+Crawl space
+Musty attic
+Wet carpet
+Old couch
+Dog bed
+Moldy cheese
+Moldy fruit
+Rotten potatoes|rotten potato
+Rotten onions
+Rotten cabbage
+Rotting pumpkin
+Rotten tomatoes
+Rotten shrimp
+Spoiled fish
+Oil refinery|refinery
+Chemical plant
+Rendering plant
+Feedlot
+Dairy farm
+Poultry farm|chicken farm
+Fish cannery|cannery
+Tannery
+Glue factory
+Garbage dump|dump
+Recycling center
+Public restroom|public toilet
+Truck stop bathroom
+Train station
+Alley|back alley
+Wrestling mat
+Frat house
+Dorm room
+Pet store
+Animal shelter
+Kennel
+Barnyard
+Reptile house
+Bait shop
+Docks|fishing dock|harbor
+Salt marsh
+Mudflats
+Mangrove swamp
+Fumarole|sulfur vent
+Mud pots
+Rotorua
+Storm drain
+Bus station
+Reptile tank
+Hydrogen sulfide
+Sulfur dioxide
+Mercaptan|methanethiol
+Skatole
+Putrescine
+Cadaverine
+Butyric acid
+Isovaleric acid
+Trimethylamine
+Thioacetone
+Formaldehyde
+Turpentine
+Kerosene
+Creosote
+Hot asphalt|fresh asphalt|asphalt
+Fireworks smoke
+Rubber cement
+Fiberglass resin
+Melting plastic
+Electrical fire|burnt wiring
+Burning brakes|burnt clutch
+Heating oil|fuel oil
+Sewer gas
+Marsh gas
+Cigarette butts
+Stale cigarette smoke
+Fish emulsion|fish fertilizer
+Blood meal
+Bone meal
+Chicken manure
+Pig manure|hog manure
+Silage
+Rotting hay|wet hay
+Liquid manure|slurry
+Garbage juice|trash juice
+Leachate
+Rotting garbage
+Diaper pail|diaper genie
+Old aquarium water|fishbowl water
+Bilge water
+Ditch water
+Gutter
+Algae bloom|algal bloom
+Sargassum
+Bait bucket
+Pig-Pen|pigpen
+Grimer
+Garbodor
+Trubbish
+Skuntank
+Stunky
+Gloom
+Vileplume
+Dungbomb|dung bomb
+Fart spray
+Hippo|hippopotamus
+Yak
+Llama spit|alpaca spit
+Rotten clams
+Clam flats
+Old fish tank filter
+Dead rat
+Dead bird
+Dead possum
+Carcass
+Rotting flesh
+Morgue
+Funeral home
+Sewage spill
+Overflowing toilet
+Clogged toilet
+Litter box|kitty litter
+Dog poop|dog poo
+Bird droppings
+Pigeon poop
+Goose poop
+Horse stable|stable
+Petting zoo
+Stockyard
+Meatpacking plant
+Fish farm
+Chicken plant
+Wet leather
+Moldy leather
+Moth-eaten clothes
+Hockey gloves
+Boxing gloves
+Catchers gear|catcher's gear
+Lacrosse gloves
+Wrestling shoes
+Ski boots
+Hiking socks
+Unwashed sleeping bag
+Tent after rain|wet tent
+Outhouse at camp|pit toilet
+Chemical toilet
+Bedpan
+Ear infection
+Smelly hair
+Unwashed hair
+Wet hair towel
+Dirty dishwater|dishwater
+Dish towel
+Kitchen trash
+Bathroom trash
+Recycling bin
+Compost bin
+Worm bin
+Rotting leaves
+Wet leaves
+Expired yogurt
+Sour cream gone bad
+Dried squid
+Dried fish
+Fish sauce factory
+Sardine can
+Canned cat food
+Wet dog food
+Bully sticks

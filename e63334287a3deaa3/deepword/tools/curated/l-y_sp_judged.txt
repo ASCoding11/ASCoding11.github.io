@@ -42,3 +42,269 @@ acrobatic gymnastics
 moguls
 artistic cycling
 equestrian vaulting
+
+[add]
+Solo artistic swimming
+Duet artistic swimming
+Team artistic swimming
+Mixed synchronized diving
+Synchronized platform diving
+Synchronized springboard diving
+Red Bull Cliff Diving
+Death diving|dodsing
+Belly flop contest
+Cannonball contest
+Horizontal bar|high bar
+Vaulting horse
+Club swinging
+Rhythmic ribbon
+Rhythmic hoop
+Rhythmic clubs
+Group rhythmic gymnastics
+Parkour
+Freerunning
+Calisthenics|street workout
+Gymnastics for all
+NCAA gymnastics|college gymnastics
+Xcel gymnastics
+Free skating
+Short program
+Artistic roller skating
+Roller freestyle
+Inline freestyle slalom
+Aggressive inline skating
+Precision skating
+Freestyle snowboarding
+Rail jam
+Ski flying
+Nordic combined
+Freeskiing
+Big mountain skiing
+Freeride World Tour
+Freestyle windsurfing
+Wave sailing
+Mega ramp
+Freestyle BMX
+Dirt jumping
+Red Bull Rampage
+Crankworx
+Barefoot water skiing
+Show skiing
+Kneeboarding
+Jet ski freestyle
+Flyboarding
+Canoe freestyle
+Playboating|rodeo kayaking|whitewater rodeo
+Surf kayaking
+Waveski
+Mountainboarding
+Wrestling
+Freestyle wrestling
+Greco Roman wrestling
+Taekwondo
+Taekwondo poomsae|poomsae
+Karate kata|kata
+Kung fu
+Wushu
+Sanda|sanshou
+Pencak silat
+Kendo
+Judo
+Iaido
+Capoeira
+Brazilian jiu jitsu|BJJ
+Ju jitsu duo
+Lethwei
+Kudo
+Kyokushin karate
+Professional boxing
+K 1
+Point fighting
+Extreme martial arts|XMA
+Rodeo
+Freestyle bullfighting
+Bareback riding|bareback bronc riding
+Ranch bronc riding
+Steer riding
+Cutting
+Working cow horse
+Ranch riding
+Trail class
+Halter class
+Hunter under saddle
+Equitation
+Hunt seat equitation
+Saddle seat
+Western horsemanship
+Hunters|hunter class
+Sidesaddle
+Driving dressage
+Combined driving
+Working equitation
+Doma vaquera
+Freestyle dressage
+Freestyle reining
+Para equestrian
+Eventing
+Ballet competition
+Jazz dance
+Hip hop dance
+Tap dance
+Contemporary dance
+Lyrical dance
+Irish dance|Irish dancing
+Salsa dancing
+Latin dance
+Swing dance
+Lindy hop
+West Coast swing
+Country line dancing
+Clogging
+Step dancing
+Stepping
+Show dance
+Krumping
+Popping
+Locking
+Waacking
+Voguing
+Tango
+Belly dancing
+Bollywood dance
+Waltz
+Foxtrot
+Quickstep
+Cha cha
+Rumba
+Samba
+Paso doble
+Jive
+Viennese waltz
+Marching band
+Drum corps
+Drumline
+Indoor percussion
+All star cheerleading|all star cheer
+Competitive cheerleading
+Dance team
+Pom
+Hip hop team
+Jump rope|rope skipping
+Double dutch
+Freestyle jump rope
+Kendama
+Freestyle basketball
+Slam dunk contest
+Bikini competition
+Figure competition
+Women's physique
+Wellness division
+Natural bodybuilding
+Mr Olympia
+Physique competition
+Obedience trials|dog obedience
+Rally obedience
+Schutzhund|IGP
+Herding trials
+Sheepdog trials
+Field trials
+Disc dog
+Canine freestyle
+Junior showmanship
+Westminster Dog Show
+Crufts
+Cat show
+Formation skydiving
+Freefly
+Freestyle skydiving
+Artistic skydiving
+Acro paragliding|paragliding acro
+Wingsuit acrobatics
+FMX|Moto X
+Best trick
+Monster truck freestyle
+Snowmobile freestyle
+Motorcycle stunt riding|stunt riding
+Aerial silks
+Aerial hoop|lyra
+Circus arts
+Hand balancing
+Synchronized ice skating
+Figure skating pairs
+Ice skating
+Cheerleading stunts
+Acro gymnastics
+Surf contest
+Pro surfing
+Snowboard freestyle
+Moguls skiing
+Aerial skiing
+Ski acrobatics
+Karate kumite|kumite
+Cheer dance
+Majorette dance
+Flag twirling
+Ballet
+Flamenco
+Bachata
+Bhangra
+Kathak
+Bharatanatyam
+Hula
+Polynesian dance
+Shuffle dance
+Jumpstyle
+Tutting
+House dance
+Dancehall
+Afro dance
+Scottish country dance
+Ukrainian dance
+Polka
+Boogie woogie
+Hustle
+Argentine tango
+Mambo
+Bolero
+Country two step
+Modern dance
+Folk dance
+Western riding
+Pleasure driving
+Fine harness
+Roadster class
+Park horse class
+Arabian costume class
+Pas de deux dressage
+Quadrille riding
+Ranch versatility
+Extreme cowboy racing
+Mountain trail
+Tai chi
+Kalaripayattu
+Gatka
+Silambam
+Arnis|eskrima
+Hapkido
+Vovinam
+Sambo
+Combat sambo
+Folkstyle wrestling|collegiate wrestling
+Grappling
+Krabi krabong
+Bokator
+White collar boxing
+Golden Gloves
+Wave windsurfing
+Water ballet
+Diabolo
+Drone freestyle
+Hang gliding aerobatics
+Paramotor acro
+Burnout competition
+Charreria|charreada
+Escaramuza
+Jaripeo
+Arnold Classic
+Ms Olympia
+Teeterboard

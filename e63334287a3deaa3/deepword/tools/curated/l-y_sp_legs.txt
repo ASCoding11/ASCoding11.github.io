@@ -43,3 +43,229 @@ nordic curl
 clamshells
 donkey kicks
 sumo squat
+
+[add]
+Hip thrust|barbell hip thrust
+Air squat
+Wide squat
+Narrow stance squat|close stance squat
+Plate squat
+Squat to stand
+1.5 rep squat|one and a half rep squat
+Hatfield squat
+Kang squat
+Frankenstein squat
+Reverse hack squat
+Horizontal leg press
+45-degree leg press
+Vertical leg press
+Hip sled
+Squat machine
+Power squat machine
+Glute drive machine
+Frog pump
+Reverse hyperextension|reverse hyper
+Back extension|hyperextension
+Cable pull through|pull through
+American kettlebell swing
+Russian kettlebell swing
+Turkish get-up|turkish get up
+Hang clean
+Snatch
+Power snatch
+Clean and jerk
+Push press
+Split jerk
+Hang snatch
+Clean pull
+Snatch pull
+Rack pull
+Block pull
+Atlas stones
+Yoke walk|yoke carry
+Sandbag carry
+Sandbag over shoulder
+Car deadlift
+Truck pull
+Husafell stone carry
+Conan's wheel
+Drop jump
+Lateral bounds
+Split jumps|split squat jumps
+Scissor jumps
+B-skips|b skips
+Carioca|grapevine drill
+Straight leg run
+Fast feet|quick feet
+Dot drill
+Cone drills
+T-drill
+Pro agility shuttle|5-10-5 shuttle
+Three cone drill|l drill
+Suicide sprints
+Line jumps
+Kangaroo jumps
+180 jump squat|180 jumps
+Lateral box jump
+Stair hops
+Bunny hops
+Parachute sprint
+Resistance band sprint
+Marathon
+Trail running
+Cross country running
+Fartlek
+Interval training
+HIIT
+StairMaster|stair climber machine
+VersaClimber
+Jacob's ladder machine
+SkiErg|ski erg
+Mountain biking
+BMX
+Peloton
+Indoor cycling
+Track cycling
+Breaststroke kick
+Eggbeater kick
+Water polo
+Aqua jogging
+Water aerobics|aqua aerobics
+Cross-country skiing
+Snowboarding
+Speed skating
+Figure skating
+Roller skating
+Skateboarding
+Surfing
+Paddleboarding
+Wakeboarding
+Waterskiing
+Rock climbing
+Bouldering
+Rucking
+Backpacking
+Snowshoeing
+Mountaineering
+Nordic walking
+Race walking
+Basketball
+Volleyball
+Tennis
+Badminton
+Squash
+Pickleball
+Racquetball
+Rugby
+Lacrosse
+Field hockey
+Ice hockey
+Softball
+Track and field
+Hurdles
+High jump
+Triple jump
+Pole vault
+Australian football
+Netball
+Ultimate frisbee
+Kickball
+Martial arts
+Karate
+Taekwondo
+Muay Thai
+Kung fu
+Capoeira
+Judo
+Wrestling
+Fencing
+Gymnastics
+Parkour
+Horseback riding
+Sumo stomp|shiko
+Zumba
+Hip hop dance
+Salsa dancing
+Tap dance
+Irish dance
+Line dancing
+Square dancing
+Jazz dance
+Cheerleading
+Barre
+Yoga
+Pilates
+Tai chi
+Warrior pose|warrior two|warrior one
+Warrior three
+Chair pose
+Tree pose
+Goddess pose
+Horse stance
+Pigeon pose
+Lizard pose
+Half moon pose
+Triangle pose
+Extended side angle
+Garland pose|malasana
+Eagle pose
+Standing split
+Dancer pose
+Pilates reformer|reformer
+Reformer footwork
+Side-lying leg lifts
+Dragon squat
+Assisted pistol squat
+Plank jacks
+Inchworm
+Reverse Nordic
+Natural leg extension
+Tibialis raise|tib raise
+Tib bar
+Toe walks
+Heel walks
+Wobble board
+Slider lunge
+Slider hamstring curl
+Razor curl
+Hamstring walkout|bridge walkout
+Copenhagen plank
+Adductor squeeze
+X-band walk
+Quadruped hip extension
+Bird dog
+Petersen step-up
+Poliquin step-up
+Lunge matrix
+Hill walking
+Arc trainer
+Recumbent bike
+Quad sets
+Straight leg raise
+Short arc quads
+Terminal knee extension|tke
+Heel slides
+Mini squats
+Seated marching
+Ankle pumps
+Hamstring sets
+Running stairs|running up stairs
+Jump box
+Sprinting uphill
+Calf jumps
+Seated leg extension
+Wall sit with ball squeeze
+Single leg wall sit
+Side plank leg lift
+Kneeling squat
+Squat walk
+Bear squat
+Penguin walk
+Spiderman lunge
+Runner's lunge
+Hip flexor stretch
+Pistol box squat
+Rollerskiing
+Kick scooter
+Unicycling
+Pogo stick

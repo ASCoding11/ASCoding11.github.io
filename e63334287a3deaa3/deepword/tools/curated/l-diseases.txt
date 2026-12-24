@@ -175,6 +175,631 @@ Pinworms
 hand foot and mouth|hand foot and mouth disease
 kidney stones|kidney stone|kidney stone disease
 dracunculiasis|guinea worm|guinea worm disease
+Prostatitis
+Vaginitis
+Balanitis
+Periodontitis|gum infection
+Alcoholic hepatitis
+Steatohepatitis|NASH|nonalcoholic steatohepatitis
+Lupus nephritis
+Hemorrhagic cystitis
+Pyelitis
+Carditis
+Rheumatic carditis
+Aortitis
+Choroiditis
+Retinitis
+CMV retinitis
+Iritis
+Iridocyclitis
+Chorioretinitis
+Episcleritis
+Keratoconjunctivitis
+Vernal keratoconjunctivitis
+Epidemic keratoconjunctivitis
+De Quervain's thyroiditis|subacute thyroiditis
+Postpartum thyroiditis
+Hypophysitis
+Oophoritis
+Vulvitis
+Vulvovaginitis
+Balanoposthitis
+Posthitis
+Duodenitis
+Jejunitis
+Viral gastroenteritis
+Pouchitis
+Typhlitis
+Microscopic colitis
+Ischemic colitis
+Collagenous colitis
+Lymphocytic colitis
+Osteitis
+Osteitis deformans
+Alveolar osteitis|dry socket
+Osteochondritis
+Discitis
+Spondylodiscitis
+Sacroiliitis
+Lateral epicondylitis
+Medial epicondylitis|golfer's elbow
+Epicondylitis
+Rotator cuff tendinitis
+Biceps tendinitis
+Calcific tendinitis
+De Quervain's tenosynovitis
+Prepatellar bursitis|housemaid's knee
+Olecranon bursitis
+Trochanteric bursitis
+Eosinophilic fasciitis
+Fasciitis
+Inclusion body myositis
+Vestibular neuritis
+Brachial neuritis
+Radiculitis
+Encephalomyelitis
+Cryptococcal meningitis
+Tuberculous meningitis
+Meningococcal meningitis
+Fungal meningitis
+Aseptic meningitis
+Herpes simplex encephalitis
+Limbic encephalitis
+Autoimmune encephalitis
+La Crosse encephalitis
+Venezuelan equine encephalitis
+Western equine encephalitis
+Murray Valley encephalitis
+Rasmussen's encephalitis
+West Nile encephalitis
+Measles encephalitis
+Ventriculitis
+Cerebritis
+Vasomotor rhinitis
+Atrophic rhinitis
+Nonallergic rhinitis
+Radiation pneumonitis
+Aspiration pneumonitis
+Pneumonitis
+Alveolitis
+Pleuritis
+Mediastinitis
+Perioral dermatitis
+Stasis dermatitis
+Nummular dermatitis
+Diaper dermatitis
+Radiation dermatitis
+Actinic cheilitis
+Cheilitis
+Necrotizing ulcerative gingivitis|trench mouth
+Hot tub folliculitis
+Orbital cellulitis
+Periorbital cellulitis|preseptal cellulitis
+Superficial thrombophlebitis
+Capillaritis
+Adenoiditis
+Uvulitis
+Omphalitis
+Gouty arthritis
+Lyme arthritis
+Enteropathic arthritis
+Polyarthritis
+Laminitis
+Funisitis
+Mucositis
+Oral mucositis
+Proctocolitis
+Enterocolitis
+Hepatitis G
+Pericholangitis
+Sclerosing mesenteritis|mesenteritis
+Panuveitis
+Neuroretinitis
+Endophthalmitis
+Pansinusitis
+Ethmoiditis
+Frontal sinusitis
+Otitis interna
+Otitis media with effusion|glue ear
+Myringitis
+Perichondritis
+Chondritis
+Relapsing polychondritis
+Pancarditis
+Mesangial proliferative glomerulonephritis
+Post-streptococcal glomerulonephritis
+Lupus myocarditis
+Viral myocarditis
+Constrictive pericarditis
+Bacterial endocarditis
+Spinal arachnoiditis
+Adrenalitis
+Insulitis
+Tendovaginitis
+Paratenonitis
+Enthesitis
+Cervical spondylitis
+Psoriatic spondylitis
+Erosive gastritis
+Hemorrhagic gastritis
+Eosinophilic gastritis
+Chemical gastritis
+Radiation colitis
+Indeterminate colitis
+Diversion colitis
+Acute cholecystitis
+Acalculous cholecystitis
+Emphysematous cholecystitis
+Spontaneous bacterial peritonitis
+Pelvic peritonitis
+Salpingo-oophoritis
+Bacterial vaginitis
+Atrophic vaginitis
+Trichomonas vaginitis
+Yeast vaginitis
+Candidal balanitis
+Chronic prostatitis
+Bacterial prostatitis
+Infectious arthritis
+Viral arthritis
+Fungal keratitis
+Acanthamoeba keratitis
+Herpes keratitis
+Exposure keratitis
+Neurotrophic keratitis
+Bacterial conjunctivitis
+Viral conjunctivitis
+Giant papillary conjunctivitis
+Chemical conjunctivitis
+Neonatal conjunctivitis
+Diabetic dermatitis
+Allergic contact dermatitis
+Irritant contact dermatitis
+Hand dermatitis
+Cercarial dermatitis
+Berloque dermatitis
+Granulomatous mastitis
+Lactational mastitis
+Periductal mastitis
+Acute otitis media
+Chronic otitis media
+Malignant otitis externa
+Bullous myringitis
+Acute sinusitis
+Chronic sinusitis
+Allergic fungal sinusitis
+Acute tonsillitis
+Viral pharyngitis
+Bacterial pharyngitis
+Acute laryngitis
+Reflux laryngitis
+Bacterial tracheitis
+Acute bronchiolitis
+Eosinophilic bronchitis
+Plastic bronchitis
+Radiation proctitis
+Ulcerative proctitis
+Infectious proctitis
+Reflux esophagitis
+Candida esophagitis
+Pill esophagitis
+Herpes esophagitis
+Infectious esophagitis
+Chronic gastritis
+Acute gastritis
+Lymphocytic gastritis
+Autoimmune gastritis
+Helicobacter gastritis
+Alcoholic gastritis
+Addison's disease
+Hirschsprung's disease
+Bright's disease
+Peyronie's disease
+Kienbock's disease
+Dent's disease
+Still's disease
+Adult-onset Still's disease
+Kikuchi disease
+Castleman disease
+Erdheim-Chester disease
+Sandhoff disease
+Hurler syndrome
+Maroteaux-Lamy syndrome
+Sly syndrome
+Wolman disease
+Farber disease
+Pelizaeus-Merzbacher disease
+Leigh syndrome
+Alpers syndrome
+MELAS syndrome
+Barth syndrome
+Machado-Joseph disease
+Kennedy's disease
+Lewy body disease
+Binswanger's disease
+Marchiafava-Bignami disease
+Korsakoff syndrome
+Wernicke-Korsakoff syndrome
+Devic's disease
+Balo disease
+Schilder's disease
+Plummer's disease
+Cushing's disease
+Nelson's syndrome
+Klippel-Feil syndrome
+Klippel-Trenaunay syndrome
+McArdle disease
+Tarui disease
+Forbes disease
+Andersen disease
+Hers disease
+Rotor syndrome
+Caroli disease
+Banti's syndrome
+Zieve's syndrome
+Mirizzi syndrome
+Boerhaave syndrome
+Plummer-Vinson syndrome
+Gardner syndrome
+Cowden syndrome
+Li-Fraumeni syndrome
+Turcot syndrome
+Cronkhite-Canada syndrome
+Menetrier's disease
+Ogilvie syndrome
+Blind loop syndrome
+Cyclic vomiting syndrome
+Cannabinoid hyperemesis syndrome
+Gallbladder disease
+Diverticular disease
+Polycystic kidney disease
+Fanconi syndrome
+Gitelman syndrome
+Liddle syndrome
+Christmas disease|hemophilia B
+Bernard-Soulier syndrome
+Evans syndrome
+Kimura disease
+Rosai-Dorfman disease
+Chediak-Higashi syndrome
+Job syndrome|hyper IgE syndrome
+Chronic granulomatous disease
+Mixed connective tissue disease
+Felty's syndrome
+Caplan's syndrome
+CREST syndrome
+Ollier disease
+Maffucci syndrome
+McCune-Albright syndrome
+Caffey disease
+Kohler disease
+Sever's disease
+Sinding-Larsen-Johansson syndrome
+Freiberg disease
+Panner disease
+Blount's disease
+Ledderhose disease
+De Quervain's disease
+Tietze syndrome
+Piriformis syndrome
+Iliotibial band syndrome
+Patellofemoral pain syndrome|runner's knee
+Tarsal tunnel syndrome
+Cubital tunnel syndrome
+Pronator teres syndrome
+Sinus tarsi syndrome
+Failed back surgery syndrome
+Post-polio syndrome
+Periodic limb movement disorder
+REM sleep behavior disorder
+Shift work sleep disorder
+Non-24-hour sleep-wake disorder
+Advanced sleep phase disorder
+Night eating syndrome
+Premenstrual dysphoric disorder|PMDD
+Disruptive mood dysregulation disorder
+Acute stress disorder
+Stereotypic movement disorder
+Social communication disorder
+Speech sound disorder
+Specific learning disorder
+Factitious disorder
+Brief psychotic disorder
+Alcohol use disorder
+Gambling disorder|compulsive gambling
+Internet gaming disorder
+Anton syndrome
+Jacobsen syndrome
+Smith-Magenis syndrome
+Smith-Lemli-Opitz syndrome
+Costello syndrome
+CHARGE syndrome
+Goldenhar syndrome
+Moebius syndrome|Mobius syndrome
+Saethre-Chotzen syndrome
+Weaver syndrome
+Seckel syndrome
+Bloom syndrome
+Ellis-van Creveld syndrome
+Holt-Oram syndrome
+Joubert syndrome
+Meckel-Gruber syndrome
+Zellweger syndrome
+Aicardi syndrome
+Landau-Kleffner syndrome
+Doose syndrome
+Ohtahara syndrome
+Gorlin syndrome
+Alstrom syndrome
+Laurence-Moon syndrome
+Brown syndrome
+Holmes-Adie syndrome
+Parinaud's syndrome
+Benedikt syndrome
+Weber syndrome
+Wallenberg syndrome
+Brown-Sequard syndrome
+Central cord syndrome
+Anterior cord syndrome
+Miller Fisher syndrome
+Isaacs syndrome
+Tolosa-Hunt syndrome
+Gradenigo's syndrome
+Melkersson-Rosenthal syndrome
+Frey's syndrome
+Eagle syndrome
+Short QT syndrome
+Lutembacher syndrome
+Holiday heart syndrome
+Kounis syndrome
+Leriche syndrome
+May-Thurner syndrome
+Nutcracker syndrome
+Superior mesenteric artery syndrome|Wilkie's syndrome
+Median arcuate ligament syndrome
+Popliteal artery entrapment syndrome
+Subclavian steal syndrome
+Post-thrombotic syndrome
+Rheumatic heart disease
+Ischemic heart disease
+Hypertensive heart disease
+Coronary heart disease
+Peripheral vascular disease
+Chronic venous disease
+Small vessel disease
+Carotid artery disease
+Reactive airway disease
+Hamman-Rich syndrome
+Loeffler's syndrome
+Swyer-James syndrome
+Yellow nail syndrome
+Hepatopulmonary syndrome
+Cardiorenal syndrome
+Abdominal compartment syndrome
+Red man syndrome
+Neonatal abstinence syndrome
+Fetal alcohol syndrome
+Fetal hydantoin syndrome
+Sudden infant death syndrome|SIDS|crib death|cot death
+Gray baby syndrome
+Blue baby syndrome
+Floppy baby syndrome
+Hand-arm vibration syndrome
+Chronic mountain sickness|Monge's disease
+Mal de debarquement syndrome
+Kyasanur Forest disease
+Carrion's disease
+Bornholm disease
+Pneumococcal disease
+Invasive pneumococcal disease
+Heartland virus disease
+Newcastle disease
+Dutch elm disease
+Panama disease
+Pierce's disease
+Citrus greening disease|huanglongbing
+Heartworm disease
+White-nose syndrome
+Sea star wasting disease
+Stony coral tissue loss disease
+Lyme carditis
+Toxic oil syndrome
+Irukandji syndrome
+Scombroid poisoning
+Gray platelet syndrome
+Premenstrual syndrome|PMS
+Polycystic ovary syndrome|PCOS
+Androgen insensitivity syndrome
+Swyer syndrome
+Mayer-Rokitansky-Kuster-Hauser syndrome
+Asherman syndrome
+Female athlete triad
+Relative energy deficiency in sport
+Overtraining syndrome
+Second impact syndrome
+Chronic traumatic encephalopathy|CTE
+Persistent postural-perceptual dizziness
+Vestibular migraine
+Trigeminal neuralgia
+Tethered cord syndrome
+Chlamydia
+Chancroid
+Clubfoot
+Colon cancer|colorectal cancer|bowel cancer
+Cytomegalovirus|CMV
+Cold urticaria
+Cerebral malaria
+Chronic pain
+Cor pulmonale
+Coxsackievirus
+Cryptosporidium
+Diaper rash|nappy rash
+Delirium tremens|DTs
+Dyspraxia
+Dysmenorrhea|period pain
+Dry mouth|xerostomia
+Dust mite allergy
+MRSA
+Mycoplasma pneumonia|walking pneumonia
+Monkeypox
+Milk fever
+Mycosis
+Myelofibrosis
+Mitral regurgitation
+Methemoglobinemia
+Mycetoma
+Morton's neuroma
+Muscle cramp
+Cat flu
+Canine parvovirus|parvo
+Cold agglutinin disease
+Crohn's colitis
+Congestive heart failure
+Dwarf tapeworm
+Diastasis recti
+Dysphonia
+Methanol poisoning
+Mercury poisoning
+Mumps orchitis
+Metatarsalgia
+Myocardial ischemia
+Tonsillopharyngitis
+Laryngotracheitis
+Supraglottitis
+Infectious bovine rhinotracheitis
+Avian infectious laryngotracheitis
+Equine viral arteritis
+Caprine arthritis encephalitis
+Feline viral rhinotracheitis
+Infectious bronchitis
+Avian encephalomyelitis
+Powassan encephalitis
+Chandipura encephalitis
+Bickerstaff brainstem encephalitis
+Russian spring-summer encephalitis
+Lyme meningitis
+Eosinophilic meningitis
+Chemical meningitis
+Mollaret's meningitis
+Carcinomatous meningitis
+Ischemic hepatitis
+Neonatal hepatitis
+Chronic hepatitis
+Fulminant hepatitis
+Granulomatous hepatitis
+Autoimmune pancreatitis
+Hereditary pancreatitis
+Gallstone pancreatitis
+Necrotizing pancreatitis
+Crystal arthritis
+Seronegative arthritis
+Gonococcal arthritis
+Tuberculous arthritis
+Post-traumatic arthritis
+Inflammatory arthritis
+Radiation cystitis
+Eosinophilic cystitis
+Exfoliative dermatitis
+Neurodermatitis
+Poison ivy dermatitis
+Phytophotodermatitis
+Occupational dermatitis
+Allergic dermatitis
+Amoebic colitis
+Neutropenic colitis
+Eosinophilic colitis
+Allergic colitis
+Phlegmonous gastritis
+Bile reflux gastritis
+Stress gastritis
+Radiation esophagitis
+Caustic esophagitis
+Gonococcal proctitis
+Radiation enteritis
+Necrotic enteritis
+Perforated appendicitis
+Giant cell myocarditis
+Eosinophilic myocarditis
+Uremic pericarditis
+Tuberculous pericarditis
+Libman-Sacks endocarditis
+Marantic endocarditis
+Fungal endocarditis
+Cutaneous vasculitis
+Urticarial vasculitis
+Leukocytoclastic vasculitis
+Cryoglobulinemic vasculitis
+Coronary arteritis
+Anterior uveitis
+Posterior uveitis
+Intermediate uveitis
+Interstitial keratitis
+Ulcerative keratitis
+Filamentary keratitis
+Superficial punctate keratitis
+Gonococcal conjunctivitis
+Inclusion conjunctivitis
+Serous otitis media
+Suppurative otitis media
+Maxillary sinusitis
+Sphenoid sinusitis
+Bacterial sinusitis
+Chronic laryngitis
+Asthmatic bronchitis
+Industrial bronchitis
+Tracheobronchitis
+Chemical pneumonitis
+Lupus pneumonitis
+Interstitial pneumonitis
+Tuberculous peritonitis
+Bile peritonitis
+Meconium peritonitis
+Epididymo-orchitis
+Gonococcal urethritis
+Nongonococcal urethritis
+Postpartum endometritis
+Bartholinitis
+Vertebral osteomyelitis
+Chronic osteomyelitis
+Tuberculous spondylitis
+Transient synovitis|toxic synovitis
+Pigmented villonodular synovitis
+Hamstring tendinitis
+Peroneal tendinitis
+Wrist tendinitis
+Retrocalcaneal bursitis
+Subacromial bursitis
+Pes anserine bursitis
+Ischial bursitis
+Nodular fasciitis
+Pyomyositis
+Viral myositis
+Intercostal neuritis
+Retrobulbar neuritis
+Polyneuritis
+Acute flaccid myelitis
+Pityrosporum folliculitis
+Eosinophilic folliculitis
+Facial cellulitis
+Atrophic glossitis
+Pregnancy gingivitis
+Denture stomatitis
+Herpetic gingivostomatitis
+Irreversible pulpitis
+Silent thyroiditis
+Riedel's thyroiditis
+Gastroduodenitis
+Pancolitis
+Proctosigmoiditis
+Sigmoiditis
+Endarteritis
+Periarteritis
+Pylephlebitis
+Cholangiolitis
+Perihepatitis
+Glomerulitis
+Mesenteric adenitis|mesenteric lymphadenitis
+Cervical lymphadenitis
 
 [drop]
 # Wrong spellings in the hand-written answers: COPD is not the common cold, and hives are not HIV.

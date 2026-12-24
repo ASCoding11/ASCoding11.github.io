@@ -44,3 +44,44 @@ Carmarthenshire
 Offaly
 Northumberland
 Merionethshire
+[add]
+Blaenau Gwent
+City of Edinburgh|edinburgh
+City of London
+Parts of Holland|holland
+Parts of Kesteven|kesteven
+Parts of Lindsey|lindsey
+Isle of Ely
+Soke of Peterborough
+East Suffolk
+West Suffolk
+Cambridgeshire and Isle of Ely
+Huntingdon and Peterborough
+North Riding of Yorkshire|north riding
+West Riding of Yorkshire|west riding
+Salop
+Queen's County|queens county
+King's County|kings county
+Elginshire
+Forfarshire
+Haddingtonshire
+Linlithgowshire
+Edinburghshire
+Zetland
+Cork City
+Galway City
+Limerick City
+Waterford City
+South Tipperary
+Orkney Islands
+Shetland Islands
+Na h-Eileanan Siar|western isles
+Northamptonshire|northants
+Gloucestershire|glos
+Leicestershire|leics
+Warwickshire|warks
+Derbyshire|derbys
+Yorkshire|yorks
+Brecknockshire|breconshire|brecon
+Caernarfonshire|carnarvonshire|caernarvonshire
+Dunbartonshire|dumbartonshire

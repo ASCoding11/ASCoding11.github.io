@@ -44,3 +44,642 @@ carne asada
 tornado
 zucchini
 old bay
+
+[add]
+Frites
+Pommes
+Patat
+Friet
+Vlaamse friet
+Patatje oorlog|Patat oorlog
+Patatje speciaal|Patat speciaal
+Patatje joppie
+Patatje mayo
+Kapsalon
+Frites sauce andalouse
+Currywurst mit Pommes|Currywurst and fries
+Pommes rot weiss|Pommes rot-weiss
+Pommes Schranke
+Pommes allumettes
+Pommes pailles|Straw potatoes
+Straw fries
+Pommes Pont-Neuf|Pont Neuf
+Pommes gaufrettes|Gaufrette potatoes
+Pommes soufflées|Souffle potatoes
+Pommes mignonnettes|Mignonnette
+Moules frites
+Steak frites Belgian
+Frites spéciale
+Fricandel with fries
+Mitraillette
+Patatas bravas
+Patatas fritas
+Papas fritas
+Salchipapas
+Choripapa
+Papas locas
+Papas a la francesa
+Chorrillana
+Lomo saltado fries
+Pollo con papas
+Batata frita
+Batata palha
+Batata frita com cheddar e bacon
+Fritas
+Chips and gravy
+Chips and curry sauce|Curry chips
+Chip butty
+Chips and cheese|Cheesy chips
+Chips cheese and gravy
+Salt and vinegar chips
+Fish and chips
+Chippy chips
+Chunky chips
+Oven chips McCain|McCain Oven Chips
+McCain Home Chips|Home Chips
+McCain Crispy French Fries
+McCain Superfries
+McCain Smiles|Smiles
+McCain Wedges
+Southern fried chips
+Crinkle cut chips
+Skinny chips
+Rustic chips
+Seasoned chips
+Garlic and herb chips
+Halloumi chips
+Polenta chips
+Chunky oven chips
+Triple fried chips
+Dripping chips
+Lard fried chips
+Mushy peas and chips
+Chips and beans
+Chip shop curry chips
+Spice bag
+Salt and chilli chips
+Chinese chippy chips
+Munchy box
+Chips with scraps|Scraps
+Chips with batter bits
+Chip barm
+Chip cob
+Chip roll
+Chip sandwich
+Hot chips
+Chicken salt chips
+Chicken salt fries
+Beer battered fries
+Beer battered chips
+Battered fries
+Coated fries
+Clear coat fries
+Wedge fries
+Potato wedges
+Spicy wedges
+Seasoned wedges
+Jojo potatoes|Jojos
+Steak fries
+Steakhouse fries
+Thick cut steak fries
+Home style fries
+Country fries
+Rustic fries
+Skin on fries
+Natural cut fries
+Fresh cut fries
+Idaho fries
+Russet fries
+Yukon gold fries
+Red potato fries
+Purple potato fries
+Blue potato fries
+Fingerling fries
+Baby potato fries
+Ribbon fries
+Spiral fries
+Twister fries
+Tornado fries
+Hurricane potato
+Curly fries Arby's
+Spicy curly fries
+Jack in the Box curly fries
+Hardee's curly fries
+Carl's Jr fries
+Carl's Jr natural cut fries
+Sonic fries
+Sonic tots
+Sonic chili cheese tots
+Dairy Queen fries
+Whataburger fries
+Culver's crinkle cut fries
+Steak 'n Shake fries
+Steak n Shake shoestring fries
+Del Taco fries
+Del Taco crinkle cut fries
+Taco Bell nacho fries
+Taco Bell fries supreme
+Nacho fries supreme
+Chick-fil-A waffle potato fries
+Burger King fries
+Wendy's natural cut fries
+Wendy's baconator fries
+Wendy's chili cheese fries
+Shake Shack crinkle fries
+Shake Shack cheese fries
+Five Guys cajun fries
+Five Guys little fries
+Smashburger fries
+Smashburger smashfries
+Smash fries
+Freddy's fries
+Freddy's shoestring fries
+Checkers seasoned fries
+Rally's fries
+Popeyes cajun fries
+KFC fries
+KFC secret recipe fries
+KFC potato wedges
+Raising Cane's crinkle fries
+Zaxby's crinkle fries
+Bojangles fries|Bo-tato rounds
+White Castle crinkle fries
+Krystal fries
+Hardee's natural cut fries
+Arby's crinkle fries
+Arby's potato cakes
+Potato cakes
+Shaker fries
+McShaker fries
+Wingstop fries
+Wingstop cajun fries
+Wingstop voodoo fries
+Voodoo fries
+Buffalo Wild Wings fries
+Red Robin bottomless fries
+Bottomless steak fries
+Red Robin steak fries
+Applebee's fries
+Outback aussie fries
+Aussie fries
+Chili's fries
+Texas Roadhouse steak fries
+Fuddruckers fries
+Cook Out fries
+Portillo's fries
+Portillo's cheese fries
+Nathan's fries
+Nathan's crinkle cut fries
+Thrasher's french fries
+Boardwalk fries with vinegar
+Jersey shore fries
+Ocean City fries
+Coney Island fries
+Chili fries
+Chili dog fries
+Frito pie fries
+Taco fries
+Loaded nacho fries
+Queso fries
+Queso blanco fries
+Carnitas fries
+Birria fries
+Barbacoa fries
+Chorizo fries
+Fajita fries
+Elote fries
+Street corn fries
+Chicken tikka fries
+Tikka masala fries
+Butter chicken fries
+Masala chips
+Chilli chips
+Chips masala
+Peri peri chips
+Piri piri fries
+Nando's peri peri chips
+Nando's chips
+Spicy rice and chips
+Kebab and chips
+Doner and chips
+Doner fries
+Gyro fries
+Shawarma chips
+Halal snack pack|HSP
+Snack pack
+Chip and kebab
+Garlic sauce fries
+Toum fries
+Za'atar fries|Zaatar fries
+Sumac fries
+Harissa fries
+Feta fries
+Greek feta fries
+Tzatziki fries
+Souvlaki fries
+Fries with oregano
+Lemon oregano fries
+Lemon garlic fries
+Garlic herb fries
+Rosemary fries
+Rosemary garlic fries
+Rosemary sea salt fries
+Herb fries
+Parmesan truffle fries
+Truffle parmesan fries
+Black truffle fries
+White truffle fries
+Truffle oil fries
+Garlic truffle fries
+Duck fat fries
+Goose fat fries
+Tallow fries
+Lard fries
+Peanut oil fries
+Bacon fat fries
+Smoked fries
+Smoked paprika fries
+Paprika fries
+Chili lime fries
+Tajin fries
+Sriracha fries
+Gochujang fries
+Kimchi cheese fries
+Bulgogi cheese fries
+Korean fried chicken fries
+Honey butter chips
+Seaweed fries
+Nori fries
+Furikake fries
+Shichimi fries
+Wasabi fries
+Miso fries
+Teriyaki fries
+Ponzu fries
+Mos Burger fries
+Lotteria fries
+Lotteria shaker fries
+Takoyaki fries
+Okonomiyaki fries
+Mentaiko fries
+Mentaiko mayo fries
+Salt and pepper fries
+Chinese salt and pepper fries
+Szechuan fries
+Mala fries
+Chili oil fries
+Garlic soy fries
+Five spice fries
+Cheese sauce fries
+Nacho cheese fries
+Cheese whiz fries|Cheez Whiz fries
+Philly cheesesteak fries
+Cheesesteak fries
+Crab fries
+Chickie's and Pete's crab fries
+Lobster fries
+Classic poutine
+Montreal poutine
+Galvaude
+Italian poutine
+Poutine italienne
+Poutine galvaude
+Poutine mexicaine
+Poutine with smoked meat
+Chicken poutine
+Bacon poutine
+Mushroom poutine
+Duck poutine
+Foie gras poutine
+Vegetarian poutine
+Vegan poutine
+Sweet potato poutine
+Poutine La Belle Province
+La Banquise poutine
+Smoke's poutine
+Mac and cheese poutine
+Donair poutine
+Donair fries
+Halifax donair fries
+Bacon cheeseburger fries
+Cheeseburger fries
+Burger fries
+Big Mac fries
+In-N-Out light well fries
+Well done fries
+Double fried fries
+Twice fried fries
+Twice cooked fries
+Hand cut Belgian fries
+Thick Belgian fries
+Belgian frites with andalouse
+Frites with samurai sauce
+Frites with stoofvleessaus|Stoofvleesfriet
+Frites carbonnade
+Frites stoofvlees
+Mayo fries
+Aioli fries
+Garlic aioli fries
+Sriracha mayo fries
+Chipotle fries
+Chipotle mayo fries
+Cajun spiced fries
+Creole fries
+Blackened fries
+Jerk fries
+Tostones fries
+Malanga fries
+Taro fries
+Yam fries
+Cassava fries
+Yuca frita
+Breadfruit fries
+Sweet potato waffle fries
+Sweet potato curly fries
+Sweet potato wedges
+Cinnamon sweet potato fries
+Maple sweet potato fries
+Brown sugar sweet potato fries
+Marshmallow sweet potato fries
+Purple sweet potato fries
+Japanese sweet potato fries
+Okinawan sweet potato fries
+Carrot sticks fries
+Beet fries
+Rutabaga fries
+Celeriac fries
+Daikon fries
+Squash fries
+Pumpkin fries
+Acorn squash fries
+Delicata squash fries
+Kabocha fries
+Zucchini fries
+Courgette fries
+Okra fries
+Broccoli fries
+Cauliflower fries
+Brussels sprout fries
+Artichoke fries
+Tofu fries
+Tempeh fries
+Chickpea fries|Panisse
+Socca fries
+Grits fries
+Gnocchi fries
+Cheese fries
+Mozzarella fries
+Paneer fries
+Dessert fries
+Churro fries
+Mini waffle fries
+Lattice fries
+Criss-cut fries
+Grid fries
+Basket weave fries
+Wafer fries
+Lattice cut sweet potato fries
+Crinkle wedges
+Crinkle steak fries
+Crinkle shoestring fries
+Super crinkle fries
+Thin crinkle fries
+Thin fries
+Skinny shoestring fries
+Matchstick potatoes
+Shoestring potatoes
+Potato sticks
+Potato straws
+Hay fries
+Haystack fries
+Potato rounds
+Potato coins
+Chip rounds
+Cottage cut fries
+Home fries diner
+Diner fries
+Rösti fries|Rosti fries
+Hash brown fries
+Hash brown sticks
+Tater tot fries
+Tater tot nachos|Totchos
+Loaded tots
+Crown tots
+Crispy crowns
+Ore-Ida Golden Crinkles
+Ore-Ida Golden Fries
+Ore-Ida Zesties
+Ore-Ida Extra Crispy Fast Food Fries
+Ore-Ida Waffle Fries
+Ore-Ida Steak Fries
+Ore-Ida Country Style Fries
+Ore-Ida Shoestrings
+Ore-Ida Tater Tots
+Ore-Ida Crispy Crunchies
+Alexia fries
+Alexia sweet potato fries
+Alexia waffle fries
+Alexia house cut fries
+Alexia Yukon gold julienne fries
+Simplot fries
+Lamb Weston fries
+Lamb Weston Stealth fries
+Stealth fries
+Seasoned Stealth fries
+Grown in Idaho fries
+Frozen crinkle fries
+Frozen waffle fries
+Frozen shoestring fries
+Frozen steak fries
+Air fried fries
+Air fryer chips
+Baked fries
+Oven fries
+Deep fried fries
+Pan fried fries
+Skillet fries
+Garlic butter fries
+Herb butter fries
+Brown butter fries
+Gravy smothered fries
+Brown gravy fries
+Mushroom gravy fries
+Chicken gravy fries
+Onion gravy fries
+Curry gravy fries
+Sausage gravy fries
+Country gravy fries
+Wienerschnitzel fries
+Pastrami fries
+Pastrami chili cheese fries
+Fatburger fries
+Tommy's chili cheese fries
+Original Tommy's fries
+Zankou fries
+Chipotle chorizo fries
+Pulled chicken fries
+BBQ chicken fries
+BBQ brisket fries
+Brisket fries
+Burnt ends fries
+Loaded brisket fries
+Carolina BBQ fries
+Mac and cheese loaded fries
+Loaded potato fries
+Loaded baked potato fries
+Bacon ranch fries
+Bacon cheddar fries
+Bacon jalapeno fries
+Jalapeno fries
+Jalapeno popper fries
+Pickled jalapeno fries
+Pepperoni pizza fries
+Buffalo chicken fries
+Buffalo blue cheese fries
+Blue cheese fries
+Gorgonzola fries
+Cheddar and chive fries
+Sour cream and chive fries
+Sour cream and onion fries
+Onion and garlic fries
+Gilroy garlic fries
+Ballpark fries
+Fair fries
+Fresh cut fair fries
+Boardwalk bucket fries
+Cheese sauce and bacon fries
+Fries supreme
+Supreme fries
+Everything fries
+Kitchen sink fries
+Garbage fries
+Trash fries
+Dirty fries
+Dirty chips
+Messy fries
+Loaded chips
+Irish nachos
+Guinness fries
+South African slap chips
+Chips with vinegar
+Malt vinegar fries
+Vinegar fries
+Patat met
+Patat zonder
+Patatje pinda|Patat pindasaus
+Patatje satesaus
+Pommes Spezial
+Chili cheese pommes
+Süßkartoffelpommes
+Frites maison
+Frites fraîches
+Frites belges
+Frites allumettes
+Frites Pont-Neuf
+Frites au four
+Frites de patate douce
+Poulet frites
+Kebab frites
+Mitraillette poulet
+Américain frites
+Grec frites
+Patatine fritte
+Patatine
+Patatine con maionese
+Patatine al rosmarino
+Patatas fritas caseras
+Patatas fritas con huevo
+Huevos rotos with fries
+Patatas deluxe
+Patatas gajo
+Patatas paja
+Papas fritas con queso
+Papas fritas con ketchup
+Papas al chile
+Papas preparadas
+Papas a la diabla
+Papas caseras
+Batatas fritas
+Batata rústica
+Batata frita palito
+Pomfri
+Pommes frites Danish
+Pommes frites med remoulade
+Fry sauce fries
+Utah fry sauce fries
+Curry ketchup fries
+Currywurst fries
+Guacamole fries
+Honey mustard fries
+Fries dipped in a Frosty|Frosty and fries
+Chocolate covered fries
+Honey fries
+Maple fries
+Maple bacon fries
+Bacon maple poutine
+Hollandaise fries
+Breakfast fries
+Dinosaur fries
+Dino fries
+Alphabet fries
+Mini fries
+Potato gems
+Aloo fries
+Aloo chips
+Masala aloo fries
+Peri peri aloo fries
+Finger chips India
+Salli
+Sali par eedu
+Aloo lachha|Lachha
+Potato lachha
+Chaat masala fries
+Chaat fries
+Bombay fries
+Tandoori fries
+Schezwan fries
+Cheese Schezwan fries
+Chilli garlic fries
+Honey chilli potatoes
+Honey chilli fries
+Crispy chilli potatoes
+Dragon potatoes
+Paneer tikka fries
+Kebab fries
+Kapsalon Rotterdam
+Shawarma poutine
+Falafel fries
+Hummus loaded fries
+Batata harra
+Spicy potatoes Lebanese
+Batata mekleh
+Ras el hanout fries
+Dukkah fries
+Berbere fries
+Suya fries
+Slap chips with vinegar
+Chip shop scraps
+Chips with chicken salt
+Chicken salt hot chips
+Potato scallops and chips
+Kumara chips
+Kumara fries
+Steak frites béarnaise
+Steak frites au poivre
+Cold fries
+Peppered fries
+Black pepper fries
+Lemon pepper wet fries
+Lemon pepper dry fries
+Garlic parm wings fries
+Hot honey fries
+Nashville hot fries
+Hot chicken fries
+Spicy fries
+Sweet and spicy fries
+Sweet chili fries
+Thai chili fries
+Satay fries
+Peanut sauce fries
+Banh mi fries
+Vietnamese garlic butter fries

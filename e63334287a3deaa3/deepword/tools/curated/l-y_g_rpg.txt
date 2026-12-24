@@ -39,3 +39,492 @@ Adventure Quest
 Secret of Mana
 RuneScape
 Zork
+
+
+[add]
+Star Wars Outlaws
+Avatar Frontiers of Pandora
+Dying Light
+Dead Island 2
+Sleeping Dogs
+Watch Dogs
+Infamous
+Infamous Second Son
+Spider-Man 2|Marvel's Spider-Man 2
+Marvel's Guardians of the Galaxy
+Immortals Fenyx Rising
+Assassin's Creed Unity
+Assassin's Creed Syndicate
+Assassin's Creed Mirage
+Assassin's Creed Brotherhood
+Assassin's Creed Revelations
+Assassin's Creed III
+Tomb Raider Legend
+Tomb Raider Anniversary
+Tomb Raider Underworld
+Uncharted 3 Drake's Deception
+Uncharted The Lost Legacy
+A Plague Tale Innocence
+A Plague Tale Requiem
+Hellblade Senua's Sacrifice
+Senua's Saga Hellblade II
+Control
+Quantum Break
+Psychonauts
+Psychonauts 2
+Gris
+Rain World
+Undertale Yellow
+Cave Story
+La-Mulana
+Owlboy
+Hob
+Rime
+The Witness
+Tchia
+Kena Bridge of Spirits
+Blue Prince
+Botany Manor
+Lorelei and the Laser Eyes
+The Talos Principle
+Obduction
+The Room
+Toem
+Lil Gator Game
+Planet of Lana
+Cocoon
+Viewfinder
+Sea of Solitude
+Chicory A Colorful Tale
+Heaven's Vault
+80 Days
+Sunless Sea
+Sorcery
+Fallen London
+Citizen Sleeper 2
+Roadwarden
+Shiren the Wanderer
+Dragon Quest Heroes
+Dragon Quest Heroes II
+Final Fantasy Type-0
+Stranger of Paradise Final Fantasy Origin
+World of Final Fantasy
+Final Fantasy Brave Exvius
+Final Fantasy Record Keeper
+Final Fantasy VII Ever Crisis
+Rise of the Ronin
+Stellar Blade
+Wild Hearts
+Dauntless
+Monster Hunter World
+Monster Hunter Wilds
+Monster Hunter Freedom Unite
+Monster Hunter Tri
+Monster Hunter 4 Ultimate
+Monster Hunter Generations
+Phantasy Star Online 2
+Phantasy Star Universe
+.hack//Infection
+Digimon Survive
+Digimon Story Time Stranger
+Mass Effect
+Mass Effect 2
+Mass Effect 3
+Mass Effect Andromeda
+Dragon Age Origins
+Dragon Age II
+Dragon Age Inquisition
+Dragon Age The Veilguard
+Skyrim|The Elder Scrolls V Skyrim
+Oblivion|The Elder Scrolls IV Oblivion
+Morrowind|The Elder Scrolls III Morrowind
+Daggerfall
+The Elder Scrolls Arena
+The Elder Scrolls Online
+Fallout
+Fallout 2
+Fallout 3
+Fallout New Vegas
+Fallout 4
+Fallout 76
+The Witcher
+The Witcher 2
+The Witcher 3 Wild Hunt
+Cyberpunk 2077
+Baldur's Gate 3
+Divinity Original Sin
+Divinity Original Sin 2
+Dark Souls
+Dark Souls II
+Dark Souls III
+Demon's Souls
+Bloodborne
+Elden Ring
+Sekiro Shadows Die Twice
+Persona 3
+Persona 4
+Persona 5
+Persona 5 Royal
+Persona 3 Reload
+Shin Megami Tensei V
+Shin Megami Tensei III Nocturne
+Shin Megami Tensei IV
+Metaphor ReFantazio
+Diablo
+Diablo II
+Diablo III
+Diablo IV
+Path of Exile
+Path of Exile 2
+Lost Ark
+Starfield
+Kingdom Come Deliverance
+Kingdom Come Deliverance II
+Dragon's Dogma
+Dragon's Dogma 2
+NieR Automata
+NieR Replicant
+Yakuza Like a Dragon
+Like a Dragon Infinite Wealth
+Disco Elysium
+The Outer Worlds
+Avowed
+Pathfinder Kingmaker
+Pathfinder Wrath of the Righteous
+Wasteland 2
+Wasteland 3
+Shadowrun Returns
+Vampire The Masquerade Bloodlines
+Deus Ex
+System Shock
+Knights of the Old Republic II
+Jade Empire
+Fable
+Fable II
+Fable III
+Kingdoms of Amalur Reckoning
+Two Worlds
+Risen
+Elex
+GreedFall
+Horizon Zero Dawn
+Horizon Forbidden West
+Assassin's Creed Odyssey
+Assassin's Creed Origins
+Assassin's Creed Valhalla
+Assassin's Creed Shadows
+Assassin's Creed
+Assassin's Creed II
+Assassin's Creed IV Black Flag
+God of War
+God of War Ragnarok
+Uncharted
+Uncharted 2 Among Thieves
+Uncharted 4 A Thief's End
+Tomb Raider
+Rise of the Tomb Raider
+Shadow of the Tomb Raider
+The Last of Us
+The Last of Us Part II
+Red Dead Redemption
+Red Dead Redemption 2
+Ghost of Tsushima
+Ghost of Yotei
+Marvel's Spider-Man
+Spider-Man Miles Morales
+Batman Arkham Asylum
+Batman Arkham City
+Batman Arkham Knight
+Days Gone
+Death Stranding
+Prince of Persia The Sands of Time
+Darksiders
+Monkey Island|The Secret of Monkey Island
+Monkey Island 2 LeChuck's Revenge
+The Curse of Monkey Island
+Return to Monkey Island
+King's Quest
+Space Quest
+Police Quest
+Quest for Glory
+Maniac Mansion
+Day of the Tentacle
+Loom
+Full Throttle
+Grim Fandango
+The Dig
+Indiana Jones and the Fate of Atlantis
+Indiana Jones and the Great Circle
+Thimbleweed Park
+Myst
+Riven
+Myst III Exile
+The 7th Guest
+Broken Sword
+Gabriel Knight
+Sam and Max Hit the Road
+The Longest Journey
+Syberia
+Machinarium
+Life is Strange
+Life is Strange Before the Storm
+Life is Strange 2
+Life is Strange True Colors
+Tell Me Why
+The Walking Dead|Telltale's The Walking Dead
+The Wolf Among Us
+Tales from the Borderlands
+Firewatch
+What Remains of Edith Finch
+Oxenfree
+Night in the Woods
+Kentucky Route Zero
+Gone Home
+Return of the Obra Dinn
+The Stanley Parable
+Professor Layton and the Curious Village
+Phoenix Wright Ace Attorney
+Ghost Trick
+Danganronpa
+Zero Escape
+Steins Gate
+Hotel Dusk
+Detroit Become Human
+Heavy Rain
+Beyond Two Souls
+Until Dawn
+Journey
+Abzu
+Inside
+Limbo
+Little Nightmares
+Subnautica
+Outer Wilds
+Stray
+Alan Wake
+Alan Wake 2
+Brothers A Tale of Two Sons
+It Takes Two
+A Way Out
+Ico
+Shadow of the Colossus
+The Last Guardian
+Hollow Knight
+Hollow Knight Silksong
+Ori and the Blind Forest
+Ori and the Will of the Wisps
+Metroid Dread
+Metroid Prime
+Castlevania Symphony of the Night
+Bloodstained Ritual of the Night
+Axiom Verge
+Blasphemous
+Hades
+Hades II
+Ocarina of Time|The Legend of Zelda Ocarina of Time
+Majora's Mask|The Legend of Zelda Majora's Mask
+The Wind Waker|The Legend of Zelda The Wind Waker
+Twilight Princess|The Legend of Zelda Twilight Princess
+Skyward Sword|The Legend of Zelda Skyward Sword
+A Link to the Past|The Legend of Zelda A Link to the Past
+Link's Awakening|The Legend of Zelda Link's Awakening
+Spirit Tracks|The Legend of Zelda Spirit Tracks
+Phantom Hourglass|The Legend of Zelda Phantom Hourglass
+A Link Between Worlds|The Legend of Zelda A Link Between Worlds
+Echoes of Wisdom|The Legend of Zelda Echoes of Wisdom
+Oracle of Ages|The Legend of Zelda Oracle of Ages
+Oracle of Seasons|The Legend of Zelda Oracle of Seasons
+Four Swords|The Legend of Zelda Four Swords
+Pokemon Red
+Pokemon Blue
+Pokemon Green
+Pokemon Gold
+Pokemon Silver
+Pokemon Ruby
+Pokemon Sapphire
+Pokemon FireRed
+Pokemon LeafGreen
+Pokemon Diamond
+Pokemon Pearl
+Pokemon HeartGold
+Pokemon SoulSilver
+Pokemon Black
+Pokemon White
+Pokemon Black 2
+Pokemon White 2
+Pokemon X
+Pokemon Y
+Pokemon Omega Ruby
+Pokemon Alpha Sapphire
+Pokemon Sun
+Pokemon Moon
+Pokemon Ultra Sun
+Pokemon Ultra Moon
+Pokemon Let's Go Pikachu
+Pokemon Let's Go Eevee
+Pokemon Shield
+Pokemon Brilliant Diamond
+Pokemon Shining Pearl
+Pokemon Go
+Final Fantasy II
+Final Fantasy III
+Final Fantasy VII Rebirth
+Kingdom Hearts Chain of Memories
+Kingdom Hearts 358/2 Days
+Kingdom Hearts Dream Drop Distance
+Dragon Quest X
+Dragon Quest I
+Mario and Luigi Brothership
+EarthBound Beginnings
+OMORI
+LISA The Painful
+Ib
+Yume Nikki
+Fear and Hunger
+Hylics
+Citizen Sleeper
+Graveyard Keeper
+Coral Island
+Fields of Mistria
+Ooblets
+Littlewood
+Potion Permit
+Sun Haven
+Black Desert Online
+Lineage
+Lineage II
+Aion
+TERA
+Star Trek Online
+Albion Online
+Old School RuneScape
+Dofus
+Wakfu
+Mabinogi
+Vindictus
+Blade and Soul
+Throne and Liberty
+Dungeons and Dragons Online
+Asheron's Call
+Dark Age of Camelot
+Ultima Online
+Anarchy Online
+City of Heroes
+DC Universe Online
+Neverwinter
+Rift
+Warhammer Online
+Age of Conan
+AdventureQuest Worlds
+Trove
+Destiny
+Destiny 2
+Borderlands
+Borderlands 2
+Borderlands 3
+Tiny Tina's Wonderlands
+Outriders
+Tom Clancy's The Division
+Arknights
+Epic Seven
+Summoners War
+Raid Shadow Legends
+Dragalia Lost
+Fire Emblem Heroes
+Honkai Impact 3rd
+Punishing Gray Raven
+Reverse 1999
+Persona 5 Strikers
+Disgaea
+Tactics Ogre
+Valkyria Chronicles
+Unicorn Overlord
+Tales of Eternia
+Tales of Xillia 2
+Star Ocean The Last Hope
+Star Ocean Till the End of Time
+Star Ocean The Second Story
+Valkyrie Profile
+Radiant Historia
+The Last Remnant
+Infinite Undiscovery
+Ni no Kuni II Revenant Kingdom
+Dragon Quest Treasures
+Persona Q
+Devil Survivor
+Soul Hackers 2
+Trails of Cold Steel
+Trails from Zero
+Trails through Daybreak
+Ys VIII Lacrimosa of Dana
+Ys IX Monstrum Nox
+Atelier Ryza
+Rune Factory 4
+Rune Factory 5
+Bravely Default II
+Octopath Traveler II
+I Am Setsuna
+Lost Sphear
+Romancing SaGa 2
+Secret of Evermore
+Children of Mana
+Visions of Mana
+Final Fantasy Adventure
+Xenoblade Chronicles X
+Fire Emblem Engage
+Fire Emblem Fates
+Fire Emblem Path of Radiance
+Fire Emblem Radiant Dawn
+Fire Emblem The Blazing Blade
+Fire Emblem The Sacred Stones
+Dragon Quest Builders 2
+Titan Quest
+Grim Dawn
+Sacred
+Torchlight III
+Last Epoch
+Dungeon Siege II
+Champions of Norrath
+Baldur's Gate Dark Alliance
+Gauntlet Legends
+Marvel Ultimate Alliance
+X-Men Legends
+Middle-earth Shadow of Mordor
+Middle-earth Shadow of War
+Star Wars Jedi Fallen Order
+Star Wars Jedi Survivor
+Mount and Blade
+Mount and Blade II Bannerlord
+Valheim
+No Man's Sky
+Don't Starve
+Enshrouded
+Grounded
+Sea of Thieves
+Clair Obscur Expedition 33
+Black Myth Wukong
+Lies of P
+Nioh
+Nioh 2
+Code Vein
+Remnant From the Ashes
+Remnant II
+Lords of the Fallen
+Mortal Shell
+Salt and Sanctuary
+Wo Long Fallen Dynasty
+Dragon Quest Monsters The Dark Prince
+Pokemon Mystery Dungeon Explorers of Sky
+Super Mario RPG Legend of the Seven Stars
+Shadow Hearts
+Legend of Dragoon
+Wild Arms 3
+Parasite Eve
+Threads of Fate
+Thousand Arms
+Arc the Lad
+Vandal Hearts
+Valkyrie Elysium
+Granblue Fantasy Relink
+Tales of Graces f
+Tales of Hearts

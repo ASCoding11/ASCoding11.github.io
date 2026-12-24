@@ -189,5 +189,12 @@ rapid chess
 airboarding
 soft tip darts
 steel tip darts
+tejo
+foot darts
+toad in the hole
+teeterboard
+springboard chop
+surf ironman
+handplaning
 
 [drop]

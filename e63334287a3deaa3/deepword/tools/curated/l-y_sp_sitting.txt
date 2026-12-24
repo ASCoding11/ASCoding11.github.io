@@ -42,3 +42,364 @@ handcycling
 land sailing
 canoe polo
 sit skiing
+
+[add]
+Boccia
+Wheelchair table tennis|para table tennis
+Wheelchair badminton|para badminton
+Seated archery
+Para shooting
+Wheelchair motocross|wcmx
+Seated shot put
+Seated throwing
+Para ice hockey
+Para alpine skiing
+Para nordic skiing|sit ski nordic
+Adaptive rowing
+Adaptive cycling
+Wheelchair bowls
+Wheelchair hockey
+Powerchair football
+Wheelchair rugby sevens
+Wheelchair athletics
+Wheelchair sprinting
+Wheelchair floorball
+Wheelchair ice hockey
+Wheelchair rally
+Benchrest shooting
+Go|weiqi|baduk
+Shogi
+Xiangqi|chinese chess
+Janggi
+Makruk
+Othello|reversi
+Connect Four
+Scrabble
+Poker
+Texas hold'em|texas holdem
+Mahjong
+Riichi mahjong
+Contract bridge
+Duplicate bridge
+Cribbage
+Gin rummy
+Rummy
+Dominoes
+Mancala
+Oware
+Carrom
+Blindfold chess
+Bughouse chess
+Problem solving chess
+Crossword competition|competitive crosswords
+Sudoku
+Rubik's cube|rubiks cube
+Tetris
+Classic Tetris
+Speedrunning
+Fighting games
+Super Smash Bros
+Street Fighter
+League of Legends
+Dota 2
+Counter-Strike|counter strike
+Valorant
+Overwatch
+Fortnite
+Rocket League
+EA FC|fifa esports
+Call of Duty
+StarCraft
+iRacing
+Gran Turismo
+Mario Kart
+Video games
+Gaming
+NASCAR Cup Series
+Xfinity Series
+NASCAR Truck Series
+ARCA racing
+Supercars
+DTM
+BTCC|british touring cars
+WEC|world endurance championship
+IMSA
+WRC|world rally championship
+Super GT
+Super Formula
+Formula Regional
+Formula 4
+Indy Lights|indy nxt
+Formula 5000
+Can-Am racing
+Trans-Am racing
+Superbike racing
+World Superbike
+Supersport racing
+Supercross
+Motocross des Nations
+EnduroGP
+Trial motorcycling
+Speedway Grand Prix
+Grand Prix motorcycle racing
+Road racing
+Stock car racing
+Sprint cars
+Short track racing
+Oval racing
+Street racing
+Hill climb racing
+Vintage car racing|historic racing
+Formula Vee
+Spec Miata
+Club racing
+Track days
+Karting
+Superkart racing
+Rotax karting
+Tractor racing
+Truck drag racing
+Monster truck racing
+Bumper cars
+Go-kart racing
+Soap box derby
+Gravity racing
+Street luge
+Buttboarding
+Classic toboggan racing
+Snow scooting
+Snowmobile cross
+Skijoring by snowmobile
+Mounted games
+Pony club games
+Tent pegging
+Jousting
+Buzkashi|kokpar
+Pato
+Horseback archery|mounted archery
+Mounted shooting|cowboy mounted shooting
+Team penning
+Ranch sorting
+Roping
+Team roping
+Tie-down roping|calf roping
+Breakaway roping
+Pole bending
+Le Trec|trec
+Hunter jumper
+Equitation
+Saddle seat riding
+Hunt seat
+Side saddle riding
+Point-to-point racing
+Drag hunting
+Fox hunting
+Polocrosse
+Mounted orienteering
+Ride and tie
+Combined driving
+Pleasure driving
+Sulky racing
+Trotting
+Pacing
+Rickshaw racing
+Horse racing
+Racing
+Bull riding
+Bareback riding
+Mutton busting
+Sheep riding
+Ostrich riding
+Camel riding
+Pony riding
+Horseback riding
+Riding
+Equestrian
+Kayak sprint
+Kayak marathon
+Kayak slalom
+Para canoe va'a|va'a
+Waka ama
+Surfski paddling|surfski
+Sit-on-top kayaking
+Pedal boating
+Tubing
+River tubing
+Hydroplane racing
+Unlimited hydroplane racing
+Powerboating
+Jet boat racing
+Speedboat racing
+Rowing machine racing|erg racing
+Sculling
+Sweep oar rowing
+Fixed seat rowing
+Surf rowing
+Surf boat racing
+Rowing regatta
+Dragon boating
+Canoe racing
+Canoe camping
+Ice yachting
+Land yachting
+Kite buggy racing
+Wind sailing on land
+Glider racing
+Air racing Formula One
+Red Bull Air Race
+Gyrocopter flying
+Ultralight flying
+Aerobatic flying
+Piloting
+Flying
+Ballooning
+Balloon flying
+Bass fishing
+Carp fishing
+Deep sea fishing
+Sport fishing
+Angling
+Pike fishing
+Catfishing
+Salmon fishing
+Tuna fishing
+Marlin fishing
+Bowfishing
+Table football|foosball
+Air hockey
+Table shuffleboard
+Rowing ergometer
+Spinning
+Stationary biking
+Spin class
+Peloton riding
+Recumbent biking
+Handbiking
+Tandem riding
+BMX freestyle
+BMX
+Dirt jumping
+Bike trials
+Bike polo
+Road racing cycling
+Track sprint
+Keirin
+Team pursuit
+Individual pursuit
+Omnium
+Points race
+Scratch race
+Elimination race
+Team sprint
+Kilo|1 km time trial
+Hour record
+Gran fondo
+Sportive
+Randonneuring|audax
+Bikepacking
+Gravel riding
+Cyclosportive
+Unicycle trials
+Wheelchair basketball 3x3
+Sitting basketball
+Sitting football
+Sitting handball
+Seated volleyball
+Seated tai chi
+Seated yoga|chair yoga
+Chair aerobics
+Kayak surfing
+Canoe surfing
+Sea canoeing
+Wildwater racing
+Downriver racing
+Marathon canoeing
+Kayak racing
+Ocean kayaking
+Rafting
+Whitewater rafting race
+Bobsleigh
+Two-man bobsled
+Four-man bobsled
+Women's monobob
+Toboggan
+Sleigh racing
+Ice sledging
+Sledge hockey
+Snow tubing race
+Sledge racing
+Dog mushing
+Mushing
+Sled dog racing
+Skidoo racing
+Quad biking
+ATV racing
+Dirt biking
+Trail biking
+Off-roading
+Overlanding
+Rock crawling competition
+Jeeping
+4x4 trials
+Hill climbing motorcycles
+Speedway racing
+Grasstrack
+Sand racing
+Beach cross
+Ice racing motorcycles
+Snowbike racing
+Electric car racing
+Solar racing
+Formula Student
+Shell Eco-marathon
+Greenpower racing
+Drag racing motorcycles
+Pro stock
+Top fuel
+Funny car
+Quarter mile racing
+Rally driving
+Rallying stages
+Co-driving
+Navigation rallying
+Hillclimb
+Car racing
+Motor racing
+Motorsport|motorsports
+Auto racing
+Racing driving
+Driving
+Chariot races
+Harness driving
+Carriage racing
+Wagon racing
+Goat cart racing
+Dog cart racing
+Trolley racing
+Wheelie bin racing
+Kart cross
+Buggy racing
+RC racing
+Drone flying
+FPV drone racing
+Model aircraft flying
+Slot racing
+Scalextric
+Sim racing league
+Flight simulation
+Esports racing
+Chess boxing rounds
+Quiz bowl
+Mental arithmetic
+Memory championship
+Speed stacking|sport stacking
+Rubik's speedsolving
+Puzzle solving
+Jigsaw racing
+Card games
+Bridge tournaments
+Board games
+Checkers tournament
+Draughts tournament
+Backgammon tournament
+Poker tournament

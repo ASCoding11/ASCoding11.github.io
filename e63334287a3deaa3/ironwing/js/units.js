@@ -556,7 +556,7 @@
     constructor(o) {
       Object.assign(this, { team: 'red', yaw: 0 }, o);
       this.isGround = true; this.alive = true;
-      const b = BOX[o.kind]; this.hx = b[0]; this.hy = b[1]; this.hz = b[2]; this.radius = Math.hypot(b[0], b[1], b[2]);
+      const b = BOX[o.kind]; this.hx = b[0]; this.hy = b[1]; this.hz = b[2]; this.wide = o.wide || 0; this.radius = Math.hypot(b[0], b[1], b[2]);
       this.maxHp = this.hp = o.hp || HP[o.kind];
       this.art = IW.art.structure(o.kind, this.team); this.model = this.art.root;
       this.pos = o.pos.clone(); this.pos.y = o.y != null ? o.y : IW.world.landAt(o.pos.x, o.pos.z);
@@ -564,7 +564,7 @@
       this.cd = Math.random() * 2; this.n = 0; this.burnT = 0;
     }
     toLocal(p, out) { const c = Math.cos(-this.yaw), s = Math.sin(-this.yaw), x = p.x - this.pos.x, z = p.z - this.pos.z; return (out || new V3()).set(x * c + z * s, p.y - this.pos.y, -x * s + z * c); }
-    test(p0, p1) { const a = this.toLocal(p0, tA), b = this.toLocal(p1, tB); return segBox(a, b, this.hx, 0, this.hy, this.hz); }
+    test(p0, p1) { const a = this.toLocal(p0, tA), b = this.toLocal(p1, tB); return segBox(a, b, this.hx + this.wide, 0, this.hy, this.hz + this.wide); }      // (wide: m around it where a shot still counts, `contains` does not know it)
     contains(p) { if (!this.alive) return false; const l = this.toLocal(p, tC); return Math.abs(l.x) < this.hx && Math.abs(l.z) < this.hz && l.y < this.hy && l.y > -1; }
     damage(a, from, kind) {
       if (!this.alive) return; if (kind === 'gun') a *= this.kind === 'aa' || this.kind === 'flak' || this.kind === 'fuel' || this.kind === 'radar' ? 0.8 : 0.25;

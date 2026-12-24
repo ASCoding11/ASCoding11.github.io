@@ -1862,6 +1862,333 @@ Tip of the chin
 Point of the hip|hip point
 Space between the toes|between the toes
 Space between the shoulder blades|between the shoulder blades
+Tarsus|tarsal bones
+Tarsal plate
+Temporal fossa
+Temporal muscle
+Tendon of the heel
+Thoracic nerves
+Thoracic diaphragm
+Thymus gland
+Tibialis
+Toe knuckle
+Trochanter
+Trochlear notch
+Tubercle
+Tuberosity
+T-zone|t zone
+Tooth crown
+Temporal gyrus
+Tibiotalar joint
+Talocrural joint
+Talonavicular joint
+Tarsometatarsal joint
+Terminal ileum
+Thumb muscle
+Thumbprint
+Tip of the finger
+Toe muscles
+Toe tendons
+Tuber cinereum
+Tonsil of the cerebellum
+Tarsal tunnel
+Thoracic outlet
+Third molar
+Taste pore
+Tongue root
+Base of the tongue
+Tonsillar pillars
+Thoracic vertebra
+Tibial tubercle
+Tunica albuginea
+Tongue frenulum
+Taste receptors
+Thoracic cage
+Thoracic wall
+Tegmental area
+Temporal pole
+Thick skin
+Thin skin
+Tactile corpuscles
+Taste cells
+Tympanic duct
+Tenon's capsule|tenons capsule
+Tectospinal tract
+Thoracic lymph nodes
+Torus tubarius
+Transverse foramen
+Transverse ligament
+Trapezoid ligament
+Triangular fibrocartilage
+Triquetral bone
+Tuberculum sellae
+Tooth bud
+Toe nail bed
+Twelfth rib
+Tenth rib
+Thumb webbing
+Temple bone
+Tibialis posterior tendon
+Talar dome
+Tarsal sinus|sinus tarsi
+Tendon of the biceps
+Thymocytes
+Tuft of the finger
+Shank
+Skin pores
+Sacral vertebrae
+Sciatic notch
+Shaft of the femur
+Sigmoid notch
+Skull cap|skullcap
+Spinal vertebrae
+Spleen capsule
+Squamous cells
+Straight sinus
+Stratum spinosum
+Stratum granulosum
+Stratum lucidum
+Striated muscle
+Suprarenal gland
+Suture
+Sweat duct
+Synovial joint
+Shoulder bone
+Skin tag
+Stomach pit|pit of the stomach
+Sublingual caruncle
+Sustentaculum
+Swallowing muscles
+Synaptic vesicles
+Sacral nerves
+Sagittal sinus
+Scala tympani
+Scala vestibuli
+Scalp muscles
+Scapular muscles
+Sclerotic coat
+Second molar
+Semilunar cartilage
+Sensory nerves
+Serous fluid
+Short ribs
+Shoulder tendons
+Sinus node
+Skin flap
+Small finger
+Soft tissue
+Space of Disse
+Spinal ganglion
+Spinal meninges
+Splenic pulp
+Stomach fundus
+Stratified epithelium
+Stretch receptors
+Submandibular duct
+Submental area
+Supraspinous fossa
+Synovium
+Eye white
+Eyeteeth|eye tooth|eyetooth
+Ear tube
+Extensor muscles
+External ear
+Elbow bone
+Enteric nerves
+Eye socket bone
+Fat cells
+Flesh
+Foot sole
+Forefoot
+Fat pad
+Fifth finger
+First toe
+Flexor muscles
+Foot pad
+Frenum
+Frontal cortex
+Frown lines
+Fundus of the stomach
+Fat layer
+Fibrous joints
+Fingerbone
+Flank muscles
+Foramen
+Foregut
+Fossa
+Fovea centralis
+Frontal eminence
+Frontal gyrus
+Fundus of the eye
+Hair strand
+Helix of the ear
+Head hair
+Heart ventricle
+Hind brain
+Haunch
+Hand joints
+Hand webbing
+Hangnail
+Head of the femur
+Heart septum
+Hepatic lobule
+Hilus
+Hip abductors
+Hip adductors
+Humeral shaft
+Hypogastrium
+Hypothenar muscles
+Heart atrium
+Hollow of the back
+Talocalcaneal joint
+Temporal vein
+Temporomandibular disc
+Thenar space
+Thigh crease
+Thoracic spinal cord
+Thoracic nerve roots
+Thoracoacromial artery
+Thumb nail
+Tibial collateral ligament
+Tibialis anterior muscle
+Tibiofemoral joint
+Toe flexors
+Toe extensors
+Trabecula
+Tracheal mucosa
+Transverse abdominal muscle
+Transverse mesocolon
+Transverse tarsal joint
+Triangular bone
+Triangular ligament
+Triceps tendon
+Trochlear groove
+Tubal tonsil
+Tympanic plate
+Tympanic ring
+Tegmen tympani
+Temporal line
+Thoracic inlet
+Tibial shaft
+Tibial plafond
+Talar neck
+Talus bone
+Tarsal canal
+Taenia coli
+Terminal hair
+Tunica vasculosa
+Sacral spine
+Sacroiliac ligament
+Sagittal crest
+Salivary duct
+Scaphoid bone
+Scapular notch
+Sciatic foramen
+Second finger
+Sella
+Semicircular duct
+Septal wall
+Shoulder capsule
+Shoulder ligaments
+Sinus of Valsalva
+Skull base
+Skull vault
+Small bowel
+Sphenoid fontanelle
+Sphenopalatine ganglion
+Spinal artery
+Spinal ligaments
+Spinal muscles
+Spinal root
+Spiral ganglion
+Squamous epithelium
+Stapedius muscle
+Stellate ganglion
+Sternal body
+Sternocostal joint
+Subacromial bursa
+Submandibular lymph nodes
+Subscapular fossa
+Superior orbital fissure
+Supraorbital margin
+Suprapatellar bursa
+Synovial capsule
+Synovial bursa
+Sartorius muscle
+Soleus muscle
+Spinal bones
+Sole muscles
+Elbow ligaments
+Elbow tendon
+Ear lobule
+Ear tip
+Efferent nerves
+Enamel rods
+Endocrine pancreas
+Endoneurium
+Enteric glial cells
+Ependyma
+Epicondyle
+Epidural fat
+Epigastrium
+Epineurium
+Episcleral layer
+Erector muscles
+Esophageal lining
+Ethmoid labyrinth
+Exocrine pancreas
+External auditory canal
+External iliac vein
+External oblique muscle
+Extraocular muscles
+Eye lens capsule
+Eye orbit
+Eyebrow muscles
+Eyelid glands
+Facial skin
+False pelvis
+Femoral canal
+Femoral triangle
+Femoral shaft
+Femur head
+Fibrous capsule
+Fibular nerve
+Fibular collateral ligament
+Fifth toe
+Finger flexors
+Finger extensors
+Finger knuckle
+First molar
+First rib
+Follicular cells
+Foot ligaments
+Foot tendons
+Forearm flexors
+Forearm extensors
+Forehead muscle
+Frontal suture
+Frontal fontanelle
+Funiculus
+Fusiform muscle
+Hair papilla
+Hand ligaments
+Hand tendons
+Heel fat pad
+Helicotrema
+Hepatic lobes
+Hepatic artery proper
+Hepatopancreatic ampulla
+Hilar lymph nodes
+Hip abductor muscles
+Hip bursa
+Hip capsule
+Hip ligaments
+Humeral epicondyle
+Humeral neck
+Hyothyroid membrane
+Hypogastric plexus
+Hypopharynx
+Hypophyseal fossa
 
 [drop]
 

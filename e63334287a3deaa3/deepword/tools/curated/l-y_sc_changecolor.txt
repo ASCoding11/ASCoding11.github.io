@@ -45,3 +45,208 @@ hydrangea
 moon
 avocado
 arctic fox
+
+
+[add]
+golden tortoise beetle
+Hercules beetle
+Pacific tree frog
+gray tree frog
+panther chameleon
+veiled chameleon
+bearded dragon
+horned lizard
+plaice
+halibut
+turbot
+peacock flounder
+trumpetfish
+parrotfish
+wrasse
+grouper
+betta fish
+sockeye salmon
+goldfish
+koi
+arctic hare
+mountain hare
+stoat
+least weasel
+willow ptarmigan
+collared lemming
+Siberian hamster|winter white hamster
+white tailed jackrabbit
+pygmy seahorse
+chameleon prawn
+moor frog
+Japanese tree frog
+deer coat
+caribou
+kitten eyes
+Siamese cat
+Himalayan rabbit
+Dalmatian puppy
+Lipizzaner horse
+gray horse
+American goldfinch
+scarlet tanager
+indigo bunting
+mallard
+puffin beak
+blue ringed octopus
+bobtail squid
+autumn leaves|fall leaves
+maple leaves
+aspen
+ginkgo
+sumac
+birch
+oak
+Boston ivy
+Virginia creeper
+burning bush
+Japanese maple
+sweetgum
+dogwood
+lantana
+brunfelsia|yesterday today and tomorrow plant
+Confederate rose
+lungwort
+forget me not
+Virginia bluebells
+honeysuckle
+coleus
+red cabbage|purple cabbage
+purple sweet potato
+artichoke
+eggplant
+mushroom
+green beans
+spinach
+asparagus
+peas
+coffee beans
+cocoa beans
+caramel
+garlic
+tuna
+ham
+turkey
+sausage
+pork
+ground beef
+egg yolk
+butter
+red wine
+whiskey
+matcha
+olive
+plantain
+lime
+squash
+persimmon
+papaya
+fig
+wheat
+lawn
+seaweed
+crawfish|crayfish
+mood necklace
+mood pencil
+Hypercolor shirt
+color changing crayons
+bath bomb
+baby bottle
+diaper
+pregnancy test
+rapid test
+universal indicator
+phenolphthalein
+bromothymol blue
+methyl orange
+thermochromic paint
+color shift paint|chameleon paint
+smart bulb
+gaming mouse
+night light
+fiber optic lamp
+plasma ball
+flame test
+copper flame
+Mystical Fire
+sparkler
+red hot iron
+tempered steel
+anodized titanium
+copper
+bronze
+brass
+copper roof
+car paint
+old book pages
+piano keys
+gray hair
+sunburn
+tan
+blushing
+cold fingers
+urine
+hazel eyes
+birthmark
+scar
+tattoo
+rash
+sea
+glacier
+iceberg
+Uluru|Ayers Rock
+Grand Canyon
+Painted Desert
+Taj Mahal
+blood moon
+harvest moon
+lava
+wet sand
+soil
+Cano Cristales
+copper sulfate
+cobalt chloride paper
+silica gel beads
+iodine
+Benedict's solution
+Biuret reagent
+blue bottle experiment
+Briggs-Rauscher reaction
+invisible ink
+thermal paper|receipt paper
+Polaroid photo
+electrochromic glass|smart glass
+pool water
+hot tub water
+battery tester strip
+crosswalk signal
+railroad signal
+Wi-Fi router light
+Eiffel Tower
+Niagara Falls
+CN Tower
+Burj Khalifa
+Sydney Opera House
+the Sphere|Las Vegas Sphere
+London Eye
+Cinderella Castle
+Tokyo Skytree
+Tinker Bell
+Rapunzel's hair
+Goku's hair|Super Saiyan hair
+Color Changers cars
+Barbie Color Reveal
+thermochromic ink
+photochromic glass
+sea cucumber
+mahi mahi
+dolphinfish
+cherry tomato
+green tomato
+bell pepper
+chili pepper

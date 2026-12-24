@@ -42,3 +42,418 @@ cat ears
 bridge truss
 arrowhead
 Triforce
+
+[add]
+Tortilla chip
+Tostitos
+Pita wedge
+Club sandwich
+Triangle sandwich
+Toast triangle
+Grilled cheese half
+Cheesecake slice
+Pumpkin pie slice
+Brie wedge
+Parmesan wedge
+Wedge salad
+Lemon wedge
+Lime wedge
+Orange wedge
+Cantaloupe slice
+Pineapple wedge
+Potato wedge
+Spanakopita
+Tiropita
+Hamantaschen
+Turnover
+Apple turnover
+Crab rangoon
+Wonton
+Croissant dough
+Crescent roll dough
+Onigiri rice ball|rice ball
+Zongzi|rice dumpling
+Tortilla wedge
+Shortbread petticoat tails
+Cornbread wedge
+Frittata slice
+Tortilla espanola slice|spanish omelette slice
+Bugles
+Triangle cheese
+Pyramid tea bag
+Milk carton top
+Tetra pak
+Pyramid box
+Party hat
+Cone hat
+Witch hat
+Rice hat|asian conical hat|non la
+Tricorn hat|tricorne|three cornered hat
+Pirate hat
+Pixie hat
+Sorting hat
+Clown hat
+Traffic cone
+Snow cone
+Pine cone
+Fir tree
+Spruce
+Cypress tree
+Conifer
+Mountain peak
+Peak
+Mount Kilimanjaro
+K2
+Mont Blanc
+Mount Rainier
+Mount Hood
+Mount Shasta
+Mount Etna
+Mount Vesuvius
+Mount Saint Helens|mount st helens
+Cotopaxi
+Kirkjufell
+Grand Teton
+Pyramids of Giza|giza pyramids
+Pyramid of Khafre
+Pyramid of Menkaure
+Step pyramid|pyramid of djoser
+Bent pyramid
+Red pyramid
+Mayan pyramid
+Aztec pyramid
+Pyramid of the Sun
+Pyramid of the Moon
+Chichen Itza|el castillo
+Tikal
+Pyramid of Cestius
+Memphis pyramid|bass pro pyramid
+Walter Pyramid
+Ryugyong Hotel
+Glass pyramid
+Shard|the shard
+Bank of China Tower
+Hearst Tower
+One World Trade Center
+Shanghai World Financial Center
+Washington Monument top|washington monument
+Obelisk
+Pyramidion
+Capstone
+Spire
+Steeple
+Church steeple
+Church spire
+Bell tower roof
+Turret
+Castle turret
+Witchs house
+Gable roof
+Gambrel roof
+Pitched roof
+Peaked roof
+Roof truss
+Truss
+Barn roof
+Dormer
+Pediment
+Greek temple pediment
+Parthenon pediment
+Triangular window
+Attic window
+Skylight
+Tent roof
+Teepee|tipi
+Wigwam
+Pup tent
+Camping tent
+Circus tent
+Big top
+Pavilion
+Gazebo roof
+Yurt roof
+Lean to
+Chalet
+Swiss chalet
+Cabin roof
+Dog house
+Doghouse roof
+Shed roof
+Sailboat sail
+Jib
+Mainsail
+Spinnaker
+Windsurf sail
+Kitesurf kite
+Paraglider
+Delta wing
+Concorde
+Space shuttle
+Paper plane
+Fighter jet
+F-117 Nighthawk|f 117
+B-2 bomber|b 2 spirit
+Arrow sign
+Arrowhead shape
+Spear
+Spear tip
+Knife tip
+Sword tip
+Dagger
+Arrow tip
+Javelin tip
+Ice axe
+Wedge tool
+Door wedge
+Doorstop
+Wood wedge
+Shim
+Splitting wedge
+Saw blade
+Chainsaw tooth
+Shark fin
+Dolphin fin
+Fin
+Fish fin
+Shark tooth necklace
+Canine tooth
+Vampire fangs
+Rhino horn
+Bull horn
+Goat horn
+Triceratops horn
+Dinosaur spike
+Stegosaurus
+Spike
+Cactus spine
+Rose thorn
+Beak
+Fox ears
+Wolf ears
+Cat ear headband
+Elf ears
+Pointy ears
+Lynx ears
+Bat wing
+Pterodactyl
+Moth wing
+Skate
+Angelfish
+Pyramid snail
+Cone snail
+Conch
+Turritella
+Narwhal tusk
+Claw
+Talon
+Shoulder blade|scapula
+Kneecap
+Heart shape bottom
+Triangle muscle|deltoid
+Sacrum
+Coccyx
+V shape torso|v taper
+Triangle bikini
+Bandanna
+Kerchief
+Neckerchief
+Headscarf
+Triangle scarf
+Shawl
+Arm sling
+Triangular bandage
+Cloth diaper
+Folded flag
+Folded napkin
+Napkin fold
+Origami crane
+Paper fortune teller
+Cootie catcher
+Paper boat
+Pennant flag
+Pennant banner
+Bunting flags
+Pirate flag
+Burgee
+Swallowtail flag
+Ohio flag|flag of ohio
+Nepal flag|flag of nepal
+Flag of Jamaica|jamaican flag
+Flag of Sudan|sudanese flag
+Flag of Jordan
+Flag of Palestine|palestinian flag
+Flag of Eritrea
+Flag of South Sudan
+Flag of Guyana
+Flag of Bosnia|bosnian flag
+Flag of Zimbabwe
+Flag of East Timor|timor leste flag
+Flag of Equatorial Guinea
+Flag of Mozambique
+Flag of Djibouti
+Flag of Vanuatu
+Flag of Saint Lucia
+Flag of Antigua|antigua and barbuda flag
+Flag of the Comoros
+Flag of Sao Tome
+Flag of Western Sahara
+Flag of Tanzania
+Flag of South Africa
+Flag of Scotland
+Triangle flag
+Road warning sign
+Give way sign
+Deer crossing sign
+Pedestrian crossing sign
+Animal crossing sign
+Falling rocks sign
+Slippery road sign
+Roadwork sign
+Triangle warning sign
+Emergency triangle|reflective triangle|warning triangle
+Breakdown triangle
+Hazard triangle
+Biohazard sign
+Radioactive sign
+High voltage sign
+Electrical hazard sign
+Exclamation mark sign
+Wet floor sign
+A frame sign
+Sandwich board
+Clothes hanger
+Wire hanger
+Hanger
+Music stand
+Camera tripod
+Tripod stand
+Telescope tripod
+Surveyor tripod
+Step ladder
+A frame ladder
+Sawhorse
+Swing set
+A frame swing
+Seesaw base
+Climbing dome
+Geodesic sphere
+Truss bridge
+Tower crane
+Power line tower|pylon|electricity pylon
+Transmission tower
+Oil derrick
+Derrick
+Drilling rig
+Cell tower
+Tokyo tower
+Bicycle frame
+Diamond frame
+Triangle ruler
+Set square
+Drafting triangle
+Speed square
+Isosceles triangle
+Equilateral triangle
+Scalene triangle
+Obtuse triangle
+Acute triangle
+Triangular prism
+Tetrahedron
+Pyramid shape
+Octahedron
+Icosahedron
+D4 die|d4|four sided die
+D20|d20
+D8|d8
+Triangle puzzle
+Pyraminx
+Rubik's pyramid
+Tangram piece
+Pattern block
+Triangle block
+Sierpinski
+Penrose triangle|impossible triangle
+Reuleaux triangle
+Triangle tattoo
+Valknut
+Triquetra
+Eye of providence|all seeing eye
+Pyramid on the dollar bill|dollar bill pyramid
+Masonic symbol|masonic compass
+Pink triangle
+Hindu yantra|sri yantra
+Alchemy symbols|alchemy symbol
+Fire symbol
+Water symbol
+Earth symbol
+Air symbol
+Delta sign
+Warning symbol
+Triangle button
+Play symbol
+Rewind button
+Skip button
+Eject button
+Dropdown arrow
+Chevron
+Sergeant stripes
+Chevron logo
+Citroen logo
+Prada logo
+Guess logo
+Arrow key
+River delta
+Ganges delta
+Mississippi delta
+Mekong delta
+Okavango delta
+India map
+South America shape
+Horn of Africa
+Sinai peninsula
+Sicily
+Golden triangle
+Summer triangle
+Triangulum
+Quartz crystal
+Trillion cut diamond
+Delta kite
+Snooker triangle
+Cheerleading pyramid
+Human pyramid
+Food chain pyramid
+Maslow's hierarchy|maslows pyramid
+Pie chart slice
+Cocktail glass|martini glass
+Cone filter|coffee filter
+Piping bag
+Paper cone
+Folded crepe
+Paratha
+Sambusa
+Borek
+Fatayer
+Tea sandwich
+Finger sandwich
+Cucumber sandwich
+Wrap half
+Burrito half
+Flatbread slice
+Tart slice
+Torte slice
+Gouda wedge
+Carrot
+Parsnip
+Asparagus tip
+Artichoke leaf
+Cabbage wedge
+Lettuce wedge
+Brazil nut
+Sunflower seed
+Corn kernel
+Kunafa slice
+Sushi hand roll|temaki
+Inari
+Tofu triangle
+Polenta wedge
+Corn chip

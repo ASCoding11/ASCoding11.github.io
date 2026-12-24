@@ -45,3 +45,38 @@ Skate
 Perch
 Grouse
 Beaver
+
+[add]
+Beetle
+Raven
+Eagle
+Peacock
+Stint
+Pout
+Spot
+Scallop
+Winkle|periwinkle
+Lobster
+Crayfish
+Earwig
+Butterfly
+Yak
+Turtle
+Fowl
+Hinny
+Monitor|monitor lizard
+Pike
+Cod
+Tope
+Kit
+Cub
+Pug
+Poodle
+Plug
+Fluke
+Chum|chum salmon
+Nanny|nanny goat
+Chow|chow chow
+Chamois
+Pen
+Mount

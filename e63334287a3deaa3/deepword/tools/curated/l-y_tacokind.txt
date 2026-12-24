@@ -44,3 +44,410 @@ quesabirria
 huitlacoche
 suadero
 navajo taco
+
+[add]
+# Third pass: more tacos, burritos and quesadillas, chain menu items and fusion kinds.
+Crunchy taco|crunchy
+Soft taco supreme
+Nacho cheese Doritos Locos taco
+Cool Ranch Doritos Locos taco|cool ranch taco
+Fiery Doritos Locos taco
+Cheesy Roll Up|cheesy roll-up
+Bean burrito
+Beefy Melt burrito
+Burrito Supreme chicken
+Black Bean Crunchwrap
+Crunchwrap Supreme
+Grilled Cheese Burrito Taco Bell
+Nacho Fries burrito|nacho fries
+Beefy Fritos burrito
+Cheesy Gordita Crunch spicy
+Chicken Chipotle Melt
+Chalupa Supreme
+Baja Chalupa
+Big Cheez-It Crunchwrap|cheez it crunchwrap
+Quesalupa
+Toasted Cheddar Chalupa
+Cheesy Chicken Crispanada
+Mexican Pizza
+Doritos Cheesy Gordita Crunch
+Spicy Potato Soft Taco
+Cantina Chicken burrito
+Cantina Chicken taco
+Cantina Crispy Melt taco
+Smothered burrito
+Enchirito
+Beefy Crunch burrito
+XXL Grilled Stuft burrito|grilled stuft burrito
+Volcano burrito
+Cheesy Double Beef burrito
+Shredded Chicken Mini Quesadilla
+Chicken Quesadilla Melt
+Steak Quesarito
+Cheesy Dipping burrito
+Breakfast Crunchwrap
+Grande Toasted Breakfast Burrito
+Hash Brown Toasted Breakfast Burrito
+Breakfast California Crunchwrap
+Jack in the Box taco|jack in the box tacos|fried taco
+Del Taco
+Epic burrito
+Del Beef burrito
+Macho burrito
+Crinkle cut fry burrito
+Taco Bueno taco
+Taco John's taco|taco johns
+Potato Ole burrito
+Meat and Potato burrito
+Chipotle bowl
+Chipotle quesadilla
+Barbacoa burrito
+Sofritas burrito|sofritas
+Carnitas burrito bowl
+Chicken al pastor burrito
+Lifestyle bowl
+Qdoba burrito|qdoba
+Moe's burrito|homewrecker
+Chicken tinga burrito
+Pollo burrito
+Mission-style burrito|mission style burrito
+San Diego-style burrito
+Surf and turf burrito|surf and turf
+Breakfast burrito with bacon
+Ham breakfast burrito
+Sausage breakfast burrito
+Chorizo breakfast burrito|chorizo and egg burrito
+Veggie breakfast burrito
+Denver breakfast burrito
+Green chile breakfast burrito|green chile burrito
+Red chile burrito
+Christmas burrito|christmas style
+Smothered breakfast burrito
+New Mexico breakfast burrito
+Handheld breakfast burrito
+Frozen breakfast burrito
+Freezer burrito
+Microwave burrito
+El Monterey burrito
+Burrito grande
+Bean and cheese burrito|bean and cheese
+Rice and bean burrito
+Red bean burrito
+Refried bean burrito
+Pinto bean burrito
+Black bean burrito
+Chili cheese burrito
+Chili burrito
+Beef and bean burrito
+Ground beef burrito
+Machaca burrito
+Chile verde burrito
+Chile colorado burrito
+Asada burrito
+Carne asada quesadilla
+Pollo asado burrito
+Adobada burrito
+Lengua burrito
+Cabeza burrito
+Tripas burrito
+Chicken burrito
+Steak burrito
+Pork burrito
+Beef burrito
+Turkey burrito
+Lamb burrito
+Duck burrito
+Lobster burrito
+Crab burrito
+Salmon burrito
+Tuna burrito
+Poke burrito
+Teriyaki burrito
+Chicken teriyaki burrito
+Korean burrito|kimchi burrito
+Bulgogi taco
+Galbi taco|kalbi taco
+Spicy pork taco|jeyuk taco
+Bánh mì taco|banh mi taco
+Thai taco|thai chicken taco
+Peanut chicken taco
+Tandoori chicken taco
+Butter chicken burrito
+Chicken tikka masala burrito|tikka burrito
+Kati roll
+Curry burrito
+Samosa burrito
+Falafel taco
+Falafel burrito
+Shawarma taco
+Shawarma burrito
+Gyro taco
+Greek taco
+Hummus taco
+Mediterranean quesadilla
+Pizza taco
+Pepperoni quesadilla
+Pepperoni pizza burrito
+Cheeseburger taco|smash burger taco
+Cheeseburger burrito
+Cheeseburger quesadilla
+Hot dog burrito
+Chili dog taco
+Philly cheesesteak burrito|cheesesteak burrito
+Philly cheesesteak quesadilla
+Mac and cheese burrito
+Mac and cheese quesadilla
+Fried chicken taco
+Fried chicken burrito
+Chicken tender burrito
+Nashville hot chicken taco
+Popcorn chicken taco
+Chicken bacon ranch quesadilla
+Chicken bacon ranch burrito
+Buffalo chicken quesadilla
+BBQ chicken quesadilla
+BBQ pulled pork quesadilla
+Brisket quesadilla
+Brisket burrito
+Smoked brisket taco
+Burnt ends taco
+Pulled pork burrito
+Carnitas quesadilla
+Chicken fajita quesadilla
+Steak fajita quesadilla
+Shrimp fajita burrito
+Fajita burrito
+Fajita taco
+Shrimp quesadilla
+Seafood quesadilla
+Crab quesadilla
+Lobster quesadilla
+Lobster taco
+Baja fish taco|baja taco|baja style
+Ensenada fish taco
+Beer-battered fish taco|beer battered fish taco
+Grilled fish taco
+Blackened fish taco
+Blackened shrimp taco
+Coconut shrimp taco
+Bang bang shrimp taco
+Firecracker shrimp taco
+Cajun shrimp taco
+Tempura shrimp taco
+Tilapia taco
+Cod taco
+Halibut taco
+Swordfish taco
+Ahi tuna taco|tuna taco
+Poke taco
+Ceviche taco
+Calamari taco
+Scallop taco
+Oyster taco
+Clam taco
+Crawfish taco
+Catfish taco
+Trout taco
+Smoked salmon taco
+Veggie quesadilla
+Vegetable quesadilla
+Bean quesadilla
+Black bean quesadilla
+Corn quesadilla
+Spinach and mushroom quesadilla
+Sweet potato quesadilla
+Sweet potato taco
+Sweet potato burrito
+Butternut squash taco
+Zucchini taco
+Squash blossom quesadilla
+Roasted vegetable taco
+Portobello taco
+Beyond Meat taco|beyond taco
+Impossible taco|impossible burrito
+Soy chorizo burrito|soyrizo
+Vegan burrito
+Vegan taco
+Vegetarian burrito
+Seitan taco
+Tempeh taco
+Lentil taco
+Chickpea taco
+Walnut taco|walnut meat taco
+Quinoa burrito
+Brown rice burrito
+Cauliflower rice burrito
+Low carb burrito
+Keto taco|cheese shell taco
+Lettuce taco
+Jicama taco|jicama shell
+Egg white burrito
+Protein burrito
+Whole wheat burrito
+Spinach tortilla burrito|spinach wrap
+Flour tortilla taco|flour taco
+Corn tortilla taco|corn taco
+Blue corn taco|blue corn quesadilla
+Handmade tortilla taco
+Double tortilla taco
+Fried tortilla taco
+Crispy taco
+Rolled taco|rolled tacos
+Deep fried burrito|fried burrito
+Chimichanga beef
+Chimichanga chicken
+Mini chimichanga|chimi
+Fried quesadilla de maiz
+Quesadilla sincronizada|sincronizada|sincronizadas
+Quesadilla frita
+Quesadilla de comal
+Gringa|gringas
+Mulitas de asada
+Vampiro de asada
+Quesataco|quesa taco
+Quesabirria taco
+Birria quesadilla
+Birria burrito
+Birria ramen taco
+Birria pizza
+Consome taco
+Taco de canasta
+Taco sudado|tacos sudados
+Taco de guisado
+Taco al vapor|tacos al vapor
+Taco placero|tacos placeros
+Taco de barbacoa
+Taco arabe
+Taco gobernador
+Taco de ojo
+Taco campechano
+Taco de lengua
+Taco de cabeza
+Taco de suadero
+Taco de tripa
+Taco de buche
+Taco de carnitas
+Taco de bistec
+Taco de pollo
+Taco de pescado
+Taco de camaron
+Taco dorado
+Tacos ahogados|taco ahogado
+Tacos de papa dorados
+Tacos de birria de res
+Tacos estilo Tijuana|tijuana style
+Tacos estilo Sinaloa
+Tacos de Jalisco
+Tacos de Sonora
+Tacos norteños|norteno tacos
+Tacos de harina sonorenses
+Burrito percherón|percheron
+Burro|burros
+Burrito de frijoles
+Burrito de queso
+Burrito de huevo
+Burrito de chorizo
+Burrito de asado
+Burrito de colorado
+Burrito de verde
+Burrito de carne seca
+Burrito de jamón
+Burrito de salchicha
+Chilango burrito
+Sonoran burrito
+Sonoran hot dog burrito
+Arizona burrito
+Texas breakfast taco|breakfast taco
+Austin breakfast taco
+San Antonio puffy taco
+Bean and cheese taco
+Potato egg and cheese taco
+Chorizo and egg taco
+Bacon and egg taco
+Sausage and egg taco
+Barbacoa breakfast taco
+Carne guisada breakfast taco
+Brisket breakfast taco
+Huevos rancheros burrito
+Huevos a la mexicana taco
+Chilaquiles burrito
+Chilaquiles taco
+Torta taco
+Ground beef taco|ground beef
+Turkey taco
+Chicken tinga taco
+Shredded beef taco
+Tex-Mex taco|tex mex taco
+Old El Paso taco|old el paso
+Taco kit taco
+Stand 'N Stuff taco|stand n stuff
+Taco boat|taco boats
+Taco cup|taco cups
+Taco bowl|taco shell bowl
+Taco in a bag
+Frito pie taco
+Taco ring
+Taco lasagna
+Taco casserole
+Taco dip
+Taco braid
+Taco bake
+Taco stuffed shells
+Taco pie
+Taco soup burrito
+Taco burger
+Taco dog
+Taco quesadilla
+Taco burrito
+Taco melt
+Breakfast quesadilla bacon
+Sausage quesadilla
+Egg and cheese quesadilla
+Chorizo quesadilla
+Cheese quesadilla kids|kids quesadilla
+Three cheese quesadilla
+Pepper jack quesadilla
+Jalapeño quesadilla|jalapeno quesadilla
+Pico de gallo quesadilla
+Chipotle chicken quesadilla
+Southwest quesadilla
+Ranch quesadilla
+Apple pie quesadilla
+Nutella quesadilla|nutella
+Banana quesadilla
+Peanut butter and jelly quesadilla
+S'mores quesadilla|smores quesadilla
+Dessert quesadilla
+Churro taco
+Ice cream taco
+Strawberry shortcake taco
+Fruit taco
+Chocolate taco
+Dessert burrito
+Apple pie burrito
+Banana burrito
+Cheesecake chimichanga
+Fried ice cream burrito
+Sopapilla burrito
+Cinnamon sugar quesadilla
+Turkey club wrap
+Wrap burrito
+Kebab wrap
+Tacodilla
+Quesadilla burger
+Quesadilla burrito|quesarito supreme
+Crunchy burrito
+Rolled quesadilla
+Pressed burrito
+Grilled burrito
+Toasted burrito
+Hot burrito
+Mini burrito|burrito bites
+Kids burrito
+Giant burrito|monster burrito
+Wet burrito with red sauce
+Enchilada burrito
+Burrito mojado|mojado
+Burrito bowl with steak
+Burrito salad
+Burrito pizza

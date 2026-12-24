@@ -43,3 +43,205 @@ Crooked Man
 Curtain
 The Adventure of the Dancing Men
 Silver Blaze
+
+[add]
+Murder in Retrospect
+Murder with Mirrors
+Easy to Kill
+So Many Steps to Death
+Remembered Death
+There Is a Tide
+The Boomerang Clue
+Thirteen at Dinner
+Murder in Three Acts
+Death in the Air
+The Murder at Hazelmoor
+Mr. Parker Pyne, Detective|mr parker pyne detective
+The Patriotic Murders
+An Overdose of Death
+Poirot Loses a Client
+Murder for Christmas
+A Holiday for Murder
+Murder After Hours
+What Mrs. McGillicuddy Saw!|what mrs mcgillicuddy saw
+Funerals Are Fatal
+Blood Will Tell
+Hickory Dickory Death
+The Mirror Crack'd|the mirror crackd
+Murder She Said
+Go Back for Murder
+Rule of Three
+Afternoon at the Seaside
+The Patient
+The Rats
+Murder on the Nile
+Fiddlers Five
+The Adventure of the Western Star|the western star
+The Tragedy at Marsdon Manor
+The Adventure of the Cheap Flat
+The Mystery of Hunter's Lodge|the mystery of hunters lodge
+The Adventure of the Italian Nobleman
+The Case of the Missing Will
+The Affair at the Victory Ball
+The Cornish Mystery
+The Adventure of Johnnie Waverly
+The Double Clue
+The King of Clubs
+The Lemesurier Inheritance
+The Lost Mine
+The Plymouth Express
+The Chocolate Box
+The Submarine Plans
+The Market Basing Mystery
+The Veiled Lady
+Problem at Sea
+How Does Your Garden Grow?|how does your garden grow
+The Incredible Theft
+Dead Man's Mirror|dead mans mirror
+The Nemean Lion
+The Lernaean Hydra
+The Arcadian Deer
+The Erymanthian Boar
+The Augean Stables
+The Stymphalean Birds
+The Cretan Bull
+The Horses of Diomedes
+The Girdle of Hippolyta
+The Flock of Geryon
+The Apples of the Hesperides
+The Capture of Cerberus
+The Mystery of the Baghdad Chest
+Yellow Iris
+Miss Marple Tells a Story
+The Dream
+In a Glass Darkly
+Accident
+The Mystery of the Spanish Chest
+The Under Dog
+Four and Twenty Blackbirds
+Greenshaw's Folly|greenshaws folly
+The Tuesday Night Club
+The Idol House of Astarte
+Ingots of Gold
+The Bloodstained Pavement
+Motive v. Opportunity|motive versus opportunity|motive v opportunity
+The Thumb Mark of St. Peter|the thumb mark of st peter
+The Blue Geranium
+The Companion
+The Four Suspects
+A Christmas Tragedy
+The Herb of Death
+The Affair at the Bungalow
+Death by Drowning
+Sanctuary
+Tape-Measure Murder|tape measure murder
+The Case of the Caretaker
+The Case of the Perfect Maid
+The Dressmaker's Doll|the dressmakers doll
+The Coming of Mr. Quin|the coming of mr quin
+The Shadow on the Glass
+At the Bells and Motley
+The Sign in the Sky
+The Soul of the Croupier
+The World's End|the worlds end
+The Voice in the Dark
+The Face of Helen
+The Dead Harlequin
+The Bird with the Broken Wing
+The Man from the Sea
+Harlequin's Lane|harlequins lane
+A Fairy in the Flat
+A Pot of Tea
+The Affair of the Pink Pearl
+The Adventure of the Sinister Stranger
+Finessing the King
+The Gentleman Dressed in Newspaper
+The Case of the Missing Lady
+Blindman's Buff|blind mans buff
+The Man in the Mist
+The Crackler
+The Sunningdale Mystery
+The House of Lurking Death
+The Unbreakable Alibi
+The Clergyman's Daughter|the clergymans daughter
+The Ambassador's Boots|the ambassadors boots
+The Man Who Was No. 16|the man who was number 16
+The Case of the Middle-Aged Wife|the case of the middle aged wife
+The Case of the Discontented Soldier
+The Case of the Distressed Lady
+The Case of the Discontented Husband
+The Case of the City Clerk
+The Case of the Rich Woman
+Have You Got Everything You Want?|have you got everything you want
+The Gate of Baghdad
+The House at Shiraz
+The Pearl of Price
+The Oracle at Delphi
+The Listerdale Mystery
+Philomel Cottage
+Jane in Search of a Job
+The Red Signal
+The Fourth Man
+The Gipsy
+The Lamp
+Wireless
+The Mystery of the Blue Jar
+The Strange Case of Sir Arthur Carmichael
+The Call of Wings
+The Last Séance|the last seance
+S.O.S.|sos
+Magnolia Blossom
+Next to a Dog
+The Lonely God
+The Second Gong
+The Theft of the Royal Ruby
+Hercule Poirot's Casebook|hercule poirots casebook
+Christmas Pudding
+Witness for the Prosecution and Other Stories
+Sad Cypress
+The Adventure of the Christmas Pudding and a Selection of Entrées
+The Edge
+The Actress
+While the Light Lasts
+The House of Dreams
+The Mystery of the Spanish Shawl
+The Wife of the Kenite
+The Lost Special
+The Man with the Watches
+The Field Bazaar
+How Watson Learned the Trick
+Speckled Band|The Adventure of the Speckled Band
+Red Circle|The Adventure of the Red Circle
+Cardboard Box|The Adventure of the Cardboard Box
+Empty House|The Adventure of the Empty House
+Six Napoleons|The Adventure of the Six Napoleons
+Blue Carbuncle|The Adventure of the Blue Carbuncle
+Copper Beeches|The Adventure of the Copper Beeches
+Norwood Builder|The Adventure of the Norwood Builder
+Priory School|The Adventure of the Priory School
+Devil's Foot|The Adventure of the Devil's Foot
+Bruce-Partington Plans|The Adventure of the Bruce-Partington Plans
+Dying Detective|The Adventure of the Dying Detective
+Three Garridebs|The Adventure of the Three Garridebs
+Creeping Man|The Adventure of the Creeping Man
+Lion's Mane|The Adventure of the Lion's Mane
+Veiled Lodger|The Adventure of the Veiled Lodger
+Retired Colourman|The Adventure of the Retired Colourman|retired colorman
+Golden Pince-Nez|The Adventure of the Golden Pince-Nez
+Abbey Grange|The Adventure of the Abbey Grange
+Second Stain|The Adventure of the Second Stain
+Wisteria Lodge|The Adventure of Wisteria Lodge
+Black Peter|The Adventure of Black Peter
+Missing Three-Quarter|The Adventure of the Missing Three-Quarter
+Solitary Cyclist|The Adventure of the Solitary Cyclist
+Beryl Coronet|The Adventure of the Beryl Coronet
+Noble Bachelor|The Adventure of the Noble Bachelor
+Engineer's Thumb|The Adventure of the Engineer's Thumb
+Illustrious Client|The Adventure of the Illustrious Client
+Blanched Soldier|The Adventure of the Blanched Soldier
+Mazarin Stone|The Adventure of the Mazarin Stone
+Three Gables|The Adventure of the Three Gables
+Sussex Vampire|The Adventure of the Sussex Vampire
+Shoscombe Old Place|The Adventure of Shoscombe Old Place
+Charles Augustus Milverton|The Adventure of Charles Augustus Milverton
+Three Students|The Adventure of the Three Students

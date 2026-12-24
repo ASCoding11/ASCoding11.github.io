@@ -43,3 +43,461 @@ paska
 tsoureki
 scalloped potatoes
 kulich
+
+[add]
+Cadbury Creme Egg|creme egg
+Peeps chicks
+Peeps bunnies
+Marshmallow eggs
+Marshmallow chicks
+Malted milk eggs
+Whoppers robin eggs
+Jelly bean eggs
+Speckled eggs
+Solid chocolate bunny
+Hollow chocolate bunny
+Dark chocolate bunny
+Milk chocolate bunny
+Russell Stover eggs
+Brach's jelly beans
+Jelly Belly
+Brach's speckled eggs
+Brach's marshmallow eggs
+Peanut butter eggs
+Coconut cream eggs
+Buttercream eggs
+Fudge eggs
+Chocolate covered marshmallow eggs
+Butterfinger eggs
+Twix eggs
+Milky Way eggs
+3 Musketeers eggs
+Snickers bunny
+Kinder eggs|kinder surprise
+Kinder Joy
+Ferrero Rocher eggs
+Lindt Lindor eggs
+Lindt carrots
+Galaxy eggs
+Galaxy Golden Eggs
+Mini eggs
+Mini Creme Eggs
+Smarties eggs
+Aero eggs
+Malteser bunnies|maltesers bunny bites
+Buttons eggs
+Dairy Milk egg
+Thorntons egg
+Toblerone egg
+Mars egg
+Lindt Gold Bunny
+Bunny Bites
+Sour Patch Kids bunnies
+Swedish fish eggs
+Starburst eggs
+Skittles eggs
+Nerds eggs
+Jolly Rancher jelly beans
+Sour jelly beans
+Gourmet jelly beans
+Spice drops
+Gumdrops
+Pastel mints
+Butter mints
+Pastel M&M's
+Hershey's Kisses pastel
+Hershey's Hugs
+Reese's Pieces eggs
+Cadbury Mini Eggs cookies
+Pastel candy corn|bunny corn
+Candy carrots
+Licorice
+Easter Peeps s'mores
+Peeps pops
+Chocolate lollipops
+Chocolate crosses
+Chocolate lambs
+Chocolate chicks
+Chocolate ducks
+Chocolate nest
+Bird nest cookies|chow mein nests
+Haystack cookies|haystacks
+Rice Krispie nests
+Easter bark
+Cadbury egg brownies
+Mini egg cookies
+Easter cupcakes
+Bunny cupcakes
+Chick cupcakes
+Lamb cake
+Easter egg cookies
+Easter sugar cookies
+Bunny buns
+Hot cross bun
+Simnel bread
+Pinca
+Pane di Pasqua
+Pastiera|pastiera napoletana
+Torta pasqualina
+Casatiello
+Tortano
+Pizza rustica|pizza chiena
+Pizza gaina
+Easter pie
+Ricotta pie
+Wheat pie
+Rice pie
+Italian Easter cookies
+Taralli dolci
+Scarcella
+Cuddura cu l'ova
+Agnello al forno
+Colomba
+Gubana
+Presnitz
+Fiadone
+Casadinas
+Mona de Pascua
+Torrijas
+Hornazo
+Bunuelos de viento
+Huevos de Pascua
+Folar
+Pao de lo
+Amendoas
+Bacalhau
+Cabrito assado
+Brioche de Paques
+Gigot d'agneau
+Agneau pascal
+Oeufs en chocolat
+Cloches de Paques
+Osterzopf
+Osterlamm cake
+Osterfladen
+Osterbrot
+Eierlikor
+Gruene Sosse|green sauce
+Pinze
+Reindling
+Krashanky
+Pysanky eggs
+Kulich bread
+Syrnaya paskha
+Babka wielkanocna
+Mazurek cake
+Zurek
+Bialy barszcz
+Biala kielbasa
+Cwikla
+Pascha bread
+Cozonac
+Drob
+Pasca
+Ciorba de miel
+Kozunak
+Sirnica
+Pinca bread
+Velikonocni beranek
+Mazanec
+Jidase
+Kalacs
+Sonka
+Magiritsa
+Lamb on the spit
+Kokoretsi
+Red eggs|red dyed eggs
+Koulourakia
+Flaounes
+Tsoureki bread
+Paasbrood
+Paashaas chocolate
+Paaseitjes
+Påskmust
+Påskägg
+Pickled herring
+Mammi pudding
+Semla
+Kvæfjordkake
+Easter lamb stew
+Spring lamb
+Leg of lamb
+Lamb shank
+Lamb stew
+Roast leg of lamb
+Mint sauce
+Mint jelly
+Roast beef
+Glazed carrots
+Honey carrots
+Deviled egg platter
+Egg nests
+Bunny bread rolls
+Bunny pancakes
+Carrot muffins
+Carrot bread
+Hummingbird cake
+Lemon bars
+Lemon meringue
+Key lime pie
+Coconut cream pie
+Strawberry pie
+Rhubarb pie
+Banana pudding
+Ambrosia
+Pretzel salad
+Strawberry pretzel salad
+Watergate salad
+Seven layer salad
+Broccoli salad
+Pea salad
+Cucumber salad
+Fruit pizza
+Funfetti cake
+Bunny cake pops
+Easter cake pops
+Egg cake pops
+Egg-shaped Reese's
+Robin egg cake
+Easter egg cake
+Nest cake
+Bunny cookies
+Lamb cookies
+Cross cookies
+Pretzel bunnies
+Marshmallow pops
+Bunny bait
+Bunny chow mix
+Easter popcorn
+Easter trail mix
+Easter puppy chow
+Peeps rice krispie treats
+Jelly bean bark
+Chocolate covered strawberries
+Chocolate covered pretzels
+Chocolate dipped Oreos
+Easter Oreos
+Easter Pop-Tarts
+Little Debbie Easter cakes
+Easter Peeps cereal
+Chocolate coins
+Bunny tails
+Coconut nests
+Coconut macaroons
+Coconut bunny
+Ham biscuits
+Ham sandwiches
+Ham and cheese sliders
+Split pea soup
+Ham salad
+Scalloped potatoes and ham
+Potatoes au gratin
+Cheesy potatoes|funeral potatoes
+Hash brown casserole
+Corn pudding
+Deviled ham spread
+Asparagus with hollandaise
+Spring peas
+Carrot souffle
+Sweet potato casserole
+Macaroni salad
+Biscuits
+Parker House rolls
+Crescent rolls
+Dinner rolls
+Cornbread
+Bunny-shaped bread
+Braided Easter bread
+Sweet bread
+Challah
+Matzo
+Charoset
+Gefilte fish
+Brisket
+Kugel
+Haroset
+Pickled beet eggs|beet pickled eggs
+Scotch eggs
+Egg and cress sandwiches
+Eggs florentine
+Shakshuka
+Huevos rancheros
+Omelette
+Mimosas
+Bellinis
+Lemonade punch
+Sherbet punch
+Pink lemonade
+Carrot juice
+Fish fry
+Fish and chips
+Salt cod
+Fanesca
+Chipa
+Sopa paraguaya
+Rosca de Pascua
+Huevos de chocolate
+Pan de Pascua
+Bacalao a la vizcaina
+Capirotada pudding
+Torrejas
+Empanadas de vigilia
+Romeritos
+Pescado frito
+Buñuelos
+Folar de Pascoa
+Ovos de Pascoa
+Colomba Pascal
+Bolo de cenoura
+Ma'amoul
+Kaak
+Fatayer
+Tsoureki with mahlepi
+Pashka
+Hot cross bun loaf
+Easter fruit bread
+Easter wreath bread
+Sweet Easter bread
+Portuguese sweet bread
+Welsh cakes
+Simnel cupcakes
+Easter biscuits
+Bara brith
+Bunny marshmallows
+Cadbury Creme Egg McFlurry
+Mini Egg McFlurry
+Chocolate covered eggs
+Mint eggs
+Orange chocolate eggs
+Terry's Chocolate Orange egg
+Crunchie egg
+Twirl egg
+Flake egg
+Wispa egg
+Yorkie egg
+Milkybar egg
+Galaxy Caramel egg
+Lindt Lindor bunny
+Lindt chocolate chicks
+Lindt chocolate lamb
+Ferrero Kinder bunny
+Hershey's chocolate bunny
+Hershey's Kisses Easter
+Hershey's Cookies n Creme eggs
+Reese's Easter eggs
+Reese's peanut butter bunny
+Reese's carrots
+Butterfinger bunny
+Crunch bunny
+Whoppers mini robin eggs
+Cadbury Mini Eggs Bunny
+Cadbury Dairy Milk bunny
+Cadbury Caramilk egg
+Cadbury Easter egg
+Fry's Chocolate Cream egg
+Peeps marshmallow
+Peeps Delights
+Jelly bean bunnies
+Gummy eggs
+Sour gummy bunnies
+Gummy chicks
+Marshmallow bunnies
+Chocolate marshmallow bunny
+Coconut nest cookies
+Egg nest pretzels
+Easter egg Rice Krispies
+Easter cake roll
+Easter sheet cake
+Easter trifle
+Easter cheesecake
+Mini egg cheesecake
+Lemon blueberry cake
+Lemon drizzle cake
+Lemon poppyseed muffins
+Lemon cupcakes
+Strawberry cupcakes
+Carrot cake bars
+Carrot cake cheesecake
+Carrot cake whoopie pies
+Carrot cupcakes
+Easter whoopie pies
+Easter macarons
+Easter meringues
+Bunny meringues
+Easter cake balls
+Easter brownies
+Easter blondies
+Easter fudge
+Easter popcorn balls
+Easter candy bark
+Easter sugar cookie bars
+Easter shortbread
+Easter thumbprint cookies
+Easter pinwheel cookies
+Easter egg sugar cookies
+Spritz cookies
+Tsoureki twist
+Greek Easter bread|tsoureki loaf
+Lazarakia
+Ukrainian Easter bread
+Polish Easter bread
+Russian Easter bread
+Romanian Easter bread
+Bulgarian Easter bread
+Serbian Easter bread
+Armenian Easter bread|choreg
+Maltese figolli|figolli
+Italian Easter bread
+Sicilian Easter bread
+Neapolitan Easter pie
+Easter ricotta cookies
+Easter egg bread
+Easter pizza
+Easter cheese bread
+Easter ham pie
+Ham and cheese pie
+Prosciutto bread
+Lamb kebabs
+Roast kid goat
+Roast goat
+Suckling pig
+Roast pork
+Pork roast
+Easter turkey
+Easter salmon
+Bacon wrapped asparagus
+Asparagus soup
+Spring pea soup
+Minestra maritata
+Hard boiled egg salad
+Pickled red beet eggs
+Easter eggs dyed
+Natural dyed eggs
+Marbled eggs
+Onion skin eggs
+Tea eggs
+Chocolate filled eggs
+Confetti eggs|cascarones
+Sugar eggs|panoramic sugar eggs
+Marzipan eggs
+Marzipan lambs
+Marzipan rabbits
+Nougat eggs
+Praline eggs
+Truffle eggs
+Mendiant eggs
+Egg-shaped chocolate truffles
+Chocolate bilby
+Hot cross bun loaf cake
+Easter babka
+Easter coffee cake
+Easter cinnamon rolls
+Easter monkey bread
+Easter doughnuts
+Paczki
+Easter crepes
+Easter pancakes
+Easter waffles
+Easter french toast bake
+Egg bake
+Breakfast casserole

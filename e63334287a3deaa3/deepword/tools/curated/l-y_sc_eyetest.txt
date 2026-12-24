@@ -43,3 +43,489 @@ retina photo
 Ishihara plate
 glasses case
 red and green lights
+
+[add]
+Optometrist
+Eye exam
+Vision test
+Visual acuity test
+Eye chart poster
+Big E
+Letter E
+Smaller letters
+Bottom line
+Top line
+Eye patch
+Occluder
+Eye cover paddle
+Spoon occluder
+Lensometer
+Lens meter
+Keratometer
+Topographer
+Corneal topography
+Visual field test
+Visual field machine
+Humphrey field analyzer
+OCT scan
+Optical coherence tomography
+Retinal camera
+Fundus camera
+Optomap
+Eye scan
+Retinal scan
+Air puff test
+Puff of air
+Glaucoma test
+Eye pressure test
+Numbing drops
+Yellow drops
+Fluorescein dye
+Blue light exam
+Cobalt blue light
+Eye pressure
+Pupil dilation
+Dilation drops
+Disposable sunglasses
+Roll up sunglasses
+Eye wash station
+Eye wash
+Artificial tears
+Lubricating eye drops
+Saline solution
+Contact lens trial
+Contact lens fitting
+Daily contacts
+Monthly contacts
+Colored contacts
+Toric lenses
+Hard contacts
+Soft contacts
+Gas permeable lenses
+Contact lens insertion
+Contact lens removal tool
+Contact lens sample
+Multifocal lenses
+Progressive lenses
+Trifocals
+Single vision lenses
+High index lenses
+Scratch coating
+UV coating
+Photochromic lenses
+Lens thickness
+Lens edger
+Lab
+Optical lab
+Frame adjustment
+Frame warmer
+Pliers
+Nose pad replacement
+Temple tips
+Hinges
+Glasses repair kit
+Frame measurements
+Pupillary distance
+PD ruler
+Pupilometer
+Bridge size
+Lens width
+Eyewear
+Spectacles
+Monocle
+Pince nez
+Rimless glasses
+Half rim glasses
+Aviator glasses
+Wayfarers
+Oversized glasses
+Square glasses
+Rectangle glasses
+Oval glasses
+Tortoiseshell frames
+Titanium frames
+Metal frames
+Acetate frames
+Flexible frames
+Sports goggles
+Safety glasses
+Swim goggles
+Prescription goggles
+Oakley
+Warby Parker
+Glasses try on
+Mirror on the counter
+Try on station
+Frame wall
+Display case
+Glasses rack
+Sales associate
+Optical assistant
+Optometric technician
+Ophthalmic technician
+Eye surgeon
+White coat
+Lab coat
+Doctor's stool
+Exam chair
+Rolling stool
+Foot pedal
+Lamp arm
+Instrument stand
+Refraction
+Refractor
+Lens flipper
+Which is clearer
+One or two
+A or B
+Read the letters
+Read the line
+Cover your left eye
+Cover your right eye
+Look at my nose
+Follow my finger
+Follow the light
+Look up
+Look down
+Look left
+Look right
+Don't blink
+Hold still
+Chin on the rest
+Stare at the light
+Bright light
+Bright flash
+Flash photo
+Red reflex
+Eye floaters
+Floaters
+Spots
+Halos
+Glare
+Double vision
+Blurred vision
+Dry eyes
+Itchy eyes
+Red eyes
+Watery eyes
+Eye strain
+Headache
+Squinting
+Myopia
+Hyperopia
+Presbyopia
+Amblyopia
+Strabismus
+Crossed eyes
+Macular degeneration
+Diabetic retinopathy
+Detached retina
+Stye
+Conjunctivitis
+Keratoconus
+Dry eye syndrome
+Color vision deficiency
+Ishihara test
+Color plates
+Color blind dots
+Number in the dots
+Stereo test
+Fly test
+Stereo fly
+3D fly
+Butterfly test
+Randot test
+Lea symbols
+Shapes chart
+Apple house square circle
+Kids eye chart
+Animal chart
+Allen pictures
+Landolt C
+Broken rings
+Rings with gaps
+Jaeger card
+Reading card
+Near vision card
+Reading chart
+Tiny print
+Fine print
+Amsler grid
+Grid of lines
+Cross cylinder
+Prism
+Prism bar
+Maddox rod
+Stereoscope
+Vision screener
+Spot vision screener
+Photoscreener
+Keratometry
+Pachymeter
+Pachymetry
+Tonometry
+Goldmann tonometer
+Tono pen
+iCare tonometer
+Gonioscope
+Gonioscopy lens
+Fundus lens
+Volk lens
+Handheld lens
+Indirect ophthalmoscope
+Headlamp
+Head mounted light
+Biomicroscope
+Lid flip
+Cotton tip
+Eye speculum
+Tear film
+Tear duct
+Sclera
+Macula
+Fovea
+Blind spot
+Optic disc
+Blood vessels
+Eye diagram
+Eye poster
+Eyeball model
+Plastic eyeball
+Anatomy chart
+Eye anatomy poster
+Brochures
+Pamphlets
+Glasses ads
+Lasik brochure
+Lasik
+Lasik consultation
+Laser
+Cataract surgery
+Eye surgery
+Contact lens brochure
+Vision insurance
+Copay
+Bill
+Receipt
+Check in desk
+Front desk
+Sign in sheet
+Medical history form
+Health questionnaire
+Waiting area
+Magazines on the table
+Water cooler
+Kids corner
+Coloring book
+Fish tank
+Plants
+Bench
+Couches
+Clock
+TV screen
+Hallway
+Exam lane
+Lane
+Pretest room
+Dark exam room
+Light switch
+Dimmer switch
+Projected chart
+Digital eye chart
+Monitor
+Computer screen
+Tablet
+Electronic medical record
+Printer
+Prescription pad
+Glasses prescription
+Contact prescription
+Eye prescription
+OD and OS
+Sphere
+Cylinder
+Axis
+Add power
+Diopter
+Plus lens
+Minus lens
+20 40
+20 200
+Perfect vision
+Legally blind
+Eye doctor's assistant
+Children
+Parents
+Patients
+Elderly patients
+Seniors
+Glasses wearers
+Bandage contact lens
+Eye shield
+Eye mask
+Eye drops bottle cap
+Dropper
+Ointment
+Antibiotic drops
+Steroid drops
+Allergy eye drops
+Visine
+Rewetting drops
+Contact lens case and solution
+Lens solution bottle
+Hydrogen peroxide solution
+Biotrue
+Opti free
+Renu
+Acuvue
+Bausch and Lomb
+Air Optix
+Dailies
+Contact lens boxes
+Sample boxes
+Glasses cleaning spray
+Microfiber cloth
+Ultrasonic cleaner
+Glasses pouch
+Hard case
+Soft case
+Clip on sunglasses
+Magnetic clip ons
+Blue light filter
+Computer glasses
+Screen glasses
+Kids frames
+Bendable frames
+Character frames
+Sport straps
+Croakies
+Retainer strap
+Lanyard for glasses
+Reading glasses rack
+Drugstore readers
+Magnifier
+Hand magnifier
+Low vision aids
+Telescope glasses
+Video magnifier
+Braille
+White cane
+Guide dog
+Eye patch for kids
+Pirate patch
+Vision therapy
+Eye exercises
+Pencil push ups
+Brock string
+Convergence test
+Cover test
+Eye tracking test
+Eye muscle test
+Peripheral vision
+Side vision
+Field of vision
+Light flashes
+Beeping clicker
+Press the button
+Click when you see the light
+Dots of light
+Dim spots
+Pupil reaction
+Flashlight in the eye
+Light shining in your eyes
+Bright white light
+Penlight check
+Optic nerve check
+Retina check
+Back of the eye
+Picture of the back of your eye
+Retinal photo on screen
+Your eye on a screen
+Eye pressure numbers
+Sticky blue strip
+Fluorescein strip
+Tear test strip
+Schirmer test
+Paper strips
+Tear break up test
+Meibomian glands
+Eyelid scrub
+Warm compress
+Eye mask heated
+Punctal plugs
+Eye vitamins
+Diploma on the wall
+Certificates
+Name tag
+Scrubs
+Optician's bench
+Lens tray
+Lens case
+Trial frame
+Trial lens set
+Trial lens kit
+Lens box
+Glasses frame tray
+Mirror for trying on
+Handheld mirror
+Glasses on a shelf
+Children's play area
+Snellen
+Tumbling E
+Jaeger chart
+Ishihara
+Bailey Lovie chart
+Logmar chart
+ETDRS chart
+Rosenbaum card
+Hirschberg test
+Worth 4 dot test
+Titmus test
+Farnsworth test
+Hardy Rand Rittler test
+Pelli Robson chart
+Contrast sensitivity chart
+Contrast test
+Glare test
+Night vision test
+Driving test eye exam
+DMV eye test
+Vision screening
+School eye test
+Nurse's office
+Eye doctor appointment
+Annual eye exam
+Follow up appointment
+Reminder card
+Business card
+Glasses fitting
+Dispensing
+Pick up glasses
+Order glasses
+Lens options
+Frame styles
+Frame brands
+Designer brands
+Gucci glasses
+Prada glasses
+Versace glasses
+Coach glasses
+Kate Spade glasses
+Michael Kors glasses
+Tom Ford glasses
+Persol
+Costa sunglasses
+Maui Jim
+Sunglass display
+Polarized test card
+Polarized demo
+UV tester
+Lens demo
+Anti glare demo
+Transitions demo
+Lens samples
+Brochure rack
+Price list
+Eye bag
+Glasses box
+Shopping bag

@@ -45,3 +45,649 @@ brasserie
 izakaya
 crab shack
 pop-up
+
+[add]
+Pub
+Gastropub
+Tavern
+Inn
+Saloon
+Beer garden
+Beer hall
+Wine bar
+Tapas bar
+Pintxos bar
+Cantina
+Bodega
+Trattoria pizzeria|pizzeria
+Ristorante
+Enoteca
+Gelateria|gelato shop
+Pasticceria
+Patisserie
+Boulangerie
+Creperie
+Fromagerie
+Bouchon
+Auberge
+Chalet restaurant
+Heuriger
+Bierstube
+Rathskeller
+Ratskeller
+Biergarten
+Wurst stand|sausage stand
+Doner kebab shop|kebab shop
+Shawarma place
+Falafel stand
+Gyro shop
+Meze restaurant
+Ocakbasi
+Lokanta
+Meyhane
+Chaikhana
+Teahouse
+Tearoom
+Tea room
+Afternoon tea room
+Chip shop|chippy
+Fish shop
+Chophouse grill
+Carvery pub
+Curry house
+Balti house
+Dhaba
+Thali restaurant
+Dosa place
+Udupi restaurant
+Irani cafe
+Sweet shop|mithai shop
+Chaat stand
+Biryani house
+Tandoori restaurant
+Momo shop
+Noodle shop
+Noodle house
+Dumpling house
+Dumpling shop
+Bun shop
+Bao shop
+Congee shop
+Cha chaan teng
+Tea restaurant
+Roast meat shop
+Wonton shop
+Siu mei shop
+Hot pot restaurant
+Sichuan restaurant
+Cantonese restaurant
+Shanghainese restaurant
+Hunan restaurant
+Peking duck restaurant
+Teppanyaki
+Hibachi
+Yakitori bar
+Yakiniku
+Shabu shabu
+Sukiyaki restaurant
+Tempura restaurant
+Tonkatsu restaurant
+Udon shop
+Soba shop
+Okonomiyaki restaurant
+Takoyaki stand
+Kaiten sushi
+Omakase
+Kaiseki
+Ryotei
+Bento shop
+Onigiri shop
+Kissa
+Robatayaki
+Kushikatsu
+Gyudon shop
+Curry rice shop
+Pojangmacha
+Korean fried chicken place
+Bibimbap restaurant
+Banchan shop
+Kimbap shop
+Tteokbokki stand
+Banh mi shop
+Pho shop
+Bun cha stall
+Thai street food stall
+Satay stall
+Kopitiam
+Hawker stall
+Warung
+Padang restaurant
+Nasi lemak stall
+Roti shop
+Mamak restaurant
+Turo-turo
+Lechon house
+Dim sum parlor
+Yum cha
+Teochew restaurant
+Tibetan restaurant
+Uzbek restaurant
+Kazakh restaurant
+Syrian restaurant
+Jordanian restaurant
+Palestinian restaurant
+Yemeni restaurant
+Iraqi restaurant
+Saudi restaurant
+Emirati restaurant
+Tunisian restaurant
+Algerian restaurant
+Senegalese restaurant
+Ghanaian restaurant
+Kenyan restaurant
+Eritrean restaurant
+South African restaurant
+Braai restaurant
+Nyama choma joint
+Jamaican restaurant
+Jerk shack
+Haitian restaurant
+Dominican restaurant
+Puerto Rican restaurant
+Trinidadian restaurant
+Venezuelan restaurant
+Arepa place|arepera
+Argentine steakhouse|parrilla
+Asado restaurant
+Chilean restaurant
+Ecuadorian restaurant
+Bolivian restaurant
+Guatemalan restaurant
+Honduran restaurant
+Nicaraguan restaurant
+Pupuseria
+Panamanian restaurant
+Costa Rican restaurant
+Soda tica
+Fonda
+Lonchería
+Torteria
+Birrieria
+Pozoleria
+Mariscos stand|marisqueria
+Cevicheria
+Chifa
+Nikkei restaurant
+Pollo a la brasa place
+Churreria
+Tapas restaurant
+Asador
+Paella restaurant
+Taberna
+Tasca
+Cervejaria
+Marisqueira
+Pastelaria
+Greek taverna
+Souvlaki shop
+Psarotaverna
+Kafenio
+Cypriot restaurant
+Maltese restaurant
+Scandinavian restaurant
+Swedish restaurant
+Smorgasbord
+Danish restaurant
+Smorrebrod place
+Norwegian restaurant
+Finnish restaurant
+Icelandic restaurant
+Dutch restaurant
+Pancake house
+Pannenkoekenhuis
+Frites stand
+Brown cafe
+Czech restaurant
+Slovak restaurant
+Romanian restaurant
+Bulgarian restaurant
+Serbian restaurant
+Croatian restaurant
+Bosnian restaurant
+Albanian restaurant
+Lithuanian restaurant
+Latvian restaurant
+Estonian restaurant
+Belarusian restaurant
+Pierogi place
+Milk bar
+Stolovaya
+Pelmeni shop
+Blini shop
+Scottish restaurant
+Welsh restaurant
+English pub
+Irish pub
+Pie and mash shop
+Carvery restaurant
+Greasy spoon cafe
+Cafe bar
+Coffee shop
+Coffeehouse
+Espresso bar
+Roastery
+Juice bar
+Smoothie bar
+Acai bowl shop
+Poke shop|poke bowl place
+Salad bar
+Soup kitchen
+Grain bowl place
+Wrap shop
+Burrito shop
+Quesadilla place
+Nacho stand
+Wing joint|wing place
+Chicken shack
+Fried chicken shop
+Chicken and waffles place
+Rib joint
+Smokehouse
+BBQ shack
+Pit barbecue
+Burger joint
+Burger bar
+Milkshake bar
+Malt shop
+Soda fountain
+Root beer stand
+Frozen custard stand
+Gelato cart
+Shaved ice stand
+Snow cone stand
+Italian ice stand
+Dessert bar
+Cake shop
+Pie place
+Cheesecake shop
+Cookie shop
+Brownie bakery
+Cinnamon roll shop
+Doughnut shop
+Beignet cafe
+Kolache shop
+Empanada shop
+Pasty shop
+Sausage roll shop
+Bagel deli
+Bodega counter
+Lunch truck
+Taco truck
+Food stand
+Farmers market stall
+Night market
+Street market
+Food festival
+County fair stand
+Ballpark concession
+Stadium food stand
+Movie theater snack bar
+Airport food court
+Rest stop
+Service station cafe
+Motorway services
+Railway buffet
+Train dining car
+Cruise ship buffet
+Ship galley
+Diner counter
+Luncheonette
+Coffee counter
+Automat machine
+Canteen truck
+Field kitchen
+Chuck wagon
+Cookhouse
+Dining hall
+Dining commons
+Student union food court
+Faculty club
+Country club restaurant
+Yacht club
+Supper club
+Private dining club
+Members club
+Speakeasy
+Cocktail bar
+Hotel bar
+Jazz club
+Karaoke bar
+Dinner cruise
+Murder mystery dinner
+Dinner show
+Cabaret
+Piano bar
+Dueling piano bar
+Drag brunch spot
+Brunch spot
+Brunch place
+Breakfast diner
+Pancake restaurant
+Waffle shop
+Egg restaurant
+Biscuit shop
+Lunch spot
+Dinner spot
+Late night diner
+24 hour diner
+Drive-in diner
+Car hop diner
+Railroad car diner
+Dining car diner
+Fish fry
+Crawfish boil
+Clam shack
+Lobster pound
+Lobster shack
+Oyster saloon
+Fish market restaurant
+Seafood shack
+Sushi bar
+Hand roll bar
+Ramen bar
+Noodle bar
+Raw food restaurant
+Vegetarian restaurant
+Plant-based restaurant
+Gluten-free bakery
+Organic cafe
+Health food cafe
+Macrobiotic restaurant
+Kosher deli
+Halal cart
+Langar
+Gurdwara kitchen
+Church supper
+Community kitchen
+Pay what you can cafe
+Ghost restaurant
+Virtual restaurant
+Dark kitchen
+Cloud kitchen
+Delivery only restaurant
+Takeaway
+Takeout counter
+Carryout
+Window counter
+Walk-up window
+Kiosk
+Food kiosk
+Hot dog cart
+Pretzel cart
+Chestnut cart
+Peanut vendor
+Popcorn stand
+Kettle corn stand
+Funnel cake stand
+Corn dog stand
+Lemonade stand
+Fruit stand
+Cotton candy stand
+Taffy shop
+Fudge shop
+Nut shop
+Cheese shop
+Charcuterie bar
+Butcher shop restaurant
+Steak frites bistro
+Prime rib house
+Supper restaurant
+Tasting menu restaurant
+Chef's table
+Fine dining
+Haute cuisine restaurant
+Molecular gastronomy restaurant
+Cafe bistro
+Neighborhood bistro
+Wine bistro
+Bar a vin
+Brew pub
+Taproom
+Brewery
+Winery restaurant
+Vineyard restaurant
+Farm restaurant
+Orchard cafe
+Garden cafe
+Museum cafe
+Bookstore cafe
+Library cafe
+Board game cafe
+Dog cafe
+Owl cafe
+Hedgehog cafe
+Bunny cafe|rabbit cafe
+Robot restaurant
+Ninja restaurant
+Prison themed restaurant
+Jungle themed restaurant|rainforest cafe
+Dinosaur restaurant
+Train restaurant
+Treehouse restaurant
+Cave restaurant
+Underwater restaurant
+Ice restaurant
+Dark restaurant|dining in the dark
+Sky dining
+Lighthouse restaurant
+Pier restaurant
+Beach bar
+Beach shack
+Tiki bar
+Luau
+Surf shack
+Pizza buffet
+Chinese buffet
+Indian buffet
+Salad buffet
+Breakfast buffet
+Sunday roast pub
+Carvery buffet
+Mongolian grill
+Stir fry bar
+Teppanyaki grill
+Korean barbecue grill
+Brazilian steakhouse
+Fondue house
+Raclette restaurant
+Cheese fondue chalet
+Alpine hut
+Ski lodge cafe
+Mountain hut
+Roadside stand
+Truck stop cafe
+Biker bar
+Dive bar
+Honky tonk
+Roadhouse grill
+Sports grill
+Wing bar
+Burger chain
+Pizza chain
+Coffee chain
+Sandwich chain
+Fried chicken chain
+Taco chain
+Donut chain
+Steak chain
+Seafood chain
+Family diner chain
+Buffet chain
+Sri Lankan restaurant
+Bangladeshi restaurant
+Bhutanese restaurant
+Laotian restaurant
+Cambodian restaurant
+Singaporean restaurant
+Hong Kong cafe
+Macanese restaurant
+Okinawan restaurant
+Hakka restaurant
+Uyghur restaurant
+Tajik restaurant
+Kyrgyz restaurant
+Azerbaijani restaurant
+Kurdish restaurant
+Bukharan restaurant
+Libyan restaurant
+Sudanese restaurant
+Ugandan restaurant
+Tanzanian restaurant
+Cameroonian restaurant
+Ivorian restaurant
+Liberian restaurant
+Sierra Leonean restaurant
+Congolese restaurant
+Zimbabwean restaurant
+Malagasy restaurant
+Mauritian restaurant
+Australian restaurant
+New Zealand restaurant
+Polynesian restaurant
+Samoan restaurant
+Fijian restaurant
+Canadian restaurant
+Poutinerie
+Quebecois restaurant
+Sugar shack
+Native American restaurant
+Navajo taco stand
+Southwestern restaurant
+New Mexican restaurant
+Lowcountry restaurant
+Creole restaurant
+Pennsylvania Dutch restaurant
+Amish restaurant
+New England restaurant
+Midwestern supper club
+Chicago hot dog stand
+Deep dish pizzeria
+Cheesesteak shop
+Pizza by the slice shop
+Slice shop
+Calzone shop
+Focacceria
+Piadineria
+Rosticceria
+Tavola calda
+Friggitoria
+Gelato bar
+Bacaro
+Cicchetti bar
+Osteria wine bar
+Agriturismo
+Masseria restaurant
+Bouillon restaurant
+Relais
+Guinguette
+Estaminet bar
+Brasserie bar
+Kneipe
+Gasthaus
+Gasthof
+Konditorei cafe
+Kaffeehaus
+Wirtshaus
+Imbiss
+Currywurst stand
+Schnitzel house
+Strudel shop
+Bratwurst stand
+Fischbrotchen stand
+Herring stand
+Smoked fish shop
+Fika cafe
+Konditori
+Lunch cafe
+Dagens rett restaurant
+Kebab van
+Burger van
+Snack van
+Pie cart
+Fish and chippery
+Takeaway shop
+Sandwich bar
+Baguette shop
+Toastie shop
+Jacket potato van
+Crumpet shop
+Scone shop
+Tea shop cafe
+Cream tea cafe
+Pancake parlour
+Ice cream parlour|ice cream parlor
+Sundae shop
+Gelato parlour
+Candy kitchen
+Chocolate cafe
+Churro stand
+Crepe stand
+Waffle stand
+Pancake stand
+Dosa cart
+Vada pav stall
+Pani puri stall
+Kulfi stand
+Lassi shop
+Chai stall
+Tea stall
+Coffee stall
+Bubble tea shop
+Milk tea shop
+Fruit tea shop
+Dessert cafe
+Bingsu cafe
+Patbingsu shop
+Hotteok stand
+Taiyaki stand
+Crepe cafe
+Mochi shop
+Dango shop
+Wagashi shop
+Tea ceremony house
+Standing bar
+Tachinomi
+Yatai
+Food stall
+Ekiben stand
+Department store food hall
+Depachika
+Convenience store
+Konbini
+Deli counter
+Grocery hot bar
+Hot food counter
+Salad counter
+Sushi counter
+Oyster counter
+Raw bar counter
+Ceviche bar
+Juice cart
+Coconut stand
+Fruit cart
+Elote cart
+Esquites stand
+Tamale stand
+Taco cart
+Torta stand
+Paleteria
+Neveria
+Panaderia
+Juguería
+Comedor
+Comida corrida
+Merendero
+Chiringuito bar
+Bar de tapas
+Cafe con leche bar
+Churros con chocolate cafe

@@ -34,3 +34,591 @@ khao soi
 boat noodles
 khanom krok
 sai ua
+
+
+[add]
+Pad kra pao|pad krapow|pad gaprao
+Pad kee mao
+Pad pak boong|morning glory stir fry
+Pad pak ruam|stir fried mixed vegetables
+Pad med mamuang|cashew nut stir fry
+Pad prik pao
+Pad ped
+Pad cha
+Pad sataw
+Pad mama|fried instant noodles
+Pad hoi lai|stir fried clams
+Pad pong karee|curry powder crab
+Pu pad pong karee
+Pad woon sen goong
+Pad thai goong sod
+Pad thai hor kai|pad thai wrapped in egg
+Pad see ew gai
+Rad na|lad na
+Kuay teow|guay tiew|noodle soup
+Kuay teow reua
+Kuay teow tom yum
+Kuay teow ped|duck noodles
+Kuay teow nam sai
+Kuay teow kua gai
+Kuay jab|kuay chap
+Ba mee|egg noodles
+Ba mee moo daeng
+Ba mee haeng
+Sen yai
+Sen lek
+Sen mee
+Khanom jeen nam ngiao
+Khanom jeen nam ya
+Khanom jeen kaeng kiew wan
+Mee krob|mi krop crispy noodles
+Yen ta fo
+Kuay teow tom yam
+Jok|joke rice porridge
+Khao tom moo|rice soup with pork
+Khao tom pla
+Khao mun gai
+Khao moo grob|crispy pork rice
+Khao ka moo|stewed pork leg rice
+Khao man som tam
+Khao pad sapparot
+Khao pad pu
+Khao pad goong
+Khao pad kai
+Khao pad kaprao
+Khao pad nam prik narok
+Khao pad tom yum
+Khao pad kluk kapi
+Khao kluk kapi|shrimp paste rice
+Khao yam|rice salad
+Khao niao mamuang|mango with sticky rice
+Khao niao|sticky rice in basket
+Khao lam
+Khao tang|rice crackers
+Khao kriap|prawn crackers
+Khao man gai tod
+Khao kha moo
+Khao mok gai|thai chicken biryani
+Khao kai jeow|rice with thai omelette
+Kai jeow|thai style omelette
+Kai jeow moo sab
+Kai pa lo|five spice egg stew
+Kai luk keuy|son in law eggs
+Kai dao|fried egg
+Kai tod|thai fried chicken
+Kai tod hat yai|hat yai fried chicken
+Kai yang isan
+Kai ho bai toey|pandan chicken
+Gai pad med mamuang
+Gai satay
+Moo satay
+Moo dad deaw|sun dried pork
+Moo tod kratiem|garlic pork
+Moo yang
+Moo krob|crispy pork belly
+Moo daeng|red bbq pork
+Moo pad kaprao
+Moo hong
+Moo nam tok
+Neua nam tok
+Neua yang
+Neua dad deaw|thai beef jerky
+Seua rong hai|weeping tiger
+Laab moo|larb moo
+Laab ped|duck larb
+Laab neua
+Laab pla
+Laab dib
+Yam woon sen
+Yam nua|beef salad
+Yam talay|seafood salad
+Yam pla duk foo|crispy catfish salad
+Yam som o|pomelo salad
+Yam tua plu|wing bean salad
+Yam mama
+Yam moo yo
+Yam kai dao|fried egg salad
+Yam hua plee|banana blossom salad
+Yam makua yao|grilled eggplant salad
+Yam naem
+Yam khao tod|crispy rice salad
+Naem khao|nam khao
+Naem|nham fermented pork
+Som tam poo|crab papaya salad
+Som tam pla ra
+Som tam khao pod|corn salad
+Tam taeng|cucumber salad
+Tam mamuang|green mango salad
+Tam sua
+Tam polamai|fruit salad
+Tom yum goong nam khon|creamy tom yum
+Tom yum goong nam sai
+Tom yum talay|seafood tom yum
+Tom yum gai
+Tom yum pla
+Tom kha gai|chicken coconut soup
+Tom kha goong
+Tom kha het|mushroom coconut soup
+Tom saep
+Tom jued|clear soup
+Tom jued tao hoo|tofu soup
+Gaeng jued
+Tom klong
+Tom som pla
+Tom yam pla too
+Kaeng som pla
+Kaeng som cha om kai|sour curry with acacia omelette
+Kaeng khiao wan gai|green curry chicken
+Kaeng phet ped yang|red curry with roast duck
+Kaeng massaman neua
+Kaeng panang|panaeng curry
+Kaeng hung lay|hang lay curry
+Kaeng kua
+Kaeng kua sapparot|pineapple curry
+Kaeng luang|yellow sour curry
+Kaeng kari gai|yellow chicken curry
+Kaeng hoi|snail curry
+Kaeng leang
+Kaeng om
+Kaeng nor mai|bamboo shoot curry
+Kaeng het|mushroom curry
+Kaeng pu bai cha plu|crab curry with betel leaves
+Kaeng pet
+Chu chee|choo chee curry
+Chu chee pla
+Hor mok|ho mok fish custard
+Pla rad prik|fish with chili sauce
+Pla neung manao|steamed fish with lime
+Pla pao|salt grilled fish
+Pla tod|fried fish
+Pla tod nam pla
+Pla too|mackerel
+Pla too tod
+Pla sam rot|three flavor fish
+Pla salid tod
+Pla duk yang|grilled catfish
+Pla som
+Goong pao|grilled river prawns
+Goong ob woon sen|baked shrimp with glass noodles
+Goong chae nam pla|raw prawns in fish sauce
+Goong tod
+Goong sarong|shrimp wrapped in noodles
+Hoy tod|oyster omelet
+Hoi tod
+Hoi kraeng|cockles
+Hoi lai pad nam prik pao
+Pu pad prik thai dam
+Pu ja|stuffed crab shells
+Poo nim tod|fried soft shell crab
+Pla muek yang|grilled squid
+Pla muek tod|fried squid
+Pla meuk pad kai kem
+Tod mun goong|shrimp cakes
+Tod man khao pod|corn fritters
+Kanom jeep|thai dumplings
+Kanom pang na moo|shrimp toast
+Kanom pang na goong
+Pa pia tod|fried spring rolls
+Por pia sod|fresh spring rolls
+Por pia
+Kanom buang|thai crispy pancakes
+Kanom krok|coconut rice pancakes
+Kanom tokyo
+Kanom tuay|coconut custard cups
+Kanom chan|layer cake
+Kanom kluay|banana cake
+Thai pumpkin cake
+Kanom mor kaeng
+Kanom sai bua
+Kanom tom|coconut balls
+Kanom thian
+Kanom khai hong
+Kanom piak poon
+Kanom krok bai toey
+Kanom ba bin
+Kanom gui chai|chive dumplings
+Kanom jeen nam prik
+Tong yip
+Tong yord|golden egg yolk drops
+Foi tong|golden threads
+Met kanun
+Saneh chan
+Look chup|luk chup marzipan
+Sangkaya|thai custard
+Pumpkin custard|sangkaya fak tong
+Khao niao sangkaya
+Khao niao tua dam
+Khao niao durian|durian sticky rice
+Khao niao kaew
+Kluay buat chee|bananas in coconut milk
+Kluay ping|grilled bananas
+Kluay chap
+Man tod|fried sweet potato
+Man cheuam|candied sweet potato
+Fak tong gaeng buad|pumpkin in coconut milk
+Bua loi nam khing
+Tao suan|mung bean pudding
+Lod chong nam kati
+Sakoo sai moo|tapioca pork dumplings
+Sakoo piak
+Ruam mit|mixed dessert
+Nam kang sai|shaved ice dessert
+Chao kuay|grass jelly drink
+Kanom krok coconut pancake
+Coconut pudding|kanom tako
+Kanom chun
+Kanom mo kaeng
+Khanom kleeb lamduan
+Khanom dok jok|lotus flower cookies
+Tong muan|thai crispy rolls
+Khanom pia|thai pastry
+Mango sticky rice ice cream
+Coconut ice cream in a coconut
+Pang yen|thai bread ice cream
+Nam manao|lime juice
+Nam ma prao|coconut water
+Nam takrai|lemongrass drink
+Nam anchan|butterfly pea tea
+Nam bai toey|pandan drink
+Nam lamyai|longan drink
+Nam krajeab|roselle juice
+Nam oy|sugarcane juice
+Nam dok anchan
+Cha yen|thai milk tea
+Cha keow|thai green milk tea
+Kafae boran|traditional thai coffee
+Nom chomphu|pink milk
+Ovaltine pan|ovaltine smoothie
+Krating Daeng
+M-150
+Nam prik ong|northern tomato chili dip
+Nam prik noom|green chili dip
+Nam prik kapi|shrimp paste chili dip
+Nam prik pla tu
+Nam prik kha
+Nam prik narok
+Nam prik pla ra
+Nam jim jaew|jaew dipping sauce
+Nam jim seafood|seafood dipping sauce
+Nam jim gai|sweet chili dipping sauce
+Nam jim satay
+Nam pla prik|fish sauce with chili
+Prik nam pla
+Prik pon|chili flakes
+Ajad|cucumber relish
+Phrik khing paste
+Khao khua|toasted rice powder
+Prik kaeng|curry paste
+Red curry paste
+Green curry paste
+Massaman curry paste
+Tom yum paste
+Tamarind sauce
+Thai eggplant curry
+Sai krok|fried thai sausage
+Naem moo|sour pork sausage
+Kun chiang|chinese style sausage
+Moo yor|pork roll
+Look chin|meatballs
+Look chin ping|grilled meatballs
+Gai tod|fried chicken skewers
+Kai ping|grilled egg skewers
+Hoi tod mussel pancake
+Moo kratha|thai barbecue
+Suki|thai sukiyaki
+Mookata
+Khao soi gai|chicken khao soi
+Khao soi neua
+Kaeng hinlay
+Laap muang|northern larb
+Kap moo|pork rinds
+Khaep mu|chicharron
+Sai oua
+Tam khanun|jackfruit salad
+Kaeng khanun|jackfruit curry
+Ho noeng|steamed curry
+Ho mok pla
+Khao yam pak tai|southern rice salad
+Khua kling|dry curry
+Kaeng som pak tai
+Kaeng tai pla pak tai
+Khanom jeen nam ya pu
+Pla kao rad prik
+Massaman gai
+Gaeng daeng
+Gaeng keow wan
+Pad prik gaeng
+Pad phed moo pa|wild boar stir fry
+Pad kaprao moo saap
+Pad kaprao gai kai dao
+Pad kaprao talay
+Pad kaprao neua
+Gai pad khing|chicken with ginger
+Gai pad prik
+Pad pak kana|stir fried chinese broccoli
+Pad pak kad|stir fried cabbage
+Kana moo krob
+Pad tua fak yao|long bean stir fry
+Pad het|stir fried mushrooms
+Pad nor mai|bamboo shoot stir fry
+Tao hoo tod|fried tofu
+Tao hoo song kreung
+Pad tao hoo
+Pad woon sen sai kai
+Gai ob takrai|lemongrass chicken
+Gai yang khao suan kwang
+Ped palo|five spice duck
+Ped yang|roast duck
+Kuay teow ped toon
+Kha moo|pork leg
+Khao na gai
+Khao gaeng|curry over rice
+Rad khao|rice with toppings
+Khao rad gaeng
+Krapao rice
+Thai beef salad
+Thai chicken salad
+Thai fish cakes
+Thai fried rice
+Thai curry noodles
+Thai coconut soup
+Thai hot and sour soup
+Thai pork skewers
+Thai grilled chicken
+Thai fried bananas
+Thai coconut pudding
+Thai papaya salad
+Thai crispy pork
+Thai stir fry
+Thai sweet sticky rice
+Thai jasmine rice
+Thai red curry duck
+Thai prawn curry
+Thai drunken noodles
+Thai crab cakes
+Thai lettuce wraps
+Thai satay chicken
+Thai cucumber salad
+Thai corn fritters
+Thai shrimp cakes
+Thai shrimp toast
+Thai pumpkin curry
+Thai pumpkin soup
+Thai noodle salad
+Thai rice noodles
+Thai pineapple curry
+Thai chicken curry
+Thai beef curry
+Thai pork curry
+Thai fish curry
+Thai vegetable curry
+Thai tofu curry
+Thai duck curry
+Thai lamb massaman
+Thai chicken wings
+Thai pork belly
+Thai crispy noodles
+Thai chili paste|nam prik pao paste
+Thai fried tofu
+Thai garlic pepper pork
+Thai steamed fish
+Thai grilled fish
+Thai fried fish
+Thai grilled squid
+Thai mussels
+Thai clams
+Thai oysters
+Thai chili crab
+Thai seafood soup
+Thai seafood curry
+Thai seafood fried rice
+Thai shrimp soup
+Thai sweet potato balls
+Thai sesame balls
+Thai rice cakes
+Thai sticky rice balls
+Thai taro balls
+Thai lotus seed dessert
+Thai jelly
+Thai coconut jelly
+Thai pandan cake
+Thai pandan waffles
+Thai banana fritters
+Thai banana pancake
+Thai doughnuts|patongko
+Thai milk toast
+Thai toast with condensed milk
+Thai breakfast rice soup
+Thai roti
+Thai grilled bananas
+Thai crispy rice
+Thai pork floss
+Thai fried pork
+Thai red pork
+Thai roast duck
+Thai duck soup
+Thai noodle soup
+Thai beef noodle
+Thai pork noodle
+Thai fish ball noodles
+Thai egg noodles
+Thai hot pot
+Thai bbq
+Thai fried insects|fried crickets
+Fried grasshoppers
+Silkworm pupae
+Red ant egg salad
+Sugar palm fruit|look tan
+Hoy jor|crab rolls
+Hae kuen|shrimp rolls
+Kuay teow lui suan|fresh noodle rolls
+Bamee kiew|wonton noodles
+Kiew nam|wonton soup
+Kiew tod|fried wontons
+Salapao|thai steamed buns
+Kanom jeep goong
+Khao tom mud|banana sticky rice in banana leaf
+Khao tom pad
+Khao niao ping|grilled sticky rice
+Khao jee|grilled sticky rice with egg
+Khao lam nong mon
+Khao pong
+Khao taen|rice crackers with cane syrup
+Khao soi moo
+Khao soi Mae Sai
+Nam prik ta daeng
+Nam prik maeng da
+Nam prik long reua
+Nam prik goong siap
+Nam phrik khaep mu
+Jaew mak len
+Tam mak hoong
+Tam lao
+Tam pa
+Tam kluay|banana papaya salad
+Tam mamuang poo
+Koi pla|raw fish salad
+Koi kung|dancing shrimp
+Goong ten|dancing shrimp salad
+Pla som tod
+Pla nin tod|fried tilapia
+Pla nin pao|salt crusted tilapia
+Pla tu nueng
+Pla kapong neung see ew|steamed sea bass with soy sauce
+Pla kapong tod nam pla
+Pla chon|snakehead fish
+Pla chon lui suan
+Pla duk foo
+Pla raa song kreung
+Gai ob ong|clay pot chicken
+Goong ob moh din
+Pu ob woon sen|crab with glass noodles
+Tom yum pla nin
+Kaeng som goong
+Kaeng liang
+Kaeng pa gai
+Kaeng phet moo
+Kaeng kiew wan pla krai|green curry with fish balls
+Kaeng kiew wan luk chin pla
+Kaeng mussaman gai
+Kaeng hang lay moo
+Kaeng ho
+Kaeng nor mai dong
+Kaeng pak waan|sweet leaf soup
+Kaeng jued woon sen
+Tom kha ped
+Tom yum mama
+Mama tom yum noodles
+Yum Yum noodles
+Mama noodles
+Moo grob pad prik gaeng
+Pad krapao moo krob
+Khai jiao moo sap
+Kai yat sai|stuffed omelette
+Kai toon|steamed egg
+Kai kem|salted egg
+Kai yiao ma|century egg
+Kai pam|grilled egg in banana leaf
+Kai nok krata|quail egg fritters
+Look chin tod|fried meatballs
+Moo tod|fried pork
+Moo sarong
+Moo palo|five spice pork
+Moo khem|salted pork
+Moo wan|sweet pork
+Moo yang jim jaew
+Kor moo yang|grilled pork neck
+Sai krok wun sen
+Sai ua samun prai
+Naem tod|fried sour pork
+Naem khao tod
+Pla muek kai|squid with egg
+Pla muek yat sai
+Hoi malaeng pu ob|baked mussels
+Hoi nang rom|oysters
+Kung yang|grilled prawns
+Kung tod kratiem|garlic prawns
+Kung pad nam prik pao
+Kung pad sataw
+Sataw pad kapi
+Pad ped pla duk
+Gai pad kaprao kai dao
+Gai yang jim jaew
+Gai tod kratiem|garlic fried chicken
+Gai tod nam pla|fish sauce wings
+Peek gai tod|thai fried chicken wings
+Peek gai yat sai|stuffed chicken wings
+Kanom pang sangkaya|bread with custard dip
+Kanom pang ping|grilled bread
+Kanom pang kratiem
+Roti mataba|martabak
+Mataba
+Kanom ko
+Kanom jak
+Kanom niao
+Kanom bueang yuan
+Kanom pak moh
+Kanom chin nam prik
+Kanom kai nok kratha
+Kanom sod sai
+Kanom tuay fu
+Woon kati|coconut jelly
+Woon bai toey|pandan jelly
+Woon maprao|coconut jelly in shell
+Sakoo maprao|sago coconut
+Kluay kai cheum
+Sa-rim|noodle dessert
+Lod chong singapore
+Ice kachang thai
+Nam kaeng sai
+Pang chi
+Kanom krok sod
+Kao tom mat
+Takoh sakoo
+Sankaya maphrao|custard in coconut
+Thai mango pudding
+Thai tea ice cream
+Thai tea cheesecake
+Thai tea crepe cake
+Butterfly pea rice|khao anchan
+Blue rice
+Nam prik pao fried rice
+Kaeng kari ped
+Pad thai sen chan
+Chanthaburi noodles
+Kuay teow sukhothai
+Kuay teow tom yum boran
+Kuay teow nam tok
+Kuay teow pad khi mao
+Kuay teow kai
+Guay teow kua gai
+Ba mee pu|crab egg noodles
+Ba mee kiew moo daeng
+Yen ta fo noodles
+Kuay chap nam khon
+Jok moo
+Jok gai
+Khao tom gui
+Khao tom gai
+Khao tom goong
+Khao chae phetchaburi

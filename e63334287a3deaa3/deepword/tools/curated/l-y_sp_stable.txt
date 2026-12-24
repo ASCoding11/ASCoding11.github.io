@@ -45,3 +45,695 @@ lunge line
 salt lick
 girth
 fly mask
+
+
+[add]
+Riding helmet|riding hat
+Riding boots
+Paddock boots
+Half chaps
+Riding gloves
+Body protector
+Riding crop|riding whip
+Dressage whip
+Lunge whip
+Lunging cavesson|cavesson
+Side reins
+Draw reins
+Running martingale
+Standing martingale
+Snaffle bit|snaffle
+Curb bit
+Pelham bit|pelham
+Kimberwick
+Hackamore
+Bitless bridle
+Noseband
+Flash noseband
+Throatlatch
+Browband
+Headstall
+Cheekpiece
+Bit guard
+Girth cover
+Cinch
+Latigo
+Saddle horn
+Cantle
+Pommel
+Saddle tree
+Saddle rack
+Saddle stand
+Saddle cover
+Bridle rack
+Tack trunk
+Tack box|grooming box|grooming tote
+Body brush
+Dandy brush|hard brush
+Face brush
+Rubber curry|rubber curry comb
+Metal curry comb
+Shedding blade
+Grooming mitt
+Tail brush
+Hoof pick brush
+Hoof boots
+Hoof dressing|hoof conditioner
+Hoof knife
+Hoof rasp|rasp
+Hoof nippers
+Anvil
+Forge
+Horseshoe nails
+Farrier apron
+Hoof stand
+Clippers|horse clippers
+Detangler|mane and tail detangler
+Coat conditioner
+Show sheen
+Fly whisk
+Fly boots
+Fly fringe
+Fly trap|fly paper
+Fly predators
+Bug zapper
+Stable blanket
+Turnout blanket|turnout rug
+Cooler|wool cooler
+Quarter sheet
+Exercise sheet
+Stable rug|horse rug
+Polo wraps
+Standing wraps|stable wraps
+Splint boots
+Brushing boots
+Open front boots
+Sports medicine boots
+Overreach boots
+Shipping boots|travel boots
+Head bumper
+Tail wrap
+Hay bag
+Slow feeder
+Feed bucket
+Feed scoop
+Feed room
+Grain|horse feed
+Sweet feed
+Pellets|feed pellets
+Beet pulp
+Bran mash|bran
+Alfalfa
+Timothy hay
+Haylage
+Chaff
+Supplements
+Electrolytes
+Salt block
+Mineral block
+Licky toy|horse lick
+Horse cookies|horse treats
+Water bucket
+Heated bucket
+Muck bucket|muck tub
+Manure fork|muck fork|pitchfork
+Stall fork
+Manure pile|muck heap
+Muck spreader|manure spreader
+Shavings|wood shavings
+Pellet bedding
+Rubber mats|stall mats
+Stall guard
+Stall door|dutch door
+Stall card|stall sign
+Aisle|barn aisle
+Grooming stall
+Tie ring
+Lead shank|lead chain
+Bucket hook
+Hay rack
+Corner feeder
+Manger
+Hayfork
+Bale twine|baling twine
+Hay hook
+Feed bags
+Grain bin
+Hay barn
+Indoor arena
+Outdoor arena
+Dressage arena|dressage letters
+Riding ring
+Mirror|arena mirror
+Arena drag
+Arena footing
+Ground poles|trot poles|cavaletti
+Jump standards
+Jump cups
+Crossrail|cross rail
+Vertical jump
+Oxer
+Flower boxes
+Pole bending poles
+Trail obstacles
+Mounting steps
+Grooming kit
+Vet wrap
+Liniment
+Poultice
+Wound spray
+Thermometer|horse thermometer
+Stethoscope
+Epsom salt
+Dewormer|wormer
+Twitch
+Weight tape
+Pasture
+Field shelter|run in shed
+Electric fence
+Wooden fence|post and rail fence
+Pasture gate
+Cattle gate
+Hay feeder|round bale feeder
+Turnout
+Lunging ring|lunge pen
+Treadmill|equine treadmill
+Wash stall
+Hose nozzle
+Spray bottle
+Towel|towels
+Rubber boots|wellies|wellingtons
+Muck boots
+Overalls|coveralls
+Barn coat
+Riding breeches|breeches
+Riding tights
+Jeans
+Belt buckle
+Bandana
+Riding jacket
+Hunt coat
+Stock tie
+Show shirt
+Rosette|rosettes
+Blue ribbon
+Horse show
+Lesson horse
+Lesson pony
+Riding instructor|riding teacher|instructor
+Barn manager
+Groom
+Stable boy
+Barn cat|barn cats
+Barn dog
+Barn owl
+Horseflies|horse fly
+Gelding
+Colt
+Filly
+Yearling
+Shetland pony
+Clydesdale
+Thoroughbred
+Quarter horse
+Arabian horse|arabian
+Appaloosa
+Paint horse
+Palomino
+Mustang
+Draft horse
+Miniature horse|mini horse
+Warmblood
+Friesian
+Morgan horse
+Tennessee walker
+Haflinger
+Welsh pony
+Connemara pony
+Icelandic horse
+Pony rides
+Horse whinny|neighing
+Horse manure
+Weathervane
+Cupola
+Barn doors|sliding barn door
+Lucky horseshoe
+Lesson schedule
+Waiver|liability waiver
+Clipboard
+Vending machine
+Bathroom|porta potty
+Bleachers
+Viewing area
+Picnic table
+Sunscreen
+Bug spray
+Water bottle
+Gooseneck trailer
+Horse van|horsebox
+Ramp
+Golf cart
+Gator|utility vehicle
+Bobcat|skid steer
+Hay wagon
+Wagon
+Buggy|horse and buggy
+Sleigh
+Sulky
+Driving harness|harness
+Blinkers|blinders
+Collar|horse collar
+Hames
+Breeching
+Long reins|long lines
+Bosal
+Mecate
+Romal
+Lariat|rope
+Roping dummy
+Saddle blanket
+Breast collar
+Back cinch
+Rope halter
+Leather halter
+Breakaway halter
+Lunge roller|roller
+Surcingle
+Sheepskin pad|half pad
+Gel pad
+Numnah
+Saddle cloth
+Side saddle|sidesaddle
+Stirrup irons
+Safety stirrups|peacock stirrups
+Stirrup pads
+Treeless saddle
+Dressage saddle
+Jumping saddle|close contact saddle
+Endurance saddle
+Australian saddle|stock saddle
+Riding lesson
+Ice boots
+Heat lamp
+Stall fan
+Security camera|barn camera
+Foaling stall
+Halter tag
+Freeze brand
+Microchip
+Passport|horse passport
+Coggins test|coggins papers
+Vet records
+Dentist|equine dentist
+Float|tooth float
+Chiropractor|equine chiropractor
+Bay horse
+Chestnut horse|sorrel
+Grey horse|gray horse
+Black horse
+White horse
+Roan
+Buckskin
+Dun horse
+Pinto
+Dapple grey
+Spotted horse
+Blaze
+Star marking
+Snip
+White socks
+Hooves|hoof
+Tail
+Forelock
+Withers
+Fetlocks
+Feathers|feathered feet
+Muzzle
+Horse hair
+Horse sweat
+Horse slobber
+Whinny|neigh
+Snort
+Nicker
+Hoof beats|clip clop
+Stomping
+Tail swishing
+Rolling in the dirt
+Horses grazing
+Horses sleeping
+Horse bucking
+Horse rearing
+Grooming
+Mucking out|mucking stalls
+Tacking up
+Untacking
+Lunging
+Jumping
+Walking
+Trotting
+Cantering
+Galloping
+Dressage
+Barrel racing
+Pole bending
+Trail riding
+Vaulting
+Pony club
+Gymkhana
+Show jumping
+Eventing
+Cross country jumps
+Western pleasure
+Reining
+Team penning
+Roping
+Polo
+Polo mallet
+Polo ball
+Hippotherapy|therapeutic riding
+Riding students
+Beginner riders
+Volunteers
+Working student
+Barn owner
+Side walkers
+Judges
+Ring steward
+Announcer
+Photographer
+Braider
+Saddle fitter
+Horse massage therapist|equine massage
+Feed delivery truck
+Hay delivery
+Shavings bags
+Straw bales
+Round bales
+Square bales
+Feed scale
+Feed chart
+Feed board
+Turnout schedule
+Lesson board
+Chalkboard
+Bulletin board
+Lost and found box
+Helmet rack
+Boot rack
+Boot jack
+Boot scraper
+Boot brush
+Tack hooks
+Saddle pad rack
+Blanket rack
+Blanket bar
+Blanket bag
+Horse laundry|washing machine
+Tack cleaning kit
+Leather conditioner
+Glycerine soap
+Neatsfoot oil
+Metal polish
+Dirt floor
+Brick aisle
+Rubber pavers
+Drain
+Hose reel
+Water spigot|faucet
+Frost free hydrant
+Heated water trough|tank heater
+Stock tank
+Water tank
+Rain barrel
+Mud
+Puddles
+Compost pile
+Fly strips
+Fly bait
+Mouse traps
+Pigeons
+Sparrows
+Raccoons
+Rabbits
+Llama
+Alpaca
+Pig
+Cow
+Sheep
+Miniature donkey
+Andalusian
+Lipizzaner|lipizzan
+Percheron
+Belgian draft horse|belgian horse
+Shire horse
+Suffolk Punch
+Hanoverian
+Trakehner
+Holsteiner
+Oldenburg
+Dutch Warmblood
+Standardbred
+American Saddlebred|saddlebred
+Paso Fino
+Peruvian Paso
+Missouri Fox Trotter
+Rocky Mountain horse
+Akhal Teke
+Lusitano
+Norwegian Fjord|fjord horse
+Irish Sport Horse
+Cleveland Bay
+Dartmoor pony
+Exmoor pony
+New Forest pony
+Highland pony
+Fell pony
+Dales pony
+Chincoteague pony
+Pony of the Americas
+Falabella
+Hackney pony
+Camargue horse
+Knabstrupper
+Marwari
+Brumby
+Criollo
+Hinny
+Broodmare
+Weanling
+Rescue horse
+Ex racehorse|off the track thoroughbred
+Schoolmaster horse
+Green horse
+Tie down
+Crupper
+Pony saddle
+Grazing muzzle
+Cribbing collar
+Ear bonnet|fly bonnet
+Horse hood
+Neck cover
+Hock boots
+Knee boots
+Skid boots
+Fetlock boots
+Tendon boots
+Horseshoe studs|studs
+Stud kit
+Hoof pads
+Hoof tester
+Clinchers
+Farrier hammer|driving hammer
+Pull offs
+Grooming block|grooming stone
+Whitening shampoo
+Hoof black|hoof polish
+Baby oil
+Quarter markers
+Braiding bands
+Braiding thread
+Yarn
+Seam ripper
+Pulling comb
+Bot knife
+Horse vacuum
+Grooming spray
+Cowboy Magic
+Absorbine
+Bag balm
+Bute|phenylbutazone
+Banamine
+Ichthammol
+Betadine
+Iodine
+Animalintex
+Duct tape
+Diapers
+Cotton wraps
+Gauze
+Ice packs
+Hoof soaking boot
+Syringes
+Paste syringe|oral syringe
+Vet stocks|horse stocks
+X ray machine
+Vet truck
+Grass hay
+Orchard grass
+Bermuda hay
+Oat hay
+Hay cubes
+Alfalfa cubes
+Senior feed
+Ration balancer
+Flaxseed
+Rice bran
+Corn
+Barley
+Mash
+Feed tub
+Feed pan
+Hanging feeder
+Hay ball
+Jolly ball
+Stall toy
+Salt block holder
+Rafters
+Barn roof
+Tin roof
+Stall bars|stall grills
+Stall front
+Sliding stall door
+Feed door
+Barn office
+Rider lounge
+Tack locker
+Cubbies
+Coat hooks
+Parking lot
+Gravel driveway
+Barn sign
+Slow horses sign
+Close the gate sign
+No smoking sign
+Equine liability sign
+Fire extinguisher
+Lightning rod
+Arena lights
+Speaker system
+Stopwatch
+Jump fillers
+Brush jump
+Wall jump
+Gate jump
+Water jump|liverpool jump
+Coop jump
+Ditch
+Log jump
+Tires
+Tarp
+Pool noodles
+Trail bridge
+Harrow
+Water truck
+Arena sprinklers
+Rubber footing
+Wood chips
+Helmet cover
+Hair bun
+Polo shirt
+Sun shirt
+Air vest
+Thermal breeches
+Cowboy boots
+Spur straps
+Competitor number
+Welsh cob
+Kladruber
+Selle Francais
+Belgian Warmblood
+Swedish Warmblood
+Westphalian
+Danish Warmblood
+Irish Draught
+Noriker
+Spotted Saddle Horse
+Racking horse
+American Cream Draft
+Grade horse
+Quarter pony
+Mounting
+Dismounting
+Leg up
+Emergency dismount
+Halting|halt
+Backing up
+Circles
+Figure eights
+Serpentines
+Diagonals
+Canter leads|leads
+Two point position|jumping position
+Sitting trot
+Rising trot
+Half halt
+Leg yield
+Shoulder in
+Flying lead change
+Spins
+Sliding stop
+Rollback
+Lesson plan
+Private lesson
+Group lesson
+Lunge lesson
+Riding camp|horse camp
+Certificates
+Lesson card|punch card
+Sign in sheet
+Horse books
+Horse magazines
+Horse posters
+Horse calendar
+Breyer horses|model horses
+Horse photos
+Show photos
+Plaques
+Muck rake
+Snow shovel
+Push broom
+Leaf blower
+Shop vac
+Power washer
+Tool box
+Hammer
+Baling wire
+Wire cutters
+Pocket knife
+Zip ties
+Height stick|measuring stick
+Video camera
+ATV|four wheeler
+Living quarters trailer
+Bumper pull trailer
+Trailer tie
+Water cooler
+Coffee pot
+Hot chocolate
+Winter blankets
+Neck rope
+Bucking strap
+Riding arena fence|arena rail
+Kick boards
+Viewing window
+Jump course
+Course map
+Dressage test sheet|dressage test
+Score sheet
+Grab strap
+Bucking roll|knee roll
+Horse blanket clips
+Snap hooks
+Carabiner
+Trail map
+Trail markers

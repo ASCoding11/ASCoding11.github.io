@@ -45,3 +45,392 @@ anvil
 Dorothy's house
 Mary Poppins
 confetti
+
+[add]
+Fireball
+Bolide
+Space debris
+Rocket stage
+Booster
+Spent rocket stage
+Satellite debris
+Tiangong 1
+Mir space station
+Skylab debris
+Starlink satellite
+Sputnik
+Re entry capsule|reentry capsule
+Soyuz capsule
+Dragon capsule
+Orion capsule
+Heat shield
+Nose cone
+Fuel tank
+External tank
+Solid rocket booster
+Falcon 9 booster
+Weather probe
+Radiosonde
+Dropsonde
+Space probe
+Lunar module
+Cosmic dust
+Micrometeorite
+Stardust
+Interstellar dust
+Tektite
+Chondrite
+Iron meteorite
+Stony meteorite
+Moon rock
+Mars rock
+Halley's comet debris
+Brimstone
+Manna
+Fire and brimstone
+Locust swarm
+Blood rain
+Red rain
+Fish rain|raining fish
+Raining frogs
+Raining spiders
+Raining worms
+Raining jellyfish
+Sleet pellets
+Ice pellets
+Snow pellets
+Soft hail
+Diamond dust
+Ice crystals
+Ice needles
+Black ice rain
+Freezing drizzle
+Sun shower
+Spitting rain
+Light rain
+Heavy rain
+Torrential rain
+Squall
+Sprinkle
+Thunderbolt
+Lightning bolt
+Ball lightning
+Sprite lightning
+Fallout
+Radioactive fallout
+Black rain
+Nuclear fallout
+Microplastics
+Saharan dust
+Desert dust
+Volcanic bombs
+Lava bombs
+Pumice
+Tephra
+Lapilli
+Cinders
+Embers
+Sparks
+Burning embers
+Wildfire ash
+Water bombs
+Water from a firefighting plane
+Crop dusting spray
+Pesticide
+Bird droppings|bird poop
+Bird poo
+Down feathers
+Bird nest
+Baby bird
+Fledgling
+Hawk
+Peregrine falcon dive
+Osprey
+Pelican diving
+Gannet
+Booby
+Kingfisher
+Swallow
+Swift
+Bat droppings
+Sugar glider
+Flying fish
+Flying snake
+Insects
+Beetles
+June bugs
+Moths
+Ants with wings|flying ants
+Termites
+Cicadas
+Caterpillar
+Inchworm
+Spider on a thread
+Ballooning spiders
+Gossamer
+Spider silk
+Tree frogs
+Lizards
+Iguanas falling from trees|falling iguanas
+Tortoise dropped by an eagle
+Shellfish dropped by gulls
+Clams dropped by seagulls
+Fish dropped by an osprey
+Snakes from trees
+Sloth
+Koala
+Monkey
+Mangoes
+Durian
+Breadfruit
+Pinecones
+Walnuts
+Chestnuts
+Conkers
+Buckeyes
+Hickory nuts
+Pecans
+Seed pods
+Samaras
+Whirlybirds
+Sycamore seeds
+Milkweed fluff
+Thistledown
+Blossoms
+Cherry blossoms
+Petals
+Flower petals
+Autumn leaves
+Fall leaves
+Spanish moss
+Mistletoe
+Dead branches
+Widowmaker
+Hailstorm
+Snowstorm
+Ice storm
+Blizzard snow
+Lake effect snow
+Graupel pellets
+Rain drops
+Water droplets
+Mist droplets
+Pollen grains
+Spores
+Fungal spores
+Dandelion seeds
+Bubbles
+Soap bubbles
+Ticker tape
+Paper confetti
+Party balloons
+Leaflet drop
+Propaganda leaflets
+Paper
+Paper money
+Bills
+Coins
+Gold coins
+Supplies
+Food drop
+Aid package|aid packages
+Humanitarian aid
+Relief supplies
+Parachuted supplies
+Cargo
+Parachute drop
+Bombs
+Missiles
+Shells
+Artillery shells
+Bullets
+Shrapnel
+Firework sparks
+Firework debris
+Rocket stick
+Flares
+Smoke bomb
+Base jumper
+Wingsuit flyer
+Parachutist
+Smokejumper
+Astronaut
+Cosmonaut
+Space tourist
+Plane crash
+Airplane parts
+Blue ice
+Frozen toilet waste
+Lost luggage
+Wheel from a plane
+Plane door
+Hot air balloon basket
+Glider pilot
+Model rocket
+Model airplane
+Toy parachute
+Paper plane
+Kite string
+Spear
+Javelin throw
+Shot put
+Discus
+Hammer throw
+Softball
+Pop up
+Foul ball
+Home run ball
+Shuttlecock
+Birdie
+Badminton birdie
+Volleyball serve
+Soccer ball
+Rugby ball
+Hacky sack
+Juggling balls
+Boomerang
+Drone delivery
+Package from a drone
+Pizza from a drone
+Quadcopter
+Weather satellite
+Spy satellite
+Dead satellite
+Space station
+Chinese rocket
+Long March rocket
+Spaceplane
+Asteroid fragment
+Chelyabinsk meteor
+Tunguska
+Hoba meteorite
+Willamette meteorite
+Allende meteorite
+Murchison meteorite
+Falling star
+Draconids
+Ursids
+Eta Aquariids
+Delta Aquariids
+Alpha Capricornids
+Kappa Cygnids
+Puppid Velids
+Andromedids
+Bielids
+Phoenicids
+Tau Herculids
+Arietids
+Sextantids
+Monocerotids
+Coma Berenicids
+Frogs from a waterspout
+Waterspout debris
+Hail the size of golf balls
+Hurricane rain
+Typhoon rain
+Snow showers
+Graupel showers
+Hail showers
+Wintry mix
+Sleet storm
+Mud rain
+Volcanic glass
+Pele's hair
+Pele's tears
+Hailstone the size of a baseball
+Kids' toys from a balcony
+Plums
+Apples from a tree
+Pears
+Figs
+Hedge apples
+Osage oranges
+Pinecone bomb
+Bread crumbs
+Seeds for birds
+Petals at a wedding
+Rice at a wedding
+Rose petals
+Glitter bomb
+Snow machine snow
+Fake snow
+Bubble snow
+Cannon confetti
+Streamer cannon
+Money gun cash
+Sky diver
+Witch on a broom
+Mary Poppins umbrella
+Peter Pan
+Tinker Bell
+Fairy dust
+Pixie dust
+Wishing star
+Fallen angel
+Lucifer
+Phaethon
+Bellerophon
+Vulcan
+Hephaestus
+Mjolnir
+Zeus's thunderbolt
+Lightning from Zeus
+Death Star debris
+Spaceship
+Flying saucer
+Alien spaceship
+Alien pods
+Meteor in Minecraft
+Fireballs in Mario
+Thwomp
+Bob omb
+Super Mario star
+Loot crate
+Fortnite battle bus
+Apex Legends drop
+Tetris pieces
+Puyo Puyo
+Candy Crush candies
+Raining men
+Raining cats and dogs
+Raining sideways
+Pennies from heaven song
+Stars fell on Alabama
+Sky lanterns
+Chinese lanterns
+Lantern
+Flying lantern
+Paper lanterns
+Parachuting cat
+Pigs that fly
+Cow from a tornado
+Sharknado sharks
+Twister cow
+Dorothy
+Toto
+Ruby slippers
+House from the sky
+Food from Cloudy with a Chance of Meatballs
+Jelly beans
+Gumballs
+Hamburgers
+Pancakes
+Spaghetti
+Cheeseburgers
+Hot dogs
+Donuts
+Gummy bears
+Marshmallows
+Chocolate rain
+Popcorn
+Fish from a pelican
+Hail of bullets
+Hail of arrows
+Snow from a tree branch
+Clumps of snow
+Snow bombs
+Ice chunks
+Ice from a plane wing
+Seeded rain
+Artificial rain
+Silver iodide

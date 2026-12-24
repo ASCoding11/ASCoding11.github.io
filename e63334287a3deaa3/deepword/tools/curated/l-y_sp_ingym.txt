@@ -43,3 +43,750 @@ smith machine
 chalk
 battle ropes
 leg press
+
+[add]
+Dumbbells|dumbbell
+Free weights
+Weight bench
+Flat bench
+Adjustable bench
+Hack squat machine
+Pendulum squat
+Belt squat machine
+Leg press machine
+Seated row machine
+Cable row
+Cable crossover
+Functional trainer
+Pulley
+Tricep rope
+Lat bar
+V bar
+Straight bar attachment
+D handle
+Ankle strap
+Shoulder press machine
+Chest fly machine
+Rear delt machine
+Bicep curl machine
+Tricep extension machine
+Assisted pull up machine
+Dip station
+Captain's chair|captains chair
+Hip thrust machine
+Glute bridge machine
+Glute kickback machine
+Hip adductor machine
+Back extension bench|hyperextension bench
+Glute ham developer|ghd
+Reverse hyper
+Torso rotation machine
+Ab crunch machine
+Seated calf raise
+Standing calf raise
+Leg curl
+Leg extension
+Hammer strength machine
+Plate loaded machine
+Selectorized machine
+Weight stack
+Pin
+Spotter
+Safety bars
+Spotter arms
+J hooks
+Landmine
+Deadlift platform
+Lifting platform
+Hex bar
+Curl bar
+Safety squat bar
+Swiss bar|football bar
+Axle bar
+Fat grips
+Barbell clips|spring clips
+Lockjaw collars
+Change plates
+Fractional plates
+Iron plates
+Rubber plates
+Calibrated plates
+Hand weights
+Neoprene dumbbells
+Adjustable dumbbells
+Fixed barbells
+Kettlebell rack
+Medicine ball rack
+Wall ball
+Stability ball|swiss ball
+Gym ball
+Weighted vest
+Weight vest
+Dip belt
+Lifting belt
+Lifting straps
+Lifting shoes
+Lifting chains
+Bands
+Mini bands|loop bands
+Booty bands
+Pull up assist band
+Suspension trainer
+Ab wheel
+Push up handles
+Push up bars
+Sit up mat
+Yoga mat
+Exercise mat
+Gym mat
+Foam mat
+Stretching mat
+Stretch strap
+Massage ball
+Lacrosse ball
+Peanut ball
+Vibrating foam roller
+Stretching machine
+Inversion table
+Wobble board
+Balance pad
+Half dome
+Speed ladder
+Agility cones
+Mini hurdles
+Plyo boxes|plyometric box
+Soft plyo box
+Jump box
+Step platform
+Aerobic step
+Reebok step
+Stepper
+Stair stepper
+Stairmaster|stair master
+Step mill
+Cross trainer
+Upright bike
+Indoor cycle
+Peloton
+Air bike
+Echo bike
+Fan bike
+Rowing machine erg|rower
+Concept2
+Ski machine
+Curved treadmill
+Manual treadmill
+Incline treadmill
+Walking pad
+Vertical climber
+Climbing machine
+Elliptical machine
+Lateral trainer
+Arm bike|upper body ergometer
+Hand cycle
+Prowler
+Push sled
+Sled track
+Turf
+Artificial turf
+Turf lane
+Tire flip
+Sledgehammer
+Farmer's carry handles|farmers walk handles
+Yoke
+Atlas stones
+Log bar
+Strongman equipment
+Climbing rope anchor
+Peg board
+Salmon ladder
+Monkey bars
+Rig
+Crossfit rig
+Pull up rig
+Wall ball target
+Rope climb
+Gymnastics mat
+Wall mirror
+Floor mirror
+Rubber flooring
+Gym flooring
+Interlocking tiles
+Foam tiles
+Hardwood floor
+Basketball court
+Indoor track
+Running track
+Volleyball court
+Badminton court
+Squash court
+Racquetball court
+Tennis court
+Pickleball court
+Pool
+Lap pool
+Kiddie pool
+Jacuzzi
+Steam room
+Ice bath
+Cold plunge
+Cryotherapy chamber
+Infrared sauna
+Red light therapy bed
+Tanning bed
+Hydromassage bed
+Massage table
+Physio table
+Massage therapist
+Physical therapist|physiotherapist
+Fitness instructor
+Yoga instructor
+Spin instructor
+Group fitness class
+Zumba class
+Spin class
+Yoga class
+Pilates class
+Boxing class
+Kickboxing class
+Crossfit class
+Hiit class
+Bootcamp class
+Aerobics class
+Bodypump class
+Water aerobics
+Martial arts mat
+Boxing gloves
+Hand wraps
+Focus mitts
+Thai pads
+Kick shield
+Double end bag
+Uppercut bag
+Freestanding bag
+Water bag
+Wrecking ball bag
+Body opponent bag|bob
+Mouthguard
+Headgear
+Shin guards
+Boxing ring ropes
+Mma cage|octagon
+Grappling dummy
+Wrestling mat
+Judo mats|tatami
+Sweat towel
+Gym towel
+Towel service
+Towel bin
+Disinfectant wipes|gym wipes
+Spray bottle
+Cleaning wipes
+Hand sanitizer station
+Mop
+Bucket
+Vacuum
+Paper towel dispenser
+Soap dispenser
+Shampoo
+Conditioner
+Body wash
+Shower gel
+Deodorant
+Lotion
+Hair spray
+Cotton swabs|q tips
+Mouthwash
+Razors
+Bathroom
+Changing room|locker room
+Padlock
+Combination lock
+Locker key
+Bench in locker room
+Shower curtain
+Shower stall
+Toilet stall
+Urinal
+Sink
+Hand dryer
+Bathroom scale
+Weighing scale
+Height chart
+Blood pressure monitor
+Body composition machine|inbody
+Tape measure
+Calipers
+Fitness tracker
+Smartwatch
+Apple watch
+Fitbit
+Chest strap
+Earbuds
+Airpods
+Phone holder
+Sound system
+Playlist
+Dj
+Loud music
+Televisions
+Flat screen tv
+Screens
+News on tv
+Sports on tv
+Wifi
+Charging station
+Water cooler
+Water dispenser
+Bottle filler
+Cups
+Paper cups
+Protein bars
+Snacks
+Pre workout|preworkout
+Creatine
+Bcaa|bcaas
+Supplements
+Sports drinks
+Gatorade
+Bottled water
+Shaker bottle|shaker
+Smoothies
+Juice bar
+Cafe
+Coffee
+Front desk
+Check in desk
+Staff
+Manager
+Sales rep
+Front desk staff
+Personal training office
+Gym owner
+Gym rats|gym rat
+Gym bros|gym bro
+Powerlifters
+Weightlifters
+Crossfitters
+Runners
+Cyclists
+Yogis
+Boxers
+Athletes
+Teenagers
+Seniors
+Beginners
+Regulars
+Muscles
+Biceps
+Abs
+Six pack
+Grunting
+Clanging weights
+Noise
+Smell
+Body odor
+Sweaty clothes
+Germs
+Dirty towels
+Puddle of sweat
+Workout clothes
+Gym clothes
+Leggings
+Yoga pants
+Shorts
+Tank top
+Hoodie
+Sweatpants
+Joggers
+Compression shirt
+Headband
+Sweatband
+Wristbands
+Running shoes
+Flip flops|shower shoes
+Socks
+Lifting gloves
+Grip pads
+Liquid chalk
+Chalk bucket
+Chalk bowl
+Tape
+Athletic tape
+Kinesiology tape
+Ice pack
+Heat pack
+Knee wraps
+Wrist wraps
+Elbow sleeves
+Back brace
+Ankle brace
+Knee brace
+Workout log|training log
+Notebook
+Clipboard
+Whiteboard
+Workout of the day|wod board
+Timer
+Interval timer
+Wall clock
+Gym timer
+Leaderboard
+Bulletin board
+Flyers
+Price list
+Membership desk
+Membership forms
+Waiver
+Id card
+Key fob
+Barcode scanner
+Access gate
+Security camera
+Cameras
+Alarm
+Emergency button
+Aed
+First aid box
+Ice machine
+Mini fridge
+Fridge
+Microwave
+Couches
+Lounge
+Waiting area
+Chairs
+Seating area
+Plants
+Logo
+Gym logo
+Banners
+Flags
+Trophies
+Medals
+Photos
+Murals
+Wall art
+Graffiti wall
+Motivational posters
+Quotes
+Exercise charts
+Muscle chart
+Instruction stickers
+Machine instructions
+Signs
+No dropping weights sign
+Re-rack your weights sign
+Wipe down equipment sign
+Lost and found
+Lost water bottles
+Forgotten keys
+Duffel bags
+Backpacks
+Cubbies
+Shelves
+Storage racks
+Ball rack
+Ball cart
+Equipment closet
+Storage room
+Office
+Kids club|childcare room|creche
+Playroom
+Nursery
+Stretch area
+Cardio area
+Weight room
+Free weight area
+Functional area
+Turf area
+Studio
+Spin room
+Boxing area
+Cycling studio
+Mezzanine
+Stairs
+Elevator
+Ramp
+Parking lot
+Entrance
+Doors
+Revolving door
+Air vents
+Ceiling fans
+Heater
+Thermostat
+Dehumidifier
+Air purifier
+Fluorescent lights
+Led lights
+Neon sign
+Spotlights
+Disco lights
+Skylights
+Floor to ceiling windows
+Blinds
+View of the street
+Pillars
+Columns
+Exposed brick
+Concrete floor
+Rubber mats
+Horse stall mats
+Foam pit
+Tumble track
+Air track
+Cheese mat|wedge mat
+Panel mat
+Folding mats
+Landing mat
+Spring floor
+Floor exercise mat
+Chalk tray
+Grips
+Dowel grips
+Rope
+Rings straps
+Still rings
+Horizontal bar|high bar
+Low bar
+Strap bar
+Pit
+Beam
+Floor beam
+Low beam
+High beam
+Bars
+Vault runway
+Run up mat
+Spotting block
+Kip bar
+Handstand blocks
+Handstand canes
+Stall bars|swedish ladder
+Climbing frame
+Gym bench
+Gym horse
+Box horse|vaulting box
+Buck
+Wooden box
+Basketballs
+Soccer balls
+Footballs
+Tennis balls
+Rackets
+Shuttlecocks
+Paddles
+Ping pong table
+Table tennis table
+Pool table
+Foosball table
+Hockey sticks
+Floor hockey sticks
+Pucks
+Frisbees
+Bean bags
+Rubber balls
+Playground balls
+Kickballs
+Foam balls
+Pinnies|bibs
+Jerseys
+Scrimmage vests
+Hula hoop
+Skipping rope
+Long jump rope
+Pull up bar doorway
+Gym teacher|pe teacher
+Pe class
+Students
+Basketball team
+Cheerleaders
+Pep rally
+School dance
+Assembly
+Stage
+Curtains
+Bleacher seats
+Folding chairs
+Tables
+Concession stand
+Score table
+Shot clock
+Backboard
+Net
+Rim
+Free throw line
+Court lines
+Center circle
+Three point line
+Painted floor
+Retractable hoops
+Divider curtain
+Wall pads
+Padding
+Safety padding
+Fire alarm
+Sprinkler
+Emergency exit
+Fire exit
+Fire door
+Ventilation
+Janitor's closet
+Lost socks
+Ice
+Lunch boxes
+Granola bars
+Bananas
+Apples
+Sweat stains
+Wet floor sign
+Caution sign
+Out of order sign
+Broken machine
+Squeaky machine
+Mirror selfies
+Selfie
+Influencer
+Camera tripod
+Tripod
+Ring light
+Filming
+Vlogger
+Phone stand
+Personal trainer clipboard
+Fitness assessment
+Body scan
+Weigh in
+Bodyweight
+Push ups
+Pull ups
+Squats
+Deadlifts
+Bench press
+Lunges
+Burpees
+Planks
+Crunches
+Sit ups
+Jumping jacks
+Mountain climbers
+Curls
+Stretching
+Warm up
+Cool down
+Spinning
+Rowing
+Jogging
+Lifting
+Sparring
+Climbing
+Swimming
+Dancing
+Zumba
+Pilates
+Yoga
+Tai chi
+Aerobics
+Calisthenics
+Circuit training
+Crossfit
+Bootcamp
+Hiit
+Boxing
+Kickboxing
+Muay thai
+Judo
+Karate
+Taekwondo
+Jiu jitsu
+Wrestling
+Gymnastics
+Cheerleading
+Volleyball
+Badminton
+Floor hockey
+Futsal
+Netball
+Handball
+Indoor soccer
+Pickleball
+Racquetball
+Squash
+Table tennis
+Indoor rowing
+Bodybuilding
+Powerlifting
+Weightlifting
+Olympic lifting
+Strongman
+Kettlebell class
+Barre
+Barre bar|ballet barre
+Ballet bar
+Dance floor
+Stereo
+Microphone
+Headset microphone
+Instructor platform
+Instructor stage
+Spin bikes in a row
+Bike seats
+Bike pedals
+Clip in shoes|cycling shoes
+Bike shoes
+Toe clips
+Resistance knob
+Display screen
+Console
+Heart rate grips
+Safety key
+Emergency stop
+Treadmill belt
+Incline button
+Speed buttons
+Cup holder
+Book holder
+Tablet holder
+Built in fan
+Built in tv
+Seat cushion
+Handlebars
+Foot straps
+Flywheel
+Pedals
+Cables
+Carabiner
+Chain
+Weight pins
+Cable attachments
+Attachment rack
+Hook
+Wall hooks
+Band hooks
+Band peg
+Storage bins
+Baskets
+Crates
+Equipment cart
+Cleaning cart
+Towel cart
+Laundry
+Washing machine
+Dryer
+Laundry room
+Mats rack
+Mat hanger
+Yoga bolster
+Bolster
+Meditation cushion
+Blankets
+Eye pillow
+Singing bowl
+Incense
+Candles
+Essential oil diffuser
+Calm music
+Hot yoga room
+Heated studio
+Humidifier

@@ -97,6 +97,18 @@ pelicans|pels
 bears|da bears
 bengals|cincy bengals
 diamondbacks|arizona dbacks|arizona d backs
+Stags|chicago stags
+Huskies|toronto huskies
+Bees|boston bees
+Yellow Jackets|frankford yellow jackets|yellowjackets
+Bulldogs|canton bulldogs|quebec bulldogs|new york bulldogs
+Wolverines|detroit wolverines
+Bisons|buffalo bisons
+Terrapins|baltimore terrapins
+Whales|chicago whales
+Terriers|st louis terriers
+Cougars|detroit cougars
+Badgers|milwaukee badgers
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

@@ -40,3 +40,763 @@ nose
 ear wax
 cyst
 scab
+
+[add]
+Tumor|tumour
+Polyp
+Fibroid
+Lipoma
+Keloid
+Hair follicles
+Split ends
+Dreadlocks
+Ponytail
+Bangs
+Mullet
+Afro
+Curls
+Ringlets
+Beard stubble|stubble
+Five o'clock shadow
+Soul patch
+Handlebar mustache
+Mutton chops
+Chin hair
+Neck hair
+Toe hair
+Finger hair
+Body hair
+Underarm hair|armpit hair
+Eyebrow hair
+Baby hair
+Lanugo
+Vellus hair
+White hair
+Silver hair
+Ingrown hair
+Hair roots
+Dandruff flakes
+Cradle cap
+Plaque psoriasis|psoriasis
+Eczema patch|eczema
+Dermatitis
+Calluses on hands
+Corns on feet
+Heel spur
+Bone spurs on heel
+Hammertoe
+Growth plate
+Baby fat
+Belly fat
+Love handles
+Muffin top
+Beer belly
+Pot belly
+Cellulite
+Stretch marks
+Spider veins
+Liver spots
+Sun spots
+Skin cells
+Epidermis
+Dermis
+Keratin
+Collagen
+Melanin
+Fingerprints
+Callused feet
+Toenail fungus
+Nail fungus
+Jock itch
+Candida
+Thrush
+Staph|staph bacteria
+Strep|strep bacteria
+E. coli
+Salmonella
+Lactobacillus
+Probiotics
+Microbiome|gut microbiome
+Gut flora
+Skin flora
+Mouth bacteria
+Head lice
+Nits
+Pinworms
+Roundworms
+Hookworms
+Parasites
+Swollen glands
+Goiter
+Thyroid
+Spleen
+Pancreas
+Kidneys
+Bladder
+Intestines|guts
+Small intestine
+Large intestine
+Colon
+Appendix
+Gallbladder
+Esophagus
+Throat
+Tongue
+Taste buds
+Gums
+Lips
+Cheeks
+Jaw
+Skull
+Spine
+Ribs
+Pelvis
+Femur
+Kneecap
+Shins
+Thighs
+Hips
+Waist
+Shoulders
+Chest
+Back
+Neck
+Wrists
+Ankles
+Elbows
+Knees
+Heels
+Palms
+Thumbs
+Pinky
+Big toe
+Eyes
+Eyeballs
+Retina
+Cornea
+Earlobes
+Nostrils
+Sinuses
+Uterus|womb
+Fetus|foetus
+Embryo
+Unborn baby
+Umbilical cord
+Growth hormone
+Blood
+Plasma
+Platelets
+Nerve cells|nerves
+Brain tissue
+Gray matter|grey matter
+Synapses
+Intelligence
+Wisdom
+Muscle mass
+Bone density
+Pecs
+Glutes
+Quads
+Hamstrings
+Lats
+Deltoids
+Traps
+Forearms
+Muscle fibers
+Scar tissue
+Keloid scar
+New skin
+Healing wound
+Callus on bone
+Fat cells
+Brown fat
+Tissue
+Cancer
+Melanoma
+Benign tumor
+Nodule
+Lump
+Bunions on toes
+Abscess
+Carbuncle
+Furuncle
+Pustule
+Zit
+Cystic acne
+Milia
+Sebaceous cyst
+Ingrown nail
+Blood blister
+Fever blister
+Canker sore
+Mouth ulcer
+Stomach ulcer
+Hernia
+Knot
+Goose egg
+Mucus|snot
+Boogers
+Phlegm
+Saliva
+Earwax buildup
+Tooth enamel
+Dentin
+Tooth roots
+Molars
+Canines
+Incisors
+Premolars
+Milk teeth
+Tonsil stones
+Bladder stones
+Cholesterol
+Arterial plaque
+Blood clot
+Hemorrhoids
+Fungal infection
+Bacterial infection
+Yeast infection
+Cold virus
+Flu virus
+Chicken pox
+Measles spots
+Shingles
+Warts on hands
+Verruca
+Moles on skin
+Beauty mark
+Skin tags on neck
+Seborrheic keratosis
+Calcification
+Bone growth
+Tail bone|tailbone
+Coccyx
+Hair on knuckles
+Beard hair
+Lashes
+Brows
+Fuzz
+Body fat
+Moons on nails|lunula
+Nail beds
+Calloused fingers
+Guitar calluses
+Blisters on feet
+Athlete's foot fungus
+Fat rolls
+Baby bump
+Self-esteem
+Patience
+Courage
+Love
+Hope
+Strength
+Endurance
+Stamina
+Flexibility
+Immunity
+Immune system
+Lymph
+Lymphocytes
+T cells
+B cells
+Macrophages
+Mast cells
+Osteoblasts
+Bone cells
+Tissue repair
+Fingernail ridges
+Thick skin
+Hard skin
+Freckles from sun
+Oil glands
+Sweat glands
+Man bun
+Braids
+Cornrows
+Locs
+Beard growth
+Facial hair
+Whiskers
+Toddler teeth
+Tooth decay
+Gum disease
+Gingivitis
+Pimples on back|bacne
+Blackheads on nose
+Rosacea
+Bumps on tongue
+Papillae
+Tongue bacteria
+Tonsils swelling
+Polyps in nose
+Nasal polyps
+Cataracts
+Pterygium
+Fetal hair
+Twins in womb
+Triplets
+Quadruplets
+Placenta tissue
+Amniotic sac
+Egg cells|eggs
+Bone marrow cells
+Red marrow
+Yellow marrow
+Staphylococcus epidermidis
+Streptococcus mutans
+Helicobacter pylori|h pylori
+Bifidobacteria|bifidobacterium
+Bacteroides
+Clostridium
+Candida albicans
+Malassezia
+Acne bacteria|cutibacterium acnes|propionibacterium acnes
+Gut microbes
+Archaea
+HPV
+Herpes
+Giardia
+Toxoplasma
+Scabies mites|scabies
+Crab lice
+Body lice
+Botfly larva
+Guinea worm
+Whipworm
+Liver fluke
+Schistosomes
+Threadworms
+Adenoma
+Hemangioma
+Neuroma
+Osteoma
+Papilloma
+Meningioma
+Fibroma
+Chondroma
+Dermoid cyst
+Ovarian cyst
+Baker's cyst
+Pilonidal cyst
+Chalazion
+Bone cyst
+Kidney cyst
+Breast cyst
+Cherry angioma
+Xanthelasma
+Dermatofibroma
+Actinic keratosis
+Cutaneous horn
+Heberden's nodes
+Tophi
+Osteophyte
+Exostosis
+Torus palatinus
+Keratosis pilaris
+Enlarged prostate
+Prostate
+Endometrium|uterine lining
+Endometriosis
+Ovaries
+Adrenal glands
+Pituitary gland
+Pineal gland
+Thymus
+Hypothalamus
+Cerebellum
+Cerebrum
+Brain stem
+Spinal cord
+Hippocampus
+Amygdala
+Frontal lobe
+Nerve endings
+Myelin
+Diaphragm
+Trachea|windpipe
+Larynx|voice box
+Vocal cords
+Bronchi
+Alveoli
+Arteries
+Veins
+Capillaries
+Aorta
+Heart muscle
+Heart valves
+Blood supply
+Hip bone
+Collarbone|clavicle
+Shoulder blade|scapula
+Breastbone|sternum
+Humerus
+Radius
+Ulna
+Tibia
+Fibula
+Patella
+Vertebrae
+Jawbone|mandible
+Cheekbones
+Metatarsals
+Metacarpals
+Phalanges
+Knuckle bones
+Ankle bones
+Heel bone
+Wrist bones
+Tiny ear bones
+Sinus cavities
+Skull plates
+Fontanelle
+Gluteus maximus
+Hamstring muscles
+Calf muscles
+Quadriceps
+Pectorals
+Abdominal muscles
+Obliques
+Rotator cuff
+Trapezius
+Latissimus dorsi
+Erector spinae
+Hip flexors
+Forearm muscles
+Jaw muscles
+Tongue muscle
+Heart chambers
+Cartilage in ears
+Nose cartilage
+Meniscus
+Joint fluid
+Belly button
+Hair shaft
+Hair bulb
+Toe knuckles
+Nail plate
+Claws
+Nails on toes
+Thick toenails
+Fungal toenail
+Long nails
+Visceral fat
+Subcutaneous fat
+Fatty liver
+Fat deposits
+Bigger feet
+Arm span
+Biceps peak
+Muscle knots
+Callused palms
+Calluses on feet
+Corn on toe
+Plantar fasciitis spur
+Nail ridges
+Hair on toes
+Hair on ears
+Ear tufts
+Moles on back
+Skin spots
+Pigment spots
+Vitiligo patches
+Port-wine stain
+Strawberry mark
+Cafe au lait spots
+Mongolian spot
+Stork bite
+Angel kiss
+Spider angioma
+Pyogenic granuloma
+Lichen
+Molluscum
+Granuloma
+Seborrheic wart
+Flat wart
+Common wart
+Mole on face
+Pockmarks
+Bumpy skin
+Chicken skin
+Ingrown beard hair|razor bumps
+Folliculitis
+Stye on eyelid
+Lump in throat
+Swollen tonsils
+Swollen lymph nodes
+Cold sores on lip
+Milk spots
+Baby acne
+Tooth buds
+Wisdom tooth
+Extra teeth
+Fangs
+Gum tissue
+Tooth plaque
+Tartar buildup
+Tongue coating
+White tongue
+Hairy tongue
+Bad breath bacteria
+Yeast on skin
+Mold spores
+Ringworm rash
+Fungus between toes
+Microbes
+Cancer cells
+Leukemia cells
+Benign growth
+Malignant tumor
+Brain tumor
+Skin cancer
+Lung tumor
+Colon polyp
+Bone tumor
+Cysts in kidneys
+Pancreatic stones
+Salivary stones
+Ear stones|otoliths
+Bones in a child
+Child
+Daughter
+Son
+Fetal heartbeat
+Baby's hair
+Baby's teeth
+Bun in the oven
+Appetite
+Anger
+Fear
+Jealousy
+Curiosity
+Kindness
+Talent
+Skills
+Muscle memory
+Character
+Personality
+Bad habits
+Faith
+Friendship
+Gratitude
+Joy
+Happiness
+Self-confidence
+Resilience
+Pride
+Envy
+Doubt
+Imagination
+Creativity
+Fu Manchu mustache|fu manchu
+Chinstrap beard|chin strap
+Horseshoe mustache
+Pencil mustache
+Walrus mustache
+Chevron mustache
+Toothbrush mustache
+Imperial mustache
+Full beard
+Garibaldi beard
+Verdi beard
+Ducktail beard
+Balbo beard
+Anchor beard
+Neckbeard
+Long beard
+Lumberjack beard
+Wizard beard
+Long hair
+Rattail
+Mane of hair
+Hair bun
+Bushy eyebrows
+Long eyelashes
+Thick hair
+Wavy hair
+Curly hair
+Straight hair
+Red hair
+Blonde hair
+Brown hair
+Black hair
+Natural hair
+Regrowth|roots
+New hair
+Baby curls
+Beard dandruff
+Hairy legs
+Hairy arms
+Hairy chest
+Hairy back
+Long fingernails
+Long toenails
+Curved nails
+Club nails
+Spoon nails
+Nail clubbing
+Yellow nails
+Thick toenails from fungus
+Ingrown fingernail
+Paronychia
+Whitlow
+Ganglion
+Synovial cyst
+Mucous cyst
+Epidermoid cyst
+Thyroid nodule
+Vocal cord nodules
+Vocal cord polyp
+Lung nodule
+Liver cyst
+Pancreatic cyst
+Brain cyst
+Arachnoid cyst
+Cholesteatoma
+Ear polyp
+Ear exostosis|surfer's ear
+Pinguecula
+Gum boil
+Dental abscess
+Mucocele
+Fordyce spots
+Tongue papilloma
+Oral thrush
+Nasal growth
+Nose hair growth
+Rhinophyma
+Sebaceous hyperplasia
+Syringoma
+Angioma
+Spider nevus
+Dysplastic nevus
+Atypical mole
+Blue nevus
+Halo nevus
+Congenital mole
+Basal cell carcinoma
+Squamous cell carcinoma
+Kaposi sarcoma
+Sarcoma
+Lymphoma
+Myeloma
+Carcinoma
+Glioma
+Neuroblastoma
+Osteosarcoma
+Fibroadenoma
+Uterine polyp
+Uterine fibroids
+Endometrial polyp
+Bladder polyp
+Gallbladder polyp
+Stomach polyp
+Colon growth
+Molluscum contagiosum
+Filiform wart
+Periungual wart
+Warts on feet
+Fungal nail
+Onychomycosis
+Tinea
+Tinea versicolor
+Pityriasis
+Seborrheic dermatitis
+Dandruff fungus
+Head lice eggs
+Maggots
+Fly larvae
+Strongyloides
+Trichinella
+Filarial worms
+Ascaris
+Hookworm larvae
+Cysticercosis
+Tapeworm cysts
+Amoeba
+Plasmodium
+Malaria parasite
+Trypanosomes
+Leishmania
+Lyme bacteria
+Tuberculosis bacteria
+Streptococcus
+Staphylococcus
+Lactobacillus acidophilus
+Escherichia coli
+Enterococcus
+Akkermansia
+Prevotella
+Ruminococcus
+Faecalibacterium
+Corynebacterium
+Micrococcus
+Methanogens
+Yeast cells
+Fungal spores
+Mycelium
+Black mold
+Aspergillus
+Histoplasma
+Valley fever fungus
+Cryptococcus
+Pneumocystis
+Callus on bone after a break
+Bone callus
+New bone
+Healing bone
+Healed fracture
+Bone growth plates
+Epiphysis
+Baby fat cells
+Adipose tissue
+Fat tissue
+Fat pads
+Cheek fat
+Chin fat
+Neck fat
+Arm fat
+Thigh fat
+Back fat
+Hip fat
+Tummy fat
+Fat belly
+Muscle tissue
+Bone tissue
+Nerve tissue
+Connective tissue
+Epithelial tissue
+Mucous membrane
+Stomach lining
+Intestinal lining
+Villi
+Microvilli
+Cilia
+Skin layers
+Calloused heels
+Bone spurs on spine
+Knuckle pads
+Garrod's pads
+Dupuytren's contracture
+Rheumatoid nodules
+Gouty tophus
+Kidney stone crystals
+Uric acid crystals
+Calcium buildup
+Plaque in arteries
+Fatty deposits
+Scar tissue in lungs
+Adhesions
+Fibrosis
+Granulation tissue
+Callous tissue
+Hypertrophic scar
+Proud flesh
+New blood vessels
+Collateral arteries
+Capillary growth
+Brain connections
+Neural pathways
+Dendrites
+Axons
+Myelin sheath

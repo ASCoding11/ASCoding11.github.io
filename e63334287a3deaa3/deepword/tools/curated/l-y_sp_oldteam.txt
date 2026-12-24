@@ -42,3 +42,258 @@ St. Louis Browns
 Syracuse Nationals
 California Golden Seals
 Buffalo Braves
+
+[add]
+Card-Pitt
+Chicago Staleys
+Racine Cardinals
+St. Louis Gunners
+Staten Island Stapletons
+Orange Tornadoes
+Newark Tornadoes
+Kansas City Cowboys
+Hammond Pros
+Columbus Panhandles
+Rochester Jeffersons
+Buffalo All-Americans
+Muncie Flyers
+Evansville Crimson Giants
+Tonawanda Kardex
+Kenosha Maroons
+Milwaukee Badgers
+Minneapolis Marines
+Minneapolis Red Jackets
+Hartford Blues
+Los Angeles Buccaneers
+Chicago Tigers
+Cleveland Tigers
+Cleveland Bulldogs
+Detroit Wolverines
+Detroit Panthers
+Detroit Heralds
+Toledo Maroons
+New York Bulldogs
+Miami Seahawks
+Los Angeles Dons
+Chicago Rockets
+Chicago Hornets
+Oakland Invaders
+Philadelphia Stars
+Los Angeles Express
+Arizona Wranglers
+Denver Gold
+Chicago Blitz
+Tampa Bay Bandits
+Boston Breakers
+Washington Federals
+Memphis Showboats
+Jacksonville Bulls
+Houston Gamblers
+San Antonio Gunslingers
+Baltimore Stars
+Pittsburgh Maulers
+Orlando Renegades
+Portland Breakers
+New Orleans Breakers
+Las Vegas Outlaws
+Memphis Maniax
+Chicago Enforcers
+New York/New Jersey Hitmen|ny nj hitmen|new york new jersey hitmen
+Orlando Rage
+San Francisco Demons
+Birmingham Thunderbolts
+Dallas Renegades
+Tampa Bay Vipers
+New York Guardians
+LA Wildcats|los angeles wildcats
+San Antonio Commanders
+Atlanta Legends
+Birmingham Iron
+Memphis Express
+Salt Lake Stallions
+San Diego Fleet
+Arizona Hotshots
+Barcelona Dragons
+Amsterdam Admirals
+Rhein Fire
+Scottish Claymores
+Berlin Thunder
+Cologne Centurions
+Hamburg Sea Devils
+England Monarchs
+Birmingham Americans
+Memphis Southmen
+The Hawaiians|hawaiians
+Southern California Sun
+Shreveport Steamer
+Jacksonville Sharks
+Detroit Wheels
+Philadelphia Bell
+Florida Blazers
+Portland Storm
+Ottawa Rough Riders
+Ottawa Renegades
+Baltimore Stallions
+Shreveport Pirates
+Las Vegas Posse
+Sacramento Gold Miners
+San Antonio Texans
+Birmingham Barracudas
+Memphis Mad Dogs
+Montreal Concordes
+Edmonton Eskimos
+New York Giants baseball|new york giants
+Boston Bees
+Boston Doves
+Boston Rustlers
+Brooklyn Superbas
+Brooklyn Atlantics
+Cleveland Naps
+Cleveland Blues
+Cleveland Bronchos
+Cincinnati Redlegs
+Philadelphia Blue Jays
+Chicago White Stockings
+Chicago Orphans
+Chicago Colts
+St. Louis Perfectos
+St. Louis Brown Stockings
+Pittsburgh Alleghenys
+Brooklyn Tip-Tops
+Chicago Whales
+Baltimore Terrapins
+Pittsburgh Rebels
+St. Louis Terriers
+Kansas City Packers
+Buffalo Blues
+Indianapolis Hoosiers
+Newark Peppers
+Boston Red Stockings
+Boston Pilgrims
+Hartford Dark Blues
+Louisville Grays
+Kansas City Monarchs
+Indianapolis Clowns
+Baltimore Elite Giants
+New York Black Yankees
+Memphis Red Sox
+Hilldale Daisies|hilldale club
+New York Cubans
+Detroit Stars
+St. Louis Stars
+Cleveland Buckeyes
+Atlanta Black Crackers
+Bacharach Giants
+Cuban X-Giants
+Rockford Peaches
+Racine Belles
+South Bend Blue Sox
+Kenosha Comets
+Fort Wayne Daisies
+Grand Rapids Chicks
+Kalamazoo Lassies
+Milwaukee Chicks
+Peoria Redwings
+Indianapolis Jets
+Indianapolis Kautskys
+Anaheim Amigos
+Los Angeles Stars
+Oakland Oaks
+Washington Caps
+Houston Mavericks
+Minnesota Muskies
+Minnesota Pipers
+Memphis Pros
+Memphis Sounds
+Carolina Cougars
+San Diego Conquistadors
+Baltimore Claws
+San Antonio Stars
+Brooklyn Americans
+Quebec Bulldogs
+Toronto Blueshirts
+Chicago Black Hawks
+Houston Aeros
+New England Whalers
+Cincinnati Stingers
+Birmingham Bulls
+Indianapolis Racers
+Minnesota Fighting Saints
+Philadelphia Blazers
+Vancouver Blazers
+Calgary Cowboys
+Toronto Toros
+Ottawa Nationals
+Michigan Stags
+Baltimore Blades
+San Diego Mariners
+Phoenix Roadrunners
+Denver Spurs
+Chicago Cougars
+Los Angeles Sharks
+Cleveland Crusaders
+New York Raiders
+New York Golden Blades
+Jersey Knights
+Alberta Oilers
+Seattle Metropolitans
+Victoria Cougars
+Vancouver Millionaires
+Kenora Thistles
+Montreal Victorias
+Montreal Impact
+Chicago Sting
+Fort Lauderdale Strikers
+Tulsa Roughnecks
+Minnesota Kicks
+Los Angeles Aztecs
+California Surf
+Team America
+Dallas Tornado
+Atlanta Chiefs
+Philadelphia Fury
+Toronto Blizzard
+Golden Bay Earthquakes
+Las Vegas Quicksilvers
+Edmonton Drillers
+Detroit Express
+Memphis Rogues
+Houston Hurricane
+Oakland Stompers
+Hartford Bicentennials
+Connecticut Bicentennials
+Team Hawaii
+Boston Beacons
+Denver Dynamos
+Miami Toros
+San Antonio Thunder
+Baltimore Comets
+San Diego Jaws
+Colorado Caribous
+Calgary Boomers
+Western New York Flash
+FC Kansas City
+Sky Blue FC
+Atlanta Beat
+Philadelphia Independence
+magicJack
+Saint Louis Athletica
+Small Heath
+Thames Ironworks
+Dial Square
+Woolwich Arsenal
+Newton Heath
+Ardwick
+Singers FC
+Christ Church FC
+Leeds City
+Third Lanark
+Gretna FC
+Airdrieonians
+Meadowbank Thistle
+Aldershot FC
+Celtic Warriors
+Border Reivers
+London Wasps|wasps
+Worcester Warriors
+London Irish

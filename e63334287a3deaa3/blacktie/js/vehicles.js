@@ -316,7 +316,7 @@
     v.tyre = ty.water || sp < 1.5 ? 0 : M.clamp(Math.max((Math.abs(v.slip) - 0.1) * 4.5, hb && sp > 3 ? 0.85 : 0, (Math.hypot(v.kx, v.kz) - 1.8) * 0.3, thr > 0.6 && v.v > 0 && v.v < 5 && acc > 9 ? 0.5 : 0), 0, 1); v.lock = thr < -0.6 && v.v > 5 && !ty.water ? 0.6 : 0;
     v.screech = (Math.abs(v.slip) > 0.14 || v.kx * v.kx + v.kz * v.kz > 6) && sp > 6 && !ty.water && !v.flip;
     // the sea has no wall round it: out at the map's edge a current turns the bow for home and carries the boat back
-    var ed = ty.water ? W.edge(v.pos.x, v.pos.z, 30, _edge) : null, ek = ed ? ed.k : 0;
+    var ed = ty.water && !v.film ? W.edge(v.pos.x, v.pos.z, 30, _edge) : null, ek = ed ? ed.k : 0;
     if (ek > 0) {
       var outw = -(Math.sin(v.yaw) * ed.x + Math.cos(v.yaw) * ed.z), hm = M.wrap(Math.atan2(ed.x, ed.z) - v.yaw);
       if (outw > -0.6) v.yaw += (hm < 0 ? -1 : 1) * Math.min(Math.abs(hm), Math.min(1, ek * 2.2) * 1.3 * dt);
@@ -432,6 +432,11 @@
     });
   }
 
+  // the player rides in the seat (a film uses it too, js/cine.js)
+  V.sit = function (p) {
+    var v = p.vehicle, c = Math.cos(v.yaw), s = Math.sin(v.yaw), se = v.ty.seat; p.yaw = v.yaw;
+    p.pos.set(v.pos.x + se[0] * c + se[2] * s, v.pos.y + se[1] - 0.63 * (p.actor.height / 1.8) * 1.04, v.pos.z - se[0] * s + se[2] * c);   // seat height is where the hips sit (the sitting clip's hips are 0.63 m above its root)
+  };
   // the driver each frame (called from the player's state machine)
   V.stepDriver = function (p, dt) {
     var v = p.vehicle, I = RP.In;
@@ -439,10 +444,7 @@
     drive(v, dt, thr, st, hb); hitPeople(v);
     if (v.hit > 3) { RP.Cam.shake(Math.min(0.9, v.hit * 0.05)); RP.Audio.crash(v.pos, v.hit * 0.11); if (v.hit > 15) p.takeDamage(Math.min(20, (v.hit - 12) * 1.1), {}); }   // (a big smash hurts; scrapes and knocks don't)
     v.hit = 0;
-    // the player rides in the seat
-    var c = Math.cos(v.yaw), s = Math.sin(v.yaw), se = v.ty.seat;
-    p.pos.set(v.pos.x + se[0] * c + se[2] * s, v.pos.y + se[1] - 0.63 * (p.actor.height / 1.8) * 1.04, v.pos.z - se[0] * s + se[2] * c);   // seat height is where the hips sit (the sitting clip's hips are 0.63 m above its root)
-    p.yaw = v.yaw; p.speed = 0; p.vel.set(Math.sin(v.yaw) * v.v, 0, Math.cos(v.yaw) * v.v); p.onGround = true;
+    V.sit(p); p.speed = 0; p.vel.set(Math.sin(v.yaw) * v.v, 0, Math.cos(v.yaw) * v.v); p.onGround = true;
     p.noise = Math.abs(v.v) > 2 ? 22 : 8;
     if (!busy && (I.pressed('enter') || I.pressed('interact'))) V.exit(p, true);
   };
@@ -465,6 +467,7 @@
       setLod(v, v.driver === p || (cd < farD && (!low || cd < 9 || v === _one)) ? 0 : cd < hideD ? 1 : 2); if (v.lod === 1) RP.Cars.size(v.g.userData.far, cd);
       if (v.gone) { /* lies where it fell */ }
       else if (v.fly) stepFly(v, dt);
+      else if (v.film) v.film(v, dt);   // (a film drives it, js/cine.js)
       else if (v.traffic && RP.Traffic) RP.Traffic.step(v, dt);
       else if (v.crew) RP.Pursuit.step(v, dt);
       else if (!v.driver && (Math.abs(v.v) > 0.05 || v.air || v.kx || v.kz || v.kw)) { drive(v, dt, 0, 0, true); hitPeople(v); v.hit = 0; }   // rolls to a stop
