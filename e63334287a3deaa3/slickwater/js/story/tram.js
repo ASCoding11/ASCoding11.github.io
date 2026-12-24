@@ -5,6 +5,7 @@
  *
  *   A.on(x)      the first cabin sets off at x (1402 Manhattan, 1582 the first tower, 1900 the second, 2260 the third, 2337 the island), going east
  *   A.at(name)   a spot in it: me mara odell nell (null: the middle)      A.x  how far it is      A.off()  away, and the city has its cabin back
+ *   A.shot(from, to, fov)   the story's camera, riding along: both are [east, up, south] from the middle of the floor; A.shot() gives the view back
  *
  * Without a picture (the tests' stand-in for the world) only the spots are there.
  */
@@ -15,6 +16,9 @@
   function real() { return !!(RP.R && RP.R.scene && RP.W && RP.W.addBox && typeof THREE !== 'undefined' && RP.Transit && RP.Transit.cabins.length); }
   function pos() { return cab ? { x: cab.x, y: cab.y - DOWN, z: cab.z } : { x: 1500, y: 40, z: -1200 }; }
   A.at = function (n) { var p = pos(), s = SPOT[n] || [0, 0, 1.57]; return { x: p.x + s[0], y: p.y, z: p.z + s[1], yaw: s[2] }; };
+
+  function off(q) { return function () { var p = pos(); return { x: p.x + q[0], y: p.y + q[1], z: p.z + q[2] }; }; }
+  A.shot = function (from, to, fov) { if (from) K.shot(off(from), off(to), fov); else K.shot(null); };
 
   // everything of the cabin as one mesh: boxes [x, y, z, size x, y, z, colour], y from the floor up
   function build() {

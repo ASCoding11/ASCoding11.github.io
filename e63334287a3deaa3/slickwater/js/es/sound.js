@@ -1,6 +1,6 @@
 /* The Spanish of the sound part: the car radio (js/radio.js). The hosts of six stations speak English on purpose, as in New York; Fuego speaks Spanish. */
 if (window.BackRoomLang) BackRoomLang.add({
-  'Radio': 'Radio', 'Radio off': 'Radio apagada', 'Beats from the front steps': 'Ritmos desde la escalera', 'Synths for empty bridges': 'Sintetizadores para puentes vacíos', 'Jazz, small room': 'Jazz en sala pequeña',
+  'Radio': 'Radio', 'Radio off': 'Radio apagada', 'Beats from the front steps': 'Ritmos desde la escalera', 'Synths for empty bridges': 'Sintes para puentes vacíos', 'Jazz, small room': 'Jazz en sala pequeña',
   'House and techno, mind the pipe': 'House y techno, ojo con la tubería', 'Loud guitars from below': 'Guitarras fuertes desde abajo', 'News, traffic and shouting': 'Noticias, tráfico y gritos',
   // what people call out (js/audio.js, A.say); the words you hear are English
   "You can't be in here.": 'Aquí no puedes estar.', 'This floor is closed. Turn around.': 'Este piso está cerrado. Da la vuelta.',

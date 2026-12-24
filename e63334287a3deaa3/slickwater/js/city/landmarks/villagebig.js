@@ -30,7 +30,7 @@
       schl: { bay: [5, 4.6, 5.6][v], fh: 4.1, w: [4.1, 3.7, 4.7][v], h: 2.75, sill: 0.85, n: 3, mw: 0.24, px: 2, py: 4, fr: 0.05, dep: 0.26, mu: h % 2 ? '#d2cfc4' : '#7d8482', bl: 0.6, lit: 0.4 }, schn: { bay: 3.4, fh: 3.7, w: 3.15, h: 1.9, sill: 1.0, n: 2, mw: 0.08, px: 1, py: 2, fr: 0.05, dep: 0.12, mu: '#7d8486', bl: 0.55, lit: 0.5 },
       civ: { bay: [2.7, 3.1, 2.5][v], fh: 3.9, w: 1.35, h: 2.4, sill: 0.85, px: 1, py: 2, fr: 0.06, dep: 0.24, mu: '#393f3f' }, loft: { bay: [4.8, 4.2, 5.4][v], fh: 4, w: [4, 3.4, 4.6][v], h: 2.6, sill: 0.8, n: [3, 2, 3][v], mw: 0.15, px: v === 1 ? 2 : 1, py: 3, fr: 0.045, dep: 0.26, mu: '#3a4040', bl: 0.35, lit: 0.6 },
       chap: { kind: 5, bay: 3.6, fh: 6.5, w: 1.5, h: 4.1, sill: 1.5, px: 2, py: 4, dep: 0.3, mu: '#4a4640', bl: 0, lit: 0.6 }, park: { kind: 2, bay: 0, fh: 3.1, h: 1.6, mw: 0, sp: '#1b1e1f', e: 0 }, fins: {} }[/fire|ten/.test(t) ? 'civ' : t], a; for (a in A) w[a] = A[a];
-    S(o.W, w); S(o.P, { kind: 0 }, o.W); S(o.B, /schl|civ|fire|loft/.test(t) ? { kind: 1, bay: t === 'civ' || t === 'fire' ? w.bay : 2.7, fh: 4, w: t === 'civ' || t === 'fire' ? 1.35 : 1.6, h: 1.9, sill: 1.35, n: 1, px: 2, py: 2, tex: 'stone', wall: h % 4 ? '#a2977f' : '#8b8478', jw: 1.2, jh: 0.6, span: 0, dep: 0.28 } : { h: Math.min(w.h, 1.9), sill: 1.1, span: 0, kind: 1, w: Math.min(w.w, 1.6), bay: Math.max(2.6, w.bay), px: 1 }, o.W);
+    S(o.W, w); S(o.P, { kind: 0 }, o.W); S(o.B, /schl|civ|fire|loft/.test(t) ? { kind: 1, bay: t === 'civ' || t === 'fire' ? w.bay : 2.7, fh: 4, w: t === 'civ' || t === 'fire' ? 1.35 : 1.6, h: 1.9, sill: 1.35, n: 1, px: 2, py: 2, tex: 'stone', wall: h % 4 ? '#a2977f' : '#8b8478', jw: 1.2, jh: 0.6, span: 0, dep: 0.28 } : { h: Math.min(w.h, 1.9), sill: 1.1, span: 0, kind: 1, w: Math.min(w.w || 1.4, 1.6), bay: Math.max(2.6, w.bay || 0), px: 1 }, o.W);
     S(o.B + 'P', { kind: 0 }, o.B); S(o.P + 'T', /schl|civ|fire|loft|chap|ten/.test(t) ? { kind: 0, tex: 'stone', wall: '#aba088', rough: 0.85 } : { wall: t === 'curt' ? FRAME[(h >> 2) % 4] : mix(paint(r[5]), '#c9c5ba', 0.35) }, o.P); return o;
   }
   var NAMES = ['FLOWERS', 'BAGELS', 'DRY CLEANERS', 'PHARMACY', 'NOODLES', 'WINE & SPIRITS', 'CORNER BOOKS', 'THE QUIET CAFE', 'HARDWARE', 'PET SHOP', 'TACOS', 'BAKERY', 'SUSHI TEN', 'OPTICIAN', 'DELI & GROCERY', 'TEA ROOM', 'BARBER', 'CHEESE'], PAINT = ['black', 'grey', 'navy', 'green', 'red', 'wood', 'cream', 'teal'], QUIET = ['black', 'grey', 'black', 'navy', 'grey', 'black', 'cream'], AW = ['Black', 'Green', 'Navy', 'Red'], INK = { cream: 'vBlack' };
@@ -132,8 +132,11 @@
       if (k.X) spent += (k.X.length - at) / 3;
     }); k.at();
   }
+  // University Place and 12th Street: the City has the base and the tower on it as two buildings
+  var MORE = { 'University Pl 732': [[730, 2588, 0.8], [29.2, 88, [719.8, 2577.7, 741.6, 2577.7, 740.1, 2600.1, 718.2, 2597.3], 'wwww'], [88, 94, [725.8, 2584.6, 734.1, 2584.6, 733.9, 2592, 725.8, 2592], 'bbbb']] };
+  V.BIG.forEach(function (r) { var m = MORE[r[0]]; if (m) { r.cut = m[0]; r[10] = r[10].concat(m.slice(1)); r[9] = 94; r[6] = 24; } });
   V.BIG.forEach(look);   // (now: the shader's table of looks is made when all the files are in)
   V.BIG.forEach(function (r, i) {
-    var big = r[10].reduce(function (m, y) { return Math.max(m, Math.abs(L.area(y[2]))); }, 0); L.add('vbig' + i, { local: r[9] < 60, x: r[1], z: r[2], near: Math.min(110, 52 + Math.sqrt(big) * 0.6), high: Math.min(r[9], 14), cut: [[r[1], r[2], 0.8]], shell: function (k) { shell(k, r); }, detail: function (k) { detail(k, r); } });
+    var big = r[10].reduce(function (m, y) { return Math.max(m, Math.abs(L.area(y[2]))); }, 0); L.add('vbig' + i, { local: r[9] < 60, x: r[1], z: r[2], near: Math.min(110, 52 + Math.sqrt(big) * 0.6), high: Math.min(r[9], 14), cut: [[r[1], r[2], 0.8]].concat(r.cut ? [r.cut] : []), shell: function (k) { shell(k, r); }, detail: function (k) { detail(k, r); } });
   });
 })();

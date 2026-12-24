@@ -111,7 +111,7 @@
     opts = opts || {};
     spot = { x: spot.x, z: spot.z, y: spot.y, yaw: spot.yaw };
     var ty = TYPES[type] || TYPES.sentry, df = RP.diff(), K = RP.Chars.KINDS;
-    var a = RP.Chars.spawn(opts.kind || (K[ty.kind] ? ty.kind : 'guest'));
+    var a = RP.Chars.spawn(opts.kind || (K[ty.kind] ? ty.kind : 'guest'), opts.body ? { body: opts.body } : undefined);   // (body: one of the people on the street, with kind 'guest')
     RP.R.scene.add(a.root);
     var y = spot.y != null ? spot.y : W.ground(spot.x, spot.z, W.terrainH(spot.x, spot.z) + 1.4).y   /* street level, not a roof above it */;
     clearSpot(spot, y); if (spot.y != null) y = spot.y;

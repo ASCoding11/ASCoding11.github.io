@@ -365,7 +365,7 @@
       b.pc = pieces(b.pos, b.idx, b.ni, idx, at, v0, SQ); at += b.ni; v0 += b.n; B.tris += b.ni / 3;
     });
     g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nrm, 3, true)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setAttribute('aCol', new T.BufferAttribute(col, 4, true));
-    g.setIndex(new T.BufferAttribute(idx, 1)); joined(g, mat, name).receiveShadow = true;
+    g.setIndex(new T.BufferAttribute(idx, 1)); g = joined(g, mat, name); g.receiveShadow = true; if (name === 'shell') g.renderOrder = -3;
   }
   // the soft shade under things, one square each (elsewhere they are instances)
   function joinShades(mat) {
@@ -396,6 +396,7 @@
     if (!m) {
       g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(PLACES * PV * 3), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(PLACES * PV * 3), 3, true));
       g.setAttribute('aCol', new T.BufferAttribute(new Uint8Array(PLACES * PV * 4), 4, true)); g.setIndex(new T.BufferAttribute(new Uint16Array(PLACES * PN), 1)); m = joined(g, RP.mat.land, 'ground'); B.places = [];
+      g = new T.BufferGeometry(); g.setAttribute('position', m.geometry.attributes.position); g.setIndex(m.geometry.index); joined(g, depthOnly(), 'first').renderOrder = -4;
     }
     if (B.places.length < PLACES) { p = { k: B.places.length, c: null, pc: null, visible: false }; B.places.push(p); }
     else { for (i = 0; i < PLACES; i++) { p = B.places[i]; if (!p.visible && (!far || p.c.d > far.c.d)) far = p; } if (!far) return null; p = far; p.c.tn = null; p.c._tnTried = false; }
@@ -403,23 +404,31 @@
     [['position', P, 3], ['normal', N, 3], ['aCol', C, 4]].forEach(function (q) { var a = g.attributes[q[0]]; a.array.set(q[1], p.k * PV * q[2]); a.addUpdateRange(p.k * PV * q[2], q[1].length); a.needsUpdate = true; });
     g.index.addUpdateRange(p.k * PN, I.length); g.index.needsUpdate = true; return p;
   }
-  // what is near enough and in the picture, nearest blocks first (what stands in front is drawn before what it hides)
-  var _near = [];
+  // What hides the most is drawn first, so that what it hides is never coloured in: the ground near the camera (its depth alone, FIRST metres
+  // round), then the walls, nearest first (renderOrder -3), the rocks (flora.js), everything else, and the sky in what is left. It more than
+  // halves the work inside the villa's rooms; the order here changes nothing in the picture.
+  var FIRST = 48, _depth;
+  function depthOnly() { return _depth || (_depth = new T.MeshBasicMaterial({ colorWrite: false, fog: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 })); }   // (set back a hair: the ground itself still passes)
+  // what is near enough and in the picture, nearest blocks first
+  var _near = [], _walls = [];
   function byD(a, b) { return a.d - b.d; }
+  function gap2(b, px, pz) { var dx = px < b.min.x ? b.min.x - px : px > b.max.x ? px - b.max.x : 0, dz = pz < b.min.z ? b.min.z - pz : pz > b.max.z ? pz - b.max.z : 0; return dx * dx + dz * dz; }
   function takeAll(m, L, fr) { if (m && L) for (var i = 0; i < L.length; i++) if (fr.intersectsBox(L[i].box)) m.take(L[i]); }
   function around(c) {   // a block's own box and everything in it: a house written by its middle can stand well over the line
     var b = c.box.clone(); ['shell', 'flat', 'veil', 'shade'].forEach(function (k) { (c.pc[k] || []).forEach(function (p) { b.union(p.box); }); }); return b;
   }
   function pickLow(px, pz, fr) {
-    var J = B.low, L = B.chunkList, rg = B.range, i, k, c, d, b, dx, dz; for (k in J) J[k].none();
-    _near.length = 0; for (i = 0; i < L.length; i++) { c = L[i]; if (!c.vFar && (!c.box || fr.intersectsBox(c.all || (c.all = around(c))))) _near.push(c); } _near.sort(byD);
+    var J = B.low, L = B.chunkList, rg = B.range, i, k, c, d, b; for (k in J) J[k].none();
+    _near.length = _walls.length = 0; for (i = 0; i < L.length; i++) { c = L[i]; if (!c.vFar && (!c.box || fr.intersectsBox(c.all || (c.all = around(c))))) _near.push(c); } _near.sort(byD);
     for (i = 0; i < _near.length; i++) {
-      c = _near[i]; takeAll(J.shell, c.pc.shell, fr); if (c.vNear) { takeAll(J.flat, c.pc.flat, fr); takeAll(J.veil, c.pc.veil, fr); } if (c.vFol) takeAll(J.shade, c.pc.shade, fr);
-      if (c.tn && c.tn.visible) takeAll(J.ground, c.tn.pc, fr);
+      c = _near[i]; if (c.pc.shell) for (k = 0; k < c.pc.shell.length; k++) { b = c.pc.shell[k]; if (fr.intersectsBox(b.box)) { b.d = gap2(b.box, px, pz); _walls.push(b); } }
+      if (c.vNear) { takeAll(J.flat, c.pc.flat, fr); takeAll(J.veil, c.pc.veil, fr); } if (c.vFol) takeAll(J.shade, c.pc.shade, fr);
+      if (c.tn && c.tn.visible) for (k = 0; k < c.tn.pc.length; k++) { b = c.tn.pc[k]; if (!fr.intersectsBox(b.box)) continue; J.ground.take(b); if (gap2(b.box, px, pz) < FIRST * FIRST) J.first.take(b); }
     }
+    _walls.sort(byD); for (i = 0; i < _walls.length; i++) J.shell.take(_walls[i]);
     _near.length = 0;
     for (i = 0; i < B.cells.length; i++) {
-      c = B.cells[i]; b = c.box; dx = px < b.min.x ? b.min.x - px : px > b.max.x ? px - b.max.x : 0; dz = pz < b.min.z ? b.min.z - pz : pz > b.max.z ? pz - b.max.z : 0; c.d = d = dx * dx + dz * dz;
+      c = B.cells[i]; b = c.box; c.d = d = gap2(b, px, pz);
       c.on = d < (c.on ? (rg.near + 8) * (rg.near + 8) : rg.near * rg.near); if (c.on && fr.intersectsBox(b)) _near.push(c);
     }
     _near.sort(byD); if (J.detail) for (i = 0; i < _near.length; i++) J.detail.take(_near[i]);
@@ -438,7 +447,7 @@
       var veil = b.cls === 'veil', mesh = new T.Mesh(geoFrom(b), veil ? RP.mat.veil : RP.mat.town);
       mesh.castShadow = b.cls !== 'flat' && !veil; mesh.receiveShadow = true;
       if (mesh.castShadow) mesh.customDepthMaterial = RP.MapTex.depth;   // shadows cut out like the town shader (railings)
-      if (b.cls === 'shell') mesh.layers.enable(1);   // the sun's wide shadow map draws layer 1 (render.js)
+      if (b.cls === 'shell') { mesh.layers.enable(1); mesh.renderOrder = -3; }   // the sun's wide shadow map draws layer 1 (render.js)
       mesh.matrixAutoUpdate = false; mesh.updateMatrix(); mesh.visible = false;
       R.scene.add(mesh); B.meshes.push(mesh);
       var S = b.cls === 'detail' ? CELL : CH, at = { x0: b.cx * S, z0: b.cz * S, x1: (b.cx + 1) * S, z1: (b.cz + 1) * S };
@@ -686,6 +695,7 @@
         if (wantN && !c.tn && !c._tnTried && performance.now() - t0 < 6) { c.tn = B.lite ? groundFor(c) : landMesh(c, rg.steps[0]); c._tnTried = true; }
         if (wantN && !c.tn) wantN = false;
         setVis(c.tn, wantN);
+        if (!B.lite) { if (wantN && d < FIRST && !c.first) { c.first = new T.Mesh(c.tn.geometry, depthOnly()); c.first.matrixAutoUpdate = false; c.first.renderOrder = -4; RP.R.scene.add(c.first); } setVis(c.first, wantN && d < FIRST); }
         var seen = !c.box || _fr.intersectsBox(c.box);
         c.mid = inR && !wantN && seen; c.far = !inR && seen; c.farT = c.vFar && seen;
         if (c.mid) mkey += i + ',';

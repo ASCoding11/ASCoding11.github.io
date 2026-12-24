@@ -36,7 +36,7 @@
     ftwest85: { c: [484.5, 5884.8], l: [[0,14.0,[-317,-159,-239,188,306,189,232,-155]],[14.0,17.1,[-317,-159,-239,188,241,189,232,111,286,96,250,-70,186,-64,164,-155]],[17.1,19.4,[-317,-159,-239,188,76,189,286,96,250,-70,32,-14,11,-156]],[19.4,21.7,[-317,-159,-239,188,45,87,99,171,172,171,263,96,227,-63,32,-14,28,-80,-144,-80,-156,-158]],[21.7,28.7,[-317,-159,-239,188,170,60,263,96,227,-63,32,-14,28,-80,-144,-80,-156,-158]],[28.7,107.7,[-317,-159,-239,188,53,86,28,-80,-143,-80,-156,-158]],[107.7,111.3,[-288,-33,-267,63,-54,8,-73,-80]],[111.3,114.4,[-247,-50,-224,55,-54,8,-73,-80]],[114.4,117.7,[-247,-50,-224,55,-189,51,-189,-50]]] },
     ftpine88: { c: [1297.2, 5914.2], l: [[0,118.7,[-229,214,16,297,208,-270,-37,-353]],[118.7,121.9,[-229,214,-177,156,-125,173,-147,242,-88,262,-64,194,-2,215,16,297,208,-270,-37,-353],[-109,43,-122,-6,66,59,46,113]],[121.9,127.3,[-229,214,-170,137,-4,178,16,297,66,150,-77,101,-64,59,-150,75,-121,-6,85,95,208,-270,-37,-353]]] },
     ftmaiden33: { c: [928.4, 5675.9], l: [[0,109.9,[-152,190,7,283,199,292,246,9,174,-25,200,-263,-82,-324,-71,-274,-111,-145,-95,-114,-110,-13,-133,12]],[109.9,112.7,[-152,190,7,283,66,248,199,292,246,9,174,-24,186,-109,120,-119,103,-16,91,-108,21,-119,-27,61,-78,52,-69,-9,-125,-4]],[109.9,112.7,[142,-268,194,-206,207,-252]],[109.9,112.7,[-46,-332,-82,-282,-29,-274]],[112.7,115.4,[-39,144,134,190,151,88,223,160,246,9,174,-24,186,-109,120,-119,99,16,-17,-1]],[112.7,115.4,[149,240,189,301,209,249]],[112.7,115.4,[-11,216,29,282,52,226]],[115.4,116.5,[90,78,232,100,186,-109,120,-119]]] },
-    ftwater130: { c: [1214.7, 5897.0], l: [[0,36.1,[-323,312,218,396,441,-263,-208,-441]],[36.1,42.7,[-323,312,218,396,441,-263,-208,-441,-262,156,-298,152]],[42.7,49.8,[-282,290,203,360,413,-251,-177,-413]],[49.8,64.2,[-242,260,169,323,351,-223,-150,-357]],[64.2,72.2,[-221,236,146,292,316,-202,-134,-322]],[72.2,83.2,[-94,-271,-165,210,133,227,266,-168]],[83.2,144.7,[-94,-271,-165,210,46,243,74,54,147,63,162,-40,89,-52,117,-238],[88,-46,159,-37,144,59,75,49]],[144.7,150.5,[-176,145,-165,210,46,243,117,-238,-94,-271,-121,-209],[-160,208,-119,-205,-90,-267,-28,-258,-96,216]],[150.5,151.8,[-176,145,-165,210,-97,221,-161,208,-172,141,-119,-205,-101,-203,-90,-267,-27,-260,-94,-271,-121,-209]]] },
+    ftpine80: { c: [1214.7, 5897.0], l: [[0,36.1,[-323,312,218,396,441,-263,-208,-441]],[36.1,42.7,[-323,312,218,396,441,-263,-208,-441,-262,156,-298,152]],[42.7,49.8,[-282,290,203,360,413,-251,-177,-413]],[49.8,64.2,[-242,260,169,323,351,-223,-150,-357]],[64.2,72.2,[-221,236,146,292,316,-202,-134,-322]],[72.2,83.2,[-94,-271,-165,210,133,227,266,-168]],[83.2,144.7,[-94,-271,-165,210,46,243,74,54,147,63,162,-40,89,-52,117,-238],[88,-46,159,-37,144,59,75,49]],[144.7,150.5,[-176,145,-165,210,46,243,117,-238,-94,-271,-121,-209],[-160,208,-119,-205,-90,-267,-28,-258,-96,216]],[150.5,151.8,[-176,145,-165,210,-97,221,-161,208,-172,141,-119,-205,-101,-203,-90,-267,-27,-260,-94,-271,-121,-209]]] },
     ftwhitehall33: { c: [936.2, 6401.2], l: [[0,123.5,[-244,116,-85,271,232,-99,69,-214,-169,-80,-132,1]],[123.5,127.7,[-228,99,-171,155,-74,56,28,155,109,73,15,1,62,-45,145,36,231,-53,121,-163,230,-101,69,-214,-169,-80,-132,1]],[123.5,127.7,[-209,193,-143,257,-27,138,-74,92]],[127.7,133.3,[-228,99,-120,11,28,155,109,73,15,1,62,-45,145,36,231,-53,121,-163,230,-101,69,-214,-169,-80,-132,1]],[127.7,133.3,[-209,193,-143,257,-27,138,-74,92]]] },
     ftwater77: { c: [1222.7, 6147.3], l: [[0,106.6,[-313,157,19,273,193,-224,-139,-341]],[106.6,109.0,[-143,80,56,168,114,-71,58,-91,43,-186,0,-201,2,-112]],[109.0,111.6,[-143,80,33,160,114,-71,58,-91,43,-186,-16,-157,-24,3,-107,-25]],[111.6,114.6,[-143,80,33,160,25,1,82,19,114,-71,58,-91,43,-186,-16,-157,-24,3,-107,-25]]] },
     ftliberty10: { c: [1049.4, 5832.2], l: [[0,17.7,[-184,65,113,134,156,3,249,21,270,-85,-36,-138,-145,-167],[25,51,29,54,24,53]],[17.7,21.3,[-145,-167,-144,83,113,134,156,3,249,21,270,-85],[25,51,29,54,24,53]],[21.3,23.7,[-102,-159,-144,83,113,134,174,-68,270,-85],[29,55,25,51,30,52]],[23.7,134.3,[-123,-135,-116,93,113,134,163,73,172,-69,133,-89],[29,55,25,51,30,52]],[134.3,139.2,[-123,-135,-116,93,70,125,163,73,172,-69,133,-89],[29,55,25,51,30,52]],[139.2,142.6,[-82,-128,-88,45,78,75,133,-89],[29,51,25,54,24,52]],[142.6,147.0,[-91,33,78,75,98,-38,-72,-72],[25,51,29,54,24,53]],[147.0,150.4,[-21,46,78,75,98,-38,-8,-56],[29,55,25,51,30,52]]] },
@@ -128,7 +128,7 @@
     ftpine18: { c: [921.6, 5862.9], l: [[0,65.0,[-304,174,166,251,217,-175,-258,-269]],[65.0,86.4,[-256,141,171,212,210,-123,-219,-221]],[86.4,104.4,[-216,114,-17,147,-2,22,191,42,206,-87,-190,-174]],[104.4,118.6,[-190,89,-14,118,-1,22,191,42,203,-59,-163,-138]],[118.6,129.2,[-165,75,-34,98,-7,21,191,42,200,-35,-147,-113]],[129.2,133.3,[-157,65,-39,86,-7,21,191,42,200,-35,-139,-106]],[133.3,135.4,[-80,60,-39,86,-7,21,191,42,200,-35,-64,-81]],[135.4,138.0,[-78,41,191,42,200,-35,-64,-81]],[138.0,151.7,[-75,14,178,40,187,-37,-20,-73,-27,-12,-71,-17]]] },
     ftbroadway343: { c: [804.3, 4760.6], l: [[0,3.9,[-505,146,-282,154,-284,237,-220,239,-218,210,251,227,264,-123,-494,-151]],[3.9,8.5,[-505,146,-282,154,-284,237,-220,239,-201,79,65,77,61,220,251,227,264,-123,-494,-151]],[8.5,10.5,[-505,146,-282,154,-282,199,-252,200,-247,77,-307,64,65,77,61,220,251,227,264,-123,-494,-151]],[10.5,30.2,[-502,56,65,77,61,220,251,227,264,-123,-494,-151]],[30.2,37.4,[-501,28,65,77,61,220,251,227,264,-123,-300,-144,-303,-108,-495,-115]],[37.4,40.2,[-183,68,65,77,61,220,251,227,264,-123,-74,-135,-76,-100,-176,-103]],[37.4,40.2,[-501,28,-307,35,-285,-33,-498,-40]],[40.2,50.9,[-183,68,65,77,61,220,238,227,264,-123,157,-127,154,-91,-176,-103]],[50.9,55.5,[-183,68,65,77,61,220,238,227,250,-88,-176,-103]],[55.5,63.3,[-30,74,66,78,61,220,238,227,250,-88,-24,-98]],[63.3,66.2,[-30,74,204,54,221,-1,15,-58,-26,-37]],[66.2,70.1,[-27,-10,-2,47,116,79,104,-55,15,-58]]] },
     ftwest71: { c: [490.2, 5931.4], l: [[0,10.6,[-275,-172,-194,210,69,152,87,233,348,178,268,-180]],[10.6,15.4,[-275,-172,-194,210,69,152,87,233,348,178,268,-180],[-29,47,-43,-95,71,-118,121,26]],[15.4,29.1,[-275,-172,-194,210,69,152,87,233,348,178,268,-180,76,-182,121,26,-8,64,-79,-183]],[29.1,32.6,[-268,-140,-212,125,-117,115,-101,189,69,152,87,233,260,196,260,141,336,125,281,-125,106,-87,121,26,-8,64,-79,-183]],[32.6,54.0,[-268,-140,-212,125,-117,115,-101,189,69,152,87,233,260,196,281,137,227,-113,106,-87,121,26,-8,64,-74,-161]],[54.0,63.8,[-249,-96,-220,88,-127,68,-101,189,69,152,87,233,260,196,235,-76,106,-63,120,27,-8,64,-69,-135]],[63.8,70.3,[60,114,87,233,260,196,241,76]],[63.8,70.3,[-227,-81,-196,63,-58,54,-90,-110]],[70.3,73.3,[125,128,132,160,201,145,194,114]],[70.3,73.3,[-227,-81,-196,63,-58,41,-90,-110]],[73.3,76.7,[125,128,132,160,201,145,194,114]],[73.3,76.7,[-171,-56,-158,5,-96,-8,-109,-69]],[76.7,77.8,[-171,-56,-158,5,-96,-8,-109,-69]]] },
-    ftdutch9: { c: [978.2, 5583.0], l: [[0,9.4,[-205,148,102,191,136,-50,-173,-80]],[9.4,20.5,[-205,148,102,191,136,-50,-173,-80,-154,38],[-155,49,-158,49,-156,48]],[20.5,23.8,[-173,-80,-154,61,76,91,58,185,102,191,136,-50]],[20.5,23.8,[-190,150,-103,162,-105,90,-174,79]],[23.8,26.0,[-178,-41,-109,-5,-107,42,-67,8,83,56,58,185,102,191,136,-50,-173,-80]],[26.0,80.4,[-178,-41,-126,1,90,10,128,3,136,-50,-173,-80]],[80.4,97.6,[-178,-41,-126,1,-32,-24,90,10,128,3,136,-50,-173,-80]],[97.6,119.0,[-178,-41,119,-12,136,-50,-173,-80]],[119.0,124.0,[-178,-41,-122,-33,-118,-76,-173,-80]]] },
+    ftdutch9: { c: [978.2, 5583.0], l: [[0,9.4,[-205,148,102,191,136,-50,-173,-80]],[9.4,20.5,[-205,148,102,191,136,-50,-173,-80,-154,38],[-155,49,-158,49,-156,48]],[20.5,23.8,[-173,-80,-154,61,76,91,58,185,102,191,136,-50]],[20.5,23.8,[-190,150,-103,162,-105,90,-174,79]],[23.8,26.0,[-178,-41,-109,-5,-107,42,-67,8,83,56,58,185,102,191,136,-50,-173,-80]]] },
     ftnassau126: { c: [982.8, 5418.0], l: [[0,103.0,[-214,90,128,205,218,-66,-109,-199]]] },
     ftpearl215: { c: [1196.3, 5772.6], l: [[0,128.6,[-172,111,-12,182,174,-122,-29,-179]]] },
     ftjohn80: { c: [1106.0, 5704.4], l: [[0,43.8,[-129,-202,-125,162,131,208,152,-151]],[43.8,47.0,[-129,-202,-125,162,112,184,109,58,152,-151,-61,-173,-59,-190]],[47.0,52.4,[-129,-202,-125,162,-97,146,112,184,143,-129]],[52.4,58.7,[-129,-202,-125,162,-97,146,50,173,101,-114,-118,-167]],[58.7,60.4,[-128,-156,-125,162,61,143,101,-114]],[60.4,66.1,[-128,-156,-125,119,61,143,101,-114]],[66.1,67.5,[-128,-156,-125,119,61,143,86,-94]],[67.5,73.5,[-128,-156,-125,119,32,122,56,99,37,94,86,-94]],[73.5,77.3,[-128,-124,-125,119,32,122,56,99,37,94,86,-94]],[77.3,83.4,[-128,-124,-125,103,32,122,56,99,37,94,56,-97]],[83.4,85.1,[-127,-54,-125,103,56,99,37,94,57,-20,31,-26,29,-97,-77,-94,-86,-47]],[85.1,88.4,[-106,69,-4,88,5,37,26,40,30,-77,-77,-94]],[88.4,94.1,[-72,75,-4,88,26,-77,-58,-76]],[94.1,95.3,[-72,75,-4,88,7,-29,-64,-42]],[95.3,104.0,[-63,24,5,36,7,-29,-51,-40]]] },
@@ -231,7 +231,7 @@
     ftlotn8: { c: [136.1, 4523.8], l: [[0,35.3,[-90,-15,-49,140,175,50,116,-97]],[35.3,38.8,[-90,-15,-8,123,7,75,114,75,55,-73]]] },
     ftwestbroadw176: { c: [522.3, 4756.7], l: [[0,25.5,[-64,186,93,191,105,-198,-51,-203]],[25.5,29.5,[-62,125,95,130,105,-198,-51,-203]],[29.5,37.2,[-62,125,16,127,22,-53,-56,-56]]] },
     ftnassau51: { c: [879.7, 5712.3], l: [[0,22.4,[-42,92,13,89,55,-152,-3,-181]],[22.4,57.4,[-42,92,13,89,42,-72,-17,-80]],[57.4,63.9,[-39,73,16,74,25,32,-32,24]]] },
-    ftjohn110: { c: [1178.2, 5718.9], l: [[0,13.7,[-183,156,169,244,221,41,153,21,196,-128,-105,-209]],[13.7,17.2,[-183,156,39,211,51,163,182,193,221,41,153,20,196,-128,-105,-209]],[17.2,19.6,[-167,77,-138,84,-156,163,39,211,136,-149,-49,-197,-80,-67,-129,-77]],[19.6,24.0,[17,-43,95,-25,114,-106,36,-124]],[19.6,24.0,[-2,75,43,86,58,20,13,9]],[19.6,24.0,[-104,91,-20,111,-11,73,-95,53]]] },
+    ftjohn110: { c: [1178.2, 5718.9], l: [[0,24,[-183,156,169,244,221,41,153,21,196,-128,-105,-209]],[24,92,[-165,140,150,222,192,27,-123,-56]]] },
     ftlotn9: { c: [527.4, 4535.6], l: [[0,6.9,[-112,-145,-35,98,111,43,120,-117,12,-114,-1,-157]],[6.9,23.0,[-88,-30,-35,98,111,43,120,-117,19,-114,32,-74]],[23.0,33.0,[-88,-30,-35,98,111,43,120,-117,19,-114,32,-74],[-10,47,71,33,-7,60]],[33.0,35.6,[-83,-16,-44,75,-7,61,-41,-32]]] },
     ftlotn10: { c: [526.2, 4513.8], l: [[0,32.3,[-162,-92,-100,73,132,49,134,-76]],[32.3,35.1,[-162,-92,-139,-30,-46,-48,-45,68,132,49,134,-76]],[35.1,37.1,[-45,68,17,59,36,-81,-41,-85]],[37.1,38.6,[-45,68,17,59,20,-25,-42,-27]]] },
     ftsouth80: { c: [1415.2, 5844.6], l: [[0,19.1,[-205,-68,-81,-26,-146,149,74,222,181,-53,-33,-124,-51,-70,-189,-116]],[19.1,23.3,[-205,-68,1,1,-16,55,50,77,68,23,142,47,181,-53,-33,-124,-51,-70,-189,-116]],[23.3,23.4,[-16,55,50,77,68,23,2,1]]] },
@@ -307,37 +307,38 @@
       kind === 'flats' ? g(wall, 3.1, 1.9, 2.95, 1.65, { tex: 'brickbuff' }) : kind === 'slit' ? g(wall, 3.4, 0.6, 4.2, 2.6, { tex: 'brickbuff', px: 2 }) : kind === 'deck' ? g(wall, 6.2, 5.6, 3.05, 1.75, { tex: 'stucco', gl: '#2c2e2e', n: 1, dep: 0.9, bl: 0, fr: 0, lit: 1 }) : r(wall, 1.6, 3.7, 1.8);
     return MADE[key] = [f, p(kind === 'stone' || kind === 'glass' || kind === 'deck' ? wall : '#bcb29e', 'stone'), kind === 'deck' ? f : lob(kind === 'glass' || kind === 'white' || kind === 'stone' ? wall : '#a9a08e', b ? 4.6 : 3.8), kind === 'deck' ? 3.05 : b ? 7 : 4.6, kind === 'stone' || kind === 'brick' ? { cor: 1 } : {}];
   }
+  S('w175', { kind: 1, bay: 1.6, fh: 3.9, w: 1.54, h: 3.6, sill: 0.15, n: 1, dep: 0.04, px: 1, py: 2, fr: 0.03, tex: 'stucco', wall: '#46555c', mu: '#5d6f77', gl: '#a9bcc6', f0: 0.22, bl: 0.12, e: 0, rough: 0.4, lit: 1 }); S('w151', { kind: 0, tex: 'stucco', wall: '#6d7780', jw: 1.2, jh: 0, rough: 0.6 }); S('w161', { kind: 0, tex: 'stucco', wall: '#c6c3bb', jw: 0, jh: 0, rough: 0.8 }); S('w161g', { kind: 0, tex: 'stucco', wall: '#6f7072', jw: 0, jh: 0 });
   var DK = '#262a2d', K = '#d3d1c8';
   // id: [front, plain stone or metal of its top and edges, street floor, its height, more]
   var T = {
     liberty1: [r('#26292b', 2.9, 4.05, 2, { dep: 0.5, mu: '#1b1d1f' }), p('#26292b'), lob('#26292b', 8.6), 9],                      // black steel, the beams broader than the windows: known from its record; the photos show it only in shade
     oldslip32: [r('#a0978b', 2.9, 3.95, 1.95), p('#a0978b', 'stone'), lob('#8d8277'), 10],                                       // air
-    maiden180: [c('#7f8f8e', '#b2c1bf'), p('#8d9a99'), lob('#8d9a99', 4), 11],                                                    // air (greenish, dull)
+    maiden180: [c('#5d7a72', '#a5c9bd', { mu: '#73938a' }), p('#474e50'), lob('#3b5f56', 4), 11],   // skyline photos: bottle-green glass, a dark box on the roof
     barclay101: [g(K, 1.55, 1.2, 4.15, 1.9, { tex: 'stucco' }), p(K), lob(K, 6.2), 9],                                           // air
     broad125: [v('#b3a898', '#5b554d', 1.6, 1), p('#b3a898', 'stone'), lob('#b3a898'), 8],                                       // guess
     broad115: [g('#75523f', 3, 0.95, 3.9, 2.6, { tex: 'brickbuff', px: 2 }), p('#75523f', 'brickbuff'), lob('#5f4435'), 6],      // guess: brown brick, slits of windows
-    water199: [g('#aaa399', 3, 2.2, 3.9, 2), p('#aaa399', 'stone'), lob('#8f877d'), 11],                                         // guess (the photos: grey, no more)
+    water199: [g('#7d756a', 2.9, 1.7, 3.9, 1.7), p('#7d756a', 'stone'), lob('#6c655b'), 11],   // skyline photos: grey-brown granite
     rector200: [g('#b1a492', 3.1, 1.9, 2.95, 1.6, { tex: 'brickbuff' }), p('#c9bda4', 'stone'), lob('#c9bda4'), 7],              // air
-    william110: [r('#9fada9', 3, 3.75, 1.8), p('#9fada9'), lob('#6d7774'), 7],                                                   // guess
+    william110: [g('#cbc5b6', 3.2, 1.75, 3.7, 1.7), p('#cbc5b6'), lob('#8f8a7f'), 7],   // skyline photo: cream white, single dark windows
     broad85: [g('#b39a83', 2.65, 1.5, 3.95, 2, { dep: 0.5 }), p('#b39a83', 'stone'), lob('#a88f78', 5.3), 8],                     // air
     cortlandt22: [v('#b0a797', '#59544c', 1.55, 1), p('#b0a797', 'stone'), lob('#8c8375'), 7],                                   // guess
     bway222: [v('#9b9895', '#7e7b78', 1.75, 0.95, { h: 1.75, sill: 1 }), p('#9b9895'), lob('#4d5254'), 7],                                              // guess
     state24: [g('#aaaeac', 1.9, 1.1, 3.75, 2.1), p('#aaaeac', 'stone'), lob('#8f9492'), 8],                                      // air
     whitehall34: [g('#b9bdbb', 1.75, 1.2, 3.7, 2), p('#b9bdbb'), lob('#8d9291'), 8],                                             // air
     wall111: [v(K, '#39434a', 5.1, 3.9, { n: 3, dep: 0.7 }), p(K), lob(K, 5.1), 8],                                              // air (2015; the glass that has been put over it since is in no photo we may use)
-    wall75: [v('#b99d88', '#a59482', 6.2, 5.1, { n: 3, dep: 0.5 }), p('#b99d88', 'stone'), lob('#a88d79', 6.2), 9],              // air
-    john127: [r('#8f9a98', 1.6, 3.8, 1.9), p('#a4aba8'), lob('#3b4244'), 8],                                                     // air
+    wall75: [v('#77604f', '#665247', 6.2, 5.1, { n: 3, dep: 0.5 }), p('#77604f', 'stone'), lob('#6f5045', 6.2), 9],   // skyline photo: dark red-brown granite
+    john127: [r('#8f9f99', 1.55, 3.8, 1.75, { mu: '#b3bdb9', gl: '#a9d2c7', f0: 0.18 }), p('#9aa39e'), lob('#3b4244'), 8],   // skyline photos: sea-green glass and panels, thin pale lines
     hanover7: [g('#9d816b', 3.1, 1.75, 3.9, 1.9, { tex: 'brickbuff' }), p('#c8bda8', 'stone'), lob('#c1b59f'), 8, { crown: 5 }], // air
-    gold2: [g('#978376', 3.1, 1.9, 2.95, 1.7, { tex: 'brickbuff' }), p('#c2b299', 'stone'), lob('#c2b299'), 7],                  // guess
+    gold2: [g('#a39b88', 3.1, 2.15, 2.95, 1.9, { tex: 'brickbuff', gl: '#8fb3a8', mu: '#58766e', n: 2 }), p('#8f866f', 'stone'), lob('#a0967b'), 7],   // skyline photo: cream brick, greenish glass
     gateway1: [g('#94826f', 3.7, 2.5, 2.8, 1.6, { tex: 'brickbuff' }), p('#94826f', 'brickbuff'), lob('#7d6d5c'), 4],            // guess, all three
     church55: [c('#1b1f22', '#6b757b', { bl: 0.05, fh: 3.2, h: 2.9 }), p('#1b1f22'), lob('#1b1f22', 3.1), 9],                     // air: nearly black
     bway250: [v('#b9bab3', '#5e6669', 1.6, 1.1), p('#b9bab3'), lob('#7a7f7f'), 7],                                               // guess
     broad55: [v('#c0bbae', '#5a5a55', 1.6, 1.05), p('#c0bbae'), lob('#8b867b'), 7],                                              // guess
-    water175: [r('#9c8f80', 1.55, 3.9, 1.9), p('#9c8f80', 'stone'), lob('#6d6459'), 9, { west: c('#6d8494', '#a9c0cf') }],        // air: ribbons east, glass west
+    water175: [r('#5c453d', 1.6, 3.9, 1.85, { mu: '#4b302a', gl: '#8b979c' }), p('#5c453d', 'stone'), lob('#4d3a33'), 9, { by: function (nx, nz, l, y) { return y > 113 || nx > 0.35 && nz < -0.35 || nx < -0.35 && nz > 0.35 ? 'w175' : null; } }],   // skyline photos: ribbons of red-brown granite, the river corner and the top all dark mirrors
     west85: [r('#675347', 1.9, 3, 1.75, { mu: '#7f8587' }), p('#675347', 'stone'), lob('#6d584b'), 8],                      // photo: brown panels, silver strips of windows
     pine88: [g('#deded8', 8.5, 7.8, 4.1, 2.35, { tex: 'stucco', n: 5, dep: 0.5, gl: '#b4c6cc' }), p('#deded8'), lob('#deded8', 8.5), 9],   // air: white, seven bays of ribbon windows a side
     maiden33: [g('#a59788', 2.7, 1.25, 3.85, 2, { tex: 'brickbuff' }), p('#bba68a', 'brickbuff'), lob('#9d8268', 5.4), 9, { teeth: 1 }], // air; the battlements from its record
-    water130: [r('#878983', 1.6, 3.75, 1.9), p('#878983'), lob('#5d605b'), 7],                                     // air
+    pine80: [v('#363a3e', '#474d51', 1.6, 1.25, { h: 2.5, sill: 0.6, mu: '#8b9093', dep: 0.25 }), p('#363a3e'), lob('#4a4e50'), 7],     // skyline photos of 2019 and 2024: charcoal, thin grey uprights
     whitehall33: [c('#33474f', '#7f9aa4'), p('#3b4d55'), lob('#6e5b56', 4), 9],                                                  // air: dark blue-green mirrors
     water77: [r('#303436', 1.6, 3.9, 2.1, { mu: '#1d2022' }), p('#303436'), lob('#303436', 8), 7, { plane: 1 }],                  // air
     liberty10: [g('#8d6d60', 3.2, 2.1, 2.95, 1.9, { tex: 'brick', mu: '#2c2f31', px: 2 }), p('#b9ad98', 'stone'), lob('#b9ad98'), 7],              // air, and a street photo of 2025: pinkish red brick, pale stone bands, dark windows
@@ -395,7 +396,7 @@
     chambers400: [g('#8f7263', 3.1, 1.9, 2.95, 1.7, { tex: 'brick' }), p('#c5b8a0', 'stone'), lob('#c5b8a0'), 8],   // guess
     maiden100: [old('#cbc7ba'), p('#d1cdc1', 'stone'), lob('#c4c0b2', 4.4), 9, { cor: 1 }],   // air: white stone
     pearl211: [g('#7d6459', 3, 1.9, 2.95, 1.8, { tex: 'brick' }), p('#8a5b45', 'brick'), lob('#7a6a5b'), 8],   // air (colour)
-    fulton40: [g('#a48a6c', 2.9, 1.7, 3.75, 1.9), p('#a48a6c', 'stone'), lob('#8b7459'), 8],   // air (colour)
+    fulton40: [r('#735245', 2.6, 3.75, 1.9, { mu: '#664638', gl: '#8fb0a6' }), p('#735245', 'stone'), lob('#604438'), 8],   // skyline photo: red-brown granite, green glass
     whitehall1: [v('#b6b1a5', '#686c69', 1.6, 1.1), p('#b6b1a5', 'stone'), lob('#8d897e'), 7],   // guess
     broad90: [old('#c9c4b7'), p('#cfcabd', 'stone'), lob('#c1bcae', 4.4), 9],   // air (colour)
     rector380: [g('#9a8374', 3.1, 1.8, 2.95, 1.6, { tex: 'brickbuff' }), p('#c5b8a0', 'stone'), lob('#c5b8a0'), 7],   // guess
@@ -419,15 +420,15 @@
     wall2: [old('#bbb4a4'), p('#c4bdad', 'stone'), lob('#c4bdad', 4.4), 10],   // guess
     lafayette2: [old('#b8a88e', { tex: 'brickbuff' }), p('#c5b89f', 'stone'), lob('#c5b89f', 4.4), 9, { cor: 1 }],   // guess
     hanover5: [v('#c3baa6', '#7b776b', 1.6, 1.05), p('#c3baa6', 'stone'), lob('#9b9382'), 7],   // air (colour)
-    bridge1: [g('#938273', 3.3, 2.1, 2.8, 1.5, { tex: 'brickbuff' }), p('#9b7a5e', 'brickbuff'), lob('#87694f'), 4],   // guess: Southbridge Towers, all four
-    fulton1941: [g('#957e70', 3.1, 1.9, 2.9, 1.6, { tex: 'brickbuff' }), p('#a0755a', 'brickbuff'), lob('#8d654c'), 5],   // guess
+    bridge1: [g('#837060', 3.3, 2.1, 2.8, 1.5, { tex: 'brickbuff', span: 1, sp: '#b7ab98' }), p('#837060', 'brickbuff'), lob('#6a5442'), 4],   // skyline photo: Southbridge Towers: brown brick, pale slabs under the windows
+    fulton1941: [g('#9c8d75', 3.1, 1.7, 2.9, 1.5, { tex: 'brickbuff', n: 2 }), p('#9c8d75', 'brickbuff'), lob('#8f7a58'), 5],   // skyline photo: yellow-tan brick, dark windows in pairs
     // the rest, by year and use (tools/landmarks/downtown/rest.py)
     pine18: [g('#b0a49d', 2.7, 1.2, 3.6, 2, { tex: 'brickbuff', px: 2 }), p('#b8afa6', 'stone'), lob('#b8afa6', 4.4), 9],   // photo: pinkish white brick, small single windows
     broadway343: rest('flats', '#b9ab95', 70),   // 343 Broadway, 2005: guess
     west71: rest('brick', '#a98f74', 78),   // 71 West Street, 1926: guess
-    dutch9: rest('stone', '#bdb29c', 124),   // 9 Dutch Street, 1930: guess
+    dutch9: rest('brick', '#a89a84', 26),   // 9 Dutch Street, 1930: guess (the scan had caught the scaffold of the tower beside it, so a tower stood here: the City says 26 m)
     nassau126: rest('glass', '#8d8c84', 103),   // 126 Nassau St, 2021: colour seen
-    pearl215: rest('glass', '#9aa6a0', 129),   // 215 Pearl Street, 2015: colour seen
+    pearl215: [v('#b9bfc0', '#7b8c94', 2.9, 2.3, { fh: 3.05, h: 2.35, sill: 0.35, n: 2, dep: 0.12, gl: '#b9c8cf' }), p('#b9bfc0'), lob('#8b979d', 3.6), 7],   // skyline photo: pale strips, grey-blue glass
     john80: rest('stone', '#6b7376', 104),   // 80 John Street, 1927: colour seen
     beekman52: rest('white', '#b7a58d', 46),   // 52 Beekman Street, 1968: guess
     lafayette76: rest('stone', '#bdb29c', 78),   // 76 Lafayette Street, 1920: guess
@@ -435,32 +436,32 @@
     washington99: [v('#54575b', '#74787b', 3.5, 2.1, { fh: 3, h: 1.75, sill: 0.7, dep: 0.25, jw: 1.75, jh: 1.5, mu: '#2b2d30' }), p('#54575b'), lob('#4b4e52', 5.2), 8],   // photos: dark grey metal, the windows in upright strips
     hanoversqu3: [g('#aaa69b', 3.1, 1.5, 3.7, 2.15, { px: 2, py: 2, dep: 0.4, jw: 1.55, jh: 0.9 }), p('#aaa69b', 'stone'), lob('#a29e93', 4.4), 6.5, { cor: 1, belt: [6.4] }],   // photo of its front door: pale limestone, a carved band over the shops; higher up a guess
     exchange40: rest('stone', '#bdb29c', 81),   // 40 Exchange Place, 1902: guess
-    wall37: rest('stone', '#c5bfb0', 100),   // 37 Wall Street, 1904: guess
-    william161: rest('white', '#c4c1b6', 84),   // 161 William, 1951: guess
+    wall37: [g('#93796d', 2.9, 1.4, 3.6, 2, { tex: 'brick', px: 2, py: 2 }), p('#c9c4b8', 'stone'), lob('#c9c4b8', 4.6), 7, { cor: 1, belt: [9.5, 18.5, 26], cols: [[1, 9.4, 5.6, 1.2, 0.3], [27, 93, 14, 1, 0.25]], zones: [[27, old('#c9c4b8', { bay: 2.9, w: 1.5 })], [93, 0], [101, old('#bdb6a6', { bay: 2.9, w: 1.5 })]] }],   // photos: white marble with an arch below, red brick with stone, stone again at the top
+    william161: [r('#a9a69c', 1.65, 3.7, 1.95, { tex: 'brick', mu: '#33383a', px: 1 }), p('#a9a69c', 'brick'), lob('#3f4547', 5), 4.6],   // photo: pale grey brick in bands, windows and dark panels between
     broad50: [g('#b0a48f', 3.1, 2.1, 3.75, 1.95, { n: 2, py: 2, dep: 0.35, jw: 1.4, jh: 0.75 }), p('#b0a48f', 'stone'), lob('#a89c87', 5.6), 14, { cor: 1, belt: [7.4, 14.2], arches: 1 }],   // photos: limestone, windows in pairs, two carved belts, arched top floors
     leonard91: [g('#444347', 3.3, 2.3, 2.95, 1.85, { tex: 'brick', px: 3, mu: '#9b9fa1' }), p('#4a494d', 'brick'), lob('#444347', 5), 5, { wings: [0.3, c('#8f9496', '#bcc8cd', { fh: 2.95, h: 2.35, sill: 0.45, bay: 1.7, w: 1.6 })] }],   // photo: charcoal brick between two wings of glass
     ann26: rest('glass', '#9aa6a0', 110),   // 26 Ann Street, 2016: colour seen
-    duane117: rest('white', '#bab6a8', 57),   // 117 Duane Street, 1954: colour seen
-    fulton56: rest('flats', '#9aa6a0', 87),   // 56 Fulton Street, 2015: colour seen
+    duane117: [r('#c3c0b6', 1.6, 3.6, 1.5, { tex: 'brick', mu: '#8a8f8f' }), p('#c3c0b6', 'brick'), lob('#8f8f88', 5), 4.6],   // photo: white terraces with ribbons of windows
+    fulton56: [c('#23292c', '#7f9298', { fh: 3, h: 2.6, sill: 0.25, bay: 1.9, w: 1.75, mu: '#1b1f21' }), p('#23292c'), lob('#23292c', 3.8), 6.8],   // skyline photo: a dark glass box with black bars
     stone8: [g('#aeaca5', 2.9, 1.25, 3, 1.8, { jw: 1.45, jh: 3, px: 2 }), p('#aeaca5', 'stone'), lob('#9b9992', 5.4), 9],   // photo: pale stone, one narrow window a room
     maidenlane15: rest('stone', '#bdb29c', 80),   // 15 Maiden Lane, 1908: guess
     water6: rest('glass', '#9aa6a0', 107),   // 6 Water Street, 2015: colour seen
-    maidenlane151: rest('glass', '#6b7376', 91),   // 151 Maiden Lane, 2016: colour seen
+    maidenlane151: [c('#5f7d92', '#b4cede', { fh: 3, h: 2.8 }), p('#75797c'), lob('#4a4f53', 3.4), 7, { by: function (nx, nz, l) { return l > 20 ? 'w151' : null; } }],   // photos: blue mirrors to the river, long blind walls of grey-blue sheet
     washington140: rest('stone', '#cdcac0', 70),   // 140 Washington Street, 1931: colour seen
     cparkrow33: [c('#4a4a45', '#a7b1ad', { bay: 2.2, w: 2.05, fh: 3.5, h: 3.1 }), p('#3f423f'), lob('#4a4a45', 4.4), 8],   // the same photo: bronze glass, big crosses in the top floors
-    cliff15: rest('glass', '#b39a78', 100),   // 15 Cliff Street, 2000: colour seen
+    cliff15: [g('#74544a', 3, 1.6, 2.95, 1.6, { tex: 'brick' }), p('#74544a', 'brick'), lob('#6a5348'), 7],   // skyline photo: red brick flats
     william169: [v('#74503f', '#46525a', 3.4, 2.75, { tex: 'brick', fh: 3, h: 2.2, sill: 0.5, n: 2, px: 2, py: 2, mu: '#46525a', dep: 0.25 }), p('#74503f', 'brick'), lob('#5f6468', 5.1), 7],   // photos: brown-red brick piers, slate-blue metal round pairs of windows
-    broadway170: rest('stone', '#bab6a8', 79),   // 170 Broadway, 1903: colour seen
+    broadway170: [g('#98938a', 3.3, 2.2, 3.7, 1.9, { n: 2, py: 2, dep: 0.35 }), p('#a59f94', 'stone'), lob('#a59f94', 4.4), 8, { cor: 1, belt: [12, 63], cols: [[1, 11.9, 4.4, 1, 0.3]] }],   // photo: grey stone, windows in pairs
     battery70: rest('flats', '#a68c78', 41),   // 70 Battery Place, 2006: guess
     whitehall39: rest('flats', '#6b7376', 69),   // 39 Whitehall Street, 1985: colour seen
     littlewest10: rest('flats', '#b5a58f', 40),   // 10 Little West Street, 2003: guess
     broadway182: rest('flats', '#c0b299', 76),   // 182 Broadway, 2013: colour seen
     pearl411: rest('slit', '#a08a74', 31),   // 411 Pearl Street, 1975: guess
     battery55: rest('white', '#b8b1a2', 41),   // 55 Battery Place, 2008: guess
-    broadway291: rest('stone', '#c0baaa', 77),   // 291 Broadway, 1911: colour seen
+    broadway291: [g('#94887c', 2.75, 1.35, 3.6, 2, { px: 2, py: 2, dep: 0.35 }), p('#cbc5b8', 'stone'), lob('#cbc5b8', 4.3), 7.8, { cor: 1, belt: [12.4, 18.8, 64.5], cols: [[0.6, 12.4, 5.2, 1.3, 0.45], [66, 75.6, 2.75, 0.6, 0.4]], zones: [[13, g('#cbc5b8', 5.2, 3.6, 5, 4.4, { n: 3, py: 2, mu: '#3b3f3e', sill: 0.3 })], [19.5, old('#cbc5b8', { bay: 2.6 })], [65, 0], [80, old('#94887c', { bay: 2.75, w: 1.6, h: 2.6 })]] }],   // photos: white pilasters below, grey-tan stone, columns round the top floors
     wall99: rest('stone', '#cdcac0', 97),   // 99 Wall Street, 1931: colour seen
     broadway336: rest('flats', '#92695a', 59),   // 336 Broadway, 1999: colour seen
-    william52: rest('stone', '#c5bfb0', 84),   // 52 William Street, 1902: guess
+    william52: [g('#806a5b', 2.8, 1.3, 3.6, 2, { tex: 'brick', px: 2, py: 2 }), p('#b3a590', 'stone'), lob('#b3a590', 4.4), 8, { cor: 1, belt: [14, 69], zones: [[14.5, old('#b3a590', { bay: 2.8 })], [69.5, 0], [90, old('#94836f', { bay: 2.8, w: 1.5 })]] }],   // photo: brown brick between a stone foot and top; the foot is a guess
     platt4: rest('glass', '#9aa7a9', 99),   // 4 Platt Street, 2012: guess
     chambers157: rest('stone', '#c0b299', 74),   // 157 Chambers Street, 1931: colour seen
     leonard59: rest('white', '#c0b299', 55),   // 59 Leonard Street, 1948: colour seen
@@ -476,7 +477,7 @@
     beaver76: rest('stone', '#92695a', 92),   // 76 Beaver Street, 1931: colour seen
     northend455: rest('flats', '#bab6a8', 42),   // 455 North End Avenue, 1998: colour seen
     lot: rest('brick', '#92695a', 27),   // no lot, year unknown: colour seen
-    front161: [v('#50545b', '#b4b7b6', 4.1, 2.9, { fh: 2.95, h: 2.2, sill: 0.4, n: 2, px: 2, jw: 2, jh: 1.5, mu: '#b4b7b6', dep: 0.2 }), p('#50545b'), lob('#50545b', 4.6), 5],   // photo: dark panels, strips of windows with pale slabs
+    front161: [v('#50545b', '#b4b7b6', 4.1, 2.9, { fh: 2.95, h: 2.2, sill: 0.4, n: 2, px: 2, jw: 2, jh: 1.5, mu: '#b4b7b6', dep: 0.2 }), p('#50545b'), lob('#50545b', 4.6), 5, { by: function (nx, nz, l, y) { return y > 28 && l > 15 ? 'w161' : null; }, maze: 1 }],   // photos: dark panels, strips of windows with pale slabs; the long walls blind and white, with grey lines like a maze
     park19: rest('flats', '#a68c78', 89),   // 19 Park Place, 2013: guess
     lotn2: rest('stone', '#c0b299', 59),   // no lot, year unknown: colour seen
     john24: rest('white', '#6b7376', 82),   // 24 John Street, 1952: colour seen
@@ -485,9 +486,9 @@
     maidenlane83: rest('white', '#8d7763', 48),   // 83 Maiden Lane, 1958: colour seen
     william90: rest('flats', '#8d7763', 50),   // 90 William Street, 1967: colour seen
     broad41: [g('#928a7a', 3.6, 1.6, 3.85, 2, { px: 2, py: 2, jw: 1.5, jh: 0.7 }), p('#928a7a', 'stone'), g('#928a7a', 7.4, 2.4, 14, 8.6, { sill: 1.2, px: 3, py: 5, dep: 0.6, jw: 1.5, jh: 0.7, lit: 2.5 }), 14, { cor: 1, belt: [21.9], row: [22.9, 33.6] }],   // photos: limestone, a plain high foot, a row of columns over three floors
-    trinity96: rest('white', '#6b7376', 47),   // 96 Trinity Place, 1958: colour seen
+    trinity96: [mk({ kind: 0, tex: 'brick', wall: '#96928b', jw: 6.2, jh: 3.8 }), p('#a7a6a1'), lob('#6d6a55', 6.2), 5.2, { cols: [[5.2, 37.4, 6.2, 0.35, 0.18]], zones: [[33.4, 0], [48, r('#96928b', 1.55, 3.8, 1.6, { tex: 'brick', mu: '#c9ccca' })]] }],   // photos: pale grey brick without windows, thin metal strips, ribbons of glass only at the top
     leonard40: rest('white', '#b8b1a2', 31),   // 40 Leonard Street, 2006: guess
-    trinity90: rest('white', '#9aa6a0', 63),   // 90 Trinity Place, 1973: colour seen
+    trinity90: [g('#5b4f50', 3.1, 2.35, 3.6, 1.75, { tex: 'brick', dep: 0.55 }), p('#5b4f50', 'brick'), lob('#4b4243', 6), 7],   // photos: purple-brown brick, deep dark windows
     trinity50: rest('glass', '#9aa7a9', 94),   // 50 Trinity Place, 2019: guess
     parkrow100: rest('white', '#c4c1b6', 37),   // 100 Park Row, 1974: guess
     warren86: rest('glass', '#8b9aa0', 53),   // 86 Warren Street, 2021: guess
@@ -528,7 +529,7 @@
     lotn8: rest('brick', '#b39a78', 39),   // no lot, year unknown: colour seen
     westbroadw176: rest('flats', '#6b7376', 29),   // 176 West Broadway, 2008: colour seen
     nassau51: rest('glass', '#8d7763', 57),   // 51 Nassau Street, 2006: colour seen
-    john110: rest('flats', '#a68c78', 20),   // 110 John Street, 2023: guess
+    john110: [c('#4f7fa8', '#a3c9e8', { fh: 3.1, h: 2.72, sill: 0.3, bay: 2.9, w: 2.78, mu: '#32475c' }), p('#2b2c2e'), lob('#2b2c2e', 3.2), 6, { trays: [[2, 0.02, 68, 7, p('#a8916f')], [1, 0.42, 58, 6, p('#a8916f')]], zones: [[24, c('#26282b', '#8fa6b4', { fh: 3.6, h: 3, sill: 0.35, bay: 1.6, w: 1.35, dep: 0.3, mu: '#26282b' })]] }],   // 7 Platt Street / 110 John Street, 2023: newer than the laser scan. Photos: a blue glass slab on a dark foot, stacks of sand-coloured balconies. Height from the storeys counted; on which side of the lot the slab stands is a guess
     lotn9: rest('brick', '#c0b299', 34),   // no lot, year unknown: colour seen
     lotn10: rest('brick', '#c0b299', 34),   // no lot, year unknown: colour seen
     south80: rest('white', '#8d7763', 23),   // 80 South Street, 1950: colour seen
@@ -596,21 +597,27 @@
     L.town(id, { local: top < 128 || LATE.indexOf(n) >= 0, near: top < 128 || LATE.indexOf(n) >= 0 ? 200 : 0, high: 60, shell: function (k) {
       k.flood = ['#fff0d6', 0.3, 0.3, 0, 26];
       d.l.forEach(function (q, i) {
-        var P = q[2], y0 = q[0], y1 = q[1], s = t[0], one = o.west && function (i, a, b, c2, e) { return e - b > 6 ? { s: o.west } : null; }, small = Math.abs(L.area(P)) < 0.3 * A0 && y0 > main - 1, y = y0;
+        var P = q[2], y0 = q[0], y1 = q[1], s = t[0], one = o.by ? function (i, a, b, c2, e) { var l = Math.hypot(c2 - a, e - b) || 1, b1 = o.by((e - b) / l, -(c2 - a) / l, l, y0); return b1 ? { s: b1 } : null; } : o.west && function (i, a, b, c2, e) { return e - b > 6 ? { s: o.west } : null; }, small = Math.abs(L.area(P)) < 0.3 * A0 && y0 > main - 1, y = y0;
         if (small) s = t[1]; if (y0 < 0.1) { y = Math.min(t[3], y1); k.prism(P, 0, y, t[2], { fl: 1 }); if (y1 - y > 1) k.prism(P, y - 0.7, y, t[1]); }
-        var e = o.crown && Math.abs(y1 - main) < 0.1 ? y1 - o.crown : y1 - (small || y1 - y < 6 ? 0 : 1.1); if (e > y + 0.2) k.prism(P, y, e, s, one ? { each: one } : {}); if (e < y1 && y1 > y) k.prism(P, Math.max(e, y), y1, t[1]);
+        var e = o.crown && Math.abs(y1 - main) < 0.1 ? y1 - o.crown : y1 - (small || y1 - y < 6 ? 0 : 1.1); if (e > y + 0.2) { var Z = small || !o.zones ? [] : o.zones, yy = y; Z.concat([[1e3, 0]]).forEach(function (z) { var y2 = Math.min(e, z[0]); if (y2 > yy + 0.2) { k.prism(P, yy, y2, z[1] || s, one ? { each: one } : {}); yy = y2; } }); }   // zones: [up to this height, another front] if (e < y1 && y1 > y) k.prism(P, Math.max(e, y), y1, t[1]);
         var H = q.slice(3); H.forEach(function (h) { h = L.wound(h); for (var u = 0; u < h.length; u += 2) { var b2 = (u + 2) % h.length; k.wall(h[b2], h[b2 + 1], h[u], h[u + 1], y0, y1, s, { e: 0.6 }); } }); k.cap(P, y1, 'gravel', H.length ? { holes: H } : null); if (!small && y1 < top + 1) k.parapet(P, y1, 1, t[1], 0.35); if (y0 < 1) k.hull(P, 0, y1); else if (y0 < 60) k.hull(P, y0, y1);
         if (o.cor && !small && Math.abs(L.area(P)) > 0.4 * A0 && y1 > 24) k.cornice(P, y1 - 1, [[0, 0], [0.3, 0.2], [0.8, 0.7], [0.8, 1.1], [0, 1.2]], t[1]);
         if (o.teeth && Math.abs(y1 - main) < 0.1) { var w = L.wound(P), n2 = w.length, j; for (j = 0; j < n2; j += 2) { var a = [w[j], w[j + 1]], b = [w[(j + 2) % n2], w[(j + 3) % n2]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.max(1, Math.round(l / 3.4)), h; for (h = 0; h < m; h++) { var f = (h + 0.5) / m; k.at(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Math.atan2(-(b[1] - a[1]), b[0] - a[0])); k.box(0, 0, Math.min(1.8, l * 0.6), 0.7, y1, y1 + 2.4, t[1], { plain: true }); } } k.at(); }
       });
       var LP = L.wound(d.l[Math.min(1, d.l.length - 1)][2]), LN = LP.length; if (o.wings) for (var wi = 0; wi < LN; wi += 2) { var wa = [LP[wi], LP[wi + 1]], wb = [LP[(wi + 2) % LN], LP[(wi + 3) % LN]], wl = Math.hypot(wb[0] - wa[0], wb[1] - wa[1]); if (wl < 24) continue; k.at((wa[0] + wb[0]) / 2, (wa[1] + wb[1]) / 2, Math.atan2(wb[1] - wa[1], wa[0] - wb[0])); [-1, 1].forEach(function (e) { var ww = wl * o.wings[0]; k.box(e * (wl - ww) / 2, 0.35, ww, 0.9, 5, d.l[0][1] - 1, o.wings[1]); }); k.at(); }   // wings of glass standing out of the longer fronts
+      if (o.maze) { var MP = L.wound(d.l[2][2]); for (var mi = 0; mi < MP.length; mi += 2) { var mj = (mi + 2) % MP.length, ml = Math.hypot(MP[mj] - MP[mi], MP[mj + 1] - MP[mi + 1]); if (ml < 15) continue; k.at((MP[mi] + MP[mj]) / 2, (MP[mi + 1] + MP[mj + 1]) / 2, Math.atan2(MP[mj + 1] - MP[mi + 1], MP[mi] - MP[mj]));   // our own maze: paths of [across, up] in parts of the wall
+        [[[0, 0.9], [0.3, 0.9], [0.3, 0.8], [0.62, 0.8], [0.62, 0.95], [1, 0.95]], [[0, 0.6], [0.22, 0.6], [0.22, 0.72], [0.5, 0.72], [0.5, 0.5], [0.8, 0.5], [0.8, 0.66], [1, 0.66]], [[0.22, 0.6], [0.22, 0.38], [0.66, 0.38], [0.66, 0.28], [1, 0.28]], [[0, 0.22], [0.16, 0.22], [0.16, 0.12], [0.44, 0.12], [0.44, 0.26]], [[0.6, 0], [0.6, 0.14], [1, 0.14]]].forEach(function (q) { for (var u = 0; u + 1 < q.length; u++) { var x0 = (q[u][0] - 0.5) * (ml - 1), x1 = (q[u + 1][0] - 0.5) * (ml - 1), v0 = 30 + q[u][1] * 50, v1 = 30 + q[u + 1][1] * 50, w2 = 0.45; k.quad([Math.min(x0, x1) - w2, Math.min(v0, v1) - w2, 0.08], [Math.max(x0, x1) + w2, Math.min(v0, v1) - w2, 0.08], [Math.max(x0, x1) + w2, Math.max(v0, v1) + w2, 0.08], [Math.min(x0, x1) - w2, Math.max(v0, v1) + w2, 0.08], 'w161g'); } }); } k.at(); }
+      (o.trays || []).forEach(function (t2) { var TP = L.wound(d.l[1][2]), i0 = t2[0] * 2, i1 = (i0 + 2) % TP.length, fx = TP[i1] - TP[i0], fz = TP[i1 + 1] - TP[i0 + 1], u;   // a stack of balconies: [which side, how far along it, from where up, how many]
+        k.at(TP[i0] + fx * t2[1], TP[i0 + 1] + fz * t2[1], Math.atan2(fz, -fx)); for (u = 0; u <= t2[3]; u++) k.box(0, 0.5, 4.6, 4.2, t2[2] + u * 3.1, t2[2] + u * 3.1 + 0.3, t2[4], { under: true }); for (u = 0; u < t2[3]; u++) k.box(0, 0.5, 4.4, 4, t2[2] + u * 3.1 + 0.3, t2[2] + u * 3.1 + 1.35, t2[4], { plain: true }); k.at(); });
       if (o.fins) { k.at(); [-4.6, 4.2].forEach(function (x) { k.box(d.c[0] + x, d.c[1], 0.8, 18, d.l[1][1] - 0.5, d.l[1][1] + 4, t[1], { plain: true }); }); }
       k.flood = null;
     }, detail: function (k) {
       var P = L.wound(d.l[0][2]), F = [], q, m; for (q = 0; q < P.length; q += 2) { m = (q + 2) % P.length; F.push({ a: [P[q], P[q + 1]], b: [P[m], P[m + 1]], w: Math.hypot(P[m] - P[q], P[m + 1] - P[q + 1]) }); }   // doors in the middle of the longest walls, one a side
       F.sort(function (a, b) { return b.w - a.w; }); F = F.filter(function (f, n) { return !F.slice(0, n).some(function (g) { return ((g.b[0] - g.a[0]) * (f.b[0] - f.a[0]) + (g.b[1] - g.a[1]) * (f.b[1] - f.a[1])) / g.w / f.w > 0.8; }); });
       F.slice(0, 3).forEach(function (f) { if (f.w < 9) return; var i, dx = (f.b[0] - f.a[0]) / f.w, dz = (f.b[1] - f.a[1]) / f.w; k.at((f.a[0] + f.b[0]) / 2, (f.a[1] + f.b[1]) / 2, Math.atan2(dz, -dx)); k.box(0, 1.1, 7, 2.2, 3.7, 4.05, t[1], PU); for (i = -1; i < 2; i++) { k.box(i * 1.9, 0.1, 1.75, 0.2, 0, 3.6, 'fwIr', PU); [-0.42, 0.42].forEach(function (u) { k.quad([i * 1.9 + u - 0.37, 0.12, 0.22], [i * 1.9 + u + 0.37, 0.12, 0.22], [i * 1.9 + u + 0.37, 2.6, 0.22], [i * 1.9 + u - 0.37, 2.6, 0.22], 'winBig'); }); k.quad([i * 1.9 - 0.79, 2.75, 0.22], [i * 1.9 + 0.79, 2.75, 0.22], [i * 1.9 + 0.79, 3.5, 0.22], [i * 1.9 - 0.79, 3.5, 0.22], 'winBig'); } });
-      if (o.belt || o.row || o.arches) { k.at(); (o.belt || []).forEach(function (y) { k.cornice(P, y, [[0, 0], [0.25, 0.1], [0.25, 0.7], [0.6, 0.9], [0.6, 1.15], [0, 1.25]], t[1]); });
+      (o.cols || []).forEach(function (c) { k.at(); var C = P; d.l.forEach(function (q) { if (c[0] + 1 >= q[0] && c[1] - 1 <= q[1] && c[0] + 1 < q[1]) C = L.wound(q[2]); });   // pilasters: [from, to, one every, how wide, how far out]
+        for (var ci = 0; ci < C.length; ci += 2) { var cj = (ci + 2) % C.length, cl = Math.hypot(C[cj] - C[ci], C[cj + 1] - C[ci + 1]), cn = Math.round(cl / c[2]); if (cl < 7) continue; k.at((C[ci] + C[cj]) / 2, (C[ci + 1] + C[cj + 1]) / 2, Math.atan2(C[cj + 1] - C[ci + 1], C[ci] - C[cj])); for (var cx = 0; cx <= cn; cx++) k.box((cx / cn - 0.5) * (cl - c[3]), c[4] / 2, c[3], c[4], c[0], c[1], t[1], PU); } k.at(); });
+      if (o.belt || o.row || o.arches) { k.at(); (o.belt || []).forEach(function (y) { k.cornice(d.l.reduce(function (m, q) { return y >= q[0] && y < q[1] && Math.abs(L.area(q[2])) > Math.abs(L.area(m)) ? q[2] : m; }, y < d.l[0][1] ? P : d.l[1][2]), y, [[0, 0], [0.25, 0.1], [0.25, 0.7], [0.6, 0.9], [0.6, 1.15], [0, 1.25]], t[1]); });
         for (q = 0; q < P.length; q += 2) { m = (q + 2) % P.length; var fl = Math.hypot(P[m] - P[q], P[m + 1] - P[q + 1]), fd = Math.atan2(P[m + 1] - P[q + 1], P[q] - P[m]), fi; if (fl < 9) continue; k.at((P[q] + P[m]) / 2, (P[q + 1] + P[m + 1]) / 2, fd);
           if (o.row && fl > 26 && Math.sin(fd) < -0.6) { var rn = Math.floor((fl - 5) / 3.6); for (fi = 0; fi <= rn; fi++) k.column((fi - rn / 2) * 3.6, 0.15, 0.62, o.row[0], o.row[1], t[1], { n: 10 }); k.box(0, 0.25, rn * 3.6 + 2, 1.5, o.row[1], o.row[1] + 1.1, t[1], PU); k.box(0, 0.25, rn * 3.6 + 2, 1.5, o.row[0] - 0.5, o.row[0], t[1], PU); }
           if (o.arches) { var an = Math.floor(fl / 3.1), at = d.l[2][1] - 1.4; for (fi = 0; fi < an; fi++) { var ax = (fi - (an - 1) / 2) * 3.1, R = [], ai; for (ai = 0; ai <= 8; ai++) R.push([ax + Math.cos(ai * Math.PI / 8) * 1.1, at - 1.4 + Math.sin(ai * Math.PI / 8) * 1.1, 0.1]); k.poly([[ax - 1.1, at - 4.6, 0.06], [ax + 1.1, at - 4.6, 0.06]].concat(R.map(function (v2) { return [v2[0], v2[1], 0.06]; })), 'fwIr'); k.tube(R, 0.16, 4, t[1]); k.box(ax, 0.3, 2.5, 0.7, at - 4.9, at - 4.6, t[1], PU); } } } k.at(); }

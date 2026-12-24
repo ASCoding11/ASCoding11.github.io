@@ -36,6 +36,9 @@
   function TS() { return RP.TimesSquare || { seats: [], stands: [], queue: [] }; }   // (js/city/landmarks/timessquare.js: [x, y, z, yaw] of every place)
   add({ id: 'tickets', x: -22, z: -160, line: true, n: function (h, r) { return wet() ? 6 : mid(h, 14, 20) ? 20 : mid(h, 10.5, 14) ? (r ? 20 : 11) : 0; }, at: function (i) { var Q = TS().queue, q = Q[i], P = ['text', 'idle', 'talk', 'idle', 'text']; if (!Q.length || i > Q.length + 8) return null; var x, z, w; if (q) { x = q[0]; z = q[2]; w = q[3]; } else { q = Q[Q.length - 1]; x = q[0] + (i - Q.length) * 1.45; z = q[2] - 1.15; w = -PI / 2; } if (W.blocked(x, 0.5, z, 0.25, 1.1)) x += 0.55; return { x: x, z: z, yaw: w, pose: P[i % 5] }; } });
   add({ id: 'redsteps', x: -20, z: -146, n: function (h) { return wet() || mid(h, 2, 8) ? 0 : mid(h, 18, 24) ? 38 : mid(h, 11, 18) ? 28 : 10; }, at: function (i) { var L = TS().seats, q = L[(i * 31) % (L.length || 1)]; return q && i < L.length ? { x: q[0] + Math.sin(q[3]) * 0.42, z: q[2] + Math.cos(q[3]) * 0.42, y: q[1], yaw: q[3], pose: 'seat' } : null; } });
+  // on the rim of the fountain in Washington Square, facing out, in twos and threes, clear of its four posts (js/city/parks/washington.js: the middle, the rim's radius and height)
+  var RIM = []; (function () { for (var i = 0; i < 48; i++) { var a = i / 48 * PI * 2; if (i % 5 > 2 || Math.abs((a + PI / 4) % (PI / 2)) < 0.12 || Math.abs((a + PI / 4) % (PI / 2) - PI / 2) < 0.12) continue; RIM.push([580.2 + Math.sin(a) * 11.55, 0.55, 3116.5 + Math.cos(a) * 11.55, a]); } })();
+  add({ id: 'fountain', x: 580.2, z: 3116.5, n: function (h) { return wet() ? 0 : mid(h, 12, 20.5) ? 20 : mid(h, 9, 12) || mid(h, 20.5, 23.5) ? 9 : 0; }, at: function (i) { var q = RIM[(i * 7) % RIM.length]; return i < RIM.length ? { x: q[0] + Math.sin(q[3]) * 0.42, z: q[2] + Math.cos(q[3]) * 0.42, sx: q[0], sz: q[2], y: q[1], yaw: q[3], pose: 'seat' } : null; } });
   add({ id: 'lookup', x: -19, z: -119, n: function (h) { return mid(h, 3, 8) ? 0 : wet() ? 3 : 8; }, at: function (i) { var q = TS().stands[i]; return q ? { x: q[0], z: q[2], yaw: q[3], pose: i % 3 === 2 ? 'idle' : 'film' } : null; } });
   // they sell bus tours and comedy shows to whoever slows down
   add({ id: 'sellers', x: -14, z: -40, n: function (h) { return wet() || !mid(h, 10, 22) ? 0 : 5; }, at: function (i) { var o = X.PLAZAS[6], q = o && o.P[(i * 3 + 1) % (o.P.length || 1)]; return i < 7 && q && open(q.x + 1.2, q.z, o) ? { x: q.x + 1.2, z: q.z, yaw: i * 1.7, pose: 'talk', body: ['nym22', 'nym24', 'nym10', 'nyf11', 'nym12'][i % 5] } : null; } });
@@ -70,8 +73,8 @@
       return open(px, pz, o) ? { x: px, z: pz, yaw: a + PI, pose: k === 0 ? 'talk' : k === 1 ? 'listen' : h01(c, 9) < 0.4 ? 'text' : 'listen' } : null; } });
   }
   X.PLAZAS = [];
-  plaza('bryant', 390, 321, 72, 48, 26, 20, true); plaza('sixth', 236, -390, 34, 95, 26, 10); plaza('herald', 258, 825, 30, 62, 20, 8); plaza('greeley', 291, 990, 30, 58, 16, 6);
-  plaza('unionsouth', 800, 2425, 62, 52, 24, 14); plaza('madisonsouth', 625, 1750, 58, 55, 22, 8); plaza('timessq', -8, -60, 32, 72, 32, 15); plaza('timessq2', -4, 80, 30, 68, 28, 12); plaza('washington', 565, 3116, 58, 55, 22, 14);
+  plaza('bryant', 390, 321, 72, 48, 30, 40, true); plaza('sixth', 236, -390, 34, 95, 26, 10); plaza('herald', 258, 825, 30, 62, 20, 8); plaza('greeley', 291, 990, 30, 58, 16, 6);
+  plaza('unionsouth', 800, 2425, 62, 52, 24, 14); plaza('madisonsouth', 625, 1750, 58, 55, 22, 8); plaza('timessq', -8, -60, 32, 72, 32, 15); plaza('timessq2', -4, 80, 30, 68, 28, 12); plaza('washington', 565, 3116, 58, 55, 24, 22);
   // is a street's sidewalk right here, with nothing in between?
   function curb(p) {
     var l = RP.Roads.near(p.x, p.z, 16), i, e, a = {}, d; for (i = 0; i < l.length; i++) { e = l[i].e; if (e.kind !== 'street' || e.deck) continue; d = l[i].side > 0 ? e.wr : e.wl; if (l[i].d > d + 7) continue; RP.Roads.at(e, l[i].s, (l[i].side > 0 ? 1 : -1) * (d + 2.5), a); var n = Math.ceil(Math.hypot(a.x - p.x, a.z - p.z)), j, k; for (j = 1; j < n; j++) { k = RP.City.kind(p.x + (a.x - p.x) * j / n, p.z + (a.z - p.z) * j / n); if (k === 11 || k === 4) break; } if (j >= n) return true; } return false;
@@ -85,12 +88,13 @@
     if (!b || s.legs > 59) { if (curb(p)) leave(m, true); else if (!m.seen && m.near > 25) { forget(m); RP.Peds.remove(m); } else { m.state = 'act'; m.until = 1e9; m.pose = 'text'; s.left = s.t + 20; } return; } s.w = s.w2; s.p.at = b; RP.Peds.go(m, b.x + (Math.random() - 0.5) * 0.4, b.z + (Math.random() - 0.5) * 0.4, m.top * 0.95, function (k, there) { if (k.spot) { if (there) stroll(k); else { k.state = 'act'; k.until = 1e9; leave(k); } } });
   }
 
-  // the benches and chairs of the parks near you: some sit there, the more the finer the hour
-  var seats = { id: 'seats', m: [], x: 0, z: 0, many: true, n: function (h) { var k = RP.Parks && RP.Parks.seats ? RP.Parks.seats.length : 0; if (!k || wet()) return 0; return Math.min(26, Math.round(k * 0.3)) * (mid(h, 11.5, 19.5) ? 1 : mid(h, 8, 11.5) || mid(h, 19.5, 22.5) ? 0.6 : mid(h, 6, 8) || h >= 22.5 ? 0.2 : 0.06); } };
+  // the benches and chairs of the parks near you: some sit there, the more the finer the hour (most of all where RP.Peds.full says so: Bryant Park at lunch, Washington Square after noon)
+  var seats = { id: 'seats', m: [], x: 0, z: 0, many: true, n: function (h) { var k = RP.Parks && RP.Parks.seats ? RP.Parks.seats.length : 0; if (!k || wet()) return 0; var full = RP.Peds.full() > 0.12; return Math.min(full ? 48 : 26, Math.round(k * (full ? 0.6 : 0.3))) * (mid(h, 11.5, 19.5) ? 1 : mid(h, 8, 11.5) || mid(h, 19.5, 22.5) ? 0.6 : mid(h, 6, 8) || h >= 22.5 ? 0.2 : 0.06); } };
   X.LIST.push(seats);
   function idler(x, z) { var I = RP.Idlers && RP.Idlers.list, i; if (I) for (i = 0; i < I.length; i++) if (Math.hypot(I[i].x - x, I[i].z - z) < 0.6) return true; return false; }   // (somebody plays chess there)
   function seat() {   // a free one, the same ones first
-    var L = RP.Parks.seats, F = G.focus, i, j, b = null, bs = 9; for (i = 0; i < 24; i++) { var q = L[Math.floor(Math.random() * L.length)]; if (!q) continue; var d = Math.hypot(q[0] - F.x, q[2] - F.z); if (d < 4 || idler(q[0], q[2])) continue; for (j = 0; j < seats.m.length; j++) { var o = seats.m[j].spot; if (o && (Math.abs(o.sx - q[0]) + Math.abs(o.sz - q[2]) < 0.8 || Math.hypot(o.p.x - q[0] - Math.sin(q[3]) * 0.42, o.p.z - q[2] - Math.cos(q[3]) * 0.42) < 0.7)) break; } if (j < seats.m.length) continue; var k = h01(q[0], q[2]) + d / 160; if (k < bs) { bs = k; b = q; } }
+    var L = RP.Parks.seats, F = G.focus, i, j, b = null, bs = 99, reach = RP.Peds.full() > 0.12 ? 35 : 160;   // (in a full park the chairs around you first)
+    for (i = 0; i < 24; i++) { var q = L[Math.floor(Math.random() * L.length)]; if (!q) continue; var d = Math.hypot(q[0] - F.x, q[2] - F.z); if (d < 4 || idler(q[0], q[2])) continue; for (j = 0; j < seats.m.length; j++) { var o = seats.m[j].spot; if (o && (Math.abs(o.sx - q[0]) + Math.abs(o.sz - q[2]) < 0.8 || Math.hypot(o.p.x - q[0] - Math.sin(q[3]) * 0.42, o.p.z - q[2] - Math.cos(q[3]) * 0.42) < 0.7)) break; } if (j < seats.m.length) continue; var k = h01(q[0], q[2]) + d / reach; if (k < bs) { bs = k; b = q; } }
     if (!b) return null; var s = Math.sin(b[3]), c = Math.cos(b[3]); return { x: b[0] + s * 0.42, y: b[1], z: b[2] + c * 0.42, sx: b[0], sz: b[2], yaw: b[3], pose: 'seat' };
   }
 
@@ -194,7 +198,7 @@
   function free(a, b) { var d = Math.hypot(b.x - a.x, b.z - a.z), n = Math.ceil(d / 0.7), i; for (i = 1; i < n; i++) { var x = a.x + (b.x - a.x) * i / n, z = a.z + (b.z - a.z) * i / n; if (road(x, z) || RP.City.kind(x, z) === 11 && RP.City.kind(b.x, b.z) !== 11 || W.blocked(x, W.ground(x, z, 3).y + 0.4, z, 0.3, 1.1)) return false; } return true; }
   function walkTo(m, p) { RP.Peds.go(m, p.x, p.z, 1.25, function (k, there) { if (!k.spot) return; if (there) settle(k, p); else { k.spot.p = p; k.state = 'act'; k.until = 1e9; leave(k); } }); }
   function loose(o) { return o.many || o.walk || o.low; }
-  function room(o) { var w = RP.Peds.want(), all = Math.round(w * 0.66) - men.length; return loose(o) ? Math.min(all, Math.round(w * 0.36) - lows) : Math.min(all, Math.round(w * 0.55) - men.length + lows); }   // (lines and steps, and plazas and benches, each have a share; a third at least walk down the street)
+  function room(o) { var w = RP.Peds.want(), all = Math.round(w * 0.66) - men.length; return loose(o) ? Math.min(all, Math.round(w * (RP.Peds.full() > 0.12 ? 0.52 : 0.36)) - lows) : Math.min(all, Math.round(w * 0.55) - men.length + lows); }   // (lines and steps, and plazas and benches, each have a share; a third at least walk down the street)
   function fill(o, n) {
     var i, j, p = null, m; if (o.m.length >= n || room(o) <= 0) return false; if (o.many || o.walk) { i = 0; p = o.walk ? from(o) : o.pick ? o.pick() : seat(); } else for (i = 0; i < n + 6; i++) { for (j = 0; j < o.m.length; j++) if (o.m[j].spot.i === i) break; if (j === o.m.length && (p = o.at(i))) break; }
     if (!p) return false; var d = Math.hypot(p.x - G.focus.x, p.z - G.focus.z); if (d > IN + 20 || !RP.Collide.ready(p.x, p.z)) return false;
