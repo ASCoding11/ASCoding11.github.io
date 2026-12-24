@@ -1,7 +1,8 @@
-// Stringwatch: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Stringwatch: every look here is drawn by ../../stringwatch/locker.js, so they are on sale (once payments open): never rename,
+// move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like night-shift horror games; the price rows are in dollars.
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'stringwatch', name: 'Stringwatch', prefix: 'sw', like: 'night-shift horror games', bench: 'usd',
+  game: 'stringwatch', name: 'Stringwatch', prefix: 'sw', like: 'night-shift horror games', bench: 'usd', live: true,
   prices: {
     office: [0.99, 1.49, 1.99, 2.99, 4.99],
     tablet: [0.49, 0.99, 1.49, 1.99, 2.99],
@@ -13,9 +14,9 @@
     ['office', 'Office themes',
       'c: Dusty Booth, Warm Lamp Booth | u: Faded Ticket Wall, Velvet Curtain Booth | r: Moonlit Balcony, Starry Ceiling Booth' +
       ' | e: Marionette Gold Booth #FFC93C #5A1F2B | l: Moth Lantern Booth'],
-    ['tablet', 'Tablet skins',
-      'c: Plain Grey Case, Ticket Stub Skin, Cracked Chalk Case | u: Stage Curtain Skin, Brass Rim Tablet, Moth Lantern Skin' +
-      ' | r: Lacquer Red Case, Midnight Spotlight Skin | e: Starlit Puppet Skin | l: Golden Strings Tablet'],
+    ['tablet', 'Monitor sets',
+      'c: Plain Grey Set, Ticket Stub Set, Cracked Chalk Set | u: Stage Curtain Set, Brass Rim Set, Moth Lantern Set' +
+      ' | r: Lacquer Red Set, Midnight Spotlight Set | e: Starlit Puppet Set | l: Golden Strings Set'],
     ['plush', 'Desk plushes',
       'c: Button Bear, Sock Rabbit, Felt Cat, Patchwork Owl | u: Little Moth, Stitched Fox, Velvet Mouse | r: Lantern Bat, Tiny Marionette' +
       ' | e: Starry Lamb, Moonbeam Dragon | l: Golden Thread Swan'],

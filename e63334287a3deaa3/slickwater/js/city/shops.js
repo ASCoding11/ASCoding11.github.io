@@ -90,6 +90,14 @@
     });
   };
   J.ropes = function () { return lv(2, function (g, l) { var B = [0.75, 0.52, 0.2], i; G.box(g, 0, 0.012, 1.5, 0.75, 0.012, 1.5, [0.22, 0.012, 0.018], 'dull', null, 1, { skip: 'b' }); [-1, 1].forEach(function (s) { [0.5, 1.6, 2.7].forEach(function (z, k) { G.lathe(g, s * 0.95, z, [[0.16, 0.0], [0.15, 0.03], [0.025, 0.06], [0.025, 0.92], [0.05, 0.96], [0.0001, 1.02]], l ? 6 : 12, B, 'chrome'); if (k) { var p = []; for (i = 0; i <= 6; i++) p.push([s * 0.95, 0.9 - 0.8 * (i / 6) * (1 - i / 6), z - 1.1 + 1.1 * i / 6]); G.tube(g, p, 0.022, l ? 3 : 6, [0.28, 0.012, 0.03], 'dull'); } }); }); }); };
+  // stairs down to a cellar, along the wall: a low stone rim, iron rails on three sides, the first steps and then the dark. (There is no hole: the sidewalk is one piece, so it is solid and nobody can stand in it)
+  J.stairs = function () { return lv(2, function (g, l) {
+    var i, w = 2.5, d = 1.0, S = [0.30, 0.29, 0.27]; flat3(g, -w / 2, w / 2, 0.02, d, 0.012, [0.004, 0.004, 0.005]);
+    for (i = 0; i < 5; i++) { var m = Math.pow(0.52, i), x = w / 2 - 0.02 - i * (0.27 - i * 0.02); flat3(g, x - 0.2 + i * 0.022, x, 0.06, d - 0.05, 0.016, [0.24 * m, 0.23 * m, 0.21 * m]); flat3(g, x - 0.215 + i * 0.022, x - 0.18 + i * 0.022, 0.06, d - 0.05, 0.02, [0.42 * m, 0.33 * m, 0.05 * m]); }
+    box(g, 0, 0, d, w, 0.2, 0.1, S, 'dull', { skip: 'b' }); box(g, -w / 2, 0, d / 2, 0.1, 0.2, d, S, 'dull', { skip: 'b' });
+    [0.55, 0.98].forEach(function (y) { G.tube(g, [[w / 2, y, d], [-w / 2, y, d], [-w / 2, y, 0.02]], 0.02, l ? 3 : 6, IRON, 'paint'); }); for (i = 0; i < (l ? 5 : 11); i++) { var u = w / 2 - i * w / (l ? 4 : 10); G.tube(g, [[u, 0.15, d], [u, 0.98, d]], i % 5 ? 0.009 : 0.022, l ? 3 : 5, IRON, 'paint'); } if (!l) [0.25, 0.5, 0.75].forEach(function (z) { G.tube(g, [[-w / 2, 0.15, z], [-w / 2, 0.98, z]], 0.009, 5, IRON, 'paint'); });
+  }); };
+  function flat3(g, x0, x1, z0, z1, y, c) { G.panel(g, [x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], c, 'dull'); }
   J.steel = function () { return lv(3, function (g, l) { var K = [0.16, 0.15, 0.14], i, d = 2.6; box(g, 0, 0, d / 2, 3, 0.06, d, K, 'galv', {}); [[0, d, 3, 0.05], [0, 0.03, 3, 0.05]].forEach(function (q) { box(g, q[0], -0.16, q[1], q[2], 0.24, q[3], K, 'dull'); }); if (l > 1) return; for (i = 0; i < 4; i++) box(g, -1.5 + (i + 0.5) * 0.75, -0.1, d / 2, 0.06, 0.1, d, K, 'dull', { skip: 't' }); G.tube(g, [[0, 0.05, d - 0.15], [0, 1.5, 0]], 0.018, l ? 3 : 5, INK, 'steel'); }); };   // the meat market's canopy, 3 m of it
   J.ice = function () { return lv(2, function (g, l) { box(g, 0, 0.06, 0.38, 1.15, 1.6, 0.66, [0.72, 0.75, 0.77], 'paint', { skip: 'b' }); box(g, 0, 0, 0.38, 1.0, 0.06, 0.5, INK, 'dull', { skip: 'b' }); flat(g, 0, 1.2, 0.716, 1.05, 0.42, 0, U(256, 460, 128, 50), LP, 'sign'); if (l) return; box(g, 0, 0.2, 0.716, 0.98, 0.92, 0.02, [0.6, 0.64, 0.67], 'paint'); box(g, 0.4, 0.55, 0.74, 0.03, 0.22, 0.04, STEEL, 'steel'); }); };
   J.bag = function () { return lv(2, function (g) { box(g, -0.42, 0.72, 0, 0.44, 0.42, 0.42, W, 'dull'); box(g, -0.42, 1.14, 0, 0.45, 0.02, 0.43, [0.6, 0.6, 0.6], 'dull'); }); };
@@ -121,7 +129,7 @@
     var q = RP.R.qname, k = q === 'high' ? 1.4 : q === 'low' ? 0.55 : 1, near = [11, 28, 80], two = [12, 70];
     return [function () { P.print('print2', prints); }].concat([['sfruit0', 'fruit', 0, near], ['sfruit1', 'fruit', 1, near], ['sfruit2', 'fruit', 2, near], ['sfish', 'fish', 0, near], ['sflow0', 'flowers', 0, near], ['sflow1', 'flowers', 1, near], ['srack0', 'clothes', 0, near], ['srack1', 'clothes', 1, near], ['srack2', 'clothes', 2, near],
       ['seasel0', 'easel', 0, two], ['seasel1', 'easel', 1, two], ['seasel2', 'easel', 2, two], ['seasel3', 'easel', 3, two], ['scards', 'cards', 0, two], ['scases', 'cases', 0, two], ['sboxes0', 'boxes', 0, two], ['sboxes1', 'boxes', 1, two], ['sbolts', 'bolts', 0, two], ['sbrooms', 'brooms', 0, two], ['sbooks', 'books', 0, near], ['spole', 'pole', 0, [14, 70]], ['slantern', 'lantern', 0, [16, 90]],
-      ['stable0', 'table', 0, near], ['stable1', 'table', 1, near], ['shedge', 'hedge', 0, [12, 30, 90]], ['sstall0', 'stall', 0, near], ['sstall1', 'stall', 1, near], ['sstall2', 'stall', 2, near], ['sropes', 'ropes', 0, two], ['ssteel', 'steel', 0, [16, 60, 220]], ['sice', 'ice', 0, two], ['sbag', 'bag', 0, [20, 90]], ['splants', 'plants', 0, near]
+      ['stable0', 'table', 0, near], ['stable1', 'table', 1, near], ['shedge', 'hedge', 0, [12, 30, 90]], ['sstall0', 'stall', 0, near], ['sstall1', 'stall', 1, near], ['sstall2', 'stall', 2, near], ['sropes', 'ropes', 0, two], ['ssteel', 'steel', 0, [16, 60, 220]], ['sice', 'ice', 0, two], ['sbag', 'bag', 0, [20, 90]], ['sstairs', 'stairs', 0, [16, 90]], ['splants', 'plants', 0, near]
     ].map(function (d) { return function () { P.model(d[0], { levels: J[d[1]](d[2]), lines: d[3].map(function (v) { return v * k; }), rad: 1.6, cy: 0.8, cast: q === 'low' ? -1 : 1 }); }; }));
   };
 
@@ -214,7 +222,7 @@
       f.shops.forEach(function (s, m) { if (!s.k || !EAT.test(s.K.name)) return; var d = Math.max(0, s.at * f.cw - u, u - (s.at + s.c) * f.cw); if (d < best) { best = d; k = m; } }); if (k >= 0) o[k] = 1;
     }); return o;
   }
-  var CORN = null;
+  var CORN = null, FLOWERS = [[59.5, 135.1, 0], [151.1, 166.2, 0], [177.3, 207.6, 0], [45.3, 89, 1], [112.9, 127.6, 1], [143.5, 182.6, 1], [184.8, 190.5, 1]];   // W 28th Street's florists have boards of their own (chelsea-street.js): [from x, to x, south side]; tools/shops/build.py has the same list
   function work(t, f, out) {   // one front: its signs into out.s, its things into out.th
     var n = f.shops.length, r = function (i) { return S.rnd(f.id * 53 + 977, i); }, X0 = t.x0 + 128 + f.x, Z0 = t.z0 + 128 + f.z, yaw = Math.atan2(f.nx, f.nz), area = f.areas[0], B = new Uint8Array(t.wallBuf), wf = f.wall * 32, iron = f.iron, sd = iron ? 0 : B[wf + 18], fh = iron ? 4 : B[wf + 20] * 0.02 + 2, C = RP.City, shed = !iron && f.H > 16 && f.L > 7 && !(B[wf + 19] & 128) && RP.Fronts.shed(t, f.b, sd), i, esc = false;
     for (i = f.wall; i < f.wall + f.n; i++) if (B[i * 32 + 23] & 32) esc = true;
@@ -228,6 +236,7 @@
     if (!CORN && RP.CORNERS) { CORN = []; for (var ck in RP.CORNERS) CORN = CORN.concat(RP.CORNERS[ck]); }
     var doors = (CORN || []).filter(function (c) { return Math.abs(c[0] - X0) + Math.abs(c[1] - Z0) < f.L + 60; }).map(function (c) { var x = c[0] - X0, z = c[1] - Z0; return Math.abs(x * f.nx + z * f.nz) < 1.5 ? x * f.dx + z * f.dz : 1e9; });
     function inside(u, w) { return doors.some(function (a) { return Math.abs(a - u) < w / 2 + 2; }); }
+    var flower = Math.abs(Z0 - 1354) < 16 && Math.abs(f.nz) > 0.9 && FLOWERS.some(function (o) { var x = X0 + f.dx * f.L / 2; return x > o[0] && x < o[1] && Z0 > 1354 === !!o[2]; });
     function line(s, h) { return [(s.s % 4) * 0.25, (Math.floor(s.s / 4) % 32) / 32, Math.floor(s.s / 128), s.style + (s.small ? 32 : 0), h * 8, h]; }   // a shop's own name, h metres to a line
     function upright(id, sty, h, sheet, small) { return [(id % 4) * 0.25, (Math.floor(id / 4) % 32) / 32, sheet, sty + 8, h * 8, h]; }
     if (iron && iron.loft) board(f, sign, line);
@@ -237,6 +246,7 @@
       var lost = gaps.reduce(function (m, g) { return Math.max(m, Math.min(u0 + sw, g[1]) - Math.max(u0, g[0])); }, 0); if (lost > sw * 0.5) return;
       if (inside(u0 + sw / 2, sw)) return;   // a shop you can walk into (js/rooms/corners.js) has a front, an awning and a sign of its own
       var pier = Math.min(F0[0], sw * 0.16), sy1 = f.gh - 0.18, sH = S.signH(f, s), sy0 = sy1 - sH, mid = u0 + sw / 2, sg = s.s >= 0 ? S.head().signs[s.s] : null, wide = sg ? sg[3] / 512 : 0;
+      if (flower) { sg = null; w = [0, 0, (w || [0, 0, []])[2]]; }
       if (shed) {   // the name again on the scaffold's front
         if (sg && sw > 3 && q(1) < 0.8) { var hh = Math.min(0.72, sw * 0.8 / (8 * wide + 0.6)); sign(mid, 2.75, 3.27, hh * 8 * wide + 0.35, hh * 1.05, 0.03, 0, line(s, hh * 0.92), cols, s.hours); } return;
       }
@@ -297,6 +307,17 @@
       if (on && !/^(door|lobby|hotel|garage)$/.test(on.K.name) && Math.abs(dr - fu) > 1.5 && r(160 + i) < 0.75 && !held.some(function (e) { return Math.abs(e[0] - fu) < (e[1] + 1.9) / 2; }) && clear(fu, 1.6, 0.9)) { cp = at(fu, 0.05); held.push([fu, 1.9]); out.th.push({ m: r(190 + i) < 0.6 ? 'splants' : 'sflow' + (i % 2), x: cp[0], y: WALK, z: cp[1], h: [5, 17], b: [0.85, 0.32, 1, 0.38] }); }
     }
     if (shed) return;
+    // ---- Koreatown: a flight down to a cellar restaurant, its board (the karaoke rooms' names say which floor they are on) on the rail; and beside each way up a little board for every floor
+    if (kt && !iron) {
+      var cw2 = 0, KU = ['karaoke', 'korean', 'spa', 'hair', 'clinic']; if (f.L > 6 && r(300) < 0.75) for (i = 0; i < 9 && !cw2; i++) {
+        var su = 1.5 + (f.L - 3) * r(301 + i); if (held.some(function (e) { return Math.abs(e[0] - su) < (e[1] + 2.6) / 2; }) || !clear(su, 2.4, 1.2) || doors.some(function (a) { return Math.abs(a - su) < 4; }) || f.shops.some(function (s) { var dr = s.at * f.cw + 0.55 + s.door * Math.max(0, s.c * f.cw - 1.1); return /^(door|lobby|hotel|garage)$/.test(s.K.name) ? Math.abs((s.at + s.c / 2) * f.cw - su) < s.c * f.cw / 2 + 1.3 : s.K.name !== 'none' && Math.abs(dr - su) < 2.35; })) continue;
+        cw2 = 1; held.push([su, 2.6]); var sp = at(su, 0.03), k3 = upstairs('korean', area, r(311)); out.th.push({ m: 'sstairs', x: sp[0], y: WALK, z: sp[1], b: [1.25, 0.55, 1.1, 0.5] });
+        if (k3) { var w5 = S.head().signs[k3.s][3] / 512, h5 = Math.min(0.32, 1.9 / (8 * w5 + 0.5)); sign(su, 1.07, WALK + 0.45, h5 * 8 * w5 + 0.2, h5 * 1.25, 0.05, 0, line(k3, h5), [k3.ground, k3.ink, k3.second], [11, 28]); }
+      }
+      f.shops.forEach(function (s, k) {
+        if (!/^(door|lobby)$/.test(s.K.name) || f.H - f.gh < 7) return; var fk = Math.floor((f.H - f.gh - 0.6) / 3.5), uu = s.at * f.cw + s.c * f.cw - 0.32; for (var j = 0; j < Math.min(fk, 4); j++) { var k4 = upstairs(KU[Math.floor(r(320 + k * 7 + j) * 5)], area, r(350 + k * 7 + j)); if (!k4) continue; var w6 = S.head().signs[k4.s][3] / 512, h6 = Math.min(0.13, 0.56 / (8 * w6 + 0.3)); sign(uu, 0.02, 1.45 + j * 0.23, 0.6, 0.21, 0.03, 0, line(k4, h6), [k4.ground, k4.ink, k4.second], [9, 28]); }
+      });
+    }
     // ---- the floors above: trades one flight up, and in Koreatown and Chinatown signs up the whole front
     var fl = Math.max(0, Math.floor((f.H - f.gh - 0.6) / fh)), kc = kt ? Math.max(1, Math.round(f.L / 7)) : 1, list = f.ups.map(function (k) { return S.head().kinds[k]; }), m; if (kt) for (i = list.length; i < Math.min(fl, 4); i++) if (r(40 + i) < 0.85) list.push(['korean', 'hair', 'karaoke', 'spa', 'korean', 'clinic'][Math.floor(r(50 + i) * 6)]);
     for (i = 0; i < list.length && i < fl; i++) {

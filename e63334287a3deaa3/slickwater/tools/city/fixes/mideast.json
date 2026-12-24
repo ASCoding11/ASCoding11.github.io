@@ -18,5 +18,9 @@
  {"name":"153 E 48 St, a parish house of 1910 (19 m; not a Gothic nave)","at":[1144.3,-277.0],"form":"civic","mat":"limegrey","floors":4,"ground":5,"shop":""},
  {"name":"219 E 42 St (an old block given a front of green glass in 1963, 10 floors)","at":[1310.6,184.5],"form":"intl","mat":"greenglass","floors":10,"ground":5},
  {"name":"3 Sutton Place, the Secretary-General's house (Georgian, red brick, 1921)","at":[1892.6,-995.3],"form":"rowhouse","mat":"red","floors":4,"ground":3.8,"shop":""},
- {"name":"322 E 57 St (1930, limestone, 21 floors)","at":[1514.0,-937.1],"form":"deco brick","mat":"limestone"}
+ {"name":"322 E 57 St (1930, limestone, 21 floors)","at":[1514.0,-937.1],"form":"deco brick","mat":"limestone"},
+ {"name":"1 Sutton Place South's neighbour at 55th to 56th by the river (greyish pink brick, white parapets, after a street photograph of 2024)","at":[1905.5,-843.2],"mat":"pinkbeige","keep":1},
+ {"name":"60 Sutton Place South (sand to orange-brown brick; street photographs of 2024)","at":[1816.6,-683.3],"mat":"ochre","keep":1},
+ {"name":"50 Sutton Place South (tan brick; street photographs of 2024)","at":[1836.4,-762.5],"mat":"tan","keep":1},
+ {"name":"401 E 60 St (tower of 2000: cream walls, broad bands of windows; street photograph of 2015 and air photographs of 2019)","at":[1689.0,-1257.2],"form":"condo","mat":"cream"}
 ]

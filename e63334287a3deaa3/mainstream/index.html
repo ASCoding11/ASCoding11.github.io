@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/e63334287a3deaa3/lang.js"></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="mainstream" data-name="Mainstream" data-after="#statsBtn" data-at="before" data-icon defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="mainstream" data-name="Mainstream" data-after="#statsBtn" data-at="before" data-icon data-looks="../look2d.js ../pagelooks.js locker.js" data-locker="#lockerBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/mainstream/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Mainstream</title>
@@ -514,7 +514,7 @@ function lock(r, shown) {
 }
 function next() {
   if (!st || st.phase !== 'reveal' || performance.now() - st.shownAt < 350) return;
-  if (st.res.length >= RUN) { st.phase = 'done'; render(); wrap.scrollTop = 0; if (st.mode === 'daily') setTimeout(() => { if (!S.isOpen() && st.phase === 'done') S.openStats(String(bandOf(total()))); }, 1600); return; }
+  if (st.res.length >= RUN) { st.phase = 'done'; render(); wrap.scrollTop = 0; if (total() >= PASS && window.PageWin) PageWin(); /* a won win effect (locker.js) */ if (st.mode === 'daily') setTimeout(() => { if (!S.isOpen() && st.phase === 'done') S.openStats(String(bandOf(total()))); }, 1600); return; }
   ask(st.res.length);
 }
 function finish() {

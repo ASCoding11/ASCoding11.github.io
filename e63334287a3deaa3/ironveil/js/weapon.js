@@ -176,6 +176,8 @@
   W.needsAmmo = () => LO.some((i) => ST[i].reserve < GUNS[i].cap);
   /* a supply point: both guns back to what you set out with, and two grenades; false if nothing was short */
   W.restock = () => { let did = false; LO.forEach((i) => { if (ST[i].reserve < GUNS[i].reserve) { ST[i].reserve = GUNS[i].reserve; did = true; } }); if (W.nades < 2) { W.nades = 2; did = true; } return did; };
+  /* both guns full, and two grenades: what coming back in at a checkpoint gives (mission 3's, after the blast) */
+  W.refill = () => { LO.forEach((i) => { const s = ST[i]; s.ammo = Math.max(s.ammo, GUNS[i].mag); s.reserve = Math.max(s.reserve, GUNS[i].reserve); s.open = false; }); W.nades = Math.max(W.nades, 2); if (W.reloading) { W.reloading = false; rl = null; } };
   W.startReload = () => { if (W.reloading || swT > 0 || meleeT > 0 || cyc >= 0 || S.ammo >= G.mag || S.reserve <= 0) return; W.reloading = true; rEmpty = S.ammo === 0; rDur = rEmpty ? G.rEmpty : G.rFull; rT = 0; rStage = 0;
     if (G.bolt) rl = { ph: S.open ? 'round' : 'open', t: 0, T: 0, s1: false, in: false, stop: false, p0: null }; };
   /* swap to the gun in slot k (0 or 1): the one in the hands goes down, the other comes up */
@@ -278,7 +280,7 @@
     const killed = best.hit(behind || unaware ? 999 : 90, false, fx, fz, true, { x: best.x - fx * 0.25, y: best.y + 1.3 - best.crouch * 0.4, z: best.z - fz * 0.25, f: MO.TUNE.enemy.fall.melee, kind: 'melee' });
     A && A.play('melee_hit', { x: best.x, y: best.y + 1.3, z: best.z, vol: 1 }); MO.fx.impact(best.x - fx * 0.3, best.y + 1.45 - best.crouch * 0.4, best.z - fz * 0.3, -fx, 0.2, -fz, 'cloth'); MO.emit('hit', false, killed, killed && (behind || unaware));      // (dust off his coat: a blunt blow draws no blood)
     MO.buzz(110, 1); MO.fx.jolt(0.55); P.kickP -= 0.022; P.kickY -= 0.034; P.kickR -= 0.022; P.lungeT = 0; P.vel.x *= 0.15; P.vel.z *= 0.15;      // the blow stops you dead: the view knocked back the other way
-    if (killed && (behind || unaware)) MO.emit('msg', MO.T('Silent takedown'));
+    if (killed && (behind || unaware) && !(MO.enemies.inCombat > 0)) MO.emit('msg', MO.T('Silent takedown'));
   }
   /* a grenade needs both hands: not while they are busy with the gun (actions.js lowers it on its sling with W.stowK, 0 to 1) */
   W.canThrow = () => !W.reloading && swT <= 0 && meleeT <= 0 && cyc < 0 && W.scopeK < 0.3 && !rl;

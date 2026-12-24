@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="hunch" data-board-in="#stats .card" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="hunch" data-name="Hunch" data-after="#statsBtn" data-at="before" data-icon defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="hunch" data-name="Hunch" data-after="#statsBtn" data-at="before" data-icon data-looks="../look2d.js ../pagelooks.js locker.js" data-locker="#lockerBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Hunch: one daily word puzzle. The same dark navy look as Deepword and the other daily puzzles: a top bar
    (Back, name, how to play, stats, settings), the board in the middle and the on-screen keyboard at the bottom.
@@ -566,6 +566,7 @@ function onEnd(){
   const n=G.guesses.length;
   if(G.win)toast(BOARDS>1?(n<=6?'Brilliant!':n<=8?'Well done!':'Phew!'):(['Genius!','Magnificent!','Impressive!','Splendid!','Great!','Phew!'][n-1]||'Solved!'),1600);
   else toast(BOARDS>1?'Out of guesses':G.ans[0].toUpperCase(),2600);
+  if(G.win&&window.PageWin)PageWin();   // a won win effect (locker.js), over the row that was right
   setTimeout(()=>openStats(true),reduced?300:1500);
 }
 

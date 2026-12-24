@@ -167,7 +167,7 @@
       // the terraces of the garden, a pool, trees
       k.at(); var M = RP.M.rng(41), i; [[1504, 192, 34, 11, 2.6], [1504, 200, 34, 6, 1.7], [1500, 206, 24, 6, 0.9]].forEach(function (b) { k.box(b[0], b[1], b[2], b[3], 0, b[4], 'fordG', { plain: true, top: 'hedge' }); }); k.box(1503, 212, 8, 5, 0.1, 0.55, 'fordG', { plain: true, top: 'pool' });
       for (i = 0; i < 11; i++) { var x = 1490 + M() * 28, z = 189 + M() * 24, y = z < 197.5 ? 2.6 : z < 203 ? 1.7 : 0.5, h = 6 + M() * 11, r = 1.6 + M() * 1.5; k.tube([[x, y, z], [x + 0.3, y + h * 0.5, z], [x, y + h, z + 0.2]], [0.2, 0.13, 0.05], 5, 'soil'); [[0, 0.75, 1], [0.9, 0.6, 0.72], [-0.8, 0.9, 0.66], [0.1, 1.06, 0.6]].forEach(function (c) { var R = r * c[2], cy = y + h * c[1]; k.lathe(x + c[0] * r * 0.7, z + c[0] * 0.5, [[0, cy - R * 0.8], [R * 0.85, cy - R * 0.35], [R, cy + R * 0.1], [R * 0.6, cy + R * 0.6], [0, cy + R * 0.8]], 7, 'hedge'); }); }
-      for (i = 0; i < 26; i++) { x = 1488 + M() * 32; z = 188 + M() * 21; y = z < 197.5 ? 2.6 : z < 203 ? 1.7 : 0.9; r = 0.5 + M() * 0.6; k.lathe(x, z, [[r, y], [r * 1.1, y + r * 0.6], [0, y + r * 1.4]], 6, 'hedge'); } E.front(k, 'n', 1477, 166.55); E.doors(k, 0, 6, 3.4, 'glassDoor'); E.canopy(k, 0, 8, 3, 4, 'fordR');
+      for (i = 0; i < 26; i++) { x = 1488 + M() * 32; z = 188 + M() * 21; y = z < 197.5 ? 2.6 : z < 203 ? 1.7 : 0.9; r = 0.5 + M() * 0.6; k.shrub(x, z, y, r * 1.1, r * 1.45, 'hedge', 8); } E.front(k, 'n', 1477, 166.55); E.doors(k, 0, 6, 3.4, 'glassDoor'); E.canopy(k, 0, 8, 3, 4, 'fordR');
     }
   });
 

@@ -247,6 +247,16 @@ async function shopTests() {
     ok(/for up to 8 hours instead of 5\./.test(await html('motherlode', away(0.5, 5))), 'Idle Pro: the hours Star Powers add');
     const g = await html('gearhead'), m = await html('motherlode');
     ok(/Every job and every sale pays double for 2 hours\. Stacks with 2x Profits\. It keeps counting down while you are away\./.test(g) && !/All income|very employee/.test(g), 'boosts and Turbo Crew say what they do in the Garage');
+    // a step up is sold only on top of the one below it: on its own it is the same thing for more money
+    for (const game of ['heartwood', 'motherlode', 'gearhead']) {
+      const asked = [], P = page(b => { if (b && b.what) asked.push(b.what); return wallet().answer(b); }, { v: 1 }, undefined, game), own = ids => { P.win.TycoonShop._test.adopt({ balance: 5000, owned: ids.map(i => 'ty:' + game + ':' + i), grants: [] }); return P.html(); };
+      P.win.TycoonShop.open(''); await settle();
+      const buys = h => ['x2', 'crew1', 'crew2', 'crew3', 'mega'].filter(i => h.indexOf('data-k="pass:' + i + '"') >= 0).join();
+      let h = own([]); ok(buys(h) === 'x2,crew1' && /Get 2x Profits first/.test(h) && /Get Extra Hands I first/.test(h) && /Get Extra Hands II first/.test(h), game + ': Mega Profits and Extra Hands II and III wait for the one below (' + buys(h) + ')');
+      for (const i of ['mega', 'crew3']) { P.tap('buy', 'pass:' + i); P.tap('buy', 'pass:' + i); } await settle(); ok(!asked.length, game + ': a tap on them buys nothing (' + asked + ')');
+      ok(buys(own(['x2', 'crew1'])) === 'crew2,mega' && buys(own(['x2', 'crew1', 'crew2'])) === 'crew3,mega', game + ': and each opens with it');
+      h = own(['mega', 'crew3']); ok(buys(h) === 'x2,crew1' && !/Get 2x Profits first/.test(h) && (h.match(/>Owned</g) || []).length === 2, game + ': one that is owned already stays owned');
+    }
     for (const h of [m, await html('heartwood')]) ok(/Every sale pays double for 10 minutes\. It keeps counting down while you are away\.</.test(h) && !/Every job/.test(h), 'and so do boosts in the other two games');
   }
   {

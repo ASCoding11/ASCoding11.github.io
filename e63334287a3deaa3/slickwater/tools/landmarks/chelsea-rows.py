@@ -24,6 +24,7 @@ for q in R['E']:
     if -1300 < a[0] < 2000 and 700 < a[1] < 2950 and isinstance(q[2], int) and 0 <= q[2] < len(R['names']): L.append(sg.LineString([a[:2], b[:2]])); LK.append(key(R['names'][q[2]]))
 RT = shapely.STRtree(L)
 B = bld(400, 1750, 1500); U = [shapely.union_all([sg.Polygon(p).buffer(.06) for y, p in q[4] if len(p) > 2]).buffer(-.05) for q in B]; T = shapely.STRtree(U)
+from chelsea_body import front, steps   # noqa: the measured body: the house on the street, what stands higher on it and lower behind it
 geo = lambda x: [sg.shape(x['the_geom'])] if x.get('ours') else polys(x['the_geom'])   # register.json's are in metres already
 big = lambda g: max(getattr(g, 'geoms', [g]), key=lambda p: p.area)
 def street(m, n, near=3):   # near: what stands closer than this is a step or a sliver, not a neighbour
@@ -43,7 +44,9 @@ for x in D:
     if c[0] < .6 * g.area: why['not found'] += 1; continue
     if i in own or i in seen: why['taken'] += 1; continue
     if not .55 < g.area / U[i].area < 1.7: why['several houses in one'] += 1; continue
-    p = big(U[i]).simplify(.5); P = np.array(sg.polygon.orient(p, 1).exterior.coords)[:-1]; hm = float(B[i][6][0]); addr = re.sub(r'\s*\(.*', '', x['des_addres']); sk = key(re.sub(r'^[\d½/ ,-]+(?:Rear )?', '', addr)); F = []
+    p = big(U[i]).simplify(.5); hm = float(B[i][6][0]); wings = []; y, g = front(B[i], U[i], lambda m, n: street(m, n), 3)
+    if g.area > .3 * p.area and 6 < y < 27 and len(g.exterior.coords) < 25: wings = steps(B[i], y, g, 9); p, hm = g, float(y)
+    P = np.array(sg.polygon.orient(p, 1).exterior.coords)[:-1]; addr = re.sub(r'\s*\(.*', '', x['des_addres']); sk = key(re.sub(r'^[\d½/ ,-]+(?:Rear )?', '', addr)); F = []
     if not 6 < hm < 27 or len(P) > 24: why['height or shape'] += 1; continue
     for j in range(len(P)):
         a, b = P[j], P[(j + 1) % len(P)]; l = float(np.hypot(*(b - a)))
@@ -71,11 +74,11 @@ for x in D:
     sd = []
     for f in F[1:3]:
         if f[2] < 26: sd += [f[1], max(1, round((f[2] - .5) / 3.0))]
-    out.append(dict(k=(int(B[i][7][0]), int(B[i][7][1])), s=sk, blk=x['block'], c=(float(p.centroid.x), float(p.centroid.y)), r=[addr.replace(' Street', '').replace(' Avenue', ' Av'), round(float(B[i][1][0]), 1), round(float(B[i][1][1]), 1), [round(float(v), 1) for q in P for v in q], round(hm, 1), c, t, n, s, bh, di, shop * 1 + dorm // 2 * 2 + esc * 4 + vine * 8 + shut * 16 + mans * 32, [F[0][1], *sd]]))
+    out.append(dict(k=(int(B[i][7][0]), int(B[i][7][1])), s=sk, blk=x['block'], c=(float(p.centroid.x), float(p.centroid.y)), r=[addr.replace(' Street', '').replace(' Avenue', ' Av'), round(float(B[i][1][0]), 1), round(float(B[i][1][1]), 1), [round(float(v), 1) for q in P for v in q], round(hm, 1), c, t, n, s, bh, di, shop * 1 + dorm // 2 * 2 + esc * 4 + vine * 8 + shut * 16 + mans * 32, [F[0][1], *sd]] + ([wings] if wings else [])))
 G = collections.defaultdict(list)
 for o in out: a = o['c']; G[(o['k'], o['s'], o['blk'], int(a[0] // 64), int(a[1] // 64))].append(o)
 Q = []
 for g in G.values():
     v = np.array([o['c'] for o in g]); d = np.ptp(v, axis=0); g = sorted(g, key=lambda o: o['c'][0 if d[0] > d[1] else 1]); Q += parts(g)
-f = open(OUT, 'w'); f.write("/* Made by tools/landmarks/chelsea-rows.py from the landmark commission's open data and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, wall, kind, windows, storeys, stoop, door, flags (1 shop, 2 dormers, 4 fire stairs, 8 ivy, 16 shutters, 32 mansard), [front side, another side, its windows ..]]\n  RP.Villages.CHELSEA = [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ];\n})();\n'); f.close()
+f = open(OUT, 'w'); f.write("/* Made by tools/landmarks/chelsea-rows.py from the landmark commission's open data and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, wall, kind, windows, storeys, stoop, door, flags (1 shop, 2 dormers, 4 fire stairs, 8 ivy, 16 shutters, 32 mansard), [front side, another side, its windows ..], wings and setbacks: [top, outline, foot]]\n  RP.Villages.CHELSEA = [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ];\n})();\n'); f.close()
 print(len(D), 'in the data,', len(out), 'houses in', len(Q), 'groups;', os.path.getsize(OUT), 'bytes; left out:', dict(why)); print(collections.Counter(o['r'][6] for o in out), collections.Counter(o['r'][5] for o in out), sum(o['r'][11] & 1 for o in out), 'shops')
