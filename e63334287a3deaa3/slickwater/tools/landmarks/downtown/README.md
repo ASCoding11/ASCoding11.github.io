@@ -18,3 +18,5 @@ storeys, the shade of a brick or a stone where the record only says "brick" or "
 SoHo: the same script with `SOHO=1` before it and a folder of its own with `lpc_SoHo.json` (`hist_dist like '%SoHo%'`) writes `js/city/landmarks/sohorows.js`: some 410 stores, lofts and houses in brick and stone. Its iron fronts are
 the Villages' (`V.IRON`), buildings after 1930 stay the City's. New there: `grand`, the three-part stores of 1885 to 1916 with arches over several storeys; flag 16, iron and glass at the street on every side, filled with shops by `shopfront.js`;
 and painted advertisements on side walls that stand clear of a lower neighbour.
+
+`side.py`, then `SIDE=1 rows.py`: the old buildings that stand in no historic district -> `js/city/landmarks/downtownside.js`. Its cuts.json is the list `tests/cuts.js` writes, with every landmark there is; run it last, after `rows.py` and `SOHO=1 rows.py`. In both scripts' heads: what they read.

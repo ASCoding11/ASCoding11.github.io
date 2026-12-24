@@ -593,5 +593,9 @@
 {"area": "downtown", "name": "80 Centre Street", "at": [1100, 2, 4850, 40, 16]},
 {"area": "downtown", "name": "388 Greenwich Street from the river", "at": [-90, 60, 4760, 60, 15]},
 {"area": "downtown", "name": "Independence Plaza's three towers", "at": [420, 120, 5050, 300, -8]},
+{"area": "downtown", "name": "Fulton Street east of Nassau", "at": [930, 2, 5535, 100, 5]},
+{"area": "downtown", "name": "John Street, the old stores", "at": [880, 2, 5622, 100, 10]},
+{"area": "downtown", "name": "Maiden Lane toward Broadway", "at": [845, 2, 5677, 290, 8]},
+{"area": "downtown", "name": "Warren Street", "at": [470, 2, 5160, 275, 8]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

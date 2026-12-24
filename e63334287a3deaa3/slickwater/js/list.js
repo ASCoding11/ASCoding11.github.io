@@ -177,6 +177,7 @@
       city/landmarks/civic
       city/landmarks/downtownrows
       city/landmarks/sohorows
+      city/landmarks/downtownside
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
       city/landmarks/downtownmore
