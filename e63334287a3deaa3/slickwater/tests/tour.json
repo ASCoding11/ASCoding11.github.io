@@ -660,5 +660,8 @@
 {"area": "chelsea", "name": "The friars on 31st Street", "at": [-45, 3, 1112, 215, 12]},
 {"area": "chelsea", "name": "The hotel that is a warehouse, 27th Street", "at": [-945, 3, 1428, 215, 16]},
 {"area": "chelsea", "name": "Xavier High School on 15th Street", "at": [340, 3, 2376, 20, 18]},
+{"area": "lowereast", "name": "Row houses with their stoops, West 18th Street", "at": [-216, 2, 2146, 10, 12]},
+{"area": "lowereast", "name": "Our Lady of Guadalupe, West 14th Street", "at": [-125, 1.8, 2450, -28, 12]},
+{"area": "lowereast", "name": "The seminary's hall on Tenth Avenue", "at": [-835, 2, 1945, 82, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

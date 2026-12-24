@@ -222,11 +222,16 @@
       city/landmarks/mideast-first
       city/landmarks/mideast-lex2
       city/landmarks/lowereastdata
+      city/landmarks/lowereastwest
       city/landmarks/lowereast
       city/landmarks/lowereastown
       city/landmarks/lowereastchurch
       city/landmarks/lowereastnewdata
+      city/landmarks/lowereastwestnew
       city/landmarks/lowereastnew
+      city/landmarks/lowereaststoopsdata
+      city/landmarks/lowereaststoops
+      city/landmarks/lowereastwesthand
       city/landmarks/lowereastsite
       city/landmarks/eastsidedata
       city/landmarks/eastsidedata2
