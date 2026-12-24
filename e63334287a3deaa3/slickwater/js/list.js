@@ -128,6 +128,7 @@
       city/landmarks/villagesknown
       city/landmarks/villageplain
       city/landmarks/villageplainwest
+      city/landmarks/eastsiderows
       city/landmarks/mideast-rows
       city/landmarks/midwest-rows
       city/landmarks/villages
@@ -189,6 +190,7 @@
       city/landmarks/downtownplaces
       city/landmarks/downtownbway
       city/landmarks/downtowncourts
+      city/landmarks/downtownwest
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
@@ -206,9 +208,11 @@
       city/landmarks/lowereastown
       city/landmarks/lowereastchurch
       city/landmarks/eastsidedata
+      city/landmarks/eastsidedata2
       city/landmarks/eastsidebays
       city/landmarks/eastside
       city/landmarks/eastsidetowers
+      city/landmarks/eastsidelofts
       city/landmarks/eastside-own
       city/landmarks/mideast-corners
       city/landmarks/walls`,
@@ -242,6 +246,7 @@
       cars
       vehicles
       parked
+      doors
       boats
       helis
       tops

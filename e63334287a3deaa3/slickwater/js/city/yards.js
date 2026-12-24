@@ -379,7 +379,7 @@
   U.at = function (x, z) { var t = C.at(x, z), o = t && U.tiles[t.k]; if (o) for (var i = 0; i < o.plans.length; i++) { var f = o.plans[i], dx = x - f.x, dz = z - f.z; if (Math.abs(dx * f.c - dz * f.s) < f.w / 2 && Math.abs(dx * f.s + dz * f.c) < f.d / 2) return f; } return null; };
   RP.sys.add('yards', {
     order: 5,   // (its list has to be there before the first tile is)
-    load: function () { return fetch('assets/yards/lots.json?v=1').then(function (r) { return r.json(); }).then(function (d) { DATA = d; KEEP = U.keep = d.keep || []; delete d.keep; }); },
+    load: function () { return fetch('assets/yards/lots.json?v=2').then(function (r) { return r.json(); }).then(function (d) { DATA = d; KEEP = U.keep = d.keep || []; delete d.keep; }); },
     start: function () { for (var k in U.tiles) if (U.tiles[k].done) U.tiles[k].L.reset(); },
     frame: frame
   });
