@@ -508,6 +508,7 @@
       story/lines/ways
       story/lines/bounties
       story/lines/favours
+      story/lines/paste
       story/lines/strangers
       story/lines/papers
       story/kit
@@ -541,6 +542,7 @@
       story/sights
       story/bounties
       story/favours
+      story/paste
       story/strangers
       story/papers
       story/street
