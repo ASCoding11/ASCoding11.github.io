@@ -280,9 +280,11 @@
       city/landmarks/lowereastbank
       city/landmarks/lowereastdispensary
       city/landmarks/lowereastfield
+      city/landmarks/lowereastschool
       city/landmarks/lowereaststorage
       city/landmarks/lowereastdelancey
       city/landmarks/lowereastnorfolk
+      city/landmarks/lowereastbroadway
       city/landmarks/lowereastneon
       city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch

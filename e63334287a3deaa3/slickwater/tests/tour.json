@@ -811,6 +811,8 @@
 {"area": "lowereast", "name": "100 Norfolk over the white corner, the blue bank and the cinema", "at": [1992, 2, 3915, 40, 8, 75]},
 {"area": "lowereast", "name": "Delancey at Essex: TIP TOE, the shoe shop, the grey clinic house", "at": [1935, 2.5, 3925, 62, 8, 75]},
 {"area": "lowereast", "name": "Orchard and Stanton: the brick corner with the black windows", "at": [1756, 2, 3655, 215, 12, 80]},
+{"area": "lowereast", "name": "The blue track and the handball wall by Essex Street", "at": [1978, 8, 4275, 30, -14, 80]},
+{"area": "lowereast", "name": "East Broadway at the bridge: white panels and ochre bands", "at": [1722, 1.8, 4668, 250, 14, 80]},
 {"area": "villages", "name": "tavern Hudson and West 11th", "at": [-303, 1.7, 2985, 240, 10]},
 {"area": "villages", "name": "111 Perry at Hudson", "at": [-289, 1.7, 3062, 295, 18]},
 {"area": "villages", "name": "Washington Sq E and W 4th", "at": [704, 1.7, 3208, 60, 14]},

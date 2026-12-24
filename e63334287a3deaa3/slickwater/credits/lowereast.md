@@ -87,3 +87,8 @@ The figure painted on 77 Delancey is an artist's; ours is another picture, a cat
 
 `js/city/landmarks/lowereastnorfolk.js`: outlines and heights of the City's model; how far the glass boxes of 100 Norfolk hang out is read off photographs, to about a metre. Looked at on Wikimedia Commons, none of it in the game: "100 Norfolk From Delancey (51366090638)", "Essex & Delancey (51366878540)", "Essex and Delancey, Lower East Side - Invader, Blue Condominium", "Delancey and Essex Streets, NYC", "Lower East Side October 2022 112" (167 Orchard).
 Every company name and sign is our own (the real shops are chains); "MUST" and "STAY" are our joke. The Suffolk Street side of the old cinema, the back of 100 Norfolk and the Norfolk Street side of 134 Delancey are estimated.
+
+### The school yard on Essex Street; 70 East Broadway
+
+`js/city/landmarks/lowereastschool.js`: track, pitch, courts, wall and benches are measured in New York State's aerial photo of 2024 (orthos.its.ny.gov, public), to about 0.2 m. The wall's height (4.9 m) is estimated from its shadow, the fences' height and gates are estimated; the school's drawn emblem in the middle of the turf is left out, a plain star lies there.
+`js/city/landmarks/lowereastbroadway.js`: "2024-05-20 13 32 04 View west along East Broadway from the Manhattan Bridge" (Wikimedia Commons, looked at only). Its side towards the viaduct is only partly in the picture; the rest of it is worked out. Shop names are ours.
