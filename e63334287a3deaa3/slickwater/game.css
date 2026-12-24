@@ -435,3 +435,5 @@ body:not(.touch) #tel{height:min(606px,calc(100vh/var(--ui,1) - 40px));bottom:mi
 body:has(#choice.on) #radioBtn{visibility:hidden}
 /* driving with a phone on its side: the name of a neighborhood comes beside the gauge, over the steering thumb and not under it */
 @media (orientation:landscape) and (max-height:520px){ body.touch.driving #place{top:calc(var(--t) + 148px);margin-left:114px} }
+/* a phone, simply driving (js/hud.js, cruise): what you don't need now steps back, and still answers a thumb */
+body.touch #touch :is(#tAim,#tFire,#tUse){transition:opacity .35s} body.touch.cruise #touch :is(#tAim,#tFire):not(.on){opacity:.36} body.touch.cruise #touch #tUse:not(.on){opacity:.62} body.touch.cruise #touch #tWheel:not(.on){opacity:.4!important}
