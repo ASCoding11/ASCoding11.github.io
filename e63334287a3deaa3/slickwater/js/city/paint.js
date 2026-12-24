@@ -33,6 +33,7 @@
       if (o.pl) e.kl = e.wl + o.pl + 1.18; if (o.pr) e.kr = e.wr - o.pr + 1.18;
       o.B.forEach(function (b) { if (b[0] < 20 || b[0] === 27 || b[0] === 35) return; if (b[1] - b[2] / 2 < -e.wl + 3.3) e.kl = Math.max(e.kl, e.wl + b[1] + b[2] / 2); if (b[1] + b[2] / 2 > e.wr - 3.3) e.kr = Math.max(e.kr, e.wr - b[1] + b[2] / 2); });
     });
+    if (R.ring) R.ring();   // (the lanes of Columbus Circle: js/city/roads.js)
     R.E.forEach(function (e) {
       if (e.kind !== 'street' && !sec[e.i]) return; var x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, i; for (i = 0; i < e.P.length; i += 2) { x0 = Math.min(x0, e.P[i]); x1 = Math.max(x1, e.P[i]); z0 = Math.min(z0, e.P[i + 1]); z1 = Math.max(z1, e.P[i + 1]); }
       e.box = [x0 - 20, z0 - 20, x1 + 20, z1 + 20]; if (!sec[e.i] && Math.max(e.f.length, e.r.length) < 3 && !deep(e)) return;
