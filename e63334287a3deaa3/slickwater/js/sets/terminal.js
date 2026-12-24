@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var Y = RP.Yard, S = RP.Shape, mk = Y.make, box = mk.box, bar = mk.bar, sc = mk.sc, PI = Math.PI, OX = -1335, OZ = -390, X = function (x) { return x - OX; }, Z = function (z) { return z - OZ; };
-  var BLUE = Y.rgb('#93a2af'), PALE = Y.rgb('#b0c2d0'), GRAY = Y.rgb('#a4abb3'), IRON = Y.rgb('#191c22'), STEEL = [0.36, 0.35, 0.33], YEL = Y.rgb('#e0a21c'), TAN = Y.rgb('#a89c86'), GRAN = Y.rgb('#a39790'), H = 1.12, UP = 5.6, PATH = -1329.75;
+  var BLUE = Y.rgb('#93a2af'), PALE = Y.rgb('#b0c2d0'), GRAY = Y.rgb('#a4abb3'), IRON = Y.rgb('#191c22'), STEEL = [0.36, 0.35, 0.33], YEL = Y.rgb('#e0a21c'), TAN = Y.rgb('#a89c86'), GRAN = Y.rgb('#a39790'), H = 1.12, UP = 6.8, MX = -1338.75, HW = 2.75, PATH = -1329.75;
   // ---- the wall: 4 m along z, its face to +x; one whole wave, ribbed below the line
   function wave(z) { return 0.5 + 0.27 * Math.sin((z / 4) * 2 * PI); }
   function wall(d) { return function (g) {
@@ -27,8 +27,9 @@
   mk.def('ironpost', [12, 7].map(function (n) { return function (g) { S.lathe(g, 0, 0, [[0.24, 0], [0.24, 0.07], [0.19, 0.13], [0.15, 0.17], [0.135, 0.62], [0.17, 0.66], [0.17, 0.71], [0.12, 0.76], [0.16, 0.83], [0.15, 0.92], [0.06, 0.99], [0, 1.0]], n, IRON, 'paint'); }; }), [30, 150], { rad: 0.6, cy: 0.5 }, { hx: 0.17, hz: 0.17, h: 0.98 });
   mk.def('decklamp', [7, 4].map(function (n) { return function (g) { bar(g, [0, 0, 0], [0, 7.4, 0], [0.09, 0.055], n, GRAY, 'galv'); bar(g, [0, 7.3, 0], [1.9, 7.75, 0], 0.035, n, GRAY, 'galv'); box(g, 2.05, 7.74, 0, 0.62, 0.11, 0.26, sc(GRAY, 0.8), 'galv'); box(g, 2.05, 7.675, 0, 0.46, 0.02, 0.2, [1, 0.93, 0.78], 'glow'); }; }), [60, 420], { rad: 4, cy: 4, cast: 1 });
   // ---- the raised roadway. P: [x, height, z, half width] from one end to the other
-  var NORTH = [[-1363, 0, -716, 3.6], [-1363, 0.55, -704, 3.6], [-1363, 4.05, -644, 3.6], [-1362.6, 5.1, -626, 3.7], [-1361, 5.45, -616, 4.0], [-1357.4, UP, -603, 4.4], [-1352.6, UP, -590, 4.9], [-1349.2, UP, -580, 5], [-1347.5, UP, -572, 5]],
-    SOUTH = [[-1347.5, UP, -240, 5], [-1347.3, 5.5, -231, 4.8], [-1345.6, 5.1, -216, 4.2], [-1342.4, 4.4, -198, 3.6], [-1340.2, 3.75, -183, 3.4], [-1339.8, 3.3, -173, 3.35], [-1339.8, 0.5, -113, 3.35], [-1339.8, 0, -102, 3.35]], BAY = 332 / 17;
+  // (heights and places from the laser scan of 2017 and the State's flight of 2024. The upper of the two roads, 13.5 m up and further west, is Landmarks': js/city/landmarks/terminaldeck.js)
+  var NORTH = [[-1340, 0, -697, 4.5], [-1340, 0.3, -690, 4.5], [-1340, 1.4, -680, 4.5], [-1340, 2.8, -665, 4.5], [-1339.6, 4.3, -650, 3.8], [MX, UP, -632, HW]],
+    SOUTH = [[MX, UP, -200, HW], [MX, 1, -150, HW], [MX, 0, -120, HW]], N0 = -632, NB = 22, BAY = 432 / NB;
   function edges(P) { return P.map(function (p, i) { var a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz), nx = dz / l, nz = -dx / l; return { p: p, e: function (o, y) { return [p[0] + nx * o, p[1] + y, p[2] + nz * o]; } }; }); }   // (o: + is to the right going downtown's left hand: east)
   // the raised road's cross-section, drawn along P, about the point c
   function road(g, P, c, far) {
@@ -36,7 +37,7 @@
     for (var i = 0; i < P.length - 1; i++) {
       var a = P[i], b = P[i + 1], l = Math.hypot(b[0] - a[0], b[2] - a[2]), u = [run * 0.4, 0, (run + l) * 0.4, 0.4], w = a[3] - 0.3, w2 = b[3] - 0.3; run += l;
       S.panel(g, at(i, -w, 0.02), at(i + 1, -w2, 0.02), at(i + 1, w2, 0.02), at(i, w, 0.02), [0.1, 0.1, 0.103], 'stone', tar, [run * 0.4, 0, (run - l) * 0.4, 4]);
-      if (!far) [-0.09, 0.09].forEach(function (o) { S.panel(g, at(i, o - 0.05, 0.035), at(i + 1, o - 0.05, 0.035), at(i + 1, o + 0.05, 0.035), at(i, o + 0.05, 0.035), YEL, 'paint'); });
+      if (!far && w > 4) [-0.09, 0.09].forEach(function (o) { S.panel(g, at(i, o - 0.05, 0.035), at(i + 1, o - 0.05, 0.035), at(i + 1, o + 0.05, 0.035), at(i, o + 0.05, 0.035), YEL, 'paint'); });
       [1, -1].forEach(function (s) {
         var A = i, B = i + 1, wa = a[3], wb = b[3], up = 0.86, low = Math.min(a[1], b[1]) < 3, bot = low ? [-a[1] - 0.1, -b[1] - 0.1] : [-0.95, -0.95], K = low ? TAN : sc(TAN, 1.05), f = function (oa, ya, ob, yb, od, yd, oc, yc, col, uv) { if (s > 0) S.panel(g, at(B, ob * s, yb), at(A, oa * s, ya), at(A, od * s, yd), at(B, oc * s, yc), col, 'stone', con, uv || u); else S.panel(g, at(A, oa * s, ya), at(B, ob * s, yb), at(B, oc * s, yc), at(A, od * s, yd), col, 'stone', con, uv || u); };
         f(wa, bot[0], wb, bot[1], wa, up, wb, up, K, [u[0], 0, u[2], low ? 0.4 * (up + a[1]) : 0.7]);                       // the face outside
@@ -51,14 +52,14 @@
   function bent(hw, top) { return function (g) { var con = mk.scan('concrete'), y = top - 0.95; [-1, 1].forEach(function (s) { S.box(g, s * (hw - 1.1), (y - 0.8) / 2, 0, 0.42, (y - 0.8) / 2, 0.42, TAN, 'stone', con, 0.4, { skip: 'tb' }); S.box(g, s * (hw - 1.1), 0.45, 0, 0.44, 0.45, 0.44, YEL, 'stone', con, 0.4, { skip: 'tb' }); }); S.box(g, 0, y - 0.4, 0, hw - 0.3, 0.4, 0.5, sc(TAN, 0.92), 'stone', con, 0.4, { skip: 't' }); }; }
   function mid(P) { return [(P[0][0] + P[P.length - 1][0]) / 2, (P[0][2] + P[P.length - 1][2]) / 2]; }
   [['northramp', NORTH], ['southramp', SOUTH]].forEach(function (a) { mk.def(a[0], [0, 1].map(function (far) { return function (g) { road(g, a[1], mid(a[1]), far); }; }), [150, 520], { rad: 74, cy: 3, cast: 1 }); });
-  mk.def('viabay', [0, 1].map(function (far) { return function (g) { road(g, [[0, 0, -BAY / 2, 5], [0, 0, BAY / 2, 5]], [0, 0], far); }; }), [110, 520], { rad: 11, cy: 0, cast: 1 });
-  mk.def('viabent', [bent(5, UP)], [420], { rad: 5.4, cy: 2.6, cast: 0 }); mk.def('viabent4', [bent(4, 5.05)], [420], { rad: 5, cy: 2.4, cast: 0 });
+  mk.def('viabay', [0, 1].map(function (far) { return function (g) { road(g, [[0, 0, -BAY / 2, HW], [0, 0, BAY / 2, HW]], [0, 0], far); }; }), [110, 520], { rad: 11, cy: 0, cast: 1 });
+  mk.def('viabent', [bent(HW, UP)], [420], { rad: 4.6, cy: 3.2, cast: 0 });
   Y.pic('terminalsign', 520, 70, function (c, w, h) { c.fillStyle = '#1d4a6b'; c.fillRect(0, 0, w, h); c.strokeStyle = '#eef2f4'; c.lineWidth = 3; c.strokeRect(5, 5, w - 10, h - 10); c.fillStyle = '#eef2f4'; c.font = '700 38px "Helvetica Neue", Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('CRUISE TERMINAL', w / 2, h / 2 + 2, 480); });
 
   var WALLS = [[-561, -409], [-397, -253], [-238, -190]], BEDS = [[-549, -413], [-389, -303], [-297, -255]], RAIL = [-183.6, -115.4], CROSS = [-551.5, -412.5, -391.5, -256, -236, -101];
-  var AREA = [[-1368, -720], [-1358, -720], [-1358, -640], [-1354.5, -612], [-1335, -598], [-1335, -100], [-1343.2, -100], [-1343.2, -176], [-1350, -205], [-1353, -240], [-1353, -575], [-1360, -600], [-1368, -625]].map(function (p) { return [X(p[0]), Z(p[1])]; });
+  var AREA = [[-1345, -708], [-1335, -708], [-1335, -100], [-1343.2, -100], [-1343.2, -176], [-1350, -205], [-1353, -240], [-1353, -575], [-1345, -600]].map(function (p) { return [X(p[0]), Z(p[1])]; });
   RP.Sets.define('terminal', { x: OX, z: OZ, yaw: 0, y: 0.15, r: 335, area: AREA, clear: AREA,
-    spots: { gate: [X(-1339), Z(-403), -PI / 2], deck: [X(-1347.5), Z(-400), 0, UP], north: [X(-1363), Z(-722), 0], south: [X(-1339.8), Z(-97), PI], under: [X(-1347), Z(-330), 0] },
+    spots: { gate: [X(-1339), Z(-403), -PI / 2], deck: [X(MX), Z(-400), 0, UP], north: [X(-1340), Z(-706), 0], south: [X(MX), Z(-110), PI], under: [X(-1347), Z(-330), 0] },
     build: function (L) {
       var i, n, z, k; function put(m, x, z, yaw, o) { return L.add(m, X(x), Z(z), yaw || 0, o); }
       // the ground behind the wall, its bays and the strip of granite blocks along the path
@@ -84,24 +85,24 @@
       // where cars or people cross: steel posts either side of the path; old iron ones before the carrier
       CROSS.forEach(function (z) { [PATH - 2.35, PATH + 2.35, PATH - 4.4].forEach(function (x) { put('steelpost', x, z); }); }); for (i = 0; i < 11; i++) put('ironpost', -1341.6 + Math.max(0, 3 - i) * 0.5, -92 + i * 2.6);
       // the raised roadway
-      z = mid(NORTH); put('northramp', z[0], z[1]); z = mid(SOUTH); put('southramp', z[0], z[1]); for (i = 0; i < 17; i++) { z = -572 + (i + 0.5) * BAY; put('viabay', -1347.5, z, 0, { y: UP }); }
-      for (i = 0; i <= 17; i++) bentAt('viabent', -1347.5, -572 + i * BAY + (i === 0 ? 0.6 : i === 17 ? -0.6 : 0), 0, 5); bentAt('viabent', -1357.2, -602.4, 0.31, 5); bentAt('viabent4', -1345.5, -216, -0.14, 4); bentAt('viabent4', -1362.2, -622, 0.12, 4);
+      z = mid(NORTH); put('northramp', z[0], z[1]); z = mid(SOUTH); put('southramp', z[0], z[1]); for (i = 0; i < NB; i++) put('viabay', MX, N0 + (i + 0.5) * BAY, 0, { y: UP });
+      for (i = 0; i <= NB; i++) bentAt('viabent', MX, N0 + i * BAY + (i === 0 ? 0.6 : i === NB ? -0.6 : 0), 0, HW);
       function bentAt(m, x, z, yaw, hw) { put(m, x, z, yaw); [-1, 1].forEach(function (s) { L.solid({ x: X(x + Math.cos(yaw) * s * (hw - 1.1)), z: Z(z - Math.sin(yaw) * s * (hw - 1.1)), yaw: yaw, hx: 0.44, hz: 0.44, y1: UP - 1, mat: 'stone', cover: true }); }); }
-      deck(NORTH); deck(SOUTH); deck([[-1347.5, UP, -572, 5], [-1347.5, UP, -461, 5], [-1347.5, UP, -350, 5], [-1347.5, UP, -240, 5]]);
+      deck(NORTH); deck(SOUTH); for (i = 0; i < 4; i++) deck([[MX, UP, N0 + i * 108, HW], [MX, UP, N0 + (i + 1) * 108, HW]]);
       function deck(P) { for (var j = 0; j < P.length - 1; j++) {
         var a = P[j], b = P[j + 1], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz), yaw = Math.atan2(dx, dz), g = (b[1] - a[1]) / l, e = 0.35, ya = a[1] - g * e + 0.02, yb = b[1] + g * e + 0.02, w = Math.max(a[3], b[3]), lo = Math.min(ya, yb), o = { x: X((a[0] + b[0]) / 2), z: Z((a[2] + b[2]) / 2), yaw: yaw, hz: l / 2 + e };
         L.solid(Object.assign({}, o, { hx: w, y0: lo < 3 ? -1 : lo - 0.95, y1: Math.max(ya, yb), ramp: [0.15 + ya, 0.15 + yb], mat: 'stone', deck: true, kind: 'deck' })); var A = edges(P);
         [-1, 1].forEach(function (s) { var p = A[j].e(s * (a[3] - 0.14), 0), q = A[j + 1].e(s * (b[3] - 0.14), 0); L.solid({ x: X((p[0] + q[0]) / 2), z: Z((p[2] + q[2]) / 2), yaw: Math.atan2(q[0] - p[0], q[2] - p[2]), hx: 0.15, hz: Math.hypot(q[0] - p[0], q[2] - p[2]) / 2 + 0.05, y0: lo - 0.3, y1: Math.max(ya, yb) + 1.26, ramp: [0.15 + ya + 1.26, 0.15 + yb + 1.26], mat: 'stone', kind: 'rail' }); }); } }
-      for (i = 0; i < 9; i++) { z = -556 + i * 39; put('decklamp', -1352.2, z, 0, { y: UP + 0.8 }); L.lamp(X(-1343.2), Z(z + 9), PI / 2, 0.5, 4.3, 13, 0.9); L.paint('dash', X(-1347.5), Z(z), 0.1, 3, 0, { c: '#ffffff', y: UP + 0.05 }); }
+      for (i = 0; i < 9; i++) { z = -556 + i * 39; put('decklamp', -1336.15, z, PI, { y: UP + 0.8, sy: 0.75 }); L.lamp(X(MX), Z(z + 9), PI / 2, 0.5, 4.3, 13, 0.9); }
       // the name, over the two ways in
-      [-403, -245.5].forEach(function (z) { L.sign('terminalsign', X(-1342.42), 4.78, Z(z), 6.6, 0, PI / 2); }); [-399, -411, -240, -251].forEach(function (z, i) { put('coney', -1336.6 - i * 0.2, z); });
+      [-403, -245.5].forEach(function (z) { L.sign('terminalsign', X(MX + HW + 0.05), 6.3, Z(z), 6.6, 0, PI / 2); }); [-399, -411, -240, -251].forEach(function (z, i) { put('coney', -1336.6 - i * 0.2, z); });
       L.car('van', X(-1339.2), Z(-520), PI / 2, '#e9e9e6'); L.car('van', X(-1339.2), Z(-366), PI / 2, '#dcdcd8');
     } });
   // the park's fence there gives way
   if (RP.Parks && RP.Parks.add) ['hud1', 'hud2'].forEach(function (id) { RP.Parks.add(id, { noLine: function (l, x, z) { return l[0] === 'fence' && Math.abs(x(l[4][0]) + 1335.4) < 1 && z(l[4][1]) < -180 && z(l[4][1]) > -310; } }); });
   // the cars parked behind the wall: ones you can take (after streets.js, which takes the city's own off a lot, and before parked.js looks)
   RP.sys.add('terminal', { order: 13, init: function () { RP.City.on('tile', function (t) {
-    if (t.x0 > -1336 || t.x0 + 256 < -1345 || t.z0 > -240 || t.z0 + 256 < -565) return; var r = [], o = t.props[3], q; WALLS.slice(0, 2).forEach(function (a) { for (var z = a[0] + 4.4, i = 0; z < a[1] - 4; z += 2.76, i++) { var h = Math.sin(z * 12.9 + i) * 43758.5; h -= Math.floor(h); if (h > 0.62 || Math.abs(z + 520) < 3 || Math.abs(z + 366) < 3 || z < t.z0 || z >= t.z0 + 256 || -1339.2 < t.x0 || -1339.2 >= t.x0 + 256) continue; r.push(-1339.2, 0.15, z, h < 0.2 ? -PI / 2 : PI / 2, 0, 0); } });
+    if (t.x0 > -1336 || t.x0 + 256 < -1345 || t.z0 > -240 || t.z0 + 256 < -565) return; var r = [], o = t.props[3], q; WALLS.slice(0, 2).forEach(function (a) { for (var z = a[0] + 4.4, i = 0; z < a[1] - 4; z += 2.76, i++) { var h = Math.sin(z * 12.9 + i) * 43758.5; h -= Math.floor(h); if (h > 0.62 || Math.abs((z - N0 + BAY * 0.5) % BAY - BAY * 0.5) < 1.65 || Math.abs(z + 520) < 3 || Math.abs(z + 366) < 3 || z < t.z0 || z >= t.z0 + 256 || -1339.2 < t.x0 || -1339.2 >= t.x0 + 256) continue; r.push(-1339.2, 0.15, z, h < 0.2 ? -PI / 2 : PI / 2, 0, 0); } });
     if (!r.length) return; q = new Float32Array((o ? o.length : 0) + r.length); if (o) q.set(o); q.set(r, o ? o.length : 0); t.props[3] = q;
   }); } });
 })();
