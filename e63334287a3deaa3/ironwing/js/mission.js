@@ -20,7 +20,7 @@
     const W = IW.world, U = IW.units;
     U.remove(); IW.combat.clear(); IW.fx.clear(); W.reset();
     M.def = def; M.objs = []; timers = []; conds = []; M.flags = Object.assign({}, data && data.flags || {}); M.time = data && data.time || 0;
-    M.finished = M.failed = false; M.markers = []; M.wards = []; M.site = null; M.alert = null; M.ceil = 0; M.far = false; farT = 0; M.cp = cp || 0; M.cpData = data || null;
+    M.finished = M.failed = false; M.markers = []; M.wards = []; M.wardNeed = ''; M.site = null; M.alert = null; M.ceil = 0; M.far = false; farT = 0; M.cp = cp || 0; M.cpData = data || null;
     M.stats = Object.assign(freshStats(), data && data.stats || {});
     M.killed = new Set(data && data.dead || []);
     M.opening = M.score = M.row = null; M.flew = false; M.loading = true;  // a radio line said while the mission is being set up waits for play to begin (main.js says it)
@@ -123,7 +123,7 @@
   // markers for the HUD: objective points and entities
   // the aircraft this mission asks you to keep alive: the HUD lists each with its state (M.wards = [] clears it)
   // M.site: { title, short (on a phone), left(): 0..1, floor: what is lost under, parts: its buildings }: a base you are holding; the HUD shows how it stands
-  M.ward = function (list, title) { M.wards = list || []; M.wardTitle = title || 'Escort'; };
+  M.ward = function (list, title, need) { M.wards = list || []; M.wardTitle = title || 'Escort'; M.wardNeed = need || ''; };      // (need: how many of them it takes, written under the list)
   M.mark = function (id, target, label) { M.markers = M.markers.filter(m => m.id !== id); if (target) M.markers.push({ id, target, label }); };
 
   // ---------------------------------------------------------------- shared setups
