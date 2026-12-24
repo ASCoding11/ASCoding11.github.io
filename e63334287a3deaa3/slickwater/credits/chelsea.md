@@ -46,3 +46,17 @@ Public buildings, churches, streets and historic names are real. Shops, hotels, 
 - **What a neighbour missed on the side streets** (`chelseawalk.js`, 6 places): masses from the laser scan of 2017. 47-55 West 28th (Tin Pan Alley): the city's landmark reports LP-2627 to LP-2630, words and photos. 1181 Broadway: the drawings and
   photos shown to the Landmarks Commission on 23 June 2026. 19 West 31st: photos and text in "Daytonian in Manhattan" (2012). Looked at and measured, nothing copied into the game. A GUESS: the fronts of the old YMCA (only its mass, its year and "brick, terra cotta and
   limestone" are known) and of the theatre at 333 West 23rd; where each stone stands in the cemetery on 21st Street (about 90 of the 250 are drawn). Shop, hotel and theatre names are made up.
+
+## The Garment District (garmentplain.js, garmenttall.js, garmenttalldata.js, garment-own.js)
+
+W 34th to W 42nd Street between Fifth and Eighth Avenue. Outlines, heights and setbacks: the City's 3D model and building footprints (NYC Open Data). Address, year, class and floors: the City's tax lots (PLUTO). Storeys, fire stairs and water tanks: the laser scan of 2017 (NOAA, public domain). WHAT A FRONT LOOKS LIKE between those (its stone, piers, the rhythm of its windows) follows from year, class and wall by a rule and is a judgement, not a record: no photo was looked at for these.
+By hand after photos in *Daytonian in Manhattan* (looked at, nothing copied): the Church of the Holy Innocents, Engine Company 26, the Millinery Center Synagogue. The church's rectory is only roughly like the photo's edge shows it. 42 West 33rd: masses from the City's model, its glass is a guess.
+24-26 West 40th and 28 West 40th (garment-park.js): by hand after photos in *Daytonian in Manhattan*. GUESSES in the same file, as no photo was found: the fronts of 12 West 40th, of the post office at 223 West 38th and of 222 West 40th; only their outline, height, floors and year are the City's.
+
+## The gallery streets, West 25th to 28th, Tenth to Eleventh Avenue (chelsea-gallery.js)
+
+Fronts by hand after the photographs and descriptions in the landmark commission's report on the West Chelsea Historic District (LP-2302, 2008; looked at, nothing copied); outlines and heights from the City's 3D model. So they stand as they were painted in 2008: what changed since is not known. The names of the galleries and the pigeon on 554 West 28th are ours. The upper part of the glass tower at 543 West 25th leans less exactly than the real one.
+
+## Five houses between Fifth and Sixth Avenue (chelsea-four.js)
+
+The Gerlach (49-55 West 27th), the hotel at 39-41 West 27th, the Von Hoffman (29 West 26th) and the Astor office with its twin (21 and 23 West 26th): by hand after photos in *Daytonian in Manhattan* (looked at, nothing copied); outlines and heights from the City's 3D model. No photo showed the street floor of the Von Hoffman: its shop is a guess. The hotel's and the shop's names and the plaque about Tesla are ours.

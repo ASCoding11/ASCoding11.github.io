@@ -228,7 +228,9 @@
   // level that costs less than `share` of your cash, is bought just by standing still: after `still` seconds, then one every `next`.
   D.PAY = { still: 1, time: 0.5, next: 0.33, share: 0.05 };
   D.OFFLINE = { eff: 0.5, cap: 10800, pro: 21600 };   // away pay: 50% for up to 3 h; Idle Pro 100% for up to 6 h
-  D.LEGACY = { unit: 1e6, per: 0.1, pow: 0.3, stone: [-10.4, 10.45], zone: [-7.9, 10.4], stop: 0.6 };  // points = floor(10 (run / unit)^pow); each +10% income. stop: seconds you stand on the star spot before its card opens
+  // back: minutes of play until a new camp sells as much a second as this one, by what this one earned: [up to, from, to]. Measured with
+  // test.js's bot, which never stops to look (10 to 14 minutes after camps of 17 to 100 minutes, 26 to 31 after two late ones); 'to' is for people
+  D.LEGACY = { back: [[1e10, 10, 25], [Infinity, 25, 50]], unit: 1e6, per: 0.1, pow: 0.3, stone: [-10.4, 10.45], zone: [-7.9, 10.4], stop: 0.6 };  // points = floor(10 (run / unit)^pow); each +10% income. stop: seconds you stand on the star spot before its card opens
   // LEGACY UPGRADES, kept for good. Every Legacy point earned is also a seed to spend here (spending seeds never lowers
   // the income bonus). Cost of the next level = c x 2^level seeds. What each does (per level) is in core.js `lup()`:
   // start: cash, now and at the start of every new camp (cash[level - 1]). friends: a lumberjack, then a carrier too, then

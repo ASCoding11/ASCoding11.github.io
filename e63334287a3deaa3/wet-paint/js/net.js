@@ -16,6 +16,7 @@
  *   net.now()                     the clock everybody shares, in ms
  *   net.set({ ... })              change your own entry (null takes a field away)
  *   net.here()                    everybody in the room, you included, the longest there first: [{ uid, n, sd, j, aw, rid, ts, s, wr, me }]
+ *   net.steady()                  does the server answer you? Only somebody it answers may say that others have gone (js/online.js, look)
  *   net.host()                    is it you? Whoever has been in the room longest
  *   net.start(round), net.over(why)
  *   net.follow(id), net.push(e)   the log of a round
@@ -24,11 +25,11 @@
 (function () {
   'use strict';
   if (window.WP_LOCKED) return;
-  var WP = window.WP, PREFIX = 'wp', HERE = 14000, BEAT = 1500, SDK = 'https://www.gstatic.com/firebasejs/10.12.2/', SITE = '/e63334287a3deaa3/';
+  var WP = window.WP, PREFIX = 'wp', HERE = 14000, BEAT = 1500, ANSWER = 5000, SDK = 'https://www.gstatic.com/firebasejs/10.12.2/', SITE = '/e63334287a3deaa3/';
   var CONFIG = { apiKey: 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM', authDomain: 'rumblekarts.firebaseapp.com', databaseURL: 'https://rumblekarts-default-rtdb.firebaseio.com', projectId: 'rumblekarts',
     storageBucket: 'rumblekarts.firebasestorage.app', messagingSenderId: '910009166464', appId: '1:910009166464:web:cb0f8872c8f06749fc9465' };      // the site's shared project, as every online game here uses it
   var BLOCKED = 'Could not reach the game server. A school or work network may be blocking it.', nothing = function () {};
-  var db = null, uid = null, off = 0, refs = null, others = {}, mine = {}, sent = 0, beat = 0, up = true, wait = null, info = null, late = 0, tab = null, shut = false;
+  var db = null, uid = null, off = 0, refs = null, others = {}, mine = {}, sent = 0, beat = 0, up = true, wait = null, info = null, late = 0, tab = null, shut = false, answered = -1e9;      // answered: when the server last confirmed something you wrote
   var N = WP.net = { PIECE: 1500, MAX: 8, room: null, round: null, uid: null, up: true, on: {} };
 
   function limit(p, ms, why) { var t; return Promise.race([p, new Promise(function (_, no) { t = setTimeout(function () { no(new Error(why || BLOCKED)); }, ms); })]).then(function (v) { clearTimeout(t); return v; }, function (e) { clearTimeout(t); throw e; }); }
@@ -69,8 +70,10 @@
     });
   };
   // your whole entry, at the start and whenever the room has lost it, and its removal should your line drop
-  function whole() { var o = {}, k; for (k in mine) if (mine[k] !== null && mine[k] !== undefined) o[k] = mine[k]; o.ts = Math.round(N.now()); sent = performance.now(); var p = refs.me.set(o); refs.me.onDisconnect().remove(); return p; }
-  N.set = function (o) { if (!refs || shut) return; for (var k in o) mine[k] = o[k]; o.ts = Math.round(N.now()); sent = performance.now(); refs.me.update(o).catch(nothing); };
+  function whole() { var o = {}, k; for (k in mine) if (mine[k] !== null && mine[k] !== undefined) o[k] = mine[k]; o.ts = Math.round(N.now()); sent = performance.now(); var p = refs.me.set(o).then(heard); refs.me.onDisconnect().remove(); return p; }
+  function heard() { answered = performance.now(); }
+  N.steady = function () { return !!refs && up && performance.now() - answered < ANSWER; };      // (something is written every BEAT, so an answer is never far off. `up` alone is not enough: a line can go silent without closing)
+  N.set = function (o) { if (!refs || shut) return; for (var k in o) mine[k] = o[k]; o.ts = Math.round(N.now()); sent = performance.now(); refs.me.update(o).then(heard, nothing); };
   // the server's clock, once the page has stopped loading: written and read back, the quickest of four
   function clock() {
     var best = null; if (!refs) return; var r = refs.me.child('t'); each([1, 2, 3, 4], function () { var a = Date.now(); return r.set({ '.sv': 'timestamp' }).then(function () { var b = Date.now(); return r.once('value').then(function (s) { var v = s.val(); if (typeof v === 'number' && (!best || b - a < best[0])) best = [b - a, v - (a + b) / 2]; }); }); }).then(function () { if (best && best[0] < 800) { off = Math.round(best[1]); late = 1; } if (refs) r.remove().catch(nothing); }, nothing);

@@ -9,7 +9,7 @@
  * on, the wreck a job names comes in next while you stand there. Gift boxes land sooner while a job wants them. None of this
  * happens while you are away.
  *
- * THE PRIZES are two-minute boosts. Ten minutes of x2 three times a day built the hypercar pavilion 23% sooner in minutes played
+ * THE PRIZES were two-minute boosts, and are three minutes since December 2026, the same as the x2 for watching an ad: work must not pay less. Ten minutes of x2 three times a day built the hypercar pavilion 23% sooner in minutes played
  * and the tower most of a day sooner by the calendar (scripted players, twelve seeds, eight days). With two minutes only Harbor Row
  * comes more than about a tenth sooner: 25 minutes into the first visit in place of 30, and one minute of x2 does the same there.
  *
@@ -51,9 +51,9 @@
 
   var LIST = [
     // in the garage
-    { id: 'fix', g: 'shop', on: 'fix', n: function (c) { return between(8, 40, 130 / perCar(c)); }, t: 'Fix {n} cars yourself', how: 'Work at any bay with your own hands. The mechanic steps back while you are there.' },
-    { id: 'row', g: 'shop', on: 'fix', gap: 12, n: function (c) { return between(5, 25, 90 / perCar(c)); }, ok: function (c) { return perCar(c) < 9; }, t: 'Fix {n} cars in a row', how: 'Each one within {s} seconds of the last. Stay in your bay: the mechanic steps back while you are there.' },
-    { id: 'steps', g: 'shop', on: 'stage', n: function (c) { return between(5, 60, 130 / stepTime(c)); }, ok: function (c) { return c.has('resto') && stepTime(c) < 60; }, t: 'Do {n} restoration steps yourself', how: 'Work at the restoration bay, on any wreck. The restorers step back while you are there.' },
+    { id: 'fix', g: 'shop', on: 'fix', n: function (c) { return between(5, 15, 130 / perCar(c)); }, t: 'Fix {n} cars yourself', how: 'Work at any bay with your own hands. The mechanic steps back while you are there.' },
+    { id: 'row', g: 'shop', on: 'fix', gap: 12, n: function (c) { return between(5, 12, 90 / perCar(c)); }, ok: function (c) { return perCar(c) < 9; }, t: 'Fix {n} cars in a row', how: 'Each one within {s} seconds of the last. Stay in your bay: the mechanic steps back while you are there.' },
+    { id: 'steps', g: 'shop', on: 'stage', n: function (c) { return between(5, 20, 130 / stepTime(c)); }, ok: function (c) { return c.has('resto') && stepTime(c) < 60; }, t: 'Do {n} restoration steps yourself', how: 'Work at the restoration bay, on any wreck. The restorers step back while you are there.' },
     { id: 'wreck', g: 'shop', on: 'stage', a: wreck, keep: function (c) { return c.has('resto'); }, hit: function (e, j) { return e.id === j.a && e.whole; }, v: function (c, j) { return { w: CAR[j.a] ? CAR[j.a].name : '' }; }, n: function (c, id) { var w = CAR[id]; return w ? between(2, Math.max(2, Math.min(8, Math.floor(c.S.cash / c.wreckPrice(id) / 1.5))), 130 / (restoreTime(c, w) + gap(c))) : 2; }, ok: function (c) { return wrecks(c).length > 0; }, t: 'Restore {n} {w} wrecks yourself', how: 'All five steps of each one must be yours. The restorers step back while you are there.' },
     // on the track
     { id: 'sprint', g: 'race', on: 'race', a: target('sprint'), v: secs, hit: under('sprint'), n: 2, t: 'Town Sprint in {q} seconds, {n} times', how: 'Drive into its start arch to begin. Every run inside the time counts.' },
@@ -81,7 +81,7 @@
       if (k !== was) { was = k; since = clock; }
     }
     var jobs = Daily.make({
-      core: core, list: LIST, state: function () { return core.S; }, run: function () { return core.S.stats.prestige; }, tick: tick, sec: 120,   // measured: see THE PRIZES above
+      core: core, list: LIST, state: function () { return core.S; }, run: function () { return core.S.stats.prestige; }, tick: tick, sec: 180,   // measured: see THE PRIZES above
       // time also runs while away in this game, so a save from before the jobs is past the first minutes if it has come far enough
       played: function () { return core.settled() ? Daily.WAIT : Math.min(Daily.WAIT / 2, core.S.time); },
       boost: function (sec) { core.addBoost('job', 2, sec); },

@@ -41,52 +41,57 @@
 
   function pic(n, w, h, bg, ink, lines) { Y.pic(n, w, h, function (c) { c.fillStyle = bg; c.fillRect(0, 0, w, h); c.strokeStyle = ink; c.lineWidth = 6; c.strokeRect(9, 9, w - 18, h - 18); c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle'; lines.forEach(function (l) { c.font = '900 ' + l[2] + 'px Arial, sans-serif'; c.fillText(l[0], w / 2, l[1] * h, w - 44); }); }); }
   pic('shutspan', 420, 260, '#8f1c1a', '#f0eee6', [['BRIDGE CLOSED', 0.22, 58], ['SPAN INSPECTION', 0.47, 40], ['No cars, bikes or walkers', 0.68, 27], ['past this fence · City Patrol', 0.82, 27]]);
-  pic('shutwalk', 260, 200, '#8f1c1a', '#f0eee6', [['WALKWAY', 0.27, 42], ['CLOSED', 0.52, 48], ['Please turn round', 0.78, 24]]);
+  pic('shutwalk', 260, 200, '#8f1c1a', '#f0eee6', [['WALKWAY', 0.27, 42], ['CLOSED', 0.52, 48], ['Please turn around', 0.78, 24]]);
 
-  // ------------------------------------------------------------------ one line across
+  // ------------------------------------------------------------------ one line across: every roadway, upper road and walk of the bridge has its own fence (RP.Bridges.AT: which there are), the first of them has the patrol
   function line(c, i) {
-    var name = 'shut' + i, slope = 0, hw = c.hw, walk = i === 0 ? 5.2 : 0, q = {};
-    RP.Roads.at(c.e, c.s + 10, 0, q); slope = (q.y - c.y) / 10;
+    var name = 'shut' + i, hw = c.hw, q = {}, B = RP.Bridges, st = (RP.Roads.decks.filter(function (d) { return RP.Roads.E[d.e] === c.e; })[0] || {}).style, A = B && B.AT && B.AT[st];
+    RP.Roads.at(c.e, c.s + 10, 0, q); var slope = (q.y - c.y) / 10, ways = (A ? A.ways : [[0.3 - hw, hw - 0.3, 'low']]).map(function (w) { return { x: -(w[0] + w[1]) / 2, w: w[1] - w[0], y: w[2] === 'up' ? B.lift(st, c.s) : 0, walk: !!w[3] }; });   // (x: to the left of the way across, as everywhere in a set)
+    var M = ways[0], N = ways[1] && !ways[1].walk && !ways[1].y ? ways[1] : M, W = ways.filter(function (w) { return w.walk; })[0];
     X.list.push(RP.Sets.define(name, {
-      x: c.x, z: c.z, y: c.y, yaw: c.yaw, r: 34, area: [[-hw, -30], [hw, -30], [hw, 34], [-hw, 34]],
-      spots: { view: [walk ? 5 : 0, -26, 0], line: [4.5, -14.5, 0], walk: [0, -5, 0, walk] },
+      x: c.x, z: c.z, y: c.y, yaw: c.yaw, r: 34, area: [[-hw, -30], [hw, -30], [hw, 34], [-hw, 34]], slope: slope, main: M, next: N,
+      spots: { view: [M.x, -26, 0], line: [M.x - 1.5, -14.5, 0], walk: W ? [W.x, -5, 0, W.y] : [M.x, -5, 0] },
       build: function (L) {
-        var y0 = L.y, at = function (z) { L.y = y0 + z * slope; }, w = 2 * hw - 0.6, n, k, x, z;
-        // the fence, right across and out over both parapets
-        at(0); n = Math.ceil(w / 2.4); for (k = 0; k < n; k++) L.add('endbars', w / 2 - k * w / n, 0, PI, { s: 1, solid: false }); L.add('endbars', -w / 2 + 0.06, 0, PI, { s: 0.05, sy: 1, solid: false });
-        L.add('endfan', hw - 0.1, 0, 0, { solid: false }); L.add('endfan', -hw + 0.1, 0, PI, { solid: false });
-        L.solid({ x: 0, z: 0, hx: hw, hz: 0.12, y0: -2, y1: 3.7, mat: 'metal', see: true });
+        var y0 = L.y, up = 0, at = function (z) { L.y = y0 + up + z * slope; };
+        ways.forEach(function (w) {
+          var n = Math.ceil(w.w / 2.4), k, z, x0 = w.x - w.w / 2, x1 = w.x + w.w / 2, big = w.w > 9; up = w.y; at(0);
+          // the fence from side to side, as high as a man cannot reach
+          for (k = 0; k < n; k++) L.add('endbars', n > 1 ? x1 - k * (w.w - 2.4) / (n - 1) : x1, 0, PI, { s: n > 1 ? 1 : w.w / 2.4, solid: false }); L.add('endbars', x0 + 0.06, 0, PI, { s: 0.05, sy: 1, solid: false }); L.solid({ x: w.x, z: 0, hx: w.w / 2 + 0.2, hz: 0.12, y0: -0.6, y1: 3.7, mat: 'metal', see: true });
+          if (w.walk) { L.sign('shutwalk', w.x, 2.05, -0.06, Math.min(1.5, w.w * 0.7), 0, PI); at(-2.3); (w.w > 3.4 ? [[-1, -2.2, PI + 0.1], [1, -2.4, PI - 0.08]] : [[0, -2.3, PI + 0.06]]).forEach(function (b) { L.add('barricade', w.x + b[0], b[1], b[2], { s: 0.8, brk: false }); L.sign('edgeclosed', w.x + b[0] + Math.sin(b[2]) * 0.03, 1.31, b[1] + Math.cos(b[2]) * 0.03, 1.5, 0, b[2], { wear: 0.1 }); }); return; }
+          (big ? [-0.27, 0.27] : [0]).forEach(function (f) { L.sign('shutspan', w.x + f * w.w, 1.05, -0.06, 2.3, 0, PI); });
+          // concrete across every lane, twice, the second row a little back; a board of lights behind it; barrels that lead in, cones
+          [-10.5, -1.2].forEach(function (z, r) { at(z); n = Math.max(1, Math.floor((w.w - 0.3) / 3.02)); for (k = 0; k < n; k++) L.add('jersey', w.x + (k - (n - 1) / 2) * (w.w - 0.2) / n, z + (r ? 0 : (L.rnd() - 0.5) * 0.12), (r ? 0 : L.rnd() - 0.5) * 0.03, { s: 1 }); });
+          at(-13.2); if (big) { L.add('vmsclosed', x1 - 2.1, -13.2, PI + 0.16); L.add('vmsback', x0 + 2.1, -13.2, PI - 0.16); } else L.add('vmsclosed', w.x, -13.2, PI + (w.x > 0 ? 0.12 : -0.12));
+          for (k = 0; k < (big ? 6 : 4); k++) { z = -36 + k * (big ? 3.8 : 5); at(z); L.add('barrel', x1 - 0.7 - k * (big ? 0.32 : 0.2), z, k); if (big) L.add('barrel', x0 + 0.7 + k * 0.32, z, k * 2); } if (big) { at(-12); for (k = -1; k <= 1; k++) L.add('coney', w.x + k * 1.35, -12 + Math.abs(k) * 0.25, k); }
+        });
+        up = 0; at(0); L.add('endfan', hw - 0.1, 0, 0, { solid: false }); L.add('endfan', -hw + 0.1, 0, PI, { solid: false });
         L.solid({ x: 0, z: 0.5, hx: hw + 22, hz: 0.6, y0: -c.y - 4, y1: 110, mat: 'metal', see: true, thru: true });   // (the wall of air: no cable, no helicopter's rope and no jump leads past it)
-        L.sign('shutspan', hw * 0.62, 1.05, -0.06, 2.3, 0, PI); L.sign('shutspan', -hw * 0.62, 1.05, -0.06, 2.3, 0, PI); if (hw > 15) L.sign('shutspan', 0, 1.05, -0.06, 2.3, 0, PI);
-        // concrete across every lane, twice, the second row a little back
-        [-10.5, -1.2].forEach(function (z, r) { at(z); n = Math.floor((2 * hw - 0.7) / 3.02); for (k = 0; k < n; k++) L.add('jersey', (k - (n - 1) / 2) * (2 * hw - 0.7) / n, z + (r ? 0 : (L.rnd() - 0.5) * 0.12), (r ? 0 : L.rnd() - 0.5) * 0.03, { s: 1 }); });
-        at(-13.2); L.add('vmsclosed', hw - 2.6, -13.2, PI + 0.16); L.add('vmsback', -hw + 2.6, -13.2, PI - 0.16);
-        // barrels lead in from both sides, cones in the middle
-        for (k = 0; k < 6; k++) { z = -36 + k * 3.8; at(z); x = hw - 1.0 - k * 0.32; L.add('barrel', x, z, k); L.add('barrel', -x, z, k * 2); } at(-12); for (k = -2; k <= 2; k++) L.add('coney', k * 1.35, -12 + Math.abs(k) * 0.25, k);
         // the inspection on the far side of the fence: a truck, light, pipes and boards
-        at(13); L.car('towtruck', hw * 0.42, 14, PI + 0.06, '#d8d4c8'); L.car('pickup', -hw * 0.45, 11, 0.12, '#c9782a'); at(6); L.add('lighttower', hw - 2.6, 5.4, 2.7); L.add('lighttower', -hw + 2.6, 6.2, -2.6); L.add('genset', hw - 5.6, 6.4, 0.2, { tint: '#c9b23c' }); L.add('pipes', -hw + 6.4, 6.0, 0.1); for (k = 0; k < 4; k++) L.add('barrel', -4 + k * 2.6, 22, k);
-        [-1, 1].forEach(function (m) { L.lamp(m * (hw - 2.6), 5.6, PI, 9, 7, 24, 1.5); }); at(-8); for (k = -1; k < 2; k += 2) for (z = -20; z > -30; z -= 1) L.paint('oil', k * hw * 0.5 + L.rnd() * 3 - 1.5, z, 0.5, 0.7, L.rnd() * 3, { p: 0.2 });
-        // over the traffic, on the Brooklyn Bridge's boards: a fence of its own
-        if (walk) { L.y = y0 + walk; L.add('endbars', 2.3, 0, PI, { s: 0.96, solid: false }); L.add('endbars', 0, 0, PI, { s: 0.96, solid: false }); L.add('endfan', 2.25, 0, 0, { solid: false }); L.add('endfan', -2.25, 0, PI, { solid: false }); L.solid({ x: 0, z: 0, hx: 2.4, hz: 0.12, y0: -0.4, y1: 3.7, mat: 'metal', see: true }); L.sign('shutwalk', 0, 2.05, -0.06, 1.5, 0, PI); at(-2); L.y += walk; [[-0.95, -2.2, PI + 0.1], [1.05, -2.4, PI - 0.08]].forEach(function (b) { L.add('barricade', b[0], b[1], b[2], { s: 0.8, brk: false }); L.sign('edgeclosed', b[0] + Math.sin(b[2]) * 0.03, 1.31, b[1] + Math.cos(b[2]) * 0.03, 1.5, 0, b[2], { wear: 0.1 }); }); }
+        var h = M.w / 2, k, z; at(13); L.car('towtruck', M.x + (h > 4.6 ? h * 0.45 : 0), 14, PI + 0.06, '#d8d4c8'); L.car('pickup', N.x - (N === M ? h * 0.45 : 0), 11, 0.12, '#c9782a'); at(6); L.add('lighttower', M.x + h - 1.4, 5.4, 2.7); L.add('lighttower', N.x - N.w / 2 + 1.4, 6.2, -2.6); L.add('genset', N.x + 0.4, 5.2, 0.2, { tint: '#c9b23c' }); if (h > 4.6) L.add('pipes', M.x - h + 2.6, 6.0, 0.1); at(22); for (k = 0; k < 3; k++) L.add('barrel', M.x - 1.8 + k * 1.7, 22 + k * 0.3, k);
+        at(5.6); L.lamp(M.x + h - 1.4, 5.6, PI, 9, 7, 24, 1.5); L.lamp(N.x - N.w / 2 + 1.4, 5.6, PI, 9, 7, 24, 1.5); at(-25); for (z = -20; z > -30; z -= 1) L.paint('oil', M.x + L.rnd() * 3 - 1.5, z, 0.5, 0.7, L.rnd() * 3, { p: 0.2 });
         L.y = y0;
       },
       start: function (o) { leave(o); }, step: function (o, dt) { crew(o, dt); }
     }));
-    // ---- at the Manhattan end: said before you drive up
-    var p = {}, s = 34; RP.Roads.at(c.e, s, 0, p); X.list.push(RP.Sets.define(name + 'up', {
-      x: p.x, z: p.z, y: p.y, yaw: p.yaw, r: 20, area: [[-hw, -10], [hw, -10], [hw, 10], [-hw, 10]], spots: { view: [0, -24, 0] },
-      build: function (L) { L.add('vmsahead', -hw + 2.5, 0, PI - 0.2); L.add('vmsahead', hw - 2.5, 0, PI + 0.2); for (var k = 0; k < 3; k++) { L.add('barrel', -hw + 1 + k * 1.3, -3.4 + k * 0.3, k); L.add('barrel', hw - 1 - k * 1.3, -3.4 + k * 0.3, k); } }
+    // ---- at the Manhattan end: said before you drive up. (Before the arch on Canal Street the boards stand on the plaza, one at each side of the middle road)
+    var p = {}, arch = st === 'manhattan', s = arch ? 55 : 34, b = arch ? 8 : hw - 2.5; RP.Roads.at(c.e, s, 0, p); X.list.push(RP.Sets.define(name + 'up', {
+      x: p.x, z: p.z, y: arch ? 0.15 : p.y, yaw: p.yaw, r: 20, area: [[-hw, -10], [hw, -10], [hw, 10], [-hw, 10]], spots: { view: [0, -24, 0] },
+      build: function (L) { L.add('vmsahead', -b, 0, PI - 0.2); L.add('vmsahead', b, 0, PI + 0.2); if (!arch) for (var k = 0; k < 3; k++) { L.add('barrel', -hw + 1 + k * 1.3, -3.4 + k * 0.3, k); L.add('barrel', hw - 1 - k * 1.3, -3.4 + k * 0.3, k); } }
     }));
   }
 
-  // ------------------------------------------------------------------ the patrol on it
+  // ------------------------------------------------------------------ the patrol on it: two cars and two officers in the first roadway, or one of each in the first two where they are narrow
   function leave(o) { (o.men || []).forEach(function (m) { if (m && !m.gone) RP.Peds.remove(m); }); (o.cars || []).forEach(function (v) { if (!v.driver && RP.Vehicles.list.indexOf(v) >= 0) RP.Vehicles.remove(v); }); o.men = null; o.cars = null; }
-  var MEN = [[1.1, -8.3, PI - 0.3, 'patrol1'], [-5.9, -8.0, PI + 0.4, 'patrolf']];
-  function officer(o, a) { var p = RP.Sets.place(o, a); p.y = o.y; var m = RP.Peds && RP.Peds.add(p, { body: a[3], keep: true, mood: 'stand' }); if (m) { m.yaw = p.yaw; m.fy = o.y; } return m; }
+  function posted(o) { var m = o.main, n = o.next, x = m.x; return m.w > 9 ? { cars: [[x + 2.7, -6.4, -PI / 2 - 0.05], [x - 2.7, -6.4, PI / 2 + 0.06]], men: [[x + 1.1, -8.3, PI - 0.3, 'patrol1'], [x - Math.min(5.4, m.w / 2 - 1), -8.4, PI + 0.4, 'patrolf']] } : { cars: [[x - 0.4, -6.6, PI + 0.32], [n.x + 0.2, -6.4, PI - 0.24]], men: [[x + 1.9, -9.2, PI - 0.3, 'patrol1'], [n.x - 1.7, -9.8, PI + 0.4, 'patrolf']] }; }
+  function officer(o, a) { var p = RP.Sets.place(o, a); p.y = o.y + a[1] * o.slope; var m = RP.Peds && RP.Peds.add(p, { body: a[3], keep: true, mood: 'stand' }); if (m) { m.yaw = p.yaw; m.fy = p.y; } return m; }
   function crew(o) {
-    var f = RP.G.player; if (!f || --o.tick > 0) return; o.tick = 20; var d = Math.hypot(f.pos.x - o.x, f.pos.z - o.z); if (o.cars) { if (d > 300) leave(o); else MEN.forEach(function (a, i) { var m = o.men[i]; if (m && !m.gone && m.h && m.h.body !== a[3] && m.state === 'act') { RP.Peds.remove(m); o.men[i] = officer(o, a); } }); return; }   // (whoever came before the uniform was loaded wears somebody's street clothes: send the next) if (d > 260 || !RP.Vehicles.type('patrol')) return;
-    o.cars = []; o.men = []; [[2.85, -PI / 2 - 0.05], [-2.85, PI / 2 + 0.06]].forEach(function (a) { var p = RP.Sets.place(o, [a[0], -6.4, a[1]]), v = RP.Vehicles.spawn('patrol', p.x, p.z, p.yaw, null, o.y + 0.3); if (!v) return; v.keep = true; v.locked = true; v.beacon = true; o.cars.push(v); });
-    o.men = MEN.map(function (a) { return officer(o, a); });
+    var f = RP.G.player; if (!f || --o.tick > 0) return; o.tick = 20; var d = Math.hypot(f.pos.x - o.x, f.pos.z - o.z), P;
+    if (o.cars) {
+      if (d > 300) leave(o); else posted(o).men.forEach(function (a, i) { var m = o.men[i]; if (m && !m.gone && m.h && m.h.body !== a[3] && m.state === 'act') { RP.Peds.remove(m); o.men[i] = officer(o, a); } }); return;   // (whoever came before the uniform was loaded wears somebody's street clothes: send the next)
+    }
+    if (d > 260 || !RP.Vehicles.type('patrol')) return; P = posted(o);
+    o.cars = []; o.men = []; P.cars.forEach(function (a) { var p = RP.Sets.place(o, a), v = RP.Vehicles.spawn('patrol', p.x, p.z, p.yaw, null, o.y + a[1] * o.slope + 0.3); if (!v) return; v.keep = true; v.locked = true; v.beacon = true; o.cars.push(v); });
+    o.men = P.men.map(function (a) { return officer(o, a); });
   }
   RP.sys.add('shut', { order: 12.4, init: function () { X.list.length = 0; (RP.Roads.cuts || []).forEach(line); X.list.forEach(function (o) { o.tick = 0; }); } });   // (after the streets, before the sets are built)
 })();

@@ -203,8 +203,8 @@ body{--k:1} #touch{position:fixed;inset:0;z-index:12;touch-action:none}
 .tb.on{background:rgba(255,154,60,.5);border-color:var(--lamp)} .tb.lit{border-color:var(--lamp);color:var(--lamp)} .tb.hide{display:none}
 #tFire{--s:80px;--x:58px;--y:58px} #tAim{--x:146px;--y:52px} #tCover{--x:123px;--y:120px} #tJump{--x:56px;--y:146px}
 #tReload{--x:208px;--y:52px} #tMelee{--x:189px;--y:117px} #tThrow{--x:131px;--y:184px} #tStealth{--x:56px;--y:209px}
-#tGo{--s:84px;--x:60px;--y:62px} #tStop{--s:68px;--x:150px;--y:54px} #tHand{--x:56px;--y:152px} #tHorn{--s:46px;--x:220px;--y:46px} #tGo,#tStop,#tHand,#tHorn{display:none}
-body.driving :is(#tGo,#tStop,#tHand,#tHorn:not(.hide)){display:flex} body.driving :is(#tJump,#tCover,#tReload,#tMelee,#tThrow,#tStealth){display:none}
+#tGo{--s:84px;--x:60px;--y:62px} #tStop{--s:68px;--x:150px;--y:54px} #tHand{--x:56px;--y:152px} #tHorn{--s:46px;--x:220px;--y:46px} #tView{--s:48px;--x:117px;--y:189px} #tGo,#tStop,#tHand,#tHorn,#tView{display:none}
+body.driving :is(#tGo,#tStop,#tHand,#tView,#tHorn:not(.hide)){display:flex} body.driving :is(#tJump,#tCover,#tReload,#tMelee,#tThrow,#tStealth){display:none}
 body.driving #tFire{--s:56px;--x:126px;--y:130px} body.driving #tAim{--x:196px;--y:126px}
 #tThrow span{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--lamp);color:#1a1006;font:700 12px/18px var(--f);text-align:center;text-shadow:none}
 #tPause{--s:44px;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));bottom:auto}
@@ -246,7 +246,7 @@ body.touch #speed{right:auto;left:calc(var(--l) - 8px);bottom:auto;top:calc(var(
   body.touch #speed{top:auto;bottom:calc(204px*var(--k) + env(safe-area-inset-bottom))}
   body.touch #callout{position:absolute;top:auto;bottom:max(calc(372px*var(--k) + env(safe-area-inset-bottom)),calc(50% + 40px))}
   #tWheel{right:calc(14px + env(safe-area-inset-right));top:auto;bottom:calc(250px*var(--k) + env(safe-area-inset-bottom))} #tUse{right:14px;bottom:calc(250px*var(--k) + 54px + env(safe-area-inset-bottom));max-width:calc(50vw - 34px);padding:8px 14px}
-  body.driving #tWheel{bottom:calc(196px*var(--k) + env(safe-area-inset-bottom))} body.driving #tUse{bottom:calc(196px*var(--k) + 54px + env(safe-area-inset-bottom))}
+  body.driving #tWheel{bottom:calc(222px*var(--k) + env(safe-area-inset-bottom))} body.driving #tUse{bottom:calc(222px*var(--k) + 54px + env(safe-area-inset-bottom))}
 }
 @media (orientation:portrait) and (max-height:620px){ body{--k:.84} }
 @media (max-height:345px){ body.touch #hud{gap:5px} body.touch #subs{font-size:14px} body.touch #callout{font-size:14.5px} }
@@ -435,3 +435,10 @@ body:not(.touch) #tel{height:min(606px,calc(100vh/var(--ui,1) - 40px));bottom:mi
 body:has(#choice.on) #radioBtn{visibility:hidden}
 /* driving with a phone on its side: the name of a neighborhood comes beside the gauge, over the steering thumb and not under it */
 @media (orientation:landscape) and (max-height:520px){ body.touch.driving #place{top:calc(var(--t) + 148px);margin-left:114px} }
+/* a phone, simply driving (js/hud.js, cruise): what you don't need now steps back, and still answers a thumb */
+body.touch #touch :is(#tAim,#tFire,#tUse){transition:opacity .35s} body.touch.cruise #touch :is(#tAim,#tFire):not(.on){opacity:.36} body.touch.cruise #touch #tUse:not(.on){opacity:.62} body.touch.cruise #touch #tWheel:not(.on){opacity:.4!important}
+/* Jobs on the phone: headings between the rows, medals, a job's own page */
+#tel h4{font:600 14.5px/1.2 var(--f);color:var(--lamp-2);margin:16px 0 5px} #tel .lr>em.md{display:flex;gap:3px;max-width:none} #tel .lr>em.md .medal{width:17px;height:17px}
+#tel .jm{list-style:none;margin:14px 0 10px;padding:0;display:grid;gap:10px} #tel .jm li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font:500 15px/1.38 var(--f);color:var(--dim)} #tel .jm b{color:var(--chalk);font-weight:600} #tel .jm .on{color:var(--chalk)} #tel .jm .medal{width:20px;height:20px;margin-top:1px} #tel .lr+.art,#tel .lr+.pic{margin-top:12px} #tel .pic+.say,#tel .say+.art{margin-top:10px}
+@media (max-height:520px){ #tel .pic:has(+.say){width:auto;height:138px;margin-left:0} }
+#pObj:empty{display:none}

@@ -106,6 +106,48 @@
     detail: function (k) { on(k, [-1116.1, -904], [-1116.1, -890.8], function (l) { V.slab(k, -0.1, l + 0.1, 5.3, 6.2, 0.5, 'szP', { under: true }); }); on(k, [-1176.4, -890.8], [-1116.1, -890.8], function (l) { V.slab(k, 0, l, 5.3, 6.2, 0.5, 'szP', { under: true }); V.slab(k, l * 0.3 - 3, l * 0.3 + 3, 3.4, 3.8, 2.6, 'szP', { under: true }); for (var i = 0; i <= 10; i++) V.slab(k, i * l / 10 - 0.35, i * l / 10 + 0.35, 0, 5.3, 0.5, 'szP', { top: false }); }); }
   });
 
+  // ------------------------------------------------------------------ 605 West 42nd Street (2016): two slabs of blue-grey glass set side by side, the one towards the street lower; a white line every second
+  // floor, a white fin down each corner that meets the other slab, a white rim on top; a base of black glass, two pools on it over the avenue, a playing field on its west wing. (The City's model has it as two
+  // buildings, one inside the other. Heights and roofs: the scan of 2017 and the aerial photos of 2023 and 2025. The front: a photo of March 2017, see credits.)
+  S('skG', { kind: 1, bay: 1.55, fh: 2.72, w: 1.49, h: 2.3, sill: 0.36, n: 1, mw: 0, dep: 0.05, px: 1, py: 1, fr: 0.035, tex: 'stucco', wall: '#5f737e', sp: '#d5dadb', mu: '#7f8f98', gl: '#a9c6d6', bn: 2, bh: 0.34, f0: 0.3, metal: 0.35, rough: 0.28, grit: 0.2, bl: 0.42, lit: 0.8, e: 0 });
+  S('skN', { bn: 0 }, 'skG'); S('skW', { kind: 0, tex: 'stucco', wall: '#dfe2e1', rough: 0.45, grit: 0.3 }); S('skB', { kind: 1, bay: 3.1, fh: 6.4, w: 3, h: 6, sill: 0.2, n: 2, mw: 0.05, dep: 0.06, px: 1, py: 2, fr: 0.05, tex: 'stucco', wall: '#1d2124', mu: '#2a2f33', gl: '#7c8a93', f0: 0.2, metal: 0.3, rough: 0.3, bl: 0, lit: 1.6, e: 0 }); S('skD', { kind: 0, tex: 'stucco', wall: '#33383b', rough: 0.4 }); S('skR', { kind: 0, tex: 'stucco', wall: '#bfe0dc', metal: 0.2, rough: 0.2 }); S('skF', { kind: 0, tex: 'stucco', wall: '#c9c9c4', rough: 0.9 }); S('skL', { kind: 0, tex: 'stucco', wall: '#41552c', rough: 1 }); S('skT', { kind: 0, tex: 'stucco', wall: '#8b7358', rough: 0.9 });
+  var SK = L.wound([-1189, 184.3, -1163, 184.3, -1163, 170.4, -1116.5, 170.4, -1116.5, 173.9, -1119.5, 173.9, -1119.5, 190.3, -1147.6, 190.3, -1147.6, 203.3, -1189, 203.3]), SCR = R(-1162.9, 171.2, -1119.6, 188.3);
+  // (the shops are the ones the City's register has there)
+  L.E.shopRow('slabs605', [['e', -1116.52, 191.91, 59.8, -1, 0], ['s', -1130.3, 221.79, 27.5, -1, 0]], L.E.nearest('#2c2d2e'), { g: 5 });
+  L.add('slabs605', { x: -1153.5, z: 187.5, near: 190, high: 90, cut: [[-1153.5, 187.5, 1], [-1180.5, 194.2, 1]],
+    shell: function (k) {
+      // the base: the north half two floors higher than the terrace on the avenue; the wing with the field; the link behind the slabs
+      [[R(-1200.2, 162.2, -1136.2, 185.1), 19.8, 0.9], [L.wound([-1136.2, 162.1, -1116.5, 162.1, -1116.5, 221.8, -1144.1, 221.8, -1144.1, 190, -1136.2, 190]), 13.8, 0], [R(-1250.8, 162.3, -1200.2, 189.9), 11.6, 1.9], [R(-1199.5, 185, -1189, 196.2), 14.6, 0.7]].forEach(function (b) {
+        V.hard(k, b[0], 0, b[1]); k.prism(b[0], 0, b[1], 'skB', { fl: Math.round(b[1] / 6.4) }); k.cap(b[0], b[1], b[2] ? 'gravel' : 'nxPave'); if (b[2]) k.parapet(b[0], b[1], b[2], 'skD', 0.25); });
+      V.hard(k, SK, 0, 195.5); k.prism(SK, 0, 14, 'skB', { fl: 2 }); k.prism(SK, 14, 195.5, 'skG', { fl: 67 }); k.cap(SK, 195.5, 'skF'); k.parapet(SK, 195.5, 1.1, 'skW', 0.3);
+      // the taller slab ends in a screen of glass eleven metres high, open to the sky, the machines inside
+      k.prism(SCR, 195.5, 206.4, 'skN', { fl: 4 }); k.cornice(SCR, 195.5, [[-0.1, 10.9], [-0.5, 10.9], [-0.5, 0]], 'skD'); k.cornice(SCR, 206, [[0, 0], [0.12, 0], [0.12, 0.45], [-0.5, 0.45]], 'skW'); k.box(-1148, 180.2, 17.5, 13, 195.5, 205.4, 'skD', P0);
+      k.box(-1166.5, 192, 21, 10.4, 195.5, 199.2, 'skW', { plain: true, top: 'skF' });
+      // white fins where the two slabs meet, and down the east end
+      [[-1147.5, 203.2, 0.5, 0.6], [-1119.4, 190.2, 0.5, 0.6], [-1189, 184.4, 0.5, 0.5], [-1163.1, 170.4, 0.5, 0.5]].forEach(function (p) { k.box(p[0], p[1], p[2], p[3], 14, 196.6, 'skW', P0); });
+    },
+    detail: function (k) {
+      var i, x;
+      [[-1135, 180], [-1130, 175.6]].forEach(function (d) { k.lathe(d[0], d[1], [[2.7, 198.6], [2.7, 202.4], [0.1, 204.1]], 14, 'skT'); k.box(d[0], d[1], 3.6, 3.6, 195.6, 198.6, 'skD', P0); });
+      for (i = 0; i < 3; i++) { k.box(-1154 + i * 5.6, 176.6, 5, 4.6, 205.4, 206.1, 'skW', P0); k.lathe(-1154 + i * 5.6, 176.6, [[2, 206.1], [2, 206.9], [1.8, 206.9], [1.7, 206.4], [0, 206.4]], 14, 'skD'); }
+      // the terrace over Eleventh Avenue: two pools with white rims, chairs in rows, a rail of glass
+      [[-1135, 195, -1123.2, 203.6], [-1135, 208.4, -1123.2, 217]].forEach(function (p) {
+        k.box((p[0] + p[2]) / 2, (p[1] + p[3]) / 2, p[2] - p[0] + 1.2, p[3] - p[1] + 1.2, 13.8, 14.05, 'skW', P0); k.cap(R(p[0], p[1], p[2], p[3]), 14.09, 'nxPool');
+        for (i = 0; i < 6; i++) { k.box(-1118.9, p[1] + 0.4 + i * 1.5, 1.9, 0.65, 14.05, 14.25, 'skW', P0); k.box(-1118.2, p[1] + 0.4 + i * 1.5, 0.5, 0.65, 14.25, 14.6, 'skW', P0); }
+      });
+      k.parapet(L.wound([-1136.2, 162.1, -1116.5, 162.1, -1116.5, 221.8, -1144.1, 221.8, -1144.1, 204.8, -1144.1, 190.4, -1119.6, 190.4, -1119.6, 170.3, -1136.2, 170.3]), 13.8, 1.2, 'skR', 0.06);
+      // the field on the wing, a hedge round it
+      k.cap(R(-1239.6, 164.6, -1220, 185.4), 11.68, 'skL'); [[-1243.6, 176, 5, 22], [-1210.5, 176, 5, 22]].forEach(function (b) { k.box(b[0], b[1], b[2], b[3], 11.6, 12.9, 'skL', P0); });
+      // a pale band over the shops and a second one under the terrace, on the avenue and both streets
+      [[[-1144.1, 221.8], [-1116.5, 221.8]], [[-1116.5, 221.8], [-1116.5, 162.1]], [[-1116.5, 162.1], [-1200.2, 162.2]]].forEach(function (f, n) { on(k, f[0], f[1], function (l) {
+        V.slab(k, 0, l, 5.5, 6.35, 0.25, 'skW', { under: true }); V.slab(k, 0, l, 13.2, 13.8, 0.25, 'skW', { under: true }); if (n < 2) V.text(k, 'NO VIEW TERRACE', l * (n ? 0.3 : 0.5), 5.63, 0.6, 0.3, 'vBlack', { w: 1.2 });
+      }); });
+      L.E.shopDraw(k, 'slabs605', 'skD');
+      // the way in, back from 42nd Street between the slab and the corner: a flat white roof on four posts over the drive
+      k.box(-1161, 206.6, 25, 4.8, 5.9, 6.4, 'skW', { plain: true, under: true }); for (i = 0; i < 4; i++) { x = -1171.5 + i * 7; k.box(x, 208.3, 0.35, 0.35, 0, 5.9, 'skW', P0); k.solid(x, 208.3, 0.2, 0.2, 0, 5.9, 0); }
+    }
+  });
+
   // ------------------------------------------------------------------ the Helena, 601 West 57th Street (2005): clear glass, floors like shelves, a windmill-thin wall of solar cells at the door
   var HE = [-1157, -999.7]; S('heG', { kind: 1, bay: 1.7, fh: 2.98, w: 1.62, h: 2.42, sill: 0.42, n: 1, dep: 0.06, px: 1, py: 1, fr: 0.05, tex: 'stucco', wall: '#c3cccb', mu: '#8fa09f', grit: 0.3, rough: 0.35, bl: 0.35, f0: 0.1, e: 0 }); S('heP', { kind: 0 }, 'heG'); S('heSun', { kind: 1, bay: 0.8, fh: 0.8, w: 0.74, h: 0.74, sill: 0.03, tex: 'stucco', wall: '#9aa4ad', mu: '#2b3a58', bl: 0, lit: 0, e: 0, gl: '#3a4f86' });
   L.add('helena', { x: -1157, z: -999.7, near: 120, high: 50, cut: [[-1157, -999.7, 1]],

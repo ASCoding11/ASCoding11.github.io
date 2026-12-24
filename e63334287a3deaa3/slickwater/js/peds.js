@@ -347,7 +347,7 @@
   function district() { var f = G.focus; if (f.x > 540 && f.x < 1010 && f.z > 3480 && f.z < 4110) return 'soho'; return RP.Traffic && RP.Traffic.district ? RP.Traffic.district(f.x, f.z) : 'village'; }
   // who walks here at this hour. New Yorkers by what they wear (tools/people/who.py): suits, work clothes, scrubs, running things; the rest are everybody else
   var WEAR = {}; 'nym14 nym15 nym16 nym17 nym18 nym19 nyf13 nyf14 nyf15 nyf16'.split(' ').forEach(function (n) { WEAR[n] = 'suit'; }); WEAR.nym22 = WEAR.nym24 = 'work'; WEAR.nym20 = WEAR.nym21 = WEAR.nyf17 = 'site';   // (site: yellow vests, off a building site)
-  WEAR.nym23 = WEAR.nyf18 = 'med'; 'scrubsm scrubsf medicm medicf'.split(' ').forEach(function (n) { WEAR[n] = 'duty'; }); WEAR.build1 = WEAR.build2 = 'build'; WEAR.parks1 = 'park'; WEAR.nym25 = WEAR.nyf19 = 'sport'; X.WEAR = WEAR;
+  WEAR.nym23 = WEAR.nyf18 = 'med'; WEAR.scrubsm = WEAR.scrubsf = 'duty'; WEAR.medicm = WEAR.medicf = 'crew'; WEAR.build1 = WEAR.build2 = 'build'; WEAR.parks1 = 'park'; WEAR.nym25 = WEAR.nyf19 = 'sport'; X.WEAR = WEAR;
   function rest() { return RP.Traffic && RP.Traffic.rest ? RP.Traffic.rest() : 0; }
   // S: how likely each of them is, how many come in twos, how many stand about, how many of those are looking through a phone at the sights,
   // how fast they go, and which way the stream runs (1 downtown, -1 uptown). Made again every few seconds
@@ -356,7 +356,7 @@
   X.quiet = function (x, z) { return Math.abs(x - 450) < 150 && Math.abs(z - 5642) < 170; };
   function scene() {
     var k = district(), h = hour(), r = rest(), am = h > 6.5 && h < 9.8, pm = h > 16.3 && h < 19, rush = !r && (am || pm), late = h > 21 || h < 5, dawn = h >= 4.5 && h < 7.5;
-    S.suit = r ? 0.3 : late || dawn ? 0.5 : 1; S.work = dawn ? 3 : r ? 0.5 : h > 16 ? 0.7 : 1.2; S.site = h >= 5 && h < 18 ? r ? 0.3 : dawn ? 2.5 : 0.9 : h >= 18 && h < 19.5 && !r ? 0.4 : 0.02; S.med = late ? 0.25 : 0.6; S.duty = late ? 0.05 : 0.2; S.build = !r && h >= 5.5 && h < 16.5 ? h > 14 || h < 7.5 || h > 11.5 && h < 13 ? 1.2 : 0.5 : 0.01; S.park = h >= 7 && h < 16.5 ? 0.4 : 0.01; S.sport = dawn ? 4 : h < 10 ? 1.8 : late ? 0.3 : 0.9; S.pair = 0.2; S.stand = 0.12; S.film = 0; S.pace = 1; S.flow = 0; S.shop = 0;
+    S.suit = r ? 0.3 : late || dawn ? 0.5 : 1; S.work = dawn ? 3 : r ? 0.5 : h > 16 ? 0.7 : 1.2; S.site = h >= 5 && h < 18 ? r ? 0.3 : dawn ? 2.5 : 0.9 : h >= 18 && h < 19.5 && !r ? 0.4 : 0.02; S.med = late ? 0.25 : 0.6; S.duty = late ? 0.05 : 0.2; S.crew = 0.03; S.build = !r && h >= 5.5 && h < 16.5 ? h > 14 || h < 7.5 || h > 11.5 && h < 13 ? 1.2 : 0.5 : 0.01; S.park = h >= 7 && h < 16.5 ? 0.4 : 0.01; S.sport = dawn ? 4 : h < 10 ? 1.8 : late ? 0.3 : 0.9; S.pair = 0.2; S.stand = 0.12; S.film = 0; S.pace = 1; S.flow = 0; S.shop = 0;
     if (k === 'finance') { S.suit *= r ? 1 : 7.5; S.pair = r ? 0.3 : 0.14; S.film = r ? 0.4 : 0.12; if (rush) S.flow = am ? 0.45 : -0.45; }
     else if (k === 'midtown') { S.suit *= rush ? 2.4 : 1.1; S.pair = 0.24; S.stand = late ? 0.14 : 0.17; S.film = late && h < 5 ? 0 : 0.35; if (rush) S.flow = am ? 0.2 : -0.2; }
     else if (k === 'uptown') { S.suit *= 1.3; S.med *= 4; S.duty *= 5; S.sport *= 1.8; S.pair = 0.24; S.stand = 0.08; }
@@ -368,7 +368,7 @@
   }
   // three to choose from: the one whose clothes are seen least round here
   function outfit(m) { var b = null, bs = 1e9, t, i, q; for (t = 0; t < 3; t++) { var n = wears(), k = Math.random() * 0.3; for (i = 0; i < L.length; i++) { q = L[i]; if (q.h && q.h.body === n && Math.abs(q.pos.x - m.pos.x) + Math.abs(q.pos.z - m.pos.z) < 80) k++; } if (k < bs) { bs = k; b = n; } } return b; }
-  function wears() { var Z = RP.Crowd && RP.Crowd.shapes || {}, B = RP.Chars.KINDS.guest.filter(function (n) { return Z[n]; }), t = 0, i, w; if (!B.length) return null; for (i = 0; i < B.length; i++) t += S[WEAR[B[i]]] || 1; t *= Math.random(); for (i = 0; i < B.length; i++) { w = S[WEAR[B[i]]] || 1; if ((t -= w) <= 0) return B[i]; } return B[0]; }
+  function wears() { var Z = RP.Crowd && RP.Crowd.shapes || {}, B = RP.Chars.KINDS.guest.filter(function (n) { return Z[n]; }), t = 0, i, P = [], f = RP.Crowd && RP.Crowd.fit, p = G.focus; if (!B.length) return null; for (i = 0; i < B.length; i++) t += P[i] = (S[WEAR[B[i]]] || 1) * (f && p ? f(B[i], p.x, p.z) : 1); t *= Math.random(); for (i = 0; i < B.length; i++) if ((t -= P[i]) <= 0) return B[i]; return B[0]; }
   // parks that fill up at an hour of their own: x, z, from, to, how much. js/spots.js asks too, for the benches
   var FULL = [[390, 321, 11.8, 14.5, 0.25], [585, 3125, 13, 21, 0.5]];
   X.full = function () { if (RP.touch) return 0; var F = G.focus, h = hour(), o = 0; for (var i = 0; i < FULL.length; i++) { var q = FULL[i]; o = Math.max(o, q[4] * M.clamp(2 - Math.hypot(F.x - q[0], F.z - q[1]) / 65, 0, 1) * M.clamp(Math.min(h - q[2], q[3] - h) * 2, 0, 1)); } return o; };

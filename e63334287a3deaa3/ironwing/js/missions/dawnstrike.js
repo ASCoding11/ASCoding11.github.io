@@ -1,11 +1,11 @@
 /* Mission 1: Dawn Strike (carrier strike). Launch at first light and hit an enemy flotilla steaming east: two
    destroyers (the job) and a cruiser (the bonus), with fighters overhead. Land to rearm and go again if you need to.
-   Checkpoint when the first destroyer goes down. */
+   Checkpoint when the first destroyer goes down. Stay on the deck for four minutes and the attack is over without you. */
 (function () {
   'use strict';
   const V3 = THREE.Vector3;
   const FLOT = new V3(2600, 0, 11500), FH = -Math.PI / 2, FS = 8;   // where the flotilla starts, its heading (east: +X is west here), speed m/s
-  let G = null;
+  let G = null, deckT = 0, call = 0;
   const flotAt = t => FLOT.clone().add(new V3(Math.sin(FH), 0, Math.cos(FH)).multiplyScalar(FS * t));
   IW.missions.register({
     id: 'dawnstrike', num: 1, strike: true, teach: 'rockets', aa: 0.75, regular: IW.GENTLE, veteran: { aiAim: 0.71, aiTurn: 0.67, hitYou: 1.55 }, title: 'Dawn Strike', kind: 'Carrier strike', mood: 'dawn',
@@ -23,6 +23,13 @@
       { text: 'Bring both wingmen home', ok: s => s.wingLost === 0 },
       { text: 'Finish in under 11 minutes', ok: s => s.time < 660 }
     ],
+    /* the attack does not wait for a pilot who stays on the deck (at the start, or after rearming): the radio asks for you after a minute
+       and again after two and a half, and after four it is over */
+    step(M, dt) {
+      const P = IW.player; if (!P.grounded || P.state !== 'fly' || M.objs.some(o => o.id === 'land' && o.state === 'active')) { deckT = 0; call = 0; return; }
+      deckT += dt; if (deckT > [60, 150, 1e9][call]) M.say('Strike lead', ['Kestrel, you are still on the deck, and we go in soon. Full throttle and come up!', 'Last call, Kestrel. We cannot wait any longer: get in the air!'][call++]);
+      if (deckT > 240) M.fail('The attack went in without you.');
+    },
     again: () => ({ pos: flotAt(0).add(new V3(0, 900, -5200)), dir: new V3(0, 0, 1), t: 30 }),
     build(M, data) {
       const t = data.time || 0;
@@ -54,6 +61,7 @@
       };
       if (cp) mainObjs();
       else M.when(() => !P.grounded && P.pos.y > 50, () => { M.done('takeoff'); mainObjs(); });
+      deckT = 0; call = 0;
       // their fighters wake up when you come near; a second flight scrambles when a destroyer goes down
       M.when(() => { const s = U.byTag('ca')[0] || U.byTag('dd')[0]; return s && P.pos.distanceTo(s.pos) < 6500; }, () => { M.say('Strike lead', 'Bandits high, over the flotilla! Watch the flak.'); cap(2, 1800); });
       M.when(() => U.alive('dd') < 2 && !M.flags.scramble, () => { M.flags.scramble = 1; M.after(20, () => { M.say('Resolute', 'More fighters inbound from the east.'); for (let i = 0; i < 3; i++) U.spawnPlane({ kind: 'raider', team: 'red', role: 'fighter', pos: P.pos.clone().add(new V3(-7000, 1400 + i * 80, (i - 1) * 300)), dir: new V3(1, 0, 0), tag: 'cap', skill: 1.1 }); }); });

@@ -75,6 +75,6 @@ function play(id, from, o) {
     if (id === 'dust-to-dust') [['he was crying, the tape', [1, 1]], ['burp, a license', [2, 2]]].forEach(x => { const w = play(id, 0, { pick: x[1] }); if (w.bad) bad.push(x[0] + ': ' + w.bad); else out.push('   ' + x[0] + ': ' + Math.round(w.t) + ' s'); });
     if (id === 'slow-tail') [['Pete in the tank, by radio', [1, 1, 1]], ['the duck, his own way', [2, 1]]].forEach(x => { const w = play(id, 0, { pick: x[1] }); if (w.bad) bad.push(x[0] + ': ' + w.bad); else out.push('   ' + x[0] + ': ' + Math.round(w.t) + ' s, ' + w.medals.join(' ')); });
     if (id === 'slow-tail') { const w = play(id, 5, { pick: [0, 2] }); out.push('   a bad Pete: ' + (w.bad || w.medals)); } }
-  { const have = def.people || [], miss = [...CAST].filter(k => !have.includes(k)); if (miss.length && !process.env.CAST) bad.push("people: [...] in K.mission lacks '" + miss.join("', '") + "'"); if (process.env.CAST) console.log('CAST ' + id + ' ' + [...CAST].sort().join(' ')); }
+  { const have = (def.people || []).concat(def.later || []), miss = [...CAST].filter(k => !have.includes(k)); if (miss.length && !process.env.CAST) bad.push("people: [...] in K.mission lacks '" + miss.join("', '") + "'"); if (process.env.CAST) console.log('CAST ' + id + ' ' + [...CAST].sort().join(' ')); }
   console.log((bad.length ? 'FAIL ' : 'ok   ') + out.join('\n') + (bad.length ? '\n   ' + bad.join('\n   ') : '') + '\n   checked in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s'); process.exit(bad.length ? 1 : 0);
 })();

@@ -137,11 +137,11 @@
     function tp(y) { var t = y / K.H; return [lx * t * t * K.H * 0.09 + Math.sin(t * 5 + lx * 9) * 0.02 * K.H * t, y, lz * t * t * K.H * 0.09 + Math.sin(t * 4.3 + lz * 9) * 0.02 * K.H * t]; }
     // the clouds of leaves: over the crown's outline, evenly but not neatly, a few inside
     for (i = 0; i < K.n; i++) {
-      var inn = i % 5 === 4, t = (i + 0.5 + (R() - 0.5) * 0.8) / K.n, a = i * 2.39996 + (R() - 0.5) * 0.7, wd = K.wild, e = K.env(t) * K.w, bump = 1 + wd * 0.55 * Math.sin(a * 2 + t * 7 + 1) + wd * (R() - 0.5), cr = K.cr * (0.8 + 0.42 * R()), rr = Math.max(0, (e - cr * 0.55)) * (inn ? 0.45 : 1) * bump, o = tp(K.fork + Hc * t);
+      var inn = i % 5 === 4, t = (i + 0.5 + (R() - 0.5) * 0.8) / K.n, a = i * 2.39996 + (R() - 0.5) * 0.7, wd = K.wild, e = K.env(t) * K.w, bump = 1 + wd * 0.55 * Math.sin(a * 2 + t * 7 + 1) + wd * (R() - 0.5), cr = K.cr * (0.62 + 0.42 * R()), rr = Math.max(0, (e - cr * 0.55)) * (inn ? 0.45 : 1) * bump, o = tp(K.fork + Hc * t);
       var y = K.fork + cr * 0.35 + (Hc - cr * 0.95) * t + (R() - 0.5) * 0.5; if (name.indexOf('oak') === 0 && t < 0.2) y -= rr * 0.12; L.push([o[0] + Math.cos(a) * rr, y, o[2] + Math.sin(a) * rr, cr, K.flat || 0.74]);
     }
     var C = new Crown(R, { cell: K.cell, lo: K.lo, hi: K.hi, s: K.s * 0.8, c: [tp(K.fork + Hc * 0.45)[0], K.fork + Hc * 0.36, tp(K.fork + Hc * 0.45)[2]], fine: true, up: 0.12, thick: 0.8, fold: 0, keep: [1, 0.3, 0.115, 0.042] });
-    L.forEach(function (l) { var n = Math.round(K.dens * 6.4 * l[3] * l[3] / (K.s * K.s * 0.64)); C.ball(l[0], l[1], l[2], l[3], l[4], n, { avoid: L, self: l, tilt: 0.95, r0: 0.55, r1: 1.08 }); });
+    L.forEach(function (l) { var n = Math.round(K.dens * 4.3 * l[3] * l[3] / (K.s * K.s * 0.64)); C.ball(l[0], l[1], l[2], l[3], l[4], n, { avoid: L, self: l, tilt: 0.95, r0: 0.55, r1: 1.08 }); });
     // wood
     if (lod < 3 || K.H > 0) wood(g, [[0, -0.25, 0], tp(K.fork * 0.5), tp(K.fork), tp((K.fork + top) / 2), tp(top)], K.r, K.r * (K.lead > 0.6 ? 0.14 : 0.42), { rad: [12, 8, 5, 3][lod], tub: [12, 7, 4, 2][lod], flare: lod < 2 ? 0.32 : 0, fh: 0.28 + K.r * 0.5, knob: lod ? 0 : 0.07, fork: K.fork, c: K.bc, tile: K.bt || 1.3, layer: ly, uk: 1.2, pow: K.lead > 0.6 ? 0.95 : 1.2 });
     if (lod < 3) {

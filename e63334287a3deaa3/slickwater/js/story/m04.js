@@ -7,6 +7,17 @@
   function pete(mm) { var v = K.car(mm, 'tail', 'bastionVan', mm.petePos || K.curb({ x: 1985, z: 4440 }), '#8d9094'); K.person(mm, 'pete', { x: v.pos.x, z: v.pos.z }, 'guard'); mm.men.pete.car = v; return v; }
   function follow(mm) { return K.drive(mm, mm.cars.tail, mm.tail = { to: function () { return K.car0() || RP.G.player; }, near: 13, speed: 9.5, wild: 0.2, trail: true }); }
 
+  // turning round in a narrow street takes him half a minute of kerb. If nobody is looking, he has managed it after five seconds
+  function turned(mm, dt, v, far) {
+    var d = v.driven, c = RP.R && RP.R.camera, near = mm.nose && Math.hypot(v.pos.x - mm.nose.x, v.pos.z - mm.nose.z) < 5;
+    if (!d || !d.P || mm.lost || mm.tail.pause > 0 || far < 18 || !near) { mm.nose = { x: v.pos.x, z: v.pos.z }; mm.noseT = 0; return; }
+    if ((mm.noseT += dt) < 5) return;
+    if (c && c.matrixWorld) { var e = c.matrixWorld.elements; if ((v.pos.x - e[12]) * -e[8] + (v.pos.z - e[14]) * -e[10] > -2) return; }   // (in front of the camera: no tricks)
+    var i = Math.min(d.P.length - 4, d.i + 2); if (i < 0) return; var x = d.P[i], z = d.P[i + 1];
+    if ((RP.Vehicles.list || []).some(function (o) { return o !== v && Math.hypot(o.pos.x - x, o.pos.z - z) < 6; })) return;
+    K.put(v, { x: x, z: z, yaw: Math.atan2(d.P[i + 2] - x, d.P[i + 3] - z) }); mm.nose = null; mm.noseT = 0;
+  }
+
   K.mission({
     id: 'slow-tail', num: 4, title: 'Slow Tail', kind: 'story', who: 'jonah', giver: 'odell', at: 'diner', needs: ['wedding-cake'], pay: 1200,
     people: ['fenn', 'nell', 'nym22', 'sentry'],
@@ -30,6 +41,7 @@
             if (mm.farT > 4) { mm.lost = true; mm.losses++; K.halt(v); K.say(mm, 'lost'); K.mark(mm, 'pete', function () { return v.pos; }, 'Pete', 'van'); }
           } else if (far < 32) { mm.lost = false; K.unmark(mm, 'pete'); follow(mm); mm.stall = mm.t + 25; K.bark('found'); }
           if (!mm.lost) { if (mm.t > mm.stall && far < 45) { mm.stall = mm.t + 46 + (mm.losses % 3) * 5; mm.tail.pause = 5.5; if (!T.busy(1)) K.say(mm, 'stall'); } else if (!T.busy(0)) K.say(mm, 'pete'); }
+          turned(mm, dt, v, far);
           var on = -1; SPOTS.forEach(function (s, i) {
             if (mm.heard[i] >= NEED) return; d = Math.hypot(v.pos.x - s.x, v.pos.z - s.z); if (d > EAR || mm.lost) return; on = i; mm.heard[i] += dt;
             if (mm.heard[i] >= NEED) { K.unmark(mm, 'ear' + i); mm.done = (mm.done || 0) + 1; K.say(mm, mm.done > 2 ? 'spot3' : 'near' + i, { prio: 2, then: function () { if (mm.done >= 3) mm.found = true; } }); }
@@ -42,7 +54,7 @@
         enter: function (mm) { K.patrol(true); K.meter(null); T.hush(); K.halt(mm.cars.tail); K.say(mm, 'guns', { do: { gun: function () { mm.gun = true; if (RP.Player && RP.Player.give) RP.Player.give(RP.G.player, 'corsa', 30); } } }); },
         check: function (mm) { return K.near(ROOF, 18) && (mm.gun || mm.said.guns); } },
 
-      { id: 'roof', text: 'Get Fenn off the roof', sub: 'Two guards on the stairs, two further up. The fuse box is by the trash cans.', at: function () { return K.spot('noodle.roof', ROOF, 12, 6); }, checkpoint: true,
+      { id: 'roof', text: 'Get Fenn off the roof', sub: 'Two guards on the stairs, more further up. The fuse box is by the trash cans.', at: function () { return K.spot('noodle.roof', ROOF, 12, 6); }, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { K.be('jonah', K.spot('noodle.door', ROOF, -14, 4)); if (RP.Player && RP.Player.give) RP.Player.give(RP.G.player, 'corsa', 30); } mm.shots = mm.shots || 0; mm.fenn = false; K.say(mm, 'stairs');
           mm.more = false; for (var i = 0; i < 2; i++) stair(mm, i); K.tank.on(mm); K.gone(mm, 'fenn'); K.halt(mm.cars.tail); K.gone(mm, 'pete');
@@ -63,7 +75,7 @@
         },
         check: function (mm, dt) {
           for (var k in mm.men) { var g = mm.men[k]; if (/^stair/.test(k) && !g.alive && !g.said) { g.said = true; K.bark('hurt'); } if (g.blind > 0) g.blind -= dt; }
-          if (!mm.more && !mm.fenn && K.up(mm, 'stair') === 0) { mm.more = true; T.hush(); K.bark('more'); [2, 3].forEach(function (i) { var g = stair(mm, i); if (g && RP.AI.alertGuard) RP.AI.alertGuard(g, RP.G.player.pos, false); }); }   // (two at a time: the others were eating)
+          if (!mm.more && !mm.fenn && K.up(mm, 'stair') === 0) { mm.more = true; T.hush(); K.bark('more'); (T.flag('named') ? [2, 3, 4] : [2, 3]).forEach(function (i) { var g = stair(mm, i); if (g && RP.AI.alertGuard) RP.AI.alertGuard(g, RP.G.player.pos, false); }); }   // (two at a time: the others were eating)
           return mm.fenn;
         } },
 
@@ -103,7 +115,7 @@
       { id: 'number', text: 'Wrong number: got the van by radio', test: function (mm) { return !!mm.trick; } }
     ]
   });
-  function stair(mm, i) { return K.guard(mm, 'stair' + i, K.spot('noodle.stair' + i, ROOF, 2 + i * 3, 4.5 + (i % 2) * 1.6)); }
+  function stair(mm, i) { if (i > 3) { var a = K.spot('noodle.stair3', ROOF, 11, 6.1); return K.guard(mm, 'stair' + i, { x: a.x + Math.sin(a.yaw || 0) * 1.1, y: a.y, z: a.z + Math.cos(a.yaw || 0) * 1.1, yaw: a.yaw }); } return K.guard(mm, 'stair' + i, K.spot('noodle.stair' + i, ROOF, 2 + i * 3, 4.5 + (i % 2) * 1.6)); }
   function fighting(mm) { for (var k in mm.men) if (/^stair/.test(k) && mm.men[k].alive && mm.men[k].state === 'combat') return true; return false; }
   RP.on('shot', function (by) { var mm = K.now, p = RP.G.player; if (mm && mm.id === 'slow-tail' && p && (!by || by === p || by.who === p.who && by.team === 'player')) mm.shots = (mm.shots || 0) + 1; });
 })();

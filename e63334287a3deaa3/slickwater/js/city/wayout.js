@@ -9,7 +9,7 @@
   var Y = RP.Yard, C = RP.City, mk = Y.make, box = mk.box, bar = mk.bar, sc = mk.sc, O = RP.WayOut = { door: null, cells: 0 }, MOST = 5200, lot = null, job = null, from = null, wait = 0, _w = [0, 0, 0, 0];
   var STEEL = Y.rgb('#50605a'), FRAME = Y.rgb('#3a4340');
   mk.def('backdoor', [function (g) {
-    box(g, 0, 1.09, 0.05, 1.02, 2.1, 0.06, STEEL, 'paint'); [-0.58, 0.58].forEach(function (x) { box(g, x, 1.12, 0.07, 0.13, 2.24, 0.14, FRAME, 'paint'); }); box(g, 0, 2.2, 0.07, 1.29, 0.13, 0.14, FRAME, 'paint'); box(g, 0, 0.03, 0.22, 1.35, 0.1, 0.44, sc(mk.GALV, 0.75), 'concrete');
+    box(g, 0, 1.09, 0.05, 1.02, 2.1, 0.06, STEEL, 'paint'); [-0.58, 0.58].forEach(function (x) { box(g, x, 1.12, 0.07, 0.13, 2.24, 0.14, FRAME, 'paint'); }); box(g, 0, 2.2, 0.07, 1.29, 0.13, 0.14, FRAME, 'paint'); box(g, 0, 0.03, 0.22, 1.35, 0.1, 0.44, sc(mk.GALV, 0.75), 'stone');
     [0.62, 1.5].forEach(function (y) { box(g, 0, y, 0.085, 0.74, y > 1 ? 0.8 : 0.66, 0.02, sc(STEEL, 0.86), 'paint'); }); box(g, 0, 0.2, 0.1, 0.94, 0.26, 0.012, mk.GALV, 'galv'); box(g, 0.4, 1.06, 0.12, 0.05, 0.2, 0.05, mk.GALV, 'galv'); bar(g, [0.4, 1.06, 0.13], [0.28, 1.06, 0.13], 0.014, 5, mk.GALV, 'galv');
   }], [90], { rad: 1.3, cy: 1.1, cast: 0 });
 

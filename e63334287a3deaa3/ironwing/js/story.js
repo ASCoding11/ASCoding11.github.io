@@ -50,8 +50,13 @@
       },
       lastlight: {
         before: 'The Hadrun is in the open, steaming west into the sunset. Six Herons are on their way to her, and the Whistlers go in first. If she is still afloat when the light goes, she is gone for good.',
-        after: 'The Hadrun went down with the sun. You came aboard the Resolute by her deck lights, the last aircraft home, and Hale was waiting at the wingtip. The Kalder Sea is open. The squadron\'s board has a new line at the top, in fresh chalk: your name, and nothing after it.'
+        after: 'The Hadrun went down with the sun. You came aboard the Resolute by her deck lights, the last aircraft home. The Kalder Sea is open. The squadron\'s board has a new line at the top, in fresh chalk: your name, and nothing after it.',
+        // straight after the mission it says how Hale came home: he may have been shot down in it
+        hale: 'The Hadrun went down with the sun. You came aboard the Resolute by her deck lights, the last aircraft home, and Hale was waiting at the wingtip. The Kalder Sea is open. The squadron\'s board has a new line at the top, in fresh chalk: your name, and nothing after it.',
+        wet: 'The Hadrun went down with the sun. You came aboard the Resolute by her deck lights, the last aircraft home. A destroyer had already pulled Hale out of the sea, and he was waiting at the wingtip, wet through. The Kalder Sea is open. The squadron\'s board has a new line at the top, in fresh chalk: your name, and nothing after it.'
       }
     }
   };
+  // what the results screen shows for the mission just flown
+  IW.story.told = () => { const M = IW.mission, ch = IW.story.chapters[M.def.id]; return ch && (ch[M.flags.haleDown ? 'wet' : 'hale'] || ch.after); };
 })();

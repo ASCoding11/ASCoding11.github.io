@@ -45,8 +45,8 @@
   row('ballast', 11, ['dirt', '#5f5a53', 0.98, 0, 0.6]);        // crushed stone of a railway, brown with rust
   row('ice', 13, ['walk', '#c3d3da', 0.12, 0, 3]);
   row('basin', 14, ['stucco', '#46594f', 0.07, 4, 0]);          // a fountain's or pond's water, shallow over stone: not a swimming pool's blue
-  // the shader's table (ground.js) has room for 32 kinds, 19 of them the Ground's own: what comes after is drawn black. So these share one
-  MAT.line = [MAT.wline[0], 13]; MAT.bike = [0, 5]; MAT.cinder = [11, 11]; MAT.pit = MAT.basin; if (G.KINDS.length > 32) console.error('parks: more kinds of ground than the table holds: ' + G.KINDS.length);
+  // the shader's table (ground.js) has room for 40 kinds, 20 of them the Ground's own: what comes after is drawn black. So these share one
+  MAT.line = [MAT.wline[0], 13]; MAT.bike = [0, 5]; MAT.cinder = [11, 11]; MAT.pit = MAT.basin; if (G.KINDS.length > 40) console.error('parks: more kinds of ground than the table holds: ' + G.KINDS.length);
 
   // ------------------------------------------------------------------ a park's data
   function Park(id, b) { this.id = id; this.b = b; this.off = b[4]; this.cut = b[5] || []; this.own = K.own[id] || {}; this.state = 0; this.boxes = []; this.live = false; this.near = this.own.near || 190; }
@@ -139,14 +139,16 @@
     function mid(Q) { var x = 0, z = 0; Q.forEach(function (q) { x += q[0]; z += q[1]; }); return [x / Q.length, z / Q.length]; }
     var since = performance.now(); function* squares(outer, holes, all, Y, k) {
       var F = T.ShapeUtils.triangulateShape(outer, holes), fine = p.own.fine, O;
-      function up(q) {
+      function up(q, c) {
+        if (p.own.over && fine(q[0] + cx, q[1] + cz)) return H(q[0] + (c[0] - q[0]) * 0.05 + cx, q[1] + (c[1] - q[1]) * 0.05 + cz);   // (own.over: by a tunnel's edge a corner belongs to the side its piece lies on)
         var x = q[0] + cx, z = q[1] + cz, u = H(x, z), lo = u, hi = u, l, t, w, g; for (g = 0; g < 8; g += 2) { w = H(x + Math.sin(g * 0.785) * 0.8, z + Math.cos(g * 0.785) * 0.8); if (w < lo) lo = w; if (w > hi) hi = w; }
         if (hi - lo > 0.35 && !(fine && fine(x, z))) { l = Math.hypot(O[0] - q[0], O[1] - q[1]) || 1; t = Math.min(0.9, 1.3 / l); w = H(x + (O[0] - q[0]) * t, z + (O[1] - q[1]) * t); u = w - lo < hi - w ? lo : hi; } return u;
       }
       function lay(Q, size) {
-        var U = Q.map(up), m = mid(Q), a = 0, f = fine ? fine(m[0] + cx, m[1] + cz) : 0, bent = false, i, q, r, h; for (i = 0; i < Q.length; i++) a += U[i] / Q.length;
+        var m = mid(Q), U = Q.map(function (q) { return up(q, m); }), a = 0, f = fine ? fine(m[0] + cx, m[1] + cz) : 0, bent = false, i, q, r, h; for (i = 0; i < Q.length; i++) a += U[i] / Q.length;
+        if (p.own.over && size > 0.5) { r = reach(Q, 0, 1); h = reach(Q, 1, 1); q = p.own.over.q; if (r[1] + cx > q[0] - 1.5 && r[0] + cx < q[2] + 1.5 && h[1] + cz > q[1] - 0.5 && h[0] + cz < q[3] + 0.5) { cutup(Q, size > 5 ? 5 : size > 2.5 ? 2.5 : size > 1 ? 1 : 0.5, function (e) { lay(e, size > 5 ? 5 : size > 2.5 ? 2.5 : size > 1 ? 1 : 0.5); }); return; } }
         if (size > (fine ? 0.5 : 2.5)) {
-          bent = Math.abs(up(m) - a) > 0.03; for (i = 0; i < Q.length && !bent; i++) { q = Q[i]; r = Q[(i + 1) % Q.length]; h = [(q[0] + r[0]) / 2, (q[1] + r[1]) / 2]; bent = Math.abs(up(h) - (U[i] + U[(i + 1) % Q.length]) / 2) > 0.03 || fine && (fine(h[0] + cx, h[1] + cz) !== f || fine(q[0] * 0.98 + m[0] * 0.02 + cx, q[1] * 0.98 + m[1] * 0.02 + cz) !== f); }
+          bent = Math.abs(up(m, m) - a) > 0.03; for (i = 0; i < Q.length && !bent; i++) { q = Q[i]; r = Q[(i + 1) % Q.length]; h = [(q[0] + r[0]) / 2, (q[1] + r[1]) / 2]; bent = Math.abs(up(h, m) - (U[i] + U[(i + 1) % Q.length]) / 2) > 0.03 || fine && (fine(h[0] + cx, h[1] + cz) !== f || fine(q[0] * 0.98 + m[0] * 0.02 + cx, q[1] * 0.98 + m[1] * 0.02 + cz) !== f); }
           if (bent && (size > 2.5 || f || fine && Q.some(function (q) { return fine(q[0] + cx, q[1] + cz); }))) { var s = size > 5 ? 5 : size > 2.5 ? 2.5 : size > 1 ? 1 : 0.5; cutup(Q, s, function (e) { lay(e, s); }); return; }
         }
         var at = n, y = Y - (f === 2 ? 0.1 : 0); Q.forEach(function (q, i) {
@@ -173,7 +175,9 @@
     }
     for (var gi = 0; gi < p.J.g.length; gi++) { var gg = p.J.g[gi]; if (gg[0] !== 'none') yield* piece(gg[0], gg[1] / 100, gg.slice(2)); if (gi % 24 === 23) { yield; since = performance.now(); } } yield; since = performance.now(); for (gi = 0; p.own.ground && gi < p.own.ground.length; gi++) yield* piece(p.own.ground[gi][0], p.own.ground[gi][1], [p.own.ground[gi][2]], true); for (gi = 0; p.paint && gi < p.paint.length; gi++) { yield* piece('line', p.paint[gi][1], [p.paint[gi][0]], true); if (gi % 60 === 59) yield; }
     yield; if (K.knolls) yield* K.knolls(p, cx, cz, MAT.lawn[0] * 256, vert, X);
-    if (!n) return; var buf = new ArrayBuffer(n * 12), S = new Int16Array(buf), U = new Uint16Array(buf), N = new Int8Array(buf); for (var i = 0; i < n; i++) { for (var j = 0; j < 3; j++) { S[i * 6 + j] = Math.round(V[i * 7 + j] * 64); N[i * 12 + 8 + j] = Math.round(V[i * 7 + 4 + j] * 127); } U[i * 6 + 3] = V[i * 7 + 3]; }
+    // own.over: the ground that goes on over a tunnel: { q: [x0, z0, x1, z1], h: its height, mat(x, z) }
+    if (p.own.over) { var ov = p.own.over; for (var ox = ov.q[0]; ox < ov.q[2] - 0.01; ox += 0.5) for (var oz = ov.q[1]; oz < ov.q[3] - 0.01; oz += 0.5) { var ok = MAT[ov.mat(ox + 0.25, oz + 0.25)][0] * 256, o0 = n; [[0, 0], [0, 0.5], [0.5, 0.5], [0.5, 0]].forEach(function (e) { var x = ox + e[0], z = oz + e[1], gx = ov.h(x - 0.6, z) - ov.h(x + 0.6, z), gz = ov.h(x, z - 0.6) - ov.h(x, z + 0.6), l = Math.hypot(gx, 1.2, gz); V.push(x - cx, 0.166 + ov.h(x, z), z - cz, ok, gx / l, 1.2 / l, gz / l); n++; }); X.push(o0, o0 + 1, o0 + 2, o0, o0 + 2, o0 + 3); } yield; }
+    if (!n) return; var buf = new ArrayBuffer(n * 12), S = new Int16Array(buf), U = new Uint16Array(buf), N = new Int8Array(buf); for (var i = 0; i < n; i++) { for (var j = 0; j < 3; j++) { S[i * 6 + j] = Math.round(V[i * 7 + j] * 64); N[i * 12 + 8 + j] = Math.round(V[i * 7 + 4 + j] * 127); } U[i * 6 + 3] = V[i * 7 + 3]; if (i % 5000 === 4999) yield; } yield;
     var r = Math.max(b[2] - b[0], b[3] - b[1]) / 2 + 4, m = G.ground({ v: buf, i: n > 65535 ? new Uint32Array(X) : new Uint16Array(X), n: n }, new T.Box3(new T.Vector3(-r, -4, -r), new T.Vector3(r, 24, r)));
     m.material = groundMat(); m.name = 'park ' + p.id; m.position.set(cx, 0, cz); m.updateMatrix(); C.root.add(m); m.updateMatrixWorld(true); p.ground = m; p.tris = X.length / 3;
   }
@@ -234,6 +238,7 @@
     var J = p.J, b = J.b, i, own = p.own, near = {}, F = RP.Flora, X = function (v) { return b[0] + v / 100; }, Z = function (v) { return b[1] + v / 100; };
     // street trees the City counted too stand there already
     for (var k in C.tiles) { var t = C.tiles[k], A = t.props[0]; if (A && t.x0 < b[2] && t.x0 + 256 > b[0] && t.z0 < b[3] && t.z0 + 256 > b[1]) for (i = 0; i < A.length; i += 6) near[Math.floor(A[i] / 3) + '_' + Math.floor(A[i + 2] / 3)] = 1; }
+    yield 0;
     // the real ones, where somebody has looked (tools/city/treesbin.py): in place of the map's
     var real = [], J_t = C.trees(b[0], b[1], b[2], b[3], true, function (k, x, z, H, w) { var c = p.cell(x, z); if (c >= 0 && p.R[c] !== 255) real.push([F.kinds[k] || 'elm', (x - b[0]) * 100, (z - b[1]) * 100, H * 10, w]); }) && real.length >= J.t.length * 0.2 ? yield* settle(p, real) : J.t;   // (hardly any there: the park was being rebuilt, or lies on a roof)
     function tree(a) {
@@ -305,7 +310,7 @@
   function walls(k, p) {
     var J = p.J, b = J.b, own = p.own, st = own.stone || 'pkGranite';
     p.walls.forEach(function (l) {
-      var q = l[4].map(function (v, i) { return b[i & 1] + v / 100; }), hh = l[1] / 100, y = 0.15 + l[2] / 100, kerb = l[0] === 'kerb', w = kerb ? 0.075 : hh > 1.4 ? 0.22 : 0.2; if (own.scan) { terrace(k, own.h, q, hh, w, kerb ? 'pkKerb' : own.stoneOf || st, l[3], kerb); return; } if (kerb && own.follow) y += own.h(q[0], q[1]); K.wall(k, q, y - 0.3, y + hh, w, kerb ? 'pkKerb' : st, !!l[3], kerb ? 0 : 0.05);
+      var q = l[4].map(function (v, i) { return b[i & 1] + v / 100; }), hh = l[1] / 100, y = 0.15 + l[2] / 100, kerb = l[0] === 'kerb', w = kerb ? 0.075 : hh > 1.4 ? 0.22 : 0.2; if (own.scan) { terrace(k, own.over ? own.over.h : own.h, q, hh, w, kerb ? 'pkKerb' : own.stoneOf || st, l[3], kerb); return; } if (kerb && own.follow) y += own.h(q[0], q[1]); K.wall(k, q, y - 0.3, y + hh, w, kerb ? 'pkKerb' : st, !!l[3], kerb ? 0 : 0.05);
       if (hh > 0.32) for (var i = 0; i + 3 < q.length; i += 2) { var dx = q[i + 2] - q[i], dz = q[i + 3] - q[i + 1]; k.solid(q[i] + dx / 2, q[i + 1] + dz / 2, Math.hypot(dx, dz) / 2 + w * 0.7, w, y - 0.3, y + hh, Math.atan2(-dz, dx)); }
     });
     J.s.forEach(function (s) { K.stairs(k, b[0] + s[0] / 100, b[1] + s[1] / 100, b[0] + s[2] / 100, b[1] + s[3] / 100, s[4] / 100, 0.15 + s[5] / 100, 0.15 + s[6] / 100, s[7], st); });
@@ -353,7 +358,7 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
   K.styles = function () {
     var S = RP.Landmarks.style, D = function (n, o) { S(n, Object.assign({ kind: 0 }, o)); };
     D('pkGranite', { tex: 'stone', wall: '#9a948a', rough: 0.75, jw: 1.5, jh: 0 }); D('pkSand', { tex: 'stone', wall: '#a8916b', rough: 0.85, jw: 1.4, jh: 0.5 }); D('pkPane', { tex: 'stucco', wall: '#46565f', rough: 0.07, metal: 0.75, grit: 0.05 }); D('pkNight', { tex: 'stone', wall: '#4b4c4d', rough: 0.45, jw: 1.5, jh: 0.75 }); D('pkBrickD', { tex: 'brick', wall: '#6a4e44', rough: 0.85 }); D('pkIvory', { tex: 'stucco', wall: '#cfc4a6', rough: 0.55, grit: 0.4 }); D('pkTile', { tex: 'brick', wall: '#a8814e', rough: 0.4 }); D('pkTile2', { tex: 'brick', wall: '#7e8f78', rough: 0.4 }); D('pkSeal', { tex: 'stucco', wall: '#3a2f27', rough: 0.35, grit: 0.3 }); D('pkGrit', { tex: 'stucco', wall: '#6e675b', rough: 1, grit: 1 }); D('pkPath', { tex: 'tar', wall: '#7b7871', rough: 0.95 }); D('pkRust', { tex: 'stucco', wall: '#5b3d2c', rough: 0.8, metal: 0.4, grit: 0.8 }); D('pkSleeper', { tex: 'planks', wall: '#5e4f3e', rough: 0.95 }); D('pkIvy', { tex: 'stucco', wall: '#2c4422', rough: 0.95, grit: 1 }); D('pkLawn', { tex: 'stucco', wall: '#454d28', rough: 0.95, grit: 1 }); D('pkSoil', { tex: 'stucco', wall: '#3d3226', rough: 1, grit: 1 }); D('pkRiser', { tex: 'stone', wall: '#5e5a54', rough: 0.9 }); D('pkKerb', { tex: 'stone', wall: '#8d8983', rough: 0.8, jw: 1.2 }); D('pkBrown', { tex: 'stone', wall: '#8f7355', rough: 0.85, jw: 1.2, jh: 0.45 }); D('pkPink', { tex: 'stone', wall: '#a88577', rough: 0.55, jw: 1.4 }); D('pkSchist', { tex: 'rock', wall: '#6f6a60', rough: 0.95, jw: 0.7, jh: 0.35 });
-    D('pkGraniteP', { tex: 'stone', wall: '#9a948a', rough: 0.7 }); D('pkMarble', { tex: 'stucco', wall: '#d6d0c2', rough: 0.55, grit: 0.7 }); D('pkBronze', { tex: 'stucco', wall: '#3d4a40', rough: 0.45, metal: 0.55, grit: 0.7 }); D('pkBronzeD', { tex: 'stucco', wall: '#3a3128', rough: 0.38, metal: 0.7, grit: 0.5 }); D('pkGold', { tex: 'stucco', wall: '#e0b04c', rough: 0.32, metal: 1, grit: 0.25 });
+    D('pkGraniteP', { tex: 'stone', wall: '#9a948a', rough: 0.7 }); D('pkMarble', { tex: 'stucco', wall: '#d6d0c2', rough: 0.55, grit: 0.7 }); D('pkBronze', { tex: 'stucco', wall: '#3d4a40', rough: 0.45, metal: 0.55, grit: 0.7 }); D('pkBronzeD', { tex: 'stucco', wall: '#3a3128', rough: 0.38, metal: 0.7, grit: 0.5 }); D('pkBull', { tex: 'stucco', wall: '#5f4a31', rough: 0.3, metal: 0.6, grit: 0.4 }); D('pkGold', { tex: 'stucco', wall: '#e0b04c', rough: 0.32, metal: 1, grit: 0.25 });
     D('pkGreen', { tex: 'stucco', wall: '#22412f', rough: 0.45, grit: 0.4 }); D('pkIron', { tex: 'stucco', wall: '#1c1f1e', rough: 0.5, metal: 0.3, grit: 0.4 }); D('pkWhite', { tex: 'stucco', wall: '#e6e3da', rough: 0.6, grit: 0.5 }); D('pkWood', { tex: 'planks', wall: '#8a6b4a', rough: 0.85 }); D('pkTeak', { tex: 'planks', wall: '#a08a6c', rough: 0.85 }); D('pkSlate', { tex: 'tar', wall: '#4b5054', rough: 0.8 }); D('pkCopper', { tex: 'stucco', wall: '#6f9484', rough: 0.7, grit: 0.8 }); D('pkRed', { tex: 'stucco', wall: '#8c2f27', rough: 0.5, grit: 0.4 }); D('pkCream', { tex: 'stucco', wall: '#dccfae', rough: 0.55, grit: 0.4 }); D('pkBlue', { tex: 'stucco', wall: '#3f5f7a', rough: 0.5, grit: 0.4 }); D('pkSteel', { tex: 'stucco', wall: '#a9adae', rough: 0.35, metal: 0.9, grit: 0.35 }); D('pkRedC', { tex: 'concrete', wall: '#96604f', rough: 0.85 }); D('pkConc', { tex: 'concrete', wall: '#a8a49a', rough: 0.85 }); D('pkSkate', { tex: 'concrete', wall: '#7f7d78', rough: 0.8 }); D('pkBrick', { tex: 'brick', wall: '#8a4d3b', rough: 0.9 }); D('pkNeedle', { tex: 'stone', wall: '#8f7c72', rough: 0.8, jw: 40, jh: 0 }); D('pkNeedleD', { tex: 'stone', wall: '#75645b', rough: 0.85, jw: 40, jh: 0 }); D('pkRock', { tex: 'rock', wall: '#565556', rough: 0.95 });
     S('pkGlow', { kind: 4, sp: '#e9dcc0', tex: 'stucco', wall: '#ffe2b0', glow: 2.2, grit: 0 }); S('pkGlass', { gl: '#e6f0f0', kind: 1, bay: 1.4, fh: 3, w: 1.34, h: 2.9, sill: 0.05, n: 1, mw: 0.05, dep: 0.03, px: 1, py: 1, fr: 0.03, wall: '#2b2e2c', mu: '#2b2e2c', tex: 'stucco', e: 0, bl: 0, lit: 2.5, f0: 0.1, grit: 0.3 }); S('pkWin', { kind: 1, bay: 2.2, fh: 3.2, w: 1.2, h: 2.1, sill: 0.8, px: 2, py: 2, wall: '#cfc5b1', mu: '#26332b', tex: 'stone', jw: 1.2, jh: 0.45, e: 0.4, bl: 0.1 });
   };

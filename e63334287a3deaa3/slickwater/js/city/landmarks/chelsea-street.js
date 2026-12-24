@@ -85,7 +85,7 @@
       detail: function (k) { var g = ln(k, f, side), i, j, x = g.w / 2 - 1.2; D.text(k, sub, -g.w / 2 + 0.7 + sub.length * 0.13, 5.5, 0.3, 0.26, 'neonR', { t: 0.9 }); for (i = 0; i < tyres; i++) for (j = 0; j < 3 + i % 3; j++) k.lathe(x - i * 0.75, 0.75, [[0.16, 0.14 + j * 0.2], [0.32, 0.12 + j * 0.2], [0.35, 0.22 + j * 0.2], [0.32, 0.31 + j * 0.2], [0.16, 0.29 + j * 0.2]], 9, 'cqTyre'); k.box(-g.w / 2 + 0.35, 1.3, 0.12, 1.5, 5.2, 6.4, 'cq' + (c === 'Yellow' ? 'Black' : 'Yellow'), U); k.at(); }
     });
   }
-  garage('taxiGarage', line(-1085, 1511, -840, 1511), -1, [70.8, 111.8, 7.9], 'HACK & SONS TAXI', 'Yellow', 'OFF DUTY FOREVER', 3); garage('taxiGarage2', line(-1085, 1590, -840, 1590), 1, [32, 84.8, 9.8], 'METER RUNNING TAXI CORP.', 'Yellow', 'DRIVERS WANTED', 4);
+  garage('taxiGarage2', line(-1085, 1590, -840, 1590), 1, [32, 84.8, 9.8], 'METER RUNNING TAXI CORP.', 'Yellow', 'DRIVERS WANTED', 4);
   garage('autoBody', line(-1085, 1668, -840, 1668), -1, [2.2, 67, 8.2], 'NOBODY LIKE AUTO BODY', 'Blue', 'DENTS WHILE YOU WAIT', 5); garage('flatFix', line(-1085, 1668, -840, 1668), -1, [184.6, 201.8, 8.1], 'FLAT FIXED', 'Red', 'OPEN 25 HOURS', 7);
 
   // ------------------------------------------------------------------ the art school near Third (the cinema near Eighth is in chelsea-found.js)

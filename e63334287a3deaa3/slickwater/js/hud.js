@@ -391,6 +391,7 @@
     drawMap(p, dt); beside(p, dt); patrol(dt); cls(e.stealthTag, 'on', p.stealth);
     if (H._drv !== !!p.vehicle) { H._drv = !!p.vehicle; document.body.classList.toggle('driving', H._drv); }
     speed(p.vehicle);
+    if (RP.touch) cruise(p, dt);
     if (H.ask && H.ask.time) css(e.choice.firstChild.firstChild, 'width', (M.clamp(H.ask.left / H.ask.time, 0, 1) * 100).toFixed(1) + '%');
     // ---- prompts
     if (RP.touch) {
@@ -524,6 +525,11 @@
       css(d, '--a', a + 'deg'); css(d, 'opacity', Math.sin(RP.G.time * (left < 1.2 ? 34 : 14)) > -0.35 ? '1' : '0.25'); n++;
     }
     for (i = n; i < box.children.length; i++) css(box.children[i], 'opacity', '0');
+  }
+  // on a phone, once you simply drive: the gun and "Get out" step back (they still answer a thumb). Slow down, aim, fire, or have the patrol after you, and they are back
+  function cruise(p, dt) {
+    var v = p.vehicle, s = v ? Math.abs(v.v || 0) : 0, on = !!v && !RP.Alert.level && !(RP.Police && RP.Police.level) && !p.aiming && RP.G.time - H.lastAction > 3.5 && s > (H._cr ? 5 : 8);
+    H._crT = on ? (H._crT || 0) + dt : 0; on = H._crT > 3; if (H._cr !== on) { H._cr = on; document.body.classList.toggle('cruise', on); }
   }
   // the speed: a dial of ticks, lit up to where you are; the car's health is a small car under it once it matters
   function speed(v) {
