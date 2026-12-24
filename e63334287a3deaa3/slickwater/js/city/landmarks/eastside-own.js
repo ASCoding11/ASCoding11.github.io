@@ -158,4 +158,20 @@
       k.tube([[0.1, 6.75, 0.6], [1.12, 8.1, 0.62]], 0.03, 4, 'esClockF'); V.ring(k, -1.02, 7.44, 0.42, 0.06, 0.68, 'esClockF', { n: 12, inner: false }); k.at();
     }
   });
+
+  S('esCrystal', { kind: 1, bay: 1.5, fh: 3.6, w: 1.46, h: 3.5, sill: 0.05, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.03, wall: '#8d9ba3', mu: '#a9b6bc', gl: '#c6d8e1', tex: 'stucco', bl: 0.1, e: 0, lit: 0.8, f0: 0.22, metal: 0.4, rough: 0.25, grit: 0.1 });
+
+  // ------------------------------------------------------------------ the dark tower at 23rd and Lexington (121 East 22nd, 2019): a grid of deep windows that breaks up at the corner into folded glass
+  M.ew23e122 = { body: function (k, d, q) {
+    var c = 7.5, x = 1039.9, z = 1768.3, H = 77.7, P = [993.9, z, x - c, z, x - c, z + c, x, z + c, x, 1798, 1016.8, 1798, 1016.8, 1828.7, 993.9, 1828.7], i, n = 7, R = [], s = q.s.st;
+    O.eachWall(P, function (a, b, e, f) { if (Math.abs(a - x + c) < 0.1 && Math.abs(e - x + c) < 0.1 || Math.abs(b - z - c) < 0.1 && Math.abs(f - z - c) < 0.1) return; k.wall(a, b, e, f, 0, 5.5, 'esfGlass', { fl: 1 }); k.wall(a, b, e, f, 5.5, H, s, { fl: 21 }); }); k.cap(L.wound(P), H, 'gravel'); k.parapet(L.wound(P), H, 1, q.plain);
+    for (i = 0; i <= n; i++) { var o = i % 2 ? 0.2 : 5; R.push([[x - c, H * i / n, z], [x - o, H * i / n, z + o], [x, H * i / n, z + c]]); }
+    for (i = 0; i < n; i++) { var a = R[i], b = R[i + 1]; [[a[0], a[1], b[1]], [a[0], b[1], b[0]], [a[1], a[2], b[1]], [a[2], b[2], b[1]]].forEach(function (t) { var m = L.norm(L.cross([t[1][0] - t[0][0], t[1][1] - t[0][1], t[1][2] - t[0][2]], [t[2][0] - t[0][0], t[2][1] - t[0][1], t[2][2] - t[0][2]])); if (m[0] - m[2] < 0) { t = [t[0], t[2], t[1]]; m = [-m[0], -m[1], -m[2]]; } k.poly(t, 'esCrystal', { n: m, win: true }); }); }
+    k.poly([[x - c, H, z], [x - c, H, z + c], [x, H, z + c], R[n][1]], 'gravel', { n: [0, 1, 0] }); E.solid(k, [[0, H, d.t[0][2]]], 60);
+  } };
+
+  // ------------------------------------------------------------------ 15 Union Square West: the jeweler's cast-iron arches of 1870 stand behind black glass since 2008
+  M.ewUnionsquarewest15 = { detail: function (k, d) {
+    d.s.forEach(function (s) { if (s[3] < 14) return; O.front(k, s); var n = Math.round(s[3] / 4), w = (s[3] - 1) / n; for (var i = 0; i < n; i++) for (var f = 0; f < 4; f++) { var x = -s[3] / 2 + 0.5 + (i + 0.5) * w, y = 6.6 + f * 4.7; V.ring(k, x, y + 2.6, w - 1, 0.32, 0.07, 'esfMarbP', { n: 6, inner: false }); [-1, 1].forEach(function (e) { V.slab(k, x + e * (w / 2 - 0.34) - 0.16, x + e * (w / 2 - 0.34) + 0.16, y, y + 2.6, 0.07, 'esfMarbP', { noEnds: true, top: false }); }); } });
+  } };
 })();

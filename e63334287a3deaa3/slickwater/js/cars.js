@@ -264,7 +264,11 @@
     if (_gl) return _gl; var c = document.createElement('canvas'), x = c.getContext('2d'), S = '0123456789BCDHJLMPRTVXYZ', i; c.width = 960; c.height = 64; x.fillStyle = '#000'; x.fillRect(0, 0, 960, 64); x.fillStyle = '#fff'; x.font = 'bold 74px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
     for (i = 0; i < 24; i++) { x.save(); x.translate(i * 40 + 20, 59); x.scale(Math.min(0.66, 32 / x.measureText(S[i]).width), 1); x.fillText(S[i], 0, 0); x.restore(); } _gl = new T.CanvasTexture(c); _gl.generateMipmaps = true; _gl.minFilter = T.LinearMipmapLinearFilter; return _gl;
   }
-  function material(clear) {
+  // is this place on the car's skin on its open door? uDoorA: side (1 left, -1 right), how far out the skin begins below and above the belt, the belt
+  var CUT = ['uniform vec4 uDoorA; uniform vec3 uDoorB; uniform vec2 uDoorP[14]; uniform int uDoorN, uPart;', 'int inDoor(vec3 p){ float x = p.x * uDoorA.x; if (x < mix(uDoorA.y, uDoorA.z, clamp((p.y - uDoorA.w) / (uDoorB.z - uDoorA.w), 0.0, 1.0))) return 0; if (x > uDoorB.x) return abs(p.z - uDoorB.y) < 0.5 ? 1 : 0; bool k = false; vec2 q = p.zy; int j = uDoorN - 1;',
+    ' for (int i = 0; i < 14; i++) { if (i >= uDoorN) break; vec2 a = uDoorP[i], b = uDoorP[j]; if ((a.y > q.y) != (b.y > q.y) && q.x < (b.x - a.x) * (q.y - a.y) / (b.y - a.y) + a.x) k = !k; j = i; } return k ? 1 : 0; }\n'].join('\n');
+  // (solo: one car drawn by itself, by its row, in two parts, with a door open and the door: js/doors.js says which part and where the door is)
+  function material(clear, solo) {
     var m = new T.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.035, specularIntensity: clear ? 1 : 0.5 }); m.name = clear ? 'car-glass' : 'car';
     if (clear) { m.transparent = true; m.depthWrite = false; m.clearcoat = 0; m.premultipliedAlpha = true; }
     m.onBeforeCompile = function (sh) {
@@ -275,8 +279,9 @@
         '  if (kind > 22.5) { gl_FragColor = vec4(0.0, 0.0, 0.0, vPos.w * vPos.w); }',
         '  else { al = kind > 21.5 ? 0.62 : kind > 20.5 ? 0.06 : vSurf.y; vec3 sp = totalSpecular + vec3(0.0); vec3 body = totalDiffuse * al; al = al + (1.0 - al) * fr; if (kind > 21.5) body *= 1.5; gl_FragColor = vec4(body + sp, clamp(al, 0.0, 1.0)); }'].join('\n'))
         .replace('float metalnessFactor = vSurf.y;', 'float metalnessFactor = 0.0;').replace('#include <premultiplied_alpha_fragment>', '');
+      if (solo) { Object.assign(sh.uniforms, solo); sh.vertexShader = 'uniform int uRow;\n' + sh.vertexShader.replace('int(getIndirectIndex(gl_DrawID))', 'uRow'); sh.fragmentShader = CUT + sh.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if (inDoor(vPos.xyz) != uPart) discard;'); }
     };
-    m.customProgramCacheKey = function () { return 'gbcar-' + (clear ? 'c' : 'o') + RP.R.qname; }; return m;
+    m.customProgramCacheKey = function () { return 'gbcar-' + (clear ? 'c' : 'o') + (solo ? 's' : '') + RP.R.qname; }; return m;
   }
 
   // ------------------------------------------------------------------ the pool
@@ -327,8 +332,13 @@
   C.view = function () { var c = RP.R.camera; return M.clamp(Math.tan(c.fov * Math.PI / 360) / 0.6, 0.15, 1); };
   C.lodAt = function (d, was) { var l = level(d, was), z = l > 2 && l < 4 ? C.view() : 1; return z < 0.85 ? Math.max(2, level(d * z, was)) : l; };
   function level(d, was) { var i = 0; for (; i < 4; i++) if (d < REACH[i] * (was <= i ? 1.08 : 1)) return i < 3 || d < FAR[RP.R.qname] * (was <= 3 ? 1.06 : 1) ? i : d < DOT * (RP.R.qname === 'high' ? 2 : 1) * (was <= 3.25 ? 1.06 : 1) ? 3.25 : 3.5; return 4; }
+  // for js/doors.js: a car out of the pool's hands for a moment (its wheels and its driver stay), a shape of it as a mesh of its own (the same numbers
+  // on the graphics card), and the car's stuff for such a mesh
+  C.solo = function (h, on) { h.solo = on; if (h.i >= 0) { O.setVisibleAt(h.i, h.lvl < 4 && !on); G.setVisibleAt(h.i, h.lvl <= 3 && !on); } };
+  C.piece = function (h, clear) { var b = clear ? G : O, D = GEO[h.kind], r = b.getGeometryRangeAt((clear ? D.c : D.o)[0]), g = new T.BufferGeometry(); for (var k in b.geometry.attributes) g.setAttribute(k, b.geometry.attributes[k]); g.setIndex(b.geometry.index); g.setDrawRange(r.start, r.count); g.boundingSphere = new T.Sphere(new T.Vector3(), 3 / SC); return g; };
+  C.stuff = function (clear, solo) { return material(clear, solo); }; C.SC = SC; C.skinOf = function (kind) { return GEO[kind] && GEO[kind].skin[0]; };
   C.lod = function (h, l) {
-    if (h.lvl === l) return; h.lvl = l; var D = GEO[h.kind], on = l < 4, k; if (on) { O.setGeometryIdAt(h.i, l === 3.5 ? D.dot : l > 3 ? D.far : D.o[l]); if (l <= 3) G.setGeometryIdAt(h.i, D.c[l]); } O.setVisibleAt(h.i, on); G.setVisibleAt(h.i, l <= 3);
+    if (h.lvl === l) return; h.lvl = l; var D = GEO[h.kind], on = l < 4, k; if (on) { O.setGeometryIdAt(h.i, l === 3.5 ? D.dot : l > 3 ? D.far : D.o[l]); if (l <= 3) G.setGeometryIdAt(h.i, D.c[l]); } O.setVisibleAt(h.i, on && !h.solo); G.setVisibleAt(h.i, l <= 3 && !h.solo);
     if (l < 2) {   // wheels of its own, near enough to see them turn
       if (!h.w && free.length > h.K.wheelAt.length) { h.w = h.K.wheelAt.map(function () { var i = free.pop(); O.setVisibleAt(i, true); for (k = 0; k < ROW; k++) row(i, k, 0, 0, 0, 0); return i; }); paint(h); }
       if (h.w) h.w.forEach(function (i) { O.setGeometryIdAt(i, D.w[l]); });
