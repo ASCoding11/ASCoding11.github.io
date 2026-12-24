@@ -691,5 +691,10 @@
 {"area": "midtown east", "name": "Red church door, E 55th", "at": [1477, 1.7, -808, 0, 14]},
 {"end": "add your views above this line, one a line, each with a comma"},
 {"area": "downtown", "name": "The bull and the cut stone of 26 Broadway", "at": [757, 1.7, 6232, 25, 22]},
-{"area": "downtown", "name": "25 and 29 Broadway from Bowling Green", "at": [757, 1.7, 6212, 310, 20]}
+{"area": "downtown", "name": "25 and 29 Broadway from Bowling Green", "at": [757, 1.7, 6212, 310, 20]},
+{"area": "downtown", "name": "The green kiosk beside 10 Liberty Street", "at": [1026, 1.7, 5851, 58, 8]},
+{"area": "downtown", "name": "14 White Street, seven floors on a triangle", "at": [650, 1.7, 4583, 300, 8]},
+{"area": "downtown", "name": "33 Beekman Street, brick and slate-blue metal", "at": [1040, 1.7, 5400, 175, 42]},
+{"area": "downtown", "name": "99 Washington Street, dark grey metal", "at": [520, 1.7, 6020, 45, 45]},
+{"area": "downtown", "name": "41 Broad Street, the columns over the plain foot", "at": [888, 1.7, 6112, 80, 38]}
 ]
