@@ -171,6 +171,7 @@ function seams(t, K) {
 function ground(t, K) {
   var nv = 0, ni = 0, i, j; for (i = 0; i < t.n_gC; i++) { nv += t.gC[i * 2]; ni += t.gC[i * 2 + 1]; }
   if (K) { t.gone = new Uint8Array(t.n_cX); for (i = 0; i < t.n_cX; i++) if (t.cK[i] === 0 && (t.rim.length && rimmed(t, K, t.cX[i * 4], t.cX[i * 4 + 1], t.cX[i * 4 + 2], t.cX[i * 4 + 3]) || loose(t, K, t.cX[i * 4], t.cX[i * 4 + 1], t.cX[i * 4 + 2], t.cX[i * 4 + 3]))) t.gone[i] = 1; }
+  if (K && t.stripped) { t.gone = t.gone || new Uint8Array(t.n_cX); for (i = 0; i < t.n_cX; i++) if (t.cK[i] === 0) { var mx = (t.cX[i * 4] + t.cX[i * 4 + 2]) / 64 + 256, mz = (t.cX[i * 4 + 1] + t.cX[i * 4 + 3]) / 64 + 256, on = 0; for (j = 0; j < 4; j++) { var kx = Math.floor(mx + [2, -2, 0, 0][j]), kz = Math.floor(mz + [0, 0, 2, -2][j]); if (K[kz * 512 + kx] === 0) on++; } if (on === 4) t.gone[i] = 1; } }   // (a curb with road all round it)
   var nc = t.n_cX, more = K ? seams(t, K) : []; nc += more.length / 5; nv += nc * 4; ni += nc * 6;
   var buf = new ArrayBuffer(nv * 12), I = new Int16Array(buf), U = new Uint16Array(buf), N = new Int8Array(buf), X = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), v = 0, x = 0, rv = 0, ri = 0;
   for (i = 0; i < t.n_gC; i++) {
@@ -248,6 +249,49 @@ function carried(x, z) {
   for (var d = 0; d < DECK.length; d++) for (var i = 1; i + 1 < DECK[d].length; i++) { var a = DECK[d][i], b = DECK[d][i + 1], t = (z - a[0]) / (b[0] - a[0]); if (t >= 0 && t <= 1) return x > a[1] + (b[1] - a[1]) * t && x < a[2] + (b[2] - a[2]) * t ? DECK[d][0] : 0; }
   return 0;
 }
+// GATE: houses, bridges and plazas over a road where the rule above isn't enough: [x, z of a circle, its radius, underside, 1: a wall counts too when there is road on one side of it only, 2: always, how much wider than the road the gap is on each side]. The walls that begin in it are opened only where the road runs through
+// them (`part`: piece by piece, cut after `walls` has made them) and the rest stays on the ground, as piers between the lanes. A house the City's model gives no underside gets one: its roof's own outline
+var GATE = [
+  [1834, -206, 26, 5.2], [1822, 222, 45, 5.2], [1822, 175, 45, 5.2], [1975, -1437, 45, 5.2], [2012, -1536, 40, 5.2, 0, 8], [2036, -1686, 40, 5, 1], [2053, -1738, 14, 5.2], [2068, -1857, 26, 5.2], [2065, -2017, 4.5, 5.2, 2], [2068, -2016, 45, 5.2, 1], [2038, -2084, 16, 4.6, 0, 6.5],   // the FDR Drive, from the United Nations to 71st Street
+  [2184, -3022, 45, 5.2], [1960, 1430, 20, 5.2], [2549, 2470, 30, 5.2], [2527, 2459, 30, 5.2],   // Gracie Square, Waterside, the power station's bridges
+  [-1415, -2745, 75, 3.3], [668, 5920, 30, 4.7], [194, 4840, 30, 4.8], [140, 4861, 60, 5.2, 0, 4.2], [-742, -1607, 30, 3.3]];   // the boat basin's circle, the footbridge to Trinity Church, Independence Plaza, 65th Street
+function gates(t, x0, z0) { return GATE.map(function (g) { return [g[0] - x0 - 128, g[1] - z0 - 128, g[2], g[3], g[4], g[5] || 1.2]; }).filter(function (g) { return Math.abs(g[0]) < 128 + g[2] && Math.abs(g[1]) < 128 + g[2]; }); }
+function gateAt(G, x, z) { for (var i = 0; i < G.length; i++) if ((x - G[i][0]) * (x - G[i][0]) + (z - G[i][1]) * (z - G[i][1]) < G[i][2] * G[i][2]) return G[i]; return null; }
+// (a triangle of three corners of X, 1/64 m, and a place in metres)
+function inTri(X, u, x, z) { var s = 0, e; for (e = 0; e < 3; e++) { var a = u[e] * 2, b = u[(e + 1) % 3] * 2; s += (X[b] - X[a]) * (z * 64 - X[a + 1]) - (X[b + 1] - X[a + 1]) * (x * 64 - X[a]) >= 0 ? 1 : -1; } return Math.abs(s) === 3; }
+function gated(t, K, G) {
+  var C = [], Y = [], X = [], I = [], b, k, j, i, r = 0, rv = 0, ri = 0, w = 0, more = function (A, B) { var o = new A.constructor(A.length + B.length); o.set(A); o.set(B, A.length); return o; };
+  function road(x, z) { var u = Math.floor((x + 128) * 2), v = Math.floor((z + 128) * 2); return u >= 0 && v >= 0 && u < 512 && v < 512 && K[v * 512 + u] === 0; }
+  var S = []; for (i = 0; i < t.n_sC; i++) { for (j = 0; j < t.sC[i * 2 + 1]; j += 3) S.push([rv + t.sI[ri + j], rv + t.sI[ri + j + 1], rv + t.sI[ri + j + 2], t.sY[i]]); rv += t.sC[i * 2]; ri += t.sC[i * 2 + 1]; }
+  function over(x, z) { for (var q = 0; q < S.length; q++) if (inTri(t.sX, S[q], x, z)) return S[q][3]; return 0; }
+  t.part = []; rv = ri = 0;
+  for (b = 0; b < t.n_bI; b++) {
+    var P = [], bare = 0;
+    for (j = 0; j < t.bC[b * 2]; j++, w++) {
+      if (t.wY[w * 2] > 64) continue; var a = t.wX[w * 4] / 64, c = t.wX[w * 4 + 1] / 64, dx = t.wX[w * 4 + 2] / 64 - a, dz = t.wX[w * 4 + 3] / 64 - c, l = Math.hypot(dx, dz), top = t.wY[w * 2 + 1] / 64; if (l < 0.3) continue;
+      var n = Math.ceil(l * 4), nx = dz / l * 0.8, nz = -dx / l * 0.8, from = -1, y = 0, wide = 1.2; for (i = 0; i <= n; i++) {
+        var x = a + dx * (i + 0.5) / n, z = c + dz * (i + 0.5) / n, g = i < n && gateAt(G, x, z), r1 = g && road(x + nx, z + nz), r2 = g && road(x - nx, z - nz); if (g && !(g[4] === 2 || (g[4] ? r1 || r2 : r1 && r2))) g = null;
+        if (g) { if (from < 0) { from = i; y = 0; wide = g[5]; } var u = over(x + nx, z + nz) || over(x - nx, z - nz); if (u) y = Math.max(y, u / 64); else if (!y) { y = -g[3]; } }
+        else if (from >= 0) { if (y < 0) { y = -y; bare = Math.max(bare, y); } y = Math.max(1, Math.min(y, top - 0.6)); P.push([w, from * l / n - wide, i * l / n + wide, y, l]); from = -1; }
+      }
+    }
+    P.forEach(function (p) { p[1] = p[1] < 0.6 ? 0 : p[1]; p[2] = p[2] > p[4] - 0.6 ? p[4] : p[2]; t.part.push(p); });
+    for (k = 0; k < t.bC[b * 2 + 1]; k++, r++) {   // the underside of a house that has none
+      var nv = t.rC[r * 2], ni = t.rC[r * 2 + 1]; if (bare) { C.push(nv, ni); Y.push(Math.round(Math.min(bare, t.rY[r] / 64 - 0.6) * 64)); for (i = 0; i < nv * 2; i++) X.push(t.rX[rv * 2 + i]); for (i = 0; i < ni; i++) I.push(t.rI[ri + i]); } rv += nv; ri += ni; }
+  }
+  if (C.length) { t.sC = more(t.sC, C); t.sY = more(t.sY, Y); t.sX = more(t.sX, X); t.sI = more(t.sI, I); t.n_sC += Y.length; }
+}
+// the walls' buffer with those pieces cut out of it. What is left of a wall keeps its place in the list, all other pieces go to the end, as rooms.js does it
+function cut(t, buf) {
+  if (!t.part || !t.part.length) return buf; var by = {}, extra = [], out, at; t.part.forEach(function (p) { (by[p[0]] = by[p[0]] || []).push(p); });
+  Object.keys(by).forEach(function (w) {
+    var src = buf.slice(w * 32, w * 32 + 32), L = [], s = 0, I0 = new Int16Array(src); if (!new Uint8Array(src).some(Boolean)) return;   // (a house a hand-made one stands in for)
+    by[w].forEach(function (p) { if (p[1] - s > 0.3) L.push([s, p[1], 0]); L.push([Math.max(s, p[1]), p[2], p[3]]); s = p[2]; }); var l = by[w][0][4]; if (l - s > 0.3) L.push([s, l, 0]);
+    L.map(function (q) { var c = src.slice(0), I = new Int16Array(c), U = new Uint16Array(c), B = new Uint8Array(c), e = B[29]; if (q[0] > 0) { I[0] = Math.round(I0[0] + (I0[2] - I0[0]) * q[0] / l); I[1] = Math.round(I0[1] + (I0[3] - I0[1]) * q[0] / l); U[6] = Math.min(65535, U[6] + Math.round(q[0] * 64)); e &= ~1; }
+      if (q[1] < l) { I[2] = Math.round(I0[0] + (I0[2] - I0[0]) * q[1] / l); I[3] = Math.round(I0[1] + (I0[3] - I0[1]) * q[1] / l); e &= ~2; } B[29] = e; if (q[2]) U[4] = Math.round(q[2] * 64); return B; }).forEach(function (B, i) { if (i) extra.push(B); else new Uint8Array(buf, w * 32, 32).set(B); });
+  });
+  if (!extra.length) return buf; at = buf.byteLength; out = new Uint8Array(at + extra.length * 32); out.set(new Uint8Array(buf)); extra.forEach(function (B) { out.set(B, at); at += 32; }); return out.buffer;
+}
 function lift(t, K, x0, z0) {
   var U = [], rv = 0, ri = 0, i, j, b, w = 0, D = x0 > 1700 && x0 < 1960 && z0 > -1360 && z0 < -500;
   for (i = 0; i < t.n_sC; i++) { for (j = 0; j < t.sC[i * 2 + 1]; j += 3) U.push([rv + t.sI[ri + j], rv + t.sI[ri + j + 1], rv + t.sI[ri + j + 2], t.sY[i]]); rv += t.sC[i * 2]; ri += t.sC[i * 2 + 1]; }
@@ -269,13 +313,51 @@ function lift(t, K, x0, z0) {
 
 // ------------------------------------------------------------------ what the ground is: 512 x 512, half a metre a step, the class at each (254: under a building, 255: water)
 // ground the City's map has wrong: the piece that holds a point becomes another kind [x, z, was, is]
-var RELAY = [[-845, -2137.5, 4, 1]];   // the island round 72nd Street's subway house: paved, no lawn
+var RELAY = [[-845, -2137.5, 4, 1], [2878, 3353, 8, 0], [1876, -3820, 8, 0], [1190, 5290, 8, 0], [2786, 3150, 8, 0], [1868, -3819, 8, 0], [2976, 3691, 8, 0], [2012, -1536, 8, 0], [2073, -2085, 8, 0], [2802, 3186, 8, 0], [2889, 3351, 8, 0], [2786, 3119, 8, 0], [2998, 3792, 8, 0]];   // the island round 72nd Street's subway house: paved, no lawn; and islands right across the lanes of the FDR Drive and its ramps (found by where lanes run over them): road
 function relay(t, m) {
   var ox = m.tx * 256 + 128, oz = m.tz * 256 + 128; RELAY.forEach(function (f) {
     var x = (f[0] - ox) * 64, z = (f[1] - oz) * 64, r, j, rv = 0, ri = 0; if (Math.abs(x) > 8192 || Math.abs(z) > 8192) return;
     for (r = 0; r < t.n_gC; r++) { var n = t.gC[r * 2], c = t.gC[r * 2 + 1]; if (t.gK[r * 2] === f[2]) for (j = 0; j < c; j += 3) {
       var a = (rv + t.gI[ri + j]) * 2, b = (rv + t.gI[ri + j + 1]) * 2, d = (rv + t.gI[ri + j + 2]) * 2, s = function (p, q) { return (t.gX[q] - t.gX[p]) * (z - t.gX[p + 1]) - (t.gX[q + 1] - t.gX[p + 1]) * (x - t.gX[p]) >= 0; }, u = s(a, b); if (u === s(b, d) && u === s(d, a)) { t.gK[r * 2] = f[3]; break; } }
       rv += n; ri += c; }
+  });
+}
+// a roadway the City's map doesn't show, as something lies over it: the drive's southbound side by Carl Schurz Park is under the park's promenade, and here its lanes ran over the lawn.
+// The ground along the line becomes road [half its width, x, z, x, z ...]. Curbs come by themselves (seams)
+var STRIP = [[5, 2221.7, -3281, 2222, -3289.8, 2222.5, -3301.8, 2222.9, -3313.8, 2222.8, -3337.8, 2222.4, -3361.8, 2221.1, -3385.7, 2219, -3409.6, 2216.6, -3433.5, 2213.1, -3457.3, 2209.1, -3480.9, 2206.8, -3492.7, 2203.9, -3506.5, 2197.4, -3519.7, 2191.5, -3530.2, 2185.7, -3540.7]];
+function strip(t, x0, z0) {
+  STRIP.forEach(function (L) {
+    var w = L[0], n = (L.length - 1) / 2, E = [], i, j, k, r; for (i = 0; i < n; i++) {   // both edges, mitred by the direction from the point before to the one after
+      var p = Math.max(0, i - 1) * 2 + 1, q = Math.min(n - 1, i + 1) * 2 + 1, dx = L[q] - L[p], dz = L[q + 1] - L[p + 1], l = Math.hypot(dx, dz) / w; E.push([(L[i * 2 + 1] - x0 - 128 - dz / l) * 64, (L[i * 2 + 2] - z0 - 128 + dx / l) * 64, (L[i * 2 + 1] - x0 - 128 + dz / l) * 64, (L[i * 2 + 2] - z0 - 128 - dx / l) * 64]);
+    }
+    if (!E.some(function (e) { return Math.abs(e[0]) < 9500 && Math.abs(e[1]) < 9500; })) return;
+    var C = [], KK = [], X = [], I = [], RX = [], RI = [], rv = 0, ri = 0;
+    // half: the part of a many-cornered shape on one side of a line
+    function part(P, a, b, inside) { var O = [], m = P.length, u, v; for (var h = 0; h < m; h++) { var A = P[h], B = P[(h + 1) % m]; u = (b[0] - a[0]) * (A[1] - a[1]) - (b[1] - a[1]) * (A[0] - a[0]); v = (b[0] - a[0]) * (B[1] - a[1]) - (b[1] - a[1]) * (B[0] - a[0]); if (!inside) u = -u, v = -v; if (u >= 0) O.push(A); if (u > 0 && v < 0 || u < 0 && v > 0) { var f = u / (u - v); O.push([A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f]); } } return O.length > 2 ? O : null; }
+    function put(P, V, J) { var M = V.known || (V.known = new Map()), h, o = P.map(function (c) { var x = Math.round(c[0]), z = Math.round(c[1]), k = x * 65536 + z, v = M.get(k); if (v == null) { M.set(k, v = V.length / 2); V.push(x, z); } return v; }); for (h = 2; h < o.length; h++) if (o[0] !== o[h - 1] && o[h] !== o[h - 1] && o[0] !== o[h]) J.push(o[0], o[h - 1], o[h]); }
+    var quads = []; for (i = 0; i < n - 1; i++) quads.push([[E[i][0], E[i][1]], [E[i + 1][0], E[i + 1][1]], [E[i + 1][2], E[i + 1][3]], [E[i][2], E[i][3]]]);
+    quads.forEach(function (q) { var s = 0; for (var h = 0; h < 4; h++) { var a = q[h], b = q[(h + 1) % 4]; s += a[0] * b[1] - b[0] * a[1]; } if (s < 0) q.reverse(); });
+    for (r = 0; r < t.n_gC; r++) {
+      var nv = t.gC[r * 2], ni = t.gC[r * 2 + 1], kd = t.gK[r * 2], V = [], J = [], any = false;
+      for (j = 0; kd !== 0 && kd !== 8 && j < ni; j += 3) {
+        var T = [0, 1, 2].map(function (h) { var a = (rv + t.gI[ri + j + h]) * 2; return [t.gX[a], t.gX[a + 1]]; }), F = [T], cut = false;
+        quads.forEach(function (q) {
+          var G = []; F.forEach(function (P) {
+            var z1 = 1e9, z2 = -1e9, y1 = 1e9, y2 = -1e9; P.forEach(function (c) { z1 = Math.min(z1, c[1]); z2 = Math.max(z2, c[1]); y1 = Math.min(y1, c[0]); y2 = Math.max(y2, c[0]); });
+            if (q.every(function (c) { return c[1] <= z1; }) || q.every(function (c) { return c[1] >= z2; }) || q.every(function (c) { return c[0] <= y1; }) || q.every(function (c) { return c[0] >= y2; })) { G.push(P); return; }
+            var In = P, Out = []; for (var h = 0; h < 4 && In; h++) { var o = part(In, q[h], q[(h + 1) % 4], false); In = part(In, q[h], q[(h + 1) % 4], true); if (o) Out.push(o); }
+            if (!In) { G.push(P); return; } cut = true; put(In, RX, RI); Out.forEach(function (o) { G.push(o); });
+          }); F = G;
+        });
+        if (cut) any = true; F.forEach(function (P) { put(P, V, J); });
+      }
+      if (any) { if (V.length) { C.push(V.length / 2, J.length); KK.push(kd, t.gK[r * 2 + 1]); X.push(V); I.push(J); } }
+      else { C.push(nv, ni); KK.push(kd, t.gK[r * 2 + 1]); X.push(t.gX.subarray(rv * 2, (rv + nv) * 2)); I.push(t.gI.subarray(ri, ri + ni)); }
+      rv += nv; ri += ni;
+    }
+    if (!RI.length) return; C.push(RX.length / 2, RI.length); KK.push(0, 0); X.push(RX); I.push(RI); t.stripped = true;
+    function all(A, Type) { var m = 0, o; A.forEach(function (a) { m += a.length; }); o = new Type(m); m = 0; A.forEach(function (a) { o.set(a, m); m += a.length; }); return o; }
+    t.gC = new t.gC.constructor(C.length); t.gC.set(C); t.gK = new t.gK.constructor(KK); t.gX = all(X, t.gX.constructor); t.gI = all(I, t.gI.constructor); t.n_gC = C.length / 2;
   });
 }
 // islands that are only paint (flat.js, [x, z, degrees, how] each): the ground there lies level with the road and has no curb. What the ground
@@ -464,8 +546,8 @@ self.onmessage = function (ev) {
   var m = ev.data; if (m.far) { far(m); return; }
   if (m.file) { fetch(m.file).then(function (r) { if (!r.ok) throw 0; return gunzip(r); }).then(function (b) { self.postMessage({ id: m.id, buf: b }, [b]); }, function () { self.postMessage({ id: m.id, buf: null }); }); return; }
   fetch(m.url).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + m.url); return gunzip(r); }).then(function (buf) {
-    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G, M = marks(t), P = props(t, ox, oz), H, K; relay(t, m); var pnt = painted(t, m); repaint(t, m.seen); if (m.trees) P[0] = grown(m.trees, ox, oz);
-    m.skip = skipped(t, m); K = kinds(t); if (!m.far) lift(t, K, m.tx * 256, m.tz * 256); W = walls(t, m); R = roofs(t, m); H = heights(t, m); K = solid(K, H.h, H.cut); G = ground(t, K);
+    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G, M = marks(t), P = props(t, ox, oz), H, K; relay(t, m); strip(t, m.tx * 256, m.tz * 256); var pnt = painted(t, m); repaint(t, m.seen); if (m.trees) P[0] = grown(m.trees, ox, oz);
+    m.skip = skipped(t, m); K = kinds(t); if (!m.far) { lift(t, K, m.tx * 256, m.tz * 256); var GT = gates(t, m.tx * 256, m.tz * 256); if (GT.length) gated(t, K, GT); } W = cut(t, walls(t, m)); R = roofs(t, m); H = heights(t, m); K = solid(K, H.h, H.cut); G = ground(t, K);
     ashore(t, K, P, ox - 128, oz - 128);
     var bld = new Uint8Array(t.bI), msg = { id: m.id, real: !!m.trees, tops: tops(t, m, ox, oz), walls: W, roofs: R, ground: G, marks: M, h: H.h, hf: H.f, own: H.own, from: H.from, kinds: K, low: t.low || null, painted: pnt, props: P, txt: t.txt, nb: t.n_bI, bI: bld, bC: t.bC, bH: t.bH };
     var tr = [W, R.v, R.i.buffer, G.v, G.i.buffer, M.v, M.i.buffer, H.h.buffer, H.f.buffer, H.own.buffer, K.buffer, bld.buffer, t.bC.buffer, t.bH.buffer]; for (var k in P) tr.push(P[k].buffer); if (t.low) tr.push(t.low.buffer); if (pnt) tr.push(pnt.buffer);

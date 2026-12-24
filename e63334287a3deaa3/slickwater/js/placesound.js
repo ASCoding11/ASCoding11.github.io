@@ -34,10 +34,13 @@
     fountain: ['fountain', 75, 0.85, 7, 1, 0, function (f) { return 1; }], falls: ['falls', 90, 0.9, 9, 0, 0, function () { return 1; }], slip: ['lapping', 55, 0.8, 8, 0, 0, function () { return 1; }],
     buckets: ['buckets', 120, 0.75, 9, 0.6, 13, function (f) { S.drummer.on = day(f, 11, 23) && t % 100 < 62; return S.drummer.on ? 1 : 0; }], hoof: ['hoof', 55, 0.5, 6, 0.4, 0, function (f) { return day(f, 9, 22) && t % 70 < 26 ? 1 : 0; }]
   };
+  // the memorial's two pools (js/city/parks/memorial.js): fifty-five metres a side, and the water comes down all four. It is heard from the edge nearest to you, not from the middle
+  var POOL = [[396.8, 5549.2, 451.8, 5604.2], [463.3, 5651.4, 519.2, 5707.4]]; S.edge = function (q, x, z) { var a = Math.max(q[0], Math.min(q[2], x)), b = Math.max(q[1], Math.min(q[3], z)); if (a === x && b === z) { var m = [x - q[0], q[2] - x, z - q[1], q[3] - z], w = m.indexOf(Math.min.apply(null, m)); if (w === 0) a = q[0]; else if (w === 1) a = q[2]; else if (w === 2) b = q[1]; else b = q[3]; } return { x: a, z: b, d: dist(x, z, a, b) }; };
+  function pools(x, y, z, n) { for (var i = 0; i < 2; i++) { var e = S.edge(POOL[i], x, z); if (e.d > 160) continue; ready('falls'); if (e.d < 110) n = put(n, 'pool' + i, 'falls', e.x, y > 30 ? 0 : -2.5, e.z, GOES.falls, 1.15 * Math.min(1, (110 - e.d) / 55), e.d); } return n; }
   var best = [null, null], cand = [];
   function goes(x, y, z, f) {
     var n = 0, k, G, L, i, d, v, c, j; for (k in GOES) {
-      G = GOES[k]; L = P[k]; for (i = 0; i < L.length; i += 3) { d = dist(x, z, L[i], L[i + 1]); if (d > G[1] * 1.6) continue; ready(G[0]); if (d > G[1]) continue; v = G[2] * G[6](f) * Math.min(1, L[i + 2]) * Math.min(1, (G[1] - d) / (G[1] * 0.4)); if (G[5] && !S.seen[k]) v *= Math.max(0, Math.min(1, (d - G[5]) / 8)); if (v > 0.02) n = put(n, k + i, G[0], L[i], y > 30 ? 0 : null, L[i + 1], G, v, d); }
+      G = GOES[k]; L = P[k]; if (k === 'falls') n = pools(x, y, z, n); for (i = 0; i < L.length; i += 3) { if (k === 'falls' && L[i + 1] > 5000) continue; d = dist(x, z, L[i], L[i + 1]); if (d > G[1] * 1.6) continue; ready(G[0]); if (d > G[1]) continue; v = G[2] * G[6](f) * Math.min(1, L[i + 2]) * Math.min(1, (G[1] - d) / (G[1] * 0.4)); if (G[5] && !S.seen[k]) v *= Math.max(0, Math.min(1, (d - G[5]) / 8)); if (v > 0.02) n = put(n, k + i, G[0], L[i], y > 30 ? 0 : null, L[i + 1], G, v, d); }
     }
     // steam: from the city's own stacks
     var C = RP.City, T = C && C.at && C.at(x, z), q = T && T.stSteam, b = 26, bi = -1; if (q) for (i = 0; i < q.length; i += 3) { d = dist(x, z, q[i], q[i + 2]); if (d < b) { b = d; bi = i; } } if (bi >= 0 && ready('steam')) n = put(n, 'steam' + bi, 'steam', q[bi], q[bi + 1], q[bi + 2], STEAM, 0.35 * Math.min(1, (26 - b) / 10), b);

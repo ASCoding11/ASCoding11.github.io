@@ -59,7 +59,7 @@
     step: function (dt) {
       var p = RP.G.player, k; if (O.door && Math.hypot(p.pos.x - O.door.x, p.pos.z - O.door.z) > 75) drop();
       if (job) { go(job, 90); if (job.is) { if (job.is === 'shut' && !O.door) { var d = place(job); if (d) build(d); } job = null; } return; }
-      if ((wait -= dt) > 0) return; wait = 0.5; if (p.vehicle || O.door || !p.onGround) return; k = C.kind(p.pos.x, p.pos.z); if (k < 3 || k > 17 || p.pos.y > C.floor(p.pos.x, p.pos.z) + 1) return;
+      if ((wait -= dt) > 0) return; wait = 0.5; if (p.vehicle || O.door || !p.onGround) return; k = C.kind(p.pos.x, p.pos.z); if (k < 3 || k > 17 || RP.RailCut && RP.RailCut.at(p.pos.x, p.pos.z) || p.pos.y > C.floor(p.pos.x, p.pos.z) + 1) return;
       if (from && Math.hypot(p.pos.x - from.x, p.pos.z - from.z) < 7) return; from = { x: p.pos.x, z: p.pos.z }; if (!high(p.pos.x, p.pos.z)) job = begin(p.pos.x, p.pos.z);
     } });
 })();

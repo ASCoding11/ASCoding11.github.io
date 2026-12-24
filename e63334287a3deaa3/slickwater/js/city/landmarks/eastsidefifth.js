@@ -1,5 +1,5 @@
 /*
- * The East Side's third list: the east side of Fifth Avenue from 34th to 42nd Street, the south side of 14th, and what the second list left. A line each, read as eastsidetowers.js is (how: top of
+ * The East Side's third list: the east side of Fifth Avenue from 34th to 42nd Street, and what the second list left. A line each, read as eastsidetowers.js is (how: top of
  * eastside.js); outlines in eastsidedata3.js. By hand: the library at 40th with its green roof. Colours are from the State's photos from the air where a wall shows; see credits/eastside.md.
  */
 (function () {
@@ -14,8 +14,7 @@
     enX437: 'l cream S | Show 5.4 | beaux', en39e322: 'k red DSD | Rust 4.6 | crown=.8 belt=1', enX435: 'l terra S | Show 5.4 | beaux', enX433: 'l ash W | Iron 5 | plain', en38e24: 'k buff S | Lime 5 | crown=.8 belt=1',
     enX415: 'l lime W | Show 6 | beaux', en37e13: 'l lime S | Show 5 | beaux', enX411: 'l cream V | Show 6 | beaux', enX391: 'l terra S | Show 5.4 | beaux', enX389: 'l tan V | Show 6 | round', en707z700: 'k buff S | Lime 5 | crown=.8 belt=2,-2 f=12',
     enX385: 'l lime V | Show 5.4 | beaux', enSecond655: 'k red S | Rust 4.6 | f=8', en35e1: 'k salmon W | Lime 8 | fresh flats', enX373: 'l lime S | Show 5.4 | beaux', en35e150: 'k cream SDS | Lime 5 | crown=.8 belt=1,-2', enFirst: 'k #978a7c P | Rust 1 | blank bare noshops f=6',
-    en644z1332: 'k red SDS | Lime 5 | crown=1 belt=2,-2 f=16', en1240z2481: 'g #8c999f #6d7a80 #cdd9de | Glass 6 | flats f=20', en747z2487: 'k pale DND | Glass 6 | fresh f=16', en1066z2488: 'g #7e8f98 #6a7b84 #c4d6de #b9c3c7 | Glass 7 | office f=21',
-    en1475z2490: 'k white WSW | Gran 4.6 | f=14', en1124z2497: 'k #a98a6c WS | Lime 7 | fresh f=19', en1029z2501: 'k salmon DS | Lime 7 | fresh f=18'
+    en644z1332: 'k red SDS | Lime 5 | crown=1 belt=2,-2 f=16'
   });
   S('esHat', { kind: 0, tex: 'stucco', wall: '#86a89f', metal: 0.3, rough: 0.45, jw: 0.75, jh: 40, grit: 0.2 });
   O.more.enX453 = { shell: function (k) {
