@@ -322,7 +322,13 @@
 
     // ------------------------------------------------------------------ the last step: what this browser makes of it
     var gawp = null, push = { x: 0, z: 0 }, box = { x: 0, z: 0 }, LANE = 0.2;
-    function step(dt, me, radius) {
+    // will: which way the player wants to go, m/s. Whoever stands or walks in that way steps to one side, and to the other if there is no room there
+    function aside(p, dx, dz, d, will, dt) {
+      var go = will ? Math.sqrt(will.x * will.x + will.z * will.z) : 0, nx, nz; if (go < 0.4 || p.sit > 0.1 || p.seated || p.ctl || (dx * will.x + dz * will.z) / (d * go) < 0.3) { p.press = 0; return; }
+      nx = -will.z / go; nz = will.x / go; if (!p.press) p.way = dx * nx + dz * nz < 0 ? -1 : 1; p.press = (p.press || 0) + dt; if (p.press > 1) { p.press = 0.01; p.way = -p.way; }
+      p.ox += nx * p.way * dt * 2.6; p.oz += nz * p.way * dt * 2.6;
+    }
+    function step(dt, me, radius, will) {
       if (tock && dt > 0) { d = tock(); if (d > time + 1 || d < time - 2) people.forEach(function (q) { q.live = false; }); time = d < time - 2 ? time : Math.max(time, d); } else time += dt;
       if (c.wild > 0) c.wild -= dt; plan(time); if (dt > 0) { plan(time + 5, 1); floor.warm(0.6); }
       var i, j, p, q, w, x, z, dx, dz, d, r, k, s, live, wx, wz, seat; push.x = push.z = 0;
@@ -345,7 +351,7 @@
           }
           if (p.walk) dodge(p, q, dt); if (q.walk) dodge(q, p, dt);
         }
-        dx = p.x - me.x; dz = p.z - me.z; d = Math.sqrt(dx * dx + dz * dz) || 0.01; r = RAD + radius;
+        dx = p.x - me.x; dz = p.z - me.z; d = Math.sqrt(dx * dx + dz * dz) || 0.01; r = RAD + radius; if (d < r + 0.12) aside(p, dx, dz, d, will, dt); else p.press = 0;
         if (d < r) {                                   // the player: whoever is walking or standing gives way a little, whoever sits does not
           s = p.sit > 0.1 || p.ctl ? 0 : p.walk ? 0.6 : 0.3; k = r - d; push.x -= dx / d * k * (1 - s); push.z -= dz / d * k * (1 - s); p.ox += dx / d * k * s; p.oz += dz / d * k * s;
         } else if (p.walk) dodge(p, me, dt);

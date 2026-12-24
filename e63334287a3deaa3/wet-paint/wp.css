@@ -483,3 +483,6 @@ body.touch .legend{display:contents}body.touch .legend .game{order:-1;grid-colum
 /* a message while the prompt is up: the prompt goes down out of its way */
 @media (max-height:365px) and (max-width:760px){body.touch #toast.on~#do,body:has(.files:not([hidden])):not(:has(#label.on)) #toast.on~#do{bottom:calc(6px + env(safe-area-inset-bottom,0px))}}
 @media (max-height:345px) and (max-width:620px){body.touch.doing:has(.files:not([hidden])) #toast{padding:3px 14px;top:calc(var(--hud,150px) + 3px)}body.touch #toast.on~#do{padding-top:6px;padding-bottom:9px}}
+/* never wider than the screen: in Spanish the buttons at the top of the card pushed it out on the smallest phone held sideways */
+#jobCard{grid-template-columns:minmax(0,1fr)}#jobCard .paper{justify-self:center}
+@media (max-width:620px) and (max-height:520px){#jobCard header{gap:8px}#jobCard header #sides button,#jobCard header [data-mute]{padding:0 11px}#jobCard .lng{gap:5px}#jobCard .lng button{padding-left:9px;padding-right:9px}}
