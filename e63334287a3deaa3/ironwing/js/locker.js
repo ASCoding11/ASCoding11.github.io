@@ -494,6 +494,7 @@
 @media (max-width:900px) and (orientation:landscape),(max-height:460px){#lkPanel{right:calc(8px + env(safe-area-inset-right,0px));top:calc(8px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));width:48vw;padding:8px 10px}
   #lkPanel .hd{margin-bottom:0}#lkPanel h2{font-size:20px}#lkPanel .hd .btn{padding:3px 12px;min-height:36px}#lkTabs{margin-bottom:6px}#lkTabs button{font-size:14px;padding:4px 2px;min-height:36px}#lkList{grid-template-columns:repeat(4,1fr);gap:5px}.lk{padding:4px 5px}.lk b,.lk small{font-size:12px}
   #lkAct{margin-top:6px;padding-top:6px}#lkAct>*+*{margin-top:4px}#lkAct h3{font-size:16px}#lkAct p,#lkAct a{font-size:14px;line-height:1.15}#lkAct .btn{font-size:15px;padding:4px 12px;min-height:36px}#lkKind{left:calc(8px + env(safe-area-inset-left,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px))}#lkKind .btn{padding:4px 10px;font-size:14px;min-height:38px}#lkHint{left:calc(12px + env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));font-size:13px}}
+@media (max-height:340px){#lkList{grid-template-columns:repeat(3,1fr)}}
 @media (orientation:portrait){#lkPanel{left:0;right:0;top:auto;bottom:0;width:auto;height:56%;border-width:1px 0 0;padding:12px calc(14px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))}#lkKind{left:12px;bottom:calc(56% + 10px)}#lkKind .btn{padding:5px 12px;font-size:15px}#lkHint{left:14px}}`;
   const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   let built = false, tab = 'camo', sel = null, cam = null, yaw = 0, tilt = 0, back = 'title', lastMood = null;
@@ -518,7 +519,7 @@
   const NOTECSS = '#lkNote{display:flex;align-items:center;gap:6px;border-left:3px solid var(--brass);padding:0 0 0 12px;margin:0 0 12px;font-size:16px;color:var(--ink-dim)}#lkNote span{flex:1 1 auto}#lkNote button{background:none;border:0;padding:6px 10px;min-height:36px;font-weight:600;color:var(--brass)}#lkNote button.x{color:var(--ink-dim)}';
   function button(show) {
     let b = $('mLocker'); if (!show) { if (b) b.remove(); return; } if (b) return;
-    b = mk('button', 'mi', 'Locker'); b.id = 'mLocker'; if (!$('lkFit')) { const f = mk('style', '', NOTECSS + '@media (min-height:461px) and (max-height:860px){#title .col{gap:13px}#title .mi{padding-top:5px;padding-bottom:5px}}'); f.id = 'lkFit'; document.head.appendChild(f); }      // (one more line on the title: a laptop still shows them all)
+    b = mk('button', 'mi', 'Locker'); b.id = 'mLocker'; if (!$('lkFit')) { const f = mk('style', '', NOTECSS + '@media (min-height:461px) and (max-height:860px){#title .col{gap:13px}#title .mi{padding-top:5px;padding-bottom:5px}}@media (max-height:460px){#title .menu.six.more .mi.pri{grid-column:auto}}'); f.id = 'lkFit'; document.head.appendChild(f); }      // (one more line on the title: a laptop still shows them all)
     b.onclick = () => { IW.audio.click(); open('title'); };
     const s = document.querySelector('#title [data-go="settings"]'); s.parentNode.insertBefore(b, s);
   }
