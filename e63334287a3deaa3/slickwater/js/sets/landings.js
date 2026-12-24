@@ -1,6 +1,7 @@
 /*
  * The working edge of the rivers: the ferry landings (all shut: the game ends at the water) and the old piers of which only the posts are left.
- *   sets 'ferryWall', 'ferry34', 'ferry20', 'ferryCove', 'ferry39'    a barge on four steel posts, its roof, a gangway with a locked gate, a ferry of our own drawing alongside
+ *   sets 'ferryHook', 'ferry20'                 the wide barges at Corlears Hook and Stuyvesant Cove, which the map has as land (the one at East 34th Street is East Side's)
+ *   sets 'ferryWall', 'ferryCove', 'ferry39'    a barge on four steel posts, its roof, a gangway with a locked gate, a ferry of our own drawing alongside
  *   sets 'posts0' ...                                                 rows of rotten pilings standing in the water
  * In a landing's own frame the quay's edge is z = 0 and +z goes out over the water; heights are from the quay (0.15), the water is at W.
  */
@@ -40,7 +41,7 @@
   var FN = '"Helvetica Neue", Arial, sans-serif'; function text(c, s, x, y, size, col, max, w) { c.font = (w || 700) + ' ' + size + 'px ' + FN; c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y, max); }
   Y.pic('noboats', 200, 150, function (c, w, h) { c.fillStyle = '#efe9d8'; c.fillRect(0, 0, w, h); c.fillStyle = '#a3271d'; c.fillRect(0, 0, w, 40); text(c, 'NO BOATS TODAY', w / 2, 21, 21, '#efe9d8', 188); ['The river is closed.', 'Yes, all of it.', 'Try again tomorrow.'].forEach(function (s, i) { text(c, s, w / 2, 64 + i * 27, 18, '#222', 184, 600); }); });
   //            x, z, yaw out over the water, what its board says, with a boat or not
-  var ALL = { ferryWall: [1343.6, 6180, 1.196, 'WALL STREET', 1], ferry34: [1823.9, 850, 1.598, 'EAST 34TH STREET', 1], ferry20: [2256.6, 1998, 2.248, 'EAST 20TH STREET', 0], ferryCove: [-109.7, 5290, -1.212, 'BATTERY PARK CITY', 1], ferry39: [-1502.4, 488, -PI / 2, 'WEST 39TH STREET', 1] };
+  var ALL = { ferryWall: [1343.6, 6180, 1.196, 'WALL STREET', 1], ferryCove: [-109.7, 5290, -1.212, 'BATTERY PARK CITY', 1], ferry39: [-1502.4, 488, -PI / 2, 'WEST 39TH STREET', 1] };
   Object.keys(ALL).forEach(function (n, i) {
     var o = ALL[n]; Y.pic(n, 420, 52, function (c, w, h) { c.fillStyle = '#1d4d7c'; c.fillRect(0, 0, w, h); text(c, 'HARBOR FERRY', 98, 27, 23, '#f0eee6', 180); c.fillStyle = '#d9a21b'; c.fillRect(200, 9, 3, h - 18); text(c, o[3], 310, 27, 21, '#f0eee6', 200); });
     RP.Sets.define(n, { x: o[0], z: o[1], yaw: o[2], y: 0.15, r: 30, area: [[-5, -5], [5, -5], [5, 2], [-5, 2]], clear: [[-5, -4], [5, -4], [5, 1], [-5, 1]], spots: { quay: [0, -9, 0] },
@@ -67,18 +68,22 @@
     var L = 24.6, n = d ? 6 : 16, i; box(g, 0, -0.22, L / 2, 4.3, 0.46, L, sc(mk.GALV, 0.72), 'galv'); [-2.1, 2.1].forEach(function (x) { [[0.08, 0.1], [1.35, 0.07]].forEach(function (r) { bar(g, [x, r[0], 0], [x, r[0], L], r[1], d ? 4 : 7, WH, 'paint'); }); for (i = 0; i <= n; i++) { var z = L * i / n, z1 = L * (i + 1) / n; bar(g, [x, 0, z], [x, 1.35, z], 0.045, 4, WH, 'paint'); if (i < n) bar(g, [x, i % 2 ? 1.35 : 0.08, z], [x, i % 2 ? 0.08 : 1.35, z1], 0.035, 4, WH, 'paint'); } });
     if (!d) for (i = 1; i < 24; i++) box(g, 0, 0.018, i, 4.0, 0.012, 0.06, sc(ST, 0.6), 'steel');
   }; }), [60, 420], { rad: 13, cy: 0.5, cast: 1 });
-  Y.pic('ferryHook', 420, 52, function (c, w, h) { c.fillStyle = '#1d4d7c'; c.fillRect(0, 0, w, h); text(c, 'HARBOR FERRY', 98, 27, 23, '#f0eee6', 180); c.fillStyle = '#d9a21b'; c.fillRect(200, 9, 3, h - 18); text(c, 'CORLEARS HOOK', 310, 27, 21, '#f0eee6', 200); });
-  var HOOK = [[-2.5, -8], [6.1, -8], [6.1, 0.4], [4.8, 0.4], [4.8, 24], [19.5, 24], [19.5, 39], [-15, 39], [-15, 24], [-1.2, 24], [-1.2, 0.4], [-2.5, 0.4]];
-  RP.Sets.define('ferryHook', { x: 3020.5, z: 4351, yaw: 0.59, y: 0.15, r: 42, area: HOOK, clear: HOOK, spots: { quay: [1.8, -9, 0] }, build: function (L) {
-    L.add('ferrygate', 1.8, -0.3, 0); L.sign('ferryHook', 1.8, 2.9, -0.42, 6.7, 0.83, PI); L.sign('ferryHook', 1.8, 2.9, -0.18, 6.7, 0.83, 0); L.sign('noboats', 1.05, 0.95, -0.37, 1.0, 0.75, PI); [-1.95, 5.55].forEach(function (x) { L.add('jersey', x, -0.3, 0); });
-    L.add('hookway', 1.8, 1.2, 0, { solid: false }); L.add('hookbarge', 2.4, 31.2, 0, { solid: false }); L.add('ferryboat', 5, 41.6, PI / 2, { y: W });
-    L.solid({ x: 2.4, z: 31.2, hx: 15.5, hz: 6, y0: -2.2, y1: 0.03, mat: 'metal', deck: true }); L.solid({ x: 1.8, z: 13.5, hx: 2.15, hz: 12.3, y0: -0.4, y1: 0.03, mat: 'metal', deck: true });
-  } });
+  // [x, z, yaw out, what its board says, where the gangway runs (x), how many lengths of it, the barge's middle x, z]
+  var WIDE = { ferryHook: [3020.5, 4351, 0.59, 'CORLEARS HOOK', 1.8, 1, 2.4, 31.2], ferry20: [2286, 2034, 2.28, 'EAST 20TH STREET', -2.6, 2, -3.3, 57.3] };
+  Object.keys(WIDE).forEach(function (n) {
+    var o = WIDE[n], g = o[4], bx = o[6], bz = o[7], q = bz - 7.2, H = [[g - 4.3, -8], [g + 4.3, -8], [g + 4.3, 0.4], [g + 3, 0.4], [g + 3, q], [bx + 17, q], [bx + 17, bz + 7.8], [bx - 17, bz + 7.8], [bx - 17, q], [g - 3, q], [g - 3, 0.4], [g - 4.3, 0.4]];
+    Y.pic(n, 420, 52, function (c, w, h) { c.fillStyle = '#1d4d7c'; c.fillRect(0, 0, w, h); text(c, 'HARBOR FERRY', 98, 27, 23, '#f0eee6', 180); c.fillStyle = '#d9a21b'; c.fillRect(200, 9, 3, h - 18); text(c, o[3], 310, 27, 21, '#f0eee6', 200); });
+    RP.Sets.define(n, { x: o[0], z: o[1], yaw: o[2], y: 0.15, r: bz + 14, area: H, clear: H, spots: { quay: [g, -9, 0] }, build: function (L) {
+      L.add('ferrygate', g, -0.3, 0); L.sign(n, g, 2.9, -0.42, 6.7, 0.83, PI); L.sign(n, g, 2.9, -0.18, 6.7, 0.83, 0); L.sign('noboats', g - 0.75, 0.95, -0.37, 1.0, 0.75, PI); [-3.75, 3.75].forEach(function (x) { L.add('jersey', g + x, -0.3, 0); });
+      for (var i = 0; i < o[5]; i++) L.add('hookway', g, 1.2 + i * 24.6, 0, { solid: false }); L.add('hookbarge', bx, bz, 0, { solid: false }); L.add('ferryboat', bx + 2.6, bz + 10.4, PI / 2, { y: W });
+      L.solid({ x: bx, z: bz, hx: 15.5, hz: 6, y0: -2.2, y1: 0.03, mat: 'metal', deck: true }); L.solid({ x: g, z: 1.2 + o[5] * 12.3, hx: 2.15, hz: o[5] * 12.3, y0: -0.4, y1: 0.03, mat: 'metal', deck: true });
+    } });
+  });
   if (RP.Parks && RP.Parks.add) RP.Parks.add('shore15', { noLine: function () { return true; } });   // (the map's railing round the barge would stand between it and the boat)
 
   // the lamps under a barge's roof light the deck at night: they join their tile's street lamps (night.js reads x, y, z, 2)
   RP.sys.add('landings', { order: 41, init: function () { RP.City.on('tile', function (t) {
-    var l = [], k, o, q; o = RP.Sets.get('ferryHook'); [-4.6, 9.4].forEach(function (u) { var p = RP.Sets.place(o, [u, 31.2]); if (Math.floor(p.x / 256) * 256 === t.x0 && Math.floor(p.z / 256) * 256 === t.z0) l.push(p.x, 2.9, p.z, 2); }); for (k in ALL) { o = RP.Sets.get(k); [-7, 7].forEach(function (u) { var p = RP.Sets.place(o, [u, 16.6]); if (Math.floor(p.x / 256) * 256 === t.x0 && Math.floor(p.z / 256) * 256 === t.z0) l.push(p.x, 2.0, p.z, 2); }); }
+    var l = [], k, o, q; for (k in WIDE) { o = RP.Sets.get(k); [-7, 7].forEach(function (u) { var p = RP.Sets.place(o, [WIDE[k][6] + u, WIDE[k][7]]); if (Math.floor(p.x / 256) * 256 === t.x0 && Math.floor(p.z / 256) * 256 === t.z0) l.push(p.x, 2.9, p.z, 2); }); } for (k in ALL) { o = RP.Sets.get(k); [-7, 7].forEach(function (u) { var p = RP.Sets.place(o, [u, 16.6]); if (Math.floor(p.x / 256) * 256 === t.x0 && Math.floor(p.z / 256) * 256 === t.z0) l.push(p.x, 2.0, p.z, 2); }); }
     if (l.length) { o = t.stLamps || []; q = new Float32Array(o.length + l.length); q.set(o); q.set(l, o.length); t.stLamps = q; }
   }); } });
 
