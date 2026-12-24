@@ -145,6 +145,7 @@
       city/landmarks/villageblocksdata
       city/landmarks/villagecolours
       city/landmarks/midwest-blocks
+      city/landmarks/midwest13
       city/landmarks/midwest7
       city/landmarks/chelsea-lofts
       city/landmarks/midwest-cakes
