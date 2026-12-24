@@ -21,14 +21,17 @@
   C.quake = function (p, r) { var d = C.pos.distanceTo(p); C.shake(M.sat(1.25 - d / (r * 7)) * M.clamp(r / 7, .25, .9)); };
   C.snap = function (yaw, pitch) { if (yaw != null) C.yaw = yaw; if (pitch != null) C.pitch = pitch; lag.x.x = lag.y.x = lag.z.x = lag.x.v = lag.y.v = lag.z.v = 0; hold = 1; roll = 0; };
   C.dirs = function () { var cp = Math.cos(C.pitch); C.fwd.set(Math.sin(C.yaw) * cp, Math.sin(C.pitch), Math.cos(C.yaw) * cp); C.right.set(-Math.cos(C.yaw), 0, Math.sin(C.yaw)); C.up.crossVectors(C.right, C.fwd); };
-  C.turn = function (look) { if (!C.free) return; var k = C.look; C.yaw = M.wrap(C.yaw - look.x * k); C.pitch = M.clamp(C.pitch - look.y * k, -1.45, 1.40); C.dirs(); };
+  // face(p): the view swings round to a place by itself (GB.Hud.where), unless the player looks somewhere
+  var to = null, toT = 0; C.face = function (p) { to = p; toT = .9; };
+  C.turn = function (look) { if (!C.free) return; if (Math.abs(look.x) + Math.abs(look.y) > .004) to = null; var k = C.look; C.yaw = M.wrap(C.yaw - look.x * k); C.pitch = M.clamp(C.pitch - look.y * k, -1.45, 1.40); C.dirs(); };
   // cine: { pos, at (Vector3s or functions), fov, roll, ease } takes the camera over until C.cine = null
   var want = new V3(), at = new V3(), tmp = new V3(), q = new T.Quaternion(), camQ = new T.Quaternion(), m4 = new T.Matrix4(), UP = new V3(0, 1, 0), cinK = 0, cinP = new V3(), cinQ = new T.Quaternion(), pivS = new V3(), pv = new V3(), velS = new V3();
   // the camera never ends up inside a big machine either (f.big: tells which of its parts are in the way)
   function clear(o, d, t) { for (var i = 0, L = GB.G.foes; i < L.length; i++) { var f = L[i]; if (!f.big) continue; var h = f.trace(o, d, t, .35, f.big); if (h && h.t < t) t = h.t; } return t; }
   // P: { cpos: the body's middle drawn this frame, v: its speed (m/s), bank, fast 0..1, mode }
   C.frame = function (dt, P) {
-    var cam = R.camera, mo = MODE[C.mode] || MODE.foot, k = hold ? 1 : 1 - Math.exp(-dt * (C.mode === 'chase' || C.mode === 'slam' ? 8 : 4.2)); for (var n in cur) cur[n] += (mo[n] - cur[n]) * k; if (C.mode === 'down') C.pitch = M.damp(C.pitch, M.clamp(C.pitch, -.34, -.12), 3, dt); C.dirs();
+    var cam = R.camera, mo = MODE[C.mode] || MODE.foot, k = hold ? 1 : 1 - Math.exp(-dt * (C.mode === 'chase' || C.mode === 'slam' ? 8 : 4.2)); for (var n in cur) cur[n] += (mo[n] - cur[n]) * k; if (C.mode === 'down') C.pitch = M.damp(C.pitch, M.clamp(C.pitch, -.34, -.12), 3, dt);
+    if (to && dt > 0) { toT -= dt; tmp.subVectors(to, P.cpos); var tl = Math.hypot(tmp.x, tmp.z); if (toT <= 0 || C.cine || !C.free) to = null; else { if (tl > .5) C.yaw = M.dampAngle(C.yaw, Math.atan2(tmp.x, tmp.z), 9, dt); C.pitch = M.damp(C.pitch, M.clamp(Math.atan2(tmp.y, tl), -1.1, 1), 9, dt); } } C.dirs();
     // the pivot trails the body by what the body's speed asks: ahead when it surges, close when it stops
     tmp.copy(P.v); if (hold) velS.copy(tmp); pv.subVectors(tmp, velS); velS.lerp(tmp, 1 - Math.exp(-dt * 3.2)); var L = P.lagK == null ? .022 : P.lagK;
     if (dt > 0) { M.spring(lag.x, -pv.x * L * 2.2, 9, .9, dt); M.spring(lag.y, -pv.y * L * 1.7, 9, .9, dt); M.spring(lag.z, -pv.z * L * 2.2, 9, .9, dt); M.spring(kp, 0, 15, .55, dt); M.spring(ky, 0, 15, .55, dt); M.spring(kf, 0, 8, .8, dt); M.spring(kz, 0, 11, .5, dt); }

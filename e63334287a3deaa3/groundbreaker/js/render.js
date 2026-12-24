@@ -51,7 +51,7 @@
   };
   R.setQuality = function (name) { GB.settings.quality = name; GB.saveSettings(); location.reload(); };
   R.resize = function () {
-    var w = window.innerWidth, h = window.innerHeight; if (w === R.vw && h === R.vh) return;
+    var w = window.innerWidth, h = window.innerHeight; if (w < 2 || h < 2 || w === R.vw && h === R.vh) return;   // (a window that is put away can have no size at all: 0 divided by 0 would end up in everything)
     R.vw = w; R.vh = h; R.renderer.setSize(w, h, false); R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); GB.emit('resize', w, h);
   };
 
@@ -271,7 +271,7 @@
   }
   var _bs = new T.Vector2();
   R.draw = function (dt) {
-    var r = R.renderer, P = R.post, i; r.info.reset(); R.frame++; R.time += dt; R.flash.multiplyScalar(Math.exp(-dt * 9)); R.cloudU.uCloudT.value += dt; lightning(dt);
+    if (R.lost) return; var r = R.renderer, P = R.post, i; r.info.reset(); R.frame++; R.time += dt; R.flash.multiplyScalar(Math.exp(-dt * 9)); R.cloudU.uCloudT.value += dt; lightning(dt);
     // far rigs and people cast the shadow of their simpler model: R.lodSwap holds functions(before) that swap and swap back
     var bs = r.getDrawingBufferSize(_bs), w = Math.max(4, bs.x | 0), h = Math.max(4, bs.y | 0); if (w !== P.w || h !== P.h) P.size(w, h);
     r.setRenderTarget(P.hdr); r.clear(); r.render(R.scene, R.camera); R.stats.scene = r.info.render.calls;
