@@ -73,7 +73,7 @@
   var ACT = { idle: 'stand', text: 'text', talk: 'chat', listen: 'chat', phone: 'phone', cower: 'cower', sit: 'cower', hide: 'cower', seat: 'sit', film: 'film', lean: 'lean', leanText: 'leanText' }, DO = { seat: 'sit', film: 'film', lean: 'lean', leanText: 'leanText' };   // (DO: js/motion.js's acts, for those near you)
   var bodyT = 0;
   function look(m) {
-    var C = RP.Crowd, o = { x: m.pos.x, y: m.y, z: m.pos.z, yaw: m.yaw, kind: 'guest' }, h; if (!C || !C.add || C.ready() < 6 && G.time < bodyT) return; if (m.wantF != null) { var B = RP.Chars.KINDS.guest.filter(function (n) { return !!RP.Chars.BODIES[n].fem === m.wantF; }); o.body = B[Math.floor(Math.random() * B.length)]; } if (m.body) o.body = m.body; else if (m.wantF == null && Math.random() < 0.6) o.body = wears();
+    var C = RP.Crowd, o = { x: m.pos.x, y: m.y, z: m.pos.z, yaw: m.yaw, kind: 'guest' }, h; if (!C || !C.add || C.ready() < 6 && G.time < bodyT) return; if (m.wantF != null) { var B = RP.Chars.KINDS.guest.filter(function (n) { return !!RP.Chars.BODIES[n].fem === m.wantF; }); o.body = B[Math.floor(Math.random() * B.length)]; } if (m.body) o.body = m.body; else if (m.wantF == null) o.body = dress(m);
     h = C.add(o); if (!h) return; h.far = true; m.h = h; morning(m, h); var n = C.TINTS.length, best = 0, bs = 1e9, t, i, q, d; for (t = 0; t < n; t++) { var sc = Math.random() * 0.2; for (i = 0; i < L.length; i++) { q = L[i].h; if (!q || q === h || q.body !== h.body || q.tint !== t) continue; d = Math.abs(q.pos.x - h.pos.x) + Math.abs(q.pos.z - h.pos.z); sc += d < 90 ? 2 - d / 60 : 0.1; } if (sc < bs) { bs = sc; best = t; } } h.tint = best;
      m.hn = C.ready(); m.scale = h.size; m.fem = !!RP.Chars.BODIES[h.body].fem;
   }
@@ -314,26 +314,28 @@
   function hour() { return RP.Clock && RP.Clock.h != null ? RP.Clock.h : 13; }
   function district() { var f = G.focus; if (f.x > 540 && f.x < 1010 && f.z > 3480 && f.z < 4110) return 'soho'; return RP.Traffic && RP.Traffic.district ? RP.Traffic.district(f.x, f.z) : 'village'; }
   // who walks here at this hour. New Yorkers by what they wear (tools/people/who.py): suits, work clothes, scrubs, running things; the rest are everybody else
-  var WEAR = {}; 'nym14 nym15 nym16 nym17 nym18 nym19 nyf13 nyf14 nyf15 nyf16'.split(' ').forEach(function (n) { WEAR[n] = 'suit'; }); 'nym20 nym21 nym22 nym24 nyf17'.split(' ').forEach(function (n) { WEAR[n] = 'work'; }); WEAR.nym23 = WEAR.nyf18 = 'med'; WEAR.nym25 = WEAR.nyf19 = 'sport'; X.WEAR = WEAR;
+  var WEAR = {}; 'nym14 nym15 nym16 nym17 nym18 nym19 nyf13 nyf14 nyf15 nyf16'.split(' ').forEach(function (n) { WEAR[n] = 'suit'; }); 'nym20 nym21 nym22 nym24 nyf17'.split(' ').forEach(function (n) { WEAR[n] = 'work'; }); WEAR.nym23 = WEAR.nyf18 = 'med'; 'scrubsm scrubsf medicm medicf'.split(' ').forEach(function (n) { WEAR[n] = 'duty'; }); WEAR.build1 = WEAR.build2 = 'build'; WEAR.parks1 = 'park'; WEAR.nym25 = WEAR.nyf19 = 'sport'; X.WEAR = WEAR;
   function rest() { return RP.Traffic && RP.Traffic.rest ? RP.Traffic.rest() : 0; }
   // S: how likely each of them is, how many come in twos, how many stand about, how many of those are looking through a phone at the sights,
   // how fast they go, and which way the stream runs (1 downtown, -1 uptown). Made again every few seconds
-  var S = { suit: 1, work: 1, med: 1, sport: 1, pair: 0.2, stand: 0.12, film: 0, pace: 1, flow: 0, shop: 0 }, sT = 0; X.mix = S;
+  var S = { suit: 1, work: 1, med: 1, duty: 1, build: 1, park: 1, sport: 1, pair: 0.2, stand: 0.12, film: 0, pace: 1, flow: 0, shop: 0 }, sT = 0; X.mix = S;
   // round the World Trade Center memorial it is quiet: people walk slowly, or stand; nobody poses, no scenes in the street (events.js)
   X.quiet = function (x, z) { return Math.abs(x - 450) < 150 && Math.abs(z - 5642) < 170; };
   function scene() {
     var k = district(), h = hour(), r = rest(), am = h > 6.5 && h < 9.8, pm = h > 16.3 && h < 19, rush = !r && (am || pm), late = h > 21 || h < 5, dawn = h >= 4.5 && h < 7.5;
-    S.suit = r ? 0.3 : late || dawn ? 0.5 : 1; S.work = dawn ? 3 : r ? 0.5 : h > 16 ? 0.7 : 1.2; S.med = 1; S.sport = dawn ? 4 : h < 10 ? 1.8 : late ? 0.3 : 0.9; S.pair = 0.2; S.stand = 0.12; S.film = 0; S.pace = 1; S.flow = 0; S.shop = 0;
+    S.suit = r ? 0.3 : late || dawn ? 0.5 : 1; S.work = dawn ? 3 : r ? 0.5 : h > 16 ? 0.7 : 1.2; S.med = late ? 0.25 : 0.6; S.duty = late ? 0.05 : 0.2; S.build = !r && h >= 5.5 && h < 16.5 ? h > 14 || h < 7.5 || h > 11.5 && h < 13 ? 1.2 : 0.5 : 0.01; S.park = h >= 7 && h < 16.5 ? 0.4 : 0.01; S.sport = dawn ? 4 : h < 10 ? 1.8 : late ? 0.3 : 0.9; S.pair = 0.2; S.stand = 0.12; S.film = 0; S.pace = 1; S.flow = 0; S.shop = 0;
     if (k === 'finance') { S.suit *= r ? 1 : 7.5; S.pair = r ? 0.3 : 0.14; S.film = r ? 0.4 : 0.12; if (rush) S.flow = am ? 0.45 : -0.45; }
     else if (k === 'midtown') { S.suit *= rush ? 2.4 : 1.1; S.pair = 0.24; S.stand = late ? 0.14 : 0.17; S.film = late && h < 5 ? 0 : 0.35; if (rush) S.flow = am ? 0.2 : -0.2; }
-    else if (k === 'uptown') { S.suit *= 1.3; S.med = 3; S.sport *= 1.8; S.pair = 0.24; S.stand = 0.08; }
+    else if (k === 'uptown') { S.suit *= 1.3; S.med *= 4; S.duty *= 5; S.sport *= 1.8; S.pair = 0.24; S.stand = 0.08; }
     else if (k === 'china') { S.suit *= 0.4; S.work *= 1.6; S.pair = 0.26; S.stand = 0.2; S.film = 0.12; }
     else if (k === 'soho') { S.suit *= 0.5; S.work *= 0.6; S.pair = r ? 0.42 : 0.3; S.stand = 0.16; S.film = 0.3; S.shop = h > 10.5 && h < 21 ? r ? 0.3 : 0.16 : 0; }   // (bags in both hands)
     else if (k === 'village') { S.suit *= 0.5; S.pair = h > 18 || h < 3 || r ? 0.36 : 0.24; S.stand = h > 18 && h < 24 ? 0.18 : 0.13; }
     if (sight() && h > 8.5 && h < 23.5) { S.film = Math.max(S.film, 0.55); S.stand += 0.06; S.pair += 0.1; }
     if (rush) { S.pace = 1.12; S.stand *= 0.6; S.pair *= 0.7; } else if (r) { S.pace = 0.92; S.pair += 0.08; } if (h >= 2.5 && h < 5) { S.stand = 0.06; S.film = 0; } if (X.quiet(G.focus.x, G.focus.z)) { S.pace = 0.82; S.film = 0; S.stand = Math.max(S.stand, 0.2); }
   }
-  function wears() { var B = RP.Chars.KINDS.guest, t = 0, i, w; for (i = 0; i < B.length; i++) t += S[WEAR[B[i]]] || 1; t *= Math.random(); for (i = 0; i < B.length; i++) { w = S[WEAR[B[i]]] || 1; if ((t -= w) <= 0) return B[i]; } return B[0]; }
+  // three to choose from: the one whose clothes are seen least round here
+  function dress(m) { var b = null, bs = 1e9, t, i, q; for (t = 0; t < 3; t++) { var n = wears(), k = Math.random() * 0.3; for (i = 0; i < L.length; i++) { q = L[i]; if (q.h && q.h.body === n && Math.abs(q.pos.x - m.pos.x) + Math.abs(q.pos.z - m.pos.z) < 80) k++; } if (k < bs) { bs = k; b = n; } } return b; }
+  function wears() { var Z = RP.Crowd && RP.Crowd.shapes || {}, B = RP.Chars.KINDS.guest.filter(function (n) { return Z[n]; }), t = 0, i, w; if (!B.length) return null; for (i = 0; i < B.length; i++) t += S[WEAR[B[i]]] || 1; t *= Math.random(); for (i = 0; i < B.length; i++) { w = S[WEAR[B[i]]] || 1; if ((t -= w) <= 0) return B[i]; } return B[0]; }
   function square() { var F = G.focus; return RP.touch ? 0 : M.clamp(1.8 - Math.hypot((F.x + 8) * 1.6, F.z + 40) / 130, 0, 1); }   // (how much this is Times Square)
   function reach() { return (A.far[qn()] || 90) * (1 - 0.2 * square()); }
   X.want = function () { var h = hour(), k = district(), n = A.many[qn()] || 84, d = lively(k, h, rest()); if (RP.touch) n = Math.min(n, 26); if (RP.Weather && RP.Weather.wet > 0.4) d *= 0.65; return Math.min(212, Math.round(n * d * X.density * (1 + 0.45 * square()))); };   // (Times Square is the fullest place there is; js/crowd.js draws 300 at most)

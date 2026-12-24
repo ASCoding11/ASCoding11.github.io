@@ -33,6 +33,7 @@ BackRoomLang.add({
   'Roadblock at {p}.': 'Control en {p}.',
   '{p} is closed at the Manhattan end.': '{p}: cerrado por el lado de Manhattan.',
   'Air unit overhead.': 'Unidad aérea en posición.',
+  'Harbor unit on the water.': 'Unidad portuaria en el agua.',
   'I see them. {p}.': 'Contacto visual. {p}.',
   'Somebody is calling City Patrol': 'Alguien está llamando a la patrulla',
   'They won’t be calling anyone': 'Ya no va a llamar a nadie',
