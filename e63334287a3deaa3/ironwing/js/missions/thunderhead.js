@@ -1,6 +1,6 @@
 /* Mission 7: Thunderhead (escorting the jets). Four new Whistler jets are being flown in to Kestrel Field under a line of
    thunderstorms: no guns fitted yet, no fuel to spare, holding one course and one speed. You meet them in the Kestrel
-   and bring them home through three attacks, the last with the enemy's own jets in it. Two of the four must land;
+   and bring them home through three attacks, the last with the enemy's own jets in it, and past one or two fighters that wait over the runway. Two of the four must land;
    then you land. The flight keeps a timetable, so the attacks and the checkpoints (after the first and the second)
    are set by the clock. */
 (function () {
@@ -11,7 +11,9 @@
   const LB = (lx, lz, y) => new V3(RW.x + lx * c0 + lz * s0, y || 0, RW.z - lx * s0 + lz * c0);
   const SPEED = 118, H = 430, NAMES = ['Ferry One', 'Ferry Two', 'Ferry Three', 'Ferry Four'];
   // their course: in from the south-east, a dog-leg north round the worst of the storm, then onto the runway's line
-  const ROUTE = [new V3(-15000, H, -21000), new V3(-9000, H, -14500), new V3(-9500, H, -8000), LB(0, -6200, 400), LB(0, -2900, 230)];
+  const ROUTE = [new V3(-12000, H, -17750), new V3(-9000, H, -14500), new V3(-9500, H, -8000), LB(0, -6200, 400), LB(0, -2900, 230)];
+  const CPS = [0, 52, 86];      // s: the checkpoints, each just before an attack
+  const LONG = ROUTE.reduce((s, a, i) => i ? s + a.distanceTo(ROUTE[i - 1]) : 0, 0);      // all of it, in metres: about three minutes
   const along = d => {
     for (let i = 0; i < ROUTE.length - 1; i++) { const a = ROUTE[i], b = ROUTE[i + 1], L = a.distanceTo(b); if (d <= L) return { pos: a.clone().lerp(b, d / L), i: i + 1, dir: b.clone().sub(a).normalize() }; d -= L; }
     const n = ROUTE.length; return { pos: ROUTE[n - 1].clone(), i: n - 1, dir: ROUTE[n - 1].clone().sub(ROUTE[n - 2]).normalize() };
@@ -43,6 +45,7 @@
     setup(M, cp) {
       const P = IW.player, U = IW.units;
       // the flight, wherever the clock says it is by now (a checkpoint restores the clock)
+      if (cp) M.time = Math.min(M.time, CPS[cp]);      // (a checkpoint saved when the attacks came further apart: from where it is now, so that none of them is left out)
       const at0 = along(SPEED * M.time), side = new V3().crossVectors(at0.dir, new V3(0, 1, 0)).normalize(), jets = [];
       const SLOT = [[0, 0, 0], [80, 6, -70], [-80, 6, -70], [0, 12, -150]];
       for (let i = 0; i < 4; i++) {
@@ -72,21 +75,23 @@
           M.when(() => P.state === 'rearm' || (P.grounded && P.speed < 3), () => { M.done('land'); M.after(2, () => M.complete()); });
         });
       };
-      if (cp) { escort(); M.say('Ferry One', 'Still with you, Kestrel. Field is ' + Math.round((26400 - SPEED * M.time) / 1000) + ' kilometres.'); }
+      if (cp) { escort(); M.say('Ferry One', 'Still with you, Kestrel. Field is ' + Math.max(1, Math.round((LONG - SPEED * M.time) / 1000)) + ' kilometres.'); }
       else {
         M.say('Kestrel Field', 'Kestrel flight, the ferry flight is south-east of you, low, four aircraft. Go and get them.');
         M.when(() => flying().some(j => j.pos.distanceTo(P.pos) < 900), () => { escort(); M.say('Ferry One', 'Kestrel, are we glad to see you. No guns, and the fuel is what you would expect. We go straight in.'); });
       }
-      at(16, () => { M.say('Hale', 'Bandits, dead ahead, coming down through the rain!'); bandits(3, new V3(3000, 250, 5200)); });
-      at(70, () => M.checkpoint(1));
-      at(78, () => { M.say('Ferry Three', 'Fighters behind us! We cannot outrun them at this throttle.'); bandits(4, new V3(-2500, 200, -4800)); });
-      at(138, () => M.checkpoint(2));
-      at(146, () => {
+      M.behind('The jets are far ahead of us, and one of the fighters is coming back for you!');
+      at(11, () => { M.say('Hale', 'Bandits, dead ahead, coming down through the rain!'); bandits(M.diff > 1 ? 3 : 2, new V3(3000, 250, 5200)); });
+      at(CPS[1], () => M.checkpoint(1));
+      at(58, () => { M.say('Ferry Three', 'Fighters behind us! We cannot outrun them at this throttle.'); bandits(M.diff > 1 ? 4 : 3, new V3(-1900, 200, -3400)); });
+      at(CPS[2], () => M.checkpoint(2));
+      at(92, () => {
         const l = lead(); if (l) IW.weather.strike(l.pos.clone().add(new V3(500, 700, 900)), true, 1.5);
         M.say('Hale', 'Those are not ours. Jets, from the west, and they are fast!');
-        bandits(2, new V3(4600, 150, 900), { kind: 'ejet', skill: 1.1 }); bandits(2 + M.diff, new V3(600, 200, 5000));
+        bandits(2, new V3(3600, 150, 900), { kind: 'ejet', skill: 1.1 }); bandits(1 + M.diff, l ? l.dir.clone().multiplyScalar(3600).setY(200) : new V3(600, 200, 3600));
       });
-      at(214, () => M.say('Ferry One', 'Field in sight. Gear coming down. Keep them off us a minute longer.'));
+      at(128, () => { M.say('Kestrel Field', M.diff > 1 ? 'Fighters over our runway, waiting for the jets! Clear them off before they come in.' : 'A fighter over our runway, waiting for the jets! Clear him off before they come in.'); M.bandits({ n: M.diff > 1 ? 2 : 1, pos: LB(300, -900, 700), toward: LB(0, -6000, 0), tag: 'bandit', hunt: 'ferry', skill: 0.9 }); });
+      at(182, () => M.say('Ferry One', 'Field in sight. Gear coming down. Keep them off us a minute longer.'));
     }
   });
 })();

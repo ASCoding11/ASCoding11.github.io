@@ -1,0 +1,41 @@
+# Trivium
+
+`e63334287a3deaa3/trivium/` · [All notes](../../README.md)
+
+Trivium (Back Room), a trivia game: a Daily ten, Quick play by category, Survival, a 60-second Blitz, and live
+contests (Firebase, same project and Firestore rules as Hype Cycle Exchange and Boxed; contests are stored in
+`games` with `kind: "trivia"`; the host's screen grades answers and writes scores, players only write their own
+answers; invite links go through the home page as `#tv-<code>`). The question bank is in
+`e63334287a3deaa3/trivium/bank/`, one file per category; each row is
+`[difficulty 1–3, question, right answer, three wrong answers, fact]`. Questions get a stable ID from a hash of
+their text, so editing a question's wording makes it a new question. To add a category, add a file and a `<script>`
+tag for it in its `index.html` (and a color in `CAT_COLOR`). Keep every question and fact in your own words, and
+avoid facts that go out of date (current office-holders, records likely to be broken).
+
+**Turkey Week** (`../events.js`, November 15 to 26, 2026): `bank/thanksgiving.js` adds a seasonal Thanksgiving
+category (33 questions, id `tgv`) only while the event is running. It is kept out of the usual daily draw
+(`DAILY_IDS`), so no other day's Daily ten changes; on Thanksgiving Day (`TG_DAY`, 2026-11-26) all ten daily
+questions come from it. There is no off switch here, since it is a category you choose, not a look.
+
+**Basketball** (`bank/basketball.js`, id `bsk`, added December 2026; NBA, WNBA, college, international, rules and
+history) works like any other category in Quick play, Survival, Blitz and live contests, but is also left out of
+`DAILY_IDS`: the daily draw shuffles that list, so adding a category to it would change every day's Daily ten,
+including one a player is halfway through. To put a new category into the Daily without that, it would need a start
+date (include it only for days from then on).
+
+**Spanish:** `es.js` has its words (lang.js), category names included; text built in code goes through `TR()`.
+Questions, answers, facts and player names are English by design, kept out of translation (`data-noi18n`), with an
+"En inglés" tag on the logo; contests still store only answer indexes and names, so Spanish and English screens
+share a contest.
+
+**Looks:** `locker.js` (see `pagelooks.js`) draws avatars, avatar frames, themes, buzzers, badges and win effects;
+the avatars, frames and badges themselves are in `tiles.js`
+(`TriviumTiles.tile(ctx, size, {avatar, frame, name}, t)` and `badge()`), drawn from code at any size, some of them
+moving. A theme sets the page's own colour names (the list at the top of its `<style>`) and paints a backdrop; the
+four answer colours are the game's in every one, so A to D look the same on everybody's screen. A buzzer is a sound
+made in code that plays as you lock in an answer; right or wrong follows a moment later. The page's side is the
+`LOOK` object in `index.html`: every hook on it is empty until the Locker is there. In a contest a player's looks
+travel as `lk` in their own player document (written by itself with merge, never waited for, checked against the
+live rules in December 2026), the host's screen plays the buzzers of players whose answers have just come in, and
+the winner's own win effect plays at the podium. Solo, the effect plays for seven in ten, a new best, or ten right
+in Survival or Blitz. Test hooks: `__tv` (a solo game, and a contest that never leaves the page).
