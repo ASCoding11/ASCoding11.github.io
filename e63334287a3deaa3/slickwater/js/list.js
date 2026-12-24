@@ -138,6 +138,7 @@
       city/landmarks/mideast-rows
       city/landmarks/midwest-rows
       city/landmarks/villages
+      city/landmarks/sidehouses
       city/landmarks/villageswest
       city/landmarks/fdr
       city/landmarks/villageseast
@@ -149,6 +150,7 @@
       city/landmarks/villagebigdata
       city/landmarks/villagecolours
       city/landmarks/midwest-blocks
+      city/landmarks/siderows
       city/landmarks/midwest13
       city/landmarks/governors-data
       city/landmarks/governors
@@ -156,11 +158,13 @@
       city/landmarks/midwest7
       city/landmarks/chelsea-lofts
       city/landmarks/midwest-cakes
+      city/landmarks/sidecakes
       city/landmarks/garment-sides
       city/landmarks/midwest8
       city/landmarks/midwest9
       city/landmarks/midwest-towers
       city/landmarks/timessquare-own
+      city/landmarks/sidetowers
       city/landmarks/midwest10
       city/landmarks/midwest-public
       city/landmarks/midwest11
@@ -210,6 +214,7 @@
       city/landmarks/motorrow
       city/landmarks/sixthavenue
       city/landmarks/sidestreets
+      city/landmarks/sideown
       city/landmarks/garment
       city/landmarks/fultonstreet
       city/landmarks/downtownplaces
