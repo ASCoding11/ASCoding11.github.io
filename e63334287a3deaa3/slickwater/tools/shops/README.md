@@ -47,6 +47,8 @@ A picture is 3 m by 1.5; its number is the `display` of KINDS in `js/city/shopfr
 
 - `drawn.js` writes down every shop as the game draws it below 60th Street; `match.py` compares that with the places known by address, street by street (and with chance). Run both after any change to `build.py`.
 - `undrawn.py` and `undrawn.js` find the shops that nobody sees, because a hand-made building stands there without a street floor of its own, and measure how its wall stands. `floors.py` picks the ones that can have one (`floors.json`, put into `shops.bin` by `build.py`, into the city by `houses()` in `shopfront.js`). To keep a building as it is, take its name out of `ONE` there.
+- `bays.py` makes `bays.json` from the same measures: shops between the piers of hand-made buildings on Fifth, 42nd and Broadway whose walls are not flat enough for a street floor. `build.py` puts it into `shops.bin`, `js/city/shops.js` adds it to its list `OWN`. The middle of a front stays free for the house's own doors; `NOT` and `NO` are the buildings and pieces that were looked at and refused. Look at every new one: python3 -B tools/shops/bays.py WORK, then build.py.
+- `build.py WORK --towers` deals the feet of glass towers over 130 m anew: a few wide shops of the kinds towers have (bank, clothes, pharmacy, coffee), no awnings.
 - The City's storefront register gives numbers of shops and of vacant ones. Its trades are mixed up and are not used.
 - Everything here is measured from `x0, z0`, which is a front's **right** end as you stand before it; the game lays shops out from the left. `build.py` turns the order round once, when it writes.
 - `byhand.json` is for a shop that somebody knows and the lists have wrong: `[x, z on the building line, kind, why]`. It goes before everything else at that spot.
@@ -63,3 +65,8 @@ A picture is 3 m by 1.5; its number is the `display` of KINDS in `js/city/shopfr
 **Hand-made buildings.** Flat glass gets a whole street floor (`floors.py`: `ONE`, or `HAND` with its measures; floors made before are kept). A front with bays of its own gets goods behind its windows, a line in `OWN` (js/city/shops.js); with a height at the end of the line every shop there gets a door and a board with one of the names of its trade (`trade` in shops.bin), with the height below 0 only the board. `byhand.json` puts a trade where the lists are wrong; deal that street anew afterwards (`--again`).
 
 `match.py` counts the windows of `OWN`, but not Times Square's own shops (landmarks/timessquare.js), nor the great stores and stations that are modelled by hand: 42nd Street and Fifth Avenue are a little better than their numbers.
+
+**Churches, schools, firehouses and police stations** have no shops. `mkdir <work>/civ; python3 -I tools/shops/civic_fetch.py <work>` asks the City which lots they are (PLUTO, building classes M, W, Y1, Y2) and for the outlines of the
+buildings there; `build.py` (`CIVIC`) then leaves their fronts plain, but for a front where the register of storefronts knows a shop, a shop you can walk into, or a university's front with three or more places that are certain. Without that file nothing is taken out.
+
+W 28th Street: under the florists' boards of `landmarks/chelsea-street.js` every shop is a florist and hangs nothing of its own (`FLOWERS` in build.py and in js/city/shops.js: the same stretches in both).

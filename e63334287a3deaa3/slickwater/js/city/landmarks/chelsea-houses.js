@@ -15,7 +15,8 @@
   each('2', 'Rutherford Place', { c: 'brown' });
   // the other houses of West 20th to 22nd stand back too
   R.forEach(function (G) { G.forEach(function (r) { if (/ West 2[012]/.test(r[0]) && +r[0].split(' ')[0] >= 400 && r[9] > 1 && !(r[11] & 1)) { var o = LOOK[r[0]] = LOOK[r[0]] || {}; if (!o.yard) o.yard = 2.9; } }); });
-  function fronts(r) { var F = V.rowFront(r), o = LOOK[r[0]]; if (o) F.forEach(function (f) { Object.assign(f, o); }); return F; }
+  function fronts(r) { var F = V.rowFront(r), o = LOOK[r[0]]; if (o) F.forEach(function (f) { Object.assign(f, o); });
+    var q = V.CHREACH && V.CHREACH[r[0]], f = F[0], n = Math.max(1, Math.round((f.bh || 0) / 0.18)); if (q && f.bh) f.walk = Math.min(f.walk || 99, 1.21 + Math.max(q, 0.4 + n * 0.215)); return F; }      // (as far out as the laser scan saw it, and never steeper than one can climb)
   function door(f) { var l = f._l; return l.e + (l.di + 0.5) * l.bw; }
   function more(k, f, near) {
     if (f.side || !(f.yard || f.wreath || f.lace || f.tile)) return; var len = V.front(k, f.a, f.b), l = f._l, x = door(f), i, top = l.F[l.F.length - 1];
@@ -35,6 +36,7 @@
       shell: function (k) {
         G.forEach(function (r, i) {
           k.at(); var F = list()[i], f = F[0], sides = r[12].filter(function (v, j) { return j === 0 || j % 2; }); V.body(k, r[3], f.H, { fronts: sides, par: f.dorm || f.mans ? 0 : 0.35, s: f.c === 'brown' || i % 3 ? 'vParty' : 'h' + f.c + 'P' });
+          (r[13] || []).forEach(function (w) { k.prism(w[1], w[2], w[0], 'vParty', { fl: 1, top: 'vTar' }); if (w[2] < 1) V.hard(k, w[1], 0, w[0]); });   // the wings behind it, what stands on its roof
           F.forEach(function (q) { V.house(k, q, false); V.houseSolid(k, q); more(k, q, false); }); if (f.yard) { V.front(k, f.a, f.b); var x = door(f), n = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]); [[0.05, x - 1], [x + 1, n - 0.05]].forEach(function (s) { if (s[1] - s[0] > 0.5) V.solid(k, s[0], s[1], f.yard - 0.05, f.yard + 0.05, 0, 1.05); }); }
           if (!f.dorm && !f.mans && i % 2) { k.at(); k.box((f.a[0] + f.b[0]) * 0.2 + r[1] * 0.6, (f.a[1] + f.b[1]) * 0.2 + r[2] * 0.6, 0.6, 1.2, f.H, f.H + 1.4, 'vParty', P0); }
         });

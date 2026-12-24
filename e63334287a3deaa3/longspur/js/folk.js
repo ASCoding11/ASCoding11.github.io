@@ -112,9 +112,11 @@ class Actor {
       for (let i = 0; i < ONE.length; i++) B[ONE[i]].rotation.set(0, 0, 0); B.hips.position.x = B.hips.position.z = 0;      // (a captured move may have left these turned on other axes)
       MK.pose(rig, P, ease(12, dt)); m.seat.getWorldPosition(V1); g.position.set(V1.x, V1.y - rig.hipY + 0.045, V1.z); const tw = this.aimK > 0.3 ? clamp(wrap(this.aimYaw - m.a), -2.2, 2.2) : 0; g.rotation.set(-m.g.rotation.x * 0.6, m.a + tw * 0.75, 0); this.a = m.a + tw;
       // the legs stay round the horse whichever way the body turns: ankles beside the barrel, a little higher and further back at a gallop
-      g.updateMatrixWorld(true); const lo = 0.322 * m.size, ct = Math.cos(tw * 0.75), st = Math.sin(tw * 0.75); g.getWorldQuaternion(Q2);
-      for (let sd = 1; sd >= -1; sd -= 2) { const lx = sd * lo, lz = 0.19 - 0.07 * gal, kn = sd > 0 ? B.knL : B.knR, ft = sd > 0 ? B.ftL : B.ftR; LS.motion.limb(rig, 'leg', sd > 0, V2.set(lx * ct - lz * st, rig.hipY - 0.57 + 0.05 * gal, lx * st + lz * ct).applyMatrix4(g.matrixWorld), 1, 0.55);
+      g.updateMatrixWorld(true); const rd = m.rig.ride, lo = rd ? rd.lo : 0.322 * m.size, ct = Math.cos(tw * 0.75), st = Math.sin(tw * 0.75); g.getWorldQuaternion(Q2);
+      for (let sd = 1; sd >= -1; sd -= 2) { const lx = sd * lo, lz = (rd ? rd.lz : 0.19) - 0.07 * gal, kn = sd > 0 ? B.knL : B.knR, ft = sd > 0 ? B.ftL : B.ftR; LS.motion.limb(rig, 'leg', sd > 0, V2.set(lx * ct - lz * st, rig.hipY - (rd ? rd.drop : 0.57) + 0.05 * gal, lx * st + lz * ct).applyMatrix4(g.matrixWorld), 1, 0.55);
         kn.updateWorldMatrix(true, false); kn.getWorldQuaternion(Q1).invert(); ft.quaternion.copy(Q1).multiply(Q2).multiply(Q3.setFromEuler(E1.set(-0.16, sd * 0.3 - tw * 0.75, 0))); }       // feet level, heels down, toes a little out
+      // on the sculpted horse the reins end at the saddle horn: the left hand holds them there, the right rests on the thigh
+      if (m.rig.hold) { m.rig.hold.getWorldPosition(V3); LS.motion.limb(rig, 'arm', true, V3, 1, 0.3, 0); LS.motion.limb(rig, 'arm', false, V3.set(-0.2 * H / 1.75, rig.hipY - 0.03, 0.2 * H / 1.75).applyMatrix4(g.matrixWorld), 1, 0.45, 0); }
       this.riding = true;
     } else {
       // on their own feet everything is a captured move (motion.js): the Mover follows where the game has put them
@@ -138,7 +140,7 @@ class Actor {
     }
     // the gun: on the aim line while aiming, carried in the hand otherwise
     const gm = this.gunMesh, held = !!gm && (this.drawn || this.aimK >= 0.05), long = this.gun !== 'revolver', k = this.aimK * this.aimK * (3 - 2 * this.aimK), two = held && long && k > 0.002;
-    rig.curl(false, held ? (long ? STOCK : GRIP) : LOOSE); if (two) { for (let i = 0; i < 5; i++) F5[i] = CUP[i] * k; rig.curl(true, F5); } else rig.curl(true, LOOSE);
+    rig.curl(false, held ? (long ? STOCK : GRIP) : LOOSE); if (two) { for (let i = 0; i < 5; i++) F5[i] = CUP[i] * k; rig.curl(true, F5); } else rig.curl(true, this.mount && this.mount.rig.hold ? GRIP : LOOSE);
     rig.holstered(!(held && !long)); if (!gm) return; if (!held) { gm.visible = false; return; }
     gm.visible = true; g.updateMatrixWorld(true);
     const hold = HOLD[long ? 1 : 0], grip = rig.hand(false);
@@ -183,7 +185,7 @@ const GAITS = TU.horse.gaits;
 class Mount {
   constructor(coat, x, z, a, tack) {
     this.coat = coat || 'bay'; this.tack = tack !== false; this.rig = new LS.A.Rig((this.tack ? 'horse_' : 'mustang_') + this.coat); this.g = this.rig.g; this.size = this.rig.size;
-    this.seat = new T.Object3D(); this.seat.position.set(0, 0.31, 0.47); this.rig.B.root.add(this.seat);
+    if (this.rig.seat) this.seat = this.rig.seat; else { this.seat = new T.Object3D(); this.seat.position.set(0, 0.31, 0.47); this.rig.B.root.add(this.seat); }      // (the sculpted horse says where its saddle is: horse.js)
     this.x = x; this.z = z; this.y = land.h(x, z); this.a = a || 0; this.v = 0; this.ctl = { a: null, v: 0 }; this.rider = null; this.owner = null; this.mode = 'stay'; this.home = { x, z };
     this.stam = TU.horse.stamina; this.hp = this.hpMax = 130; this.dead = false; this.fall = 0; this.pitch = 0; this.s = { v: 0, graze: 0, alert: 0, yaw: 0, pitch: 0, fall: 0, side: 1, lie: 0, turn: 0 }; this.t = LS.rnd() * 20; this.r = TU.horse.radius; this.wet = 0; this.fear = 0; this.name = '';
     gfx.scene.add(this.g); folk.mounts.push(this); this.g.position.set(x, this.y, z); this.g.rotation.set(0, this.a, 0);
@@ -209,7 +211,7 @@ class Mount {
     this.turn = turn;
   }
   anim(dt) {
-    const s = this.s, g = this.g; s.v = this.v; s.turn = clamp((this.turn || 0) * 0.5, -1, 1); s.fall = this.fall; s.alert = this.rider || this.mode !== 'stay' ? 0.6 : 0.15;
+    const s = this.s, g = this.g; s.v = this.v; this.rig.rider = !!this.rider; s.turn = clamp((this.turn || 0) * 0.5, -1, 1); s.fall = this.fall; s.alert = this.rider || this.mode !== 'stay' ? 0.6 : 0.15;
     s.graze = !this.rider && this.mode === 'stay' && this.v < 0.1 && Math.sin(this.t * 0.21 + this.home.x) > 0.25 ? 1 : 0;
     this.rig.update(dt, s);
     const e = 1.1, sl = (land.h(this.x + Math.sin(this.a) * e, this.z + Math.cos(this.a) * e) - land.h(this.x - Math.sin(this.a) * e, this.z - Math.cos(this.a) * e)) / (2 * e); this.pitch = lerp(this.pitch, this.floor ? 0 : -Math.atan(sl) * 0.85, ease(6, dt));
@@ -217,7 +219,7 @@ class Mount {
   }
   // [x, y, z, r, part]: a bullet's targets; head and chest count for more
   hitShapes(out) {
-    out.length = 0; if (this.dead) return out; const s = Math.sin(this.a), c = Math.cos(this.a), z = this.size, y = this.y;
+    out.length = 0; if (this.dead) return out; if (this.rig.hitShapes) return this.rig.hitShapes(out, this.x, this.y, this.z, this.a); const s = Math.sin(this.a), c = Math.cos(this.a), z = this.size, y = this.y;
     out.push([this.x + s * 0.3 * z, y + 1.05 * z, this.z + c * 0.3 * z, 0.36 * z, 'body'], [this.x - s * 0.35 * z, y + 1.05 * z, this.z - c * 0.35 * z, 0.36 * z, 'body'], [this.x + s * 1.05 * z, y + 1.55 * z, this.z + c * 1.05 * z, 0.2 * z, 'head']); return out;
   }
   remove() { gfx.scene.remove(this.g); this.rig.dispose(); const i = folk.mounts.indexOf(this); if (i >= 0) folk.mounts.splice(i, 1); if (this.rider) { this.rider.mount = null; this.rider = null; } this.gone = true; }
@@ -226,7 +228,7 @@ folk.Mount = Mount;
 folk.clear = function (keep) { for (const a of folk.list.slice()) if (!keep || !keep(a)) a.remove(); for (const m of folk.mounts.slice()) if (!keep || !keep(m)) m.remove(); };
 
 LS.system({ name: 'folk', order: 7,
-  async init() { LS.A = LS.makeAnimals(T, MK); await Promise.all([LS.motion.load(), LS.people.load()]); },     // the captured moves and the people's bodies have been arriving since the page opened
+  async init() { LS.A = LS.makeAnimals(T, MK); await Promise.all([LS.motion.load(), LS.people.load(), LS.horse ? LS.horse.load().catch(() => {}) : 0]); if (LS.horse) LS.horse.adopt(LS.A); },     // the captured moves and the people's bodies have been arriving since the page opened
   step(dt) { const L = folk.list, M = folk.mounts; for (let i = 0; i < M.length; i++) M[i].step(dt); for (let i = 0; i < L.length; i++) L[i].step(dt); },
   frame(dt) {
     const d = dt * LS.time.scale, f = LS.focus, U = LS.A.U, sk = LS.sky, day = sk ? sk.day == null ? 1 - sk.night : sk.day : 1;

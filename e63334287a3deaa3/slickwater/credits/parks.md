@@ -30,6 +30,14 @@ The beds under planes along the sides of Sara Roosevelt Park, its halls, the san
 
 The ferry terminal on Pier 11 is our own steel and glass shed on the place of the real one.
 
+The tilted field in Battery Park City: its ground, base and walls stand as measured in the same laser scan; cottage, stripes and planting are ours. The white canopy on Greenwich Avenue, the black steel on
+Maiden Lane, the ship at Coenties Slip, the globe and the rider in Liberty Park and everything on the lawns of the United Nations are our own shapes, of about the size the scan shows on
+each spot; none of the works that stand there is copied. Liberty Park's stairs to Greenwich Street are simpler and wider than the real ones.
+
+The open-air theater by Turtle Pond: the fan of its seats, how high it rises, its booth and tall lights stand as measured in the same laser scan; the cladding, the set on its stage and the sheds are ours.
+
+The Arsenal (1851) and the houses on the zoo's south side: plans and heights measured in the same laser scan; their windows, doors, railings and the glass lantern are our own drawing of them.
+
 No picture, map or 3D data of Google was used.
 
 Heights and places of Belvedere Castle's terrace, hall, block, towers and pavilion: measured in NOAA's laser scan of New York of 2017 (data set 9306, public domain). The East River walk at 53rd to 60th Street was compared with open photos by motocultrice on Panoramax (CC BY-SA 4.0), looked at only; none is in the game.

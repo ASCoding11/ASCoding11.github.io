@@ -28,6 +28,8 @@
  *   <button data-tycoon-ad="boost" hidden>…<span data-ad-left></span></button>   shown only while an ad is ready and the
  *       daily limit isn't reached; a click asks "Watch a short ad for …?" and plays it. [data-ad-left] gets "3 left".
  *   TycoonAds.ready(kind)   whether that offer can be made right now; TycoonAds.watch(kind[, fn]) asks and plays.
+ *   A button of the game's own (welcome back) looks at ready('away') each time 'tycoon:adstate' fires, and keeps its room while it
+ *       is hidden: an ad can come seconds after the card opened, and must not move Collect under a finger.
  *   document events: 'tycoon:adstate' { detail: { available, ready } } when buttons should change, and
  *   'tycoon:ad' { detail: { playing } } around the ad itself, so the game can pause and mute.
  */
@@ -205,7 +207,7 @@
   function ready(kind) { return on() && !playing && left(kind) > 0 && settled() && (practice() || !!pending); }
   var last = '';
   function refreshButtons() {
-    var els = document.querySelectorAll('[data-tycoon-ad]'), st = {}, any = false;
+    var els = document.querySelectorAll('[data-tycoon-ad]'), st = { away: ready('away') }, any = false;   // away has no button here, but its games listen
     for (var i = 0; i < els.length; i++) {
       var k = els[i].getAttribute('data-tycoon-ad') || 'boost', r = ready(k);
       st[k] = r; any = any || r;

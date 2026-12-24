@@ -164,11 +164,24 @@ BUSY = set('whole curryhill hk stm chelsea gram ct can li kt j47 stm curry flo s
 # streets where every ground floor is a shop, whatever the data has missed
 LONOF = {id(f): LON[i] for i, f in enumerate(FR)}
 CLOTH = {'w35st', 'w36st', 'w37st', 'w38st', 'w39st'}
+CIVIC = SCHOOL = frozenset()   # churches, schools, firehouses and police stations (civic_fetch.py): no shops, but where the City's register of storefronts knows some, or one that you can walk into
+if os.path.exists(W + '/civ/civic.json'):
+    from shapely import STRtree, Point, Polygon
+    _p = [Polygon([tuple(map(float, wll(*c))) for c in g]).buffer(1.2) for k, g in json.load(open(W + '/civ/civic.json'))]; _t = STRtree(_p)
+    _k = [k for k, g in json.load(open(W + '/civ/civic.json'))]; _h = [(id(f), {_k[j][0] for j in _t.query(Point(f.x, f.z), predicate='within')}) for f in FR]; CIVIC = {i for i, k in _h if k}; SCHOOL = {i for i, k in _h if k == {'W'}}
 def always(f, ar, la):
     a = set(ar); return 'garment' in a and f.name in CLOTH and f.L < 60 or 'curry' in a and f.nz < -0.5 and not f.stoop or f.name == 'broadway' and 40.7185 < la < 40.7480 or 'soho' in a and f.name in ('princest', 'springst', 'wbroadway', 'greenest', 'woosterst', 'mercerst', 'broomest', 'grandst') or a & {'can', 'j47', 'li'} != set() or f.name in ('mottst', 'baxterst', 'bayardst', 'elizabethst') and 'ct' in a or f.name == '5av' and 40.7365 < la < 40.7640 or f.name in ('8av', '9av') and 40.7530 < la < 40.7665 or f.name == '2av' and 40.7220 < la < 40.7345 or a & {'whole', 'curryhill'} != set() or 'cars' in a and h(round(f.x), round(f.z), 77) < 0.4 or f.name in ('stmarkspl', 'delanceyst') or f.name == 'orchardst' and 'les' in a or f.name in ('w14st', 'e14st', 'w34st', 'w23st', 'e23st') and -74.0010 < LONOF.get(id(f), 0) < -73.9840
 BIG = {'14st', '23st', 'delanceyst', 'orchardst'}
 def street(f): n = re.sub(r'^[we](?=\d)', '', f.name); return n if n in STREET and not {'ct', 'can', 'li', 'curry', 'curryhill', 'kt', 'har', 'stm', 'meat', 'cars', 'ues'} & set(f.ar) else ''
-def typical(f): return (STREET.get(street(f)) or next((TYPICAL[a] for a in f.ar if a in TYPICAL), TYPICAL['*'])).split()
+def civic(f): return id(f) in CIVIC and not f.reg and not any(abs((x - f.x) * f.nx + (z - f.z) * f.nz) < 1.5 and abs((x - f.x) * f.dx + (z - f.z) * f.dz) < f.L / 2 + 1 for x, z, *_ in ROOMS)
+ROOMS = [q for l in json.loads(re.search(r'RP\.CORNERS = (\{.*\});?', open(ROOT + '/js/rooms/corners.js').read())[1]).values() for q in l]
+# the flower district: under the florists' boards hung by hand (js/city/landmarks/chelsea-street.js, FLO; the same numbers are in js/city/shops.js, FLOWERS) every shop is a florist
+FLOWERS = {-1: [(59.5, 135.1), (151.1, 166.2), (177.3, 207.6)], 1: [(45.3, 89), (112.9, 127.6), (143.5, 182.6), (184.8, 190.5)]}
+def flowers(f): return f.name == 'w28st' and any(a < f.x < b for a, b in FLOWERS[-1 if f.z < 1354 else 1])
+def typical(f): return ['florist'] if flowers(f) else (STREET.get(street(f)) or next((TYPICAL[a] for a in f.ar if a in TYPICAL), TYPICAL['*'])).split()
+# the foot of a glass tower (a street floor of floors.py under more than 130 m): a wide lobby and a few large shops, no row of small ones. --towers deals them anew
+TOWER = [((q[0] + q[2]) / 2, (q[1] + q[3]) / 2) for q in json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/floors.json')) if q[5] > 130]
+def tower(f): return any(math.hypot(f.x - x, f.z - z) < 3 for x, z in TOWER)
 def lay(f, i):
     ar = area(f, LAT[i], LON[i]); sd = h(round(f.x * 4), round(f.z * 4), 7); seed = int(sd * 1e9); f.ar = ar; typ = typical(f)
     if f.stoop or f.L < 2.6 or f.gh < 2.5 or id(f) in HID: return None
@@ -177,6 +190,7 @@ def lay(f, i):
     trim = f.name in ('w37st', 'w38st', 'w39st') and 'mid' in ar and 300 < f.x < 560   # ribbon, beads and buttons between Fifth and Sixth
     if trim: typ = 'trims fabric trims deli trims sandwich'.split(); c = sorted([q[:1] + ('trims' if h(seed, j, 31) < 0.6 else 'fabric',) + q[2:] if q[1] in ('clothes', 'boutique', 'gallery', 'souvenir', 'furniture', 'shoes', 'wholesale') else q for j, q in enumerate(c)], key=lambda q: -q[0] - (0.5 if K[q[1]][0] == 'fabric' else 0))
     if cloth: typ = 'fabric trims wholesale fabric trims tailor deli fabric'.split(); c = [q[:1] + (['fabric', 'trims', 'wholesale', 'fabric'][int(h(seed, j, 31) * 4)],) + q[2:] if q[1] in ('clothes', 'boutique', 'gallery', 'souvenir', 'bookshop', 'books', 'furniture', 'shoes', 'sneakers') and h(seed, j, 30) < 0.75 else q for j, q in enumerate(c)]
+    if flowers(f): typ = ['florist']; c = [q[:1] + ('florist',) + q[2:] for q in c]
     if 'ct' in ar: c = [q[:1] + ('chinese',) + q[2:] if q[1] == 'korean' else q for q in c]   # (Chinatown as people know it)
     for q in c:
         if any((q[3] and g[3] and (q[3] in g[3] or g[3] in q[3])) or (q[4] != 'r' and K[g[1]][0] == K[q[1]][0] and abs(g[2] - q[2]) < 6 and q[1] != 'jewelry') for g in got): continue
@@ -184,6 +198,8 @@ def lay(f, i):
         got.append(q)
     room = f.L - (1.55 if f.L < 11 and f.nf > 2 and f.L > 5.5 else 0)
     if not nr and not f.flag and not always(f, ar, LAT[i]) and not [q for q in got if q[0] > 1.05]: return None
+    f.civ = civic(f) and not (id(f) in SCHOOL and len([q for q in got if q[0] > 1.05]) >= max(3, f.L / 20))   # (a university lets shops along an avenue: three places that are known for certain say so)
+    if f.civ: stat['churches, schools, firehouses, police: no shops'] += 1; nc = max(1, round(f.L / CELL)); return ([('none', nc, None)] if nc < 3 else [('none', nc // 2, None), ('lobby' if nc > 5 else 'door', 2 if nc > 5 else 1, None), ('none', nc - nc // 2 - (2 if nc > 5 else 1), None)]), [], seed
     if f.L > 25 and not nr and not got and not up and 'tsq' not in ar:   # a long front where no list knows a single shop is a school, an office or a housing block: its doors and plain wall
         nc = max(2, round(f.L / CELL)); d = min(nc - 1, 3 if f.L < 45 else 4); l = (nc - d) // 2; stat['long fronts without shops'] += 1
         return [q for q in (('none', l, None), ('lobby', d, None), ('none', nc - d - l, None)) if q[1]], [], seed
@@ -195,7 +211,9 @@ def lay(f, i):
     while n < len(got) and (got[n][4] == 'r' and f.L / (n + 1) > 4.4 or got[n][0] > 1.2 and f.L / (n + 1) > 5.4): n += 1   # (nor does it stop a place that is known for certain, where the house is wide enough: an avenue's shops are 4 to 6 m wide)
     if {'ct', 'can', 'j47', 'curryhill', 'whole'} & set(ar): n = max(n, min(int(room / 5.0), len(got)))
     if street(f) in BIG and always(f, ar, LAT[i]) and not f.flag: n = max(n, round(room / 8))   # (the big crosstown streets: more shops than the lists of restaurants know of)
-    n = min(n, most); live = got[:n]
+    n = min(n, most)
+    if tower(f): n = max(1, min(n, round(f.L / 11))); typ = 'bank clothes pharmacy coffee sandwich cosmetics coffee'.split(); got = [q for q in got if K[q[1]][0] not in ('barber', 'nails', 'tailor', 'laundry', 'hardware', 'cleaner', 'phone', 'smoke', 'dollar')]
+    live = got[:n]
     # what is missing: empty shops as the register has them, then upstairs trades that may well be downstairs, then what is usual here
     e = 0
     while len(live) < n:
@@ -207,7 +225,7 @@ def lay(f, i):
     if f.nf > 2 and nc >= 4 and f.L < 13: door = 1
     elif f.nf > 4 and f.L >= 13: door = 2 if f.L < 22 else 3 if f.L < 45 else 4
     if 'j47' in ar and f.L < 13: door = 0
-    want = [min(WIDE.get(K[q[1]][0], 6.5), THIN.get(K[q[1]][0], 99)) if not f.L < 11 else 5 for q in live]; room = nc - door; k = room * CELL / sum(want); w = [max(2, x * min(k, 1.25) / CELL) for x in want]; w = [int(x) for x in w]; left = room - sum(w)
+    want = [min(WIDE.get(K[q[1]][0], 6.5), THIN.get(K[q[1]][0], 99)) if not f.L < 11 else 5 for q in live]; room = nc - door; k = room * CELL / sum(want); w = [max(2, x * min(k, 2 if tower(f) else 1.25) / CELL) for x in want]; w = [int(x) for x in w]; left = room - sum(w)
     while left < 0:
         i2 = w.index(max(w)); w[i2] -= 1; left += 1
         if max(w) <= 1: break
@@ -233,6 +251,7 @@ def lay(f, i):
         if gap: out.append(('none', gap, None)); left -= gap
     if door and at >= len(items): out.append(('door' if door == 1 else 'lobby', door, None))
     if left > 0: out.append(('none', left, None))
+    if flowers(f): out = [q if q[0] in ('door', 'lobby', 'none') else ('florist',) + q[1:] for q in out]
     ups = [q[1] for q in up if K[q[1]][3] or q[4] == 'u'][:4]
     return out, ups, seed
 SQ = [((q[0] + q[2]) / 2, (q[1] + q[3]) / 2, math.hypot(q[2] - q[0], q[3] - q[1])) for q in json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/square.json'))]
@@ -267,13 +286,13 @@ def main():
     total = 0; order = sorted(range(len(FR)), key=lambda i: h(i, 77)); res = {}
     OF = [{look(K[k][0]) for k in s['kinds'] if k in K} for s in SF]; WAS = before(0); lays = {i: grand(FR[i], q, i) if square(FR[i]) else q for i in order for q in [lay(FR[i], i)] if q}; pairs = []; kept = 0; names = 0; SLOT = {}
     AGAIN = [(a + '::').split(':')[:3] for s in sys.argv if s.startswith('--again=') for a in s[8:].split(',')]; AGAIN = [(a, float(b or -1e9), float(c or 1e9)) for a, b, c in AGAIN]
-    PACK = dict(slice=['pizza'], grocer=['deli', 'produce'], laundry=['laundry'], cafe=['cafe', 'bakery'])
+    PACK = {k: re.findall(r"'(\w+)'", l) for k, l in re.findall(r"(\w+): \[\[([^\]]*)\]", re.search(r'const PACKS = \{(.*?)\};', open(ROOT + '/tools/rooms/sites.js').read(), re.S)[1])}; assert all(q in LOOKS for l in PACK.values() for q in l), PACK   # which shops an inside may stand for: the rooms' own list
     CORN = [q + [PACK[k]] for k, l in json.loads(re.search(r'RP\.CORNERS = (\{.*\});?', open(ROOT + '/js/rooms/corners.js').read())[1]).items() for q in l]   # the shops you can walk into stand where these were dealt: they stay
     def corner(f): return any(abs((x - f.x) * f.nx + (z - f.z) * f.nz) < 1.5 and abs((x - f.x) * f.dx + (z - f.z) * f.dz) < f.L / 2 + 1 for x, z, *_ in CORN)
     for i in lays:   # a front that stands where one stood (the tiles may be made again half a metre further on) keeps everything
         for o in round_about(WAS, FR[i].x, FR[i].z):
             d = math.hypot(o[0] - FR[i].x, o[1] - FR[i].z) + abs(o[2] - FR[i].L)
-            if d < 1.6 and (not any(FR[i].name == a and b < FR[i].x < c for a, b, c in AGAIN) or corner(FR[i])) and (not square(FR[i]) or [r[1] for r in o[3]] == [r[1] for r in lays[i][0]][::-1]): pairs.append((d, i, o))   # (Times Square's follow `grand`)
+            if d < 1.6 and not getattr(FR[i], 'civ', False) and not ('--towers' in sys.argv and tower(FR[i])) and (not any(FR[i].name == a and b < FR[i].x < c for a, b, c in AGAIN) or corner(FR[i])) and (not square(FR[i]) or [r[1] for r in o[3]] == [r[1] for r in lays[i][0]][::-1]): pairs.append((d, i, o))   # (Times Square's follow `grand`)
     for d, i, o in sorted(pairs, key=lambda q: q[:2]):
         if o[5] or i in res: continue
         f = FR[i]; o[5] = True; SLOT[i] = o[6]; res[i] = (o[3], o[4]); kept += 1; u = 0; n = sum(r[1] for r in o[3])
@@ -327,6 +346,7 @@ def main():
         OUT[k] = [(FR[row[j]],) + res[row[j]] for j in range(len(l))]
     J = dict(looks=LOOKS, areas=AREAS, cell=CELL, signs=[[s['words'], s['style'], s['col'], s['w'], 1 if s['small'] else 0, s.get('sq', -1)] for s in SF], tall=[[s['kinds'], s['areas'], s['style'], s['col'], s['w']] for s in ST], kinds=list(K), ups={k: [i for i in BYKIND[k] if '*' in SF[i]['areas']] for k in K if K[k][3]}, own={a: {k: l for k in K if K[k][3] for l in [[i for i in BYKIND[k] if a in SF[i]['areas']]] if l} for a in ('kt', 'ct', 'li', 'stm', 'curry', 'j47')})
     J['trade'] = {k: l for k in LOOKS for l in [[i for i, s in enumerate(SF) if 0 < s['w'] < 420 and any(q in K and look(K[q][0]) == LOOKS.index(k) for q in s['kinds']) and ('*' in s['areas'] or DEAR & set(s['areas']))][:24]] if l}   # names for the shops behind hand-made windows (shops.js, OWN)
+    J['bays'] = [q[:14] for q in json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/bays.json'))] if os.path.exists(os.path.dirname(os.path.abspath(__file__)) + '/bays.json') else []   # (bays.py: windows between the piers of hand-made buildings; shops.js, OWN)
     J['floors'] = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/floors.json'))   # (floors.py: hand-made buildings that get a street floor)
     J['floors'] += json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/square.json'))   # (square.py: Times Square's)
     b = bytearray(); head = json.dumps(J, separators=(',', ':'), ensure_ascii=False).encode(); b += struct.pack('<I', len(head)) + head; b += b'\0' * (-len(b) % 4); keys = list(K)

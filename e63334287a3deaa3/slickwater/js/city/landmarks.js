@@ -23,7 +23,7 @@
  *                                     blank at the top and foot, o.v0: where the first floor starts, o.plain: no windows
  *   k.cap(P, y, style, o)             a flat roof (o.holes, o.down: seen from below) · k.box(x, z, w, d, y0, y1, style, o)
  *   k.cornice(P, y, [[out, up]...], style, o)   a moulding all round, mitred: the profile from bottom to top (o.open: not closed)
- *   k.lathe(x, z, [[r, y]...], n, style, o)     round things (o.flat: faceted) · k.tube(points, r, n, style) · k.column(x, z, r, y0, y1, style, o)
+ *   k.lathe(x, z, [[r, y]...], n, style, o)     round things (o.flat: faceted) · k.shrub(x, z, y, r, h, style, n) a clipped bush · k.tube(points, r, n, style) · k.column(x, z, r, y0, y1, style, o)
  *   k.face(x0, z0, x1, z1, y0, outline, holes, style, o)   a wall of any shape, [u, v ...] from its left foot as seen from outside; o.deep:
  *                                     how far its holes and edges go in, o.fill: a style for what stands at the back of the holes
  *   k.arch(u, v, w, h, n)             an arched opening for face(): middle, foot, width, height to the springing
@@ -189,6 +189,16 @@
       }
       v += h;
     }
+    return this;
+  };
+  // a clipped bush: its foot at y, r metres round, h high, soft all over and a little uneven (n sides: 9 n triangles)
+  K.shrub = function (x, z, y, r, h, s, n) {
+    n = n || 10; var P = [[0.3, 0, -0.6], [0.82, 0.14, -0.45], [1, 0.4, 0], [0.93, 0.66, 0.4], [0.62, 0.9, 0.8], [0, 1, 1]], m = P.length, b = this.n, d = x * 7.3 + z * 3.1, i, j, a, w, e, k;
+    for (j = 0; j < m; j++) for (i = 0; i <= n; i++) {
+      a = i / n * Math.PI * 2; w = P[j][0] * r * (1 + 0.07 * Math.sin(a * 3 + d + j * 1.9) + 0.05 * Math.sin(a * 5 - d * 2 + j)); e = Math.sqrt(1 - P[j][2] * P[j][2]);
+      this.v(x + Math.sin(a) * w, y + P[j][1] * h, z + Math.cos(a) * w, Math.sin(a) * e, P[j][2], Math.cos(a) * e, r * a, P[j][1] * h * 1.3, s || 'hedge', 1);
+    }
+    for (j = 0; j + 1 < m; j++) for (i = 0; i < n; i++) { k = b + j * (n + 1) + i; this.t(k, k + 1, k + n + 2); if (j + 2 < m) this.t(k, k + n + 2, k + n + 1); }
     return this;
   };
   // a round bar through points [[x, y, z] ...]
@@ -393,16 +403,18 @@
     '      float fr = A2.z, f = max(1.0 - cov(g.x, fr, gs.x - fr, w.x), 1.0 - cov(g.y, fr, gs.y - fr, w.y)); if (A2.x > 1.5) f = max(f, grid(g.x, ow / A2.x, fr * 0.8, w.x)); if (A2.y > 1.5) f = max(f, grid(g.y, wh / A2.y, fr * 0.8, w.y));',
     '      f = mix(f, min(0.5, 2.0 * fr / ow + 2.0 * fr / wh), far); float gl = (1.0 - f) * win * inP;',
     // (an office floor is often one firm's: its lamps go on and off together, or three bays at a time; windows too small to tell apart share the average)
-    '      bool home = A4.y >= 0.4 && ow * wh < 6.5; vec2 ro = vec2(floor(id.x / 3.0), fl); float lit = uLitWin * A4.z, wee = smoothstep(0.55, 1.4, max(w.x / cw, w.y / fh));',
-    '      vec3 ins = vec3(0.012, 0.013, 0.014) * uSkyC * 2.0; float occ = home ? step(pk, lit) : step(h21(vec2(fl * 1.9, seed + 11.0)) < 0.55 ? h21(vec2(fl, seed + 19.0)) : h21(ro * 1.7 + seed + 31.0), lit) * step(pk, 0.95); occ = mix(occ, min(lit, 1.0), wee);',
+    '      bool home = A4.y >= 0.4 && ow * wh < 6.5; vec2 ro = vec2(floor(id.x / 3.0), fl); float lit = uLitWin * A4.z, wee = smoothstep(0.55, 1.4, max(w.x / cw, w.y / fh)), few = smoothstep(0.30, 0.90, max(w.x / cw, w.y / fh));',   // (few: 1 when a window is smaller than a dot of the picture: then all of them get the average, or a glass tower a mile away looks like salt and pepper)
+    '      vec3 ins = vec3(0.012, 0.013, 0.014) * uSkyC * 2.0; float occ = home ? step(pk, lit) : step(h21(vec2(fl * 1.9, seed + 11.0)) < 0.55 ? h21(vec2(fl, seed + 19.0)) : h21(ro * 1.7 + seed + 31.0), lit) * step(pk, 0.95); ',
+    // (from far off groups of windows two dots wide go on and off instead, an office's groups along its floors: a skyline glitters, where the average of all is only a grey; each size of group goes over into the next)
+    '      if (wee > 0.0 && lit > 0.0) { float z = log2(max(max(w.x / cw, w.y / fh) * 2.0, 1.0)), z0 = floor(z), g0 = exp2(z0); vec2 wd = vec2(home ? 1.0 : 4.0, 1.0); float a = step(h21(floor(id / (wd * g0)) + seed * 0.37 + z0 * 3.0), lit), b = step(h21(floor(id / (wd * g0 * 2.0)) + seed * 0.37 + z0 * 3.0 + 3.0), lit); occ = mix(occ, mix(min(lit, 1.0), mix(a, b, z - z0), 0.8) * 1.4, wee); }',
     '#ifdef ROOMS',
     '      if (w.x < 0.14 && far < 0.5) { float rw = max(bay, 3.0); ins = room(vec2(clamp(q.x + rw * 0.5, 0.01, rw - 0.01), clamp(oy, 0.01, fh - 0.01)), vec3(-v.x, -v.y, v.z), vec3(rw, fh, 4.5), bi * 3.1 + fl * 17.0 + seed, home ? step(h21(vec2(bi, fl) * 1.3 + seed + 4.0), lit) : occ); } else',
     '#endif',
     '      ins += mix(vec3(1.0, 0.70, 0.40), vec3(0.85, 0.92, 1.0), step(0.75, h21((home ? id : ro) + 7.7))) * occ * 0.30;',
     // blinds and shades (facade.js): people's homes have more of them, white, cream or dark; offices one kind for the whole house, each pane's a little higher or lower than the next, none in the street floor's big panes. Under the window's head they hang in its shade
-    '      vec2 of = home ? vec2(ph, pk) : vec2(h21(ro * 1.9 + seed + 41.0), h21(ro * 2.9 + seed + 43.0)); float hg = home ? of.x : clamp(of.x + (ph - 0.5) * 0.34, 0.0, 1.0), drop = of.y < (home ? min(A4.y * 1.3, 0.82) : P.y < 9.0 ? 0.0 : A4.y) ? 0.12 + 0.88 * (home ? hg : hg * hg) : 0.0, thr = max(0.3, 1.0 - 2.2 * A4.x), bl = mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far), cz = h21(id + 2.0);',
-    '      vec3 cB = home ? (cz < 0.62 ? vec3(0.74, 0.73, 0.69) : cz < 0.86 ? vec3(0.64, 0.58, 0.46) : vec3(0.36, 0.36, 0.35)) : mix(vec3(0.66, 0.66, 0.63), vec3(0.58, 0.53, 0.44), step(0.5, h11(seed + 23.0))) * (0.84 + 0.16 * cz); cB *= (0.86 + 0.14 * cos(g.y * 95.0) * smoothstep(0.03, 0.01, w.y)) * mix(0.62, 1.0, smoothstep(0.0, 0.7, gs.y - g.y)) * (home ? 1.0 : 0.74); ins = mix(ins, cB * vec3(1.0, 0.75, 0.48) * occ * 0.55, bl); cBl = cB * bl * thr * thr;',
-    '      vec2 pn = max(A2.xy, vec2(1.0)), pane = floor(g / (gs / pn)) + id * 5.0; vec2 tip = (vec2(h21(pane + seed), h21(pane.yx + seed + 9.0)) - 0.5) * 0.035; gLean = vec3((vec2(h21(pane + seed + 5.0), h21(pane.yx + seed + 14.0)) - 0.5) * 0.034, wee); nG = normalize(N + Tn * (tip.x + 0.008 * sin(g.x * 2.4 + ph * 6.0)) + Bn * (tip.y + 0.008 * sin(g.y * 1.9 + pk * 6.0)));',
+    '      vec2 of = home ? vec2(ph, pk) : vec2(h21(ro * 1.9 + seed + 41.0), h21(ro * 2.9 + seed + 43.0)); float hg = home ? of.x : clamp(of.x + (ph - 0.5) * 0.34, 0.0, 1.0), many = home ? min(A4.y * 1.3, 0.82) : P.y < 9.0 ? 0.0 : A4.y, drop = mix(of.y < many ? 0.12 + 0.88 * (home ? hg : hg * hg) : 0.0, many * (home ? 0.56 : 0.42), few), thr = max(0.3, 1.0 - 2.2 * A4.x), bl = mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far), cz = h21(id + 2.0);',
+    '      vec3 cB = home ? mix(cz < 0.62 ? vec3(0.74, 0.73, 0.69) : cz < 0.86 ? vec3(0.64, 0.58, 0.46) : vec3(0.36, 0.36, 0.35), vec3(0.66, 0.64, 0.59), few) : mix(vec3(0.66, 0.66, 0.63), vec3(0.58, 0.53, 0.44), step(0.5, h11(seed + 23.0))) * mix(0.84 + 0.16 * cz, 0.92, few); cB *= (0.86 + 0.14 * cos(g.y * 95.0) * smoothstep(0.03, 0.01, w.y)) * mix(0.62, 1.0, max(smoothstep(0.0, 0.7, gs.y - g.y), few * 0.7)) * (home ? 1.0 : 0.74); ins = mix(ins, cB * vec3(1.0, 0.75, 0.48) * occ * 0.55, bl); cBl = cB * bl * thr * thr;',
+    '      vec2 pn = max(A2.xy, vec2(1.0)), pane = floor(g / (gs / pn)) + id * 5.0; vec2 tip = (1.0 - few) * (vec2(h21(pane + seed), h21(pane.yx + seed + 9.0)) - 0.5) * 0.035; gLean = vec3((vec2(h21(pane + seed + 5.0), h21(pane.yx + seed + 14.0)) - 0.5) * 0.034, wee); nG = normalize(N + Tn * (tip.x + (1.0 - few) * 0.008 * sin(g.x * 2.4 + ph * 6.0)) + Bn * (tip.y + (1.0 - few) * 0.008 * sin(g.y * 1.9 + pk * 6.0)));',
     '      vec3 rev = wall * 0.85, inside = mix(rev, mix(back, cM * 0.9, win * f), inP); float sl = 0.0; if (sk > 0.0) { vec2 s = vec2(strip ? q.x : ox, oy) + sn.xy * sk * dep; sl = strip ? cov(s.x, -ww * 0.5, ww * 0.5, w.x + 0.01) : cov(s.x, -ow * 0.5, ow * 0.5, w.x + 0.01) * cov(s.y, y0, y1, w.y + 0.01); } sl = mix(sl, 0.8, far);',
     '      wall = mix(wall, inside, op); fRough = mix(fRough, 0.5, op); fMetal = mix(fMetal, 0.0, op); nt *= 1.0 - op; wGlass = gl * op; cGlass = ins; gT = cG;',
     '      fSun = mix(1.0, mix(0.4, sl, inP), op); fOcc = mix(1.0, mix(0.66, 0.88, inP), op * (1.0 - far)); vec3 rn = strip || abs(ox) > ow * 0.5 ? (q.x < x ? Tn : -Tn) : vec3(0.0, oy < y0 ? 1.0 : -1.0, 0.0); fN = normalize(mix(N, mix(rn, N, inP), op * (1.0 - far)));',
@@ -459,9 +471,11 @@
     // and none builds over a room you can go into: a room opens the City's own wall (js/rooms.js), or that of the landmark it names (def.landmark)
     var RO = (RP.Rooms && RP.Rooms.list || []).filter(function (r) { return r.def.at && !r.def.landmark && !r.noWall; }).map(function (r) { var a = r.def.at; return [a.x + Math.sin(a.yaw) * 1.5, a.z + Math.cos(a.yaw) * 1.5]; });
     function room(P) { return P && RO.some(function (p) { for (var i = 0, j = P.length - 2, y = false; i < P.length; j = i, i += 2) if ((P[i + 1] > p[1]) !== (P[j + 1] > p[1]) && p[0] < (P[j] - P[i]) * (p[1] - P[i + 1]) / (P[j + 1] - P[i + 1]) + P[i]) y = !y; return y; }); }
+    // (a house and its wings, r.wing, are one house of the City's: a room in one of them has them all left out, or the room would stand without its walls)
+    var full = new Set(); L.list.forEach(function (o) { (o.rows || []).forEach(function (r) { if (room(out(r))) full.add(r.wing || r); }); });
     L.list.forEach(function (o) {
       if (!o.rows) return; var kind = o.id.replace(/\d+$/, '');
-      for (var i = o.rows.length - 1; i >= 0; i--) if (met(H, o.cut[i]) || room(out(o.rows[i])) || met(W, o.cut[i], 0.8, kind, out(o.rows[i]))) { L.spared.push(o.id + ' ' + o.rows[i][0]); o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); }
+      for (var i = o.rows.length - 1; i >= 0; i--) if (met(H, o.cut[i]) || full.has(o.rows[i].wing || o.rows[i]) || met(W, o.cut[i], 0.8, kind, out(o.rows[i]))) { L.spared.push(o.id + ' ' + o.rows[i][0]); o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); }
       o.cut.forEach(function (c, i) { put(W, [c[0], c[1], 1, kind, out(o.rows[i])]); });
     });
     L.list = L.list.filter(function (o) { if (o.outline && room(o.outline)) { L.spared.push(o.id); return false; } return !o.rows || o.rows.length; });   // (o.outline: of a house that isn't in a list, [x, z, ...], so that it can be left out for a room)

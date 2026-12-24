@@ -82,7 +82,7 @@ for i, n in sorted(pair.items(), key=lambda t: (t[1], t[0])):
     for yy, p in B[i][4]:
         if len(p) > 2 and yy > low + 1.8 and sg.Polygon(p).area > 12: lv[round(float(yy))].append(sg.Polygon(p).buffer(.06))
     up = sorted(((big(shapely.union_all(v)).area, y0, big(shapely.union_all(v)).simplify(.4)) for y0, v in lv.items()), key=lambda t: -t[0])[:4]; up = [[y0, flat(ring(g0))] for ar, y0, g0 in up if len(g0.exterior.coords) < 24]
-    if hm > 78 or low > 62: why['a tower'] += 1; left.append((round(main[1]), a, cl, y, round(hm), c0)); continue
+    if hm > 78 or low > 62 or a in ('335 West 38', '325 West 37'): why['a tower'] += 1; left.append((round(main[1]), a, cl, y, round(hm), c0)); continue
     head = [a[:40], *c0, flat(P), round(low, 1)]; s = [f[0] for f in F]
     if (cl[0] in 'LFE' or cl[0] in 'OK' and y < 1946) and low > 11.5:
         k = 'beaux' if y < 1912 and h % 3 else 'round' if y < 1900 else 'gothic' if y > 1922 and h % 2 else 'plain'; c = ['buff', 'tan', 'lime', 'buff', 'red', 'grey', 'terra', 'buff', 'deep'][h // 7 % 9]; c = {'orange': 'terra', 'cream': 'lime', 'white': 'marble', None: c}.get(tone(i), tone(i))

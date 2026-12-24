@@ -8,6 +8,8 @@
  *           (or once 'glance' is known, which nobody else does at all)
  *   deed    what they do: 'glance' looks over their shoulder, 'back' is back at a picture they drew, 'tube' carries one out, 'prints' leaves wet footprints.
  *           While a deed stands, no visitor of that look does it, so whoever fits all three is the thief
+ * On levels with k.level.shy (how many of them at a time, 0 to 1) some visitors look over their shoulder for a while too (shy()), as often as a thief: without a clue it proves nothing. Before
+ * that clue about a look can be given, its doubles have to have kept still for STILL seconds, so nobody who was just seen at it fits.
  * The visitors are kept apart by where they choose to go next (rule(), asked by js/crowd.js). Nobody is ever moved or changed.
  * A clue is checked at every step: once it no longer holds it is crossed out (gone), and dropped a little later. It is never left false.
  *
@@ -20,15 +22,16 @@
  *   b.tell(file)                 the next clue, now known to the player: 'look', 'where' or 'deed'; '' if there is nothing new to say
  *   b.fits(p, file)              how many of its standing clues fit this person; -1 if one of them does not
  *   b.sure(p)                    do three clues about one thief all fit this person?
+ *   b.glancers                   do visitors look over their shoulder too on this level?
  *   b.files                      [{ t, look, where: { room, from, at, gone }, deed: { what, work, room, at, gone }, news }]
  */
 (function () {
   'use strict';
   if (window.WP_LOCKED) return;
-  var WP = window.WP, MAP = WP.MAP, SAW = 40, SHOWN = 7;
+  var WP = window.WP, MAP = WP.MAP, SAW = 40, SHOWN = 7, PEEK = 1.3, STILL = 6;
 
   WP.casebook = function (k) {
-    var job = k.job, crowd = k.crowd, idle = 0, since = 0, tick = 0, warned = -99, files = k.list.map(function (t) { return { t: t, look: false, where: null, deed: null, news: 0 }; });
+    var job = k.job, crowd = k.crowd, soon = false /* told what they do but not where: the room follows shortly */, idle = 0, since = 0, tick = 0, warned = -99, files = k.list.map(function (t) { return { t: t, look: false, where: null, deed: null, news: 0 }; });
     function thief(p) { return k.list.some(function (t) { return t.p === p && !t.caught; }); }
     function doubles(id) { return crowd.people.filter(function (p) { return p.id === id && !p.guard && !p.gone && !p.jailed && !thief(p); }); }
     function room(p) { var R = MAP.at(p.x, p.z); return R ? R.id : ''; }
@@ -36,7 +39,7 @@
     function place(t) { var q = t.at === 'going' && t.to ? MAP.at(t.to.x, t.to.z) : null; return (q || MAP.at(t.p.x, t.p.z) || { id: '' }).id; }
     function holds(q) { return q && !q.gone; }
     // are they in that room, or is any walk they have planned going there or through it?
-    function through(w, id) { var r = MAP.room[id].r; return w.some(function (q) { return q[0] > r[0] && q[0] < r[2] && q[1] > r[1] && q[1] < r[3]; }); }
+    function through(w, id) { return crowd.through({ pts: w }, id); }
     function due(p, id) { return room(p) === id || (!p.ctl && (p.place.room === id || p.legs.some(function (g) { return g.place.room === id || (g.path && g.t1 > crowd.time() && through(g.path, id)); }))); }
     function few(t, id) { return doubles(t.p.id).filter(function (p) { return due(p, id); }).length < 3; }
     function at(p, work) { return p.place && p.place.work === work && !p.ctl; }
@@ -47,13 +50,25 @@
       if (t.carry && id && !same.some(function (p) { return p.tube && due(p, id); })) return { what: 'tube', room: id };
       return { what: 'glance', room: '' };
     }
+    // (and as soon as there is nothing to go on: the next clue is due before long and must not have to wait for them)
+    function glances(f) { return !f.t.caught && f.look && ((holds(f.deed) && f.deed.what === 'glance') || (idle > k.level.gap - STILL - PEEK && !holds(f.deed)) || (upto(f) === 'deed' && doing(f).what === 'glance')); }
+    function shy(dt) {
+      var hush = {}; if (!k.level.shy) return; files.forEach(function (f) { if (glances(f)) hush[f.t.p.id] = true; });
+      crowd.people.forEach(function (p) {
+        if (p.guard) return; if (p.ctl) { if (p.peek && !k.list.some(function (t) { return t.p === p; })) p.peek = 0; return; } var s = p.shy || (p.shy = { on: Math.random() < k.level.shy, t: Math.random() * 20, k: 1, over: 1 }); s.t -= dt; if (s.t < 0) { s.on = Math.random() < k.level.shy; s.t = 12 + Math.random() * 14; } if (!s.on || hush[p.id] || p.gone || p.flee || p.jailed) { p.peek = 0; s.k = 1; return; }
+        s.k -= dt; if (s.k < -PEEK) { s.k = (0.6 + Math.random() * 0.8) * (k.level.nerves || 4); s.over = Math.random() < 0.5 ? 1 : -1; } p.peek = s.k < 0 ? s.over * 1.35 * Math.sin(Math.min(1, -s.k / PEEK) * Math.PI) : 0; if (p.peek) p.peeked = job.time;
+      });
+    }
     function next(f) {
+      var n = upto(f); if (n === 'deed' && k.level.shy && doing(f).what === 'glance' && doubles(f.t.p.id).some(function (p) { return p.peeked !== undefined && job.time - p.peeked < STILL; })) return ''; return n;
+    }
+    function upto(f) {
       var t = f.t, id = place(t), d; if (t.caught) return ''; if (!f.look) return 'look'; if (!holds(f.where) && id && (few(t, id) || (holds(f.deed) && f.deed.what === 'glance'))) return 'where';
       if (!holds(f.deed) || (!holds(f.where) && f.deed.what !== 'glance')) return 'deed'; if (f.deed.what === 'glance' && holds(f.where) && few(t, id)) { d = doing(f); if (d.what !== 'glance') return 'deed'; } return '';
     }
     function tell(f) {
       var n = next(f), t = f.t; if (!n) return ''; since = 0; f.news = job.time;
-      if (n === 'look') f.look = true; else if (n === 'where') f.where = { room: place(t), from: t.from && t.from !== place(t) ? t.from : '', at: job.time, gone: 0 }; else { f.deed = doing(f); f.deed.at = job.time; f.deed.gone = 0; } return n;
+      if (n === 'look') f.look = true; else if (n === 'where') f.where = { room: place(t), from: t.from && t.from !== place(t) ? t.from : '', at: job.time, gone: 0 }; else { f.deed = doing(f); f.deed.at = job.time; f.deed.gone = 0; if (!holds(f.where)) soon = true; } return n;
     }
     // does it still hold?
     function check(f) {
@@ -81,11 +96,11 @@
       for (i = 0; i < open.length; i++) {
         f = open[i]; best = null; bd = 1e9; crowd.people.forEach(function (p) { var s = p.saw, d; if (!s || s.t !== f.t || job.time - s.at > SAW || p.guard || p.gone || p.ctl || p.flee || p.jailed) return; d = (p.x - k.pos.x) * (p.x - k.pos.x) + (p.z - k.pos.z) * (p.z - k.pos.z) + (p.walk ? 60 : 0); if (d < bd) { bd = d; best = p; } });
         if (best && k.ask(best, f, next(f))) { since = idle = 0; return true; }
-        if (radio && (k.level.renew || idle > k.level.gap + 2)) { k.radio(tell(f), f); idle = 0; return true; }
+        if (radio && (k.level.renew || idle > k.level.gap + 2)) { i = tell(f); k.radio(i, f); idle = i === 'look' ? k.level.gap - 2 : 0; return true; }          // (a look alone is nowhere to go: the next one follows)
       } return false;
     }
     function step(dt) {
-      files.forEach(check); tick -= dt; since += dt; idle = acting() ? 0 : idle + dt;
+      files.forEach(check); shy(dt); tick -= dt; since += dt; idle = acting() ? 0 : idle + dt; if (soon && !acting()) { soon = false; idle = Math.max(idle, k.level.gap - 1); }
       if (tick <= 0) { tick = 0.4; files.forEach(function (f) { var t = f.t; if (t.caught || t.plan === 'flee') return; crowd.people.forEach(function (p) { var dx = p.x - t.p.x, dz = p.z - t.p.z; if (!p.guard && !p.ctl && !p.gone && dx * dx + dz * dz < 81 && k.line(p.x, p.z, t.p.x, t.p.z)) p.saw = { t: t, at: job.time }; }); }); }
       files.forEach(function (f) { if (f.renew > 0 && (f.renew -= dt) <= 0) { f.renew = 0; if (next(f) === 'where') k.radio(tell(f), f); } });
       if (idle > k.level.gap) offer(true); else if (since > k.level.more && !job.clues.length) { if (!offer(false)) since -= 2; }
@@ -93,14 +108,14 @@
     var busy = {}; job.wanted.forEach(function (w) { busy[w.p.room] = true; });      // the rooms of the three pictures: one fewer there, since that is where the clues will be about
     crowd.rule = rule;
     return {
-      files: files, step: step, tell: tell, next: next, fits: fits, offer: offer, few: few, idle: function () { return idle; },
+      files: files, glancers: !!k.level.shy, step: step, tell: tell, next: next, fits: fits, offer: offer, few: few, idle: function () { return idle; },
       sure: function (p) { return files.some(function (f) { return !f.t.caught && f.look && holds(f.where) && holds(f.deed) && fits(p, f) === 3; }); },
       // before a swap: has there been a sign in the last ten seconds? If not, the picture's own alarm says that somebody stands too close
       warn: function (w, q) { if (job.time - warned < 10) return; warned = job.time; k.alarm(w, q); },
       known: function (t) { var f = files[t.i]; return f.look + !!holds(f.where) + !!holds(f.deed); },
       // the file with the most clues that hold, and how many
       best: function () { var b = null; files.forEach(function (f) { var n = f.t.caught ? 0 : f.look + !!holds(f.where) + !!holds(f.deed); if (n && (!b || n > b.n)) b = { f: f, n: n }; }); return b; },
-      free: function () { crowd.rule = null; crowd.people.forEach(function (p) { p.saw = null; }); }
+      free: function () { crowd.rule = null; crowd.people.forEach(function (p) { p.saw = p.shy = null; p.peek = 0; p.peeked = undefined; }); }
     };
   };
 })();

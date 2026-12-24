@@ -34,10 +34,13 @@
     fountain: ['fountain', 75, 0.85, 7, 1, 0, function (f) { return 1; }], falls: ['falls', 90, 0.9, 9, 0, 0, function () { return 1; }], slip: ['lapping', 55, 0.8, 8, 0, 0, function () { return 1; }],
     buckets: ['buckets', 120, 0.75, 9, 0.6, 13, function (f) { S.drummer.on = day(f, 11, 23) && t % 100 < 62; return S.drummer.on ? 1 : 0; }], hoof: ['hoof', 55, 0.5, 6, 0.4, 0, function (f) { return day(f, 9, 22) && t % 70 < 26 ? 1 : 0; }]
   };
+  // the memorial's two pools (js/city/parks/memorial.js): fifty-five metres a side, and the water comes down all four. It is heard from the edge nearest to you, not from the middle
+  var POOL = [[396.8, 5549.2, 451.8, 5604.2], [463.3, 5651.4, 519.2, 5707.4]]; S.edge = function (q, x, z) { var a = Math.max(q[0], Math.min(q[2], x)), b = Math.max(q[1], Math.min(q[3], z)); if (a === x && b === z) { var m = [x - q[0], q[2] - x, z - q[1], q[3] - z], w = m.indexOf(Math.min.apply(null, m)); if (w === 0) a = q[0]; else if (w === 1) a = q[2]; else if (w === 2) b = q[1]; else b = q[3]; } return { x: a, z: b, d: dist(x, z, a, b) }; };
+  function pools(x, y, z, n) { for (var i = 0; i < 2; i++) { var e = S.edge(POOL[i], x, z); if (e.d > 160) continue; ready('falls'); if (e.d < 110) n = put(n, 'pool' + i, 'falls', e.x, y > 30 ? 0 : -2.5, e.z, GOES.falls, 1.15 * Math.min(1, (110 - e.d) / 55), e.d); } return n; }
   var best = [null, null], cand = [];
   function goes(x, y, z, f) {
     var n = 0, k, G, L, i, d, v, c, j; for (k in GOES) {
-      G = GOES[k]; L = P[k]; for (i = 0; i < L.length; i += 3) { d = dist(x, z, L[i], L[i + 1]); if (d > G[1] * 1.6) continue; ready(G[0]); if (d > G[1]) continue; v = G[2] * G[6](f) * Math.min(1, L[i + 2]) * Math.min(1, (G[1] - d) / (G[1] * 0.4)); if (G[5] && !S.seen[k]) v *= Math.max(0, Math.min(1, (d - G[5]) / 8)); if (v > 0.02) n = put(n, k + i, G[0], L[i], y > 30 ? 0 : null, L[i + 1], G, v, d); }
+      G = GOES[k]; L = P[k]; if (k === 'falls') n = pools(x, y, z, n); for (i = 0; i < L.length; i += 3) { if (k === 'falls' && L[i + 1] > 5000) continue; d = dist(x, z, L[i], L[i + 1]); if (d > G[1] * 1.6) continue; ready(G[0]); if (d > G[1]) continue; v = G[2] * G[6](f) * Math.min(1, L[i + 2]) * Math.min(1, (G[1] - d) / (G[1] * 0.4)); if (G[5] && !S.seen[k]) v *= Math.max(0, Math.min(1, (d - G[5]) / 8)); if (v > 0.02) n = put(n, k + i, G[0], L[i], y > 30 ? 0 : null, L[i + 1], G, v, d); }
     }
     // steam: from the city's own stacks
     var C = RP.City, T = C && C.at && C.at(x, z), q = T && T.stSteam, b = 26, bi = -1; if (q) for (i = 0; i < q.length; i += 3) { d = dist(x, z, q[i], q[i + 2]); if (d < b) { b = d; bi = i; } } if (bi >= 0 && ready('steam')) n = put(n, 'steam' + bi, 'steam', q[bi], q[bi + 1], q[bi + 2], STEAM, 0.35 * Math.min(1, (26 - b) / 10), b);
@@ -92,6 +95,8 @@
     if (!P || !A.ok) return false; var L = P.bell, m = 430, w = -1, i, d; for (i = 0; i < L.length; i += 5) { d = dist(S.x, S.z, L[i], L[i + 1]) * (L[i + 4] ? 0.75 : 1); if (d < m) { m = d; w = i; } } if (w < 0 || !ready('bell')) return false;
     bells.length = 0; var big = L[w + 3] < 1, gap = big ? 2.5 : 2; for (i = 0; i < n; i++) bells.push([0.5 + i * gap, big ? 'bell' : 'bell.small', w]); if (peal && L[w + 4]) bells.push([n * gap + 2.5, 'peal', w]); return true;
   };
+  // Sunday morning: they ring for the service, a round of it every minute and a bit from a quarter past ten until nearly twelve
+  var service = 8; function sunday(f, dt) { if (!RP.Clock || RP.Clock.day % 7 || f.h < 10.25 || f.h > 11.8 || (service -= dt) > 0 || bells.length) return; service = S.toll(0, true) ? 60 + Math.random() * 25 : 4; }
   function ring(dt) {
     if (!bells.length) return; for (var i = 0; i < bells.length; i++) bells[i][0] -= dt; if (bells[0][0] > 0) return; var b = bells.shift(), L = P.bell, w = b[2];
     once(b[1], L[w], L[w + 2] * 0.8, L[w + 1], { gain: 0.8, ref: 60, roll: 1.1, rate: L[w + 3], vary: 0.004, far: 700, rev: 0.8, prio: 1 });
@@ -113,8 +118,8 @@
     }
   }
   S.deck = [];
-  // the tram's wheels go over the saddle of a tower: the whole cabin knocks (js/story/tram.js: at 1571 and 2262)
-  var TOWER = [1571, 2262], tramX = 0; function tower(x, y, z) { var r = RP.Story && RP.Story.tram; if (!r || !r.riding) { tramX = 0; return; } for (var i = 0; i < 2; i++) if (tramX && (tramX - TOWER[i]) * (r.x - TOWER[i]) <= 0 && tramX !== r.x) { _p.x = x; _p.y = y + 2.4; _p.z = z; if (A.play('tram.tower', { pos: _p, gain: 0.7, bus: 'amb', ref: 6, rev: 0.1, prio: 4, wall: false })) { S.played++; S.last = 'tram.tower'; } } tramX = r.x; }
+  // the tram's wheels go over the saddle of a tower: the whole cabin knocks (js/story/tram.js: three towers)
+  var TOWER = [1582, 1900, 2260], tramX = 0; function tower(x, y, z) { var r = RP.Story && RP.Story.tram; if (!r || !r.riding) { tramX = 0; return; } for (var i = 0; i < TOWER.length; i++) if (tramX && (tramX - TOWER[i]) * (r.x - TOWER[i]) <= 0 && tramX !== r.x) { _p.x = x; _p.y = y + 2.4; _p.z = z; if (A.play('tram.tower', { pos: _p, gain: 0.7, bus: 'amb', ref: 6, rev: 0.1, prio: 4, wall: false })) { S.played++; S.last = 'tram.tower'; } } tramX = r.x; }
 
   // the shops one can go into: the bell over the door, and the till when somebody has paid
   var BELL = /^(tailor|hardware|deli|diner|loan|jewel)$/; RP.on('door', function (room, part, to) {
@@ -133,7 +138,7 @@
   RP.on('cash', function (n) { var h = RP.Rooms && RP.Rooms.here; if (n < 0 && h && /^(tailor|bodyshop|hardware|deli|diner)$/.test(h.id) && A.ok) { var c = h.points && (h.points.till || h.points.counter || h.points.clerk); A.play('till', { pos: c ? { x: c.x, y: (c.y || 0) + 1, z: c.z } : null, gain: 0.4, ref: 3, rev: 0.3, wall: false }); } });
 
   S.tick = function (x, y, z, dt) {
-    var f = CS.last, k, i; S.x = x; S.z = z; if (!P || !f) return; t += dt; inside = f.room ? (f.room === 'tunnel' ? 0 : f.kind === 'garage' ? 0.4 : 0.2) : f.car ? 0.55 : 1;  stops(x, z); goes(x, y, z, f); ring(dt); trains(x, y, z, dt); tower(x, y, z);
+    var f = CS.last, k, i; S.x = x; S.z = z; if (!P || !f) return; t += dt; inside = f.room ? (f.room === 'tunnel' ? 0 : f.kind === 'garage' ? 0.4 : 0.2) : f.car ? 0.55 : 1;  stops(x, z); goes(x, y, z, f); sunday(f, dt); ring(dt); trains(x, y, z, dt); tower(x, y, z);
     if (S.post && (dist(x, z, S.post.x, S.post.z) > 22 || inside < 0.5)) { S.post.l && S.post.l.stop(0.2); S.post = null; }
     CS.hush = Math.max(0, (CS.hush || 0) - dt); if (inside >= 0.5 && f.solemn < 0.5 && y < 45 && CS.hush <= 0) { i = Math.floor(Math.random() * OFTEN.length); for (k = 0; k < OFTEN.length; k++) { var o = OFTEN[(i + k) % OFTEN.length]; if (Math.random() < o[0] / 3600 * dt && o[1](x, y, z, f)) { CS.hush = o[0] > 400 ? 0.4 : 2.5; break; } } }
     for (k in want) if (want[k] > 0 && (want[k] -= dt) <= 0 && !/^(things|hits|foley|city|block)$/.test(k)) A.free(k);      // (those five are everybody's: never let go from here)

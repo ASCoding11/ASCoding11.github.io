@@ -6,9 +6,8 @@
   L.add({
     // top bar, menu
     '‹ Back': '‹ Volver', '‹ Quit': '‹ Salir', 'Surface': 'Superficie', 'Sound on': 'Sonido activado', 'Sound off': 'Sonido desactivado', 'Sound (M)': 'Sonido (M)',
-    'Daily rare-answer dive': 'Buceo diario de respuestas raras', 'Rarer answers sink deeper': 'Las respuestas más raras bajan más hondo',
-    'Eight prompts, thousands of right answers. Name the one hardly anyone would think of: the obvious answers barely dent the surface, the deep cuts carry you toward the trench.':
-      'Ocho consignas, miles de respuestas correctas. Di la que casi nadie pensaría: las obvias apenas rozan la superficie, las rarezas te llevan hacia la fosa.',
+    'Daily rare-answer dive': 'Buceo diario de respuestas raras',
+    'Eight prompts a day. Find the right answer that hardly anyone else would say.': 'Ocho consignas al día. Encuentra la respuesta correcta que casi nadie más diría.',
     'Diver': 'Buzo', 'Daily Dive': 'Buceo diario', "Today's results": 'Resultados de hoy', 'Practice topic': 'Tema de práctica', 'Any topic': 'Cualquier tema',
     'Past dives': 'Buceos anteriores', "Replay any of the last 30 Daily Dives. It's practice: no streak, and nothing is sent.": 'Vuelve a jugar cualquiera de los últimos 30 buceos diarios. Es práctica: no cuenta para la racha y no se envía nada.',
     'Day streak': 'Racha de días', 'Best depth': 'Mejor profundidad', 'Dives': 'Buceos', 'Blowfish Brawl · 2–12 players': 'Blowfish Brawl · 2 a 12 jugadores',
@@ -16,8 +15,8 @@
     'Puffer Party · 2–12 players': 'Puffer Party · 2 a 12 jugadores', 'Hot potato with Deepword\'s answers.': 'Papa caliente con las respuestas de Deepword.',
     'Take turns naming answers while the pufferfish swells. Run out of time and it pops on you. Online, or solo against bots.': 'Por turnos, nombra respuestas mientras el pez globo se infla. Si se te acaba el tiempo, te explota. En línea o solo contra bots.',
     'Everyone gets the same prompt and ten seconds. Blank, invalid or already taken, and you puff up. Three puffs and you pop.': 'Todos reciben la misma consigna y diez segundos. Si dejas en blanco, no vale o alguien ya la dijo, te inflas. Tres infladas y explotas.',
-    'The box turns green when your answer counts. Capitals, accents, "the", plurals, spaces, hyphens and British or American spelling never matter. A small typo of a well-known answer counts by itself; other near misses get a "Did you mean" button to press. When the dive is over, open each prompt to see its best answers, or every answer.':
-      'El recuadro se pone verde cuando tu respuesta cuenta. Nunca importan las mayúsculas, los acentos, "the", los plurales, los espacios, los guiones ni la ortografía británica o estadounidense. Un error chico en una respuesta conocida cuenta solo; si casi aciertas otra, aparece un botón de "¿Quisiste decir?" para tocar. Cuando termina el buceo puedes abrir cada consigna para ver sus mejores respuestas, o todas.',
+    'Nothing tells you while you type whether an answer counts: press Dive to find out, and try again while you have air. Capitals, accents, "the", plurals, spaces, hyphens and British or American spelling never matter. A small typo of a well-known answer counts by itself; other near misses get a "Did you mean" button to press. When the dive is over, open each prompt to see its best answers, or every answer.':
+      'Mientras escribes, nada te dice si tu respuesta cuenta: toca Bucear para saberlo, y prueba otra mientras te quede aire. Nunca importan las mayúsculas, los acentos, "the", los plurales, los espacios, los guiones ni la ortografía británica o estadounidense. Un error chico en una respuesta conocida cuenta solo; si casi aciertas otra, aparece un botón de "¿Quisiste decir?" para tocar. Cuando termina el buceo puedes abrir cada consigna para ver sus mejores respuestas, o todas.',
     'Your month': 'Tu mes', 'Advertisement': 'Publicidad',
     'Prompts and the lists of what people say are our own. More answers, and how well known they are, come from Wikidata, Wikipedia pageviews, Linguabase and GeoNames (geonames.org, CC BY 4.0). ·':
       'Las consignas y las listas de lo que dice la gente son nuestras. Más respuestas, y qué tan conocidas son, salen de Wikidata, las visitas de Wikipedia, Linguabase y GeoNames (geonames.org, CC BY 4.0). Las consignas y respuestas están en inglés. ·',
@@ -34,8 +33,8 @@
     '<b>Blowfish Brawl:</b> same prompt for everyone in the room, 10 seconds that shrink to 6. An answer nobody else sent first keeps you safe; a blank, an invalid answer or a duplicate puffs you up. Three puffs and you pop. Last one swimming wins.':
       '<b>Blowfish Brawl:</b> la misma consigna para toda la sala, 10 segundos que bajan a 6. Una respuesta que nadie mandó antes te salva; en blanco, inválida o repetida te infla. Tres infladas y explotas. Gana el último que sigue nadando.',
     '<b>Keys:</b> Enter sends, Esc pauses in Practice, M mutes.': '<b>Teclas:</b> Enter envía, Esc pausa en Práctica, M silencia.',
-    '<b style="color:var(--ink)">Dive:</b> read the prompt, type an answer, press Enter or Dive. Right answers turn the box green. The fewer people would say your answer, the more it scores (10 to 100 points), and each point is 15 m deeper. Other divers\' answers never change your score.':
-      '<b style="color:var(--ink)">Bucear:</b> lee la consigna (en inglés), escribe una respuesta y presiona Enter o Bucear. Las respuestas correctas ponen el recuadro verde. Cuanta menos gente diría tu respuesta, más vale (de 10 a 100 puntos), y cada punto son 15 m más hondo. Las respuestas de otros buzos nunca cambian tus puntos.',
+    '<b style="color:var(--ink)">Dive:</b> read the prompt, type an answer, press Enter or Dive. That is when you find out if it counts; if it doesn\'t, try another while you have air. The fewer people would say your answer, the more it scores (10 to 100 points), and each point is 15 m deeper. Other divers\' answers never change your score.':
+      '<b style="color:var(--ink)">Bucear:</b> lee la consigna (en inglés), escribe una respuesta y presiona Enter o Bucear. Ahí te enteras de si cuenta; si no, prueba otra mientras te quede aire. Cuanta menos gente diría tu respuesta, más vale (de 10 a 100 puntos), y cada punto son 15 m más hondo. Las respuestas de otros buzos nunca cambian tus puntos.',
     '<b style="color:var(--ink)">Tiers:</b> Shallows (10 points), Reef (30), Drop-off (50), Deep water (70), Abyss (90) and Seafloor (100). The more people would say an answer, the shallower it sits.':
       '<b style="color:var(--ink)">Niveles:</b> Bajíos (10 puntos), Arrecife (30), Talud (50), Aguas profundas (70), Abismo (90) y Lecho marino (100). Cuanta más gente diría una respuesta, menos honda queda.',
     '<b style="color:var(--ink)">Air:</b> 30 seconds per prompt. Out of air means no points for that prompt.': '<b style="color:var(--ink)">Aire:</b> 30 segundos por consigna. Si te quedas sin aire, no sumas puntos en esa consigna.',
@@ -46,8 +45,8 @@
     'Geography': 'Geografía', 'Animals': 'Animales', 'Food': 'Comida', 'Words': 'Palabras', 'Pop culture': 'Cultura pop', 'Science': 'Ciencia', 'Sports': 'Deportes', 'Everyday': 'Vida diaria',
     '{c} practice': 'Práctica de {c}', 'Practice dive': 'Buceo de práctica', 'Past dive · {d}': 'Buceo anterior · {d}', 'Word': 'Palabra', 'Category': 'Categoría',
     // the dive
-    '{n} pts': '{n} pts', 'pts': 'pts', 'Type your answer…': 'Escribe tu respuesta…', 'Your answer': 'Tu respuesta', 'Dive': 'Bucear', 'Loading the answers…': 'Cargando las respuestas…', 'Checking the deep answers…': 'Revisando las respuestas más hondas…',
-    '{n} answers count': 'Valen {n} respuestas', 'Not on the list yet…': 'Todavía no está en la lista…', '"{a}" isn\'t on the list.': '"{a}" no está en la lista.', 'Try another.': 'Prueba con otra.',
+    '{n} pts': '{n} pts', 'pts': 'pts', 'Points': 'Puntos', 'Dive log': 'Registro del buceo', 'Your answers': 'Tus respuestas', 'Type your answer…': 'Escribe tu respuesta…', 'Your answer': 'Tu respuesta', 'Dive': 'Bucear', 'Loading the answers…': 'Cargando las respuestas…', 'Checking the deep answers…': 'Revisando las respuestas más hondas…',
+    '{n} answers count': 'Valen {n} respuestas', '"{a}" isn\'t on the list.': '"{a}" no está en la lista.', 'Try another.': 'Prueba con otra.',
     'Did you mean': '¿Quisiste decir', 'or': 'o', 'Out of air': 'Sin aire', 'No points this time.': 'Esta vez no sumaste puntos.',
     ' (read as {a}, from "{b}")': ' (leído como {a}, de "{b}")', '(read as {a}, from "{b}")': '(leído como {a}, de "{b}")', '+{p} pts · {m} deeper': '+{p} pts · {m} más hondo',
     '{n} answers counted': '{n} respuestas válidas', 'yours is the #{r} most said': 'la tuya es la #{r} más dicha', 'outside the most-said answers': 'fuera de las más dichas', '{k} other diver said this today': 'Otro buzo dijo esto hoy',
