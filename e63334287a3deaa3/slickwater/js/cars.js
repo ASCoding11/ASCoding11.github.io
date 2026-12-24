@@ -343,15 +343,16 @@
   C.skin = function (h) { var D = GEO[h.kind]; return D && h.lvl < 3 ? D.skin[h.lvl < 2 ? 0 : 1] : null; };
   var freeS = [];
   function row(i, k, a, b, c, d) { var o = (i * ROW + k) * 4; car[o] = a; car[o + 1] = b; car[o + 2] = c; car[o + 3] = d; tCar.needsUpdate = true; }
+  C.haul = [];   // the vans and box trucks among them: js/livery.js paints a firm's name on their sides
   C.add = function (kind, hex, num) {
     var want = null; if (!GEO[kind]) { if (!C.kinds[kind]) return null; RP.sys.need('car:' + kind); want = kind; kind = C.stand(kind); } if (!kind || free.length < 6) return null; var h = { want: want, kind: kind, K: C.kinds[kind], hex: hex, num: num == null ? Math.random() * 65535 | 0 : num, i: free.pop(), w: null, s: -1, lvl: 4, who: -1, p: -1, ride: -1, r: -1, m: new T.Matrix4(), dents: 0, bits: 0, dirty: 0.25, steer: 0, turn: 0, lift: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], l: new Float32Array(10) };
-    C.count++; for (var k = 0; k < ROW; k++) row(h.i, k, 0, 0, 0, 0); paint(h); return h;
+    if (kind === 'van' || kind === 'boxtruck') C.haul.push(h); C.count++; for (var k = 0; k < ROW; k++) row(h.i, k, 0, 0, 0, 0); paint(h); return h;
   };
   function paint(h) { var c = RP.col(h.hex || '#888888'), a = h.num + M.clamp(h.dirty, 0, 0.98); c.r *= 0.72; c.g *= 0.72; c.b *= 0.72; /* half of what lacquered paint gives back is the sky's */ row(h.i, 0, c.r, c.g, c.b, a); if (h.w) h.w.forEach(function (i) { row(i, 0, c.r, c.g, c.b, a); }); }
   C.color = function (h, hex) { h.hex = hex; paint(h); }; C.dirt = function (h, d) { h.dirty = d; paint(h); };
   C.left = function () { return free.length; };   // places left. Parked cars leave the last KEPT to what drives: a car without a place is not drawn
   C.KEPT = 160;
-  C.free = function (h) { if (!h || h.i < 0) return; C.lod(h, 4); free.push(h.i); h.i = -1; C.count--; };
+  C.free = function (h) { if (!h || h.i < 0) return; var q = C.haul.indexOf(h); if (q >= 0) C.haul.splice(q, 1); C.lod(h, 4); free.push(h.i); h.i = -1; C.count--; };
   // through a scope a car a hundred metres off fills the picture like one at twenty: it is as near as it looks, but no nearer than level 2 (no wheels
   // or shade of its own, which are few), and none is drawn that wouldn't be without it: the places in the pool are counted)
   C.view = function () { var c = RP.R.camera; return M.clamp(Math.tan(c.fov * Math.PI / 360) / 0.6, 0.15, 1); };

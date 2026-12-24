@@ -10,11 +10,10 @@
  * `live: true` to its catalogue file, run  node e63334287a3deaa3/shop/tools/server-data.js  and commit what it writes.
  *
  * A LOOK is { id, slot, name, desc, c: [colour, colour], ... } in the game's js/looks.js, plus whatever that file needs to draw
- * it. Two kinds:
- *   for sale   its id is an item of shop/catalog/<game>.js ('hw-worker-green-overalls'), which gives its rarity and
- *              the drops it is in (cosmetics.js odds); the account owns it (the wallet's `owned`).
- *   earned     it has `earn: { txt, v, done(core) }` and an id with no price ('hw-worker-camp-founder'): doing what txt says
- *              gives it, for good. It is never sold. About a quarter of each game's looks are these.
+ * it. Its id is an item of shop/catalog/<game>.js ('hw-worker-green-overalls'), which gives its rarity and the drops it is in
+ * (cosmetics.js odds); the account owns it (the wallet's `owned`). No look is earned by playing. Ten were, until 24 December
+ * 2026: whoever had one by then keeps it (`earned`, below, which nothing adds to any more). `hid` marks one whose name says
+ * the player did something, so it is in no drop and only someone who has it is shown it.
  * Captains own them all, unless they switched their free passes off for the game (captains.js perksOn).
  *
  *   TycoonLooks.register({ game, slots: [[slot, label, icon]], looks: [...], apply: fn(worn), clear: [a, b] })   called by js/looks.js.
@@ -23,7 +22,7 @@
  *       b, words on the screen, whenever there is room for that.
  *   TycoonLooks.wear(id) / .takeOff(slot) / .tryOn(id) / .stopTry() / .worn() / .owns(id)
  *
- * What is worn and which looks were earned are kept in this browser: localStorage 'tycoonlooks:v1'
+ * What is worn, and which looks were earned while they could be, are kept in this browser: localStorage 'tycoonlooks:v1'
  * { worn: { game: { slot: id } }, earned: { id: 1 } }. Trying on is never saved, and ends by itself after a minute.
  */
 (function () {
@@ -36,8 +35,7 @@
 
   function load() { var o = null; try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} o = o && typeof o === 'object' ? o : {}; ['worn', 'earned'].forEach(function (k) { if (!o[k] || typeof o[k] !== 'object') o[k] = {}; }); return o; }
   function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
-  function done(l) { if (load().earned[l.id]) return true; try { return !!l.earn.done(H.core); } catch (e) { return false; } }
-  function owns(id) { var l = BY[id]; return !!l && (H.all() || (l.earn ? done(l) : H.has(id))); }
+  function owns(id) { var l = BY[id]; return !!l && (!!load().earned[id] || !l.hid && (H.all() || H.has(id))); }
   function worn() {
     var w = load().worn[R.game] || {}, out = {};
     R.slots.forEach(function (s) { var l = BY[w[s[0]]]; out[s[0]] = l && l.slot === s[0] && H.on() && owns(l.id) ? l : null; });
@@ -65,7 +63,6 @@
   function stopTry(quiet) { if (!trying) return; trying = ''; clearTimeout(tryT); if (bar) { bar.remove(); bar = null; clearInterval(placeT); } if (!quiet) apply(); }
   function swatch(l, cls) { return '<i class="' + (cls || 'tl-sw') + '" style="background:linear-gradient(135deg,' + l.c[0] + ' 0 50%,' + l.c[1] + ' 50%)">' + H.svg(slotOf(l)[2], 'tl-ic') + '</i>'; }
   function slotOf(l) { return R.slots.filter(function (s) { return s[0] === l.slot; })[0]; }
-  function earnTxt(l) { return H.L(l.earn.txt, l.earn.v); }
   function drawBar() {
     var l = BY[trying], L = H.L, e = H.esc; css();
     if (!bar) {
@@ -83,8 +80,7 @@
     var o = odds(l), mine = owns(l.id);
     bar.innerHTML = swatch(l) + '<span><small>' + e(L(mine ? 'Wearing' : 'Trying on')) + '</small><b>' + e(L(l.name)) + '</b></span>' +
       (mine ? '<button type="button" class="tl-b" data-t="wear">' + e(L('Keep it on')) + '</button>'
-        : l.earn ? '<em>' + e(earnTxt(l)) + '</em>'
-          : o ? '<button type="button" class="tl-b" data-t="drop">' + e(L('{p}% in drops', { p: o.pct })) + '</button>' : '') +
+        : o ? '<button type="button" class="tl-b" data-t="drop">' + e(L('{p}% in drops', { p: o.pct })) + '</button>' : '') +
       '<button type="button" class="tl-b alt" data-t="shop">' + e(L('Shop')) + '</button>' + '<button type="button" class="tl-x" data-t="x" aria-label="' + e(L('Take it off')) + '">&times;</button>'; place(true);
   }
   /* The bar goes where the game's own controls are not: a player has to be able to walk about in what they try on. It
@@ -131,8 +127,8 @@
 
   // ---------------------------------------------------------------- prices and names come from the catalogue
   // The drop it can come out of (null while cosmetics.js, which knows, is still on its way, or the looks aren't on sale).
-  function item(l) { var C = window.BackRoomCosmetics; return !l.earn && C && C.catalogItems ? C.catalogItems(R.game, l.slot).filter(function (i) { return i.id === l.id; })[0] || null : null; }
-  function odds(l) { var C = window.BackRoomCosmetics; return !l.earn && C && C.odds ? C.odds(l.id) : null; }
+  function item(l) { var C = window.BackRoomCosmetics; return C && C.catalogItems ? C.catalogItems(R.game, l.slot).filter(function (i) { return i.id === l.id; })[0] || null : null; }
+  function odds(l) { var C = window.BackRoomCosmetics; return C && C.odds ? C.odds(l.id) : null; }
 
   // ---------------------------------------------------------------- the Looks part of the shop panel
   function html(busy) {
@@ -142,10 +138,10 @@
     R.slots.forEach(function (s) {
       h += '<div class="tl-h">' + e(L(s[1])) + '</div><div class="tl-grid">';
       R.looks.forEach(function (l) {
-        if (l.slot !== s[0]) return;
+        if (l.slot !== s[0] || l.hid && !owns(l.id)) return;
         var mine = owns(l.id), on = w[l.slot] === l, o = odds(l), i = item(l), k = l.id;
-        h += '<div class="tl-it' + (on ? ' on' : '') + '" data-sec="look:' + k + '">' + swatch(l) + '<div><b>' + e(L(l.name)) + '</b><small class="tl-r ' + (i ? i.rarity : 'earned') + '">' + e(L(l.earn ? (mine ? 'Earned' : 'Earn it') : i ? i.rarity.charAt(0).toUpperCase() + i.rarity.slice(1) : '')) + '</small>' +
-          '<small>' + e(l.earn && !mine ? earnTxt(l) : L(l.desc)) + '</small><div class="tl-row">' +
+        h += '<div class="tl-it' + (on ? ' on' : '') + '" data-sec="look:' + k + '">' + swatch(l) + '<div><b>' + e(L(l.name)) + '</b><small class="tl-r ' + (i ? i.rarity : '') + '">' + e(L(i ? i.rarity.charAt(0).toUpperCase() + i.rarity.slice(1) : '')) + '</small>' +
+          '<small>' + e(L(l.desc)) + '</small><div class="tl-row">' +
           (mine ? '<button type="button" class="ts-b' + (on ? ' own' : '') + '" data-a="look" data-v="' + (on ? 'off' : 'wear') + '" data-k="' + k + '">' + e(L(on ? 'Take off' : 'Wear')) + '</button>'
             : '<button type="button" class="ts-b alt" data-a="look" data-v="try" data-k="' + k + '">' + e(L('Try on')) + '</button>' +
               (o ? '<button type="button" class="ts-b" data-a="look" data-v="drop" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + e(L('{p}% in drops', { p: o.pct })) + '</button>' : '')) +
@@ -164,33 +160,21 @@
     if (a === 'drop') H.drops();
   }
 
-  // Earned looks: noted for good the moment they are done, and said once. (A camp or mine that starts over can't lose one.)
-  function watch() {
-    if (!R || !H.on()) return;
-    var o = load(), n = 0;
-    R.looks.forEach(function (l) {
-      if (!l.earn || o.earned[l.id]) return; var ok = false; try { ok = !!l.earn.done(H.core); } catch (e) {}
-      if (!ok) return; o.earned[l.id] = 1; n++;
-      H.say(H.L('New look earned: {n}. Put it on in the shop.', { n: H.L(l.name) }));
-    });
-    if (n) { save(o); H.render(); }
-  }
-
   var CSS = '.tl-h{margin:12px 2px 7px;font:700 15px/1.2 var(--f-d,var(--f-b,system-ui,sans-serif))}.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:11px}' +
     '.tl-it{display:flex;gap:11px;background:var(--ts3,#f3f5f9);border:var(--tsb,2px solid #1f2a44);border-radius:16px;box-shadow:var(--tss,none);padding:11px}.tl-it.on{background:#fff3c4}' +
     '.tl-it>div{min-width:0;flex:1;display:flex;flex-direction:column}.tl-it b{font:700 16px/1.15 var(--f-d,var(--f-b,system-ui,sans-serif))}.tl-it small{color:#4d5670;font-weight:700;font-size:13px;line-height:1.3;margin:2px 0}.tl-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:7px}.tl-row .ts-b{padding:5px 11px;min-width:0}' +
     '.tl-sw{flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(20,16,40,.55)}.tl-ic{width:26px;height:26px;color:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.75))}' +
-    '.tl-it .tl-r{font-weight:900;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}.tl-it .common{color:#566074}.tl-it .uncommon{color:#176b33}.tl-it .rare{color:#1a57b5}.tl-it .epic{color:#7a2cc0}.tl-it .legendary{color:#8a5200}.tl-it .earned{color:#a3400a}' +
+    '.tl-it .tl-r{font-weight:900;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}.tl-it .common{color:#566074}.tl-it .uncommon{color:#176b33}.tl-it .rare{color:#1a57b5}.tl-it .epic{color:#7a2cc0}.tl-it .legendary{color:#8a5200}' +
     '.tl-bar{--tl-t:env(safe-area-inset-top,0px);--tl-r:env(safe-area-inset-right,0px);--tl-b:env(safe-area-inset-bottom,0px);--tl-l:env(safe-area-inset-left,0px);position:fixed;left:0;top:0;z-index:60;display:flex;align-items:center;gap:9px;width:max-content;max-width:calc(100vw - 20px);box-sizing:border-box;padding:8px 10px;border-radius:16px;background:#14201a;border:2px solid #ffd34d;box-shadow:0 10px 30px rgba(0,0,0,.45);color:#fff;font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;user-select:none;-webkit-user-select:none}' +
-    '.tl-bar .tl-sw{width:36px;height:36px;border-radius:10px}.tl-bar span:not(.tl-sw){min-width:92px;overflow-wrap:break-word}.tl-bar small{display:block;font-size:11px;color:#ffd77a}.tl-bar em{font-style:normal;font-weight:600;font-size:12px;color:#c9d6cf;max-width:170px}' +
+    '.tl-bar .tl-sw{width:36px;height:36px;border-radius:10px}.tl-bar span:not(.tl-sw){min-width:92px;overflow-wrap:break-word}.tl-bar small{display:block;font-size:11px;color:#ffd77a}' +
     '.tl-b{border:0;border-radius:10px;min-height:38px;padding:7px 12px;font:inherit;font-weight:800;cursor:pointer;background:#2fd384;color:#06210f}.tl-b.alt{background:rgba(255,255,255,.14);color:#fff}.tl-b.sure{background:#ffcf4a;color:#2a1c00}' +
     '.tl-x{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px;line-height:1;cursor:pointer}@media (max-width:520px){.tl-grid{grid-template-columns:1fr}.tl-bar{gap:7px;font-size:13px}.tl-bar .tl-sw{display:none}}' +
     '@media (max-height:480px){.tl-bar{padding:5px 8px}.tl-bar .tl-sw{display:none}}';
   function css() { if (document.getElementById('tl-css')) return; var s = document.createElement('style'); s.id = 'tl-css'; s.textContent = CSS; document.head.appendChild(s); }
 
   window.TycoonLooks = {
-    host: function (h) { H = h; if (R) { apply(); watch(); } },
-    register: function (r) { R = r; BY = {}; r.looks.forEach(function (l) { BY[l.id] = l; }); if (H) { apply(); watch(); } setInterval(watch, 4000); },
+    host: function (h) { H = h; if (R) apply(); },
+    register: function (r) { R = r; BY = {}; r.looks.forEach(function (l) { BY[l.id] = l; }); if (H) apply(); },
     // the wallet, the captain or the free passes changed: what may be worn may have too
     refresh: function () { if (R && H) { if (!H.on()) stopTry(true); apply(); if (trying) drawBar(); } },
     html: html, click: click, wear: wear, takeOff: takeOff, tryOn: tryOn, stopTry: stopTry,
@@ -200,8 +184,7 @@
   // ---------------------------------------------------------------- Spanish
   if (window.BackRoomLang) BackRoomLang.add({
     'Looks: they change how things look and nothing else': 'Estilos: cambian cómo se ve todo y nada más', 'Looks': 'Estilos', 'Try on': 'Probar', 'Wear': 'Ponérselo', 'Take off': 'Quitar',
-    'Earned': 'Ganado', 'Earn it': 'Gánalo', 'Trying on': 'Probando', 'Wearing': 'Puesto', 'Keep it on': 'Dejarlo puesto', 'Take it off': 'Quitarlo', 'Shop': 'Tienda', '{p}% in drops': '{p} % en cofres',
+    'Trying on': 'Probando', 'Wearing': 'Puesto', 'Keep it on': 'Dejarlo puesto', 'Take it off': 'Quitarlo', 'Shop': 'Tienda', '{p}% in drops': '{p} % en cofres',
     'Common': 'Común', 'Uncommon': 'Poco común', 'Rare': 'Raro', 'Epic': 'Épico', 'Legendary': 'Legendario',
-    'New look earned: {n}. Put it on in the shop.': 'Nuevo estilo ganado: {n}. Póntelo en la tienda.'
   });
 })();

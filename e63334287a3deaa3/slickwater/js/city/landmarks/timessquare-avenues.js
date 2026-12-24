@@ -74,9 +74,7 @@
   var AVE = {
     // the firehouse at 48th and Eighth (1974): plain brown brick, and the best known red doors of the district. Its cuts also take out two plain houses that stood inside others made by hand
     w48sm245: { z: [[99, 'sdFire']], b: [4.8, 'sdFireP'], ft: 'sdFire', lip: 'avTin', bare: 1, fl: null, cut: [[-200.2, -52.5, 2], [-223.1, -333.8, 2]],
-      more: function (k, d) { var P = L.wound(d.l[0][2]), n = P.length / 2, i, j; for (i = 0; i < n; i++) { j = (i + 1) % n; var x0 = P[i * 2], z0 = P[i * 2 + 1], x1 = P[j * 2], z1 = P[j * 2 + 1], l = Math.hypot(x1 - x0, z1 - z0), e = z1 - z0 < 0 && l > 9 && Math.abs(x1 - x0) < 2; if (!e || x0 > -255) continue;
-      k.at((x0 + x1) / 2, (z0 + z1) / 2, Math.atan2(z1 - z0, -(x1 - x0))); var m = l > 14 ? 3 : 2, w = 3.9, s = l / m; for (var q = 0; q < m; q++) { var u = -l / 2 + s * (q + 0.5); k.box(u, 0.06, w + 0.5, 0.16, 0, 4.7, 'avStone', { plain: true }); k.box(u, 0.12, w, 0.12, 0.05, 4.3, 'sdDoor', { plain: true }); k.quad([u - w / 2 + 0.3, 1.7, 0.2], [u + w / 2 - 0.3, 1.7, 0.2], [u + w / 2 - 0.3, 2.35, 0.2], [u - w / 2 + 0.3, 2.35, 0.2], 'avFootD', { plain: true }); k.box(u + s / 2 - 0.3, 0.25, 0.3, 0.3, 3, 3.45, 'avNeon', { plain: true, under: true }); }
-      k.tube([[0, 6.4, 0.1], [0, 9.6, 2.6]], 0.05, 5, 'avAlu'); k.at(); } } },
+      more: function (k) { L.ts.firehouse(k); } },   // (its front: eighthavenue.js)
     // 1407 Broadway (1950): ribbons of windows between bands of grey-green glazed brick, a steel hood right round over the shops, stepping back to a slab
     bw1407: { z: [[13.3, 'av1407B'], [999, 'av1407']], b: [4.7, 'avGran'], lip: 'av1407P', belt: [13.3], more: function (k) { k.cornice([13.4, 488.7, 13.4, 518.9, 67.2, 518.9, 67.3, 524.9, 74, 525, 74, 548.5, 118, 548.6, 121.2, 546.8, 116.2, 527.8, 112.5, 527.7, 112.5, 515.3, 107, 515.2, 107, 502.9, 101.4, 502.8, 101.3, 488.7], 4.75, [[0, 0], [1.1, 0], [1.1, 0.3], [0, 0.45]], 'avAlu'); } },
     // 790 Seventh (1962), a motor hotel over the whole block to Broadway: pale brick below, the slab in upright stripes of pinkish tan brick (their colour from the air photos)

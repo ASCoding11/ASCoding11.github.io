@@ -112,7 +112,7 @@
     g.setAttribute('iFl', new T.InstancedBufferAttribute(E, 2));    // the ground under it (it fades out where it meets that), and how hot it still is
     g.instanceCount = 0;
     var mat = new T.ShaderMaterial({
-      uniforms: { tMap: { value: ATLAS || (ATLAS = atlas()) }, uPix: PIX, uHazeRing: RP.Sky.fogU, uSunV: LIGHT.dir, uSun: LIGHT.sun, uSky: LIGHT.sky, uGnd: LIGHT.gnd },
+      uniforms: { tMap: { value: ATLAS || (ATLAS = atlas()) }, uGrade: R.gradeU, uPix: PIX, uHazeRing: RP.Sky.fogU, uSunV: LIGHT.dir, uSun: LIGHT.sun, uSky: LIGHT.sky, uGnd: LIGHT.gnd },
       // (a flash adds its light to the picture; a flame also covers part of what is behind it, or it would be nothing but a glare
       // against a bright sky. On Low everything covers: see SHINE)
       transparent: true, depthWrite: false, blending: additive ? T.CustomBlending : T.NormalBlending, blendSrc: additive ? T.OneFactor : T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor,
@@ -136,8 +136,9 @@
           '  vec2 q = t.rg * 2.0 - 1.0; q = vec2(vTurn.x*q.x - vTurn.y*q.y, vTurn.y*q.x + vTurn.x*q.y); vec3 n = vec3(q, sqrt(max(0.0, 1.0 - dot(q, q))));',
           '  float up = dot(n, viewMatrix[1].xyz), sn = dot(n, uSunV), thr = max(0.0, dot(normalize(vAt), uSunV * mat3(viewMatrix)));',
           '  vec3 L = mix(uGnd, uSky, 0.5 + 0.5 * up) + uSun * vTurn.z * (0.16 + 0.72 * max(0.0, sn * 0.62 + 0.38) + 0.5 * pow(thr, 9.0) * (1.0 - 0.75 * t.a));',
-          // fire is smoke that is still burning: it cools from the outside in, yellow to orange to a dull red in the folds
-          '  float h = clamp(vHot * 1.5 - (t.b - 0.5) * 1.15, 0.0, 1.0) * step(0.001, vHot); vec3 glow = vec3(5.4, 3.1, 1.4) * ' + (R.q.post ? 'vec3(pow(h, 1.35), pow(h, 3.2), pow(h, 6.0));' : '(vec3(pow(h, 1.35) * 0.36, h * h * 0.25, pow(h, 4.4) * 0.2) + pow(h, 8.0) * 0.28);'),
+          // fire is smoke that is still burning: it cools from the outside in, yellow to orange to a dark ember red in the folds
+          // (it dims faster than it reddens: a red that outlasts the orange looks like paint)
+          '  float h = clamp(vHot * 1.5 - (t.b - 0.5) * 1.15, 0.0, 1.0) * step(0.001, vHot); vec3 glow = vec3(5.4, 2.7, 1.4) * vec3(h * h, h * h * h, h * h * h * h * h);',
           '  gl_FragColor = vec4(mix(vCol.rgb * L * t.b + glow, hazeAt(normalize(vAt)), f), a);'].join('\n')),
         '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', additive && !R.q.post ? THIN : '',
         '}'
@@ -204,7 +205,7 @@
     g.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     g.setAttribute('iA', new T.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new T.InstancedBufferAttribute(B, 4)); g.instanceCount = 0;   // tail and how bright; head and whose (0 theirs, 1 yours)
     var m = new T.Mesh(g, new T.ShaderMaterial({
-      uniforms: { uPix: PIX }, transparent: true, depthWrite: false, side: T.DoubleSide,
+      uniforms: { uPix: PIX, uGrade: R.gradeU }, transparent: true, depthWrite: false, side: T.DoubleSide,
       blending: R.q.post ? T.AdditiveBlending : T.CustomBlending, blendSrc: R.q.post ? T.SrcAlphaFactor : T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
       vertexShader: [
         'attribute vec4 iA; attribute vec4 iB; uniform float uPix; varying vec3 vP; varying vec3 vC;',
@@ -244,7 +245,7 @@
     var g = new T.InstancedBufferGeometry(), A = new Float32Array(LOBN * 4), B = new Float32Array(LOBN * 4);
     g.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     g.setAttribute('iA', new T.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new T.InstancedBufferAttribute(B, 4)); g.instanceCount = 0;   // both ends: where, and how far along (metres; the ring: -1)
-    var U = { uPix: { value: 0.001 }, uCol: { value: new T.Vector3() }, uW: { value: 1 }, uAt: { value: 0 }, uA: { value: 0 } };
+    var U = { uGrade: R.gradeU, uPix: { value: 0.001 }, uCol: { value: new T.Vector3() }, uW: { value: 1 }, uAt: { value: 0 }, uA: { value: 0 } };
     function mat(hid) { var o = {}; for (var k in U) o[k] = U[k]; o.uHid = { value: hid ? 1 : 0 }; return new T.ShaderMaterial({
       uniforms: o, transparent: true, depthWrite: false, side: T.DoubleSide, depthFunc: hid ? T.GreaterDepth : T.LessEqualDepth,
       vertexShader: [

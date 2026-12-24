@@ -68,7 +68,7 @@
   B.reset = function () {
     B.lite = RP.R.qname === 'low';   // the makers of small things give Low plainer shapes: the same places, fewer triangles
     B.buckets = {}; B.handles = {}; B.chunks = {}; B.chunkList = []; B.meshes = []; B.instanced = []; B.tris = 0; B.cls = 'shell';
-    B.crowns = {}; B.strips = []; B.shades = {}; B.cells = []; B.land = null; RP.Open.reset(); B.farTown = null; B.farLand = null; B.midLand = null; B.rings = []; B.patches = []; B.hills = []; B.low = {}; B.places = [];
+    B.crowns = {}; B.strips = []; B.shades = {}; B.cells = []; B.land = null; RP.Open.reset(); B.farTown = null; B.farLand = null; B.midLand = null; B.rings = []; B.patches = []; B.wings = []; B.hills = []; B.low = {}; B.places = [];
   };
   function chunkOf(cx, cz) {
     var k = cx + '|' + cz, c = B.chunks[k];
@@ -320,7 +320,7 @@
   // others go out in one more call straight after it (onAfterRender), while their vertices and shader are still in place. Nothing is uploaded
   // as the view turns, and what lies behind the camera is not drawn.
   var SQ = 32;
-  function joined(g, mat, name) {
+  function joined(g, mat, name, scene) {   // (scene: one of its own, for what is drawn into the sun's map)
     var m = new T.Mesh(g, mat), by = g.index.array.BYTES_PER_ELEMENT, st = new Int32Array(256), ct = new Int32Array(256), n = 0;
     m.name = name; m.frustumCulled = false; m.matrixAutoUpdate = false; m.visible = false;
     m.none = function () { n = 0; };
@@ -337,7 +337,7 @@
       for (i = 1; i < n; i++) { sum += ct[i]; if (!many) gl.drawElements(gl.TRIANGLES, ct[i], ty, st[i]); }
       r.info.update(sum, gl.TRIANGLES, 1);
     };
-    RP.R.scene.add(m); return (B.low[name] = m);
+    if (scene) { scene.add(m); return m; } RP.R.scene.add(m); return (B.low[name] = m);
   }
   // sorts triangles (the first ni of ix, corners in P) into squares, writes them into `to` from `at` on with v0 added to each corner's number -> the pieces
   function pieces(P, ix, ni, to, at, v0, size) {
@@ -444,10 +444,11 @@
       var b = B.buckets[k]; if (!b.ni) return;
       if (b.cls === 'far') { farParts.push(b); return; }
       if (low) { (kinds[b.cls] || (kinds[b.cls] = [])).push(b); return; }
-      var veil = b.cls === 'veil', mesh = new T.Mesh(geoFrom(b), veil ? RP.mat.veil : RP.mat.town);
+      var pcs = null, ix = (b.cls === 'shell' || b.cls === 'detail') && new Uint32Array(b.ni); if (ix) { pcs = pieces(b.pos, b.idx, b.ni, ix, 0, 0, SQ); b.idx = ix; }   // (in squares of 32 m, for the sun's map)
+      var veil = b.cls === 'veil', mesh = new T.Mesh(geoFrom(b), veil ? RP.mat.veil : RP.mat.town); mesh.userData.pc = pcs;
       mesh.castShadow = b.cls !== 'flat' && !veil; mesh.receiveShadow = true;
       if (mesh.castShadow) mesh.customDepthMaterial = RP.MapTex.depth;   // shadows cut out like the town shader (railings)
-      if (b.cls === 'shell') { mesh.layers.enable(1); mesh.renderOrder = -3; }   // the sun's wide shadow map draws layer 1 (render.js)
+      if (b.cls === 'shell') mesh.renderOrder = -3;
       mesh.matrixAutoUpdate = false; mesh.updateMatrix(); mesh.visible = false;
       R.scene.add(mesh); B.meshes.push(mesh);
       var S = b.cls === 'detail' ? CELL : CH, at = { x0: b.cx * S, z0: b.cz * S, x1: (b.cx + 1) * S, z1: (b.cz + 1) * S };
@@ -472,7 +473,7 @@
       g.setAttribute('uv', new T.BufferAttribute(all.uv.slice(0, nv * 2), 2));
       g.setAttribute('aCol', new T.BufferAttribute(all.col.slice(0, nv * 4), 4, true));
       var ia = new T.BufferAttribute(new Uint32Array(ni), 1); ia.setUsage(T.DynamicDrawUsage); g.setIndex(ia); g.setDrawRange(0, 0);
-      var fm = new T.Mesh(g, RP.mat.town); fm.frustumCulled = false; fm.castShadow = false; fm.receiveShadow = !!R.q.wide; fm.matrixAutoUpdate = false;
+      var fm = new T.Mesh(g, RP.mat.town); fm.frustumCulled = false; fm.castShadow = false; fm.receiveShadow = false; fm.matrixAutoUpdate = false;
       R.scene.add(fm); B.farTown = fm;
     }
     B.buckets = {}; B.handles = {};
@@ -525,11 +526,6 @@
       c.box = new T.Box3(new T.Vector3(c.x0, Math.min(lo, 0) - 4, c.z0), new T.Vector3(c.x1, hi + 45, c.z1));
     }
     B.midLand = landGlobal(mp, mn, mc, B.chunkList.reduce(function (n, q) { return n + (q.midLand ? q.midLand.length : 0); }, 0));
-    if (R.q.wide) {   // the same hills for the sun's wide shadow map: the chunks that stand in it, wherever the camera looks
-      var sg = new T.BufferGeometry(), mg = B.midLand.geometry, si = new T.BufferAttribute(new Uint32Array(mg.index.count), 1); si.setUsage(T.DynamicDrawUsage);
-      Object.keys(mg.attributes).forEach(function (k) { sg.setAttribute(k, mg.attributes[k]); }); sg.setIndex(si); sg.setDrawRange(0, 0);
-      var sm = B.sunLand = new T.Mesh(sg, RP.mat.land); sm.frustumCulled = false; sm.castShadow = true; sm.matrixAutoUpdate = false; sm.layers.set(1); R.scene.add(sm);
-    }
     var pos = [], nrm = [], col = [], idx = [];
     for (cz = cz0; cz <= cz1; cz++) for (cx = cx0; cx <= cx1; cx++) {
       c = chunkOf(cx, cz); i0 = idx.length;
@@ -583,7 +579,7 @@
     g.setAttribute('normal', new T.BufferAttribute(new Int8Array(nrm), 3, true));
     g.setAttribute('aCol', new T.BufferAttribute(new Uint8Array(col), 4, true));
     var ia = new T.BufferAttribute(new Uint32Array(indexCount), 1); ia.setUsage(T.DynamicDrawUsage); g.setIndex(ia); g.setDrawRange(0, 0);
-    var m = new T.Mesh(g, RP.mat.land); m.frustumCulled = false; m.receiveShadow = !!RP.R.q.wide; m.castShadow = false; m.matrixAutoUpdate = false;
+    var m = new T.Mesh(g, RP.mat.land); m.frustumCulled = false; m.receiveShadow = false; m.castShadow = false; m.matrixAutoUpdate = false;
     RP.R.scene.add(m);
     return m;
   }
@@ -664,7 +660,7 @@
     if (B.lite) { B.patches.push({ P: P, N: N, C: C, I: I }); return null; }
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(N), 3, true)); g.setAttribute('aCol', new T.BufferAttribute(new Uint8Array(C), 4, true));
     g.setIndex(new T.BufferAttribute(new (P.length / 3 > 65535 ? Uint32Array : Uint16Array)(I), 1)); g.computeBoundingSphere();
-    var o = new T.Mesh(g, RP.mat.land); o.receiveShadow = !!RP.R.q.wide; o.castShadow = !!RP.R.q.wide; o.matrixAutoUpdate = false; if (RP.R.q.wide) o.layers.enable(1); RP.R.scene.add(o);
+    var o = new T.Mesh(g, RP.mat.land); o.matrixAutoUpdate = false; RP.R.scene.add(o); B.wings.push(o);
     return o;
   };
 
@@ -740,12 +736,22 @@
       else if (!farV && vh._farHid) { vg.visible = true; vh._farHid = false; }
     }
   };
-  // the sun's wide shadow map moves: ax, ay its axes, a, b its middle along them, X, Y half its sides
-  B.wideSun = function (ax, ay, a, b, X, Y) {
-    refill(B.sunLand, 'midLand', null, function (c) {
-      var x = (c.x0 + c.x1) / 2, z = (c.z0 + c.z1) / 2, y = c.box ? (c.box.min.y + c.box.max.y) / 2 : 0, r = 92 + (c.box ? (c.box.max.y - c.box.min.y) / 2 : 0);
-      return Math.abs(x * ax.x + z * ax.z - a) < X + r && Math.abs(x * ay.x + y * ay.y + z * ay.z - b) < Y + r;
-    });
+  // What throws shadows into the sun's map (sunmap.js), as meshes that share the scenery's corners and take their pieces ({ at, n, box }) square by
+  // square: walls and all that is built (material walls), the land four metres apart, the ground beyond the map, and the hill over the tunnels (material land)
+  B.casters = function (scene, walls, land) {
+    if (!B.midLand) return null; if (B.lite && B.patches && B.patches.length) joinHills();
+    var L = [], P = B.midLand.geometry.attributes.position, at = 0, to, pcs = [], hills = B.low.hills;
+    function add(pos, ix, mat, l, fine) { var g = new T.BufferGeometry(); g.setAttribute('position', pos); g.setIndex(ix); if (l.length) L.push({ m: joined(g, mat, 'sun', scene), L: l, fine: fine }); }
+    function whole(m) { var g = m.geometry; g.computeBoundingBox(); add(g.attributes.position, g.index, land, [{ at: 0, n: g.index.count, box: g.boundingBox }]); }
+    if (B.low.shell) { B.chunkList.forEach(function (c) { if (c.pc.shell) pcs = pcs.concat(c.pc.shell); }); add(B.low.shell.geometry.attributes.position, B.low.shell.geometry.index, walls, pcs); }
+    else B.chunkList.forEach(function (c) { if (c.shell) add(c.shell.geometry.attributes.position, c.shell.geometry.index, walls, c.shell.userData.pc); });
+    if (B.low.detail) add(B.low.detail.geometry.attributes.position, B.low.detail.geometry.index, walls, B.cells, true);
+    else B.cells.forEach(function (c) { add(c.m.geometry.attributes.position, c.m.geometry.index, walls, c.m.userData.pc, true); });
+    to = new Uint32Array(B.chunkList.reduce(function (n, c) { return n + (c.midLand ? c.midLand.length : 0); }, 0)); pcs = [];
+    B.chunkList.forEach(function (c) { if (c.midLand) { pcs = pcs.concat(pieces(P.array, c.midLand, c.midLand.length, to, at, 0, 64)); at += c.midLand.length; } (c.extra || []).forEach(whole); });
+    add(P, new T.BufferAttribute(to, 1), land, pcs);
+    if (hills) add(hills.geometry.attributes.position, hills.geometry.index, land, B.hills); B.wings.forEach(whole);
+    return L;
   };
   function refill(mesh, field, more, test) {
     if (!mesh) return;

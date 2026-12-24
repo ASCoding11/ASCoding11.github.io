@@ -58,6 +58,13 @@
     for (var q = -1; q < 2; q += 2) { this.tube([p(q * 0.34, 0.6, 0.7), p(q * 0.36, 0.2, 1.1), p(q * 0.36, 0.15, 1.75), p(q * 0.36, 0.12, 1.98)], [0.24 * u, 0.19 * u, 0.16 * u, 0.13 * u], 7, s); this.tube([p(q * 0.42, 0.55, -1.1), p(q * 0.62, 0.5, -0.75), p(q * 0.6, 0.16, -0.4), p(q * 0.56, 0.12, 0.05)], [0.34 * u, 0.32 * u, 0.16 * u, 0.12 * u], 7, s); }
     this.tube([p(0, 0.45, -1.7), p(0.5, 0.15, -1.6), p(0.8, 0.12, -1.1), p(0.78, 0.14, -0.7)], [0.09 * u, 0.07 * u, 0.06 * u, 0.11 * u], 5, s); return this;
   };
+  // a slanting pole with the country's flag hanging from its outer end, in soft folds: thirteen stripes that fall from the pole, the blue corner at its tip
+  S('usR', { kind: 0, tex: 'stucco', wall: '#a8202c', rough: 0.85, grit: 0.15 }); S('usW', { wall: '#e8e6e0' }, 'usR'); S('usB', { wall: '#1f2d5c' }, 'usR');
+  K.ensign = function (x, y, z, h, tilt) {
+    var k = this, c = Math.cos(tilt), s = Math.sin(tilt), w = h * 0.36, l = w * 1.6, i, P = function (a, v, o) { var q = h - 0.15 - w * (1 - a); return [x + Math.sin(v * 2.6 + a * 2.2 + x) * 0.22 * v + (o || 0), y + q * c - v * l, z + q * s - v * (1 - a) * w * 0.16]; };
+    function cloth(a, b, u, v, st, o) { [1, -1].forEach(function (d) { var A = P(a, v, d * o), B = P(b, v, d * o), C = P(b, u, d * o), D = P(a, u, d * o); if (d > 0) k.quad(B, A, D, C, st, { plain: true }); else k.quad(A, B, C, D, st, { plain: true }); }); }
+    k.flagpole(x, y, z, h, tilt); for (i = 0; i < 13; i++) { cloth(i / 13, (i + 1) / 13, 0, 0.5, i % 2 ? 'usW' : 'usR', 0.004); cloth(i / 13, (i + 1) / 13, 0.5, 1, i % 2 ? 'usW' : 'usR', 0.004); } cloth(6 / 13, 1, 0, 0.4, 'usB', 0.02); return k;
+  };
   K.flagpole = function (x, y, z, h, tilt) { var t = tilt || 0; this.tube([[x, y, z], [x, y + h * Math.cos(t), z + h * Math.sin(t)]], [0.08, 0.04], 5, 'steel'); return this; };
   // a small round dome on a drum
   K.dome = function (x, z, r, y, h, n, s, o) { var P = [], i, m = 7; for (i = 0; i <= m; i++) { var a = Math.PI / 2 * i / m; P.push([Math.cos(a) * r, y + Math.sin(a) * h]); } P[m][0] = 0; return this.lathe(x, z, P, n, s, o); };

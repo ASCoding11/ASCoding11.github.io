@@ -99,12 +99,12 @@ A joke may return at most once a mission, and never in the same words.
 |---|---|---|---|---|---|---|---|
 | 1 | `borrowed-time` | Borrowed Time | Jonah | getaway | driving, clues, the garage | $400 | Pier 36, City Hall, the Woolworth Building, the Seaport, South Street, the garage |
 | 2 | `lunch-rush` | Lunch Rush | Mara | get in as nobody | on foot, disguise, locks, climbing | $600 | Lower East Side, Chinatown, City Hall |
-| 3 | `wedding-cake` | Wedding Cake | both | carry, then talk | switching, loot, choices | $900 | Diner to Washington Square |
-| 4 | `slow-tail` | Slow Tail | Jonah | be followed | radio, first guns, cover | $1,200 | Chinatown, Pier 36 |
+| 3 | `wedding-cake` | Wedding Cake | both | carry, then talk | switching, loot, choices, a first short gunfight | $900 | Diner to Washington Square, Great Jones Street |
+| 4 | `slow-tail` | Slow Tail | Jonah | be followed | radio, guns, cover | $1,200 | Chinatown, Pier 36 |
 | 5 | `golden-gull` | The Golden Gull | both | **heist 1** | planning, loud/clever/quiet | $9,000 | York Avenue |
 | 6 | `shopping-list` | Shopping List | either | steal three odd things, any order | taking cars, the boot, the fence | $2,500 | East 14th Street, SoHo, Lower East Side |
 | 7 | `keep-it-running` | Keep It Running | Jonah | drive for somebody | breaking a chase, changing cars and clothes | $3,000 | Stock Exchange, Seaport |
-| 8 | `evidence` | Evidence | both | get arrested on purpose | City Patrol from inside, takedowns | $4,000 | 35th Street |
+| 8 | `evidence` | Evidence | both | get arrested on purpose | City Patrol from inside, takedowns | $4,000 | 35th Street, Hell's Kitchen |
 | 9 | `forty-seven` | Forty-Seven | both | **heist 2** | grab or go, crew choice | up to $60,000 | 47th Street |
 | 10 | `dust-to-dust` | Dust to Dust | both | jump on a moving truck | leaping between vehicles | nothing. (It's Walter) | Diner to Gansevoort |
 | 11 | `last-stop` | Last Stop | both | work the lights for each other | the partner, dark rooms | $6,000 | the closed station under City Hall |
@@ -311,7 +311,7 @@ No clock. The taxi and the truck go to Odell's lock-up under the viaduct, the va
 
 **The rule of the job: grab, or go.** Every case is worth more and takes longer the deeper you go. The noise outside builds. Nobody tells you when to stop.
 
-**What breaks:** Pike locks himself in the vault with the real stones. He then gets stuck, and asks you, through the door, to let him out. (Let him out: +$15,000 and he won't talk. Leave him: the fire service gets him out, and he does.)
+**What breaks:** Pike locks himself in the vault with the real stones. He then gets stuck, and asks you, through the door, to let him out. (Let him out: the vault opens, with the best case of all in it, +$15,000, and he won't talk. Leave him: the fire service gets him out, and he does.)
 
 **Out:** 47th to the river, or down into the crowds of Times Square on foot, out of clothes that everybody's looking for.
 

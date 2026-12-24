@@ -1,7 +1,7 @@
 # The raised FDR Drive as the laser scan of 2017 measured it: the middle line of each of its six roadways, and how high it lies over the street.
 #
-#   python3 -B tools/city/fdr.py && node tools/city/climb.js write        lines, heights and widths into assets/city/roads.json; then the gaps in the parapets
-#                                                                         (raise VERSION in js/city/roads.js after it)
+#   python3 -B tools/city/fdr.py && node tools/city/climb.js write && python3 -B tools/city/fdrramps.py
+#        lines, heights and widths into assets/city/roads.json; then the gaps in the parapets; then the ramps. Always all three (raise VERSION in js/city/roads.js after it)
 #
 # It is one concrete deck, 23.5 m from parapet to parapet, with a barrier in the middle: each roadway's line lies 5.87 m beside that. The barrier and the two parapets
 # were found in the scan every 8 m (tools/photos/scan.py, NOAA data set 9306), the line smoothed; where the drive lies on the ground at both ends, it follows the City's
@@ -91,8 +91,15 @@ LINES = {
 DM = lambda v: round(v * 10, 1)
 
 
+ENDS = {10792: (4717, 6433), 10793: (3913, 3484), 10794: (6171, 6412), 10795: (4528, 3426), 10796: (4884, 6435), 10797: (6717, 6191)}
+
+
 def main():
     F = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/city/roads.json'); D = json.load(open(F)); N = D['N']
+    if 'fdr' in D:   # take the ramps away again (fdrramps.py): their junctions, pieces and decks are the last ones of all
+        n, e, d = D.pop('fdr'); assert all(q[3] == 3 and D['names'][q[2]] == 'FDR Drive' for q in D['E'][e:]) and all(q['name'] == 'FDR Drive' for q in D['decks'][d:]), 'something else came after the ramps'
+        del N[n * 4:], D['E'][e:], D['decks'][d:]
+        for k, (a, b) in ENDS.items(): D['E'][k][0], D['E'][k][1] = a, b; D['decks'][D['E'][k][15]].pop('gap', None)
     for k, P in LINES.items():
         q = D['E'][k]; a, b = q[0] * 4, q[1] * 4; assert q[3] == 3 and D['names'][q[2]] == 'FDR Drive', k
         assert abs(N[a] / 10 - P[0][0]) + abs(N[a + 1] / 10 - P[0][1]) < 1 and abs(N[b] / 10 - P[-1][0]) + abs(N[b + 1] / 10 - P[-1][1]) < 1, ('not its junctions', k)

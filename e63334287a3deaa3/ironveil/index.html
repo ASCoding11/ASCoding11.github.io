@@ -219,6 +219,7 @@ html[lang=es] .tb:not(#t-fire):not(#t-swap){font-size:10px;letter-spacing:.02em}
 #t-nade{right:calc(var(--gr) + 178px);bottom:calc(var(--gb) + 100px)}
 #t-nade::after{content:attr(data-n);position:absolute;right:-3px;top:-5px;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:var(--brass);color:#14110a;font-weight:600;font-size:12px;letter-spacing:0;text-align:center}#t-nade[data-n="0"]{opacity:.45}
 #t-hit{right:calc(var(--gr) + 178px);bottom:calc(var(--gb) + 178px);display:none;border-color:var(--brass);color:var(--brass)}#t-hit.show{display:block}
+body.mp.touch #t-hit:not(.show){display:block;border-color:rgba(228,220,198,.4);color:var(--ink)}      /* (Warzone: always there, brass when a man is within reach) */
 /* the map is open: the buttons that would lie over it and its legend step aside */
 #touch.map #t-use,#touch.map #t-crouch,#touch.map #t-nade,#touch.map #t-hit,#touch.map #t-reload{display:none}
 #t-pause{right:var(--gr);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:16px}
@@ -237,7 +238,7 @@ body.touch .h-clock,body.touch .h-esc{left:calc(var(--gl) + var(--rs) + 14px);to
 body.touch #radio{bottom:auto;top:calc(var(--gt) + 110px);width:min(560px,60vw)}
 body.touch #radio.on{padding:5px 12px 6px;background:rgba(9,11,13,.62)}
 body.touch .h-prompt kbd{display:none}
-body.touch #controls .card{display:flex;flex-direction:column}body.touch #controls h2{order:-2}body.touch #controls .card>p{order:-1;color:var(--ink)}
+body.touch #ctl-p{display:none}      /* (the list itself is the touch screen's) */
 body.touch #h-hint{left:50%;bottom:auto;top:calc(var(--gt) + 80px);transform:translateX(-50%);display:block;max-width:none;width:min(520px,58vw);text-align:center;border-left:0;border-top:2px solid var(--brass)}body.touch #h-hint p{font-size:15px}
 
 /* ---- menus ---- */
@@ -266,7 +267,7 @@ body.touch .t-menu .btn.sel::after{display:none}
 /* the mission's own line and the lit bar's description share one place, and the one not shown still takes its room, so
    pointing at a bar never moves the menu */
 .t-say{display:grid}.t-say>p{grid-area:1/1}.t-say>.off{visibility:hidden}
-.btn{font-family:var(--f-ui);font-weight:500;font-size:15px;letter-spacing:.22em;text-transform:uppercase;padding:0 24px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-top:1px solid rgba(232,227,214,.08);background:var(--bar);color:var(--ink);transition:background .15s,color .15s}
+.btn{font-family:var(--f-ui);font-weight:500;font-size:15px;letter-spacing:.22em;text-transform:uppercase;padding:0 24px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-top:1px solid rgba(232,227,214,.08);background:var(--bar);color:var(--ink);transition:background .15s,color .15s;text-decoration:none}
 .btn:hover{background:linear-gradient(90deg,rgba(232,227,214,.2),rgba(232,227,214,.06))}.btn.go{background:var(--lit);color:#0c0d0e}.btn.go:hover{background:#fff}
 .t-foot{position:absolute;right:var(--gr);bottom:calc(var(--gb) + 8px);font-family:var(--f-text);font-weight:500;font-size:13px;letter-spacing:.04em;color:rgba(232,227,214,.4);margin:0;max-width:min(40em,44vw);line-height:1.35;text-align:right}
 .t-keys{position:absolute;left:calc(var(--gl) + clamp(8px,4vw,64px));bottom:calc(var(--gb) + 22px);display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 22px;font-family:var(--f-ui);font-weight:500;font-size:11px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
@@ -278,7 +279,7 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
 .card.wide{width:min(600px,100%)}#story .card.wide{width:min(720px,100%)}
 /* the service record: Warzone's and the campaign's (js/record.js) */
 .rc{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-family:var(--f-text);font-size:15px;color:var(--dim)}.rc-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.rc-r{font-family:var(--f-ui);font-weight:600;font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-hot)}.rc-n{font-variant-numeric:tabular-nums;text-align:right}#mp-rc2 .rc-n{white-space:nowrap}
-.rc-bar{height:4px;background:var(--line);margin:6px 0 8px}.rc-bar div{height:100%;background:var(--brass)}.rc-s.up{color:var(--ink)}.rc-k{font-family:var(--f-ui);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:12px 0 4px}.rc-t{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--ink)}.rc-c{font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}.rc-t.on{color:var(--dim)}.rc-t.on .rc-c{color:var(--brass-hot)}
+.rc-bar{height:4px;background:var(--line);margin:6px 0 8px}.rc-bar div{height:100%;background:var(--brass)}.rc-s.up{color:var(--ink)}.rc-g{display:flex;align-items:center;flex-wrap:wrap;gap:2px 0}.rc-g svg.rk{width:26px;height:26px;margin:0 8px 0 14px}.rc-k{font-family:var(--f-ui);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:12px 0 4px}.rc-t{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--ink)}.rc-c{font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}.rc-t.on{color:var(--dim)}.rc-t.on .rc-c{color:var(--brass-hot)}
 #rc-camp{margin:0 0 10px;padding:0 10px 14px;border-top:0;border-bottom:1px solid var(--line)}
 .ms{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;width:100%;text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);background:none;color:var(--ink)}
 .ms:hover:not(:disabled){background:rgba(232,227,214,.07)}.ms:disabled{opacity:.45;cursor:default}.ms.cur{background:rgba(217,173,78,.12)}
@@ -511,7 +512,7 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
   <div class="screen card-wrap" id="controls"><div class="card">
     <h2>Controls</h2>
     <div class="ctl" id="ctl-list"></div>
-    <p>On a phone or tablet: drag the left side of the screen to move, drag the right side to look, and use the buttons on the right. Push the move stick far forward to sprint. Tap the ammunition count to switch weapons.</p>
+    <p id="ctl-p">On a phone or tablet: drag the left side of the screen to move, drag the right side to look, and use the buttons on the right. Push the move stick far forward to sprint. Tap the ammunition count to switch weapons.</p>
     <div class="t-btns"><button class="btn go" id="b-cclose">Done</button></div>
   </div></div>
 
