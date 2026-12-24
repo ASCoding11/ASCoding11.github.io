@@ -329,3 +329,11 @@ playhouse front on 43rd Street (its name here is invented), compared with:
 - 7 Av Feb 2022 18.jpg (Epicgenius, CC BY-SA 4.0)
 - 7 Av Feb 2022 22.jpg (Epicgenius, CC BY-SA 4.0)
 - Actors Equity Building 165 W46 in 2021 jeh.jpg (Jim.henderson, CC BY 4.0)
+
+1285 Sixth Avenue (pale net, black bands, the dark row three fifths up, pillars and lobby; heights are the City's, floors counted by eye), compared with:
+
+- 1285 Avenue of the Americas.jpg (Kidfly182, CC BY-SA 4.0)
+- 1285 Avenue of the Americas 001.jpg (Kidfly182, CC BY-SA 4.0)
+- 52nd St 6th Av td 11 - 1285 Avenue of the Americas.jpg (Tdorante10, CC BY-SA 4.0)
+
+The street floors of 162 West 56th and 501 West 49th were not compared with a photograph.

@@ -208,18 +208,28 @@
   // must the pull-out start now? Fly the next few seconds as a hard pull from here and see whether it clears the sea and the
   // land ahead (along the turn you are in). Asked every step, so a dive at a target goes on until the last safe moment and
   // rising ground is seen coming
-  const LOOK = [0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.8, 3.2, 3.6, 4, 4.5, 5, 5.7, 6.5];
-  function mustPull(margin) {
-    const V = P.speed, vy = P.vel.y, a = IW.clamp(Math.min(0.5 * T.rho * V * V * F.wing * 1.2 / F.mass, (F.gLimit || 7) * T.g) * 0.75 - T.g, 1.5, 40), bank = bankAngle(), wait = 0.3 + Math.abs(bank) / 1.8;
+  const LOOK = [0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.8, 3.2, 3.6, 4, 4.5, 5, 5.7, 6.5], FAR = LOOK.concat(7.3, 8.2, 9.2);
+  // (late: s before the pull begins, for a person who has to read the warning first; g: how much of the wing is used; dry: only land counts, flying low over the sea is no danger)
+  function mustPull(margin, late, g, dry) {
+    const V = P.speed, vy = P.vel.y, a = IW.clamp(Math.min(0.5 * T.rho * V * V * F.wing * 1.2 / F.mass, (F.gLimit || 7) * T.g) * (g || 0.75) - T.g, 1.5, 40), bank = bankAngle(), wait = (late || 0) + 0.3 + Math.abs(bank) / 1.8;
     const fall = T.g * (1 - Math.cos(bank)) * 0.6, v1 = vy - fall * wait;      // what it loses while the wings come level
     const top = Math.max(v1, V * 0.6), tc = (top - v1) / a;      // it climbs no steeper than about 37 degrees
-    for (const t of LOOK) {
+    for (const t of late ? FAR : LOOK) {
       const u = Math.max(0, t - wait), w = Math.min(u, tc), s = Math.min(t, wait), y = P.pos.y + vy * s - 0.5 * fall * s * s + v1 * w + 0.5 * a * w * w + top * (u - w);
       const h = turnW * t * 0.5, k = Math.abs(h) > 0.01 ? Math.sin(h) / h : 1, c = Math.cos(h) * k * t, q = Math.sin(h) * k * t;      // the chord of the turn
-      const land = IW.world.landAt(P.pos.x + P.vel.x * c + P.vel.z * q, P.pos.z + P.vel.z * c - P.vel.x * q); if (y < (land > 0 ? land + margin * 1.6 : margin)) return true;
+      const land = IW.world.landAt(P.pos.x + P.vel.x * c + P.vel.z * q, P.pos.z + P.vel.z * c - P.vel.x * q); if (y < (land > 0 ? land + margin * 1.6 : dry ? -99 : margin)) return true;
     }
     return false;
   }
+  /* PULL UP on the screen (hud.js): the same question, asked for a person. It is said while there is still time to read it and to pull no harder than most
+     do: 1.6 s in a dive (less in a shallow one). Level or climbing only a hillside dead ahead is worth a warning, and later (0.7 s), or it would be up all the way through a valley */
+  let warnT = -1, warn = false, ahead = 0;      // (ahead: for how many looks in a row a hillside has been in the way. Three, 0.3 s, and seven in a hard turn: at the bend of a valley the path sweeps over a wall that the turn then clears)
+  P.pullUp = function () {
+    const t = IW.mission.time; if (t >= warnT && t - warnT < 0.1) return warn; warnT = t;
+    const dive = P.vel.y < -12; if (P.grounded || P.state !== 'fly' || P.finalDeck() || P.gear > 0.5 && P.pos.y - Math.max(0, IW.world.landAt(P.pos.x, P.pos.z)) < 60) return warn = false;
+    if (dive && mustPull(warn ? 34 : 22, IW.lerp(0.7, 1.6, IW.sstep(12, 45, -P.vel.y)), 0.6)) return warn = true;
+    ahead = !dive && mustPull(4, 0.7, 0.7, true) ? ahead + 1 : 0; return warn = ahead > (Math.abs(bankAngle()) > 1 ? 6 : 2);
+  };
   let pulling = false, holdP = 0, turnW = 0, lastPsi = 0; const aimW = new V3(), lastAim = new V3(0, 0, 1);      // turnW: how fast the flight path is turning (rad/s, left is plus); aimW: how fast the circle is
   // the mouse-aim instructor: fly the stick so the nose follows the aim direction
   // (deep: the dive is held on purpose, so the pull-out waits a little longer)
