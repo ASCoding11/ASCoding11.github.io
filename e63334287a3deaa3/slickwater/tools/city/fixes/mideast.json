@@ -8,5 +8,15 @@
  {"name":"243 Lexington Av (a house of brick and limestone, 17 floors, drawn as a church)","at":[1078.046875,852.84375],"form":"prewar","mat":"red","floors":17,"ground":5.5,"trim":1},
  {"name":"Church at 59 Park Av (limestone, 1950s Romanesque)","at":[936.71875,580.921875],"mat":"limestone"},
  {"name":"E 54 St, north side, behind the white corner house at 1 Av (dark red-brown brick, street photo 2015; it came out orange)","at":[1723.5,-898.96875],"mat":"brownred"},
- {"name":"E 56 St side of the block north of E 55 St, behind the white tower at 1 Av (brown brick, street photo 2015; it came out orange)","at":[1728.875,-996.015625],"mat":"brown"}
+ {"name":"E 56 St side of the block north of E 55 St, behind the white tower at 1 Av (brown brick, street photo 2015; it came out orange)","at":[1728.875,-996.015625],"mat":"brown"},
+ {"name":"410 E 58 St (a tower of 34 floors, 1974, 101 m; it was drawn as a tenement of five)","at":[1711.5,-1026.7],"form":"postwar","mat":"lightbrown","floors":34,"ground":4.6,"bal":0},
+ {"name":"210 E 58 St (flats of 1959, 13 floors; it was drawn as a tenement of five)","at":[1281.1,-1029.3],"form":"postwar","mat":"whitebrick","floors":13,"ground":4.2,"shop":"s"},
+ {"name":"214 E 51 St (flats of 1927, 6 floors; it was drawn as the foot of the tower behind it)","at":[1279.4,-461.9],"form":"prewar","mat":"red","floors":6,"ground":4.4,"trim":1},
+ {"name":"122 E 58 St, the genealogists' house (1929, four high floors; not a church)","at":[985.9,-1043.2],"form":"limestone","mat":"limestone","floors":4,"ground":6.5,"shop":""},
+ {"name":"225 E 51 St, the synagogue of 1975 (plain and modern, not Gothic; its real front is not on any open photograph)","at":[1307.1,-500.6],"form":"punched","mat":"precast","floors":3,"ground":4.5,"shop":""},
+ {"name":"213 E 52 St, a mission house of 1940 (flat roof, 14 m; not a Gothic nave)","at":[1285.0,-581.3],"form":"civic","mat":"limegrey","floors":3,"ground":5,"shop":""},
+ {"name":"153 E 48 St, a parish house of 1910 (19 m; not a Gothic nave)","at":[1144.3,-277.0],"form":"civic","mat":"limegrey","floors":4,"ground":5,"shop":""},
+ {"name":"219 E 42 St (an old block given a front of green glass in 1963, 10 floors)","at":[1310.6,184.5],"form":"intl","mat":"greenglass","floors":10,"ground":5},
+ {"name":"3 Sutton Place, the Secretary-General's house (Georgian, red brick, 1921)","at":[1892.6,-995.3],"form":"rowhouse","mat":"red","floors":4,"ground":3.8,"shop":""},
+ {"name":"322 E 57 St (1930, limestone, 21 floors)","at":[1514.0,-937.1],"form":"deco brick","mat":"limestone"}
 ]

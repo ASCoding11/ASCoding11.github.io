@@ -40,7 +40,7 @@ mara: He was sliding about.
 
 == way2 chat
 jonah: We talk to him, you know. Me and Odell. When we're working on the car.
-  > Hablamos con él, ¿sabes? Odell y yo. Cuando arreglamos el carro.
+  > Hablamos con él, ¿sabes? Odell y yo. Cuando arreglamos el auto.
 mara: What do you say?
   > ¿Qué le dicen?
 jonah: Mostly "where did you put the ten-mil".
@@ -124,7 +124,7 @@ mara: Hold it there. Like you've got soup on the roof.
   > Mantenlo ahí. Como si trajeras sopa en el techo.
 == level~3
 mara: I'm standing on a car, Jonah. Be smooth.
-  > Estoy parada en un carro, Jonah. Con suavidad.
+  > Estoy parada en un auto, Jonah. Con suavidad.
 
 == level~4
 mara: He's doing twenty. You're doing twenty-five. Do twenty.
@@ -213,7 +213,7 @@ mara: It's a cassette.
   > Es un casete.
 [wait 1.2]
 jonah: The car's got a player.
-  > El carro tiene casetera.
+  > El auto tiene casetera.
 
 == tape story
 walter tape: Is it... it's going. Right.
@@ -277,7 +277,7 @@ mara: I wasn't the wall.
 
 == under3 chat
 jonah: What did you do, that night? When you came out and there was no car?
-  > ¿Qué hiciste esa noche? Cuando saliste y no estaba el carro.
+  > ¿Qué hiciste esa noche? Cuando saliste y no estaba el auto.
 mara: I said "oh". Then I put my hands up.
   > Dije "ah". Y luego levanté las manos.
 jonah: That's it?
@@ -289,7 +289,7 @@ mara: It covered most of it.
 jonah: I wrote to you. In there. Every month.
   > Te escribí. Cuando estabas adentro. Cada mes.
 mara: You wrote about the car every month.
-  > Escribías del carro, cada mes.
+  > Escribías del auto, cada mes.
 jonah: ... That was me saying sorry. That was the carburetor.
   > ... Era mi manera de pedir perdón. Eso era el carburador.
 mara: I kept them all. I can rebuild that engine from memory.
@@ -352,7 +352,7 @@ mara: How much did you hear?
 {?!burped} marlow: All of it. The tiles are excellent.
   > Todo. Los azulejos son excelentes.
 marlow: One question. It's six years old. The car outside the Harcourt building. Who was driving?
-  > Una pregunta. Tiene seis años. El carro afuera del edificio Harcourt. ¿Quién manejaba?
+  > Una pregunta. Tiene seis años. El auto afuera del edificio Harcourt. ¿Quién manejaba?
 ? 12
 - I was. -> drove
   > Yo.
