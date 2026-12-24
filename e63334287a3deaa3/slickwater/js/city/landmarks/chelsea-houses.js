@@ -15,7 +15,8 @@
   each('2', 'Rutherford Place', { c: 'brown' });
   // the other houses of West 20th to 22nd stand back too
   R.forEach(function (G) { G.forEach(function (r) { if (/ West 2[012]/.test(r[0]) && +r[0].split(' ')[0] >= 400 && r[9] > 1 && !(r[11] & 1)) { var o = LOOK[r[0]] = LOOK[r[0]] || {}; if (!o.yard) o.yard = 2.9; } }); });
-  function fronts(r) { var F = V.rowFront(r), o = LOOK[r[0]]; if (o) F.forEach(function (f) { Object.assign(f, o); }); return F; }
+  function fronts(r) { var F = V.rowFront(r), o = LOOK[r[0]]; if (o) F.forEach(function (f) { Object.assign(f, o); });
+    var q = V.CHREACH && V.CHREACH[r[0]], f = F[0], n = Math.max(1, Math.round((f.bh || 0) / 0.18)); if (q && f.bh) f.walk = Math.min(f.walk || 99, 1.21 + Math.max(q, 0.4 + n * 0.215)); return F; }      // (as far out as the laser scan saw it, and never steeper than one can climb)
   function door(f) { var l = f._l; return l.e + (l.di + 0.5) * l.bw; }
   function more(k, f, near) {
     if (f.side || !(f.yard || f.wreath || f.lace || f.tile)) return; var len = V.front(k, f.a, f.b), l = f._l, x = door(f), i, top = l.F[l.F.length - 1];

@@ -58,7 +58,7 @@ made and moved in `js/dogs.js` (no model file). Both say at the top how other pa
 
 ## People further off, and people of whom there are two
 
-`pack.mjs` thins each body twice. `LOD1` is what a player sees most (2 to 17 m): the head keeps 1,300 triangles (1,700 for the cast), everything else is thinned further. `LOD2` (from 17 m on Medium, drawn by
+`pack.mjs` thins each body twice. `LOD1` is what a player sees most (2 to 17 m): the head keeps 1,300 triangles (1,700 for the cast), everything else is thinned further; the eyeballs are thinned by themselves (110 triangles) and the rims of the lids held, or the lids fall shut. `LOD2` (from 17 m on Medium, drawn by
 `js/crowd.js`) keeps 300 for the head and holds the picture fast (`UVW`), or the dark of an eye's corner is pulled over the cheek. Hair is two layers of the fur there, not the outermost (`groom.py`, `far`), and
 in the crowd a dome with rows going down from it (`shell` in `js/crowd.js`). `tests/change-check.js` shows six people just before and just after each change, enlarged.
 
