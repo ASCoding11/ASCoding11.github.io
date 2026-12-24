@@ -106,7 +106,7 @@ marlow: It is. And you're just somebody on a bench. You're worse at this than yo
 RP.Talk.write('favour-tow', `
 == open story
 marlow phone: Hypothetically. A detective parks badly, one time, and her car is towed.
-  > Un caso hipotético. Una detective se estaciona mal, una vez, y se llevan su carro.
+  > Un caso hipotético. Una detective se estaciona mal, una vez, y se llevan su auto.
 marlow phone: She can't report it. She'd be the one taking the report. And there's a file on the seat.
   > No puede denunciarlo. La denuncia la tomaría ella. Y hay una carpeta en el asiento.
 {?her} mara: How many tickets?
@@ -124,9 +124,9 @@ pete: They moved me to days after that. It's great. I see the sun.
 - I'd like to steal the gray one -> honest
   > Quisiera robarme el gris
 - I've come for my car -> mine
-  > Vengo por mi carro
+  > Vengo por mi auto
 * What gray car? -> what
-  > ¿Cuál carro gris?
+  > ¿Cuál auto gris?
 == honest
 pete: Okay! Is there a form? There should be a form. Hang on. "Reason for... removal."
   > ¡Bueno! ¿Hay formulario? Debería haber. A ver. «Motivo del... retiro».
@@ -157,7 +157,7 @@ pete: Oh. OH. Okay. I'll count to ten, and then I've got to ring the bell.
 {?her} mara: Nineteen coffee cups. A blanket. One shoe. She lives in here.
   > Diecinueve vasos de café. Una cobija. Un zapato. Aquí vive.
 {?!her} jonah: There's a blanket. And a toothbrush. Aw. She lives in this car.
-  > Hay una cobija. Y un cepillo de dientes. Ay. Vive en este carro.
+  > Hay una cobija. Y un cepillo de dientes. Ay. Vive en este auto.
 == seat story
 {?her} mara: The file's on the seat. It doesn't say Hale. It says Quill.
   > La carpeta está en el asiento. No dice Hale. Dice Quill.
@@ -186,7 +186,7 @@ pete: Oh. OH. Okay. I'll count to ten, and then I've got to ring the bell.
   > No. No la miro. Miro la calle. Qué buena calle.
 == tail1 chat
 {?her} mara: The brakes squeak. The radio's stuck on the weather. This car's a cry for help.
-  > Rechinan los frenos. El radio solo da el clima. Este carro pide ayuda.
+  > Rechinan los frenos. El radio solo da el clima. Este auto pide ayuda.
 {?!her} jonah: The radio only gets the weather! She knows every weather!
   > ¡El radio solo da el clima! ¡Se sabe todos los climas!
 == tail2 chat
@@ -213,7 +213,7 @@ marlow: There was a file on the seat.
 * It's still closed -> didnt
   > Sigue cerrada
 marlow: The tip line's open. It seems somebody has found a stolen car. Seven hundred dollars.
-  > La línea de denuncias está abierta. Parece que alguien encontró un carro robado. Setecientos dólares.
+  > La línea de denuncias está abierta. Parece que alguien encontró un auto robado. Setecientos dólares.
 == did
 {?read} [do told]
 {?read} marlow: I know. I'd have read mine. ... I meant it as a compliment.
@@ -272,7 +272,7 @@ cyril: Oh! Oh, my. No, no. I'm quite all right.
   > ¡Ay! Ay, caray. No, no. Estoy bien.
 == rough~2
 cyril: The elevator used to do that. In 1978.
-  > El elevador hacía eso. En 1978.
+  > El ascensor hacía eso. En 1978.
 == shake chat
 {?her} mara: And there they go.
   > Y ahí se van.
