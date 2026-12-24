@@ -100,7 +100,7 @@ def stairs(R):
     for z in (.62, 2.5, 4.2): R.lathe([(.05, 0), (.07, .02), (.05, .09), (0, .11)], 0, H(z) - .14 if z < 1 else H(z) - .15, z, 'plastic', '#ffcf8a', 12, glow=5, lamp='A'); R.spot((0, H(z) - .2, z), (0, -1, 0), 2.6, '#ffc27a', 165, .8, .08)
 def shell(R):
     a0, a1 = (-WA, ZR), (WA, ZR); K = dict(h=C, dado=(.95, 'walnut', WD, '#5a3420'), skirt=(.12, '#1a1210')); P = [(-WA, ZR), (WA, ZR), (WB, ZE), (-WB, ZE)]
-    R.poly(P, 0, 'planks', '#5a3a26'); R.poly(P, C, 'plaster', '#3a3330', up=False); R.solid(0, -.3, (ZE) / 2, 2 * WA + .6, .3, ZE + 1, 0, 'stone'); od = (-3.05, -2.15)
+    R.poly(P, 0, 'planks', '#5a3a26'); [R.poly([(x0, z), (x1, z), (x1, ZR), (x0, ZR)], 0, 'planks', '#5a3a26') for x0, x1, z in ((-SH, SH, ZR - .3), (-3.05, -2.15, ZR - .14))]; R.poly(P, C, 'plaster', '#3a3330', up=False); R.solid(0, -.3, (ZE) / 2, 2 * WA + .6, .3, ZE + 1, 0, 'stone'); od = (-3.05, -2.15)
     R.wall((WB, ZE), (WA, ZR), 'paint', GRN, **K); R.wall((-WA, ZR), (-WB, ZE), 'paint', GRN, **K); R.wall((-WB, ZE), (WB, ZE), 'oldbrick', '#7a4a3a', h=C)
     R.wall((WA, ZR), (-WA, ZR), 'paint', GRN, th=.14, holes=[(WA - SH, WA + SH, 0, C), (WA - od[1], WA - od[0], 0, 2.1)], jamb=('walnut', WD), **K)
     for z in (8.6, 12.2, 15.6): w = wx(z); R.box(0, C - .2, z, 2 * w, .2, .22, 'paint', '#2a2422', bevel=.01)

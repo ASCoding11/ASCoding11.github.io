@@ -140,6 +140,8 @@ def door(R, name, x, z, yaw, w=.92, h=2.08, style='panel', tint='#6b4a33', surf=
             else: R.box(hx, .95, sz * (th / 2 + .003), .045, .16, .006, 'brass' if style == 'panel' else 'steel', bevel=.002); R.tube([(hx, 1.03, sz * th / 2), (hx, 1.03, sz * .062), (hx + side * .1, 1.03, sz * .062)], .009, 'brass' if style == 'panel' else 'steel', n=7)
         if style in ('steel', 'street'): R.box(side * (w / 2 - .22), h - .1, th / 2 + .03, .26, .06, .05, 'steel', bevel=.006)
         for yy in (.25, 1.05, 1.8): R.cyl(side * (w / 2 + .002), yy, th / 2, .008, .09, 'steel', n=6)
+def sill(R, x, z, w, d, surf, tint, y=0):   # the floor in a doorway between two floors (tools/rooms/holes.py finds where it is missing): a hair lower than theirs, and in under them
+    p, q = w / 2 + .05, d / 2 + .05; R.poly([(x - p, z - q), (x + p, z - q), (x + p, z + q), (x - p, z + q)], y - .004, surf, tint)
 def frame(R, x, z, yaw, w=.92, h=2.08, th=.15, tint='#e4dfd2', surf='paint', arch=.075, y=0, solid=False):   # the casing round a doorway: in the middle of a wall th thick
     with R.frame(x, y, z, yaw):
         for s in (-1, 1):
