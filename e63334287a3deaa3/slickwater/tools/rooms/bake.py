@@ -271,6 +271,7 @@ def pack(B):
     for f in R.F:
         if f.poly and not f.poly[2] and f.poly[0].area > 3:
             pg, (x0, z0, x1, z1), _ = f.poly; a, u, v = f.P[0, 0], f.P[0, 1] - f.P[0, 0], f.P[1, 0] - f.P[0, 0]; q = np.array(pg.exterior.coords); g = a + u * ((q[:, :1] - x0) / (x1 - x0)) + v * ((q[:, 1:] - z0) / (z1 - z0)); ce.append((float(a[1]), Polygon(g[:, [0, 2]])))
+    ce += [(y, Polygon(q)) for y, q in getattr(R, 'roof', [])]   # (R.roof = [(height, [(x, z) ...])]: a vault has no flat ceiling of its own to cast it)
     if ce:
         U = unary_union([c[1].buffer(.3, join_style=2) for c in ce])
         for h in head.get('fronts') or []: c_, s_ = math.cos(h['yaw']), math.sin(h['yaw']); K = lambda x, z: (h['x'] + x * c_ + z * s_, h['z'] - x * s_ + z * c_); U = U.intersection(Polygon([K(-60, .02), K(60, .02), K(60, 90), K(-60, 90)]))

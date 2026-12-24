@@ -2,7 +2,7 @@
  * The way there (RP.Gps): where you are (street, district), the route to the mark that RP.Marks.route names, what comes next on it, and
  * the marks in the street itself, so that eyes stay on the road and not on the small map.
  *
- *   RP.Gps.way      null, or { P: [x, z ...] the line, S: [metres along it], L, turns: [{ s, dir: 'left' | 'right' | 'uturn', name, x, z }], mark }
+ *   RP.Gps.way      null, or { P: [x, z ...] the line, S: [metres along it], L, turns: [{ s, dir: 'left' | 'right' | 'uturn' | 'exitright' | 'exitleft', name, x, z }], mark }
  *   RP.Gps.at       metres along it that you have come · RP.Gps.left metres still to go · RP.Gps.next the next turn { ..., d: metres to it } or null
  *   RP.Gps.goal     { x, y, z, mark } of the goal, or null · RP.Gps.path the rest of the line as a Path2D in metres (js/hud.js, js/map.js draw it)
  *   RP.Gps.street, .district   'Broadway', 'SoHo' (English; empty where there is none). RP.Gps.zone(x, z) the district of any place
@@ -47,12 +47,27 @@
     if (!p[0].name || p[0].name !== q[0].name || !clean(p[0].name) || Math.abs(w) > 1.75) return false; var y = yawAt(p, true);
     return !RP.Roads.next(p[0], p[1]).some(function (o) { return !o.back && o.e !== q[0] && Math.abs(M.wrap(yawAt([o.e, o.dir], false) - y)) < Math.abs(w) + 0.25; });
   }
+  // off a highway by a ramp: hardly a bend, but whoever misses it is on the wrong road. 1 the ramp is on the right, -1 on the left, 0 it is no exit
+  function exit(p, q) {
+    var a = p[0], b = q[0]; if (a.kind !== 'highway' && a.kind !== 'deck' || a.deck && a.deck.ramp) return 0; if (b.kind !== 'ramp' && !(b.deck && b.deck.ramp)) return 0;
+    var o = RP.Roads.next(a, p[1]).filter(function (o) { return !o.back && o.e !== b && o.e.kind !== 'ramp' && !(o.e.deck && o.e.deck.ramp); })[0]; if (!o) return 0;
+    var l = Math.min(60, b.L, o.e.L), m = q[1] > 0 ? l : b.L - l, n = o.dir > 0 ? l : o.e.L - l, u = RP.Roads.at(b, m, 0, {}), v = RP.Roads.at(o.e, n, 0, {}), y = v.yaw + (o.dir > 0 ? 0 : Math.PI), side = (u.x - v.x) * -Math.cos(y) + (u.z - v.z) * Math.sin(y); return side < 0 ? -1 : 1;
+  }
+  // its number, as on the signs ('exit9' of a deck), else nothing
+  function number(e) { var m = e.deck && /^exit(\d+)([a-z]?)$/i.exec(e.deck.id || ''); return m ? RP.t('Exit {n}', { n: m[1] + m[2].toUpperCase() }) : ''; }
+  // a crossing drawn with a kink or two: 20 m on, the line runs as it did 20 m before
+  function straight(P, Sm, at) {
+    var n = Sm.length - 1, i = at, j = at, y; while (i > 0 && Sm[at] - Sm[i] < 20) i--; while (j < n && Sm[j] - Sm[at] < 20) j++; if (!i || Sm[j] - Sm[at] < 20) return false; if (j === n) j--;
+    y = Math.atan2(P[i * 2] - P[i * 2 - 2], P[i * 2 + 1] - P[i * 2 - 1]); return Math.abs(M.wrap(Math.atan2(P[j * 2 + 2] - P[j * 2], P[j * 2 + 3] - P[j * 2 + 1]) - y)) < 0.3 && Math.abs(M.wrap(Math.atan2(P[j * 2] - P[i * 2], P[j * 2 + 1] - P[i * 2 + 1]) - y)) < 0.45;
+  }
   function turns(a, P, Sm) {
     var out = [], E = a.E, i, j, from = 0;
     for (i = 1; i < E.length; i++) {
-      var w = M.wrap(yawAt(E[i], false) - yawAt(E[i - 1], true)), n = RP.Roads.N[E[i - 1][1] > 0 ? E[i - 1][0].b : E[i - 1][0].a], b = 1e9, at = from; if (Math.abs(w) < 0.62 || bend(E[i - 1], E[i], w)) continue;
+      var w = M.wrap(yawAt(E[i], false) - yawAt(E[i - 1], true)), n = RP.Roads.N[E[i - 1][1] > 0 ? E[i - 1][0].b : E[i - 1][0].a], b = 1e9, at = from, off = Math.abs(w) < 0.95 ? exit(E[i - 1], E[i]) : 0; if (!off && (Math.abs(w) < 0.62 || bend(E[i - 1], E[i], w))) continue;
       for (j = from; j < Sm.length; j++) { var d = Math.hypot(P[j * 2] - n.x, P[j * 2 + 1] - n.z); if (d < b) { b = d; at = j; } else if (d > b + 200) break; } from = at;
-      var nm = '', k; for (k = i; k < Math.min(i + 3, E.length) && !nm; k++) nm = S.nice(clean(E[k][0].name)); var last = out[out.length - 1], dir = w > 0 ? 'left' : 'right';
+      var nm = '', k, ramp = function (e) { return e.kind === 'ramp' || e.deck && e.deck.ramp; }; for (k = i; k < Math.min(i + (off ? 9 : 3), E.length) && !nm; k++) if (!off || !ramp(E[k][0])) nm = S.nice(clean(E[k][0].name));
+      if (off) { k = number(E[i][0]); out.push({ s: Sm[at], dir: off > 0 ? 'exitright' : 'exitleft', name: k && nm ? k + ', ' + nm : k || nm, x: n.x, z: n.z }); continue; } var last = out[out.length - 1], dir = w > 0 ? 'left' : 'right';
+      if (last && nm && /^exit/.test(last.dir) && last.name.slice(-nm.length) === nm && Math.abs(w) < 1.3 && straight(P, Sm, at)) continue;   // (the foot of the ramp: the sign has said this street already)
       if (last && Sm[at] - last.s < 22 && last.dir === dir) { last.dir = 'uturn'; last.name = nm; continue; }                       // (two lefts across a median are a turn back)
       out.push({ s: Sm[at], dir: Math.abs(w) > 2.6 ? 'uturn' : dir, name: nm, x: n.x, z: n.z });
     }
@@ -122,7 +137,8 @@
       for (i = 0; i < 40 && n < N; i++) {
         var s = first + i * STEP, d = s - S.at, f = M.clamp((d - 4) / 7, 0, 1) * M.clamp((118 - d) / 30, 0, 1); if (s > w.L || d > 118) break;
         if (mode === 'turns') { var near = 0; for (var j = 0; j < w.turns.length; j++) { var q = s - w.turns[j].s; near = Math.max(near, q < 0 ? M.clamp((q + 62) / 16, 0, 1) : M.clamp((34 - q) / 12, 0, 1)); } f *= near; }
-        if (f < 0.02) continue; S.point(s, _q); A.setXYZW(n, _q.x, deck(_q.x, y0, _q.z), _q.z, _q.yaw); F.setXY(n, f, s); n++;
+        if (f < 0.02) continue; S.point(s, _q); for (var x = 0; x < w.turns.length; x++) { var t = w.turns[x], e = s - t.s; if (t.dir.charAt(0) === 'e' && e > -100 && e < 60) { e = M.clamp((e + 100) / 45, 0, 1) * (t.dir === 'exitright' ? 3.3 : -3.3); _q.x -= Math.cos(_q.yaw) * e; _q.z += Math.sin(_q.yaw) * e; } }   // (an exit leaves from the outer lane)
+        A.setXYZW(n, _q.x, deck(_q.x, y0, _q.z), _q.z, _q.yaw); F.setXY(n, f, s); n++;
       }
       A.needsUpdate = F.needsUpdate = true;
     }

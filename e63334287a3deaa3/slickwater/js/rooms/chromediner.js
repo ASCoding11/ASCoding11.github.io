@@ -23,7 +23,7 @@
       var p = r.points; ids = [];
       function use(id, u) { u.id = 'chromediner.' + id; ids.push(u.id); RP.Use.add(u); }
       use('wait', { at: p.seat, r: 1.2, hold: 0.8, get label() { return RP.t(night() ? 'Nurse a coffee until morning' : 'Nurse a coffee until dark') + ' · $2'; }, when: function () { return calm() && !RP.G.mission && !(RP.Police && RP.Police.level); }, fn: function () {
-        if (!RP.Cash.pay(2, 'coffee')) return; var to = night() ? 7 : 21; RP.HUD.fade(function () { RP.Clock.set(to); var w = P(); w.hp = Math.min(w.maxHp || 100, w.hp + 30); sub(to === 7 ? 'Good morning. You drool.' : 'That was nine refills. I counted.'); }); } });
+        if (!RP.Cash.pay(2, 'coffee')) return; var to = night() ? 7 : 21; RP.HUD.fade(function () { RP.Clock.set(to); var w = P(); w.hp = Math.min(w.maxHp || 100, w.hp + 30); if (RP.Sit) RP.Sit.down(r.at(-1.95, 0, 0.95), r.yaw - Math.PI / 2, p.seat, 2.4); sub(to === 7 ? 'Good morning. You drool.' : 'That was nine refills. I counted.'); }); } });
       use('juke', { at: p.juke, r: 1.3, get label() { return RP.t('Play a song') + ' · $1'; }, when: function () { return !(songT > 0) && calm(); }, fn: function () {
         if (!RP.Cash.pay(1, 'jukebox')) return; songT = 75; tune(p.juke); if (RP.Audio.play) RP.Audio.play('ui.click', { gain: 0.4 }); } });
     },

@@ -386,7 +386,7 @@
   function build() {
     index = []; var push = function (n, w, q) { index.push({ k: norm(n), n: n, w: w, q: q }); }; said = es() ? 'es' : 'en';
     Object.keys(by).forEach(function (n) { var L = by[n].filter(function (r) { return A.island((r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2) || A.island(r.P[0], r.P[1]); }); if (L.length) push(n, 1, { key: 'a' + n, sort: 'a', name: n, line: '', street: n, runs: L }); });
-    A.places.forEach(function (q) { var a = A.words(q)[0]; push(a, q.tier * 0.4, q); if (es() && q.en[0] !== a) push(q.en[0], q.tier * 0.4 + 0.2, q); }); shut.forEach(function (q) { push(A.words(q)[0], 0.6, q); if (/^Queensboro/.test(q.en[0])) push('59th street bridge', 0.4, q); if (/^Midtown Tunnel/.test(q.en[0])) push('queens midtown tunnel', 0.4, q); });
+    A.places.forEach(function (q) { var a = A.words(q)[0]; push(a, q.tier * 0.4, q); if (es() && q.en[0] !== a) push(q.en[0], q.tier * 0.4 + 0.2, q); }); shut.forEach(function (q) { push(A.words(q)[0], 0.6, q); if (es() && q.en[0] !== A.words(q)[0]) push(q.en[0], 0.6, q); if (/^Queensboro/.test(q.en[0])) push('59th street bridge', 0.4, q); if (/^Midtown Tunnel/.test(q.en[0])) push('queens midtown tunnel', 0.4, q); });
     for (var a in ALSO) A.places.forEach(function (q) { if (q.key === a) ALSO[a].split('|').forEach(function (n) { push(n, 0.3, q); index[index.length - 1].also = true; }); });
     AT.forEach(function (o) { push(o[0], 0.4, { key: 'k' + o[1], sort: o[2], name: o[1], line: '', x: o[3], z: o[4], tier: 4 }); });
     for (a in TOO) TOO[a].forEach(function (n) { index.some(function (o) { if (o.n !== n || !o.q.street) return false; push(a, 1, o.q); return true; }); });

@@ -27,8 +27,9 @@
   // what people here drive: mostly white, black and grey. A kind with a colour of its own (a cab) keeps it
   var USUAL = '#e4e5e4 #e4e5e4 #dcdcd8 #e4e5e4 #0e0f11 #0e0f11 #15171a #0e0f11 #55595d #6b6f72 #3e4246 #7c8084 #9fa3a6 #b3b6b8 #8d9194 #1d2f4d #27405f #3a5a78 #6b1417 #8d1b1c #2c3a32 #6d6353 #46525a #3b2a24'.split(' ');
   C.colour = function (kind, r) { var K = C.kinds[kind]; if (K.color && !K.any) return K.color; return USUAL[Math.floor(r * USUAL.length) % USUAL.length]; };
-  // how far each level of detail is used, in metres (0, 1, 2, 3)
-  var REACH = C.REACH = { low: [3.2, 11, 30, 180], medium: [4.2, 17, 36, 300], high: [8, 36, 66, 420] };
+  // how far each level of detail is used, in metres (0, 1, 2, 3). Level 3 (260 triangles) is a wedge that shows on anything wider than some 60 pixels: on
+  // Medium it isn't used at all, level 2 goes on to where the shell begins (some 50 cars more of it, 70,000 triangles)
+  var REACH = C.REACH = { low: [3.2, 11, 40, 180], medium: [4.2, 17, 65, 300], high: [8, 36, 100, 420] };
   var FAR = C.FAR = { low: 48, medium: 65, high: 135 }, DOT = 130;   // from here to the end of level 3 a car is its shell: about a hundred triangles; from DOT on (twice as far on High) half of that
   var N, O, G, S, car, tCar, tMat, tCut, GEO = {}, free = [], used = [], togo = 0;
 
@@ -44,8 +45,8 @@
   C.due = function (h) { return !!(h && h.want && GEO[h.want]); };
   C.stand = function (k) { if (GEO[k]) return k; var s = LIKE[k] == null ? (GEO.van ? 'van' : 'crossover') : LIKE[k]; return s && GEO[s] ? s : null; };
   C.load = function (all) {
-    var v = 'v=' + (C.version || 2);
-    return fetch(DIR + 'fleet.json?' + v + '.4').then(function (r) { return r.json(); }).then(function (F) {
+    var v = 'v=' + (C.version || 3);
+    return fetch(DIR + 'fleet.json?' + v + '.5').then(function (r) { return r.json(); }).then(function (F) {
       C.kinds = F.kinds; C.mats = F.mats;
       function get(k) { return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) { F.kinds[k].raw = b; }); }
       return Promise.all(Object.keys(F.kinds).filter(function (k) {
@@ -60,7 +61,18 @@
       for (j = 0; j < 3; j++) step(P, j, n); for (j = 0; j < 3; j++) step(Q, j, n); for (j = 0; j < 4; j++) { for (i = 0; i < n; i++) A[i * 4 + j] = b[at + i]; at += n; }
       for (i = 0; i < m; i++) { e = b[at + i] << 8 | b[at + m + i]; X[i] = hi - e; if (e === 0) hi++; } at += m * 2;
       geo.setAttribute('position', new T.BufferAttribute(P, 3, true)); geo.setAttribute('normal', new T.BufferAttribute(Q, 3, true)); geo.setAttribute('aux', new T.BufferAttribute(A, 4, false)); geo.setIndex(new T.BufferAttribute(X, 1)); geo.computeBoundingBox(); geo.computeBoundingSphere(); L.push(geo);
-    }); K.raw = null; return L;
+    }); K.raw = null; if (!K.air && !K.water) { plates(L[4]); plates(L[6]); } return L;
+  }
+  // From a distance the bodywork is plain, without the hollow the number plate sits in: it covered the plate but for two slivers. So the plate comes
+  // forward to just before the skin, as far as a line along the car through its corners and its middle finds the skin before it
+  function plates(g) {
+    var P = g.attributes.position.array, A = g.attributes.aux.array, I = g.index.array, U = 4096, e, i, j, on = function (v) { return A[v * 4] >= 46 && A[v * 4] <= 49; };
+    for (e = -1; e < 2; e += 2) {
+      var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z = -1e9, n = P.length / 3, out = -1e9; for (i = 0; i < n; i++) if (on(i) && P[i * 3 + 2] * e > 0) { x0 = Math.min(x0, P[i * 3]); x1 = Math.max(x1, P[i * 3]); y0 = Math.min(y0, P[i * 3 + 1]); y1 = Math.max(y1, P[i * 3 + 1]); z = Math.max(z, P[i * 3 + 2] * e); }
+      if (x1 < x0) continue; for (i = 0; i < I.length; i += 3) { var a = I[i], b = I[i + 1], c = I[i + 2]; if (on(a)) continue; a *= 3; b *= 3; c *= 3; var bx = P[b] - P[a], by = P[b + 1] - P[a + 1], cx = P[c] - P[a], cy = P[c + 1] - P[a + 1], d = bx * cy - by * cx; if (!d) continue;
+        for (j = 0; j < 5; j++) { var X = (j === 4 ? (x0 + x1) / 2 : j & 1 ? x1 : x0) - P[a], Y = (j === 4 ? (y0 + y1) / 2 : j & 2 ? y1 : y0) - P[a + 1], u = (X * cy - Y * cx) / d, v = (bx * Y - by * X) / d; if (u >= 0 && v >= 0 && u + v <= 1) out = Math.max(out, (P[a + 2] + u * (P[b + 2] - P[a + 2]) + v * (P[c + 2] - P[a + 2])) * e); } }
+      d = Math.min(0.25 * U, out + 0.012 * U - z); if (d > 0) for (i = 0; i < n; i++) if (on(i) && P[i * 3 + 2] * e > 0) P[i * 3 + 2] += Math.round(d * e);
+    }
   }
 
   // A car seen from a street away, made from its level 2: a skin over eleven slices (sill, waist, roof), each face in the colour most

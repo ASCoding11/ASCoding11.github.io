@@ -21,7 +21,7 @@
   // the City's colours are lighter than what our light makes of brick: as in villageblocks.js, a little darker and greyer
   function paint(c, by) { return mix(mix(c, '#7d7a76', 0.12), '#000000', by == null ? 0.14 : by); }
   // the two housing estates along Avenue D as photographed: the Riis Houses' brown-red brick with white window frames, the Wald Houses' orange-brown with dark ones; pipe railings round their roofs, no tanks of wood
-  var ESTATE = { '#98756a': ['#ab8371', '#dcddd8'], '#a87763': ['#bd9078', '#3a3e40'] };
+  var ESTATE = { '#98756a': [RP.Walls.brick('#ab8371'), '#dcddd8'], '#a87763': [RP.Walls.brick('#bd9078'), '#3a3e40'] };   // (whole walls measured on photographs)
   var FRAME = ['#2f3436', '#4a4f50', '#7f8587', '#a9adac'], SP = ['#5d6b70', '#48555a', '#6d7470', '#3b4447'];
   // the looks of one wall: W its windows, P bare, B the street floor
   function look(r) {
@@ -77,7 +77,7 @@
         if (c === 'b') { w(y0, y1, s.P); continue; } if (y0 < 1 && r.real && r.real[l + '|' + i]) w(V.G, g, s.P + 'T'); else if (y0 < 1) w(0, g, t === 'fins' ? 'vbFinG' : c === 'w' || /proj|post|schn/.test(t) ? s.B : /schl|civ|loft/.test(t) ? s.B : s.B + 'P', { fl: 1 });
         if (t === 'fins') w(g, y1, 'vbFinG'); else if (t === 'chap') w(g, y1, s.P); else { w(g, top, W, { fl: Math.max(1, Math.round((top - g) / q.f)) }); w(top, y1, s.P); }
       }
-      k.cap(P, y1, 'vTar'); if (A > 40 && t !== 'chap') k.parapet(P, y1, /curt|grid|pier/.test(t) ? 1.0 : 0.7, /curt|pier/.test(t) ? s.P + 'T' : s.P, 0.3); if (t === 'proj' && y1 > 15 && A > 90) piperail(k, P, y1 + 0.7, 1);
+      k.cap(P, y1, 'vTar'); if (A > 40 && t !== 'chap') V.parapet(k, P, y1, /curt|grid|pier/.test(t) ? 1.0 : 0.7, /curt|pier/.test(t) ? s.P + 'T' : s.P, 0.3); if (t === 'proj' && y1 > 15 && A > 90) piperail(k, P, y1 + 0.7, 1);
     });
     sides(k, r, 'fsu', function (len, c, y, i, l) {
       if (y[0] < 1) ground(r, q, len, c, l, i).forEach(function (b) { if (b[2] === 'lobby') k.wall(b[1], 0.04, b[0], 0.04, 0.15, Math.min(q.g, y[1]) - 0.45, 'vbGlass', { n: Math.max(1, Math.round((b[1] - b[0]) / 1.7)), fl: 1 }); else if (b[2] === 'shop') k.wall(b[1], 0.05, b[0], 0.05, 0.1, Math.min(4.1, y[1]) - 0.35, 's' + pick(q.H > 28 ? QUIET : PAINT, q.h + Math.round(b[0] / 3)) + 'G', { n: Math.max(2, Math.round((b[1] - b[0]) / 1.75)), fl: 1 }); });
@@ -148,7 +148,7 @@
   V.BIG.forEach(function (r) { var m = MORE[r[0]]; if (m) { r.cut = m[0]; r[10] = r[10].concat(m.slice(1)); r[9] = 94; r[6] = 24; } });
   V.BIG.forEach(look);   // (now: the shader's table of looks is made when all the files are in)
   V.BIG.forEach(function (r, i) {
-    if (r[0] === 'Washington Sq E 3146' || r[0] === 'E 11 St 909' || r[0] === 'W Houston St -65') return;   // (villagesspot.js)
+    if (r[0] === 'Washington Sq E 3146' || r[0] === 'E 11 St 909' || r[0] === 'W Houston St -65' || /^(E 4 St 2481|E 3 St 2271|E 6 St 2230|E 6 St 2237|E 12 St 1140)$/.test(r[0])) return;   // (villagesspot.js)
     var big = r[10].reduce(function (m, y) { return Math.max(m, Math.abs(L.area(y[2]))); }, 0); L.add('vbig' + i, { local: r[9] < 60, x: r[1], z: r[2], near: Math.min(110, 52 + Math.sqrt(big) * 0.6), high: Math.min(r[9], 14), cut: [[r[1], r[2], 0.8]].concat(r.cut ? [r.cut] : []), shell: function (k) { shell(k, r); }, detail: function (k) { detail(k, r); } });
   });
 })();

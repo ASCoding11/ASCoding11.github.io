@@ -95,7 +95,7 @@ Still missing, worst first:
 
 - **The bridges**: `tests/cars-bridges.js` drives from the street onto each roadway, round at the closure and back (Queensboro's upper road has no ramp from the street, so it is left out). No traffic goes up: they are shut, and the story says so ("The bridge with nobody on it").
 - **Double-parked trucks** put three cones out (`js/cones.js`; `idle()` in `js/traffic.js` says how often one stops).
-- **Firms on vans and box trucks** (`js/livery.js`): 16 invented ones, drawn into one picture and shown in one draw call; the number plate decides which. A third of the vans and a fifth of the trucks stay as they are. The backs are still blank.
+- **Firms on vans and box trucks** (`js/livery.js`): 16 invented ones, drawn into one picture and shown in one draw call; the number plate decides which. A third of the vans and a fifth of the trucks stay as they are. The backs of the vans are blank.
 - **The FDR is open** from the Battery to E 111 St and back (`LEG=fdrall EVERY=500` in `tests/cars-drive.js`; `tests/cars-lanes.js` looks for walls in the lanes at 43 places, `tests/cars-posts.js` for lamps, stones, rails and parked cars in them, `tests/cars-ground.js` for lanes that lie on no road; run all three after any change to houses, yards, lamps or lanes there). Done by GATE, RELAY and STRIP in
   `js/city/worker.js`, `HANG` in `js/city/landmarks/fdr.js`, and the lanes joined in `tools/city/middle.js`. The city's road map ends at E 111 St; there cars turn round or leave the map, and beyond 45 m one can see them vanish.
   Shut to traffic because their lanes can't be put on a road: W 29 St by the river, Washington St's last piece, Joseph P Ward St, Exchange Alley. The 97 St Transverse still runs over lawn for half a kilometre,
