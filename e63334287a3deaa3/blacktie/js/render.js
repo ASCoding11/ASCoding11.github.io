@@ -73,7 +73,7 @@
     R.scene.add(R.hemi);
     R.rimU = { value: new T.Color(0.2, 0.24, 0.3) };   // the sky's sheen on cloth and hair (chars.js)
     R.fog = R.scene.fog = new T.FogExp2(0xc9d6e0, 0.0021);   // (turns the haze on in every material; what it looks like is sky.js's)
-    RP.SunMap.init(); if (!R.q.shadow) RP.Shades.init();
+    RP.SunMap.init(); RP.Shades.init();
     RP.Sky.patchFog();
     patchSun();
     RP.Sky.build();
@@ -397,7 +397,7 @@
   var _bs = new T.Vector2();
   R.draw = function (dt) {
     var r = R.renderer, P = R.post;
-    RP.SunMap.draw(dt); if (!R.q.shadow) RP.Shades.frame();
+    RP.SunMap.draw(dt); RP.Shades.frame();
     r.info.reset();
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));

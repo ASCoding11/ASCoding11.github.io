@@ -217,7 +217,7 @@
         '    vec3 coast = (uSun * 0.35 + uFill) * mix(vec3(0.20, 0.185, 0.15), vec3(0.085, 0.10, 0.05), smoothstep(14.0, 70.0, top)); refl = mix(refl, coast, hit * 0.85); }',
         '  #endif',
         // what comes back out of the water: the bottom through it (red goes first), and the blue of the water itself
-        '  float sh = sunMap(vW, 1.0, uSunDir.y); vec3 lit = uSun * (max(uSunDir.y, 0.0) * sh) + uFill;',   // (cliffs, quays and houses lay their shade on it: sunmap.js)
+        '  float sh = sunMap(vW, 1.0, uSunDir.y) * bodyShade(vW); vec3 lit = uSun * (max(uSunDir.y, 0.0) * sh) + uFill;',   // (cliffs, quays and houses lay their shade on it: sunmap.js; the launch and its driver too: shades.js)
         '  vec3 flo = lit; if (depth < 3.2 && dist < 70.0) flo += uSun * (max(uSunDir.y, 0.0) * sh * (net(p + sl * depth * 1.5, uTime) - 1.0) * smoothstep(0.0, 0.5, depth) * (1.0 - smoothstep(1.6, 3.2, depth)) * (1.0 - smoothstep(40.0, 70.0, dist)));',
         '  vec3 body = flo * (vec3(0.30, 0.285, 0.24) * exp(-vec3(0.62, 0.125, 0.10) * depth * 1.9) * smoothstep(0.0, 0.5, depth + 0.35)) + lit * (vec3(0.004, 0.030, 0.056) * (1.0 - exp(-depth * 0.22)));',
         '  body += lit * vec3(0.004, 0.045, 0.045) * smoothstep(0.45, 0.95, crest) * (1.0 - smoothstep(40.0, 260.0, dist));',   // light through the crests
@@ -277,7 +277,7 @@
         '  float mot = fract(sin(dot(floor(e * 4.0), vec2(12.99, 78.23))) * 43758.5); vec3 tile = mix(vec3(0.30, 0.46, 0.47), vec3(0.40, 0.57, 0.56), mot * (1.0 - smoothstep(0.3, 1.2, max(fw.x, fw.y)))) * (1.0 - 0.25 * line);',
         '  vec3 rs = refract(-uSunDir, vec3(0.0, 1.0, 0.0), 0.752); float ca = net((h.xz - rs.xz * (h.y / rs.y)) * 1.15 + sl * 2.0, uTime);',   // (on the sides too: back up the sunbeam to the surface)
         '  float gone = t + D * 0.6; vec3 thru = exp(-vec3(1.15, 0.20, 0.17) * gone);',
-        '  float sh = sunMap(vW, 1.0, uSunDir.y); vec3 body = tile * thru * (uSun * (sh * max(uSunDir.y, 0.0) * (0.25 + 0.75 * ca)) + uFill * 0.75) + vec3(0.010, 0.055, 0.060) * (uFill + uSun * (0.2 * sh)) * gone;',
+        '  float sh = sunMap(vW, 1.0, uSunDir.y) * bodyShade(vW); vec3 body = tile * thru * (uSun * (sh * max(uSunDir.y, 0.0) * (0.25 + 0.75 * ca)) + uFill * 0.75) + vec3(0.010, 0.055, 0.060) * (uFill + uSun * (0.2 * sh)) * gone;',
         '  if (uLit > 0.02) { float l = 0.0; for (int i = 0; i < 6; i++) { vec2 s = vec2(i < 3 ? -1.0 : 1.0, (float(i - (i / 3) * 3) - 1.0) * 0.66) * uP.zw; float dd = length(vec3(h.xz - s, (h.y + 0.35) * 2.0)); l += 1.0 / (0.12 + dd * dd * 0.55); }',
         '    body += tile * vec3(0.16, 0.95, 1.0) * thru * l * (0.92 + 0.08 * ca) * 0.75 * uLit; }',
         // the mirror

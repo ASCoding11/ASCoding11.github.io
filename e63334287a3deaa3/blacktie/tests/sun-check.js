@@ -2,6 +2,9 @@
  * Agent 00X: the town's own shadows (js/sunmap.js) and Low's colours. `node e63334287a3deaa3/blacktie/tests/sun-check.js [part]`.
  *   shade    in four places a spot on the ground lies in the shade wherever something solid stands between it and the sun, and the sun gets
  *            to the open ones (Low; the square on Medium too)
+ *   bodies   on Low the shadow of a person or a car, worked out from a few rods or boxes (js/shades.js), covers what the sun really throws of
+ *            its triangles on flat ground: standing, walking, running, aiming, sneaking, lying dead; three cars. The nearest eight have one, nobody
+ *            behind the camera takes a place, and it costs no drawing call. Parked cars and boats are in the town's map
  *   drive    along the whole coast road at 32 m/s: one square drawn a picture at most, small enough not to be felt, and the fine sheet always
  *            reaches well past the player; standing still draws nothing; a jump and another time of day draw everything at once
  *   colours  every material on Low takes its exposure, curve and tints from the one shared list, and no material on any quality has a copy
@@ -22,7 +25,44 @@ const ASK = ([x0, z0, x1, z1, st]) => {
   P.forEach((p, i) => { if (p[6] < 0.25 || p[1] < 0.3) return; r.n++; const hit = !!W.ray(p[0] + p[3] * 0.3, p[1] + p[4] * 0.3 + 0.1, p[2] + p[5] * 0.3, D.x, D.y, D.z, 500, { noWater: true, skip: b => b.see }), dark = out[i * 4] < 128; if (hit && dark) r.shade++; else if (hit) { r.leak++; if (r.at.length < 6) r.at.push([p[0], p[2]]); } else if (dark) r.more++; else r.sun++; });
   return r;
 };
+// how well a body's worked-out shadow covers the one its own triangles would throw on flat ground at height y (both on a grid of dots 4 cm apart): 1 = the same
+const COVER = car => {
+  const RP = __RP__.RP, T = THREE, D = RP.R.sunDir, rd = RP.R.renderer, S = RP.Shades, p = RP.G.player, who = window.__who || p.actor, g = car ? window.__car.g : who.root, y = g.position.y + (car ? 0.02 : 0), v = new T.Vector3();
+  const L = (car ? 5 : 2.4) + 1.9 / D.y * (car ? 0.8 : 1), w = Math.ceil(L / 0.04), x0 = g.position.x - D.x / D.y * (car ? 0.7 : 0.9) - L / 2, z0 = g.position.z - D.z / D.y * (car ? 0.7 : 0.9) - L / 2, real = new Uint8Array(w * w);
+  RP.R.camera.position.set(x0 + L / 2, y + 9, z0 + L / 2); RP.R.camera.lookAt(x0 + L / 2 + 0.1, y, z0 + L / 2); RP.R.camera.updateMatrixWorld(true); S.frame();
+  const one = m => { m.updateMatrixWorld(true); const ps = m.geometry.attributes.position, ix = m.geometry.index, P = new Float32Array(ps.count * 2); for (let i = 0; i < ps.count; i++) { if (m.isSkinnedMesh) m.getVertexPosition(i, v); else v.fromBufferAttribute(ps, i); v.applyMatrix4(m.matrixWorld); const k = Math.max(0, v.y - y) / D.y; P[i * 2] = (v.x - D.x * k - x0) / 0.04; P[i * 2 + 1] = (v.z - D.z * k - z0) / 0.04; }
+    for (let i = 0; i < ix.count; i += 3) { const a = ix.getX(i) * 2, b = ix.getX(i + 1) * 2, c = ix.getX(i + 2) * 2, ax = P[a], ay = P[a + 1], bx = P[b] - ax, by = P[b + 1] - ay, cx = P[c] - ax, cy = P[c + 1] - ay, q = bx * cy - by * cx; if (Math.abs(q) < 1e-9) continue;
+      for (let j = Math.max(0, Math.floor(ay + Math.min(0, by, cy))); j <= Math.min(w - 1, ay + Math.max(0, by, cy)); j++) for (let k = Math.max(0, Math.floor(ax + Math.min(0, bx, cx))); k <= Math.min(w - 1, ax + Math.max(0, bx, cx)); k++) { const px = k - ax, py = j - ay, s = (px * cy - py * cx) / q, t = (bx * py - by * px) / q; if (s >= 0 && t >= 0 && s + t <= 1) real[j * w + k] = 1; } } };
+  if (car) one(g.userData.shade); else who.meshes.filter(m => m.visible && m.isSkinnedMesh).forEach(one);
+  const m = new T.ShaderMaterial({ uniforms: { uShade: S.U, tShade: S.tex, o: { value: new T.Vector3(x0, y, z0) } }, depthTest: false, vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: 'uniform vec3 o; vec3 vFogDir = vec3(1.0);\n' + S.GLSL + '\nvoid main(){ gl_FragColor = vec4(bodyShade(o + vec3(gl_FragCoord.x - 0.5, 0.0, gl_FragCoord.y - 0.5) * 0.04), 0.0, 0.0, 1.0); }' });
+  const rt = new T.WebGLRenderTarget(w, w, { depthBuffer: false }), sc = new T.Scene(), out = new Uint8Array(w * w * 4); sc.add(new T.Mesh(new T.PlaneGeometry(2, 2), m)); rd.setRenderTarget(rt); rd.render(sc, new T.Camera()); rd.readRenderTargetPixels(rt, 0, 0, w, w, out); rd.setRenderTarget(null);
+  let both = 0, any = 0, n = 0; for (let i = 0; i < w * w; i++) { const d = out[i * 4] < 128; if (real[i]) n++; if (d && real[i]) both++; if (d || real[i]) any++; } if (window.__pic) window.__pic = [w, Array.from(real), Array.from({ length: w * w }, (_, i) => out[i * 4])]; return { cover: +(both / any).toFixed(3), size: +(n * 0.0016).toFixed(2), count: S.count };
+};
 run({
+  async bodies(b) {
+    const p = await page(b, { w: 320, h: 200 }), quiet = () => p.evaluate(() => { const RP = __RP__.RP, G = RP.G; RP._noDraw = true; G.mission.def = Object.assign({}, G.mission.def, { steps: [{ text: '', check: () => false }] }); G.mission.step = 0; G.mission.reinforce = false; RP.AI.step = () => {}; RP.AI.stepCivs = () => {}; G.player.godT = 1e9; G.ents = [G.player]; RP.Traffic.update = () => {}; });
+    const ask = (car, prep) => p.evaluate(prep).then(() => p.evaluate(COVER, !!car)), R = {};
+    for (const [id, sun] of [['free', 'noon'], ['chase', 'evening']]) {
+      await p.evaluate(`__RP__.start('${id}')`); await quiet(); await p.evaluate(() => { const RP = __RP__.RP, P = RP.G.player; P.pos.set(-6, RP.W.ground(-6, 24, 4).y, 24); P.fallStart = P.pos.y; RP.Vehicles.list.slice().forEach(v => RP.Vehicles.remove(v)); __RP__.step(60); });
+      R[sun + ' standing'] = await ask(0, () => { __RP__.step(20); }); R[sun + ' walking'] = await ask(0, () => { __RP__.move(0, 0.4); __RP__.step(50); }); R[sun + ' running'] = await ask(0, () => { __RP__.move(0, 1); __RP__.step(40); });
+      R[sun + ' aiming'] = await ask(0, () => { __RP__.move(0, 0); __RP__.press('aim', true); __RP__.step(50); }); R[sun + ' sneaking'] = await ask(0, () => { __RP__.press('aim', false); __RP__.press('stealth', true); __RP__.step(3); __RP__.press('stealth', false); __RP__.step(50); });
+      for (const t of ['city', 'spider', 'berlina']) R[sun + ' ' + t] = await ask(1, `(() => { const RP = __RP__.RP, W = RP.W; if (window.__car) RP.Vehicles.remove(window.__car); RP.G.ents = []; window.__car = RP.Vehicles.spawn('${t}', -10, 26, 0.7, '#cc4444', 4); __RP__.step(20); __car.g.updateMatrixWorld(true); })()`);
+      await p.evaluate(() => { __RP__.RP.Vehicles.remove(window.__car); window.__car = null; });
+    }
+    console.log(Object.keys(R).map(k => k + ' ' + R[k].cover).join(', '));
+    for (const k in R) ok(R[k].cover > (/city|spider|berlina/.test(k) ? 0.82 : 0.74) && R[k].count === 1, k + ': the shadow is where the sun throws it', R[k]);
+    await p.evaluate(`__RP__.start('free')`);
+    const c = await p.evaluate(() => {
+      const RP = __RP__.RP, G = RP.G, S = RP.Shades, P = G.player, D = RP.R.sunDir, W = RP.W, all = G.ents.filter(e => e !== P && e.actor), a = Math.atan2(-D.x, -D.z), o = {}; RP._noDraw = true; RP.AI.step = () => {}; RP.AI.stepCivs = () => {};
+      P.pos.set(-6, W.ground(-6, 24, 4).y, 24); P.fallStart = P.pos.y; RP.Cam.yaw = P.yaw = a; RP.Cam.pitch = -0.1; RP.Vehicles.list.slice().forEach(v => RP.Vehicles.remove(v)); __RP__.step(60); const f = RP.R.camera.position.clone(), dx = Math.sin(a), dz = Math.cos(a), one = all[0];
+      const at = (e, d, s) => { e.actor.root.visible = true; e.actor.root.position.set(f.x + dx * d + dz * s, P.pos.y, f.z + dz * d - dx * s); }, count = () => { S.frame(); return S.count; };
+      G.ents = [P]; o.alone = count(); G.ents = [P, one]; at(one, 9, 1); o.ahead = count(); at(one, -20, 0); o.behind = count(); at(one, 40, 1); o.far = count(); G.ents = [P].concat(all.slice(0, 14)); all.slice(0, 14).forEach((e, i) => at(e, 7 + i, (i % 5) - 2)); o.crowd = count();
+      const t = performance.now(); for (let i = 0; i < 200; i++) S.frame(); o.ms = (performance.now() - t) / 200; o.parked = RP.Cars.parked().filter(e => !e.bob && (e.type === 'city' || e.type === 'van' || e.type === 'coach')).map(e => { const k = e.type === 'van' ? 0.6 : 0; return [e.type, e.x - Math.sin(e.yaw) * k, e.z - Math.cos(e.yaw) * k]; }); return o;   // (a van's own middle lies behind its nose)
+    });
+    ok(c.alone === 1 && c.ahead === 2 && c.behind === 1 && c.far === 1, 'who is near and in the picture has one, who is far off or behind you takes no place', c); ok(c.crowd <= 8 && c.crowd > 5, 'in a crowd the nearest have one', c.crowd); ok(c.ms < 0.5, 'and working them out takes no time to speak of', c.ms);
+    for (const [t, x, z] of c.parked) { const r = await p.evaluate(ASK, [x - 0.2, z - 0.2, x + 0.2, z + 0.2, 0.1]); ok(r.n > 10 && r.shade + r.more === r.n, `it is dark under the parked ${t} at ${x.toFixed(0)}, ${z.toFixed(0)}`, r); }
+    await p.close();
+  },
   async shade(b) {
     for (const [q, id, area] of [['low', 'piazza', [-90, -110, 90, 60, 4]], ['low', 'villa', [-200, -60, -60, 100, 4]], ['low', 'free', [820, -130, 960, 60, 4]], ['low', 'chase', [1290, -160, 1500, 20, 5]], ['medium', 'piazza', [-90, -110, 90, 60, 4]]]) {
       const p = await page(b, { q, w: 320, h: 200 }); await p.evaluate(`__RP__.start('${id}')`); const r = await p.evaluate(ASK, area), t = `${id} on ${q}: `;
