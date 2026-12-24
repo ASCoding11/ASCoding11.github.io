@@ -117,6 +117,46 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.9', title: 'Easier taps on the main pages', kind: 'fix',
+     items: [
+      'The logo, the home page\'s See all links and the close button on tips are now easy to hit with a thumb.',
+      'The small grey words on the home page are darker in Light, so they\'re easier to read.']},
+    {date: '2026-12-24', version: '2.188.8', title: 'Straight to the games on your phone', kind: 'fix',
+     items: [
+      'Tap the new Games button at the top of the phone page to jump right to the search and the game covers.']},
+    {date: '2026-12-24', version: '2.188.7', title: 'Daily Puzzles tell you the whole story', kind: 'fix',
+     items: [
+      'Every puzzle\'s description on the Daily Puzzles page now shows in full instead of trailing off.',
+      'The links at the bottom of the main pages are easier to tap on a phone.']},
+    {date: '2026-12-24', version: '2.188.6', title: 'Docket makes sense on a phone now', kind: 'fix',
+     link: {text: 'Open Docket', href: '/docket/'}, items: [
+      'On a phone or tablet, Docket starts with the Canvas calendar link, the way that works without a bookmarks bar.',
+      'All four ways to add work fit on the screen, and the seven weekday buttons stay on one line with your phone sideways.']},
+    {date: '2026-12-24', version: '2.188.5', title: 'A tidier menu, with Games on every page', kind: 'fix',
+     items: [
+      'Games is now in the menu on every main page, so you can get back to playing from anywhere.',
+      'With your phone sideways or on a tablet, the menu sits neatly in two rows instead of breaking apart.']},
+    {date: '2026-12-24', version: '2.188.4', title: 'Prompted and Docket are easier to use on a phone', kind: 'fix',
+     link: {text: 'Open Prompted', href: '/prompted/'}, items: [
+      'Prompted: adding schools works with your phone sideways. The search box used to cover the whole list.',
+      'Tapping into a box to type no longer zooms the page in on iPhones, in Prompted, Docket, Your school and the Online list.']},
+    {date: '2026-12-24', version: '2.188.3', title: 'Canvas Wrapped fits your phone, both ways up', kind: 'fix',
+     link: {text: 'Open Canvas Wrapped', href: '/canvas-wrapped/'}, items: [
+      'Every slide fits on the screen, upright or sideways, and Back and Next no longer sit on top of your numbers.',
+      'Turn your phone sideways and each slide puts the words on the left and the chart on the right.']},
+    {date: '2026-12-24', version: '2.188.2', title: 'The games page holds still while it loads', kind: 'fix',
+     items: [
+      'Buttons and games no longer slide down the screen just as you go to tap them.',
+      'The winter colors are there from the start instead of popping in a few seconds later.']},
+    {date: '2026-12-24', version: '2.188.1', title: 'The games page loads faster', kind: 'fix',
+     items: [
+      'The games page downloads about half of what it used to, so it\'s ready much sooner on slow phone data.',
+      'The New and Favorites tabs now wait to load their pictures until you open them.']},
+    {date: '2026-12-24', version: '2.188', title: 'Deepword: 480,000 more answers count', kind: 'feature',
+     cover: 'Answers for new prompts', tags: ['Deepword'], items: [
+      'About 480,000 more right answers, mostly for the 2,000 new prompts, from winter sports gear to Texas wildlife.',
+      '2,032 prompts now take 800 or more answers, up from 1,314.',
+      'New answers are rare picks, so they score as deep dives.']},
     {date: '2026-12-24', version: '2.187.4', title: 'Every game has its own web address', kind: 'fix',
      tags: ['Site'], items: [
       'Open a game and the address bar shows its own address, like ascoding11.com/slipstream. Send it to a friend and the game opens straight away.',
@@ -3189,10 +3229,11 @@
         });
         // A game's preview.jpg comes as its smaller WebP copy (preview-1280.webp, made from it) where that is sharp
         // enough: a cover crops the 16:10 shot to its height, about 720 CSS pixels of it across, so screens of up to
-        // 1.75x get the copy and sharper ones the full preview.jpg.
+        // 1.75x get the copy and sharper ones the full preview.jpg. A phone always gets the copy (its covers are half
+        // the size, so that is still two pixels to one), which is half the download.
         if (/(^|\/)preview\.jpg$/.test(p.src)) {
           var wb = BASE + p.src.replace(/preview\.jpg$/, 'preview-');
-          im.sizes = '720px'; im.srcset = wb + '1280.webp 1280w, ' + BASE + p.src + ' 1920w';
+          im.sizes = '(max-width:700px) 426px, (max-height:500px) 426px, 720px'; im.srcset = wb + '1280.webp 1280w, ' + BASE + p.src + ' 1920w';
         }
         im.src = BASE + p.src;
         ph.appendChild(im);

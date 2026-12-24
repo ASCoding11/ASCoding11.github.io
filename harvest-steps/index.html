@@ -34,7 +34,7 @@ button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--holo);outline-offset:2px}
 
 .top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:14px 28px;border-bottom:1px solid var(--line)}
-.brand b{display:block;font-family:var(--sans);font-weight:600;letter-spacing:.14em;font-size:17px}
+.brand h1{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:.14em;font-size:17px}
 .brand span{display:block;font-family:var(--mono);color:var(--holo);font-size:11px;letter-spacing:.32em}
 .brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--ink-2);margin-top:2px}
 .crumb{justify-self:center;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink-2);text-align:center}
@@ -211,6 +211,8 @@ pre{background:#030d11;border:1px solid var(--line);border-radius:8px;padding:14
   .hint{display:none}
 }
 @media (prefers-reduced-motion: reduce){ .tab,.seq button{transition:none} }
+/* 16px, so an iPhone doesn't zoom the page when you tap a menu */
+@media (pointer:coarse){select{font-size:16px!important}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
@@ -219,7 +221,7 @@ pre{background:#030d11;border:1px solid var(--line);border-radius:8px;padding:14
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>HARVEST STEPS</b><span>FOOTSTEP POWER</span><small>CONCEPT ENGINEERING</small></div>
+  <div class="brand"><h1>HARVEST STEPS</h1><span>FOOTSTEP POWER</span><small>CONCEPT ENGINEERING</small></div>
   <div class="crumb"><a href="../engineering/">← Engineering projects</a><b>HARVEST MAT</b> / KINETIC FLOOR TILE FOR THE UNION SQUARE GREENMARKET</div>
   <div class="rev">● CONCEPT STUDY <span>REV 01</span></div>
 </header>

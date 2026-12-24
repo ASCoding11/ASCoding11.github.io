@@ -23,15 +23,16 @@ hurries it for 2 s. The lift and minecart start slow and small on purpose (the f
 after.
 
 **Files:** `js/data.js` (every number, ore, mine, helper, goal and trophy), `js/core.js` (`MLCore`, the whole
-economy with no DOM, runs in node), `js/dig.js` (`MLDig`, the rules of the dig, no DOM), `js/digview.js`
+economy with no DOM, runs in node), `js/dig.js` (`MLDig`, the rules of the dig, no DOM), `js/vein.js` (`MLVein`, the gold
+veins, no DOM), `js/digview.js`
 (`MLDigView`, the dig on the screen and how it is steered), `js/digjobs.js` (`MLDigJobs`, the dig's two other jobs,
 cleaning and fitting, on the same screen), `js/bones.js` (`MLBones`, the six skeletons, drawn in code), `js/art.js`
 (`MLArt`, all the vector drawing: the crew in one uniform (orange shirt, blue overalls, yellow hard hat; hired hands
 in teal with a sky-blue hat) with friendly faces (`face`) and gloved arms (`arm`), slackers and their bubbles, the
 foreman, rails and the minecart, ores, rock tiles, buildings, buttons; and the optional sprites, see `IMAGES`),
 `js/audio.js` (music and sound made in code, started by the first input; each mine plays the tune in its own key and
-speed, Cinder and Comet in minor: `tune` in `D.MINES`, `MLAudio.tune`; `suspend` mutes it during an ad, while the
-tab is hidden and once another tab has taken over), `js/game.js` (layout, camera, drawing, juice, the banner, the
+speed, Cinder and Comet in minor: `tune` in `D.MINES`, `MLAudio.tune`; `Tycoon.sound` stops it during an ad, while the
+tab is hidden and once another tab has taken over, and brings it back), `js/game.js` (layout, camera, drawing, juice, the banner, the
 toast queue, panels, the Crew panel, the Stars card, the menu, input, saving, the loop, dev tools), `es.js`
 (Spanish).
 
@@ -75,6 +76,15 @@ x2.9 to x7.4 for four taps a second, and is about x2 now (x1.7 to x2.2 on 26 sav
 miners too, but from the first cash-in on not those of a manager: that shaft earns most of the money, so it was another
 x2 on top. Before the first cash-in nothing is capped. Who only taps the deepest shaft has the last one on day 10.3
 (9.6 before December 2026, 8.6 without the cap), who plays normally on day 11.2.
+
+**Gold veins** (`js/vein.js`, `D.VEIN`, `core.vein`, nothing saved) are the quick hand work of a mine that runs itself:
+from the second mine or the first cash-in on, a shaft on the screen hits gold 75 seconds into a visit, and again 200
+seconds after the last one was cracked. 30 taps open it, but one on the bright spot (`VEIN` in `game.js`; the nearest
+of its four places counts, so a thumb needn't aim) is worth three and the spot then jumps, so it is ten good taps. It
+pays 120 seconds of what the mines earn by themselves (`core.cashFor(s, true)`, as an ad does, no boosts), a tenth at
+each of four steps and the rest at the end, so it is worth the same on day 12 as on day 1. It waits: no countdown,
+nobody else cracks it, and it comes along to the mine the player goes to. The page picks the shaft (`veinTick`), never
+one with a job's crystal. Who cracks every one has the last shaft on day 8 to 9 (two seeds; 10 without).
 
 **A finished mine** (`D.FULL`, `core.fullMult(m)`, saved in `full` by mine id): build all 10 shafts of a mine once
 and everything it sells, nuggets too, is worth 25% more for good, and everything every other mine sells 10% more for
@@ -239,7 +249,7 @@ button only once it is useful: Crew after the first hire, Mines from the 5th sha
 Crew is kept from the start, `.wait`, so Crew never moves), Shop and the 2x boost only while the shop is open.
 Toasts come one at a time (`D.TOAST`: 2.2 s each, at most 3 waiting, older than 6 s dropped) as small pills, placed
 by `placeToasts` each time and while they stay: inside the top bar's band on a computer, just under the goal box on
-a phone, always clear of the box, an open panel and a glowing crystal; none come while the dig is open, and on a low screen
+a phone, always clear of the box, an open panel, a glowing crystal and a gold vein; none come while the dig is open, and on a low screen
 (under 500 px) none under a banner, which lies over them: they wait, and one already up is said again (`backToast`).
 
 **One box, two lines:** the goal, and under it (beside it with the phone sideways, when both fit) whichever matters
@@ -267,8 +277,12 @@ ever replaced under a finger; a new `data-` attribute on such a button belongs i
 
 **Touch:** drag scrolls the mine with inertia, a tap digs, wakes, sends a trip or opens a panel; on a phone the
 panel is a bottom sheet and the dock moves to the side in landscape, where the panel's Upgrade button stays on
-screen while the rest scrolls; a fade at the panel's bottom edge shows there is more below; laid out for 390×844 and
-844×390, checked down to 320×568 and 740×360. Desktop: wheel scrolls, arrows/PageUp/PageDown/Home move, C opens the
+screen while the rest scrolls; a fade at the panel's bottom edge shows there is more below; checked upright from 412×785 down
+to 320×460 (what Safari leaves of an iPhone SE) and sideways from 932×382 down to 568×268, with the notch. **Sideways
+(`LAND`, from `Tycoon.low()`: wider than high and at most 500 px high; the CSS uses the same test, never the height
+alone)** the lift's and the minecart's buttons stand beside the rails instead of above them (`place`, `UPRIGHT`,
+`SIDEWAYS`), the camera starts at the hut's roof so two shafts are in sight, and `EL`/`ER` keep everything clear of the
+notch. Every finger taps for itself (`fingers`): two thumbs drumming count twice, and only the first one down scrolls. Desktop: wheel scrolls, arrows/PageUp/PageDown/Home move, C opens the
 Crew, M mutes, Esc closes.
 
 **Dev switch:** `?dev=1`, only on localhost or in an automated browser, folded into a small "dev" tab (+$1K, +$1M,
@@ -312,7 +326,7 @@ Only the player's presses count, never a manager, a hired hand, the foreman or t
 minutes** of x2, as an ad does, and all three a tenth of the Stars the next cash-in would give, at least 1 (what
 longer boosts do to the pace is at the top of `js/jobs.js`).
 
-**Tests:** `node e63334287a3deaa3/motherlode/test.js` (508 checks, including what a cash-in gives, keeps and says,
+**Tests:** `node e63334287a3deaa3/motherlode/test.js` (527 checks, including gold veins, what a cash-in gives, keeps and says,
 the Foreman's four rules in the very situations that used to go wrong, today's jobs, the dig (when bones come, the
 order of its three jobs, that every bone can be done, how long one takes, the save), a finished mine's 25%, the goal
 box and where toasts go, a tune per mine, every bone drawn, a save's age through the real `Tycoon.store`, boosts

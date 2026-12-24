@@ -12,6 +12,10 @@ like any other), the Turkey Week switch under the title during the event (`data-
 `'puzzles'`, `'sports'`, `'fighting'`, `'arcade'` or `'horror'`, with the rows of one mode kept together; Hype Cycle
 Exchange is under Arcade).
 
+**Games ↓ (December 2026):** the filled button in the header's `.hbtns` (`#toGames`) scrolls past the panels to the game
+search (`.gsearch`, or the tabs if it hasn't come). On an upright phone the first cover is about 2,300 px down, so keep
+the button near the top if the header changes.
+
 **Tabs (December 2026):** the bar above the lists (`<nav class="gnav gs-nav" role="tablist">`, built by the page's
 script from `MODES`, with the Back Room's icons, the type's name and its number of games) is `tabs.js`'s bar with
 `kit.css`'s look, the active tab a pill in the type's colour (Cars, Party and Sports maroon, Shooters, Puzzles and

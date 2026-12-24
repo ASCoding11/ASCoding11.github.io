@@ -13,7 +13,7 @@
     bench:  { side: .5, up: .35, back: 1.9, fov: 52, h: 1.45 },
     kettle: { side: .85, up: .4, back: 3.75, fov: 62, h: 1.6, lift: .62 }, haul: { side: 2.05, up: .62, back: 3.9, fov: 64, h: 1.5, lift: .62 }, rivet: { side: .95, up: .42, back: 2.9, fov: 52, h: 1.66, lift: .5 }, charge: { side: .35, up: .55, back: 4.4, fov: 78, h: 1.35, lift: .7 },
     ground: { side: .72, up: .42, back: 4.0, fov: 62, h: 1.5 }, hover: { side: .80, up: .55, back: 4.9, fov: 64, h: 1.35 }, aim: { side: .92, up: .38, back: 3.0, fov: 47, h: 1.42 },
-    fly:    { side: 0, up: 1.05, back: 4.5, fov: 70, h: .95 }, boost: { side: 0, up: 1.12, back: 4.7, fov: 86, h: .95 },
+    fly:    { side: 0, up: 1.05, back: 4.5, fov: 70, h: .95 }, boost: { side: 0, up: 1.0, back: 4.0, fov: 87, h: .95 },
     beam:   { side: 2.9, up: 1.45, back: 6.3, fov: 72, h: 1.35 }, storm: { side: -.3, up: -.55, back: 6.4, fov: 72, h: 1.7 }, duel: { side: 2.9, up: -.35, back: 6.2, fov: 64, h: 1.5 }, bigbeam: { side: 3.9, up: 1.25, back: 7.8, fov: 76, h: 1.35 }, slam: { side: .45, up: .75, back: 4.7, fov: 74, h: 1.15 },
     push:   { side: -1.7, up: 1.0, back: 6.4, fov: 66, h: 1.25 }, lame: { side: .62, up: .28, back: 2.6, fov: 54, h: 1.4, lift: .4 }
   };
@@ -30,7 +30,18 @@
   C.dirs = function (plain) { var p = C.pitch - (plain ? 0 : nod), y = C.yaw - (plain ? 0 : pan), cp = Math.cos(p); C.fwd.set(Math.sin(y) * cp, Math.sin(p), Math.cos(y) * cp); C.right.set(-Math.cos(y), 0, Math.sin(y)); C.up.crossVectors(C.right, C.fwd); };
   // after a dive the view comes up by itself, so that the landing is seen and who stands around it. A hand on the view keeps its say: what it turns is added, and more than a little ends this
   var lev = null; C.level = function (to, sec) { lev = C.pitch < to ? { by: to - C.pitch, t: 0, d: sec, hand: 0, done: 0 } : null; };
-  C.turn = function (look) { if (!C.free) return; var k = C.look; if (lev && (lev.hand += Math.abs(look.y * k)) > .12) lev = null; C.yaw = M.wrap(C.yaw - look.x * k); C.pitch = M.clamp(C.pitch - look.y * k, -1.45, 1.40); C.dirs(); };
+  // A thumb on glass is late and slides past, and whoever it is after keeps moving. So with aim help on (never with a mouse, and never in full flight, where the view steers) the view turns slower while
+  // somebody is near its middle, which lets it stop on them, and while they are shot at it goes along with them for a good half of the way they move across it. A quick swipe goes through as it always did
+  var fol = { e: null, y: 0, p: 0, wy: 0, wp: 0, ry: 0, rp: 0, at: 0, t: 0 };
+  function help(look, real) {
+    var I = SR.In, P = SR.G.player, A = SR.Combat.aim, e = A.foe || A.lock, S = P && P.S, on = real > 0 && I.dev !== 'kbm' && SR.settings.assist && e && e.alive && !e.ghost && !e.phases && P && !P.dead && !P.frozen && P.kind !== 'foot' && P.mode !== 'fly' && P.mode !== 'dive' && !(S && (S.lunge || S.painting));
+    if (!on) { fol.e = null; fol.wy = fol.wp = fol.ry = fol.rp = 0; return 1; }
+    var c = e.aim || e.c, x = c.x - C.pos.x, y = c.y - C.pos.y, z = c.z - C.pos.z, L = Math.hypot(x, z), ay = Math.atan2(x, z), ap = Math.atan2(y, L);
+    fol.t += real; if (fol.e !== e || L < 3) fol.ry = fol.rp = fol.t = 0; else if (SR.G.time !== fol.at) { fol.ry = M.clamp(M.wrap(ay - fol.y) / fol.t, -1.6, 1.6); fol.rp = M.clamp((ap - fol.p) / fol.t, -1, 1); } if (SR.G.time !== fol.at || !fol.t) { fol.e = e; fol.y = ay; fol.p = ap; fol.at = SR.G.time; fol.t = 0; }   // (from step to step: a fast screen draws twice for every step they take)
+    fol.wy = M.damp(fol.wy, fol.ry, 14, real); fol.wp = M.damp(fol.wp, fol.rp, 14, real); if (I.down('fire') || I.down('aim')) { C.yaw = M.wrap(C.yaw + fol.wy * .6 * real); C.pitch = M.clamp(C.pitch + fol.wp * .6 * real, -1.45, 1.40); }
+    var fast = Math.hypot(look.x, look.y) * C.look / real; return M.lerp(.58, 1, M.smooth((fast - 1.4) / 2.4));
+  }
+  C.turn = function (look, real) { if (!C.free) return; var k = C.look * help(look, real); if (lev && (lev.hand += Math.abs(look.y * k)) > .12) lev = null; C.yaw = M.wrap(C.yaw - look.x * k); C.pitch = M.clamp(C.pitch - look.y * k, -1.45, 1.40); C.dirs(); };
   // cine: { pos, at (Vector3s or functions), fov, roll, ease } takes the camera over until C.cine = null
   var want = new V3(), at = new V3(), tmp = new V3(), q = new T.Quaternion(), camQ = new T.Quaternion(), m4 = new T.Matrix4(), UP = new V3(0, 1, 0), cinK = 0, cinP = new V3(), low = new V3(), cinQ = new T.Quaternion(), pivS = new V3(), pv = new V3(), velS = new V3(), ls = new V3(), off = new V3(), aside = new V3();
   // the camera never ends up inside a big machine either (f.big: tells which of its parts are in the way)
@@ -70,7 +81,7 @@
     return Math.max(soft, Math.min(d, 1.3));
   }
   // With a wall behind the right shoulder it looks over the left one instead, from farther out if need be, until there is room again: else it would hang over the head, and nobody would see whom they play. Never while aiming
-  var arm = 1, armK = 1, armT = 0, got = 0, ARM = { kettle: 1, haul: 1, charge: 1, foot: 1, sneak: 1, ground: 1 }, KEEP = { aim: 1, rivet: 1, throw: 1 }; 
+  var over = 0, arm = 1, armK = 1, armT = 0, got = 0, ARM = { kettle: 1, haul: 1, charge: 1, foot: 1, sneak: 1, ground: 1, hover: 1 }, KEEP = { aim: 1, rivet: 1, throw: 1 }; 
   function space(side, up, back) { boom(side, up, back); if (got < .1) return got; ls.copy(want).addScaledVector(tmp, got).sub(at); var n = ls.length(), h = SR.W.ray(at.x, at.y, at.z, ls.x / n, ls.y / n, ls.z / n, n - .2, BACK); return h ? got * M.sat(h.t / n) * .5 : got; }   // (straight from there to the hero nothing may stand in between either)
   function shoulder(side, up, back, dt) {
     var w = side < 1.2 ? 1.6 : 1; armT -= dt; if (hold) { arm = 1; armT = 0; } if (!ARM[C.mode]) { if (!KEEP[C.mode]) arm = 1; else if (arm < -1) arm = -1; } else if (armT <= 0) {   // (while aiming it stays at the shoulder it was at)
@@ -85,7 +96,7 @@
       wd = w * 10 * M.smooth(M.inv(.12, .5, 1 - C.dist / back)); var p = C.pitch, b0 = Math.atan2(at.y - P.cpos.y + cur.up + Math.sin(p) * -back, back * Math.cos(p)) + p, fx = Math.sin(C.yaw), fz = Math.cos(C.yaw), f = Math.max(.35, (P.cpos.x - C.pos.x) * fx + (P.cpos.z - C.pos.z) * fz);
       to = w * M.clamp(Math.atan2(C.pos.y - P.cpos.y, f) + p - Math.max(b0, Math.atan(.36 * Math.tan((cur.fov + wd) * Math.PI / 360))), 0, .9) * M.smooth(M.inv(.5, .08, p));
       var r = Math.atan2((C.pos.x - P.cpos.x) * fz - (C.pos.z - P.cpos.z) * fx, f), lim = Math.atan(.46 * Math.tan((cur.fov + wd) * Math.PI / 360) * Math.max(1, R.camera.aspect)); tp = w * M.clamp(Math.abs(r) - lim, 0, .5) * Math.sign(r); }
-    if (hold) { nodS.x = to; panS.x = tp; nodS.v = panS.v = 0; wide = wd; } else if (dt > 0) { M.spring(nodS, to, to > nodS.x ? 11 : 6, 1, dt); M.spring(panS, tp, 8, 1, dt); wide = M.damp(wide, wd, 5, dt); } nod = nodS.x; pan = panS.x;
+    if (hold) { nodS.x = to; panS.x = tp; nodS.v = panS.v = 0; wide = wd; } else if (dt > 0) { M.spring(nodS, to, to > nodS.x ? 11 : 6, 1, dt); M.spring(panS, tp, 8, 1, dt); wide = M.damp(wide, wd, 5, dt); } nod = nodS.x + over * .085; pan = panS.x;
   }
   // P: { cpos: the body's middle drawn this frame, v: its speed (m/s), bank, fast 0..1, mode }
   C.frame = function (dt, P) {
@@ -99,6 +110,7 @@
     // a giant close by: a step further off, so that both are in the picture
     var gd = 99; for (var gi = 0, GL = SR.G.foes; gi < GL.length; gi++) { var gf = GL[gi]; if (gf.big && gf.gives && gf.alive && !gf.hush) gd = Math.min(gd, gf.c.distanceTo(P.cpos)); } big = hold ? (gd < 12 ? 1 : 0) : M.damp(big, 1 - M.smooth(M.inv(9, 14, gd)), 1.6, dt);
     var side = cur.side * (C.sideK == null ? 1 : C.sideK), up = cur.up + .25 * big, back = cur.back * (C.distK || 1) * (1 + .42 * big), asp = cam.aspect, most = 99;
+    over = hold ? 0 : M.damp(over, P.over || 0, P.over > over ? 11 : 1.8, dt); up += over;   // (what they jump over is not to stand between them and the eye)
     if (asp < 1) { back *= 1 + .16 * M.smooth(M.inv(1, .5, asp)); most = Math.tan(cur.fov * Math.PI / 360) * Math.min(1.45, 1.05 / asp) * asp * .54 * back; side = M.clamp(side, -most, most); }   // an upright phone is narrow: whoever it follows stays in the picture
     if (side > .1) side = M.clamp(shoulder(side, up, back, dt), -most, most); else arm = armK = 1;
     // no room behind: it climbs and slides in behind the head, and looks over whoever it follows instead of at the rivets on their back

@@ -374,7 +374,11 @@ at the top, so you always see your character.
   with the ad button under them. Bottom: the walking hint, and `#act`, one column for whatever you can do where you
   stand (the pad's button, which also rings the log run's bell; the seeds and the two orders to choose from,
   `#picks`; the count of a log run; Buy now / Get cash), which pushes the hint aside and sits above the goal pill on
-  a phone. A drag that starts on one of its buttons still walks (`tappable`).
+  a phone. A drag that starts on one of its buttons still walks (`tappable`), and a second finger on the picture never
+  takes the walk over. Sideways (wider than high and at most 520 px high, never the height alone) a banner hangs in
+  the gap between the cash and the buttons; under 300 px high (an iPhone SE) there is a smaller goal box and every
+  card's main button is in sight without scrolling. Edge arrows and bubbles keep clear of the notch (`NOTCH`) and of
+  the HUD boxes. Checked from 412×785 down to 320×460 upright and from 932×382 down to 568×268 sideways.
 - **Shop.** The gem Shop button (`#bShop`, `data-tycoon-shop`), the "+" by the cash, and Buy now / Get cash show
   only when `TycoonShop.available()` says so (see "Tycoon perks" under `cosmetics.js`). **Buy now:** standing on a
   pad you can't afford, `TycoonShop.quickOffer(short)` picks the smallest cash product that covers it and one small

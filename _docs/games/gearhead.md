@@ -290,7 +290,9 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     cheapest open one, else the next that waits for a reputation level, else the next Grand Cup) is always named
     with its price, and while you save for it with the time that takes at the present income (`core.timeTo`). The
     arrow goes there once you can pay. A race is only a suggestion: it has the arrow while there is no pad you can
-    pay for, and the list goes on without it. A goal done on a button and not in the town (the first upgrade, the
+    pay for, and the list goes on without it. A goal that only asks you to try something (drive, train, a gift box, sell or
+    restore a car …) goes by too, unpaid, once four pads from further down the list stand (`D.OBJ_GONE`, `outgrown` in
+    `core.js`): until December 2026 somebody who never drove still had "Drive your old Kettle, +$100" on day 11. A goal done on a button and not in the town (the first upgrade, the
     Staff panel, the gold button) makes that button pulse (`.here`, `goalButton`). The arrow and the chevrons lead
     round walls, on foot and at the wheel (`js/way.js`), and the metres are the length of that way. A job of today
     has the arrow on foot too (`jobPlace`). With nowhere else to go it leads to a gift box and shows a 🎁.
@@ -522,10 +524,13 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     set.
   - Upright, the opening camera sits further back (14.5 m) so the first pad's price card is in view, and the race
     clock sits below the Register chip.
-  - Checked at 390 x 844 upright and 844 x 390 sideways with nothing overlapping, on foot and driving (the Reset
-    button sits a little higher so it clears Gas). The panel's tabs wrap to a second and third row where they don't
-    fit, or (beside the Customize car) scroll with a chevron at the edge. The speedometer stands on a dark plate.
+  - Checked upright from 412 x 785 down to 320 x 460 (what Safari leaves of an iPhone SE) and sideways from 932 x 382
+    down to 568 x 268 with nothing overlapping, on foot and driving (the Reset button sits a little higher so it
+    clears Gas). "Sideways" is wider than high and at most 500 px high, never the height alone. The panel's tabs wrap
+    to a second row where they don't fit; beside the Customize car, on screens under 300 px high and on phones up to
+    374 px wide they scroll on one line with a chevron at the edge. The speedometer stands on a dark plate.
     The start card has the EN / ES switch.
+  - `letGo()` lets go of the stick, the look finger and every button when the page is left, hidden or shows an ad.
 - **Layout notes.**
   - The cash register and its pad sit just off the customer cars' lane (pad at z -21; cars drive in to the bays
     along z -19.2 and out along z -16.8).

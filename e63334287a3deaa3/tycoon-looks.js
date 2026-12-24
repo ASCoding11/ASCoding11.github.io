@@ -126,7 +126,7 @@
     bar.style.visibility = best ? '' : 'hidden'; if (!best) return;
     bar.style.maxWidth = best.w + 'px'; bar.style.left = best.x + 'px'; bar.style.top = best.y + 'px';
   }
-  window.addEventListener('resize', function () { place(true); });
+  if (window.Tycoon && Tycoon.onSize) Tycoon.onSize(function () { place(true); }); else window.addEventListener('resize', function () { place(true); });
 
   // ---------------------------------------------------------------- prices and names come from the catalogue
   // The drop it can come out of (null while cosmetics.js, which knows, is still on its way, or the looks aren't on sale).

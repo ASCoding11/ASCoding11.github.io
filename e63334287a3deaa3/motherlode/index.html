@@ -243,6 +243,7 @@ a.mi{color:inherit;text-decoration:none}
 .mine .art{height:84px;margin:-12px -12px 6px;border-bottom:3px solid var(--ink);position:relative}
 .mine .art canvas{position:absolute;inset:0;width:100%;height:100%}
 .troph{flex-direction:row;align-items:center;gap:10px}
+.troph>div{min-width:0;overflow-wrap:anywhere}
 .troph .ti{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#e4dcef;border:2px solid var(--ink)}
 .troph.got .ti{background:linear-gradient(180deg,#ffe766,#ffb21f)}
 .big{font-family:var(--f-d);font-size:44px;color:#f59e0b;text-shadow:0 3px 0 var(--ink);-webkit-text-stroke:1px var(--ink)}
@@ -253,6 +254,7 @@ a.mi{color:inherit;text-decoration:none}
 .srow{margin:12px 0}
 .srow h3{font-size:16px;margin-bottom:6px}
 input[type=range]{width:100%;accent-color:#ff8a1f}
+@media (pointer:coarse){textarea,#app textarea{font-size:16px!important}}   /* smaller, and an iPhone zooms the whole page in when it is tapped */
 textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--ink);padding:8px;font:13px/1.3 ui-monospace,monospace;user-select:text;-webkit-user-select:text}
 .lng{display:inline-flex;align-items:center;gap:8px}
 .lng .lng-opts{display:flex;gap:6px}
@@ -395,6 +397,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   .adb small[data-ad-left]{display:none}
 }
 @media (max-width:374px){
+  #goal .gt span{white-space:normal;overflow:visible;line-height:1.15}
   .sgo .cb{font-size:16px;padding-left:8px;padding-right:8px}
   .pw{gap:8px;padding:8px}.pw .pi{width:34px;height:34px;font-size:18px}.pw .pn b{font-size:15px}.pw .cb{min-width:66px;padding:4px 6px}
   #dock{gap:4px}
@@ -402,24 +405,25 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   #dock #shopBtn{min-width:62px}
   body.adon #dock{left:calc(50% - 34px)}
   .adb{width:62px;font-size:10px}
-  #starBtn.ready .sl{display:none}
+  #starBtn.ready .sl,#starTx .sg{display:none}
+  #money{flex:none}
 }
 /* ---- phones held sideways: everything slimmer, panel on the right ---- */
-@media (max-height:500px){
+@media (orientation:landscape) and (max-height:500px){
   #top{top:calc(6px + var(--st))}
   #cash{font-size:21px}
   #coin{width:28px;height:28px;font-size:14px}
-  #money{padding:2px 6px}
+  #money{padding:2px 12px 2px 6px}
   #inc{font-size:12px}
   #menuBtn{min-height:38px}
-  #sub{top:calc(6px + var(--st));left:calc(200px + var(--sl));right:auto;flex-direction:row;max-width:calc(100vw - 390px)}
+  #sub{top:calc(6px + var(--st));left:calc(200px + var(--sl));right:auto;flex-direction:row;max-width:calc(100vw - 390px - var(--sl) - var(--sr))}
   #boosts{margin-left:0;justify-content:flex-start}
   #goal{font-size:12px}
   #goalB{padding:4px 8px 4px 4px}
   #goal .gi{width:26px;height:26px;font-size:14px}
   #gTwo,#jobLn{font-size:12px;min-height:26px;padding:2px 8px}
   /* the two lines side by side, clear of the lift's button, while there is room and no panel is open; the shadow is the line between them */
-  body:not(.panel) #goal{display:flex;flex-wrap:wrap;max-width:min(480px,calc(100vw - 390px))}
+  body:not(.panel) #goal{display:flex;flex-wrap:wrap;max-width:min(480px,100%)}
   body:not(.panel) #goalB{flex:1 1 auto;width:auto;max-width:100%}
   body:not(.panel) #goal :is(#gTwo,#jobLn){flex:1 1 auto;width:auto;max-width:100%;border-top:0;box-shadow:-2px 0 #d9cdea,0 -2px #d9cdea}
   #dock{left:auto;right:calc(8px + var(--sr));transform:none;flex-direction:column;bottom:calc(6px + var(--sb));top:calc(56px + var(--st));justify-content:flex-end;gap:5px}
@@ -431,9 +435,9 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   #panel{left:auto;right:calc(8px + var(--sr));top:calc(6px + var(--st));bottom:calc(6px + var(--sb));width:min(340px,46vw);max-height:none}
   body.panel #dock{display:none}
   /* beside an open panel only the goal, on two lines if it must: the box stays above a crystal in the top shaft */
-  body.panel #goal{max-width:calc(100vw - min(340px,46vw) - 216px - var(--sl) - var(--sr))}
+  body.panel #goal{max-width:100%}
   body.panel #goal :is(#gTwo,#jobLn){display:none}
-  #goal .gt span,body.panel #goal .gt span{white-space:normal;line-height:1.05}
+  #goal .gt span,body.panel #goal .gt span{white-space:normal;overflow:visible;line-height:1.15}   /* (room for the tails of g and p) */
   /* the panel sideways: compact, with the buy button always on screen while the rest scrolls under it */
   #panel .hd{padding:4px 10px}
   #panel .hd .ic{width:36px;height:36px}
@@ -445,7 +449,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   .bar{height:10px;margin:2px 0 6px}
   .st{gap:1px 8px;padding:5px 10px;font-size:13px}
   .st b,.st b.spd{font-size:15px}.st .spd{font-size:14px}
-  .modes{margin:6px 0}
+  .modes{margin:0;padding:6px 0;position:sticky;bottom:61px;z-index:2;background:#fff}
   .modes button{min-height:36px}
   .mg{margin-top:8px;padding:7px 8px}
   .mg canvas{width:44px;height:44px}
@@ -498,14 +502,34 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   #ads{right:auto;left:calc(8px + var(--sl));bottom:calc(6px + var(--sb));flex-direction:row;align-items:flex-end}
   .adb{height:34px;font-size:13px;padding:0 8px}
 }
+/* the lowest screens there are (a small iPhone sideways): the numbers of the panel stay in sight over its buttons */
+@media (orientation:landscape) and (max-height:300px){
+  #panel .hd{padding:1px 10px}
+  .lv b{font-size:20px}
+  #buy{min-height:42px;font-size:17px}
+  .modes{bottom:58px;padding:4px 0}
+  .modes button{min-height:32px}
+}
+/* a small phone upright (an iPhone SE leaves about 460 px): the numbers wrap inside their box, and Upgrade stays in sight at the foot of the panel */
+@media (max-width:374px){
+  .st{grid-template-columns:auto minmax(0,1fr);gap:3px 8px;padding:7px 10px;font-size:13.5px;align-items:start}
+  .st b,.st b.spd{font-size:15px;white-space:normal;overflow-wrap:anywhere;line-height:1.15}.st .spd{font-size:14px}
+}
+@media (orientation:portrait) and (max-height:520px){
+  #panel .hd{padding:3px 10px}#panel .hd .ic{width:36px;height:36px}#panel .hd h2{font-size:19px}#panel .hd small{display:none}
+  #pbody{padding:8px 12px 10px}.lv b{font-size:23px}
+  .modes{margin:0;padding:5px 0;position:sticky;bottom:59px;z-index:2;background:#fff}.modes button{min-height:34px}
+  #buy{min-height:46px;font-size:18px;position:sticky;bottom:0;z-index:2}
+}
 /* a small phone sideways: the ad button keeps the narrow shape it has upright, its words on two lines and no picture, so they stay inside it */
-@media (max-width:700px) and (max-height:500px){
+@media (orientation:landscape) and (max-width:700px) and (max-height:500px){
   /* and the goal takes all of the top row there is, one line a thing, so the mine under it stays in sight */
   #sub{left:calc(140px + var(--sl));max-width:calc(100vw - 320px - var(--sl) - var(--sr))}
-  body:not(.panel) #goal{max-width:100%}#goalB{gap:6px}#goal .gt{line-height:1.1}body:not(.panel) #goal :is(#gTwo,#jobLn){flex:1 1 100%;line-height:1.05}
+  #goalB{gap:6px}body:not(.panel) #goal :is(#gTwo,#jobLn){flex:1 1 100%;line-height:1.05}
   #toasts .toast{font-size:12px;padding:4px 10px}
   #pbody .mg{flex-wrap:wrap}#pbody .mg canvas{width:40px;height:40px}#pbody .mg .mt{flex:1 1 60%}#pbody .mg>.cb,#pbody .mg .bc{flex:1 1 100%;width:100%}   /* the button under the words, not over them */
   body.panel #goal{visibility:hidden}   /* no room for words beside an open panel */
+  .st{grid-template-columns:auto minmax(0,1fr)}.st{align-items:start}.st b,.st b.spd{white-space:normal;overflow-wrap:anywhere;line-height:1.15}
   .adb{height:46px;padding:7px 3px 0;font-size:12px;white-space:normal}
   .adb .tv{display:none}
 }
@@ -591,6 +615,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
 <script src="../tycoon-ads.js"></script>
 <script src="js/data.js"></script>
 <script src="js/dig.js"></script>
+<script src="js/vein.js"></script>
 <script src="../tycoon-jobs.js"></script>
 <script src="js/jobs.js"></script>
 <script src="js/core.js"></script>

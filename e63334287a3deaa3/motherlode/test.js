@@ -667,7 +667,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
 // ---- the long game: a player who makes three 12-minute visits a day (away 5 h, 4 h and 15 h), presses something every 2.5 seconds
 // and cashes in when the game says it is time. Free: every mine built in 10 to 14 days, one mine at a time, always something to
 // buy, then floor after floor of the Golden Headframe. With every pass: about four times faster, never done in an afternoon.
-function longGame(perks, seed, days) {
+function longGame(perks, seed, days, gold) {   // gold: also cracks the gold veins, half the taps on the spot
   const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647, c = MLCore.create(null, { random: rng }), S = () => c.S, A = !!perks.auto;
   c.setPerks(perks); let now = 1.7e12, play = 0, dry = 0; c.touch(now);
   const R = { open: {}, share: {}, legs: [], built: 0, tower: [], dry: 0 }, at = {}; let day = 0;
@@ -690,10 +690,12 @@ function longGame(perks, seed, days) {
   const DT = 0.25;
   for (let d = 0; d < days; d++) for (let v = 0; v < 3; v++) {
     if (d || v) { now += [15, 5, 4][v] * 3600e3; c.offline(now); }
-    let tap = 0, press = 0, busy = 0;
+    let tap = 0, press = 0, busy = 0, seen = 0;
     for (let t = 0; t < 720; t += DT) {
       day = d + v / 3 + t / 2160; c.step(DT); play += DT; tap += DT; press += DT; busy -= DT;
       if (t % 5 === 0) for (const m in at) if (play - at[m] < 300) R.share[m] = Math.max(R.share[m] || 0, c.mineShares()[m]);
+      if (gold && c.vein.due()) { c.vein.show(S().cur, S().mines[S().cur].shafts.length - 1); seen = t; }
+      if (tap >= 0.5 && c.vein.now && t - seen > 3) { tap = 0; c.vein.hit(t % 1 < 0.5); }
       if (tap >= 0.5) { tap = 0; const m = S().cur, M = S().mines[m]; c.slackers(m).forEach(x => c.wake(m, x.kind, x.i));
         if (!c.yardAuto(m) && M.yard.ph === 'idle' && M.yard.pile > 0) c.tapYard(m); else if (!c.liftAuto(m) && M.lift.ph === 'idle' && !M.lift.cargo && M.shafts.some(s => s.bin > 0)) c.tapLift(m); else c.tapShaft(m, Math.max(0, M.shafts.findIndex(s => !s.mgr))); }
       if (press < 2.5 || busy > 0) continue; press = perks.mega ? -3 * rng() : 0;   // (with every pass nothing else is left to chance)
@@ -702,7 +704,7 @@ function longGame(perks, seed, days) {
       if (act()) dry = 0; else { dry += 2.5; if (play < 3 * 3600) R.dry = Math.max(R.dry, dry); }
       if (!R.built && S().mines.every((M, m) => M.shafts.length >= D.MINES[m].shafts)) R.built = day;
     }
-    now += 720e3; c.touch(now); if (R.built && perks.mega) return R;
+    now += 720e3; c.touch(now); if (R.built && (perks.mega || gold)) return R;
   }
   return R;
 }
@@ -711,6 +713,8 @@ function longGame(perks, seed, days) {
   console.log('long game, free: mines open on days ' + dd(f.open) + '; everything built on day ' + f.built.toFixed(1) + '; ' + f.legs.length + ' cash-ins (x' + Math.min(...f.legs).toFixed(1) + ' to x' + Math.max(...f.legs).toFixed(1) + '); Golden Headframe floors ' + f.tower.map(x => x.toFixed(1)).join(', ') + '; the most a new mine earns of the income in its first 5 minutes: ' + Object.values(f.share).map(x => Math.round(x * 100) + '%').join(', '));
   console.log('long game, every pass: mines open on days ' + dd(all.open) + '; everything built on day ' + alls.map(x => x.built.toFixed(1)).join(', '));
   ok(f.built >= 8.5 && f.built <= 14.5, 'free: everything is built in 9 to 14 days');   // (six seeds: 9.6 on average, it was 9.7 before a tap paid a share)
+  const g = [4242, 99].map(s => longGame({}, s, 12, true)); console.log('long game, free, every gold vein: everything built on day ' + g.map(x => x.built.toFixed(1)).join(', '));
+  ok(g.every(x => x.built >= 7.5 && x.built <= 10.5), 'gold veins: whoever cracks them all is at most two days ahead');
   ok(f.dry <= 60, 'something to press at least once a minute in the first three hours (longest wait ' + f.dry + ' s)');
   ok(Object.keys(f.open).length === 5 && Object.values(f.open).every((x, k, a) => k === 0 || x > a[k - 1]) && f.open[5] - f.open[4] > 1, 'mines open one at a time');
   ok(Object.values(f.share).filter(x => x > 0.9).length >= 4, 'within five minutes of play a new mine earns over 90% of the money, four times in five at the least: the ones before are small change');   // (one that opens just before a visit ends has had hardly any of them)
@@ -807,7 +811,7 @@ function longGame(perks, seed, days) {
   ok(!miss.length && !/\{\w+\}/.test(all + allEs + one) && /Conservas/.test(allEs), 'and all of it is there in Spanish' + (miss.length ? ', not: ' + miss.join(' | ') : ''));
   // the letters after T
   const let1 = (g.match(/var LETTERS = '([^']+)'/) || [])[1]; ok(T.fmt(1e15) === '1aa' && T.fmt(1e18) === '1ab' && T.fmt(1e21) === '1ac' && /^1aa is 1,000T, 1ab is 1,000aa, 1ac is 1,000ab/.test(let1) && ES[let1] && (g.match(/L\(LETTERS\)/g) || []).length === 2 && /!set\.abc && !set\.sci[^\n]*set\.abc = 1; toast\(L\('1aa = 1,000T'\)/.test(g), 'aa, ab and ac are explained when they first come up, and stay explained in Mines and Settings');
-  ok(/#dock\{pointer-events:none\}\s*#dock>\*\{pointer-events:auto\}/.test(h) && /@media \(max-height:500px\)\{[\s\S]*body\.adon #dock\{left:auto\}/.test(h), 'on a phone sideways the empty part of the button bar lets taps through to the mine');
+  ok(/#dock\{pointer-events:none\}\s*#dock>\*\{pointer-events:auto\}/.test(h) && /@media \(orientation:landscape\) and \(max-height:500px\)\{[\s\S]*body\.adon #dock\{left:auto\}/.test(h), 'on a phone sideways the empty part of the button bar lets taps through to the mine');
   ok(/<nav id="dock">\s*<button[^>]*id="crewBtn"[^\n]*\s*<button[^>]*id="minesBtn"/.test(h) && /#minesBtn\.wait\{visibility:hidden\}/.test(h) && /q\('#minesBtn'\)\.hidden = !crewOk && !minesOk;\s*q\('#minesBtn'\)\.classList\.toggle\('wait', !minesOk\)/.test(g), 'the Mines button\'s place is kept from the moment Crew is there, so Crew never moves');
   ok(/var cc = modalEl\.hidden && panel\.hidden \? gf : gb;/.test(g) && /A\.coin\(cc, /.test(g) && !/A\.coin\(gf, /.test(g), 'coins fly under a card or a panel that is open, never over its words');
   ok(g.indexOf('id="wGo"') > 0 && g.indexOf('id="wGo"') < g.indexOf('id="wAd"'), 'Welcome back: Collect comes first, the ad after it');
@@ -1018,27 +1022,34 @@ function longGame(perks, seed, days) {
 
   // toasts keep off the box and the crystal, at every size
   { const src = g.match(/  function placeToasts\(\) \{[\s\S]*?\n  \}\n/)[0], num = k => +g.match(new RegExp('\\b' + k + ' = (-?\\d+)'))[1], ROW = num('ROW'), bad = [];
-    const CR = num('FACE') + 30, LB = { x: 8, w: 124 };
-    for (const [VW, VH, box, SC, OX] of [[390, 844, [8, 64, 232, 142], 0.696, 0], [844, 390, [200, 6, 560, 48], 0.65, 203], [1366, 768, [8, 70, 240, 148], 0.82, 453], [1024, 768, [8, 70, 240, 148], 0.82, 282], [360, 640, [8, 64, 232, 142], 0.643, 0]]) for (const pan of [false, true]) for (let camY = -520; camY < 900; camY += 40) for (const cry of [null, 0, 2, 4]) {
-      const st = {}, pw = Math.min(380, VW * 0.46), panel = { hidden: !pan, getBoundingClientRect: () => ({ left: VW - pw - 10 }) }, ox = pan && VW >= 700 ? Math.max(8, Math.min(OX, (VW - pw - 20 - 560 * SC) / 2)) : OX, R = { '#goal': { bottom: box[3], right: box[2] }, '#money': { right: 160 }, '#topR': { left: VW - 170 } };
-      new Function('VW', 'VH', 'q', 'panel', 'toScreen', 'LIFTB', 'core', 'S', 'CRYS', 'ROW', 'toasts', src + 'placeToasts();')(VW, VH, k => ({ getBoundingClientRect: () => R[k] }), panel, (x, y) => ({ x: ox + x * SC, y: (y - camY) * SC }), LB, { crystal: cry === null ? null : { m: 0, i: cry } }, () => ({ cur: 0 }), CR, ROW, { style: st });
+    const CR = num('FACE') + 30;
+    for (const [VW, VH, box, SC, OX] of [[390, 844, [8, 64, 232, 142], 0.696, 0], [844, 390, [200, 6, 560, 48], 0.65, 230], [568, 268, [156, 6, 360, 80], 0.5, 125], [1366, 768, [8, 70, 240, 148], 0.82, 453], [1024, 768, [8, 70, 240, 148], 0.82, 282], [360, 640, [8, 64, 232, 142], 0.643, 0]]) for (const pan of [false, true]) for (let camY = -520; camY < 900; camY += 40) for (const cry of [null, 0, 2, 4]) {
+      const LB = { x: VH < 500 ? -140 : 8, w: 124 }, st = {}, pw = Math.min(380, VW * 0.46), panel = { hidden: !pan, getBoundingClientRect: () => ({ left: VW - pw - 10 }) }, ox = pan && (VW >= 700 || VH < 500) ? Math.max(VH < 500 ? 6 + 146 * SC : 8, Math.min(OX, (VW - pw - 20 - 560 * SC) / 2)) : OX, R = { '#goal': { bottom: box[3], right: box[2] }, '#money': { right: 160 }, '#topR': { left: VW - 170 } };
+      new Function('VW', 'LAND', 'q', 'panel', 'toScreen', 'LIFTB', 'core', 'S', 'CRYS', 'ROW', 'toasts', src + 'placeToasts();')(VW, VH < 500, k => ({ getBoundingClientRect: () => R[k] }), panel, (x, y) => ({ x: ox + x * SC, y: (y - camY) * SC }), LB, (o => camY % 80 ? { crystal: o, vein: { now: null } } : { crystal: null, vein: { now: o } })(cry === null ? null : { m: 0, i: cry }), () => ({ cur: 0 }), CR, ROW, { style: st });
       const x0 = parseFloat(st.left), x1 = x0 + parseFloat(st.width), y0 = parseFloat(st.top), y1 = y0 + 50, cx = ox + (CR - 44) * SC, c0 = ((cry || 0) * ROW + 50 - camY) * SC, c1 = ((cry || 0) * ROW + 136 - camY) * SC;
-      const who = VW + (pan ? ' panel ' : ' ') + camY + ' ' + cry; if (x0 < 0 || x1 > VW || x1 - x0 < 150) bad.push(who + ' off: ' + [x0, x1]); if (cry !== null && x1 > cx && x0 < cx + 88 * SC && y1 > c0 && y0 < c1) bad.push(who + ' crystal'); if (y0 < box[3] && x0 < box[2] && x1 > box[0]) bad.push(who + ' box'); if (pan && VW >= 700 && VW <= 1040 && x1 > VW - pw - 10) bad.push(who + ' panel');
+      const who = VW + (pan ? ' panel ' : ' ') + camY + ' ' + cry; if (x0 < 0 || x1 > VW || x1 - x0 < 150) bad.push(who + ' off: ' + [x0, x1]); if (cry !== null && x1 > cx && x0 < cx + 88 * SC && y1 > c0 && y0 < c1) bad.push(who + ' crystal'); if (y0 < box[3] && x0 < box[2] && x1 > box[0]) bad.push(who + ' box'); if (pan && (VW >= 700 || VH < 500) && VW <= 1040 && x1 > VW - pw - 10) bad.push(who + ' panel');
     }
     ok(!bad.length, 'toasts: never over the box or a crystal, on a phone either way, a tablet or a computer' + (bad.length ? ': ' + bad.slice(0, 3).join(' | ') : ''));
-    const home = new Function('VH', 'SC', 'boxB', 'minCam', 'maxCam', 'BOTPAD', 'LIFTB', g.match(/  function homeCam\(\) \{.*\}\n/)[0] + 'return homeCam();'), LY = +g.match(/LIFTB = \{ x: 8, y: (-\d+)/)[1];
-    ok([[390, 0.65, 48], [390, 0.65, 66], [360, 0.592, 48], [360, 0.592, 66], [320, 0.515, 66]].every(([VH, SC, b]) => (LY - home(VH, SC, b, () => -390 - 52 / SC + 6, () => 1e4, 10, { y: LY })) * SC >= b), 'box: with the phone sideways the mine starts low enough for the lift\'s button');
+    // sideways: the mine starts under the goal box with the hut, the two buttons beside the rails and at least one whole shaft in sight, and nothing of it is under the notch
+    const home = new Function('VH', 'SC', 'boxB', 'minCam', 'maxCam', 'BOTPAD', 'LIFTB', 'LAND', 'HUT', g.match(/  function homeCam\(\) \{.*\}\n/)[0] + 'return homeCam();'), P = JSON.parse(g.match(/SIDEWAYS = (\[[^\]]*\])/)[1]), HUT = num('HUT');
+    const size = (VW, VH, L, R) => { const src2 = g.match(/  function resize\(\) \{[\s\S]*?\n  \}\n/)[0], z = {};
+      new Function('z', 'innerWidth', 'innerHeight', 'window', 'T', 'WW', 'SURF', 'ROW', 'SIDE', 'var VW, VH, LAND, EL = 0, ER = 0, DPR, SC, OX, OX0, TOPPAD, BOTPAD, camY = 0, second = "", view = {}, fx = {}, fxb = {}; function gfx() { return "low"; } function homeCam() { return 1e9; } function place() {} function oxTarget() { return OX0; } function clampCam() {}' + src2 + 'resize(); z.SC = SC; z.OX = OX; z.TOPPAD = TOPPAD;')(z, VW, VH, {}, { low: () => VH <= 500 && VW > VH, notch: () => ({ l: L, r: R }) }, 560, 390, ROW, num('SIDE')); return z; };
+    const poor = []; for (const [VW, VH, L, R, b] of [[568, 268, 0, 0, 80], [667, 331, 0, 0, 66], [844, 342, 47, 47, 48], [844, 390, 0, 0, 66], [932, 382, 59, 59, 48], [740, 300, 0, 0, 66], [533, 320, 0, 0, 66], [510, 490, 0, 0, 66]]) {
+      const z = size(VW, VH, L, R), cam = home(VH, z.SC, b, () => -390 - z.TOPPAD / z.SC + 6, () => 1e4, 10, {}, true, HUT), X = x => z.OX + x * z.SC, Y = y => (y - cam) * z.SC, who = VW + 'x' + VH + ' ';
+      if (Y(P[1] - 63) < b - 1) poor.push(who + 'the lift\'s driver under the goal'); if (Y(ROW - 18) > VH) poor.push(who + 'no whole shaft: ' + Y(ROW - 18)); if (X(P[0]) < L + 4) poor.push(who + 'the lift\'s button under the edge ' + X(P[0])); if (X(P[4] + 134) > VW - R - 74) poor.push(who + 'the minecart\'s button under the bar ' + X(P[4] + 134)); }
+    ok(!poor.length, 'sideways: the buttons of the lift and the minecart are beside the mine, and a whole shaft is in sight' + (poor.length ? ': ' + poor.join(' | ') : ''));
+    ok(!/VH [<>]=? ?500/.test(g) && /LAND = T\.low\(\)/.test(g) && !/@media \(max-height:500px\)\{(?!#dig)/.test(h) && !/@media \(max-width:700px\) and \(max-height/.test(h), 'sideways: only a phone that is held sideways gets that layout, never a short one held upright');
     ok(!/^[^\n]*#toasts\{[^}]*top:calc\(1/m.test(h) && (g.match(/placeToasts\(\)/g) || []).length >= 4 && /if \(dv\.isOpen\(\) \|\| welcoming\) \{ tBusy = false; return; \}/.test(g), 'toasts: placed when they come and while they stay; none while you dig'); }
 
   // toasts: one that was up when the dig opened is said again after it and never stops the ones that follow; on a low screen they wait for a banner
   { const src = g.match(/  var toasts = q\('#toasts'\)[\s\S]*?\n(?=  \/\/ Where a toast goes)/)[0];
     const play = (VH, script) => { let now = 1e6; const due = [], said = [], box = { list: [], appendChild(d) { d.parentNode = box; box.list.push(d); said.push([now - 1e6, d.innerHTML.replace(/<[^>]*>/g, '')]); }, removeChild(d) { d.parentNode = null; box.list = box.list.filter(x => x !== d); }, set innerHTML(v) { box.list.forEach(d => { d.parentNode = null; }); box.list = []; }, get firstChild() { return box.list[0]; } };
-      const w = { dig: false }, api = new Function('q', 'dv', 'D', 'Date', 'setTimeout', 'document', 'esc', 'placeToasts', 'VH', 'welcoming', 'cineTill', src + 'return { toast: toast, back: backToast, next: nextToast, till: function (t) { cineTill = t; }, free: function () { return !tBusy; } };')(() => box, { isOpen: () => w.dig }, D, { now: () => now }, (f, ms) => due.push([now + ms, f]), { createElement: () => ({ classList: { add() {} } }) }, x => x, () => {}, VH, false, 0);
+      const w = { dig: false }, api = new Function('q', 'dv', 'D', 'Date', 'setTimeout', 'document', 'esc', 'placeToasts', 'LAND', 'welcoming', 'cineTill', src + 'return { toast: toast, back: backToast, next: nextToast, till: function (t) { cineTill = t; }, free: function () { return !tBusy; } };')(() => box, { isOpen: () => w.dig }, D, { now: () => now }, (f, ms) => due.push([now + ms, f]), { createElement: () => ({ classList: { add() {} } }) }, x => x, () => {}, VH < 500, false, 0);
       const go = ms => { const end = now + ms; for (;;) { due.sort((a, b) => a[0] - b[0]); if (!due.length || due[0][0] > end) break; const [t, f] = due.shift(); now = t; f(); } now = end; }; script(api, w, go, () => now); return said; };
     const dug = play(800, (a, w, go) => { a.toast('A', ''); go(300); w.dig = true; a.back(); go(9000); w.dig = false; a.next(); go(200); a.toast('B', ''); go(9000); a.toast('C', ''); go(9000); ok(a.free(), 'toasts: nothing hangs'); });
     ok(dug.map(x => x[1]).slice(-2).join() === 'B,C', 'toasts: they go on after a dig that was opened with one up (' + JSON.stringify(dug) + ')');
     for (const [VH, wait] of [[320, true], [844, false]]) { const s = play(VH, (a, w, go, now) => { a.toast('A', ''); go(100); a.till(now() + 3260); if (VH < 500 && a.back()) a.next(); a.toast('B', ''); go(12000); ok(a.free(), 'toasts: nothing hangs, ' + VH); }), late = s.filter(x => x[0] > 0); ok(wait ? late.map(x => x[1]).join() === 'A,B' && late[0][0] >= 3360 : s.map(x => x[1]).join() === 'A,B' && late[0][0] < 3000, 'toasts: ' + (wait ? 'on a low screen they come after a banner, all of them' : 'on a tall one a banner leaves them where they are') + ' (' + JSON.stringify(s) + ')'); }
-    ok(/if \(dv\.open\(\)\) \{ digSeen = true; backToast\(\);/.test(g) && /cineTill = Date\.now\(\) \+ sec \* 1000 \+ 60; if \(VH < 500 && backToast\(\)\) nextToast\(\);/.test(g), 'toasts: the dig and the banner both hand back the one that is up'); }
+    ok(/if \(dv\.open\(\)\) \{ digSeen = true; backToast\(\);/.test(g) && /cineTill = Date\.now\(\) \+ sec \* 1000 \+ 60; if \(LAND && backToast\(\)\) nextToast\(\);/.test(g), 'toasts: the dig and the banner both hand back the one that is up'); }
 
   // music: six mines, six keys, six speeds
   { const t = D.MINES.map(M => M.tune), a = rd('js/audio.js'); ok(t.every(x => x && x.key >= -7 && x.key <= 7 && x.beat >= 0.22 && x.beat <= 0.45) && new Set(t.map(x => x.key)).size === 6 && new Set(t.map(x => x.beat)).size === 6 && t[0].key === 0 && t[0].beat === 0.3, 'music: every mine has its own key and speed, and Sunny Hollow keeps the old one');
@@ -1110,9 +1121,34 @@ function longGame(perks, seed, days) {
 // ---- a small phone held sideways, and the words
 {
   const rd = f => require('fs').readFileSync(require('path').join(__dirname, f), 'utf8'), h = rd('index.html'), g = rd('js/game.js'), es = rd('es.js');
-  ok(/max-width:700px\) and \(max-height:500px\)\{[^@]*#sub\{left:calc\(140px/.test(h), 'sideways on a small phone the goal takes the whole top row, one line a thing'); ok(/max-width:700px\) and \(max-height:500px\)\{[^@]*body\.panel #goal\{visibility:hidden\}/.test(h), 'and steps aside while a panel is open');
+  ok(/orientation:portrait\) and \(max-height:520px\)\{[\s\S]*?#buy\{[^}]*position:sticky;bottom:0/.test(h) && /max-width:374px\)\{\s*\.st\{[^}]*minmax\(0,1fr\)/.test(h), 'a small phone upright: Upgrade is in sight and the numbers stay in their box');
+  ok(/function fitTop\(\)[\s\S]*?sub\.style\.maxWidth/.test(g), 'sideways the goal takes the room between the cash and the Stars'); ok(/max-width:700px\) and \(max-height:500px\)\{[^@]*body\.panel #goal\{visibility:hidden\}/.test(h), 'and steps aside while a panel is open');
   ok(!/\d\.000/.test(es), 'Spanish: a point is never a thousand here, as the money is drawn with points for tenths');
   ok(/tq\.unshift\(tCur\)/.test(g) && /T\.labels\(\)/.test(g) && ["'Close'", "'Back'", "'Next'", "'Stars'"].every(k => es.includes(k + ':')), 'messages wait for the welcome-back card; buttons with no words have Spanish names');
+}
+
+// ---- gold veins (js/vein.js)
+{
+  const G = D.VEIN, make = () => { const c = fresh(); c.S.cash = 1e300; c.openMine(1); c.S.cur = 0; managed(c, [30, 30, 30], 30, 30); c.S.cash = 0; run(c, 60); return c; };
+  const n = fresh(); run(n, 400); ok(!n.vein.due() && n.vein.show(0, 0) === null, 'gold: none before the second mine or the first cash-in');
+  n.S.stars = 1; run(n, G.first - 5); ok(!n.vein.due(), 'gold: the first takes a while'); run(n, 6); ok(n.vein.due(), 'gold: then it is due');
+  const c = make(); run(c, G.first); const v = c.vein.show(0, 2); ok(v && v.hp === G.hp && v.m === 0 && v.i === 2 && c.vein.show(9, 0) === null && c.vein.show(0, 7) === null, 'gold: it shows in a shaft that is there');
+  run(c, 3600); ok(c.vein.now === v && v.hp === G.hp && !c.vein.due(), 'gold: it waits an hour untouched, and nobody else cracks it');
+  c.vein.show(1, 0); ok(c.vein.now === v && v.m === 1, 'gold: it comes along to another mine'); c.vein.show(0, 2);
+  ok(!/vein/.test(JSON.stringify(c.S)), 'gold: nothing of it is in the save');
+  // what it pays: D.VEIN.sec seconds of what runs by itself, however it is tapped, on top of the taps themselves
+  const paid = on => { const c = make(); run(c, G.first); c.vein.show(0, 2); let hits = 0, sum = 0, last = -1, same = 0, bits = 0; const spots = new Set(); c.addBoost('job', 2, 600); const unit = c.cashFor(1, true); c.on(e => { if (e.k === 'veinHit' && e.cash) bits++; });
+    while (c.vein.now && hits < 200) { const s = c.vein.now.spot; spots.add(s); if (s === last && on) same++; last = s; sum += c.vein.hit(on); hits++; } return { hits, sec: sum / unit, spots: spots.size, same, bits, c }; };
+  const a = paid(true), b = paid(false);
+  ok(a.hits === G.hp / G.spot && b.hits === G.hp, 'gold: ' + a.hits + ' taps on the bright spot, ' + b.hits + ' beside it');
+  ok(near(a.sec, G.sec, 1e-6) && near(b.sec, G.sec, 1e-6) && a.bits === G.bits && b.bits === G.bits, 'gold: pays ' + G.sec + ' s of income either way, boosts not counted (' + a.sec + ', ' + b.sec + ')');
+  ok(a.same === 0 && a.spots > 2, 'gold: the spot jumps after every good tap');
+  ok(!a.c.vein.due(), 'gold: the next one takes a while'); run(a.c, G.every + 1); ok(a.c.vein.due(), 'gold: and comes');
+  const z = make(); run(z, G.first); z.vein.show(0, 1); z.S.mines[0].shafts[1].slk = 5; ok(z.vein.hit(true) === 0 && z.vein.now.hp === G.hp && !(z.S.mines[0].shafts[1].slk > 0), 'gold: a tap on sleepers wakes them first');
+  const p = make(); run(p, G.first); p.vein.show(0, 2); p.S.mines[0].shafts.length = 1; run(p, 1); ok(!p.vein.now && !p.vein.due() && p.vein.hit(true) === 0, 'gold: gone with its shaft after a cash-in');
+  const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), at = JSON.parse('[' + g.match(/var VEIN = \[(.*?)\];/)[1].replace(/FACE \+ (\d+)/g, (x, y) => 488 + +y) + ']');
+  ok(at.length === require('./js/vein.js').SPOTS && at.every(q => q[0] < 550 && q[0] > 480 && q[1] > 40 && q[1] < 140), 'gold: a place for every spot, inside the rock');
+  ok(/Tap the gold/.test(require('fs').readFileSync(__dirname + '/es.js', 'utf8')), 'gold: in Spanish too');
 }
 
 console.log(pass + ' passed, ' + fail + ' failed');

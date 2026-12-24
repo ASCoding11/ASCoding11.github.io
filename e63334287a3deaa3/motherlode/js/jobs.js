@@ -106,6 +106,7 @@
       for (var i = 0; i < n; i++) if (!(full && j.s && j.s[S.cur + '.shaft.' + i] >= per)) a.push(i);
       if (!a.length) for (i = 0; i < n; i++) a.push(i);
       if (a.length > 1) a = a.filter(function (k) { return k !== core.lastCrystal; });
+      var gold = core.vein && core.vein.now; if (gold && gold.m === S.cur && a.length > 1) a = a.filter(function (k) { return k !== gold.i; });   // not on top of a gold vein
       core.crystal = { m: S.cur, i: a[Daily.hash(++id, S.jobs.d) % a.length], hp: HP, max: HP, id: id };
       core.lastCrystal = core.crystal.i;
     }
