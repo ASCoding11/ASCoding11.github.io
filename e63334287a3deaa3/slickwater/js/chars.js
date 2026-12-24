@@ -182,6 +182,13 @@
   }
   C.loadLate = function () { return C.load().then(function () { return C._late; }); };
 
+  // which meshes of a body are drawn. The finest one casts no shadow itself: the next one (LOD1, a fifth of the triangles) is there
+  // as well, on layer 2, which only the sun's shadow camera sees (render.js)
+  C.LEAN = true;
+  C.show = function (meshes, lvl) {
+    for (var i = 0; i < meshes.length; i++) { var m = meshes[i], L = m.userData.lods, sh = C.LEAN && !lvl && m.name === 'LOD1' && m.castShadow && RP.R.q && RP.R.q.shadow > 0; m.visible = !!L[lvl] || sh; if (m.name === 'LOD1') m.layers.set(sh ? 2 : 0); }
+  };
+
   // the library was baked on a skeleton whose hips stand 0.896 m up; every body scales its hip motion by its own
   var REF_PELVIS = 0.8961;
   function template(name, g) {
@@ -191,7 +198,7 @@
       if (o.isBone && o.name === 'pelvis') u.sc = o.position.z / REF_PELVIS;
       if (!o.isMesh) return;
       var hair = /^Hair/.test(o.name), L = /^LOD(\d)/.exec(o.name);
-      o.castShadow = !hair; o.receiveShadow = true;
+      o.castShadow = !hair && !(C.LEAN && /^(Body|Face)/.test(o.name)); o.receiveShadow = true;
       o.userData.lods = /^HairT?1$/.test(o.name) ? [0, 1, 1] : hair ? (BODIES[name].own ? [1, 0, 0] : [1, 1, 0]) : L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0];
       // three.js culls a skinned mesh by a sphere of its own, measured once from the first pose it is drawn in: a roll
       // then showed a bald head. One sphere that holds any pose does for every mesh.
@@ -288,22 +295,34 @@
   // net 0.8 mm wide, somewhere in it, as long and as light as chance has it), whether they reach this layer, and whether it is on one. From further off the
   // cells are 1.6 mm, then 3.2: a hair is never thinner than a pixel or two, so it neither shimmers nor runs together with the next.
   function furOf(hex, curl) {
-    var k = hex + curl; if (STRANDM[k]) return STRANDM[k]; var m = new T.MeshStandardMaterial({ color: RP.col(hex), side: T.DoubleSide, alphaTest: 0.5, roughness: 0.7, metalness: 0 }); m.envMapIntensity = 0.5; m.defines.OWN_HAIR = 1; m.defines.DULL = '0.45'; m.defines.USE_UV = 1; m.defines.LEN0 = curl === 'curl' ? 0.78 : 0.5; m.defines.LOCKS = curl === 'curl' ? '0.34' : '0.20'; if (curl === 'curl') m.defines.CURL = 1;     // (locks: some stand out further than the next, or it is a helmet)
+    var k = hex + curl; if (STRANDM[k]) return STRANDM[k]; var m = new T.MeshStandardMaterial({ color: RP.col(hex), side: T.DoubleSide, alphaTest: 0.5, roughness: 0.7, metalness: 0 }); m.envMapIntensity = 0.5; m.defines.OWN_HAIR = 1; m.defines.DULL = '0.45'; m.defines.USE_UV = 1; m.defines.LEN0 = curl === 'curl' ? 0.78 : 0.5; m.defines.LOCKS = curl === 'curl' ? '0.34' : '0.20'; if (curl === 'curl') m.defines.CURL = 1; if (RP.R.q && RP.R.q.msaa) { m.alphaToCoverage = true; m.alphaTest = 0; m.defines.SOFT = 1; }     // (locks: some stand out further than the next, or it is a helmet)
    
     m.onBeforeCompile = function (sh) {
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
-      sh.fragmentShader = 'varying vec4 vMat; vec3 hairT; vec3 hairC; vec2 furD; float furR; float furS;\nvec3 h3(vec2 p) { vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yxz + 33.33); return fract((q.xxy + q.yzz) * q.zyx); }\nfloat lock(vec2 p) { vec2 i = floor(p), f = p - i; f = f * f * (3.0 - 2.0 * f); i += 300.0; return mix(mix(h3(i).x, h3(i + vec2(1.0, 0.0)).x, f.x), mix(h3(i + vec2(0.0, 1.0)).x, h3(i + vec2(1.0, 1.0)).x, f.x), f.y); }\n' + sh.fragmentShader
+      sh.fragmentShader = '#if defined(SOFT) && !defined(CURL)\n#define EDGE 0.5 * px / cell\n#else\n#define EDGE 0.0\n#endif\nvarying vec4 vMat; vec3 hairT; vec3 hairC; vec2 furD; float furR; float furS;\nvec3 h3(vec2 p) { vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yxz + 33.33); return fract((q.xxy + q.yzz) * q.zyx); }\nfloat lock(vec2 p) { vec2 i = floor(p), f = p - i; f = f * f * (3.0 - 2.0 * f); i += 300.0; return mix(mix(h3(i).x, h3(i + vec2(1.0, 0.0)).x, f.x), mix(h3(i + vec2(0.0, 1.0)).x, h3(i + vec2(1.0, 1.0)).x, f.x), f.y); }\n' + sh.fragmentShader
         .replace('#include <lights_physical_pars_fragment>', OWNLIT)
         .replace('#include <map_fragment>', [
           '{ vec2 q = (vUv - 0.5) * 0.6, run = (vMat.zw - 0.5) * 0.016; float f = vMat.x, px = max(length(dFdx(q)), length(dFdy(q))); furD = normalize(run + vec2(1e-6));',
           '#ifdef CURL',
           '  { vec2 c0 = floor(q / 0.0042), o = h3(c0 + 91.0).xy; float a = f * 7.0 + o.x * 6.28; q += vec2(cos(a), sin(a)) * 0.0011 * smoothstep(0.0, 0.3, f); furD = vec2(-sin(a), cos(a)); run = furD * 0.0016; }',
           '#endif',
-          '  float solid = smoothstep(0.0022, 0.0050, px); /* a hair thinner than a pixel is no hair but part of a mass: gaps, locks and single light hairs would only be specks */ float cell = 0.0008 * exp2(max(0.0, floor(0.5 + log2(max(px, 1e-6) * 1.55 / 0.0008)))); vec2 p = q / cell, sd = vec2(-furD.y, furD.x); float S = min(length(run) / cell * 0.62, 5.0), best = -1.0; furR = 0.5; float inside = 1.02 * smoothstep(-0.0035, mix(0.0085, 0.0, solid), (vMat.y - 0.5) * 0.04 + (h3(floor(q / 0.005) + 31.0).x - 0.5) * 0.004); if (inside <= 0.0) discard;',
+          '  float solid = smoothstep(0.0022, 0.0050, px); /* a hair thinner than a pixel is no hair but part of a mass: gaps, locks and single light hairs would only be specks */ float cell = 0.0008 * exp2(max(0.0, floor(0.5 + log2(max(px, 1e-6) * 1.55 / 0.0008)))); vec2 p = q / cell, sd = vec2(-furD.y, furD.x); float S = min(length(run) / cell * 0.62, 5.0), best = -1.0; furR = 0.5; float rim = (vMat.y - 0.5) * 0.04 + (lock(q / 0.0045 + 31.0) - 0.5) * 0.005 + (lock(q / 0.0017 + 57.0) - 0.5) * 0.0025, inside = 1.02 * smoothstep(-0.0035, mix(0.0085, 0.0, solid), rim), cov = 0.0; if (inside <= 0.0) discard;',
+          '#ifdef SOFT',
+          '  /* (from a metre on the edge thins out by how much of a pixel is hair, not by which pixels are: those looked bitten off) */ float soft = smoothstep(0.0004, 0.0011, px), thin = mix(1.0, smoothstep(-0.0035, 0.0045, rim), soft); inside = mix(inside, 1.02, soft); float k = cell / max(px, 1e-6);',
+          '#endif',
           '  for (int i = -3; i <= 3; i++) for (int j = 0; j < 2; j++) { vec2 id = floor(p - furD * float(i) * 0.333 * (S + 0.3) + sd * (float(j) - 0.5) * 0.6); vec3 r = h3(id + 200.0); vec2 d = p - id - 0.2 - 0.6 * r.xy;',
-          '    float len = (mix(LEN0, 0.92, solid * 0.75) + (1.05 - mix(LEN0, 0.92, solid * 0.75)) * fract(r.z * 7.31)) * (1.0 - LOCKS * (1.0 - 0.6 * solid) * h3(floor(id * cell / 0.0065 + r.xy * 0.5) + 77.0).x), th = 0.42 * (1.0 - 0.65 * pow(f / len, 2.0)) + solid * 0.6; if (r.z < inside && f <= len && abs(dot(d, furD)) < S + 0.45 && abs(dot(d, sd)) < th && len > best) { best = len; furR = fract(r.z * 31.7); } }',
+          '    float len = (mix(LEN0, 0.92, solid * 0.75) + (1.05 - mix(LEN0, 0.92, solid * 0.75)) * fract(r.z * 7.31)) * (1.0 - LOCKS * (1.0 - 0.6 * solid) * h3(floor(id * cell / 0.0065 + r.xy * 0.5) + 77.0).x), th = 0.42 * (1.0 - 0.65 * pow(f / len, 2.0)) + solid * 0.6; if (r.z < inside && f <= len && abs(dot(d, furD)) < S + 0.45 && abs(dot(d, sd)) < th + EDGE) {',
+          '#ifdef CURL',
+          '      cov = 1.0; /* (many thin layers one behind the other: half a hair in each lets the street through) */',
+          '#elif defined(SOFT)',
+          '      cov = max(cov, clamp(0.5 + (th - abs(dot(d, sd))) * k, 0.0, 1.0));',
+          '#endif',
+          '      if (len > best) { best = len; furR = fract(r.z * 31.7); } } }',
           '  if (solid > 0.0) { vec2 lq = q - run * f * 3.0; float lk = lock(lq / 0.0075) * 0.65 + lock(lq / 0.0034 + 7.0) * 0.35; if (f > 1.05 - 0.48 * solid * (1.0 - smoothstep(0.25, 0.6, lk))) discard; furR = mix(furR, clamp(0.5 + (lk - 0.5) * 2.2, 0.0, 1.0), 0.85 * solid); } furS = solid;',
           '  if (best < 0.0) discard;',
+          '#ifdef SOFT',
+          '  diffuseColor.a = clamp(cov * thin + (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) * 0.3 * step(0.02, 1.0 - cov * thin), 0.0, 1.0); if (diffuseColor.a < 0.12) discard;',
+          '#endif',
           '  float pale = smoothstep(0.12, 0.45, dot(diffuseColor.rgb, vec3(0.333))); diffuseColor.rgb *= mix((0.30 + 0.75 * f) * (0.70 + 0.75 * furR), (0.46 + 0.34 * f) * (0.72 + 0.50 * furR), pale); hairC = diffuseColor.rgb; }'].join('\n'))
         .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = -dFdx(vViewPosition), py = -dFdy(vViewPosition); vec2 ux = dFdx(vUv), uy = dFdy(vUv); float dt = ux.x * uy.y - ux.y * uy.x; dt = abs(dt) < 1e-14 ? 1e-14 : dt; vec3 pu = (px * uy.y - py * ux.y) / dt, pv = (py * ux.x - px * uy.x) / dt; hairT = normalize(pu * furD.x + pv * furD.y + vec3(1e-7)); vec3 dn = (viewMatrix * vec4(0.0, -1.0, 0.0, 0.0)).xyz; dn -= normal * dot(dn, normal); hairT = normalize(mix(hairT, dn / max(length(dn), 0.2), 0.85 * furS)); hairT = normalize(hairT + normal * (0.35 + (furR - 0.5) * 0.4)); normal = normalize(normal + hairT * (furR - 0.5) * 0.5); }')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
@@ -636,8 +655,8 @@
       if (!o.isMesh) return;
       if (tint && tint !== 'none' && !/^Hair|^Face/.test(o.name)) o.material = tinted(name, o.material, tint);
       else if (tint && def.ny && /^Hair/.test(o.name)) { var hx = C.hairOf(name, tint); if (hx) o.material = strandsOf(hx, /^HairT/.test(o.name) ? null : rootHair(tpl, 'fur')); }
-      meshes.push(o); o.visible = !!o.userData.lods[0];
-    });
+      meshes.push(o);
+    }); C.show(meshes, 0);
     this.lodLevel = 0;
     this.height = tpl.userData.h; this.hs = this.height / 1.8;
     this.sc = tpl.userData.sc || 1;
@@ -661,7 +680,7 @@
   Actor.prototype.dress = function (name) {
     if (!TEMPLATES[name] || name === this.body) return; if (this.model.parent) this.root.remove(this.model); this.phone = null; this._face = null;
     var rq = this.root.rotation.clone(), rp = this.root.position.clone(), lod = this.lodLevel; this.root.position.set(0, 0, 0); this.root.quaternion.identity(); this._body(name); this._faceway(); this.root.position.copy(rp); this.root.rotation.copy(rq);     // (the angles, not the quaternion: from that, anybody turned by more than 90 degrees came back with x and z at 180, and faced the other way once `rotation.y` was set)
-    this.lodLevel = lod; this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lod]; }); this._seatH = 0.63 * this.hs * 1.04 / this.sc; this._lk = null; this._fp = null; this._fd = null; this._fresh = 3; this.update(0);
+    this.lodLevel = lod; C.show(this.meshes, lod); this._seatH = 0.63 * this.hs * 1.04 / this.sc; this._lk = null; this._fp = null; this._fd = null; this._fresh = 3; this.update(0);
   };
   var AP = Actor.prototype;
   AP.bone = function (n) { return this.bones[n]; };
@@ -923,7 +942,7 @@
       if (!lvl && this.def.civ && !this.isPlayer && d > 1.8 && !fineOne(this)) lvl = 1;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
-        this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lvl]; });
+        C.show(this.meshes, lvl);
         if (this.held && this.held.userData.far) RP.GunModels.setFar(this.held, lvl);
         if (this._back && this._back.userData.far) RP.GunModels.setFar(this._back, lvl);
       }
