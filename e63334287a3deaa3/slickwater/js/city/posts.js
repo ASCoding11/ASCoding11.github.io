@@ -5,7 +5,7 @@
   'use strict';
   var U = RP.Posts = {}, G = null;
   // rows of steel posts, measured on aerial pictures of 2023: from x z to x z, a step apart
-  var ROWS = U.ROWS = [[162, 227.4, 259.5, 227.4, 1.5], [261.4, 226, 261.4, 204, 1.5], [-262.5, 1047, -262.5, 1080, 1.5]];
+  var ROWS = U.ROWS = [[162, 227.4, 259.5, 227.4, 1.5], [261.4, 226, 261.4, 204, 1.5], [-262.6, 1047, -262.6, 1105, 1.5], [-249.5, 1110.4, -238, 1110.4, 1.5]];
   U.load = function () {
     return fetch('assets/streets/callboxes.json?v=1').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       G = {}; for (var i = 0; i < d.s.length; i += 3) { var x = d.s[i] / 20, z = d.s[i + 1] / 20, k = Math.floor(x / 256) + '_' + Math.floor(z / 256); (G[k] = G[k] || []).push([x, z, d.s[i + 2] * Math.PI / 180]); }
