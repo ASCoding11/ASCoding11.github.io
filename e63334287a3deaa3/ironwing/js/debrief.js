@@ -26,7 +26,7 @@
     flak: 'Shot down by flak from the ground.', guns: 'Shot down by light guns on the ground.', rim: 'Shot down by the big guns on the rim.', other: 'Shot down.' };
   const REASON = D.REASON = {
     'Shot down.': 'other', 'Hit the sea.': 'sea', 'Flew into the ground.': 'ground', 'Hit a structure.': 'solid', 'Landed with the gear up.': 'gear', 'Came down too hard.': 'hard', 'Caught a wingtip.': 'wing', 'Too fast for the deck.': 'fast', 'Touched down nose first.': 'nose',
-    'The Resolute was sunk.': 'carrier', 'Kestrel Field was flattened.': 'field', 'The strike was broken up before it reached Tern Rock.': 'strike', 'Every Heron was lost.': 'herons', 'Too few of the jets got through.': 'jets'
+    'The Resolute was sunk.': 'carrier', 'Kestrel Field was flattened.': 'field', 'The strike was broken up before it reached Tern Rock.': 'strike', 'Every Heron was lost.': 'herons', 'Too few of the jets got through.': 'jets', 'They got through.': 'raid', 'Time ran out.': 'clock', 'A scout got home.': 'scout', 'You left it to your wingmen.': 'idle', 'You never took off.': 'deck', 'The attack went in without you.': 'stay'
   };
   const WEAVE = 'Big guns aim at where you will be in a few seconds. Change direction every two seconds on the way in, and they keep missing.';
   const TIPS = D.TIPS = {
@@ -39,7 +39,7 @@
       reefraid: 'Their fighters take off when you are five kilometres from the reef. Catch them while they are still low and slow, before you go for the targets.',
       blackwater: 'A burning tanker brings more fighters, from the north-east. Turn to face them as they arrive and leave the ships until they are beaten.',
       thunderhead: 'They are after the jets. Let them go past you and shoot from behind. If one turns on you instead, turn hard until it gives up.',
-      lastlight: 'You fly a jet and they do not, so don\'t turn with them. Fly straight past, get two kilometres away, then come back shooting.'
+      lastlight: 'The one that got you had a propeller, and you fly a jet: don\'t turn with it. Fly straight past, get two kilometres away, then come back shooting.'
     },
     wraith: {
       '*': 'A Wraith is much faster than you, but it turns wide. Break hard across its path as it comes in, and it will shoot past you.',
@@ -85,7 +85,11 @@
     fast: { '*': 'Slow down earlier. Two kilometres out, bring the throttle down to about a third, and touch down with SPD near 220.' },
     nose: { '*': 'Lift the nose a little just before the wheels touch. The front of the aircraft should come down last.' },
     // ---- what you were guarding
-    carrier: { '*': 'Go for the bombers and leave their fighters to your wingmen. Dive bombers come in high: wait for them at 2,000 metres, not down by the ship.' },
+    carrier: { '*': 'Go for the bombers and leave their fighters to your wingmen. Dive bombers come in at sixteen hundred metres: meet them up there, five kilometres out, not down by the ship.' },
+    raid: { '*': 'Take the leader first, the one with the double mark. Hit hard enough he turns back, and when he goes before the bombs do, another goes with him.' },
+    clock: { '*': 'Go straight for what the orders name. Everything else in the sky can wait, and none of it stops the clock.' },
+    scout: { '*': 'Cut across the ring instead of chasing them round it, and they fly into your guns by themselves.' },
+    idle: { '*': 'Your wingmen hold them off you, but the fight is yours. Fire at one yourself: a short burst from behind, inside 600 metres.' },
     torpedo: { '*': 'Torpedoes hurt her most. Meet the torpedo bombers five kilometres out: once they are within one kilometre of the ship it is too late.' },
     field: { '*': 'Go straight for the bombers. Their escorts can\'t hurt the field, and every bomber you stop is a load of bombs that never falls.' },
     strike: { '*': 'Fly a kilometre ahead of the Herons and meet the fighters head-on, before they are in among the bombers.' },
@@ -93,6 +97,8 @@
     jets: { '*': 'Stay close to the jets. A fighter that has to turn away from you is not shooting at them, so drive each one off and go back.' },
     // ---- true whatever hit you
     dry: { '*': 'You had no rounds left. Fire in short bursts, inside 600 metres, and land to rearm before the guns run dry.' },
+    deck: { '*': IW.byTouch('Take off first: hold W until you are in the air. Guns and wingmen only wound a few of them: the rest get through unless you fly out to meet them.', 'Take off first: push the throttle bar all the way up. Guns and wingmen only wound a few of them: the rest get through unless you fly out to meet them.') },
+    stay: { '*': IW.byTouch('The attack will not wait for you. Hold W for full throttle and let her run straight off the bow: she lifts off by herself.', 'The attack will not wait for you. Push the throttle bar all the way up and let her run straight off the bow: she lifts off by herself.') },
     hurt: { '*': 'You flew on with a badly damaged aircraft. When AIRFRAME is under half, break off and land: the crew repairs it in four seconds.' }
   };
   // reason: what the mission failed with (M.failReason, English). An unknown one is shown as it is, without advice
@@ -105,6 +111,7 @@
       const d = IW.units.decks()[0], home = d && d.toWorld(0, 0, 0).distanceTo(P.pos) < 9000;
       if ((k === 'fighter' || k === 'wraith') && P.ammo <= 0) tip = 'dry'; else if (home && hurtAt >= 0 && M.time - hurtAt > 25) tip = 'hurt';
     } else if (P.landingAt && (key === 'sea' || key === 'ground' || key === 'solid')) tip = 'short';
+    else if ((key === 'carrier' || key === 'field' || key === 'jets') && !M.flew) tip = 'deck';
     else if (key === 'carrier' && M.flags.torpHit) tip = 'torpedo';
     const L = TIPS[tip]; return { key, say, vars, tip: L[id] || L['*'], why: tip };
   };

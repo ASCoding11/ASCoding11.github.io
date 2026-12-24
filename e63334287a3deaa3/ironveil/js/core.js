@@ -12,6 +12,9 @@
   MO.smooth = (a, b, x) => { const t = MO.sat((x - a) / (b - a)); return t * t * (3 - 2 * t); };
   MO.smoother = (t) => { t = MO.sat(t); return t * t * t * (t * (t * 6 - 15) + 10); };
   MO.damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));          // frame-rate independent ease
+  /* a follows b at rate ka while b itself fades at rate kb (a shot's kick, and the view behind it): the exact step, for any length of frame, then b's own.
+     Two damps one after the other look the same and are not: the longer the frame, the further a goes. g: how much of b it feels. */
+  MO.chase = (a, b, ka, kb, dt, g) => { const ea = Math.exp(-ka * dt), eb = Math.exp(-kb * dt); return a * ea + b * g * ka / (ka - kb) * (eb - ea); };
   MO.angDiff = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
   MO.rng = (seed) => { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
   MO.hash2 = (x, y) => { let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
@@ -61,14 +64,18 @@
      blasts and other heavy hits always count) and whether one hit that would kill you from a healthy start leaves you
      alive instead, once until you heal (save). Until December 2026: recruit 0.65 and 0.7, regular 1 and 1, veteran 1.3
      and 1.2, three at once, no guard and no save, with a sharper-eyed enemy (enemy.js): players found Regular impossible. */
-  MO.applyDiff = () => { if (MO.mission && S.settings.diff !== 'veteran') MO.mission.vet = false; const d = { recruit: [0.6, 0.65, 2, 0.8, 1], regular: [1, 1, 2, 0.45, 1], veteran: [1.35, 1.25, 3, 0.15, 0] }[S.settings.diff] || [1, 1, 2, 0.45, 1];
+  MO.applyDiff = () => { const d = { recruit: [0.6, 0.65, 2, 0.8, 1], regular: [1, 1, 2, 0.45, 1], veteran: [1.35, 1.25, 3, 0.15, 0] }[S.settings.diff] || [1, 1, 2, 0.45, 1];
     MO.diffK = d[0]; MO.hurtK = d[1]; MO.diffTokens = d[2]; MO.guardT = d[3]; MO.saveOnce = !!d[4]; };
   MO.applyDiff();
   /* comfort (Settings): how much the camera shakes (shakeK) and how bright the flashes of gunfire and blasts are (flashK) */
   MO.applyFeel = () => { const k = { full: 1, half: 0.5, off: 0 }[S.settings.shake]; MO.shakeK = k === undefined ? 1 : k; MO.flashK = S.settings.flash ? 0.35 : 1; };
   MO.applyFeel();
   MO.store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-  MO.touch = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && !P.has('notouch');
+  /* Fingers or a mouse. A laptop with a touch screen (many school Chromebooks) has both, so having a touch screen is not enough: the page goes by what the
+     device mainly points with, and input.js changes over at the first real touch, mouse movement or key press. canTouch: it could be touched at all;
+     startTouch: how it was when the page opened (render.js chooses the graphics by it, once) */
+  MO.canTouch = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && !P.has('notouch');
+  MO.touch = MO.startTouch = MO.canTouch && (!window.matchMedia || matchMedia('(pointer: coarse)').matches || matchMedia('(pointer)').media === 'not all');
   MO.errors = [];
   window.addEventListener('error', (e) => { MO.errors.push(String(e.message || e)); });
 })();

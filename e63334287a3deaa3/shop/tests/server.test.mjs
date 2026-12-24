@@ -25,8 +25,10 @@ import { createRequire } from 'node:module';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const keys = await makeKeys();
-const FAKE_SK = 'sk_' + 'test_' + 'not-a-real-key', FAKE_WH = 'wh' + 'sec_' + 'not-a-real-secret';
+// Real payments by default (a made-up live key); TEST_ENV is the Stripe sandbox, where only captains can pay.
+const FAKE_SK = 'sk_' + 'live_' + 'not-a-real-key', FAKE_WH = 'wh' + 'sec_' + 'not-a-real-secret';
 const env = { STRIPE_SECRET_KEY: FAKE_SK, STRIPE_WEBHOOK_SECRET: FAKE_WH, FIREBASE_SERVICE_ACCOUNT: keys.serviceAccount };
+const TEST_ENV = Object.assign({}, env, { STRIPE_SECRET_KEY: 'sk_' + 'test_' + 'not-a-real-key' });
 const PRICES = {};
 Object.entries(CATALOG.EMERALDS).forEach(([k, e]) => { PRICES[k] = { id: 'price_' + k, unit_amount: e.cents, currency: 'usd', type: 'one_time', lookup_key: k }; });
 PRICES.boostball_flame = { id: 'price_bf', unit_amount: 299, currency: 'usd', type: 'one_time' };
@@ -62,10 +64,10 @@ const doc = (p) => { const d = W.fs.docs.get(p); return d ? plain(d.fields) : nu
 const bal = (uid) => doc('wallets/' + uid).balance;
 const ledger = (uid) => [...W.fs.docs.entries()].filter(([k, d]) => k.startsWith('ledger/') && plain(d.fields).uid === uid).map(([, d]) => plain(d.fields));
 // A signed webhook delivery. extra: more event fields (livemode, account, created); sig: a Stripe-Signature to send instead.
-async function event(s, type, secret, extra, sig) {
-  const raw = JSON.stringify(Object.assign({ id: 'evt_' + Math.random().toString(36).slice(2), type: type || 'checkout.session.completed', livemode: false, created: Math.floor(Date.now() / 1000), data: { object: s } }, extra || {}));
+async function event(s, type, secret, extra, sig, e) {
+  const raw = JSON.stringify(Object.assign({ id: 'evt_' + Math.random().toString(36).slice(2), type: type || 'checkout.session.completed', livemode: !e, created: Math.floor(Date.now() / 1000), data: { object: s } }, extra || {}));
   const request = new Request('https://ascoding11.com/api/stripe-webhook', { method: 'POST', headers: { 'Stripe-Signature': sig ? await sig(raw) : await stripeSig(raw, secret || FAKE_WH) }, body: raw });
-  const r = await webhook.onRequestPost({ request, env });
+  const r = await webhook.onRequestPost({ request, env: e || env });
   return { status: r.status, data: await r.json() };
 }
 const session = (o) => Object.assign({ id: 'cs_test_a1', mode: 'payment', payment_status: 'paid', amount_total: 99, currency: 'usd', client_reference_id: ALICE,
@@ -180,9 +182,9 @@ test('emerald checkout: consumable, captains only while closed, price checked, s
   CATALOG.PUBLIC = false;
 });
 
-// ---------- The existing item shop, unchanged ----------
+// ---------- The item shop ----------
 test('item shop: checkout, webhook grant, owned, already-owned refusal', async () => {
-  world();
+  world(); CATALOG.PUBLIC = true;
   const back = 'https://ascoding11.com/boostball/';
   const a = await call(checkout, 'POST', 'checkout', { as: ALICE, body: { sku: 'boostball_flame', back } });
   assert.equal(a.status, 200);
@@ -199,6 +201,7 @@ test('item shop: checkout, webhook grant, owned, already-owned refusal', async (
   const again = await call(checkout, 'POST', 'checkout', { as: ALICE, body: { sku: 'boostball_flame', back } });
   assert.equal(again.status, 409); assert.equal(again.data.owned, true);
   assert.equal(doc('wallets/' + ALICE), null, 'an item purchase never touches the wallet');
+  CATALOG.PUBLIC = false;
 });
 
 // ---------- The wallet endpoints ----------
@@ -210,10 +213,10 @@ test('sign-in: none, anonymous, and a non-captain while closed are refused', asy
   assert.equal(c.status, 403); assert.equal(c.data.reason, 'closed');
   assert.equal((await call(buy, 'POST', 'wallet/buy', { as: ALICE, body: { what: DROP } })).status, 403);
   const g = await call(wallet, 'GET', 'wallet', { as: CAP });
-  assert.equal(g.status, 200); assert.equal(g.data.captain, true); assert.equal(g.data.test, true);
+  assert.equal(g.status, 200); assert.equal(g.data.captain, true); assert.equal(g.data.test, false);
   assert.ok(!JSON.stringify(g.data).includes(FAKE_SK.slice(8)), 'the key is never sent');
-  const live = await call(wallet, 'GET', 'wallet', { as: CAP, env: Object.assign({}, env, { STRIPE_SECRET_KEY: 'sk_' + 'live_' + 'not-real' }) });
-  assert.equal(live.data.test, false);
+  const sandbox = await call(wallet, 'GET', 'wallet', { as: CAP, env: TEST_ENV });
+  assert.equal(sandbox.data.test, true);
 });
 test('buy: a drop costs its price, gives one item from its own pool and keeps the roll; one item on its own is never sold', async () => {
   world(); CATALOG.PUBLIC = true;
@@ -366,7 +369,9 @@ test('reroll: unused months never add up, and the next month brings exactly one'
   // Two sent at once: one is done.
   seed(BOB, { balance: 0, owned: own, rolls, rr: 0 }); W.fs.gate = 2;
   const two = await Promise.all([redo(BOB, rolls[0].i), redo(BOB, rolls[1].i)]);
-  assert.deepEqual(two.map(r => r.status).sort(), [200, 409]); assert.equal(Object.keys(doc('wallets/' + BOB).owned).length, 3);
+  assert.deepEqual(two.map(r => r.status).sort(), [200, 409]);
+  const got = two.find(r => r.status === 200).data.got.draws[0];   // (one of the other two he has may come: a duplicate)
+  assert.equal(Object.keys(doc('wallets/' + BOB).owned).length, got.dup ? 2 : 3); assert.ok(doc('wallets/' + BOB).owned[got.item]);
   // At the first moment of the next month (UTC) there is one again.
   const real = Date.now, t = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, 1);
   try {
@@ -558,22 +563,22 @@ test('live prices: saved only with the admin key\'s signature; replays, stale ch
   const t1 = Date.now() - 1000;
   const c1 = { k: 'prices', v: 1, t: t1, scale: 0.5, usd: { ['item:' + ITEM_RARE]: 4.99, 'pr:fairwild:xp1000': 6.99 } };
   const s1 = await signed(c1);
-  const p1 = await call(prices, 'POST', 'prices', { body: s1 });
+  const p1 = await call(prices, 'POST', 'prices', { as: CAP, body: s1 });
   assert.equal(p1.status, 200, JSON.stringify(p1.data)); assert.deepEqual(p1.data.prices, c1);
   assert.deepEqual(doc('prices/live'), { r: s1.r, sig: s1.sig, t: t1 }); assert.deepEqual(doc('prices_log/' + t1), { r: s1.r, sig: s1.sig, t: t1 });
   // The same signed text again (a replay from the public history): refused.
-  const again = await call(prices, 'POST', 'prices', { body: s1 });
+  const again = await call(prices, 'POST', 'prices', { as: CAP, body: s1 });
   assert.equal(again.status, 409); assert.equal(again.data.reason, 'stale');
   // Another key, a changed text under the old signature, or no signature: refused.
   const other = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
   for (const body of [await signed(Object.assign({}, c1, { t: t1 + 1 }), other), { r: s1.r.replace('"scale":0.5', '"scale":0.1').replace(String(t1), String(t1 + 1)), sig: s1.sig },
     { r: JSON.stringify(Object.assign({}, c1, { t: t1 + 1 })), sig: '' }, { r: s1.r }, { r: 5, sig: s1.sig }]) {
-    const r = await call(prices, 'POST', 'prices', { body });
+    const r = await call(prices, 'POST', 'prices', { as: CAP, body });
     assert.ok(r.status === 403 || r.status === 400, JSON.stringify(r.data)); assert.notEqual(r.data.ok, true);
   }
   // Signed more than 10 minutes from the server's clock: refused.
   for (const t of [Date.now() - 11 * 60000, Date.now() + 11 * 60000]) {
-    const r = await call(prices, 'POST', 'prices', { body: await signed({ k: 'prices', v: 1, t }) });
+    const r = await call(prices, 'POST', 'prices', { as: CAP, body: await signed({ k: 'prices', v: 1, t }) });
     assert.equal(r.status, 409); assert.equal(r.data.reason, 'clock');
   }
   // Junk, each refused with what is wrong, and nothing saved.
@@ -584,13 +589,13 @@ test('live prices: saved only with the admin key\'s signature; replays, stale ch
     { bench: { robux: [0, 4.99] } }, { bench: { robux: [400, 4.999] } }, { bench: { nope: [1, 1] } }, { extra: 1 }, { k: 'resets' }, { v: 2 },
     { usd: { 'ty:heartwood:nope': 1 } }, { usd: { 'ty:cash5': 500 } }, { usd: { 'ty:cash5': 0.001 } }, { usd: { 'pr:fairwild:nope': 0.99 } }, { usd: { 'pr:fairwild:xp1000': 7 } }, { usd: { other: 1 } }]) {
     resetLimits();
-    const r = await call(prices, 'POST', 'prices', { body: await signed(Object.assign({ k: 'prices', v: 1, t: t2 }, o)) });
+    const r = await call(prices, 'POST', 'prices', { as: CAP, body: await signed(Object.assign({ k: 'prices', v: 1, t: t2 }, o)) });
     assert.equal(r.status, 400, JSON.stringify(o)); assert.equal(r.data.reason, 'bad'); assert.ok(r.data.error.length > 5);
   }
   assert.deepEqual(doc('prices/live').t, t1);
   // A second save, then the history: newest first, each with its changes.
   const c2 = { k: 'prices', v: 1, t: t2, rows: { 'locker:skin': [300, 500, 800, 1100, 1700], 'boostball:decal': [100, 200, 400, 800, 2500] }, bench: { robux: [400, 3.99] }, usd: { 'ty:heartwood:x2': 3.49, 'ty:cash5': 0.15 } };
-  const p2 = await call(prices, 'POST', 'prices', { body: await signed(c2) });
+  const p2 = await call(prices, 'POST', 'prices', { as: CAP, body: await signed(c2) });
   assert.equal(p2.status, 200, JSON.stringify(p2.data));
   const g = await call(prices, 'GET', 'prices?log=1');
   assert.deepEqual(g.data.prices, c2); assert.equal(g.data.t, t2);
@@ -599,18 +604,18 @@ test('live prices: saved only with the admin key\'s signature; replays, stale ch
   // never quietly undoes the other's. With the base in force it goes through.
   resetLimits();
   const c3 = { k: 'prices', v: 1, t: t2 + 100, scale: 2 };
-  const st3 = await call(prices, 'POST', 'prices', { body: Object.assign(await signed(c3), { base: t1 }) });
+  const st3 = await call(prices, 'POST', 'prices', { as: CAP, body: Object.assign(await signed(c3), { base: t1 }) });
   assert.equal(st3.status, 409); assert.equal(st3.data.reason, 'stale'); assert.equal(doc('prices/live').t, t2);
-  for (const base of [-1, 1.5, '0', null]) assert.equal((await call(prices, 'POST', 'prices', { body: Object.assign(await signed(c3), { base }) })).status, 400, String(base));
-  const ok3 = await call(prices, 'POST', 'prices', { body: Object.assign(await signed(c3), { base: t2 }) });
+  for (const base of [-1, 1.5, '0', null]) assert.equal((await call(prices, 'POST', 'prices', { as: CAP, body: Object.assign(await signed(c3), { base }) })).status, 400, String(base));
+  const ok3 = await call(prices, 'POST', 'prices', { as: CAP, body: Object.assign(await signed(c3), { base: t2 }) });
   assert.equal(ok3.status, 200, JSON.stringify(ok3.data)); assert.equal(doc('prices/live').t, t2 + 100);
   // A stored change whose signature doesn't check is ignored: nobody but the admin key sets prices, even with write access.
   W.fs.docs.set('prices/live', { fields: encFields({ r: JSON.stringify({ k: 'prices', v: 1, t: t2 + 5, scale: 0.1 }), sig: s1.sig, t: t2 + 5 }), v: 50 });
   assert.equal((await call(prices, 'GET', 'prices')).data.prices, null);
   // A body that is too big, or not JSON.
-  const big = await call(prices, 'POST', 'prices', { body: { r: 'x'.repeat(140000), sig: 'a' } });
+  const big = await call(prices, 'POST', 'prices', { as: CAP, body: { r: 'x'.repeat(140000), sig: 'a' } });
   assert.equal(big.status, 413);
-  const req = new Request('https://ascoding11.com/api/prices', { method: 'POST', headers: { Origin: 'https://ascoding11.github.io', 'Content-Type': 'application/json' }, body: '{nope' });
+  const req = new Request('https://ascoding11.com/api/prices', { method: 'POST', headers: { Origin: 'https://ascoding11.github.io', 'Content-Type': 'application/json', Authorization: 'Bearer ' + await keys.token(CAP) }, body: '{nope' });
   assert.equal((await prices.onRequestPost({ request: req, env })).status, 400);
   // CORS: the site's own origins only.
   const opt = prices.onRequestOptions({ request: new Request('https://ascoding11.com/api/prices', { method: 'OPTIONS', headers: { Origin: 'https://evil.example' } }), env });
@@ -622,7 +627,7 @@ test('live prices: the wallet charges them, sends them with its state, and never
   // Boostball's rows doubled and 2048's cut to a tenth: their drops follow.
   const rows = {}; CATALOG.PRICING.ROWS.forEach(r => { if (r[0] === 'boostball') rows[r[0] + ':' + r[1]] = r[3].map(a => a * 3); if (r[0] === 'chromaflage' || r[0] === 'tumble-trials') rows[r[0] + ':' + r[1]] = r[3].map(a => Math.max(0.01, Math.round(a * 10) / 100)); });
   const O = { k: 'prices', v: 1, t: Date.now() - 1000, rows, usd: { 'ty:heartwood:x2': 0.5, 'ty:cash5': 1.99 } }, LOW = 'drop:tumble-trials';
-  assert.equal((await call(prices, 'POST', 'prices', { body: await signed(O) })).status, 200);
+  assert.equal((await call(prices, 'POST', 'prices', { as: CAP, body: await signed(O) })).status, 200);
   const NEW = dropCost(O, DROPS[DROP]), CHEAP = dropCost(O, DROPS[LOW]);
   assert.ok(NEW > D && CHEAP < price(LOW), NEW + ' ' + D + ' ' + CHEAP + ' ' + price(LOW));
   const w = await call(wallet, 'GET', 'wallet', { as: ALICE });
@@ -656,7 +661,7 @@ test('live prices: the wallet charges them, sends them with its state, and never
   const cg = await call(gift, 'POST', 'wallet/gift', { as: CAP, body: { what: DROP, to: BOB, toName: 'Bob', fromName: 'Cap', expect: 1 } });
   assert.equal(cg.status, 200, JSON.stringify(cg.data)); assert.equal(cg.data.spent, 0);
   // Back to the code's prices: an empty change.
-  assert.equal((await call(prices, 'POST', 'prices', { body: await signed({ k: 'prices', v: 1, t: Date.now() }) })).status, 200);
+  assert.equal((await call(prices, 'POST', 'prices', { as: CAP, body: await signed({ k: 'prices', v: 1, t: Date.now() }) })).status, 200);
   const w2 = await call(wallet, 'GET', 'wallet', { as: BOB });
   assert.deepEqual(w2.data.prices, { k: 'prices', v: 1, t: JSON.parse(doc('prices/live').r).t });
   const d = await call(buy, 'POST', 'wallet/buy', { as: ALICE, body: { what: DROP, expect: D } });
@@ -681,8 +686,8 @@ test('catalogue check: passes in sync, fails when cosmetics.js, wallet.js, miles
     ['e63334287a3deaa3/wallet.js', 'enabled: false,', 'enabled: true,'], ['e63334287a3deaa3/miles.js', "'6QQvFAzdtMeJdAUSPwHd6v2zaDk1',", "'6QQvFAzdtMeJdAUSPwHd6v2zaDk1', 'someoneElse12345',"],
     ['functions/_catalog.js', '"CHEST_PRICE": 71', '"CHEST_PRICE": 1'], ['namefilter.js', "'shx'].map(rot)", "'shx', 'tbbsl'].map(rot)"],
     ['functions/_namefilter.js', '"shpx",', ''], ['e63334287a3deaa3/tycoon-shop.js', "name: 'Auto-Run', rbx: 299", "name: 'Auto-Run', rbx: 199"],
-    ['e63334287a3deaa3/shop/catalog/trivium.js', "game: 'trivium', name: 'Trivium'", "game: 'trivium', live: true, name: 'Trivium'"],
-    ['e63334287a3deaa3/shop/catalog/trivium.js', 'avatar: [0.99, 1.49, 1.99, 2.99, 4.99]', 'avatar: [0.99, 1.49, 1.99, 2.99, 5.99]'],
+    ['e63334287a3deaa3/shop/catalog/quizstream.js', "game: 'quizstream', name: 'Quizstream'", "game: 'quizstream', live: true, name: 'Quizstream'"],
+    ['e63334287a3deaa3/shop/catalog/quizstream.js', 'livery: [0.49, 0.99, 1.49, 1.99, 2.99]', 'livery: [0.49, 0.99, 1.49, 1.99, 3.99]'],
     ['e63334287a3deaa3/shop/catalog/fairwild.js', "name: '1,000 XP', price: 750", "name: '1,000 XP', price: 950"],
     ['e63334287a3deaa3/shop/catalog/fairwild.js', "name: '3,000 XP', price: 1900 }", "name: '3,000 XP', price: 1900, live: true }"],
     ['e63334287a3deaa3/fairwild/index.html', 'const XP_PACKS = { enabled: false,', 'const XP_PACKS = { enabled: true,'],
@@ -721,9 +726,9 @@ test('attack: test-mode event while a live key is set (and the other way round) 
   };
   const a = await req(session({ id: 'cs_test_m1' }), { livemode: false }, live);
   assert.equal(a.status, 200); assert.equal(a.data.unclaimed, 'mode');
-  const b = await req(session({ id: 'cs_live_m2' }), { livemode: true }, env);
+  const b = await req(session({ id: 'cs_live_m2' }), { livemode: true }, TEST_ENV);
   assert.equal(b.data.unclaimed, 'mode');
-  const c = await req(session({ id: 'cs_test_m3' }), {}, env);   // no livemode at all
+  const c = await req(session({ id: 'cs_test_m3' }), {}, TEST_ENV);   // no livemode at all
   assert.equal(c.data.unclaimed, 'mode');
   assert.equal(doc('wallets/' + ALICE), null);
   assert.equal(doc('orders/cs_test_m1').status, 'unclaimed'); assert.equal(doc('orders/cs_test_m1').reason, 'mode');
@@ -811,12 +816,10 @@ test('refund: partial refunds take back their share (rounded up); a refund befor
   assert.equal(doc('orders/cs_test_p2').status, 'reversed');
   const late = await event(s2);
   assert.equal(late.data.already, true); assert.equal(doc('wallets/' + BOB), null, 'never credited');
-  // not one of ours: an item session, or an unknown payment intent
-  W.st.paid.push(session({ id: 'cs_test_item9', payment_intent: 'pi_item9', amount_total: 299, metadata: { uid: BOB, sku: 'boostball_flame' } }));
-  assert.equal((await event(charge('pi_item9', 299, 299), 'charge.refunded')).data.skipped, 'not an emerald pack');
+  // not one of ours: an unknown payment intent (items have their own test below)
   assert.equal((await event(charge('pi_nobody', 99, 99), 'charge.refunded')).data.skipped, 'not an emerald pack');
   // the mode check applies to refunds too
-  assert.equal((await event(charge('pi_p1', 999, 999), 'charge.refunded', null, { livemode: true })).data.ignored, 'mode');
+  assert.equal((await event(charge('pi_p1', 999, 999), 'charge.refunded', null, { livemode: false })).data.ignored, 'mode');
 });
 test('chargeback: dispute takes everything back, won gives it back, lost keeps it taken; out of order is safe', async () => {
   world();
@@ -838,6 +841,83 @@ test('chargeback: dispute takes everything back, won gives it back, lost keeps i
   assert.equal(bal(BOB), 0); assert.equal(doc('orders/cs_test_d2').clawed, 119);
   const rev = ledger(ALICE).filter(l => l.kind === 'reversal').map(l => l.d);
   assert.deepEqual(rev, [-half, -(full - half), full - half]);
+});
+// ---------- Holes closed in the December 2026 wallet check ----------
+const itemPaid = (id, pi, uid, o) => { const s = session(Object.assign({ id, payment_intent: pi, amount_total: 299, client_reference_id: uid, metadata: { uid, sku: 'boostball_flame' } }, o || {})); W.st.paid.push(s); return s; };
+const items = (uid) => Object.keys((doc('entitlements/' + uid) || {}).items || {});
+test('attack: free test cards: with a test key only captains can start a Checkout or be credited, even with the shop open', async () => {
+  world(); CATALOG.PUBLIC = true;
+  const back = 'https://ascoding11.com/e63334287a3deaa3/shop/';
+  for (const sku of ['emeralds_4000', 'boostball_flame']) {
+    const r = await call(checkout, 'POST', 'checkout', { as: ALICE, env: TEST_ENV, body: { sku, back } });
+    assert.equal(r.status, 403, sku); assert.equal(r.data.reason, 'closed');
+    assert.equal((await call(checkout, 'POST', 'checkout', { as: CAP, env: TEST_ENV, body: { sku, back } })).status, 200, 'a captain can still test ' + sku);
+  }
+  // A Checkout page opened before this check, or while the key was being swapped, credits nobody either.
+  const a = await event(paidSession('cs_test_free1', 'pi_free1', 'emeralds_4000', ALICE), null, null, null, null, TEST_ENV);
+  const b = await event(itemPaid('cs_test_free2', 'pi_free2', ALICE), null, null, null, null, TEST_ENV);
+  assert.equal(a.data.unclaimed, 'test payment'); assert.equal(b.data.unclaimed, 'test payment');
+  assert.equal(doc('wallets/' + ALICE), null); assert.equal(doc('entitlements/' + ALICE), null);
+  assert.equal(doc('orders/cs_test_free1').status, 'unclaimed');
+  await event(paidSession('cs_test_free3', 'pi_free3', 'emeralds_7', CAP), null, null, null, null, TEST_ENV);
+  assert.equal(bal(CAP), 119, 'the captains\' test purchase works'); assert.equal(doc('orders/cs_test_free3').livemode, false);
+  CATALOG.PUBLIC = false;
+});
+test('attack: the item shop is shut while the shop is closed; checkout is limited and takes no junk', async () => {
+  world(); CATALOG.PUBLIC = false;
+  const back = 'https://ascoding11.com/boostball/';
+  assert.equal((await call(checkout, 'POST', 'checkout', { as: ALICE, body: { sku: 'boostball_flame', back } })).status, 403);
+  assert.equal(W.st.calls, 0, 'Stripe is never asked');
+  assert.equal((await call(checkout, 'POST', 'checkout', { as: CAP, body: { sku: 'boostball_flame', back, x: 'y'.repeat(5000) } })).status, 413);
+  assert.equal((await call(checkout, 'POST', 'checkout', { as: CAP, body: null })).status, 400);
+  let last; for (let i = 0; i < 20; i++) last = await call(checkout, 'POST', 'checkout', { as: CAP, body: { sku: 'emeralds_7', back } });
+  assert.equal(last.status, 429);
+});
+test('attack: buy an item, get the money back, keep the item: a refund or chargeback takes it away', async () => {
+  world();
+  const s = itemPaid('cs_item1', 'pi_i1', ALICE);
+  await event(s); assert.deepEqual(items(ALICE), ['boostball_flame']); assert.equal(doc('orders/cs_item1').status, 'credited');
+  W.fs.docs.get('entitlements/' + ALICE).fields.items.mapValue.fields.other_item = { integerValue: '5' };
+  await event(charge('pi_i1', 100, 299), 'charge.refunded');
+  assert.equal(items(ALICE).length, 2, 'a partial refund leaves it'); assert.equal(doc('orders/cs_item1').status, 'partly-refunded');
+  await event(charge('pi_i1', 299, 299), 'charge.refunded');
+  assert.deepEqual(items(ALICE), ['other_item'], 'only the refunded item goes'); assert.equal(doc('orders/cs_item1').status, 'refunded');
+  assert.equal((await event(s)).data.already, true); assert.deepEqual(items(ALICE), ['other_item'], 'the purchase event sent again gives nothing back');
+  // chargeback: taken, back when won, taken when lost; repeats and late events change nothing
+  const t = Math.floor(Date.now() / 1000), d = (st, type, at) => event(dispute('pi_i2', st, 299), 'charge.dispute.' + type, null, { created: at });
+  await event(itemPaid('cs_item2', 'pi_i2', BOB));
+  await d('needs_response', 'created', t); await d('needs_response', 'created', t); assert.deepEqual(items(BOB), []); assert.equal(doc('orders/cs_item2').status, 'disputed');
+  await d('won', 'closed', t + 9); assert.deepEqual(items(BOB), ['boostball_flame']);
+  await d('needs_response', 'created', t); assert.deepEqual(items(BOB), ['boostball_flame'], 'late');
+  await d('lost', 'closed', t + 20); assert.deepEqual(items(BOB), []);
+});
+test('items: refunded before the purchase arrives is never given; paid twice gives once and refunding the second keeps it; an old order still reverses', async () => {
+  world();
+  const early = itemPaid('cs_item3', 'pi_i3', ALICE);
+  await event(charge('pi_i3', 299, 299), 'charge.refunded');
+  assert.equal((await event(early)).data.already, true); assert.deepEqual(items(ALICE), []);
+  await event(itemPaid('cs_item4', 'pi_i4', BOB)); const two = await event(itemPaid('cs_item5', 'pi_i5', BOB));
+  assert.equal(two.data.duplicate, 'boostball_flame'); assert.equal(doc('orders/cs_item5').status, 'duplicate');
+  await event(charge('pi_i5', 299, 299), 'charge.refunded'); assert.deepEqual(items(BOB), ['boostball_flame']);
+  // written before orders had a status
+  W.fs.docs.set('orders/cs_item6', { fields: encFields({ uid: CAP, sku: 'boostball_flame', amount: 299, currency: 'usd', email: '', created: 5 }), v: 1 });
+  W.fs.docs.set('entitlements/' + CAP, { fields: encFields({ items: { boostball_flame: 5 } }), v: 1 }); itemPaid('cs_item6', 'pi_i6', CAP);
+  await event(charge('pi_i6', 299, 299), 'charge.refunded'); assert.deepEqual(items(CAP), []);
+  // the same purchase event twice at once gives it once
+  world(); const s7 = itemPaid('cs_item7', 'pi_i7', ALICE); W.fs.gate = 2;
+  const both = await Promise.all([event(s7), event(s7)]);
+  assert.equal(both.filter(r => r.data.granted).length, 1); assert.equal(both.filter(r => r.data.already).length, 1);
+});
+test('attack: the admin key alone can\'t change a price: a captain\'s Google sign-in is needed as well', async () => {
+  world(); const body = await signed({ k: 'prices', v: 1, t: Date.now(), scale: 0.1 });
+  for (const [o, status, reason] of [[{}, 401, 'signin'], [{ as: CAP, provider: 'anonymous' }, 401, 'signin'], [{ as: ALICE }, 403, 'captain']]) {
+    const r = await call(prices, 'POST', 'prices', Object.assign({ body }, o));
+    assert.equal(r.status, status); assert.equal(r.data.reason, reason);
+  }
+  assert.equal(doc('prices/live'), null);
+  const wrong = await call(prices, 'POST', 'prices', { as: CAP, body: Object.assign({}, body, { sig: 'AAAA' }) });
+  assert.equal(wrong.data.reason, 'signature', 'and the sign-in alone can\'t either');
+  assert.equal((await call(prices, 'POST', 'prices', { as: CAP, body })).status, 200);
 });
 test('attack: captain free gifts pay no duplicate refunds', async () => {
   world(); CATALOG.PUBLIC = true;
@@ -1067,6 +1147,7 @@ const TYP = (g, id) => CATALOG.TYCOON.PASSES[g][id].price, TYQ = (id) => CATALOG
 test('tycoon: the catalogue matches tycoon-shop.js, in whole emeralds or whole mangos', async () => {
   assert.deepEqual(Object.keys(CATALOG.TYCOON.GAMES), ['heartwood', 'motherlode', 'gearhead']);
   assert.equal(TYP('heartwood', 'x2'), 24 * 17); assert.equal(TYQ('cash60'), 13 * 17);   // 449 and 249 Robux, 40% off: $3.36, $1.86
+  for (const g of ['heartwood', 'motherlode', 'gearhead']) assert.equal(TYP(g, 'offline'), 21 * 17); assert.equal(TYP('gearhead', 'vip'), 11 * 17); assert.equal(TYP('motherlode', 'lift'), 8 * 17);   // $2.99, $1.49, $1.12 (owner decision, 24 December 2026)
   assert.equal(TYP('motherlode', 'crew1'), 89); assert.equal(TYQ('cash5'), 23);    // 99 Robux $0.74; 25 Robux $0.19: under $0.99, whole mangos
   assert.equal(TYQ('boost10'), 44);
   for (const g of Object.keys(CATALOG.TYCOON.PASSES)) for (const [id, p] of Object.entries(CATALOG.TYCOON.PASSES[g])) {

@@ -473,7 +473,8 @@
   // ------------------------------------------------------------------ the material: one for every plant
   // Cheap diffuse shading (three's Lambert) with what leaves need on top: the pictures' own normals, a waxy glint, the sun
   // coming through from behind, coverage kept up as the pictures shrink, wind, and a dissolve for whatever hangs right in
-  // front of the camera or between it and the player (uFoc: where the player is, seen from the camera)
+  // front of the camera or between it and the player (uFoc: where the player is, seen from the camera); while you aim, also
+  // for what hangs near by round the middle of the view (uAim): from behind a lemon tree's planter its crown was all you saw
   var WIND = [
     'attribute vec4 aFx; attribute vec4 aCol; uniform float uWind;',
     'vec3 plantWind(vec3 p, mat4 im) {',
@@ -484,17 +485,17 @@
     '}'
   ].join('\n');
   var BODY = ['#include <begin_vertex>', '#ifdef USE_INSTANCING', ' transformed = plantWind(position, instanceMatrix);', '#endif', 'vPuv = uv; vFx = vec3(aFx.z * 255.0, aFx.w, aCol.a);'].join('\n');
-  F.focU = { value: new T.Vector4(0, 0, -3, 0) };
+  F.focU = { value: new T.Vector4(0, 0, -3, 0) }; F.aimU = { value: 0 };
   function material() {
     var low = RP.R.qname === 'low', S = RP.Scans, uA = { value: texA }, uN = { value: texN };
     var m = F.mat = new T.MeshLambertMaterial({ side: T.DoubleSide, alphaTest: 0.4 });
     if (RP.R.q.msaa) m.alphaToCoverage = true;
     var mb = S.L[S.id.bark], mp = S.L[S.id.palmbark], mn = S.L[S.id.pinebark], v3 = function (l) { return 'vec3(' + l.slice(2, 5).map(function (x) { return x.toFixed(4); }).join(', ') + ')'; };
     m.onBeforeCompile = function (sh) {
-      sh.uniforms.uWind = RP.windU; sh.uniforms.tLeaf = uA; sh.uniforms.tLeafN = uN; sh.uniforms.uSA = S.uSA; sh.uniforms.uSB = S.uSB; sh.uniforms.uFoc = F.focU;
+      sh.uniforms.uWind = RP.windU; sh.uniforms.tLeaf = uA; sh.uniforms.tLeafN = uN; sh.uniforms.uSA = S.uSA; sh.uniforms.uSB = S.uSB; sh.uniforms.uFoc = F.focU; sh.uniforms.uAim = F.aimU;
       sh.vertexShader = WIND + '\nvarying vec3 vPcol; varying vec2 vPuv; varying vec3 vFx;\n' + sh.vertexShader.replace('#include <begin_vertex>', BODY + '\nvPcol = aCol.rgb * aCol.rgb * 2.0;');
       sh.fragmentShader = [
-        'varying vec3 vPcol; varying vec2 vPuv; varying vec3 vFx; uniform sampler2D tLeaf; uniform vec4 uFoc;', low ? '' : '#define PLANT_N\nuniform sampler2D tLeafN;', S.glsl(),
+        'varying vec3 vPcol; varying vec2 vPuv; varying vec3 vFx; uniform sampler2D tLeaf; uniform vec4 uFoc; uniform float uAim;', low ? '' : '#define PLANT_N\nuniform sampler2D tLeafN;', S.glsl(),
         'vec3 pBump(vec3 N, vec2 t, vec2 uv, vec3 P) {',
         '  vec3 q0 = dFdx(P), q1 = dFdy(P); vec2 s0 = dFdx(uv), s1 = dFdy(uv); vec3 q1p = cross(q1, N), q0p = cross(N, q0);',
         '  vec3 A = q1p * s0.x + q0p * s1.x, B = q1p * s0.y + q0p * s1.y; float d = max(dot(A, A), dot(B, B)); float k = d == 0.0 ? 0.0 : inversesqrt(d);',
@@ -511,7 +512,7 @@
           '    if (vFx.z < 0.1) { vec2 ce = floor(vPuv * ' + (low ? '1024.0' : '2048.0') + ' * exp2(-ceil(mp))); diffuseColor.a = step(mix(0.4, 0.1 + 0.8 * fract(52.9829189 * fract(dot(ce, vec2(0.06711056, 0.00583715)))), min(1.0, mp * 0.5)), lf.a); } }',
           // a card seen nearly edge on shows nothing: it would be a blade sticking out of the crown
           '  if (pK < 0.5 && vFx.z > 0.2) { vec3 gn = cross(dFdx(vViewPosition), dFdy(vViewPosition)); diffuseColor.a *= smoothstep(0.1, 0.34, abs(dot(gn, vViewPosition)) / max(1e-12, length(gn) * length(vViewPosition))); }',
-          '  diffuseColor.rgb *= lf.rgb * vPcol;',
+          '  diffuseColor.rgb *= lf.rgb * vPcol' + (low ? ' * 0.8' : '') + ';',   // (on Low the leaves of a crown don't shade each other: no sharp shadows, no contact shading)
           '  #ifdef PLANT_N', '  pT = (textureGrad(tLeafN, vPuv, pX, pY).xy * 2.0 - 1.0) * 0.8;', '  #endif',
           '} else if (pK < 3.5 || pK > 4.5) {',
           '  vec3 bu = vec3(vPuv, pK < 2.5 ? SCAN_bark : pK < 3.5 ? SCAN_palmbark : SCAN_pinebark); vec4 bk = textureGrad(uSA, bu, pX, pY);',
@@ -521,6 +522,7 @@
           // the dissolve near the camera and across the line to the player
           'if (pK < 1.5 || vPuv.x < -0.5) { vec3 fp = -vViewPosition; float fd = length(fp), ft = dot(fp, uFoc.xyz) / max(dot(uFoc.xyz, uFoc.xyz), 1e-3), fk = smoothstep(0.9, 2.4, fd);',
           '  if (ft < 0.9) fk = min(fk, mix(1.0, smoothstep(0.35, 0.95, length(fp - uFoc.xyz * clamp(ft, 0.0, 1.0))), uFoc.w));',
+          '  if (uAim > 0.0) fk = min(fk, mix(1.0, max(smoothstep(0.08, 0.27, length(fp.xy) / max(0.1, -fp.z)), smoothstep(6.0, 11.0, fd)), uAim));',
           '  if (fk < 1.0 && fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) > fk - 0.001) discard; }'
         ].join('\n'))
         .replace('#include <normal_fragment_maps>', [
@@ -538,7 +540,7 @@
           '#endif'
         ].join('\n'));
     };
-    m.customProgramCacheKey = function () { return 'plant4' + (low ? 'L' : ''); };
+    m.customProgramCacheKey = function () { return 'plant6' + (low ? 'L' : ''); };
     var d = F.depth = new T.MeshDepthMaterial({ side: T.DoubleSide });
     d.onBeforeCompile = function (sh) {
       sh.uniforms.uWind = RP.windU; sh.uniforms.tLeaf = uA;
@@ -587,7 +589,7 @@
       var l = Q[kind], n = l.k.length, K = KIND[kind], order = new Uint32Array(n), key = new Int32Array(n), i, j;
       for (i = 0; i < n; i++) { order[i] = i; key[i] = (Math.floor(l.r[i * 6] / CS) + 400) * 1000 + Math.floor(l.r[i * 6 + 2] / CS) + 400; }
       order = Array.prototype.slice.call(order).sort(function (a, b) { return key[a] - key[b]; });
-      var g = { kind: kind, n: n, r: new Float32Array(n * 6), c: new Float32Array(n * 3), k: new Float32Array(n), m: l.m ? new Float32Array(n * 9) : null, lod: new Int8Array(n).fill(-1), T: dist[K[0]], rad: K[1], cy: K[2], mesh: [], cnt: [0, 0, 0, 0], sh: null, scnt: 0, far: 0, back: K[0] === 'face' }, gi = G.length, last = -1, cell = null;
+      var g = { kind: kind, n: n, r: new Float32Array(n * 6), c: new Float32Array(n * 3), k: new Float32Array(n), m: l.m ? new Float32Array(n * 9) : null, lod: new Int8Array(n).fill(-1), T: dist[K[0]], rad: K[1], cy: K[2], mesh: [], cnt: [0, 0, 0, 0], d: [0, 0, 0, 0], sh: null, scnt: 0, far: 0, back: K[0] === 'face' }, gi = G.length, last = -1, cell = null;
       for (i = 0; i < n; i++) {
         var o = order[i]; for (j = 0; j < 6; j++) g.r[i * 6 + j] = l.r[o * 6 + j]; for (j = 0; j < 3; j++) g.c[i * 3 + j] = l.c[o * 3 + j]; g.k[i] = l.k[o]; if (l.m) for (j = 0; j < 9; j++) g.m[i * 9 + j] = l.m[o * 9 + j];
         if (key[o] !== last) { last = key[o]; cell = map[last]; if (!cell) { cell = map[last] = { x0: Math.floor(l.r[o * 6] / CS) * CS, z0: Math.floor(l.r[o * 6 + 2] / CS) * CS, y0: 1e9, y1: -1e9, rg: [], d: 0 }; cells.push(cell); } cell.rg.push(gi, i, i); }
@@ -598,18 +600,17 @@
       for (j = 0; j < 4; j++) { if (g.T[j] === (j ? g.T[j - 1] : 0)) { g.mesh.push(null); continue; }   // (a level that is never used)
          g.mesh.push(instanced(MODEL[kind](j), false, K[4] && K[4]())); }
       if (shadow && K[3] >= 0) { g.sh = instanced(g.mesh[K[3]].geometry, true, K[4] && K[4]()); g.sh.castShadow = true; }
-      if (R.q.wide && /tree|bush|face|stone/.test(K[0])) { g.wd = instanced(g.mesh[3].geometry, true, K[4] && K[4]()); g.wd.castShadow = true; g.wd.layers.set(1); }   // the sun's wide map
     });
     cells.forEach(function (c) { c.r = Math.sqrt(CS * CS / 2 + (c.y1 - c.y0) * (c.y1 - c.y0) / 4) + 2; c.cx = c.x0 + CS / 2; c.cy = (c.y0 + c.y1) / 2; c.cz = c.z0 + CS / 2; });
     Q = {}; ready = true; S.x = 1e9;
   };
   function nothing(r, s, c, g, m) { this._n = this.count; this.count = 0; }
   function again() { this.count = this._n; }
-  function instanced(geo, shadowOnly, mat) {
+  function instanced(geo, shadowOnly, mat, scene) {
     var m = new T.InstancedMesh(geo, mat || F.mat, 32); m.instanceMatrix.setUsage(T.DynamicDrawUsage); m.instanceColor = new T.InstancedBufferAttribute(new Float32Array(32 * 3), 3); m.instanceColor.setUsage(T.DynamicDrawUsage);
-    m.frustumCulled = false; m.matrixAutoUpdate = false; m.castShadow = false; m.receiveShadow = !shadowOnly && (RP.R.q.shadow > 0 || !!RP.R.q.wide); m.count = 0; m.visible = false; m.userData.cap = 32; if (mat) m.renderOrder = -1; else m.customDepthMaterial = F.depth;   // (rocks hide much of the ground behind them: drawn first)
+    m.frustumCulled = false; m.matrixAutoUpdate = false; m.castShadow = false; m.receiveShadow = !shadowOnly && RP.R.q.shadow > 0; m.count = 0; m.visible = false; m.userData.cap = 32; if (mat) m.renderOrder = -1; else m.customDepthMaterial = F.depth;   // (rocks hide much of what is behind them: drawn before the plants and the ground's colours, see sent)
     if (shadowOnly) { m.onBeforeRender = nothing; m.onAfterRender = again; }   // drawn into the shadow map only
-    RP.R.scene.add(m); return m;
+    (scene || RP.R.scene).add(m); return m;
   }
   function room(m, n) {
     if (n <= m.userData.cap) return;
@@ -637,6 +638,7 @@
     if (!ready) return;
     var P = RP.G && RP.G.player, R = RP.R, f = F.focU.value;
     cam.updateMatrixWorld();
+    F.aimU.value = P && P.pos && RP.G.mission ? P.aimW || 0 : 0;
     if (P && P.pos && RP.G.mission) { _fo.set(P.pos.x, P.pos.y + 1.25, P.pos.z).applyMatrix4(cam.matrixWorldInverse); f.set(_fo.x, _fo.y, _fo.z, _fo.z < -0.6 && _fo.z > -9 ? 1 : 0); } else f.w = 0;
     cam.getWorldDirection(_fw);
     var cx = cam.position.x, cy = cam.position.y, cz = cam.position.z, dx = cx - S.x, dy = cy - S.y, dz = cz - S.z;
@@ -669,11 +671,11 @@
           if (g.back) { var w = g.m, z = j * 9; if (dx * w[z + 6] + dy * w[z + 7] + dz * w[z + 8] > away * d * s * s) continue; }   // set in a slope that faces away
           if (one) { var rad = g.rad * s, out = false; for (var u = 0; u < 4; u++) { q = pl[u]; if (q.normal.x * px + q.normal.y * py + q.normal.z * pz + q.constant < -rad) { out = true; break; } } if (out) continue; }
           if (pn + 2 > pick.length) { var np = new Int32Array(pick.length * 2); np.set(pick); pick = np; }
-          pick[pn++] = j; pick[pn++] = gi * 4 + L; g.cnt[L]++;
+          pick[pn++] = j; pick[pn++] = gi * 4 + L; if (!g.cnt[L]++ || d * s < g.d[L]) g.d[L] = d * s;
         }
       }
     }
-    for (i = 0; i < G.length; i++) { g = G[i]; for (j = 0; j < 4; j++) if (g.mesh[j]) { room(g.mesh[j], g.cnt[j]); sent(g.mesh[j], g.cnt[j]); g.cnt[j] = 0; } }
+    for (i = 0; i < G.length; i++) { g = G[i]; for (j = 0; j < 4; j++) if (g.mesh[j]) { room(g.mesh[j], g.cnt[j]); sent(g.mesh[j], g.cnt[j]); if (g.mesh[j].renderOrder < 0) g.mesh[j].renderOrder = -1 - 1 / (1 + g.d[j]); g.cnt[j] = 0; } }   // (of the rocks, the kind with the nearest one first)
     for (i = 0; i < pn; i += 2) { g = G[pick[i + 1] >> 2]; j = pick[i + 1] & 3; write(g, pick[i], g.mesh[j], g.cnt[j]++); }
     F.drawn = pn / 2;
     if (!shadow) return;
@@ -696,17 +698,24 @@
     for (i = 0; i < G.length; i++) { g = G[i]; if (g.sh) { room(g.sh, g.scnt); sent(g.sh, g.scnt); g.scnt = 0; } }
     for (i = 0; i < pn; i += 2) { g = G[pick[i + 1]]; write(g, pick[i], g.sh, g.scnt++); }
   };
-  // the sun's wide shadow map moves (R.followSun): list what stands in it. ax, ay: its axes, a, b its middle along them, X, Y half its sides
-  F.wideSun = function (ax, ay, a, b, X, Y) {
-    if (!ready) return;
-    var i, h, j, c, g, r, n = 0; pn = 0;
+  // What throws shadows into the sun's map (sunmap.js): trees, bushes and rocks in their coarsest shape, rocks in the material `solid`.
+  // F.cast lists those whose shadow touches the square x0..x1, z0..z1 of it (K = kx, kz, m metres to a dot)
+  F.casters = function (scene, solid) {
+    G.forEach(function (g) {
+      var K = KIND[g.kind], m = g.mesh.filter(Boolean).pop(); if (!m || !/tree|bush|face|stone/.test(K[0])) return;
+      g.wd = instanced(m.geometry, false, K[4] ? solid : F.depth, scene);
+    });
+  };
+  F.cast = function (x0, z0, x1, z1, kx, kz, m) {
+    var i, h, j, c, g, r, y, e, sx = Math.sqrt(1 + kx * kx), sz = Math.sqrt(1 + kz * kz), least = Math.max(0.8, m * 1.3); pn = 0;
     for (i = 0; i < G.length; i++) G[i].scnt = 0;
     for (i = 0; i < cells.length; i++) {
-      c = cells[i]; if (Math.abs(c.cx * ax.x + c.cz * ax.z - a) > X + c.r || Math.abs(c.cx * ay.x + c.cy * ay.y + c.cz * ay.z - b) > Y + c.r) continue;
+      c = cells[i]; if (c.x0 - 6 - Math.max(kx * c.y0, kx * c.y1) > x1 || c.x0 + CS + 6 - Math.min(kx * c.y0, kx * c.y1) < x0 || c.z0 - 6 - Math.max(kz * c.y0, kz * c.y1) > z1 || c.z0 + CS + 6 - Math.min(kz * c.y0, kz * c.y1) < z0) continue;
       for (h = 0; h < c.rg.length; h += 3) {
         g = G[c.rg[h]]; if (!g.wd) continue; r = g.r;
         for (j = c.rg[h + 1]; j < c.rg[h + 2]; j++) {
-          if (g.rad * g.k[j] < 0.8) continue;   // too small to throw a shadow it can show
+          e = g.rad * g.k[j]; if (e < least) continue;   // too small to throw a shadow it can show
+          y = r[j * 6 + 1] + g.cy * r[j * 6 + 5]; if (r[j * 6] - kx * y - e * sx > x1 || r[j * 6] - kx * y + e * sx < x0 || r[j * 6 + 2] - kz * y - e * sz > z1 || r[j * 6 + 2] - kz * y + e * sz < z0) continue;
           if (pn + 2 > pick.length) { var np = new Int32Array(pick.length * 2); np.set(pick); pick = np; }
           pick[pn++] = j; pick[pn++] = c.rg[h]; g.scnt++;
         }
@@ -714,7 +723,7 @@
     }
     for (i = 0; i < G.length; i++) { g = G[i]; if (g.wd) { room(g.wd, g.scnt); sent(g.wd, g.scnt); g.scnt = 0; } }
     for (i = 0; i < pn; i += 2) { g = G[pick[i + 1]]; write(g, pick[i], g.wd, g.scnt++); }
-    F.wideN = pn / 2;
+    return pn / 2;
   };
   F.MODEL = MODEL; F.KIND = KIND;
 })();

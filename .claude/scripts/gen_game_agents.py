@@ -7,7 +7,6 @@ BR = 'e63334287a3deaa3'
 OUT = os.path.join(ROOT, '.claude', 'agents')
 os.makedirs(OUT, exist_ok=True)
 
-readme = open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read().split('\n')
 backroom_html = open(os.path.join(ROOT, BR, 'index.html'), encoding='utf-8').read()
 phone_html = open(os.path.join(ROOT, BR, 'm', 'index.html'), encoding='utf-8').read()
 relay_cfg = open(os.path.join(ROOT, BR, 'netrelay-config.js'), encoding='utf-8').read()
@@ -22,7 +21,7 @@ ARCHIVED = {'starhop', 'quarry', 'kartwheel', 'abyssal', 'hail-mary',
             # daily puzzles archived in November 2026 (off the puzzle lists since the 18th)
             'top-bins', 'crosslet', 'outline', 'sleight', 'scout-report', 'teamsheet', 'deadline-day', 'crossbar',
             'journeyman', 'stat-duel', 'quartets', 'unfurl', 'overland', 'back-four',
-            # archived on 10 Dec 2026: four arcade games and four daily puzzles (README: Archived Back Room games);
+            # archived on 10 Dec 2026: four arcade games and four daily puzzles (_docs/games/archived-games.md);
             # Poopdle, Forkful and Halfsky came back on 15 Dec 2026
             'tidewick', 'patchwork-tower', 'flickerwood', 'fourcast', 'warmer'}
 ARCHIVED_ABOUT = {
@@ -91,24 +90,17 @@ GENRE = {
 }
 
 
-def readme_bullet(folder_path):
-    """Return (first line text, list of indented sub-bullet lines) for a README entry."""
-    key = '- `%s/`' % folder_path
-    for i, line in enumerate(readme):
-        if line.startswith(key):
-            subs = []
-            for nxt in readme[i + 1:]:
-                if nxt.startswith('  ') and nxt.strip():
-                    subs.append(nxt.strip())
-                else:
-                    break
-            text = line[len(key):].lstrip(':').strip()
-            return text, subs
-    return None, []
+def notes(folder):
+    """The game's notes, _docs/games/<folder>.md: (its first paragraph on one line, the other paragraphs)."""
+    try:
+        parts = open(os.path.join(ROOT, '_docs', 'games', folder + '.md'), encoding='utf-8').read().strip().split('\n\n')
+    except OSError:
+        return None, []
+    return ' '.join(parts[2].split()), parts[3:]   # parts[0] is the title, parts[1] the folder and the way back
 
 
 def overview(text, limit=900):
-    """First couple of sentences of a README entry, cut at a sentence end."""
+    """First couple of sentences of a game's notes, cut at a sentence end."""
     if len(text) <= limit:
         return text
     cut = text[:limit]
@@ -165,7 +157,7 @@ for d in sorted(os.listdir(os.path.join(ROOT, BR))):
 
 written = []
 for folder, path, backroom in games:
-    text, subs = readme_bullet(path)
+    text, subs = notes(folder)
     title, meta_desc = page_title(path)
     name = game_name(text, title or folder) if text else (title or folder)
     if folder == '2048':
@@ -235,7 +227,7 @@ for folder, path, backroom in games:
     else:
         ov = ARCHIVED_ABOUT.get(folder) or (meta_desc if meta_desc.startswith(name) else ('%s. %s' % (name, meta_desc) if meta_desc else name))
 
-    readme_ref = ('the bullet for `%s/` in `README.md`' % path) if text else None
+    notes_ref = '`_docs/games/%s.md`' % folder if text else None
     lines = []
     desc = ('Specialist for %s (`%s/`)' % (name, path))
     if archived:
@@ -265,16 +257,16 @@ for folder, path, backroom in games:
 
     lines += ['## What it is', '', ov, '']
     if subs:
-        lines += ['The README entry has %d more detailed sub-points under it; read them before touching those areas.' % len(subs), '']
+        lines += ['Its notes have more detailed points on single areas; read them before touching those areas.', '']
 
     lines += ['## Where it lives', '']
     lines += ['- Folder: `%s/`: %s' % (path, ', '.join('`%s`' % f for f in file_list(path)))]
-    if readme_ref:
-        lines += ['- Docs: %s (and the indented points under it). This is the source of truth for how the game '
+    if notes_ref:
+        lines += ['- Docs: %s. This is the source of truth for how the game '
                   'works and stores data; read it in full before changing anything, and update it when you change '
-                  'behaviour, storage or file layout.' % readme_ref]
+                  'behaviour, storage or file layout.' % notes_ref]
     else:
-        lines += ['- Docs: there is no README entry of its own; see the "Archived Back Room games" point in `README.md`, '
+        lines += ['- Docs: there are no notes of its own; see `_docs/games/archived-games.md`, '
                   'then the code itself.']
     if shared:
         users = [g for g, d in SHARED_BY.items() if d == shared and g != folder]
@@ -313,7 +305,7 @@ for folder, path, backroom in games:
     lines += ['## Must stay true', ''] + ['- ' + k for k in keep] + ['']
 
     work = [
-        'Read `CLAUDE.md`, then this game\'s README entry, then the code you are about to change. Follow the code where '
+        'Read `CLAUDE.md`, then this game\'s notes (see Docs above), then the code you are about to change. Follow the code where '
         'the docs and the code disagree, and fix the docs.',
         'Make the smallest change that does the job. One feature or fix per pull request; leave unrelated code alone.',
         'Any change players can notice gets an entry at the top of `NEWS` in `%s/news.js` (follow the how-to at the top '

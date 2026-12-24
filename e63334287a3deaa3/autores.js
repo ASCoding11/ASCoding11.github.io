@@ -8,6 +8,7 @@
  * than "low". The scale each game settles on is remembered in this browser, so the next visit starts there.
  * Quarry has its own version of this and doesn't load it.
  * window.AutoRes.scale shows the current scale; AutoRes.off() turns it off for this visit (for testing).
+ * AutoRes.hold(true) stops it judging frames while a game is busy getting ready (hold(false) after): those say nothing about drawing.
  */
 (function () {
   'use strict';
@@ -37,11 +38,11 @@
 
   // Frame times from a requestAnimationFrame loop of our own: when the game can't keep up, these slow down too.
   // Gaps over 250 ms (a hidden tab, a loading pause) are skipped.
-  var last = 0, avg = 16, slowFor = 0, fastFor = 0, failed = 0;
+  var last = 0, avg = 16, slowFor = 0, fastFor = 0, failed = 0, held = false;
   function tick(now) {
     requestAnimationFrame(tick);
     var dt = now - last; last = now;
-    if (!on || !renderers.length || dt <= 0 || dt > 250 || document.hidden) return;
+    if (!on || held || !renderers.length || dt <= 0 || dt > 250 || document.hidden) return;
     avg += (dt - avg) * 0.05;
     if (avg > SLOW) { slowFor += dt; fastFor = 0; } else if (avg < FAST) { fastFor += dt; slowFor = 0; } else { slowFor = fastFor = 0; }
     if (slowFor > 1500 && scale > MIN) {
@@ -53,5 +54,5 @@
   }
   requestAnimationFrame(tick);
 
-  window.AutoRes = { get scale() { return scale; }, off: function () { on = false; apply(1); } };
+  window.AutoRes = { get scale() { return scale; }, off: function () { on = false; apply(1); }, hold: function (v) { held = !!v; avg = 16; slowFor = fastFor = 0; } };
 })();

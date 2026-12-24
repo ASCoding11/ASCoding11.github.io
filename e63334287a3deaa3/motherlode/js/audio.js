@@ -86,6 +86,7 @@
       case 'bang': noise(now, 0.7, 0.7, 240, 0.7, 'lowpass'); tone('sine', 120, now, 0.5, 0.3, null, 38); break;
       case 'bit': [0, 7].forEach(function (s, i) { tone('triangle', hz(s + Math.round(x * 12)), now + i * 0.07, 0.24, 0.17); tone('sine', hz(s + 12 + Math.round(x * 12)), now + i * 0.07, 0.3, 0.06); }); break;
       case 'lamp': tone('sine', 380 + x * 620, now, 0.09, 0.07); if (x > 0.9) tone('sine', 1180, now + 0.1, 0.12, 0.07); break;
+      case 'brush': noise(now, 0.09, 0.05, 2600 + Math.random() * 900, 0.8); break;
       case 'roar': tone('sawtooth', 150 - x * 60, now, 0.9, 0.16, null, 60, 0.12); tone('square', 96 - x * 30, now, 0.8, 0.07, null, 44, 0.12); noise(now + 0.05, 0.8, 0.3, 420, 0.8); break;
       case 'welcome': [0, 4, 7, 11, 12, 16, 19, 24].forEach(function (s, i) { tone('triangle', hz(s), now + i * 0.06, 0.25, 0.14); }); break;
     }

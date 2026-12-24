@@ -26,7 +26,8 @@
     'void main(){ float d = texture2D(tDepth, vUv).r; vec3 c = min(texture2D(tSrc, vUv).rgb * uExp, vec3(12.0)); vec2 dv = (vUv - uSun) * uAsp; float fall = exp(-dot(dv, dv) * 7.0);',
     '  gl_FragColor = vec4(c * step(0.999999, d) * fall, 1.0); }'
   ].join('\n');
-  const RAY_BLUR = 'varying vec2 vUv; uniform sampler2D tSrc; uniform vec2 uSun; uniform float uStep; void main(){ vec2 dl = (uSun - vUv) * uStep; vec3 a = vec3(0.0); for (int i = 0; i < 6; i++) a += texture2D(tSrc, vUv + dl * float(i)).rgb; gl_FragColor = vec4(a / 6.0, 1.0); }';
+  // toward the sun, from a start that differs from dot to dot, so the few steps don't show as edges in the sky
+  const RAY_BLUR = 'varying vec2 vUv; uniform sampler2D tSrc; uniform vec2 uSun; uniform float uStep; void main(){ vec2 dl = (uSun - vUv) * uStep; float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); vec3 a = vec3(0.0); for (int i = 0; i < 8; i++) a += texture2D(tSrc, vUv + dl * (float(i) + j)).rgb; gl_FragColor = vec4(a / 8.0, 1.0); }';
   const AO_FRAG = [
     'varying vec2 vUv; uniform sampler2D tDepth; uniform vec2 uPx, uTan; uniform float uNear, uFar, uRad, uProj, uInt;',
     'float vz(vec2 uv){ float d = texture2D(tDepth, uv).r; return uNear * uFar / ((uFar - uNear) * d - uFar); }',
@@ -62,7 +63,7 @@
     '  if (uCA > 0.0) { col.r = scene(vUv - c * uCA * r2).r; col.b = scene(vUv + c * uCA * r2).b; }',
     '  if (uAO > 0.0) { float ao = texture2D(tAO, vUv).r; float l = luma(col) * uExp; ao = mix(ao, 1.0, smoothstep(0.5, 2.2, l) * 0.55); col *= mix(1.0, ao, uAO); }',
     '  col += texture2D(tBloom, vUv).rgb * uBloom / max(uExp, 1e-3);',
-    '  col += texture2D(tRays, vUv).rgb * uRayCol * uRays / max(uExp, 1e-3);',
+    '  if (uRays > 0.0) { vec2 rq = 5.0 * vec2(dFdx(vUv.x), dFdy(vUv.y)); vec3 ry = vec3(0.0); for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) ry += texture2D(tRays, vUv + rq * vec2(float(i), float(j))).rgb; col += ry / 9.0 * uRayCol * uRays / max(uExp, 1e-3); }',
     '  col *= uExp;',
     '  col *= 1.0 - uVig * smoothstep(0.12, 0.62, r2);',
     '  { float pk = max(col.r, max(col.g, col.b)); if (pk > 0.62) col *= (0.62 + (pk - 0.62) / (1.0 + (pk - 0.62) * 0.85)) / pk; }',   // bright stone keeps its grain and its colour
@@ -129,14 +130,14 @@
     L.sun = new T.DirectionalLight(0xffffff, 1); W.scene.add(L.sun, L.sun.target, L.sky);
     const pm = new T.PMREMGenerator(W.renderer), sc = new T.Scene(); L.env = null; L.dir = new T.Vector3();
     // where the sun stands: hours of the day by the sun (12 = highest), and how far it has swung north or south
-    L.place = (hours, decl) => { const la = W.lat * Math.PI / 180, d = decl * Math.PI / 180, h = (hours - 12) * Math.PI / 12, se = Math.sin(la) * Math.sin(d) + Math.cos(la) * Math.cos(d) * Math.cos(h), e = -Math.cos(d) * Math.sin(h), n = Math.cos(la) * Math.sin(d) - Math.sin(la) * Math.cos(d) * Math.cos(h); return { el: Math.asin(se) * 180 / Math.PI, e, n, u: se }; };
+    L.place = (hours, decl) => { const la = W.lat * Math.PI / 180, d = decl * Math.PI / 180, h = (hours - 12) * Math.PI / 12, se = Math.sin(la) * Math.sin(d) + Math.cos(la) * Math.cos(d) * Math.cos(h), e = -Math.cos(d) * Math.sin(h), n = Math.cos(la) * Math.sin(d) - Math.sin(la) * Math.cos(d) * Math.cos(h); const up = ((W.opts.place && W.opts.place.up) || 0) * Math.PI / 180; return { el: Math.asin(se) * 180 / Math.PI, e: e * Math.cos(up) - n * Math.sin(up), n: e * Math.sin(up) + n * Math.cos(up), u: se }; };   // up: which way the top of a turned map looks
     L.set = (hours, decl) => {
       const p = L.place(hours, decl), k = lookAt(p.el), q = L.uni; L.look = k; L.el = p.el; L.hours = hours;
       L.dir.set(p.e, p.u, -p.n).normalize(); q.uSunDir.value.copy(L.dir);
       q.uSunCol.value.fromArray(k.sun).multiplyScalar(k.k * 0.5); q.uZen.value.fromArray(k.zen); q.uHor.value.fromArray(k.hor); q.uWarm.value.fromArray(k.warm); q.uGroundCol.value.fromArray(k.ground); q.uGlow.value = k.glow; q.uCloud.value = k.cloud; q.uStars.value = k.stars * 0.5; q.uDisc.value = p.el > -1.2 ? 1 : 0;
       // after sunset what light is left comes from high in the west
       const s = U.uSunDir.value.copy(L.dir); if (p.el < 3) { const y = Math.max(s.y, lerp(0.75, 0.05, sstep(-3.4, 0.8, p.el))); s.y = y; s.normalize(); }
-      U.uSunCol.value.setRGB(k.sun[0] * k.k, k.sun[1] * k.k, k.sun[2] * k.k); U.uFog.value.set(k.fog[0], k.fog[1], W.fogBase || 0, k.reach); U.uFogCol.value.setRGB(...k.fc); U.uFogSun.value.setRGB(...k.fs); U.uLit.value.set(...k.lit);
+      U.uSunCol.value.setRGB(k.sun[0] * k.k, k.sun[1] * k.k, k.sun[2] * k.k); const hz = [].concat((W.opts.place && W.opts.place.haze) || 1); U.uFog.value.set(k.fog[0] * hz[0], k.fog[1] * (hz[1] || 1), W.fogBase || 0, k.reach); U.uFogCol.value.setRGB(...k.fc); U.uFogSun.value.setRGB(...k.fs); U.uLit.value.set(...k.lit);
       L.sun.color.setRGB(...k.sun); L.sun.intensity = k.k; L.sun.position.copy(s).multiplyScalar(500); L.sun.updateMatrixWorld(); L.dirty = true;
     };
     // the sky, blurred, is what lights everything the sun doesn't reach
@@ -184,7 +185,7 @@
         v.copy(W.light.dir).multiplyScalar(1000).add(camera.position).project(camera); const face = f.set(0, 0, -1).transformDirection(camera.matrixWorld).dot(W.light.dir);
         if (face > 0.15 && Math.abs(v.x) < 1.6 && Math.abs(v.y) < 1.6) {
           const su = (v.x + 1) / 2, sv = (v.y + 1) / 2; M.rmask.uniforms.tSrc.value = src; M.rmask.uniforms.tDepth.value = depth; M.rmask.uniforms.uSun.value.set(su, sv); M.rmask.uniforms.uAsp.value.set(w / h, 1); M.rmask.uniforms.uExp.value = ex; pass(M.rmask, P.ray[0]);
-          M.rblur.uniforms.uSun.value.set(su, sv); M.rblur.uniforms.tSrc.value = P.ray[0].texture; M.rblur.uniforms.uStep.value = 1 / 6; pass(M.rblur, P.ray[1]); M.rblur.uniforms.tSrc.value = P.ray[1].texture; M.rblur.uniforms.uStep.value = 1 / 36; pass(M.rblur, P.ray[0]); rays = k.rays * sstep(0.15, 0.5, face);
+          M.rblur.uniforms.uSun.value.set(su, sv); M.rblur.uniforms.tSrc.value = P.ray[0].texture; M.rblur.uniforms.uStep.value = 1 / 8; pass(M.rblur, P.ray[1]); M.rblur.uniforms.tSrc.value = P.ray[1].texture; M.rblur.uniforms.uStep.value = 1 / 64; pass(M.rblur, P.ray[0]); rays = k.rays * sstep(0.15, 0.5, face);
         }
       }
       F.tRays.value = rays > 0 ? P.ray[0].texture : black; F.uRays.value = rays;

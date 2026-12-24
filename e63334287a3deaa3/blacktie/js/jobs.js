@@ -142,12 +142,12 @@
     m.men = [];
     for (var i = 0; i < Math.min(8, 2 + n); i++) {
       var s = far[(off + i) % far.length], k = Math.floor(i / far.length) * 1.6;
-      var g = RP.AI.spawnGuard(mix[i % mix.length], { x: s[0] + k, z: s[1] + k, yaw: 0 }); RP.AI.alertGuard(g, p.pos, false); g.react = 0.7 + Math.random() * 0.9; if (RP.Warm) RP.Warm(g); m.men.push(g);
+      m.men.push(RP.AI.arrive(mix[i % mix.length], { x: s[0] + k, z: s[1] + k }));
     }
     RP.Alert.set(Math.min(4, 1 + Math.ceil(n / 2))); RP.HUD.objective('Hold the square', RP.t('Wave {n}: {m} of them', { n: n, m: m.men.length }));
   }
   job({
-    id: 'job-hold', kind: 'Stand', title: 'Hold the Square', where: 'Piazza Duomo, Amalfi', atmos: 'golden', more: true, lost: 'Overrun',
+    id: 'job-hold', kind: 'Stand', title: 'Hold the Square', where: 'Piazza Duomo, Amalfi', atmos: 'late', more: true, lost: 'Overrun',
     blurb: 'Halcyon wants the piazza back and will keep sending men until it has it. See how many waves you can hold. Armour, health and ammunition come between waves.',
     start: { x: -1, z: -24, y: 5, yaw: Math.PI }, alert: true, armour: 100, medals: [9, 6, 3],
     loadout: { corsa: 60, tern: 150, breaker: 30, frag: 3, smoke: 1, _start: 'tern' },
@@ -167,23 +167,36 @@
   });
 
   // ------------------------------------------------------------------ three cases, in any order, and away by sea
+  // each case in hand is a checkpoint, so a fall on the way out never costs the ones you have
+  function find(n) {
+    return { text: 'Find the three cases', sub: 'In any order. The marker leads to the nearest.', checkpoint: n > 1,
+      enter: function (m) { if (n === 1 && !m.got) m.own.t0 = RP.G.time; m.t0 = m.own.t0; if (m.got) RP.HUD.objective('Find the three cases', RP.t('{n} of 3', { n: m.got })); },
+      check: function (m) {
+        var p = RP.G.player, best = null, bd = 1e9; tick(m);
+        m.cases.forEach(function (c, i) {
+          if (c.got) return; var d = Math.hypot(c.x - p.pos.x, c.z - p.pos.z);
+          if (d < 1.7 && Math.abs(c.y - p.pos.y) < 2 && p.alive && !p.vehicle && m.got < n) { c.got = true; m.own.got[i] = 1; c.o.visible = false; m.got++; RP.Audio.ui('ok'); return; }
+          if (d < bd) { bd = d; best = c; }
+        });
+        RP.G.objPos = best ? (RP.G.objPos || new T.Vector3()).set(best.x, best.y + 1, best.z) : null; return m.got >= n;
+      } };
+  }
   job({
     id: 'job-cases', kind: 'Recovery', title: 'Three Cases', where: 'Pier, upper street and villa road', atmos: 'afternoon', armour: 50, reinforce: true,
     blurb: 'Halcyon has split the money between three cases: one on the pier, one up the main street and one below the villa. Get all three in any order, quietly or not, then leave on the launch.',
     start: { x: -4, z: 16, y: 2.6, yaw: Math.PI }, alert: true, loadout: { corsa: 90, vespa: 192, breaker: 30, frag: 2, smoke: 3, _start: 'corsa' }, medals: [200, 260, 360],
     setup: function (m) {
-      kit(); m.cases = [[34, 62, 2.2], [-9, -100, 13], [-150, -6, 16.5]].map(function (c) {
-        var g = new T.Group(), y = W.ground(c[0], c[1], c[2] + 1).y; g.position.set(c[0], y + 0.24, c[1]); mesh('box', 'hide', 0, 0, 0, g); mesh('handle', 'dark', 0, 0.22, 0, g); mesh('clasp', 'brass', -0.17, 0.12, 0, g); mesh('clasp', 'brass', 0.17, 0.12, 0, g); add(g); return { x: c[0], y: y, z: c[1], o: g }; });
+      m.own = m.own || { t0: 0, got: [0, 0, 0] };   // (what a checkpoint keeps: when the clock started and which cases are yours)
+      kit(); m.cases = [[34, 62, 2.2], [-9, -100, 13], [-150, -6, 16.5]].map(function (c, i) {
+        var g = new T.Group(), y = W.ground(c[0], c[1], c[2] + 1).y; g.position.set(c[0], y + 0.24, c[1]); mesh('box', 'hide', 0, 0, 0, g); mesh('handle', 'dark', 0, 0.22, 0, g); mesh('clasp', 'brass', -0.17, 0.12, 0, g); mesh('clasp', 'brass', 0.17, 0.12, 0, g); add(g); g.visible = !m.own.got[i]; return { x: c[0], y: y, z: c[1], o: g, got: !!m.own.got[i] }; });
+      m.got = m.cases.filter(function (c) { return c.got; }).length;
       [['sentry', 34, 42], ['enforcer', 34, 56], ['sentry', -9, -84], ['enforcer', -12, -106], ['sentry', -134, 11], ['enforcer', -146, -4]].forEach(function (g) { RP.AI.spawnGuard(g[0], { x: g[1], z: g[2], yaw: g[1] < -20 ? Math.PI / 2 : 0 }, {}); });
       RP.Run.pickup('mod:suppressor', -7, 19, 2.6); RP.Run.pickup('armour', 12, 20, 2.6); RP.Run.pickup('health', -16, -10, 5); RP.Run.pickup('ammo', 26, 27, 1.6);
       for (var i = 0; i < 6; i++) RP.AI.spawnCiv({ x: -13 + (i % 2) * 2.5, z: -32 + i * 4 }, { talk: i % 3 !== 0, wander: 4 });
     },
     steps: [
-      { text: 'Find the three cases', sub: 'In any order. The marker leads to the nearest.', enter: function (m) { m.t0 = RP.G.time; m.got = 0; }, check: function (m) {
-        var p = RP.G.player, best = null, bd = 1e9; tick(m);
-        m.cases.forEach(function (c) { if (c.got) return; var d = Math.hypot(c.x - p.pos.x, c.z - p.pos.z); if (d < 1.7 && Math.abs(c.y - p.pos.y) < 2 && p.alive && !p.vehicle) { c.got = true; c.o.visible = false; m.got++; RP.Audio.ui('ok'); RP.HUD.objective('Find the three cases', RP.t('{n} of 3', { n: m.got })); return; } if (d < bd) { bd = d; best = c; } });
-        RP.G.objPos = best ? (RP.G.objPos || new T.Vector3()).set(best.x, best.y + 1, best.z) : null; return m.got === 3; } },
-      { text: 'Leave on the launch', sub: 'It is at the pier', at: V(30.6, 52, 1.5), boat: true, check: function (m) { tick(m); var v = RP.G.player.vehicle; return !!(v && v.ty.water); } }
+      find(1), find(2), find(3),
+      { text: 'Leave on the launch', sub: 'It is at the pier', at: V(30.6, 52, 1.5), boat: true, checkpoint: true, enter: function (m) { m.t0 = m.own.t0; }, check: function (m) { tick(m); var v = RP.G.player.vehicle; return !!(v && v.ty.water); } }
     ]
   });
 })();

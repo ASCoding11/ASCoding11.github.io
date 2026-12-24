@@ -1,0 +1,1906 @@
+# WWII: Frontline
+
+`e63334287a3deaa3/ironveil/` · [All notes](../../README.md)
+
+WWII: Frontline (formerly Midnight Ops; **preview, admin page only**: it was open to everyone for an hour on 7
+December 2026 and went back to preview for a last play-through before it opens. Ready for the opening: the card
+picture `ironveil/preview.jpg` (1920 × 1200), the phone thumbnail `m/thumbs/ironveil.jpg` (560 × 350), the card's
+Spanish in `e63334287a3deaa3/es.js`, and play-time counting (`stats.js`, plus the site's page counts) that loads by
+itself once `IV_PREVIEW` is false; the card, phone row, typed addresses and What's new entry go back in when it
+opens, the way pull request #454 did it. Back Room folder; the folder keeps the working title `ironveil`, and the
+display name is `MO.GAME_NAME` in `js/core.js`), a single-player first-person Second World War shooter.
+
+**Rebuilt from scratch** so that everything is made in code when the page opens: there are no model, texture or
+sound files, only three.js (`/lib/three/r187/three.min.js`) plus `../autores.js` and `/e63334287a3deaa3/lang.js`
+with its own `es.js`; Web Audio; no Firebase, nothing online. The approach (part-list geometry merged per material,
+textures baked on the graphics card, an HDR render with bloom and tone mapping, a wet ground with a mirrored
+reflection, a separate camera for the gun, effects on fixed budgets, synthesised sound) follows the techniques
+documented for the game Saltline; none of Saltline's code is used, and the level, weapon, soldiers, words and sounds
+are this game's own.
+
+**Campaign:** the title's Missions list shows every mission (done with its grade, ready, locked until the one before
+is done, or coming soon); `?unlock` unlocks all for testing. The world for one mission is built at start-up, so
+choosing another reloads the page with `?m=<id>` (the last one chosen is remembered). In every mission you put
+charges on targets (stand at one, look at it, hold E for 2.4 s; the fuse burns 6 s; there must be nothing solid
+between you and it and you must be standing level with it, so a charge can't be set through a wall or from the river
+under the bridge), each blast brings reinforcements and is a checkpoint (dying restarts from the last one; the HUD
+says "Checkpoint" a moment after each is made), and the debrief grades time, accuracy and retries and offers the
+next mission. The end card says which of the six grades it was and what the top one takes (22 December 2026).
+
+**Service record (23 December 2026):** `js/service.js` keeps the campaign's own record (`ironveil:service`: missions
+finished, those without a retry, men taken silently, points and a name that goes with them) and three small
+challenges a day, all of which can be done in any mission. It is `js/record.js` that does the saving, the day's
+three and the drawing (`MO.record(options)`), for Warzone's record too; the look is `.rc` in `index.html`. It shows
+at the top of Missions and on the last screen. For looking at only: it opens nothing, sells nothing and makes nobody
+stronger. Only your own kills count (the third value of the `hit` event says one was silent). Checked by
+`tests/service.js`.
+
+**The Château's quiet way in (23 December 2026):** an old clipped hedge walk (`clip` in `js/maps/chateau.js`, 1.2 m,
+tagged `leaf`, so it blocks sight) from the breach to behind the man at the kitchen door, x -21.5 to -18.3, z -57.5
+to -36.5. The two patrols' beats end short of it and the first man in the kitchen faces away from the door; keep it
+that way if you move a post. `st.alarm` decides which line Dunning says as you get in.
+
+**A light for each mission (23 December 2026):** the moods under "A light of its own for each mission" in
+`js/sky.js` (`storm`, `fire`, `sea`, `grey`, `moon`, `blizzard`), named by a mission as `mood`, or as `light` where
+Warzone builds its map from the same mission (Night Drop; Warzone ignores `light`). `fig` is what makes a man stand
+out at 30 m on Low: measure it with `tests/play.js --sight` after any change to a mood.
+
+**Officers, grenadiers and runners (23 December 2026):** `js/jobs.js`, campaign only (index.html does not load it
+for Warzone, and `enemy.js` works without it). `MIX` says which mission has which, `N` holds the timings. The
+officer has the only cap, the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
+mission sends a man running for help instead of calling a wave at once; if he is stopped, `then` never runs.
+
+**Walking round corners and each other (December 2026).** `PHYS.gridClear` (`js/phys.js`, shared with Warzone's
+bots) checks a straight line for the man's middle and both shoulders (0.32 m) and never cuts the corner of a cell,
+so a route can't shave a wall he would catch on. In the campaign two men in each other's way step round one another,
+and squeeze past after 0.7 s held up (`js/enemy.js`). When `tests/play.js` says a man gave up walking it gives how
+far his cover and the nearest other man are.
+
+**Warzone says how it works (December 2026).** Warzone has its own loading tips (`TIPS_MP`, `js/title.js`), so none
+talks of checkpoints. Strongpoints is explained in the room (`#mp-rule`), and in three lines the first time a player
+is in one (`#mp-how`; `hintsSeen.hold` remembers). Points in the service record: a place you took part in taking is
+25 (it was 10), one you stood in while it was attacked and kept is 10, 200 a match at most for both (`PTS`,
+`js/record.js`), said on the screen as it happens. In a short window or on an upright phone the room shows the empty
+places as one row, so Start stays on the screen.
+
+**A gun kicks the same at any frame rate (December 2026).** The view follows a shot's kick with `MO.chase`
+(`js/core.js`), the exact step for one value chasing another that fades; two `MO.damp`s one after the other went
+further the longer the frame was. Tuned to feel as it did at 60 frames a second. Test: `tests/kick.js`.
+
+**Falling in Warzone (December 2026).** Beyond 35 m a computer soldier's aim falls off fast and he comes closer
+instead (`TB.far`, `js/bots.js`); players' guns are as they were. You are back after 2.5 s (`TV.respawn`, it was 5;
+the computer soldiers too), and the view goes down but stays level (`js/player.js`; the campaign's still tips over).
+
+**Ranks beside names (December 2026).** A player's row in the room carries the number of his rank (`rk`, 0 to 11),
+and nothing else of his record. His badge (`MO.record`'s `badge`, drawn in lines, our own designs) and title stand
+by his name in the room, the table, the list of who got whom and the card when you fall; on a narrow screen only the
+badge. Computer soldiers, and rows from before this, show none. It opens nothing and is not a Locker look. Test:
+`tests/versus-rank.js`.
+
+**Small things a review found (December 2026).** Warzone: with every player on one side the match has a level (easy,
+regular, hard; see Bots in Warzone below). A Table button (`#t-board`) opens the scores by touch, as tapping the
+score did. Both games: an enemy grenade within 7 m says to get away, and a hint says why health stops short of full.
+Test: `tests/versus-level.js`.
+
+**After the second outside score, 7 of 10 (December 2026).** Rail Yard ends on the burning yard seen from above as
+you drive off (the shed hides it from the truck). In a window under about 720 px high the title leaves out its key
+list (Controls has it), the place and date stand clear of the first radio line, and the end card's numbers go in two
+columns. The aiming hint comes in the first fight. `MO.hud.quiet()` drops whatever the radio was saying.
+
+**Rail Yard's last part (December 2026).** After the third charge the exit marker leads up the coal stage by the
+north gate (`coalStage`, `CS`), and the train goes up five seconds after you are on it, in your own view. The
+checkpoint comes with the blast itself, wherever you stand (`safe()`: the foot of the stage if that is a bad place
+to come back in). From the second fall after the blast on, the death screen also says how to get past the guards
+(`cpHint`, any mission can have one). Waiting up there has an end: after 90 s two men come to its foot and 40 s
+later climb it (`comeUp()`; `climb` in enemy.js walks a man where the path grid has nothing). `toTheFire()` puts out
+the floodlights and sends everybody running (`dash`, enemy.js) to the fire and then to `HUNT`, spread over the north
+yard, staring at the fire. `L.exit` is up on the deck until the blast (`foot`: where the path grid can reach), and
+it and its words change with `st.phase`; at the foot of the stair the objective says to climb it and Dunning says
+so.
+
+**The way out (23 December 2026):** a review ran straight to the truck in 16 s untouched, seen or not. Now nobody
+who is not already fighting sees further than 5 m for `GLARE` (11) seconds (`EN.glareT`, enemy.js); three guards do
+not run to the fire but walk the passage by the north wall, the shed's south aisle and round the truck (`KEEP`),
+each with his back to you half the time; running at them in the open they hit you easily (`sharp`, enemy.js); being
+seen brings three more round the shed; and the truck does not leave while someone is fighting close to it
+(`st.busy`, 45 s at most) or for three quiet seconds after that (`st.calm`); while it waits, whoever stands near
+with the truck between you comes round it instead of firing at Hale and Marsh (`onto`), and after 9 s three more
+come. Coming back in at the blast fills both guns, and so does living through it (`W.refill`). `tests/yard.js` plays
+the last part four ways (straight sprint, low along the wall, low through the shed, shooting) and doing nothing; on
+Recruit, Regular and Veteran (20, 30 and 20 tries) the sprint got through 85%, 13% and 0% of the time (100% on all
+three before), low along the wall 100%, 100% and 85%, low through the shed 100%, 97% and 45%, shooting 100%, 83% and
+15%, and doing nothing up on the deck never did. Measure 20 or more: ten tries of one kind have come out at 4 and at 9.
+Coming down again, nobody is left up there: the men who climbed after you follow (`comeUp`). The death screen says
+what killed you in every mission (`P.by`, `BY` in mission.js).
+
+**Story and opening films (December 2026):** the campaign is one story, written in `js/story.js` (`MO.story`: a
+prologue and, for each mission, what led to it and how it ended; the header comment there has it in one paragraph).
+You are Sergeant Rowan, leading a glider section of twelve on "Operation Midnight"; the names, the operation and the
+places are invented. The title menu's **Story** button opens "The story so far": the prologue, then a chapter for
+every mission you have opened (its ending is added once the mission is done; later chapters stay locked), "Play this
+mission from its opening", and **Reset the story** (`resetStory` in `js/main.js`): pressed twice within 4 seconds
+(the first press turns it red and says what it will erase), it puts the campaign back as on a first visit, clearing
+every mission's record and grade (`missions`) and which films have played (`seen`), and reopens the page on mission
+1; settings, key bindings and the control hints already learnt are kept.
+
+**When something goes wrong (22 December 2026):** settings of the wrong kind or out of range go back to their
+defaults (`js/core.js`); if a step of the start fails, the loading screen says so and has a Reload button; if the
+browser takes the graphics away (`webglcontextlost`), the game pauses and `#glost` offers a reload, since every
+texture was drawn on the card at start-up. The campaign closes with one too, after mission 8 and before its grade
+(`MO.cine.film('end', …)`, played by `ending()` in `main.js`; the Story screen has it again once the mission is
+done; `?nocine` skips it). Each mission opens with a short film, 25 to 35 seconds, played in the mission's own world
+by `js/cine.js` (`MO.cine`) from the shot list `story.js` registers for it (`MO.cine.film(id, fn)`): a drawn
+campaign map with the route so far (a 2-D canvas, `SHEETS` and `drawMap`), then letterboxed shots with captions
+(soldiers walking in, Marcel's lorry, the target seen from a distance, someone speaking to you), and a last shot
+that flies into your own eyes, so play starts where the film ends. Mission 1's is the longest: the glider on tow
+over the coast, the flak that cuts the rope, the fall, black, and waking beside the wreck. A film's coordinates are
+that mission's map, so if a map moves its start, road or targets, check its film
+(`node e63334287a3deaa3/ironveil/tests/play.js --films`, which plays every film to its end and tries Skip; the walk
+shot finds its own clear ground and camera side from the path grid, the others are fixed points). The film plays by
+itself only the first time a mission is started (`seen: {id: 1}` in the save, a new field older saves simply lack),
+never on Retry or from a checkpoint; `?cine` plays it every time and `?nocine` never (the tests use it). Skip: the
+button in the corner (a 48 px target on touch screens), or Space or Enter twice. While a film runs the mission state
+is `cine`: nothing can see or hurt you, the gun and HUD are hidden, the squad is hidden until a shot wants it, and
+everything the film added (actors, props, looping sounds) is removed when it ends or is skipped (`Stage.clear`).
+Every line of it has its Spanish in `es.js`.
+
+**Mission 1, Night Drop** (`js/maps/hamlet.js`; reworked in December 2026 to play as a fight through dug-in
+positions, longer and harder, instead of a quick run across open ground): a Norman hamlet at night in the rain; you
+start in a quiet field beside the crashed glider, out of sight. The three flak guns are spiked in order (farmyard,
+orchard, church: each target is `locked` and its marker hidden until the one before is done). The lane is covered by
+a machine-gun nest, so the way to the farm is a head-high trench across the glider field and through a breach in the
+farm wall into a small walled court (a checkpoint). The only way on from the court is through the farmhouse, which
+is held: in by its west door, through two lamp-lit rooms, out by the door on the yard where the gun is
+(`PR.farmhouse` in `props.js`: stone walls, a plank floor, a beamed ceiling, doorways 2 m wide so the path grid gets
+through, and windows with a sill you can kneel behind and shoot over; no rain falls inside). Its windows look onto
+the gun pit and its east window onto the side of the machine-gun nest, which cannot turn that far; gun B sits at the
+end of a trench that fills the only gap in the orchard wall; the lane north of the crossroads is covered by a second
+nest, and the way round is a roofless ruined cottage whose back is the breached wall of gun C's yard. More soldiers
+come out as you reach each position (the triggers in the mission's `update`; never more than 16 standing), on top of
+the reinforcements each blast brings. It ends by holding the wayside cross for 45 seconds (`exitHold`; a checkpoint
+when the hold starts, which is when you reach the sandbags in front of the cross), not by touching it; in its last
+seconds three more of the stick run up the lane to join you. Ammunition is stacked by the cross (a HUD marker once
+the hold begins): walking up to it refills both guns' reserves and your grenades, the breath before the last fight.
+The cross is held from two staggered sandbag walls, and the way in between them is wide enough for the path grid, so
+the squad and whoever attacks come through it too (until December 2026 a single wall closed the lane to everyone but
+the player). Overhead, every gun still standing fires tracer into the cloud, shells burst up there, two searchlights
+sweep and transport aircraft cross; now and then, while a gun still stands, one of them is hit, burns, rolls away
+and comes down beyond the hedges. Nobody notices you during a mission's opening title card.
+
+**Shooting:** a headshot always kills; the head and body hit zones follow each soldier's real pose (aiming and
+kneeling move the head forward). A hit on a soldier shows blood where the round went in and came out, leaves a wound
+mark on him and makes its own sound (dust and grey holes with blood off; `wounds.js`); a hit that does not kill
+moves him the way it went (see `enemy.js`). Aiming holds the sights well in front of your eye and shows a small
+dot-and-ring reticle (`#ads`). Aimed, the M1 rifle brings things twice as near (its `zoom` in `GUNS`, December 2026:
+it is the gun for distance), the Thompson the usual (about 1.4 times at the default field of view); turning slows by
+the same ratio.
+
+**Mission 8, The Radio Mast** (the winter mission and the last since December 2026: it was mission 2, in Normandy
+three hours after Night Drop, and is now set in the Ardennes on 22 December 1944, so the missions that came after it
+each moved up one; `js/maps/compound.js`): a fenced signals compound in the woods with three ways in (the gate,
+whose approach road is covered by a machine-gun nest; a drainage ditch under the west fence; a broken stretch of
+fence behind the generator); silence the transmitter inside the concrete bunker and bring down the 32 m lattice mast
+(it topples), then reach the treeline. The woods fill the whole map, with the same 125 trees and 53 bushes on every
+quality, since trunks are cover (until December 2026 a cap on the number of trees stopped the rows short from the
+north, so the woods you start in were bare on every quality, and on Low bare up to the fence). Inside the fence it
+is a dug-in position since December 2026: a second machine gun by the north fence covers the yard and the mast, and
+a head-high trench runs from behind the huts to the bunker's door, out of that gun's sight and onto its blind side.
+The bunker's doorway is 2 m wide so the path grid has a free cell in it: soldiers and the squad go in and out. The
+mission names its three ways through the fence in `via`, so a long path that fails is tried again through the
+nearest of them. Once the alarm is raised Hale and Marsh run in from the road to join you; with both targets down
+the enemy shells his own compound, so the run to the treeline is under fire. The generator is optional: blowing it
+kills the floodlights and the sweeping searchlight. The searchlight spots you if you stand in its beam for about
+half a second. Once the compound is alerted the radio calls the artillery: a 2:30 clock under the objective; if it
+runs out, a barrage lands on you and the mission fails. Since December 2026 it is the winter map (mood `snow`: see
+The worn world below), its yard crowded with a burning lorry, a burnt car, sandbags and craters, a knocked-out tank
+on the road in, and trees down in the woods.
+
+**Mission 2, Bridge at Dawn** (`js/maps/bridge.js`; December 2026): first light (its own mood: a pale sky with the
+sun just up in the east, drizzle, mist drifting on the water). A river in flood runs north to south with one low
+stone bridge wired to blow; the east bank is yours (the field you start in, hedgerows, a checkpoint, a mill whose
+wheel turns), the west bank theirs (nests, an inn, a walled orchard, a barn). Part one: cut the wires on the two
+demolition charges on the parapets (hold E; these targets are `instant`: no fuse, no blast); once the roadblock at
+the east end is clear there is a checkpoint behind its sentry box, out of sight of the gun across the river; a
+machine gun in the north-west nest covers the length of the bridge and can't be flanked, so it is a job for the
+rifle or a grenade. Part two: hold the bridge through three counter-attacks from the west bank (each start is a
+checkpoint; soldiers can only cross by the bridge); ammunition is stacked at the east sandbags (walk up to it, every
+20 s); the last attack brings mortars (a thump, then a bomb where you stood 2.6 s before). When the third attack is
+beaten a tank of ours (plain olive, no markings) comes up the east road and the mission ends where you stand.
+
+**Mission 3, Rail Yard** (`js/maps/railyard.js`; December 2026): the next night, in the rain, a rail yard on the
+edge of a town. Eight tracks run east to west between a wall on the south (the road and the town behind it) and one
+on the north; rows of parked wagons make lanes about three metres wide, with gaps between them to cross by. On the
+fourth track a fuel train stands with steam up: an engine (smoke from the chimney, steam at the cylinders, now and
+then a hiss) and six tank wagons. An engine shed with a cold engine inside (an aisle either side of it), a water
+tower and coal heaps fill the north-west corner. You start in the town's back gardens and get in through a bomb gap
+in the south wall or the gate, which a machine-gun nest covers from inside. The job: satchel charges on three of the
+tank wagons (A, B and C, `instant` targets on the lane south of the train). Setting the first lights one fuse for
+all three, a 3:00 clock under the objective. A second machine gun at the engine's end of the train looks straight
+down that lane; a pile of old sleepers against the train just east of each charge is the cover (crouch behind it).
+Setting all three sends you up the coal stage by the north gate to watch the train go up; then the way out opens,
+the truck behind the engine shed (see Rail Yard's last part above). Reach it and it drives off (`exitHold`: the
+script ends the mission). If the clock runs out with all three set, the train blows wherever you are and kills
+anyone within about 15 m; if it runs out before all three are set, the mission fails. When the yard is alerted the
+floodlights come on and help comes in from the gates, with more after the second and third charges. Checkpoints:
+getting into the yard unseen, each charge, and the blast (back from a checkpoint with the fuse lit, the clock is at
+least 1:30). The tank wagons with charges are drawn as their own group (`L.fuel`) so the blast can scorch them;
+their colliders are part of the map. Its props are in `props.js` (track, goods wagons, tank wagons, open and flat
+wagons in rakes, a steam engine and tender, the engine shed, a water tower, a signal box, a buffer stop, sleeper
+piles, coal heaps and the satchel charge), and it added two textures to `tex.js`: `boards`, painted planks that take
+a tint (the wagons, `wagon_red`), and `soot`, grimy black paint with no rust chips (the engines and tank wagons,
+`loco_black` and `tank_grey`). The `planks` texture ignores tints, so `planks_dark`'s tint has never done anything.
+Two more presets: `charred` (`soot`, nearly black and barely wet) takes the place of the scorched tank wagons' paint
+once they blow, and `concrete_in` is concrete the rain doesn't wet, for the floor under the shed's roof. `PR.truck`
+takes `o.open`, an open dark back, for the truck you escape in. Once you are in it you can't be hurt (`P.god`, set
+by the map and cleared again just before the mission completes, so it never carries over into the next mission). The
+wagons' running gear leaves out the wheel flange on Low, where it is hidden behind the wheel. The yard is the
+heaviest map: about 577k triangles on Low (196k of them the copy the shadow pass draws) and about 1.0M on High (248k
+of them that copy), most of it the 64 parked wagons and the six of the fuel train.
+
+**Mission 4, The Clocktower** (`js/maps/clocktower.js`; December 2026): the evening after the rail yard, at dusk, a
+market town inland. Marcel, the driver who got you out of the yard, has the plans of the coast batteries in his coat
+and has to walk across the town square, and you keep him alive from the clock tower with the scoped M1903
+(`guns: [2, 0]`: the rifle in your hands, the Thompson slung). The town is terraces of stone and plaster houses
+(`row()` in the map: widths and heights vary, neighbours are never the same height, and only the two end houses of a
+row have windows in their gables) round a square with a fountain, a column, market stalls and a café with an awning;
+the main street runs east to west along the north side of the square, past a checkpoint at its west end, two streets
+run south from the square's corners, and a back street runs behind the houses north of the main street. The tower
+stands on the north side of the square: 7.6 m square, with a door north (from a courtyard off the back street) and
+south, an open-well stair round the walls (four flights of twelve quarter-metre steps, a landing in each corner) to
+the belfry floor at 13 m, an arch in each wall, four clock faces and the bell. You start in the gardens behind the
+town, come through a passage into the back street, cross it into the courtyard and the tower, and climb; a lookout
+in the belfry watches the square, not the stairs (a soldier with `perch` in `enemy.js`: he stands at that height on
+a floor the path grid knows nothing about, turns, looks and fights, but never walks). The belfry's sill is thin and
+0.85 m above the floor: standing at an arch you see the square, the main street both ways and the mouths of the
+streets south; kneeling leaves only your eyes over it, and lying down hides you.
+
+**The watch:** Marcel (a civilian rig, kind `c` in `enemy.js`: a long belted brown overcoat, a beret and a satchel,
+nothing in his hands, his arms swinging as he walks and over his head when he is pinned down) walks a set route
+(`ROUTE`) from the west end of the main street, stops at the checkpoint to show his papers, and crosses the square
+to the south-east street. Four times on the way the men posted along it go for him and more run in (`WAVES`: the two
+at the checkpoint and one from the end of the street; then up the south-west street with the sergeant from the café;
+then from the east end; then up the south-west street behind him). They are soldiers with a `focus`, an object the
+mission gives them (a position, `ay` where to aim, `live`, `hit(by, weapon)` and `shotAt(by)`): while it lives they
+hunt it and not you, unless you come within 20 m of one or hurt him (`hunt` in `MO.TUNE.enemy`). Every shot at
+Marcel is checked against cover when it is fired, as a shot at you is, and the focus's `from(soldier)` lets them
+shoot only from where you could see them from one of the arches, so nobody hits him from ground you cannot cover:
+elsewhere they keep closing in. With hunters near, he runs to the nearest place they cannot see and you can, and
+kneels there; with none near, he walks on, hurrying once they know him. His health (`MO.TUNE.courier`: a rifle hit
+takes 6.5 of his 100, a submachine-gun round 3.2, before the Difficulty setting, and it comes back after 7 s without
+a hit) is a bar under the objective, and if he dies the mission fails.
+
+**Getting out:** once he is out of the square, whoever is left comes for you, and five seconds later mortar bombs
+fall round the tower (a falling whistle, `incoming` in `audio.js`, then the burst); the roof is hit after about 8 s
+(the bell swings and rings, `bell`), and after 17 s the belfry takes a direct hit that fails the mission if you are
+still above 9 m (a "Get down" clock under the objective). At the foot of the stairs the town is awake: men in the
+courtyard, a machine gun at the east end of the back street, Hale and Marsh waiting in it, and help coming in from
+both its ends. Through the bakery (a box of ammunition by the oven), out of its back door and across the gardens to
+the truck in the orchard lane (`exitHold`; once you reach it you can't be hurt). Checkpoints: inside the tower, in
+the belfry, halfway across the square (only if nobody is after Marcel at that moment), when the shelling starts, and
+at the foot of the stairs; coming back to a later one leaves out the soldier posts of the parts behind you
+(`skipPost`). The map has its own sky, `dusk` (below), and `PR.house` (`props.js`) takes `o.ends`, which gable ends
+have windows (`'l'`, `'r'`, both, or `''` for a house in the middle of a terrace). Since mission 4, a soldier's hit
+shapes stand on his own feet: they were measured from the ground, which for the lookout 13 m up made his body a
+column reaching down to the street.
+
+**Mission 5, The Battery** (`js/maps/battery.js`; December 2026): the night after the clock tower, on the Normandy
+coast. Marcel's plans show four big guns in concrete casemates along the dunes, still shelling the beach where the
+supply ships land, and the ships come back at first light. You go in with Dunning, Hale and Marsh, the Thompson in
+your hands and the M1 rifle slung (`guns: [0, 1]`). The map, from north to south: the fields you start in, with
+hedges, a ruined barn and the road the lorries use; a belt of wire right across at z -10, with a road gate at its
+east end (a striped pole and a sentry box); a sap at x -42.5 that runs north through the wire into the trench line;
+the trench line, bays 16 m long zig-zagging along the north foot of an earth bank from the command post's door at
+the west end to the point at the east (walls 1.8 m high, two machine-gun nests laid north over the wire); under the
+bank, the gallery, a lit concrete corridor 3 m wide and 2.8 m high from x -60 to 60 (caged lamps, trolleys, store
+rooms to the north at x -32, 0 and 32, the middle one the crew room with bunks, a branch south to the back door of
+each casemate, a machine gun at the east end laid down its length, and a door out at each end); the command post at
+its west end (the officer at the map table, the wireless operator and the man at the periscope, all with their backs
+to the door); the four casemates at x -48, -16, 16 and 48, each 13 m by 12 m of concrete, the gun laid south through
+a wide slot over the beach, with a shell rack at the back; on the point to the east, the fire-control post, a block
+of concrete with a stair up its north face to a roof 4.5 m up behind a parapet, and a flak gun's pit beside it; and
+the dunes, the beach (posts with mines on them, steel hedgehogs, wire), the sea, and the landing craft run up on the
+sand with its ramp down, rocking on the swell. Outside the concrete the ground is earth under the grass, and the
+open fields stand a little higher than the tracks, the road and the trench, so only their real hollows hold water
+(until December 2026 the bare patches showed the cobbles underneath, and a field full of shallow pools caught the
+low moon as one white sheet, like ice).
+
+**How it plays:** through the wire by the sap, along the trench line to the command post, through it into the
+gallery, and a charge on the breech of each gun (`coastGun` targets, `fuse: 14`). The quiet way is open: the
+sentries on the way in face away from it, so you can take them with the knife, and the nests' arcs (`arc: 0.75`)
+leave out the sap and the hedge gap leading to it. Until the alarm the guns fire at the beach in turn, one every 34
+to 50 s divided by the number still firing (about every 10 s with all four): a flash and blast out of the slot,
+smoke drifting out to sea, the barrel running back and forward, and, if you are under the bank, the lamps nearly
+going out (`gal` on their lights) and dust coming down from the ceiling. After the alarm a gun fires only while a
+man is still in its casemate. If they see you before the guns go, the alarm sounds and help comes up the road, round
+the west end of the bank or in at the gallery's doors; the first gun to go wakes the whole battery anyway
+(`M.alarm`), and after each gun more men come down the gallery from both doors. With the fourth, men come up the
+road and out of the trench line's east end, and there is a man on the post's roof (`perch`). Up the stair, and fire
+the red flare from its box on the roof (`flareBox`: an `instant` target 4.5 m up, `y0`, whose `foot` is the walkable
+spot at the foot of the stair, which `__mo.reach()` checks instead of a spot round the target). The flare climbs
+about 45 m, then sinks slowly and drifts for 48 s, and the sky's fill light goes up to half way to red while it
+burns (`tint()` in the map, on `MO.sky.hemi`). Then hold the roof for 60 s (`HOLD`, a "Hold" clock under the
+objective) against three counter-attacks, at 1, 21 and 41 s, up the road and along the trench line, the last the
+biggest. Meanwhile the ships' shells land two at a time every 4 to 7 s on the road, the fields and the trench line,
+never within 26 m of you, each with the falling whistle 1.1 s before it lands; a shell kills soldiers within 10 m
+and can hurt you within 9 m if nothing is in the way. When the minute is up, go down the stair and along the beach
+to the boat (`exitHold`): once you reach it the coxswain shouts you in, nothing can hurt you, and 2.5 s later the
+mission is over. Ammunition is in the crew room while the guns are the job, and on the post's roof from the fourth
+gun on. Checkpoints: in the trench past the wire, at whichever end of the gallery you come in at, after each gun (in
+the gallery by its branch), at the flare, and on the roof when the hold is over.
+
+**The soldiers, by part:** every post has a `part` (the wire, the west end of the trench line, the command post, the
+gallery, the casemates, the east end of the trench line, the point), and `PART` gives the phases each part is posted
+in (the phases, `PH`, are `out`, `trench`, `gal`, `guns`, `point`, `hold` and `boat`). The parts ahead are posted
+only as you get near them (`spawnPart`), a restart leaves out the parts behind you (`skipPost`), and a man killed at
+his post stays dead after a checkpoint (`st.dead`, the posts' numbers, kept with each checkpoint). Men still at
+their posts in parts you have finished, far from you and out of your sight, are stood down as the fight moves on
+(`standDown`): on going into the gallery, the ones at the wire who never knew you were there, and with the fourth
+gun, all of them, when the help still queued for the gallery is dropped too. That keeps the number alive to about 20
+at most, which matters because `EN.wave` sends no more help while 16 are alive: before the stand-down, the hold's
+counter-attacks could wait behind men left at the far end of the battery.
+
+**Shared changes for it:** `ground.js` takes a `sea` z from the mission (`def.sea`), past which the world outside
+the painted mask is open water instead of fields; `PR.backdrop` (`props.js`) takes `skip(x, z)`, so there are no far
+hills out at sea (`def.backdropSkip`); the rain leaves out the first eight roofed boxes in `MO.props.dry` instead of
+three (`NDRY` in `fx.js`), so on maps with more roofs it now stops under more of them too; a reinforcement gate can
+give its own spread, `r`, for a gate in a narrow place such as a trench (`enemy.js`); and `__mo.reach()` (`main.js`)
+checks a target more than 1 m up by its `foot` and leaves out a checkpoint that is up on something. Measured from
+six places (the fields, the trench line, the gallery, a casemate, the roof, the beach) with the first three parts'
+soldiers all posted, a frame is at most about 430k triangles and 320 draw calls on Low and 1.2M triangles and 650
+draw calls on High; inside the gallery the world outside is still drawn (nothing hides what is behind walls), which
+is the first place to look if it needs to be cheaper. No mission is listed as coming soon now (`MO.missions.COMING`
+in `js/missions.js` is empty).
+
+**Mission 6, The Crossroads** (`js/maps/crossroads.js`, with the tank in `js/tank.js`; December 2026): dawn on 11
+June 1944, two days after the battery. Les Quatre-Chemins, a village where four roads meet, is the only road north
+for the enemy's armour on this part of the front, and the two men still holding it, Abbott and Reyes, are all that
+is left there. You come in with Hale and Marsh, the Thompson in your hands and the M1 rifle slung (`guns: [0, 1]`),
+to hold it until a relief column comes up the north road. It is the first mission where you defend instead of
+raiding, and the first with armour. The village: two roads 7 m wide cross at a square (a well, a tree, a signpost),
+and terraces of houses (the town's `row()`, as in The Clocktower) front them 6 m out from each road's centre line,
+with gaps between the rows for lanes; in the village the setts run from house front to house front, and out of it
+the roads are earth and gravel. A barricade of sandbags with a cart behind it closes the south road at z 11.5, with
+five steel hedgehogs 14 m further out; the bakery (a two-room `PR.farmhouse` with its door on the barricade side)
+stands just behind it on the east side of the street. Gardens (low walls, two sheds, apple trees) lie behind the
+west side of the south road and an orchard behind its east side, with hedged fields all round. West of the square,
+at the end of a lane, is a walled farm: a chest-high wall (1.4 m) with gates east, west and south, the farmhouse
+along its north side with a door front and back, and an open barn along its south side. Doorways and gaps are 2 m or
+more wide and centred on whole metres, so the path grid gets through them, and the open fields stand a little higher
+than the roads and lanes, so only the hollows listed in `PUDDLES` hold water.
+
+**How it plays** (the phases, `PH`, are `setup`, `w1`, `w2`, `tank1`, `fall`, `hold`, `tank2` and `relief`): you get
+down to the barricade with Abbott and Reyes (the first attack starts when you get near it, or after 45 s), and the
+attack comes up the street and through the gardens and the orchard either side. When it is beaten (a checkpoint)
+there is a breath, with ammunition behind the barricade, then a second attack by the east road under mortar fire
+(`mortar()`: a whistle, then a burst 1.15 s later on open ground 8 to 22 m from you, every 2.6 to 5.4 s). When that
+is beaten (a checkpoint), the first tank comes up the south road, stops at the hedgehogs and shells the barricade,
+with three men posted round it and a few more coming up behind: you go round through the gardens to the west and set
+a charge on its engine deck from behind. That starts the fall-back: more armour is coming, so everyone goes back
+through the square to the farm, under mortar fire and with an attack following (Abbott's and Reyes's posts move to
+the farm's west and east gates). Once you are in the yard (a checkpoint) the farm's west side is attacked, and when
+that is beaten, or after 80 s, the second tank comes in by the east road, turns up the north road and stops in the
+lane mouth (a checkpoint), firing down the lane into the yard. You go out through the farmhouse's back door and
+round by the fields to the north road, and set a charge on that one too; then the relief column's two lorries are on
+the north road (`L.relief`), and you go and meet them. Each tank's own checkpoint (`cp` on its target) is for after
+it blows.
+
+**The tank** (`js/tank.js`, loaded after `squad.js`) is built in code: a medium tank in the enemy's field grey, a
+shade darker and matte (`paint_armour` in `tex.js`, so its big flat plates don't mirror a bright dawn sky and read
+as cream), with a plain white chevron on the turret, sloped armour, road wheels that turn and track links that run
+round the sprocket and idler (each track at its own speed as it turns), a turret that turns at a limited rate, a gun
+that rises, recoils and fires high-explosive shells, and two machine guns, one in the hull and one beside the gun.
+It drives down its route (`route` on the target, a list of points) without steering round anything, so routes keep
+to the roads; it stops now and then on the way for a shot, and at the last point it turns on the spot to its parked
+heading (`face`), one track forward and one back, parks and fights from there. It sees you up to 85 m (less crouched
+or prone), remembers where it saw you for 11 s and hears your shots up to 60 m. Its first shell comes 3.2 s after it
+sees you, then one every 7.5 to 9.5 s, and shells at the same place land closer each time (5.5 m off, then 3, 1.6
+and 1: the first is a warning to run), starting again from the first when you move 3 m; a shell hurts you within 7.5
+m (150 right at it, falling off with the square of the distance) and soldiers within 8 m. Its machine guns fire
+bursts that walk onto you, each round hitting by the same odds as an enemy machine gunner's, and standing in front
+of it while it drives costs 45 health a second. All its numbers are `MO.TUNE.tank`. Bullets spark off it and
+grenades do nothing: only a charge on its engine deck stops it (a target of kind `tank`, `PR.target.tank`, which can
+only be planted from the ground and only once it has parked, `t.locked`; its marker hides while it is away or
+wrecked, `t.hidden`, and follows it as it drives). The charge wrecks it: the turret lifted and knocked round, the
+gun down, the commander's lid blown open, the whole tank blackened and burning, and a second later the ammunition
+going up with a jet of flame out of the turret. Its colliders are three boxes along the hull (the front, the middle
+with the turret, the engine deck) that move with it (`MO.phys.moveBox`), and the path grid is rebuilt round it when
+it parks. The mission works it through `t.tank`: `go()` sends it down its route, `place()` puts it parked at the end
+(for coming back in from a checkpoint), `off()` takes it away, `state` is `off`, `drive`, `park` or `dead`, and
+`t.onPark(tk)` is called when it parks. Its engine and tracks are looped sounds that follow it and rise with its
+speed (`tank_engine` and `tank_tracks`, played through `A.loop` in `audio.js`), and its gun has its own crack and
+roll (`tank_gun`).
+
+**The soldiers:** the attacks are waves (`EN.wave`) from gates in the fields south, on the east road and in the
+fields north-east, and west and north-west of the farm; the only posts are each tank's escort (`part` `t1` and `t2`,
+posted when that tank parks, `spawnPart`), so `skipPost` is always true, and a man killed at his post stays dead
+after a checkpoint (`st.dead`). Abbott and Reyes are squad men with a post (`MO.squad.add`'s last argument,
+`{x, z, face}`): each goes to his post and holds it, facing out and kneeling to shoot, and does not follow you; Hale
+and Marsh follow you as in the other missions. An ammunition box behind the barricade (until the fall-back) and one
+in the farmyard's corner (from then on) restock you when you walk up to them.
+
+**Shared changes for it:** `tank.js` (new); `squad.js` (a man's post); `phys.js` (`moveBox`, a collider that moves
+without leaving dead copies in the grid cells behind it); `mission.js` (a target's marker reads its place as it
+draws, so it follows a target that moves); `audio.js` (`A.loop`, a sound that runs while its owner keeps asking for
+it and fades out 0.4 s after the last call, and the tank's three sounds); `tex.js` (`paint_armour`); and
+`tests/play.js` (a route step `['ready', id]` that stays put, fighting, until that target can take a charge, and
+this mission's route: the scripted player plays it through in about four and a half minutes). Measured from eight
+places (the start, the barricade, the square, the gardens, the orchard, the farm, the north road and from 8 m up
+over the square), a frame is at most about 330k triangles and 180 draw calls on Low and about 930k and 330 on High,
+less than The Battery measured the same way (390k and 310 on Low, 990k and 600 on High).
+
+**Mission 7, The Château** (`js/maps/chateau.js`; December 2026): the night of 13 June 1944, two days after the
+crossroads. The armour you stopped there came on orders from a corps headquarters in the Château de Mérival, a few
+kilometres behind the enemy's line, and the plans for their next attack are in a safe in the general's study.
+Marcel, who drove supplies to the house before the war, brings you, Hale and Marsh to the woods north of its park,
+and Dunning talks you through it on the radio; the Thompson in your hands and the M1 rifle slung (`guns: [0, 1]`).
+It is the first mission fought mostly indoors. The house is 40 m by 16, two storeys and a mansard roof (slate,
+dormers, a pediment over the centre, four chimneys), its fronts in stone with quoins, bands and pilasters. Only its
+ground floor is walked: a corridor along the north side, the kitchen across the west end, and off the corridor the
+salon (now the officers' mess: the long table, a piano, the fireplace), the hall (a black-and-white floor, the stair
+up its west side barricaded at its foot, sandbags inside the front door), the operations room (the old dining room:
+the map table, clerks at their desks, filing cabinets, a wall map) and the general's study at the east end (his
+desk, bookcases, a fireplace and the safe); a line of doors (an enfilade) also runs through every room along the
+south side. Doorways are 2 m wide and centred on whole metres and the inner walls stand on half metres, so the path
+grid gets through every door. The upper floor is a hollow shell on a floor slab: most of its windows are glazed,
+some lit, and the four with men posted at them (`perch`) are open, so those men see out and can be shot. Round the
+house, inside a 2.6 m park wall: the lawn to the north with cedars and oaks, the walled kitchen garden with its
+greenhouse, and a shed by the kitchen door; the breach in the north wall where a beech came down (the wall stepped
+down either side of the gap, rubble, the tree with its root plate up); the formal garden to the west (box hedges
+round four beds, gravel walks, an urn); the forecourt to the south (a fountain, two staff cars and a lorry,
+sandbags), the drive down an avenue of limes to the lodge at the main gate, and the guards' huts in the south-east;
+to the east the terrace, and the stable yard behind its wall, with the stables along its north side (a hayloft over
+them), the coach house on its east side (its arch leads to the back gate), and on its south side the signals office
+(a switchboard, a clerk, the radio against the back wall, the aerial on the roof).
+
+**How it plays:** through the breach, across the lawn past its patrols (quietly if you can: if they see you before
+you are inside, the alarm goes and men come from the huts and from the west, though the men in the house stay at
+their posts: the alarm's call reaches 30 m round you, as far as a man who spots you calls out), and in by the
+kitchen door; through the house room by room to the study, past fourteen men in its rooms and three at the front;
+the maps on the operations room's table if you want them (an optional `papers` target); a charge on the safe's door
+(`safe`: the door swings open and smokes when it goes), then the plans out of it (`papers`, an `instant` target that
+is `locked` and `hidden` until the safe is open). The safe wakes the house (`M.alarm`): men come up the drive and
+from the huts, men appear at the upper windows over the forecourt and the terrace, and a second lot follows 30 s
+later. Out by the study's east door, across the terrace into the stable yard (a man in the hayloft door), and a
+charge on the radio in the signals office so that nobody can warn the roadblocks; then through the coach-house arch
+to Marcel's car at the back gate (`exitHold`: once you reach it nothing can hurt you, and 2.5 s later the mission is
+over). Ammunition is in the kitchen until the alarm and on the terrace after it. Checkpoints: inside whichever door
+you got into the house by, in the hall, at the safe, with the plans, with the maps and at the radio.
+
+**The soldiers:** every post has a `part` (the lawn, the house, the front, the windows, the yard, the loft), as in
+The Battery: `PART` gives the phases in which the parts posted from the start are kept (`skipPost` leaves them out
+after), `LATE` the parts posted only when the alarm goes (`spawnPart`), and a man killed at his post stays dead
+after a checkpoint (`st.dead`).
+
+**Shared changes for it:** `props.js` (the `safe` and `papers` targets); `phys.js` (a path asked for from inside a
+blocked cell, as by a man pressed against a wall, now starts from the free cell nearest his real position; it used
+to start from the first free cell found, which could be on the far side of a thin wall, so he walked into the wall
+and stuck there); `squad.js` (`MO.squad.near(k)`, a free place near you with nothing between you and it, used when a
+squad man is put down at a checkpoint or catches up with you; one put down exactly where you stood had nowhere to
+step aside to, and stayed in your view); `hud.js` (each compass label goes on whichever of the two rows it fits,
+measured, and stays inside the compass; three marks close together used to print over each other); `tests/play.js`
+(this mission's route, and where each death happened). Measured from twelve places (the breach, the lawn, the
+kitchen, the corridor, the hall, the operations room, the study, the forecourt, the terrace, the yard, the signals
+office and from 9 m up over the forecourt), a frame is at most about 470k triangles and 310 draw calls on Low (in
+the corridor, with the house's men posted; 250k and 250 without them) and 1.04M and 590 on High, a little less than
+The Battery on High.
+
+**Content note and blood:** the first time the game opens a screen says it shows war violence and some blood
+(`localStorage` `ironveil:terms` = `1` once accepted); Settings has a Blood effects switch (off turns hit puffs into
+dust).
+
+**Hurt, the HUD and the menus (December 2026, after Black Ops 2 and Ghosts):** being hurt puts blood on the screen
+(the lens: `LENS` in `render.js`, its shapes baked once into a 512 x 512 texture): smears creep in from the frame,
+corners first, with flicks, spatter and runs, further in the more of your cap you have lost (nothing until three
+tenths of it is gone; on 22 December 2026 it was cut to about a fifth of what it was and is held off the middle of
+the picture, `lensMid`, because at 30 health it had covered over half the screen and a fifth of its middle: Warzone
+uses the same code); each hit throws a fresh splash on the side it came from; it dries darker and draws back as you
+heal, and with Blood effects off it is grey-brown dirt (the old flat red tint is now only a moment's darkening at
+the edges on each hit; the amounts are set in `player.js`). Health wears down: each wound (from a hit taken while
+whole until you are whole again) heals to 90% of the cap before it, 100, 90, 81, 72.9 and so on, never under 40
+(`capK`, `capMin` in `MO.TUNE.player`; under 40 the heartbeat and the grey "dying" look would stay on, and the test
+player's retreat would never end); coming back in at a checkpoint and restarting give it all back, so it is the
+price of a fight you came through. The health bar has no word over it; its end past the cap is hatched red and
+flashes when the cap drops, and it stays faintly on while you are whole but worn. A round radar (`hud.js`, bottom
+left, under the objective on touch screens, redrawn about 15 times a second) turns with you and shows the walls and
+buildings from the colliders (baked once into a plan, again when one falls), the water, your view, the squad, the
+targets and the way out, your ping and the north; the enemy shows only when he fires (a red dot for about 2.6 s) or
+is in a fight with you in his sight, or one of the squad has him in his sights, and a tank while it has you in view.
+Nothing on the HUD names what it is: no "Objective" or "Health", the opening card shows only the stamp (place and
+time), and the status panel heads with the objective. The type is Black Ops One (big titles, chipped by a speckled
+mask, `--grit`), Oswald (the interface), Teko (big numbers) and Barlow Condensed (small text), from Google Fonts;
+the typewriter face is gone. `js/title.js` (loaded first, before three.js) draws the loading screen and the title:
+dark, a masked soldier on the right, the menu on the left as a stack of thin bars, the chosen one lit, with a line
+under it saying what it does (up and down or W and S move it; Deploy shows the mission's line), and on the loading
+screen the mission and a tip. The soldier (rebuilt from scratch in December 2026, after the Call of Duty: Ghosts
+poster; no skull, logo or national sign) is a close three-quarter bust of an operator in the soldiers' modern kit
+(`gear.js`): a high-cut helmet in a camouflage cover with rails, a four-tube night sight swung up, a headset, a
+black gas mask with amber eyepieces in clipped steel rings and a filter on the cheek, a knit hood, a plate carrier's
+shoulder straps and a radio aerial, lit by a warm key that pools on his head and leaves the near half of the face
+dark, a cold back light that rims the far edge and glows in the haze beside it, in the rain, graded nearly black and
+white with grain. It is a square picture made by a signed-distance fragment shader of its own, without three.js (so
+AutoRes never sees it), once: it starts only after the loading screen's first frame, its program builds off the main
+thread where the browser allows (`KHR_parallel_shader_compile`), it draws in bands of about 20 ms, is copied into
+both screens, and its graphics context is let go. On the title it pushes in slowly with a haze drifting over it (no
+motion for players who ask for less); once the loading screen has faded it leaves the page with its copy of the
+picture. A first visit's content note ("Before you play") has the title's look: the same picture behind it (copied
+in while it shows, let go when it closes), a stencil heading and the two choices as bars. Since 22 December 2026 it
+also has a **Show blood** box (`#n-blood`, off to begin with since 23 December 2026 (an owner's choice; a player who
+had already saved settings keeps what they had), the same setting as Blood effects in Settings; ticking either sets
+both). No gore, no hate symbols: the enemy wears a field-grey camouflage (a grey with green in it, about as dark as
+the plain `wool_grey` 0x575c4c he wore before; the bluer grey before December 2026 turned pale blue under the moon,
+so the enemy looked like ghosts) with charcoal and grey kit, and no markings but plain patches (`gear.js`); his
+trucks and flak guns are a dark field grey too, `paint_field` 0x4a4d42 in `tex.js`: they were `paint_grey` until
+December 2026, which the moon turned a pale toy blue, and `paint_grey` is still his kit, the mast, the lockers, the
+bollards and the searchlight.
+
+**Files** (plain scripts on one `window.MO` namespace, loaded in this order by `index.html`): `js/title.js` (the
+loading screen and the title menu, first of all: see Hurt, the HUD and the menus), `js/core.js` (maths, seeded
+random, events, `MO.T` for words, settings and save), `geo.js` (`MO.Builder`: parts with a baked transform and
+vertex colour, one merged mesh per material, UVs projected in metres, hand-written box colliders fitted to what you
+see (a car is its running gear, body, bonnet, windscreen and seats or roof, about six boxes, so you can stand on its
+body or roof and a round over the bonnet or through a burnt-out car's empty windows goes on through; a lorry is its
+front, bonnet, cab, bed and canvas; a crate, a tent and a knocked-out tank likewise; until December 2026 each was
+one padded box); bevelled boxes, lathes, extrusions, tubes, leaf cards; on Low quality a mission's world is built
+with a lighter bevelled box, 44 triangles in place of 108, because a sandbag wall is hundreds of them: the shape is
+the same, only the roundness of the edge is less, and the weapon keeps the round one (the figures took it too until
+December 2026's kit: on Low they now take the light one); and in the copy of the world that only the shadow pass
+draws, each bevelled box stands in as a plain 12-triangle box when its bevel is up to 6 cm (a bigger one, as the
+44-triangle light bevel), set by `shadowStand`: a shadow texel is about 8 cm on High and 16 on Low, so the shadow's
+outline is the same, and the shadow pass draws back faces, so a caster a little bigger than the box you see never
+darkens its own edges. December 2026: on High that copy went from 360k to 173k triangles in The Night Drop, 348k to
+294k at The Radio Mast, 274k to 186k at the bridge and 604k to 248k at the Rail Yard, with the same picture (in the
+same paused frame, under 1% of pixels changed slightly, along shadow edges and in wet reflections)), `tex.js` (the
+texture families as small GLSL `surf(uv)` functions baked to albedo, AO/roughness/metalness and normal maps; the
+material presets `MO.mat(name)`; the lines added to `MeshStandardMaterial` for world-space variation and rain
+wetness, and for the rim of light on figures: skinned meshes, which are only the soldiers and the squad, get a thin
+edge lit by the mood's `fig` light, more on what faces the sky, plus a trace all over, because a soldier at night
+was a black shape against a black hedge and he is what you have to see first (the edge takes the colour of what he
+wears lit by that light: until December 2026 it added the light's own pale blue, which made soldiers look like
+ghosts); and three savings that leave the picture exactly as it was, checked pixel for pixel: a material's
+occlusion, roughness and metal are one texture and it is read once instead of three times, a lamp, muzzle flash or
+blast is not worked out for a pixel beyond its reach, and a material that sets its own colour, roughness and normal
+from its own reads of the maps, `own: true` in `MO.patchStd` (the ground), leaves out three's reads of the same
+maps; the baked occlusion/roughness/metal/height texture is 8 bits a channel, and the relief is worked out from a
+float copy that is thrown away after baking), `render.js` (quality presets low/medium/high, the HDR target, the gun
+pass (its own camera with a 43 degree view, narrower than the world's, so the gun and hands are drawn big in the
+lower right as in modern shooters; 52 until December 2026, when each gun's hold `pose` in `weapon.js` was also moved
+higher and closer), bloom, the final grade (with no colour fringing: until December 2026 it pulled red and blue
+apart toward the edges of the screen, which turned anything a pixel fine, like distant chain-link in the
+searchlight, into a magenta and green checkerboard); `R.warm()` builds every shader the scene can need and puts
+every shape and texture on the graphics card, behind the loading screen and behind the fade at each deploy, so the
+first shot, blast or soldier, or the first look round, does not stall a frame (it draws one frame with everything
+shown, in view or not: until December 2026 only what was in view went up then, and the rest the first time it turned
+into view); each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
+still casts a shadow, `figShadow`, within how many metres of you a soldier is drawn in full detail, `figFine` (14 on
+High, 9 on Medium, further when you aim), beyond how many he is drawn thinned, `figThin` (25 on Low, 36 on Medium,
+50 on High), and how sharp a texture stays when seen at a slant, `aniso` (the colour, then the relief and roughness:
+4 and 2 on low, 8 on the others; the ground is most of the picture and all of it is at a slant); and the whole HUD
+is scaled as one, `MO.uiK`, from a 1366 x 768 laptop up, so its text is about 18 px at 1080p (a browser without CSS
+`zoom` keeps it at its own size). **What costs a frame is pixels, not geometry**: timed in the same page, hiding the
+shadow copy of the world, the grass or the figures' shadows changes nothing that can be measured, while halving the
+pixels cuts the frame by over a third and texture reads are most of the rest, so speed work belongs in the materials
+and the resolution), `sky.js` (the sky shader, the moon or sun light and its shadow, the environment map; **moods**:
+`MOODS` holds every colour the sky, light and fog use (and `fig`, the rim light on figures, `far`, how much more of
+it a man beyond 24 m gets on Low only (`uFar`: lit from over your left shoulder and darker on the other side, so on
+a school laptop a man 30 m off at night differs from what is behind him by about 40 of 255 instead of 12 to 25; The
+Crossroads, in daylight, sets it to 0, and Warzone does not use it), and `exp`, how bright the frame is made before
+the tone curve, with `lift`, how much more its dark part gets (`render.js`: all of it below a brightness of 0.012
+before exposure, none of it above 0.09, which is about a moonlit wall): night is `exp` 1.15 with `lift` 1.3, so the
+darks get 1.5 and what the moon lights 1.15, and dawn is 1.3 all over. Both were a little too dark until December
+2026; night was then made 1.5 times brighter all over, which turned walls and soldiers facing the low moon a
+daylight grey, as if floodlit, so a few days later the lift took its place), how much rain falls and whether there
+is lightning; a mission picks one with `mood: 'dawn'`, night if it says nothing; `dusk`, for mission 4, has the sun
+just down behind the roofs in the north-west, the cloud breaking up red and the last of a shower blowing through),
+`ground.js` (the ground mask and wet-ground shader, the planar reflection on medium and high (its camera sees 260 m,
+so for that pass the sky dome, 400 m out, is drawn at half size and centred on it, from the `reflect` event in
+`sky.js`; until December 2026 the sky was left out of the reflection and puddles and the river reflected black,
+which at dawn looked like holes in the ground), `MO.ground.at(x,z)` for footsteps; rain rings are worked out only
+where there is a puddle within 34 m; grass keeps 35% of the moon's own highlight (its blades shade the rest, where a
+flat shiny plane would not; only what the moon adds is scaled, so lamps, fires and muzzle flashes glint on wet grass
+as before) and soaked grass is rougher than soaked cobbles or mud (0.42 against 0.2), because until December 2026
+soaked grass caught a low moon like wet tarmac and showed a big white patch that read as snow or ice (puddles,
+cobbles and mud shine as before); a fourth value from a mission's `paint` marks running water, a river or a ditch,
+whose surface slides with the mission's `flow`; past a mission's `sea`, a z, the world outside the painted mask is
+open water instead of fields), `phys.js` (boxes in a 4 m grid: movement, ray casts, sight lines; a box is
+axis-aligned or, when its prop is turned, an oriented box (`ob`: its centre `ox`/`oz`, heading `oc`/`os` and half
+sizes `hx`/`hz`, made by `colR` in `geo.js`, and by `col` under a turned `at()` and `colSeg` along a slanting wall),
+which movement, ray casts, `floor`, `blocked`, the path grid, the map, the radar and falling bodies all test in its
+own frame, while its `minX`..`maxZ` are only the bounds that place it in the grid; until December 2026 every
+collider was axis-aligned, so a turned car or hut was stopped by the box round it, up to half as wide again, a
+slanting wall was a staircase of boxes thicker than the wall, and a round fired at a car up close stopped in the air
+beside it; a 1 m path grid with A*: a cell is shut when its centre is within 0.42 m of a box (a thin turned box
+counts at least 1.04 m across, so no row of centres slips past it), and a long wall too thin to reach either row of
+centres beside it, as mission 8's wire fence on its whole-metre lines was, shuts the row under its own middle, so
+the grid and the collision agree, which the tests check; a box marked `thin` stops walking but not bullets or eyes,
+one marked `hide` is left off the map; a mission with a long way round names the crossing in `via` and a failed path
+search is tried again through it; the search keeps its open list in fixed arrays, so it makes no garbage; what you
+can stand on, `floor`, and whether there is headroom, `blocked`, look in every 4 m cell the body overlaps: until
+December 2026 they looked only in the cell under its middle, so a step that began exactly on a cell line, as one in
+the middle of mission 4's second flight does, could not be stepped onto while the step after it already stopped
+you), `props.js` (walls, hedgerows, trees, houses, the farmhouse you can go into, barn, church, sandbags, flak gun
+and clutter; trench walls and duckboards, the roofless ruin, machine-gun nests and their gun, the searchlight beams
+and aircraft in the sky, the bridge, the mill wheel and the demolition charge), `vehicles.js` (December 2026: the
+army truck, the staff car and the saloon, our tank, the crashed glider's shape, and the burnt-out truck, car and
+tank. Until then each was a dozen bevelled boxes. Bodywork is made by `shell()`, rounded sections joined along the
+vehicle with a crease wherever one run of sections ends and the next begins (a bonnet, a cab, a cast turret), and by
+`sheet()`, a grid of points with a thickness (mudguards, the canvas sagging between its hoops, a sprung bonnet); a
+wreck is the same vehicle with its glass, tyres, canvas and seats gone, let down on its rims. A truck is about
+25,000 triangles on High and 8,000 on Low. The colliders are the ones each vehicle had, to the centimetre, nothing
+in the file draws from the props' shared random stream (what varies comes from `own()`, seeded by where it stands),
+and no vehicle carries a mark. `maps/chateau.js` keeps its cars' colliders in `car()`), `missions.js` (the campaign:
+registering missions, unlocking, which one to build), `maps/hamlet.js`, `maps/compound.js`, `maps/bridge.js`,
+`maps/railyard.js`, `maps/clocktower.js` and `maps/battery.js` (one file per mission: its ground paint, its world as
+coordinates, its targets, soldier posts and patrols, reinforcement gates, title-screen camera views, radio lines and
+script hooks), `level.js` (builds a mission's world: merges it into 40 m chunks so what is behind the camera is
+skipped, one shadow-only merged copy, the targets, the grass (since December 2026 each tuft is a clump of six blades
+on High, five on Medium and three on Low, leaning outward, dark at the root and paler at the tip) (and reeds along
+water, three to five bent stems to a clump with a bulrush here and there, where a mission gives `reeds(x, z)`; one
+mesh for each 52 m square, so what is behind the camera is not drawn; a blade's normal points up like the ground's,
+so it is rough (0.8) and keeps a fifth of the moon's or sun's own highlight and about a third of the sky's
+reflection, as the ground's grass does: until December 2026 every blade looking toward a low moon or sun caught the
+full glare and the field read as white straw, where real blades stand up and scatter it), the path grid, and a fixed
+pool of point lights, 4 on low, 6 medium, 8 high, that moves to the lamps nearest the player), `fx.js` (rain in a
+vertex shader, which leaves out the first eight roofed boxes in `MO.props.dry` (`NDRY`; three until December 2026,
+when mission 5 needed more), two particle pools (the lit one also draws solid chips and splinters, kinds 3 and 4,
+that fall, spin and bounce on the floor under where they were made; a streak's quad, kind 1, and a ground ring's,
+kind 2, come out back to front, and until December 2026 the pools and the rain drew only the front of a quad, so no
+tracer, spark, spray or raindrop had ever been drawn (0 pixels changed with the rain on or off): both sides are
+drawn now, the rain at 0.4 of the brightness it was written with, and only one round in three of yours, one in two
+of theirs, is a tracer), bullet holes (below), brass, three shared flash lights (two on Low; a flash takes a free
+one, else the one closest to going out: from 2 to 5 December 2026 that search was commented out by mistake, so every
+flash took the first light and put out the one before, and firing just after a blast cut its glow short; a flash can
+light your own gun and hands less than the world, and your own muzzle flash gives them only 0.3 of it,
+`MO.weapon.flashOnGun`, set by `F.forGun` around the gun's own pass: at full strength, half a metre from the
+receiver, it lit your trigger hand like a lamp on every shot until December 2026); camera shake is a 0 to 1 "trauma"
+that decays, `MO.fx.shake`, which the frame loop turns into a smooth wobble by its square: a blast sets it by
+distance, a hit on you adds to it, and so do your own shots up to a limit, `joltCap`; on top of it, since December
+2026, the picture's own shake, added to the camera in `F.update` after the gun has fired so it never moves where
+rounds go: a short hard judder with each of your shots (`F.fireShake`, by the gun's kick), the heavy shudder of a
+blast near you (`F.blast`, nothing past about 35 m) and the nods and turns of the walk from `player.js`, all of it
+scaled by Camera shake. **Impacts** (`F.impact`, December 2026, after the way CoD Ghosts answers a shot): each
+surface throws its own mix out along the way the round glances off (the player's shots pass the round's direction):
+stone, brick and concrete a bright flash, a wide fan of sparks, a jet and a hanging puff of dust and chips that fall
+and bounce; metal a shower of sparks, a flash of light, a glow where it struck and a wisp of smoke; wood pale
+splinters and brown dust; earth a spray of clods and a brown puff; water a crown of drops, a jet, rings and spray;
+glass glitter and shards; fewer bits far off; dust and chips take the scene's light (`F.lit`); where
+`MO.weather.impact` finds snow it throws up the powder instead. **Bullet holes stay**: 240 marks in one mesh (`DN`),
+the oldest fading as new ones come, each scaling what is under it by a factor (under 1 a hole, over 1 the paler
+fresh material; the frame is floating point) and adding a little of that material lit by the sky's fill (`F.amb`),
+so a mark is dim by moonlight and bright by day: a dark hole in an irregular crater of broken stone with grit and
+cracks round it, a hole split along the grain with pale torn fibres in wood, a dent with a bright ring and a grey
+splash of lead on metal, a damp scar on earth, a hole in white powder on plaster, a star of cracks on glass, and a
+blast's scorch), `audio.js` (every sound and the four music stems synthesised into buffers;
+`MO.audio.play(name, {x,y,z,vol})`), `input.js` (keyboard, mouse, touch; when the browser reports that the mouse was
+let go, that is a pause only if the player did it with Esc: when the game let it go itself, for the death screen or
+a menu, the report can arrive after you are back in play on a slow machine, and it used to pause the game by itself
+right after Retry), `player.js` (walking off a step up to 0.46 m down, on stairs or a kerb, puts you on it at once
+and eases the view down, instead of a short fall; a checkpoint keeps its height, so you come back in on the belfry
+floor; the view as you move, December 2026, `BOB`: one step phase, `stepPh`, drives the head bob, the gun's bob in
+`weapon.js` and the footsteps, so each footfall lands on a dip of the view: about 7 cm up and down at a walk with a
+sharp dip into each step, a sway of 2.4 cm and a roll of about a degree over the foot you stand on and a small nod
+at each footfall, 1.45 times that sprinting, about half crouched, a fifth aimed; landing drops the view on a spring,
+about 12 cm from a 2 m drop, and nods it, a jump dips it, and a sprint leaves you breathing hard for a while; Camera
+shake scales the bob, Half to 3/4 and Off to half, and Off leaves out the nods and turns), `gunmodel.js` (the
+Thompson, the M1 rifle, the scoped M1903 (with its bolt, a cartridge, and a second right hand closed round the
+bolt's knob for working it) and where every bone of the gloved hands goes; `glove.js` (December 2026) grows one
+closed leather glove over those bones, so knuckles, the webs between the fingers and the ball of the thumb are one
+skin, and makes the sleeve with its folds; the seams, wrist strap, buckle and cuff are laid on it. Until then each
+finger was its own tube. The guns share the same two hands: about 37,000 triangles a hand with its sleeve on High
+and 16,000 on Low; since December 2026 the guns have their own materials (`gunMats`: blued steel, darker small
+parts, bare steel, oiled walnut, webbing and leather, on three texture families added to `MO.FAM`, `gunmetal`,
+`gunwood` and `gunweb`), worn bright on every edge that sticks out and dark with old oil and dirt in every recess,
+both worked out from the built shape by `finish()` (long triangles split to 12 mm, then the curvature along each
+edge and how much of the gun lies within 3 cm round each point, from a grid of 2.5 mm cells; the vertex colour
+carries brightness, wear and depth; about a second a gun at load), with slotted screws, domed pin heads, sling
+swivels and a sling on each gun hanging in a loose curve below the hands (webbing on the Thompson and the M1,
+leather with a brass hook on the M1903), the M1's clip latch, safety and handguard ferrule, and the M1903's grasping
+grooves and cross bolts: about 55,000 triangles a gun with the hands; the rifle is drawn round the Thompson's two
+hands, with its trigger, wrist and fore-end section where the Thompson's are, so one pair of hands fits both),
+`weapon.js` (two guns, one in the hands and one slung, each an entry in `GUNS`: the M1A1 Thompson, 30 rounds,
+automatic, 26 damage, three quarters of it past 60 m; and the M1 rifle, 8 rounds, one shot a press, 85 damage at any
+range, tight when aimed, a hard kick, its empty clip springing out with a ping after the last round and reloaded
+from the top. Since December 2026 a mission can hand out other guns: its `guns` list picks the two (`[0, 1]` when it
+has none; `?guns=2,0` overrides it for testing), and the third gun is the scoped M1903: 5 rounds, 150 damage (one
+shot kills anyone), a 4x scope, the bolt worked by hand after every shot (about a second: the rifle cants, the right
+hand leaves the grip as a fist round the knob, lifts, draws back, the empty case flies, pushes home) and loaded a
+round at a time, each pressed in by hand (firing stops the reload with what is in). Behind the scope the view is
+four times narrower, turning slows with it by the same rule as aiming (0.8 / 4), the gun is out of sight, and the
+aim drifts in a slow figure of eight (less crouched, less again lying down, more when moving or hurt); holding
+Sprint (on a touch screen, the Steady button) holds your breath and steadies it for about four seconds, and running
+out leaves you gasping and swaying more until it comes back. The drift is in the camera itself, so the round goes
+where the reticle is. What you see through it (December 2026, after a period telescopic sight, not a modern one) is
+drawn by the gun's camera as a factor on the picture (`SCOPE_FS` in `weapon.js`): a disc of glass a little brighter
+in the middle and darker and warmer toward its edge, with specks of dust and a thin lit rim, and a fine cross with
+heavy bars in from the sides and a pointed post from below whose tip is the aim; turning, walking, breathing and the
+kick slide the disc off the middle (`eyeX`/`eyeY`, loose springs), so a crescent of shadow comes in from the far
+side, and the view goes dark a moment as the eye reaches the glass, then opens out. The black round it is the page's
+own mask (`#scope .sc-l`, true black over the picture's grade, which lifts the darkest black toward blue), moved
+with the eye by `weapon.js`, which also hides that mask's old reticle lines. Its numbers, and how the rifle turns
+while the bolt is worked, are in `MO.TUNE.scope`. Springs, recoil, aiming, a reload timeline for each, the swap,
+instant-hit shots. In a reload the hands turn to hold what they carry (the hand models are shaped round the gun, so
+moved without turning they showed the palm the wrong way round): the Thompson's left hand takes the magazine by its
+side, pulls it down and away and pushes a full one home; the M1's right hand leaves the grip for a clip at the belt,
+brings it over the opening and presses it in. A shot kicks the gun in the hands (`rc` in `weapon.js`: snapped back
+and up at once, then sprung home; about 2.1 cm and 2 degrees for the Thompson, 6.5 cm and 6.5 degrees for the
+rifles, `vk` per gun, 0.6 of it when aimed, each round a little different; until December 2026 a shot moved the gun
+under a millimetre, and until later that month the kick was 1.3 times smaller). The view, per shot and per gun's
+`kick` (1.3 for the Thompson, 2.86 for the M1, 3.12 for the M1903: 1.3 times what they were until December 2026;
+0.62 of it when aimed, 0.85 crouched, 0.6 lying down): a kick up that comes back (`P.kickP`, 0.019 rad; a third more
+for the rifles, whose kick is gone before the next shot), a climb (`P.pitch`, 0.0052 rad: about 9 degrees over two
+seconds of Thompson fire from the hip) and the burst's sideways path (`PAT`, in `P.kickY` and `P.yaw`). The climb
+recentres the way the view kick does in CoD: 0.1 s after the last round, 70% of it (`owed`) eases back down over
+about a third of a second, but never below the pitch the burst began at (`p0`), so pulling down against it is never
+undone; a two-second burst ends about 3 degrees up (about 2 until the kick went up by 1.3 in December 2026; aimed,
+about 1.7). Then what never moves where the rounds go, all scaled by Camera shake: a roll every shot, half to full
+strength, mostly one way (`P.kickR`); a punch of the field of view, wider for a moment as if the stock shoved you
+back (`P.fovT`/`P.fovK` in per cent, so it is the same inside the scope: about 1 degree for the Thompson, 1.5 for a
+rifle shot); and through a long burst a wobble, each shot adding to the trauma up to a limit (`MO.fx.joltCap`: 0.14
+a round up to 0.65 for automatic fire, 0.36 up to 0.5 for a rifle). A hot barrel smokes: each round adds to `smokeH`
+(the gun's `smoke`: 0.045 a Thompson round, 0.11 an M1 round, 0.16 a sniper round; it cools by 0.28 a second), and
+once the shooting stops, while it is over 0.12, wisps curl up off the muzzle from `MO.fx.barrelSmoke`, a pool of its
+own (`F.gunSmoke`) on layer 1, so the gun's camera draws it and it rises from the muzzle as you see it; fainter when
+aimed, none from a short burst. From 7 to 8 December 2026 a comment had swallowed the climb and the sideways path,
+so the view only kicked and came back. The M1 plays the M1903's report (the same .30-06 round) with its action
+cycling after it, and the Thompson's shot has a heavier low end. A hit you score ticks in your ears as the marker
+shows (`hitmark`, higher for the head; `killmark`, a heavier double tick, on a kill). Getting hit flinches the view
+(`P.damage`). The gun fires on a clock (each round is due one interval after the last, and what is left of a frame
+carries over while the trigger is held), so the rate of fire is the same at 20 frames a second as at 144; nothing is
+banked while idle. Sideways recoil follows a fixed path through a burst (`PAT`), so it can be learned; a new burst
+starts 0.35 s after the last round. On top of it (December 2026, `MO.TUNE.recoil` in `weapon.js`) no two bursts are
+the same, as with a real gun: each burst scales the path at random (65% to 135%), each round's kick up and climb
+vary by up to a quarter either way, and the burst wanders sideways as a random walk (about a degree over a long
+burst), all of it held by pulling down and against it. Pouches from the fallen give rounds for both), `ragdoll.js`
+(rebuilt December 2026: how a soldier falls when he dies. A death has two parts. First a short directed fall (a
+quarter to two thirds of a second) that `plan()` picks from the part struck, the way the round was going, what it
+was and what he was doing: a head shot drops him where he stands, knees first, with the head knocked the way the
+round went; a round in the chest from the front knocks him back a step with his arms coming up and puts him on his
+back (a rifle round much further than a Thompson round); from behind he arches, stumbles forward and goes down on
+his face; a hit off to one side or in an arm spins him round that shoulder; a leg hit knocks that foot away and he
+topples to that side; in the belly he doubles over with both hands on the wound and sinks; on the run he pitches
+forward and tumbles on; kneeling or ducked he slumps where he is; down on the ground he falls back; a blast throws
+him. `drive()` moves the body's 16 points (hips, waist, shoulders, head, elbows, hands, knees, ankles, toes; two
+more for the weapon he drops) along a pose built from the one he died in (hips carried and turned, the trunk bent at
+the waist, the head at the neck, feet planted or stepping, knees and elbows by a two-bone solve). Then they are
+handed over with the speed they have, plus a last shove on the part struck, to the physics: rods and the limits a
+body has (the waist bends about 60 degrees, knees and elbows fold one way, the spine does not arch back), the ground
+and the level's boxes, friction, and a moment of muscle tone before he goes limp. The figure is posed from the
+points each frame, eased in from the pose he died in over 0.15 s; the points stop once he lies still (2 to 3 s, 6 s
+at most). Until then the whole fall was physics with muscles letting go part by part, which sat most men down as if
+on a chair and put a man shot in the chest from the front on his face. Callers pass
+`hit(dmg, head, dx, dz, silent, w)` a sixth argument `w = { x, y, z, dy, f, kind, zone, gun, fx }` (where it landed,
+the round's climb, how hard, `'blast'` or `'melee'`, the part struck, `'rifle'` or `'smg'`, and `fx` when the blood
+is already shown); the strengths are `MO.TUNE.enemy.fall`. Limits that only push one way make good what this step's
+movement added at once and an overrun that was already there a little at a time without counting as speed, because
+undoing that at once is what used to throw a leg into the air after the body had landed; keep it that way if you add
+a limit), `wounds.js` (December 2026: what a round does to a man. `MO.wounds.zone()` finds the part struck from his
+bones as posed (head, chest, belly, an arm, a leg) and where the round went in and came out. Blood puffs back toward
+the shooter at the entry and sprays out of the far side the way the round went, with a mist (much more from the
+head); a wall close behind him is spattered, and drops spot the ground. Each wound leaves a mark that stays on him
+alive or dead: a hole, wet and dark round its edge, and a stain that soaks out through the cloth over a few seconds
+and runs down (one small skinned mesh per wounded man, built from the triangles of his figure near his wounds, that
+multiplies what is under it), placed where the round's line meets the outside of his figure (a ray test against his
+own triangles in their rest pose, so a hole sits on the plate carrier, pouch or cloth it went through). A man hurt
+and still standing drips now and then, and blood pools out from under a body once it lies still. (Its colours on the
+ground were halved on 22 December 2026: they came out scarlet by starlight.) Blood on the ground and walls is drawn
+in the scene's own light, not multiplied, so a pool still reads at night. `MO.wounds.bullet()` takes the player's
+round through the men it strikes: a rifle round goes on into a man behind with about half its damage
+(`MO.TUNE.wounds.pierce`), a Thompson round only through an arm or a leg; a headshot still always kills. With Blood
+effects off: dust off the cloth, grey holes, no stains, drops or pools. It also stops `fx.js` drawing its old round
+red puff for a `'flesh'` impact), `body.js` (the soldier under the kit, December 2026: shirt, sleeves, trousers,
+boots, gloved and bare hands with fingers and a modelled head, each lofted from rings of points with creases in the
+cloth itself, strongest at the elbow, the knee and over the boot; its header says how, and `weld()` in it shares the
+corners of a finished figure), `arms.js` (the weapons soldiers carry, as everyone else sees them: a bolt-action
+rifle for the enemy, a self-loading one for ours and a submachine gun, each stock one lofted piece; grips, muzzle
+and butt plate are where the older box-built ones had them), `gear.js` (what the soldiers wear, since December 2026
+a modern special-forces kit: the loadouts, `MO.gear.KITS`, four for riflemen, two for sergeants and three for ours,
+and `MO.gear.pick`, which deals the enemy's out in a shuffled turn so neighbours differ and gives ours theirs by the
+order they join the squad, so Hale always looks like Hale; three soldier-only textures added to `tex.js`'s families
+(a field-grey camouflage, a tan one and a nylon weave) and the materials made from them, `kit_camo_e`, `kit_camo_f`,
+`kit_nylon`, `kit_hard` (`tex.js`'s fine-grained `hide` in white, coloured by the vertex colour: boots, pads, masks,
+headsets, radios) and `kit_lens` (glossy, no texture); and `dress()`, which builds the kit onto the rig: a plate
+carrier with magazine pouches, a flap pouch and a cummerbund with rows of webbing, a heavier one with shoulder
+plates, a collar and a groin flap, or a chest rig; a radio with its aerial, a hydration carrier, an assault pack or
+a radio set with a tall whip aerial (the leader's outline); a battle belt with pouches and a pistol on the thigh;
+pads at the knees and elbows; and the head: a high-cut helmet with rails, a headset and night-vision flipped up, a
+round full-cut one, the old flared shape in a cover, a patrol cap or a boonie, over a balaclava with goggles, a gas
+mask, a half-mask respirator, a plain hard face mask with one visor slit, or a scarf and glasses. Winter (December
+2026): on a mission whose mood has snow (The Radio Mast) each loadout is worn in its winter version
+(`MO.gear.WINTER`, laid over `KITS` by `MO.gear.kit`, so Hale is still Hale): the enemy in dirty off-white
+overwhites with a smock that swings with the thighs, white and grey helmet covers, grey kit and boots, knit gaiters,
+mittens and white-taped rifles, a sergeant in a grey greatcoat and one in a pile cap; ours in olive smocks, white
+helmet covers or a knit cap, wool scarves, leather gloves and canvas leggings; snow on helmets, shoulders and packs
+and caked on boots and knees (`MO.gear.frost`, the `aSnow` attribute read by the winter-only materials `kit_snow_e`,
+`kit_olive_w`, `kit_nylon_w`, `kit_hard_w`). Rigs are kept per season (`MO.gear.tag()`), the loading screen's
+figures carry that season's loadouts, other missions draw exactly what they did, winter figures cost 0 to 6% more
+triangles and no more draw calls, and `MO.gear.season` forces a season for tests), `enemy.js` (the code-built rig,
+its posing, and the AI. Hit reactions (December 2026): a hit that does not kill moves him by where it struck and the
+way it went (`react()`: twelve damped springs added to his pose, trunk, head, hips and weapon, about a third of a
+second to settle), shoves him a step, knocks his aim off (`MO.TUNE.enemy.flinch`: for a moment his rounds go wild)
+and puts off his next shot. Leg wounds make him limp (the hurt leg's stance is short and he dips over it; now and
+then a hand goes to the wound), and enough of them (`MO.TUNE.enemy.down`) put him on the ground: the leg gives, he
+goes down on his hip, sits up with his legs out and fights on from there, lower, slower and less accurately. Aiming,
+a rifleman turns his trunk about 53 degrees with the stock in his shoulder, the support hand on the fore-end and
+both elbows bent (`GS` in `enemy.js`: until December 2026 the support hand was out of reach and both arms were
+locked straight). The rest: sight cone with line of sight, hearing, shouting, at most three shooting at once, every
+round checked against cover as it is fired, reinforcements, which a mission can send from gates it names. A soldier
+who means to walk and covers under half a metre of ground in two seconds thinks again from where he stands, steps
+aside if it happens again within ten seconds, and the third time stays put for a few seconds: he never pushes at a
+thing he cannot pass; `MO.enemies.gaveUp` counts the third kind. A soldier taken out of the scene must go through
+its own `remove()`, which also frees the texture its skeleton keeps on the graphics card: without that, every retry
+left one behind for each soldier. Since December 2026 the figure is sturdier and less like a jointed toy. The trunk,
+head, hands and kit are rigid parts, each on one bone (a vest is shared between chest and spine, `bl` in `gear.js`,
+so it bends with the body), and after they are placed the trunk is widened about the spine (wider shoulders and
+hips). Soldiers wear a camouflage combat shirt and trousers, gloves and laced boots, with mud climbing the trousers,
+and `gear.js` dresses them; only the civilian is dressed otherwise (a long coat, a beret, bare face and hands). One
+geometry is built per kind, loadout and quality (`rig(kind, ki)`), and the first figure of each kind, the one the
+loading screen draws, carries the kind's other loadouts hidden, so all of them are on the graphics card before play
+starts. What bends is a skin (`body.js`): each sleeve, each trouser leg and each boot is one continuous surface made
+of rings, shared between two bones round the elbow, knee or ankle, so a limb bends as cloth and leather instead of
+as two tubes on a ball; thighs are fuller than calves, trousers bag at the knee and hang over the boot top, the foot
+is a shaped last with a heel and a rounded toe, and the inside of a limb and the flanks under the arms are shaded
+darker. Every soldier is a few percent different in height and girth; hit zones follow the bones, so they are
+unchanged. A figure's shadow is cast by one stand-in mesh (its bigger parts merged, drawn once in the shadow pass;
+parts under 12 cm and the kit's small details left out, a bevelled box cast as a plain one) instead of its five to
+seven meshes, and only within the quality preset's `figShadow` distance of you. A soldier is about 9.5k to 11.6k
+triangles on Low and, near you, 28k to 36k on High and Medium, with 6k to 8k and 17k to 22k corners (the plainer
+figure before December 2026's rebuild had 26k to 32k corners, because none were shared), in the same five to seven
+meshes. Every figure on High and Medium carries both, and `Soldier.detail()` shows the plain one beyond `figFine`
+metres; beyond `figThin` metres, on every quality, he is the plain figure with every corner within 3.5 cm merged
+(`MO.body.thin`: less than a pixel there, a third to a half of the triangles, and only an index of its own on the
+graphics card); bullet wounds are always worked out on the full one (`wounds.js`), and the Locker's figure sets
+`close` to stay in full detail. On Low the kit's boxes take the plainer bevel, its round parts have fewer sides and
+its smallest details (rows of webbing, cords, laces) are left out. **The numbers that set how a fight feels are in
+one place**: `MO.TUNE.enemy` at the top of `enemy.js` (health, damage, how soon he fires after seeing you, how long
+between shots, accuracy, how much a hit puts off his next shot, how many may shoot at once), `MO.TUNE.player` in
+`player.js` (health and how it comes back) and the `GUNS` table in `weapon.js`, each with its unit in a comment.
+They were set from a time-to-kill table (December 2026): a rifleman has 80 health, a sergeant 140, a machine-gunner
+80, so a rifleman takes four Thompson rounds, about a quarter of a second of fire (it was two rounds and under a
+tenth, which is why fights felt instant), a sergeant six, and the rifle still brings a rifleman down with one round
+and a sergeant with two; a headshot always kills. A rifleman's hit takes 20 of your 100, a submachine-gun round 8, a
+machine-gun round 9, before the Difficulty setting; he fires 0.55 to 1.1 s after he first sees you, his first shot
+is deliberately poor, and a hit that does not kill him puts off his next shot by 0.35 s. **Fairer fights (December
+2026, after players found Regular impossible):** his chance to hit is about a third lower (`acc` 0.62 near, less
+0.012 a metre, between 0.1 and 0.56; it was 0.78, 0.013, 0.14 and 0.72), his first shot misses more (`first` 0.3),
+at most two men shoot at you at once on Recruit and Regular (three on Veteran), and your health comes back sooner
+and faster (after 3 s, 30 a second; it was 4 s and 25). Like the big shooters, a bullet that hits you buys a moment
+in which the next does not count (0.8 s on Recruit, 0.45 on Regular, 0.15 on Veteran), so a burst from two men is
+not a death in a blink, and on Recruit and Regular one bullet that would kill you from above 25 health leaves you at
+8 with 1.2 s to get to cover, once until you heal up. Blasts and other heavy hits (60 or more) always count. The
+numbers are `MO.applyDiff` in `core.js`, `MO.TUNE.enemy` in `enemy.js` and `MO.TUNE.player` in `player.js`; the
+weaker scripted player (`--skill human`) now finishes Night Drop with one death and the Crossroads with none. **Fair
+fire (December 2026):** every round is checked against the world at the moment it is fired, from his gun: it goes to
+your chest, or to your head when only that shows over cover, and with both behind cover it hits the cover (a tracer,
+a puff on the wall and its sound) instead of you. Nothing else of you counts, so he never hits you while your own
+view of him is blocked; before, a round was judged by his last look, up to a fifth of a second old and taken from
+his eye to yours, so it could hit you just after you stepped behind cover (in a scripted run of mission 1, 9 of the
+50 hits on the player came with both chest and head behind cover from his gun; with the check, none of 33). In a
+fight one glimpse holds him on you for 0.35 s (`losHold` in `MO.TUNE.enemy`), so you standing half round a corner no
+longer make him lower and raise his gun every few frames (in a scripted run of mission 1, sight flips that came
+within 0.6 s of the one before fell from about 11 a minute for each soldier in a fight to about 1.3), and losing you
+mid-burst costs him 0.15 s once his aim is back (`reacquire`), so each peek does not earn a fresh burst. How he
+falls is chosen by `ragdoll.js` from the part struck, the round's way and what he was doing. Soldiers stand on low
+raised floors such as the bridge deck. A post marked `mg` is a machine-gunner: he stays low on his nest's gun,
+covers an arc of about 66 degrees either side of the way he faces, sees further along it and fires long bursts; he
+cannot turn outside the arc, so come at him from the side: close in, or hit him, and he leaves the gun and fights as
+a rifleman. In a fight a soldier looks for low cover (a spot near him where he is hidden from you ducked right down
+but can see you standing: sandbags, a low wall, crates), goes there, ducks out of sight in a pose lower than
+kneeling, and comes up to shoot, over and over, until you close in or move round him; sergeants do it less. When you
+drop out of a soldier's sight while he still knows where you are, he may throw a grenade there, if the arc is clear:
+most carry one, and only one is thrown every 13 to 22 seconds across the whole force), `squad.js` (the squad: one or
+two paratroopers, Hale and Marsh, who go where you go and fight beside you in the manner of a campaign shooter's
+allies: your bullets and grenades pass them by and you can walk through them. Since December 2026 the enemy can hurt
+them, and they can go down: once a fight is on, a soldier who cannot see you, or has one of ours much nearer than
+you, or is one of the share who pick the squad for the next few seconds (`mate` in `MO.TUNE.enemy`), fires at the
+nearest of ours he can see instead of at you (his `mark` in `enemy.js`; the shot is the cover-checked `shootAt()` a
+hunter fires and needs no token), and his grenades, tank shells and mission 6's mortar bombs reach them
+(`MO.squad.blast`). Each has 100 health (`MO.TUNE.squad`: a rifle hit takes 12, a submachine-gun or machine-gun
+round 5, before the Difficulty setting), gets it back after 5 s left alone, kneels and shows his name in amber under
+half, and at nothing falls as a soldier does (the same ragdoll; "Hale is down" on the HUD, and no more radio lines
+from him: `M.say` leaves them out). A man who went down is back at the next restart from a checkpoint and in the
+next mission, because each mission adds its squad again: the story's named men (Hale, Marsh, Dunning, Abbott, Reyes)
+are hurt in a mission and never written out of the campaign, so the films and the later missions still have them.
+Soldiers who have not noticed you take no notice of the squad, so they still never give you away; they hold their
+fire until the shooting has started, then each fires an aimed shot every second or two at the nearest enemy he can
+see; a name shows over each when he is near. They are the soldiers' rig in its friendly look, kind `f` (`gear.js`):
+a tan camouflage kept muted and green (a warmer tan turns mustard in the dawn sun and glows under the moon), tan and
+olive kit, a round full-cut helmet or a boonie, a scarf over the face with glasses or goggles, and a big pack or a
+radio set, so they read apart from the enemy by outline as well as colour. A mission adds them with
+`MO.squad.add(name, x, z)` and keeps how many it has in its own saved state so they are back after a checkpoint: in
+Night Drop one joins after each of the first two guns, in The Radio Mast both run in when the alarm is raised, in
+Bridge at Dawn both are with you from the start; a mate who joins from far off runs to you, and where there is no
+room beside you, in a trench or a doorway, they follow in file; a mission can give a man a post instead,
+`MO.squad.add`'s last argument `{x, z, face}`, and he goes there and holds it, kneeling to shoot, and does not
+follow you: mission 6's defenders), `tank.js` (the enemy tank: see mission 6), `hud.js` (among the rest, the radar
+and the health bar with its cap, a bar a mission can show for someone you must keep alive, `MO.hud.escort(name, k)`,
+and a clock under the objective, `MO.hud.clock(text)`; "Under fire" shows only while a soldier is fighting you
+(`MO.enemies.onYou`), not while men hunt someone else), `mission.js` (what every mission shares: planting, fuses,
+blasts, checkpoints, the way out, failing, music intensity, the debrief; a mission's script can also make a
+checkpoint with `M.checkpoint(pos)`, end the mission with `M.complete()`, add its own HUD markers with `marks`, and
+keep the way out from ending the mission on touch with `exitHold`; `skipPost(p, st)` leaves out soldier posts, and
+`onBegin(M, st, fromCp)` sets the mission's own things up again at every start and checkpoint; a post within 14 m of
+where you start or come back in is left out, counting height, so a man upstairs is not), `main.js` (start-up, the
+frame loop, menus; a deploy that is still fading in ignores a second click, so a double-click on Deploy or Retry
+starts the mission once, and Quit cancels it; `window.__mo` has test hooks: `deploy()`, `tp(x,z,yaw)`, `step(n)` to
+run n frames without drawing (a paused game redraws four times a second, not sixty; every menu puts the focus on its
+main button when it opens, so the keyboard works them, and drops it when play starts), and `reach()`, which lists
+every target, checkpoint, gate and way out that cannot be walked to by the path grid: it should return an empty list
+in every mission, and is worth running after any change to a map, because a test that teleports to its targets will
+not notice an objective walled off or a checkpoint inside something added later).
+
+**The worn world, winter and wrecks (December 2026):** the world looked new, wet and glossy, so every world material
+now carries one weathering layer (`patchStd` in `tex.js`): colour faded by the sun, grime rising from the ground and
+dirty runs down the walls, soot round burnt places (`MO.props.scorch`, the first eight on a map), dry dust on what
+faces up and along the foot of walls, snow on roofs, sills and ledges in a winter mood, and rain that leaves a
+gloss, not a mirror. None of it falls under a roof (`MO.props.dry`, each with its ceiling `y`), and none touches the
+figures or the gun in your hands (the gun's own camera is told apart by its 0.01 m near plane). `?noweather` builds
+the materials without it (the rain alone, as before), and `MO.weatherLayer(on)` switches it in a running page for
+timing side by side: on the software renderer it cost about 5% of a frame on Low (0 to 10% over five views). How
+much of each comes from the mission's mood (`sky.js`: `wet`, `dust`, `snow`, `grime`, `fade`, `spec`, `roomAmb`,
+`ash`, `snowfall`, `wind`): the night storm (missions 1 and 3) stays wet, dawn and dusk are damp and dusty, `clear`
+is a dry night (missions 5 and 7), and `snow` is winter (mission 8: snow lying and falling, a cold light, broadleaf
+trees bare through `PR.winter`, dead straw for grass). The ground (`ground.js`) draws its water back into the
+deepest hollows as a mood dries and is dusty where dry; under snow it is white but for running water, with trodden
+patches and wind ripples; the mirrored pass is drawn only where there is water to mirror. New texture families:
+`siding` (weathered boards, flaking paint), `tin` (rusty corrugated sheet), `wreck` (burnt vehicle metal), `char`,
+`snow`, `rubble`; plaster shows brick where it has fallen away, paint is matte and chipped to rust, concrete is
+spalled. Windows are rooms seen through dirty, often broken glass, not flat panes (`MO.windowMat`, `MO.paneGeo`:
+interior mapping, with the stone reveal, wallpaper, floor, ceiling, a curtain, two pieces of furniture, and in a lit
+room its lamp), and marks on surfaces are one mesh per map (`MO.decalMat`, `MO.decalGeo`: soot over openings, scorch
+on the ground, runs under sills, stains; each mark's seed is its vertex colour); both carry their data in their UVs,
+so they are added with `keepUV`. Houses take shell holes, burnt roofs and soot (`damage()` in `props.js`); the huts
+were rebuilt (siding, boards gone, tin roofs with sheets missing, a stovepipe, a door ajar). New props:
+`wreckTruck`, `wreckCar`, `wreckTank` (now in `vehicles.js`), `crater`, `rubble` (low cover), `litter`, `kit`,
+`brokenWall`, `fallenTree`, `tinSheet`, `timber`, `snowBank`, and `PR.blaze`, a fire that burns on. Each map has a
+December 2026 section of wrecks, craters, rubble and cover inside `PR.apart(k, fn)`, which gives it a random stream
+of its own so nothing built before it moves; mission 6's tank routes stay clear. `js/weather.js` (new, loaded after
+`fx.js`): falling snow (flakes in a box round the camera, worked out in the vertex shader, driven by a gusting wind
+and lit by the light pool, plus a near layer that streaks past your eyes), powder kicked up by your steps, a slide
+and running soldiers, ash in the air in a dry mood, and the wrecks' fires: layered flames, embers and a column of
+smoke that leans with the wind, each with a flickering light from the pool (`MO.props.burning` when the level is
+built; `MO.weather.fire(x, y, z, s)` and `unfire(f)` later, which `PR.burn` uses, so a target that blows burns this
+way). `MO.weather.impact(point, normal)` throws up powder where a bullet hits snow and returns whether it did;
+`MO.weather.blast(x, z, s)` does the same for a blast. Its streaks are drawn double-sided: a streak's corners are
+wound the other way round, and single-sided they were never drawn. Measured on Low from the same 22 spots before and
+after: 0 to 12% more triangles (10 to 15% fewer in the winter compound, whose grass is sparse straw) and 5 to 38
+more draw calls, at most 281.
+
+**The worn world, second pass (December 2026):** walls still looked new, the snow was a flat white sheet and the
+maps were open. Every building has a wear of its own (`MO.wear` in `tex.js`: a 512 by 512 map of the level that
+`level.js` paints from `MO.props.wear`, one entry per building: its footprint, how worn, how burnt, the top of its
+walls and a seed; nearest, not blended, so the houses of a terrace keep their own look up to the party wall), and
+the weathering layer reads it on every material that is part of a building (`wall` in the presets: 1 plaster, 2
+stone, 3 wood, 4 concrete, 5 a roof): plaster washed a colour of its own and fallen away to the brick, bursts of
+bullet pocks, damp rising to a ragged tide line, mud splashed up the foot, stains hanging from the eaves, big
+stains, moss low down and on north faces, lichen on roofs, and on a burnt building soot in tongues up the walls (the
+relief from how a height changes across the screen, `wBump`). The stone is rubble masonry of mixed sizes with dark
+joints set back, not rounded cobbles in pale joints. `PR.house` takes `wear`, `burnt` (one house in seven burns when
+the map does not say), `cave` (a section of its roof fallen in, the charred rafters across the gap) and `shell`
+(burnt out to its walls: no roof, the gables broken; its collider stops at the tops of the walls, so a map makes one
+only where nothing could see over it before; three at the crossroads' edges and one in Night Drop, none in The
+Clocktower); houses take shell holes you see into (`MO.holeGeo`: the window shader's room, burnt), corners shot away
+and broken chimneys, and a burnt one shows burnt rooms behind its windows (with the sky where the roof has gone:
+`MO.paneGeo(w, h, lit, burnt)`) and soot over every one. Shutters and doors are painted wood peeling to grey
+(`shutter`: one material for every colour, the paint's colour in the vertex colour, `vtint` in `patchStd`); a
+shutter blown off lies in the street under its window, and fences sag. The smeared band across Battery's fields was
+the dust laid along the foot of walls, lying on the hedges' earth banks: grass takes little dust now.
+
+**Snow** (The Radio Mast) was rebuilt: `MO.ground.snowField` works out, once the colliders are known, how the snow
+has drifted (in the lee of what stands up out of it, banked against its windward side), where it is trodden (the
+mask's yards and paths, the posts' patrol routes, `def.trodden`), rutted (`def.ruts`: pairs of wheel ruts, with
+tread) and dirty (melted and ashy round fires, soot round scorch, earth thrown out of craters: `MO.props.craters`);
+the ground shader adds the lie of it, wind ripples, boot prints, dead grass where it is blown thin, debris, frozen
+puddles and ruts and the snow's own texture (crust, clods, grain), and skips the ground's own textures wherever the
+snow covers it. Under the moon it is a cold grey-blue with deep blue shadows (the `snow` mood: a stronger moon, less
+light from the sky and the ground, darker snow; the floodlights are dimmer over snow). For the Ardennes there are
+heaps of shovelled snow (`PR.snowHeap`), icicles on the huts and the bunker, your breath and the soldiers' in the
+cold (`weather.js`), and steps that crunch (`step_snow` in `audio.js`, played in place of the ground's step wherever
+snow lies under you).
+
+**More cover:** every map but The Radio Mast has a second-pass section (`PR.apart` with a seed of its own, so
+nothing built before it moves) of wrecks, rubble, broken walls, fallen trees and stacks, clear of the ways in, the
+posts, the patrols and the lines the missions depend on (The Clocktower's square, main street and Marcel's way are
+untouched). Measured on Low from the same 36 views before and after: 1 to 17% more triangles (the towns most, The
+Clocktower 10 to 12%, the crossroads' terraces up to 17%; Low builds fewer pieces of damage than High) and 0 to 10
+more draw calls.
+
+**Trees (December 2026):** `PR.tree` (`props.js`) takes a species: `oak` (the default: three to five limbs from a
+fork carry one broad crown of lumpy masses that run into each other), `apple` (low and wide, for the orchards),
+`poplar` (tall and narrow, along Bridge at Dawn's road and river) and `pine` (a spruce: whorls of branches round the
+trunk, every branch a card of needles), or a mix picked tree by tree (`woods`: oak and spruce, round The Radio Mast;
+`field`: mostly oak, some poplars; `river`: mostly poplars). Until then every tree was seven to ten balls of leaves
+round the top of a trunk. The foot of each trunk spreads into four or five roots that run into the ground (four
+cached shapes, chosen by where the tree stands, so they draw nothing from any stream); until December 2026 every
+trunk stood on a plinth, a short, wider cylinder with a step at the top. The leaf masses are shaded with normals
+turned at random by twig-sized noise and with darker hollows and undersides (a colour built into each cached shape),
+so they no longer read as smooth shiny balls, and leaf cards sit over their outer side so a crown's edge is ragged
+against the sky. Later that month each mass became a small dark heart inside sprays of leaves (`clump()`: the card,
+`leafcard` in `tex.js`, is now a twig with a spray of small leaves, and the cards are spread evenly all round the
+mass, none on its buried side), 36 to a mass on High, 28 on Medium and 15 on Low; the cards are smaller, so the
+cut-out area a frame draws grew by only 5 to 18% on the four maps measured. A spruce's branches are cards of needles
+(`needlecard` in `tex.js`: a stem, bare near the trunk, with two rows of curved shoots, each a bottle brush, out to
+a ragged edge) round each whorl's solid mass, which is the dark inside of the tree and casts most of its shadow and
+is 62% as wide as the branches reach. On High each branch has three cards (one lying along it, seen from below and
+above, one on edge, seen from the side, and one lying beside it), on Low two; until December 2026 the whorls were
+the whole tree, solid cones whose undersides made a flat dark roof overhead and whose sides were stacked plates with
+hard facets. The needle cards take their numbers from a stream of their own, from where the tree stands, and they
+are one mesh for the whole map (a material marked `whole` is not cut into 40 m chunks by `Builder.build`), so they
+cost 2 draw calls a frame, not one in every chunk: at the start of The Radio Mast a frame draws about 4% more
+triangles at High (1.25 to 1.30 million) and 3% more at Low (325,000 to 334,000). Two rules keep play exactly as it
+was. The trunk's collider and the draws from the shared random stream are the old tree's (the shapes take their
+numbers from a stream of their own, seeded from those draws and the tree's position), so nothing built after a tree
+moves: every collider on every map is unchanged, checked on all three maps at Low and High. And because only the
+trunk stops a bullet or a soldier's sight, no leaf hangs below 2.5 times the tree's scale (2 m for the smallest
+orchard tree; before, about one tree in ten had leaves below about 1.75 m; a spruce's needle card that would reach
+lower droops less, and is shorter if that is not enough, and its whorls keep above the line too, where until
+December 2026 the lowest reached about twice the scale), so leaves hide no one the enemy can see. The maps have
+fewer triangles than before (The Radio Mast at High about 831,000 to 687,000). On Low the limbs, the spruce whorls
+and the trunks have fewer segments, which paid for The Radio Mast's full woods: Low draws about 10% more triangles a
+frame where the mission starts and the same as before at the far end. Every quality builds the same map, collider
+for collider: until December 2026 each tree's leaves and each hedge's leaf cards took fewer numbers from the props'
+shared random stream on Low, which moved everything built after them, so on Low some crates, woodpiles and trunk
+heights differed slightly from Medium and High in all three missions. Each tree and hedge now takes High's count of
+numbers on every quality, and Low just builds fewer of the shapes (keep it that way: anything quality-dependent
+takes its numbers from a stream of its own, or takes the same count on every quality).
+
+**Hedgerows and bushes (December 2026):** a hedgerow (`PR.hedge`) is a long leafy mass on a rounded earth bank, both
+made by `mound` in `props.js`: a tube along the hedge, pushed in and out by noise along it and round it, with a top
+that rises and falls and ends that round off. The leafy body is shaded like the trees' leaf masses, its leaf cards
+sit on its surface (the lowest hang over the top of the bank), and brambles and weeds grow over the bank's upper
+side. Until then a hedgerow was a flat-sided box of leaves on a box of grass, with leaf cards scattered over it, so
+it read as a wall. The bushes in The Radio Mast's woods (`PR.bush`) are a cluster of leaf masses with leaf cards
+over them instead of one smooth dark ball. Leaves (`leaves` and `hedge` in `tex.js`) are matte and reflect half as
+much sky (the `env` setting on a material preset), since a crown or a bush is thousands of leaves at every angle
+with no single shine; before, leaf masses caught the moon like wet balloons and the bushes looked like boulders.
+Leaf cards (`leafcard`) are lit the same on both faces, as if they faced out from the crown, hedge or bush they sit
+on: three.js turns a double-sided material's lighting direction round on its back face, so until December 2026 every
+card that showed you its back was lit as if it faced into the crown, and on the side away from the moon about half
+the cards caught it and flashed white like confetti (the `card` option of `MO.patchStd`; the chain-link fence, whose
+lighting direction is its real face, still turns round). Grass on banks and mounds (`grass`) is matte too: a hedge's
+bank reflected so much sky that at night it read as a pale grey pipe along the foot of the hedge. Play is exactly as
+it was: the colliders are the old ones (checked box by box on all three maps at Low and High), and the hedge and
+bush shapes take their numbers from streams of their own, seeded from where they stand, so the shared streams are
+drawn exactly as before. A hedge is the same shape on every quality (both its shapes come first from its stream),
+and so is each of a bush's masses (each has a stream of its own): Low builds coarser hedge bodies and banks, fewer
+leaf cards, and three of a bush's ring of masses, a little bigger. They cost about 4 to 8% more triangles a frame on
+Low and 6 to 15% on High, with the same number of draw calls.
+
+**Sound mix (December 2026):** every layer (the guns with every other sound, the rain bed with the distant battle,
+and the music) goes into the master compressor 8 dB down (`MIX_IN` in `audio.js`), comes out 3.5 dB up (`MIX_OUT`)
+and passes a tanh soft clip whose ceiling is 1 dB under full scale (`CEIL`) before the Volume slider. Until then the
+guns reached the compressor at up to 8 dB over full scale, so it and the soft clip were turning the whole mix down
+and back up all through a fight: the rain dipped with every shot, and because Web Audio's compressor adds about 3 dB
+of its own to anything under its threshold, the rain and footsteps came out nearly as loud as the gunfire. A
+recording of the scripted player's run through mission 1, replayed through the old and the new settings, shows the
+gunfire peaks about where they were (the loudest moment 0.3 dB down, the loudest twentieth of the time about 1 dB
+down), the middle of a fight about 4 dB quieter and the quiet moments about 6 dB quieter; the loudness range went
+from 4.2 to 9.1 LU, and the soft clip works less than half as often. At the default volume a minute of fighting in
+mission 1 now measures about -18 LUFS (about -15.5 before), the usual aim for laptop and phone speakers, with true
+peaks under -1 dBTP at full volume. The rain bed and the music are 2 dB further down as well (`RAIN_LEVEL` 0.44 and
+`MUSIC_LEVEL` 0.36, from 0.55 and 0.45), so footsteps and movement nearby stand out from the rain. To recheck after
+changing a sound or a level, run the tests with `--sound` (below).
+
+**Tests:** `node e63334287a3deaa3/ironveil/tests/play.js` (with the site served on port 8765) stands in for a person
+playing: for each mission it checks `reach()`, checks that the path grid agrees with the collision (a soldier-sized
+body walked between every pair of neighbouring free cells) and has a scripted player walk the mission to its end by
+the path grid, fighting, planting and coming back in from checkpoints, at two skill levels (`--skill human` is slow
+to react and wobbly); and it checks the shooting numbers (the time-to-kill table, full-auto round counts at 20, 30,
+60 and 144 frames a second, aim sensitivity against the field-of-view ratio) and how soldiers fall (eight kills on
+open ground: each at rest within 6 s, never under the ground or high in the air, struck where aimed, on his back
+when shot in the head or chest from the front and on his face from behind, in at least three of those four, since a
+body now and then rolls over; until December 2026 it wanted the heights of the body's points to give five different
+keys, which failed by chance about three runs in five). When no mission is named it also checks the menus and
+retries (`--menus` for those alone): the game's own release of the mouse, reported late, must not pause it, and the
+player's (Esc) must; a double-click on Deploy or Retry starts the mission once; Retry and then Quit ends at the
+title; and four retries leave the same number of textures and geometries on the graphics card as two; Restart
+mission asks before it throws a run away (Quit too, before the first checkpoint); a checkpoint survives the page
+being opened again and an older save still loads; and only your own death says "Killed in action" (anything else is
+"Mission failed"). `--sight` (part of the full run) checks what can be seen on Low: a man 30 m off in The Battery
+against what is behind him, and how much of the picture the blood on the lens covers. `--sound` (not part of the
+full run; about three minutes) checks the mix: the scripted player plays a minute of mission 1 while the game's
+sound is rendered offline (an `OfflineAudioContext` stands in for its `AudioContext`, and the game is stepped 50 ms
+at a time between the render's suspend points), and the result is measured the way ITU-R BS.1770 does; it fails if
+the true peak at full volume is over -1 dBTP, if the loudness at the default volume is outside -18 ± 2 LUFS, or if
+the loudness range is under 4.5 LU (that minute measured about 2.7 LU with the old mix and about 5.7 with the new),
+and it prints each layer's loudness where the layers meet (taken from `MO.audio._buses()`), the first place to look
+when the balance changes. Its waypoints (`ROUTES`) go through each map, so change them when a map changes. A
+waypoint can also be `['until', phase]`, which stays put, fighting, until the mission's phase is that one (mission
+5's roof), and `['use', id]` on a target more than 1 m up turns to face it and holds the use key where the
+`'straight'` steps before it left the player. After the walk it lists where each death happened (the phase, the
+route step and the place), so a checkpoint or a corner that keeps killing you shows up. When the walk stalls it
+prints what the scripted player saw (the game's state, health, ammunition, the soldier it was looking at, the
+nearest soldiers), and it waits on the game's state, not on fixed times, so it can run while the machine is busy;
+running two at once is a cheap way to find a fault that only shows on a slow machine. A check that stops (a browser
+that dies, a wait that runs out) counts as a failure and the run goes on.
+
+**Saving:** `localStorage` `ironveil:save` = `{v: 2, settings: {quality, sens, invertY, vol, music, fov, blood,
+keys, autoReload, diff, shake, flash}, missions: {nightdrop: {done, best, time}, radiomast: {...}, bridge: {...}},
+hintsSeen: {sprint: 1, reload: 9, ...}, seen: {nightdrop: 1, ...}, last, cp}` (`cp`, since 22 December 2026, is the
+last checkpoint reached: `{id, ids, pos, st, time, retries, vet}`, the mission, the targets done, where to come back
+in, the mission's own state and the debrief's numbers. One is kept, whichever mission it is from, and while it is
+for the mission on the title a **Continue** button there brings you back to it after a reload, a closed tab or Quit
+(`M.saved` and `M.resume` in `mission.js`; a damaged one is ignored). Finishing that mission or resetting the story
+clears it. It means a mission's `st` may hold only plain numbers, words and flags; `seen` lists the missions whose
+opening film has played, see Story and opening films; `diff` is the Difficulty setting, `recruit`, `regular` or
+`veteran`: how well the enemy shoots, how often his grenades come and how much a hit hurts you; older saves are
+`regular`; `music` is the Music slider, its own level under Volume, and both sliders are squared so loudness changes
+evenly along them; `shake` is Camera shake, `full`, `half` or `off`, and `flash` is Softer flashes, which dims every
+flash of gunfire and blast: someone whose system asks for reduced motion starts with no shake and softer flashes;
+`vibe` is Vibration (shown only on a phone that can buzz, `navigator.vibrate`: Android; iPhones and computers have
+nothing a page can buzz): `MO.buzz` in `fx.js` buzzes for your shots, the melee landing, hits you take and
+explosions close by; `bright` is the Brightness slider, 0.6 to 1.6 and 1 by default, read by `render.js` every
+frame: the dark part of the picture gets all of it and what is lit 0.4 of it (exposure times `bright` to the 0.4,
+lift times `bright` to the 0.6), like the brightness setting in other shooters, since screens differ so much;
+`hints` is Control hints, and `hintsSeen` counts the control hints already learnt: 1 once one has been on screen for
+2.5 s, 9 once the player has done what it teaches; saves without these keys get the defaults) (`best` is the grade,
+0 to 5; `last` is the mission the game opens on next time: the one last started, dropped when a mission is finished,
+so a return visit opens on a mission being replayed, or else on the first one not yet beaten; until December 2026 it
+was saved but never read back, so the game always opened on the first one not yet beaten); a `v: 1` save from the
+old game keeps only its look speed and blood setting (old mission progress does not carry over, because those
+missions no longer exist). The language is the Back Room's `lang:v1`.
+
+**Controls:** two key layouts, chosen in Settings (`settings.keys`): **Mac** (the default on Macs, for trackpads):
+hold Left Shift to aim (right click works too), hold Left Control to sprint (Control+click on a Mac arrives as a
+right click and is treated as a left click); **Classic** (the default elsewhere): hold Shift to sprint, right click
+to aim. In both, W pressed twice within 0.3 s also sprints, for as long as W stays held (not a toggle: let go of W
+and you walk again; December 2026).
+
+**Control hints** (`hud.js`, December 2026), the way CoD teaches its controls: one small panel at a time, each at
+the moment it matters and in order of urgency: badly hurt (under half health: get behind cover), reload (a quarter
+of the magazine or less, with rounds left), melee (a soldier within the butt stroke's 2.3 m, in front; computers
+only, since touch screens have no melee button), aim and fire (the first fight), crouch and prone (a soldier
+starting to see you, no fight yet), grenades (12 s into the fighting), sprint (6 s in, on the ground, no fight),
+slide (after 1.2 s of sprinting), the map (45 s in) and switching weapons (80 s in). Each shows once, for 6.5 s (8
+with a line of text), and goes a second after the player does what it teaches; `hintsSeen` in the save retires it
+for good after 2.5 s on screen, or as soon as the player does it, so someone who already sprints never sees the
+sprint hint. The first (`move`, 22 December 2026) says how to move and look, to anyone who hasn't yet moved 1.5 s
+in.
+
+**On touch screens** (the same day): a **Hit** button (`#t-hit`, the rifle butt) comes up only while a man is in
+reach (`near`, checked four times a second), the Nade button carries the number left (`data-n`), radio lines have a
+dark plate behind them, and while the map is open (`#touch.map`) the buttons that would lie over it are hidden. On
+computers it is a panel on the left with the key caps of the chosen layout; on touch screens a line in the radio's
+band near the top (same place and width), which waits while a radio line is showing or queued and gives way to one
+that starts (cut short before 2.5 s, it comes back later). Hidden while the map is open or behind a scope. Settings >
+Control hints turns them off; turning it back on clears `hintsSeen`. Control isn't the default sprint off Macs
+because Control+W closes the browser tab on Windows and Chromebooks and a page can't stop it. Both: WASD, mouse or
+trackpad (arrow keys also look), left click fire, Space jump, C crouch (toggle; while sprinting it slides), Z prone
+(toggle; very low, slow, much harder to see and hit), R reload (automatic when the magazine runs dry,
+`settings.autoReload`), E plant a charge, F melee (a butt stroke: the gun is drawn back, then swung so the stock
+sweeps in from the right into the middle of the view; the blow lands 0.19 s after the key, not on it, with a lunge
+of up to about a metre at the soldier within reach and the view turned a little toward him, then a thump you feel
+(the view knocked back, a jolt, a deep thud); a miss swings on through and a wall in front takes the stock with a
+knock. Silent; kills outright from behind or on a soldier who hasn't seen you, 90 damage otherwise: a rifleman from
+the front too), G grenade (`js/actions.js`: two per life, a pouch sometimes holds one more; since December 2026 the
+throw is a sequence you watch in your own hands, 1.7 s long (`THROW` holds its times): the gun drops out of the way
+(`MO.weapon.stowK`, which also blocks firing, aiming, reloading and switching until it is back), your right hand
+reaches down to the webbing on your chest, where the grenades you still carry hang by their levers, and pulls one
+off; your left hand hooks the ring and draws the pin; the arm goes back and throws, and the lever springs off as it
+leaves the hand, which is when the count on the HUD drops and the 3.2 s fuse starts (`release()`), 1.2 s after the
+key. Dying or a cutscene mid-throw cancels it and keeps the grenade (`stopThrow`). The webbing, the two bare-handed
+fists (`MO.gunModel.buildNadeHands`) and the grenades on it are one small rig on the gun's camera, hidden except
+during a throw; the sounds are `nade_off`, `nade_pin` and `nade_lever`; 3.2 s fuse, kills within about 7 m it can
+see, hurts you within 6 m, the bang alerts the area; soldiers throw the same grenade through `MO.actions.launch`,
+half as hard on their own side, and while one lies within 12 m the HUD shows a red arrow toward it and its distance,
+`#h-nade`), T inspect the weapon, M map (a paper sketch, north up: the ground from the paint mask (lane, mud, grass,
+running water), a 20 m grid, the colliders (buildings, walls, hedges, fences), the mission's place names
+(`mapNotes`), then the targets you can act on, the exit once open, your ping and your position, with a key
+underneath; nothing about the enemy), V ping a spot for 10 s, Tab or Caps Lock the status panel, Esc pause. 1 and 2
+pick a weapon, Q or the mouse wheel swaps between the two; health refills on its own, so there is no heal key. The
+Controls card and the title's key list are written out for the chosen layout. On touch screens: a floating move
+stick on the left, look on the right, and Fire, Aim, Load, Jump, Duck, Nade, Hold, Map and pause buttons, and a tap
+on the ammunition count switches weapons (`#touch`, shown only while the game is played by touch; laid out for
+portrait and sideways).
+
+**To add a mission:** copy `js/maps/compound.js`, give it a new `id` and the next `num`, add its `<script>` to the
+list in `index.html` (after `missions.js`), remove it from `COMING`, and add its words to `es.js`. A mission file
+gives `paint(x, z)` (ground: how low, how muddy, how grassy), `build(b, L, rnd)` (adds the static world to a Builder
+and sets `L.targets`, `L.spawn`, `L.posts`, `L.gates`, `L.exit`), optional `after(L, S)` (moving things),
+`objective(M)`, `intro`, `onBegin`, `onBlow`, `update`, the debrief and death lines and `par` times. Optional
+extras: `mood`, `flow` and a fourth `paint` value (running water), `reeds`, `via`, `mapNotes` ([x, z, name] labels
+on the map), `marks`, `exitHold`; a target may be `instant` (done when the hold completes, with its own `verb` and
+`doneMsg`), `locked(M)` and `hidden(M)`; `MO.enemies.wave(rifles, smgs, gates)` sends an attack from gates of your
+choosing. Keep the centre line of any corridor soldiers must walk (a trench, a doorway) on a half metre and at least
+1.8 m clear between colliders, or the 1 m path grid has no free cell down it. New target kinds go in
+`MO.props.target` (`js/props.js`): `{group, r, h, my, blow(instant), mend(), update?}`.
+
+**Still kept in this folder for WWII: Ironwing:** `env/core.js`, `env/post.js`, `env/texgen.js`, `env/scans/` (with
+`CREDITS-env.md`) and `assets/lib/meshopt_decoder.js`; WWII: Frontline itself no longer loads them.
+
+**To test:** serve the repo, set `sessionStorage` `ironveil:preview` = `1` (the admin page's preview button does
+this), open `/e63334287a3deaa3/ironveil/?q=low` (`q` forces a quality preset). **Climbing, vaulting and the roll
+(December 2026):** a jump only reaches 0.74 m, so most of what stands on a map (crates, walls, lorries, wagons:
+about 370 of the 2,200 collision boxes across the eight missions have tops between 1.2 and 2.2 m) could never be
+stood on. `player.js` now has three moves, all worked out from the same collision boxes that stop you (`phys.js` is
+unchanged).
+
+**Climb:** Jump (Space, or the Jump button on a touch screen) in front of something whose top is `MAN.min` (0.5 m)
+to `MAN.reach` (2.15 m) above your feet pulls you up onto it, if there is room on top to crouch and nothing over
+your head on the way up (`ledge()`); pushing forward into such an edge while in the air (up to `MAN.air`, 1.75 m)
+does it without a second press, so jump-then-forward at a wall climbs it.
+
+**Vault:** a low, thin obstacle (top no more than `MAN.vaultH` 1.3 m up, no more than `MAN.vaultT` 0.95 m through,
+lower clear ground beyond) is crossed in one move when you are pushing forward at it. **Roll:** land faster than
+`ROLL.v` (7.2 m/s, about a 1.7 m drop) while moving, or land at all after pressing Crouch in the air, and you roll
+and come up running (`ROLL.dur` 0.62 s, low, fast, along the way you were going) instead of stopping dead. While a
+climb or vault runs (`man`), it alone moves you (no gravity, no collision: both ends were checked before it began);
+`P.handsK` lowers the gun and stops it firing (`weapon.js`), and the view dips and leans with the body (with Camera
+shake on Full a roll takes the view right over; on Half it dips, on Off it stays level). Online (Warzone) a climbing
+or rolling player is sent as crouched, with the flags there already were. Soldiers do not climb. To check: the
+page's `window.__mo` and a script that stands in front of every plain box with a top from 0.55 to 2.15 m and presses
+Jump (41 tried on mission 1: 33 climbed, 7 of the thin ones vaulted with forward held, the rest had a wall or a
+hedge on top), then `tests/play.js nightdrop` (reach, paths and the walk all still pass).
+
+**The glider's wings (mission 1's start):** the raised wing's collider was one block 9 m long and 1.8 m tall with
+the wing well above most of it (an invisible wall beside the wreck you wake up next to), and the other wing had no
+collider at all; each is now a run of short turned boxes that follow the slab (`wing()` in `PR.glider`, `props.js`):
+you can walk under the raised end, crouch further in, and walk up either wing from its tip. A pass over all eight
+missions comparing every collision box with the vertices drawn inside it found the rest tight (15 of 2,210 boxes
+stand out 30 cm or more past what is drawn, mostly heaps and wall ends).
+
+**Fingers or a mouse (24 December 2026; test: `tests/phone.js`, real taps and a real mouse).** `MO.touch` is no
+longer "this device has a touch screen": a laptop with one (many school Chromebooks) never got its mouse caught. It
+starts as what the device mainly points with (`pointer: coarse`), and `watch()` in `js/input.js` changes it at the
+first real touch, mouse movement or key press (not while a finger is down, not while typing in a box), and emits
+`touch`; so read `MO.touch` when you need it and never keep a copy. `MO.canTouch` is whether it could be touched at
+all, `MO.startTouch` how the page opened (the graphics go by it, once); `?notouch` still means never. Duck while
+sprinting slides, as C does. A grenadier's raised arm comes down after his second (`JB.tick`): he throws, also at a
+man he can see (`lob()`, enemy.js), or puts it away. Whatever is placed on the HUD by a position on the screen is
+divided by `MO.uiK`.
+
+**Words on a phone:** `.h-msg`, `.h-prompt` and `.h-wave` break over lines there and have places of their own,
+upright, sideways and on the smallest phones; `phone.js words` reads every message, thing to do, hint and red line
+out of the source and checks each in both languages at 390 x 844, 844 x 390 and 568 x 320, so a new one is checked
+by itself.
+
+**The way out of a page:** the buttons of Missions, Settings, Controls, Story and Pause stay at the bottom of the
+card while the rest scrolls; `phone.js pages` and `warzone` open and shut everything by taps, so add a new page
+there.
+
+**The M1's own sights (24 December 2026, the owner's wish; test: `tests/sights.js`).** Aimed, the M1 comes up to the
+eye (`line` in `GUNS`, `js/weapon.js`): the tip of its front post stands where the round goes, seen through the ring
+of the rear sight, which was made thin and wide for it (`ring`, `hole` in `buildRifle`), and the screen's own mark
+is only a small dot. It covers about two and a half times as much of the view as before. The Thompson still stands
+below the point with the mark over it, and the M1903 has its scope: leave those as they are.
+
+**Close quarters and the last screen (December 2026):** an enemy in the campaign is solid: he stops at arm's length
+(1.15 m) and you cannot walk through him (0.75 m); your own squad still lets you by, so nobody can shut you in a
+doorway. Men down, rounds and hits add up over retries (`M.tally()` in `js/mission.js`; the kept checkpoint carries
+them as `tl`, and one without it still loads), so dying no longer wipes out bad accuracy. A film skipped in the
+middle of a shot runs that shot's `off`, so whatever it changed is put back.
+
+**Locker (December 2026, captains only for now; `js/looks.js` the looks, `js/locker.js` the screen):** 33 looks for
+what your own hands hold: 13 weapon camos, 9 charms, 6 sleeves and 5 tracers. All 33 are in the drops once the shop
+opens (`../shop/catalog/ironveil.js`, the same names, numbers and rarity; the 8 numbered from 20 were earned by
+playing until 24 December 2026). Only the site's captains get the Locker button on the title menu: `IV_LOCKER` at
+the top of `index.html` is off, and the end of the page asks `captains.js`'s
+`may(false, 'locker', 'ironveil-locker')` (`?locker=1` works on localhost or in an automated browser only) and only
+then loads the two files; everyone else gets no button, file or storage key.
+
+**To open its shop (one step, the owners' call):** set the first value of `window.IV_LOCKER` in `index.html` to
+`true` and add `live: true` to `../shop/catalog/ironveil.js` in the same change, then run
+`node e63334287a3deaa3/shop/tools/server-data.js` (`tests/locker.js` fails if the two disagree). Saved as
+`ironveil:locker` = `{v: 1, wear: {slot: item id}}`; anything unknown is the plain look.
+
+**How they are drawn:** a camo is a tiling pattern painted in canvas the first time it is seen and laid under the
+gun materials' own wear and dirt (`MO.gunModel.skinMat`), so edges still rub bare; the **sights are never painted**
+(a gold post would be easier to see than a black one); sleeves recolour the arms' wool and leather; a charm hangs on
+a spring below the left of the receiver and is hidden while you aim; a tracer look recolours the one round in three
+of yours that already showed. `L.dress()` swaps materials on the meshes under the camera and keeps each one's own,
+so taking a look off gives back exactly the plain gun.
+
+**Nothing is earned by playing any more** (owner decision, December 2026: looks come only from drops). Whoever had
+earned one keeps it: the first time the Locker loads, `HAD()` in `looks.js` reads the old records once and writes
+what they had earned as `kept: [item ids]` in `ironveil:locker`; a look in `kept` is worn and shown as theirs, shop
+open or not. The screen shows the real gun and hands through the gun's camera with the world left out, under its own
+lights (`stage` in `locker.js` puts everything back when it closes). While the shop is shut everything is free to
+wear and sold looks say "Not on sale yet"; once open, a look you do not own can only be tried on there, and buying
+takes two steps (name, price, your emeralds, then Buy or Cancel). Outside the screen there is one quiet line on a
+won mission's results: until the Locker has been opened that visit, where the looks are. To check:
+`node e63334287a3deaa3/ironveil/tests/locker.js` (`lists`, `gate`, `campaign`, `shop`).
+
+**Locker (November 2026, captains only for now):** skins are built but players can't see them yet. Nothing about the
+Locker is on the page or read from storage unless `lockerOn()` says this player may see it: the account signed in is
+one of the site's captains (`../captains.js`, see below), or, for testing, the page is opened with `?locker=1` on
+localhost or in an automated browser (remembered for that browser tab only: `sessionStorage` `driftfall:locker`;
+`?locker=0` forgets it; on the live site the address does nothing). A captain's answer arrives a moment after the
+page loads and goes away if they sign out (`lockerSync` shows or hides the button and puts the saved outfit on or
+takes it off; an outfit saved by anyone who may not see the Locker is left alone and the Noob is worn). Everyone
+else wears the Noob and has only the Face button (see Noob and drawn faces, below). To make it public, change one
+line: `LOCKER_PUBLIC` to `true`. With it on, the menu gets an Outfits button beside the name box (the box is moved
+into a row with it, so nothing below moves when it appears), which opens the Locker: a grid of the skins (each
+card's picture is drawn once, from the skin's own geometry, by `pics`) and your character turning in front of the
+island (drag to turn it; it uses the game's one renderer, with the camera moved to a character standing at `SPOT`
+and the picture shifted into the free part of the screen by a view offset; on an upright phone the character is on
+top and the cards scroll underneath). The choice is saved as `driftfall:skin` (the skin's id) and worn in Practice
+and online; while the Locker is on, the practice bots wear skins too, so each can be seen in a match. `OUTFITS`
+holds Standard and 24 skins. First twelve built to the contributor's November 2026 sketches in the sketches' own
+colours (they don't use the player's colour): Pilgrim, Turkey Person, Noob, Feathercap, Pilot, Golden, Fishface,
+Army Soldier, Airline Pilot, Soccer Player (Red/Blue), Soccer Player (All Red), Clown. Then twelve that take the
+player's colour for the main garment or the trim: Hooded Jacket, Racing Suit, Overalls, Toy Knight, Space Suit,
+Raincoat, Chef, Diver, Robot, Varsity Jacket, Builder, Wizard. Bare skin (face, hands, the footballers' arms and
+knees) is the player's own tone, except Noob (yellow), Golden (gold) and Fishface (orange), whose colour is the
+costume. A skin is a different set of boxes on the same body (`fitBase` gives every one the same torso, head, arms
+and hands, which `bodyRig` then shapes and gives bones: see Body and animation), built by `bodyGeo(hex, skin, fit)`
+into the same one merged mesh with vertex colours, so there are no textures and no extra draw calls for a body:
+stripes, the Golden sheen and camouflage are painted square by square on rounded boxes (`bagPaint`, `bagCamo`), and
+shirt numbers, buttons, feathers and the tail fan are small boxes (`bagTurn` for tilted ones). Legs: the standard
+legs are untouched (`legIM`); skins that set `legs` are drawn by one more instanced mesh for all of them together
+(`fitLegIM`: one extra draw call for the whole view while anyone in view wears one, none otherwise), whose leg has
+the standard leg's shape cut into ten bands (`fitLegGeo`) and takes four colours, a shoe colour and a pattern per
+leg (`legSpec`: kit with shorts, bare knee, sock top and a hoop; two-part for boots or the turkey's orange shins;
+spots; camouflage), read in the shader of its own copy of the material (`FLMAT`). Triangles per character, legs
+included: standard 3,988 (4,192 with the pilgrim hat); skins 2,740 to 3,976 (3,328 to 4,156 with the hat), so never
+more than the standard (counted again after the elbows and knees: see Body and animation). Fairness: the collision
+box and the hit areas never look at the model, so they are identical for every skin, and every skin has the same
+body, height to the top of the head and pose. What differs is only the look, and where the sketches and strict
+sameness pull apart the sketches won: the twelve sketch skins carry no backpack, so from the side the outline of the
+bare-backed ones is 85 to 98% of the standard's (bare-headed ones are 6 cm shorter than the standard cap); Turkey
+Person's tail fan reaches about 18 cm past each shoulder (it is not a hit area); Pilgrim, Pilot, Airline Pilot and
+the two football kits are darker than the darkest standard colour (average brightness 0.26 to 0.34 against 0.35);
+Army Soldier is green camouflage, shifted a little bluer than the sketch so it is not the grass's own green, but it
+is still the hardest to spot on grass. The second twelve are held to the standard: as wide and deep (each has
+something on its back as deep as the backpack; since November 2026 everything on every back, the standard's and the
+Noob's packs included, is pulled in by the same amount, see Body and animation), 0 to 15% larger in outline and
+never smaller, at least 0.98 of its brightness, no ground-coloured parts. During an event the event's hat
+(`eventHat`, Turkey Week's pilgrim hat) takes the place of every skin's own headwear, helmets, caps and the clown's
+wig included, so everyone keeps the same outline; costume heads stay (Turkey Person's hood and beak, Fishface's
+head), with the hat on top. A later event's headwear (the game has no winter look yet) goes in `eventHat` and then
+works for every skin. Online, a skin travels as one small number in the player's own node, `sk` (its place in
+`OUTFITS`; left out for the Noob). A page from before the Locker ignores it and draws the standard body; a page that
+gets no `sk`, or one it doesn't know, draws the Noob (`fitOf`); the map version was not raised, so old and new pages
+still share matches. A new page draws another player's skin whether or not its own Locker is on. To add a skin: add
+an entry to `OUTFITS` with `id`, `name`, `body(B, c)`, optionally `hat(B, c)`, `legs` and `skin`; add only at the
+END and never reorder or remove one, because its place is the number that is sent (`NOOB` is found by its id, but
+pages already out there read the numbers). Keep it on `fitBase`, at or under about 4,000 triangles with its legs in
+the plain shapes phones use (there `R` is 192, `L` 48, `X` 12; since December 2026 a computer draws the same outfit
+from finer ones, up to about 11,000), and away from the ground's colours.
+
+**Locker extras (November 2026, captains only for now):** the Locker has more tabs beside Outfits: Backpacks,
+Emotes, Victory, Gliders, Trails, Gun skins and Builds, and sixteen more outfits (Jet Pilot, Lumberjack, Park
+Ranger, Scuba Diver, Head Chef, Hazmat Suit, Castle Knight, Astronaut, Farmer, Mail Carrier, Lifeguard, Ninja,
+Scarecrow, Skeleton, Banana Suit, Cardboard Box Robot: `OUTFITS` 25 to 40, held to the second twelve's rules:
+something on the back as deep as the backpack, average brightness at least the standard's, no grass greens; bodies
+1,884 to 2,820 triangles plus the outfit legs). They show only while `lockerOn()` is true, like the Locker.
+Everything but the outfits is in `locker-extra.js` beside the page, which is fetched only when the Locker is on for
+this player or another player arrives wearing an extra; until then `LX` is null and every hook in `index.html` that
+asks it (search for `LX`) does what it always did, so for everyone else the page, its storage, its node and a frozen
+practice frame (pixels, draw calls, triangles) are the same as before. What a captain wears is saved as
+`driftfall:lx` and sent as one string in the player's own node, `lx`: a letter per slot and the item's number (`g`
+glider 1-24, `t` trail 1-6, `w` gun skin 1-19, `b` build skin 1-6, `p` backpack 1-8, `v` victory pose 1-4, `o`
+pickaxe, and `e` emote 1-6 only while one plays; each letter once, numbers 1 to 99, at most 24 characters). `lxOf`
+lets exactly that through and turns anything else into nothing; a page from before ignores `lx`; numbers a page does
+not know draw the standard look. The numbers are the `no` of Battle Royale's items in `../cosmetics.js` (game
+`drop-zone`); never reorder `locker-extra.js`'s lists, add at the end. Gliders (24): each is one merged mesh with
+vertex colours like the standard one (the same one draw call), and each has its own hold (`HOLDS`: a pose from
+`pose()`, where each hand goes, put there by `armIK` at every steering angle, the body's pitch, the legs, how it
+opens, any sway or slow spin): the umbrella in one raised hand with the other arm out, popping open; balloons and
+the maple seed held overhead; the lawn chair and the broomstick sat on; the carpet, picnic blanket, surfboard, pizza
+slice, UFO and cloud stood on, arms out; the pigeon and pterodactyl carry you by the shoulders; cardboard, dragon
+and bat wings and the flying squirrel suit spread along your arms, lying flat. Moving parts (spinning, flapping,
+bobbing, rippling) are done in the gliders' own copy of the material (`GLX`, `gan` per vertex). The standard glider
+and its hold are untouched. Trails (6) are one pool of sprites for everyone (one draw call while there are any),
+only while skydiving or gliding, fading out within a few metres of any camera. Gun skins (19) repaint a weapon's
+body in its shader from where each point is on the model; the orange toy tip (where the muzzle flash starts),
+lenses, red dot and gold beads, the shape, the rarity band and the reticle are untouched; skinned weapons are drawn
+by one more instanced mesh per kind of weapon while any is in view. Build skins (6) are one 1024 x 512 picture read
+by the plywood's own shader when a piece's `bsk` is not 0 (no extra draw calls); a piece takes its builder's build
+skin when it is made (`bsOf`, from the builder's node), so nothing new is sent with a build; health, size and the
+damage darkening are unchanged, and every skin is as opaque as plywood (the glass is frosted). Backpacks (8) are
+built into the body's own merged mesh in place of the outfit's own pack (`pack`, `back`, `PACK_NOW` in `bodyGeo`),
+each keeping the player's colour somewhere. Emotes (6) play on the ground while you stand still: J on a keyboard
+(wave four moved it off T, which party chat takes first inside a party frame; while the Locker is on when the page
+loads it is the Emote row in Controls, `emote` in `KB`, so it can be rebound; otherwise J while nothing else is on
+J: `isEmoteKey` in `LXAPI`) or the Emote button that appears under the pause button on a touch screen; moving,
+jumping or shooting stops one. A victory pose plays on the winner while the match's end is shown. Both are poses on
+the page's own pose system (`LX.emote`, called just before `posePut`). With the Locker on, the practice bots wear
+extras too (`botLx`). Fairness: the hit areas, collision box, speeds and the glide never look at any of this.
+
+**Wave two (19 November 2026, still captains only):** 43 more outfits, `OUTFITS` 41 to 83: sports in the player's
+own colour (Goalkeeper, Basketball Player, Linebacker, Baseball Batter, Hockey Player, Tennis Pro, Boxer, Cyclist,
+Swim Team, Golfer, Skateboarder, Surfer, Skier, Pit Crew, Referee, Coach, Team Mascot, Fencer, Karate, Cheer
+Captain, Jockey), pirates with eye patches (Pirate Captain with a parrot, Pirate Deckhand, Pirate First Mate with a
+hook, Ghost Pirate), costume-party suits (Pinstripe Suit, The Boss, Tracksuit and Chain, Bodyguard, White Tuxedo,
+Business Suit, Secret Agent, Detective), robots (Android, Mech Pilot, Junkyard Bot, Vacuum Bot) and Firefighter,
+Rock Star, DJ, Superhero, Masked Wrestler and Samurai Armour; and in `locker-extra.js` backpacks 9 to 14 (Sports
+Bag, Briefcase, Robot Power Pack, Bag of Balls, Spyglass and Map, Lucky Mascot), gliders 25 to 30 with their own
+holds (Pirate Sail and Soccer Goal held by their struts, Giant Football on cords, Hockey Stick ridden like the
+broom, Robot Rotor, Briefcase Parachute), gun skins 20 to 24 (Team Stripes, Pinstripe, Treasure Map, Circuit Board,
+Basketball) and emotes 7 to 10 (Goal Celebration, Tip the Hat, Pirate Arr, Power Down). The outfits are built on
+`fitBase` with the helpers beside `bands` (`num` for shirt numbers, `patch`, `tie`, `lapels`, `shades`, `fedora`,
+`tricorne`, `gloves`, `hairUp`) and held to the sixteen's rules, checked with numbers for every outfit against the
+standard in every player colour: never more triangles than the standard (2,328 to 2,744 for the body), front and
+side outline 99.5 to 116% of the standard's, as tall as the standard cap, at least 0.97 of its brightness (so the
+suits are light cloth: grey, sky blue, white), and no more grass-coloured surface than the standard; bare arms and
+legs are the player's own skin tone. Shirt numbers are plain numbers with no names. A page from before draws the
+Noob for outfits 41 and up and the standard look for the new extras.
+
+**Wave four (19 November 2026, still captains only):** the 21 sports kits and the 8 suits were redrawn under the
+same numbers so they no longer look alike at a distance: each kit got a bold second colour beside the player's (neon
+yellow and pink keeper, gold-trimmed basketball vest with a big 12 and a tall puff of hair, gold face guard and
+pants, red-pinstripe batter, polka-dot cyclist, pink-trimmed tennis whites with a visor and ponytail, loud golfer,
+red bobble-hat skier and more), a big number on the back where it fits and new headgear; the suits each have their
+own colour (cream pinstripe with a red tie, a long gold coat with white fur for The Boss, an electric-blue
+tracksuit, an all-white bodyguard with mirror shades and a coiled earpiece cord, white tails with a red bow tie and
+a tall white top hat, a sky-blue business suit, a white agent with an orange harness, a rust-orange trench coat). 28
+more outfits, `OUTFITS` 84 to 111 (Race Car Driver, Beach Volleyball, Rugby Player, Baseball Catcher, Sprinter,
+Bowler, Snowboarder, Hockey Goalie, Golden Robot, Arcade Bot, Wind-Up Robot, Pirate Queen, Pirate Lookout, Pirate
+Cook, The Don, Getaway Driver, Card Dealer, Winter Tracksuit, Retro Rocketeer, Star Hero, Golden Knight, Jester,
+Disco Star, Shark, Unicorn and Dino Onesies, Burger and Hot Dog Mascots). A new slot, pickaxes (`o`, `PICKS` in
+`locker-extra.js`, 12: Hockey Stick, Golf Club, Baseball Bat, Foam Cutlass, Robot Claw, Giant Foam Finger, Trophy,
+Guitar, Anchor, Giant Wrench, Closed Umbrella, Giant Lollipop): drawn in place of the crowbar in its own frame by
+one more instanced mesh per kind in use (`pickIM`, through `LX.gunIM` with the entity's `lxO`); the swing, reach,
+timing, damage and scrap are the crowbar's. Gliders 31 to 42 (Rainbow, Polka Dot, Paper Parasol and Bubble Umbrellas
+held like the first, Team Flag, Hot-Air Balloon, Robot Wings, Star Kite, Dragon Kite, Hoverboard, Toy Rocket, Paper
+Boat), trails 7 to 14 (Confetti, Hearts, Music Notes, Fire Sparks, Snowflakes, Gold Glitter, Team Colours, Comet
+Tail; two more sprites in the trail picture), gun skins 25 to 37 (Tiger Stripes, Polka Dots, Race Check, Watermelon,
+Denim, Comic Pop, Sunset, Gold Chevrons, and moving ones on `uT`: Ocean Waves, Rainbow Flow, Heartbeat, Electric,
+Molten Gold), backpacks 15 to 22 (Giant Soccer Ball, Pirate Barrel, Boombox, Robot Buddy, Ice Cream Cone, Trophy
+Cup, Rocket Pack, Penguin Plush) and emotes 11 to 22 (Slam Dunk, Touchdown Spike, Home Run, Chicken Dance, Arm Wave,
+Salute, Star Jump, Pirate Jig, Big Shrug, Mic Drop, Thinking, Air Guitar). Every changed and new outfit was measured
+against the standard look in every player colour (triangles, outline from the front and side, brightness, ground
+colours) with no event on; with Turkey Week's hat several sit a little over the standard's triangles or just under
+its outline, as wave two's did. In `cosmetics.js` Battle Royale has a new slot `pick` and its 246 items.
+
+**Noob and drawn faces (November 2026):** everyone starts as the Noob (`NOOB`, its place in `OUTFITS`): players, the
+practice bots and anyone whose node has no `sk`. Players without the Locker can't see or pick anything else, and the
+outfit's name is never shown to them. So that players can still be told apart in a fight, the Noob carries the
+player's own colour where it shows from every side: a backpack as deep as the standard one, its straps (front, back
+and over the shoulders) and the belt (the colour is the same one as the dot beside the player's name in the lobby).
+Name tags and the minimap are unchanged (tags show names only; the minimap shows only you or the player you watch),
+so nothing there disagrees with the look. The menu has a Face button beside the name box for everyone (a captain's
+Outfits button goes after it), which opens the Face screen (`Face`): a grid 12 squares wide and 10 high to draw on
+in black only, with a pencil, an eraser, undo, clear and six starter faces to stamp (`FACE_STARTS`), and your
+character's head beside it on the island (the Locker's stage, `STAGE`; drag to turn it). Mouse (the right button
+rubs out), finger (drag draws a line, the page does not scroll) or keyboard (arrows, Space or Enter fills or empties
+a square, P pencil, E eraser, Z undo, Escape is Done). The grid's left is the face's left as you look at it. The
+drawing takes the place of the outfit's own eyes and mouth (an empty grid is the outfit's own face); for a captain
+it goes on every outfit, on the face or on the front of the headwear (each outfit's `face` or `hatFace` spot says
+where; Racing Suit's dark visor opens to the face, Toy Knight's eye slit and Robot's eyes go, Diver wears a
+full-face mask with the drawing on its glass, Wizard's beard is trimmed so a mouth shows). Turkey Person's beak and
+wattle stand in front of the middle of the lower part of the grid (20 of the 120 squares can't be seen from straight
+in front). In the world the black squares are flat quads a centimetre in front of the face, added to the body's own
+merged mesh (`bagFace`): vertex colours, no texture and no extra draw call. Squares side by side are one strip, cut
+every four squares so it follows the curve of the head: at most 120 triangles more per character (a checkerboard),
+60 for a fully black grid, usually 10 to 40. The Noob is much cheaper than the standard look (2,872 triangles with
+legs against 3,988), so a frozen practice frame with 12 characters has about 13,000 fewer triangles than the
+standard look would and the same draw calls. A body is rebuilt only when its colour, outfit or face changes, and
+another player's new face is taken at most once every 3 seconds. Saved as `driftfall:face` and sent in the player's
+own node as `fc`, only when there is a drawing: 20 characters from `A-Z a-z 0-9 - _`, six squares to a character,
+row by row from the top left. `faceOf` lets through exactly that and nothing else (anything else, and the empty
+drawing, is the outfit's own face). A page from before this ignores `fc`, and since a Noob sends no `sk` it draws
+new players in its standard look in their own colour; a new page draws an old page's player as a Noob in their
+colour with the default eyes. The bots are Noobs wearing the starter faces, picked by their number (with the Locker
+on they wear the outfits instead); a player's drawing is never put on a bot. Each viewer has a switch, "Show other
+players' drawn faces" (on the menu and the pause screen; saved as `driftfall:faces`, `0` when off): off, every other
+player has their outfit's own face on that screen. Nobody checks the drawings: the grid is coarse and black only,
+but someone can still draw something rude, and a viewer can only hide everyone's drawings, not one player's.
+
+**Body and animation (November 2026; elbows, knees and the new moves later that month):** the body has a shape,
+elbows and knees, still one draw call a body. **Shape:** `bodyRig` takes whatever an outfit drew on `fitBase` and
+narrows the waist and widens the chest toward the shoulders (`BODY_W`, a width factor at each height: 0.76 at the
+waist, 0.99 at the belt, 1.06 at the chest), and presses the top of the chest down, most near the neck (`SQ_Y`,
+`sqK`), so the shoulders slope to the neck. The neck, head and hair (drawn while `BW` is 1), the headwear and
+anything in front of the face are left alone, so drawn faces, hats, Turkey Week's hat and the height don't change,
+and every outfit's coats, straps, vests and belts follow the same body without any change to the outfits themselves.
+Anything an outfit puts on its back (packs, tanks, shields, the cape, the tail fan) is pulled in toward the body by
+about a quarter (`BACK_Z`, `BACK_K`: a standard-depth pack now ends 6 cm nearer the back), so outfits sit close to
+the body.
+
+**Builds and the head (November 2026, later):** the body is less of a block. The head and everything on it (hair,
+drawn face, headwear, and an outfit's own parts above 1.68 or in front of the face) are made smaller (`HEAD_S` 0.68,
+a little narrower at the jaw) and raised so the top stays at the top of the head's hit area, and the neck is slimmed
+and lengthened to meet it; the arms taper along their length (`ARM_TAPER`: full at the shoulder, narrower at the
+elbow and slim at the wrist, the hands unchanged, so every grip still holds); the torso's corners are drawn in
+toward an oval and the shoulders are kept within 0.452 of the middle (`SH_MAX`, inside the body's hit area); the
+boot is an ankle, a lower toe and a flat sole (108 triangles instead of the old 192-triangle shoe, so every leg is
+84 triangles lighter). Every body has a build (`buildOf`): a body type in `BODY_BUILDS` (lean, average or broad:
+chest and hip width, waist, depth, arm and leg thickness) and a frame in `FRAMES` (even, or V: wider shoulders,
+narrower hips). The outfit decides it (`FIT_BUILD`, by outfit id; outfits not listed are average and even), and the
+Noob and the standard look take one from a hash of the player's colour, so nothing new is saved or sent. The legs'
+thickness follows the build by scaling each leg `Object3D` across (`legBuild`), which the instanced legs pick up
+through `syncLimbs`. Height, pose, bones, collision and hit areas are the same for every build, and no body has more
+triangles than before. The Noob's head is its own (`headOf`, `ROUND_HEAD`): rounder than `ROUND_BOX` and cut into
+fewer squares (132 triangles instead of 192), a little taller than wide, with ears and a small nose; its drawn faces
+follow that shape (`face` in its OUTFITS entry). `fitBase` draws the arms with `armsOf`: each sleeve is a rounded
+box cut into eight along its length (`ROUND_ARM`) so the elbow bends smoothly, and each hand is a mitten with a
+thumb on the inside; since the audit `bodyRig` stretches every arm 1.3 times along its own line (`ARM_K`; `ARM_H0`
+is where the hands are drawn, `ARM_H` where they end up, and the bones, the elbow, the crowbar's default grip
+`HAND0` and held heals follow `ARM_H`), so whatever an outfit draws on an arm lengthens with it and the hand and
+cuff move out unchanged in shape; the neck is a little longer. Hair is `hairOf`: a shell over the back of the head
+and the sides down to the ears, and for the two footballers (`hair: 'top'` in `fitBase`'s options) the crown and a
+short fringe as well (not under Turkey Week's hat); every piece hugs the head instead of standing off it as a slab.
+Legs are shaped (`LEG_TX`, `LEG_TZ`: a full thigh, a narrower knee, a calf and a slim ankle) and the standard leg is
+now the same ten-band shape as the outfit leg (`LEG_GEO` is made from `fitLegGeo`'s shape with its colours baked
+in).
+
+**Bones:** the body is a `THREE.SkinnedMesh` with six bones (hips, chest, left and right upper arm about the
+shoulder `ARM_P`, left and right forearm about the elbow `ARM_E`, halfway to the middle of the hand `ARM_H`) and its
+own copy of the material, `BMAT` (the same shader with skinning on, shadows and Pretty grain included). `bodyRig`
+gives each corner its bones: arm parts (marked `BW` 2 by `armsOf`, or centred on an arm's line at shoulder height,
+`ARM_SEG`, like cuffs and bands) follow the upper arm or the forearm by how far along the arm they are, easing from
+one to the other round the elbow; the rest blends from the hips to the chest between 0.96 and 1.12, so the chest
+turns over the hips without a seam. The elbow is a hinge (`ARM_AX`).
+
+**Knees:** the legs are still one instanced mesh each (`legIM`, and `fitLegIM` for outfit legs), with one more
+number per leg, `legK`, the knee's bend; the vertex shader (`kneeVS`, in the legs' materials `LMAT` and `FLMAT` and
+in the shadow pass's `LDEPTH`) turns the part below the knee (`KNEE_Y`) back about the knee, easing in over a few
+centimetres. `syncLimbs` copies each leg's `k` into it.
+
+**Poses** (`POSES`, built by `pose()`, set by `posePut`) are twenty numbers: the chest's lean, turn and roll, each
+upper arm's turn about its shoulder (`ARM_P`), a slide outward, each elbow's bend, the crowbar's pitch and turn and
+where the right hand holds it, and how much each hand reaches for a handle. 0 is the pose the body is drawn in (both
+arms forward on a weapon), which every weapon still uses, so held weapons, aiming, reloads, the pump and the bolt
+are exactly where they were and the hands stay on every grip; `heldFollow` carries a weapon along with the hips,
+chest, upper arm and forearm.
+
+**Reaching** (`armIK`): a two-bone solve turns an upper arm and forearm so the middle of the hand is at a point,
+with the elbow toward a hint (`GLIDE_POLE`, `CB_POLE`, `BAR_POLE`), and blends it in; it puts both hands on the
+glider's handles at every steering angle, the right hand where the crowbar pose holds it, and the left hand on the
+crowbar's handle during a swing. `animModel` blends toward the pose for what someone is doing over about a fifth of
+a second.
+
+**Glider** (`GLIDER_GEO`, its origin between the handles at `GLIDE_Y`, now 1.76 so bent arms reach it; the wing
+stayed where it was, `GLU`): the left hand grips the left handle and the right hand the right one, arms up and bent
+at the elbow, elbows out. Since later in November 2026 it is a skinned mesh (`BMAT`, still one draw call) with a
+bone for each side panel, hinged at `GL_HX`, `GL_HY` (`gliderSkin` weights any glider shape by where its corners
+are, so a new glider drawn the same way bends the same way; a glider geometry without skin weights gets them the
+first time it is used): it opens on a spring that overshoots and settles (`u.gO`, `u.gV`; it snaps open past its
+size, the side panels unfolding from hanging down beside the struts, with a rising whoosh and a snap as it fills,
+`gliderOut`), the panels flex in the air and load up in a turn (the outside lifts, the inside drops), it banks with
+the body (0.55 of its roll on top), and it folds away fast and without a bounce as you land while the arms come down
+(the hands follow the handles all the way); the body hangs 0.3 rad forward under it with the legs trailing, bent a
+little, kicking slowly, and swinging like a pendulum out of a turn behind the bank (`u.ls`), and leans into turns,
+worked out from how fast the heading turns and how fast it slides sideways.
+
+**Leaving the Drifter and the skydive:** a jump pose (upright, arms up, one knee up) blends over about half a second
+into the skydive: belly to the ground (1.38 rad), upper arms out to the sides with the forearms bent up toward the
+head, legs apart and bent at the knees, a small shake in the arms, elbows and legs from the air (not with reduced
+motion), and a bank of up to 0.35 rad when steering; looking well down (the pitch everyone already sends) tips it
+head-first into a dive with the arms swept back along the body and the legs straight and together (`POSES.dive`,
+`u.dv`; only the look changes, the fall is the same speed), and widens your view a little; the glider opening blends
+out of it.
+
+**Flutter:** in the air the back of the clothes, the hair and whatever is worn on the back ripple (`flutVS` in
+`BMAT`'s vertex shader: which parts is decided from where a corner sits on the body as drawn, behind the line of the
+shoulders and more on the back of the head, so every outfit flutters unchanged; how hard is the distance of a
+seventh, unweighted bone from the hips, so nothing extra is sent to the GPU per body; hardest in a dive, gently
+under the glider, none on the ground or with reduced motion).
+
+**Wind** (`windFx`, `windIM`): while the one the camera follows is falling, thin streaks rush past them the way the
+air goes: one instanced mesh with a fixed budget (24 streaks; 12 on Fast; 8 on a touch screen; none with reduced
+motion), each fading in and out, drawn added to the picture; one draw call while falling, none otherwise. A soft
+rushing sound (`windHum`, a looped noise like the storm's) is loudest while you fall and quieter while you glide; in
+a dive it is louder and higher and the streaks run longer and brighter.
+
+**Crowbar** (`SWING`, remade later in November 2026 for weight; keyed in seconds from the press, with an easing per
+stretch, and joined by a Catmull-Rom curve, `crom`, so the bar's head travels in arcs rather than straight lines
+between keys): carried with the right hand up by the chest and the bar standing up and back over the right shoulder,
+turned out so its head shows beside the head from behind, the left arm hanging. A swing: anticipation, both hands
+bringing the bar up over the right shoulder and cocking it back behind the head (0.08 s, chest turned right and
+leaning back), a hang cocked a little further (0.10 s), the strike speeding up through straight overhead (0.12 s) to
+contact in front at chest height (0.14 s, `SWING_HIT`, unchanged), follow-through down and across to the left with
+the chest bent over (0.27 s), a small rebound (0.33 s), up outside the right arm (0.39 s) and back to the carry by
+0.45 s. The hips turn with the chest, and the body dips and the knees give at contact. Each swing starts from
+whatever pose was showing (`u.sf`), so swings that cut into each other don't jump, and one that ends or is cut short
+blends back over `SWING_REL` (0.16 s) from where it stopped; with the button held (or, for others, swings less than
+0.75 s apart) the recovery goes to a half-cocked pose instead (`SWING_CHAIN`), so held swings run into each other.
+On a hit the swing holds at contact for `HIT_STOP` (65 ms; `e.swHit`), the bar's head leaves a pale streak for a
+tenth of a second (short arcs about the shoulder in the tracers' mesh, close to the camera only), your own camera is
+nudged in and down with a slight roll and settles over a fifth of a second (`shakeAt`, in place of the old random
+shake), and what was hit decides the effect (`cbImpact`, `CB_FX`, `hitMat`): every map piece now knows what it is
+made of (`mt`, set while the island is built from `MATK`: trees and fences wood, rocks stone, cars and railings
+metal, crates, hay bales; buildings by their style, `HOUSE_MT`: barn, farmhouse, cabin and shed wood, hut and mine
+metal, the rest stone), builds are wood and the ground dirt; wood throws splinters and sounds a dry tok, stone grey
+chips with dust and a hard chink, metal fast hot sparks and a ringing clang (inharmonic partials), a crate a hollow
+bonk, hay and dirt a soft thud, a body a thump (`sfxCb`, each a few percent different every time). Every swing has a
+whoosh timed to the strike (`sfxSwoosh`, which replaced the old whack). Nothing about the hit changed: the damage
+still lands at the press, the spark, the sound and the nudge at contact as before. Other players' crowbar events
+carry no hit point, so where their bar lands is worked out here from where they stand and look (one ray, within 40
+m), only for the effect; their swings hold on a hit too. With reduced motion there is no swing, streak, nudge or
+hit-stop (the arms still take each pose).
+
+**Running and walking:** a stride on the ground is as long as the ground it covers (`LEG_L`, hip to sole; the swing
+grows with the square root of the speed), and each leg's half-cycle on the ground moves its foot back at a steady
+pace (the angle whose sine runs evenly, measured from straight down so the forward lean doesn't tip it), so a
+planted foot stays put: measured on the sole with the knee bend, it drifts 0.12, 0.23 and 0.38 m/s on average at 2,
+4 and 6 m/s, 0.32 m/s strafing at 5 m/s and 0.26 m/s backing up at 4 m/s (before, the leg swung as a sine, so the
+planted foot slid to and fro by up to about the body's own speed, though it averaged out over a step); the legs
+swing the way the body moves (forward, backward or sideways, so strafing and backing up step the right way), the
+knee of the leg moving with the body bends to lift its foot (more the faster), the body drops by as much as the
+straight standing leg would lift it so both feet stay on the ground (which is also the bob), and leans forward a
+little more the faster it runs; the hips turn with the legs and the chest turns back against them; with the crowbar
+out the left arm swings from the shoulder against the legs with the elbow bent and the bar arm moves a little;
+holding anything else the arms stay on it and only the body moves (its lean is kept small so the weapon barely
+dips). Touching down from the glider or the skydive is a crouch of 0.36 s with a ring of dust from the feet and a
+thump (`touchDown`, heavier straight from the skydive); landing on foot from a jump or a drop bends the knees by how
+hard it was (`u.landA`, from the fastest fall since leaving the ground), and your view dips with the knees. On foot
+in the air (a jump or a drop) one knee comes up on the way up and both legs reach down on the way down (for others
+only a real jump counts, since their height is smoothed; and others now count as on the ground, for drawing only,
+when they are within 15 cm of the ground or ramp under them, so someone walking up a ramp or a slope is drawn
+walking rather than with trailing legs as before). The body leans forward into a speed-up and back out of a stop
+(`u.acc`), and into turns while running; turning on the spot takes small sideways steps instead of sliding the feet
+round (`u.tip_`).
+
+**Holding a weapon (`GHOLD`):** weapons are now held by the hands (armIK), not by the straight arms the body is
+drawn with: rifle-type weapons (SMGs, shotguns, ARs, snipers) two-handed at the right shoulder (since the audit
+later in November 2026: `h` 0.44, 1.42, -0.28, a little outside the shoulder so the back half of the gun shows past
+it from behind instead of hiding behind the head), the chest bladed 0.7 rad to the right and the left shoulder slid
+in 0.22 so the left hand really reaches the front of the gun, 0.3 in front of the grip (`f`; the SMGs by the
+magazine, `ff`), measured from the bones at 0 cm off on all eight long guns at every pitch (before, it stopped 12 to
+13 cm short), and goes to the magazine during a reload; pistols in the right hand alone, the left arm hanging and
+swinging when running, and (since the audit) the left hand comes up under the grip while you aim one
+(`GHOLD.one.PA`; yours only, since aiming isn't sent). The weapon goes with the hips rather than the chest, so the
+chest's sway doesn't tip it, and aiming lifts it toward the eye line. The weapon itself is where `gunTip`/`gunPoint`
+say, so flashes, tracers and cases follow it; shots still start at `muzzleOf`. Heals (`HHOLD`, since the audit) are
+held in both hands in front of the chest, a hand on each side of the box or bottle, elbows bent, and lifted toward
+the face with a small rocking while one is being used (no rocking with reduced motion); before, they sat on the
+straight arms the body is drawn with. The glider and the skydive hide whatever is in the hand; it comes back as the
+glider folds away. Past 70 m a character's arms keep their last pose.
+
+**Effects (November 2026, with the swing):** the hit marker pops in large and settles (gold and bigger for a
+headshot), a knockout of yours gets a big red one that holds a moment and its own two-note sound
+(`hitmark(head, kill)`, `sfxKO`; Web Animations, so no layout); damage numbers pop in (more for a headshot) and rise
+on an arc that slows; a knockout is a bigger burst (a white star in a wider flash of the player's colour, confetti
+up and a flat ring of it, pale puffs, and a slow column of gold sparkles), and the one knocked out topples with a
+little hop, overshooting a touch, then after a second shrinks away into a puff (reduced motion: they topple and stay
+until they go, as before); the big guns (shotguns, snipers, Heavy Pistol, Heavy AR) leave a wisp of smoke at the
+muzzle, and every muzzle flash is a little different in size and length, the long ones with a second, smaller burst
+further out; out in the storm the edges of the view go a cold violet that slowly breathes (`#stormv`, from the same
+`stormK` that turns the sky slate). Fast and phones throw fewer bits; reduced motion drops the pops, sparkles and
+smoke.
+
+**Cost:** In a frozen practice frame with 12 Noobs: draw calls unchanged at 34 on a laptop (characters alone 15);
+one more on an upright phone (25 to 27, characters alone 12 to 13) and on a sideways phone (34 to 35), which looks
+like a character at the edge of the picture no longer being culled now that its bounds grew with the hands and hair
+(not checked further); triangles 166,086 to 168,102 on a laptop. Per character, legs included: the Noob 2,704 to
+2,872 (the eight-segment sleeves and the thumbs, +168); every outfit +168 for the arms and, for the ones on the
+standard legs, +256 because the standard leg is now the ten-band shape (1,024 a pair, as the outfit legs always
+were); the hair is up to 144 more. Standard 3,988 (4,192 with the pilgrim hat); outfits 2,740 to 3,976 (3,328 to
+4,156 with the hat), still never more than the standard. Wind: one draw call while the camera's character falls (24
+thin boxes, 288 triangles), none otherwise. `animModel`, best of seven runs of 300 frames for 12 characters on this
+(busy, software-drawing) machine: 1.0 to 1.3 millionths of a second a character before, 2.2 to 3.8 after (idle 2.5,
+running with the crowbar 3.3, with a rifle 3.8, swinging 3.4, falling 2.2, gliding 3.5), so about 0.1 ms a frame
+with 30 players in view; each body uploads six bone matrices a frame instead of four; building a body takes about 1
+ms more. Frame times could not be measured here (software drawing). Hit areas and the collision box are unchanged
+and still never look at the model (`hitboxes` reads only the position). Weak: the head is still the big toy head and
+the torso one box shaped by `bodyRig`, so the body is more like a person only in its joints, hands, neck, legs and
+the way it moves: height, hats, drawn faces and the hit areas all hang on the old proportions; the arms are short
+next to the head, so the wind-up can only lift the bar beside the head and cock it behind the shoulder (it is above
+the head only on the way over, at about 0.115 s); hands are mittens with a thumb, no fingers, and do not turn to the
+handle (no wrist); the elbow is a fixed hinge; held weapons still use the straight-armed pose the body is drawn in
+(bending those elbows would move every grip); the clothes don't flutter in the skydive (only the limbs shake, the
+body is one rigid mesh); wind streaks are only drawn round the one the camera follows; the spark and whack of a
+crowbar hit now come 40 ms later after the press than before (140 ms instead of 100), the damage itself still at the
+press; packs and other things on the back were pulled in for every outfit, the Noob included, so the side outline is
+a little smaller for everyone; a planted foot still drifts a little (above) and sinks up to about 5 cm at the ends
+of a long stride; the very first shadow drawn on Pretty may compile the legs' and the skinned body's shadow shaders
+on the spot.
+
+**Cost of the later remake (swing, glider, holds, flutter, effects):** in a fixed frame with 12 characters in view,
+draw calls are unchanged standing, holding rifles, swinging, gliding and falling (upright phone 27, 28, 27, 37 and
+26 before and after; on a laptop one piece of scenery differed between the two runs in every state alike; the
+characters alone 15, 13 and 14 at the three sizes as before); `animModel`, best of seven runs of 300 frames for 12
+characters on a busy software-drawing machine, per character: running 2.9 to 3.2 millionths of a second, holding a
+rifle 2.2 to 3.9 (two reaches a frame), swinging 3.3 to 5.0, gliding 3.0 to 3.7, falling 2.3 to 2.6, so at most
+about 0.15 ms a frame with 30 players in view; an open glider uploads seven bone matrices; the flutter is one bone
+read and a few sums per body corner in the vertex shader, and only moves anything in the air.
+
+**Weak (later remake):** the arms were short next to the toy head and body, so the left hand couldn't reach the
+front of a long weapon and a rifle hid behind the head (both fixed by the audit, see below, though from right behind
+you still see a long gun mostly end-on); pistols stayed one-handed even when aiming (two-handed while you aim since
+the audit); the wind-up is only 80 ms (contact stays at 140 ms so nothing about the hit's timing changed), so it
+reads best in held swings, where the recovery goes half-way back up; others' crowbar chips, sound and hit-stop come
+from a ray worked out here and may show a different spot or material from what they really hit; the flutter is a
+ripple on the back half of the body, not cloth, and packs ripple a little too; the dive is only a look (the fall is
+the same speed); dust, chips and splashes are small lit boxes from the shared pool; the storm wall itself is
+unchanged (only the violet edge of the view is new); none of the new sounds (material hits, the whoosh, the glider
+opening, landing, the knockout) has been heard by a person yet.
+
+**The Drifter (November 2026):** the bus everyone rides is a chunky four-engined cargo plane of our own design
+(`Plane`, built in code like everything else; it replaced a yellow airship), painted in three blues with a pale
+belly: ASCODING in big white stencil letters low on both sides (below the line of the engines, so the nacelles never
+cover it from the side) and, split as ASCO and DING, on top of the wings to read from the riding camera and under
+them to read from below; a shark mouth on the nose, a lightning bolt, a star, two spray-painted tags (ZOOM and AS11)
+with drips, the number 11 and GULLROCK on the fin, panel lines with rivets, airflow streaks and soot over the wings
+and nacelles. No real aircraft's markings, roundels, serials or school logos: those belong to their owners. It is
+two draw calls (the plane, about 4,700 triangles, one material with vertex colours and one drawn 2048 × 1024 paint
+texture, 1024 × 512 on phones and Fast; and one see-through, two-sided mesh of about 290 triangles for a faint blur
+disc in front of each prop, the engine haze, the wing-tip trails and the glow of the lights), up from one (the
+airship, about 340 triangles); the props spin (thin blades plus the blur disc, its bands still with reduced motion)
+and the lights blink in the shaders (`plGlow`: red and green on the wing tips, white strobes on the tail, red
+beacons top and bottom, steady with reduced motion), so a frame only moves it. It flies the same line at the same
+speed and height as before (`busPos`, `BUS_Y`, `BUS_V` unchanged), placed so the lip of its open rear ramp
+(`PLANE_LIP`) is on that line, so people drop off the end of the ramp; it banks and bobs gently from the match
+clock, flies in from before the start and on out past the end, and nothing about it is sent, so every page draws it
+in the same place. The jump light over the ramp is red until you can jump and green while you can ("Red light ·
+green over the island in 5", "Green light · Space to jump"); the match opens with WHEELS UP. While riding, the
+camera sits behind, above and well to the right of the tail, so the side lettering and the wing tops are in view
+(straight behind and further back on a phone held upright) and still turns with the mouse or a drag. The engines'
+drone (`planeDrone`: two slightly mistuned low notes, a buzz and rushing air through one filter) is full while you
+ride and fades and dulls with the camera's distance from the plane.
+
+**Audit (November 2026, later):** a pass over everything a player sees, from five practice matches played by a
+script at laptop and phone sizes (drop to knockout, two watched to the end) and film strips of every hold. Fixed,
+worst first: (1) aiming didn't zoom at all, the menu's 60° view stayed on in a match and each shot's view punch
+added up and never eased back (66.6° after 30 SMG shots), because a comment in `updateCamera` had swallowed the line
+that eases the field of view (now: AR aimed 46°, Bolt Sniper 16°, back to 72° after a burst); (2) your long gun hid
+behind your head and the left hand stopped short of its front (longer arms, `ARM_K`, and the new two-handed hold,
+see Holding a weapon); (3) Practice bots shivered while they fought, their drawn body turning about 24° a frame
+because their aim error is re-rolled every frame: what is drawn now turns toward the aim over about a tenth of a
+second (`u.ey`, `u.ep` in `animModel`, 1.8° a frame; their shots are unchanged); (4) a bot whose guns were all empty
+stood next to its target for good with the empty one in hand: `botPickWeapon` now puts it away so the bot swings the
+crowbar; (5) the build ghost never turned red (another comment had swallowed its colour line); (6) chests were brown
+boxes much like the crates: a chest is now a planked chest on a plinth with gold corner caps, a rounded lid with
+gold straps and a lock plate, the open one with its lid thrown back over gold light (`chestGeos`), and unopened
+chests glow gold underneath (in the loot glows' instanced mesh, `drawItems`; no pulsing with reduced motion); (7)
+rocks, trunks and canopies were flat paint: three more surface layers (see Surfaces); (8) heals sat on stiff
+straight arms (`HHOLD`); (9) on a phone held sideways the menu's Quick match and Practice, the lobby's Start match
+and the end screen's Play again were below the fold (the menu is two columns there, the lobby's title one line, the
+end screen's buttons come before the results); (10) the phone's kill feed cut off weapon names (it names the type
+there, AR, SMG, Shotgun…, and is wider); (11) the JUMP! banner repeated the glider hint shown just above it; (12)
+aiming an AR (the camera goes to your eye and your body is hidden) showed no gun at all: your gun is now drawn in
+front of the camera, low and to the right and turned in toward the middle, raised as you aim and shoved back by each
+shot, one more instance in that gun's existing instanced mesh (`VIEWM`, in `syncLimbs`; laid out for 46° and shrunk
+to match a narrower zoom), and the flash, tracer and spent case come from it (`gunPoint`, the flash scaled to it, no
+smoke or case that close), and it is pulled back and tipped down when a wall is right in front of you (one short ray
+a frame while aiming); it has no hands, and on Pretty its shadow falls without yours; (13) pistols take a second
+hand while you aim; (14) after the merge with the modes, their own player update (`modePlayer`) fired a Fire still
+held from picking an edit's tiles the moment the edit closed (usually into the wall just edited): it now waits for
+Fire to be let go (`editLatch`), as Classic does. Nothing new is sent and nothing solid, hit areas, damage, timings,
+speeds or the map version changed; a page from before the audit plays in the same room. Cost: in a frozen frame with
+12 characters, draw calls are one or two fewer (laptop 35 to 34, upright phone 28 to 26, sideways 36 to 34: the
+open-chest mesh is skipped while no chest is open) and triangles about 2 to 3% more (laptop 168,388 to 173,632,
+phones about 2,800 more: the new chest model, now drawn only where there is a chest, `drawChest`; the characters'
+own triangles are unchanged); `animModel` within the noise of this busy machine (4 to 7 millionths of a second a
+character); the surface texture is three layers bigger (about 1 MB more graphics memory on a computer, 0.25 MB on a
+phone) and takes a little longer to draw at load. Weak: from right behind you still see a long gun mostly end-on
+(the back half beside your shoulder); others' pistols stay one-handed (aiming isn't sent); Practice matches are
+usually over in about three minutes because the bots finish each other before the storm's late phases (bot accuracy
+and the storm's times were left alone); next to a wall the camera can still show half a screen of it; the new sounds
+were never heard by a person here and frame times couldn't be measured (software drawing).
+
+**Modes (November 2026): Duos, Trios, Creative, Box Fights and Zone Wars.** Five more ways to play with friends,
+made of Battle Royale's own island, land shader, build pieces, editing, weapons, props and bots; Classic is the
+battle royale above, unchanged.
+
+**Picking one:** the menu has a Mode picker (Classic, Duos, Trios, Creative, Box Fights, Zone Wars, with the mode's
+options under it: Box Fights' team size 1v1 to 4v4, rounds to win 3, 5 or 7, bots fill in or off; Duos and Trios
+have only Bots, set in the lobby); in a party launch (party.js's room `p` + 6 characters, `partyRoom`) a mode's Bots
+is shown Off and locked with "No bots in party games", the host stores `bo: 0` and `modeRoster`/`sqRoster` add no
+bots whatever `bo` says, so Box Fights, Duos and Trios need people for two teams and wait as they do with Bots off
+(Creative's targets and sparring bots, which players add themselves, are unchanged); Practice (offline) plays the
+picked mode against practice bots, and a room you make starts in it. In a room the host (the usual host: the
+longest-present live player) picks the mode and its options in the lobby, and everyone sees the pick; the host
+presses Start (modes have no countdown, and can start with one person when bots fill in; Creative always can). Quick
+match rooms (`dz-pub-…`) are always Classic. The pause panel gives the host End for everyone (back to the lobby).
+Saved in the browser: `driftfall:mode` (the menu's pick) and `driftfall:opts:<mode>`, and Creative's loadout
+`driftfall:crload` and rarity `driftfall:crrar`.
+
+**Arenas:** a mode is played on its own arena, which takes the island's place while it is on (`setArena`): its own
+height grid in `TH` (so `terrainH`, walking, shots, builds, the land rules, bots' paths and both maps follow it
+unchanged), its own ground and sea meshes on the island's ground shader with its own control map (`arenaCtl`: paving
+with the shader's joints on the 4 m build grid, dirt tracks, darker marks), the island's trees, rocks, bushes and
+grass tufts (one mesh each, solid but unbreakable, in the arena's hash only), and an empty spatial hash, so none of
+the island's buildings, chests or pieces are there. The island's hash, ramps, heights, ground, sea, bots' grid and
+map picture are kept aside and put back exactly when the mode ends (`ISL`); an arena is made the first time it is
+needed and kept (`ARC`). Creative: a 128 m paved square at 4 m, a grassy rim with two hills, a beach. Box Fights: a
+flat paved circle with a fixed edge 24 m out (drawn as a low bank of the storm's cloud; nobody walks or builds past
+it), the two teams' boxes 8 m apart. Zone Wars: a round island about 140 m across with rolling ground and five hills
+(all under 15 m), rocks, pines and dirt tracks.
+
+**Creative:** unlimited scrap and ammo (∞ on the HUD), no storm, fly (the Fly key, Y, or Jump twice; Jump goes up
+and Fly down, Shift, goes down; on a phone FLY and DOWN buttons above the stick), Back to spawn (U), a knockout puts
+you back where you fell after 3 s, health and shield come back after 4 s out of a fight. Creative tools (I, or
+Creative tools in the pause panel): your four slots from every weapon and heal at any rarity, practice targets
+(stand-still bots, up to 12, put 6 m in front of you; knocked out, one stands again 2 s later), sparring bots (up to
+4, put 14 m in front of you, with Box Fights' loadout and a mode bot's mind, so they come for whoever is near;
+knocked out, one comes back where it was put 3 s later; `pracArm`), Clear them all, Clear my builds and, for the
+host, Clear every build. Anyone may edit any build, and everyone in the room is in it whenever they join.
+
+**Box Fights:** two teams, Blue and Orange (colours always with the name), each starting in its own one-cell box of
+real build pieces (four walls, a floor and a roof, owned by the team, `T0`/`T1`: the team's to edit, anyone's to
+break), with a fixed loadout every round (Epic Pump Shotgun, SMG and Rifle, 3 Shield Fizz, 200 scrap, full shield);
+a 4 s countdown (3, 2, 1, FIGHT) with everyone frozen; no damage from team-mates (shots pass through them); last
+team standing takes the round, or after 2:30 the team with more health and shield left (a tie is nobody's); first to
+N. Team-mates are on the map and name tags are in the team's colour; a knocked-out player watches a team-mate.
+
+**Zone Wars:** everyone for themselves on random spots (`zwSpawns`) with a fixed loadout (Rare Pump Shotgun, Rifle
+and Drum SMG, 2 Shield Fizz, 300 scrap, 50 shield) and a fast storm (`ZW_PH`: six phases, closed in under two
+minutes) whose next circle jumps from a third of the way to nearly the edge of the last one, so part of it is often
+outside the old circle; last one standing takes the round (if the storm takes the last two together, nobody does);
+first to N.
+
+**Bots:** Box Fights fills each team, Zone Wars fills up to 8 (on by default, off in the options; Practice always
+fills). They use `botThinkM`: no loot, go for the nearest enemy (never a team-mate or a target), shoot through and
+break builds in the way, stay out of the storm.
+
+**Sync:** the host decides everything and puts it in its node. A mode's match state goes in a new key, `mx` (`md`
+the mode, `op` its options, and per round `rn` the round, `sc` the score as a string, `blue-orange` or `id:wins,…`,
+`tm` each roster place's team, `zs` Zone Wars' circles as `x,z,r;…`, `sid` the series, `rw` the round's winner,
+`fin`/`wn` at the end), while `ms` then just says lobby: pages from before the modes only read `ms`, so they sit a
+mode out in the lobby instead of playing it on the island, and Classic's `ms` is exactly what it was. Every page
+writes `gm: 1`, and only pages with it are put in a mode's roster (the lobby says how many people have an older
+copy). Each round is a match of its own (a new id), so `setupMatch` puts the arena, builds and everyone back between
+rounds and events from an old round are dropped; the boxes are built the same way on every page at a round's start,
+and someone arriving mid-round gets the builds as they stand from the host's build list (`bd`, whose owner field now
+also says 61/62 for a team's box). The host runs the bots and targets and lists them in its node (`bt`: `{id: [x, y,
+z, heading, pitch, health, shield, state, in hand, knockouts, 1 target / 2 sparring bot / 0, 1 down]}`), which the
+others draw with `netsmooth.js` like players; a bot's shots, builds and knockouts are the host's events marked `f`
+(the bot's id), which pages from before ignore; hits on a bot are sent to the host, as hits on a player go to that
+player. If the host leaves, the next one runs the bots from where they are (`takeBots`) and carries on the round and
+the score from the last `mx` it saw. Creative's commands (clear my builds, clear every build, add a target or a
+sparring bot, `fi: 1`, clear them) are events `k: 'cm'`; the host adds everyone who arrives to Creative's roster
+(only ever added to, so builds keep their owners in the build list). No Firebase paths or rules changed.
+
+**Stats:** the modes (Duos and Trios too) record nothing in the Leaderboards (no matches, wins, knockouts, placings
+or Elo; `recordStats` returns at once), so Battle Royale's battle-royale boards and the miles worked from them only
+ever count Classic (solo). Play time is still counted by stats.js, as for any game, because it is time spent playing
+Battle Royale. A separate set of keys would show nowhere (leaderboard.js lists only Battle Royale's Classic stats)
+and only make every player's stats node bigger.
+
+**Cost:** an arena is one ground and one sea mesh in place of the island's, one props mesh and one tufts mesh
+(Creative measured 12 draw calls on the plain look); making one the first time takes a moment (its ground, sea, map
+and bots' grid). Nothing new is made every frame except the HUD's strings a few times a second.
+
+**Duos and Trios (`du`, `tr`):** the battle royale in teams of 2 or 3, on the island with the Drifter, loot and
+storm exactly as in Classic: in the code `GM` stays `'br'` and `SQ` is the team size, so everything Classic does is
+shared (see "Squads" in the script). Teams (`tm`, one base-36 digit per roster place) are the people in the order
+they joined the room (a Party that launches together joins together), filled with bots when Bots is on, plus bot
+teams up to 12 players (`sqRoster`); Practice is you and your bot team-mates against bot teams (6 teams of 2, 4 of
+3). Online, as in Box Fights, the host runs the bots (`bt`, now also with the Drifter, falling and gliding states)
+and sends their shots, loot and knockouts as events marked `f`; a team's bots jump just after their person and land
+near them, and catch up with them when they fall 24 m behind.
+
+**No friendly fire:** shots pass through team-mates and a team-mate's hit is never applied. **Name tags:**
+team-mates' tags are blue and show through anything from anywhere; team-mates are blue dots on both maps; a dead
+player watches a team-mate.
+
+**Down, not out:** when your health runs out while someone on your team is still up, you go down instead (`dn: 1` in
+your node; event `k: 'dn'`): 100 health that bleeds away at 3.4 a second, crawling at a third of the speed, lying
+face down (lower hit boxes, a lower camera), no shooting, building, editing, opening or healing (on a phone Fire,
+Aim, Reload and Edit hide). A team-mate holding Use (G, or the touch button, which reads REVIVE) within 2.4 m for 4
+s picks you up with 30 health (event `k: 'rv'`); bots go to a downed team-mate within 45 m and do the same, and a
+downed bot crawls to its nearest team-mate. Anyone else's shots, the storm or bleeding out finish you, and once
+nobody on the team is up everyone down on it is out. As with every hit, each browser decides this for its own player
+(and the host for its bots).
+
+**Winning:** the last team with anyone left (`wt` in the match state); the HUD counts teams left, the end panel
+shows the team's place out of the teams. The match state is in `mx`, like the other modes, so a page from before
+sits a Duos or Trios match out.
+
+**Tests** (`window.__dz`, webdriver only) add `GM`, `SQ`, `arenaOn`, `setArena`, `modeStart`, `botNet`, `syncBots`,
+`sqRoster`, `goDown`, `sqUp` and the rest of the mode functions. **Checked** in Practice for every mode (rounds,
+scores, boxes put back, the storm, flying, tools, targets and sparring bots, downs, revives by you and by bots, team
+wipes, a team win) and online with two browsers in one room for Creative (shared builds, a sparring bot, clearing),
+Box Fights 1v1 (a round won, the next one set up), Zone Wars (the same circles on both) and Duos (both on one team
+with 10 host-run bots, no friendly fire, a down seen by the team-mate and a revive by them, a host bot downed by the
+other player), at 1280 × 800, 375 × 812 and 812 × 375 with no console errors. Weak or not checked: Trios online, 3v3
+and 4v4 Box Fights online, a host leaving mid-match in a mode (the bots carry on with the next host from where they
+are, with a basic loadout in Duos and Trios), a full room of 30, and a real phone; you can't pick your team (it's
+join order); downed players' lying pose is the falling pose on the ground.
+
+Collision rules (keep them if you touch movement): you and the Entity are boxes 0.72 m wide and 1.95 m tall; map
+walls, posts, pillars (0.9 m and 1.5 m), office partitions (1.25 m tall, 12 cm thick: jump onto or over them) and
+built walls and floors are solid boxes. A ramp is solid too (`inRamp`): a sloping sheet 0.33 m thick whose top you
+walk on. With the middle of a body over a ramp, the body is clear of it only on top (feet no more than a 0.6 m step
+below the surface, which is how you step onto the low end or land on it from a jump) or underneath with its head
+under the ramp's underside; anything between counts as inside the ramp, and movement never goes there: walking or
+jumping into a ramp from the side or from behind stops you (`rampBlocks`), under one you can only stand where there
+is head room (the 1.5 m under the high end) and a jump there stops at the underside, and nothing gets up through a
+ramp from below. (Until November 2026 ramps were walkable surfaces only and could be walked and jumped through.)
+Movement goes one axis at a time so you slide along walls; a move that would enter a solid is dropped unless it is a
+step of up to 0.6 m onto something with head room; and a frame that would move you more than 0.25 m (below about 25
+fps; frames are capped at 50 ms) is split into shorter steps, so nothing as thin as a wall can be skipped over. You
+stand on anything your box overlaps and fall only once you are clear of it, and walking up a ramp into a floor stops
+you under it (if a floor dropped on you pushed you down below a ramp's surface, you can still walk back down the
+ramp, just not further up). The only way into a solid is a build landing on you (your own, the Entity's or another
+player's), and the game then shoves you out the shortest way (sideways out of a wall, up onto or down from under a
+floor) that ends inside the map without passing through any other wall or build on the way, rather than trapping you
+or letting you walk through it; the same push-out runs at spawn and on every step. A ramp that lands on you
+(`rampOut`) lifts you onto it if that is no more than 2 m up, so a ramp placed in the cell you are standing in puts
+you on it ready to climb; otherwise you are moved the shortest free way: along the slope to where there is head room
+underneath or to where it is low enough to step onto, out of a side, or up or down. Other players' drawn positions
+are clamped to the map and pushed out of solid boxes too (not ramps: each player's own page keeps them out of
+those), so a corner cut between two updates, or a late update carried on, never draws (or lets you shoot) someone
+inside a wall. Shots are rays tested against every solid, ramp surface, the floor and the ceiling before players, so
+they can't pass through walls or builds.

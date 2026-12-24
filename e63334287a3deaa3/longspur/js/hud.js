@@ -179,7 +179,7 @@ function settings(to) {
   row(t('Look up and down the other way'), check('inv')); if (!LS.COARSE) row(t('Hold the button to aim'), check('hold')); row(t('Camera shake'), check('shake'));
   const lg = el('span', 'lang'); lg.setAttribute('data-lang-toggle', ''); row(t('Language'), lg); if (window.BackRoomLang && BackRoomLang.apply) try { BackRoomLang.apply(lg.parentNode); } catch (e) {}
   p.appendChild(btn(t('Back'), 'go', () => back(to)));
-  p.appendChild(el('p', 'fine credit', esc(t('People move with motion capture from the 100STYLE dataset by Ian Mason (CC BY 4.0), the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), the Microsoft Rocketbox library and Quaternius.'))));      // the motion capture's licences ask for this where a player can find it (../motionkit/CREDITS.md)
+  p.appendChild(el('p', 'fine credit', esc(t('People are made from the Microsoft Rocketbox avatar library (MIT). They move with motion capture from the 100STYLE dataset by Ian Mason (CC BY 4.0), the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), Rocketbox and Quaternius.')) + ' ' + esc(t('The horse is based on "HORSE [DRAFT HORSE]" by BlueMesh (sketchfab.com/VapTor), CC BY 4.0, reshaped and re-rigged for this game.'))));      // the motion capture's licences ask for this where a player can find it (../motionkit/CREDITS.md); the people's own sources are in CREDITS.md
 }
 
 // ---------- the map: the land drawn once on paper, marks on top ----------

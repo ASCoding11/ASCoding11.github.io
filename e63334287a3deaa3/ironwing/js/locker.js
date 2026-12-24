@@ -10,13 +10,15 @@
    paint. The wingtip trails are two thin ribbons: they stop the moment the aircraft is damaged enough to smoke, so
    the damage trail is never mistaken for them.
 
-   SOLD AND EARNED. Sold looks are the items of ../shop/catalog/ironwing.js (same ids; tests/locker.mjs compares them) and
+   WHERE THEY COME FROM. The looks are the items of ../shop/catalog/ironwing.js (same ids; tests/locker.mjs compares them) and
    the shop decides what they cost. They come out of the game's drops: the locker says
-   the chance and its button opens the shop over the game (../gameshop.js); nothing is sold here. Earned looks are listed only here: each reads the campaign's own save
-   (IW.save.missions: done, medal, diff), so there is nothing extra to count, and they are never sold.
-   Who may wear what (may(), below): an earned look once it is earned; a sold look once the shop is open and it is owned;
+   the chance and its button opens the shop over the game (../gameshop.js); nothing is sold here. No look is
+   earned by flying. Ten were, until 24 December 2026: which of them this player had is written down once, from the old
+   records (HAD, below), as `kept`, and never added to; those stay theirs. Nine are in the drops now. The tenth, Triple Gold,
+   says you won three gold medals, so it is `hid`: only someone who kept it is shown it.
+   Who may wear what (may(), below): a look they kept; a look they own, once the shop is open;
    and while the shop is shut a captain wears anything. A worn look that may not be worn draws as the plain aircraft.
-   localStorage 'ironwing:locker' = { v: 1, wear: { camo, decal, badge, smoke: id } }; unknown or broken values are ignored.
+   localStorage 'ironwing:locker' = { v: 1, wear: { camo, decal, badge, smoke: id }, kept: [ids] }; unknown or broken values are ignored.
 
    HOW IT IS DRAWN. Every painted mesh carries two extra attributes: where each vertex sits on the aircraft at rest
    (iwRest, in metres, nose +Z, up +Y, left +X) and which way it faces (iwRestN). The paint is worked out from those in
@@ -30,20 +32,18 @@
   const W = IW.world, P = IW.player, UI = IW.menus, A = IW.art, V3 = THREE.Vector3, $ = IW.$;
   const KEY = 'ironwing:locker', NOTE = 'ironwing:lockernote', SHOP = '/e63334287a3deaa3/shop/';
   const SLOTS = [
-    { id: 'camo', name: 'Camouflage', one: 'camouflage', plain: 'Squadron blue', say: 'The paint your squadron gave you.' },
-    { id: 'decal', name: 'Nose art', one: 'nose art', plain: 'No nose art', say: 'A plain nose.', seen: 'You see it on the title screen and in the opening film, not from behind in flight.' },
-    { id: 'badge', name: 'Wing badge', one: 'wing badge', plain: 'No badge', say: 'Plain wings.' },
-    { id: 'smoke', name: 'Wingtip trails', one: 'wingtip trails', plain: 'No trails', say: 'Clean wingtips.' }
+    { id: 'camo', name: 'Camouflage', plain: 'Squadron blue', say: 'The paint your squadron gave you.' },
+    { id: 'decal', name: 'Nose art', plain: 'No nose art', say: 'A plain nose.', seen: 'You see it on the title screen and in the opening film, not from behind in flight.' },
+    { id: 'badge', name: 'Wing badge', plain: 'No badge', say: 'Plain wings.' },
+    { id: 'smoke', name: 'Wingtip trails', plain: 'No trails', say: 'Clean wingtips.' }
   ];
-  const DONE = id => !!(IW.save.missions[id] || {}).done, MEDAL = id => ({ bronze: 1, silver: 2, gold: 3 })[(IW.save.missions[id] || {}).medal] || 0;
-  const count = f => IW.missions.list.filter(d => f(d.id, IW.save.missions[d.id] || {})).length;
-  const all = () => IW.missions.list.length;
+  const DONE = id => !!(IW.save.missions[id] || {}).done;
 
   // ================================================================ the looks
   /* camo: n picks the pattern in the shader, c its colours (sRGB), m how metallic and how rough it is where the pattern
      says metal. decal and badge: draw(g) paints a 256 x 256 picture; face: it looks to the right, so the left side of
      the nose gets it turned round to look forward too (none of them carries lettering). smoke: k picks the ribbon's kind.
-     earn: { how, n: the total, got() } makes a look an earned one. */
+     was: the id it had while it was earned by flying (saves may still hold it). hid: only for someone who kept it. */
   const LOOKS = [
     { id: 'iw-camo-navy-blue', slot: 'camo', name: 'Navy Blue', say: 'Deep navy on top, fading through blue sides to a white belly.', n: 1, c: ['#12233f', '#5f7f9c', '#e4e8e6', '#0c1a30', '#0c1a30'] },
     { id: 'iw-camo-sea-grey', slot: 'camo', name: 'Sea Grey', say: 'Big hard-edged patches of dark and light grey, like a winter sea.', n: 2, c: ['#3b444a', '#7f8b91', '#cfd6d8', '#262c30', '#262c30'] },
@@ -55,9 +55,9 @@
     { id: 'iw-camo-winter-whitewash', slot: 'camo', name: 'Winter Whitewash', say: 'White brushed on in a hurry, with the blue showing through the strokes.', n: 8, c: ['#eef0ee', '#4a5d6e', '#dfe5e6', '#39495a', '#39495a'] },
     { id: 'iw-camo-brass-rivet', slot: 'camo', name: 'Brass Rivet', say: 'Plates of polished brass and bronze, held on by rows of rivets.', n: 9, c: ['#c08d3e', '#855226', '#a8793a', '#3a2412', '#241609'], m: [0.82, 0.34] },
     { id: 'iw-camo-midnight-silver', slot: 'camo', name: 'Midnight Silver', say: 'Midnight blue, with polished silver torn back from the nose and wings.', n: 10, c: ['#0b1230', '#cfd8e2', '#1a2347', '#5d6fa8', '#050816'], m: [0.9, 0.24] },
-    { id: 'reef-dazzle', slot: 'camo', name: 'Reef Dazzle', say: 'A warship\'s dazzle paint: black, white and blue, cut at every angle.', n: 11, c: ['#11151b', '#eceee9', '#dfe3e2', '#2d6fa6', '#11151b'], earn: { how: 'Finish Fire on Kalder Reef.', n: 1, got: () => DONE('reefraid') ? 1 : 0 } },
-    { id: 'veterans-patchwork', slot: 'camo', name: 'Veteran\'s Patchwork', say: 'Repair panels off five different aircraft, some never painted.', n: 12, c: ['#4a5d6e', '#5f6338', '#b0b7ba', '#8a4630', '#9aa3a8'], m: [0.75, 0.38], earn: { how: 'Finish five missions on Veteran.', n: 5, got: () => count((i, r) => r.done && r.diff >= 2) } },
-    { id: 'kalder-gold', slot: 'camo', name: 'Kalder Gold', say: 'Gold leaf over navy, from the nose to the wing tips.', n: 13, c: ['#d39a2c', '#14264a', '#1d3158', '#f3cf74', '#0c1730'], m: [0.88, 0.26], earn: { how: 'Win gold on every mission, Flight School too.', n: () => all(), got: () => count(i => MEDAL(i) === 3) } },
+    { id: 'iw-camo-reef-dazzle', was: 'reef-dazzle', slot: 'camo', name: 'Reef Dazzle', say: 'A warship\'s dazzle paint: black, white and blue, cut at every angle.', n: 11, c: ['#11151b', '#eceee9', '#dfe3e2', '#2d6fa6', '#11151b'] },
+    { id: 'iw-camo-veteran-s-patchwork', was: 'veterans-patchwork', slot: 'camo', name: 'Veteran\'s Patchwork', say: 'Repair panels off five different aircraft, some never painted.', n: 12, c: ['#4a5d6e', '#5f6338', '#b0b7ba', '#8a4630', '#9aa3a8'], m: [0.75, 0.38] },
+    { id: 'iw-camo-kalder-gold', was: 'kalder-gold', slot: 'camo', name: 'Kalder Gold', say: 'Gold leaf over navy, from the nose to the wing tips.', n: 13, c: ['#d39a2c', '#14264a', '#1d3158', '#f3cf74', '#0c1730'], m: [0.88, 0.26] },
 
     { id: 'iw-decal-lucky-clover', slot: 'decal', name: 'Lucky Clover', say: 'Four leaves, picked before take-off.', draw: clover },
     { id: 'iw-decal-paper-moon', slot: 'decal', name: 'Paper Moon', say: 'A sleepy moon hung on two strings.', draw: moon },
@@ -68,9 +68,9 @@
     { id: 'iw-decal-winged-anchor', slot: 'decal', name: 'Winged Anchor', say: 'For a sailor who would rather fly.', draw: anchor },
     { id: 'iw-decal-rising-phoenix', slot: 'decal', name: 'Rising Phoenix', say: 'A firebird on its way back up.', draw: phoenix, face: 1 },
     { id: 'iw-decal-shark-grin', slot: 'decal', name: 'Shark Grin', say: 'A mouth full of teeth, right behind the propeller.', draw: shark, face: 1, big: 1 },
-    { id: 'paper-dart', slot: 'decal', name: 'Paper Dart', say: 'Folded in class. It flies very well.', draw: dart, face: 1, earn: { how: 'Win gold in Flight School.', n: 1, got: () => MEDAL('school') === 3 ? 1 : 0 } },
-    { id: 'night-owl', slot: 'decal', name: 'Night Owl', say: 'Wide awake over black water.', draw: owl, earn: { how: 'Win silver or gold on Black Water.', n: 1, got: () => MEDAL('blackwater') >= 2 ? 1 : 0 } },
-    { id: 'kalder-light', slot: 'decal', name: 'Kalder Light', say: 'The lighthouse at the end of the story, lit again.', draw: lighthouse, earn: { how: 'Finish all ten missions.', n: () => all(), got: () => count((i, r) => r.done) } },
+    { id: 'iw-decal-paper-dart', was: 'paper-dart', slot: 'decal', name: 'Paper Dart', say: 'Folded in class. It flies very well.', draw: dart, face: 1 },
+    { id: 'iw-decal-night-owl', was: 'night-owl', slot: 'decal', name: 'Night Owl', say: 'Wide awake over black water.', draw: owl },
+    { id: 'iw-decal-kalder-light', was: 'kalder-light', slot: 'decal', name: 'Kalder Light', say: 'The lighthouse at the end of the story, lit again.', draw: lighthouse },
 
     { id: 'iw-badge-silver-wings', slot: 'badge', name: 'Silver Wings', say: 'A propeller between two silver wings.', draw: bWings },
     { id: 'iw-badge-anchor-crest', slot: 'badge', name: 'Anchor Crest', say: 'A white anchor on a navy shield.', draw: bAnchor },
@@ -78,30 +78,41 @@
     { id: 'iw-badge-cloud-shield', slot: 'badge', name: 'Cloud Shield', say: 'A thundercloud and one bolt.', draw: bCloud },
     { id: 'iw-badge-sea-serpent', slot: 'badge', name: 'Sea Serpent', say: 'Three coils, two fins and a bad temper.', draw: bSerpent },
     { id: 'iw-badge-crowned-trident', slot: 'badge', name: 'Crowned Trident', say: 'Gold, three points and a crown.', draw: bTrident },
-    { id: 'triple-gold', slot: 'badge', name: 'Triple Gold', say: 'Three gold medals on one ribbon.', draw: bTriple, earn: { how: 'Win gold on any three missions.', n: 3, got: () => count(i => MEDAL(i) === 3) } },
-    { id: 'kalder-laurel', slot: 'badge', name: 'Kalder Laurel', say: 'A laurel wreath round the open sea.', draw: bLaurel, earn: { how: 'Win silver or gold on every mission.', n: () => all(), got: () => count(i => MEDAL(i) >= 2) } },
+    { id: 'iw-badge-triple-gold', was: 'triple-gold', slot: 'badge', hid: 1, name: 'Triple Gold', say: 'Three gold medals on one ribbon.', draw: bTriple },
+    { id: 'iw-badge-kalder-laurel', was: 'kalder-laurel', slot: 'badge', name: 'Kalder Laurel', say: 'A laurel wreath round the open sea.', draw: bLaurel },
 
     { id: 'iw-smoke-sky-blue', slot: 'smoke', name: 'Sky Blue', say: 'Two clean blue ribbons off the wingtips.', k: 0, c: ['#4fb4ff', '#a9dcff'] },
     { id: 'iw-smoke-sea-green', slot: 'smoke', name: 'Sea Green', say: 'Two ribbons the colour of shallow water.', k: 0, c: ['#1fc79a', '#8ff0cf'] },
     { id: 'iw-smoke-sunset-orange', slot: 'smoke', name: 'Sunset Orange', say: 'Orange at the wingtip, pink where it fades.', k: 1, c: ['#ff8a2c', '#ff5f9a'] },
     { id: 'iw-smoke-silver-sparks', slot: 'smoke', name: 'Silver Sparks', say: 'A silver thread with bright sparks strung along it.', k: 2, c: ['#c6d2de', '#ffffff'] },
     { id: 'iw-smoke-golden-streamer', slot: 'smoke', name: 'Golden Streamer', say: 'Gold ribbon that twists as it goes.', k: 3, c: ['#ffc23a', '#fff0b0'] },
-    { id: 'storm-line', slot: 'smoke', name: 'Storm Line', say: 'White and electric blue, in dashes.', k: 4, c: ['#ffffff', '#3f7dff'], earn: { how: 'Win gold on Thunderhead.', n: 1, got: () => MEDAL('thunderhead') === 3 ? 1 : 0 } },
-    { id: 'northern-lights', slot: 'smoke', name: 'Northern Lights', say: 'Green that turns to violet and back.', k: 5, c: ['#3dff9a', '#a45cff'], earn: { how: 'Finish every mission on Veteran.', n: () => all(), got: () => count((i, r) => r.done && r.diff >= 2) } }
+    { id: 'iw-smoke-storm-line', was: 'storm-line', slot: 'smoke', name: 'Storm Line', say: 'White and electric blue, in dashes.', k: 4, c: ['#ffffff', '#3f7dff'] },
+    { id: 'iw-smoke-northern-lights', was: 'northern-lights', slot: 'smoke', name: 'Northern Lights', say: 'Green that turns to violet and back.', k: 5, c: ['#3dff9a', '#a45cff'] }
   ];
-  const BY = {}; for (const L of LOOKS) BY[L.id] = L;
-  const total = L => typeof L.earn.n === 'function' ? L.earn.n() : L.earn.n;
-  const earned = L => !!L.earn && L.earn.got() >= total(L);
+  const BY = {}, WAS = Object.create(null); for (const L of LOOKS) { BY[L.id] = L; if (L.was) WAS[L.was] = L.id; }
+  // what the old records say was earned while looks could be: read once, for `kept`
+  const HAD = () => {
+    const S = IW.save.missions, ids = IW.missions.list.map(d => d.id), r = id => S[id] || {}, medal = id => ({ bronze: 1, silver: 2, gold: 3 })[r(id).medal] || 0, n = f => ids.filter(f).length, vet = n(id => r(id).done && r(id).diff >= 2), every = k => k >= ids.length;
+    const h = { 'reef-dazzle': DONE('reefraid'), 'veterans-patchwork': vet >= 5 || !!IW.daily && IW.daily.count() >= 10, 'kalder-gold': every(n(id => medal(id) === 3)), 'paper-dart': medal('school') === 3, 'night-owl': medal('blackwater') >= 2, 'kalder-light': every(n(DONE)),
+      'triple-gold': n(id => medal(id) === 3) >= 3, 'kalder-laurel': every(n(id => medal(id) >= 2)), 'storm-line': medal('thunderhead') === 3, 'northern-lights': every(vet) };
+    return Object.keys(h).filter(k => h[k]).map(k => WAS[k]);
+  };
 
   // ================================================================ what is worn
   function clean(o) {
     const w = {}; if (!o || typeof o !== 'object' || o.v !== 1 || !o.wear || typeof o.wear !== 'object') return w;
-    for (const s of SLOTS) { const id = o.wear[s.id]; if (typeof id === 'string' && Object.prototype.hasOwnProperty.call(BY, id) && BY[id].slot === s.id) w[s.id] = id; }
+    for (const s of SLOTS) { let id = o.wear[s.id]; id = WAS[id] || id; if (typeof id === 'string' && Object.prototype.hasOwnProperty.call(BY, id) && BY[id].slot === s.id) w[s.id] = id; }
     return w;
   }
   function read() { try { return clean(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) { return {}; } }
-  let wear = IW.lockerOn() ? read() : {}, tryOn = {};
-  function store() { if (IW.test) return; try { if (Object.keys(wear).length) localStorage.setItem(KEY, JSON.stringify({ v: 1, wear })); else localStorage.removeItem(KEY); } catch (e) {} }      // (as with the save, ?test writes nothing)
+  let wear = IW.lockerOn() ? read() : {}, tryOn = {}, kept = null;
+  function store() { if (IW.test) return; try { localStorage.setItem(KEY, JSON.stringify({ v: 1, wear, kept: kept || [] })); } catch (e) {} }      // (as with the save, ?test writes nothing)
+  // (once the Locker is everyone's, only someone who had it before, when it was the captains', can have earned one)
+  function keep() {
+    if (kept || !IW.lockerOn()) return; let raw = null; try { raw = localStorage.getItem(KEY); const o = JSON.parse(raw || 'null'); if (o && Array.isArray(o.kept)) kept = o.kept.filter(id => typeof id === 'string'); } catch (e) {}
+    if (!kept) { kept = raw || IW.lockerPass() ? HAD() : []; store(); }
+  }
+  keep(); const had = L => !!kept && kept.indexOf(L.id) >= 0, shown = L => !L.hid || had(L);
 
   // ---- the shop's files: fetched when the Locker opens, or when something sold is worn (its owner has to be checked)
   let shopP = null, shopKnown = false;
@@ -116,7 +127,7 @@
   const shopOpen = () => { const B = shopKnown && C() && C().BACKEND.ironwing; return !!(B && B.live && C().on()); };
   const owned = L => shopOpen() && !!(window.GameShop && GameShop.OPEN && GameShop.can(L.id) || C().owned().items.indexOf(L.id) >= 0);   // (GameShop.can: just won in the shop, while the wallet here is still catching up)
   function may(L) {      // may this player wear it?
-    if (L.earn) return earned(L) || IW.lockerPass();
+    if (had(L)) return true; if (L.hid) return false;
     if (!shopKnown) return false;      // not known yet: the plain aircraft until the shop's files have answered
     return shopOpen() ? owned(L) : IW.lockerPass();
   }
@@ -295,7 +306,7 @@
   let on = {};
   function apply() {
     if (!P.model) return; on = current(); const kind = P.kind === 'jet' ? 'jet' : 'fighter', F = FIT[kind], root = P.model.root;
-    if (Object.keys(wear).some(s => BY[wear[s]] && !BY[wear[s]].earn) && !shopKnown && IW.lockerOn()) loadShop();
+    if (Object.keys(wear).some(s => BY[wear[s]] && !had(BY[wear[s]])) && !shopKnown && IW.lockerOn()) loadShop();
     const dressed = !!(on.camo || on.decal || on.badge); if (dressed) rest(P.model, kind);
     const dress = o => { if (!o.isMesh) return; const m0 = o.userData.iwPlain || o.material; if (!paintable(m0)) return;
       if (dressed && o.geometry.attributes.iwRest) { o.userData.iwPlain = m0; o.material = paintOf(m0); } else if (o.userData.iwPlain) { o.material = o.userData.iwPlain; delete o.userData.iwPlain; } };
@@ -470,20 +481,20 @@
 #lkTabs button{background:none;border:0;border-bottom:3px solid transparent;padding:7px 4px;min-height:40px;font-size:15px;font-weight:600;letter-spacing:.04em;color:var(--ink-dim);line-height:1.1}
 #lkTabs button[aria-selected=true]{color:var(--brass);border-bottom-color:var(--brass)}#lkTabs button:hover{color:var(--ink)}#lkTabs button:focus-visible{outline-offset:-2px}
 #lkList{flex:1 1 auto;min-height:70px;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:max-content;gap:7px;padding:3px 6px 3px 3px;scrollbar-width:thin;scrollbar-color:rgba(228,224,210,.3) transparent}
-#lkList .gh{grid-column:1/-1;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);padding:6px 0 0}
+
 .lk{position:relative;display:flex;flex-direction:column;gap:3px;text-align:left;background:rgba(228,224,210,.04);border:1px solid var(--line);padding:6px 7px 7px;min-width:0}
 .lk:hover{border-color:var(--ink-dim)}.lk:focus-visible{outline-offset:1px}.lk[aria-pressed=true]{border-color:var(--brass);background:rgba(216,172,78,.12)}
 .lk canvas{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}.lk b{font-size:15px;font-weight:600;line-height:1.1;overflow-wrap:anywhere}.lk small{font-size:13px;line-height:1.15;color:var(--ink-dim)}
 .lk .on{position:absolute;right:5px;top:5px;background:var(--brass);color:#16130b;font-size:12px;font-weight:700;padding:0 6px;letter-spacing:.04em}
 #lkAct{flex:0 0 auto;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}#lkAct>*+*{margin-top:7px}
 #lkAct h3{font-size:20px;font-weight:600;letter-spacing:.04em;margin:0;line-height:1.1}#lkAct p{margin:0;font-size:16px;line-height:1.25;color:var(--ink-dim)}#lkAct p.how{color:var(--ink)}#lkAct a{color:var(--brass);font-size:16px}
-#lkAct .row{float:right;margin:0 0 4px 12px}#lkAct .row+*{margin-top:0}#lkBar{clear:both}#lkAct .btn{min-height:42px;padding:7px 16px}#lkAct .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#lkBar{height:5px;background:rgba(228,224,210,.18)}#lkBar i{display:block;height:100%;background:var(--brass)}
+#lkAct .row{float:right;margin:0 0 4px 12px}#lkAct .row+*{margin-top:0}#lkAct .btn{min-height:42px;padding:7px 16px}#lkAct .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #lkKind{position:absolute;left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;gap:6px}#lkKind .btn{background:rgba(9,14,19,.66);padding:7px 14px;font-size:16px;min-height:42px}
 #lkHint{position:absolute;left:calc(22px + env(safe-area-inset-left,0px));top:calc(20px + env(safe-area-inset-top,0px));margin:0;font-size:15px;color:var(--ink);text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.6);pointer-events:none}
 @media (max-width:900px) and (orientation:landscape),(max-height:460px){#lkPanel{right:calc(8px + env(safe-area-inset-right,0px));top:calc(8px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));width:48vw;padding:8px 10px}
   #lkPanel .hd{margin-bottom:0}#lkPanel h2{font-size:20px}#lkPanel .hd .btn{padding:3px 12px;min-height:36px}#lkTabs{margin-bottom:6px}#lkTabs button{font-size:14px;padding:4px 2px;min-height:36px}#lkList{grid-template-columns:repeat(4,1fr);gap:5px}.lk{padding:4px 5px}.lk b,.lk small{font-size:12px}
   #lkAct{margin-top:6px;padding-top:6px}#lkAct>*+*{margin-top:4px}#lkAct h3{font-size:16px}#lkAct p,#lkAct a{font-size:14px;line-height:1.15}#lkAct .btn{font-size:15px;padding:4px 12px;min-height:36px}#lkKind{left:calc(8px + env(safe-area-inset-left,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px))}#lkKind .btn{padding:4px 10px;font-size:14px;min-height:38px}#lkHint{left:calc(12px + env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));font-size:13px}}
+@media (max-height:340px){#lkList{grid-template-columns:repeat(3,1fr)}}
 @media (orientation:portrait){#lkPanel{left:0;right:0;top:auto;bottom:0;width:auto;height:56%;border-width:1px 0 0;padding:12px calc(14px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))}#lkKind{left:12px;bottom:calc(56% + 10px)}#lkKind .btn{padding:5px 12px;font-size:15px}#lkHint{left:14px}}`;
   const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   let built = false, tab = 'camo', sel = null, cam = null, yaw = 0, tilt = 0, back = 'title', lastMood = null;
@@ -508,7 +519,7 @@
   const NOTECSS = '#lkNote{display:flex;align-items:center;gap:6px;border-left:3px solid var(--brass);padding:0 0 0 12px;margin:0 0 12px;font-size:16px;color:var(--ink-dim)}#lkNote span{flex:1 1 auto}#lkNote button{background:none;border:0;padding:6px 10px;min-height:36px;font-weight:600;color:var(--brass)}#lkNote button.x{color:var(--ink-dim)}';
   function button(show) {
     let b = $('mLocker'); if (!show) { if (b) b.remove(); return; } if (b) return;
-    b = mk('button', 'mi', 'Locker'); b.id = 'mLocker'; if (!$('lkFit')) { const f = mk('style', '', NOTECSS + '@media (min-height:461px) and (max-height:860px){#title .col{gap:13px}#title .mi{padding-top:5px;padding-bottom:5px}}'); f.id = 'lkFit'; document.head.appendChild(f); }      // (one more line on the title: a laptop still shows them all)
+    b = mk('button', 'mi', 'Locker'); b.id = 'mLocker'; if (!$('lkFit')) { const f = mk('style', '', NOTECSS + '@media (min-height:461px) and (max-height:860px){#title .col{gap:13px}#title .mi{padding-top:5px;padding-bottom:5px}}@media (max-height:460px){#title .menu.six.more .mi.pri{grid-column:auto}}'); f.id = 'lkFit'; document.head.appendChild(f); }      // (one more line on the title: a laptop still shows them all)
     b.onclick = () => { IW.audio.click(); open('title'); };
     const s = document.querySelector('#title [data-go="settings"]'); s.parentNode.insertBefore(b, s);
   }
@@ -595,7 +606,7 @@
 
   // ---- the list
   const tag = L => {
-    if (L.earn) return earned(L) ? 'Earned' : IW.t('Earn it') + (total(L) > 1 ? ' · ' + L.earn.got() + '/' + total(L) : '');
+    if (had(L)) return 'Owned';
     const it = item(L); if (!it) return shopP ? '…' : ''; const o = shopOpen() && C().odds(L.id); return owned(L) ? 'Owned' : o ? o.pct + '%' : 'In drops';
   };
   function render() {
@@ -604,7 +615,7 @@
     T.setAttribute('aria-label', S.name); T.textContent = ''; const worn = wear[tab] && may(BY[wear[tab]]) ? wear[tab] : 'none';
     const add = (L) => { const id = L ? L.id : 'none', b = mk('button', 'lk'); b.dataset.id = id; b.setAttribute('aria-pressed', id === sel); b.appendChild(thumb(L, tab)); b.appendChild(mk('b', '', L ? L.name : S.plain)); b.appendChild(mk('small', '', L ? tag(L) : 'Standard')); if (id === worn) b.appendChild(mk('span', 'on', 'Worn'));
       b.onclick = () => { IW.audio.click(); sel = id; tryOn = {}; tryOn[tab] = L ? id : ''; apply(); for (const x of T.querySelectorAll('.lk')) x.setAttribute('aria-pressed', x.dataset.id === sel); renderAct(); }; T.appendChild(b); };
-    add(null); LOOKS.filter(L => L.slot === tab && !L.earn).forEach(add); T.appendChild(mk('div', 'gh', 'Earned by flying')); LOOKS.filter(L => L.slot === tab && L.earn).forEach(add);
+    add(null); LOOKS.filter(L => L.slot === tab && shown(L)).forEach(add);
     T.scrollTop = y; if (had) { const b = [...T.children].find(x => x.dataset.id === had); if (b) b.focus({ preventScroll: true }); }
     renderAct();
   }
@@ -612,9 +623,8 @@
   function renderAct() {
     const B = $('lkAct'), S = SLOTS.find(s => s.id === tab), L = BY[sel]; B.textContent = ''; const p = (t, c) => B.appendChild(mk('p', c, t)), row = mk('div', 'row');
     const btn = (t, c, f, to) => { const b = mk('button', 'btn ' + (c || ''), t); b.onclick = () => { IW.audio.click(); f(); }; (to || row).appendChild(b); return b; };
-    const worn = wear[tab] && may(BY[wear[tab]]) ? wear[tab] : '', it = L && !L.earn && item(L), od = it && shopOpen() ? C().odds(L.id) : null;
+    const worn = wear[tab] && may(BY[wear[tab]]) ? wear[tab] : '', it = L && !had(L) && item(L), od = it && shopOpen() ? C().odds(L.id) : null;
     B.appendChild(row); B.appendChild(mk('h3', '', L ? L.name : S.plain)); p(L ? IW.t(L.say) + (S.seen ? ' ' + IW.t(S.seen) : '') : S.say);
-    if (L && L.earn) { const n = total(L), g = Math.min(n, L.earn.got()); p(IW.t('How to earn it: {how}', { how: IW.t(L.earn.how) }) + (g >= n ? ' ' + IW.t('Done.') : n > 1 ? ' ' + IW.t('{n} of {m}', { n: g, m: n }) + '.' : ''), 'how'); if (n > 1 && g < n) { const b = mk('div'); b.id = 'lkBar'; const i = mk('i'); i.style.width = g / n * 100 + '%'; b.appendChild(i); b.setAttribute('role', 'img'); b.setAttribute('aria-label', IW.t('{n} of {m}', { n: g, m: n })); B.appendChild(b); } }
     if (it && !owned(L)) p(od ? IW.t('{p}% chance in {drop}, {n} to open.', { p: od.pct, drop: od.name, n: money(od.price) }) : 'Not on sale yet.', 'how');
     if (!L) { if (worn) btn('Wear', 'cta', () => put('')); } else if (worn === L.id) btn(IW.t('Take off{x}', { x: '' }), '', () => put(''));   /* (its own Spanish: the order 'Take off' is another verb) */ else if (may(L)) btn('Wear', 'cta', () => put(L.id));
     else if (od && window.GameShop && GameShop.on()) btn('Open the shop', 'cta', () => GameShop.open('game')).id = 'lkShop';
@@ -626,20 +636,18 @@
   addEventListener('storage', e => { if (e.key === KEY) { wear = IW.lockerOn() ? read() : {}; apply(); if (UI.cur === 'locker') render(); } });
 
   // ================================================================ after a mission: one quiet line on the results, at most once a session
-  let before = null; const got = () => new Set(LOOKS.filter(earned).map(L => L.id));
-  const snap = () => { before = { looks: got(), school: DONE('school') }; }; snap();
+  let before = null; const snap = () => { before = { school: DONE('school') }; }; snap();
   IW.on('screen', s => {
     const old = $('lkNote'); if (old) old.remove();
     if (s === 'loading') snap(); if (s !== 'results' || !before || !IW.lockerOn()) return;
     if (IW.mission.def && IW.mission.def.id === 'school' && !before.school) return;
     try { if (sessionStorage.getItem(NOTE) === '1') return; sessionStorage.setItem(NOTE, '1'); } catch (e) {}
-    const L = LOOKS.find(l => l.earn && earned(l) && !before.looks.has(l.id)), n = mk('div'); n.id = 'lkNote'; const S = L && SLOTS.find(x => x.id === L.slot);
-    n.appendChild(mk('span', '', L ? IW.t('Earned for your Locker: {look}, {kind}.', { look: IW.t(L.name), kind: IW.t(S.one) }) : 'Paint and nose art for your aircraft are in the Locker.'));
-    const a = mk('button', '', L ? 'See it' : 'Open'); a.onclick = () => { IW.audio.click(); open('results', L && L.id); }; const x = mk('button', 'x', 'Dismiss'); x.onclick = () => n.remove(); n.append(a, x);
+    const n = mk('div'); n.id = 'lkNote'; n.appendChild(mk('span', '', 'Paint and nose art for your aircraft are in the Locker.'));
+    const a = mk('button', '', 'Open'); a.onclick = () => { IW.audio.click(); open('results'); }; const x = mk('button', 'x', 'Dismiss'); x.onclick = () => n.remove(); n.append(a, x);
     const row = $('rNext').parentNode; row.parentNode.insertBefore(n, row);
   });
 
   IW.locker = { LOOKS, SLOTS, access, frame, stage: stageView, open, close, apply, trail,
     // for tests: what is drawn, what is worn, and the pieces behind them
-    get on() { const o = {}; for (const s in on) o[s] = on[s].id; return o; }, get wear() { return Object.assign({}, wear); }, wearNow: put, tryOn(id, slot) { tryOn = {}; if (id) tryOn[BY[id].slot] = id; else if (slot) tryOn[slot] = ''; apply(); }, earned: id => earned(BY[id]), may: id => may(BY[id]), clean, loadShop, FIT, U, get cam() { return cam; }, settle() { cam = null; }, get shopOpen() { return shopOpen(); } };
+    get on() { const o = {}; for (const s in on) o[s] = on[s].id; return o; }, get wear() { return Object.assign({}, wear); }, wearNow: put, tryOn(id, slot) { tryOn = {}; if (id) tryOn[BY[id].slot] = id; else if (slot) tryOn[slot] = ''; apply(); }, get kept() { return kept; }, may: id => may(BY[id]), clean, loadShop, FIT, U, get cam() { return cam; }, settle() { cam = null; }, get shopOpen() { return shopOpen(); } };
 })();

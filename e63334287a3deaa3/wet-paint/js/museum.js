@@ -31,7 +31,7 @@
     'Conservation Studio': 'Taller de restauraci\u00f3n', 'Staff Room': 'Sala del personal', 'Forecourt': 'Explanada', 'Loading Yard': 'Patio de carga',
     'Room {n}': 'Sala {n}', 'Staff only': 'Solo personal', 'Outside': 'Afuera', 'Open the map': 'Abrir el mapa', 'Map of the museum': 'Mapa del museo', 'Brindle Museum': 'Museo Brindle',
     'Close': 'Cerrar', 'Map': 'Mapa', 'Behind the scenes': 'Tras bambalinas', 'Galleries': 'Salas',
-    'Click, then move the mouse to look around. WASD to walk, Shift to run, M for the map.': 'Haz clic y mueve el rat\u00f3n para mirar. WASD para caminar, May\u00fas para correr, M para el mapa.',
+    'Click, then move the mouse to look around. WASD to walk, Shift to run, M to pause: map and new game.': 'Haz clic y mueve el rat\u00f3n para mirar. WASD para caminar, May\u00fas para correr, M para la pausa: mapa y juego nuevo.', 'Map and menu': 'Mapa y men\u00fa',
     'Left thumb walks: push further to run. Right thumb looks around.': 'Pulgar izquierdo para caminar: empuja m\u00e1s para correr. Pulgar derecho para mirar.', 'EXIT': 'SALIDA',
     'date unknown': 'fecha desconocida', 'Choose who you are': 'Elige quién eres', 'The base body': 'El cuerpo base', 'The tall museum models': 'Los modelos altos de museo', 'The workshop': 'El taller',
     'WET PAINT': 'PINTURA FRESCA', 'NEW WORKS': 'OBRAS NUEVAS', 'The museum': 'El museo'
@@ -57,7 +57,7 @@
   var who = null, shape, me, ghost, wears = null;
   try { who = localStorage.getItem('wetpaint:who'); } catch (e) {}
   if (!WP.CAST.some(function (c) { return c.id === who && c.role === 'visitor'; })) who = 'milo';
-  var RADIUS, HEAD, side = 'thief', as_ = null, WALK = WP.PACE, RUN = 3.3;      // walking, the player moves exactly like the crowd
+  var RADIUS, HEAD, side = 'thief', as_ = null, WALK = WP.PACE, RUN = 3.3, AFTER = 3.5;      // walking, the player moves exactly like the crowd
   var pos = { x: 22.5, z: 31.2 }, vel = { x: 0, z: 0 }, yaw = PI, moving = 0;
   var blobM = new T.MeshBasicMaterial({ transparent: true, depthWrite: false }), blob = new T.Mesh(new T.PlaneGeometry(1, 1), blobM);
   function become(as, look) {                         // look: an online thief is dressed as whichever visitor the round says
@@ -106,6 +106,7 @@
     look(dx, dy, held ? 0.0024 : 0.005);
   });
   window.addEventListener('mouseup', function () { drag = null; });
+  window.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') document.body.classList.remove('touch'); }, true);          // a laptop with a touch screen: the mouse takes over again wherever it clicks, on a card or the map too
   canvas.addEventListener('wheel', function (e) { if (mapOpen) return; reach = clamp(reach * (e.deltaY > 0 ? 1.1 : 0.91), 1.7, 5.2); e.preventDefault(); }, { passive: false });
   // on a phone: a thumb-stick wherever a finger lands on the left half, looking round on the right half
   var STICK = 56, eye = { id: null, x: 0, y: 0 };
@@ -151,7 +152,8 @@
       return lo < hi && HEAD + (y - HEAD) * lo < sc.h + 0.2;
     });
   }
-  function shut(x, y, z) { for (var j = -1; j < 2; j++) for (var i = -1; i < 2; i++) if (solid(x + i * GAP, z + j * GAP)) return true; return y > world.ceiling(x, z) - 0.14 || y < 0.16; }       // nine points: a wall is one cell thick and four corners can straddle it
+  function low(x, z) { var h = 99, i, j; for (j = -1; j < 2; j++) for (i = -1; i < 2; i++) h = Math.min(h, world.ceiling(x + i * GAP, z + j * GAP)); return h; }          // the ceiling there, or the wall over a doorway beside it
+  function shut(x, y, z) { for (var j = -1; j < 2; j++) for (var i = -1; i < 2; i++) if (solid(x + i * GAP, z + j * GAP)) return true; return y > low(x, z) - 0.14 || y < 0.16; }       // nine points: a wall is one cell thick and four corners can straddle it
   function tall(x, y, z) { var g = 0.14, i, j; for (j = -1; j < 2; j++) for (i = -1; i < 2; i++) if (MAP.high[MAP.cj(z + j * g) * MAP.W + MAP.ci(x + i * g)] > y - 0.12) return true; return false; }
   function lone() { return side === 'guard' && job && !job.net && job.state === 'on'; }
   function boom(dx, dy, dz) {
@@ -172,7 +174,7 @@
     if (dt === undefined) far = b.want; else far += (b.want - far) * (1 - Math.exp(-dt * (b.want < far ? 16 : 5)));
     far = Math.min(far, b.wall); if (far > b.want && tall(cam.x + dx * far, HEAD + dy * far, cam.z + dz * far)) far = b.want;          // easing in must never show the inside of a column
     // squeezed against a wall, it rises to look over the player's head instead of into their back
-    var px = cam.x + dx * far, pz = cam.z + dz * far, squeeze = clamp((1.9 - far) / 1.4, 0, 1), up = Math.min(squeeze * 0.55, Math.max(0, world.ceiling(px, pz) - 0.16 - HEAD - dy * far));
+    var px = cam.x + dx * far, pz = cam.z + dz * far, squeeze = clamp((1.9 - far) / 1.4, 0, 1), up = Math.min(squeeze * 0.55, Math.max(0, low(px, pz) - 0.16 - HEAD - dy * far));
     camera.position.set(px, HEAD + dy * far + up, pz); tgt.set(cam.x - dx * 2.2, HEAD - dy * 2.2 + up - squeeze * 0.85, cam.z - dz * 2.2); camera.lookAt(tgt); camera.updateMatrixWorld();
     var a = clamp((far + up * 0.5 - 0.42) / 0.3, 0, 1), through = lone() ? Math.min(job.hands ? 0.4 : 1, 0.4 + 0.6 * clamp((far - 1.1) / 0.5, 0, 1)) : 1; thin += (through - thin) * (dt === undefined ? 1 : 1 - Math.exp(-dt * 9)); a *= thin;       // and their own back and cap go see-through when they would hide somebody
     me.root.visible = a > 0.02; me.mesh.material.opacity = a; if (me.ink) me.ink.material.opacity = a; ghost.visible = a > 0.9;
@@ -226,7 +228,7 @@
   var miniAt = { x: -99, z: -99, a: 9 };
   function drawMini(force) {
     var c = $('miniC'); if (!c) return;
-    var tip = !!(job && job.tip && job.tip.till > job.time); if (tip !== miniAt.tip) { miniAt.tip = tip; force = true; }
+    var tip = !!(job && job.tip && job.tip.till > job.time); if (tip !== miniAt.tip) { miniAt.tip = tip; force = true; } tip = job && side === 'guard' ? job.clues.map(function (c) { return Math.round(c.p.x) + ',' + Math.round(c.p.z); }).join() : ''; if (tip !== miniAt.asks) { miniAt.asks = tip; force = true; }
     if (!force && Math.abs(miniAt.x - pos.x) + Math.abs(miniAt.z - pos.z) + Math.abs(wrap(miniAt.a - aimYaw)) * 2 < 0.25) return;
     miniAt.x = pos.x; miniAt.z = pos.z; miniAt.a = aimYaw;
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth || 132, h = c.clientHeight || 126;
@@ -282,19 +284,41 @@
       p.tread = 0; q = MAP.at(p.x, p.z); WP.sound.step(q && q.floor, (p.go > 2 ? 1 : 0.6) * (1 - far / 9), far > 0.5 ? -(dx * Math.cos(aimYaw) - dz * Math.sin(aimYaw)) / far * 0.8 : 0);
     });
   }
+  // Walking on into a plinth, a pot or a stand, the player goes round it: past the nearer side that is clear within ROUND metres. Never along a wall, or
+  // somebody who stands at a painting would drift off, and always the same way until they are past, or they would dither in the middle.
+  var ROUND = 1.6, round = 0, probe = { x: 0, z: 0 };
+  function rounded(ix, iz) {
+    var best = 0, bd = 9, s, d, n, x, z;
+    function ahead(d) { probe.x = pos.x; probe.z = pos.z; for (var i = 0; i < 3; i++) MAP.move(probe, ix * d / 3, iz * d / 3, RADIUS); return (probe.x - pos.x) * ix + (probe.z - pos.z) * iz; }
+    if (ahead(0.18) > 0.09 || (shownWork && ix * shownWork.nx + iz * shownWork.nz < -0.7)) return 0;      // (clear ahead, or up to the rope in front of a picture: stay)
+    var walls = 0; for (n = -1; n < 2; n++) for (d = RADIUS * 0.6; d < RADIUS + 0.4; d += 0.08) { x = pos.x + ix * d - iz * n * 0.2; z = pos.z + iz * d + ix * n * 0.2; if (MAP.blocked(x, z)) { if (MAP.kind[MAP.cj(z) * MAP.W + MAP.ci(x)] === 1) walls++; break; } }
+    if (walls > 1) return 0;                  // what is in the way is mostly wall
+    for (s = -1; s < 2; s += 2) {
+      x = pos.x; z = pos.z; probe.x = x; probe.z = z;
+      for (d = 0.1; d <= ROUND; d += 0.1) {
+        MAP.move(probe, iz * s * 0.1, -ix * s * 0.1, RADIUS); if ((probe.x - pos.x) * iz * s - (probe.z - pos.z) * ix * s < d - 0.06) break;      // no way through on this side
+        x = probe.x; z = probe.z; for (n = 0; n < 3; n++) MAP.move(probe, ix * 0.15, iz * 0.15, RADIUS); n = (probe.x - x) * ix + (probe.z - z) * iz; probe.x = x; probe.z = z;
+        if (n > 0.38) { if (d - (s === round ? 0.5 : 0) < bd) { bd = d - (s === round ? 0.5 : 0); best = s; } break; }
+      }
+    }
+    return best;
+  }
   function step(dt) {
-    var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), pose = job && job.pose, still = pose || (job && job.card) || mapOpen, m = still ? 0 : Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q, fast = job && job.net && side === 'guard' ? job.net.RUN : RUN;       // online, a guard is a little quicker than a thief who runs
+    var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), pose = job && job.pose, still = pose || (job && job.card) || mapOpen, m = still ? 0 : Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q, fast = job && side === 'guard' ? job.net ? job.net.RUN : AFTER : RUN;       // online, a guard is a little quicker than a thief who runs
     clock += dt; if (keys.ql || keys.qr) look((keys.qr ? 1 : 0) - (keys.ql ? 1 : 0), 0, 2.1 * dt);
     if (m > 0) { ix /= m; iz /= m; speed = keys.run ? fast : WALK; }
     else if (stick.on && !still) { m = Math.sqrt(stick.x * stick.x + stick.z * stick.z); if (m > 0.14) { ix = stick.x / m; iz = stick.z / m; speed = m > 0.86 ? fast : WALK * clamp(m / 0.7, 0.35, 1); } }
     fx = Math.sin(aimYaw); fz = Math.cos(aimYaw); q = ix; ix = -fz * q - fx * iz; iz = fx * q - fz * iz;                                  // from the screen's directions to the museum's
+    if (speed > 0) { round = rounded(ix, iz); if (round) { q = ix; ix = iz * round; iz = -q * round; } } else round = 0;
     var kv = 1 - Math.exp(-dt * 11); vel.x += (ix * speed - vel.x) * kv; vel.z += (iz * speed - vel.z) * kv;
     var bx = pos.x, bz = pos.z, pen = job && job.pen; MAP.move(pos, vel.x * dt, vel.z * dt, RADIUS); if (pen) { pos.x = clamp(pos.x, pen[0], pen[2]); pos.z = clamp(pos.z, pen[1], pen[3]); }
     var went = dt > 0 ? Math.sqrt((pos.x - bx) * (pos.x - bx) + (pos.z - bz) * (pos.z - bz)) / dt : 0;
     moving += (went - moving) * (1 - Math.exp(-dt * 14));
     if (!hinted && moving > 0.6) { hinted = true; document.body.classList.add('moved'); }                 // the how-to line has done its job
     if (speed > 0) { var want = Math.atan2(ix, iz), dy = want - yaw; while (dy > PI) dy -= 2 * PI; while (dy < -PI) dy += 2 * PI; yaw += dy * (1 - Math.exp(-dt * 12)); }
-    if (speed > 0 && !held && eye.id === null && clock - lastLook > 0.9) { var off = wrap(yaw - aimYaw); if (Math.abs(off) < 2.3) aimYaw = wrap(aimYaw + off * (1 - Math.exp(-dt * 1.1))); if (clock - lastLook > 2.5) tilt += (0.17 - tilt) * (1 - Math.exp(-dt * 0.6)); }      // drift round behind them
+    // while the guard has somebody by the collar the view stays on the two of them
+    var grab = lone() && keys.act && job.hands, gy; if (grab) { gy = wrap(Math.atan2(grab.x - pos.x, grab.z - pos.z) - aimYaw); if (Math.abs(gy) > 0.5) aimYaw = wrap(aimYaw + (gy - (gy > 0 ? 0.5 : -0.5)) * (1 - Math.exp(-dt * 6))); }
+    if (speed > 0 && !held && !grab && eye.id === null && clock - lastLook > 0.9) { var off = wrap(yaw - aimYaw); if (Math.abs(off) < 2.3) aimYaw = wrap(aimYaw + off * (1 - Math.exp(-dt * 1.1))); if (clock - lastLook > 2.5) tilt += (0.17 - tilt) * (1 - Math.exp(-dt * 0.6)); }      // drift round behind them
     if (pose && pose.yaw !== null) yaw = wrap(yaw + wrap(pose.yaw - yaw) * (1 - Math.exp(-dt * 12)));
     if (pose && pose.anim === 'caught') { aimYaw = wrap(aimYaw + wrap(pose.yaw + (wrap(aimYaw - pose.yaw) > 0 ? 1.35 : -1.35) - aimYaw) * (1 - Math.exp(-dt * 4))); }        // round to the side, to see you both
     if (pose) { me.play(pose.anim, 0.2); me.rate = 1; }
@@ -304,7 +328,7 @@
     me.root.position.set(pos.x, 0, pos.z); me.root.rotation.y = yaw; me.update(dt);
     if (job) { WP.gear.put(me, 'tube', job.gear.tube); WP.gear.put(me, 'pad', job.gear.pad); WP.gear.put(me, 'easel', job.gear.easel); WP.gear.follow(me); }
     blob.position.set(pos.x, 0.042, pos.z);
-    var by = crowd.step(dt, pos, RADIUS); if ((by.x || by.z) && !pen) MAP.move(pos, by.x, by.z, RADIUS);                  // people give way a little, and so do you
+    var by = crowd.step(dt, pos, RADIUS, vel); if ((by.x || by.z) && !pen) MAP.move(pos, by.x, by.z, RADIUS);                  // people give way a little, and so do you
     var kc = 1 - Math.exp(-dt * 16); cam.x += (pos.x - cam.x) * kc; cam.z += (pos.z - cam.z) * kc;
     feet(dt); setRoom(MAP.at(pos.x, pos.z)); if (job) job.step(dt); setWork(job && job.near() || nearWork()); drawMini(false);
   }
@@ -337,7 +361,7 @@
   job.list();
 
   WP.sound.music(true);
-  WP.museum = { who: function () { return who; }, pos: pos, keys: keys, stick: stick, job: job, put: put, turn: function (a, t) { if (a !== undefined) aimYaw = a; if (t !== undefined) tilt = t; aim(); }, face: function (a, t) { aimYaw = a; tilt = t; }, frame: function (dt) { step(dt); aim(dt); }, step: step,
+  WP.museum = { who: function () { return who; }, dressed: function () { return as_; }, pos: pos, keys: keys, stick: stick, job: job, put: put, turn: function (a, t) { if (a !== undefined) aimYaw = a; if (t !== undefined) tilt = t; aim(); }, face: function (a, t) { aimYaw = a; tilt = t; }, frame: function (dt) { step(dt); aim(dt); }, step: step,
     look: function (v) { free = v || null; aim(); renderer.render(scene, camera); }, render: function () { aim(); renderer.render(scene, camera); },
     facing: function () { return { yaw: aimYaw, tilt: tilt, far: far, held: held, reach: reach }; }, world: world, crowd: crowd, get me() { return me; }, renderer: renderer, scene: scene, camera: camera, view: view, showMap: showMap,
     info: function () { return { room: here && here.id, work: shownWork && shownWork.id, moving: moving, anim: me.anim, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, stats: world.stats, shown: Object.keys(world.shown).filter(function (k) { return world.shown[k]; }) }; } };

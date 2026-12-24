@@ -33,7 +33,7 @@ window.LS_PREVIEW = true;
 if (!window.LS_LOCKED) LoadScreen.open({
   game: 'longspur', name: 'Longspur', line: 'A horse, a six-gun and a whole basin to ride.',
   art: 'load.webp', spot: '62% 55%', spotUp: '62% 60%',
-  tiny: 'data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwAwCdASoYAA8APxFysFAsJqSisAgBgCIJQBUehDuN2KS41268KAD3pB0rGVGuU3ruxHHZU0u5sWSB4ZP1VjUd0dAUkdytCC8Oj+W06cj3kR5zDNS7Wk2AOhEIAOZ21LTOQpkscjk6Jot3QJgAAA==',
+  tiny: 'data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQBACdASoYAA8APxFysFAsJqSisAgBgCIJQBOmUABqCnLEn5DDFgxfdfTAAPedODOZtaYYtW1B6a1cmRWyikfjN5u2FzJ1nbddUnERm4hEqp1haf/z4JDhPAK0gfILPynAh/Q1/7l3A8Rhl0AAAA==',
   kb: 2040, say: 'Fetching the basin', steps: 3,      // steps: Shaping the land, Raising the town, Saddling up (js/main.js)
   keys: [['W A S D', 'Walk, or steer your horse'], ['Mouse', 'Look around'], ['Shift', 'Run, or gallop'], ['E', 'Mount up, talk, open'], ['Right_click', 'Aim'], ['Left_click', 'Fire'], ['Q', 'Steady your hand'], ['M', 'Map']],
   touch: [['Left thumb', 'Walk or ride'], ['Right thumb', 'Look around'], ['Aim', 'Raise your gun'], ['Fire', 'Shoot'], ['Use', 'Mount up, talk, open']],
@@ -64,7 +64,7 @@ else {
   /* Load order matters: core and the land first, then the picture, then each system, then main.js, which boots.
      ?only=terrain,flora keeps just those systems (land, render, sky, show and main always run), so one can be tested
      alone: every system copes with the others missing. */
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', '../scenery.js', '../motionkit/motionkit.js', '../motionkit/moves.js', '../motionkit/presets.js', '../motionkit/actor.js', 'js/core.js', 'js/land.js', 'js/gfx.js', 'js/sky.js', 'js/terrain.js', 'js/flora.js', 'js/trees.js', 'js/build.js', 'js/animals.js', 'js/motion.js', 'js/folk.js', 'js/player.js', 'js/guns.js', 'js/life.js', 'js/story.js', 'js/hud.js', 'js/audio.js', 'js/main.js', '/e63334287a3deaa3/gameshop.js'];
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', '../motionkit/meshopt_decoder.js', '../modelkit.js', '../scenery.js', '../motionkit/motionkit.js', '../motionkit/moves.js', '../motionkit/presets.js', '../motionkit/actor.js', 'js/core.js', 'js/land.js', 'js/gfx.js', 'js/sky.js', 'js/terrain.js', 'js/flora.js', 'js/trees.js', 'js/build.js', 'js/animals.js', 'js/motion.js', 'js/arms.js', 'js/people.js', 'js/horse.js', 'js/tack.js', 'js/folk.js', 'js/player.js', 'js/guns.js', 'js/life.js', 'js/story.js', 'js/hud.js', 'js/audio.js', 'js/main.js', '/e63334287a3deaa3/gameshop.js'];
   var shop = ' data-game="longspur" data-name="Longspur" data-label="' + (window.BackRoomLang && BackRoomLang.lang === 'es' ? 'Tienda' : 'Shop') + '" data-after=".scr.title [data-act=settings]" defer';      // the shop in this game (gameshop.js): its button goes after Settings on the title
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"' + (/gameshop/.test(files[i]) ? shop : '') + '><\/script>');
 }

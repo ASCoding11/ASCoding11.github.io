@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Pixelify+Sans:wght@400;600&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="lunge-line" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="lunge-line" data-name="Lokop" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="lunge-line" data-name="Lokop" data-looks="../look2d.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/elo.js" data-game="lunge-line" defer></script>
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <style>
@@ -143,6 +143,7 @@ details.how[open] summary::before{content:'- '}
 #over{position:absolute;display:flex;align-items:flex-end;justify-content:center;padding:0 8px 6%;z-index:12;pointer-events:auto}
 #over.nobanner{align-items:center}
 #over.below{align-items:flex-start;padding:4px 10px 0}
+#over.aside{justify-content:flex-end}#over.aside .obar{width:min(520px,55%)}
 .obar{background:var(--panel-2);border:3px solid var(--edge);box-shadow:inset 0 0 0 3px var(--line),5px 5px 0 var(--edge);padding:10px 14px;width:min(520px,100%);text-align:center;max-height:100%;overflow:auto}
 .obar .kicker{justify-content:center}
 .otitle{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -2143,7 +2144,7 @@ const R = {
     this.pend = [null, null]; this.parts = []; this.paint = []; this.pools = []; this.drips = []; this.dying = []; this.banner = null; this.fall = null; this.shake = 0; this.flash = 0; this.camT = 0;
     this.rooms = []; this.decal = []; this.decN = [];
     if (w) for (let r = 0; r < w.N; r++) { this.rooms.push(buildRoom(w, r)); this.decal.push(mkCanvas(Math.round((w.st[r].x1 - w.st[r].x0) / 2), PH)); this.decN.push(0); }
-    this.skyKey = ''; this.layKey = ''; this.bd = {}; this.bdTi = -1;
+    this.skyKey = ''; this.layKey = ''; this.bd = {}; this.bdTi = -1; if (LOOK.reset) LOOK.reset();
   }
 };
 
@@ -2261,6 +2262,13 @@ function stepPaint(w) {
 // Coordinates are game pixels, x forward (flipped for facing left), y up from the feet.
 // ---------------------------------------------------------------------
 const BLADE = '#e4ecf8';
+// Looks (locker.js fills these in, and only for someone who may see the Locker; all null for everyone else, and then
+// everything is drawn exactly as below). Drawing only: the simulation never sees them.
+//   fighter(i)       what seat i wears, or null: {col(part), back(d), chest(d), head(d), front(d), blade(d, hand, tip), ball(d), flat(d), done(d)}
+//   thrown(x, s, sx, sy)  their sword in the air; ko(e, w) a touch lands; fx(x, cam, dt, now) what that leaves in the picture
+//   finale(a)        does this winner end on a podium? show(x, a, t, now, iw, p, th) draws it
+//   wire()           what to send to the other players of a room
+const LOOK = {fighter: null, thrown: null, ko: null, fx: null, finale: null, show: null, wire: null, reset: null};
 const RUNF = [ // run cycle: front foot, front knee, back foot, back knee, body bob
   [5, 0, 3, -6, -5, -2, -3, -6, 0], [3, 0, 3, -6, -6, -4, -2, -7, -1], [0, -1, 2, -7, -2, -3, -1, -6, -1],
   [-5, -2, -3, -6, 5, 0, 3, -6, 0], [-6, -4, -2, -7, 3, 0, 3, -6, -1], [-2, -3, -1, -6, 0, -1, 2, -7, -1]
@@ -2351,7 +2359,10 @@ function pose(p, T, now) {
 function sprite(G, p, team, now, flashWhite) {
   const T = G.T, x = R.sx, f = p.f, ox = 56, oy = 69;   // feet on the row just above the floor line
   x.clearRect(0, 0, 112, 96);
+  const LK = LOOK.fighter ? LOOK.fighter(p.i) : null, pc = LK && LK.col ? n => LK.col(n, team) || team.c : null;
   const col = flashWhite ? '#ffffff' : team.c, steel = flashWhite ? '#ffffff' : BLADE;
+  // the colour of a part: the fencer's own, unless a look has another one for it
+  const cp = n => pc && !flashWhite ? pc(n) : col;
   // a square of s pixels centred on (a, b), mirrored exactly when facing left
   const dot = (a, b, c, s) => { s = s || 1; const k = (s - 1) >> 1; const fx = Math.round(a) - k; x.fillStyle = c; x.fillRect(ox + (f < 0 ? -fx - s + 1 : fx), oy + Math.round(b) - k, s, s); };
   const line = (a, b, c, th) => {
@@ -2360,28 +2371,35 @@ function sprite(G, p, team, now, flashWhite) {
     for (;;) { dot(x0, y0, c, th); if (x0 === x1 && y0 === y1 || n++ > 200) break; const e2 = 2 * err; if (e2 >= dy) { err += dy; x0 += sx; } if (e2 <= dx) { err += dx; y0 += sy; } }
   };
   const block = (a, b, w, h, c) => { for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) dot(a + xx, b + yy, c, 1); };
-  const P = pose(p, T, now);
+  const P = p.pz || pose(p, T, now);   // (pz: a pose of a look's own, for a winner on their podium)
+  const D = LK ? {x, f, ox, oy, dot, line, block, team, now, p, P, col, G} : null;
+  // a look's last word; a touched fencer still flashes white from head to foot, whatever they wear
+  const done = () => { if (!LK) return; if (LK.done && !flashWhite) LK.done(D); if (flashWhite) { x.globalCompositeOperation = 'source-in'; x.fillStyle = '#ffffff'; x.fillRect(0, 0, 112, 96); x.globalCompositeOperation = 'source-over'; } };
   const blade = (hand, tip) => {
+    if (LK && LK.blade && !flashWhite && LK.blade(D, hand, tip)) return;
     line([hand[0] + (tip[0] >= hand[0] ? 1 : -1), hand[1]], tip, steel, 1);
     const horiz = Math.abs(tip[0] - hand[0]) >= Math.abs(tip[1] - hand[1]), gx = hand[0] + (tip[0] >= hand[0] ? 1 : -1);
     if (horiz) { dot(gx, hand[1] - 1, steel, 1); dot(gx, hand[1] + 1, steel, 1); } else { dot(hand[0] - 1, hand[1] + 1, steel, 1); dot(hand[0] + 1, hand[1] + 1, steel, 1); }
   };
   if (P.kind === 'down') {
     // flat on the back: legs, body and head in a line along the floor, a few stars while dazed
-    block(-14, -4, 4, 4, col); line([-9, -2], [3, -2], col, 3); line([4, -1], [13, -1], col, 2);
-    line([-4, -3], [-7, -7 - (Math.floor(now / 220) % 2)], col, 1);
+    if (LK && LK.back) LK.back(D);
+    block(-14, -4, 4, 4, cp('head')); line([-9, -2], [3, -2], cp('body'), 3); line([4, -1], [13, -1], cp('legF'), 2);
+    line([-4, -3], [-7, -7 - (Math.floor(now / 220) % 2)], cp('armF'), 1);
+    if (LK && LK.flat) LK.flat(D);
     if (p.arm && p.h <= 2) line([-2, -5], [-14, -5], steel, 1);
     for (let i = 0; i < 3; i++) { const a = now * 0.006 + i * 2.1; dot(-12 + Math.round(Math.cos(a) * 5), -9 + Math.round(Math.sin(a) * 2), '#ffffff', 1); }
-    return P;
+    done(); return P;
   }
   if (P.kind === 'roll') {
     // a tumbling ball with a notch that turns; the sword stays at its height so you can read it
     const fr = Math.floor(p.t / 3) % 4, cy = -6;
-    for (let yy = -5; yy <= 5; yy++) for (let xx = -5; xx <= 5; xx++) if (xx * xx + yy * yy <= 27) dot(xx, cy + yy, col, 1);
+    for (let yy = -5; yy <= 5; yy++) for (let xx = -5; xx <= 5; xx++) if (xx * xx + yy * yy <= 27) dot(xx, cy + yy, cp('body'), 1);
+    if (LK && LK.ball) LK.ball(D, cy, fr);
     const hp = [[3, -4], [4, 3], [-3, 4], [-4, -3]][fr];
     x.clearRect(ox + (f < 0 ? -(hp[0]) - 1 : hp[0]), oy + cy + hp[1], 2, 2);
-    if (p.arm && p.h <= 2) { const by = Math.min(-2, -Math.round(C.BAND[p.h] / 2)); line([3, by], [12, by], steel, 1); }
-    return P;
+    if (p.arm && p.h <= 2) { const by = Math.min(-2, -Math.round(C.BAND[p.h] / 2)); if (!(LK && LK.blade && !flashWhite && LK.blade(D, [2, by], [12, by], 1))) line([3, by], [12, by], steel, 1); }
+    done(); return P;
   }
   let shift = [0, 0];
   if (P.kind === 'climb') {
@@ -2397,20 +2415,23 @@ function sprite(G, p, team, now, flashWhite) {
   const S = (a) => [a[0] + shift[0], a[1] + shift[1]];
   const hip = S(P.hip), sh = S(P.sh), head = S(P.head);
   // back leg, off arm, body, front leg, head
-  line(hip, S(P.kB), col, 2); line(S(P.kB), S(P.fB), col, 2);
-  if (P.hand2) line([sh[0], sh[1] + 1], S(P.hand2), col, 2);
-  line([sh[0], sh[1]], [hip[0], hip[1] - 1], col, 4);
-  line(hip, S(P.kF), col, 2); line(S(P.kF), S(P.fF), col, 2);
-  block(Math.round(head[0]) - 2, Math.round(head[1]) - 2, 5, 5, col);
+  if (D) { D.S = S; D.hip = hip; D.sh = sh; D.head = [Math.round(head[0]), Math.round(head[1])]; if (LK.back) LK.back(D); }
+  line(hip, S(P.kB), cp('legB'), 2); line(S(P.kB), S(P.fB), cp('shinB'), 2);
+  if (P.hand2) line([sh[0], sh[1] + 1], S(P.hand2), cp('armB'), 2);
+  line([sh[0], sh[1]], [hip[0], hip[1] - 1], cp('body'), 4);
+  if (LK && LK.chest) LK.chest(D);
+  line(hip, S(P.kF), cp('legF'), 2); line(S(P.kF), S(P.fF), cp('shinF'), 2);
+  if (!(LK && LK.head && LK.head(D))) block(Math.round(head[0]) - 2, Math.round(head[1]) - 2, 5, 5, cp('head'));
   if (P.sheath) line([sh[0] - 2, sh[1] - 2], [hip[0] - 5, hip[1] + 3], steel, 1);
   // sword arm and blade
   if (P.hand) {
     const hand = S(P.hand);
-    line([sh[0] + 1, sh[1] + 1], hand, col, 2);
-    if (P.fist) dot(hand[0], hand[1], col, 2);
+    line([sh[0] + 1, sh[1] + 1], hand, cp('armF'), 2);
+    if (P.fist) dot(hand[0], hand[1], cp('hand'), 2);
     if (P.tip && p.arm) blade(hand, S(P.tip));
   }
-  return P;
+  if (LK && LK.front) LK.front(D);
+  done(); return P;
 }
 // Draw a fencer on the main canvas at its world position.
 function drawFencer(x, G, p, team, now, alpha, ox, oy, white) {
@@ -2424,6 +2445,7 @@ function drawSword(x, s, team) {
   const sx = Math.round(s.x / 2 - R.camPx), sy = Math.round(s.y / 2);
   if (s.fl) { // flying: a streak and the blade, point first
     const d = s.vx < 0 ? -1 : 1;
+    if (LOOK.thrown && LOOK.thrown(x, s, sx, sy, d, team)) return;
     rect(x, team.l, sx - d * 22, sy, 8, 1); rect(x, '#ffffff', sx - d * 14, sy, 6, 1);
     for (let i = -13; i <= 1; i++) rect(x, STEEL, sx + d * i, sy, 1, 1); rect(x, team.c, sx - d * 12, sy - 1, 1, 3); rect(x, INK, sx - d * 14, sy, 2, 1); rect(x, '#ffffff', sx + d * 2, sy, 1, 1);
   } else if (s.g) { // lying on the floor, glinting
@@ -2505,6 +2527,7 @@ function render(G, now, dt) {
     if (sx > -20 && sx < iw + 20) { rect(x, TEAM[i].c, sx - 1, 119, 8, 9); rect(x, '#ffffff', sx + 2, 120, 2, 3); for (let k = 0; k < 3; k++) rect(x, '#ffffff', sx + 1 + k, 123 + k, 4 - 2 * k, 1); }
   }
   // swords lying about
+  if (LOOK.fx) LOOK.fx(x, cam, dt, now);   // under the swords and the fencers, so it never hides one
   for (const sw of S.sw) if (!sw.fl) drawSword(x, sw, null);
   // fencers
   for (let i = 0; i < 2; i++) {
@@ -2520,7 +2543,7 @@ function render(G, now, dt) {
   for (const d of R.dying) {
     d.t += dt * 60;
     if (d.t < 8) { drawFencer(x, G, d.p, TEAM[d.p.i], now, 1, 0, 0, d.t < 4 || Math.floor(d.t) % 2 === 0); }
-    else if (!d.done) { d.done = 1; paintBurst(w, d.e); Snd.play('splat'); R.shake = Math.max(R.shake, 4); }
+    else if (!d.done) { d.done = 1; paintBurst(w, d.e); if (LOOK.ko) LOOK.ko(d.e, w); Snd.play('splat'); R.shake = Math.max(R.shake, 4); }
   }
   R.dying = R.dying.filter(d => d.t < 9);
   // the winner dropping into the pit (before the shaft takes over)
@@ -2560,7 +2583,8 @@ function render(G, now, dt) {
 // The free fall: down a long shaft, walls and streaks rushing past, tumbling, then the banner.
 function fallScene(G, now, dt) {
   const x = R.ctx, w = G.w, key = C.ARENAS[w.ai].key, th = THEMES[key], iw = R.iw, F = R.fall, team = TEAM[F.a];
-  const t = (now - F.t0 - 380) / 1000, sp = Math.min(9, 2 + t * 5);
+  const t = (now - F.t0 - 380) / 1000, end = t > 2.2 && !!LOOK.finale && LOOK.finale(F.a);   // (a winner with a podium or an emote lands on it)
+  const sp = Math.min(9, 2 + t * 5) * (end ? Math.max(0, 1 - (t - 2.2) / 0.5) : 1);
   F.y = (F.y || 0) + sp * dt * 60;
   rect(x, th.pit, 0, 0, iw, PH);
   // back wall: dim blocks, slow
@@ -2579,23 +2603,25 @@ function fallScene(G, now, dt) {
     const ly = PH - ((F.y * 1.0 + side * 230) % 460); if (ly > -6 && ly < PH) { rect(x, th.top, side ? x0 - 8 : x0 + wall, Math.round(ly), 8, 3); rect(x, th.ink, side ? x0 - 8 : x0 + wall, Math.round(ly) + 3, 8, 1); }
   }
   // the fencer, tumbling, drifting a little from side to side
+  const aside = end && $('over').classList.contains('aside');   // (the results are then on the right, the podium on the left)
+  if (end) LOOK.show(x, F.a, t - 2.2, now, iw, F.p, aside ? Math.round(iw * 0.23) : Math.round(iw / 2), aside ? Math.round(iw * 0.43) : iw); else {
   const fr = Math.floor(t * 9) % 8, q = Object.assign({}, F.p, {s: ST.IDLE, gnd: 0, vy: 3, vx: fr % 2 ? 4 : 0, cr: 0, h: F.p.arm ? 1 : F.p.h, f: fr < 4 ? 1 : -1});
   sprite(G, q, team, now, false);
   // drawn at double size: this is the close-up
   const cx = Math.round(iw / 2 + Math.sin(t * 2.2) * 10), cy = Math.round(PH * 0.45 + Math.sin(t * 3.1) * 4);
   x.save(); x.translate(cx, cy); x.rotate(Math.floor(fr / 2) * Math.PI / 2);
-  x.drawImage(R.spr, -112 + 24, -142 + 24, 224, 192); x.restore();
+  x.drawImage(R.spr, -112 + 24, -142 + 24, 224, 192); x.restore(); }
   // the banner and the prompt
   if (t > 2.2) {
     if (!F.banner) { F.banner = 1; F.bannerAt = now; Snd.play('win'); R.flash = 0.5; R.flashC = team.l; if (F.onBanner) F.onBanner(); }
     const a = Math.min(1, (now - F.bannerAt) / 200);
     const name = F.name.toUpperCase(), s1 = clamp(Math.floor((iw - 16) / (Math.max(4, name.length) * 6)), 1, 3);
-    const yb = Math.round(PH * 0.2);
+    const yb = end ? 9 : Math.round(PH * 0.2);
     x.globalAlpha = a; rect(x, INK, 0, yb - 6, iw, 7 * s1 + 7 * 3 + 20); x.globalAlpha = 1;
     rect(x, team.c, 0, yb - 7, iw, 1); rect(x, team.c, 0, yb + 7 * s1 + 7 * 3 + 14, iw, 1);
     text(x, name, iw / 2, yb, team.c, s1, 1, INK);
     text(x, F.name === 'You' ? 'WIN' : 'WINS', iw / 2, yb + 7 * s1 + 6, '#ffffff', 3, 1, team.m);
-    if (Math.floor((now - F.bannerAt) / 450) % 2 === 0) text(x, R.fall.prompt || 'NEXT GAME', iw / 2, yb + 7 * s1 + 7 * 3 + 20, '#ffffff', 1, 1, INK);
+    if (Math.floor((now - F.bannerAt) / 450) % 2 === 0) text(x, R.fall.prompt || 'NEXT GAME', aside ? iw * 0.72 : iw / 2, end && !aside ? PH - 11 : yb + 7 * s1 + 7 * 3 + 20, '#ffffff', 1, 1, INK);
   }
   if (R.flash > 0) { x.globalAlpha = Math.min(0.6, R.flash); x.fillStyle = R.flashC; x.fillRect(0, 0, iw, PH); x.globalAlpha = 1; R.flash = Math.max(0, R.flash - dt * 4); }
 }
@@ -3017,7 +3043,7 @@ const Net = {
     this.db.ref('.info/serverTimeOffset').on('value', s => { this.offset = s.val() || 0; });
     this.ready = true;
   },
-  base() { return {n: myName || 'Player', c: TEAM[0].c, x: 0, z: 0, h: 0, ts: Math.round(this.now()), j: this.j, rd: 0, v: NETV}; },
+  base() { return {n: myName || 'Player', c: TEAM[0].c, x: 0, z: 0, h: 0, ts: Math.round(this.now()), j: this.j, rd: 0, v: NETV, ...(LOOK.wire && LOOK.wire() ? {lk: LOOK.wire()} : {})}; },   // lk: the looks worn (locker.js), only when there are any
   // live players in a room on our version (n) and on another one (old)
   async count(room) {
     const s = await this.db.ref('rooms/' + room + '/players').once('value'); let n = 0, old = 0;
@@ -3055,7 +3081,7 @@ function onNode(uid, v) {
   if (!v || typeof v !== 'object') return;
   const prev = Net.others.get(uid);
   const o = {v: +v.v || 1, n: cleanName(v.n) || 'Player', ts: +v.ts || 0, j: +v.j || +v.ts || 0, rd: v.rd ? 1 : 0, op: str(v.op, 40), m: str(v.m, 160), ma: +v.ma || 0,
-    i: str(v.i, 2000), tk: +v.tk || 0, ad: +v.ad || 0, hc: str(v.hc, 60), ss: str(v.ss, 8000), fx: str(v.fx, 40), pq: +v.pq || 0, pe: str(v.pe, 80)};
+    i: str(v.i, 2000), tk: +v.tk || 0, ad: +v.ad || 0, hc: str(v.hc, 60), ss: str(v.ss, 8000), fx: str(v.fx, 40), pq: +v.pq || 0, pe: str(v.pe, 80), lk: str(v.lk, 24)};
   Net.others.set(uid, o);
   if (!prev && G.scene === 'lobby') toast(LT('{n} joined', {n: o.n}));
   // ping: they echo our counter back
@@ -3595,6 +3621,7 @@ function layout() {
   // the results bar goes under the picture when there's room (upright phones), else over its lower part
   const ov = $('over'), below = H - (cy + ch) > 170;
   ov.classList.toggle('below', below);
+  ov.classList.toggle('aside', !below && G.winner >= 0 && !!LOOK.finale && LOOK.finale(G.winner));   // room for the winner's podium
   if (below) Object.assign(ov.style, {left: '0px', width: W + 'px', top: (cy + ch + 6) + 'px', height: (H - cy - ch - 6) + 'px'});
   else Object.assign(ov.style, {left: cx + 'px', width: cw + 'px', top: cy + 'px', height: ch + 'px'});
 }
@@ -3789,6 +3816,8 @@ R.init(); setupTouch(); initMenu(); show('menu'); drawLogo($('logo'));
 addEventListener('touchstart', () => { $('howBody').innerHTML = howHTML(); $('helpBody').innerHTML = howHTML(); }, {once: true, passive: true});
 
 // Test hook for automated browsers only.
+// for the Locker (locker.js): the game's own fencers, colours and small canvas, for its previews
+window.LokopLooks = {LOOK, C, G, R, Net, TEAM, THEMES, INK, STEEL, sprite, rect, text, textW, textCanvas, mkCanvas, mixHex, segAt, buildSky, buildLayer};
 if (navigator.webdriver) window.__ll = {tickOffline, ff(n, lv) { if (lv) G.bots = [0, 1].map(i => G.bots[i] || C.botMem(i + 7, lv)); G.cdUntil = 0; for (let i = 0; i < n && !G.ended; i++) tickOffline(); return G.ended; },
   autoBot(lv) { G.autoBot = lv ? C.botMem((Math.random() * 1e9) | 0, lv) : null; },
   G, C, R, Net, KB, store, begin, sprite, TEAM, optsFromMenu, startPractice, setDummy, layout, NETV, botLevel, quitMatch, toMenu, roster, rttMs, startTour, playTourMatch, touchHeld, touchHit,

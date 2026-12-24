@@ -32,7 +32,7 @@
   };
   var pics = {};
   // uSky: the sun's direction round the compass (in turns), strength, the brightest light kept, 1: the ground below
-  S.U = { tSky: { value: null }, uSky: { value: new T.Vector4(0, 1, 14, 0) }, uGround: { value: new T.Color() }, uHazeRing: { value: null } };
+  S.U = { tSky: { value: null }, uSky: { value: new T.Vector4(0, 1, 14, 0) }, uGround: { value: new T.Color() }, uHazeRing: { value: null }, uGrade: null };
   // skyAt(direction, lod): the sky's light; a higher lod is a softer picture (rough reflections)
   S.GLSL = [
     'uniform sampler2D tSky; uniform vec4 uSky; uniform vec3 uGround;',
@@ -84,22 +84,16 @@
     var SC = T.ShaderChunk;
     SC.fog_pars_vertex = '#ifdef USE_FOG\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n#endif\n#define fogDepth vFogDepth\n';
     SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
-    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
+    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n' + RP.SunMap.GLSL + '\n' + RP.Shades.GLSL + '\n' + RP.Searchlight.GLSL + '\n' + RP.Lamps.GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
+    SC.lights_fragment_begin = '#ifdef USE_FOG\n\tfloat roomK = roomLight( cameraPosition + vFogDir );\n#endif\n' + SC.lights_fragment_begin;   // (1 outdoors; the sun on Low asks for it too, see patchSun)
     SC.lights_fragment_maps += [
-      '', '#ifdef USE_FOG', '\tfloat roomK = roomLight( cameraPosition + vFogDir );',
-      '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif'].join('\n');
-    SC.fog_fragment = [
-      '#ifdef USE_FOG',
-      '\tvec3 fCol = hazeAt( normalize( vFogDir ) );',
-      '\t#if defined( TONE_MAPPING )',
-      '\t\tfCol = toneMapping( fCol );',
-      '\t#endif',
-      '\tfCol = linearToOutputTexel( vec4( fCol, 1.0 ) ).rgb;',
-      '\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fCol, hazeOver( vFogDir ) );',
-      '#endif'
-    ].join('\n');
-    for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) { T.ShaderLib[k].uniforms.uHazeRing = S.fogU; T.ShaderLib[k].uniforms.uRooms = S.roomU; }
-    T.UniformsLib.fog.uHazeRing = S.fogU; T.UniformsLib.fog.uRooms = S.roomU;
+      '', '#ifdef USE_FOG', R.q.post ? '' : '\t#if defined( TONE_MAPPING )\n\t\ttoneCool = mix( 0.25, 1.0, roomSun( roomK ) );\n\t#endif',
+      '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif', RP.Lamps.lit(R.q.post), RP.Searchlight.LIT].join('\n');
+    // (before the picture's curve, not after it as three does: on Low that runs in here, on Medium and High in the final pass)
+    SC.tonemapping_fragment = '#ifdef USE_FOG\n\tgl_FragColor.rgb = mix( gl_FragColor.rgb, hazeAt( normalize( vFogDir ) ), hazeOver( vFogDir ) );\n#endif\n' + SC.tonemapping_fragment; SC.fog_fragment = '';
+    for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) { T.ShaderLib[k].uniforms.uHazeRing = S.fogU; T.ShaderLib[k].uniforms.uRooms = S.roomU; T.ShaderLib[k].uniforms.uBeam = RP.Searchlight.U; T.ShaderLib[k].uniforms.uLamps = RP.Lamps.U; T.ShaderLib[k].uniforms.tLamps = { value: RP.Lamps.tex() }; sun(T.ShaderLib[k].uniforms); }
+    T.UniformsLib.fog.uHazeRing = S.fogU; T.UniformsLib.fog.uRooms = S.roomU; T.UniformsLib.fog.uBeam = RP.Searchlight.U; T.UniformsLib.fog.uLamps = RP.Lamps.U; T.UniformsLib.fog.tLamps = { value: RP.Lamps.tex() }; sun(T.UniformsLib.fog);
+    function sun(u) { u.uSunMap = RP.SunMap.U; u.tSunNear = RP.SunMap.near; u.tSunFar = RP.SunMap.far; u.uGrade = R.gradeU; u.uShade = RP.Shades.U; u.tShade = RP.Shades.tex; }
     // a material lit by the reflection map takes all its shade light from there: the hemisphere light is for the rest
     var lf = SC.lights_fragment_begin, key = '#if ( NUM_HEMI_LIGHTS > 0 )';
     if (lf.indexOf(key) >= 0) SC.lights_fragment_begin = lf.replace(key, '#if ( NUM_HEMI_LIGHTS > 0 ) && ! ( defined( STANDARD ) && defined( USE_ENVMAP ) )');
@@ -111,7 +105,7 @@
   // [0..7] four rooms as (x, z, cos, sin), (half width, half depth, bottom, top); [8..13] doors as (x, y, z, how far
   // their light reaches); [14] (1: any at all, how much light there is away from the doors, 1: any with lamps); [15] how
   // far apart the lamps are in each of the four (0: none)
-  S.roomU = { value: new Float32Array(64) }; S.inside = 0;
+  S.roomU = { value: new Float32Array(64) }; S.inside = S.within = 0;
   S.ROOM_GLSL = [
     'uniform vec4 uRooms[16];',
     // the light of the lamp before and the lamp behind, on a face that looks along n (they shine mostly down; the vault round them gets a sixth)
@@ -131,7 +125,8 @@
     '      float g = 0.0; for (int j = 8; j < 14; j++) { vec3 e = p - uRooms[j].xyz; float q = max(0.0, 1.0 - dot(e, e) / (uRooms[j].w * uRooms[j].w)); g += q * q; }',
     '      return mix(uRooms[14].y, 1.0, min(1.0, g)); } }',
     '  return 1.0;',
-    '}'
+    '}',
+    'float roomSun(float k){ return uRooms[14].x < 0.5 ? 1.0 : smoothstep(0.55, 1.0, (k - uRooms[14].y) / (1.0 - uRooms[14].y)); }'   // from roomLight's answer: 1 outdoors and in a doorway, 0 a few steps further in
   ].join('\n').replace('LAMP_K', '46.0');
   function roomLight(p) {   // the same sum, for the eye of the camera
     var U = S.roomU.value, i, j; if (U[56] < 0.5) return 1;
@@ -140,27 +135,29 @@
     return 1;
   }
   S.rooms = function (cam, dt) {
-    var U = S.roomU.value, L = (RP.map && RP.map.rooms) || [], near = [], doors = [], i;
+    var U = S.roomU.value, L = (RP.map && RP.map.rooms) || [], near = [], doors = [], i; S.lit = RP.Lamps.U.value[3] > 0;
     for (i = 0; i < L.length; i++) { var r = L[i], d = Math.hypot(r.x - cam.x, r.z - cam.z) - Math.max(r.hx, r.hz); if (d < (r.lamp ? 130 : 70)) near.push([d, r]); }
     U[56] = near.length ? 1 : 0; U[58] = 0;
     if (near.length) {
-      near.sort(function (a, b) { return a[0] - b[0]; }); near.length = Math.min(4, near.length); U[57] = near[0][1].dark;
+      near.sort(function (a, b) { return a[0] - b[0]; }); near.length = Math.min(4, near.length); U[57] = near[0][1].dark * (S.lit && !near[0][1].lamp ? 0.35 : 1);   // (by lamplight the evening outside counts for little)
       for (i = 0; i < 4; i++) { var q = near[i] && near[i][1], o = i * 8; U[60 + i] = q ? q.lamp : 0; if (!q) { U[o + 4] = U[o + 5] = -1; continue; } if (q.lamp) U[58] = 1; U[o] = q.x; U[o + 1] = q.z; U[o + 2] = q.c; U[o + 3] = q.s; U[o + 4] = q.hx; U[o + 5] = q.hz + (q.lamp ? 0.35 : 0); U[o + 6] = q.y0; U[o + 7] = q.y1; q.doors.forEach(function (D) { if (doors.indexOf(D) < 0) doors.push(D); }); }
       doors.sort(function (a, b) { return Math.hypot(a[0] - cam.x, a[2] - cam.z) - Math.hypot(b[0] - cam.x, b[2] - cam.z); });
       for (i = 0; i < 6; i++) { var D = doors[i]; o = 32 + i * 4; if (D) { U[o] = D[0]; U[o + 1] = D[1]; U[o + 2] = D[2]; U[o + 3] = D[3]; } else { U[o + 1] = -1e4; U[o + 3] = 1; } }
     }
-    var to = 1 - roomLight(cam); S.inside += (to - S.inside) * (dt > 0.2 ? 1 : 1 - Math.exp(-dt * 2.2));   // the eye takes a moment to get used to it
+    var in_ = 1 - roomLight(cam), lamps = S.lit && U[58] < 0.5, k = dt > 0.2 ? 1 : 1 - Math.exp(-dt * 2.2);   // the eye takes a moment to get used to it
+    S.inside += (in_ * (lamps ? 0.45 : 1) - S.inside) * k; S.within += (in_ - S.within) * k;
   };
 
   // ------------------------------------------------------------------ the dome and the reflection map
   S.build = function () {
+    S.U.uGrade = R.gradeU;
     var mat = S.mat = new T.ShaderMaterial({
       uniforms: S.U, side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
-      vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
+      vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p.xyww; }',
       fragmentShader: S.GLSL + '\n' + S.HAZE_GLSL + '\nvarying vec3 vD;\nvoid main(){ vec3 d = normalize(vD); vec3 c = skyAt(d, 0.0);\n c = mix(c, hazeAt(d), (1.0 - uSky.w) * (1.0 - exp(-uHazeRing[32].z * uHazeRing[32].x / (uHazeRing[32].y * max(d.y, 0.004)))));\n c = mix(c, uGround, uSky.w * smoothstep(0.03, -0.09, d.y));\n gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'
     });
     S.dome = new T.Mesh(new T.SphereGeometry(1, 32, 16), mat);
-    S.dome.scale.setScalar(1000); S.dome.frustumCulled = false; S.dome.renderOrder = -10;
+    S.dome.scale.setScalar(1000); S.dome.frustumCulled = false; S.dome.renderOrder = 0.5;   // (after all that is solid: it fills what is left)
     R.scene.add(S.dome);
     S.pmrem = new T.PMREMGenerator(R.renderer);
   };

@@ -24,7 +24,7 @@
       const nr = st[2];
       let nx = cx, nz = cz;
       if (nr < rad - 0.5) { const a = r() * 6.283, d = Math.sqrt(r()) * (rad - nr) * 0.8; nx = cx + Math.cos(a) * d; nz = cz + Math.sin(a) * d; }
-      out.push({ t0: st[0], t1: st[1], x0: cx, z0: cz, r0: rad, x1: nx, z1: nz, r1: nr });
+      out.push({ i: out.length, t0: st[0], t1: st[1], x0: cx, z0: cz, r0: rad, x1: nx, z1: nz, r1: nr });
       cx = nx; cz = nz; rad = nr;
     }
     return out;
@@ -38,7 +38,51 @@
     const s = z[i], k = clamp((t - s.t0) / Math.max(1e-3, s.t1 - s.t0), 0, 1), moving = s.r1 < s.r0 - 0.5;
     let nextIn = 0, nx = s.x1, nz = s.z1, nr = s.r1;
     if (!moving) for (let j = i + 1; j < z.length; j++) if (z[j].r1 < z[j].r0 - 0.5) { nextIn = z[j].t0 - t; nx = z[j].x1; nz = z[j].z1; nr = z[j].r1; break; }
-    return { x: lerp(s.x0, s.x1, k), z: lerp(s.z0, s.z1, k), r: lerp(s.r0, s.r1, k), idx: i, shrinking: moving && t >= s.t0, nextIn, nx, nz, nr };
+    return { x: lerp(s.x0, s.x1, k), z: lerp(s.z0, s.z1, k), r: lerp(s.r0, s.r1, k), idx: s.i, shrinking: moving && t >= s.t0, nextIn, nx, nz, nr };
+  };
+
+  // Each match its own: what kind of contender each bot is, and which side of the forest is the wild one. Worked out from
+  // the seed, the same on every page, when the page that runs the match knows about it (nw; online it says so in the match
+  // state, net.js: an older host plays neither, and then nothing is said about them).
+  //   kinds  lurker: waits in bushes; hunter: after people by day, up a tree by night; keeper: makes for every supply crate
+  //          and stays by it; wader: keeps to the water. What each does is in ai.js (KIND), what is said of it in ui.js.
+  //   wild   an angle (atan2(x, z)): most dangers break out on that side of the ring the fog is closing to, and the
+  //          supply crates land there (arena.js: choose). The other side is quieter, and poorer.
+  M.KINDS = ['lurker', 'hunter', 'keeper', 'wader'];
+  function ownWays(o) {
+    const r = HK.rng(o.seed + 331), bots = o.roster.filter(p => p.bot).map(p => p.id).sort((a, b) => (a < b ? -1 : 1));
+    M.wild = o.nw ? Math.floor(r() * 8) * Math.PI / 4 : null;
+    M.kindOf = {};
+    if (!o.nw) return;
+    for (let i = bots.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), t = bots[i]; bots[i] = bots[j]; bots[j] = t; }
+    bots.forEach((id, i) => { M.kindOf[id] = M.KINDS[i % 4]; });
+  }
+  // kinds met so far, kept while the page is open: seen from close by, or after they have struck you or you them
+  M.met = {};
+  M.meet = function (c) {
+    const k = M.kindOf && M.kindOf[c.id];
+    if (!k || M.met[k]) return;
+    M.met[k] = true;
+    HK.emit('met', k, c);
+  };
+  // Few left: the fog hurries. From this moment (seconds into play) it stands still for no more than HURRY[0] seconds at a
+  // time and closes HURRY[1] times as fast; where it is heading stays the same. Only the host says so, once, a few
+  // seconds ahead (in the match state online, "hu": net.js), and every page works the rest out from that one number.
+  const HURRY = [12, 1.8];
+  M.hurry = function (at) {
+    if (M.hurryAt != null || !(at > 0) || !M.zones.length) return;
+    const now = M.zoneAt(at), out = [];
+    M.hurryAt = at;
+    let end = null;
+    for (const z of M.zones) {
+      if (z.t1 <= at) { out.push(z); continue; }
+      const moves = z.r1 < z.r0 - 0.5, cut = z.t0 <= at, t0 = end == null ? (cut ? at : z.t0) : end, left = z.t1 - Math.max(z.t0, at), len = moves ? left / HURRY[1] : Math.min(left, HURRY[0]);
+      if (cut) { out.push(Object.assign({}, z, { t1: at, x1: now.x, z1: now.z, r1: now.r })); out.push(Object.assign({}, z, { t0: at, x0: now.x, z0: now.z, r0: now.r, t1: at + len })); }
+      else out.push(Object.assign({}, z, { t0, t1: t0 + len }));
+      end = t0 + len;
+    }
+    M.zones = out;
+    if (M.phase === 'play') HK.emit('hurry');
   };
 
   // o: { seed, roster: [{ id, name, color, bot, owned, local, skill }], t0 (ms, when play begins), isHost, mode, animals }
@@ -47,12 +91,14 @@
     M.winner = null; M.spec = null; M.stop = 0; M.endT = 0;
     // for the end screen: who went out when and how (from the deaths every browser hears about, so it reads the same
     // online), and the local player's own tally
-    M.log = []; M.endAt = 0; M.mine = { hits: 0, blocks: 0, parries: 0, dist: 0, ate: 0 }; M.placed = null; HK.Goals.start();
+    M.log = []; M.endAt = 0; M.mine = { hits: 0, blocks: 0, parries: 0, dist: 0, ate: 0, got: {} }; M.placed = null; HK.Goals.start();
     // which three forage foods are bad this time: two deadly, one that makes you sick
     const r = HK.rng(o.seed + 17), f = HK.FORAGE.slice();
     for (let i = f.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), t = f[i]; f[i] = f[j]; f[j] = t; }
     M.toxic = {}; M.toxic[f[0]] = 2; M.toxic[f[1]] = 2; M.toxic[f[2]] = 1;
-    M.zones = buildZones(o.seed);
+    M.zones = buildZones(o.seed); M.hurryAt = null;
+    ownWays(o);
+    M.level = HK.LEVELS[o.level] ? o.level : HK.levelOf(o.roster.filter(p => p.bot).map(p => p.skill));
     Items.genLoot(o.seed);
     HK.FX.clear(); C.arrows.length = 0;
     HK.Arena.reset(o.seed);
@@ -103,6 +149,7 @@
     if (left > 0) c.dropStack({ type, n: left }, 1.4);
     if (left < n) {
       if (c.act.type === 'idle') C.setAct(c, 'pickup', { dur: 0.26, at, armed, got: type, inHand });
+      if (c.isLocal && M.mine && M.phase === 'play') M.mine.got[type] = 1;
       if (c.isLocal) { HK.emit('sfx', 'pick'); HK.emit('msg', HK.t('Picked up {what}.', { what: d.kind === 'ammo' ? HK.t(n > 1 ? '{n} arrows' : '1 arrow', { n }) : HK.t(d.name).toLowerCase() })); }
     } else if (c.isLocal) HK.emit('msg', d.kind === 'pack' ? HK.t('You already carry a backpack.') : HK.t(HK.isTouch ? 'No room for the {item}. Drop something first.' : 'No room for the {item}. Drop something first (Q).', { item: HK.t(d.name).toLowerCase() }));
   };
@@ -141,7 +188,11 @@
   M.interact = function (c, tg) {
     if (!tg) return;
     if (tg.kind === 'item') M.tryPickup(c, tg.it);
-    else if (tg.kind === 'climb') c.startClimb(tg.tree);
+    else if (tg.kind === 'climb') {
+      // (with no breath left they would slide straight back down: say so instead. Down is no effort)
+      if (c.isLocal && c.stamina < 8 && c.pos.y < tg.tree.perchY - 0.5) { HK.emit('msg', HK.t('You are too out of breath to climb. Rest a moment.')); HK.emit('nostam'); }
+      else c.startClimb(tg.tree);
+    }
   };
 
   // ------------------------------------------------------------------ fighting plumbing (routes to the network online)
@@ -154,12 +205,16 @@
 
   // ------------------------------------------------------------------ deaths and the winner
   // how each death reads in the feed: whole sentences, so a translation (js/es.js) can put the words in its own order
-  const HOW = { poison: '{name} ate something poisonous', hunger: '{name} ran out of food', fog: '{name} was lost to the fog', fall: '{name} fell from a height', drown: '{name} swam too far',
+  const HOW = { poison: '{name} ate something poisonous', hunger: '{name} ran out of food', fog: '{name} was lost to the fog', fall: '{name} fell from a height', drown: '{name} drowned', flooded: '{name} was pulled under by the flood',
     bolt: '{name} was struck by lightning', vent: '{name} stood on a steam vent', fire: '{name} was caught by the wildfire', flock: '{name} was chased down by crows',
     tree: '{name} was caught by a falling tree', crate: '{name} stood under a supply crate', herd: '{name} was run down by the herd',
     whirl: '{name} was swept away by the whirlpool' };
+  // the same to the one it happened to (their own end screen and list; everyone else reads their name). THEIRS: felled by you
+  const YOU = { poison: 'You ate something poisonous', hunger: 'You ran out of food', fog: 'You were lost to the fog', fall: 'You fell from a height', drown: 'You drowned', flooded: 'You were pulled under by the flood',
+    bolt: 'You were struck by lightning', vent: 'You stood on a steam vent', fire: 'You were caught by the wildfire', flock: 'You were chased down by crows', tree: 'You were caught by a falling tree',
+    crate: 'You stood under a supply crate', herd: 'You were run down by the herd', whirl: 'You were swept away by the whirlpool' };
   const BY = { knife: 1, sword: 1, axe: 1, spear: 1, bow: 1, fist: 1 };
-  const ARENA = { bolt: 1, vent: 1, fire: 1, flock: 1, tree: 1, crate: 1, herd: 1, whirl: 1 };
+  const ARENA = { bolt: 1, vent: 1, fire: 1, flock: 1, tree: 1, crate: 1, herd: 1, whirl: 1, flooded: 1 };
   M.onDeath = function (c, by, w, kind) {
     M.announceDeath(c.id, by, w, kind);
     if (M.net) M.net.event(['die', c.id, by, w, kind]);
@@ -174,17 +229,18 @@
     let text;
     // (someone who wounded them just before the arena finished the job still gets the kill)
     // (say() words it in whichever language is chosen at the time, so the end screen can be re-worded after a switch)
-    const L = HK.t, name = c.name, killer = k && k.name, beast = k && k.kind;
+    const L = HK.t, name = c.name, killer = k && k.name, beast = k && k.kind, mine = c.isLocal, my = k && k.isLocal, how = () => mine ? L(YOU[kind] || 'You died') : L(HOW[kind] || '{name} died', { name });
     let say;
-    if (k && k.isChar && k !== c && ARENA[kind]) { k.kills++; say = () => L('{line}, with {killer} close behind', { line: L(HOW[kind], { name }), killer }); }
-    else if (k && k.isChar && k !== c) { k.kills++; say = () => L(BY[w] ? '{name} fell to {killer}’s ' + (w === 'fist' ? 'fists' : w) : '{name} fell to {killer}', { name, killer }); }
-    else if (k && k.isAnimal) say = () => L('{name} was killed by a ' + beast, { name });
-    else say = () => L(HOW[kind] || '{name} died', { name });
+    if (k && k.isChar && k !== c && ARENA[kind]) { k.kills++; say = () => my ? L('{line}, with you close behind', { line: how() }) : L('{line}, with {killer} close behind', { line: how(), killer }); }
+    else if (k && k.isChar && k !== c) { k.kills++; say = () => { const what = w === 'fist' ? 'fists' : w; return my ? L(BY[w] ? '{name} fell to your ' + what : 'You felled {name}', { name }) : L((mine ? 'You' : '{name}') + ' fell to {killer}' + (BY[w] ? '’s ' + what : ''), { name, killer }); }; }
+    else if (k && k.isAnimal) say = () => L((mine ? 'You were' : '{name} was') + ' killed by a ' + beast, { name });
+    else say = how;
     text = say();
     const left = M.aliveCount();
     if (!M.log.some(e => e.id === c.id)) M.log.push({ id: c.id, name: c.name, color: c.color, place: left + 1, t: Math.max(0, M.time()), say });
     HK.emit('feed', text, left);
     HK.emit('bell', left);
+    if (c.isLocal && k && k.isChar) M.meet(k);
     if (c.isLocal) { M.place(left + 1); M.spec = k && k.isChar && k.alive ? k.id : null; HK.emit('died', text, left + 1, say); }
     if (k && k.isLocal && k !== c) HK.emit('kill', c.name);
     M.checkWin();
@@ -200,7 +256,9 @@
     if (alive.length <= 1 && M.chars.length > 1) M.finish(alive[0] ? alive[0].id : null);
   };
   // the local player is out of it, or has won it: into their record (core.js), once a match
-  M.place = p => { if (!M.placed) { M.placed = { p, best: HK.recordPlace(p, M.chars.length) }; HK.Goals.over(p); } };
+  // (took part: a blow landed or stopped, or some way walked and awake for more of the match than not)
+  M.tookPart = () => { const s = M.mine, t = Math.max(1, M.time()); return !!s && (s.hits > 0 || s.blocks > 0 || s.parries > 0 || (s.dist > 250 && (s.slept || 0) < t * 0.5)); };
+  M.place = p => { if (!M.placed) { M.placed = { p, best: HK.recordPlace(p, M.chars.length, M.tookPart()) }; HK.Goals.over(p); } };
   M.finish = function (winnerId) {
     if (M.phase === 'end') return;
     M.phase = 'end'; M.winner = winnerId; M.endT = HK.now(); M.endAt = Math.max(0, M.time());
@@ -287,6 +345,26 @@
         c.inFog = out;
         if (out && M.phase === 'play') c.hurt((T.ZONE_DPS[zone.idx] || 10) * dt, { kind: 'fog', w: 'the fog' }, true);
       }
+      // how long each contender has slept with nobody near enough to see them (counted down again awake): their sleep mends
+      // them less and less (entity.js), and somebody comes to look (ai.js)
+      if (M.stepN % 30 === 0) for (const c of chars) {
+        if (!c.alive || !c.present) continue;
+        if (!c.sleeping) { c.aloneT = Math.max(0, (c.aloneT || 0) - 0.5); continue; }
+        let seen = false;
+        for (const o of chars) if (o !== c && o.alive && o.present && !o.sleeping && Math.hypot(o.pos.x - c.pos.x, o.pos.z - c.pos.z) < 30 && W.clear(o.eye, c.eye, 0)) { seen = true; break; }
+        c.aloneT = seen ? 0 : (c.aloneT || 0) + 0.5;
+        if (c.isLocal && M.mine) {
+          M.mine.slept = (M.mine.slept || 0) + 0.5;
+          if (c.aloneT > 45 && !M.mine.toldNap) { M.mine.toldNap = true; HK.emit('msg', HK.t('The longer you sleep unseen, the less it heals you.')); }
+        }
+      }
+      // who the local player has met: near enough to make out, in plain sight and in front of them
+      if (M.stepN % 30 === 7 && M.me && M.me.alive && !M.me.sleeping && t > 20) for (const c of chars) if (c.isBot && c.alive && !c.concealed) {
+        const dx = c.pos.x - M.me.pos.x, dz = c.pos.z - M.me.pos.z, d = Math.hypot(dx, dz);
+        if (d < 14 && (d < 3 || Math.abs(HK.angDiff(Math.atan2(dx, dz), M.me.inp.yaw)) < 0.8) && W.clear(M.me.eye, c.eye, 0)) M.meet(c);
+      }
+      // three or fewer left, and past the scramble: the fog hurries (M.hurry)
+      if (M.isHost && M.phase === 'play' && M.hurryAt == null && t > 90 && M.chars.length > 3 && M.aliveCount() <= 3 && !(M.net && !M.net.canHurry())) { M.hurry(Math.round((t + 3) * 10) / 10); if (M.net) M.net.hurry(M.hurryAt); }
       // the arena's own dangers
       HK.Arena.step(dt, t);
       if (M.isHost && M.phase === 'play') M.checkWin();

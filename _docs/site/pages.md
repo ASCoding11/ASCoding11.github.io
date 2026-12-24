@@ -1,0 +1,25 @@
+# pages.css
+
+`pages.css` · [All notes](../../README.md)
+
+the look of the public pages beyond the home page. Loaded straight after `site.css` (before the page's own
+`<style>`) by Web Development Projects, Productivity, Engineering Projects, Marketplace, About, Outreach, Contact,
+Terms, the page-not-found page (`/pages.css`), Docket, Prompted, Project Daedalus and the Docket, Prompted, Boxed
+and Hype Cycle Exchange guides. It matches the home page: the same top bar with the logo (see `logo/`), Inter Tight
+headings in sentence case, mono labels with an orange dot, rounded cards, white main buttons and orange accents.
+
+**Two shades:** the pages the top bar opens and the footer pages (About, Outreach, Contact, Terms, page not found)
+use the home page's own colours exactly (`--ground` #08090B, flat, no glow, and #08090B as the browser bar colour);
+if the home page's colours (`:root:has(.hero)` in `index.html`) change, change them here too. Pages inside a project
+(Docket, Prompted, Project Daedalus and the four guides) have `data-look="project"` on their `<html>` tag and get
+the same look on charcoal grey (`--ground` #1B1D21) with a faint maroon and orange glow at the top, a little
+different from the home page. A new page inside a project gets that attribute; a new top-level page doesn't. Like
+the home page, these pages are dark unless Light is picked in the theme switch: Auto and Dark both give the dark
+version (`:root:not([data-theme="light"])`, whatever the device is set to), and Light gives the home page's light
+colours, or a light grey inside a project (`:root[data-theme="light"]`). It only changes colours, type, corners and
+spacing; each page's layout still comes from `site.css` and its own styles. It points `--display` at Inter Tight, so
+a page's own headings that use `var(--display)` follow (write new ones in sentence case, without
+`text-transform:uppercase`). These pages load Inter Tight, IBM Plex Sans and IBM Plex Mono from Google Fonts, not
+Big Shoulders. A new public page that uses `site.css` should load `pages.css` and that font line too. Boxed and Hype
+Cycle Exchange have the same grey look written into their own styles (see their entries); the Back Room and every
+game keep their own looks.

@@ -533,7 +533,7 @@
       sideTrim(S, H, D, { y: 0.275, z0: -0.80, z1: 0.80, st: 'chrome', w: 0.011, handle: [-0.55, 0.665], mirror: [0.36, 0.80, true] });
     },
     city: function (S, H, B, D, sk) {
-      var i; insides(S, B, H, D, sk, { seat: [0.36, 0.56, -0.25], bench: -1.02, dash: 0.60, wheel: 0.88 });
+      var i; insides(S, B, H, D, sk, { seat: [0.36, 0.47, -0.25], bench: -1.02, dash: 0.60, wheel: 0.88 });
       // nose: a black band with two round lamps and slats, amber lamps, a bright bumper with a rubber strip
       panel(B, S, false, -0.655, 0.655, 0.555, 0.735, 0.085, 0.003, 'trim', 'black', { ring: D ? 'chrome' : null, nx: D ? 18 : 6, ny: D ? 8 : 4 });
       if (D) [0.60, 0.645, 0.69].forEach(function (y) { var P = [], N = []; for (i = 0; i <= 8; i++) { var q = S.end(lerp(0.40, -0.40, i / 8), y); P.push(add(q.p, q.n, 0.007)); N.push(q.n); } B.sweep(P, N, [[-0.006, -0.005], [-0.004, 0.005], [0.004, 0.005], [0.006, -0.005]], 'trim', 'steel'); });
@@ -548,7 +548,7 @@
       sideTrim(S, H, D, { y: 0.545, z0: -1.60, z1: 1.52, st: 'rubber', w: 0.018, handle: [-0.24, 0.80], mirror: [0.60, 0.985] }); wipers(S, B, D, [0.14, -0.42], 0.40);
     },
     berlina: function (S, H, B, D, sk) {
-      var i; insides(S, B, H, D, sk, { seat: [0.38, 0.54, -0.2], bench: -1.0, dash: 0.86, wheel: 0.90 });
+      var i; insides(S, B, H, D, sk, { seat: [0.38, 0.46, -0.2], bench: -1.0, dash: 0.86, wheel: 0.90 });
       panel(B, S, false, -0.79, 0.79, 0.585, 0.785, 0.03, 0.003, 'trim', 'black', { ring: D ? 'chrome' : null, nx: D ? 20 : 6, ny: D ? 8 : 4 });
       if (D) { for (i = 0; i < 15; i++) { var x = (i - 7) * 0.049, q = S.end(x, 0.685); B.rbox(0.008, 0.165, 0.02, 0.003, 'trim', 'chrome', place(x, 0.685, q.p[2] + 0.004, 0, 0, 0)); } B.rbox(0.10, 0.20, 0.03, 0.01, 'trim', 'chrome', place(0, 0.690, S.end(0, 0.69).p[2] + 0.008, 0, 0, 0)); }
       lamp(H, S, 0.475, 0.685, 0.070, D, { out: 0.012 }); lamp(H, S, 0.665, 0.685, 0.070, D, { out: 0.020 });
@@ -596,12 +596,13 @@
   // the gaps, shade and dust on painted metal (js/locker.js uses it for its own paints; the material needs vertexColors).
   // uv: how far to the nearest gap along the car and to the nearest one across it, in metres. color: how open to the light
   C.paintwork = function (sh) {
-    sh.vertexShader = 'varying vec4 vCar;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vCar = vec4(uv, position.y, color.r);');
-    sh.fragmentShader = 'varying vec4 vCar; float carGap, carDust;\n' + sh.fragmentShader
-      .replace('#include <color_fragment>', '#include <color_fragment>\n { vec2 d = abs(vCar.xy), w = max(fwidth(vCar.xy), vec2(0.0002)), g = clamp((0.0021 - d) / w + 0.5, 0.0, 1.0) * min(vec2(1.0), 0.0042 / w); carGap = max(g.x, g.y); float soft = 1.0 - smoothstep(0.002, 0.016, min(d.x, d.y)); carDust = 0.13 * smoothstep(0.46, 0.18, vCar.z);\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.085, 0.074, 0.060), carDust); diffuseColor.rgb *= (1.0 - 0.22 * soft) * (1.0 - 0.93 * carGap); }')
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, 0.9, max(carGap, carDust * 3.0));')
+    // (color: r how open to the sky; as far as blue stands above it, the paint is scratched off: marks.js)
+    sh.vertexShader = 'varying vec4 vCar, vHurt;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vCar = vec4(uv, position.y, color.r); vHurt = vec4(position, color.b - color.r); vColor.rgb = vec3(color.r);');
+    sh.fragmentShader = 'varying vec4 vCar, vHurt; float carGap, carDust, carHurt;\nfloat carH(vec2 p) { return fract(sin(dot(p, vec2(12.71, 31.17))) * 4375.85); }\nfloat carN(vec2 p) { vec2 i = floor(p), f = p - i; f *= f * (3.0 - 2.0 * f); return mix(mix(carH(i), carH(i + vec2(1.0, 0.0)), f.x), mix(carH(i + vec2(0.0, 1.0)), carH(i + 1.0), f.x), f.y); }\n' + sh.fragmentShader
+      .replace('#include <color_fragment>', '#include <color_fragment>\n { vec2 d = abs(vCar.xy), w = max(fwidth(vCar.xy), vec2(0.0002)), g = clamp((0.0021 - d) / w + 0.5, 0.0, 1.0) * min(vec2(1.0), 0.0042 / w); carGap = max(g.x, g.y); float soft = 1.0 - smoothstep(0.002, 0.016, min(d.x, d.y)); carDust = 0.13 * smoothstep(0.46, 0.18, vCar.z);\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.085, 0.074, 0.060), carDust); diffuseColor.rgb *= (1.0 - 0.22 * soft) * (1.0 - 0.93 * carGap); }\n carHurt = 0.0; { vec2 q = vec2((vHurt.z + vHurt.x) * 1.5, vHurt.y * 105.0); float fine = 1.0 - smoothstep(0.45, 1.1, fwidth(q.y)); if (vHurt.w > 0.004) {\n  float a = carN(q) * 0.55 + carN(q * vec2(2.6, 2.3) + 9.0) * 0.45, b = carN(vec2(vHurt.z * 5.0 + vHurt.x * 5.0, vHurt.y * 14.0)), e = 0.76 - 0.23 * vHurt.w; carHurt = mix(0.4 * vHurt.w * vHurt.w, smoothstep(e, e + 0.1, a * 0.62 + b * 0.38), fine);\n  diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.10, 0.095, 0.09), vec3(0.36, 0.36, 0.355), smoothstep(0.35, 0.8, a)), carHurt); } }')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(roughnessFactor, 0.9, max(carGap, carDust * 3.0)), 0.5, carHurt);')
       .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n { float up = inverseTransformDirection(reflect(-normalize(vViewPosition), normal), viewMatrix).y; clearcoatRadiance *= 0.2 + 0.8 * smoothstep(0.02, 0.30, up); }')
-      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.clearcoat *= (1.0 - carGap) * (1.0 - 4.0 * carDust) * smoothstep(0.35, 0.9, vCar.w);');
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.clearcoat *= (1.0 - carGap) * (1.0 - carHurt) * (1.0 - 4.0 * carDust) * smoothstep(0.35, 0.9, vCar.w);');
   };
   C.mats = function () {
     if (MAT) return MAT; var glow = (RP.MapTex && RP.MapTex.glowU) || { value: 0.3 };   // (by day hardly anything, 1 at dusk)
@@ -694,13 +695,34 @@
   }
   C.far = function (type, hex) { var m = new T.Mesh(farGeo(type, hex), RP.farMat()); m.name = 'far'; m.castShadow = false; m.visible = false; return m; };
   C.shade = function (type) { var m = new T.Mesh(plain(type), RP.farMat()); m.name = 'shade'; m.castShadow = true; m.layers.set(2); return m; };
+  // The same shape for what is only a few pixels wide: corners within a third of a metre of each other move to where the furthest out of them is,
+  // and what falls flat is left out. Each keeps its own colour and roughly its own way of facing
+  var SMALL = new WeakMap(), FINE = new WeakMap(), TINY = { low: 75, medium: 160, high: 240 };   // (from how far, in metres)
+  function small(G) {
+    var H = SMALL.get(G); if (H) return H; var P = G.attributes.position.array, N = G.attributes.normal.array, Q = G.attributes.color.array, I = G.index, S = 0.34, at = [], out = {}, id = {}, had = {}, p = [], n = [], c = [], ix = [], i, k, t;
+    if (I.count < 1500) { SMALL.set(G, G); return G; }   // (small as it is)
+    for (i = 0; i < P.length; i += 3) { var x = P[i], y = P[i + 1], z = P[i + 2], d = x * x + (y - 0.6) * (y - 0.6) + z * z; k = at[i / 3] = Math.round(x / S) + ' ' + Math.round(y / S) + ' ' + Math.round(z / S); if (!out[k] || d > out[k][3]) out[k] = [x, y, z, d]; }
+    function corner(v) {
+      var o = v * 3, w = [0, 1, 2].map(function (e) { return Math.round(N[o + e] * 1.2); }), key = at[v] + '|' + w + '|' + Math.round(Q[o] * 99) + ',' + Math.round(Q[o + 1] * 99) + ',' + Math.round(Q[o + 2] * 99), e = id[key], q = out[at[v]];
+      if (e == null) { e = id[key] = p.length / 3; p.push(q[0], q[1], q[2]); n.push(0, 0, 0); c.push(Q[o], Q[o + 1], Q[o + 2]); } n[e * 3] += N[o]; n[e * 3 + 1] += N[o + 1]; n[e * 3 + 2] += N[o + 2]; return e;
+    }
+    for (i = 0; i < I.count; i += 3) {
+      t = [I.getX(i), I.getX(i + 1), I.getX(i + 2)]; k = t.map(function (v) { return at[v]; }); if (k[0] === k[1] || k[1] === k[2] || k[0] === k[2]) continue;
+      while (k[0] > k[1] || k[0] > k[2]) { k.push(k.shift()); t.push(t.shift()); } k = k.join('|'); if (!had[k]) { had[k] = 1; ix.push(corner(t[0]), corner(t[1]), corner(t[2])); }
+    }
+    for (i = 0; i < n.length; i += 3) { k = Math.hypot(n[i], n[i + 1], n[i + 2]) || 1; n[i] /= k; n[i + 1] /= k; n[i + 2] /= k; }
+    H = new T.BufferGeometry(); [['position', p], ['normal', n], ['color', c]].forEach(function (e) { H.setAttribute(e[0], new T.Float32BufferAttribute(e[1], 3)); }); H.setIndex(ix); H.boundingSphere = G.boundingSphere;
+    SMALL.set(G, H); FINE.set(H, G); return H;
+  }
+  // m: a far shape; d: how far off it is
+  C.size = function (m, d) { var F = FINE.get(m.geometry), on = d > (TINY[RP.R.qname] || 140); if (on && !F) m.geometry = small(m.geometry); else if (!on && F) m.geometry = F; };
 
   // ------------------------------------------------------------------ parked
-  var PARK = [], LOTS = {}, last = new T.Vector3(1e9, 0, 0);
+  var PARK = [], LOTS = {}, last = new T.Vector3(1e9, 0, 0), _fw = new T.Vector3(), _vp = new T.Matrix4(), _fr = new T.Frustum(); last.f = new T.Vector3();   // (where the lists were last made; f, fov, aspect: looking which way, how wide)
   // how near a thing has to be to be drawn in full, and how far off it is still drawn, in metres (n, at the quality's own scale)
-  var NEAR = { low: 0.5, medium: 1, high: 1.6 }, REACH = C.REACH = { city: [50, 1], berlina: [50, 1], spider: [50, 1] };
+  var NEAR = { low: 0.42, medium: 1, high: 1.6 }, REACH = C.REACH = { city: [50, 1], berlina: [50, 1], spider: [50, 1] };
   C.parked = function () { return PARK; };
-  C.clear = function () { PARK.forEach(function (o) { if (o.g && o.g.parent) o.g.parent.remove(o.g); }); Object.keys(LOTS).forEach(function (k) { if (LOTS[k].parent) LOTS[k].parent.remove(LOTS[k]); }); PARK = []; LOTS = {}; last.set(1e9, 0, 0); };
+  C.clear = function () { PARK.forEach(function (o) { if (o.g && o.g.parent) o.g.parent.remove(o.g); }); Object.keys(LOTS).forEach(function (k) { [LOTS[k], LOTS[k].userData.sun].forEach(function (m) { if (m && m.parent) m.parent.remove(m); }); }); PARK = []; LOTS = {}; last.set(1e9, 0, 0); };
   C.park = function (type, hex, x, y, z, yaw, o) {
     o = o || {}; var r = { type: type, hex: hex, m: new T.Matrix4(), x: x, y: y, z: z, yaw: yaw || 0, pitch: o.pitch || 0, roll: o.roll || 0, s: o.s || 1, bob: o.bob ? 1 + PARK.length : 0, lvl: 9 }; put(r, 0, 0, 0); PARK.push(r);
   };
@@ -743,6 +765,16 @@
     o.pitch += Math.atan2(up(0, -hz) - up(0, hz), 2 * hz * o.s); o.roll += Math.atan2(up(hx, 0) - up(-hx, 0), 2 * hx * o.s); o.y = 0; put(o, 0, 0, 0);
     var y = -1e9; R.at.forEach(function (p) { _p.set(p[0], p[1], p[2]).applyMatrix4(o.m); y = Math.max(y, W.ground(_p.x, _p.z, y0 + 0.4, 0.5).y - _p.y); }); o.y = y - (R.sink || 0); put(o, 0, 0, 0);
   }
+  // the far shapes once more, for the kept map of the sun's shadows (sunmap.js): `cast` lays out those whose shadows reach the square it is about to draw (as Flora.cast does)
+  C.casters = function (scene, mat) { Object.keys(LOTS).forEach(function (t) { var L = LOTS[t], m = L.userData.sun = new T.InstancedMesh(plain(t), mat, L.userData.list.length); m.name = 'parked ' + t; m.frustumCulled = m.matrixAutoUpdate = false; m.visible = false; scene.add(m); }); };
+  C.cast = function (x0, z0, x1, z1, kx, kz, m) {
+    var ex = Math.sqrt(1 + kx * kx), ez = Math.sqrt(1 + kz * kz), all = 0;
+    Object.keys(LOTS).forEach(function (t) {
+      var im = LOTS[t].userData.sun, r, n = 0; if (!im) return; r = im.geometry.boundingSphere || (im.geometry.computeBoundingSphere(), im.geometry.boundingSphere);
+      LOTS[t].userData.list.forEach(function (o) { var e = r.radius * o.s, c = _p.copy(r.center).applyMatrix4(o.m), x = c.x - kx * c.y, z = c.z - kz * c.y; if (e > Math.max(0.8, m * 1.3) && x - e * ex < x1 && x + e * ex > x0 && z - e * ez < z1 && z + e * ez > z0) im.setMatrixAt(n++, o.m); });
+      im.count = n; im.visible = n > 0; all += n; if (n) im.instanceMatrix.needsUpdate = true;
+    }); return all;
+  };
   C.finish = function () {
     PARK.forEach(rest);
     var by = {}; PARK.forEach(function (o) { (by[o.type] = by[o.type] || []).push(o); });
@@ -756,12 +788,19 @@
     for (var i = 0; i < PARK.length; i++) {
       var b = PARK[i]; if (!b.bob || b.lvl > 1 || (b.x - cam.x) * (b.x - cam.x) + (b.z - cam.z) * (b.z - cam.z) > 44100) continue;
       RP.Sea.ride(b.x, b.z, b.yaw, 2.1 * b.s, 0.7 * b.s, _ride); put(b, _ride.y + Math.sin(t * 0.9 + b.bob * 1.7) * 0.012, _ride.pitch, _ride.roll + Math.sin(t * 1.1 + b.bob) * 0.03);
-      if (b.lvl) { LOTS[b.type].setMatrixAt(b.i, b.m); LOTS[b.type].instanceMatrix.needsUpdate = true; } else { b.g.matrix.copy(b.m); b.g.updateMatrixWorld(true); }
+      if (b.lvl) { if (b.i >= 0) { LOTS[b.type].setMatrixAt(b.i, b.m); LOTS[b.type].instanceMatrix.needsUpdate = true; } } else { b.g.matrix.copy(b.m); b.g.updateMatrixWorld(true); }
     }
-    if (!PARK.length || last.distanceToSquared(cam) < 1) return; last.copy(cam); var q = NEAR[RP.R.qname] || 1, far = (RP.B && RP.B.range && RP.B.range.far) || 480, col = new T.Color();
+    // which are near enough, and of the far ones which are in the picture (a few degrees more: the list stays good while the view turns that far)
+    var view = RP.R.camera, fw = view.getWorldDirection(_fw), rad; if (!PARK.length || (last.distanceToSquared(cam) < 1 && fw.dot(last.f) > 0.9986 && Math.abs(view.fov - last.fov) < 2 && view.aspect === last.aspect)) return;
+    last.copy(cam); last.f.copy(fw); last.fov = view.fov; last.aspect = view.aspect; _fr.setFromProjectionMatrix(_vp.multiplyMatrices(view.projectionMatrix, view.matrixWorldInverse)); var q = NEAR[RP.R.qname] || 1, far = (RP.B && RP.B.range && RP.B.range.far) || 480, col = new T.Color();
     Object.keys(LOTS).forEach(function (t) {
-      var im = LOTS[t], L = im.userData.list, r = REACH[t] || [30, 0.5], ch = false, n = 0; L.forEach(function (o) { var d = Math.hypot(o.x - cam.x, o.y - cam.y, o.z - cam.z), l = d < r[0] * q * (o.lvl === 0 ? 1.06 : 1) ? 0 : d < far * r[1] ? 1 : 2; if (l !== o.lvl) { o.lvl = l; o.g.visible = l === 0; ch = true; } });
-      if (!ch) return; L.forEach(function (o) { if (o.lvl !== 1) return; o.i = n; im.setMatrixAt(n, o.m); im.instanceColor.setXYZ(n, col.copy(RP.col(o.hex)).r, col.g, col.b); n++; }); im.count = n; im.visible = n > 0; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true;
+      var im = LOTS[t], L = im.userData.list, r = REACH[t] || [30, 0.5], ch = false, n = 0, first = 1e9; if (!im.geometry.boundingSphere) im.geometry.computeBoundingSphere(); rad = im.geometry.boundingSphere.radius + im.geometry.boundingSphere.center.length();
+      L.forEach(function (o) {
+        var d = Math.hypot(o.x - cam.x, o.y - cam.y, o.z - cam.z), l = d < r[0] * q * (o.lvl === 0 ? 1.06 : 1) ? 0 : d < far * r[1] ? 1 : 2, i, on = l === 1;
+        for (i = 0; on && i < 6; i++) on = _fr.planes[i].distanceToPoint(_p.set(o.x, o.y, o.z)) > -(rad * o.s + d * 0.07 + 1);
+        if (on) first = Math.min(first, d); if (l !== o.lvl) { o.lvl = l; o.g.visible = l === 0; ch = true; } if (on !== o.on) { o.on = on; ch = true; }
+      });
+      if (first < 1e9) C.size(im, first); if (!ch) return; L.forEach(function (o) { o.i = -1; if (!o.on) return; o.i = n; im.setMatrixAt(n, o.m); im.instanceColor.setXYZ(n, col.copy(RP.col(o.hex)).r, col.g, col.b); n++; }); im.count = n; im.visible = n > 0; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true;
     });
   };
   C.U = { lerp: lerp, clamp: clamp, sstep: sstep, sub: sub, add: add, mid: mid, cross: cross, dot: dot, unit: unit, dist: dist, by: by, plate: plate, seat: seat, sideWheel: wheel };

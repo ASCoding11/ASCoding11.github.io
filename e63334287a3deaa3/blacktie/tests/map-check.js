@@ -34,7 +34,7 @@ async function check(b, name, size) {
   });
   ok(r.none === 0, name + ': no guards on it until you have seen one', r); ok(r.clear && !r.back && r.front && r.kept, name + ': seen in front of you, not behind; it stays where you saw it', r); ok(r.wall === false, name + ': not through a wall', r); ok(r.one === 1, name + ': then just that one', r);
   // ---- what is drawn, and whether it fits: each mission, both languages
-  for (const l of ['en', 'es']) for (const id of ['villa', 'piazza', 'chase', 'free', 'job-high']) {
+  for (const l of ['en', 'es']) for (const id of ['villa', 'piazza', 'chase', 'tail', 'door', 'free', 'job-high']) {
     await p.evaluate(l => BackRoomLang.set(l), l); await start(id); await p.evaluate(() => { RP.G.guards.slice(0, 5).forEach((g, i) => { g.known = { x: g.pos.x, z: g.pos.z, t: i < 2 ? 1e9 : -9 }; }); __RP__.press('map', true); __RP__.step(1); __RP__.press('map', false); }); await wait(60);
     const q = await p.evaluate(() => {
       const at = RP.Map.at, R = id => { const r = document.getElementById(id).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom, id]; }, box = ['mapTop', 'mapKey', 'mapZoom'].map(R), out = [], W = innerWidth, H = innerHeight, div = document.querySelector('#mapTop > div').getBoundingClientRect(), bk = R('mapBack');

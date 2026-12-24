@@ -114,6 +114,7 @@
       x.lineWidth = 7; x.beginPath(); x.moveTo(50, 50); x.bezierCurveTo(50, 24, 78, 24, 78, 50); x.stroke();
     }
     else if (kind === 'star') { x.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 18 : 40; x.lineTo(64 + Math.cos(a) * r, 64 + Math.sin(a) * r); } x.closePath(); x.fill(); }
+    else if (kind === '?') { x.font = 'bold 84px Nunito, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', 64, 69); }
     var t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
   }
   function zone(kind, bg) {
@@ -156,5 +157,5 @@
   var ITEM = { log: { h: 0.32 }, plank: { h: 0.12 }, furn: { h: 0.5 }, coin: { h: 0.06 } };
 
   // trees.js, folk.js and yard.js add everything else: M.tree, M.person, M.sawmill and so on
-  HW.Models = { lin: lin, mat: mat, basic: basic, mesh: mesh, G: G, grad: grad, ITEM: ITEM, animPerson: animPerson, posePerson: posePerson, animPet: animPet, zone: zone, padMesh: padMesh, iconTex: iconTex };
+  HW.Models = { lin: lin, mat: mat, basic: basic, mesh: mesh, G: G, grad: grad, ITEM: ITEM, animPerson: animPerson, posePerson: posePerson, animPet: animPet, zone: zone, padMesh: padMesh, iconTex: iconTex, pict: pictTex };
 })();
