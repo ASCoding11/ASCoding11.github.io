@@ -1,6 +1,7 @@
 // Does a hand-made house (js/city/landmarks/*.js: lists of [name, x, z, [outline] ...]) stand in a lane? Three seconds, no browser: node tests/cars-rows.js (from the game's folder).
 // A house listed there takes the place of the City's own, and with it goes the opening js/city/worker.js (GATE) cut for the road. cars-lanes.js is the test in the game itself.
 // OVER: bridges and tunnels, which pass above or below. FINE: houses with a way through, looked at in the game
+process.chdir(require('path').join(__dirname, '..'));
 const OVER=[10773,10792,10795,10807,10779,10785,10791],FINE=['E 17 St 1508','E 14 St 2527','E 14 St 2538','16 Sutton Square' /* carried over the drive on a deck */];
 const fs=require('fs'),D='js/city/landmarks/';const J=JSON.parse(fs.readFileSync('assets/city/roads.json'));let PA=JSON.parse(fs.readFileSync('assets/streets/paint.json'));const own={};PA.R.forEach(r=>own[r[0]]=r);
 const G={};J.E.forEach((e,k)=>{if(!e[4]||OVER.includes(k))return;let x=J.N[e[0]*4],z=J.N[e[0]*4+1];const P=[[x/10,z/10]];for(let i=0;i<e[18].length;i+=2){x+=e[18][i];z+=e[18][i+1];P.push([x/10,z/10])}P.push([J.N[e[1]*4]/10,J.N[e[1]*4+1]/10]);const L=[...(own[k]?own[k][3]:e[16]),...(own[k]?own[k][4]:e[17])];const y=J.N[e[0]*4+2]/10;for(let i=1;i<P.length;i++){const dx=P[i][0]-P[i-1][0],dz=P[i][1]-P[i-1][1],l=Math.hypot(dx,dz)||1e-6;for(let s=0;s<l;s+=1)for(const o of L){for(const sg of [1]){const px=P[i-1][0]+dx/l*s+sg*dz/l*o/100*-1,pz=P[i-1][1]+dz/l*s+sg*dx/l*o/100;const c=(px>>4)+','+(pz>>4);(G[c]=G[c]||[]).push([px,pz,k,y,e[3]])}}}});

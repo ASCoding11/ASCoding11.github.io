@@ -40,9 +40,10 @@
     (pop ? POP : SONG).forEach(function (n) { var t = t0 + n[1] * 0.145; [1, 2.76].forEach(function (m, k) { var o = c.createOscillator(), g = c.createGain(); o.type = k ? 'sine' : 'triangle'; o.frequency.value = 784 * Math.pow(2, n[0] / 12) * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(k ? 0.05 : 0.2, t + 0.006); g.gain.exponentialRampToValueAtTime(0.001, t + (k ? 0.25 : 0.9)); o.connect(g); g.connect(out); o.start(t); o.stop(t + 1); }); });
   }
 
+  var GUESTS = ['nym13', 'nyf12', 'nym24', 'nyf05', 'nym16', 'nyf10'];   // (fetched on the way there: the opening shouldn't wait for them)
   function leg(o) {
     return { id: o.id, sights: o.sights, text: o.text, sub: o.sub, at: function () { return K.at(o.at); }, checkpoint: true,
-      enter: function (mm) { if (mm.retry) mm.washed = true; back(mm, o.from); mm.chat = mm.t + 3; mm.still = 0; hoots = 0; K.patrol(false); if (mm.retry) o.line.forEach(function (id) { join(mm, id); }); },     // (they have lost her: from here on it's a drive with your father's list, and a dent in a taxi doesn't end it)
+      enter: function (mm) { if (RP.Chars && RP.Chars.need) RP.Chars.need.apply(RP.Chars, GUESTS).catch(function () {}); if (mm.retry) mm.washed = true; back(mm, o.from); mm.chat = mm.t + 3; mm.still = 0; hoots = 0; K.patrol(false); if (mm.retry) o.line.forEach(function (id) { join(mm, id); }); },     // (they have lost her: from here on it's a drive with your father's list, and a dent in a taxi doesn't end it)
       check: function (mm, dt) { mind(mm, dt); along(mm, dt); if (K.in(mm.cars.duchess) && K.heat() === 0 && mm.t > mm.chat) o.talk(mm, dt); return o.done ? o.done(mm, dt) : K.in(mm.cars.duchess) && K.near(o.at, 24); }, fail: wreck };
   }
   // after so many quiet seconds somebody else turns up behind you, and it's talked about
@@ -56,7 +57,7 @@
     if (RP.Parked && RP.Parked.clearAt) { RP.Parked.clearAt(g.x, g.z, 9); for (i = 1; i < 5; i++) { var q = at(-i * 8, 0); RP.Parked.clearAt(q.x, q.z, 7); } }
     ['cab', 'ice', 'fish'].forEach(function (id, n) { join(mm, id); var v = mm.cars[id], w; if (!v || v.dead) return; w = at(-9 - n * 8.5, 0); w.yaw = g.yaw; v.waits = 0; K.put(v, w); K.halt(v); K.unmark(mm, id); });
     K.put(d, g); K.halt(d); K.person(mm, 'mara', at(5.4, 2.7)); K.person(mm, 'nell', at(6.6, 3.7)); K.person(mm, 'odell', at(6.9, 2.2));
-    for (i = 0; i < 8; i++) K.person(mm, 'mourner' + i, at(8.6 + (i >> 2) * 1.4 + (i % 3) * 0.3, 2 + (i % 4) * 0.8), 'guest');
+    for (i = 0; i < 8; i++) K.person(mm, 'mourner' + i, at(8.6 + (i >> 2) * 1.4 + (i % 3) * 0.3, 2 + (i % 4) * 0.8), GUESTS[i] || 'guest');
     var me = at(3, 2.6); me.yaw = g.yaw; K.be('jonah', me);
     if (typeof THREE !== 'undefined' && THREE.CylinderGeometry && RP.R && RP.R.scene) { var t = mm.tin = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.17, 20), new THREE.MeshStandardMaterial({ color: '#9c2f25', roughness: 0.45, metalness: 0.5 })); t.castShadow = true; RP.R.scene.add(t); }
     var her = function () { return at(5.4, 2.7, 1.28); }, wide = function () { K.shot(at(-1.4, 2.1, 1.95), at(5.2, 2.6, 1.15), 42, 0.12); }, close = function () { K.shot(at(2.3, 3.35, 1.62), her, 37, 0.05); }, row = function () { K.shot(at(7.2, 0.4, 1.75), at(-8, 0.6, 1.0), 44, 0.1); };
@@ -73,7 +74,7 @@
 
   K.mission({
     id: 'borrowed-time', num: 1, title: 'Borrowed Time', kind: 'story', who: 'jonah', giver: 'odell', at: 'pier36', needs: [], pay: 400, reward: function () { return T.flag('blamed') ? 300 : 400; },
-    people: ['nell', 'nym22', 'odell'],
+    people: ['nell', 'nym22', 'odell'], later: GUESTS,
     blurb: "It is Walter's funeral, and he wanted one last ride in his own car. His car is in the tow pound.",
     clear: function (mm) { bare(false); if (mm.over) linger(mm); if (mm.tin) { RP.R.scene.remove(mm.tin); mm.tin = null; } },
     setup: function (mm) { mm.dirt = 0; mm.touched = false; lady(mm); K.person(mm, 'pete', PETE, 'guard', { calm: false }); },

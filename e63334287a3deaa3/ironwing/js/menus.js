@@ -70,7 +70,7 @@
     $('bText').innerHTML = '<span class="stamp">Orders</span>' + d.briefing.map(p => '<p></p>').join('');
     [...$('bText').querySelectorAll('p')].forEach((p, i) => p.textContent = IW.words(d.briefing[i]));
     if (d.daily) { const f = document.createElement('p'), w = document.createElement('p'); f.className = 'facts'; f.textContent = d.facts.map(x => T(x)).join(' · '); $('bText').querySelector('p').before(f); w.className = 'twist'; w.innerHTML = '<b></b> <span></span>'; w.firstChild.textContent = T('Today: {twist}.', { twist: T(d.twist[0]) }); w.lastChild.textContent = d.twist[1]; $('bText').appendChild(w); }
-    $('bCrit').innerHTML = ''; d.medals.forEach(m => { const li = document.createElement('li'); li.innerHTML = '<i></i><span></span>'; li.lastChild.textContent = m.text; $('bCrit').appendChild(li); });
+    $('bCrit').innerHTML = ''; d.medals.concat(d.plus || []).forEach(m => { const li = document.createElement('li'); li.innerHTML = '<i></i><span></span>'; li.lastChild.textContent = m.text; $('bCrit').appendChild(li); });
     if (d.endless) { const li = document.createElement('li'), D = IW.save.diff | 0, w = far(d); li.innerHTML = '<i></i><span></span>'; li.lastChild.textContent = w ? T('Your best on {d}: wave {w}, {n} points', { d: T(IW.DIFF_NAMES[D]), w, n: IW.num(IW.best(d.id, D)) }) : T('Not flown on {d} yet', { d: T(IW.DIFF_NAMES[D]) }); $('bCrit').appendChild(li); }
     if (d.daily) { const li = document.createElement('li'), D = IW.save.diff | 0, n = IW.daily.best(d.day, D); li.innerHTML = '<i></i><span></span>'; li.lastChild.textContent = n ? T('Your best that day on {d}: {n} points', { d: T(IW.DIFF_NAMES[D]), n: IW.num(n) }) : T('Not flown on {d} yet', { d: T(IW.DIFF_NAMES[D]) }); $('bCrit').appendChild(li); }
     const cp = IW.save.cp; $('bCp').hidden = !(cp && cp.mission === d.id);
@@ -109,7 +109,7 @@
     $('rMedal').className = 'm ' + r.medal; $('rMedalTx').textContent = r.medal ? { gold: 'Gold medal', silver: 'Silver medal', bronze: 'Bronze medal' }[r.medal] : 'No medal'; $('rDiff').textContent = IW.DIFF_NAMES[IW.mission.diff];
     // what happened next: the story's paragraph for this mission
     const ch = IW.story && IW.story.chapters[IW.mission.def.id], rs = $('rStory'); rs.hidden = !ch;
-    if (ch) { rs.innerHTML = '<span class="stamp">After action</span><p></p>'; rs.lastChild.textContent = ch.after; }
+    if (ch) { rs.innerHTML = '<span class="stamp">After action</span><p></p>'; rs.lastChild.textContent = IW.story.told(); }
     $('rCrit').innerHTML = ''; r.crit.forEach(c => { const li = document.createElement('li'); li.className = c.ok ? 'ok' : 'no'; li.innerHTML = '<i></i><span></span>'; li.lastChild.textContent = c.text; $('rCrit').appendChild(li); });
     const s = r.stats; tally('r', r.score || IW.debrief.score(IW.mission.def, s, r.crit.filter(c => c.ok).length), r.was);
     const rows = [...(IW.mission.def.par ? [] : [['Time', IW.debrief.clock(s.time)]]), ['Gun accuracy', s.shots ? Math.round(s.hits / s.shots * 100) + '%' : '–'], ['Landings by hand', s.landedByHand]];
@@ -164,13 +164,14 @@
   IW.on('screen', seen); addEventListener('resize', seen); document.addEventListener('backroom:lang', seen); UI.see = see;
 
   // ---------------------------------------------------------------- settings
-  function settingsFill() { $('sQ').value = S.quality; $('sCtl').value = S.control; $('sSens').value = S.sens; $('sInv').checked = S.invert; $('sAssist').value = S.assist; $('sBright').value = S.bright; $('sVol').value = S.vol; $('sMusic').value = S.music; $('sMotion').checked = S.motion; $('sMute').checked = S.mute; later(); }
+  function settingsFill() { $('sQ').value = S.quality; $('sCtl').value = S.control; $('sSens').value = S.sens; $('sInv').checked = S.invert; $('sFull').checked = S.fullStick; $('sAssist').value = S.assist; $('sBright').value = S.bright; $('sVol').value = S.vol; $('sMusic').value = S.music; $('sMotion').checked = S.motion; $('sMute').checked = S.mute; later(); }
   // the sharpness of the picture changes at once; shadows, clouds and models are set up when the page loads, and the line under Graphics says so
   const later = () => { $('sQNote').hidden = IW.world.QUALITY[S.quality] === IW.world.Q; };
   $('sQ').onchange = e => { IW.world.setQuality(+e.target.value); later(); };
   $('sCtl').onchange = e => { S.control = e.target.value; IW.persist(); };
   $('sSens').oninput = e => { S.sens = +e.target.value; IW.persist(); };
   $('sInv').onchange = e => { S.invert = e.target.checked; IW.persist(); };
+  $('sFull').onchange = e => { S.fullStick = e.target.checked; IW.persist(); };
   $('sAssist').oninput = e => { S.assist = +e.target.value; IW.persist(); };
   $('sBright').oninput = e => { S.bright = +e.target.value; IW.world.setBrightness(S.bright); IW.persist(); };
   $('sVol').oninput = e => { S.vol = +e.target.value; IW.audio.setVolume(S.vol); IW.persist(); };

@@ -282,12 +282,12 @@
   }
   // the time of day changed: the light on the water; street lamps and lit windows glow at dusk, barely by day
   S.atmos = function () {
-    if (RP.MapTex) RP.MapTex.glowU.value = R.atmosName === 'dusk' ? 1 : R.atmosName === 'golden' ? 0.3 : 0.015;
+    if (RP.MapTex && R.atmos) RP.MapTex.glowU.value = R.atmos.win;
     if (S.mat) { var u = S.mat.uniforms; u.uSun.value.copy(R.sun.color).multiplyScalar(R.sun.intensity); u.uFill.value.copy(R.hemi.color).multiplyScalar(R.hemi.intensity); }
   };
   S.update = function (t, cam) {
     if (RP.B && RP.B.stream) RP.B.stream(cam);   // the map's chunks follow the camera too (see build.js)
-    RP.Flora.stream(cam);                        // and so do the plants (flora.js)
+    RP.Flora.stream(cam); RP.Grass.stream(cam);  // and so do the plants (flora.js) and the grass (grass.js)
     if (!S.mesh) return;
     S.mat.uniforms.uTime.value = S.t = t;
     if (!RP._noDraw) wakes();
