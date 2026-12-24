@@ -345,16 +345,18 @@ function painted(t, m) {
 }
 // The City's lists of lamps, hydrants, racks ... were set against the nearest curb when the tiles were made, and an island of paint had one: those
 // things go to the sidewalk they stand on in life, as far from the road as their kind stands (AWAY, metres) and facing it (benches and newsstands
-// turn their back to it). Where there is no room, none; and nobody is parked on the paint
+// turn their back to it). Where there is no room, none; and nobody is parked on the paint. The same for what stands out in the road because the
+// curb was moved after the list was made (adrift: road all round it)
 var AWAY = [1.4, 0.8, 0.85, 0, 0.95, 1.95, 1.7, 0, 0.85, 1.1, 0.85, 0.85, 1.05, 1.3, 0.85, 0.85, 0.85];
 function ashore(t, K, P, x0, z0) {
-  var all = [], k, i, h; for (k in P) if (+k < 17 && +k !== 3) for (i = 0; i < P[k].length; i += 6) if (!on(P[k][i], P[k][i + 2])) all.push(P[k][i], P[k][i + 2], +k ? 1 : 1.7);
-  function on(x, z) { return t.low[Math.floor((z - z0) * 2) * 512 + Math.floor((x - x0) * 2)]; }
+  var all = [], k, i, h; for (k in P) if (+k < 17 && +k !== 3) for (i = 0; i < P[k].length; i += 6) if (!off(k, P[k][i], P[k][i + 2], P[k][i + 1])) all.push(P[k][i], P[k][i + 2], +k ? 1 : 1.7);
+  function on(x, z) { return t.low && t.low[Math.floor((z - z0) * 2) * 512 + Math.floor((x - x0) * 2)]; }
+  function off(k, x, z, y) { return on(x, z) || +k !== 3 && y < 1 && what(x, z) === 0 && what(x + 0.8, z) === 0 && what(x - 0.8, z) === 0 && what(x, z + 0.8) === 0 && what(x, z - 0.8) === 0; }
   function what(x, z) { var X = Math.floor((x - x0) * 2), Z = Math.floor((z - z0) * 2); return X < 0 || Z < 0 || X > 511 || Z > 511 ? 255 : K[Z * 512 + X]; }
   for (k in P) {
     var A = P[k], out = [], some = false; if (+k > 16 || +k === 7) continue;
     for (i = 0; i < A.length; i += 6) {
-      if (!on(A[i], A[i + 2])) { for (h = 0; h < 6; h++) out.push(A[i + h]); continue; } some = true; if (+k === 3) continue;
+      if (!off(k, A[i], A[i + 2], A[i + 1])) { for (h = 0; h < 6; h++) out.push(A[i + h]); continue; } some = true; if (+k === 3) continue;
       var X = Math.floor((A[i] - x0) * 2), Z = Math.floor((A[i + 2] - z0) * 2), best = 785, bx = 0, bz = 0, r, a, b, d;
       for (r = 1; r < 29 && r * r < best; r++) for (a = -r; a <= r; a++) for (b = -r; b <= r; b += Math.abs(a) === r ? 1 : 2 * r) { var gx = X + a, gz = Z + b; if (gx < 0 || gz < 0 || gx > 511 || gz > 511) continue; var g = K[gz * 512 + gx]; if (g !== 1 && g !== 6 || (d = a * a + b * b) >= best) continue; best = d; bx = a; bz = b; }
       if (best === 785) continue; d = Math.sqrt(best); var nx = -bx / d, nz = -bz / d, in_ = AWAY[k] - 0.2, px = x0 + (X + bx + 0.5) / 2 - nx * in_, pz = z0 + (Z + bz + 0.5) / 2 - nz * in_;
@@ -456,7 +458,7 @@ self.onmessage = function (ev) {
   fetch(m.url).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + m.url); return gunzip(r); }).then(function (buf) {
     var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G, M = marks(t), P = props(t, ox, oz), H, K; relay(t, m); var pnt = painted(t, m); repaint(t, m.seen); if (m.trees) P[0] = grown(m.trees, ox, oz);
     m.skip = skipped(t, m); K = kinds(t); if (!m.far) lift(t, K, m.tx * 256, m.tz * 256); W = walls(t, m); R = roofs(t, m); H = heights(t, m); K = solid(K, H.h, H.cut); G = ground(t, K);
-    if (t.low) ashore(t, K, P, ox - 128, oz - 128);
+    ashore(t, K, P, ox - 128, oz - 128);
     var bld = new Uint8Array(t.bI), msg = { id: m.id, real: !!m.trees, tops: tops(t, m, ox, oz), walls: W, roofs: R, ground: G, marks: M, h: H.h, hf: H.f, own: H.own, from: H.from, kinds: K, low: t.low || null, painted: pnt, props: P, txt: t.txt, nb: t.n_bI, bI: bld, bC: t.bC, bH: t.bH };
     var tr = [W, R.v, R.i.buffer, G.v, G.i.buffer, M.v, M.i.buffer, H.h.buffer, H.f.buffer, H.own.buffer, K.buffer, bld.buffer, t.bC.buffer, t.bH.buffer]; for (var k in P) tr.push(P[k].buffer); if (t.low) tr.push(t.low.buffer); if (pnt) tr.push(pnt.buffer);
     self.postMessage(msg, tr);
