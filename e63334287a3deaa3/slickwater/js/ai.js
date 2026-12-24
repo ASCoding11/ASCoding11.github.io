@@ -58,7 +58,7 @@
     quit: ['All right! All right! I give up!', 'Don\'t shoot! I only do weekends!', 'Okay! It\'s not my money!'], 'quit.crooks': ['Okay! You win! Take it!', 'Don\'t shoot! It was his idea!'],
     run: ['No. No, I\'m going home.', 'They don\'t pay me for this!'], 'run.crooks': ['I\'m out of here!', 'Forget it! Run!'],
     arm: ['My hand!', 'Argh, my gun!'],
-    hurt: ['I\'m hit!', 'Ow! Ow!']
+    hurt: ['I\'m hit!', 'That hurt!']
   };
   // two at their posts, with nothing to do
   var CHAT = [

@@ -97,7 +97,7 @@
     'My hand!': '¡Mi mano!',
     'Argh, my gun!': '¡Ay, mi pistola!',
     'I\'m hit!': '¡Me dieron!',
-    'Ow! Ow!': '¡Ay! ¡Ay!',
+    'That hurt!': '¡Eso dolió!',
     'Did they fix the coffee machine?': '¿Arreglaron la cafetera?',
     'They took the coffee machine.': 'Se llevaron la cafetera.',
     'If I say ten-four, what do you say?': 'Si digo diez-cuatro, ¿tú qué dices?',
